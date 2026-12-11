@@ -167,7 +167,8 @@ jobs:
   # ---------------------------------------------------------------------------------------------
   lean-full:
     needs: gates
-    if: needs.gates.outputs.full == 'true' && github.event_name != 'pull_request'
+    # not on a tag: a tag's build is lean-release-build's, and only main saves the cache
+    if: needs.gates.outputs.full == 'true' && github.event_name != 'pull_request' && !startsWith(github.ref, 'refs/tags/')
     runs-on: ${{ vars.LEAN_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 355
     concurrency:
@@ -260,7 +261,7 @@ jobs:
     permissions:
       contents: write   # only to attach the build to the release
     concurrency:
-      group: lean-full
+      group: lean-release-${{ github.ref }}   # its own queue: a build of main never cancels a release's
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4

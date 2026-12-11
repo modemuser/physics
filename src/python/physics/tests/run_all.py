@@ -16,7 +16,7 @@ import time
 import traceback
 from collections import Counter
 
-from . import registry, test_established, test_laws, test_paper, test_screen
+from . import registry, test_atom, test_established, test_laws, test_paper, test_screen
 
 
 def _id(name: str) -> str:
@@ -56,6 +56,7 @@ def main() -> int:
     run_module(test_established, "established", results)
     run_module(test_laws, "laws", results)
     run_module(test_screen, "screen", results)
+    run_module(test_atom, "atom", results)
 
     dia = registry.established()
     state = {d["id"]: d["state"] for d in dia}

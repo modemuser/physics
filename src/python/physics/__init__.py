@@ -18,5 +18,7 @@ info (Shannon entropy in bits, Jaynes max-entropy, gravity base layer, electric 
 pipeline (Machine E8 -> BitStream -> Modem E9 -> View E12, CPT flips, ViewRecognizer), atom (NIST shells and BCC net atom),
 hydrogen (minimal viable hydrogen top-down carry-down audit, proton colour singlets, and lens/tick scale ratios),
 boltzmann (link-walk construction ensembles, Shannon/Jaynes weights, 4-coset modem audit, and 2p candidate constraints),
-fk (Feynman-Kac atom on the four links, walk Green's function, Wick rotation, signed 2p vs u2, two-walker Helium).
+fk (Feynman-Kac atom on the four links, walk Green's function, Wick rotation, signed 2p vs u2, two-walker Helium),
+thread (complex time U(z) = exp(-z H) across angle 0, half turn, and quarter turn),
+manybody (discrete signed BCC CT-GFMC walkers for Helium exchange splittings and three-walker Lithium).
 """

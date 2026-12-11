@@ -1,9 +1,10 @@
-"""Single settings file for every given quantity, put-in, interpretation, borrowed law, and found law across `physics`.
+"""Single settings file for every given quantity, put-in, interpretation, numerics, borrowed law, and found law across `physics`.
 
 Each entry is a `Setting(name, value, meaning, kind, used_by, to_find="", found_by="")` where `kind` is one of:
   - 'given': external scale or exchange rate taken as input (e.g. eps = k T ln 2, heat per Shannon bit);
-  - 'put in': numerical or structural choice not yet derived from E8 (e.g. a_B, g, mass_angle, reflection_order);
+  - 'put in': numerical or structural physics choice not yet derived from E8 (e.g. a_B, g, mass_angle, reflection_order, fk_alpha);
   - 'interpretation': physical reading of mathematical objects (e.g. electron = -chi, entropic_constraint);
+  - 'numerics': discretization / solver parameters (box size L, step dtau, Krylov dimension, level counts);
   - 'borrowed': textbook law or method the code uses but the structure has not yet given (carries `to_find`);
   - 'found': previously borrowed law now shown to come out of the structure (carries `found_by` test reference).
 
@@ -26,13 +27,13 @@ class Setting:
     name: str
     value: Any
     meaning: str
-    kind: str  # 'given', 'put in', 'interpretation', 'borrowed', 'found'
+    kind: str  # 'given', 'put in', 'interpretation', 'numerics', 'borrowed', 'found'
     used_by: tuple[str, ...]
     to_find: str = ""
     found_by: str = ""
 
 
-_VALID_KINDS = ("given", "put in", "interpretation", "borrowed", "found")
+_VALID_KINDS = ("given", "put in", "interpretation", "numerics", "borrowed", "found")
 
 
 def _make_defaults() -> dict[str, Setting]:
@@ -90,14 +91,14 @@ def _make_defaults() -> dict[str, Setting]:
             name="net_box_L",
             value=64,
             meaning="Periodic BCC box side L used by atom.net_atom and atom.score",
-            kind="put in",
+            kind="numerics",
             used_by=("atom.net_atom", "atom.net_atom_raw", "atom.score"),
         ),
         Setting(
             name="net_levels_k",
             value=8,
             meaning="Default number of lowest bound levels returned by atom.net_atom",
-            kind="put in",
+            kind="numerics",
             used_by=("atom.net_atom", "atom.net_atom_raw"),
         ),
         Setting(
@@ -342,16 +343,30 @@ def _make_defaults() -> dict[str, Setting]:
         Setting(
             name="fk_dtau",
             value=0.25,
-            meaning="Default imaginary-time step dtau for Feynman-Kac propagation on the four null links",
-            kind="put in",
+            meaning="Default imaginary-time step dtau for Feynman-Kac / thread propagation on the four null links",
+            kind="numerics",
             used_by=("fk.run_feynman_kac_1s", "fk.signed_2p_and_u2_test", "fk.helium_two_walker"),
         ),
         Setting(
             name="fk_box_L",
             value=40,
-            meaning="Default periodic BCC box side L for single-electron Feynman-Kac runs",
-            kind="put in",
+            meaning="Default periodic BCC box side L for single-electron Feynman-Kac / thread runs",
+            kind="numerics",
             used_by=("fk.run_feynman_kac_1s", "fk.signed_2p_and_u2_test"),
+        ),
+        Setting(
+            name="thread_krylov",
+            value=30,
+            meaning="Lanczos Krylov subspace dimension for U(z) = exp(-z H) in physics.thread, physics.fk, and physics.manybody",
+            kind="numerics",
+            used_by=(
+                "thread.step",
+                "thread.machine",
+                "thread.observer",
+                "fk.fk_propagate_exact",
+                "manybody.helium_exchange_splittings",
+                "manybody.lithium_three_walker",
+            ),
         ),
         Setting(
             name="fk_sign_source",
@@ -363,8 +378,8 @@ def _make_defaults() -> dict[str, Setting]:
         # ---- Borrowed & Found Law Ledger ----
         Setting(
             name="law_coulomb_1_over_r",
-            value="G(x) ~ 1/r from 4-link walk sum",
-            meaning="Lattice Green's function 1/r potential obtained by summing the symmetric four-link walk over steps to convergence",
+            value="G(x) ~ 1/r from 4-link walk sum (shape intrinsic; strength alpha put in)",
+            meaning="atom.kernel_table was always the four-link walk's Green function, so the 4e-16 match is an identity: the 1/r kernel shape is intrinsic to the walk (never borrowed), while coupling strength alpha remains put in",
             kind="found",
             used_by=(
                 "atom.kernel_table",
@@ -373,8 +388,10 @@ def _make_defaults() -> dict[str, Setting]:
                 "fk.coulomb_potential",
                 "hydrogen.MinimalAtom",
                 "boltzmann.jaynes_1s_comparison",
+                "manybody.helium_exchange_splittings",
+                "manybody.lithium_three_walker",
             ),
-            to_find="The walk on the four links summed over steps (extending run 2262's day sum to convergence; CRY-872, STA-030)",
+            to_find="The walk on the four links summed over steps (extending run 2262's day sum; atom.kernel_table was already this Green's function; strength alpha remains put in)",
             found_by="test_fk.test_CRY_NEW_26_walk_green_function_matches_kernel",
         ),
         Setting(
@@ -389,24 +406,33 @@ def _make_defaults() -> dict[str, Setting]:
                 "fk.coulomb_potential",
                 "fk.helium_two_walker",
                 "pipeline.pipeline_pair_sign_analysis",
+                "manybody.helium_exchange_splittings",
+                "manybody.lithium_three_walker",
             ),
             to_find="Dynamical coupling of signed BitStream carrier modes (p2, dc, run 2260) to the four-link walk Green's function; why like charges repel (CRY-872)",
         ),
         Setting(
-            name="law_schroedinger",
-            value="H psi = E psi",
-            meaning="Linear eigenvalue / wave equation with kinetic operator T_walk and potential V",
+            name="law_the_thread",
+            value="U(z) = exp(-z H) at theta = 0, pi/2, pi",
+            meaning="One complex-time propagator U(z) = exp(-z H) on the net: Feynman-Kac count at theta = 0, Schroedinger/Wick quarter turn at theta = pi/2, carried sign at theta = pi",
             kind="borrowed",
             used_by=(
+                "thread.step",
+                "thread.machine",
+                "thread.observer",
                 "atom.net_atom",
                 "atom.net_atom_states",
                 "hydrogen.MinimalAtom",
                 "boltzmann.jaynes_1s_comparison",
                 "boltzmann.jaynes_2p_candidates",
+                "fk.fk_propagate_exact",
                 "fk.wick_rotation_check",
                 "fk.signed_2p_and_u2_test",
+                "fk.helium_exact_grid",
+                "manybody.helium_exchange_splittings",
+                "manybody.lithium_three_walker",
             ),
-            to_find="The quarter turn tau = i t at the modem (E9 hinge and unitary walk on the four links)",
+            to_find="Why the observer sits at a quarter turn (theta = pi/2, tau = i t) at the modem",
         ),
         Setting(
             name="law_maxent_boltzmann",
@@ -423,33 +449,17 @@ def _make_defaults() -> dict[str, Setting]:
             to_find="Microstate counting of the 30-tick machine stream (CRY-858, CRY-870) combined with observer bit price eps",
         ),
         Setting(
-            name="law_feynman_kac",
-            value="W_t = exp(-dtau * V(x_t))",
-            meaning="Path-integral / diffusion Monte Carlo reweighting or branching along four-link random walks",
-            kind="borrowed",
-            used_by=(
-                "fk.run_feynman_kac_1s",
-                "fk.stochastic_dmc_1s",
-                "fk.signed_2p_and_u2_test",
-                "fk.helium_two_walker",
-            ),
-            to_find="Local step-by-step branching/reweighting from the machine's clock/tick rate at every hop along the four links",
-        ),
-        Setting(
-            name="law_wick_rotation",
-            value="tau = i t",
-            meaning="Analytic continuation between imaginary-time Feynman-Kac diffusion and real-time unitary walk amplitudes",
-            kind="borrowed",
-            used_by=("fk.wick_rotation_check",),
-            to_find="The quarter turn (J^2 = -1, tau = i t) between positive E8 counts and Lorentzian walk amplitudes at the modem",
-        ),
-        Setting(
             name="law_pauli_antisymmetry",
             value="psi(x2, x1) = -psi(x1, x2)",
-            meaning="Exchange antisymmetry of identical fermions / signed spatial inversion parity for odd states",
+            meaning="Exchange antisymmetry of identical fermions / carried spatial inversion sign for odd states",
             kind="borrowed",
-            used_by=("fk.signed_2p_and_u2_test", "fk.helium_two_walker"),
-            to_find="-1 in W(E8) and the chronon pair {a, -a} (linear spatial inversion x -> -x), plus P3's antisymmetric difference channel for two chronons (CRY-2006)",
+            used_by=(
+                "fk.signed_2p_and_u2_test",
+                "fk.helium_two_walker",
+                "manybody.helium_exchange_splittings",
+                "manybody.lithium_three_walker",
+            ),
+            to_find="-1 in W(E8) and the chronon pair {a, -a} (linear spatial inversion x -> -x), plus P3's antisymmetric difference channel for two chronons (CRY-2006) — swap antisymmetry across identical walkers is still built in",
         ),
         Setting(
             name="law_born_rule",

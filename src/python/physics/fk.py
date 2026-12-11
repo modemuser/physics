@@ -30,7 +30,7 @@ from numpy.typing import NDArray
 import scipy.sparse as sp_sparse
 import scipy.sparse.linalg as spla
 
-from . import atom, config, e8, labels, pipeline, screen, tick
+from . import atom, config, e8, labels, pipeline, screen, thread, tick
 
 _np_where: Any = getattr(np, "where")
 _np_repeat: Any = getattr(np, "repeat")
@@ -49,9 +49,7 @@ def _rng_uniform(rng: np.random.Generator, size: int) -> NDArray[np.float64]:
 BORROWED_LAWS: tuple[str, ...] = (
     "law_coulomb_1_over_r",
     "law_electric_charges",
-    "law_schroedinger",
-    "law_feynman_kac",
-    "law_wick_rotation",
+    "law_the_thread",
     "law_pauli_antisymmetry",
     "law_born_rule",
 )
@@ -156,21 +154,9 @@ def _bcc_lattice(L: int) -> BCCLattice:
     )
 
 
-def _apply_exp_minus_c_T(lat: BCCLattice, vec: NDArray[Any], coeff: complex | float) -> NDArray[Any]:
-    """Exact action of exp(-coeff * (I - P)) on a BCC site vector via 3D FFT."""
-    if isinstance(coeff, complex):
-        grid_c = np.zeros((lat.L, lat.L, lat.L), dtype=np.complex128)
-        grid_c[lat.xs, lat.ys, lat.zs] = vec
-        q = 2.0 * math.pi * np.fft.fftfreq(lat.L)
-        cphi_full = np.cos(q)[:, None, None] * np.cos(q)[None, :, None] * np.cos(q)[None, None, :]
-        ker = np.exp(-coeff * (1.0 - cphi_full))
-        out_c: NDArray[np.complex128] = np.fft.ifftn(ker * np.fft.fftn(grid_c))
-        return out_c[lat.xs, lat.ys, lat.zs].copy()
-    grid = np.zeros((lat.L, lat.L, lat.L), dtype=np.float64)
-    grid[lat.xs, lat.ys, lat.zs] = vec
-    ker_r = np.exp(-float(coeff) * lat.t_fft)
-    out_r: NDArray[np.float64] = np.fft.irfftn(ker_r * np.fft.rfftn(grid), s=(lat.L, lat.L, lat.L), axes=(0, 1, 2))
-    return out_r[lat.xs, lat.ys, lat.zs].copy()
+def bcc_lattice(L: int) -> BCCLattice:
+    """Return cached BCC lattice structure on periodic box L."""
+    return _bcc_lattice(L)
 
 
 def _l2_normalize(v: NDArray[np.float64]) -> NDArray[np.float64]:
@@ -496,28 +482,41 @@ def analyze_potential_from_structure(L: int = 40, alpha: float | None = None) ->
     }
 
 
-# ---- 2. Feynman-Kac on the four links -----------------------------------------------------------
+# ---- 2. Feynman-Kac / Thread on the four links --------------------------------------------------
+
+def fk_hamiltonian(L: int, v_pot: NDArray[np.float64]) -> atom.NetHamiltonian:
+    """Build an atom.NetHamiltonian for H_FK = (I - P) + V on BCC box L (for physics.thread)."""
+    lat = _bcc_lattice(L)
+    p_sp = lat.P_sp
+
+    def mv(vec: NDArray[np.float64]) -> NDArray[np.float64]:
+        res: NDArray[np.float64] = vec - p_sp @ vec + v_pot * vec
+        return res
+
+    coords = np.empty((lat.n_sites, 3), dtype=np.intp)
+    coords[:, 0], coords[:, 1], coords[:, 2] = lat.sx, lat.sy, lat.sz
+    return atom.NetHamiltonian(L=lat.L, matvec=mv, coords=coords, origin_idx=lat.origin_idx, v_pot=v_pot)
+
 
 def fk_propagate_exact(
     L: int,
     v_pot: NDArray[np.float64],
     dtau: float,
     n_steps: int,
-    kinetic_mode: str = "lazy_single_link",
+    kinetic_mode: str = "thread",
     init: str = "uniform",
 ) -> dict[str, Any]:
-    """Deterministic Feynman-Kac / branching-reweighted walk on the four links.
+    """Deterministic Feynman-Kac / thread propagation on the four links.
 
-    Each step propagates the population along the 8 symmetric links (`P`) and multiplies
-    walker weights by exp(-dtau * (V(x) - E_ref)) via symmetric Strang splitting:
-      - `kinetic_mode == "lazy_single_link"`: K(dtau) = (1 - dtau) I + dtau P (0 < dtau <= 1);
-      - `kinetic_mode == "poisson_links"`: K(dtau) = exp(-dtau * (I - P)) via exact 3D FFT.
+      - `kinetic_mode in ("thread", "poisson_links")`: calls `thread.step(net, dtau + 0j, psi, krylov)`
+        for exact exp(-dtau H) propagation (theta = 0 reading of U(z) = exp(-z H)).
+      - `kinetic_mode == "lazy_single_link"`: explicit Strang-split lazy hop K = (1-dtau)I + dtau P
+        with exp(-dtau V) reweighting for discrete dtau-convergence studies.
     Returns stationary L2-normalized amplitude psi_fk, growth-rate ground energy, and trace.
     """
     lat = _bcc_lattice(L)
     if kinetic_mode == "lazy_single_link" and not (0.0 < dtau <= 1.0):
         raise ValueError(f"lazy_single_link requires 0 < dtau <= 1, got {dtau}")
-    p_sp = lat.P_sp
 
     if init == "uniform":
         p = np.full(lat.n_sites, 1.0 / float(lat.n_sites), dtype=np.float64)
@@ -527,33 +526,51 @@ def fk_propagate_exact(
     else:
         raise ValueError(f"Unknown init: {init!r}")
 
-    e_ref = float(np.sum(p * v_pot))
-    half_v = np.exp(-0.5 * dtau * (v_pot - e_ref))
     energies: list[float] = []
     l1_diffs: list[float] = []
-    for _ in range(int(n_steps)):
-        p_prev = p / float(p.sum())
-        w_half = p_prev * half_v
-        if kinetic_mode == "lazy_single_link":
+
+    if kinetic_mode in ("thread", "poisson_links"):
+        net = fk_hamiltonian(L, v_pot)
+        krylov = int(config.get("thread_krylov"))
+        psi_c = _l2_normalize(p).astype(np.complex128)
+        p_l1 = np.abs(psi_c.real) / float(np.abs(psi_c.real).sum())
+        for step_idx in range(int(n_steps)):
+            p_prev = p_l1
+            nxt = thread.step(net, complex(dtau, 0.0), psi_c, krylov=krylov)
+            nrm = thread.norm(nxt)
+            e_growth = -math.log(nrm) / dtau
+            energies.append(e_growth)
+            psi_c = nxt / nrm
+            p_l1 = np.abs(psi_c.real) / float(np.abs(psi_c.real).sum())
+            l1_diff = float(np.abs(p_l1 - p_prev).sum())
+            l1_diffs.append(l1_diff)
+            if l1_diff < 1e-10 and step_idx >= 40:
+                break
+        psi_fk = _l2_normalize(psi_c.real.astype(np.float64))
+        p = p_l1
+    elif kinetic_mode == "lazy_single_link":
+        p_sp = lat.P_sp
+        e_ref = float(np.sum(p * v_pot))
+        half_v = np.exp(-0.5 * dtau * (v_pot - e_ref))
+        for _ in range(int(n_steps)):
+            p_prev = p / float(p.sum())
+            w_half = p_prev * half_v
             if dtau == 1.0:
                 w_kin = np.asarray(p_sp @ w_half, dtype=np.float64)
             else:
                 w_kin = (1.0 - dtau) * w_half + dtau * np.asarray(p_sp @ w_half, dtype=np.float64)
-        elif kinetic_mode == "poisson_links":
-            w_kin = np.asarray(_apply_exp_minus_c_T(lat, w_half, dtau), dtype=np.float64)
-        else:
-            raise ValueError(f"Unknown kinetic_mode: {kinetic_mode!r}")
-        w_new = np.maximum(w_kin * half_v, 0.0)
-        tot = float(w_new.sum())
-        e_growth = e_ref - math.log(tot) / dtau
-        energies.append(e_growth)
-        p = w_new / tot
-        l1_diffs.append(float(np.abs(p - p_prev).sum()))
-        # Update shared E_ref smoothly toward e_growth
-        e_ref = 0.5 * e_ref + 0.5 * e_growth
-        half_v = np.exp(-0.5 * dtau * (v_pot - e_ref))
+            w_new = np.maximum(w_kin * half_v, 0.0)
+            tot = float(w_new.sum())
+            e_growth = e_ref - math.log(tot) / dtau
+            energies.append(e_growth)
+            p = w_new / tot
+            l1_diffs.append(float(np.abs(p - p_prev).sum()))
+            e_ref = 0.5 * e_ref + 0.5 * e_growth
+            half_v = np.exp(-0.5 * dtau * (v_pot - e_ref))
+        psi_fk = _l2_normalize(p)
+    else:
+        raise ValueError(f"Unknown kinetic_mode: {kinetic_mode!r}")
 
-    psi_fk = _l2_normalize(p)
     return {
         "L": int(L),
         "dtau": float(dtau),
@@ -759,13 +776,11 @@ def run_feynman_kac_1s(
     }
 
 
-# ---- 3. The quarter turn (Wick rotation check) ---------------------------------------------------
+# ---- 3. The quarter turn (Wick rotation check via thread.step) -----------------------------------
 
-def _unitary_step(lat: BCCLattice, psi: NDArray[np.complex128], half_v_phase: NDArray[np.complex128], dt: float) -> NDArray[np.complex128]:
-    """Symmetric Strang unitary step U(dt) = exp(-i dt V/2) exp(-i dt T) exp(-i dt V/2)."""
-    w1 = psi * half_v_phase
-    w2 = np.asarray(_apply_exp_minus_c_T(lat, w1, 1j * dt), dtype=np.complex128)
-    return w2 * half_v_phase
+def _unitary_step(net: atom.NetHamiltonian, psi: NDArray[np.complex128], dt: float, krylov: int) -> NDArray[np.complex128]:
+    """Quarter-turn unitary step U(i dt) = exp(-i dt H) via physics.thread.step."""
+    return thread.step(net, 1j * dt, psi, krylov=krylov)
 
 
 def wick_rotation_check(
@@ -774,29 +789,30 @@ def wick_rotation_check(
     dt: float = 0.25,
     n_steps: int = 400,
 ) -> dict[str, Any]:
-    """Step 3: Unitary real-time walk with the same T = I - P and V = -alpha G (quarter turn tau = i t)."""
+    """Step 3: Unitary real-time walk with the same H_FK = (I - P) + V via thread.step (quarter turn)."""
     lat = _bcc_lattice(L)
     alpha_val = float(config.get("fk_alpha")) if alpha is None else float(alpha)
     pot = coulomb_potential(L, Z=1, alpha=alpha_val)
     v_pot: NDArray[np.float64] = pot["V"]
+    net = fk_hamiltonian(L, v_pot)
+    krylov = int(config.get("thread_krylov"))
 
-    # Step 2 stationary 1s amplitude via FK (converged at tau = 500)
-    fk_1s = fk_propagate_exact(L, v_pot, dtau=0.25, n_steps=2000, kinetic_mode="poisson_links", init="origin")
+    # Step 2 stationary 1s amplitude via thread (converged at tau = 500)
+    fk_1s = fk_propagate_exact(L, v_pot, dtau=5.0, n_steps=100, kinetic_mode="thread", init="origin")
     psi_fk_1s: NDArray[np.float64] = fk_1s["psi_fk"]
     e_fk_1s = float(fk_1s["energy"])
 
     # Exact 5 eigenstates of H_FK = (I - P) + V for multi-state Wick check (1s, 2s, 2px, 2py, 2pz)
     evals, evecs = _solve_fk_hamiltonian(L, v_pot, k=5)
 
-    # 3A. Evolve Step 2's stationary psi_fk_1s in real time
-    half_v = np.exp(-0.5j * dt * v_pot)
+    # 3A. Evolve Step 2's stationary psi_fk_1s in real time via thread.step
     psi = psi_fk_1s.astype(np.complex128).copy()
     p0 = np.abs(psi) ** 2
     max_norm_drift = 0.0
     max_density_l1_drift = 0.0
     phase_angles: list[float] = []
     for _ in range(int(n_steps)):
-        psi = _unitary_step(lat, psi, half_v, dt)
+        psi = _unitary_step(net, psi, dt, krylov)
         nrm = float(np.vdot(psi, psi).real)
         max_norm_drift = max(max_norm_drift, abs(nrm - 1.0))
         p_t = np.abs(psi) ** 2
@@ -809,12 +825,12 @@ def wick_rotation_check(
     slope, _intercept = np.polyfit(times, unwrapped, 1)
     e_phase_rate = -float(slope)
 
-    # 3B. Check all 5 bound states under real-time U(dt)
+    # 3B. Check all 5 bound states under real-time U(i dt)
     state_labels = ("1s", "2s", "2p_a", "2p_b", "2p_c")
     state_checks: list[dict[str, Any]] = []
     for idx, lbl in enumerate(state_labels):
         st0 = evecs[:, idx].astype(np.complex128)
-        st1 = _unitary_step(lat, st0, half_v, dt)
+        st1 = _unitary_step(net, st0, dt, krylov)
         ov1 = complex(np.vdot(st0, st1))
         e_rt = -float(np.angle(ov1)) / dt
         diff_vec = st1 - np.exp(-1j * e_rt * dt) * st0
@@ -832,7 +848,6 @@ def wick_rotation_check(
     # 3C. Real-time packet spectroscopy (non-stationary even packet & odd dipole packet)
     dt_spec = 1.0
     n_spec = 1536
-    half_v_spec = np.exp(-0.5j * dt_spec * v_pot)
 
     # Even packet: localized exponential envelope
     psi_even = _l2_normalize(np.exp(-0.4 * lat.r)).astype(np.complex128)
@@ -844,7 +859,7 @@ def wick_rotation_check(
         ac = np.empty(n_spec, dtype=np.complex128)
         for s_i in range(n_spec):
             ac[s_i] = np.vdot(psi_init, st)
-            st = _unitary_step(lat, st, half_v_spec, dt_spec)
+            st = _unitary_step(net, st, dt_spec, krylov)
         win = np.hanning(n_spec)
         spec = np.abs(np.fft.fft(ac * win))
         freqs = 2.0 * math.pi * np.fft.fftfreq(n_spec, d=dt_spec)
@@ -934,7 +949,40 @@ def _run_signed_fk_from_seed(
     hop_sign: float = 1.0,
     global_flip: bool = False,
 ) -> dict[str, Any]:
-    """Propagate signed walker populations (p_pos, p_neg) with sitewise cancellation."""
+    """Propagate signed walker populations via thread.step (for {a,-a}) or discrete sign flip (u2)."""
+    if hop_sign == 1.0 and not global_flip:
+        net = fk_hamiltonian(lat.L, v_pot)
+        krylov = int(config.get("thread_krylov"))
+        tau_tot = float(n_steps) * float(dtau)
+        dt_step = max(float(dtau), 5.0)
+        n_tr = max(20, int(round(tau_tot / dt_step)))
+        psi_c = _l2_normalize(p_pos0 - p_neg0).astype(np.complex128)
+        energies_t: list[float] = []
+        l1_diffs_t: list[float] = []
+        prev_abs = np.abs(psi_c.real)
+        for step_idx in range(n_tr):
+            psi_c = 0.5 * (psi_c - psi_c[lat.inv_perm])
+            psi_c = psi_c / thread.norm(psi_c)
+            nxt = thread.step(net, complex(dt_step, 0.0), psi_c, krylov=krylov)
+            nrm = thread.norm(nxt)
+            energies_t.append(-math.log(nrm) / dt_step)
+            psi_c = nxt / nrm
+            cur_abs = np.abs(psi_c.real)
+            l1_diff = float(np.abs(cur_abs - prev_abs).sum())
+            l1_diffs_t.append(l1_diff)
+            prev_abs = cur_abs
+            if l1_diff < 1e-10 and step_idx >= 30:
+                break
+        psi_net = _l2_normalize(psi_c.real.astype(np.float64))
+        parity = float((psi_net * psi_net[lat.inv_perm]).sum())
+        return {
+            "energy": float(energies_t[-1]),
+            "psi": psi_net,
+            "parity": parity,
+            "origin_amp": float(psi_net[lat.origin_idx]),
+            "l1_diff": float(l1_diffs_t[-1]),
+        }
+
     p_pos = p_pos0.copy()
     p_neg = p_neg0.copy()
     e_ref = -0.01
@@ -1266,6 +1314,11 @@ def _build_two_body_potential(L: int, alpha: float) -> NDArray[np.float64]:
     return alpha * (-2.0 * g1[:, None] - 2.0 * g1[None, :] + g_ee)
 
 
+def two_body_potential(L: int, alpha: float) -> NDArray[np.float64]:
+    """Return (N, N) two-electron Helium potential on BCC box L."""
+    return _build_two_body_potential(L, alpha)
+
+
 def _propagate_2e_sector(
     lat: BCCLattice,
     v_2e: NDArray[np.float64],
@@ -1274,47 +1327,50 @@ def _propagate_2e_sector(
     sector: str,
     psi_init: NDArray[np.float64],
 ) -> dict[str, Any]:
-    """Exact 2-electron Strang FK propagation in 'singlet' (sym) or 'triplet' (antisym) spatial sector."""
+    """Exact 2-electron propagation via thread.step in 'singlet' (sym) or 'triplet' (antisym) sector."""
     p_sp = lat.P_sp
-    psi = psi_init.copy()
-    if sector == "singlet":
-        psi = 0.5 * (psi + psi.T)
-    elif sector == "triplet":
-        psi = 0.5 * (psi - psi.T)
-    else:
+    n_sites = lat.n_sites
+    if sector not in ("singlet", "triplet"):
         raise ValueError(f"Unknown sector: {sector!r}")
 
-    psi = psi / math.sqrt(float(np.sum(psi * psi)))
-    e_ref = float(np.sum(psi * v_2e * psi))
-    half_v = np.exp(-0.5 * dtau * (v_2e - e_ref))
+    def mv_2e(vec: NDArray[np.float64]) -> NDArray[np.float64]:
+        mat = vec.reshape((n_sites, n_sites))
+        out = 2.0 * mat - (p_sp @ mat) - (p_sp @ mat.T).T + v_2e * mat
+        return out.reshape(-1)
+
+    coords_1 = np.empty((n_sites, 3), dtype=np.intp)
+    coords_1[:, 0], coords_1[:, 1], coords_1[:, 2] = lat.sx, lat.sy, lat.sz
+    net_2e = atom.NetHamiltonian(L=lat.L, matvec=mv_2e, coords=coords_1, origin_idx=lat.origin_idx, v_pot=v_2e.reshape(-1))
+    krylov = min(int(config.get("thread_krylov")), 24)
+
+    psi = 0.5 * (psi_init + psi_init.T) if sector == "singlet" else 0.5 * (psi_init - psi_init.T)
+    psi = psi / math.sqrt(float((psi * psi).sum()))
+    psi_c = psi.reshape(-1).astype(np.complex128)
+    dt_step = max(float(dtau), 8.0)
+    n_tr = max(7, int(round(float(n_steps) * float(dtau) / dt_step)))
     energies: list[float] = []
 
-    for _ in range(int(n_steps)):
-        w = psi * half_v
-        # One-electron lazy step K1 = (1 - dtau) I + dtau P applied to electron 1 then electron 2
-        w1 = (1.0 - dtau) * w + dtau * (p_sp @ w)
-        w2 = (1.0 - dtau) * w1 + dtau * (p_sp @ w1.T).T
-        w_new = w2 * half_v
-        if sector == "singlet":
-            w_new = 0.5 * (w_new + w_new.T)
-        else:
-            w_new = 0.5 * (w_new - w_new.T)
-        norm_old = math.sqrt(float((psi * psi).sum()))
-        norm_new = math.sqrt(float((w_new * w_new).sum()))
-        e_growth = e_ref - math.log(norm_new / norm_old) / dtau
-        energies.append(e_growth)
-        psi = w_new / norm_new
-        e_ref = 0.5 * e_ref + 0.5 * e_growth
-        half_v = np.exp(-0.5 * dtau * (v_2e - e_ref))
+    for _ in range(n_tr):
+        mat = psi_c.reshape((n_sites, n_sites))
+        mat = 0.5 * (mat + mat.T) if sector == "singlet" else 0.5 * (mat - mat.T)
+        psi_c = mat.reshape(-1) / thread.norm(mat.reshape(-1))
+        nxt = thread.step(net_2e, complex(dt_step, 0.0), psi_c, krylov=krylov)
+        nrm = thread.norm(nxt)
+        energies.append(-math.log(nrm) / dt_step)
+        psi_c = nxt / nrm
+
+    psi_mat = psi_c.real.reshape((n_sites, n_sites)).astype(np.float64)
+    psi_mat = 0.5 * (psi_mat + psi_mat.T) if sector == "singlet" else 0.5 * (psi_mat - psi_mat.T)
+    psi_mat = psi_mat / math.sqrt(float((psi_mat * psi_mat).sum()))
 
     # Rayleigh energy <psi | H_2e | psi> for exact discrete comparison
-    h_psi = 2.0 * psi - (p_sp @ psi) - (p_sp @ psi.T).T + v_2e * psi
-    e_rayleigh = float((psi * h_psi).sum())
+    h_psi = 2.0 * psi_mat - (p_sp @ psi_mat) - (p_sp @ psi_mat.T).T + v_2e * psi_mat
+    e_rayleigh = float((psi_mat * h_psi).sum())
     return {
         "sector": sector,
         "energy_growth": float(energies[-1]),
         "energy_rayleigh": e_rayleigh,
-        "psi": psi,
+        "psi": psi_mat,
     }
 
 

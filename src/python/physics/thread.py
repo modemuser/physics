@@ -35,6 +35,8 @@ from numpy.typing import NDArray
 
 from . import atom, e8, screen, tick
 
+BORROWED_LAWS: tuple[str, ...] = ("law_the_thread",)
+
 Vec = NDArray[np.complex128]
 
 

@@ -16,11 +16,12 @@ SLOW: list[str] = []
 
 
 def test_config_ledger_kinds_and_cli() -> None:
-    """All 5 ledger kinds validate, found_by resolves to real test functions, and --ledger CLI works."""
+    """All 6 ledger kinds validate, found_by resolves to real test functions, and --ledger CLI works."""
     counts = config.counts_by_kind()
-    assert set(counts.keys()) == {"given", "put in", "interpretation", "borrowed", "found"}
+    assert set(counts.keys()) == {"given", "put in", "interpretation", "numerics", "borrowed", "found"}
     assert sum(counts.values()) == len(config.SETTINGS)
-    assert counts["borrowed"] >= 10
+    assert counts["numerics"] >= 5
+    assert counts["borrowed"] >= 9
     assert counts["found"] >= 1
 
     for s in config.borrowed_laws():
@@ -87,10 +88,10 @@ def test_every_module_using_borrowed_law_lists_it() -> None:
         decl_set = set(declared or ())
 
         required_rules: list[tuple[str, str]] = [
-            ("eigsh", "law_schroedinger"),
+            ("eigsh", "law_the_thread"),
             ("maxent_from_mean", "law_maxent_boltzmann"),
             ("electric_potential", "law_electric_charges"),
-            ("fk_propagate_exact", "law_feynman_kac"),
+            ("fk_propagate_exact", "law_the_thread"),
             ("sorkin_I3", "law_born_rule"),
             ("light_bending", "law_geodesic_metric"),
             ("phase_window_bits", "law_landauer_heat"),

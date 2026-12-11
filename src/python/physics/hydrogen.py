@@ -22,7 +22,7 @@ from . import atom, config, e8, labels, screen, tick
 BORROWED_LAWS: tuple[str, ...] = (
     "law_coulomb_1_over_r",
     "law_electric_charges",
-    "law_schroedinger",
+    "law_the_thread",
     "law_reduced_mass",
 )
 

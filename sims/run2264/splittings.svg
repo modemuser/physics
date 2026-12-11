@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="360" viewBox="0 0 840 360">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>text{font-family:monospace;font-size:11px;fill:#222} .title{font-size:13px;font-weight:bold}</style>
+<text x="20" y="24" class="title">Run 2264: Signed BCC Walkers for Helium Splittings and Lithium</text>
+<rect x="55" y="50" width="340" height="250" fill="#fafafa" stroke="#ccc"/>
+<text x="65" y="68" class="title">Helium 1s2s / 1s2p splittings (R_H)</text>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="378.8,65.8 237.1,116.7 171.6,144.5 136.0,165.3 106.8,162.9"/>
+<circle cx="378.8" cy="65.8" r="3.5" fill="#1f77b4"/>
+<circle cx="237.1" cy="116.7" r="3.5" fill="#1f77b4"/>
+<circle cx="171.6" cy="144.5" r="3.5" fill="#1f77b4"/>
+<circle cx="136.0" cy="165.3" r="3.5" fill="#1f77b4"/>
+<circle cx="106.8" cy="162.9" r="3.5" fill="#1f77b4"/>
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="378.8,293.6 237.1,298.4 171.6,287.0 136.0,291.0 106.8,290.2"/>
+<circle cx="378.8" cy="293.6" r="3.5" fill="#d62728"/>
+<circle cx="237.1" cy="298.4" r="3.5" fill="#d62728"/>
+<circle cx="171.6" cy="287.0" r="3.5" fill="#d62728"/>
+<circle cx="136.0" cy="291.0" r="3.5" fill="#d62728"/>
+<circle cx="106.8" cy="290.2" r="3.5" fill="#d62728"/>
+<circle cx="55.0" cy="208.5" r="4.5" fill="none" stroke="#1f77b4" stroke-width="2"/>
+<circle cx="55.0" cy="270.8" r="4.5" fill="none" stroke="#d62728" stroke-width="2"/>
+<text x="65" y="202.5" fill="#1f77b4">NIST 1s2s=0.0585</text>
+<text x="65" y="264.8" fill="#d62728">NIST 1s2p=0.0187</text>
+<text x="165" y="322">alpha^2 (0 -&gt; 0.04)</text>
+<rect x="455" y="50" width="340" height="250" fill="#fafafa" stroke="#ccc"/>
+<text x="465" y="68" class="title">Lithium IE(Li I) &amp; 2P-2S (eV)</text>
+<polyline fill="none" stroke="#2ca02c" stroke-width="2" points="778.8,131.0 637.1,140.4 536.0,124.4 506.8,137.7"/>
+<circle cx="778.8" cy="131.0" r="3.5" fill="#2ca02c"/>
+<circle cx="637.1" cy="140.4" r="3.5" fill="#2ca02c"/>
+<circle cx="536.0" cy="124.4" r="3.5" fill="#2ca02c"/>
+<circle cx="506.8" cy="137.7" r="3.5" fill="#2ca02c"/>
+<polyline fill="none" stroke="#9467bd" stroke-width="2" points="778.8,207.9 637.1,300.0 536.0,226.7 506.8,219.8"/>
+<circle cx="778.8" cy="207.9" r="3.5" fill="#9467bd"/>
+<circle cx="637.1" cy="300.0" r="3.5" fill="#9467bd"/>
+<circle cx="536.0" cy="226.7" r="3.5" fill="#9467bd"/>
+<circle cx="506.8" cy="219.8" r="3.5" fill="#9467bd"/>
+<circle cx="455.0" cy="150.2" r="4.5" fill="none" stroke="#2ca02c" stroke-width="2"/>
+<circle cx="455.0" cy="248.7" r="4.5" fill="none" stroke="#9467bd" stroke-width="2"/>
+<text x="465" y="144.2" fill="#2ca02c">NIST IE1=5.392 eV</text>
+<text x="465" y="242.7" fill="#9467bd">NIST 2P-2S=1.848 eV</text>
+<text x="565" y="322">alpha^2 (0 -&gt; 0.04)</text>
+</svg>

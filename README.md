@@ -173,12 +173,17 @@ lake build Physics.SpaceTime.FourNullLinks           # the file, with the trunk 
 lake env lean src/lean/Physics/SpaceTime/FourNullLinks.lean   # no output: every proof in the file checked again
 ```
 
-The same lines work either way. When the release has its finished build attached, `tools/get-build.sh` unpacks it and
-`lake build` compiles only what changed since the release. When it has none (or another toolchain), the script says so
-and `lake build` compiles the trunk itself: on the machine where it was measured, about 22 minutes with a peak of
-10.6 GB of memory, once; the file then takes about a minute and 6 GB. Build one module at a time: several heavy modules
-built side by side can exhaust a laptop's memory (`tools/heavy_modules.log` lists the heavy ones;
-`python3 tools/claim.py <id>` flags those a claim depends on).
+The same lines work either way, and `tools/get-build.sh` takes the fast route when it can:
+
+| | Download and disk | Wait | Memory |
+|---|---|---|---|
+| **Fetch our build** (the release has it attached) | Mathlib's 7 GB, and about 10 GB of ours | a minute or two | about 6 GB |
+| **Build it yourself** (no build attached, or another toolchain) | Mathlib's 7 GB only | about half an hour, once | about 11 GB |
+
+Fetched, our build is used as it is, and `lake build` compiles only what changed since the release. Built yourself,
+the trunk takes about 22 minutes (measured, with a peak of 10.6 GB), and every file after it about a minute. Build one
+module at a time: several heavy modules side by side can exhaust a laptop's memory (`tools/heavy_modules.log` lists the
+heavy ones; `python3 tools/claim.py <id>` flags those a claim depends on).
 
 Read the file: `det_G` ($\det G = -3$), `n_orth_E8` (each $n_i$ is perpendicular to $E_8$), `links_gram`
 ($\langle n_i, n_j\rangle = -1$, $\langle n_i, n_i\rangle = 0$), `w_square` ($\langle w, w\rangle = -12$ for

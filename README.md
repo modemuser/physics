@@ -163,21 +163,22 @@ cd sims/run1612 && python3 run.py | grep '^3 '     # about a second; also writes
 The line for $d = 3$ (that is $E_{12}$) shows `'det': -3`, `'signature': [3, 1]`, `'gram_is_I_minus_J': True` and
 `'num_shortest_null': 8` (the four links and their opposites). This is a computation in exact arithmetic, not a proof.
 
-**The proof, in Lean: about half an hour and 11 GB of memory.** Every module of `src/lean/Physics/` imports the trunk
-`Physics.E8.Basic` (the 240 roots as an explicit list), which is not in Mathlib's cache, so the first build of any claim
-builds the trunk once. From the root of the clone:
+**The proof, in Lean: a few minutes, or about half an hour.** Every module of `src/lean/Physics/` imports the trunk
+`Physics.E8.Basic` (the 240 roots as an explicit list), which is not in Mathlib's cache. From the root of the clone:
 
 ```sh
 curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh   # Lean's installer
-lake exe cache get                                   # Mathlib, prebuilt: about 7 GB on disk
-tools/get-build.sh                                   # or ours too: the release's finished build, no hours of compiling
-lake build Physics.SpaceTime.FourNullLinks           # the trunk first, then the file
+tools/get-build.sh                                   # Mathlib prebuilt (about 7 GB), and our build of the last release if it has one
+lake build Physics.SpaceTime.FourNullLinks           # the file, with the trunk if it was not fetched
 lake env lean src/lean/Physics/SpaceTime/FourNullLinks.lean   # no output: every proof in the file checked again
 ```
 
-With `tools/get-build.sh` the trunk and every other file of the last release come prebuilt, and `lake build` compiles only what changed since. Without it: on the machine where it was measured, `Physics.E8.Basic` took about 22 minutes with a peak of 10.6 GB of memory; the file
-itself then takes about a minute and 6 GB. Build one module at a time: several heavy modules built side by side can exhaust a laptop's
-memory (`tools/heavy_modules.log` lists the heavy ones; `python3 tools/claim.py <id>` flags those a claim depends on).
+The same lines work either way. When the release has its finished build attached, `tools/get-build.sh` unpacks it and
+`lake build` compiles only what changed since the release. When it has none (or another toolchain), the script says so
+and `lake build` compiles the trunk itself: on the machine where it was measured, about 22 minutes with a peak of
+10.6 GB of memory, once; the file then takes about a minute and 6 GB. Build one module at a time: several heavy modules
+built side by side can exhaust a laptop's memory (`tools/heavy_modules.log` lists the heavy ones;
+`python3 tools/claim.py <id>` flags those a claim depends on).
 
 Read the file: `det_G` ($\det G = -3$), `n_orth_E8` (each $n_i$ is perpendicular to $E_8$), `links_gram`
 ($\langle n_i, n_j\rangle = -1$, $\langle n_i, n_i\rangle = 0$), `w_square` ($\langle w, w\rangle = -12$ for

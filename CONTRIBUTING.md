@@ -66,9 +66,8 @@ derived is a put-in: never an axiom, always a hypothesis of the theorems that us
 
 ## 6. Building
 
-    lake exe cache get            # once: Mathlib, prebuilt
-    tools/get-build.sh            # once: our own libraries, prebuilt, from the last release (it also runs the line above)
-    lake build                    # the six libraries: minutes after get-build.sh (only what changed), hours without it
+    tools/get-build.sh            # once: Mathlib prebuilt, and our libraries from the last release if it has them attached
+    lake build                    # the six libraries: minutes with our release build (only what changed), hours without it
     lake build Physics.E8.Basic   # one module and what it imports
     tools/build_site.sh           # every page into site/, as GitHub Pages serves it (needs pandoc for the web papers)
 

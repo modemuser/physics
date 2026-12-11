@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="420" viewBox="0 0 920 420">
+<style>text{font-family:monospace;font-size:11px;fill:#222}.title{font-size:13px;font-weight:bold}.axis{stroke:#444;stroke-width:1.2}.grid{stroke:#e5e5e5;stroke-width:1}</style>
+<rect width="920" height="420" fill="#ffffff"/>
+<text x="20" y="24" class="title">Run 2259: Base-layer scaling (continuum M=0.2): machine T_stream vs observer eps_loc</text>
+<text x="65" y="45" class="title">Log10(|quantity|) vs Log10(r)</text>
+<rect x="65" y="55" width="360" height="300" fill="none" stroke="#999"/>
+<line x1="65" y1="298.8" x2="425" y2="298.8" class="grid"/>
+<text x="33" y="302.8">1e-4</text>
+<line x1="65" y1="223.8" x2="425" y2="223.8" class="grid"/>
+<text x="33" y="227.8">1e-2</text>
+<line x1="65" y1="148.8" x2="425" y2="148.8" class="grid"/>
+<text x="33" y="152.8">1e0</text>
+<line x1="65" y1="73.8" x2="425" y2="73.8" class="grid"/>
+<text x="33" y="77.8">1e2</text>
+<line x1="65.0" y1="55" x2="65.0" y2="355" class="grid"/>
+<text x="57.0" y="371">r=4</text>
+<line x1="193.2" y1="55" x2="193.2" y2="355" class="grid"/>
+<text x="185.2" y="371">r=8</text>
+<line x1="321.5" y1="55" x2="321.5" y2="355" class="grid"/>
+<text x="313.5" y="371">r=16</text>
+<line x1="425.0" y1="55" x2="425.0" y2="355" class="grid"/>
+<text x="417.0" y="371">r=28</text>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="65.0,197.5 140.0,204.1 193.2,208.8 234.5,212.5 268.2,215.4 296.8,217.9 321.5,220.1 343.3,222.0 362.8,223.7 380.4,225.3 396.5,226.7 411.3,228.0 425.0,229.2"/>
+<line x1="77" y1="69" x2="97" y2="69" stroke="#1f77b4" stroke-width="2"/>
+<text x="103" y="73">|1/T_stream| = 2 phi (~1/r)</text>
+<polyline fill="none" stroke="#d62728" stroke-width="2" stroke-dasharray="4,3" points="65.0,197.1 140.0,203.9 193.2,208.6 234.5,212.3 268.2,215.3 296.8,217.8 321.5,220.0 343.3,221.9 362.8,223.7 380.4,225.2 396.5,226.7 411.3,228.0 425.0,229.2"/>
+<line x1="77" y1="85" x2="97" y2="85" stroke="#d62728" stroke-width="2" stroke-dasharray="4,3"/>
+<text x="103" y="89">delta_eps_loc / eps (~1/r)</text>
+<polyline fill="none" stroke="#2ca02c" stroke-width="2" points="65.0,100.0 140.0,93.4 193.2,88.7 234.5,85.0 268.2,82.1 296.8,79.6 321.5,77.4 343.3,75.5 362.8,73.8 380.4,72.2 396.5,70.8 411.3,69.5 425.0,68.3"/>
+<line x1="77" y1="101" x2="97" y2="101" stroke="#2ca02c" stroke-width="2"/>
+<text x="103" y="105">|T_stream| (~r)</text>
+<polyline fill="none" stroke="#9467bd" stroke-width="2" points="65.0,291.5 140.0,304.7 193.2,314.1 234.5,321.3 268.2,327.3 296.8,332.3 321.5,336.6 343.3,340.5 362.8,343.9 380.4,347.0 396.5,349.8 411.3,352.5 425.0,354.9"/>
+<line x1="77" y1="117" x2="97" y2="117" stroke="#9467bd" stroke-width="2"/>
+<text x="103" y="121">spread deficit (~1/r^2)</text>
+<text x="505" y="45" class="title">Potentials normalized by -M/r (Newton = 1)</text>
+<rect x="505" y="55" width="385" height="300" fill="none" stroke="#999"/>
+<line x1="505" y1="317.5" x2="890" y2="317.5" class="grid"/>
+<text x="467" y="321.5">0.97</text>
+<line x1="505" y1="205.0" x2="890" y2="205.0" class="grid"/>
+<text x="467" y="209.0">1.00</text>
+<line x1="505" y1="92.5" x2="890" y2="92.5" class="grid"/>
+<text x="467" y="96.5">1.03</text>
+<line x1="505.0" y1="55" x2="505.0" y2="355" class="grid"/>
+<text x="497.0" y="371">r=4</text>
+<line x1="601.2" y1="55" x2="601.2" y2="355" class="grid"/>
+<text x="593.2" y="371">r=10</text>
+<line x1="697.5" y1="55" x2="697.5" y2="355" class="grid"/>
+<text x="689.5" y="371">r=16</text>
+<line x1="793.8" y1="55" x2="793.8" y2="355" class="grid"/>
+<text x="785.8" y="371">r=22</text>
+<line x1="890.0" y1="55" x2="890.0" y2="355" class="grid"/>
+<text x="882.0" y="371">r=28</text>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="505.0,204.2 537.1,204.7 569.2,204.8 601.2,204.9 633.3,204.9 665.4,204.9 697.5,205.0 729.6,205.0 761.7,205.0 793.8,205.0 825.8,205.0 857.9,205.0 890.0,205.0"/>
+<line x1="517" y1="73" x2="537" y2="73" stroke="#1f77b4" stroke-width="2"/>
+<text x="543" y="77">V_slope = ln N = -2 phi (no u^2 term)</text>
+<polyline fill="none" stroke="#2ca02c" stroke-width="2" points="505.0,296.5 537.1,266.5 569.2,251.3 601.2,242.1 633.3,236.0 665.4,231.6 697.5,228.3 729.6,225.7 761.7,223.7 793.8,222.0 825.8,220.6 857.9,219.4 890.0,218.3"/>
+<line x1="517" y1="89" x2="537" y2="89" stroke="#2ca02c" stroke-width="2"/>
+<text x="543" y="93">V_clock = N - 1 (-2u + 2u^2)</text>
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="505.0,108.8 537.1,141.4 569.2,157.5 601.2,167.1 633.3,173.5 665.4,178.0 697.5,181.4 729.6,184.1 761.7,186.2 793.8,187.9 825.8,189.3 857.9,190.5 890.0,191.6"/>
+<line x1="517" y1="105" x2="537" y2="105" stroke="#d62728" stroke-width="2"/>
+<text x="543" y="109">V_price = -(eps_loc/eps - 1) (-2u - 2u^2)</text>
+</svg>

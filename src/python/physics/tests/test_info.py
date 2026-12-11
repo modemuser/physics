@@ -6,7 +6,7 @@ from fractions import Fraction
 
 import numpy as np
 
-from .. import atom, config, gravity, info, screen
+from .. import atom, config, gravity, hinge, info, screen
 
 
 SLOW: list = []
@@ -154,3 +154,87 @@ def test_CRY_NEW_17_base_layer_field_and_gradient():
 
     pot_nu = info.base_layer_potential(K_val=ks, particle="neutrino", eps=1.0, profile="harmonic_bcc", source_strength=0.2)
     assert abs(float(pot_nu["V_free"][0] / pot_bcc["V_free"][0]) - math.log2(20.0) / math.log2(5.0)) < 1e-12
+
+
+def test_CRY_NEW_18_two_sides_stream_temperature_exact():
+    """Verify exact 1/T_stream = dh_nat/domega = ln(alpha/omega) = ln N = -2 phi and strict separation from eps."""
+    # 1. Config holds both sides explicitly and consistency_table distinguishes them
+    assert config.get("stream_temperature_side")["side"] == "machine"
+    assert config.get("observer_price_side")["side"] == "observer"
+    assert config.get("base_field")["window_ticks"] == 30
+    rows = {row["id"]: row for row in info.consistency_table(alpha=6, omega=9)}
+    assert rows["WAL-015/CRY-870"]["side"] == "machine"
+    assert rows["WAL-015/CRY-870"]["serves_single_eps"] is False
+    for obs_id in ("H-027", "CRY-NEW-16", "WAL-015/H-100", "WAL-013/Hinge"):
+        assert rows[obs_id]["side"] == "observer"
+
+    # 2. Exact identity 1/T_stream = dh_nat/domega = ln(alpha/omega) = ln N = -2 phi across u and hinge.from_counts
+    h_step = 1e-7
+    for u_val in (-0.3, 0.0, 0.02, 0.1, 0.25, 0.6):
+        omega = 0.5 * (1.0 + u_val)
+        alpha = 0.5 * (1.0 - u_val)
+        n_val = alpha / omega
+        phi_val = math.atanh(u_val)
+        dh_domega = (info.binary_entropy(omega + h_step, "nat") - info.binary_entropy(omega - h_step, "nat")) / (2.0 * h_step)
+        with config.override(base_field={"profile": "flat", "alpha": alpha, "omega": omega, "source_strength": 0.2, "window_ticks": 30}):
+            stats = info.base_layer_statistics()
+            m = stats["machine"]
+            assert abs(m["inv_T_stream"] - math.log(alpha / omega)) < 1e-15
+            assert abs(m["inv_T_stream"] - math.log(n_val)) < 1e-15
+            assert abs(m["inv_T_stream"] - (-2.0 * phi_val)) < 1e-14
+            assert abs(m["inv_T_stream"] - (-2.0 * m["phi"])) < 1e-14
+            assert abs(m["inv_T_stream"] - dh_domega) < 1e-9
+            assert abs(m["spread"] - alpha * omega) < 1e-15
+
+    # Match against hinge.from_counts (6 even, 9 odd => alpha=6/15, omega=9/15, N=2/3 < 1, T_stream < 0)
+    hg = hinge.from_counts(6, 9)
+    with config.override(base_field={"profile": "flat", "alpha": float(hg.alpha), "omega": float(hg.omega), "source_strength": 0.2, "window_ticks": 30}):
+        inv_t_hg = info.stream_inv_temperature()
+        t_hg = info.stream_temperature()
+        assert abs(inv_t_hg - math.log(float(hg.N))) < 1e-15
+        assert abs(inv_t_hg - (-2.0 * hg.phi)) < 1e-14
+        assert t_hg < 0.0
+        assert abs(t_hg - 1.0 / inv_t_hg) < 1e-14
+
+    # 3. Flat space gives T_stream = inf; near a body N < 1 gives omega > alpha and T_stream < 0
+    assert info.stream_inv_temperature(profile="flat") == 0.0
+    assert math.isinf(info.stream_temperature(profile="flat"))
+
+    r_arr = np.arange(8.0, 29.0, 2.0)
+    st_cont = info.base_layer_statistics(r=r_arr, eps=1.0, profile="harmonic_continuum", source_strength=0.2)
+    mach = st_cont["machine"]
+    obs = st_cont["observer"]
+    assert np.all(mach["N"] < 1.0)
+    assert np.all(mach["omega"] > mach["alpha"])
+    assert np.all(mach["phi"] > 0.0)
+    assert np.all(mach["T_stream"] < 0.0)
+    assert np.allclose(mach["inv_T_stream"], -2.0 * mach["phi"], atol=1e-15)
+    assert np.allclose(obs["eps_loc"], 1.0 / mach["N"], atol=1e-15)
+
+    # 4. Strict separation: changing observer eps moves eps_loc linearly and leaves machine side invariant
+    st_scaled = info.base_layer_statistics(r=r_arr, eps=3.7, profile="harmonic_continuum", source_strength=0.2)
+    for key in ("alpha", "omega", "u", "N", "phi", "spread", "h_nat", "h_bit", "inv_T_stream", "T_stream"):
+        assert np.allclose(st_scaled["machine"][key], mach[key], atol=1e-15, rtol=1e-15)
+    assert np.allclose(st_scaled["observer"]["eps_loc"], 3.7 * obs["eps_loc"], atol=1e-14)
+
+    # 5. Radial scaling: 1-N, phi, -1/T_stream, delta_eps_loc ~ 1/r; |T_stream| ~ r; spread deficit ~ 1/r^2
+    log_r = np.log(r_arr)
+    slope_one_minus_n = float(np.polyfit(log_r, np.log(1.0 - mach["N"]), 1)[0])
+    slope_phi = float(np.polyfit(log_r, np.log(mach["phi"]), 1)[0])
+    slope_inv_t = float(np.polyfit(log_r, np.log(-mach["inv_T_stream"]), 1)[0])
+    slope_deps = float(np.polyfit(log_r, np.log(obs["delta_eps_loc"]), 1)[0])
+    slope_t = float(np.polyfit(log_r, np.log(-mach["T_stream"]), 1)[0])
+    slope_spread_def = float(np.polyfit(log_r, np.log(0.25 - mach["spread"]), 1)[0])
+    assert -1.06 < slope_one_minus_n < -0.95
+    assert -1.02 < slope_phi < -0.98
+    assert -1.02 < slope_inv_t < -0.98
+    assert -1.06 < slope_deps < -0.95
+    assert 0.98 < slope_t < 1.02
+    assert -2.02 < slope_spread_def < -1.98
+
+    # 6. Sharp 0/1 stream sampling reproduces mean omega and Bernoulli spread alpha*omega/B
+    sim = info.simulate_stream_window(alpha=0.45, omega=0.55, window_ticks=30, n_windows=4000, seed=42)
+    assert abs(sim["mean_omega_hat"] - 0.55) < 0.01
+    assert abs(sim["mean_spread_unbiased"] - 0.45 * 0.55) < 0.01
+    assert abs(sim["empirical_window_var"] - (0.45 * 0.55) / 30.0) < 0.001
+

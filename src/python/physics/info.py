@@ -441,6 +441,7 @@ def consistency_table(
     rows = [
         {
             "id": "H-027",
+            "side": "observer",
             "name": "Landauer erasure bound (BOT-269, CRY-1376)",
             "eps_formula": "eps = k_B T ln 2 (given)",
             "eps_value": rate,
@@ -449,6 +450,7 @@ def consistency_table(
         },
         {
             "id": "CRY-NEW-16",
+            "side": "observer",
             "name": "Screen Jaynes phase bath (info.py)",
             "eps_formula": "eps (given in config)",
             "eps_value": rate,
@@ -457,6 +459,7 @@ def consistency_table(
         },
         {
             "id": "WAL-015/H-100",
+            "side": "observer",
             "name": "Weight 2: Tolman walker crowd e^(-E N / T_inf) (CRY-858, CRY-111)",
             "eps_formula": "eps_inf = eps; eps_loc = eps * (omega/alpha) = eps / N",
             "eps_value": rate / n_f,
@@ -465,6 +468,7 @@ def consistency_table(
         },
         {
             "id": "WAL-013/Hinge",
+            "side": "observer",
             "name": "Hinge clock ratio omega/alpha = 1/N (CRY-640, CRY-858)",
             "eps_formula": "dimensionless multiplier omega/alpha = 1/N",
             "eps_value": 1.0 / n_f,
@@ -473,6 +477,7 @@ def consistency_table(
         },
         {
             "id": "H-028",
+            "side": "observer",
             "name": "Horizon first law T_H = 1/(8 pi M) (CRY-791, CRY-739, CRY-858)",
             "eps_formula": "ln(2) / (8 pi M)",
             "eps_value": eps_hawking,
@@ -481,14 +486,16 @@ def consistency_table(
         },
         {
             "id": "WAL-015/CRY-870",
-            "name": "Weight 1: Tick crowd 1/T_c = ln(alpha/omega) = ln N (CRY-858, CRY-1326, CRY-1397)",
-            "eps_formula": "ln(2) / ln(alpha/omega) = 1 / log2(N)",
+            "side": "machine",
+            "name": "Weight 1: Tick crowd 1/T_stream = dh_nat/domega = ln(alpha/omega) = ln N = -2 phi (CRY-858, CRY-1326, CRY-1397)",
+            "eps_formula": "1/T_stream = ln(alpha/omega) = ln N = -2 phi (machine side)",
             "eps_value": eps_tick,
             "serves_single_eps": False,
-            "note": "Incompatible with single eps: equals the dimensionless potential 2 phi (inf in flat space, negative for omega > alpha, 1 at omega = 1/3); not a thermal matter temperature.",
+            "note": "Machine base-layer Shannon slope temperature (NOT discarded): infinite in flat space (alpha=omega); negative near a body where N < 1 (omega > alpha, inverted population; lead, not a result). Distinct from observer-side bit price eps_loc = eps * omega/alpha.",
         },
         {
             "id": "CRY-1370/1376",
+            "side": "observer",
             "name": "Mark heat per bit (E_in / ln 2 vs eps)",
             "eps_formula": "E_in (if set equal to eps, matches)",
             "eps_value": e_mark,
@@ -622,3 +629,165 @@ def base_layer_potential(
         "V_write": h_bits * delta_eps,
         "V_gravity_unit": N - 1.0,
     }
+
+
+# ---- 6. Machine base layer (sharp 0/1 stream) vs observer statistics --------------------------
+
+def _format_scalar_or_array(x, ref):
+    return float(x) if np.ndim(ref) == 0 else x
+
+
+def binary_entropy(omega: Sequence[float] | np.ndarray | float, unit: str = "nat"):
+    """Binary Shannon entropy h(omega) = -omega ln(omega) - (1-omega) ln(1-omega), in nats or bits."""
+    w = np.asarray(omega, dtype=np.float64)
+    if np.any((w < 0.0) | (w > 1.0)):
+        raise ValueError("binary_entropy requires 0 <= omega <= 1")
+    safe = np.where((w > 0.0) & (w < 1.0), w, 0.5)
+    h_nat = np.where(
+        (w > 0.0) & (w < 1.0),
+        -safe * np.log(safe) - (1.0 - safe) * np.log(1.0 - safe),
+        0.0,
+    )
+    if unit == "nat":
+        return _format_scalar_or_array(h_nat, w)
+    if unit == "bit":
+        return _format_scalar_or_array(h_nat / math.log(2.0), w)
+    raise ValueError(f"Unknown entropy unit: {unit!r} (expected 'nat' or 'bit')")
+
+
+def stream_spread(
+    r: Sequence[float] | np.ndarray | float | None = None,
+    K_val: Sequence[float] | np.ndarray | float | None = None,
+    profile: str | None = None,
+    source_strength: float | None = None,
+):
+    """Per-tick Bernoulli spread alpha * omega = (1 - u^2)/4 of the sharp 0/1 base-layer stream."""
+    alpha, omega = base_shares(r=r, K_val=K_val, profile=profile, source_strength=source_strength)
+    return alpha * omega
+
+
+def stream_phi(
+    r: Sequence[float] | np.ndarray | float | None = None,
+    K_val: Sequence[float] | np.ndarray | float | None = None,
+    profile: str | None = None,
+    source_strength: float | None = None,
+):
+    """Base-layer rapidity phi = atanh(omega - alpha) = 0.5 * ln(omega / alpha) = -0.5 * ln N."""
+    alpha, omega = base_shares(r=r, K_val=K_val, profile=profile, source_strength=source_strength)
+    phi = 0.5 * np.log(np.asarray(omega, dtype=np.float64) / np.asarray(alpha, dtype=np.float64))
+    return _format_scalar_or_array(phi, alpha)
+
+
+def stream_inv_temperature(
+    r: Sequence[float] | np.ndarray | float | None = None,
+    K_val: Sequence[float] | np.ndarray | float | None = None,
+    profile: str | None = None,
+    source_strength: float | None = None,
+):
+    """Machine-side inverse stream temperature 1/T_stream = dh_nat/domega = ln(alpha/omega) = ln N = -2*phi."""
+    alpha, omega = base_shares(r=r, K_val=K_val, profile=profile, source_strength=source_strength)
+    inv_t = np.log(np.asarray(alpha, dtype=np.float64) / np.asarray(omega, dtype=np.float64))
+    return _format_scalar_or_array(inv_t, alpha)
+
+
+def stream_temperature(
+    r: Sequence[float] | np.ndarray | float | None = None,
+    K_val: Sequence[float] | np.ndarray | float | None = None,
+    profile: str | None = None,
+    source_strength: float | None = None,
+):
+    """Machine-side stream temperature T_stream = 1 / ln(alpha/omega) = -1 / (2*phi).
+
+    Infinite in flat space (alpha = omega); negative near a body where N < 1 (omega > alpha,
+    an inverted population; noted as a lead, not a result). Independent of observer unit eps.
+    """
+    inv_t = np.asarray(
+        stream_inv_temperature(r=r, K_val=K_val, profile=profile, source_strength=source_strength),
+        dtype=np.float64,
+    )
+    t_val = np.where(inv_t == 0.0, np.inf, 1.0 / np.where(inv_t == 0.0, 1.0, inv_t))
+    return _format_scalar_or_array(t_val, inv_t)
+
+
+def simulate_stream_window(
+    alpha: float,
+    omega: float,
+    window_ticks: int | None = None,
+    n_windows: int = 1000,
+    seed: int = 0,
+) -> dict:
+    """Simulate a sharp 0/1 tick stream of length window_ticks and measure observer window statistics."""
+    if abs(alpha + omega - 1.0) > 1e-12 or alpha <= 0.0 or omega <= 0.0:
+        raise ValueError(f"Require 0 < alpha, omega < 1 with alpha + omega = 1, got {alpha}, {omega}")
+    B = int(config.get("base_field").get("window_ticks", 30)) if window_ticks is None else int(window_ticks)
+    if B < 2 or n_windows < 1:
+        raise ValueError("window_ticks must be >= 2 and n_windows >= 1")
+    rng = np.random.default_rng(seed)
+    ticks = (rng.random((n_windows, B)) < float(omega)).astype(np.float64)
+    w_hat = ticks.mean(axis=1)
+    a_hat = 1.0 - w_hat
+    spread_raw = np.mean(a_hat * w_hat)
+    spread_unbiased = spread_raw * (B / (B - 1.0))
+    return {
+        "window_ticks": B,
+        "n_windows": int(n_windows),
+        "seed": int(seed),
+        "exact_omega": float(omega),
+        "exact_alpha": float(alpha),
+        "exact_spread": float(alpha * omega),
+        "exact_window_var": float((alpha * omega) / B),
+        "mean_omega_hat": float(np.mean(w_hat)),
+        "mean_alpha_hat": float(np.mean(a_hat)),
+        "empirical_window_var": float(np.var(w_hat, ddof=1)) if n_windows > 1 else 0.0,
+        "mean_spread_raw": float(spread_raw),
+        "mean_spread_unbiased": float(spread_unbiased),
+        "exact_inv_T_stream": float(math.log(alpha / omega)),
+    }
+
+
+def base_layer_statistics(
+    r: Sequence[float] | np.ndarray | float | None = None,
+    K_val: Sequence[float] | np.ndarray | float | None = None,
+    eps: float | None = None,
+    profile: str | None = None,
+    source_strength: float | None = None,
+    window_ticks: int | None = None,
+) -> dict:
+    """Return machine-side sharp stream quantities separately from observer-side window statistics and price."""
+    rate = float(config.get("eps")) if eps is None else float(eps)
+    B = int(config.get("base_field").get("window_ticks", 30)) if window_ticks is None else int(window_ticks)
+    alpha, omega = base_shares(r=r, K_val=K_val, profile=profile, source_strength=source_strength)
+    alpha_arr = np.asarray(alpha, dtype=np.float64)
+    omega_arr = np.asarray(omega, dtype=np.float64)
+    n_arr = alpha_arr / omega_arr
+    phi_arr = 0.5 * np.log(omega_arr / alpha_arr)
+    inv_t_arr = np.log(n_arr)
+    t_arr = np.where(inv_t_arr == 0.0, np.inf, 1.0 / np.where(inv_t_arr == 0.0, 1.0, inv_t_arr))
+    spread_arr = alpha_arr * omega_arr
+    h_nat = binary_entropy(omega, unit="nat")
+    h_bit = binary_entropy(omega, unit="bit")
+    eps_loc_arr = rate * (omega_arr / alpha_arr)
+    return {
+        "machine": {
+            "alpha": alpha,
+            "omega": omega,
+            "u": _format_scalar_or_array(omega_arr - alpha_arr, alpha_arr),
+            "N": _format_scalar_or_array(n_arr, alpha_arr),
+            "phi": _format_scalar_or_array(phi_arr, alpha_arr),
+            "spread": _format_scalar_or_array(spread_arr, alpha_arr),
+            "h_nat": h_nat,
+            "h_bit": h_bit,
+            "inv_T_stream": _format_scalar_or_array(inv_t_arr, alpha_arr),
+            "T_stream": _format_scalar_or_array(t_arr, alpha_arr),
+            "near_body_note": "T_stream < 0 when N < 1 (omega > alpha, inverted population; lead, not a result); T_stream = inf in flat space.",
+        },
+        "observer": {
+            "eps": rate,
+            "window_ticks": B,
+            "window_mean_omega": omega,
+            "window_var_omega": _format_scalar_or_array(spread_arr / B, alpha_arr),
+            "eps_loc": _format_scalar_or_array(eps_loc_arr, alpha_arr),
+            "delta_eps_loc": _format_scalar_or_array(eps_loc_arr - rate, alpha_arr),
+        },
+    }
+

@@ -21,6 +21,12 @@ from numpy.typing import NDArray
 
 from . import config, dictionary, e8, labels, screen
 
+BORROWED_LAWS: tuple[str, ...] = (
+    "law_electric_charges",
+    "law_maxent_boltzmann",
+    "law_landauer_heat",
+)
+
 
 # ---- 1. Shannon entropy in bits, heat, and first law -------------------------------------------
 

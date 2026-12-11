@@ -21,6 +21,11 @@ from numpy.typing import NDArray
 
 from . import config, e8, info, labels, quantum, screen, spacetime, tick
 
+BORROWED_LAWS: tuple[str, ...] = (
+    "law_electric_charges",
+    "law_born_rule",
+)
+
 Fr = Fraction
 
 

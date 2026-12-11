@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760">
+<rect width="100%" height="100%" fill="#0f1419"/>
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", monospace; fill: #e6edf3; }
+.title { font-size: 18px; font-weight: 700; }
+.sub { font-size: 13px; font-weight: 600; fill: #9ecbff; }
+.lbl { font-size: 11px; fill: #c9d1d9; }
+.muted { font-size: 10px; fill: #8b949e; }
+.axis { stroke: #444c56; stroke-width: 1; }
+.grid { stroke: #22272e; stroke-width: 1; stroke-dasharray: 2,3; }
+</style>
+<text x="24" y="30" class="title">Run 2263: Feynman-Kac Atom, Wick Rotation, Signed 2p, and Helium (alpha=0.25, L=40)</text>
+<rect x="24" y="50" width="520" height="320" rx="8" fill="#161b22" stroke="#30363d"/>
+<text x="40" y="72" class="sub">1. Feynman-Kac 1s vs net Coulomb 1s (log10 p per site)</text>
+<line x1="70" y1="317.0" x2="525" y2="317.0" class="grid"/>
+<text x="62" y="321.0" text-anchor="end" class="muted">1e-4</text>
+<line x1="70" y1="252.2" x2="525" y2="252.2" class="grid"/>
+<text x="62" y="256.2" text-anchor="end" class="muted">1e-3</text>
+<line x1="70" y1="187.3" x2="525" y2="187.3" class="grid"/>
+<text x="62" y="191.3" text-anchor="end" class="muted">1e-2</text>
+<line x1="70" y1="122.4" x2="525" y2="122.4" class="grid"/>
+<text x="62" y="126.4" text-anchor="end" class="muted">1e-1</text>
+<line x1="70" y1="90" x2="70" y2="330" class="axis"/>
+<line x1="70" y1="330" x2="525" y2="330" class="axis"/>
+<polyline fill="none" stroke="#3fb950" stroke-width="2.5" points="70.0,146.4 209.3,180.4 230.9,189.2 297.5,201.8 336.8,211.4 348.6,212.3 391.7,223.5 420.6,228.0 429.7,230.6 464.0,237.2 487.9,242.9 525.0,249.4"/>
+<polyline fill="none" stroke="#58a6ff" stroke-width="2.0" stroke-dasharray="5,3" points="70.0,111.9 209.3,166.7 230.9,181.1 297.5,197.5 336.8,210.6 348.6,211.1 391.7,226.4 420.6,231.4 429.7,235.1 464.0,243.1 487.9,250.4 525.0,258.1"/>
+<text x="300" y="110" class="lbl">FK vs net 1s overlap = 0.96489</text>
+<text x="300" y="128" class="lbl">FK vs H_FK overlap   = 0.998310</text>
+<rect x="564" y="50" width="532" height="320" rx="8" fill="#161b22" stroke="#30363d"/>
+<text x="580" y="72" class="sub">2. Quarter turn (Wick rotation) &amp; Walk G(x) convergence</text>
+<text x="585" y="104" class="lbl">1s  : E_imag=-0.038380 | E_real=-0.038355 | diff=2.5e-05</text>
+<text x="585" y="128" class="lbl">2s  : E_imag=-0.011933 | E_real=-0.011930 | diff=2.8e-06</text>
+<text x="585" y="152" class="lbl">2p_a: E_imag=-0.004829 | E_real=-0.004829 | diff=3.7e-08</text>
+<text x="585" y="176" class="lbl">2p_b: E_imag=-0.004829 | E_real=-0.004829 | diff=3.7e-08</text>
+<text x="585" y="200" class="lbl">2p_c: E_imag=-0.004829 | E_real=-0.004829 | diff=3.7e-08</text>
+<line x1="585" y1="226" x2="1075" y2="226" class="grid"/>
+<text x="585" y="248" class="lbl">Walk G(0)=2.188451 vs pi*K(0)=2.188451 (rel diff=2.13e-15)</text>
+<text x="585" y="270" class="muted">N=  30: G(0)=2.13543, rel_err=2.18e+00, far r*G=1.0084</text>
+<text x="585" y="288" class="muted">N= 100: G(0)=2.17634, rel_err=1.35e+00, far r*G=1.0026</text>
+<text x="585" y="306" class="muted">N= 300: G(0)=2.18447, rel_err=7.14e-01, far r*G=1.0010</text>
+<text x="585" y="324" class="muted">N=1000: G(0)=2.18493, rel_err=6.49e-01, far r*G=1.0009</text>
+<text x="585" y="342" class="muted">N=4000: G(0)=2.18493, rel_err=6.49e-01, far r*G=1.0009</text>
+<rect x="24" y="390" width="520" height="340" rx="8" fill="#161b22" stroke="#30363d"/>
+<text x="40" y="414" class="sub">3. Sign source: {a, -a} inversion gives 2p; u2 flip does not</text>
+<text x="200" y="452" text-anchor="end" class="lbl">{a,-a} 2p_x vs net 2p</text>
+<rect x="210" y="440" width="259.9" height="16" rx="3" fill="#3fb950"/>
+<text x="478" y="452" class="lbl">0.9998</text>
+<text x="200" y="488" text-anchor="end" class="lbl">{a,-a} 2p_y vs net 2p</text>
+<rect x="210" y="476" width="259.9" height="16" rx="3" fill="#3fb950"/>
+<text x="478" y="488" class="lbl">0.9998</text>
+<text x="200" y="524" text-anchor="end" class="lbl">{a,-a} 2p_z vs net 2p</text>
+<rect x="210" y="512" width="259.9" height="16" rx="3" fill="#3fb950"/>
+<text x="478" y="524" class="lbl">0.9998</text>
+<text x="200" y="560" text-anchor="end" class="lbl">u2 global flip vs 2p</text>
+<rect x="210" y="548" width="0.0" height="16" rx="3" fill="#f85149"/>
+<text x="478" y="560" class="lbl">0.0000</text>
+<text x="200" y="596" text-anchor="end" class="lbl">u2 global flip vs 1s</text>
+<rect x="210" y="584" width="259.6" height="16" rx="3" fill="#58a6ff"/>
+<text x="478" y="596" class="lbl">0.9983</text>
+<text x="200" y="632" text-anchor="end" class="lbl">u2 per-hop vs stag 1s</text>
+<rect x="210" y="620" width="259.6" height="16" rx="3" fill="#a371f7"/>
+<text x="478" y="632" class="lbl">0.9983</text>
+<text x="40" y="676" class="muted">2s:2p ratio = 2.471 (L=40) -> 1.280 (L=64); continuum = 1.000</text>
+<rect x="564" y="390" width="532" height="340" rx="8" fill="#161b22" stroke="#30363d"/>
+<text x="580" y="414" class="sub">4. Helium: two signed walkers vs NIST He I / He II</text>
+<text x="585" y="446" class="lbl">NIST He I  = 24.587389 eV | He II = 54.417766 eV</text>
+<text x="585" y="474" class="lbl">NIST ratios: B_tot/B_H = 5.8099 | IE(He I)/IE(He II) = 0.4518</text>
+<text x="585" y="502" class="lbl">Exact L=16 (alpha=0.25): E_sing = -0.36820, E_trip = -0.31380</text>
+<text x="585" y="530" class="lbl">  1s^2 antisym norm = 0.0e+00, triplet diag = 0.0e+00</text>
+<text x="585" y="558" class="lbl">  Coulomb hole P(x1=x2)/uncorr = 0.5028</text>
+<text x="585" y="586" class="lbl">  B_tot/B_H = 7.6568, IE(He I)/IE(He II) = 0.2544</text>
+<text x="585" y="614" class="lbl">DMC L=32 (alpha=0.125): E_He = -0.06008 (-3.845 Ha)</text>
+<text x="585" y="642" class="lbl">  B_tot/B_H = 5.4120, IE(He I)/IE(He II) = 0.5578</text>
+</svg>

@@ -29,6 +29,8 @@ from . import config
 from .e8 import CARTAN, ROOTS, exact_inverse, inner
 from .tick import day_vector, tick_matrix
 
+BORROWED_LAWS: tuple[str, ...] = ("law_landauer_heat",)
+
 
 def _order() -> tuple[int, ...]:
     return tuple(int(x) for x in config.get("reflection_order"))

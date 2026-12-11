@@ -13,6 +13,8 @@ from typing import Any
 import numpy as np
 from numpy.typing import NDArray
 
+BORROWED_LAWS: tuple[str, ...] = ("law_born_rule",)
+
 J: NDArray[np.float64] = np.array([[0., -1.], [1., 0.]], dtype=np.float64)
 Zp: NDArray[np.float64] = np.array([[1., 0.], [0., -1.]], dtype=np.float64)
 PSI: NDArray[np.float64] = np.array([1., 0., 0., 1.], dtype=np.float64) / math.sqrt(2)

@@ -17,6 +17,8 @@ import numpy as np
 
 from .hinge import alpha_omega_from_u, clock as _clock, ruler as _ruler
 
+BORROWED_LAWS: tuple[str, ...] = ("law_geodesic_metric",)
+
 
 def u_of(M: Fraction, rho: Fraction) -> Fraction:
     """u = M / (2 rho)."""

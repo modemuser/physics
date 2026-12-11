@@ -16,6 +16,8 @@ import math
 from fractions import Fraction
 from math import comb
 
+BORROWED_LAWS: tuple[str, ...] = ("law_geodesic_metric",)
+
 
 def own_time_rate(N: Fraction) -> Fraction:
     """d tau / dt = N."""

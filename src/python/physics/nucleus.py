@@ -25,6 +25,8 @@ from typing import Callable
 import numpy as np
 from numpy.typing import NDArray
 
+BORROWED_LAWS: tuple[str, ...] = ("law_nuclear_cluster_formula",)
+
 HE4 = 28.296      # MeV, measured binding of helium-4: one unit
 DEUTERON = 2.224  # MeV, measured binding of the deuteron
 PAIR = 5.2800     # MeV for a touching pair of units (fitted)

@@ -18,7 +18,7 @@ from collections import Counter
 from types import ModuleType
 from typing import Callable, cast
 
-from . import registry, test_atom, test_boltzmann, test_established, test_hydrogen, test_info, test_laws, test_paper, test_pipeline, test_screen
+from . import registry, test_atom, test_boltzmann, test_config, test_established, test_fk, test_hydrogen, test_info, test_laws, test_paper, test_pipeline, test_screen
 
 
 def _id(name: str) -> str:
@@ -67,6 +67,8 @@ def main() -> int:
     run_module(test_pipeline, "pipeline", results)
     run_module(test_hydrogen, "hydrogen", results)
     run_module(test_boltzmann, "boltzmann", results)
+    run_module(test_fk, "fk", results)
+    run_module(test_config, "config", results)
     run_module(test_atom, "atom", results)
 
     dia = registry.established()

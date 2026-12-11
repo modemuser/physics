@@ -28,6 +28,14 @@ from numpy.typing import NDArray
 
 from . import config, info, labels, pipeline, screen
 
+BORROWED_LAWS: tuple[str, ...] = (
+    "law_coulomb_1_over_r",
+    "law_electric_charges",
+    "law_schroedinger",
+    "law_born_rule",
+    "law_reduced_mass",
+)
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.abspath(os.path.join(HERE, '..', '..', '..', 'registry', 'data'))
 

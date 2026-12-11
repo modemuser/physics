@@ -1,0 +1,108 @@
+"""Tests for physics.config ledger (given, put in, interpretation, borrowed, found) and module enforcement.
+
+Run directly: .venv/bin/python -m physics.tests.test_config
+"""
+from __future__ import annotations
+
+import ast
+import importlib
+from pathlib import Path
+import subprocess
+import sys
+
+from .. import config
+
+SLOW: list[str] = []
+
+
+def test_config_ledger_kinds_and_cli() -> None:
+    """All 5 ledger kinds validate, found_by resolves to real test functions, and --ledger CLI works."""
+    counts = config.counts_by_kind()
+    assert set(counts.keys()) == {"given", "put in", "interpretation", "borrowed", "found"}
+    assert sum(counts.values()) == len(config.SETTINGS)
+    assert counts["borrowed"] >= 10
+    assert counts["found"] >= 1
+
+    for s in config.borrowed_laws():
+        assert s.kind == "borrowed"
+        assert len(s.to_find.strip()) > 10, s.name
+        assert len(s.used_by) >= 1, s.name
+
+    for s in config.found_laws():
+        assert s.kind == "found"
+        assert "." in s.found_by, s.found_by
+        mod_short, fn_name = s.found_by.split(".", 1)
+        mod = importlib.import_module(f"physics.tests.{mod_short}")
+        fn = getattr(mod, fn_name)
+        assert callable(fn)
+
+    proc = subprocess.run(
+        [sys.executable, "-m", "physics.config", "--ledger"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc.returncode == 0, proc.stderr
+    assert "Counts by kind:" in proc.stdout
+    assert "Borrowed laws" in proc.stdout
+    assert "to_find :" in proc.stdout
+    assert "Found laws" in proc.stdout
+
+
+def test_every_module_using_borrowed_law_lists_it() -> None:
+    """Every physics module referencing or using a borrowed/found law declares matching BORROWED_LAWS."""
+    pkg_dir = Path(config.__file__).resolve().parent
+    law_entries = [s for s in config.SETTINGS.values() if s.kind in ("borrowed", "found")]
+
+    expected_by_mod: dict[str, set[str]] = {}
+    for s in law_entries:
+        for ref in s.used_by:
+            mod_name = ref.split(".", 1)[0]
+            expected_by_mod.setdefault(mod_name, set()).add(s.name)
+
+    py_files = sorted(p for p in pkg_dir.glob("*.py") if p.name != "__init__.py")
+    for p in py_files:
+        mod_name = p.stem
+        mod = importlib.import_module(f"physics.{mod_name}")
+        declared = getattr(mod, "BORROWED_LAWS", None)
+        expected = expected_by_mod.get(mod_name, set())
+        if expected:
+            assert declared is not None, f"physics.{mod_name} uses {sorted(expected)} but has no BORROWED_LAWS"
+            assert set(declared) == expected, (
+                f"physics.{mod_name}.BORROWED_LAWS={set(declared)} != expected {expected}"
+            )
+        elif declared is not None:
+            assert len(declared) == 0, f"physics.{mod_name} declares {declared} not listed in config"
+
+        # Source/AST audit: concrete calls/definitions of borrowed physics must be declared
+        src = p.read_text(encoding="utf-8")
+        tree = ast.parse(src, filename=str(p))
+        names_in_ast = {
+            node.id for node in ast.walk(tree) if isinstance(node, ast.Name)
+        } | {
+            node.attr for node in ast.walk(tree) if isinstance(node, ast.Attribute)
+        } | {
+            node.name for node in ast.walk(tree) if isinstance(node, ast.FunctionDef)
+        }
+        decl_set = set(declared or ())
+
+        required_rules: list[tuple[str, str]] = [
+            ("eigsh", "law_schroedinger"),
+            ("maxent_from_mean", "law_maxent_boltzmann"),
+            ("electric_potential", "law_electric_charges"),
+            ("fk_propagate_exact", "law_feynman_kac"),
+            ("sorkin_I3", "law_born_rule"),
+            ("light_bending", "law_geodesic_metric"),
+            ("phase_window_bits", "law_landauer_heat"),
+        ]
+        for sym, law_name in required_rules:
+            if sym in names_in_ast and mod_name != "config":
+                assert law_name in decl_set, (
+                    f"physics.{mod_name} references {sym!r} but omits {law_name!r} from BORROWED_LAWS"
+                )
+
+
+if __name__ == "__main__":
+    for name in sorted(n for n in globals() if n.startswith("test_")):
+        globals()[name]()
+        print(f"ok  {name}")

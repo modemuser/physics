@@ -1,15 +1,19 @@
-"""Single settings file for every given quantity, put-in, and interpretation across `physics`.
+"""Single settings file for every given quantity, put-in, interpretation, borrowed law, and found law across `physics`.
 
-Each entry is a `Setting(name, value, meaning, kind, used_by)` where `kind` is one of:
+Each entry is a `Setting(name, value, meaning, kind, used_by, to_find="", found_by="")` where `kind` is one of:
   - 'given': external scale or exchange rate taken as input (e.g. eps = k T ln 2, heat per Shannon bit);
   - 'put in': numerical or structural choice not yet derived from E8 (e.g. a_B, g, mass_angle, reflection_order);
-  - 'interpretation': physical reading of mathematical objects (e.g. electron = -chi, entropic_constraint).
+  - 'interpretation': physical reading of mathematical objects (e.g. electron = -chi, entropic_constraint);
+  - 'borrowed': textbook law or method the code uses but the structure has not yet given (carries `to_find`);
+  - 'found': previously borrowed law now shown to come out of the structure (carries `found_by` test reference).
 
 Modules read from `config.get(name)` rather than duplicating constants. Use `config.override(**kwargs)`
 or `config.set(name, value)` to vary any entry and watch downstream calculations move.
+Run `python -m physics.config --ledger` for counts by kind and the borrowed-law ledger.
 """
 from __future__ import annotations
 
+import argparse
 import copy
 import math
 from contextlib import contextmanager
@@ -22,11 +26,13 @@ class Setting:
     name: str
     value: Any
     meaning: str
-    kind: str  # 'given', 'put in', 'interpretation'
+    kind: str  # 'given', 'put in', 'interpretation', 'borrowed', 'found'
     used_by: tuple[str, ...]
+    to_find: str = ""
+    found_by: str = ""
 
 
-_VALID_KINDS = ("given", "put in", "interpretation")
+_VALID_KINDS = ("given", "put in", "interpretation", "borrowed", "found")
 
 
 def _make_defaults() -> dict[str, Setting]:
@@ -326,9 +332,181 @@ def _make_defaults() -> dict[str, Setting]:
             kind="interpretation",
             used_by=("boltzmann.jaynes_2p_candidates",),
         ),
+        Setting(
+            name="fk_alpha",
+            value=0.25,
+            meaning="Single put-in attraction strength alpha in V(x) = alpha * q1 * q2 * G(x) (corresponding to a_B = 1/alpha = 4.0 links)",
+            kind="put in",
+            used_by=("fk.coulomb_potential", "fk.run_feynman_kac_1s", "fk.wick_rotation_check", "fk.signed_2p_and_u2_test", "fk.helium_two_walker"),
+        ),
+        Setting(
+            name="fk_dtau",
+            value=0.25,
+            meaning="Default imaginary-time step dtau for Feynman-Kac propagation on the four null links",
+            kind="put in",
+            used_by=("fk.run_feynman_kac_1s", "fk.signed_2p_and_u2_test", "fk.helium_two_walker"),
+        ),
+        Setting(
+            name="fk_box_L",
+            value=40,
+            meaning="Default periodic BCC box side L for single-electron Feynman-Kac runs",
+            kind="put in",
+            used_by=("fk.run_feynman_kac_1s", "fk.signed_2p_and_u2_test"),
+        ),
+        Setting(
+            name="fk_sign_source",
+            value="chronon_pair",
+            meaning="Source of walker sign for excited/antisymmetric states: 'chronon_pair' ({a, -a} spatial inversion) or 'u2_tick_flip' (period-2 u2 flip)",
+            kind="interpretation",
+            used_by=("fk.signed_2p_and_u2_test",),
+        ),
+        # ---- Borrowed & Found Law Ledger ----
+        Setting(
+            name="law_coulomb_1_over_r",
+            value="G(x) ~ 1/r from 4-link walk sum",
+            meaning="Lattice Green's function 1/r potential obtained by summing the symmetric four-link walk over steps to convergence",
+            kind="found",
+            used_by=(
+                "atom.kernel_table",
+                "atom.net_atom",
+                "fk.lattice_green_function",
+                "fk.coulomb_potential",
+                "hydrogen.MinimalAtom",
+                "boltzmann.jaynes_1s_comparison",
+            ),
+            to_find="The walk on the four links summed over steps (extending run 2262's day sum to convergence; CRY-872, STA-030)",
+            found_by="test_fk.test_CRY_NEW_26_walk_green_function_matches_kernel",
+        ),
+        Setting(
+            name="law_electric_charges",
+            value="V = alpha * q1 * q2 * G",
+            meaning="Signed electric force law and coupling alpha between signed BitStream charges q_e = -1, q_p = +1",
+            kind="borrowed",
+            used_by=(
+                "info.electric_potential",
+                "atom.net_atom",
+                "hydrogen.MinimalAtom",
+                "fk.coulomb_potential",
+                "fk.helium_two_walker",
+                "pipeline.pipeline_pair_sign_analysis",
+            ),
+            to_find="Dynamical coupling of signed BitStream carrier modes (p2, dc, run 2260) to the four-link walk Green's function; why like charges repel (CRY-872)",
+        ),
+        Setting(
+            name="law_schroedinger",
+            value="H psi = E psi",
+            meaning="Linear eigenvalue / wave equation with kinetic operator T_walk and potential V",
+            kind="borrowed",
+            used_by=(
+                "atom.net_atom",
+                "atom.net_atom_states",
+                "hydrogen.MinimalAtom",
+                "boltzmann.jaynes_1s_comparison",
+                "boltzmann.jaynes_2p_candidates",
+                "fk.wick_rotation_check",
+                "fk.signed_2p_and_u2_test",
+            ),
+            to_find="The quarter turn tau = i t at the modem (E9 hinge and unitary walk on the four links)",
+        ),
+        Setting(
+            name="law_maxent_boltzmann",
+            value="p_i propto exp(-lam E_i)",
+            meaning="Maximum-entropy / Boltzmann exponential weighting of configurations",
+            kind="borrowed",
+            used_by=(
+                "info.maxent_from_mean",
+                "info.maxent_at_eps",
+                "info.joint_phase_entropy",
+                "boltzmann.jaynes_1s_comparison",
+                "boltzmann.jaynes_2p_candidates",
+            ),
+            to_find="Microstate counting of the 30-tick machine stream (CRY-858, CRY-870) combined with observer bit price eps",
+        ),
+        Setting(
+            name="law_feynman_kac",
+            value="W_t = exp(-dtau * V(x_t))",
+            meaning="Path-integral / diffusion Monte Carlo reweighting or branching along four-link random walks",
+            kind="borrowed",
+            used_by=(
+                "fk.run_feynman_kac_1s",
+                "fk.stochastic_dmc_1s",
+                "fk.signed_2p_and_u2_test",
+                "fk.helium_two_walker",
+            ),
+            to_find="Local step-by-step branching/reweighting from the machine's clock/tick rate at every hop along the four links",
+        ),
+        Setting(
+            name="law_wick_rotation",
+            value="tau = i t",
+            meaning="Analytic continuation between imaginary-time Feynman-Kac diffusion and real-time unitary walk amplitudes",
+            kind="borrowed",
+            used_by=("fk.wick_rotation_check",),
+            to_find="The quarter turn (J^2 = -1, tau = i t) between positive E8 counts and Lorentzian walk amplitudes at the modem",
+        ),
+        Setting(
+            name="law_pauli_antisymmetry",
+            value="psi(x2, x1) = -psi(x1, x2)",
+            meaning="Exchange antisymmetry of identical fermions / signed spatial inversion parity for odd states",
+            kind="borrowed",
+            used_by=("fk.signed_2p_and_u2_test", "fk.helium_two_walker"),
+            to_find="-1 in W(E8) and the chronon pair {a, -a} (linear spatial inversion x -> -x), plus P3's antisymmetric difference channel for two chronons (CRY-2006)",
+        ),
+        Setting(
+            name="law_born_rule",
+            value="P = |psi|^2",
+            meaning="Quadratic Born probability rule and Hilbert-space inner-product overlaps",
+            kind="borrowed",
+            used_by=(
+                "quantum.correlation",
+                "quantum.sorkin_I3",
+                "pipeline.pipeline_bell_chsh",
+                "net.trapping_probability",
+                "atom.net_atom_states",
+                "boltzmann.jaynes_1s_comparison",
+                "fk.wick_rotation_check",
+            ),
+            to_find="Event of two at the E9 hinge: two paths meeting weighs outcomes by squares of sizes (CRY-097, CRY-100)",
+        ),
+        Setting(
+            name="law_landauer_heat",
+            value="dE = k_B T ln 2 dH",
+            meaning="Thermodynamic energy scale eps = k_B T ln 2 per Shannon bit",
+            kind="borrowed",
+            used_by=("info.heat", "info.first_law", "info.base_layer_potential", "screen.phase_window_bits"),
+            to_find="Counting half of Landauer (BOT-269) plus an E8-derived thermodynamic scale for eps (CRY-1376)",
+        ),
+        Setting(
+            name="law_reduced_mass",
+            value="mu = m_e / (1 + m_e / m_p)",
+            meaning="Two-body reduced-mass correction from the proton-to-electron mass ratio",
+            kind="borrowed",
+            used_by=("atom.net_atom", "hydrogen.MinimalAtom"),
+            to_find="Coupled two-body walk of light electron (-chi) and heavy three-quark proton on the four links",
+        ),
+        Setting(
+            name="law_geodesic_metric",
+            value="ds^2 = -N^2 dt^2 + psi^4 dx^2",
+            meaning="GR geodesic motion (light bending, perihelion advance, gravitational redshift) from clock/ruler fields",
+            kind="borrowed",
+            used_by=("gravity.light_bending", "gravity.perihelion", "dictionary.redshift"),
+            to_find="Clock N = alpha/omega and ruler psi^2 = (2 omega)^2 from the E9 hinge with harmonic excess u = M/(2 rho) (CRY-188, STA-034)",
+        ),
+        Setting(
+            name="law_nuclear_cluster_formula",
+            value="B(Z, N) = u B_He4 + PAIR(P-1) - UNIT[...] - BIT*kind",
+            meaning="Semi-empirical nuclear cluster binding formula with fitted PAIR and UNIT scales",
+            kind="borrowed",
+            used_by=("nucleus.binding", "nucleus.residual"),
+            to_find="Connected E8 nuclei on the BCC raster deriving PAIR, UNIT, and closures from E8 bond counting",
+        ),
     ]
     for e in entries:
         assert e.kind in _VALID_KINDS, e
+        assert len(e.used_by) >= 1, e
+        if e.kind == "borrowed":
+            assert bool(e.to_find.strip()), f"borrowed entry {e.name!r} must set to_find"
+        if e.kind == "found":
+            assert bool(e.found_by.strip()), f"found entry {e.name!r} must set found_by"
     return {e.name: e for e in entries}
 
 
@@ -387,10 +565,47 @@ def override(**kwargs: Any):
 
 
 def by_kind(kind: str) -> list[Setting]:
-    """List all settings of a given kind ('given', 'put in', or 'interpretation')."""
+    """List all settings of a given kind ('given', 'put in', 'interpretation', 'borrowed', or 'found')."""
     if kind not in _VALID_KINDS:
         raise ValueError(f"kind must be one of {_VALID_KINDS}, got {kind!r}")
     return [s for s in SETTINGS.values() if s.kind == kind]
+
+
+def counts_by_kind() -> dict[str, int]:
+    """Return {kind: count} across all five config kinds."""
+    return {k: len(by_kind(k)) for k in _VALID_KINDS}
+
+
+def borrowed_laws() -> list[Setting]:
+    """Return all entries currently marked 'borrowed'."""
+    return by_kind("borrowed")
+
+
+def found_laws() -> list[Setting]:
+    """Return all entries marked 'found' (derived from the structure and verified by test)."""
+    return by_kind("found")
+
+
+def ledger() -> str:
+    """Return counts by kind and the list of borrowed (plus found) laws with to_find / found_by."""
+    counts = counts_by_kind()
+    lines: list[str] = ["=== PHYSICS.CONFIG LEDGER ===", "Counts by kind:"]
+    for k in _VALID_KINDS:
+        lines.append(f"  {k:16s}: {counts[k]}")
+    lines.append(f"  {'total':16s}: {sum(counts.values())}")
+    lines.append("")
+    lines.append(f"Borrowed laws ({counts['borrowed']}):")
+    for s in borrowed_laws():
+        lines.append(f"  - {s.name} ({s.value})")
+        lines.append(f"      to_find : {s.to_find}")
+        lines.append(f"      used_by : {', '.join(s.used_by)}")
+    lines.append("")
+    lines.append(f"Found laws ({counts['found']}):")
+    for s in found_laws():
+        lines.append(f"  - {s.name} ({s.value})")
+        lines.append(f"      found_by: {s.found_by}")
+        lines.append(f"      used_by : {', '.join(s.used_by)}")
+    return "\n".join(lines)
 
 
 def summary() -> str:
@@ -399,5 +614,23 @@ def summary() -> str:
     for k in _VALID_KINDS:
         lines.append(f"[{k}]")
         for s in by_kind(k):
-            lines.append(f"  {s.name:24s} = {s.value!r}   # {s.meaning} ({', '.join(s.used_by)})")
+            extra = f" | to_find: {s.to_find}" if s.to_find else ""
+            if s.found_by:
+                extra += f" | found_by: {s.found_by}"
+            lines.append(f"  {s.name:28s} = {s.value!r}   # {s.meaning} ({', '.join(s.used_by)}){extra}")
     return "\n".join(lines)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Inspect physics.config settings and borrowed-law ledger.")
+    parser.add_argument("--ledger", action="store_true", help="Print counts by kind and borrowed laws with to_find.")
+    args = parser.parse_args(argv)
+    if args.ledger:
+        print(ledger())
+    else:
+        print(summary())
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

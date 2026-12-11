@@ -14,6 +14,8 @@ from typing import Any, Sequence
 import numpy as np
 from numpy.typing import NDArray
 
+BORROWED_LAWS: tuple[str, ...] = ("law_born_rule",)
+
 
 def torus(D: int, n: int) -> list[list[int]]:
     """(Z/n)^D with 2D neighbours a place, ordered (+e_1, -e_1, +e_2, ...); n >= 3 so the graph is simple."""

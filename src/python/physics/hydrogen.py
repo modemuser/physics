@@ -19,6 +19,13 @@ from numpy.typing import NDArray
 
 from . import atom, config, e8, labels, screen, tick
 
+BORROWED_LAWS: tuple[str, ...] = (
+    "law_coulomb_1_over_r",
+    "law_electric_charges",
+    "law_schroedinger",
+    "law_reduced_mass",
+)
+
 
 def _p3_vec(root: e8.Root) -> tuple[Fraction, ...]:
     p3 = screen.P3()

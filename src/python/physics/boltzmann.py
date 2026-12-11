@@ -21,6 +21,13 @@ from numpy.typing import NDArray
 
 from . import atom, config, e8, hydrogen, info, screen, tick
 
+BORROWED_LAWS: tuple[str, ...] = (
+    "law_coulomb_1_over_r",
+    "law_schroedinger",
+    "law_maxent_boltzmann",
+    "law_born_rule",
+)
+
 
 @lru_cache(maxsize=8)
 def _bcc_grid(

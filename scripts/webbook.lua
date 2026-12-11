@@ -93,6 +93,9 @@ end
 -- and a table of contents is built for the sidebar.
 local ROMAN = {'I','II','III','IV','V','VI','VII','VIII','IX','X'}
 
+local SECIDS = {}   -- ids of real headings; a run-in head with the same id gets its own (\label on a section, \paragraph of the same words)
+local function rid(id) if id ~= '' and SECIDS[id] then return id .. '-p' end return id end
+
 local function runin(blocks, plevel)
   local out, i = pandoc.List(), 1
   while i <= #blocks do
@@ -101,11 +104,11 @@ local function runin(blocks, plevel)
       local nxt = blocks[i + 1]
       local head = pandoc.Strong(b.content)
       if nxt and nxt.t == 'Para' then
-        local ins = pandoc.List({ pandoc.Span({ head }, { id = b.identifier, class = 'runin' }), pandoc.Space() })
+        local ins = pandoc.List({ pandoc.Span({ head }, { id = rid(b.identifier), class = 'runin' }), pandoc.Space() })
         nxt.content = ins .. nxt.content
         out:insert(nxt); i = i + 2
       else
-        out:insert(pandoc.Para({ pandoc.Span({ head }, { id = b.identifier, class = 'runin' }) })); i = i + 1
+        out:insert(pandoc.Para({ pandoc.Span({ head }, { id = rid(b.identifier), class = 'runin' }) })); i = i + 1
       end
     else
       if b.t == 'Div' then b.content = runin(b.content, plevel) end
@@ -118,9 +121,11 @@ end
 function Pandoc(doc)
   local book = pandoc.utils.stringify(doc.meta.wbkind or '') == 'book'
   local plevel = book and 5 or 4
+  doc:walk({ Header = function(h) if h.level < plevel and h.identifier ~= '' then SECIDS[h.identifier] = true end end })
   doc.blocks = runin(doc.blocks, plevel)
   local c = { part = 0, ch = 0, sec = 0, sub = 0 }
   local toc = {}
+  local tocitems = {}
   for _, b in ipairs(doc.blocks) do
     if b.t == 'Header' then
       local un = b.classes:includes('unnumbered')
@@ -142,6 +147,7 @@ function Pandoc(doc)
       if depth and b.identifier ~= '' then
         local inner = pandoc.write(pandoc.Pandoc({ pandoc.Plain(b.content) }), 'html', { html_math_method = 'mathjax' }):gsub('%s+$', '')
         toc[#toc + 1] = '<li class="t' .. depth .. ' k-' .. kind .. '"><a href="#' .. b.identifier .. '">' .. inner .. '</a></li>'
+        tocitems[#tocitems + 1] = { kind = kind, link = '<a href="#' .. b.identifier .. '">' .. inner .. '</a>' }
       end
     end
   end
@@ -165,6 +171,30 @@ function Pandoc(doc)
   end
   doc = doc:walk({ Math = function(m) return reflink(m.text) end,
                    RawInline = function(r) if r.format:match('latex') then return reflink(r.text) end end })
+  -- a paper with (almost) no sections, such as the note: its run-in paragraph heads are the contents
+  if not book and #toc < 3 then
+    toc = {}
+    doc:walk({ Span = function(sp)
+      if sp.classes:includes('runin') and sp.identifier ~= '' then
+        local c = sp.content
+        if #c == 1 and c[1].t == 'Strong' then c = c[1].content end
+        local inner = pandoc.write(pandoc.Pandoc({ pandoc.Plain(c) }), 'html', { html_math_method = 'mathjax' }):gsub('%s+$', ''):gsub('%.$', '')
+        toc[#toc + 1] = '<li class="t1 k-section"><a href="#' .. sp.identifier .. '">' .. inner .. '</a></li>'
+      end
+    end })
+  end
+  if book then
+    -- parts and chapters always shown (the overview); a chapter's sections fold out under it
+    local out, open = {}, false
+    local function close() if open then out[#out + 1] = '</ul></details></li>'; open = false end end
+    for _, it in ipairs(tocitems) do
+      if it.kind == 'part' then close(); out[#out + 1] = '<li class="t1 k-part">' .. it.link .. '</li>'
+      elseif it.kind == 'chapter' then close(); out[#out + 1] = '<li class="t2 k-chapter"><details class="wbch"><summary>' .. it.link .. '</summary><ul>'; open = true
+      else out[#out + 1] = '<li class="t3 k-section">' .. it.link .. '</li>' end
+    end
+    close()
+    toc = out
+  end
   doc.meta.wbtoc = pandoc.RawBlock('html', '<ul>' .. table.concat(toc) .. '</ul>')
   return doc
 end

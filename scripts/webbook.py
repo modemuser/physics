@@ -63,7 +63,7 @@ EXTRA = """
 @media (min-width: 1100px) { .wbpage.hastoc { grid-template-columns: 15rem minmax(0, 46rem); } }
 .wb { min-width: 0; }
 details.wbtoc { font: 13px/1.45 -apple-system, 'Helvetica Neue', Arial, sans-serif; margin: .4rem 0 1rem; }
-details.wbtoc summary { cursor: pointer; color: var(--muted); font-size: 11px; letter-spacing: .07em; text-transform: uppercase; margin-bottom: .4rem; }
+details.wbtoc > summary { cursor: pointer; color: var(--muted); font-size: 11px; letter-spacing: .07em; text-transform: uppercase; margin-bottom: .4rem; }
 @media (min-width: 1100px) { details.wbtoc { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; margin: 2.2rem 0 0; padding-right: .4rem; } }
 .wbtoc ul { list-style: none; margin: 0; padding: 0; }
 .wbtoc li a, .wbtoc li a:visited { display: block; color: var(--fg); opacity: .78; text-decoration: none; padding: 2px 0 2px 8px; border-left: 2px solid transparent; }
@@ -73,6 +73,11 @@ details.wbtoc summary { cursor: pointer; color: var(--muted); font-size: 11px; l
 .wbtoc li.t2 a { padding-left: 16px; } .wbtoc li.k-chapter a { padding-left: 8px; font-weight: 600; margin-top: .35rem; }
 .wbtoc li.t3 a { padding-left: 20px; font-size: 12.5px; }
 .wbtoc .num { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: .25em; }
+.wbtoc details.wbch > summary { list-style: none; cursor: default; position: relative; }
+.wbtoc details.wbch > summary::-webkit-details-marker { display: none; }
+.wbtoc details.wbch > summary::before { content: '\\25B8'; position: absolute; left: -6px; top: 3px; font-size: 10px; color: var(--muted); cursor: pointer; transition: transform .15s; }
+.wbtoc details.wbch[open] > summary::before { transform: rotate(90deg); }
+.wbtoc details.wbch > ul { margin-bottom: .3rem; }
 h1.title { font-size: 2.05rem; line-height: 1.22; margin: 1.6rem 0 .7rem; letter-spacing: -.01em; }
 p.subtitle { font-size: 1.28rem; line-height: 1.38; margin: -.2rem 0 1rem; color: var(--fg); opacity: .86; }
 p.author { color: var(--muted); font-style: italic; margin: 0 0 1.4rem; }
@@ -95,6 +100,7 @@ p.author { color: var(--muted); font-style: italic; margin: 0 0 1.4rem; }
 .wbnav { font: 13px/1.4 -apple-system, 'Helvetica Neue', Arial, sans-serif; display:flex; flex-wrap:wrap; gap:.4rem .9rem; padding:.7rem 0; border-bottom:1px solid var(--line); margin-bottom:1rem; }
 .wbnav a, .wbnav a:visited { color: var(--acc); text-decoration:none; } .wbnav b { color: var(--fg); }
 .wbnav .pdf { color: var(--muted); font-size: 12px; }
+.wbnav a.home, .wbnav a.home:visited { color: var(--fg); font-weight: 600; margin-right: .6rem; }
 .wbmk { font: 11px/1 -apple-system, Arial, sans-serif; color: var(--muted); white-space: nowrap; }
 .wbmk a { color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--muted); }
 .wbmk-L { color: var(--lean); } .wbmk-L a { color: var(--lean); border-color: var(--lean); }
@@ -136,8 +142,10 @@ CSL = """<?xml version="1.0" encoding="utf-8"?>
 </style>
 """
 
+REPO_URL = 'https://github.com/modemuser/physics'   # home: the repository, where the README is the front door
+
 def nav(page):
-    items = [('README', 'README.md', None, 'readme'), ('the note', 'note.html', 'paper/note.pdf', 'note'), ('the letter', 'letter.html', 'paper/letter.pdf', 'letter'),
+    items = [('physics', REPO_URL, None, 'home'), ('the note', 'note.html', 'paper/note.pdf', 'note'), ('the letter', 'letter.html', 'paper/letter.pdf', 'letter'),
              ('the article', 'article.html', 'paper/article.pdf', 'article'), ('the book', 'book.html', 'paper/book.pdf', 'book')]
     if os.path.exists(root + '/paper/questions.tex'): items.append(('questions', 'questions.html', 'paper/questions.pdf', 'questions'))
     if HOLO: items += [('the illustrated article', 'article-illustrated.html', None, 'article-illustrated'), ('the holodeck', 'holodeck/index.html', None, '')]
@@ -148,6 +156,8 @@ def nav(page):
     vf = os.path.join(root, 'paper', 'version.tex')
     ver = re.search(r'\\paperversion\}\{([^}]*)\}', open(vf).read()).group(1) if os.path.exists(vf) else None
     for name, href, pdf, key in items:
+        if key == 'home':
+            out += f'<a class="home" href="{href}" title="the repository: code, proofs, records and the README">&#8962; {name}</a>'; continue
         out += f'<b>{name}</b>' if key == page else f'<a href="{href}">{name}</a>'
         if pdf and ver:
             stem = pdf[len('paper/'):-len('.pdf')]
@@ -185,6 +195,10 @@ def pre(tex):
     tex = re.sub(r'\\levels\{(\w+)\}', levels_line, tex)
     tex = inline_inputs(tex)
     tex = re.sub(r'^\\newcommand\{\\(mk|blank)\}.*$', '', tex, flags=re.M)
+    # the PDF's restyled headings (\renewcommand\section{\@startsection...}) hide the headings from pandoc: drop them
+    tex = re.sub(r'\\renewcommand\\(?:sub)*(?:section|paragraph)(?=\{)', lambda m: '\\WBDROPDEF', tex)
+    while '\\WBDROPDEF' in tex:
+        k = tex.index('\\WBDROPDEF'); tex = tex[:k] + tex[balanced(tex, k + len('\\WBDROPDEF')):]
     # the version: paper/version.tex (written by CI from the git tag), else 'draft'; the web pages carry no date
     vf = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'paper', 'version.tex')
     ver = re.search(r'\\paperversion\}\{([^}]*)\}', open(vf).read()).group(1) if os.path.exists(vf) else 'draft'
@@ -240,9 +254,12 @@ $body$
 <script>(function () {{ var t = document.getElementById('wbtoc'); if (!t) return;
   var wide = matchMedia('(min-width: 1100px)'); function fit() {{ t.open = wide.matches; }} fit(); wide.addEventListener('change', fit);
   var links = Array.prototype.slice.call(t.querySelectorAll('a')), heads = links.map(function (a) {{ return document.getElementById(a.getAttribute('href').slice(1)); }});
-  var cur = null; function spy() {{ var i, best = -1; for (i = 0; i < heads.length; i++) if (heads[i] && heads[i].getBoundingClientRect().top < 120) best = i;
+  var auto = null;
+  Array.prototype.forEach.call(t.querySelectorAll('details.wbch > summary'), function (sm) {{ sm.addEventListener('click', function (e) {{
+    if (e.target.closest('a')) return; e.preventDefault(); var d = sm.parentNode; d.open = !d.open; if (d.open) d.dataset.kept = '1'; else delete d.dataset.kept; }}); }});
+  var cur = null; function spy() {{ var i, best = -1, bt = -Infinity, y; for (i = 0; i < heads.length; i++) if (heads[i]) {{ y = heads[i].getBoundingClientRect().top; if (y < 120 && y >= bt) {{ bt = y; best = i; }} }}
     if (best === cur) return; if (cur !== null && links[cur]) links[cur].classList.remove('here'); cur = best;
-    if (best >= 0) {{ links[best].classList.add('here'); if (wide.matches) links[best].scrollIntoView({{ block: 'nearest' }}); }} }}
+    if (best >= 0) {{ links[best].classList.add('here'); var ch = links[best].closest('details.wbch'); if (ch !== auto) {{ if (auto && !auto.dataset.kept) auto.open = false; if (ch && !ch.open) {{ ch.open = true; auto = ch; }} else auto = null; }} if (wide.matches) {{ var lr = links[best].getBoundingClientRect(), tr = t.getBoundingClientRect(); if (lr.top < tr.top + 30 || lr.bottom > tr.bottom - 30) t.scrollTop += lr.top - tr.top - tr.height / 3; }} }} }}
   addEventListener('scroll', spy, {{ passive: true }}); spy(); }})();</script>
 </body></html>'''
     open(d + '/tpl.html', 'w').write(tpl)

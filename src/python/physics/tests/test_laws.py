@@ -9,15 +9,26 @@ the docstring says what is NOT tested.  Open named records are listed in src/pyt
 from __future__ import annotations
 
 import math
-import os
 import sys
 from fractions import Fraction as F
+from typing import Any, Sequence
 
 import numpy as np
+from numpy.typing import NDArray
 
-from .. import dictionary, e8, frame, gravity, hinge, labels, lattice, net, quantum, spacetime, tick, walk
+from .. import dictionary, e8, gravity, labels, lattice, net, quantum, spacetime, tick, walk
 
-SLOW: list = []
+SLOW: list[str] = []
+
+
+def _allclose(a: Any, b: Any, atol: float = 1e-12) -> bool:
+    aa = np.asarray(a, dtype=np.float64)
+    bb = np.asarray(b, dtype=np.float64)
+    return bool((np.abs(aa - bb) <= atol).all())
+
+
+def _norm(v: NDArray[np.float64]) -> float:
+    return math.sqrt(float((v * v).sum()))
 
 def test_CRY_010_hub_three_eighths():
     r"""CRY-010 the weak mixing angle at full symmetry (3/8)   [whole]
@@ -59,12 +70,12 @@ Tested: The tick and the mass tick are orthogonal (real unitary) for every k and
         m = rng.uniform(0, 1.5)
         for G in (walk.L, walk.R):
             V = walk.tick(k, G)
-            assert np.allclose(V @ V.T, np.eye(8), atol=1e-12)
+            assert _allclose(V @ V.T, np.eye(8), atol=1e-12)
         A_, B_ = walk.blocks(k)
-        assert np.allclose(A_ @ A_.T, np.eye(4), atol=1e-12)
-        assert np.allclose(B_, walk.blocks(-k)[0].T, atol=1e-12)
+        assert _allclose(A_ @ A_.T, np.eye(4), atol=1e-12)
+        assert _allclose(B_, walk.blocks(-k)[0].T, atol=1e-12)
         Wm = walk.mass_tick(k, m)
-        assert np.allclose(Wm @ Wm.T, np.eye(16), atol=1e-12)
+        assert _allclose(Wm @ Wm.T, np.eye(16), atol=1e-12)
 
 
 def test_CRY_065_light_cone():
@@ -82,9 +93,10 @@ Tested: On the net's tick (the Grover walk on the 8-regular torus (Z/3)^4) a uni
     for _ in range(200):
         k = rng.uniform(-1, 1, 3)
         nvec = rng.normal(size=3)
-        nvec /= np.linalg.norm(nvec)
+        nvec /= _norm(nvec)
         h = 1e-5
-        f = lambda kk: (walk.theta_of(kk), math.acos(walk.cos_omega(kk)))
+        def f(kk: NDArray[np.float64]) -> tuple[float, float]:
+            return (walk.theta_of(kk), math.acos(walk.cos_omega(kk)))
         d = [(a - b) / (2 * h) for a, b in zip(f(k + h * nvec), f(k - h * nvec))]
         mx = max(mx, max(abs(x) for x in d))
     assert mx <= 0.5
@@ -100,15 +112,16 @@ Tested: On the box (Z/n)^4 with eight links a place (n = 3): sign assignments mo
     V = len(nb)
     edges = sorted({(min(v, w), max(v, w)) for v in range(V) for w in nb[v]})
     assert V == 81 and len(edges) == 4 * n ** 4
-    rows = []
+    rows: list[int] = []
     for (a, b) in edges:
         rows.append((1 << a) | (1 << b))
     rank, basis = 0, []
+    basis_typed: list[int] = basis
     for r in rows:
-        for b in basis:
+        for b in basis_typed:
             r = min(r, r ^ b)
         if r:
-            basis.append(r)
+            basis_typed.append(r)
             rank += 1
     assert rank == V - 1
     assert len(edges) - rank == 3 * n ** 4 + 1
@@ -123,20 +136,21 @@ Tested: Part: for the conformally flat metric psi^4 delta with psi = 1 + U/2 (th
         import sympy as sp
     except ImportError:
         return 'skip'
-    x, y, z = sp.symbols('x y z')
-    U = sp.Rational(1, 10) * (x ** 2 + x * y + 2 * z ** 2 + y * z + 3 * x)
+    sp_mod: Any = sp
+    x, y, z = sp_mod.symbols('x y z')
+    U = sp_mod.Rational(1, 10) * (x ** 2 + x * y + 2 * z ** 2 + y * z + 3 * x)
     psi = 1 + U / 2
-    g = sp.eye(3) * psi ** 4
+    g = sp_mod.eye(3) * psi ** 4
     X = [x, y, z]
     ginv = g.inv()
-    Gam = [[[sum(ginv[i, l] * (sp.diff(g[l, j], X[k]) + sp.diff(g[l, k], X[j]) - sp.diff(g[j, k], X[l])) for l in range(3)) / 2
+    Gam = [[[sum(ginv[i, l] * (sp_mod.diff(g[l, j], X[k]) + sp_mod.diff(g[l, k], X[j]) - sp_mod.diff(g[j, k], X[l])) for l in range(3)) / 2
              for k in range(3)] for j in range(3)] for i in range(3)]
-    def Ric(j, k):
-        return sum(sp.diff(Gam[i][j][k], X[i]) - sp.diff(Gam[i][j][i], X[k]) +
+    def Ric(j: int, k: int) -> Any:
+        return sum(sp_mod.diff(Gam[i][j][k], X[i]) - sp_mod.diff(Gam[i][j][i], X[k]) +
                    sum(Gam[i][i][l] * Gam[l][j][k] - Gam[i][k][l] * Gam[l][j][i] for l in range(3)) for i in range(3))
     R3 = sum(ginv[j, k] * Ric(j, k) for j in range(3) for k in range(3))
-    lap = sum(sp.diff(U, v, 2) for v in X)
-    pt = {x: sp.Rational(1, 3), y: sp.Rational(-1, 2), z: sp.Rational(1, 5)}
+    lap = sum(sp_mod.diff(U, v, 2) for v in X)
+    pt = {x: sp_mod.Rational(1, 3), y: sp_mod.Rational(-1, 2), z: sp_mod.Rational(1, 5)}
     assert abs(float((R3 - (-4 * lap / psi ** 5)).subs(pt))) < 1e-12
 
 
@@ -146,7 +160,7 @@ proved in Lean: Physics/SpaceTime/KinematicsOnTheWalk.boost_invariant, Physics/S
 Tested: A boost on (T, x) with c = sqrt3/2 keeps Q = |x|^2 - (3/4) T^2, keeps a null link null, gives T' = gamma T for a body at rest (gamma = 1/sqrt(1 - v^2), v in units of c), a rod of length L contracts to L/gamma at equal T', and two boosts compose by adding rapidities ((u+v)/(1+uv)).
     """
     c = math.sqrt(3) / 2
-    def boost(T, x, eta):
+    def boost(T: float, x: float, eta: float) -> tuple[float, float]:
         return T * math.cosh(eta) - x / c * math.sinh(eta), x * math.cosh(eta) - c * T * math.sinh(eta)
     rng = np.random.default_rng(4)
     for _ in range(20):
@@ -162,7 +176,7 @@ Tested: A boost on (T, x) with c = sqrt3/2 keeps Q = |x|^2 - (3/4) T^2, keeps a 
     assert abs(xn - c * Tn) < 1e-12
     v = 0.6
     eta = math.atanh(v)
-    Tb, xb = boost(1.0, 0.0, eta)                     # a body at rest, seen boosted
+    Tb, _xb = boost(1.0, 0.0, eta)                     # a body at rest, seen boosted
     assert abs(Tb - 1 / math.sqrt(1 - v ** 2)) < 1e-12
 
 
@@ -172,8 +186,10 @@ proved in Lean: Physics/Gravity/GeodesicFromTheShares.geodesic_from_the_shares
 Tested: The Christoffel symbols of ds^2 = -N^2 dt^2 + psi^4 (d rho^2 + ...) with N = (2 rho - M)/(2 rho + M), psi = 1 + M/(2 rho): Gamma^t_(t rho) = N'/N = 4M/(4 rho^2 - M^2), Gamma^rho_(tt) = N N'/psi^4, Gamma^rho_(rho rho) = 2 psi'/psi (finite-difference derivatives against the closed forms).
     """
     M = 0.9
-    Nf = lambda r: (2 * r - M) / (2 * r + M)
-    pf = lambda r: 1 + M / (2 * r)
+    def Nf(r: float) -> float:
+        return (2 * r - M) / (2 * r + M)
+    def pf(r: float) -> float:
+        return 1 + M / (2 * r)
     h = 1e-5
     for rho in (1.0, 2.5, 7.0):
         dN = (Nf(rho + h) - Nf(rho - h)) / (2 * h)
@@ -202,7 +218,7 @@ proved in Lean: Physics/Stack/Turn.order_thirty, Physics/Stack/RecurrenceAndLadd
 Tested: The tick W has order 30 on E8 (every root returns after 30 ticks), while on E9's stack the level moves by -f(alpha) each day: a root returns to its starting point only if its day sum f vanishes, so 212 of the 240 roots never return (those with f != 0), 28 with f = 0 do.
     """
     assert tick.tick_order() == 30
-    assert np.array_equal(np.linalg.matrix_power(tick.tick_matrix(), 30), e8.I8)
+    assert bool((np.linalg.matrix_power(tick.tick_matrix(), 30) == e8.I8).all())
     nz = [r for r in e8.ROOTS if tick.day_sum(r) != 0]
     assert len(nz) == 212
     for r in nz[::20]:
@@ -222,7 +238,8 @@ Tested: With U = M/rho: d ln N/d rho = 4M/(4 rho^2 - M^2) differs from Newton's 
         assert diff == M ** 3 / (rho ** 2 * (4 * rho ** 2 - M ** 2))
         assert 0 < diff <= M ** 3 / (3 * rho ** 4)
     h = 1e-3
-    f = lambda p: 1 / np.linalg.norm(p)
+    def f(p: NDArray[np.float64]) -> float:
+        return 1.0 / _norm(p)
     p0 = np.array([1.0, 2.0, -1.5])
     assert abs(sum((f(p0 + h * e) - 2 * f(p0) + f(p0 - h * e)) / h ** 2 for e in np.eye(3))) < 1e-5
 
@@ -284,9 +301,9 @@ proved in Lean: Physics/SpaceTime/DiracOnThePair.dirac_on_the_pair, Physics/Spac
 Tested: The tower's two hands give a Dirac walk: with K = [[0,-T1^T],[T1,0]] real, K^2 = -1, K^T = -K, K U K^-1 = U^T, the mass tick is orthogonal and obeys cos(omega) = cos m cos(phi) on every band (and for a left hand alone the bands are 0, pi, +-omega, +-theta, +-(pi - theta)). The 16-dimensional gamma matrices of the Lean file are NOT rebuilt.
     """
     K = walk.K_swap()
-    assert np.allclose(K @ K, -np.eye(16)) and np.allclose(K.T, -K)
+    assert _allclose(K @ K, -np.eye(16)) and _allclose(K.T, -K)
     for k in ([0.3, 0.5, 0.7], [1.1, -0.4, 0.2]):
-        assert np.allclose(walk.phases(walk.tick(k)), walk.expected_phases(k), atol=1e-10)
+        assert _allclose(walk.phases(walk.tick(k)), walk.expected_phases(k), atol=1e-10)
         assert walk.mass_shell_residual(k, 0.5) < 1e-9
 
 
@@ -334,14 +351,14 @@ Tested: On the net's tick W (Grover walk on the torus (Z/3)^3, 162 links): for e
     nb = net.torus(3, 3)
     Wm = net.tick_matrix(nb)
     n, k = len(nb), 6
-    def coord(v):
-        return np.unravel_index(v, (3, 3, 3))
-    def place(c):
+    def coord(v: int) -> tuple[int, ...]:
+        return tuple(int(x) for x in np.unravel_index(v, (3, 3, 3)))
+    def place(c: Sequence[int]) -> int:
         return int(np.ravel_multi_index(tuple(x % 3 for x in c), (3, 3, 3)))
     rng = np.random.default_rng(3)
     f = rng.normal(size=n * k)
-    def translation(axis):
-        T = np.zeros((n * k, n * k))
+    def translation(axis: int) -> NDArray[np.float64]:
+        T = np.zeros((n * k, n * k), dtype=np.float64)
         for v in range(n):
             c = list(coord(v))
             c[axis] += 1
@@ -351,17 +368,17 @@ Tested: On the net's tick W (Grover walk on the torus (Z/3)^3, 162 links): for e
         return T
     for axis in range(3):
         T = translation(axis)
-        assert np.allclose(T @ Wm, Wm @ T, atol=1e-12)
+        assert _allclose(T @ Wm, Wm @ T, atol=1e-12)
         x = f.copy()
-        for t in range(1, 6):
+        for _t in range(1, 6):
             x = Wm @ x
-            assert abs(x @ T @ x - f @ T @ f) < 1e-10
-            assert abs(x @ x - f @ f) < 1e-10
+            assert abs(float(x @ T @ x) - float(f @ T @ f)) < 1e-10
+            assert abs(float(x @ x) - float(f @ f)) < 1e-10
     Q = Wm @ Wm + 2 * Wm.T
     x = f.copy()
-    for t in range(4):
+    for _t in range(4):
         x = Wm @ x
-        assert abs(x @ Q @ x - f @ Q @ f) < 1e-9
+        assert abs(float(x @ Q @ x) - float(f @ Q @ f)) < 1e-9
 
 
 def test_CRY_096_borns_rule_gleason_on_120_lines():
@@ -403,11 +420,11 @@ Tested: A(a) = cos 2a Z + sin 2a J Z has A(a)^2 = 1 and A(a) = R(a) Z R(-a), R(a
     for _ in range(20):
         a, b = rng.uniform(-2, 2, 2)
         Aa = quantum.A(a)
-        assert np.allclose(Aa @ Aa, np.eye(2))
+        assert _allclose(Aa @ Aa, np.eye(2))
         Ra = math.cos(a) * np.eye(2) + math.sin(a) * J
-        assert np.allclose(Aa, Ra @ Z @ Ra.T, atol=1e-12)
+        assert _allclose(Aa, Ra @ Z @ Ra.T, atol=1e-12)
         assert abs(quantum.correlation(a, b) - math.cos(2 * (a - b))) < 1e-12
-    assert np.allclose((np.kron(J, np.eye(2)) + np.kron(np.eye(2), J)) @ quantum.PSI, 0)
+    assert _allclose((np.kron(J, np.eye(2)) + np.kron(np.eye(2), J)) @ quantum.PSI, 0)
     assert quantum.local_bound() == 2
     assert abs(quantum.chsh(0, math.pi / 4, math.pi / 8, -math.pi / 8) - 2 * math.sqrt(2)) < 1e-12
 
@@ -464,7 +481,7 @@ Tested: The Gram form of the four null links, QE(a) = sum a_i^2 - (sum a_i)^2 = 
     """
     G = np.eye(4) - np.ones((4, 4))
     w = np.linalg.eigvalsh(G)
-    assert np.allclose(sorted(w), [-3, 1, 1, 1])
+    assert _allclose(sorted(float(x) for x in w), [-3, 1, 1, 1])
     assert np.array([1, 1, 1, 1]) @ G @ np.array([1, 1, 1, 1]) < 0
     rng = np.random.default_rng(2)
     for _ in range(20):
@@ -506,7 +523,7 @@ def test_CRY_149_time_dilation_from_speed():
 proved in Lean: Reached/TargetsAttachFirst.tower_clock, Reached/TargetsAttachFirst.ωT_eq, Physics/SpaceTime/WalkLawRates.scaling_rate
 Tested: In a coordinate plane the walk law cos omega = cos nu cos a (the plane law with cos E0 = cos a cos b, b = 0) has tick rate d omega/d nu = cos a sqrt(1 - v_g^2) with v_g = d omega/d a, strictly between 0 and 1 for a != 0 (a moving body ticks slower), and for (nu, a) = eps (m, p) the velocity tends to p/sqrt(m^2 + p^2) and the tick rate to m/sqrt(m^2 + p^2) = 1/gamma (finite differences).
     """
-    def omg(nu, a):
+    def omg(nu: float, a: float) -> float:
         return math.acos(math.cos(nu) * math.cos(a))
     h = 1e-6
     for nu, a in ((0.4, 0.3), (1.0, 0.7), (0.2, 0.9)):
@@ -551,9 +568,12 @@ proved in Lean: Mixed/Gravity/WeightEqualsInertia.weight_equals_inertia
 Tested: For H_m = N sqrt(m^2 + p^2/psi^4): at p = 0 the force is -grad H_m = m (-grad N), the curvature d^2H/dp^2 = N/(m psi^4), so weight over inertia is 1 for every m; the acceleration from rest, (d^2H/dp^2)(-dH/dr) = -N N'/psi^4 has no m (finite differences, three masses).
     """
     M = 0.4
-    Nf = lambda r: (2 * r - M) / (2 * r + M)
-    pf2 = lambda r: (1 + M / (2 * r)) ** 2
-    H = lambda r, p, m: Nf(r) * math.sqrt(m * m + p * p / pf2(r) ** 2)
+    def Nf(r: float) -> float:
+        return (2 * r - M) / (2 * r + M)
+    def pf2(r: float) -> float:
+        return (1 + M / (2 * r)) ** 2
+    def H(r: float, p: float, m: float) -> float:
+        return Nf(r) * math.sqrt(m * m + p * p / pf2(r) ** 2)
     h = 1e-4
     for r in (1.0, 3.0):
         for m in (0.3, 1.0, 5.0):
@@ -575,11 +595,14 @@ Tested: With P = |a|^2 and amplitudes adding linearly (any tick power is linear)
         assert abs(quantum.sorkin_I3(a1, a2, a3, 2)) < 1e-12
         r1, r2, r3 = rng.normal(size=3)
         assert abs(quantum.sorkin_I3(r1, r2, r3, 4) - 12 * r1 * r2 * r3 * (r1 + r2 + r3)) < 1e-9
-        P = lambda *xs: abs(sum(xs)) ** 2
-        assert abs((P(a1, a2) - P(a1) - P(a2)) - 2 * (a1 * np.conj(a2)).real) < 1e-12
+        def P_sum(*xs: complex) -> float:
+            return float(abs(sum(xs)) ** 2)
+        assert abs((P_sum(a1, a2) - P_sum(a1) - P_sum(a2)) - 2 * complex(a1 * np.conj(a2)).real) < 1e-12
     Wm = net.tick_matrix(net.torus(3, 3))
     x1, x2, x3 = (rng.normal(size=Wm.shape[0]) for _ in range(3))
-    P3 = lambda *xs: float(np.sum((np.linalg.matrix_power(Wm, 3) @ sum(xs)) ** 2))
+    def P3(*xs: NDArray[np.float64]) -> float:
+        v = np.linalg.matrix_power(Wm, 3) @ sum(xs, np.zeros_like(x1))
+        return float((v * v).sum())
     assert abs(P3(x1, x2, x3) - P3(x1, x2) - P3(x1, x3) - P3(x2, x3) + P3(x1) + P3(x2) + P3(x3)) < 1e-8
 
 
@@ -621,9 +644,9 @@ Tested: Cut the tick's state at tick s to a set S of links and run m ticks: A_S 
     Km = np.linalg.matrix_power(Wm, 5)
     A1, A2 = Km @ (g * S1), Km @ (g * S2)
     A12 = Km @ (g * (S1 | S2))
-    assert np.allclose(A12, A1 + A2, atol=1e-12)
-    assert np.allclose(A12 ** 2, A1 ** 2 + A2 ** 2 + 2 * A1 * A2, atol=1e-12)
-    assert np.max(np.abs(A1 * A2)) > 1e-3
+    assert _allclose(A12, A1 + A2, atol=1e-12)
+    assert _allclose(A12 ** 2, A1 ** 2 + A2 ** 2 + 2 * A1 * A2, atol=1e-12)
+    assert float(np.max(np.abs(A1 * A2))) > 1e-3
 
 
 def test_CRY_171_spin_half_double_cover():
@@ -633,21 +656,24 @@ Tested: The turns L_x, L_y, L_z of the links square to -1 and anticommute; the h
     """
     Lx, Ly, Lz = walk.L
     for A_ in (Lx, Ly, Lz):
-        assert np.allclose(A_ @ A_, -np.eye(4))
-    assert np.allclose(Lx @ Ly + Ly @ Lx, 0) and np.allclose(Lx @ Ly, Lz)
-    Fx = lambda al: math.cos(al) * np.eye(4) - math.sin(al) * Lx
-    assert np.allclose(Fx(math.pi), -np.eye(4)) and np.allclose(Fx(2 * math.pi), np.eye(4))
+        assert _allclose(A_ @ A_, -np.eye(4))
+    assert _allclose(Lx @ Ly + Ly @ Lx, 0) and _allclose(Lx @ Ly, Lz)
+    def Fx(al: float) -> NDArray[np.float64]:
+        return math.cos(al) * np.eye(4) - math.sin(al) * Lx
+    assert _allclose(Fx(math.pi), -np.eye(4)) and _allclose(Fx(2 * math.pi), np.eye(4))
     for a_, b_ in ((0.3, 1.1), (2.0, -0.7)):
-        assert np.allclose(Fx(a_) @ Fx(b_), Fx(a_ + b_))
+        assert _allclose(Fx(a_) @ Fx(b_), Fx(a_ + b_))
     for al in (0.3, 1.0):
         turned = Fx(al) @ Ly @ np.linalg.inv(Fx(al))
-        assert np.allclose(turned, math.cos(2 * al) * Ly + math.sin(2 * al) * Lz) or np.allclose(turned, math.cos(2 * al) * Ly - math.sin(2 * al) * Lz)
-    Mz, Mx = np.diag([1., -1.]), np.array([[0., 1.], [1., 0.]])
-    P = lambda th: (np.eye(2) + math.cos(th) * Mz + math.sin(th) * Mx) / 2
+        assert _allclose(turned, math.cos(2 * al) * Ly + math.sin(2 * al) * Lz) or _allclose(turned, math.cos(2 * al) * Ly - math.sin(2 * al) * Lz)
+    Mz = np.array([[1.0, 0.0], [0.0, -1.0]], dtype=np.float64)
+    Mx = np.array([[0.0, 1.0], [1.0, 0.0]], dtype=np.float64)
+    def P(th: float) -> NDArray[np.float64]:
+        return (np.eye(2) + math.cos(th) * Mz + math.sin(th) * Mx) / 2
     for th in (0.4, 1.3, 2.5):
-        assert np.allclose(P(th) @ P(0) @ P(th), math.cos(th / 2) ** 2 * P(th))
+        assert _allclose(P(th) @ P(0) @ P(th), math.cos(th / 2) ** 2 * P(th))
     Pz, Px = P(0), P(math.pi / 2)
-    assert np.allclose(Pz @ Px @ Pz @ Px @ Pz, Pz / 4)
+    assert _allclose(Pz @ Px @ Pz @ Px @ Pz, Pz / 4)
 
 
 def test_CRY_174_the_equivalence_principle():
@@ -656,18 +682,21 @@ proved in Lean: Mixed/Gravity/EquivalenceEveryPath.rescaled_solves_mass_one, Mix
 Tested: H_m(x, p) = m H_1(x, p/m) for H = N sqrt(m^2 + p^2/psi^4); if (X, P) solves Hamilton's equations for mass m then (X, P/m) solves them for mass 1 on the same path (integrated by RK4 over 2000 steps in one dimension with the shares' clock and ruler): two bodies at the same place with the same momentum per mass fall alike.
     """
     M = 0.5
-    Nf = lambda r: (2 * r - M) / (2 * r + M)
-    psi2 = lambda r: (1 + M / (2 * r)) ** 2
-    H = lambda r, p, m: Nf(r) * math.sqrt(m * m + p * p / psi2(r) ** 2)
+    def Nf(r: float) -> float:
+        return (2 * r - M) / (2 * r + M)
+    def psi2(r: float) -> float:
+        return (1 + M / (2 * r)) ** 2
+    def H(r: float, p: float, m: float) -> float:
+        return Nf(r) * math.sqrt(m * m + p * p / psi2(r) ** 2)
     for m in (0.5, 2.0, 7.0):
         assert abs(H(3.0, 0.8, m) - m * H(3.0, 0.8 / m, 1.0)) < 1e-12
-    def flow(m, r0, p0, T=20.0, n=2000):
+    def flow(m: float, r0: float, p0: float, T: float = 20.0, n: int = 2000) -> NDArray[np.float64]:
         h = T / n
-        def rhs(s):
-            r, p = s
+        def rhs(s: NDArray[np.float64]) -> NDArray[np.float64]:
+            r, p = float(s[0]), float(s[1])
             e = 1e-6
-            return np.array([(H(r, p + e, m) - H(r, p - e, m)) / (2 * e), -(H(r + e, p, m) - H(r - e, p, m)) / (2 * e)])
-        s = np.array([r0, p0])
+            return np.array([(H(r, p + e, m) - H(r, p - e, m)) / (2 * e), -(H(r + e, p, m) - H(r - e, p, m)) / (2 * e)], dtype=np.float64)
+        s = np.array([r0, p0], dtype=np.float64)
         for _ in range(n):
             k1 = rhs(s); k2 = rhs(s + h / 2 * k1); k3 = rhs(s + h / 2 * k2); k4 = rhs(s + h * k3)
             s = s + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4)

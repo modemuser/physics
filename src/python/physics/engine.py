@@ -18,34 +18,99 @@ Three resolutions, each exact for what it keeps:
 """
 from __future__ import annotations
 
-import os
-import sys
+from collections import Counter
+import colorsys
+from typing import Any, Sequence, overload
 
 import numpy as np
+from numpy.typing import NDArray
 
 from physics import e8, tick
 
-R = np.array(e8.ROOTS, dtype=np.int64)
-C = np.array(e8.CARTAN, dtype=np.int64)
-_W = tick.tick_matrix()
-WPERM = np.array([e8.INDEX[tuple(int(v) for v in _W @ R[i])] for i in range(240)], dtype=np.int16)
-WINV = np.argsort(WPERM).astype(np.int16)
-_G0 = R @ (np.array(e8.THETA, dtype=np.int64) @ C)             # <alpha, theta>
-HOP = _G0[WPERM].astype(np.int32)                             # g(alpha) = <W alpha, theta>
-U2 = np.array((1, 2, 2, 3, 2, 2, 1, 1), dtype=np.int64)       # W u2 = -u2 (CRY-1635)
-SIGMA = (R @ C @ U2).astype(np.int32)                         # <alpha, u2>: -2..2 on 1, 56, 126, 56, 1 roots
-SPACE2 = np.array([[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]], dtype=np.int64)   # twice the links' space parts
-LAYOUTS = {'i': np.array([[1, 0], [0, 1], [-1, 0], [0, -1]]),
-           'ii': np.array([[1, 0], [-1, 0], [0, 1], [0, -1]]),
-           'iii': np.array([[1, 0], [0, 1], [0, -1], [-1, 0]])}
+R: NDArray[np.int64] = np.array(e8.ROOTS, dtype=np.int64)
+C: NDArray[np.int64] = np.array(e8.CARTAN, dtype=np.int64)
+_W: NDArray[np.int64] = np.array(tick.tick_matrix(), dtype=np.int64)
+WPERM: NDArray[np.int16] = np.array([e8.INDEX[tuple(int(v) for v in _W @ R[i])] for i in range(240)], dtype=np.int16)
+WINV: NDArray[np.int16] = np.empty(240, dtype=np.int16)
+WINV[WPERM] = np.arange(240, dtype=np.int16)
+_G0: NDArray[np.int64] = R @ (np.array(e8.THETA, dtype=np.int64) @ C)  # <alpha, theta>
+HOP: NDArray[np.int32] = _G0[WPERM].astype(np.int32)                    # g(alpha) = <W alpha, theta>
+U2: NDArray[np.int64] = np.array((1, 2, 2, 3, 2, 2, 1, 1), dtype=np.int64)       # W u2 = -u2 (CRY-1635)
+SIGMA: NDArray[np.int32] = (R @ C @ U2).astype(np.int32)                         # <alpha, u2>: -2..2 on 1, 56, 126, 56, 1 roots
+SPACE2: NDArray[np.int64] = np.array([[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]], dtype=np.int64)   # twice the links' space parts
+LAYOUTS: dict[str, NDArray[np.int64]] = {
+    'i': np.array([[1, 0], [0, 1], [-1, 0], [0, -1]], dtype=np.int64),
+    'ii': np.array([[1, 0], [-1, 0], [0, 1], [0, -1]], dtype=np.int64),
+    'iii': np.array([[1, 0], [0, 1], [0, -1], [-1, 0]], dtype=np.int64),
+}
 RINGS = tick.rings()
-RING_OF = np.zeros(240, dtype=np.int16)
+RING_OF: NDArray[np.int16] = np.zeros(240, dtype=np.int16)
 for _k, _ring in enumerate(RINGS):
     for _r in _ring:
         RING_OF[e8.INDEX[tuple(_r)]] = _k
 
 
-def _period_tables():
+def _vstack2_i32(a: NDArray[np.int32], b: NDArray[np.int32]) -> NDArray[np.int32]:
+    ra, ca = int(a.shape[0]), int(a.shape[1])
+    rb = int(b.shape[0])
+    out = np.zeros((ra + rb, ca), dtype=np.int32)
+    if ra:
+        out[:ra, :] = a
+    if rb:
+        out[ra:, :] = b
+    return out
+
+
+def _concat1_i16(a: NDArray[np.int16], b: NDArray[np.int16]) -> NDArray[np.int16]:
+    ra, rb = int(a.shape[0]), int(b.shape[0])
+    out = np.zeros(ra + rb, dtype=np.int16)
+    if ra:
+        out[:ra] = a
+    if rb:
+        out[ra:] = b
+    return out
+
+
+def _where_mask_i32(cond: NDArray[np.bool_], yes: int | NDArray[np.int32], no: int | NDArray[np.int32]) -> NDArray[np.int32]:
+    out = np.empty(cond.shape, dtype=np.int32)
+    if isinstance(no, int):
+        out[:] = no
+    else:
+        out[:] = no
+    if isinstance(yes, int):
+        out[cond] = yes
+    else:
+        out[cond] = yes[cond]
+    return out
+
+
+def _where_mask_i64(cond: NDArray[np.bool_], yes: NDArray[np.int64], no: NDArray[np.int64]) -> NDArray[np.int64]:
+    out = no.copy()
+    out[cond] = yes[cond]
+    return out
+
+
+def _where_mask_i16(cond: NDArray[np.bool_], yes: NDArray[np.int16], no: NDArray[np.int16]) -> NDArray[np.int16]:
+    out = no.copy()
+    out[cond] = yes[cond]
+    return out
+
+
+def _clip_f64(arr: NDArray[np.float64], lo: float, hi: float) -> NDArray[np.float64]:
+    out = arr.copy()
+    out[out < lo] = lo
+    out[out > hi] = hi
+    return out
+
+
+def _clip_i64(arr: NDArray[np.int64], lo: int, hi: int) -> NDArray[np.int64]:
+    out = arr.copy()
+    out[out < lo] = lo
+    out[out > hi] = hi
+    return out
+
+
+def _period_tables() -> NDArray[np.int32]:
     """D60[p][a]: the move on the links of a chronon with root a over sixty ticks starting at a tick t = p mod 4."""
     out = np.zeros((4, 240, 4), dtype=np.int32)
     for p in range(4):
@@ -53,54 +118,74 @@ def _period_tables():
         for s in range(60):
             out[p, np.arange(240), (p + s) % 4] += HOP[root]
             root = WPERM[root]
-        assert (root == np.arange(240)).all()
+        assert bool((root == np.arange(240)).all())
     return out
 
 
-D60 = _period_tables()
+D60: NDArray[np.int32] = _period_tables()
 
 
 class Plate:
     """Chronons on an L x L periodic plate.  c: place on the four links (N, 4); root: index of the root (N,)."""
 
-    def __init__(self, L: int = 256, layout: str = 'ii'):
-        self.L, self.layout, self.t = L, layout, 0
-        self.c = np.zeros((0, 4), dtype=np.int32)
-        self.root = np.zeros(0, dtype=np.int16)
-        self.origin = np.zeros((0, 2), dtype=np.int32)       # the pixel a chronon started on
-        self.meet, self.met = False, (0, 0, 0)               # meetings on an empty plate (a put-in); last tick's counts
-        self.track = False                                   # keep the meeting log and every tick's places
-        self.log, self.hist = [], []
-        self.nmeet, self._sgn = None, 1                      # how many turning meetings each chronon has had
-        self.on = None                                       # for meet = 'fuse': False once a chronon is back in the vacuum
-        self.hid = None                                      # hidden roots, only for meet = 'light'
+    def __init__(self, L: int = 256, layout: str = 'ii') -> None:
+        self.L: int = L
+        self.layout: str = layout
+        self.t: int = 0
+        self.c: NDArray[np.int32] = np.zeros((0, 4), dtype=np.int32)
+        self.root: NDArray[np.int16] = np.zeros(0, dtype=np.int16)
+        self.origin: NDArray[np.int32] = np.zeros((0, 2), dtype=np.int32)       # the pixel a chronon started on
+        self.meet: bool | str = False
+        self.met: tuple[int, int, int] = (0, 0, 0)           # meetings on an empty plate (a put-in); last tick's counts
+        self.track: bool = False                             # keep the meeting log and every tick's places
+        self.log: list[tuple[int, NDArray[np.int32], NDArray[np.int16], NDArray[np.int16], NDArray[np.int32], NDArray[np.int16], NDArray[np.int16]]] = []
+        self.hist: list[tuple[int, NDArray[np.int32], NDArray[np.int8]]] = []
+        self.nmeet: NDArray[np.int64] | None = None          # how many turning meetings each chronon has had
+        self._sgn: int = 1
+        self.on: NDArray[np.bool_] | None = None             # for meet = 'fuse': False once a chronon is back in the vacuum
+        self.hid: NDArray[np.int16] | None = None            # hidden roots, only for meet = 'light'
+        self.off_t: NDArray[np.int64] | None = None
+        self.mate: NDArray[np.int64] | None = None
+        self.axes: dict[str, int] = {}
 
     # -- starts -----------------------------------------------------------------------------------------------
-    def add(self, pixels, roots):
-        pixels = np.asarray(pixels, dtype=np.int32).reshape(-1, 2)
-        roots = np.asarray(roots, dtype=np.int16).reshape(-1)
-        self.origin = np.vstack([self.origin, pixels])
-        self.root = np.concatenate([self.root, roots])
-        self.c = np.vstack([self.c, np.zeros((len(roots), 4), dtype=np.int32)])
+    def add(
+        self,
+        pixels: Sequence[Sequence[int]] | Sequence[int] | NDArray[Any],
+        roots: Sequence[int] | int | NDArray[Any],
+    ) -> None:
+        pix_arr = np.asarray(pixels, dtype=np.int32).reshape(-1, 2)
+        root_arr = np.asarray(roots, dtype=np.int16).reshape(-1)
+        self.origin = _vstack2_i32(self.origin, pix_arr)
+        self.root = _concat1_i16(self.root, root_arr)
+        self.c = _vstack2_i32(self.c, np.zeros((len(root_arr), 4), dtype=np.int32))
 
-    def add_source(self, pixel):
+    def add_source(self, pixel: Sequence[int] | NDArray[Any]) -> None:
         """All 240 roots at one pixel."""
-        self.add(np.tile(np.asarray(pixel), (240, 1)), np.arange(240))
+        p0 = np.asarray(pixel, dtype=np.int32).reshape(2)
+        pix_arr = np.empty((240, 2), dtype=np.int32)
+        pix_arr[:, 0] = int(p0[0])
+        pix_arr[:, 1] = int(p0[1])
+        self.add(pix_arr, np.arange(240, dtype=np.int16))
 
-    def add_gas(self, n: int, seed: int = 1):
+    def add_gas(self, n: int, seed: int = 1) -> None:
         rng = np.random.default_rng(seed)
         self.add(rng.integers(0, self.L, (n, 2)), rng.integers(0, 240, n))
 
-    def add_disc(self, centre, radius: int, seed: int = 1, per_pixel: int = 4):
+    def add_disc(self, centre: Sequence[int] | NDArray[Any], radius: int, seed: int = 1, per_pixel: int = 4) -> None:
         rng = np.random.default_rng(seed)
         y, x = np.mgrid[-radius:radius + 1, -radius:radius + 1]
         keep = x * x + y * y <= radius * radius
-        pix = np.stack([x[keep] + centre[0], y[keep] + centre[1]], 1)
-        pix = np.repeat(pix, per_pixel, 0)
+        pts_x: NDArray[np.int64] = x[keep] + int(centre[0])
+        pts_y: NDArray[np.int64] = y[keep] + int(centre[1])
+        pix = np.empty((len(pts_x) * per_pixel, 2), dtype=np.int64)
+        for off in range(per_pixel):
+            pix[off::per_pixel, 0] = pts_x
+            pix[off::per_pixel, 1] = pts_y
         self.add(pix, rng.integers(0, 240, len(pix)))
 
     # -- the three resolutions ----------------------------------------------------------------------------------
-    def step(self, n: int = 1):
+    def step(self, n: int = 1) -> None:
         for _ in range(n):
             self._sgn = 1
             if self.meet == 'light':                     # this meeting comes before the hop, so the lights part at once
@@ -113,7 +198,7 @@ class Plate:
             if self.track:
                 self.hist.append((self.t, self.places().copy(), self.sigma().astype(np.int8)))
 
-    def unstep(self, n: int = 1):
+    def unstep(self, n: int = 1) -> None:
         for _ in range(n):
             self._sgn = -1
             if self.track:
@@ -133,7 +218,7 @@ class Plate:
                 while self.log and self.log[-1][0] >= self.t:
                     self.log.pop()
 
-    def _meeting(self, log: bool = False):
+    def _meeting(self, log: bool = False) -> None:
         """Two chronons on one pixel at one tick meet (exactly two: our ruling for run 2133).  Both act at once:
         their meeting makes a root c (the sum for product -1, the difference for +1; CRY-1579) and both are reflected
         in it:      <a,b> = -1:  (a, b) -> (-b, -a)        <a,b> = +1:  (a, b) -> (b, a)        else: they pass.
@@ -145,8 +230,8 @@ class Plate:
                 n = len(self.root)
                 self.on, self.hid = np.ones(n, dtype=bool), self.root.copy()
                 self.off_t, self.mate = np.full(n, -1, dtype=np.int64), np.full(n, -1, dtype=np.int64)
-            pid = np.where(self.on, pid, -1 - np.arange(len(pid)))           # one back in the vacuum meets nothing
-        order = np.argsort(pid, kind='stable')
+            pid = _where_mask_i64(self.on, pid, -1 - np.arange(len(pid), dtype=np.int64))           # one back in the vacuum meets nothing
+        order = np.array(sorted(range(len(pid)), key=lambda idx: int(pid[idx])), dtype=np.int64)
         sp = pid[order]
         same = sp[1:] == sp[:-1]                                             # same[i]: i and i + 1 share a pixel
         first = same.copy()
@@ -162,16 +247,17 @@ class Plate:
             # what they were, with the tick of the meeting, so a step back splits the sum again.
             c = REFL[rb, ra]                                                 # a + b where <a,b> = -1
             minus = (pr == -1) & (PURE[c] > 0)
-            plus = np.zeros_like(minus)
-            pr = np.where(minus, -1, 0)
+            pr = _where_mask_i32(minus, -1, 0)
             i1, i2 = ia[minus], ib[minus]
-            self.hid[i1], self.hid[i2] = at_tick_zero(ra[minus], self.t), at_tick_zero(rb[minus], self.t)
+            assert self.hid is not None and self.on is not None and self.off_t is not None and self.mate is not None
+            self.hid[i1] = at_tick_zero_arr(ra[minus], self.t)
+            self.hid[i2] = at_tick_zero_arr(rb[minus], self.t)
             self.root[i1], self.on[i2], self.off_t[i2], self.mate[i2] = c[minus], False, self.t, i1
             self.met = (int(minus.sum()), 0, int(len(i)))
             self._count(i1, i2)
-            if log and minus.any():
+            if log and bool(minus.any()):
                 self.log.append((self.t, self.places()[i1].copy(), ra[minus].copy(), rb[minus].copy(), pr[minus].copy(),
-                                 c[minus].copy(), np.full(int(minus.sum()), -1)))
+                                 c[minus].copy(), np.full(int(minus.sum()), -1, dtype=np.int16)))
             return
         if self.meet == 'light':
             # Annihilation in one event (a put-in).  Each chronon has a second, hidden root (kept in the tick-0 frame):
@@ -180,18 +266,19 @@ class Plate:
             # shown one:  (e ; u2), (-e ; -u2)  ->  (u2 ; e), (-u2 ; -e).  The sum stays 0; done twice it is undone, so
             # two lights that meet head on give the pair back.
             if self.hid is None or len(self.hid) != len(self.root):
-                r0 = at_tick_zero(self.root, self.t)
-                self.hid = np.where(np.abs(SIGMA[r0]) == 2, r0, np.where(_SIGN[r0] > 0, U2NEG, U2POS)).astype(self.root.dtype)
+                r0 = at_tick_zero_arr(self.root, self.t)
+                fallback = _where_mask_i16(_SIGN[r0] > 0, np.full(len(r0), U2NEG, dtype=np.int16), np.full(len(r0), U2POS, dtype=np.int16))
+                self.hid = _where_mask_i16(np.abs(SIGMA[r0]) == 2, r0, fallback)
             ha, hb = self.hid[ia], self.hid[ib]
-            a0 = at_tick_zero(ra, self.t)
-            lit = np.where(np.abs(SIGMA[a0]) == 2, a0, ha)                       # the light of the two, shown or hidden
+            a0 = at_tick_zero_arr(ra, self.t)
+            lit = _where_mask_i16(np.abs(SIGMA[a0]) == 2, a0, ha)               # the light of the two, shown or hidden
             minus = ((rb == NEG[ra]) & (hb == NEG[ha]) & (np.abs(SIGMA[ha]) + np.abs(SIGMA[a0]) == 2)
                      & (HOP[WPOW[self.t % 30][lit]] != 0))                       # only on a tick on which light hops
             plus = np.zeros_like(minus)
-            pr = np.where(minus, -1, 0)
+            pr = _where_mask_i32(minus, -1, 0)
             w = WPOW[self.t % 30]
-            self.root[ia[minus]], self.hid[ia[minus]] = w[ha[minus]], at_tick_zero(ra[minus], self.t)
-            self.root[ib[minus]], self.hid[ib[minus]] = w[hb[minus]], at_tick_zero(rb[minus], self.t)
+            self.root[ia[minus]], self.hid[ia[minus]] = w[ha[minus]], at_tick_zero_arr(ra[minus], self.t)
+            self.root[ib[minus]], self.hid[ib[minus]] = w[hb[minus]], at_tick_zero_arr(rb[minus], self.t)
         elif self.meet == 'pass':
             # Passing the bit (a put-in): the two arrived on opposite bits, <a,theta> = -<b,theta> = g != 0, and the
             # bit's root goes from one to the other:  (a, b) -> (a - g theta, b + g theta) = (s_theta a, s_theta b).
@@ -199,7 +286,7 @@ class Plate:
             ga, gb = BIT[ra], BIT[rb]
             minus = (ga + gb == 0) & (ga != 0) & (np.abs(ga) == 1)
             plus = np.zeros_like(minus)
-            pr = np.where(minus, -1, 0)
+            pr = _where_mask_i32(minus, -1, 0)
             self.root[ia[minus]], self.root[ib[minus]] = REFL[THETA, ra[minus]], REFL[THETA, rb[minus]]
         else:
             minus, plus = pr == -1, pr == 1
@@ -207,117 +294,136 @@ class Plate:
             self.root[ia[plus]], self.root[ib[plus]] = rb[plus], ra[plus]
         self.met = (int(minus.sum()), int(plus.sum()), int(len(i)))          # turned, exchanged, pairs on a pixel
         self._count(ia[minus], ib[minus])
-        if log and (minus.any() or plus.any()):
+        if log and (bool(minus.any()) or bool(plus.any())):
             k = minus | plus
             self.log.append((self.t, self.places()[ia[k]].copy(), ra[k].copy(), rb[k].copy(), pr[k].copy(),
                              self.root[ia[k]].copy(), self.root[ib[k]].copy()))
 
-    def _count(self, i, j):
+    def _count(self, i: NDArray[np.int64], j: NDArray[np.int64]) -> None:
         if self.nmeet is None or len(self.nmeet) != len(self.root):
             self.nmeet = np.zeros(len(self.root), dtype=np.int64)
-        np.add.at(self.nmeet, i, self._sgn)
-        np.add.at(self.nmeet, j, self._sgn)
+        cnt_i = np.bincount(i, minlength=len(self.root))
+        cnt_j = np.bincount(j, minlength=len(self.root))
+        self.nmeet += self._sgn * (cnt_i + cnt_j)
 
-    def _unfuse(self):
-        j = np.nonzero(self.off_t == self.t)[0] if self.on is not None else []
+    def _unfuse(self) -> None:
+        j = np.nonzero(self.off_t == self.t)[0] if self.on is not None else np.zeros(0, dtype=np.int64)
         self.met = (len(j), 0, 0)
         if len(j):
+            assert self.hid is not None and self.on is not None and self.off_t is not None and self.mate is not None
             i, w = self.mate[j], WPOW[self.t % 30]
             self.root[i], self.root[j] = w[self.hid[i]], w[self.hid[j]]
             self.on[j], self.off_t[j] = True, -1
             self._count(i, j)
 
-    def places(self):
+    def places(self) -> NDArray[np.int32]:
         """Every chronon's place on the plate, not wrapped round (for histories)."""
         return self.origin + self.c @ LAYOUTS[self.layout].astype(np.int32)
 
-    def jump(self, periods: int = 1):
+    def jump(self, periods: int = 1) -> None:
         """Sixty ticks at once, forward or back; the same state as sixty steps (free hop only)."""
         assert not self.meet, 'with meetings every tick must be stepped'
         self.c += periods * D60[self.t % 4][self.root]
         self.t += 60 * periods
 
     # -- what is seen -------------------------------------------------------------------------------------------
-    def pixels(self):
+    def pixels(self) -> NDArray[np.int32]:
         return self.places() % self.L
 
-    def lifted(self):
+    def lifted(self) -> tuple[NDArray[np.int64], NDArray[np.float64]]:
         """(T; x, y, z) of every chronon: lattice time and the three space coordinates, from the start's pixel.
         The start is flat: the plate's own two directions carry the origin, the dropped ones start at 0."""
         xyz = (self.c @ SPACE2) / 2.0
         T = self.c.sum(1)
         return T, xyz
 
-    def sigma(self):
+    def sigma(self) -> NDArray[np.int32]:
         """The label a view keeps: (-1)^t <root, u2> (run 2141)."""
         s = SIGMA[self.root]
         return -s if self.t % 2 else s
 
-    def class_counts(self):
+    def class_counts(self) -> NDArray[np.int64]:
         """rho[s + 2, y, x]: chronons of each of the five classes at each pixel."""
         p = self.pixels()
         cls = self.sigma() + 2
         if self.meet == 'fuse':
-            cls = np.where(PURE[self.root] > 0, 4, cls)                      # one wave only: drawn in the last colour
+            cls = _where_mask_i32(PURE[self.root] > 0, 4, cls)                # one wave only: drawn in the last colour
         idx = cls * self.L * self.L + p[:, 1] * self.L + p[:, 0]
         if self.on is not None:
             idx = idx[self.on]
         return np.bincount(idx, minlength=5 * self.L * self.L).reshape(5, self.L, self.L)
 
-    def ring_counts(self):
+    def ring_counts(self) -> NDArray[np.int64]:
         return np.bincount(RING_OF[self.root], minlength=len(RINGS))
 
 
 class Field:
     """The field resolution: five counts a pixel and their drift, a whole period at a time."""
 
-    def __init__(self, plate: Plate):
+    def __init__(self, plate: Plate) -> None:
         assert plate.t % 60 == 0, 'the field is exact at whole periods'
-        self.L, self.layout, self.t = plate.L, plate.layout, plate.t
-        self.rho = plate.class_counts()
+        self.L: int = plate.L
+        self.layout: str = plate.layout
+        self.t: int = plate.t
+        self.rho: NDArray[np.int64] = plate.class_counts()
         lay = LAYOUTS[self.layout].astype(np.int64)
-        self.drift = np.zeros((5, 2), dtype=np.int64)        # pixels a period, for sigma = -2..2
+        self.drift: NDArray[np.int64] = np.zeros((5, 2), dtype=np.int64)        # pixels a period, for sigma = -2..2
         for s in range(-2, 3):
             a = int(np.nonzero(SIGMA == s)[0][0])
             self.drift[s + 2] = D60[0][a] @ lay
-            assert all((D60[0][b] @ lay == self.drift[s + 2]).all() for b in np.nonzero(SIGMA == s)[0])   # t = 0 mod 4 here
+            assert all(bool((D60[0][b] @ lay == self.drift[s + 2]).all()) for b in np.nonzero(SIGMA == s)[0])   # t = 0 mod 4 here
 
-    def jump(self, periods: int = 1):
+    def jump(self, periods: int = 1) -> None:
         for k in range(5):
             dx, dy = (int(v) for v in periods * self.drift[k])
             if dx or dy:
-                self.rho[k] = np.roll(self.rho[k], shift=(dy, dx), axis=(0, 1))
+                sy = dy % self.L
+                sx = dx % self.L
+                ys = (np.arange(self.L) - sy) % self.L
+                xs = (np.arange(self.L) - sx) % self.L
+                self.rho[k] = self.rho[k][np.ix_(ys, xs)]
         self.t += 60 * periods
 
-    def class_counts(self):
+    def class_counts(self) -> NDArray[np.int64]:
         return self.rho
 
 
 # -- pictures -----------------------------------------------------------------------------------------------------
-_COL = np.array([[95, 105, 190], [70, 200, 235], [150, 150, 150], [255, 170, 60], [190, 100, 95]], dtype=np.float64)
+_COL: NDArray[np.float64] = np.array([[95, 105, 190], [70, 200, 235], [150, 150, 150], [255, 170, 60], [190, 100, 95]], dtype=np.float64)
 
 
-def brightness_scale(rho):
+def brightness_scale(rho: NDArray[Any]) -> float:
     """The count shown at full brightness; taken once at a scene's start so the picture does not flicker."""
     w = np.log1p(rho.astype(np.float64))
     lit = w[w > 0]
-    return max(float(np.percentile(lit, 99.5)) if lit.size else 1.0, 1e-9)       # a few pile-ups must not dim the rest
+    if not lit.size:
+        return 1.0
+    s_lit = sorted(float(v) for v in lit.tolist())
+    pos = 0.995 * (len(s_lit) - 1)
+    lo_idx = int(pos)
+    hi_idx = min(lo_idx + 1, len(s_lit) - 1)
+    frac = pos - lo_idx
+    val = s_lit[lo_idx] * (1.0 - frac) + s_lit[hi_idx] * frac
+    return max(val, 1e-9)       # a few pile-ups must not dim the rest
 
 
-def picture(rho, gain: float = 1.0, top: float | None = None):
+def picture(rho: NDArray[Any], gain: float = 1.0, top: float | None = None) -> NDArray[np.uint8]:
     """Five class counts a pixel to an RGBA image (H, W, 4), uint8: cool for sigma < 0, grey for 0, warm for > 0."""
     w = np.log1p(rho.astype(np.float64))
     if top is None:
         top = brightness_scale(rho)
-    w = np.where(w > 0, np.clip(gain * (0.25 + 0.75 * w / top), 0, 1), 0.0)     # every occupied pixel is visible
-    rgb = np.clip(np.tensordot(w, _COL, axes=([0], [0])), 0, 255)
+    scaled = _clip_f64(gain * (0.25 + 0.75 * w / top), 0.0, 1.0)
+    w_vis = np.zeros_like(w)
+    pos_mask: NDArray[np.bool_] = w > 0
+    w_vis[pos_mask] = scaled[pos_mask]
+    rgb = _clip_f64(np.tensordot(w_vis, _COL, axes=([0], [0])), 0.0, 255.0)
     out = np.empty(rgb.shape[:2] + (4,), dtype=np.uint8)
     out[..., :3] = rgb
     out[..., 3] = 255
     return out
 
 
-def lifted_picture(plate: Plate, size: int, az: float, el: float, colour: str = 'sigma', gain: float = 1.0):
+def lifted_picture(plate: Plate, size: int, az: float, el: float, colour: str = 'sigma', gain: float = 1.0) -> NDArray[np.uint8]:
     """The chronons at their lifted places, seen from an angle: the plate's two directions and the dropped space axis
     (lattice time as colour when colour = 'time').  An orthographic view; no modem in it."""
     T, xyz = plate.lifted()
@@ -325,8 +431,11 @@ def lifted_picture(plate: Plate, size: int, az: float, el: float, colour: str = 
     # the plate's own position (with the start's pixel) for the two kept directions, the lifted place for the third
     p = plate.origin + plate.c @ lay.astype(np.int32)
     drop = {'i': 1, 'ii': 0, 'iii': 2}[plate.layout]
-    pts = np.stack([p[:, 0] - plate.L / 2, p[:, 1] - plate.L / 2, xyz[:, drop]], 1)
-    ca, sa, ce, se = np.cos(az), np.sin(az), np.cos(el), np.sin(el)
+    pts = np.empty((len(p), 3), dtype=np.float64)
+    pts[:, 0] = p[:, 0] - plate.L / 2
+    pts[:, 1] = p[:, 1] - plate.L / 2
+    pts[:, 2] = xyz[:, drop]
+    ca, sa, ce, se = float(np.cos(az)), float(np.sin(az)), float(np.cos(el)), float(np.sin(el))
     x1 = ca * pts[:, 0] + sa * pts[:, 1]
     y1 = -sa * pts[:, 0] + ca * pts[:, 1]
     u = x1
@@ -336,25 +445,25 @@ def lifted_picture(plate: Plate, size: int, az: float, el: float, colour: str = 
     iv = np.round(v * scale + size / 2).astype(np.int64)
     ok = (iu >= 0) & (iu < size) & (iv >= 0) & (iv < size)
     if colour == 'time':
-        span = max(int(np.abs(T).max()), 1)
-        k = np.clip(np.round(2 + 2 * T / span), 0, 4).astype(np.int64)
+        span = max(int(np.abs(T).max()), 1) if len(T) else 1
+        k = _clip_i64(np.round(2 + 2 * T / span).astype(np.int64), 0, 4)
     else:
-        k = plate.sigma() + 2
+        k = (plate.sigma() + 2).astype(np.int64)
     idx = k[ok] * size * size + iv[ok] * size + iu[ok]
     rho = np.bincount(idx, minlength=5 * size * size).reshape(5, size, size)
     return picture(rho, gain)
 
 
-WPOW = np.zeros((30, 240), dtype=np.int16)
-WPOW[0] = np.arange(240)
+WPOW: NDArray[np.int16] = np.zeros((30, 240), dtype=np.int16)
+WPOW[0] = np.arange(240, dtype=np.int16)
 for _t in range(1, 30):
     WPOW[_t] = WPERM[WPOW[_t - 1]]
 
 
-def roots_of(kind: str, generation=None):
+def roots_of(kind: str, generation: int | None = None) -> list[int]:
     """Root indices of a kind in core's old labels (the default labelling), e.g. roots_of('e', 1)."""
     from physics import labels
-    out = []
+    out: list[int] = []
     for i, r in enumerate(e8.ROOTS):
         lab = labels.old_label(r)
         if lab.kind == kind and (generation is None or lab.generation == generation):
@@ -363,27 +472,28 @@ def roots_of(kind: str, generation=None):
 
 
 # -- pixels that act on each other: the one-way reflection (run 2142, arm B; a put-in, not from the records) -------
-PROD = (R @ C @ R.T).astype(np.int32)                         # <a, b>
-REFL = np.array([[e8.INDEX[tuple(int(v) for v in R[a] - PROD[a, b] * R[b])] for a in range(240)] for b in range(240)],
-                dtype=np.int16)                               # REFL[b, a] = index of s_b(a)
-NEG = np.array([e8.INDEX[tuple(int(-v) for v in r)] for r in R], dtype=np.int16)
+PROD: NDArray[np.int32] = (R @ C @ R.T).astype(np.int32)                         # <a, b>
+REFL: NDArray[np.int16] = np.array(
+    [[e8.INDEX[tuple(int(v) for v in R[a] - PROD[a, b] * R[b])] for a in range(240)] for b in range(240)],
+    dtype=np.int16,
+)                               # REFL[b, a] = index of s_b(a)
+NEG: NDArray[np.int16] = np.array([e8.INDEX[tuple(int(-v) for v in r)] for r in R], dtype=np.int16)
 
 
-def _palette():
+def _palette() -> NDArray[np.uint8]:
     """A colour for each root; a root and its opposite share a hue (one chronon), the opposite is darker."""
-    import colorsys
-    line = np.minimum(np.arange(240), NEG)
-    ids = {v: k for k, v in enumerate(sorted(set(line.tolist())))}
+    line = np.minimum(np.arange(240, dtype=np.int16), NEG)
+    ids = {v: k for k, v in enumerate(sorted(set(int(x) for x in line.tolist())))}
     pal = np.zeros((240, 3), dtype=np.uint8)
     for a in range(240):
         k = ids[int(line[a])]
         h = (k * 0.6180339887) % 1.0
-        r, g, b = colorsys.hsv_to_rgb(h, 0.75, 1.0 if a == line[a] else 0.55)
-        pal[a] = (int(255 * r), int(255 * g), int(255 * b))
+        r_c, g_c, b_c = colorsys.hsv_to_rgb(h, 0.75, 1.0 if a == int(line[a]) else 0.55)
+        pal[a] = (int(255 * r_c), int(255 * g_c), int(255 * b_c))
     return pal
 
 
-PALETTE = _palette()
+PALETTE: NDArray[np.uint8] = _palette()
 
 
 class Mirror:
@@ -395,35 +505,38 @@ class Mirror:
     Done twice it gives back what went in, so unstep is the same event at the tick before.  A twin plate that differs
     in one pixel can be carried along, to show how a change spreads."""
 
-    def __init__(self, L: int = 256, bits: bool = False):
-        self.L, self.t, self.bits = L, 0, bits
-        self.S = np.zeros((L, L), dtype=np.int16)
-        self.twin = None
-        self.base, self.marks = 0, []                    # the plate's own root and marked roots, as they were at tick 0
+    def __init__(self, L: int = 256, bits: bool = False) -> None:
+        self.L: int = L
+        self.t: int = 0
+        self.bits: bool = bits
+        self.S: NDArray[np.int16] = np.zeros((L, L), dtype=np.int16)
+        self.twin: NDArray[np.int16] | None = None
+        self.base: int = 0
+        self.marks: list[int] = []                    # the plate's own root and marked roots, as they were at tick 0
 
-    def uniform(self, a: int = 0):
+    def uniform(self, a: int = 0) -> None:
         self.S[:] = a
         self.base = int(a)
 
-    def put(self, pixel, root: int, mark: bool = True):
-        self.S[pixel[1], pixel[0]] = root
+    def put(self, pixel: Sequence[int] | NDArray[Any], root: int, mark: bool = True) -> None:
+        self.S[int(pixel[1]), int(pixel[0])] = root
         if mark and root not in self.marks:
             self.marks.append(int(root))
 
-    def random(self, seed: int = 1):
-        self.S = np.random.default_rng(seed).integers(0, 240, (self.L, self.L)).astype(np.int16)
+    def random(self, seed: int = 1) -> None:
+        self.S[:] = np.random.default_rng(seed).integers(0, 240, (self.L, self.L)).astype(np.int16)
 
-    def seed(self, pixel, kind: int = -1):
+    def seed(self, pixel: Sequence[int] | NDArray[Any], kind: int = -1) -> None:
         """Put at one pixel a root whose product with the pixel's own root is `kind` (+-1 spreads, 0 does not)."""
-        a = int(self.S[pixel[1], pixel[0]])
-        self.S[pixel[1], pixel[0]] = int(np.nonzero(PROD[a] == kind)[0][0])
+        a = int(self.S[int(pixel[1]), int(pixel[0])])
+        self.S[int(pixel[1]), int(pixel[0])] = int(np.nonzero(PROD[a] == kind)[0][0])
 
-    def make_twin(self, pixel):
+    def make_twin(self, pixel: Sequence[int] | NDArray[Any]) -> None:
         self.twin = self.S.copy()
-        a = int(self.twin[pixel[1], pixel[0]])
-        self.twin[pixel[1], pixel[0]] = int(np.nonzero(PROD[a] == -1)[0][0])
+        a = int(self.twin[int(pixel[1]), int(pixel[0])])
+        self.twin[int(pixel[1]), int(pixel[0])] = int(np.nonzero(PROD[a] == -1)[0][0])
 
-    def _pairs(self, t):
+    def _pairs(self, t: int) -> tuple[tuple[NDArray[np.int64], ...], tuple[NDArray[np.int64], ...]]:
         k = t % 4
         c = np.arange(0 if k < 2 else 1, self.L, 2)
         o = np.arange(self.L)
@@ -431,27 +544,27 @@ class Mirror:
             return np.ix_(c, o), np.ix_((c + 1) % self.L, o)
         return np.ix_(o, c), np.ix_(o, (c + 1) % self.L)
 
-    def _event(self, t):
+    def _event(self, t: int) -> None:
         tail, head = self._pairs(t)
-        for S in (self.S, self.twin):
-            if S is not None:
-                h, a = S[head], S[tail]
+        for grid in (self.S, self.twin):
+            if grid is not None:
+                h, a = grid[head], grid[tail]
                 r = REFL[h, a]
-                S[tail] = np.where(HOP[h] != 0, r, a) if self.bits else r      # bits: the neighbour acts when it carries a bit
+                grid[tail] = _where_mask_i16(HOP[h] != 0, r, a) if self.bits else r      # bits: the neighbour acts when it carries a bit
 
-    def _tick(self, perm):
-        self.S = perm[self.S]
+    def _tick(self, perm: NDArray[np.int16]) -> None:
+        self.S[:] = perm[self.S]
         if self.twin is not None:
             self.twin = perm[self.twin]
 
-    def step(self, n: int = 1):
+    def step(self, n: int = 1) -> None:
         for _ in range(n):
             self._event(self.t)
             if self.bits:
                 self._tick(WPERM)                         # every pixel ticks: a -> W a
             self.t += 1
 
-    def unstep(self, n: int = 1):
+    def unstep(self, n: int = 1) -> None:
         for _ in range(n):
             self.t -= 1
             if self.bits:
@@ -462,7 +575,8 @@ class Mirror:
         """Where the tick has carried a root of tick 0 by now (itself when the pixels do not tick)."""
         return int(WPOW[self.t % 30, root]) if self.bits else int(root)
 
-    def picture(self, mode: str = 'roots', base: int | None = None):
+    def picture(self, mode: str = 'roots', base: int | None = None) -> NDArray[np.uint8]:
+        del base
         if mode == 'change' and self.twin is not None:
             rgb = (PALETTE[self.S] // 5).astype(np.uint8)
             rgb[self.S != self.twin] = (255, 255, 255)
@@ -481,78 +595,110 @@ class Mirror:
         return out
 
 
-THETA = int(e8.INDEX[tuple(e8.THETA)])
-BIT = (R @ C @ R[THETA]).astype(np.int32)                 # <a, theta>: the bit a chronon has just hopped on
+THETA: int = int(e8.INDEX[tuple(e8.THETA)])
+BIT: NDArray[np.int32] = (R @ C @ R[THETA]).astype(np.int32)                 # <a, theta>: the bit a chronon has just hopped on
 
 
-_u = np.nonzero(np.abs(SIGMA) == 2)[0]
-U2POS, U2NEG = int(_u[SIGMA[_u] == 2][0]), int(_u[SIGMA[_u] == -2][0])       # the two light-like roots, +-u2
+_u: NDArray[np.int64] = np.nonzero(np.abs(SIGMA) == 2)[0]
+U2POS: int = int(_u[SIGMA[_u] == 2][0])
+U2NEG: int = int(_u[SIGMA[_u] == -2][0])       # the two light-like roots, +-u2
 
 
-def _sign_table():
+def _sign_table() -> NDArray[np.int8]:
     from physics import labels
-    q = np.array([float(labels.old_label(r).charge) for r in e8.ROOTS])
-    return np.where(q != 0, np.sign(q), np.where(np.arange(240) < NEG, 1, -1)).astype(np.int8)
+    q = np.array([float(labels.old_label(r).charge) for r in e8.ROOTS], dtype=np.float64)
+    neg_mask = np.arange(240, dtype=np.int16) < NEG
+    out = np.full(240, -1, dtype=np.int8)
+    out[neg_mask] = 1
+    nz = q != 0
+    out[nz] = np.sign(q[nz]).astype(np.int8)
+    return out
 
 
-_SIGN = _sign_table()                                    # the charge's sign; for neutral roots one of each opposite pair
+_SIGN: NDArray[np.int8] = _sign_table()                                    # the charge's sign; for neutral roots one of each opposite pair
 
 
-
-def _pure_table():
+def _pure_table() -> NDArray[np.int8]:
     """PURE[a] = 2, 3 or 5 for a root whose thirty bits have that period and add to nought over the day: the roots of
     the A1, A2 and A4 the tick turns (CRY-973; 2, 6 and 20 roots), else 0."""
-    g = np.array([BIT[WPOW[t]] for t in range(30)]).T
+    g = np.array([BIT[WPOW[t]] for t in range(30)], dtype=np.int32).T
     out = np.zeros(240, dtype=np.int8)
     for a in range(240):
-        if g[a].sum() == 0:
+        row = g[a]
+        if int(row.sum()) == 0:
             for p in (2, 3, 5):
-                if (np.roll(g[a], -p) == g[a]).all():
+                idx = (np.arange(30) + p) % 30
+                if bool((row[idx] == row).all()):
                     out[a] = p
                     break
     return out
 
 
-PURE = _pure_table()
+PURE: NDArray[np.int8] = _pure_table()
 
 
 # -- histories: every meeting is a vertex, every chronon between meetings a line ---------------------------------------
-def _label_tables():
+def _label_tables() -> tuple[list[str], NDArray[np.float64]]:
     from physics import labels
     labs = [labels.old_label(r) for r in e8.ROOTS]
     kind = [lab.kind + (f' {abs(lab.generation)}' if lab.generation else '') for lab in labs]
-    charge = np.array([float(lab.charge) for lab in labs])
+    charge = np.array([float(lab.charge) for lab in labs], dtype=np.float64)
     return kind, charge
 
 
 KIND, CHARGE = _label_tables()
 for _i in (U2POS, U2NEG):
     KIND[_i] = 'light'                                   # T = 0, half a pixel a tick; core's old label: Higgs_10_6
-DAYSUM = np.array([tick.day_sum(r) for r in e8.ROOTS], dtype=np.int32)
+DAYSUM: NDArray[np.int32] = np.array([tick.day_sum(r) for r in e8.ROOTS], dtype=np.int32)
 
 
-def at_tick_zero(root, t):
+@overload
+def at_tick_zero(root: int, t: int) -> int: ...
+
+
+@overload
+def at_tick_zero(root: NDArray[np.int16], t: int) -> NDArray[np.int16]: ...
+
+
+def at_tick_zero(root: int | NDArray[np.int16], t: int) -> int | NDArray[np.int16]:
     """The root a chronon's root was at tick 0, had it only ticked: W^(-t) root.  Kinds are read at this fixed phase
     (core's old labels), so a line keeps its name while the tick carries the root round its ring."""
+    res = WPOW[(-t) % 30][root]
+    return int(res) if isinstance(root, int) else res
+
+
+def at_tick_zero_arr(root: NDArray[np.int16], t: int) -> NDArray[np.int16]:
+    """Array version of at_tick_zero."""
     return WPOW[(-t) % 30][root]
 
 
-def vertices(plate: Plate, top: int = 6):
+def vertices(plate: Plate, top: int = 6) -> dict[str, Any]:
     """The meetings so far, by what went in and what came out, with what each kind of vertex keeps."""
-    from collections import Counter
-    turn, swap = Counter(), 0
+    turn: Counter[tuple[int, int, int, int]] = Counter()
+    swap = 0
     for t, _, ra, rb, pr, rc, rd in plate.log:
-        a0, b0 = at_tick_zero(ra, t), at_tick_zero(rb, t)
-        c0, d0 = at_tick_zero(rc, t), at_tick_zero(rd, t)
+        a0, b0 = at_tick_zero_arr(ra, t), at_tick_zero_arr(rb, t)
+        c0 = at_tick_zero_arr(rc, t)
+        d_raw = rd.copy()
+        d_pos = rd >= 0
+        if bool(d_pos.any()):
+            d_raw[d_pos] = WPOW[(-t) % 30][rd[d_pos]]
         swap += int((pr == 1).sum())
         k = pr == -1
-        for a, b, c, d in zip(a0[k].tolist(), b0[k].tolist(), c0[k].tolist(), np.where(rd[k] < 0, -1, d0[k]).tolist()):
-            if d >= 0 and KIND[a] > KIND[b]:
-                a, b, c, d = b, a, d, c
-            turn[(a, b, c, d)] += 1
-    rows, kept = [], 0
+        rd_k = rd[k]
+        d0_k = d_raw[k]
+        d_sel = np.empty(len(rd_k), dtype=np.int64)
+        for idx_row in range(len(rd_k)):
+            d_sel[idx_row] = -1 if int(rd_k[idx_row]) < 0 else int(d0_k[idx_row])
+        for a, b, c, d in zip(a0[k].tolist(), b0[k].tolist(), c0[k].tolist(), d_sel.tolist()):
+            ai, bi, ci, di = int(a), int(b), int(c), int(d)
+            if di >= 0 and KIND[ai] > KIND[bi]:
+                ai, bi, ci, di = bi, ai, di, ci
+            turn[(ai, bi, ci, di)] += 1
+    rows: list[dict[str, Any]] = []
+    kept = 0
     for (a, b, c, d), n in turn.most_common():
-        qin, qout = CHARGE[a] + CHARGE[b], CHARGE[c] + (CHARGE[d] if d >= 0 else 0)
+        qin, qout = float(CHARGE[a] + CHARGE[b]), float(CHARGE[c] + (CHARGE[d] if d >= 0 else 0.0))
         fin, fout = int(DAYSUM[a] + DAYSUM[b]), int(DAYSUM[c] + (DAYSUM[d] if d >= 0 else 0))
         if abs(qin - qout) < 1e-9:
             kept += n
@@ -563,12 +709,12 @@ def vertices(plate: Plate, top: int = 6):
     return dict(turned=total, exchanged=swap, charge_kept=kept, rows=rows[:top])
 
 
-def history_picture(plate: Plate, size: int = 480, gain: float = 1.0, ghost: Plate = None):
+def history_picture(plate: Plate, size: int = 480, gain: float = 1.0, ghost: Plate | None = None) -> NDArray[np.uint8]:
     """Place against tick: across, the place along the plate's drift diagonal; up, the tick.  Colours as the plate's;
     a white dot at every meeting that turned a pair."""
     if not plate.hist:
         return picture(np.zeros((5, size, size), dtype=np.int64), gain)
-    d = np.array({'ii': (1, 1), 'iii': (1, -1), 'i': (1, 0)}[plate.layout])
+    d = np.array({'ii': (1, 1), 'iii': (1, -1), 'i': (1, 0)}[plate.layout], dtype=np.int64)
     t0, t1 = plate.hist[0][0], plate.hist[-1][0]
     us = [h[1] @ d for h in plate.hist]
     gus = [h[1] @ d for h in ghost.hist] if ghost is not None else []      # the same start run without meetings
@@ -578,11 +724,15 @@ def history_picture(plate: Plate, size: int = 480, gain: float = 1.0, ghost: Pla
     plate.axes = dict(lo=lo, span_u=span_u, nu=nu, t0=t0, span_t=span_t, nt=nt)
     rho = np.zeros((5, nt, nu), dtype=np.int64)
     for (t, _, sg), u in zip(plate.hist, us):
-        np.add.at(rho, (sg.astype(np.int64) + 2, ((t - t0) * (nt - 1)) // span_t, ((u - lo) * (nu - 1)) // span_u), 1)
+        ch_arr = sg.astype(np.int64) + 2
+        t_bin = ((t - t0) * (nt - 1)) // span_t
+        u_bin = ((u - lo) * (nu - 1)) // span_u
+        flat_idx = ch_arr * nu + u_bin
+        rho[:, t_bin, :] += np.bincount(flat_idx, minlength=5 * nu).reshape(5, nu)
     img = picture(rho, gain)
-    for t, pl, ra, rb, pr, _c, _d in plate.log:
+    for t, pl, _ra, _rb, pr, _c, _d in plate.log:
         k = pr == -1
-        if k.any() and t0 <= t <= t1:
+        if bool(k.any()) and t0 <= t <= t1:
             img[((t - t0) * (nt - 1)) // span_t, ((pl[k] @ d - lo) * (nu - 1)) // span_u, :3] = 255
     for (t, _, _), u in zip(ghost.hist if ghost is not None else [], gus):
         if t0 <= t <= t1:
@@ -595,9 +745,23 @@ def history_picture(plate: Plate, size: int = 480, gain: float = 1.0, ghost: Pla
 
 
 # -- the full hop (CRY-1657; run 2142 arm A, CRY-1815): from the records -----------------------------------------------
-LOOP = np.array(e8.word((4, 2, 3, 5, 1, 6, 7, 8)), dtype=object)             # the eight reflections
-THROW = (np.array(e8.THETA, dtype=np.int64) @ C).astype(object)              # <., theta>
-TH8 = np.array(e8.THETA, dtype=object)
+LOOP: NDArray[Any] = np.array(e8.word((4, 2, 3, 5, 1, 6, 7, 8)), dtype=object)             # the eight reflections
+THROW: NDArray[Any] = (np.array(e8.THETA, dtype=np.int64) @ C).astype(object)              # <., theta>
+TH8: NDArray[Any] = np.array(e8.THETA, dtype=object)
+
+
+def vstack2_obj(a: NDArray[Any], b: NDArray[Any]) -> NDArray[Any]:
+    ra, ca = int(a.shape[0]), int(a.shape[1])
+    rb = int(b.shape[0])
+    out = np.zeros((ra + rb, ca), dtype=object)
+    if ra:
+        out[:ra, :] = a
+    if rb:
+        out[ra:, :] = b
+    return out
+
+
+_vstack2_obj = vstack2_obj
 
 
 class FullHop:
@@ -605,14 +769,17 @@ class FullHop:
     a <- a1 + p theta;  x_j <- x_j + p;  j = t mod 4.  The state a is a vector of E8's lattice, not always a root.
     With x = 0 the first tick is the dots-only hop.  Back is by the kept past (few chronons)."""
 
-    def __init__(self):
-        self.a, self.x, self.t, self.past = np.zeros((0, 8), dtype=object), np.zeros((0, 4), dtype=object), 0, []
+    def __init__(self) -> None:
+        self.a: NDArray[Any] = np.zeros((0, 8), dtype=object)
+        self.x: NDArray[Any] = np.zeros((0, 4), dtype=object)
+        self.t: int = 0
+        self.past: list[tuple[NDArray[Any], NDArray[Any]]] = []
 
-    def add(self, root, x=(0, 0, 0, 0)):
-        self.a = np.vstack([self.a, np.array([int(v) for v in R[root]], dtype=object)[None]])
-        self.x = np.vstack([self.x, np.array([int(v) for v in x], dtype=object)[None]])
+    def add(self, root: int, x: Sequence[int] = (0, 0, 0, 0)) -> None:
+        self.a = _vstack2_obj(self.a, np.array([[int(v) for v in R[root]]], dtype=object))
+        self.x = _vstack2_obj(self.x, np.array([[int(v) for v in x]], dtype=object))
 
-    def step(self, n=1):
+    def step(self, n: int = 1) -> None:
         for _ in range(n):
             self.past.append((self.a.copy(), self.x.copy()))
             j = self.t % 4
@@ -622,47 +789,54 @@ class FullHop:
             self.x[:, j] = self.x[:, j] + p
             self.t += 1
 
-    def unstep(self, n=1):
+    def unstep(self, n: int = 1) -> None:
         for _ in range(min(n, len(self.past))):
             self.a, self.x = self.past.pop()
             self.t -= 1
 
-    def track(self):
+    def track(self) -> list[NDArray[Any]]:
         """Every tick's link coordinates, the present one last: a list of (N, 4) arrays."""
         return [x for _, x in self.past] + [self.x]
 
 
-def space_distance(x, origin=None):
+def space_distance(x: NDArray[Any], origin: NDArray[Any] | None = None) -> NDArray[np.float64]:
     """|space part| of link coordinates x (N, 4), as floats; from origin (4,) if given."""
     d = x if origin is None else x - origin
     xyz = d @ SPACE2.astype(object)
-    return np.array([float(sum(int(v) ** 2 for v in row)) ** 0.5 / 2 for row in xyz])
+    return np.array([float(sum(int(v) ** 2 for v in row)) ** 0.5 / 2 for row in xyz], dtype=np.float64)
 
 
-def plot_picture(series, size: int = 480, log: bool = False):
+def plot_picture(series: Sequence[tuple[tuple[int, int, int], Sequence[float] | NDArray[Any]]], size: int = 480, log: bool = False) -> tuple[NDArray[np.uint8], float]:
     """Lines against tick.  series: (rgb, values); log: log10(1 + |value|).  Returns the picture and the top value."""
     img = np.zeros((size, size, 4), dtype=np.uint8)
     img[..., 3] = 255
-    f = (lambda y: np.log10(1 + np.abs(np.array(y, dtype=float)))) if log else (lambda y: np.array(y, dtype=float))
-    ys = [f(y) for _, y in series if len(y) > 1]
+    ys: list[NDArray[np.float64]] = []
+    kept_rgb: list[tuple[int, int, int]] = []
+    for rgb, val in series:
+        if len(val) > 1:
+            arr = np.asarray(val, dtype=np.float64)
+            ys.append(np.log10(1.0 + np.abs(arr)) if log else arr)
+            kept_rgb.append(rgb)
     if not ys:
         return img, 0.0
     n = max(len(y) for y in ys)
-    lo, hi = min(0.0, min(y.min() for y in ys)), max(y.max() for y in ys)
-    hi = hi if hi > lo else lo + 1
-    cols = np.arange(size) * (n - 1) / (size - 1)
-    for (rgb, _), y in zip([sr for sr in series if len(sr[1]) > 1], ys):
-        v = np.interp(cols, np.arange(len(y)), y, right=np.nan)
-        r = np.clip(np.round((hi - np.nan_to_num(v, nan=lo)) / (hi - lo) * (size - 1)).astype(int), 0, size - 1)
+    lo, hi = min(0.0, min(float(y.min()) for y in ys)), max(float(y.max()) for y in ys)
+    hi = hi if hi > lo else lo + 1.0
+    cols = np.arange(size, dtype=np.float64) * (n - 1) / (size - 1)
+    for rgb, y in zip(kept_rgb, ys):
+        v = np.interp(cols, np.arange(len(y), dtype=np.float64), y, right=np.nan)
+        v_clean = v.copy()
+        v_clean[np.isnan(v_clean)] = lo
+        r = _clip_i64(np.round((hi - v_clean) / (hi - lo) * (size - 1)).astype(np.int64), 0, size - 1)
         for c in range(size):
             if np.isnan(v[c]):
                 break
-            a, b = sorted((r[c - 1] if c else r[c], r[c]))
+            a, b = sorted((int(r[c - 1]) if c else int(r[c]), int(r[c])))
             img[a:b + 1, c, :3] = rgb
     return img, float(hi)
 
 
-def radar(u0, v, U, T):
+def radar(u0: float, v: float, U: float, T: float) -> tuple[float, float]:
     """Radar time and distance of the event (U, T) for an observer on the straight line u = u0 + v t, with light at one
     unit of u a tick both ways: light leaves at t1, meets the event, is back at t2; time (t1 + t2) / 2, distance
     (t2 - t1) / 2.  The wobble of the paths within a period is left out."""

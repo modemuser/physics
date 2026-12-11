@@ -1,18 +1,23 @@
 """The engine against run 2139 (CRY-1812) and run 2141 (CRY-1814).  Run:  .venv/bin/python src/python/physics/tests/test_engine.py"""
+from __future__ import annotations
+
+import importlib
 import os
-import sys
 import time
+from fractions import Fraction as F
+from typing import Any
 
 import numpy as np
+from numpy.typing import NDArray
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))
 from physics import engine as E
 
-REF = np.load(os.path.join(ROOT, 'sims', 'run2139', 'hop_paths.npz'))
+REF: Any = np.load(os.path.join(ROOT, 'sims', 'run2139', 'hop_paths.npz'))
 
 
-def source(L=64, layout='i'):
+def source(L: int = 64, layout: str = 'i') -> E.Plate:
     p = E.Plate(L, layout)
     p.add_source((L // 2, L // 2))
     return p
@@ -39,11 +44,11 @@ def test_period_sixty_in_layout_i():
     p = E.Plate(64, 'i')
     p.add_gas(3000, seed=2)
     start, far = p.pixels().copy(), 0
-    for t in range(1, 61):
+    for _t in range(1, 61):
         p.step()
         d = (p.pixels() - start + 32) % 64 - 32
         far = max(far, int(np.abs(d).sum(1).max()))
-    assert (p.pixels() == start).all() and far == 5
+    assert bool((p.pixels() == start).all()) and far == 5
 
 
 def test_drift_is_minus_fifteen_sigma():
@@ -101,15 +106,15 @@ def test_level_is_minus_lattice_time():
 
 
 def test_mirror_is_an_involution_and_reversible():
-    assert all((E.REFL[b, E.REFL[b]] == np.arange(240)).all() for b in range(240))
+    assert all(bool((E.REFL[b, E.REFL[b]] == np.arange(240)).all()) for b in range(240))
     m = E.Mirror(64)
     m.random(seed=4)
     start = m.S.copy()
-    counts = np.bincount(m.S.ravel(), minlength=240).sum()
+    counts = int(np.bincount(m.S.ravel(), minlength=240).sum())
     m.step(333)
-    assert (m.S != start).any() and np.bincount(m.S.ravel(), minlength=240).sum() == counts
+    assert bool((m.S != start).any()) and int(np.bincount(m.S.ravel(), minlength=240).sum()) == counts
     m.unstep(333)
-    assert m.t == 0 and (m.S == start).all()
+    assert m.t == 0 and bool((m.S == start).all())
 
 
 def test_mirror_change_spreads_one_way():
@@ -119,9 +124,10 @@ def test_mirror_change_spreads_one_way():
     m.random(seed=9)
     m.make_twin((L // 2, L // 2))
     m.step(60)
+    assert m.twin is not None
     ys, xs = np.nonzero(m.S != m.twin)
     assert len(ys) > 50
-    assert (ys <= L // 2).all() and (xs <= L // 2).all()
+    assert bool((ys <= L // 2).all()) and bool((xs <= L // 2).all())
 
 
 def test_bit_driven_mirror_ticks_and_is_reversible():
@@ -131,14 +137,14 @@ def test_bit_driven_mirror_ticks_and_is_reversible():
         m.random(seed=6)
     start = a.S.copy()
     a.step(211); b.step(211)
-    assert (a.S != E.WPOW[211 % 30][b.S]).any()          # not the plain rule carried along by the tick
+    assert bool((a.S != E.WPOW[211 % 30][b.S]).any())          # not the plain rule carried along by the tick
     a.unstep(211)
-    assert a.t == 0 and (a.S == start).all()
+    assert a.t == 0 and bool((a.S == start).all())
     u = E.Mirror(32, bits=True)                          # a uniform plate stays one chronon (a root with its opposite)
     u.uniform(5)
     u.step(97)
     k = u.now(5)
-    assert ((u.S == k) | (u.S == E.NEG[k])).all()
+    assert bool(((u.S == k) | (u.S == E.NEG[k])).all())
 
 
 def test_an_electron_is_one_root():
@@ -255,10 +261,11 @@ def test_an_electron_and_a_late_positron_fuse_and_split_again():
     n, c0, r0 = len(p.root), p.c.copy(), p.root.copy()
     p.step(40)
     v = E.vertices(p)
-    assert v['turned'] == n // 2 == v['charge_kept'] and int(p.on.sum()) == n // 2
-    assert (E.PURE[p.root[p.on]] == 5).all()
+    assert v['turned'] == n // 2 == v['charge_kept'] and int(np.asarray(p.on).sum()) == n // 2
+    assert p.on is not None
+    assert bool((E.PURE[p.root[p.on]] == 5).all())
     p.unstep(40)
-    assert p.on.all() and (p.c == c0).all() and (p.root == r0).all()
+    assert bool(p.on.all()) and bool((p.c == c0).all()) and bool((p.root == r0).all())
 
 
 def test_full_hop_starts_as_the_hop_and_stretches():
@@ -292,7 +299,7 @@ def test_a_pair_that_holds_under_the_full_hop():
     assert E.PURE[a] == 3 and E.PURE[b] == 3 and E.PROD[a, b] == -1
     f = E.FullHop()
     f.add(a); f.add(b, (0, 1, -1, 0)); f.add(b, (0, 1, -1, 1))
-    seen = []
+    seen: list[tuple[int, ...]] = []
     for _ in range(120):
         seen.append(tuple(int(v) for v in f.x[1] - f.x[0]))
         f.step()
@@ -304,14 +311,14 @@ def test_a_pair_that_holds_under_the_full_hop():
 def test_three_that_hold_under_the_full_hop():
     """Three of the six period-3 roots, pairwise product -1, sum nought, at offsets that close: all three separations
     turn with period 12 and never grow."""
-    tri, offs = (11, 180, 186), ((0, 0, 0, 0), (0, 1, -1, 0), None)
-    assert (E.R[list(tri)].sum(0) == 0).all() and all(E.PROD[a, b] == -1 for a in tri for b in tri if a != b)
-    best = None
+    tri = (11, 180, 186)
+    assert bool((E.R[list(tri)].sum(0) == 0).all()) and all(E.PROD[a, b] == -1 for a in tri for b in tri if a != b)
+    best: tuple[tuple[int, int, int, int], tuple[int, int, int, int]] | None = None
     for second in ((0, 1, -1, 0), (0, -1, 1, 0), (1, 0, -1, 1), (-1, 0, 1, -1), (1, -1, 0, 1), (-1, 1, 0, -1)):
         for third in ((0, 1, -1, 0), (0, -1, 1, 0), (1, 0, -1, 1), (-1, 0, 1, -1), (1, -1, 0, 1), (-1, 1, 0, -1)):
             f = E.FullHop()
             f.add(tri[0]); f.add(tri[1], second); f.add(tri[2], third)
-            seen = []
+            seen: list[tuple[tuple[int, ...], tuple[int, ...]]] = []
             for _ in range(48):
                 seen.append((tuple(int(v) for v in f.x[1] - f.x[0]), tuple(int(v) for v in f.x[2] - f.x[0])))
                 f.step()
@@ -332,10 +339,10 @@ def test_the_sheet_that_holds():
             a = np.array(a0 + (m * b1 + n * b2)[:8], dtype=np.int64)
             roots += int(a @ E.C @ a) == 2
             if abs(m) <= 3 and abs(n) <= 3:
-                f.a = np.vstack([f.a, (a0 + (m * b1 + n * b2)[:8])[None]])
-                f.x = np.vstack([f.x, (m * b1 + n * b2)[8:][None]])
+                f.a = E.vstack2_obj(f.a, (a0 + (m * b1 + n * b2)[:8])[None])
+                f.x = E.vstack2_obj(f.x, (m * b1 + n * b2)[8:][None])
     assert roots == 3 and len(f.x) == 49
-    seen = []
+    seen: list[list[tuple[int, ...]]] = []
     for _ in range(37):
         seen.append([tuple(int(v) for v in row - f.x[0]) for row in f.x]); f.step()
     assert all(seen[t] == seen[t % 12] for t in range(37)) and seen[1] != seen[0]
@@ -346,26 +353,29 @@ def test_free_outside_held_inside():
     tick each state's difference from the group's mean goes to -W^-1 of itself.  An electron and a u quark stay
     within half a link for 240 ticks while their centre moves as the mean of the two lone motions; states stay whole
     in halves.  Without the trade the same two part."""
-    from fractions import Fraction as F
     Li = np.array(E.LOOP.tolist(), dtype=object); th = np.array([int(v) for v in E.TH8], dtype=object)
     thr = np.array([int(v) for v in E.THROW], dtype=object)
     W = (np.eye(8, dtype=int) - np.outer(th.astype(int), thr.astype(int))) @ np.array(E.LOOP.tolist(), dtype=int)
-    Wi = np.rint(np.linalg.inv(W)).astype(int); assert (W @ Wi == np.eye(8, dtype=int)).all()
+    Wi = np.rint(np.linalg.inv(W)).astype(int); assert bool((W @ Wi == np.eye(8, dtype=int)).all())
     sp2 = np.array(E.SPACE2, dtype=object)
-    def run(trade):
-        A = np.array([[F(int(v)) for v in E.R[i]] for i in (E.roots_of('e', 1)[0], E.roots_of('u', 1)[0])], dtype=object)
-        X = np.array([[F(v) for v in s] for s in ((0, 0, 0, 0), (1, 0, -1, 0))], dtype=object); far = []
+    def run(trade: bool) -> tuple[list[F], NDArray[Any], int]:
+        a_cur: NDArray[Any] = np.array([[F(int(v)) for v in E.R[i]] for i in (E.roots_of('e', 1)[0], E.roots_of('u', 1)[0])], dtype=object)
+        X: NDArray[Any] = np.array([[F(v) for v in s] for s in ((0, 0, 0, 0), (1, 0, -1, 0))], dtype=object)
+        far: list[F] = []
+        c = X.sum(0) / 2
         for t in range(240):
-            j = t % 4; rel = X - X.sum(0) / 2; A1 = A.dot(Li.T)
-            p = rel.sum(1) - rel[:, j] - A1.dot(thr)
-            A = A1 + np.outer(p, th); X[:, j] = X[:, j] + p
+            j = t % 4; rel = X - X.sum(0) / 2; a1 = a_cur @ Li.T
+            p = rel.sum(1) - rel[:, j] - a1 @ thr
+            a_cur = a1 + np.outer(p, th); X[:, j] = X[:, j] + p
             if trade:
-                m = A.sum(0) / 2; A = m + (A - m).dot((-Wi).astype(object).T)
-            c = X.sum(0) / 2; far.append(max(abs(v) for v in ((X - c).dot(sp2)).ravel()) / 2)
-        return far, c, max(v.denominator for v in A.ravel())
+                m = a_cur.sum(0) / 2; a_cur = m + (a_cur - m) @ (-Wi).astype(object).T
+            c = X.sum(0) / 2
+            vals: list[F] = [F(abs(v)) / 2 for v in ((X - c) @ sp2).ravel().tolist()]
+            far.append(max(vals))
+        return far, c, max(v.denominator for v in a_cur.ravel())
     far, c, den = run(True)
     assert max(far) == F(1, 2) and den <= 2
-    assert c.sum() == 28 and [v / 2 for v in c.dot(sp2)] == [F(1, 2), -30, F(1, 2)]
+    assert c.sum() == 28 and [v / 2 for v in (c @ sp2).tolist()] == [F(1, 2), -30, F(1, 2)]
     assert run(False)[0][-1] > 10 ** 20
 
 
@@ -374,25 +384,25 @@ def test_sharing_a_modem():
     a u quark placed at (0,0,0,0) and (-1,0,2,0) do not share a modem: they hop freely for three ticks, then meet and
     are held to the end, never more than a link and a half apart.  Placed at two E8s of one modem they are held from
     the start; placed three apart they never meet."""
-    from fractions import Fraction as F
-    import server as S
+    S: Any = importlib.import_module("server")
     Li = np.array(E.LOOP.tolist(), dtype=object); th = np.array([int(v) for v in E.TH8], dtype=object)
     thr = np.array([int(v) for v in E.THROW], dtype=object)
     W = (np.eye(8, dtype=int) - np.outer(th.astype(int), thr.astype(int))) @ np.array(E.LOOP.tolist(), dtype=int)
     nWi = (-np.rint(np.linalg.inv(W)).astype(int)).astype(object); sp2 = np.array(E.SPACE2, dtype=object)
-    def run(start, ticks=240):
-        A = np.array([[F(int(v)) for v in E.R[i]] for i in (E.roots_of('e', 1)[0], E.roots_of('u', 1)[0])], dtype=object)
-        X = np.array([[F(v) for v in s] for s in ((0, 0, 0, 0), start)], dtype=object); together, far = '', 0
+    def run(start: tuple[int, int, int, int], ticks: int = 240) -> tuple[str, F | int]:
+        a_cur: NDArray[Any] = np.array([[F(int(v)) for v in E.R[i]] for i in (E.roots_of('e', 1)[0], E.roots_of('u', 1)[0])], dtype=object)
+        X: NDArray[Any] = np.array([[F(v) for v in s] for s in ((0, 0, 0, 0), start)], dtype=object); together, far = '', 0
+        far_val: F | int = far
         for t in range(ticks):
-            j = t % 4; G = S.modem_groups(X.astype(float)); together += str(len(G)); A1 = A.dot(Li.T); A2 = A1.copy()
+            j = t % 4; G: list[list[int]] = S.modem_groups(X.astype(float)); together += str(len(G)); a1 = a_cur @ Li.T; a2 = a1.copy()
             if len(G) == 1:
-                far = max(far, max(abs(v) for v in (X[0] - X[1]).dot(sp2)) / 2)
+                far_val = max(far_val, max(abs(v) for v in ((X[0] - X[1]) @ sp2)) / 2)
             for g in G:
-                rel = X[g] - X[g].sum(0) / len(g); p = rel.sum(1) - rel[:, j] - A1[g].dot(thr)
-                Ag = A1[g] + np.outer(p, th); X[g, j] = X[g, j] + p
-                m = Ag.sum(0) / len(g); A2[g] = m + (Ag - m).dot(nWi.T)
-            A = A2
-        return together, far
+                rel = X[g] - X[g].sum(0) / len(g); p = rel.sum(1) - rel[:, j] - a1[g] @ thr
+                ag = a1[g] + np.outer(p, th); X[g, j] = X[g, j] + p
+                m = ag.sum(0) / len(g); a2[g] = m + (ag - m) @ nWi.T
+            a_cur = a2
+        return together, far_val
     tg, far = run((-1, 0, 2, 0))
     assert tg == '222' + '1' * 237 and far <= F(3, 2)
     assert run((1, 0, -1, 0))[0] == '1' * 240

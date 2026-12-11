@@ -98,6 +98,10 @@ jobs:
         run: python3 tools/check_headers.py
       - name: A script for computed records (informative)
         run: python3 tools/check_computations.py
+      - name: Pyright strict on src/python/physics
+        run: |
+          python3 -m pip install -r requirements.txt pyright
+          pyright -p pyrightconfig.json
 
   # ---------------------------------------------------------------------------------------------
   # Pull requests from outside stay in quarantine (seconds).

@@ -14,7 +14,7 @@ import math
 
 from .. import atom, config
 
-SLOW: list = [
+SLOW: list[str] = [
     'test_config_cascade_moves_net_atom_and_score',
     'test_gap_entropic_predictions_measure_lattice_core',
 ]
@@ -51,10 +51,10 @@ def test_every_target_has_an_error_bar():
 
 # ------------------------------------------------------------------------------------------------ holds (attraction put in)
 
-_NET: list = []
+_NET: list[tuple[float, int]] = []
 
 
-def _net():
+def _net() -> list[tuple[float, int]]:
     if not _NET:
         _NET.extend(atom.net_atom(L=64, a_B=4.0))
     return _NET
@@ -83,6 +83,7 @@ def test_config_cascade_moves_net_atom_and_score():
     base_a01 = atom.score()[0][4]
     with config.override(eps=0.5):
         half_a01 = atom.score()[0][4]
+    assert base_a01 is not None and half_a01 is not None
     assert abs(half_a01 - base_a01) > 0.05, (base_a01, half_a01)
     assert atom.score()[0][4] == base_a01
 
@@ -101,11 +102,13 @@ def test_gap_entropic_predictions_measure_lattice_core():
     """
     rows = {r[0]: r for r in atom.score()}
     for tid in ('A-01', 'A-02', 'A-04', 'A-05'):
-        _, _, x, s, p, pull = rows[tid]
+        _, _, _x, _s, p, pull = rows[tid]
         assert p is not None and math.isfinite(p)
         assert pull is not None and math.isfinite(pull)
         assert abs(pull) > 1e5, (tid, p, pull)
-    assert rows['A-01'][4] < 0.25 and rows['A-02'][4] < rows['A-01'][4]
+    p01, p02 = rows['A-01'][4], rows['A-02'][4]
+    assert p01 is not None and p02 is not None
+    assert p01 < 0.25 and p02 < p01
 
 
 def test_gap_remaining_open_targets():

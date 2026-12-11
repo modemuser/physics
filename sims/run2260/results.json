@@ -1,0 +1,326 @@
+{
+  "part_a": {
+    "plain_day_distinct": 120,
+    "signed_day_distinct": 240,
+    "plain_buckets_are_opposite_pairs": true,
+    "e9_det": "0",
+    "project_e9_delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "census": {
+      "total": 240,
+      "causal": {
+        "null": 82,
+        "space-like": 128,
+        "time-like": 10,
+        "zero": 20
+      },
+      "norms": {
+        "-6": 10,
+        "0": 102,
+        "2": 60,
+        "4": 60,
+        "6": 2,
+        "8": 6
+      },
+      "T": {
+        "-3": 8,
+        "-2": 28,
+        "-1": 56,
+        "0": 56,
+        "1": 56,
+        "2": 28,
+        "3": 8
+      },
+      "shells": {
+        "(0.0, 0.0, 1.414214)": 20,
+        "(0.390879, 1.023335, 0.894427)": 50,
+        "(0.632456, 0.632456, 1.095445)": 100,
+        "(0.743496, 1.203002, 0.0)": 10,
+        "(1.023335, 0.390879, 0.894427)": 50,
+        "(1.203002, 0.743496, 0.0)": 10
+      }
+    },
+    "observed_atom": {
+      "electron_m": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "proton_m": [
+        -1,
+        -1,
+        -1,
+        0
+      ],
+      "electron_pos_3d": [
+        0.5,
+        0.5,
+        -0.5
+      ],
+      "proton_pos_3d": [
+        -0.5,
+        -0.5,
+        0.5
+      ],
+      "separation_3d": 1.7320508075688772,
+      "electron_charge": "-1",
+      "proton_charge": "1",
+      "attractive": true
+    },
+    "bell_nonlocal": {
+      "local_factor": false,
+      "interval_ab": 24,
+      "E_ab": 0.7071067811865477,
+      "E_ab2": 0.7071067811865477,
+      "E_a2b": 0.7071067811865476,
+      "E_a2b2": -0.7071067811865475,
+      "chsh": 2.8284271247461903,
+      "effective_max": 2.8284271247461903,
+      "tsirelson_bound": 2.8284271247461903
+    },
+    "bell_local": {
+      "local_factor": true,
+      "interval_ab": 24,
+      "E_ab": 1.0,
+      "E_ab2": 1.0,
+      "E_a2b": 1.0,
+      "E_a2b2": 1.0,
+      "chsh": 2.0,
+      "effective_max": 2.0,
+      "tsirelson_bound": 2.8284271247461903
+    }
+  },
+  "part_b": {
+    "gravity_base_field": {
+      "force": "gravity",
+      "unsigned": true,
+      "profile": "flat",
+      "alpha": 0.5,
+      "omega": 0.5,
+      "source_strength": 0.2,
+      "window_ticks": 30
+    },
+    "inv_T_stream_r10_eps1": -0.020000666706669543,
+    "inv_T_stream_r10_eps42": -0.020000666706669543,
+    "eps_loc_r10_eps1": 1.02020202020202,
+    "eps_loc_r10_eps42": 4.284848484848484,
+    "V_free_K005": {
+      "electron": -0.046907638280552555,
+      "proton": -0.046907638280552555,
+      "neutrino": -0.08731167868459279
+    }
+  },
+  "part_c": {
+    "C_antiparticle_matches": 240,
+    "P_swaps_n2_n3": true,
+    "P_mirrors_3d_space": true,
+    "T_flips_time": true,
+    "CPT_restores_time_and_proper_3d_rot": true,
+    "census_invariant_under_C": true,
+    "census_invariant_under_P": true,
+    "census_invariant_under_T": true,
+    "census_invariant_under_CPT": true,
+    "shells_invariant_under_CPT": true,
+    "D4_overlap_C": 1.0000000000000002,
+    "D4_overlap_P": 1.0,
+    "D4_overlap_T_edge_rev": -1.0000000000000002,
+    "D4_overlap_CPT_e8": 1.0000000000000002,
+    "D4_eigenspace_preserved_under_all": true
+  },
+  "part_d": {
+    "chiral_storeys": {
+      "1": true,
+      "2": true,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true,
+      "8": true
+    },
+    "dynkin_involutions": {
+      "1": [
+        1
+      ],
+      "2": [
+        1,
+        2
+      ],
+      "3": [
+        3,
+        2,
+        1
+      ],
+      "4": [
+        2,
+        1,
+        4,
+        3
+      ],
+      "5": [
+        1,
+        5,
+        3,
+        4,
+        2
+      ],
+      "6": [
+        6,
+        2,
+        5,
+        4,
+        3,
+        1
+      ],
+      "7": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "8": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    }
+  },
+  "part_e": {
+    "pair_sign_analysis": {
+      "matches_240": 240,
+      "t3_carrier_norm_sq": "1/2",
+      "y_carrier_norm_sq": "5/6",
+      "weinberg_sin2_theta_W": "3/8",
+      "raw_sign_dots": {
+        "e-_vs_e-": 1.2,
+        "e-_vs_e+": -1.2,
+        "e-_vs_u": -0.8,
+        "e-_vs_d": 0.4,
+        "e-_vs_nu": 0.0,
+        "W+_vs_W+": 30.0,
+        "W+_vs_W-": -30.0
+      },
+      "pair_products": {
+        "e-_vs_proton": {
+          "q1": "-1",
+          "q2": "1",
+          "product": "-1",
+          "sign": "attractive (< 0)"
+        },
+        "e-_vs_e+": {
+          "q1": "-1",
+          "q2": "1",
+          "product": "-1",
+          "sign": "attractive (< 0)"
+        },
+        "e-_vs_e-": {
+          "q1": "-1",
+          "q2": "-1",
+          "product": "1",
+          "sign": "repulsive (> 0)"
+        },
+        "proton_vs_proton": {
+          "q1": "1",
+          "q2": "1",
+          "product": "1",
+          "sign": "repulsive (> 0)"
+        },
+        "e-_vs_nu": {
+          "q1": "-1",
+          "q2": "0",
+          "product": "0",
+          "sign": "zero (= 0)"
+        },
+        "W+_vs_W-": {
+          "q1": "1",
+          "q2": "-1",
+          "product": "-1",
+          "sign": "attractive (< 0)"
+        },
+        "W+_vs_W+": {
+          "q1": "1",
+          "q2": "1",
+          "product": "1",
+          "sign": "repulsive (> 0)"
+        }
+      }
+    },
+    "net_atom_L16_attractive_ground": 1.717667160071139,
+    "net_atom_L16_repulsive_ground": -1.1017074376835163,
+    "atom_score_electric": [
+      {
+        "id": "A-01",
+        "desc": "hydrogen: shell 2 against shell 1, B_2/B_1 (Bohr: 1/4)",
+        "measured": 0.2499992779578378,
+        "sigma": 9.11753463464829e-08,
+        "pred": 0.17661706708116023,
+        "pull": -804847.0756317374
+      },
+      {
+        "id": "A-02",
+        "desc": "hydrogen: shell 3 against shell 1, B_3/B_1 (Bohr: 1/9)",
+        "measured": 0.11111054171556213,
+        "sigma": 4.558767318004971e-08,
+        "pred": 0.0401449716780447,
+        "pull": -1556683.3112371638
+      },
+      {
+        "id": "A-03",
+        "desc": "hydrogen: fine structure, (2p 3/2 - 2p 1/2)/B_1 (Dirac: alpha^2/16)",
+        "measured": 3.3359974239878204e-06,
+        "sigma": 4.558767317082975e-12,
+        "pred": null,
+        "pull": null
+      },
+      {
+        "id": "A-04",
+        "desc": "hydrogen: Lamb shift, (2s 1/2 - 2p 1/2)/B_1",
+        "measured": 3.2172116389354144e-07,
+        "sigma": 2.7352755860980382e-12,
+        "pred": -0.06267407102678968,
+        "pull": -22913374091.625145
+      },
+      {
+        "id": "A-05",
+        "desc": "ionized helium against hydrogen, B_1(He+)/B_1(H) (Bohr: Z^2 = 4, with reduced masses)",
+        "measured": 4.001766904065756,
+        "sigma": 7.303147597245211e-11,
+        "pred": 8.71963465534205,
+        "pull": 64600471077.09969
+      },
+      {
+        "id": "A-06",
+        "desc": "deuterium against hydrogen, B_1(D)/B_1(H) (the reduced mass: where the shell meets the nucleus)",
+        "measured": 1.0002720928530264,
+        "sigma": 1.2895895456175625e-12,
+        "pred": null,
+        "pull": null
+      },
+      {
+        "id": "A-07",
+        "desc": "hydrogen's ionization energy, eV (the scale)",
+        "measured": 13.598434599702,
+        "sigma": 1.2e-11,
+        "pred": null,
+        "pull": null
+      }
+    ]
+  }
+}

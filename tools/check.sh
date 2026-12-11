@@ -68,4 +68,17 @@ echo "== Gate 5: Forbidden words & no measured-value comparisons in src/lean/Phy
 echo "== Gate 6: Module headers, Rests on put-ins, and Records ids =="
 "$PYTHON" tools/check_headers.py
 
+echo "== Gate 7: Pyright strict on src/python/physics =="
+PYRIGHT=""
+if [ -x .venv/bin/pyright ]; then
+  PYRIGHT=.venv/bin/pyright
+elif command -v pyright >/dev/null 2>&1; then
+  PYRIGHT="$(command -v pyright)"
+fi
+if [ -z "$PYRIGHT" ]; then
+  echo "ERROR: pyright not found (install with: pip install pyright)."
+  exit 1
+fi
+"$PYRIGHT" --pythonpath "$PYTHON" -p pyrightconfig.json
+
 echo "All selected gates completed."

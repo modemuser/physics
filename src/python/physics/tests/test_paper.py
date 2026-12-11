@@ -6,6 +6,7 @@ import math
 import sys
 from collections import Counter
 from fractions import Fraction as F
+from typing import Any
 
 import numpy as np
 
@@ -76,7 +77,7 @@ def test_counts_constant_on_the_23_rings_CRY_1508():
 
 
 def test_counts_are_a_function_of_the_day_sum_for_f_nonzero_and_three_classes_at_f_zero_CRY_1509():
-    by_f: dict = {}
+    by_f: dict[int, set[tuple[int, int]]] = {}
     for r in ROOTS:
         by_f.setdefault(tick.day_sum(r), set()).add(tick.counts(r))
     assert all(len(v) == 1 for f, v in by_f.items() if f != 0)
@@ -173,19 +174,22 @@ def test_det_of_En_is_9_minus_n_CRY_1346_1437():
 def test_coxeter_polynomial_and_the_one_function_through_nine_CRY_1508():
     # charpoly of W on E8 = (x^6 (x^3 - x - 1) + x^3 + x^2 - 1)/(x - 1) = x^8 + x^7 - x^5 - x^4 - x^3 + x + 1
     cox8 = e8.word(tick.STANDARD_ORDER[:-1])      # the eight reflections of E8 (W without s_0)
-    assert list(np.rint(np.poly(cox8.astype(float))).astype(int)) == [1, 1, 0, -1, -1, -1, 0, 1, 1]
+    poly_fn: Any = getattr(np, "poly")
+    assert list(np.rint(poly_fn(cox8.astype(float))).astype(int)) == [1, 1, 0, -1, -1, -1, 0, 1, 1]
     import sympy as sp
-    s = sp.symbols("s")
-    x = sp.exp(s)
+    sp_mod: Any = sp
+    s = sp_mod.symbols("s")
+    x = sp_mod.exp(s)
     R = -(x ** 3 + x ** 2 - 1) / (x ** 3 - x - 1)
-    ser = sp.series(sp.log(R) / s, s, 0, 6).removeO()
-    assert sp.expand(ser) == 7 + 30 * s ** 2 + sp.Rational(455, 2) * s ** 4
+    ser = sp_mod.series(sp_mod.log(R) / s, s, 0, 6).removeO()
+    assert sp_mod.expand(ser) == 7 + 30 * s ** 2 + sp_mod.Rational(455, 2) * s ** 4
     assert abs(hinge.n_of_s(1e-3 + 0j) - 9) < 1e-4
 
 
 def test_hinge_identities_CRY_1508():
     for E, Q in [(10, 20), (14, 16), (15, 15), (16, 14), (18, 12), (24, 6)]:
         h = hinge.from_counts(E, Q)
+        assert h.N is not None and h.psi2 is not None and h.phi is not None and h.theta is not None
         assert h.alpha + h.omega == 1 and h.u == h.omega - h.alpha == F(Q - E, E + Q)
         assert h.N * h.psi2 == 4 * h.alpha * h.omega == 1 - h.u ** 2 == h.interval
         assert abs(math.sin(h.theta) - math.tanh(h.phi)) < 1e-12                      # sin theta = tanh phi
@@ -193,7 +197,7 @@ def test_hinge_identities_CRY_1508():
         assert abs(h.N - F(math.exp(-2 * h.phi)).limit_denominator(10 ** 9)) < F(1, 10 ** 9)   # N = e^(-2 phi)
         assert hinge.alpha_omega_from_u(h.u) == (h.alpha, h.omega) and hinge.omega_from_N(h.N) == h.omega
         assert abs(hinge.omega_from_theta(h.theta) - float(h.omega)) < 1e-12
-        a, w, lam = hinge.amplitudes(float(h.u))
+        a, _w, lam = hinge.amplitudes(float(h.u))
         assert abs(a ** 2 - float(h.alpha)) < 1e-12 and abs(math.tan(lam) - math.exp(h.phi)) < 1e-9
         assert abs(h.theta - (2 * lam - math.pi / 2)) < 1e-12                         # theta = 2 lam - pi/2
 
@@ -231,7 +235,7 @@ def test_n_minus_8_null_links_with_mutual_product_minus_1_CRY_1512():
 
 
 def test_observer_time_squared_minus_12_at_E12_CRY_1512():
-    w, nn = spacetime.observer_time(12)
+    _w, nn = spacetime.observer_time(12)
     assert nn == -12
     assert all(spacetime.observer_time(n)[1] == -(n - 8) * (n - 9) for n in range(9, 15))
 
@@ -250,7 +254,7 @@ def test_turning_the_generations_turns_the_links_CRY_1512():
 
 
 def test_two_ninths_is_a_squared_length_CRY_1513():
-    v, n = spacetime.two_ninths_vector(12)
+    _v, n = spacetime.two_ninths_vector(12)
     assert n == F(2, 9) == F(30 - 12, 81)
     assert all(spacetime.two_ninths_vector(n_)[1] == F(14 - n_, n_ - 3) for n_ in range(9, 15))
 
@@ -312,11 +316,11 @@ def test_gravity_clock_ruler_and_schwarzschild_CRY_188():
         a, w = gravity.shares(M, rho)
         assert a / w == N and gravity.ruler(M, rho) == (2 * w) ** 2
         assert gravity.light_speed(M, rho) == N / gravity.ruler(M, rho)
-    assert abs(float(gravity.static_acceleration(1, 10 ** 6)) * 10 ** 12 - 1) < 1e-5          # Newton M/rho^2, CRY-083
-    assert gravity.circular_light_radius(1) == 3 and gravity.last_stable_radius(1) == 6        # CRY-789, CRY-823
+    assert abs(float(gravity.static_acceleration(F(1), F(10 ** 6))) * 10 ** 12 - 1) < 1e-5          # Newton M/rho^2, CRY-083
+    assert gravity.circular_light_radius(F(1)) == 3 and gravity.last_stable_radius(F(1)) == 6  # CRY-789, CRY-823
     # dL^2/dR vanishes at 6M (exact, by finite difference of a rational function)
     f = gravity.circular_angular_momentum_sq
-    assert f(1, F(6) + F(1, 10 ** 6)) - f(1, F(6) - F(1, 10 ** 6)) < F(1, 10 ** 9)
+    assert f(F(1), F(6) + F(1, 10 ** 6)) - f(F(1), F(6) - F(1, 10 ** 6)) < F(1, 10 ** 9)
 
 
 def test_numeric_check_light_bending_4M_over_b_CRY_086_815():
@@ -332,8 +336,9 @@ def test_numeric_check_perihelion_6_pi_M_over_p_CRY_144():
 def test_dictionary_redshift_velocity_heat_walk_bell():
     # velocities add as heights, clock rates multiply [L CRY-1352, CRY-1356]
     v1, v2 = F(1, 2), F(2, 5)
-    n = lambda v: hinge.clock(v)
-    assert n(dictionary.add_velocities(v1, v2)) == n(v1) * n(v2)
+    def n_clock(v: F) -> F:
+        return hinge.clock(v)
+    assert n_clock(dictionary.add_velocities(v1, v2)) == n_clock(v1) * n_clock(v2)
     assert dictionary.redshift(F(1, 2), F(1)) == 2
     # heat: omega = Fermi form of 1/T = ln(alpha/omega); W largest at alpha = omega [L CRY-870; C CRY-858]
     a, w = F(2, 5), F(3, 5)
@@ -364,7 +369,7 @@ def test_blanks_are_all_functions_that_raise():
     bl = list_blanks()
     assert len(bl) >= 61
     from .. import blanks
-    for k, t in bl:
+    for k, _t in bl:
         try:
             getattr(blanks, "blank_" + k.replace(".", "_"))()
         except NotImplementedError as e:

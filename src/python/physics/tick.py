@@ -18,16 +18,17 @@ from functools import lru_cache
 from typing import Sequence
 
 import numpy as np
+from numpy.typing import NDArray
 
 from .e8 import CARTAN, I8, ROOTS, S, THETA, Root, act, inner, matrix_order, orbits, word
 
-STANDARD_ORDER = (4, 2, 3, 5, 1, 6, 7, 8, 0)
-LITERAL_ORDER = (8, 7, 6, 5, 4, 3, 2, 1, 0)
+STANDARD_ORDER: tuple[int, ...] = (4, 2, 3, 5, 1, 6, 7, 8, 0)
+LITERAL_ORDER: tuple[int, ...] = (8, 7, 6, 5, 4, 3, 2, 1, 0)
 DAY = 30
-_THETA_ROW = np.array(THETA, dtype=np.int64) @ CARTAN        # g = _THETA_ROW . (coordinates)
+_THETA_ROW: NDArray[np.int64] = np.array(THETA, dtype=np.int64) @ CARTAN        # g = _THETA_ROW . (coordinates)
 
 
-def tick_matrix(order: Sequence[int] = STANDARD_ORDER) -> np.ndarray:
+def tick_matrix(order: Sequence[int] = STANDARD_ORDER) -> NDArray[np.int64]:
     """W: the nine reflections once each, in the given application order (CRY-246)."""
     assert sorted(order) == list(range(9))
     return word(order)
@@ -41,15 +42,16 @@ def tick_order(order: Sequence[int] = STANDARD_ORDER) -> int:
 def all_orders() -> list[tuple[int, ...]]:
     """The 256 application orders of the nine reflections, one per orientation of E9's tree diagram."""
     edges = [(0, 8), (8, 7), (7, 6), (6, 5), (5, 4), (4, 3), (4, 2), (3, 1)]
-    orders = set()
+    orders: set[tuple[int, ...]] = set()
     for orient in itertools.product((0, 1), repeat=8):
-        succ = {n: [] for n in range(9)}
+        succ: dict[int, list[int]] = {n: [] for n in range(9)}
         indeg = {n: 0 for n in range(9)}
         for (u, v), s in zip(edges, orient):
             a, b = (u, v) if s == 0 else (v, u)
             succ[a].append(b)
             indeg[b] += 1
-        out, ready = [], sorted(n for n in indeg if indeg[n] == 0)
+        out: list[int] = []
+        ready = sorted(n for n in indeg if indeg[n] == 0)
         while ready:
             n = ready.pop(0)
             out.append(n)
@@ -63,23 +65,23 @@ def all_orders() -> list[tuple[int, ...]]:
 
 
 @lru_cache(maxsize=None)
-def _powers(order: tuple) -> tuple:
-    W = tick_matrix(order)
-    P = [I8]
+def _powers(order: tuple[int, ...]) -> tuple[NDArray[np.int64], ...]:
+    w_mat = tick_matrix(order)
+    p_list: list[NDArray[np.int64]] = [I8]
     for _ in range(DAY):
-        P.append(W @ P[-1])
-    return tuple(P)
+        p_list.append(w_mat @ p_list[-1])
+    return tuple(p_list)
 
 
-def day_vector(order: Sequence[int] = STANDARD_ORDER) -> tuple:
+def day_vector(order: Sequence[int] = STANDARD_ORDER) -> tuple[int, ...]:
     """b = sum_{t<30} W^(-t) theta, so that f(alpha) = <alpha, b> [L CRY-056].
     Standard order: (3,6,8,15,10,6,3,1), <b,b> = 30, W b = b."""
     order = tuple(order)
-    Winv = word(tuple(reversed(order)))
+    winv = word(tuple(reversed(order)))
     x, b = np.array(THETA, dtype=np.int64), np.zeros(8, dtype=np.int64)
     for _ in range(DAY):
         b += x
-        x = Winv @ x
+        x = winv @ x
     return tuple(int(v) for v in b)
 
 
@@ -88,18 +90,18 @@ def day_sum(root: Root, order: Sequence[int] = STANDARD_ORDER) -> int:
     return inner(root, day_vector(order))
 
 
-def bits(root: Root, order: Sequence[int] = STANDARD_ORDER) -> tuple:
+def bits(root: Root, order: Sequence[int] = STANDARD_ORDER) -> tuple[int, ...]:
     """The thirty bits g_t = <W^t alpha, theta>, t = 0..29 [L CRY-1480]."""
-    P = _powers(tuple(order))
+    p_list = _powers(tuple(order))
     a = np.array(root, dtype=np.int64)
-    return tuple(int(_THETA_ROW @ (P[t] @ a)) for t in range(DAY))
+    return tuple(int(_THETA_ROW @ (p_list[t] @ a)) for t in range(DAY))
 
 
 def counts(root: Root, order: Sequence[int] = STANDARD_ORDER) -> tuple[int, int]:
     """(E, Q): E ticks empty (bit 0), Q ticks carrying a bit, E + Q = 30 [C CRY-1508]."""
     g = bits(root, order)
-    E = sum(1 for x in g if x == 0)
-    return E, DAY - E
+    empty = sum(1 for x in g if x == 0)
+    return empty, DAY - empty
 
 
 def mean_square_bit(order: Sequence[int] = STANDARD_ORDER) -> Fraction:
@@ -142,12 +144,12 @@ def rings(order: Sequence[int] = STANDARD_ORDER) -> list[list[Root]]:
 RING_ORDER = (1, 3, 4, 5, 6, 7, 8, 0)     # all reflections but s_2: a chain of eight nodes (A8), as applied
 
 
-def ring_of_nine() -> np.ndarray:
+def ring_of_nine() -> NDArray[np.int64]:
     """R9 = the nine reflections but s_2, the Coxeter element of the chain 0-8-7-6-5-4-3-1: order 9 [C CRY-1506]."""
     return word(RING_ORDER)
 
 
-def tick_from_ring() -> np.ndarray:
+def tick_from_ring() -> NDArray[np.int64]:
     """tick = R9 s_2 (s_2 applied first) [C CRY-1507]; order 30."""
     return ring_of_nine() @ S[2]
 
@@ -161,41 +163,44 @@ def ring_lengths_of_nine() -> dict[int, int]:
 
 
 # ---- the latch, the turn of three, the turn of four -------------------------------------------
-def latch_frame(root: Root, order: Sequence[int] = STANDARD_ORDER) -> tuple:
+def latch_frame(root: Root, order: Sequence[int] = STANDARD_ORDER) -> tuple[Fraction, Fraction, Fraction, Fraction]:
     """The latch's frame (A+x, A+y, A-x, A-y): the day sums of alpha, s_1 alpha, s_1 s_2 alpha, s_2 alpha
     [L CRY-1472; C CRY-1435].  Returned as the four numbers (Fractions) in that order."""
     b = day_vector(order)
     imgs = [root, act(S[1], root), act(S[1] @ S[2], root), act(S[2], root)]
-    return tuple(Fraction(inner(x, b)) for x in imgs)
+    f0, f1, f2, f3 = (Fraction(inner(x, b)) for x in imgs)
+    return (f0, f1, f2, f3)
 
 
-def latch_parts(root: Root, order: Sequence[int] = STANDARD_ORDER) -> tuple:
+def latch_parts(root: Root, order: Sequence[int] = STANDARD_ORDER) -> tuple[Fraction, Fraction, Fraction]:
     """(A, x, y) with the latch's frame (A+x, A+y, A-x, A-y)."""
-    f0, f1, f2, f3 = latch_frame(root, order)
-    A = (f0 + f2) / 2
-    return A, f0 - A, f1 - A
+    f0, f1, f2, _f3 = latch_frame(root, order)
+    a_val = (f0 + f2) / 2
+    return a_val, f0 - a_val, f1 - a_val
 
 
-def turn_of_three() -> np.ndarray:
+def turn_of_three() -> NDArray[np.int64]:
     """P = s_7 s_8 (s_7 first): the turn of three on the generations; order 3 [L CRY-809]."""
     return S[7] @ S[8]
 
 
-def turn_of_four() -> np.ndarray:
+def turn_of_four() -> NDArray[np.int64]:
     """C4 = s_0 s_8 s_7 = s_theta s_8 s_7 (s_7 first): order 4 [C CRY-1468, CRY-1470]."""
     return S[0] @ S[8] @ S[7]
 
 
-def generations(root: Root) -> tuple:
+def generations(root: Root) -> tuple[Root, ...]:
     """The four roots C4^i alpha, i = 0..3 (for a matter root, its four generations)."""
-    C4, out, x = turn_of_four(), [], root
+    c4_mat = turn_of_four()
+    out: list[Root] = []
+    x = root
     for _ in range(4):
         out.append(x)
-        x = act(C4, x)
+        x = act(c4_mat, x)
     return tuple(out)
 
 
-def generation_day_sums(root: Root, order: Sequence[int] = STANDARD_ORDER) -> tuple:
+def generation_day_sums(root: Root, order: Sequence[int] = STANDARD_ORDER) -> tuple[int, ...]:
     """f(C4^i alpha), i = 0..3: for a matter root they are F, F+1, F+2, F+3 in some order [C CRY-1468, CRY-1470]."""
     b = day_vector(order)
     return tuple(inner(x, b) for x in generations(root))

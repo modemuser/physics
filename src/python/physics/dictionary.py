@@ -85,5 +85,6 @@ def walk_omega(m: float, kx: float, ky: float, kz: float) -> float:
 
 def chsh(a: float, a2: float, b: float, b2: float) -> float:
     """CHSH value with E(x, y) = cos 2 (x - y): E(a,b) - E(a,b') + E(a',b) + E(a',b')."""
-    E = lambda x, y: math.cos(2 * (x - y))
-    return E(a, b) - E(a, b2) + E(a2, b) + E(a2, b2)
+    def _corr(x: float, y: float) -> float:
+        return math.cos(2 * (x - y))
+    return _corr(a, b) - _corr(a, b2) + _corr(a2, b) + _corr(a2, b2)

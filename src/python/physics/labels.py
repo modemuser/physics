@@ -20,9 +20,9 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass
 from fractions import Fraction
 from functools import lru_cache
-from itertools import combinations
+from typing import Any
 
-from .e8 import ROOTS, Root, INDEX, inner, neg, labels_p
+from .e8 import ROOTS, Root, inner, neg, labels_p
 from .tick import counts
 
 Fr = Fraction
@@ -32,15 +32,15 @@ Fr = Fraction
 class Label:
     root: Root
     kind: str                 # old: matter name (e, nu^c, -u, ...) or class; tick frame: Q, u^c, d^c, L, e^c, W, gluon, X, ...
-    generation: object        # old: copy 1..4 / -1..-4 (None off matter); tick frame: turning-five label tl
-    colour: object            # old: (p_1, p_3); tick frame: '1', '3', '3b', '8'
+    generation: Any           # old: copy 1..4 / -1..-4 (None off matter); tick frame: turning-five label tl
+    colour: Any               # old: (p_1, p_3); tick frame: '1', '3', '3b', '8'
     T3: Fraction
     Y: Fraction
     charge: Fraction
 
 
 # ---- old labels ---------------------------------------------------------------------------------
-COPYLAB = {1: (1, 0, 0), 2: (1, 1, 0), 3: (1, 1, 1), 4: (-3, -2, -1)}
+COPYLAB: dict[int, tuple[int, int, int]] = {1: (1, 0, 0), 2: (1, 1, 0), 3: (1, 1, 1), 4: (-3, -2, -1)}
 
 
 def copy_of(r: Root) -> int | None:
@@ -53,16 +53,16 @@ def copy_of(r: Root) -> int | None:
     return None
 
 
-def _five_signs(v: Root) -> tuple:
+def _five_signs(v: Root) -> tuple[int, ...]:
     """Twice the five-wire pairing of a root of the sixteen (tower/wires.py)."""
     return (2 * v[0] - v[5], -2 * v[0] + 2 * v[2] - v[5], -2 * v[2] + 2 * v[3] - v[5],
             2 * v[1] - 2 * v[3] + 2 * v[4] - v[5], -2 * v[1] + 2 * v[4] - v[5])
 
 
-def _name_of(plus: frozenset) -> str:
+def _name_of(plus: frozenset[int]) -> str:
     """Textbook name of an even choice among the five slots (0,1,2 colour; 3,4 weak). A put-in naming."""
     col = sorted(a for a in plus if a < 3)
-    has3, has4 = 3 in plus, 4 in plus
+    has3, _has4 = 3 in plus, 4 in plus
     if len(plus) == 0:
         return "nu^c"
     if len(plus) == 2:
@@ -80,12 +80,12 @@ def _name_of(plus: frozenset) -> str:
 def _matter_table() -> dict[Root, tuple[str, int]]:
     copies = {k: [r for r in ROOTS if copy_of(r) == k] for k in COPYLAB}
     assert all(len(v) == 16 for v in copies.values())
-    carrier = {}
+    carrier: dict[int, Root] = {}
     for j in (2, 3, 4):
         cand = [c for c in ROOTS if all(tuple(a + b for a, b in zip(v, c)) in set(copies[j]) for v in copies[1])]
         assert len(cand) == 1
         carrier[j] = cand[0]
-    table = {}
+    table: dict[Root, tuple[str, int]] = {}
     for v in copies[1]:
         name = _name_of(frozenset(i for i, s in enumerate(_five_signs(v)) if s == 1))
         for j in (1, 2, 3, 4):
@@ -139,23 +139,31 @@ CSB5 = ((2, -1, 2, 0, 0, -1, -3, -1), (-3, -1, -3, -5, -5, -6, -3, -1), (-3, -6,
         (2, 4, 7, 10, 10, 9, 7, 4), (2, 4, 2, 5, 5, 4, 2, -1))
 X5 = (2, 2, 2, -3, -3)
 
-_KIND = {("3", "2", Fr(1, 6)): "Q", ("3b", "1", Fr(-2, 3)): "u^c", ("3b", "1", Fr(1, 3)): "d^c",
-         ("1", "2", Fr(-1, 2)): "L", ("1", "1", Fr(1)): "e^c", ("3b", "2", Fr(-1, 6)): "Qbar",
-         ("3", "1", Fr(2, 3)): "ubar(u)", ("3", "1", Fr(-1, 3)): "dbar", ("1", "2", Fr(1, 2)): "Lbar",
-         ("1", "1", Fr(-1)): "ebar"}
+_KIND: dict[tuple[str, str, Fraction], str] = {
+    ("3", "2", Fr(1, 6)): "Q",
+    ("3b", "1", Fr(-2, 3)): "u^c",
+    ("3b", "1", Fr(1, 3)): "d^c",
+    ("1", "2", Fr(-1, 2)): "L",
+    ("1", "1", Fr(1)): "e^c",
+    ("3b", "2", Fr(-1, 6)): "Qbar",
+    ("3", "1", Fr(2, 3)): "ubar(u)",
+    ("3", "1", Fr(-1, 3)): "dbar",
+    ("1", "2", Fr(1, 2)): "Lbar",
+    ("1", "1", Fr(-1)): "ebar",
+}
 
 
-def _y(root: Root, cs: tuple) -> list[Fraction]:
+def _y(root: Root, cs: tuple[tuple[int, ...], ...]) -> list[Fraction]:
     return [Fr(inner(root, c), 5) for c in cs]
 
 
-def _turning_label(yp: list[Fraction]):
+def _turning_label(yp: list[Fraction]) -> tuple[Any, ...] | None:
     """Turning-five label of a root: ('1', a, sign), ('2', (a,b), sign), ('r', a, b); None for zero."""
     nz = [i for i in range(5) if yp[i] != 0]
     if not nz:
         return None
-    n = sum(v * v for v in yp) - sum(yp) ** 2 / 5
-    if n == 2 and sum(abs(v) for v in yp) == 2:
+    n = sum((v * v for v in yp), Fraction(0)) - sum(yp, Fraction(0)) ** 2 / 5
+    if n == 2 and sum((abs(v) for v in yp), Fraction(0)) == 2:
         return ("r", [i for i in range(5) if yp[i] == 1][0], [i for i in range(5) if yp[i] == -1][0])
     if n == Fr(4, 5):
         pos = [i for i in range(5) if yp[i] > 0]
@@ -173,12 +181,12 @@ def _turning_label(yp: list[Fraction]):
 def tick_frame_label(root: Root) -> Label:
     """Tick's-frame labels: colour a clock of three, weak a clock of two, hypercharge the day's reading Y = f/6."""
     y = _y(root, CS5)
-    f = sum(a * b for a, b in zip(y, X5))
+    f = sum((a * b for a, b in zip(y, X5)), Fraction(0))
     Y, T3 = f / 6, (y[3] - y[4]) / 2
-    w = [y[i] - sum(y[:3]) / 3 for i in range(3)]
-    wn = sum(v * v for v in w)
+    w = [y[i] - sum(y[:3], Fraction(0)) / 3 for i in range(3)]
+    wn = sum((v * v for v in w), Fraction(0))
     colour = "1" if wn == 0 else ("3b" if max(w) == Fr(2, 3) else "3") if wn == Fr(2, 3) else "8" if wn == 2 else "?"
-    wk = {0: "1", Fr(1, 2): "2", Fr(1): "3"}.get(abs(T3), "?")
+    wk = {Fraction(0): "1", Fr(1, 2): "2", Fr(1): "3"}.get(abs(T3), "?")
     if colour == "8":
         kind = "gluon"
     elif wk == "3":
@@ -194,13 +202,18 @@ def tick_frame_label(root: Root) -> Label:
 
 # ---- the classes of counts ------------------------------------------------------------------------
 @lru_cache(maxsize=None)
-def count_class_table() -> dict[tuple[int, int], dict]:
+def count_class_table() -> dict[tuple[int, int], dict[str, Any]]:
     """For each class (E, Q): number of roots, kinds by tick's-frame labels and by old labels [C CRY-1509].
     Classes: (0,30) 2, (10,20) 6, (14,16) 60, (15,15) 52, (16,14) 60, (18,12) 50, (24,6) 10."""
-    out: dict = defaultdict(lambda: dict(roots=0, tick_frame=Counter(), old=Counter()))
+    out_roots: dict[tuple[int, int], int] = defaultdict(int)
+    out_tf: dict[tuple[int, int], Counter[str]] = defaultdict(Counter)
+    out_old: dict[tuple[int, int], Counter[str]] = defaultdict(Counter)
     for r in ROOTS:
-        c = out[counts(r)]
-        c["roots"] += 1
-        c["tick_frame"][tick_frame_label(r).kind] += 1
-        c["old"][old_label(r).kind] += 1
-    return {k: dict(roots=v["roots"], tick_frame=dict(v["tick_frame"]), old=dict(v["old"])) for k, v in sorted(out.items())}
+        c = counts(r)
+        out_roots[c] += 1
+        out_tf[c][tick_frame_label(r).kind] += 1
+        out_old[c][old_label(r).kind] += 1
+    return {
+        k: dict(roots=out_roots[k], tick_frame=dict(out_tf[k]), old=dict(out_old[k]))
+        for k in sorted(out_roots)
+    }

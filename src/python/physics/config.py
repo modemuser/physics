@@ -97,9 +97,16 @@ def _make_defaults() -> dict[str, Setting]:
         Setting(
             name="net_potential",
             value="kernel",
-            meaning="Potential switch in atom.net_atom: 'kernel' (-g K(r)), 'entropic' (-eps H(r)), or 'base_layer' (-H_e (eps_loc - eps))",
+            meaning="Potential switch in atom.net_atom: 'kernel' (-g K(r)), 'entropic' (-eps H(r)), 'gravity' (-H_e (eps_loc - eps), alias 'base_layer'), or 'electric' (g_em Q1 Q2 K(r) from BitStream signs)",
             kind="put in",
-            used_by=("atom.net_atom", "atom.net_atom_raw"),
+            used_by=("atom.net_atom", "atom.net_atom_raw", "atom.score"),
+        ),
+        Setting(
+            name="electric_coupling",
+            value=math.pi / 4,
+            meaning="Put-in electromagnetic coupling g_em for signed BitStream electric potential V_em(r) = g_em * Q1 * Q2 * K(r) (charge sign Q1*Q2 comes from BitStream signs; strength is put in)",
+            kind="put in",
+            used_by=("info.electric_potential", "atom.net_atom", "atom.net_atom_raw", "atom.score"),
         ),
         Setting(
             name="shell_drop",
@@ -209,15 +216,17 @@ def _make_defaults() -> dict[str, Setting]:
             used_by=("info.joint_phase_entropy", "info.entropic_potential_on_kernel", "atom.net_atom", "atom.score"),
         ),
         Setting(
-            name="base_field",
+            name="gravity_base_field",
             value={
+                "force": "gravity",
+                "unsigned": True,
                 "profile": "flat",
                 "alpha": 0.5,
                 "omega": 0.5,
                 "source_strength": 0.2,
                 "window_ticks": 30,
             },
-            meaning="Machine-side sharp 0/1 base-layer shares (alpha, omega) with alpha + omega = 1 ('flat', 'harmonic_continuum' u=M/(2r), or 'harmonic_bcc' u=q*K(r)); observer sees window statistics over window_ticks ticks",
+            meaning="Gravity (base-layer shares alpha + omega = 1; attraction -H_p (eps_loc - eps) is unsigned on e-, e+, and nu alike, so it is gravity, not the atom's electric force); profiles 'flat', 'harmonic_continuum', or 'harmonic_bcc'",
             kind="interpretation",
             used_by=(
                 "info.base_shares",
@@ -271,13 +280,19 @@ def _make_defaults() -> dict[str, Setting]:
 
 DEFAULTS: dict[str, Setting] = _make_defaults()
 SETTINGS: dict[str, Setting] = copy.deepcopy(DEFAULTS)
+_ALIASES: dict[str, str] = {"base_field": "gravity_base_field"}
+
+
+def _canonical_name(name: str) -> str:
+    return _ALIASES.get(name, name)
 
 
 def setting(name: str) -> Setting:
     """Return the live Setting object for `name`."""
-    if name not in SETTINGS:
+    canon = _canonical_name(name)
+    if canon not in SETTINGS:
         raise KeyError(f"Unknown setting: {name!r}")
-    return SETTINGS[name]
+    return SETTINGS[canon]
 
 
 def get(name: str) -> Any:
@@ -298,9 +313,10 @@ def reset(name: str | None = None) -> None:
         for k, d in DEFAULTS.items():
             SETTINGS[k].value = copy.deepcopy(d.value)
         return
-    if name not in DEFAULTS:
+    canon = _canonical_name(name)
+    if canon not in DEFAULTS:
         raise KeyError(f"Unknown setting: {name!r}")
-    SETTINGS[name].value = copy.deepcopy(DEFAULTS[name].value)
+    SETTINGS[canon].value = copy.deepcopy(DEFAULTS[canon].value)
 
 
 @contextmanager
@@ -325,7 +341,7 @@ def by_kind(kind: str) -> list[Setting]:
 
 def summary() -> str:
     """Human-readable summary table of all settings grouped by kind."""
-    lines = []
+    lines: list[str] = []
     for k in _VALID_KINDS:
         lines.append(f"[{k}]")
         for s in by_kind(k):

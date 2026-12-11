@@ -3,13 +3,26 @@ from __future__ import annotations
 
 import math
 from fractions import Fraction
+from typing import Any
 
 import numpy as np
+from numpy.typing import NDArray
 
 from .. import atom, config, gravity, hinge, info, screen
 
 
-SLOW: list = []
+SLOW: list[str] = []
+
+
+def _allclose(a: Any, b: Any, atol: float = 1e-12, rtol: float = 0.0) -> bool:
+    aa = np.asarray(a, dtype=np.float64)
+    bb = np.asarray(b, dtype=np.float64)
+    return bool((np.abs(aa - bb) <= atol + rtol * np.abs(bb)).all())
+
+
+def _slope(xs: NDArray[np.float64], ys: Any) -> float:
+    yf = np.asarray(ys, dtype=np.float64)
+    return float(np.polyfit(np.log(xs), np.log(yf), 1)[0])
 
 
 def test_CRY_NEW_16_config_entries_and_cascade():
@@ -69,14 +82,14 @@ def test_CRY_NEW_16_shannon_and_jaynes_maxent():
     res_mean = info.maxent_from_mean(energies, res_eps["mean_E"])
     assert abs(res_mean["eps_implied"] - 1.5) < 1e-9
     assert abs(res_mean["H_bits"] - res_eps["H_bits"]) < 1e-11
-    assert np.allclose(res_mean["probs"], res_eps["probs"], atol=1e-9)
+    assert _allclose(res_mean["probs"], res_eps["probs"], atol=1e-9)
 
     # Any mean-preserving perturbation p + delta with sum delta = 0, sum delta * E = 0 strictly lowers H
-    p0 = np.array(res_mean["probs"])
-    v_null = np.array([-2.0, 3.0, -1.0, 0.0])  # sum=0, dot(v, E) = 0 + 3 - 2 + 0 = +1 -> adjust!
+    p0 = np.array(res_mean["probs"], dtype=np.float64)
     # Solve sum d=0, d[3]=0.01 -> d[2]=-0.03, d[0]+d[1]=0.02, d[1]+2*(-0.03)+4*(0.01)=0 -> d[1]=0.02, d[0]=0.0
-    delta = np.array([0.0, 0.02, -0.03, 0.01])
-    assert abs(np.sum(delta)) < 1e-15 and abs(np.dot(delta, energies)) < 1e-15
+    delta = np.array([0.0, 0.02, -0.03, 0.01], dtype=np.float64)
+    e_arr = np.array(energies, dtype=np.float64)
+    assert abs(float(delta.sum())) < 1e-15 and abs(float((delta * e_arr).sum())) < 1e-15
     assert info.shannon_entropy(p0 + delta) < res_mean["H_bits"] - 1e-5
 
 
@@ -94,17 +107,17 @@ def test_CRY_NEW_16_screen_particles_and_entropic_1_over_r():
     ks = 1.0 / (math.pi * rs)
 
     r_e8 = info.joint_phase_entropy(ks, Z=1, constraint="e8_inner_K", eps=1.0)
-    slope_e8, _ = np.polyfit(np.log(rs), np.log(-r_e8["V_eff"]), 1)
+    slope_e8 = _slope(rs, -np.asarray(r_e8["V_eff"], dtype=np.float64))
     assert -1.02 < slope_e8 < -0.98
     assert abs(r_e8["leading_g_eff"] - 1.2) < 1e-12
 
     r_ph = info.joint_phase_entropy(ks, Z=1, constraint="phase_only_K", eps=1.0)
-    slope_ph, _ = np.polyfit(np.log(rs), np.log(-r_ph["V_eff"]), 1)
+    slope_ph = _slope(rs, -np.asarray(r_ph["V_eff"], dtype=np.float64))
     assert -2.02 < slope_ph < -1.98
     assert r_ph["leading_g_eff"] == 0.0
 
     r_loc = info.joint_phase_entropy(ks, Z=1, constraint="local_fibre", eps=1.0)
-    assert np.allclose(r_loc["V_eff"], 0.0)
+    assert _allclose(r_loc["V_eff"], 0.0)
 
 
 def test_CRY_NEW_16_exchange_rate_consistency_audit():
@@ -142,14 +155,18 @@ def test_CRY_NEW_17_base_layer_field_and_gradient():
 
     # Radial 1/r scaling for both continuum and BCC harmonic base layer
     pot_cont = info.base_layer_potential(r=rs, particle="electron", eps=1.0, profile="harmonic_continuum", source_strength=M)
-    slope_eps_c, _ = np.polyfit(np.log(rs), np.log(pot_cont["delta_eps_loc"]), 1)
+    slope_eps_c = _slope(rs, pot_cont["delta_eps_loc"])
     assert -1.02 < slope_eps_c < -0.98
-    assert np.all(pot_cont["V_free"] < 0.0) and np.all(pot_cont["V_write"] > 0.0)
-    assert np.all(np.abs(pot_cont["V_free"]) / pot_cont["H_bits"] > np.abs(pot_cont["V_gravity_unit"]))
+    v_free_c = np.asarray(pot_cont["V_free"], dtype=np.float64)
+    v_write_c = np.asarray(pot_cont["V_write"], dtype=np.float64)
+    h_bits_c = np.asarray(pot_cont["H_bits"], dtype=np.float64)
+    v_grav_c = np.asarray(pot_cont["V_gravity_unit"], dtype=np.float64)
+    assert bool((v_free_c < 0.0).all()) and bool((v_write_c > 0.0).all())
+    assert bool((np.abs(v_free_c) / h_bits_c > np.abs(v_grav_c)).all())
 
     ks = 1.0 / (math.pi * rs)
     pot_bcc = info.base_layer_potential(K_val=ks, particle="electron", eps=1.0, profile="harmonic_bcc", source_strength=0.2)
-    slope_v_b, _ = np.polyfit(np.log(rs), np.log(-pot_bcc["V_free"]), 1)
+    slope_v_b = _slope(rs, -np.asarray(pot_bcc["V_free"], dtype=np.float64))
     assert -1.02 < slope_v_b < -0.98
 
     pot_nu = info.base_layer_potential(K_val=ks, particle="neutrino", eps=1.0, profile="harmonic_bcc", source_strength=0.2)
@@ -188,6 +205,7 @@ def test_CRY_NEW_18_two_sides_stream_temperature_exact():
 
     # Match against hinge.from_counts (6 even, 9 odd => alpha=6/15, omega=9/15, N=2/3 < 1, T_stream < 0)
     hg = hinge.from_counts(6, 9)
+    assert hg.N is not None and hg.phi is not None
     with config.override(base_field={"profile": "flat", "alpha": float(hg.alpha), "omega": float(hg.omega), "source_strength": 0.2, "window_ticks": 30}):
         inv_t_hg = info.stream_inv_temperature()
         t_hg = info.stream_temperature()
@@ -202,29 +220,28 @@ def test_CRY_NEW_18_two_sides_stream_temperature_exact():
 
     r_arr = np.arange(8.0, 29.0, 2.0)
     st_cont = info.base_layer_statistics(r=r_arr, eps=1.0, profile="harmonic_continuum", source_strength=0.2)
-    mach = st_cont["machine"]
-    obs = st_cont["observer"]
-    assert np.all(mach["N"] < 1.0)
-    assert np.all(mach["omega"] > mach["alpha"])
-    assert np.all(mach["phi"] > 0.0)
-    assert np.all(mach["T_stream"] < 0.0)
-    assert np.allclose(mach["inv_T_stream"], -2.0 * mach["phi"], atol=1e-15)
-    assert np.allclose(obs["eps_loc"], 1.0 / mach["N"], atol=1e-15)
+    mach: dict[str, NDArray[np.float64]] = st_cont["machine"]
+    obs: dict[str, NDArray[np.float64]] = st_cont["observer"]
+    assert bool((mach["N"] < 1.0).all())
+    assert bool((mach["omega"] > mach["alpha"]).all())
+    assert bool((mach["phi"] > 0.0).all())
+    assert bool((mach["T_stream"] < 0.0).all())
+    assert _allclose(mach["inv_T_stream"], -2.0 * mach["phi"], atol=1e-15)
+    assert _allclose(obs["eps_loc"], 1.0 / mach["N"], atol=1e-15)
 
     # 4. Strict separation: changing observer eps moves eps_loc linearly and leaves machine side invariant
     st_scaled = info.base_layer_statistics(r=r_arr, eps=3.7, profile="harmonic_continuum", source_strength=0.2)
     for key in ("alpha", "omega", "u", "N", "phi", "spread", "h_nat", "h_bit", "inv_T_stream", "T_stream"):
-        assert np.allclose(st_scaled["machine"][key], mach[key], atol=1e-15, rtol=1e-15)
-    assert np.allclose(st_scaled["observer"]["eps_loc"], 3.7 * obs["eps_loc"], atol=1e-14)
+        assert _allclose(st_scaled["machine"][key], mach[key], atol=1e-15, rtol=1e-15)
+    assert _allclose(st_scaled["observer"]["eps_loc"], 3.7 * obs["eps_loc"], atol=1e-14)
 
     # 5. Radial scaling: 1-N, phi, -1/T_stream, delta_eps_loc ~ 1/r; |T_stream| ~ r; spread deficit ~ 1/r^2
-    log_r = np.log(r_arr)
-    slope_one_minus_n = float(np.polyfit(log_r, np.log(1.0 - mach["N"]), 1)[0])
-    slope_phi = float(np.polyfit(log_r, np.log(mach["phi"]), 1)[0])
-    slope_inv_t = float(np.polyfit(log_r, np.log(-mach["inv_T_stream"]), 1)[0])
-    slope_deps = float(np.polyfit(log_r, np.log(obs["delta_eps_loc"]), 1)[0])
-    slope_t = float(np.polyfit(log_r, np.log(-mach["T_stream"]), 1)[0])
-    slope_spread_def = float(np.polyfit(log_r, np.log(0.25 - mach["spread"]), 1)[0])
+    slope_one_minus_n = _slope(r_arr, 1.0 - mach["N"])
+    slope_phi = _slope(r_arr, mach["phi"])
+    slope_inv_t = _slope(r_arr, -mach["inv_T_stream"])
+    slope_deps = _slope(r_arr, obs["delta_eps_loc"])
+    slope_t = _slope(r_arr, -mach["T_stream"])
+    slope_spread_def = _slope(r_arr, 0.25 - mach["spread"])
     assert -1.06 < slope_one_minus_n < -0.95
     assert -1.02 < slope_phi < -0.98
     assert -1.02 < slope_inv_t < -0.98

@@ -112,7 +112,8 @@ def n_of_s(s: complex) -> complex:
 
 def koide_sqrt_masses(delta: float) -> tuple[float, float, float]:
     """sqrt(m_k) proportional to 1 + sqrt(2) cos(delta + 2 pi k/3), k = 0,1,2 [L CRY-664]."""
-    return tuple(1 + math.sqrt(2) * math.cos(delta + 2 * math.pi * k / 3) for k in range(3))
+    k0, k1, k2 = (1 + math.sqrt(2) * math.cos(delta + 2 * math.pi * k / 3) for k in range(3))
+    return (k0, k1, k2)
 
 
 def koide_ratio(delta: float) -> float:

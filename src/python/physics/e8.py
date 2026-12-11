@@ -12,9 +12,10 @@ Convention (stated once, for the whole package):
 from __future__ import annotations
 
 from fractions import Fraction
-from typing import Iterable, Sequence
+from typing import Any, Iterable, Sequence
 
 import numpy as np
+from numpy.typing import NDArray
 
 EDGES = [(1, 3), (3, 4), (4, 5), (5, 6), (6, 7), (7, 8), (2, 4)]
 CARTAN = 2 * np.eye(8, dtype=np.int64)
@@ -23,50 +24,50 @@ for _a, _b in EDGES:
 I8 = np.eye(8, dtype=np.int64)
 THETA = (2, 3, 4, 6, 5, 4, 3, 2)
 
-Root = tuple
+Root = tuple[int, ...]
 
 
-def inner(u: Sequence, v: Sequence) -> int:
+def inner(u: Sequence[int] | NDArray[Any], v: Sequence[int] | NDArray[Any]) -> int:
     """<u, v> = u^T C v in simple-root coordinates (integers)."""
     return int(np.asarray(u, dtype=np.int64) @ CARTAN @ np.asarray(v, dtype=np.int64))
 
 
-def reflection(v: Sequence) -> np.ndarray:
+def reflection(v: Sequence[int] | NDArray[Any]) -> NDArray[np.int64]:
     """Reflection in the root v (norm 2): x -> x - <x, v> v."""
-    v = np.asarray(v, dtype=np.int64)
-    return I8 - np.outer(v, v @ CARTAN)
+    vec = np.asarray(v, dtype=np.int64)
+    return I8 - np.outer(vec, vec @ CARTAN)
 
 
 # S[0] = s_theta (node 0), S[1..8] = s_1..s_8.
-S = [reflection(THETA)] + [reflection(I8[k]) for k in range(8)]
+S: list[NDArray[np.int64]] = [reflection(THETA)] + [reflection(I8[k]) for k in range(8)]
 
 
-def word(order: Iterable[int]) -> np.ndarray:
+def word(order: Iterable[int]) -> NDArray[np.int64]:
     """Matrix of the reflections applied in the given order (first listed applied first)."""
-    M = I8.copy()
+    mat = I8.copy()
     for k in order:
-        M = S[k] @ M
-    return M
+        mat = S[k] @ mat
+    return mat
 
 
-def matrix_order(M: np.ndarray, cap: int = 2000) -> int:
+def matrix_order(M: NDArray[np.int64], cap: int = 2000) -> int:
     """Order of an integer matrix (smallest n > 0 with M^n = 1)."""
-    X = M.copy()
+    x_mat = M.copy()
     for n in range(1, cap + 1):
-        if (X == I8).all():
+        if (x_mat == I8).all():
             return n
-        X = M @ X
+        x_mat = M @ x_mat
     raise ValueError("order above cap")
 
 
 def _closure() -> list[Root]:
-    roots = {tuple(int(x) for x in I8[k]) for k in range(8)}
+    roots: set[Root] = {tuple(int(x) for x in I8[k]) for k in range(8)}
     frontier = list(roots)
     while frontier:
-        new = []
+        new: list[Root] = []
         for r in frontier:
             for k in range(1, 9):
-                q = tuple(int(x) for x in S[k] @ np.array(r))
+                q = tuple(int(x) for x in S[k] @ np.array(r, dtype=np.int64))
                 if q not in roots:
                     roots.add(q)
                     new.append(q)
@@ -76,32 +77,33 @@ def _closure() -> list[Root]:
 
 ROOTS: list[Root] = _closure()
 assert len(ROOTS) == 240
-INDEX = {r: i for i, r in enumerate(ROOTS)}
-ROOT_ARRAY = np.array(ROOTS, dtype=np.int64)
+INDEX: dict[Root, int] = {r: i for i, r in enumerate(ROOTS)}
+ROOT_ARRAY: NDArray[np.int64] = np.array(ROOTS, dtype=np.int64)
 
 
 def neg(r: Root) -> Root:
     return tuple(-x for x in r)
 
 
-def act(M: np.ndarray, r: Root) -> Root:
+def act(M: NDArray[np.int64], r: Root) -> Root:
     """Image of a root under an integer matrix."""
     return tuple(int(x) for x in M @ np.array(r, dtype=np.int64))
 
 
-def labels_p(r: Root) -> tuple:
+def labels_p(r: Root) -> tuple[int, ...]:
     """p_k = <r, a_k>, k = 1..8 (CRY-1435)."""
     return tuple(int(x) for x in np.array(r, dtype=np.int64) @ CARTAN)
 
 
-def orbits(M: np.ndarray) -> list[list[Root]]:
+def orbits(M: NDArray[np.int64]) -> list[list[Root]]:
     """Orbits (rings) of the 240 roots under M, each listed in order of M's action."""
-    seen: set = set()
-    out = []
+    seen: set[Root] = set()
+    out: list[list[Root]] = []
     for r in ROOTS:
         if r in seen:
             continue
-        ring, x = [], r
+        ring: list[Root] = []
+        x = r
         while x not in seen:
             seen.add(x)
             ring.append(x)
@@ -116,10 +118,10 @@ def _storey_orbit_size(n: int) -> int:
     By orbit-stabiliser |W(E_n)| = this orbit size times |W(E_(n-1))| (CRY-1471)."""
     Cn = CARTAN[:n, :n]
     start = tuple(1 if i == n - 1 else 0 for i in range(n))   # Dynkin labels of omega_n
-    seen = {start}
+    seen: set[tuple[int, ...]] = {start}
     frontier = [start]
     while frontier:
-        new = []
+        new: list[tuple[int, ...]] = []
         for lam in frontier:
             for k in range(n):
                 mu = tuple(lam[j] - lam[k] * int(Cn[k, j]) for j in range(n))
@@ -148,7 +150,7 @@ def storey_roots(n: int) -> list[Root]:
     return [r for r in ROOTS if all(r[k] == 0 for k in range(n, 8))]
 
 
-def exact_inverse(M: Sequence[Sequence[int]]) -> list[list[Fraction]]:
+def exact_inverse(M: Sequence[Sequence[int | Fraction]]) -> list[list[Fraction]]:
     """Exact inverse by Gauss-Jordan over Fractions."""
     n = len(M)
     A = [[Fraction(x) for x in row] + [Fraction(int(i == j)) for j in range(n)] for i, row in enumerate(M)]
@@ -164,7 +166,7 @@ def exact_inverse(M: Sequence[Sequence[int]]) -> list[list[Fraction]]:
     return [row[n:] for row in A]
 
 
-def hub_weight() -> tuple:
+def hub_weight() -> tuple[Fraction, ...]:
     """omega_4, the hub's fundamental weight, in simple-root coordinates: (10,15,20,30,24,18,12,6), norm 30."""
     inv = exact_inverse(CARTAN.tolist())
     return tuple(inv[i][3] for i in range(8))
@@ -173,6 +175,61 @@ def hub_weight() -> tuple:
 def e8_mass_ratios() -> list[float]:
     """Ratios of the Perron-Frobenius eigenvector of E8's Cartan matrix (its lowest eigenvalue), sorted, over the smallest:
     1, 1.618, 1.989, 2.405, 2.956, 3.218, 3.891, 4.783 [D CRY-563].  Floats (digits)."""
-    w, v = np.linalg.eigh(CARTAN.astype(float))
-    x = np.sort(np.abs(v[:, 0]))
-    return [float(t) for t in x / x.min()]
+    _, v = np.linalg.eigh(CARTAN.astype(float))
+    x = sorted(float(abs(t)) for t in v[:, 0])
+    xmin = x[0]
+    return [t / xmin for t in x]
+
+
+# ---- longest Weyl element w_0 and -1 in W(E_n) for Bourbaki nodes 1..n --------------------------
+def longest_word_matrix(n: int) -> tuple[NDArray[np.int64], int]:
+    """Unique longest element w_0 of W(E_n) on Bourbaki nodes 1..n and its reflection length |Phi_n^+|.
+
+    Computed directly from CARTAN[:n, :n] by right-multiplying simple reflections that invert a
+    still-positive simple root until all positive roots map to negative roots.
+    """
+    if not 1 <= n <= 8:
+        raise ValueError(f"Storey n must satisfy 1 <= n <= 8, got {n}")
+    Cn = CARTAN[:n, :n]
+    In = np.eye(n, dtype=np.int64)
+    Sn = [In - np.outer(In[k], In[k] @ Cn) for k in range(n)]
+    mat = In.copy()
+    steps = 0
+    while True:
+        advanced = False
+        for k in range(n):
+            col = mat[:, k]
+            if bool((col >= 0).all() and (col > 0).any()):
+                mat = mat @ Sn[k]
+                steps += 1
+                advanced = True
+                break
+        if not advanced:
+            break
+    return mat, steps
+
+
+def minus_one_in_weyl(n: int) -> bool:
+    """True iff -1 belongs to W(E_n) (True for E1, E2, E7, E8; False for chiral storeys E3..E6)."""
+    w0, _ = longest_word_matrix(n)
+    return bool((w0 == -np.eye(n, dtype=np.int64)).all())
+
+
+def chiral_storeys() -> dict[int, bool]:
+    """{n: (-1 in W(E_n))} for n = 1..8: True for {1, 2, 7, 8}, False for middle storeys {3, 4, 5, 6}."""
+    return {n: minus_one_in_weyl(n) for n in range(1, 9)}
+
+
+def dynkin_involution(n: int) -> tuple[int, ...]:
+    """1-indexed permutation of simple roots 1..n induced by -w_0 (identity iff -1 in W(E_n))."""
+    w0, _ = longest_word_matrix(n)
+    neg_w0 = -w0
+    perm: list[int] = []
+    for j in range(n):
+        col = neg_w0[:, j]
+        ones = [i + 1 for i in range(n) if int(col[i]) == 1 and all(int(col[k]) == (1 if k == i else 0) for k in range(n))]
+        if len(ones) != 1:
+            raise ValueError(f"Expected permutation column from -w_0 in E_{n}, got {col.tolist()}")
+        perm.append(ones[0])
+    return tuple(perm)
+

@@ -14,16 +14,17 @@ import collections
 import math
 from fractions import Fraction
 from functools import lru_cache
-from typing import Sequence
+from typing import Any, Sequence
 
 import numpy as np
+from numpy.typing import NDArray
 
 from . import config, dictionary, e8, labels, screen
 
 
 # ---- 1. Shannon entropy in bits, heat, and first law -------------------------------------------
 
-def shannon_entropy(probs: Sequence[float]) -> float:
+def shannon_entropy(probs: Sequence[float] | NDArray[Any]) -> float:
     """Shannon entropy H(p) = -sum_{p > 0} p log2(p) in bits."""
     p_arr = np.asarray(probs, dtype=np.float64)
     if p_arr.size == 0:
@@ -31,7 +32,7 @@ def shannon_entropy(probs: Sequence[float]) -> float:
     total = float(np.sum(p_arr))
     if abs(total - 1.0) > 1e-9:
         raise ValueError(f"Probabilities must sum to 1, got {total}")
-    if np.any(p_arr < -1e-12):
+    if bool((p_arr < -1e-12).any()):
         raise ValueError("Probabilities cannot be negative")
     nz = p_arr[p_arr > 0.0]
     return float(-np.sum(nz * np.log2(nz)))
@@ -39,12 +40,11 @@ def shannon_entropy(probs: Sequence[float]) -> float:
 
 def phase_bits(m: Sequence[int], radius_sq: Fraction | int | float | None = None) -> float:
     """Missing phase bits log2(fibre_size) at spacetime point m [BOT-269, CRY-NEW-15]."""
-    if radius_sq is None:
-        radius_sq = config.get("phase_window_radius_sq")
+    r2_val: Fraction | int | float = int(config.get("phase_window_radius_sq")) if radius_sq is None else radius_sq
     k = screen.glue_class_m(m)
-    n = screen.a4_coset_ball_count(k, radius_sq)
+    n = screen.a4_coset_ball_count(k, r2_val)
     if n <= 0:
-        raise ValueError(f"Empty phase fibre for m={tuple(m)} at radius_sq={radius_sq}")
+        raise ValueError(f"Empty phase fibre for m={tuple(m)} at radius_sq={r2_val}")
     return math.log2(n)
 
 
@@ -75,7 +75,7 @@ def implied_temperature(eps: float | None = None, k_B: float | None = None) -> f
 
 # ---- 2. Jaynes maximum-entropy distributions ---------------------------------------------------
 
-def maxent_at_eps(energies: Sequence[float], eps: float | None = None) -> dict:
+def maxent_at_eps(energies: Sequence[float], eps: float | None = None) -> dict[str, Any]:
     """Maximum-entropy distribution at fixed exchange rate eps = dE/dH (Lagrange multiplier ln(2)/eps).
 
     Solves max_p [H(p) - (1/eps) <E>_p], giving p_i = 2^(-E_i / eps) / Z and F = <E> - eps H = -eps log2 Z.
@@ -93,7 +93,7 @@ def maxent_at_eps(energies: Sequence[float], eps: float | None = None) -> dict:
     probs = w / z_shifted
     log2_z = (mx + math.log(z_shifted)) / math.log(2.0)
     h_bits = shannon_entropy(probs)
-    mean_e = float(np.dot(probs, e_arr))
+    mean_e = float((probs * e_arr).sum())
     free_e = mean_e - rate * h_bits
     return {
         "probs": tuple(float(p) for p in probs),
@@ -105,7 +105,7 @@ def maxent_at_eps(energies: Sequence[float], eps: float | None = None) -> dict:
     }
 
 
-def maxent_from_mean(energies: Sequence[float], mean_energy: float, tol: float = 1e-12) -> dict:
+def maxent_from_mean(energies: Sequence[float], mean_energy: float, tol: float = 1e-12) -> dict[str, Any]:
     """Derive the unique maximum-entropy distribution max_p H(p) subject to sum p_i E_i = mean_energy (Jaynes).
 
     Solves dH/d<E> = 1/eps by bisection on the inverse bit-temperature eta = 1/eps, without assuming
@@ -140,13 +140,13 @@ def maxent_from_mean(energies: Sequence[float], mean_energy: float, tol: float =
             "free_energy": math.nan,
         }
 
-    def eval_mean(eta: float) -> tuple[float, np.ndarray]:
+    def eval_mean(eta: float) -> tuple[float, NDArray[np.float64]]:
         # p_i propto 2^(-eta * E_i)
         x = -eta * math.log(2.0) * (e_arr - e_min)
         mx = float(np.max(x))
         w = np.exp(x - mx)
         p = w / float(np.sum(w))
-        return float(np.dot(p, e_arr)), p
+        return float((p * e_arr).sum()), p
 
     # Note: E(eta) decreases monotonically as eta increases.
     lo, hi = -1.0, 1.0
@@ -190,7 +190,7 @@ def maxent_from_mean(energies: Sequence[float], mean_energy: float, tol: float =
 # ---- 3. Screen particles and entropic attraction F(r) = eps dH/dr ------------------------------
 
 @lru_cache(maxsize=8)
-def _particle_data_cached(order: tuple[int, ...], reading: str, proton_shell: str) -> dict:
+def _particle_data_cached(order: tuple[int, ...], reading: str, proton_shell: str) -> dict[str, Any]:
     """Build exact screen/V4 data for electron, proton, neutrino, photon."""
     P3, P5, PV4 = screen.P3(), screen.P5(), screen.PV4()
     C8 = e8.CARTAN
@@ -205,8 +205,8 @@ def _particle_data_cached(order: tuple[int, ...], reading: str, proton_shell: st
 
     chi = screen.five_chi()
     e_roots = [e8.neg(r) for r in chi]
-    e_v4 = screen._mat_vec(PV4, [Fraction(v) for v in e_roots[0]])
-    e_phases = tuple(screen._mat_vec(P5, [Fraction(v) for v in r]) for r in e_roots)
+    e_v4 = screen.mat_vec(PV4, [Fraction(v) for v in e_roots[0]])
+    e_phases = tuple(screen.mat_vec(P5, [Fraction(v) for v in r]) for r in e_roots)
 
     # Proton: colour-singlet ubar + ubar + dbar (charge +1, off axis at s_perp = sqrt(8/3))
     if reading == "A":
@@ -220,19 +220,19 @@ def _particle_data_cached(order: tuple[int, ...], reading: str, proton_shell: st
     else:
         raise ValueError(f"Unknown label_reading: {reading!r} (expected 'A' or 'B')")
 
-    u_by_c = collections.defaultdict(list)
+    u_by_c: dict[tuple[Fraction, ...], list[e8.Root]] = collections.defaultdict(list)
     for r in us:
-        u_by_c[screen._mat_vec(P3, [Fraction(v) for v in r])].append(r)
-    d_by_c = collections.defaultdict(list)
+        u_by_c[screen.mat_vec(P3, [Fraction(v) for v in r])].append(r)
+    d_by_c: dict[tuple[Fraction, ...], list[e8.Root]] = collections.defaultdict(list)
     for r in ds:
-        d_by_c[screen._mat_vec(P3, [Fraction(v) for v in r])].append(r)
+        d_by_c[screen.mat_vec(P3, [Fraction(v) for v in r])].append(r)
 
-    triples_sp = []
-    p_v4 = None
-    p_m = None
+    triples_sp: list[tuple[tuple[Fraction, ...], Fraction]] = []
+    p_v4: tuple[Fraction, ...] | None = None
+    p_m: tuple[Any, ...] | None = None
     # Search triples whose P3 sum == 0 (colour singlet)
     c_u = sorted(u_by_c.keys())
-    c_d = sorted(d_by_c.keys())
+    _c_d = sorted(d_by_c.keys())
     for c1 in c_u:
         for c2 in c_u:
             c3 = tuple(-(c1[i] + c2[i]) for i in range(8))
@@ -244,12 +244,13 @@ def _particle_data_cached(order: tuple[int, ...], reading: str, proton_shell: st
                 for r2 in u_by_c[c2]:
                     for r3 in d_by_c[c3]:
                         xp = tuple(r1[i] + r2[i] + r3[i] for i in range(8))
-                        sp = screen._mat_vec(P5, [Fraction(v) for v in xp])
+                        sp = screen.mat_vec(P5, [Fraction(v) for v in xp])
                         triples_sp.append((sp, ip_f(sp, sp)))
                         if p_v4 is None:
-                            p_v4 = screen._mat_vec(PV4, [Fraction(v) for v in xp])
+                            p_v4 = screen.mat_vec(PV4, [Fraction(v) for v in xp])
                             p_m = screen.pi5(xp)
 
+    assert p_v4 is not None and p_m is not None
     if proton_shell == "ground_5":
         min_norm = min(n2 for _, n2 in triples_sp)
         p_phases = tuple(sorted({sp for sp, n2 in triples_sp if n2 == min_norm}))
@@ -280,7 +281,7 @@ def _particle_data_cached(order: tuple[int, ...], reading: str, proton_shell: st
         "neutrino": {
             "m": (0, 0, 0, 0),
             "roots": nu_roots,
-            "phases": tuple(screen._mat_vec(P5, [Fraction(v) for v in r]) for r in nu_roots),
+            "phases": tuple(screen.mat_vec(P5, [Fraction(v) for v in r]) for r in nu_roots),
         },
         "photon": {
             "links": tuple(tuple(s * x for x in lk) for lk in screen.LINKS for s in (1, -1)),
@@ -291,7 +292,7 @@ def _particle_data_cached(order: tuple[int, ...], reading: str, proton_shell: st
     }
 
 
-def particle_phases(particle: str) -> dict:
+def particle_phases(particle: str) -> dict[str, Any]:
     """Return screen & V4 coordinates for 'electron', 'proton', 'neutrino', or 'photon' per config."""
     order = tuple(int(x) for x in config.get("reflection_order"))
     reading = str(config.get("label_reading"))
@@ -313,11 +314,11 @@ def particle_phases(particle: str) -> dict:
 
 
 def joint_phase_entropy(
-    K_values: Sequence[float] | np.ndarray,
+    K_values: Sequence[float] | NDArray[Any],
     Z: int = 1,
     constraint: str | None = None,
     eps: float | None = None,
-) -> dict:
+) -> dict[str, Any]:
     """Joint unknown-phase Shannon entropy H(r) and Jaynes entropic potential V_eff(r) = -eps H_tot(r).
 
     Given electron at m1 and proton (charge Z) at m2 connected by net Green function K(r):
@@ -340,7 +341,7 @@ def joint_phase_entropy(
     n_pairs = len(pdata["phase_inners"])
 
     if mode == "local_fibre":
-        r2 = config.get("phase_window_radius_sq")
+        r2 = int(config.get("phase_window_radius_sq"))
         h_const = phase_bits(pdata["electron"]["m"], r2) + phase_bits(pdata["proton"]["m"], r2)
         h_tot = np.zeros_like(k_flat)
         h_pair = np.full_like(k_flat, h_const)
@@ -348,9 +349,9 @@ def joint_phase_entropy(
         v_eff = np.zeros_like(k_flat)
         g_eff = 0.0
     elif mode in ("e8_inner_K", "phase_only_K"):
-        v4_term = pdata["v4_inner"] if mode == "e8_inner_K" else 0.0
+        v4_term = float(pdata["v4_inner"]) if mode == "e8_inner_K" else 0.0
         # Bit shifts b_{i}(r) = Z * (v4_term + <s_e, s_p>) * K(r)
-        s_ip = pdata["phase_inners"]  # length n_pairs
+        s_ip: NDArray[np.float64] = pdata["phase_inners"]
         b_s = float(Z) * k_flat[:, None] * s_ip[None, :]
         # p_i propto 2^(-b_{i}) (independent of constant Z*v4_term*K in numerator and denominator)
         x = -math.log(2.0) * b_s
@@ -359,7 +360,11 @@ def joint_phase_entropy(
         z_mean = np.mean(w, axis=1)
         probs = w / (n_pairs * z_mean[:, None])
         # Safe Shannon entropy per r
-        h_pair = -np.sum(np.where(probs > 0.0, probs * np.log2(np.maximum(probs, 1e-300)), 0.0), axis=1)
+        p_pos = np.maximum(probs, 1e-300)
+        term = np.zeros_like(probs)
+        pos_mask = probs > 0.0
+        term[pos_mask] = probs[pos_mask] * np.log2(p_pos[pos_mask])
+        h_pair = -np.sum(term, axis=1)
         b_full = float(Z) * v4_term * k_flat[:, None] + b_s
         h_bath = -np.sum(probs * b_full, axis=1)
         # Identity check: (H_pair - log2(n_pairs)) + H_bath == log2(mean(2^(-b_full)))
@@ -385,26 +390,29 @@ def joint_phase_entropy(
 
 
 def entropic_potential_on_kernel(
-    Kv: np.ndarray,
+    Kv: NDArray[np.float64],
     Z: int = 1,
     constraint: str | None = None,
     eps: float | None = None,
-) -> np.ndarray:
+) -> NDArray[np.float64]:
     """Effective entropic potential V_eff(r) = -eps H_tot(r) on the BCC net Green function array Kv."""
-    return joint_phase_entropy(Kv, Z=Z, constraint=constraint, eps=eps)["V_eff"]
+    res_arr: NDArray[np.float64] = joint_phase_entropy(Kv, Z=Z, constraint=constraint, eps=eps)["V_eff"]
+    return res_arr
 
 
 def entropic_force_radial(
     radii: Sequence[float],
-    K_values: Sequence[float],
+    K_values: Sequence[float] | NDArray[Any],
     Z: int = 1,
     constraint: str | None = None,
     eps: float | None = None,
-) -> np.ndarray:
+) -> NDArray[np.float64]:
     """Entropic force F(r) = eps dH_tot/dr = -dV_eff/dr evaluated along a radial grid."""
     r_arr = np.asarray(radii, dtype=np.float64)
     res = joint_phase_entropy(K_values, Z=Z, constraint=constraint, eps=eps)
-    return float(res["eps"]) * np.gradient(res["H_tot_bits"], r_arr)
+    grad_fn: Any = getattr(np, "gradient")
+    grad: NDArray[np.float64] = grad_fn(res["H_tot_bits"], r_arr)
+    return float(res["eps"]) * grad
 
 
 # ---- 4. Exchange-rate consistency check across the map -----------------------------------------
@@ -412,10 +420,10 @@ def entropic_force_radial(
 def consistency_table(
     eps: float | None = None,
     M_horizon: float = 1.0,
-    alpha: Fraction = Fraction(2, 3),
-    omega: Fraction = Fraction(1, 3),
+    alpha: Fraction | int = Fraction(2, 3),
+    omega: Fraction | int = Fraction(1, 3),
     E_in_mark: float | None = None,
-) -> list[dict]:
+) -> list[dict[str, Any]]:
     """Audit every place an energy-per-bit exchange rate eps = dE/dH appears in the repository.
 
     Compares against the single given `eps` from config (`eps = config.get('eps')` if None):
@@ -509,19 +517,19 @@ def consistency_table(
 # ---- 5. Base layer: (alpha, omega) at every place and local bit price eps_loc -----------------
 
 def base_shares(
-    r: Sequence[float] | np.ndarray | float | None = None,
-    K_val: Sequence[float] | np.ndarray | float | None = None,
+    r: Sequence[float] | NDArray[Any] | float | None = None,
+    K_val: Sequence[float] | NDArray[Any] | float | None = None,
     profile: str | None = None,
     source_strength: float | None = None,
-) -> tuple:
-    """Return (alpha, omega) with alpha + omega = 1 from config.get('base_field').
+) -> tuple[Any, Any]:
+    """Return (alpha, omega) with alpha + omega = 1 from config.get('gravity_base_field').
 
     Profiles:
-      - 'flat': uniform (alpha, omega) from base_field.
+      - 'flat': uniform (alpha, omega) from gravity_base_field.
       - 'harmonic_continuum': u = source_strength / (2 * r), alpha = (1 - u)/2, omega = (1 + u)/2.
       - 'harmonic_bcc': u = source_strength * K_val on the BCC net.
     """
-    bf = config.get("base_field")
+    bf = config.get("gravity_base_field")
     prof = str(bf.get("profile", "flat")) if profile is None else str(profile)
     if prof == "flat":
         alpha = float(bf["alpha"])
@@ -549,33 +557,33 @@ def base_shares(
     else:
         raise ValueError(f"Unknown base_field profile: {prof!r}")
 
-    if np.any(np.abs(u) >= 1.0):
+    if bool((np.abs(u) >= 1.0).any()):
         raise ValueError("Base-layer excess |u| must remain < 1 (outside horizon alpha = 0)")
-    alpha = 0.5 * (1.0 - u)
-    omega = 0.5 * (1.0 + u)
-    if np.ndim(alpha) == 0:
-        return float(alpha), float(omega)
-    return alpha, omega
+    alpha_arr = 0.5 * (1.0 - u)
+    omega_arr = 0.5 * (1.0 + u)
+    if alpha_arr.ndim == 0:
+        return float(alpha_arr), float(omega_arr)
+    return alpha_arr, omega_arr
 
 
 def base_clock(
-    r: Sequence[float] | np.ndarray | float | None = None,
-    K_val: Sequence[float] | np.ndarray | float | None = None,
+    r: Sequence[float] | NDArray[Any] | float | None = None,
+    K_val: Sequence[float] | NDArray[Any] | float | None = None,
     profile: str | None = None,
     source_strength: float | None = None,
-):
+) -> Any:
     """Clock rate N = alpha / omega of the base-layer field (identical to hinge.clock / gravity.clock)."""
     alpha, omega = base_shares(r=r, K_val=K_val, profile=profile, source_strength=source_strength)
     return alpha / omega
 
 
 def local_eps(
-    r: Sequence[float] | np.ndarray | float | None = None,
-    K_val: Sequence[float] | np.ndarray | float | None = None,
+    r: Sequence[float] | NDArray[Any] | float | None = None,
+    K_val: Sequence[float] | NDArray[Any] | float | None = None,
     eps: float | None = None,
     profile: str | None = None,
     source_strength: float | None = None,
-):
+) -> Any:
     """Local price of a bit eps_loc = eps * (omega / alpha) = eps / N from the base-layer field."""
     rate = float(config.get("eps")) if eps is None else float(eps)
     alpha, omega = base_shares(r=r, K_val=K_val, profile=profile, source_strength=source_strength)
@@ -583,13 +591,13 @@ def local_eps(
 
 
 def base_layer_potential(
-    r: Sequence[float] | np.ndarray | float | None = None,
-    K_val: Sequence[float] | np.ndarray | float | None = None,
+    r: Sequence[float] | NDArray[Any] | float | None = None,
+    K_val: Sequence[float] | NDArray[Any] | float | None = None,
     particle: str = "electron",
     eps: float | None = None,
     profile: str | None = None,
     source_strength: float | None = None,
-) -> dict:
+) -> dict[str, Any]:
     """Gradient potential from the local bit price eps_loc(r) = eps * omega(r) / alpha(r).
 
     At a particle with unknown phase entropy H_p bits ('electron': log2(5), 'proton': log2(5),
@@ -633,21 +641,19 @@ def base_layer_potential(
 
 # ---- 6. Machine base layer (sharp 0/1 stream) vs observer statistics --------------------------
 
-def _format_scalar_or_array(x, ref):
-    return float(x) if np.ndim(ref) == 0 else x
+def _format_scalar_or_array(x: Any, ref: Any) -> Any:
+    return float(x) if (not isinstance(ref, np.ndarray) or ref.ndim == 0) else x
 
 
-def binary_entropy(omega: Sequence[float] | np.ndarray | float, unit: str = "nat"):
+def binary_entropy(omega: Sequence[float] | NDArray[Any] | float, unit: str = "nat") -> Any:
     """Binary Shannon entropy h(omega) = -omega ln(omega) - (1-omega) ln(1-omega), in nats or bits."""
     w = np.asarray(omega, dtype=np.float64)
-    if np.any((w < 0.0) | (w > 1.0)):
+    if bool(((w < 0.0) | (w > 1.0)).any()):
         raise ValueError("binary_entropy requires 0 <= omega <= 1")
-    safe = np.where((w > 0.0) & (w < 1.0), w, 0.5)
-    h_nat = np.where(
-        (w > 0.0) & (w < 1.0),
-        -safe * np.log(safe) - (1.0 - safe) * np.log(1.0 - safe),
-        0.0,
-    )
+    h_nat = np.zeros_like(w, dtype=np.float64)
+    interior = (w > 0.0) & (w < 1.0)
+    wi = w[interior]
+    h_nat[interior] = -wi * np.log(wi) - (1.0 - wi) * np.log(1.0 - wi)
     if unit == "nat":
         return _format_scalar_or_array(h_nat, w)
     if unit == "bit":
@@ -656,22 +662,22 @@ def binary_entropy(omega: Sequence[float] | np.ndarray | float, unit: str = "nat
 
 
 def stream_spread(
-    r: Sequence[float] | np.ndarray | float | None = None,
-    K_val: Sequence[float] | np.ndarray | float | None = None,
+    r: Sequence[float] | NDArray[Any] | float | None = None,
+    K_val: Sequence[float] | NDArray[Any] | float | None = None,
     profile: str | None = None,
     source_strength: float | None = None,
-):
+) -> Any:
     """Per-tick Bernoulli spread alpha * omega = (1 - u^2)/4 of the sharp 0/1 base-layer stream."""
     alpha, omega = base_shares(r=r, K_val=K_val, profile=profile, source_strength=source_strength)
     return alpha * omega
 
 
 def stream_phi(
-    r: Sequence[float] | np.ndarray | float | None = None,
-    K_val: Sequence[float] | np.ndarray | float | None = None,
+    r: Sequence[float] | NDArray[Any] | float | None = None,
+    K_val: Sequence[float] | NDArray[Any] | float | None = None,
     profile: str | None = None,
     source_strength: float | None = None,
-):
+) -> Any:
     """Base-layer rapidity phi = atanh(omega - alpha) = 0.5 * ln(omega / alpha) = -0.5 * ln N."""
     alpha, omega = base_shares(r=r, K_val=K_val, profile=profile, source_strength=source_strength)
     phi = 0.5 * np.log(np.asarray(omega, dtype=np.float64) / np.asarray(alpha, dtype=np.float64))
@@ -679,11 +685,11 @@ def stream_phi(
 
 
 def stream_inv_temperature(
-    r: Sequence[float] | np.ndarray | float | None = None,
-    K_val: Sequence[float] | np.ndarray | float | None = None,
+    r: Sequence[float] | NDArray[Any] | float | None = None,
+    K_val: Sequence[float] | NDArray[Any] | float | None = None,
     profile: str | None = None,
     source_strength: float | None = None,
-):
+) -> Any:
     """Machine-side inverse stream temperature 1/T_stream = dh_nat/domega = ln(alpha/omega) = ln N = -2*phi."""
     alpha, omega = base_shares(r=r, K_val=K_val, profile=profile, source_strength=source_strength)
     inv_t = np.log(np.asarray(alpha, dtype=np.float64) / np.asarray(omega, dtype=np.float64))
@@ -691,11 +697,11 @@ def stream_inv_temperature(
 
 
 def stream_temperature(
-    r: Sequence[float] | np.ndarray | float | None = None,
-    K_val: Sequence[float] | np.ndarray | float | None = None,
+    r: Sequence[float] | NDArray[Any] | float | None = None,
+    K_val: Sequence[float] | NDArray[Any] | float | None = None,
     profile: str | None = None,
     source_strength: float | None = None,
-):
+) -> Any:
     """Machine-side stream temperature T_stream = 1 / ln(alpha/omega) = -1 / (2*phi).
 
     Infinite in flat space (alpha = omega); negative near a body where N < 1 (omega > alpha,
@@ -705,7 +711,9 @@ def stream_temperature(
         stream_inv_temperature(r=r, K_val=K_val, profile=profile, source_strength=source_strength),
         dtype=np.float64,
     )
-    t_val = np.where(inv_t == 0.0, np.inf, 1.0 / np.where(inv_t == 0.0, 1.0, inv_t))
+    t_val = np.full_like(inv_t, math.inf, dtype=np.float64)
+    nz = inv_t != 0.0
+    t_val[nz] = 1.0 / inv_t[nz]
     return _format_scalar_or_array(t_val, inv_t)
 
 
@@ -715,18 +723,18 @@ def simulate_stream_window(
     window_ticks: int | None = None,
     n_windows: int = 1000,
     seed: int = 0,
-) -> dict:
+) -> dict[str, Any]:
     """Simulate a sharp 0/1 tick stream of length window_ticks and measure observer window statistics."""
     if abs(alpha + omega - 1.0) > 1e-12 or alpha <= 0.0 or omega <= 0.0:
         raise ValueError(f"Require 0 < alpha, omega < 1 with alpha + omega = 1, got {alpha}, {omega}")
-    B = int(config.get("base_field").get("window_ticks", 30)) if window_ticks is None else int(window_ticks)
+    B = int(config.get("gravity_base_field").get("window_ticks", 30)) if window_ticks is None else int(window_ticks)
     if B < 2 or n_windows < 1:
         raise ValueError("window_ticks must be >= 2 and n_windows >= 1")
     rng = np.random.default_rng(seed)
     ticks = (rng.random((n_windows, B)) < float(omega)).astype(np.float64)
     w_hat = ticks.mean(axis=1)
     a_hat = 1.0 - w_hat
-    spread_raw = np.mean(a_hat * w_hat)
+    spread_raw = float(np.mean(a_hat * w_hat))
     spread_unbiased = spread_raw * (B / (B - 1.0))
     return {
         "window_ticks": B,
@@ -739,30 +747,32 @@ def simulate_stream_window(
         "mean_omega_hat": float(np.mean(w_hat)),
         "mean_alpha_hat": float(np.mean(a_hat)),
         "empirical_window_var": float(np.var(w_hat, ddof=1)) if n_windows > 1 else 0.0,
-        "mean_spread_raw": float(spread_raw),
-        "mean_spread_unbiased": float(spread_unbiased),
+        "mean_spread_raw": spread_raw,
+        "mean_spread_unbiased": spread_unbiased,
         "exact_inv_T_stream": float(math.log(alpha / omega)),
     }
 
 
 def base_layer_statistics(
-    r: Sequence[float] | np.ndarray | float | None = None,
-    K_val: Sequence[float] | np.ndarray | float | None = None,
+    r: Sequence[float] | NDArray[Any] | float | None = None,
+    K_val: Sequence[float] | NDArray[Any] | float | None = None,
     eps: float | None = None,
     profile: str | None = None,
     source_strength: float | None = None,
     window_ticks: int | None = None,
-) -> dict:
+) -> dict[str, dict[str, Any]]:
     """Return machine-side sharp stream quantities separately from observer-side window statistics and price."""
     rate = float(config.get("eps")) if eps is None else float(eps)
-    B = int(config.get("base_field").get("window_ticks", 30)) if window_ticks is None else int(window_ticks)
+    B = int(config.get("gravity_base_field").get("window_ticks", 30)) if window_ticks is None else int(window_ticks)
     alpha, omega = base_shares(r=r, K_val=K_val, profile=profile, source_strength=source_strength)
     alpha_arr = np.asarray(alpha, dtype=np.float64)
     omega_arr = np.asarray(omega, dtype=np.float64)
     n_arr = alpha_arr / omega_arr
     phi_arr = 0.5 * np.log(omega_arr / alpha_arr)
     inv_t_arr = np.log(n_arr)
-    t_arr = np.where(inv_t_arr == 0.0, np.inf, 1.0 / np.where(inv_t_arr == 0.0, 1.0, inv_t_arr))
+    t_arr = np.full_like(inv_t_arr, math.inf, dtype=np.float64)
+    nz = inv_t_arr != 0.0
+    t_arr[nz] = 1.0 / inv_t_arr[nz]
     spread_arr = alpha_arr * omega_arr
     h_nat = binary_entropy(omega, unit="nat")
     h_bit = binary_entropy(omega, unit="bit")
@@ -789,5 +799,60 @@ def base_layer_statistics(
             "eps_loc": _format_scalar_or_array(eps_loc_arr, alpha_arr),
             "delta_eps_loc": _format_scalar_or_array(eps_loc_arr - rate, alpha_arr),
         },
+    }
+
+
+# ---- 7. Signed BitStream carrier modes and electric potential ----------------------------------
+
+def bitstream_charge_modes(g_seq: Sequence[int]) -> dict[str, Fraction]:
+    """Extract hypercharge Y, weak isospin T3, and electric charge Q = T3 + Y from signed ticks g_t.
+
+    Over one day (30 ticks):
+      - dc = sum_t g_t = -6 * Y (steady carrier mode)
+      - p2 = sum_t (-1)^t g_t = 30 * T3 (period-2 alternating carrier mode along u_2)
+      - Q = T3 + Y = -dc/6 + p2/30
+    Exact identity on all 240 E8 roots against `labels.tick_frame_label(root).charge`.
+    """
+    n_ticks = len(g_seq)
+    if n_ticks == 0 or n_ticks % 30 != 0:
+        raise ValueError(f"bitstream_charge_modes expects a positive multiple of 30 ticks, got {n_ticks}")
+    n_days = n_ticks // 30
+    dc = sum(int(x) for x in g_seq)
+    p2 = sum((1 if t % 2 == 0 else -1) * int(x) for t, x in enumerate(g_seq))
+    Y = Fraction(-dc, 6 * n_days)
+    T3 = Fraction(p2, 30 * n_days)
+    Q = T3 + Y
+    return {
+        "dc": Fraction(dc, n_days),
+        "p2": Fraction(p2, n_days),
+        "Y": Y,
+        "T3": T3,
+        "Q": Q,
+    }
+
+
+def electric_potential(
+    K_val: Sequence[float] | NDArray[Any] | float,
+    q1: Fraction | float,
+    q2: Fraction | float,
+    g_em: float | None = None,
+) -> dict[str, Any]:
+    """Signed Coulomb potential V_em(r) = g_em * q1 * q2 * K(r) from BitStream charges q1, q2.
+
+    Opposite charges (q1 * q2 < 0) attract (V_em < 0), like charges (q1 * q2 > 0) repel (V_em > 0),
+    and neutral channels (q1 * q2 = 0) feel zero electric potential.
+    """
+    g_val = float(config.get("electric_coupling")) if g_em is None else float(g_em)
+    q1_f = float(q1)
+    q2_f = float(q2)
+    prod = q1_f * q2_f
+    k_arr = np.asarray(K_val, dtype=np.float64)
+    v_em = g_val * prod * k_arr
+    return {
+        "q1": q1_f,
+        "q2": q2_f,
+        "product": prod,
+        "g_em": g_val,
+        "V_em": _format_scalar_or_array(v_em, k_arr),
     }
 

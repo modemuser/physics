@@ -15,8 +15,10 @@ import sys
 import time
 import traceback
 from collections import Counter
+from types import ModuleType
+from typing import Callable, cast
 
-from . import registry, test_atom, test_established, test_info, test_laws, test_paper, test_screen
+from . import registry, test_atom, test_established, test_info, test_laws, test_paper, test_pipeline, test_screen
 
 
 def _id(name: str) -> str:
@@ -30,9 +32,14 @@ def _id(name: str) -> str:
     return f"{m.group(1)}-{m.group(2)}" if m else "paper"
 
 
-def run_module(mod, label: str, results: list) -> None:
-    slow = set(getattr(mod, "SLOW", []))
-    for name, fn in sorted((n, f) for n, f in vars(mod).items() if n.startswith("test_") and callable(f)):
+def run_module(mod: ModuleType, label: str, results: list[tuple[str, str, str]]) -> None:
+    slow: set[str] = set(getattr(mod, "SLOW", []))
+    items: list[tuple[str, Callable[[], object]]] = [
+        (n, cast(Callable[[], object], f))
+        for n, f in vars(mod).items()
+        if n.startswith("test_") and callable(f)
+    ]
+    for name, fn in sorted(items):
         t0 = time.time()
         if name in slow and os.environ.get("CORE_SLOW") != "1":
             mark, msg = "skip", "slow (CORE_SLOW=1)"
@@ -51,22 +58,23 @@ def run_module(mod, label: str, results: list) -> None:
 
 def main() -> int:
     t0 = time.time()
-    results: list = []
+    results: list[tuple[str, str, str]] = []
     run_module(test_paper, "paper", results)
     run_module(test_established, "established", results)
     run_module(test_laws, "laws", results)
     run_module(test_screen, "screen", results)
     run_module(test_info, "info", results)
+    run_module(test_pipeline, "pipeline", results)
     run_module(test_atom, "atom", results)
 
     dia = registry.established()
-    state = {d["id"]: d["state"] for d in dia}
-    tested_d = {_id(n) for l, n, m in results if l == "established"}
+    state = {str(d["id"]): str(d["state"]) for d in dia}
+    tested_d = {_id(n) for l, n, _m in results if l == "established"}
     passed_d = {_id(n) for l, n, m in results if l == "established" and m == "ok"}
     laws = registry.named_laws()
     whole = [r for r in laws if r["status"] == "proven" and r.get("whole")]
     part = [r for r in laws if r["status"] == "proven" and not r.get("whole")]
-    tested_l = {_id(n) for l, n, m in results if l == "laws"}
+    tested_l = {_id(n) for l, n, _m in results if l == "laws"}
     passed_l = {_id(n) for l, n, m in results if l == "laws" and m == "ok"}
 
     c = Counter(state.values())
@@ -78,8 +86,8 @@ def main() -> int:
     print(f"  {'other states (not tested)':24s} {sum(v for k, v in c.items() if k not in ('filled', 'part', 'different', 'not_evaded')):6d} {0:9d} {0:8d}")
     print(f"  {'all':24s} {len(dia):6d} {len(tested_d):9d} {len(passed_d):8d}")
     print("laws                        in registry   tested   passed")
-    print(f"  {'whole':24s} {len(whole):6d} {len([r for r in whole if r['id'] in tested_l]):9d} {len([r for r in whole if r['id'] in passed_l]):8d}")
-    print(f"  {'part':24s} {len(part):6d} {len([r for r in part if r['id'] in tested_l]):9d} {len([r for r in part if r['id'] in passed_l]):8d}")
+    print(f"  {'whole':24s} {len(whole):6d} {len([r for r in whole if str(r['id']) in tested_l]):9d} {len([r for r in whole if str(r['id']) in passed_l]):8d}")
+    print(f"  {'part':24s} {len(part):6d} {len([r for r in part if str(r['id']) in tested_l]):9d} {len([r for r in part if str(r['id']) in passed_l]):8d}")
     cnt = Counter(m for _, _, m in results)
     print(f"\npassed {cnt['ok']}, failed {cnt['FAIL']}, skipped {cnt['skip']}   ({time.time() - t0:.1f} s)")
     return 1 if cnt["FAIL"] else 0

@@ -16,10 +16,14 @@ What goes in
 
 Every cost is taken less helium-4's own for each unit, so helium-4 itself comes out exactly.
 """
+from __future__ import annotations
+
 import itertools
 import math
+from typing import Callable
 
 import numpy as np
+from numpy.typing import NDArray
 
 HE4 = 28.296      # MeV, measured binding of helium-4: one unit
 DEUTERON = 2.224  # MeV, measured binding of the deuteron
@@ -38,7 +42,7 @@ CLOSURES = [0, 2, 6, 8, 14, 20, 28, 50, 82, 126, 184, 258]
 
 # ---------------------------------------------------------------- the raster: how counts spread over pixels with twelve neighbours
 
-def _spread_table(kmax=520, L=144, watson=1.3446611832):
+def _spread_table(kmax: int = 520, L: int = 144, watson: float = 1.3446611832) -> list[float]:
     """S(k): the mean of g(x - y) / g(0) over all pairs of the k pixels nearest a centre, g the raster's own spread of counts.
 
     g is the lattice Green function of the raster with twelve neighbours (face-centred cubic), g(0) Watson's number.
@@ -50,23 +54,30 @@ def _spread_table(kmax=520, L=144, watson=1.3446611832):
     lam = (cx * cy + cy * cz + cz * cx) / 3
     d = 1 - lam
     sing = d < 1e-12
-    F = np.fft.ifftn(np.where(sing, 0, 1 / np.where(sing, 1, d))).real
-    g = watson - (F[0, 0, 0] - F)
-    pts = [q for q in itertools.product(range(-9, 10), repeat=3) if sum(q) % 2 == 0]
-    best = None
-    for cen in ((0, 0, 0), (.5, .5, 0), (.5, .5, .5), (.25, .25, .25)):
-        o = np.array(sorted(pts, key=lambda q: (sum((q[i] - cen[i]) ** 2 for i in range(3)), q))[:kmax])
+    inv = np.zeros_like(d, dtype=np.float64)
+    mask = ~sing
+    inv[mask] = 1.0 / d[mask]
+    f_arr: NDArray[np.float64] = np.fft.ifftn(inv).real
+    g = watson - (float(f_arr[0, 0, 0]) - f_arr)
+    pts: list[tuple[int, int, int]] = [
+        (q0, q1, q2) for q0, q1, q2 in itertools.product(range(-9, 10), repeat=3) if (q0 + q1 + q2) % 2 == 0
+    ]
+    best: NDArray[np.float64] | None = None
+    for cen in ((0.0, 0.0, 0.0), (0.5, 0.5, 0.0), (0.5, 0.5, 0.5), (0.25, 0.25, 0.25)):
+        o = np.array(sorted(pts, key=lambda q: (sum((q[i] - cen[i]) ** 2 for i in range(3)), q))[:kmax], dtype=np.int64)
         dif = np.abs(o[:, None, :] - o[None, :, :])
-        cs = np.cumsum(np.cumsum(g[dif[..., 0], dif[..., 1], dif[..., 2]] / g[0, 0, 0], 0), 1)
-        S = np.array([cs[k - 1, k - 1] / k ** 2 for k in range(1, kmax + 1)])
-        best = S if best is None else np.minimum(best, S)
+        sub: NDArray[np.float64] = g[dif[..., 0], dif[..., 1], dif[..., 2]] / float(g[0, 0, 0])
+        cs = sub.cumsum(axis=0).cumsum(axis=1)
+        s_arr = np.array([float(cs[k - 1, k - 1]) / (k ** 2) for k in range(1, kmax + 1)], dtype=np.float64)
+        best = s_arr if best is None else np.minimum(best, s_arr)
+    assert best is not None
     return [round(float(x), 6) for x in best]
 
 
-_S = _spread_table()
+_S: list[float] = _spread_table()
 
 
-def spread(k):
+def spread(k: float) -> float:
     """S at k pixels, read linearly between whole numbers. A pixel holds at most a deuteron, so A nucleons span k = A/2 pixels."""
     if k <= 1:
         return 1.0
@@ -83,33 +94,35 @@ _PAIRS_COUNTED = [0, 0, 1, 3, 6, 8, 12, 15, 18, 21, 24]
 _PAIRS_SMOOTH = (-7.087354207427946, -3.3379585828094855, 5.052407561170478)
 
 
-def _pairs_whole(u):
+def _pairs_whole(u: int) -> float:
     if u <= 10:
         return float(_PAIRS_COUNTED[u])
     a, b, c = _PAIRS_SMOOTH
     return 6 * u + a * u ** (2 / 3) + b * u ** (1 / 3) + c
 
 
-def _between(f, u):
+def _between(f: Callable[[int], float], u: float) -> float:
     """f at a whole number of units, read linearly between whole numbers."""
     lo = int(u)
     fr = u - lo
     return f(lo) * (1 - fr) + f(lo + 1) * fr
 
 
-def pairs(u):
+def pairs(u: float) -> float:
     """Touching pairs in a pile of u units."""
     return _between(_pairs_whole, u)
 
 
-def joining(u):
+def joining(u: float) -> float:
     """What the pile adds to its units: every touching pair but the first, PAIR each."""
     if u <= 1:
         return 0.0
-    return _between(lambda n: PAIR * max(_pairs_whole(n) - 1, 0), u)
+    def _join_whole(n: int) -> float:
+        return PAIR * max(_pairs_whole(n) - 1, 0.0)
+    return _between(_join_whole, u)
 
 
-def rim(A):
+def rim(A: int) -> float:
     """The share of a unit's twelve neighbours that are missing, on average over the pile: 1 - P / 6u."""
     u = A / 4
     return 1 - pairs(u) / (6 * u)
@@ -117,22 +130,22 @@ def rim(A):
 
 # ---------------------------------------------------------------- the four costs, in counts
 
-def push(Z, N):
+def push(Z: int, N: int) -> float:
     """The protons pushing apart: Z^2 S - Z, S the spread over the A/2 pixels the nucleus spans."""
     return Z * Z * spread((Z + N) / 2) - Z
 
 
-def _log2_choose(n, k):
+def _log2_choose(n: float, k: float) -> float:
     return (math.lgamma(n + 1) - math.lgamma(k + 1) - math.lgamma(n - k + 1)) / math.log(2)
 
 
-def kind_bits(Z, N):
+def kind_bits(Z: int, N: int) -> float:
     """Bits short of the most it could take to say which nucleons are protons: log2 C(A, A/2) - log2 C(A, Z)."""
     A = Z + N
     return _log2_choose(A, A / 2) - _log2_choose(A, Z)
 
 
-def _seats(n):
+def _seats(n: int) -> tuple[int, int]:
     """(seats in the open layer, seats filled) for n of a kind; (1, 0) at a closure."""
     for lo, hi in zip(CLOSURES, CLOSURES[1:]):
         if lo < n < hi:
@@ -140,7 +153,7 @@ def _seats(n):
     return 1, 0
 
 
-def layers(Z, N):
+def layers(Z: int, N: int) -> float:
     """Open layers. A layer of s seats with f filled is impure by x = 4 f (s - f) / s^2 (0 when empty or full, 1 when half full).
 
     Cost in seats: s_Z x_Z + s_N x_N - (s_Z + s_N)/2 x_Z x_N: the two kinds close together.
@@ -151,7 +164,7 @@ def layers(Z, N):
     return sz * xz + sn * xn - (sz + sn) / 2 * xz * xn
 
 
-def inner(Z, N):
+def inner(Z: int, N: int) -> float:
     """Open seats inside nickel-56: a kind between 8 and 28 pays for its open layer once more (s x again).
 
     Up to 28 of each kind the nucleus is the first day's pile, three holders to a root (nickel-56 is its limit); behind it
@@ -165,35 +178,35 @@ def inner(Z, N):
     return t
 
 
-def odd(Z, N):
+def odd(Z: int, N: int) -> float:
     """An odd nucleon of a kind costs one count for each open light link of the average unit: three light links, open by the rim."""
     return 3 * rim(Z + N) * ((Z % 2) + (N % 2))
 
 
-def cost(Z, N):
+def cost(Z: int, N: int) -> float:
     """The three costs that are counted in UNIT: push, open layers, odd nucleons. The bits of kind are charged in MeV (BIT)."""
     return push(Z, N) + LAYER * (layers(Z, N) + inner(Z, N)) + odd(Z, N)
 
 
 # ---------------------------------------------------------------- the formula
 
-def payout_less_cost(Z, N):
+def payout_less_cost(Z: int, N: int) -> float:
     """What the units and their pairs pay out, less what the nucleus costs, in MeV: the formula before the rule below."""
     u = (Z + N) / 4
     return u * HE4 + joining(u) - UNIT * (cost(Z, N) - u * cost(2, 2)) - BIT * kind_bits(Z, N)
 
 
-_held = {}
+_held: dict[tuple[int, int], float] = {}
 
 
-def binding(Z, N):
+def binding(Z: int, N: int) -> float:
     """Binding energy of the nucleus with Z protons and N neutrons, in MeV.
 
     No nucleon is held at a loss: where the last proton or neutron would cost more than it pays, it is not held, and the
     binding is that of the nucleus without it. So binding(Z, N) is the most of payout_less_cost over all smaller nuclei
     that can be reached by taking nucleons off, down to helium-4. Nothing is put in for this.
     """
-    todo = [(Z, N)]
+    todo: list[tuple[int, int]] = [(Z, N)]
     while todo:                                   # filled without recursion, so large nuclei are no trouble
         z, n = todo[-1]
         if (z, n) in _held:
@@ -209,7 +222,7 @@ def binding(Z, N):
     return _held[(Z, N)]
 
 
-def terms(Z, N):
+def terms(Z: int, N: int) -> dict[str, float]:
     """The same, term by term in MeV, for looking at one nucleus."""
     u = (Z + N) / 4
     own = UNIT * u * cost(2, 2)

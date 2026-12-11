@@ -11,15 +11,21 @@ CORE_SLOW=1.
 from __future__ import annotations
 
 import math
-import os
 import sys
 from fractions import Fraction as F
+from typing import Any
 
 import numpy as np
 
-from .. import dictionary, e8, frame, gravity, hinge, labels, lattice, net, quantum, spacetime, tick, walk
+from .. import dictionary, e8, gravity, hinge, labels, lattice, net, quantum, spacetime, walk
 
-SLOW: list = []          # names of tests that need CORE_SLOW=1 (none at present: the default run stays under a minute)
+SLOW: list[str] = []          # names of tests that need CORE_SLOW=1 (none at present: the default run stays under a minute)
+
+
+def _allclose(a: Any, b: Any, atol: float = 1e-12) -> bool:
+    aa = np.asarray(a, dtype=np.float64)
+    bb = np.asarray(b, dtype=np.float64)
+    return bool((np.abs(aa - bb) <= atol).all())
 
 def test_H_001_kochen_specker():
     r"""H-001 Kochen-Specker sets on E8's 120 lines   [state: filled]
@@ -45,7 +51,7 @@ Tested: Only the part reached: the full tick's spectrum has no term odd in k (ph
     rng = np.random.default_rng(5)
     for _ in range(20):
         k = rng.uniform(-2, 2, 3)
-        assert np.allclose(walk.phases(walk.tick(k)), walk.phases(walk.tick(-k)), atol=1e-10)
+        assert _allclose(walk.phases(walk.tick(k)), walk.phases(walk.tick(-k)), atol=1e-10)
     for K in (0.01, 0.1, 0.5):
         assert abs(walk.theta_of([K, 0, 0]) - K / 2) < 1e-12
 
@@ -79,11 +85,13 @@ Statement: Composition-independent free fall to about 1e-15.
 Tested: Only the part reached: for H_m = N(rho) sqrt(m^2 + p^2/psi^4) in the static metric the acceleration from rest, (d^2H/dp^2)(-dH/drho), is the same for every m (and equals -N N'/psi^4). The walk's own inertia factor m cot m and the 1e-15 bound are NOT tested.
     """
     M = 0.3
-    Nf = lambda rho: (2 * rho - M) / (2 * rho + M)
-    psi2f = lambda rho: (1 + M / (2 * rho)) ** 2
-    def H(rho, p, m):
+    def Nf(rho: float) -> float:
+        return (2 * rho - M) / (2 * rho + M)
+    def psi2f(rho: float) -> float:
+        return (1 + M / (2 * rho)) ** 2
+    def H(rho: float, p: float, m: float) -> float:
         return Nf(rho) * math.sqrt(m * m + p * p / psi2f(rho) ** 2)
-    def accel(rho, m, h=1e-4):
+    def accel(rho: float, m: float, h: float = 1e-4) -> float:
         dH = (H(rho + h, 0, m) - H(rho - h, 0, m)) / (2 * h)
         d2 = (H(rho, h, m) - 2 * H(rho, 0, m) + H(rho, -h, m)) / h ** 2
         return d2 * (-dH)
@@ -104,9 +112,9 @@ Tested: GR gives gamma = beta = 1: with U = M/rho the clock and ruler of the sha
         psi4 = gravity.ruler(U, F(1)) ** 2
         assert abs(N2 - (1 - 2 * U + 2 * U ** 2)) <= 2 * U ** 3
         assert abs(psi4 - (1 + 2 * U)) <= 3 * U ** 2
-    U = F(1, 10 ** 5)
-    beta = (gravity.clock(U, F(1)) ** 2 - 1 + 2 * U) / (2 * U ** 2)
-    gamma = (gravity.ruler(U, F(1)) ** 2 - 1) / (2 * U)
+    u_one = F(1, 10 ** 5)
+    beta = (gravity.clock(u_one, F(1)) ** 2 - 1 + 2 * u_one) / (2 * u_one ** 2)
+    gamma = (gravity.ruler(u_one, F(1)) ** 2 - 1) / (2 * u_one)
     assert abs(beta - 1) < F(1, 10 ** 4) and abs(gamma - 1) < F(1, 10 ** 4)
 
 
@@ -116,16 +124,17 @@ Source: Herrmann et al., arXiv:1002.1284 (search snippet): Delta c/c of order 1e
 Statement: Relative anisotropy of c below about 1e-17 in rotating cavities.
 Tested: Only the part reached: the light band theta(k) = (K/2)(1 - K^2 Q(n)/6) with Q = sum_(a<b) n_a^2 n_b^2: speed 1/2 on the axes and 1/2 (1 - Q K^2/2) elsewhere; no term linear in K. The 1e-17 cavity bound is NOT tested.
     """
-    for n in ([1, 1, 1], [1, 1, 0], [1, 2, 3]):
-        n = np.array(n, float) / np.linalg.norm(n)
+    for n_raw in ([1, 1, 1], [1, 1, 0], [1, 2, 3]):
+        n_arr = np.array(n_raw, dtype=float)
+        n = n_arr / math.sqrt(float((n_arr * n_arr).sum()))
         Q = sum(n[a] ** 2 * n[b] ** 2 for a in range(3) for b in range(a + 1, 3))
         for K in (0.02, 0.05):
             th = walk.theta_of(K * n)
             assert abs(th - (K / 2) * (1 - K ** 2 * Q / 6)) < 5 * K ** 5
         h = 1e-5
-        K = 0.1
-        v = (walk.theta_of((K + h) * n) - walk.theta_of((K - h) * n)) / (2 * h) / 0.5
-        assert abs(v - (1 - Q * K ** 2 / 2)) < 5 * K ** 4
+        k_val = 0.1
+        v = (walk.theta_of((k_val + h) * n) - walk.theta_of((k_val - h) * n)) / (2 * h) / 0.5
+        assert abs(v - (1 - Q * k_val ** 2 / 2)) < 5 * k_val ** 4
 
 
 def test_H_016_helicities_alike():
@@ -138,8 +147,8 @@ Tested: The two photon helicities propagate alike: the spectra of the left tick 
     for _ in range(20):
         k = rng.uniform(-2, 2, 3)
         pl, pr = walk.phases(walk.tick(k, walk.L)), walk.phases(walk.tick(k, walk.R))
-        assert np.allclose(pl, pr, atol=1e-10)
-        assert np.allclose(pl, walk.phases(walk.tick(-k, walk.L)), atol=1e-10)
+        assert _allclose(pl, pr, atol=1e-10)
+        assert _allclose(pl, walk.phases(walk.tick(-k, walk.L)), atol=1e-10)
 
 
 def test_H_019_differs_net_has_a_frame():
@@ -149,9 +158,9 @@ Statement: For a sprinkling no finite-valency graph can be associated consistent
 Tested: The theorem bites, as for any lattice: the net has a preferred frame. Tested: at equal |k| the massive shell cos(omega) = cos(m) cos(theta(k)) differs between a cube axis and a body diagonal, and the difference falls as |k|^4 (relative order (p a)^2): halving K divides it by about 16. NOT tested: the boost-covariance of CRY-810 (Lean).
     """
     m = 0.2
-    def om(k):
+    def om(k: list[float]) -> float:
         return math.acos(math.cos(m) * math.cos(walk.theta_of(k)))
-    diffs = []
+    diffs: list[float] = []
     for K in (0.4, 0.2):
         ax = om([K, 0, 0])
         dg = om([K / math.sqrt(3)] * 3)
@@ -227,13 +236,15 @@ Tested: Only the part reached: the surface gravity at the isotropic horizon rho 
     """
     for M in (F(1), F(3, 2), F(7)):
         rho = M / 2
-        kappa = gravity.static_acceleration(M, rho) / gravity.ruler(M, rho)
+        d_val = (gravity.static_acceleration(M, rho) / gravity.ruler(M, rho))
+        kappa = d_val
         assert kappa == dictionary.surface_gravity(M) == 1 / (4 * M)
         assert gravity.clock(M, rho) == 0
         assert dictionary.limit_sphere_area_over_pi(M) == 16 * M ** 2
-        S = lambda mm: math.pi * float(dictionary.limit_sphere_area_over_pi(mm)) / 4
-        h = 1e-6
-        dSdM = (S(float(M) + h) - S(float(M) - h)) / (2 * h)
+        def s_fn(mm: F) -> float:
+            return math.pi * float(dictionary.limit_sphere_area_over_pi(mm)) / 4
+        h = F(1, 10 ** 6)
+        dSdM = (s_fn(M + h) - s_fn(M - h)) / (2 * float(h))
         T = float(kappa) / (2 * math.pi)
         assert abs(T * dSdM - 1) < 1e-6
 
@@ -247,12 +258,12 @@ Tested: The published Weyl walk has cos w = ccc -+ sss (odd in k). The forward b
     rng = np.random.default_rng(3)
     for _ in range(10):
         k = rng.uniform(0.3, 1.5, 3)
-        A, B = walk.blocks(k)
-        pa = np.sort(np.angle(np.linalg.eigvals(A)))
+        A, _B = walk.blocks(k)
+        pa = np.array(sorted(float(x) for x in np.angle(np.linalg.eigvals(A))), dtype=np.float64)
         E = walk.weyl_E(k)
-        assert np.allclose(pa, [-E, -E, E, E], atol=1e-10)
+        assert _allclose(pa, [-E, -E, E, E], atol=1e-10)
         assert abs(walk.weyl_E(k) - walk.weyl_E(-k)) > 1e-4           # the published law is odd
-        assert np.allclose(walk.phases(walk.tick(k)), walk.phases(walk.tick(-k)), atol=1e-10)   # the full tick is even
+        assert _allclose(walk.phases(walk.tick(k)), walk.phases(walk.tick(-k)), atol=1e-10)   # the full tick is even
 
 
 def test_H_032_differs_zitterbewegung_amplitude():
@@ -262,8 +273,8 @@ Statement: Omega(k) = arccos(n cos k), n = sqrt(1 - m^2); a packet at k0 = 0 osc
 Tested: Published (Bisio, D'Ariano, Tosini): frequency omega(0)/pi cycles (angular 2 omega(0) = 2 arcsin m), amplitude z(0) = cos m/(2 sin m). Ours: the mass tick at rest has bands at +-m so the beat is 2m a tick (frequency AGREES, tested from the 16 x 16 tick); the amplitude is 1/(2 sin m) sites (registry), so ours / published = 1/cos m != 1. The amplitude comparison is by the recorded formulas (CRY-636, CRY-894), not recomputed from a packet.
     """
     for m in (0.1, 0.3, 0.7):
-        ph = np.sort(np.abs(np.angle(np.linalg.eigvals(walk.mass_tick([0, 0, 0], m)))))
-        assert abs(ph - m).min() < 1e-10                 # the bands at rest are +-m
+        ph = np.array(sorted(abs(float(x)) for x in np.angle(np.linalg.eigvals(walk.mass_tick([0, 0, 0], m)))), dtype=np.float64)
+        assert float(np.abs(ph - m).min()) < 1e-10                 # the bands at rest are +-m
         published_freq = 2 * math.asin(m)
         assert abs(2 * m - published_freq) < 4 * m ** 3
         ours, pub = 1 / (2 * math.sin(m)), math.cos(m) / (2 * math.sin(m))
@@ -315,13 +326,14 @@ Source: arXiv:1601.04842 (page); Bisio, D'Ariano, Perinotti, "Quantum Cellular A
 Statement: W(k) = 2|n_{k/2}|; E = |n_{k/2}|(F_T + F_T^dagger), B = i|n_{k/2}|(F_T^dagger - F_T); d_t F = 2 n_{k/2} x F; c(k) approx 1 +/- 3 kx ky kz/|k|^2, about 1 +/- k/sqrt 3 along (1,1,1) (the sign depends on the chirality of the pair); the polarisation plane is not exactly orthogonal to k nor to the group velocity, tilt about 1e-15 rad for gamma rays (stated as beyond technology); w(k) = |k| only for |k| << 1; the ...
 Tested: Published: c(k) = 1 -+ 3 kx ky kz/|k|^2 (linear in k, odd in helicity). Ours: the forward block alone reproduces it (E(q) != E(-q) with relative split ~ |k| n_x n_y n_z along a body diagonal), but the full step's light band (theta) has no odd term: theta(k) = theta(-k) and the correction is quadratic.
     """
-    n = np.array([1., 1., 1.]) / math.sqrt(3)
+    n_vec = np.array([1., 1., 1.]) / math.sqrt(3)
     for K in (0.1, 0.4):
-        q = K / 2 * n                                   # k = K n, q = k/2 in the Weyl block's own variable
+        q = K / 2 * n_vec                                   # k = K n, q = k/2 in the Weyl block's own variable
         E_p, E_m = walk.weyl_E(q), walk.weyl_E(-q)
         split = (E_p - E_m) / ((E_p + E_m) / 2)
-        assert abs(split / (K * np.prod(n) / 2) - 1) < 0.01          # the published odd split (omega_R - omega_L)/omega = K nx ny nz / 2
-        assert walk.theta_of(K * n) == walk.theta_of(-K * n)         # the full step's light band has none
+        prod_n = float(n_vec[0] * n_vec[1] * n_vec[2])
+        assert abs(split / (K * prod_n / 2) - 1) < 0.01          # the published odd split (omega_R - omega_L)/omega = K nx ny nz / 2
+        assert walk.theta_of(K * n_vec) == walk.theta_of(-K * n_vec)         # the full step's light band has none
 
 
 def test_H_038_grover_spectrum_from_graph_spectrum():
@@ -434,15 +446,16 @@ Tested: The forward block of the tick is the published Weyl walk: its four eigen
     rng = np.random.default_rng(2)
     for _ in range(20):
         k = rng.uniform(-2, 2, 3)
-        A, B = walk.blocks(k)
-        ph = np.sort(np.angle(np.linalg.eigvals(A)))
+        A, _B = walk.blocks(k)
+        ph = np.array(sorted(float(x) for x in np.angle(np.linalg.eigvals(A))), dtype=np.float64)
         E = walk.weyl_E(k)
-        assert np.allclose(ph, [-E, -E, E, E], atol=1e-9)
+        assert _allclose(ph, [-E, -E, E, E], atol=1e-9)
         Wk = walk.weyl_step(k)
-        assert np.allclose(np.sort(np.angle(np.linalg.eigvals(Wk))), [-E, E], atol=1e-9)
+        ph_w = np.array(sorted(float(x) for x in np.angle(np.linalg.eigvals(Wk))), dtype=np.float64)
+        assert _allclose(ph_w, [-E, E], atol=1e-9)
     k = np.array([1e-4, -2e-4, 3e-4])
-    sig = walk._SIG
-    assert np.allclose(walk.weyl_step(k), np.eye(2) + 0.5j * sum(k[a] * sig[a] for a in range(3)), atol=1e-7)
+    sig = walk.SIG
+    assert _allclose(walk.weyl_step(k), np.eye(2) + 0.5j * sum((k[a] * sig[a] for a in range(3)), np.zeros((2, 2), dtype=np.complex128)), atol=1e-7)
 
 
 def test_H_065_dirac_from_left_and_right_weyl():
@@ -452,17 +465,17 @@ Statement: Dirac walk B(k,s) = [[s A(k), i sqrt(1-s^2)], [i sqrt(1-s^2), s A^dag
 Tested: Dirac from a left and a right hand: K = [[0,-T1^T],[T1,0]] has K^2 = -1, exchanges the hands (K U = U^T K), W = (cos m - sin m K) U is orthogonal and its bands obey cos(omega) = cos(m) cos(phi) for every phase phi of U (mass shell). Along an axis phi = k/2, which is the 1D Dirac walk omega = arccos(n cos k') with n = cos m (to 1e-12).
     """
     K = walk.K_swap()
-    assert np.allclose(K @ K, -np.eye(16))
+    assert _allclose(K @ K, -np.eye(16))
     for k in ([0.3, 0.5, 0.7], [0.9, -0.2, 0.1], [0.4, 0, 0]):
         U = walk.pair_tick(k)
-        assert np.allclose(K @ U, U.T @ K, atol=1e-12)
+        assert _allclose(K @ U, U.T @ K, atol=1e-12)
         assert walk.mass_shell_residual(k, 0.4) < 1e-9
         Wm = walk.mass_tick(k, 0.4)
-        assert np.allclose(Wm @ Wm.T, np.eye(16), atol=1e-12)
+        assert _allclose(Wm @ Wm.T, np.eye(16), atol=1e-12)
     m = 0.37
     for kk in (0.2, 0.9, 2.0):
         ph = np.abs(np.angle(np.linalg.eigvals(walk.mass_tick([kk, 0, 0], m))))
-        assert abs(ph - walk.dirac1d_omega(kk / 2, math.sin(m))).min() < 1e-9
+        assert float(np.abs(ph - walk.dirac1d_omega(kk / 2, math.sin(m))).min()) < 1e-9
 
 
 def test_H_067_lorentzian_complement_of_E8_in_E12():
@@ -472,8 +485,8 @@ Statement: An infinite-dimensional Lie algebra extending e8, the e8 roots repres
 Tested: Only the part reached: the complement of E8 in E12 is spanned by four null links with mutual product -1 (Gram 1 - J, det -3, signature (3,1)), inside the Lorentzian lattice of E12. Their Lie algebra and charge assignment are NOT tested.
     """
     G = np.array(spacetime.link_gram(12), float)
-    assert np.allclose(G, np.eye(4) - np.ones((4, 4)))
-    assert abs(np.linalg.det(G) - (-3)) < 1e-9
+    assert _allclose(G, np.eye(4) - np.ones((4, 4)))
+    assert abs(float(np.linalg.det(G)) - (-3)) < 1e-9
     w = np.linalg.eigvalsh(G)
     assert (int((w > 1e-9).sum()), int((w < -1e-9).sum())) == (3, 1)
     assert spacetime.signature(12) == (3, 1)
@@ -571,7 +584,8 @@ Statement: A matter wave split over two paths at heights differing by h for a ti
 Tested: A matter wave split over heights differing by h for a time T acquires the phase m g h T (hbar = 1): the phase difference of the rest-frame Hamiltonian m N(rho) between two heights is m T (N(rho + h) - N(rho)), and tends to m g h T with g = N'(rho) (relative difference O(h)).
     """
     M, rho, m, T = 1.0, 50.0, 3.0, 7.0
-    Nf = lambda r: (2 * r - M) / (2 * r + M)
+    def Nf(r: float) -> float:
+        return (2 * r - M) / (2 * r + M)
     g = 4 * M / (2 * rho + M) ** 2
     for h in (1e-1, 1e-2, 1e-3):
         dphi = m * T * (Nf(rho + h) - Nf(rho))
@@ -630,7 +644,11 @@ Tested: Only the part reached: the conformal factor psi = 1 + sum m_i/(2 r_i) of
     """
     m1, m2 = 1.0, 0.7
     a, b = np.array([0, 0, -3.0]), np.array([0, 0, 3.0])
-    psi = lambda x: 1 + m1 / (2 * np.linalg.norm(x - a)) + m2 / (2 * np.linalg.norm(x - b))
+    def _nrm(v: Any) -> float:
+        vf = np.asarray(v, dtype=np.float64)
+        return math.sqrt(float((vf * vf).sum()))
+    def psi(x: Any) -> float:
+        return 1 + m1 / (2 * _nrm(x - a)) + m2 / (2 * _nrm(x - b))
     h = 1e-2
     for x in (np.array([1.0, 0.5, 0.2]), np.array([-2.0, 1.0, 5.0])):
         lap = sum((psi(x + h * e) - 2 * psi(x) + psi(x - h * e)) / h ** 2 for e in np.eye(3))
@@ -662,7 +680,7 @@ Tested: In equilibrium in a static field T sqrt(g_00) = const: with N = sqrt(-g_
     """
     M = F(1)
     T_inf, w_inf = 0.7, 1.3
-    shares = []
+    shares: list[float] = []
     for rho in (F(3), F(5), F(11, 2), F(20), F(1000)):
         Nn = float(gravity.clock(M, rho))
         T, f = T_inf / Nn, w_inf / Nn

@@ -21,11 +21,12 @@ import math
 import os
 from dataclasses import dataclass
 from functools import lru_cache
-from typing import Callable, Optional
+from typing import Any, Callable, Optional, Sequence
 
 import numpy as np
+from numpy.typing import NDArray
 
-from . import config, info
+from . import config, info, labels, pipeline, screen
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.abspath(os.path.join(HERE, '..', '..', '..', 'registry', 'data'))
@@ -51,14 +52,15 @@ def _f(t: str) -> float:
         return float('nan')
 
 
-def nist_levels(spectrum: str = 'H I') -> list[dict]:
+def nist_levels(spectrum: str = 'H I') -> list[dict[str, Any]]:
     """Rows of nist_levels_<spectrum>.csv: config, term, J, level (cm^-1, a Value); the ionization limit has config 'Limit'."""
     path = os.path.join(DATA, 'nist_levels_' + spectrum.replace(' ', '_') + '.csv')
-    out = []
-    for r in csv.DictReader(open(path)):
-        conf = r['Configuration'] or (r['Term'] if r['Term'] == 'Limit' else '')
-        v = Value(_f(r['Level (cm-1)']), _f(r['Uncertainty (cm-1)']), r['Prefix'] == '' and r['Suffix'] == '')
-        out.append(dict(config=conf, term=r['Term'], J=r['J'], level=v))
+    out: list[dict[str, Any]] = []
+    with open(path, encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            conf = r['Configuration'] or (r['Term'] if r['Term'] == 'Limit' else '')
+            v = Value(_f(r['Level (cm-1)']), _f(r['Uncertainty (cm-1)']), r['Prefix'] == '' and r['Suffix'] == '')
+            out.append(dict(config=conf, term=r['Term'], J=r['J'], level=v))
     return out
 
 
@@ -81,17 +83,19 @@ def binding(spectrum: str, n: int) -> Value:
 
 
 def level(spectrum: str, config: str, J: str) -> Value:
-    return next(r['level'] for r in nist_levels(spectrum) if r['config'] == config and r['J'] == J)
+    val: Value = next(r['level'] for r in nist_levels(spectrum) if r['config'] == config and r['J'] == J)
+    return val
 
 
 def ionization_energies(charge: int = 0) -> dict[int, tuple[str, Value]]:
     """{Z: (symbol, ionization energy in eV as a Value)} for the ions of the given charge (0: the neutral atoms)."""
-    out = {}
-    for r in csv.DictReader(open(os.path.join(DATA, 'nist_ionization_energies.csv'))):
-        if not r['Sp. Name'] or not r['At. num'].isdigit() or int(r['Ion Charge'].replace('+', '') or 0) != charge:
-            continue
-        v = Value(_f(r['Ionization Energy (b) (eV)']), _f(r['Uncertainty (c) (eV)']), r['Prefix'] == '' and r['Suffix'] == '')
-        out[int(r['At. num'])] = (r['Sp. Name'].split()[0], v)
+    out: dict[int, tuple[str, Value]] = {}
+    with open(os.path.join(DATA, 'nist_ionization_energies.csv'), encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            if not r['Sp. Name'] or not r['At. num'].isdigit() or int(r['Ion Charge'].replace('+', '') or 0) != charge:
+                continue
+            v = Value(_f(r['Ionization Energy (b) (eV)']), _f(r['Uncertainty (c) (eV)']), r['Prefix'] == '' and r['Suffix'] == '')
+            out[int(r['At. num'])] = (r['Sp. Name'].split()[0], v)
     return out
 
 
@@ -106,10 +110,10 @@ def closed_shells(drop: float | None = None) -> list[int]:
 # ---------------------------------------------------------------------------------------------------- 2. the atom on the net
 
 G0 = math.gamma(0.25) ** 4 / (4 * math.pi ** 3)     # the BCC net's Green function at the origin is G0/2 (Watson)
-_K: dict = {}
+_K: dict[int, tuple[NDArray[np.float64], int]] = {}
 
 
-def kernel_table(L2: int = 128, fit: tuple[float, float] = (10.0, 30.0)):
+def kernel_table(L2: int = 128, fit: tuple[float, float] = (10.0, 30.0)) -> tuple[NDArray[np.float64], int]:
     """The infinite net's K(dx, dy, dz), 0 <= d < L2/2, on the BCC sublattice: the Green function of 2(1 - cx cy cz) on a
     periodic box of side L2, with the constant and r^2 term of the periodic images removed by a fit to 1/(pi r) on `fit`
     (run 1933 did the same on a box of 256)."""
@@ -118,18 +122,26 @@ def kernel_table(L2: int = 128, fit: tuple[float, float] = (10.0, 30.0)):
     q = 2 * np.pi * np.fft.fftfreq(L2)
     qh = 2 * np.pi * np.fft.rfftfreq(L2)
     lam = 1 - np.cos(q)[:, None, None] * np.cos(q)[None, :, None] * np.cos(qh)[None, None, :]
-    inv = np.zeros_like(lam)
+    inv = np.zeros_like(lam, dtype=np.float64)
     m = lam > 1e-12
-    inv[m] = 1 / (2 * lam[m])
-    K = np.fft.irfftn(inv, s=(L2,) * 3, axes=(0, 1, 2))
+    inv[m] = 1.0 / (2.0 * lam[m])
+    k_grid: NDArray[np.float64] = np.fft.irfftn(inv, s=(L2,) * 3, axes=(0, 1, 2))
     n = L2 // 2
-    Ks = K[:n, :n, :n].copy()
-    X, Y, Z = np.indices((n, n, n))
-    R = np.sqrt(X ** 2 + Y ** 2 + Z ** 2)
-    sel = (X % 2 == Y % 2) & (Y % 2 == Z % 2) & (R >= fit[0]) & (R <= fit[1])
-    A = np.stack([R[sel] ** 2, np.ones(sel.sum())], 1)
-    (b, c), *_ = np.linalg.lstsq(A, 1 / (np.pi * R[sel]) - Ks[sel], rcond=None)
-    _K[L2] = (Ks + c + b * R ** 2, n)
+    ks = k_grid[:n, :n, :n].copy()
+    x_i, y_i, z_i = np.indices((n, n, n))
+    r_grid = np.sqrt(x_i ** 2 + y_i ** 2 + z_i ** 2)
+    sel = (x_i % 2 == y_i % 2) & (y_i % 2 == z_i % 2) & (r_grid >= fit[0]) & (r_grid <= fit[1])
+    r_sel2 = r_grid[sel] ** 2
+    y_target = 1.0 / (np.pi * r_grid[sel]) - ks[sel]
+    n_pts = float(r_sel2.shape[0])
+    s1 = float(r_sel2.sum())
+    s2 = float((r_sel2 * r_sel2).sum())
+    rhs0 = float((r_sel2 * y_target).sum())
+    rhs1 = float(y_target.sum())
+    det_fit = s2 * n_pts - s1 * s1
+    b_coef = (rhs0 * n_pts - s1 * rhs1) / det_fit
+    c_coef = (s2 * rhs1 - s1 * rhs0) / det_fit
+    _K[L2] = (ks + c_coef + b_coef * (r_grid ** 2), n)
     return _K[L2]
 
 
@@ -146,57 +158,82 @@ def _solve_net_atom(
     source_strength: float = 0.2,
 ) -> tuple[tuple[tuple[float, int], ...], float]:
     """Cached raw eigensolver on the L x L x L BCC net; returns (grouped_levels, g_eff)."""
-    from scipy.sparse.linalg import LinearOperator, eigsh
-    Kinf, n = kernel_table()
+    import scipy.sparse.linalg as spla
+    kinf, n = kernel_table()
     ii = np.indices((L, L, L)).reshape(3, -1)
     sel = (ii[0] % 2 == ii[1] % 2) & (ii[1] % 2 == ii[2] % 2)
     xs, ys, zs = ii[0][sel], ii[1][sel], ii[2][sel]
-    d = lambda a: np.abs(np.where(a <= L // 2, a, a - L))
-    dx, dy, dz = d(xs), d(ys), d(zs)
+    def _wrap(a: NDArray[np.intp]) -> NDArray[np.intp]:
+        res_w = a.copy()
+        over = res_w > (L // 2)
+        res_w[over] = L - res_w[over]
+        return res_w
+    dx, dy, dz = _wrap(xs), _wrap(ys), _wrap(zs)
     r = np.sqrt(dx ** 2.0 + dy ** 2 + dz ** 2)
     inside = (dx < n) & (dy < n) & (dz < n)
-    Kv = np.where(inside, Kinf[np.minimum(dx, n - 1), np.minimum(dy, n - 1), np.minimum(dz, n - 1)],
-                  1 / (np.pi * np.maximum(r, 1)))
+    kv_arr: NDArray[np.float64] = 1.0 / (np.pi * np.maximum(r, 1.0))
+    kv_arr[inside] = kinf[dx[inside], dy[inside], dz[inside]]
     if potential == "kernel":
-        V = -g_val * Kv
+        v_pot: NDArray[np.float64] = -g_val * kv_arr
         g_eff = g_val
     elif potential == "entropic":
-        res = info.joint_phase_entropy(Kv, Z=Z, constraint=constraint, eps=eps)
-        V = res["V_eff"]
+        res = info.joint_phase_entropy(kv_arr, Z=Z, constraint=constraint, eps=eps)
+        v_pot = np.asarray(res["V_eff"], dtype=np.float64)
         g_eff = float(res["leading_g_eff"])
-    elif potential == "base_layer":
+    elif potential in ("gravity", "base_layer"):
         res = info.base_layer_potential(
-            K_val=Kv,
+            K_val=kv_arr,
             particle="electron",
             eps=eps,
             profile="harmonic_bcc",
             source_strength=float(Z) * source_strength,
         )
-        V = res["V_free"]
+        v_pot = np.asarray(res["V_free"], dtype=np.float64)
         g_eff = 2.0 * float(res["H_bits"]) * eps * float(Z) * source_strength
+    elif potential == "electric":
+        q_e = pipeline.pipeline_charge(tuple(-x for x in screen.five_chi()[0]))
+        u_q = [r_rt for r_rt in pipeline.e8.ROOTS if labels.tick_frame_label(r_rt).kind == "ubar(u)"]
+        d_q = [r_rt for r_rt in pipeline.e8.ROOTS if labels.tick_frame_label(r_rt).kind == "dbar"]
+        q_p = pipeline.pipeline_charge(u_q[0]) + pipeline.pipeline_charge(u_q[1]) + pipeline.pipeline_charge(d_q[0])
+        res = info.electric_potential(kv_arr, q1=q_e, q2=Z * q_p, g_em=g_val)
+        v_pot = np.asarray(res["V_em"], dtype=np.float64)
+        g_eff = abs(float(res["g_em"]) * float(res["product"]))
     else:
-        raise ValueError(f"Unknown net_potential: {potential!r} (expected 'kernel', 'entropic', or 'base_layer')")
+        raise ValueError(
+            f"Unknown net_potential: {potential!r} (expected 'kernel', 'entropic', 'gravity', 'base_layer', or 'electric')"
+        )
 
     q = 2 * np.pi * np.fft.fftfreq(L)
     qh = 2 * np.pi * np.fft.rfftfreq(L)
     cphi = np.cos(q)[:, None, None] * np.cos(q)[None, :, None] * np.cos(qh)[None, None, :]
-    Eq = np.arccos(np.clip(math.cos(m) * cphi, -1, 1)) - m
+    prod_cos = math.cos(m) * cphi
+    eq_arr = np.arccos(np.minimum(np.maximum(prod_cos, -1.0), 1.0)) - m
 
-    def mv(p):
-        grid = np.zeros((L, L, L))
+    def mv(p: NDArray[np.float64]) -> NDArray[np.float64]:
+        grid = np.zeros((L, L, L), dtype=np.float64)
         grid[xs, ys, zs] = p
-        return np.fft.irfftn(Eq * np.fft.rfftn(grid), s=(L,) * 3, axes=(0, 1, 2))[xs, ys, zs] + V * p
+        out_rfft: NDArray[np.float64] = np.fft.irfftn(eq_arr * np.fft.rfftn(grid), s=(L,) * 3, axes=(0, 1, 2))
+        return out_rfft[xs, ys, zs] + v_pot * p
 
-    M = len(V)
-    ev = eigsh(LinearOperator((M, M), matvec=mv, dtype=float), k=k, which='SA', tol=1e-10,
-               v0=np.random.default_rng(1).normal(size=M), return_eigenvectors=False)
-    out: list[list] = []
-    for e in sorted(ev):
-        if out and abs(e - out[-1][0]) < 1e-7:
-            out[-1][1] += 1
+    n_sites = len(v_pot)
+    lin_op_cls: Any = getattr(spla, "LinearOperator")
+    eigsh_fn: Any = getattr(spla, "eigsh")
+    lin_op: Any = lin_op_cls((n_sites, n_sites), matvec=mv, dtype=np.float64)
+    ev: NDArray[np.float64] = eigsh_fn(
+        lin_op,
+        k=k,
+        which='SA',
+        tol=1e-10,
+        v0=np.random.default_rng(1).normal(size=n_sites),
+        return_eigenvectors=False,
+    )
+    grouped: list[tuple[float, int]] = []
+    for e_val in sorted(float(x) for x in ev):
+        if grouped and abs(e_val - grouped[-1][0]) < 1e-7:
+            grouped[-1] = (grouped[-1][0], grouped[-1][1] + 1)
         else:
-            out.append([float(e), 1])
-    return tuple((e, c) for e, c in out), g_eff
+            grouped.append((e_val, 1))
+    return tuple(grouped), g_eff
 
 
 def _resolve_net_params(
@@ -213,9 +250,11 @@ def _resolve_net_params(
     pot = str(config.get("net_potential")) if potential is None else str(potential)
     eps = float(config.get("eps"))
     constraint = str(config.get("entropic_constraint"))
-    src_strength = float(config.get("base_field").get("source_strength", 0.2))
+    src_strength = float(config.get("gravity_base_field").get("source_strength", 0.2))
     if g is not None:
         g_val = float(g)
+    elif pot == "electric":
+        g_val = float(config.get("electric_coupling"))
     elif a_B is not None:
         g_val = math.pi / (math.tan(m_val) * float(a_B))
     elif abs(float(config.get("g")) - float(config.DEFAULTS["g"].value)) > 1e-15:
@@ -252,7 +291,8 @@ def net_atom(
     """The lowest levels of a walker of mass angle m bound to the origin on the BCC sites of a periodic box of side L.
 
     Potential switches via `config.get('net_potential')` (or `potential`): 'kernel' uses -g K(r) (run 1933, CRY-1569),
-    'entropic' uses -eps H(r), 'base_layer' uses -H_e (eps_loc - eps) from `info.base_layer_potential`.
+    'entropic' uses -eps H(r), 'gravity' (alias 'base_layer') uses -H_e (eps_loc - eps),
+    'electric' uses g_em Q_e (Z Q_p) K(r) with charges from BitStream carrier modes.
     Returns [(E / E1c, multiplicity)] in order, E1c = -tan(m) (g_eff / pi)^2 / 2.
     """
     L_val, m_val, k_val, pot, g_val, eps, constraint, src_strength = _resolve_net_params(L, a_B, m, k, g, potential)
@@ -277,7 +317,7 @@ def _ratio(a: Value, b: Value) -> Value:
     return Value(x, abs(x) * math.hypot(a.s / a.x, b.s / b.x), a.measured and b.measured)
 
 
-def _split(sp, c1, J1, c2, J2) -> Value:
+def _split(sp: str, c1: str, J1: str, c2: str, J2: str) -> Value:
     """(level c1 J1 - level c2 J2) over the ground's binding: a splitting in units of the atom's own Rydberg."""
     a, b = level(sp, c1, J1), level(sp, c2, J2)
     return _ratio(Value(a.x - b.x, math.hypot(a.s, b.s), a.measured and b.measured), limit(sp))
@@ -287,13 +327,23 @@ def _ie_hydrogen() -> Value:
     return ionization_energies(0)[1][1]
 
 
-def _expand_levels(levels: list[tuple[float, int]]) -> list[float]:
+def _expand_levels(levels: Sequence[tuple[float, int]]) -> list[float]:
     return [e for e, c in levels for _ in range(c)]
 
 
+def _predict_for_potential(potential: str) -> dict[str, float]:
+    evs1 = _expand_levels(net_atom_raw(k=14, potential=potential, Z=1))
+    ev2 = _expand_levels(net_atom_raw(k=4, potential=potential, Z=2))
+    return {
+        "A-01": float(-np.mean(evs1[1:5]) / (-evs1[0])),
+        "A-02": float(-np.mean(evs1[5:14]) / (-evs1[0])),
+        "A-04": float((evs1[1] - np.mean(evs1[2:5])) / (-evs1[0])),
+        "A-05": float((-ev2[0]) / (-evs1[0])),
+    }
+
+
 def _predict_A01() -> float:
-    evs = _expand_levels(net_atom_raw(k=14, potential="entropic", Z=1))
-    return float(-np.mean(evs[1:5]) / (-evs[0]))
+    return float(-np.mean(_expand_levels(net_atom_raw(k=14, potential="entropic", Z=1))[1:5]) / (-net_atom_raw(k=14, potential="entropic", Z=1)[0][0]))
 
 
 def _predict_A02() -> float:
@@ -340,13 +390,17 @@ def predicted_closures() -> list[int]:
     raise NotImplementedError('A-08: the shells 2, 8, 8, 18, 18, 32 (closures 2, 10, 18, 36, 54, 86) from the screen')
 
 
-def score() -> list[tuple]:
+def score(potential: str | None = None) -> list[tuple[str, str, float, float, float | None, float | None]]:
     """One row a target: (id, name, measured, sigma, predicted or None, pull or None)."""
-    out = []
+    out: list[tuple[str, str, float, float, float | None, float | None]] = []
+    cached = _predict_for_potential(potential) if potential is not None else None
     for t in TARGETS:
         v = t.value()
         try:
-            p = t.predict() if t.predict else None
+            if cached is not None:
+                p = cached.get(t.id)
+            else:
+                p = t.predict() if t.predict else None
         except NotImplementedError:
             p = None
         out.append((t.id, t.name, v.x, v.s, p, None if p is None else v.pull(p)))

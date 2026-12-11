@@ -18,19 +18,26 @@ from __future__ import annotations
 import collections
 import itertools
 import math
-import sys
 from fractions import Fraction
+from typing import Any, Callable, Sequence
 
 import numpy as np
+from numpy.typing import NDArray
 
 from .. import e8, labels, screen, tick
 
-SLOW: list = []
+SLOW: list[str] = []
 
 
-def _mat_mul_f(A, B):
+def _mat_mul_f(A: Sequence[Sequence[Fraction]], B: Sequence[Sequence[Fraction]]) -> list[list[Fraction]]:
     m, k_len, n = len(A), len(B), len(B[0])
     return [[sum((A[i][k] * B[k][j] for k in range(k_len)), Fraction(0)) for j in range(n)] for i in range(m)]
+
+
+def _allclose(a: Any, b: Any, atol: float = 1e-12) -> bool:
+    aa = np.asarray(a, dtype=np.float64)
+    bb = np.asarray(b, dtype=np.float64)
+    return bool((np.abs(aa - bb) <= atol).all())
 
 
 def test_CRY_NEW_4_projectors_and_K_squared():
@@ -58,12 +65,12 @@ def test_CRY_NEW_4_projectors_and_K_squared():
 
     P5p, P5m = screen.P5_planes()
     P5_np = np.array([[float(x) for x in row] for row in p5], dtype=np.float64)
-    assert np.allclose(P5p + P5m, P5_np, atol=1e-13)
-    assert np.allclose(P5p @ P5p, P5p, atol=1e-13)
-    assert np.allclose(P5m @ P5m, P5m, atol=1e-13)
-    assert np.allclose(P5p @ P5m, 0.0, atol=1e-13)
-    assert round(float(np.trace(P5p))) == 2
-    assert round(float(np.trace(P5m))) == 2
+    assert _allclose(P5p + P5m, P5_np, atol=1e-13)
+    assert _allclose(P5p @ P5p, P5p, atol=1e-13)
+    assert _allclose(P5m @ P5m, P5m, atol=1e-13)
+    assert _allclose(P5p @ P5m, 0.0, atol=1e-13)
+    assert round(float(P5p.diagonal().sum())) == 2
+    assert round(float(P5m.diagonal().sum())) == 2
 
 
 def test_CRY_NEW_4_sigma_unimodular_and_eigenvalue_phi():
@@ -156,7 +163,8 @@ def test_CRY_NEW_1_nine_cell_under_pi5():
 
     # Tick swaps S_a <-> S_b
     W = tick.tick_matrix()
-    step = lambda v: tuple(int(x) for x in (W @ np.array(v, dtype=np.int64)))
+    def step(v: tuple[int, ...]) -> tuple[int, ...]:
+        return tuple(int(x) for x in (W @ np.array(v, dtype=np.int64)))
     assert {step(p) for p in S_a} == set(S_b)
     assert {step(p) for p in S_b} == set(S_a)
 
@@ -219,7 +227,7 @@ def test_CRY_NEW_12_tetrahedron_corners_four_classes():
     for i in range(4):
         for j in range(i + 1, 4):
             diff = [Fraction(corners[i][k] - corners[j][k]) for k in range(8)]
-            pre = screen._mat_vec(Lam_inv, diff)
+            pre = screen.mat_vec(Lam_inv, diff)
             assert any(x.denominator != 1 for x in pre)
 
 
@@ -247,18 +255,20 @@ def test_CRY_NEW_4_cut_and_project_and_inflation():
 
     # 36-degree rotation preserves the A4 cut-and-project point set
     ang = math.radians(36.0)
-    R36 = np.array([[math.cos(ang), -math.sin(ang)], [math.sin(ang), math.cos(ang)]])
-    rot = xy @ R36.T
-    d2 = np.sum((rot[:, None, :] - xy[None, :, :]) ** 2, axis=2)
-    max_err = float(np.max(np.sqrt(np.min(d2, axis=1))))
+    R36 = np.array([[math.cos(ang), -math.sin(ang)], [math.sin(ang), math.cos(ang)]], dtype=np.float64)
+    xy_arr: NDArray[np.float64] = qc["xy"]
+    rot = xy_arr @ R36.T
+    diff_rot = rot[:, None, :] - xy_arr[None, :, :]
+    d2: NDArray[np.float64] = (diff_rot * diff_rot).sum(axis=2)
+    max_err = float(np.sqrt(d2.min(axis=1)).max())
     assert max_err < 1e-11
 
     # Applying Sigma to each point scales V_(5,1) by +phi and V_(5,2) by -1/phi
-    e8_pts = qc["e8_coords"]
+    e8_pts: NDArray[np.int64] = qc["e8_coords"]
     S8 = np.array(screen.sigma_matrix(), dtype=np.int64)
     img_e8 = e8_pts @ S8.T
-    xy_sig = np.array([screen.project_screen(v) for v in img_e8])
-    assert np.allclose(xy_sig, screen.PHI * xy, atol=1e-11)
+    xy_sig = np.array([screen.project_screen(v) for v in img_e8], dtype=np.float64)
+    assert _allclose(xy_sig, screen.PHI * xy_arr, atol=1e-11)
 
 
 def test_CRY_NEW_15_two_way_modem_bijection_and_glue():
@@ -275,7 +285,7 @@ def test_CRY_NEW_15_two_way_modem_bijection_and_glue():
     shells = collections.Counter(e8.inner(x, x) for x in ball)
     assert dict(sorted(shells.items())) == {0: 1, 2: 240, 4: 2160, 6: 6720, 8: 17520}
 
-    seen_triples = set()
+    seen_triples: set[tuple[Any, ...]] = set()
     for x in ball:
         triple = screen.split(x)
         seen_triples.add(triple)
@@ -284,7 +294,7 @@ def test_CRY_NEW_15_two_way_modem_bijection_and_glue():
 
     # Glue constraint test: pick one representative m per glue class k = 0..4;
     # every s in A4 + k g_A4 lifts cleanly, while any s in A4 + k' g_A4 (k' != k) raises ValueError.
-    m_by_k = {}
+    m_by_k: dict[int, tuple[int, int, int, int]] = {}
     for r in e8.ROOTS:
         m, _, _ = screen.split(r)
         k = screen.glue_class_m(m)
@@ -294,7 +304,7 @@ def test_CRY_NEW_15_two_way_modem_bijection_and_glue():
             break
     assert set(m_by_k.keys()) == {0, 1, 2, 3, 4}
 
-    s_balls = {k: screen._a4_coset_ball_vectors(k, 4) for k in range(5)}
+    s_balls = {k: screen.a4_coset_ball_vectors(k, 4) for k in range(5)}
     for k, m in m_by_k.items():
         c = ((m[0] - m[2]) % 2, (m[1] - m[2]) % 2)
         for s in s_balls[k]:
@@ -336,7 +346,7 @@ def test_CRY_NEW_15_fibres_five_chi_and_neutrino_singlets():
 
     # Every fibre in |x|^2 <= 8 matches the exact shifted-A4 ball count for its remaining norm^2
     for m, cnt in fc8.items():
-        rem = Fraction(8) - screen._norm2_exact(screen.v4_from_m(m))
+        rem = Fraction(8) - screen.norm2_exact(screen.v4_from_m(m))
         assert cnt == screen.a4_coset_ball_count(screen.glue_class_m(m), rem)
 
     # Five chi: one spacetime point (-1,-1,-1,0), five distinct screen phases
@@ -383,7 +393,7 @@ def test_CRY_NEW_15_odd_half_D_and_sigma_lambda_blindness():
     # Symmetry under W <-> W^-1: compute Sigma, Lambda, K, P1..P5 from reversed reflection order (W_rev == W^-1)
     W = np.array(tick.tick_matrix(), dtype=np.int64)
     Winv = np.array(tick.tick_matrix(list(reversed(tick.STANDARD_ORDER))), dtype=np.int64)
-    assert np.array_equal(W @ Winv, np.eye(8, dtype=np.int64))
+    assert bool((W @ Winv == np.eye(8, dtype=np.int64)).all())
     pows_inv = [np.eye(8, dtype=np.int64)]
     for _ in range(29):
         pows_inv.append(Winv @ pows_inv[-1])
@@ -393,17 +403,30 @@ def test_CRY_NEW_15_odd_half_D_and_sigma_lambda_blindness():
     Sig_inv = I8 + Winv + pows_inv[29]
     Lam_inv = pows_inv[2] + pows_inv[28] - I8
     D_inv = Winv - pows_inv[29]
-    assert np.array_equal(Sig_inv, np.array(screen.sigma_matrix(), dtype=np.int64))
-    assert np.array_equal(Lam_inv, np.array(screen.lambda_matrix(), dtype=np.int64))
-    assert np.array_equal(D_inv, -np.array(screen.odd_tick_matrix(), dtype=np.int64))
+    assert bool((Sig_inv == np.array(screen.sigma_matrix(), dtype=np.int64)).all())
+    assert bool((Lam_inv == np.array(screen.lambda_matrix(), dtype=np.int64)).all())
+    assert bool((D_inv == -np.array(screen.odd_tick_matrix(), dtype=np.int64)).all())
 
-    for nm, fn in [
-        ("P1", lambda t: 1),
-        ("P2", lambda t: 1 if t % 2 == 0 else -1),
-        ("P3", lambda t: 2 if t % 3 == 0 else -1),
-        ("P5", lambda t: 4 if t % 5 == 0 else -1),
-    ]:
-        proj_inv = sum(Fraction(fn(t), 30) * pows_inv[t].astype(object) for t in range(30))
+    def _p1(t: int) -> int:
+        return 1
+
+    def _p2(t: int) -> int:
+        return 1 if t % 2 == 0 else -1
+
+    def _p3(t: int) -> int:
+        return 2 if t % 3 == 0 else -1
+
+    def _p5(t: int) -> int:
+        return 4 if t % 5 == 0 else -1
+
+    fn_map: list[tuple[str, Callable[[int], int]]] = [
+        ("P1", _p1),
+        ("P2", _p2),
+        ("P3", _p3),
+        ("P5", _p5),
+    ]
+    for nm, fn in fn_map:
+        proj_inv = sum((Fraction(fn(t), 30) * pows_inv[t].astype(object) for t in range(30)), np.zeros((8, 8), dtype=object))
         proj_std = getattr(screen, nm)()
         assert all(proj_inv[i, j] == proj_std[i][j] for i in range(8) for j in range(8))
 

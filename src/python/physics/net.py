@@ -9,14 +9,16 @@ Functions of the Grover walk: spectrum from the graph's (cos theta = lambda/k pl
 from __future__ import annotations
 
 import itertools
+from typing import Any, Sequence
 
 import numpy as np
+from numpy.typing import NDArray
 
 
 def torus(D: int, n: int) -> list[list[int]]:
     """(Z/n)^D with 2D neighbours a place, ordered (+e_1, -e_1, +e_2, ...); n >= 3 so the graph is simple."""
-    N = n ** D
-    nb = [[] for _ in range(N)]
+    total = n ** D
+    nb: list[list[int]] = [[] for _ in range(total)]
     for c in itertools.product(range(n), repeat=D):
         v = int(np.ravel_multi_index(c, [n] * D))
         for a in range(D):
@@ -29,15 +31,20 @@ def torus(D: int, n: int) -> list[list[int]]:
 
 def bcc(L: int) -> list[list[int]]:
     """Body-centred cubic lattice on the torus Z_(2L)^3 (points with x, y, z of equal parity): 8 neighbours (+-1, +-1, +-1)."""
-    M = 2 * L
-    pts = [(x, y, z) for x in range(M) for y in range(M) for z in range(M) if x % 2 == y % 2 == z % 2]
+    side = 2 * L
+    pts: list[tuple[int, int, int]] = [
+        (x, y, z) for x in range(side) for y in range(side) for z in range(side) if x % 2 == y % 2 == z % 2
+    ]
     ix = {p: i for i, p in enumerate(pts)}
-    return [[ix[tuple((p[i] + s[i]) % M for i in range(3))] for s in itertools.product((1, -1), repeat=3)] for p in pts]
+    return [
+        [ix[((p[0] + s[0]) % side, (p[1] + s[1]) % side, (p[2] + s[2]) % side)] for s in itertools.product((1, -1), repeat=3)]
+        for p in pts
+    ]
 
 
-def reverse_arcs(nb) -> np.ndarray:
+def reverse_arcs(nb: Sequence[Sequence[int]]) -> NDArray[np.int64]:
     n, k = len(nb), len(nb[0])
-    rev = np.zeros(n * k, dtype=int)
+    rev = np.zeros(n * k, dtype=np.int64)
     for v in range(n):
         for j, w in enumerate(nb[v]):
             jj = [t for t, x in enumerate(nb[w]) if x == v]
@@ -46,96 +53,102 @@ def reverse_arcs(nb) -> np.ndarray:
     return rev
 
 
-def scatter_matrix(n: int, k: int) -> np.ndarray:
-    return np.kron(np.eye(n), 2.0 / k * np.ones((k, k)) - np.eye(k))
+def scatter_matrix(n: int, k: int) -> NDArray[np.float64]:
+    block = 2.0 / k * np.ones((k, k), dtype=np.float64) - np.eye(k, dtype=np.float64)
+    res: NDArray[np.float64] = np.asarray(np.kron(np.eye(n, dtype=np.float64), block), dtype=np.float64)
+    return res
 
 
-def tick_matrix(nb) -> np.ndarray:
+def tick_matrix(nb: Sequence[Sequence[int]]) -> NDArray[np.float64]:
     """U = P S on the arcs of the graph: orthogonal, size n k."""
     n, k = len(nb), len(nb[0])
     rev = reverse_arcs(nb)
-    P = np.zeros((n * k, n * k))
-    P[rev, np.arange(n * k)] = 1
-    return P @ scatter_matrix(n, k)
+    p_mat = np.zeros((n * k, n * k), dtype=np.float64)
+    p_mat[rev, np.arange(n * k)] = 1.0
+    res: NDArray[np.float64] = p_mat @ scatter_matrix(n, k)
+    return res
 
 
-def adjacency(nb) -> np.ndarray:
-    A = np.zeros((len(nb), len(nb)))
+def adjacency(nb: Sequence[Sequence[int]]) -> NDArray[np.float64]:
+    a_mat = np.zeros((len(nb), len(nb)), dtype=np.float64)
     for v, ws in enumerate(nb):
         for w in ws:
-            A[v, w] += 1
-    return A
+            a_mat[v, w] += 1.0
+    return a_mat
 
 
-def spectrum_report(nb) -> dict:
+def spectrum_report(nb: Sequence[Sequence[int]]) -> dict[str, Any]:
     """Checks of the spectral map: the non-flat eigenvalues cos(theta) = lambda/k (twice each, lambda != +-k excluded for the
     top one only where the graph is regular), and the multiplicities of +1 and -1."""
     n, k = len(nb), len(nb[0])
-    U = tick_matrix(nb)
-    ev = np.linalg.eigvals(U)
+    u_mat = tick_matrix(nb)
+    ev = np.linalg.eigvals(u_mat)
     lam = np.linalg.eigvalsh(adjacency(nb))
-    E, V = n * k // 2, n
-    p1 = int(np.sum(abs(ev - 1) < 1e-7))
-    m1 = int(np.sum(abs(ev + 1) < 1e-7))
-    nonflat = ev[(abs(ev - 1) > 1e-7) & (abs(ev + 1) > 1e-7)]
-    c = np.sort(np.real(nonflat))
-    pred = []
-    for l in lam:
-        if abs(abs(l) - k) < 1e-9:
+    e_cnt, v_cnt = n * k // 2, n
+    p1 = int(np.sum(np.abs(ev - 1) < 1e-7))
+    m1 = int(np.sum(np.abs(ev + 1) < 1e-7))
+    nonflat = ev[(np.abs(ev - 1) > 1e-7) & (np.abs(ev + 1) > 1e-7)]
+    c_vals = np.array(sorted(float(v.real) for v in nonflat), dtype=np.float64)
+    pred_list: list[float] = []
+    for l_val in lam:
+        lf = float(l_val)
+        if abs(abs(lf) - k) < 1e-9:
             continue
-        pred += [l / k, l / k]
-    pred = np.sort(pred)
-    ok = len(pred) == len(c) and bool(np.max(np.abs(pred - c)) < 1e-8)
+        pred_list.extend([lf / k, lf / k])
+    pred = np.array(sorted(pred_list), dtype=np.float64)
+    ok = len(pred) == len(c_vals) and bool(np.max(np.abs(pred - c_vals)) < 1e-8)
     bip = bool(np.max(np.abs(lam + lam[::-1])) < 1e-8)
-    return dict(V=V, k=k, E=E, bipartite=bip, plus1=p1, minus1=m1, spectral_map_ok=ok)
+    return dict(V=v_cnt, k=k, E=e_cnt, bipartite=bip, plus1=p1, minus1=m1, spectral_map_ok=ok)
 
 
-def graph_distance(nb, source: int) -> np.ndarray:
-    d = -np.ones(len(nb), dtype=int)
+def graph_distance(nb: Sequence[Sequence[int]], source: int) -> NDArray[np.int64]:
+    d = -np.ones(len(nb), dtype=np.int64)
     d[source] = 0
     frontier = [source]
     while frontier:
-        new = []
+        new: list[int] = []
         for v in frontier:
             for w in nb[v]:
-                if d[w] < 0:
-                    d[w] = d[v] + 1
+                if int(d[w]) < 0:
+                    d[w] = int(d[v]) + 1
                     new.append(w)
         frontier = new
     return d
 
 
-def support_after(nb, source_arc: int, t: int) -> set:
+def support_after(nb: Sequence[Sequence[int]], source_arc: int, t: int) -> set[int]:
     """Places that carry amplitude after t ticks from a unit on one arc (as the set of arc indices' places)."""
-    U = tick_matrix(nb)
-    x = np.zeros(U.shape[0])
+    u_mat = tick_matrix(nb)
+    x = np.zeros(u_mat.shape[0], dtype=np.float64)
     x[source_arc] = 1.0
     for _ in range(t):
-        x = U @ x
+        x = u_mat @ x
     k = len(nb[0])
     return {int(i) // k for i in np.nonzero(np.abs(x) > 1e-12)[0]}
 
 
-def trapping_probability(N: int, component=None) -> float:
+def trapping_probability(N: int, component: int | None = None) -> float:
     """Time-averaged probability at the origin of the Grover walk on the N x N torus (coin J/2 - 1 on R, L, U, D, then the shift),
     started on |R> at the origin: exactly 1/8 + 5/(4 N^2) - 2/N^3 + 5/(4 N^4) for odd N [Inui, Konishi, Konno 2004].
     Computed from the eigen-decomposition of the 4 x 4 blocks U(k), grouping equal eigenvalues across k."""
-    C = np.ones((4, 4)) / 2 - np.eye(4)
-    psi0 = np.array([1, 0, 0, 0], complex)
-    groups: dict = {}
+    c_mat = np.ones((4, 4), dtype=np.float64) / 2.0 - np.eye(4, dtype=np.float64)
+    psi0 = np.array([1, 0, 0, 0], dtype=np.complex128)
+    groups: dict[tuple[float, float], NDArray[np.complex128]] = {}
     for a in range(N):
         for b in range(N):
             kx, ky = 2 * np.pi * a / N, 2 * np.pi * b / N
-            S = np.diag(np.exp(1j * np.array([kx, -kx, ky, -ky])))
-            w, V = np.linalg.eig(S @ C)
-            Vi = np.linalg.inv(V)
+            s_diag = np.exp(1j * np.array([kx, -kx, ky, -ky], dtype=np.float64))
+            s_mat = np.eye(4, dtype=np.complex128) * s_diag[:, None]
+            w, v_mat = np.linalg.eig(s_mat @ c_mat)
+            vi = np.linalg.inv(v_mat)
             for j in range(4):
                 key = (round(float(w[j].real), 7) + 0.0, round(float(w[j].imag), 7) + 0.0)
-                groups.setdefault(key, np.zeros(4, complex))
-                groups[key] += np.outer(V[:, j], Vi[j]) @ psi0 / N ** 2
+                if key not in groups:
+                    groups[key] = np.zeros(4, dtype=np.complex128)
+                groups[key] += (np.outer(v_mat[:, j], vi[j]) @ psi0) / (N ** 2)
     if component is not None:
-        return float(sum(abs(v[component]) ** 2 for v in groups.values()))
-    return float(sum(np.vdot(v, v).real for v in groups.values()))
+        return float(sum(float(abs(v[component])) ** 2 for v in groups.values()))
+    return float(sum(float(np.vdot(v, v).real) for v in groups.values()))
 
 
 def trapping_formula(N: int) -> float:
@@ -146,20 +159,21 @@ def trapping_infinite(N: int = 80) -> float:
     """The same average on the infinite lattice: only the flat bands +1 and -1 keep amplitude at the origin, each with its own
     phase, so the sum of the two squared integrals of the projectors applied to |R>.  By Riemann sum over N x N midpoints.
     Exactly 1/2 + 3/pi^2 - 2/pi = 0.16734... in the limit [Inui, Konishi, Konno]."""
-    C = np.ones((4, 4)) / 2 - np.eye(4)
-    p0 = np.array([1, 0, 0, 0], complex)
-    vp, vm = np.zeros(4, complex), np.zeros(4, complex)
+    c_mat = np.ones((4, 4), dtype=np.float64) / 2.0 - np.eye(4, dtype=np.float64)
+    p0 = np.array([1, 0, 0, 0], dtype=np.complex128)
+    vp, vm = np.zeros(4, dtype=np.complex128), np.zeros(4, dtype=np.complex128)
     for a in range(N):
         for b in range(N):
-            kx, ky = 2 * np.pi * (a + .5) / N, 2 * np.pi * (b + .5) / N
-            S = np.diag(np.exp(1j * np.array([kx, -kx, ky, -ky])))
-            w, V = np.linalg.eig(S @ C)
-            Vi = np.linalg.inv(V)
+            kx, ky = 2 * np.pi * (a + 0.5) / N, 2 * np.pi * (b + 0.5) / N
+            s_diag = np.exp(1j * np.array([kx, -kx, ky, -ky], dtype=np.float64))
+            s_mat = np.eye(4, dtype=np.complex128) * s_diag[:, None]
+            w, v_mat = np.linalg.eig(s_mat @ c_mat)
+            vi = np.linalg.inv(v_mat)
             for j in range(4):
                 if abs(w[j] - 1) < 1e-8:
-                    vp += np.outer(V[:, j], Vi[j]) @ p0 / N ** 2
+                    vp += (np.outer(v_mat[:, j], vi[j]) @ p0) / (N ** 2)
                 if abs(w[j] + 1) < 1e-8:
-                    vm += np.outer(V[:, j], Vi[j]) @ p0 / N ** 2
+                    vm += (np.outer(v_mat[:, j], vi[j]) @ p0) / (N ** 2)
     return float(np.vdot(vp, vp).real + np.vdot(vm, vm).real)
 
 
@@ -169,7 +183,7 @@ def classical_return_probability(L: int, steps: int) -> list[float]:
     nb = bcc(L)
     n, k = len(nb), 8
     rev = reverse_arcs(nb)
-    p = np.zeros(n * k)
+    p = np.zeros(n * k, dtype=np.float64)
     p[:k] = 1.0 / k
     out = [float(p[:k].sum())]
     for _ in range(steps):

@@ -16,145 +16,182 @@ Floats (these are spectra); the identities hold to 1e-12.
 from __future__ import annotations
 
 import math
+from typing import Sequence
 
 import numpy as np
+from numpy.typing import NDArray
 
-I4 = np.eye(4)
-Z4 = np.zeros((4, 4))
-Rev = np.block([[Z4, I4], [I4, Z4]])
-S8 = np.ones((8, 8)) / 4 - np.eye(8)
-
-
-def _qmul(a, b):
-    a0, a1, a2, a3 = a
-    b0, b1, b2, b3 = b
-    return np.array([a0 * b0 - a1 * b1 - a2 * b2 - a3 * b3, a0 * b1 + a1 * b0 + a2 * b3 - a3 * b2,
-                     a0 * b2 - a1 * b3 + a2 * b0 + a3 * b1, a0 * b3 + a1 * b2 - a2 * b1 + a3 * b0])
+I4: NDArray[np.float64] = np.eye(4, dtype=np.float64)
+Z4: NDArray[np.float64] = np.zeros((4, 4), dtype=np.float64)
 
 
-_E = np.eye(4)
-L = [np.array([_qmul(_E[a], _E[b]) for b in range(4)]).T for a in (1, 2, 3)]     # left turns L_x, L_y, L_z
-R = [np.array([_qmul(_E[b], _E[a]) for b in range(4)]).T for a in (1, 2, 3)]     # right turns
-_W = np.array([.5, .5, .5, .5])
-_WBAR = _W * np.array([1, -1, -1, -1])
-CONJ = np.diag([1., -1., -1., -1.])
-LWBAR = np.array([_qmul(_WBAR, _E[b]) for b in range(4)]).T
+def _block2x2(
+    a: NDArray[np.float64],
+    b: NDArray[np.float64],
+    c: NDArray[np.float64],
+    d: NDArray[np.float64],
+) -> NDArray[np.float64]:
+    r0, c0 = a.shape
+    r1, c1 = d.shape
+    out = np.zeros((r0 + r1, c0 + c1), dtype=np.float64)
+    out[:r0, :c0] = a
+    out[:r0, c0:] = b
+    out[r0:, :c0] = c
+    out[r0:, c0:] = d
+    return out
 
 
-def F(a: int, k: float, G=L) -> np.ndarray:
+Rev: NDArray[np.float64] = _block2x2(Z4, I4, I4, Z4)
+S8: NDArray[np.float64] = np.ones((8, 8), dtype=np.float64) / 4 - np.eye(8, dtype=np.float64)
+
+
+def _qmul(a: NDArray[np.float64], b: NDArray[np.float64]) -> NDArray[np.float64]:
+    a0, a1, a2, a3 = float(a[0]), float(a[1]), float(a[2]), float(a[3])
+    b0, b1, b2, b3 = float(b[0]), float(b[1]), float(b[2]), float(b[3])
+    return np.array(
+        [
+            a0 * b0 - a1 * b1 - a2 * b2 - a3 * b3,
+            a0 * b1 + a1 * b0 + a2 * b3 - a3 * b2,
+            a0 * b2 - a1 * b3 + a2 * b0 + a3 * b1,
+            a0 * b3 + a1 * b2 - a2 * b1 + a3 * b0,
+        ],
+        dtype=np.float64,
+    )
+
+
+_E: NDArray[np.float64] = np.eye(4, dtype=np.float64)
+L: list[NDArray[np.float64]] = [np.array([_qmul(_E[a], _E[b]) for b in range(4)], dtype=np.float64).T for a in (1, 2, 3)]
+R: list[NDArray[np.float64]] = [np.array([_qmul(_E[b], _E[a]) for b in range(4)], dtype=np.float64).T for a in (1, 2, 3)]
+_W: NDArray[np.float64] = np.array([0.5, 0.5, 0.5, 0.5], dtype=np.float64)
+_WBAR: NDArray[np.float64] = _W * np.array([1.0, -1.0, -1.0, -1.0], dtype=np.float64)
+CONJ: NDArray[np.float64] = np.array([[1., 0., 0., 0.], [0., -1., 0., 0.], [0., 0., -1., 0.], [0., 0., 0., -1.]], dtype=np.float64)
+LWBAR: NDArray[np.float64] = np.array([_qmul(_WBAR, _E[b]) for b in range(4)], dtype=np.float64).T
+
+
+def F(a: int, k: float, G: Sequence[NDArray[np.float64]] = L) -> NDArray[np.float64]:
     """F_a = cos(k/2) - sin(k/2) G_a (a = 0, 1, 2 for x, y, z)."""
     return math.cos(k / 2) * I4 - math.sin(k / 2) * G[a]
 
 
-def blocks(k, G=L) -> tuple[np.ndarray, np.ndarray]:
-    k = np.asarray(k, float)
-    A = F(2, k[2], G) @ F(1, k[1], G) @ F(0, k[0], G)
-    B = F(0, k[0], G) @ F(1, k[1], G) @ F(2, k[2], G)
-    return A, B
+def blocks(k: Sequence[float] | NDArray[np.float64], G: Sequence[NDArray[np.float64]] = L) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
+    k_arr = np.asarray(k, dtype=np.float64)
+    a_mat = F(2, float(k_arr[2]), G) @ F(1, float(k_arr[1]), G) @ F(0, float(k_arr[0]), G)
+    b_mat = F(0, float(k_arr[0]), G) @ F(1, float(k_arr[1]), G) @ F(2, float(k_arr[2]), G)
+    return a_mat, b_mat
 
 
-def tick(k, G=L) -> np.ndarray:
+def tick(k: Sequence[float] | NDArray[np.float64], G: Sequence[NDArray[np.float64]] = L) -> NDArray[np.float64]:
     """V*(k) = Rev diag(A, B) S8, a real orthogonal 8 x 8 matrix."""
-    A, B = blocks(k, G)
-    return Rev @ np.block([[A, Z4], [Z4, B]]) @ S8
+    a_mat, b_mat = blocks(k, G)
+    diag_ab = _block2x2(a_mat, Z4, Z4, b_mat)
+    return Rev @ diag_ab @ S8
 
 
-def phases(M: np.ndarray) -> np.ndarray:
-    return np.sort(np.angle(np.linalg.eigvals(M)))
+def phases(M: NDArray[np.float64]) -> NDArray[np.float64]:
+    vals = np.angle(np.linalg.eigvals(M))
+    return np.array(sorted(float(x) for x in vals), dtype=np.float64)
 
 
-def cos_omega(k) -> float:
+def cos_omega(k: Sequence[float] | NDArray[np.float64]) -> float:
     """cos(omega) = prod cos(k_a/2): the scalar pair's law."""
-    return float(np.prod(np.cos(np.asarray(k, float) / 2)))
+    return float(np.prod(np.cos(np.asarray(k, dtype=np.float64) / 2)))
 
 
-def theta_of(k) -> float:
+def theta_of(k: Sequence[float] | NDArray[np.float64]) -> float:
     """theta with cos 2 theta = cos kx cos ky cos kz (0 <= theta <= pi/2)."""
-    return 0.5 * math.acos(float(np.prod(np.cos(np.asarray(k, float)))))
+    return 0.5 * math.acos(float(np.prod(np.cos(np.asarray(k, dtype=np.float64)))))
 
 
-def expected_phases(k) -> np.ndarray:
+def expected_phases(k: Sequence[float] | NDArray[np.float64]) -> NDArray[np.float64]:
     w, th = math.acos(cos_omega(k)), theta_of(k)
-    return np.sort(np.array([0, math.pi, w, -w, th, -th, math.pi - th, th - math.pi]))
+    vals = sorted([0.0, math.pi, w, -w, th, -th, math.pi - th, th - math.pi])
+    return np.array(vals, dtype=np.float64)
 
 
-def T1() -> np.ndarray:
-    Mm = LWBAR @ CONJ
-    T2 = np.block([[Mm, Z4], [Z4, Mm]])
-    return -S8 @ T2
+def T1() -> NDArray[np.float64]:
+    mm = LWBAR @ CONJ
+    t2 = _block2x2(mm, Z4, Z4, mm)
+    return -S8 @ t2
 
 
-def pair_tick(k) -> np.ndarray:
+def pair_tick(k: Sequence[float] | NDArray[np.float64]) -> NDArray[np.float64]:
     """U = diag(V_L, V_R), 16 x 16 (the tower's two hands)."""
-    VL, VR = tick(k, L), tick(k, R)
-    Z8 = np.zeros((8, 8))
-    return np.block([[VL, Z8], [Z8, VR]])
+    vl, vr = tick(k, L), tick(k, R)
+    z8 = np.zeros((8, 8), dtype=np.float64)
+    return _block2x2(vl, z8, z8, vr)
 
 
-def K_swap() -> np.ndarray:
+def K_swap() -> NDArray[np.float64]:
     t = T1()
-    return np.block([[np.zeros((8, 8)), -t.T], [t, np.zeros((8, 8))]])
+    z8 = np.zeros((8, 8), dtype=np.float64)
+    return _block2x2(z8, -t.T, t, z8)
 
 
-def mass_tick(k, m: float) -> np.ndarray:
+def mass_tick(k: Sequence[float] | NDArray[np.float64], m: float) -> NDArray[np.float64]:
     """W = (cos m - sin m K) U: the tick with a mass meeting; real orthogonal 16 x 16."""
-    return (math.cos(m) * np.eye(16) - math.sin(m) * K_swap()) @ pair_tick(k)
+    return (math.cos(m) * np.eye(16, dtype=np.float64) - math.sin(m) * K_swap()) @ pair_tick(k)
 
 
-def mass_shell_residual(k, m: float) -> float:
+def mass_shell_residual(k: Sequence[float] | NDArray[np.float64], m: float) -> float:
     """Largest distance between the phases of W and arccos(cos m cos phi) over the phases phi of U (as |omega| sets)."""
-    ev = np.sort(np.abs(np.angle(np.linalg.eigvals(mass_tick(k, m)))))
-    phU = np.angle(np.linalg.eigvals(pair_tick(k)))
-    pred = np.sort(np.abs(np.arccos(np.cos(m) * np.cos(phU))))
-    return float(np.max(np.abs(ev - pred)))
+    ev_vals = sorted(float(abs(x)) for x in np.angle(np.linalg.eigvals(mass_tick(k, m))))
+    ph_u = np.angle(np.linalg.eigvals(pair_tick(k)))
+    pred_vals = sorted(float(abs(math.acos(max(-1.0, min(1.0, math.cos(m) * math.cos(float(x))))))) for x in ph_u)
+    return max(abs(a - b) for a, b in zip(ev_vals, pred_vals))
 
 
 # ---- the Weyl step (forward block) -------------------------------------------------------------------
-_SIG = [np.array([[0, 1], [1, 0]], complex), np.array([[0, -1j], [1j, 0]]), np.array([[1, 0], [0, -1]], complex)]
+SIG: list[NDArray[np.complex128]] = [
+    np.array([[0, 1], [1, 0]], dtype=np.complex128),
+    np.array([[0, -1j], [1j, 0]], dtype=np.complex128),
+    np.array([[1, 0], [0, -1]], dtype=np.complex128),
+]
+_SIG = SIG
 
 
-def _exp_sigma(a: int, q: float) -> np.ndarray:
-    return math.cos(q / 2) * np.eye(2) + 1j * math.sin(q / 2) * _SIG[a]
+def _exp_sigma(a: int, q: float) -> NDArray[np.complex128]:
+    return math.cos(q / 2) * np.eye(2, dtype=np.complex128) + 1j * math.sin(q / 2) * SIG[a]
 
 
-def weyl_step(q) -> np.ndarray:
+def weyl_step(q: Sequence[float] | NDArray[np.float64]) -> NDArray[np.complex128]:
     """W(q) = exp(i qz sz/2) exp(i qy sy/2) exp(i qx sx/2) in SU(2)."""
-    q = np.asarray(q, float)
-    return _exp_sigma(2, q[2]) @ _exp_sigma(1, q[1]) @ _exp_sigma(0, q[0])
+    q_arr = np.asarray(q, dtype=np.float64)
+    return _exp_sigma(2, float(q_arr[2])) @ _exp_sigma(1, float(q_arr[1])) @ _exp_sigma(0, float(q_arr[0]))
 
 
-def weyl_cos_E(q) -> float:
+def weyl_cos_E(q: Sequence[float] | NDArray[np.float64]) -> float:
     """cos E = ccc - sss with c = cos(q/2), s = sin(q/2): the published law, odd in q."""
-    c, s = np.cos(np.asarray(q, float) / 2), np.sin(np.asarray(q, float) / 2)
+    c, s = np.cos(np.asarray(q, dtype=np.float64) / 2), np.sin(np.asarray(q, dtype=np.float64) / 2)
     return float(np.prod(c) - np.prod(s))
 
 
-def weyl_E(q) -> float:
+def weyl_E(q: Sequence[float] | NDArray[np.float64]) -> float:
     return math.acos(max(-1.0, min(1.0, weyl_cos_E(q))))
 
 
-def weyl_nodes() -> list[tuple]:
+def weyl_nodes() -> list[tuple[float, float, float]]:
     """Nodes (E = 0) of the Weyl step on the 4 pi torus, among q_a = (pi/2) * n_a, n_a in 0..7 (half angles at multiples of pi/2):
     16 of them [C CRY-636]."""
-    out = []
-    grid = [0, 1, 2, 3, 4, 5, 6, 7]
-    for n in np.array(np.meshgrid(grid, grid, grid)).reshape(3, -1).T:
-        q = tuple(float(x) * math.pi / 2 for x in n)
-        if abs(weyl_cos_E(q) - 1) < 1e-12:
-            out.append(q)
+    out: list[tuple[float, float, float]] = []
+    for n0 in range(8):
+        for n1 in range(8):
+            for n2 in range(8):
+                q = (n0 * math.pi / 2, n1 * math.pi / 2, n2 * math.pi / 2)
+                if abs(weyl_cos_E(q) - 1) < 1e-12:
+                    out.append(q)
     return out
 
 
-def node_chirality(q, h: float = 1e-5) -> int:
+def node_chirality(q: Sequence[float] | NDArray[np.float64], h: float = 1e-5) -> int:
     """Sign of det[m_1 m_2 m_3] where W(q + dq) = 1 + i sum_j (m_j . sigma) dq_j near a node (W = 1 there)."""
-    q = np.asarray(q, float)
-    m = []
+    q_arr = np.asarray(q, dtype=np.float64)
+    m: list[list[float]] = []
     for j in range(3):
-        d = np.zeros(3)
+        d = np.zeros(3, dtype=np.float64)
         d[j] = h
-        D = (weyl_step(q + d) - weyl_step(q - d)) / (2 * h) / 1j
-        m.append([np.real(np.trace(D @ s)) / 2 for s in _SIG])
-    return int(np.sign(np.linalg.det(np.array(m))))
+        d_mat = (weyl_step(q_arr + d) - weyl_step(q_arr - d)) / (2 * h) / 1j
+        m.append([float((d_mat @ s)[0, 0].real + (d_mat @ s)[1, 1].real) / 2.0 for s in SIG])
+    return int(np.sign(np.linalg.det(np.array(m, dtype=np.float64))))
 
 
 # ---- the 1D Dirac walk and its Klein step --------------------------------------------------------------
@@ -170,21 +207,21 @@ def klein_plateau_width(m: float, k: float, steps: int = 20001) -> float:
     w0 = dirac1d_omega(k, m)
     lo, hi = math.acos(n), math.pi - math.acos(n)            # |E| of the bands runs from arccos n to pi - arccos n
     phis = np.linspace(w0 - math.pi, w0 + math.pi, steps)
-    E = w0 - phis                                            # the energy to be matched on the right
-    blocked = ~(((np.abs(E) >= lo - 1e-15) & (np.abs(E) <= hi + 1e-15)))
+    e_vals = w0 - phis                                            # the energy to be matched on the right
+    blocked = ~(((np.abs(e_vals) >= lo - 1e-15) & (np.abs(e_vals) <= hi + 1e-15)))
     # the plateau is the connected blocked set around E = 0 (phi = w0)
-    c = int(np.argmin(np.abs(phis - w0)))
+    c = min(range(steps), key=lambda idx: abs(float(phis[idx]) - w0))
     a = c
-    while a > 0 and blocked[a - 1]:
+    while a > 0 and bool(blocked[a - 1]):
         a -= 1
     b = c
-    while b < steps - 1 and blocked[b + 1]:
+    while b < steps - 1 and bool(blocked[b + 1]):
         b += 1
     return float(phis[b] - phis[a])
 
 
 # ---- the walk's law on the four link momenta (Physics/SpaceTime/WalkOnLinksLaw) -------------------------------------
-def link_momenta(a: float, b: float, c: float, nu: float) -> tuple:
+def link_momenta(a: float, b: float, c: float, nu: float) -> tuple[float, float, float, float]:
     """p_1..p_4 = (a+b+c-nu, a-b-c-nu, -a+b-c-nu, -a-b+c-nu): half angles a, b, c (k = 2(a,b,c)) and the time momentum nu."""
     return (a + b + c - nu, a - b - c - nu, -a + b - c - nu, -a - b + c - nu)
 

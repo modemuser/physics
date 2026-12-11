@@ -79,21 +79,26 @@ def bending_isotropic(M: float, b: float, nodes: int = 600) -> float:
     """NUMERIC CHECK.  Deflection of light by the clock and ruler alone: a ray in the isotropic form has index
     n(rho) = psi^2/N = (1+u)^3/(1-u) and conserves n rho sin(angle) = b.  Total turn = 2 int_0^x0 b dx/sqrt(n^2 - b^2 x^2), x = 1/rho,
     minus pi.  Gauss-Legendre with x = x0 (1 - s^2).  Returns the deflection; compare 4M/b."""
-    n = lambda x: (1 + M * x / 2) ** 3 / (1 - M * x / 2)
+    from numpy.typing import NDArray
+    def _n_scalar(x: float) -> float:
+        return (1.0 + M * x / 2.0) ** 3 / (1.0 - M * x / 2.0)
+    def _n_arr(x: NDArray[np.float64]) -> NDArray[np.float64]:
+        return (1.0 + M * x / 2.0) ** 3 / (1.0 - M * x / 2.0)
     lo, hi = 0.0, 1.0 / b * 2                     # f(x) = n(x) - b x : positive at 0, negative at hi
-    f = lambda x: n(x) - b * x
     for _ in range(200):
         mid = (lo + hi) / 2
-        if f(mid) > 0:
+        if _n_scalar(mid) - b * mid > 0:
             lo = mid
         else:
             hi = mid
     x0 = (lo + hi) / 2
-    s, w = np.polynomial.legendre.leggauss(nodes)
-    s, w = (s + 1) / 2, w / 2
-    x = x0 * (1 - s ** 2)
-    integrand = b / np.sqrt(np.maximum(n(x) ** 2 - b ** 2 * x ** 2, 1e-300)) * 2 * x0 * s
-    return float(2 * np.sum(w * integrand) - math.pi)
+    s_raw, w_raw = np.polynomial.legendre.leggauss(nodes)
+    s_arr = (np.asarray(s_raw, dtype=np.float64) + 1.0) / 2.0
+    w_arr = np.asarray(w_raw, dtype=np.float64) / 2.0
+    x_arr = x0 * (1.0 - s_arr ** 2)
+    denom = np.sqrt(np.maximum(_n_arr(x_arr) ** 2 - (b ** 2) * (x_arr ** 2), 1e-300))
+    integrand: NDArray[np.float64] = (b / denom) * (2.0 * x0 * s_arr)
+    return float(2.0 * float((w_arr * integrand).sum()) - math.pi)
 
 
 def perihelion_shift(M: float, p: float, e: float = 0.3, h: float = 2e-3) -> float:
@@ -102,8 +107,8 @@ def perihelion_shift(M: float, p: float, e: float = 0.3, h: float = 2e-3) -> flo
     Compare 6 pi M/p."""
     L2 = M * p
 
-    def acc(u):
-        return -u + M / L2 + 3 * M * u * u
+    def acc(u_val: float) -> float:
+        return -u_val + M / L2 + 3 * M * u_val * u_val
 
     u, v, phi = (1 + e) / p, 0.0, 0.0           # start at a maximum of u (perihelion)
     prev_v, prev_phi = v, phi

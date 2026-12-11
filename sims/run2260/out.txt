@@ -1,0 +1,53 @@
+=== RUN 2260: Pipeline (E8/E9/E12), Gravity vs Electric, CPT, Weyl -1 ===
+
+[Part A] Three-signature pipeline (Machine E8 / Modem E9 / View E12)
+  Signatures: Machine=positive/E8, Modem=degenerate/E9, View=lorentzian/E12 (3, 1)
+  BitStream day distinct: plain 0/1=120 (all opposite pairs=True), (bits, signs)=240
+  E9 Cartan det=0, delta=(2, 3, 4, 6, 5, 4, 3, 2, 1), project_e9_to_e8(delta)=(0, 0, 0, 0, 0, 0, 0, 0)
+  Census causal: {'null': 82, 'space-like': 128, 'time-like': 10, 'zero': 20}, shells=6
+  View-only 3D ObservedAtom: e_m=(1, 1, 1, 0), p_m=(-1, -1, -1, 0), e_3d=(0.5, 0.5, -0.5), p_3d=(-0.5, -0.5, 0.5), |dr|=1.732051, q_e=-1, q_p=1, attractive=True
+  Bell H-010/H-011: interval_ab=24, non-local CHSH=2.828427124746 (Tsirelson=2.828427124746), local-hidden CHSH=2.000000000000 (max=2.0)
+
+[Part B] Gravity base layer (unsigned, two sides separated)
+  config.gravity_base_field: force=gravity, unsigned=True, alias_ok=True
+  machine inv_T_stream(r=10, eps=1 vs 4.2): -0.020000666707 vs -0.020000666707
+  observer eps_loc(r=10, eps=1 vs 4.2): 1.020202020202 vs 4.284848484848
+  unsigned base_layer V_free(K=0.05): electron=-0.046908, proton=-0.046908, nu=-0.087312
+
+[Part C] C, P, T three binary flips
+  C antiparticle matches: 240/240
+  P swaps n2<->n3=True, mirrors 3D space=True
+  T flips time=True, CPT restores time & proper 3D rot=True
+  Census invariant under C=True, P=True, T=True, CPT=True, shells CPT=True
+  D4 25-holon bound state overlaps: C=+1.000000, P=+1.000000, T(edge_rev)=-1.000000, CPT(E8)=+1.000000, eigenspace_ok=True
+
+[Part D] Weyl -1 across Bourbaki storeys E_1..E_8
+  E_1: minus_one_in_W=True , dynkin_involution=(1,)
+  E_2: minus_one_in_W=True , dynkin_involution=(1, 2)
+  E_3: minus_one_in_W=False, dynkin_involution=(3, 2, 1)
+  E_4: minus_one_in_W=False, dynkin_involution=(2, 1, 4, 3)
+  E_5: minus_one_in_W=False, dynkin_involution=(1, 5, 3, 4, 2)
+  E_6: minus_one_in_W=False, dynkin_involution=(6, 2, 5, 4, 3, 1)
+  E_7: minus_one_in_W=True , dynkin_involution=(1, 2, 3, 4, 5, 6, 7)
+  E_8: minus_one_in_W=True , dynkin_involution=(1, 2, 3, 4, 5, 6, 7, 8)
+
+[Part E] Signed BitStream electric charge & atom.score(potential='electric')
+  Q = -dc/6 + p2/30 exact matches: 240/240
+  Carrier norm^2: <T3,T3>=1/2, <Y,Y>=5/6, sin^2(theta_W)=3/8
+  Raw sign dots: {'e-_vs_e-': 1.2, 'e-_vs_e+': -1.2, 'e-_vs_u': -0.8, 'e-_vs_d': 0.4, 'e-_vs_nu': 0.0, 'W+_vs_W+': 30.0, 'W+_vs_W-': -30.0}
+  Pair e-_vs_proton    : q1=-1, q2=1, prod=-1, attractive (< 0)
+  Pair e-_vs_e+        : q1=-1, q2=1, prod=-1, attractive (< 0)
+  Pair e-_vs_e-        : q1=-1, q2=-1, prod=1, repulsive (> 0)
+  Pair proton_vs_proton: q1=1, q2=1, prod=1, repulsive (> 0)
+  Pair e-_vs_nu        : q1=-1, q2=0, prod=0, zero (= 0)
+  Pair W+_vs_W-        : q1=1, q2=-1, prod=-1, attractive (< 0)
+  Pair W+_vs_W+        : q1=1, q2=1, prod=1, repulsive (> 0)
+  Small-box L=16 net_atom(potential='electric'): Z=+1 ground=1.717667 (bound), Z=-1 ground=-1.101707 (repulsive)
+  atom.score(potential='electric', L=64, a_B=4.0, g=pi/4):
+    A-01: pred=0.17661706708116023 vs meas=0.2499992779578378 +- 9.11753463464829e-08 (pull=-804847.0756317374)
+    A-02: pred=0.0401449716780447 vs meas=0.11111054171556213 +- 4.558767318004971e-08 (pull=-1556683.3112371638)
+    A-03: pred=None vs meas=3.3359974239878204e-06 +- 4.558767317082975e-12 (pull=None)
+    A-04: pred=-0.06267407102678968 vs meas=3.2172116389354144e-07 +- 2.7352755860980382e-12 (pull=-22913374091.625145)
+    A-05: pred=8.71963465534205 vs meas=4.001766904065756 +- 7.303147597245211e-11 (pull=64600471077.09969)
+    A-06: pred=None vs meas=1.0002720928530264 +- 1.2895895456175625e-12 (pull=None)
+    A-07: pred=None vs meas=13.598434599702 +- 1.2e-11 (pull=None)

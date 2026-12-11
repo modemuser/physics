@@ -8,15 +8,17 @@ from __future__ import annotations
 
 import itertools
 import math
+from typing import Any
 
 import numpy as np
+from numpy.typing import NDArray
 
-J = np.array([[0., -1.], [1., 0.]])
-Zp = np.diag([1., -1.])
-PSI = np.array([1., 0., 0., 1.]) / math.sqrt(2)
+J: NDArray[np.float64] = np.array([[0., -1.], [1., 0.]], dtype=np.float64)
+Zp: NDArray[np.float64] = np.array([[1., 0.], [0., -1.]], dtype=np.float64)
+PSI: NDArray[np.float64] = np.array([1., 0., 0., 1.], dtype=np.float64) / math.sqrt(2)
 
 
-def A(a: float) -> np.ndarray:
+def A(a: float) -> NDArray[np.float64]:
     """Observable cos 2a Z + sin 2a J Z (a symmetric involution)."""
     return math.cos(2 * a) * Zp + math.sin(2 * a) * (J @ Zp)
 
@@ -25,7 +27,7 @@ def correlation(a: float, b: float) -> float:
     return float(PSI @ np.kron(A(a), A(b)) @ PSI)
 
 
-def chsh(a, a2, b, b2) -> float:
+def chsh(a: float, a2: float, b: float, b2: float) -> float:
     return correlation(a, b) + correlation(a, b2) + correlation(a2, b) - correlation(a2, b2)
 
 
@@ -37,10 +39,11 @@ def local_bound() -> int:
     return best
 
 
-def random_symmetric_involution(d: int, rng) -> np.ndarray:
-    Q, _ = np.linalg.qr(rng.normal(size=(d, d)))
-    s = rng.choice([-1.0, 1.0], size=d)
-    return (Q * s) @ Q.T
+def random_symmetric_involution(d: int, rng: np.random.Generator) -> NDArray[np.float64]:
+    q_mat, _ = np.linalg.qr(rng.normal(size=(d, d)))
+    choice_fn: Any = getattr(rng, "choice")
+    signs: NDArray[np.float64] = choice_fn([-1.0, 1.0], size=d)
+    return (q_mat * signs) @ q_mat.T
 
 
 def max_chsh_random(d: int = 4, trials: int = 3000, seed: int = 0) -> float:
@@ -50,8 +53,8 @@ def max_chsh_random(d: int = 4, trials: int = 3000, seed: int = 0) -> float:
     best = 0.0
     for _ in range(trials):
         A1, A2, B1, B2 = (random_symmetric_involution(d, rng) for _ in range(4))
-        S = np.kron(A1, B1) + np.kron(A1, B2) + np.kron(A2, B1) - np.kron(A2, B2)
-        best = max(best, float(np.max(np.abs(np.linalg.eigvalsh(S)))))
+        s_op = np.kron(A1, B1) + np.kron(A1, B2) + np.kron(A2, B1) - np.kron(A2, B2)
+        best = max(best, float(np.max(np.abs(np.linalg.eigvalsh(s_op)))))
     return best
 
 
@@ -59,26 +62,26 @@ def no_signalling_defect(d: int = 4, seed: int = 0) -> float:
     """<(1 x U) psi, (A x 1)(1 x U) psi> - <psi, (A x 1) psi> for a random real psi, symmetric A, orthogonal U [L CRY-098]."""
     rng = np.random.default_rng(seed)
     psi = rng.normal(size=d * d)
-    psi /= np.linalg.norm(psi)
-    Am = rng.normal(size=(d, d))
-    Am = Am + Am.T
-    U, _ = np.linalg.qr(rng.normal(size=(d, d)))
-    X = np.kron(np.eye(d), U) @ psi
-    return float(X @ np.kron(Am, np.eye(d)) @ X - psi @ np.kron(Am, np.eye(d)) @ psi)
+    psi = psi / math.sqrt(float((psi * psi).sum()))
+    am = rng.normal(size=(d, d))
+    am = am + am.T
+    u_mat, _ = np.linalg.qr(rng.normal(size=(d, d)))
+    x_vec = np.kron(np.eye(d, dtype=np.float64), u_mat) @ psi
+    return float(x_vec @ np.kron(am, np.eye(d, dtype=np.float64)) @ x_vec - psi @ np.kron(am, np.eye(d, dtype=np.float64)) @ psi)
 
 
 def margolus_levitin_overlap(m: float, t: float) -> float:
     """|<psi, exp(-iHt) psi>| for the equal superposition of the two levels -m and +m: |cos(m t)|."""
-    H = np.diag([-m, m])
-    psi = np.array([1., 1.]) / math.sqrt(2)
-    U = np.diag(np.exp(-1j * np.diag(H) * t))
-    return float(abs(psi @ U @ psi))
+    e0 = np.exp(-1j * (-m) * t)
+    e1 = np.exp(-1j * m * t)
+    return float(abs(0.5 * (e0 + e1)))
 
 
 def sorkin_I3(a1: complex, a2: complex, a3: complex, power: int = 2) -> complex:
     """I_3 = P_123 - P_12 - P_13 - P_23 + P_1 + P_2 + P_3 with P_S = |sum_{i in S} a_i|^power.  Zero for power 2 (Born)."""
-    P = lambda *xs: abs(sum(xs)) ** power
-    return P(a1, a2, a3) - P(a1, a2) - P(a1, a3) - P(a2, a3) + P(a1) + P(a2) + P(a3)
+    def _prob(*xs: complex) -> float:
+        return float(abs(sum(xs)) ** power)
+    return _prob(a1, a2, a3) - _prob(a1, a2) - _prob(a1, a3) - _prob(a2, a3) + _prob(a1) + _prob(a2) + _prob(a3)
 
 
 def koide_Q(m1: float, m2: float, m3: float) -> float:

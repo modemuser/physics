@@ -27,3 +27,6 @@ paper/*.aux
 paper/*.log
 paper/*.out
 paper/*.toc
+
+# pip install -e leaves this beside the package
+*.egg-info/

@@ -245,7 +245,16 @@ site/       not tracked: every generated page, as GitHub Pages serves it (tools/
 
 ## How this was made
 
-One author. We thank Claude and Gemini for their help with the mathematics, the code and the wording. The checks are mechanical for the same reason as everywhere here: do not trust the authors, run the build.
+One person, in five intense weeks (8 November to 11 December 2026), working with AI agents. The picture and the
+questions came from the author's mind. The machines put the thoughts into mathematics, checked whether the mathematics
+holds together, and found the logical flaws quickly. Then they tested whether it tells the story of the measured world,
+and refined it, round after round. This is the loop a theoretical physicist works in, and AI made it open to someone
+with a broad but not a specialist's training.
+
+The work ran in layers: Claude orchestrated subagents, among them a Gemini orchestrator with subagents of its own, all
+on one machine. Each agent saw only part of the work and forgot what had happened the day before. The author was the
+one context that held it all together and steered. Because so much was done by machines, nothing here asks to be
+trusted: every claim says how it is checked, and the build checks it.
 
 ## Licences, contributing, citing
 

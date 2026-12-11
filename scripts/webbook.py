@@ -190,7 +190,10 @@ def levels_line(m):
             else 'One work at four lengths: each says what the shorter ones say, with more of the detail and the proofs.')
     return '\\begin{center}' + ' · '.join(items) + '\\\\ \\emph{' + note + '}\\end{center}'
 
+CONTACT = 'physics@misera.org'   # the public contact address (plain in the PDFs; put together in the browser on the pages)
+
 def pre(tex):
+    tex = tex.replace('\\href{mailto:' + CONTACT + '}{' + CONTACT + '}', ' WBMAILTOKEN')
     tex = re.sub(r'^\\input\{levels\}\s*$', '', tex, flags=re.M)
     tex = re.sub(r'\\levels\{(\w+)\}', levels_line, tex)
     tex = inline_inputs(tex)
@@ -275,6 +278,9 @@ $body$
     if r.stderr.strip(): print(r.stderr.strip(), file=sys.stderr)
     if r.returncode: sys.exit(r.returncode)
     t = open(f'{SITE}/{out_name}').read()
+    # the contact address: plain in the PDFs, put together in the browser here so that harvesters do not read it in the source
+    t = t.replace('WBMAILTOKEN', f'<a class="wbmail" href="#" data-m="{CONTACT[::-1]}">e-mail</a>'
+                  '<script>document.querySelectorAll("a.wbmail").forEach(function (a) { var m = a.dataset.m.split("").reverse().join(""); a.href = "mai" + "lto:" + m; a.textContent = m; });</script>')
     t = re.sub(r'<h1 class="title">(.*?)<br />\s*(.*?)</h1>', r'<h1 class="title">\1</h1>\n<p class="subtitle">\2</p>', t, count=1, flags=re.S)
     t = re.sub(r'(src=")(?:\./)?figures/([^"]+?)\.pdf"', lambda m: f'{m.group(1)}paper/figures/{m.group(2)}.svg"', t)
     open(f'{SITE}/{out_name}', 'w').write(t)

@@ -69,6 +69,7 @@ FORB_CS_RE = re.compile(r"\b(?:" + "|".join(_CS_TOKENS) + r")\b")
 
 # Allow-listed physics/math phrases (case-insensitive)
 ALLOW_PHRASES_RE = re.compile(
+    r"\bphysics@misera\.org\b|\bphysics \(at\) misera \(dot\) org\b|"   # the public contact address, on purpose
     r"\bThomas\s+precession\b|\bThomas\s*(?:-|‐|‑|–|—|--|---|\\textendash\s*|&ndash;|&#8211;)\s*(?:Wigner|Fermi)\b"
     r"|\bThomas(?:'s|’s)\s+rule\b"
     r"|\bhook[\s-]+(?:formula|length)\b|\bpre-push\s+hook\b|\b(?:git|pre-push)\s+hooks?\b|\bhooks/|\binstall_hooks\b|\.git/hooks\b"

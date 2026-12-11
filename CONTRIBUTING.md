@@ -3,6 +3,9 @@
 Scientific and formal integrity come first. The same rules hold for people and for automated agents; `AGENTS.md`
 gives the vocabulary of the registry and a protocol for reviewing a claim.
 
+A question about a claim goes in an issue, a broader one in the Discussions. For what does not fit either, write to
+physics (at) misera (dot) org.
+
 ## 1. Search before you compute or prove
 
 Check whether the question has already been tested, proven or ruled out:

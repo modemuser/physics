@@ -245,6 +245,7 @@ One author. We thank Claude and Gemini for their help with the mathematics, the 
 
 - Code, scripts and Lean: Apache License 2.0 ([`LICENSE`](LICENSE)). Text and figures: CC BY 4.0 ([`LICENSE-text`](LICENSE-text)).
 - Checks, issues and counter-arguments are welcome: see [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`AGENTS.md`](AGENTS.md).
+- Contact: physics (at) misera (dot) org. For anything that others may want to read, an issue or a discussion is better.
 - To cite (no DOI yet):
 
 ```bibtex

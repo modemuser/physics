@@ -2,11 +2,29 @@
 # The third guard (the first two are .gitignore and CI): nothing private leaves this machine.
 # Installed by tools/install_hooks.sh as .git/hooks/pre-push. Runs before every `git push`:
 #   1. no path under private/ or tools/migrate/, and no CLAUDE.local.md, is tracked;
-#   2. the forbidden-word scan over the tracked files (tools/check_forbidden.py).
+#   2. the forbidden-word scan over the tracked files (tools/check_forbidden.py);
+#   3. only main and release tags (v*) on main's line are pushed: older local branches and tags may hold history
+#      that was never meant to leave this machine.
 # To push anyway (never for a public remote): git push --no-verify.
 set -euo pipefail
 ROOT="$(git rev-parse --show-toplevel)"
 cd "$ROOT"
+ZERO=0000000000000000000000000000000000000000
+while read -r LREF LSHA RREF RSHA; do
+  [ -z "${LREF:-}" ] && continue
+  [ "$LSHA" = "$ZERO" ] && continue            # a deletion
+  case "$RREF" in
+    refs/heads/main) ;;
+    refs/tags/v*)
+      if ! git merge-base --is-ancestor "$(git rev-parse "$LSHA^{commit}")" "$(git rev-parse refs/heads/main)"; then
+        echo "pre-push: refused. Tag $RREF is not on main's line." >&2; exit 1
+      fi ;;
+    *) echo "pre-push: refused. Only main and release tags (v*) on main are pushed, not $RREF." >&2; exit 1 ;;
+  esac
+  if [ "$RREF" = refs/heads/main ] && ! git merge-base --is-ancestor "$(git rev-list --max-parents=0 refs/heads/main | tail -1)" "$LSHA"; then
+    echo "pre-push: refused. What is pushed as main does not grow from main's first commit." >&2; exit 1
+  fi
+done
 TRACKED="$(git ls-files -- private tools/migrate CLAUDE.local.md)"
 if [ -n "$TRACKED" ]; then
   echo "pre-push: refused. These private paths are tracked:" >&2

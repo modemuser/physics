@@ -155,7 +155,7 @@ def mask_allowlisted(rel, txt):
     elif rel in ("README.md", "site/README.md"):   # the site carries a copy
         m = re.search(r"(?ms)^## How this was made\b.*?(?=^## |\Z)", txt)
         if m:
-            sec_masked = re.sub(r"\b(?:Cla" + "ude|Gem" + "ini)\b", lambda mm: " " * len(mm.group(0)), m.group(0))   # the two names, in this section only
+            sec_masked = re.sub(r"\b(?:Cla" + r"ude|Gem" + r"ini)\b", lambda mm: " " * len(mm.group(0)), m.group(0))   # the two names, in this section only
             txt = txt[:m.start()] + sec_masked + txt[m.end():]
     return txt
 

@@ -82,6 +82,7 @@ BYLINE_FILES = {
     "note.html", "letter.html", "article.html", "article-illustrated.html", "book.html", "questions.html",
     "index.html",   # the site's front page: a copy of note.html (tools/build_site.sh)
     "LICENSE", "LICENSE-text", "NOTICE",
+    "HOW-IT-WAS-MADE.md", "how-it-was-made.html",   # the story of how it was made, signed
 }
 # Files that may carry the one thanks sentence of the papers (exactly THANKS_SENTENCE_RE)
 THANKS_FILES = {
@@ -152,6 +153,8 @@ def mask_allowlisted(rel, txt):
     # 4. The exact thanks sentence in the papers (THANKS_FILES); the two names anywhere in "## How this was made" of README.md
     if rel in THANKS_FILES:
         txt = THANKS_SENTENCE_RE.sub(lambda m: " " * len(m.group(0)), txt)
+    elif rel in ("HOW-IT-WAS-MADE.md", "site/HOW-IT-WAS-MADE.md", "how-it-was-made.html", "site/how-it-was-made.html"):
+        txt = re.sub(r"\b(?:Cla" + r"ude|Gem" + r"ini)\b", lambda mm: " " * len(mm.group(0)), txt)   # the whole page is the story
     elif rel in ("README.md", "site/README.md"):   # the site carries a copy
         m = re.search(r"(?ms)^## How this was made\b.*?(?=^## |\Z)", txt)
         if m:

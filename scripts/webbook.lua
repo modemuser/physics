@@ -120,6 +120,7 @@ end
 
 function Pandoc(doc)
   local book = pandoc.utils.stringify(doc.meta.wbkind or '') == 'book'
+  local essay = pandoc.utils.stringify(doc.meta.wbkind or '') == 'essay'   -- a Markdown page: no numbers
   local plevel = book and 5 or 4
   doc:walk({ Header = function(h) if h.level < plevel and h.identifier ~= '' then SECIDS[h.identifier] = true end end })
   doc.blocks = runin(doc.blocks, plevel)
@@ -128,7 +129,7 @@ function Pandoc(doc)
   local tocitems = {}
   for _, b in ipairs(doc.blocks) do
     if b.t == 'Header' then
-      local un = b.classes:includes('unnumbered')
+      local un = b.classes:includes('unnumbered') or essay
       local kind, num
       if book then
         if b.level == 1 then kind = 'part'; if not un then c.part = c.part + 1; num = 'Part ' .. (ROMAN[c.part] or c.part) end

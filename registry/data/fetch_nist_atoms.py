@@ -5,6 +5,8 @@
 nist_ionization_energies.csv   every ionization energy of every element and ion, H to Og (eV, with NIST's uncertainty)
 nist_levels_H_I.csv            the levels of hydrogen, deuterium and hydrogen-like helium (cm^-1, with uncertainty)
 nist_levels_D_I.csv, nist_levels_He_II.csv
+nist_levels_He_I.csv           neutral helium (two electrons: the first closed shell)
+nist_levels_Li_I.csv, nist_levels_Li_II.csv, nist_levels_Li_III.csv   lithium with three, two and one electron
 Source: https://physics.nist.gov/cgi-bin/ASD/ (ie.pl and energy1.pl, CSV output). NIST writes each cell as ="..." for
 spreadsheets; that wrapper is removed and nothing else is changed. A value NIST puts in brackets or parentheses
 (theoretical or derived, not measured) keeps its mark in the columns Prefix and Suffix.
@@ -37,5 +39,5 @@ def fetch(url, out):
 
 
 fetch(IE, 'nist_ionization_energies.csv')
-for sp in ('H I', 'D I', 'He II'):
+for sp in ('H I', 'D I', 'He II', 'He I', 'Li I', 'Li II', 'Li III'):
     fetch(LEVELS.format(sp=sp.replace(' ', '+')), 'nist_levels_' + sp.replace(' ', '_') + '.csv')

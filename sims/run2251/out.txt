@@ -1,0 +1,76 @@
+run2251: Screen dynamics on E8: golden cat map Sigma = I + W + W^-1 vs bracket triangle
+====================================================================================
+Exact algebra: Sig_A4 det=1, glue mult=3 mod 5 (period 4), zero-b roots=28
+Static isotropic E8 3D cov evals: Pi5=[1.0, 1.0, 4.0] (4:1:1 cigar), v_C4=[4.0, 8.0, 8.0] (0.5:1:1)
+
+--- (c) Returns & Periodicity ---
+  W baseline: W^30 = I on 240 roots; cap57 hides/returns identically at t=30 (var ratio 1.0)
+  Rule 1A (240 roots): {'fixed_0': 0, 'killed_t1': 6, 'period_2': 2, 'preperiodic_2': 0, 'escapes': 232}
+  Rule 1A (2401 ball |x|^2<=4): {'fixed_0': 1, 'killed_t1': 6, 'period_2': 2, 'preperiodic_2': 12, 'escapes': 2380}
+  Rule 1B (torus (1/N)A4/A4 Pisano periods): {'2': 3, '3': 8, '4': 6, '5': 20, '6': 24, '7': 16, '8': 12, '10': 60, '12': 24, '15': 40, '20': 60}
+
+--- (a) Hidden-plane V_(5,2) correlation decay ---
+  phi^(-2) = 0.381966, (2/7) = 0.285714
+  Rule 1A unfolded roots step-1 var ratio = 0.38196601 (exact phi^-2 = 0.38196601)
+  Rule 1B torus autocorrelations (t=0..6):
+    t=0: smooth=+1.00000, hid0=+1.00000, cone=+1.00000, box=+1.00000, phi^(-2t)=1.00000, |k|_rms=1.00
+    t=1: smooth=+0.00000, hid0=-0.00000, cone=+0.14491, box=+0.16786, phi^(-2t)=0.38197, |k|_rms=1.58
+    t=2: smooth=+0.00000, hid0=+0.00000, cone=+0.02348, box=-0.02026, phi^(-2t)=0.14590, |k|_rms=2.12
+    t=3: smooth=-0.00000, hid0=+0.00393, cone=+0.01430, box=+0.00807, phi^(-2t)=0.05573, |k|_rms=3.61
+    t=4: smooth=+0.00000, hid0=-0.00613, cone=+0.00182, box=-0.00881, phi^(-2t)=0.02129, |k|_rms=5.70
+    t=5: smooth=+0.00000, hid0=+0.00000, cone=-0.00217, box=-0.01690, phi^(-2t)=0.00813, |k|_rms=9.30
+    t=6: smooth=-0.00000, hid0=-0.06294, cone=-0.00750, box=-0.01224, phi^(-2t)=0.00311, |k|_rms=15.00
+  Rule 2A bracket root clouds:
+    sym40 hid_var_dev decay ratio t=3/t=2: 0.251322 (pert_quad ratio: 0.285828, theory 2/7 = 0.285714)
+    sym40 t= 0: l2_unif=0.111803, hid_var_dev=+0.613880, Pi5=[0.25, 0.25, 1.0], vC4=[0.54882, 0.78452, 1.0]
+    sym40 t= 1: l2_unif=0.028422, hid_var_dev=-0.003770, Pi5=[0.25, 0.25, 1.0], vC4=[0.52797, 0.94304, 1.0]
+    sym40 t= 2: l2_unif=0.005488, hid_var_dev=-0.009614, Pi5=[0.25, 0.25, 1.0], vC4=[0.50961, 0.98068, 1.0]
+    sym40 t= 5: l2_unif=0.000120, hid_var_dev=-0.000193, Pi5=[0.25, 0.25, 1.0], vC4=[0.50024, 0.99951, 1.0]
+    sym40 t=10: l2_unif=0.000000, hid_var_dev=-0.000000, Pi5=[0.25, 0.25, 1.0], vC4=[0.5, 1.0, 1.0]
+    sym40 t=30: l2_unif=0.000000, hid_var_dev=-0.000000, Pi5=[0.25, 0.25, 1.0], vC4=[0.5, 1.0, 1.0]
+    cap57 t= 0: alive=True, max_p=0.01754, supp= 57, hid_dip=0.61205
+    cap57 t= 1: alive=True, max_p=1.00000, supp=  1, hid_dip=1.20300
+    cap57 t= 2: alive=False, max_p=0.00000, supp=  0, hid_dip=0.00000
+    cap57 t= 5: alive=False, max_p=0.00000, supp=  0, hid_dip=0.00000
+    hemi  t= 0: l2_unif=0.036025, max_p=0.00546, supp=183, hid_dip=0.19064, Pi5=[0.25, 0.25, 1.0], vC4=[0.45225, 0.87072, 1.0]
+    hemi  t= 1: l2_unif=0.040922, max_p=0.00787, supp=183, hid_dip=0.26523, Pi5=[0.25, 0.25, 1.0], vC4=[0.46121, 0.8882, 1.0]
+    hemi  t= 5: l2_unif=0.139067, max_p=0.11423, supp=183, hid_dip=0.59498, Pi5=[0.25, 0.25, 1.0], vC4=[0.46936, 0.90619, 1.0]
+    hemi  t=10: l2_unif=0.668332, max_p=0.67003, supp=183, hid_dip=1.00217, Pi5=[0.25, 0.25, 1.0], vC4=[0.45423, 0.85832, 1.0]
+    hemi  t=20: l2_unif=0.995317, max_p=0.99741, supp=183, hid_dip=1.20144, Pi5=[0.25, 0.25, 1.0], vC4=[0.40076, 0.7315, 1.0]
+    hemi  t=30: l2_unif=0.997901, max_p=0.99999, supp= 57, hid_dip=1.20299, Pi5=[0.25, 0.25, 1.0], vC4=[0.40036, 0.73062, 1.0]
+    pdip  t= 0: l2_unif=0.001222, hid_dip=0.00416
+    pdip  t= 1: l2_unif=0.001222, hid_dip=0.00416
+    pdip  t= 5: l2_unif=0.001222, hid_dip=0.00416
+    pdip  t=10: l2_unif=0.001222, hid_dip=0.00416
+    pdip  t=20: l2_unif=0.001222, hid_dip=0.00416
+    pdip  t=30: l2_unif=0.001222, hid_dip=0.00416
+    nine-cell 8 roots: t=0 supp=8 -> t=1 alive=False
+    nine-cell 72-edge A8 subsystem: stays closed at support 72 for t=0..10 (l2_unif(10)=0.098601)
+
+--- (b) 3D Shape Evolution (does 4:1:1 round off?) ---
+  Rule 1A roots t= 0: Pi5=[0.25, 0.25, 1.0] (sph=0.39685), vC4=[0.5, 1.0, 1.0] (sph=0.7937)
+  Rule 1A roots t= 1: Pi5=[0.0, 0.0, 1.0] (sph=0.0), vC4=[0.09851, 0.31386, 1.0] (sph=0.31386)
+  Rule 1A roots t= 2: Pi5=[0.0, 0.0, 1.0] (sph=0.0), vC4=[0.02102, 0.14797, 1.0] (sph=0.14597)
+  Rule 1A roots t= 5: Pi5=[0.0, 0.0, 1.0] (sph=0.0), vC4=[0.00031, 0.00498, 1.0] (sph=0.01161)
+  Rule 1A roots t=10: Pi5=[0.0, 0.0, 1.0] (sph=0.0), vC4=[0.0, 1e-05, 1.0] (sph=0.00019)
+  Rule 1A zero-b t= 0: Pi5=[0.44444, 0.44444, 1.0], vC4=[0.375, 1.0, 1.0]
+  Rule 1A zero-b t= 1: Pi5=[0.0, 0.0, 1.0], vC4=[0.08194, 0.54097, 1.0]
+  Rule 1A zero-b t= 5: Pi5=[0.0, 0.0, 1.0], vC4=[0.00114, 0.51355, 1.0]
+  Rule 1A zero-b t=10: Pi5=[0.0, 0.0, 1.0], vC4=[1e-05, 0.51355, 1.0]
+  Rule 1B uniform torus fundamental cell vC4: [0.5, 1.0, 1.0] (sph=0.7937)
+  Rule 1B uniform torus Voronoi cell vC4:     [0.19903, 0.70367, 1.0] (sph=0.51932)
+  Rule 1B patch t= 0: vor_hid_ratio=0.0525, vor_vC4=[0.48232, 0.9374, 1.0]
+  Rule 1B patch t= 1: vor_hid_ratio=0.0200, vor_vC4=[0.07629, 0.1992, 1.0]
+  Rule 1B patch t= 2: vor_hid_ratio=0.0077, vor_vC4=[0.01119, 0.38156, 1.0]
+  Rule 1B patch t= 4: vor_hid_ratio=0.0678, vor_vC4=[0.01051, 0.36842, 1.0]
+  Rule 1B patch t= 8: vor_hid_ratio=1.0131, vor_vC4=[0.20039, 0.74476, 1.0]
+  Rule 1B patch t=15: vor_hid_ratio=0.9945, vor_vC4=[0.19789, 0.67989, 1.0]
+  Rule 2B bracket walk (4000 walkers):
+    iso_walk t= 0: <r^2>=3.79, orig=0.00100, Pi5=[0.24542, 0.25938, 1.0], vC4=[0.49569, 0.99575, 1.0]
+    iso_walk t= 1: <r^2>=5.77, orig=0.00025, Pi5=[0.24842, 0.26257, 1.0], vC4=[0.49318, 0.98165, 1.0]
+    iso_walk t=10: <r^2>=23.74, orig=0.00000, Pi5=[0.24403, 0.25209, 1.0], vC4=[0.51758, 0.99065, 1.0]
+    iso_walk t=20: <r^2>=43.79, orig=0.00000, Pi5=[0.2427, 0.24606, 1.0], vC4=[0.51127, 0.94242, 1.0]
+    sym_walk t= 0: <r^2>=2.00, orig=0.00000, Pi5=[0.17691, 0.28796, 1.0], vC4=[0.40265, 0.80978, 1.0]
+    sym_walk t= 1: <r^2>=3.99, orig=0.01400, Pi5=[0.20957, 0.26237, 1.0], vC4=[0.49965, 0.82858, 1.0]
+    sym_walk t=10: <r^2>=22.03, orig=0.00000, Pi5=[0.23973, 0.25396, 1.0], vC4=[0.52224, 0.97704, 1.0]
+    sym_walk t=20: <r^2>=42.07, orig=0.00000, Pi5=[0.24032, 0.24943, 1.0], vC4=[0.53313, 0.9464, 1.0]

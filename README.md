@@ -56,15 +56,15 @@ Each layer leads to the next. The web pages are the same text as the PDFs, with 
 are served at <https://modemuser.github.io/physics/>; in a clone the same pages are files at the root of the repository.
 
 1. **The note**, *Gravity, the quantum and the atom from one ratio of counts: the modem of the Exceptional Universe*, five
-   pages, a quarter of an hour: [the page](https://modemuser.github.io/physics/note.html) or [the PDF](https://modemuser.github.io/physics/paper/).
+   pages, a quarter of an hour: [the page](https://modemuser.github.io/physics/note.html) or [the PDF](https://github.com/modemuser/physics/releases/latest/download/Exceptional-Universe-Note.pdf).
 2. **The letter**, fourteen pages, half an hour: [the page](https://modemuser.github.io/physics/letter.html) or
-   [the PDF](https://modemuser.github.io/physics/paper/). The whole line, from a tick's counts through the modem to Dirac, Schwarzschild, Born's
+   [the PDF](https://github.com/modemuser/physics/releases/latest/download/Exceptional-Universe-Letter.pdf). The whole line, from a tick's counts through the modem to Dirac, Schwarzschild, Born's
    rule and the nuclear chart.
 3. **The article**, *The Exceptional Universe*, about 60 pages, an afternoon or two: [the page](https://modemuser.github.io/physics/article.html)
-   or [the PDF](https://modemuser.github.io/physics/paper/). The derivations, the numbers, what is put in, and the
+   or [the PDF](https://github.com/modemuser/physics/releases/latest/download/Exceptional-Universe-Article.pdf). The derivations, the numbers, what is put in, and the
    open blanks, each named.
 4. **The book**, the same line at full length, one chapter a storey: [the page](https://modemuser.github.io/physics/book.html) or
-   [the PDF](https://modemuser.github.io/physics/paper/). It is the text we keep writing:
+   [the PDF](https://github.com/modemuser/physics/releases/latest/download/Exceptional-Universe-Book.pdf). It is the text we keep writing:
    the article, the letter and the note are amended from it.
 5. **The evidence**: the map [`one-map.html`](https://modemuser.github.io/physics/one-map.html) (every record, its state and its
    history; `#CRY-531` opens one), the records themselves in [`registry/`](registry/) (schema in

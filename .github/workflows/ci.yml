@@ -335,6 +335,8 @@ jobs:
           for f in note letter article questions book; do
             L="$(echo "${f:0:1}" | tr a-z A-Z)${f:1}"
             cp "paper/$f.pdf" "dist/Exceptional-Universe-$L-$v.pdf"
+            # the same without the version: releases/latest/download/Exceptional-Universe-<Level>.pdf is always the newest
+            cp "paper/$f.pdf" "dist/Exceptional-Universe-$L.pdf"
           done
           # the stable page that always lists the current PDFs (the README links here)
           {

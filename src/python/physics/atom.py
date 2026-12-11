@@ -20,9 +20,12 @@ import csv
 import math
 import os
 from dataclasses import dataclass
+from functools import lru_cache
 from typing import Callable, Optional
 
 import numpy as np
+
+from . import config, info
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.abspath(os.path.join(HERE, '..', '..', '..', 'registry', 'data'))
@@ -92,8 +95,10 @@ def ionization_energies(charge: int = 0) -> dict[int, tuple[str, Value]]:
     return out
 
 
-def closed_shells(drop: float = 0.5) -> list[int]:
+def closed_shells(drop: float | None = None) -> list[int]:
     """The Z after which the first ionization energy falls by more than `drop` of itself: where a shell closes, read from data."""
+    if drop is None:
+        drop = float(config.get("shell_drop"))
     ie = ionization_energies(0)
     return [z for z in sorted(ie) if z + 1 in ie and ie[z + 1][1].x < (1 - drop) * ie[z][1].x]
 
@@ -128,10 +133,18 @@ def kernel_table(L2: int = 128, fit: tuple[float, float] = (10.0, 30.0)):
     return _K[L2]
 
 
-def net_atom(L: int = 64, a_B: float = 4.0, m: float = math.pi / 4, k: int = 8) -> list[tuple[float, int]]:
-    """The lowest levels of a walker of mass angle m bound to the origin by -g K(r), g = pi / (tan(m) a_B), on the BCC sites
-    of a periodic box of side L. Returns [(E / E1c, multiplicity)] in order, E1c = -tan(m) (g/pi)^2 / 2 the continuum's
-    ground level (hydrogen would give 1; 1/4 four times; 1/9 nine times). Run 1933 (CRY-1569) with a kernel box of 128."""
+@lru_cache(maxsize=32)
+def _solve_net_atom(
+    L: int,
+    m: float,
+    k: int,
+    potential: str,
+    g_val: float,
+    eps: float,
+    constraint: str,
+    Z: int,
+) -> tuple[tuple[tuple[float, int], ...], float]:
+    """Cached raw eigensolver on the L x L x L BCC net; returns (grouped_levels, g_eff)."""
     from scipy.sparse.linalg import LinearOperator, eigsh
     Kinf, n = kernel_table()
     ii = np.indices((L, L, L)).reshape(3, -1)
@@ -143,8 +156,16 @@ def net_atom(L: int = 64, a_B: float = 4.0, m: float = math.pi / 4, k: int = 8) 
     inside = (dx < n) & (dy < n) & (dz < n)
     Kv = np.where(inside, Kinf[np.minimum(dx, n - 1), np.minimum(dy, n - 1), np.minimum(dz, n - 1)],
                   1 / (np.pi * np.maximum(r, 1)))
-    g = math.pi / (math.tan(m) * a_B)
-    V = -g * Kv
+    if potential == "kernel":
+        V = -g_val * Kv
+        g_eff = g_val
+    elif potential == "entropic":
+        res = info.joint_phase_entropy(Kv, Z=Z, constraint=constraint, eps=eps)
+        V = res["V_eff"]
+        g_eff = float(res["leading_g_eff"])
+    else:
+        raise ValueError(f"Unknown net_potential: {potential!r} (expected 'kernel' or 'entropic')")
+
     q = 2 * np.pi * np.fft.fftfreq(L)
     qh = 2 * np.pi * np.fft.rfftfreq(L)
     cphi = np.cos(q)[:, None, None] * np.cos(q)[None, :, None] * np.cos(qh)[None, None, :]
@@ -158,14 +179,74 @@ def net_atom(L: int = 64, a_B: float = 4.0, m: float = math.pi / 4, k: int = 8) 
     M = len(V)
     ev = eigsh(LinearOperator((M, M), matvec=mv, dtype=float), k=k, which='SA', tol=1e-10,
                v0=np.random.default_rng(1).normal(size=M), return_eigenvectors=False)
-    E1c = -math.tan(m) * (g / math.pi) ** 2 / 2
     out: list[list] = []
     for e in sorted(ev):
         if out and abs(e - out[-1][0]) < 1e-7:
             out[-1][1] += 1
         else:
-            out.append([e, 1])
-    return [(float(e / E1c), c) for e, c in out]
+            out.append([float(e), 1])
+    return tuple((e, c) for e, c in out), g_eff
+
+
+def _resolve_net_params(
+    L: int | None,
+    a_B: float | None,
+    m: float | None,
+    k: int | None,
+    g: float | None,
+    potential: str | None,
+) -> tuple[int, float, int, str, float, float, str]:
+    L_val = int(config.get("net_box_L")) if L is None else int(L)
+    m_val = float(config.get("mass_angle")) if m is None else float(m)
+    k_val = int(config.get("net_levels_k")) if k is None else int(k)
+    pot = str(config.get("net_potential")) if potential is None else str(potential)
+    eps = float(config.get("eps"))
+    constraint = str(config.get("entropic_constraint"))
+    if g is not None:
+        g_val = float(g)
+    elif a_B is not None:
+        g_val = math.pi / (math.tan(m_val) * float(a_B))
+    elif abs(float(config.get("g")) - float(config.DEFAULTS["g"].value)) > 1e-15:
+        g_val = float(config.get("g"))
+    else:
+        g_val = math.pi / (math.tan(m_val) * float(config.get("a_B")))
+    return L_val, m_val, k_val, pot, g_val, eps, constraint
+
+
+def net_atom_raw(
+    L: int | None = None,
+    a_B: float | None = None,
+    m: float | None = None,
+    k: int | None = None,
+    g: float | None = None,
+    potential: str | None = None,
+    Z: int = 1,
+) -> list[tuple[float, int]]:
+    """Unnormalized lowest energy levels [(E, multiplicity)] on the BCC net (reading defaults from config)."""
+    L_val, m_val, k_val, pot, g_val, eps, constraint = _resolve_net_params(L, a_B, m, k, g, potential)
+    levels, _ = _solve_net_atom(L_val, m_val, k_val, pot, g_val, eps, constraint, int(Z))
+    return list(levels)
+
+
+def net_atom(
+    L: int | None = None,
+    a_B: float | None = None,
+    m: float | None = None,
+    k: int | None = None,
+    g: float | None = None,
+    potential: str | None = None,
+    Z: int = 1,
+) -> list[tuple[float, int]]:
+    """The lowest levels of a walker of mass angle m bound to the origin on the BCC sites of a periodic box of side L.
+
+    Potential switches via `config.get('net_potential')` (or `potential`): 'kernel' uses -g K(r) (run 1933, CRY-1569),
+    'entropic' uses -eps H(r) from `info.entropic_potential_on_kernel`. Returns [(E / E1c, multiplicity)] in order,
+    E1c = -tan(m) (g_eff / pi)^2 / 2.
+    """
+    L_val, m_val, k_val, pot, g_val, eps, constraint = _resolve_net_params(L, a_B, m, k, g, potential)
+    levels, g_eff = _solve_net_atom(L_val, m_val, k_val, pot, g_val, eps, constraint, int(Z))
+    E1c = -math.tan(m_val) * (g_eff / math.pi) ** 2 / 2.0 if g_eff > 0.0 else -1.0
+    return [(float(e / E1c), c) for e, c in levels]
 
 
 # ---------------------------------------------------------------------------------------------------- 3. the targets
@@ -194,17 +275,46 @@ def _ie_hydrogen() -> Value:
     return ionization_energies(0)[1][1]
 
 
+def _expand_levels(levels: list[tuple[float, int]]) -> list[float]:
+    return [e for e, c in levels for _ in range(c)]
+
+
+def _predict_A01() -> float:
+    evs = _expand_levels(net_atom_raw(k=14, potential="entropic", Z=1))
+    return float(-np.mean(evs[1:5]) / (-evs[0]))
+
+
+def _predict_A02() -> float:
+    evs = _expand_levels(net_atom_raw(k=14, potential="entropic", Z=1))
+    return float(-np.mean(evs[5:14]) / (-evs[0]))
+
+
+def _predict_A04() -> float:
+    evs = _expand_levels(net_atom_raw(k=14, potential="entropic", Z=1))
+    return float((evs[1] - np.mean(evs[2:5])) / (-evs[0]))
+
+
+def _predict_A05() -> float:
+    ev1 = _expand_levels(net_atom_raw(k=4, potential="entropic", Z=1))
+    ev2 = _expand_levels(net_atom_raw(k=4, potential="entropic", Z=2))
+    return float((-ev2[0]) / (-ev1[0]))
+
+
 TARGETS: list[Target] = [
     Target('A-01', "hydrogen: shell 2 against shell 1, B_2/B_1 (Bohr: 1/4)",
-           lambda: _ratio(binding('H I', 2), binding('H I', 1)), "the screen's attraction (the way back)"),
+           lambda: _ratio(binding('H I', 2), binding('H I', 1)), "the screen's attraction (the way back)",
+           predict=_predict_A01),
     Target('A-02', "hydrogen: shell 3 against shell 1, B_3/B_1 (Bohr: 1/9)",
-           lambda: _ratio(binding('H I', 3), binding('H I', 1)), "the screen's attraction (the way back)"),
+           lambda: _ratio(binding('H I', 3), binding('H I', 1)), "the screen's attraction (the way back)",
+           predict=_predict_A02),
     Target('A-03', "hydrogen: fine structure, (2p 3/2 - 2p 1/2)/B_1 (Dirac: alpha^2/16)",
            lambda: _split('H I', '2p', '3/2', '2p', '1/2'), "alpha from the structure; the odd half D = W - W^-1 (the hand)"),
     Target('A-04', "hydrogen: Lamb shift, (2s 1/2 - 2p 1/2)/B_1",
-           lambda: _split('H I', '2s', '1/2', '2p', '1/2'), "the screen's phases felt by a bound walker"),
+           lambda: _split('H I', '2s', '1/2', '2p', '1/2'), "the screen's phases felt by a bound walker",
+           predict=_predict_A04),
     Target('A-05', "ionized helium against hydrogen, B_1(He+)/B_1(H) (Bohr: Z^2 = 4, with reduced masses)",
-           lambda: _ratio(limit('He II'), limit('H I')), "charge 2 on the screen"),
+           lambda: _ratio(limit('He II'), limit('H I')), "charge 2 on the screen",
+           predict=_predict_A05),
     Target('A-06', "deuterium against hydrogen, B_1(D)/B_1(H) (the reduced mass: where the shell meets the nucleus)",
            lambda: _ratio(limit('D I'), limit('H I')), "the nucleus as connected E8s (nucleus.py) seen from the shell"),
     Target('A-07', "hydrogen's ionization energy, eV (the scale)", _ie_hydrogen, "the scale: powers of phi in links"),

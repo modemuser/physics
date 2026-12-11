@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import math
 
-from .. import atom
+from .. import atom, config
 
 
 # ------------------------------------------------------------------------------------------------ data
@@ -71,12 +71,42 @@ def test_net_atom_core_deepens_the_ground_by_half():
     assert abs(_net()[0][0] - 1.5013) < 2e-3, _net()[0]
 
 
+# ------------------------------------------------------------------------------------------------ holds (entropic potential via info.py & config.py)
+
+def test_entropic_predictions_scored_for_A01_A02_A04_A05():
+    """Moved up from known gaps: A-01, A-02, A-04, A-05 now get entropic-potential predictions from info.py.
+
+    They still sit many NIST standard deviations away from experiment (reported honestly, not tuned).
+    """
+    rows = {r[0]: r for r in atom.score()}
+    for tid in ('A-01', 'A-02', 'A-04', 'A-05'):
+        _, _, x, s, p, pull = rows[tid]
+        assert p is not None and math.isfinite(p)
+        assert pull is not None and math.isfinite(pull)
+        assert abs(pull) > 1e5, (tid, p, pull)
+    assert rows['A-01'][4] < 0.25 and rows['A-02'][4] < rows['A-01'][4]
+
+
+def test_config_cascade_moves_net_atom_and_score():
+    """Changing eps or net_potential in config cascades cleanly through info.py and atom.score()."""
+    base_a01 = atom.score()[0][4]
+    with config.override(eps=0.5):
+        half_a01 = atom.score()[0][4]
+    assert abs(half_a01 - base_a01) > 0.05, (base_a01, half_a01)
+    assert atom.score()[0][4] == base_a01
+
+    kernel_ground = atom.net_atom(L=64, k=8)[0][0]
+    with config.override(net_potential='entropic', eps=0.6545):
+        entropic_ground = atom.net_atom(L=64, k=8)[0][0]
+    assert abs(entropic_ground - kernel_ground) > 0.1, (kernel_ground, entropic_ground)
+
+
 # ------------------------------------------------------------------------------------------------ known gaps
 
-def test_gap_no_target_reached_from_the_structure():
-    """All seven targets (hydrogen's ladder, fine structure, Lamb shift, He+, D, the scale) are open: no prediction yet."""
+def test_gap_remaining_open_targets():
+    """Three targets remain open without predictions: A-03 (fine structure), A-06 (deuterium), A-07 (eV scale)."""
     open_ = [r[0] for r in atom.score() if r[4] is None]
-    assert open_ == [t.id for t in atom.TARGETS], open_
+    assert open_ == ['A-03', 'A-06', 'A-07'], open_
 
 
 def test_gap_shell_closures_not_yet_from_the_screen():

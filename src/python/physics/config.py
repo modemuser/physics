@@ -1,0 +1,275 @@
+"""Single settings file for every given quantity, put-in, and interpretation across `physics`.
+
+Each entry is a `Setting(name, value, meaning, kind, used_by)` where `kind` is one of:
+  - 'given': external scale or exchange rate taken as input (e.g. eps = k T ln 2, heat per Shannon bit);
+  - 'put in': numerical or structural choice not yet derived from E8 (e.g. a_B, g, mass_angle, reflection_order);
+  - 'interpretation': physical reading of mathematical objects (e.g. electron = -chi, entropic_constraint).
+
+Modules read from `config.get(name)` rather than duplicating constants. Use `config.override(**kwargs)`
+or `config.set(name, value)` to vary any entry and watch downstream calculations move.
+"""
+from __future__ import annotations
+
+import copy
+import math
+from contextlib import contextmanager
+from dataclasses import dataclass
+from typing import Any
+
+
+@dataclass
+class Setting:
+    name: str
+    value: Any
+    meaning: str
+    kind: str  # 'given', 'put in', 'interpretation'
+    used_by: tuple[str, ...]
+
+
+_VALID_KINDS = ("given", "put in", "interpretation")
+
+
+def _make_defaults() -> dict[str, Setting]:
+    entries = [
+        Setting(
+            name="eps",
+            value=1.0,
+            meaning="Energy per Shannon bit (eps = k T ln 2), the single given exchange rate (so T = eps / (k ln 2))",
+            kind="given",
+            used_by=(
+                "screen.phase_window_bits",
+                "info.heat",
+                "info.first_law",
+                "info.maxent_at_eps",
+                "info.joint_phase_entropy",
+                "info.entropic_potential_on_kernel",
+                "info.entropic_force_radial",
+                "info.consistency_table",
+                "atom.net_atom",
+                "atom.score",
+            ),
+        ),
+        Setting(
+            name="k_B",
+            value=1.0,
+            meaning="Boltzmann constant in chosen units (with eps = k_B T ln 2, implied T = eps / (k_B ln 2))",
+            kind="given",
+            used_by=("info.implied_temperature", "info.heat"),
+        ),
+        Setting(
+            name="mass_angle",
+            value=math.pi / 4,
+            meaning="Walker mass angle m in cos(omega) = cos(m) cos(phi) on the BCC net",
+            kind="put in",
+            used_by=("atom.net_atom", "atom.net_atom_raw", "atom.score"),
+        ),
+        Setting(
+            name="a_B",
+            value=4.0,
+            meaning="Put-in Bohr radius in net links for kernel mode (gives g = pi / (tan(m) a_B))",
+            kind="put in",
+            used_by=("atom.net_atom", "atom.net_atom_raw"),
+        ),
+        Setting(
+            name="g",
+            value=math.pi / 4,
+            meaning="Put-in attraction strength g (stands for alpha; equals pi / (tan(m) a_B) at defaults)",
+            kind="put in",
+            used_by=("atom.net_atom", "atom.net_atom_raw"),
+        ),
+        Setting(
+            name="net_box_L",
+            value=64,
+            meaning="Periodic BCC box side L used by atom.net_atom and atom.score",
+            kind="put in",
+            used_by=("atom.net_atom", "atom.net_atom_raw", "atom.score"),
+        ),
+        Setting(
+            name="net_levels_k",
+            value=8,
+            meaning="Default number of lowest bound levels returned by atom.net_atom",
+            kind="put in",
+            used_by=("atom.net_atom", "atom.net_atom_raw"),
+        ),
+        Setting(
+            name="net_potential",
+            value="kernel",
+            meaning="Potential switch in atom.net_atom: 'kernel' (-g K(r)) or 'entropic' (-eps H(r) from info.py)",
+            kind="put in",
+            used_by=("atom.net_atom", "atom.net_atom_raw"),
+        ),
+        Setting(
+            name="shell_drop",
+            value=0.5,
+            meaning="Fractional ionization-energy drop threshold defining closed shells in atom.closed_shells",
+            kind="put in",
+            used_by=("atom.closed_shells",),
+        ),
+        Setting(
+            name="reflection_order",
+            value=(4, 2, 3, 5, 1, 6, 7, 8, 0),
+            meaning="Affine E8 simple reflection order defining the tick W = s_4 s_2 ... s_0",
+            kind="put in",
+            used_by=(
+                "screen.tick_powers",
+                "screen.five_chi",
+                "screen.nine_cells",
+                "screen.pi5_matrix",
+                "screen.cut_and_project",
+            ),
+        ),
+        Setting(
+            name="phase_window_radius_sq",
+            value=2,
+            meaning="Squared E8 norm bound for the unknown-phase fibre window",
+            kind="put in",
+            used_by=("screen.phase_window_bits", "info.phase_bits"),
+        ),
+        Setting(
+            name="cut_and_project_window",
+            value=1.0,
+            meaning="6D perpendicular window radius R_perp in screen.cut_and_project",
+            kind="put in",
+            used_by=("screen.cut_and_project",),
+        ),
+        Setting(
+            name="cut_and_project_radius",
+            value=6.0,
+            meaning="2D screen radius R_scr in screen.cut_and_project",
+            kind="put in",
+            used_by=("screen.cut_and_project",),
+        ),
+        Setting(
+            name="label_reading",
+            value="A",
+            meaning="Root labelling reading: 'A' (tick's frame labels) or 'B' (old simple-root labels)",
+            kind="interpretation",
+            used_by=("info.particle_phases",),
+        ),
+        Setting(
+            name="electron_screen",
+            value={
+                "kind": "ebar",
+                "chi_sign": -1,
+                "m": (1, 1, 1, 0),
+                "axis": "lepton",
+                "causal": "time-like",
+                "norm": -6,
+                "charge": -1,
+            },
+            meaning="Electron interpretation on the screen: -chi (ebar), time-like norm -6 on the lepton axis (run 2255)",
+            kind="interpretation",
+            used_by=("info.particle_phases", "info.joint_phase_entropy"),
+        ),
+        Setting(
+            name="proton_screen",
+            value={
+                "kinds": ("ubar(u)", "ubar(u)", "dbar"),
+                "m": (-1, -1, -1, 0),
+                "s_perp_quark": math.sqrt(8.0 / 3.0),
+                "colour_singlet": True,
+                "charge": 1,
+                "phase_shell": "ground_5",
+            },
+            meaning="Proton interpretation: three colour-singlet quarks off the lepton axis at s_perp = sqrt(8/3) (run 2255)",
+            kind="interpretation",
+            used_by=("info.particle_phases", "info.joint_phase_entropy"),
+        ),
+        Setting(
+            name="neutrino_screen",
+            value={
+                "kind": "nu^c/singlet",
+                "m": (0, 0, 0, 0),
+                "phase_only": True,
+                "charge": 0,
+            },
+            meaning="Neutrino interpretation: phase only (m = 0, 20 A4 movers on the screen, run 2255)",
+            kind="interpretation",
+            used_by=("info.particle_phases",),
+        ),
+        Setting(
+            name="photon_screen",
+            value={
+                "causal": "null",
+                "single_null_link": True,
+                "charge": 0,
+            },
+            meaning="Photon interpretation: single null link on E12 (m in {+-n_i})",
+            kind="interpretation",
+            used_by=("info.particle_phases",),
+        ),
+        Setting(
+            name="entropic_constraint",
+            value="e8_inner_K",
+            meaning="Jaynes constraint for joint electron-proton phases: 'e8_inner_K', 'phase_only_K', or 'local_fibre'",
+            kind="interpretation",
+            used_by=("info.joint_phase_entropy", "info.entropic_potential_on_kernel", "atom.net_atom", "atom.score"),
+        ),
+    ]
+    for e in entries:
+        assert e.kind in _VALID_KINDS, e
+    return {e.name: e for e in entries}
+
+
+DEFAULTS: dict[str, Setting] = _make_defaults()
+SETTINGS: dict[str, Setting] = copy.deepcopy(DEFAULTS)
+
+
+def setting(name: str) -> Setting:
+    """Return the live Setting object for `name`."""
+    if name not in SETTINGS:
+        raise KeyError(f"Unknown setting: {name!r}")
+    return SETTINGS[name]
+
+
+def get(name: str) -> Any:
+    """Return the current value of setting `name`."""
+    return setting(name).value
+
+
+def set(name: str, value: Any) -> Any:
+    """Set `name` to `value` in live SETTINGS and return the new value."""
+    s = setting(name)
+    s.value = value
+    return value
+
+
+def reset(name: str | None = None) -> None:
+    """Reset one setting (or all settings when name is None) back to DEFAULTS."""
+    if name is None:
+        for k, d in DEFAULTS.items():
+            SETTINGS[k].value = copy.deepcopy(d.value)
+        return
+    if name not in DEFAULTS:
+        raise KeyError(f"Unknown setting: {name!r}")
+    SETTINGS[name].value = copy.deepcopy(DEFAULTS[name].value)
+
+
+@contextmanager
+def override(**kwargs: Any):
+    """Temporarily override settings in `SETTINGS` and restore previous values on exit."""
+    prev = {k: copy.deepcopy(get(k)) for k in kwargs}
+    try:
+        for k, v in kwargs.items():
+            set(k, v)
+        yield
+    finally:
+        for k, v in prev.items():
+            set(k, v)
+
+
+def by_kind(kind: str) -> list[Setting]:
+    """List all settings of a given kind ('given', 'put in', or 'interpretation')."""
+    if kind not in _VALID_KINDS:
+        raise ValueError(f"kind must be one of {_VALID_KINDS}, got {kind!r}")
+    return [s for s in SETTINGS.values() if s.kind == kind]
+
+
+def summary() -> str:
+    """Human-readable summary table of all settings grouped by kind."""
+    lines = []
+    for k in _VALID_KINDS:
+        lines.append(f"[{k}]")
+        for s in by_kind(k):
+            lines.append(f"  {s.name:24s} = {s.value!r}   # {s.meaning} ({', '.join(s.used_by)})")
+    return "\n".join(lines)

@@ -13,5 +13,6 @@ The two lines of the paper:
 Everything else is these two lines read storey by storey: e8 (the roots), tick (the machine),
 labels (what a root carries), hinge (counts to clock and ruler), spacetime (E10 and above),
 frame (a body as four day sums on four links), gravity (clock and ruler as a field),
-screen (tick eigenspaces, Sigma/Lambda/D, nine-cells, two-way Pi5 split/lift, fibres, 5-fold quasicrystal).
+config (givens, put-ins, interpretations), screen (tick eigenspaces, Sigma/Lambda/D, nine-cells, two-way Pi5 split/lift, fibres, 5-fold quasicrystal),
+info (Shannon entropy in bits, Jaynes max-entropy, entropic force, exchange-rate consistency), atom (NIST shells and BCC net atom).
 """

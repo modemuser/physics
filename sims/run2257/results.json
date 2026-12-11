@@ -1,0 +1,429 @@
+{
+  "config_count": 19,
+  "config_by_kind": {
+    "given": 2,
+    "put in": 11,
+    "interpretation": 6
+  },
+  "constraints": {
+    "local_fibre": {
+      "n_phase_pairs": 25,
+      "v4_inner": -1.2,
+      "leading_g_eff_over_eps": 0.0,
+      "log_log_slope_r_ge_8": null,
+      "prefactor_at_eps_1": 0.0,
+      "V_eff_r_4_10_20": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "H_tot_r_4_10_20": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "F_r_10": 0.0
+    },
+    "phase_only_K": {
+      "n_phase_pairs": 25,
+      "v4_inner": -1.2,
+      "leading_g_eff_over_eps": 0.0,
+      "log_log_slope_r_ge_8": -1.99114,
+      "prefactor_at_eps_1": 0.005474,
+      "V_eff_r_4_10_20": [
+        -0.000336,
+        -5.6e-05,
+        -1.4e-05
+      ],
+      "H_tot_r_4_10_20": [
+        0.000336,
+        5.6e-05,
+        1.4e-05
+      ],
+      "F_r_10": -1.2e-05
+    },
+    "e8_inner_K": {
+      "n_phase_pairs": 25,
+      "v4_inner": -1.2,
+      "leading_g_eff_over_eps": 1.2,
+      "log_log_slope_r_ge_8": -0.99508,
+      "prefactor_at_eps_1": 0.376342,
+      "V_eff_r_4_10_20": [
+        -0.09322,
+        -0.038071,
+        -0.019096
+      ],
+      "H_tot_r_4_10_20": [
+        0.09322,
+        0.038071,
+        0.019096
+      ],
+      "F_r_10": -0.003928
+    }
+  },
+  "net_atom_comparison": {
+    "kernel_norm": [
+      [
+        1.5013837880900773,
+        1
+      ],
+      [
+        0.33574337684559097,
+        1
+      ],
+      [
+        0.2416455426723587,
+        3
+      ],
+      [
+        0.1452861354455712,
+        1
+      ],
+      [
+        0.12530632629602342,
+        2
+      ]
+    ],
+    "entropic_eps1_norm": [
+      [
+        2.9840815659575717,
+        1
+      ],
+      [
+        0.4919635678938503,
+        1
+      ],
+      [
+        0.2594787077941748,
+        3
+      ],
+      [
+        0.1871310901736157,
+        1
+      ],
+      [
+        0.12704164824108613,
+        2
+      ]
+    ],
+    "entropic_eps1_raw": [
+      [
+        -0.21769248697063337,
+        1
+      ],
+      [
+        -0.035889358325697,
+        1
+      ],
+      [
+        -0.01892929665865686,
+        3
+      ],
+      [
+        -0.013651447357923683,
+        1
+      ],
+      [
+        -0.00926784732359546,
+        2
+      ]
+    ]
+  },
+  "score_eps_sweep": [
+    {
+      "eps": 0.25,
+      "scores": {
+        "A-01": {
+          "measured": 0.2499992779578378,
+          "sigma": 9.11753463464829e-08,
+          "pred": -0.09461297363319963,
+          "pull_sigma": -3779664.848011086
+        },
+        "A-02": {
+          "measured": 0.11111054171556213,
+          "sigma": 4.558767318004971e-08,
+          "pred": -0.948829156791188,
+          "pull_sigma": -23250576.84608053
+        },
+        "A-03": {
+          "measured": 3.3359974239878204e-06,
+          "sigma": 4.558767317082975e-12,
+          "pred": null,
+          "pull_sigma": null
+        },
+        "A-04": {
+          "measured": 3.2172116389354144e-07,
+          "sigma": 2.7352755860980382e-12,
+          "pred": -0.4129710787037133,
+          "pull_sigma": -150979814437.63574
+        },
+        "A-05": {
+          "measured": 4.001766904065756,
+          "sigma": 7.303147597245211e-11,
+          "pred": 4.638554640360088,
+          "pull_sigma": 8719360081.5973
+        },
+        "A-06": {
+          "measured": 1.0002720928530264,
+          "sigma": 1.2895895456175625e-12,
+          "pred": null,
+          "pull_sigma": null
+        },
+        "A-07": {
+          "measured": 13.598434599702,
+          "sigma": 1.2e-11,
+          "pred": null,
+          "pull_sigma": null
+        }
+      }
+    },
+    {
+      "eps": 0.5,
+      "scores": {
+        "A-01": {
+          "measured": 0.2499992779578378,
+          "sigma": 9.11753463464829e-08,
+          "pred": 0.1956574536568089,
+          "pull_sigma": -596014.4543297932
+        },
+        "A-02": {
+          "measured": 0.11111054171556213,
+          "sigma": 4.558767318004971e-08,
+          "pred": -0.032523545965728484,
+          "pull_sigma": -3150722.06282615
+        },
+        "A-03": {
+          "measured": 3.3359974239878204e-06,
+          "sigma": 4.558767317082975e-12,
+          "pred": null,
+          "pull_sigma": null
+        },
+        "A-04": {
+          "measured": 3.2172116389354144e-07,
+          "sigma": 2.7352755860980382e-12,
+          "pred": -0.11256948899151505,
+          "pull_sigma": -41154833277.060585
+        },
+        "A-05": {
+          "measured": 4.001766904065756,
+          "sigma": 7.303147597245211e-11,
+          "pred": 10.670088297797516,
+          "pull_sigma": 91307498649.58348
+        },
+        "A-06": {
+          "measured": 1.0002720928530264,
+          "sigma": 1.2895895456175625e-12,
+          "pred": null,
+          "pull_sigma": null
+        },
+        "A-07": {
+          "measured": 13.598434599702,
+          "sigma": 1.2e-11,
+          "pred": null,
+          "pull_sigma": null
+        }
+      }
+    },
+    {
+      "eps": 0.6545,
+      "scores": {
+        "A-01": {
+          "measured": 0.2499992779578378,
+          "sigma": 9.11753463464829e-08,
+          "pred": 0.16622812154617772,
+          "pull_sigma": -918791.7542239374
+        },
+        "A-02": {
+          "measured": 0.11111054171556213,
+          "sigma": 4.558767318004971e-08,
+          "pred": 0.029646753961818487,
+          "pull_sigma": -1786969.6361119435
+        },
+        "A-03": {
+          "measured": 3.3359974239878204e-06,
+          "sigma": 4.558767317082975e-12,
+          "pred": null,
+          "pull_sigma": null
+        },
+        "A-04": {
+          "measured": 3.2172116389354144e-07,
+          "sigma": 2.7352755860980382e-12,
+          "pred": -0.06435980502173279,
+          "pull_sigma": -23529668114.615295
+        },
+        "A-05": {
+          "measured": 4.001766904065756,
+          "sigma": 7.303147597245211e-11,
+          "pred": 9.542296770221911,
+          "pull_sigma": 75864958120.8803
+        },
+        "A-06": {
+          "measured": 1.0002720928530264,
+          "sigma": 1.2895895456175625e-12,
+          "pred": null,
+          "pull_sigma": null
+        },
+        "A-07": {
+          "measured": 13.598434599702,
+          "sigma": 1.2e-11,
+          "pred": null,
+          "pull_sigma": null
+        }
+      }
+    },
+    {
+      "eps": 1.0,
+      "scores": {
+        "A-01": {
+          "measured": 0.2499992779578378,
+          "sigma": 9.11753463464829e-08,
+          "pred": 0.10643138124717524,
+          "pull_sigma": -1574635.0572124885
+        },
+        "A-02": {
+          "measured": 0.11111054171556213,
+          "sigma": 4.558767318004971e-08,
+          "pred": 0.03598282284130361,
+          "pull_sigma": -1647983.1856638005
+        },
+        "A-03": {
+          "measured": 3.3359974239878204e-06,
+          "sigma": 4.558767317082975e-12,
+          "pred": null,
+          "pull_sigma": null
+        },
+        "A-04": {
+          "measured": 3.2172116389354144e-07,
+          "sigma": 2.7352755860980382e-12,
+          "pred": -0.07790834632399422,
+          "pull_sigma": -28482931826.367603
+        },
+        "A-05": {
+          "measured": 4.001766904065756,
+          "sigma": 7.303147597245211e-11,
+          "pred": 4.907410987521737,
+          "pull_sigma": 12400736413.948345
+        },
+        "A-06": {
+          "measured": 1.0002720928530264,
+          "sigma": 1.2895895456175625e-12,
+          "pred": null,
+          "pull_sigma": null
+        },
+        "A-07": {
+          "measured": 13.598434599702,
+          "sigma": 1.2e-11,
+          "pred": null,
+          "pull_sigma": null
+        }
+      }
+    },
+    {
+      "eps": 2.0,
+      "scores": {
+        "A-01": {
+          "measured": 0.2499992779578378,
+          "sigma": 9.11753463464829e-08,
+          "pred": 0.102895657408555,
+          "pull_sigma": -1613414.4419946845
+        },
+        "A-02": {
+          "measured": 0.11111054171556213,
+          "sigma": 4.558767318004971e-08,
+          "pred": 0.037652491944875216,
+          "pull_sigma": -1611357.7343717986
+        },
+        "A-03": {
+          "measured": 3.3359974239878204e-06,
+          "sigma": 4.558767317082975e-12,
+          "pred": null,
+          "pull_sigma": null
+        },
+        "A-04": {
+          "measured": 3.2172116389354144e-07,
+          "sigma": 2.7352755860980382e-12,
+          "pred": -0.07408025289562936,
+          "pull_sigma": -27083404317.02959
+        },
+        "A-05": {
+          "measured": 4.001766904065756,
+          "sigma": 7.303147597245211e-11,
+          "pred": 2.8322198171264996,
+          "pull_sigma": -16014287967.840286
+        },
+        "A-06": {
+          "measured": 1.0002720928530264,
+          "sigma": 1.2895895456175625e-12,
+          "pred": null,
+          "pull_sigma": null
+        },
+        "A-07": {
+          "measured": 13.598434599702,
+          "sigma": 1.2e-11,
+          "pred": null,
+          "pull_sigma": null
+        }
+      }
+    }
+  ],
+  "consistency_at_eps1_M1_alpha2_3": [
+    {
+      "id": "H-027",
+      "name": "Landauer erasure bound (BOT-269, CRY-1376)",
+      "eps_formula": "eps = k_B T ln 2 (given)",
+      "eps_value": 1.0,
+      "serves_single_eps": true,
+      "note": "Counting half proven (BOT-269); heat scale k_B T ln 2 = eps is taken as given here."
+    },
+    {
+      "id": "CRY-NEW-16",
+      "name": "Screen Jaynes phase bath (info.py)",
+      "eps_formula": "eps (given in config)",
+      "eps_value": 1.0,
+      "serves_single_eps": true,
+      "note": "Identifies dE = eps dH on the unknown screen phases."
+    },
+    {
+      "id": "WAL-015/H-100",
+      "name": "Weight 2: Tolman walker crowd e^(-E N / T_inf) (CRY-858, CRY-111)",
+      "eps_formula": "eps_inf = eps; eps_loc = eps * (omega/alpha) = eps / N",
+      "eps_value": 0.5,
+      "serves_single_eps": true,
+      "note": "Compatible with a single far eps: redshifted locally by Tolman's 1/N = omega/alpha (T_loc N = T_inf)."
+    },
+    {
+      "id": "WAL-013/Hinge",
+      "name": "Hinge clock ratio omega/alpha = 1/N (CRY-640, CRY-858)",
+      "eps_formula": "dimensionless multiplier omega/alpha = 1/N",
+      "eps_value": 0.5,
+      "serves_single_eps": true,
+      "note": "Dimensionless Tolman ratio Theta/Theta_inf, not an independent exchange rate; multiplies eps."
+    },
+    {
+      "id": "H-028",
+      "name": "Horizon first law T_H = 1/(8 pi M) (CRY-791, CRY-739, CRY-858)",
+      "eps_formula": "ln(2) / (8 pi M)",
+      "eps_value": 0.02757945001908145,
+      "serves_single_eps": false,
+      "note": "Needs its own eps = ln(2)/(8 pi M) fixed by mass M (at M=1.0, gives 0.027579; matches eps=1.0 only at M=0.027579)."
+    },
+    {
+      "id": "WAL-015/CRY-870",
+      "name": "Weight 1: Tick crowd 1/T_c = ln(alpha/omega) = ln N (CRY-858, CRY-1326, CRY-1397)",
+      "eps_formula": "ln(2) / ln(alpha/omega) = 1 / log2(N)",
+      "eps_value": 1.0,
+      "serves_single_eps": false,
+      "note": "Incompatible with single eps: equals the dimensionless potential 2 phi (inf in flat space, negative for omega > alpha, 1 at omega = 1/3); not a thermal matter temperature."
+    },
+    {
+      "id": "CRY-1370/1376",
+      "name": "Mark heat per bit (E_in / ln 2 vs eps)",
+      "eps_formula": "E_in (if set equal to eps, matches)",
+      "eps_value": 1.0,
+      "serves_single_eps": true,
+      "note": "CRY-1370 showed dS_bits/(dQ/T_1) = T_1 ln 2 / E_in != 1 unless E_in is tuned to eps = T_1 ln 2."
+    }
+  ],
+  "consistency_flat_space_tick_eps": Infinity,
+  "horizon_mass_matching_eps1": 0.02757945001908145
+}

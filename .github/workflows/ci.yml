@@ -31,8 +31,10 @@ env:
 permissions:
   contents: read
 
+# Pull requests: a newer push cancels the older run. Everything else runs at once, so the site is never held up by a
+# Lean build; the Lean builds queue among themselves (job concurrency lean-full), the newest queued one replacing an older.
 concurrency:
-  group: ci-${{ github.ref }}-${{ github.event_name }}
+  group: ${{ github.event_name == 'pull_request' && format('ci-pr-{0}', github.ref) || format('ci-run-{0}', github.run_id) }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -398,6 +400,9 @@ jobs:
     permissions:
       pages: write
       id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

@@ -24,6 +24,7 @@ from typing import Any, Callable, Sequence
 import numpy as np
 from numpy.typing import NDArray
 
+from physics import config
 from physics import e8
 from physics import particles
 from physics.modem import screen
@@ -250,9 +251,21 @@ def test_CRY_NEW_4_pisano_periods():
         assert screen.pisano_period(n) == period
 
 
+def test_cut_and_project_reads_the_ledger_window_and_radius():
+    """The defaults are the ledger's cut_and_project_window and cut_and_project_radius; changing either changes the point set."""
+    w = float(config.get("cut_and_project_window"))
+    r = float(config.get("cut_and_project_radius"))
+    default = screen.cut_and_project(only_a4=True)["xy"]
+    explicit = screen.cut_and_project(window=w, radius=r, only_a4=True)["xy"]
+    assert default.shape == explicit.shape and np.allclose(default, explicit)
+    with config.override(cut_and_project_radius=r / 2.0):
+        smaller = screen.cut_and_project(only_a4=True)["xy"]
+    assert len(smaller) < len(default)
+
+
 def test_CRY_NEW_4_cut_and_project_and_inflation():
     """Cut-and-project on the 72-degree screen V_(5,1) is 10-fold symmetric and inflated by phi under Sigma."""
-    qc = screen.cut_and_project(window=1.0, radius=4.0, only_a4=True)
+    qc = screen.cut_and_project(window=config.get("cut_and_project_window"), radius=4.0, only_a4=True)
     xy = qc["xy"]
     assert len(xy) > 20
 

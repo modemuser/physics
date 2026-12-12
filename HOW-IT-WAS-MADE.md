@@ -94,6 +94,45 @@ others, and above all it is the answer to the obvious worry about AI: machines p
 nothing here asks to be trusted. Every claim says how it is checked: proven in Lean, computed by code anyone can run
 again, done by hand, or put in as an assumption, in the open. The build checks the proofs.
 
+## Why this route, and why me
+
+It began with the rings of two, three and five. I tried everything on them, whole networks of the simplest switches,
+and out of nothing but those switches came a latch, and then memory. When I paired the numbers up symmetrically, a
+ladder presented itself, and I started to climb. On the third or fourth rung I had a choice. I took the usual step at
+first, and only later found the one that made the ladder uniform: at every rung, one more reflection. Climbed that way,
+it leads to E8. I had heard of an E8 theory of everything, and that it had been shown not to work. That made me more
+curious, not less. If an amateur could reach the same structure that quickly, what was wrong with it? The structure, or
+the way it had been used?
+
+So I kept climbing. What is E9, then? E10? I was free to ask because physics did not hold me down. A physicist taking
+one more step asks at once what it does to the universe: one more dimension, and what would that mean? I never asked
+that. Dimensions did not frighten me; I had always pictured the fields as one large object with many dimensions, and in
+a way that is right, for at every point of our space-time there is an E8 at right angles to it. I climbed without fear
+of heights, far past E8, until I found where the ladder stops behaving, where our own place on it is, and where the
+building blocks of our world sit. My naivety and my training as an engineer together made moves that felt natural to
+me, and that many physicists would find unphysical and not worth the bother.
+
+And the higher I climbed, the more one question nagged at me: this cannot be that easy. Why was I seeing the standard
+model after a few ticks? Was I imagining things? Was my AI agent making it up? The first rungs had been built in quick
+code I never read, and everything worked as if by a miracle, which is exactly what made me suspicious. I did two
+things about it. I looked over the fence, at everyone who had walked near this ground, because if an amateur gets here
+this quickly, others must have been here before. They had. Someone had tried to fit everything into E8 and been shown
+it cannot work that way. Others had climbed the same ladder above E8, starting from gravity and strings and bringing
+space-time with them. Some had asked whether the quantum world runs on a simple machine underneath; others had found the
+standard model hiding in a small piece of algebra. Each of them holds a piece of what I found. None of them, as far as
+I can see, started in E8 with nothing but whole numbers and simply kept climbing.
+
+The other thing I did was move to proofs, written in a language where a computer checks every step, to show myself I
+was not seeing things. It held up remarkably well. That first crystal of proofs grew further than I had ever imagined,
+and in it I saw all of physics: not separate laws for particles, for black holes, for heat and information and the
+quantum, but one structure, the one I had glimpsed at the start, crystallised around ticks and bits. Then I saw that the
+crystal was dirty. Known laws had been written into it and the rest grown around them, and that is cheating: the simple
+idea has to carry everything. So I grew it again from scratch, careful to let nothing in from outside. It comes
+remarkably far. Under the periodic table, under the atom, under nuclear decay, I now see the same structure, and we are
+not tuning numbers but building it well enough that it gives them. Some of it surprised me. I did not want other worlds
+in the picture, but the mathematics kept pointing at them, and their overlap gives a share of dark matter close to the
+one we measure.
+
 ## What I take from it
 
 I think I saw something about learning. The ideas at the root of this are simple enough to explain to a pupil. What

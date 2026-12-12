@@ -1,0 +1,52 @@
+"""Tests for physics.membrane: the tick's steady part and three sub-screens (run 2297).
+Run: .venv/bin/python -m physics.tests.test_membrane
+"""
+from __future__ import annotations
+
+from fractions import Fraction
+
+import numpy as np
+
+from .. import feynman, membrane
+from ..e8 import ROOTS
+from ..labels import tick_frame_label
+from ..tick import day_sum, rings
+
+SLOW: list[str] = ["test_carrier_days_add_up"]
+
+
+def test_ramanujan_sums() -> None:
+    assert [membrane.ramanujan(3, t) for t in range(6)] == [2, -1, -1, 2, -1, -1]
+    assert [membrane.ramanujan(5, t) for t in range(6)] == [4, -1, -1, -1, -1, 4]
+    assert all(sum(membrane.ramanujan(d, t) for d in membrane.DIVISORS_30) == (30 if t % 30 == 0 else 0) for t in range(60))
+
+
+def test_ranks() -> None:
+    assert [membrane.rank(d) for d in membrane.CARRIERS] == [1, 1, 2, 4]
+
+
+def test_brightness_adds_to_two_and_steady_is_day_sum() -> None:
+    for a in ROOTS:
+        b = membrane.brightness(a)
+        assert sum(b.values()) == 2
+        assert b[1] == Fraction(day_sum(a) ** 2, 30)
+
+
+def test_period_is_ring_length() -> None:
+    length = {r: len(ring) for ring in rings() for r in ring}
+    assert all(membrane.period(a) == length[a] for a in ROOTS)
+
+
+def test_carrier_days_add_up() -> None:
+    vac = [r for r in ROOTS if tick_frame_label(r).kind in ("L", "Lbar") and tick_frame_label(r).charge == 0]
+    M = feynman.corner_matrix(vac, True)
+    perm = feynman.tick_perm()
+    total = sum((membrane.carrier_day(M, perm, d) for d in membrane.DIVISORS_30), np.zeros_like(M))
+    assert np.array_equal(total, 30 * M)
+
+
+if __name__ == "__main__":
+    for name, f in list(globals().items()):
+        if name.startswith("test_") and callable(f):
+            f()
+            print("ok", name)

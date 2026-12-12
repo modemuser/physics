@@ -24,3 +24,4 @@ right angles to the whole complement, one stack); a body uses two or more links,
 sees one stack a link: four E8s at its place. Nothing in the machine needs to hold four E8s; the count of stacks is
 how a thing reads the one complement. This agrees with: a photon is one frame of E9 until it meets; matter spans at
 least two places; run 2304's one frame light-like, four frames body-like.
+- Related, proven before (CRY-853, SpaceTime/FourCopiesAndFourLinks): the four copies inside E8 and the four links of E12 have one Gram matrix, one tetrahedron: a third face of the same mirror.

@@ -113,7 +113,7 @@ def _make_defaults() -> dict[str, Setting]:
             value=1.0 / 137.035999084,
             meaning="Put-in fine-structure constant alpha (1/137.036); scale is ratios only, observer ruler is a_B",
             kind="put in",
-            used_by=("matter.atom.net_atom", "matter.atom.net_atom_states", "matter.hydrogen.MinimalAtom", "matter.hydrogen.scale_ratio_audit"),
+            used_by=("light.coupling.alpha_guide", "matter.hydrogen.MinimalAtom", "matter.hydrogen.scale_ratio_audit"),
         ),
         Setting(
             name="mass_ratio_mp_me",
@@ -132,7 +132,7 @@ def _make_defaults() -> dict[str, Setting]:
             },
             meaning="Textbook Coulomb attraction flagged put in on the observer side, using alpha_em, mass_ratio_mp_me, and ruler a_B",
             kind="put in",
-            used_by=("matter.atom.net_atom", "matter.atom.net_atom_states", "matter.hydrogen.MinimalAtom"),
+            used_by=("matter.atom.net_atom", "matter.atom.net_atom_raw", "matter.atom.net_atom_states", "matter.atom.net_hamiltonian", "matter.hydrogen.MinimalAtom"),
         ),
         Setting(
             name="electric_coupling",
@@ -375,8 +375,10 @@ def _make_defaults() -> dict[str, Setting]:
                 "quantum.thread.machine",
                 "quantum.thread.observer",
                 "matter.feynman_kac.fk_propagate_exact",
-                "matter.manybody.helium_exchange_splittings",
-                "matter.manybody.lithium_three_walker",
+                "matter.feynman_kac.wick_rotation_check",
+                "matter.feynman_kac._run_signed_fk_from_seed",
+                "matter.feynman_kac._propagate_2e_sector",
+                "matter.manybody.core_cusp_table",
             ),
         ),
         Setting(
@@ -391,14 +393,14 @@ def _make_defaults() -> dict[str, Setting]:
             value="places counted in the machine's order, (x, y, z) -> (x mod L) L^2 + (y mod L) L + (z mod L)",
             meaning="The order in which each place's parity (its hand) is carried past the earlier places, making modes at different places anticommute (run 2323); any order gives the same amplitudes (test_fermions)",
             kind="put in",
-            used_by=("quantum.fermions.machine_order",),
+            used_by=("quantum.fermions.machine_order",),  # structural: embodied in the code's counting order, not read as a value
         ),
         Setting(
             name="observer_directions_continuous",
             value="a reading is not below nothing in every direction, not only on the lattice's lines",
             meaning="The observer's directions are continuous (angles are the observer's, the stage is counted); with it a reading certain on a state psi is psi psi^T, the Born rule (run 2328). On the lattice's lines alone the gap narrows over shells 1 to 3 (1/2, 1/(2 sqrt3), sqrt3/10) and does not close; the same premise as CRY-2030/2039",
             kind="put in",
-            used_by=("quantum.born.certainty_gap",),
+            used_by=("quantum.born.certainty_gap",),  # structural: embodied in the continuum (basis-free) maximum, not read as a value
         ),
         # ---- Borrowed & Found Law Ledger ----
         Setting(

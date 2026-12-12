@@ -34,6 +34,7 @@ from fractions import Fraction
 import numpy as np
 from numpy.typing import NDArray
 
+from physics import config
 from physics.matter import atom
 from physics import e8
 from physics.modem import screen
@@ -61,8 +62,9 @@ def apply_h(net: atom.NetHamiltonian, psi: Vec) -> Vec:
     return (re + 1j * im).astype(np.complex128)
 
 
-def step(net: atom.NetHamiltonian, z: complex, psi: Vec, krylov: int = 30) -> Vec:
-    """U(z) psi = exp(-z H) psi, by a Lanczos (Krylov) step with full reorthogonalization."""
+def step(net: atom.NetHamiltonian, z: complex, psi: Vec, krylov: int | None = None) -> Vec:
+    """U(z) psi = exp(-z H) psi, by a Lanczos (Krylov) step with full reorthogonalization (dimension: config thread_krylov)."""
+    krylov = int(config.get("thread_krylov")) if krylov is None else int(krylov)
     n = psi.shape[0]
     beta0 = norm(psi)
     if beta0 == 0.0:
@@ -147,7 +149,7 @@ def machine(
     start: Vec,
     tau: float = 400.0,
     dtau: float = 5.0,
-    krylov: int = 30,
+    krylov: int | None = None,
     sign: int | None = None,
 ) -> Settled:
     """theta = 0: run the thread in real time from `start` and let it settle (Feynman-Kac, the walkers' mean).
@@ -171,7 +173,7 @@ def machine(
 
 
 def observer(
-    net: atom.NetHamiltonian, start: Vec, tune_to: float, t_total: float = 400.0, dt: float = 2.0, krylov: int = 30
+    net: atom.NetHamiltonian, start: Vec, tune_to: float, t_total: float = 400.0, dt: float = 2.0, krylov: int | None = None
 ) -> Vec:
     """theta = pi/2: record the stream psi(t) = U(i t) start, demodulate it at frequency tune_to (Hann window); normalized."""
     n_steps = int(round(t_total / dt))

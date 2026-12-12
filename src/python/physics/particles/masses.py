@@ -33,8 +33,8 @@ RING = 5
 
 
 def _w(tick: NDArray[np.int64] | None = None) -> NDArray[np.float64]:
-    """The tick as a 240 x 240 matrix: the plain permutation (None) or a given signed tick (feynman.signed_tick)."""
-    return tick_operator(feynman.tick_perm() if tick is None else tick).astype(float)
+    """The tick on root vectors as a 240 x 240 matrix: the lifted tick (feynman.tick()) unless one is given."""
+    return tick_operator(feynman.tick() if tick is None else tick).astype(float)
 
 
 def ring_shift(root: Root) -> tuple[str, int] | None:
@@ -51,7 +51,7 @@ def ring_shift(root: Root) -> tuple[str, int] | None:
 
 def day(M: NDArray[np.int64], delta: float = 0.0, carrier: int = 1,
         tick: NDArray[np.int64] | None = None) -> NDArray[np.complex128]:
-    """D(delta) = sum_t c_d(t) e^(i delta t) W^-t M W^t on the 240 roots (W the plain or the signed tick)."""
+    """D(delta) = sum_t c_d(t) e^(i delta t) W^-t M W^t on the 240 roots (W the lifted tick unless one is given)."""
     Wm = _w(tick)
     A, Ainv = np.eye(len(ROOTS)), np.eye(len(ROOTS))
     out = np.zeros((len(ROOTS), len(ROOTS)), dtype=complex)
@@ -119,6 +119,11 @@ def masses_by_mode(D: NDArray[np.complex128], rows: Sequence[P.Particle], cols: 
     if abs(leak) > 1e-6 * max(1.0, np.linalg.norm(B) ** 2):
         raise ValueError(f"the table mixes ring modes (|leak| = {leak:.3g}): D does not commute with the ring")
     return sorted(out, key=lambda m: -m.m)
+
+
+def standing_higgs_corners() -> NDArray[np.int64]:
+    """The corners of the neutral L, Lbar with the amplitudes the lifted tick carries (run 2313)."""
+    return feynman.standing_corners(standing_higgs())
 
 
 def standing_higgs() -> list[Root]:

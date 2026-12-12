@@ -40,8 +40,8 @@ def test_period_is_ring_length() -> None:
 
 def test_carrier_days_add_up() -> None:
     standing = [p.root for p in particles.all_particles() if p.name in ("L", "Lbar") and p.charge == 0]
-    M = feynman.corner_matrix(standing, True)
-    perm = feynman.tick_perm()
+    M = feynman.standing_corners(standing)
+    perm = feynman.tick()
     total = sum((modulation.carrier_day(M, perm, d) for d in modulation.DIVISORS_30), np.zeros_like(M))
     assert np.array_equal(total, 30 * M)
 
@@ -54,8 +54,9 @@ def test_fisheye_rest_and_edge() -> None:
 
 def test_observer_limits() -> None:
     standing = [p.root for p in particles.all_particles() if p.name in ("L", "Lbar") and p.charge == 0]
-    corners = {h: feynman.corner_matrix([h], True) for h in standing}
-    perm = feynman.tick_perm()
+    _c = feynman.standing_amplitudes(standing, 30, 6)
+    corners = {h: _c[h] * feynman.corner_matrix([h], True) for h in standing}
+    perm = feynman.tick()
     M = sum((m for m in corners.values()), np.zeros((240, 240), dtype=np.int64))
     assert np.allclose(lens.observed_day(corners, perm, lambda h, p: 1.0), 30 * M)
     D1 = modulation.carrier_day(M, perm, 1)
@@ -70,8 +71,8 @@ def test_lowest_harmonics_are_twice_the_carrier() -> None:
 
 def test_focus_limits() -> None:
     standing = [p.root for p in particles.all_particles() if p.name in ("L", "Lbar") and p.charge == 0]
-    M = feynman.corner_matrix(standing, True)
-    perm = feynman.tick_perm()
+    M = feynman.standing_corners(standing)
+    perm = feynman.tick()
     days = {d: modulation.carrier_day(M, perm, d) for d in modulation.DIVISORS_30}
     m = {2: 2, 3: 6, 5: 10}
     assert np.allclose(lens.focused_day(days, 0.0, m), 30 * M)
@@ -97,41 +98,33 @@ def test_interval_law_tools() -> None:
 
 
 def test_zero_modes_in_the_one_label_set() -> None:
-    """Run 2310: the charge -1 leptons (10 L + 5 e), standing roots the neutral L/Lbar and the ring roots: one zero mode of the
-    day, and no carrier lifts it (massless at every depth)."""
-    from physics import particles as P
-    from physics.e8 import INDEX
+    """Runs 2310, 2314 (the lifted tick, amplitudes it carries): the charge -1 leptons (10 L + 5 e) as one table.
+    With the ring's roots standing (alone or with the neutral L, Lbar) the table has full rank: no massless charged
+    lepton (under the unlifted tick run 2310 found one zero mode with both). With the neutral L, Lbar alone: five zero
+    modes on each side (the five L without an e), which no carrier lifts."""
+    from .. import particles as P
+    from ..e8 import INDEX
     ps = P.all_particles()
-    standing = [p.root for p in ps if (p.name in ("L", "Lbar") and p.charge == 0) or p.name == "ring"]
     S = [INDEX[p.root] for p in ps if (p.name == "L" and p.charge == -1) or p.name == "e"]
-    M = feynman.corner_matrix(standing, True); perm = feynman.tick_perm()
+    perm = feynman.tick()
+    higgs = [p.root for p in ps if p.name in ("L", "Lbar") and p.charge == 0]
+    ring = [p.root for p in ps if p.name == "ring"]
+    for standing in (ring, higgs + ring):
+        M = feynman.standing_corners(standing)
+        z = lens.zero_modes({d: modulation.carrier_day(M, perm, d)[np.ix_(S, S)] for d in (1, 2, 3, 5)})
+        assert (z["rank"], z["left"], z["right"]) == (15, 0, 0)
+    M = feynman.standing_corners(higgs)
     z = lens.zero_modes({d: modulation.carrier_day(M, perm, d)[np.ix_(S, S)] for d in (1, 2, 3, 5)})
-    assert (z["rank"], z["left"], z["right"]) == (14, 1, 1)
+    assert (z["rank"], z["left"], z["right"]) == (10, 5, 5)
     assert all(np.allclose(s, 0) for s in z["lift"].values())
 
 
-def test_the_nexus_puts_the_light_electron_where_one_looks() -> None:
-    """Run 2312: the fish-eye centred on an aim; aimed at a neutral L (places {a, b}) the two lightest electron states
-    sit on a and b; with unsigned corners the masses do not depend on which ring place is looked at (W^6 aims agree)."""
-    from ..e8 import INDEX
+def test_the_nexus_fisheye_centred_on_the_aim() -> None:
+    """Run 2312: the fish-eye centred on an aim is 4 at the aim and the plain fish-eye without one."""
     from ..particles import masses as MS
     from ..modem import lens as LN
     H = MS.standing_higgs()
     assert LN.fisheye_at(H[0], 5, H[0]) == 4 and LN.fisheye_at(H[0], 5, None) == LN.fisheye(H[0], 5)
-    perm = feynman.tick_perm()
-    e = MS.select(lambda p: p.name == "e")
-    L = MS.select(lambda p: p.name == "L" and p.charge == -1)
-    place = [p.places[0] for p in e]
-    signed = {h: feynman.corner_matrix([h], True).astype(float) for h in H}
-    for h0 in [h for h in H if particles.particle(h).name == "L"][:2]:
-        U, s, _ = np.linalg.svd(MS.block(LN.observed_day(signed, perm, LN.aimed(h0, (5,))), e, L))
-        assert {place[int(np.argmax(abs(U[:, i])))] for i in (3, 4)} == set(particles.particle(h0).places)
-    plain = {h: feynman.corner_matrix([h], False).astype(float) for h in H}
-    W6 = np.linalg.matrix_power(MS._w(), 6)
-    h0 = H[0]
-    h1 = ROOTS[int(np.argmax(W6[:, INDEX[h0]]))]
-    m0, m1 = (np.linalg.svd(MS.block(LN.observed_day(plain, perm, LN.aimed(h, (5,))), e, L), compute_uv=False) for h in (h0, h1))
-    assert np.allclose(m0, m1)
 
 
 def test_the_nexus_with_the_lifted_tick() -> None:

@@ -20,31 +20,35 @@ def test_the_tick_moves_the_ring_by_one_and_keeps_names() -> None:
 
 
 def test_electron_masses_are_the_ring_modes() -> None:
-    """m^2 = 9 * {2 (k = 0), 15 + 4 phi (|k| = 1), 19 - 4 phi (|k| = 2)}; five L(-1) without a partner, one per mode."""
-    M = F.corner_matrix(MS.standing_higgs(), True)
+    """Runs 2311, 2314: the day's masses carry the ring mode k exactly; the five L(-1) without a partner are one per
+    mode. Under the lifted tick the day on this table is 15 times the bare corners (singular values sqrt10,
+    tan(2pi/5), tan(pi/5)); the unlifted tick gave m^2/9 = 2, 15 + 4 phi, 19 - 4 phi (run 2311)."""
+    M = MS.standing_higgs_corners()
     D = MS.day(M)
     e = MS.select(lambda p: p.name == "e")
     L = MS.select(lambda p: p.name == "L" and p.charge == -1)
     ms = MS.masses_by_mode(D, e, L)
-    want = {0: 18.0, 1: 9 * (15 + 4 * PHI), -1: 9 * (15 + 4 * PHI), 2: 9 * (19 - 4 * PHI), -2: 9 * (19 - 4 * PHI)}
-    massive = [m for m in ms if m.m > 1e-9]
-    assert sorted(m.k_left for m in massive) == [-2, -1, 0, 1, 2]
-    assert all(abs(m.m ** 2 - want[m.k_left]) < 1e-8 for m in massive)
+    assert sorted(m.k_left for m in ms if m.m > 1e-9) == [-2, -1, 0, 1, 2]
     assert sorted(m.k_left for m in ms if m.m <= 1e-9) == [-2, -1, 0, 1, 2]
+    assert np.allclose(MS.block(D, e, L), 15 * MS.block(M.astype(complex), e, L))
 
 
-def test_only_the_five_carrier_mixes_the_ring_modes() -> None:
-    M = F.corner_matrix(MS.standing_higgs(), True)
+def test_every_carrier_keeps_the_ring_modes_and_the_lens_only_scales() -> None:
+    """Run 2314: with the lifted tick and the amplitudes it carries, the corners commute with S^6, so every carrier
+    keeps the ring modes (under the unlifted tick the five-carrier mixed them, run 2311), and the lens at any depth
+    multiplies the electron's masses by one factor: only the aim (the nexus) picks a direction."""
+    from ..modem import lens as LN
+    M = MS.standing_higgs_corners()
     e = MS.select(lambda p: p.name == "e")
     L = MS.select(lambda p: p.name == "L" and p.charge == -1)
-    for d in (1, 2, 3):
-        MS.masses_by_mode(MS.day(M, 0.0, d), e, L)          # raises if the modes mix
-    try:
-        MS.masses_by_mode(MS.day(M, 0.0, 5), e, L)
-        raise AssertionError("the five-carrier should mix the ring modes")
-    except ValueError:
-        pass
-
+    days = {d: MS.day(M, 0.0, d).real for d in (1, 2, 3, 5, 6, 10, 15, 30)}
+    for d in (1, 2, 3, 5):
+        MS.masses_by_mode(days[d], e, L)                     # raises if the modes mix
+    base = np.linalg.svd(MS.block(days[1], e, L), compute_uv=False)
+    for y in (0.2, math.log(2) / 2, 1.0):
+        Dy = sum(np.prod([LN.focus_weight(p, y) for p in LN.primes_of(d)]) * days[d] for d in days)
+        s = np.linalg.svd(MS.block(Dy, e, L), compute_uv=False)
+        assert np.allclose(s / s[0], base / base[0])
 
 
 def test_the_tick_lifted_to_the_signs() -> None:
@@ -76,9 +80,8 @@ def test_lifted_masses_closed_form_and_su5_relation() -> None:
     15 tan(pi/5) (|k| = 1), 15 tan(2 pi/5) (|k| = 2); the down quark's masses are the electron's, once per colour
     (minimal SU(5): m_d = m_e); the up quark has the same |k| = 1, 2 masses and a massless k = 0 mode."""
     from fractions import Fraction as Fr
-    S = F.signed_tick(30)
-    c = F.standing_amplitudes(MS.standing_higgs(), 30, 6)
-    D = MS.day(F.corner_matrix_with(c), tick=S)
+    S = F.tick()
+    D = MS.day(MS.standing_higgs_corners())
     e = MS.select(lambda p: p.name == "e")
     L = MS.select(lambda p: p.name == "L" and p.charge == -1)
     want = {0: 15 * math.sqrt(10), 1: 15 * math.tan(math.pi / 5), 2: 15 * math.tan(2 * math.pi / 5)}
@@ -94,6 +97,6 @@ def test_lifted_masses_closed_form_and_su5_relation() -> None:
 
 if __name__ == "__main__":
     for n in ("test_the_tick_moves_the_ring_by_one_and_keeps_names", "test_electron_masses_are_the_ring_modes",
-              "test_only_the_five_carrier_mixes_the_ring_modes", "test_the_tick_lifted_to_the_signs",
+              "test_every_carrier_keeps_the_ring_modes_and_the_lens_only_scales", "test_the_tick_lifted_to_the_signs",
               "test_lifted_masses_closed_form_and_su5_relation"):
         globals()[n](); print("ok", n)

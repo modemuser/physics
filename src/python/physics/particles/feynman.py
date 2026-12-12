@@ -65,16 +65,18 @@ def corner_matrix(standing: Iterable[Root], signed: bool = True) -> NDArray[np.i
     return M
 
 
-def histories(start: Root, M: NDArray[np.int64], n_ticks: int, k_max: int) -> NDArray[np.int64]:
-    """amp[N, k, b]: sum over histories of N ticks with k corners from `start` to root b."""
+def histories(start: Root, M: NDArray[np.int64], n_ticks: int, k_max: int, lifted: bool = True) -> NDArray[np.int64]:
+    """amp[N, k, b]: sum over histories of N ticks with k corners from `start` to root b. The tick is lifted to the
+    signs (S E_a = eta(a) E_(Wa), run 2313) unless lifted=False (the unlifted tick of runs 2282 to 2312)."""
     perm = tick_perm()
+    eta = np.array(tick_signs(30) if lifted else (1,) * N_ROOTS, dtype=np.int64)
     v = np.zeros((k_max + 1, N_ROOTS), dtype=np.int64)
     v[0, INDEX[start]] = 1
     out = np.zeros((n_ticks + 1, k_max + 1, N_ROOTS), dtype=np.int64)
     out[0] = v
     for n in range(1, n_ticks + 1):
         w = np.zeros_like(v)
-        w[:, perm] = v
+        w[:, perm] = v * eta[None, :]
         new = w.copy()
         new[1:] += (M @ w[:-1].T).T
         v = new
@@ -82,9 +84,9 @@ def histories(start: Root, M: NDArray[np.int64], n_ticks: int, k_max: int) -> ND
     return out
 
 
-def returns(start: Root, M: NDArray[np.int64], n_ticks: int, k_max: int) -> NDArray[np.int64]:
+def returns(start: Root, M: NDArray[np.int64], n_ticks: int, k_max: int, lifted: bool = True) -> NDArray[np.int64]:
     """A[N, k]: amplitude to come back to `start` after N ticks with k corners."""
-    return histories(start, M, n_ticks, k_max)[:, :, INDEX[start]]
+    return histories(start, M, n_ticks, k_max, lifted)[:, :, INDEX[start]]
 
 
 def theta_bits() -> NDArray[np.int64]:
@@ -94,10 +96,11 @@ def theta_bits() -> NDArray[np.int64]:
 
 
 def histories_stack(start: Root, M: NDArray[np.int64], n_ticks: int, k_max: int,
-                    span: int = 200) -> NDArray[np.int64]:
+                    span: int = 200, lifted: bool = True) -> NDArray[np.int64]:
     """amp[k, n + span, b] after n_ticks: histories on E9's stack (root, level), level -= <a, theta> before each tick,
     a corner with a standing root at level 0 keeps the level."""
     perm, g = tick_perm(), theta_bits()
+    eta = np.array(tick_signs(30) if lifted else (1,) * N_ROOTS, dtype=np.int64)
     v = np.zeros((k_max + 1, 2 * span + 1, N_ROOTS), dtype=np.int64)
     v[0, span, INDEX[start]] = 1
     for _ in range(n_ticks):
@@ -105,7 +108,7 @@ def histories_stack(start: Root, M: NDArray[np.int64], n_ticks: int, k_max: int,
         for step in np.unique(g):
             idx = np.where(g == step)[0]
             sh = -int(step)
-            src = v[:, :, idx]
+            src = v[:, :, idx] * eta[idx][None, None, :]
             if sh >= 0:
                 w[:, sh:, perm[idx]] += src[:, :2 * span + 1 - sh, :]
             else:
@@ -204,3 +207,14 @@ def standing_amplitudes(standing: Iterable[Root], order: int = 30, power: int = 
 def corner_matrix_with(amplitudes: dict[Root, int], signed: bool = True) -> NDArray[np.int64]:
     """sum_h c_h M_h."""
     return sum((c * corner_matrix([h], signed) for h, c in amplitudes.items()), np.zeros((N_ROOTS, N_ROOTS), dtype=np.int64))
+
+
+def tick() -> NDArray[np.int64]:
+    """The tick on the algebra's root vectors: the lift of order 30 (the one the standing roots force, run 2313).
+    tick_perm() stays the tick on roots as points (where a root goes; labels, bits, counts)."""
+    return signed_tick(30)
+
+
+def standing_corners(standing: Iterable[Root]) -> NDArray[np.int64]:
+    """sum_h c_h M_h with the amplitudes the lifted tick carries (standing_amplitudes): the corners to use with tick()."""
+    return corner_matrix_with(standing_amplitudes(standing, 30, 6))

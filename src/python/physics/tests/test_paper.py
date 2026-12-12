@@ -367,5 +367,25 @@ def main() -> int:
     return 1 if failed else 0
 
 
+
+def test_one_e8_and_four_light_and_body():
+    """Run 2321: each of E12's four null links carries its own stack over the one E8 (delta_j = -n_j, a_0 = delta_j -
+    theta: the Cartan matrix of affine E8 = E9 for every link); a thing using the links with counts a_j >= 0 reads
+    <v, v> = -2 sum_(i<j) a_i a_j: light exactly when one link is used (one E8 at the place), a body when two or more,
+    and all four alike is the observer's time, -12 (four E8s at the place). Two readings of one complement."""
+    from itertools import product
+    from fractions import Fraction
+    from .. import spacetime as S
+    E9 = [[Fraction(x) for x in row] for row in S.cartan(9)]
+    for m in S.link_stacks(12):
+        order = list(range(1, 9)) + [0]
+        assert [[m[i][j] for j in order] for i in order] == E9
+    for a in product(range(3), repeat=4):
+        kind, q = S.link_reading(a)
+        assert q == -2 * sum(a[i] * a[j] for i in range(4) for j in range(i + 1, 4))
+        used = sum(1 for x in a if x)
+        assert kind == ("light" if used == 1 else "body" if used >= 2 else "light")
+    assert S.link_reading((1, 1, 1, 1)) == ("body", -12) and S.observer_time(12)[1] == -12
+
 if __name__ == "__main__":
     sys.exit(main())

@@ -192,3 +192,28 @@ def stages_of_our_kind(k: int = 8, m: int = 4) -> int:
     """Stages of our kind (m links) among k links: one for each choice of m of them, C(8,4) = 70 at E16 [C CRY-899]."""
     from math import comb
     return comb(k, m)
+
+
+# -- One E8 and four: light and body as two readings of one complement (run 2321) -------------------------------------
+
+def link_stacks(n: int = 12) -> list[list[list[Fraction]]]:
+    """Each null link carries its own stack over the one E8: with delta_j = -n_j (null, orthogonal to E8) and
+    a_0 = delta_j - theta, the roots a_0, a_1..a_8 have the Cartan matrix of affine E8 (E9). Returns the n - 8 matrices."""
+    theta = tuple(d - (1 if i == 8 else 0) for i, d in enumerate(delta(n)))
+    simple = [tuple(1 if k == i else 0 for k in range(n)) for i in range(8)]
+    out: list[list[list[Fraction]]] = []
+    for link in null_links(n):
+        a0 = tuple(-x - t for x, t in zip(link, theta))
+        basis = [a0] + simple
+        out.append([[form(n, u, v) for v in basis] for u in basis])
+    return out
+
+
+def link_reading(counts: Sequence[int | Fraction], n: int = 12) -> tuple[str, Fraction]:
+    """How a thing that uses the links with the given counts reads: <v, v> for v = sum a_j n_j (= -2 sum_(i<j) a_i a_j),
+    'light' when zero, 'body' when negative, 'space' when positive. One link: light (one E8 at the place); all four
+    alike: a body at rest along the observer's time (four E8s at the place, one a link)."""
+    links = null_links(n)
+    v = [sum((Fraction(a) * x[k] for a, x in zip(counts, links)), Fraction(0)) for k in range(n)]
+    q = form(n, v, v)
+    return ("light" if q == 0 else "body" if q < 0 else "space"), q

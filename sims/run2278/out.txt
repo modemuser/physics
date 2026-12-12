@@ -1,0 +1,25 @@
+=== RUN 2278: PAULI FROM THE HOP (TWO-WALKER EXCHANGE PHASE) ===
+
+1. Commuting C4y half-turn exchange U_half = R^2 tensor R^2 and E_y = SWAP_int @ U_half:
+  C4y commutation errors: {'hop8': 2.220446049250313e-16, 'V_L': 4.440892098500626e-16, 'W16': 4.440892098500626e-16}
+  [hop8] dim=8 R^4=-1 (err=4.44e-16) | same-state <u,u|U_half|u,u> in [-1.000000, -1.000000] (max_im=6.08e-32) | all pairs=[-1.0, 1.0] | E_y counts (-1: 36, +1: 28)
+  [V_L] dim=8 R^4=+1 (err=8.88e-16) | same-state <u,u|U_half|u,u> in [+1.000000, +1.000000] (max_im=4.93e-32) | all pairs=[-1.0, 1.0] | E_y counts (-1: 28, +1: 36)
+  [W16] dim=16 R^4=+1 (err=1.11e-15) | same-state <u,u|U_half|u,u> in [+1.000000, +1.000000] (max_im=5.55e-17) | all pairs=[-1.0, 1.0] | E_y counts (-1: 120, +1: 136)
+
+2. Real-space BCC link-projector closed loops (xz-plane):
+  Fourier recon errs: hop8=5.72e-17, V_L=1.14e-16
+  4-step loop hop8: {'norm': 0.08838834764831845, 'trace_abs': 0.125, 'trace_phase_over_pi': 1.0, 'nonzero_eig_count': 2, 'nonzero_eig_mags': [0.0625, 0.0625], 'nonzero_eig_phases_over_pi': [1.0, 1.0]}
+  4-step loop V_L : {'norm': 0.05412658773652741, 'trace_abs': 0.02734375, 'trace_phase_over_pi': 1.0, 'nonzero_eig_count': 3, 'nonzero_eig_mags': [0.01009424, 0.01943986, 0.01943986], 'nonzero_eig_phases_over_pi': [-0.0, -0.913045, 0.913045]}
+  8-step loop hop8: {'norm': 0.0, 'trace_abs': 0.0, 'trace_phase_over_pi': None, 'nonzero_eig_count': 0, 'nonzero_eig_mags': [], 'nonzero_eig_phases_over_pi': []}
+  8-step loop V_L : {'norm': 0.0010935347208965403, 'trace_abs': 0.0007476806640625, 'trace_phase_over_pi': 0.0, 'nonzero_eig_count': 3, 'nonzero_eig_mags': [0.00037791, 0.00037791, 0.00010189], 'nonzero_eig_phases_over_pi': [-0.173911, 0.173911, 0.0]}
+  2-walker semicircle norms: hop8=0.125000, V_L=0.125000
+
+3. Momentum-space Berry / Wilczek-Zee holonomy (q_y=0 circle, r_q=0.2, N=128):
+  hop8 positive-freq band: {'band_dim': 4, 'holonomy_eigenphases_over_pi': [-1.0, -1.0, 1.0, 1.0], 'det_phase_over_pi': -0.0}
+  V_L  positive-freq band: {'band_dim': 3, 'holonomy_eigenphases_over_pi': [-0.997478, 0.0, 0.997478], 'det_phase_over_pi': 0.0}
+  V_L  omega-only branch : {'band_dim': 1, 'holonomy_eigenphases_over_pi': [0.022054], 'det_phase_over_pi': 0.022054}
+
+4. Config proposal (NOT applied):
+Proposed update for law_pauli_antisymmetry in physics.config (NOT applied):
+  Keep kind='borrowed' for full multi-walker swap antisymmetry on V_L/W16 and manybody, while recording the hop-level finding in to_find:
+  'On hop8 alone (without S8), two identical C4y-eigenstates exchanged by half-turns pick up R_hop^2 tensor R_hop^2 = -1 identically (run 2278), whereas S8 couples the right factor R_x so D_8^2 tensor D_8^2 = +1 on V_L and D_16^2 tensor D_16^2 = +1 on W16; full exchange antisymmetry remains borrowed until second-factor projection (CRY-785) and dynamical two-walker transport are derived.'

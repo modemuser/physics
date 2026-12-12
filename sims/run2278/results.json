@@ -1,0 +1,224 @@
+{
+  "half_turn_exchange": {
+    "comm_errs": {
+      "hop8": 2.220446049250313e-16,
+      "V_L": 4.440892098500626e-16,
+      "W16": 4.440892098500626e-16
+    },
+    "hop8": {
+      "name": "hop8",
+      "dim": 8,
+      "R4_sign_vs_I": "-1",
+      "R4_err": 4.440892098500626e-16,
+      "R_eigenphases_over_pi": [
+        -0.75,
+        -0.75,
+        -0.25,
+        -0.25,
+        0.25,
+        0.25,
+        0.75,
+        0.75
+      ],
+      "R2_eigenvalues": [
+        "-0+1j",
+        "+0+1j",
+        "-0-1j",
+        "-0-1j",
+        "-0+1j",
+        "+0+1j",
+        "-0-1j",
+        "+0-1j"
+      ],
+      "same_state_U_half_min": -1.0,
+      "same_state_U_half_max": -1.0,
+      "same_state_U_half_max_imag": 6.07930355227675e-32,
+      "pair_U_half_distinct_real": [
+        -1.0,
+        1.0
+      ],
+      "E_y_minus1_count": 36,
+      "E_y_plus1_count": 28,
+      "E_y_max_imag": 9.531708607825143e-18
+    },
+    "V_L": {
+      "name": "V_L",
+      "dim": 8,
+      "R4_sign_vs_I": "+1",
+      "R4_err": 8.881784197001252e-16,
+      "R_eigenphases_over_pi": [
+        -1.0,
+        -1.0,
+        -0.5,
+        -0.5,
+        0.0,
+        0.0,
+        0.5,
+        0.5
+      ],
+      "R2_eigenvalues": [
+        "+1+0j",
+        "+1+0j",
+        "-1+0j",
+        "-1+0j",
+        "+1-0j",
+        "+1+0j",
+        "-1-0j",
+        "-1-0j"
+      ],
+      "same_state_U_half_min": 1.0,
+      "same_state_U_half_max": 1.0,
+      "same_state_U_half_max_imag": 4.930380657631324e-32,
+      "pair_U_half_distinct_real": [
+        -1.0,
+        1.0
+      ],
+      "E_y_minus1_count": 28,
+      "E_y_plus1_count": 36,
+      "E_y_max_imag": 1.232595164407831e-32
+    },
+    "W16": {
+      "name": "W16",
+      "dim": 16,
+      "R4_sign_vs_I": "+1",
+      "R4_err": 1.1102230246251565e-15,
+      "R_eigenphases_over_pi": [
+        -1.0,
+        -0.5,
+        -0.5,
+        -0.5,
+        -0.5,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "R2_eigenvalues": [
+        "+1+0j",
+        "-1-0j",
+        "-1+0j",
+        "-1+0j",
+        "-1-0j",
+        "+1-0j",
+        "+1-0j",
+        "+1+0j",
+        "+1+0j",
+        "-1-0j",
+        "-1-0j",
+        "-1+0j",
+        "-1-0j",
+        "+1+0j",
+        "+1-0j",
+        "+1+0j"
+      ],
+      "same_state_U_half_min": 1.0,
+      "same_state_U_half_max": 1.0,
+      "same_state_U_half_max_imag": 5.551115123125783e-17,
+      "pair_U_half_distinct_real": [
+        -1.0,
+        1.0
+      ],
+      "E_y_minus1_count": 120,
+      "E_y_plus1_count": 136,
+      "E_y_max_imag": 3.885780586188048e-16
+    }
+  },
+  "real_space_loops": {
+    "fourier_recon_err_hop8": 5.721958498152797e-17,
+    "fourier_recon_err_vl": 1.1443916996305594e-16,
+    "loop_4_hop8": {
+      "norm": 0.08838834764831845,
+      "trace_abs": 0.125,
+      "trace_phase_over_pi": 1.0,
+      "nonzero_eig_count": 2,
+      "nonzero_eig_mags": [
+        0.0625,
+        0.0625
+      ],
+      "nonzero_eig_phases_over_pi": [
+        1.0,
+        1.0
+      ]
+    },
+    "loop_4_vl": {
+      "norm": 0.05412658773652741,
+      "trace_abs": 0.02734375,
+      "trace_phase_over_pi": 1.0,
+      "nonzero_eig_count": 3,
+      "nonzero_eig_mags": [
+        0.01009424,
+        0.01943986,
+        0.01943986
+      ],
+      "nonzero_eig_phases_over_pi": [
+        -0.0,
+        -0.913045,
+        0.913045
+      ]
+    },
+    "loop_8_hop8": {
+      "norm": 0.0,
+      "trace_abs": 0.0,
+      "trace_phase_over_pi": null,
+      "nonzero_eig_count": 0,
+      "nonzero_eig_mags": [],
+      "nonzero_eig_phases_over_pi": []
+    },
+    "loop_8_vl": {
+      "norm": 0.0010935347208965403,
+      "trace_abs": 0.0007476806640625,
+      "trace_phase_over_pi": 0.0,
+      "nonzero_eig_count": 3,
+      "nonzero_eig_mags": [
+        0.00037791,
+        0.00037791,
+        0.00010189
+      ],
+      "nonzero_eig_phases_over_pi": [
+        -0.173911,
+        0.173911,
+        0.0
+      ]
+    },
+    "semicircle_hop8_norm": 0.125,
+    "semicircle_vl_norm": 0.125
+  },
+  "momentum_berry": {
+    "r_q": 0.2,
+    "n_steps": 128,
+    "hop8_pos_freq": {
+      "band_dim": 4,
+      "holonomy_eigenphases_over_pi": [
+        -1.0,
+        -1.0,
+        1.0,
+        1.0
+      ],
+      "det_phase_over_pi": -0.0
+    },
+    "V_L_pos_freq": {
+      "band_dim": 3,
+      "holonomy_eigenphases_over_pi": [
+        -0.997478,
+        0.0,
+        0.997478
+      ],
+      "det_phase_over_pi": 0.0
+    },
+    "V_L_omega_branch": {
+      "band_dim": 1,
+      "holonomy_eigenphases_over_pi": [
+        0.022054
+      ],
+      "det_phase_over_pi": 0.022054
+    }
+  },
+  "config_proposal": "Proposed update for law_pauli_antisymmetry in physics.config (NOT applied):\n  Keep kind='borrowed' for full multi-walker swap antisymmetry on V_L/W16 and manybody, while recording the hop-level finding in to_find:\n  'On hop8 alone (without S8), two identical C4y-eigenstates exchanged by half-turns pick up R_hop^2 tensor R_hop^2 = -1 identically (run 2278), whereas S8 couples the right factor R_x so D_8^2 tensor D_8^2 = +1 on V_L and D_16^2 tensor D_16^2 = +1 on W16; full exchange antisymmetry remains borrowed until second-factor projection (CRY-785) and dynamical two-walker transport are derived.'"
+}

@@ -84,6 +84,30 @@ def test_observer_depth_is_a_given_setting() -> None:
     assert s.kind == "given" and abs(1 / np.cosh(s.value) ** 2 - 8 / 9) < 1e-12
 
 
+def test_light_state_exact_and_tools() -> None:
+    from fractions import Fraction as Fr
+    from ..labels import old_label as O
+    from ..hinge import from_counts, alpha_omega_from_u, clock, ruler
+    vac = [r for r in ROOTS if O(r).kind == "Higgs_10_6" and O(r).charge == 0]
+    left = [r for g in (1, 2, 3, 4) for r in ROOTS if O(r).kind == "e" and O(r).generation == g]
+    right = [r for g in (1, 2, 3, 4) for r in ROOTS if O(r).kind == "-e^c" and O(r).generation == -g]
+    M = feynman.corner_matrix(vac, True); perm = feynman.tick_perm()
+    from ..e8 import INDEX
+    ri, ci = [INDEX[b] for b in right], [INDEX[a] for a in left]
+    days = {d: membrane.carrier_day(M, perm, d)[np.ix_(ri, ci)] for d in membrane.DIVISORS_30}
+    v, w, c2 = membrane.light_state(days[1], days[2])
+    assert c2 == membrane.LIGHT_MASS_C2 == Fr(242, 5)
+    assert v[0] == 0 and v[2] == 0 and v[1] == -v[3]            # copies 2 and 4 crosswise
+    for y in (8.0, 10.0):                                        # the full focus agrees to first order
+        s = membrane.observer_masses(days, y)[-1]
+        assert abs(s / membrane.light_mass(float(np.tanh(y))) - 1) < 1e-3
+    for u in (Fr(1, 3), Fr(3, 5), Fr(99, 101)):                  # interval = 4 alpha omega = N psi^2
+        a, o = alpha_omega_from_u(u)
+        assert 1 - u * u == 4 * a * o == clock(u) * ruler(u)
+        assert membrane.light_mass_squared_from_shares(a, o) == c2 * (1 - u * u) ** 2
+    assert abs(membrane.light_mass_from_counts(1, 2) - membrane.light_mass(Fr(1, 3))) < 1e-12
+
+
 if __name__ == "__main__":
     for name, f in list(globals().items()):
         if name.startswith("test_") and callable(f):

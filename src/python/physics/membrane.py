@@ -217,3 +217,69 @@ def observer_masses(carrier_days: dict[int, NDArray[np.int64]], y: float | None 
     from . import config
     depth = float(config.get("observer_depth")) if y is None else y
     return np.linalg.svd(focused_day(carrier_days, depth, {2: 2, 3: 6, 5: 10}), compute_uv=False)
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# The light state (run 2299, made a tool in run 2301). The day D_1 has one zero mode on the electron's copies (old
+# labels): left (e_4 - e_2)/sqrt2, right (-1, -1, 3, 3)/sqrt20 on -e^c. Seen through the focus it is lifted first by
+# the two-carrier, whose weight is sech^2 y = 1 - u^2, so to first order
+#     m_light = c (1 - u^2) = 4 c alpha omega = c N psi^2,    c^2 = (u^T D_2 v)^2 / (|u|^2 |v|^2) = 242/5,
+# i.e. c times the modem's interval (hinge.Hinge.interval), and alpha omega is the two streams' meeting share
+# (EIN-122): the light state's mass is a rate of meetings, linear in the rarer stream (BOD-012, CRY-1185).
+# Exact: c^2 (Fractions). First order only: the full lightest singular value differs by O(sech^4 y).
+
+def _null_vector(A: list[list[Fraction]]) -> list[Fraction]:
+    """One rational vector spanning the kernel of A (rank n - 1 assumed), by Gauss-Jordan elimination."""
+    m = [row[:] for row in A]; n = len(m[0]); piv: list[int] = []; r = 0
+    for c in range(n):
+        p = next((i for i in range(r, len(m)) if m[i][c] != 0), None)
+        if p is None:
+            continue
+        m[r], m[p] = m[p], m[r]; m[r] = [x / m[r][c] for x in m[r]]
+        for i in range(len(m)):
+            if i != r and m[i][c] != 0:
+                m[i] = [a - m[i][c] * b for a, b in zip(m[i], m[r])]
+        piv.append(c); r += 1
+    free = [c for c in range(n) if c not in piv]
+    if len(free) != 1:
+        raise ValueError(f"kernel has dimension {len(free)}, expected 1")
+    v = [Fraction(0)] * n; v[free[0]] = Fraction(1)
+    for i, c in enumerate(piv):
+        v[c] = -m[i][free[0]]
+    return v
+
+
+def light_state(D1: NDArray[np.int64], D2: NDArray[np.int64]) -> tuple[list[Fraction], list[Fraction], Fraction]:
+    """Exact: the day's zero modes (right v: D1 v = 0; left w: w^T D1 = 0) and c^2 = (w^T D2 v)^2 / (|w|^2 |v|^2)."""
+    A = [[Fraction(int(x)) for x in row] for row in D1]
+    v = _null_vector(A); w = _null_vector([list(col) for col in zip(*A)])
+    num = sum(w[i] * int(D2[i][j]) * v[j] for i in range(len(w)) for j in range(len(v)))
+    return v, w, num * num / (sum(x * x for x in w) * sum(x * x for x in v))
+
+
+LIGHT_MASS_C2 = Fraction(242, 5)   # c^2 for the electron's copies, old labels (checked by light_state in the tests)
+
+
+def light_mass(u: float | Fraction, c2: Fraction = LIGHT_MASS_C2) -> float:
+    """m_light = c (1 - u^2), u = tanh y the observer's depth on the lens (first order in sech^2 y)."""
+    return float(c2) ** 0.5 * float(1 - Fraction(u) * Fraction(u)) if isinstance(u, Fraction) else float(c2) ** 0.5 * (1 - u * u)
+
+
+def light_mass_squared_from_shares(alpha: Fraction, omega: Fraction, c2: Fraction = LIGHT_MASS_C2) -> Fraction:
+    """Exact: m_light^2 = c^2 (4 alpha omega)^2, the observer's shares (alpha + omega = 1)."""
+    if alpha + omega != 1:
+        raise ValueError("shares must add to one")
+    return c2 * (4 * alpha * omega) ** 2
+
+
+def light_mass_from_counts(E: int, Q: int, c2: Fraction = LIGHT_MASS_C2) -> float:
+    """m_light from the modem's two counts: c times hinge.from_counts(E, Q).interval."""
+    from .hinge import from_counts
+    return float(c2) ** 0.5 * float(from_counts(E, Q).interval)
+
+
+def light_mass_in_field(M: Fraction, rho: Fraction, c2: Fraction = LIGHT_MASS_C2) -> float:
+    """m_light at isotropic radius rho of a mass M, the observer's shares there (gravity.shares, u = M/(2 rho))."""
+    from .gravity import shares
+    a, w = shares(Fraction(M), Fraction(rho))
+    return float(light_mass_squared_from_shares(a, w, c2)) ** 0.5

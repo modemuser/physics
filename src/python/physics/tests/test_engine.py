@@ -15,6 +15,9 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))
 from physics import engine as E
 
 REF: Any = np.load(os.path.join(ROOT, 'sims', 'run2139', 'hop_paths.npz'))
+# The quark of the held-pair tests: the root the old labels called u of copy 1; in physics.particles it is a Qbar at
+# ring place 4 (charge 1/3, a left anti-down), not a u.  Kept as the same root so the exact numbers stand.
+QUARK: int = next(i for i in E.roots_of('Qbar', (4,)) if tuple(int(v) for v in E.R[i]) == (0, 1, 0, 1, 1, 1, 0, 0))
 
 
 def source(L: int = 64, layout: str = 'i') -> E.Plate:
@@ -148,7 +151,7 @@ def test_bit_driven_mirror_ticks_and_is_reversible():
 
 
 def test_an_electron_is_one_root():
-    e, p = E.roots_of('e', 1), E.roots_of('-e', -1)
+    e, p = E.roots_of('e', (0,)), E.roots_of('e^c', (0,))
     assert len(e) == 1 and len(p) == 1 and E.NEG[e[0]] == p[0]
 
 
@@ -186,7 +189,7 @@ def test_meetings_on_an_empty_plate_are_reversible():
 def test_the_log_and_history_follow_the_plate_both_ways():
     p = E.Plate(64, 'ii')
     p.meet = p.track = True
-    e = E.roots_of('e', 1)[0]
+    e = E.roots_of('e', (0,))[0]
     x = int([i for i in np.nonzero(E.PROD[e] == -1)[0] if E.SIGMA[i] == -1][0])
     for root, centre in ((e, (32, 32)), (x, (20, 20))):
         k0 = len(p.root); p.add_disc(centre, 4, per_pixel=1); p.root[k0:] = root
@@ -205,7 +208,7 @@ def test_the_log_and_history_follow_the_plate_both_ways():
 def test_passing_the_bit_keeps_every_additive_count_and_is_reversible():
     p = E.Plate(64, 'ii')
     p.meet, p.track = 'pass', True
-    e = E.roots_of('e', 1)[0]
+    e = E.roots_of('e', (0,))[0]
     for root in (e, int(E.NEG[e])):                       # an electron and a positron on every pixel of a disc
         k0 = len(p.root); p.add_disc((32, 32), 5, per_pixel=1); p.root[k0:] = root
     c0, r0 = p.c.copy(), p.root.copy()
@@ -222,7 +225,7 @@ def test_passing_the_bit_keeps_every_additive_count_and_is_reversible():
 def test_annihilation_to_light_is_one_event_and_comes_back():
     p = E.Plate(64, 'ii')
     p.meet, p.track = 'light', True
-    e = E.roots_of('e', 1)[0]
+    e = E.roots_of('e', (0,))[0]
     for root in (e, int(E.NEG[e])):                       # a pair on each pixel of a line across the light's way
         for k in range(-6, 7):
             p.add((32 + k, 32 - k), root)
@@ -243,7 +246,7 @@ def test_annihilation_to_light_is_one_event_and_comes_back():
 
 def test_the_period_five_roots_are_the_differences_on_the_electrons_ring():
     assert sorted(np.bincount(E.PURE)[[2, 3, 5]].tolist()) == [2, 6, 20]
-    e = E.roots_of('e', 1)[0]
+    e = E.roots_of('e', (0,))[0]
     ring = [e]
     while int(E.WPERM[ring[-1]]) != e:
         ring.append(int(E.WPERM[ring[-1]]))
@@ -255,7 +258,7 @@ def test_the_period_five_roots_are_the_differences_on_the_electrons_ring():
 def test_an_electron_and_a_late_positron_fuse_and_split_again():
     p = E.Plate(64, 'ii')
     p.meet, p.track = 'fuse', True
-    e = E.roots_of('e', 1)[0]
+    e = E.roots_of('e', (0,))[0]
     for root in (e, int(E.NEG[E.WPERM[e]])):
         k0 = len(p.root); p.add_disc((32, 32), 4, per_pixel=1); p.root[k0:] = root
     n, c0, r0 = len(p.root), p.c.copy(), p.root.copy()
@@ -350,7 +353,7 @@ def test_the_sheet_that_holds():
 
 def test_free_outside_held_inside():
     """The combined rule, exact fractions: the place enters only as its difference from the group's centre, and every
-    tick each state's difference from the group's mean goes to -W^-1 of itself.  An electron and a u quark stay
+    tick each state's difference from the group's mean goes to -W^-1 of itself.  An electron and the quark root QUARK stay
     within half a link for 240 ticks while their centre moves as the mean of the two lone motions; states stay whole
     in halves.  Without the trade the same two part."""
     Li = np.array(E.LOOP.tolist(), dtype=object); th = np.array([int(v) for v in E.TH8], dtype=object)
@@ -359,7 +362,7 @@ def test_free_outside_held_inside():
     Wi = np.rint(np.linalg.inv(W)).astype(int); assert bool((W @ Wi == np.eye(8, dtype=int)).all())
     sp2 = np.array(E.SPACE2, dtype=object)
     def run(trade: bool) -> tuple[list[F], NDArray[Any], int]:
-        a_cur: NDArray[Any] = np.array([[F(int(v)) for v in E.R[i]] for i in (E.roots_of('e', 1)[0], E.roots_of('u', 1)[0])], dtype=object)
+        a_cur: NDArray[Any] = np.array([[F(int(v)) for v in E.R[i]] for i in (E.roots_of('e', (0,))[0], QUARK)], dtype=object)
         X: NDArray[Any] = np.array([[F(v) for v in s] for s in ((0, 0, 0, 0), (1, 0, -1, 0))], dtype=object)
         far: list[F] = []
         c = X.sum(0) / 2
@@ -381,7 +384,7 @@ def test_free_outside_held_inside():
 
 def test_sharing_a_modem():
     """The combined rule with the group read off the places (server.modem_groups), exact fractions.  An electron and
-    a u quark placed at (0,0,0,0) and (-1,0,2,0) do not share a modem: they hop freely for three ticks, then meet and
+    the quark root QUARK placed at (0,0,0,0) and (-1,0,2,0) do not share a modem: they hop freely for three ticks, then meet and
     are held to the end, never more than a link and a half apart.  Placed at two E8s of one modem they are held from
     the start; placed three apart they never meet."""
     S: Any = importlib.import_module("server")
@@ -390,7 +393,7 @@ def test_sharing_a_modem():
     W = (np.eye(8, dtype=int) - np.outer(th.astype(int), thr.astype(int))) @ np.array(E.LOOP.tolist(), dtype=int)
     nWi = (-np.rint(np.linalg.inv(W)).astype(int)).astype(object); sp2 = np.array(E.SPACE2, dtype=object)
     def run(start: tuple[int, int, int, int], ticks: int = 240) -> tuple[str, F | int]:
-        a_cur: NDArray[Any] = np.array([[F(int(v)) for v in E.R[i]] for i in (E.roots_of('e', 1)[0], E.roots_of('u', 1)[0])], dtype=object)
+        a_cur: NDArray[Any] = np.array([[F(int(v)) for v in E.R[i]] for i in (E.roots_of('e', (0,))[0], QUARK)], dtype=object)
         X: NDArray[Any] = np.array([[F(v) for v in s] for s in ((0, 0, 0, 0), start)], dtype=object); together, far = '', 0
         far_val: F | int = far
         for t in range(ticks):
@@ -419,7 +422,7 @@ def test_a_modem_and_its_four():
     for day, want in ((0, [8, 8, 7, 7]), (1, [7, 7, 8, 8])):
         assert [sum(1 for u in range(day * 30, day * 30 + 30) if u % 4 == r) for r in range(4)] == want
     assert all((u % 30) % 2 == (u % 4) % 2 for u in range(60))
-    for i in (E.roots_of('e', 1)[0], E.roots_of('u', 1)[0], int(E.U2POS)):
+    for i in (E.roots_of('e', (0,))[0], QUARK, int(E.U2POS)):
         b = [int(E.BIT[E.WPOW[(t + 1) % 30][i]]) for t in range(30)]
         ev, od = sum(b[0::2]), sum(b[1::2])
         assert ev + od == int(E.DAYSUM[i])

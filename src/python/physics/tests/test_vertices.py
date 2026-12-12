@@ -1,10 +1,9 @@
 """Tests for physics.vertices: the meetings of three, the corners of Feynman diagrams (run 2280).
 Run: .venv/bin/python -m physics.tests.test_vertices
 
-  - 2240 triples a + b + c = 0; in the tick's frame 23 rows, each on the Standard Model's list or marked beyond it
+  - 2240 triples a + b + c = 0; in physics.particles' names 23 rows, each on the Standard Model's list or marked beyond it
   - the W meets only left-handed things (and the X); gluons only quarks (and the X); gauge corners keep the family
   - mass corners never join two fermions of one family inside one E8
-  - old labels: the W meets only left fermions, Higgs roots and roots beyond the Standard Model
 """
 from __future__ import annotations
 
@@ -20,7 +19,7 @@ def test_count() -> None:
 
 
 def test_every_row_mapped() -> None:
-    rows = v.compare("tick")
+    rows = v.compare()
     assert len(rows) == 23 and all(st != "unmapped" for _, _, _, st, _ in rows)
     tot: Counter[str] = Counter()
     for _, n, _, st, _ in rows:
@@ -30,13 +29,11 @@ def test_every_row_mapped() -> None:
 
 def test_w_and_gluon_meet() -> None:
     assert set(v.meets("W")) == {"Q", "Qbar", "L", "Lbar", "X"}
-    assert set(v.meets("gluon")) == {"Q", "Qbar", "u^c", "ubar(u)", "d^c", "dbar", "X"}
-    old = set(v.meets("W_boson", "old"))
-    assert not old & {"e^c", "nu^c", "u^c", "d^c", "-e^c", "-nu^c", "-u^c", "-d^c"}
+    assert set(v.meets("gluon")) == {"Q", "Qbar", "u^c", "u", "d^c", "d", "X"}
 
 
 def test_gauge_keeps_family_mass_never_same() -> None:
-    for key, n, same, st, _ in v.compare("tick"):
+    for key, n, same, st, _ in v.compare():
         if st == "SM":
             assert key == ("gluon", "gluon", "gluon") or same == n
     fam = v.yukawa_families()

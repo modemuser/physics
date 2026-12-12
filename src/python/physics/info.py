@@ -19,7 +19,7 @@ from typing import Any, Sequence
 import numpy as np
 from numpy.typing import NDArray
 
-from . import config, dictionary, e8, labels, screen
+from . import config, dictionary, e8, particles, screen
 
 BORROWED_LAWS: tuple[str, ...] = (
     "law_electric_charges",
@@ -215,16 +215,11 @@ def _particle_data_cached(order: tuple[int, ...], reading: str, proton_shell: st
     e_phases = tuple(screen.mat_vec(P5, [Fraction(v) for v in r]) for r in e_roots)
 
     # Proton: colour-singlet ubar + ubar + dbar (charge +1, off axis at s_perp = sqrt(8/3))
-    if reading == "A":
-        us = [r for r in e8.ROOTS for tl in [labels.tick_frame_label(r)] if tl.kind == "ubar(u)" and tl.charge == Fraction(2, 3)]
-        ds = [r for r in e8.ROOTS for tl in [labels.tick_frame_label(r)] if tl.kind == "dbar" and tl.charge == Fraction(-1, 3)]
-        nu_roots = tuple(r for r in e8.ROOTS if labels.tick_frame_label(r).kind == "nu^c/singlet")
-    elif reading == "B":
-        us = [r for r in e8.ROOTS for ol in [labels.old_label(r)] if ol.kind in ("u", "-u^c") and ol.charge == Fraction(2, 3)]
-        ds = [r for r in e8.ROOTS for ol in [labels.old_label(r)] if ol.kind in ("d", "-d^c") and ol.charge == Fraction(-1, 3)]
-        nu_roots = tuple(r for r in e8.ROOTS if labels.old_label(r).kind in ("nu", "nu^c"))
-    else:
-        raise ValueError(f"Unknown label_reading: {reading!r} (expected 'A' or 'B')")
+    if reading != "A":
+        raise ValueError(f"Unknown label_reading: {reading!r} (only 'A', physics.particles, remains)")
+    us = [p.root for p in particles.of("u") if p.charge == Fraction(2, 3)]
+    ds = [p.root for p in particles.of("d") if p.charge == Fraction(-1, 3)]
+    nu_roots = tuple(p.root for p in particles.of("ring"))
 
     u_by_c: dict[tuple[Fraction, ...], list[e8.Root]] = collections.defaultdict(list)
     for r in us:
@@ -817,7 +812,7 @@ def bitstream_charge_modes(g_seq: Sequence[int]) -> dict[str, Fraction]:
       - dc = sum_t g_t = -6 * Y (steady carrier mode)
       - p2 = sum_t (-1)^t g_t = 30 * T3 (period-2 alternating carrier mode along u_2)
       - Q = T3 + Y = -dc/6 + p2/30
-    Exact identity on all 240 E8 roots against `labels.tick_frame_label(root).charge`.
+    Exact identity on all 240 E8 roots against `particles.particle(root).charge`.
     """
     n_ticks = len(g_seq)
     if n_ticks == 0 or n_ticks % 30 != 0:

@@ -16,7 +16,16 @@ from typing import Any, Sequence
 import numpy as np
 from numpy.typing import NDArray
 
-from .. import dictionary, e8, gravity, labels, lattice, net, quantum, spacetime, tick, walk
+from .. import dictionary, e8, gravity, lattice, net, quantum, spacetime, tick, walk
+from ..particles import Particle, all_particles
+
+
+def _families() -> list[list[Particle]]:
+    """Every SU(5) family in particles: the 10 (Q, u^c, e^c) at a ring place a with the 5b (d^c, L) on a pair."""
+    ps = all_particles()
+    pairs = [(b, c) for b in range(5) for c in range(b + 1, 5)]
+    return [[p for p in ps if p.name in ('Q', 'u^c', 'e^c') and p.places == (a,)]
+            + [p for p in ps if p.name in ('d^c', 'L') and p.places == pr] for a in range(5) for pr in pairs]
 
 SLOW: list[str] = []
 
@@ -33,7 +42,7 @@ def _norm(v: NDArray[np.float64]) -> float:
 def test_CRY_010_hub_three_eighths():
     r"""CRY-010 the weak mixing angle at full symmetry (3/8)   [whole]
 proved in Lean: Physics/Particles/GaugeAnomaliesAndChirality.CopyUniversalBMinusLAndTreeRatio, Physics/E8/Hub.three_eighths, Physics/E8/Hub.hyper_unique, Physics/E8/Hub.y_len_det, Physics/E8/Hub.lengths_diagram, Physics/E8/Hub.five_thirds
-Tested: Hub: a charge on the five slots that sums to 0 and is blind to nodes 1, 2, 3 is a multiple of (-2,-2,-2,3,3); the covector dual to node 4 in E4 has squared length (C4^-1)_44 = det E3/det E4 = 6/5 (Cramer's rule; |Y|^2 = det E4/det E3 = 5/6 up to the reader's scale), and on one sixteen sin^2 theta_W = Tr T3^2/Tr Q^2 = 3/8 (old labels).
+Tested: Hub: a charge on the five slots that sums to 0 and is blind to nodes 1, 2, 3 is a multiple of (-2,-2,-2,3,3); the covector dual to node 4 in E4 has squared length (C4^-1)_44 = det E3/det E4 = 6/5 (Cramer's rule; |Y|^2 = det E4/det E3 = 5/6 up to the reader's scale), and on one family sin^2 theta_W = Tr T3^2/Tr Q^2 = 3/8 (SU(5) family in particles: the 10 at a ring place with the 5b on a pair, every choice).
     """
     assert spacetime.det_En(4) == 5 and spacetime.det_En(3) == 6
     C4 = [[int(e8.CARTAN[a, b]) for b in range(4)] for a in range(4)]
@@ -42,21 +51,21 @@ Tested: Hub: a charge on the five slots that sums to 0 and is blind to nodes 1, 
     # the five slots: A4 chain nodes (1,3,4,2): simple roots e1-e2, e2-e3, e3-e4, e4-e5; blind to nodes 1,2,3 means w1=w2=w3 (nodes 1,3) and w4=w5 (node 2)
     w = (-2, -2, -2, 3, 3)
     assert sum(w) == 0 and w[0] == w[1] == w[2] and w[3] == w[4]
-    cp = [labels.old_label(r) for r in labels.matter_roots() if labels.old_label(r).generation == 1]
-    assert sum(l.T3 ** 2 for l in cp) / sum(l.charge ** 2 for l in cp) == F(3, 8)
+    for cp in _families():
+        assert len(cp) == 15 and sum(l.T3 ** 2 for l in cp) / sum(l.charge ** 2 for l in cp) == F(3, 8)
 
 
 def test_CRY_013_charges_of_one_generation():
     r"""CRY-013 the charges of one generation   [part]
 proved in Lean: Physics/Particles/Sixteen.up_bijOn, Physics/Particles/Sixteen.down_is_odd, Physics/Particles/Sixteen.charge_counts, Physics/Particles/Sixteen.sixteen_sums
-Tested: Part: on one sixteen (old labels) the electric charges in thirds are 2/3 x3, -1/3 x3, 0 x2, -1 x1 (left) and the conjugates 1/3 x3... i.e. {2/3:3, -2/3:3, 1/3:3, -1/3:3, 1:1, -1:1, 0:2}; the anomaly sums vanish on the sixteen and the sum of Y^3 does not vanish on the five (d^c, L) alone (kind names are a naming).
+Tested: Part: on one family (SU(5) family in particles: the 10 at a ring place with the 5b on a pair, every choice) the electric charges are u_L 2/3 x3, d_L -1/3 x3, nu 0 x1, e -1 x1 and the conjugates u^c -2/3 x3, d^c 1/3 x3, e^c 1 x1, i.e. {2/3:3, -2/3:3, 1/3:3, -1/3:3, 1:1, -1:1, 0:1} (no right-handed neutrino in the fifteen); the anomaly sums vanish on the family and the sum of Y^3 does not vanish on the five (d^c, L) alone.
     """
     from collections import Counter
-    cp = [labels.old_label(r) for r in labels.matter_roots() if labels.old_label(r).generation == 1]
-    assert Counter(l.charge for l in cp) == Counter({F(2, 3): 3, F(-2, 3): 3, F(1, 3): 3, F(-1, 3): 3, F(1): 1, F(-1): 1, F(0): 2})
-    assert sum(l.Y ** 3 for l in cp) == 0 and sum(l.Y for l in cp) == 0
-    five = [l for l in cp if l.kind in ('d^c', 'e', 'nu')]
-    assert len(five) == 5 and sum(l.Y ** 3 for l in five) != 0
+    for cp in _families():
+        assert Counter(l.charge for l in cp) == Counter({F(2, 3): 3, F(-2, 3): 3, F(1, 3): 3, F(-1, 3): 3, F(1): 1, F(-1): 1, F(0): 1})
+        assert sum(l.Y ** 3 for l in cp) == 0 and sum(l.Y for l in cp) == 0
+        five = [l for l in cp if l.name in ('d^c', 'L')]
+        assert len(five) == 5 and sum(l.Y ** 3 for l in five) != 0
 
 
 def test_CRY_064_unitarity():
@@ -443,17 +452,15 @@ Tested: There is no orthogonal U with U(x x e x a) = (x x x) x g(x) for all unit
 def test_CRY_109_anomaly_cancellation():
     r"""CRY-109 anomaly cancellation   [whole]
 proved in Lean: Physics/Particles/Sixteen.sixteen_sums, Physics/Particles/Sixteen.five_alone, Physics/Particles/GaugeAnomaliesAndChirality.SixteenVsFifteenAnomalies
-Tested: On each of the four sixteens the standard-model anomaly sums vanish (Y^3, Y, T3^2 Y, coloured Y, and B-L, (B-L)^3 with B-L by the textbook names, a naming); with the right-handed neutrino removed (a fifteen) sum(B-L) and sum (B-L)^3 do not vanish.
+Tested: On every family (SU(5) family in particles: the 10 at a ring place with the 5b on a pair, every choice) the standard-model anomaly sums vanish (Y^3, Y, T3^2 Y, coloured Y); with B-L by the textbook names (a naming) the fifteen has sum(B-L) = sum (B-L)^3 = -1, and with one neutral singlet of B-L = 1 added (a right-handed neutrino; every ring root is neutral) both vanish.
     """
-    BL = {'u': F(1, 3), 'd': F(1, 3), 'u^c': F(-1, 3), 'd^c': F(-1, 3), 'e': F(-1), 'nu': F(-1), 'e^c': F(1), 'nu^c': F(1)}
-    for cp_ in (1, 2, 3, 4):
-        L16 = [labels.old_label(r) for r in labels.matter_roots() if labels.old_label(r).generation == cp_]
-        assert sum(l.Y ** 3 for l in L16) == 0 and sum(l.Y for l in L16) == 0
-        assert sum(l.T3 ** 2 * l.Y for l in L16) == 0
-        assert sum(l.Y for l in L16 if l.colour != (0, 0)) == 0
-        assert sum(BL[l.kind] for l in L16) == 0 and sum(BL[l.kind] ** 3 for l in L16) == 0
-        L15 = [l for l in L16 if l.kind != 'nu^c']
-        assert sum(BL[l.kind] for l in L15) != 0 and sum(BL[l.kind] ** 3 for l in L15) != 0
+    BL = {'Q': F(1, 3), 'u^c': F(-1, 3), 'd^c': F(-1, 3), 'L': F(-1), 'e^c': F(1)}
+    assert all(p.charge == 0 and p.Y == 0 and p.T3 == 0 for p in all_particles() if p.name == 'ring')
+    for L15 in _families():
+        assert sum(l.Y ** 3 for l in L15) == 0 and sum(l.Y for l in L15) == 0
+        assert sum(l.T3 ** 2 * l.Y for l in L15) == 0
+        assert sum(l.Y for l in L15 if any(l.colour)) == 0
+        assert sum(BL[l.name] for l in L15) == -1 and sum(BL[l.name] ** 3 for l in L15) == -1   # + nu^c (1, 1^3): 0
 
 
 def test_CRY_111_tolmans_law():
@@ -542,24 +549,28 @@ Tested: In a coordinate plane the walk law cos omega = cos nu cos a (the plane l
 def test_CRY_150_antimatter():
     r"""CRY-150 antimatter   [part]
 proved in Lean: Physics/Particles/Sixteen.up_bijOn, Physics/Particles/Sixteen.down_is_odd, Physics/Particles/Families.slab6_counts, Physics/SpaceTime/TitsShift.matter_split_and_s6_unique, Physics/SpaceTime/WebBoostAndDwell.DwellFlip_8D_Unitarity_DiracKleinGordon_Dispersion_And_ChargeConjugation
-Tested: Part: the 128 matter roots are closed under negation, the negative of a root has the opposite charge, opposite hypercharge and weak isospin and the opposite copy label (an antiparticle copy -k); each sixteen has 16 negatives. The 8D Clifford-walk charge conjugation (+E to -E) is NOT tested.
+Tested: Part: the 200 matter roots (SU(5) family in particles: Q, u^c, e^c, d^c, L and their conjugates Qbar, u, e, d, Lbar) are closed under negation, the negative of a root has the opposite charge, opposite hypercharge and weak isospin, the conjugate name and the same ring places; each family's fifteen negatives are its conjugate family (10b at the place, 5 on the pair). The 8D Clifford-walk charge conjugation (+E to -E) is NOT tested.
     """
-    m = set(labels.matter_roots())
-    assert len(m) == 128 and all(e8.neg(r) in m for r in m)
-    for r in list(m)[:40]:
-        a, b = labels.old_label(r), labels.old_label(e8.neg(r))
-        assert a.charge == -b.charge and a.Y == -b.Y and a.T3 == -b.T3 and a.generation == -b.generation
+    conj = {'Q': 'Qbar', 'u^c': 'u', 'e^c': 'e', 'd^c': 'd', 'L': 'Lbar'}
+    conj.update({v: k for k, v in list(conj.items())})
+    m = {p.root: p for p in all_particles() if p.name in conj}
+    assert len(m) == 200 and all(e8.neg(r) in m for r in m)
+    for r, a in m.items():
+        b = m[e8.neg(r)]
+        assert a.charge == -b.charge and a.Y == -b.Y and a.T3 == -b.T3 and b.name == conj[a.name] and a.places == b.places
+    for fam in _families():
+        neg = {m[e8.neg(p.root)] for p in fam}
+        assert len(neg) == 15 and {p.name for p in neg} == {'Qbar', 'u', 'e', 'd', 'Lbar'}
 
 
 def test_CRY_154_the_weak_force():
     r"""CRY-154 the weak force   [part]
 proved in Lean: Physics/Particles/Copy1GaugeAlgebra.E8_Copy1_SU2L_Chiral_And_SU3C_Color_Algebras, Physics/Particles/GaugeAnomaliesAndChirality.PatiSalamInD5, Physics/Particles/GaugeAnomaliesAndChirality.SixteenVsFifteenAnomalies
-Tested: Part: on each sixteen exactly 8 roots carry weak isospin T3 = +-1/2 (left-handed doublets: 6 quarks, 2 leptons) and 8 carry T3 = 0 (the right-handed singlets), with sum T3 = 0 and sum T3^2 = 2; the su(2)_L algebra and its Casimir 3/4 from the Chevalley-Tits matrices are NOT rebuilt.
+Tested: Part: on each family (SU(5) family in particles: the 10 at a ring place with the 5b on a pair, every choice) exactly 8 roots carry weak isospin T3 = +-1/2 (left-handed doublets: 6 quarks, 2 leptons) and 7 carry T3 = 0 (the right-handed singlets; no right-handed neutrino in the fifteen), with sum T3 = 0 and sum T3^2 = 2; the su(2)_L algebra and its Casimir 3/4 from the Chevalley-Tits matrices are NOT rebuilt.
     """
-    for cp_ in (1, 2, 3, 4):
-        L16 = [labels.old_label(r) for r in labels.matter_roots() if labels.old_label(r).generation == cp_]
-        assert sum(1 for l in L16 if abs(l.T3) == F(1, 2)) == 8 and sum(1 for l in L16 if l.T3 == 0) == 8
-        assert sum(l.T3 for l in L16) == 0 and sum(l.T3 ** 2 for l in L16) == 2
+    for L15 in _families():
+        assert sum(1 for l in L15 if abs(l.T3) == F(1, 2)) == 8 and sum(1 for l in L15 if l.T3 == 0) == 7
+        assert sum(l.T3 for l in L15) == 0 and sum(l.T3 ** 2 for l in L15) == 2
 
 
 def test_CRY_160_weight_equals_inertia():

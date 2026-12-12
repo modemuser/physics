@@ -100,10 +100,10 @@ def shown_share(offsets: Sequence[Sequence[int]], W: Poly | None = None) -> floa
     return area(P) / area(W)
 
 
-def loops(reading: str) -> list[dict[str, Any]]:
+def loops() -> list[dict[str, Any]]:
     """The electron's shortest mass loops (run 2271): the holons each passes, as offsets from its start."""
     out: list[dict[str, Any]] = []
-    for gen, eL, ec in chain.electrons(reading):
+    for gen, eL, ec in chain.electrons():
         for path in chain.chains(eL, neg(ec), 3):
             offs = [eL]
             for c in path[:-1]:

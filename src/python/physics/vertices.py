@@ -5,7 +5,8 @@ one out, the corner of a Feynman diagram. There are 240 x 56 / 6 = 2240 such tri
 (every root replaced by its opposite). A root with its opposite meets a Cartan element instead: the diagonal corners
 (photon and Z, physics.light).
 
-`corners(reading)` lists every triple with its labels; `table(reading)` groups them into rows by the kinds that meet;
+Labels are physics.particles (one set: Q, u^c, e^c, d^c, L and their conjugates Qbar, u, e, d, Lbar; gluon, W, X;
+ring). `table()` groups the triples into rows by the names that meet;
 `SM_ROWS` is the Standard Model's list of corners, written once as a target, and `compare()` sets each row of the
 table beside it: in the Standard Model, in it with one matter root read as the Higgs, or beyond it. Nothing here is
 fitted: the rows are counted, the target is the textbook's list.
@@ -16,16 +17,14 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from fractions import Fraction
 from functools import lru_cache
-from typing import Any, Callable, cast
+from typing import Any
 
 from .e8 import ROOTS, Root, inner
-from .labels import Label, old_label, tick_frame_label
+from .particles import Particle, particle
 
-LABELLERS: dict[str, Callable[[Root], Label]] = {"tick": tick_frame_label, "old": old_label}
-
-CONJ: dict[str, str] = {"Q": "Qbar", "u^c": "ubar(u)", "d^c": "dbar", "L": "Lbar", "e^c": "ebar"}
+CONJ: dict[str, str] = {"Q": "Qbar", "u^c": "u", "d^c": "d", "L": "Lbar", "e^c": "e"}
 CONJ.update({v: k for k, v in list(CONJ.items())})
-BOSONS = {"gluon", "W", "X", "nu^c/singlet"}
+BOSONS = {"gluon", "W", "X", "ring"}
 
 
 def _neg(r: Root) -> Root:
@@ -46,11 +45,6 @@ def triples() -> tuple[tuple[Root, Root, Root], ...]:
     return tuple(sorted(out))
 
 
-def tick_kind(lab: Label) -> str:
-    """Tick's-frame kind with the lepton doublet split by charge for reading."""
-    return lab.kind
-
-
 def conj_kind(k: str) -> str:
     return CONJ.get(k, k)
 
@@ -67,47 +61,42 @@ class Row:
     kinds: tuple[str, ...]
     count: int = 0
     same_family: int = 0
-    examples: list[tuple[Label, Label, Label]] = field(default_factory=lambda: list[tuple[Label, Label, Label]]())
+    examples: list[tuple[Particle, Particle, Particle]] = field(default_factory=lambda: list[tuple[Particle, Particle, Particle]]())
     charges: Counter[tuple[str, ...]] = field(default_factory=lambda: Counter[tuple[str, ...]]())
 
 
-def _family(lab: Label) -> Any:
-    g: object = lab.generation
-    if g is None:
+def _family(p: Particle) -> Any:
+    """A matter root's family on the ring: its place a (a 10 or 10b) or its pair of places (a 5b or 5); None off matter."""
+    if p.name in BOSONS:
         return None
-    if isinstance(g, tuple):
-        t = cast(tuple[object, ...], g)
-        if t and t[0] in ("1", "2"):
-            return t[1]
-    return abs(g) if isinstance(g, int) else repr(cast(object, g))
+    return p.places[0] if len(p.places) == 1 else p.places
 
 
-def table(reading: str = "tick") -> dict[tuple[str, ...], Row]:
-    lab = LABELLERS[reading]
+def table() -> dict[tuple[str, ...], Row]:
     rows: dict[tuple[str, ...], Row] = {}
     for t in triples():
-        ls = [lab(r) for r in t]
-        key = row_key([x.kind for x in ls])
+        ls = [particle(r) for r in t]
+        key = row_key([x.name for x in ls])
         row = rows.setdefault(key, Row(key))
         row.count += 1
-        fams = {str(_family(x)) for x in ls if x.kind not in BOSONS and _family(x) is not None}
-        mat = [x for x in ls if x.kind not in BOSONS]
+        fams = {str(_family(x)) for x in ls if _family(x) is not None}
+        mat = [x for x in ls if x.name not in BOSONS]
         if len(mat) >= 2 and len(fams) == 1:
             row.same_family += 1
-        row.charges[tuple(sorted(f"{x.kind}({x.charge})" for x in ls))] += 1
+        row.charges[tuple(sorted(f"{x.name}({x.charge})" for x in ls))] += 1
         if len(row.examples) < 3:
             row.examples.append((ls[0], ls[1], ls[2]))
     return rows
 
 
-# ---- the Standard Model's corners, as a target (tick's-frame kinds, conjugates in the same row) --------------------
+# ---- the Standard Model's corners, as a target (particles' names, conjugates in the same row) --------------------
 # status: 'SM' a corner of the Standard Model; 'SM, Higgs' a Yukawa (mass) corner with one matter root read as the
 # Higgs doublet; 'beyond' not in the Standard Model, with what it would do.
 SM_ROWS: dict[tuple[str, ...], tuple[str, str]] = {
     row_key(["gluon", "gluon", "gluon"]): ("SM", "three gluons meet (the gluon's self-coupling)"),
     row_key(["gluon", "Q", "Qbar"]): ("SM", "a gluon turns the colour of a left quark"),
-    row_key(["gluon", "u^c", "ubar(u)"]): ("SM", "a gluon turns the colour of a right up quark"),
-    row_key(["gluon", "d^c", "dbar"]): ("SM", "a gluon turns the colour of a right down quark"),
+    row_key(["gluon", "u^c", "u"]): ("SM", "a gluon turns the colour of a right up quark"),
+    row_key(["gluon", "d^c", "d"]): ("SM", "a gluon turns the colour of a right down quark"),
     row_key(["W", "Q", "Qbar"]): ("SM", "the W turns a left down quark into a left up quark"),
     row_key(["W", "L", "Lbar"]): ("SM", "the W turns a left electron into a neutrino"),
     row_key(["Q", "u^c", "Lbar"]): ("SM, Higgs", "up-type mass corner Q u^c H_u (Lbar read as the Higgs)"),
@@ -116,86 +105,50 @@ SM_ROWS: dict[tuple[str, ...], tuple[str, str]] = {
     row_key(["W", "X", "X"]): ("beyond", "the W meets the X (GUT gauge self-coupling)"),
     row_key(["gluon", "X", "X"]): ("beyond", "a gluon meets the X (GUT gauge self-coupling)"),
     row_key(["X", "X", "gluon"]): ("beyond", "GUT gauge self-coupling"),
-    row_key(["X", "Q", "ubar(u)"]): ("beyond", "the X turns a quark into an antiquark: baryon number changes (proton decay)"),
-    row_key(["X", "Q", "ebar"]): ("beyond", "the X turns a quark into a positron: leptoquark (proton decay)"),
+    row_key(["X", "Q", "u"]): ("beyond", "the X turns a quark into an antiquark: baryon number changes (proton decay)"),
+    row_key(["X", "Q", "e"]): ("beyond", "the X turns a quark into a positron: leptoquark (proton decay)"),
     row_key(["X", "d^c", "Lbar"]): ("beyond", "the X turns a right down quark into a lepton: leptoquark"),
-    row_key(["X", "L", "dbar"]): ("beyond", "leptoquark"),
-    row_key(["nu^c/singlet", "nu^c/singlet", "nu^c/singlet"]): ("beyond", "three family bosons meet"),
-    row_key(["nu^c/singlet", "Q", "Qbar"]): ("beyond", "a neutral family boson turns a left quark of one family into another (flavour-changing neutral corner)"),
-    row_key(["nu^c/singlet", "u^c", "ubar(u)"]): ("beyond", "flavour-changing neutral corner (right up quarks)"),
-    row_key(["nu^c/singlet", "e^c", "ebar"]): ("beyond", "flavour-changing neutral corner (right electrons)"),
-    row_key(["nu^c/singlet", "d^c", "dbar"]): ("beyond", "flavour-changing neutral corner (right down quarks)"),
-    row_key(["nu^c/singlet", "L", "Lbar"]): ("beyond", "flavour-changing neutral corner (left leptons)"),
-    row_key(["Q", "Q", "dbar"]): ("beyond", "two quarks meet a colour-triplet: baryon number changes"),
-    row_key(["u^c", "e^c", "dbar"]): ("beyond", "colour-triplet corner: baryon and lepton number change"),
+    row_key(["X", "L", "d"]): ("beyond", "leptoquark"),
+    row_key(["ring", "ring", "ring"]): ("beyond", "three family bosons meet"),
+    row_key(["ring", "Q", "Qbar"]): ("beyond", "a neutral family boson turns a left quark of one family into another (flavour-changing neutral corner)"),
+    row_key(["ring", "u^c", "u"]): ("beyond", "flavour-changing neutral corner (right up quarks)"),
+    row_key(["ring", "e^c", "e"]): ("beyond", "flavour-changing neutral corner (right electrons)"),
+    row_key(["ring", "d^c", "d"]): ("beyond", "flavour-changing neutral corner (right down quarks)"),
+    row_key(["ring", "L", "Lbar"]): ("beyond", "flavour-changing neutral corner (left leptons)"),
+    row_key(["Q", "Q", "d"]): ("beyond", "two quarks meet a colour-triplet: baryon number changes"),
+    row_key(["u^c", "e^c", "d"]): ("beyond", "colour-triplet corner: baryon and lepton number change"),
     row_key(["u^c", "d^c", "d^c"]): ("beyond", "three right quarks: baryon number changes"),
 }
 
 
-_OLD_LEFT = {"e", "nu", "u", "d"}
-_OLD_RIGHT = {"e^c", "nu^c", "u^c", "d^c"}
-_QUARK = {"u", "d", "u^c", "d^c"}
-
-
-def _old_status(key: tuple[str, ...]) -> tuple[str, str]:
-    """Old labels: the Standard-Model status of a row by rules on its kinds (matter names, '-' the antiparticle)."""
-    bos = [k for k in key if k.lstrip("-") not in _OLD_LEFT | _OLD_RIGHT]
-    mat = [k.lstrip("-") for k in key if k.lstrip("-") in _OLD_LEFT | _OLD_RIGHT]
-    if not mat:
-        if bos == ["gluon"] * 3:
-            return "SM", "three gluons meet"
-        if sorted(bos) == ["Higgs_10_6", "Higgs_10_6", "W_boson"]:
-            return "SM, Higgs", "the W meets two Higgs roots"
-        return "beyond", "bosons beyond the Standard Model meet"
-    b = bos[0]
-    if b == "gluon":
-        return ("SM", "a gluon turns a quark's colour") if all(m in _QUARK for m in mat) else ("beyond", "gluon on a lepton")
-    if b == "W_boson":
-        return ("SM", "the W turns one left fermion into its partner") if all(m in _OLD_LEFT for m in mat) else ("beyond", "W on a right fermion")
-    if b == "Higgs_10_6":
-        left = [m for m in mat if m in _OLD_LEFT]
-        right = [m for m in mat if m in _OLD_RIGHT]
-        same = len({m in _QUARK for m in mat}) == 1
-        if len(left) == 1 and len(right) == 1 and same:
-            return "SM, Higgs", "mass corner: a left and a right fermion meet the Higgs"
-        return "beyond", "Higgs-shaped root with two left or two right fermions"
-    if b == "room_carrier":
-        return "beyond", "neutral family boson (flavour-changing neutral corner)"
-    if b == "leptoquark_3_2":
-        return "beyond", "leptoquark (proton decay)"
-    return "beyond", "colour-triplet / (10, 6) root (baryon or lepton number changes)"
-
-
-def compare(reading: str = "tick") -> list[tuple[tuple[str, ...], int, int, str, str]]:
-    """Each row of the table beside the target: (kinds, count, same-family count, status, sentence)."""
+def compare() -> list[tuple[tuple[str, ...], int, int, str, str]]:
+    """Each row of the table beside the target: (names, count, same-family count, status, sentence)."""
     out: list[tuple[tuple[str, ...], int, int, str, str]] = []
-    for key, row in sorted(table(reading).items(), key=lambda kv: -kv[1].count):
-        status, text = SM_ROWS.get(key, ("unmapped", "")) if reading == "tick" else _old_status(key)
+    for key, row in sorted(table().items(), key=lambda kv: -kv[1].count):
+        status, text = SM_ROWS.get(key, ("unmapped", ""))
         out.append((key, row.count, row.same_family, status, text))
     return out
 
 
-def meets(boson: str, reading: str = "tick") -> Counter[str]:
-    """Which kinds a boson's roots meet (turn into something else)."""
-    lab = LABELLERS[reading]
+def meets(boson: str) -> Counter[str]:
+    """Which names a boson's roots meet (turn into something else)."""
     c: Counter[str] = Counter()
     for t in triples():
-        ls = [lab(r) for r in t]
-        ks = [x.kind for x in ls]
+        ks = [particle(r).name for r in t]
         if boson in ks:
             i = ks.index(boson)
-            for j, x in enumerate(ls):
-                if j != i and x.kind != boson:
-                    c[x.kind] += 1
+            for j, k in enumerate(ks):
+                if j != i and k != boson:
+                    c[k] += 1
     return c
 
 
 def diagonal_rows() -> list[tuple[str, Fraction, Fraction]]:
-    """The diagonal corners per kind: (kind, photon charge Q, Z charge T3 - (3/8) Q), tick's frame."""
+    """The diagonal corners per name: (name, photon charge Q, Z charge T3 - (3/8) Q)."""
     seen: dict[str, tuple[set[Fraction], set[Fraction]]] = defaultdict(lambda: (set(), set()))
     for r in ROOTS:
-        lab = tick_frame_label(r)
-        name = f"{lab.kind}(Q={lab.charge})"
+        lab = particle(r)
+        name = f"{lab.name}(Q={lab.charge})"
         seen[name][0].add(lab.charge)
         seen[name][1].add(lab.T3 - Fraction(3, 8) * lab.charge)
     return [(k, min(v[0]), min(v[1])) if len(v[0]) == 1 and len(v[1]) == 1 else (k, Fraction(999), Fraction(999))
@@ -203,28 +156,27 @@ def diagonal_rows() -> list[tuple[str, Fraction, Fraction]]:
 
 
 def yukawa_families() -> dict[str, Counter[str]]:
-    """Tick's frame: in each mass corner, do the two fermions (the root read as the Higgs left out) share a family?
+    """In each mass corner, do the two fermions (the root read as the Higgs left out) share a family?
 
-    The ten (Q, u^c, e^c) carry one family a of five, the five-bar (d^c, L) a pair {b, c}. 'same' means equal labels
-    (ten with ten), 'inside' that the ten's family lies in the five-bar's pair."""
+    The ten (Q, u^c, e^c) carry one family a of five, the five-bar (d^c, L) a pair {b, c} (Particle.places). 'same'
+    means equal places (ten with ten), 'inside' that the ten's family lies in the five-bar's pair."""
     out: dict[str, Counter[str]] = defaultdict(Counter)
     plan = {row_key(["Q", "u^c", "Lbar"]): ("up", ("L", "Lbar")), row_key(["Q", "d^c", "L"]): ("down", ("L", "Lbar")),
             row_key(["L", "e^c", "L"]): ("lepton", ("L", "Lbar"))}
     for t in triples():
-        ls = [tick_frame_label(r) for r in t]
-        key = row_key([x.kind for x in ls])
+        ls = [particle(r) for r in t]
+        key = row_key([x.name for x in ls])
         if key not in plan:
             continue
         name, higgs = plan[key]
-        hs = [i for i, x in enumerate(ls) if x.kind in higgs]
+        hs = [i for i, x in enumerate(ls) if x.name in higgs]
         for h in hs[:1] if name != "lepton" else hs:
-            f = [ls[i] for i in range(3) if i != h]
-            g = [x.generation for x in f]
-            if g[0][0] == "1" and g[1][0] == "1":
-                out[name]["same" if g[0][1] == g[1][1] else "different"] += 1
+            g = [ls[i].places for i in range(3) if i != h]
+            if len(g[0]) == 1 and len(g[1]) == 1:
+                out[name]["same" if g[0] == g[1] else "different"] += 1
             else:
-                one = [x[1] for x in g if x[0] == "1"]
-                two = [x[1] for x in g if x[0] == "2"]
+                one = [x[0] for x in g if len(x) == 1]
+                two = [x for x in g if len(x) == 2]
                 if one and two:
                     out[name]["inside" if one[0] in two[0] else "outside"] += 1
                 else:

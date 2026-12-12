@@ -185,7 +185,7 @@ def _make_defaults() -> dict[str, Setting]:
         Setting(
             name="label_reading",
             value="A",
-            meaning="Root labelling reading: 'A' (tick's frame labels) or 'B' (old simple-root labels)",
+            meaning="Root labelling reading: 'A' only (physics.particles, the tick's frame); the old labels' 'B' is removed",
             kind="interpretation",
             used_by=("info.particle_phases",),
         ),

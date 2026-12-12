@@ -14,7 +14,7 @@ from functools import lru_cache
 from typing import Any
 
 from .e8 import ROOTS, Root, inner, neg
-from .labels import old_label, tick_frame_label
+from .particles import of, particle
 from .tick import bits
 
 ROOTSET = frozenset(ROOTS)
@@ -69,44 +69,28 @@ def chain_weight(a: Root, path: tuple[Root, ...]) -> Fraction:
     return w
 
 
-def kinds(path: tuple[Root, ...], reading: str) -> tuple[str, ...]:
-    lab = old_label if reading == "old" else tick_frame_label
-    out: list[str] = []
-    for c in path:
-        L = lab(c)
-        g = f"[{L.generation}]" if L.generation is not None and reading == "old" else ""
-        out.append(f"{L.kind}{g}")
-    return tuple(out)
+def kinds(path: tuple[Root, ...]) -> tuple[str, ...]:
+    """The particle names (physics.particles) of the roots met along a chain."""
+    return tuple(particle(c).name for c in path)
 
 
-def electrons(reading: str) -> list[tuple[Any, Root, Root]]:
-    """(generation, left electron, right partner e^c) pairs. Old labels: by copy. Tick's frame: every left electron
-    (kind L, charge -1) with every e^c, the generation left as the pair of turning labels."""
-    out: list[tuple[Any, Root, Root]] = []
-    if reading == "old":
-        left = {old_label(r).generation: r for r in ROOTS if old_label(r).kind == "e"}
-        right = {old_label(r).generation: r for r in ROOTS if old_label(r).kind == "e^c"}
-        for j in sorted(left):
-            for k in sorted(right):
-                out.append(((j, k), left[j], right[k]))
-    else:
-        left = [r for r in ROOTS if tick_frame_label(r).kind == "L" and tick_frame_label(r).charge == -1]
-        right = [r for r in ROOTS if tick_frame_label(r).kind == "e^c"]
-        for a in left:
-            for b in right:
-                out.append(((str(tick_frame_label(a).generation), str(tick_frame_label(b).generation)), a, b))
-    return out
+def electrons() -> list[tuple[Any, Root, Root]]:
+    """(places, left electron, right partner e^c) pairs: every left electron (L, charge -1) with every e^c, the
+    generation left as the pair of ring places (physics.particles)."""
+    left = [p for p in of("L") if p.charge == -1]
+    right = of("e^c")
+    return [((str(a.places), str(b.places)), a.root, b.root) for a in left for b in right]
 
 
-def survey(reading: str, max_len: int = 3) -> list[dict[str, Any]]:
+def survey(max_len: int = 3) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
-    for gen, eL, ec in electrons(reading):
+    for gen, eL, ec in electrons():
         t = neg(ec)
         d = tuple(-x for x in add(eL, ec))
         found = chains(eL, t, max_len)
         L = len(found[0]) if found else None
         ws = sorted((chain_weight(eL, p) for p in found), reverse=True)
-        kc = Counter(tuple(sorted(kinds(p, reading))) for p in found)
+        kc = Counter(tuple(sorted(kinds(p))) for p in found)
         rows.append({"gen": gen, "d2": inner(d, d), "L": L, "n_chains": len(found),
                      "best_weight": ws[0] if ws else None, "kinds": kc.most_common(6),
                      "left_share_with_right": meeting_share(eL, ec)})

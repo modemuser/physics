@@ -17,7 +17,16 @@ from typing import Any
 
 import numpy as np
 
-from .. import dictionary, e8, gravity, hinge, labels, lattice, net, quantum, spacetime, walk
+from .. import dictionary, e8, gravity, hinge, lattice, net, quantum, spacetime, walk
+from ..particles import Particle, all_particles
+
+
+def _families() -> list[list[Particle]]:
+    """Every SU(5) family in particles: the 10 (Q, u^c, e^c) at a ring place a with the 5b (d^c, L) on a pair."""
+    ps = all_particles()
+    pairs = [(b, c) for b in range(5) for c in range(b + 1, 5)]
+    return [[p for p in ps if p.name in ('Q', 'u^c', 'e^c') and p.places == (a,)]
+            + [p for p in ps if p.name in ('d^c', 'L') and p.places == pr] for a in range(5) for pr in pairs]
 
 SLOW: list[str] = []          # names of tests that need CORE_SLOW=1 (none at present: the default run stays under a minute)
 
@@ -173,34 +182,38 @@ def test_H_020_sin2_theta_W_three_eighths():
     r"""H-020 sin^2 theta_W = 3/8 and proton decay   [state: part]
 Source: memory for so(10) facts: a 16 per family contains one generation plus a right-handed neutrino, anomaly-free; sin^2 theta_W = 3/8 = 0.375 at unification (hypercharge normalisation sqrt(5/3)) running to about 0.231 at M_Z; Georgi-Jarlskog relations m_mu = 3 m_s, m_e = m_d/3.
 Statement: Memory for so(10) facts: a 16 per family contains one generation plus a right-handed neutrino, anomaly-free; sin^2 theta_W = 3/8 = 0.375 at unification (hypercharge normalisation sqrt(5/3)) running to about 0.231 at M_Z; Georgi-Jarlskog relations m_mu = 3 m_s, m_e = m_d/3; m_b = m_tau at unification works roughly.
-Tested: Only the part reached: on one sixteen (old labels) Tr T3^2 = 2, Tr Q^2 = 16/3, so sin^2 theta_W = Tr T3^2 / Tr Q^2 = 3/8, and k_Y = Tr Y^2 / Tr T3^2 = 5/3. The running to 0.231, the unification scale and the proton lifetime are NOT tested.
+Tested: Only the part reached: on one family (SU(5) family in particles: the 10 at a ring place with the 5b on a pair, every choice; the fifteen without a right-handed neutrino, which carries no Y, T3 or Q) Tr T3^2 = 2, Tr Q^2 = 16/3, so sin^2 theta_W = Tr T3^2 / Tr Q^2 = 3/8, and k_Y = Tr Y^2 / Tr T3^2 = 5/3. The running to 0.231, the unification scale and the proton lifetime are NOT tested.
     """
-    cp = [labels.old_label(r) for r in labels.matter_roots() if labels.old_label(r).generation == 1]
-    assert len(cp) == 16
-    T3sq = sum(l.T3 ** 2 for l in cp)
-    Q2 = sum(l.charge ** 2 for l in cp)
-    Y2 = sum(l.Y ** 2 for l in cp)
-    assert (T3sq, Q2) == (2, F(16, 3))
-    assert T3sq / Q2 == F(3, 8)
-    assert Y2 / T3sq == F(5, 3)
-    assert 1 / (1 + Y2 / T3sq) == F(3, 8)
+    for cp in _families():
+        assert len(cp) == 15
+        T3sq = sum(l.T3 ** 2 for l in cp)
+        Q2 = sum(l.charge ** 2 for l in cp)
+        Y2 = sum(l.Y ** 2 for l in cp)
+        assert (T3sq, Q2) == (2, F(16, 3))
+        assert T3sq / Q2 == F(3, 8)
+        assert Y2 / T3sq == F(5, 3)
+        assert 1 / (1 + Y2 / T3sq) == F(3, 8)
 
 
-def test_H_021_four_sixteens_each_anomaly_free():
+def test_H_021_every_su5_family_anomaly_free():
     r"""H-021 Number of light neutrino types   [state: part]
 Source: PDG 2020 review: N_nu = 2.9963 +- 0.0074 from the invisible Z width (page); older LEP-combined 2.984 +- 0.008 (memory; not found on a page). A fourth sequential generation is excluded by Higgs production (gluon fusion up about 9x; memory).
 Statement: Three light active neutrinos.
-Tested: Only the part reached: 128 matter roots are four copies of a sixteen (copies 1 to 4, each with its 16 negatives); on each the hypercharge sums vanish (sum Y, sum Y^3, sum T3^2 Y, sum over coloured Y). That the fourth is heavy or sterile is NOT tested (put in).
+Tested: Only the part reached (SU(5) family in particles): the 200 matter roots are five tens (Q, u^c, e^c at each ring place) and ten five-bars (d^c, L on each pair of places) with their conjugates; on every family (a ten with a five-bar) the hypercharge sums vanish (sum Y, sum Y^3, sum T3^2 Y, sum over coloured Y) and its fifteen negatives are the conjugate family. The old reading's four copies of a sixteen are not a structure of these labels; which families are light, heavy or sterile is NOT tested (put in).
     """
-    m = labels.matter_roots()
-    assert len(m) == 128
-    for cp_ in (1, 2, 3, 4):
-        L16 = [labels.old_label(r) for r in m if labels.old_label(r).generation == cp_]
-        assert len(L16) == 16
-        assert sum(l.Y for l in L16) == 0 and sum(l.Y ** 3 for l in L16) == 0
-        assert sum(l.T3 ** 2 * l.Y for l in L16) == 0
-        assert sum(l.Y for l in L16 if l.colour != (0, 0)) == 0
-        assert len([r for r in m if labels.old_label(r).generation == -cp_]) == 16
+    ps = all_particles()
+    assert sum(1 for p in ps if p.name in ('Q', 'u^c', 'e^c', 'd^c', 'L', 'Qbar', 'u', 'e', 'd', 'Lbar')) == 200
+    assert sorted({p.places for p in ps if p.name == 'e^c'}) == [(a,) for a in range(5)]
+    assert len({p.places for p in ps if p.name == 'L'}) == 10
+    fams = _families()
+    assert len(fams) == 50
+    for L15 in fams:
+        assert len(L15) == 15
+        assert sum(l.Y for l in L15) == 0 and sum(l.Y ** 3 for l in L15) == 0
+        assert sum(l.T3 ** 2 * l.Y for l in L15) == 0
+        assert sum(l.Y for l in L15 if any(l.colour)) == 0
+        neg = [p.conjugate() for p in L15]
+        assert {p.name for p in neg} == {'Qbar', 'u', 'e', 'd', 'Lbar'} and all(n.places == p.places for n, p in zip(neg, L15))
 
 
 def test_H_025_gleason_frame_functions_on_120_lines():
@@ -410,18 +423,17 @@ Tested: Positive real roots of E10 by level (coefficient on node 2, A9 = gl(10) 
     assert lv == {0: comb(10, 2), 1: comb(10, 3), 2: comb(10, 6)}
 
 
-def test_H_048_anomaly_sums_on_each_copy():
+def test_H_048_anomaly_sums_on_each_family():
     r"""H-048 Anomaly-derived hypercharges (Lohitsiri-Tong)   [state: filled]
 Source: Lohitsiri, Tong, "Hypercharge quantisation and Fermat's last theorem", SciPost Phys. 8, 009 (2020), arXiv:1907.00514 (page); Geng-Marshak (1989), Minahan-Ramond-Warner (1990): memory, not fetched.
 Statement: Gauge anomaly cancellation becomes x^3 + y^3 = z^3; with quantised hypercharge the only solutions with x = 0 or y = 0 reproduce the Standard Model assignments; the mixed gravitational anomaly then vanishes automatically; a paragraph on the right-handed neutrino.
-Tested: Only the part reached: on each of the four copies of the sixteen the anomaly sums vanish: U(1)^3 (sum Y^3), gravitational (sum Y), SU(2)^2 U(1) (sum T3^2 Y) and SU(3)^2 U(1) (sum of Y over coloured states). The Lohitsiri-Tong direction (x^3 + y^3 = z^3) is NOT tested.
+Tested: Only the part reached: on every family (SU(5) family in particles: the 10 at a ring place with the 5b on a pair, every choice) the anomaly sums vanish: U(1)^3 (sum Y^3), gravitational (sum Y), SU(2)^2 U(1) (sum T3^2 Y) and SU(3)^2 U(1) (sum of Y over coloured states). The Lohitsiri-Tong direction (x^3 + y^3 = z^3) is NOT tested.
     """
-    for cp_ in (1, 2, 3, 4):
-        L16 = [labels.old_label(r) for r in labels.matter_roots() if labels.old_label(r).generation == cp_]
-        assert sum(l.Y ** 3 for l in L16) == 0
-        assert sum(l.Y for l in L16) == 0
-        assert sum(l.T3 ** 2 * l.Y for l in L16) == 0
-        assert sum(l.Y for l in L16 if l.colour != (0, 0)) == 0
+    for L15 in _families():
+        assert sum(l.Y ** 3 for l in L15) == 0
+        assert sum(l.Y for l in L15) == 0
+        assert sum(l.T3 ** 2 * l.Y for l in L15) == 0
+        assert sum(l.Y for l in L15 if any(l.colour)) == 0
 
 
 def test_H_004_differs_nielsen_ninomiya_bites():

@@ -460,15 +460,10 @@ for _t in range(1, 30):
     WPOW[_t] = WPERM[WPOW[_t - 1]]
 
 
-def roots_of(kind: str, generation: int | None = None) -> list[int]:
-    """Root indices of a kind in core's old labels (the default labelling), e.g. roots_of('e', 1)."""
-    from physics import labels
-    out: list[int] = []
-    for i, r in enumerate(e8.ROOTS):
-        lab = labels.old_label(r)
-        if lab.kind == kind and (generation is None or lab.generation == generation):
-            out.append(i)
-    return out
+def roots_of(name: str, places: tuple[int, ...] | None = None) -> list[int]:
+    """Root indices of a particle name (physics.particles), optionally on given ring places, e.g. roots_of('e', (0,))."""
+    from physics import particles
+    return [e8.INDEX[p.root] for p in particles.of(name, places)]
 
 
 # -- pixels that act on each other: the one-way reflection (run 2142, arm B; a put-in, not from the records) -------
@@ -605,8 +600,8 @@ U2NEG: int = int(_u[SIGMA[_u] == -2][0])       # the two light-like roots, +-u2
 
 
 def _sign_table() -> NDArray[np.int8]:
-    from physics import labels
-    q = np.array([float(labels.old_label(r).charge) for r in e8.ROOTS], dtype=np.float64)
+    from physics import particles
+    q = np.array([float(particles.particle(r).charge) for r in e8.ROOTS], dtype=np.float64)
     neg_mask = np.arange(240, dtype=np.int16) < NEG
     out = np.full(240, -1, dtype=np.int8)
     out[neg_mask] = 1
@@ -639,16 +634,16 @@ PURE: NDArray[np.int8] = _pure_table()
 
 # -- histories: every meeting is a vertex, every chronon between meetings a line ---------------------------------------
 def _label_tables() -> tuple[list[str], NDArray[np.float64]]:
-    from physics import labels
-    labs = [labels.old_label(r) for r in e8.ROOTS]
-    kind = [lab.kind + (f' {abs(lab.generation)}' if lab.generation else '') for lab in labs]
-    charge = np.array([float(lab.charge) for lab in labs], dtype=np.float64)
+    from physics import particles
+    labs = [particles.particle(r) for r in e8.ROOTS]
+    kind = [p.name + (' ' + ''.join(str(i) for i in p.places) if p.places else '') for p in labs]
+    charge = np.array([float(p.charge) for p in labs], dtype=np.float64)
     return kind, charge
 
 
 KIND, CHARGE = _label_tables()
 for _i in (U2POS, U2NEG):
-    KIND[_i] = 'light'                                   # T = 0, half a pixel a tick; core's old label: Higgs_10_6
+    KIND[_i] = 'light'                                   # T = 0, half a pixel a tick
 DAYSUM: NDArray[np.int32] = np.array([tick.day_sum(r) for r in e8.ROOTS], dtype=np.int32)
 
 
@@ -662,7 +657,7 @@ def at_tick_zero(root: NDArray[np.int16], t: int) -> NDArray[np.int16]: ...
 
 def at_tick_zero(root: int | NDArray[np.int16], t: int) -> int | NDArray[np.int16]:
     """The root a chronon's root was at tick 0, had it only ticked: W^(-t) root.  Kinds are read at this fixed phase
-    (core's old labels), so a line keeps its name while the tick carries the root round its ring."""
+    (physics.particles), so a line keeps its name while the tick carries the root round its ring."""
     res = WPOW[(-t) % 30][root]
     return int(res) if isinstance(root, int) else res
 

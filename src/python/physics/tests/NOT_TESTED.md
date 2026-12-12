@@ -168,7 +168,7 @@ The largest groups left: hollow established results (35, nothing yet to test), o
 | H-015 | Cavity anisotropy of the speed of light | The 1e-17 cavity bound is NOT tested. |
 | H-019 | Bombelli-Henson-Sorkin: discreteness without symmetry breaki | NOT tested: the boost-covariance of CRY-810 (Lean). |
 | H-020 | sin^2 theta_W = 3/8 and proton decay | The running to 0.231, the unification scale and the proton lifetime are NOT tested. |
-| H-021 | Number of light neutrino types | That the fourth is heavy or sterile is NOT tested (put in). |
+| H-021 | Number of light neutrino types | The old reading's four copies of a sixteen are not a structure of these labels; which families are light, heavy or sterile is NOT tested (put in). |
 | H-025 | Gleason and the Born rule on 120 lines | Positivity of M and the Born rule are NOT tested. |
 | H-028 | Hawking temperature and Bekenstein-Hawking entropy | NOT tested: any thermal spectrum, the entropy rebuilt on the new crystal. |
 | H-033 | Klein step: plateau width | R + T = 1 is NOT recomputed. |
@@ -189,4 +189,4 @@ The largest groups left: hollow established results (35, nothing yet to test), o
 | CRY-096 | Born's rule | Positivity (E10 projections) and the Born rule itself are NOT tested. |
 | CRY-102 | no cloning | Exact Fractions; the tick's pair of ticks being such a U is NOT rebuilt. |
 | CRY-150 | antimatter | The 8D Clifford-walk charge conjugation (+E to -E) is NOT tested. |
-| CRY-154 | the weak force | Part: on each sixteen exactly 8 roots carry weak isospin T3 = +-1/2 (left-handed doublets: 6 quarks, 2 leptons) and 8 carry T3 = 0 (the right-handed singlets), with sum T3 = 0 and sum T3^2 = 2; the su(2)_L algebra and its Casimir 3/4 from the Chevalley-Tits matrices are NOT rebuilt. |
+| CRY-154 | the weak force | Part: on each family (SU(5) family in particles: the 10 at a ring place with the 5b on a pair, every choice) exactly 8 roots carry weak isospin T3 = +-1/2 (left-handed doublets: 6 quarks, 2 leptons) and 7 carry T3 = 0 (the right-handed singlets; no right-handed neutrino in the fifteen), with sum T3 = 0 and sum T3^2 = 2; the su(2)_L algebra and its Casimir 3/4 from the Chevalley-Tits matrices are NOT rebuilt. |

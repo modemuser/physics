@@ -10,7 +10,8 @@ from typing import Any
 
 import numpy as np
 
-from .. import dictionary, e8, frame, gravity, hinge, labels, spacetime, tick
+from .. import dictionary, e8, frame, gravity, hinge, spacetime, tick
+from ..particles import all_particles, particle
 from ..blanks import list_blanks
 
 ROOTS = e8.ROOTS
@@ -88,17 +89,17 @@ def test_28_roots_close_212_do_not_CRY_080():
     assert sum(1 for r in ROOTS if tick.day_sum(r) == 0) == 28
 
 
-def test_who_sits_in_each_class_tick_frame_labels_CRY_1509():
-    t = labels.count_class_table()
-    assert t[(0, 30)]["tick_frame"] == {"W": 2}
-    assert t[(10, 20)]["tick_frame"] == {"gluon": 6}
-    assert t[(14, 16)]["tick_frame"] == {"Q": 30, "Qbar": 30}
-    assert t[(15, 15)]["tick_frame"] == {"L": 20, "Lbar": 20, "X": 12}
-    assert t[(16, 14)]["tick_frame"] == {"d^c": 30, "dbar": 30}
-    assert t[(18, 12)]["tick_frame"] == {"u^c": 15, "ubar(u)": 15, "nu^c/singlet": 20}
-    assert t[(24, 6)]["tick_frame"] == {"e^c": 5, "ebar": 5}
-    # whole multiplets in these labels, mixtures in the old ones
-    assert len(t[(14, 16)]["old"]) > 5 and len(t[(0, 30)]["old"]) == 1
+def test_who_sits_in_each_class_particles_CRY_1509():
+    t: dict[tuple[int, int], Counter[str]] = {}
+    for r in ROOTS:
+        t.setdefault(tick.counts(r), Counter())[particle(r).name] += 1
+    assert t[(0, 30)] == {"W": 2}
+    assert t[(10, 20)] == {"gluon": 6}
+    assert t[(14, 16)] == {"Q": 30, "Qbar": 30}
+    assert t[(15, 15)] == {"L": 20, "Lbar": 20, "X": 12}
+    assert t[(16, 14)] == {"d^c": 30, "d": 30}
+    assert t[(18, 12)] == {"u^c": 15, "u": 15, "ring": 20}
+    assert t[(24, 6)] == {"e^c": 5, "e": 5}
 
 
 def test_ring_of_nine_and_tick_is_ring_times_flip_CRY_1506_1507():
@@ -130,29 +131,25 @@ def test_turn_of_three_and_of_four_CRY_809_1468_1470():
     assert e8.matrix_order(tick.turn_of_four()) == 4
 
 
-def test_every_matter_root_has_four_generations_with_day_sums_F_to_F3_CRY_1468_1470():
-    matter = labels.matter_roots()
-    assert len(matter) == 128
-    for r in matter:
-        s = sorted(tick.generation_day_sums(r))
-        assert s == list(range(s[0], s[0] + 4))
-    ladder = [r for r in ROOTS if sorted(frame.frame(r)) == list(range(min(frame.frame(r)), min(frame.frame(r)) + 4))]
-    assert set(ladder) == set(matter)
-
-
 def test_frame_is_four_days_120_is_four_times_30_CRY_1475():
     C4i = np.rint(np.linalg.inv(tick.turn_of_four())).astype(np.int64)
     b = np.array(tick.day_vector())
     assert sum(e8.inner(np.linalg.matrix_power(C4i, i) @ b, np.linalg.matrix_power(C4i, i) @ b) for i in range(4)) == 120
 
 
-def test_charges_anomalies_and_weak_mixing_on_the_sixteen_CRY_012_109_010():
-    s16 = [labels.old_label(r) for r in ROOTS if labels.copy_of(r) == 1]
-    assert len(s16) == 16
-    assert {l.charge for l in s16} == {F(0), F(1, 3), F(-1, 3), F(2, 3), F(-2, 3), F(1), F(-1)}
-    assert sum(l.charge for l in s16) == 0 and sum(l.charge ** 3 for l in s16) == 0
-    assert sum(l.Y for l in s16) == 0 and sum(l.Y ** 3 for l in s16) == 0      # four of the anomaly sums (not all 24)
-    assert sum(l.T3 ** 2 for l in s16) / sum(l.charge ** 2 for l in s16) == F(3, 8)
+def test_charges_anomalies_and_weak_mixing_on_a_family_CRY_012_109_010():
+    """(SU(5) family in particles) the 10 at a ring place a with the 5b on a pair, every choice."""
+    ps = all_particles()
+    pairs = [(b, c) for b in range(5) for c in range(b + 1, 5)]
+    for a in range(5):
+        for pr in pairs:
+            s15 = ([p for p in ps if p.name in ("Q", "u^c", "e^c") and p.places == (a,)]
+                   + [p for p in ps if p.name in ("d^c", "L") and p.places == pr])
+            assert len(s15) == 15
+            assert {l.charge for l in s15} == {F(0), F(1, 3), F(-1, 3), F(2, 3), F(-2, 3), F(1), F(-1)}
+            assert sum(l.charge for l in s15) == 0 and sum(l.charge ** 3 for l in s15) == 0
+            assert sum(l.Y for l in s15) == 0 and sum(l.Y ** 3 for l in s15) == 0      # four of the anomaly sums (not all 24)
+            assert sum(l.T3 ** 2 for l in s15) / sum(l.charge ** 2 for l in s15) == F(3, 8)
 
 
 def test_E8_mass_ratios_CRY_563():
@@ -257,34 +254,6 @@ def test_two_ninths_is_a_squared_length_CRY_1513():
     _v, n = spacetime.two_ninths_vector(12)
     assert n == F(2, 9) == F(30 - 12, 81)
     assert all(spacetime.two_ninths_vector(n_)[1] == F(14 - n_, n_ - 3) for n_ in range(9, 15))
-
-
-def test_ladder_roots_interval_minus_three_quarters_T_squared_plus_5_CRY_1515():
-    ladder = labels.matter_roots()
-    for r in ladder:
-        fr = frame.frame(r)
-        T, Fm = frame.own_time(fr), min(fr)
-        assert T == 4 * Fm + 6
-        assert 4 * frame.interval(fr) == -3 * T * T + 20
-        assert F(frame.interval(fr)) == F(spacetime.form(12, frame.on_links(fr), frame.on_links(fr)))
-    assert frame.averaged([frame.frame(ladder[0])]) == F(-3, 4) * frame.own_time(frame.frame(ladder[0])) ** 2 + 5
-
-
-def test_32_space_like_matter_roots_all_quarks_CRY_1515():
-    sp = [r for r in labels.matter_roots() if frame.kind_of_frame(frame.frame(r)) == "space-like"]
-    assert len(sp) == 32
-    assert {labels.old_label(r).kind for r in sp} <= {"u", "d", "u^c", "d^c", "-u", "-d", "-u^c", "-d^c"}
-    # every lepton is time-like
-    assert all(frame.kind_of_frame(frame.frame(r)) == "time-like"
-               for r in labels.matter_roots() if labels.old_label(r).kind.lstrip("-") in ("e", "nu", "e^c", "nu^c"))
-
-
-def test_averaged_over_alignments_minus_three_quarters_T_squared_plus_5m_CRY_1520():
-    L = labels.matter_roots()
-    for idx in [(0, 7), (0, 7, 9), (3, 50, 100)]:
-        frs = [frame.frame(L[i]) for i in idx]
-        T = sum(frame.own_time(f) for f in frs)
-        assert frame.averaged(frs) == F(-3, 4) * T * T + 5 * len(frs)
 
 
 def test_light_is_one_link_212_of_the_roots_CRY_1520():

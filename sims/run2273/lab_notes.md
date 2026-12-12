@@ -50,3 +50,12 @@ Over 240 ticks (eight days; two bodies of four): stretch 10^16.9 (E10), 21.6 (E1
   gravity's ratio is the square of the mass ratio.
 - Triangle numbers meet the days: -30 at E13 (E8's day), -24 at E15 (the day of 24), -18 at E21 (E7's h).
   A sight only.
+
+## Put in: E12 and eight frames (Tom: "I live in E12 ... 240 is 8 frames. Let's just put it in if it works")
+E12 is where we live (an observation, a target), 240 ticks = 8 frames of 30. Then lambda_12^240 = 10^24.19 and
+gamma_12^240 = 10^19.84. Ticks of E12's stretch between the Planck mass (sqrt(hbar c / G)) and each mass,
+N = ln(m_P/m) / ln lambda_12: e 222.02, mu 199.05, tau 186.89, p 189.64, pi+ 197.85, W 170.46, Z 169.92,
+H 168.55, top 167.17. With the reduced Planck mass every N drops by 6.95.
+Lead: the electron sits at 222.02 = 240 - 18, eight frames less the 18 ticks of the day on which its left meets its
+right (CRY-1575); the muon at 199.05. A fit used as a guide: which Planck mass belongs (the framework's own G,
+0.76478 in axis steps) shifts every N by a constant and decides it.

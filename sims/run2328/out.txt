@@ -1,0 +1,6 @@
+tick keeps sum |x|^p for p in 1, 1.5, 2, 3, 4: [False, False, True, False, False]
+root lines: 120  frames: 2025  rank: 85
+frame readings: dimension 36  all quadratic: True
+certainty gap with shells 1..1 (120 lines): 0.5
+certainty gap with shells 1..2 (1200 lines): 0.288675
+certainty gap with shells 1..3 (4560 lines): 0.173205

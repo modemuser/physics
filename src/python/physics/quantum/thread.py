@@ -21,7 +21,7 @@ and their opposites, the parts b, u2, the clock plane and the two five-fold plan
 Shows (computed; tests in tests/test_thread.py): the three readings above on the net, against physics.matter.atom's own
 eigenstates. Does NOT show: where V comes from (here the put-in Coulomb kernel of physics.matter.atom; the walk's own Green's
 function is the candidate, run 2262), nor (until run 2327) why the observer's angle is a quarter turn: only theta = +-pi/2 keeps the total the observer
-reads (angles_that_keep_the_total), given that total is the sum of squares (the Born rule, still borrowed). Given H, the three readings are
+reads (angles_that_keep_the_total), given that total is the sum of squares (the Born rule, found in run 2328: quantum.born). Given H, the three readings are
 guaranteed by mathematics (one analytic function of z); what the module adds is that one object, read at three angles,
 stands in for three borrowed methods (Feynman-Kac, Schroedinger, the sign of a node).
 """

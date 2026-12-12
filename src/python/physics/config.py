@@ -393,6 +393,13 @@ def _make_defaults() -> dict[str, Setting]:
             kind="put in",
             used_by=("quantum.fermions.machine_order",),
         ),
+        Setting(
+            name="observer_directions_continuous",
+            value="a reading is not below nothing in every direction, not only on the lattice's lines",
+            meaning="The observer's directions are continuous (angles are the observer's, the stage is counted); with it a reading certain on a state psi is psi psi^T, the Born rule (run 2328). On the lattice's lines alone the gap narrows over shells 1 to 3 (1/2, 1/(2 sqrt3), sqrt3/10) and does not close; the same premise as CRY-2030/2039",
+            kind="put in",
+            used_by=("quantum.born.certainty_gap",),
+        ),
         # ---- Borrowed & Found Law Ledger ----
         Setting(
             name="law_coulomb_1_over_r",
@@ -435,7 +442,7 @@ def _make_defaults() -> dict[str, Setting]:
         Setting(
             name="law_the_thread",
             value="U(z) = exp(-z H) at theta = 0, pi/2, pi",
-            meaning="One complex-time propagator U(z) = exp(-z H) on the net: Feynman-Kac count at theta = 0, Schroedinger/Wick quarter turn at theta = pi/2, carried sign at theta = pi. Found (run 2327), given the Born total (law_born_rule, still borrowed): d/dtau |U|^2 = -2 cos(theta) <H>, so only theta = +-pi/2 keeps what the observer reads summing to the same; the machine's own lifted tick is exp(-i H) with H Hermitian (eigenvalues whole multiples of 2 pi/30), its inverse exp(+i H)",
+            meaning="One complex-time propagator U(z) = exp(-z H) on the net: Feynman-Kac count at theta = 0, Schroedinger/Wick quarter turn at theta = pi/2, carried sign at theta = pi. Found (run 2327), given the Born total (law_born_rule, found in run 2328): d/dtau |U|^2 = -2 cos(theta) <H>, so only theta = +-pi/2 keeps what the observer reads summing to the same; the machine's own lifted tick is exp(-i H) with H Hermitian (eigenvalues whole multiples of 2 pi/30), its inverse exp(+i H)",
             kind="found",
             used_by=(
                 "matter.twobody.ground",
@@ -488,8 +495,8 @@ def _make_defaults() -> dict[str, Setting]:
         Setting(
             name="law_born_rule",
             value="P = |psi|^2",
-            meaning="Quadratic Born probability rule and Hilbert-space inner-product overlaps",
-            kind="borrowed",
+            meaning="Quadratic Born probability rule and Hilbert-space inner-product overlaps. Found (run 2328), given that the readings of a complete set of outcomes add to one and the observer's directions are continuous (observer_directions_continuous): the tick keeps only the sum of squares; every reading with the same sum over E8's 2025 frames of root lines is a quadratic form r^T M r (dimension 36; Lean CRY-096); certainty on psi forces M = psi psi^T only in the continuum (gap 1/2, 1/(2 sqrt3), sqrt3/10 over shells 1 to 3)",
+            kind="found",
             used_by=(
                 "quantum.correlation",
                 "quantum.sorkin_I3",
@@ -498,8 +505,9 @@ def _make_defaults() -> dict[str, Setting]:
                 "matter.atom.net_atom_states",
                 "thermo.boltzmann.jaynes_1s_comparison",
                 "matter.feynman_kac.wick_rotation_check",
+                "quantum.born.reading",
             ),
-            to_find="Event of two at the E9 hinge: two paths meeting weighs outcomes by squares of sizes (CRY-097, CRY-100)",
+            found_by="test_born.test_every_frame_reading_is_a_quadratic_form",
         ),
         Setting(
             name="law_landauer_heat",

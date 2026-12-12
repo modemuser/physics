@@ -1,0 +1,162 @@
+"""The Born rule from E8's own frames (run 2328).
+
+A reading of a complete set of outcomes adds to one (the first premise: shares add to one). On E8 the complete sets
+are there already: the 120 lines of its roots hold 2025 frames of eight mutually orthogonal lines. Three facts:
+
+  1. The machine's step keeps one total only: the tick, written in orthonormal coordinates, is orthogonal, so it keeps
+     sum x_i^2 and changes every other sum |x_i|^p (tick_keeps).
+  2. Every reading that adds to the same total over each of the 2025 frames is a quadratic form, f(r) = r^T M r: the
+     frame sums have rank 85 on the 120 lines, the readings are a space of dimension 36, exactly the symmetric 8 x 8
+     matrices (discrete Gleason; Lean: Physics/Particles/E8DiscreteGleasonBornRule, CRY-096, CRY-461).
+  3. A reading certain on the line of a state psi is M = psi psi^T, the Born rule (r . psi)^2, only when it is not
+     below nothing in every direction. Not below nothing on the lattice's lines alone is not enough: the largest
+     departure from psi psi^T allowed is 1/2 on the roots' 120 lines, 1/(2 sqrt3) with the second shell, sqrt3/10 with
+     the third (certainty_gap): it narrows and closes only in the continuum of directions, which is the observer's.
+
+So the counted stage forces the square (1, 2), and the observer's continuum of directions forces the state to be read as
+itself (3). Put in: the observer's directions are continuous (config: observer_directions_continuous). Tests in
+tests/test_born.py.
+"""
+from __future__ import annotations
+
+from functools import lru_cache
+
+import numpy as np
+from numpy.typing import NDArray
+
+from physics import e8
+from physics.machine import tick as machine_tick
+
+BORROWED_LAWS: tuple[str, ...] = ("law_born_rule",)
+
+Mat = NDArray[np.float64]
+
+
+@lru_cache(maxsize=1)
+def _to_orthonormal() -> Mat:
+    """L^T with Cartan = L L^T: root coordinates c -> orthonormal coordinates x = L^T c (|x|^2 = <c, c>)."""
+    return np.asarray(np.linalg.cholesky(e8.CARTAN.astype(np.float64)).T, dtype=np.float64)
+
+
+def _lines(vectors: list[NDArray[np.int64]]) -> Mat:
+    """Unit vectors in orthonormal coordinates, one for each line (v and -v are one line)."""
+    seen: dict[tuple[int, ...], NDArray[np.int64]] = {}
+    for v in vectors:
+        t = tuple(int(c) for c in v)
+        if t in seen or tuple(-c for c in t) in seen:
+            continue
+        seen[t] = v
+    lt = _to_orthonormal()
+    xs = np.array([lt @ v for v in seen.values()], dtype=np.float64)
+    return np.asarray(xs / np.linalg.norm(xs, axis=1)[:, None], dtype=np.float64)
+
+
+@lru_cache(maxsize=1)
+def root_lines() -> Mat:
+    """E8's 120 root lines, as unit vectors in R^8."""
+    return _lines([np.array(r, dtype=np.int64) for r in e8.ROOTS])
+
+
+@lru_cache(maxsize=4)
+def shell_lines(shell: int) -> Mat:
+    """The lines of the E8 lattice's vectors of norm 2 shell (shell 1: the roots; 2: a + b with <a, b> = 0, norm 4;
+    3: a + b with <a, b> = 1, norm 6)."""
+    roots = [np.array(r, dtype=np.int64) for r in e8.ROOTS]
+    if shell == 1:
+        return root_lines()
+    want = {2: 0, 3: 1}[shell]
+    return _lines([a + b for a in roots for b in roots if e8.inner(a, b) == want])
+
+
+@lru_cache(maxsize=1)
+def frames() -> tuple[tuple[int, ...], ...]:
+    """All sets of eight mutually orthogonal root lines (complete sets of outcomes on E8's lines): 2025 of them."""
+    x = root_lines()
+    orth = np.abs(x @ x.T) < 1e-9
+    nbr = [frozenset(int(j) for j in np.nonzero(orth[i])[0]) for i in range(len(x))]
+    out: list[tuple[int, ...]] = []
+
+    def grow(clique: list[int], cand: frozenset[int]) -> None:
+        if len(clique) == 8:
+            out.append(tuple(clique))
+            return
+        for j in sorted(cand):
+            if j > clique[-1]:
+                grow(clique + [j], cand & nbr[j])
+
+    for i in range(len(x)):
+        grow([i], nbr[i])
+    return tuple(out)
+
+
+def frame_matrix() -> Mat:
+    """Rows: frames; columns: lines; 1 where the line is in the frame."""
+    fr = frames()
+    a = np.zeros((len(fr), len(root_lines())), dtype=np.float64)
+    for k, f in enumerate(fr):
+        a[k, list(f)] = 1.0
+    return a
+
+
+_IDX = [(i, j) for i in range(8) for j in range(i, 8)]
+
+
+def _quadratic_row(x: NDArray[np.float64]) -> NDArray[np.float64]:
+    """x^T M x as a linear function of the 36 entries M_ij (i <= j)."""
+    return np.array([x[i] * x[j] * (1.0 if i == j else 2.0) for i, j in _IDX], dtype=np.float64)
+
+
+def frame_readings_dimension() -> int:
+    """Dimension of the readings f on the 120 lines with the same sum over every frame (f and its total together)."""
+    a = frame_matrix()
+    return int(a.shape[1] + 1 - np.linalg.matrix_rank(np.hstack([a, -np.ones((a.shape[0], 1))])))
+
+
+def frame_readings_are_quadratic() -> bool:
+    """Every reading with the same sum over every frame is r^T M r for a symmetric M (and every such form is one)."""
+    a = frame_matrix()
+    q = np.array([_quadratic_row(x) for x in root_lines()])
+    rank = int(np.linalg.matrix_rank(a))
+    null = np.linalg.svd(a)[2][rank:].T
+    span = np.hstack([q, null, np.ones((a.shape[1], 1))])
+    return int(np.linalg.matrix_rank(q)) == 36 == int(np.linalg.matrix_rank(span)) == frame_readings_dimension()
+
+
+def tick_orthonormal() -> Mat:
+    """The tick (E8's affine reflections' turn on the eight dimensions) in orthonormal coordinates."""
+    lt = _to_orthonormal()
+    return np.asarray(lt @ machine_tick.tick_matrix().astype(np.float64) @ np.linalg.inv(lt), dtype=np.float64)
+
+
+def tick_keeps(p: float, seed: int = 0) -> bool:
+    """Whether one tick keeps sum |x_i|^p of a random state."""
+    x = np.random.default_rng(seed).normal(size=8)
+    m = tick_orthonormal()
+    return bool(abs(np.sum(np.abs(m @ x) ** p) - np.sum(np.abs(x) ** p)) < 1e-10)
+
+
+def reading(state: Mat, line: NDArray[np.float64]) -> float:
+    """The share read on a line: r^T M r (M = psi psi^T for a state psi: the Born rule (r . psi)^2)."""
+    r = line / np.linalg.norm(line)
+    return float(r @ state @ r)
+
+
+def certainty_gap(psi: NDArray[np.float64], lines: Mat) -> float:
+    """The largest departure |M_ij - psi_i psi_j| of a quadratic reading with trace 1, certain on psi (psi^T M psi = 1)
+    and not below nothing on the given lines. Zero would mean the lines alone force the Born rule."""
+    from scipy.optimize import linprog
+    p = np.outer(psi, psi)
+    target = np.array([p[i, j] for i, j in _IDX])
+    tr = np.array([1.0 if i == j else 0.0 for i, j in _IDX])
+    q = np.array([_quadratic_row(x) for x in lines])
+    a_eq = np.vstack([tr, _quadratic_row(psi)])
+    worst = 0.0
+    for m in range(36):
+        for sign in (1.0, -1.0):
+            c = np.zeros(36)
+            c[m] = sign
+            res = linprog(c, A_ub=-q, b_ub=np.zeros(len(lines)), A_eq=a_eq, b_eq=[1.0, 1.0],
+                          bounds=[(None, None)] * 36, method="highs")
+            assert res.status == 0, res.message
+            worst = max(worst, abs(float(res.x[m]) - float(target[m])))
+    return worst

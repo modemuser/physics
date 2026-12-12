@@ -124,3 +124,39 @@ def structural_observer(n: int = 12, k: float = 0, order: tuple[int, ...] | None
     lam = boost_plane(n, order)[0]
     Q, E = counts_of(observer_time(n)[0], n, order)
     return Observer(0.5 * math.log(Q / E) + k * math.log(lam))
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Frames and the now (run 2304). One frame is one null link n_i (light-like, one chi); four frames are the observer's
+# time w = n_1 + ... + n_4 (time-like, a body). The now is a window of turns around the present: sum_k a_k T^k x,
+# the default (-1, 0, +1) with weights 1. Counts are linear, so a window multiplies Q by sum a_k lambda^k and E by
+# sum a_k lambda^-k: the depth moves by (1/2) ln(sum a_k lambda^k / sum a_k lambda^-k), zero for a symmetric window.
+
+def depth_of(x, n: int = 12, order: tuple[int, ...] | None = None) -> float:
+    """(1/2) ln(Q/E) of x (both counts positive), the depth of x in the boost plane."""
+    Q, E = counts_of(x, n, order)
+    return 0.5 * math.log(Q / E)
+
+
+def frames(n: int = 12):
+    """The null links n_1 .. n_(n-8) (one frame each) as float vectors."""
+    import numpy as np
+    from .spacetime import null_links
+    return [np.array(v, dtype=float) for v in null_links(n)]
+
+
+def now(x, n: int = 12, window: dict[int, float] | None = None, order: tuple[int, ...] | None = None):
+    """sum_k a_k T^k x over the window {k: a_k}; default the now {-1: 1, 0: 1, 1: 1}."""
+    import numpy as np
+    _, T = _coxeter(n, order)
+    Ti = np.linalg.inv(T)
+    out = np.zeros(n)
+    for k, a in (window or {-1: 1.0, 0: 1.0, 1: 1.0}).items():
+        out += a * (np.linalg.matrix_power(T, k) if k >= 0 else np.linalg.matrix_power(Ti, -k)) @ np.asarray(x, float)
+    return out
+
+
+def window_shift(window: dict[int, float], n: int = 12) -> float:
+    """The depth a window adds: (1/2) ln(sum a_k lambda^k / sum a_k lambda^-k)."""
+    lam = stretch(n)
+    return 0.5 * math.log(sum(a * lam ** k for k, a in window.items()) / sum(a * lam ** -k for k, a in window.items()))

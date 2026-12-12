@@ -42,6 +42,22 @@ def test_counts_from_the_structure() -> None:
     assert abs(OB.structural_observer(12, 30).y - o.y - 30 * math.log(OB.stretch(12))) < 1e-10
 
 
+
+def test_frames_and_the_now() -> None:
+    import numpy as np
+    from ..spacetime import observer_time
+    for n in (10, 12, 13):
+        lam, vp, vm, G = OB.boost_plane(n)
+        w = np.array(observer_time(n)[0], float); y0 = OB.depth_of(w, n); fr = OB.frames(n)
+        assert all(abs(f @ G @ f) < 1e-12 for f in fr) and float(w @ G @ w) < 0      # a frame light-like, the sum a body
+        ys = [OB.depth_of(f, n) for f in fr]
+        assert all(abs((ys[i] + ys[-1 - i]) / 2 - y0) < 1e-10 for i in range(len(ys)))  # frames mirror about the body
+        assert abs(ys[0] - y0 - math.log(lam) / 2) < 1e-10 and abs(y0 - ys[-1] - math.log(lam) / 2) < 1e-10
+        assert abs(OB.depth_of(OB.now(w, n), n) - y0) < 1e-10                         # the now keeps the depth
+        for win in ({0: 1, 1: 1, 2: 1}, {k: 1 for k in range(30)}):
+            assert abs(OB.depth_of(OB.now(w, n, win), n) - y0 - OB.window_shift(win, n)) < 1e-9
+
+
 if __name__ == "__main__":
-    for name in ("test_depth_shares_counts_agree", "test_thirds_and_turns", "test_counts_from_the_structure"):
+    for name in ("test_depth_shares_counts_agree", "test_thirds_and_turns", "test_counts_from_the_structure", "test_frames_and_the_now"):
         globals()[name](); print("ok", name)

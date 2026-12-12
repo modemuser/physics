@@ -429,8 +429,12 @@ def run_ct_gfmc_walkers(
     n_blocks: int = 16,
     substeps_per_block: int = 4,
     seed: int = 7,
+    recorder: Callable[[int, int, int, NDArray[np.int64], NDArray[np.int64]], None] | None = None,
 ) -> dict[str, Any]:
-    """Propagate N_e signed BCC walkers via exact zero-dtau continuous-time lattice GFMC."""
+    """Propagate N_e signed BCC walkers via exact zero-dtau continuous-time lattice GFMC.
+
+    `recorder(step, n_burn, n_steps, pos, sel)`, if given, is called after each resampling with the walkers'
+    positions and the parent index of each new walker (used by `physics.cloud` for forward walking)."""
     rng = np.random.default_rng(seed)
     l_core = min(32, L)
     r2_m = 64 if l_core >= 24 else 16
@@ -527,6 +531,8 @@ def run_ct_gfmc_walkers(
         u0 = (_rng_random(rng, 1)[0] + np.arange(w_pop, dtype=np.float64)) / float(w_pop)
         sel = _np_min_i(_np_searchsorted(cdf_w, u0), w_pop - 1)
         pos = pos[sel]
+        if recorder is not None:
+            recorder(step_idx, n_burn, n_burn + n_meas, pos, sel)
 
     arr = _as_f64(samples) / ry
     blocks = _np_array_split(arr, n_blocks)

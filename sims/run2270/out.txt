@@ -1,0 +1,17 @@
+Li 1s2 2s (2S): E = -20.238 +/- 0.009 Ry; recorded 83200, ESS pure 22368; forward 1.50/Ry; 76 s
+   mean ranked radii (a0): [0.23, 0.53, 3.63]
+   D(r) peaks pure: [0.62, 2.88]
+   D(r) peaks mixed: [0.62, 2.62]
+Li without the swap sign: E = -23.330 +/- 0.023 Ry; recorded 83200, ESS pure 13331; forward 1.50/Ry; 77 s
+   mean ranked radii (a0): [0.24, 0.49, 0.87]
+   D(r) peaks pure: [0.62]
+   D(r) peaks mixed: [0.62]
+He 1s2s (3S): E = -4.863 +/- 0.002 Ry; recorded 83200, ESS pure 61308; forward 1.50/Ry; 23 s
+   mean ranked radii (a0): [0.64, 4.72]
+   D(r) peaks pure: [0.62, 3.88]
+   D(r) peaks mixed: [0.62, 3.12, 3.62]
+He 1s2p (3P): E = -4.738 +/- 0.001 Ry; recorded 83200, ESS pure 65576; forward 1.50/Ry; 24 s
+   mean ranked radii (a0): [0.67, 5.72]
+   D(r) peaks pure: [0.62, 5.12]
+   D(r) peaks mixed: [0.62, 5.38]
+   outer electron |x|/r (lobes along x if near 1): 0.71

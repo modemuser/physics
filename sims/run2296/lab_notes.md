@@ -18,3 +18,8 @@ other split, 1 + 3: three generations as the 3 (the differences of the four copi
 S4 restricted to the triangle is 1 + w + w^2, Koide's circulant. Published relatives (from memory, to be checked):
 A4 and S4 as flavour groups (Ma and Rajasekaran 2001; Altarelli and Feruglio 2005; Lam 2008 on S4 and tribimaximal
 mixing).
+- Shape noted (12 Dec, from run 2295's numbers, no new run): the electron copies' tick periods 5, 6, 10, 15 are the
+  products of the modem's carriers 2, 3, 5 (5; 2 x 3; 2 x 5; 3 x 5), whose full product is the day, 30. CRY-1893: the
+  eight reflections' turn keeps nested rasters of E8 scaled by sqrt2, sqrt3, sqrt5 (index 16, 81, 625), each with the
+  same turn. Lead: a copy's mass read from which carriers (which nested rasters, drawn as membranes, WAL-021) its ring
+  rides. Not tested.

@@ -104,12 +104,29 @@ def rank(d: int) -> int:
     return int(sum((P[i][i] for i in range(8)), Fraction(0)))
 
 
-def carrier_day(M: NDArray[np.int64], perm: NDArray[np.int64], d: int) -> NDArray[np.int64]:
-    """D_d = sum_t c_d(t) W^-t M W^t on the 240 roots, W given as the permutation perm (feynman.tick_perm:
-    the root at index i goes to index perm[i]).  d any divisor of 30."""
+def tick_operator(tick: NDArray[np.int64]) -> NDArray[np.int64]:
+    """The tick on the 240 root vectors as a matrix: a permutation (feynman.tick_perm: index i goes to tick[i]) or,
+    given already as a 240 x 240 signed permutation (feynman.signed_tick, the tick lifted to the signs), that."""
+    if tick.ndim == 2:
+        return tick
     n = len(ROOTS)
     Wm = np.zeros((n, n), dtype=np.int64)
-    Wm[perm, np.arange(n)] = 1
+    Wm[tick, np.arange(n)] = 1
+    return Wm
+
+
+def _perm_and_signs(tick: NDArray[np.int64]) -> tuple[NDArray[np.int64], NDArray[np.int64]]:
+    if tick.ndim == 1:
+        return tick, np.ones(len(tick), dtype=np.int64)
+    perm = np.argmax(np.abs(tick), axis=0)
+    return perm, tick[perm, np.arange(tick.shape[1])]
+
+
+def carrier_day(M: NDArray[np.int64], perm: NDArray[np.int64], d: int) -> NDArray[np.int64]:
+    """D_d = sum_t c_d(t) W^-t M W^t on the 240 roots, W the tick: a permutation (feynman.tick_perm: the root at
+    index i goes to index perm[i]) or the signed tick (feynman.signed_tick).  d any divisor of 30."""
+    n = len(ROOTS)
+    Wm = tick_operator(perm)
     out = np.zeros((n, n), dtype=np.int64)
     A, Ainv = np.eye(n, dtype=np.int64), np.eye(n, dtype=np.int64)
     for t in range(DAY):
@@ -125,13 +142,13 @@ def primes_of(d: int) -> tuple[int, ...]:
 
 def carrier_day_float(M: NDArray[np.float64], perm: NDArray[np.int64], d: int) -> NDArray[np.float64]:
     n = len(ROOTS)
+    p, s = _perm_and_signs(perm)
     out = np.zeros((n, n))
-    idx = np.arange(n)
-    cur = idx.copy()                      # W^t as an index map: root i -> cur[i]
+    cur, sg = np.arange(n), np.ones(n)   # W^t E_i = sg[i] E_cur[i]
     for t in range(DAY):
-        # (W^-t M W^t)[i, j] = M[cur[i], cur[j]]
-        out += ramanujan(d, t) * M[np.ix_(cur, cur)]
-        cur = perm[cur]
+        # (W^-t M W^t)[i, j] = sg[i] sg[j] M[cur[i], cur[j]]
+        out += ramanujan(d, t) * (sg[:, None] * M[np.ix_(cur, cur)] * sg[None, :])
+        sg, cur = sg * s[cur], p[cur]
     return out
 
 

@@ -6,7 +6,8 @@ eps(a, b) = prod_ij e_ij^(a_i b_j) on simple-root coordinates, e_ii = -1, e_ij =
 <a, h> = -1 and become a + h, with amplitude g eps(a, h). The amplitude for a line to come back to itself after N ticks
 with k corners is a sum over histories, signed (Feynman) or unsigned (counting). Put in: the set of standing roots (the roots the tick keeps standing for every meeting to borrow from; seen
 through the modem, the Higgs field),
-that one tick allows at most one corner, and that the tick moves E_a to E_(Wa) with no sign.
+that one tick allows at most one corner. The tick moves E_a to eta(a) E_(Wa), its lift to the signs (run 2313,
+tick_signs, signed_tick); before run 2313 it moved E_a with no sign (a put-in).
 """
 from __future__ import annotations
 
@@ -113,3 +114,93 @@ def histories_stack(start: Root, M: NDArray[np.int64], n_ticks: int, k_max: int,
         new[1:] += np.einsum("ij,klj->kli", M, w[:-1])
         v = new
     return v
+
+
+# ---- the tick lifted to the signs (run 2313) ----------------------------------------------------------------------
+# sigma(E_a) = eta(a) E_(Wa), sigma(h) = W h, an automorphism of E8's algebra when
+#     eta(a + b) = eta(a) eta(b) eps(Wa, Wb) eps(a, b)   and   eta(-a) = eta(a) eps(a, -a) eps(Wa, -Wa).
+# eta is fixed by its values on the simple roots (a torus's worth of freedom). The freedom multiplies S^30 by
+# sigma^f(a) (f the drift), sigma = prod_i s_i^(b_i): two classes (run 2313). With +1 on every simple root S has order
+# 60 and S^30 = (-1)^f (the weak doublets Q, L, X come back with a minus sign after a day); flipping the first simple
+# root gives order 30. tick_signs(order) returns either.
+
+def _act_on(W: tuple[tuple[int, ...], ...], r: Root) -> Root:
+    return act(W, r)
+
+
+@lru_cache(maxsize=None)
+def tick_signs(order: int = 30) -> tuple[int, ...]:
+    """eta(a) for every root (in ROOTS order): order 30 (eta = -1 on the first simple root, +1 on the others) or
+    order 60 (+1 on every simple root); raises if the rules contradict each other."""
+    if order not in (30, 60):
+        raise ValueError("the lifted tick has order 30 or 60")
+    W = tick_matrix()
+    img = {r: act(W, r) for r in ROOTS}
+    eta: dict[Root, int] = {}
+    simple = [tuple(1 if i == j else 0 for i in range(8)) for j in range(8)]
+    for i, s in enumerate(simple):
+        eta[s] = -1 if (order == 30 and i == 0) else 1
+    frontier = list(simple)
+    roots = set(ROOTS)
+    while frontier:
+        new: list[Root] = []
+        for a in frontier:
+            na = tuple(-x for x in a)
+            if na not in eta:
+                eta[na] = eta[a] * eps(a, na) * eps(img[a], img[na])
+                new.append(na)
+            for b in list(eta):
+                c = tuple(x + y for x, y in zip(a, b))
+                if c in roots and c not in eta:
+                    eta[c] = eta[a] * eta[b] * eps(img[a], img[b]) * eps(a, b)
+                    new.append(c)
+        frontier = new
+    if len(eta) != len(ROOTS):
+        raise ValueError(f"the lift reached {len(eta)} roots")
+    for a in ROOTS:                                    # every rule, every pair
+        na = tuple(-x for x in a)
+        if eta[na] != eta[a] * eps(a, na) * eps(img[a], img[na]):
+            raise ValueError("eta(-a) rule fails")
+        for b in ROOTS:
+            c = tuple(x + y for x, y in zip(a, b))
+            if c in roots and eta[c] != eta[a] * eta[b] * eps(img[a], img[b]) * eps(a, b):
+                raise ValueError(f"no lift: the rule fails at {a}, {b}")
+    return tuple(eta[r] for r in ROOTS)
+
+
+def signed_tick(order: int = 30) -> NDArray[np.int64]:
+    """S on the 240 root vectors: S E_a = eta(a) E_(Wa)."""
+    perm, eta = tick_perm(), tick_signs(order)
+    S = np.zeros((N_ROOTS, N_ROOTS), dtype=np.int64)
+    S[perm, np.arange(N_ROOTS)] = eta
+    return S
+
+
+def standing_amplitudes(standing: Iterable[Root], order: int = 30, power: int = 6) -> dict[Root, int]:
+    """Amplitudes c_h = +-1 on the standing roots that the lifted tick's power S^p carries: c_(W^p h) = eta_p(h) c_h,
+    eta_p the sign S^p puts on h (+1 at the first root of each orbit). Raises if an orbit closes with a minus sign:
+    then no amplitude on it is carried by the tick."""
+    S = np.linalg.matrix_power(signed_tick(order), power)
+    st = list(standing)
+    c: dict[Root, int] = {}
+    for h0 in st:
+        if h0 in c:
+            continue
+        c[h0], h = 1, h0
+        while True:
+            j = int(np.flatnonzero(S[:, INDEX[h]])[0])
+            nxt, sign = ROOTS[j], int(S[j, INDEX[h]])
+            if nxt == h0:
+                if c[h] * sign != c[h0]:
+                    raise ValueError(f"no amplitude carried by S^{power} on the orbit of {h0}")
+                break
+            if nxt not in st:
+                raise ValueError("the standing set is not closed under the tick's power")
+            c[nxt] = c[h] * sign
+            h = nxt
+    return c
+
+
+def corner_matrix_with(amplitudes: dict[Root, int], signed: bool = True) -> NDArray[np.int64]:
+    """sum_h c_h M_h."""
+    return sum((c * corner_matrix([h], signed) for h, c in amplitudes.items()), np.zeros((N_ROOTS, N_ROOTS), dtype=np.int64))

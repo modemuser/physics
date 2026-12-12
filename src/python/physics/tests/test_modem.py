@@ -133,6 +133,29 @@ def test_the_nexus_puts_the_light_electron_where_one_looks() -> None:
     m0, m1 = (np.linalg.svd(MS.block(LN.observed_day(plain, perm, LN.aimed(h, (5,))), e, L), compute_uv=False) for h in (h0, h1))
     assert np.allclose(m0, m1)
 
+
+def test_the_nexus_with_the_lifted_tick() -> None:
+    """Run 2313: with the tick lifted to the signs and the amplitudes it carries, aims one ring step apart give the
+    same masses with signed corners, and aimed at a neutral L the two lightest electron states sit on the aimed places."""
+    from ..e8 import INDEX
+    from ..particles import masses as MS
+    from ..modem import lens as LN
+    S = feynman.signed_tick(30)
+    H = MS.standing_higgs()
+    c = feynman.standing_amplitudes(H, 30, 6)
+    corners = {h: (c[h] * feynman.corner_matrix([h], True)).astype(float) for h in H}
+    e = MS.select(lambda p: p.name == "e")
+    L = MS.select(lambda p: p.name == "L" and p.charge == -1)
+    place = [p.places[0] for p in e]
+    h0 = [h for h in H if particles.particle(h).name == "L"][0]
+    h1 = ROOTS[int(np.flatnonzero(np.linalg.matrix_power(S, 6)[:, INDEX[h0]])[0])]
+    out = []
+    for h in (h0, h1):
+        U, s, _ = np.linalg.svd(MS.block(LN.observed_day(corners, S, LN.aimed(h, (5,))), e, L))
+        out.append(s)
+        assert {place[int(np.argmax(abs(U[:, i])))] for i in (3, 4)} == set(particles.particle(h).places)
+    assert np.allclose(out[0], out[1])
+
 if __name__ == "__main__":
     for name, f in list(globals().items()):
         if name.startswith("test_") and callable(f):

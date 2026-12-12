@@ -1,0 +1,29 @@
+=== RUN 2276: ATTRACTION FROM LIGHT (FREE-WALK KERNEL + LIGHT CHARGES) ===
+
+1. Free-walk Green kernel audit:
+  BZ poles (lambda == 0): 4
+  S_diff vs 2*K_atom max diff (L=64): 0.000e+00
+  Time-step sum N=400 vs exact S_diff (L=32): 1.610e-05
+  Unitary walk |(1 - e^(i omega))^-1|^2 vs 1/(2 lambda) max err: 1.332e-15
+  Unitary first-order Re((1 - e^(i omega))^-1) - 1/2 max err: 1.110e-15
+  theta-branch / omega-branch ratio (small q = 0.01..0.2): [1.000025, 1.000626, 1.002514, 1.010231]
+  theta-branch / omega-branch ratio (random q): [1.012861, 3.371816]
+  K_walk(0) = 0.6966026639 vs G0/2 = 0.6966019648 (err 6.990e-07)
+  K_walk vs atom.kernel_table max diff: 1.664e-03
+  pi * r * K_walk(r) for r in [30, 50]: [0.999516, 1.00038]
+  Normalisation factors: {'unitary_born_omega_to_K': '1', 'diffusive_sum_to_K': '1/2', 'K_to_1_over_r': 'pi', 'diffusive_sum_to_1_over_r': 'pi/2', 'bz_pole_count': 4}
+
+2. Charges from physics.light (electron + CRY-1873 nucleon roots):
+  q_e (right -chi_0): -1, q_e (left L): ['-1']
+  nucleon total: 20, changer == U2: True, changer == -U2: False
+  EO=(-9, 6): count=10, Y=['1/2'], T3=['1/2'], Q=['1'], kinds=['Lbar']
+  EO=(6, -9): count=10, Y=['1/2'], T3=['-1/2'], Q=['0'], kinds=['Lbar']
+  q_e * q_p = -1 (coupling alpha put in)
+
+3. Hydrogen spectrum (m = pi/4, coupling alpha = 1/a_B put in):
+    a_B    L     1s/E1     2s/E1     2p/E1     3p/E1     3d/E1     Lyman    Balmer
+    3.0  192   2.26974   0.41993   0.25670   0.11396   0.11221   0.88690   0.56287
+    4.0  256   1.50131   0.31899   0.25372   0.11268   0.11172   0.83100   0.55969
+    5.0  320   1.23689   0.28311   0.25237   0.11210   0.11149   0.79596   0.55824
+  extrap (1/a_B^2): 1s=0.76681, 2p=0.24997, 3p=0.11107, 3d=0.11108, Lyman=0.73367, Balmer=0.55566
+  Elapsed: 439.52 s

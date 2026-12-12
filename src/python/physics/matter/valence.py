@@ -22,6 +22,7 @@ import os
 import re
 from fractions import Fraction
 from functools import lru_cache
+from typing import Any
 
 import numpy as np
 
@@ -112,3 +113,53 @@ def nist_multiplicity(z: int) -> int:
                     raise ValueError(f"Z = {z}: ground level {r['Ground Level']!r} has no LS multiplicity")
                 return int(m.group(1))
     raise KeyError(z)
+
+
+# -- The outliers, set beside the screened field's thresholds (run 2338; a lead) -----------------------------------
+
+@lru_cache(maxsize=1)
+def _ground_shells() -> dict[str, tuple[int, str]]:
+    from physics.matter import atom
+    out: dict[str, tuple[int, str]] = {}
+    with open(os.path.join(atom.DATA, "nist_ionization_energies.csv"), encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            if r["At. num"].isdigit() and r["Ion Charge"].strip() in ("0", ""):
+                out[r["Sp. Name"].split()[0]] = (int(r["At. num"]), r["Ground Shells (a)"].strip())
+    return out
+
+
+def measured_configuration(z: int) -> dict[str, int]:
+    """The neutral atom's measured ground configuration as NIST lists it ('[Ar].3d5.4s'), cores expanded."""
+    table = _ground_shells()
+    by_z = {v[0]: (k, v[1]) for k, v in table.items()}
+    out: dict[str, int] = {}
+    for part in by_z[z][1].split("."):
+        core = re.fullmatch(r"\[(\w+)\]", part)
+        if core:
+            out.update(measured_configuration(table[core.group(1)][0]))
+            continue
+        m = re.fullmatch(r"(\d+[spdfg])(\d*)", part)
+        assert m, (z, part)
+        out[m.group(1)] = int(m.group(2) or 1)
+    return out
+
+
+def built_configuration(z: int) -> dict[str, int]:
+    return {o: k for o, _, k in occupation(z)}
+
+
+def outliers(z_range: range = range(1, 104)) -> list[dict[str, Any]]:
+    """Atoms whose measured configuration differs from the built one, each with the level being filled (the built
+    order's last), that level's threshold Z_c (matter.screened) and whether the atom lies below it (early) or not."""
+    from physics.matter import screened
+    zc = {f"{n}{screened.LETTERS[l]}": z for z, n, l in screened.thresholds()}
+    out = []
+    for z in z_range:
+        built, measured = built_configuration(z), measured_configuration(z)
+        if {k: v for k, v in built.items() if v} == {k: v for k, v in measured.items() if v}:
+            continue
+        level = occupation(z)[-1][0]
+        out.append({"z": z, "level": level, "z_c": zc[level], "early": z < zc[level],
+                    "moved": {o: measured.get(o, 0) - built.get(o, 0) for o in set(built) | set(measured)
+                              if measured.get(o, 0) != built.get(o, 0)}})
+    return out

@@ -199,3 +199,41 @@ def tick_order_in_En(n: int = 12, extra_first: bool = False) -> tuple[int, ...]:
     nine = tuple(8 if k == 0 else k - 1 for k in STANDARD_ORDER)
     extra = tuple(range(9, n))
     return extra + nine if extra_first else nine + extra
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# A body of many constituents (run 2306; Tom: "add them all up into one fraction"). The modem's counts add:
+#     alpha = sum E_i / sum B_i,   omega = sum Q_i / sum B_i   (the mediant of the constituents' fractions),
+# so u_body = (sum Q_i - sum E_i) / sum B_i, the mean of the constituents' u when every B_i = 30; the drifts add too,
+# F = sum f_i frames a day. r and -r have the same counts and opposite drift.
+
+@dataclass(frozen=True)
+class Body:
+    E: int
+    Q: int
+    F: int
+    size: int
+
+    @property
+    def alpha(self) -> Fraction:
+        return Fraction(self.E, self.E + self.Q)
+
+    @property
+    def omega(self) -> Fraction:
+        return Fraction(self.Q, self.E + self.Q)
+
+    @property
+    def u(self) -> Fraction:
+        return self.omega - self.alpha
+
+    @property
+    def in_the_now(self) -> bool:
+        return self.F == 0
+
+    def observer(self) -> Observer:
+        return from_counts(self.E, self.Q)
+
+
+def body_of(roots, order: tuple[int, ...] | None = None) -> Body:
+    rs = [read_root(r, order) for r in roots]
+    return Body(sum(x.E for x in rs), sum(x.Q for x in rs), sum(x.f for x in rs), len(rs))

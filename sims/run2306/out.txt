@@ -1,0 +1,19 @@
+Bodies (old labels):
+  all of E8                                    n=240 E= 3780 Q= 3420 alpha=    21/40 u=    -1/20 (-0.0500)  F=+0  now
+  the now (28 roots, f = 0)                    n= 28 E=  420 Q=  420 alpha=      1/2 u=        0 (+0.0000)  F=+0  now
+  family 1 (all roots with generation +-1)     n= 32 E=  520 Q=  440 alpha=    13/24 u=    -1/12 (-0.0833)  F=+0  now
+  family 2 (all roots with generation +-2)     n= 32 E=  488 Q=  472 alpha=   61/120 u=    -1/60 (-0.0167)  F=+0  now
+  family 3 (all roots with generation +-3)     n= 32 E=  488 Q=  472 alpha=   61/120 u=    -1/60 (-0.0167)  F=+0  now
+  family 4 (all roots with generation +-4)     n= 32 E=  520 Q=  440 alpha=    13/24 u=    -1/12 (-0.0833)  F=+0  now
+  proton-like u u d, generation 1, three colours: 3 choices, u in ['-1/45', '-2/45', '0'], F in [0]
+  proton-like u u d, generation 2, three colours: 3 choices, u in ['-1/15', '-1/9', '-4/45'], F in [-3]
+  proton-like u u d, generation 3, three colours: 3 choices, u in ['-1/45', '-2/45', '0'], F in [-6]
+  the e root of generation 1 (as listed, -e at -1): RootReading(E=24, Q=6, n_plus=0, n_minus=6, f=-6, u=Fraction(-3, 5), in_the_now=False, drift_per_day=6)
+Boost counts of a root against its drift (E12, tick order): fit Q - E = k f
+  k = -0.269775, max residual 0.785, correlation -0.9231
+hydrogen-like e sign 1 u -1/6 -0.16666666666666666 F -6 light mass /c 0.9722
+hydrogen-like e sign -1 u -1/6 -0.16666666666666666 F 6 light mass /c 0.9722
+hydrogen-like e sign 1 u -3/20 -0.15 F -6 light mass /c 0.9775
+hydrogen-like e sign -1 u -3/20 -0.15 F 6 light mass /c 0.9775
+hydrogen-like e sign 1 u -11/60 -0.18333333333333332 F -6 light mass /c 0.9664
+hydrogen-like e sign -1 u -11/60 -0.18333333333333332 F 6 light mass /c 0.9664

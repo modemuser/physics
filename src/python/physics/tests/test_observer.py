@@ -73,6 +73,30 @@ def test_the_arrow() -> None:
         assert fwd.y > 0 and abs(fwd.y + back.y) < 1e-10
 
 
+
+def test_bodies_add_their_counts() -> None:
+    import itertools
+    from fractions import Fraction as Fr
+    from ..e8 import ROOTS
+    from ..labels import old_label as O
+    B = OB.body_of(ROOTS)
+    assert (B.E, B.Q, B.F, B.alpha, B.u) == (3780, 3420, 0, Fr(21, 40), Fr(-1, 20))
+    h = hinge.from_counts(B.E, B.Q)
+    assert h.u == B.u and abs(B.observer().u - float(B.u)) < 1e-12
+    now = OB.body_of([r for r in ROOTS if OB.read_root(r).in_the_now])
+    assert now.alpha == now.omega == Fr(1, 2) and now.F == 0           # the now, added up, is balanced
+    for r in ROOTS[:40]:                                                # r and -r: same counts, opposite drift
+        a, b = OB.read_root(r), OB.read_root(tuple(-x for x in r))
+        assert (a.E, a.Q) == (b.E, b.Q) and a.f == -b.f
+    lab = {r: O(r) for r in ROOTS}
+    for g, F in ((1, 0), (2, -3), (3, -6)):                             # u u d with three colours
+        up = [r for r in ROOTS if lab[r].kind == "u" and lab[r].generation == g]
+        dn = [r for r in ROOTS if lab[r].kind == "d" and lab[r].generation == g]
+        Fs = {OB.body_of([a, b, c]).F for a, b in itertools.combinations(up, 2) for c in dn
+              if len({lab[a].colour, lab[b].colour, lab[c].colour}) == 3}
+        assert Fs == {F}
+
+
 if __name__ == "__main__":
-    for name in ("test_depth_shares_counts_agree", "test_thirds_and_turns", "test_counts_from_the_structure", "test_frames_and_the_now", "test_the_arrow"):
+    for name in ("test_depth_shares_counts_agree", "test_thirds_and_turns", "test_counts_from_the_structure", "test_frames_and_the_now", "test_the_arrow", "test_bodies_add_their_counts"):
         globals()[name](); print("ok", name)

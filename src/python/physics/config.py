@@ -306,6 +306,17 @@ def _make_defaults() -> dict[str, Setting]:
             ),
         ),
         Setting(
+            name="observer_depth",
+            value=math.log(2) / 2,
+            meaning="The observer's depth y on the lens (the Mercator row, tanh y = u): carrier d reaches the observer "
+            "with sech(y)^(2d); y = 0 sees the machine's own corner, y -> infinity only the day (run 2299). Like the "
+            "energy at which a probe looks: a living room is shallow, a collider deep. Default: the thirds, u = 1/3, "
+            "y = ln sqrt2 (sech^2 y = 8/9 = 4 alpha omega), a marked value, not derived",
+            kind="given",
+            used_by=("membrane.observer_masses", "membrane.focus_weight"),
+            to_find="What fixes the depth, or whether it is the probe's scale (swept, run 2300)",
+        ),
+        Setting(
             name="boltzmann_day_period",
             value=30,
             meaning="Tick day period N = 30 used to sum discrete null-link walk constructions",

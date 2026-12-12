@@ -77,6 +77,13 @@ def test_focus_limits() -> None:
     assert np.allclose(membrane.focused_day(days, 40.0, m), days[1])
 
 
+
+def test_observer_depth_is_a_given_setting() -> None:
+    from .. import config
+    s = config.setting("observer_depth")
+    assert s.kind == "given" and abs(1 / np.cosh(s.value) ** 2 - 8 / 9) < 1e-12
+
+
 if __name__ == "__main__":
     for name, f in list(globals().items()):
         if name.startswith("test_") and callable(f):

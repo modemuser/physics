@@ -209,3 +209,11 @@ def focus_weight(d: int, y: float, m: dict[int, int] | None = None) -> float:
 def focused_day(carrier_days: dict[int, NDArray[np.int64]], y: float, m: dict[int, int] | None = None) -> NDArray[np.float64]:
     """D_obs(y) = sum_{d | 30} focus_weight(d, y) D_d, given the carrier days D_d (carrier_day)."""
     return sum((focus_weight(d, y, m) * carrier_days[d].astype(float) for d in DIVISORS_30), np.zeros_like(carrier_days[1], dtype=float))
+
+
+def observer_masses(carrier_days: dict[int, NDArray[np.int64]], y: float | None = None) -> NDArray[np.float64]:
+    """The masses an observer at depth y sees (singular values of the focused day, heaviest first); y defaults to
+    config's observer_depth (kind 'given': swept like a probe's scale, run 2300)."""
+    from . import config
+    depth = float(config.get("observer_depth")) if y is None else y
+    return np.linalg.svd(focused_day(carrier_days, depth, {2: 2, 3: 6, 5: 10}), compute_uv=False)

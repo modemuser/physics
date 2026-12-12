@@ -36,6 +36,7 @@ from physics import e8
 from physics import particles
 from physics import pipeline
 from physics.light import exchange
+from physics.quantum import fermions
 from physics.modem import screen
 from physics.quantum import thread
 from physics.machine import tick
@@ -467,7 +468,7 @@ def analyze_potential_from_structure(L: int = 40, alpha: float | None = None) ->
         for r_target in (4.0, 8.0, 12.0, 16.0)
     ]
 
-    v_pot = alpha_val * float(charges["q_e_q_p"]) * g_inf
+    v_pot = alpha_val * exchange.interaction(float(charges["q_e"]), float(charges["q_p"])) * g_inf
     return {
         "L": L,
         "alpha": alpha_val,
@@ -1351,7 +1352,8 @@ def _propagate_2e_sector(
     net_2e = atom.NetHamiltonian(L=lat.L, matvec=mv_2e, coords=coords_1, origin_idx=lat.origin_idx, v_pot=v_2e.reshape(-1))
     krylov = min(int(config.get("thread_krylov")), 24)
 
-    psi = 0.5 * (psi_init + psi_init.T) if sector == "singlet" else 0.5 * (psi_init - psi_init.T)
+    sgn = float(fermions.space_sign(sector))  # +1 singlet, -1 triplet, from the sixteen's modes (run 2323)
+    psi = 0.5 * (psi_init + sgn * psi_init.T)
     psi = psi / math.sqrt(float((psi * psi).sum()))
     psi_c = psi.reshape(-1).astype(np.complex128)
     dt_step = max(float(dtau), 8.0)
@@ -1360,7 +1362,7 @@ def _propagate_2e_sector(
 
     for _ in range(n_tr):
         mat = psi_c.reshape((n_sites, n_sites))
-        mat = 0.5 * (mat + mat.T) if sector == "singlet" else 0.5 * (mat - mat.T)
+        mat = 0.5 * (mat + sgn * mat.T)
         psi_c = mat.reshape(-1) / thread.norm(mat.reshape(-1))
         nxt = thread.step(net_2e, complex(dt_step, 0.0), psi_c, krylov=krylov)
         nrm = thread.norm(nxt)
@@ -1368,7 +1370,7 @@ def _propagate_2e_sector(
         psi_c = nxt / nrm
 
     psi_mat = psi_c.real.reshape((n_sites, n_sites)).astype(np.float64)
-    psi_mat = 0.5 * (psi_mat + psi_mat.T) if sector == "singlet" else 0.5 * (psi_mat - psi_mat.T)
+    psi_mat = 0.5 * (psi_mat + sgn * psi_mat.T)
     psi_mat = psi_mat / math.sqrt(float((psi_mat * psi_mat).sum()))
 
     # Rayleigh energy <psi | H_2e | psi> for exact discrete comparison

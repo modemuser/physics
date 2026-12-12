@@ -19,6 +19,7 @@ from typing import Any, Sequence
 import numpy as np
 from numpy.typing import NDArray
 
+from physics.light import exchange
 from physics import config
 from physics import e8
 from physics.thermo import information
@@ -350,7 +351,7 @@ class ViewRecognizer:
             float(proton_triple[0].space[2] + proton_triple[1].space[2] + proton_triple[2].space[2]),
         )
         sep = math.sqrt(sum((a - b) ** 2 for a, b in zip(e_pos, p_pos)))
-        q_prod = e_ev.charge * p_charge
+        q_prod = exchange.sign(1) * e_ev.charge * p_charge  # the sign from E12's links (run 2324)
         return ObservedAtom(
             electron_event_ids=tuple(ev.event_id for ev in e_events),
             proton_quark_event_ids=tuple(ev.event_id for ev in proton_triple),

@@ -140,3 +140,18 @@ def amplitude(orbital_values: NDArray[np.float64], spins: Sequence[int],
     vals = np.asarray(orbital_values, dtype=np.float64)
     mask = np.array([[1.0 if es == sk else 0.0 for sk in spins] for es in electron_spins])
     return np.asarray(np.linalg.det(vals * mask), dtype=np.float64)
+
+
+def space_sign(spin: str) -> int:
+    """The swap sign of two electrons' places in a spin state, read from the modes on two places: put one electron in
+    each place as the triplet (both up) or the singlet (up down minus down up), and compare the amplitude with the
+    places swapped (spins kept, electron up first). Triplet -1, singlet +1."""
+    c, v = net_modes(2), net_vacuum(2)
+    up0, up1, dn0, dn1 = (c[0][UP].conj().T, c[1][UP].conj().T, c[0][DOWN].conj().T, c[1][DOWN].conj().T)
+    if spin == "triplet":
+        state, s_a, s_b = up0 @ (up1 @ v), UP, UP
+    else:
+        state, s_a, s_b = up0 @ (dn1 @ v) - dn0 @ (up1 @ v), UP, DOWN
+    def amp(x_a: int, x_b: int) -> complex:
+        return complex(np.vdot(v, c[x_b][s_b] @ (c[x_a][s_a] @ state)))
+    return int(round((amp(1, 0) / amp(0, 1)).real))

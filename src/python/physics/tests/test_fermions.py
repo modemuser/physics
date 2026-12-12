@@ -99,10 +99,17 @@ def test_a_places_two_modes_are_spin_one_half() -> None:
         assert abs(np.vdot(st, s2 @ st).real - want) < 1e-12
 
 
+def test_the_pairs_space_sign_is_read_from_the_modes() -> None:
+    """Two electrons on two places: swapping their places flips the triplet and keeps the singlet (feynman_kac's exact
+    two-electron sectors take this sign)."""
+    assert F.space_sign("triplet") == -1 and F.space_sign("singlet") == 1
+
+
 def main() -> int:
     tests = [test_the_sixteens_two_modes_and_the_places_parity, test_modes_at_different_places_anticommute,
              test_the_modes_give_the_slater_determinant_and_the_swap_sign, test_the_walkers_guide_takes_its_sign_from_the_modes,
-             test_the_machines_order_is_put_in_and_any_order_gives_the_same_amplitudes, test_a_places_two_modes_are_spin_one_half]
+             test_the_machines_order_is_put_in_and_any_order_gives_the_same_amplitudes, test_a_places_two_modes_are_spin_one_half,
+             test_the_pairs_space_sign_is_read_from_the_modes]
     for t in tests:
         t()
         print("ok", t.__name__)

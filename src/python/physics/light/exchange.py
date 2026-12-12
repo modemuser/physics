@@ -60,6 +60,12 @@ def coupling_rank(coupling: Callable[[Root], Fraction]) -> int:
     return 0
 
 
+def sign(k: int = 1) -> Fraction:
+    """The sign of a rank-k exchange between like sources: +1 repel (odd k), -1 attract (even k)."""
+    f = exchange_factor(k)
+    return Fraction(1) if f > 0 else Fraction(-1)
+
+
 def interaction(c_a: float, c_b: float, k: int = 1) -> float:
     """The pair's coefficient of alpha K(r) for sources c_a, c_b of a rank-k coupling (its values on the two bodies:
     the charges q for light, rank 1; values of a quadratic coupling such as q^2, never negative, for rank 2), times the

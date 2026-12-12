@@ -19,6 +19,7 @@ from typing import Any, Sequence
 import numpy as np
 from numpy.typing import NDArray
 
+from physics.light import exchange
 from physics import config
 from physics.modem import dictionary
 from physics import e8
@@ -850,7 +851,7 @@ def electric_potential(
     g_val = float(config.get("electric_coupling")) if g_em is None else float(g_em)
     q1_f = float(q1)
     q2_f = float(q2)
-    prod = q1_f * q2_f
+    prod = exchange.interaction(q1_f, q2_f)  # the sign from E12's links (run 2324)
     k_arr = np.asarray(K_val, dtype=np.float64)
     v_em = g_val * prod * k_arr
     return {

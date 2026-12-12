@@ -1,0 +1,30 @@
+E8 embeds: True
+tick on the five family vectors: a -> [1, 2, 3, 4, 0]
+c12 eigenvalue moduli: [0.792876 1.       1.       1.       1.       1.       1.       1.
+ 1.       1.       1.       1.261231]
+c12 Coxeter check: c preserves form True
+level k=0 vector 0: on stretch 0.0000, on shrink 0.0000, turning 0.0000;  |x|^2_E8 0.000
+     after 12 steps: E12 form +0.0000e+00, sup-norm 0.0000e+00
+     after 23 steps: E12 form +0.0000e+00, sup-norm 0.0000e+00
+     after 30 steps: E12 form +0.0000e+00, sup-norm 0.0000e+00
+     after 222 steps: E12 form +0.0000e+00, sup-norm 0.0000e+00
+level k=1 vector 0: on stretch 13.4705, on shrink 22.9773, turning 21.8109;  |x|^2_E8 62.500
+     after 12 steps: E12 form +6.2500e+01, sup-norm 1.1708e+02
+     after 23 steps: E12 form +6.2500e+01, sup-norm 1.5463e+03
+     after 30 steps: E12 form +6.2500e+01, sup-norm 7.8366e+03
+     after 222 steps: E12 form +6.3383e+29, sup-norm 1.7644e+23
+level k=1 vector 1: on stretch 35.8239, on shrink 14.8389, turning 26.4467;  |x|^2_E8 62.500
+     after 12 steps: E12 form +6.2500e+01, sup-norm 3.2487e+02
+     after 23 steps: E12 form +6.2500e+01, sup-norm 4.0994e+03
+     after 30 steps: E12 form +6.2500e+01, sup-norm 2.0831e+04
+     after 222 steps: E12 form +1.7747e+31, sup-norm 4.6924e+23
+level k=2 vector 0: on stretch 2.0122, on shrink 3.4323, turning 15.5518;  |x|^2_E8 62.500
+     after 12 steps: E12 form +6.2500e+01, sup-norm 1.7082e+01
+     after 23 steps: E12 form +6.2500e+01, sup-norm 2.3134e+02
+     after 30 steps: E12 form +6.2500e+01, sup-norm 1.1691e+03
+     after 222 steps: E12 form +3.0206e+29, sup-norm 2.6356e+22
+level k=2 vector 1: on stretch 22.6682, on shrink 9.3896, turning 19.9846;  |x|^2_E8 62.500
+     after 12 steps: E12 form +6.2500e+01, sup-norm 2.0666e+02
+     after 23 steps: E12 form +6.2500e+01, sup-norm 2.5923e+03
+     after 30 steps: E12 form +6.2500e+01, sup-norm 1.3183e+04
+     after 222 steps: E12 form -6.3383e+29, sup-norm 2.9692e+23

@@ -59,3 +59,12 @@ H 168.55, top 167.17. With the reduced Planck mass every N drops by 6.95.
 Lead: the electron sits at 222.02 = 240 - 18, eight frames less the 18 ticks of the day on which its left meets its
 right (CRY-1575); the muon at 199.05. A fit used as a guide: which Planck mass belongs (the framework's own G,
 0.76478 in axis steps) shifts every N by a constant and decides it.
+
+## The machine's units, and the generations (Tom: G = c = hbar = 1 in the machine, so m_P = 1)
+With m_P = 1 the electron is at N = 222.02 = 240 - 18 (with h = 1 instead, hbar = 1/2pi, every N drops by 3.96).
+Left meets right over the day, M = <W^t e_L, e^c> (CRY-1575's count, reproduced): tick's frame, all 50
+left-right pairs: M = -1 on 18 ticks, 0 on 12; the same for every generation. Old labels, same copy: copy 1 12,
+copy 2 15, copy 3 12, copy 4 15 ticks at M = -1. Muon and tau would need 240 - 41 and 240 - 53: no count of one day
+gives more than 30, and neither reading's meeting count tells the generations apart in the needed way.
+So: the electron at 240 - 18 holds; the same rule puts mu and tau at 222 too, which is wrong. The muon sits 22.97
+ticks above the electron, the tau 12.16 above the muon: what counts those is open.

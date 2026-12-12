@@ -17,20 +17,35 @@ Put in: the fish-eye on every sub-screen, R_d, the backlight's weight 1, the pro
 from __future__ import annotations
 
 from fractions import Fraction
-from typing import Callable
+from typing import Callable, Sequence
 
 import numpy as np
 from numpy.typing import NDArray
 
 from physics.e8 import ROOTS, Root
 
-from physics.modem.modulation import DIVISORS_30, brightness, carrier_day_float, lowest_harmonic, primes_of, rank
+from physics.modem.modulation import DIVISORS_30, norm, brightness, carrier_day_float, lowest_harmonic, piece, primes_of, rank
 
 
 def fisheye(root: Root, d: int) -> Fraction:
     """w_d = 4/(1 + r^2/R_d^2)^2 with r^2 = |P_d a|^2 and R_d^2 = rank_d/4 (exact)."""
     x = brightness(root)[d] / Fraction(rank(d), 4)
     return 4 / (1 + x) ** 2
+
+
+def fisheye_at(root: Root, d: int, aim: Sequence[Fraction | int] | None = None) -> Fraction:
+    """The fish-eye centred on the observer's nexus (run 2312): w_d = 4 / (1 + |P_d (a - n)|^2 / R_d^2)^2, n the aim
+    (a point of E8 in simple-root coordinates; None: the origin, fisheye). Only the aim's piece on carrier d counts."""
+    v = tuple(Fraction(x) for x in root) if aim is None else tuple(Fraction(a) - Fraction(n) for a, n in zip(root, aim))
+    x = norm(piece(v, d)) / Fraction(rank(d), 4)
+    return 4 / (1 + x) ** 2
+
+
+def aimed(aim: Sequence[Fraction | int] | None, carriers: Sequence[int] = (2, 3, 5)) -> Callable[[Root, int], float]:
+    """A weight for observed_day: the fish-eye centred on the aim on the given carriers, at the origin on the others."""
+    def w(h: Root, d: int) -> float:
+        return float(fisheye_at(h, d, aim if d in carriers else None))
+    return w
 
 
 def observed_day(corners: dict[Root, NDArray[np.int64]], perm: NDArray[np.int64],

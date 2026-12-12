@@ -80,13 +80,13 @@ def piece(root: Root, d: int) -> tuple[Fraction, ...]:
     return tuple(sum((P[i][j] * root[j] for j in range(8)), Fraction(0)) for i in range(8))
 
 
-def _norm(v: tuple[Fraction, ...]) -> Fraction:
+def norm(v: tuple[Fraction, ...]) -> Fraction:
     return sum((v[i] * int(CARTAN[i, j]) * v[j] for i in range(8) for j in range(8)), Fraction(0))
 
 
 def brightness(root: Root) -> dict[int, Fraction]:
     """{carrier: |P_d a|^2} for d = 1 (steady), 2, 3, 5; the values add to |a|^2 = 2."""
-    return {d: _norm(piece(root, d)) for d in CARRIERS}
+    return {d: norm(piece(root, d)) for d in CARRIERS}
 
 
 def period(root: Root) -> int:

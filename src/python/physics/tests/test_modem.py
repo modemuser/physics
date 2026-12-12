@@ -109,6 +109,30 @@ def test_zero_modes_in_the_one_label_set() -> None:
     assert (z["rank"], z["left"], z["right"]) == (14, 1, 1)
     assert all(np.allclose(s, 0) for s in z["lift"].values())
 
+
+def test_the_nexus_puts_the_light_electron_where_one_looks() -> None:
+    """Run 2312: the fish-eye centred on an aim; aimed at a neutral L (places {a, b}) the two lightest electron states
+    sit on a and b; with unsigned corners the masses do not depend on which ring place is looked at (W^6 aims agree)."""
+    from ..e8 import INDEX
+    from ..particles import masses as MS
+    from ..modem import lens as LN
+    H = MS.standing_higgs()
+    assert LN.fisheye_at(H[0], 5, H[0]) == 4 and LN.fisheye_at(H[0], 5, None) == LN.fisheye(H[0], 5)
+    perm = feynman.tick_perm()
+    e = MS.select(lambda p: p.name == "e")
+    L = MS.select(lambda p: p.name == "L" and p.charge == -1)
+    place = [p.places[0] for p in e]
+    signed = {h: feynman.corner_matrix([h], True).astype(float) for h in H}
+    for h0 in [h for h in H if particles.particle(h).name == "L"][:2]:
+        U, s, _ = np.linalg.svd(MS.block(LN.observed_day(signed, perm, LN.aimed(h0, (5,))), e, L))
+        assert {place[int(np.argmax(abs(U[:, i])))] for i in (3, 4)} == set(particles.particle(h0).places)
+    plain = {h: feynman.corner_matrix([h], False).astype(float) for h in H}
+    W6 = np.linalg.matrix_power(MS._w(), 6)
+    h0 = H[0]
+    h1 = ROOTS[int(np.argmax(W6[:, INDEX[h0]]))]
+    m0, m1 = (np.linalg.svd(MS.block(LN.observed_day(plain, perm, LN.aimed(h, (5,))), e, L), compute_uv=False) for h in (h0, h1))
+    assert np.allclose(m0, m1)
+
 if __name__ == "__main__":
     for name, f in list(globals().items()):
         if name.startswith("test_") and callable(f):

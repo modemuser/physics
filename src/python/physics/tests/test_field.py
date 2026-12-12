@@ -54,10 +54,24 @@ def test_dirac_one_electron_levels() -> None:
         assert abs((e - d) / d) < tol, (z, e, d)
 
 
+def test_second_order_correlation_on_helium_and_lithium() -> None:
+    """Run 2344 (matter.correlation): helium's second-order correlation -0.036666 Ha at l_max 4 (limit -0.0374); with it
+    helium's ionization 24.45 eV and lithium's 5.383 (measured 24.587, 5.392)."""
+    from physics.matter import correlation as C
+    from physics.matter import exchange_field as X
+    he = C.second_order(2, {"1s": (1, 1)}, l_max=4)
+    assert abs(he["E2"] + 0.036666) < 2e-6
+    hep = C.second_order(2, {"1s": (1, 0)})
+    assert abs((hep["E"] - he["E"]) * X.HARTREE_EV - 24.42) < 0.05
+    li = C.second_order(3, {"1s": (1, 1), "2s": (1, 0)}, frozen=1e9)
+    lip = C.second_order(3, {"1s": (1, 1)}, frozen=1e9)
+    assert abs((lip["E"] - li["E"]) * X.HARTREE_EV - 5.383) < 0.005
+
+
 def main() -> int:
     for t in (test_the_outliers_early_in_a_row_lie_below_the_threshold, test_the_engine_on_hydrogen_and_helium,
               test_exact_exchange_reaches_the_hartree_fock_limit_and_the_lithium_2p,
-              test_dirac_one_electron_levels):
+              test_dirac_one_electron_levels, test_second_order_correlation_on_helium_and_lithium):
         t()
         print(f"ok {t.__name__}")
     return 0

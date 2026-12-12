@@ -201,7 +201,8 @@ def solve(z: int, config: dict[str, tuple[float, float]], tol: float = 1e-9, dam
         e_old = energy
     else:
         raise RuntimeError(f"Z = {z} {config}: the field did not settle")
-    return {"E": energy, "eps": eps, "iterations": it + 1}
+    return {"E": energy, "eps": eps, "iterations": it + 1, "basis": b, "coef": coef, "occ": occ, "orbitals": orb,
+            "v_h": v_h, "fock": F_new}
 
 
 def energy(z: int, config: dict[str, Any], **kw: Any) -> float:

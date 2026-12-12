@@ -1,0 +1,102 @@
+"""What an atom shows close up: its charge reaching out, and its open modes (run 2333).
+
+The screen shows a thing's summed charges, the far view (run 2332): a neutral atom arrives as nothing. Close up two
+things the sum throws away are there:
+
+  places   hydrogen's charge inside radius r, Q(r) = 1 - sum_{|x| < r} |psi_1s(x)|^2 (the Born rule, quantum.born):
+           1 at the centre, nothing a few radii out (enclosed_charge).
+  modes    every place of an atom (an orbital) carries the sixteen's two modes (quantum.fermions); a place with one of
+           them filled is open, S^2 = 3/4; empty or full it is closed, S^2 = 0. Filling Z electrons level by level,
+           open modes of one level taking the same spin (Hund's first rule, read from the exchange sign of
+           manybody's CRY-NEW-30), the spin of the atom is read off the modes (spin_squared), and its 2S + 1 is the
+           multiplicity NIST gives for the ground level (nist_multiplicity).
+
+Put in: the order the levels fill (FILL_ORDER, Madelung's); Hund's first rule as that reading. Tests in
+tests/test_valence.py.
+"""
+from __future__ import annotations
+
+import csv
+import os
+import re
+from fractions import Fraction
+from functools import lru_cache
+
+import numpy as np
+
+from physics.quantum import fermions
+
+FILL_ORDER: tuple[tuple[str, int], ...] = (("1s", 1), ("2s", 1), ("2p", 3), ("3s", 1), ("3p", 3), ("4s", 1),
+                                           ("3d", 5), ("4p", 3))
+"""(level, number of places): the order the levels fill (put in)."""
+
+
+def enclosed_charge(radii_in_a: tuple[float, ...]) -> tuple[tuple[float, ...], float]:
+    """Hydrogen on the net (matter.atom.net_atom_states): the charge inside rho a for each rho, with a the state's own
+    size, <r> = (3/2) a. Returns (Q at each rho, a in net sites)."""
+    from physics.matter import atom
+    st = atom.net_atom_states()
+    c, n_side, o, psi = st["coords"], int(st["L"]), int(st["origin_idx"]), st["psi_1s"]
+    d = (c - c[o] + n_side // 2) % n_side - n_side // 2
+    r = np.sqrt((d.astype(float) ** 2).sum(1))
+    w = np.asarray(psi, dtype=float) ** 2
+    a = float(np.sum(r * w)) / 1.5
+    return tuple(1.0 - float(np.sum(w[r < rho * a])) for rho in radii_in_a), a
+
+
+def occupation(z: int) -> list[tuple[str, int, int]]:
+    """(level, places, electrons) for the Z electrons of a neutral atom, filled in FILL_ORDER."""
+    out: list[tuple[str, int, int]] = []
+    left = z
+    for level, places in FILL_ORDER:
+        if left <= 0:
+            break
+        k = min(left, 2 * places)
+        out.append((level, places, k))
+        left -= k
+    assert left == 0, "past the levels in FILL_ORDER"
+    return out
+
+
+@lru_cache(maxsize=16)
+def level_spin_squared(places: int, electrons: int) -> Fraction:
+    """S^2 of one level of `places` places holding `electrons`, open modes the same spin (Hund), read off the modes:
+    up modes of each place first, then down modes, created on the net's vacuum; S^2 = S_x^2 + S_y^2 + S_z^2."""
+    if electrons in (0, 2 * places):
+        return Fraction(0)
+    c = fermions.net_modes(places)
+    state = fermions.net_vacuum(places).astype(np.complex128)
+    order = [(x, fermions.UP) for x in range(places)] + [(x, fermions.DOWN) for x in range(places)]
+    for x, s in order[:electrons]:
+        state = c[x][s].conj().T @ state
+    state = state / np.linalg.norm(state)
+    sx, sy, sz = fermions.net_spin(places)
+    s2 = sum(float(np.vdot(state, op @ (op @ state)).real) for op in (sx, sy, sz))
+    return Fraction(s2).limit_denominator(16)
+
+
+def spin_squared(z: int) -> Fraction:
+    """S^2 of the atom: the open levels' spins add (closed levels give 0); with one open level, as in every atom
+    filled here, it is that level's."""
+    open_levels = [(p, k) for _, p, k in occupation(z) if 0 < k < 2 * p]
+    assert len(open_levels) <= 1
+    return level_spin_squared(*open_levels[0]) if open_levels else Fraction(0)
+
+
+def multiplicity(z: int) -> int:
+    """2S + 1 from S^2 = S (S + 1)."""
+    s2 = float(spin_squared(z))
+    s = (-1 + (1 + 4 * s2) ** 0.5) / 2
+    return int(round(2 * s + 1))
+
+
+def nist_multiplicity(z: int) -> int:
+    """2S + 1 of the neutral atom's ground level, as NIST lists it (registry/data/nist_ionization_energies.csv)."""
+    from physics.matter import atom
+    with open(os.path.join(atom.DATA, "nist_ionization_energies.csv"), encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            if r["At. num"] == str(z) and r["Ion Charge"].strip() in ("0", ""):
+                m = re.match(r"(\d+)", r["Ground Level"])
+                assert m, r["Ground Level"]
+                return int(m.group(1))
+    raise KeyError(z)

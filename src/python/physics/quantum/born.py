@@ -10,8 +10,8 @@ are there already: the 120 lines of its roots hold 2025 frames of eight mutually
      matrices (discrete Gleason; Lean: Physics/Particles/E8DiscreteGleasonBornRule, CRY-096, CRY-461).
   3. A reading certain on the line of a state psi is M = psi psi^T, the Born rule (r . psi)^2, only when it is not
      below nothing in every direction. Not below nothing on the lattice's lines alone is not enough: the largest
-     departure from psi psi^T allowed is 1/2 on the roots' 120 lines, 1/(2 sqrt3) with the second shell, sqrt3/10 with
-     the third (certainty_gap): it narrows and closes only in the continuum of directions, which is the observer's.
+     departure from psi psi^T allowed (the operator norm of M - psi psi^T) is 1/2 on the roots' 120 lines, 1/(2 sqrt3) with
+     the second shell, 1/(2 sqrt7) with the third (certainty_gap): it narrows and closes only in the continuum of directions, which is the observer's.
 
 So the counted stage forces the square (1, 2), and the observer's continuum of directions forces the state to be read as
 itself (3). Put in: the observer's directions are continuous (config: observer_directions_continuous). Tests in
@@ -141,22 +141,51 @@ def reading(state: Mat, line: NDArray[np.float64]) -> float:
     return float(r @ state @ r)
 
 
-def certainty_gap(psi: NDArray[np.float64], lines: Mat) -> float:
-    """The largest departure |M_ij - psi_i psi_j| of a quadratic reading with trace 1, certain on psi (psi^T M psi = 1)
-    and not below nothing on the given lines. Zero would mean the lines alone force the Born rule."""
+def _sym(m: NDArray[np.float64]) -> Mat:
+    """The symmetric 8 x 8 matrix of the 36 entries M_ij (i <= j)."""
+    out = np.zeros((8, 8), dtype=np.float64)
+    for k, (i, j) in enumerate(_IDX):
+        out[i, j] = out[j, i] = m[k]
+    return out
+
+
+def certainty_gap(psi: NDArray[np.float64], lines: Mat, starts: int = 16) -> float:
+    """The largest departure of a quadratic reading with trace 1, certain on psi (psi^T M psi = 1) and not below nothing on
+    the given lines, from the Born rule psi psi^T, measured as the operator norm ||M - psi psi^T||: the largest departure
+    of the reading r^T M r from (r . psi)^2 over every unit direction r of the observer. Zero would mean the lines alone
+    force the Born rule.
+
+    The operator norm does not depend on the basis (an orthogonal change of coordinates carries psi, the lines and M
+    along and leaves it unchanged). The first version took the largest single entry |M_ij - psi_i psi_j|, which does
+    depend on how the coordinate axes lie against psi: it gave 1/2, 0.433, 0.333 for different root lines as psi.
+
+    Computed: the maximum over the polytope of M of a convex function, found by ascent from `starts` seeded directions r:
+    the linear program for the M that most departs at r (either sign), then r the top eigenvector of M - psi psi^T,
+    repeated until it stops. Every start reached the same value in the shells 1 to 3 (checked with 80 starts)."""
     from scipy.optimize import linprog
     p = np.outer(psi, psi)
-    target = np.array([p[i, j] for i, j in _IDX])
     tr = np.array([1.0 if i == j else 0.0 for i, j in _IDX])
     q = np.array([_quadratic_row(x) for x in lines])
     a_eq = np.vstack([tr, _quadratic_row(psi)])
-    worst = 0.0
-    for m in range(36):
-        for sign in (1.0, -1.0):
-            c = np.zeros(36)
-            c[m] = sign
-            res = linprog(c, A_ub=-q, b_ub=np.zeros(len(lines)), A_eq=a_eq, b_eq=[1.0, 1.0],
-                          bounds=[(None, None)] * 36, method="highs")
-            assert res.status == 0, res.message
-            worst = max(worst, abs(float(res.x[m]) - float(target[m])))
-    return worst
+    rng = np.random.default_rng(0)
+    best = 0.0
+    for _ in range(starts):
+        r = rng.normal(size=8)
+        r = r / np.linalg.norm(r)
+        prev = -1.0
+        for _it in range(60):
+            val, r_next = 0.0, r
+            for sgn in (1.0, -1.0):
+                res = linprog(sgn * _quadratic_row(r), A_ub=-q, b_ub=np.zeros(len(lines)), A_eq=a_eq, b_eq=[1.0, 1.0],
+                              bounds=[(None, None)] * 36, method="highs")
+                assert res.status == 0, res.message
+                w, u = np.linalg.eigh(_sym(res.x) - p)
+                k = 0 if abs(w[0]) >= abs(w[-1]) else -1
+                if abs(w[k]) > val:
+                    val, r_next = float(abs(w[k])), np.asarray(u[:, k], dtype=np.float64)
+            r = r_next
+            if abs(val - prev) < 1e-10:
+                break
+            prev = val
+        best = max(best, val)
+    return best

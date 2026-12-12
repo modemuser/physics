@@ -34,7 +34,8 @@ def test_every_frame_reading_is_a_quadratic_form() -> None:
 
 def test_certainty_needs_the_observers_continuum() -> None:
     """Certain on a root line psi and not below nothing on the lattice's lines, a reading may still depart from
-    psi psi^T by 1/2 (roots), 1/(2 sqrt3) (with shell 2), sqrt3/10 (with shell 3): the gap narrows and does not close
+    psi psi^T by 1/2 (roots), 1/(2 sqrt3) (with shell 2), 1/(2 sqrt7) (with shell 3), as the operator norm of M - psi psi^T (basis-free: the
+    first version took the largest single entry, which changes with the root line taken as psi and gave sqrt3/10 for shell 3): the gap narrows and does not close
     on any finite set of lines; only every direction (the observer's continuum) forces M = psi psi^T."""
     psi = B.root_lines()[0]
     lines = B.root_lines()
@@ -43,14 +44,27 @@ def test_certainty_needs_the_observers_continuum() -> None:
         if shell > 1:
             lines = np.vstack([lines, B.shell_lines(shell)])
         gaps.append(B.certainty_gap(psi, lines))
-    for g, want in zip(gaps, (0.5, 1 / (2 * math.sqrt(3)), math.sqrt(3) / 10)):
+    for g, want in zip(gaps, (0.5, 1 / (2 * math.sqrt(3)), 1 / (2 * math.sqrt(7)))):
         assert abs(g - want) < 1e-6
     assert gaps[0] > gaps[1] > gaps[2] > 0
 
 
+def test_the_certainty_gap_does_not_depend_on_the_basis() -> None:
+    """The gap is the same for every root line as psi (the Weyl group is transitive on them) and for lines and psi turned
+    together by a random rotation of R^8 (any other orthonormal basis); shells 1 and 2."""
+    x = B.root_lines()
+    lines = np.vstack([x, B.shell_lines(2)])
+    q, _ = np.linalg.qr(np.random.default_rng(4).normal(size=(8, 8)))
+    for i in (0, 5, 17, 50, 100):
+        assert abs(B.certainty_gap(x[i], x) - 0.5) < 1e-6
+    assert abs(B.certainty_gap(x[17], lines) - 1 / (2 * math.sqrt(3))) < 1e-6
+    assert abs(B.certainty_gap(q @ x[17], (q @ lines.T).T) - 1 / (2 * math.sqrt(3))) < 1e-6
+    assert abs(B.certainty_gap(q @ x[5], (q @ x.T).T) - 0.5) < 1e-6
+
+
 def main() -> int:
     for t in (test_the_tick_keeps_only_the_sum_of_squares, test_every_frame_reading_is_a_quadratic_form,
-              test_certainty_needs_the_observers_continuum):
+              test_certainty_needs_the_observers_continuum, test_the_certainty_gap_does_not_depend_on_the_basis):
         t()
         print(f"ok {t.__name__}")
     return 0

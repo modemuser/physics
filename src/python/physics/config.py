@@ -398,7 +398,7 @@ def _make_defaults() -> dict[str, Setting]:
         Setting(
             name="observer_directions_continuous",
             value="a reading is not below nothing in every direction, not only on the lattice's lines",
-            meaning="The observer's directions are continuous (angles are the observer's, the stage is counted); with it a reading certain on a state psi is psi psi^T, the Born rule (run 2328). On the lattice's lines alone the gap narrows over shells 1 to 3 (1/2, 1/(2 sqrt3), sqrt3/10) and does not close; the same premise as CRY-2030/2039",
+            meaning="The observer's directions are continuous (angles are the observer's, the stage is counted); with it a reading certain on a state psi is psi psi^T, the Born rule (run 2328). On the lattice's lines alone the gap narrows over shells 1 to 3 (operator norm of the departure: 1/2, 1/(2 sqrt3), 1/(2 sqrt7)) and does not close; the same premise as CRY-2030/2039",
             kind="put in",
             used_by=("quantum.born.certainty_gap",),  # structural: embodied in the continuum (basis-free) maximum, not read as a value
         ),
@@ -497,7 +497,7 @@ def _make_defaults() -> dict[str, Setting]:
         Setting(
             name="law_born_rule",
             value="P = |psi|^2",
-            meaning="Quadratic Born probability rule and Hilbert-space inner-product overlaps. Found (run 2328), given that the readings of a complete set of outcomes add to one and the observer's directions are continuous (observer_directions_continuous): the tick keeps only the sum of squares; every reading with the same sum over E8's 2025 frames of root lines is a quadratic form r^T M r (dimension 36; Lean CRY-096); certainty on psi forces M = psi psi^T only in the continuum (gap 1/2, 1/(2 sqrt3), sqrt3/10 over shells 1 to 3)",
+            meaning="Quadratic Born probability rule and Hilbert-space inner-product overlaps. Found (run 2328), given that the readings of a complete set of outcomes add to one and the observer's directions are continuous (observer_directions_continuous): the tick keeps only the sum of squares; every reading with the same sum over E8's 2025 frames of root lines is a quadratic form r^T M r (dimension 36; Lean CRY-096); certainty on psi forces M = psi psi^T only in the continuum (gap, as the operator norm of M - psi psi^T: 1/2, 1/(2 sqrt3), 1/(2 sqrt7) over shells 1 to 3)",
             kind="found",
             used_by=(
                 "quantum.correlation",

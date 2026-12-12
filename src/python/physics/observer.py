@@ -160,3 +160,42 @@ def window_shift(window: dict[int, float], n: int = 12) -> float:
     """The depth a window adds: (1/2) ln(sum a_k lambda^k / sum a_k lambda^-k)."""
     lam = stretch(n)
     return 0.5 * math.log(sum(a * lam ** k for k, a in window.items()) / sum(a * lam ** -k for k, a in window.items()))
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# The arrow (run 2305). A root's day gives three counts: n0 = E empty ticks, n+ and n- (Q = n+ + n-). Two tilts:
+#   u = (Q - E)/30        alpha against omega (the modem's angle, hinge.from_counts), and
+#   f = n+ - n- (+2s)     the day sum: the root's level falls f a day, f frames down E9's stack (CRY-056, CRY-1653).
+# f = 0 (28 roots): the level stays in {-1, 0, +1} for ever: the now, no arrow. f != 0: the level marches one way.
+# Reversing the order of the nine reflections reverses every march (and the observer's starting depth at E_n):
+# the arrow is the order of the reflections.
+
+@dataclass(frozen=True)
+class RootReading:
+    E: int
+    Q: int
+    n_plus: int
+    n_minus: int
+    f: int
+    u: Fraction
+    in_the_now: bool
+    drift_per_day: int
+
+
+def read_root(root, order: tuple[int, ...] | None = None) -> RootReading:
+    from . import tick as TK
+    o = tuple(order) if order is not None else tuple(TK.STANDARD_ORDER)
+    g = TK.bits(root, o)
+    E = sum(1 for x in g if x == 0); Q = 30 - E
+    f = sum(g)
+    return RootReading(E, Q, sum(1 for x in g if x > 0), sum(1 for x in g if x < 0), f, Fraction(Q - E, 30), f == 0,
+                       TK.stack_level_after(root, 30, o))
+
+
+def tick_order_in_En(n: int = 12, extra_first: bool = False) -> tuple[int, ...]:
+    """The tick's order of the nine reflections (tick.STANDARD_ORDER, node 0 = the affine node, a_9 here) in E_n's
+    0-based indices, with the nodes 10..n appended (or put first)."""
+    from .tick import STANDARD_ORDER
+    nine = tuple(8 if k == 0 else k - 1 for k in STANDARD_ORDER)
+    extra = tuple(range(9, n))
+    return extra + nine if extra_first else nine + extra

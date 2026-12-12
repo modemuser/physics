@@ -58,6 +58,21 @@ def test_frames_and_the_now() -> None:
             assert abs(OB.depth_of(OB.now(w, n, win), n) - y0 - OB.window_shift(win, n)) < 1e-9
 
 
+
+def test_the_arrow() -> None:
+    from ..e8 import ROOTS
+    from .. import tick as TK
+    o = tuple(TK.STANDARD_ORDER); ro = tuple(reversed(o))
+    R = {r: OB.read_root(r) for r in ROOTS}
+    now = [r for r in ROOTS if R[r].in_the_now]
+    assert len(now) == 28 and all(abs(TK.level_after(r, t)) <= 1 for r in now for t in range(90))   # CRY-1653
+    assert all(R[r].drift_per_day == -R[r].f and OB.read_root(r, ro).drift_per_day == R[r].f for r in ROOTS)
+    for n in (10, 12, 13):                                   # the same order leans the observer to the growing side
+        fwd = OB.structural_observer(n, 0, OB.tick_order_in_En(n))
+        back = OB.structural_observer(n, 0, tuple(reversed(OB.tick_order_in_En(n))))
+        assert fwd.y > 0 and abs(fwd.y + back.y) < 1e-10
+
+
 if __name__ == "__main__":
-    for name in ("test_depth_shares_counts_agree", "test_thirds_and_turns", "test_counts_from_the_structure", "test_frames_and_the_now"):
+    for name in ("test_depth_shares_counts_agree", "test_thirds_and_turns", "test_counts_from_the_structure", "test_frames_and_the_now", "test_the_arrow"):
         globals()[name](); print("ok", name)

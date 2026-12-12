@@ -25,6 +25,8 @@ from typing import Callable
 import numpy as np
 from numpy.typing import NDArray
 
+from physics.light import exchange
+
 BORROWED_LAWS: tuple[str, ...] = ("law_nuclear_cluster_formula",)
 
 HE4 = 28.296      # MeV, measured binding of helium-4: one unit
@@ -133,8 +135,9 @@ def rim(A: int) -> float:
 # ---------------------------------------------------------------- the four costs, in counts
 
 def push(Z: int, N: int) -> float:
-    """The protons pushing apart: Z^2 S - Z, S the spread over the A/2 pixels the nucleus spans."""
-    return Z * Z * spread((Z + N) / 2) - Z
+    """The protons pushing apart: Z^2 S - Z, S the spread over the A/2 pixels the nucleus spans. The sign is light's at
+    rank 1 between like charges (light.exchange.sign: they repel; run 2329 reads every pair of nucleon roots)."""
+    return float(exchange.sign(1)) * (Z * Z * spread((Z + N) / 2) - Z)
 
 
 def _log2_choose(n: float, k: float) -> float:

@@ -536,7 +536,7 @@ def _make_defaults() -> dict[str, Setting]:
         Setting(
             name="law_nuclear_cluster_formula",
             value="B(Z, N) = u B_He4 + PAIR(P-1) - UNIT[...] - BIT*kind",
-            meaning="Semi-empirical nuclear cluster binding formula with fitted PAIR and UNIT scales",
+            meaning="Semi-empirical nuclear cluster binding formula with fitted PAIR and UNIT scales. Run 2329 (matter.nucleon_force): the signs and pair forms of its units, kind and push terms are found from the nucleon roots' readings (nucleon number b, kind tau, charge q = (b + tau)/2) and the links' rank rule: scalar attraction and vector repulsion alike for pp, pn, nn; kind exchange ((N - Z)^2 - A)/2, favouring N = Z; light Z(Z - 1)/2. The scales PAIR and UNIT stay fitted",
             kind="borrowed",
             used_by=("matter.nucleus.binding", "matter.nucleus.residual"),
             to_find="Connected E8 nuclei on the BCC raster deriving PAIR, UNIT, and closures from E8 bond counting",

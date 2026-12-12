@@ -113,6 +113,27 @@ def test_only_a_quarter_turn_keeps_the_total():
     assert [round(a / math.pi, 9) for a in th.angles_that_keep_the_total(net)] == [0.5, 1.5]
 
 
+def test_total_rate_is_the_derivative_of_the_total():
+    """total_rate(theta) = d/dtau |U(tau e^{i theta}) psi|^2 at 0 = -2 cos(theta) <psi|H|psi>: equals the central difference
+    of the step's own total at several angles (tolerance 1e-6 against a difference step of 1e-5), and vanishes at the
+    quarter turn."""
+    import math
+    net = _net()
+    rng = np.random.default_rng(3)
+    n = int(net.coords.shape[0])
+    psi = (rng.normal(size=n) + 1j * rng.normal(size=n)).astype(np.complex128)
+    psi = psi / th.norm(psi)
+    h = 1e-5
+    for theta in (0.0, 0.7, 2.0, math.pi):
+        up = th.norm(th.step(net, h * th.turn(theta), psi)) ** 2
+        dn = th.norm(th.step(net, -h * th.turn(theta), psi)) ** 2
+        fd = (up - dn) / (2.0 * h)
+        assert abs(th.total_rate(net, theta, psi) - fd) < 1e-6
+    assert abs(th.total_rate(net, math.pi / 2, psi)) < 1e-12
+    e = float(np.vdot(psi, th.apply_h(net, psi)).real)
+    assert abs(th.total_rate(net, 0.0, psi) + 2.0 * e) < 1e-12
+
+
 def test_the_machines_step_is_read_at_the_quarter_turn():
     """The lifted tick S is orthogonal, S = exp(-i H) with H Hermitian and every eigenvalue a whole multiple of 2 pi/30;
     the inverse tick is exp(+i H): the two quarter turns are the two directions of time."""

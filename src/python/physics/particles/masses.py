@@ -97,13 +97,6 @@ class Mass:
     k_right: int | None
 
 
-def _mode_of(v: NDArray[np.complex128], basis: NDArray[np.complex128], ks: list[int], tol: float = 1e-6) -> int | None:
-    c = basis.conj().T @ v
-    w = {k: float(sum(abs(c[i]) ** 2 for i, kk in enumerate(ks) if kk == k)) for k in set(ks)}
-    best = max(w, key=lambda k: w[k])
-    return best if w[best] > 1 - tol else None
-
-
 def masses_by_mode(D: NDArray[np.complex128], rows: Sequence[P.Particle], cols: Sequence[P.Particle],
                    tol: float = 1e-9) -> list[Mass]:
     """Singular values of the table rows x cols with the ring mode of each singular pair. Degenerate pairs are split

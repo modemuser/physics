@@ -4,8 +4,6 @@ from __future__ import annotations
 import math
 from collections import Counter
 
-import numpy as np
-
 from physics import particles as P
 from physics.e8 import ROOTS
 from physics.particles import feynman as F, masses as MS

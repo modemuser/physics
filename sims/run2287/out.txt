@@ -1,0 +1,47 @@
+vacuum: neutral Higgs-shaped roots 12  day sums [-3, -2, -1, 0, 1, 2, 3]
+
+copy 1: e day sum 6, -e^c day sum 2
+   k=2 -> -e^c same copy  levels -48..-17  sum|A| 416  sqrt(sum A^2) 93.5  sum A -416  count 1152
+   k=2 -> e itself        levels -48..-25  sum|A| 2592  sqrt(sum A^2) 659.2  sum A -2496  count 4032
+   k=3 -> -e^c same copy  levels -48..-2  sum|A| 1736  sqrt(sum A^2) 339.5  sum A 328  count 187640
+   k=3 -> e itself        levels -49..-23  sum|A| 5366  sqrt(sum A^2) 1394.7  sum A 4480  count 399888
+   k=4 -> -e^c same copy  levels -49..+8  sum|A| 443300  sqrt(sum A^2) 102488.1  sum A 435292  count 31021844
+   k=4 -> e itself        levels -49..-1  sum|A| 2233340  sqrt(sum A^2) 469599.4  sum A 2220424  count 49098984
+   k=1 -> -e^c copy 2: count 24, signed sum 24
+   k=1 -> -e^c copy 3: count 16, signed sum 16
+   k=1 -> -e^c copy 4: count 24, signed sum -8
+
+copy 2: e day sum 5, -e^c day sum 3
+   k=2 -> -e^c same copy  levels -48..-17  sum|A| 216  sqrt(sum A^2) 52.2  sum A -216  count 2304
+   k=2 -> e itself        levels -48..-17  sum|A| 4770  sqrt(sum A^2) 1745.0  sum A -2160  count 34800
+   k=3 -> -e^c same copy  levels -48..+0  sum|A| 1620  sqrt(sum A^2) 393.2  sum A 760  count 476512
+   k=3 -> e itself        levels -49..-15  sum|A| 46836  sqrt(sum A^2) 21532.2  sum A 7728  count 1091656
+   k=4 -> -e^c same copy  levels -49..+7  sum|A| 333772  sqrt(sum A^2) 65717.5  sum A 332776  count 81291088
+   k=4 -> e itself        levels -49..+7  sum|A| 2138162  sqrt(sum A^2) 458027.6  sum A 1736448  count 296254896
+   k=1 -> -e^c copy 1: count 24, signed sum -24
+   k=1 -> -e^c copy 3: count 24, signed sum -8
+   k=1 -> -e^c copy 4: count 240, signed sum 0
+
+copy 3: e day sum 4, -e^c day sum 4
+   k=2 -> -e^c same copy  levels -49..-19  sum|A| 272  sqrt(sum A^2) 65.9  sum A 112  count 1408
+   k=2 -> e itself        levels -47..-9  sum|A| 2468  sqrt(sum A^2) 564.6  sum A -2304  count 5376
+   k=3 -> -e^c same copy  levels -50..-9  sum|A| 6486  sqrt(sum A^2) 1313.7  sum A -6360  count 238560
+   k=3 -> e itself        levels -49..-8  sum|A| 3450  sqrt(sum A^2) 850.9  sum A 1792  count 546336
+   k=4 -> -e^c same copy  levels -51..+5  sum|A| 333762  sqrt(sum A^2) 66063.6  sum A -179152  count 41012848
+   k=4 -> e itself        levels -49..+15  sum|A| 2422880  sqrt(sum A^2) 468170.9  sum A 2413772  count 70315836
+   k=1 -> -e^c copy 1: count 16, signed sum -16
+   k=1 -> -e^c copy 2: count 24, signed sum -8
+   k=1 -> -e^c copy 4: count 24, signed sum -8
+
+copy 4: e day sum 3, -e^c day sum 5
+   k=2 -> -e^c same copy  levels -47..-16  sum|A| 152  sqrt(sum A^2) 38.4  sum A -136  count 2304
+   k=2 -> e itself        levels -47..-1  sum|A| 3160  sqrt(sum A^2) 768.9  sum A -2688  count 34560
+   k=3 -> -e^c same copy  levels -48..-1  sum|A| 1742  sqrt(sum A^2) 418.4  sum A -632  count 476512
+   k=3 -> e itself        levels -48..+0  sum|A| 10852  sqrt(sum A^2) 5701.7  sum A -7768  count 1018624
+   k=4 -> -e^c same copy  levels -49..+9  sum|A| 219244  sqrt(sum A^2) 47287.4  sum A 199504  count 81291088
+   k=4 -> e itself        levels -49..+22  sum|A| 2596548  sqrt(sum A^2) 506209.3  sum A 2596404  count 278997540
+   k=1 -> -e^c copy 1: count 24, signed sum -24
+   k=1 -> -e^c copy 2: count 240, signed sum 0
+   k=1 -> -e^c copy 3: count 24, signed sum -8
+
+[exited with code 0]

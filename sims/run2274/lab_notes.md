@@ -108,3 +108,9 @@ Tick's-frame labels (reading A) only; in the old labels the five chi are a u of 
 - Two chronons: chi_i - chi_j is a root for all 20 ordered pairs, every one a neutral singlet (nu^c/singlet): where a
   chronon meets the opposite of another, a chargeless, colourless weak singlet appears. chi_i + chi_j is not a root.
 - The five chi sum to -b, day sum -30 (CRY-1676).
+- Which roots the rings of two and three leave untouched (P2 r = 0, P3 r = 0, exact, tick's frame):
+  neither ring: +-chi (e^c, the right-handed electron; 10) and the 20 neutral singlets chi_i - chi_j;
+  ring of three only: the right-handed quarks (u^c, d^c and opposites; 90) and the 6 gluons;
+  ring of two only: the lepton doublets L (and opposites; 40) and the 2 W;
+  both rings: the quark doublets Q (and opposites; 60) and the 12 X.
+  Ring of two = weak, ring of three = colour, root by root, with no exception.

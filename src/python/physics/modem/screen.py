@@ -1405,3 +1405,33 @@ def d4_bound_state() -> dict[str, Any]:
     }
 
 
+
+
+# -- How what arrives is read (run 2332) ---------------------------------------------------------------------------
+
+def arrives_as(v: Sequence[Any]) -> dict[str, Any]:
+    """What a vector of E8 arrives as on E12's four links, read two ways (spacetime.link_reading is the links' form):
+
+        form:   'nothing' (zero), 'light' (null), 'body' (time-like), 'space' (space-like)
+        count:  'nothing', 'light' (one link used), 'body' (two or more), blind to the sign of a link
+
+    The two agree wherever the image has no mixed signs (-2 sum_(i<j) m_i m_j <= 0, zero iff one link at most). The
+    image of a root is exactly linear in its charges (charge_image): what arrives here is a charge vector, so every
+    thing with no hypercharge, no weak isospin and no colour, a hydrogen atom among them, arrives as nothing."""
+    from physics import spacetime
+    m = pi5(v)
+    used = sum(1 for x in m if x != 0)
+    form = "nothing" if used == 0 else spacetime.link_reading(m)[0]
+    count = "nothing" if used == 0 else "light" if used == 1 else "body"
+    return {"links": m, "form": form, "count": count,
+            "mixed": any(x > 0 for x in m) and any(x < 0 for x in m)}
+
+
+def charge_image(Y: Fraction, T3: Fraction, colour: Sequence[Fraction | int]) -> tuple[Fraction, ...]:
+    """The screen's image from the charges alone: Y (-1, -1, -1, 0) + T3 (1, 1, 1, -2) + colour on the first three
+    links: links 0, 1, 2 take the colour components 1, 2, 0 (as physics.particles holds them) less their mean."""
+    c = [Fraction(x) for x in colour]
+    mean = sum(c, Fraction(0)) / 3
+    col = (c[1] - mean, c[2] - mean, c[0] - mean, Fraction(0))
+    base = (-Y + T3, -Y + T3, -Y + T3, -2 * T3)
+    return tuple(b + k for b, k in zip(base, col))

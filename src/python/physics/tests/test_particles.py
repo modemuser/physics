@@ -51,7 +51,68 @@ def test_hand_from_the_z5_grading() -> None:
         assert p.hand == want and p.conjugate().hand == -p.hand
     assert sum(p.hand == 1 for p in P.all_particles()) == 100
 
+
+def test_pauli_by_structure() -> None:
+    """Run 2319: every root with a hand occupies five modes at most once each (its weight's representative in {0,1}^5);
+    left = 2 or 4 modes, right = 1 or 3: hand = (-1)^N. Two roots in the same mode state (same occupation, same hand,
+    at any ring places) never add to a root: no meeting puts two in one state. (Occupations are representatives
+    modulo (1,1,1,1,1): overlapping representatives, as Q + d^c -> Lbar, are not a double occupation.)"""
+    from collections import Counter
+    from .. import particles as P
+    from ..e8 import ROOTS
+    from ..particles import invariants as I
+    ps = [p for p in P.all_particles() if p.hand != 0]
+    for p in ps:
+        I.check_pauli(p)
+    assert Counter(sum(I.occupation(p)) for p in ps if p.hand == 1) == {2: 50, 4: 50}
+    assert Counter(sum(I.occupation(p)) for p in ps if p.hand == -1) == {1: 50, 3: 50}
+    rootset = set(ROOTS)
+    for a in ps:
+        for b in ps:
+            if a is not b and a.hand == b.hand and I.occupation(a) == I.occupation(b):
+                assert tuple(x + y for x, y in zip(a.root, b.root)) not in rootset
+
+
+def test_confinement_asserts_and_integer_charges() -> None:
+    """Run 2319: a single quark is never colourless (check_confined fires); every colourless set of quark roots and
+    their conjugates, up to three, has an integer charge; three quarks are colourless only one per colour, a quark and
+    an antiquark only of one colour."""
+    from itertools import combinations_with_replacement
+    from .. import particles as P
+    from ..particles import invariants as I
+    qs = [p for p in P.all_particles() if p.name == "Q" and p.places == (0,)]
+    qq = qs + [p.conjugate() for p in qs]
+    for q in qq:
+        try:
+            I.check_confined([q])
+            raise AssertionError("a lone quark passed")
+        except AssertionError as e:
+            assert "confinement" in str(e)
+    for n in (2, 3):
+        for c in combinations_with_replacement(qq, n):
+            if I.is_colourless(c):
+                assert I.charge(c).denominator == 1
+                if n == 3 and all(p.hand == 1 for p in c):
+                    assert sorted(p.colour.index(1) for p in c) == [0, 1, 2]
+
+
+def test_hydrogen_is_neutral_and_a_family_cancels() -> None:
+    """Run 2319: Q(uud) + Q(e) = 0 and Q(udd) = 0 exactly; over one family's fifteen kinds (distinct force weights of the
+    left hand) the charges, the hypercharges and their cubes add to zero (the anomaly sums)."""
+    from fractions import Fraction
+    from .. import particles as P
+    from ..particles import hadrons as H, invariants as I
+    e = [p for p in P.all_particles() if p.name == "e"][0]
+    assert H.baryon_charge(H.UP, H.UP, H.DOWN) + e.charge == 0 and H.baryon_charge(H.UP, H.DOWN, H.DOWN) == 0
+    fam = {p.force: p for p in P.all_particles() if p.hand == 1}
+    assert len(fam) == 15
+    for k in (1, 3):
+        assert sum((p.Y ** k for p in fam.values()), Fraction(0)) == 0
+    assert I.charge(fam.values()) == 0
+
 if __name__ == "__main__":
     for n in ("test_every_root_has_a_name_and_the_counts_are_su5_x_su5", "test_charges_textbook_and_the_drift",
-              "test_one_family_of_the_ring", "test_hand_from_the_z5_grading"):
+              "test_one_family_of_the_ring", "test_hand_from_the_z5_grading",
+              "test_pauli_by_structure", "test_confinement_asserts_and_integer_charges",
+              "test_hydrogen_is_neutral_and_a_family_cancels"):
         globals()[n](); print("ok", n)

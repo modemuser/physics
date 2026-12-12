@@ -1,0 +1,73 @@
+"""Laws as asserts: what cannot happen (run 2319).
+
+A reading that says how much is a function (a charge, a mass, the hand). A law that says what cannot happen is an
+invariant: an assert that guards every function that builds states, and fires if one ever breaks it.
+
+    Pauli          no mode is occupied twice. One family is five fermion modes: an SU(5) weight is defined modulo
+                   (1,1,1,1,1), and its representative in {0,1}^5 is the modes it occupies (occupation). The left hand
+                   is the even subsets (2 modes: Q, u^c, e^c; 4 modes: d^c, L), the right the odd (1, 3): hand =
+                   (-1)^N. The empty set, the sixteenth kind, is a ring root (hand 0).
+                   This holds by structure (tests/test_particles.py); the assert keeps it so.
+    confinement    nothing coloured reaches the screen: a set of roots seen as one body must be colourless, its colour
+                   weight a multiple of (1,1,1) (check_confined). Whether the machine forces it is open (MAT-111); the
+                   assert is a tripwire for any construction that lets colour through.
+    charge         a meeting keeps the charge: Q(a) + Q(h) = Q(b) for a corner a -> b at a standing root h.
+"""
+from __future__ import annotations
+
+from fractions import Fraction
+from typing import Iterable
+
+from physics import particles as P
+
+__all__ = ["occupation", "check_pauli", "colour", "is_colourless", "check_confined", "charge", "check_charge_kept"]
+
+
+def occupation(p: P.Particle) -> tuple[int, ...]:
+    """The five modes a root of a family occupies: its force weight's representative in {0,1}^5 (the weight shifted
+    by (1,1,1,1,1) where it has a -1). For the self-conjugate roots (hand 0) this is not an occupation."""
+    f = p.force
+    return tuple(x + 1 for x in f) if min(f) < 0 else f
+
+
+def check_pauli(p: P.Particle) -> None:
+    """Assert: a root with a hand occupies each of the five modes at most once, and its hand is (-1)^N."""
+    if p.hand == 0:
+        return
+    n = occupation(p)
+    if any(x not in (0, 1) for x in n):
+        raise AssertionError(f"Pauli: {p.name} {p.root} occupies a mode twice: {n}")
+    if (-1) ** sum(n) != p.hand:
+        raise AssertionError(f"Pauli: {p.name} {p.root} has hand {p.hand} but {sum(n)} occupied modes")
+
+
+def colour(ps: Iterable[P.Particle]) -> tuple[int, int, int]:
+    """The colour weight of a set of roots: the sum of their colour slots."""
+    c = [0, 0, 0]
+    for p in ps:
+        for i in range(3):
+            c[i] += p.colour[i]
+    return (c[0], c[1], c[2])
+
+
+def is_colourless(ps: Iterable[P.Particle]) -> bool:
+    """Colourless: the colour weight is a multiple of (1,1,1) (SU(3) weights are defined modulo it)."""
+    c = colour(ps)
+    return c[0] == c[1] == c[2]
+
+
+def check_confined(ps: Iterable[P.Particle]) -> None:
+    """Assert: a set of roots seen on the screen as one body is colourless."""
+    ps = list(ps)
+    if not is_colourless(ps):
+        raise AssertionError(f"confinement: {[p.name for p in ps]} carries colour {colour(ps)}")
+
+
+def charge(ps: Iterable[P.Particle]) -> Fraction:
+    return sum((p.charge for p in ps), Fraction(0))
+
+
+def check_charge_kept(a: P.Particle, h: P.Particle, b: P.Particle) -> None:
+    """Assert: a corner a -> b at a standing root h keeps the charge."""
+    if a.charge + h.charge != b.charge:
+        raise AssertionError(f"charge: {a.name} + {h.name} -> {b.name} does not keep Q")

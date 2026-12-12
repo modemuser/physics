@@ -1,0 +1,64 @@
+"""Hadrons as sums of quark roots, built under the asserts of physics.particles.invariants (run 2319).
+
+    quark(kind, colour, place)   the left-handed quark root: kind 'u' (T3 = +1/2) or 'd' (T3 = -1/2) of Q, with colour
+                                 0, 1 or 2, at ring place `place` (the family; 'strange' is the d of another place)
+    baryon(*flavours)            three quarks, one per colour: colourless by construction, checked (check_confined),
+                                 each checked by Pauli; returns its quarks
+    meson(q, qbar)               a quark and the conjugate of a quark of the same colour
+    symmetric_threes(flavours)   the flavour triples with repetition (the decuplet's content for u, d, s)
+    pi0_count()                  N_c sum over u_L, d_L of 2 T3 Q^2: the count behind pi0 -> 2 gamma (Adler, Bell-Jackiw)
+
+A flavour is a pair (kind, place). Charges come from the one label set (physics.particles), never put in.
+"""
+from __future__ import annotations
+
+from fractions import Fraction
+from itertools import combinations_with_replacement
+from typing import Sequence
+
+from physics import particles as P
+from physics.particles.invariants import charge, check_confined, check_pauli
+
+Flavour = tuple[str, int]
+UP, DOWN, STRANGE = ("u", 0), ("d", 0), ("d", 1)
+
+
+def quark(kind: str, colour: int, place: int = 0) -> P.Particle:
+    t3 = Fraction(1, 2) if kind == "u" else Fraction(-1, 2)
+    hits = [p for p in P.all_particles()
+            if p.name == "Q" and p.T3 == t3 and p.colour[colour] == 1 and p.places == (place,)]
+    if len(hits) != 1:
+        raise ValueError(f"no single quark {kind} of colour {colour} at place {place}")
+    check_pauli(hits[0])
+    return hits[0]
+
+
+def baryon(*flavours: Flavour) -> list[P.Particle]:
+    """Three quarks of the given flavours, one per colour (the colour singlet is antisymmetric in colour)."""
+    if len(flavours) != 3:
+        raise ValueError("a baryon is three quarks")
+    qs = [quark(k, c, pl) for c, (k, pl) in enumerate(flavours)]
+    check_confined(qs)
+    return qs
+
+
+def meson(q: Flavour, qbar: Flavour, colour: int = 0) -> list[P.Particle]:
+    ps = [quark(q[0], colour, q[1]), quark(qbar[0], colour, qbar[1]).conjugate()]
+    for p in ps:
+        check_pauli(p)
+    check_confined(ps)
+    return ps
+
+
+def symmetric_threes(flavours: Sequence[Flavour]) -> list[tuple[Flavour, ...]]:
+    return list(combinations_with_replacement(flavours, 3))
+
+
+def baryon_charge(*flavours: Flavour) -> Fraction:
+    return charge(baryon(*flavours))
+
+
+def pi0_count(place: int = 0) -> Fraction:
+    """N_c sum over the left-handed u and d of one family, all colours, of 2 T3 Q^2."""
+    return sum((2 * p.T3 * p.charge ** 2 for p in P.all_particles() if p.name == "Q" and p.places == (place,)),
+               Fraction(0))

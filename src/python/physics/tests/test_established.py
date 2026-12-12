@@ -722,6 +722,43 @@ Tested: Two clocks at rest run in the ratio of their sqrt(g_00): (1 + z) = N_rec
         first = 1 - M * (1 / r1 - 1 / r2)
         assert abs(ratio - first) <= (M / r1) ** 2
 
+def test_H_112_pi0_two_photon_count():
+    """Run 2319, the one label set: N_c sum over u_L, d_L of 2 T3 Q^2 = 3 (4/9 - 1/9) = 1, the count behind the pi0 ->
+    2 gamma amplitude (Adler; Bell and Jackiw). The count only: no rate."""
+    from fractions import Fraction
+    from ..particles import hadrons as H
+    assert all(H.pi0_count(k) == Fraction(1) for k in range(5))
+
+
+def test_H_115_eightfold_way_charges_and_strangeness():
+    """Run 2319: with u, d and the d of another ring place as s, the ten symmetric flavour threes have the decuplet's
+    (charge, strangeness): Delta 2, 1, 0, -1; Sigma* 1, 0, -1; Xi* 0, -1; Omega- (sss) -1; the octet's content (the
+    threes not all alike, uds twice) has p, n, Sigma+, Sigma0, Lambda, Sigma-, Xi0, Xi- charges. Any other place for s
+    gives the same. Charges and strangeness only: no spin, no masses."""
+    from collections import Counter
+    from fractions import Fraction as F
+    from ..particles import hadrons as H
+    want = Counter({(2, 0): 1, (1, 0): 1, (0, 0): 1, (-1, 0): 1, (1, 1): 1, (0, 1): 1, (-1, 1): 1, (0, 2): 1,
+                    (-1, 2): 1, (-1, 3): 1})
+    for s_place in (1, 2, 3, 4):
+        s = ("d", s_place)
+        threes = H.symmetric_threes([H.UP, H.DOWN, s])
+        got = Counter((int(H.baryon_charge(*t)), sum(f == s for f in t)) for t in threes)
+        assert got == want
+        octet = [t for t in threes if len(set(t)) > 1] + [(H.UP, H.DOWN, s)]
+        assert sorted(H.baryon_charge(*t) for t in octet) == sorted(F(x) for x in (1, 0, 1, 0, 0, -1, 0, -1))
+
+
+def test_H_116_delta_four_charge_states():
+    """Run 2319: uuu, uud, udd, ddd, one quark per colour, are colourless (asserted while built) with Q = 2, 1, 0, -1.
+    Three identical quarks fit Pauli because the colour singlet of three is antisymmetric and there are exactly three
+    colour slots. Charges only: no spin 3/2, no mass."""
+    from ..particles import hadrons as H
+    assert [H.baryon_charge(*f) for f in ((H.UP,) * 3, (H.UP, H.UP, H.DOWN), (H.UP, H.DOWN, H.DOWN), (H.DOWN,) * 3)] == [2, 1, 0, -1]
+    qs = H.baryon(H.UP, H.UP, H.UP)
+    assert len({p.root for p in qs}) == 3 and len(qs[0].colour) == 3
+
+
 
 def main() -> int:
     tests = [(n, f) for n, f in sorted(globals().items()) if n.startswith("test_") and callable(f)]

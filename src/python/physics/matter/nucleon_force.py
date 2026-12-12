@@ -78,3 +78,33 @@ def nucleus_sum(z: int, n: int, reading: str, k: int) -> float:
     """Sum of the rank-k exchange over all pairs of z protons and n neutrons (each nucleon one root of its kind)."""
     roots = [protons()[0]] * z + [neutrons()[0]] * n
     return sum(pair(roots[i], roots[j], reading, k) for i in range(len(roots)) for j in range(i + 1, len(roots)))
+
+
+# -- One coupling read twice (run 2330) ----------------------------------------------------------------------------
+
+def scalar_over_vector() -> float:
+    """The scalar's size against the vector's for one coupling along b: |rank-2 factor| / rank-1 factor = 3/4."""
+    return -exchange.interaction(1.0, 1.0, 2) / exchange.interaction(1.0, 1.0, 1)
+
+
+def potential(r: float, m_s: float, m_v: float, g2: float = 1.0) -> float:
+    """The pair's potential from one coupling along b: g^2 (e^{-m_v r} - (3/4) e^{-m_s r}) / r."""
+    import math
+    return g2 * (math.exp(-m_v * r) - scalar_over_vector() * math.exp(-m_s * r)) / r
+
+
+def core_radius(m_s: float, m_v: float) -> float:
+    """Where the potential changes sign: ln(4/3) / (m_v - m_s) (only for m_s < m_v; else it never does)."""
+    import math
+    assert m_v > m_s
+    return math.log(1 / scalar_over_vector()) / (m_v - m_s)
+
+
+def binds_in_bulk(m_s: float, m_v: float) -> bool:
+    """Volume integrals 4 pi g^2 / m^2: the scalar outweighs the vector iff (3/4)/m_s^2 > 1/m_v^2."""
+    return scalar_over_vector() / m_s ** 2 > 1 / m_v ** 2
+
+
+def vector_over_scalar_depth(m_s: float, m_v: float) -> float:
+    """r_v = g_v / g_s of the walk's well (CRY-1993) as the ratio of the two volume integrals: (4/3) (m_s / m_v)^2."""
+    return (m_s / m_v) ** 2 / scalar_over_vector()

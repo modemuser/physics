@@ -39,10 +39,30 @@ def test_summed_over_a_nucleus_the_terms_take_the_formulas_forms() -> None:
     assert Fraction(1) == 1
 
 
+def test_one_coupling_read_twice_forces_the_core_and_leaves_one_ratio() -> None:
+    """Run 2330: with one coupling along b, V = g^2 (e^{-m_v r} - (3/4) e^{-m_s r})/r is repulsive at short range for
+    any masses; it has an attractive tail iff m_s < m_v, changing sign at ln(4/3)/(m_v - m_s); in bulk it binds iff
+    m_v/m_s > 2/sqrt3; the walk's shells (r_v in [0.80, 0.85]) ask m_v/m_s in [1.252, 1.291]."""
+    import math
+    assert NF.scalar_over_vector() == 0.75
+    for ms, mv in ((1.0, 1.0), (1.0, 1.2), (1.0, 1.5), (1.0, 0.8)):
+        assert NF.potential(1e-3, ms, mv) > 0
+        tail = any(NF.potential(0.01 * i, ms, mv) < 0 for i in range(1, 1000))
+        assert tail == (ms < mv)
+        if ms < mv:
+            r0 = NF.core_radius(ms, mv)
+            assert abs(NF.potential(r0, ms, mv)) < 1e-12 and abs(r0 - math.log(4 / 3) / (mv - ms)) < 1e-12
+    t = 2 / math.sqrt(3)
+    assert NF.binds_in_bulk(1.0, t + 1e-9) and not NF.binds_in_bulk(1.0, t - 1e-9)
+    for rv in (0.80, 0.85):
+        assert abs(NF.vector_over_scalar_depth(1.0, math.sqrt((4 / 3) / rv)) - rv) < 1e-12
+
+
 def main() -> int:
     for t in (test_the_nucleon_roots_read_number_kind_and_charge,
               test_the_nuclear_force_is_charge_independent_and_prefers_n_equal_z,
-              test_summed_over_a_nucleus_the_terms_take_the_formulas_forms):
+              test_summed_over_a_nucleus_the_terms_take_the_formulas_forms,
+              test_one_coupling_read_twice_forces_the_core_and_leaves_one_ratio):
         t()
         print(f"ok {t.__name__}")
     return 0

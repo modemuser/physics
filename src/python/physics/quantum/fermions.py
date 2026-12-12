@@ -6,7 +6,7 @@ one fixed order; the parity of a place, (1 - 2 n_a)(1 - 2 n_b), its hand, is car
 (Jordan-Wigner), so modes at different places anticommute. Electrons put in by these modes have the amplitude
 det[phi_k(x_j) delta(s_j, sigma_k)]: the Slater determinant, and with it psi(x2 s2, x1 s1) = -psi(x1 s1, x2 s2).
 
-Put in: the machine's counting order of the places (machine_order; any order gives the same amplitudes). The spin is\ncode: a place's spin operators are built from its two modes (place_spin) and close as su(2).
+Put in: the machine's counting order of the places (machine_order; any order gives the same amplitudes). The spin is code: a place's spin operators are built from its two modes (place_spin) and close as su(2).
 """
 
 from __future__ import annotations

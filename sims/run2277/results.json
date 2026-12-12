@@ -1,0 +1,218 @@
+{
+  "lambda_12": 1.26123096113714,
+  "alpha_guide": 0.0072973525692838015,
+  "alpha_guide_inv": 137.035999084,
+  "left_electron_eL": {
+    "group": "e_L",
+    "root_count": 10,
+    "C1_distinct": [
+      "3/16"
+    ],
+    "C2_distinct": [
+      "0"
+    ],
+    "C3_distinct": [
+      0.061725486129
+    ],
+    "all_equal_C1": true,
+    "all_equal_C2": true,
+    "all_equal_C3": true,
+    "sample": {
+      "cnt_pos_chi": [
+        18,
+        18,
+        18,
+        18,
+        18
+      ],
+      "cnt_neg_chi": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cnt_pos_u2": 15,
+      "cnt_neg_u2": 15,
+      "p_plus": "3/4",
+      "p_minus": "1/4",
+      "C1_exact": "3/16",
+      "C1_float": 0.1875,
+      "C1_inv": 5.333333333333333,
+      "C1_over_guide": 25.694249828249998,
+      "f_plus": "3/5",
+      "f_minus": "0",
+      "C2_exact": "0",
+      "C2_float": 0.0,
+      "C2_inv": null,
+      "C2_over_guide": 0.0,
+      "k_meet_chi0": 18,
+      "k_miss_chi0": 12,
+      "k_meet_pair0": 18,
+      "C3_float": 0.0617254861287682,
+      "C3_inv": 16.200763456343736,
+      "C3_over_guide": 8.458613660601333
+    },
+    "per_root": [
+      {
+        "C1": "3/16",
+        "C2": "0",
+        "k_meet_chi0": 18,
+        "k_miss_chi0": 12,
+        "C3_inv": 16.200763456343736
+      },
+      {
+        "C1": "3/16",
+        "C2": "0",
+        "k_meet_chi0": 18,
+        "k_miss_chi0": 12,
+        "C3_inv": 16.200763456343736
+      },
+      {
+        "C1": "3/16",
+        "C2": "0",
+        "k_meet_chi0": 18,
+        "k_miss_chi0": 12,
+        "C3_inv": 16.200763456343736
+      },
+      {
+        "C1": "3/16",
+        "C2": "0",
+        "k_meet_chi0": 18,
+        "k_miss_chi0": 12,
+        "C3_inv": 16.200763456343736
+      },
+      {
+        "C1": "3/16",
+        "C2": "0",
+        "k_meet_chi0": 18,
+        "k_miss_chi0": 12,
+        "C3_inv": 16.200763456343736
+      },
+      {
+        "C1": "3/16",
+        "C2": "0",
+        "k_meet_chi0": 18,
+        "k_miss_chi0": 12,
+        "C3_inv": 16.200763456343736
+      },
+      {
+        "C1": "3/16",
+        "C2": "0",
+        "k_meet_chi0": 18,
+        "k_miss_chi0": 12,
+        "C3_inv": 16.200763456343736
+      },
+      {
+        "C1": "3/16",
+        "C2": "0",
+        "k_meet_chi0": 18,
+        "k_miss_chi0": 12,
+        "C3_inv": 16.200763456343736
+      },
+      {
+        "C1": "3/16",
+        "C2": "0",
+        "k_meet_chi0": 18,
+        "k_miss_chi0": 12,
+        "C3_inv": 16.200763456343736
+      },
+      {
+        "C1": "3/16",
+        "C2": "0",
+        "k_meet_chi0": 18,
+        "k_miss_chi0": 12,
+        "C3_inv": 16.200763456343736
+      }
+    ]
+  },
+  "right_electron_neg_chi": {
+    "group": "-chi",
+    "root_count": 5,
+    "C1_distinct": [
+      "0"
+    ],
+    "C2_distinct": [
+      "0"
+    ],
+    "C3_distinct": [
+      0.248446143316
+    ],
+    "all_equal_C1": true,
+    "all_equal_C2": true,
+    "all_equal_C3": true,
+    "sample": {
+      "cnt_pos_chi": [
+        24,
+        24,
+        24,
+        24,
+        24
+      ],
+      "cnt_neg_chi": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cnt_pos_u2": 0,
+      "cnt_neg_u2": 0,
+      "p_plus": "2/3",
+      "p_minus": "0",
+      "C1_exact": "0",
+      "C1_float": 0.0,
+      "C1_inv": null,
+      "C1_over_guide": 0.0,
+      "f_plus": "4/5",
+      "f_minus": "0",
+      "C2_exact": "0",
+      "C2_float": 0.0,
+      "C2_inv": null,
+      "C2_over_guide": 0.0,
+      "k_meet_chi0": 24,
+      "k_miss_chi0": 6,
+      "k_meet_pair0": 24,
+      "C3_float": 0.24844614331634976,
+      "C3_inv": 4.025017199509057,
+      "C3_over_guide": 34.04606546792264
+    },
+    "per_root": [
+      {
+        "C1": "0",
+        "C2": "0",
+        "k_meet_chi0": 24,
+        "k_miss_chi0": 6,
+        "C3_inv": 4.025017199509057
+      },
+      {
+        "C1": "0",
+        "C2": "0",
+        "k_meet_chi0": 24,
+        "k_miss_chi0": 6,
+        "C3_inv": 4.025017199509057
+      },
+      {
+        "C1": "0",
+        "C2": "0",
+        "k_meet_chi0": 24,
+        "k_miss_chi0": 6,
+        "C3_inv": 4.025017199509057
+      },
+      {
+        "C1": "0",
+        "C2": "0",
+        "k_meet_chi0": 24,
+        "k_miss_chi0": 6,
+        "C3_inv": 4.025017199509057
+      },
+      {
+        "C1": "0",
+        "C2": "0",
+        "k_meet_chi0": 24,
+        "k_miss_chi0": 6,
+        "C3_inv": 4.025017199509057
+      }
+    ]
+  }
+}

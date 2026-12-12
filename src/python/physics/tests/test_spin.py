@@ -1,0 +1,86 @@
+"""Tests for physics.spin (small-m fine-structure limit and quarter-turn spinor sign)."""
+
+from __future__ import annotations
+
+import math
+
+from physics import spin
+
+SLOW: list[str] = []
+
+
+def test_dirac_and_brown_ravenhall_reference() -> None:
+    """Exact Dirac Coulomb formula and continuum no-pair Brown-Ravenhall levels match known limits."""
+    sp3 = spin.dirac_2p_split(0.3, mass=1.0)
+    assert sp3 > 0.0
+    assert abs(spin.dirac_level(2, 1.5, 0.3) - spin.dirac_level(2, 0.5, 0.3) - sp3) < 1e-15
+
+    br = spin.brown_ravenhall_levels(0.2, mass=1.0)
+    assert 1.0 < br["ratio_dirac"] < 1.01
+    assert br["s_p_gap_frac"] < 0.0
+    assert br["e_1s"] < br["e_2s"] < 0.0
+
+
+def test_CRY_NEW_33_quarter_turn_sign_and_eigenvalues() -> None:
+    """C4y uniquely commutes with walk steps; R_hop^4 = -1 (spinor) while D_8^4 = D_16^4 = +1 (with S8)."""
+    aud = spin.quarter_turn_audit()
+    assert aud["commuting_axis_walk"] == "C4y"
+
+    scans = aud["axis_min_singular_values"]
+    for op in ("hop8", "V_L", "W16"):
+        assert scans[op]["C4y"] < 1e-12
+        assert scans[op]["C4x"] > 1.0
+        assert scans[op]["C4z"] > 1.0
+
+    hop = aud["hop8_without_S8"]
+    assert hop["comm_err"] < 1e-12
+    assert hop["R4_sign"] == -1
+    assert hop["R4_plus_I_err"] < 1e-12
+    assert hop["eigenphases_over_pi"] == [-0.75, -0.75, -0.25, -0.25, 0.25, 0.25, 0.75, 0.75]
+
+    vl = aud["V_L_with_S8"]
+    assert vl["comm_err"] < 1e-12
+    assert vl["R4_sign"] == +1
+    assert vl["R4_minus_I_err"] < 1e-12
+    assert vl["eigenphases_over_pi"] == [-0.5, -0.5, 0.0, 0.0, 0.5, 0.5, 1.0, 1.0]
+
+    w16 = aud["W16_walk"]
+    assert w16["comm_err_cplx"] < 1e-12
+    assert w16["comm_err_real"] < 1e-12
+    assert w16["real_to_cplx_equiv_err"] < 1e-12
+    assert w16["R4_sign"] == +1
+    assert w16["R4_minus_I_err"] < 1e-12
+
+    ctrl = aud["dirac_control_C4z"]
+    assert ctrl["exact_comm_err"] < 1e-12
+    assert ctrl["R4_sign"] == -1
+    assert ctrl["R4_plus_I_err"] < 1e-12
+    assert ctrl["eigenphases_over_pi"] == [-0.25, -0.25, 0.25, 0.25]
+
+    assert aud["v_R_fourth_plus_I_err"] < 1e-12
+    assert "law_pauli_antisymmetry" in aud["records_affected_if_shown"]
+
+
+def test_CRY_NEW_32_small_m_fine_structure_and_way_s() -> None:
+    """Fast smoke check: way V walk/Dirac drops toward 1 from m=pi/4 to m=0.2; way S flips sign."""
+    p_pi4 = spin.solve_walk_fine_structure(0.3, math.pi / 4.0, 74, n_max=10, way="V", all_sectors=False)
+    p_020 = spin.solve_walk_fine_structure(0.3, 0.2, 362, n_max=10, way="V", all_sectors=False)
+    p_ways = spin.solve_walk_fine_structure(0.3, 0.3, 238, n_max=10, way="S", all_sectors=False)
+
+    assert p_pi4.ratio_walk_dirac > 1.7
+    assert 0.85 < p_020.ratio_walk_dirac < 1.20
+    assert p_020.ratio_walk_dirac < p_pi4.ratio_walk_dirac
+    assert abs(p_020.ratio_times_cos2 - 1.0) < 0.15
+    assert p_pi4.j2_2p12 < 1.5 < p_pi4.j2_2p32
+
+    assert p_ways.ratio_walk_dirac < 0.0
+    assert p_ways.j2_2p12 < 1.5 < p_ways.j2_2p32
+
+
+def test_borrowed_laws_registered() -> None:
+    """spin.BORROWED_LAWS declares all borrowed/found laws used by the solver."""
+    assert set(spin.BORROWED_LAWS) == {
+        "law_coulomb_1_over_r",
+        "law_electric_charges",
+        "law_the_thread",
+    }

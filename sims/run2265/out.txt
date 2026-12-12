@@ -1,0 +1,35 @@
+=== RUN 2265: SMALL-M FINE STRUCTURE & FULL-TURN SIGN ===
+
+PART A: Fine structure on the 16-component walk (spherical-cutoff Green kernel K_sph)
+way       m  alpha     L     a_B nmax   w/Dirac    w/D*c2     BR/D  (2s-p12)/sp    BR_2s   t(s)
+V    0.7854  0.300    74    3.33   22   +2.1208   +1.0604   1.0105      +0.0801  -0.1481    6.5
+V    0.5000  0.300   134    6.10   22   +1.3660   +1.0520   1.0105      -0.4350  -0.1481   27.1
+V    0.3000  0.300   238   10.78   22   +1.1444   +1.0445   1.0105      -0.1910  -0.1481   29.6
+V    0.2000  0.300   362   16.44   22   +1.0904   +1.0474   1.0105      -0.1413  -0.1481   30.7
+V    0.1000  0.300   732   33.22   22   +1.0594   +1.0488   1.0105      -0.1018  -0.1481   29.8
+V    0.7854  0.200   110    5.00   22   +2.0571   +1.0286   1.0035      -0.7475  -0.1329   16.3
+V    0.5000  0.200   202    9.15   22   +1.3296   +1.0240   1.0035      -0.6213  -0.1329   30.9
+V    0.3000  0.200   356   16.16   22   +1.1374   +1.0381   1.0035      -0.5042  -0.1329   27.9
+V    0.2000  0.200   544   24.67   22   +1.0867   +1.0438   1.0035      -0.4518  -0.1329   26.5
+V    0.1000  0.200  1096   49.83   22   +1.0597   +1.0491   1.0035      -0.4530  -0.1329   30.4
+V    0.7854  0.100   220   10.00   22   +1.9761   +0.9880   1.0005      -1.8450  -0.0960   28.6
+V    0.5000  0.100   404   18.30   22   +1.3141   +1.0121   1.0005      -2.0291  -0.0960   28.3
+V    0.3000  0.100   712   32.33   22   +1.1341   +1.0351   1.0005      -2.2180  -0.0960   32.4
+V    0.2000  0.100  1086   49.33   22   +1.0867   +1.0438   1.0005      -2.2746  -0.0960   34.2
+V    0.1000  0.100  2194   99.67   22   +1.0599   +1.0494   1.0005      -2.3000  -0.0960   33.4
+S    0.3000  0.300   238   10.78   22   -0.9273   -0.8464   1.0105      +0.9427  -0.1481   25.3
+V    0.7854  0.333   128    3.00   22   +2.0392   +1.0196   1.0139      +0.4537  -0.1503   16.1
+
+Convergence & control at m=0.2000, alpha=0.300 (plus all-sector check at m=pi/4):
+  walk nmax=18 L=384: w/D=1.0599, w/D*c2=1.0181, (2s-2p12)/sp=+0.3378
+  walk nmax=22 L=512: w/D=1.0204, w/D*c2=0.9802, (2s-2p12)/sp=+0.7683
+  all-sector m=pi/4 a=0.30 L=74: w/D=2.3538, sector_spread_frac=2.53e-01
+  Dirac control_B L=384 nmax=16: ctrl/D=1.0588, ctrl/D*c2=1.0170, (2s-2p12)/sp=+0.5706
+
+PART B: Sign of a full turn R^4
+  Axis min singular values (walk C4x/C4y/C4z): hop8={'C4x': 1.7530611816588981, 'C4y': 9.275476885529539e-16, 'C4z': 1.736757803352253}, V_L={'C4x': 1.6845805408883934, 'C4y': 2.3721475454058375e-15, 'C4z': 1.743574489455598}, W16={'C4x': 1.661525425097704, 'C4y': 3.937751939000848e-15, 'C4z': 1.7245198638500352}
+  hop8 (no S8, C4y):  comm_err=2.22e-16, R^4=-1 (||R^4+I||=4.44e-16), phases/pi=[-0.75, -0.75, -0.25, -0.25, 0.25, 0.25, 0.75, 0.75]
+  V_L  (with S8, C4y): comm_err=4.44e-16, R^4=+1 (||D^4-I||=8.88e-16), phases/pi=[-0.5, -0.5, -0.0, 0.0, 0.5, 0.5, 1.0, 1.0]
+  W16  (2-chir, C4y): comm_err_cplx=6.66e-16, comm_err_real=5.55e-16, D16^4=+1 (||D^4-I||=1.11e-15)
+  ctrl (Dirac4, C4z):  comm_err=1.39e-16, R^4=-1 (||R^4+I||=4.44e-16), phases/pi=[-0.25, -0.25, 0.25, 0.25]
+  Reading note: Computed: R_hop^4 = -I_8 on hop8 alone (spinor eigenphases {+-pi/4, +-3pi/4}); with S8 included on V_L and W16, D_8^4 = +I_8 and D_16^4 = +I_16 (left x right spin-1/2, integer eigenphases {0, +-pi/2, pi}). Reading/borrowed: going from a full single-walker turn of -1 to identical-walker exchange antisymmetry -1 invokes spin-statistics (Pauli 1940 / Finkelstein-Rubinstein) and is not derived on the walk. If shown, law_pauli_antisymmetry moves from borrowed toward found, alongside QUA-102, QUA-103, CRY-772, and CRY-785.

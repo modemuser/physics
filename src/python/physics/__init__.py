@@ -20,5 +20,6 @@ hydrogen (minimal viable hydrogen top-down carry-down audit, proton colour singl
 boltzmann (link-walk construction ensembles, Shannon/Jaynes weights, 4-coset modem audit, and 2p candidate constraints),
 fk (Feynman-Kac atom on the four links, walk Green's function, Wick rotation, signed 2p vs u2, two-walker Helium),
 thread (complex time U(z) = exp(-z H) across angle 0, half turn, and quarter turn),
-manybody (discrete signed BCC CT-GFMC walkers for Helium exchange splittings and three-walker Lithium).
+manybody (discrete signed BCC CT-GFMC walkers for Helium exchange splittings and three-walker Lithium),
+spin (small-m Dirac fine-structure limit via parity-reduced momentum-ball Krylov and C4y full-turn R^4 audit).
 """

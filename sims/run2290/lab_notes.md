@@ -16,3 +16,11 @@ Demkov-Ostrovsky); nothing on the fish-eye as the modem's lens.
 - A layer (scaling the plane by phi^-n) is a conformal dilation of the stereographic plane, i.e. a boost of the
   sphere, as the Lorentz group acts on the celestial sphere. E12's stretch is a boost too (Doppler factor lambda_12).
   Rapidities: one golden layer ln phi = 0.4812, one tick of E12 ln lambda_12 = 0.2320; ratio 2.074 (not whole).
+- The fish-eye is the modem's Mercator in other coordinates (by hand, exact). With latitude lambda on the lens's sphere,
+  Mercator's row is y = ln tan(pi/4 + lambda/2) = -ln tan(theta/2) (theta the polar angle), and the fish-eye's radius is
+  r = R tan(theta/2). So r = R e^(-y) and sin lambda = tanh y (the modem's u = sin = tanh). Not a second put-in: the lens
+  is the projection read through the exponential. A golden layer (r -> r/phi) is a shift of Mercator's row by ln phi;
+  E12's tick a shift by ln lambda_12. The copies' Higgs depths R phi^-2, R phi^-1, R are Mercator rows 2 ln phi, ln phi,
+  0: evenly spaced rows above the equator.
+- Guide only: the leptons' log mass gaps ln(m_tau/m_mu) = 2.82, ln(m_mu/m_e) = 5.33 are 5.9 and 11.1 rows of ln phi,
+  12.2 and 23.0 ticks of ln lambda_12.

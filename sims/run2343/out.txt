@@ -1,0 +1,33 @@
+== frame A (the tick's frame, package labels)
+Higgs-labelled roots: 40 Counter({('Lbar', -1): 20, ('L', 1): 20})
+H1 g = 4Y = 2(2Y) mod 5 on 275 colourless vectors: True
+H1 opposite-hand pairs of roots summing to a Higgs-type root: 0
+   same-hand meetings a + b + h = 0 (ordered a, b): {('Qbar', 'd', 'Lbar'): 360, ('Q', 'u^c', 'Lbar'): 240, ('Lbar', 'e', 'Lbar'): 120, ('Qbar', 'u', 'L'): 240, ('L', 'e^c', 'L'): 120, ('Q', 'd^c', 'L'): 360}
+H2 products of an L and an Lbar (both orders, 800):
+    ('root', 'Q', 1) 140
+    ('not a root', (5, -3), -1) 72
+    ('root', 'Qbar', -1) 68
+    ('root', 'd', -1) 64
+    ('root', 'u^c', 1) 62
+    ('root', 'd^c', 1) 52
+    ('root', 'ring', 0) 48
+    ('root', 'L', 1) 44
+    ('root', 'Lbar', -1) 32
+    ('not a root', (5, -3), 2) 32
+    ('not a root', (5, -3), -2) 32
+    ('not a root', (5, -3), 0) 32
+    ('not a root', (5, -3), 1) 32
+    ('root', 'X', 0) 26
+    ('root', 'u', -1) 20
+    ('root', 'e^c', 1) 14
+    ('root', 'gluon', 0) 14
+    ('root', 'W', 0) 8
+    ('root', 'e', -1) 8
+   hand-less with the doublet's charges: 0
+   sums L + Lbar (400): {'not a root': 240, 'ring': 120, 'W': 20, 'zero': 20}
+== frame B (old labels: so(10) x su(4))
+classes: Counter({'matter': 128, 'other_triplet_or_10_6': 56, 'Higgs_10_6': 24, 'room_carrier': 12, 'leptoquark_3_2': 12, 'gluon': 6, 'W_boson': 2})
+Higgs_10_6 roots: 24  their hands: Counter({0: 24})
+H3 opposite-hand pairs summing to a Higgs_10_6 root: 0
+   same-hand meetings a + b + h = 0 with h in (10,6) (ordered): {('e', 'nu^c'): 48, ('d', 'u^c'): 144, ('e^c', 'nu'): 48, ('d^c', 'u'): 144, ('e', 'e^c'): 48, ('d', 'd^c'): 144, ('nu', 'nu^c'): 48, ('u', 'u^c'): 144}
+   copies of a and b: {'two copies': 768}

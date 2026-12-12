@@ -23,6 +23,8 @@ import scipy.sparse.linalg as spla
 from physics.light import exchange
 from physics.matter import atom, manybody
 
+BORROWED_LAWS: tuple[str, ...] = ("law_the_thread",)      # eigsh: the lowest states of a Hamiltonian
+
 
 class Net:
     """The BCC net of side L with the atom's kinetic operator and coupling (atom._resolve_net_params)."""

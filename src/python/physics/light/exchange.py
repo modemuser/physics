@@ -71,7 +71,8 @@ def interaction(c_a: float, c_b: float, k: int = 1) -> float:
     the charges q for light, rank 1; values of a quadratic coupling such as q^2, never negative, for rank 2), times the
     sign of the rank-k exchange; the strength and |exchange_factor(1)| go into alpha. Rank 1 gives +q_a q_b: like
     charges repel, unlike attract; rank 2 attracts every pair."""
-    return float(exchange_factor(k) / abs(exchange_factor(1))) * c_a * c_b
+    size = abs(exchange_factor(k)) / abs(exchange_factor(1))
+    return float(sign(k) * size) * c_a * c_b
 
 
 # -- Why the average (run 2326): a body's source as shares of its steps over the four links ------------------------

@@ -69,6 +69,18 @@ def test_like_charges_repel_from_the_links() -> None:
     assert X.interaction(1, 1, 2) < 0 and X.interaction(4, 1, 2) < 0
 
 
+def test_the_sign_of_an_exchange_by_rank() -> None:
+    """sign(k) is the sign of exchange_factor(k): +1 (repel) at odd rank, -1 (attract) at even rank; interaction(k) is the
+    sign times |exchange_factor(k)| / |exchange_factor(1)|: +1 at rank 1, -3/4 at rank 2, +9/16 at rank 3."""
+    from physics.light import exchange as X
+    assert [X.sign(k) for k in (1, 2, 3, 4)] == [1, -1, 1, -1]
+    assert all((X.exchange_factor(k) > 0) == (X.sign(k) == 1) for k in (1, 2, 3, 4))
+    assert X.interaction(1, 1, 1) == 1.0
+    assert X.interaction(1, 1, 2) == -0.75
+    assert X.interaction(1, 1, 3) == 0.5625
+    assert X.interaction(2, 3, 2) == -0.75 * 6
+
+
 def test_the_walkers_meet_by_the_links_sign() -> None:
     """The helium and lithium walkers' potential takes its sign from light.exchange and its charges from the roots: the
     electron at -1, the nucleus at Z; the nucleus pulls (V < 0 alone with one electron), two electrons push."""

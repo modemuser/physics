@@ -9,15 +9,20 @@ from typing import Any
 
 import numpy as np
 
+from physics import config
 from physics.matter import atom
 from physics.matter import feynman_kac
 
 SLOW: list[str] = []
 
+# the ledger's own values (config fk_alpha, fk_dtau), so the tests and the ledger agree
+ALPHA = float(config.get("fk_alpha"))
+DTAU = float(config.get("fk_dtau"))
+
 
 def test_CRY_NEW_26_walk_green_function_matches_kernel() -> None:
     """Four-link walk summed over steps converges to G(x) = pi K(r) ~ 1/r with q_e * q_p = -1."""
-    res: dict[str, Any] = feynman_kac.analyze_potential_from_structure(L=32, alpha=0.25)
+    res: dict[str, Any] = feynman_kac.analyze_potential_from_structure(L=32, alpha=ALPHA)
     charges: dict[str, Any] = res["charges"]
     assert abs(float(charges["q_e"]) + 1.0) < 1e-12
     assert abs(float(charges["q_p"]) - 1.0) < 1e-12
@@ -40,7 +45,7 @@ def test_CRY_NEW_26_walk_green_function_matches_kernel() -> None:
 def test_CRY_NEW_26_feynman_kac_1s_and_dmc() -> None:
     """Feynman-Kac on four links converges to 1s (independent of dtau -> 0 and init) and matches DMC."""
     L_val = 24
-    alpha_val = 0.25
+    alpha_val = ALPHA
     pot = feynman_kac.coulomb_potential(L_val, Z=1, alpha=alpha_val)
     v_pot = pot["V"]
     evals, evecs = feynman_kac.solve_fk_hamiltonian(L_val, v_pot, k=4)
@@ -50,9 +55,9 @@ def test_CRY_NEW_26_feynman_kac_1s_and_dmc() -> None:
     net_states = atom.net_atom_states(L=L_val, a_B=1.0 / alpha_val, k=5, potential="coulomb", Z=1)
     psi_net_1s = np.asarray(net_states["psi_1s"], dtype=np.float64)
 
-    r_lazy = feynman_kac.fk_propagate_exact(L_val, v_pot, dtau=0.25, n_steps=1600, kinetic_mode="lazy_single_link", init="uniform")
-    r_orig = feynman_kac.fk_propagate_exact(L_val, v_pot, dtau=0.25, n_steps=1600, kinetic_mode="lazy_single_link", init="origin")
-    r_pois = feynman_kac.fk_propagate_exact(L_val, v_pot, dtau=0.25, n_steps=1600, kinetic_mode="poisson_links", init="uniform")
+    r_lazy = feynman_kac.fk_propagate_exact(L_val, v_pot, dtau=DTAU, n_steps=1600, kinetic_mode="lazy_single_link", init="uniform")
+    r_orig = feynman_kac.fk_propagate_exact(L_val, v_pot, dtau=DTAU, n_steps=1600, kinetic_mode="lazy_single_link", init="origin")
+    r_pois = feynman_kac.fk_propagate_exact(L_val, v_pot, dtau=DTAU, n_steps=1600, kinetic_mode="poisson_links", init="uniform")
 
     assert float(r_lazy["l1_stationarity_diff"]) < 1e-5
     assert feynman_kac.amplitude_overlap(r_lazy["psi_fk"], psi0_exact) > 0.995
@@ -66,7 +71,7 @@ def test_CRY_NEW_26_feynman_kac_1s_and_dmc() -> None:
     assert abs(float(r_dt0125["energy"]) - e0_exact) < abs(float(r_dt05["energy"]) - e0_exact)
 
     # Stochastic branching DMC agrees with exact FK energy within Monte Carlo fluctuations
-    dmc = feynman_kac.stochastic_dmc_1s(L=24, alpha=0.25, dtau=0.25, n_walkers=3000, n_burn=250, n_meas=300, seed=42)
+    dmc = feynman_kac.stochastic_dmc_1s(L=24, alpha=ALPHA, dtau=DTAU, n_walkers=3000, n_burn=250, n_meas=300, seed=42)
     z_diff = abs(float(dmc["E_dmc"]) - e0_exact) / max(float(dmc["E_dmc_se"]), 1e-6)
     assert z_diff < 3.5, (dmc["E_dmc"], e0_exact, dmc["E_dmc_se"])
     assert feynman_kac.amplitude_overlap(dmc["psi_dmc"], psi0_exact) > 0.95
@@ -74,7 +79,7 @@ def test_CRY_NEW_26_feynman_kac_1s_and_dmc() -> None:
 
 def test_CRY_NEW_26_wick_rotation_quarter_turn() -> None:
     """Unitary real-time walk U(dt) matches Step 2's imaginary-time 1s and 5 bound-state energies."""
-    res: dict[str, Any] = feynman_kac.wick_rotation_check(L=24, alpha=0.25, dt=0.25, n_steps=160)
+    res: dict[str, Any] = feynman_kac.wick_rotation_check(L=24, alpha=ALPHA, dt=0.25, n_steps=160)
     assert float(res["max_norm_drift"]) < 1e-12
     assert float(res["max_density_l1_drift"]) < 0.02
     assert float(res["abs_diff_phase_vs_fk"]) < 2e-4
@@ -87,7 +92,9 @@ def test_CRY_NEW_26_wick_rotation_quarter_turn() -> None:
 
 def test_CRY_NEW_27_signed_2p_and_u2_comparison() -> None:
     """Chronon pair {a, -a} (-1 in W(E8)) produces 3-fold 2p dumbbells; period-2 u2 flip gives 1s, not 2p."""
-    res: dict[str, Any] = feynman_kac.signed_2p_and_u2_test(L=32, alpha=0.25, dtau=0.25)
+    # alpha and dtau are left to the ledger's defaults (fk_alpha, fk_dtau); the box side is set through fk_box_L
+    with config.override(fk_box_L=32):
+        res: dict[str, Any] = feynman_kac.signed_2p_and_u2_test()
     assert res["weyl_minus_one_in_E8"] is True
     assert res["Pi5_neg_is_minus_Pi5"] is True
     assert res["W_u2_equals_minus_u2"] is True
@@ -122,7 +129,7 @@ def test_CRY_NEW_28_helium_singlet_only_1s2() -> None:
     assert abs(float(nist["IE_He_II_eV"]) - 54.4177655282) < 1e-6
     assert abs(float(nist["ratio_Btot_to_H1"]) - 5.8098713) < 1e-4
 
-    he12 = feynman_kac.helium_exact_grid(L=12, alpha=0.25, dtau=0.25, n_steps=180)
+    he12 = feynman_kac.helium_exact_grid(L=12, alpha=ALPHA, dtau=DTAU, n_steps=180)
     assert float(he12["E_He_singlet"]) < float(he12["E_He_plus_1s"])
     assert float(he12["repulsion_shift_above_2Hep"]) > 0.0
     assert float(he12["coulomb_hole_ratio"]) < 0.8

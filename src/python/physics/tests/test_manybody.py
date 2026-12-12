@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import math
 
+from physics import config
 from physics.matter import feynman_kac
 from physics.matter import manybody
 
@@ -26,12 +27,12 @@ def test_nist_helium_and_lithium_tables() -> None:
 
 def test_small_box_walkers_match_exact_grid() -> None:
     """L=12 alpha=0.25 CT-GFMC walkers reproduce feynman_kac.helium_exact_grid within statistical tolerance."""
-    exact12 = feynman_kac.helium_exact_grid(12, 0.25)
+    exact12 = feynman_kac.helium_exact_grid(12, config.get("fk_alpha"))
     w_1s2 = manybody.run_ct_gfmc_walkers(
-        12, 2, 0.25, "1s2", n_e=2, n_walkers=1200, t_burn_ry=2.0, t_meas_ry=4.0, seed=11
+        12, 2, config.get("fk_alpha"), "1s2", n_e=2, n_walkers=1200, t_burn_ry=2.0, t_meas_ry=4.0, seed=11
     )
     w_3s = manybody.run_ct_gfmc_walkers(
-        12, 2, 0.25, "1s2s_3S", n_e=2, n_walkers=1200, t_burn_ry=2.0, t_meas_ry=4.0, seed=12
+        12, 2, config.get("fk_alpha"), "1s2s_3S", n_e=2, n_walkers=1200, t_burn_ry=2.0, t_meas_ry=4.0, seed=12
     )
     z_1s2 = abs(float(w_1s2["E_raw"]) - float(exact12["E_He_singlet"])) / float(w_1s2["se_raw"])
     z_3s = abs(float(w_3s["E_raw"]) - float(exact12["E_He_triplet"])) / float(w_3s["se_raw"])
@@ -52,7 +53,7 @@ def test_CRY_NEW_30_helium_exchange_splittings_positive() -> None:
 
 def test_swap_sign_audit_not_derived_from_inversion() -> None:
     """Single-electron {a, -a} inversion fails to commute with G_12; swap is imposed by hand."""
-    aud = manybody.swap_sign_audit(L=12, alpha=0.25)
+    aud = manybody.swap_sign_audit(L=12, alpha=config.get("fk_alpha"))
     assert float(aud["comm_single_inversion_G12_rel"]) > 0.5
     assert float(aud["comm_both_inversion_G12"]) < 1e-12
     assert float(aud["comm_swap_V2e"]) < 1e-12

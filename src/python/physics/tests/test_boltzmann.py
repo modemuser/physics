@@ -53,6 +53,10 @@ def test_CRY_NEW_24_jaynes_1s_and_measures() -> None:
     # (2d) Check all measures evaluated cleanly
     measures = j_res["2d_measures"]
     assert set(measures.keys()) == {"uniform", "walk_day_fwd", "walk_day_sym", "walk_30_fwd", "walk_30_sym"}
+    # the day-length measures read config boltzmann_day_period: pinned (a day of 31 moves this lambda by 6e-3; tolerance 1e-5)
+    assert abs(measures["walk_day_sym"]["resolved_lam"]["lambda"] - 0.3272380963043904) < 1e-5
+    assert abs(measures["walk_day_fwd"]["resolved_lam"]["lambda"] - 0.3396467468493971) < 1e-5
+    assert abs(measures["walk_30_sym"]["resolved_lam"]["lambda"] - 0.6281921446631669) < 1e-5
 
     # Config cascade test
     with config.override(jaynes_1s_target="bohr_ruler", boltzmann_measure="walk_day_sym"):

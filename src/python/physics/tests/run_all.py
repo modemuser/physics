@@ -19,7 +19,7 @@ from collections import Counter
 from types import ModuleType
 from typing import Callable, cast
 
-from . import registry, test_coupling, test_atom, test_born, test_boltzmann, test_config, test_established, test_feynman_kac, test_fermions, test_exchange, test_hydrogen, test_information, test_laws, test_light, test_light_kernel, test_light_nucleus, test_manybody, test_masses, test_nucleon_force, test_modem, test_observer, test_particles, test_paper, test_pipeline, test_screen, test_spin, test_thread, test_field, test_icosian, test_molecule, test_outliers, test_twobody, test_valence, test_vertices
+from . import registry, test_coupling, test_atom, test_born, test_boltzmann, test_config, test_established, test_feynman_kac, test_fermions, test_exchange, test_hydrogen, test_information, test_laws, test_light, test_light_kernel, test_light_nucleus, test_manybody, test_masses, test_nucleon_force, test_nucleus, test_plate, test_modem, test_observer, test_particles, test_paper, test_pipeline, test_screen, test_spin, test_thread, test_field, test_icosian, test_molecule, test_outliers, test_twobody, test_valence, test_vertices
 
 
 def _id(name: str) -> str:
@@ -83,6 +83,8 @@ def main() -> int:
     run_module(test_twobody, "twobody", results)
     run_module(test_born, "born", results)
     run_module(test_nucleon_force, "nucleon_force", results)
+    run_module(test_nucleus, "nucleus", results)
+    run_module(test_plate, "plate", results)
     run_module(test_valence, "valence", results)
     run_module(test_molecule, "molecule", results)
     run_module(test_field, "field", results)

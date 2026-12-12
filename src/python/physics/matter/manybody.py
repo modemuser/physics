@@ -29,6 +29,7 @@ from typing import Any, cast
 import numpy as np
 from numpy.typing import NDArray
 
+from physics import config
 from physics.matter import atom
 from physics.matter import feynman_kac
 from physics.light import exchange
@@ -280,7 +281,7 @@ def core_cusp_table(
     ry_1e = 0.5 * (float(Z) * alpha) ** 2
     dt = 2.0 / max(ry_1e, 1e-4)
     for _ in range(10):
-        psi = thread.step(net, complex(dt, 0.0), psi, krylov=30)
+        psi = thread.step(net, complex(dt, 0.0), psi, krylov=int(config.get("thread_krylov")))
     phi = _as_f64(np.abs(psi.real))
     r2_int = _as_i64(lat.sx * lat.sx + lat.sy * lat.sy + lat.sz * lat.sz)
     s_lo, s_hi = (19, 36) if L_core >= 24 else (4, 12)

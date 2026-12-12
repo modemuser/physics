@@ -177,7 +177,7 @@ The same lines work either way, and `tools/get-build.sh` takes the fast route wh
 
 | | Download and disk | Wait | Memory |
 |---|---|---|---|
-| **Fetch our build** (the release has it attached) | Mathlib's 7 GB, and about 10 GB of ours | a minute or two | about 6 GB |
+| **Fetch our build** (v0.1 has it attached) | Mathlib's 7 GB, and ours: a 1.5 GB download that unpacks to about 10 GB | a minute or two | about 6 GB |
 | **Build it yourself** (no build attached, or another toolchain) | Mathlib's 7 GB only | about half an hour, once | about 11 GB |
 
 Fetched, our build is used as it is, and `lake build` compiles only what changed since the release. Built yourself,

@@ -21,8 +21,8 @@ def test_config_ledger_kinds_and_cli() -> None:
     assert set(counts.keys()) == {"given", "put in", "interpretation", "numerics", "borrowed", "found"}
     assert sum(counts.values()) == len(config.SETTINGS)
     assert counts["numerics"] >= 5
-    assert counts["borrowed"] >= 9
-    assert counts["found"] >= 1
+    assert counts["borrowed"] + counts["found"] >= 10  # a law moves from borrowed to found; none is dropped
+    assert counts["found"] >= 2
 
     for s in config.borrowed_laws():
         assert s.kind == "borrowed"

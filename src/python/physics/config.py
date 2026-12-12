@@ -386,6 +386,13 @@ def _make_defaults() -> dict[str, Setting]:
             kind="interpretation",
             used_by=("matter.feynman_kac.signed_2p_and_u2_test",),
         ),
+        Setting(
+            name="place_order",
+            value="places counted in the machine's order, (x, y, z) -> (x mod L) L^2 + (y mod L) L + (z mod L)",
+            meaning="The order in which each place's parity (its hand) is carried past the earlier places, making modes at different places anticommute (run 2323); any order gives the same amplitudes (test_fermions)",
+            kind="put in",
+            used_by=("quantum.fermions.machine_order",),
+        ),
         # ---- Borrowed & Found Law Ledger ----
         Setting(
             name="law_coulomb_1_over_r",
@@ -464,16 +471,17 @@ def _make_defaults() -> dict[str, Setting]:
         ),
         Setting(
             name="law_pauli_antisymmetry",
-            value="psi(x2, x1) = -psi(x1, x2)",
-            meaning="Exchange antisymmetry of identical fermions / carried spatial inversion sign for odd states",
-            kind="borrowed",
+            value="psi(x2 s2, x1 s1) = -psi(x1 s1, x2 s2)",
+            meaning="Found (run 2323): electrons put in by the sixteen's two fermion modes (CRY-766), each place's parity carried past the earlier places, have the Slater determinant as amplitude, so the swap of two electrons flips the sign for every spin (same-spin pairs included); a triplet is spatially antisymmetric, a singlet symmetric. Put in: the order of the places; read: a place's two modes as spin",
+            kind="found",
             used_by=(
-                "matter.feynman_kac.signed_2p_and_u2_test",
-                "matter.feynman_kac.helium_two_walker",
+                "quantum.fermions.amplitude",
                 "matter.manybody.helium_exchange_splittings",
                 "matter.manybody.lithium_three_walker",
+                "matter.feynman_kac.signed_2p_and_u2_test",
+                "matter.feynman_kac.helium_two_walker",
             ),
-            to_find="-1 in W(E8) and the chronon pair {a, -a} (linear spatial inversion x -> -x), plus P3's antisymmetric difference channel for two chronons (CRY-2006), plus R_hop^4 = -1 (vs D_8^4 = +1 with S8) via spin-statistics (run 2265) — swap antisymmetry across identical walkers is still built in",
+            found_by="test_fermions.test_the_modes_give_the_slater_determinant_and_the_swap_sign",
         ),
         Setting(
             name="law_born_rule",

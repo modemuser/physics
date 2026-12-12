@@ -8,7 +8,8 @@ Implements Run 2264 (`CRY-NEW-29`, `CRY-NEW-30`, `CRY-NEW-31`):
   - Three-walker Lithium (`Z = 3`: bosonic `[3]`, `^2S (1s^2 2s)`, `^2P (1s^2 2p)`,
     `^4S (1s 2s 3s)`, plus two-walker `Li II` and one-walker `Li III`) vs NIST
     `Li I/II/III`, plus a commutator audit showing swap antisymmetry is imposed
-    by hand (`law_pauli_antisymmetry`) rather than derived from `{a, -a}`.
+    by hand (`law_pauli_antisymmetry`) rather than derived from `{a, -a}`; since run 2323 the guide takes its sign
+    from the sixteen's fermion modes (`physics.quantum.fermions`).
 
 No multi-electron 3D/6D/9D grid wavefunction is ever allocated in production runs;
 only the 1-electron small-box (`L_core=32`) nuclear cusp table uses `physics.quantum.thread.step`
@@ -30,7 +31,8 @@ from numpy.typing import NDArray
 
 from physics.matter import atom
 from physics.matter import feynman_kac
-from physics.quantum import thread
+from physics.quantum import fermions, thread
+from physics.quantum.fermions import DOWN, UP
 
 BORROWED_LAWS: tuple[str, ...] = (
     "law_coulomb_1_over_r",
@@ -316,6 +318,25 @@ def _eval_phi_cusp(
 # ---------------------------------------------------------------------------
 # Trial wavefunctions (signed configurations on BCC sites)
 # ---------------------------------------------------------------------------
+# The swap sign comes from physics.quantum.fermions (run 2323): electrons put in by the sixteen's fermion modes, places
+# in one order, have the Slater determinant as amplitude.
+
+
+def _slater(orbs: list[list[NDArray[np.float64]]], spins: tuple[int, ...],
+            electron_spins: tuple[int, ...]) -> NDArray[np.float64]:
+    """orbs[k][j] = phi_k at electron j's place; the amplitude the modes give (fermions.amplitude)."""
+    vals = np.stack([np.stack(o, axis=-1) for o in orbs], axis=-1)  # [..., j, k]
+    return fermions.amplitude(vals, spins, electron_spins)
+
+
+def _pair(f_a: NDArray[np.float64], f_b: NDArray[np.float64], g_a: NDArray[np.float64], g_b: NDArray[np.float64],
+          spin: str) -> NDArray[np.float64]:
+    """Two electrons in orbitals f and g: the triplet (both up) or the singlet (f up g down minus f down g up), read with
+    electrons (up, down), from the modes' amplitude."""
+    if spin == "triplet":
+        return _slater([[f_a, f_b], [g_a, g_b]], (UP, UP), (UP, UP))
+    return (_slater([[f_a, f_b], [g_a, g_b]], (UP, DOWN), (UP, DOWN))
+            - _slater([[f_a, f_b], [g_a, g_b]], (DOWN, UP), (UP, DOWN)))
 
 
 def _psi_t_1e_he_li(
@@ -356,18 +377,18 @@ def _psi_t_1e_he_li(
         if state == "1s2s_3S":
             f2_a = _eval_phi_cusp(r2s[0], rs[0], z2, tbl1)
             f2_b = _eval_phi_cusp(r2s[1], rs[1], z2, tbl1)
-            return (f1_a * f2_b - f1_b * f2_a) * jas
+            return _pair(f1_a, f1_b, f2_a, f2_b, "triplet") * jas
         if state == "1s2s_1S":
             c_node = (1.6875 + 0.50) / 3.0 * alpha
             f2_a = _eval_phi_cusp(r2s[0], rs[0], z2, tbl1) * (1.0 - c_node * rs[0])
             f2_b = _eval_phi_cusp(r2s[1], rs[1], z2, tbl1) * (1.0 - c_node * rs[1])
-            return (f1_a * f2_b + f1_b * f2_a) * jas
+            return _pair(f1_a, f1_b, f2_a, f2_b, "singlet") * jas
         p_a = _as_f64(ws[0][..., 0]) * _as_f64(np.exp(-z2 * rs_soft[0]))
         p_b = _as_f64(ws[1][..., 0]) * _as_f64(np.exp(-z2 * rs_soft[1]))
         if state == "1s2p_3P":
-            return (f1_a * p_b - f1_b * p_a) * jas
+            return _pair(f1_a, f1_b, p_a, p_b, "triplet") * jas
         if state == "1s2p_1P":
-            return (f1_a * p_b + f1_b * p_a) * jas
+            return _pair(f1_a, f1_b, p_a, p_b, "singlet") * jas
         raise ValueError(f"Unknown 2e state: {state!r}")
 
     # Three-electron Lithium states (Z = 3)
@@ -381,23 +402,18 @@ def _psi_t_1e_he_li(
         # Same-spin (0, 1) antisymmetric 1s*2s - 2s*1s; opposite-spin electron 2 in 1s
         f2_0 = _eval_phi_cusp(r2s[0], rs[0], z2s, tbl1)
         f2_1 = _eval_phi_cusp(r2s[1], rs[1], z2s, tbl1)
-        return (f1[0] * f2_1 - f1[1] * f2_0) * f1[2] * jas
+        f2_2 = _eval_phi_cusp(r2s[2], rs[2], z2s, tbl1)
+        return _slater([f1, [f2_0, f2_1, f2_2], f1], (UP, UP, DOWN), (UP, UP, DOWN)) * jas
     if state == "2P":
         zp = 0.55 * alpha
-        p0 = _as_f64(ws[0][..., 0]) * _as_f64(np.exp(-zp * rs_soft[0]))
-        p1 = _as_f64(ws[1][..., 0]) * _as_f64(np.exp(-zp * rs_soft[1]))
-        return (f1[0] * p1 - f1[1] * p0) * f1[2] * jas
+        p = [_as_f64(ws[k][..., 0]) * _as_f64(np.exp(-zp * rs_soft[k])) for k in range(3)]
+        return _slater([f1, p, f1], (UP, UP, DOWN), (UP, UP, DOWN)) * jas
     if state == "4S":
         # All 3 same-spin: 3x3 Slater determinant in (1s, 2s, 3s)
         z3s = 0.35 * alpha
         f2 = [_eval_phi_cusp(r2s[k], rs[k], z2s, tbl1) for k in range(3)]
         f3 = [_eval_phi_cusp(r2s[k], rs[k], z3s, tbl1) for k in range(3)]
-        det3 = (
-            f1[0] * (f2[1] * f3[2] - f2[2] * f3[1])
-            - f1[1] * (f2[0] * f3[2] - f2[2] * f3[0])
-            + f1[2] * (f2[0] * f3[1] - f2[1] * f3[0])
-        )
-        return det3 * jas
+        return _slater([f1, f2, f3], (UP, UP, UP), (UP, UP, UP)) * jas
     raise ValueError(f"Unknown 3e state: {state!r}")
 
 
@@ -814,7 +830,7 @@ def swap_sign_audit(L: int = 12, alpha: float = 0.25) -> dict[str, Any]:
         "both_inversion_on_1s2": inv_both_on_1s2,
         "antisymmetrized_1s2_norm": swap_minus_on_1s2,
         "derived_from_chronon_pair": False,
-        "verdict": "imposed by hand (borrowed law_pauli_antisymmetry), not derived from {a, -a}",
+        "verdict": "not derived from {a, -a}; the swap sign comes from the sixteen's fermion modes (quantum.fermions, run 2323)",
     }
 
 
@@ -968,17 +984,17 @@ def claims_table_2264() -> list[dict[str, str]]:
         {
             "claim": "Two signed BCC walkers give Helium 1s2s and 1s2p exchange splittings (singlet above triplet) converging toward NIST He I under alpha -> 0",
             "status": "computed (CT-GFMC signed walkers -> alpha -> 0)",
-            "put_ins": "fk_alpha, Z=2, q_e q_p = -1, law_the_thread, law_pauli_antisymmetry (borrowed)",
+            "put_ins": "fk_alpha, Z=2, q_e q_p = -1, law_the_thread, law_pauli_antisymmetry (found, run 2323)",
         },
         {
             "claim": "Three signed BCC walkers put Lithium's 3rd electron in 2s (1s^2 2s ^2S below ^2P and ^4S), avoiding bosonic 1s^3 collapse",
             "status": "computed (CT-GFMC 3 walkers)",
-            "put_ins": "fk_alpha, Z=3, q_e q_p = -1, law_the_thread, law_pauli_antisymmetry (borrowed)",
+            "put_ins": "fk_alpha, Z=3, q_e q_p = -1, law_the_thread, law_pauli_antisymmetry (found, run 2323)",
         },
         {
             "claim": "Multi-walker swap antisymmetry is imposed by hand (a reading / borrowed law), NOT derived from {a, -a}",
             "status": "computed audit + reading",
-            "put_ins": "law_pauli_antisymmetry (borrowed); swap_sign_audit commutator proof",
+            "put_ins": "law_pauli_antisymmetry (found, run 2323); swap_sign_audit commutator proof",
         },
     ]
 

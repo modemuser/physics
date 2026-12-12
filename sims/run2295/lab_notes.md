@@ -38,3 +38,9 @@ circulant cannot come out of one E8's day. Where a circulant could come from: a 
 tick (it would have to lie in the tick's centralizer, W's own powers W^10, order 3), or the lift of P to signs.
 Lead: W^10 is the tick's own turn of three (order 3, commutes with W by construction): test whether it maps a family
 to a family.
+- Lead checked at once and FAILED: W^10 does not map a family to a family either (e_4 -> e_4, e_1 -> e_1, but e_2 ->
+  -u, e_3 -> a leptoquark root).
+- What time does tell apart: the four copies of the electron lie on tick rings of different lengths: e_1: 5, e_2: 6,
+  e_4: 10, e_3: 15 (partners -e^c_2: 10, -e^c_4: 6, -e^c_1 and -e^c_3: 15). A copy's period is a property of its whole
+  ring, kept by time, and it is not symmetric between copies. Lead: a family read from its ring (period, day sum), not
+  from a root's label, which the tick does not keep (CRY-961).

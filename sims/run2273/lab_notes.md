@@ -1,8 +1,8 @@
 # Run 2273: E_n's numbers continued through E9, and their magnitudes over natural counts
 
-Explore mode, pure mathematics. Tom (12 Dec): "we're doing pure math here, just exploring our framework ... we have
-stuff given from our framework, and that is the day length, and that is 4 frames being a body ... We're not trying
-to reach a specific number. We're exploring the space where the right magnitudes sit."
+Explore mode, pure mathematics. The aim (12 Dec): pure mathematics, exploring the framework. What the framework gives is the day
+length and that 4 frames are a body. The run does not try to reach a specific number; it explores the space where the right
+magnitudes sit.
 
 ## Searched first
 `registry.py find` "growth rate word", "Hurwitz 84", "Coxeter number continued", "triangle group": nothing on the
@@ -51,7 +51,7 @@ Over 240 ticks (eight days; two bodies of four): stretch 10^16.9 (E10), 21.6 (E1
 - Triangle numbers meet the days: -30 at E13 (E8's day), -24 at E15 (the day of 24), -18 at E21 (E7's h).
   A sight only.
 
-## Put in: E12 and eight frames (Tom: "I live in E12 ... 240 is 8 frames. Let's just put it in if it works")
+## Put in: E12 and eight frames (E12 is where we live; 240 is 8 frames; put it in if it works)
 E12 is where we live (an observation, a target), 240 ticks = 8 frames of 30. Then lambda_12^240 = 10^24.19 and
 gamma_12^240 = 10^19.84. Ticks of E12's stretch between the Planck mass (sqrt(hbar c / G)) and each mass,
 N = ln(m_P/m) / ln lambda_12: e 222.02, mu 199.05, tau 186.89, p 189.64, pi+ 197.85, W 170.46, Z 169.92,
@@ -60,7 +60,7 @@ Lead: the electron sits at 222.02 = 240 - 18, eight frames less the 18 ticks of 
 right (CRY-1575); the muon at 199.05. A fit used as a guide: which Planck mass belongs (the framework's own G,
 0.76478 in axis steps) shifts every N by a constant and decides it.
 
-## The machine's units, and the generations (Tom: G = c = hbar = 1 in the machine, so m_P = 1)
+## The machine's units, and the generations (G = c = hbar = 1 in the machine, so m_P = 1)
 With m_P = 1 the electron is at N = 222.02 = 240 - 18 (with h = 1 instead, hbar = 1/2pi, every N drops by 3.96).
 Left meets right over the day, M = <W^t e_L, e^c> (CRY-1575's count, reproduced): tick's frame, all 50
 left-right pairs: M = -1 on 18 ticks, 0 on 12; the same for every generation. Old labels, same copy: copy 1 12,

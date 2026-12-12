@@ -1,5 +1,5 @@
 # Run 2317: the ring roots' own mass and the seesaw
-Tom (12 Dec): "Yes, run 2317". Run 2316 left the neutrino with Dirac masses of the electron's size (15(2 +- sqrt2) at
+Asked to proceed with run 2317 (12 Dec). Run 2316 left the neutrino with Dirac masses of the electron's size (15(2 +- sqrt2) at
 the ends), paired with the ring roots. Measured neutrinos are lighter by many orders.
 ## Searched
 registry/seen: "seesaw", "neutrino mass", "right-handed neutrino", "Majorana". Found CRY-157 (open: type-I seesaw

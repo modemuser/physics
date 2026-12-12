@@ -1,6 +1,6 @@
 # Run 2293: the observer faces the wall: the turning angle as a phase on the day
-Tom (12 Dec): "we're all looking at the same wall, so we all turned in the same direction ... our speed dictates the
-angle, but we must always face the wall ... this gives a direction kind of for free."
+The picture (12 Dec): all observers look at the same wall, so all are turned in the same direction; speed dictates the
+angle, but the observer must always face the wall; this gives a direction for free.
 Searched: "aberration" (CRY-2067: links carry D^4; BOT-171), "viewpoint" (COS-024, CRY-831, CRY-961), "observer angle"
 (CRY-1171: three generations on every third of a ring of nine give Koide's form with the phase 2/9 = alpha omega at
 (1/3, 2/3), if a step between generations is one tick), "line of sight", "celestial sphere" (none). Working

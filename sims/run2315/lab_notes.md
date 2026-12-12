@@ -1,5 +1,5 @@
 # Run 2315: which roots can stand
-Tom (12 Dec): "Yes, run 2315" (the standing set, after run 2314 showed it decides whether charged leptons are massive).
+Asked (12 Dec) to proceed with run 2315 (the standing set, after run 2314 showed it decides whether charged leptons are massive).
 ## Searched
 `registry.py find` / `seen.py`: "standing roots", "vacuum stand tick", "which vacuum", "Higgs from the tick", "Higgs vev
 tick", "corner amplitudes", "Higgs doublet E8", "electroweak breaking ring": nothing but CRY-1073 (speeds, unrelated).
@@ -26,7 +26,7 @@ P6. If P4 holds, criteria 2, 3, 4 together have no solution: one more thing must
     through a second order), which would itself be the finding.
 Relative amplitudes between orbits are a freedom (c = +1 at each orbit's seed); rank and masslessness are read with
 generic amplitudes (random positive per orbit) so they do not hang on that choice.
-Tom's thought during the run (12 Dec): down = electron "kind of makes sense": hydrogen is uud + e; d and e belong
+A thought during the run (12 Dec): down = electron makes some sense: hydrogen is uud + e; d and e belong
 together; the neutrinos and the Higgs also fill slots. In SU(5): d^c and L = (nu, e) are one 5bar, so one coupling
 gives m_d = m_e; the same multiplet makes each family's charges add to zero, so Q(uud) + Q(e) = 0 exactly (hydrogen is
 neutral; measured to ~1e-21): a target for the one label set. Added to this run: neutrino masses per standing set,
@@ -51,7 +51,7 @@ nu-ring = ring x L(0). Amplitudes generic (random positive per orbit).
   neutral Lbar    (H_u)                0             0       12/15  10 (Dirac, with the ring roots)
   ring roots                           0             0       0      0 (only family hops)
 - The standing doublet splits in two, as in two-Higgs-doublet models (and supersymmetric SU(5)): the neutral L gives
-  the down quark and the electron their masses (one coupling: m_d = m_e, Tom's "d and e belong together"); the neutral
+  the down quark and the electron their masses (one coupling: m_d = m_e, d and e belong together); the neutral
   Lbar gives the up quark (three k = 0 zeros) and a Dirac mass pairing L(0) with the ring roots, as H_u does for nu.
 - Each doublet stands still alone (no two of its roots add to a root). Together they do not: every sum of an L root and
   an Lbar root is a ring root, [E_L, E_Lbar] ~ E_ring. In the textbook this is the coupling H_u H_d S of a singlet S
@@ -62,14 +62,14 @@ nu-ring = ring x L(0). Amplitudes generic (random positive per orbit).
 ## Slip corrected
 Run 2314's line "no massless charged lepton when the ring roots stand" is withdrawn: the full rank came from family
 hops. The electron's mass needs a neutral L standing, in every set. (test_modem docstring corrected.)
-## Lead from Tom (12 Dec, during the run): masses that add up
-"the proton mass is much bigger than the 3 quark masses added up ... we must see the same on the observer side. But I
-feel we will find a much simpler picture where the masses just add up." Published relative: the constituent quark
+## A lead (12 Dec, during the run): masses that add up
+The proton mass is much bigger than the 3 quark masses added up; the same must be seen on the observer side, and there may be a
+much simpler picture where the masses just add up. Published relative: the constituent quark
 model (Gell-Mann, Zweig; De Rujula, Georgi, Glashow 1975): quarks dressed by their gluon cloud weigh about a third of a
 proton each and the masses (and magnetic moments, mu_p/mu_n = -3/2) add up; the current masses (~2, 2, 5 MeV) are what
 the gluons' energy hides. Lead: the machine side may carry constituent masses that add, the observer side the current
-masses plus the field energy. Not tested. Tom also: the electron in hydrogen (uud + e) "would bring more weight to the
-whole" (not yet read into a test).
+masses plus the field energy. Not tested. Also proposed: the electron in hydrogen (uud + e) would bring more weight to the
+whole (not yet read into a test).
 ## Withdrawn by run 2316
 The two-doublet reading (H_d, H_u) and "never both still": run 2316 read both directions of each block and the signed
 count: one doublet and its conjugate gives every mass, and both stand still together in the signed count.

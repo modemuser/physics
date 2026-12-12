@@ -1,7 +1,7 @@
 # Run 2298: the lens as the combiner: three waves on three sub-screens, added as amplitudes for one observer
-Tom (12 Dec): "the screen is inside the modem. It takes in bits, creates 3 waves. The waves are each projected by
+The picture (12 Dec): the screen is inside the modem. It takes in bits, creates 3 waves. The waves are each projected by
 Mercator, but these are still 3 waves landing on the 3-piece screen. And then only the lens puts it together from the
-perspective of an observer."
+perspective of an observer.
 Searched: run 2297 (physics.membrane: carriers as Ramanujan-weighted day averages; summed as intensities the masses
 wash out; carrier 6 alone gives one heavy state), runs 2290-2291 (Maxwell's fish-eye = Mercator through the exponential;
 weight n^2 = 4/(1 + r^2/R^2)^2), WAL-021.

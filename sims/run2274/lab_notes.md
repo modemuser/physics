@@ -1,7 +1,7 @@
 # Run 2274: a body spread over k frames, and the meeting counts of left with right
 
-Explore mode, one round, pure mathematics on E8. Tom (12 Dec): the day is fixed and repeats, so a heavier lepton is not
-a longer day; his picture: an electron fits in one frame, a muon needs two, a tau four (a body is four frames, "3 and 1").
+Explore mode, one round, pure mathematics on E8. Proposed (12 Dec): the day is fixed and repeats, so a heavier lepton is not
+a longer day; the picture is that an electron fits in one frame, a muon needs two, a tau four (a body is four frames, 3 and 1).
 The coordinator's hand checks (targets, not derived): (a) multiplicative, k frames multiply the mass by k:
 N_k = 240 - c - ln k / ln lambda_12, muon = 2 lambda^20 m_e (c = 19.99 + 18); (b) additive, m = lambda^-(240 - c) with
 c = 18, 41, 53 for e, mu, tau (extra frames adding 23, 12 and 0). Here: what the structure itself gives.
@@ -33,7 +33,7 @@ m(a, c) = #{t : M_t = -1}. Electrons from `chain.electrons` (tick's frame: 10 le
   level_(t+1) = level_t - g_t(e_L) for all t (past and future; it drifts by -f(e_L) a day). The right sits unturned in
   frame n. m_n = #{t in Z : M_t = -1 and level_t = n}, finite when f != 0. A body in k frames: the right in frames
   0, 1, ..., k-1 along the left's drift; c_k = sum of m_n over those frames.
-Rejected: a k-day window (Tom: the day does not lengthen); turning both partners by the tick (<W^t a, W^t c> is constant).
+Rejected: a k-day window (the day does not lengthen); turning both partners by the tick (<W^t a, W^t c> is constant).
 For each: N_add = 240 - c_k; N_mult = 240 - c_k - ln k / ln lambda_12; against e 222.02, mu 199.05, tau 186.89
 (c = 17.98, 40.95, 53.11 additive; c_2 = 37.96 and c_4 = 47.13 or c_3 = 48.38 multiplicative).
 
@@ -78,7 +78,7 @@ Targets: additive c = 17.98, 40.95, 53.11; multiplicative c_2 = 37.96, c_4 = 47.
 ## Verdicts
 1. Confirmed: old labels, C4 turns the electrons into the next copy's; c_1 = 12 or 15, never 18. No 18/41/53.
 2. Half: C4 mixes the tick's-frame kinds (only 14 of 150 images are again a left with a right electron), counts of
-   turned pairs 0 to 30 a frame; but the orbit sizes are not all four: 1, 2 and 4 all occur (Tom's one, two, four
+   turned pairs 0 to 30 a frame; but the orbit sizes are not all four: 1, 2 and 4 all occur (the one, two, four
    frames are there as orbit sizes). Their counts do not follow: the orbit of two gives c_2 = 48, not 41 or 38.
 3. Half: link counts are multiples of 6 (0, 6, 12, 18; old labels also 2, 4, 10, 15, 30); 23 never occurs; 12 occurs.
 4. Confirmed, and exactly: a frame of the stack holds m/|f| meetings, the same in every frame (6 in the tick's frame):

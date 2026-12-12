@@ -1,5 +1,5 @@
 # Run 2296: the square and the triangle: the generations' group is S4 = W(A3) on the stack's last three nodes
-Tom (12 Dec): the generations are the loosest label; "the structure for the generations is a square and a triangle".
+The picture (12 Dec): the generations are the loosest label; the structure for the generations is a square and a triangle.
 Searched: CRY-1468 (four copies differ by one in day sum), CRY-1470 (the square of the copies: reflections in nodes 7,
 8 and the highest root, the node E9 adds), CRY-231 (node 6 sorts: three copies once, the fourth thrice), CRY-232 (three
 copies alike under every label), CRY-1512 (copies and links weights of one A6 sharing the fourth copy, the link along

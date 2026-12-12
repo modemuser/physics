@@ -1,11 +1,11 @@
 # Run 2309: the drift is a conserved charge: hypercharge in the tick's frame
-Tom (12 Dec): drift is not the lifetime rule (family 2's udd is drift-free, the electron drifts 6 and is stable); the
+The picture (12 Dec): drift is not the lifetime rule (family 2's udd is drift-free, the electron drifts 6 and is stable); the
 bound electron never stands still, the drift feels like that motion; the neutron drifts away and falls apart unbound;
-"can you freeze a single electron ... It would decay."
+the question is whether a single electron can be frozen: it would decay.
 Facts given back (from memory, standard): single electrons are held for months in Penning traps (Dehmelt), cooled to the
 cyclotron ground state, but always moving (cyclotron, axial, magnetron); the electron's lifetime is bounded above
 6.6e28 years (Borexino). So the drift is not decay for the electron; it fits motion that cannot be stopped.
-Searched: registry 'day sum charge', 'day vector', 'hub weight': no record of the day sum as a charge; CLAUDE.md reading
+Searched: registry 'day sum charge', 'day vector', 'hub weight': no record of the day sum as a charge; working-rules reading
 (A): 'hypercharge the day's reading' (CRY-975).
 Predicted: f = <r, b> is linear, so conserved at every meeting of three; it is a charge to be named.
 ## Results (tested in test_observer)

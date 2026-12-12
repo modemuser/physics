@@ -1,13 +1,13 @@
 # Run 2272: many holons on the screen; the electron's mass loops across them
 
-Explore mode, one round. Tom (12 Dec): "if it must be many E8s, we now know exactly how the holons are connected in
-the screen with the 5 rings and the 10 rings ... we should model it straight away."
+Explore mode, one round. The question (12 Dec): if it must be many E8s, the way the holons are connected is now known exactly
+(the screen with the 5 rings and the 10 rings), so model it straight away.
 
 ## Searched first
 `registry.py find` "screen holons connected rings", "ring of ten", "plate pixel neighbour", "how E8 pixels connect":
 CRY-1872/1873 (the tick keeps one five-cycle of places; nucleon roots on two rings of ten, slots on two rings of
 five), CRY-1893/1894 (nesting), CRY-1572 (node 9's reflection is the hop to the next pixel), CRY-1835 (chronons on
-E8's lattice as the raster). Gemini's runs 2247 (cut and project onto V_(5,1), window put in, R_perp = 1) and 2255
+E8's lattice as the raster). the earlier runs 2247 (cut and project onto V_(5,1), window put in, R_perp = 1) and 2255
 (the five chi project to a regular pentagon of radius sqrt(2/5) on V_(5,1)). Run 2271 (one E8: the electron's left
 reaches its right in 1 meeting across places, 2 within one). New: the holons' rings read as the five chi and their
 opposites, and the mass loops placed on many holons.

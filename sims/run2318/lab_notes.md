@@ -1,6 +1,6 @@
 # Run 2318: the machine's hand, and masses read by it
-Tom (12 Dec): "if we need ring roots to be heavy, then let's use that reading exactly and put it into code, make it
-work for us ... Every reading must be code." And: a reading is the structure seen at one zoom (from afar electrons,
+Asked (12 Dec): if ring roots need to be heavy, use that reading exactly and put it into code, make it
+work. Every reading must be code. And: a reading is the structure seen at one zoom (from afar electrons,
 closer protons, quarks, the ticking); the electromagnetic field is not a thing we have but can be built on the
 structure.
 Searched: as run 2317 (CRY-1203: a root's two hands are a vector-like pair, the hand not forced).

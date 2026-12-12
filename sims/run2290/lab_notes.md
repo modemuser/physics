@@ -1,5 +1,5 @@
 # Run 2290: Maxwell's fish-eye put in as the modem's lens: first consequences
-Put in (Tom, 12 Dec, "like Mercator: old, simple mathematics"): the lens of the modem is Maxwell's fish-eye on the
+Put in (12 Dec, as with Mercator: old, simple mathematics): the lens of the modem is Maxwell's fish-eye on the
 hidden plane, index n(r) = 2 / (1 + r^2/R^2), R = 1.0233 the window's circumradius (forced by the lattice, run 2272).
 Equivalently the hidden plane is the stereographic image of a sphere of radius R: r / R = tan(theta / 2).
 Searched: runs 2272, 2285, 2288, 2289; "lens", "fish-eye" (the atom's fish-eye family, CRY in the book: Maxwell,

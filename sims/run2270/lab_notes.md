@@ -3,7 +3,7 @@
 Explore mode (AGENTS.md rule 2). New relative to run 2264 (CRY-NEW-29..31), which read each state's shape as three
 mean radii from one final snapshot of the walkers (the mixed density psi_T psi): here every walker's electron positions
 are recorded over the measurement, and forward walking (descendant counts after a fixed time) gives the pure density
-|psi|^2 within the guide's fixed nodes. Code: `physics.cloud` (new), a recorder hook in `physics.manybody`.
+|psi|^2 within the guide's fixed nodes. Code: `physics.cloud` (new), a recorder callback in `physics.manybody`.
 
 ## Tested
 Lithium 1s^2 2s (^2S) and the same three walkers without the swap sign ("boson"), at alpha = 0.10, L = 192;

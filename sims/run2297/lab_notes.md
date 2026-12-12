@@ -1,14 +1,14 @@
 # Run 2297: the screen's three sub-screens: the carriers 2, 3, 5 as membranes (module physics.membrane)
-Tom (12 Dec): "the screen has three layers, three focusing layers, to 2, 3 and 5 ... like an LCD screen with three
-colours to each pixel" (not colour in the quark sense); the lens array looks at the three staggered screens. And:
-"you could draw the membrane around anything and it would miraculously work" (WAL-021).
+The picture (12 Dec): the screen has three layers, three focusing layers, to 2, 3 and 5, like an LCD screen with three
+colours to each pixel (not colour in the quark sense); the lens array looks at the three staggered screens. And:
+a membrane can be drawn around anything and it works (WAL-021).
 Searched: WAL-021 (a region at rest is one meeting place, V = (2/Q) sum in, any region, any net); run 2163 / CRY-1893
 (the tick W splits R^8 into Z b + A1 + A2 + A4, Gram determinants 30, 2, 3, 5, E8 over their sum cyclic of order 30,
 a root's class its day sum mod 30; the three clocks give the tick three LABELS f mod 2, 3, 5; E8's own Coxeter element
 c, not the tick, keeps nested rasters sqrt2, sqrt3, sqrt5); run 2295 (the electron's copies on tick rings of lengths
 5, 6, 10, 15); run 2293 (the day's matrix at a frequency).
 Put in: nothing new; the tick (standard order) as in physics.tick. The reading of the four parts as an LCD's steady
-backlight and three sub-screens is Tom's picture.
+backlight and three sub-screens is the picture of this run.
 ## What the module states (exact)
 The tick's projectors are the day averaged with Ramanujan's sums: P_d = (1/30) sum_t c_d(t) W^t, d = 1, 2, 3, 5,
 c_1 = 1, c_2(t) = (-1)^t, c_3(t) = 2 if 3 | t else -1, c_5(t) = 4 if 5 | t else -1. A root's brightness on sub-screen

@@ -1,6 +1,6 @@
 # Run 2316: the sweep: every route to the masses at once
-Tom (12 Dec), on run 2315's two ways forward: "There should always be one way, obvious way. So I don't see a fork, I
-see a broom. We have to sweep them all."
+On run 2315's two ways forward (12 Dec): there should always be one obvious way, so there is no fork but a broom;
+sweep them all.
 Searched: as run 2315 (same subject, same words; nothing in the registry; runs 2299 to 2315 are the earlier work).
 ## What is swept
 U = the neutral L orbits (H_d), the neutral Lbar orbits (H_u), and both. For each:
@@ -40,6 +40,6 @@ From the one standing doublet, with the lifted tick, all in units of 15:
 ## Open, in sweep order
 - The neutrino's Dirac masses are of the electron's size; the observed ones are far lighter. The ring roots, the
   neutrino's partners, move one another (ring + ring = ring, run 2315): if that gives them a large mass of their own,
-  the light neutrino is the seesaw (m_nu ~ m_D^2 / M_ring). Tom's word "seesaw" (12 Dec) points here. Next to sweep.
+  the light neutrino is the seesaw (m_nu ~ m_D^2 / M_ring). The seesaw (12 Dec) points here. Next to sweep.
 - The up quark's three k = 0 zeros; the relative size of the up, down and electron masses (all from one coupling here,
   so only the lens and the aim can split them).

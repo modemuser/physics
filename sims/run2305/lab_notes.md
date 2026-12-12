@@ -1,7 +1,7 @@
 # Run 2305: the arrow
-Tom (12 Dec): find the arrow; and "the share of alpha and omega ... is kind of a tilt. When alpha equals omega, it's light
-speed. But if they are unequal, you have a tilt, like a gradient ... reduces your speed and at the same time gives you
-mass ... the observer angle or related to it."
+Asked (12 Dec) to find the arrow. The picture: the share of alpha and omega is a tilt. When alpha equals omega, it is light
+speed; if they are unequal there is a tilt, like a gradient, which reduces the speed and at the same time gives mass;
+this is the observer angle or related to it.
 Searched: CRY-1653 (day-sum-zero roots: level -1, 0, +1 at every tick), CRY-056 (n -> n - f a day on E9's stack),
 CRY-1508 (a root's counts E, Q), BOT-339 (thirds in a fixed order), runs 2303-2304.
 The tilt is already the package's u = omega - alpha (hinge; observer.Observer.u, sin theta = u): alpha = omega is no tilt;

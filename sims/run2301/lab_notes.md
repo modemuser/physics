@@ -1,5 +1,5 @@
 # Run 2301: the light mass as a tool; the depth as the observer's alpha
-Tom (12 Dec): chase the depth as the observer's alpha; "strong leads must be put into code and make them work for us";
+Asked (12 Dec) to chase the depth as the observer's alpha; strong leads must be put into code and made to work;
 do not fixate on the three-generation ratios.
 Searched: registry find 'meeting rate', 'rarely they meet', 'mass alpha omega': BOD-012 (a body is chi that keep
 meeting, the rarer the lighter; what fixes the rate open), CRY-1185 (light masses from rarity need ONE rare meeting,

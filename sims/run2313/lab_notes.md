@@ -49,4 +49,4 @@ amplitudes c_h is carried by the tick when c_(Wh) = eta(h) c_h.
   day, and the standing roots force the period-30 class; the masses in closed form; m_d = m_e.
 - Not done: the package's defaults still use the unlifted tick (feynman.tick_perm) everywhere else (histories,
   vertices, the plate, earlier tests); switching the default to the lifted tick is the cascade to run next.
-- Not done: m_d = m_e as an established result in the registry (a target hit, with its known limits) for Tom to see.
+- Not done: m_d = m_e as an established result in the registry (a target hit, with its known limits).

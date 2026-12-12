@@ -1,6 +1,6 @@
 # Run 2306: a body adds up its constituents' counts
-Tom (12 Dec): "what the modem does to the count is in a way add them up. So me as a macroscopic observer can be modeled
-by my constituents alpha and omega and kind of just add them all up into one fraction."
+The picture (12 Dec): what the modem does to the count is in a way to add them up, so a macroscopic observer can be modeled
+by constituents alpha and omega added into one fraction.
 Searched: run 2305 (read_root, the two tilts u and f, the now), CRY-1508 (a root's counts), hinge.from_counts.
 Built (physics.observer; tested): Body(E, Q, F, size) and body_of(roots): alpha = sum E / sum B, omega = sum Q / sum B
 (the mediant), u = mean of the constituents' u (every B = 30), F = sum f frames a day; Body.observer().
@@ -10,7 +10,7 @@ Predicted: the mediant identity exact; neutral sets (r with -r) have F = 0; boos
 - HELD: the mediant; r and -r have equal counts and opposite drift.
 - FAILED: a root's E12 boost counts are not proportional to its drift: Q - E = -0.270 f fits with correlation -0.923 and
   residuals up to 0.79. The boost reads a linear functional of the root that mostly, not wholly, follows f.
-- The now, added up, is exactly balanced: 28 roots, E = Q = 420, alpha = omega = 1/2 (Tom's light speed).
+- The now, added up, is exactly balanced: 28 roots, E = Q = 420, alpha = omega = 1/2 (light speed).
 - All of E8: alpha = 21/40, u = -1/20, F = 0. Each family (roots with generation +-g): u = -1/12 (families 1, 4),
   -1/60 (2, 3).
 - u u d with three colours (old labels): family 1 F = 0 (all three choices): the first family's proton-like triple sits

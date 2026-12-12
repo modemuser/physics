@@ -1,6 +1,6 @@
 # Run 2300: the observer's depth as a variable, swept (from the living room to a collider)
-Tom (12 Dec): "can't we just use the observer's depth as a variable and sweep it? Because I think this is what's
-happening. By just sitting in my living room or probing deep with the LHC."
+The question (12 Dec): can the observer's depth be used as a variable and swept? This is thought to be what happens when
+sitting in a living room versus probing deep with the LHC.
 Searched: run 2299 (the focus; m_light = (11 sqrt10/5) sech^2 y); the package: the observer is there in pieces
 (physics.hinge: u, theta, phi; physics.spacetime.observer_time; config observer_price_side); no depth until now.
 Done before the run: config.observer_depth (kind 'given', like a probe's scale; default the thirds, y = ln sqrt2,

@@ -1,5 +1,5 @@
 # Run 2314: the tick lifted everywhere: what moved
-Tom (12 Dec): "lift the tick everywhere". The lift of run 2313 (S E_a = eta(a) E_(Wa), order 30, forced by the standing
+Asked (12 Dec) to lift the tick everywhere. The lift of run 2313 (S E_a = eta(a) E_(Wa), order 30, forced by the standing
 roots) becomes the default wherever the tick moves the algebra's root vectors with the bracket signs in play:
 physics.particles.feynman.tick() (the lifted tick), histories, returns and histories_stack (lifted=True by default),
 standing_corners (the amplitudes the lift carries), physics.particles.masses (day, ring modes and the standing corners

@@ -1,5 +1,5 @@
 # Run 2310: the light state in the one label set
-Tom (12 Dec): throw out the old labels; port everything in sequence. The light state of runs 2299-2301 (c^2 = 242/5, the
+Asked (12 Dec): throw out the old labels; port everything in sequence. The light state of runs 2299-2301 (c^2 = 242/5, the
 zero mode on the electron's copies 2 and 4, m = c (1 - u^2)) was found in the old labels: first in line.
 Predicted: the electron's table in particles is 5 (e) x 10 (L, charge -1): five massive, five left-handed without a
 partner; no zero mode of the day on both sides, so no first-order lift.

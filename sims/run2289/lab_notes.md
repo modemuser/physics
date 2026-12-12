@@ -1,5 +1,5 @@
 # Run 2289: the observer sees the average of the lens's layers
-Searched: run 2288 (lens weights per golden layer; the layer a dial). Tom: "either the obvious or all": the average.
+Searched: run 2288 (lens weights per golden layer; the layer a dial). Rule followed: take either the obvious choice or all of them: the average.
 Tested: the copies' 4 x 4 mass matrix (run 2288's one-day links, marked over levels) with each link weighed by the lens
 averaged over layers: (a) uniform over the layers n = 0 .. -N, N = 1 .. 300; (b) scale-free, int_1^inf w(d s) ds/s,
 closed form for the fish-eye 2[ln((1 + d^2)/d^2) - 1/(1 + d^2)], the on-screen link (d = 0) cut at N layers.

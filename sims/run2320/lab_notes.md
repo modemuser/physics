@@ -1,6 +1,6 @@
 # Run 2320: asserts at every corner, B - L, the photon and gluons, and the registry pass
-Tom (12 Dec): "add all easy tests, and keep the registry updated, obviously, always ... Ideally, at some point, CI
-should check your claim, check your proof, and tick box."
+Asked (12 Dec) to add all easy tests and keep the registry updated, always; ideally, at some point, CI
+should check the claim, check the proof, and tick the box.
 ## Searched
 registry: "proton decay" (CRY-467, CRY-997: old crystal), "baryon number" (CRY-269, CRY-1885), "B-L" (MAT-098, MAT-099,
 old map). Established: H-140 (proton lifetime against the X roots, undecided), H-020 (sin^2 theta_W = 3/8 and proton

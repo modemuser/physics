@@ -1,8 +1,7 @@
 # Run 2275: light as two triangles glued along a chronon (tick's frame)
 
-Explore mode. Tom (12 Dec): "the chronon is half the photon. Let's work with this ... What we don't have is how it
-connects to the electron, how the electron produces light or swallows light. And I feel this triangle is it ... put
-the next one to it, and you have a photon connecting to electrons."
+Explore mode. Proposed (12 Dec): the chronon is half the photon. What is missing is how it connects to the electron, how the
+electron produces light or swallows light; the triangle is the candidate: put the next one to it, and a photon connects to electrons.
 
 ## Searched first
 "light emission", "photon vertex", "photon emitted absorbed electron chi pair": nothing on file. "closed four":
@@ -11,7 +10,7 @@ CRY-1835. The book lists "the rule by which a body gives off light" as not obtai
 e_L + chi + nu_L = 0 (30 cases, the mass vertex; it closes on the electron's 18 ticks), chi_i - chi_j = the 20 neutral
 singlets. New here: every triangle through a chronon, and the two-triangle processes joined by a light pair.
 
-## Definitions (put in for this run, Tom's picture)
+## Definitions (put in for this run)
 - Light is a pair of chronons, chi_i at one end and -chi_j at the other (charges +1 and -1, neutral together). Along
   the way it meets nothing; it meets only at its two ends.
 - An end is a triangle: a + b + chi = 0 (a meeting of three roots). Emission and absorption are triangles at the two
@@ -44,7 +43,7 @@ singlets. New here: every triangle through a chronon, and the two-triangle proce
    three or five. On the neutrino the two cancel (-1/2 + 1/2), on the left electron they add (-1/2 - 1/2 = -1).
    Squared parts 5/6 and 1/2: sin^2 theta_W = (1/2)/(1/2 + 5/6) = 3/8, the book's value.
 ## Verdicts and standing
-- Light as a chronon and its own opposite (Tom's pair of chi, one at each end) couples to every body by its charge,
+- Light as a chronon and its own opposite (a pair of chi, one at each end) couples to every body by its charge,
   zero for the neutrino, the gluon and the singlets: exact. It rests on CRY-1676 (the five chi sum to the day vector)
   and on the tick's-frame labels (Y from the day sum, T3 from the ring of two); the identity is the labelling written
   as pairs of roots, and what it adds is the reading: the hypercharge half of light is the five chronon pairs.

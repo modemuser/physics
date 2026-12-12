@@ -122,7 +122,7 @@ def masses_by_mode(D: NDArray[np.complex128], rows: Sequence[P.Particle], cols: 
 
 
 def is_mass(a: P.Particle, b: P.Particle) -> bool:
-    """The rule for which meetings are masses (Tom, 12 Dec, run 2318: "every reading must be code"): a corner that
+    """The rule for which meetings are masses (run 2318: every reading is code): a corner that
     takes a to b is a mass when it joins opposite hands, or two self-conjugate roots (a Majorana mass: only a field
     that is its own conjugate, like the ring's, can pair with itself); joining one hand to itself it is a family hop
     (kinetic mixing), not a mass. So e <-> L, d <-> Q, u <-> Q, L(0) <-> ring and ring <-> ring are masses; e -> e,

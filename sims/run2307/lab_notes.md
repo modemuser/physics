@@ -1,5 +1,5 @@
 # Run 2307: the march in the boost plane
-Tom (12 Dec): go on (after run 2306: depth must come from the march, F frames a day along the arrow).
+Asked (12 Dec) to go on (after run 2306: depth must come from the march, F frames a day along the arrow).
 Searched: runs 2303-2306; CRY-056 (a day sends (alpha, n) to (alpha, n - f) on E9's stack: the vector alpha + n delta
 moves by -f delta); CRY-781 (from E10 up the turn is a boost).
 Two pictures of a body's day, both built here:
@@ -24,5 +24,5 @@ the counts turn negative (the march runs against the frame's arrow) after about 
   on. Counts are the same, the sign of the drift is opposite.
 ## Reading the two together
 E9's march gives each body its own drift but no depth beyond a frame's; E_n's day gives depth to all alike. The body-
-dependent part is the drift F (Tom, after this run: heavier families cannot be held, they drift away; hydrogen's drift
+dependent part is the drift F (noted after this run: heavier families cannot be held, they drift away; hydrogen's drift
 like Brownian motion): run 2308.

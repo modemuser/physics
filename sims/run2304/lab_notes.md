@@ -1,5 +1,5 @@
 # Run 2304: the window: frames, the now, and how far an observer reads
-Tom (12 Dec): "1 frame is light-like, 4 frames is body-like"; the now as a moving window of three steps, -1, 0, +1.
+The picture (12 Dec): 1 frame is light-like, 4 frames is body-like; the now as a moving window of three steps, -1, 0, +1.
 Searched: registry (the now, window of three, frames): not found as a record, nor in notes, commits or session
 transcripts; nearest: CRY-1653 (a day-sum-zero root's level is -1, 0 or +1 at every tick), CRY-1512 (w = sum of the null
 links, <w, w> = -12), run 2303 (counts and depth from the boost plane).

@@ -1,8 +1,8 @@
 # Run 2312: the nexus: the lens aimed at a point
-Tom (12 Dec): "the observer angle looks through the lens at the screen. And the center of focus, like your literal
-direction that where you look, you see in focus, and the rest around it is a bit blurry. So I feel there is like a
-nexus in the modem, and that is your focal point for your observer angle." Earlier (28 Nov): the projector "need[s] to
-aim ... render the particle in the right spot".
+The picture (12 Dec): the observer angle looks through the lens at the screen. The center of focus is the direction where one
+looks: what is there is seen in focus, and the rest around it is a bit blurry. So there is a nexus in the modem, and that is
+the focal point for the observer angle. Earlier (28 Nov): the projector needs to
+aim, to render the particle in the right spot.
 Searched: registry find (nexus; focal point; lens aim; fish-eye centre; observer looks at): only CRY-1770 (a "mirror
 nexus" across storeys E12..E38, a different thing). Code: modem.lens.fisheye (run 2298) is centred at the origin of
 each sub-screen, r^2 = |P_d h|^2; modem.lens.observed_day weighs each standing root h by its fish-eye on the carriers

@@ -1,6 +1,6 @@
 # One set of labels (12 Dec 2026): what still uses the old labels
 
-Tom (12 Dec): "At some point we need to throw out old labels. We need good labels, consistent, coherent labels in Python."
+The aim (12 Dec): good labels, consistent and coherent, in Python, in place of the old ones.
 The one set is `physics.particles` (tested: `tests/test_particles.py`). Each root is a pair of SU(5) weights, `force`
 (colour slots 0..2, weak slots 3..4) and `ring` (the tick's turning five). Name, Y, T3, Q and drift (= -6 Y) are computed
 from those. It agrees with `labels.tick_frame_label` on every root.

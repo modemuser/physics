@@ -1,5 +1,5 @@
 # Run 2299: the focus: each carrier fades with depth at its own rate; the observer sits at one depth
-Tom (12 Dec): "Yes, build the focus"; the modem as a photographic lens (collimator, elements, film).
+Asked (12 Dec) to build the focus; the modem as a photographic lens (collimator, elements, film).
 Searched: runs 2290-2291 (the fish-eye's waves on Mercator's strip obey Poeschl-Teller; a wave with azimuthal number m
 is sech^m(y) at row y, peaked on the focal circle y = 0; the window keeps m = 10 on the five-sub-screen's hidden
 plane), 2297 (physics.membrane: carriers as day averages), 2298 (weights of order one do not separate: a hierarchy
@@ -45,7 +45,7 @@ the observer 111 ticks of E12 deep.
 ## Working pictures (readings, not results; moved here from the glossary on 12 Dec)
 - A camera: the steady part as a backlight, Mercator's projection as a collimator, the sub-screens as elements, the
   observer as the film; a carrier as a wavelength (never the quarks' colour), focusing at its own depth.
-- One job in three kinds of hardware (Tom's side chat): a modem, a lens cascade and a software radio each do a Fourier
+- One job in three kinds of hardware (from a side discussion): a modem, a lens cascade and a software radio each do a Fourier
   transform plus a choice of frequencies. Multi-carrier modulation is an inverse transform and demodulation a forward
   one; a lens maps its front focal plane to the transform on its back focal plane, a cascade chains transforms and an
   aperture picks frequencies; a software radio does it with retunable filters. A lens works in space, a modem and a radio

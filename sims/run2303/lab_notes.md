@@ -1,5 +1,5 @@
 # Run 2303: the observer's counts from the structure
-Tom (12 Dec): "Find it in the structure ... Let's build this thing."
+Asked (12 Dec) to find it in the structure and build it.
 Searched: run 2302 (candidates), run 1763 / CRY-781 (the boost plane v+, v-, null, <v+, v-> != 0), CRY-1512 (the
 observer's time w = sum of the null links, <w, w> = -(n - 8)(n - 9)), CRY-246 (orientations).
 Built (physics.observer; tested): boost_plane(n, order), counts_of(x), structural_observer(n, k, order).

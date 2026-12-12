@@ -1,8 +1,8 @@
 # Run 2319: more physics into code: laws as asserts
-Tom (12 Dec): "let's put more of the world into physics as we understand it, into code ... confinement itself hasn't
-been tested yet. This is an easy test to add, isn't it? What other easy tests should we add? Pauli's exclusion
-principle comes to mind." And: "confinement or Pauli exclusion principle isn't really the function, the code itself is
-more like an assert, isn't it?"
+Asked (12 Dec) to put more of the world into physics as we understand it, into code; confinement itself has not
+been tested yet, which is an easy test to add; what other easy tests should be added? Pauli's exclusion
+principle comes to mind. And: confinement or the Pauli exclusion principle is not really a function; the code itself is
+more like an assert.
 So: a law that says what cannot happen is an invariant (an assert guarding the functions that build states); a reading
 that says how much is a function. New: physics.particles.invariants (the asserts), physics.particles.hadrons (the
 builders they guard).

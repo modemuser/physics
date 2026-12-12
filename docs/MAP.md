@@ -2100,7 +2100,7 @@ An established result is a published or measured result about objects the framew
 ### From established science
 
 - *CRY-NEW-46*
-  - `CRY-NEW-46` (put in, reading) A mass joins opposite hands; one hand to itself is a hop. The textbook rule that a mass pairs a field with the conjugate of another (Majorana only for a self-conjugate field), put into code as masses.is_mass (Tom, 12 Dec: every reading must be code).
+  - `CRY-NEW-46` (put in, reading) A mass joins opposite hands; one hand to itself is a hop. The textbook rule that a mass pairs a field with the conjugate of another (Majorana only for a self-conjugate field), put into code as masses.is_mass.
 - *CRY-028*
   - `CRY-028` (put in, reading) Which combination is the electric charge, and the scale. Textbook structure; no comparison with measurements.
 - *CRY-205*

@@ -201,7 +201,7 @@ def tick_order_in_En(n: int = 12, extra_first: bool = False) -> tuple[int, ...]:
 
 
 # ---------------------------------------------------------------------------------------------------------------
-# A body of many constituents (run 2306; Tom: "add them all up into one fraction"). The modem's counts add:
+# A body of many constituents (run 2306: add them all up into one fraction). The modem's counts add:
 #     alpha = sum E_i / sum B_i,   omega = sum Q_i / sum B_i   (the mediant of the constituents' fractions),
 # so u_body = (sum Q_i - sum E_i) / sum B_i, the mean of the constituents' u when every B_i = 30; the drifts add too,
 # F = sum f_i frames a day. r and -r have the same counts and opposite drift.

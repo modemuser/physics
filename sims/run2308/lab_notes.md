@@ -1,6 +1,6 @@
 # Run 2308: drift by family, and whether hydrogen's march is Brownian
-Tom (12 Dec), on run 2307's table: "you can't really hold on to the heavier families. They just disintegrate. And this
-hydrogen like drift feels a bit like Brownian motion."
+On run 2307's table (12 Dec): the heavier families cannot really be held; they disintegrate. And this
+hydrogen-like drift is a bit like Brownian motion.
 Searched: runs 2305-2307 (read_root, Body, the march); CRY-1653, CRY-056.
 Built (physics.observer; tested): drift_by_copy(kind), copy_walk_variance(drifts).
 ## Results (`out.txt`, old labels, copy g = family)

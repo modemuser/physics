@@ -1,5 +1,5 @@
 # Run 2302: what fixes the observer's counts
-Tom (12 Dec): "let's have a look at the observer's count."
+Asked (12 Dec) to look at the observer's count.
 Searched: registry find observer, thirds, parallel view, tilt; seen.py 'observer shares': BOT-119 (2/9 as the literal
 angle between machine and standpoint), BOT-126/127 (angle per tick alpha omega = (1 - u^2)/4), BOT-129, run 1766 (the E12
 tilt 0.148: the Coxeter boost against the links' own time, shared by every observer), run 1763 / CRY-781 (each turn of

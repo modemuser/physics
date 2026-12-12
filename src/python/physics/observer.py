@@ -296,3 +296,16 @@ def copy_walk_variance(drifts: list[int], days: int = 200, walkers: int = 2000, 
         ends.append(-sum(drifts[rng.randrange(len(drifts))] for _ in range(days)))
     m = sum(ends) / walkers
     return m / days, sum((x - m) ** 2 for x in ends) / walkers / days
+
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# The drift is a conserved charge (run 2309): f(r) = <r, b> is linear, so it adds at every meeting of three roots
+# (all 2240 vertices). In the tick's frame (labels.tick_frame_label) it is hypercharge exactly: f = -6 Y on all 240
+# roots; the now (f = 0) is Y = 0. In the old labels b = -3 h_T3 - 3 h_Y - 2 h_c1 - 2 h_c2 + b_rest, <b_rest, b_rest> = 10
+# of <b, b> = 30: there the drift reaches into colour and into the copies (one frame a day per copy).
+
+def drift_as_hypercharge(root) -> Fraction:
+    """-f/6: the hypercharge the day's drift reads, equal to tick_frame_label(root).Y (tested)."""
+    from .tick import day_sum
+    return Fraction(-day_sum(root), 6)

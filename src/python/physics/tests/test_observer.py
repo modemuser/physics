@@ -108,6 +108,17 @@ def test_one_frame_a_day_per_family() -> None:
     assert abs(m + 4.5) < 0.1 and abs(v - 1.25) < 0.2                       # variance of the copies' drifts
 
 
+
+def test_drift_is_a_conserved_charge_hypercharge_in_the_ticks_frame() -> None:
+    from ..e8 import ROOTS
+    from ..labels import tick_frame_label
+    from .. import vertices, tick as TK
+    f = {r: TK.day_sum(r) for r in ROOTS}
+    assert all(f[a] + f[b] + f[c] == 0 for a, b, c in vertices.triples())
+    assert all(OB.drift_as_hypercharge(r) == tick_frame_label(r).Y for r in ROOTS)
+    assert {r for r in ROOTS if f[r] == 0} == {r for r in ROOTS if tick_frame_label(r).Y == 0}
+
+
 if __name__ == "__main__":
-    for name in ("test_depth_shares_counts_agree", "test_thirds_and_turns", "test_counts_from_the_structure", "test_frames_and_the_now", "test_the_arrow", "test_bodies_add_their_counts", "test_one_frame_a_day_per_family"):
+    for name in ("test_depth_shares_counts_agree", "test_thirds_and_turns", "test_counts_from_the_structure", "test_frames_and_the_now", "test_the_arrow", "test_bodies_add_their_counts", "test_one_frame_a_day_per_family", "test_drift_is_a_conserved_charge_hypercharge_in_the_ticks_frame"):
         globals()[name](); print("ok", name)

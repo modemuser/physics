@@ -272,21 +272,9 @@ def day_turns(x0, days: int, n: int = 12, order: tuple[int, ...] | None = None):
 
 
 # ---------------------------------------------------------------------------------------------------------------
-# Drift by family (run 2308). In the old labels each particle kind has four copies; the drift (day sum) drops by one
-# frame a day per copy: f(kind, g) = f(kind, 1) - (g - 1) (u^c, d^c too: checked in the tests). A body read in a copy
-# drawn afresh each day walks with drift -mean f and variance var(f) a day: Brownian, with D = var over the copies.
-
-def drift_by_copy(kind: str) -> dict[int, list[int]]:
-    """{copy g: sorted drifts of the roots of this kind in copy g} (old labels)."""
-    from .e8 import ROOTS
-    from .labels import old_label
-    out: dict[int, list[int]] = {}
-    for r in ROOTS:
-        L = old_label(r)
-        if L.kind == kind and L.generation in (1, 2, 3, 4):
-            out.setdefault(L.generation, []).append(read_root(r).f)
-    return {g: sorted(v) for g, v in sorted(out.items())}
-
+# Drift by family (run 2308) was read in the old labels, where the drift mixes colour and copies; retired 12 Dec with the
+# old labels (particles.py is the one label set; there the drift is -6 Y and does not see the ring place).
+# A body read in a state drawn afresh each day walks with drift -mean f and variance var(f) a day: Brownian.
 
 def copy_walk_variance(drifts: list[int], days: int = 200, walkers: int = 2000, seed: int = 1) -> tuple[float, float]:
     """(mean drift a day, variance a day) of a walker that marches -f frames a day, f drawn each day from drifts."""

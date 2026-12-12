@@ -237,3 +237,62 @@ class Body:
 def body_of(roots, order: tuple[int, ...] | None = None) -> Body:
     rs = [read_root(r, order) for r in roots]
     return Body(sum(x.E for x in rs), sum(x.Q for x in rs), sum(x.f for x in rs), len(rs))
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# The march in the boost plane (run 2307). A body x_0 = w + sum of its roots (carried by its four frames). Its day:
+#   (A) E9's march carried up: x_D = x_0 - F D delta, delta = a_9 + theta (CRY-056: (alpha, n) -> (alpha, n - f));
+#   (B) E_n's own day: x_D = T_n^(30 D) x_0.
+
+def embed(root, n: int = 12):
+    """An E8 root (simple-root coordinates) as a vector of E_n."""
+    import numpy as np
+    return np.array(list(root) + [0] * (n - 8), dtype=float)
+
+
+def body_vector(roots, n: int = 12):
+    """x_0 = w + sum of the roots: a body carried by its four frames."""
+    import numpy as np
+    from .spacetime import observer_time
+    return np.array(observer_time(n)[0], dtype=float) + sum((embed(r, n) for r in roots), np.zeros(n))
+
+
+def march(x0, F: int, days: float, n: int = 12):
+    """(A): x_0 - F D delta."""
+    import numpy as np
+    from .spacetime import delta
+    return np.asarray(x0, float) - F * days * np.array(delta(n), dtype=float)
+
+
+def day_turns(x0, days: int, n: int = 12, order: tuple[int, ...] | None = None):
+    """(B): T_n^(30 D) x_0."""
+    import numpy as np
+    _, T = _coxeter(n, order)
+    return np.linalg.matrix_power(T, 30 * days) @ np.asarray(x0, float)
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Drift by family (run 2308). In the old labels each particle kind has four copies; the drift (day sum) drops by one
+# frame a day per copy: f(kind, g) = f(kind, 1) - (g - 1) (u^c, d^c too: checked in the tests). A body read in a copy
+# drawn afresh each day walks with drift -mean f and variance var(f) a day: Brownian, with D = var over the copies.
+
+def drift_by_copy(kind: str) -> dict[int, list[int]]:
+    """{copy g: sorted drifts of the roots of this kind in copy g} (old labels)."""
+    from .e8 import ROOTS
+    from .labels import old_label
+    out: dict[int, list[int]] = {}
+    for r in ROOTS:
+        L = old_label(r)
+        if L.kind == kind and L.generation in (1, 2, 3, 4):
+            out.setdefault(L.generation, []).append(read_root(r).f)
+    return {g: sorted(v) for g, v in sorted(out.items())}
+
+
+def copy_walk_variance(drifts: list[int], days: int = 200, walkers: int = 2000, seed: int = 1) -> tuple[float, float]:
+    """(mean drift a day, variance a day) of a walker that marches -f frames a day, f drawn each day from drifts."""
+    import random
+    rng = random.Random(seed); ends = []
+    for _ in range(walkers):
+        ends.append(-sum(drifts[rng.randrange(len(drifts))] for _ in range(days)))
+    m = sum(ends) / walkers
+    return m / days, sum((x - m) ** 2 for x in ends) / walkers / days

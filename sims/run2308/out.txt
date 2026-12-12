@@ -1,0 +1,13 @@
+family | e nu e^c nu^c | u (3 colours) d | uud udd | pi+ (u + anti-d, same colour) | hydrogen uud+e
+  1    | [6, 3, -2, -1] | u [-3, -1, 1] d [0, 2, 4] | [0] [3] | [-3] | [6]
+  2    | [5, 2, -3, -2] | u [-4, -2, 0] d [-1, 1, 3] | [-3] [0] | [-3] | [2]
+  3    | [4, 1, -4, -3] | u [-5, -3, -1] d [-2, 0, 2] | [-6] [-3] | [-3] | [-2]
+  4    | [3, 0, -5, -4] | u [-6, -4, -2] d [-3, -1, 1] | [-9] [-6] | [-3] | [-6]
+hydrogen (family 1): F = 6; level after 40 days -240; drift removed: range -1.20 .. 3.40 (bounded: no spreading)
+   mean square of (level(t+lag) - level(t) + F lag/30) over t: lag    1: 3.029
+   mean square of (level(t+lag) - level(t) + F lag/30) over t: lag   10: 0.666
+   mean square of (level(t+lag) - level(t) + F lag/30) over t: lag   30: 0.000
+   mean square of (level(t+lag) - level(t) + F lag/30) over t: lag  300: 0.000
+   mean square of (level(t+lag) - level(t) + F lag/30) over t: lag  900: 0.000
+electron drift by copy: {1: 6, 2: 5, 3: 4, 4: 3}
+electron with its copy drawn each day: mean drift -4.500 a day; variance after 10, 50, 200 days: 12.4, 63.9, 254.9 (ratio to days: 1.242, 1.279, 1.275)

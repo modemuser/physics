@@ -97,6 +97,17 @@ def test_bodies_add_their_counts() -> None:
         assert Fs == {F}
 
 
+
+def test_one_frame_a_day_per_family() -> None:
+    for kind in ("e", "nu", "e^c", "nu^c", "u", "d", "u^c", "d^c"):
+        by = OB.drift_by_copy(kind)
+        assert set(by) == {1, 2, 3, 4}
+        assert all(by[g] == [x - (g - 1) for x in by[1]] for g in (2, 3, 4)), kind
+    assert OB.drift_by_copy("e") == {1: [6], 2: [5], 3: [4], 4: [3]}
+    m, v = OB.copy_walk_variance([6, 5, 4, 3], days=100, walkers=1000)
+    assert abs(m + 4.5) < 0.1 and abs(v - 1.25) < 0.2                       # variance of the copies' drifts
+
+
 if __name__ == "__main__":
-    for name in ("test_depth_shares_counts_agree", "test_thirds_and_turns", "test_counts_from_the_structure", "test_frames_and_the_now", "test_the_arrow", "test_bodies_add_their_counts"):
+    for name in ("test_depth_shares_counts_agree", "test_thirds_and_turns", "test_counts_from_the_structure", "test_frames_and_the_now", "test_the_arrow", "test_bodies_add_their_counts", "test_one_frame_a_day_per_family"):
         globals()[name](); print("ok", name)

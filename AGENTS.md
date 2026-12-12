@@ -273,8 +273,8 @@ Earlier second reads found these kinds of defect; they are a useful checklist:
 
 The same rules hold for people and for automated agents.
 
-1. **Search first.** `python3 scripts/registry.py find <words>` and `python3 scripts/seen.py <words>`, twice with
-   different words. Say what earlier records already hold, and what is new relative to which record.
+1. **Search first** (before a line of work, and when landing). `python3 scripts/registry.py find <words>` and
+   `python3 scripts/seen.py <words>`, twice with different words. Say what earlier records already hold, and what is new relative to which record.
 2. **Predict before running.** A new run goes in its own `sims/runNNNN/` (check the name is free) with `lab_notes.md`:
    what was searched, what is tested, the prediction written before the run, the results, failed predictions, slips and
    limits. Report negative results plainly.
@@ -284,6 +284,14 @@ The same rules hold for people and for automated agents.
    package lacks adds it there, not in the run folder. Older runs stay as they are; one is ported into the package
    when it is redone or a paper cites it. A record that a run computed names the run and, where there is one, the
    package function and test that reproduce it.
+   **Explore, then land.** This is science, not shipping software, so the bookkeeping is done once per batch and not on
+   every run. *Exploring* (every run): the predictions in `lab_notes.md` first, then code in the package and a short
+   script; run it, look, change it, run it again. No type checker, test suite, lint or registry check while exploring,
+   and never restart a run because of a type error. Search the registry only when unsure whether something was done
+   before. A run takes minutes and prints as it goes; if one passes ten minutes, stop it and say why. *Landing* (once,
+   at the end of a batch, or when asked): tests for what held, `pyright --strict` once, the test suite once, the records,
+   and one commit. In both modes the predictions come first, failures are reported plainly, and every claim says whether
+   it is computed or a reading. Rules 1, 5 and 9 apply when landing.
 3. **Never change a statement to make it pass.** No weakened statement, hidden hypothesis, `sorry`, `admit`, `axiom` or
    `native_decide`. Every Lean file has a header saying what is shown and what is NOT shown, and a `Rests on:` line.
 4. **No measured values in the derived tree.** Measured and published values belong in `registry/established.json` and in

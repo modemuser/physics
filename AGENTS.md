@@ -282,6 +282,8 @@ The same rules hold for people and for automated agents.
    `native_decide`. Every Lean file has a header saying what is shown and what is NOT shown, and a `Rests on:` line.
 4. **No measured values in the derived tree.** Measured and published values belong in `registry/established.json` and in
    the records that compare with them, never in `src/lean/Physics/` (`tools/check_forbidden.py` refuses them there).
+   They are the checks the project did not write: the universe can be read but never deployed to (`HOW-IT-WAS-MADE.md`,
+   "physics as code"), so a test against a measurement is never adjusted to pass; when they disagree, the code moves.
 5. **Every assumption gets a record.** A hypothesis or definition a theorem needs and that is not derived is a put-in:
    give it a record with `status: put-in`, `origin` and a one-line `origin_note`. Every record carries `direction`.
 6. **Two trees.** Respect the import table above; `python3 tools/check_imports.py` checks it.

@@ -99,9 +99,10 @@ def test_interval_law_tools() -> None:
 
 def test_zero_modes_in_the_one_label_set() -> None:
     """Runs 2310, 2314 (the lifted tick, amplitudes it carries): the charge -1 leptons (10 L + 5 e) as one table.
-    With the ring's roots standing (alone or with the neutral L, Lbar) the table has full rank: no massless charged
-    lepton (under the unlifted tick run 2310 found one zero mode with both). With the neutral L, Lbar alone: five zero
-    modes on each side (the five L without an e), which no carrier lifts."""
+    With the ring's roots standing (alone or with the neutral L, Lbar) the table has full rank (under the unlifted tick
+    run 2310 found one zero mode with both); run 2315: that rank comes from the ring's family hops (L to L, e to e at
+    another place), not from masses: the ring alone gives the e x L block nothing. With the neutral L, Lbar alone: five
+    zero modes on each side (the five L without an e), which no carrier lifts."""
     from .. import particles as P
     from ..e8 import INDEX
     ps = P.all_particles()

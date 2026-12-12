@@ -7,7 +7,7 @@ from collections import Counter
 import numpy as np
 
 from physics import particles as P
-from physics.e8 import ROOTS
+from physics.e8 import INDEX, ROOTS
 from physics.particles import feynman as F, masses as MS
 
 PHI = (1 + math.sqrt(5)) / 2
@@ -95,8 +95,51 @@ def test_lifted_masses_closed_form_and_su5_relation() -> None:
     assert np.allclose(md, np.sort(np.repeat(me, 3)))
     assert np.allclose(mu[:3], 0) and np.allclose(mu[3:], np.sort(np.repeat(me[me < 47], 3)))
 
+
+def _six_orbits(roots):
+    perm = F.tick_perm()
+    p6 = perm.copy()
+    for _ in range(5):
+        p6 = perm[p6]
+    seen, out = set(), []
+    for r in roots:
+        if r in seen:
+            continue
+        o, j = [r], int(p6[INDEX[r]])
+        while ROOTS[j] != r:
+            o.append(ROOTS[j]); j = int(p6[j])
+        seen |= set(o); out.append(o)
+    return out
+
+
+def test_two_standing_doublets() -> None:
+    """Run 2315: the Q = 0 colourless roots fall into 8 orbits of the lifted tick's S^6 (2 neutral L, 2 neutral Lbar,
+    4 ring). A neutral L orbit standing alone gives the electron and the down quark their masses (full rank) and the up
+    quark none; a neutral Lbar orbit alone gives the up quark masses (rank 12 of 15) and the electron and down none: two
+    Higgs doublets, H_d and H_u. Each stands still alone (no two of its roots add to a root); an L and an Lbar orbit
+    together add to ring roots only. Ring roots alone give the electron no mass (they only hop families)."""
+    from fractions import Fraction as Fr
+    ps = P.all_particles()
+    rootset = set(ROOTS)
+    add = lambda a, b: tuple(x + y for x, y in zip(a, b))
+    O = {n: _six_orbits([p.root for p in ps if p.name == n and p.charge == 0]) for n in ("L", "Lbar", "ring")}
+    assert [len(O[n]) for n in ("L", "Lbar", "ring")] == [2, 2, 4] and all(len(o) == 5 for v in O.values() for o in v)
+    sel = MS.select
+    e, Lm = sel(lambda p: p.name == "e"), sel(lambda p: p.name == "L" and p.charge == -1)
+    d, Qd = sel(lambda p: p.name == "d"), sel(lambda p: p.name == "Q" and p.charge == Fr(-1, 3))
+    u, Qu = sel(lambda p: p.name == "u"), sel(lambda p: p.name == "Q" and p.charge == Fr(2, 3))
+    rank = lambda D, R, C: int((np.linalg.svd(MS.block(D, R, C), compute_uv=False) > 1e-8).sum())
+    for n, want in (("L", (5, 15, 0)), ("Lbar", (0, 0, 12))):
+        U = O[n][0]
+        assert not any(add(a, b) in rootset for a in U for b in U)
+        D = MS.day(F.standing_corners(U)).real
+        assert (rank(D, e, Lm), rank(D, d, Qd), rank(D, u, Qu)) == want
+    sums = {P.particle(add(a, b)).name for a in O["L"][0] for b in O["Lbar"][0] + O["Lbar"][1] if add(a, b) in rootset}
+    assert sums == {"ring"}
+    assert rank(MS.day(F.standing_corners(O["ring"][0])).real, e, Lm) == 0
+
 if __name__ == "__main__":
     for n in ("test_the_tick_moves_the_ring_by_one_and_keeps_names", "test_electron_masses_are_the_ring_modes",
               "test_every_carrier_keeps_the_ring_modes_and_the_lens_only_scales", "test_the_tick_lifted_to_the_signs",
-              "test_lifted_masses_closed_form_and_su5_relation"):
+              "test_lifted_masses_closed_form_and_su5_relation", "test_two_standing_doublets"):
         globals()[n](); print("ok", n)

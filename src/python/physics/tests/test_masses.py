@@ -138,8 +138,41 @@ def test_two_standing_doublets() -> None:
     assert sums == {"ring"}
     assert rank(MS.day(F.standing_corners(O["ring"][0])).real, e, Lm) == 0
 
+
+def test_one_doublet_gives_every_mass() -> None:
+    """Run 2316: the neutral L (both orbits, amplitudes carried by the lifted tick) standing alone gives every mass,
+    read in both directions of a block: e and d forward (L + Q(-1/3)-type meetings), u and the neutrino's Dirac pairing
+    with the ring reversed (u + L = Q(2/3)), as the Standard Model's H and its conjugate H~. The neutral Lbar (the
+    negatives) gives the same masses with the directions swapped. Together the standing vector is still in the signed
+    count (M v = 0: [v, v] = 0) though not in the unsigned one. Up: 15 tan(2pi/5) x6, 15 tan(pi/5) x6, 0 x3.
+    Neutrino (Dirac, ring x L(0)) extremes: 15 (2 +- sqrt2)."""
+    from fractions import Fraction as Fr
+    ps = P.all_particles()
+    L = [h for o in _six_orbits([p.root for p in ps if p.name == "L" and p.charge == 0]) for h in o]
+    Lb = [tuple(-x for x in h) for h in L]
+    assert {P.particle(h).name for h in Lb} == {"Lbar"}
+    sel = MS.select
+    u, Qu = sel(lambda p: p.name == "u"), sel(lambda p: p.name == "Q" and p.charge == Fr(2, 3))
+    e, Lm = sel(lambda p: p.name == "e"), sel(lambda p: p.name == "L" and p.charge == -1)
+    ring, L0 = sel(lambda p: p.name == "ring"), sel(lambda p: p.name == "L" and p.charge == 0)
+    sv = lambda D, R, C: np.sort(np.linalg.svd(MS.block(D, R, C), compute_uv=False))
+    Dd, Du = MS.day(F.standing_corners(L)).real, MS.day(F.standing_corners(Lb)).real
+    up = sv(Dd, Qu, u)
+    want = np.sort([15 * math.tan(2 * math.pi / 5)] * 6 + [15 * math.tan(math.pi / 5)] * 6 + [0.0] * 3)
+    assert np.allclose(up, want) and np.allclose(sv(Du, u, Qu), want)
+    assert np.allclose(sv(Dd, u, Qu), 0) and np.allclose(sv(Du, Qu, u), 0)
+    assert np.allclose(sv(Dd, e, Lm), sv(Du, Lm, e))
+    nu = sv(Dd, L0, ring)
+    assert np.isclose(nu[-1], 15 * (2 + math.sqrt(2))) and np.isclose(nu[0], 15 * (2 - math.sqrt(2)))
+    c = F.standing_amplitudes(L + Lb, 30, 6)
+    v = np.zeros(240)
+    for h, a in c.items():
+        v[INDEX[h]] = a
+    assert np.allclose(F.corner_matrix_with(c, True) @ v, 0)
+    assert np.abs(F.corner_matrix_with({h: 1 for h in c}, False) @ np.abs(v)).sum() > 0
+
 if __name__ == "__main__":
     for n in ("test_the_tick_moves_the_ring_by_one_and_keeps_names", "test_electron_masses_are_the_ring_modes",
               "test_every_carrier_keeps_the_ring_modes_and_the_lens_only_scales", "test_the_tick_lifted_to_the_signs",
-              "test_lifted_masses_closed_form_and_su5_relation", "test_two_standing_doublets"):
+              "test_lifted_masses_closed_form_and_su5_relation", "test_two_standing_doublets", "test_one_doublet_gives_every_mass"):
         globals()[n](); print("ok", n)

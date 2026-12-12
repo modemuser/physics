@@ -70,3 +70,6 @@ proton each and the masses (and magnetic moments, mu_p/mu_n = -3/2) add up; the 
 the gluons' energy hides. Lead: the machine side may carry constituent masses that add, the observer side the current
 masses plus the field energy. Not tested. Tom also: the electron in hydrogen (uud + e) "would bring more weight to the
 whole" (not yet read into a test).
+## Withdrawn by run 2316
+The two-doublet reading (H_d, H_u) and "never both still": run 2316 read both directions of each block and the signed
+count: one doublet and its conjugate gives every mass, and both stand still together in the signed count.

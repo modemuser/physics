@@ -1,0 +1,74 @@
+benchmark Z 1: -0.5000000  HF limit -0.5  +5.3e-12
+benchmark Z 2: -2.8616774  HF limit -2.86168  +2.6e-06
+benchmark Z 4: -14.5730153  HF limit -14.5730232  +7.9e-06
+benchmark Z 10: -128.5470200  HF limit -128.5470981  +7.8e-05
+benchmark Z 18: -526.8172520  HF limit -526.817513  +2.6e-04
+He IE 23.447 (24.587); 3S 18.706 (19.820); 1S 19.853 (20.616); split 1.147 (0.796)
+Li IE 5.343 (5.392); 2s-2p 1.841 (1.848)
+23 0 -942.8658219852049 33 4.8
+23 1 -942.8796365585911 34 4.8
+24 0 -1043.3115861239776 33 4.8
+24 1 -1043.3562972856023 34 2.6
+25 0 -1149.8693112518945 34 2.7
+25 1 -1149.7481119608494 35 3.5
+28 0 -1506.8464653935284 30 3.1
+28 1 -1506.8234655293206 36 3.5
+29 0 -1638.9501232197806 29 2.9
+29 1 -1638.963410382818 36 3.4
+41 0 -3753.5391098338005 34 4.8
+41 1 -3753.598757668254 32 4.3
+42 0 -3975.4459220986073 36 5.1
+42 1 -3975.5510708955935 33 4.5
+43 0 -4204.792925087536 36 5.0
+43 1 -4204.782341838515 38 5.5
+46 0 -4937.763011819776 35 5.3
+46 1 -4937.918636369368 24 3.4
+47 0 -5197.515802469475 29 4.4
+47 1 -5197.696437080428 36 5.3
+74 0 -15287.546640197226 37 11.2
+74 1 -15287.654803631225 33 9.6
+78 0 -17330.92556892815 30 9.4
+78 1 -17331.061747770822 35 10.7
+79 0 -17865.203306178013 30 9.3
+79 1 -17865.39186644831 36 11.0
+57 0 -8221.0601775315 31 7.3
+57 1 -8221.063267584743 38 7.2
+58 0 -8566.891496242146 31 7.1
+58 1 -8566.848261878016 38 9.3
+63 0 -10423.545710080729 32 7.2
+63 1 -10423.31591227352 27 6.6
+64 0 -10820.622371649526 31 8.5
+64 1 -10820.661915484583 37 8.8
+65 0 -11226.5399760301 31 8.5
+65 1 -11226.536070249724 37 10.9
+90 0 -24359.757197370593 29 10.5
+90 1 -24359.602634374452 32 11.3
+92 0 -25664.4059725252 31 11.5
+92 1 -25664.260583860025 38 15.8
+96 0 -28392.900108667956 31 12.9
+96 1 -28392.76792619723 37 17.6
+97 0 -29100.03617438664 31 15.1
+97 1 -29099.83778411966 37 17.9
+Z  23 4s->3d  exact -0.376  local -1.697  engine moves  measured stays  MISS
+Z  24 4s->3d  exact -1.217  local -2.596  engine moves  measured moves  
+Z  25 4s->3d  exact +3.298  local +1.384  engine stays  measured stays  
+Z  28 4s->3d  exact +0.626  local -1.299  engine stays  measured stays  
+Z  29 4s->3d  exact -0.362  local -2.182  engine moves  measured moves  
+Z  41 5s->4d  exact -1.623  local -2.023  engine moves  measured moves  
+Z  42 5s->4d  exact -2.861  local -3.146  engine moves  measured moves  
+Z  43 5s->4d  exact +0.288  local -0.287  engine stays  measured stays  
+Z  46 5s->4d  exact -4.235  local -4.805  engine moves  measured moves  
+Z  47 5s->4d  exact -4.915  local -4.750  engine moves  measured moves  
+Z  57 4f->5d  exact -0.084  local +1.445  engine moves  measured moves  
+Z  58 4f->5d  exact +1.176  local +2.759  engine stays  measured moves  MISS
+Z  63 4f->5d  exact +6.253  local +7.531  engine stays  measured stays  
+Z  64 4f->5d  exact -1.076  local +2.774  engine moves  measured moves  
+Z  65 4f->5d  exact +0.106  local +3.897  engine stays  measured stays  
+Z  74 6s->5d  exact -2.943  local -2.952  engine moves  measured stays  MISS
+Z  78 6s->5d  exact -3.706  local -3.436  engine moves  measured moves  
+Z  79 6s->5d  exact -5.131  local -4.545  engine moves  measured moves  
+Z  90 5f->6d  exact +4.206  local +6.118  engine stays  measured moves  MISS
+Z  92 5f->6d  exact +3.956  local +4.855  engine stays  measured moves  MISS
+Z  96 5f->6d  exact +3.597  local +5.872  engine stays  measured moves  MISS
+Z  97 5f->6d  exact +5.398  local +7.511  engine stays  measured stays  
+right: 16 of 22

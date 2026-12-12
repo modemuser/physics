@@ -29,8 +29,21 @@ def test_the_outliers_early_in_a_row_lie_below_the_threshold() -> None:
     assert not any(o["early"] and o["level"] == "5d" for o in out)
 
 
+def test_exact_exchange_reaches_the_hartree_fock_limit_and_the_lithium_2p() -> None:
+    """Run 2340 (matter.exchange_field): hydrogen exact, helium and neon at the Hartree-Fock limit, lithium's 2s to 2p
+    1.841 eV (measured 1.848), no electron meeting itself."""
+    from physics.matter import exchange_field as X
+    assert abs(X.solve(1, {"1s": (1, 0)})["E"] + 0.5) < 1e-8
+    assert abs(X.solve(2, {"1s": (1, 1)})["E"] + 2.86168) < 1e-5
+    assert abs(X.solve(10, {"1s": (1, 1), "2s": (1, 1), "2p": (3, 3)})["E"] + 128.54710) < 2e-4
+    li = X.solve(3, {"1s": (1, 1), "2s": (1, 0)})["E"]
+    li2p = X.solve(3, {"1s": (1, 1), "2p": (1, 0)})["E"]
+    assert abs(li2p + 7.365069) < 2e-5 and abs((li2p - li) * X.HARTREE_EV - 1.841) < 0.005
+
+
 def main() -> int:
-    for t in (test_the_outliers_early_in_a_row_lie_below_the_threshold, test_the_engine_on_hydrogen_and_helium):
+    for t in (test_the_outliers_early_in_a_row_lie_below_the_threshold, test_the_engine_on_hydrogen_and_helium,
+              test_exact_exchange_reaches_the_hartree_fock_limit_and_the_lithium_2p):
         t()
         print(f"ok {t.__name__}")
     return 0

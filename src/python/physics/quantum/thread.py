@@ -20,7 +20,8 @@ and their opposites, the parts b, u2, the clock plane and the two five-fold plan
 
 Shows (computed; tests in tests/test_thread.py): the three readings above on the net, against physics.matter.atom's own
 eigenstates. Does NOT show: where V comes from (here the put-in Coulomb kernel of physics.matter.atom; the walk's own Green's
-function is the candidate, run 2262), nor why the observer's angle is a quarter turn. Given H, the three readings are
+function is the candidate, run 2262), nor (until run 2327) why the observer's angle is a quarter turn: only theta = +-pi/2 keeps the total the observer
+reads (angles_that_keep_the_total), given that total is the sum of squares (the Born rule, still borrowed). Given H, the three readings are
 guaranteed by mathematics (one analytic function of z); what the module adds is that one object, read at three angles,
 stands in for three borrowed methods (Feynman-Kac, Schroedinger, the sign of a node).
 """
@@ -210,3 +211,38 @@ def tick_turns() -> dict[Fraction, int]:
             f = Fraction(1, 2)
         out[f] = out.get(f, 0) + 1
     return dict(sorted(out.items()))
+
+
+# -- Why a quarter turn (run 2327) ---------------------------------------------------------------------------------
+
+def total_rate(net: atom.NetHamiltonian, theta: float, psi: Vec) -> float:
+    """d/dtau |U(tau e^{i theta}) psi|^2 at tau = 0: -2 cos(theta) <psi|H|psi>. Zero for every psi iff cos theta = 0."""
+    return -2.0 * math.cos(theta) * float(np.vdot(psi, apply_h(net, psi)).real)
+
+
+def angles_that_keep_the_total(net: atom.NetHamiltonian, n_angles: int = 24, tau: float = 0.5,
+                               seed: int = 0) -> list[float]:
+    """The angles theta (on a grid of n_angles) at which U(tau e^{i theta}) keeps the total of a random state: the
+    quarter turns pi/2 and 3 pi/2 only."""
+    rng = np.random.default_rng(seed)
+    n = int(net.coords.shape[0])
+    psi = (rng.normal(size=n) + 1j * rng.normal(size=n)).astype(np.complex128)
+    keep: list[float] = []
+    for k in range(n_angles):
+        theta = 2.0 * math.pi * k / n_angles
+        if abs(norm(step(net, tau * turn(theta), psi)) / norm(psi) - 1.0) < 1e-9:
+            keep.append(theta)
+    return keep
+
+
+def tick_generator() -> NDArray[np.complex128]:
+    """The machine's own step read as the observer reads it: the lifted tick S (orthogonal, order 30) is exp(-i H) with
+    H Hermitian, its eigenvalues multiples of 2 pi/30; the step keeps the total, so its generator -i H is a Hermitian
+    turned by a quarter."""
+    import scipy.linalg as sla
+    from physics.particles import feynman
+    s = np.asarray(feynman.tick(), dtype=np.float64)
+    t, z = sla.schur(s.astype(np.complex128), output="complex")
+    phi = np.angle(np.diag(t))
+    h = -(z @ np.diag(phi) @ z.conj().T)
+    return np.asarray(0.5 * (h + h.conj().T), dtype=np.complex128)

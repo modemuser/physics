@@ -105,6 +105,29 @@ def test_observer_tunes_the_signed_stream_to_2p():
     assert _in_2p(phi) > 0.9999
 
 
+def test_only_a_quarter_turn_keeps_the_total():
+    """Run 2327: d/dtau |U(tau e^{i theta}) psi|^2 = -2 cos(theta) <H>, so of all readings of the one complex time only
+    theta = pi/2 and 3 pi/2 keep the total (on a grid of 24 angles, on the atom's own net); theta = 0 settles."""
+    import math
+    net = _net()
+    assert [round(a / math.pi, 9) for a in th.angles_that_keep_the_total(net)] == [0.5, 1.5]
+
+
+def test_the_machines_step_is_read_at_the_quarter_turn():
+    """The lifted tick S is orthogonal, S = exp(-i H) with H Hermitian and every eigenvalue a whole multiple of 2 pi/30;
+    the inverse tick is exp(+i H): the two quarter turns are the two directions of time."""
+    import math
+    import numpy as np
+    import scipy.linalg as sla
+    from physics.particles import feynman
+    s = np.asarray(feynman.tick(), dtype=np.float64)
+    h = th.tick_generator()
+    assert np.allclose(s @ s.T, np.eye(240)) and np.allclose(sla.expm(-1j * h), s, atol=1e-12)
+    k = np.linalg.eigvalsh(h) / (2 * math.pi / 30)
+    assert np.allclose(k, np.round(k), atol=1e-9)
+    assert np.allclose(sla.expm(1j * h), s.T, atol=1e-12)
+
+
 if __name__ == '__main__':
     import time
     for name, fn in sorted((n, f) for n, f in globals().items() if n.startswith('test_')):

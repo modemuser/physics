@@ -435,8 +435,8 @@ def _make_defaults() -> dict[str, Setting]:
         Setting(
             name="law_the_thread",
             value="U(z) = exp(-z H) at theta = 0, pi/2, pi",
-            meaning="One complex-time propagator U(z) = exp(-z H) on the net: Feynman-Kac count at theta = 0, Schroedinger/Wick quarter turn at theta = pi/2, carried sign at theta = pi",
-            kind="borrowed",
+            meaning="One complex-time propagator U(z) = exp(-z H) on the net: Feynman-Kac count at theta = 0, Schroedinger/Wick quarter turn at theta = pi/2, carried sign at theta = pi. Found (run 2327), given the Born total (law_born_rule, still borrowed): d/dtau |U|^2 = -2 cos(theta) <H>, so only theta = +-pi/2 keeps what the observer reads summing to the same; the machine's own lifted tick is exp(-i H) with H Hermitian (eigenvalues whole multiples of 2 pi/30), its inverse exp(+i H)",
+            kind="found",
             used_by=(
                 "matter.twobody.ground",
                 "quantum.thread.step",
@@ -455,7 +455,7 @@ def _make_defaults() -> dict[str, Setting]:
                 "matter.manybody.lithium_three_walker",
                 "quantum.spin.run_fine_structure_sweep",
             ),
-            to_find="Why the observer sits at a quarter turn (theta = pi/2, tau = i t) at the modem",
+            found_by="test_thread.test_only_a_quarter_turn_keeps_the_total",
         ),
         Setting(
             name="law_maxent_boltzmann",

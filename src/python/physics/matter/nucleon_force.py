@@ -108,3 +108,47 @@ def binds_in_bulk(m_s: float, m_v: float) -> bool:
 def vector_over_scalar_depth(m_s: float, m_v: float) -> float:
     """r_v = g_v / g_s of the walk's well (CRY-1993) as the ratio of the two volume integrals: (4/3) (m_s / m_v)^2."""
     return (m_s / m_v) ** 2 / scalar_over_vector()
+
+
+# -- What arrives on the other side of the modem (run 2331) ---------------------------------------------------------
+
+def passing_roots() -> dict[str, tuple[Root, ...]]:
+    """The roots that pass between two nucleon roots (a - b a root, a and b nucleon roots): the 20 movers, which keep
+    the kind, and the two W roots +-c, which change it."""
+    nuc = protons() + neutrons()
+    roots = set(e8.ROOTS)
+    keep: set[Root] = set()
+    change: set[Root] = set()
+    for a in nuc:
+        for b in nuc:
+            d = tuple(x - y for x, y in zip(a, b))
+            if a != b and d in roots:
+                (keep if kind(a) == kind(b) else change).add(d)
+    return {"keep_kind": tuple(sorted(keep)), "change_kind": tuple(sorted(change))}
+
+
+def carriers(v: Root) -> dict[int, Fraction]:
+    """How a vector splits over the modem's steady part (1) and carriers 2, 3, 5: |P_d v|^2 (modem.modulation)."""
+    from physics.modem import modulation
+    fv = tuple(Fraction(x) for x in v)
+    return {d: modulation.norm(modulation.piece(fv, d)) for d in (1, 2, 3, 5)}
+
+
+def nucleon_number_direction() -> Root:
+    """H, the sum of the five places: the direction nucleon number is read along."""
+    places = _objects()[0]
+    return tuple(sum(h[i] for h in places) for i in range(8))
+
+
+def on_the_links(z: int, n: int) -> tuple[int, ...]:
+    """Z protons and N neutrons as the screen projects them onto E12's four links (modem.screen.pi5, linear): every
+    proton root lands on (0, 0, 0, -1), every neutron root on (-1, -1, -1, 1)."""
+    from physics.modem import screen
+    p, q = screen.pi5(protons()[0]), screen.pi5(neutrons()[0])
+    return tuple(z * a + n * b for a, b in zip(p, q))
+
+
+def link_norm(z: int, n: int) -> int:
+    """The links' form on the projected nucleus: -6 Z N (null for pure protons or pure neutrons, time-like with both)."""
+    from physics.modem import screen
+    return int(screen.minkowski_norm(on_the_links(z, n)))

@@ -58,11 +58,39 @@ def test_one_coupling_read_twice_forces_the_core_and_leaves_one_ratio() -> None:
         assert abs(NF.vector_over_scalar_depth(1.0, math.sqrt((4 / 3) / rv)) - rv) < 1e-12
 
 
+def test_what_passes_rides_the_carriers_and_what_arrives_is_a_body_only_with_both_kinds() -> None:
+    """Run 2331. Between nucleon roots pass exactly the 20 movers (kind kept, all on the five-carrier) and the two W
+    roots +-c (kind changed, all on the two-carrier); nucleon number H is all steady (|H|^2 = 30), the changer all on
+    the two-carrier. Through the screen the movers arrive as zero; every proton root as (0, 0, 0, -1) and every neutron
+    root as (-1, -1, -1, 1), both null; every pp and nn pair stays null, every pn pair is time-like; Z protons and N
+    neutrons arrive with norm -6 Z N, helium-3 as (-1, -1, -1, -1), the body at rest."""
+    import itertools
+    from physics.modem import screen
+    pr = NF.passing_roots()
+    assert len(pr["keep_kind"]) == 20 and len(pr["change_kind"]) == 2
+    assert all(NF.carriers(m) == {1: 0, 2: 0, 3: 0, 5: 2} for m in pr["keep_kind"])
+    assert all(NF.carriers(w) == {1: 0, 2: 2, 3: 0, 5: 0} for w in pr["change_kind"])
+    assert NF.carriers(NF.nucleon_number_direction()) == {1: 30, 2: 0, 3: 0, 5: 0}
+    assert all(all(x == 0 for x in screen.pi5(m)) for m in pr["keep_kind"])
+    p, n = NF.protons(), NF.neutrons()
+    assert {screen.pi5(r) for r in p} == {(0, 0, 0, -1)} and {screen.pi5(r) for r in n} == {(-1, -1, -1, 1)}
+
+    def kind_of(a: tuple[int, ...], b: tuple[int, ...]) -> str:
+        return screen.causal_kind(tuple(x + y for x, y in zip(screen.pi5(a), screen.pi5(b))))
+
+    assert {kind_of(a, b) for a, b in itertools.combinations(p, 2)} == {"null"}
+    assert {kind_of(a, b) for a, b in itertools.combinations(n, 2)} == {"null"}
+    assert {kind_of(a, b) for a in p for b in n} == {"time-like"}
+    assert all(NF.link_norm(z, k) == -6 * z * k for z in range(9) for k in range(9))
+    assert NF.on_the_links(2, 1) == (-1, -1, -1, -1)
+
+
 def main() -> int:
     for t in (test_the_nucleon_roots_read_number_kind_and_charge,
               test_the_nuclear_force_is_charge_independent_and_prefers_n_equal_z,
               test_summed_over_a_nucleus_the_terms_take_the_formulas_forms,
-              test_one_coupling_read_twice_forces_the_core_and_leaves_one_ratio):
+              test_one_coupling_read_twice_forces_the_core_and_leaves_one_ratio,
+              test_what_passes_rides_the_carriers_and_what_arrives_is_a_body_only_with_both_kinds):
         t()
         print(f"ok {t.__name__}")
     return 0

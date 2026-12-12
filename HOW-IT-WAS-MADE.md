@@ -29,7 +29,7 @@ years, is writing ideas down in the notation of mathematics and physics, at the 
 
 ## What the machines did, and what I did
 
-I worked with AI agents, Claude and Gemini. They put my thoughts into mathematics, checked whether the mathematics
+So I worked with AI agents, Claude and Gemini. They put my thoughts into mathematics, checked whether the mathematics
 holds together, found the logical flaws quickly, and tested whether the result tells the story of the measured world.
 Then round again. It is the loop a theoretical physicist works in, and I could not have run it on my own.
 
@@ -45,7 +45,7 @@ and connected dots that were simply out of reach for the agents. The work ran in
 among them a Gemini orchestrator with subagents of its own, all on one machine), and I was the one context that held it
 together and steered.
 
-Two more things came from my side, and the first is the one I find hardest to put into words. It is not only that I
+Three more things came from my side, and the first is the one I find hardest to put into words. It is not only that I
 held more of the work in mind than any agent could. Something happened in that holding: a synthesis. The machines
 brought pieces, many of them, from everything they had read. I chose among them. Some fitted at once. Some were clunky,
 and I laid them beside the path as building blocks that might come in handy later, and some did. The machines also
@@ -55,54 +55,35 @@ eagerly, instead of thinking it through with the pieces we already had.
 The knowledge in my mind is not a list. It is a loose net, weighted by how much each piece has been trusted, and using
 it changes it. A connection that carries a step gets stronger; one that is never used loosens. The paths that keep
 being walked become the path. None of its stones is screwed down: any one can still be lifted out, and some were. But
-the more a path is used, the harder its stones are to move. The Lean crystal grew the same way. We grew it,
-recrystallised it, and what kept being used set firm. That is how the path was built: not seen once and then followed,
-but laid stone by stone and cemented by walking on it. The machines brought the stones; the walking was mine.
+the more a path is used, the harder its stones are to move. That is how the path was built: not seen once and then
+followed, but laid stone by stone and cemented by walking on it. The machines brought the stones; the walking was mine.
 
-The second is the zoom. The machines can work through every detail, and
-that is a strength, but again and again someone has to step back and ask what we actually want, and there are several
-levels of stepping back. They had to be told to zoom out. People call this kind of pairing a centaur, a human head on a
-machine's body, and for someone with broad, shallow knowledge it works remarkably well.
+The second is the zoom. The machines can work through every detail, and that is a strength, but again and again
+someone has to step back and ask what we actually want, and there are several levels of stepping back. They had to be
+told to zoom out.
 
-The steering wheel was something else again: a geometric view. I see shapes, literally, in my mind. Often I cannot say
-where they come from. I would tell the machines that I see a structure there, or that I have a hunch: the lens is
-missing from the screen; we see the average of the layers; we all face the same wall, so the direction comes for free.
-These were simple shapes, not calculations, and they turned out to be right far more often than I would expect by
-chance. Maybe that is no accident. The structure underneath is geometry (E8, its projections, the golden ratio,
-old maps like Mercator's), and there are only a few simple shapes it can take, so a mind that sees shapes is searching
-where the answers are. The machines turned each hunch into mathematics and tested it; the hunch chose where to look.
-When the work is done I will go back through the logs and count how many of my hunches held, the misses included.
+The third, the steering wheel, was something else again: a geometric view. I see shapes, literally, in my mind. Often
+I cannot say where they come from. I would tell the machines that I see a structure there, or that I have a hunch: the
+lens is missing from the screen; we see the average of the layers; we all face the same wall, so the direction comes
+for free. These were simple shapes, not calculations, and they turned out to be right far more often than I would
+expect by chance. Maybe that is no accident. The structure underneath is geometry (E8, its projections, the golden
+ratio, old maps like Mercator's), and there are only a few simple shapes it can take, so a mind that sees shapes is
+searching where the answers are. The machines turned each hunch into mathematics and tested it; the hunch chose where
+to look. When the work is done I will go back through the logs and count how many of my hunches held, the misses
+included.
 
-## Built like a software project
-
-For fifteen years I have built software, and I treated this as a software project from the first days. The runs are
-builds, each with its notes. A claim that turns out wrong is a bug. An open question is a ticket that can be closed,
-and here every one of them is an issue in the repository. The structure grew as the work grew: a registry of every
-claim, a build that checks every proof, pipelines, caches, a site generated from the sources. When it was time to make
-it public, the repository nearly wrote itself, because I know how a large project with many contributors has to be laid
-out.
-
-One habit from that work mattered more than the rest. For years I built systems where the description of a system is the system: you write down what should exist, a machine builds it, and checks run all the time to tell you when the running world and its description have drifted apart. Engineers call this infrastructure as code. It changed how I work. Nothing counts until it is written in a form that can be checked, and a change is judged by what it breaks.
-
-Here we do the same with physics. Every idea, every reading, becomes a piece of code with a test. A premise is a setting in one table. When we change it, the tests show what moves. When a test fails, we say so and never adjust it to pass. It is physics as code.
-
-One difference makes it science rather than engineering. In engineering you wrote the target, so you can always deploy to it. Here the running system is the universe. We can read it, through measured results and published laws, but never deploy to it. Those measurements are the checks we did not write ourselves, and they have the last word.
-
-To a physicist this will look like over-engineering to the nth degree. (To a software engineer, physicists' code often
-looks like one-letter variables all the way down.) But it is the reason the work can be checked and carried on by
-others, and above all it is the answer to the obvious worry about AI: machines produce plausible nonsense at speed. So
-nothing here asks to be trusted. Every claim says how it is checked: proven in Lean, computed by code anyone can run
-again, done by hand, or put in as an assumption, in the open. The build checks the proofs.
+People call this kind of pairing a centaur, a human head on a machine's body, and for someone with broad, shallow
+knowledge it works remarkably well.
 
 ## Why this route, and why me
 
-It began with the rings of two, three and five. I tried everything on them, whole networks of the simplest switches,
-and out of nothing but those switches came a latch, and then memory. When I paired the numbers up symmetrically, a
-ladder presented itself, and I started to climb. On the third or fourth rung I had a choice. I took the usual step at
-first, and only later found the one that made the ladder uniform: at every rung, one more reflection. Climbed that way,
-it leads to E8. I had heard of an E8 theory of everything, and that it had been shown not to work. That made me more
-curious, not less. If an amateur could reach the same structure that quickly, what was wrong with it? The structure, or
-the way it had been used?
+The route itself began with those rings of two, three and five. I tried everything on them, whole networks of the
+simplest switches, and out of nothing but those switches came a latch, and then memory. When I paired the numbers up
+symmetrically, a ladder presented itself, and I started to climb. On the third or fourth rung I had a choice. I took
+the usual step at first, and only later found the one that made the ladder uniform: at every rung, one more
+reflection. Climbed that way, it leads to E8. I had heard of an E8 theory of everything, and that it had been shown
+not to work. That made me more curious, not less. If an amateur could reach the same structure that quickly, what was
+wrong with it? The structure, or the way it had been used?
 
 So I kept climbing. What is E9, then? E10? I was free to ask because physics did not hold me down. A physicist taking
 one more step asks at once what it does to the universe: one more dimension, and what would that mean? I never asked
@@ -116,22 +97,51 @@ And the higher I climbed, the more one question nagged at me: this cannot be tha
 model after a few ticks? Was I imagining things? Was my AI agent making it up? The first rungs had been built in quick
 code I never read, and everything worked as if by a miracle, which is exactly what made me suspicious. I did two
 things about it. I looked over the fence, at everyone who had walked near this ground, because if an amateur gets here
-this quickly, others must have been here before. They had. Someone had tried to fit everything into E8 and been shown
-it cannot work that way. Others had climbed the same ladder above E8, starting from gravity and strings and bringing
-space-time with them. Some had asked whether the quantum world runs on a simple machine underneath; others had found the
-standard model hiding in a small piece of algebra. Each of them holds a piece of what I found. None of them, as far as
-I can see, started in E8 with nothing but whole numbers and simply kept climbing.
+this quickly, others must have been here before. They had. There was the attempt I had heard of, to fit everything
+into E8. Others had climbed the same ladder above E8, starting from gravity and strings and bringing space-time with
+them. Some had asked whether the quantum world runs on a simple machine underneath; others had found the standard
+model hiding in a small piece of algebra. Each of them holds a piece of what I found. None of them, as far as I can
+see, started in E8 with nothing but whole numbers and simply kept climbing.
 
 The other thing I did was move to proofs, written in a language where a computer checks every step, to show myself I
 was not seeing things. It held up remarkably well. That first crystal of proofs grew further than I had ever imagined,
 and in it I saw all of physics: not separate laws for particles, for black holes, for heat and information and the
 quantum, but one structure, the one I had glimpsed at the start, crystallised around ticks and bits. Then I saw that the
 crystal was dirty. Known laws had been written into it and the rest grown around them, and that is cheating: the simple
-idea has to carry everything. So I grew it again from scratch, careful to let nothing in from outside. It comes
+idea has to carry everything. So I grew it again from scratch, careful to let nothing in from outside. The Lean crystal
+behaved like the path in my mind: we grew it, recrystallised it, and what kept being used set firm. It comes
 remarkably far. Under the periodic table, under the atom, under nuclear decay, I now see the same structure, and we are
 not tuning numbers but building it well enough that it gives them. Some of it surprised me. I did not want other worlds
 in the picture, but the mathematics kept pointing at them, and their overlap gives a share of dark matter close to the
 one we measure.
+
+## Built like a software project
+
+Proofs were one check. The others came from my trade. For fifteen years I have built software, and I treated this as a
+software project from the first days. The runs are builds, each with its notes. A claim that turns out wrong is a bug.
+An open question is a ticket that can be closed, and here every one of them is an issue in the repository. The
+structure grew as the work grew: a registry of every claim, a build that checks every proof, pipelines, caches, a site
+generated from the sources. When it was time to make it public, the repository nearly wrote itself, because I know how
+a large project with many contributors has to be laid out.
+
+One habit from that work mattered more than the rest. For years I built systems where the description of a system is
+the system: you write down what should exist, a machine builds it, and checks run all the time to tell you when the
+running world and its description have drifted apart. Engineers call this infrastructure as code. It changed how I
+work. Nothing counts until it is written in a form that can be checked, and a change is judged by what it breaks.
+
+Here we do the same with physics. Every idea, every reading, becomes a piece of code with a test. A premise is a
+setting in one table. When we change it, the tests show what moves. When a test fails, we say so and never adjust it
+to pass. It is physics as code.
+
+To a physicist this will look like over-engineering to the nth degree. (To a software engineer, physicists' code often
+looks like one-letter variables all the way down.) But it is the reason the work can be checked and carried on by
+others, and above all it is the answer to the obvious worry about AI, the one that nagged me on the climb: machines
+produce plausible nonsense at speed. So nothing here asks to be trusted. Every claim says how it is checked: proven in
+Lean, computed by code anyone can run again, done by hand, or put in as an assumption, in the open.
+
+One difference makes it science rather than engineering. In engineering you wrote the target, so you can always deploy
+to it. Here the running system is the universe. We can read it, through measured results and published laws, but
+never deploy to it. Those measurements are the checks we did not write ourselves, and they have the last word.
 
 ## What I take from it
 

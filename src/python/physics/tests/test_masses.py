@@ -171,8 +171,29 @@ def test_one_doublet_gives_every_mass() -> None:
     assert np.allclose(F.corner_matrix_with(c, True) @ v, 0)
     assert np.abs(F.corner_matrix_with({h: 1 for h in c}, False) @ np.abs(v)).sum() > 0
 
+
+def test_the_ring_gives_the_neutral_sector_a_seesaw() -> None:
+    """Run 2317: with the doublet standing and one ring orbit at weight G, the neutral table (L(0) + ring, 30) keeps
+    8 light states (2 massless, 6 falling exactly as 1/G: the type-I seesaw shape), because the ring orbit's day has an
+    8-dimensional kernel there; on the charged tables it has none (every charged state grows with G unless the ring's
+    same-name blocks on charged fields are read as family hops, not masses)."""
+    from fractions import Fraction as Fr
+    ps = P.all_particles()
+    R = _six_orbits([p.root for p in ps if p.name == "ring"])
+    DH = MS.day(F.standing_corners(MS.standing_higgs())).real
+    DR = MS.day(F.standing_corners(R[0])).real
+    sel = MS.select
+    T = list(sel(lambda p: p.name == "L" and p.charge == 0)) + list(sel(lambda p: p.name == "ring"))
+    assert len(T) - np.linalg.matrix_rank(MS.block(DR, T, T), 1e-8) == 8
+    s1, s2 = (np.sort(np.linalg.svd(MS.block(DH + G * DR, T, T), compute_uv=False))[:8] for G in (100, 1000))
+    assert np.allclose(s1[:2], 0) and np.allclose(s2[:2], 0)
+    assert np.allclose(s1[2:] / s2[2:], 10, rtol=1e-3)
+    for C in ([*sel(lambda p: p.name == "e"), *sel(lambda p: p.name == "L" and p.charge == -1)],
+              [*sel(lambda p: p.name == "u"), *sel(lambda p: p.name == "Q" and p.charge == Fr(2, 3))]):
+        assert np.linalg.matrix_rank(MS.block(DR, C, C), 1e-8) == len(C)
+
 if __name__ == "__main__":
     for n in ("test_the_tick_moves_the_ring_by_one_and_keeps_names", "test_electron_masses_are_the_ring_modes",
               "test_every_carrier_keeps_the_ring_modes_and_the_lens_only_scales", "test_the_tick_lifted_to_the_signs",
-              "test_lifted_masses_closed_form_and_su5_relation", "test_two_standing_doublets", "test_one_doublet_gives_every_mass"):
+              "test_lifted_masses_closed_form_and_su5_relation", "test_two_standing_doublets", "test_one_doublet_gives_every_mass", "test_the_ring_gives_the_neutral_sector_a_seesaw"):
         globals()[n](); print("ok", n)

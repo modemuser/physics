@@ -117,3 +117,33 @@ def h2(b: tuple[int, int, int], L: int | None = None, a_B: float | None = None) 
     return {"R": R, "e_g": float(e[0]), "e_u": float(e[1]), "v_pp": float(v_pp),
             "h2plus_g": float(e[0]) + v_pp, "h2plus_u": float(e[1]) + v_pp,
             "singlet": singlet, "triplet": triplet, "one_config": float(2 * e[0] + j_gg) + v_pp}
+
+
+# -- Let go (run 2335): the protons move on E(R) with their own mass -----------------------------------------------
+
+def let_go(R_a: "np.ndarray", E_e1s: "np.ndarray", release_at: float = 1.2) -> dict[str, Any]:
+    """The protons released on the curve E(R) (R in the net 1s's a, E in |e_1s| from two atoms), reduced mass m_p/2
+    (config mass_ratio_mp_me, put in); a stands for the Bohr radius and |e_1s| for half a Hartree. Holding the protons
+    while the electrons settle (Born-Oppenheimer) is good to order m_e/m_p. Returns the classical swing after release at
+    rest, the bound vibrational levels (J = 0), the zero-point energy and omega_e in cm^-1."""
+    from scipy.integrate import solve_ivp
+    from scipy.interpolate import CubicSpline
+    from scipy.linalg import eigh_tridiagonal
+    from physics import config
+    hartree_cm = 219474.63
+    R = np.append(np.asarray(R_a, float), [R_a[-1] + 1.2, R_a[-1] + 2.6])
+    E = np.append(0.5 * np.asarray(E_e1s, float), [0.0, 0.0])
+    V = CubicSpline(R, E)
+    mu = float(config.get("mass_ratio_mp_me")) / 2
+    xs = np.linspace(R[0], R_a[-1], 4000)
+    r_e = float(xs[np.argmin(V(xs))])
+    d_e = float(-V(r_e))
+    sol = solve_ivp(lambda t, y: [y[1], -V(y[0], 1) / mu], (0, 4000), [release_at, 0.0], max_step=1, rtol=1e-9)
+    x = np.linspace(max(R[0], 0.6), R[-1], 6000)
+    h = x[1] - x[0]
+    w, _ = eigh_tridiagonal(1 / (mu * h * h) + V(x), -np.ones(len(x) - 1) / (2 * mu * h * h))
+    bound = w[w < 0]
+    return {"R_e": r_e, "D_e": d_e / 0.5, "swing": (float(sol.y[0].min()), float(sol.y[0].max())),
+            "omega_e_cm": float(np.sqrt(V(r_e, 2) / mu)) * hartree_cm, "levels": len(bound),
+            "zero_point": float(bound[0] + d_e) / 0.5, "zero_point_cm": float(bound[0] + d_e) * hartree_cm,
+            "D_0": float(-bound[0]) / 0.5}

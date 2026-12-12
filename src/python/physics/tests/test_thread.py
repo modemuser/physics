@@ -2,7 +2,7 @@
 
     .venv/bin/python -m physics.tests.test_thread
 
-Each test attaches one borrowed method to the one object, against physics.atom's own eigenstates of the same H
+Each test attaches one borrowed method to the one object, against physics.matter.atom's own eigenstates of the same H
 (L = 32, a_B = 3: 1s, 2s and a clean 2p triplet). Given H these follow from mathematics; V is still the put-in kernel.
 """
 from __future__ import annotations
@@ -13,8 +13,8 @@ from typing import Any
 
 import numpy as np
 
-from .. import atom
-from .. import thread as th
+from physics.matter import atom
+from physics.quantum import thread as th
 
 SLOW: list[str] = ['test_observer_tunes_the_signed_stream_to_2p']
 

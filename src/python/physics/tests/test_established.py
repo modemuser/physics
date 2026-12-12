@@ -17,8 +17,16 @@ from typing import Any
 
 import numpy as np
 
-from .. import dictionary, e8, gravity, hinge, lattice, net, quantum, spacetime, walk
-from ..particles import Particle, all_particles
+from physics.modem import dictionary
+from physics import e8
+from physics.spacetime import gravity
+from physics.modem import projection
+from physics.e8 import lattice
+from physics.quantum import net
+from physics import quantum
+from physics import spacetime
+from physics.quantum import walk
+from physics.particles import Particle, all_particles
 
 
 def _families() -> list[list[Particle]]:
@@ -546,7 +554,7 @@ Source: Measured charged-lepton and quark masses: three distinct values per type
 Statement: Each of the charged leptons, the up-type and the down-type quarks has three generations with three distinct masses.
 Tested: Only the part reached: with the phase delta = 2/9 put in, sqrt(m_k) = mu (1 + sqrt 2 cos(delta + 2 pi k/3)) gives three different masses whose ratios are 206.770 (mu/e) and 16.818 (tau/mu), against measured 206.768 and 16.8177 (to 3e-5). The quarks are NOT tested.
     """
-    r = sorted(x * x for x in hinge.koide_sqrt_masses(2 / 9))
+    r = sorted(x * x for x in projection.koide_sqrt_masses(2 / 9))
     assert r[0] < r[1] < r[2]
     assert abs(r[1] / r[0] / (105.6583755 / 0.51099895069) - 1) < 3e-5
     assert abs(r[2] / r[1] / (1776.93 / 105.6583755) - 1) < 3e-4
@@ -574,7 +582,7 @@ Tested: Koide's Q = (m_e + m_mu + m_tau)/(sqrt m_e + sqrt m_mu + sqrt m_tau)^2 =
     """
     assert abs(quantum.koide_Q(0.51099895069, 105.6583755, 1776.93) - 2 / 3) < 1e-5
     for d in np.linspace(0, 6, 13):
-        assert abs(hinge.koide_ratio(d) - 2 / 3) < 1e-12
+        assert abs(projection.koide_ratio(d) - 2 / 3) < 1e-12
 
 
 def test_H_091_coxeter_plane_radii_are_perron_frobenius():

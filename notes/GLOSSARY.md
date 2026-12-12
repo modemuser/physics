@@ -185,9 +185,15 @@ is Bourbaki's. The marks of the highest root are 2, 3, 4, 6, 5, 4, 3, 2 (`Physic
   *steady part* (the day vector $b$; a root's share there is $f^2/30$) and its three *sub-screens*, the parts of period
   2, 3 and 5 (ranks 1, 2, 4), each the day averaged with Ramanujan's sums, $P_d = \tfrac{1}{30}\sum_t c_d(t)W^t$: the
   demodulation as a Fourier sum. A root's period is the lcm of the sub-screens it lights (shown, all 240). What was
-  called the screen until 12 Dec (`physics.holonnet`'s screen and hidden planes) is the five-sub-screen. A *beat*: a
+  called the screen until 12 Dec (`physics.machine.holons`'s screen and hidden planes) is the five-sub-screen. A *beat*: a
   mixed carrier (6, 10, 15, 30). The *lens*: Maxwell's fish-eye, which is Mercator's projection read through the
   exponential, $r = R e^{-y}$ (by hand, run 2290); its *focal circle* is the window's edge, $y = 0$. *Depth*: the
   Mercator row $y$, $\tanh y = u$. Each carrier's lowest wave on the lens has $m_d = 2d$ and fades with depth as
   $\operatorname{sech}^{m_d} y$ (shown in tests). Pictures for the whole device (a camera, a receiver tuned by depth):
   readings, kept in run 2299's notes.
+
+## standing roots (12 Dec 2026)
+The roots the tick keeps standing for every meeting to borrow from: a line (a root that ticks) turns into another by
+meeting a standing root h at a corner (a + h = b, <a, h> = -1). Machine side; what they look like through the modem is
+the Higgs field. In the code: the argument of `physics.particles.feynman.corner_matrix`. Replaces "vacuum" in the
+code and notes, which is a word for space, not for the machine.

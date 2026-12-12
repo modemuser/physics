@@ -12,7 +12,8 @@ from __future__ import annotations
 
 import math
 
-from .. import atom, config
+from physics.matter import atom
+from physics import config
 
 SLOW: list[str] = [
     'test_config_cascade_moves_net_atom_and_score',

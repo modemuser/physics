@@ -21,7 +21,7 @@ from numpy.typing import NDArray
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))
 DATA = os.path.join(ROOT, 'registry', 'data')
-from physics import nucleus as nu
+from physics.matter import nucleus as nu
 
 
 def load() -> dict[tuple[int, int], float]:

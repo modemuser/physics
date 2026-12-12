@@ -10,7 +10,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from .. import config
+from physics import config
 
 SLOW: list[str] = []
 
@@ -58,12 +58,15 @@ def test_every_module_using_borrowed_law_lists_it() -> None:
     expected_by_mod: dict[str, set[str]] = {}
     for s in law_entries:
         for ref in s.used_by:
-            mod_name = ref.split(".", 1)[0]
+            mod_name = ref.rsplit(".", 1)[0]      # the module's path under physics, e.g. matter.atom
             expected_by_mod.setdefault(mod_name, set()).add(s.name)
 
-    py_files = sorted(p for p in pkg_dir.glob("*.py") if p.name != "__init__.py")
+    py_files = sorted(p for p in pkg_dir.rglob("*.py") if "tests" not in p.parts)
     for p in py_files:
-        mod_name = p.stem
+        rel = p.relative_to(pkg_dir).with_suffix("")
+        mod_name = ".".join(rel.parts[:-1] if rel.name == "__init__" else rel.parts)
+        if not mod_name:
+            continue
         mod = importlib.import_module(f"physics.{mod_name}")
         declared = getattr(mod, "BORROWED_LAWS", None)
         expected = expected_by_mod.get(mod_name, set())

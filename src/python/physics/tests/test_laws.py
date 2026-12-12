@@ -16,8 +16,16 @@ from typing import Any, Sequence
 import numpy as np
 from numpy.typing import NDArray
 
-from .. import dictionary, e8, gravity, lattice, net, quantum, spacetime, tick, walk
-from ..particles import Particle, all_particles
+from physics.modem import dictionary
+from physics import e8
+from physics.spacetime import gravity
+from physics.e8 import lattice
+from physics.quantum import net
+from physics import quantum
+from physics import spacetime
+from physics.machine import tick
+from physics.quantum import walk
+from physics.particles import Particle, all_particles
 
 
 def _families() -> list[list[Particle]]:

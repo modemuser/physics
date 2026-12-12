@@ -8,7 +8,12 @@ import math
 from fractions import Fraction
 from typing import Any
 
-from .. import atom, config, e8, info, pipeline, screen
+from physics.matter import atom
+from physics import config
+from physics import e8
+from physics.thermo import information
+from physics import pipeline
+from physics.modem import screen
 
 
 SLOW: list[str] = ["test_CRY_NEW_19_electric_atom_score_slow"]
@@ -119,9 +124,9 @@ def test_CRY_NEW_19_gravity_base_layer_and_electric_bitstream_force() -> None:
     assert g_set.value["unsigned"] is True
     assert config.get("base_field") == config.get("gravity_base_field")
 
-    st0: dict[str, Any] = info.base_layer_statistics(r=[10.0, 20.0], eps=1.0, profile="harmonic_continuum", source_strength=0.2)
+    st0: dict[str, Any] = information.base_layer_statistics(r=[10.0, 20.0], eps=1.0, profile="harmonic_continuum", source_strength=0.2)
     with config.override(eps=4.2):
-        st1: dict[str, Any] = info.base_layer_statistics(r=[10.0, 20.0], eps=4.2, profile="harmonic_continuum", source_strength=0.2)
+        st1: dict[str, Any] = information.base_layer_statistics(r=[10.0, 20.0], eps=4.2, profile="harmonic_continuum", source_strength=0.2)
     assert st1["machine"]["inv_T_stream"][0] == st0["machine"]["inv_T_stream"][0]
     assert abs(float(st1["observer"]["eps_loc"][0]) - 4.2 * float(st0["observer"]["eps_loc"][0])) < 1e-13
 

@@ -25,7 +25,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 import numpy as np
 from scipy.stats import spearmanr
 
-from physics import nucleus as nu      # noqa: E402
+from physics.matter import nucleus as nu      # noqa: E402
 from physics.tests import test_nucleus as T  # noqa: E402  (the loader of the measured table)
 
 M = T.M                                                   # {(Z, N): measured binding, MeV}; Z, N >= 2

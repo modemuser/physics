@@ -1,16 +1,16 @@
-"""Tests for physics.light_kernel: free-walk Green kernel, light charges, and hydrogen (run 2276).
+"""Tests for physics.light.kernel: free-walk Green kernel, light charges, and hydrogen (run 2276).
 
 Run: .venv/bin/python -m physics.tests.test_light_kernel
 """
 from __future__ import annotations
 
-from .. import light_kernel
+from physics.light import kernel
 
 SLOW: list[str] = []
 
 
 def test_free_walk_kernel_matches_atom_table() -> None:
-    res = light_kernel.free_walk_kernel_audit(L=32)
+    res = kernel.free_walk_kernel_audit(L=32)
     assert res["bz_poles"] == 4
     assert res["diffusive_vs_2K_max_err"] < 1e-13
     assert res["time_step_sum_400_vs_exact_err_L32"] < 1e-4
@@ -23,7 +23,7 @@ def test_free_walk_kernel_matches_atom_table() -> None:
 
 
 def test_light_charges_electron_and_nucleon() -> None:
-    ch = light_kernel.light_charges_audit()
+    ch = kernel.light_charges_audit()
     assert ch["q_e_right"] == "-1"
     assert ch["q_e_left"] == ["-1"]
     assert ch["nucleon_total"] == 20
@@ -35,7 +35,7 @@ def test_light_charges_electron_and_nucleon() -> None:
 
 
 def test_hydrogen_levels_and_lines_from_light_kernel() -> None:
-    res = light_kernel.run_hydrogen_from_light(cases=((3.0, 192), (4.0, 256)))
+    res = kernel.run_hydrogen_from_light(cases=((3.0, 192), (4.0, 256)))
     row4 = res["rows"][1]
     assert abs(float(row4["E_2p_over_E1"]) - 0.25) < 0.005
     assert abs(float(row4["E_3p_over_E1"]) - 1.0 / 9.0) < 0.0025

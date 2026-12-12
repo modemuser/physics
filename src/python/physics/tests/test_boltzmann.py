@@ -1,10 +1,11 @@
-"""Tests for physics.boltzmann (run 2262) [CRY-NEW-24, CRY-NEW-25].
+"""Tests for physics.thermo.boltzmann (run 2262) [CRY-NEW-24, CRY-NEW-25].
 
 Run directly: .venv/bin/python -m physics.tests.test_boltzmann
 """
 from __future__ import annotations
 
-from .. import boltzmann, config
+from physics.thermo import boltzmann
+from physics import config
 
 SLOW: list[str] = []
 

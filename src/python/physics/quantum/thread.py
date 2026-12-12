@@ -1,0 +1,212 @@
+"""One complex time: the thread through the machine, the modem and the observer.
+
+One step, U(z) = exp(-z H), for a complex time z = |z| e^{i theta} on the four links' net (the same H as physics.matter.atom:
+the walk's own dispersion arccos(cos m cos q1 cos q2 cos q3) - m, plus the potential V). The angle theta is how the
+thread is read:
+
+  theta = 0       real time, the machine's reading: exp(-tau H) is the walkers' count with the Boltzmann weight
+                  exp(-dtau V) at every step (Feynman-Kac; computed here as the walkers' mean, deterministically).
+                  Started from anything positive it settles on the ground state, 1s; its decay rate is the energy.
+  theta = pi/2    the quarter turn, the observer's reading: exp(-i t H) is Schroedinger's evolution, a stream of
+                  phases. Demodulated at a frequency E ("tuned afterwards", as an SDR tunes a recorded IQ stream) it
+                  returns the state of energy E. The frequency the observer tunes to is the decay rate the machine counts.
+  theta = pi      the half turn, e^{i pi} = -1: the sign. On the net it is inversion x -> -x, which is where the -1 of
+                  E8's Weyl group (a -> -a) lands under the linear projection to the links. H commutes with it, so the
+                  thread carries the sign at every angle: a signed start (the pair {a, -a}: + at x, - at -x) settles on
+                  2p, the ground state of the odd sector; an unsigned start settles on 1s.
+
+The machine's own synchronization is the tick's turns, rational fractions of a turn (tick_turns: 0, 1/2, 1/3, 1/5, 2/5
+and their opposites, the parts b, u2, the clock plane and the two five-fold planes); the observer's is a continuous angle.
+
+Shows (computed; tests in tests/test_thread.py): the three readings above on the net, against physics.matter.atom's own
+eigenstates. Does NOT show: where V comes from (here the put-in Coulomb kernel of physics.matter.atom; the walk's own Green's
+function is the candidate, run 2262), nor why the observer's angle is a quarter turn. Given H, the three readings are
+guaranteed by mathematics (one analytic function of z); what the module adds is that one object, read at three angles,
+stands in for three borrowed methods (Feynman-Kac, Schroedinger, the sign of a node).
+"""
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+from fractions import Fraction
+
+import numpy as np
+from numpy.typing import NDArray
+
+from physics.matter import atom
+from physics import e8
+from physics.modem import screen
+from physics.machine import tick
+
+BORROWED_LAWS: tuple[str, ...] = ("law_the_thread",)
+
+Vec = NDArray[np.complex128]
+
+
+def norm(psi: Vec) -> float:
+    """|psi|."""
+    return math.sqrt(float(np.vdot(psi, psi).real))
+
+
+def turn(theta: float) -> complex:
+    """e^{i theta}: the direction of complex time (0 the machine, pi/2 the observer, pi the sign)."""
+    return complex(math.cos(theta), math.sin(theta))
+
+
+def apply_h(net: atom.NetHamiltonian, psi: Vec) -> Vec:
+    """H psi for a complex vector (H is real symmetric)."""
+    re = net.matvec(np.ascontiguousarray(psi.real))
+    im = net.matvec(np.ascontiguousarray(psi.imag))
+    return (re + 1j * im).astype(np.complex128)
+
+
+def step(net: atom.NetHamiltonian, z: complex, psi: Vec, krylov: int = 30) -> Vec:
+    """U(z) psi = exp(-z H) psi, by a Lanczos (Krylov) step with full reorthogonalization."""
+    n = psi.shape[0]
+    beta0 = norm(psi)
+    if beta0 == 0.0:
+        return psi.copy()
+    basis = np.zeros((krylov, n), dtype=np.complex128)
+    alphas: list[float] = []
+    betas: list[float] = []
+    q = psi / beta0
+    q_prev = np.zeros(n, dtype=np.complex128)
+    b = 0.0
+    for j in range(krylov):
+        basis[j] = q
+        w = apply_h(net, q) - b * q_prev
+        a = float(np.vdot(q, w).real)
+        w = w - a * q
+        w = w - basis[: j + 1].T @ (basis[: j + 1].conj() @ w)
+        alphas.append(a)
+        b = norm(w)
+        if b < 1e-12 or j == krylov - 1:
+            break
+        betas.append(b)
+        q_prev, q = q, w / b
+    m = len(alphas)
+    t = np.zeros((m, m), dtype=np.float64)
+    for j in range(m):
+        t[j, j] = alphas[j]
+        if j + 1 < m:
+            t[j, j + 1] = t[j + 1, j] = betas[j]
+    ev, vecs = np.linalg.eigh(t)
+    coef = vecs @ (np.exp(-z * ev) * vecs[0, :])
+    return (beta0 * (basis[:m].T @ coef)).astype(np.complex128)
+
+
+def energy(net: atom.NetHamiltonian, psi: Vec) -> float:
+    """<psi|H|psi> / <psi|psi>."""
+    return float(np.vdot(psi, apply_h(net, psi)).real / np.vdot(psi, psi).real)
+
+
+def delta(net: atom.NetHamiltonian, site: tuple[int, int, int] = (0, 0, 0)) -> Vec:
+    """All the weight at one site (a walker at one place)."""
+    psi = np.zeros(len(net.v_pot), dtype=np.complex128)
+    psi[site_index(net, site)] = 1.0
+    return psi
+
+
+def signed_pair(net: atom.NetHamiltonian, site: tuple[int, int, int] = (1, 1, 1)) -> Vec:
+    """A + walker at x and a - walker at -x: the pair {a, -a} on the net (odd under inversion)."""
+    return delta(net, site) - delta(net, (-site[0], -site[1], -site[2]))
+
+
+def site_index(net: atom.NetHamiltonian, site: tuple[int, int, int]) -> int:
+    w = [_wrap(net.L, c) for c in site]
+    hit = np.nonzero((net.coords[:, 0] == w[0]) & (net.coords[:, 1] == w[1]) & (net.coords[:, 2] == w[2]))[0]
+    if len(hit) == 0:
+        raise ValueError(f"{site} is not a site of the BCC net (its coordinates must share one parity)")
+    return int(hit[0])
+
+
+def inversion(net: atom.NetHamiltonian) -> NDArray[np.intp]:
+    """The permutation of sites x -> -x (psi[inversion(net)] is the inverted state)."""
+    idx = {(int(x), int(y), int(z)): i for i, (x, y, z) in enumerate(net.coords.tolist())}
+    return np.array(
+        [idx[(_wrap(net.L, -x), _wrap(net.L, -y), _wrap(net.L, -z))] for x, y, z in net.coords.tolist()], dtype=np.intp
+    )
+
+
+def _wrap(L: int, c: int) -> int:
+    """The box's signed coordinate of c, in (-L/2, L/2] as physics.matter.atom uses."""
+    v = c % L
+    return v - L if v > L // 2 else v
+
+
+@dataclass
+class Settled:
+    psi: Vec            # normalized
+    energy: float       # <H> of psi
+    decay_rate: float   # -(1/dtau) ln(|U(dtau) psi| / |psi|) at the last step: the machine's count of the energy
+
+
+def machine(
+    net: atom.NetHamiltonian,
+    start: Vec,
+    tau: float = 400.0,
+    dtau: float = 5.0,
+    krylov: int = 30,
+    sign: int | None = None,
+) -> Settled:
+    """theta = 0: run the thread in real time from `start` and let it settle (Feynman-Kac, the walkers' mean).
+
+    sign = -1 or +1 carries the sign at every step (psi -> (psi + sign P psi) / 2). H never mixes the two sectors, but the
+    even one grows faster by exp((E_odd - E_even) tau), so without carrying it any rounding falls back to 1s: the sign
+    problem of diffusion Monte Carlo. The sign is not kept by the count alone; it has to be carried.
+    """
+    inv = inversion(net) if sign is not None else None
+    psi = start / norm(start)
+    rate = float("nan")
+    for _ in range(int(round(tau / dtau))):
+        if inv is not None and sign is not None:
+            psi = 0.5 * (psi + sign * psi[inv])
+            psi = psi / norm(psi)
+        nxt = step(net, dtau + 0j, psi, krylov)
+        nrm = norm(nxt)
+        rate = -math.log(nrm) / dtau
+        psi = nxt / nrm
+    return Settled(psi, energy(net, psi), rate)
+
+
+def observer(
+    net: atom.NetHamiltonian, start: Vec, tune_to: float, t_total: float = 400.0, dt: float = 2.0, krylov: int = 30
+) -> Vec:
+    """theta = pi/2: record the stream psi(t) = U(i t) start, demodulate it at frequency tune_to (Hann window); normalized."""
+    n_steps = int(round(t_total / dt))
+    psi = start / norm(start)
+    acc = np.zeros_like(psi)
+    for k in range(n_steps + 1):
+        t = k * dt
+        w = 0.5 - 0.5 * math.cos(2.0 * math.pi * k / n_steps)
+        acc += w * complex(math.cos(tune_to * t), math.sin(tune_to * t)) * psi
+        if k < n_steps:
+            psi = step(net, 1j * dt, psi, krylov)
+    return acc / norm(acc)
+
+
+def parity(net: atom.NetHamiltonian, psi: Vec) -> float:
+    """<psi|P|psi> for normalized psi: +1 even (no turn), -1 odd (the half turn e^{i pi})."""
+    return float(np.vdot(psi, psi[inversion(net)]).real / np.vdot(psi, psi).real)
+
+
+def links_close_under_the_sign() -> tuple[int, int]:
+    """(roots whose image on the links flips with the root, roots): a -> -a gives m -> -m for all 240 (the projection is linear)."""
+    ok = 0
+    for r in e8.ROOTS:
+        m_plus = screen.round_map(r)
+        m_minus = screen.round_map(tuple(-x for x in r))
+        ok += all(a == -b for a, b in zip(m_plus, m_minus))
+    return ok, len(e8.ROOTS)
+
+
+def tick_turns() -> dict[Fraction, int]:
+    """The tick's eigen-angles as fractions of a turn (in (-1/2, 1/2]) with multiplicities: the machine's synchronization."""
+    w = np.asarray(tick.tick_matrix(), dtype=np.float64)
+    out: dict[Fraction, int] = {}
+    for lam in np.linalg.eigvals(w):
+        f = Fraction(round(math.atan2(float(lam.imag), float(lam.real)) / (2.0 * math.pi) * 30), 30)
+        if f == Fraction(-1, 2):
+            f = Fraction(1, 2)
+        out[f] = out.get(f, 0) + 1
+    return dict(sorted(out.items()))

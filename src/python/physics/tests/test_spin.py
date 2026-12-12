@@ -1,10 +1,10 @@
-"""Tests for physics.spin (small-m fine-structure limit and quarter-turn spinor sign)."""
+"""Tests for physics.quantum.spin (small-m fine-structure limit and quarter-turn spinor sign)."""
 
 from __future__ import annotations
 
 import math
 
-from physics import spin
+from physics.quantum import spin
 
 SLOW: list[str] = []
 

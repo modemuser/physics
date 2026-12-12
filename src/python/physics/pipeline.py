@@ -19,7 +19,14 @@ from typing import Any, Sequence
 import numpy as np
 from numpy.typing import NDArray
 
-from . import config, e8, info, particles, quantum, screen, spacetime, tick
+from physics import config
+from physics import e8
+from physics.thermo import information
+from physics import particles
+from physics import quantum
+from physics.modem import screen
+from physics import spacetime
+from physics.machine import tick
 
 BORROWED_LAWS: tuple[str, ...] = (
     "law_electric_charges",
@@ -494,7 +501,7 @@ class Modem:
             if root is None:
                 raise ValueError(f"Channel {ch.channel_id} (bits, signs) does not decode to an E8 root")
             g_seq = tick.bits(root, ch.order)
-            modes = info.bitstream_charge_modes(g_seq)
+            modes = information.bitstream_charge_modes(g_seq)
             alpha, omega = ch.shares()
             chans.append(
                 _ModulatedChannel(

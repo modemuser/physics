@@ -4,16 +4,19 @@ from __future__ import annotations
 import math
 from fractions import Fraction
 
-from .. import hinge, membrane, observer as OB, particles
+from physics.modem import projection
+from physics.modem import lens
+from physics import observer as OB
+from physics import particles
 
 
 def test_depth_shares_counts_agree() -> None:
     for E, Q in ((1, 2), (3, 5), (1, 99), (7, 7)):
-        o, h = OB.from_counts(E, Q), hinge.from_counts(E, Q)
+        o, h = OB.from_counts(E, Q), projection.from_counts(E, Q)
         assert abs(o.u - float(h.u)) < 1e-12 and abs(o.alpha - float(h.alpha)) < 1e-12
         assert abs(o.interval - float(h.interval)) < 1e-12 and abs(o.count_ratio - Q / E) < 1e-9
         assert abs(o.angle_per_tick - float(h.alpha * h.omega)) < 1e-12
-        assert abs(o.light_mass(Fraction(2)) - membrane.light_mass_from_counts(E, Q, Fraction(2))) < 1e-12
+        assert abs(o.light_mass(Fraction(2)) - lens.light_mass_from_counts(E, Q, Fraction(2))) < 1e-12
 
 
 def test_thirds_and_turns() -> None:
@@ -28,7 +31,7 @@ def test_thirds_and_turns() -> None:
 
 def test_counts_from_the_structure() -> None:
     import numpy as np
-    from ..spacetime import observer_time
+    from physics.spacetime import observer_time
     for n in (10, 12, 13):
         lam, vp, vm, G = OB.boost_plane(n)
         assert abs(vp @ G @ vp) < 1e-12 and abs(vm @ G @ vm) < 1e-12 and abs(vp @ G @ vm + 1) < 1e-12
@@ -45,7 +48,7 @@ def test_counts_from_the_structure() -> None:
 
 def test_frames_and_the_now() -> None:
     import numpy as np
-    from ..spacetime import observer_time
+    from physics.spacetime import observer_time
     for n in (10, 12, 13):
         lam, vp, vm, G = OB.boost_plane(n)
         w = np.array(observer_time(n)[0], float); y0 = OB.depth_of(w, n); fr = OB.frames(n)
@@ -60,8 +63,8 @@ def test_frames_and_the_now() -> None:
 
 
 def test_the_arrow() -> None:
-    from ..e8 import ROOTS
-    from .. import tick as TK
+    from physics.e8 import ROOTS
+    from physics.machine import tick as TK
     o = tuple(TK.STANDARD_ORDER); ro = tuple(reversed(o))
     R = {r: OB.read_root(r) for r in ROOTS}
     now = [r for r in ROOTS if R[r].in_the_now]
@@ -76,11 +79,11 @@ def test_the_arrow() -> None:
 
 def test_bodies_add_their_counts() -> None:
     from fractions import Fraction as Fr
-    from ..e8 import ROOTS
-    from .. import particles as P
+    from physics.e8 import ROOTS
+    from physics import particles as P
     B = OB.body_of(ROOTS)
     assert (B.E, B.Q, B.F, B.alpha, B.u) == (3780, 3420, 0, Fr(21, 40), Fr(-1, 20))
-    h = hinge.from_counts(B.E, B.Q)
+    h = projection.from_counts(B.E, B.Q)
     assert h.u == B.u and abs(B.observer().u - float(B.u)) < 1e-12
     now = OB.body_of([r for r in ROOTS if OB.read_root(r).in_the_now])
     assert now.alpha == now.omega == Fr(1, 2) and now.F == 0           # the now, added up, is balanced
@@ -103,8 +106,9 @@ def test_brownian_from_a_daily_draw() -> None:
 
 
 def test_drift_is_a_conserved_charge_hypercharge_in_the_ticks_frame() -> None:
-    from ..e8 import ROOTS
-    from .. import vertices, tick as TK
+    from physics.e8 import ROOTS
+    from physics.particles import vertices
+    from physics.machine import tick as TK
     f = {r: TK.day_sum(r) for r in ROOTS}
     assert all(f[a] + f[b] + f[c] == 0 for a, b, c in vertices.triples())
     assert all(OB.drift_as_hypercharge(r) == particles.particle(r).Y for r in ROOTS)

@@ -4,8 +4,9 @@ from __future__ import annotations
 from collections import Counter
 from fractions import Fraction
 
-from .. import particles as P, tick as TK
-from ..e8 import ROOTS
+from physics import particles as P
+from physics.machine import tick as TK
+from physics.e8 import ROOTS
 
 
 def test_every_root_has_a_name_and_the_counts_are_su5_x_su5() -> None:

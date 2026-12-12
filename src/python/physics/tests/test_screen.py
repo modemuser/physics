@@ -1,4 +1,4 @@
-"""Tests for physics.screen ("the modem's screen", runs 2246-2254).  Run: .venv/bin/python -m physics.tests.test_screen
+"""Tests for physics.modem.screen ("the modem's screen", runs 2246-2254).  Run: .venv/bin/python -m physics.tests.test_screen
 
 Verifies every exact rational/integer identity and sqrt(5) eigenspace relation:
   - Projectors P1, P2, P3, P5, K = (2(W + W^-1) + I)P5, K^2 = 5 P5, P5+, P5-
@@ -24,7 +24,10 @@ from typing import Any, Callable, Sequence
 import numpy as np
 from numpy.typing import NDArray
 
-from .. import e8, particles, screen, tick
+from physics import e8
+from physics import particles
+from physics.modem import screen
+from physics.machine import tick
 
 SLOW: list[str] = []
 

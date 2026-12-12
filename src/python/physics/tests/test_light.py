@@ -10,10 +10,10 @@ from __future__ import annotations
 
 from fractions import Fraction
 
-from .. import light
-from ..e8 import ROOTS, inner
-from ..particles import particle
-from ..screen import U2, five_chi
+from physics import light
+from physics.e8 import ROOTS, inner
+from physics.particles import particle
+from physics.modem.screen import U2, five_chi
 
 SLOW: list[str] = []
 

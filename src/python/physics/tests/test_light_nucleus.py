@@ -1,10 +1,10 @@
-"""Tests for physics.light_nucleus: CRY-1872/1873 objects under physics.light (run 2279).
+"""Tests for physics.light.nucleus: CRY-1872/1873 objects under physics.light (run 2279).
 
 Run: .venv/bin/python -m physics.tests.test_light_nucleus
 """
 from __future__ import annotations
 
-from .. import light_nucleus
+from physics.light import nucleus as light_nucleus
 
 SLOW: list[str] = []
 

@@ -1,10 +1,11 @@
-"""Tests for physics.manybody (discrete signed BCC walkers for Helium and Lithium)."""
+"""Tests for physics.matter.manybody (discrete signed BCC walkers for Helium and Lithium)."""
 
 from __future__ import annotations
 
 import math
 
-from physics import fk, manybody
+from physics.matter import feynman_kac
+from physics.matter import manybody
 
 SLOW: list[str] = []
 
@@ -24,8 +25,8 @@ def test_nist_helium_and_lithium_tables() -> None:
 
 
 def test_small_box_walkers_match_exact_grid() -> None:
-    """L=12 alpha=0.25 CT-GFMC walkers reproduce fk.helium_exact_grid within statistical tolerance."""
-    exact12 = fk.helium_exact_grid(12, 0.25)
+    """L=12 alpha=0.25 CT-GFMC walkers reproduce feynman_kac.helium_exact_grid within statistical tolerance."""
+    exact12 = feynman_kac.helium_exact_grid(12, 0.25)
     w_1s2 = manybody.run_ct_gfmc_walkers(
         12, 2, 0.25, "1s2", n_e=2, n_walkers=1200, t_burn_ry=2.0, t_meas_ry=4.0, seed=11
     )

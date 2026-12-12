@@ -1,4 +1,4 @@
-"""Tests for physics.vertices: the meetings of three, the corners of Feynman diagrams (run 2280).
+"""Tests for physics.particles.vertices: the meetings of three, the corners of Feynman diagrams (run 2280).
 Run: .venv/bin/python -m physics.tests.test_vertices
 
   - 2240 triples a + b + c = 0; in physics.particles' names 23 rows, each on the Standard Model's list or marked beyond it
@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from collections import Counter
 
-from .. import vertices as v
+from physics.particles import vertices as v
 
 SLOW: list[str] = []
 

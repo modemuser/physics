@@ -9,20 +9,42 @@ Run the tests (about a second; pytest is not installed, but the names are pytest
 
     .venv/bin/python -m physics.tests.test_paper
 
-Conventions (also in `src/python/physics/e8.py` and `src/python/physics/tick.py`): nodes 1..8 Bourbaki, node 0 the affine node (acts on E8 as s_theta); words apply the
-first listed reflection first; default order (4,2,3,5,1,6,7,8,0); bits g_t = <W^t a, theta>, t = 0..29; particle labels are `particles` (one set, the tick's frame).
+Conventions (also in `e8/__init__.py` and `machine/tick.py`): nodes 1..8 Bourbaki, node 0 the affine node (acts on E8 as
+s_theta); words apply the first listed reflection first; default order (4,2,3,5,1,6,7,8,0); bits g_t = <W^t a, theta>,
+t = 0..29; particle labels are `particles` (one set, the tick's frame).
 
-Modules: `e8` (roots, reflections, Weyl orders) | `tick` (W, b, bits, counts, ring of nine, latch, turns of three and four) |
-`particles` (the one label set: each root a pair of SU(5) weights, force and ring, with its name, Y, T3, charge, places) | `labels` (the tick's-frame construction behind `particles`, classes of counts) | `hinge` (counts to u, theta, phi, clock, ruler) | `spacetime` (E_n complement,
-null links, 2/9, which storeys carry a step) | `frame` (a body as four day sums on four links) | `gravity` (clock and ruler as a field) |
-`dictionary` (redshift, heat, walk, Bell) | `blanks` (the work plan) | `walk` (the tick V* on the four links, the mass tick, the Weyl step, the law F) | `net` (Grover walk on regular graphs: spectrum, light cone, trapping, classical return probability) | `lattice` (the 120 lines, 2025 frames, parity proof, theta series, Coxeter radii, D5 x A3, E10 levels) | `quantum` (rebit CHSH, Tsirelson, Sorkin, Margolus-Levitin, Koide) | `config` (single settings table and `--ledger` for givens, put-ins, interpretations, numerics, borrowed/found laws, gravity base-layer alpha, omega, and electric coupling) | `screen` (tick eigenspaces, Sigma/Lambda/D, nine-cells, two-way Pi5 split/lift, fibres, D4 bound state, 5-fold quasicrystal, Pisano periods, phase-window bits) | `info` (Shannon entropy in bits, heat dE = eps dH, machine stream temperature 1/T_stream = ln N = -2 phi vs observer price eps_loc = eps * omega/alpha, Jaynes max-entropy distributions, electric BitStream charge modes, exchange-rate consistency) | `pipeline` (Machine E8 -> BitStream -> Modem E9 -> View E12, ViewRecognizer atom, CPT flips, Weyl chirality storeys) | `atom` (the electron shells, the mirror of `nucleus`: NIST levels and ionization energies with their error bars, the net atom of run 1933 with kernel/entropic/gravity/electric/coulomb switches, the targets the screen must reach) | `hydrogen` (minimal viable hydrogen built top-down, proton colour-singlet object, 5-layer carry-down break audit, 1-day round-trip, and Lambda/Sigma scale-ratio look-elsewhere test) | `boltzmann` (link-walk construction ensembles, Jaynes max-entropy atom vs uniform/walk measures, discrete modem audit and 4-coset origin bias, 2p constraint candidates) | `fk` (walk Green's function G(x) = pi K(r), Feynman-Kac 1s and branching DMC on four links, Wick rotation check, signed {a, -a} 2p vs u2 flip, two-walker Helium against NIST He I) | `thread` (one complex time U(z) = exp(-zH) on the four links: at angle 0 the machine's count settles on 1s and its decay rate is the energy; the half turn is the sign, inversion from -1 in W(E8), carried at every step it gives 2p; at the quarter turn the observer's stream, tuned to the machine's rate, returns the same states) | `manybody` (discrete signed BCC CT-GFMC walkers for Helium 1s2s/1s2p exchange splittings and Lithium 3-walker shell structure against NIST He I and Li I/II/III) | `spin` (small-m fine-structure sweep via octant momentum-ball Krylov against Dirac's exact formula, plus C4y full-turn R^4 audit on hop8, V_L, and W16).
+The package follows the storeys, from what is counted to what is measured (12 Dec 2026):
 
-    from physics import e8, tick, particles, hinge, frame
+    e8/          the roots, reflections, Weyl orders; lattice (the 120 lines, frames, theta series); series (E_n's numbers)
+    machine/     tick (W, bits, counts, the day, the drift); plate (E8 pixels stepped exactly); holons
+    particles/   the one label set: each root a pair of SU(5) weights (force, ring) with its name, Y, T3, charge,
+                 places; vertices (meetings of three); chain (chains of meetings); feynman (signed histories)
+    modem/       modulation (carriers 2, 3, 5); projection (counts to clock, ruler, interval); screen; lens (the focus,
+                 the fish-eye, zero modes); dictionary (counts to measured quantities)
+    stack/       frame (a body as four day sums on four links); bodies (a body over several frames)
+    observer.py  the observer: depth, shares, the boost plane, frames, the now, the arrow, bodies adding counts, drift
+    spacetime/   the complement of E8 in E_n, null links, signature (n - 9, 1); gravity (clock and ruler as a field)
+    quantum/     Bell, Tsirelson, Sorkin (the package); walk; net (Grover walk); spin; exchange; thread (one complex time)
+    light/       light as a root with its opposite (the package); kernel; coupling; nucleus (light and the nucleus)
+    matter/      atom; hydrogen; nucleus; feynman_kac; manybody; cloud
+    thermo/      information; boltzmann
+    pipeline.py  Machine (E8) -> BitStream -> Modem (E9) -> View (E12), CPT flips
+    config.py    the one settings table: givens, put-ins, interpretations, numerics, borrowed and found laws
+    blanks.py    the work plan: open blanks as functions that raise NotImplementedError
+
+Runs before 2311 (`sims/`) imported the flat layout of the package (e.g. `physics.hinge`, `physics.membrane`,
+`physics.labels`); they ran on the commit their notes name.
+
+    from physics import e8
+    from physics.machine import tick
+    from physics import particles
+    from physics.modem import projection
+    from physics.stack import frame
     r = e8.ROOTS[100]
     p = particles.particle(r)
     print(r, p.name, p.places, p.charge, p.Y, p.T3)    # name, ring places, charge Q = T3 + Y
     print(tick.bits(r)); E, Q = tick.counts(r); print(E, Q, tick.day_sum(r))
-    h = hinge.from_counts(E, Q) if Q else None
+    h = projection.from_counts(E, Q) if Q else None
     print(h.u, h.N, h.psi2)                      # clock N = E/Q and ruler (2 omega)^2
     fr = frame.frame(r); print(fr, frame.own_time(fr), frame.kind_of_frame(fr))
     print(frame.on_links(fr))                    # the vector on the four null links, E12 coordinates

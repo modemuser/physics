@@ -10,9 +10,15 @@ from typing import Any
 
 import numpy as np
 
-from .. import dictionary, e8, frame, gravity, hinge, spacetime, tick
-from ..particles import all_particles, particle
-from ..blanks import list_blanks
+from physics.modem import dictionary
+from physics import e8
+from physics.stack import frame
+from physics.spacetime import gravity
+from physics.modem import projection
+from physics import spacetime
+from physics.machine import tick
+from physics.particles import all_particles, particle
+from physics.blanks import list_blanks
 
 ROOTS = e8.ROOTS
 
@@ -160,7 +166,7 @@ def test_E8_mass_ratios_CRY_563():
 
 def test_koide_two_thirds_for_every_phase_CRY_664():
     for d in (0.0, 0.1, 2 / 9, 1.0, 2.5):
-        assert abs(hinge.koide_ratio(d) - 2 / 3) < 1e-12
+        assert abs(projection.koide_ratio(d) - 2 / 3) < 1e-12
 
 
 # ---------------------------------------------------------------- Part II: the map
@@ -180,36 +186,36 @@ def test_coxeter_polynomial_and_the_one_function_through_nine_CRY_1508():
     R = -(x ** 3 + x ** 2 - 1) / (x ** 3 - x - 1)
     ser = sp_mod.series(sp_mod.log(R) / s, s, 0, 6).removeO()
     assert sp_mod.expand(ser) == 7 + 30 * s ** 2 + sp_mod.Rational(455, 2) * s ** 4
-    assert abs(hinge.n_of_s(1e-3 + 0j) - 9) < 1e-4
+    assert abs(projection.n_of_s(1e-3 + 0j) - 9) < 1e-4
 
 
 def test_hinge_identities_CRY_1508():
     for E, Q in [(10, 20), (14, 16), (15, 15), (16, 14), (18, 12), (24, 6)]:
-        h = hinge.from_counts(E, Q)
+        h = projection.from_counts(E, Q)
         assert h.N is not None and h.psi2 is not None and h.phi is not None and h.theta is not None
         assert h.alpha + h.omega == 1 and h.u == h.omega - h.alpha == F(Q - E, E + Q)
         assert h.N * h.psi2 == 4 * h.alpha * h.omega == 1 - h.u ** 2 == h.interval
         assert abs(math.sin(h.theta) - math.tanh(h.phi)) < 1e-12                      # sin theta = tanh phi
         assert abs(math.cos(h.theta) * math.cosh(h.phi) - 1) < 1e-12                  # cos theta cosh phi = 1
         assert abs(h.N - F(math.exp(-2 * h.phi)).limit_denominator(10 ** 9)) < F(1, 10 ** 9)   # N = e^(-2 phi)
-        assert hinge.alpha_omega_from_u(h.u) == (h.alpha, h.omega) and hinge.omega_from_N(h.N) == h.omega
-        assert abs(hinge.omega_from_theta(h.theta) - float(h.omega)) < 1e-12
-        a, _w, lam = hinge.amplitudes(float(h.u))
+        assert projection.alpha_omega_from_u(h.u) == (h.alpha, h.omega) and projection.omega_from_N(h.N) == h.omega
+        assert abs(projection.omega_from_theta(h.theta) - float(h.omega)) < 1e-12
+        a, _w, lam = projection.amplitudes(float(h.u))
         assert abs(a ** 2 - float(h.alpha)) < 1e-12 and abs(math.tan(lam) - math.exp(h.phi)) < 1e-9
         assert abs(h.theta - (2 * lam - math.pi / 2)) < 1e-12                         # theta = 2 lam - pi/2
 
 
 def test_class_24_6_has_u_minus_3_5_and_clock_4_CRY_1508():
-    h = hinge.from_counts(24, 6)
+    h = projection.from_counts(24, 6)
     assert h.u == F(-3, 5) and h.N == 4
-    assert hinge.from_counts(0, 30).N == 0 and hinge.from_counts(10, 20).N == F(1, 2)
-    assert hinge.from_counts(15, 15).N == 1 and hinge.from_counts(14, 16).N == F(7, 8)
+    assert projection.from_counts(0, 30).N == 0 and projection.from_counts(10, 20).N == F(1, 2)
+    assert projection.from_counts(15, 15).N == 1 and projection.from_counts(14, 16).N == F(7, 8)
 
 
 def test_share_product_two_ninths_iff_u_is_one_third_CRY_1288_1508():
     assert F(1, 3) * F(2, 3) == F(2, 9)
     for u in (F(1, 3), F(-1, 3)):
-        a, w = hinge.alpha_omega_from_u(u)
+        a, w = projection.alpha_omega_from_u(u)
         assert a * w == F(2, 9)
     assert sum(1 for r in ROOTS if F(tick.counts(r)[0] * tick.counts(r)[1], 900) == F(2, 9)) == 6
 
@@ -306,7 +312,7 @@ def test_dictionary_redshift_velocity_heat_walk_bell():
     # velocities add as heights, clock rates multiply [L CRY-1352, CRY-1356]
     v1, v2 = F(1, 2), F(2, 5)
     def n_clock(v: F) -> F:
-        return hinge.clock(v)
+        return projection.clock(v)
     assert n_clock(dictionary.add_velocities(v1, v2)) == n_clock(v1) * n_clock(v2)
     assert dictionary.redshift(F(1, 2), F(1)) == 2
     # heat: omega = Fermi form of 1/T = ln(alpha/omega); W largest at alpha = omega [L CRY-870; C CRY-858]
@@ -337,7 +343,7 @@ def test_paper_level_is_one_tick_off_the_stack_action_inside_a_day():
 def test_blanks_are_all_functions_that_raise():
     bl = list_blanks()
     assert len(bl) >= 61
-    from .. import blanks
+    from physics import blanks
     for k, _t in bl:
         try:
             getattr(blanks, "blank_" + k.replace(".", "_"))()

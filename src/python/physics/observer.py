@@ -16,7 +16,7 @@ import math
 from dataclasses import dataclass
 from fractions import Fraction
 
-from .tower_numbers import spectral
+from physics.e8.series import spectral
 
 THIRDS_U = Fraction(1, 3)          # BOT-119, BOT-126: shares 1/3, 2/3
 E12_TILT_U = 0.14837               # run 1766: |space|/|time| of the E12 Coxeter boost against the links' own time (cited)
@@ -83,7 +83,7 @@ def after_turns(k: float, n: int = 12) -> Observer:
 
 def _coxeter(n: int, order: tuple[int, ...] | None = None):
     import numpy as np
-    from .spacetime import cartan
+    from physics.spacetime import cartan
     G = np.array(cartan(n), dtype=float)
     T = np.eye(n)
     for i in (order if order is not None else tuple(range(n))):
@@ -95,7 +95,7 @@ def _coxeter(n: int, order: tuple[int, ...] | None = None):
 def boost_plane(n: int = 12, order: tuple[int, ...] | None = None):
     """(lambda, v+, v-, G) with v+- null, <v+, v-> = -1, oriented so that the observer's time has positive counts."""
     import numpy as np
-    from .spacetime import observer_time
+    from physics.spacetime import observer_time
     G, T = _coxeter(n, order)
     ev, V = np.linalg.eig(T)
     i_up, i_dn = int(np.argmax(abs(ev))), int(np.argmin(abs(ev)))
@@ -119,7 +119,7 @@ def counts_of(x, n: int = 12, order: tuple[int, ...] | None = None) -> tuple[flo
 
 def structural_observer(n: int = 12, k: float = 0, order: tuple[int, ...] | None = None) -> Observer:
     """The observer whose counts are its own time's light-cone counts, after k turns: y = y0 + k ln lambda_n."""
-    from .spacetime import observer_time
+    from physics.spacetime import observer_time
     lam = boost_plane(n, order)[0]
     Q, E = counts_of(observer_time(n)[0], n, order)
     return Observer(0.5 * math.log(Q / E) + k * math.log(lam))
@@ -140,7 +140,7 @@ def depth_of(x, n: int = 12, order: tuple[int, ...] | None = None) -> float:
 def frames(n: int = 12):
     """The null links n_1 .. n_(n-8) (one frame each) as float vectors."""
     import numpy as np
-    from .spacetime import null_links
+    from physics.spacetime import null_links
     return [np.array(v, dtype=float) for v in null_links(n)]
 
 
@@ -182,7 +182,7 @@ class RootReading:
 
 
 def read_root(root, order: tuple[int, ...] | None = None) -> RootReading:
-    from . import tick as TK
+    from physics.machine import tick as TK
     o = tuple(order) if order is not None else tuple(TK.STANDARD_ORDER)
     g = TK.bits(root, o)
     E = sum(1 for x in g if x == 0); Q = 30 - E
@@ -194,7 +194,7 @@ def read_root(root, order: tuple[int, ...] | None = None) -> RootReading:
 def tick_order_in_En(n: int = 12, extra_first: bool = False) -> tuple[int, ...]:
     """The tick's order of the nine reflections (tick.STANDARD_ORDER, node 0 = the affine node, a_9 here) in E_n's
     0-based indices, with the nodes 10..n appended (or put first)."""
-    from .tick import STANDARD_ORDER
+    from physics.machine.tick import STANDARD_ORDER
     nine = tuple(8 if k == 0 else k - 1 for k in STANDARD_ORDER)
     extra = tuple(range(9, n))
     return extra + nine if extra_first else nine + extra
@@ -252,14 +252,14 @@ def embed(root, n: int = 12):
 def body_vector(roots, n: int = 12):
     """x_0 = w + sum of the roots: a body carried by its four frames."""
     import numpy as np
-    from .spacetime import observer_time
+    from physics.spacetime import observer_time
     return np.array(observer_time(n)[0], dtype=float) + sum((embed(r, n) for r in roots), np.zeros(n))
 
 
 def march(x0, F: int, days: float, n: int = 12):
     """(A): x_0 - F D delta."""
     import numpy as np
-    from .spacetime import delta
+    from physics.spacetime import delta
     return np.asarray(x0, float) - F * days * np.array(delta(n), dtype=float)
 
 
@@ -294,5 +294,5 @@ def copy_walk_variance(drifts: list[int], days: int = 200, walkers: int = 2000, 
 
 def drift_as_hypercharge(root) -> Fraction:
     """-f/6: the hypercharge the day's drift reads, equal to particles.particle(root).Y (tested)."""
-    from .tick import day_sum
+    from physics.machine.tick import day_sum
     return Fraction(-day_sum(root), 6)

@@ -1,4 +1,4 @@
-"""Tests for physics.hydrogen (minimal viable hydrogen top-down carry-down and scale-ratio audit, CRY-NEW-22..23).
+"""Tests for physics.matter.hydrogen (minimal viable hydrogen top-down carry-down and scale-ratio audit, CRY-NEW-22..23).
 
 Run: .venv/bin/python -m physics.tests.test_hydrogen
 """
@@ -11,7 +11,9 @@ from typing import Any
 import numpy as np
 from numpy.typing import NDArray
 
-from .. import atom, config, hydrogen
+from physics.matter import atom
+from physics import config
+from physics.matter import hydrogen
 
 
 SLOW: list[str] = []

@@ -34,3 +34,9 @@ FAILED: the leptons' pattern (1 : 16.8 : 3477). Again two near-degenerate heavy 
 mirror pairs ((1,3) and (3,1) on the equator), so the lens cannot split them. The remaining gap is in the copies (four
 copies in the old labels, three families observed), not in the lens. The 1 : 2 shape of rows 1 and 2 does not survive:
 the log weights are 1.12 and 4.06.
+
+## SLIP (found in run 2294, 12 Dec)
+The old-label links were keyed by the pair of copies, so where several Higgs roots join the same pair only the last was
+kept: 12 terms instead of 26 (links 1-4, 2-3, 3-2, 3-4, 4-1, 4-3 have three roots each, 2-4 and 4-2 two, all at one
+depth). Corrected numbers in sims/run2294/out_slip_check.txt and run 2294's notes. The tick-frame runs (2292, 2293) are
+not affected.

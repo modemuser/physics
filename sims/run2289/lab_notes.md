@@ -18,3 +18,9 @@ light pair stays finite; ratios ~ N, not phi^(4N).
 Seen as an average, the lens gives a hierarchy linear in the number of layers, not exponential: it cannot make 10^22
 (that would need ~10^21 layers), and its pattern (two heavy at 5 : 3, two light and degenerate) is not the leptons'.
 The overall scale still rests on lambda_12^-(240 - 18); what the lens adds is the split between copies.
+
+## SLIP (found in run 2294, 12 Dec)
+The old-label links were keyed by the pair of copies, so where several Higgs roots join the same pair only the last was
+kept: 12 terms instead of 26 (links 1-4, 2-3, 3-2, 3-4, 4-1, 4-3 have three roots each, 2-4 and 4-2 two, all at one
+depth). Corrected numbers in sims/run2294/out_slip_check.txt and run 2294's notes. The tick-frame runs (2292, 2293) are
+not affected.

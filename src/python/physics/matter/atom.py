@@ -308,7 +308,9 @@ def _resolve_net_params(
         coul = config.get("coulomb_attraction")
         if bool(coul.get("reduced_mass", True)):
             mp_me = float(config.get("mass_ratio_mp_me"))
-            ab_val = ab_val * (1.0 + 1.0 / mp_me)
+            from physics.matter import twobody  # the recoil from the two-body walk (run 2325)
+
+            ab_val = ab_val * twobody.recoil_factor(mp_me)
         g_val = math.pi / (math.tan(m_val) * ab_val)
     elif a_B is not None:
         g_val = math.pi / (math.tan(m_val) * float(a_B))

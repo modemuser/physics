@@ -438,6 +438,7 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="One complex-time propagator U(z) = exp(-z H) on the net: Feynman-Kac count at theta = 0, Schroedinger/Wick quarter turn at theta = pi/2, carried sign at theta = pi",
             kind="borrowed",
             used_by=(
+                "matter.twobody.ground",
                 "quantum.thread.step",
                 "quantum.thread.machine",
                 "quantum.thread.observer",
@@ -511,10 +512,10 @@ def _make_defaults() -> dict[str, Setting]:
         Setting(
             name="law_reduced_mass",
             value="mu = m_e / (1 + m_e / m_p)",
-            meaning="Two-body reduced-mass correction from the proton-to-electron mass ratio",
-            kind="borrowed",
-            used_by=("matter.atom.net_atom", "matter.hydrogen.MinimalAtom"),
-            to_find="Coupled two-body walk of light electron (-chi) and heavy three-quark proton on the four links",
+            meaning="Found (run 2325): the electron and the proton walking on one net at their own rates t = 1/(2m), meeting by light.exchange, are at zero total momentum exactly one walker in their relative place with rate t_e + t_p, because the eight links come in opposite pairs; the full two-body walk's ground level equals that walker's to 1e-15. The ratio m_p/m_e stays put in (mass_ratio_mp_me)",
+            kind="found",
+            used_by=("matter.twobody.recoil_factor", "matter.atom.net_atom", "matter.hydrogen.MinimalAtom"),
+            found_by="test_twobody.test_the_two_body_walk_is_one_walker_with_the_reduced_mass",
         ),
         Setting(
             name="law_geodesic_metric",

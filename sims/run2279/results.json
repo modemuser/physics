@@ -1,0 +1,103 @@
+{
+  "census": {
+    "five_places": {
+      "count": 5,
+      "lit": 5,
+      "dark": 0,
+      "YT3Q_counts": {
+        "(Y=1, T3=0, Q=1)": 5
+      }
+    },
+    "neg_five_places": {
+      "count": 5,
+      "lit": 5,
+      "dark": 0,
+      "YT3Q_counts": {
+        "(Y=-1, T3=0, Q=-1)": 5
+      }
+    },
+    "movers": {
+      "count": 20,
+      "lit": 0,
+      "dark": 20,
+      "YT3Q_counts": {
+        "(Y=0, T3=0, Q=0)": 20
+      }
+    },
+    "changer_U2": {
+      "count": 1,
+      "lit": 1,
+      "dark": 0,
+      "YT3Q_counts": {
+        "(Y=0, T3=1, Q=1)": 1
+      }
+    },
+    "neg_changer": {
+      "count": 1,
+      "lit": 1,
+      "dark": 0,
+      "YT3Q_counts": {
+        "(Y=0, T3=-1, Q=-1)": 1
+      }
+    },
+    "proton_like": {
+      "count": 10,
+      "lit": 10,
+      "dark": 0,
+      "YT3Q_counts": {
+        "(Y=1/2, T3=1/2, Q=1)": 10
+      }
+    },
+    "neutron_like": {
+      "count": 10,
+      "lit": 0,
+      "dark": 10,
+      "YT3Q_counts": {
+        "(Y=1/2, T3=-1/2, Q=0)": 10
+      }
+    },
+    "electron_like": {
+      "count": 10,
+      "lit": 10,
+      "dark": 0,
+      "YT3Q_counts": {
+        "(Y=-1/2, T3=-1/2, Q=-1)": 10
+      }
+    },
+    "neutrino_like": {
+      "count": 10,
+      "lit": 0,
+      "dark": 10,
+      "YT3Q_counts": {
+        "(Y=-1/2, T3=1/2, Q=0)": 10
+      }
+    }
+  },
+  "closed_four_count": 30,
+  "closed_four_total_charges": {
+    "2": 30
+  },
+  "diagonal_light_pairs": {
+    "state_changes_among_closed_fours": 0,
+    "nonzero_couplings_across_30x6_pairs": 180
+  },
+  "single_light_ends": {
+    "root_hits_across_30x4x12": 480,
+    "closed_four_to_closed_four": 0,
+    "reaction_counts": {
+      "neutron + +u2 -> proton": 60,
+      "neutron + neg_place -> other(Q=-1)": 180,
+      "proton + -u2 -> neutron": 60,
+      "proton + neg_place -> other(Q=0)": 180
+    }
+  },
+  "glued_pairs_movers": {
+    "chi_u2_root_count": 0,
+    "single_member_f4_to_f4": 0,
+    "distinct_ordered_f4_pairs": 0,
+    "same_place_transitions": 0,
+    "place_changing_transitions": 0,
+    "two_member_simultaneous_m_and_neg_m_f4_to_f4": 120
+  },
+  "energy_carrier_note": "Inside one E8, diagonal light pairs leave every closed four unchanged (0 transitions), single light ends +-u2 swap proton <-> neutron (breaking 2p+2n balance, 0 closed-four transitions), single-member mover shifts r -> r + m give 0 closed-four transitions (summed root 2 h_i cannot shift by one mover), and only two-member opposite mover swaps (r1 + m, r2 - m) map closed fours to closed fours (120 transitions, same place), with every mover carrying Q = Y = T3 = 0 (dark). A charged gamma (Qdir = (1/6) sum chi_i + (1/2) u2) carries energy away only via a stack-level shift k delta = -k n_1 on E12's null links (CRY-1932), not by an E8 root transition alone."
+}

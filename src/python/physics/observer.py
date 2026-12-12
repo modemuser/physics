@@ -73,3 +73,54 @@ def stretch(n: int) -> float:
 def after_turns(k: float, n: int = 12) -> Observer:
     """Counts along the Coxeter boost's two light-like directions after k turns: E : Q = 1 : lambda_n^(2k)."""
     return Observer(k * math.log(stretch(n)))
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# The counts from the structure (run 2303). E_n's Coxeter element T is a boost on a (1,1) plane spanned by null v+
+# (T v+ = lambda v+) and v- (T v- = v-/lambda), <v+, v-> = -1 (run 1763). Any vector x has light-cone counts
+#     Q(x) = -<x, v->,  E(x) = -<x, v+>,   x_plane = Q v+ + E v-,  <x_plane, x_plane> = -2 Q E,
+# and since T keeps the form, Q(T^k x) = lambda^k Q(x), E(T^k x) = lambda^-k E(x). The observer's time is
+# w = sum of the null links (spacetime.observer_time): its two counts fix the starting depth y0 = (1/2) ln(Q/E).
+
+def _coxeter(n: int, order: tuple[int, ...] | None = None):
+    import numpy as np
+    from .spacetime import cartan
+    G = np.array(cartan(n), dtype=float)
+    T = np.eye(n)
+    for i in (order if order is not None else tuple(range(n))):
+        S = np.eye(n); S[i, :] -= G[i, :]          # s_i x = x - <x, a_i> a_i  (column vectors in root coordinates)
+        T = T @ S
+    return G, T
+
+
+def boost_plane(n: int = 12, order: tuple[int, ...] | None = None):
+    """(lambda, v+, v-, G) with v+- null, <v+, v-> = -1, oriented so that the observer's time has positive counts."""
+    import numpy as np
+    from .spacetime import observer_time
+    G, T = _coxeter(n, order)
+    ev, V = np.linalg.eig(T)
+    i_up, i_dn = int(np.argmax(abs(ev))), int(np.argmin(abs(ev)))
+    lam = float(ev[i_up].real)
+    vp, vm = V[:, i_up].real.copy(), V[:, i_dn].real.copy()
+    w = np.array(observer_time(n)[0], dtype=float)
+    if w @ G @ vp > 0: vp = -vp
+    if w @ G @ vm > 0: vm = -vm
+    s = -(vp @ G @ vm)                                # > 0 once both face w's way
+    vp, vm = vp / np.sqrt(s), vm / np.sqrt(s)
+    return lam, vp, vm, G
+
+
+def counts_of(x, n: int = 12, order: tuple[int, ...] | None = None) -> tuple[float, float]:
+    """(Q, E) = (-<x, v->, -<x, v+>), the light-cone counts of x in the boost plane."""
+    import numpy as np
+    lam, vp, vm, G = boost_plane(n, order)
+    x = np.asarray(x, dtype=float)
+    return float(-(x @ G @ vm)), float(-(x @ G @ vp))
+
+
+def structural_observer(n: int = 12, k: float = 0, order: tuple[int, ...] | None = None) -> Observer:
+    """The observer whose counts are its own time's light-cone counts, after k turns: y = y0 + k ln lambda_n."""
+    from .spacetime import observer_time
+    lam = boost_plane(n, order)[0]
+    Q, E = counts_of(observer_time(n)[0], n, order)
+    return Observer(0.5 * math.log(Q / E) + k * math.log(lam))

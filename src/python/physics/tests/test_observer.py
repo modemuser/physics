@@ -25,6 +25,23 @@ def test_thirds_and_turns() -> None:
     assert abs(o.count_ratio - lam ** 60) / lam ** 60 < 1e-9 and abs(o.y - 30 * math.log(lam)) < 1e-12
 
 
+
+def test_counts_from_the_structure() -> None:
+    import numpy as np
+    from ..spacetime import observer_time
+    for n in (10, 12, 13):
+        lam, vp, vm, G = OB.boost_plane(n)
+        assert abs(vp @ G @ vp) < 1e-12 and abs(vm @ G @ vm) < 1e-12 and abs(vp @ G @ vm + 1) < 1e-12
+        _, T = OB._coxeter(n)
+        w = np.array(observer_time(n)[0], float)
+        Q, E = OB.counts_of(w, n); Q1, E1 = OB.counts_of(T @ w, n)
+        assert Q > 0 and E > 0 and abs(Q1 / Q - lam) < 1e-10 and abs(E1 / E - 1 / lam) < 1e-10
+        assert float(w @ G @ w) + 2 * Q * E > 0                    # the rest of w is space-like
+    o, r = OB.structural_observer(12), OB.structural_observer(12, 0, tuple(reversed(range(12))))
+    assert abs(o.y + r.y) < 1e-10                                   # the reversed turn swaps the two counts
+    assert abs(OB.structural_observer(12, 30).y - o.y - 30 * math.log(OB.stretch(12))) < 1e-10
+
+
 if __name__ == "__main__":
-    for name in ("test_depth_shares_counts_agree", "test_thirds_and_turns"):
+    for name in ("test_depth_shares_counts_agree", "test_thirds_and_turns", "test_counts_from_the_structure"):
         globals()[name](); print("ok", name)

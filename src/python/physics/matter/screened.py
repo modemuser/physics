@@ -83,7 +83,7 @@ def _neg_count(base: np.ndarray, wgt: np.ndarray, lam: np.ndarray, h: float) -> 
 
 
 @lru_cache(maxsize=4)
-def thresholds(l_max: int = 3, per_l: int = 6, h: float = 0.004) -> tuple[tuple[float, int, int], ...]:
+def thresholds(l_max: int = 3, per_l: int = 8, h: float = 0.004) -> tuple[tuple[float, int, int], ...]:
     """(Z_c, n, l) for each subshell, sorted by Z_c: the Z past which (n, l) is bound in the neutral atom's field."""
     t = np.arange(-14.0, 18.0, h)[1:]
     wgt = np.exp(t) * chi(np.exp(t))
@@ -100,6 +100,6 @@ def thresholds(l_max: int = 3, per_l: int = 6, h: float = 0.004) -> tuple[tuple[
     return tuple(sorted(out))
 
 
-def fill_order(l_max: int = 3, per_l: int = 6) -> tuple[tuple[str, int], ...]:
+def fill_order(l_max: int = 3, per_l: int = 8) -> tuple[tuple[str, int], ...]:
     """(subshell, number of places) in the order the thresholds are crossed."""
     return tuple((f"{n}{LETTERS[l]}", 2 * l + 1) for _, n, l in thresholds(l_max, per_l))

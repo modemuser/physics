@@ -7,6 +7,11 @@ from fractions import Fraction
 from physics.matter import valence as V
 from physics.quantum import fermions
 
+TEXTBOOK_ORDER: tuple[str, ...] = ("1s", "2s", "2p", "3s", "3p", "4s", "3d", "4p", "5s", "4d", "5p", "6s", "4f", "5d",
+                                   "6p", "7s", "5f", "6d", "7p")
+"""The filling order as textbooks list it (Madelung's: n + l, then n). Kept here as the target the package's built
+order must meet (it was matter.valence's typed list until run 2336)."""
+
 
 def test_hydrogens_charge_reaches_out_only_over_its_cloud() -> None:
     """The charge inside rho a (a from the state's own <r> = 3a/2): most of it near the centre, 0.3 per cent at 6 a."""
@@ -35,13 +40,12 @@ def test_two_hydrogens_close_one_place_as_the_even_singlet() -> None:
 
 def test_the_order_builds_itself() -> None:
     """Run 2336: no list. The neutral atom's screened field (chi'(0) = -1.58807) binds the subshells as Z grows in
-    Madelung's order, (n + l, then n), with no inversion among the first 19; the d level first binds past Z = 25.97."""
+    the textbook order (TEXTBOOK_ORDER) through 7p; the d level first binds past Z = 25.97."""
     from physics.matter import screened
     assert abs(screened.chi_slope_at_zero() + 1.588071) < 1e-5
     th = screened.thresholds()
-    nl = [(n, l) for _, n, l in th][:19]
-    assert nl == sorted(nl, key=lambda p: (p[0] + p[1], p[0]))
-    assert [o for o, _ in V.fill_order()][:8] == ["1s", "2s", "2p", "3s", "3p", "4s", "3d", "4p"]
+    built = [o for o, _ in V.fill_order()]
+    assert built[:len(TEXTBOOK_ORDER)] == list(TEXTBOOK_ORDER), built
     assert 25.9 < [z for z, n, l in th if (n, l) == (3, 2)][0] < 26.1
 
 

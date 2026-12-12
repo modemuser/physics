@@ -1,6 +1,5 @@
 # Run 2335: let the protons go
-Tom: "you placed 2 protons and held them at the distance R apart. Did you ever let go? Because it needs to be stable
-without being held." In run 2334 they were held: E(R) is the electrons' energy at fixed R. A minimum is a place with no
+The question: the protons were held at each R; a molecule must be stable without being held. In run 2334 they were held: E(R) is the electrons' energy at fixed R. A minimum is a place with no
 force, -dE/dR = 0, and a pull back from both sides; it is not yet stability. Let go, the protons move with their mass,
 and in quantum mechanics they cannot rest at the bottom: the molecule holds only if its lowest vibration fits in the well.
 ## Searched

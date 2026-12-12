@@ -1,5 +1,5 @@
 # Run 2336: the list goes; the filling order builds itself
-Tom: "the list needs to go, and the list needs to build itself." matter.valence filled levels from a typed list
+The aim: no typed list; the order must build itself. matter.valence filled levels from a typed list
 (FILL_ORDER, Madelung's), put in.
 ## Searched
 registry 'Madelung order', 'aufbau fill order', 'screened atom levels' (none by those words); CRY-2000 (run 2199): the

@@ -37,3 +37,6 @@ is the open question now; the thirds give (8/9) c, not a small mass.
 A consequence to keep in sight, not a test yet: (c) says that if a boost adds to the depth, the light mass shifts at
 first order by -2u eta. A mass measured the same in every lab frame needs u = 0 there, or a depth that a boost does not
 add to (a scalar of the observer, not its speed against the wall).
+
+## Note (12 Dec, run 2310)
+This run used the old labels (the electron's four copies, Higgs_10_6). In the one label set (particles) no zero mode of the day is lifted by the two-carrier; the constant c^2 = 242/5 is retired. The interval law m = c (1 - u^2) stays as a tool with c given.

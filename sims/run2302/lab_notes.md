@@ -26,3 +26,6 @@ y = 6.96, m ~ 3.6e-6 c; a frame (120) y = 27.8; at the ladder's top ln lambda ->
 - Guide only, units not fixed: at E12 a frame gives m = c x 2.6e-24 = 1.8e-23 (in units where the day's corner mass is
   of order one); the electron over the Planck mass is 4.2e-23. Not a result.
 - The tilt (0.148) and one turn of E10 (0.161) are near but not equal; not pursued.
+
+## Note (12 Dec, run 2310)
+This run used the old labels (the electron's four copies, Higgs_10_6). In the one label set (particles) no zero mode of the day is lifted by the two-carrier; the constant c^2 = 242/5 is retired. The interval law m = c (1 - u^2) stays as a tool with c given.

@@ -3,7 +3,7 @@
 An observer is fixed by its two counts E (empty ticks) and Q (ticks with a bit), or equally by
     alpha = E/B, omega = Q/B, u = omega - alpha = tanh y   (y the depth on the lens, the Mercator row),
     interval 1 - u^2 = 4 alpha omega = N psi^2,   angle per tick alpha omega (BOT-126),
-    light mass  m = c (1 - u^2),  c^2 = 242/5   (membrane.light_state; first order in sech^2 y).
+    light mass  m = c (1 - u^2) for a state the two-carrier lifts at first order (c given; c^2 = 242/5 was the old labels').
 What fixes the counts is open. Candidates carried here (run 2302): the thirds (u = 1/3, BOT-119); the E12 tilt
 (u = 0.14837, run 1766, a cited number, not recomputed here); and the Coxeter boost of E_n (run 1763, CRY-781): each
 turn above E9 stretches one light-like direction by lambda_n and shrinks the other, so counts read along the two
@@ -16,7 +16,6 @@ import math
 from dataclasses import dataclass
 from fractions import Fraction
 
-from .membrane import LIGHT_MASS_C2
 from .tower_numbers import spectral
 
 THIRDS_U = Fraction(1, 3)          # BOT-119, BOT-126: shares 1/3, 2/3
@@ -52,7 +51,7 @@ class Observer:
     def count_ratio(self) -> float:
         return math.exp(2 * self.y)                    # Q / E = omega / alpha
 
-    def light_mass(self, c2: Fraction = LIGHT_MASS_C2) -> float:
+    def light_mass(self, c2: Fraction) -> float:
         return math.sqrt(c2) * self.interval
 
 
@@ -289,11 +288,11 @@ def copy_walk_variance(drifts: list[int], days: int = 200, walkers: int = 2000, 
 
 # ---------------------------------------------------------------------------------------------------------------
 # The drift is a conserved charge (run 2309): f(r) = <r, b> is linear, so it adds at every meeting of three roots
-# (all 2240 vertices). In the tick's frame (labels.tick_frame_label) it is hypercharge exactly: f = -6 Y on all 240
+# (all 2240 vertices). In the one label set (particles, the tick's frame) it is hypercharge exactly: f = -6 Y on all 240
 # roots; the now (f = 0) is Y = 0. In the old labels b = -3 h_T3 - 3 h_Y - 2 h_c1 - 2 h_c2 + b_rest, <b_rest, b_rest> = 10
 # of <b, b> = 30: there the drift reaches into colour and into the copies (one frame a day per copy).
 
 def drift_as_hypercharge(root) -> Fraction:
-    """-f/6: the hypercharge the day's drift reads, equal to tick_frame_label(root).Y (tested)."""
+    """-f/6: the hypercharge the day's drift reads, equal to particles.particle(root).Y (tested)."""
     from .tick import day_sum
     return Fraction(-day_sum(root), 6)

@@ -53,3 +53,6 @@ the observer 111 ticks of E12 deep.
   P_d = (1/30) sum_t c_d(t) W^t is the demodulation as a Fourier sum. The closest match is the radio: the focus acts as
   a receiver tuned by depth, which decides which carrier passes. "Modem" stays the papers' word for the whole device,
   with modulation, demodulation and projection.
+
+## Note (12 Dec, run 2310)
+This run used the old labels (the electron's four copies, Higgs_10_6). In the one label set (particles) no zero mode of the day is lifted by the two-carrier; the constant c^2 = 242/5 is retired. The interval law m = c (1 - u^2) stays as a tool with c given.

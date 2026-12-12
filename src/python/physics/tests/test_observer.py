@@ -4,7 +4,7 @@ from __future__ import annotations
 import math
 from fractions import Fraction
 
-from .. import hinge, membrane, observer as OB
+from .. import hinge, membrane, observer as OB, particles
 
 
 def test_depth_shares_counts_agree() -> None:
@@ -13,12 +13,12 @@ def test_depth_shares_counts_agree() -> None:
         assert abs(o.u - float(h.u)) < 1e-12 and abs(o.alpha - float(h.alpha)) < 1e-12
         assert abs(o.interval - float(h.interval)) < 1e-12 and abs(o.count_ratio - Q / E) < 1e-9
         assert abs(o.angle_per_tick - float(h.alpha * h.omega)) < 1e-12
-        assert abs(o.light_mass() - membrane.light_mass_from_counts(E, Q)) < 1e-12
+        assert abs(o.light_mass(Fraction(2)) - membrane.light_mass_from_counts(E, Q, Fraction(2))) < 1e-12
 
 
 def test_thirds_and_turns() -> None:
     t = OB.from_u(OB.THIRDS_U)
-    assert abs(t.angle_per_tick - 2 / 9) < 1e-12 and abs(t.light_mass() - 8 / 9 * math.sqrt(242 / 5)) < 1e-12
+    assert abs(t.angle_per_tick - 2 / 9) < 1e-12 and abs(t.light_mass(Fraction(2)) - 8 / 9 * math.sqrt(2)) < 1e-12
     lam = OB.stretch(12)
     assert abs(lam - 1.2612309611) < 1e-9
     o = OB.after_turns(30, 12)
@@ -104,12 +104,11 @@ def test_brownian_from_a_daily_draw() -> None:
 
 def test_drift_is_a_conserved_charge_hypercharge_in_the_ticks_frame() -> None:
     from ..e8 import ROOTS
-    from ..labels import tick_frame_label
     from .. import vertices, tick as TK
     f = {r: TK.day_sum(r) for r in ROOTS}
     assert all(f[a] + f[b] + f[c] == 0 for a, b, c in vertices.triples())
-    assert all(OB.drift_as_hypercharge(r) == tick_frame_label(r).Y for r in ROOTS)
-    assert {r for r in ROOTS if f[r] == 0} == {r for r in ROOTS if tick_frame_label(r).Y == 0}
+    assert all(OB.drift_as_hypercharge(r) == particles.particle(r).Y for r in ROOTS)
+    assert {r for r in ROOTS if f[r] == 0} == {r for r in ROOTS if particles.particle(r).Y == 0}
 
 
 if __name__ == "__main__":

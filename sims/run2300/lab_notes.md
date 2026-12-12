@@ -24,3 +24,6 @@ ln(E/E0), the light mass would fall as E^-2 with the probe's energy: far faster 
   alpha -> 0): the light mass then measures the observer's share of empty ticks, alpha. An observer near the parallel
   view (all ticks carrying a bit) sees the light state light. Lead: the depth is the observer's alpha, not a scale.
 - Guide only: lambda_12^-222 would need y = 111 ln lambda_12 = 25.8.
+
+## Note (12 Dec, run 2310)
+This run used the old labels (the electron's four copies, Higgs_10_6). In the one label set (particles) no zero mode of the day is lifted by the two-carrier; the constant c^2 = 242/5 is retired. The interval law m = c (1 - u^2) stays as a tool with c given.

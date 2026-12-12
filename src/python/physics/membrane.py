@@ -257,29 +257,47 @@ def light_state(D1: NDArray[np.int64], D2: NDArray[np.int64]) -> tuple[list[Frac
     return v, w, num * num / (sum(x * x for x in w) * sum(x * x for x in v))
 
 
-LIGHT_MASS_C2 = Fraction(242, 5)   # c^2 for the electron's copies, old labels (checked by light_state in the tests)
+# c^2 = 242/5 was the electron's copies in the old labels (runs 2299-2301). Retired 12 Dec with the old labels: in the one
+# label set (particles) no table has a zero mode of the day that the two-carrier lifts; the day's zero modes stay zero
+# under every carrier (run 2310, test_zero_modes_in_the_one_label_set). The interval law below takes c explicitly.
 
 
-def light_mass(u: float | Fraction, c2: Fraction = LIGHT_MASS_C2) -> float:
+def light_mass(u: float | Fraction, c2: Fraction) -> float:
     """m_light = c (1 - u^2), u = tanh y the observer's depth on the lens (first order in sech^2 y)."""
     return float(c2) ** 0.5 * float(1 - Fraction(u) * Fraction(u)) if isinstance(u, Fraction) else float(c2) ** 0.5 * (1 - u * u)
 
 
-def light_mass_squared_from_shares(alpha: Fraction, omega: Fraction, c2: Fraction = LIGHT_MASS_C2) -> Fraction:
+def light_mass_squared_from_shares(alpha: Fraction, omega: Fraction, c2: Fraction) -> Fraction:
     """Exact: m_light^2 = c^2 (4 alpha omega)^2, the observer's shares (alpha + omega = 1)."""
     if alpha + omega != 1:
         raise ValueError("shares must add to one")
     return c2 * (4 * alpha * omega) ** 2
 
 
-def light_mass_from_counts(E: int, Q: int, c2: Fraction = LIGHT_MASS_C2) -> float:
+def light_mass_from_counts(E: int, Q: int, c2: Fraction) -> float:
     """m_light from the modem's two counts: c times hinge.from_counts(E, Q).interval."""
     from .hinge import from_counts
     return float(c2) ** 0.5 * float(from_counts(E, Q).interval)
 
 
-def light_mass_in_field(M: Fraction, rho: Fraction, c2: Fraction = LIGHT_MASS_C2) -> float:
+def light_mass_in_field(M: Fraction, rho: Fraction, c2: Fraction) -> float:
     """m_light at isotropic radius rho of a mass M, the observer's shares there (gravity.shares, u = M/(2 rho))."""
     from .gravity import shares
     a, w = shares(Fraction(M), Fraction(rho))
     return float(light_mass_squared_from_shares(a, w, c2)) ** 0.5
+
+
+
+def zero_modes(days: dict[int, NDArray], tol: float = 1e-9) -> dict[str, object]:
+    """The day's zero modes of a table and what each carrier does on them: {'rank', 'left', 'right', 'lift': {d: s}}.
+    A light state of the focus needs a zero mode on both sides that some carrier lifts (singular values s > 0)."""
+    D1 = np.asarray(days[1], dtype=float)
+    U, s, Vt = np.linalg.svd(D1)
+    r = int(np.sum(s > tol))
+    kR, kL = Vt[r:].T, U[:, r:]
+    lift = {}
+    if kR.shape[1] and kL.shape[1]:
+        for d, D in days.items():
+            if d != 1:
+                lift[d] = np.linalg.svd(kL.T @ np.asarray(D, dtype=float) @ kR, compute_uv=False)
+    return {"rank": r, "left": kR.shape[1], "right": kL.shape[1], "lift": lift}

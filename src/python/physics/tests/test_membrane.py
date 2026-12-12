@@ -7,9 +7,8 @@ from fractions import Fraction
 
 import numpy as np
 
-from .. import feynman, membrane
+from .. import feynman, membrane, particles
 from ..e8 import ROOTS
-from ..labels import tick_frame_label
 from ..tick import day_sum, rings
 
 SLOW: list[str] = ["test_carrier_days_add_up", "test_observer_limits", "test_focus_limits"]
@@ -38,7 +37,7 @@ def test_period_is_ring_length() -> None:
 
 
 def test_carrier_days_add_up() -> None:
-    vac = [r for r in ROOTS if tick_frame_label(r).kind in ("L", "Lbar") and tick_frame_label(r).charge == 0]
+    vac = [p.root for p in particles.all_particles() if p.name in ("L", "Lbar") and p.charge == 0]
     M = feynman.corner_matrix(vac, True)
     perm = feynman.tick_perm()
     total = sum((membrane.carrier_day(M, perm, d) for d in membrane.DIVISORS_30), np.zeros_like(M))
@@ -52,7 +51,7 @@ def test_fisheye_rest_and_edge() -> None:
 
 
 def test_observer_limits() -> None:
-    vac = [r for r in ROOTS if tick_frame_label(r).kind in ("L", "Lbar") and tick_frame_label(r).charge == 0]
+    vac = [p.root for p in particles.all_particles() if p.name in ("L", "Lbar") and p.charge == 0]
     corners = {h: feynman.corner_matrix([h], True) for h in vac}
     perm = feynman.tick_perm()
     M = sum((m for m in corners.values()), np.zeros((240, 240), dtype=np.int64))
@@ -68,7 +67,7 @@ def test_lowest_harmonics_are_twice_the_carrier() -> None:
 
 
 def test_focus_limits() -> None:
-    vac = [r for r in ROOTS if tick_frame_label(r).kind in ("L", "Lbar") and tick_frame_label(r).charge == 0]
+    vac = [p.root for p in particles.all_particles() if p.name in ("L", "Lbar") and p.charge == 0]
     M = feynman.corner_matrix(vac, True)
     perm = feynman.tick_perm()
     days = {d: membrane.carrier_day(M, perm, d) for d in membrane.DIVISORS_30}
@@ -84,29 +83,29 @@ def test_observer_depth_is_a_given_setting() -> None:
     assert s.kind == "given" and abs(1 / np.cosh(s.value) ** 2 - 8 / 9) < 1e-12
 
 
-def test_light_state_exact_and_tools() -> None:
+def test_interval_law_tools() -> None:
     from fractions import Fraction as Fr
-    from ..labels import old_label as O
-    from ..hinge import from_counts, alpha_omega_from_u, clock, ruler
-    vac = [r for r in ROOTS if O(r).kind == "Higgs_10_6" and O(r).charge == 0]
-    left = [r for g in (1, 2, 3, 4) for r in ROOTS if O(r).kind == "e" and O(r).generation == g]
-    right = [r for g in (1, 2, 3, 4) for r in ROOTS if O(r).kind == "-e^c" and O(r).generation == -g]
-    M = feynman.corner_matrix(vac, True); perm = feynman.tick_perm()
-    from ..e8 import INDEX
-    ri, ci = [INDEX[b] for b in right], [INDEX[a] for a in left]
-    days = {d: membrane.carrier_day(M, perm, d)[np.ix_(ri, ci)] for d in membrane.DIVISORS_30}
-    v, w, c2 = membrane.light_state(days[1], days[2])
-    assert c2 == membrane.LIGHT_MASS_C2 == Fr(242, 5)
-    assert v[0] == 0 and v[2] == 0 and v[1] == -v[3]            # copies 2 and 4 crosswise
-    for y in (8.0, 10.0):                                        # the full focus agrees to first order
-        s = membrane.observer_masses(days, y)[-1]
-        assert abs(s / membrane.light_mass(float(np.tanh(y))) - 1) < 1e-3
+    from ..hinge import alpha_omega_from_u, clock, ruler
+    c2 = Fr(7, 3)                                                # any c: the law, not a constant
     for u in (Fr(1, 3), Fr(3, 5), Fr(99, 101)):                  # interval = 4 alpha omega = N psi^2
         a, o = alpha_omega_from_u(u)
         assert 1 - u * u == 4 * a * o == clock(u) * ruler(u)
-        assert membrane.light_mass_squared_from_shares(a, o) == c2 * (1 - u * u) ** 2
-    assert abs(membrane.light_mass_from_counts(1, 2) - membrane.light_mass(Fr(1, 3))) < 1e-12
+        assert membrane.light_mass_squared_from_shares(a, o, c2) == c2 * (1 - u * u) ** 2
+    assert abs(membrane.light_mass_from_counts(1, 2, c2) - membrane.light_mass(Fr(1, 3), c2)) < 1e-12
 
+
+def test_zero_modes_in_the_one_label_set() -> None:
+    """Run 2310: the charge -1 leptons (10 L + 5 e), vacuum the neutral L/Lbar and the ring roots: one zero mode of the
+    day, and no carrier lifts it (massless at every depth)."""
+    from .. import particles as P
+    from ..e8 import INDEX
+    ps = P.all_particles()
+    vac = [p.root for p in ps if (p.name in ("L", "Lbar") and p.charge == 0) or p.name == "ring"]
+    S = [INDEX[p.root] for p in ps if (p.name == "L" and p.charge == -1) or p.name == "e"]
+    M = feynman.corner_matrix(vac, True); perm = feynman.tick_perm()
+    z = membrane.zero_modes({d: membrane.carrier_day(M, perm, d)[np.ix_(S, S)] for d in (1, 2, 3, 5)})
+    assert (z["rank"], z["left"], z["right"]) == (14, 1, 1)
+    assert all(np.allclose(s, 0) for s in z["lift"].values())
 
 if __name__ == "__main__":
     for name, f in list(globals().items()):

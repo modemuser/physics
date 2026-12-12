@@ -24,3 +24,8 @@ Demkov-Ostrovsky); nothing on the fish-eye as the modem's lens.
   0: evenly spaced rows above the equator.
 - Guide only: the leptons' log mass gaps ln(m_tau/m_mu) = 2.82, ln(m_mu/m_e) = 5.33 are 5.9 and 11.1 rows of ln phi,
   12.2 and 23.0 ticks of ln lambda_12.
+- One lens, not two (by hand): the sphere's metric in the plane is n^2 (dr^2 + r^2 dpsi^2) with n = 2/(1 + r^2/R^2);
+  in Mercator's rows it is sech^2(y) (dy^2 + dpsi^2), since n r/R = 2 e^-y/(1 + e^-2y) = sech y. So the fish-eye weight
+  4/(1 + r^2)^2 of runs 2288-2289 IS Mercator's sech^2, read in the right variable.
+- SLIP in runs 2288 and 2289: the "Mercator" profile applied sech^2 to the plane's radius r, not to Mercator's row
+  y = -ln(r/R). That second profile was not Mercator's lens; its cliff is an artefact. Withdrawn; the fish-eye rows stand.

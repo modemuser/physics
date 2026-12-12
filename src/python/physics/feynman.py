@@ -83,3 +83,32 @@ def histories(start: Root, M: NDArray[np.int64], n_ticks: int, k_max: int) -> ND
 def returns(start: Root, M: NDArray[np.int64], n_ticks: int, k_max: int) -> NDArray[np.int64]:
     """A[N, k]: amplitude to come back to `start` after N ticks with k corners."""
     return histories(start, M, n_ticks, k_max)[:, :, INDEX[start]]
+
+
+def theta_bits() -> NDArray[np.int64]:
+    """<a, theta> for every root: the level step a line with root a takes on a tick."""
+    from .tick import _THETA_ROW  # pyright: ignore[reportPrivateUsage]
+    return np.array([int(_THETA_ROW @ np.array(r, dtype=np.int64)) for r in ROOTS], dtype=np.int64)
+
+
+def histories_stack(start: Root, M: NDArray[np.int64], n_ticks: int, k_max: int,
+                    span: int = 200) -> NDArray[np.int64]:
+    """amp[k, n + span, b] after n_ticks: histories on E9's stack (root, level), level -= <a, theta> before each tick,
+    a corner with a vacuum root at level 0 keeps the level."""
+    perm, g = tick_perm(), theta_bits()
+    v = np.zeros((k_max + 1, 2 * span + 1, N_ROOTS), dtype=np.int64)
+    v[0, span, INDEX[start]] = 1
+    for _ in range(n_ticks):
+        w = np.zeros_like(v)
+        for step in np.unique(g):
+            idx = np.where(g == step)[0]
+            sh = -int(step)
+            src = v[:, :, idx]
+            if sh >= 0:
+                w[:, sh:, perm[idx]] += src[:, :2 * span + 1 - sh, :]
+            else:
+                w[:, :sh, perm[idx]] += src[:, -sh:, :]
+        new = w.copy()
+        new[1:] += np.einsum("ij,klj->kli", M, w[:-1])
+        v = new
+    return v

@@ -11,10 +11,14 @@ Pure mathematics of the diagrams; no physics read in.
 from __future__ import annotations
 
 import itertools
+from collections import Counter
 from fractions import Fraction
 
 import numpy as np
-from numpy.polynomial import polynomial as P
+from numpy.polynomial import polynomial as P  # type: ignore[import-untyped]
+from numpy.typing import NDArray
+
+FloatArray = NDArray[np.float64]
 
 
 def diagram(n: int) -> list[tuple[int, int]]:
@@ -25,21 +29,22 @@ def diagram(n: int) -> list[tuple[int, int]]:
     return edges
 
 
-def cartan(n: int) -> np.ndarray:
-    A = 2 * np.eye(n)
+def cartan(n: int) -> FloatArray:
+    a_mat = 2.0 * np.eye(n, dtype=np.float64)
     for i, j in diagram(n):
-        A[i, j] = A[j, i] = -1
-    return A
+        a_mat[i, j] = -1.0
+        a_mat[j, i] = -1.0
+    return a_mat
 
 
-def coxeter_element(n: int) -> np.ndarray:
-    A = cartan(n)
-    C = np.eye(n)
+def coxeter_element(n: int) -> FloatArray:
+    a_mat = cartan(n)
+    c_mat = np.eye(n, dtype=np.float64)
     for i in range(n):
-        S = np.eye(n)
-        S[i, :] -= A[i, :]   # s_i(a_j) = a_j - A_ij a_i, acting on row vectors of root coefficients
-        C = C @ S
-    return C
+        s_mat = np.eye(n, dtype=np.float64)
+        s_mat[i, :] -= a_mat[i, :]   # s_i(a_j) = a_j - A_ij a_i, acting on row vectors of root coefficients
+        c_mat = c_mat @ s_mat
+    return c_mat
 
 
 def spectral(n: int) -> tuple[float, float]:
@@ -68,9 +73,12 @@ def _degrees(nodes: tuple[int, ...], n: int) -> list[int] | None:
     arms = sorted((a, b, c))
     if arms[0] == 1 and arms[1] == 1:
         return [2 * k for k in range(1, m)] + [m]          # D_m
-    table = {(1, 2, 2): [2, 5, 6, 8, 9, 12], (1, 2, 3): [2, 6, 8, 10, 12, 14, 18],
-             (1, 2, 4): [2, 8, 12, 14, 18, 20, 24, 30]}
-    return table.get(tuple(arms))
+    table: dict[tuple[int, int, int], list[int]] = {
+        (1, 2, 2): [2, 5, 6, 8, 9, 12],
+        (1, 2, 3): [2, 6, 8, 10, 12, 14, 18],
+        (1, 2, 4): [2, 8, 12, 14, 18, 20, 24, 30],
+    }
+    return table.get((arms[0], arms[1], arms[2]))
 
 
 def _components(T: tuple[int, ...], n: int) -> list[tuple[int, ...]]:
@@ -80,11 +88,12 @@ def _components(T: tuple[int, ...], n: int) -> list[tuple[int, ...]]:
             adj[i].add(j)
             adj[j].add(i)
     seen: set[int] = set()
-    out = []
+    out: list[tuple[int, ...]] = []
     for v in T:
         if v in seen:
             continue
-        stack, comp = [v], []
+        stack: list[int] = [v]
+        comp: list[int] = []
         while stack:
             x = stack.pop()
             if x in seen:
@@ -96,10 +105,10 @@ def _components(T: tuple[int, ...], n: int) -> list[tuple[int, ...]]:
     return out
 
 
-def _poincare(degs: list[int]) -> np.ndarray:
-    p = np.array([1.0])
+def _poincare(degs: list[int]) -> FloatArray:
+    p: FloatArray = np.array([1.0], dtype=np.float64)
     for d in degs:
-        p = P.polymul(p, np.ones(d))
+        p = np.asarray(P.polymul(p, np.ones(d, dtype=np.float64)), dtype=np.float64)
     return p
 
 
@@ -120,28 +129,31 @@ def group_order(n: int) -> int | None:
 
 def growth_rate(n: int) -> float:
     """gamma_n: 1 / (smallest positive zero of 1/W(x)), with 1/W(1/t) = sum over finite parabolics (-1)^|T| / W_T(t)."""
-    from collections import Counter
     terms: Counter[tuple[int, ...]] = Counter()
     for k in range(n + 1):
         for T in itertools.combinations(range(n), k):
             d = parabolic_degrees(T, n)
             if d is not None:
                 terms[tuple(sorted(d))] += (-1) ** k
-    polys = [(c, _poincare(list(d))) for d, c in terms.items() if c]
+    polys: list[tuple[int, FloatArray]] = [(c, _poincare(list(d))) for d, c in terms.items() if c]
 
-    def inv_W(x: np.ndarray) -> np.ndarray:
+    def inv_W(x: FloatArray) -> FloatArray:
         t = 1.0 / x
-        return sum(c / P.polyval(t, p) for c, p in polys)
-    xs = np.linspace(0.5, 0.99999, 20001)
+        acc = np.zeros_like(x, dtype=np.float64)
+        for c, p in polys:
+            acc = acc + float(c) / np.asarray(P.polyval(t, p), dtype=np.float64)
+        return acc
+
+    xs = np.linspace(0.5, 0.99999, 20001, dtype=np.float64)
     v = inv_W(xs)
-    idx = np.where(np.sign(v[:-1]) != np.sign(v[1:]))[0]
-    if len(idx) == 0:
+    idx = [i for i, flag in enumerate(np.sign(v[:-1]) != np.sign(v[1:])) if bool(flag)]
+    if not idx:
         return 1.0
     lo, hi = float(xs[idx[0]]), float(xs[idx[0] + 1])
     for _ in range(100):
-        mid = (lo + hi) / 2
-        if inv_W(np.array([lo]))[0] * inv_W(np.array([mid]))[0] <= 0:
+        mid = (lo + hi) / 2.0
+        if float(inv_W(np.array([lo], dtype=np.float64))[0]) * float(inv_W(np.array([mid], dtype=np.float64))[0]) <= 0.0:
             hi = mid
         else:
             lo = mid
-    return 1.0 / ((lo + hi) / 2)
+    return 1.0 / ((lo + hi) / 2.0)

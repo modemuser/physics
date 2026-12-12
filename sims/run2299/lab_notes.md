@@ -41,3 +41,15 @@ product, while the other states stay at the day's order-one values. It belongs t
 crosswise pair, massless in the day) and only in the old labels. Not reached: the leptons' pattern (the three others
 are 1 : 1.39 : 3.57, the leptons' tau : mu is 16.8); what fixes the depth. Guide only: e^-2y = lambda_12^-222 would put
 the observer 111 ticks of E12 deep.
+
+## Working pictures (readings, not results; moved here from the glossary on 12 Dec)
+- A camera: the steady part as a backlight, Mercator's projection as a collimator, the sub-screens as elements, the
+  observer as the film; a carrier as a wavelength (never the quarks' colour), focusing at its own depth.
+- One job in three kinds of hardware (Tom's side chat): a modem, a lens cascade and a software radio each do a Fourier
+  transform plus a choice of frequencies. Multi-carrier modulation is an inverse transform and demodulation a forward
+  one; a lens maps its front focal plane to the transform on its back focal plane, a cascade chains transforms and an
+  aperture picks frequencies; a software radio does it with retunable filters. A lens works in space, a modem and a radio
+  in time; ours does both (the carriers 2, 3, 5 in time; the sub-screens and the fish-eye in space). Run 2297's
+  P_d = (1/30) sum_t c_d(t) W^t is the demodulation as a Fourier sum. The closest match is the radio: the focus acts as
+  a receiver tuned by depth, which decides which carrier passes. "Modem" stays the papers' word for the whole device,
+  with modulation, demodulation and projection.

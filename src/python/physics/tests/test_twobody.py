@@ -20,8 +20,11 @@ def test_the_two_body_walk_is_one_walker_with_the_reduced_mass() -> None:
 def test_the_recoil_factor_comes_from_the_rates() -> None:
     """m_e/mu = (t_e + t_p)/t_e = 1 + m_e/m_p, the factor matter.atom applies to the Bohr radius."""
     mp = float(config.get("mass_ratio_mp_me"))
-    assert T.recoil_factor(mp) == 1.0 + 1.0 / mp
+    mu = mp * 1.0 / (mp + 1.0)  # the reduced mass in units of m_e, from the textbook definition, not from the rates
+    assert abs(T.recoil_factor(mp) - 1.0 / mu) < 1e-14
     assert T.recoil_factor(1.0) == 2.0
+    # Pinned to the ledger's m_p/m_e: 1 per cent on it moves the factor by 5.4e-6, the tolerance is 1e-8
+    assert abs(T.recoil_factor(mp) - 1.0005446170214876) < 1e-8
 
 
 def main() -> int:

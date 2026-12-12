@@ -57,7 +57,7 @@ _NET: list[tuple[float, int]] = []
 
 def _net() -> list[tuple[float, int]]:
     if not _NET:
-        _NET.extend(atom.net_atom(L=64, a_B=4.0))
+        _NET.extend(atom.net_atom(L=int(config.get("net_box_L")), a_B=4.0))
     return _NET
 
 
@@ -88,9 +88,9 @@ def test_config_cascade_moves_net_atom_and_score():
     assert abs(half_a01 - base_a01) > 0.05, (base_a01, half_a01)
     assert atom.score()[0][4] == base_a01
 
-    kernel_ground = atom.net_atom(L=64, k=8)[0][0]
+    kernel_ground = atom.net_atom(L=int(config.get("net_box_L")), k=8)[0][0]
     with config.override(net_potential='entropic', eps=0.6545):
-        entropic_ground = atom.net_atom(L=64, k=8)[0][0]
+        entropic_ground = atom.net_atom(L=int(config.get("net_box_L")), k=8)[0][0]
     assert abs(entropic_ground - kernel_ground) > 0.1, (kernel_ground, entropic_ground)
 
 
@@ -124,6 +124,25 @@ def test_gap_shell_closures_not_yet_from_the_screen():
     except NotImplementedError:
         return
     raise AssertionError('predicted_closures now answers: compare with MEASURED_CLOSURES and move this up')
+
+
+def test_net_atom_ground_pins_the_put_ins() -> None:
+    """The ground level (in units of E1c) is pinned for the three ways the strength is set; each pin is far inside what a
+    1 per cent change of the put-in moves it, so a changed put-in cannot pass unseen. The values are what the code computes
+    now (not a fit):
+      a_B = None, kernel: g = pi/(tan m a_B) from config (a_B, mass_angle, g); 1% on g moves it by 1.75e-2; pinned to 1e-6.
+      textbook Coulomb with the recoil from config mass_ratio_mp_me; 1% on m_p/m_e moves it by 9e-6; pinned to 1e-7."""
+    e_default = atom.net_atom(L=32, a_B=None, k=3)[0][0]
+    assert abs(e_default - 1.5037829079359732) < 1e-6
+    e_coul = atom.net_atom(L=32, a_B=4.0, k=3, potential="coulomb")[0][0]
+    assert abs(e_coul - 1.5028449619717923) < 1e-7
+    # the ledger's g is read when a_B is not given (and g differs from its default)
+    with config.override(g=1.01 * float(config.get("g"))):
+        e_g = atom.net_atom(L=32, a_B=None, k=3)[0][0]
+    assert abs(e_g - 1.5212880911425009) < 1e-6
+    with config.override(mass_ratio_mp_me=1.01 * float(config.get("mass_ratio_mp_me"))):
+        e_m = atom.net_atom(L=32, a_B=4.0, k=3, potential="coulomb")[0][0]
+    assert 1e-6 < abs(e_m - e_coul) < 1e-4
 
 
 if __name__ == '__main__':

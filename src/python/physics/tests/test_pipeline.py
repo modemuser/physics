@@ -147,6 +147,10 @@ def test_CRY_NEW_19_gravity_base_layer_and_electric_bitstream_force() -> None:
     lv_att = atom.net_atom(L=16, a_B=4.0, k=4, potential="electric", Z=1)
     lv_rep = atom.net_atom(L=16, a_B=4.0, k=4, potential="electric", Z=-1)
     assert lv_att[0][0] > 0.5
+    # pinned to the ledger's electric_coupling: 1 per cent on it moves this level by 4e-3 and V_em(-1, 1, 1) by 8e-3; tolerance 1e-6
+    assert abs(lv_att[0][0] - 1.717667160071139) < 1e-6
+    v_em = information.electric_potential(1.0, -1.0, 1.0)["V_em"]
+    assert abs(v_em + math.pi / 4.0) < 1e-9
     assert lv_rep[0][0] <= 0.0
 
 

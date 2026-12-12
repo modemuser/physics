@@ -82,6 +82,12 @@ claim, a build that checks every proof, pipelines, caches, a site generated from
 it public, the repository nearly wrote itself, because I know how a large project with many contributors has to be laid
 out.
 
+One habit from that work mattered more than the rest. For years I built systems where the description of a system is the system: you write down what should exist, a machine builds it, and checks run all the time to tell you when the running world and its description have drifted apart. Engineers call this infrastructure as code. It changed how I work. Nothing counts until it is written in a form that can be checked, and a change is judged by what it breaks.
+
+Here we do the same with physics. Every idea, every reading, becomes a piece of code with a test. A premise is a setting in one table. When we change it, the tests show what moves. When a test fails, we say so and never adjust it to pass. It is physics as code.
+
+One difference makes it science rather than engineering. In engineering you wrote the target, so you can always deploy to it. Here the running system is the universe. We can read it, through measured results and published laws, but never deploy to it. Those measurements are the checks we did not write ourselves, and they have the last word.
+
 To a physicist this will look like over-engineering to the nth degree. (To a software engineer, physicists' code often
 looks like one-letter variables all the way down.) But it is the reason the work can be checked and carried on by
 others, and above all it is the answer to the obvious worry about AI: machines produce plausible nonsense at speed. So

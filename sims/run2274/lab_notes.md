@@ -96,3 +96,15 @@ Slip: D2's degenerate link (above), found and removed before reading results. Li
 meeting rule (M_t = -1, left turned); D3's frames 0..k-1 along the drift with the right unturned; holons without the
 screen's window (run 2272's shares not applied). Computed exactly; the readings (which definition is a body over k
 frames) are put in. One round: not chased.
+
+## Addendum (coordinator, 12 Dec): the chronon, the electron, the neutrino, two chronons meeting
+Tick's-frame labels (reading A) only; in the old labels the five chi are a u of copy 4 and four roots of the
+"triplet or 10_6" kind, so none of this holds there.
+- chi = e^c (charge +1, day sum -6) and -chi = the right-handed electron (charge -1, day sum +6), for all five chi:
+  the chronon with its opposite is the right-handed electron and its antiparticle. The neutrino is not -chi.
+- Triangle: for the 30 left electrons e_L meeting a chi (product -1), e_L + chi + x = 0 with x always a left
+  neutrino root (kind L, charge 0): left electron, chronon, neutrino close a triangle; the third side is the root with
+  the Higgs's charges (CRY-1575). Likewise nu_L + chi + x = 0 with x a left electron root.
+- Two chronons: chi_i - chi_j is a root for all 20 ordered pairs, every one a neutral singlet (nu^c/singlet): where a
+  chronon meets the opposite of another, a chargeless, colourless weak singlet appears. chi_i + chi_j is not a root.
+- The five chi sum to -b, day sum -30 (CRY-1676).

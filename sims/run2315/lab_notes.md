@@ -62,3 +62,11 @@ nu-ring = ring x L(0). Amplitudes generic (random positive per orbit).
 ## Slip corrected
 Run 2314's line "no massless charged lepton when the ring roots stand" is withdrawn: the full rank came from family
 hops. The electron's mass needs a neutral L standing, in every set. (test_modem docstring corrected.)
+## Lead from Tom (12 Dec, during the run): masses that add up
+"the proton mass is much bigger than the 3 quark masses added up ... we must see the same on the observer side. But I
+feel we will find a much simpler picture where the masses just add up." Published relative: the constituent quark
+model (Gell-Mann, Zweig; De Rujula, Georgi, Glashow 1975): quarks dressed by their gluon cloud weigh about a third of a
+proton each and the masses (and magnetic moments, mu_p/mu_n = -3/2) add up; the current masses (~2, 2, 5 MeV) are what
+the gluons' energy hides. Lead: the machine side may carry constituent masses that add, the observer side the current
+masses plus the field energy. Not tested. Tom also: the electron in hydrogen (uud + e) "would bring more weight to the
+whole" (not yet read into a test).

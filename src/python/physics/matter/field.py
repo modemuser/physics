@@ -95,6 +95,38 @@ def _levels(g: Grid, v: np.ndarray, l: int, k: int, lo: float | None = None) -> 
     return e, w
 
 
+def _refine(g: Grid, v: np.ndarray, l: int, guess: np.ndarray, w0: np.ndarray) -> tuple[np.ndarray, np.ndarray] | None:
+    """Levels near the previous step's: inverse iteration from the old states, Rayleigh quotients, then one Sturm
+    count to check each is still the level it should be (else None, and the caller bisects)."""
+    from scipy.linalg import solve_banded
+    r2 = g.r ** 2
+    diag = 1.0 / g.h ** 2 + 0.5 * (l + 0.5) ** 2 + r2 * v
+    off = -0.5 / g.h ** 2
+    k = len(guess)
+    e = np.empty(k)
+    w = np.empty_like(w0)
+    for j in range(k):
+        x = w0[:, j].copy()
+        sigma = guess[j]
+        for _ in range(3):
+            ab = np.zeros((3, len(diag)))
+            ab[0, 1:] = off
+            ab[1] = diag - sigma * r2
+            ab[2, :-1] = off
+            x = solve_banded((1, 1), ab, r2 * x)
+            x /= np.sqrt(np.sum(r2 * x * x) * g.h)
+            ax = diag * x
+            ax[1:] += off * x[:-1]
+            ax[:-1] += off * x[1:]
+            sigma = float(np.dot(x, ax) / np.dot(x, r2 * x))
+        e[j], w[:, j] = sigma, x
+    tiny = 1e-9 * np.maximum(1.0, np.abs(e))
+    counts = _count_below(diag, r2, off * off, np.concatenate([e - tiny, e + tiny]))
+    if not (np.array_equal(counts[:k], np.arange(k)) and np.array_equal(counts[k:], np.arange(1, k + 1))):
+        return None
+    return e, w
+
+
 def _hartree(g: Grid, n: np.ndarray) -> np.ndarray:
     dq = 4 * np.pi * g.r ** 3 * n * g.h
     q = np.cumsum(dq) - 0.5 * dq
@@ -113,6 +145,7 @@ def solve(z: int, config: dict[str, tuple[float, float]], tol: float = 1e-8, mix
     v_s = [v_nuc.copy(), v_nuc.copy()]
     e_old = 0.0
     eps: dict[tuple[str, int], float] = {}
+    cache: dict[tuple[int, int], tuple[np.ndarray, np.ndarray]] = {}
     for it in range(max_iter):
         new = [np.zeros_like(g.r), np.zeros_like(g.r)]
         eps = {}
@@ -123,7 +156,13 @@ def solve(z: int, config: dict[str, tuple[float, float]], tol: float = 1e-8, mix
                 if not here:
                     continue
                 kmax = max(n - l for n, *_ in here)
-                e, w = _levels(g, v_s[spin], l, kmax)
+                got = None
+                if (spin, l) in cache and cache[(spin, l)][0].shape[0] == kmax:
+                    got = _refine(g, v_s[spin], l, *cache[(spin, l)])
+                if got is None:
+                    got = _levels(g, v_s[spin], l, kmax)
+                e, w = got
+                cache[(spin, l)] = (e, w)
                 for n, _, up, down in here:
                     occ = (up, down)[spin]
                     i = n - l - 1
@@ -144,7 +183,11 @@ def solve(z: int, config: dict[str, tuple[float, float]], tol: float = 1e-8, mix
         if it > 5 and abs(energy - e_old) < tol:
             break
         e_old = energy
-    return {"E": energy, "eps": eps, "iterations": it + 1, "density": n_s, "grid": g}
+    else:
+        if mix > 0.05:   # not settled: start again with gentler mixing (run 2339: Mn 3d6 4s at 0.4)
+            return solve(z, config, tol=tol, mix=mix / 4, max_iter=max_iter * 2, grid=grid)
+        raise RuntimeError(f"Z = {z} {config}: the field did not settle")
+    return {"E": energy, "eps": eps, "iterations": it + 1, "density": n_s, "grid": g, "mix": mix}
 
 
 def energy(z: int, config: dict[str, Any], **kw: Any) -> float:

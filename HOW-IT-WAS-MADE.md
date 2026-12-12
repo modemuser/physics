@@ -45,9 +45,21 @@ and connected dots that were simply out of reach for the agents. The work ran in
 among them a Gemini orchestrator with subagents of its own, all on one machine), and I was the one context that held it
 together and steered.
 
-Two more things came from my side. The first is the path. From the simple picture of counts and ticks I could see where
-it was going, and I watched the path build itself as the machines brought in the pieces from what they know. They
-brought the pieces; they did not see the path. The second is the zoom. The machines can work through every detail, and
+Two more things came from my side, and the first is the one I find hardest to put into words. It is not only that I
+held more of the work in mind than any agent could. Something happened in that holding: a synthesis. The machines
+brought pieces, many of them, from everything they had read. I chose among them. Some fitted at once. Some were clunky,
+and I laid them beside the path as building blocks that might come in handy later, and some did. The machines also
+brought a physicist's reflex, and I fought it regularly: reach for a number, try a fit, look for the physics too
+eagerly, instead of thinking it through with the pieces we already had.
+
+The knowledge in my mind is not a list. It is a loose net, weighted by how much each piece has been trusted, and using
+it changes it. A connection that carries a step gets stronger; one that is never used loosens. The paths that keep
+being walked become the path. None of its stones is screwed down: any one can still be lifted out, and some were. But
+the more a path is used, the harder its stones are to move. The Lean crystal grew the same way. We grew it,
+recrystallised it, and what kept being used set firm. That is how the path was built: not seen once and then followed,
+but laid stone by stone and cemented by walking on it. The machines brought the stones; the walking was mine.
+
+The second is the zoom. The machines can work through every detail, and
 that is a strength, but again and again someone has to step back and ask what we actually want, and there are several
 levels of stepping back. They had to be told to zoom out. People call this kind of pairing a centaur, a human head on a
 machine's body, and for someone with broad, shallow knowledge it works remarkably well.

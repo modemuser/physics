@@ -94,6 +94,20 @@ class Particle:
         """Ring places a root sits on (+) or comes from (-): e.g. (2,) for a 10 at place 2, (0, 3) for a 5b on {0, 3}."""
         return tuple(i for i, v in enumerate(self.ring) if v)
 
+    @property
+    def grade(self) -> int:
+        """E8's Z5 grading by E8 > SU(5) x SU(5): g = 2 (sum of the force weight) mod 5, written in -2..2.
+        0 on the gauge roots and the ring; -1, -2 on one family's sixteen kinds (Q, u^c, e^c | d^c, L); +1, +2 on
+        their conjugates."""
+        g = (2 * sum(self.force)) % 5
+        return g - 5 if g > 2 else g
+
+    @property
+    def hand(self) -> int:
+        """+1 left (the sixteen: Q, u^c, e^c, d^c, L), -1 right (their conjugates), 0 for the self-conjugate roots
+        (gluon, W, X, ring): minus the sign of the grade. A root and its conjugate have opposite hands."""
+        return -1 if self.grade > 0 else (1 if self.grade < 0 else 0)
+
     def conjugate(self) -> "Particle":
         return particle(tuple(-x for x in self.root))
 

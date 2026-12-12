@@ -121,6 +121,22 @@ def masses_by_mode(D: NDArray[np.complex128], rows: Sequence[P.Particle], cols: 
     return sorted(out, key=lambda m: -m.m)
 
 
+def is_mass(a: P.Particle, b: P.Particle) -> bool:
+    """The rule for which meetings are masses (Tom, 12 Dec, run 2318: "every reading must be code"): a corner that
+    takes a to b is a mass when it joins opposite hands, or two self-conjugate roots (a Majorana mass: only a field
+    that is its own conjugate, like the ring's, can pair with itself); joining one hand to itself it is a family hop
+    (kinetic mixing), not a mass. So e <-> L, d <-> Q, u <-> Q, L(0) <-> ring and ring <-> ring are masses; e -> e,
+    L -> L, Q -> Q at another ring place are hops."""
+    return a.hand != b.hand or a.hand == 0
+
+
+def split(D: NDArray[np.generic], fields: Sequence[P.Particle]) -> tuple[NDArray[np.generic], NDArray[np.generic]]:
+    """The day D on the given fields (rows b, columns a), split by is_mass into (masses, hops): block = masses + hops."""
+    mask = np.array([[is_mass(a, b) for a in fields] for b in fields])
+    B = np.asarray(block(np.asarray(D), fields, fields))
+    return np.where(mask, B, 0), np.where(mask, 0, B)
+
+
 def standing_higgs_corners() -> NDArray[np.int64]:
     """The corners of the neutral L, Lbar with the amplitudes the lifted tick carries (run 2313)."""
     return feynman.standing_corners(standing_higgs())

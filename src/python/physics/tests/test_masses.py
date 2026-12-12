@@ -192,8 +192,29 @@ def test_the_ring_gives_the_neutral_sector_a_seesaw() -> None:
               [*sel(lambda p: p.name == "u"), *sel(lambda p: p.name == "Q" and p.charge == Fr(2, 3))]):
         assert np.linalg.matrix_rank(MS.block(DR, C, C), 1e-8) == len(C)
 
+
+def test_masses_read_by_the_hand() -> None:
+    """Run 2318: read by masses.is_mass, the standing doublet gives only masses and a ring orbit on charged fields
+    only hops, so the charged masses do not depend on the ring's weight G; on the neutral table the ring gives a
+    Majorana mass and the light states fall as 1/G (type I seesaw), except a pair at 15 (2 - sqrt2) that keeps its
+    Dirac mass."""
+    from fractions import Fraction as Fr
+    ps = P.all_particles()
+    R = _six_orbits([p.root for p in ps if p.name == "ring"])
+    DH = MS.day(F.standing_corners(MS.standing_higgs())).real
+    DR = MS.day(F.standing_corners(R[0])).real
+    sel = MS.select
+    charged = [*sel(lambda p: p.name == "e"), *sel(lambda p: p.name == "L" and p.charge == -1)]
+    assert np.allclose(MS.split(DH, charged)[1], 0) and np.allclose(MS.split(DR, charged)[0], 0)
+    sv = lambda D, T: np.sort(np.linalg.svd(MS.split(D, T)[0], compute_uv=False))
+    assert np.allclose(sv(DH, charged), sv(DH + 1000 * DR, charged))
+    T = [*sel(lambda p: p.name == "L" and p.charge == 0), *sel(lambda p: p.name == "ring")]
+    a, b = sv(DH + 100 * DR, T), sv(DH + 1000 * DR, T)
+    assert np.allclose(a[:2], 0) and np.allclose(a[2:6] / b[2:6], 10, rtol=1e-3)
+    assert np.allclose(b[6:8], 15 * (2 - math.sqrt(2)))
+
 if __name__ == "__main__":
     for n in ("test_the_tick_moves_the_ring_by_one_and_keeps_names", "test_electron_masses_are_the_ring_modes",
               "test_every_carrier_keeps_the_ring_modes_and_the_lens_only_scales", "test_the_tick_lifted_to_the_signs",
-              "test_lifted_masses_closed_form_and_su5_relation", "test_two_standing_doublets", "test_one_doublet_gives_every_mass", "test_the_ring_gives_the_neutral_sector_a_seesaw"):
+              "test_lifted_masses_closed_form_and_su5_relation", "test_two_standing_doublets", "test_one_doublet_gives_every_mass", "test_the_ring_gives_the_neutral_sector_a_seesaw", "test_masses_read_by_the_hand"):
         globals()[n](); print("ok", n)

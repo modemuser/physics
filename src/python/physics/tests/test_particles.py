@@ -40,7 +40,18 @@ def test_one_family_of_the_ring() -> None:
         assert Counter(p.name for p in P.all_particles() if p.places == (a,) and sum(p.ring) == 1) == {"Q": 6, "u^c": 3, "e^c": 1}
 
 
+
+def test_hand_from_the_z5_grading() -> None:
+    """Run 2318: E8's Z5 grading by SU(5) x SU(5), g = 2 sum(force) mod 5, gives the hand: the sixteen kinds of one
+    family (Q, u^c, e^c at g = -1; d^c, L at -2) are left, their conjugates right, the gauge roots and the ring 0."""
+    from .. import particles as P
+    left = {"Q", "u^c", "e^c", "d^c", "L"}
+    for p in P.all_particles():
+        want = 1 if p.name in left else (-1 if p.name in P.CONJUGATE else 0)
+        assert p.hand == want and p.conjugate().hand == -p.hand
+    assert sum(p.hand == 1 for p in P.all_particles()) == 100
+
 if __name__ == "__main__":
     for n in ("test_every_root_has_a_name_and_the_counts_are_su5_x_su5", "test_charges_textbook_and_the_drift",
-              "test_one_family_of_the_ring"):
+              "test_one_family_of_the_ring", "test_hand_from_the_z5_grading"):
         globals()[n](); print("ok", n)

@@ -180,3 +180,15 @@ is Bourbaki's. The marks of the highest root are 2, 3, 4, 6, 5, 4, 3, 2 (`Physic
 - The photon band as light (CRY-820), and the BCC lattice Green function at the origin named Watson's integral (a textbook value; the records give the closed form but not the name).
 
 - **the modem** (7 Dec 2026; replaces wall, hinge, membrane in the papers): what stands at E9 between what is counted and what is measured. The one word covers what wall, hinge and membrane each named in part. It is a mathematical device, not a literal one. It has two parts, each read both ways: a *modulation* (the thirty whole bits of a day carried on a steady part and three carriers of period 2, 3 and 5) with its *demodulation* (the bits read back from the wave); and the *projection* of Mercator, $u = \sin\theta = \tanh\varphi$, read up (counts to a rapidity) and down (this projection works in both directions, where a projection usually does not). Older text, records and file names that say wall or hinge (`src/python/physics/hinge.py`, `wall.html`, the key `the-hinge`) mean the modem.
+
+- **the modem as a camera** (12 Dec 2026, working names from the photographic lens; `src/python/physics/membrane.py`,
+  runs 2290-2299). The *backlight*: the tick's steady part (the day vector $b$, a root's brightness $f^2/30$). The three
+  *sub-screens*: the tick's parts of period 2, 3 and 5 (ranks 1, 2, 4), each the day averaged with Ramanujan's sums,
+  $P_d = \tfrac{1}{30}\sum_t c_d(t)W^t$; a root's period is the lcm of the sub-screens it lights (shown, all 240). What
+  was called the screen until 12 Dec (`physics.holonnet`'s screen and hidden planes) is the five-sub-screen. A *beat*:
+  a mixed carrier (6, 10, 15, 30). The *collimator*: Mercator's projection. The *lens*: Maxwell's fish-eye, which is
+  Mercator read through the exponential, $r = R e^{-y}$ (by hand, run 2290). The *focal circle*: the window's edge,
+  $y = 0$. *Depth*: the Mercator row $y$, the observer's rapidity, $\tanh y = u$. *Colour* in the camera's sense is a
+  carrier (a wavelength), never the quarks' colour: each carrier's lowest wave on the lens has $m_d = 2d$ (2, 6, 10;
+  shown in tests) and fades with depth as $\operatorname{sech}^{m_d} y$. The *film*: the observer. Status: names, and
+  where marked, shown; that the modem works like a camera is a reading.

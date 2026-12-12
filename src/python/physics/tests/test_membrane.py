@@ -12,7 +12,7 @@ from ..e8 import ROOTS
 from ..labels import tick_frame_label
 from ..tick import day_sum, rings
 
-SLOW: list[str] = ["test_carrier_days_add_up", "test_observer_limits"]
+SLOW: list[str] = ["test_carrier_days_add_up", "test_observer_limits", "test_focus_limits"]
 
 
 def test_ramanujan_sums() -> None:
@@ -60,6 +60,21 @@ def test_observer_limits() -> None:
     D1 = membrane.carrier_day(M, perm, 1)
     assert np.allclose(membrane.observed_day(corners, perm, lambda h, p: 0.0), D1)
     assert np.allclose(membrane._carrier_day_float(M.astype(float), perm, 5), membrane.carrier_day(M, perm, 5))
+
+
+
+def test_lowest_harmonics_are_twice_the_carrier() -> None:
+    assert {d: membrane.lowest_harmonic(d) for d in (2, 3, 5)} == {2: 2, 3: 6, 5: 10}
+
+
+def test_focus_limits() -> None:
+    vac = [r for r in ROOTS if tick_frame_label(r).kind in ("L", "Lbar") and tick_frame_label(r).charge == 0]
+    M = feynman.corner_matrix(vac, True)
+    perm = feynman.tick_perm()
+    days = {d: membrane.carrier_day(M, perm, d) for d in membrane.DIVISORS_30}
+    m = {2: 2, 3: 6, 5: 10}
+    assert np.allclose(membrane.focused_day(days, 0.0, m), 30 * M)
+    assert np.allclose(membrane.focused_day(days, 40.0, m), days[1])
 
 
 if __name__ == "__main__":

@@ -162,3 +162,50 @@ def _carrier_day_float(M: NDArray[np.float64], perm: NDArray[np.int64], d: int) 
         out += ramanujan(d, t) * M[np.ix_(cur, cur)]
         cur = perm[cur]
     return out
+
+
+# ---- the focus (run 2299) -----------------------------------------------------------------------------------
+def _plane_projectors(d: int) -> list[NDArray[np.float64]]:
+    """The real planes (or line) of carrier d: for 5 the two planes of e^(+-2 pi i/5) and e^(+-4 pi i/5)."""
+    Ws = [Wt.astype(float) for Wt in _powers()]
+    if d == 5:
+        return [sum(2 * np.cos(2 * np.pi * k * t / 5) * Wt for t, Wt in enumerate(Ws)) / DAY for k in (1, 2)]
+    return [np.array([[float(x) for x in row] for row in projector(d)])]
+
+
+def lowest_harmonic(d: int, m_max: int = 60) -> int:
+    """m_d: the smallest m >= 1 with sum over the 240 roots of e^(i m psi) != 0, psi a root's angle on a plane (line)
+    of carrier d; the smallest over the planes of the carrier.  Computed (run 2299)."""
+    G = CARTAN.astype(float)
+    best = m_max
+    for P in _plane_projectors(d):
+        pieces = [P @ np.array(r, dtype=float) for r in ROOTS]
+        pieces = [v for v in pieces if v @ G @ v > 1e-9]
+        e1 = pieces[0] / np.sqrt(pieces[0] @ G @ pieces[0])
+        e2 = None
+        for v in pieces:
+            w = v - (v @ G @ e1) * e1
+            if w @ G @ w > 1e-9:
+                e2 = w / np.sqrt(w @ G @ w)
+                break
+        ang = [np.arctan2(0.0 if e2 is None else float(v @ G @ e2), float(v @ G @ e1)) for v in pieces]
+        for m in range(1, m_max + 1):
+            if abs(sum(np.exp(1j * m * a) for a in ang)) > 1e-6:
+                best = min(best, m)
+                break
+    return best
+
+
+def focus_weight(d: int, y: float, m: dict[int, int] | None = None) -> float:
+    """The amplitude with which an observer at Mercator row y sees carrier d | 30: prod over its carriers p of
+    sech(y)^(m_p); 1 for the steady backlight (d = 1)."""
+    mm = m if m is not None else {p: lowest_harmonic(p) for p in (2, 3, 5)}
+    w = 1.0
+    for p in primes_of(d):
+        w *= (1 / np.cosh(y)) ** mm[p]
+    return w
+
+
+def focused_day(carrier_days: dict[int, NDArray[np.int64]], y: float, m: dict[int, int] | None = None) -> NDArray[np.float64]:
+    """D_obs(y) = sum_{d | 30} focus_weight(d, y) D_d, given the carrier days D_d (carrier_day)."""
+    return sum((focus_weight(d, y, m) * carrier_days[d].astype(float) for d in DIVISORS_30), np.zeros_like(carrier_days[1], dtype=float))

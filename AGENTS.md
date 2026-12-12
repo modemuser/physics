@@ -50,7 +50,7 @@ CI names the built PDFs for a download folder, `Exceptional-Universe-<Level>-<ve
 | Established results (external targets) | the established results on the map, drawn as diamonds; with the named laws in `docs/ESTABLISHED.md` | **`registry/established.json`**: published or measured results, listed before they were tested, each with its `state`, `records` and `runs`; full text in `notes/HOLLOW-DIAMONDS.md` |
 | What is put in | the ledger on the map | records with `status` `put-in` or `adopted` (with `origin`, `sort`, `group`); each section's `putins` in `registry/headlines.json`; the older premises in `docs/PREMISES.md`; numeric settings in `registry/variables.json` |
 | Proofs | `crystal.html` (the Lean tree drawn) | `src/lean/Physics/`, `src/lean/Laws/`, `src/lean/Reached/`, `src/lean/Mixed/`, `src/lean/TopDown/`, `src/lean/Contrib/` (Lean 4, `lakefile.toml`, `lean-toolchain`) |
-| Computations | | `sims/runNNNN/`: a script, `lab_notes.md` (searched first, predictions written before the run, results, failed predictions, limits), and, for most runs, small outputs (`out.txt`, `results.json`) |
+| Computations | | `src/python/physics/` (since Dec 2026 the source of truth: a run adds a module and its tests) and `sims/runNNNN/`: `lab_notes.md` (searched first, predictions written before the run, results, failed predictions, limits), and, for most runs, small outputs (`out.txt`, `results.json`) |
 | Words | | `notes/GLOSSARY.md` (the project's words against standard terms) |
 
 The pages are served by GitHub Pages at https://modemuser.github.io/physics/ (for example
@@ -68,7 +68,7 @@ src/        the physics as programs, one folder a language (the same names in ea
   python/   the package physics (pyproject.toml; installed by requirements.txt): the article's calculations, every quoted number a test (`python -m physics.tests.run_all`)
 paper/      the papers' LaTeX sources and figures
 registry/   the records (registry/results/*.jsonl), the spine's sections (headlines.json), the established results
-sims/       the runs: sims/runNNNN/ with a script and lab_notes.md
+sims/       the runs: sims/runNNNN/ with lab_notes.md and small outputs; the code a run finds lives in src/python/physics/ (CONTRIBUTING.md section 3)
 scripts/    the generators (registry.py map, webbook.py, spine_index.py) and the searches (seen.py)
 tools/      the checks (check.sh and check_*.py), claim.py, claim_pages.py, build_site.sh
 notes/      three notes: GLOSSARY.md, HOLLOW-DIAMONDS.md, two-trees.md

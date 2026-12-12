@@ -25,7 +25,38 @@ new relative to which earlier record.
   `registry/established.json` and in the records that compare with them; `tools/check_forbidden.py` refuses measured
   values in `src/lean/Physics/`.
 
-## 3. Two trees, kept apart by the build
+## 3. Python first, Lean after
+
+The physics is built in the Python package `physics` (`src/python/physics/`) first. Lean comes after, for chosen claims.
+
+**A run is a module.** A run adds or changes a module of the package, with its tests, and keeps its own folder small:
+
+    sims/runNNNN/lab_notes.md    searched first, the put-ins, predictions written before the run, results, failed
+                                 predictions, slips, limits
+    sims/runNNNN/out.txt         what the run printed (small outputs only)
+    src/python/physics/<name>.py the structure the run found: small exact functions, each docstring naming its put-ins
+                                 and the records it reaches
+    src/python/physics/tests/test_<name>.py   each claim an experiment; registered in `run_all.py`
+
+A script in the run folder is the exception: only for what does not fit the package (a scan, a plot, a one-off
+comparison). Then say in the lab notes why it stays there.
+
+**Put-ins in Python, as in Lean.** What a module needs and does not derive is named once, in the module's docstring
+and in the registry (`status: put-in`), never hidden in a constant. A fit or a measured value may guide a run; it is
+never used inside the package to select anything.
+
+**A pull request is ready without Lean** when the package is coherent (one name for one thing, no duplicate
+definitions), every old test passes, the new tests pass, and the models it touches fit at least as well as on `main`.
+
+**Lean, by choice, afterwards,** for:
+1. exact statements a reader cannot check by running code (a cancellation, a count over all cases, a symmetry);
+2. the claims the papers rest on;
+3. a settled result, read a second time by a prover that counts every case;
+4. a named law, made whole when the textbook law is a Lean theorem about the package's objects.
+The Python docstring then cites the Lean theorem by name. Lean is not asked of explorations, fits, numerics, or
+anything still moving.
+
+## 4. Two trees, kept apart by the build
 
 Six Lean libraries in two trees, each a folder of `src/lean/` (the `srcDir` of `lakefile.toml`, so module names start at
 the library: `src/lean/Physics/E8/Basic.lean` is `Physics.E8.Basic`): bottom-up (`Physics`, `Reached`) and top-down (`TopDown`).
@@ -43,7 +74,7 @@ Every registry record carries `direction` (`bottom-up`, `top-down` or `mixed`). 
 derived is a put-in: never an axiom, always a hypothesis of the theorems that use it, with a record of its own
 (`status: put-in`, `origin`, `origin_note`), counted once.
 
-## 4. Quarantine and promotion (`src/lean/Contrib/`)
+## 5. Quarantine and promotion (`src/lean/Contrib/`)
 
 - A pull request from outside touches only `src/lean/Contrib/`, `registry/contrib/` (see its `README.md`) and its own
   `sims/runNNNN/` folder.
@@ -52,7 +83,7 @@ derived is a put-in: never an axiom, always a hypothesis of the theorems that us
   registry.
 - Never weaken a statement, and never add `sorry`, `admit`, `axiom` or `native_decide` to make a build pass.
 
-## 5. Branches and registry ids
+## 6. Branches and registry ids
 
 - `main` receives only finished steps (a proof that builds, or a run with lab notes and its record) that pass
   `./tools/check.sh`.
@@ -64,7 +95,7 @@ derived is a put-in: never an axiom, always a hypothesis of the theorems that us
   that changes their sources. The pages (`one-map.html`, the web papers, `claims/`, ...) are not tracked:
   `tools/build_site.sh` builds them into `site/`, as GitHub Pages serves it, and CI does the same.
 
-## 6. Building
+## 7. Building
 
     tools/get-build.sh            # once: Mathlib prebuilt, and our libraries from the last release if it has them attached
     lake build                    # the six libraries: minutes with our release build (only what changed), hours without it
@@ -76,7 +107,7 @@ derived is a put-in: never an axiom, always a hypothesis of the theorems that us
 copies what the pages link to (figures, PDFs if built) and makes `site/index.html`.
 `site/` is not tracked. Open `site/note.html` or `site/one-map.html` in a browser.
 
-## 7. Gates before pushing or merging to `main`
+## 8. Gates before pushing or merging to `main`
 
     ./tools/check.sh              # everything, with a full Lean build (hours; a large machine)
     ./tools/check.sh --no-build   # everything but the build (seconds), plus a build of the modules you changed
@@ -95,7 +126,7 @@ On GitHub, gates 2 to 5 run on every push and pull request; the Lean build runs 
 hand (see the switch at the top of `.github/workflows/ci.yml`). Report the exact results; never say a check passed
 unless it ran after the last edit.
 
-## 8. Credit
+## 9. Credit
 
 Every contribution is credited: in the git history, on the record of the claim it touches, and in the list of
 contributors in each paper's acknowledgements. Co-authorship of a later version of a paper is offered, by agreement,
@@ -103,6 +134,6 @@ when a contribution carries one of its results (for example a proof that fills a
 objection), with each person's part stated in the usual roles (CRediT). Each released version stands as it was
 released.
 
-## 9. Commits
+## 10. Commits
 
 Plain messages, no attribution trailers. Cite only files that are in the repository.

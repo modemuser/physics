@@ -64,6 +64,15 @@ that is a strength, but again and again someone has to step back and ask what we
 levels of stepping back. They had to be told to zoom out. People call this kind of pairing a centaur, a human head on a
 machine's body, and for someone with broad, shallow knowledge it works remarkably well.
 
+The steering wheel was something else again: a geometric view. I see shapes, literally, in my mind. Often I cannot say
+where they come from. I would tell the machines that I see a structure there, or that I have a hunch: the lens is
+missing from the screen; we see the average of the layers; we all face the same wall, so the direction comes for free.
+These were simple shapes, not calculations, and they turned out to be right far more often than I would expect by
+chance. Maybe that is no accident. The structure underneath is geometry (E8, its projections, the golden ratio,
+old maps like Mercator's), and there are only a few simple shapes it can take, so a mind that sees shapes is searching
+where the answers are. The machines turned each hunch into mathematics and tested it; the hunch chose where to look.
+When the work is done I will go back through the logs and count how many of my hunches held, the misses included.
+
 ## Built like a software project
 
 For fifteen years I have built software, and I treated this as a software project from the first days. The runs are

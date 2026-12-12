@@ -71,11 +71,10 @@ def light_charges_audit() -> dict[str, Any]:
     q_e_right = light.light_charge(e_right)
 
     # Left electron roots in tick's frame (10 roots of kind L with charge -1)
-    from . import labels
-
+    from . import particles
     e_left_roots = [
         r for r in e8.ROOTS
-        if labels.tick_frame_label(r).kind == "L" and labels.tick_frame_label(r).charge == -1
+        if particles.particle(r).name == "L" and particles.particle(r).charge == -1
     ]
     q_e_left = sorted({light.light_charge(r) for r in e_left_roots})
 
@@ -96,7 +95,7 @@ def light_charges_audit() -> dict[str, Any]:
         ys = sorted({light.hypercharge_from_chronons(r) for r in rs})
         t3s = sorted({light.t3_from_w(r) for r in rs})
         qs = sorted({light.light_charge(r) for r in rs})
-        tf_kinds = sorted({labels.tick_frame_label(r).kind for r in rs})
+        tf_kinds = sorted({particles.particle(r).name for r in rs})
         group_summary[str(eo)] = {
             "count": len(rs),
             "Y": [str(v) for v in ys],

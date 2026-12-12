@@ -30,7 +30,7 @@ from numpy.typing import NDArray
 import scipy.sparse as sp_sparse
 import scipy.sparse.linalg as spla
 
-from . import atom, config, e8, labels, pipeline, screen, thread, tick
+from . import atom, config, e8, particles, pipeline, screen, thread, tick
 
 _np_where: Any = getattr(np, "where")
 _np_repeat: Any = getattr(np, "repeat")
@@ -241,8 +241,8 @@ def bitstream_charges() -> dict[str, Any]:
     """Derive q_e and q_p from BitStream carrier modes via pipeline.pipeline_charge [run 2260]."""
     chis = screen.five_chi()
     e_minus = tuple(-x for x in chis[0])
-    u_quarks = [r for r in e8.ROOTS if labels.tick_frame_label(r).kind == "ubar(u)"]
-    d_quarks = [r for r in e8.ROOTS if labels.tick_frame_label(r).kind == "dbar"]
+    u_quarks = [r for r in e8.ROOTS if particles.particle(r).name == "u"]
+    d_quarks = [r for r in e8.ROOTS if particles.particle(r).name == "d"]
     q_e = float(pipeline.pipeline_charge(e_minus))
     q_u = float(pipeline.pipeline_charge(u_quarks[0]))
     q_d = float(pipeline.pipeline_charge(d_quarks[0]))

@@ -24,7 +24,7 @@ from typing import Any, Callable, Sequence
 import numpy as np
 from numpy.typing import NDArray
 
-from .. import e8, labels, screen, tick
+from .. import e8, particles, screen, tick
 
 SLOW: list[str] = []
 
@@ -356,8 +356,8 @@ def test_CRY_NEW_15_fibres_five_chi_and_neutrino_singlets():
     assert len({s for _, s, _ in chi_splits}) == 5
     assert set(screen.fibre_of((-1, -1, -1, 0), 2)) == set(chi)
 
-    # 20 neutrino singlets (tick_frame_label): all 20 have m = 0 and full phase s = r
-    nu_singlets = [r for r in e8.ROOTS if labels.tick_frame_label(r).kind == "nu^c/singlet"]
+    # the 20 ring roots (particles): all 20 have m = 0 and full phase s = r
+    nu_singlets = [r for r in e8.ROOTS if particles.particle(r).name == "ring"]
     assert len(nu_singlets) == 20
     assert set(nu_singlets) == set(screen.movers())
     for r in nu_singlets:

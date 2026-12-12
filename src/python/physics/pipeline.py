@@ -19,7 +19,7 @@ from typing import Any, Sequence
 import numpy as np
 from numpy.typing import NDArray
 
-from . import config, e8, info, labels, quantum, screen, spacetime, tick
+from . import config, e8, info, particles, quantum, screen, spacetime, tick
 
 BORROWED_LAWS: tuple[str, ...] = (
     "law_electric_charges",
@@ -671,7 +671,7 @@ def pipeline_bell_chsh(
     local_factor: bool = False,
 ) -> dict[str, Any]:
     """Run Bell H-010 CHSH through Machine -> BitStream -> Modem -> View."""
-    gluons = [r for r in e8.ROOTS if labels.tick_frame_label(r).kind == "gluon"]
+    gluons = [r for r in e8.ROOTS if particles.particle(r).name == "gluon"]
     r_a, r_b = gluons[0], e8.neg(gluons[1])
     m = Machine()
     m.add_entangled_pair(r_a, r_b)
@@ -751,8 +751,8 @@ def cpt_audit() -> dict[str, Any]:
     # Check C maps each tick-frame label to its antiparticle (opposite Q, Y, T3 and conjugate colour/kind)
     c_antiparticle_matches = 0
     for r in e8.ROOTS:
-        l1 = labels.tick_frame_label(r)
-        l2 = labels.tick_frame_label(e8.neg(r))
+        l1 = particles.particle(r)
+        l2 = particles.particle(e8.neg(r))
         if l1.T3 == -l2.T3 and l1.Y == -l2.Y and l1.charge == -l2.charge:
             c_antiparticle_matches += 1
 
@@ -840,17 +840,17 @@ def pipeline_pair_sign_analysis() -> dict[str, Any]:
     mach = Machine(roots=e8.ROOTS)
     view = Modem().read(mach.emit(30))
     matches_240 = sum(
-        1 for r, ev in zip(e8.ROOTS, view.events) if ev.charge == labels.tick_frame_label(r).charge
+        1 for r, ev in zip(e8.ROOTS, view.events) if ev.charge == particles.particle(r).charge
     )
 
     chis = screen.five_chi()
     e_minus = [tuple(-x for x in c) for c in chis]
     e_plus = list(chis)
-    u_quarks = [r for r in e8.ROOTS if labels.tick_frame_label(r).kind == "ubar(u)"]
-    d_quarks = [r for r in e8.ROOTS if labels.tick_frame_label(r).kind == "dbar"]
-    neutrinos = [r for r in e8.ROOTS if labels.tick_frame_label(r).kind == "nu^c/singlet"]
-    w_plus = [r for r in e8.ROOTS if labels.tick_frame_label(r).kind == "W" and labels.tick_frame_label(r).charge == 1]
-    w_minus = [r for r in e8.ROOTS if labels.tick_frame_label(r).kind == "W" and labels.tick_frame_label(r).charge == -1]
+    u_quarks = [r for r in e8.ROOTS if particles.particle(r).name == "u"]
+    d_quarks = [r for r in e8.ROOTS if particles.particle(r).name == "d"]
+    neutrinos = [r for r in e8.ROOTS if particles.particle(r).name == "ring"]
+    w_plus = [r for r in e8.ROOTS if particles.particle(r).name == "W" and particles.particle(r).charge == 1]
+    w_minus = [r for r in e8.ROOTS if particles.particle(r).name == "W" and particles.particle(r).charge == -1]
 
     # Proton charge through BitStream carrier modes: 2 u (charge +2/3 each) + 1 d (charge -1/3) = +1
     q_e_minus = pipeline_charge(e_minus[0])

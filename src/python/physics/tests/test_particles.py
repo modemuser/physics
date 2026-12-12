@@ -6,7 +6,6 @@ from fractions import Fraction
 
 from .. import particles as P, tick as TK
 from ..e8 import ROOTS
-from ..labels import tick_frame_label
 
 
 def test_every_root_has_a_name_and_the_counts_are_su5_x_su5() -> None:
@@ -17,13 +16,19 @@ def test_every_root_has_a_name_and_the_counts_are_su5_x_su5() -> None:
     assert reps == {(2, 1): 50, (-1, 2): 50, (-2, -1): 50, (1, -2): 50, (0, 0): 40}
 
 
-def test_charges_match_the_ticks_frame_and_the_drift() -> None:
+def test_charges_textbook_and_the_drift() -> None:
     for r in ROOTS:
-        p, l = P.particle(r), tick_frame_label(r)
-        assert (p.Y, p.T3, p.charge) == (l.Y, l.T3, l.charge)
+        p = P.particle(r)
+        assert p.charge == p.T3 + p.Y and p.conjugate().charge == -p.charge
         assert p.drift == TK.day_sum(r)
         assert p.conjugate().name != p.name or p.name in ("gluon", "W", "X", "ring")
-    assert {p.charge for p in P.of("e")} == {Fraction(-1)} and {p.charge for p in P.of("u")} == {Fraction(2, 3)}
+    F = Fraction                                                       # the textbook hypercharges and isospins
+    textbook = {"Q": (F(1, 6), {F(1, 2), F(-1, 2)}), "u^c": (F(-2, 3), {0}), "d^c": (F(1, 3), {0}),
+                "L": (F(-1, 2), {F(1, 2), F(-1, 2)}), "e^c": (F(1), {0})}
+    for name, (Y, T3s) in textbook.items():
+        assert {p.Y for p in P.of(name)} == {Y} and {p.T3 for p in P.of(name)} == T3s
+        assert {p.conjugate().name for p in P.of(name)} == {P.CONJUGATE[name]}
+    assert {p.charge for p in P.of("e")} == {F(-1)} and {p.charge for p in P.of("u")} == {F(2, 3)}
 
 
 def test_one_family_of_the_ring() -> None:
@@ -35,6 +40,6 @@ def test_one_family_of_the_ring() -> None:
 
 
 if __name__ == "__main__":
-    for n in ("test_every_root_has_a_name_and_the_counts_are_su5_x_su5", "test_charges_match_the_ticks_frame_and_the_drift",
+    for n in ("test_every_root_has_a_name_and_the_counts_are_su5_x_su5", "test_charges_textbook_and_the_drift",
               "test_one_family_of_the_ring"):
         globals()[n](); print("ok", n)

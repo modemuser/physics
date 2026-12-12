@@ -26,7 +26,7 @@ from typing import Any, Callable, Optional, Sequence
 import numpy as np
 from numpy.typing import NDArray
 
-from . import config, info, labels, pipeline, screen
+from . import config, info, particles, pipeline, screen
 
 BORROWED_LAWS: tuple[str, ...] = (
     "law_coulomb_1_over_r",
@@ -216,8 +216,8 @@ def _build_net_operator(
         g_eff = 2.0 * float(res["H_bits"]) * eps * float(Z) * source_strength
     elif potential == "electric":
         q_e = pipeline.pipeline_charge(tuple(-x for x in screen.five_chi()[0]))
-        u_q = [r_rt for r_rt in pipeline.e8.ROOTS if labels.tick_frame_label(r_rt).kind == "ubar(u)"]
-        d_q = [r_rt for r_rt in pipeline.e8.ROOTS if labels.tick_frame_label(r_rt).kind == "dbar"]
+        u_q = [r_rt for r_rt in pipeline.e8.ROOTS if particles.particle(r_rt).name == "u"]
+        d_q = [r_rt for r_rt in pipeline.e8.ROOTS if particles.particle(r_rt).name == "d"]
         q_p = pipeline.pipeline_charge(u_q[0]) + pipeline.pipeline_charge(u_q[1]) + pipeline.pipeline_charge(d_q[0])
         res = info.electric_potential(kv_arr, q1=q_e, q2=Z * q_p, g_em=g_val)
         v_pot = np.asarray(res["V_em"], dtype=np.float64)

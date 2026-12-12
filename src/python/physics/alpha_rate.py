@@ -11,7 +11,7 @@ from typing import Any
 
 import numpy as np
 
-from . import config, e8, labels, screen, tick
+from . import config, e8, particles, screen, tick
 
 
 def e12_coxeter_stretch() -> float:
@@ -98,7 +98,7 @@ def run_alpha_candidates() -> dict[str, Any]:
     alpha_guide = float(config.get("alpha_em"))
     e_left = [
         r for r in e8.ROOTS
-        if labels.tick_frame_label(r).kind == "L" and labels.tick_frame_label(r).charge == -1
+        if particles.particle(r).name == "L" and particles.particle(r).charge == -1
     ]
     e_right = [e8.neg(c) for c in screen.five_chi()]
 

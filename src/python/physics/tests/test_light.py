@@ -12,22 +12,22 @@ from fractions import Fraction
 
 from .. import light
 from ..e8 import ROOTS, inner
-from ..labels import tick_frame_label
+from ..particles import particle
 from ..screen import U2, five_chi
 
 SLOW: list[str] = []
 
 
 def test_chronon_pairs_are_hypercharge() -> None:
-    assert all(light.hypercharge_from_chronons(a) == tick_frame_label(a).Y for a in ROOTS)
+    assert all(light.hypercharge_from_chronons(a) == particle(a).Y for a in ROOTS)
 
 
 def test_w_pair_is_t3() -> None:
-    assert all(light.t3_from_w(a) == tick_frame_label(a).T3 for a in ROOTS)
+    assert all(light.t3_from_w(a) == particle(a).T3 for a in ROOTS)
 
 
 def test_light_meets_by_charge() -> None:
-    assert all(light.light_charge(a) == tick_frame_label(a).charge for a in ROOTS)
+    assert all(light.light_charge(a) == particle(a).charge for a in ROOTS)
 
 
 def test_halves_orthogonal_and_mixing_angle() -> None:
@@ -38,12 +38,12 @@ def test_halves_orthogonal_and_mixing_angle() -> None:
 
 
 def test_who_is_dark() -> None:
-    dark = {tick_frame_label(a).kind for a in light.dark_roots()}
-    assert {"gluon", "nu^c/singlet"} <= dark
-    nus = [a for a in ROOTS if tick_frame_label(a).kind == "L" and tick_frame_label(a).charge == 0]
+    dark = {particle(a).name for a in light.dark_roots()}
+    assert {"gluon", "ring"} <= dark
+    nus = [a for a in ROOTS if particle(a).name == "L" and particle(a).charge == 0]
     assert len(nus) == 10 and all(light.light_charge(a) == 0 for a in nus)
     assert all(light.hypercharge_from_chronons(a) == Fraction(-1, 2) and light.t3_from_w(a) == Fraction(1, 2) for a in nus)
-    eL = [a for a in ROOTS if tick_frame_label(a).kind == "L" and tick_frame_label(a).charge == -1]
+    eL = [a for a in ROOTS if particle(a).name == "L" and particle(a).charge == -1]
     assert len(eL) == 10 and all(light.light_charge(a) == -1 for a in eL)
 
 

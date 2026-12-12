@@ -17,7 +17,7 @@ from typing import Any
 import numpy as np
 from numpy.typing import NDArray
 
-from . import atom, config, e8, labels, screen, tick
+from . import atom, config, e8, particles, screen, tick
 
 BORROWED_LAWS: tuple[str, ...] = (
     "law_coulomb_1_over_r",
@@ -47,23 +47,23 @@ class Proton:
     def canonical(cls, combo: str = "ubar+ubar+Q") -> Proton:
         """Return the first charge-+1 colour-singlet triple of the requested kind combination."""
         if combo == "ubar+ubar+Q":
-            uk, dk, qd = "ubar(u)", "Q", Fraction(-1, 3)
+            uk, dk, qd = "u", "Q", Fraction(-1, 3)
         elif combo == "ubar+ubar+dbar":
-            uk, dk, qd = "ubar(u)", "dbar", Fraction(-1, 3)
+            uk, dk, qd = "u", "d", Fraction(-1, 3)
         elif combo == "Q+Q+Q":
             uk, dk, qd = "Q", "Q", Fraction(-1, 3)
         elif combo == "Q+Q+dbar":
-            uk, dk, qd = "Q", "dbar", Fraction(-1, 3)
+            uk, dk, qd = "Q", "d", Fraction(-1, 3)
         else:
             raise ValueError(f"Unknown proton combo: {combo!r}")
 
         us = [
             r for r in e8.ROOTS
-            if labels.tick_frame_label(r).kind == uk and labels.tick_frame_label(r).charge == Fraction(2, 3)
+            if particles.particle(r).name == uk and particles.particle(r).charge == Fraction(2, 3)
         ]
         ds = [
             r for r in e8.ROOTS
-            if labels.tick_frame_label(r).kind == dk and labels.tick_frame_label(r).charge == qd
+            if particles.particle(r).name == dk and particles.particle(r).charge == qd
         ]
         for q1 in us:
             p1 = _p3_vec(q1)
@@ -88,26 +88,26 @@ class Proton:
     def kinds(self) -> tuple[str, str, str]:
         q0, q1, q2 = self._at_tick_zero()
         return (
-            labels.tick_frame_label(q0).kind,
-            labels.tick_frame_label(q1).kind,
-            labels.tick_frame_label(q2).kind,
+            particles.particle(q0).name,
+            particles.particle(q1).name,
+            particles.particle(q2).name,
         )
 
     def charges(self) -> tuple[Fraction, Fraction, Fraction]:
         """Weak/EM charges in the proton's co-moving tick-0 frame (invariant under W)."""
         q0, q1, q2 = self._at_tick_zero()
         return (
-            labels.tick_frame_label(q0).charge,
-            labels.tick_frame_label(q1).charge,
-            labels.tick_frame_label(q2).charge,
+            particles.particle(q0).charge,
+            particles.particle(q1).charge,
+            particles.particle(q2).charge,
         )
 
     def hypercharges(self) -> tuple[Fraction, Fraction, Fraction]:
         """Hypercharge Y = -dc/6 at the instantaneous tick (invariant under W even without un-ticking)."""
         return (
-            labels.tick_frame_label(self.quarks[0]).Y,
-            labels.tick_frame_label(self.quarks[1]).Y,
-            labels.tick_frame_label(self.quarks[2]).Y,
+            particles.particle(self.quarks[0]).Y,
+            particles.particle(self.quarks[1]).Y,
+            particles.particle(self.quarks[2]).Y,
         )
 
     def total_charge(self) -> Fraction:
@@ -153,14 +153,14 @@ class Proton:
 
     def allowed_gluon_exchanges(self) -> list[tuple[int, int, e8.Root]]:
         """Return all pairwise bracket exchanges (i, j, gluon) keeping both quark kinds and sum invariant."""
-        gluons = [r for r in e8.ROOTS if labels.tick_frame_label(r).kind == "gluon"]
+        gluons = [r for r in e8.ROOTS if particles.particle(r).name == "gluon"]
         out: list[tuple[int, int, e8.Root]] = []
         q0s = self._at_tick_zero()
         for i in range(3):
             for j in range(i + 1, 3):
                 qi, qj = self.quarks[i], self.quarks[j]
-                ki, ci = labels.tick_frame_label(q0s[i]).kind, labels.tick_frame_label(q0s[i]).charge
-                kj, cj = labels.tick_frame_label(q0s[j]).kind, labels.tick_frame_label(q0s[j]).charge
+                ki, ci = particles.particle(q0s[i]).name, particles.particle(q0s[i]).charge
+                kj, cj = particles.particle(q0s[j]).name, particles.particle(q0s[j]).charge
                 for g in gluons:
                     if e8.inner(qi, g) == -1 and e8.inner(qj, g) == 1:
                         qi_new = tuple(qi[k] + g[k] for k in range(8))
@@ -168,9 +168,9 @@ class Proton:
                         winv = np.linalg.matrix_power(tick.tick_matrix(), (-self.t) % 30)
                         qi0 = tuple(int(x) for x in (winv @ np.array(qi_new, dtype=np.int64))) if self.t % 30 else qi_new
                         qj0 = tuple(int(x) for x in (winv @ np.array(qj_new, dtype=np.int64))) if self.t % 30 else qj_new
-                        li_new = labels.tick_frame_label(qi0)
-                        lj_new = labels.tick_frame_label(qj0)
-                        if (li_new.kind, li_new.charge) == (ki, ci) and (lj_new.kind, lj_new.charge) == (kj, cj):
+                        li_new = particles.particle(qi0)
+                        lj_new = particles.particle(qj0)
+                        if (li_new.name, li_new.charge) == (ki, ci) and (lj_new.name, lj_new.charge) == (kj, cj):
                             out.append((i, j, g))
         return out
 
@@ -178,7 +178,7 @@ class Proton:
         """Apply bracket gluon exchange q_i -> q_i + g, q_j -> q_j - g."""
         if i == j or not (0 <= i < 3 and 0 <= j < 3):
             raise ValueError(f"Invalid quark pair indices ({i}, {j})")
-        if labels.tick_frame_label(gluon).kind != "gluon":
+        if particles.particle(gluon).name != "gluon":
             raise ValueError("Passed root is not a tick-frame gluon")
         qs = list(self.quarks)
         qi_new = tuple(qs[i][k] + gluon[k] for k in range(8))
@@ -196,20 +196,20 @@ class Proton:
     def all_singlet_counts() -> dict[str, dict[str, Any]]:
         """Enumerate all charge-+1 colour-singlet triples (u, u, d) across the four tick-frame combinations."""
         combos = [
-            ("ubar(u)+ubar(u)+Q(-1/3)", "ubar(u)", "Q"),
-            ("ubar(u)+ubar(u)+dbar", "ubar(u)", "dbar"),
+            ("ubar(u)+ubar(u)+Q(-1/3)", "u", "Q"),
+            ("ubar(u)+ubar(u)+dbar", "u", "d"),
             ("Q(2/3)+Q(2/3)+Q(-1/3)", "Q", "Q"),
-            ("Q(2/3)+Q(2/3)+dbar", "Q", "dbar"),
+            ("Q(2/3)+Q(2/3)+dbar", "Q", "d"),
         ]
         summary: dict[str, dict[str, Any]] = {}
         for label, uk, dk in combos:
             us = [
                 r for r in e8.ROOTS
-                if labels.tick_frame_label(r).kind == uk and labels.tick_frame_label(r).charge == Fraction(2, 3)
+                if particles.particle(r).name == uk and particles.particle(r).charge == Fraction(2, 3)
             ]
             ds = [
                 r for r in e8.ROOTS
-                if labels.tick_frame_label(r).kind == dk and labels.tick_frame_label(r).charge == Fraction(-1, 3)
+                if particles.particle(r).name == dk and particles.particle(r).charge == Fraction(-1, 3)
             ]
             ordered = 0
             unordered_sets: set[tuple[int, int, int]] = set()

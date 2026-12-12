@@ -12,7 +12,7 @@ from ..e8 import ROOTS
 from ..labels import tick_frame_label
 from ..tick import day_sum, rings
 
-SLOW: list[str] = ["test_carrier_days_add_up"]
+SLOW: list[str] = ["test_carrier_days_add_up", "test_observer_limits"]
 
 
 def test_ramanujan_sums() -> None:
@@ -43,6 +43,23 @@ def test_carrier_days_add_up() -> None:
     perm = feynman.tick_perm()
     total = sum((membrane.carrier_day(M, perm, d) for d in membrane.DIVISORS_30), np.zeros_like(M))
     assert np.array_equal(total, 30 * M)
+
+
+
+def test_fisheye_rest_and_edge() -> None:
+    a = next(r for r in ROOTS if membrane.brightness(r)[5] == 0)
+    assert membrane.fisheye(a, 5) == 4
+
+
+def test_observer_limits() -> None:
+    vac = [r for r in ROOTS if tick_frame_label(r).kind in ("L", "Lbar") and tick_frame_label(r).charge == 0]
+    corners = {h: feynman.corner_matrix([h], True) for h in vac}
+    perm = feynman.tick_perm()
+    M = sum((m for m in corners.values()), np.zeros((240, 240), dtype=np.int64))
+    assert np.allclose(membrane.observed_day(corners, perm, lambda h, p: 1.0), 30 * M)
+    D1 = membrane.carrier_day(M, perm, 1)
+    assert np.allclose(membrane.observed_day(corners, perm, lambda h, p: 0.0), D1)
+    assert np.allclose(membrane._carrier_day_float(M.astype(float), perm, 5), membrane.carrier_day(M, perm, 5))
 
 
 if __name__ == "__main__":

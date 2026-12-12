@@ -16,12 +16,19 @@ modulation.  The same weights act on the day's corners: D_d = sum_t c_d(t) W^-t 
 carrier d sees it; D_1 is the day of run 2282, and sum_d D_d over all d | 30 is 30 M.
 
 Put in: nothing beyond the tick (physics.tick, standard order) and, for D_d, the corners M (physics.feynman).
+
+The lens as the combiner (run 2298; Tom: "only the lens puts it together from the perspective of an observer"):
+each sub-screen d = 2, 3, 5 has its own fish-eye, a root seen with w_d = 4/(1 + r^2/R_d^2)^2, r^2 its brightness and
+R_d^2 = rank_d/4 the mean brightness of the 240 roots; the steady part is the backlight (weight 1); a beat d | 30 sees
+the product of its waves' weights; the observer adds amplitudes (observed_day).  PUT IN: the fish-eye on every
+sub-screen, R_d, the backlight's weight 1 and the product rule for beats.
 """
 from __future__ import annotations
 
 from fractions import Fraction
 from functools import lru_cache
 from math import gcd
+from typing import Callable
 
 import numpy as np
 from numpy.typing import NDArray
@@ -114,4 +121,44 @@ def carrier_day(M: NDArray[np.int64], perm: NDArray[np.int64], d: int) -> NDArra
     for t in range(DAY):
         out += ramanujan(d, t) * (Ainv @ M @ A)
         A, Ainv = Wm @ A, Ainv @ Wm.T
+    return out
+
+
+def primes_of(d: int) -> tuple[int, ...]:
+    """The carriers a beat d | 30 is made of: 6 -> (2, 3), 30 -> (2, 3, 5), 1 -> ()."""
+    return tuple(p for p in (2, 3, 5) if d % p == 0)
+
+
+def fisheye(root: Root, d: int) -> Fraction:
+    """w_d = 4/(1 + r^2/R_d^2)^2 with r^2 = |P_d a|^2 and R_d^2 = rank_d/4 (exact)."""
+    x = brightness(root)[d] / Fraction(rank(d), 4)
+    return 4 / (1 + x) ** 2
+
+
+def observed_day(corners: dict[Root, NDArray[np.int64]], perm: NDArray[np.int64],
+                 weight: Callable[[Root, int], float]) -> NDArray[np.float64]:
+    """D_obs = sum over d | 30 of D_d[ sum_h prod_{p | d} weight(h, p) M_h ] (amplitudes added).
+    corners maps each vacuum root h to its corner matrix M_h (feynman.corner_matrix([h]))."""
+    n = len(ROOTS)
+    out = np.zeros((n, n))
+    for d in DIVISORS_30:
+        Md = np.zeros((n, n))
+        for h, Mh in corners.items():
+            w = 1.0
+            for p in primes_of(d):
+                w *= float(weight(h, p))
+            Md += w * Mh
+        out += _carrier_day_float(Md, perm, d)
+    return out
+
+
+def _carrier_day_float(M: NDArray[np.float64], perm: NDArray[np.int64], d: int) -> NDArray[np.float64]:
+    n = len(ROOTS)
+    out = np.zeros((n, n))
+    idx = np.arange(n)
+    cur = idx.copy()                      # W^t as an index map: root i -> cur[i]
+    for t in range(DAY):
+        # (W^-t M W^t)[i, j] = M[cur[i], cur[j]]
+        out += ramanujan(d, t) * M[np.ix_(cur, cur)]
+        cur = perm[cur]
     return out

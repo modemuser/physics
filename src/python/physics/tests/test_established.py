@@ -92,7 +92,9 @@ Tested: Only the part reached: |CHSH| <= 2 sqrt 2 for symmetric involutions A, A
     for d in (2, 4):
         m = quantum.max_chsh_random(d, trials=600, seed=d)
         assert m <= 2 * math.sqrt(2) + 1e-9
-    assert quantum.max_chsh_random(2, trials=2000, seed=7) > 2.82
+    # 2 sqrt 2 = 2.8284 is reached by random draws; with 12000 draws every seed tried (1 to 12) lies above 2.8244, so the
+    # bound 2.82 holds with margin and does not depend on the seed (at 2000 draws the best draw ranged 2.790 to 2.828)
+    assert quantum.max_chsh_random(2, trials=12000, seed=7) > 2.82
 
 
 def test_H_013_equivalence_principle_mass_scales_out():

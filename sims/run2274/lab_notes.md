@@ -114,3 +114,9 @@ Tick's-frame labels (reading A) only; in the old labels the five chi are a u of 
   ring of two only: the lepton doublets L (and opposites; 40) and the 2 W;
   both rings: the quark doublets Q (and opposites; 60) and the 12 X.
   Ring of two = weak, ring of three = colour, root by root, with no exception.
+- Slip in the coordinator's reporting (12 Dec): "the right-handed electron is the chronon" was said as a discovery.
+  It is not one. The tick's-frame labels are defined from the tick's parts (colour = ring of three, weak = ring of
+  two, Y = the day sum / 6), so a root with no part in either ring and day sum -6 is labelled e^c by definition, and
+  the day's five chi are such roots (CRY-1676, run 2255). The ring table above is likewise the labelling read back,
+  a consistency check, not a new result. What the addendum adds beyond the definitions: the triangle
+  e_L + chi + nu_L = 0 (30 cases) and chi_i - chi_j being the 20 neutral singlets.

@@ -35,6 +35,7 @@ from physics import config
 from physics import e8
 from physics import particles
 from physics import pipeline
+from physics.light import exchange
 from physics.modem import screen
 from physics.quantum import thread
 from physics.machine import tick
@@ -386,7 +387,7 @@ def coulomb_potential(
     q1_val = float(charges["q_e"]) if q1 is None else float(q1)
     q2_val = float(charges["q_p"]) if q2 is None else float(q2)
     g_arr = lattice_green_function(L)
-    v_pot = alpha_val * (q1_val * float(Z) * q2_val) * g_arr
+    v_pot = alpha_val * exchange.interaction(q1_val, float(Z) * q2_val) * g_arr  # the sign from the links (run 2324)
     return {
         "L": int(L),
         "Z": int(Z),

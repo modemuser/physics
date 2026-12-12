@@ -416,9 +416,10 @@ def _make_defaults() -> dict[str, Setting]:
         Setting(
             name="law_electric_charges",
             value="V = alpha * q1 * q2 * G",
-            meaning="Signed electric force law and coupling alpha between signed BitStream charges q_e = -1, q_p = +1",
-            kind="borrowed",
+            meaning="Found (run 2324), all but the strength alpha (put in, fk_alpha): the charges q_e = -1, q_p = +1 come from the roots (run 2260), the 1/r shape from the walk (law_coulomb_1_over_r), and the sign, like repel and unlike attract, from the rank-1 exchange on E12's four null links (light.exchange: <s,s> = -3/4 for a body's source, light's coupling linear in the root, CRY-1204). The walkers (matter.manybody, feynman_kac.coulomb_potential) call light.exchange.interaction; the other users write the same product",
+            kind="found",
             used_by=(
+                "light.exchange.interaction",
                 "thermo.information.electric_potential",
                 "matter.atom.net_atom",
                 "matter.hydrogen.MinimalAtom",
@@ -429,7 +430,7 @@ def _make_defaults() -> dict[str, Setting]:
                 "matter.manybody.lithium_three_walker",
                 "quantum.spin.run_fine_structure_sweep",
             ),
-            to_find="Dynamical coupling of signed BitStream carrier modes (p2, dc, run 2260) to the four-link walk Green's function; why like charges repel (CRY-872)",
+            found_by="test_light.test_like_charges_repel_from_the_links",
         ),
         Setting(
             name="law_the_thread",

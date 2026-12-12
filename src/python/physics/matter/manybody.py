@@ -31,6 +31,7 @@ from numpy.typing import NDArray
 
 from physics.matter import atom
 from physics.matter import feynman_kac
+from physics.light import exchange
 from physics.quantum import fermions, thread
 from physics.quantum.fermions import DOWN, UP
 
@@ -420,13 +421,22 @@ def _psi_t_1e_he_li(
 def _potential_atom(pos: NDArray[np.int64], L: int, Z: int, alpha: float) -> NDArray[np.float64]:
     """Total Coulomb lattice potential for N_e walkers on box L."""
     n_e = int(pos.shape[1])
+    q_e, q_n = _charges(Z)
     v = np.zeros(int(pos.shape[0]), dtype=np.float64)
     for i in range(n_e):
-        v = v - float(Z) * _eval_green(pos[:, i, :], L)
+        v = v + exchange.interaction(q_e, q_n) * _eval_green(pos[:, i, :], L)
     for i in range(n_e):
         for j in range(i + 1, n_e):
-            v = v + _eval_green(pos[:, i, :] - pos[:, j, :], L)
+            v = v + exchange.interaction(q_e, q_e) * _eval_green(pos[:, i, :] - pos[:, j, :], L)
     return alpha * v
+
+
+@lru_cache(maxsize=None)
+def _charges(Z: int) -> tuple[float, float]:
+    """The electron's and the nucleus's charges from the roots (feynman_kac.bitstream_charges, run 2260): q_e and Z q_p;
+    the sign of their meeting comes from light.exchange (run 2324), not typed in."""
+    ch = feynman_kac.bitstream_charges()
+    return float(ch["q_e"]), float(Z) * float(ch["q_p"])
 
 
 # ---------------------------------------------------------------------------

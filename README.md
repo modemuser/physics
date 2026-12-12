@@ -253,7 +253,7 @@ with a broad but not a specialist's training.
 
 The work ran in layers: Claude orchestrated subagents, among them a Gemini orchestrator with subagents of its own, all
 on one machine. Each agent saw only part of the work and forgot what had happened the day before. I was the one context
-that held it all together and steered. Because so much was done by machines, nothing here asks to be trusted: every
+that held it all together, chose among the pieces, and steered. Because so much was done by machines, nothing here asks to be trusted: every
 claim says how it is checked, and the build checks it.
 
 The longer story, of why and how: [How this was made](HOW-IT-WAS-MADE.md), also

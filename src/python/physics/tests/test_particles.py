@@ -153,10 +153,23 @@ def test_b_minus_l_is_a_cartan_charge() -> None:
                   for p in fam])
     assert np.abs(A @ np.linalg.lstsq(A, B, rcond=None)[0] - B).max() > 0.1
 
+def test_statistics_is_not_a_grading_of_the_bracket() -> None:
+    """Run 2322: no nonzero Z2 grading g(a) = <c, a> mod 2 of E8's roots is even on all 40 handless roots (gluons, W, X,
+    ring), so none makes the fermions odd: the handless roots span A4 + A4, of odd index 5 in E8. The hand is a Z5
+    grading; the swap sign cannot come from it alone."""
+    import itertools
+    roots = [P.particle(r) for r in ROOTS]
+    for c in itertools.product((0, 1), repeat=8):
+        if any(c):
+            g = [sum(ci * ai for ci, ai in zip(c, p.root)) % 2 for p in roots]
+            assert any(gi for gi, p in zip(g, roots) if p.hand == 0)
+
+
 if __name__ == "__main__":
     for n in ("test_every_root_has_a_name_and_the_counts_are_su5_x_su5", "test_charges_textbook_and_the_drift",
               "test_one_family_of_the_ring", "test_hand_from_the_z5_grading",
               "test_pauli_by_structure", "test_confinement_asserts_and_integer_charges",
               "test_hydrogen_is_neutral_and_a_family_cancels",
-              "test_every_corner_keeps_charge_and_colour", "test_b_minus_l_is_a_cartan_charge"):
+              "test_every_corner_keeps_charge_and_colour", "test_b_minus_l_is_a_cartan_charge",
+              "test_statistics_is_not_a_grading_of_the_bracket"):
         globals()[n](); print("ok", n)

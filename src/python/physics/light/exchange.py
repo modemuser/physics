@@ -72,3 +72,39 @@ def interaction(c_a: float, c_b: float, k: int = 1) -> float:
     sign of the rank-k exchange; the strength and |exchange_factor(1)| go into alpha. Rank 1 gives +q_a q_b: like
     charges repel, unlike attract; rank 2 attracts every pair."""
     return float(exchange_factor(k) / abs(exchange_factor(1))) * c_a * c_b
+
+
+# -- Why the average (run 2326): a body's source as shares of its steps over the four links ------------------------
+
+LINK_DIRECTIONS: tuple[tuple[Fraction, Fraction, Fraction], ...] = tuple(
+    tuple(Fraction(c, 2) for c in d) for d in ((1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1)))
+"""Each link's step in space (hydrogen.bcc_to_minimal_link: a step along link j moves a place by s_j)."""
+
+
+def source(shares: tuple[Fraction, ...]) -> tuple[Fraction, ...]:
+    """A body's source: the shares of its steps taken along each link (not below nothing, adding to one)."""
+    assert all(p >= 0 for p in shares) and sum(shares) == 1, "shares are counts: not below nothing, adding to one"
+    return tuple(Fraction(p) for p in shares)
+
+
+def velocity(shares: tuple[Fraction, ...]) -> tuple[Fraction, Fraction, Fraction]:
+    """The place change per step, x = sum_j p_j s_j."""
+    p = source(shares)
+    return tuple(sum((p[j] * LINK_DIRECTIONS[j][i] for j in range(4)), Fraction(0)) for i in range(3))  # type: ignore[return-value]
+
+
+def speed_squared(shares: tuple[Fraction, ...]) -> Fraction:
+    """v^2 in units of one link's speed (|s_j|^2 = 3/4): one link alone is 1, light."""
+    x = velocity(shares)
+    return sum((c * c for c in x), Fraction(0)) / Fraction(3, 4)
+
+
+def at_rest_shares() -> tuple[Fraction, ...]:
+    """The one share with no place change: solve sum p_j s_j = 0, sum p_j = 1 (the s_j are affinely independent)."""
+    import sympy
+    p = sympy.symbols("p0:4")
+    eqs = [sum(p[j] * sympy.Rational(LINK_DIRECTIONS[j][i].numerator, LINK_DIRECTIONS[j][i].denominator)
+               for j in range(4)) for i in range(3)] + [sum(p) - 1]
+    sol = sympy.solve(eqs, p, dict=True)
+    assert len(sol) == 1
+    return tuple(Fraction(str(sol[0][q])) for q in p)

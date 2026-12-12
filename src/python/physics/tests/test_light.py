@@ -80,6 +80,36 @@ def test_the_walkers_meet_by_the_links_sign() -> None:
     assert one[0] < 0 < two[0]
 
 
+def test_a_body_at_rest_is_the_average_of_its_links() -> None:
+    """Run 2326, asking the framework why a body's source is the average of its four links. A source is the shares of
+    a body's steps over the links (not below nothing, adding to one); the links point along a regular tetrahedron
+    (s_i . s_j = 3/4 or -1/4), so the only shares with no motion are equal ones, which are also the only shares every
+    permutation of the links keeps. And for any two sources <s_a, s_b> = -(3/4)(1 - v_a . v_b), v in units of one
+    link: one link is null (light, v = 1), the average the most time-like (at rest)."""
+    import itertools
+    import random
+    from physics.light import exchange as X
+    S = X.LINK_DIRECTIONS
+
+    def dot(a: tuple[Fraction, ...], b: tuple[Fraction, ...]) -> Fraction:
+        return sum((x * y for x, y in zip(a, b)), Fraction(0))
+
+    assert all(dot(S[i], S[j]) == (Fraction(3, 4) if i == j else Fraction(-1, 4)) for i in range(4) for j in range(4))
+    assert X.at_rest_shares() == (Fraction(1, 4),) * 4
+    fixed = [p for p in itertools.product(range(5), repeat=4) if sum(p) == 4
+             and all(tuple(p[k] for k in perm) == p for perm in itertools.permutations(range(4)))]
+    assert fixed == [(1, 1, 1, 1)]
+    rnd = random.Random(1)
+    for _ in range(500):
+        raw = [[rnd.randint(0, 9) for _ in range(4)] for _ in range(2)]
+        pa, pb = (tuple(Fraction(x, max(sum(r), 1)) if sum(r) else Fraction(int(k == 0)) for k, x in enumerate(r))
+                  for r in raw)
+        va, vb = X.velocity(pa), X.velocity(pb)
+        assert X.pair_form(X.source(pa), X.source(pb)) == -Fraction(3, 4) * (1 - dot(va, vb) / Fraction(3, 4))
+    assert X.speed_squared((Fraction(1), Fraction(0), Fraction(0), Fraction(0))) == 1
+    assert X.speed_squared((Fraction(1, 4),) * 4) == 0
+
+
 def run() -> None:
     for name, f in list(globals().items()):
         if name.startswith("test_") and callable(f):

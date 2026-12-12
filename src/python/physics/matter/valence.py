@@ -11,7 +11,8 @@ things the sum throws away are there:
            manybody's CRY-NEW-30), the spin of the atom is read off the modes (spin_squared), and its 2S + 1 is the
            multiplicity NIST gives for the ground level (nist_multiplicity).
 
-Put in: the order the levels fill (FILL_ORDER, Madelung's); Hund's first rule as that reading. Tests in
+Put in: Hund's first rule as that reading. The order the levels fill is built by the atom's screened field
+(fill_order, matter.screened; run 2336), no longer a typed list. Tests in
 tests/test_valence.py.
 """
 from __future__ import annotations
@@ -26,9 +27,11 @@ import numpy as np
 
 from physics.quantum import fermions
 
-FILL_ORDER: tuple[tuple[str, int], ...] = (("1s", 1), ("2s", 1), ("2p", 3), ("3s", 1), ("3p", 3), ("4s", 1),
-                                           ("3d", 5), ("4p", 3))
-"""(level, number of places): the order the levels fill (put in)."""
+def fill_order() -> tuple[tuple[str, int], ...]:
+    """(level, number of places) in the order the levels fill: built by the atom's own screened field, the order Z
+    crosses each subshell's threshold (matter.screened, run 2336); no list is typed in."""
+    from physics.matter import screened
+    return screened.fill_order()
 
 
 def enclosed_charge(radii_in_a: tuple[float, ...]) -> tuple[tuple[float, ...], float]:
@@ -45,16 +48,16 @@ def enclosed_charge(radii_in_a: tuple[float, ...]) -> tuple[tuple[float, ...], f
 
 
 def occupation(z: int) -> list[tuple[str, int, int]]:
-    """(level, places, electrons) for the Z electrons of a neutral atom, filled in FILL_ORDER."""
+    """(level, places, electrons) for the Z electrons of a neutral atom, filled in the order the screened field builds (fill_order)."""
     out: list[tuple[str, int, int]] = []
     left = z
-    for level, places in FILL_ORDER:
+    for level, places in fill_order():
         if left <= 0:
             break
         k = min(left, 2 * places)
         out.append((level, places, k))
         left -= k
-    assert left == 0, "past the levels in FILL_ORDER"
+    assert left == 0, "past the levels built"
     return out
 
 

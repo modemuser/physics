@@ -16,7 +16,7 @@ def test_hydrogens_charge_reaches_out_only_over_its_cloud() -> None:
 
 
 def test_open_modes_read_the_ground_multiplicities() -> None:
-    """S^2 from the modes: one place 0, 3/4, 0; a p level 0, 3/4, 2, 15/4, 2, 3/4, 0. Filled in Madelung's order with
+    """S^2 from the modes: one place 0, 3/4, 0; a p level 0, 3/4, 2, 15/4, 2, 3/4, 0. Filled in the order the atom's screened field builds, with
     Hund's rule, 2S + 1 equals NIST's ground-level multiplicity for every element from H to Kr except Cr (5 against 7:
     chromium takes an s electron into d)."""
     assert [V.level_spin_squared(1, k) for k in range(3)] == [0, Fraction(3, 4), 0]
@@ -33,9 +33,21 @@ def test_two_hydrogens_close_one_place_as_the_even_singlet() -> None:
     assert fermions.space_sign("singlet") == 1 and fermions.space_sign("triplet") == -1
 
 
+def test_the_order_builds_itself() -> None:
+    """Run 2336: no list. The neutral atom's screened field (chi'(0) = -1.58807) binds the subshells as Z grows in
+    Madelung's order, (n + l, then n), with no inversion among the first 19; the d level first binds past Z = 25.97."""
+    from physics.matter import screened
+    assert abs(screened.chi_slope_at_zero() + 1.588071) < 1e-5
+    th = screened.thresholds()
+    nl = [(n, l) for _, n, l in th][:19]
+    assert nl == sorted(nl, key=lambda p: (p[0] + p[1], p[0]))
+    assert [o for o, _ in V.fill_order()][:8] == ["1s", "2s", "2p", "3s", "3p", "4s", "3d", "4p"]
+    assert 25.9 < [z for z, n, l in th if (n, l) == (3, 2)][0] < 26.1
+
+
 def main() -> int:
     for t in (test_hydrogens_charge_reaches_out_only_over_its_cloud, test_open_modes_read_the_ground_multiplicities,
-              test_two_hydrogens_close_one_place_as_the_even_singlet):
+              test_two_hydrogens_close_one_place_as_the_even_singlet, test_the_order_builds_itself):
         t()
         print(f"ok {t.__name__}")
     return 0

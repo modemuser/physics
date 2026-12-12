@@ -110,9 +110,53 @@ def test_hydrogen_is_neutral_and_a_family_cancels() -> None:
         assert sum((p.Y ** k for p in fam.values()), Fraction(0)) == 0
     assert I.charge(fam.values()) == 0
 
+
+def test_every_corner_keeps_charge_and_colour() -> None:
+    """Run 2320: with every root standing, corner_matrix checks every corner of E8 against the laws (charge kept,
+    colour kept): none fires. A forged corner trips them."""
+    from .. import particles as P
+    from ..e8 import ROOTS
+    from ..particles import feynman as F, invariants as I
+    F.corner_matrix(ROOTS)
+    u = [p for p in P.all_particles() if p.name == "u"][0]
+    e = [p for p in P.all_particles() if p.name == "e"][0]
+    g = [p for p in P.all_particles() if p.name == "gluon"][0]
+    for bad, args in ((I.check_charge_kept, (u, g, e)), (I.check_colour_kept, (e, g, e))):
+        try:
+            bad(*args)
+            raise RuntimeError("a forged corner passed")
+        except AssertionError:
+            pass
+
+
+def test_b_minus_l_is_a_cartan_charge() -> None:
+    """Run 2320: on the four families leaving out a ring place k0, B - L is linear in the root (a Cartan direction:
+    every bracket keeps it); B alone and L alone are not. Off the families: X roots +-2/3 (they change B, not B - L),
+    gluon, W and ring roots away from k0 zero, ring roots touching k0 +-1 (the neutrino's partner, the sixteenth
+    kind), and the L roots split: on pairs with k0 B - L = -1 (leptons), on pairs without k0 B - L = 0 (Higgs-like).
+    Every set of standing roots the tick keeps (unions of S^6 orbits) holds both: the standing roots break B - L."""
+    import numpy as np
+    from fractions import Fraction as Fr
+    from .. import particles as P
+    ps = P.all_particles()
+    for k0 in range(5):
+        vals = {}
+        for p in ps:
+            vals.setdefault((p.name, k0 in p.places, p.charge), set()).add(P.b_minus_l(p, k0))
+        assert vals[("X", False, Fr(-1, 3))] | vals[("X", False, Fr(1, 3))] | vals.get(("X", False, Fr(4, 3)), set()) | \
+            vals.get(("X", False, Fr(-4, 3)), set()) <= {Fr(2, 3), Fr(-2, 3)}
+        assert vals[("L", True, 0)] == {-1} and vals[("L", False, 0)] == {0}
+        assert vals[("ring", True, 0)] == {1, -1} and vals[("ring", False, 0)] == {0}
+    fam = [p for p in ps if P.in_family(p, 0)]
+    A = np.array([p.root for p in fam], dtype=float)
+    B = np.array([{"Q": 1 / 3, "u^c": -1 / 3, "d^c": -1 / 3}.get(p.name, 0.0) - {"Qbar": 1 / 3, "u": -1 / 3, "d": -1 / 3}.get(p.name, 0.0)
+                  for p in fam])
+    assert np.abs(A @ np.linalg.lstsq(A, B, rcond=None)[0] - B).max() > 0.1
+
 if __name__ == "__main__":
     for n in ("test_every_root_has_a_name_and_the_counts_are_su5_x_su5", "test_charges_textbook_and_the_drift",
               "test_one_family_of_the_ring", "test_hand_from_the_z5_grading",
               "test_pauli_by_structure", "test_confinement_asserts_and_integer_charges",
-              "test_hydrogen_is_neutral_and_a_family_cancels"):
+              "test_hydrogen_is_neutral_and_a_family_cancels",
+              "test_every_corner_keeps_charge_and_colour", "test_b_minus_l_is_a_cartan_charge"):
         globals()[n](); print("ok", n)

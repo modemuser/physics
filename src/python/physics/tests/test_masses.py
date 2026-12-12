@@ -213,8 +213,21 @@ def test_masses_read_by_the_hand() -> None:
     assert np.allclose(a[:2], 0) and np.allclose(a[2:6] / b[2:6], 10, rtol=1e-3)
     assert np.allclose(b[6:8], 15 * (2 - math.sqrt(2)))
 
+
+def test_the_standing_doublet_leaves_photon_and_gluons_massless() -> None:
+    """Run 2320: every standing root of the doublet has Q = 0 and no colour, so the photon direction and all gluon
+    roots are untouched (massless: unbroken colour and charge); the W roots are moved (massive)."""
+    from ..e8 import ROOTS
+    rootset = set(ROOTS)
+    H = MS.standing_higgs()
+    assert all(P.particle(h).charge == 0 and P.particle(h).colour in ((0, 0, 0), (1, 1, 1), (-1, -1, -1)) for h in H)
+    add = lambda a, b: tuple(x + y for x, y in zip(a, b))
+    moved = lambda n: {p.root for p in P.all_particles() if p.name == n and any(add(p.root, h) in rootset for h in H)}
+    assert moved("gluon") == set() and len(moved("W")) == 2
+
 if __name__ == "__main__":
     for n in ("test_the_tick_moves_the_ring_by_one_and_keeps_names", "test_electron_masses_are_the_ring_modes",
               "test_every_carrier_keeps_the_ring_modes_and_the_lens_only_scales", "test_the_tick_lifted_to_the_signs",
-              "test_lifted_masses_closed_form_and_su5_relation", "test_two_standing_doublets", "test_one_doublet_gives_every_mass", "test_the_ring_gives_the_neutral_sector_a_seesaw", "test_masses_read_by_the_hand"):
+              "test_lifted_masses_closed_form_and_su5_relation", "test_two_standing_doublets", "test_one_doublet_gives_every_mass", "test_the_ring_gives_the_neutral_sector_a_seesaw", "test_masses_read_by_the_hand",
+              "test_the_standing_doublet_leaves_photon_and_gluons_massless"):
         globals()[n](); print("ok", n)

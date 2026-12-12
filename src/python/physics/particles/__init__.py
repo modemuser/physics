@@ -125,3 +125,35 @@ def all_particles() -> list[Particle]:
 def of(name: str, places: tuple[int, ...] | None = None) -> list[Particle]:
     """All roots of a name, optionally on given ring places."""
     return [p for p in all_particles() if p.name == name and (places is None or p.places == tuple(places))]
+
+
+# -- B - L: a Cartan charge once a ring place k0 is set aside (run 2320) ----------------------------------------------
+# One family j != k0 is Q(j), u^c(j), e^c(j), d^c({j, k0}), L({j, k0}) (run 2180's sixteens, convention C1). On these
+# four families B - L (Q 1/3, u^c and d^c -1/3, L -1, e^c +1, conjugates opposite) is linear in the root: a Cartan
+# direction, so every bracket keeps it. B and L separately are not (the X roots carry B - L = +-2/3 and change B).
+
+def in_family(p: Particle, k0: int = 0) -> bool:
+    """A root of one of the four families that leave out ring place k0."""
+    return p.hand != 0 and ((len(p.places) == 1 and p.places != (k0,)) or (len(p.places) == 2 and k0 in p.places))
+
+
+_BL = {"Q": Fraction(1, 3), "u^c": Fraction(-1, 3), "d^c": Fraction(-1, 3), "L": Fraction(-1), "e^c": Fraction(1)}
+
+
+@lru_cache(maxsize=None)
+def _bl_direction(k0: int) -> tuple[Fraction, ...]:
+    import numpy as np
+    fam = [p for p in all_particles() if in_family(p, k0)]
+    want = [_BL[p.name] if p.name in _BL else -_BL[CONJUGATE[p.name]] for p in fam]
+    A = np.array([p.root for p in fam], dtype=float)
+    lam = np.linalg.lstsq(A, np.array([float(w) for w in want]), rcond=None)[0]
+    exact = tuple(Fraction(float(x)).limit_denominator(60) for x in lam)
+    for p, w in zip(fam, want):
+        if sum((Fraction(r) * x for r, x in zip(p.root, exact)), Fraction(0)) != w:
+            raise AssertionError("B - L is not linear on the families")
+    return exact
+
+
+def b_minus_l(p: Particle, k0: int = 0) -> Fraction:
+    """B - L of any root, by the Cartan direction that is B - L on the four families leaving out k0."""
+    return sum((Fraction(r) * x for r, x in zip(p.root, _bl_direction(k0))), Fraction(0))

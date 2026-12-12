@@ -5,7 +5,8 @@
     CORE_SLOW=1 .venv/bin/python -m physics.tests.run_all  # also the tests a module lists in its SLOW
 
 Marks: ok, FAIL (the package and the registry disagree, or a port is wrong: nothing is adjusted to make a test pass), skip
-(a test that returned 'skip', or a slow test without CORE_SLOW=1).
+(a test that returned 'skip', or a slow test without CORE_SLOW=1). UNTICKED: a test of an established result passes while
+the registry still marks it hollow; the run fails until the box is ticked. CI runs this (the job 'experiments').
 """
 from __future__ import annotations
 
@@ -105,9 +106,14 @@ def main() -> int:
     print("laws                        in registry   tested   passed")
     print(f"  {'whole':24s} {len(whole):6d} {len([r for r in whole if str(r['id']) in tested_l]):9d} {len([r for r in whole if str(r['id']) in passed_l]):8d}")
     print(f"  {'part':24s} {len(part):6d} {len([r for r in part if str(r['id']) in tested_l]):9d} {len([r for r in part if str(r['id']) in passed_l]):8d}")
+    # The box follows the test: a passing test for an established result still marked hollow means the registry has
+    # not been ticked (registry/established.json: set its state and records). CI runs this, so the box cannot lag.
+    untick = sorted(i for i in passed_d if state.get(i) == "hollow")
+    for i in untick:
+        print(f"UNTICKED {i}: its test passes but registry/established.json still says hollow")
     cnt = Counter(m for _, _, m in results)
-    print(f"\npassed {cnt['ok']}, failed {cnt['FAIL']}, skipped {cnt['skip']}   ({time.time() - t0:.1f} s)")
-    return 1 if cnt["FAIL"] else 0
+    print(f"\npassed {cnt['ok']}, failed {cnt['FAIL']}, skipped {cnt['skip']}, unticked {len(untick)}   ({time.time() - t0:.1f} s)")
+    return 1 if cnt["FAIL"] or untick else 0
 
 
 if __name__ == "__main__":

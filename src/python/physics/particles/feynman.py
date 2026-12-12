@@ -54,13 +54,19 @@ def tick_perm() -> NDArray[np.int64]:
 
 
 def corner_matrix(standing: Iterable[Root], signed: bool = True) -> NDArray[np.int64]:
-    """M[b, a] = sum over standing roots h with <a, h> = -1 and a + h = b of eps(a, h) (or 1)."""
+    """M[b, a] = sum over standing roots h with <a, h> = -1 and a + h = b of eps(a, h) (or 1).
+    Every corner is checked against the laws in physics.particles.invariants (charge kept, colour kept)."""
+    from physics import particles as P
+    from physics.particles.invariants import check_charge_kept, check_colour_kept
     M = np.zeros((N_ROOTS, N_ROOTS), dtype=np.int64)
     vac = list(standing)
     for ia, a in enumerate(ROOTS):
         for h in vac:
             if inner(a, h) == -1:
                 b = tuple(x + y for x, y in zip(a, h))
+                pa, ph, pb = P.particle(a), P.particle(h), P.particle(b)
+                check_charge_kept(pa, ph, pb)
+                check_colour_kept(pa, ph, pb)
                 M[INDEX[b], ia] += eps(a, h) if signed else 1
     return M
 

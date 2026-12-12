@@ -12,6 +12,8 @@ invariant: an assert that guards every function that builds states, and fires if
                    weight a multiple of (1,1,1) (check_confined). Whether the machine forces it is open (MAT-111); the
                    assert is a tripwire for any construction that lets colour through.
     charge         a meeting keeps the charge: Q(a) + Q(h) = Q(b) for a corner a -> b at a standing root h.
+    colour         a meeting keeps the colour weight (modulo (1,1,1)).
+    Both are checked at every corner built by physics.particles.feynman.corner_matrix.
 """
 from __future__ import annotations
 
@@ -20,7 +22,7 @@ from typing import Iterable
 
 from physics import particles as P
 
-__all__ = ["occupation", "check_pauli", "colour", "is_colourless", "check_confined", "charge", "check_charge_kept"]
+__all__ = ["occupation", "check_pauli", "colour", "is_colourless", "check_confined", "charge", "check_charge_kept", "check_colour_kept"]
 
 
 def occupation(p: P.Particle) -> tuple[int, ...]:
@@ -71,3 +73,10 @@ def check_charge_kept(a: P.Particle, h: P.Particle, b: P.Particle) -> None:
     """Assert: a corner a -> b at a standing root h keeps the charge."""
     if a.charge + h.charge != b.charge:
         raise AssertionError(f"charge: {a.name} + {h.name} -> {b.name} does not keep Q")
+
+
+def check_colour_kept(a: P.Particle, h: P.Particle, b: P.Particle) -> None:
+    """Assert: a corner a -> b at a standing root h keeps the colour weight, modulo (1,1,1)."""
+    d = [x + y - z for x, y, z in zip(a.colour, h.colour, b.colour)]
+    if not d[0] == d[1] == d[2]:
+        raise AssertionError(f"colour: {a.name} + {h.name} -> {b.name} does not keep colour")

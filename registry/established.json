@@ -2658,9 +2658,11 @@
   "source": "Textbook, from memory, not opened. [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
   "statement": "The neutral pion decays to two photons (textbook, from memory)",
   "test": "Charges and sums of roots in the tick's labels (run 2177).",
-  "state": "hollow",
-  "records": [],
-  "note": "Only the count behind it holds on the tick's labels: sum over colours of 2 T3 Q^2 on (u_L, d_L) = 3 (4/9 - 1/9) = 1, and <h_c, Qdir> = 1. Both the pi0 direction and the photon are weight-0 directions; no rate, no vertex.",
+  "state": "part",
+  "records": [
+   "CRY-NEW-49"
+  ],
+  "note": "Only the count behind it holds on the tick's labels: sum over colours of 2 T3 Q^2 on (u_L, d_L) = 3 (4/9 - 1/9) = 1, and <h_c, Qdir> = 1. Both the pi0 direction and the photon are weight-0 directions; no rate, no vertex. 12 Dec 2026 (run 2319, the one label set): tested in tests/test_established.py; charges and counts only, no spin, masses or rates.",
   "cost": "a day",
   "source_status": "checked",
   "cites": [
@@ -2669,7 +2671,8 @@
    "pdg2026"
   ],
   "runs": [
-   2177
+   2177,
+   2319
   ]
  },
  {
@@ -2730,13 +2733,16 @@
   ],
   "statement": "The light baryons fall in an octet of spin 1/2 and a decuplet of spin 3/2 of flavour SU(3); the Omega- (sss) was predicted from the decuplet (textbook, from memory)",
   "test": "Sums of three quark roots of three colours (run 2180).",
-  "state": "hollow",
-  "records": [],
+  "state": "part",
+  "records": [
+   "CRY-NEW-49"
+  ],
   "runs": [
-   2180
+   2180,
+   2319
   ],
   "cost": "a day",
-  "note": "Only the quark contents and charges are on the roots: every colourless root is a sum of three quark roots; in one generation uud, udd, uds, uus, uss are roots on some hands and uuu, ddd, sss, dds, dss on none. That line runs by charge (1, 0 against 2, -1), not by multiplet; Delta+ and the proton are the same vectors. No flavour SU(3), no spin: the octet and the decuplet are not told apart."
+  "note": "Only the quark contents and charges are on the roots: every colourless root is a sum of three quark roots; in one generation uud, udd, uds, uus, uss are roots on some hands and uuu, ddd, sss, dds, dss on none. That line runs by charge (1, 0 against 2, -1), not by multiplet; Delta+ and the proton are the same vectors. No flavour SU(3), no spin: the octet and the decuplet are not told apart. 12 Dec 2026 (run 2319, the one label set): tested in tests/test_established.py; charges and counts only, no spin, masses or rates."
  },
  {
   "id": "H-116",
@@ -2749,13 +2755,16 @@
   ],
   "statement": "The Delta(1232) has spin 3/2 and four charge states Delta++, Delta+, Delta0, Delta- (uuu, uud, udd, ddd) (textbook, from memory)",
   "test": "Sums of three quark roots (run 2180).",
-  "state": "hollow",
-  "records": [],
+  "state": "part",
+  "records": [
+   "CRY-NEW-49"
+  ],
   "runs": [
-   2180
+   2180,
+   2319
   ],
   "cost": "a day",
-  "note": "Charges only. Delta++ (Q = 2) is never a root: no root has |Q| above 4/3; its shortest vector is a place + the changer (squared length 4), the same vector as two proton roots on disjoint slots. One-generation ddd is no root either; with three different ring places it is (-changer, an electron root, the opposite of a place). Not reached: spin 3/2, the mass, the width."
+  "note": "Charges only. Delta++ (Q = 2) is never a root: no root has |Q| above 4/3; its shortest vector is a place + the changer (squared length 4), the same vector as two proton roots on disjoint slots. One-generation ddd is no root either; with three different ring places it is (-changer, an electron root, the opposite of a place). Not reached: spin 3/2, the mass, the width. 12 Dec 2026 (run 2319, the one label set): tested in tests/test_established.py; charges and counts only, no spin, masses or rates."
  },
  {
   "id": "H-117",

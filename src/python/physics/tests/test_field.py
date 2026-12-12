@@ -41,9 +41,23 @@ def test_exact_exchange_reaches_the_hartree_fock_limit_and_the_lithium_2p() -> N
     assert abs(li2p + 7.365069) < 2e-5 and abs((li2p - li) * X.HARTREE_EV - 1.841) < 0.005
 
 
+def test_dirac_one_electron_levels() -> None:
+    """Run 2342: the engine's one-electron part with Dirac's equation (spin-free, exactly decoupled, c = 1/alpha from
+    the ledger) gives Dirac's 1s, c^2 (sqrt(1 - (Z/c)^2) - 1), at Z = 20 to 1e-6 and at Z = 80 to 1e-4 relative."""
+    import numpy as np
+    from physics.matter import exchange_field as X
+    c = X.light_speed()
+    for z, tol in ((20, 1e-6), (80, 1e-4)):
+        B = X.Basis(z, n_basis=46, zeta_max_per_z=30.0, relativistic=True).l(0)
+        e = np.linalg.eigvalsh(B["X"].T @ B["h"] @ B["X"])[0]
+        d = c * c * (np.sqrt(1 - (z / c) ** 2) - 1)
+        assert abs((e - d) / d) < tol, (z, e, d)
+
+
 def main() -> int:
     for t in (test_the_outliers_early_in_a_row_lie_below_the_threshold, test_the_engine_on_hydrogen_and_helium,
-              test_exact_exchange_reaches_the_hartree_fock_limit_and_the_lithium_2p):
+              test_exact_exchange_reaches_the_hartree_fock_limit_and_the_lithium_2p,
+              test_dirac_one_electron_levels):
         t()
         print(f"ok {t.__name__}")
     return 0

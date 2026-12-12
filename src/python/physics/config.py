@@ -113,7 +113,7 @@ def _make_defaults() -> dict[str, Setting]:
             value=1.0 / 137.035999084,
             meaning="Put-in fine-structure constant alpha (1/137.036); scale is ratios only, observer ruler is a_B",
             kind="put in",
-            used_by=("light.coupling.alpha_guide", "matter.hydrogen.MinimalAtom", "matter.hydrogen.scale_ratio_audit"),
+            used_by=("light.coupling.alpha_guide", "matter.hydrogen.MinimalAtom", "matter.hydrogen.scale_ratio_audit", "matter.exchange_field.light_speed"),
         ),
         Setting(
             name="mass_ratio_mp_me",

@@ -39,8 +39,9 @@ def three_j_squared(l1: int, k: int, l2: int) -> float:
 
 class Basis:
     def __init__(self, z: int, n_grid: int = 3000, r_max: float = 150.0, n_basis: int = 34,
-                 zeta_min: float = 0.12, zeta_max_per_z: float = 3.0) -> None:
+                 zeta_min: float = 0.12, zeta_max_per_z: float = 3.0, relativistic: bool = False) -> None:
         self.z = z
+        self.relativistic = relativistic
         self.t = np.linspace(np.log(1e-7 / z), np.log(r_max), n_grid)
         self.h = float(self.t[1] - self.t[0])
         self.r = np.exp(self.t)
@@ -61,8 +62,45 @@ class Basis:
             s, U = np.linalg.eigh(S)
             keep = s > 1e-10 * s.max()
             X = U[:, keep] / np.sqrt(s[keep])
-            self._per_l[l] = {"chi": chi, "h": T + V, "X": X}
+            h = T + V
+            if self.relativistic:
+                # <p.Vp> = int V (R_i' R_j' + l(l+1) R_i R_j / r^2) r^2 dr, R = chi/r, R' = (l/r - zeta) chi/r
+                d = (l / r[None, :] - self.zetas[:, None]) * chi
+                Wm = (d * w * (-self.z / r)) @ d.T + l * (l + 1) * (chi * w * (-self.z / r ** 3)) @ chi.T
+                h = dirac_one_electron(T, V, Wm, S, X, light_speed())
+            self._per_l[l] = {"chi": chi, "h": h, "X": X}
         return self._per_l[l]
+
+
+def light_speed() -> float:
+    """c in atomic units: 1/alpha, alpha from the ledger (alpha_em)."""
+    from physics import config
+    return 1.0 / float(config.get("alpha_em"))
+
+
+def dirac_one_electron(T: np.ndarray, V: np.ndarray, W: np.ndarray, S: np.ndarray, X: np.ndarray, c: float) -> np.ndarray:
+    """Dirac's equation in the field V, spin-free, decoupled exactly to the electron's two components (X2C).
+
+    In the orthonormal basis (X^T S X = 1), the modified Dirac matrix with kinetic balance
+        [[V, T], [T, W/(4c^2) - T]] C = [[1, 0], [0, T/(2c^2)]] C E
+    has 2m solutions; the m of the electron give X2 = C_S C_L^-1, R = (1 + X2^T T X2/(2c^2))^-1/2 and
+        h = R (V + T X2 + X2^T T + X2^T (W/(4c^2) - T) X2) R.
+    Returned in the original basis as S X h X^T S (so that X^T (.) X = h). For c -> infinity it is T + V."""
+    from scipy.linalg import eigh
+    t, v, wm = X.T @ T @ X, X.T @ V @ X, X.T @ W @ X
+    m = t.shape[0]
+    H = np.block([[v, t], [t, wm / (4 * c * c) - t]])
+    M = np.block([[np.eye(m), np.zeros((m, m))], [np.zeros((m, m)), t / (2 * c * c)]])
+    e, C = eigh(H, M)
+    CL, CS = C[:m, m:], C[m:, m:]
+    X2 = np.linalg.solve(CL.T, CS.T).T
+    St = np.eye(m) + X2.T @ t @ X2 / (2 * c * c)
+    se, sU = np.linalg.eigh(St)
+    R = (sU / np.sqrt(se)) @ sU.T
+    h = R @ (v + t @ X2 + X2.T @ t + X2.T @ (wm / (4 * c * c) - t) @ X2) @ R
+    h = 0.5 * (h + h.T)
+    SX = S @ X
+    return SX @ h @ SX.T
 
 
 def _hartree(b: Basis, rho: np.ndarray) -> np.ndarray:
@@ -83,9 +121,10 @@ def _yk(b: Basis, f: np.ndarray, k: int) -> np.ndarray:
 
 
 def solve(z: int, config: dict[str, tuple[float, float]], tol: float = 1e-9, damp: float = 0.5,
-          max_iter: int = 300, basis: Basis | None = None) -> dict[str, Any]:
-    """The Hartree-Fock field of the configuration (spherical ensemble, spin by spin); total energy and orbitals."""
-    b = basis or Basis(z)
+          max_iter: int = 300, basis: Basis | None = None, relativistic: bool = False) -> dict[str, Any]:
+    """The Hartree-Fock field of the configuration (spherical ensemble, spin by spin); total energy and orbitals.
+    relativistic: the one-electron part is Dirac's equation, spin-free (dirac_one_electron; run 2342)."""
+    b = basis or (Basis(z, n_basis=46, zeta_max_per_z=30.0, relativistic=True) if relativistic else Basis(z))
     shells = parse(config)
     ls = sorted({sh[1] for sh in shells})
     channels = [(l, s) for l in ls for s in (0, 1) if any(sh[1] == l and sh[2 + s] > 0 for sh in shells)]

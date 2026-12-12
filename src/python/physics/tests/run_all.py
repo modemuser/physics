@@ -18,7 +18,7 @@ from collections import Counter
 from types import ModuleType
 from typing import Callable, cast
 
-from . import registry, test_coupling, test_atom, test_boltzmann, test_config, test_established, test_feynman_kac, test_exchange, test_hydrogen, test_information, test_laws, test_light, test_light_kernel, test_light_nucleus, test_manybody, test_modem, test_observer, test_particles, test_paper, test_pipeline, test_screen, test_spin, test_thread, test_vertices
+from . import registry, test_coupling, test_atom, test_boltzmann, test_config, test_established, test_feynman_kac, test_exchange, test_hydrogen, test_information, test_laws, test_light, test_light_kernel, test_light_nucleus, test_manybody, test_masses, test_modem, test_observer, test_particles, test_paper, test_pipeline, test_screen, test_spin, test_thread, test_vertices
 
 
 def _id(name: str) -> str:
@@ -68,6 +68,7 @@ def main() -> int:
     run_module(test_modem, "modem", results)
     run_module(test_observer, "observer", results)
     run_module(test_particles, "particles", results)
+    run_module(test_masses, "masses", results)
     run_module(test_light_kernel, "light_kernel", results)
     run_module(test_coupling, "coupling", results)
     run_module(test_exchange, "exchange", results)

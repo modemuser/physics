@@ -20,6 +20,7 @@ where it is fast enough, a hand-written certificate otherwise (no `native_decide
 | 11 | CRY-NEW-104 | One E8 and four: for each of the four null links n_j of E12, (delta_j - theta, a_1..a_8) with delta_j = -n_j has the Cartan matrix of affine E8; for v = sum a_j n_j, <v,v> = -2 sum_(i<j) a_i a_j (light iff one link used; all four alike -12). | `SpaceTime/FourNullLinks`, `SpaceTime/NullLinksAllStoreys` | small |
 | 12 | CRY-NEW-46 | The mass-or-hop rule is a put-in (`PutIns.lean`): register it there, no proof. | `PutIns.lean` | small |
 | 13 | CRY-NEW-106 | Modes at different places anticommute: with c_(x,s) = (prod_(y<x) P_y) m_(x,s) on CRY-766's two modes, {c_(x,s), c_(y,t)^dagger} = delta delta and {c, c} = 0 for any number of places (induction on places); the amplitude of electrons put in by the modes is the Slater determinant. | `SpaceTime/PauliOnTheSixteen`, `Stack/Weil16` | medium |
+| 14 | CRY-NEW-120 | The spin of a level by induction: on n places with the modes of item 13, the state of k <= n electrons all spin up has S_z = k/2 and S+ gives zero on it, so S^2 = (k/2)(k/2 + 1); the full level has S = 0 and k electrons carry the spin of 2n - k holes, so S(k) = (1/2) min(k, 2n - k) for every n and k. | item 13 | medium |
 
 Not for Lean in this pass: the lens and nexus records (CRY-NEW-40, 76 to 98; numerical, many superseded), the
 superseded old-label records, and the open questions (CRY-NEW-51, 52, 66, 85, 101 to 103).

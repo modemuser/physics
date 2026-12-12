@@ -49,9 +49,29 @@ def test_the_order_builds_itself() -> None:
     assert 25.9 < [z for z, n, l in th if (n, l) == (3, 2)][0] < 26.1
 
 
+def test_the_spin_rule_holds_by_induction_and_reads_the_whole_table() -> None:
+    """Run 2337: S = (1/2) min(k, 2n - k) equals the modes' S^2 for n = 1, 3 at every k (n = 5 in the run); with it,
+    2S + 1 equals NIST's ground multiplicity for 95 of the 102 elements H to Lr that NIST gives in LS coupling (Pb is
+    given in jj); the misses are exactly Cr, Nb, Mo, Pd, Ce, Gd, Cm, as predicted before comparing."""
+    for n in (1, 3):
+        assert all(V.hund_spin_squared(n, k) == V.level_spin_squared(n, k) for k in range(2 * n + 1))
+    misses, skipped = [], []
+    for z in range(1, 104):
+        try:
+            measured = V.nist_multiplicity(z)
+        except ValueError:
+            skipped.append(z)
+            continue
+        if V.multiplicity(z) != measured:
+            misses.append(z)
+    assert skipped == [82]
+    assert misses == [24, 41, 42, 46, 58, 64, 96], misses
+
+
 def main() -> int:
     for t in (test_hydrogens_charge_reaches_out_only_over_its_cloud, test_open_modes_read_the_ground_multiplicities,
-              test_two_hydrogens_close_one_place_as_the_even_singlet, test_the_order_builds_itself):
+              test_two_hydrogens_close_one_place_as_the_even_singlet, test_the_order_builds_itself,
+              test_the_spin_rule_holds_by_induction_and_reads_the_whole_table):
         t()
         print(f"ok {t.__name__}")
     return 0

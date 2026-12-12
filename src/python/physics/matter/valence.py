@@ -78,12 +78,20 @@ def level_spin_squared(places: int, electrons: int) -> Fraction:
     return Fraction(s2).limit_denominator(16)
 
 
+def hund_spin_squared(places: int, electrons: int) -> Fraction:
+    """S^2 of a level of `places` places holding `electrons`, by the rule proven by induction (run 2337):
+    S = (1/2) min(k, 2n - k). Up to half filling the all-up state is the top of its multiplet (S+ gives zero on it);
+    past half filling the holes carry the spin. Checked against the modes (level_spin_squared) for n = 1, 3, 5."""
+    s = Fraction(min(electrons, 2 * places - electrons), 2)
+    return s * (s + 1)
+
+
 def spin_squared(z: int) -> Fraction:
     """S^2 of the atom: the open levels' spins add (closed levels give 0); with one open level, as in every atom
-    filled here, it is that level's."""
+    filled here, it is that level's, by the rule (hund_spin_squared)."""
     open_levels = [(p, k) for _, p, k in occupation(z) if 0 < k < 2 * p]
     assert len(open_levels) <= 1
-    return level_spin_squared(*open_levels[0]) if open_levels else Fraction(0)
+    return hund_spin_squared(*open_levels[0]) if open_levels else Fraction(0)
 
 
 def multiplicity(z: int) -> int:
@@ -100,6 +108,7 @@ def nist_multiplicity(z: int) -> int:
         for r in csv.DictReader(fh):
             if r["At. num"] == str(z) and r["Ion Charge"].strip() in ("0", ""):
                 m = re.match(r"(\d+)", r["Ground Level"])
-                assert m, r["Ground Level"]
+                if not m:
+                    raise ValueError(f"Z = {z}: ground level {r['Ground Level']!r} has no LS multiplicity")
                 return int(m.group(1))
     raise KeyError(z)

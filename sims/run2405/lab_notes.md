@@ -72,3 +72,12 @@ run 1804 found. **Found:** all twelve hold; carriers are E8 roots, links null, s
 
 **Next (in this session).** The field step Phi(x, t+1) = W Phi(x, t) + sum_c ad(E_c) Phi(x - e_c, t) with each
 carrier on its step: a lonely root and a deuteron, one step, read through the four-frame window.
+
+## Fifth round, a first look before the field step (13 Dec)
+
+Which roots can a carrier move? With the bracket's condition <a, c> = -1, every one of the twelve carriers moves some
+roots, and the result is always a root. In the package's particle labels (`physics.particles`), no hop keeps a root's
+name: a hop along a step of space changes what the root is called. In the copies' own frame (CRY-254, Lean) a carrier
+takes a member to its namesake in another copy, all five labels kept. So which labels a hop keeps depends on the frame
+of the labels (the two readings, 3 to 4 Dec): in the copies' frame a step in space is a change of copy only. Not yet
+decided which frame the field step must use; signed structure constants are not in the package yet.

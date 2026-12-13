@@ -36,3 +36,14 @@ P4 HELD as a limit: E_h = 197 m_N is put in in nucleon units, so this run tests 
 ## What it says
 The proton's scale is reached by the running from a coupling of about 1/9.2 to 1/9.3 at the hinge; the weak's 1/ℸ is
 not it (three to four times too weak). The strong coupling needs its own machine number; none found.
+
+## Follow-up (13 Dec): 10 = ℸ/3 instead of 28/3
+At the hinge (185 GeV) 1/alpha_s = 10 is 7 per cent off the window 9.27 to 9.40 (about 10 sigma): excluded there.
+1/alpha_s = 10 falls at 337 GeV (318 to 357 within alpha_s's one sigma), 1.95 m_t (2 m_t = 345 inside). 1/alpha_W = 30
+falls at 208 GeV (one loop, SM b = 19/6), where 1/alpha_s = 9.46: the weak's ℸ and the strong's ℸ/3 do not hold at
+one energy. alpha_s = 3 alpha_W at 368 GeV, with 1/alpha_W = 30.29 there. The two places stand 337/208 = 1.62 apart
+(1.53 to 1.72 within one sigma): phi is inside, a loose guide only.
+In the code a 10 that is a third of the day: observer.py (run 2309, CRY-NEW-100): in the old labels the day vector is
+b = -3 h_T3 - 3 h_Y - 2 h_c1 - 2 h_c2 + b_rest with <b_rest, b_rest> = 10 of <b, b> = 30. Other tens: the ten proton
+and ten neutron roots, the ten slots (pairs of five places), the 10 + 10 W roots between nucleons (slots.carrier_kinds),
+a family's 10 in 248 = (24,1) + (1,24) + (10,5) + (5b,10) + (10b,5b) + (5,10b).

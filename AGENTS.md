@@ -274,6 +274,19 @@ Earlier second reads found these kinds of defect; they are a useful checklist:
 
 The same rules hold for people and for automated agents.
 
+## The workflow, in short
+
+- **A finding:** search the registry first; then code in `src/python/physics/`, a test registered in
+  `physics/tests/run_all.py`, a record in `registry/results/`, `python3 scripts/registry.py map`, and a commit, in that
+  order and in one step. Details in `CONTRIBUTING.md` section 3.
+- **The papers:** the book (`paper/book.tex`, `paper/book/`) is written first; the article, the letter, the note and the
+  README are condensed from it in that order. The levels never disagree: a change starts in the book and goes down. Between
+  rewrites the papers are frozen and work goes into runs and lab notes.
+- **Resources:** Lean builds are slow and sequential, and some modules peak at about 16 GB (`tools/heavy_modules.log`):
+  build in the background, one at a time on a smaller machine. The Python suite runs in about seven minutes.
+
+## The rules
+
 1. **Search first.** `python3 scripts/registry.py find <words>` and `python3 scripts/seen.py <words>`, twice with
    different words. Say what earlier records already hold, and what is new relative to which record.
 2. **Predict before running.** A new run goes in its own `sims/runNNNN/` (check the name is free) with `lab_notes.md`:

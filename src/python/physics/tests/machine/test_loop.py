@@ -117,7 +117,7 @@ def _proton_triples() -> list[tuple[tuple[int, ...], ...]]:
 
 
 def test_on_the_holon_net_the_left_handed_proton_moves_as_one() -> None:
-    """Run 2409 (CRY-NEW-199): chronons crossing their own edges on E8's lattice (machine.holons.Net). Of the 90 quark
+    """Run 2409 (CRY-NEW-199): chronons crossing their own edges on E8's lattice (machine.holons.HolonNet). Of the 90 quark
     triples summing to the proton root, exactly the 18 Q Q Q (three left-handed quarks, Y = 1/6 each) are back
     together at the end of every day, under each of the three crossing rules; the 72 others (Q d u, X u u) part. With
     crossing on every tick a day's move is 30 P_1 alpha, the steady part (hypercharge)."""
@@ -126,22 +126,22 @@ def test_on_the_holon_net_the_left_handed_proton_moves_as_one() -> None:
     from physics.modem import modulation as Mo
     names = {tuple(int(v) for v in x.root): x.name for x in P.all_particles()}
     trip = _proton_triples()
-    for rule in H.Net.RULES:
+    for rule in H.HolonNet.RULES:
         together = []
         for t3 in trip:
-            net = H.Net(t3, rule=rule)
+            net = H.HolonNet(t3, rule=rule)
             lp = Lp.Loop(net, [Lp.Snapshot("spread", Lp.DAY, f=lambda e: e.spread())]).run(2 * Lp.DAY)
             if all(v == 0 for _, v in lp.reading("spread")):
                 together.append(t3)
         assert Counter(tuple(sorted(names[q] for q in t3)) for t3 in together) == Counter({("Q", "Q", "Q"): 18}), rule
     u = next(tuple(int(v) for v in x.root) for x in P.all_particles() if x.name == "u")
-    net = H.Net([u], rule="every")
+    net = H.HolonNet([u], rule="every")
     net.step(Lp.DAY)
     assert net.x[0] == tuple(30 * v for v in Mo.piece(u, 1))
 
 
 def test_meetings_on_the_holon_net_do_not_hold_the_mixed_triples() -> None:
-    """Run 2410 (CRY-NEW-203): meetings on the holon net (machine.holons.Net, meet = reflect or pass, on one holon or
+    """Run 2410 (CRY-NEW-203): meetings on the holon net (machine.holons.HolonNet, meet = reflect or pass, on one holon or
     across an edge) hold none of the 72 mixed-hand proton triples (Q d u, X u u); across an edge they fire, they do
     not bind. One setting is tested here, the one with most meetings in the run (edge, reflect, signed)."""
     from physics.machine import holons as H
@@ -150,7 +150,7 @@ def test_meetings_on_the_holon_net_do_not_hold_the_mixed_triples() -> None:
     assert len(mixed) == 72
     held, met = 0, 0
     for t3 in mixed:
-        net = H.Net(t3, rule="signed", meet="reflect", where="edge")
+        net = H.HolonNet(t3, rule="signed", meet="reflect", where="edge")
         lp = Lp.Loop(net, [Lp.Snapshot("s", Lp.DAY, f=lambda e: e.spread())]).run(4 * Lp.YEAR)
         s = [v for _, v in lp.reading("s")]
         held += s[-1] <= max(s[:4])

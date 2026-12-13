@@ -19,29 +19,29 @@ from collections import Counter
 from types import ModuleType
 from typing import Callable, cast
 
-from . import registry, test_config, test_labels, test_loop, test_objects, test_observer, test_paper, test_pipeline, test_textbook_labels
+from . import registry, test_config, test_labels, test_objects, test_observer, test_paper, test_pipeline, test_textbook_labels
 from .atoms import (test_atom, test_feynman_kac, test_field, test_hydrogen, test_manybody, test_outliers, test_recoil,
                     test_valence)
 from .e8 import test_icosian
-from .laws import test_established, test_laws
+from .laws import test_edge_cases, test_established, test_laws
 from .light import test_coupling, test_kernel, test_light
-from .machine import test_plate
+from .machine import test_loop, test_plate, test_world
 from .modem import test_modem, test_screen
 from .molecules import test_hydrogen as test_hydrogen_molecule, test_water
 from .nuclei import test_census, test_chart, test_day_split, test_few_body, test_force, test_seesaws, test_slots, test_sweep
 from .particles import test_higgs, test_masses, test_particles, test_vertices
 from .quantum import test_born, test_exchange, test_fermions, test_spin, test_thread
-from .spacetime import test_dictionary
+from .spacetime import test_dictionary, test_stretch
 from .thermo import test_boltzmann, test_information
 
 # the run order: the textbook view first (its labels are read by main), then the package's ladder, folder by folder
 MODULES: tuple[tuple[str, ModuleType], ...] = (
-    ("paper", test_paper), ("established", test_established), ("laws", test_laws),
+    ("paper", test_paper), ("established", test_established), ("laws", test_laws), ("edge cases", test_edge_cases),
     ("config", test_config), ("labels", test_labels), ("textbook labels", test_textbook_labels), ("objects", test_objects),
     ("e8/icosian", test_icosian),
-    ("machine/plate", test_plate), ("machine/loop", test_loop),
+    ("machine/plate", test_plate), ("machine/loop", test_loop), ("machine/world", test_world),
     ("modem", test_modem), ("modem/screen", test_screen), ("pipeline", test_pipeline), ("observer", test_observer),
-    ("spacetime/dictionary", test_dictionary),
+    ("spacetime/dictionary", test_dictionary), ("spacetime/stretch", test_stretch),
     ("particles", test_particles), ("particles/masses", test_masses), ("particles/vertices", test_vertices),
     ("particles/higgs", test_higgs),
     ("quantum/born", test_born), ("quantum/spin", test_spin), ("quantum/exchange", test_exchange),

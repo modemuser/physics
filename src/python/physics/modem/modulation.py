@@ -184,3 +184,11 @@ def lowest_harmonic(d: int, m_max: int = 60) -> int:
     return best
 
 
+
+
+def tick_nodes() -> tuple[int, ...]:
+    """The tick as the modem hands it up to space-time: its nine reflections in the order they act, numbered as nodes of
+    E_n's diagram (the affine node 0 is node 9). Space-time takes its tick from here, never from the machine; that this
+    is the one global tick everywhere above the modem is to be proven, not assumed."""
+    from physics.machine.tick import STANDARD_ORDER
+    return tuple(9 if i == 0 else i for i in STANDARD_ORDER)

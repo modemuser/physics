@@ -141,7 +141,7 @@ NDArrayB = Any
 _ = math
 
 
-class Net:
+class HolonNet:
     """Chronons moving on the holon net, an engine for machine.loop (run 2409). A chronon sits at a lattice point x
     (a holon) and is an edge to x + alpha; on a tick it crosses its edge and turns, alpha -> W alpha. Three rules for
     when it crosses, all kept ('the obvious one or all'):

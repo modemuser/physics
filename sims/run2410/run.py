@@ -18,7 +18,7 @@ for where in ('holon', 'edge'):
         for rule in ('bit', 'signed', 'every'):
             held = Counter(); met = 0; sumkept = 0
             for t3 in mixed:
-                net = H.Net(t3, rule=rule, meet=meet, where=where)
+                net = H.HolonNet(t3, rule=rule, meet=meet, where=where)
                 lp = Lp.Loop(net, [Lp.Snapshot('s', Lp.DAY, f=lambda e: e.spread())]).run(4 * Lp.YEAR)
                 s = [v for _, v in lp.reading('s')]
                 if s[-1] <= max(s[:4]):

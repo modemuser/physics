@@ -1,0 +1,102 @@
+"""Edge cases of the world as experiments: each test is an observed fact, asserted on the machine.
+
+Where the observation is in a measured table in `registry/data`, the test reads it there; otherwise the docstring says
+where it was measured. Relabelling a root in the machine breaks exactly the experiments that rest on that label.
+"""
+from __future__ import annotations
+
+import csv
+import os
+import sys
+
+import numpy as np
+
+from physics import e8, particles as P
+from physics.e8 import Root
+from physics.machine import loop as Lp, tick, world
+from physics.nuclei import measured, seesaws as S
+
+SLOTS = S.all_slots()
+
+
+def _ground_rows() -> list[dict[str, str]]:
+    with open(os.path.join(measured.DATA, "iaea_ground_states.csv")) as f:
+        return list(csv.DictReader(f))
+
+
+def _nuclides(A: int) -> set[tuple[int, int]]:
+    out = set()
+    for r in _ground_rows():
+        try:
+            Z, N = int(r["z"]), int(r["n"])
+        except ValueError:
+            continue
+        if Z + N == A:
+            out.add((Z, N))
+    return out
+
+
+def test_the_deuteron_is_the_only_two_nucleon_nucleus() -> None:
+    """Observed (IAEA ground states): of the three two-nucleon systems only the deuteron exists; no diproton, no
+    dineutron. Machine: p + n on disjoint slots is one root (the place e^c); p + p and n + n are a root on no slots."""
+    assert _nuclides(2) == {(1, 1)}
+    roots = set(Root(r) for r in e8.ROOTS)
+    pn = [Root(S.proton(k)) + Root(S.neutron(l)) for k in SLOTS for l in SLOTS if not (k & l)]
+    assert pn and all(v in roots and P.particle(v).name == "e^c" for v in pn)
+    for f in (S.proton, S.neutron):
+        assert not any(Root(f(k)) + Root(f(l)) in roots for k in SLOTS for l in SLOTS)
+
+
+def test_beta_decay_turns_a_neutron_into_a_proton_through_the_w() -> None:
+    """Observed: n -> p + e + anti-nu, through the W (neutron half-life about 880 s, from memory, a guide). Machine:
+    neutron(k) - proton(k) is the one W root w() on every slot, and n + e on one slot is that W."""
+    w = Root(S.w())
+    assert P.particle(w).name == "W"
+    for k in SLOTS:
+        assert Root(S.neutron(k)) - Root(S.proton(k)) == w
+        assert Root(S.neutron(k)) + Root(S.electron(k)) == w
+
+
+def test_the_proton_is_stable() -> None:
+    """Observed (IAEA ground states): H-1 is STABLE (measured lifetime above 1e34 years, from memory, a guide).
+    Machine: the tick keeps every root's name, so no quark of a proton ever becomes a lepton (run 2411)."""
+    h1 = [r for r in _ground_rows() if r["z"] == "1" and r["n"] == "0"]
+    assert h1 and h1[0]["half_life"].strip() == "STABLE"
+    W = tick.tick_matrix()
+    assert all(P.particle(Root(int(v) for v in W @ np.array(a, dtype=np.int64))).name == P.particle(a).name
+               for a in e8.ROOTS)
+
+
+def test_hydrogen_does_not_annihilate() -> None:
+    """Observed: hydrogen is stable; its electron and proton never annihilate. Machine: no quark of any proton triple is
+    the opposite of any electron (machine.world, run 2411)."""
+    from physics.tests.machine.test_world import triples
+    assert all(q != -Root(S.electron(k)) for t in triples("p") for q in t for k in SLOTS)
+
+
+def test_an_electron_and_a_positron_annihilate() -> None:
+    """Observed: e+ e- -> light. Machine: the positron's root is the proton root (Lbar, charge +1), the electron its
+    opposite; placed head on they annihilate at their first meeting and nothing is left (machine.world)."""
+    pos = Root(S.proton(SLOTS[0]))
+    assert P.particle(pos).name == "Lbar" and P.particle(pos).charge == 1
+    assert P.particle(-pos).name == "L" and P.particle(-pos).charge == -1
+    W = tick.tick_matrix()
+    d = 2 * sum(np.linalg.matrix_power(W, s) @ np.array(pos, dtype=np.int64) for s in range(5))
+    w = world.World()
+    w.add([pos], tag="e+")
+    w.add([-pos], at=tuple(int(v) for v in d), tag="e-")
+    w.step(Lp.DAY)
+    assert len(w.annihilations) == 1 and w.chronons == []
+
+
+def main() -> int:
+    tests = [test_the_deuteron_is_the_only_two_nucleon_nucleus, test_beta_decay_turns_a_neutron_into_a_proton_through_the_w,
+             test_the_proton_is_stable, test_hydrogen_does_not_annihilate, test_an_electron_and_a_positron_annihilate]
+    for t in tests:
+        t()
+        print("ok", t.__name__)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

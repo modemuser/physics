@@ -22,21 +22,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))
 DATA = os.path.join(ROOT, 'registry', 'data')
 from physics.nuclei import chart as nu
+from physics.nuclei.measured import ground_states
 
 
 def load() -> dict[tuple[int, int], float]:
-    """{(Z, N): measured binding in MeV}. The file gives keV a nucleon; taken to 1 keV a nucleon, as the page does."""
-    out: dict[tuple[int, int], float] = {}
-    with open(os.path.join(DATA, 'iaea_ground_states.csv')) as f_in:
-        for r in csv.DictReader(f_in):
-            try:
-                Z, N = int(r['z']), int(r['n'])
-            except ValueError:
-                continue
-            if Z < 2 or N < 2 or not r['binding'].strip() or r['me_systematics'].strip() == 'Y':
-                continue
-            out[(Z, N)] = round(float(r['binding']) / 1000, 3) * (Z + N)
-    return out
+    """{(Z, N): measured binding in MeV} (nuclei.measured)."""
+    return dict(ground_states())
 
 
 M: dict[tuple[int, int], float] = load()

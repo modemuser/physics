@@ -35,9 +35,30 @@ def test_the_dictionary_is_an_isometry_of_e12() -> None:
             assert D.ip(images[i], images[j]) == D.ip(basis[i], basis[j])
 
 
+def test_two_frames_each_hold_one_motion_still() -> None:
+    """Run 2405 (CRY-NEW-194). In the tick's own labels (physics.particles) the tick keeps a root's name over a whole
+    day, and no carrier hop (a step of space) keeps one; the copies' frame is the mirror (CRY-961, CRY-254)."""
+    from physics import particles as PA
+    from physics.machine import tick
+    W = tick.tick_matrix()
+    for r in e8.ROOTS:
+        x = tuple(int(v) for v in r)
+        name = PA.particle(x).name
+        for _ in range(30):
+            x = tuple(int(v) for v in tick.act(W, x))
+            assert PA.particle(x).name == name
+    car = [tuple(int(v) for v in c[:8]) for c in D.carriers().values()]
+    for r in e8.ROOTS:
+        a = tuple(int(v) for v in r)
+        for c in car:
+            if e8.inner(a, c) == -1:
+                assert PA.particle(tuple(x + y for x, y in zip(a, c))).name != PA.particle(a).name
+
+
 def main() -> int:
     for t in (test_the_twelve_carriers_are_the_twelve_steps_of_space,
-              test_carriers_are_roots_of_e8_and_steps_are_roots_of_e12, test_the_dictionary_is_an_isometry_of_e12):
+              test_carriers_are_roots_of_e8_and_steps_are_roots_of_e12, test_the_dictionary_is_an_isometry_of_e12,
+              test_two_frames_each_hold_one_motion_still):
         t()
         print(f"ok {t.__name__}", flush=True)
     return 0

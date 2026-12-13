@@ -34,3 +34,10 @@ between the two measured values.
 Reading: the running from the Z to zero energy is, through the modem, a slide of the shares from the hinge (5/8, 3/8)
 past the thirds (2/3, 1/3) to (0.676, 0.324); theta from -14.4 to -20.6 degrees, phi from -0.255 to -0.368.
 The test checks the exact readings (128, 135, 120, 15/64, 1/30) and the measured u^2 as numbers, not as 1/16 and 1/8.
+
+## Caveat found after the run (13 Dec, from memory, not fetched)
+Away from zero energy alpha_em is scheme-dependent: 1/127.951 at M_Z is the MS-bar value; the on-shell value is
+alpha/(1 - Delta alpha) = 1/128.95 (Delta alpha = 0.059: leptons 0.0315, hadrons 0.0276). sin^2 theta_W = 0.23122 is
+MS-bar too (on-shell 1 - M_W^2/M_Z^2 = 0.223). The 0.04 per cent of 128 holds in MS-bar only; on-shell 128 is 0.7 per
+cent off. Only the zero-energy value (0.1 ppb) is scheme-free. Directly measured running (Bhabha scattering at LEP,
+TRISTAN) is good to about a per cent.

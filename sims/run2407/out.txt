@@ -89,3 +89,10 @@ nows with a majority kind (>= 2 of 3): 968/3840 = 0.252
 roots whose most frequent majority-in-the-now is their own starting kind: 4/128
 how many nows the top kind wins, per root: Counter({4: 64, 0: 28, 6: 20, 12: 16})
 examples: [('nu^c', 'other', 4, 4), ('e^c', None, 0, 0), ('d', 'Higgs-shaped', 4, 13), ('d', 'Higgs-shaped', 4, 13), ('u', 'gluon', 4, 8), ('u', 'other', 4, 4), ('u^c', 'other', 12, 16), ('d^c', 'Higgs-shaped', 4, 13)]
+
+--- the now as the hour: a sliding window of k ticks (copies frame), plurality kind
+  k= 3: top kind share 0.425  strict plurality 0.252  top = root's day-start kind 0.104  top = centre tick kind 0.156
+  k= 5: top kind share 0.350  strict plurality 0.546  top = root's day-start kind 0.095  top = centre tick kind 0.287
+  k=10: top kind share 0.280  strict plurality 0.654  top = root's day-start kind 0.069  top = centre tick kind 0.227
+  k=15: top kind share 0.260  strict plurality 0.669  top = root's day-start kind 0.060  top = centre tick kind 0.235
+  k=30: top kind share 0.242  strict plurality 0.719  top = root's day-start kind 0.060  top = centre tick kind 0.300

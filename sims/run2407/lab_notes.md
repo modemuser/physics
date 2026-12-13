@@ -50,3 +50,13 @@ every tick. In the tick's own frame the now shows the same name always (CRY-NEW-
 **So** neither frame alone gives an identity kept both in time and in space: the tick's frame keeps it in time, the
 copies' frame in space. Open: whether a bound state (a nucleon as three roots, the seesaw pairs, a deuteron) has a
 kind that wins the now; or whether the observer's frame lies between the two (they are conjugate, CRY-981).
+
+## The now as the hour (a third of a day, 10 ticks)
+
+**Asked.** Maybe the now is the hour, between a tick and a day. **Found** (sliding windows, plurality kind, copies'
+frame, 128 matter roots x 30): the top kind's share of the window is 0.43, 0.35, 0.28, 0.26, 0.24 at k = 3, 5, 10,
+15, 30, and it is the root's own kind 0.10, 0.10, 0.07, 0.06, 0.06. No window shows a single root's particle; the hour
+is no better than three ticks. **So** a lone root is not what the observer sees as a particle: the tick's frame keeps
+identity in time, the copies' frame in space, no single root both. **Next:** the hour as the now on bound states (a
+nucleon as three quark roots, the seesaw pairs, a deuteron): do their combined labels win the hour though their parts
+do not. Data comparison (R-ratio, parton momentum fractions) waits until this is understood.

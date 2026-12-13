@@ -1,0 +1,25 @@
+[    7.7s] static S A-W: (B, S) {'deuteron': (np.float64(6.1518), np.float64(1.0)), 'triton': (np.float64(10.7656), np.float64(0.5)), 'helium-3': (np.float64(10.7656), np.float64(0.5)), 'helium-4': (np.float64(20.1699), np.float64(0.0))}  ratios t, He-3, He-4 / d [np.float64(1.75), np.float64(1.75), np.float64(3.28)]  (measured (3.81, 3.47, 12.72))
+[   15.4s] static S A-N: (B, S) {'deuteron': (np.float64(6.1518), np.float64(1.0)), 'triton': (np.float64(10.7656), np.float64(0.5)), 'helium-3': (np.float64(10.0156), np.float64(1.5)), 'helium-4': (np.float64(18.9922), np.float64(0.0))}  ratios t, He-3, He-4 / d [np.float64(1.75), np.float64(1.63), np.float64(3.09)]  (measured (3.81, 3.47, 12.72))
+[   22.9s] static S B-W: (B, S) {'deuteron': (np.float64(1.255), np.float64(1.0)), 'triton': (np.float64(2.4502), np.float64(1.5)), 'helium-3': (np.float64(2.6672), np.float64(0.5)), 'helium-4': (np.float64(4.5821), np.float64(0.0))}  ratios t, He-3, He-4 / d [np.float64(1.95), np.float64(2.13), np.float64(3.65)]  (measured (3.81, 3.47, 12.72))
+[   30.3s] static S B-N: (B, S) {'deuteron': (np.float64(1.255), np.float64(1.0)), 'triton': (np.float64(2.4502), np.float64(1.5)), 'helium-3': (np.float64(2.1645), np.float64(1.5)), 'helium-4': (np.float64(3.6656), np.float64(2.0))}  ratios t, He-3, He-4 / d [np.float64(1.95), np.float64(1.72), np.float64(2.92)]  (measured (3.81, 3.47, 12.72))
+[   42.6s] static F A-W: (B, S) {'deuteron': (np.float64(24.0), np.float64(1.0)), 'triton': (np.float64(42.0), np.float64(0.5)), 'helium-3': (np.float64(42.0), np.float64(0.5)), 'helium-4': (np.float64(78.6893), np.float64(-0.0))}  ratios t, He-3, He-4 / d [np.float64(1.75), np.float64(1.75), np.float64(3.28)]  (measured (3.81, 3.47, 12.72))
+[   54.7s] static F A-N: (B, S) {'deuteron': (np.float64(24.0), np.float64(1.0)), 'triton': (np.float64(42.0), np.float64(0.5)), 'helium-3': (np.float64(37.3846), np.float64(0.5)), 'helium-4': (np.float64(74.0947), np.float64(-0.0))}  ratios t, He-3, He-4 / d [np.float64(1.75), np.float64(1.56), np.float64(3.09)]  (measured (3.81, 3.47, 12.72))
+[   66.7s] static F B-W: (B, S) {'deuteron': (np.float64(24.0), np.float64(1.0)), 'triton': (np.float64(42.0), np.float64(0.5)), 'helium-3': (np.float64(42.0), np.float64(0.5)), 'helium-4': (np.float64(78.6893), np.float64(-0.0))}  ratios t, He-3, He-4 / d [np.float64(1.75), np.float64(1.75), np.float64(3.28)]  (measured (3.81, 3.47, 12.72))
+[   78.7s] static F B-N: (B, S) {'deuteron': (np.float64(24.0), np.float64(1.0)), 'triton': (np.float64(42.0), np.float64(0.5)), 'helium-3': (np.float64(37.3846), np.float64(0.5)), 'helium-4': (np.float64(74.0947), np.float64(-0.0))}  ratios t, He-3, He-4 / d [np.float64(1.75), np.float64(1.56), np.float64(3.09)]  (measured (3.81, 3.47, 12.72))
+[   78.7s] S deuteron: 624 states
+[   78.7s]    A-W: B by kappa {0.5: 5.9188, 1: 5.7172, 2: 5.3893, 4: 4.9203, 8: 4.2751, 16: 3.2611}
+[   78.8s]    A-N: B by kappa {0.5: 5.9188, 1: 5.7172, 2: 5.3893, 4: 4.9203, 8: 4.2751, 16: 3.2611}
+[   78.8s]    B-W: B by kappa {0.5: 1.0412, 1: 0.8856, 2: 0.6691, 4: 0.3685, 8: -0.1218, 16: -1.0346}
+[   78.8s]    B-N: B by kappa {0.5: 1.0412, 1: 0.8856, 2: 0.6691, 4: 0.3685, 8: -0.1218, 16: -1.0346}
+[   78.8s] S triton: 13728 states
+[   79.4s]    A-W: B by kappa {0.5: 10.1741, 1: 9.6643, 2: 8.8898, 4: 7.8567, 8: 6.3547, 16: 3.7559}
+[   80.0s]    A-N: B by kappa {0.5: 10.1741, 1: 9.6643, 2: 8.8898, 4: 7.8567, 8: 6.3547, 16: 3.7559}
+[   80.4s]    B-W: B by kappa {0.5: 1.9453, 1: 1.5332, 2: 0.8809, 4: 0.1493, 8: -1.1479, 16: -3.6278}
+[   80.9s]    B-N: B by kappa {0.5: 1.9453, 1: 1.5332, 2: 0.8809, 4: 0.1493, 8: -1.1479, 16: -3.6278}
+[   80.9s] S helium-3: 13728 states
+[   81.5s]    A-W: B by kappa {0.5: 10.1741, 1: 9.6643, 2: 8.8898, 4: 7.8567, 8: 6.3547, 16: 3.7559}
+[   82.1s]    A-N: B by kappa {0.5: 9.3615, 1: 8.8401, 2: 7.9481, 4: 6.8055, 8: 5.3653, 16: 2.8019}
+[   82.5s]    B-W: B by kappa {0.5: 2.1373, 1: 1.7869, 2: 1.2987, 4: 0.5554, 8: -0.7466, 16: -3.2287}
+[   83.1s]    B-N: B by kappa {0.5: 1.63, 1: 1.2088, 2: 0.5288, 4: -0.4126, 8: -1.6908, 16: -4.1611}
+[   83.3s] S helium-4: 274560 states
+[  374.2s]    A-W: B by kappa {0.5: 19.1804, 1: 18.2173, 2: 16.5587, 4: 14.4267, 8: 11.5737, 16: 6.7073}

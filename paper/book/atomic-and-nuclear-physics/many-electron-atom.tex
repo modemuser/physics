@@ -1,0 +1,58 @@
+\section{Many electrons: the filling order builds itself, and the atom's energies follow from one Hamiltonian}\label{many-electron-atom}
+The first atom has one electron. With more than one, three things must come from somewhere: the sign of a swap of two electrons, the order in which the subshells fill, and the energies that decide where an atom leaves that order. This section takes each from the structure where it can and says plainly where it uses standard physics. Nothing in it is tuned to an atom. Once the electron's laws are given, the atom has no free number: every level follows from one Hamiltonian,
+
+\[H = \sum_i\Big[c\,\boldsymbol\alpha_i\!\cdot\!\mathbf p_i + \beta_i c^2 - \frac{Z}{r_i}\Big] + \sum_{i<j}\frac{1}{r_{ij}}, \qquad c = \frac1{\alpha_{\rm em}} ,\]
+
+and what follows are ever fuller solutions of it.
+
+\paragraph{The swap sign}
+Each place carries one sixteen with two fermion modes, which satisfy the full anticommutation relations, also with each other; the place's parity $(1 - 2n_\uparrow)(1 - 2n_\downarrow)$ anticommutes with both. Carried past the earlier places, the modes at different places anticommute exactly, $\{c_{x s}, c_{y t}^\dagger\} = \delta_{xy}\delta_{st}$ (three places, 4096 states). Electrons put in by these modes have the amplitude
+
+\[\Psi(x_1 s_1, \dots, x_N s_N) = \det\big[\phi_k(x_j)\,\delta_{s_j\sigma_k}\big] ,\]
+
+so the swap of two electrons flips the sign for every spin, same-spin pairs included, and two same-spin electrons at one place give zero. The spin is code: $S_+ = c_\uparrow^\dagger c_\downarrow$, $S_- = c_\downarrow^\dagger c_\uparrow$, $S_z = (n_\uparrow - n_\downarrow)/2$ close as $su(2)$. The order of places is put in as the counting order; every order gives the same amplitudes \mk{CRY-NEW-106}.
+
+\paragraph{The spin of a level and the filling order}
+With $k$ electrons in a level of $n$ places, open modes of one spin first, the all-up state has $S_z = k/2$ and $S_+$ gives zero on it; past half filling the $2n - k$ holes carry the spin. So
+
+\[S = \tfrac12\min(k,\, 2n - k)\]
+
+for every $n$ (by hand; equal to the modes' $S^2$ for $n = 1, 3, 5$ at every $k$, computed) \mk{CRY-NEW-116, CRY-NEW-120}. The order of filling is not typed in: the atom's screened field (the Thomas--Fermi field, $\chi'' = \chi^{3/2}/\sqrt x$, standard physics used) binds each subshell first at a threshold charge $Z_c(n, l)$ (1s 0.46, 2s 2.58, 2p 6.62, 3s 7.66, 3p 14.71, 4s 17.03, 3d 25.97, \dots), and these thresholds fall in Madelung's order \mk{CRY-2000, CRY-NEW-119}. Filled in that built order, $2S + 1$ equals the measured ground multiplicity for 95 of the 102 elements from H to Lr that are given in LS coupling. The seven misses, Cr, Nb, Mo, Pd, Ce, Gd and Cm, were named before the comparison: they are the atoms that move an electron between nearly level s, d and f places and change $2S + 1$ by it \mk{CRY-NEW-120}. Against the measured configurations, 20 atoms to Lr leave the built order. Early in a row every one lies below the threshold of the level being filled (Cr; Nb, Mo; La, Ce, Gd; Ac to Np, Cm), and the 5d row, which starts above its threshold, has none; late in a row the d shell closes by taking s electrons (Cu; Ru to Ag; Pt, Au) \mk{CRY-NEW-121}. This was seen before it was written down: a lead, not a prediction. Hund's first rule is used as the reading of the exchange sign.
+
+\paragraph{The first molecule}
+Two protons held at a distance $R$ on the net, with the electron's motion the first atom's and the sign of every pair from the charges of the roots: H$_2^+$ binds at $R_e = 1.96\,a$ by $0.213$ of hydrogen's binding (exact in the continuum: $2.00\,a_0$, $0.205$); H$_2$ binds in the singlet at $1.50\,a$ and repels in the triplet at every $R$ \mk{CRY-NEW-117}. Let go on that curve, with the reduced mass $m_p/2$ put in, the protons swing about $R_e$ and nine vibrational levels are bound, $\omega_e = 3789\ \mathrm{cm^{-1}}$ (measured: fifteen levels, $4401\ \mathrm{cm^{-1}}$); the depth is short because two configurations hold no correlation \mk{CRY-NEW-118}.
+
+\paragraph{The energies, stage by stage}
+Which configuration an atom takes is decided by energies, and the outliers of the built order are the hard test: 22 atoms and neighbours, each computed in both configurations, $\Delta = E(\text{moved}) - E(\text{built})$, right when its sign is the measured one. The engine was built in four stages, each a fuller solution of the same $H$; the spherical average over $m$ in an open subshell and Slater's average over its same-spin pairs are used throughout.
+
+\begin{center}\begin{tabular}{p{0.42\linewidth}lll}\hline
+stage & He ionization & Li ionization & outliers right \\ \hline
+mean field, local exchange \mk{CRY-NEW-122, CRY-NEW-123} & 22.07 eV & 5.03 eV & 12 of 22 \\
+exact exchange from the swap sign \mk{CRY-NEW-124} & 23.447 & 5.343 & 16 \\
+with Dirac's equation \mk{CRY-NEW-126} & & & 17 \\
+with correlation at second order \mk{CRY-NEW-128} & 24.449 & 5.383 & 16 \\
+measured & 24.587 & 5.392 & 22 \\
+\hline\end{tabular}\end{center}
+
+\textbf{Exact exchange.} Spin by spin, with radial functions $r^{l+1}e^{-\zeta r}$ in an even-tempered set, the engine reaches the Hartree--Fock limits: hydrogen $-0.5$ exactly, helium $-2.8616774$ ($-2.8616800$), beryllium $-14.5730153$, neon $-128.54702$, argon $-526.81725$ Ha (limits $-14.5730232$, $-128.5470981$, $-526.817513$); lithium's 2s to 2p is $1.841$ eV ($1.848$) \mk{CRY-NEW-124}. The self-repulsion that local exchange leaves is gone, and the outliers go from 12 right to 16.
+
+\textbf{Relativity.} With the one-electron part replaced by Dirac's, exactly decoupled and without spin-orbit, $c = 1/\alpha_{\rm em}$, Dirac's 1s comes out to $5\times10^{-5}$ at $Z = 80$. Gold's ionization rises by 1.75 eV and silver's by 0.43 (to 7.683 and 6.355 eV; measured 9.226 and 7.576): the relativistic contraction of gold's 6s. Moving s to d costs $0.2$ to $0.4$ eV more in 3d and $1.7$ to $3.3$ in 5d; moving f to d costs $2.7$ to $3.7$ eV less in 4f and $4.7$ to $6.8$ per electron in 5f. Ce, Th, U and Cm turn right; 17 of 22. A control with the same basis and no relativity reproduces the previous stage, so the shifts are relativity's alone \mk{CRY-NEW-126}.
+
+\textbf{Correlation.} The electrons' avoidance of each other, to second order,
+
+\[E_2 = -\sum_{i<j,\ a<b}\frac{|\langle ij\|ab\rangle|^2}{\varepsilon_a + \varepsilon_b - \varepsilon_i - \varepsilon_j} ,\]
+
+gives helium's correlation $-0.0368$ Ha against the second-order limit $-0.0374$, and helium's and lithium's ionization to 0.6 and 0.2 per cent. Its sign is the expected one in every row: s to d cheaper, f to d mostly dearer. But where two configurations lie close the denominators shrink and the second order overshoots: Cu $-3.46$ eV against about $-1.5$, Ni $-3.80$, Ce $+7.60$, U $+3.36$. So 16 of 22, with the rows 4d, 5d and 5f separating the atoms that move from those that stay exactly, and 3d and 4f not \mk{CRY-NEW-128}.
+
+\paragraph{Where we stop}
+The remaining misses are the near-degenerate configurations, where a second-order correction is known to fail. The known cure is to let the near configurations mix first and correlate after (4f with 5d in Ce, 3d with 4s in Ni), or to sum the pair corrections to all orders; full solutions of this same Hamiltonian, with small corrections of quantum electrodynamics, are published to reach light atoms to meV and gold's ionization to about 0.01 eV (from memory, not opened). The misses mark where a cheap solution stops, not a fault of $H$, and we stop here. Within each row a single shift of the zero would make every atom right; that would be a fit, and none is made. The last per cent tests the arithmetic, not the structure: once the electron, the Coulomb law, the swap sign and Dirac's equation are given, the atom is standard physics, and the structure's share lies upstream, in giving them.
+
+\paragraph{Gravity in the atom}
+The structure has gravity in the same machine, so it can be put into the atom. Its size beside the Coulomb law is
+
+\[\frac{G m_e m_p}{e^2/4\pi\varepsilon_0} \approx 4.4\times10^{-40} ,\]
+
+which moves hydrogen's ground level by about $6\times10^{-39}$ eV: nothing any atom can show. What gravity does to an atom is to set its clock. Every level of an atom at a place runs at that place's rate, $N = \alpha/\omega$ \mk{STA-037}, so two atoms a height $h$ apart near the Earth differ in frequency by $gh/c^2 \approx 1.1\times10^{-16}$ per metre, the gravitational redshift between static clocks, which atomic clocks measure; their structure is the same at both heights.
+
+\paragraph{What is put in, and what is open}
+Used from standard physics: the central field averaged over $m$, the Thomas--Fermi field for the order, Slater's average in an open subshell, Dirac's equation without spin-orbit, the electrons' repulsion nonrelativistic, a point nucleus, the protons held still in the molecule. Put in: the counting order of places, Hund's first rule as the reading of the exchange sign, $m_p/m_e$. Open: spin-orbit, of the size of the remaining misses; the near configurations mixed before correlating; the queued Lean proof of $S = \tfrac12\min(k, 2n - k)$. Predictions that failed are on record: exact exchange overshooting the local engine's windows, the size of the f shift under Dirac's equation and W turned right by it, neon's correlation and the size of correlation in the outliers \mk{CRY-NEW-124, CRY-NEW-126, CRY-NEW-128}.

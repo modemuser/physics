@@ -120,13 +120,30 @@ def test_what_arrives_is_a_charge_vector_read_two_ways() -> None:
     assert screen.arrives_as(hydrogen)["form"] == "nothing"
 
 
+def test_carriers_on_the_tick() -> None:
+    """Run 2345: nucleon number is read along the steady line (H = -b, so b(r) = 2Y on every root); the kind-changing
+    passing roots lie on the two-carrier (period 2), the 20 movers on the five-carrier (period 5)."""
+    from physics import e8
+    from physics.machine.tick import day_vector
+    from physics.modem import modulation as mod
+    b = day_vector()
+    H = NF.nucleon_number_direction()
+    assert H == tuple(-x for x in b)
+    assert all(3 * NF.nucleon_number(r) == -e8.inner(r, b) for r in e8.ROOTS)
+    pr = NF.passing_roots()
+    assert len(pr["keep_kind"]) == 20 and len(pr["change_kind"]) == 2
+    assert all(mod.period(v) == 5 and mod.brightness(v)[5] == 2 for v in pr["keep_kind"])
+    assert all(mod.period(v) == 2 and mod.brightness(v)[2] == 2 for v in pr["change_kind"])
+
+
 def main() -> int:
     for t in (test_the_nucleon_roots_read_number_kind_and_charge,
               test_the_nuclear_force_is_charge_independent_and_prefers_n_equal_z,
               test_summed_over_a_nucleus_the_terms_take_the_formulas_forms,
               test_one_coupling_read_twice_forces_the_core_and_leaves_one_ratio,
               test_what_passes_rides_the_carriers_and_what_arrives_is_a_body_only_with_both_kinds,
-              test_what_arrives_is_a_charge_vector_read_two_ways):
+              test_what_arrives_is_a_charge_vector_read_two_ways,
+              test_carriers_on_the_tick):
         t()
         print(f"ok {t.__name__}")
     return 0

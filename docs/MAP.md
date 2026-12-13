@@ -40,7 +40,7 @@ Marks: ■ proven, ▣ computed, ▤ by-hand, ◆ adopted, ◇ put-in, ○ open,
 | [Spine chapter: Quantum mechanics: the walk](#sp_13) | 53 | 110 | 2 |  |  | 5 |  |  |  |  | 170 | 3 |
 | [Spine chapter: Electromagnetism and light](#sp_14) | 9 | 24 | 2 |  |  | 1 |  |  |  |  | 36 | 2 |
 | [Spine chapter: Gravitation](#sp_15) | 75 | 139 | 10 |  |  | 6 |  | 1 |  |  | 231 | 13 |
-| [Spine chapter: Atomic and nuclear physics](#sp_16) | 2 | 217 | 2 |  | 1 | 3 |  | 1 | 2 |  | 228 | 4 |
+| [Spine chapter: Atomic and nuclear physics](#sp_16) | 2 | 218 | 2 |  | 1 | 3 |  | 1 | 2 |  | 229 | 4 |
 | [Spine chapter: Particle physics: the masses](#sp_17) | 27 | 119 |  |  | 1 | 5 |  | 4 | 1 |  | 157 |  |
 | [Spine chapter: Thermodynamics](#sp_18) | 12 | 17 | 3 |  |  |  |  |  |  |  | 32 |  |
 | [Spine chapter: Cosmology: the world as a whole](#sp_19) | 4 | 13 | 3 |  |  |  |  |  | 1 |  | 21 | 2 |
@@ -67,7 +67,7 @@ Marks: ■ proven, ▣ computed, ▤ by-hand, ◆ adopted, ◇ put-in, ○ open,
 | [What is put in: E8, the order of nodes, the tower's readings](#putin) | 3 | 4 |  | 2 | 32 | 4 | 59 |  |  | 3 | 107 | 3 |
 | [Pictures, in his words](#pictures) | 2 | 3 |  |  |  | 12 |  |  |  |  | 17 |  |
 
-Worked cases in all: 193 of 2029 results.
+Worked cases in all: 193 of 2030 results.
 
 ## Headlines
 
@@ -4485,6 +4485,7 @@ b-Gb against the chart by region (mean, signed): N or Z = 50 2.70 (+2.70) -> 2.2
 - ◇ `CRY-NEW-182` **A working assumption: the strong coupling's machine value is a third of a day, 1/alpha_s = ℸ/3 = 10, the hour (three times the weak's 1/ℸ); the day's drift does not show the third (colour carriers take 0.6 of its square, leptons 0.4, gluons none).** Built (run 2394): machine.tick.THIRD = 10, modem.projection.strong_coupling() = 1/10 = 3 weak_coupling(); the hour is a word with no symbol (13 Dec); test in test_modem. Computed: sum over roots of f^2 = 1800 = 60 x 30; colour carriers 1080, leptons 720, gluons, W and ring roots 0. — runs 2394 *Open: Where in the machine the third of a day sits; the place on the modem where the strong reads its value (337 GeV in the measured running).*
 - ▣ `CRY-NEW-183` **Helium-3's gap to the triton in the model: light 0.591 MeV (box-converged to 0.3 per cent) plus the neutron's mass 0.016 = 0.607 against 0.764; the machine's pull is charge symmetric (30.524 w for both), so the charge-symmetry breaking (about 0.08 by the standard split) is missing, and the light is about 11 per cent short.** Computed (run 2395; few_body at x3 = 0.7653, kappa = m c^2/ℸ; seesaws.ground_pull(3,1) = ground_pull(3,2)). <1/r> 0.58082, 0.57914, 0.57892 at R2 = 50, 80, 110; mass step d = (m_n - m_p)/(3m) = 4.59e-4 gives 0.0161 MeV. — runs 2395 *Open: Where the machine breaks charge symmetry in the pull (the proton and neutron roots differ; the down-up step); whether the light's short distances (below u = 1.41 fm, kept out by the raster's hard core) carry the missing 11 per cent.*
 - ▣ `CRY-NEW-184` **The machine is exactly charge symmetric: the changer's reflection carries the ten protons onto the ten neutrons slot by slot, keeping every inner product (pp = nn), and the screen tells p from n only by T3 (own time -1 and -2); so charge-symmetry breaking of the pull can come only from the down-up step.** Computed exactly (run 2396; matter.slots.charge_swap, modem.screen.pi5, own_time; test test_slots). pp and nn inner products {1: 30, 0: 15}; images p (0,0,0,-1), n (-1,-1,-1,1); own time -3Y + T3. — runs 2396 *Open: How the down-up step (m_d - m_u) enters the pull: the one source left for the charge-symmetry breaking in t - He-3 and for the neutron step.*
+- ▣ `CRY-NEW-185` **Two closed helium-4 units barely pull on each other: the cross pull is the scalar part only, 3/4 w per touching pair at best (3/8 at worst), 40 times below the pull inside a unit; the direct fold of two frozen units repels at touching distance (+0.75 MeV at 3.5-4.2 fm, the light wins) and attracts only where the units overlap.** A closed unit holds each spin-isospin state once, so a cross pair feels Tr(2 day exchange)/16 = 9/2 - 6b (seesaws.cross_pull, exact). Folding two frozen helium-4 ground states (few_body A=4, R2=16, x=0.765) on the raster with a hard core and the light between protons: total +0.75 MeV at centres 2.5-3.0 u (u = 1.41 fm), +0.15 at 2.0-2.5 u, attraction only below 2 u where the units overlap (-2.37 MeV at 0.5-1.0 u, the region antisymmetry forbids; not counted). The machine saturates; the alpha-alpha attraction carbon-12 needs is not in the direct term. — runs 2397 *Open: The exchange term between the units (antisymmetry across them) is left out; for an exchange-type pull that is where the cross attraction lives. Next: the exchange term, the alpha-alpha curve, beryllium-8 and carbon-12.*
 
 <a id="sp_17"></a>
 ## Spine chapter: Particle physics: the masses

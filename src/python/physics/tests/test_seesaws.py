@@ -56,13 +56,21 @@ def test_ground_pulls() -> None:
         assert abs(S.ground_pull(A, Z)[0] - 30.524174696) < 1e-8
 
 
+def test_closed_units_barely_pull_on_each_other() -> None:
+    """two helium-4 units: the cross pull is the scalar part only, 3/4 w at best per touching pair (run 2397)"""
+    best, worst = S.cross_pull(4, 2)
+    assert abs(best - 0.75) < 1e-12 and abs(worst - 0.375) < 1e-12
+    assert best < S.ground_pull(4, 2)[0] / 40
+
+
 def main() -> int:
     for t in (test_the_seesaws_carry_the_package_labels, test_one_w_trades_every_proton_for_its_neutron,
               test_the_tower_closes_into_su4, test_the_day_product_in_slots, test_channels_and_su4_in_the_mean,
-              test_ground_pulls):
+              test_ground_pulls, test_closed_units_barely_pull_on_each_other):
         t()
         print(f"ok {t.__name__}", flush=True)
     return 0
+
 
 
 if __name__ == "__main__":

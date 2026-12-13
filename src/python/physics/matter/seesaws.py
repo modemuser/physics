@@ -264,3 +264,18 @@ def rendering_day_product(a: Root, b: Root, i: int) -> int:
 def frame_day_product(a: Root, b: Root) -> Fraction:
     """the day product averaged over the frame's four renderings (the four links, stack.frame)"""
     return Fraction(sum(rendering_day_product(a, b, i) for i in range(4)), 4)
+
+
+def cross_pull(A: int = 4, Z: int = 2) -> tuple[float, float]:
+    """(best, worst) pull per touching pair between two closed units, units of w (run 2397, CRY-NEW-185).
+    A nucleon of one unit and one of another are distinguishable, and a closed unit holds each of the four
+    spin-isospin states once, so a cross pair feels the pair operator traced over its 16 spin-isospin states:
+    Tr(2 day exchange)/16 with day = (6b - 9/2) + 30 t.t', exchange = 1/2 + 2 s.s' leaves the scalar part only,
+    9/2 - 6b for slots sharing b places. Each unit is on the slots of ground_pull(A, Z); the two units' slots
+    are disjoint; the mean over the A^2 cross pairs, best and worst over the choices."""
+    best_rel = sorted(ground_pull(A, Z)[1])
+    units = [c for c in itertools.combinations(all_slots(), A)
+             if sorted(len(a & b) for a, b in itertools.combinations(c, 2)) == best_rel]
+    vals = [sum(4.5 - 6 * len(a & b) for a in u1 for b in u2) / A ** 2
+            for u1 in units for u2 in units if not set(u1) & set(u2)]
+    return max(vals), min(vals)

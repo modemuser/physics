@@ -50,3 +50,4 @@ in the code. Three rows (4d, 5d, 5f) now separate exactly, each needing only its
 ## Next (not done)
 Correlation summed to all orders for pairs (coupled pairs), or the near-degenerate configurations allowed to mix
 before correlating, or the package's walkers on the valence electrons. One round here; no second chase of a remainder.
+Ported 13 Dec: the logic now lives in physics.matter.valence (configs, outlier_move, OUTLIER_STUDY), physics.matter.field.move_energy, physics.matter.exchange_field (move_energy, ionization, first_ionization, one_electron_1s) and physics.matter.correlation (ionization, move_energy) (tests in tests/test_field.py).

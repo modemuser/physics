@@ -195,3 +195,18 @@ def energy(z: int, config: dict[str, Any], **kw: Any) -> float:
     first = next(iter(config.values()))
     cfg = hund(config) if isinstance(first, int) else config
     return float(solve(z, cfg, **kw)["E"])
+
+
+def move_energy(z: int, solver: Any = None, **kw: Any) -> dict[str, Any]:
+    """Does the engine make an outlier's move (run 2339)? The energy change, in eV, from the built configuration of
+    atom z to the same with its row's move made (matter.valence.configs), each filled by hund and solved with `solver`
+    (default solve; matter.exchange_field passes its own). The engine moves the electron where the change is negative;
+    measured_moves is whether the measured configuration makes the move (matter.valence.outliers)."""
+    from physics.matter import valence
+    solve_with = solver or solve
+    built, moved = valence.configs(z)
+    r0 = solve_with(z, hund(built), **kw)
+    r1 = solve_with(z, hund(moved), **kw)
+    d = (r1["E"] - r0["E"]) * HARTREE_EV
+    return {"z": z, "delta_eV": d, "engine_moves": bool(d < 0), "measured_moves": valence.outlier_move(z)[3],
+            "iterations": [r0["iterations"], r1["iterations"]]}

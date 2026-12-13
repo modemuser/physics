@@ -6,6 +6,10 @@ import sys
 from physics.matter import field as F
 from physics.matter import valence as V
 
+# Tests that take minutes (run with CORE_SLOW=1): the move scans, Dirac ionizations, neon's second order.
+SLOW: list[str] = ["test_the_local_engine_moves_chromium_and_copper", "test_ionization_of_silver_and_gold_with_dirac",
+                   "test_the_exact_engine_moves_with_dirac_and_with_correlation", "test_neon_second_order_all_electrons"]
+
 
 def test_the_engine_on_hydrogen_and_helium() -> None:
     """Hydrogen -0.457 Ha (local exchange leaves one electron's own field: the 9 per cent this approximation is known
@@ -44,13 +48,9 @@ def test_exact_exchange_reaches_the_hartree_fock_limit_and_the_lithium_2p() -> N
 def test_dirac_one_electron_levels() -> None:
     """Run 2342: the engine's one-electron part with Dirac's equation (spin-free, exactly decoupled, c = 1/alpha from
     the ledger) gives Dirac's 1s, c^2 (sqrt(1 - (Z/c)^2) - 1), at Z = 20 to 1e-6 and at Z = 80 to 1e-4 relative."""
-    import numpy as np
     from physics.matter import exchange_field as X
-    c = X.light_speed()
     for z, tol in ((20, 1e-6), (80, 1e-4)):
-        B = X.Basis(z, n_basis=46, zeta_max_per_z=30.0, relativistic=True).l(0)
-        e = np.linalg.eigvalsh(B["X"].T @ B["h"] @ B["X"])[0]
-        d = c * c * (np.sqrt(1 - (z / c) ** 2) - 1)
+        e, d = X.one_electron_1s(z)
         assert abs((e - d) / d) < tol, (z, e, d)
 
 
@@ -68,10 +68,103 @@ def test_second_order_correlation_on_helium_and_lithium() -> None:
     assert abs((lip["E"] - li["E"]) * X.HARTREE_EV - 5.383) < 0.005
 
 
+def test_outlier_configurations_come_from_one_place() -> None:
+    """Runs 2339 to 2344 set each atom of the outlier rows beside the same atom with its row's move made; both
+    configurations come from matter.valence.configs. The move is the row's level (3d: 4s to 3d, 4f: 4f to 5d, ...);
+    two electrons move in Pd and Th; the measured configuration makes the move in 14 of the 22 (outliers())."""
+    assert len(V.OUTLIER_STUDY) == 22
+    built, moved = V.configs(24)
+    assert built == {"1s": 2, "2s": 2, "2p": 6, "3s": 2, "3p": 6, "3d": 4, "4s": 2}
+    assert moved["3d"] == 5 and moved["4s"] == 1 and sum(moved.values()) == sum(built.values())
+    assert V.outlier_move(46) == ("5s", "4d", 2, True) and V.outlier_move(90) == ("5f", "6d", 2, True)
+    assert V.outlier_move(74) == ("6s", "5d", 1, False) and V.outlier_move(63) == ("4f", "5d", 1, False)
+    measured = [z for z in V.OUTLIER_STUDY if V.outlier_move(z)[3]]
+    assert measured == [24, 29, 41, 42, 46, 47, 57, 58, 64, 78, 79, 90, 92, 96]
+    out = {o["z"]: o["moved"] for o in V.outliers()}
+    for z in measured:
+        src, dst, k, _ = V.outlier_move(z)
+        assert out[z] == {src: -k, dst: k}, z
+
+
+def test_the_exact_engine_moves_chromium() -> None:
+    """Run 2340 (matter.exchange_field.move_energy): with exact exchange 4s to 3d in Cr changes the energy by -1.217 eV
+    (the local engine, run 2339: -2.596; measured: Cr moves). The engine moves where the change is negative."""
+    from physics.matter import exchange_field as X
+    r = X.move_energy(24)
+    assert abs(r["delta_eV"] + 1.217) < 0.005 and r["engine_moves"] and r["measured_moves"]
+
+
+def test_exact_exchange_reaches_beryllium_and_argon() -> None:
+    """Run 2340: beryllium and argon within 1e-5 and 3e-4 Ha of the published Hartree-Fock limits -14.5730232 and
+    -526.817513 (references of the test only; the run's own errors +7.9e-6 and +2.6e-4)."""
+    from physics.matter import exchange_field as X
+    be = X.solve(4, {"1s": (1, 1), "2s": (1, 1)})["E"]
+    ar = X.solve(18, {"1s": (1, 1), "2s": (1, 1), "2p": (3, 3), "3s": (1, 1), "3p": (3, 3)})["E"]
+    assert abs(be + 14.5730232) < 1e-5 and abs(ar + 526.817513) < 3e-4
+
+
+def test_helium_and_lithium_ionization_with_exact_exchange() -> None:
+    """Run 2340: He 1s^2 to 1s: 23.447 eV (measured 24.587); the triplet and singlet 1s2s at 18.706 and 19.853, split
+    1.147 (measured 0.796); Li ionization 5.343 (measured 5.392)."""
+    from physics.matter import exchange_field as X
+    he = X.energy(2, {"1s": (1, 1)})
+    assert abs(X.ionization(2, {"1s": (1, 1)}, {"1s": (1, 0)}) - 23.447) < 0.002
+    trip = X.energy(2, {"1s": (1, 0), "2s": (1, 0)})
+    sing = 2 * X.energy(2, {"1s": (1, 0), "2s": (0, 1)}) - trip
+    assert abs((trip - he) * X.HARTREE_EV - 18.706) < 0.002 and abs((sing - he) * X.HARTREE_EV - 19.853) < 0.002
+    assert abs(X.ionization(3, {"1s": (1, 1), "2s": (1, 0)}, {"1s": (1, 1)}) - 5.343) < 0.002
+
+
+def test_the_local_engine_moves_chromium_and_copper() -> None:
+    """Run 2339 (matter.field.move_energy): the local-exchange engine's change for 4s to 3d is -2.596 eV in Cr and
+    -2.182 in Cu, -2.023 in Nb (5s to 4d), -4.750 in Ag; each moves, as measured."""
+    for z, d in ((24, -2.596), (29, -2.182), (41, -2.023), (47, -4.750)):
+        r = F.move_energy(z)
+        assert abs(r["delta_eV"] - d) < 0.005 and r["engine_moves"] and r["measured_moves"], (z, r)
+
+
+def test_ionization_of_silver_and_gold_with_dirac() -> None:
+    """Run 2342: ionization of Ag (5s) and Au (6s) from the measured configurations: nonrelativistic 5.921 and 5.931
+    eV, with Dirac's equation 6.355 and 7.683 (measured 7.576 and 9.226)."""
+    from physics.matter import exchange_field as X
+    for z, nr, rel in ((47, 5.921, 6.355), (79, 5.931, 7.683)):
+        assert abs(X.first_ionization(z) - nr) < 0.002 and abs(X.first_ionization(z, relativistic=True) - rel) < 0.002
+
+
+def test_the_exact_engine_moves_with_dirac_and_with_correlation() -> None:
+    """Run 2342 and 2344 (move_energy with relativistic=True, and matter.correlation.move_energy): copper's 4s to 3d is
+    +0.068 eV with Dirac's equation (the engine stays, measured moves) and -3.461 with second-order correlation;
+    chromium -1.010 and -2.406 (field only -1.010)."""
+    from physics.matter import correlation as C
+    from physics.matter import exchange_field as X
+    assert abs(X.move_energy(29, relativistic=True)["delta_eV"] - 0.068) < 0.005
+    r = C.move_energy(24, l_max=4, relativistic=True)
+    assert abs(r["delta_eV"] + 2.406) < 0.005 and abs(r["delta_field_eV"] + 1.010) < 0.005
+
+
+def test_second_order_helium_by_l_max() -> None:
+    """Run 2344: helium's E2 for l_max 2, 4, 6 is -0.035517, -0.036666, -0.036825 (limit -0.0374); with it and l_max 6
+    the ionization is 24.449 eV, field only 23.447 (measured 24.587); lithium 5.383 and 5.343 (5.392)."""
+    from physics.matter import correlation as C
+    for lm, e2 in ((2, -0.035517), (4, -0.036666), (6, -0.036825)):
+        assert abs(C.second_order(2, {"1s": (1, 1)}, l_max=lm)["E2"] - e2) < 2e-6
+    he, hep = C.second_order(2, {"1s": (1, 1)}, l_max=6), C.second_order(2, {"1s": (1, 0)})
+    from physics.matter import exchange_field as X
+    assert abs((hep["E"] - he["E"]) * X.HARTREE_EV - 24.449) < 0.002
+    assert abs((hep["E_field"] - he["E_field"]) * X.HARTREE_EV - 23.447) < 0.002
+    tot, fld = C.ionization(3, {"1s": (1, 1), "2s": (1, 0)}, {"1s": (1, 1)}, frozen=1e9)
+    assert abs(tot - 5.383) < 0.002 and abs(fld - 5.343) < 0.002
+
+
+def test_neon_second_order_all_electrons() -> None:
+    """Run 2344: neon's second-order correlation, all electrons, l_max 4, cut 40 Ha: -0.32132 Ha."""
+    from physics.matter import correlation as C
+    ne = C.second_order(10, {"1s": (1, 1), "2s": (1, 1), "2p": (3, 3)}, frozen=1e9)
+    assert abs(ne["E2"] + 0.32132) < 2e-5
+
+
 def main() -> int:
-    for t in (test_the_outliers_early_in_a_row_lie_below_the_threshold, test_the_engine_on_hydrogen_and_helium,
-              test_exact_exchange_reaches_the_hartree_fock_limit_and_the_lithium_2p,
-              test_dirac_one_electron_levels, test_second_order_correlation_on_helium_and_lithium):
+    for t in (test_the_engine_on_hydrogen_and_helium, test_the_outliers_early_in_a_row_lie_below_the_threshold, test_exact_exchange_reaches_the_hartree_fock_limit_and_the_lithium_2p, test_dirac_one_electron_levels, test_second_order_correlation_on_helium_and_lithium, test_outlier_configurations_come_from_one_place, test_the_exact_engine_moves_chromium, test_exact_exchange_reaches_beryllium_and_argon, test_helium_and_lithium_ionization_with_exact_exchange, test_the_local_engine_moves_chromium_and_copper, test_ionization_of_silver_and_gold_with_dirac, test_the_exact_engine_moves_with_dirac_and_with_correlation, test_second_order_helium_by_l_max, test_neon_second_order_all_electrons):
         t()
         print(f"ok {t.__name__}")
     return 0

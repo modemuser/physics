@@ -59,8 +59,36 @@ def test_the_screen_and_the_window_are_galois_conjugates() -> None:
     assert np.allclose([R[i] @ CARTAN @ Gp @ R[i] for i in orb[1]], 1 - 1 / s5, atol=1e-12)
 
 
+def test_the_icosian_products_and_the_halves_on_the_fixed_four() -> None:
+    """Run 2341 (I2 to I4): the product of any two roots has integer coordinates; the roots' norms a + b phi are 1
+    (120 roots) and 2 - phi (120); Phi P5 = (1 + W^6 + W^-6) P5; on the four directions the clock of five fixes (the
+    complement of P5) each Galois half has rank 2 and Phi keeps that complement; Phi does not keep the day's vector
+    b, u2 or V3 alone."""
+    W = tick_matrix()
+    R = np.array(ROOTS, dtype=np.int64)
+    orb = I.orbits()
+    ic = I.Icosians(unit=orb[0][0])
+    assert all(all(isinstance(c, (int, np.integer)) for c in ic.mul(x, y)) for x in R[:60] for y in R[::7])
+    norms: dict = {}
+    for r in R:
+        norms[ic.norm(r)] = norms.get(ic.norm(r), 0) + 1
+    assert norms == {(1, 0): 120, (2, -1): 120}
+    Phi = I.phi_matrix()
+    P5 = np.array([[float(v) for v in r] for r in screen.P5()])
+    W6, W6i = np.linalg.matrix_power(W, 6), np.linalg.matrix_power(W, 24)
+    assert np.allclose(Phi @ P5, (np.eye(8) + W6 + W6i) @ P5, atol=1e-12)
+    Gp, Gm = I.galois_halves()
+    F = np.eye(8) - P5
+    assert np.linalg.matrix_rank(Gp @ F, tol=1e-9) == 2 and np.linalg.matrix_rank(Gm @ F, tol=1e-9) == 2
+    assert np.allclose(Phi @ F, F @ Phi @ F, atol=1e-9)
+    for P in (screen.P1(), screen.P2(), screen.P3()):
+        P = np.array([[float(v) for v in r] for r in P])
+        assert not np.allclose(Phi @ P, P @ Phi @ P, atol=1e-9)
+
+
 def main() -> int:
-    for t in (test_the_clocks_of_five_make_e8_the_icosians, test_the_screen_and_the_window_are_galois_conjugates):
+    for t in (test_the_clocks_of_five_make_e8_the_icosians, test_the_screen_and_the_window_are_galois_conjugates,
+              test_the_icosian_products_and_the_halves_on_the_fixed_four):
         t()
         print(t.__name__, "ok")
     return 0

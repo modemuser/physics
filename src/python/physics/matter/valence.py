@@ -163,3 +163,36 @@ def outliers(z_range: range = range(1, 104)) -> list[dict[str, Any]]:
                     "moved": {o: measured.get(o, 0) - built.get(o, 0) for o in set(built) | set(measured)
                               if measured.get(o, 0) != built.get(o, 0)}})
     return out
+
+
+# -- The outliers' own move and its two configurations (runs 2339 to 2344) ------------------------------------------
+
+# Put-in: the subshell an outlier of a row gives up and the one it takes (the s electron to the d shell, the f to the d),
+# named by the level being filled. A guide for where to look, read off the outliers above, not forced.
+LEVEL_MOVES: dict[str, tuple[str, str]] = {
+    "3d": ("4s", "3d"), "4d": ("5s", "4d"), "5d": ("6s", "5d"), "4f": ("4f", "5d"), "5f": ("5f", "6d")}
+
+# The atoms of the outlier rows run 2339 set side by side: each outlier of the 3d, 4d, 5d, 4f and 5f rows (a subset of
+# outliers()) with the atoms of the same rows that stay in the built order.
+OUTLIER_STUDY: tuple[int, ...] = (23, 24, 25, 28, 29, 41, 42, 43, 46, 47, 57, 58, 63, 64, 65, 74, 78, 79, 90, 92, 96, 97)
+
+
+def outlier_move(z: int) -> tuple[str, str, int, bool]:
+    """(from, to, electrons moved, measured moves?) for an atom of the outlier rows: the move of its row's level
+    (LEVEL_MOVES), by the number of electrons the measured configuration moves (one where it does not move)."""
+    level = occupation(z)[-1][0]
+    src, dst = LEVEL_MOVES[level]
+    found = outliers(range(z, z + 1))
+    if found:
+        return src, dst, abs(found[0]["moved"][src]), True
+    return src, dst, 1, False
+
+
+def configs(z: int) -> tuple[dict[str, int], dict[str, int]]:
+    """The built configuration of atom z and the same with its row's move made (outlier_move), empty subshells dropped."""
+    built = built_configuration(z)
+    src, dst, k, _ = outlier_move(z)
+    moved = dict(built)
+    moved[src] -= k
+    moved[dst] = moved.get(dst, 0) + k
+    return {o: v for o, v in built.items() if v}, {o: v for o, v in moved.items() if v}

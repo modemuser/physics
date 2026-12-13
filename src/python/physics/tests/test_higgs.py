@@ -32,7 +32,51 @@ def test_the_hand_of_a_colourless_root_is_its_hypercharge_mod_five() -> None:
                       ("Qbar", "u", "L"), ("Qbar", "d", "Lbar"), ("Lbar", "e", "Lbar")}
 
 
+def test_icosian_products_of_the_doublet_roots() -> None:
+    """Run 2343 (H2): the 800 icosian products of an L and an Lbar (both orders) are never hand-less with the
+    doublet's charges; 600 are roots (140 Q, 68 Qbar, 64 d, 62 u^c, 52 d^c, 48 ring, 44 L, 32 Lbar, 26 X, 20 u, 14 e^c,
+    14 gluon, 8 W, 8 e) and 200 are not roots (all of norm (5, -3): 72 of grade -1, 32 each of grades -2, 0, 1, 2);
+    the sums L + Lbar (400) are 240 non-roots, 120 ring, 20 W, 20 zero."""
+    import collections
+    from physics.e8 import icosian as I
+    from physics.particles import CS5, _weight, _y, _Y
+    R = [tuple(int(c) for c in r) for r in ROOTS]
+    RS = set(R)
+    P = {r: particle(r) for r in R}
+    higgs = [r for r in R if P[r].colour == (0, 0, 0) and abs(P[r].T3) == Fraction(1, 2) and abs(P[r].Y) == Fraction(1, 2)]
+    L = [r for r in higgs if P[r].hand == 1]
+    Lb = [r for r in higgs if P[r].hand == -1]
+    ic = I.Icosians(unit=I.orbits()[0][0])
+    kinds: collections.Counter = collections.Counter()
+    handless = 0
+    for a in L:
+        for b in Lb:
+            for x, y in ((a, b), (b, a)):
+                p = ic.mul(x, y)
+                w = _weight(_y(p, CS5))
+                g = (2 * sum(w)) % 5
+                g = g - 5 if g > 2 else g
+                if p in RS:
+                    kinds[("root", P[p].name, P[p].hand)] += 1
+                else:
+                    kinds[("not a root", ic.norm(p), g)] += 1
+                if g == 0 and len(set(w[:3])) == 1 and abs(sum((a_ * b_ for a_, b_ in zip(w, _Y)), Fraction(0))) == Fraction(1, 2):
+                    handless += 1
+    assert handless == 0
+    assert sum(kinds.values()) == 800
+    assert kinds[("root", "Q", 1)] == 140 and kinds[("root", "Qbar", -1)] == 68 and kinds[("root", "d", -1)] == 64
+    assert kinds[("root", "u^c", 1)] == 62 and kinds[("root", "ring", 0)] == 48 and kinds[("root", "L", 1)] == 44
+    assert kinds[("root", "W", 0)] == 8 and kinds[("root", "e", -1)] == 8
+    assert sum(v for k, v in kinds.items() if k[0] == "not a root") == 72 + 4 * 32
+    assert {k[1] for k in kinds if k[0] == "not a root"} == {(5, -3)}
+    sums = collections.Counter(P[tuple(x + y for x, y in zip(a, b))].name if tuple(x + y for x, y in zip(a, b)) in RS
+                               else ("zero" if not any(x + y for x, y in zip(a, b)) else "not a root") for a in L for b in Lb)
+    assert dict(sums) == {"not a root": 240, "ring": 120, "W": 20, "zero": 20}
+
+
 def main() -> int:
+    test_icosian_products_of_the_doublet_roots()
+    print("test_icosian_products_of_the_doublet_roots ok")
     test_the_hand_of_a_colourless_root_is_its_hypercharge_mod_five()
     print("test_the_hand_of_a_colourless_root_is_its_hypercharge_mod_five ok")
     return 0

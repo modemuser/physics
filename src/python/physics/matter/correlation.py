@@ -138,3 +138,21 @@ def second_order(z: int, config: dict[str, tuple[int, int]], l_max: int = 4, e_c
             D = ve[:, None] + ve[None, :] - occ_so[I][4] - occ_so[Jn][4]
             e2 -= 0.5 * float(np.sum(A * A / D))
     return {"E": st["E"] + e2, "E2": e2, "E_field": st["E"], "n_occ": len(occ_so), "n_virtual": nv}
+
+
+def ionization(z: int, config: dict[str, tuple[float, float]], config_ion: dict[str, tuple[float, float]],
+               **kw: Any) -> tuple[float, float]:
+    """(with E2, field only) energy to remove the electron config has and config_ion lacks, in eV (run 2344)."""
+    a, b = second_order(z, config, **kw), second_order(z, config_ion, **kw)
+    return (b["E"] - a["E"]) * X.HARTREE_EV, (b["E_field"] - a["E_field"]) * X.HARTREE_EV
+
+
+def move_energy(z: int, **kw: Any) -> dict[str, Any]:
+    """The outlier's move (matter.valence.configs) with second-order correlation on the exact-exchange field (run 2344):
+    the change in eV with E2 and with the field only; the engine moves the electron where the change is negative."""
+    from physics.matter import valence
+    built, moved = valence.configs(z)
+    a, b = second_order(z, X.hund(built), **kw), second_order(z, X.hund(moved), **kw)
+    d, df = (b["E"] - a["E"]) * X.HARTREE_EV, (b["E_field"] - a["E_field"]) * X.HARTREE_EV
+    return {"z": z, "delta_eV": d, "delta_field_eV": df, "engine_moves": bool(d < 0),
+            "measured_moves": valence.outlier_move(z)[3]}

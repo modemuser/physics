@@ -209,3 +209,35 @@ def energy(z: int, config: dict[str, Any], **kw: Any) -> float:
     first = next(iter(config.values()))
     cfg = hund(config) if isinstance(first, int) else config
     return float(solve(z, cfg, **kw)["E"])
+
+
+def move_energy(z: int, **kw: Any) -> dict[str, Any]:
+    """matter.field.move_energy with exact exchange (run 2340); relativistic=True for Dirac's equation (run 2342)."""
+    from physics.matter import field
+    kw.setdefault("max_iter", 600)
+    return field.move_energy(z, solver=solve, **kw)
+
+
+def ionization(z: int, config: dict[str, tuple[float, float]], config_ion: dict[str, tuple[float, float]],
+               relativistic: bool = False) -> float:
+    """Energy to take the electron that config has and config_ion lacks away, in eV (both solved with solve)."""
+    return (solve(z, config_ion, relativistic=relativistic)["E"] - solve(z, config, relativistic=relativistic)["E"]) * HARTREE_EV
+
+
+def first_ionization(z: int, relativistic: bool = False) -> float:
+    """First ionization energy (eV) of atom z from its measured configuration (matter.valence), the electron taken from
+    the outermost subshell (highest n, then lowest l); run 2342 (Ag, Au)."""
+    from physics.matter import valence
+    cfg = dict(valence.measured_configuration(z))
+    outer = max((o for o, k in cfg.items() if k), key=lambda o: (int(o[:-1]), -"spdfg".index(o[-1])))
+    ion = dict(cfg)
+    ion[outer] -= 1
+    return ionization(z, hund(cfg), hund(ion), relativistic)
+
+
+def one_electron_1s(z: int) -> tuple[float, float]:
+    """(the engine's 1s eigenvalue with Dirac's equation, Dirac's exact c^2 (sqrt(1 - (Z/c)^2) - 1)) in Hartree (run 2342)."""
+    c = light_speed()
+    B = Basis(z, n_basis=46, zeta_max_per_z=30.0, relativistic=True).l(0)
+    e = float(np.linalg.eigvalsh(B["X"].T @ B["h"] @ B["X"])[0])
+    return e, float(c * c * (math.sqrt(1 - (z / c) ** 2) - 1))

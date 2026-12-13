@@ -57,3 +57,4 @@ two different copies (the 6 of su(4) is antisymmetric), so a single root gives n
 ## Limits
 Root sums only, no bracket signs; which copies are the families is not settled here. Frame B is read from the old
 scripts (the archived scripts of the old labels, read only, same coordinates); it is not in the package.
+Ported 13 Dec: the logic now lives in physics.particles (tests in tests/test_higgs.py: frame A, H1 and the H2 icosian products). Frame B used the retired old labels and is not reproducible in the package.

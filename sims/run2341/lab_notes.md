@@ -47,3 +47,4 @@ anyons (unitaries over Z[e^(i pi/5)], gate counts of order log(1/epsilon)); not 
 ## Limits
 The Galois half depends on the choice of Phi among the two (fixed here by the screen); which two of the four fixed
 directions join the screen's half is computed, not explained. The icosian product depends on the unit root.
+Ported 13 Dec: the logic now lives in physics.e8.icosian (tests in tests/test_icosian.py: I1 to I4).

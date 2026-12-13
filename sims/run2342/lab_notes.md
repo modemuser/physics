@@ -51,3 +51,4 @@ spin-orbit splitting (the measured ground is the lowest level J of a configurati
 lowers the configurations with open 5f and 6d by up to an eV).
 ## Slips
 None in the run. My predicted sizes (R4) were too small by a factor of two to three.
+Ported 13 Dec: the logic now lives in physics.matter.valence (configs, outlier_move, OUTLIER_STUDY), physics.matter.field.move_energy, physics.matter.exchange_field (move_energy, ionization, first_ionization, one_electron_1s) and physics.matter.correlation (ionization, move_energy) (tests in tests/test_field.py).

@@ -46,3 +46,4 @@ one. The windows are a guide, not a fit; no offset is put into the engine.
 ## Next
 Exact exchange from the fermion sign (Hartree-Fock), orbital by orbital, with no self-part: does it move the zeros into
 the windows, row by row?
+Ported 13 Dec: the logic now lives in physics.matter.valence (configs, outlier_move, OUTLIER_STUDY), physics.matter.field.move_energy, physics.matter.exchange_field (move_energy, ionization, first_ionization, one_electron_1s) and physics.matter.correlation (ionization, move_energy) (tests in tests/test_field.py).

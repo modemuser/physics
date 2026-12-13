@@ -62,3 +62,4 @@ is where physics not yet in the engine is known to matter: relativity in the 5d 
 ## Next
 Relativity is in the package's reach (the Dirac walk); correlation is the walkers' (manybody). Either is a run of its
 own.
+Ported 13 Dec: the logic now lives in physics.matter.valence (configs, outlier_move, OUTLIER_STUDY), physics.matter.field.move_energy, physics.matter.exchange_field (move_energy, ionization, first_ionization, one_electron_1s) and physics.matter.correlation (ionization, move_energy) (tests in tests/test_field.py).

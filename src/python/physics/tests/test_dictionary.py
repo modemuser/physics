@@ -192,6 +192,20 @@ def test_colour_is_the_carrier_of_three() -> None:
     assert shares["gluon"] == {1} and shares["u"] == shares["d"] == {F(1, 3)} and shares["e"] == shares["W"] == {0}
 
 
+def test_the_carriers_are_the_forces() -> None:
+    """Run 2408 (CRY-NEW-197): the tick's carriers split E8's rank 8 as 1 + 1 + 2 + 4, and on all 240 roots
+    |P_1 a|^2 = (6/5) Y^2 (the steady part, hypercharge), |P_2 a|^2 = 2 T3^2 (the carrier of two, weak isospin),
+    |P_3 a|^2 = |colour|^2 (the carrier of three); the carrier of five, rank 4, holds the rest."""
+    from fractions import Fraction as F
+    from physics import particles as P
+    from physics.modem import modulation as Mo
+    for p in P.all_particles():
+        r = tuple(int(x) for x in p.root)
+        b = {d: Mo.norm(Mo.piece(r, d)) for d in (1, 2, 3, 5)}
+        assert b[1] == F(6, 5) * F(p.Y) ** 2 and b[2] == 2 * F(p.T3) ** 2
+        assert sum(b.values()) == 2
+
+
 def main() -> int:
     for t in (test_the_twelve_carriers_are_the_twelve_steps_of_space,
               test_carriers_are_roots_of_e8_and_steps_are_roots_of_e12, test_the_dictionary_is_an_isometry_of_e12,
@@ -199,7 +213,8 @@ def main() -> int:
               test_colour_shows_below_the_day_and_never_in_a_nucleon,
               test_the_windows_of_resolution,
               test_the_three_hours_are_the_three_colours,
-              test_colour_is_the_carrier_of_three):
+              test_colour_is_the_carrier_of_three,
+              test_the_carriers_are_the_forces):
         t()
         print(f"ok {t.__name__}", flush=True)
     return 0

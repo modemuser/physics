@@ -97,6 +97,20 @@ def test_hydrogen_is_a_body_over_four_frames() -> None:
         assert inner(v, v) == 2
     forms = Counter(screen.over_four_frames(S._plus(S.proton(k), S.electron(l)))["form"] for k, l in one_root)
     assert forms == Counter({"body": 36, "space": 18, "nothing": 6})
+    # swapping which slot holds the proton reverses the reading (e = -p): the 36 bodies are 18 pairs, each read
+    # forward and backward; summed, all 36 cancel. The forward 18 (the deuteron's sign) are three shapes, six each,
+    # never on the first link; together a body. The default screen (arrives_as) reads the same four frames.
+    for k, l in one_root:
+        a = screen.over_four_frames(S._plus(S.proton(k), S.electron(l)))["links"]
+        b = screen.over_four_frames(S._plus(S.proton(l), S.electron(k)))["links"]
+        assert b == tuple(-x for x in a)
+    fwd = [x["links"] for x in (screen.over_four_frames(S._plus(S.proton(k), S.electron(l))) for k, l in one_root)
+           if x["form"] == "body" and sum(x["links"]) < 0]
+    assert len(fwd) == 18 and Counter(fwd) == Counter({(0, -2, -4, -2): 6, (0, -1, -2, -3): 6, (0, -3, -2, -1): 6})
+    total = tuple(sum(c) for c in zip(*fwd))
+    assert total == (0, -36, -48, -36)
+    assert all(screen.arrives_as(S._plus(S.proton(k), S.electron(l)))["form"] ==
+               screen.over_four_frames(S._plus(S.proton(k), S.electron(l)))["form"] for k, l in one_root)
     d = [screen.over_four_frames(S.place(k, l)) for k, l in S.deuterons()]
     assert len(d) == 30 and all(x["form"] == "body" for x in d)
     assert sum(x["at_rest"] for x in d) == 12 and all(x["links"] == (-6, -6, -6, -6) for x in d if x["at_rest"])

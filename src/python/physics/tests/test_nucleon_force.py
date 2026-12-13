@@ -93,13 +93,13 @@ def test_what_arrives_is_a_charge_vector_read_two_ways() -> None:
     shows: the two readings (the links' form, the count of links used) agree exactly where no link is stepped backward;
     the image of every root is its charges, Y (-1, -1, -1, 0) + T3 (1, 1, 1, -2) + colour on three links; colour-singlet
     left-handed uud and udd arrive as the proton and neutron roots; a beaker of protons arrives light; hydrogen (proton
-    root plus the electron, minus it) arrives as nothing."""
+    root plus the electron, minus it) arrives as nothing. All in one frame (frames=1); the default is four frames."""
     import itertools
     from fractions import Fraction as Fr
     from physics import e8, particles as PA
     from physics.modem import screen
     for r in e8.ROOTS:
-        a = screen.arrives_as(r)
+        a = screen.arrives_as(r, frames=1)
         if not a["mixed"]:
             assert a["form"] == a["count"]
         p = PA.particle(r)
@@ -117,10 +117,10 @@ def test_what_arrives_is_a_charge_vector_read_two_ways() -> None:
 
     assert triple_images(up, up, dn) == {screen.pi5(NF.protons()[0])}
     assert triple_images(up, dn, dn) == {screen.pi5(NF.neutrons()[0])}
-    beaker = screen.arrives_as(tuple(5 * x for x in NF.protons()[0]))
+    beaker = screen.arrives_as(tuple(5 * x for x in NF.protons()[0]), frames=1)
     assert beaker["form"] == beaker["count"] == "light"
     hydrogen = tuple(x - y for x, y in zip(NF.protons()[0], NF.protons()[0]))
-    assert screen.arrives_as(hydrogen)["form"] == "nothing"
+    assert screen.arrives_as(hydrogen, frames=1)["form"] == "nothing"
 
 
 def test_carriers_on_the_tick() -> None:

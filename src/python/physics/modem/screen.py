@@ -1409,17 +1409,27 @@ def d4_bound_state() -> dict[str, Any]:
 
 # -- How what arrives is read (run 2332) ---------------------------------------------------------------------------
 
-def arrives_as(v: Sequence[Any]) -> dict[str, Any]:
-    """What a vector of E8 arrives as on E12's four links, read two ways (spacetime.link_reading is the links' form):
+def arrives_as(v: Sequence[Any], frames: int = 4) -> dict[str, Any]:
+    """What a vector of E8 arrives as on E12's four links, over a body's four frames by default (frames=4: the day sums
+    of its four images under the turn of four, one frame per link, as in over_four_frames; a window sliding along the
+    turn reads the same, the links' form being symmetric under a cyclic turn of the links), or in one frame (frames=1:
+    the projection pi5, which is the charge image). Read two ways (spacetime.link_reading is the links' form):
 
         form:   'nothing' (zero), 'light' (null), 'body' (time-like), 'space' (space-like)
         count:  'nothing', 'light' (one link used), 'body' (two or more), blind to the sign of a link
 
     The two agree wherever the image has no mixed signs (-2 sum_(i<j) m_i m_j <= 0, zero iff one link at most). The
-    image of a root is exactly linear in its charges (charge_image): what arrives here is a charge vector, so every
-    thing with no hypercharge, no weak isospin and no colour, a hydrogen atom among them, arrives as nothing. That is one frame; a body is read over four (over_four_frames)."""
+    one-frame image of a root is exactly linear in its charges (charge_image): what arrives in one frame is a charge
+    vector, so every thing with no hypercharge, no weak isospin and no colour, a hydrogen atom among them, arrives as
+    nothing there; over four frames a hydrogen atom that is one root is a body in 36 of 60 placements (run 2405)."""
     from physics import spacetime
-    m = pi5(v)
+    if frames == 4:
+        from physics.machine import tick
+        m = tick.generation_day_sums(tuple(v))
+    elif frames == 1:
+        m = pi5(v)
+    else:
+        raise ValueError("frames is 4 (a body's four frames) or 1 (one frame)")
     used = sum(1 for x in m if x != 0)
     form = "nothing" if used == 0 else spacetime.link_reading(m)[0]
     count = "nothing" if used == 0 else "light" if used == 1 else "body"

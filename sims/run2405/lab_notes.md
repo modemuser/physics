@@ -24,3 +24,23 @@ electron on the seesaw slots (`matter.seesaws`).
 
 **Limits.** Which 36 placements are the atom (the right electron, as for the deuteron) is not decided; the 18 space-like
 and 6 nothing are not explained. No energy here.
+
+## Second round (same day): the screen reads four frames by default; which of the 36
+
+**Asked.** The screen should by default read four frames in a sliding window, as run 1941 did (CRY-1564: a body's four
+days in parallel, one per link). Which of the 36 is the atom: the obvious one, or all.
+
+**Done.** `modem.screen.arrives_as(v, frames=4)` now reads the day sums of the four images under C4 by default; one
+frame (the charge image) is `frames=1`, used where the charge image is the point (test_nucleon_force, run 2332). A
+window sliding along the turn of four reads the same, since the links' form is symmetric under a cyclic turn of links.
+
+**Found.**
+- Swapping which slot holds the proton reverses the reading exactly (e = -p): the 36 bodies are 18 pairs of slots,
+  each read forward and backward, and all 36 summed cancel to zero. "All" without a direction is nothing.
+- The forward 18 (the deuteron's sign) are three shapes, six each: (0,-2,-4,-2), (0,-1,-2,-3), (0,-3,-2,-1); none
+  touches the first link; none at rest; summed, (0,-36,-48,-36), a body. "All", forward: the atom is all 18 together.
+- The deuteron's 30, summed: (-180,-144,-132,-144), a body; it uses all four links, hydrogen three.
+- No single obvious placement stands out (no hydrogen placement at rest).
+
+**Limits.** Why hydrogen leaves the first link empty is not read. The 18 space-like and 6 nothing come in the same
+forward and backward pairs (not checked one by one).

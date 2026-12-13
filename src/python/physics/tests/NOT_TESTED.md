@@ -1,6 +1,6 @@
 # What the experiment tests do not cover
 
-Counts: 46 of 102 established results have a test (`src/python/physics/tests/test_established.py`); 39 of the 39 proven named laws have a test (`src/python/physics/tests/test_laws.py`).
+Counts: 46 of 102 established results have a test (`src/python/physics/tests/laws/test_established.py`); 39 of the 39 proven named laws have a test (`src/python/physics/tests/laws/test_laws.py`).
 A test is a check that the package agrees with a statement, not a proof. Everything else is here: first the established results without a test,
 then the named records without a test (all open), then the tests that cover only part of their established result or law.
 The largest groups left: hollow established results (35, nothing yet to test), open named laws (85, nothing proven), qualitative theorems (escaped / evaded: 7).

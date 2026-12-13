@@ -198,3 +198,17 @@ def test_CRY_NEW_21_weyl_minus_one_chirality_storeys() -> None:
         assert all(inv[inv[i] - 1] == i + 1 for i in range(n))
         is_id = inv == tuple(range(1, n + 1))
         assert is_id == (n in (1, 2, 7, 8))
+
+
+def test_the_pipeline_runs_in_the_game_loop() -> None:
+    """Machine is a loop engine and the modem a loop reader (pipeline.ModemReader): run through machine.loop.Loop for
+    two days, the loop gives one View a day, and each is the View the modem reads off the machine's day directly"""
+    roots = e8.ROOTS[:12]
+    views = pipeline.run_through_loop(roots, days=2)
+    assert [t for t, _ in views] == [30, 60]
+    direct = pipeline.Modem().read(pipeline.Machine(roots).emit(30))
+    for _, v in views:
+        assert [(ev.charge, ev.m, ev.alpha) for ev in v.events] == [(ev.charge, ev.m, ev.alpha) for ev in direct.events]
+    mach = pipeline.Machine(roots)
+    mach.step(7)
+    assert mach.t == 7

@@ -1,6 +1,6 @@
 """Tests for physics.light.coupling: exact candidate meeting rates (run 2277).
 
-Run: .venv/bin/python -m physics.tests.test_coupling
+Run: .venv/bin/python -m physics.tests.light.test_coupling
 """
 from __future__ import annotations
 

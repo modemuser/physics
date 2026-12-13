@@ -29,6 +29,7 @@ from physics import quantum
 from physics.modem import screen
 from physics import spacetime
 from physics.machine import tick
+from physics.machine.loop import Loop, Reader
 
 BORROWED_LAWS: tuple[str, ...] = (
     "law_electric_charges",
@@ -125,6 +126,7 @@ class Machine:
         self._W: np.ndarray = tick.tick_matrix(self._order)
         self._chronons: list[e8.Root] = []
         self._pairs: list[tuple[int, int, tuple[float, float, float, float]]] = []
+        self.t: int = 0
         for r in roots:
             self.add_chronon(r)
 
@@ -168,6 +170,11 @@ class Machine:
         for _ in range(n_steps):
             mat = self._W @ mat
         self._chronons = [e8.act(mat, r) for r in self._chronons]
+
+    def step(self, n: int = 1) -> None:
+        """The game loop's update (machine.loop.Engine): n ticks, everything at once."""
+        self.tick(n)
+        self.t += int(n)
 
     def count_chronons(self) -> int:
         return len(self._chronons)
@@ -670,6 +677,39 @@ class Modem:
             local_factor=local_factor,
         )
         return View(events=base_view.events, bell=bm)
+
+
+# ---- The pipeline in the game loop (machine.loop) ----------------------------------------------
+
+@dataclass
+class ModemReader(Reader):
+    """The modem as a reader of the game loop: it sees the machine every tick and, once a window (a day or a whole
+    number of days), reads the window's BitStream through the modem into a View. Run it as
+
+        Loop(Machine(roots), [ModemReader("view", DAY)]).run(ticks)
+
+    The machine emits bits only; the View is the observer's, built by the modem alone."""
+    modem: "Modem | None" = None
+    viewpoint: "Viewpoint | None" = None
+    _engine: Any = None
+
+    def __post_init__(self) -> None:
+        if self.window % DAY:
+            raise ValueError("the modem reads whole days")
+        if self.modem is None:
+            self.modem = Modem()
+
+    def see(self, t: int, engine: Any) -> None:
+        self._engine = engine
+
+    def close(self, t: int) -> None:
+        self.out.append((t, self.modem.read(self._engine.emit(self.window), self.viewpoint)))
+
+
+def run_through_loop(roots: Sequence[e8.Root], days: int = 1, order: Sequence[int] | None = None) -> list[tuple[int, View]]:
+    """roots through the game loop for whole days, one View a day (machine -> bits -> modem -> view)"""
+    loop = Loop(Machine(roots, order), [ModemReader("view", DAY)]).run(days * DAY)
+    return loop.reading("view")
 
 
 def pipeline_bell_chsh(

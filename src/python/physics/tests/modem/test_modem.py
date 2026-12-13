@@ -1,5 +1,5 @@
 """Tests for physics.modem.modulation: the tick's steady part and three sub-screens (run 2297).
-Run: .venv/bin/python -m physics.tests.test_modem
+Run: .venv/bin/python -m physics.tests.modem.test_modem
 """
 from __future__ import annotations
 
@@ -103,8 +103,8 @@ def test_zero_modes_in_the_one_label_set() -> None:
     run 2310 found one zero mode with both); run 2315: that rank comes from the ring's family hops (L to L, e to e at
     another place), not from masses: the ring alone gives the e x L block nothing. With the neutral L, Lbar alone: five
     zero modes on each side (the five L without an e), which no carrier lifts."""
-    from .. import particles as P
-    from ..e8 import INDEX
+    from physics import particles as P
+    from physics.e8 import INDEX
     ps = P.all_particles()
     S = [INDEX[p.root] for p in ps if (p.name == "L" and p.charge == -1) or p.name == "e"]
     perm = feynman.tick()
@@ -122,8 +122,8 @@ def test_zero_modes_in_the_one_label_set() -> None:
 
 def test_the_nexus_fisheye_centred_on_the_aim() -> None:
     """Run 2312: the fish-eye centred on an aim is 4 at the aim and the plain fish-eye without one."""
-    from ..particles import masses as MS
-    from ..modem import lens as LN
+    from physics.particles import masses as MS
+    from physics.modem import lens as LN
     H = MS.standing_higgs()
     assert LN.fisheye_at(H[0], 5, H[0]) == 4 and LN.fisheye_at(H[0], 5, None) == LN.fisheye(H[0], 5)
 
@@ -131,9 +131,9 @@ def test_the_nexus_fisheye_centred_on_the_aim() -> None:
 def test_the_nexus_with_the_lifted_tick() -> None:
     """Run 2313: with the tick lifted to the signs and the amplitudes it carries, aims one ring step apart give the
     same masses with signed corners, and aimed at a neutral L the two lightest electron states sit on the aimed places."""
-    from ..e8 import INDEX
-    from ..particles import masses as MS
-    from ..modem import lens as LN
+    from physics.e8 import INDEX
+    from physics.particles import masses as MS
+    from physics.modem import lens as LN
     S = feynman.signed_tick(30)
     H = MS.standing_higgs()
     c = feynman.standing_amplitudes(H, 30, 6)

@@ -2,7 +2,7 @@
 import numpy as np
 from physics import particles as P
 from physics.particles import feynman as F, masses as MS
-from physics.tests.test_masses import _six_orbits
+from physics.tests.particles.test_masses import _six_orbits
 
 ps = P.all_particles()
 H = MS.standing_higgs()

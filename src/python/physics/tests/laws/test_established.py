@@ -1,4 +1,4 @@
-"""Established results (published and measured targets, drawn as green diamonds) as unit tests.  Run:  .venv/bin/python -m physics.tests.test_established
+"""Established results (published and measured targets, drawn as green diamonds) as unit tests.  Run:  .venv/bin/python -m physics.tests.laws.test_established
 
 A test here is a CHECK that the package's objects agree with a published or measured statement, recomputed from the package; it
 is not a proof (the proofs are the Lean files).  One test per established result of registry/established.json whose state is filled or part
@@ -728,7 +728,7 @@ def test_H_112_pi0_two_photon_count():
     """Run 2319, the one label set: N_c sum over u_L, d_L of 2 T3 Q^2 = 3 (4/9 - 1/9) = 1, the count behind the pi0 ->
     2 gamma amplitude (Adler; Bell and Jackiw). The count only: no rate."""
     from fractions import Fraction
-    from ..particles import hadrons as H
+    from physics.particles import hadrons as H
     assert all(H.pi0_count(k) == Fraction(1) for k in range(5))
 
 
@@ -739,7 +739,7 @@ def test_H_115_eightfold_way_charges_and_strangeness():
     gives the same. Charges and strangeness only: no spin, no masses."""
     from collections import Counter
     from fractions import Fraction as F
-    from ..particles import hadrons as H
+    from physics.particles import hadrons as H
     want = Counter({(2, 0): 1, (1, 0): 1, (0, 0): 1, (-1, 0): 1, (1, 1): 1, (0, 1): 1, (-1, 1): 1, (0, 2): 1,
                     (-1, 2): 1, (-1, 3): 1})
     for s_place in (1, 2, 3, 4):
@@ -755,7 +755,7 @@ def test_H_116_delta_four_charge_states():
     """Run 2319: uuu, uud, udd, ddd, one quark per colour, are colourless (asserted while built) with Q = 2, 1, 0, -1.
     Three identical quarks fit Pauli because the colour singlet of three is antisymmetric and there are exactly three
     colour slots. Charges only: no spin 3/2, no mass."""
-    from ..particles import hadrons as H
+    from physics.particles import hadrons as H
     assert [H.baryon_charge(*f) for f in ((H.UP,) * 3, (H.UP, H.UP, H.DOWN), (H.UP, H.DOWN, H.DOWN), (H.DOWN,) * 3)] == [2, 1, 0, -1]
     qs = H.baryon(H.UP, H.UP, H.UP)
     assert len({p.root for p in qs}) == 3 and len(qs[0].colour) == 3

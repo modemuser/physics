@@ -19,7 +19,43 @@ from collections import Counter
 from types import ModuleType
 from typing import Callable, cast
 
-from . import registry, test_coupling, test_atom, test_born, test_boltzmann, test_config, test_established, test_feynman_kac, test_fermions, test_exchange, test_hydrogen, test_information, test_laws, test_light, test_light_kernel, test_light_nucleus, test_manybody, test_masses, test_nucleon_force, test_nucleus, test_plate, test_modem, test_observer, test_particles, test_paper, test_pipeline, test_screen, test_spin, test_thread, test_field, test_higgs, test_icosian, test_molecule, test_outliers, test_twobody, test_valence, test_vertices, test_slots, test_day_split, test_seesaws, test_few_body, test_sweep, test_labels, test_dictionary, test_loop, test_water, test_objects, test_textbook_labels
+from . import registry, test_config, test_labels, test_loop, test_objects, test_observer, test_paper, test_pipeline, test_textbook_labels
+from .atoms import (test_atom, test_feynman_kac, test_field, test_hydrogen, test_manybody, test_outliers, test_recoil,
+                    test_valence)
+from .e8 import test_icosian
+from .laws import test_established, test_laws
+from .light import test_coupling, test_kernel, test_light
+from .machine import test_plate
+from .modem import test_modem, test_screen
+from .molecules import test_hydrogen as test_hydrogen_molecule, test_water
+from .nuclei import test_census, test_chart, test_day_split, test_few_body, test_force, test_seesaws, test_slots, test_sweep
+from .particles import test_higgs, test_masses, test_particles, test_vertices
+from .quantum import test_born, test_exchange, test_fermions, test_spin, test_thread
+from .spacetime import test_dictionary
+from .thermo import test_boltzmann, test_information
+
+# the run order: the textbook view first (its labels are read by main), then the package's ladder, folder by folder
+MODULES: tuple[tuple[str, ModuleType], ...] = (
+    ("paper", test_paper), ("established", test_established), ("laws", test_laws),
+    ("config", test_config), ("labels", test_labels), ("textbook labels", test_textbook_labels), ("objects", test_objects),
+    ("e8/icosian", test_icosian),
+    ("machine/plate", test_plate), ("machine/loop", test_loop),
+    ("modem", test_modem), ("modem/screen", test_screen), ("pipeline", test_pipeline), ("observer", test_observer),
+    ("spacetime/dictionary", test_dictionary),
+    ("particles", test_particles), ("particles/masses", test_masses), ("particles/vertices", test_vertices),
+    ("particles/higgs", test_higgs),
+    ("quantum/born", test_born), ("quantum/spin", test_spin), ("quantum/exchange", test_exchange),
+    ("quantum/fermions", test_fermions), ("quantum/thread", test_thread),
+    ("light", test_light), ("light/kernel", test_kernel), ("light/coupling", test_coupling),
+    ("nuclei/seesaws", test_seesaws), ("nuclei/slots", test_slots), ("nuclei/day_split", test_day_split),
+    ("nuclei/force", test_force), ("nuclei/census", test_census), ("nuclei/few_body", test_few_body),
+    ("nuclei/sweep", test_sweep), ("nuclei/chart", test_chart),
+    ("atoms", test_atom), ("atoms/hydrogen", test_hydrogen), ("atoms/recoil", test_recoil),
+    ("atoms/valence", test_valence), ("atoms/outliers", test_outliers), ("atoms/feynman_kac", test_feynman_kac),
+    ("atoms/manybody", test_manybody), ("atoms/field", test_field),
+    ("molecules/hydrogen", test_hydrogen_molecule), ("molecules/water", test_water),
+    ("thermo/boltzmann", test_boltzmann), ("thermo/information", test_information),
+)
 
 
 def _id(name: str) -> str:
@@ -60,53 +96,8 @@ def run_module(mod: ModuleType, label: str, results: list[tuple[str, str, str]])
 def main() -> int:
     t0 = time.time()
     results: list[tuple[str, str, str]] = []
-    run_module(test_paper, "paper", results)
-    run_module(test_established, "established", results)
-    run_module(test_laws, "laws", results)
-    run_module(test_screen, "screen", results)
-    run_module(test_light, "light", results)
-    run_module(test_vertices, "vertices", results)
-    run_module(test_modem, "modem", results)
-    run_module(test_observer, "observer", results)
-    run_module(test_particles, "particles", results)
-    run_module(test_masses, "masses", results)
-    run_module(test_light_kernel, "light_kernel", results)
-    run_module(test_coupling, "coupling", results)
-    run_module(test_exchange, "exchange", results)
-    run_module(test_light_nucleus, "light_nucleus", results)
-    run_module(test_information, "information", results)
-    run_module(test_pipeline, "pipeline", results)
-    run_module(test_hydrogen, "hydrogen", results)
-    run_module(test_boltzmann, "boltzmann", results)
-    run_module(test_feynman_kac, "feynman_kac", results)
-    run_module(test_fermions, "fermions", results)
-    run_module(test_twobody, "twobody", results)
-    run_module(test_born, "born", results)
-    run_module(test_nucleon_force, "nucleon_force", results)
-    run_module(test_nucleus, "nucleus", results)
-    run_module(test_plate, "plate", results)
-    run_module(test_valence, "valence", results)
-    run_module(test_molecule, "molecule", results)
-    run_module(test_water, "water", results)
-    run_module(test_field, "field", results)
-    run_module(test_outliers, "outliers", results)
-    run_module(test_icosian, "icosian", results)
-    run_module(test_higgs, "higgs", results)
-    run_module(test_slots, "slots", results)
-    run_module(test_day_split, "day_split", results)
-    run_module(test_seesaws, "seesaws", results)
-    run_module(test_objects, "objects", results)
-    run_module(test_textbook_labels, "textbook labels", results)
-    run_module(test_labels, "labels", results)
-    run_module(test_dictionary, "dictionary", results)
-    run_module(test_loop, "loop", results)
-    run_module(test_few_body, "few_body", results)
-    run_module(test_sweep, "sweep", results)
-    run_module(test_config, "config", results)
-    run_module(test_atom, "atom", results)
-    run_module(test_thread, "thread", results)
-    run_module(test_manybody, "manybody", results)
-    run_module(test_spin, "spin", results)
+    for label, mod in MODULES:
+        run_module(mod, label, results)
 
     dia = registry.established()
     state = {str(d["id"]): str(d["state"]) for d in dia}

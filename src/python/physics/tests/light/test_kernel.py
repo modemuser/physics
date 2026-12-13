@@ -1,6 +1,6 @@
 """Tests for physics.light.kernel: free-walk Green kernel, light charges, and hydrogen (run 2276).
 
-Run: .venv/bin/python -m physics.tests.test_light_kernel
+Run: .venv/bin/python -m physics.tests.light.test_kernel
 """
 from __future__ import annotations
 

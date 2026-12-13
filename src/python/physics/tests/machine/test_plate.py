@@ -1,4 +1,4 @@
-"""The engine against run 2139 (CRY-1812) and run 2141 (CRY-1814).  Run:  .venv/bin/python src/python/physics/tests/test_plate.py"""
+"""The engine against run 2139 (CRY-1812) and run 2141 (CRY-1814).  Run:  .venv/bin/python src/python/physics/tests/machine/test_plate.py"""
 from __future__ import annotations
 
 import importlib
@@ -11,7 +11,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..', '..'))
 from physics.machine import plate as E
 
 REF: Any = np.load(os.path.join(ROOT, 'sims', 'run2139', 'hop_paths.npz'))

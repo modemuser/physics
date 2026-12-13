@@ -1,5 +1,5 @@
 """Tests for physics.particles.vertices: the meetings of three, the corners of Feynman diagrams (run 2280).
-Run: .venv/bin/python -m physics.tests.test_vertices
+Run: .venv/bin/python -m physics.tests.particles.test_vertices
 
   - 2240 triples a + b + c = 0; in physics.particles' names 23 rows, each on the Standard Model's list or marked beyond it
   - the W meets only left-handed things (and the X); gluons only quarks (and the X); gauge corners keep the family

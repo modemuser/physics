@@ -26,7 +26,7 @@ import numpy as np
 from scipy.stats import spearmanr
 
 from physics.matter import nucleus as nu      # noqa: E402
-from physics.tests import test_nucleus as T  # noqa: E402  (the loader of the measured table)
+from physics.tests.nuclei import test_chart as T  # noqa: E402  (the loader of the measured table)
 
 M = T.M                                                   # {(Z, N): measured binding, MeV}; Z, N >= 2
 CALC = {k: nu.binding(*k) for k in M}
@@ -160,7 +160,7 @@ def half_life_numbers(name, life, mode, clock, q):
         print(f'   rank correlation of calculated with measured log half-life, {nm}: {rho:.3f} on {len(ks)} '
               f'({rho2:.3f} on the {len(held)} given a finite time and held; mean miss there {miss:.2f} powers of ten)')
     hit = tot = 0
-    for k in M:                                           # as src/python/physics/tests/test_nucleus.py, test_direction_of_beta_decay
+    for k in M:                                           # as src/python/physics/tests/nuclei/test_chart.py, test_direction_of_beta_decay
         if FIRST[k] in BETA:
             tot += 1
             hit += (qm[k] > (qp[k] if k[0] > 2 else -99)) == (FIRST[k] == 'B-')

@@ -44,7 +44,7 @@ def test_one_family_of_the_ring() -> None:
 def test_hand_from_the_z5_grading() -> None:
     """Run 2318: E8's Z5 grading by SU(5) x SU(5), g = 2 sum(force) mod 5, gives the hand: the sixteen kinds of one
     family (Q, u^c, e^c at g = -1; d^c, L at -2) are left, their conjugates right, the gauge roots and the ring 0."""
-    from .. import particles as P
+    from physics import particles as P
     left = {"Q", "u^c", "e^c", "d^c", "L"}
     for p in P.all_particles():
         want = 1 if p.name in left else (-1 if p.name in P.CONJUGATE else 0)
@@ -58,9 +58,9 @@ def test_pauli_by_structure() -> None:
     at any ring places) never add to a root: no meeting puts two in one state. (Occupations are representatives
     modulo (1,1,1,1,1): overlapping representatives, as Q + d^c -> Lbar, are not a double occupation.)"""
     from collections import Counter
-    from .. import particles as P
-    from ..e8 import ROOTS
-    from ..particles import invariants as I
+    from physics import particles as P
+    from physics.e8 import ROOTS
+    from physics.particles import invariants as I
     ps = [p for p in P.all_particles() if p.hand != 0]
     for p in ps:
         I.check_pauli(p)
@@ -78,8 +78,8 @@ def test_confinement_asserts_and_integer_charges() -> None:
     their conjugates, up to three, has an integer charge; three quarks are colourless only one per colour, a quark and
     an antiquark only of one colour."""
     from itertools import combinations_with_replacement
-    from .. import particles as P
-    from ..particles import invariants as I
+    from physics import particles as P
+    from physics.particles import invariants as I
     qs = [p for p in P.all_particles() if p.name == "Q" and p.places == (0,)]
     qq = qs + [p.conjugate() for p in qs]
     for q in qq:
@@ -100,8 +100,8 @@ def test_hydrogen_is_neutral_and_a_family_cancels() -> None:
     """Run 2319: Q(uud) + Q(e) = 0 and Q(udd) = 0 exactly; over one family's fifteen kinds (distinct force weights of the
     left hand) the charges, the hypercharges and their cubes add to zero (the anomaly sums)."""
     from fractions import Fraction
-    from .. import particles as P
-    from ..particles import hadrons as H, invariants as I
+    from physics import particles as P
+    from physics.particles import hadrons as H, invariants as I
     e = [p for p in P.all_particles() if p.name == "e"][0]
     assert H.baryon_charge(H.UP, H.UP, H.DOWN) + e.charge == 0 and H.baryon_charge(H.UP, H.DOWN, H.DOWN) == 0
     fam = {p.force: p for p in P.all_particles() if p.hand == 1}
@@ -114,9 +114,9 @@ def test_hydrogen_is_neutral_and_a_family_cancels() -> None:
 def test_every_corner_keeps_charge_and_colour() -> None:
     """Run 2320: with every root standing, corner_matrix checks every corner of E8 against the laws (charge kept,
     colour kept): none fires. A forged corner trips them."""
-    from .. import particles as P
-    from ..e8 import ROOTS
-    from ..particles import feynman as F, invariants as I
+    from physics import particles as P
+    from physics.e8 import ROOTS
+    from physics.particles import feynman as F, invariants as I
     F.corner_matrix(ROOTS)
     u = [p for p in P.all_particles() if p.name == "u"][0]
     e = [p for p in P.all_particles() if p.name == "e"][0]
@@ -137,7 +137,7 @@ def test_b_minus_l_is_a_cartan_charge() -> None:
     Every set of standing roots the tick keeps (unions of S^6 orbits) holds both: the standing roots break B - L."""
     import numpy as np
     from fractions import Fraction as Fr
-    from .. import particles as P
+    from physics import particles as P
     ps = P.all_particles()
     for k0 in range(5):
         vals = {}

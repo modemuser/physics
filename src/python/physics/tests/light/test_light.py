@@ -1,4 +1,4 @@
-"""Tests for physics.light: light as a chronon and its own opposite (run 2275).  Run: .venv/bin/python -m physics.tests.test_light
+"""Tests for physics.light: light as a chronon and its own opposite (run 2275).  Run: .venv/bin/python -m physics.tests.light.test_light
 
 Exact on all 240 roots, tick's-frame labels:
   - the five chronon pairs give 6 Y, the W pair gives 2 T3, together the electric charge

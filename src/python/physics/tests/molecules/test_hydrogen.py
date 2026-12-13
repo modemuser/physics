@@ -29,7 +29,7 @@ def test_let_go_the_protons_swing_and_stay_bound() -> None:
     import json
     import os
     here = os.path.dirname(__file__)
-    d = json.load(open(os.path.join(here, "..", "..", "..", "..", "sims", "run2334", "results.json")))
+    d = json.load(open(os.path.join(here, "..", "..", "..", "..", "..", "sims", "run2334", "results.json")))
     rows = sorted((r for r in d["rows"] if r["b"][1] == 0), key=lambda r: r["R_a"])
     out = M.let_go(np.array([r["R_a"] for r in rows]), np.array([r["singlet"] for r in rows]))
     assert 1.1 < out["swing"][0] and out["swing"][1] < 2.0

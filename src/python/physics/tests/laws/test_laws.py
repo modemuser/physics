@@ -1,4 +1,4 @@
-"""Named laws ("green boxes") as unit tests.  Run:  .venv/bin/python -m physics.tests.test_laws
+"""Named laws ("green boxes") as unit tests.  Run:  .venv/bin/python -m physics.tests.laws.test_laws
 
 A test here is a CHECK that the package's objects agree with the law, at several points or exactly; it is NOT a proof.  The proofs
 are the Lean theorems cited in each docstring ('proved in Lean: ...', from the `lean` field of the record in

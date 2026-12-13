@@ -3,7 +3,7 @@ from fractions import Fraction as Fr
 import numpy as np
 from physics import particles as P
 from physics.particles import feynman as F, masses as MS
-from physics.tests.test_masses import _six_orbits
+from physics.tests.particles.test_masses import _six_orbits
 
 ps = P.all_particles()
 R = _six_orbits([p.root for p in ps if p.name == "ring"])

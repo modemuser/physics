@@ -1,6 +1,6 @@
 """Tests for physics.atoms.walkers.feynman_kac (Run 2263) [CRY-NEW-26, CRY-NEW-27, CRY-NEW-28].
 
-Run directly: .venv/bin/python -m physics.tests.test_feynman_kac
+Run directly: .venv/bin/python -m physics.tests.atoms.test_feynman_kac
 """
 from __future__ import annotations
 

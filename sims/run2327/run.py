@@ -4,7 +4,7 @@ import numpy as np
 import scipy.linalg as sla
 from physics.particles import feynman
 from physics.quantum import thread as T
-from physics.tests.test_thread import _net
+from physics.tests.quantum.test_thread import _net
 
 net = _net()
 print("angles keeping the total (units of pi):", [round(a / math.pi, 4) for a in T.angles_that_keep_the_total(net)])

@@ -1,6 +1,6 @@
 """Tests for physics.atoms.hydrogen (minimal viable hydrogen top-down carry-down and scale-ratio audit, CRY-NEW-22..23).
 
-Run: .venv/bin/python -m physics.tests.test_hydrogen
+Run: .venv/bin/python -m physics.tests.atoms.test_hydrogen
 """
 from __future__ import annotations
 

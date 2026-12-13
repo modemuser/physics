@@ -1,4 +1,4 @@
-"""Tests for physics.modem.screen ("the modem's screen", runs 2246-2254).  Run: .venv/bin/python -m physics.tests.test_screen
+"""Tests for physics.modem.screen ("the modem's screen", runs 2246-2254).  Run: .venv/bin/python -m physics.tests.modem.test_screen
 
 Verifies every exact rational/integer identity and sqrt(5) eigenspace relation:
   - Projectors P1, P2, P3, P5, K = (2(W + W^-1) + I)P5, K^2 = 5 P5, P5+, P5-

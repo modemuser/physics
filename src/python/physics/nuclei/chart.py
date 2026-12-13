@@ -3,7 +3,7 @@
     B(Z, N) = u B(He-4)  +  PAIR (P(u) - 1)  -  UNIT [ push + 1/4 (layers + inner) + odd ]  -  BIT x kind,        u = A / 4
     BIT = 20 ln 2 x B(deuteron) = 30.83 MeV for a bit of kind
 
-Run the tests against the measured table (IAEA ground states):   .venv/bin/python src/python/physics/tests/test_nucleus.py
+Run the tests against the measured table (IAEA ground states):   .venv/bin/python src/python/physics/tests/nuclei/test_chart.py
 
 What goes in
   measured   B(He-4) = 28.296 MeV, the binding of one unit; B(deuteron) = 2.224 MeV.

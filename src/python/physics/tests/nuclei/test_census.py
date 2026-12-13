@@ -1,6 +1,6 @@
 """Tests for physics.nuclei.census: CRY-1872/1873 objects under physics.light (run 2279).
 
-Run: .venv/bin/python -m physics.tests.test_light_nucleus
+Run: .venv/bin/python -m physics.tests.nuclei.test_census
 """
 from __future__ import annotations
 

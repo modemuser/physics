@@ -1,6 +1,6 @@
 """Tests for physics.thermo.boltzmann (run 2262) [CRY-NEW-24, CRY-NEW-25].
 
-Run directly: .venv/bin/python -m physics.tests.test_boltzmann
+Run directly: .venv/bin/python -m physics.tests.thermo.test_boltzmann
 """
 from __future__ import annotations
 

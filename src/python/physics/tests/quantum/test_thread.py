@@ -1,6 +1,6 @@
 """The thread (thread.py): one complex time, U(z) = exp(-z H), read at three angles on the four links' net.
 
-    .venv/bin/python -m physics.tests.test_thread
+    .venv/bin/python -m physics.tests.quantum.test_thread
 
 Each test attaches one borrowed method to the one object, against physics.atoms.measured's own eigenstates of the same H
 (L = 32, a_B = 3: 1s, 2s and a clean 2p triplet). Given H these follow from mathematics; V is still the put-in kernel.

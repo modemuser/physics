@@ -1,6 +1,6 @@
 """The electron shells (atom.py) against NIST: the mirror of test_nucleus.
 
-    .venv/bin/python -m physics.tests.test_atom
+    .venv/bin/python -m physics.tests.atoms.test_atom
 
 Three kinds, as in test_nucleus:
   data        the measured tables load and say what NIST says, with the error bars carried.

@@ -6,7 +6,7 @@ from physics.e8 import INDEX, ROOTS
 from physics.particles import feynman as F, masses as MS
 
 
-from physics.tests.test_masses import _six_orbits
+from physics.tests.particles.test_masses import _six_orbits
 
 ps = P.all_particles()
 O = {n: _six_orbits([p.root for p in ps if p.name == n and p.charge == 0]) for n in ("L", "Lbar")}

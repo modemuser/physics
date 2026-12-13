@@ -1,6 +1,6 @@
 """Tests for physics.quantum.exchange: two-walker exchange phase from hop8 vs V_L/W16 (run 2278).
 
-Run: .venv/bin/python -m physics.tests.test_exchange
+Run: .venv/bin/python -m physics.tests.quantum.test_exchange
 """
 from __future__ import annotations
 

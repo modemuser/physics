@@ -1,4 +1,4 @@
-"""The formula of nucleus.py against the measured table (IAEA ground states).   Run:  .venv/bin/python src/python/physics/tests/test_nucleus.py
+"""The formula of nucleus.py against the measured table (IAEA ground states).   Run:  .venv/bin/python src/python/physics/tests/nuclei/test_chart.py
 
 Each test is an experiment with a number in it. Three kinds:
   holds       what the formula gets right today; the bound is a floor, so a change that makes it worse fails.
@@ -19,7 +19,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..', '..'))
 DATA = os.path.join(ROOT, 'registry', 'data')
 from physics.nuclei import chart as nu
 from physics.nuclei.measured import ground_states

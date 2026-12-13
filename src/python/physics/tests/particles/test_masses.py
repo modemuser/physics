@@ -37,7 +37,7 @@ def test_every_carrier_keeps_the_ring_modes_and_the_lens_only_scales() -> None:
     """Run 2314: with the lifted tick and the amplitudes it carries, the corners commute with S^6, so every carrier
     keeps the ring modes (under the unlifted tick the five-carrier mixed them, run 2311), and the lens at any depth
     multiplies the electron's masses by one factor: only the aim (the nexus) picks a direction."""
-    from ..modem import lens as LN
+    from physics.modem import lens as LN
     M = MS.standing_higgs_corners()
     e = MS.select(lambda p: p.name == "e")
     L = MS.select(lambda p: p.name == "L" and p.charge == -1)
@@ -55,14 +55,14 @@ def test_the_tick_lifted_to_the_signs() -> None:
     """Run 2313: sigma(E_a) = eta(a) E_(Wa) is an automorphism (checked on every pair inside tick_signs); two classes:
     order 30 and order 60 with S^30 = (-1)^f (the weak doublets come back with a minus sign); S carries the corners,
     S M_h S^-1 = eta(h) M_(Wh); only the order-30 lift carries amplitudes on the standing roots."""
-    from ..machine import tick
+    from physics.machine import tick
     S30, S60 = F.signed_tick(30), F.signed_tick(60)
     assert np.array_equal(np.linalg.matrix_power(S30, 30), np.eye(240, dtype=np.int64))
     d = np.diag(np.linalg.matrix_power(S60, 30))
     assert not np.array_equal(np.linalg.matrix_power(S60, 30), np.eye(240, dtype=np.int64))
     assert all(int(x) == (-1) ** (tick.day_sum(r) % 2) for x, r in zip(d, ROOTS))
     perm, eta = F.tick_perm(), F.tick_signs(30)
-    from ..e8 import INDEX
+    from physics.e8 import INDEX
     for h in ROOTS[::17]:
         Mh, Mw = F.corner_matrix([h]), F.corner_matrix([ROOTS[perm[INDEX[h]]]])
         assert np.array_equal(S30 @ Mh @ S30.T, eta[INDEX[h]] * Mw)
@@ -283,7 +283,7 @@ def test_standing_orbits() -> None:
 def test_the_standing_doublet_leaves_photon_and_gluons_massless() -> None:
     """Run 2320: every standing root of the doublet has Q = 0 and no colour, so the photon direction and all gluon
     roots are untouched (massless: unbroken colour and charge); the W roots are moved (massive)."""
-    from ..e8 import ROOTS
+    from physics.e8 import ROOTS
     rootset = set(ROOTS)
     H = MS.standing_higgs()
     assert all(P.particle(h).charge == 0 and P.particle(h).colour in ((0, 0, 0), (1, 1, 1), (-1, -1, -1)) for h in H)

@@ -16,6 +16,13 @@ def test_a_root_adds_as_a_vector_and_reads_itself() -> None:
     a, b = e8.ROOTS[0], e8.ROOTS[1]
     assert a + b == tuple(x + y for x, y in zip(a, b)) and a - b == tuple(x - y for x, y in zip(a, b))
     assert a @ b == e8.inner(a, b) and 2 * a == a + a
+    from fractions import Fraction
+    try:
+        Root((Fraction(1, 2),) + (0,) * 7)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("a Root must refuse a fraction, not round it")
 
 
 def test_the_seesaws_are_roots_with_their_opposites() -> None:

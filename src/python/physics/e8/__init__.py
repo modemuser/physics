@@ -40,7 +40,11 @@ class Root(tuple):
     __slots__ = ()
 
     def __new__(cls, v: Iterable[Any]) -> "Root":
-        return super().__new__(cls, (int(x) for x in v))
+        xs = tuple(v)
+        ints = tuple(int(x) for x in xs)
+        if any(i != x for i, x in zip(ints, xs)):
+            raise ValueError(f"a Root has whole-number entries, got {xs}")
+        return super().__new__(cls, ints)
 
     def __neg__(self) -> "Root":
         return Root(-x for x in self)

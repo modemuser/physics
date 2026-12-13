@@ -132,7 +132,7 @@ def cross_terms(a: Root, b: Root) -> dict[str, Fraction]:
     out: dict[str, Fraction] = {"E8": Fraction(e8.inner(a, b))}
     for d in PARTS:
         pa, pb = _modem.piece(fa, d), _modem.piece(fb, d)
-        out[f"part{d}"] = (_modem.norm(Root(pa) + pb) - _modem.norm(pa) - _modem.norm(pb)) / 2
+        out[f"part{d}"] = (_modem.norm(tuple(x + y for x, y in zip(pa, pb))) - _modem.norm(pa) - _modem.norm(pb)) / 2
     out["day"] = Fraction(sum(x * y for x, y in zip(bits(a), bits(b))))
     return out
 

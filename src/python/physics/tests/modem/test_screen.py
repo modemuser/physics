@@ -494,13 +494,13 @@ def test_tick_window_reproduces_run1941_and_census() -> None:
     # Hydrogen one-root placements (60) and forward-18 sum
     sl = S.all_slots()
     one_root = [(k, l) for k in sl for l in sl if len(k & l) == 1]
-    h_day_body = [screen.arrives_as(S._plus(S.proton(k), S.electron(l)), frames="ticks")
+    h_day_body = [screen.arrives_as((S.proton(k) + S.electron(l)), frames="ticks")
                   for k, l in one_root
-                  if screen.arrives_as(S._plus(S.proton(k), S.electron(l)))["form"] == "body"]
+                  if screen.arrives_as((S.proton(k) + S.electron(l)))["form"] == "body"]
     assert len(h_day_body) == 36 and all(x["form"] == "body" for x in h_day_body)
-    fwd18 = [S._plus(S.proton(k), S.electron(l)) for k, l in one_root
-             if screen.arrives_as(S._plus(S.proton(k), S.electron(l)))["form"] == "body"
-             and sum(screen.arrives_as(S._plus(S.proton(k), S.electron(l)))["links"]) < 0]
+    fwd18 = [(S.proton(k) + S.electron(l)) for k, l in one_root
+             if screen.arrives_as((S.proton(k) + S.electron(l)))["form"] == "body"
+             and sum(screen.arrives_as((S.proton(k) + S.electron(l)))["links"]) < 0]
     fwd18_sum = tuple(sum(c) for c in zip(*fwd18))
     fwd18_ticks = screen.arrives_as(fwd18_sum, frames="ticks")
     assert fwd18_ticks["day_form"] == "body" and fwd18_ticks["ticks"] == {"body": 11, "light": 0, "space": 19, "nothing": 0}

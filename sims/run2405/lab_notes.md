@@ -57,4 +57,18 @@ direction of E8, which is hypercharge, and one direction is seen by neither: 0 o
 gluons), -1, 0, +1 inside each matter multiplet, -2..2 on the twenty neutral roots. A family-like direction, not yet
 named. Over four frames no root is light (100 in one frame), as CRY-1550 had.
 
-**Limits.** Day sums, not the tick-level sliding window (run 1941's); that is the Gemini batch next.
+**Limits.** Day sums, not the tick-level sliding window (run 1941's); that is a batch run next.
+
+## Fourth round: the modem's link is a step of space, in the package (13 Dec)
+
+**Searched.** CRY-022, CRY-252, CRY-254 (Lean: the frame step, the closing mirror, the four seats and the seam of 114),
+CRY-830 (four stacks along four links), CRY-948 (run 1804: the dictionary g), CRY-969 (a hop is a bracket with
+charge-dependent amplitude). The question: what we look for is already found in the modem; take the link between E8s there and
+read it in spacetime from the observer's side.
+
+**Done.** run 1804's g moved into the package as `physics.spacetime.dictionary` (g, carriers, steps, links,
+carriers_are_steps); tests `physics/tests/test_dictionary.py` (3), registered. **Predicted:** all twelve hold, as
+run 1804 found. **Found:** all twelve hold; carriers are E8 roots, links null, steps norm 2; g keeps E12's form.
+
+**Next (in this session).** The field step Phi(x, t+1) = W Phi(x, t) + sum_c ad(E_c) Phi(x - e_c, t) with each
+carrier on its step: a lonely root and a deuteron, one step, read through the four-frame window.

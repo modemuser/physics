@@ -1,0 +1,11 @@
+W root found: n_k = p_k + W on all 10 slots
+W1: exchange sign eps(W, p_k) eps(-W, n_l) by slot relation b (k != l): {(1, -1): 24, (1, 1): 36, (0, -1): 18, (0, 1): 12}
+W2 (bracket's sign, e = 1): pull in units of w by channel
+   b = 0: T=0 S=1: +54, T=1 S=0: +6, T=1 S=1: -6, T=0 S=0: -54
+   b = 1: T=0 S=1: +42, T=1 S=0: +18, T=1 S=1: -18, T=0 S=0: -42
+   b = 2: T=1 S=0: +30, T=0 S=1: +30, T=1 S=1: -30, T=1 S=0: -30
+W2 (opposite sign, e = -1): pull in units of w by channel
+   b = 0: T=1 S=1: +54, T=1 S=0: +6, T=0 S=0: +6, T=1 S=1: -6, T=0 S=1: -6, T=1 S=0: -54
+   b = 1: T=1 S=1: +42, T=1 S=0: +18, T=0 S=0: +18, T=1 S=1: -18, T=0 S=1: -18, T=1 S=0: -42
+   b = 2: T=1 S=1: +30, T=1 S=0: +30, T=1 S=1: -30, T=1 S=0: -30, T=0 S=1: -30
+W1': loop sign eps(W, p_k) eps(-W, n_k) over the 10 slots: {-1: 10}

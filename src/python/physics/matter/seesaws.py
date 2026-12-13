@@ -1,0 +1,230 @@
+"""The tower of seesaws: a nucleus's particles built from E8's roots, each seesaw a root with its opposite (runs 2360 to 2366).
+
+A seesaw is a root r and its opposite -r with their SU(2) (E_r, E_-r, H_r): what sits on one end, sits on the other end
+with every charge reversed. The nucleus's seesaws, on the ten slots (pairs of the five places, matter.slots):
+
+    proton(k)      the proton root on slot k                   electron(k) = -proton(k)     (p + e = 0)
+    neutron(k)     the neutron root on slot k                  neutrino(k) = -neutron(k)    (n + nu = 0)
+    w()            the one root with neutron(k) = proton(k) + w() on every slot: isospin is one seesaw
+    place(k, l)    proton(k) + neutron(l) on disjoint slots: a place, the e^c root;  right_electron = -place
+    deuteron(k, l) the linked pair (proton(k), neutron(l)); its partner (neutron(k), proton(l)) sums to the same place
+
+    tower(k, l)    the six seesaws a deuteron and w() make: they close into one SU(4) (A3), simple roots
+                   proton(k) - w() - proton(l), highest root the place; nothing else (CRY-NEW-149)
+
+The force between two nucleons is the product of their days (matter.day_split.day), written in slots (exact, 190 pairs):
+
+    day_product(a, b) = 6 shared(a, b) - 9/2 + 30 t3(a) t3(b)       shared = 2 same slot, 1 one place, 0 disjoint
+
+and the w() seesaw completes its isospin part, t3 t3' -> t . t' (CRY-NEW-148): a proton and a neutron trade places. Spin
+enters through the event of two: the sum channel (spin one) and the difference channel (spin zero), with sign +1 and -1
+(CRY-2006). So the pair's energy, in units of the neighbour weight w, is
+
+    pair_energy(shared) = 2 (day_product as an isospin operator) x (spin exchange)      (the day product is a cost)
+
+    channels(shared)  pulls in the two s-wave channels:  (S=1, T=0): 54 - 12 shared   (S=0, T=1): 6 + 12 shared
+                      their mean is 30 for every slot relation (Wigner's SU(4) in the mean; exactly SU(4) on one slot)
+    ground_pull(A, Z) the most-bound spin-isospin state of A nucleons (Z protons) on distinct slots, all pairs
+                      neighbours, per pair, in units of w (deuteron 54, triton and helium 30.52)
+
+Put in: none here. The sign of the w() exchange is the one that keeps isospin unitary (the seesaw's own loop sign
+eps(w, p) eps(-w, n) is -1 on all ten slots; by hand, CRY-NEW-148). The strength w and the walk's scale are matter.few_body's.
+"""
+from __future__ import annotations
+
+import itertools
+from dataclasses import dataclass
+from fractions import Fraction
+from functools import lru_cache
+
+import numpy as np
+
+from physics import e8
+from physics import particles
+from physics.matter import day_split
+from physics.matter import nucleon_force
+from physics.matter import slots
+
+Root = tuple[int, ...]
+Slot = frozenset[int]
+
+
+def _plus(a: Root, b: Root) -> Root:
+    return tuple(x + y for x, y in zip(a, b))
+
+
+def opposite(r: Root) -> Root:
+    return tuple(-x for x in r)
+
+
+# ---------------------------------------------------------------- the particles on the slots
+
+@lru_cache(maxsize=1)
+def _on_slots() -> tuple[dict[Slot, Root], dict[Slot, Root]]:
+    return {slots.slot(p): p for p in slots.protons()}, {slots.slot(n): n for n in slots.neutrons()}
+
+
+def all_slots() -> list[Slot]:
+    return sorted(_on_slots()[0], key=sorted)
+
+
+def proton(k: Slot) -> Root:
+    return _on_slots()[0][k]
+
+
+def neutron(k: Slot) -> Root:
+    return _on_slots()[1][k]
+
+
+def electron(k: Slot) -> Root:
+    return opposite(proton(k))
+
+
+def neutrino(k: Slot) -> Root:
+    return opposite(neutron(k))
+
+
+@lru_cache(maxsize=1)
+def w() -> Root:
+    steps = {tuple(n - p for p, n in zip(proton(k), neutron(k))) for k in all_slots()}
+    assert len(steps) == 1, "one w for every slot"
+    return steps.pop()
+
+
+def place(k: Slot, l: Slot) -> Root:
+    assert not (k & l), "a place is made by a proton and a neutron on disjoint slots"
+    return _plus(proton(k), neutron(l))
+
+
+def right_electron(k: Slot, l: Slot) -> Root:
+    return opposite(place(k, l))
+
+
+def deuteron(k: Slot, l: Slot) -> tuple[Root, Root]:
+    return proton(k), neutron(l)
+
+
+def partner(k: Slot, l: Slot) -> tuple[Root, Root]:
+    """the other deuteron on the same place: the w() seesaw trades the proton and the neutron"""
+    return neutron(k), proton(l)
+
+
+def deuterons() -> list[tuple[Slot, Slot]]:
+    return [(k, l) for k, l in itertools.permutations(all_slots(), 2) if not (k & l)]
+
+
+# ---------------------------------------------------------------- the tower: the seesaws close into SU(4)
+
+@dataclass(frozen=True)
+class Seesaw:
+    name: str          # what sits on the up end
+    up: Root
+
+    @property
+    def down(self) -> Root:
+        return opposite(self.up)
+
+
+def tower(k: Slot, l: Slot) -> list[Seesaw]:
+    """the six seesaws of a deuteron on slots k, l and the w(): A3 = SU(4)"""
+    return [Seesaw("proton k", proton(k)), Seesaw("neutron l", neutron(l)), Seesaw("place", place(k, l)),
+            Seesaw("w", w()), Seesaw("neutron k", neutron(k)), Seesaw("proton l", proton(l))]
+
+
+def closure(k: Slot, l: Slot) -> list[Root]:
+    """every root in the span of the deuteron and w(): the roots the seesaws reach under the bracket"""
+    B = np.array([proton(k), neutron(l), w()], float).T
+    out = []
+    for r in e8.ROOTS:
+        c, *_ = np.linalg.lstsq(B, np.array(r, float), rcond=None)
+        if np.allclose(B @ c, r):
+            out.append(tuple(r))
+    return out
+
+
+# ---------------------------------------------------------------- the force between two nucleons
+
+def shared(a: Root, b: Root) -> int:
+    return len(slots.slot(a) & slots.slot(b))
+
+
+def t3(r: Root) -> Fraction:
+    return Fraction(nucleon_force.kind(r)) / 2
+
+
+def day_product(a: Root, b: Root) -> int:
+    return sum(x * y for x, y in zip(day_split.day(a), day_split.day(b)))
+
+
+def day_product_in_slots(a: Root, b: Root) -> Fraction:
+    return 6 * shared(a, b) - Fraction(9, 2) + 30 * t3(a) * t3(b)
+
+
+_T3 = np.diag([0.5, -0.5])                  # isospin: |proton>, |neutron>
+_UP = np.array([[0.0, 1.0], [0.0, 0.0]])    # w() as a seesaw: neutron -> proton
+_SPIN_EXCHANGE = np.array([[1.0, 0, 0, 0], [0, 0, 1, 0], [0, 1, 0, 0], [0, 0, 0, 1]])  # +1 sum channel, -1 difference
+
+
+def _isospin_dot() -> np.ndarray:
+    """t . t' = t3 t3' + (t+ t-' + t- t+')/2: the w() seesaw trades a proton and a neutron"""
+    return np.kron(_T3, _T3) + 0.5 * (np.kron(_UP, _UP.T) + np.kron(_UP.T, _UP))
+
+
+def pair_energy(shared_places: int) -> np.ndarray:
+    """on isospin x isospin x spin x spin (16 x 16), units of w"""
+    day = (6 * shared_places - 4.5) * np.eye(4) + 30 * _isospin_dot()
+    return 2 * np.kron(day, _SPIN_EXCHANGE)
+
+
+def channels(shared_places: int) -> dict[tuple[int, int], float]:
+    """pull (units of w) in the s-wave channels (S, T) = (1, 0), the deuteron's, and (0, 1)"""
+    H = pair_energy(shared_places)
+    symmetric = (np.eye(4) + _SPIN_EXCHANGE) / 2
+    antisymmetric = (np.eye(4) - _SPIN_EXCHANGE) / 2
+    out = {}
+    for (S, T), Pi in (((1, 0), np.kron(antisymmetric, symmetric)), ((0, 1), np.kron(symmetric, antisymmetric))):
+        out[(S, T)] = -float(np.trace(H @ Pi) / np.trace(Pi))
+    return out
+
+
+def _on(A: int, i: int, m: np.ndarray, j: int | None = None, mj: np.ndarray | None = None) -> np.ndarray:
+    out = np.array([[1.0]])
+    for q in range(A):
+        out = np.kron(out, m if q == i else (mj if q == j else np.eye(4)))
+    return out
+
+
+@lru_cache(maxsize=None)
+def ground_pull(A: int, Z: int) -> tuple[float, tuple[int, ...]]:
+    """(pull per pair in units of w, the slot relations of the pairs) of the most-bound spin-isospin state of A nucleons,
+    Z of them protons, each on its own slot, every pair neighbours"""
+    I2 = np.eye(2)
+    sigma = [np.array([[0, 1], [1, 0]]) / 2, np.array([[0, -1j], [1j, 0]]) / 2, np.diag([0.5, -0.5])]
+    iso = [(np.kron(_T3, I2), np.kron(_T3, I2), 1.0), (np.kron(_UP, I2), np.kron(_UP.T, I2), 0.5),
+           (np.kron(_UP.T, I2), np.kron(_UP, I2), 0.5)]
+    t3_total = sum(_on(A, i, np.kron(_T3, I2)) for i in range(A)).real.diagonal()
+    sector = np.flatnonzero(np.isclose(t3_total, Z - A / 2))
+    best = (-np.inf, ())
+    for chosen in itertools.combinations(all_slots(), A):
+        H = 0
+        for i, j in itertools.combinations(range(A), 2):
+            b = len(chosen[i] & chosen[j])
+            day = (6 * b - 4.5) * np.eye(4 ** A) + 30 * sum(c * _on(A, i, a, j, bb) for a, bb, c in iso)
+            exchange = 0.5 * np.eye(4 ** A) + 2 * sum(_on(A, i, np.kron(I2, s), j, np.kron(I2, s)) for s in sigma)
+            H = H + 2 * day @ exchange
+        pull = -np.linalg.eigvalsh(H[np.ix_(sector, sector)])[0].real / (A * (A - 1) / 2)
+        if pull > best[0] + 1e-9:
+            best = (round(float(pull), 9), tuple(len(chosen[i] & chosen[j]) for i, j in itertools.combinations(range(A), 2)))
+    return best
+
+
+def names(r: Root) -> tuple[str, Fraction]:
+    """the package's own label of a root (particles, the one label set) and its charge"""
+    p = particles.particle(r)
+    return p.name, p.charge
+
+
+def loop_sign() -> set[int]:
+    """the w() seesaw's own loop on each slot, eps(w, proton) eps(-w, neutron): proton -> neutron -> proton (run 2364)"""
+    from physics.particles.feynman import eps
+    return {eps(w(), proton(k)) * eps(opposite(w()), neutron(k)) for k in all_slots()}

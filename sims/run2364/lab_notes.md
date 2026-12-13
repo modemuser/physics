@@ -43,3 +43,5 @@ table needs (CRY-NEW-147). From run 2363's curves with one scale: t/d at most 1.
 - The one thing off is the deuteron: alone it takes the triplet on disjoint slots, 54 w = 1.8 times the mean, where
   the table wants about 1.2 times (36 w, between b = 1's 42 and b = 2's 30). That disjoint pair is the linked pair
   whose sum is a place (p + n = h): the same over-strong fold seen from the start (24 against 2 inside one holon).
+
+Ported 13 Dec: channels and the static ground states live in physics.matter.seesaws (channels, ground_pull, loop_sign), the light nuclei in physics.matter.few_body.light_nuclei; tests reproduce this run.

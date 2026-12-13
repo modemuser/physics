@@ -43,3 +43,5 @@ The day through the event of two, by channel (units of the neighbour weight w):
   p-n in the singlet is the same state of isospin one as n-n and p-p, and pulls the same. The day has the isospin
   term only as 18 t3 t3' (its third component); it has no exchange of a proton for a neutron, the tau+ tau- part,
   which is carried by the W seesaw of run 2361. That exchange is the missing term.
+
+Ported 13 Dec: the walk in relative coordinates lives in physics.matter.few_body (ball, hamiltonian, gain, threshold, light_nuclei; tests in tests/test_few_body.py).

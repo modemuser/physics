@@ -57,3 +57,5 @@ Seesaw tower (the picture of 13 Dec): for all 30 linked p + n = h, e_L + nu = -h
 - Cost: helium-3 with one nucleon a holon took 17 min (estimate: under 10 for the whole run); computing the balance
   for 455 root classes on 154,440 states was the slow part. Logged throughout.
 - The 5 best root classes by the static gain were kept at each kappa (a limit, stated before the run).
+
+Ported 13 Dec: the logic now lives in physics.matter.few_body (region, walkers, pool, day_force, root_choices, binding; tests in tests/test_few_body.py reproduce this run's deuterium numbers exactly).

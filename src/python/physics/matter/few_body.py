@@ -12,10 +12,25 @@ free spread g; slow limit kappa k^2/3, the walk's Schrodinger limit CRY-090). A 
                          each pair pulled by its ground state's pull per pair (matter.seesaws.ground_pull: 54 w in the
                          deuteron, 30.52 w in the three and four), x_d = 54 w / kappa the deuteron's pull
 
+Walkers of several kinds on a region, each at its own place (runs 2359, 2360):
+
+    region(R2)                      the raster's points with |x|^2 <= R2 (the origin included)
+    walkers(sites, kinds)           the states (one place each, no two alike) and the walk T of the nucleons and of the
+                                    electrons; an electron cannot merge with anything: its hop onto a nucleon is a swap
+                                    (the seesaw), onto another electron it is blocked; returns also the free walk's floor
+    pool(kind)                      the roots a walker of each kind may carry, from matter.seesaws: 'p' protons, 'n'
+                                    neutrons, 'h' places, 'e' electrons (opposite a proton) and right electrons
+                                    (opposite a place)
+    day_force(sites, states, roots, mu)   the day's count of a configuration: sum of |V|^2 plus, over pairs,
+                                    2 [cc K_mu0 + aa K_mu1 + rest K_mu2](x - y) (matter.day_split.pair_parts, spread)
+    binding(sites, kinds, kappa, mass_ratio, mu)   the greatest, over distinct root choices, of
+                                    sum |V|^2 + kappa e1 (n_N + r n_e) - lowest(kappa T_N + r kappa T_e + D)
+
 Wigner's limit: with a force the same in every spin-isospin channel, these curves are exact for that force; the
 spin-isospin state is taken frozen at its static best (matter.seesaws), its pull per pair the same for every pair.
 
-Put in: the walk's scale kappa = 3/(2m) (prescribed by the walk's slow limit, CRY-090) and the one strength x_d = 54 w /
+Put in, for the walkers: kappa and the electron's mass ratio r (arguments), the kernels' mu (arguments, no default:
+mu = 1/2 was a floated idea of 8 Dec). Put in: the walk's scale kappa = 3/(2m) (prescribed by the walk's slow limit, CRY-090) and the one strength x_d = 54 w /
 kappa, an argument; nothing measured selects it here. One nucleon a holon; the ball R2 is numerics.
 """
 from __future__ import annotations
@@ -91,3 +106,118 @@ def light_nuclei(x_d: float, R2: tuple[int, int, int] = (98, 32, 8), pull=None) 
     per = {A: pull(A, Z) for A, Z in ((2, 1), (3, 1), (4, 2))}
     return {name: gain(A, x_d * per[A] / per[2], r2) for name, A, r2 in
             (("deuteron", 2, R2[0]), ("triton", 3, R2[1]), ("helium-4", 4, R2[2]))}
+
+
+# ---------------------------------------------------------------- walkers of several kinds (runs 2359, 2360)
+
+def region(R2: int) -> list[tuple[int, int, int]]:
+    m = int(np.sqrt(R2)) + 1
+    return [p for p in itertools.product(range(-m, m + 1), repeat=3) if sum(p) % 2 == 0 and sum(x * x for x in p) <= R2]
+
+
+def walkers(sites: list, kinds: str) -> tuple[np.ndarray, dict[str, sp.csr_matrix], float]:
+    idx = {s: i for i, s in enumerate(sites)}
+    nbr = [[idx.get((s[0] + d[0], s[1] + d[1], s[2] + d[2]), -1) for d in NB] for s in sites]
+    states = list(itertools.permutations(range(len(sites)), len(kinds)))
+    code = {st: i for i, st in enumerate(states)}
+    moves: dict[str, tuple[list[int], list[int]]] = {"N": ([], []), "e": ([], [])}
+    for a, st in enumerate(states):
+        occupant = {x: i for i, x in enumerate(st)}
+        for i, x in enumerate(st):
+            group = "e" if kinds[i] == "e" else "N"
+            for y in nbr[x]:
+                if y < 0:
+                    continue
+                j = occupant.get(y)
+                if j is None:
+                    new = st[:i] + (y,) + st[i + 1:]
+                elif (kinds[i] == "e") != (kinds[j] == "e"):          # the electron and the nucleon swap places
+                    lst = list(st)
+                    lst[i], lst[j] = y, x
+                    new = tuple(lst)
+                else:
+                    continue
+                moves[group][0].append(a)
+                moves[group][1].append(code[new])
+    n = len(states)
+    T = {}
+    for g, (rows, cols) in moves.items():
+        count = sum((k == "e") == (g == "e") for k in kinds)
+        T[g] = sp.identity(n, format="csr") * count - sp.csr_matrix((np.full(len(rows), 1 / len(NB)), (rows, cols)), shape=(n, n))
+    hop = np.zeros((len(sites), len(sites)))
+    for i, ys in enumerate(nbr):
+        for y in ys:
+            if y >= 0:
+                hop[i, y] = 1
+    return np.array(states), T, 1 - np.linalg.eigvalsh(hop).max() / len(NB)
+
+
+def pool(kind: str) -> list[tuple[int, ...]]:
+    from physics.matter import seesaws, slots
+    ks = seesaws.all_slots()
+    return {"p": [seesaws.proton(k) for k in ks], "n": [seesaws.neutron(k) for k in ks], "h": list(slots.places()),
+            "e": [seesaws.electron(k) for k in ks] + [seesaws.opposite(h) for h in slots.places()]}[kind]
+
+
+def _own(r) -> int:
+    from physics.matter import day_split
+    return sum(x * x for x in day_split.day(r))
+
+
+@lru_cache(maxsize=None)
+def _pair_parts(a, b):
+    from physics.matter import day_split
+    return day_split.pair_parts(a, b)
+
+
+def day_force(sites: list, states: np.ndarray, roots: list, mu: tuple[float, float, float]) -> np.ndarray:
+    from physics.matter import day_split
+    S = np.array(sites)
+    D = np.full(len(states), float(sum(_own(r) for r in roots)))
+    for i, j in itertools.combinations(range(len(roots)), 2):
+        cc, aa, rest = _pair_parts(roots[i], roots[j])
+        dif = S[states[:, i]] - S[states[:, j]]
+        uniq, inv = np.unique(dif, axis=0, return_inverse=True)
+        w = np.array([2 * (cc * day_split.spread(mu[0], tuple(u)) + aa * day_split.spread(mu[1], tuple(u))
+                           + rest * day_split.spread(mu[2], tuple(u))) for u in uniq])
+        D += w[inv.ravel()]
+    return D
+
+
+def root_choices(kinds: str) -> list[list]:
+    """the distinct ways to give each walker a root of its kind (no root twice), up to reordering of alike walkers"""
+    groups: dict[str, list[int]] = {}
+    for i, k in enumerate(kinds):
+        groups.setdefault(k, []).append(i)
+    seen: dict = {}
+    for combo in itertools.product(*[itertools.combinations(pool(k), len(ix)) for k, ix in groups.items()]):
+        roots = [None] * len(kinds)
+        for (k, ix), chosen in zip(groups.items(), combo):
+            for i, r in zip(ix, chosen):
+                roots[i] = r
+        best = None
+        for perm in itertools.product(*[itertools.permutations(ix) for ix in groups.values()]):
+            order = [None] * len(kinds)
+            for ix, pm in zip(groups.values(), perm):
+                for a, b in zip(ix, pm):
+                    order[a] = b
+            key = tuple(tuple(np.round(_pair_parts(roots[order[a]], roots[order[b]]), 6))
+                        for a, b in itertools.combinations(range(len(kinds)), 2))
+            best = key if best is None or key < best else best
+        seen.setdefault(best, roots)
+    return list(seen.values())
+
+
+def binding(sites: list, kinds: str, kappa: float, mass_ratio: float, mu: tuple[float, float, float]) -> float:
+    states, T, e1 = walkers(sites, kinds)
+    ne = kinds.count("e")
+    best = -np.inf
+    for roots in root_choices(kinds):
+        D = day_force(sites, states, roots, mu)
+        if kappa == 0:
+            low = D.min()
+        else:
+            H = kappa * T["N"] + mass_ratio * kappa * T["e"] + sp.diags(D)
+            low = np.linalg.eigvalsh(H.toarray())[0] if H.shape[0] <= 400 else sla.eigsh(H, k=1, which="SA", tol=1e-8)[0][0]
+        best = max(best, sum(_own(r) for r in roots) + kappa * e1 * (len(kinds) - ne + mass_ratio * ne) - low)
+    return float(best)

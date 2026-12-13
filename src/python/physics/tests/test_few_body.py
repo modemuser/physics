@@ -28,9 +28,17 @@ def test_light_nuclei_with_su4_exact() -> None:
     assert abs(b["triton"] / b["deuteron"] - 3.85) < 0.01 and abs(b["helium-4"] / b["deuteron"] - 8.98) < 0.01
 
 
+def test_electrons_cannot_merge() -> None:
+    """run 2360: deuterium (a place and an electron) on 13 places, kernels free: B by kappa 3.0759, 2.8495, 2.6283;
+    with mu = 1/2 on the neutrino part and the rest and the electron 1836 times lighter: 1.0984, 0.7454"""
+    s = F.region(2)
+    assert [round(F.binding(s, "he", k, 1, (0, 0, 0)), 4) for k in (0, 1, 4)] == [3.0759, 2.8495, 2.6283]
+    assert [round(F.binding(s, "he", k, 1836, (0, 0.5, 0.5)), 4) for k in (0, 1)] == [1.0984, 0.7454]
+
+
 def main() -> int:
     for t in (test_two_nucleons_bind_above_the_threshold, test_the_walk_is_the_free_spread,
-              test_light_nuclei_with_the_day_and_w_layer, test_light_nuclei_with_su4_exact):
+              test_light_nuclei_with_the_day_and_w_layer, test_light_nuclei_with_su4_exact, test_electrons_cannot_merge):
         t()
         print(f"ok {t.__name__}", flush=True)
     return 0

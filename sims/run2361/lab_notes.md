@@ -49,3 +49,5 @@ in across the modem as root x two-component spinor: nuclear J classes right, 10 
 chronons' event of two: the difference channel is the singlet, weight sin^2(Theta/2) = (1 - h1.h2)/2 with h = chi i
 conj(chi) the chronon's spin direction; Pauli's 2 per orbital), CRY-2037 (Bell from that singlet), CRY-005 (spin in
 E12's A3, orthogonal to E8). The record CRY-NEW-145 now says what is new and what is not.
+
+Ported 13 Dec: the w root, the doublets and the exchange's loop sign now live in physics.matter.seesaws (w, loop_sign; tests in tests/test_seesaws.py). The best spin root (6 of 10) repeats CRY-1949 and is not ported.

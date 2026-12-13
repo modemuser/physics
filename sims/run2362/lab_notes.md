@@ -44,3 +44,5 @@ Spin through the event of two gives the four light nuclei their measured spins w
 from 2.5 to 3.3; it does not give the size. Two textbook facts the force fails: the deuteron sits near threshold (pull
 and cost of motion nearly cancel), and the force is nearly the same for every pair in its spin-isospin channel
 (Wigner's SU(4)), so all six pairs of helium-4 pull fully. Next (run 2363): what pair force the measured table needs.
+
+Ported 13 Dec: spin through the event of two with the day's pair term lives in physics.matter.seesaws (pair_energy, channels, ground_pull; tests in tests/test_seesaws.py), with the w layer of run 2364 added.

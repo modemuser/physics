@@ -170,6 +170,22 @@ def test_the_fine_structure_constant_through_the_modem() -> None:
     assert abs(1 / float(P.fine_structure(F(-1, 4))) / 127.951 - 1) < 4e-4         # 128 against 127.951 (0.04 per cent)
 
 
+def test_the_screening_of_the_charge_by_pairs() -> None:
+    """run 2374: one charged pair's screening vanishes at zero energy, is continuous at its threshold, tends to
+    (alpha/3pi) N_c Q^2 (2 Mercator distance - 5/3) far above it; with the leptons, the top and the hadrons' part at M_Z
+    (measured values passed in here, from memory) the coupling seen at M_Z is 1/128.956 (on-shell, quoted 128.95)"""
+    import math
+    from physics.modem import screening as S
+    a0 = 1 / 137.035999
+    assert abs(S.pair_screening(1e-12, 1.0, 1.0, a0)) < 1e-12
+    assert abs(S.pair_screening(4 * (1 - 1e-9), 1.0, 1.0, a0) - S.pair_screening(4 * (1 + 1e-9), 1.0, 1.0, a0)) < 1e-6      # a square-root cusp
+    E, m = 1e4, 1.0
+    far = a0 / (3 * math.pi) * (2 * S.mercator_distance(E, m) - 5 / 3)
+    assert abs(S.pair_screening(E * E, m, 1.0, a0) - far) < 1e-9
+    leptons = [(0.000510999, 1.0), (0.1056584, 1.0), (1.77686, 1.0), (172.6, 4 / 3)]
+    assert abs(S.coupling_seen(91.1876, a0, leptons, 0.0276) - 128.956) < 0.001
+
+
 if __name__ == "__main__":
     for name, f in list(globals().items()):
         if name.startswith("test_") and callable(f):

@@ -1,0 +1,68 @@
+"""The modem's screening: the charge seen at an energy is the machine's charge screened by charged pairs (run 2374).
+
+Standard QED vacuum polarization at one loop. A pair of mass m, colours N_c and charge Q screens the coupling seen at
+energy sqrt(s) by
+
+    Delta alpha_f(s) = (alpha/(3 pi)) N_c Q^2 [ -5/3 - 4 r + (1 + 2 r) L(r) ],   r = m^2/s,
+    L(r) = beta ln((1 + beta)/(1 - beta)),  beta = sqrt(1 - 4 r)         above the threshold (r < 1/4),
+    L(r) = 2 b arctan(1/b),                 b = sqrt(4 r - 1)            below it,
+
+which for m^2 << s is (alpha/(3 pi)) N_c Q^2 (ln(s/m^2) - 5/3). On the modem ln(s/m^2) = 2 (phi_s - phi_m): charge squared
+times the distance on the Mercator from the pair's mass to the energy read at. The coupling seen is
+
+    alpha(s) = alpha(0) / (1 - sum_f Delta alpha_f(s)).
+
+Nothing measured is held here: masses, alpha(0) and the hadrons' part are arguments.
+"""
+from __future__ import annotations
+
+import math
+from typing import Iterable
+
+
+def pair_screening(s: float, mass: float, colours_charge2: float, alpha0: float) -> float:
+    """Delta alpha of one charged pair (real part, one loop), s and mass^2 in the same units"""
+    if s <= 0:
+        return 0.0
+    r = mass * mass / s
+    if r < 0.25:
+        beta = math.sqrt(1 - 4 * r)
+        L = beta * math.log((1 + beta) / (1 - beta))
+    elif r == 0.25:
+        L = 0.0
+    else:
+        b = math.sqrt(4 * r - 1)
+        L = 2 * b * math.atan(1 / b)
+    return alpha0 / (3 * math.pi) * colours_charge2 * (-5.0 / 3 - 4 * r + (1 + 2 * r) * L)
+
+
+def mercator_distance(energy: float, mass: float) -> float:
+    """phi_s - phi_m = ln(sqrt(s)/m): the distance on the modem's Mercator from a pair's mass to the energy read at"""
+    return math.log(energy / mass)
+
+
+def free_quark_running(energy: float, from_energy: float, colours_charge2: float, alpha0: float, alpha_s: float) -> float:
+    """Delta alpha added by free quarks between two energies far above their masses: (alpha/3pi) N_c Q^2 2 ln(E/E0)(1 + alpha_s/pi)"""
+    return alpha0 / (3 * math.pi) * colours_charge2 * 2 * math.log(energy / from_energy) * (1 + alpha_s / math.pi)
+
+
+def coupling_seen(energy: float, alpha0: float, pairs: Iterable[tuple[float, float]], hadrons: float = 0.0) -> float:
+    """1/alpha(s) at sqrt(s) = energy: pairs is (mass, N_c Q^2) for each pair screened in full; hadrons a Delta alpha
+    added as given"""
+    s = energy * energy
+    d = sum(pair_screening(s, m, c, alpha0) for m, c in pairs) + hadrons
+    return (1 - d) / alpha0
+
+
+def energy_where(inverse_coupling: float, alpha0: float, pairs, hadrons_at, lo: float, hi: float) -> float:
+    """the energy at which 1/alpha(s) equals inverse_coupling (bisection on ln E); hadrons_at(E) gives their Delta alpha"""
+    f = lambda E: coupling_seen(E, alpha0, pairs, hadrons_at(E)) - inverse_coupling
+    a, b = math.log(lo), math.log(hi)
+    assert f(lo) * f(hi) < 0
+    for _ in range(200):
+        m = (a + b) / 2
+        if f(math.exp(a)) * f(math.exp(m)) <= 0:
+            b = m
+        else:
+            a = m
+    return math.exp((a + b) / 2)

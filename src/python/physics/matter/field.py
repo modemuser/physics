@@ -53,78 +53,25 @@ class Grid:
         return float(np.sum(f * self.r) * self.h)
 
 
-def _count_below(diag: np.ndarray, r2: np.ndarray, off2: float, lam: np.ndarray) -> np.ndarray:
-    """Eigenvalues of the pencil (A, r^2) below each lam: negative pivots of the LDL^T of A - lam r^2 (Sturm), the
-    way run 2199 found stable where a weight spanning many decades breaks the usual solvers."""
-    d = diag[0] - lam * r2[0]
-    cnt = (d < 0).astype(np.int32)
-    for i in range(1, len(diag)):
-        d = np.where(d == 0, 1e-300, d)
-        d = diag[i] - lam * r2[i] - off2 / d
-        cnt += d < 0
-    return cnt
-
-
 def _levels(g: Grid, v: np.ndarray, l: int, k: int, lo: float | None = None) -> tuple[np.ndarray, np.ndarray]:
-    """The k lowest (e, w) for angular momentum l in potential v (columns of w normalized: sum r^2 w^2 h = 1):
-    eigenvalues by bisection on the Sturm count, states by inverse iteration on the pencil."""
-    from scipy.linalg import solve_banded
-    r2 = g.r ** 2
+    """The k lowest (e, w) for angular momentum l in potential v (columns of w normalized: sum r^2 w^2 h = 1). The
+    pencil (A, r^2) is r^-1 A r^-1 on y = r w, a symmetric tridiagonal matrix; LAPACK's Sturm bisection (stebz) with
+    an absolute tolerance finds its levels. Run 2199's trouble with the usual solvers was the default tolerance, scaled
+    to the matrix's norm (of order 1/(h r_min)^2): with an absolute one the plain solve matches the hand-written Sturm
+    count to every digit (13 Dec). `lo` is kept for the callers and not needed."""
+    from scipy.linalg import eigh_tridiagonal
+    r = g.r
+    r2 = r * r
     diag = 1.0 / g.h ** 2 + 0.5 * (l + 0.5) ** 2 + r2 * v
     off = -0.5 / g.h ** 2
-    low = np.full(k, float(np.min(v)) if lo is None else lo)
-    high = np.zeros(k)
-    idx = np.arange(k)
-    for _ in range(52):
-        mid = 0.5 * (low + high)
-        up = _count_below(diag, r2, off * off, mid) > idx
-        high, low = np.where(up, mid, high), np.where(up, low, mid)
-    e = 0.5 * (low + high)
-    w = np.empty((len(diag), k))
-    for j in range(k):
-        ab = np.zeros((3, len(diag)))
-        ab[0, 1:] = off
-        ab[1] = diag - e[j] * r2 + 1e-14 * abs(e[j]) * r2
-        ab[2, :-1] = off
-        x = np.ones(len(diag))
-        for _ in range(3):
-            x = solve_banded((1, 1), ab, r2 * x)
-            x /= np.max(np.abs(x))
-        w[:, j] = x
+    e, y = eigh_tridiagonal(diag / r2, off / (r[:-1] * r[1:]), select="i", select_range=(0, k - 1),
+                            lapack_driver="stebz", tol=_ABS_TOL)
+    w = y / r[:, None]
     w /= np.sqrt(np.sum(r2[:, None] * w * w, axis=0) * g.h)
     return e, w
 
 
-def _refine(g: Grid, v: np.ndarray, l: int, guess: np.ndarray, w0: np.ndarray) -> tuple[np.ndarray, np.ndarray] | None:
-    """Levels near the previous step's: inverse iteration from the old states, Rayleigh quotients, then one Sturm
-    count to check each is still the level it should be (else None, and the caller bisects)."""
-    from scipy.linalg import solve_banded
-    r2 = g.r ** 2
-    diag = 1.0 / g.h ** 2 + 0.5 * (l + 0.5) ** 2 + r2 * v
-    off = -0.5 / g.h ** 2
-    k = len(guess)
-    e = np.empty(k)
-    w = np.empty_like(w0)
-    for j in range(k):
-        x = w0[:, j].copy()
-        sigma = guess[j]
-        for _ in range(3):
-            ab = np.zeros((3, len(diag)))
-            ab[0, 1:] = off
-            ab[1] = diag - sigma * r2
-            ab[2, :-1] = off
-            x = solve_banded((1, 1), ab, r2 * x)
-            x /= np.sqrt(np.sum(r2 * x * x) * g.h)
-            ax = diag * x
-            ax[1:] += off * x[:-1]
-            ax[:-1] += off * x[1:]
-            sigma = float(np.dot(x, ax) / np.dot(x, r2 * x))
-        e[j], w[:, j] = sigma, x
-    tiny = 1e-9 * np.maximum(1.0, np.abs(e))
-    counts = _count_below(diag, r2, off * off, np.concatenate([e - tiny, e + tiny]))
-    if not (np.array_equal(counts[:k], np.arange(k)) and np.array_equal(counts[k:], np.arange(1, k + 1))):
-        return None
-    return e, w
+_ABS_TOL = 1e-13
 
 
 def _hartree(g: Grid, n: np.ndarray) -> np.ndarray:
@@ -145,7 +92,6 @@ def solve(z: int, config: dict[str, tuple[float, float]], tol: float = 1e-8, mix
     v_s = [v_nuc.copy(), v_nuc.copy()]
     e_old = 0.0
     eps: dict[tuple[str, int], float] = {}
-    cache: dict[tuple[int, int], tuple[np.ndarray, np.ndarray]] = {}
     for it in range(max_iter):
         new = [np.zeros_like(g.r), np.zeros_like(g.r)]
         eps = {}
@@ -156,13 +102,7 @@ def solve(z: int, config: dict[str, tuple[float, float]], tol: float = 1e-8, mix
                 if not here:
                     continue
                 kmax = max(n - l for n, *_ in here)
-                got = None
-                if (spin, l) in cache and cache[(spin, l)][0].shape[0] == kmax:
-                    got = _refine(g, v_s[spin], l, *cache[(spin, l)])
-                if got is None:
-                    got = _levels(g, v_s[spin], l, kmax)
-                e, w = got
-                cache[(spin, l)] = (e, w)
+                e, w = _levels(g, v_s[spin], l, kmax)
                 for n, _, up, down in here:
                     occ = (up, down)[spin]
                     i = n - l - 1

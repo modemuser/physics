@@ -12,6 +12,8 @@ from __future__ import annotations
 from collections.abc import Callable
 from fractions import Fraction
 
+import functools
+
 from physics import e8, spacetime
 
 Root = tuple[int, ...]
@@ -34,8 +36,10 @@ def pair_form(u: tuple[Fraction, ...], v: tuple[Fraction, ...]) -> Fraction:
     return sum((u[i] * g[i][j] * v[j] for i in range(4) for j in range(4)), Fraction(0))
 
 
+@functools.cache
 def exchange_factor(k: int) -> Fraction:
-    """-2 <s, s>^k for two bodies at rest: the factor of g^2 c_a c_b K(r) in the energy of a rank-k exchange."""
+    """-2 <s, s>^k for two bodies at rest: the factor of g^2 c_a c_b K(r) in the energy of a rank-k exchange (one fraction
+    per rank, derived once from E12's links and remembered)."""
     s = body_source()
     return -2 * pair_form(s, s) ** k
 
@@ -60,6 +64,7 @@ def coupling_rank(coupling: Callable[[Root], Fraction]) -> int:
     return 0
 
 
+@functools.cache
 def sign(k: int = 1) -> Fraction:
     """The sign of a rank-k exchange between like sources: +1 repel (odd k), -1 attract (even k)."""
     f = exchange_factor(k)

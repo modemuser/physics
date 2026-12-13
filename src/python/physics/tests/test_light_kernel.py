@@ -6,8 +6,9 @@ from __future__ import annotations
 
 from physics.light import kernel
 
-SLOW: list[str] = []
 
+
+SLOW: list[str] = ['test_hydrogen_levels_and_lines_from_light_kernel']  # honest numerics over two minutes each (13 Dec); run with CORE_SLOW=1
 
 def test_free_walk_kernel_matches_atom_table() -> None:
     res = kernel.free_walk_kernel_audit(L=32)

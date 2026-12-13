@@ -8,8 +8,9 @@ from physics import config
 from physics.matter import feynman_kac
 from physics.matter import manybody
 
-SLOW: list[str] = []
 
+
+SLOW: list[str] = ['test_CRY_NEW_30_helium_exchange_splittings_positive', 'test_CRY_NEW_31_lithium_three_walkers_2s_shell']  # honest numerics over two minutes each (13 Dec); run with CORE_SLOW=1
 
 def test_nist_helium_and_lithium_tables() -> None:
     """NIST He I exchange splittings and Li I..III limits match published CSV values."""

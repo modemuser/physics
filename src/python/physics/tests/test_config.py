@@ -32,7 +32,7 @@ def test_config_ledger_kinds_and_cli() -> None:
     for s in config.found_laws():
         assert s.kind == "found"
         assert "." in s.found_by, s.found_by
-        mod_short, fn_name = s.found_by.split(".", 1)
+        mod_short, fn_name = s.found_by.rsplit(".", 1)
         mod = importlib.import_module(f"physics.tests.{mod_short}")
         fn = getattr(mod, fn_name)
         assert callable(fn)

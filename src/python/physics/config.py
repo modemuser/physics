@@ -455,7 +455,7 @@ def _make_defaults() -> dict[str, Setting]:
                 "quantum.spin.run_fine_structure_sweep",
             ),
             to_find="The walk on the four links summed over steps (extending run 2262's day sum; atom.kernel_table was already this Green's function; strength alpha remains put in)",
-            found_by="test_feynman_kac.test_CRY_NEW_26_walk_green_function_matches_kernel",
+            found_by="atoms.test_feynman_kac.test_CRY_NEW_26_walk_green_function_matches_kernel",
         ),
         Setting(
             name="law_electric_charges",
@@ -474,7 +474,7 @@ def _make_defaults() -> dict[str, Setting]:
                 "atoms.walkers.signed.lithium_three_walker",
                 "quantum.spin.run_fine_structure_sweep",
             ),
-            found_by="test_light.test_like_charges_repel_from_the_links",
+            found_by="light.test_light.test_like_charges_repel_from_the_links",
         ),
         Setting(
             name="law_the_thread",
@@ -502,7 +502,7 @@ def _make_defaults() -> dict[str, Setting]:
                 "atoms.walkers.signed.lithium_three_walker",
                 "quantum.spin.run_fine_structure_sweep",
             ),
-            found_by="test_thread.test_only_a_quarter_turn_keeps_the_total",
+            found_by="quantum.test_thread.test_only_a_quarter_turn_keeps_the_total",
         ),
         Setting(
             name="law_maxent_boltzmann",
@@ -530,7 +530,7 @@ def _make_defaults() -> dict[str, Setting]:
                 "atoms.walkers.feynman_kac.signed_2p_and_u2_test",
                 "atoms.walkers.feynman_kac.helium_two_walker",
             ),
-            found_by="test_fermions.test_the_modes_give_the_slater_determinant_and_the_swap_sign",
+            found_by="quantum.test_fermions.test_the_modes_give_the_slater_determinant_and_the_swap_sign",
         ),
         Setting(
             name="law_born_rule",
@@ -547,7 +547,7 @@ def _make_defaults() -> dict[str, Setting]:
                 "atoms.walkers.feynman_kac.wick_rotation_check",
                 "quantum.born.reading",
             ),
-            found_by="test_born.test_every_frame_reading_is_a_quadratic_form",
+            found_by="quantum.test_born.test_every_frame_reading_is_a_quadratic_form",
         ),
         Setting(
             name="law_landauer_heat",
@@ -563,7 +563,7 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="Found (run 2325): the electron and the proton walking on one net at their own rates t = 1/(2m), meeting by light.exchange, are at zero total momentum exactly one walker in their relative place with rate t_e + t_p, because the eight links come in opposite pairs; the full two-body walk's ground level equals that walker's to 1e-15. The ratio m_p/m_e stays put in (mass_ratio_mp_me)",
             kind="found",
             used_by=("atoms.recoil.recoil_factor", "atoms.on_the_net.net_atom", "atoms.hydrogen.MinimalAtom"),
-            found_by="test_twobody.test_the_two_body_walk_is_one_walker_with_the_reduced_mass",
+            found_by="atoms.test_recoil.test_the_two_body_walk_is_one_walker_with_the_reduced_mass",
         ),
         Setting(
             name="law_geodesic_metric",

@@ -101,6 +101,53 @@ def from_counts(E: int, Q: int) -> Hinge:
     return Hinge(E, Q, B, alpha, omega, u, N, ruler(u), 1 - u * u, theta_of_u(float(u)), phi_of_u(float(u)))
 
 
+# ---------------------------------------------------------------- the couplings at the hinge (runs 2372, 2373)
+
+def weak_mixing(u: Fraction) -> Fraction:
+    """sin^2 theta_W = alpha omega = (1 - u^2)/4: the weak angle is the product of the shares (CRY-1554; at u = -1/4,
+    15/64; omega = 3/8 there is the angle at full symmetry, CRY-010)."""
+    return interval(u) / 4
+
+
+def weak_coupling(day: int | None = None) -> Fraction:
+    """alpha_W = g^2/(4 pi) = 1/day: one per tick of a day (day = machine.tick.DAY = 30). Put in: a count match (run 2372),
+    not derived."""
+    if day is None:
+        from physics.machine.tick import DAY as day
+    return Fraction(1, day)
+
+
+def frame(day: int | None = None) -> int:
+    """the frame: four chronons, each a day, 4 x 30 = 120"""
+    if day is None:
+        from physics.machine.tick import DAY as day
+    return 4 * day
+
+
+def fine_structure(u: Fraction) -> Fraction:
+    """alpha_em = alpha_W sin^2 theta_W = (1 - u^2)/120 = cos^2 theta / 120 = 1/(120 cosh^2 phi): the frame read through
+    the modem (run 2373). At the hinge u = -1/4: 1/128."""
+    return weak_coupling() * weak_mixing(u)
+
+
+@dataclass(frozen=True)
+class FineStructureHinge:
+    """where a value of alpha_em sits on the modem: |u| = sqrt(1 - 120 alpha_em), theta, phi, shares (alpha > omega)"""
+    u: float
+    u2: float
+    theta: float
+    phi: float
+    alpha: float
+    omega: float
+
+
+def hinge_of_fine_structure(alpha_em: float) -> FineStructureHinge:
+    """back through the modem: u^2 = 1 - frame alpha_em, u <= 0 (more empty ticks than bits, as at the hinge)"""
+    u2 = 1 - frame() * alpha_em
+    u = -math.sqrt(u2)
+    return FineStructureHinge(u, u2, theta_of_u(u), phi_of_u(u), (1 - u) / 2, (1 + u) / 2)
+
+
 def n_of_s(s: complex) -> complex:
     """One function through all three places: with x = e^s, n = 2 + Log R / s, R = -(x^3 + x^2 - 1)/(x^3 - x - 1).
     n = 9 + 30 s^2 + (455/2) s^4 + ...; s = i theta below nine, s = eta = ln rho_n above [C CRY-1508].  Principal log; small s."""

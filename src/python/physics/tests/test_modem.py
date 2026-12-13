@@ -150,6 +150,26 @@ def test_the_nexus_with_the_lifted_tick() -> None:
         assert {place[int(np.argmax(abs(U[:, i])))] for i in (3, 4)} == set(particles.particle(h).places)
     assert np.allclose(out[0], out[1])
 
+
+def test_the_fine_structure_constant_through_the_modem() -> None:
+    """runs 2372, 2373: alpha_em = alpha_W sin^2 theta_W with sin^2 theta_W = alpha omega and alpha_W = 1/30 is
+    (1 - u^2)/120 = cos^2 theta/120 = 1/(120 cosh^2 phi); the hinge u = -1/4 gives 1/128, the thirds 1/135, u^2 = 1/8 gives
+    960/7. Measured (passed in here only; from memory): 1/127.951 at M_Z, 1/137.035999 at zero energy."""
+    import math
+    from fractions import Fraction as F
+    from physics.modem import projection as P
+    assert P.weak_mixing(F(-1, 4)) == F(15, 64) and P.weak_coupling() == F(1, 30) and P.frame() == 120
+    assert P.fine_structure(F(-1, 4)) == F(1, 128)
+    assert P.fine_structure(F(-1, 3)) == F(1, 135) and P.weak_mixing(F(-1, 3)) == F(2, 9)
+    assert 1 / P.fine_structure(F(0)) == 120
+    h = P.from_counts(15, 9)                      # the hinge (5/8, 3/8) as counts of a day of 24
+    assert P.fine_structure(h.u) == F(1, 128)
+    assert abs(1 / float(P.fine_structure(F(-1, 4))) - 120 * math.cosh(h.phi) ** 2) < 1e-9
+    z, zero = P.hinge_of_fine_structure(1 / 127.951), P.hinge_of_fine_structure(1 / 137.035999)
+    assert abs(z.u2 - 0.062141) < 1e-6 and abs(zero.u2 - 0.124318) < 1e-6      # 1/16 and 1/8 are 0.6 per cent away in u^2
+    assert abs(1 / float(P.fine_structure(F(-1, 4))) / 127.951 - 1) < 4e-4         # 128 against 127.951 (0.04 per cent)
+
+
 if __name__ == "__main__":
     for name, f in list(globals().items()):
         if name.startswith("test_") and callable(f):

@@ -235,7 +235,7 @@ def test_the_proton_is_a_ball_over_the_ten_slots() -> None:
 
 
 def test_the_strong_reads_a_third_of_a_day() -> None:
-    """alpha_s = 1/ℷ = 3 alpha_W = 1/10 at the machine (CRY-NEW-182)"""
+    """alpha_s = 3/ℸ = 3 alpha_W = 1/10 at the machine: the hour (CRY-NEW-182)"""
     from fractions import Fraction
     from physics.machine.tick import THIRD, DAY
     from physics.modem import projection as P

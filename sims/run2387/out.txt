@@ -1,0 +1,17 @@
+A = 2: relations (0,); many-body 54.0000 w, pairs at their best 54.0 w, shortfall 0.0000 w = 0.0000 per pair
+A = 3: relations (1, 1, 0); many-body 91.5725 w, pairs at their best 138.0 w, shortfall 46.4275 w = 15.4758 per pair = 46.4275 per triple
+A = 4: relations (1, 1, 0, 0, 1, 1); many-body 183.1450 w, pairs at their best 276.0 w, shortfall 92.8550 w = 15.4758 per pair = 23.2137 per triple
+kappa  30.00: curve gives He-4 28.174 at the measured triton
+kappa  35.00: curve gives He-4 29.239 at the measured triton
+kappa  39.12: curve gives He-4 30.096 at the measured triton
+kappa  45.00: curve gives He-4 31.290 at the measured triton
+kappa  50.00: curve gives He-4 32.280 at the measured triton
+kappa  60.00: curve gives He-4 34.202 at the measured triton
+Traceback (most recent call last):
+  File "<stdin>", line 11, in <module>
+  File "/Users/tom/dev/physics-atom/.venv/lib/python3.14/site-packages/scipy/optimize/_zeros_py.py", line 858, in brentq
+    r = _zeros._brentq(f, a, b, xtol, rtol, maxiter, args, full_output, disp)
+ValueError: f(a) and f(b) must have different signs
+the curve meets the measured pair at kappa = 30.56 MeV = m c^2/30.72: n = 6.788; x_d there 0.9186; deuteron then 2.332 MeV (measured 2.225)
+kappa = m c^2/30 = 31.297 MeV, light unit 1.0214 MeV; x_d = 0.91431
+d 2.323 (2.225)  t 8.482 (set)  He-3 7.889 (7.718)  He-4 28.380 (28.296)

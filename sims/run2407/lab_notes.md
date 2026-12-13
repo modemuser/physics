@@ -1,0 +1,40 @@
+# Run 2407: the window curve, what a window of k ticks shows in the copies' frame (13 Dec 2026)
+
+**Searched first.** CRY-961 (the tick carries an electron's root to a Higgs-shaped root, a quark, a neutrino and back,
+keeping none of charge, colour, B - L or copy tick by tick; old labels), CRY-NEW-194 (the two frames: the tick keeps
+every name in its own frame; in the copies' frame a hop keeps them), CRY-1875 (an alpha in the frames). The old labels
+were retired from the package on 12 Dec; brought back as `physics.particles.copies` (the copies' frame) for this run.
+Run 2406 is left free for a batch run.
+
+**Tested and why.** The observer, moving and keeping the same particle, reads in the copies' frame; a collision is a
+window of about hbar/E cut inside the day. Follow every root tick by tick over a day (W, the tick) and read its kind in
+the copies' frame; for windows of k = 1, 2, 3, 5, 6, 10, 15, 30 ticks: the number of distinct kinds seen, and the share
+of ticks whose kind is a quark or gluon, for roots that start as leptons and roots that start as quarks.
+
+**Predicted (before the numbers).**
+- K1: in the copies' frame no matter root keeps its kind over a day (CRY-961 for the electron, extended to all).
+- K2: the distinct kinds seen grow with k and saturate at the day (k = 30).
+- K3: a lepton's root spends part of its day as quarks (CRY-961: an electron passes through a quark).
+- K4: at k = 1 one kind is seen; the share of the starting kind falls with k.
+
+**Results** (out.txt; tests `physics/tests/test_dictionary.py::test_the_window_curve_in_the_copies_frame`).
+- K1 holds: in the copies' frame none of the 128 matter roots keeps its kind over a day (CRY-961 for all).
+- K2 holds: distinct kinds seen in a window grow with k, about 7.5 to 8.6 at the day.
+- K3 holds: an electron's root is a quark or gluon a third of its day (0.333), a u's 0.46, a d's 0.51.
+- K4, second half, failed as posed: shares averaged over every start in the day are the day's mean whatever k is
+  (forced, not physics). The informative curve is the spread of a window about the day:
+  mean |Q_window - Q_day| = 0.374, 0.205, 0.118, 0.032, 0.051, 0.016, 0, 0 at k = 1, 2, 3, 5, 6, 10, 15, 30.
+- The labels ride only on the rings of 3 and 5: the charge over a day has Fourier parts only at multiples of 6 and
+  10 cycles a day, none of period 2; a window of 15 ticks (half a day) already reads the day exactly; k = 5 nearly
+  (the ring of 5 averaged out), k = 6 worse than 5 (the ring of 3 not averaged).
+- The day mean is not the particle: for all 240 roots the day means lie on one line, Q = (8/5) Y, T3 = (3/5) Y,
+  the direction of the day's reading <alpha, b> (CRY-961: the only thing the tick keeps). An electron's root has a day
+  charge of -2/5 .. +4/5 depending on the root, not -1. So the observer's particle is not a day average in the copies'
+  frame; it is the copies' label at a tick (the now), which hops keep (CRY-254).
+
+**Reading (not shown).** A short window sees the rings: below 3 ticks the ring of three (colour's clock in the tick's
+frame) is not averaged, below 5 the ring of five; a collision of window ~ hbar/E shorter than half a day sees the
+carriers, longer sees the day's reading only. Which energy a tick is, is not set here.
+
+**Slips.** None in the numbers; the share measure was a poor choice (above).
+**Limits.** Single roots, not bound states; no energy scale for the tick.

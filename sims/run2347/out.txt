@@ -1,0 +1,10 @@
+carriers acting between nucleon roots: 22
+deuteron  A=2: clusters   11; best gain 1.0000 (top +1.0000, bottom -1.0000, asym 0)
+pp        A=2: clusters   11; best gain 1.0000 (top +1.0000, bottom -1.0000, asym 0)
+nn        A=2: clusters   11; best gain 1.0000 (top +1.0000, bottom -1.0000, asym 0)
+triton    A=3: clusters   20; best gain 1.7321 (top +1.7321, bottom -1.7321, asym 0)
+helium-3  A=3: clusters   20; best gain 1.7321 (top +1.7321, bottom -1.7321, asym 0)
+helium-4  A=4: clusters   10; best gain 2.8284 (top +2.8284, bottom -2.8284, asym 0)
+  triton/deuteron: 1.732   measured 3.813
+  helium-3/deuteron: 1.732   measured 3.469
+  helium-4/deuteron: 2.828   measured 12.72

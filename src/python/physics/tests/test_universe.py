@@ -1,24 +1,27 @@
-"""The universe: a machine, one modem, observers; only data and labels reach an observer (physics.universe, run 2413)."""
+"""The universe on E12's tick: a machine, one modem, observers; one bit a tick crosses, a meeting is the only way back
+(physics.universe, runs 2413, 2416). The four-frame window of runs 2413 and 2414 is kept in
+tests/modem/test_four_frame_window.py."""
 from __future__ import annotations
 
 import inspect
 import sys
-from fractions import Fraction
+from collections import Counter
 
 import numpy as np
 
-from physics import e8, particles as P
+from physics import e8, particles as P, spacetime
 from physics.e8 import Root
-from physics.machine import world
+from physics.machine import plate as E, tick, world
 from physics.machine.loop import DAY, YEAR
 from physics.modem import modem as M
 from physics.nuclei import seesaws as S
-from physics.observer import Observer
+from physics.observer import Observer, screen_boost
 from physics.universe import Universe
 
 SLOTS = S.all_slots()
 QQQ = next(i for i, t in enumerate(S.quark_triples(SLOTS[0], "p")) if all(P.particle(q).name == "Q" for q in t))
 HYDROGEN_SLOT = next(i for i, k in enumerate(SLOTS) if len(k & SLOTS[0]) == 1)
+ETA = np.diag([-1.0, 1, 1, 1])
 
 
 def _screen(x) -> bool:
@@ -33,241 +36,219 @@ def _screen(x) -> bool:
     return False
 
 
-ETA = np.diag([-1.0, 1, 1, 1])
+def _all_roots_apart(w: world.World) -> None:
+    """The 240 roots, each sent a thousand steps along the first link from the last, so that none meets another."""
+    for i, r in enumerate(e8.ROOTS):
+        w.add([r], at=(1000 * i, 0, 0, 0))
 
 
-def test_a_chronon_is_known_from_six_ticks_of_its_bits() -> None:
-    """Demodulation: the rows theta^T G W^s C4^i have rank 3, 4, 5, 6, 7, 8 over the first 1..6 ticks, so six ticks
-    of a chronon's bits fix its root; from a day of bits the modem recovers every one of the 240 roots exactly."""
-    ranks = [int(np.linalg.matrix_rank(np.array([r for s in range(k) for r in M._rows(s)]))) for k in range(1, 7)]
-    assert ranks == [3, 4, 5, 6, 7, 8]
-    for r in e8.ROOTS:
-        w = world.World()
-        w.add([r])
-        w.step(6)
-        assert M.Modem(w).demodulate(0) == Root(r)
+# ---------------------------------------------------------------------------------------------- the tick
+def test_the_worlds_tick_is_e12s_tick_and_the_plates_hop() -> None:
+    """The world steps a chronon (alpha, c) to (W alpha, c + g n_j), g = <W alpha, theta>, j = t mod 4: E12's tick
+    T_j on a root (CRY-1057, Lean) and the plate's hop (machine.plate). The bit takes -2, -1, 0, 1, 2 on 1, 56, 126,
+    56, 1 roots, and the world's places over a year are the plate's, chronon by chronon, for all 240 roots (sent a
+    thousand steps apart, so that none meets)."""
+    w = world.World()
+    for i, r in enumerate(e8.ROOTS):
+        w.add([r], at=(1000 * i, 0, 0, 0))
+    far = np.array([[1000 * i, 0, 0, 0] for i in range(240)])
+    assert sorted(Counter(w.bit(c.root) for c in w.chronons).items()) == [(-2, 1), (-1, 56), (0, 126), (1, 56), (2, 1)]
+    assert all(w.bit(Root(r)) == int(E.HOP[i]) for i, r in enumerate(e8.ROOTS))
+    p = E.Plate(64, 'ii')
+    p.add([(0, 0)] * 240, list(range(240)))
+    for _ in range(YEAR):
+        w.step()
+        p.step()
+        assert np.array_equal(np.array([c.c for c in w.chronons]) - far, p.c)
 
 
+def test_a_chronon_is_known_from_eight_ticks_of_its_bits() -> None:
+    """One bit a tick: the rows theta^T G W^(s+1) have rank s + 1 up to eight and stay at eight, and the bits of a day
+    tell all 240 roots apart. So the modem knows a chronon after eight ticks: '?' before, its name after."""
+    W = tick.tick_matrix()
+    rows = [np.array(e8.THETA) @ np.array(e8.CARTAN) @ np.linalg.matrix_power(W, s + 1) for s in range(12)]
+    assert [int(np.linalg.matrix_rank(np.array(rows[:k]))) for k in range(1, 13)] == [1, 2, 3, 4, 5, 6, 7, 8, 8, 8, 8, 8]
+    w = world.World()
+    _all_roots_apart(w)
+    w.step(DAY)
+    assert len({tuple(b[0] for b in c["bits"]) for c in w.bits(0, DAY).values()}) == 240
+    m = M.Modem(w)
+    assert all(m.demodulate(k) == Root(e8.ROOTS[k]) for k in range(240))
+    u = Universe.new()
+    u.prepare("electron", "e")
+    u.run(7)
+    assert u.modem.name(0) == "?"
+    u.run(1)
+    assert u.modem.name(0) == "L"
+
+
+def test_the_machine_runs_both_ways_through_its_meetings() -> None:
+    """A gas of 400 chronons on a small stretch of the links, with the meeting 'fuse', ticked a year forward and a year
+    back: every place, every root and every meeting comes back exactly. Running back undoes annihilations and
+    fusions alike; nothing in the machine is only added."""
+    rng = np.random.default_rng(7)
+    w = world.World(meeting="fuse")
+    for _ in range(400):
+        w.add([e8.ROOTS[int(rng.integers(240))]], at=tuple(int(v) for v in rng.integers(-2, 3, 4)))
+    start = [(c.root, tuple(c.c), c.died) for c in w.chronons]
+    n0 = len(w.events)
+    w.step(YEAR)
+    kinds = Counter(e[1] for e in w.events[n0:])
+    assert kinds["fuse"] > 0 and kinds["annihilate"] > 0
+    w.unstep(YEAR)
+    assert [(c.root, tuple(c.c), c.died) for c in w.chronons] == start and len(w.events) == n0
+
+
+# ---------------------------------------------------------------------------------------------- the screen
+def test_a_tick_shows_only_light_and_a_body_needs_four() -> None:
+    """On one tick every step lies on one null link, g n_j: a body's step at a tick is light or nothing, never a body.
+    Read over four ticks, one on each link, a step can be a body, light or space: over the fifteen fours of sixty
+    ticks the 240 roots give body 30, light 900, space 2370, nothing 300."""
+    w = world.World()
+    _all_roots_apart(w)
+    w.step(60)
+    c = Counter()
+    for chron in w.bits(0, 60).values():
+        steps = [b[0] * M.SCREEN_LINKS[:, b[1]] for b in chron["bits"]]
+        for x in steps:
+            assert not np.any(x) or spacetime.point_reading(tuple(x))[0] == "light"
+        for k in range(15):
+            x = np.sum(steps[4 * k:4 * k + 4], axis=0)
+            c["nothing" if not np.any(x) else spacetime.point_reading(tuple(x))[0]] += 1
+    assert c == Counter(light=900, space=2370, nothing=300, body=30)
+
+
+def test_over_its_period_a_weak_singlet_rests_and_a_doublet_drifts() -> None:
+    """Over sixty ticks (the period of the tick and the link order together) a chronon's place on the links is
+    c_j = (f - 15 sigma (-1)^j) / 2, f its day sum, sigma = <alpha, u2> (CRY-1829: the bit of tick t is
+    f/30 - (sigma/2)(-1)^t plus carriers of period 3 and 5, which add to nothing on each link over sixty ticks). sigma = 0 exactly on the
+    weak singlets u, d, e, their opposites, the gluons and the ring: the singlets come back at rest in space, moved
+    along time only, by f/2 = -3Y on every link (a hypercharge reading, like the day's step; not a mass); the gluons
+    and the ring do not move. Everything with sigma != 0 (L, Q, W, X and their opposites) drifts, space-like."""
+    w = world.World()
+    _all_roots_apart(w)
+    w.step(60)
+    out: dict[str, set] = {}
+    for i, (a, chron) in enumerate(zip(e8.ROOTS, w.chronons)):
+        r = Root(a)
+        f, sg = tick.day_sum(r), int(E.SIGMA[i])
+        c = [v - a0 for v, a0 in zip(chron.c, chron.at)]
+        assert [2 * v for v in c] == [f - 15 * sg * (-1) ** j for j in range(4)]
+        x = M.point(c)
+        reading = "nothing" if not any(c) else spacetime.point_reading(tuple(x))[0]
+        if sg == 0:
+            assert np.allclose(x[1:], 0)
+        out.setdefault(P.particle(r).name, set()).add(reading)
+    assert {n for n, v in out.items() if v == {"body"}} == {"u", "u^c", "d", "d^c", "e", "e^c"}
+    assert {n for n, v in out.items() if v == {"nothing"}} == {"gluon", "ring"}
+    assert {n for n, v in out.items() if v == {"space"}} == {"L", "Lbar", "Q", "Qbar", "W", "X"}
+
+
+# ---------------------------------------------------------------------------------------------- the observer
 def test_only_reals_and_labels_reach_the_observer() -> None:
-    """Everything an observer's glimpse holds is a real or a label (3 + 1 reals, the screen's turn, names), for a
-    proton, an electron, a positron that annihilates with an electron, and a neutron, at depth 0 and at depth 0.7."""
-    u = Universe.new(depths=(0.0, 0.7))
+    """What an observer gets from a glimpse is reals and labels: the screen's turn, each body's labels, steps, place
+    and readings, the meetings. No whole number, no root, no engine."""
+    u = Universe.new()
     u.prepare("proton", "p", choice=QQQ)
     u.prepare("electron", "e", slot=HYDROGEN_SLOT)
-    u.prepare("positron", "e+", apart=3)
-    u.prepare("electron", "e-", apart=3)
-    u.prepare("neutron", "n", apart=7)
+    u.prepare("positron", "e+", slot=HYDROGEN_SLOT, apart=3)
     u.run(DAY)
-    for lab in u.observers:
+    for lab in (Observer(0.0), Observer(0.4)):
         g = lab.look(u.modem, 0, DAY)
-        assert _screen(g)
-        assert [set(a[:2]) for a in g["annihilations"]] == [{"e+", "e-"}]
+        assert _screen(g) and set(g) == {"turn", "bodies", "meetings"}
+        assert g["bodies"]["p"]["labels"] == ("Q", "Q", "Q")
 
 
 def test_the_observer_only_looks_at_the_screen() -> None:
-    """The observer has eyes and no hands: it prepares nothing, and its look calls the modem's read and nothing else of
-    the modem, the machine or the universe."""
-    assert not hasattr(Observer, "prepare")
+    """The observer's look calls the modem's read and nothing else of the modem, the machine or the universe; an
+    observer has no hand to prepare with."""
     src = inspect.getsource(Observer.look)
     assert "modem.read(" in src
     for forbidden in ("modem.machine", "modem.inside", "modem.send", "modem.demodulate", "Universe", "world"):
-        assert forbidden not in src, forbidden
+        assert forbidden not in src
+    assert not hasattr(Observer, "prepare")
 
 
 def test_a_glimpse_does_not_depend_on_when_it_is_taken() -> None:
-    """The machine never waits and never streams: a window looked at after one year or after four reads the same."""
+    """The machine never waits and never streams: a window looked at after one year or after two reads the same."""
     a, b = Universe.new(), Universe.new()
     for u in (a, b):
         u.prepare("proton", "p", choice=QQQ)
         u.prepare("electron", "e", slot=HYDROGEN_SLOT)
     a.run(YEAR)
-    b.run(4 * YEAR)
-    ga, gb = a.observers[0].look(a.modem, 3 * DAY, DAY), b.observers[0].look(b.modem, 3 * DAY, DAY)
-    assert ga == gb
-
-
-def test_hydrogen_on_the_screen() -> None:
-    """What the observer sees of hydrogen (a Q Q Q proton, its electron on a slot sharing one index): the labels Q Q Q
-    and L; each body's place in R^(3,1) grows by the same four reals every day, the proton's and the electron's in
-    different directions: on the screen too the electron leaves (run 2411)."""
-    u = Universe.new()
-    u.prepare("proton", "p", choice=QQQ)
-    u.prepare("electron", "e", slot=HYDROGEN_SLOT)
-    u.run(3 * DAY)
-    lab = u.observers[0]
-    days = [lab.look(u.modem, d * DAY, DAY)["bodies"] for d in range(3)]
-    assert days[0]["p"]["labels"] == ("Q", "Q", "Q") and days[0]["e"]["labels"] == ("L",)
-    for tag in ("p", "e"):
-        step = days[0][tag]["place"]
-        assert all(np.allclose(days[d][tag]["place"], [(d + 1) * v for v in step]) for d in range(3))
-    assert days[0]["p"]["place"] != days[0]["e"]["place"]
-
-
-def test_the_universe_lists_its_put_ins() -> None:
-    """A universe says what it was built with: the crossing rule, the one meeting and how the modem places a body. The
-    machine's own numbers are shown, not set."""
-    assert Universe.new().put_ins() == ("lens_plane", "modem_placement", "world_crossing", "world_meeting")
-    assert Universe.numbers()["day"] == 30 and Universe.numbers()["roots"] == 240
-
-
-def test_the_screens_links_carry_e12s_form() -> None:
-    """The four links of the screen, n_i = (sqrt3/2; s_i/2) with s_i the tetrahedron's corners, have the Gram matrix
-    of E12's four null links: 0 on the diagonal, -1 off it."""
-    from physics import spacetime
-    gram = M.SCREEN_LINKS.T @ ETA @ M.SCREEN_LINKS
-    assert np.allclose(gram, np.array(spacetime.link_gram(12), dtype=float))
-
-
-def test_the_screens_c4_is_a_quarter_turn_with_a_hand() -> None:
-    """The screen's C4 L (L n_j = n_(j-1)) keeps the form, L^4 = 1, it fixes time, its eigenvalues are 1 (time), -1
-    (one axis of space) and +-i (the plane across it), and its determinant on space is -1. Turning any chronon by the
-    machine's C4 turns its point on the screen by L, at every tick of a day, for all 240 roots."""
-    from physics.machine import tick
-    L = M.SCREEN_TURN
-    assert np.allclose(L.T @ ETA @ L, ETA) and np.allclose(np.linalg.matrix_power(L, 4), np.eye(4))
-    assert np.allclose(L[:, 0], [1, 0, 0, 0]) and np.allclose(L[0], [1, 0, 0, 0])
-    ev = np.linalg.eigvals(L)
-    assert sorted((round(z.real, 9), round(z.imag, 9)) for z in ev) == [(-1, 0), (0, -1), (0, 1), (1, 0)]
-    assert round(float(np.linalg.det(L[1:, 1:])), 9) == -1
-    C = tick.turn_of_four()
-    w = world.World()
-    w.add(list(e8.ROOTS))
-    w.add([tuple(int(x) for x in C @ np.array(r)) for r in e8.ROOTS])
-    w.step(DAY)
-    bits = w.bits(0, DAY)
-    for k in range(240):
-        for s in range(DAY):
-            assert np.allclose(M.point(bits[240 + k]["bits"][s]), L @ M.point(bits[k]["bits"][s]))
-
-
-def test_the_screen_shows_the_turned_four_of_the_octonion() -> None:
-    """The machine's C4 on E8 (the 240 roots are the unit integral octonions) has eigenvalues 1 (five times), -1 and
-    +-i: one four it turns as the four links (1, i, -1, -i), one four it fixes. theta is orthogonal to everything C4
-    fixes, so the bits, hence the screen, never see the fixed four; at one tick the four bits obey g_0 + .. + g_3 = 0."""
-    from physics.machine import tick
-    C = tick.turn_of_four()
-    ev = sorted((round(z.real, 9), round(z.imag, 9)) for z in np.linalg.eigvals(C))
-    assert ev == [(-1, 0), (0, -1), (0, 1)] + [(1, 0)] * 5
-    G, th = np.array(e8.CARTAN), np.array(e8.THETA)
-    fixed = np.linalg.svd(C - np.eye(8))[2][-5:]
-    assert np.allclose(fixed @ G @ th, 0)
-    rows = np.array([th @ G @ np.linalg.matrix_power(C, i) for i in range(4)])
-    assert np.array_equal(rows.sum(axis=0), np.zeros(8))
-
-
-def test_e8_stands_perpendicular_to_the_screen_and_one_c4_turns_both() -> None:
-    """At E12 the four links are perpendicular to every simple root of E8; E8 is unimodular (det 1), so E12 splits as
-    E8 + its complement, of signature (3, 1); the links' Gram has det -3 = det E12, so the four links span the
-    complement exactly. The screen is that complement. Hence the machine's C4 on E8 together with the cyclic shift of
-    the links is one isometry of the whole E12 lattice: one C4 turns the machine and the screen."""
-    from physics import spacetime as ST
-    C, L = np.array(ST.cartan(12)), np.array(ST.null_links(12))
-    assert not (L @ C[:, :8]).any()
-    assert round(np.linalg.det(np.array(ST.cartan(8)))) == 1
-    assert round(np.linalg.det(L @ C @ L.T)) == ST.det_En(12) == -3
-    assert ST.signature(12) == (3, 1)
-
-
-def test_the_four_links_tick_by_four_conjugate_ticks() -> None:
-    """The turn of four does not commute with the tick, and C W C^-1 is no power of W (another element of order 30):
-    the bit on link i, <W^s C^i a, theta> = <C^i (C^-i W C^i)^s a, theta>, is the root ticked by the conjugate tick
-    C^-i W C^i. One tick, seen from four turned frames; the C4's i is not an i that commutes with time."""
-    from physics.machine import tick
-    C, W = tick.turn_of_four(), tick.tick_matrix()
-    D = C @ W @ np.linalg.inv(C)
-    assert not np.array_equal(C @ W, W @ C)
-    assert not any(np.allclose(D, np.linalg.matrix_power(W, k)) for k in range(30))
-    assert np.allclose(np.linalg.matrix_power(D, 30), np.eye(8)) and not np.allclose(np.linalg.matrix_power(D, 15), np.eye(8))
-
-
-def test_time_on_the_screen_is_the_four_the_turn_fixes_carried_into_view_by_the_tick() -> None:
-    """The modem turns, then ticks, then reads: link i carries <W^s C^i a, theta>. With P the projector onto what C4
-    fixes (P = (1 + C + C^2 + C^3)/4) and Q = 1 - P: a point's time comes from P a alone and its space from Q a alone, at
-    every tick of a day, for all 240 roots. At tick 0 theta sees no P a, so the screen starts as pure space; the tick
-    carries the fixed four into view as time. In the other order (tick, then turn: <C^i W^s a, theta>, one tick on
-    all four links) the four bits always add to 0: a screen with no time at all."""
-    from physics.machine import tick
-    C, W = tick.turn_of_four().astype(float), tick.tick_matrix().astype(float)
-    G, th = np.array(e8.CARTAN, dtype=float), np.array(e8.THETA, dtype=float)
-    P = (np.eye(8) + C + C @ C + C @ C @ C) / 4
-    Q = np.eye(8) - P
-    Cs = [np.linalg.matrix_power(C, i) for i in range(4)]
-    for s in range(DAY):
-        Ws = np.linalg.matrix_power(W, s)
-        for r in e8.ROOTS:
-            a = np.array(r, dtype=float)
-            x = M.point([th @ G @ Ws @ Ci @ a for Ci in Cs])
-            xp = M.point([th @ G @ Ws @ Ci @ P @ a for Ci in Cs])
-            xq = M.point([th @ G @ Ws @ Ci @ Q @ a for Ci in Cs])
-            assert np.allclose(x[0], xp[0]) and np.allclose(xp[1:], 0)
-            assert np.allclose(x[1:], xq[1:]) and np.allclose(xq[0], 0)
-            assert abs(sum(th @ G @ Ci @ Ws @ a for Ci in Cs)) < 1e-9
-
-
-def test_the_day_has_a_beat_of_pure_space_that_tells_which_tick_runs() -> None:
-    """Every chronon, whenever born, is pure space (t = 0) at ticks 28, 29 and 0 of every day, and at no other tick:
-    a beat every chronon shares. A world run back (W^-1) beats at 0, 1, 2; the conjugate ticks C^-k W C^k at
-    (0, 1, 29), (0, 1, 2), (0, 10, 20). The turn as the machine sees it, W^-s C W^s, comes back only after a full day."""
-    from physics.machine import tick
-    C, W = tick.turn_of_four().astype(float), tick.tick_matrix().astype(float)
-    G, th = np.array(e8.CARTAN, dtype=float), np.array(e8.THETA, dtype=float)
-    P = (np.eye(8) + C + C @ C + C @ C @ C) / 4
-    inv = np.linalg.inv
-    beat = lambda T: [s for s in range(DAY) if np.allclose(P @ np.linalg.matrix_power(inv(T), s) @ th, 0)]
-    assert beat(W) == [0, 28, 29]
-    assert beat(inv(W)) == [0, 1, 2]
-    Ck = lambda k: np.linalg.matrix_power(C, k)
-    assert [beat(inv(Ck(k)) @ W @ Ck(k)) for k in (1, 2, 3)] == [[0, 1, 29], [0, 1, 2], [0, 10, 20]]
-    assert [s for s in range(1, DAY + 1) if np.allclose(np.linalg.matrix_power(W, DAY - s) @ C @ np.linalg.matrix_power(W, s), C)] == [DAY]
-
-
-def test_the_form_on_the_screen_is_the_form_on_the_links() -> None:
-    """A point's reading by -t^2 + x^2 + y^2 + z^2 is the four bits' reading by E12's form (spacetime.link_reading), for
-    every root and every tick of a day; at tick 0 every chronon is a point of pure space (its four bits add to 0)."""
-    from physics import spacetime
-    w = world.World()
-    w.add(list(e8.ROOTS))
-    w.step(DAY)
-    for c in w.bits(0, DAY).values():
-        for s, g in enumerate(c["bits"]):
-            if not any(g):
-                continue
-            name, q = spacetime.link_reading(g)
-            name2, q2 = spacetime.point_reading(tuple(M.point(g)))
-            assert name == name2 and abs(float(q) - q2) < 1e-9
-        assert abs(M.point(c["bits"][0])[0]) < 1e-12
+    b.run(2 * YEAR)
+    assert a.observers[0].look(a.modem, 3 * DAY, DAY) == b.observers[0].look(b.modem, 3 * DAY, DAY)
 
 
 def test_two_observers_see_one_screen_through_two_lenses() -> None:
     """The depth y acts as a boost of the screen (observer.screen_boost): it keeps the form, boosts of y and y' make
-    one of y + y'. An observer at depth 0.7 reads every point of hydrogen as body, light or space exactly as one at
-    depth 0, with the same form, while its times differ; the screen's turn it sees is still of order four."""
-    from physics.observer import screen_boost
+    one of y + y'. Observers at depth 0 and 0.7 read every step and every four of hydrogen alike (the form is kept),
+    while their times differ; the screen's turn each sees is of order four."""
     B = screen_boost(0.7)
     assert np.allclose(B.T @ ETA @ B, ETA) and np.allclose(screen_boost(0.0), np.eye(4))
     assert np.allclose(screen_boost(0.3) @ screen_boost(0.4), B)
     u = Universe.new(depths=(0.0, 0.7))
     u.prepare("proton", "p", choice=QQQ)
     u.prepare("electron", "e", slot=HYDROGEN_SLOT)
-    u.run(DAY)
-    a, b = (lab.look(u.modem, 0, DAY) for lab in u.observers)
+    u.run(YEAR)
+    a, b = (lab.look(u.modem, 0, YEAR) for lab in u.observers)
     for tag in ("p", "e"):
         assert a["bodies"][tag]["seen"] == b["bodies"][tag]["seen"]
-        for x, y in zip(a["bodies"][tag]["points"], b["bodies"][tag]["points"]):
-            assert abs(np.array(x) @ ETA @ np.array(x) - np.array(y) @ ETA @ np.array(y)) < 1e-9
+        assert a["bodies"][tag]["seen_over_four"] == b["bodies"][tag]["seen_over_four"]
     assert any(abs(x[0] - y[0]) > 1e-6 for x, y in zip(a["bodies"]["p"]["points"], b["bodies"]["p"]["points"]))
     assert np.allclose(np.linalg.matrix_power(np.array(b["turn"]), 4), np.eye(4))
 
 
+# ---------------------------------------------------------------------------------------------- meetings
+def test_an_electron_and_a_positron_sent_to_one_place_annihilate_only_if_their_first_tick_is_empty() -> None:
+    """A meeting is an event of the tick. An electron and a positron sent to one place are exact opposites; on each
+    tick they step by opposite bits. In 4 of the 10 slots the first bit is 0: neither moves, they meet at tick 1 and
+    annihilate, and the observer sees one meeting where they were sent, with no label left. In the other 6 they part
+    at once and never meet again within a year."""
+    out = Counter()
+    for slot in range(10):
+        u = Universe.new()
+        u.prepare("electron", "e-", slot=slot)
+        u.prepare("positron", "e+", slot=slot)
+        u.run(YEAR)
+        g = u.observers[0].look(u.modem, 0, YEAR)
+        out[tuple(m[:3] for m in g["meetings"])] += 1
+        if g["meetings"]:
+            assert g["meetings"][0][3] == (0.0,) * 4
+            assert g["bodies"]["e-"]["labels"] == () == g["bodies"]["e+"]["labels"]
+    assert out == Counter({(): 6, (("annihilate", "e-", "e+"),): 4})
+
+
+def test_hydrogen_in_the_world_meets_as_on_the_plate() -> None:
+    """Run 2415 in the world: the proton root and the electron root of two slots sharing one index, sent to one place
+    with the meeting 'fuse'. In 12 of the 60 placements they fuse at tick 1 into one ring root (both first bits are
+    0) and stay one; the other 48 never meet within a year. As on the plate, without its wrap-around."""
+    out = Counter()
+    for k in SLOTS:
+        for l in SLOTS:
+            if len(k & l) != 1:
+                continue
+            w = world.World(meeting="fuse")
+            w.add([S.proton(k)], tag="p")
+            w.add([S.electron(l)], tag="e")
+            w.step(YEAR)
+            out[tuple(e[0] for e in w.events)] += 1
+            if w.events:
+                r0 = Root(int(v) for v in np.linalg.matrix_power(w.W_inv, w.t) @ np.array(w.chronons[0].root))
+                assert P.particle(r0).name == "ring"
+    assert out == Counter({(): 48, (1,): 12})
+
+
+def test_the_universe_lists_its_put_ins() -> None:
+    """A universe says what it was built with: the lens's plane, which link a tick takes, how the modem places a body,
+    the meeting. The machine's own numbers are shown, not set."""
+    assert Universe.new().put_ins() == ("lens_plane", "link_order", "modem_placement", "world_meeting")
+    assert Universe.numbers()["day"] == 30 and Universe.numbers()["roots"] == 240
+
+
 def main() -> int:
-    for t in (test_a_chronon_is_known_from_six_ticks_of_its_bits, test_only_reals_and_labels_reach_the_observer,
-              test_the_screens_links_carry_e12s_form, test_the_screens_c4_is_a_quarter_turn_with_a_hand,
-              test_the_screen_shows_the_turned_four_of_the_octonion,
-              test_e8_stands_perpendicular_to_the_screen_and_one_c4_turns_both, test_the_four_links_tick_by_four_conjugate_ticks,
-              test_time_on_the_screen_is_the_four_the_turn_fixes_carried_into_view_by_the_tick,
-              test_the_day_has_a_beat_of_pure_space_that_tells_which_tick_runs, test_the_form_on_the_screen_is_the_form_on_the_links, test_two_observers_see_one_screen_through_two_lenses,
-              test_the_observer_only_looks_at_the_screen, test_a_glimpse_does_not_depend_on_when_it_is_taken,
-              test_hydrogen_on_the_screen, test_the_universe_lists_its_put_ins):
+    tests = [v for k, v in list(globals().items()) if k.startswith("test_") and callable(v)]
+    for t in tests:
         t()
         print("ok", t.__name__)
     return 0

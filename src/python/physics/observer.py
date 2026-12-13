@@ -65,23 +65,29 @@ class Observer:
         return screen_boost(self.y)
 
     def look(self, modem: "Any", t0: int, n: int) -> dict:
-        """A glimpse of the window [t0, t0 + n) on the modem's screen through this observer's lens: every point,
-        place and the screen's turn are boosted by the lens (the turn conjugated), and each point is read by the form
-        ('body', 'light', 'space', 'nothing'). The observer never sees the universe, the machine or the modem's
-        inside; it prepares nothing (the user does)."""
+        """A glimpse of the window [t0, t0 + n) on the modem's screen through this observer's lens: every step, place
+        and meeting place and the screen's turn are boosted by the lens (the turn conjugated). Each tick's step lies
+        on one null link, so alone it reads only as 'light' or 'nothing'; the observer adds the steps of each four
+        ticks that run over all four links (ticks 4m .. 4m + 3 in the window) and reads those by the form as well
+        ('body', 'light', 'space', 'nothing'): 'seen' per tick, 'seen_over_four' per four. The observer never sees
+        the universe, the machine or the modem's inside; it prepares nothing (the user does)."""
         import numpy as np
         from physics import spacetime
         seen = modem.read(t0, n)
         B = self.lens()
         Binv = np.linalg.inv(B)
-        boost = lambda v: tuple(float(x) for x in B @ np.asarray(v))
+        boost = lambda v: tuple(float(x) for x in B @ np.asarray(v)) if len(v) else ()
         seen["turn"] = tuple(tuple(float(x) for x in row) for row in B @ np.asarray(seen["turn"]) @ Binv)
+        first = (-t0) % 4
         for b in seen["bodies"].values():
             b["points"] = tuple(boost(v) for v in b["points"])
             b["place"] = boost(b["place"])
             b["seen"] = tuple(spacetime.point_reading(v)[0] for v in b["points"])
-        seen["annihilations"] = tuple((a, c, boost(v)) for a, c, v in seen["annihilations"])
+            fours = [np.sum(b["points"][k:k + 4], axis=0) for k in range(first, n - 3, 4)]
+            b["seen_over_four"] = tuple(spacetime.point_reading(tuple(float(x) for x in v))[0] for v in fours)
+        seen["meetings"] = tuple((k, a, c, boost(v)) for k, a, c, v in seen["meetings"])
         return seen
+
 
 def from_u(u: float | Fraction) -> Observer:
     return Observer(math.atanh(float(u)))

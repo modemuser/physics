@@ -1,4 +1,5 @@
-"""The universe: a thin thing that connects a machine, one modem and its observers, and holds the game loop (run 2413).
+"""The universe: a thin thing that connects a machine, one modem and its observers, and holds the game loop (run 2413;
+on E12's tick since run 2416: machine.world).
 
 Only the user sees the universe: the machine, the modem's inside, every chronon. An observer is inside and sees only
 the modem's screen. The user prepares; the observer looks.
@@ -34,8 +35,8 @@ class Universe:
     observers: list[Observer] = field(default_factory=list)
 
     @classmethod
-    def new(cls, depths: tuple[float, ...] = (0.0,)) -> "Universe":
-        w = world.World()
+    def new(cls, depths: tuple[float, ...] = (0.0,), meeting: str = "annihilate") -> "Universe":
+        w = world.World(meeting=meeting)
         return cls(w, Modem(w), [Observer(y) for y in depths])
 
     @property
@@ -43,9 +44,13 @@ class Universe:
         return self.machine.t
 
     def run(self, ticks: int) -> int:
-        """The game loop: tick the machine; whole ticks only. Returns the tick now."""
-        assert isinstance(ticks, int) and ticks >= 0
-        self.machine.step(ticks)
+        """The game loop: tick the machine; whole ticks only, forward or back (the machine runs both ways). Returns the
+        tick now."""
+        assert isinstance(ticks, int)
+        if ticks >= 0:
+            self.machine.step(ticks)
+        else:
+            self.machine.unstep(-ticks)
         return self.now
 
     def prepare(self, label: str, tag: str, **data: int) -> int:

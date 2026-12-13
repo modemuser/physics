@@ -111,21 +111,28 @@ def _make_defaults() -> dict[str, Setting]:
         Setting(
             name="world_crossing",
             value="every",
-            meaning="How a chronon moves on the holon net in machine.world: it crosses its own edge on every tick (x -> x + alpha_t), so a day moves it 30 P_1 alpha (hypercharge). Alternatives tried in machine.holons: on bit ticks, by the bit's sign (run 2409)",
+            meaning="How a chronon moves on the holon net in machine.walk_in_e8 (the world of runs 2411 to 2414): it crosses its own edge on every tick (x -> x + alpha_t), so a day moves it 30 P_1 alpha (hypercharge). Alternatives tried in machine.holons: on bit ticks, by the bit's sign (run 2409). Not used by machine.world since run 2416: there a chronon moves by its bit along one link (E12's tick, CRY-1057)",
             kind="put in",
-            used_by=("machine.world.World",),
+            used_by=("machine.walk_in_e8.WalkInE8",),
         ),
         Setting(
             name="world_meeting",
             value="annihilate",
-            meaning="The one meeting in machine.world: two chronons on one holon that are exact opposites leave the world (the plate's light rule, CRY-1824); the light is not followed; no other meeting acts (run 2411)",
+            meaning="The meeting, the only way back from space-time into the machine (machine.world, run 2416): two chronons alone at one place; 'annihilate' (exact opposites leave together, the plate's light rule, CRY-1824) or 'fuse' (also two whose sum is a root of one wave become one, CRY-973). In machine.walk_in_e8 only 'annihilate' (run 2411)",
+            kind="put in",
+            used_by=("machine.world.World", "machine.walk_in_e8.WalkInE8"),
+        ),
+        Setting(
+            name="link_order",
+            value="t mod 4",
+            meaning="Which of the four null links the tick at t moves a chronon along in machine.world (E12's tick T_j, CRY-1057): j = t mod 4, as on the plate (run 2416). Nothing yet forces the order",
             kind="put in",
             used_by=("machine.world.World",),
         ),
         Setting(
             name="modem_placement",
             value="theta",
-            meaning="How modem.modem.Modem.send places a body: `apart` edges from the origin along the highest root theta (run 2413)",
+            meaning="How modem.modem.Modem.send places a body: `apart` steps from the origin along the first link n_0 (run 2416; along theta in the walk in E8, run 2413)",
             kind="put in",
             used_by=("modem.modem.Modem",),
         ),
@@ -675,7 +682,7 @@ def _prices() -> dict[str, NumberClass]:
         "boltzmann_day_period": NumberClass("whole", 30, "30"),
         "nucleon_spin_split": NumberClass("rational", Fr(1, 4), "1/4"),
         "fk_alpha": NumberClass("rational", Fr(1, 4), "1/4"),
-        **{n: NumberClass("switch") for n in ("lens_plane", "world_crossing", "world_meeting", "modem_placement", "net_potential", "coulomb_attraction", "jaynes_1s_target", "place_order",
+        **{n: NumberClass("switch") for n in ("lens_plane", "link_order", "world_crossing", "world_meeting", "modem_placement", "net_potential", "coulomb_attraction", "jaynes_1s_target", "place_order",
                                                "observer_directions_continuous")},
     }
 

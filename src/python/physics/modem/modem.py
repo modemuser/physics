@@ -1,29 +1,30 @@
-"""The modem as one object, both ways: the only passage between the machine and an observer (run 2413).
+"""The modem as one object, both ways: the only passage between the machine and an observer (run 2413; on E12's
+tick since run 2416).
 
-    machine -> modem      bits only: each chronon's four bits a tick, g_s(C4^i a) = <W^s C4^i a, theta>, its tag, its
-                          birth and death (machine.world.World.bits)
-    modem   -> observer   the screen: 3 + 1 reals and the C4 that turns them, and labels (`read`); no whole vector of
-                          the machine crosses
-    observer -> modem     labels and data: 'a proton, slot 2, the third triple, 5 edges apart' (`send`)
-    modem   -> machine    roots on holons (machine.world.World.add)
+    machine -> modem      one bit a tick: each chronon's bit g = <W alpha, theta> and the link it went onto, its tag,
+                          birth, death, starting place and the ticks a meeting changed it (machine.world.World.bits)
+    modem   -> observer   the screen: 3 + 1 reals, the C4 that turns them, and labels (`read`); no whole vector of the
+                          machine crosses
+    observer -> modem     nothing: an observer only looks (the user prepares, through `send`)
+    user    -> modem      labels and data: 'a proton, slot 2, the third triple, 5 steps apart' (`send`)
+    modem   -> machine    roots at places (machine.world.World.add)
+    space-time -> machine a meeting: two chronons alone at one place (machine.world, the only way back)
 
 Inside (`inside`, for us; an observer never calls it), the stages a window passes:
-    demodulation   a chronon's bits -> its root: the rows theta^T G W^s C4^i over its first ticks have rank 8, so the
-                   bits fix the root exactly (checked on every root in the tests)
+    demodulation   a chronon's bits -> its root: the rows theta^T G W^(s+1), one a tick, have rank 8 over any eight
+                   ticks and tell all 240 roots apart over a day, so eight bits fix the root (between two meetings)
     dictionary     root -> its name (particles); a body's names are its labels
     modulation     a body's sum -> its steady part and the carriers of period 2, 3, 5 (modem.modulation)
-    screen         a body's four bits a tick summed over its living chronons, g_i, laid on the four null links of the
-                   screen: x = sum_i g_i n_i in R^(3,1), n_i = (sqrt3/2; s_i/2), s_i the tetrahedron's corners
-                   (1,1,1), (1,-1,-1), (-1,1,-1), (-1,-1,1); <n_i, n_j> = -1 (i != j), 0 (i = j): E12's link Gram.
-                   Summed over ticks since tick 0, its place. The screen's C4 is the turn of four seen there: turning
-                   a chronon by C4 shifts its four bits by one, so x -> L x with L n_j = n_(j-1). L is a Lorentz
-                   transformation of order 4 that fixes time, is -1 on one axis of space and i on the plane across it
-                   (det -1 on space: it has a hand). Turned four of the machine (eigenvalues 1, i, -1, -i) -> the screen;
-                   the four the turn fixes never reaches it (theta is orthogonal to it).
+    screen         a chronon's step g n_j laid on the four null links of the screen: n_i = (sqrt3/2; s_i/2) in
+                   R^(3,1), s_i the tetrahedron's corners (1,1,1), (1,-1,-1), (-1,1,-1), (-1,-1,1); <n_i, n_j> = -1
+                   (i != j), 0 (i = j): E12's link Gram. Its place is where it started plus its steps. The screen's
+                   C4 is L, L n_j = n_(j-1): the next tick's link is L^-1 of this tick's. L is a Lorentz transformation
+                   of order 4 that fixes time, is -1 on one axis of space and i on the plane across it (det -1 on
+                   space: it has a hand).
 The modem does not read the points as body, light or space: that is space-time's form, on the observer's side.
 Which corner is which link fixes the axes of space and the sense of the hand: a frame, not physics.
 
-Put in (config, switches): how `send` places a body (`modem_placement`: `apart` edges along theta from the origin).
+Put in (config, switches): how `send` places a body (`modem_placement`: `apart` steps along the first link n_0).
 """
 from __future__ import annotations
 
@@ -60,12 +61,11 @@ LABELS = ("electron", "positron", "neutrino", "antineutrino", "proton", "antipro
 class Modem:
     def __init__(self, machine: Any) -> None:
         self.machine = machine
-        self._names: dict[int, str] = {}
 
-    # ------------------------------------------------------------------ in: labels and data -> roots on holons
+    # ------------------------------------------------------------------ in: labels and data -> roots at places
     def send(self, label: str, tag: str, slot: int = 0, choice: int = 0, apart: int = 0) -> int:
         """Put a body into the machine by its name. `slot` picks one of the ten slots, `choice` one of the quark triples
-        of a nucleon (nuclei.seesaws.quark_triples), `apart` how many edges from the origin it starts (along theta).
+        of a nucleon (nuclei.seesaws.quark_triples), `apart` how many steps along the first link it starts.
         Returns how many chronons went in. Only whole bodies: no naked quark is sent."""
         assert label in LABELS, f"the dictionary has no {label!r}; it sends {LABELS}"
         assert isinstance(slot, int) and isinstance(choice, int) and isinstance(apart, int)
@@ -77,67 +77,79 @@ class Modem:
             roots = [{"electron": S.electron, "positron": lambda s: -Root(S.electron(s)), "neutrino": S.neutrino}[base](k)]
         if label.startswith("anti"):
             roots = [-Root(r) for r in roots]
-        at = tuple(apart * v for v in e8.THETA)
-        self.machine.add(roots, at=at, tag=tag)
+        self.machine.add(roots, at=(apart, 0, 0, 0), tag=tag)
         return len(roots)
 
     # ------------------------------------------------------------------ out: bits -> data and labels
     def read(self, t0: int, n: int) -> dict[str, Any]:
         """The screen over the window [t0, t0 + n): the screen's C4 (a 4 x 4 real table, 'turn'); for each body its
-        labels (the names of its living chronons at the window's end), its point in R^(3,1) at each tick of the window
-        and its place (the sum of its points since tick 0); and each annihilation in the window as the two bodies and
-        the place where it happened. Reals and labels only."""
+        labels (the names of its living chronons at the window's end), its step at each tick of the window (the sum
+        of its living chronons' g n_j) and its place at the window's end (the mean place of its living chronons; ()
+        when none lives); and each meeting in the window as its kind, the two bodies and the place. Reals and labels."""
         end = t0 + n
         hist = self.machine.bits(0, end)
         bodies: dict[str, dict[str, Any]] = {}
-        deaths: dict[tuple[int, str], np.ndarray] = {}
+        where: dict[tuple[int, int], np.ndarray] = {}
         for cid, c in hist.items():
-            b = bodies.setdefault(c["tag"], {"labels": [], "points": np.zeros((n, 4)), "place": np.zeros(4)})
-            if c["alive"][end - 1]:
-                b["labels"].append(self.name(cid))
-            here = np.zeros(4)
-            for s, (row, alive) in enumerate(zip(c["bits"], c["alive"])):
-                if alive:
-                    x = point(row)
-                    here += x
-                    if s >= t0:
-                        b["points"][s - t0] += x
-            b["place"] += here
-            if c["died"] is not None and t0 <= c["died"] < end:
-                deaths.setdefault((c["died"], c["tag"]), here)
-        out = {tag: {"labels": tuple(sorted(b["labels"])), "points": _reals(b["points"]), "place": _reals(b["place"])}
+            b = bodies.setdefault(c["tag"], {"labels": [], "points": np.zeros((n, 4)), "places": []})
+            here = point(c["at"])
+            for s, step in enumerate(c["bits"]):
+                where[(cid, s)] = here.copy()
+                if step is None:
+                    continue
+                g, j = step
+                x = g * SCREEN_LINKS[:, j]
+                here = here + x
+                if s >= t0:
+                    b["points"][s - t0] += x
+            where[(cid, end)] = here
+            if c["died"] is None or c["died"] >= end:
+                if c["born"] < end:
+                    b["labels"].append(self.name(cid, end))
+                    b["places"].append(here)
+        out = {tag: {"labels": tuple(sorted(b["labels"])), "points": _reals(b["points"]),
+                     "place": _reals(np.mean(b["places"], axis=0)) if b["places"] else ()}
                for tag, b in sorted(bodies.items())}
-        ann = tuple((a, b, _reals(deaths[(t, a)])) for (t, _, a, b) in self.machine.annihilations if t0 <= t < end)
-        return {"turn": _reals(SCREEN_TURN), "bodies": out, "annihilations": ann}
+        meets = []
+        for t, kind, ids, _ in self.machine.events:
+            if t0 <= t < end:
+                meets.append((kind, self.machine.chronons[ids[0]].tag, self.machine.chronons[ids[1]].tag,
+                              _reals(where[(ids[0], t)])))
+        return {"turn": _reals(SCREEN_TURN), "bodies": out, "meetings": tuple(meets)}
 
     # ------------------------------------------------------------------ inside, for us
-    def name(self, cid: int) -> str:
-        """The dictionary's name of a chronon, from its demodulated root."""
-        if cid not in self._names:
-            r = self.demodulate(cid)
-            self._names[cid] = "?" if r is None else particles.particle(r).name
-        return self._names[cid]
+    def name(self, cid: int, t: int | None = None) -> str:
+        """The dictionary's name of a chronon at tick t (now by default), from its demodulated root; '?' while fewer
+        than eight of its bits since its last change are known."""
+        r = self.demodulate(cid, t)
+        return "?" if r is None else particles.particle(r).name
 
-    def demodulate(self, cid: int) -> Root | None:
-        """A chronon's root from its bits: solve rows theta^T G W^s C4^i . a = g over its first ticks (up to a day).
-        None while too few ticks are known to fix it."""
-        c = self.machine.bits(0, self.machine.t)[cid]
-        s0 = c["born"]
-        s1 = min(s0 + tick.DAY, self.machine.t)
-        if s1 <= s0:
+    def demodulate(self, cid: int, t: int | None = None) -> Root | None:
+        """A chronon's root (in the frame of tick 0) at tick t, from its bits: solve theta^T G W^(s+1) a = g over the
+        ticks since it was born or a meeting last changed it, up to a day of them. None while too few are known."""
+        T = self.machine.t
+        t = T if t is None else t
+        c = self.machine.bits(0, T)[cid]
+        s0 = max([c["born"]] + [u for u in c["turned"] if u <= t])
+        last = T if c["died"] is None else c["died"]
+        later = [u for u in c["turned"] if u > s0]
+        s1 = min(s0 + tick.DAY, last, *(later or [T]))
+        ticks = [s for s in range(s0, s1) if c["bits"][s] is not None]
+        if not ticks:
             return None
-        return _solve(range(s0, s1), [c["bits"][s] for s in range(s0, s1)])
+        return _solve(ticks, [c["bits"][s][0] for s in ticks])
 
     def inside(self, t0: int, n: int) -> dict[str, Any]:
-        """Every stage of the window, for us: each chronon's bits, its demodulated root, its name; each body's sum and
-        that sum's steady part and carriers (modulation); and what `read` hands on."""
+        """Every stage of the window, for us: each chronon's bits, its demodulated root and name at the window's end;
+        each body's sum and that sum's steady part and carriers (modulation); and what `read` hands on."""
         from physics.modem import modulation
-        hist = self.machine.bits(0, t0 + n)
-        chronons = {cid: {"tag": c["tag"], "bits": c["bits"][t0:], "root": self.demodulate(cid), "name": self.name(cid)}
-                    for cid, c in hist.items()}
+        end = t0 + n
+        hist = self.machine.bits(0, end)
+        chronons = {cid: {"tag": c["tag"], "bits": c["bits"][t0:], "root": self.demodulate(cid, end),
+                          "name": self.name(cid, end)} for cid, c in hist.items()}
         sums: dict[str, list[int]] = {}
         for cid, c in hist.items():
-            if c["alive"][-1] and chronons[cid]["root"] is not None:
+            if (c["died"] is None or c["died"] >= end) and chronons[cid]["root"] is not None:
                 acc = sums.setdefault(c["tag"], [0] * 8)
                 sums[c["tag"]] = [a + int(v) for a, v in zip(acc, chronons[cid]["root"])]
         carriers = {tag: {d: modulation.piece(tuple(v), d) for d in (1, 2, 3, 5)} for tag, v in sums.items()}
@@ -145,22 +157,15 @@ class Modem:
                 "links": SCREEN_LINKS, "turn": SCREEN_TURN}
 
 
-def _rows(s: int) -> list[np.ndarray]:
+def _row(s: int) -> np.ndarray:
+    """The row of tick s: the bit of a root a (frame of tick 0) at tick s is theta^T G W^(s+1) a."""
     W = tick.tick_matrix()
-    P = np.linalg.matrix_power(W, s)
-    c4 = tick.turn_of_four()
-    theta = np.array(e8.THETA, dtype=np.int64)
-    G = np.array(e8.CARTAN, dtype=np.int64)
-    out, M = [], np.eye(8, dtype=np.int64)
-    for _ in range(4):
-        out.append(theta @ G @ P @ M)
-        M = c4 @ M
-    return out
+    return np.array(e8.THETA, dtype=np.int64) @ np.array(e8.CARTAN, dtype=np.int64) @ np.linalg.matrix_power(W, s + 1)
 
 
-def _solve(ticks: Any, bits: list[tuple[int, ...]]) -> Root | None:
-    A = np.array([row for s in ticks for row in _rows(s)], dtype=np.int64)
-    g = np.array([b for row in bits for b in row], dtype=np.int64)
+def _solve(ticks: Any, bits: list[int]) -> Root | None:
+    A = np.array([_row(s) for s in ticks], dtype=np.int64)
+    g = np.array(bits, dtype=np.int64)
     if np.linalg.matrix_rank(A) < 8:
         return None
     a = np.rint(np.linalg.lstsq(A.astype(float), g.astype(float), rcond=None)[0]).astype(np.int64)

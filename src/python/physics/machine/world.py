@@ -1,24 +1,27 @@
-"""The world: chronons added one at a time on the holon net, an engine for machine.loop (run 2411).
+"""The world on E12's tick: the machine ticks, the modem passes one bit onto one link, meetings are the only way back
+(run 2416).
 
-A chronon is one root of E8 (a quark, a lepton, a carrier: particles.particle names it) sitting at a holon, a point x of
-E8's lattice. Each tick it crosses its own edge and turns, as on the holon net (machine.holons):
+E12 is E8 plus the four null links (CRY-1656: every vector of E12 is one of E8 plus one whole combination of the
+links). A chronon is a root alpha of E8 (what it is) at a place c of the links (where it is, four whole numbers). The tick
+is E12's own (CRY-1057, Lean: T_j = s_(beta_j) s8 s7 s6 s1 s5 s3 s2 s4, an isometry of E8 + L4):
 
-    x -> x + alpha_t,     alpha_(t+1) = W alpha_t          (crossing on every tick: a day moves it 30 P_1 alpha_0)
+    T_j (alpha, c) = (W alpha, c + g n_j),        g = <W alpha, theta>   (the bit: -2, -1, 0, 1, 2 on 1, 56, 126, 56, 1)
 
-A body is a group of chronons added together under one tag ('p' for a proton's three quarks, 'e-' for an electron);
-the world keeps no other bond between them, so whether a group holds is what the run shows. What nature adds is added:
-whole protons, neutrons and electrons, never a naked quark next to an atom.
+    machine     alpha -> W alpha                    (E8's tick; nothing of the links)
+    modem       the bit g, and only it, crosses: one step along link j
+    space-time  the place c (a point of the complement of E8, spanned exactly by the four links)
 
-One meeting, a put-in (the plate's 'light' rule, CRY-1824): two chronons on one holon that are exact opposites,
-a = -b, annihilate. Both leave the world; the event is kept in `annihilations` with the tick, the holon and the two
-tags. Where the light goes is not followed. No other meeting acts.
+On an empty tick (g = 0) a chronon stays where it is. Which link a tick takes is a put-in, `link_order`: j = t mod 4.
 
-The tick's reflections act in a fixed order (`order`, the standard one by default); each reflection is its own
-inverse, so W^-1 is the same reflections in the reverse order: running back is running the other hand forward.
+The way back is a meeting: two chronons at one place after a tick (exactly two; more than two pass). A meeting is an
+event of the tick, as on the plate: bodies sent to one place do not meet until a tick has passed. A put-in, `world_meeting`:
+    'annihilate'   exact opposites, a = -b, leave the world together (both kept, with the tick, among the dead)
+    'fuse'         as 'annihilate', and two whose roots add up to a root of one wave only (<a, b> = -1, the sum in one
+                   of the tick's three clocks; the plate's rule, CRY-973) become one: the first takes the sum, the other
+                   goes to the empty place and meets nothing more
+Both are kept with what they were, so every step can be undone exactly (`unstep`): the machine runs both ways.
 
-The step can be undone exactly (`unstep`) while no pair has annihilated: x -> x - alpha_(t-1), alpha -> W^-1 alpha.
-Each chronon keeps its root at tick 0 (`root0`); its root now is W^t root0, so the screen reads a group at tick t
-by modem.screen.window(sum of root0, t).
+Every tick the world writes each living chronon's bit and link into its log; `bits` hands that log to the modem.
 """
 from __future__ import annotations
 
@@ -31,140 +34,128 @@ from physics import e8
 from physics.e8 import Root
 from physics.machine import tick
 
+LINK_ORDER = "t mod 4"     # put in (config 'link_order'): the link the tick at t takes is n_(t mod 4)
+MEETINGS = ("annihilate", "fuse")
+
 
 @dataclass
 class Chronon:
-    root0: Root           # its root at tick 0 (the world's frame)
-    root: Root            # its root now, W^t root0
-    x: tuple[int, ...]    # the holon it sits on
-    tag: str              # the body it was added as
-    born: int             # the tick it was added
-    id: int = -1          # its number in the world, never reused
-    died: int | None = None   # the tick it annihilated, if it did
+    root: Root                     # what it is now
+    c: list[int]                   # where it is: its place on the four links
+    tag: str                       # the body it was added as
+    born: int                      # the tick it was added
+    id: int                        # its number in the world, never reused
+    at: tuple[int, ...] = (0, 0, 0, 0)   # the place it was added at
+    died: int | None = None        # the tick it left (annihilated, or went to the empty place in a fusion)
+    log: list[tuple[int, int]] = field(default_factory=list)   # (bit, link) for each tick it lived through
 
 
 @dataclass
 class World:
-    order: tuple[int, ...] = tick.STANDARD_ORDER       # the tick's reflections, in the order they act
+    meeting: str = "annihilate"
+    order: tuple[int, ...] = tick.STANDARD_ORDER
     t: int = 0
     chronons: list[Chronon] = field(default_factory=list)
-    annihilations: list[tuple[int, tuple[int, ...], str, str]] = field(default_factory=list)
-    dead: list[Chronon] = field(default_factory=list)
+    events: list[tuple] = field(default_factory=list)          # (tick, kind, ids, roots before): the meetings, in order
 
     def __post_init__(self) -> None:
+        assert self.meeting in MEETINGS
         self.W = tick.tick_matrix(self.order)
         self.W_inv = np.round(np.linalg.inv(self.W)).astype(np.int64)
         assert np.array_equal(self.W @ self.W_inv, np.eye(8, dtype=np.int64))
+        self._theta = np.array(e8.THETA, dtype=np.int64)
+        self._G = np.array(e8.CARTAN, dtype=np.int64)
 
     # ------------------------------------------------------------------ adding
-    def add(self, roots: Sequence[Sequence[int]], at: Sequence[int] = (0,) * 8, tag: str = "") -> list[int]:
-        """Add a body: its chronons, given by their roots at tick 0, on the holon `at`, now. Returns their indices."""
-        x = tuple(int(v) for v in at)
-        assert len(x) == 8
+    def add(self, roots: Sequence[Sequence[int]], at: Sequence[int] = (0, 0, 0, 0), tag: str = "") -> list[int]:
+        """Add a body now: its chronons by their roots in the frame of tick 0 (the root now is W^t of it, as in the walk
+        in E8, so a proton sent at any tick is the same proton), all at the place `at` (four whole numbers on the
+        links)."""
+        assert len(at) == 4 and all(isinstance(v, (int, np.integer)) for v in at)
         out = []
         for r in roots:
             r0 = Root(r)
             assert r0 in e8.INDEX, f"not a root: {tuple(r0)}"
             now = Root(int(v) for v in np.linalg.matrix_power(self.W, self.t) @ np.array(r0, dtype=np.int64))
-            cid = len(self.chronons) + len(self.dead)
-            self.chronons.append(Chronon(r0, now, x, tag, self.t, cid))
+            cid = len(self.chronons)
+            self.chronons.append(Chronon(now, [int(v) for v in at], tag, self.t, cid, tuple(int(v) for v in at)))
             out.append(cid)
-        self._meet()
         return out
 
+    @property
+    def alive(self) -> list[Chronon]:
+        return [c for c in self.chronons if c.died is None]
+
     # ------------------------------------------------------------------ the tick
+    def bit(self, root: Root) -> int:
+        return int(self._theta @ self._G @ self.W @ np.array(root, dtype=np.int64))
+
     def step(self, n: int = 1) -> None:
         for _ in range(n):
-            for c in self.chronons:
-                c.x = tuple(a + b for a, b in zip(c.x, c.root))
+            j = self.t % 4
+            for c in self.alive:
+                g = self.bit(c.root)
+                c.c[j] += g
+                c.log.append((g, j))
                 c.root = Root(int(v) for v in self.W @ np.array(c.root, dtype=np.int64))
             self.t += 1
             self._meet()
 
     def unstep(self, n: int = 1) -> None:
-        """One tick back, exactly: possible while nothing has annihilated."""
-        assert not self.annihilations, "an annihilation is not undone"
+        """One tick back, exactly: the meetings of this tick undone, then the hop."""
         for _ in range(n):
             assert self.t > 0 and all(c.born < self.t for c in self.chronons), "back past a chronon's birth"
-            for c in self.chronons:
-                c.root = Root(int(v) for v in self.W_inv @ np.array(c.root, dtype=np.int64))
-                c.x = tuple(a - b for a, b in zip(c.x, c.root))
+            assert not any(e[0] == self.t for e in self.events) or self.events[-1][0] == self.t
+            while self.events and self.events[-1][0] == self.t:
+                _, kind, ids, before = self.events.pop()
+                for i, r in zip(ids, before):
+                    self.chronons[i].root, self.chronons[i].died = r, None
             self.t -= 1
+            for c in self.alive:
+                g, j = c.log.pop()
+                c.root = Root(int(v) for v in self.W_inv @ np.array(c.root, dtype=np.int64))
+                c.c[j] -= g
 
     def _meet(self) -> None:
-        by_place: dict[tuple[tuple[int, ...], Root], list[int]] = {}
-        for i, c in enumerate(self.chronons):
-            by_place.setdefault((c.x, c.root), []).append(i)
-        gone: set[int] = set()
-        for (x, r), idx in by_place.items():
-            for i in idx:
-                if i in gone:
-                    continue
-                for j in by_place.get((x, -r), []):
-                    if j not in gone:
-                        gone |= {i, j}
-                        self.annihilations.append((self.t, x, self.chronons[i].tag, self.chronons[j].tag))
-                        break
-        if gone:
-            for k in sorted(gone):
-                self.chronons[k].died = self.t
-                self.dead.append(self.chronons[k])
-            self.chronons = [c for k, c in enumerate(self.chronons) if k not in gone]
+        at: dict[tuple[int, ...], list[Chronon]] = {}
+        for c in self.alive:
+            at.setdefault(tuple(c.c), []).append(c)
+        for place, cs in at.items():
+            if len(cs) != 2:
+                continue
+            a, b = cs
+            if a.root == -b.root:
+                self.events.append((self.t, "annihilate", (a.id, b.id), (a.root, b.root)))
+                a.died = b.died = self.t
+            elif self.meeting == "fuse" and a.root @ b.root == -1 and _one_wave(a.root + b.root):
+                self.events.append((self.t, "fuse", (a.id, b.id), (a.root, b.root)))
+                a.root, b.died = a.root + b.root, self.t
 
     # ------------------------------------------------------------------ what the machine hands the modem
     def bits(self, t0: int, n: int) -> dict[int, dict]:
-        """The machine's only output: for every chronon ever added, its tag, birth and death, and for each tick s of
-        the window [t0, t0 + n) its four bits g_s(C4^i root0) = <W^s C4^i root0, theta> (one a link) and whether it was
-        alive then. Plain whole numbers and strings; no root leaves. A window not yet ticked is refused: the machine
-        never runs for a reader, a reader waits for the machine."""
+        """The log of the window [t0, t0 + n): for every chronon its tag, birth, death, the place it was added at, the
+        ticks at which a meeting changed what it is, and at each tick of the window it lived through, its bit and the
+        link it went onto (None before birth and after death). Whole numbers and strings; no root. A window not yet
+        ticked is refused: the machine never runs for a reader."""
         assert n >= 1 and 0 <= t0 and t0 + n <= self.t, f"window [{t0}, {t0 + n}) not yet ticked (now {self.t})"
-        powers = [np.linalg.matrix_power(self.W, s) for s in range(t0, t0 + n)]
-        c4 = tick.turn_of_four()
-        theta = np.array(e8.THETA, dtype=np.int64)
-        G = np.array(e8.CARTAN, dtype=np.int64)
-        out: dict[int, dict] = {}
-        for c in sorted(self.chronons + self.dead, key=lambda c: c.id):
-            frames = []
-            v = np.array(c.root0, dtype=np.int64)
-            for _ in range(4):
-                frames.append(v)
-                v = c4 @ v
-            rows = tuple(tuple(int(theta @ G @ (P @ f)) for f in frames) for P in powers)
-            alive = tuple(c.born <= s and (c.died is None or s < c.died) for s in range(t0, t0 + n))
-            out[c.id] = {"tag": c.tag, "born": c.born, "died": c.died, "bits": rows, "alive": alive}
+        out = {}
+        for c in self.chronons:
+            row = []
+            for s in range(t0, t0 + n):
+                k = s - c.born
+                row.append(c.log[k] if 0 <= k < len(c.log) else None)
+            turned = tuple(t for t, kind, ids, _ in self.events if kind == "fuse" and ids[0] == c.id)
+            out[c.id] = {"tag": c.tag, "born": c.born, "died": c.died, "at": c.at, "turned": turned, "bits": tuple(row)}
         return out
 
-    # ------------------------------------------------------------------ readings (the machine's inside view)
-    def group(self, tag: str) -> list[Chronon]:
-        return [c for c in self.chronons if c.tag == tag]
+    def meetings(self, t0: int, n: int) -> tuple[tuple[int, str, tuple[str, str]], ...]:
+        """The meetings of the window: (tick, kind, the two tags)."""
+        return tuple((t, kind, tuple(self.chronons[i].tag for i in ids))
+                     for t, kind, ids, _ in self.events if t0 <= t < t0 + n)
 
-    def spread(self, tag: str | None = None) -> int:
-        """The largest squared distance (E8's form) between two chronons of a body (of all, when tag is None)."""
-        cs = self.chronons if tag is None else self.group(tag)
-        d = 0
-        for i in range(len(cs)):
-            for j in range(i + 1, len(cs)):
-                v = Root(a - b for a, b in zip(cs[i].x, cs[j].x))
-                d = max(d, v @ v)
-        return d
 
-    def separation(self, tag_a: str, tag_b: str) -> int:
-        """The squared distance between the two bodies' centres times their sizes (whole numbers: sum x over each)."""
-        a, b = self.group(tag_a), self.group(tag_b)
-        assert a and b
-        ca = [sum(c.x[k] for c in a) * len(b) for k in range(8)]
-        cb = [sum(c.x[k] for c in b) * len(a) for k in range(8)]
-        v = Root(p - q for p, q in zip(ca, cb))
-        return v @ v
-
-    def seen(self, tag: str | None = None) -> str:
-        """What the screen shows of a body at this tick: 'body', 'light', 'space' or 'nothing' (modem.screen.window
-        on the four links of E12, read by spacetime.link_reading)."""
-        from physics import spacetime
-        from physics.modem import screen
-        cs = self.chronons if tag is None else self.group(tag)
-        v0 = [sum(int(c.root0[k]) for c in cs) for k in range(8)]
-        links = screen.window(v0, self.t)
-        if not any(links):
-            return "nothing"
-        return spacetime.link_reading(links)[0]
+def _one_wave(r: Root) -> bool:
+    """A root of one wave only: it lies in one of the tick's three clocks (periods 2, 3, 5; CRY-973)."""
+    from physics.machine import plate
+    i = e8.INDEX.get(r)
+    return i is not None and int(plate.PURE[i]) > 0

@@ -13,7 +13,7 @@ import numpy as np
 
 from physics import e8, particles as P
 from physics.e8 import Root
-from physics.machine import loop as Lp, tick, world
+from physics.machine import loop as Lp, tick, walk_in_e8 as world
 from physics.nuclei import measured, seesaws as S
 
 SLOTS = S.all_slots()
@@ -82,7 +82,7 @@ def test_an_electron_and_a_positron_annihilate() -> None:
     assert P.particle(-pos).name == "L" and P.particle(-pos).charge == -1
     W = tick.tick_matrix()
     d = 2 * sum(np.linalg.matrix_power(W, s) @ np.array(pos, dtype=np.int64) for s in range(5))
-    w = world.World()
+    w = world.WalkInE8()
     w.add([pos], tag="e+")
     w.add([-pos], at=tuple(int(v) for v in d), tag="e-")
     w.step(Lp.DAY)

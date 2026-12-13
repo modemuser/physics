@@ -10,7 +10,7 @@ import numpy as np
 
 from physics import e8, labels as L, particles as P
 from physics.e8 import Root
-from physics.machine import loop as Lp, tick, world
+from physics.machine import loop as Lp, tick, walk_in_e8 as world
 from physics.nuclei import seesaws as S
 
 ROOTS = [Root(r) for r in e8.ROOTS]
@@ -30,7 +30,7 @@ def triples(which: str) -> tuple[tuple[Root, Root, Root], ...]:
 def test_the_world_runs_back_exactly() -> None:
     """A proton and an electron run a year forward and a year back return to where they started: the step is
     one-to-one; the loop's direction is only its count of ticks and its readers' records."""
-    w = world.World()
+    w = world.WalkInE8()
     w.add(triples("p")[0], tag="p")
     w.add([S.electron(K0)], tag="e")
     start = [c.x for c in w.chronons]
@@ -52,7 +52,7 @@ def test_backward_is_the_antiparticle_forward_in_the_mirror_hand() -> None:
     order. Time reversal = charge conjugation x the reversed hand. And a day of -a forward moves as a day of a back."""
     Wr = tick.tick_matrix(REVERSED)
     for a in ROOTS:
-        b = world.World()
+        b = world.WalkInE8()
         b.add([a])
         b.step(Lp.DAY)
         x_end, a_end = b.chronons[0].x, b.chronons[0].root
@@ -60,14 +60,14 @@ def test_backward_is_the_antiparticle_forward_in_the_mirror_hand() -> None:
         for _ in range(Lp.DAY):
             b.unstep(1)
             back.append(b.chronons[0].x)
-        m = world.World(order=REVERSED)
+        m = world.WalkInE8(order=REVERSED)
         m.add([-Root(int(v) for v in Wr @ np.array(a_end, dtype=np.int64))], at=x_end)
         fwd = []
         for _ in range(Lp.DAY):
             m.step(1)
             fwd.append(m.chronons[0].x)
         assert fwd == back, a
-        f = world.World()
+        f = world.WalkInE8()
         f.add([-a])
         f.step(Lp.DAY)
         assert f.chronons[0].x == tuple(-v for v in x_end)
@@ -82,7 +82,7 @@ def test_a_chronon_and_its_opposite_annihilate_where_they_meet() -> None:
     first = Counter()
     for a in ROOTS:
         d = 2 * sum(np.linalg.matrix_power(W, s) @ np.array(a, dtype=np.int64) for s in range(7))
-        w = world.World()
+        w = world.WalkInE8()
         w.add([a], tag="+")
         w.add([-a], at=tuple(int(v) for v in d), tag="-")
         w.step(10)
@@ -95,7 +95,7 @@ def test_a_chronon_and_its_opposite_annihilate_where_they_meet() -> None:
 def test_a_proton_and_an_electron_never_annihilate() -> None:
     """No quark of any of the 90 proton triples is the opposite of any of the ten electrons: hydrogen is stable."""
     assert all(q != -Root(S.electron(k)) for t in triples("p") for q in t for k in SLOTS)
-    w = world.World()
+    w = world.WalkInE8()
     w.add(triples("p")[0], tag="p")
     w.add([S.electron(K0)], tag="e")
     w.step(2 * Lp.YEAR)
@@ -108,7 +108,7 @@ def test_a_proton_and_an_antiproton_on_one_holon() -> None:
     count = Counter()
     for t1 in triples("p"):
         for t2 in triples("p"):
-            w = world.World()
+            w = world.WalkInE8()
             w.add(t1, tag="p")
             w.add([-q for q in t2], tag="pbar")
             count[len(w.annihilations)] += 1
@@ -132,7 +132,7 @@ def test_hydrogen_the_electron_leaves_its_proton() -> None:
     assert NAME[Root(S.proton(K0)) + Root(S.electron(k_h))] == "ring"
     qqq = [t for t in triples("p") if all(NAME[q] == "Q" for q in t)]
     assert len(qqq) == 18
-    w = world.World()
+    w = world.WalkInE8()
     w.add(qqq[0], tag="p")
     w.add([S.electron(k_h)], tag="e")
     for y in range(1, 3):
@@ -147,7 +147,7 @@ def test_antimatter_started_apart_seldom_meets() -> None:
     met = Counter()
     for t in triples("p")[:10]:
         for d in ROOTS[:20]:
-            w = world.World()
+            w = world.WalkInE8()
             w.add(t, tag="p")
             w.add([-q for q in t], at=tuple(2 * v for v in d), tag="pbar")
             w.step(4 * Lp.YEAR)

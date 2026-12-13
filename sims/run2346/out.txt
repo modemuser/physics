@@ -1,0 +1,27 @@
+frequencies present (k of 30): [0, 6, 12, 15]
+  k= 0: self 0.300; p-p 0.300..0.300; values over all pairs [np.float64(0.3)]
+  k= 6: self 6.283; p-p 1.942..-5.083; values over all pairs [np.float64(-5.0833), np.float64(-2.4), np.float64(-0.7416), np.float64(0.2833), np.float64(0.9167), np.float64(1.9416), np.float64(6.2833)]
+  k=12: self 0.917; p-p -0.742..-5.083; values over all pairs [np.float64(-5.0833), np.float64(-2.4), np.float64(-0.7416), np.float64(0.2833), np.float64(0.9167), np.float64(1.9416), np.float64(6.2833)]
+  k=15: self 7.500; p-p 7.500..7.500; values over all pairs [np.float64(-7.5), np.float64(7.5)]
+  kernel k= 0: K(0)=1, first neighbour +0.2563, second +0.1710, third +0.1454, far (8,8,0) +0.0314
+  kernel k= 6: K(0)=1, first neighbour -0.0034, second -0.0245, third -0.0125, far (8,8,0) -0.0000
+  kernel k=12: K(0)=1, first neighbour -0.0555, second +0.0072, third +0.0039, far (8,8,0) +0.0000
+  kernel k=15: K(0)=1, first neighbour -0.0674, second +0.0207, third +0.0083, far (8,8,0) +0.0000
+--- the four lightest, one nucleon root a pixel, exhaustive over roots (gain = 15 A - D, counts)
+  deuteron : gain  -0.461   by frequency (gain) {0: np.float64(-0.154), 6: np.float64(0.006), 12: np.float64(0.697), 15: np.float64(-1.011)}   measured   1.65 counts
+  triton   : gain   0.639   by frequency (gain) {0: np.float64(-0.461), 6: np.float64(0.019), 12: np.float64(2.092), 15: np.float64(-1.011)}   measured   6.31 counts
+  helium-3 : gain   0.639   by frequency (gain) {0: np.float64(-0.461), 6: np.float64(0.019), 12: np.float64(2.092), 15: np.float64(-1.011)}   measured   5.74 counts
+  helium-4 : gain   1.279   by frequency (gain) {0: np.float64(-0.923), 6: np.float64(0.038), 12: np.float64(4.185), 15: np.float64(-2.021)}   measured  21.04 counts
+--- round clusters, roots free (lowest by sweeps, not proven lowest)
+  A=  2: gain/nucleon   0.780 counts (  1.05 MeV), protons chosen 0
+  A=  4: gain/nucleon   1.836 counts (  2.47 MeV), protons chosen 4
+  A=  6: gain/nucleon   2.629 counts (  3.54 MeV), protons chosen 0
+  A=  8: gain/nucleon   2.891 counts (  3.89 MeV), protons chosen 8
+  A= 10: gain/nucleon   2.941 counts (  3.96 MeV), protons chosen 10
+  A= 12: gain/nucleon   3.194 counts (  4.30 MeV), protons chosen 12
+  A= 16: gain/nucleon   3.617 counts (  4.86 MeV), protons chosen 16
+  A= 20: gain/nucleon   3.649 counts (  4.91 MeV), protons chosen 0
+  A= 28: gain/nucleon   3.512 counts (  4.72 MeV), protons chosen 0
+  A= 36: gain/nucleon   3.295 counts (  4.43 MeV), protons chosen 36
+  A= 44: gain/nucleon   3.250 counts (  4.37 MeV), protons chosen 44
+  A= 56: gain/nucleon   3.283 counts (  4.42 MeV), protons chosen 0

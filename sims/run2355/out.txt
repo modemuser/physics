@@ -1,0 +1,6 @@
+F1: g by pairing (sample of 400 pairs, 1s): {-2: [112.0], -1: [54.0], 0: [24.0], 1: [2.0], 2: [0.0]}
+  level  2: +  2 ->   4; binding per filled partner 57.0000 (total 114.0)
+  level  3: + 56 ->  60; binding per filled partner 28.0000 (total 112.0)
+  level  4: +108 -> 168; binding per filled partner 25.7333 (total 1544.0)
+  level  5: + 72 -> 240; binding per filled partner 25.7143 (total 4320.0)
+running counts: [2, 4, 60, 168, 240]  measured among them: [2]

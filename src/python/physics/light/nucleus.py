@@ -15,7 +15,6 @@ from fractions import Fraction
 import itertools
 from typing import Any
 
-import numpy as np
 
 from physics import e8
 from physics import light
@@ -24,20 +23,10 @@ from physics.machine import tick
 
 
 def _eo_bits(r: e8.Root) -> tuple[int, int]:
-    wt = np.asarray(tick.tick_matrix(), dtype=np.int64)
-    th = np.asarray(e8.THETA, dtype=np.int64)
-    c8 = np.asarray(e8.CARTAN, dtype=np.int64)
-    cur = np.asarray(r, dtype=np.int64)
-    ev = 0
-    od = 0
-    for t in range(30):
-        cur = wt @ cur
-        bit = int(cur @ c8 @ th)
-        if t % 2 == 0:
-            ev += bit
-        else:
-            od += bit
-    return (ev, od)
+    """(E, O) of the day begun one tick later: the bits g_1..g_30 (g_30 = g_0), so E and O are the swapped sums of
+    machine.tick.bits (matter.day_split.eo has the one convention)."""
+    v = tick.bits(r)
+    return (sum(v[1::2]), sum(v[0::2]))
 
 
 def _charge_profile(roots: list[e8.Root]) -> dict[str, Any]:

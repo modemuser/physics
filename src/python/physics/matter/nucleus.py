@@ -26,6 +26,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from physics.light import exchange
+from physics.matter import day_split as DS
 
 BORROWED_LAWS: tuple[str, ...] = ("law_nuclear_cluster_formula",)
 
@@ -46,7 +47,7 @@ CLOSURES = [0, 2, 6, 8, 14, 20, 28, 50, 82, 126, 184, 258]
 
 # ---------------------------------------------------------------- the raster: how counts spread over pixels with twelve neighbours
 
-def _spread_table(kmax: int = 520, L: int = 144, watson: float = 1.3446611832) -> list[float]:
+def _spread_table(kmax: int = 520, L: int = 144, watson: float = DS.WATSON_FCC) -> list[float]:
     """S(k): the mean of g(x - y) / g(0) over all pairs of the k pixels nearest a centre, g the raster's own spread of counts.
 
     g is the lattice Green function of the raster with twelve neighbours (face-centred cubic), g(0) Watson's number.

@@ -34,3 +34,4 @@ Neighbour weights: free 0.2563, taken in at mu = 1/2: 0.0523.
   confining two nucleons nearly cancels their pull. The bottom has no cost of motion; the walk (on record at E12) has
   never been put into a nucleus. This is the first missing piece the bottom points to.
 - Taking out the every-second-holon idea (form A) scales the counts and changes no ratio's shape.
+Ported 13 Dec: the logic now lives in physics.matter.day_split.holding_balance, best_holding (tests in tests/test_day_split.py).

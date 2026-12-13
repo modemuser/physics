@@ -43,3 +43,4 @@ sentence ('a deuteron in one holon acts as one nucleon, so the nucleus loses a h
 seen inside the holon either, after not being seen between holons (run 2353). The first sentence stays an exact rule
 that gives all eight closures, undrived. Three rounds on its 'why' (runs 2352-2354) have not found it: stop here and
 step back, per the rule of one round per question.
+Ported 13 Dec: the logic now lives in physics.matter.day_split.cross_terms (tests in tests/test_day_split.py).

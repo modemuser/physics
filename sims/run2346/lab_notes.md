@@ -81,3 +81,4 @@ Round clusters, roots free: gain per nucleon 0.78 (A = 2), 1.84 (4), 2.89 (8), 3
 ## Limits
 One nucleon root a pixel only (8 Dec's deuteron-a-pixel case not redone); clusters by sweeps, not proven lowest;
 nothing fitted.
+Ported 13 Dec: the logic now lives in physics.matter.day_split.frequency_overlaps, kernel_at_frequency, balance_by_frequency, best_roots_by_frequency, lowest_by_sweeps, round_sites (tests in tests/test_day_split.py).

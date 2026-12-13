@@ -1,0 +1,7 @@
+triton       A=3 Z=1: per pair 30.524174696  total 91.5725 w  spin 0.5  deg 2  (0.2s)
+helium-3     A=3 Z=2: per pair 30.524174696  total 91.5725 w  spin 0.5  deg 2  (0.0s)
+helium-5     A=5 Z=2: per pair 19.555470499  total 195.5547 w  spin 0.5  deg 2  (11.7s)
+lithium-5    A=5 Z=3: per pair 19.555470499  total 195.5547 w  spin 0.5  deg 2  (11.2s)
+lithium-6    A=6 Z=3: per pair 16.779860852  total 251.6979 w  spin 1.0  deg 3  (11.0s)
+lithium-7    A=7 Z=3: per pair 14.391844489  total 302.2287 w  spin 0.5  deg 2  (22.9s)
+beryllium-7  A=7 Z=4: per pair 14.391844489  total 302.2287 w  spin 0.5  deg 2  (23.3s)

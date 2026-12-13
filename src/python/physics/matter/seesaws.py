@@ -312,11 +312,16 @@ def _sector_operators(A: int, Z: int):
 
 
 def crystal(k: int) -> dict:
-    """k deuterons on mutually touching pixels (k <= 4): the ground pull of A = 2k nucleons, Z = k, every pair neighbours,
-    on distinct slots (as ground_pull, sparse). Returns pull per pair and total (units of w), the slot relations, and the
-    ground state's total spin S (from S(S+1)) and its degeneracy."""
+    """k deuterons on mutually touching pixels (k <= 4): the ground pull of A = 2k nucleons, Z = k (touching)."""
+    return touching(2 * k, k)
+
+
+@lru_cache(maxsize=None)
+def touching(A: int, Z: int) -> dict:
+    """A nucleons, Z protons, every pair neighbours, on distinct slots (as ground_pull, sparse): grains of at most a
+    deuteron on up to four mutually touching pixels (A <= 8). Returns pull per pair and total (units of w), the slot
+    relations, and the ground state's total spin S (from S(S+1)) and its degeneracy."""
     import scipy.sparse.linalg as sla
-    A, Z = 2 * k, k
     ops, S2 = _sector_operators(A, Z)
     pairs = list(itertools.combinations(range(A), 2))
     Dsum = sum(2 * D for _, D in ops)

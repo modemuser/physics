@@ -12,6 +12,14 @@ node 1, node 4 on node 3, node 2 on node 4, then 5, 6, 7, 8 in a row; this is Ma
 `CartanMatrix.E 8`, index i -> node i + 1). No conversion to Bourbaki is needed: the project's order
 is Bourbaki's. The marks of the highest root are 2, 3, 4, 6, 5, 4, 3, 2 (`Physics/E8/Roof.lean`).
 
+## Named whole numbers (13 Dec)
+
+| term | standard meaning | where | status |
+|---|---|---|---|
+| ℵ (aleph), the tick | one step of time: one turn of the nine reflections of affine E8; empty or carrying a bit | `physics.machine.tick` | named; in set theory ℵ is a cardinal, not here |
+| ℸ (daleth), the day | the pure count ℸ = 30 ticks; a day lasts ℸ ℵ | `machine.tick.DAY` | named; equal to E8's Coxeter number, but the day's element is a different element of the same order |
+| ℶ (beth), the frame | the pure count ℶ = 4ℸ = 120 ticks: four days, one a chronon fed to the stack; the sum of E9's squared marks | `machine.tick.FRAME`, `modem.projection.frame` | named; in set theory ℶ is a cardinal, not here |
+
 ## The diagram and its roots
 
 | Project word | Standard term | Support | Status |

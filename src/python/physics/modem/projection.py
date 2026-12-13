@@ -118,7 +118,7 @@ def weak_coupling(day: int | None = None) -> Fraction:
 
 
 def frame(day: int | None = None) -> int:
-    """the frame: four chronons, each a day, 4 x 30 = 120"""
+    """the frame ℶ = 4ℸ: four chronons, each a day, 4 x 30 = 120 (machine.tick.FRAME at the day ℸ = DAY)"""
     if day is None:
         from physics.machine.tick import DAY as day
     return 4 * day

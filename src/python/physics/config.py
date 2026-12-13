@@ -481,7 +481,7 @@ def _make_defaults() -> dict[str, Setting]:
             value="U(z) = exp(-z H) at theta = 0, pi/2, pi",
             meaning="One complex-time propagator U(z) = exp(-z H) on the net: Feynman-Kac count at theta = 0, Schroedinger/Wick quarter turn at theta = pi/2, carried sign at theta = pi. Found (run 2327), given the Born total (law_born_rule, found in run 2328): d/dtau |U|^2 = -2 cos(theta) <H>, so only theta = +-pi/2 keeps what the observer reads summing to the same; the machine's own lifted tick is exp(-i H) with H Hermitian (eigenvalues whole multiples of 2 pi/30), its inverse exp(+i H)",
             kind="found",
-            used_by=("matter.seesaws.touching", 
+            used_by=("matter.water.hartree_fock", "matter.seesaws.touching", 
                 "matter.twobody.ground",
                 "matter.few_body.gain",
                 "matter.few_body.binding",

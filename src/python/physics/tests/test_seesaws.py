@@ -81,6 +81,27 @@ def test_lithium7_and_the_gap_at_five() -> None:
     assert 12 < gain(he5, S.touching(4, 2)) < 13 and gain(li7, S.touching(6, 3)) > 4 * gain(he5, S.touching(4, 2))
 
 
+def test_hydrogen_is_a_body_over_four_frames() -> None:
+    """Run 2405. One frame shows charges, so a neutral atom arrives as nothing (arrives_as); over four frames
+    (over_four_frames) a hydrogen atom that is one root of E8 is a body in 36 of 60 placements, space-like in 18,
+    nothing in 6. The electron on a proton's own slot is its opposite root (the pair is zero, not an atom). The
+    deuteron is a body in all 30 placements, at rest, (-6, -6, -6, -6), in 12 of them."""
+    from collections import Counter
+    from physics.e8 import inner
+    from physics.modem import screen
+    sl = S.all_slots()
+    assert all(S.electron(k) == S.opposite(S.proton(k)) for k in sl)
+    one_root = [(k, l) for k in sl for l in sl if len(k & l) == 1]
+    for k, l in one_root:
+        v = S._plus(S.proton(k), S.electron(l))
+        assert inner(v, v) == 2
+    forms = Counter(screen.over_four_frames(S._plus(S.proton(k), S.electron(l)))["form"] for k, l in one_root)
+    assert forms == Counter({"body": 36, "space": 18, "nothing": 6})
+    d = [screen.over_four_frames(S.place(k, l)) for k, l in S.deuterons()]
+    assert len(d) == 30 and all(x["form"] == "body" for x in d)
+    assert sum(x["at_rest"] for x in d) == 12 and all(x["links"] == (-6, -6, -6, -6) for x in d if x["at_rest"])
+
+
 def main() -> int:
     for t in (test_the_seesaws_carry_the_package_labels, test_one_w_trades_every_proton_for_its_neutron,
               test_the_tower_closes_into_su4, test_the_day_product_in_slots, test_channels_and_su4_in_the_mean,

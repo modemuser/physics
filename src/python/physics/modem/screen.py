@@ -1417,7 +1417,7 @@ def arrives_as(v: Sequence[Any]) -> dict[str, Any]:
 
     The two agree wherever the image has no mixed signs (-2 sum_(i<j) m_i m_j <= 0, zero iff one link at most). The
     image of a root is exactly linear in its charges (charge_image): what arrives here is a charge vector, so every
-    thing with no hypercharge, no weak isospin and no colour, a hydrogen atom among them, arrives as nothing."""
+    thing with no hypercharge, no weak isospin and no colour, a hydrogen atom among them, arrives as nothing. That is one frame; a body is read over four (over_four_frames)."""
     from physics import spacetime
     m = pi5(v)
     used = sum(1 for x in m if x != 0)
@@ -1426,6 +1426,18 @@ def arrives_as(v: Sequence[Any]) -> dict[str, Any]:
     return {"links": m, "form": form, "count": count,
             "mixed": any(x > 0 for x in m) and any(x < 0 for x in m)}
 
+
+def over_four_frames(v: Sequence[Any]) -> dict[str, Any]:
+    """What a vector of E8 is over a body's four frames: the turn of four C4 carries it through its four images, their
+    day sums f(C4^i v), i = 0..3, are laid on E12's four links (the frame on the links, CRY-1602), and the links' form
+    reads the result: 'nothing', 'light', 'body' or 'space' (spacetime.link_reading). Linear in v, so a sum of roots is
+    read as one thing. Unlike the one-frame screen (arrives_as), this sees more than charges: a hydrogen atom that is
+    one root (a proton and an electron on slots sharing one index) is a body in 36 of its 60 placements (run 2405)."""
+    from physics import spacetime
+    from physics.machine import tick
+    f = tick.generation_day_sums(tuple(v))
+    form = "nothing" if not any(f) else spacetime.link_reading(list(f))[0]
+    return {"links": f, "form": form, "at_rest": len(set(f)) == 1 and f[0] != 0}
 
 def charge_image(Y: Fraction, T3: Fraction, colour: Sequence[Fraction | int]) -> tuple[Fraction, ...]:
     """The screen's image from the charges alone: Y (-1, -1, -1, 0) + T3 (1, 1, 1, -2) + colour on the first three

@@ -8,6 +8,9 @@ free spread g; slow limit kappa k^2/3, the walk's Schrodinger limit CRY-090). A 
     gain(A, x, R2)       B / kappa = minus the lowest eigenvalue of T - x P, x = g / kappa
     threshold(R2)        the pull x_c at which two nucleons first bind (about 0.706)
 
+    ground, mean_inverse_distance   the ground state; <1/|r_ij|> in it (units of the raster unit u)
+    light_per_unit(alpha, mc2/kappa)   the light between two protons one unit apart, in units of kappa: the push of
+                         charge, first order <sum over proton pairs 1/|r_ij|> times it (run 2368)
     light_nuclei(x_d)    binding (units of kappa) of the deuteron, the triton (= helium-3 without its light) and helium-4,
                          each pair pulled by matter.seesaws.pull_per_pair (the SU(4) mean with a share of the day's
                          spin split), x_d = the deuteron's pull / kappa
@@ -82,12 +85,43 @@ def hamiltonian(A: int, R2: int) -> tuple[sp.csr_matrix, np.ndarray]:
     return T.tocsr(), pull
 
 
-def gain(A: int, x: float, R2: int) -> float:
+def ground(A: int, x: float, R2: int) -> tuple[float, np.ndarray]:
+    """(B / kappa, the ground state's amplitudes over the states of hamiltonian(A, R2))"""
     T, P = hamiltonian(A, R2)
     H = T - x * sp.diags(P)
     if H.shape[0] <= 400:
-        return -float(np.linalg.eigvalsh(H.toarray())[0])
-    return -float(sla.eigsh(H, k=1, which="SA", tol=1e-10)[0][0])
+        w, v = np.linalg.eigh(H.toarray())
+        return -float(w[0]), v[:, 0]
+    w, v = sla.eigsh(H, k=1, which="SA", tol=1e-10)
+    return -float(w[0]), v[:, 0]
+
+
+def gain(A: int, x: float, R2: int) -> float:
+    return ground(A, x, R2)[0]
+
+
+@lru_cache(maxsize=8)
+def inverse_distances(A: int, R2: int) -> np.ndarray:
+    """for each state of hamiltonian(A, R2): 1/|r_ij| (units of u) for every pair (i < j), nucleon 0 at the origin"""
+    pts = ball(R2)
+    states = [s for s in itertools.product(range(len(pts)), repeat=A - 1) if len(set(s)) == A - 1]
+    out = np.zeros((len(states), A * (A - 1) // 2))
+    for k, st in enumerate(states):
+        allp = [(0, 0, 0)] + [pts[i] for i in st]
+        out[k] = [1 / np.sqrt(sum((a[q] - b[q]) ** 2 for q in range(3))) for a, b in itertools.combinations(allp, 2)]
+    return out
+
+
+def mean_inverse_distance(A: int, x: float, R2: int) -> float:
+    """<1/|r_ij|> in the ground state, the same for every pair (the state is symmetric), units of 1/u"""
+    _, v = ground(A, x, R2)
+    return float((v ** 2) @ inverse_distances(A, R2).mean(axis=1))
+
+
+def light_per_unit(alpha: float, rest_energy_over_kappa: float) -> float:
+    """the light between two protons one raster unit apart, in units of kappa: e^2/(u kappa) = alpha sqrt(2 m c^2/(3 kappa)),
+    from kappa = 3 hbar^2/(2 m u^2) (the walk's slow limit on the raster)"""
+    return alpha * np.sqrt(2 * rest_energy_over_kappa / 3)
 
 
 def threshold(R2: int = 98, lo: float = 0.6, hi: float = 0.8) -> float:

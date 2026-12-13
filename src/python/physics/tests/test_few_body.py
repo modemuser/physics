@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import sys
 
+import numpy as np
+
 from physics.matter import few_body as F
 
 
@@ -38,6 +40,20 @@ def test_light_nuclei_with_a_quarter_of_the_spin_split() -> None:
     assert 0.88 * seesaws.pull_per_pair(2, 2) / seesaws.pull_per_pair(2, 1) < F.threshold(R2=162)
 
 
+def test_light_between_the_protons_of_helium_3() -> None:
+    """run 2368: with kappa from the deuteron (B_d = 2.2246 MeV at x_d = 0.88) and m c^2 = 938.92 MeV (measured, passed in
+    here, never inside the package), the raster unit is 1.267 fm and the light of helium-3's proton pair is 0.655 MeV:
+    helium-3 7.700 MeV against the triton's 8.355 (the table: 7.718, 8.482)"""
+    from physics import config
+    from physics.matter import seesaws
+    x = {A: 0.88 * seesaws.pull_per_pair(A, Z) / seesaws.pull_per_pair(2, 1) for A, Z in ((2, 1), (3, 1))}
+    kappa = 2.2246 / F.gain(2, x[2], 98)
+    assert abs(np.sqrt(3 * 197.327 ** 2 / (2 * 938.92 * kappa)) - 1.267) < 0.001
+    light = F.light_per_unit(float(config.get("alpha_em")), 938.92 / kappa) * F.mean_inverse_distance(3, x[3], 32) * kappa
+    assert abs(light - 0.655) < 0.002
+    assert abs(F.gain(3, x[3], 32) * kappa - light - 7.700) < 0.005
+
+
 def test_electrons_cannot_merge() -> None:
     """run 2360: deuterium (a place and an electron) on 13 places, kernels free: B by kappa 3.0759, 2.8495, 2.6283;
     with mu = 1/2 on the neutrino part and the rest and the electron 1836 times lighter: 1.0984, 0.7454"""
@@ -49,7 +65,7 @@ def test_electrons_cannot_merge() -> None:
 def main() -> int:
     for t in (test_two_nucleons_bind_above_the_threshold, test_the_walk_is_the_free_spread,
               test_light_nuclei_with_the_day_and_w_layer, test_light_nuclei_with_su4_exact, test_light_nuclei_with_a_quarter_of_the_spin_split,
-              test_electrons_cannot_merge):
+              test_light_between_the_protons_of_helium_3, test_electrons_cannot_merge):
         t()
         print(f"ok {t.__name__}", flush=True)
     return 0

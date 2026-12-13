@@ -165,13 +165,41 @@ def test_the_three_hours_are_the_three_colours() -> None:
     assert n == 150
 
 
+def test_colour_is_the_carrier_of_three() -> None:
+    """Run 2408 (CRY-NEW-197): the tick's carrier of three is a plane; a root's part on it has the squared length of
+    its colour weight for all 240 roots, is zero exactly for the colourless, and one tick turns the colour by a third
+    of a turn; the share of a root's length on it is 0, 1/3 (quarks, X) or 1 (gluons)."""
+    from fractions import Fraction as F
+    from physics import particles as P
+    from physics.machine import tick
+    from physics.modem import modulation as Mo, windows as Wn
+    assert {d: Mo.rank(d) for d in (1, 2, 3, 5)} == {1: 1, 2: 1, 3: 2, 5: 4}
+    W = tick.tick_matrix()
+
+    def colour(r: tuple[int, ...]) -> tuple[F, ...]:
+        f = P.particle(r).force[:3]
+        m = F(sum(f), 3)
+        return tuple(F(x) - m for x in f)
+
+    shares = {}
+    for p in P.all_particles():
+        r = tuple(int(x) for x in p.root)
+        c = colour(r)
+        assert Mo.norm(Mo.piece(r, 3)) == sum(x * x for x in c)
+        c1 = colour(tuple(int(x) for x in tick.act(W, r)))
+        assert c == (0, 0, 0) or c1 in ((c[2], c[0], c[1]), (c[1], c[2], c[0]))
+        shares.setdefault(p.name, set()).add(Wn.colour_share(r))
+    assert shares["gluon"] == {1} and shares["u"] == shares["d"] == {F(1, 3)} and shares["e"] == shares["W"] == {0}
+
+
 def main() -> int:
     for t in (test_the_twelve_carriers_are_the_twelve_steps_of_space,
               test_carriers_are_roots_of_e8_and_steps_are_roots_of_e12, test_the_dictionary_is_an_isometry_of_e12,
               test_two_frames_each_hold_one_motion_still, test_the_window_curve_in_the_copies_frame,
               test_colour_shows_below_the_day_and_never_in_a_nucleon,
               test_the_windows_of_resolution,
-              test_the_three_hours_are_the_three_colours):
+              test_the_three_hours_are_the_three_colours,
+              test_colour_is_the_carrier_of_three):
         t()
         print(f"ok {t.__name__}", flush=True)
     return 0

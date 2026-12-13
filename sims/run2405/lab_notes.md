@@ -81,3 +81,17 @@ name: a hop along a step of space changes what the root is called. In the copies
 takes a member to its namesake in another copy, all five labels kept. So which labels a hop keeps depends on the frame
 of the labels (the two readings, 3 to 4 Dec): in the copies' frame a step in space is a change of copy only. Not yet
 decided which frame the field step must use; signed structure constants are not in the package yet.
+
+## Sixth round: two frames, each holding one motion still (13 Dec)
+
+**Asked.** Which frame is the observer's, which the machine's; a collision as a window cut inside the day.
+**Found** (computed now): in the package's particle labels (the tick's own frame, reading A) a proton root of the
+seesaw slots keeps its name for all 30 ticks of a day (the tick keeps every name), while a carrier hop changes it
+(fifth round). In the old labels (the copies' frame, reading B) the tick changes the name tick by tick (CRY-961) and a
+carrier keeps all five labels (Lean, CRY-254). The two frames are mirrors: each holds one motion still (time in A,
+space in B) and lets the other change what a thing is called.
+**Slip.** In chat I first said "in the tick's frame nothing keeps its name"; that is the old labels' frame (CRY-961),
+corrected here.
+**Reading (not shown).** An observer moving through space and keeping the same particle sits in the copies' frame;
+there the day's ticks change names underneath, and a window cut inside the day (a collision, window ~ hbar/E) shows
+what the tick passes through; partons as the tick's frame caught mid-day.

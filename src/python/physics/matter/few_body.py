@@ -292,3 +292,11 @@ def rms_distance(A: int, x: float, R2: int) -> float:
     """sqrt <|r_ij|^2> over pairs in the ground state, units of u"""
     _, v = ground(A, x, R2)
     return float(np.sqrt((v ** 2) @ (1 / inverse_distances(A, R2) ** 2).mean(axis=1)))
+
+
+def walk_scale(rest_energy: float) -> tuple[float, float]:
+    """(kappa, u / (hbar/(m c))): kappa = 3 hbar^2/(2 m u^2) = 3 m c^2/(2 n^2) with u = n hbar/(m c),
+    n = config 'raster_unit_in_compton' (6: kappa = m c^2/24, run 2371)"""
+    from physics import config
+    n = config.get("raster_unit_in_compton")
+    return 3 * rest_energy / (2 * n * n), float(n)

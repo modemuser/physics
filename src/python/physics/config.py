@@ -345,6 +345,13 @@ def _make_defaults() -> dict[str, Setting]:
             used_by=("thermo.boltzmann.jaynes_2p_candidates",),
         ),
         Setting(
+            name="raster_unit_in_compton",
+            value=6,
+            meaning="The raster's unit u in the nucleon's Compton lengths hbar/(m c): u = 6 hbar/(m c), so the walk's scale kappa = 3 hbar^2/(2 m u^2) = m c^2/24 (run 2371). A count match (run 2368 read u = 6.03 hbar/(m c) from the deuteron), not derived; it takes out the deuteron's pin of the scale",
+            kind="put in",
+            used_by=("matter.few_body.walk_scale",),
+        ),
+        Setting(
             name="nucleon_spin_split",
             value=0.25,
             meaning="Share of the day's spin-isospin split that a nucleon pair feels around the seesaws' SU(4) mean (30 w a pair): pull = 30 (1 - s) + s (the day's own ground pull). s = 0 is SU(4) exact (spin-zero pair bound), s = 1 the full day (deuteron 54 w, light nuclei too loose). s = 1/4 (run 2367): t/d 3.76, He-4/d 12.61, spin-zero pair loose. Chosen from the table's need, not derived",

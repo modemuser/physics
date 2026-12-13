@@ -61,6 +61,20 @@ def test_scattering_lengths() -> None:
     assert F.scattering_length(0.64, 400) < 0 < F.scattering_length(0.66, 400)
 
 
+def test_the_scale_without_the_deuterons_pin() -> None:
+    """run 2371: kappa = m c^2/24 (u = 6 hbar/(m c), m c^2 = 938.92 MeV passed in): at x_d = 0.875 with s = 1/4 the deuteron
+    binds 2.196 MeV, the triton 8.334, helium-3 7.688 (measured 2.225, 8.482, 7.718)"""
+    from physics import config
+    from physics.matter import seesaws
+    kappa, n = F.walk_scale(938.92)
+    assert abs(kappa - 938.92 / 24) < 1e-12
+    x = {A: 0.875 * seesaws.pull_per_pair(A, Z) / seesaws.pull_per_pair(2, 1) for A, Z in ((2, 1), (3, 1))}
+    assert abs(F.gain(2, x[2], 400) * kappa - 2.196) < 0.002
+    bt = F.gain(3, x[3], 50) * kappa
+    light = F.light_per_unit(float(config.get("alpha_em")), 938.92 / kappa) * F.mean_inverse_distance(3, x[3], 50) * kappa
+    assert abs(bt - 8.334) < 0.003 and abs(bt - light - 7.688) < 0.003
+
+
 def test_electrons_cannot_merge() -> None:
     """run 2360: deuterium (a place and an electron) on 13 places, kernels free: B by kappa 3.0759, 2.8495, 2.6283;
     with mu = 1/2 on the neutrino part and the rest and the electron 1836 times lighter: 1.0984, 0.7454"""
@@ -73,6 +87,7 @@ def main() -> int:
     for t in (test_two_nucleons_bind_above_the_threshold, test_the_walk_is_the_free_spread,
               test_light_nuclei_with_the_day_and_w_layer, test_light_nuclei_with_su4_exact, test_light_nuclei_with_a_quarter_of_the_spin_split,
               test_light_between_the_protons_of_helium_3, test_scattering_lengths,
+              test_the_scale_without_the_deuterons_pin,
               test_electrons_cannot_merge):
         t()
         print(f"ok {t.__name__}", flush=True)

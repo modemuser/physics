@@ -75,7 +75,15 @@ def pair(a: Root, b: Root, reading: str, k: int) -> float:
 
 
 def nucleus_sum(z: int, n: int, reading: str, k: int) -> float:
-    """Sum of the rank-k exchange over all pairs of z protons and n neutrons (each nucleon one root of its kind)."""
+    """Sum of the rank-k exchange over all pairs of z protons and n neutrons (each nucleon one root of its kind). Three
+    kinds of pair only, so the sum is a count: C(z, 2) v_pp + C(n, 2) v_nn + z n v_pn."""
+    p, q = protons()[0], neutrons()[0]
+    return (z * (z - 1) // 2 * pair(p, p, reading, k) + n * (n - 1) // 2 * pair(q, q, reading, k)
+            + z * n * pair(p, q, reading, k))
+
+
+def nucleus_sum_by_pairs(z: int, n: int, reading: str, k: int) -> float:
+    """nucleus_sum pair by pair (the check that the count is right; slow for heavy nuclei)."""
     roots = [protons()[0]] * z + [neutrons()[0]] * n
     return sum(pair(roots[i], roots[j], reading, k) for i in range(len(roots)) for j in range(i + 1, len(roots)))
 

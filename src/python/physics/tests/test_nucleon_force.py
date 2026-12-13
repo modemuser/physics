@@ -36,6 +36,9 @@ def test_summed_over_a_nucleus_the_terms_take_the_formulas_forms() -> None:
         assert NF.nucleus_sum(z, n, "b", 1) == a * (a - 1) / 2
         assert NF.nucleus_sum(z, n, "tau", 1) == ((n - z) ** 2 - a) / 2
         assert NF.nucleus_sum(z, n, "q", 1) == z * (z - 1) / 2
+    for z, n in ((1, 1), (2, 2), (3, 5)):  # the count against the pairs one by one
+        for reading in ("b", "tau", "q"):
+            assert NF.nucleus_sum(z, n, reading, 1) == NF.nucleus_sum_by_pairs(z, n, reading, 1)
     assert Fraction(1) == 1
 
 

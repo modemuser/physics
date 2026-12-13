@@ -30,16 +30,22 @@ from physics.matter import day_split as DS
 
 BORROWED_LAWS: tuple[str, ...] = ("law_nuclear_cluster_formula",)
 
-HE4 = 28.296      # MeV, measured binding of helium-4: one unit
-DEUTERON = 2.224  # MeV, measured binding of the deuteron
-PAIR = 5.2800     # MeV for a touching pair of units (fitted)
-UNIT = 1.0309     # MeV for a count (fitted)
+def _chart(name: str) -> float:
+    """the cluster chart's four numbers live in config (shake 2, 13 Dec): helium4_binding and deuteron_binding (measured),
+    chart_pair and chart_count (fitted on 2457 nuclides)"""
+    from physics import config
+    return float(config.get(name))
+
+
 # A bit of kind, in MeV. The changer (the root c = proton root - neutron root of the same slot, the same for all ten slots)
 # has product -1 with every proton root and +1 with every neutron root, so a nucleus's summed root has the part
 # ((Z - N)/2) c along it, of squared length (N - Z)^2 / 2. Shared over visits of twenty positions (the two rings of ten),
 # A / 20 of them, at the deuteron's worth a unit, that is the first term of the bits of kind when a bit is 20 ln 2 deuterons.
 # Until 8 Dec this was 30 counts a bit, put in (30.99 MeV).
-BIT = 20 * math.log(2) * DEUTERON
+def bit() -> float:
+    return 20 * math.log(2) * _chart("deuteron_binding")
+
+
 LAYER = 1 / 4     # counts for a layer seat
 # A kind closes a layer at these numbers: 2 (T_(k-1) + k) = 2, 6, 14, 28, 50, 82, 126, 184, 258, and the full tetrahedra 8 and 20.
 CLOSURES = [0, 2, 6, 8, 14, 20, 28, 50, 82, 126, 184, 258]
@@ -123,7 +129,7 @@ def joining(u: float) -> float:
     if u <= 1:
         return 0.0
     def _join_whole(n: int) -> float:
-        return PAIR * max(_pairs_whole(n) - 1, 0.0)
+        return _chart("chart_pair") * max(_pairs_whole(n) - 1, 0.0)
     return _between(_join_whole, u)
 
 
@@ -199,10 +205,11 @@ def cost(Z: int, N: int) -> float:
 def payout_less_cost(Z: int, N: int) -> float:
     """What the units and their pairs pay out, less what the nucleus costs, in MeV: the formula before the rule below."""
     u = (Z + N) / 4
-    return u * HE4 + joining(u) - UNIT * (cost(Z, N) - u * cost(2, 2)) - BIT * kind_bits(Z, N)
+    he4, unit = _chart("helium4_binding"), _chart("chart_count")
+    return u * he4 + joining(u) - unit * (cost(Z, N) - u * cost(2, 2)) - bit() * kind_bits(Z, N)
 
 
-_held: dict[tuple[int, int], float] = {}
+_held: dict = {}
 
 
 def binding(Z: int, N: int) -> float:
@@ -212,6 +219,10 @@ def binding(Z: int, N: int) -> float:
     binding is that of the nucleus without it. So binding(Z, N) is the most of payout_less_cost over all smaller nuclei
     that can be reached by taking nucleons off, down to helium-4. Nothing is put in for this.
     """
+    key = tuple(_chart(n) for n in ("helium4_binding", "deuteron_binding", "chart_pair", "chart_count"))
+    if _held.get("key") != key:                   # the chart's numbers changed (config.override): start again
+        _held.clear()
+        _held["key"] = key
     todo: list[tuple[int, int]] = [(Z, N)]
     while todo:                                   # filled without recursion, so large nuclei are no trouble
         z, n = todo[-1]
@@ -231,10 +242,11 @@ def binding(Z: int, N: int) -> float:
 def terms(Z: int, N: int) -> dict[str, float]:
     """The same, term by term in MeV, for looking at one nucleus."""
     u = (Z + N) / 4
-    own = UNIT * u * cost(2, 2)
+    he4, unit = _chart("helium4_binding"), _chart("chart_count")
+    own = unit * u * cost(2, 2)
     return {
-        'units': u * HE4, 'pairs': joining(u), 'push': -UNIT * push(Z, N), 'kind': -BIT * kind_bits(Z, N),
-        'layers': -UNIT * LAYER * (layers(Z, N) + inner(Z, N)), 'odd': -UNIT * odd(Z, N), "helium-4's own cost put back": own,
+        'units': u * he4, 'pairs': joining(u), 'push': -unit * push(Z, N), 'kind': -bit() * kind_bits(Z, N),
+        'layers': -unit * LAYER * (layers(Z, N) + inner(Z, N)), 'odd': -unit * odd(Z, N), "helium-4's own cost put back": own,
         'payout less cost': payout_less_cost(Z, N), 'binding': binding(Z, N),
     }
 

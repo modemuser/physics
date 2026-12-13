@@ -116,7 +116,6 @@ def d3_counts(eL: Root, ec: Root, kmax: int = 4) -> list[int] | None:
 
 
 LAMBDA12 = spectral(12)[0]
-TARGET_N = {"e": 222.02, "mu": 199.05, "tau": 186.89}
 
 
 def n_add(c: int) -> int:

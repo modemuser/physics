@@ -20,7 +20,6 @@ from fractions import Fraction
 from physics.e8.series import spectral
 
 THIRDS_U = Fraction(1, 3)          # BOT-119, BOT-126: shares 1/3, 2/3
-E12_TILT_U = 0.14837               # run 1766: |space|/|time| of the E12 Coxeter boost against the links' own time (cited)
 
 
 @dataclass(frozen=True)

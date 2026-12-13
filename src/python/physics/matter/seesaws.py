@@ -199,26 +199,38 @@ def _on(A: int, i: int, m: np.ndarray, j: int | None = None, mj: np.ndarray | No
 
 
 @lru_cache(maxsize=None)
-def ground_pull(A: int, Z: int) -> tuple[float, tuple[int, ...]]:
-    """(pull per pair in units of w, the slot relations of the pairs) of the most-bound spin-isospin state of A nucleons,
-    Z of them protons, each on its own slot, every pair neighbours"""
+def _pair_operators(A: int) -> tuple[tuple[np.ndarray, np.ndarray], ...]:
+    """for each pair (i, j) of A nucleons: (E_ij, D_ij), E the spin exchange 1/2 + 2 s_i.s_j and D the isospin day part
+    DAY (t3 t3 + (t+ t- + t- t+)/2) times E; they do not depend on the slots, so they are built once (shake 2, 13 Dec)"""
     I2 = np.eye(2)
     sigma = [np.array([[0, 1], [1, 0]]) / 2, np.array([[0, -1j], [1j, 0]]) / 2, np.diag([0.5, -0.5])]
     iso = [(np.kron(_T3, I2), np.kron(_T3, I2), 1.0), (np.kron(_UP, I2), np.kron(_UP.T, I2), 0.5),
            (np.kron(_UP.T, I2), np.kron(_UP, I2), 0.5)]
+    out = []
+    for i, j in itertools.combinations(range(A), 2):
+        exchange = 0.5 * np.eye(4 ** A) + 2 * sum(_on(A, i, np.kron(I2, s), j, np.kron(I2, s)) for s in sigma)
+        day = DAY * sum(c * _on(A, i, a, j, bb) for a, bb, c in iso)
+        out.append((exchange, day @ exchange))
+    return tuple(out)
+
+
+@lru_cache(maxsize=None)
+def ground_pull(A: int, Z: int) -> tuple[float, tuple[int, ...]]:
+    """(pull per pair in units of w, the slot relations of the pairs) of the most-bound spin-isospin state of A nucleons,
+    Z of them protons, each on its own slot, every pair neighbours. H = sum over pairs of 2 [(6 b - 9/2) E + D], b the
+    places the pair's slots share: only b changes from one choice of slots to the next."""
+    I2 = np.eye(2)
     t3_total = sum(_on(A, i, np.kron(_T3, I2)) for i in range(A)).real.diagonal()
     sector = np.flatnonzero(np.isclose(t3_total, Z - A / 2))
+    ops = [(E[np.ix_(sector, sector)], D[np.ix_(sector, sector)]) for E, D in _pair_operators(A)]
+    pairs = list(itertools.combinations(range(A), 2))
     best = (-np.inf, ())
     for chosen in itertools.combinations(all_slots(), A):
-        H = 0
-        for i, j in itertools.combinations(range(A), 2):
-            b = len(chosen[i] & chosen[j])
-            day = (6 * b - 4.5) * np.eye(4 ** A) + DAY * sum(c * _on(A, i, a, j, bb) for a, bb, c in iso)
-            exchange = 0.5 * np.eye(4 ** A) + 2 * sum(_on(A, i, np.kron(I2, s), j, np.kron(I2, s)) for s in sigma)
-            H = H + 2 * day @ exchange
-        pull = -np.linalg.eigvalsh(H[np.ix_(sector, sector)])[0].real / (A * (A - 1) / 2)
+        bs = [len(chosen[i] & chosen[j]) for i, j in pairs]
+        H = sum(2 * ((6 * b - 4.5) * E + D) for b, (E, D) in zip(bs, ops))
+        pull = -np.linalg.eigvalsh(H)[0].real / (A * (A - 1) / 2)
         if pull > best[0] + 1e-9:
-            best = (round(float(pull), 9), tuple(len(chosen[i] & chosen[j]) for i, j in itertools.combinations(range(A), 2)))
+            best = (round(float(pull), 9), tuple(bs))
     return best
 
 

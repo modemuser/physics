@@ -112,6 +112,7 @@ def test_every_put_in_has_its_price() -> None:
     gap; the machine's modules receive no modem or measured number. The count of measured reals is the score."""
     import math
     from fractions import Fraction
+    CHART = ("helium4_binding", "deuteron_binding", "chart_pair", "chart_count")   # the borrowed cluster chart: no machine number yet
     numeric = [s for s in config.DEFAULTS.values() if s.kind in ("put in", "given")]
     for s in numeric:
         assert s.name in config.PRICES, f"{s.name} has no price"
@@ -127,10 +128,12 @@ def test_every_put_in_has_its_price() -> None:
         if c.number in ("algebraic", "modem"):
             assert math.isclose(s.value, c.exact, rel_tol=1e-15), f"{name}: {s.value} is not {c.form}"
         if c.number == "measured":
-            assert c.machine is not None and c.record, f"{name}: a measured real must name its machine number and record"
+            assert c.record, f"{name}: a measured real must name its record"
+            assert c.machine is not None or name in CHART, f"{name}: a measured real must name its machine number"
         if c.number in ("modem", "measured"):
             assert not any(u.split(".")[0] in config.MACHINE_MODULES for u in s.used_by), f"{name} reaches the machine"
-    assert config.measured_reals() == ["alpha_em", "mass_ratio_mp_me"]
+    assert config.measured_reals() == ["alpha_em", "helium4_binding", "deuteron_binding", "chart_pair", "chart_count",
+                                       "mass_ratio_mp_me"]
 
 
 if __name__ == "__main__":

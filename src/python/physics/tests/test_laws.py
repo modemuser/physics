@@ -159,7 +159,7 @@ Tested: Part: for the conformally flat metric psi^4 delta with psi = 1 + U/2 (th
     psi = 1 + U / 2
     g = sp_mod.eye(3) * psi ** 4
     X = [x, y, z]
-    ginv = g.inv()
+    ginv = sp_mod.eye(3) / psi ** 4          # the metric is diagonal: its inverse is read off, not solved (shake 2)
     Gam = [[[sum(ginv[i, l] * (sp_mod.diff(g[l, j], X[k]) + sp_mod.diff(g[l, k], X[j]) - sp_mod.diff(g[j, k], X[l])) for l in range(3)) / 2
              for k in range(3)] for j in range(3)] for i in range(3)]
     def Ric(j: int, k: int) -> Any:

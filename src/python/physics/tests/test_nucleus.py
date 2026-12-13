@@ -70,11 +70,11 @@ def refit(
     return float(np.mean(np.abs(fixed + X @ c - y))), c
 
 
-def columns(Z: int, N: int, left_out: float = 1.0, bit: float = nu.BIT, push: float = 1.0, layer: float = nu.LAYER) -> tuple[float, float, float]:
+def columns(Z: int, N: int, left_out: float = 1.0, bit: float = nu.bit(), push: float = 1.0, layer: float = nu.LAYER) -> tuple[float, float, float]:
     u = (Z + N) / 4
     def c_fn(z: int, n: int) -> float:
         return push * nu.push(z, n) + layer * (nu.layers(z, n) + nu.inner(z, n)) + nu.odd(z, n)
-    return u * nu.HE4 - bit * nu.kind_bits(Z, N), nu.pairs(u) - left_out, -(c_fn(Z, N) - u * c_fn(2, 2))
+    return u * nu._chart("helium4_binding") - bit * nu.kind_bits(Z, N), nu.pairs(u) - left_out, -(c_fn(Z, N) - u * c_fn(2, 2))
 
 
 def drop(B: Callable[[int, int], float], kind: str, a: int, other: int) -> float:
@@ -176,7 +176,7 @@ WAYS = {
     'neutron out': ((0, -1), 0.0, nu.payout_less_cost), 'proton out': ((-1, 0), 0.0, nu.payout_less_cost),
     'two neutrons out': ((0, -2), 0.0, nu.payout_less_cost), 'two protons out': ((-2, 0), 0.0, nu.payout_less_cost),
     'beta minus': ((1, -1), NH, nu.binding), 'beta plus or capture': ((-1, 1), -NH, nu.binding),
-    'helium-4 out': ((-2, -2), nu.HE4, nu.binding),
+    'helium-4 out': ((-2, -2), nu._chart("helium4_binding"), nu.binding),
 }
 
 
@@ -263,7 +263,7 @@ def test_helium_4_does_not_belong_in_the_binding_rule():
             if (z, n) in E:
                 todo.pop()
                 continue
-            below = [(k, add) for k, add in (((z - 1, n), 0.0), ((z, n - 1), 0.0), ((z - 2, n - 2), nu.HE4)) if k[0] >= 2 and k[1] >= 2]
+            below = [(k, add) for k, add in (((z - 1, n), 0.0), ((z, n - 1), 0.0), ((z - 2, n - 2), nu._chart("helium4_binding"))) if k[0] >= 2 and k[1] >= 2]
             missing = [k for k, _ in below if k not in E]
             if missing:
                 todo.extend(missing)
@@ -279,8 +279,8 @@ def test_helium_4_does_not_belong_in_the_binding_rule():
 
 def test_bit_of_kind_is_twenty_ln_2_deuterons():
     """The worth of a bit is not fitted: 20 ln 2 x 2.224 = 30.83 MeV. Three per cent either way is clearly worse."""
-    assert abs(nu.BIT - 30.831) < 0.001, nu.BIT
-    at = {w: refit(lambda Z, N, ww=w: columns(Z, N, bit=ww * nu.BIT))[0] for w in (0.97, 1.0, 1.03)}
+    assert abs(nu.bit() - 30.831) < 0.001, nu.bit()
+    at = {w: refit(lambda Z, N, ww=w: columns(Z, N, bit=ww * nu.bit()))[0] for w in (0.97, 1.0, 1.03)}
     assert at[1.0] < at[0.97] - 0.4 and at[1.0] < at[1.03] - 0.05, at      # 2.26, 1.84, 1.92: the table would take 31.07 MeV (1.78)
 
 
@@ -298,7 +298,7 @@ def test_leaving_one_pair_out_beats_counting_all():
 
 def test_the_fitted_numbers_are_the_fit():
     _miss, (pair, unit) = refit(columns)
-    assert abs(pair - nu.PAIR) < 0.002 and abs(unit - nu.UNIT) < 0.001, (pair, unit)
+    assert abs(pair - nu._chart("chart_pair")) < 0.002 and abs(unit - nu._chart("chart_count")) < 0.001, (pair, unit)
 
 
 # ------------------------------------------------------------------------------------------------ known gaps

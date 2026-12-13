@@ -8,6 +8,10 @@ import numpy as np
 from physics.matter import few_body as F
 
 
+# Two deuteron strengths, two readings, kept apart on purpose (shake 2 found them as two bare literals, 13 Dec):
+X_D_FROM_BINDING = 0.88   # runs 2367 to 2370: kappa set by the deuteron's binding (2.2246 MeV) at this strength
+X_D_AT_THE_SCALE = 7 / 8  # run 2371: kappa = m c^2/24 fixed by the walk; 7/8 the strength there (run 2388: 0.908 at m c^2/ℸ)
+
 def test_two_nucleons_bind_above_the_threshold() -> None:
     """run 2363: the deuteron's threshold x_c = 0.706 (ball R2 = 162)"""
     assert abs(F.threshold(R2=162) - 0.706) < 0.002
@@ -35,9 +39,9 @@ def test_light_nuclei_with_a_quarter_of_the_spin_split() -> None:
     """run 2367: pull = 30 (1 - s) + s (the day's ground pull), s = 1/4; the deuteron at 1.244 x_c (x_d = 0.88):
     t/d 3.76, He-4/d 12.61 (the table: 3.81, 12.72), the spin-zero pair loose (27/36 of the deuteron's pull, below x_c)"""
     from physics.matter import seesaws
-    b = F.light_nuclei(0.88)
+    b = F.light_nuclei(X_D_FROM_BINDING)
     assert abs(b["triton"] / b["deuteron"] - 3.76) < 0.01 and abs(b["helium-4"] / b["deuteron"] - 12.61) < 0.02
-    assert 0.88 * seesaws.pull_per_pair(2, 2) / seesaws.pull_per_pair(2, 1) < F.threshold(R2=162)
+    assert X_D_FROM_BINDING * seesaws.pull_per_pair(2, 2) / seesaws.pull_per_pair(2, 1) < F.threshold(R2=162)
 
 
 def test_light_between_the_protons_of_helium_3() -> None:
@@ -46,7 +50,7 @@ def test_light_between_the_protons_of_helium_3() -> None:
     helium-3 7.700 MeV against the triton's 8.355 (the table: 7.718, 8.482)"""
     from physics import config
     from physics.matter import seesaws
-    x = {A: 0.88 * seesaws.pull_per_pair(A, Z) / seesaws.pull_per_pair(2, 1) for A, Z in ((2, 1), (3, 1))}
+    x = {A: X_D_FROM_BINDING * seesaws.pull_per_pair(A, Z) / seesaws.pull_per_pair(2, 1) for A, Z in ((2, 1), (3, 1))}
     kappa = 2.2246 / F.gain(2, x[2], 98)
     assert abs(np.sqrt(3 * 197.327 ** 2 / (2 * 938.92 * kappa)) - 1.267) < 0.001
     light = F.light_per_unit(float(config.get("alpha_em")), 938.92 / kappa) * F.mean_inverse_distance(3, x[3], 32) * kappa
@@ -57,7 +61,7 @@ def test_light_between_the_protons_of_helium_3() -> None:
 def test_scattering_lengths() -> None:
     """run 2370: at the deuteron's pull x = 0.88 the scattering length is 4.301 u (5.45 fm with u = 1.267 fm; measured
     5.42); the open threshold, where 1/a crosses zero, lies between x = 0.64 and 0.66 (not the ball's 0.707)"""
-    assert abs(F.scattering_length(0.88, 400) - 4.301) < 0.002
+    assert abs(F.scattering_length(X_D_FROM_BINDING, 400) - 4.301) < 0.002
     assert F.scattering_length(0.64, 400) < 0 < F.scattering_length(0.66, 400)
 
 
@@ -68,7 +72,7 @@ def test_the_scale_without_the_deuterons_pin() -> None:
     from physics.matter import seesaws
     kappa, n = F.walk_scale(938.92)
     assert abs(kappa - 938.92 / 24) < 1e-12
-    x = {A: 0.875 * seesaws.pull_per_pair(A, Z) / seesaws.pull_per_pair(2, 1) for A, Z in ((2, 1), (3, 1))}
+    x = {A: X_D_AT_THE_SCALE * seesaws.pull_per_pair(A, Z) / seesaws.pull_per_pair(2, 1) for A, Z in ((2, 1), (3, 1))}
     assert abs(F.gain(2, x[2], 400) * kappa - 2.196) < 0.002
     bt = F.gain(3, x[3], 50) * kappa
     light = F.light_per_unit(float(config.get("alpha_em")), 938.92 / kappa) * F.mean_inverse_distance(3, x[3], 50) * kappa

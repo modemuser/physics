@@ -23,8 +23,24 @@ def test_lowest_pair_cost_closes_every_five() -> None:
     assert max(d2) == d2[4] == d2[9] == 4
 
 
+def test_links_single_out_the_place_and_its_movers() -> None:
+    """Run 2350: shell n has n(n+1) roots; up to n = 5 all have C(n,2) links to the filled (n = 2: the six-fillers 0);
+    from n = 6 the new place with its movers (2n roots) keeps C(n,2), the fillers have C(n,2) + C(n-3,3)."""
+    from math import comb
+    for eight in S.eight_places():
+        sh = S.shell_links(eight)
+        for n, cnt in enumerate(sh, start=1):
+            assert sum(cnt.values()) == n * (n + 1)
+            low = sum(v for (t, L), v in cnt.items() if t in ("place", "mover"))
+            assert all(L == comb(n, 2) for (t, L) in cnt if t in ("place", "mover"))
+            fill = {L for (t, L) in cnt if t in ("six", "three")}
+            if n >= 3:
+                assert fill == {comb(n, 2) + comb(n - 3, 3)} and low == 2 * n
+
+
 def main() -> int:
-    for t in (test_slots_disjointness_and_layers, test_lowest_pair_cost_closes_every_five):
+    for t in (test_slots_disjointness_and_layers, test_lowest_pair_cost_closes_every_five,
+              test_links_single_out_the_place_and_its_movers):
         t()
         print(f"ok {t.__name__}")
     return 0

@@ -102,3 +102,51 @@ def protons() -> tuple[Root, ...]:
 
 def neutrons() -> tuple[Root, ...]:
     return tuple(nf.neutrons())
+
+
+# ---------------------------------------------------------------- run 2350: shells by places, links to the filled
+def eight_places() -> list[list[Root]]:
+    """The two sets of eight places: the tick's five with three added roots of product +1 with all (CRY-1834)."""
+    R = [tuple(r) for r in e8.ROOTS]
+    five = list(places())
+    sets = {frozenset(five)}
+    for _ in range(3):
+        sets = {s | {r} for s in sets for r in R if r not in s and all(e8.inner(r, h) == 1 for h in s)}
+    assert len(sets) == 2
+    return [five + sorted(set(s) - set(five)) for s in sorted(sets, key=sorted)]
+
+
+def root_type(r: Root, eight: list[Root]) -> tuple[str, frozenset[Root]]:
+    """A root's type and name on a set of eight places: place, six-filler (its two empty places), three-filler (its
+    three filled places) or mover (its two places); an opposite takes its root's name."""
+    s = tuple(sum(h[i] for h in eight) for i in range(8))
+    g = e8.inner(r, s) // 3
+    p = {h: e8.inner(r, h) for h in eight}
+    if g < 0:
+        return root_type(tuple(-x for x in r), eight)
+    if g == 3:
+        return "place", frozenset([r])
+    if g == 2:
+        return "six", frozenset(h for h in eight if p[h] == 0)
+    if g == 1:
+        return "three", frozenset(h for h in eight if p[h] == 1)
+    return "mover", frozenset(h for h in eight if p[h] != 0)
+
+
+def shell_links(order: list[Root]) -> list[dict[tuple[str, int], int]]:
+    """Places added in the given order; shell n = roots named within the first n places and not n - 1; for each
+    new root, the number of already filled roots b with a + b a root. Returns, per shell, (type, links) -> count."""
+    R = [tuple(r) for r in e8.ROOTS]
+    names = {r: root_type(r, order) for r in R}
+    filled: list[Root] = []
+    out = []
+    for n in range(1, len(order) + 1):
+        Sn = set(order[:n])
+        shell = [r for r in R if r not in filled and names[r][1] <= Sn]
+        cnt: dict[tuple[str, int], int] = {}
+        for r in shell:
+            L = sum(1 for b in filled if e8.inner(r, b) == -1)
+            cnt[(names[r][0], L)] = cnt.get((names[r][0], L), 0) + 1
+        out.append(cnt)
+        filled += shell
+    return out

@@ -160,10 +160,10 @@ def test_only_reals_and_labels_reach_the_observer() -> None:
 
 
 def test_the_observer_only_looks_at_the_screen() -> None:
-    """The observer's look calls the modem's read and nothing else of the modem, the machine or the universe; an
-    observer has no hand to prepare with."""
+    """The observer's look calls the modem's read, and its mark for the meetings it read, and nothing else of the
+    modem, the machine or the universe; an observer has no hand to prepare with."""
     src = inspect.getsource(Observer.look)
-    assert "modem.read(" in src
+    assert "modem.read(" in src and "modem.mark(" in src
     for forbidden in ("modem.machine", "modem.inside", "modem.send", "modem.demodulate", "Universe", "world"):
         assert forbidden not in src
     assert not hasattr(Observer, "prepare")
@@ -237,6 +237,72 @@ def test_hydrogen_in_the_world_meets_as_on_the_plate() -> None:
                 r0 = Root(int(v) for v in np.linalg.matrix_power(w.W_inv, w.t) @ np.array(w.chronons[0].root))
                 assert P.particle(r0).name == "ring"
     assert out == Counter({(): 48, (1,): 12})
+
+
+def test_sixty_ticks_give_each_link_one_half_of_the_day() -> None:
+    """The day (30 ticks) and the four links share a factor 2, so tick and link realign after lcm(30, 4) = 60 ticks,
+    two days, half a year. In those sixty ticks each link gets 15 ticks, one half of the day: links 0 and 2 the even
+    ticks of the day, links 1 and 3 the odd ones, each once. A year gives each link the same half twice. Hence the 15
+    of the period's step, and the period-3 and period-5 carriers add to nothing on each link (15 = 3 x 5)."""
+    assert np.lcm(DAY, 4) == 60
+    for j in range(4):
+        sixty = sorted(t % DAY for t in range(60) if t % 4 == j)
+        assert sixty == list(range(j % 2, DAY, 2))
+        year = Counter(t % DAY for t in range(YEAR) if t % 4 == j)
+        assert set(year) == set(sixty) and set(year.values()) == {2}
+
+
+# ---------------------------------------------------------------------------------------------- the mark
+def _pair_that_meets() -> Universe:
+    """An electron and a positron sent to one place in a slot whose first bit is 0: they annihilate at tick 1."""
+    for slot in range(10):
+        u = Universe.new(depths=(0.0, 0.5))
+        u.prepare("electron", "e-", slot=slot)
+        u.prepare("positron", "e+", slot=slot)
+        u.run(DAY)
+        if u.machine.events:
+            return u
+    raise AssertionError("no slot meets")
+
+
+def test_a_look_that_reads_no_meeting_writes_nothing() -> None:
+    """Choosing a depth and a window writes nothing: hydrogen looked at for a year by two observers has no meeting,
+    the modem keeps no mark, and the universe runs back to its start."""
+    u = Universe.new(depths=(0.0, 0.7))
+    u.prepare("proton", "p", choice=QQQ)
+    u.prepare("electron", "e", slot=HYDROGEN_SLOT)
+    u.run(YEAR)
+    for lab in u.observers:
+        lab.look(u.modem, 0, YEAR)
+    assert u.modem.marks == [] and u.modem.last_mark() is None
+    assert u.run(-YEAR) == 0
+
+
+def test_a_mark_is_only_added_and_the_universe_will_not_run_back_past_it() -> None:
+    """The arrow appears where something is read. An electron and a positron annihilate at tick 1. Unread, the
+    universe runs back through the meeting to its start. Read, the look writes a mark (the meeting's tick and the
+    observer's depth) through the modem; the universe runs back as far as the meeting and refuses to go past it,
+    staying where it is. The machine alone still runs back: the arrow is not in the machine, it is the mark.
+    The record only grows: a second look by the same observer adds nothing, a second observer adds its own mark."""
+    free = _pair_that_meets()
+    assert free.run(-DAY) == 0 and not free.machine.events
+    u = _pair_that_meets()
+    g = u.observers[0].look(u.modem, 0, DAY)
+    assert [m[0] for m in g["meetings"]] == ["annihilate"]
+    assert u.modem.marks == [(1, 0, 0.0)]
+    assert u.run(-(DAY - 1)) == 1
+    try:
+        u.run(-1)
+        raise AssertionError("ran back past a mark")
+    except ValueError:
+        pass
+    assert u.now == 1 and len(u.machine.events) == 1
+    u.observers[0].look(u.modem, 0, 1)
+    assert len(u.modem.marks) == 1
+    u.observers[1].look(u.modem, 0, 1)
+    assert u.modem.marks == [(1, 0, 0.0), (1, 0, 0.5)]
+    u.machine.unstep(1)
+    assert u.machine.t == 0 and not u.machine.events and len(u.modem.marks) == 2
 
 
 def test_the_universe_lists_its_put_ins() -> None:

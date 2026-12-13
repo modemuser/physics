@@ -5,7 +5,8 @@ tick since run 2416).
                           birth, death, starting place and the ticks a meeting changed it (machine.world.World.bits)
     modem   -> observer   the screen: 3 + 1 reals, the C4 that turns them, and labels (`read`); no whole vector of the
                           machine crosses
-    observer -> modem     nothing: an observer only looks (the user prepares, through `send`)
+    observer -> modem     a mark: a look that reaches a meeting writes one, by the meeting's label (`mark`); kept in
+                          `marks`, which only grows (run 2417). Nothing else: the user prepares, through `send`
     user    -> modem      labels and data: 'a proton, slot 2, the third triple, 5 steps apart' (`send`)
     modem   -> machine    roots at places (machine.world.World.add)
     space-time -> machine a meeting: two chronons alone at one place (machine.world, the only way back)
@@ -61,6 +62,23 @@ LABELS = ("electron", "positron", "neutrino", "antineutrino", "proton", "antipro
 class Modem:
     def __init__(self, machine: Any) -> None:
         self.machine = machine
+        self.marks: list[tuple[int, int, float]] = []      # (tick of the meeting, its number, the depth that read it)
+
+    # ------------------------------------------------------------------ in from an observer: a mark
+    def mark(self, label: str, depth: float) -> bool:
+        """An observer that read a meeting writes a mark: the meeting's label as the screen gave it ('meeting k') and
+        the observer's depth. The record only grows; a meeting already marked by that depth is not marked twice.
+        Returns whether a mark was written."""
+        k = int(label.removeprefix("meeting "))
+        t = self.machine.events[k][0]
+        if any(m[1] == k and m[2] == depth for m in self.marks):
+            return False
+        self.marks.append((t, k, float(depth)))
+        return True
+
+    def last_mark(self) -> int | None:
+        """The tick of the latest meeting marked, or None."""
+        return max((m[0] for m in self.marks), default=None)
 
     # ------------------------------------------------------------------ in: labels and data -> roots at places
     def send(self, label: str, tag: str, slot: int = 0, choice: int = 0, apart: int = 0) -> int:
@@ -85,7 +103,8 @@ class Modem:
         """The screen over the window [t0, t0 + n): the screen's C4 (a 4 x 4 real table, 'turn'); for each body its
         labels (the names of its living chronons at the window's end), its step at each tick of the window (the sum
         of its living chronons' g n_j) and its place at the window's end (the mean place of its living chronons; ()
-        when none lives); and each meeting in the window as its kind, the two bodies and the place. Reals and labels."""
+        when none lives); and each meeting in the window as its kind, the two bodies, the place and its label
+        ('meeting k'). Reals and labels."""
         end = t0 + n
         hist = self.machine.bits(0, end)
         bodies: dict[str, dict[str, Any]] = {}
@@ -111,10 +130,10 @@ class Modem:
                      "place": _reals(np.mean(b["places"], axis=0)) if b["places"] else ()}
                for tag, b in sorted(bodies.items())}
         meets = []
-        for t, kind, ids, _ in self.machine.events:
-            if t0 <= t < end:
+        for k, (t, kind, ids, _) in enumerate(self.machine.events):
+            if t0 < t <= end:                       # a meeting at tick t ends the step from t - 1: in the window
                 meets.append((kind, self.machine.chronons[ids[0]].tag, self.machine.chronons[ids[1]].tag,
-                              _reals(where[(ids[0], t)])))
+                              _reals(where[(ids[0], t)]), f"meeting {k}"))
         return {"turn": _reals(SCREEN_TURN), "bodies": out, "meetings": tuple(meets)}
 
     # ------------------------------------------------------------------ inside, for us

@@ -70,7 +70,11 @@ class Observer:
         on one null link, so alone it reads only as 'light' or 'nothing'; the observer adds the steps of each four
         ticks that run over all four links (ticks 4m .. 4m + 3 in the window) and reads those by the form as well
         ('body', 'light', 'space', 'nothing'): 'seen' per tick, 'seen_over_four' per four. The observer never sees
-        the universe, the machine or the modem's inside; it prepares nothing (the user does)."""
+        the universe, the machine or the modem's inside; it prepares nothing (the user does).
+
+        A reading is where two meet (QUA-096): to read a meeting is to take part in it, so a look that reaches a
+        meeting writes a mark back through the modem (`modem.mark`), one per meeting, with this observer's depth.
+        Choosing a depth or a window writes nothing; only meetings read are marked (run 2417)."""
         import numpy as np
         from physics import spacetime
         seen = modem.read(t0, n)
@@ -85,7 +89,9 @@ class Observer:
             b["seen"] = tuple(spacetime.point_reading(v)[0] for v in b["points"])
             fours = [np.sum(b["points"][k:k + 4], axis=0) for k in range(first, n - 3, 4)]
             b["seen_over_four"] = tuple(spacetime.point_reading(tuple(float(x) for x in v))[0] for v in fours)
-        seen["meetings"] = tuple((k, a, c, boost(v)) for k, a, c, v in seen["meetings"])
+        seen["meetings"] = tuple((k, a, c, boost(v), lab) for k, a, c, v, lab in seen["meetings"])
+        for m in seen["meetings"]:
+            modem.mark(m[4], self.y)
         return seen
 
 

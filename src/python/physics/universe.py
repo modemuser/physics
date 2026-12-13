@@ -44,9 +44,13 @@ class Universe:
         return self.machine.t
 
     def run(self, ticks: int) -> int:
-        """The game loop: tick the machine; whole ticks only, forward or back (the machine runs both ways). Returns the
-        tick now."""
+        """The game loop: tick the machine; whole ticks only, forward or back. The machine runs both ways; the universe
+        does not run back past a meeting an observer has marked (the mark is only added, run 2417): asked to, it
+        refuses (ValueError) and stays where it is. Returns the tick now."""
         assert isinstance(ticks, int)
+        last = self.modem.last_mark()
+        if ticks < 0 and last is not None and self.now + ticks < last:
+            raise ValueError(f"tick {self.now + ticks} is before a marked meeting (tick {last}): a mark is not undone")
         if ticks >= 0:
             self.machine.step(ticks)
         else:

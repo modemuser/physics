@@ -40,7 +40,7 @@ Marks: ■ proven, ▣ computed, ▤ by-hand, ◆ adopted, ◇ put-in, ○ open,
 | [Spine chapter: Quantum mechanics: the walk](#sp_13) | 53 | 110 | 2 |  |  | 5 |  |  |  |  | 170 | 3 |
 | [Spine chapter: Electromagnetism and light](#sp_14) | 9 | 24 | 2 |  |  | 1 |  |  |  |  | 36 | 2 |
 | [Spine chapter: Gravitation](#sp_15) | 75 | 139 | 10 |  |  | 6 |  | 1 |  |  | 231 | 13 |
-| [Spine chapter: Atomic and nuclear physics](#sp_16) | 2 | 211 | 2 |  |  | 2 |  |  | 1 |  | 218 | 4 |
+| [Spine chapter: Atomic and nuclear physics](#sp_16) | 2 | 212 | 2 |  |  | 2 |  |  | 1 |  | 219 | 4 |
 | [Spine chapter: Particle physics: the masses](#sp_17) | 27 | 119 |  |  | 1 | 5 |  | 4 | 1 |  | 157 |  |
 | [Spine chapter: Thermodynamics](#sp_18) | 12 | 17 | 3 |  |  |  |  |  |  |  | 32 |  |
 | [Spine chapter: Cosmology: the world as a whole](#sp_19) | 4 | 13 | 3 |  |  |  |  |  | 1 |  | 21 | 2 |
@@ -67,7 +67,7 @@ Marks: ■ proven, ▣ computed, ▤ by-hand, ◆ adopted, ◇ put-in, ○ open,
 | [What is put in: E8, the order of nodes, the tower's readings](#putin) | 3 | 4 |  | 2 | 32 | 4 | 59 |  |  | 3 | 107 | 3 |
 | [Pictures, in his words](#pictures) | 2 | 3 |  |  |  | 12 |  |  |  |  | 17 |  |
 
-Worked cases in all: 193 of 2021 results.
+Worked cases in all: 193 of 2022 results.
 
 ## Headlines
 
@@ -4473,6 +4473,7 @@ b-Gb against the chart by region (mean, signed): N or Z = 50 2.70 (+2.70) -> 2.2
 - ▣ `CRY-NEW-172` **He-4 was not converged in the box of 12: 29.38, 30.38, 30.43 MeV (no light) at R2 = 12, 14, 16; with the light about 29.7 MeV, over-bound by about 5 per cent, not 1.2 (CRY-NEW-156); the densest nucleus over-binds most, as a pull without a short-range core would.** Computed (run 2385; matter.few_body.gain at x_4 = (7/8)(30.131/36)). Shells R2 = 6 to 16: 25.45, 27.52, 29.12, 29.38, 30.38, 30.43 MeV without light; light at R2 = 12 is 0.73 MeV. — runs 2385 *Open: Whether run 2330's core (vector minus scalar from one coupling) brings He-4 down while d and t barely move.*
 - ▣ `CRY-NEW-173` **The walk's Tjon line misses the measured triton and helium-4: varying the strength alone, B(He-4) = 2.6 B(t) + 8 MeV near the triton, 30.1 MeV at the measured triton (+6 per cent); no strength (7/8, 1 or between) fixes both, so the pull's shape (neighbours only, one raster unit) is what is off.** Computed (run 2386; matter.few_body gain and mean_inverse_distance; d at R2 = 400, t at 50, He-4 at 16 with light). x_d = 0.80, 0.85, 7/8, 0.95, 1: d 1.063, 1.784, 2.196, 3.603, 4.665; t 4.425, 6.967, 8.334, 12.776, 15.986; He-4 19.288, 26.131, 29.711, 41.113, 49.257 MeV. Measured 2.225, 8.482, 28.296. — runs 2386 *Open: What shape of pull the structure gives (range beyond neighbours, a core, the unit u); whether x_d = 1 holds once the shape is right.*
 - ▣ `CRY-NEW-174` **No three-body term from the slots (the shortfall is exactly 15.4758 w per pair in t and He-4); the walk's Tjon line meets the measured triton and helium-4 when kappa = m c^2/30 (one over the day, not 24): with the triton set, He-4 28.380 MeV (+0.3%), the deuteron 2.323 (+4.4%), He-3 7.889 (+2.2%).** Computed (run 2387; seesaws.ground_pull; few_body gain and mean_inverse_distance). Shortfall of the many-body day split against its pairs at their best: 46.43 w (A = 3), 92.86 w (A = 4), 15.4758 per pair in both. Rescaling run 2386's curve: it meets the measured pair at kappa = m c^2/30.72. Direct at kappa = m c^2/30 (u = 3 sqrt5 hbar/(m c), light unit 1.0214 MeV), x_d = 0.91431 set by the triton: d 2.323, He-3 7.889, He-4 28.380 MeV. — runs 2387 *Open: kappa = m c^2/30 and x_d near 32/35 are readings formed after the numbers; the triton is set by its measured value; He-3 over-bound (the light weaker at the larger unit) and the deuteron 4.4 per cent over.*
+- ▣ `CRY-NEW-175` **At kappa = m c^2/ℸ the deuteron sets x_d = 0.9078 and the triton s = 0.239; He-3 and He-4 see only x = x_d s-share (fixed by the triton): He-3 7.889 (+2.2%), He-4 28.380 (+0.3%); x_d = 1 moves the deuteron alone, to 3.73 MeV.** Computed (run 2388; few_body, seesaws.pull_per_pair under config.override). x_d = 0.907775 by d = 2.2246; s = 0.238989 by t = 8.482 (share 0.843001); He-3 7.889, He-4 28.380 MeV. At x_d = 1 the triton keeps x = 0.76526 with s = 0.3947, and the deuteron is 3.732 MeV. — runs 2388 *Open: x_d and s are set by the deuteron and the triton; neither lands on a small fraction; He-3 over-bound (the light at the unit 3 sqrt5 hbar/(m c)).*
 
 <a id="sp_17"></a>
 ## Spine chapter: Particle physics: the masses

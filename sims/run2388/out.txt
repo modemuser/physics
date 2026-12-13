@@ -1,0 +1,3 @@
+kappa = m c^2/30 = 31.297 MeV; x_d = 0.907775 (deuteron 2.2246), s = 0.238989 (triton 8.482), share 0.843001
+predicted: He-3 7.889 (7.718, +2.21%)  He-4 28.380 (28.296, +0.30%)
+x_d = 1: deuteron 3.732 MeV (2.2246); s 0.3947; t, He-3, He-4 unchanged (x = 0.76526)

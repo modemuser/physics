@@ -1,0 +1,16 @@
+SCAN L=80  e_1s=-0.046918  a=2.4048  Ha=0.093836  eV/net=289.987
+  shift=(7, 7, 3)     R=4.301 a  ang=173.79  bind=+0.019157 net  +5.5552 eV  +128.105 kcal/mol  |EA-EB|=1.8e-15  it= 59  40.8s
+  shift=(8, 8, 2)     R=4.777 a  ang=174.79  bind=+0.009993 net  +2.8978 eV  +66.824 kcal/mol  |EA-EB|=1.2e-14  it= 51  37.8s
+  shift=(8, 8, 4)     R=4.990 a  ang=170.27  bind=+0.007416 net  +2.1505 eV  +49.591 kcal/mol  |EA-EB|=5.3e-15  it= 47  35.5s
+  shift=(9, 9, 1)     R=5.309 a  ang=166.74  bind=+0.004867 net  +1.4114 eV  +32.548 kcal/mol  |EA-EB|=1.8e-15  it= 45  35.9s
+  shift=(9, 9, 3)     R=5.438 a  ang=180.00  bind=+0.004104 net  +1.1900 eV  +27.441 kcal/mol  |EA-EB|=2.0e-13  it= 42  34.5s
+  shift=(8, 10, 4)    R=5.579 a  ang=169.14  bind=+0.003499 net  +1.0147 eV  +23.399 kcal/mol  |EA-EB|=0.0e+00  it= 42  33.9s
+  shift=(9, 9, 5)     R=5.686 a  ang=168.02  bind=+0.002865 net  +0.8307 eV  +19.158 kcal/mol  |EA-EB|=4.8e-14  it= 39  32.5s
+  shift=(10, 10, 2)   R=5.939 a  ang=172.51  bind=+0.002109 net  +0.6116 eV  +14.104 kcal/mol  |EA-EB|=2.7e-14  it= 38  32.8s
+  shift=(10, 10, 4)   R=6.111 a  ang=176.40  bind=+0.001656 net  +0.4802 eV  +11.074 kcal/mol  |EA-EB|=3.6e-15  it= 36  31.8s
+  shift=(11, 11, 3)   R=6.588 a  ang=176.76  bind=+0.000885 net  +0.2566 eV  +5.916 kcal/mol  |EA-EB|=1.8e-15  it= 32  29.6s
+  shift=(12, 12, 4)   R=7.250 a  ang=180.00  bind=+0.000363 net  +0.1053 eV  +2.429 kcal/mol  |EA-EB|=4.1e-14  it= 28  28.7s
+  shift=(15, 15, 5)   R=9.063 a  ang=180.00  bind=+0.000026 net  +0.0075 eV  +0.174 kcal/mol  |EA-EB|=3.6e-15  it= 20  25.9s
+BEST shift=(15, 15, 5)  R=9.063 a  bind=+0.0075 eV
+CTRL bent shift=(9, 9, 3)  ang=126.62  bind=+0.8874 eV  (vs linear +1.1900 eV, diff=-0.3026 eV)  33.7s
+CTRL bent shift=(15, 15, 5)  ang=133.84  bind=+0.0045 eV  (vs linear +0.0075 eV, diff=-0.0030 eV)  25.6s

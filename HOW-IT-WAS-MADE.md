@@ -62,15 +62,29 @@ The second is the zoom. The machines can work through every detail, and that is 
 someone has to step back and ask what we actually want, and there are several levels of stepping back. They had to be
 told to zoom out.
 
-The third, the steering wheel, was something else again: a geometric view. I see shapes, literally, in my mind. Often
-I cannot say where they come from. I would tell the machines that I see a structure there, or that I have a hunch: the
-lens is missing from the screen; we see the average of the layers; we all face the same wall, so the direction comes
-for free. These were simple shapes, not calculations, and they turned out to be right far more often than I would
-expect by chance. Maybe that is no accident. The structure underneath is geometry (E8, its projections, the golden
-ratio, old maps like Mercator's), and there are only a few simple shapes it can take, so a mind that sees shapes is
-searching where the answers are. The machines turned each hunch into mathematics and tested it; the hunch chose where
-to look. When the work is done I will go back through the logs and count how many of my hunches held, the misses
-included.
+The third, the steering wheel, was something else again: a geometric view. I see shapes, literally, in my mind, and
+often I cannot say where they come from. Some are simple: triangles, squares, rings that click round. Some are less
+simple. I kept seeing tetrahedra, and sometimes two of them, the same tetrahedron twice, one turned a little against
+the other. Only later did I learn that this is a strong sign of a quaternion, and quaternions run through the whole
+framework. I also see what I call the in-between values: not the points of a lattice but the places between them, a
+turn that stops at an eighth instead of a quarter, where a 1/√2 appears. To me they are gradients, the smooth part
+between the whole numbers, and they turned out to be exactly where the observer's side of the world lives.
+
+Other shapes are not geometric at all, and yet they are shapes. When we went looking for the strong force, I could not
+have drawn it, but I could feel its outline: something that holds near and lets go far, while the charge pushes
+outward, and the two find a balance. I see that the way I see a tetrahedron, as a form that a calculation either fits
+or does not. I would tell the machines that I see a structure there, or that I have a hunch: the lens is missing from
+the screen; we see the average of the layers; we all face the same wall, so the direction comes for free. These were
+simple shapes, not calculations, and they turned out to be right far more often than I would expect by chance.
+
+Maybe that is no accident. The structure underneath is geometry (E8, its projections, the golden ratio, old maps like
+Mercator's), and there are only a few simple shapes it can take, so a mind that sees shapes is searching where the
+answers are. And the machines, I came to think, work in shapes too, in their own way. Inside them every idea is a
+direction in a space of very many dimensions, and two things that are alike but slightly turned are two directions at a
+small angle. When I said "I see a shape here," they could look for where in E8 something has that shape, and the
+calculation said whether it really does. That may be why we worked so well together: I brought the shape, they found
+where it lives, and the computation decided. When the work is done I will go back through the logs and count how many
+of my hunches held, the misses included.
 
 People call this kind of pairing a centaur, a human head on a machine's body, and for someone with broad, shallow
 knowledge it works remarkably well.
@@ -88,7 +102,7 @@ wrong with it? The structure, or the way it had been used?
 So I kept climbing. What is E9, then? E10? I was free to ask because physics did not hold me down. A physicist taking
 one more step asks at once what it does to the universe: one more dimension, and what would that mean? I never asked
 that. Dimensions did not frighten me; I had always pictured the fields as one large object with many dimensions, and in
-a way that is right, for at every point of our space-time there is an E8 at right angles to it. I climbed without fear
+a way that is right, for at every point of our space-time there is an E8 at right angles to it. Only late did I notice that this is the shape string theory has too, the one I had read about as a teenager in *The Elegant Universe*: a small curled-up space at every point, whose shape decides the particles. Theirs comes in some 10^500 variants that someone has to choose among; mine built itself, one plain question about the mathematics at a time, and it is E8, which has no variants at all. I climbed without fear
 of heights, far past E8, until I found where the ladder stops behaving, where our own place on it is, and where the
 building blocks of our world sit. My naivety and my training as an engineer together made moves that felt natural to
 me, and that many physicists would find unphysical and not worth the bother.

@@ -20,7 +20,7 @@ How to write:
 - Names in the papers: the tick ℵ (\aleph), the day ℸ = 30 (\daleth), the body ℶ = 4ℸ = 120 (\beth), four frames; a
   frame is what a day leaves (one holon ρ); the hour is a word, written ℸ/3, no symbol. χ is a chronon. Say the modem,
   modulation, demodulation, projection.
-- Never in the papers: the words tower, gate, NOR, NAND, night, hook, core paper; any person's name for the
+- Never in the papers: the words listed in tools/check_forbidden.py; any person's name for the researchers; quotes of anyone; names of AI tools; file paths outside the repo. Measured values may be cited as targets.
   researchers; quotes of anyone; names of AI tools; file paths outside the repo. Measured values may be cited as targets.
 - If a file is marked \fromspine and you rewrite it through, delete the mark.
 

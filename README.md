@@ -1,4 +1,8 @@
-# The Exceptional Universe
+# Physics, Generated
+
+*Effective theories from one symmetry to the standard model, nuclei and atoms, with quanta in spacetime: laws as tests, proven in Lean.*
+
+The symmetry is $E_8$; the papers that tell the whole line are *The Exceptional Universe*.
 
 **Particles from $E_8$, spacetime from $E_{12}$, and gravity and the quantum from $E_9$, the modem between them.**
 

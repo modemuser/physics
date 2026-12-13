@@ -54,6 +54,13 @@ def test_light_between_the_protons_of_helium_3() -> None:
     assert abs(F.gain(3, x[3], 32) * kappa - light - 7.700) < 0.005
 
 
+def test_scattering_lengths() -> None:
+    """run 2370: at the deuteron's pull x = 0.88 the scattering length is 4.301 u (5.45 fm with u = 1.267 fm; measured
+    5.42); the open threshold, where 1/a crosses zero, lies between x = 0.64 and 0.66 (not the ball's 0.707)"""
+    assert abs(F.scattering_length(0.88, 400) - 4.301) < 0.002
+    assert F.scattering_length(0.64, 400) < 0 < F.scattering_length(0.66, 400)
+
+
 def test_electrons_cannot_merge() -> None:
     """run 2360: deuterium (a place and an electron) on 13 places, kernels free: B by kappa 3.0759, 2.8495, 2.6283;
     with mu = 1/2 on the neutrino part and the rest and the electron 1836 times lighter: 1.0984, 0.7454"""
@@ -65,7 +72,8 @@ def test_electrons_cannot_merge() -> None:
 def main() -> int:
     for t in (test_two_nucleons_bind_above_the_threshold, test_the_walk_is_the_free_spread,
               test_light_nuclei_with_the_day_and_w_layer, test_light_nuclei_with_su4_exact, test_light_nuclei_with_a_quarter_of_the_spin_split,
-              test_light_between_the_protons_of_helium_3, test_electrons_cannot_merge):
+              test_light_between_the_protons_of_helium_3, test_scattering_lengths,
+              test_electrons_cannot_merge):
         t()
         print(f"ok {t.__name__}", flush=True)
     return 0

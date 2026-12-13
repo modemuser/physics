@@ -257,3 +257,38 @@ def binding(sites: list, kinds: str, kappa: float, mass_ratio: float, mu: tuple[
             low = np.linalg.eigvalsh(H.toarray())[0] if H.shape[0] <= 400 else sla.eigsh(H, k=1, which="SA", tol=1e-8)[0][0]
         best = max(best, sum(_own(r) for r in roots) + kappa * e1 * (len(kinds) - ne + mass_ratio * ne) - low)
     return float(best)
+
+
+# ---------------------------------------------------------------- two nucleons at zero energy (run 2370)
+
+def scattering_length(x: float, R2: int = 900, window: tuple[float, float] = (0.35, 0.7)) -> float:
+    """the scattering length a (units of u) of two nucleons pulled by x on neighbouring places: the zero-energy solution of
+    2 (1 - Hop/12) psi - x [neighbours] psi = 0 (no two on one place), psi = 1 beyond the ball |r|^2 <= R2, fitted to
+    A + B/r on the shell window x R; a = -B/A"""
+    pts = ball(R2)
+    ix = {p: i for i, p in enumerate(pts)}
+    rows, cols, vals = [], [], []
+    rhs = np.zeros(len(pts))
+    for i, p in enumerate(pts):
+        r2 = sum(c * c for c in p)
+        rows.append(i); cols.append(i); vals.append(2.0 - (x if r2 == 2 else 0.0))
+        for d in NB:
+            q = (p[0] + d[0], p[1] + d[1], p[2] + d[2])
+            if q == (0, 0, 0):
+                continue
+            if q in ix:
+                rows.append(i); cols.append(ix[q]); vals.append(-2.0 / len(NB))
+            else:
+                rhs[i] += 2.0 / len(NB)
+    psi = sla.spsolve(sp.csr_matrix((vals, (rows, cols)), shape=(len(pts), len(pts))), rhs)
+    r = np.sqrt([sum(c * c for c in p) for p in pts])
+    R = np.sqrt(R2)
+    sel = (r > window[0] * R) & (r < window[1] * R)
+    A, B = np.linalg.lstsq(np.vstack([np.ones(sel.sum()), 1 / r[sel]]).T, psi[sel], rcond=None)[0]
+    return float(-B / A)
+
+
+def rms_distance(A: int, x: float, R2: int) -> float:
+    """sqrt <|r_ij|^2> over pairs in the ground state, units of u"""
+    _, v = ground(A, x, R2)
+    return float(np.sqrt((v ** 2) @ (1 / inverse_distances(A, R2) ** 2).mean(axis=1)))

@@ -519,12 +519,14 @@
    "CRY-436",
    "CRY-624",
    "CRY-837",
-   "CRY-840"
+   "CRY-840",
+   "CRY-NEW-64"
   ],
   "runs": [
-   1669
+   1669,
+   2275
   ],
-  "note": "Reached: sin^2 theta_W = 3/8 and k_Y = 5/3 at unification (CRY-436, CRY-624, Lean; a coupling read as a length). Missing: the running to 0.231 (with the standard model's fields alone it is 0.2076 at one loop, the desert's failure, CRY-837; an induced coupling is excluded, CRY-840), a unification scale and the proton lifetime."
+  "note": "Reached: sin^2 theta_W = 3/8 and k_Y = 5/3 at unification (CRY-436, CRY-624, Lean; a coupling read as a length). Missing: the running to 0.231 (with the standard model's fields alone it is 0.2076 at one loop, the desert's failure, CRY-837; an induced coupling is excluded, CRY-840), a unification scale and the proton lifetime. 13 Dec: the 3/8 comes again from the charge written as five chronon pairs and the W pair, squared parts 5/6 and 1/2 (CRY-NEW-64, exact on all 240 roots; the labelling written as pairs of roots). The state stays in part: the running to 0.231, a unification scale and a proton lifetime are still missing."
  },
  {
   "id": "H-021",
@@ -614,7 +616,9 @@
    "CRY-725",
    "CRY-728",
    "CRY-784",
-   "CRY-843"
+   "CRY-843",
+   "CRY-NEW-161",
+   "CRY-NEW-163"
   ],
   "runs": [
    1665,
@@ -640,9 +644,11 @@
    1728,
    1742,
    1745,
-   1747
+   1747,
+   2375,
+   2377
   ],
-  "note": "Stays: Koide's Q is carved out as H-089 (filled); what is left is Brannen's phase, and 2/9 is put in (CRY-708 gives 2/9 as a product of shares, not as the phase; CRY-784: no eigenphase equals 2/9). New with the 2026 tau: with the amplitude free the masses give delta = 2/9 + (2.5 +- 6.3)e-6; with the amplitude exactly sqrt2 the muon ratio puts delta 1.75e-7 below 2/9, some 440 of its standard deviations (CRY-843), as Brannen 2006 already noted. Pole against running masses is not decided."
+  "note": "Stays: Koide's Q is carved out as H-089 (filled); what is left is Brannen's phase, and 2/9 is put in (CRY-708 gives 2/9 as a product of shares, not as the phase; CRY-784: no eigenphase equals 2/9). New with the 2026 tau: with the amplitude free the masses give delta = 2/9 + (2.5 +- 6.3)e-6; with the amplitude exactly sqrt2 the muon ratio puts delta 1.75e-7 below 2/9, some 440 of its standard deviations (CRY-843), as Brannen 2006 already noted. Pole against running masses is not decided. 13 Dec: Koide's places with Brannen's phase 2/9 are used as published inputs for the leptons' share of the screening that carries 1/128 to 137.036 (CRY-NEW-161, 163); they reproduce ln(m_mu/m_e) = 5.3316 and ln(m_tau/m_mu) = 2.8225 against 5.3316 and 2.8224, but the phase is put in, so the state is unchanged."
  },
  {
   "id": "H-023",
@@ -2891,14 +2897,19 @@
   "records": [
    "CRY-1949",
    "CRY-1950",
-   "CRY-1982"
+   "CRY-1982",
+   "CRY-NEW-146",
+   "CRY-NEW-186",
+   "CRY-NEW-187"
   ],
   "runs": [
    2183,
-   2190
+   2190,
+   2362,
+   2398
   ],
   "cost": "a day",
-  "note": "Run 2183. Inside E8 (any sl(2) commuting with the standard model): not reached, the measured J is the only J for 0 of 14 and whole / half-whole is wrong somewhere in every class. With two put-ins (spin 1/2 per nucleon root across the modem; the pairing rule): whole / half-whole 14 of 14, J and parity 10 of 14; missing Li-7, Be-9 (3/2-), B-10 (3+), O-17 (5/2+). If two put-ins are too many for \"part\", the state is hollow. Run 2190 (9 Dec): with the scalar sign of spin-orbit from the walk (CRY-1978: j = l + 1/2 below j = l - 1/2) and the l-shells s, p, d put in, J-parity 13 of 14 (was 10): Li-7 3/2-, Be-9 3/2-, O-17 5/2+ now right, nothing lost; the opposite order gives 11. B-10 (3+) is still missed; a coupling rule fitted to B-10 alone gives 14 of 14 and is not counted as reached."
+  "note": "Run 2183. Inside E8 (any sl(2) commuting with the standard model): not reached, the measured J is the only J for 0 of 14 and whole / half-whole is wrong somewhere in every class. With two put-ins (spin 1/2 per nucleon root across the modem; the pairing rule): whole / half-whole 14 of 14, J and parity 10 of 14; missing Li-7, Be-9 (3/2-), B-10 (3+), O-17 (5/2+). If two put-ins are too many for \"part\", the state is hollow. Run 2190 (9 Dec): with the scalar sign of spin-orbit from the walk (CRY-1978: j = l + 1/2 below j = l - 1/2) and the l-shells s, p, d put in, J-parity 13 of 14 (was 10): Li-7 3/2-, Be-9 3/2-, O-17 5/2+ now right, nothing lost; the opposite order gives 11. B-10 (3+) is still missed; a coupling rule fitted to B-10 alone gives 14 of 14 and is not counted as reached. 13 Dec: with spin brought in through the event of two (put in) the day's pull gives the deuteron, triton, helium-3 and helium-4 their measured ground spins 1, 1/2, 1/2, 0 (CRY-NEW-146); the deuteron crystal gives 1, 0, 1, 0 for d, He-4, Li-6, Be-8 and 1/2 for lithium-7 against its measured 3/2- (orbital motion is not in the machine) (CRY-NEW-186, 187). State unchanged."
  },
  {
   "id": "H-123",
@@ -3481,5 +3492,144 @@
    1927
   ],
   "note": "Listed 11 Dec 2026 with the lead CRY-2095: the overlap of the other 69 stages gives 16/3 = 5.33, 0.5 sigma from the measured ratio, with a weight chosen after others had missed (CRY-1518) and the earlier failures of other worlds as dark matter (CRY-930, CRY-931, CRY-936, CRY-941) partly unanswered. Not filled: the weight and the reading are not forced."
+ },
+ {
+  "id": "H-148",
+  "name": "Wigner's SU(4) supermultiplets: spins of the light nuclei, the closure at mass five, saturation",
+  "tier": 2,
+  "source": "E. Wigner, 'On the consequences of the symmetry of the nuclear Hamiltonian on the spectroscopy of nuclei', Phys. Rev. 51, 106 (1937); P. Franzini and L. A. Radicati, Phys. Lett. 6, 322 (1963) (both from memory, not opened; named by the referee's read of 13 Dec).",
+  "statement": "If the force between nucleons does not depend on spin and isospin, SU(4) of spin and isospin is a symmetry and the light nuclei fall into supermultiplets: the s-shell holds four nucleons in the [4] quartet (helium-4 closed, spin 0), so the binding stops at mass five; the ground states of the light N = Z nuclei lie in the most symmetric supermultiplets allowed, with alternating spins; a closed supermultiplet traces out the spin-isospin exchange, so closed units barely pull on one another (saturation).",
+  "test": "From the pull between nucleon roots alone: whether it is SU(4) symmetric (exactly or in the mean); the ground spins of the deuteron, helium-4, lithium-6, lithium-7 and beryllium-8; the gain of a fifth nucleon on helium-4; the pull between two closed units.",
+  "cost": "a day",
+  "source_status": "memory",
+  "cites": [],
+  "state": "part",
+  "note": "Listed 13 Dec, after the test. In part: on the model's touching pull, exactly, the spins 1, 0, 1, 0 of the deuteron, helium-4, lithium-6 and beryllium-8 and 1/2 for lithium-7, with mirrors equal (CRY-NEW-186, 187); the day's pull is SU(4) symmetric in the mean of its s-wave channels (30 w for every slot relation) and exactly on one slot, the deuteron's disjoint triplet being stronger (54 w) (CRY-NEW-148); a linked deuteron and the W span an A3, the shape of SU(4), whose third SU(2) is not spin (a reading, CRY-NEW-149); in the direct term two closed helium-4 units pull 3/4 w a touching pair against 30.1 inside (CRY-NEW-185); helium-4 closes as a drop, a fifth nucleon gaining 12.4 w against 91.6 for the fourth (CRY-NEW-187). Written on it: spin enters through the event of two, put in (CRY-2006); the exchange's sign by unitarity, by hand. Missing: the unbinding at mass five (the walk's kinetic cost), the exchange term between closed units, lithium-6's isospin, lithium-7's measured 3/2- (orbital motion).",
+  "records": [
+   "CRY-NEW-145",
+   "CRY-NEW-146",
+   "CRY-NEW-148",
+   "CRY-NEW-149",
+   "CRY-NEW-150",
+   "CRY-NEW-185",
+   "CRY-NEW-186",
+   "CRY-NEW-187"
+  ],
+  "runs": [
+   2361,
+   2362,
+   2364,
+   2365,
+   2366,
+   2397,
+   2398
+  ]
+ },
+ {
+  "id": "H-149",
+  "name": "The Tjon line: triton and helium-4 bindings move together",
+  "tier": 2,
+  "source": "J. A. Tjon, 'Bound states of 4He with local interactions', Phys. Lett. B 56, 217 (1975) (from memory, not opened; named by the referee's read of 13 Dec).",
+  "statement": "Computed with different realistic forces between two nucleons, the binding energies of the triton and of helium-4 lie close to one straight line; the measured pair lies near that line, so a force that fixes the triton fixes helium-4 roughly (textbook, from memory).",
+  "test": "Vary the strength of the pull on the raster walk alone and see whether the triton and helium-4 move along one line, and where the measured pair falls on it.",
+  "cost": "hours",
+  "source_status": "memory",
+  "cites": [],
+  "state": "part",
+  "note": "Listed 13 Dec, after the test. In part: varying the strength alone, the walk's nuclei move on one line, B(He-4) = 2.6 B(t) + 8 MeV near the triton, giving helium-4 30.1 MeV (+6 per cent) at the measured triton (CRY-NEW-173); rescaled, the line meets the measured triton and helium-4 at kappa = m c^2/30.72, which was then read as m c^2/30 (CRY-NEW-174, 175), so helium-4 became an input. The published line's slope and offset are not compared (the source was not opened).",
+  "records": [
+   "CRY-NEW-173",
+   "CRY-NEW-174",
+   "CRY-NEW-175"
+  ],
+  "runs": [
+   2386,
+   2387,
+   2388
+  ]
+ },
+ {
+  "id": "H-150",
+  "name": "One-loop vacuum polarisation: the running of the fine-structure constant",
+  "tier": 2,
+  "source": "E. A. Uehling, 'Polarization effects in the positron theory', Phys. Rev. 48, 55 (1935); the textbook running, Peskin and Schroeder (1995) (from memory; neither opened for this entry).",
+  "statement": "Charged pairs of the vacuum screen the charge: at one loop each charged fermion lowers 1/alpha by (1/3 pi) N_c Q^2 (ln(s/m^2) - 5/3) far above its threshold, carrying 1/alpha from 137.036 at zero energy to about 128 at the Z, the hadrons' part taken from data.",
+  "test": "Carry the machine's value of 1/alpha_em at its own scale to zero energy with the weights and places taken from the structure and nothing solved from the target.",
+  "cost": "hours",
+  "source_status": "memory",
+  "cites": [
+   "uehling1935",
+   "peskin1995"
+  ],
+  "state": "part",
+  "note": "Listed 13 Dec, after the test. In part: the standard one-loop running is carried in the package (borrowed, not derived) and gives 1/alpha(M_Z) = 128.956 on-shell from measured masses (CRY-NEW-160); its weights are counted on the roots, sum Q^2 = 16/3 a family (CRY-NEW-161); with the leptons at Koide's places with Brannen's 2/9, the five lighter quarks at m_N/3 (a reading tuned against Delta alpha_had = 0.0276) and the top measured, 1/128 reaches 137.036 at E_h = 185 GeV (CRY-NEW-162, 163). E_h is solved from 137.036, so this is a consistency, not a prediction; the route cannot do better than about 1e-4.",
+  "records": [
+   "CRY-NEW-160",
+   "CRY-NEW-161",
+   "CRY-NEW-162",
+   "CRY-NEW-163"
+  ],
+  "runs": [
+   2374,
+   2375,
+   2376,
+   2377
+  ]
+ },
+ {
+  "id": "H-151",
+  "name": "Lehmer's number at E10 and Salem numbers up to the plastic number",
+  "tier": 2,
+  "source": "C. T. McMullen, 'Coxeter groups, Salem numbers and the Hilbert metric', Publ. Math. IHES 95, 151 (2002) (listing checked; content from memory, not opened).",
+  "statement": "The Coxeter element of E10 has spectral radius Lehmer's number, 1.17628..., the smallest known Salem number; the spectral radii of the Coxeter elements of E_n for n >= 10 are Salem numbers rising towards the plastic number 1.32472..., the real root of x^3 = x + 1.",
+  "test": "From the framework's Cartan matrices of E_n compute the characteristic polynomial and the spectral radius of the product of the n reflections, n = 10 to 20 and beyond.",
+  "cost": "minutes",
+  "source_status": "memory",
+  "cites": [
+   "mcmullen2002"
+  ],
+  "state": "filled",
+  "note": "Listed 13 Dec, after the test. Filled: E10's matrix satisfies Lehmer's polynomial with its real root in (1.17628, 1.17629) (Lean, CRY-265); for n = 9 to 16 the turn's characteristic polynomial is P_n, governed by x^3 - x - 1 (Lean, CRY-1211); the radii 1.1762808, 1.2303914, 1.2612310, ... to 1.3084090 at E16 and their rise towards the plastic number (CRY-330, CRY-1170, CRY-NEW-58, computed). Written on it: the Salem property of each radius is not checked here.",
+  "records": [
+   "CRY-265",
+   "CRY-1211",
+   "CRY-330",
+   "CRY-1170",
+   "CRY-NEW-58"
+  ],
+  "runs": [
+   1404,
+   1542,
+   1877,
+   2273
+  ]
+ },
+ {
+  "id": "H-152",
+  "name": "The E8 to A4 cut-and-project quasicrystal: ten-fold order with inflation by the golden ratio",
+  "tier": 3,
+  "source": "V. Elser and N. J. A. Sloane, 'A highly symmetric four-dimensional quasicrystal', J. Phys. A 20, 6161 (1987); R. V. Moody and J. Patera, 'Quasicrystals and icosians', J. Phys. A 26, 2829 (1993) (listings checked); M. Baake, P. Kramer, M. Schlottmann and D. Zeidler (1990) and M. Baake and U. Grimm, Aperiodic Order (2013) (from memory). Named by the referee's read of 13 Dec.",
+  "statement": "Cut and project from E8, and from the root lattice A4, give aperiodic point sets with five- and ten-fold symmetry, sharp diffraction and inflation by the golden ratio; Elser and Sloane project E8 to four dimensions with icosahedral symmetry, and the A4 cut gives planar ten-fold patterns.",
+  "test": "Project E8 onto the tick's five-fold plane through a window; check aperiodicity, ten-fold symmetry, inflation by phi, the diffraction and the window's shape against the published construction.",
+  "cost": "hours",
+  "source_status": "memory",
+  "cites": [
+   "elser1987",
+   "moody1993"
+  ],
+  "state": "part",
+  "note": "Listed 13 Dec, after the test. In part: on the tick's 72-degree plane E8 splits over A4 + A4 and the cut is an aperiodic ten-fold pattern with inflation by phi, sharp rings in ratio phi and the golden cat map I + W + W^-1 (eigenvalues phi^(+-2)) (CRY-NEW-5, CRY-NEW-9, computed with spherical windows, a lead); the window the A4 Voronoi cell casts is a regular decagon (CRY-NEW-56); E8 as the icosians from the tick's clocks of five (CRY-NEW-125). Missing: the identity of the point set with the published construction (canonical window, the four-dimensional icosahedral projection) is not checked.",
+  "records": [
+   "CRY-NEW-5",
+   "CRY-NEW-9",
+   "CRY-NEW-56",
+   "CRY-NEW-125"
+  ],
+  "runs": [
+   2247,
+   2251,
+   2272,
+   2341
+  ]
  }
 ]

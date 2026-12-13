@@ -5,7 +5,7 @@ registry: no water or oxygen-molecule record; matter.molecule has H2+ and H2 on 
 dispersion, the found kernel (1/r from the four links' walks, law_coulomb_1_over_r) and the signs from the roots
 (light.exchange); matter.atom closes the many-electron atoms. Lead noted 13 Dec: water and pH (notes/claims-2026-12-13.md).
 ## Tested and why
-Asked: water into the code, then the hydrogen bond (a brief for Gemini): covalent and hydrogen bonds, chemistry.
+Asked: water into the code, then the hydrogen bond (a batch run): covalent and hydrogen bonds, chemistry.
 Water on the same net as H2: ten electrons in five doubly occupied orbitals, closed-shell Hartree-Fock (the Coulomb
 kernel and Pauli, both found laws; the orbitals' antisymmetry gives the exchange term), oxygen (+8) and two protons on
 net sites, the protons' repulsion by the same kernel. No pseudopotential: the net softens the kernel at its own scale

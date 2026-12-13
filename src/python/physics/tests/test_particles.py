@@ -170,6 +170,10 @@ def test_the_nucleons_own_light() -> None:
     from fractions import Fraction
     from physics.particles import hadrons as H
     assert H.own_light_pairs(H.UP, H.UP, H.DOWN) == 0 and H.own_light_pairs(H.UP, H.DOWN, H.DOWN) == Fraction(-1, 3)
+    # run 2381: the quark roots as places: like quarks one step apart, unlike two; proton - neutron = 1/(3 sqrt2)
+    import math
+    d = H.own_light_by_roots(H.UP, H.UP, H.DOWN) - H.own_light_by_roots(H.UP, H.DOWN, H.DOWN)
+    assert abs(d - 1 / (3 * math.sqrt(2))) < 1e-12
 
 
 if __name__ == "__main__":

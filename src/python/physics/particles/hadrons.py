@@ -69,3 +69,15 @@ def own_light_pairs(*flavours: Flavour) -> Fraction:
     neutron udd: the light makes the neutron lighter by a third of one pair's light; run 2380)"""
     from itertools import combinations
     return sum((a.charge * b.charge for a, b in combinations(baryon(*flavours), 2)), Fraction(0))
+
+
+def own_light_by_roots(*flavours: Flavour) -> float:
+    """sum over pairs of the baryon's quarks of Q_i Q_j / |a_i - a_j|, the quark roots as places on the raster (whose
+    neighbours sit at |r|^2 = 2, a root's length): in units of alpha hbar c / u. Like quarks have <a, b> = 1 (one step,
+    |a - b|^2 = 2), unlike quarks <a, b> = 0 (|a - b|^2 = 4); the unlike terms cancel between proton and neutron, so
+    proton - neutron = 1/(3 sqrt2) (run 2381)."""
+    import math
+    from itertools import combinations
+    from physics.e8 import inner
+    qs = baryon(*flavours)
+    return float(sum(a.charge * b.charge / math.sqrt(4 - 2 * inner(a.root, b.root)) for a, b in combinations(qs, 2)))

@@ -1,0 +1,4 @@
+proton uud  pairs (charges, <a,b>, |a-b|^2): [('2/3*2/3', 1, 2), ('2/3*-1/3', 0, 4), ('2/3*-1/3', 0, 4)]  own light +0.09205 alpha hbar c/u
+neutron udd  pairs (charges, <a,b>, |a-b|^2): [('2/3*-1/3', 0, 4), ('2/3*-1/3', 0, 4), ('-1/3*-1/3', 1, 2)]  own light -0.14365 alpha hbar c/u
+proton - neutron light = 0.235702 = 1/(3 sqrt2) = 0.235702; times alpha hbar c/u = 1.1419 MeV: 0.2692 MeV
+quark part = (m_n - m_p) + that = 1.5625 MeV

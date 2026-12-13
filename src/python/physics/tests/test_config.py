@@ -106,6 +106,33 @@ def test_every_module_using_borrowed_law_lists_it() -> None:
                 )
 
 
+def test_every_put_in_has_its_price() -> None:
+    """13 Dec: every put-in or given number carries a class (whole, rational, algebraic, modem, measured, switch); its
+    value matches the closed form claimed; every measured real names its machine number and the record of the modem's
+    gap; the machine's modules receive no modem or measured number. The count of measured reals is the score."""
+    import math
+    from fractions import Fraction
+    numeric = [s for s in config.DEFAULTS.values() if s.kind in ("put in", "given")]
+    for s in numeric:
+        assert s.name in config.PRICES, f"{s.name} has no price"
+    for name, c in config.PRICES.items():
+        s = config.DEFAULTS[name]
+        assert c.number in config.NUMBER_CLASSES, name
+        if c.number in ("whole", "rational"):
+            ok = isinstance(c.exact, (int, Fraction, tuple)) and (s.value == c.exact if not isinstance(c.exact, Fraction)
+                                                                  else abs(float(s.value) - float(c.exact)) == 0)
+            assert ok, f"{name}: {s.value!r} is not the {c.number} {c.exact!r}"
+            if isinstance(c.exact, tuple):
+                assert all(isinstance(v, int) for v in c.exact), name
+        if c.number in ("algebraic", "modem"):
+            assert math.isclose(s.value, c.exact, rel_tol=1e-15), f"{name}: {s.value} is not {c.form}"
+        if c.number == "measured":
+            assert c.machine is not None and c.record, f"{name}: a measured real must name its machine number and record"
+        if c.number in ("modem", "measured"):
+            assert not any(u.split(".")[0] in config.MACHINE_MODULES for u in s.used_by), f"{name} reaches the machine"
+    assert config.measured_reals() == ["alpha_em"]
+
+
 if __name__ == "__main__":
     for name in sorted(n for n in globals() if n.startswith("test_")):
         globals()[name]()

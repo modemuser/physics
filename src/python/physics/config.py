@@ -576,6 +576,70 @@ SETTINGS: dict[str, Setting] = copy.deepcopy(DEFAULTS)
 _ALIASES: dict[str, str] = {"base_field": "gravity_base_field"}
 
 
+# ---- the price list of numbers by storey (13 Dec) -------------------------------------------------------------------
+# A number's class says the lowest storey where it may be used:
+#   whole, rational  the machine (E8's roots carry whole numbers and halves; shares in the machine are rationals)
+#   algebraic        the machine too (sqrt5, hence phi, sits inside E8: the icosians)
+#   modem            E9: pi and e (full turns, Mercator's logarithms)
+#   measured         the screen only: a bare measured real, not allowed as an input; each is listed with the machine
+#                    number it is read as and the modem's gap. Their count is the score to drive to zero.
+#   switch           a choice of form, not a number
+NUMBER_CLASSES = ("whole", "rational", "algebraic", "modem", "measured", "switch")
+STOREY_OF_CLASS = {"whole": "machine", "rational": "machine", "algebraic": "machine", "modem": "modem",
+                   "measured": "screen", "switch": "-"}
+MACHINE_MODULES = ("e8", "machine")  # modules that may receive machine numbers only
+
+
+@dataclass(frozen=True)
+class NumberClass:
+    number: str              # one of NUMBER_CLASSES
+    exact: Any = None        # the closed form: an int or Fraction (whole, rational), a float expression (algebraic,
+                             # modem: checked numerically against the setting's value)
+    form: str = ""           # the closed form as written
+    machine: Any = None      # measured only: the machine number it is read as
+    record: str = ""         # measured only: where the modem's gap is worked out
+
+
+def _prices() -> dict[str, NumberClass]:
+    from fractions import Fraction as Fr
+    return {
+        "eps": NumberClass("whole", 1, "1 (the unit)"),
+        "k_B": NumberClass("whole", 1, "1 (the unit)"),
+        "mass_angle": NumberClass("modem", math.pi / 4, "pi/4"),
+        "a_B": NumberClass("whole", 4, "4"),
+        "g": NumberClass("modem", math.pi / 4, "pi/4"),
+        "alpha_em": NumberClass("measured", machine=Fr(1, 128), form="1/137.035999",
+                                record="CRY-NEW-158, CRY-NEW-159 (1/128 = alpha*omega/30 at the hinge; the modem's 9.036)"),
+        "mass_ratio_mp_me": NumberClass("modem", 6 * math.pi ** 5, "6 pi^5 = 6! V_10"),
+        "electric_coupling": NumberClass("modem", math.pi / 4, "pi/4"),
+        "shell_drop": NumberClass("rational", Fr(1, 2), "1/2"),
+        "reflection_order": NumberClass("whole", (4, 2, 3, 5, 1, 6, 7, 8, 0), "the nine reflections' order"),
+        "phase_window_radius_sq": NumberClass("whole", 2, "2"),
+        "cut_and_project_window": NumberClass("whole", 1, "1"),
+        "cut_and_project_radius": NumberClass("whole", 6, "6"),
+        "observer_depth": NumberClass("modem", math.log(2) / 2, "ln2/2"),
+        "boltzmann_day_period": NumberClass("whole", 30, "30"),
+        "raster_unit_in_compton": NumberClass("whole", 6, "6"),
+        "nucleon_spin_split": NumberClass("rational", Fr(1, 4), "1/4"),
+        "fk_alpha": NumberClass("rational", Fr(1, 4), "1/4"),
+        **{n: NumberClass("switch") for n in ("net_potential", "coulomb_attraction", "jaynes_1s_target", "place_order",
+                                               "observer_directions_continuous")},
+    }
+
+
+PRICES: dict[str, NumberClass] = _prices()
+
+
+def number_class(name: str) -> NumberClass:
+    """The price of a put-in or given setting: its number class and closed form (KeyError if it has none)."""
+    return PRICES[_canonical_name(name)]
+
+
+def measured_reals() -> list[str]:
+    """The bare measured reals still put in: the score to drive to zero."""
+    return [n for n, c in PRICES.items() if c.number == "measured"]
+
+
 def _canonical_name(name: str) -> str:
     return _ALIASES.get(name, name)
 
@@ -666,6 +730,15 @@ def ledger() -> str:
         lines.append(f"  - {s.name} ({s.value})")
         lines.append(f"      found_by: {s.found_by}")
         lines.append(f"      used_by : {', '.join(s.used_by)}")
+    lines.append("")
+    lines.append("Price list of put-in numbers (by class):")
+    for cls in NUMBER_CLASSES:
+        names = [n for n, c in PRICES.items() if c.number == cls]
+        lines.append(f"  {cls:10s} ({STOREY_OF_CLASS[cls]:7s}): {len(names):2d}  {', '.join(names)}")
+    for n in measured_reals():
+        c = PRICES[n]
+        lines.append(f"  measured {n}: read as {c.machine} through the modem ({c.record})")
+    lines.append(f"Score (measured reals put in): {len(measured_reals())}")
     return "\n".join(lines)
 
 

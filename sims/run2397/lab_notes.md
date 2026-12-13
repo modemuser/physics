@@ -45,3 +45,10 @@ then beryllium-8 and carbon-12 on it.
 ## Limits
 Frozen units (no polarisation); no exchange term; light between protons at random choice of two per unit;
 Monte Carlo 4000 samples a shift; best slots for the cross pull (worst halves it).
+## Addendum (13 Dec, asked: why helium, when it is the deuterons that crystallize?)
+Two deuteron units (slots of ground_pull(2, 1), b = 0 inside) on four distinct slots: seesaws.cross_pull(2, 1) gives
+the scalar part 0 w at best and -1.5 w at worst per touching cross pair. In a product of two deuterons the isospin
+term averages to zero (isospin 0) and the spin term multiplies by 1 + 4<s>.<s'> (2 aligned, 1 at m = 0, 0 anti), so
+whatever the spins, two frozen deuterons do not pull either. No frozen unit sticks by the direct term: what binds
+grains is exchange, nucleons shared between them. Helium-4's six relations (1,1,0,0,1,1) are two disjoint pairs and
+four cross pairs that share a place, pulling only because the state is shared: helium-4 is the first deuteron crystal.

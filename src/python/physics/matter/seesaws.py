@@ -238,3 +238,16 @@ def pull_per_pair(A: int, Z: int) -> float:
     from physics import config
     s = config.get("nucleon_spin_split")
     return 30 * (1 - s) + s * ground_pull(A, Z)[0]
+
+
+# ---------------------------------------------------------------- the force over a frame's four renderings (run 2369)
+
+def rendering_day_product(a: Root, b: Root, i: int) -> int:
+    """the day product of the i-th renderings C4^i a and C4^i b (machine.tick.generations): one link of the frame"""
+    from physics.machine.tick import generations
+    return day_product(generations(a)[i], generations(b)[i])
+
+
+def frame_day_product(a: Root, b: Root) -> Fraction:
+    """the day product averaged over the frame's four renderings (the four links, stack.frame)"""
+    return Fraction(sum(rendering_day_product(a, b, i) for i in range(4)), 4)

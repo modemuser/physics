@@ -40,7 +40,7 @@ Marks: ■ proven, ▣ computed, ▤ by-hand, ◆ adopted, ◇ put-in, ○ open,
 | [Spine chapter: Quantum mechanics: the walk](#sp_13) | 53 | 110 | 2 |  |  | 5 |  |  |  |  | 170 | 3 |
 | [Spine chapter: Electromagnetism and light](#sp_14) | 9 | 24 | 2 |  |  | 1 |  |  |  |  | 36 | 2 |
 | [Spine chapter: Gravitation](#sp_15) | 75 | 139 | 10 |  |  | 6 |  | 1 |  |  | 231 | 13 |
-| [Spine chapter: Atomic and nuclear physics](#sp_16) | 2 | 207 | 2 |  |  | 2 |  |  |  |  | 213 | 4 |
+| [Spine chapter: Atomic and nuclear physics](#sp_16) | 2 | 208 | 2 |  |  | 2 |  |  |  |  | 214 | 4 |
 | [Spine chapter: Particle physics: the masses](#sp_17) | 27 | 119 |  |  | 1 | 5 |  | 4 | 1 |  | 157 |  |
 | [Spine chapter: Thermodynamics](#sp_18) | 12 | 17 | 3 |  |  |  |  |  |  |  | 32 |  |
 | [Spine chapter: Cosmology: the world as a whole](#sp_19) | 4 | 13 | 3 |  |  |  |  |  | 1 |  | 21 | 2 |
@@ -67,7 +67,7 @@ Marks: ■ proven, ▣ computed, ▤ by-hand, ◆ adopted, ◇ put-in, ○ open,
 | [What is put in: E8, the order of nodes, the tower's readings](#putin) | 3 | 4 |  | 2 | 32 | 4 | 59 |  |  | 3 | 107 | 3 |
 | [Pictures, in his words](#pictures) | 2 | 3 |  |  |  | 12 |  |  |  |  | 17 |  |
 
-Worked cases in all: 193 of 2016 results.
+Worked cases in all: 193 of 2017 results.
 
 ## Headlines
 
@@ -4468,6 +4468,7 @@ b-Gb against the chart by region (mean, signed): N or Z = 50 2.70 (+2.70) -> 2.2
 - ▣ `CRY-NEW-167` **The quark roots place a nucleon's quarks: like quarks one raster step apart (<a,b> = 1), unlike two (<a,b> = 0); the unlike terms cancel, so the proton's own light exceeds the neutron's by alpha hbar c/(3 sqrt2 u) = 0.269 MeV, and the quark part of the neutron step is 1.5625 MeV.** Computed (run 2381; particles.hadrons.own_light_by_roots; test). hadrons.baryon(u, u, d): <uu> = 1, <ud> = 0, 0; (u, d, d): <ud> = 0, 0, <dd> = 1. With the roots as raster places (neighbours at |r|^2 = 2), sum Q_i Q_j / |a_i - a_j| = +0.09205 (proton), -0.14365 (neutron), difference exactly 1/(3 sqrt2). Times alpha hbar c/u (u = 6 hbar/(m c), 1.1419 MeV): 0.2692 MeV. m_n - m_p = Delta_q - Delta_EM gives Delta_q = 1.5625 MeV. — runs 2381 *Open: Rests on the raster unit u; standard estimates of the light part are larger (from memory). The quark part (the down-up step) is not yet from the structure.*
 - ▣ `CRY-NEW-168` **The down-up step is in the machine: under the standing doublets, at ring mode k = 0 the up quark is massless and the down quark has the electron's mass (three colours each); read on the structure, m_n - m_p = 3 m_e - alpha hbar c/(3 sqrt2 u) = 1.264 MeV.** Computed (run 2382; particles.masses tables and masses_by_mode, hadrons.neutron_proton_step; test). The e, d, u spectra under H_d, H_u: e and d equal at every observer's turn delta (10.898, 46.165, 47.434 day units; delta only rescales), u the same less the largest; carriers 3 and up give none. At k = 0: e 47.434 (once), d 47.434 (three colours), u 0 (three colours). With one electron per colour, the light from the quark roots (CRY-NEW-167) and m_e = m_p/(6 pi^5): m_n - m_p = 1.53303 - 0.26916 = 1.26387 MeV. — runs 2382 *Open: Readings: one electron per colour (formed after the split gave 3.06 m_e), the nucleon's quarks in the k = 0 mode, u = 6 hbar/(m c); the modem not yet applied to the step or the light.*
 - ▣ `CRY-NEW-169` **The whole machine through one modem angle: the angle that makes alpha_em exact (u^2 = 0.1243) moves only the rows that carry alpha and improves the neutron step (-3.7% to -2.3%) and He-3 (-1.0% to -0.4%); no single perspective, not even one factor on all energies, fixes the nuclei, whose ratios to the deuteron miss by +0.5, -0.9, -2.5 per cent.** Computed (run 2383; sims/run2383/screen.py from package functions). Rows d, t, He-3, He-4, a_t, m_p/m_e, m_n - m_p, 1/alpha at the hinge (1/alpha = 128) and at the angle with alpha exact. Ratios t/d, He-3/d, He-4/d (blind to any common factor on energies): model 3.796, 3.501, 13.047; measured 3.813, 3.469, 12.720. — runs 2383 *Open: The nuclear residuals sit in the machine's readings (x_d = 7/8, the pull per pair, s = 1/4), not in a perspective; which reading is off is open.*
+- ▣ `CRY-NEW-170` **The ten slots are the pairs of five places and no three are mutually disjoint: beyond two nucleons pairs must share a slot; triton and He-4 both have two thirds of their pairs sharing, hence one pull per pair (30.131 w); one pair splits 54, 42, 30 w at b = 0, 1, 2.** Computed (run 2384; matter.seesaws.ground_pull and all_slots; one-off scan with b fixed). Ground states: d (b = 0), t and He-3 (1, 1, 0), He-4 (1, 1, 0, 0, 1, 1); day's split per pair 54 and 30.524 w; pull per pair 36 and 30.131 w. A pair alone: 54 (b = 0), 42 (b = 1), 30 (b = 2) w. — runs 2384 *Open: The averaged pull on every pair is exact only for a spatially symmetric state; a solve carrying each pair's slot relation and spin-isospin (mixed symmetry) is what could split the triton from He-4.*
 
 <a id="sp_17"></a>
 ## Spine chapter: Particle physics: the masses

@@ -4,7 +4,7 @@
 
 The symmetry is $E_8$; the papers that tell the whole line are *The Exceptional Universe*.
 
-**Particles from $E_8$, spacetime from $E_{12}$, and gravity and the quantum from $E_9$, the modem between them.**
+**Particles from $E_8$, spacetime from $E_{12}$, and the modem at $E_9$ between them: from the standard model to nuclei and atoms.**
 
 Open source: one structure, written three ways (mathematics, Lean, words) that must agree. Every claim is marked as
 proven, computed or put in. Every open question is an issue, and anyone can work on one.

@@ -1,19 +1,19 @@
 \section{Windows of resolution}\label{windows-of-resolution}
 
-A measurement reads the machine through a window of ticks, and the machine's own units are the natural windows: a body, $\beth\,\aleph$; a frame, $\daleth\,\aleph$; an hour, $\gimel\,\aleph$, a third of a frame; and a tick, $\aleph$. A harder collision cuts a shorter window. There is no window shorter than a tick.
+A measurement reads the machine through a window of ticks, and the machine's own units are the natural windows: a year, $\beth\,\aleph$, four days; a day, $\daleth\,\aleph$, one frame; an hour, $\gimel\,\aleph$, a third of a day; and a tick, $\aleph$. A harder collision cuts a shorter window. There is no window shorter than a tick.
 
 Followed tick by tick, the labels of the $240$ roots ride only on the tick's rings of three and five: the charge over a day has Fourier parts only at multiples of $\daleth/5$ and $\daleth/3$ cycles a day. So a window that $3$ divides averages the ring of three away, one that $5$ divides the ring of five, and half a day already reads exactly what a day reads (computed exactly; \texttt{physics.modem.windows}). Each window is a layer with its own property. In the tick's frame the ring of three is colour's clock, and for every quark root $q$, every start $s$, the colour weight $c$ and the tick $\tau$,
 \[
 \frac1k\sum_{t=s}^{s+k-1} c(\tau^t q) \;\neq\; 0 \quad (k = \aleph, \gimel), \qquad
 \frac1k\sum_{t=s}^{s+k-1} c(\tau^t q) \;=\; 0 \quad (k = \daleth, \beth),
 \]
-while the ninety triples of quark roots of charges $\tfrac23, \tfrac23, -\tfrac13$ that sum to the proton's root are colourless at every tick. A body and a frame show colourless hadrons, the hour shows colour, a tick shows both rings.
+while the ninety triples of quark roots of charges $\tfrac23, \tfrac23, -\tfrac13$ that sum to the proton's root are colourless at every tick. A year and a day show colourless bodies and hadrons, the hour shows colour, a tick shows both rings. The three hours of a day show a quark's three colours in turn, since $\gimel \equiv 1 \pmod 3$ moves each hour one step round the ring of three, and they add to nought: a day is a red, a green and a blue hour (computed exactly, \texttt{windows.hour\_colours}).
 
 \begin{center}
 \begin{tabular}{llll}
 window & ticks & rings left unaveraged & layer \\ \hline
-body & $\beth$ & none & bodies, colourless \\
-frame & $\daleth$ & none & hadrons, colourless \\
+year & $\beth$ & none & bodies, colourless \\
+day & $\daleth$ & none & hadrons, colourless \\
 hour & $\gimel = \daleth/3$ & three & colour \\
 tick & $\aleph$ & three and five & everything; nothing finer \\
 \end{tabular}
@@ -32,8 +32,8 @@ At the day this is $E = mc^2$, with the ticks that were always there written out
 \begin{center}
 \begin{tabular}{llll}
 window & ticks & $E = m_N c^2\,\daleth/k$ & what is seen there \\ \hline
-body & $\beth$ & $0.23$\,GeV & the scale of the strong interaction; pions, nuclei \\
-frame & $\daleth$ & $0.94$\,GeV & the nucleon: colourless hadrons \\
+year & $\beth$ & $0.23$\,GeV & the scale of the strong interaction; pions, nuclei \\
+day & $\daleth$ & $0.94$\,GeV & the nucleon: colourless hadrons \\
 hour & $\gimel$ & $2.8$\,GeV & colour begins to count; quarks seen inside the nucleon \\
 tick & $\aleph$ & $28$\,GeV & gluon jets first seen \\
 \end{tabular}
@@ -43,7 +43,7 @@ A first guess took one scale for all, and compared the nucleon's with the hinge'
 
 \begin{center}
 \begin{tabular}{lllll}
-tick placed by & body $\beth$ & frame $\daleth$ & hour $\gimel$ & tick $\aleph$ \\ \hline
+tick placed by & year $\beth$ & day $\daleth$ & hour $\gimel$ & tick $\aleph$ \\ \hline
 the nucleon, $E_k = m_Nc^2\,\daleth/k$ & $0.23$\,GeV & $0.94$\,GeV & $2.8$\,GeV & $28$\,GeV \\
 the hinge, $E_\aleph = E_h$ & $1.5$\,GeV & $6.2$\,GeV & $18.5$\,GeV & $185$\,GeV \\
 \end{tabular}

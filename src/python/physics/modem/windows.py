@@ -2,19 +2,19 @@
 
 A measurement reads the machine through a window of ticks. The natural windows are the machine's units:
 
-    body (beth, four frames, 120 ticks)  >  frame (daleth, a day, 30)  >  hour (gimel = daleth/3, 10)  >  tick (aleph, 1)
+    year (beth, four days, 120 ticks)  >  day (daleth, one frame, 30)  >  hour (gimel = daleth/3, 10)  >  tick (aleph, 1)
 
 The labels of the 240 roots ride on the tick's rings of 3 and 5 (CRY-NEW-195), so what a window shows is decided by
 which rings it averages away: a window that 3 divides averages the ring of three (colour's clock in the tick's own
 frame), one that 5 divides the ring of five. Hence the layers (CRY-NEW-196):
 
-    body, frame   colourless: every single quark's colour averages to zero; hadrons, the nucleon colourless
+    year, day     colourless: every single quark's colour averages to zero; hadrons, the nucleon colourless
     hour          colour shows: 10 is not a multiple of 3; the ring of five is averaged away
     tick          everything shows; no window is shorter: the tick is the machine's smallest step
 
 Energies: a window of k ticks is read at an energy proportional to 1/k. The scale is one put-in: here a day's window
 at a rest energy given by the caller (the nucleon's: the walk's scale kappa = m_N c^2/daleth, matter.few_body.walk_scale),
-so E_k = m c^2 daleth/k: at the day E = m c^2, at the hour 3 m c^2, at a tick daleth m c^2, at a body m c^2/4. A reading and a guide, not derived; the scale is the one put-in and the shape is the test.
+so E_k = m c^2 daleth/k: at the day E = m c^2, at the hour 3 m c^2, at a tick daleth m c^2, at a year m c^2/4. A reading and a guide, not derived; the scale is the one put-in and the shape is the test.
 
     RUNGS                     the four rungs, largest window first
     window_shows(k)           which rings a window of k ticks leaves unaveraged
@@ -40,8 +40,8 @@ class Rung:
 
 
 RUNGS: tuple[Rung, ...] = (
-    Rung("body", "beth", 4 * DAY, "bodies: four frames; colourless"),
-    Rung("frame", "daleth", DAY, "hadrons: one frame; colourless"),
+    Rung("year", "beth", tick.YEAR, "bodies: four days, one frame on each link; colourless"),
+    Rung("day", "daleth", DAY, "hadrons: one frame; colourless"),
     Rung("hour", "gimel", tick.HOUR, "colour: the ring of three shows"),
     Rung("tick", "aleph", 1, "everything: both rings; nothing finer"),
 )

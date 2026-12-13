@@ -244,11 +244,12 @@ def test_sixty_ticks_give_each_link_one_half_of_the_day() -> None:
     two days, half a year. In those sixty ticks each link gets 15 ticks, one half of the day: links 0 and 2 the even
     ticks of the day, links 1 and 3 the odd ones, each once. A year gives each link the same half twice. Hence the 15
     of the period's step, and the period-3 and period-5 carriers add to nothing on each link (15 = 3 x 5)."""
-    assert np.lcm(DAY, 4) == 60
+    from physics.modem import durations as D
+    assert (D.PERIOD, D.LINK_SHARE, D.SHARED) == (np.lcm(DAY, 4), 15, 2) == (60, 15, 2)
     for j in range(4):
-        sixty = sorted(t % DAY for t in range(60) if t % 4 == j)
+        sixty = sorted(D.link_ticks(j))
         assert sixty == list(range(j % 2, DAY, 2))
-        year = Counter(t % DAY for t in range(YEAR) if t % 4 == j)
+        year = Counter(D.link_ticks(j, YEAR))
         assert set(year) == set(sixty) and set(year.values()) == {2}
 
 
@@ -307,9 +308,12 @@ def test_a_mark_is_only_added_and_the_universe_will_not_run_back_past_it() -> No
 
 def test_the_universe_lists_its_put_ins() -> None:
     """A universe says what it was built with: the lens's plane, which link a tick takes, how the modem places a body,
-    the meeting. The machine's own numbers are shown, not set."""
+    the meeting. The numbers each side counts in are shown, not set: the machine's tick, hour, day and year, and
+    space-time's four links with the observer's step, four, link share and period."""
     assert Universe.new().put_ins() == ("lens_plane", "link_order", "modem_placement", "world_meeting")
-    assert Universe.numbers()["day"] == 30 and Universe.numbers()["roots"] == 240
+    n = Universe.numbers()
+    assert n["machine"]["day"] == 30 and n["machine"]["roots"] == 240
+    assert n["space-time"] == {"links": 4, "step": 1, "four": 4, "link share": 15, "period": 60}
 
 
 def main() -> int:

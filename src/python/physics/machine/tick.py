@@ -32,7 +32,8 @@ from physics.e8 import CARTAN, I8, ROOTS, S, THETA, Root, act, inner, matrix_ord
 STANDARD_ORDER: tuple[int, ...] = (4, 2, 3, 5, 1, 6, 7, 8, 0)
 LITERAL_ORDER: tuple[int, ...] = (8, 7, 6, 5, 4, 3, 2, 1, 0)
 DAY = 30          # ℸ, the day: thirty ticks
-BODY = 4 * DAY    # ℶ, the year: four days, one frame on each link, 120 ticks; what lives a year is a body
+BODY = 4 * DAY    # ℶ, the year: four days, a day in each of the four frames of the turn of four on E8, 120 ticks;
+                  # what lives a year is a body. On E12's tick it is two of the observer's periods (spacetime.durations)
 YEAR = BODY       # ℶ; its thing the body, δ (E9's null root: one frame step, ℶ units of the mark-weighted count)
 THIRD = DAY // 3  # ℷ (gimel), the hour, ℸ/3: a third of a day, ten ticks
 HOUR = THIRD      # ℷ

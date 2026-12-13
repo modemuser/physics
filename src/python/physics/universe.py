@@ -12,7 +12,9 @@ the modem's screen. The user prepares; the observer looks.
 The machine never waits for an observer and never streams to one: a glimpse asks the modem for a window when the
 experiment needs it (asynchronous). The universe holds no physics: no constant, no rule. What it was built with is
 listed by `put_ins()` from config's ledger, so a universe with no put-ins is a measurable goal. The machine's own
-numbers (E8, the nine reflections, thirty ticks a day) are not put-ins: `numbers()` shows them, read only.
+numbers (E8, the nine reflections, thirty ticks a day) are not put-ins: `numbers()` shows them, read only, by side:
+the machine's (rank, roots, reflections, tick, hour, day, year) and space-time's (its four links and the observer's
+durations, spacetime.durations: step, four, link share, period).
 An observer stands outside the machine here; that it is itself made of the machine's chronons is not modelled.
 """
 from __future__ import annotations
@@ -67,7 +69,9 @@ class Universe:
                             if s.kind == "put in" and any(u.startswith(PARTS) for u in s.used_by)))
 
     @staticmethod
-    def numbers() -> dict[str, int]:
-        """The machine's own whole numbers, for us to read (not settings)."""
-        return {"rank": 8, "roots": 240, "reflections in a tick": 9, "tick": loop.TICK, "hour": loop.HOUR,
-                "day": loop.DAY, "year": loop.YEAR}
+    def numbers() -> dict[str, dict[str, int]]:
+        """The whole numbers each side counts in, for us to read (not settings): the machine's and space-time's."""
+        from physics.modem import durations
+        machine = {"rank": 8, "roots": 240, "reflections in a tick": 9, "tick": loop.TICK, "hour": loop.HOUR,
+                   "day": loop.DAY, "year": loop.YEAR}
+        return {"machine": machine, "space-time": {"links": durations.LINKS, **durations.OBSERVER}}

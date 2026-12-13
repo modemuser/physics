@@ -23,6 +23,7 @@ from physics import e8
 from physics import particles
 from physics.modem import screen
 from physics.machine import tick
+from physics.spacetime.net import box
 
 BORROWED_LAWS: tuple[str, ...] = (
     "law_coulomb_1_over_r",
@@ -688,9 +689,8 @@ def tick_one_day_roundtrip(mva: MinimalAtom) -> dict[str, Any]:
     eq_full = np.arccos(np.minimum(np.maximum(math.cos(m_val) * cphi_full, -1.0), 1.0)) - m_val
     u_free_k = np.exp(-1j * 30.0 * eq_full)
 
-    ii = np.indices((L, L, L)).reshape(3, -1)
-    sel = (ii[0] % 2 == ii[1] % 2) & (ii[1] % 2 == ii[2] % 2)
-    xs, ys, zs = ii[0][sel], ii[1][sel], ii[2][sel]
+    places = box(L)
+    xs, ys, zs = places.xs, places.ys, places.zs
     assert len(xs) == len(coords)
 
     def free_evolve(psi: NDArray[np.float64]) -> NDArray[np.complex128]:

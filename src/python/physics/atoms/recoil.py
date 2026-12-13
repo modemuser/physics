@@ -16,7 +16,8 @@ import scipy.sparse.linalg as spla
 from numpy.typing import NDArray
 
 from physics.light import exchange
-from physics.atoms.walkers.feynman_kac import _bcc_lattice, lattice_green_function
+from physics.atoms.walkers.feynman_kac import lattice_green_function
+from physics.spacetime.net import box
 
 BORROWED_LAWS: tuple[str, ...] = ("law_reduced_mass", "law_the_thread")
 
@@ -37,14 +38,14 @@ def recoil_factor(mp_me: float) -> float:
 
 
 def _walk(L: int) -> tuple[int, NDArray[np.intp]]:
-    lat = _bcc_lattice(L)
-    return int(lat.n_sites), np.asarray(lat.nbr_sym)
+    lat = box(L)
+    return int(lat.n), np.asarray(lat.links)
 
 
 def _relative_index(L: int) -> NDArray[np.intp]:
     """rel[i, j] = the place of x_i - x_j."""
-    lat = _bcc_lattice(L)
-    return np.asarray(lat.site_of_xyz[(lat.xs[:, None] - lat.xs[None, :]) % L, (lat.ys[:, None] - lat.ys[None, :]) % L,
+    lat = box(L)
+    return np.asarray(lat.place_at[(lat.xs[:, None] - lat.xs[None, :]) % L, (lat.ys[:, None] - lat.ys[None, :]) % L,
                                       (lat.zs[:, None] - lat.zs[None, :]) % L], dtype=np.intp)
 
 

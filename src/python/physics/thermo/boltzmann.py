@@ -26,6 +26,7 @@ from physics.atoms import hydrogen
 from physics.thermo import information
 from physics.modem import screen
 from physics.machine import tick
+from physics.spacetime.net import box
 
 BORROWED_LAWS: tuple[str, ...] = (
     "law_coulomb_1_over_r",
@@ -47,20 +48,9 @@ def _bcc_grid(
     NDArray[np.intp],
     NDArray[np.float64],
 ]:
-    """Cached BCC grid arrays matching on_the_net._build_net_operator."""
-    ii = np.indices((L, L, L)).reshape(3, -1)
-    sel = (ii[0] % 2 == ii[1] % 2) & (ii[1] % 2 == ii[2] % 2)
-    xs, ys, zs = ii[0][sel], ii[1][sel], ii[2][sel]
-
-    def _wrap_signed(a: NDArray[np.intp]) -> NDArray[np.intp]:
-        res = a.copy()
-        over = res > (L // 2)
-        res[over] = res[over] - L
-        return res
-
-    sx, sy, sz = _wrap_signed(xs), _wrap_signed(ys), _wrap_signed(zs)
-    r = np.sqrt(sx.astype(np.float64) ** 2 + sy.astype(np.float64) ** 2 + sz.astype(np.float64) ** 2)
-    return xs, ys, zs, sx, sy, sz, r
+    """The net's places in a box of side L (spacetime.net), as arrays: box and signed coordinates and r."""
+    p = box(L)
+    return p.xs, p.ys, p.zs, p.sx, p.sy, p.sz, p.r
 
 
 def _amplitude_overlap(p: NDArray[np.float64], q: NDArray[np.float64]) -> float:

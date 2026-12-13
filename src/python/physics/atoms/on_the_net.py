@@ -20,6 +20,7 @@ from physics.thermo import information
 from physics import particles
 from physics import pipeline
 from physics.modem import screen
+from physics.spacetime.net import box, green_table
 
 BORROWED_LAWS: tuple[str, ...] = (
     "law_born_rule",
@@ -43,31 +44,9 @@ def kernel_table(L2: int = 128, fit: tuple[float, float] = (10.0, 30.0)) -> tupl
     """The infinite net's K(dx, dy, dz), 0 <= d < L2/2, on the BCC sublattice: the Green function of 2(1 - cx cy cz) on a
     periodic box of side L2, with the constant and r^2 term of the periodic images removed by a fit to 1/(pi r) on `fit`
     (run 1933 did the same on a box of 256)."""
-    if L2 in _K:
-        return _K[L2]
-    q = 2 * np.pi * np.fft.fftfreq(L2)
-    qh = 2 * np.pi * np.fft.rfftfreq(L2)
-    lam = 1 - np.cos(q)[:, None, None] * np.cos(q)[None, :, None] * np.cos(qh)[None, None, :]
-    inv = np.zeros_like(lam, dtype=np.float64)
-    m = lam > 1e-12
-    inv[m] = 1.0 / (2.0 * lam[m])
-    k_grid: NDArray[np.float64] = np.fft.irfftn(inv, s=(L2,) * 3, axes=(0, 1, 2))
-    n = L2 // 2
-    ks = k_grid[:n, :n, :n].copy()
-    x_i, y_i, z_i = np.indices((n, n, n))
-    r_grid = np.sqrt(x_i ** 2 + y_i ** 2 + z_i ** 2)
-    sel = (x_i % 2 == y_i % 2) & (y_i % 2 == z_i % 2) & (r_grid >= fit[0]) & (r_grid <= fit[1])
-    r_sel2 = r_grid[sel] ** 2
-    y_target = 1.0 / (np.pi * r_grid[sel]) - ks[sel]
-    n_pts = float(r_sel2.shape[0])
-    s1 = float(r_sel2.sum())
-    s2 = float((r_sel2 * r_sel2).sum())
-    rhs0 = float((r_sel2 * y_target).sum())
-    rhs1 = float(y_target.sum())
-    det_fit = s2 * n_pts - s1 * s1
-    b_coef = (rhs0 * n_pts - s1 * rhs1) / det_fit
-    c_coef = (s2 * rhs1 - s1 * rhs0) / det_fit
-    _K[L2] = (ks + c_coef + b_coef * (r_grid ** 2), n)
+    if L2 not in _K:
+        g, n = green_table(L2, fit)
+        _K[L2] = (g / np.pi, n)
     return _K[L2]
 
 
@@ -93,24 +72,9 @@ def _build_net_operator(
 ]:
     """Build BCC lattice coordinates, potential array, and Hamiltonian matvec."""
     kinf, n = kernel_table()
-    ii = np.indices((L, L, L)).reshape(3, -1)
-    sel = (ii[0] % 2 == ii[1] % 2) & (ii[1] % 2 == ii[2] % 2)
-    xs, ys, zs = ii[0][sel], ii[1][sel], ii[2][sel]
-
-    def _wrap_abs(a: NDArray[np.intp]) -> NDArray[np.intp]:
-        res_w = a.copy()
-        over = res_w > (L // 2)
-        res_w[over] = L - res_w[over]
-        return res_w
-
-    def _wrap_signed(a: NDArray[np.intp]) -> NDArray[np.intp]:
-        res_s = a.copy()
-        over = res_s > (L // 2)
-        res_s[over] = res_s[over] - L
-        return res_s
-
-    dx, dy, dz = _wrap_abs(xs), _wrap_abs(ys), _wrap_abs(zs)
-    sx, sy, sz = _wrap_signed(xs), _wrap_signed(ys), _wrap_signed(zs)
+    places = box(L)
+    xs, ys, zs, sx, sy, sz = places.xs, places.ys, places.zs, places.sx, places.sy, places.sz
+    dx, dy, dz = np.abs(sx), np.abs(sy), np.abs(sz)
     r = np.sqrt(dx ** 2.0 + dy ** 2 + dz ** 2)
     inside = (dx < n) & (dy < n) & (dz < n)
     kv_arr: NDArray[np.float64] = 1.0 / (np.pi * np.maximum(r, 1.0))
@@ -145,17 +109,10 @@ def _build_net_operator(
             f"Unknown net_potential: {potential!r} (expected 'kernel', 'entropic', 'gravity', 'base_layer', 'electric', or 'coulomb')"
         )
 
-    q = 2 * np.pi * np.fft.fftfreq(L)
-    qh = 2 * np.pi * np.fft.rfftfreq(L)
-    cphi = np.cos(q)[:, None, None] * np.cos(q)[None, :, None] * np.cos(qh)[None, None, :]
-    prod_cos = math.cos(m) * cphi
-    eq_arr = np.arccos(np.minimum(np.maximum(prod_cos, -1.0), 1.0)) - m
+    eq_arr = places.dispersion(m)
 
     def mv(p: NDArray[np.float64]) -> NDArray[np.float64]:
-        grid = np.zeros((L, L, L), dtype=np.float64)
-        grid[xs, ys, zs] = p
-        out_rfft: NDArray[np.float64] = np.fft.irfftn(eq_arr * np.fft.rfftn(grid), s=(L,) * 3, axes=(0, 1, 2))
-        return out_rfft[xs, ys, zs] + v_pot * p
+        return places.apply(eq_arr, p) + v_pot * p
 
     return xs, ys, zs, sx, sy, sz, v_pot, g_eff, mv
 

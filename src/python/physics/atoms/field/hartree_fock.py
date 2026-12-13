@@ -22,6 +22,7 @@ from typing import Any
 import numpy as np
 
 from physics.atoms.field.self_consistent import HARTREE_EV, hund, parse  # noqa: F401  (re-exported for callers)
+from physics.atoms.field.grid import RadialGrid
 
 
 @lru_cache(maxsize=None)
@@ -42,10 +43,8 @@ class Basis:
                  zeta_min: float = 0.12, zeta_max_per_z: float = 3.0, relativistic: bool = False) -> None:
         self.z = z
         self.relativistic = relativistic
-        self.t = np.linspace(np.log(1e-7 / z), np.log(r_max), n_grid)
-        self.h = float(self.t[1] - self.t[0])
-        self.r = np.exp(self.t)
-        self.w = self.r * self.h                                   # dr = r dt
+        self.grid = RadialGrid(z, n_grid, r_max)
+        self.t, self.h, self.r, self.w = self.grid.t, self.grid.h, self.grid.r, self.grid.w
         self.zetas = zeta_min * (zeta_max_per_z * z / zeta_min) ** (np.arange(n_basis) / (n_basis - 1))
         self._per_l: dict[int, dict[str, np.ndarray]] = {}
 

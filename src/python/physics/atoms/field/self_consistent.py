@@ -19,6 +19,8 @@ from typing import Any
 
 import numpy as np
 
+from physics.atoms.field.grid import RadialGrid
+
 HARTREE_EV = 27.211386245988
 HARTREE_CM = 219474.6313632
 _LETTER = {"s": 0, "p": 1, "d": 2, "f": 3}
@@ -42,18 +44,7 @@ def hund(config: dict[str, int]) -> dict[str, tuple[float, float]]:
     return out
 
 
-class Grid:
-    def __init__(self, z: float, n: int = 1600, r_max: float = 60.0) -> None:
-        self.t = np.linspace(np.log(1e-7 / max(z, 1.0)), np.log(r_max), n)
-        self.h = float(self.t[1] - self.t[0])
-        self.r = np.exp(self.t)
-
-    def integral(self, f: np.ndarray) -> float:
-        """integral f dr = integral f r dt."""
-        return float(np.sum(f * self.r) * self.h)
-
-
-def _levels(g: Grid, v: np.ndarray, l: int, k: int, lo: float | None = None) -> tuple[np.ndarray, np.ndarray]:
+def _levels(g: RadialGrid, v: np.ndarray, l: int, k: int, lo: float | None = None) -> tuple[np.ndarray, np.ndarray]:
     """The k lowest (e, w) for angular momentum l in potential v (columns of w normalized: sum r^2 w^2 h = 1). The
     pencil (A, r^2) is r^-1 A r^-1 on y = r w, a symmetric tridiagonal matrix; LAPACK's Sturm bisection (stebz) with
     an absolute tolerance finds its levels. Run 2199's trouble with the usual solvers was the default tolerance, scaled
@@ -74,7 +65,7 @@ def _levels(g: Grid, v: np.ndarray, l: int, k: int, lo: float | None = None) -> 
 _ABS_TOL = 1e-13
 
 
-def _hartree(g: Grid, n: np.ndarray) -> np.ndarray:
+def _hartree(g: RadialGrid, n: np.ndarray) -> np.ndarray:
     dq = 4 * np.pi * g.r ** 3 * n * g.h
     q = np.cumsum(dq) - 0.5 * dq
     outer = 4 * np.pi * g.r ** 2 * n * g.h
@@ -83,9 +74,9 @@ def _hartree(g: Grid, n: np.ndarray) -> np.ndarray:
 
 
 def solve(z: int, config: dict[str, tuple[float, float]], tol: float = 1e-8, mix: float = 0.4,
-          max_iter: int = 400, grid: Grid | None = None) -> dict[str, Any]:
+          max_iter: int = 400, grid: RadialGrid | None = None) -> dict[str, Any]:
     """The self-consistent field of the configuration; returns the total energy and the subshell energies by spin."""
-    g = grid or Grid(z)
+    g = grid or RadialGrid(z)
     shells = parse(config)
     v_nuc = -float(z) / g.r
     n_s = [np.zeros_like(g.r), np.zeros_like(g.r)]

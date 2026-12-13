@@ -806,18 +806,18 @@ def helium_exchange_splittings(verbose: bool = True) -> dict[str, Any]:
 def swap_sign_audit(L: int = 12, alpha: float = 0.25) -> dict[str, Any]:
     """Check whether {a, -a} inversion commutes with G_12 or implies Pauli swap symmetry."""
     lat = feynman_kac.bcc_lattice(L)
-    n = lat.n_sites
+    n = lat.n
     v_2e = feynman_kac.two_body_potential(L, alpha)
     g1 = feynman_kac.lattice_green_function(L)
     g_12 = v_2e - alpha * (-2.0 * g1[:, None] - 2.0 * g1[None, :])
-    inv = _as_i64(lat.inv_perm)
+    inv = _as_i64(lat.mirror)
 
     g_p1 = g_12[inv, :]
     comm_p1_g12 = float(np.max(np.abs(g_p1 - g_12))) / float(np.max(np.abs(g_12)))
     g_p12 = g_12[inv, :][:, inv]
     comm_p12_g12 = float(np.max(np.abs(g_p12 - g_12)))
 
-    p_sp = _as_f64(lat.P_sp.toarray())
+    p_sp = _as_f64(lat.hop.toarray())
     h_1 = np.eye(n) - p_sp + _np_diag(feynman_kac.coulomb_potential(L, Z=2, alpha=alpha)["V"])
     comm_p1_h1 = float(np.max(np.abs(h_1[inv, :][:, inv] - h_1)))
     comm_swap_v2e = float(np.max(np.abs(v_2e.T - v_2e)))

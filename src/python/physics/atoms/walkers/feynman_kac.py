@@ -18,7 +18,6 @@ Implements Run 2263 [CRY-NEW-26, CRY-NEW-27, CRY-NEW-28]:
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
 from functools import lru_cache
 import math
 from pathlib import Path
@@ -27,7 +26,6 @@ from typing import Any, cast
 
 import numpy as np
 from numpy.typing import NDArray
-import scipy.sparse as sp_sparse
 import scipy.sparse.linalg as spla
 
 from physics.atoms import measured as atom
@@ -41,6 +39,7 @@ from physics.quantum import fermions
 from physics.modem import screen
 from physics.quantum import thread
 from physics.machine import tick
+from physics.spacetime.net import FORWARD, LINKS, Net, box, green_table
 
 _np_where: Any = getattr(np, "where")
 _np_repeat: Any = getattr(np, "repeat")
@@ -64,109 +63,13 @@ BORROWED_LAWS: tuple[str, ...] = (
     "law_born_rule",
 )
 
-_FWD_STEPS: tuple[tuple[int, int, int], ...] = (
-    (1, 1, 1),
-    (1, -1, -1),
-    (-1, 1, -1),
-    (-1, -1, 1),
-)
-_SYM_STEPS: tuple[tuple[int, int, int], ...] = _FWD_STEPS + tuple(
-    (-dx, -dy, -dz) for dx, dy, dz in _FWD_STEPS
-)
+_FWD_STEPS = FORWARD     # the four links forward (spacetime.net)
+_SYM_STEPS = LINKS       # and the same four back
 
 
-@dataclass(frozen=True)
-class BCCLattice:
-    """Cached BCC periodic box of side L (sites with x % 2 == y % 2 == z % 2)."""
-
-    L: int
-    n_sites: int
-    xs: NDArray[np.intp]
-    ys: NDArray[np.intp]
-    zs: NDArray[np.intp]
-    sx: NDArray[np.intp]
-    sy: NDArray[np.intp]
-    sz: NDArray[np.intp]
-    r: NDArray[np.float64]
-    origin_idx: int
-    nbr_sym: NDArray[np.intp]
-    inv_perm: NDArray[np.intp]
-    parity_odd: NDArray[np.bool_]
-    P_sp: Any
-    t_fft: NDArray[np.float64]
-    site_of_xyz: NDArray[np.intp]
-
-
-@lru_cache(maxsize=12)
-def _bcc_lattice(L: int) -> BCCLattice:
-    """Build and cache BCC lattice coordinates, 8-link neighbor table, inversion perm, and sparse P."""
-    L_val = int(L)
-    if L_val < 4 or L_val % 2 != 0:
-        raise ValueError(f"BCC box side L must be an even integer >= 4, got {L_val}")
-    ii = np.indices((L_val, L_val, L_val)).reshape(3, -1)
-    sel = (ii[0] % 2 == ii[1] % 2) & (ii[1] % 2 == ii[2] % 2)
-    xs = np.asarray(ii[0][sel], dtype=np.intp)
-    ys = np.asarray(ii[1][sel], dtype=np.intp)
-    zs = np.asarray(ii[2][sel], dtype=np.intp)
-    n_sites = int(xs.shape[0])
-
-    def _wrap_signed(a: NDArray[np.intp]) -> NDArray[np.intp]:
-        res = a.copy()
-        over = res > (L_val // 2)
-        res[over] = res[over] - L_val
-        return res
-
-    sx, sy, sz = _wrap_signed(xs), _wrap_signed(ys), _wrap_signed(zs)
-    r = np.sqrt(sx.astype(np.float64) ** 2 + sy.astype(np.float64) ** 2 + sz.astype(np.float64) ** 2)
-
-    site_of_xyz = np.full((L_val, L_val, L_val), -1, dtype=np.intp)
-    site_of_xyz[xs, ys, zs] = np.arange(n_sites, dtype=np.intp)
-    origin_idx = int(site_of_xyz[0, 0, 0])
-
-    nbr_sym = np.empty((n_sites, 8), dtype=np.intp)
-    for k_idx, (dx, dy, dz) in enumerate(_SYM_STEPS):
-        nx = (xs + dx) % L_val
-        ny = (ys + dy) % L_val
-        nz = (zs + dz) % L_val
-        nbr_sym[:, k_idx] = site_of_xyz[nx, ny, nz]
-
-    inv_perm = site_of_xyz[(-xs) % L_val, (-ys) % L_val, (-zs) % L_val]
-    parity_odd = (xs % 2) == 1
-
-    rows: NDArray[np.intp] = np.asarray(_np_repeat(np.arange(n_sites, dtype=np.intp), 8), dtype=np.intp)
-    cols = nbr_sym.reshape(-1)
-    vals = np.full(rows.shape[0], 1.0 / 8.0, dtype=np.float64)
-    csr_cls: Any = getattr(sp_sparse, "csr_matrix")
-    p_sp = csr_cls((vals, (rows, cols)), shape=(n_sites, n_sites), dtype=np.float64)
-
-    q = 2.0 * math.pi * np.fft.fftfreq(L_val)
-    qh = 2.0 * math.pi * np.fft.rfftfreq(L_val)
-    cphi = np.cos(q)[:, None, None] * np.cos(q)[None, :, None] * np.cos(qh)[None, None, :]
-    t_fft = np.asarray(1.0 - cphi, dtype=np.float64)
-
-    return BCCLattice(
-        L=L_val,
-        n_sites=n_sites,
-        xs=xs,
-        ys=ys,
-        zs=zs,
-        sx=sx,
-        sy=sy,
-        sz=sz,
-        r=r,
-        origin_idx=origin_idx,
-        nbr_sym=nbr_sym,
-        inv_perm=inv_perm,
-        parity_odd=parity_odd,
-        P_sp=p_sp,
-        t_fft=t_fft,
-        site_of_xyz=site_of_xyz,
-    )
-
-
-def bcc_lattice(L: int) -> BCCLattice:
+def bcc_lattice(L: int) -> Net:
     """Return cached BCC lattice structure on periodic box L."""
-    return _bcc_lattice(L)
+    return box(L)
 
 
 def _l2_normalize(v: NDArray[np.float64]) -> NDArray[np.float64]:
@@ -185,8 +88,8 @@ def _amplitude_overlap_signed(a: NDArray[np.float64], b: NDArray[np.float64]) ->
 
 def _solve_fk_hamiltonian(L: int, v_pot: NDArray[np.float64], k: int = 6) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
     """Exact lowest eigenvalues and L2-normalized eigenstates of H_FK = (I - P) + V on BCC box L."""
-    lat = _bcc_lattice(L)
-    p_sp = lat.P_sp
+    lat = box(L)
+    p_sp = lat.hop
 
     def mv(vec: NDArray[np.float64]) -> NDArray[np.float64]:
         res: NDArray[np.float64] = vec - p_sp @ vec + v_pot * vec
@@ -194,15 +97,15 @@ def _solve_fk_hamiltonian(L: int, v_pot: NDArray[np.float64], k: int = 6) -> tup
 
     lin_op_cls: Any = getattr(spla, "LinearOperator")
     eigsh_fn: Any = getattr(spla, "eigsh")
-    lin_op: Any = lin_op_cls((lat.n_sites, lat.n_sites), matvec=mv, dtype=np.float64)
+    lin_op: Any = lin_op_cls((lat.n, lat.n), matvec=mv, dtype=np.float64)
     rng = np.random.default_rng(1)
-    k_solve = min(max(int(k) + 5, 10), lat.n_sites - 2)
+    k_solve = min(max(int(k) + 5, 10), lat.n - 2)
     evals_raw, evecs_raw = eigsh_fn(
         lin_op,
         k=k_solve,
         which="SA",
         tol=1e-11,
-        v0=rng.normal(size=lat.n_sites),
+        v0=rng.normal(size=lat.n),
         return_eigenvectors=True,
     )
     evals = np.asarray(evals_raw, dtype=np.float64)
@@ -225,7 +128,7 @@ def solve_fk_hamiltonian(L: int, v_pot: NDArray[np.float64], k: int = 6) -> tupl
     return _solve_fk_hamiltonian(L, v_pot, k=k)
 
 
-def _aligned_triplet(lat: BCCLattice, vecs: NDArray[np.float64]) -> NDArray[np.float64]:
+def _aligned_triplet(lat: Net, vecs: NDArray[np.float64]) -> NDArray[np.float64]:
     """Rotate 3-vector 2p subspace (shape (3, N)) so components align with x, y, z axes."""
     aligned = np.zeros_like(vecs, dtype=np.float64)
     axes = (lat.sx.astype(np.float64), lat.sy.astype(np.float64), lat.sz.astype(np.float64))
@@ -279,22 +182,22 @@ def walk_green_sum(L: int, n_steps: int, symmetric: bool = True) -> NDArray[np.f
     For larger n_steps, evaluates the exact spectral geometric sum of the same series in Fourier space.
     Normalized by (pi / 2) so the infinite-volume limit behaves as 1 / r far out.
     """
-    lat = _bcc_lattice(L)
-    inv_n = 1.0 / float(lat.n_sites)
+    lat = box(L)
+    inv_n = 1.0 / float(lat.n)
     if n_steps <= 120:
         steps = _SYM_STEPS if symmetric else _FWD_STEPS
         d = float(len(steps))
-        cur = np.zeros(lat.n_sites, dtype=np.float64)
-        cur[lat.origin_idx] = 1.0
-        acc = np.zeros(lat.n_sites, dtype=np.float64)
+        cur = np.zeros(lat.n, dtype=np.float64)
+        cur[lat.origin] = 1.0
+        acc = np.zeros(lat.n, dtype=np.float64)
         for _ in range(n_steps):
             acc += cur - inv_n
-            nxt = np.zeros(lat.n_sites, dtype=np.float64)
+            nxt = np.zeros(lat.n, dtype=np.float64)
             for dx, dy, dz in steps:
                 nx = (lat.xs + dx) % lat.L
                 ny = (lat.ys + dy) % lat.L
                 nz = (lat.zs + dz) % lat.L
-                nxt += cur[lat.site_of_xyz[nx, ny, nz]]
+                nxt += cur[lat.place_at[nx, ny, nz]]
             cur = nxt / d
         acc += 0.5 * (cur - inv_n)
         return (math.pi / 2.0) * acc
@@ -336,36 +239,13 @@ def lattice_green_table(
     Computed directly from the symmetric four-link walk generator (I - P)^-1 (with periodic image
     constant and r^2 terms removed by fitting to 1/r on `fit`), without calling `on_the_net.kernel_table`.
     """
-    q = 2.0 * math.pi * np.fft.fftfreq(L_ref)
-    qh = 2.0 * math.pi * np.fft.rfftfreq(L_ref)
-    lam = 1.0 - np.cos(q)[:, None, None] * np.cos(q)[None, :, None] * np.cos(qh)[None, None, :]
-    inv = np.zeros_like(lam, dtype=np.float64)
-    mask_nz = lam > 1e-12
-    # (pi/2) * (I - P)^-1: on BCC, 1/(1 - cphi) -> pi * K(r) -> 1/r far out
-    inv[mask_nz] = (math.pi / 2.0) / lam[mask_nz]
-    g_grid: NDArray[np.float64] = np.fft.irfftn(inv, s=(L_ref, L_ref, L_ref), axes=(0, 1, 2))
-    n = L_ref // 2
-    gs = g_grid[:n, :n, :n].copy()
-    xi, yi, zi = np.indices((n, n, n))
-    r_grid = np.sqrt(xi ** 2 + yi ** 2 + zi ** 2)
-    sel = (xi % 2 == yi % 2) & (yi % 2 == zi % 2) & (r_grid >= fit[0]) & (r_grid <= fit[1])
-    r_sel2 = r_grid[sel] ** 2
-    y_target = 1.0 / r_grid[sel] - gs[sel]
-    n_pts = float(r_sel2.shape[0])
-    s1 = float(r_sel2.sum())
-    s2 = float((r_sel2 * r_sel2).sum())
-    rhs0 = float((r_sel2 * y_target).sum())
-    rhs1 = float(y_target.sum())
-    det_fit = s2 * n_pts - s1 * s1
-    b_coef = (rhs0 * n_pts - s1 * rhs1) / det_fit
-    c_coef = (s2 * rhs1 - s1 * rhs0) / det_fit
-    return gs + c_coef + b_coef * (r_grid ** 2), n
+    return green_table(L_ref, fit)
 
 
 @lru_cache(maxsize=12)
 def lattice_green_function(L: int) -> NDArray[np.float64]:
     """Converged four-link walk Green's function G(x) on BCC box L, normalized so G ~ 1/r far out."""
-    lat = _bcc_lattice(L)
+    lat = box(L)
     gtab, n = lattice_green_table()
     dx = np.abs(lat.sx)
     dy = np.abs(lat.sy)
@@ -404,7 +284,7 @@ def coulomb_potential(
 
 def analyze_potential_from_structure(L: int = 40, alpha: float | None = None) -> dict[str, Any]:
     """Step 1: Derive G(x) from the four-link walk sum, normalize G ~ 1/r, and compare with on_the_net.kernel_table."""
-    lat = _bcc_lattice(L)
+    lat = box(L)
     charges = bitstream_charges()
     alpha_val = float(config.get("fk_alpha")) if alpha is None else float(alpha)
 
@@ -446,7 +326,7 @@ def analyze_potential_from_structure(L: int = 40, alpha: float | None = None) ->
         step_convergence.append(
             {
                 "n_steps": n_st,
-                "G_origin": float(g_norm[lat.origin_idx]),
+                "G_origin": float(g_norm[lat.origin]),
                 "max_rel_diff_vs_kernel": rel_err_all,
                 "mean_rG_far": r_g_far,
             }
@@ -456,8 +336,8 @@ def analyze_potential_from_structure(L: int = 40, alpha: float | None = None) ->
     g_fwd_raw = walk_green_sum(L, 1000, symmetric=False)
     fwd_shift = float(np.mean(1.0 / lat.r[far_mask] - g_fwd_raw[far_mask]))
     g_fwd = g_fwd_raw + fwd_shift
-    p111 = int(lat.site_of_xyz[1, 1, 1])
-    pm111 = int(lat.site_of_xyz[L - 1, L - 1, L - 1])
+    p111 = int(lat.place_at[1, 1, 1])
+    pm111 = int(lat.place_at[L - 1, L - 1, L - 1])
 
     # Far-field 1/r check for converged G
     far_shells = [
@@ -475,13 +355,13 @@ def analyze_potential_from_structure(L: int = 40, alpha: float | None = None) ->
         "alpha": alpha_val,
         "charges": charges,
         "real_vs_spectral_diff_n30": real_vs_spectral_diff_30,
-        "g_sym_100_origin_raw": float(g_sym_100_real[lat.origin_idx]),
-        "G_origin": float(g_inf[lat.origin_idx]),
-        "pi_K_origin": float(k_pi[lat.origin_idx]),
+        "g_sym_100_origin_raw": float(g_sym_100_real[lat.origin]),
+        "G_origin": float(g_inf[lat.origin]),
+        "pi_K_origin": float(k_pi[lat.origin]),
         "watson_pi_over_2": float(on_the_net.G0 * math.pi / 2.0),
         "max_abs_diff_vs_pi_K": max_abs_diff_vs_kernel,
         "max_rel_diff_vs_pi_K": max_rel_diff_vs_kernel,
-        "V_origin": float(v_pot[lat.origin_idx]),
+        "V_origin": float(v_pot[lat.origin]),
         "sym_inversion_111": float(g_inf[p111]),
         "sym_inversion_m111": float(g_inf[pm111]),
         "fwd_111": float(g_fwd[p111]),
@@ -496,16 +376,16 @@ def analyze_potential_from_structure(L: int = 40, alpha: float | None = None) ->
 
 def fk_hamiltonian(L: int, v_pot: NDArray[np.float64]) -> on_the_net.NetHamiltonian:
     """Build an on_the_net.NetHamiltonian for H_FK = (I - P) + V on BCC box L (for physics.quantum.thread)."""
-    lat = _bcc_lattice(L)
-    p_sp = lat.P_sp
+    lat = box(L)
+    p_sp = lat.hop
 
     def mv(vec: NDArray[np.float64]) -> NDArray[np.float64]:
         res: NDArray[np.float64] = vec - p_sp @ vec + v_pot * vec
         return res
 
-    coords = np.empty((lat.n_sites, 3), dtype=np.intp)
+    coords = np.empty((lat.n, 3), dtype=np.intp)
     coords[:, 0], coords[:, 1], coords[:, 2] = lat.sx, lat.sy, lat.sz
-    return on_the_net.NetHamiltonian(L=lat.L, matvec=mv, coords=coords, origin_idx=lat.origin_idx, v_pot=v_pot)
+    return on_the_net.NetHamiltonian(L=lat.L, matvec=mv, coords=coords, origin_idx=lat.origin, v_pot=v_pot)
 
 
 def fk_propagate_exact(
@@ -524,15 +404,15 @@ def fk_propagate_exact(
         with exp(-dtau V) reweighting for discrete dtau-convergence studies.
     Returns stationary L2-normalized amplitude psi_fk, growth-rate ground energy, and trace.
     """
-    lat = _bcc_lattice(L)
+    lat = box(L)
     if kinetic_mode == "lazy_single_link" and not (0.0 < dtau <= 1.0):
         raise ValueError(f"lazy_single_link requires 0 < dtau <= 1, got {dtau}")
 
     if init == "uniform":
-        p = np.full(lat.n_sites, 1.0 / float(lat.n_sites), dtype=np.float64)
+        p = np.full(lat.n, 1.0 / float(lat.n), dtype=np.float64)
     elif init == "origin":
-        p = np.zeros(lat.n_sites, dtype=np.float64)
-        p[lat.origin_idx] = 1.0
+        p = np.zeros(lat.n, dtype=np.float64)
+        p[lat.origin] = 1.0
     else:
         raise ValueError(f"Unknown init: {init!r}")
 
@@ -559,7 +439,7 @@ def fk_propagate_exact(
         psi_fk = _l2_normalize(psi_c.real.astype(np.float64))
         p = p_l1
     elif kinetic_mode == "lazy_single_link":
-        p_sp = lat.P_sp
+        p_sp = lat.hop
         e_ref = float(np.sum(p * v_pot))
         half_v = np.exp(-0.5 * dtau * (v_pot - e_ref))
         for _ in range(int(n_steps)):
@@ -610,7 +490,7 @@ def stochastic_dmc_1s(
     Each walker hops one link with probability `dtau` (or stays with `1 - dtau`), branches by
     `floor(exp(-dtau * (V(x_new) - E_ref)) + U)`, and adjusts one shared `E_ref` by population control.
     """
-    lat = _bcc_lattice(L)
+    lat = box(L)
     alpha_val = float(config.get("fk_alpha")) if alpha is None else float(alpha)
     dtau_val = float(config.get("fk_dtau")) if dtau is None else float(dtau)
     pot = coulomb_potential(L, Z=1, alpha=alpha_val)
@@ -619,20 +499,20 @@ def stochastic_dmc_1s(
 
     # Start walkers near origin (uniform over origin + first shell)
     pos: NDArray[np.intp] = np.asarray(
-        _np_where(_rng_uniform(rng, n_walkers) < 0.25, lat.origin_idx, lat.nbr_sym[lat.origin_idx, rng.integers(0, 8, size=n_walkers)]),
+        _np_where(_rng_uniform(rng, n_walkers) < 0.25, lat.origin, lat.links[lat.origin, rng.integers(0, 8, size=n_walkers)]),
         dtype=np.intp,
     )
     e_ref = -0.35 * (alpha_val ** 2) * 2.0
     feedback = 0.2 / dtau_val
     e_samples: list[float] = []
-    hist_acc = np.zeros(lat.n_sites, dtype=np.float64)
+    hist_acc = np.zeros(lat.n, dtype=np.float64)
 
     for step_idx in range(n_burn + n_meas):
         v_old = v_pot[pos]
         # Lazy 4-link hop: move to one of 8 symmetric links with probability dtau
         hop_mask: NDArray[np.bool_] = _rng_uniform(rng, int(pos.shape[0])) < dtau_val
         dir_choice = rng.integers(0, 8, size=pos.shape[0])
-        pos_new: NDArray[np.intp] = np.asarray(_np_where(hop_mask, lat.nbr_sym[pos, dir_choice], pos), dtype=np.intp)
+        pos_new: NDArray[np.intp] = np.asarray(_np_where(hop_mask, lat.links[pos, dir_choice], pos), dtype=np.intp)
         v_new = v_pot[pos_new]
 
         # Symmetric branching weight exp(-dtau * (0.5*(V_old + V_new) - E_ref))
@@ -646,7 +526,7 @@ def stochastic_dmc_1s(
         e_ref = e_growth - feedback * math.log(float(pos.shape[0]) / float(n_walkers))
         if step_idx >= n_burn:
             e_samples.append(e_growth)
-            hist_acc += np.bincount(pos, minlength=lat.n_sites).astype(np.float64)
+            hist_acc += np.bincount(pos, minlength=lat.n).astype(np.float64)
 
     # Block standard error (5 blocks)
     arr_e = np.asarray(e_samples, dtype=np.float64)
@@ -682,7 +562,7 @@ def run_feynman_kac_1s(
     evals_fk, evecs_fk = _solve_fk_hamiltonian(L_val, v_pot, k=5)
     e0_exact = float(evals_fk[0])
     psi0_exact = evecs_fk[:, 0]
-    if psi0_exact[ _bcc_lattice(L_val).origin_idx ] < 0.0:
+    if psi0_exact[ box(L_val).origin ] < 0.0:
         psi0_exact = -psi0_exact
 
     # Reference net_atom 1s (with a_B = 1 / alpha)
@@ -733,7 +613,7 @@ def run_feynman_kac_1s(
         box_scan.append(
             {
                 "L": l_box,
-                "n_sites": _bcc_lattice(l_box).n_sites,
+                "n_sites": box(l_box).n,
                 "E_fk": float(r_l["energy"]),
                 "E_fk_over_E1c": float(r_l["energy"] / e1c),
                 "overlap_net_1s": ov_l,
@@ -800,7 +680,7 @@ def wick_rotation_check(
     n_steps: int = 400,
 ) -> dict[str, Any]:
     """Step 3: Unitary real-time walk with the same H_FK = (I - P) + V via thread.step (quarter turn)."""
-    lat = _bcc_lattice(L)
+    lat = box(L)
     alpha_val = float(config.get("fk_alpha")) if alpha is None else float(alpha)
     pot = coulomb_potential(L, Z=1, alpha=alpha_val)
     v_pot: NDArray[np.float64] = pot["V"]
@@ -918,7 +798,7 @@ def wick_rotation_check(
 # ---- 4. The sign: {a, -a} inversion vs period-2 u2 tick flip ------------------------------------
 
 def _signed_fk_step(
-    lat: BCCLattice,
+    lat: Net,
     p_pos: NDArray[np.float64],
     p_neg: NDArray[np.float64],
     half_v: NDArray[np.float64],
@@ -932,7 +812,7 @@ def _signed_fk_step(
 
     hp = p_p * half_v
     hn = p_n * half_v
-    p_sp = lat.P_sp
+    p_sp = lat.hop
     if dtau == 1.0:
         kp = hop_sign * np.asarray(p_sp @ hp, dtype=np.float64)
         kn = hop_sign * np.asarray(p_sp @ hn, dtype=np.float64)
@@ -950,7 +830,7 @@ def _signed_fk_step(
 
 
 def _run_signed_fk_from_seed(
-    lat: BCCLattice,
+    lat: Net,
     v_pot: NDArray[np.float64],
     dtau: float,
     n_steps: int,
@@ -971,7 +851,7 @@ def _run_signed_fk_from_seed(
         l1_diffs_t: list[float] = []
         prev_abs = np.abs(psi_c.real)
         for step_idx in range(n_tr):
-            psi_c = 0.5 * (psi_c - psi_c[lat.inv_perm])
+            psi_c = 0.5 * (psi_c - psi_c[lat.mirror])
             psi_c = psi_c / thread.norm(psi_c)
             nxt = thread.step(net, complex(dt_step, 0.0), psi_c, krylov=krylov)
             nrm = thread.norm(nxt)
@@ -984,12 +864,12 @@ def _run_signed_fk_from_seed(
             if l1_diff < 1e-10 and step_idx >= 30:
                 break
         psi_net = _l2_normalize(psi_c.real.astype(np.float64))
-        parity = float((psi_net * psi_net[lat.inv_perm]).sum())
+        parity = float((psi_net * psi_net[lat.mirror]).sum())
         return {
             "energy": float(energies_t[-1]),
             "psi": psi_net,
             "parity": parity,
-            "origin_amp": float(psi_net[lat.origin_idx]),
+            "origin_amp": float(psi_net[lat.origin]),
             "l1_diff": float(l1_diffs_t[-1]),
         }
 
@@ -1014,12 +894,12 @@ def _run_signed_fk_from_seed(
         half_v = np.exp(-0.5 * dtau * (v_pot - e_ref))
 
     psi_net = _l2_normalize(p_pos - p_neg)
-    parity = float((psi_net * psi_net[lat.inv_perm]).sum())
+    parity = float((psi_net * psi_net[lat.mirror]).sum())
     return {
         "energy": float(energies[-1]),
         "psi": psi_net,
         "parity": parity,
-        "origin_amp": float(psi_net[lat.origin_idx]),
+        "origin_amp": float(psi_net[lat.origin]),
         "l1_diff": float(l1_diffs[-1]),
     }
 
@@ -1034,7 +914,7 @@ def _stochastic_signed_2p_dmc(
     seed: int = 11,
 ) -> dict[str, Any]:
     """Compare paired antisymmetrized walkers {(x,+), (-x,-)} vs uncoupled +/- walkers."""
-    lat = _bcc_lattice(L)
+    lat = box(L)
     pot = coulomb_potential(L, Z=1, alpha=alpha)
     v_pot: NDArray[np.float64] = pot["V"]
     rng = np.random.default_rng(seed)
@@ -1042,17 +922,17 @@ def _stochastic_signed_2p_dmc(
     # Paired walkers: each pair lives at (x, +) and (-x, -), with x restricted to x_coord > 0
     # When a walker steps onto x_coord == 0 (nodal plane), it hits its -x partner and cancels!
     # When it steps into x_coord < 0, swap with its image (-x, +) so it contributes -1 at (-x).
-    pos = np.full(n_pairs, int(lat.site_of_xyz[2, 0, 0]), dtype=np.intp)
+    pos = np.full(n_pairs, int(lat.place_at[2, 0, 0]), dtype=np.intp)
     e_ref = -0.0064
     feedback = 0.15 / dtau
     e_paired: list[float] = []
-    hist_paired = np.zeros(lat.n_sites, dtype=np.float64)
+    hist_paired = np.zeros(lat.n, dtype=np.float64)
 
     for step_idx in range(n_burn + n_meas):
         v_old = v_pot[pos]
         hop_mask = _rng_uniform(rng, int(pos.shape[0])) < dtau
         dir_choice = rng.integers(0, 8, size=pos.shape[0])
-        pos_new: NDArray[np.intp] = np.asarray(_np_where(hop_mask, lat.nbr_sym[pos, dir_choice], pos), dtype=np.intp)
+        pos_new: NDArray[np.intp] = np.asarray(_np_where(hop_mask, lat.links[pos, dir_choice], pos), dtype=np.intp)
         sx_new = lat.sx[pos_new]
         # Exact nodal plane absorption where + and - partners meet (sx == 0 or sx == -L//2 wrap)
         survive = (sx_new > 0) & (sx_new < lat.L // 2)
@@ -1068,22 +948,22 @@ def _stochastic_signed_2p_dmc(
         e_ref = e_growth - feedback * math.log(float(pos.shape[0]) / float(n_pairs))
         if step_idx >= n_burn:
             e_paired.append(e_growth)
-            cnt_pos = np.bincount(pos, minlength=lat.n_sites).astype(np.float64)
-            hist_paired += cnt_pos - cnt_pos[lat.inv_perm]
+            cnt_pos = np.bincount(pos, minlength=lat.n).astype(np.float64)
+            hist_paired += cnt_pos - cnt_pos[lat.mirror]
 
     # Independent uncoupled +/- walkers (no exact nodal cancellation -> classic fermion sign decay)
-    pos_p = np.full(n_pairs, int(lat.site_of_xyz[2, 0, 0]), dtype=np.intp)
-    pos_n = np.full(n_pairs, int(lat.site_of_xyz[L - 2, 0, 0]), dtype=np.intp)
+    pos_p = np.full(n_pairs, int(lat.place_at[2, 0, 0]), dtype=np.intp)
+    pos_n = np.full(n_pairs, int(lat.place_at[L - 2, 0, 0]), dtype=np.intp)
     e_ref_u = -0.0064
     e_uncoupled: list[float] = []
-    hist_uncoupled = np.zeros(lat.n_sites, dtype=np.float64)
+    hist_uncoupled = np.zeros(lat.n, dtype=np.float64)
     for step_idx in range(n_burn + n_meas):
         for is_p in (True, False):
             arr = pos_p if is_p else pos_n
             v_o = v_pot[arr]
             hm = _rng_uniform(rng, int(arr.shape[0])) < dtau
             dc = rng.integers(0, 8, size=arr.shape[0])
-            an: NDArray[np.intp] = np.asarray(_np_where(hm, lat.nbr_sym[arr, dc], arr), dtype=np.intp)
+            an: NDArray[np.intp] = np.asarray(_np_where(hm, lat.links[arr, dc], arr), dtype=np.intp)
             w = np.exp(-dtau * (0.5 * (v_o + v_pot[an]) - e_ref_u))
             c = np.floor(w + _rng_uniform(rng, int(an.shape[0]))).astype(np.int64)
             arr_next: NDArray[np.intp] = np.asarray(_np_repeat(an, c), dtype=np.intp)
@@ -1092,13 +972,13 @@ def _stochastic_signed_2p_dmc(
             else:
                 pos_n = arr_next
         # Sitewise annihilation of + and - walkers at the same site
-        cp = np.bincount(pos_p, minlength=lat.n_sites)
-        cn = np.bincount(pos_n, minlength=lat.n_sites)
+        cp = np.bincount(pos_p, minlength=lat.n)
+        cn = np.bincount(pos_n, minlength=lat.n)
         cancel = np.minimum(cp, cn)
         rem_p = cp - cancel
         rem_n = cn - cancel
-        pos_p = np.asarray(_np_repeat(np.arange(lat.n_sites, dtype=np.intp), rem_p), dtype=np.intp)
-        pos_n = np.asarray(_np_repeat(np.arange(lat.n_sites, dtype=np.intp), rem_n), dtype=np.intp)
+        pos_p = np.asarray(_np_repeat(np.arange(lat.n, dtype=np.intp), rem_p), dtype=np.intp)
+        pos_n = np.asarray(_np_repeat(np.arange(lat.n, dtype=np.intp), rem_n), dtype=np.intp)
         tot = max(int(pos_p.shape[0] + pos_n.shape[0]), 1)
         e_g = e_ref_u - math.log(float(tot) / float(2 * n_pairs)) / dtau
         e_ref_u = e_g - feedback * math.log(float(tot) / float(2 * n_pairs))
@@ -1112,7 +992,7 @@ def _stochastic_signed_2p_dmc(
         "paired_psi": _l2_normalize(hist_paired),
         "uncoupled_E_drift": float(np.mean(e_uncoupled)),
         "uncoupled_psi": uncoupled_psi,
-        "uncoupled_parity": float((uncoupled_psi * uncoupled_psi[lat.inv_perm]).sum()),
+        "uncoupled_parity": float((uncoupled_psi * uncoupled_psi[lat.mirror]).sum()),
     }
 
 
@@ -1125,7 +1005,7 @@ def signed_2p_and_u2_test(
     L_val = int(config.get("fk_box_L")) if L is None else int(L)
     alpha_val = float(config.get("fk_alpha")) if alpha is None else float(alpha)
     dtau_val = float(config.get("fk_dtau")) if dtau is None else float(dtau)
-    lat = _bcc_lattice(L_val)
+    lat = box(L_val)
 
     # 1. Structural E8 & screen checks for both candidate sign sources
     w_e8 = tick.tick_matrix()
@@ -1143,7 +1023,7 @@ def signed_2p_and_u2_test(
             break
     weyl_m1_in_e8 = bool(e8.minus_one_in_weyl(8))
     # Check BCC (-x) mod 2 == x mod 2 everywhere (bipartite parity is even under inversion)
-    bcc_inversion_preserves_parity = bool(_np_array_equal(lat.parity_odd[lat.inv_perm], lat.parity_odd))
+    bcc_inversion_preserves_parity = bool(_np_array_equal(lat.odd[lat.mirror], lat.odd))
 
     # 2. Signed FK with {a, -a} inversion along x, y, z axes
     pot = coulomb_potential(L_val, Z=1, alpha=alpha_val)
@@ -1159,9 +1039,9 @@ def signed_2p_and_u2_test(
     net_2p_aligned = _aligned_triplet(lat, np.asarray(net_states["psi_2p"], dtype=np.float64))
 
     seeds = (
-        (int(lat.site_of_xyz[2, 0, 0]), int(lat.site_of_xyz[L_val - 2, 0, 0])),
-        (int(lat.site_of_xyz[0, 2, 0]), int(lat.site_of_xyz[0, L_val - 2, 0])),
-        (int(lat.site_of_xyz[0, 0, 2]), int(lat.site_of_xyz[0, 0, L_val - 2])),
+        (int(lat.place_at[2, 0, 0]), int(lat.place_at[L_val - 2, 0, 0])),
+        (int(lat.place_at[0, 2, 0]), int(lat.place_at[0, L_val - 2, 0])),
+        (int(lat.place_at[0, 0, 2]), int(lat.place_at[0, 0, L_val - 2])),
     )
     axis_names = ("x", "y", "z")
     coords_ax = (lat.sx.astype(np.float64), lat.sy.astype(np.float64), lat.sz.astype(np.float64))
@@ -1171,8 +1051,8 @@ def signed_2p_and_u2_test(
     psi_fk_2p_list: list[NDArray[np.float64]] = []
     n_2p_steps = max(2000, int(round(600.0 / dtau_val)))
     for ax_i, (idx_p, idx_n) in enumerate(seeds):
-        p0 = np.zeros(lat.n_sites, dtype=np.float64)
-        n0 = np.zeros(lat.n_sites, dtype=np.float64)
+        p0 = np.zeros(lat.n, dtype=np.float64)
+        n0 = np.zeros(lat.n, dtype=np.float64)
         p0[idx_p] = 0.5
         n0[idx_n] = 0.5
         res_ax = _run_signed_fk_from_seed(lat, v_pot, dtau_val, n_steps=n_2p_steps, p_pos0=p0, p_neg0=n0)
@@ -1209,23 +1089,23 @@ def signed_2p_and_u2_test(
     dmc_s = _stochastic_signed_2p_dmc(L=l_st, alpha=alpha_val, dtau=dtau_val, n_pairs=2500, n_burn=400, n_meas=400, seed=11)
     pot_st = coulomb_potential(l_st, Z=1, alpha=alpha_val)
     ev_st, evec_st = _solve_fk_hamiltonian(l_st, pot_st["V"], k=5)
-    st_2p_aligned = _aligned_triplet(_bcc_lattice(l_st), evec_st[:, 2:5].T)
+    st_2p_aligned = _aligned_triplet(box(l_st), evec_st[:, 2:5].T)
     ov_paired_2p = _amplitude_overlap_signed(dmc_s["paired_psi"], st_2p_aligned[0])
     ov_uncoupled_1s = _amplitude_overlap_signed(dmc_s["uncoupled_psi"], evec_st[:, 0])
 
     # 3. Period-2 u2 flip tests (both global per-tick flip and per-hop flip, converged tau = 500)
     n_u2 = max(400, int(round(500.0 / dtau_val)))
-    p0_u2 = np.zeros(lat.n_sites, dtype=np.float64)
-    n0_u2 = np.zeros(lat.n_sites, dtype=np.float64)
-    p0_u2[lat.origin_idx] = 0.7
-    p0_u2[int(lat.site_of_xyz[2, 0, 0])] = 0.3
+    p0_u2 = np.zeros(lat.n, dtype=np.float64)
+    n0_u2 = np.zeros(lat.n, dtype=np.float64)
+    p0_u2[lat.origin] = 0.7
+    p0_u2[int(lat.place_at[2, 0, 0])] = 0.3
     u2_global = _run_signed_fk_from_seed(lat, v_pot, dtau_val, n_steps=n_u2, p_pos0=p0_u2, p_neg0=n0_u2, hop_sign=1.0, global_flip=True)
     u2_per_hop = _run_signed_fk_from_seed(lat, v_pot, dtau_val, n_steps=n_u2, p_pos0=p0_u2, p_neg0=n0_u2, hop_sign=-1.0, global_flip=False)
 
     ov_u2_global_1s = _amplitude_overlap_signed(u2_global["psi"], psi_1s)
     ov_u2_global_2p = max(_amplitude_overlap_signed(u2_global["psi"], psi_2p_aligned[i]) for i in range(3))
     ov_u2_hop_2p = max(_amplitude_overlap_signed(u2_per_hop["psi"], psi_2p_aligned[i]) for i in range(3))
-    staggered_1s: NDArray[np.float64] = np.asarray(_np_where(lat.parity_odd, -psi_1s, psi_1s), dtype=np.float64)
+    staggered_1s: NDArray[np.float64] = np.asarray(_np_where(lat.odd, -psi_1s, psi_1s), dtype=np.float64)
     ov_u2_hop_staggered_1s = _amplitude_overlap_signed(u2_per_hop["psi"], staggered_1s)
 
     return {
@@ -1313,7 +1193,7 @@ def nist_helium_reference() -> dict[str, Any]:
 
 def _build_two_body_potential(L: int, alpha: float) -> NDArray[np.float64]:
     """Build (N, N) two-electron Helium potential V(x1, x2) = alpha * (-2 G(x1) - 2 G(x2) + G(x1 - x2))."""
-    lat = _bcc_lattice(L)
+    lat = box(L)
     g1 = lattice_green_function(L)
     g_3d = np.zeros((L, L, L), dtype=np.float64)
     g_3d[lat.xs, lat.ys, lat.zs] = g1
@@ -1330,7 +1210,7 @@ def two_body_potential(L: int, alpha: float) -> NDArray[np.float64]:
 
 
 def _propagate_2e_sector(
-    lat: BCCLattice,
+    lat: Net,
     v_2e: NDArray[np.float64],
     dtau: float,
     n_steps: int,
@@ -1338,8 +1218,8 @@ def _propagate_2e_sector(
     psi_init: NDArray[np.float64],
 ) -> dict[str, Any]:
     """Exact 2-electron propagation via thread.step in 'singlet' (sym) or 'triplet' (antisym) sector."""
-    p_sp = lat.P_sp
-    n_sites = lat.n_sites
+    p_sp = lat.hop
+    n_sites = lat.n
     if sector not in ("singlet", "triplet"):
         raise ValueError(f"Unknown sector: {sector!r}")
 
@@ -1350,7 +1230,7 @@ def _propagate_2e_sector(
 
     coords_1 = np.empty((n_sites, 3), dtype=np.intp)
     coords_1[:, 0], coords_1[:, 1], coords_1[:, 2] = lat.sx, lat.sy, lat.sz
-    net_2e = on_the_net.NetHamiltonian(L=lat.L, matvec=mv_2e, coords=coords_1, origin_idx=lat.origin_idx, v_pot=v_2e.reshape(-1))
+    net_2e = on_the_net.NetHamiltonian(L=lat.L, matvec=mv_2e, coords=coords_1, origin_idx=lat.origin, v_pot=v_2e.reshape(-1))
     krylov = min(int(config.get("thread_krylov")), 24)
 
     sgn = float(fermions.space_sign(sector))  # +1 singlet, -1 triplet, from the sixteen's modes (run 2323)
@@ -1392,7 +1272,7 @@ def helium_exact_grid(
     n_steps: int = 240,
 ) -> dict[str, Any]:
     """Exact two-electron Feynman-Kac on BCC box L for singlet and triplet sectors."""
-    lat = _bcc_lattice(L)
+    lat = box(L)
     pot_h = coulomb_potential(L, Z=1, alpha=alpha)
     pot_he_plus = coulomb_potential(L, Z=2, alpha=alpha)
     ev_h, _ = _solve_fk_hamiltonian(L, pot_h["V"], k=2)
@@ -1400,7 +1280,7 @@ def helium_exact_grid(
     e_h = float(ev_h[0])
     e_hep_1s = float(ev_hep[0])
     psi_hep_1s = evec_hep[:, 0]
-    if psi_hep_1s[lat.origin_idx] < 0.0:
+    if psi_hep_1s[lat.origin] < 0.0:
         psi_hep_1s = -psi_hep_1s
     psi_hep_2 = evec_hep[:, 1]
 
@@ -1462,7 +1342,7 @@ def stochastic_dmc_helium(
     seed: int = 7,
 ) -> dict[str, Any]:
     """Two signed walkers in Helium (singlet spatial symmetric) via stochastic branching DMC on box L."""
-    lat = _bcc_lattice(L)
+    lat = box(L)
     g1 = lattice_green_function(L)
     g_3d = np.zeros((L, L, L), dtype=np.float64)
     g_3d[lat.xs, lat.ys, lat.zs] = g1
@@ -1474,9 +1354,9 @@ def stochastic_dmc_helium(
         dz = (lat.zs[i1] - lat.zs[i2]) % L
         return alpha * (-2.0 * g1[i1] - 2.0 * g1[i2] + g_3d[dx, dy, dz])
 
-    p1: NDArray[np.intp] = np.full(n_walkers, lat.origin_idx, dtype=np.intp)
+    p1: NDArray[np.intp] = np.full(n_walkers, lat.origin, dtype=np.intp)
     p2: NDArray[np.intp] = np.asarray(
-        _np_where(_rng_uniform(rng, n_walkers) < 0.5, lat.origin_idx, lat.nbr_sym[lat.origin_idx, rng.integers(0, 8, size=n_walkers)]),
+        _np_where(_rng_uniform(rng, n_walkers) < 0.5, lat.origin, lat.links[lat.origin, rng.integers(0, 8, size=n_walkers)]),
         dtype=np.intp,
     )
     e_ref = -2.9 * (alpha ** 2)
@@ -1491,8 +1371,8 @@ def stochastic_dmc_helium(
         h2: NDArray[np.bool_] = _rng_uniform(rng, int(p2.shape[0])) < dtau
         d1 = rng.integers(0, 8, size=p1.shape[0])
         d2 = rng.integers(0, 8, size=p2.shape[0])
-        p1_n: NDArray[np.intp] = np.asarray(_np_where(h1, lat.nbr_sym[p1, d1], p1), dtype=np.intp)
-        p2_n: NDArray[np.intp] = np.asarray(_np_where(h2, lat.nbr_sym[p2, d2], p2), dtype=np.intp)
+        p1_n: NDArray[np.intp] = np.asarray(_np_where(h1, lat.links[p1, d1], p1), dtype=np.intp)
+        p2_n: NDArray[np.intp] = np.asarray(_np_where(h2, lat.links[p2, d2], p2), dtype=np.intp)
         v_new = _v2(p1_n, p2_n)
         w = np.exp(-dtau * (0.5 * (v_old + v_new) - e_ref))
         cnt = np.floor(w + _rng_uniform(rng, int(p1_n.shape[0]))).astype(np.int64)
@@ -1651,11 +1531,11 @@ def run_all_experiments() -> dict[str, Any]:
     timings["step5_helium"] = time.time() - t0
 
     # Keep small radial slice for SVG plotting without bloating JSON with huge 16k vectors
-    lat40 = _bcc_lattice(int(step2["L"]))
+    lat40 = box(int(step2["L"]))
     psi_fk_arr = np.asarray(step2["psi_fk_1s"], dtype=np.float64)
     psi_net_arr = np.asarray(step2["psi_net_1s"], dtype=np.float64)
     shell_r2: dict[int, tuple[float, float, float]] = {}
-    for idx in range(lat40.n_sites):
+    for idx in range(lat40.n):
         r2i = int(lat40.sx[idx] ** 2 + lat40.sy[idx] ** 2 + lat40.sz[idx] ** 2)
         if r2i not in shell_r2 and r2i <= 36:
             shell_r2[r2i] = (float(lat40.r[idx]), float(psi_fk_arr[idx] ** 2), float(psi_net_arr[idx] ** 2))

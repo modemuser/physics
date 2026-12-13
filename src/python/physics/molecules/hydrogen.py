@@ -23,6 +23,7 @@ import scipy.sparse.linalg as spla
 from physics.light import exchange
 from physics.atoms import on_the_net
 from physics.atoms.walkers import signed as manybody
+from physics.spacetime.net import box
 
 BORROWED_LAWS: tuple[str, ...] = ("law_the_thread",)      # eigsh: the lowest states of a Hamiltonian
 
@@ -34,13 +35,9 @@ class Net:
         L_val, m, _k, _pot, g, *_ = on_the_net._resolve_net_params(L, a_B, None, 5, None, "kernel")
         self.L, self.m, self.g = L_val, m, g
         self.kinf, self.n = on_the_net.kernel_table()
-        ii = np.indices((L_val,) * 3).reshape(3, -1)
-        sel = (ii[0] % 2 == ii[1] % 2) & (ii[1] % 2 == ii[2] % 2)
-        self.xs, self.ys, self.zs = ii[0][sel], ii[1][sel], ii[2][sel]
-        q = 2 * np.pi * np.fft.fftfreq(L_val)
-        qh = 2 * np.pi * np.fft.rfftfreq(L_val)
-        c = np.cos(q)[:, None, None] * np.cos(q)[None, :, None] * np.cos(qh)[None, None, :]
-        self.eq = np.arccos(np.clip(math.cos(m) * c, -1.0, 1.0)) - m
+        self.places = box(L_val)
+        self.xs, self.ys, self.zs = self.places.xs, self.places.ys, self.places.zs
+        self.eq = self.places.dispersion(m)
         q_e, q_p = manybody._charges(1)
         self.c_ep = exchange.interaction(q_e, q_p)
         self.c_ee = exchange.interaction(q_e, q_e)
@@ -62,9 +59,7 @@ class Net:
         return out
 
     def to_grid(self, p: np.ndarray) -> np.ndarray:
-        grid = np.zeros((self.L,) * 3)
-        grid[self.xs, self.ys, self.zs] = p
-        return grid
+        return self.places.to_grid(p)
 
     def states(self, centres: tuple[tuple[int, int, int], ...], k: int = 2) -> tuple[np.ndarray, np.ndarray]:
         """The k lowest one-electron states with protons at the given centres: (energies, states as columns)."""

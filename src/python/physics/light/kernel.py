@@ -33,6 +33,7 @@ from physics import light
 from physics.modem import screen
 from physics.machine import tick
 from physics.quantum import walk
+from physics.spacetime.net import box
 
 FloatArray = NDArray[np.float64]
 IntArray = NDArray[np.intp]
@@ -162,20 +163,17 @@ def free_walk_kernel_audit(L: int = 64) -> dict[str, Any]:
     s_diff_real = np.fft.ifftn(s_diff_k).real
     k_atom_real = np.fft.ifftn(k_atom_k).real
 
-    ii = np.indices((L, L, L)).reshape(3, -1)
-    bcc = (ii[0] % 2 == ii[1] % 2) & (ii[1] % 2 == ii[2] % 2)
-    xs, ys, zs = ii[0][bcc], ii[1][bcc], ii[2][bcc]
+    places = box(L)
+    xs, ys, zs = places.xs, places.ys, places.zs
 
     max_diff_2k = float(np.max(np.abs(s_diff_real[xs, ys, zs] - 2.0 * k_atom_real[xs, ys, zs])))
 
     # Literal time-step convergence of sum_{n=0}^N (P^n - 1/N_s) vs S_diff on L=32
     L_small = 32
-    ii_s = np.indices((L_small, L_small, L_small)).reshape(3, -1)
-    bcc_s = (ii_s[0] % 2 == ii_s[1] % 2) & (ii_s[1] % 2 == ii_s[2] % 2)
-    xs_s, ys_s, zs_s = ii_s[0][bcc_s], ii_s[1][bcc_s], ii_s[2][bcc_s]
-    n_sites_s = len(xs_s)
-    site_map = np.full((L_small, L_small, L_small), -1, dtype=np.intp)
-    site_map[xs_s, ys_s, zs_s] = np.arange(n_sites_s, dtype=np.intp)
+    small = box(L_small)
+    xs_s, ys_s, zs_s = small.xs, small.ys, small.zs
+    n_sites_s = small.n
+    site_map = small.place_at
     steps_8 = tuple((dx, dy, dz) for dx in (-1, 1) for dy in (-1, 1) for dz in (-1, 1))
     cur = np.zeros(n_sites_s, dtype=np.float64)
     cur[int(site_map[0, 0, 0])] = 1.0

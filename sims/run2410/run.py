@@ -1,5 +1,5 @@
 import sys
-sys.path.insert(0, '/Users/tom/dev/physics-cloud/src/python')
+sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[2] / 'src' / 'python'))
 from fractions import Fraction as F
 from collections import Counter
 from physics import e8, labels as L, particles as P

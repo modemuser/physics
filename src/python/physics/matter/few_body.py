@@ -60,7 +60,9 @@ def ball(R2: int) -> list[tuple[int, int, int]]:
 def hamiltonian(A: int, R2: int) -> tuple[sp.csr_matrix, np.ndarray]:
     pts = ball(R2)
     ix = {p: i for i, p in enumerate(pts)}
-    states = [s for s in itertools.product(range(len(pts)), repeat=A - 1) if len(set(s)) == A - 1]
+    # the A - 1 nucleons besides the one at the origin are alike and the ground state is positive (Perron-Frobenius), so
+    # it is the same on every ordering of them: keep one ordering (sorted), the orbits all of size (A - 1)! (13 Dec)
+    states = list(itertools.combinations(range(len(pts)), A - 1))
     code = {s: k for k, s in enumerate(states)}
     n = len(states)
     rows: list[int] = []
@@ -76,15 +78,16 @@ def hamiltonian(A: int, R2: int) -> tuple[sp.csr_matrix, np.ndarray]:
                 t = (rel[i][0] + d[0], rel[i][1] + d[1], rel[i][2] + d[2])
                 if t in ix and t not in occ:
                     rows.append(k)
-                    cols.append(code[s[:i] + (ix[t],) + s[i + 1:]])
+                    cols.append(code[tuple(sorted(s[:i] + (ix[t],) + s[i + 1:]))])
             sh = [(r[0] - d[0], r[1] - d[1], r[2] - d[2]) for r in rel]
             if all(t in ix for t in sh):
                 rows.append(k)
-                cols.append(code[tuple(ix[t] for t in sh)])
+                cols.append(code[tuple(sorted(ix[t] for t in sh))])
     T = sp.identity(n, format="csr") * A - sp.csr_matrix((np.full(len(rows), 1 / len(NB)), (rows, cols)), shape=(n, n))
     return T.tocsr(), pull
 
 
+@lru_cache(maxsize=32)
 def ground(A: int, x: float, R2: int) -> tuple[float, np.ndarray]:
     """(B / kappa, the ground state's amplitudes over the states of hamiltonian(A, R2))"""
     T, P = hamiltonian(A, R2)
@@ -104,7 +107,7 @@ def gain(A: int, x: float, R2: int) -> float:
 def inverse_distances(A: int, R2: int) -> np.ndarray:
     """for each state of hamiltonian(A, R2): 1/|r_ij| (units of u) for every pair (i < j), nucleon 0 at the origin"""
     pts = ball(R2)
-    states = [s for s in itertools.product(range(len(pts)), repeat=A - 1) if len(set(s)) == A - 1]
+    states = list(itertools.combinations(range(len(pts)), A - 1))
     out = np.zeros((len(states), A * (A - 1) // 2))
     for k, st in enumerate(states):
         allp = [(0, 0, 0)] + [pts[i] for i in st]

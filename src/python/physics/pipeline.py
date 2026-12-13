@@ -9,6 +9,7 @@ Also implements C, P, T binary flips (a -> -a, W -> W^-1, delta -> -delta) and s
 electric charge modes (Q = T3 + Y = -dc/6 + p2/30).
 """
 from __future__ import annotations
+from physics.machine.tick import DAY  # a 30 is the day: thirty ticks
 
 from collections import Counter
 from dataclasses import dataclass, field
@@ -160,7 +161,7 @@ class Machine:
 
     def tick(self, steps: int = 1) -> None:
         """Advance every chronon by W^steps inside E8."""
-        n_steps = int(steps) % 30
+        n_steps = int(steps) % DAY
         if n_steps == 0:
             return
         mat = e8.I8.copy()
@@ -171,11 +172,11 @@ class Machine:
     def count_chronons(self) -> int:
         return len(self._chronons)
 
-    def emit(self, ticks: int = 30) -> BitStream:
+    def emit(self, ticks: int = DAY) -> BitStream:
         """The ONLY output of Machine: a BitStream keeping 0/1 bits and signs strictly apart."""
-        if ticks <= 0 or ticks % 30 != 0:
+        if ticks <= 0 or ticks % DAY != 0:
             raise ValueError(f"ticks must be a positive multiple of 30, got {ticks}")
-        n_days = ticks // 30
+        n_days = ticks // DAY
         channels: list[ChannelStream] = []
         for cid, root in enumerate(self._chronons):
             b01 = plain_day_bits(root, self._order) * n_days
@@ -495,8 +496,8 @@ class Modem:
     def modulate(self, stream: BitStream) -> _ModulatedState:
         chans: list[_ModulatedChannel] = []
         for ch in stream.channels:
-            day_bits = ch.bits[:30]
-            day_sgn = ch.signs[:30]
+            day_bits = ch.bits[:DAY]
+            day_sgn = ch.signs[:DAY]
             tbl = _decode_table_for(ch.order)
             root = tbl.get((day_bits, day_sgn))
             if root is None:
@@ -683,7 +684,7 @@ def pipeline_bell_chsh(
     r_a, r_b = gluons[0], e8.neg(gluons[1])
     m = Machine()
     m.add_entangled_pair(r_a, r_b)
-    stream = m.emit(30)
+    stream = m.emit(DAY)
     modem = Modem()
 
     v_ab = modem.read_bell(stream, angle_a, angle_b, local_factor=local_factor)
@@ -719,7 +720,7 @@ def pipeline_bell_chsh(
 def run_2255_census_via_pipeline(order: Sequence[int] | None = None, delta_sign: int = 1) -> View:
     """Pass all 240 E8 roots through Machine -> BitStream -> Modem -> View."""
     mach = Machine(roots=e8.ROOTS, order=order, delta_sign=delta_sign)
-    stream = mach.emit(30)
+    stream = mach.emit(DAY)
     return Modem().read(stream)
 
 
@@ -746,11 +747,11 @@ def cpt_audit() -> dict[str, Any]:
     rev_order = apply_P(base_order)
 
     v_id = run_2255_census_via_pipeline(order=base_order, delta_sign=1)
-    v_C = View(events=Modem().read(Machine(roots=apply_C(e8.ROOTS), order=base_order, delta_sign=1).emit(30)).events)
+    v_C = View(events=Modem().read(Machine(roots=apply_C(e8.ROOTS), order=base_order, delta_sign=1).emit(DAY)).events)
     v_P = run_2255_census_via_pipeline(order=rev_order, delta_sign=1)
     v_T = run_2255_census_via_pipeline(order=base_order, delta_sign=apply_T(1))
     v_CPT = View(
-        events=Modem().read(Machine(roots=apply_C(e8.ROOTS), order=rev_order, delta_sign=apply_T(1)).emit(30)).events
+        events=Modem().read(Machine(roots=apply_C(e8.ROOTS), order=rev_order, delta_sign=apply_T(1)).emit(DAY)).events
     )
 
     c_sum_id = v_id.census_summary()
@@ -839,14 +840,14 @@ def pipeline_charge(root: Sequence[int], order: Sequence[int] | None = None) -> 
     ord_src: Sequence[Any] = config.get("reflection_order") if order is None else order
     ord_t = tuple(int(x) for x in ord_src)
     rt = tuple(int(x) for x in root)
-    view = Modem().read(Machine(roots=(rt,), order=ord_t).emit(30))
+    view = Modem().read(Machine(roots=(rt,), order=ord_t).emit(DAY))
     return view.events[0].charge
 
 
 def pipeline_pair_sign_analysis() -> dict[str, Any]:
     """Verify exact Q = -dc/6 + p2/30 across all 240 roots and signed interactions between particle types."""
     mach = Machine(roots=e8.ROOTS)
-    view = Modem().read(mach.emit(30))
+    view = Modem().read(mach.emit(DAY))
     matches_240 = sum(
         1 for r, ev in zip(e8.ROOTS, view.events) if ev.charge == particles.particle(r).charge
     )
@@ -874,7 +875,7 @@ def pipeline_pair_sign_analysis() -> dict[str, Any]:
     x = np.array(e8.THETA, dtype=np.int64)
     b_dc = np.zeros(8, dtype=np.int64)
     b_p2 = np.zeros(8, dtype=np.int64)
-    for t_step in range(30):
+    for t_step in range(DAY):
         b_dc += x
         b_p2 += (1 if t_step % 2 == 0 else -1) * x
         x = Winv @ x

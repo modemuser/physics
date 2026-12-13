@@ -11,6 +11,7 @@ after k turns stand as E : Q = 1 : lambda_n^(2k), i.e. y = k ln lambda_n (a read
 those two is not derived).
 """
 from __future__ import annotations
+from physics.machine.tick import DAY  # a 30 is the day: thirty ticks
 
 import math
 from dataclasses import dataclass
@@ -185,10 +186,10 @@ def read_root(root, order: tuple[int, ...] | None = None) -> RootReading:
     from physics.machine import tick as TK
     o = tuple(order) if order is not None else tuple(TK.STANDARD_ORDER)
     g = TK.bits(root, o)
-    E = sum(1 for x in g if x == 0); Q = 30 - E
+    E = sum(1 for x in g if x == 0); Q = DAY - E
     f = sum(g)
-    return RootReading(E, Q, sum(1 for x in g if x > 0), sum(1 for x in g if x < 0), f, Fraction(Q - E, 30), f == 0,
-                       TK.stack_level_after(root, 30, o))
+    return RootReading(E, Q, sum(1 for x in g if x > 0), sum(1 for x in g if x < 0), f, Fraction(Q - E, DAY), f == 0,
+                       TK.stack_level_after(root, DAY, o))
 
 
 def tick_order_in_En(n: int = 12, extra_first: bool = False) -> tuple[int, ...]:
@@ -267,7 +268,7 @@ def day_turns(x0, days: int, n: int = 12, order: tuple[int, ...] | None = None):
     """(B): T_n^(30 D) x_0."""
     import numpy as np
     _, T = _coxeter(n, order)
-    return np.linalg.matrix_power(T, 30 * days) @ np.asarray(x0, float)
+    return np.linalg.matrix_power(T, DAY * days) @ np.asarray(x0, float)
 
 
 # ---------------------------------------------------------------------------------------------------------------

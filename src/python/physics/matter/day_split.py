@@ -30,6 +30,7 @@ What is put in here: the raster with twelve neighbours; which kernel each part u
 that carry physics: mu_nu = 1/2 was a floated idea of 8 Dec, not a premise). Nothing measured.
 """
 from __future__ import annotations
+from physics.machine.tick import DAY  # a 30 is the day: thirty ticks
 
 import itertools
 import math
@@ -144,7 +145,7 @@ def frequency_overlaps(roots: Sequence[Root]) -> dict[int, np.ndarray]:
     returned; sum_k OV[k] = V V^T (the days' overlaps)."""
     V = np.array([bits(r) for r in roots], float)
     Fv = np.fft.fft(V, axis=1)
-    ks = sorted({min(k, 30 - k) for k in range(30) if np.abs(Fv[:, k]).max() > 1e-9})
+    ks = sorted({min(k, DAY - k) for k in range(DAY) if np.abs(Fv[:, k]).max() > 1e-9})
     return {k: sum(np.real(np.outer(Fv[:, q], Fv[:, q].conj())) for q in {k, (30 - k) % 30}) / 30 for k in ks}
 
 

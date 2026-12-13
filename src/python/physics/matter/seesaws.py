@@ -34,6 +34,7 @@ Put in: the spin split's share s (config); nothing else here. The sign of the w(
 eps(w, p) eps(-w, n) is -1 on all ten slots; by hand, CRY-NEW-148). The strength w and the walk's scale are matter.few_body's.
 """
 from __future__ import annotations
+from physics.machine.tick import DAY  # a 30 is the day: thirty ticks
 
 import itertools
 from dataclasses import dataclass
@@ -160,7 +161,7 @@ def day_product(a: Root, b: Root) -> int:
 
 
 def day_product_in_slots(a: Root, b: Root) -> Fraction:
-    return 6 * shared(a, b) - Fraction(9, 2) + 30 * t3(a) * t3(b)
+    return 6 * shared(a, b) - Fraction(9, 2) + DAY * t3(a) * t3(b)
 
 
 _T3 = np.diag([0.5, -0.5])                  # isospin: |proton>, |neutron>
@@ -175,7 +176,7 @@ def _isospin_dot() -> np.ndarray:
 
 def pair_energy(shared_places: int) -> np.ndarray:
     """on isospin x isospin x spin x spin (16 x 16), units of w"""
-    day = (6 * shared_places - 4.5) * np.eye(4) + 30 * _isospin_dot()
+    day = (6 * shared_places - 4.5) * np.eye(4) + DAY * _isospin_dot()
     return 2 * np.kron(day, _SPIN_EXCHANGE)
 
 
@@ -212,7 +213,7 @@ def ground_pull(A: int, Z: int) -> tuple[float, tuple[int, ...]]:
         H = 0
         for i, j in itertools.combinations(range(A), 2):
             b = len(chosen[i] & chosen[j])
-            day = (6 * b - 4.5) * np.eye(4 ** A) + 30 * sum(c * _on(A, i, a, j, bb) for a, bb, c in iso)
+            day = (6 * b - 4.5) * np.eye(4 ** A) + DAY * sum(c * _on(A, i, a, j, bb) for a, bb, c in iso)
             exchange = 0.5 * np.eye(4 ** A) + 2 * sum(_on(A, i, np.kron(I2, s), j, np.kron(I2, s)) for s in sigma)
             H = H + 2 * day @ exchange
         pull = -np.linalg.eigvalsh(H[np.ix_(sector, sector)])[0].real / (A * (A - 1) / 2)
@@ -237,7 +238,7 @@ def pull_per_pair(A: int, Z: int) -> float:
     """the pull per pair (units of w): the seesaws' SU(4) mean, 30, plus the share s of the day's own split"""
     from physics import config
     s = config.get("nucleon_spin_split")
-    return 30 * (1 - s) + s * ground_pull(A, Z)[0]
+    return DAY * (1 - s) + s * ground_pull(A, Z)[0]
 
 
 # ---------------------------------------------------------------- the force over a frame's four renderings (run 2369)

@@ -165,11 +165,18 @@ def test_statistics_is_not_a_grading_of_the_bracket() -> None:
             assert any(gi for gi, p in zip(g, roots) if p.hand == 0)
 
 
+def test_the_nucleons_own_light() -> None:
+    """run 2380: the pair sums of the quark charges are 0 for uud and -1/3 for udd"""
+    from fractions import Fraction
+    from physics.particles import hadrons as H
+    assert H.own_light_pairs(H.UP, H.UP, H.DOWN) == 0 and H.own_light_pairs(H.UP, H.DOWN, H.DOWN) == Fraction(-1, 3)
+
+
 if __name__ == "__main__":
     for n in ("test_every_root_has_a_name_and_the_counts_are_su5_x_su5", "test_charges_textbook_and_the_drift",
               "test_one_family_of_the_ring", "test_hand_from_the_z5_grading",
               "test_pauli_by_structure", "test_confinement_asserts_and_integer_charges",
               "test_hydrogen_is_neutral_and_a_family_cancels",
               "test_every_corner_keeps_charge_and_colour", "test_b_minus_l_is_a_cartan_charge",
-              "test_statistics_is_not_a_grading_of_the_bracket"):
+              "test_statistics_is_not_a_grading_of_the_bracket", "test_the_nucleons_own_light"):
         globals()[n](); print("ok", n)

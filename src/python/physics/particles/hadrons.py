@@ -62,3 +62,10 @@ def pi0_count(place: int = 0) -> Fraction:
     """N_c sum over the left-handed u and d of one family, all colours, of 2 T3 Q^2."""
     return sum((2 * p.T3 * p.charge ** 2 for p in P.all_particles() if p.name == "Q" and p.places == (place,)),
                Fraction(0))
+
+
+def own_light_pairs(*flavours: Flavour) -> Fraction:
+    """sum over pairs of the baryon's quarks of Q_i Q_j: the weight of its own light (0 for the proton uud, -1/3 for the
+    neutron udd: the light makes the neutron lighter by a third of one pair's light; run 2380)"""
+    from itertools import combinations
+    return sum((a.charge * b.charge for a, b in combinations(baryon(*flavours), 2)), Fraction(0))

@@ -33,7 +33,7 @@ STANDARD_ORDER: tuple[int, ...] = (4, 2, 3, 5, 1, 6, 7, 8, 0)
 LITERAL_ORDER: tuple[int, ...] = (8, 7, 6, 5, 4, 3, 2, 1, 0)
 DAY = 30          # ℸ, the day: thirty ticks
 BODY = 4 * DAY    # ℶ, the year: four days, one frame on each link, 120 ticks; what lives a year is a body
-YEAR = BODY       # ℶ
+YEAR = BODY       # ℶ; its thing the body, δ (E9's null root: one frame step, ℶ units of the mark-weighted count)
 THIRD = DAY // 3  # ℷ (gimel), the hour, ℸ/3: a third of a day, ten ticks
 HOUR = THIRD      # ℷ
 _THETA_ROW: NDArray[np.int64] = np.array(THETA, dtype=np.int64) @ CARTAN        # g = _THETA_ROW . (coordinates)

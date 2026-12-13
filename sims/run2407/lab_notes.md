@@ -99,3 +99,11 @@ energy opens no finer window; it goes into the observer's depth (rapidity: more 
 no layer below quarks and leptons appears at any collider. Neck out: quarks and leptons show no substructure at any
 energy. The weak scale (W, Z, Higgs, top) lies at or above the tick on the nucleon's scale: where it sits among the
 windows (the ring of two, which the labels do not carry) is open, and decides between the two scales.
+
+## Withdrawn: the weak scale as a tension (13 Dec)
+
+I wrote that on the nucleon's scale the weak scale lies above the tick, a tension, and that it decides between the
+nucleon and the hinge as the scale. Withdrawn: a window resolves what is inside a body; a heavier body is made at its
+own rest energy and read through its own windows, E_k = m c^2 daleth/k with its own m (which `windows.energy_gev`
+already takes). Ticks: nucleon 28 GeV, W 2.4 TeV, Higgs 3.8 TeV, top 5.2 TeV (masses recalled). TeV colliders reach the
+tick of every known particle. The hinge as a second scale is not needed.

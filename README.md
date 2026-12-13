@@ -1,12 +1,12 @@
 # Physics, Generated
 
-*Effective theories from one symmetry to the standard model, nuclei and atoms, with quanta in spacetime: laws as tests, proven in Lean.*
+*Effective theories from one symmetry to the standard model, nuclei and atoms, with quanta in spacetime: a Python package that generates the physics, whose tests are the measured world, with Lean proofs beneath it.*
 
 The symmetry is $E_8$; the papers that tell the whole line are *The Exceptional Universe*.
 
 **Particles from $E_8$, spacetime from $E_{12}$, and the modem at $E_9$ between them: from the standard model to nuclei and atoms.**
 
-Open source: one structure, written three ways (mathematics, Lean, words) that must agree. Every claim is marked as
+Open source: one structure, written three ways that must agree: as a program (Python), as proofs (Lean) and in words (the papers). Every claim is marked as
 proven, computed or put in. Every open question is an issue, and anyone can work on one.
 
 Continue the Dynkin diagram of $E_8$ node by node. Up to eight nodes the form
@@ -16,8 +16,10 @@ the form is Lorentzian, and at twelve what stands perpendicular to $E_8$ is Mink
 a quantum walk has the mass shell of Dirac. Read the modem's step as a clock and a ruler and the metric is Schwarzschild's; at the
 modem the event of two weighs its outcomes by the squares of sizes, which is Born's rule, and a pair's correlation is $-\,a\cdot b$.
 
-Most statements are theorems in Lean 4 with Mathlib (no `sorry`, standard axioms only). What we put in is never an axiom: it is
-a hypothesis of each theorem that uses it, and it is counted once in a ledger of put-ins. The rest are computations you can run
+The core is a Python package, `physics` in [`src/python/`](src/python/): it generates the physics, and its tests are the
+real world (below). The trunk of the mathematics is proven in Lean 4 with Mathlib (no `sorry`, standard axioms only), and Lean
+is where a gap the package leaves is closed. What we put in is never an axiom: it is a setting of the package and a
+hypothesis of each theorem that uses it, counted once in a ledger of put-ins. The rest are computations you can run
 again, each marked as such. Nothing here has been peer reviewed. It is unreviewed work in progress, published so that it can be
 checked. We do not claim that this is the description of our universe; we claim that it is a description of a thing that looks,
 and works, remarkably like it.
@@ -53,6 +55,47 @@ counted; the modem turns their ratios into real numbers. We take the distinction
   standard; the reading of the shares is ours, and which square the atom uses is open.
 - **One example.** The right-handed electron carries a bit every fifth tick: $Q = 6$, $E = 24$, $u = -\tfrac35$,
   $\cos\theta = \tfrac45$, a 3, 4, 5 triangle.
+
+## The physics generator
+
+The package does not fit physics; it generates it. It builds $E_8$'s 240 roots, turns them with the tick, reads them
+through the modem and walks them on $E_{12}$'s four links; what comes out is checked against what is measured. A test is
+an experiment: a measured or established result, written as an assertion about what the package generates. When a test
+fails, nothing is adjusted to make it pass; the failure is a result.
+
+```python
+from physics import e8, particles as P
+from physics.machine import tick
+from physics.modem import screen, windows
+
+W = tick.tick_matrix()                      # the tick: nine reflections of affine E8, each once
+e8.matrix_order(W)                          # 30: a day, ℸ
+
+e = next(p for p in P.all_particles() if p.name == "e")
+e.charge, e.Y, e.T3                         # -1, -1, 0: the right-handed electron, counted from bits on ticks
+screen.over_four_frames(e.root)             # a body at rest: through the screen over four frames, ℶ
+
+u = next(p.root for p in P.all_particles() if p.name == "u")
+windows.colour_seen(u, tick.HOUR)           # True: a quark's colour shows in a window of an hour, ℷ
+windows.colour_seen(u, tick.DAY)            # False: over a day it averages away; hadrons are colourless
+```
+
+The package follows the line of the papers, one folder a storey:
+
+| folder | what it generates |
+|---|---|
+| `e8/` | the roots, the lattice, the $E_n$ series and its forms |
+| `machine/` | the tick, the day ℸ = 30 ticks, the hour ℷ, the body ℶ; the stack of frames |
+| `particles/` | the names of the 240 roots: multiplets, charges, hadrons, in the tick's frame and in the copies' frame |
+| `modem/` | modulation, projection, the observer's angle and depth, the screen, the windows of resolution |
+| `spacetime/` | the four null links of $E_{12}$, the dictionary between the copies and the links |
+| `light/`, `quantum/` | the walk on the links: light, Dirac, Born's rule, a pair's correlation |
+| `matter/` | the nucleon, few bodies, nuclei, hydrogen, atoms and molecules |
+| `config.py` | every setting, with its kind (given, put in, found) and its price in numbers |
+| `tests/` | the experiments: `python -m physics.tests.run_all` |
+
+Every number quoted in the papers is a test. The functions are named after what they read, so the code can be read as
+the physics. Lean proved the trunk on which this stands, and it closes the gaps the package flags as debts.
 
 ## Read on
 
@@ -236,7 +279,7 @@ README.md AGENTS.md CONTRIBUTING.md CITATION.cff LICENSE LICENSE-text NOTICE   t
 lakefile.toml lean-toolchain lake-manifest.json requirements.txt                the build (Lean, Python)
 src/        the physics as programs, one folder a language:
   lean/     the Lean libraries Physics, Laws, Reached, Mixed, TopDown, Contrib (srcDir; module names start at the library)
-  python/   the package physics: the article's calculations in plain Python, every quoted number a test
+  python/   the package physics, the core: it generates the physics; its tests are the measured world
 paper/      the papers' LaTeX sources (note, letter, article, book, questions) and their figures (paper/figures/)
 registry/   the records, one a claim (registry/results/*.jsonl), the sections they are filed under (headlines.json), the established results
 sims/       the runs, runNNNN/ each with its script and lab notes

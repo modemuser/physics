@@ -24,7 +24,7 @@ from physics.machine import loop, world
 from physics.modem.modem import Modem
 from physics.observer import Observer
 
-PARTS = ("machine.world", "modem.modem")
+PARTS = ("machine.world", "modem.modem", "observer.Observer")
 
 
 @dataclass

@@ -56,16 +56,31 @@ class Observer:
         return math.sqrt(c2) * self.interval
 
 
-    # ---- eyes: an observer sees only the modem's screen (physics.universe, run 2413)
+    # ---- eyes: an observer sees only the modem's screen (physics.universe, runs 2413, 2414)
+    def lens(self) -> "Any":
+        """The observer's lens on the screen: the boost of rapidity y in the plane where E_12's turn stretches, seen on
+        the screen (the projections of the boost plane's v+ and v- onto the four links, both time-like there). At
+        y = 0 it is the identity."""
+        import numpy as np
+        return screen_boost(self.y)
+
     def look(self, modem: "Any", t0: int, n: int) -> dict:
-        """A glimpse of the window [t0, t0 + n) on the modem's screen: its data and labels, and space-time's reading of
-        each body's link vector at each tick ('body', 'light', 'space', or 'nothing' when all four bits are nought).
-        The observer never sees the universe, the machine or the modem's inside; it prepares nothing (the user does).
-        The depth y does not act here yet: the lens is not applied."""
+        """A glimpse of the window [t0, t0 + n) on the modem's screen through this observer's lens: every point,
+        place and the screen's turn are boosted by the lens (the turn conjugated), and each point is read by the form
+        ('body', 'light', 'space', 'nothing'). The observer never sees the universe, the machine or the modem's
+        inside; it prepares nothing (the user does)."""
+        import numpy as np
         from physics import spacetime
         seen = modem.read(t0, n)
+        B = self.lens()
+        Binv = np.linalg.inv(B)
+        boost = lambda v: tuple(float(x) for x in B @ np.asarray(v))
+        seen["turn"] = tuple(tuple(float(x) for x in row) for row in B @ np.asarray(seen["turn"]) @ Binv)
         for b in seen["bodies"].values():
-            b["seen"] = tuple("nothing" if not any(v) else spacetime.link_reading(v)[0] for v in b["links"])
+            b["points"] = tuple(boost(v) for v in b["points"])
+            b["place"] = boost(b["place"])
+            b["seen"] = tuple(spacetime.point_reading(v)[0] for v in b["points"])
+        seen["annihilations"] = tuple((a, c, boost(v)) for a, c, v in seen["annihilations"])
         return seen
 
 def from_u(u: float | Fraction) -> Observer:
@@ -309,3 +324,27 @@ def drift_as_hypercharge(root) -> Fraction:
     """-f/6: the hypercharge the day's drift reads, equal to particles.particle(root).Y (tested)."""
     from physics.machine.tick import day_sum
     return Fraction(-day_sum(root), 6)
+
+
+def screen_boost(y: float):
+    """The Lorentz boost of rapidity y on the screen R^(3,1), in the plane spanned by the projections of E_12's boost
+    plane (boost_plane(12): v+, v-) onto the four null links (modem.modem.SCREEN_LINKS). The plane holds a time-like
+    vector, so it is a (1,1) plane with two null directions e1, e2 (<e1, e2> = -1): x = a e1 + b e2 + x_perp goes to
+    e^y a e1 + e^-y b e2 + x_perp (run 2414)."""
+    import numpy as np
+    from physics.modem.modem import SCREEN_LINKS
+    from physics.spacetime import cartan, null_links
+    eta = np.diag([-1.0, 1, 1, 1])
+    lam, vp, vm, G = boost_plane(12)
+    links = np.array(null_links(12), dtype=float)
+    C = np.array(cartan(12), dtype=float)
+    gram = links @ C @ links.T
+    p, q = (SCREEN_LINKS @ np.linalg.solve(gram, links @ C @ v) for v in (vp, vm))
+    A, Bc, D = p @ eta @ p, p @ eta @ q, q @ eta @ q            # null l = p + c q: A + 2 Bc c + D c^2 = 0
+    disc = Bc * Bc - A * D
+    assert disc > 0, "the boost plane is not a (1,1) plane on the screen"
+    e1, e2 = (p + ((-Bc + sgn * math.sqrt(disc)) / D) * q for sgn in (1, -1))
+    e2 = e2 / -(e1 @ eta @ e2)
+    if e1[0] < 0:
+        e1, e2 = -e1, -e2
+    return (np.eye(4) + (math.exp(y) - 1) * np.outer(e1, -(e2 @ eta)) + (math.exp(-y) - 1) * np.outer(e2, -(e1 @ eta)))

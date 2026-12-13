@@ -130,6 +130,13 @@ def _make_defaults() -> dict[str, Setting]:
             used_by=("modem.modem.Modem",),
         ),
         Setting(
+            name="lens_plane",
+            value="E12 boost plane on the screen",
+            meaning="The plane in which an observer's depth y boosts the screen (observer.screen_boost): the projections onto the four null links of E_12's Coxeter boost plane (observer.boost_plane(12), nodes in order 0..11; run 2303), both time-like there; run 2414",
+            kind="put in",
+            used_by=("observer.Observer",),
+        ),
+        Setting(
             name="alpha_em",
             value=1.0 / 137.035999084,
             meaning="Put-in fine-structure constant alpha (1/137.036); scale is ratios only, observer ruler is a_B",
@@ -668,7 +675,7 @@ def _prices() -> dict[str, NumberClass]:
         "boltzmann_day_period": NumberClass("whole", 30, "30"),
         "nucleon_spin_split": NumberClass("rational", Fr(1, 4), "1/4"),
         "fk_alpha": NumberClass("rational", Fr(1, 4), "1/4"),
-        **{n: NumberClass("switch") for n in ("world_crossing", "world_meeting", "modem_placement", "net_potential", "coulomb_attraction", "jaynes_1s_target", "place_order",
+        **{n: NumberClass("switch") for n in ("lens_plane", "world_crossing", "world_meeting", "modem_placement", "net_potential", "coulomb_attraction", "jaynes_1s_target", "place_order",
                                                "observer_directions_continuous")},
     }
 

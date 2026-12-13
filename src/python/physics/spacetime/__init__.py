@@ -217,3 +217,13 @@ def link_reading(counts: Sequence[int | Fraction], n: int = 12) -> tuple[str, Fr
     v = [sum((Fraction(a) * x[k] for a, x in zip(counts, links)), Fraction(0)) for k in range(n)]
     q = form(n, v, v)
     return ("light" if q == 0 else "body" if q < 0 else "space"), q
+
+
+def point_reading(x: Sequence[float], tol: float = 1e-9) -> tuple[str, float]:
+    """A point of R^(3,1) (t; x, y, z) read by the form -t^2 + x^2 + y^2 + z^2: 'nothing' at the origin, 'light' when
+    the form is zero, 'body' when negative, 'space' when positive (run 2414). The screen's links make this the same
+    reading as link_reading on the four bits."""
+    q = -x[0] ** 2 + x[1] ** 2 + x[2] ** 2 + x[3] ** 2
+    if max(abs(v) for v in x) < tol:
+        return "nothing", 0.0
+    return ("light" if abs(q) < tol else "body" if q < 0 else "space"), q

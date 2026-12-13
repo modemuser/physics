@@ -66,12 +66,13 @@ def test_scattering_lengths() -> None:
 
 
 def test_the_scale_without_the_deuterons_pin() -> None:
-    """run 2371: kappa = m c^2/24 (u = 6 hbar/(m c), m c^2 = 938.92 MeV passed in): at x_d = 0.875 with s = 1/4 the deuteron
+    """run 2371: kappa = m c^2/24 (u = 6 hbar/(m c), passed as per=24; the package now uses the day, m c^2/ℸ): at x_d = 0.875 with s = 1/4 the deuteron
     binds 2.196 MeV, the triton 8.334, helium-3 7.688 (measured 2.225, 8.482, 7.718)"""
     from physics import config
     from physics.matter import seesaws
-    kappa, n = F.walk_scale(938.92)
-    assert abs(kappa - 938.92 / 24) < 1e-12
+    kappa, n = F.walk_scale(938.92, per=24)
+    assert abs(kappa - 938.92 / 24) < 1e-12 and n == 6
+    assert F.walk_scale(938.92) == (938.92 / 30, float(np.sqrt(45)))   # the day (CRY-NEW-174)
     x = {A: X_D_AT_THE_SCALE * seesaws.pull_per_pair(A, Z) / seesaws.pull_per_pair(2, 1) for A, Z in ((2, 1), (3, 1))}
     assert abs(F.gain(2, x[2], 400) * kappa - 2.196) < 0.002
     bt = F.gain(3, x[3], 50) * kappa

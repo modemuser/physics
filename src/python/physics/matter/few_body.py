@@ -297,9 +297,10 @@ def rms_distance(A: int, x: float, R2: int) -> float:
     return float(np.sqrt((v ** 2) @ (1 / inverse_distances(A, R2) ** 2).mean(axis=1)))
 
 
-def walk_scale(rest_energy: float) -> tuple[float, float]:
-    """(kappa, u / (hbar/(m c))): kappa = 3 hbar^2/(2 m u^2) = 3 m c^2/(2 n^2) with u = n hbar/(m c),
-    n = config 'raster_unit_in_compton' (6: kappa = m c^2/24, run 2371)"""
-    from physics import config
-    n = config.get("raster_unit_in_compton")
-    return 3 * rest_energy / (2 * n * n), float(n)
+def walk_scale(rest_energy: float, per: int | None = None) -> tuple[float, float]:
+    """(kappa, u / (hbar/(m c))): the walk's scale is a day's share of the rest energy, kappa = m c^2/ℸ (CRY-NEW-174),
+    and the raster's unit follows from kappa = 3 hbar^2/(2 m u^2): u = sqrt(3 ℸ/2) hbar/(m c) = 3 sqrt5 hbar/(m c).
+    per: the divisor, ℸ unless given (run 2371 used 24, u = 6 hbar/(m c), as a count match; kept for its test)"""
+    from physics.machine.tick import DAY
+    d = DAY if per is None else per
+    return rest_energy / d, float(np.sqrt(1.5 * d))

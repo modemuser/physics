@@ -345,13 +345,6 @@ def _make_defaults() -> dict[str, Setting]:
             used_by=("thermo.boltzmann.jaynes_2p_candidates",),
         ),
         Setting(
-            name="raster_unit_in_compton",
-            value=6,
-            meaning="The raster's unit u in the nucleon's Compton lengths hbar/(m c): u = 6 hbar/(m c), so the walk's scale kappa = 3 hbar^2/(2 m u^2) = m c^2/24 (run 2371). A count match (run 2368 read u = 6.03 hbar/(m c) from the deuteron), not derived; it takes out the deuteron's pin of the scale",
-            kind="put in",
-            used_by=("matter.few_body.walk_scale",),
-        ),
-        Setting(
             name="helium4_binding",
             value=28.296,
             meaning="Measured binding of helium-4 in MeV: the unit of matter.nucleus's cluster chart (a borrowed formula). Moved from a module constant by shake 2 (13 Dec)",
@@ -488,7 +481,7 @@ def _make_defaults() -> dict[str, Setting]:
             value="U(z) = exp(-z H) at theta = 0, pi/2, pi",
             meaning="One complex-time propagator U(z) = exp(-z H) on the net: Feynman-Kac count at theta = 0, Schroedinger/Wick quarter turn at theta = pi/2, carried sign at theta = pi. Found (run 2327), given the Born total (law_born_rule, found in run 2328): d/dtau |U|^2 = -2 cos(theta) <H>, so only theta = +-pi/2 keeps what the observer reads summing to the same; the machine's own lifted tick is exp(-i H) with H Hermitian (eigenvalues whole multiples of 2 pi/30), its inverse exp(+i H)",
             kind="found",
-            used_by=(
+            used_by=("matter.seesaws.touching", 
                 "matter.twobody.ground",
                 "matter.few_body.gain",
                 "matter.few_body.binding",
@@ -652,7 +645,6 @@ def _prices() -> dict[str, NumberClass]:
         "cut_and_project_radius": NumberClass("whole", 6, "6"),
         "observer_depth": NumberClass("modem", math.log(2) / 2, "ln2/2"),
         "boltzmann_day_period": NumberClass("whole", 30, "30"),
-        "raster_unit_in_compton": NumberClass("whole", 6, "6"),
         "nucleon_spin_split": NumberClass("rational", Fr(1, 4), "1/4"),
         "fk_alpha": NumberClass("rational", Fr(1, 4), "1/4"),
         **{n: NumberClass("switch") for n in ("net_potential", "coulomb_attraction", "jaynes_1s_target", "place_order",

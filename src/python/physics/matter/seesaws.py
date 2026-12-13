@@ -49,6 +49,8 @@ from physics.matter import day_split
 from physics.matter import nucleon_force
 from physics.matter import slots
 
+BORROWED_LAWS: tuple[str, ...] = ("law_the_thread",)   # eigsh in crystal/touching: the lowest state of a Hamiltonian
+
 Root = tuple[int, ...]
 Slot = frozenset[int]
 

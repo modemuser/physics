@@ -139,3 +139,50 @@ def ring_shares(n: int = 200_000, seed: int = 0) -> dict[tuple[int, int], float]
 NDArrayF = Any
 NDArrayB = Any
 _ = math
+
+
+class Net:
+    """Chronons moving on the holon net, an engine for machine.loop (run 2409). A chronon sits at a lattice point x
+    (a holon) and is an edge to x + alpha; on a tick it crosses its edge and turns, alpha -> W alpha. Three rules for
+    when it crosses, all kept ('the obvious one or all'):
+        'bit'     on the ticks it carries a bit, <W alpha, theta> != 0 (the default: a tick moves only with a bit)
+        'signed'  by the bit's sign, x -> x + <W alpha, theta> alpha
+        'every'   on every tick; a day's move is then 30 P_1 alpha, its steady part (hypercharge)
+    """
+
+    RULES = ("bit", "signed", "every")
+
+    def __init__(self, roots: Sequence[Sequence[int]], places: Sequence[Sequence[int]] | None = None,
+                 rule: str = "bit") -> None:
+        from physics import e8
+        from physics.machine import tick
+        assert rule in self.RULES, rule
+        self.W = tick.tick_matrix()
+        self.theta = e8.THETA
+        self.rule = rule
+        self.roots = [tuple(int(v) for v in r) for r in roots]
+        self.x = [tuple(int(v) for v in p) for p in (places or [(0,) * 8] * len(self.roots))]
+        self.t = 0
+
+    def step(self, n: int = 1) -> None:
+        from physics import e8
+        for _ in range(n):
+            new_x, new_r = [], []
+            for x, a in zip(self.x, self.roots):
+                wa = e8.act(self.W, a)
+                g = e8.inner(wa, self.theta)
+                k = {"bit": int(g != 0), "signed": g, "every": 1}[self.rule]
+                new_x.append(tuple(xi + k * ai for xi, ai in zip(x, a)))
+                new_r.append(wa)
+            self.x, self.roots = new_x, new_r
+            self.t += 1
+
+    def spread(self) -> int:
+        """The largest squared distance (E8's form) between two of the chronons' holons."""
+        from physics import e8
+        d = 0
+        for i in range(len(self.x)):
+            for j in range(i + 1, len(self.x)):
+                v = tuple(a - b for a, b in zip(self.x[i], self.x[j]))
+                d = max(d, e8.inner(v, v))
+        return d

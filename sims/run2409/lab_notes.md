@@ -26,3 +26,17 @@ three on the four links), and the colour of each one.
 that have moved apart. What is missing is a rule between neighbouring pixels, the hop term of the field step
 (CRY-NEW-192), a bracket along a link with a charge-dependent amplitude (CRY-969).
 **Limits.** One proton root and its 90 triples (30 tried); three starting pixels; plate resolution only.
+
+## The holon net: pixels connected by their own chronons
+
+**Searched.** `machine.holons` (run 2272, CRY-NEW-56): a holon is a point x of E8's lattice, its 240 chronons the
+edges to x + r; shown through the screen's decagon window; rings of the day's five chronons and their opposites.
+**Tested (exploring, rule chosen as the obvious one, all three kept).** A chronon crosses its own edge, x -> x + alpha,
+and turns, alpha -> W alpha: on bit ticks ('bit'), by the bit's sign ('signed'), or every tick ('every').
+**Found** (engine `holons.Net`, test `test_loop.test_on_the_holon_net_the_left_handed_proton_moves_as_one`): of the 90
+proton-root triples exactly the 18 Q Q Q (three left-handed quarks, Y = 1/6 each) are back together at the end of every
+day, under all three rules; the 66 Q d u and 6 X u u part. Under 'every' a day's move is exactly 30 P_1 alpha, the
+steady part, hypercharge: equal hypercharge, equal drift. On the plate the same Q Q Q triples part at 120 link steps a
+year. Not predicted (the question was only whether anything holds).
+**Reading, not shown:** the left-handed proton is a body on the holon net; the right-handed quarks (d, u, different Y)
+are what makes the others part, so holding a u u d made of mixed hands needs the weak carrier or a meeting.

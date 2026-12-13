@@ -106,11 +106,45 @@ def test_meetings_on_one_pixel_do_not_hold_a_nucleon() -> None:
         assert abs(s[0] - 60) <= 2 and abs(s[-1] - 240) <= 2, (meet, s)
 
 
+def _proton_triples() -> list[tuple[tuple[int, ...], ...]]:
+    from physics.matter import seesaws as S
+    proton = S.proton(S.all_slots()[0])
+    col = [x for x in P.all_particles() if x.name != "gluon" and L.hour_pair(tuple(x.root)) != (0, 0)]
+    up = [tuple(int(v) for v in x.root) for x in col if x.charge == F(2, 3)]
+    dn = [tuple(int(v) for v in x.root) for x in col if x.charge == F(-1, 3)]
+    return [(a, b, c) for a in up for b in up if b > a for c in dn
+            if tuple(x + y + z for x, y, z in zip(a, b, c)) == tuple(proton)]
+
+
+def test_on_the_holon_net_the_left_handed_proton_moves_as_one() -> None:
+    """Run 2409 (CRY-NEW-199): chronons crossing their own edges on E8's lattice (machine.holons.Net). Of the 90 quark
+    triples summing to the proton root, exactly the 18 Q Q Q (three left-handed quarks, Y = 1/6 each) are back
+    together at the end of every day, under each of the three crossing rules; the 72 others (Q d u, X u u) part. With
+    crossing on every tick a day's move is 30 P_1 alpha, the steady part (hypercharge)."""
+    from collections import Counter
+    from physics.machine import holons as H
+    from physics.modem import modulation as Mo
+    names = {tuple(int(v) for v in x.root): x.name for x in P.all_particles()}
+    trip = _proton_triples()
+    for rule in H.Net.RULES:
+        together = []
+        for t3 in trip:
+            net = H.Net(t3, rule=rule)
+            lp = Lp.Loop(net, [Lp.Snapshot("spread", Lp.DAY, f=lambda e: e.spread())]).run(2 * Lp.DAY)
+            if all(v == 0 for _, v in lp.reading("spread")):
+                together.append(t3)
+        assert Counter(tuple(sorted(names[q] for q in t3)) for t3 in together) == Counter({("Q", "Q", "Q"): 18}), rule
+    u = next(tuple(int(v) for v in x.root) for x in P.all_particles() if x.name == "u")
+    net = H.Net([u], rule="every")
+    net.step(Lp.DAY)
+    assert net.x[0] == tuple(30 * v for v in Mo.piece(u, 1))
+
+
 def main() -> int:
     for t in (test_a_day_brings_every_root_back, test_the_readers_close_once_a_window,
               test_a_quark_shows_colour_by_the_hour_and_none_by_the_day, test_a_nucleon_is_colourless_at_every_tick,
               test_windows_are_whole_ticks, test_the_plate_runs_in_the_loop,
-              test_meetings_on_one_pixel_do_not_hold_a_nucleon):
+              test_meetings_on_one_pixel_do_not_hold_a_nucleon, test_on_the_holon_net_the_left_handed_proton_moves_as_one):
         t()
         print(f"ok {t.__name__}", flush=True)
     return 0

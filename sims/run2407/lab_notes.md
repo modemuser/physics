@@ -38,3 +38,15 @@ carriers, longer sees the day's reading only. Which energy a tick is, is not set
 
 **Slips.** None in the numbers; the share measure was a poor choice (above).
 **Limits.** Single roots, not bound states; no energy scale for the tick.
+
+## The now: three ticks, sliding (t-1, t, t+1; CRY-NEW-95's default window)
+
+**Asked.** In the now, do we see the actual particle in the majority? **Predicted** (said in chat before the numbers):
+yes, the particle should win the now. **Found: no**, for a single root in the copies' frame: of 3840 nows (128 matter
+roots x 30), only 968 (0.252) have any kind at least twice; the centre tick is that kind in 600 of them; a root's own
+starting kind is its most frequent majority in 4 of 128 roots. In the copies' frame a single root changes kind almost
+every tick. In the tick's own frame the now shows the same name always (CRY-NEW-194), trivially.
+
+**So** neither frame alone gives an identity kept both in time and in space: the tick's frame keeps it in time, the
+copies' frame in space. Open: whether a bound state (a nucleon as three roots, the seesaw pairs, a deuteron) has a
+kind that wins the now; or whether the observer's frame lies between the two (they are conjugate, CRY-981).

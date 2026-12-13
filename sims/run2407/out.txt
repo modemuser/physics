@@ -82,3 +82,10 @@ starting as d (24 roots): kinds seen over the day: Counter({'other': 138, 'd': 1
   window 10: mean |Q_window - Q_day| = 0.0160
   window 15: mean |Q_window - Q_day| = 0.0000
   window 30: mean |Q_window - Q_day| = 0.0000
+
+--- the now: ticks t-1, t, t+1 (copies frame), all 128 matter roots, all 30 nows
+nows with a majority kind (>= 2 of 3): 968/3840 = 0.252
+  of those, the centre tick is the majority: 600/968
+roots whose most frequent majority-in-the-now is their own starting kind: 4/128
+how many nows the top kind wins, per root: Counter({4: 64, 0: 28, 6: 20, 12: 16})
+examples: [('nu^c', 'other', 4, 4), ('e^c', None, 0, 0), ('d', 'Higgs-shaped', 4, 13), ('d', 'Higgs-shaped', 4, 13), ('u', 'gluon', 4, 8), ('u', 'other', 4, 4), ('u^c', 'other', 12, 16), ('d^c', 'Higgs-shaped', 4, 13)]

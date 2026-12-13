@@ -40,7 +40,7 @@ Marks: ■ proven, ▣ computed, ▤ by-hand, ◆ adopted, ◇ put-in, ○ open,
 | [Spine chapter: Quantum mechanics: the walk](#sp_13) | 53 | 110 | 2 |  |  | 5 |  |  |  |  | 170 | 3 |
 | [Spine chapter: Electromagnetism and light](#sp_14) | 9 | 24 | 2 |  |  | 1 |  |  |  |  | 36 | 2 |
 | [Spine chapter: Gravitation](#sp_15) | 75 | 139 | 10 |  |  | 6 |  | 1 |  |  | 231 | 13 |
-| [Spine chapter: Atomic and nuclear physics](#sp_16) | 2 | 213 | 2 |  |  | 2 |  |  | 1 |  | 220 | 4 |
+| [Spine chapter: Atomic and nuclear physics](#sp_16) | 2 | 213 | 2 |  |  | 2 |  | 1 | 1 |  | 221 | 4 |
 | [Spine chapter: Particle physics: the masses](#sp_17) | 27 | 119 |  |  | 1 | 5 |  | 4 | 1 |  | 157 |  |
 | [Spine chapter: Thermodynamics](#sp_18) | 12 | 17 | 3 |  |  |  |  |  |  |  | 32 |  |
 | [Spine chapter: Cosmology: the world as a whole](#sp_19) | 4 | 13 | 3 |  |  |  |  |  | 1 |  | 21 | 2 |
@@ -67,7 +67,7 @@ Marks: ■ proven, ▣ computed, ▤ by-hand, ◆ adopted, ◇ put-in, ○ open,
 | [What is put in: E8, the order of nodes, the tower's readings](#putin) | 3 | 4 |  | 2 | 32 | 4 | 59 |  |  | 3 | 107 | 3 |
 | [Pictures, in his words](#pictures) | 2 | 3 |  |  |  | 12 |  |  |  |  | 17 |  |
 
-Worked cases in all: 193 of 2023 results.
+Worked cases in all: 193 of 2024 results.
 
 ## Headlines
 
@@ -4475,6 +4475,7 @@ b-Gb against the chart by region (mean, signed): N or Z = 50 2.70 (+2.70) -> 2.2
 - ▣ `CRY-NEW-174` **No three-body term from the slots (the shortfall is exactly 15.4758 w per pair in t and He-4); the walk's Tjon line meets the measured triton and helium-4 when kappa = m c^2/30 (one over the day, not 24): with the triton set, He-4 28.380 MeV (+0.3%), the deuteron 2.323 (+4.4%), He-3 7.889 (+2.2%).** Computed (run 2387; seesaws.ground_pull; few_body gain and mean_inverse_distance). Shortfall of the many-body day split against its pairs at their best: 46.43 w (A = 3), 92.86 w (A = 4), 15.4758 per pair in both. Rescaling run 2386's curve: it meets the measured pair at kappa = m c^2/30.72. Direct at kappa = m c^2/30 (u = 3 sqrt5 hbar/(m c), light unit 1.0214 MeV), x_d = 0.91431 set by the triton: d 2.323, He-3 7.889, He-4 28.380 MeV. — runs 2387 *Open: kappa = m c^2/30 and x_d near 32/35 are readings formed after the numbers; the triton is set by its measured value; He-3 over-bound (the light weaker at the larger unit) and the deuteron 4.4 per cent over.*
 - ▣ `CRY-NEW-175` **At kappa = m c^2/ℸ the deuteron sets x_d = 0.9078 and the triton s = 0.239; He-3 and He-4 see only x = x_d s-share (fixed by the triton): He-3 7.889 (+2.2%), He-4 28.380 (+0.3%); x_d = 1 moves the deuteron alone, to 3.73 MeV.** Computed (run 2388; few_body, seesaws.pull_per_pair under config.override). x_d = 0.907775 by d = 2.2246; s = 0.238989 by t = 8.482 (share 0.843001); He-3 7.889, He-4 28.380 MeV. At x_d = 1 the triton keeps x = 0.76526 with s = 0.3947, and the deuteron is 3.732 MeV. — runs 2388 *Open: x_d and s are set by the deuteron and the triton; neither lands on a small fraction; He-3 over-bound (the light at the unit 3 sqrt5 hbar/(m c)).*
 - ▣ `CRY-NEW-176` **x_d is the pull's unit w in units of kappa, which only the deuteron measures alone; with s = 1/4 all four light nuclei hang on w: at w = kappa/36 (x_d = 1) they are 39 to 68 per cent over-bound, at kappa/40 5 to 8 per cent under; the data want w = kappa/39.37 = 0.795 MeV.** Computed (run 2389; few_body, seesaws.ground_pull; kappa = m c^2/ℸ; light included). x_A = pull_A w/kappa, pull_A = ℸ(1 - s) + s X_A (X_2 = 54, X_3 = X_4 = 30.524). s = 1/4, w = kappa/36: d 3.732, t 12.789, He-3 12.170, He-4 39.334 MeV; w = kappa/40: d 2.110, t 7.809, He-3 7.220, He-4 26.651 MeV. — runs 2389 *Open: The pull's unit w = kappa/39.37 from the structure (a guide formed after the number: (m_n - m_p)/phi = 0.7993 MeV, 0.5 per cent; w is the w root of the proton-neutron step).*
+- ✗ `CRY-NEW-177` **The pull's unit as the neutron step through phi fails: w = (m_n - m_p)/phi = kappa/39.155 over-binds d +7.9%, t +2.9%, He-3 +5.4%, He-4 +2.5%; the deuteron near threshold amplifies w about fifteen-fold, so the nuclei pin w to about 0.1 per cent and a 0.5 per cent match is not enough.** Computed (run 2390; s = 1/4, kappa = m c^2/ℸ, light included, nothing fitted; m_n - m_p measured). d 2.400, t 8.726, He-3 8.131, He-4 29.006 MeV. — runs 2390 *Open: The pull's unit w = kappa/39.37 from the structure.*
 
 <a id="sp_17"></a>
 ## Spine chapter: Particle physics: the masses

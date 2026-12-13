@@ -1,0 +1,5 @@
+w = (m_n - m_p)/phi = 0.7993 MeV = kappa/39.155; s = 1/4; kappa = m c^2/ℸ = 31.297 MeV
+  d       2.400  measured   2.225   +7.90%
+  t       8.726  measured   8.482   +2.88%
+  He-3    8.131  measured   7.718   +5.35%
+  He-4   29.006  measured  28.296   +2.51%

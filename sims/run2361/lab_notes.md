@@ -40,3 +40,12 @@ so the bits' pull between nucleons is a direct term in the root product and an i
 - The nucleon force of the day balance has the shape textbook physics writes as V_0 + V_tau tau.tau', with the root
   product as its range part; textbook nucleon forces also carry sigma.sigma' and (sigma.sigma')(tau.tau'), which is
   what makes like pairs nearly bind in the singlet. Ours has no sigma: that is the missing term, named.
+
+## Slip: a rediscovery (found after the run, on a follow-up question)
+The search words ('nucleon spin', 'spin doublet root', ...) returned nothing; a direct scan of the records for 'spin'
+with chi or chirality found CRY-1949 (run 2183): no sl(2) commuting with the standard model in E8 gives every nucleon
+root spin 1/2 (0, 4 or 6 of ten slots). S2 here repeats it (6 doublets of 10). Also on the map: CRY-1950 (spin 1/2 put
+in across the modem as root x two-component spinor: nuclear J classes right, 10 of 14 J-parities), CRY-2006 (two
+chronons' event of two: the difference channel is the singlet, weight sin^2(Theta/2) = (1 - h1.h2)/2 with h = chi i
+conj(chi) the chronon's spin direction; Pauli's 2 per orbital), CRY-2037 (Bell from that singlet), CRY-005 (spin in
+E12's A3, orthogonal to E8). The record CRY-NEW-145 now says what is new and what is not.

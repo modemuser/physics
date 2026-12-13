@@ -77,10 +77,40 @@ def test_the_plate_runs_in_the_loop() -> None:
     assert a.reading("hour") == b.reading("hour") and pl.t == tick.DAY
 
 
+def test_meetings_on_one_pixel_do_not_hold_a_nucleon() -> None:
+    """Run 2409 (CRY-NEW-198), a failed prediction kept as a test: three quark roots summing to the proton root, on
+    three neighbouring pixels of the plate, fly apart under every meeting rule (none, reflect, pass, fuse): the spread
+    on the four links is 60 after a year and 240 after four, 15 link steps a day. Meetings act only on one pixel, and
+    once apart the three never meet again."""
+    import numpy as np
+    from physics import e8
+    from physics.machine import plate as Pl
+    from physics.matter import seesaws as S
+    proton = S.proton(S.all_slots()[0])
+    col = [x for x in P.all_particles() if x.name != "gluon" and L.hour_pair(tuple(x.root)) != (0, 0)]
+    up = [tuple(x.root) for x in col if x.charge == F(2, 3)]
+    dn = [tuple(x.root) for x in col if x.charge == F(-1, 3)]
+    t3 = next((a, b, c) for a in up for b in up if b > a for c in dn
+              if tuple(x + y + z for x, y, z in zip(a, b, c)) == tuple(proton))
+
+    def spread(pl: Pl.Plate) -> int:
+        c = pl.places().astype(int)
+        return max(int(np.abs(c[i] - c[j]).sum()) for i in range(3) for j in range(i + 1, 3))
+
+    for meet in (False, True, "pass", "fuse"):
+        pl = Pl.Plate(L=512)
+        pl.add([[256, 256], [257, 256], [256, 257]], [e8.INDEX[q] for q in t3])
+        pl.meet = meet
+        lp = Lp.Loop(pl, [Lp.Snapshot("spread", Lp.YEAR, f=spread)]).run(4 * Lp.YEAR)
+        s = [v for _, v in lp.reading("spread")]
+        assert abs(s[0] - 60) <= 2 and abs(s[-1] - 240) <= 2, (meet, s)
+
+
 def main() -> int:
     for t in (test_a_day_brings_every_root_back, test_the_readers_close_once_a_window,
               test_a_quark_shows_colour_by_the_hour_and_none_by_the_day, test_a_nucleon_is_colourless_at_every_tick,
-              test_windows_are_whole_ticks, test_the_plate_runs_in_the_loop):
+              test_windows_are_whole_ticks, test_the_plate_runs_in_the_loop,
+              test_meetings_on_one_pixel_do_not_hold_a_nucleon):
         t()
         print(f"ok {t.__name__}", flush=True)
     return 0

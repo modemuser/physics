@@ -130,7 +130,7 @@ def test_every_put_in_has_its_price() -> None:
             assert c.machine is not None and c.record, f"{name}: a measured real must name its machine number and record"
         if c.number in ("modem", "measured"):
             assert not any(u.split(".")[0] in config.MACHINE_MODULES for u in s.used_by), f"{name} reaches the machine"
-    assert config.measured_reals() == ["alpha_em"]
+    assert config.measured_reals() == ["alpha_em", "mass_ratio_mp_me"]
 
 
 if __name__ == "__main__":

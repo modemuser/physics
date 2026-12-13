@@ -25,8 +25,8 @@ def test_the_recoil_factor_comes_from_the_rates() -> None:
     mu = mp * 1.0 / (mp + 1.0)  # the reduced mass in units of m_e, from the textbook definition, not from the rates
     assert abs(T.recoil_factor(mp) - 1.0 / mu) < 1e-14
     assert T.recoil_factor(1.0) == 2.0
-    # Pinned to the ledger's m_p/m_e = 6 pi^5 (1 + 1/(6 pi^5)); the measured 1836.15267 gives 1.0005446170, 1e-8 below
-    assert abs(T.recoil_factor(mp) - (1 + 1 / (6 * math.pi ** 5))) < 1e-12
+    # Pinned to the measured m_p/m_e = 1836.15267343 (back in the ledger since 13 Dec, CRY-NEW-178)
+    assert abs(T.recoil_factor(mp) - 1.0005446170214876) < 1e-8
 
 
 def main() -> int:

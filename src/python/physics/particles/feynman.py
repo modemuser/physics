@@ -63,7 +63,7 @@ def corner_matrix(standing: Iterable[Root], signed: bool = True) -> NDArray[np.i
     for ia, a in enumerate(ROOTS):
         for h in vac:
             if inner(a, h) == -1:
-                b = tuple(x + y for x, y in zip(a, h))
+                b = Root(a) + h
                 pa, ph, pb = P.particle(a), P.particle(h), P.particle(b)
                 check_charge_kept(pa, ph, pb)
                 check_colour_kept(pa, ph, pb)
@@ -154,12 +154,12 @@ def tick_signs(order: int = 30) -> tuple[int, ...]:
     while frontier:
         new: list[Root] = []
         for a in frontier:
-            na = tuple(-x for x in a)
+            na = -Root(a)
             if na not in eta:
                 eta[na] = eta[a] * eps(a, na) * eps(img[a], img[na])
                 new.append(na)
             for b in list(eta):
-                c = tuple(x + y for x, y in zip(a, b))
+                c = Root(a) + b
                 if c in roots and c not in eta:
                     eta[c] = eta[a] * eta[b] * eps(img[a], img[b]) * eps(a, b)
                     new.append(c)
@@ -167,11 +167,11 @@ def tick_signs(order: int = 30) -> tuple[int, ...]:
     if len(eta) != len(ROOTS):
         raise ValueError(f"the lift reached {len(eta)} roots")
     for a in ROOTS:                                    # every rule, every pair
-        na = tuple(-x for x in a)
+        na = -Root(a)
         if eta[na] != eta[a] * eps(a, na) * eps(img[a], img[na]):
             raise ValueError("eta(-a) rule fails")
         for b in ROOTS:
-            c = tuple(x + y for x, y in zip(a, b))
+            c = Root(a) + b
             if c in roots and eta[c] != eta[a] * eta[b] * eps(img[a], img[b]) * eps(a, b):
                 raise ValueError(f"no lift: the rule fails at {a}, {b}")
     return tuple(eta[r] for r in ROOTS)

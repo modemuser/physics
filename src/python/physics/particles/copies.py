@@ -20,8 +20,8 @@ from fractions import Fraction
 from functools import lru_cache
 
 from physics import e8
+from physics.e8 import Root
 
-Root = tuple[int, ...]
 COPYLAB: dict[int, tuple[int, int, int]] = {1: (1, 0, 0), 2: (1, 1, 0), 3: (1, 1, 1), 4: (-3, -2, -1)}
 
 
@@ -44,7 +44,7 @@ def copy_of(r: Root) -> int | None:
     for k, lab in COPYLAB.items():
         if t == lab:
             return k
-        if t == tuple(-x for x in lab):
+        if t == -Root(lab):
             return -k
     return None
 
@@ -75,16 +75,16 @@ def _matter_table() -> dict[Root, tuple[str, int]]:
     copies = {k: [r for r in roots if copy_of(r) == k] for k in COPYLAB}
     carrier: dict[int, Root] = {}
     for j in (2, 3, 4):
-        cand = [c for c in roots if all(tuple(a + b for a, b in zip(v, c)) in set(copies[j]) for v in copies[1])]
+        cand = [c for c in roots if all(Root(v) + c in set(copies[j]) for v in copies[1])]
         assert len(cand) == 1
         carrier[j] = cand[0]
     table: dict[Root, tuple[str, int]] = {}
     for v in copies[1]:
         name = _name_of(frozenset(i for i, s in enumerate(_five_signs(v)) if s == 1))
         for j in (1, 2, 3, 4):
-            w = v if j == 1 else tuple(a + b for a, b in zip(v, carrier[j]))
+            w = v if j == 1 else Root(v) + carrier[j]
             table[w] = (name, j)
-            table[tuple(-x for x in w)] = ("-" + name, -j)
+            table[-Root(w)] = ("-" + name, -j)
     return table
 
 

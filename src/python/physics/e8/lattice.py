@@ -25,7 +25,7 @@ def line_indices() -> tuple[int, ...]:
     seen: set[Root] = set()
     out: list[int] = []
     for i, r in enumerate(ROOTS):
-        if tuple(-x for x in r) in seen:
+        if -Root(r) in seen:
             continue
         seen.add(r)
         out.append(i)

@@ -24,7 +24,73 @@ for _a, _b in EDGES:
 I8 = np.eye(8, dtype=np.int64)
 THETA = (2, 3, 4, 6, 5, 4, 3, 2)
 
-Root = tuple[int, ...]
+
+
+class Root(tuple):
+    """A root of E8, or any vector of its root lattice: eight whole numbers, its coefficients on the simple roots.
+
+    It is a tuple (hashes, compares and indexes as one), and it adds as a vector:
+
+        -r          the opposite root (the other end of the seesaw)
+        a + b, a - b, k * a     sums, differences and whole multiples, coordinate by coordinate
+        a @ b       the inner product <a, b> through the Cartan matrix (2 for a root with itself)
+
+    and reads itself: r.particle (the one label set, particles), r.name, r.charge, r.bits (its thirty bits a day)."""
+
+    __slots__ = ()
+
+    def __new__(cls, v: Iterable[Any]) -> "Root":
+        return super().__new__(cls, (int(x) for x in v))
+
+    def __neg__(self) -> "Root":
+        return Root(-x for x in self)
+
+    def __pos__(self) -> "Root":
+        return self
+
+    def __add__(self, other: Sequence[int]) -> "Root":           # type: ignore[override]
+        return Root(x + y for x, y in zip(self, other, strict=True))
+
+    __radd__ = __add__
+
+    def __sub__(self, other: Sequence[int]) -> "Root":
+        return Root(x - y for x, y in zip(self, other, strict=True))
+
+    def __rsub__(self, other: Sequence[int]) -> "Root":
+        return Root(y - x for x, y in zip(self, other, strict=True))
+
+    def __mul__(self, k: int) -> "Root":                         # type: ignore[override]
+        if not isinstance(k, (int, np.integer)):
+            return NotImplemented
+        return Root(k * x for x in self)
+
+    __rmul__ = __mul__
+
+    def __matmul__(self, other: Sequence[int]) -> int:
+        return inner(self, other)
+
+    def __rmatmul__(self, other: Sequence[int]) -> int:
+        return inner(other, self)
+
+    @property
+    def particle(self) -> Any:
+        from physics import particles
+        return particles.particle(self)
+
+    @property
+    def name(self) -> str:
+        return self.particle.name
+
+    @property
+    def charge(self) -> Fraction:
+        return self.particle.charge
+
+    @property
+    def bits(self) -> tuple[int, ...]:
+        from physics.machine import tick
+        return tuple(tick.bits(self))
+
+
 
 
 
@@ -87,19 +153,19 @@ def _closure() -> list[Root]:
     return sorted(roots)
 
 
-ROOTS: list[Root] = _closure()
+ROOTS: list[Root] = [Root(r) for r in _closure()]
 assert len(ROOTS) == 240
 INDEX: dict[Root, int] = {r: i for i, r in enumerate(ROOTS)}
 ROOT_ARRAY: NDArray[np.int64] = np.array(ROOTS, dtype=np.int64)
 
 
-def neg(r: Root) -> Root:
-    return tuple(-x for x in r)
+def neg(r: Sequence[int]) -> Root:
+    return -Root(r)
 
 
 def act(M: NDArray[np.int64], r: Root) -> Root:
     """Image of a root under an integer matrix (whole coordinates only; a fraction is an error)."""
-    return tuple(int(x) for x in M @ _whole(r))
+    return Root(M @ _whole(r))
 
 
 def labels_p(r: Root) -> tuple[int, ...]:

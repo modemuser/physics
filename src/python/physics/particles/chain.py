@@ -21,7 +21,7 @@ ROOTSET = frozenset(ROOTS)
 
 
 def add(a: Root, b: Root) -> Root:
-    return tuple(x + y for x, y in zip(a, b))
+    return Root(a) + b
 
 
 @lru_cache(maxsize=None)
@@ -86,7 +86,7 @@ def survey(max_len: int = 3) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     for gen, eL, ec in electrons():
         t = neg(ec)
-        d = tuple(-x for x in add(eL, ec))
+        d = -Root(add(eL, ec))
         found = chains(eL, t, max_len)
         L = len(found[0]) if found else None
         ws = sorted((chain_weight(eL, p) for p in found), reverse=True)

@@ -35,8 +35,8 @@ from typing import Any, Callable
 from physics import config
 from physics.nuclei import seesaws
 from physics.nuclei import spin_isospin
+from physics.e8 import Root
 
-Root = tuple
 Slot = frozenset
 
 
@@ -57,7 +57,7 @@ class GrainLabel:
     def __call__(self, k: Slot, l: Slot) -> Root:
         """the grain's root: its two roots added (for a deuteron, the place)"""
         a, b = self.parts[0](k), self.parts[1](l)
-        return tuple(x + y for x, y in zip(a, b))
+        return Root(a) + b
 
     def arrives_as(self, k: Slot, l: Slot) -> str:
         from physics.modem import screen
@@ -189,6 +189,95 @@ def readings() -> list[ReadingLabel]:
         nc = config.number_class(name)
         out.append(ReadingLabel(name, nc.machine, config.get(name), nc.record))
     return out
+
+
+# ---------------------------------------------------------------- the textbook's names for the roots, and the check
+
+@dataclass(frozen=True)
+class Multiplet:
+    """one row of a textbook's table of the Standard Model (and of SU(5) and E8 beyond it): how a named field transforms.
+    The machine does not read these: it reads the root (`reading`), and `check` sets the two side by side."""
+    name: str
+    chapter: str                       # where a textbook puts it
+    hypercharge: tuple[Fraction, ...]  # Y, with Q = T3 + Y (two values only for SU(5)'s leptoquark X)
+    weak_isospin: Fraction             # T: 1/2 a doublet, 0 a singlet, 1 the W's triplet
+    colour: int                        # the colour representation's dimension: 1, 3 (or its conjugate), 8
+    hand: int                          # +1 a left-handed field, -1 right-handed, 0 a gauge or ring root
+
+
+_h = Fraction
+TEXTBOOK: tuple[Multiplet, ...] = (
+    Multiplet("Q", "quarks", (_h(1, 6),), _h(1, 2), 3, +1),           # the left-handed quark doublet (u, d)_L
+    Multiplet("u", "quarks", (_h(2, 3),), _h(0), 3, -1),              # the right-handed up quark
+    Multiplet("d", "quarks", (_h(-1, 3),), _h(0), 3, -1),             # the right-handed down quark
+    Multiplet("Qbar", "quarks", (_h(-1, 6),), _h(1, 2), 3, -1),
+    Multiplet("u^c", "quarks", (_h(-2, 3),), _h(0), 3, +1),
+    Multiplet("d^c", "quarks", (_h(1, 3),), _h(0), 3, +1),
+    Multiplet("L", "leptons", (_h(-1, 2),), _h(1, 2), 1, +1),         # the left-handed lepton doublet (nu, e)_L
+    Multiplet("e", "leptons", (_h(-1),), _h(0), 1, -1),               # the right-handed electron
+    Multiplet("Lbar", "leptons", (_h(1, 2),), _h(1, 2), 1, -1),
+    Multiplet("e^c", "leptons", (_h(1),), _h(0), 1, +1),
+    Multiplet("W", "the forces", (_h(0),), _h(1), 1, 0),              # the charged weak bosons
+    Multiplet("gluon", "the forces", (_h(0),), _h(0), 8, 0),          # the gluons, a colour octet
+    Multiplet("X", "beyond: SU(5)", (_h(5, 6), _h(-5, 6)), _h(1, 2), 3, 0),   # SU(5)'s leptoquark bosons
+    Multiplet("ring", "beyond: E8", (_h(0),), _h(0), 1, 0),           # E8's ring of five beyond SU(5) x SU(5)
+)
+MULTIPLET: dict[str, Multiplet] = {m.name: m for m in TEXTBOOK}
+
+_COLOUR_NORM = {1: Fraction(0), 3: Fraction(2, 3), 8: Fraction(2)}    # a colour weight's norm on the carrier of three
+
+
+@dataclass(frozen=True)
+class Reading:
+    """what the machine reads off a root, with no name: charges from the day's thirty bits (E, O the bits on even and
+    odd ticks, CRY-1559: Y = -(E + O)/6, T3 = (E - O)/30, Q = -(2E + 3O)/15), colour from the carrier of three, the
+    hand from E8's grading by SU(5) x SU(5)"""
+    hypercharge: Fraction
+    weak_isospin: Fraction
+    charge: Fraction
+    colour: Fraction
+    hand: int
+
+
+def reading(r: Root) -> Reading:
+    from physics import particles
+    from physics.nuclei import day_split
+    E, O = day_split.eo(r)
+    return Reading(Fraction(-(E + O), 6), Fraction(E - O, 30), Fraction(-(2 * E + 3 * O), 15),
+                   carrier("colour").squared(r), particles.particle(r).hand)
+
+
+def check(name_of: Callable[[Root], str] | None = None) -> list[tuple[str, str, Root]]:
+    """(chapter, what disagrees, root) for every root whose name's textbook row disagrees with the machine's reading of
+    it. name_of(root) -> name; the default is the package's one label set (particles). An empty list: every name fits."""
+    from physics import e8, particles
+    name_of = name_of or (lambda r: particles.particle(r).name)
+    out: list[tuple[str, str, Root]] = []
+    for r in e8.ROOTS:
+        m, x = MULTIPLET.get(name_of(r)), reading(r)
+        if m is None:
+            out.append(("names", f"{name_of(r)!r} is in no textbook row", r))
+            continue
+        if x.charge != x.weak_isospin + x.hypercharge:
+            out.append(("electric charge", "Q != T3 + Y", r))
+        if x.hypercharge not in m.hypercharge:
+            out.append(("hypercharge", f"{m.name}: Y = {x.hypercharge}, the textbook {m.hypercharge}", r))
+        if abs(x.weak_isospin) != m.weak_isospin:
+            out.append(("weak isospin", f"{m.name}: T3 = {x.weak_isospin}, the textbook T = {m.weak_isospin}", r))
+        if x.colour != _COLOUR_NORM[m.colour]:
+            out.append(("colour", f"{m.name}: colour norm {x.colour}, the textbook a {m.colour}", r))
+        if x.hand != m.hand:
+            out.append(("hand", f"{m.name}: hand {x.hand}, the textbook {m.hand}", r))
+    return out
+
+
+NUCLEON_CHARGES = {"proton": Fraction(1), "neutron": Fraction(0), "electron": Fraction(-1), "neutrino": Fraction(0)}
+
+
+def check_root_labels(labels: tuple[RootLabel, ...] = (PROTON, NEUTRON, ELECTRON, NEUTRINO)) -> list[tuple[str, Slot]]:
+    """(label, slot) for every slot where a root label's charge, as the machine reads it, is not the textbook's"""
+    return [(lab.name, k) for lab in labels for k in seesaws.all_slots()
+            if reading(lab(k)).charge != NUCLEON_CHARGES[lab.name]]
 
 
 # ---------------------------------------------------------------- dials: settings that move the machine's outputs

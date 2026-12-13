@@ -24,12 +24,12 @@ from fractions import Fraction
 from physics import e8
 from physics import particles as P
 from physics.nuclei.force import exchange as nf
+from physics.e8 import Root
 
-Root = tuple[int, ...]
 
 
 def _add(a: Root, b: Root) -> Root:
-    return tuple(x + y for x, y in zip(a, b))
+    return Root(a) + b
 
 
 def nests(items: list[Root] | tuple[Root, ...]) -> int:

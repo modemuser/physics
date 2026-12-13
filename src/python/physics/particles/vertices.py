@@ -28,7 +28,7 @@ BOSONS = {"gluon", "W", "X", "ring"}
 
 
 def _neg(r: Root) -> Root:
-    return tuple(-x for x in r)
+    return -Root(r)
 
 
 @lru_cache(maxsize=None)
@@ -39,7 +39,7 @@ def triples() -> tuple[tuple[Root, Root, Root], ...]:
     for a in ROOTS:
         for b in ROOTS:
             if inner(a, b) == -1:
-                c = _neg(tuple(x + y for x, y in zip(a, b)))
+                c = _neg(Root(a) + b)
                 assert c in rs
                 out.add(tuple(sorted((a, b, c))))  # type: ignore[arg-type]
     return tuple(sorted(out))

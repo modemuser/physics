@@ -70,7 +70,7 @@ def d1_counts(eL: Root, ec: Root, mode: str, distinct: bool = False) -> list[int
 
 def ring_links() -> list[Root]:
     five = list(screen.five_chi())
-    return five + [tuple(-x for x in h) for h in five]
+    return five + [-Root(h) for h in five]
 
 
 def d2_count(eL: Root, ec: Root, h: Root, link_turns: bool) -> int:

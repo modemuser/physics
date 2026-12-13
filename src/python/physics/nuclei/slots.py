@@ -36,8 +36,8 @@ from physics import particles as P
 from physics.nuclei import census as light_nucleus
 from physics.machine.tick import bits
 from physics.nuclei.force import exchange as nf
+from physics.e8 import Root
 
-Root = tuple[int, ...]
 
 
 @lru_cache(maxsize=1)
@@ -140,7 +140,7 @@ def root_type(r: Root, eight: list[Root]) -> tuple[str, frozenset[Root]]:
     g = e8.inner(r, s) // 3
     p = {h: e8.inner(r, h) for h in eight}
     if g < 0:
-        return root_type(tuple(-x for x in r), eight)
+        return root_type(-Root(r), eight)
     if g == 3:
         return "place", frozenset([r])
     if g == 2:
@@ -216,7 +216,7 @@ def hop_levels(roots: tuple[Root, ...], signed: bool = True) -> dict[int, int]:
 def linked_deuterons() -> list[tuple[Root, Root]]:
     """The (proton root, neutron root) pairs whose sum is a place: 30 of them, all on disjoint slots."""
     hs = set(places())
-    return [(p, n) for p in protons() for n in neutrons() if tuple(x + y for x, y in zip(p, n)) in hs]
+    return [(p, n) for p in protons() for n in neutrons() if Root(p) + n in hs]
 
 
 def core_field(a: Root, core: tuple[Root, Root]) -> int:
@@ -260,7 +260,7 @@ def link_profile(eight: list[Root]) -> list[list[tuple[str, collections.Counter]
         for a in shell:
             cnt: collections.Counter = collections.Counter()
             for b in filled:
-                c = tuple(x + y for x, y in zip(a, b))
+                c = Root(a) + b
                 if c in Rset:
                     cnt[(names[c][0], c in fset)] += 1
             rows.append((names[a][0], cnt))
@@ -412,14 +412,14 @@ def higgs_relation_holds(p: Root, n: Root) -> bool:
     roots (CRY-1627); true on all 30 linked deuterons."""
     names = _names_and_charges()
     W = tuple(light_nucleus.nucleus_objects()["changer"])
-    h = tuple(x + y for x, y in zip(p, n))
+    h = Root(p) + n
     if h not in set(places()):
         return False
-    nu = tuple(-x for x in n)
-    e = tuple(-x for x in p)
+    nu = -Root(n)
+    e = -Root(p)
     nu2 = next(v for v in neutrinos() if slot(v) == slot(e))
     rest = {0, 1, 2, 3, 4} - slot(nu) - slot(nu2)
-    partner = tuple(x - y for x, y in zip(e, nu2)) in (W, tuple(-x for x in W))
+    partner = tuple(x - y for x, y in zip(e, nu2)) in (W, -Root(W))
     rel = tuple(x + y + z for x, y, z in zip(h, e, nu)) == (0,) * 8
     return bool(partner and rel and disjoint(slot(nu), slot(nu2)) and len(rest) == 1 and names[h][0] == "e^c")
 

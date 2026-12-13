@@ -15,8 +15,8 @@ from fractions import Fraction
 import functools
 
 from physics import e8, spacetime
+from physics.e8 import Root
 
-Root = tuple[int, ...]
 
 BORROWED_LAWS: tuple[str, ...] = ("law_electric_charges",)
 
@@ -51,7 +51,7 @@ def coupling_rank(coupling: Callable[[Root], Fraction]) -> int:
     rset = set(roots)
 
     def add(a: Root, b: Root) -> Root:
-        return tuple(x + y for x, y in zip(a, b))
+        return Root(a) + b
 
     def sub(a: Root, b: Root) -> Root:
         return tuple(x - y for x, y in zip(a, b))

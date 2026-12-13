@@ -28,8 +28,8 @@ from functools import lru_cache
 from physics import e8, light
 from physics.light import exchange
 from physics.nuclei import census as light_nucleus
+from physics.e8 import Root
 
-Root = tuple[int, ...]
 
 
 @lru_cache(maxsize=1)
@@ -211,7 +211,7 @@ def nucleon_number_against_f() -> dict[str, dict[Fraction, int]]:
 # -- The swap of the bracket on clusters of nucleon roots (runs 2347) -----------------------------------------------
 
 def _add(a: Root, b: Root) -> Root:
-    return tuple(x + y for x, y in zip(a, b))
+    return Root(a) + b
 
 
 def _sub(a: Root, b: Root) -> Root:
@@ -272,7 +272,7 @@ def swap_operator(pos: list[Root], z: int):  # type: ignore[no-untyped-def]
     for k, s in enumerate(states):
         for i, j in itertools.combinations(range(a_n), 2):
             r = _sub(pos[j], pos[i])
-            for v in (r, tuple(-x for x in r)):
+            for v in (r, -Root(r)):
                 a, b = nuc[s[i]], nuc[s[j]]
                 a2, b2 = _sub(a, v), _add(b, v)
                 if a2 in idx and b2 in idx:
@@ -282,7 +282,7 @@ def swap_operator(pos: list[Root], z: int):  # type: ignore[no-untyped-def]
                     if tt in sidx:
                         rows.append(sidx[tt])
                         cols.append(k)
-                        vals.append(eps(tuple(-x for x in v), a) * eps(v, b))
+                        vals.append(eps(-Root(v), a) * eps(v, b))
     return sp.csr_matrix((vals, (rows, cols)), shape=(len(states), len(states)))
 
 
@@ -362,7 +362,7 @@ def holon_operator(pos: list[Root], kinds: tuple[int, ...], z: int):  # type: ig
     for k, s in enumerate(states):
         for i, j in itertools.combinations(range(h_n), 2):
             r = _sub(pos[j], pos[i])
-            for v in (r, tuple(-x for x in r)):
+            for v in (r, -Root(r)):
                 for mi in range(len(s[i])):
                     for mj in range(len(s[j])):
                         a, b = nuc[s[i][mi]], nuc[s[j][mj]]
@@ -382,7 +382,7 @@ def holon_operator(pos: list[Root], kinds: tuple[int, ...], z: int):  # type: ig
                         if tt in sidx:
                             rows.append(sidx[tt])
                             cols.append(k)
-                            vals.append(eps(tuple(-x for x in v), a) * eps(v, b))
+                            vals.append(eps(-Root(v), a) * eps(v, b))
     return sp.csr_matrix((vals, (rows, cols)), shape=(len(states), len(states)))
 
 

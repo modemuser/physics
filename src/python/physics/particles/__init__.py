@@ -109,7 +109,7 @@ class Particle:
         return -1 if self.grade > 0 else (1 if self.grade < 0 else 0)
 
     def conjugate(self) -> "Particle":
-        return particle(tuple(-x for x in self.root))
+        return particle(-Root(self.root))
 
 
 @lru_cache(maxsize=None)

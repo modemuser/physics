@@ -28,22 +28,21 @@ import numpy as np
 from physics import e8
 from physics import particles
 from physics.nuclei import slots
+from physics.e8 import Root
 
-Root = tuple[int, ...]
 
 Slot = frozenset[int]
 
-def _plus(a: Root, b: Root) -> Root:
-    return tuple(x + y for x, y in zip(a, b))
-
 def opposite(r: Root) -> Root:
-    return tuple(-x for x in r)
+    """the other end of a root's seesaw, -r"""
+    return -Root(r)
+
 
 # ---------------------------------------------------------------- the particles on the slots
 
 @lru_cache(maxsize=1)
 def _on_slots() -> tuple[dict[Slot, Root], dict[Slot, Root]]:
-    return {slots.slot(p): p for p in slots.protons()}, {slots.slot(n): n for n in slots.neutrons()}
+    return ({slots.slot(p): Root(p) for p in slots.protons()}, {slots.slot(n): Root(n) for n in slots.neutrons()})
 
 def all_slots() -> list[Slot]:
     return sorted(_on_slots()[0], key=sorted)
@@ -55,23 +54,23 @@ def neutron(k: Slot) -> Root:
     return _on_slots()[1][k]
 
 def electron(k: Slot) -> Root:
-    return opposite(proton(k))
+    return -proton(k)
 
 def neutrino(k: Slot) -> Root:
-    return opposite(neutron(k))
+    return -neutron(k)
 
 @lru_cache(maxsize=1)
 def w() -> Root:
-    steps = {tuple(n - p for p, n in zip(proton(k), neutron(k))) for k in all_slots()}
+    steps = {neutron(k) - proton(k) for k in all_slots()}
     assert len(steps) == 1, "one w for every slot"
     return steps.pop()
 
 def place(k: Slot, l: Slot) -> Root:
     assert not (k & l), "a place is made by a proton and a neutron on disjoint slots"
-    return _plus(proton(k), neutron(l))
+    return proton(k) + neutron(l)
 
 def right_electron(k: Slot, l: Slot) -> Root:
-    return opposite(place(k, l))
+    return -place(k, l)
 
 def deuteron(k: Slot, l: Slot) -> tuple[Root, Root]:
     return proton(k), neutron(l)
@@ -92,7 +91,7 @@ class Seesaw:
 
     @property
     def down(self) -> Root:
-        return opposite(self.up)
+        return -self.up
 
 def tower(k: Slot, l: Slot) -> list[Seesaw]:
     """the six seesaws of a deuteron on slots k, l and the w(): A3 = SU(4)"""
@@ -119,4 +118,4 @@ def names(r: Root) -> tuple[str, Fraction]:
 def loop_sign() -> set[int]:
     """the w() seesaw's own loop on each slot, eps(w, proton) eps(-w, neutron): proton -> neutron -> proton (run 2364)"""
     from physics.particles.feynman import eps
-    return {eps(w(), proton(k)) * eps(opposite(w()), neutron(k)) for k in all_slots()}
+    return {eps(w(), proton(k)) * eps(-w(), neutron(k)) for k in all_slots()}

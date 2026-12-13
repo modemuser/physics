@@ -27,7 +27,10 @@ enters through the event of two: the sum channel (spin one) and the difference c
     ground_pull(A, Z) the most-bound spin-isospin state of A nucleons (Z protons) on distinct slots, all pairs
                       neighbours, per pair, in units of w (deuteron 54, triton and helium 30.52)
 
-Put in: none here. The sign of the w() exchange is the one that keeps isospin unitary (the seesaw's own loop sign
+    pull_per_pair(A, Z)  30 (1 - s) + s ground_pull(A, Z), s = config 'nucleon_spin_split' (a put-in, 1/4, run 2367):
+                      the share of the day's spin split a pair feels around the SU(4) mean
+
+Put in: the spin split's share s (config); nothing else here. The sign of the w() exchange is the one that keeps isospin unitary (the seesaw's own loop sign
 eps(w, p) eps(-w, n) is -1 on all ten slots; by hand, CRY-NEW-148). The strength w and the walk's scale are matter.few_body's.
 """
 from __future__ import annotations
@@ -228,3 +231,10 @@ def loop_sign() -> set[int]:
     """the w() seesaw's own loop on each slot, eps(w, proton) eps(-w, neutron): proton -> neutron -> proton (run 2364)"""
     from physics.particles.feynman import eps
     return {eps(w(), proton(k)) * eps(opposite(w()), neutron(k)) for k in all_slots()}
+
+
+def pull_per_pair(A: int, Z: int) -> float:
+    """the pull per pair (units of w): the seesaws' SU(4) mean, 30, plus the share s of the day's own split"""
+    from physics import config
+    s = config.get("nucleon_spin_split")
+    return 30 * (1 - s) + s * ground_pull(A, Z)[0]

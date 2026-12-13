@@ -18,7 +18,8 @@ def test_the_walk_is_the_free_spread() -> None:
 
 def test_light_nuclei_with_the_day_and_w_layer() -> None:
     """run 2364: with the seesaws' ground pulls (54 w deuteron, 30.52 w the rest), x_d = 2: t/d 1.20, He-4/d 3.24"""
-    b = F.light_nuclei(2.0)
+    from physics.matter import seesaws
+    b = F.light_nuclei(2.0, pull=lambda A, Z: seesaws.ground_pull(A, Z)[0])
     assert abs(b["triton"] / b["deuteron"] - 1.203) < 0.005 and abs(b["helium-4"] / b["deuteron"] - 3.241) < 0.005
 
 
@@ -26,6 +27,15 @@ def test_light_nuclei_with_su4_exact() -> None:
     """run 2366: every pair pulls the SU(4) mean 30 w; x = 2: t/d 3.85, He-4/d 8.98"""
     b = F.light_nuclei(2.0, pull=lambda A, Z: 30.0)
     assert abs(b["triton"] / b["deuteron"] - 3.85) < 0.01 and abs(b["helium-4"] / b["deuteron"] - 8.98) < 0.01
+
+
+def test_light_nuclei_with_a_quarter_of_the_spin_split() -> None:
+    """run 2367: pull = 30 (1 - s) + s (the day's ground pull), s = 1/4; the deuteron at 1.244 x_c (x_d = 0.88):
+    t/d 3.76, He-4/d 12.61 (the table: 3.81, 12.72), the spin-zero pair loose (27/36 of the deuteron's pull, below x_c)"""
+    from physics.matter import seesaws
+    b = F.light_nuclei(0.88)
+    assert abs(b["triton"] / b["deuteron"] - 3.76) < 0.01 and abs(b["helium-4"] / b["deuteron"] - 12.61) < 0.02
+    assert 0.88 * seesaws.pull_per_pair(2, 2) / seesaws.pull_per_pair(2, 1) < F.threshold(R2=162)
 
 
 def test_electrons_cannot_merge() -> None:
@@ -38,7 +48,8 @@ def test_electrons_cannot_merge() -> None:
 
 def main() -> int:
     for t in (test_two_nucleons_bind_above_the_threshold, test_the_walk_is_the_free_spread,
-              test_light_nuclei_with_the_day_and_w_layer, test_light_nuclei_with_su4_exact, test_electrons_cannot_merge):
+              test_light_nuclei_with_the_day_and_w_layer, test_light_nuclei_with_su4_exact, test_light_nuclei_with_a_quarter_of_the_spin_split,
+              test_electrons_cannot_merge):
         t()
         print(f"ok {t.__name__}", flush=True)
     return 0

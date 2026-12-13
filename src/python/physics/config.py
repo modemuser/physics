@@ -345,6 +345,13 @@ def _make_defaults() -> dict[str, Setting]:
             used_by=("thermo.boltzmann.jaynes_2p_candidates",),
         ),
         Setting(
+            name="nucleon_spin_split",
+            value=0.25,
+            meaning="Share of the day's spin-isospin split that a nucleon pair feels around the seesaws' SU(4) mean (30 w a pair): pull = 30 (1 - s) + s (the day's own ground pull). s = 0 is SU(4) exact (spin-zero pair bound), s = 1 the full day (deuteron 54 w, light nuclei too loose). s = 1/4 (run 2367): t/d 3.76, He-4/d 12.61, spin-zero pair loose. Chosen from the table's need, not derived",
+            kind="put in",
+            used_by=("matter.seesaws.pull_per_pair", "matter.few_body.light_nuclei"),
+        ),
+        Setting(
             name="fk_alpha",
             value=0.25,
             meaning="Single put-in attraction strength alpha in V(x) = alpha * q1 * q2 * G(x) (corresponding to a_B = 1/alpha = 4.0 links)",
@@ -448,6 +455,8 @@ def _make_defaults() -> dict[str, Setting]:
             kind="found",
             used_by=(
                 "matter.twobody.ground",
+                "matter.few_body.gain",
+                "matter.few_body.binding",
                 "matter.molecule.h2",
                 "quantum.thread.step",
                 "quantum.thread.machine",

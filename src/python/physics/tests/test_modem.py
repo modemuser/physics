@@ -209,6 +209,18 @@ def test_the_hadrons_screening_read_backwards() -> None:
     assert abs(S.pair_screening(MZ ** 2, 0.93892 / 3, 11 / 3, a0) - 0.02749) < 2e-5
 
 
+def test_the_modems_numbers_and_their_chance() -> None:
+    """run 2378: in the declared alphabet (structure's integers times pi, phi, e, sqrt2, sqrt3, size <= 8) the smallest
+    expression within 2e-5 of m_p/m_e (measured, passed in here) is 6 pi^5, size 5, and a random target gets a hit that
+    small and close 1.7 per cent of the time; 1/alpha(0) has no hit within 1e-6"""
+    import math
+    from physics.modem import numbers as N
+    h = N.hits(1836.15267343, 2e-5)[0]
+    assert (h.a, h.b, h.powers, h.size) == (6, 1, (5, 0, 0, 0, 0), 5) and abs(h.value - 6 * math.pi ** 5) < 1e-9
+    assert abs(N.chance(1836.15267343, 2e-5, 5) - 0.0168) < 0.003
+    assert N.hits(137.035999, 1e-6) == []
+
+
 if __name__ == "__main__":
     for name, f in list(globals().items()):
         if name.startswith("test_") and callable(f):

@@ -164,12 +164,13 @@ def test_CRY_NEW_23_scale_ratio_audit_miss_and_triangle_scaling() -> None:
 
 
 def test_scale_ratio_audit_pins_alpha_and_mass_ratio() -> None:
-    """The best single-k ratios miss alpha^-1 by 1.914093 per cent and m_p/m_e by 2.461141 per cent. Pinned to 1e-6 in
+    """The best single-k ratios miss alpha^-1 by 1.914093 per cent and m_p/m_e (the ledger's 6 pi^5 since 13 Dec; 2.461141
+    against the measured 1836.15267) by 2.463069 per cent. Pinned to 1e-6 in
     relative error; 1 per cent on either put-in moves its miss by about 0.01, so a changed put-in cannot pass unseen.
     The values are what the code computes now (not a fit)."""
     sa: dict[str, Any] = hydrogen.scale_ratio_audit()
     assert abs(float(sa["alpha_inv_comparison"]["lambda_plus_sigma_best"]["abs_rel_error"]) - 0.01914093365444844) < 1e-6
-    assert abs(float(sa["mp_me_comparison"]["lambda_plus_sigma_best"]["abs_rel_error"]) - 0.024611405859643658) < 1e-6
+    assert abs(float(sa["mp_me_comparison"]["lambda_plus_sigma_best"]["abs_rel_error"]) - 0.024630694054915216) < 1e-6
 
 
 if __name__ == "__main__":

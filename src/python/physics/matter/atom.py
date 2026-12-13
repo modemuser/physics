@@ -378,9 +378,10 @@ def net_atom_states(
     lin_op_cls: Any = getattr(spla, "LinearOperator")
     eigsh_fn: Any = getattr(spla, "eigsh")
     lin_op: Any = lin_op_cls((n_sites, n_sites), matvec=mv, dtype=np.float64)
+    # three states beyond those kept: Lanczos asked for exactly k can drop a copy of a degenerate level (the 2p triplet)
     evals_raw, evecs_raw = eigsh_fn(
         lin_op,
-        k=k_use,
+        k=k_use + 3,
         which="SA",
         tol=1e-10,
         v0=np.random.default_rng(1).normal(size=n_sites),
@@ -388,7 +389,7 @@ def net_atom_states(
     )
     evals = np.asarray(evals_raw, dtype=np.float64)
     evecs = np.asarray(evecs_raw, dtype=np.float64)
-    order = sorted(range(len(evals)), key=lambda idx: float(evals[idx]))
+    order = sorted(range(len(evals)), key=lambda idx: float(evals[idx]))[:k_use]
     evals = evals[order]
     evecs = evecs[:, order]
 

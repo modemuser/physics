@@ -117,8 +117,8 @@ def _make_defaults() -> dict[str, Setting]:
         ),
         Setting(
             name="mass_ratio_mp_me",
-            value=1836.15267343,
-            meaning="Put-in proton-to-electron mass ratio m_p/m_e (1836.15); reduced mass factor mu/m_e = 1 / (1 + m_e/m_p)",
+            value=6 * math.pi ** 5,
+            meaning="Proton-to-electron mass ratio m_p/m_e = 6 pi^5 = 1836.118 (a count match, Lenz 1951; measured 1836.15267, 1.9e-5 off; 6 pi^5 = 6! V_10 with V_10 = pi^5/120 the unit ten-ball, a shape, not derived); reduced mass factor mu/m_e = 1 / (1 + m_e/m_p)",
             kind="put in",
             used_by=("matter.atom.net_atom", "matter.atom.net_atom_states", "matter.hydrogen.MinimalAtom", "matter.hydrogen.scale_ratio_audit"),
         ),

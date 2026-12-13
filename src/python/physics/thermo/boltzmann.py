@@ -400,16 +400,17 @@ def _solve_walk_linear_ground(
     lin_op_cls: Any = getattr(spla, "LinearOperator")
     eigsh_fn: Any = getattr(spla, "eigsh")
     lin_op: Any = lin_op_cls((n_sites, n_sites), matvec=mv, dtype=np.float64)
+    # three states beyond those kept: Lanczos asked for exactly k can drop a copy of a degenerate level
     ev, vecs = eigsh_fn(
         lin_op,
-        k=k_eigs,
+        k=k_eigs + 3,
         which="SA",
         tol=1e-10,
         v0=np.random.default_rng(1).normal(size=n_sites),
     )
     ev_arr = np.asarray(ev, dtype=np.float64)
     vecs_arr = np.asarray(vecs, dtype=np.float64)
-    order = sorted(range(len(ev_arr)), key=lambda idx: float(ev_arr[idx]))
+    order = sorted(range(len(ev_arr)), key=lambda idx: float(ev_arr[idx]))[:k_eigs]
     ev_sorted = ev_arr[order]
     vecs_sorted = vecs_arr[:, order].T  # (k_eigs, n_sites)
     # Fix sign of ground state positive at origin

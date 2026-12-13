@@ -204,6 +204,23 @@ def test_time_on_the_screen_is_the_four_the_turn_fixes_carried_into_view_by_the_
             assert abs(sum(th @ G @ Ci @ Ws @ a for Ci in Cs)) < 1e-9
 
 
+def test_the_day_has_a_beat_of_pure_space_that_tells_which_tick_runs() -> None:
+    """Every chronon, whenever born, is pure space (t = 0) at ticks 28, 29 and 0 of every day, and at no other tick:
+    a beat every chronon shares. A world run back (W^-1) beats at 0, 1, 2; the conjugate ticks C^-k W C^k at
+    (0, 1, 29), (0, 1, 2), (0, 10, 20). The turn as the machine sees it, W^-s C W^s, comes back only after a full day."""
+    from physics.machine import tick
+    C, W = tick.turn_of_four().astype(float), tick.tick_matrix().astype(float)
+    G, th = np.array(e8.CARTAN, dtype=float), np.array(e8.THETA, dtype=float)
+    P = (np.eye(8) + C + C @ C + C @ C @ C) / 4
+    inv = np.linalg.inv
+    beat = lambda T: [s for s in range(DAY) if np.allclose(P @ np.linalg.matrix_power(inv(T), s) @ th, 0)]
+    assert beat(W) == [0, 28, 29]
+    assert beat(inv(W)) == [0, 1, 2]
+    Ck = lambda k: np.linalg.matrix_power(C, k)
+    assert [beat(inv(Ck(k)) @ W @ Ck(k)) for k in (1, 2, 3)] == [[0, 1, 29], [0, 1, 2], [0, 10, 20]]
+    assert [s for s in range(1, DAY + 1) if np.allclose(np.linalg.matrix_power(W, DAY - s) @ C @ np.linalg.matrix_power(W, s), C)] == [DAY]
+
+
 def test_the_form_on_the_screen_is_the_form_on_the_links() -> None:
     """A point's reading by -t^2 + x^2 + y^2 + z^2 is the four bits' reading by E12's form (spacetime.link_reading), for
     every root and every tick of a day; at tick 0 every chronon is a point of pure space (its four bits add to 0)."""
@@ -247,7 +264,8 @@ def main() -> int:
               test_the_screens_links_carry_e12s_form, test_the_screens_c4_is_a_quarter_turn_with_a_hand,
               test_the_screen_shows_the_turned_four_of_the_octonion,
               test_e8_stands_perpendicular_to_the_screen_and_one_c4_turns_both, test_the_four_links_tick_by_four_conjugate_ticks,
-              test_time_on_the_screen_is_the_four_the_turn_fixes_carried_into_view_by_the_tick, test_the_form_on_the_screen_is_the_form_on_the_links, test_two_observers_see_one_screen_through_two_lenses,
+              test_time_on_the_screen_is_the_four_the_turn_fixes_carried_into_view_by_the_tick,
+              test_the_day_has_a_beat_of_pure_space_that_tells_which_tick_runs, test_the_form_on_the_screen_is_the_form_on_the_links, test_two_observers_see_one_screen_through_two_lenses,
               test_the_observer_only_looks_at_the_screen, test_a_glimpse_does_not_depend_on_when_it_is_taken,
               test_hydrogen_on_the_screen, test_the_universe_lists_its_put_ins):
         t()

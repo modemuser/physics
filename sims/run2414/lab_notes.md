@@ -66,3 +66,21 @@ here. CRY-NEW-207 stays open; one tick for every place holds in the code by cons
 - So one global tick on the links and a time on the screen exclude each other: the conjugate ticks
   $C_4^{-i} W C_4^{\,i}$ on the links are the price of time. In the machine the turn evolves with the tick,
   $C_4(s) = W^{-s} C_4 W^{s}$ (as an operator in Heisenberg's picture); on the screen it is the fixed $L$.
+
+**Asked next: an origin story? a global tick, the same i spinning?** Computed (test
+`test_the_day_has_a_beat_of_pure_space_that_tells_which_tick_runs`):
+- Pure space is not once: $W^{30} = 1$, and every chronon, whenever born, is pure space at ticks 28, 29 and 0 of
+  every day and at no other tick ($P\,W^{-s}\theta = 0$ exactly for $s = 0, 1, 2$). A chronon born at tick 7 is pure
+  space at its birth for only 32 of 240 roots: the beat belongs to the world's day, not to a birth.
+- The beat tells which tick runs: run back ($W^{-1}$) it falls at 0, 1, 2; the conjugate ticks $C^{-k} W C^{k}$ beat at
+  (0, 1, 29), (0, 1, 2), (0, 10, 20).
+- The turn as the machine sees it, $W^{-s} C_4 W^{s}$, comes back only after a full day: the i goes round once a day in
+  the machine and stands still on the screen as $L$.
+- Time gained in a day, by root, is symmetric about 0 (from $-24$ to $24$ in units of $\sqrt3/2$; 26 roots gain none):
+  no net growth of time for a full set of roots.
+- Empty ticks a day on the reader $\theta$: 15 of 30 ($\alpha = \omega$) for 52 roots; none ($\alpha = 0$) for 2;
+  10, 14, 16, 18, 24 for the rest.
+
+**A picture offered in the session (13 Dec):** in the beginning everything is pure light, no distinction,
+$\alpha = \omega$; then the first tilt, $\alpha = 1$, $\omega = 0$, the first distinction. What fits and what does not
+is said in the session; nothing adopted.

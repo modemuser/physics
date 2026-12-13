@@ -44,3 +44,4 @@ from run 2347 (CRY-NEW-134): a deuteron in one holon acts as one nucleon, so fol
 loses one holon's worth of the swap's gain. To test: the swap gain with and without the fold, shell by shell.
 Note the kinds are not symmetric here: three-fillers through the new place can pair with filled six-fillers, six-fillers
 through it cannot pair with filled three-fillers. Which kind is the proton is label-dependent (tick's frame).
+Ported 13 Dec: the logic now lives in physics.matter.slots.link_profile, RULES, rule_closures (tests in tests/test_slots.py).

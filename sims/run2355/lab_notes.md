@@ -33,3 +33,4 @@ four large classes and has no shells. The shells of runs 2350-2354 are made by t
 they are added (contents named within the first n places): the order of places is the put-in that carries the shell
 structure, and the swap alone cannot replace it. A scale across shells therefore needs what orders the places (the
 tick cycles the five, run 2157; the added three come round under two ticks), or contents limited by the nucleus itself.
+Ported 13 Dec: the logic now lives in physics.matter.slots.swap_gain, gain_by_pairing, free_filling (tests in tests/test_slots.py).

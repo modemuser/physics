@@ -30,3 +30,4 @@ run 2349 for one core, all 30 alike; not re-asserted in this script.)
   and the place it makes is the right-handed e^c. So the Higgs was in the nucleus all along, as the deuteron bond, the
   bond that gains 24 inside a holon against about 2 measured. Whether the Higgs-type relation is what gives the
   deuteron (or the nucleon) its weight is open.
+Ported 13 Dec: the logic now lives in physics.matter.slots.carrier_kinds, higgs_relation_holds (tests in tests/test_slots.py).

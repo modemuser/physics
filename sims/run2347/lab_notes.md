@@ -61,3 +61,4 @@ not about sqrt2). P2c HELD (deuteron holons are worth less than singles).
 Reading: the carrier moving one member of a linked pair breaks the link (p + n no longer a place) unless the partner
 moves too, so the pair's channels are dropped by the projection; whatever holds a deuteron together sits inside the
 holon, out of reach of this operator, as said before computing for the lone deuteron. Lithium-6 and A = 5 not run.
+Ported 13 Dec: the logic now lives in physics.matter.nucleon_force.carrier_roots, clusters, swap_operator, swap_spectrum, cluster_gain, deuteron_pairs, holon_operator, holon_gain (tests in tests/test_nucleon_force.py).

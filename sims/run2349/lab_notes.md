@@ -38,3 +38,4 @@ slots 4 : 6, and with two a slot this is 8 and 20, two of the first three magic 
 pair form against the core, with no rate or distance put in. The 2 is not given: the core's own slot is in the dear
 class. In the picture of a deuteron core the 2 would be the core itself (the deuteron in its holon), but the field puts the core's own
 slot with the outer six: a tension, not resolved here. Past 20 the slots end.
+Ported 13 Dec: the logic now lives in physics.matter.slots.hopdist, linked_deuterons, core_field, core_order, closures_two_a_slot (tests in tests/test_slots.py).

@@ -49,3 +49,4 @@ H3 FAILED: closures, most bound first: 2, 6, 8, 20, 40, 50, 70, 82, 112, 126, 16
   order reverses (no 184; at eight places filled carriers appear, run 2352).
 - The same 2n piece is picked out by the links (run 2350), by the deuteron bond (run 2352) and by the swap's binding
   (here). Each misses a different part: links miss 28, 50; swap misses 28, 184; only the deuteron bond gets all eight.
+Ported 13 Dec: the logic now lives in physics.matter.slots.swap_gain, binding_closures (tests in tests/test_slots.py).

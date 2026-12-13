@@ -136,6 +136,76 @@ def test_carriers_on_the_tick() -> None:
     assert all(mod.period(v) == 2 and mod.brightness(v)[2] == 2 for v in pr["change_kind"])
 
 
+def test_the_tick_carriers_of_the_nuclear_force() -> None:
+    """Run 2345 (out.txt): the five places each show {steady 6/5, five-carrier 4/5}; the 20 movers are one brightness
+    class (0, 0, 0, 2) of period 5, split over the five-carrier's two planes as 1 -/+ 1/sqrt5 (ten each way); the
+    nucleon number is -1/3 of the day's reading f on all 212 roots with f != 0 and 0 on the 28 with f = 0."""
+    from fractions import Fraction as F
+    import math
+    from physics import e8
+    assert all(NF.carriers(h) == {1: F(6, 5), 2: 0, 3: 0, 5: F(4, 5)} for h in NF._objects()[0])
+    assert NF.mover_classes() == {((1, 0), (2, 0), (3, 0), (5, 2)): (20, 5)}
+    lo, hi = 1 - 5 ** -0.5, 1 + 5 ** -0.5
+    sp = [NF.five_carrier_plane_split(v) for v in NF.passing_roots()["keep_kind"]]
+    assert sum(abs(s[1] - lo) < 1e-9 and abs(s[2] - hi) < 1e-9 for s in sp) == 10
+    assert sum(abs(s[1] - hi) < 1e-9 and abs(s[2] - lo) < 1e-9 for s in sp) == 10
+    assert abs(sum(NF.five_carrier_plane_split(NF.passing_roots()["keep_kind"][0]).values()) - 2) < 1e-9
+    nn = NF.nucleon_number_against_f()
+    assert nn["ratio"] == {F(-1, 3): 212} and nn["at_f_zero"] == {F(0): 28}
+    assert e8 is not None and math.isclose(lo + hi, 2)
+
+
+def test_the_swap_on_clusters_of_nucleon_roots() -> None:
+    """Run 2347 (out.txt): 22 carriers between nucleon roots; 11, 20, 10 clusters of 2, 3, 4; the swap with the
+    bracket's signs is symmetric, with largest eigenvalue 1 for deuteron, pp, nn and sqrt3 for triton and helium-3.
+    (Helium-4's 2 sqrt2 takes 40 s and is run in the run's folder; the measured ratios 3.8, 3.5, 12.7 to the deuteron
+    are not reached: 1.73, 1.73, 2.83.)"""
+    import math
+    assert len(NF.carrier_roots()) == 22 and len(NF.nucleon_roots()) == 20
+    assert [len(NF.clusters(a)) for a in (2, 3, 4)] == [11, 20, 10]
+    for z, n, g in ((1, 1, 1.0), (2, 0, 1.0), (0, 2, 1.0), (1, 2, math.sqrt(3)), (2, 1, math.sqrt(3))):
+        assert abs(NF.cluster_gain(z, n) - g) < 1e-9, (z, n)
+    top, bot, asym = NF.swap_spectrum(NF.swap_operator(NF.clusters(4)[0], 2))
+    assert asym == 0 and top == -bot and top <= 2 * math.sqrt(2) + 1e-9
+
+
+def test_holons_holding_a_nucleon_or_a_deuteron() -> None:
+    """Run 2347 part 2 (out2.txt): 30 deuteron pairs fit one holon; the gain falls as holons take deuterons: deuteron
+    1, 0 (k = 0, 1); triton and helium-3 sqrt3, 1; helium-4 k = 2 gives 1."""
+    import math
+    assert len(NF.deuteron_pairs()) == 30
+    assert NF.holon_gain(1, 1, 0) == 1.0 and NF.holon_gain(1, 1, 1) == 0.0
+    for z, n in ((1, 2), (2, 1)):
+        assert abs(NF.holon_gain(z, n, 0) - math.sqrt(3)) < 1e-9 and NF.holon_gain(z, n, 1) == 1.0
+    assert NF.holon_gain(2, 2, 2) == 1.0
+
+
+def test_what_one_holon_holds_is_what_brackets_into_one_root() -> None:
+    """Run 2356 (out.txt, results.json): one nucleon (10 of 10 each kind) or one proton with one neutron (30 of 100)
+    total a root and nest into one root; no larger set of nucleon roots does (least |total|^2: 4 for two of a kind,
+    6 for 2+2, 12 for 3+3). The proton root is the sum of 90 coloured triples of charges 2/3, 2/3, -1/3, all nestable
+    (u u X 6, u Q d 49, Q u d 17, Q Q Q 18), the neutron root of 84 (u Q d 40, u d Q 26, Q Q Q 18); by the names
+    u u d and u d d there are none."""
+    from fractions import Fraction as F
+    from physics.matter import bracket as B
+    assert B.nests([NF.protons()[0]]) == 1
+    assert B.nucleon_sets(0, 1) == (10, 10, 2, 10) and B.nucleon_sets(1, 0) == (10, 10, 2, 10)
+    assert B.nucleon_sets(1, 1) == (30, 30, 2, 100)
+    for z, n, mn, cnt in ((0, 2, 4, 45), (1, 2, 4, 450), (2, 0, 4, 45), (2, 1, 4, 450), (2, 2, 6, 2025),
+                          (3, 3, 12, 14400)):
+        assert B.nucleon_sets(z, n) == (0, 0, mn, cnt), (z, n)
+    assert B.named_quark_triples(NF.protons()[0], ("u", "u", "d")) == (0, 0)
+    assert B.named_quark_triples(NF.neutrons()[0], ("u", "d", "d")) == (0, 0)
+    assert B.coloured_roots_by_charge()[F(2, 3)] == {"u": 15, "Q": 15}
+    tot, nest, found = B.quark_triples(NF.protons()[0], (F(2, 3), F(2, 3), F(-1, 3)))
+    assert (tot, nest) == (90, 90)
+    assert found == {("u", "u", "X", True): 6, ("u", "Q", "d", True): 49, ("Q", "u", "d", True): 17,
+                     ("Q", "Q", "Q", True): 18}
+    tot, nest, found = B.quark_triples(NF.neutrons()[0], (F(2, 3), F(-1, 3), F(-1, 3)))
+    assert (tot, nest) == (84, 84)
+    assert found == {("u", "Q", "d", True): 40, ("u", "d", "Q", True): 26, ("Q", "Q", "Q", True): 18}
+
+
 def main() -> int:
     for t in (test_the_nucleon_roots_read_number_kind_and_charge,
               test_the_nuclear_force_is_charge_independent_and_prefers_n_equal_z,
@@ -143,7 +213,11 @@ def main() -> int:
               test_one_coupling_read_twice_forces_the_core_and_leaves_one_ratio,
               test_what_passes_rides_the_carriers_and_what_arrives_is_a_body_only_with_both_kinds,
               test_what_arrives_is_a_charge_vector_read_two_ways,
-              test_carriers_on_the_tick):
+              test_carriers_on_the_tick,
+              test_the_tick_carriers_of_the_nuclear_force,
+              test_the_swap_on_clusters_of_nucleon_roots,
+              test_holons_holding_a_nucleon_or_a_deuteron,
+              test_what_one_holon_holds_is_what_brackets_into_one_root):
         t()
         print(f"ok {t.__name__}")
     return 0

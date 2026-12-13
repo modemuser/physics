@@ -29,3 +29,4 @@ What one holon holds is one root. A nucleon is that root, and the three quarks a
 it (84 or 90 ways): the quark picture and the one-root picture are the same holon read before and after the nesting.
 The deuteron is also one root (a place). So 'one nucleon a holon' and 'one deuteron a holon' are both what the
 bracket allows; which a nucleus uses is a question of balance (step 3), not of what fits.
+Ported 13 Dec: the logic now lives in physics.matter.bracket.nests, nucleon_sets, named_quark_triples, quark_triples (tests in tests/test_nucleon_force.py).

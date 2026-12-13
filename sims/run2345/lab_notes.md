@@ -78,3 +78,4 @@ So colour's carriers live wholly on the period-3 carrier and join no two nucleon
 nucleon roots is colourless (movers on 5, the changer on 2). The 8 Dec scratch balance (the older deck plan, kept privately):
 the charge part spreads freely (pushes), the part along the neutrino's bits is taken in at every second pixel (holds),
 one half a pixel put in. Here the same split appears from the tick: steady = spreads, carriers = turn and stay near.
+Ported 13 Dec: the logic now lives in physics.matter.nucleon_force.mover_classes, five_carrier_plane_split, nucleon_number_against_f (tests in tests/test_nucleon_force.py).

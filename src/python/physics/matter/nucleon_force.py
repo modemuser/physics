@@ -152,3 +152,249 @@ def link_norm(z: int, n: int) -> int:
     """The links' form on the projected nucleus: -6 Z N (null for pure protons or pure neutrons, time-like with both)."""
     from physics.modem import screen
     return int(screen.minkowski_norm(on_the_links(z, n)))
+
+
+# -- The nucleon number and the kind on the tick's carriers (run 2345) ------------------------------------------------
+# The brightness of a vector on the modem's parts is carriers(v) above; the places' brightness is
+# {1: 6/5, 2: 0, 3: 0, 5: 4/5} for each of the five.
+
+def mover_classes() -> dict[tuple[tuple[int, Fraction], ...], tuple[int, int]]:
+    """The 20 movers (kind-keeping passing roots) by (brightness on carriers 1, 2, 3, 5): {class: (count, period)}.
+    Run 2345: one class, brightness (0, 0, 0, 2), count 20, period 5."""
+    from physics.modem import modulation as mod
+    out: dict[tuple[tuple[int, Fraction], ...], list[int]] = {}
+    for v in passing_roots()["keep_kind"]:
+        key = tuple(sorted(carriers(v).items()))
+        out.setdefault(key, [0, mod.period(v)])[0] += 1
+    return {k: (c, p) for k, (c, p) in out.items()}
+
+
+def five_carrier_plane_split(v: Root) -> dict[int, float]:
+    """The squared length of a vector's part on each of the two real planes of the five-carrier (angles 2 pi/5 and
+    4 pi/5 a tick of six): for a mover, 1 -/+ 1/sqrt5 = 0.5528 and 1.4472 (ten movers each way, run 2345)."""
+    import numpy as np
+    from physics.modem import modulation as mod
+    x = np.array(v, dtype=float)
+    out = {}
+    for j, P in zip((1, 2), mod._plane_projectors(5)):
+        y = P @ x
+        out[j] = float(y @ e8.CARTAN @ y)
+    return out
+
+
+def nucleon_number_against_f() -> dict[str, dict[Fraction, int]]:
+    """Over the 240 roots, with f(r) = <r, b> the day's reading (b = machine.tick.day_vector): the ratio of nucleon
+    number to f on every root with f != 0 (only -1/3: b(r) = -f/3), and the nucleon number on the roots with f = 0
+    (only 0). Returns {'ratio': {value: count}, 'at_f_zero': {value: count}}."""
+    from physics.machine.tick import day_vector
+    day = day_vector()
+    ratio: dict[Fraction, int] = {}
+    zero: dict[Fraction, int] = {}
+    for r in e8.ROOTS:
+        f = e8.inner(r, day)
+        nn = nucleon_number(r)
+        if f != 0:
+            ratio[nn / Fraction(f)] = ratio.get(nn / Fraction(f), 0) + 1
+        else:
+            zero[nn] = zero.get(nn, 0) + 1
+    return {"ratio": ratio, "at_f_zero": zero}
+
+
+# -- The swap of the bracket on clusters of nucleon roots (runs 2347) -----------------------------------------------
+
+def _add(a: Root, b: Root) -> Root:
+    return tuple(x + y for x, y in zip(a, b))
+
+
+def _sub(a: Root, b: Root) -> Root:
+    return tuple(x - y for x, y in zip(a, b))
+
+
+def nucleon_roots() -> tuple[Root, ...]:
+    """The twenty nucleon roots: the ten proton roots, then the ten neutron roots (index 0..19)."""
+    return protons() + neutrons()
+
+
+def carrier_roots() -> tuple[Root, ...]:
+    """The roots a - b between two distinct nucleon roots (22 of them: the 20 movers and the two W roots), the
+    carriers that leave both members nucleon roots."""
+    nuc = nucleon_roots()
+    roots = set(e8.ROOTS)
+    return tuple(sorted({_sub(a, b) for a in nuc for b in nuc if a != b and _sub(a, b) in roots}))
+
+
+def clusters(a: int) -> list[list[Root]]:
+    """Sets of `a` positions (in root coordinates, the first the origin) every pair of which differs by a carrier;
+    every other edge carries nothing. Run 2347: 11, 20, 10 clusters for a = 2, 3, 4."""
+    car = set(carrier_roots())
+    out: set[frozenset[Root]] = set()
+
+    def grow(pts: list[Root]) -> None:
+        if len(pts) == a:
+            out.add(frozenset(pts))
+            return
+        for q in carrier_roots():
+            if q in pts or any(_sub(q, p) not in car for p in pts):
+                continue
+            if q < max(pts):
+                continue
+            grow(pts + [q])
+
+    grow([tuple([0] * 8)])
+    return [sorted(c) for c in out]
+
+
+def swap_operator(pos: list[Root], z: int):  # type: ignore[no-untyped-def]
+    """The bracket's swap on a nucleon root at each of the cluster's positions, z of them protons: along the carrier
+    v = pos_j - pos_i (either sign) member i goes a -> a - v and member j goes b -> b + v when both stay nucleon roots,
+    with the sign eps(-v, a) eps(v, b) of the Lie bracket (physics.particles.feynman.eps). Returns a sparse matrix on
+    the 20^A states with z protons (symmetric, as the run's asym 0 checks). Put in: the swap is the interaction."""
+    import itertools
+    import scipy.sparse as sp
+    from physics.particles.feynman import eps
+    nuc = nucleon_roots()
+    idx = {r: i for i, r in enumerate(nuc)}
+    is_p = [1] * len(protons()) + [0] * len(neutrons())
+    a_n = len(pos)
+    states = [s for s in itertools.product(range(len(nuc)), repeat=a_n) if sum(is_p[i] for i in s) == z]
+    sidx = {s: k for k, s in enumerate(states)}
+    rows: list[int] = []
+    cols: list[int] = []
+    vals: list[int] = []
+    for k, s in enumerate(states):
+        for i, j in itertools.combinations(range(a_n), 2):
+            r = _sub(pos[j], pos[i])
+            for v in (r, tuple(-x for x in r)):
+                a, b = nuc[s[i]], nuc[s[j]]
+                a2, b2 = _sub(a, v), _add(b, v)
+                if a2 in idx and b2 in idx:
+                    t = list(s)
+                    t[i], t[j] = idx[a2], idx[b2]
+                    tt = tuple(t)
+                    if tt in sidx:
+                        rows.append(sidx[tt])
+                        cols.append(k)
+                        vals.append(eps(tuple(-x for x in v), a) * eps(v, b))
+    return sp.csr_matrix((vals, (rows, cols)), shape=(len(states), len(states)))
+
+
+def swap_spectrum(m) -> tuple[float, float, float]:  # type: ignore[no-untyped-def]
+    """(top, bottom, asymmetry) of the swap operator: the extreme eigenvalues over its connected pieces of more than
+    one state (each symmetrised), and max |M - M^T|."""
+    import numpy as np
+    import scipy.sparse as sp
+    import scipy.sparse.csgraph  # noqa: F401
+    asym = float(abs(m - m.T).max()) if m.nnz else 0.0
+    n_comp, lab = sp.csgraph.connected_components(m, directed=False)
+    top = bot = 0.0
+    for c in range(n_comp):
+        ix = np.where(lab == c)[0]
+        if len(ix) == 1:
+            continue
+        blk = m[ix][:, ix].toarray()
+        blk = (blk + blk.T) / 2
+        w = np.linalg.eigvalsh(blk)
+        top, bot = max(top, w[-1]), min(bot, w[0])
+    return top, bot, asym
+
+
+def cluster_gain(z: int, n: int) -> float:
+    """The largest |eigenvalue| of the swap over all clusters of z + n positions holding z protons and n neutrons
+    (one nucleon root a position). Run 2347: deuteron, pp, nn 1; triton, helium-3 sqrt3; helium-4 2 sqrt2. These are
+    not binding energies (measured ratios to the deuteron 1.7, 1.6, 5.7 are not reached)."""
+    best = 0.0
+    for pos in clusters(z + n):
+        top, bot, _ = swap_spectrum(swap_operator(pos, z))
+        best = max(best, top, -bot)
+    return best
+
+
+def deuteron_pairs() -> tuple[tuple[int, int], ...]:
+    """(proton index, neutron index) into nucleon_roots() with p + n a root: the 30 linked pairs, a deuteron that
+    fits in one holon (run 2347 part 2)."""
+    nuc = nucleon_roots()
+    roots = set(e8.ROOTS)
+    npr = len(protons())
+    return tuple((i, j) for i in range(npr) for j in range(npr, len(nuc)) if _add(nuc[i], nuc[j]) in roots)
+
+
+def holon_operator(pos: list[Root], kinds: tuple[int, ...], z: int):  # type: ignore[no-untyped-def]
+    """The swap on holons at the cluster positions, holon h holding one nucleon root (kinds[h] = 1) or a deuteron, a
+    linked pair (kinds[h] = 2); the carrier acts on one member of each holon and the result must again fit (a pair
+    must stay linked, else the channel is dropped). z protons in all."""
+    import itertools
+    import scipy.sparse as sp
+    from physics.particles.feynman import eps
+    nuc = nucleon_roots()
+    idx = {r: i for i, r in enumerate(nuc)}
+    npr = len(protons())
+    is_p = [1] * npr + [0] * len(neutrons())
+    pairs = deuteron_pairs()
+    pset = set(pairs)
+
+    def contents(kind: int):  # type: ignore[no-untyped-def]
+        return [(i,) for i in range(len(nuc))] if kind == 1 else list(pairs)
+
+    def norm(c: tuple[int, ...]):  # type: ignore[no-untyped-def]
+        if len(c) == 1:
+            return c
+        a, b = c
+        if is_p[a] and not is_p[b] and (a, b) in pset:
+            return (a, b)
+        if is_p[b] and not is_p[a] and (b, a) in pset:
+            return (b, a)
+        return None
+
+    h_n = len(pos)
+    states = [s for s in itertools.product(*[contents(k) for k in kinds]) if sum(is_p[x] for c in s for x in c) == z]
+    sidx = {s: k for k, s in enumerate(states)}
+    rows: list[int] = []
+    cols: list[int] = []
+    vals: list[int] = []
+    for k, s in enumerate(states):
+        for i, j in itertools.combinations(range(h_n), 2):
+            r = _sub(pos[j], pos[i])
+            for v in (r, tuple(-x for x in r)):
+                for mi in range(len(s[i])):
+                    for mj in range(len(s[j])):
+                        a, b = nuc[s[i][mi]], nuc[s[j][mj]]
+                        a2, b2 = _sub(a, v), _add(b, v)
+                        if a2 not in idx or b2 not in idx:
+                            continue
+                        ci = list(s[i])
+                        ci[mi] = idx[a2]
+                        cj = list(s[j])
+                        cj[mj] = idx[b2]
+                        ni, nj = norm(tuple(ci)), norm(tuple(cj))
+                        if ni is None or nj is None:
+                            continue
+                        t = list(s)
+                        t[i], t[j] = ni, nj
+                        tt = tuple(t)
+                        if tt in sidx:
+                            rows.append(sidx[tt])
+                            cols.append(k)
+                            vals.append(eps(tuple(-x for x in v), a) * eps(v, b))
+    return sp.csr_matrix((vals, (rows, cols)), shape=(len(states), len(states)))
+
+
+def holon_gain(z: int, n: int, k: int) -> float:
+    """The largest |eigenvalue| of the swap when k of the holons each hold a deuteron (a linked p-n pair) and the other
+    z + n - 2k hold one nucleon, over all clusters of z + n - k holons. Run 2347 part 2: gain falls as k grows (helium-4:
+    2 sqrt2, sqrt3, 1 for k = 0, 1, 2; the deuteron with k = 1 is one holon, 0)."""
+    import itertools
+    h = z + n - k
+    if h < 2:
+        return 0.0
+    best = 0.0
+    for pos in clusters(h):
+        for dk in set(itertools.permutations([2] * k + [1] * (h - k))):
+            if h >= 5 and dk != tuple(sorted(dk, reverse=True)):
+                continue
+            m = holon_operator(pos, dk, z)
+            if m.shape[0] == 0:
+                continue
+            top, bot, asym = swap_spectrum(m)
+            assert asym == 0
+            best = max(best, top, -bot)
+    return best

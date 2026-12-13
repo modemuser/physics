@@ -61,3 +61,4 @@ closures at 2, 12, 20 (from the top) or 8, 18, 20 (from the bottom); not 2, 8, 2
 ## Slip
 - slot() first read the lowest place-charge; neutrino roots carry the opposite sign (+3/5 on their two places), so it
   failed its own check; fixed to 'the two places that differ from the other three'.
+Ported 13 Dec: the logic now lives in physics.matter.slots.hop_sign, hop_matrix, hop_levels (step 6) (tests in tests/test_slots.py).

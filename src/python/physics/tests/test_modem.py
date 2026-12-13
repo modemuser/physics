@@ -221,6 +221,19 @@ def test_the_modems_numbers_and_their_chance() -> None:
     assert N.hits(137.035999, 1e-6) == []
 
 
+def test_the_proton_is_a_ball_over_the_ten_slots() -> None:
+    """run 2379: (places + 1) pi^places on the ring of five is 6 pi^5 = 6! V_10, the unit ball over the C(5, 2) = 10
+    slots; the ball grammar has no hit for the muon or the charged pion (measured, passed in here)"""
+    import math
+    from physics.modem import numbers as N
+    from physics.matter import seesaws
+    assert len(seesaws.all_slots()) == math.comb(5, 2) == 10
+    r = N.proton_electron_ratio(5)
+    assert abs(r - 6 * math.pi ** 5) < 1e-9 and abs(r - math.factorial(6) * N.ball_volume(10)) < 1e-9
+    me = 0.51099895
+    assert N.ball_hits(105.6583755 / me, 2e-5) == [] and N.ball_hits(139.57039 / me, 2e-5) == []
+
+
 if __name__ == "__main__":
     for name, f in list(globals().items()):
         if name.startswith("test_") and callable(f):

@@ -43,3 +43,5 @@ From the one standing doublet, with the lifted tick, all in units of 15:
   the light neutrino is the seesaw (m_nu ~ m_D^2 / M_ring). The seesaw (12 Dec) points here. Next to sweep.
 - The up quark's three k = 0 zeros; the relative size of the up, down and electron masses (all from one coupling here,
   so only the lens and the aim can split them).
+Ported 13 Dec: the logic now lives in physics.particles.feynman.standing_orbits and physics.particles.masses (standing_doublets, ring_orbits, mass_tables, dirac_masses, seesaw_*) (tests in tests/test_masses.py).
+(Their scripts imported _six_orbits from tests/test_masses.py, now feynman.standing_orbits: they ran on the commit their notes name.)

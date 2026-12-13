@@ -42,3 +42,5 @@ are a vector-like pair). The one way forward: give the machine's hand, so that a
 one hand, and check that it makes this split.
 Light-state count: one orbit gives 8 light (2 massless), all four orbits 4 (2 massless); three light neutrinos are
 observed. Not settled here.
+Ported 13 Dec: the logic now lives in physics.particles.feynman.standing_orbits and physics.particles.masses (standing_doublets, ring_orbits, mass_tables, dirac_masses, seesaw_*) (tests in tests/test_masses.py).
+(Their scripts imported _six_orbits from tests/test_masses.py, now feynman.standing_orbits: they ran on the commit their notes name.)

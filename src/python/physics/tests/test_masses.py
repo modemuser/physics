@@ -96,22 +96,6 @@ def test_lifted_masses_closed_form_and_su5_relation() -> None:
     assert np.allclose(mu[:3], 0) and np.allclose(mu[3:], np.sort(np.repeat(me[me < 47], 3)))
 
 
-def _six_orbits(roots):
-    perm = F.tick_perm()
-    p6 = perm.copy()
-    for _ in range(5):
-        p6 = perm[p6]
-    seen, out = set(), []
-    for r in roots:
-        if r in seen:
-            continue
-        o, j = [r], int(p6[INDEX[r]])
-        while ROOTS[j] != r:
-            o.append(ROOTS[j]); j = int(p6[j])
-        seen |= set(o); out.append(o)
-    return out
-
-
 def test_two_standing_doublets() -> None:
     """Run 2315: the Q = 0 colourless roots fall into 8 orbits of the lifted tick's S^6 (2 neutral L, 2 neutral Lbar,
     4 ring). A neutral L orbit standing alone gives the electron and the down quark their masses (full rank) and the up
@@ -122,7 +106,7 @@ def test_two_standing_doublets() -> None:
     ps = P.all_particles()
     rootset = set(ROOTS)
     add = lambda a, b: tuple(x + y for x, y in zip(a, b))
-    O = {n: _six_orbits([p.root for p in ps if p.name == n and p.charge == 0]) for n in ("L", "Lbar", "ring")}
+    O = {n: F.standing_orbits([p.root for p in ps if p.name == n and p.charge == 0]) for n in ("L", "Lbar", "ring")}
     assert [len(O[n]) for n in ("L", "Lbar", "ring")] == [2, 2, 4] and all(len(o) == 5 for v in O.values() for o in v)
     sel = MS.select
     e, Lm = sel(lambda p: p.name == "e"), sel(lambda p: p.name == "L" and p.charge == -1)
@@ -148,7 +132,7 @@ def test_one_doublet_gives_every_mass() -> None:
     Neutrino (Dirac, ring x L(0)) extremes: 15 (2 +- sqrt2)."""
     from fractions import Fraction as Fr
     ps = P.all_particles()
-    L = [h for o in _six_orbits([p.root for p in ps if p.name == "L" and p.charge == 0]) for h in o]
+    L = [h for o in F.standing_orbits([p.root for p in ps if p.name == "L" and p.charge == 0]) for h in o]
     Lb = [tuple(-x for x in h) for h in L]
     assert {P.particle(h).name for h in Lb} == {"Lbar"}
     sel = MS.select
@@ -179,7 +163,7 @@ def test_the_ring_gives_the_neutral_sector_a_seesaw() -> None:
     same-name blocks on charged fields are read as family hops, not masses)."""
     from fractions import Fraction as Fr
     ps = P.all_particles()
-    R = _six_orbits([p.root for p in ps if p.name == "ring"])
+    R = F.standing_orbits([p.root for p in ps if p.name == "ring"])
     DH = MS.day(F.standing_corners(MS.standing_higgs())).real
     DR = MS.day(F.standing_corners(R[0])).real
     sel = MS.select
@@ -200,7 +184,7 @@ def test_masses_read_by_the_hand() -> None:
     Dirac mass."""
     from fractions import Fraction as Fr
     ps = P.all_particles()
-    R = _six_orbits([p.root for p in ps if p.name == "ring"])
+    R = F.standing_orbits([p.root for p in ps if p.name == "ring"])
     DH = MS.day(F.standing_corners(MS.standing_higgs())).real
     DR = MS.day(F.standing_corners(R[0])).real
     sel = MS.select
@@ -212,6 +196,88 @@ def test_masses_read_by_the_hand() -> None:
     a, b = sv(DH + 100 * DR, T), sv(DH + 1000 * DR, T)
     assert np.allclose(a[:2], 0) and np.allclose(a[2:6] / b[2:6], 10, rtol=1e-3)
     assert np.allclose(b[6:8], 15 * (2 - math.sqrt(2)))
+
+
+def test_doublets_both_directions_and_signed_stillness() -> None:
+    """Run 2316 (out.txt): H_d (both L orbits) stands still in the signed count and the unsigned one; e and d read
+    forward with masses 47.4342, 46.1653 (x2), 10.8981 (x2), u only reversed (46.1653 x6, 10.8981 x6, 0 x3), the
+    neutrino's Dirac pairing only reversed (51.2132 ... 8.7868). H_u gives the same with the directions swapped. Both
+    together stand still in the signed count (0) and not in the unsigned (120); then every direction has masses."""
+    H = MS.standing_doublets()
+    assert set(H) == {"H_d", "H_u"} and all(len(v) == 10 for v in H.values())
+    T = MS.mass_tables()
+    e, Lm = T["e|L"]; d, Qd = T["d|Qd"]; u, Qu = T["u|Qu"]; ring, L0 = T["ring|L0"]
+    lep = [47.4342, 46.1653, 46.1653, 10.8981, 10.8981]
+    up = [46.1653] * 6 + [10.8981] * 6 + [0.0] * 3
+    nu = [51.2132, 47.0197, 47.0197, 40.112, 40.112, 38.6702, 38.6702, 9.2086, 9.2086, 8.7868]
+    zero = lambda n: [0.0] * n
+    close = lambda a, b: np.allclose(np.round(a, 4), b, atol=1e-4)
+    Dd, Du = MS.standing_day(H["H_d"]), MS.standing_day(H["H_u"])
+    assert close(MS.dirac_masses(Dd, e, Lm), lep) and close(MS.dirac_masses(Dd, e, Lm, reverse=True), zero(5))
+    assert close(MS.dirac_masses(Dd, d, Qd)[[0, 1, 2, 3, 9]], [47.4342] * 3 + [46.1653, 10.8981])
+    assert close(MS.dirac_masses(Dd, d, Qd, reverse=True), zero(15)) and close(MS.dirac_masses(Dd, u, Qu), zero(15))
+    assert close(MS.dirac_masses(Dd, u, Qu, reverse=True), up)
+    assert close(MS.dirac_masses(Dd, ring, L0), zero(10)) and close(MS.dirac_masses(Dd, ring, L0, reverse=True), nu)
+    assert close(MS.dirac_masses(Du, e, Lm), zero(5)) and close(MS.dirac_masses(Du, e, Lm, reverse=True), lep)
+    assert close(MS.dirac_masses(Du, u, Qu), up) and close(MS.dirac_masses(Du, ring, L0), nu)
+    for U, signed_zero, unsigned in ((H["H_d"], 0, 0), (H["H_u"], 0, 0), (H["H_d"] + H["H_u"], 0, 120)):
+        c = F.standing_amplitudes(U, 30, 6)
+        v, vu = np.zeros(240), np.zeros(240)
+        for h, a in c.items():
+            v[INDEX[h]], vu[INDEX[h]] = a, 1
+        assert np.abs(F.corner_matrix_with(c, True) @ v).sum() == signed_zero
+        assert np.abs(F.corner_matrix_with({h: 1 for h in U}, False) @ vu).sum() == unsigned
+    Dn = MS.day(np.linalg.matrix_power(F.standing_corners(H["H_d"]).astype(float), 2)).real
+    assert np.abs(MS.block(Dn, u, Qu)).max() == 0 and np.abs(MS.block(Dn, Qu, u)).max() == 0
+
+
+def test_seesaw_construction_reproduces_run_2317() -> None:
+    """Run 2317 (out.txt): the doublet alone has |nu x N| = 116 and nothing on nu x nu or N x N; one ring orbit adds
+    |nu x nu| 116.2, |N x N| 164.3 and no nu x N. The neutral table's smallest singular values at G = 1, 10, 100, 1000 are
+    [0, 0, 4.46411, 6.08305, ...] and then the same /G (0.57096, 0.05729, 0.00573 for the first light state); the
+    kernel of the ring orbit's day is 8 on the neutral table and 0 on every charged one (the check)."""
+    assert MS.seesaw_kernel() == 8
+    T = MS.seesaw_table()
+    assert len(T) == 30  # 10 neutral L and 20 ring
+    nu, N = T[:10], T[10:]
+    DH = MS.standing_day(MS.standing_higgs()); DR = MS.standing_day(MS.ring_orbits()[0])
+    nrm = lambda D, A, B: float(np.linalg.norm(MS.block(D, A, B)))
+    assert [f"{nrm(DH, *x):.3g}" for x in ((nu, nu), (N, N), (nu, N), (N, nu))] == ["0", "0", "116", "116"]  # as printed
+    assert np.allclose([nrm(DR, nu, nu), nrm(DR, N, N), nrm(DR, nu, N), nrm(DR, N, nu)], [116.2, 164.3, 0, 0], atol=0.05)
+    assert np.allclose(MS.seesaw_spectrum(1)[:5], [0, 0, 4.46411, 6.08305, 6.08305], atol=1e-5)
+    for G, third in ((10, 0.57096), (100, 0.05729), (1000, 0.00573)):
+        s = MS.seesaw_spectrum(G)
+        assert np.allclose(s[:2], 0, atol=1e-8) and abs(s[2] - third) < 6e-6 and (s < 0.5 * G).sum() == 8
+    assert np.isclose(MS.seesaw_spectrum(1000)[-1], 57063.5, atol=0.1)
+    from fractions import Fraction as Fr
+    for names in (("e", -1), ("d", Fr(-1, 3)), ("u", Fr(2, 3))):
+        R, C = MS.mass_tables()[{"e": "e|L", "d": "d|Qd", "u": "u|Qu"}[names[0]]]
+        Tc = list(R) + list(C)
+        assert np.linalg.matrix_rank(MS.block(DR, Tc, Tc), 1e-8) == len(Tc)
+        assert (MS.seesaw_spectrum(1000, table=Tc) < 500).sum() == 0
+    ch = [*MS.mass_tables()["e|L"][0], *MS.mass_tables()["e|L"][1]]
+    assert np.allclose(MS.seesaw_spectrum(100, table=ch, by_hand=True), MS.seesaw_spectrum(1000, table=ch, by_hand=True))
+
+
+def test_standing_orbits() -> None:
+    """Run 2315 (out.txt): the 40 Q = 0 colourless roots (10 L, 10 Lbar, 20 ring) fall into 8 S^6 orbits of five, in the
+    order Lbar, Lbar, ring x4, L, L; the orbits of the full tick are 10 long for L and Lbar (so S^6 splits them) and
+    5 for the ring, and 4 full-tick orbits lie inside the 40. The orbits are disjoint, cover the roots, and are closed
+    under S^6."""
+    ps = P.all_particles()
+    neutral = [p.root for p in ps if p.charge == 0 and p.name in ("L", "Lbar", "ring")]
+    assert len(neutral) == 40
+    O6 = F.standing_orbits(neutral)
+    assert [(P.particle(o[0]).name, len(o)) for o in O6] == [("Lbar", 5)] * 2 + [("ring", 5)] * 4 + [("L", 5)] * 2
+    assert sorted(h for o in O6 for h in o) == sorted(neutral)
+    full = F.standing_orbits(neutral, power=1)
+    assert sorted(len(o) for o in full) == [5] * 4 + [10] * 4
+    assert sum(set(o) <= set(neutral) for o in full) == 4
+    perm = F.tick_perm()
+    p6 = np.arange(240)
+    for _ in range(6):
+        p6 = perm[p6]
+    assert all(ROOTS[int(p6[INDEX[h]])] in o for o in O6 for h in o)
 
 
 def test_the_standing_doublet_leaves_photon_and_gluons_massless() -> None:
@@ -229,5 +295,6 @@ if __name__ == "__main__":
     for n in ("test_the_tick_moves_the_ring_by_one_and_keeps_names", "test_electron_masses_are_the_ring_modes",
               "test_every_carrier_keeps_the_ring_modes_and_the_lens_only_scales", "test_the_tick_lifted_to_the_signs",
               "test_lifted_masses_closed_form_and_su5_relation", "test_two_standing_doublets", "test_one_doublet_gives_every_mass", "test_the_ring_gives_the_neutral_sector_a_seesaw", "test_masses_read_by_the_hand",
+              "test_doublets_both_directions_and_signed_stillness", "test_seesaw_construction_reproduces_run_2317", "test_standing_orbits",
               "test_the_standing_doublet_leaves_photon_and_gluons_massless"):
         globals()[n](); print("ok", n)

@@ -12,12 +12,17 @@ the ring by one. A day, D = sum_t W^-t M W^t, commutes with W and so with W^6, a
     ring_modes(ps)          for particles closed under the tick: the ring mode of each W-eigenvector on them
     masses_by_mode(...)     the masses of a table, each with its ring mode k
 
+    standing_doublets()     H_d (neutral L) and H_u (neutral Lbar), each two S^6 orbits of five (runs 2315, 2316)
+    mass_tables(), dirac_masses(), mass_rank()    the four Dirac pairings, read in both directions of a block
+    seesaw_table(), seesaw_day(G), seesaw_spectrum(G), seesaw_kernel()    the neutral type-I seesaw (runs 2317, 2318)
+
 Put in: the standing roots (the corners M, physics.particles.feynman.corner_matrix), which names are left and right.
 """
 from __future__ import annotations
 
 import cmath
 from dataclasses import dataclass
+from fractions import Fraction
 from typing import Callable, Iterable, Sequence
 
 import numpy as np
@@ -150,3 +155,82 @@ def standing_higgs() -> list[Root]:
 def standing(names: Iterable[str]) -> list[Root]:
     names = set(names)
     return [p.root for p in P.all_particles() if (p.name in names) or ("L0" in names and p.name in ("L", "Lbar") and p.charge == 0)]
+
+
+# ---- two standing doublets and the seesaw (runs 2315 to 2317; records CRY-NEW-44, CRY-NEW-47, CRY-NEW-52) -------------
+
+def standing_doublets() -> dict[str, list[Root]]:
+    """The two standing doublets (run 2315, CRY-NEW-44): the neutral L roots (both S^6 orbits of five, amplitudes carried
+    by the lifted tick) are H_d, the neutral Lbar roots H_u. Each stands still alone (no two of its roots add to a root).
+    Put in: that the Q = 0 colourless L (resp. Lbar) roots stand; nothing selects them yet."""
+    out: dict[str, list[Root]] = {}
+    for key, name in (("H_d", "L"), ("H_u", "Lbar")):
+        orbits = feynman.standing_orbits([p.root for p in P.all_particles() if p.name == name and p.charge == 0])
+        out[key] = [h for o in orbits for h in o]
+    return out
+
+
+def ring_orbits() -> list[list[Root]]:
+    """The four S^6 orbits of five among the Q = 0 ring roots (run 2315): the right-handed neutrino's partners."""
+    return feynman.standing_orbits([p.root for p in P.all_particles() if p.name == "ring" and p.charge == 0])
+
+
+def mass_tables() -> dict[str, tuple[list[P.Particle], list[P.Particle]]]:
+    """The four mass tables as (rows, columns): e|L(-1), d|Q(-1/3), u|Q(2/3) and ring|L(0): the Dirac pairings of the
+    charged leptons, down quarks, up quarks and neutrinos (the right-handed fields are the rows)."""
+    return {
+        "e|L": (select(lambda p: p.name == "e"), select(lambda p: p.name == "L" and p.charge == -1)),
+        "d|Qd": (select(lambda p: p.name == "d"), select(lambda p: p.name == "Q" and p.charge == Fraction(-1, 3))),
+        "u|Qu": (select(lambda p: p.name == "u"), select(lambda p: p.name == "Q" and p.charge == Fraction(2, 3))),
+        "ring|L0": (select(lambda p: p.name == "ring"), select(lambda p: p.name == "L" and p.charge == 0)),
+    }
+
+
+def standing_day(standing: Iterable[Root]) -> NDArray[np.float64]:
+    """The (real) day of the corners of a standing set, with the amplitudes the lifted tick carries."""
+    return day(feynman.standing_corners(standing)).real
+
+
+def dirac_masses(D: NDArray[np.generic], rows: Sequence[P.Particle], cols: Sequence[P.Particle],
+                 reverse: bool = False) -> NDArray[np.float64]:
+    """Singular values of the table rows x cols, largest first (the masses of the pairing); reverse=True reads the block
+    the other way (cols x rows). A doublet gives masses in one direction only: H_d reads e, d forward and u reversed,
+    H_u the opposite (run 2316, the Standard Model's H and its conjugate)."""
+    B = block(np.asarray(D), cols, rows) if reverse else block(np.asarray(D), rows, cols)
+    return np.sort(np.linalg.svd(B, compute_uv=False))[::-1]
+
+
+def mass_rank(D: NDArray[np.generic], rows: Sequence[P.Particle], cols: Sequence[P.Particle], tol: float = 1e-8) -> int:
+    """Number of non-zero masses of the table rows x cols."""
+    return int((np.linalg.svd(block(np.asarray(D), rows, cols), compute_uv=False) > tol).sum())
+
+
+def seesaw_table() -> list[P.Particle]:
+    """The neutral table of run 2317: the 10 neutral L(0) fields followed by the 20 ring fields (30)."""
+    return [*select(lambda p: p.name == "L" and p.charge == 0), *select(lambda p: p.name == "ring")]
+
+
+def seesaw_day(G: float, orbit: int = 0) -> NDArray[np.float64]:
+    """D_H + G D_R: the doublet standing (standing_higgs) plus one ring orbit (ring_orbits()[orbit]) at weight G
+    (run 2317). Put in: the weight G (free) and which ring orbit stands."""
+    return standing_day(standing_higgs()) + G * standing_day(ring_orbits()[orbit])
+
+
+def seesaw_kernel(orbit: int = 0, tol: float = 1e-8) -> int:
+    """Dimension of the kernel of the ring orbit's day on the neutral table: 8 (run 2317, CRY-NEW-47). Charged tables
+    have none, so only the neutral sector gets light states."""
+    T = seesaw_table()
+    return len(T) - int(np.linalg.matrix_rank(block(standing_day(ring_orbits()[orbit]), T, T), tol))
+
+
+def seesaw_spectrum(G: float, orbit: int = 0, table: Sequence[P.Particle] | None = None,
+                    by_hand: bool = False) -> NDArray[np.float64]:
+    """Singular values (ascending) of D_H + G D_R on a table (the neutral seesaw table by default). With the
+    doublet and a ring orbit standing, the neutral table keeps 8 light states: 2 massless and 6 falling as 1/G (type I
+    seesaw). by_hand=True keeps only the masses of the hand rule (is_mass, run 2318): then the charged tables do not
+    depend on G at all, and a pair stays at 15 (2 - sqrt 2) on the neutral one."""
+    T = list(seesaw_table() if table is None else table)
+    D = seesaw_day(G, orbit)
+    if by_hand:
+        return np.sort(np.linalg.svd(split(D, T)[0], compute_uv=False))
+    return np.sort(np.linalg.svd(block(D, T, T), compute_uv=False))

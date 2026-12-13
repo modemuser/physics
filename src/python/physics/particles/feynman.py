@@ -224,3 +224,27 @@ def tick() -> NDArray[np.int64]:
 def standing_corners(standing: Iterable[Root]) -> NDArray[np.int64]:
     """sum_h c_h M_h with the amplitudes the lifted tick carries (standing_amplitudes): the corners to use with tick()."""
     return corner_matrix_with(standing_amplitudes(standing, 30, 6))
+
+
+def standing_orbits(roots: Iterable[Root], power: int = 6) -> list[list[Root]]:
+    """The orbits of the tick's power S^power (on roots as points, tick_perm) that the given roots fall into, in the
+    order their first root appears; each orbit starts at that root and follows W^power. With power 6 the Q = 0 colourless
+    roots fall into 8 orbits of 5 (run 2315: 2 neutral L, 2 neutral Lbar, 4 ring), the unit a standing set is built
+    from (standing_corners, standing_amplitudes). The orbit is the full orbit among all 240 roots, whether or not
+    the rest of it is in the given set."""
+    perm = tick_perm()
+    pw = np.arange(N_ROOTS)
+    for _ in range(power):
+        pw = perm[pw]
+    seen: set[Root] = set()
+    out: list[list[Root]] = []
+    for r in roots:
+        if r in seen:
+            continue
+        orbit, j = [r], int(pw[INDEX[r]])
+        while ROOTS[j] != r:
+            orbit.append(ROOTS[j])
+            j = int(pw[j])
+        seen |= set(orbit)
+        out.append(orbit)
+    return out

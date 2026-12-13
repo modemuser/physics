@@ -73,3 +73,4 @@ whole (not yet read into a test).
 ## Withdrawn by run 2316
 The two-doublet reading (H_d, H_u) and "never both still": run 2316 read both directions of each block and the signed
 count: one doublet and its conjugate gives every mass, and both stand still together in the signed count.
+Ported 13 Dec: the logic now lives in physics.particles.feynman.standing_orbits and physics.particles.masses (standing_doublets, ring_orbits, mass_tables, dirac_masses, seesaw_*) (tests in tests/test_masses.py).

@@ -141,5 +141,20 @@ def main() -> int:
     return 0
 
 
+def test_the_machine_is_charge_symmetric() -> None:
+    """the changer's reflection carries the ten protons onto the ten neutrons, slot by slot, keeping every inner product;
+    through the screen they differ by T3 alone: own time -1 (p), -2 (n) (run 2396)"""
+    from collections import Counter
+    from physics import e8
+    from physics.matter import nucleon_force as nf
+    from physics.modem import screen
+    P, N = list(nf.protons()), list(nf.neutrons())
+    assert sorted(S.charge_swap(p) for p in P) == sorted(N) and sorted(S.charge_swap(n) for n in N) == sorted(P)
+    pp = Counter(e8.inner(a, b) for i, a in enumerate(P) for b in P[i + 1:])
+    nn = Counter(e8.inner(a, b) for i, a in enumerate(N) for b in N[i + 1:])
+    assert pp == nn == Counter({1: 30, 0: 15})
+    assert {screen.own_time(screen.pi5(p)) for p in P} == {-1} and {screen.own_time(screen.pi5(n)) for n in N} == {-2}
+
+
 if __name__ == "__main__":
     sys.exit(main())

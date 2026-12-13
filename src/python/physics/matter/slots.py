@@ -422,3 +422,12 @@ def higgs_relation_holds(p: Root, n: Root) -> bool:
     partner = tuple(x - y for x, y in zip(e, nu2)) in (W, tuple(-x for x in W))
     rel = tuple(x + y + z for x, y, z in zip(h, e, nu)) == (0,) * 8
     return bool(partner and rel and disjoint(slot(nu), slot(nu2)) and len(rest) == 1 and names[h][0] == "e^c")
+
+
+# ---------------------------------------------------------------- run 2396: charge symmetry
+def charge_swap(r: Root) -> Root:
+    """The reflection in the changer c (a W root): r - <r, c> c. It carries the ten proton roots onto the ten neutron
+    roots and back, and keeps every inner product (it is in E8's Weyl group): the machine's charge symmetry (CRY-1925)."""
+    _, _, _, c = nf._objects()
+    k = e8.inner(r, c)
+    return tuple(x - k * y for x, y in zip(r, c))

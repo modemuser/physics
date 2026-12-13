@@ -40,7 +40,7 @@ Marks: ■ proven, ▣ computed, ▤ by-hand, ◆ adopted, ◇ put-in, ○ open,
 | [Spine chapter: Quantum mechanics: the walk](#sp_13) | 53 | 110 | 2 |  |  | 5 |  |  |  |  | 170 | 3 |
 | [Spine chapter: Electromagnetism and light](#sp_14) | 9 | 24 | 2 |  |  | 1 |  |  |  |  | 36 | 2 |
 | [Spine chapter: Gravitation](#sp_15) | 75 | 139 | 10 |  |  | 6 |  | 1 |  |  | 231 | 13 |
-| [Spine chapter: Atomic and nuclear physics](#sp_16) | 2 | 217 | 2 |  | 1 | 3 |  | 1 | 1 |  | 227 | 4 |
+| [Spine chapter: Atomic and nuclear physics](#sp_16) | 2 | 218 | 2 |  | 1 | 3 |  | 1 | 1 |  | 228 | 4 |
 | [Spine chapter: Particle physics: the masses](#sp_17) | 27 | 119 |  |  | 1 | 5 |  | 4 | 1 |  | 157 |  |
 | [Spine chapter: Thermodynamics](#sp_18) | 12 | 17 | 3 |  |  |  |  |  |  |  | 32 |  |
 | [Spine chapter: Cosmology: the world as a whole](#sp_19) | 4 | 13 | 3 |  |  |  |  |  | 1 |  | 21 | 2 |
@@ -67,7 +67,7 @@ Marks: ■ proven, ▣ computed, ▤ by-hand, ◆ adopted, ◇ put-in, ○ open,
 | [What is put in: E8, the order of nodes, the tower's readings](#putin) | 3 | 4 |  | 2 | 32 | 4 | 59 |  |  | 3 | 107 | 3 |
 | [Pictures, in his words](#pictures) | 2 | 3 |  |  |  | 12 |  |  |  |  | 17 |  |
 
-Worked cases in all: 193 of 2028 results.
+Worked cases in all: 193 of 2029 results.
 
 ## Headlines
 
@@ -4484,6 +4484,7 @@ b-Gb against the chart by region (mean, signed): N or Z = 50 2.70 (+2.70) -> 2.2
 - ▣ `CRY-NEW-181` **Pin and sweep of the light nuclei: from curves tabulated once (80 s; matter.sweep), at 1 per cent model errors (He-3 3) the nuclei want s = 0.240 and kappa/w = 39.39 (chi2 0.49); no allow-list pair survives (chance 1.3): s = 1/4 sits at the 95 per cent edge with kappa/w = 39.5, 4 pi^2 and 79/2 just out.** Computed (run 2393; matter.sweep, tests/test_sweep; few_body curves for A = 2, 3, 4, x in [0.60, 1.10]). Spline = direct solve to 1e-6. Region chi2 <= 9.49: s 0.230 to 0.250, kappa/w 39.21 to 39.57. Allowed s: 1/5, 2/9, 1/4, 3/11, 2/7, 3/10; only 1/4 comes near (chi2 9.39). — runs 2393 *Open: The model's own errors (He-3's light at the unit, the box) must shrink before the sweep can pick w; s wants 0.24, between 2/9 and 1/4.*
 - ◇ `CRY-NEW-182` **A working assumption: the strong coupling's machine value is a third of a day, 1/alpha_s = ℸ/3 = 10, the hour (three times the weak's 1/ℸ); the day's drift does not show the third (colour carriers take 0.6 of its square, leptons 0.4, gluons none).** Built (run 2394): machine.tick.THIRD = 10, modem.projection.strong_coupling() = 1/10 = 3 weak_coupling(); the hour is a word with no symbol (13 Dec); test in test_modem. Computed: sum over roots of f^2 = 1800 = 60 x 30; colour carriers 1080, leptons 720, gluons, W and ring roots 0. — runs 2394 *Open: Where in the machine the third of a day sits; the place on the modem where the strong reads its value (337 GeV in the measured running).*
 - ▣ `CRY-NEW-183` **Helium-3's gap to the triton in the model: light 0.591 MeV (box-converged to 0.3 per cent) plus the neutron's mass 0.016 = 0.607 against 0.764; the machine's pull is charge symmetric (30.524 w for both), so the charge-symmetry breaking (about 0.08 by the standard split) is missing, and the light is about 11 per cent short.** Computed (run 2395; few_body at x3 = 0.7653, kappa = m c^2/ℸ; seesaws.ground_pull(3,1) = ground_pull(3,2)). <1/r> 0.58082, 0.57914, 0.57892 at R2 = 50, 80, 110; mass step d = (m_n - m_p)/(3m) = 4.59e-4 gives 0.0161 MeV. — runs 2395 *Open: Where the machine breaks charge symmetry in the pull (the proton and neutron roots differ; the down-up step); whether the light's short distances (below u = 1.41 fm, kept out by the raster's hard core) carry the missing 11 per cent.*
+- ▣ `CRY-NEW-184` **The machine is exactly charge symmetric: the changer's reflection carries the ten protons onto the ten neutrons slot by slot, keeping every inner product (pp = nn), and the screen tells p from n only by T3 (own time -1 and -2); so charge-symmetry breaking of the pull can come only from the down-up step.** Computed exactly (run 2396; matter.slots.charge_swap, modem.screen.pi5, own_time; test test_slots). pp and nn inner products {1: 30, 0: 15}; images p (0,0,0,-1), n (-1,-1,-1,1); own time -3Y + T3. — runs 2396 *Open: How the down-up step (m_d - m_u) enters the pull: the one source left for the charge-symmetry breaking in t - He-3 and for the neutron step.*
 
 <a id="sp_17"></a>
 ## Spine chapter: Particle physics: the masses

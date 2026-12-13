@@ -78,3 +78,23 @@ def colour_seen(root: tuple[int, ...], k: int) -> bool:
     cols = [colour(r) for r in seq]
     return any(tuple(sum((c[i] for c in cols[s:s + k]), Fraction(0)) for i in range(3)) != (0, 0, 0)
                for s in range(DAY))
+
+
+def hour_colours(root: tuple[int, ...]) -> list[tuple[Fraction, ...]]:
+    """The colour a root shows in each of the day's three hours (ticks 0-9, 10-19, 20-29), tick's frame. Since
+    gimel = 10 = 1 mod 3, each hour starts one step further round the ring of three: for every quark root the three
+    hours show its three colours in turn, and they add to zero over the day (run 2407)."""
+    from physics import particles as P
+    W = tick.tick_matrix()
+    seq = [tuple(int(x) for x in root)]
+    for _ in range(DAY - 1):
+        seq.append(tuple(int(x) for x in tick.act(W, seq[-1])))
+
+    def colour(r: tuple[int, ...]) -> tuple[Fraction, ...]:
+        f = P.particle(r).force[:3]
+        m = Fraction(sum(f), 3)
+        return tuple(Fraction(x) - m for x in f)
+
+    cols = [colour(r) for r in seq]
+    h = tick.HOUR
+    return [tuple(sum((c[i] for c in cols[k * h:(k + 1) * h]), Fraction(0)) for i in range(3)) for k in range(DAY // h)]

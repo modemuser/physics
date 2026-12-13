@@ -149,12 +149,29 @@ def test_the_windows_of_resolution() -> None:
         raise AssertionError("a window below one tick")
 
 
+def test_the_three_hours_are_the_three_colours() -> None:
+    """Run 2407: for every quark root the day's three hours show three different colours, one turned round into the
+    next, adding to zero: a day is a red, a green and a blue hour."""
+    from physics import particles as P
+    from physics.modem import windows as Wn
+    n = 0
+    for p in P.all_particles():
+        if p.name in ("Q", "u", "d", "u^c", "d^c", "Qbar"):
+            h = Wn.hour_colours(tuple(p.root))
+            turn = lambda c, s: tuple(c[(i - s) % 3] for i in range(3))
+            assert len(set(h)) == 3 and any(h[1] == turn(h[0], s) and h[2] == turn(h[1], s) for s in (1, 2))
+            assert all(sum(c[i] for c in h) == 0 for i in range(3))
+            n += 1
+    assert n == 150
+
+
 def main() -> int:
     for t in (test_the_twelve_carriers_are_the_twelve_steps_of_space,
               test_carriers_are_roots_of_e8_and_steps_are_roots_of_e12, test_the_dictionary_is_an_isometry_of_e12,
               test_two_frames_each_hold_one_motion_still, test_the_window_curve_in_the_copies_frame,
               test_colour_shows_below_the_day_and_never_in_a_nucleon,
-              test_the_windows_of_resolution):
+              test_the_windows_of_resolution,
+              test_the_three_hours_are_the_three_colours):
         t()
         print(f"ok {t.__name__}", flush=True)
     return 0

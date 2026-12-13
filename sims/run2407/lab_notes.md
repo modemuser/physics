@@ -107,3 +107,11 @@ nucleon and the hinge as the scale. Withdrawn: a window resolves what is inside 
 own rest energy and read through its own windows, E_k = m c^2 daleth/k with its own m (which `windows.energy_gev`
 already takes). Ticks: nucleon 28 GeV, W 2.4 TeV, Higgs 3.8 TeV, top 5.2 TeV (masses recalled). TeV colliders reach the
 tick of every known particle. The hinge as a second scale is not needed.
+
+## The three hours are the three colours
+
+gimel = 10 = 1 mod 3, so each hour starts one step further round the ring of three. Found (test
+`test_the_three_hours_are_the_three_colours`, `windows.hour_colours`): for all 150 quark roots the day's three hours
+show three different colours, each turned round into the next, adding to zero over the day. A day is a red, a green and
+a blue hour; colourless over the day as a nucleon is over its three quarks. Not predicted in writing before the check
+(thought in chat just before it).

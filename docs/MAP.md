@@ -2005,7 +2005,7 @@ An established result is a published or measured result about objects the framew
 ### Ours: the framework's own inputs
 
 - *CRY-NEW-182*
-  - `CRY-NEW-182` (put in, extra) A working assumption: the strong coupling's machine value is a third of a day, 1/alpha_s = ℷ = ℸ/3 = 10 (three times the weak's 1/ℸ); the day's drift does not show the third (colour carriers take 0.6 of its square, leptons 0.4, gluons none). 
+  - `CRY-NEW-182` (put in, extra) A working assumption: the strong coupling's machine value is a third of a day, 1/alpha_s = ℷ = ℸ/3 = 10 (three times the weak's 1/ℸ); the day's drift does not show the third (colour carriers take 0.6 of its square, leptons 0.4, gluons none). ours: the third of a day for the strong coupling, a working assumption (13 Dec); not derived
 - *CRY-026*
   - `CRY-026` (put in, tower) E8 and the order of its nodes. Our tower; E8 lifted from our hold on 26 Nov; used as the machine from 28 Nov.
 - *CRY-027*

@@ -1,12 +1,12 @@
-"""Tests for physics.matter.manybody (discrete signed BCC walkers for Helium and Lithium)."""
+"""Tests for physics.atoms.walkers.signed (discrete signed BCC walkers for Helium and Lithium)."""
 
 from __future__ import annotations
 
 import math
 
 from physics import config
-from physics.matter import feynman_kac
-from physics.matter import manybody
+from physics.atoms.walkers import feynman_kac
+from physics.atoms.walkers import signed as manybody
 
 
 

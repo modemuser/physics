@@ -2,7 +2,8 @@ import json, math
 import numpy as np
 from physics import config
 from physics.machine.tick import DAY
-from physics.matter import few_body as F, sweep as W
+from physics.nuclei import few_body as F
+from physics.nuclei import sweep as W
 MC2 = 938.92; kappa = MC2 / DAY
 light = F.light_per_unit(float(config.get("alpha_em")), MC2 / kappa) * kappa
 c = W.Curves.from_rows(json.load(open("sims/run2393/curves.json"))["curves"])

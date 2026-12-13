@@ -1,11 +1,11 @@
-"""Run 2329: what two connected E8s exchange between nucleons (physics.matter.nucleon_force)."""
+"""Run 2329: what two connected E8s exchange between nucleons (physics.nuclei.force.exchange)."""
 from __future__ import annotations
 
 import itertools
 import sys
 from fractions import Fraction
 
-from physics.matter import nucleon_force as NF
+from physics.nuclei.force import exchange as NF
 
 
 def test_the_nucleon_roots_read_number_kind_and_charge() -> None:
@@ -190,7 +190,7 @@ def test_what_one_holon_holds_is_what_brackets_into_one_root() -> None:
     (u u X 6, u Q d 49, Q u d 17, Q Q Q 18), the neutron root of 84 (u Q d 40, u d Q 26, Q Q Q 18); by the names
     u u d and u d d there are none."""
     from fractions import Fraction as F
-    from physics.matter import bracket as B
+    from physics.nuclei import one_holon as B
     assert B.nests([NF.protons()[0]]) == 1
     assert B.nucleon_sets(0, 1) == (10, 10, 2, 10) and B.nucleon_sets(1, 0) == (10, 10, 2, 10)
     assert B.nucleon_sets(1, 1) == (30, 30, 2, 100)

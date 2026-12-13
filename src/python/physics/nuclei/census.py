@@ -24,7 +24,7 @@ from physics.machine import tick
 
 def _eo_bits(r: e8.Root) -> tuple[int, int]:
     """(E, O) of the day begun one tick later: the bits g_1..g_30 (g_30 = g_0), so E and O are the swapped sums of
-    machine.tick.bits (matter.day_split.eo has the one convention)."""
+    machine.tick.bits (nuclei.day_split.eo has the one convention)."""
     v = tick.bits(r)
     return (sum(v[1::2]), sum(v[0::2]))
 

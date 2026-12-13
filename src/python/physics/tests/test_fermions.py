@@ -56,9 +56,9 @@ def test_the_modes_give_the_slater_determinant_and_the_swap_sign() -> None:
 
 
 def test_the_walkers_guide_takes_its_sign_from_the_modes() -> None:
-    """The helium and lithium guides (matter.manybody) now call fermions.amplitude: the triplets and same-spin pairs
+    """The helium and lithium guides (atoms.walkers.signed) now call fermions.amplitude: the triplets and same-spin pairs
     change sign under the swap of two electrons, the singlets and the bosonic three do not."""
-    from physics.matter import manybody as MB
+    from physics.atoms.walkers import signed as MB
     rng = np.random.default_rng(3)
     for Z, ne, states in [(2, 2, {"1s2s_3S": -1, "1s2p_3P": -1, "1s2s_1S": 1, "1s2p_1P": 1, "1s2": 1}),
                           (3, 3, {"4S": -1, "2S": -1, "2P": -1, "boson": 1})]:

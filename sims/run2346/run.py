@@ -2,7 +2,7 @@
 import itertools, json, sys
 import numpy as np
 from physics.machine.tick import bits
-from physics.matter import nucleon_force as nf
+from physics.nuclei.force import exchange as nf
 
 P, N = list(nf.protons()), list(nf.neutrons())
 ROOTS = P + N; isP = np.array([1] * len(P) + [0] * len(N))

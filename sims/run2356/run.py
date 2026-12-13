@@ -2,7 +2,7 @@
 import itertools, collections, json
 from physics import e8
 from physics import particles as P
-from physics.light import nucleus as LN
+from physics.nuclei import census as LN
 o = LN.nucleus_objects(); pr, ne = o["protons"], o["neutrons"]
 R = set(tuple(r) for r in e8.ROOTS)
 add = lambda a, b: tuple(x + y for x, y in zip(a, b))

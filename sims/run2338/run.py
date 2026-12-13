@@ -1,5 +1,6 @@
 """Run 2338: the outlier pattern, and the engine on H, He, Li."""
-from physics.matter import field as F, valence as V
+from physics.atoms.field import self_consistent as F
+from physics.atoms import valence as V
 
 for o in V.outliers():
     print(o["z"], o["level"], round(o["z_c"], 2), "early" if o["early"] else "late", o["moved"])

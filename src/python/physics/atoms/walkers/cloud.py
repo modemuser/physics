@@ -1,6 +1,6 @@
 """The atom's shape from signed walkers: a cloud of electron positions in 3D.
 
-The walkers of `physics.matter.manybody` carry every electron's place on the four-link net; no wavefunction is stored. Where
+The walkers of `physics.atoms.walkers.signed` carry every electron's place on the four-link net; no wavefunction is stored. Where
 they sit is the atom, read in two ways:
 
   mixed:  the walkers themselves, sampled after each resampling. Guided walkers are distributed as psi_T psi, the
@@ -22,7 +22,7 @@ from typing import Any
 import numpy as np
 from numpy.typing import NDArray
 
-from physics.matter import manybody
+from physics.atoms.walkers import signed as manybody
 
 
 @dataclass

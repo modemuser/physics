@@ -2,8 +2,8 @@
 import collections
 from physics import e8
 from physics import particles as P
-from physics.light import nucleus as LN
-from physics.matter import slots as S
+from physics.nuclei import census as LN
+from physics.nuclei import slots as S
 o = LN.nucleus_objects(); pr, ne, hs = o["protons"], o["neutrons"], o["places"]
 name = {tuple(p.root): p.name for p in P.all_particles()}
 charge = {tuple(p.root): p.charge for p in P.all_particles()}

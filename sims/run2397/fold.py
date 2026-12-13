@@ -2,13 +2,16 @@ import itertools, math
 import numpy as np
 from physics import config
 from physics.machine.tick import DAY
-from physics.matter import few_body as F, seesaws as S, sweep as W
+from physics.nuclei import few_body as F
+from physics.nuclei import seesaws as S
+from physics.nuclei import spin_isospin
+from physics.nuclei import sweep as W
 rng = np.random.default_rng(2397)
 MC2 = 938.92; kappa = MC2 / DAY; inv = 39.39; s = 0.2398; w = kappa / inv
-X3 = S.ground_pull(3, 1)[0]; x4 = W.pull(s, X3) / inv
+X3 = spin_isospin.ground_pull(3, 1)[0]; x4 = W.pull(s, X3) / inv
 light = F.light_per_unit(float(config.get("alpha_em")), MC2 / kappa) * kappa
 # F1: the cross pull from the slots: two units on 8 distinct slots, each with its own best relations
-slots = S.all_slots(); best_rel = sorted(S.ground_pull(4, 2)[1])
+slots = S.all_slots(); best_rel = sorted(spin_isospin.ground_pull(4, 2)[1])
 units = [c for c in itertools.combinations(slots, 4) if sorted(len(a & b) for a, b in itertools.combinations(c, 2)) == best_rel]
 cbest = max(np.mean([4.5 - 6 * len(a & b) for a in u1 for b in u2]) for u1 in units for u2 in units if not set(u1) & set(u2))
 cworst = min(np.mean([4.5 - 6 * len(a & b) for a in u1 for b in u2]) for u1 in units for u2 in units if not set(u1) & set(u2))

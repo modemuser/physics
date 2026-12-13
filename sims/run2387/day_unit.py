@@ -1,10 +1,11 @@
 """run2387: kappa = m c^2/30 directly (light at that unit); x set by the triton (package functions only)."""
 from scipy.optimize import brentq
 from physics import config
-from physics.matter import few_body as F, seesaws as S
+from physics.nuclei import few_body as F
+from physics.nuclei import spin_isospin
 MC2 = 938.92; kappa = MC2 / 30
 light = F.light_per_unit(float(config.get("alpha_em")), MC2 / kappa) * kappa
-share = S.pull_per_pair(4, 2) / S.pull_per_pair(2, 1)
+share = spin_isospin.pull_per_pair(4, 2) / spin_isospin.pull_per_pair(2, 1)
 xd = brentq(lambda xd: F.gain(3, xd * share, 50) * kappa - 8.482, 0.88, 0.96, xtol=1e-5)
 x = xd * share
 d = F.gain(2, xd, 400) * kappa

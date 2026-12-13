@@ -12,7 +12,9 @@ from __future__ import annotations
 
 import math
 
-from physics.matter import atom
+from physics.atoms import measured as atom
+from physics.atoms import on_the_net
+from physics.atoms import targets as atom_targets
 from physics import config
 
 SLOW: list[str] = [
@@ -35,17 +37,17 @@ def test_every_element_has_a_first_ionization_energy():
 
 def test_shells_close_at_the_noble_gases():
     """Read from the data alone: after Z = 2, 10, 18, 36, 54, 86 the next element's ionization energy falls by more than half."""
-    assert tuple(atom.closed_shells()) == atom.MEASURED_CLOSURES
+    assert tuple(atom.closed_shells()) == atom_targets.MEASURED_CLOSURES
 
 
 def test_error_bars_exclude_bohr():
     """Hydrogen's B_2/B_1 is 1/4 only to 3e-6: Bohr's ladder lies many error bars away. Targets are set by the error bar."""
-    v = atom.TARGETS[0].value()
+    v = atom_targets.TARGETS[0].value()
     assert abs(v.x - 0.25) < 1e-5 and abs(v.pull(0.25)) > 5
 
 
 def test_every_target_has_an_error_bar():
-    for t in atom.TARGETS:
+    for t in atom_targets.TARGETS:
         v = t.value()
         assert v.s > 0 and math.isfinite(v.s) and v.s < 1e-6 * abs(v.x) + 1e-10, (t.id, v)
 
@@ -57,7 +59,7 @@ _NET: list[tuple[float, int]] = []
 
 def _net() -> list[tuple[float, int]]:
     if not _NET:
-        _NET.extend(atom.net_atom(L=int(config.get("net_box_L")), a_B=4.0))
+        _NET.extend(on_the_net.net_atom(L=int(config.get("net_box_L")), a_B=4.0))
     return _NET
 
 
@@ -80,17 +82,17 @@ def test_net_atom_core_deepens_the_ground_by_half():
 # ------------------------------------------------------------------------------------------------ holds (config cascade, slow)
 
 def test_config_cascade_moves_net_atom_and_score():
-    """Changing eps or net_potential in config cascades cleanly through info.py and atom.score() (SLOW)."""
-    base_a01 = atom.score()[0][4]
+    """Changing eps or net_potential in config cascades cleanly through info.py and atom_targets.score() (SLOW)."""
+    base_a01 = atom_targets.score()[0][4]
     with config.override(eps=0.5):
-        half_a01 = atom.score()[0][4]
+        half_a01 = atom_targets.score()[0][4]
     assert base_a01 is not None and half_a01 is not None
     assert abs(half_a01 - base_a01) > 0.05, (base_a01, half_a01)
-    assert atom.score()[0][4] == base_a01
+    assert atom_targets.score()[0][4] == base_a01
 
-    kernel_ground = atom.net_atom(L=int(config.get("net_box_L")), k=8)[0][0]
+    kernel_ground = on_the_net.net_atom(L=int(config.get("net_box_L")), k=8)[0][0]
     with config.override(net_potential='entropic', eps=0.6545):
-        entropic_ground = atom.net_atom(L=int(config.get("net_box_L")), k=8)[0][0]
+        entropic_ground = on_the_net.net_atom(L=int(config.get("net_box_L")), k=8)[0][0]
     assert abs(entropic_ground - kernel_ground) > 0.1, (kernel_ground, entropic_ground)
 
 
@@ -101,7 +103,7 @@ def test_gap_entropic_predictions_measure_lattice_core():
 
     The 1e5..1e10 sigma pulls measure the discrete BCC lattice core, not hydrogen (SLOW).
     """
-    rows = {r[0]: r for r in atom.score()}
+    rows = {r[0]: r for r in atom_targets.score()}
     for tid in ('A-01', 'A-02', 'A-04', 'A-05'):
         _, _, _x, _s, p, pull = rows[tid]
         assert p is not None and math.isfinite(p)
@@ -114,13 +116,13 @@ def test_gap_entropic_predictions_measure_lattice_core():
 
 def test_gap_remaining_open_targets():
     """Three targets still have no prediction function at all: A-03 (fine structure), A-06 (deuterium), A-07 (eV scale)."""
-    open_ = [t.id for t in atom.TARGETS if t.predict is None]
+    open_ = [t.id for t in atom_targets.TARGETS if t.predict is None]
     assert open_ == ['A-03', 'A-06', 'A-07'], open_
 
 
 def test_gap_shell_closures_not_yet_from_the_screen():
     try:
-        atom.predicted_closures()
+        atom_targets.predicted_closures()
     except NotImplementedError:
         return
     raise AssertionError('predicted_closures now answers: compare with MEASURED_CLOSURES and move this up')
@@ -132,16 +134,16 @@ def test_net_atom_ground_pins_the_put_ins() -> None:
     now (not a fit):
       a_B = None, kernel: g = pi/(tan m a_B) from config (a_B, mass_angle, g); 1% on g moves it by 1.75e-2; pinned to 1e-6.
       textbook Coulomb with the recoil from config mass_ratio_mp_me; 1% on m_p/m_e moves it by 9e-6; pinned to 1e-7."""
-    e_default = atom.net_atom(L=32, a_B=None, k=3)[0][0]
+    e_default = on_the_net.net_atom(L=32, a_B=None, k=3)[0][0]
     assert abs(e_default - 1.5037829079359732) < 1e-6
-    e_coul = atom.net_atom(L=32, a_B=4.0, k=3, potential="coulomb")[0][0]
+    e_coul = on_the_net.net_atom(L=32, a_B=4.0, k=3, potential="coulomb")[0][0]
     assert abs(e_coul - 1.5028449619717923) < 1e-7
     # the ledger's g is read when a_B is not given (and g differs from its default)
     with config.override(g=1.01 * float(config.get("g"))):
-        e_g = atom.net_atom(L=32, a_B=None, k=3)[0][0]
+        e_g = on_the_net.net_atom(L=32, a_B=None, k=3)[0][0]
     assert abs(e_g - 1.5212880911425009) < 1e-6
     with config.override(mass_ratio_mp_me=1.01 * float(config.get("mass_ratio_mp_me"))):
-        e_m = atom.net_atom(L=32, a_B=4.0, k=3, potential="coulomb")[0][0]
+        e_m = on_the_net.net_atom(L=32, a_B=4.0, k=3, potential="coulomb")[0][0]
     assert 1e-6 < abs(e_m - e_coul) < 1e-4
 
 

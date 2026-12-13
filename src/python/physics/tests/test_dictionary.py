@@ -92,7 +92,7 @@ def test_colour_shows_below_the_day_and_never_in_a_nucleon() -> None:
     from fractions import Fraction as F
     from physics import particles as P
     from physics.machine import tick
-    from physics.matter import seesaws as S
+    from physics.nuclei import seesaws as S
     W = tick.tick_matrix()
 
     def step(r: tuple[int, ...]) -> tuple[int, ...]:

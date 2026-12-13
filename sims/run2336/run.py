@@ -1,5 +1,6 @@
 """Run 2336: the filling order built by the atom's screened field, and the multiplicities it gives to Z = 56."""
-from physics.matter import screened as S, valence as V
+from physics.atoms.field import screened as S
+from physics.atoms import valence as V
 
 print("chi'(0) =", S.chi_slope_at_zero())
 print("thresholds:", [(f"{n}{S.LETTERS[l]}", round(z, 2)) for z, n, l in S.thresholds()])

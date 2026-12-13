@@ -2,13 +2,14 @@
 from scipy.optimize import brentq
 from physics import config
 from physics.machine.tick import DAY
-from physics.matter import few_body as F, seesaws as S
+from physics.nuclei import few_body as F
+from physics.nuclei import spin_isospin
 MC2 = 938.92; kappa = MC2 / DAY
 light = F.light_per_unit(float(config.get("alpha_em")), MC2 / kappa) * kappa
 xd = brentq(lambda x: F.gain(2, x, 400) * kappa - 2.2246, 0.85, 0.95, xtol=1e-6)
 def share(s):
     with config.override(nucleon_spin_split=s):
-        return S.pull_per_pair(4, 2) / S.pull_per_pair(2, 1)
+        return spin_isospin.pull_per_pair(4, 2) / spin_isospin.pull_per_pair(2, 1)
 s = brentq(lambda s: F.gain(3, xd * share(s), 50) * kappa - 8.482, 0.0, 0.5, xtol=1e-6)
 x = xd * share(s)
 he3 = F.gain(3, x, 50) * kappa - light * F.mean_inverse_distance(3, x, 50)

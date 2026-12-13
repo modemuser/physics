@@ -1,4 +1,4 @@
-"""Tests for physics.matter.hydrogen (minimal viable hydrogen top-down carry-down and scale-ratio audit, CRY-NEW-22..23).
+"""Tests for physics.atoms.hydrogen (minimal viable hydrogen top-down carry-down and scale-ratio audit, CRY-NEW-22..23).
 
 Run: .venv/bin/python -m physics.tests.test_hydrogen
 """
@@ -11,9 +11,9 @@ from typing import Any
 import numpy as np
 from numpy.typing import NDArray
 
-from physics.matter import atom
+from physics.atoms import on_the_net
 from physics import config
-from physics.matter import hydrogen
+from physics.atoms import hydrogen
 
 
 SLOW: list[str] = []
@@ -100,9 +100,9 @@ def test_CRY_NEW_22_minimal_atom_states_and_config_list() -> None:
         assert req in mva.config_used
 
     # Config cascade check: moving mass_ratio_mp_me changes reduced mass and shifts Coulomb levels
-    e_def = atom.net_atom(L=16, a_B=4.0, k=2, potential="coulomb")[0][0]
+    e_def = on_the_net.net_atom(L=16, a_B=4.0, k=2, potential="coulomb")[0][0]
     with config.override(mass_ratio_mp_me=10.0):
-        e_heavy_e = atom.net_atom(L=16, a_B=4.0, k=2, potential="coulomb")[0][0]
+        e_heavy_e = on_the_net.net_atom(L=16, a_B=4.0, k=2, potential="coulomb")[0][0]
     assert abs(e_def - e_heavy_e) > 1e-3
 
 

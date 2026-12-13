@@ -1,7 +1,7 @@
 """Run 2331: what passes between nucleons, and what arrives on the other side of the modem."""
 import itertools
 from physics.modem import screen
-from physics.matter import nucleon_force as NF
+from physics.nuclei.force import exchange as NF
 
 pr = NF.passing_roots()
 print("passing roots:", {k: len(v) for k, v in pr.items()})

@@ -3,8 +3,8 @@ import collections, itertools, json
 from physics import e8
 from physics import particles as P
 from physics.particles.feynman import eps
-from physics.light import nucleus as LN
-from physics.matter import day_split as DS
+from physics.nuclei import census as LN
+from physics.nuclei import day_split as DS
 o = LN.nucleus_objects()
 PR = [tuple(x) for x in o["protons"]]; NE = [tuple(x) for x in o["neutrons"]]; NUC = PR + NE
 kind = {r: "p" for r in PR} | {r: "n" for r in NE}

@@ -12,7 +12,7 @@ root; nests() counts the ways. Read from the roots; nothing is typed in.
     named_quark_triples(root, names)   the same with the roots taken by particle name (u, u, d)
 
 Put in: that one holon holds what brackets into one root; the quark charges 2/3, -1/3 are read from the roots'
-charges. The nucleon roots are those of matter.nucleon_force (slots.protons, slots.neutrons). Tests in
+charges. The nucleon roots are those of nuclei.force.exchange (slots.protons, slots.neutrons). Tests in
 tests/test_nucleon_force.py.
 """
 from __future__ import annotations
@@ -23,7 +23,7 @@ from fractions import Fraction
 
 from physics import e8
 from physics import particles as P
-from physics.matter import nucleon_force as nf
+from physics.nuclei.force import exchange as nf
 
 Root = tuple[int, ...]
 

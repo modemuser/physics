@@ -26,7 +26,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from physics.light import exchange
-from physics.matter import day_split as DS
+from physics.nuclei import day_split as DS
 
 BORROWED_LAWS: tuple[str, ...] = ("law_nuclear_cluster_formula",)
 

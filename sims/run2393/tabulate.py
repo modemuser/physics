@@ -1,5 +1,5 @@
 import json, time
-from physics.matter import few_body as F
+from physics.nuclei import few_body as F
 R2 = {2: 400, 3: 50, 4: 16}
 xs = [round(0.60 + 0.02 * i, 2) for i in range(26)]
 out = {}

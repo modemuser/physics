@@ -1,7 +1,7 @@
 """run2351: links of each new root to the filled shells, by the type of the carrier c = a + b and of the partner b."""
 import json, collections, itertools, sys
 from physics import e8
-from physics.matter import slots as S
+from physics.nuclei import slots as S
 T = ("place", "six", "three", "mover")
 R = [tuple(r) for r in e8.ROOTS]; Rset = set(R)
 out = {}

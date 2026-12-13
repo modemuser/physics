@@ -1,10 +1,11 @@
 """run2386: the walk's Tjon line, the strength x_d varied alone (package functions only)."""
 import time
 from physics import config
-from physics.matter import few_body as F, seesaws as S
+from physics.nuclei import few_body as F
+from physics.nuclei import spin_isospin
 MC2 = 938.92; kappa, _ = F.walk_scale(MC2)
 light = F.light_per_unit(float(config.get("alpha_em")), MC2 / kappa) * kappa
-share = S.pull_per_pair(4, 2) / S.pull_per_pair(2, 1)
+share = spin_isospin.pull_per_pair(4, 2) / spin_isospin.pull_per_pair(2, 1)
 for xd in (0.80, 0.85, 7 / 8, 0.95, 1.0):
     t0 = time.time(); x = xd * share
     d = F.gain(2, xd, 400) * kappa; t = F.gain(3, x, 50) * kappa

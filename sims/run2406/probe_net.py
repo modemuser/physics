@@ -18,7 +18,7 @@ from typing import Any
 
 from physics import e8, particles as PA
 from physics.machine import tick
-from physics.matter import seesaws as S
+from physics.nuclei import seesaws as S
 from physics.modem import screen
 from physics.particles import feynman
 from physics.spacetime import dictionary as D

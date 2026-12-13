@@ -1,5 +1,5 @@
 """Run 2337: the spin rule against the modes, and the whole table against NIST."""
-from physics.matter import valence as V
+from physics.atoms import valence as V
 
 for n in (1, 3, 5):
     print(n, [str(V.hund_spin_squared(n, k)) for k in range(2 * n + 1)],

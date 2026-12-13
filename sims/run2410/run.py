@@ -4,7 +4,7 @@ from fractions import Fraction as F
 from collections import Counter
 from physics import e8, labels as L, particles as P
 from physics.machine import holons as H, loop as Lp
-from physics.matter import seesaws as S
+from physics.nuclei import seesaws as S
 proton = S.proton(S.all_slots()[0])
 col = [x for x in P.all_particles() if x.name != 'gluon' and L.hour_pair(tuple(x.root)) != (0, 0)]
 nm = {tuple(int(v) for v in x.root): x.name for x in P.all_particles()}

@@ -2,7 +2,7 @@
 import collections, json, math, time
 import numpy as np
 from physics import e8
-from physics.matter import slots as S
+from physics.nuclei import slots as S
 R = [tuple(r) for r in e8.ROOTS]
 A = np.array(R, dtype=np.int64); C8 = np.array(e8.CARTAN, dtype=np.int64)
 MEAS = [2, 8, 20, 28, 50, 82, 126, 184]

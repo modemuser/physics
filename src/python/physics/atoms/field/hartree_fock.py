@@ -2,7 +2,7 @@
 
 For electrons of one spin the amplitude is a determinant (the package's found law pauli_antisymmetry), and its energy
 carries minus the exchange integral of every pair; an electron's own exchange term cancels its own Hartree term
-exactly, so nothing of an electron acts on itself (unlike matter.field's local exchange). Spin by spin, each subshell
+exactly, so nothing of an electron acts on itself (unlike atoms.field.self_consistent's local exchange). Spin by spin, each subshell
 averaged over m (the spherical ensemble), each radial function P_a = r R_a expanded in even-tempered r^(l+1) e^(-z r):
 
     E = sum_a q_a <a|h|a> + (1/2) integral rho V_H
@@ -10,7 +10,7 @@ averaged over m (the spherical ensemble), each radial function P_a = r R_a expan
 
 h = -(1/2) d^2/dr^2 + l(l+1)/(2 r^2) - Z/r. Each (l, spin) has one Fock operator h + J - K_s; its lowest states are
 the occupied subshells (n - l - 1 counts them). Inside a partly filled subshell of l > 0 the same-spin pairs take
-Slater's average over pairs of distinct spin-orbitals (no electron meets itself). A configuration is {subshell: (up, down)} as in matter.field.
+Slater's average over pairs of distinct spin-orbitals (no electron meets itself). A configuration is {subshell: (up, down)} as in atoms.field.self_consistent.
 Standard physics used: the central field averaged over m, nonrelativistic, no correlation. Hartree atomic units.
 """
 from __future__ import annotations
@@ -21,7 +21,7 @@ from typing import Any
 
 import numpy as np
 
-from physics.matter.field import HARTREE_EV, hund, parse  # noqa: F401  (re-exported for callers)
+from physics.atoms.field.self_consistent import HARTREE_EV, hund, parse  # noqa: F401  (re-exported for callers)
 
 
 @lru_cache(maxsize=None)
@@ -212,8 +212,8 @@ def energy(z: int, config: dict[str, Any], **kw: Any) -> float:
 
 
 def move_energy(z: int, **kw: Any) -> dict[str, Any]:
-    """matter.field.move_energy with exact exchange (run 2340); relativistic=True for Dirac's equation (run 2342)."""
-    from physics.matter import field
+    """atoms.field.self_consistent.move_energy with exact exchange (run 2340); relativistic=True for Dirac's equation (run 2342)."""
+    from physics.atoms.field import self_consistent as field
     kw.setdefault("max_iter", 600)
     return field.move_energy(z, solver=solve, **kw)
 
@@ -225,9 +225,9 @@ def ionization(z: int, config: dict[str, tuple[float, float]], config_ion: dict[
 
 
 def first_ionization(z: int, relativistic: bool = False) -> float:
-    """First ionization energy (eV) of atom z from its measured configuration (matter.valence), the electron taken from
+    """First ionization energy (eV) of atom z from its measured configuration (atoms.valence), the electron taken from
     the outermost subshell (highest n, then lowest l); run 2342 (Ag, Au)."""
-    from physics.matter import valence
+    from physics.atoms import valence
     cfg = dict(valence.measured_configuration(z))
     outer = max((o for o, k in cfg.items() if k), key=lambda o: (int(o[:-1]), -"spdfg".index(o[-1])))
     ion = dict(cfg)

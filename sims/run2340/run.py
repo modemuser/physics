@@ -1,11 +1,11 @@
-"""Run 2340: benchmarks, He and Li, and the 22 outliers with exact exchange (matter.exchange_field)."""
+"""Run 2340: benchmarks, He and Li, and the 22 outliers with exact exchange (atoms.field.hartree_fock)."""
 import importlib.util
 import json
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
 
-from physics.matter import exchange_field as X
+from physics.atoms.field import hartree_fock as X
 
 spec = importlib.util.spec_from_file_location("r2339", "sims/run2339/run.py")
 r2339 = importlib.util.module_from_spec(spec)

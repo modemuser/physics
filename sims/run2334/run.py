@@ -1,6 +1,6 @@
 """Run 2334: H2+ and H2 on the net against the distance between the protons (L = 96, nominal a_B = 8 sites)."""
 import json
-from physics.matter import molecule as M
+from physics.molecules import hydrogen as M
 
 L, AB = 96, 8.0
 ref = M.atom_reference(L, AB)

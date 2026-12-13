@@ -1,6 +1,6 @@
 """Run 2329: what two connected E8s exchange between nucleons."""
 import itertools
-from physics.matter import nucleon_force as NF
+from physics.nuclei.force import exchange as NF
 
 P, N = NF.protons(), NF.neutrons()
 print("b:", {NF.nucleon_number(r) for r in P + N}, " tau p:", {NF.kind(r) for r in P}, " tau n:", {NF.kind(r) for r in N})

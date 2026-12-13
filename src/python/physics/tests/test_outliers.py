@@ -3,8 +3,8 @@ from __future__ import annotations
 
 import sys
 
-from physics.matter import field as F
-from physics.matter import valence as V
+from physics.atoms.field import self_consistent as F
+from physics.atoms import valence as V
 
 
 def _delta(z: int) -> float:

@@ -33,7 +33,8 @@ from fractions import Fraction
 from typing import Any, Callable
 
 from physics import config
-from physics.matter import seesaws
+from physics.nuclei import seesaws
+from physics.nuclei import spin_isospin
 
 Root = tuple
 Slot = frozenset
@@ -70,8 +71,8 @@ class NucleusLabel:
     Z: int
 
     def machine(self) -> dict:
-        """the machine's output this label names: A nucleons, Z protons, on touching pixels (seesaws.touching)"""
-        return seesaws.touching(self.A, self.Z)
+        """the machine's output this label names: A nucleons, Z protons, on touching pixels (spin_isospin.touching)"""
+        return spin_isospin.touching(self.A, self.Z)
 
     def spin(self) -> float:
         return self.machine()["spin"]
@@ -193,13 +194,14 @@ def readings() -> list[ReadingLabel]:
 # ---------------------------------------------------------------- dials: settings that move the machine's outputs
 
 def _outputs() -> dict[str, Callable[[], float]]:
-    from physics.matter import few_body, nucleus as nu
+    from physics.nuclei import few_body
+    from physics.nuclei import chart as nu
     from physics.modem import projection
     from fractions import Fraction
     return {
         "walk scale": lambda: few_body.walk_scale(938.92)[0],
-        "helium-4 pull": lambda: seesaws.touching(4, 2)["total"],
-        "pull a pair, triton": lambda: seesaws.pull_per_pair(3, 1),
+        "helium-4 pull": lambda: spin_isospin.touching(4, 2)["total"],
+        "pull a pair, triton": lambda: spin_isospin.pull_per_pair(3, 1),
         "chart, carbon-12": lambda: nu.binding(6, 6),
         "fine structure at the hinge": lambda: float(projection.fine_structure(Fraction(-1, 4))),
         "strong coupling": lambda: float(projection.strong_coupling()),

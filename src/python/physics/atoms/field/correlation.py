@@ -1,6 +1,6 @@
 """The electrons' correlation at second order on the exact-exchange field (run 2344).
 
-The next term of the same Hamiltonian, with no new put-in: on the field of matter.exchange_field (with Dirac's equation
+The next term of the same Hamiltonian, with no new put-in: on the field of atoms.field.hartree_fock (with Dirac's equation
 when relativistic), the second-order energy in the electrons' repulsion,
 
     E2 = - sum_(i<j occupied) sum_(a<b empty) |<ij||ab>|^2 / (e_a + e_b - e_i - e_j),
@@ -19,7 +19,7 @@ from typing import Any
 
 import numpy as np
 
-from physics.matter import exchange_field as X
+from physics.atoms.field import hartree_fock as X
 
 
 @lru_cache(maxsize=None)
@@ -148,9 +148,9 @@ def ionization(z: int, config: dict[str, tuple[float, float]], config_ion: dict[
 
 
 def move_energy(z: int, **kw: Any) -> dict[str, Any]:
-    """The outlier's move (matter.valence.configs) with second-order correlation on the exact-exchange field (run 2344):
+    """The outlier's move (atoms.valence.configs) with second-order correlation on the exact-exchange field (run 2344):
     the change in eV with E2 and with the field only; the engine moves the electron where the change is negative."""
-    from physics.matter import valence
+    from physics.atoms import valence
     built, moved = valence.configs(z)
     a, b = second_order(z, X.hund(built), **kw), second_order(z, X.hund(moved), **kw)
     d, df = (b["E"] - a["E"]) * X.HARTREE_EV, (b["E_field"] - a["E_field"]) * X.HARTREE_EV

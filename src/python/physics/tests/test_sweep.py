@@ -1,7 +1,7 @@
 """Pin and sweep (run 2393): the allow-list in a window, the nuclei from curves, the window of a setting."""
 from __future__ import annotations
 
-from physics.matter import sweep as W
+from physics.nuclei import sweep as W
 from physics.machine.tick import DAY
 
 

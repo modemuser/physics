@@ -58,7 +58,7 @@ def test_every_module_using_borrowed_law_lists_it() -> None:
     expected_by_mod: dict[str, set[str]] = {}
     for s in law_entries:
         for ref in s.used_by:
-            mod_name = ref.rsplit(".", 1)[0]      # the module's path under physics, e.g. matter.atom
+            mod_name = ref.rsplit(".", 1)[0]      # the module's path under physics, e.g. atoms.measured
             expected_by_mod.setdefault(mod_name, set()).add(s.name)
 
     py_files = sorted(p for p in pkg_dir.rglob("*.py") if "tests" not in p.parts)

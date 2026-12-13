@@ -1,10 +1,11 @@
-"""Run 2339: each outlier and its neighbours in both configurations, matter.field (local exchange)."""
+"""Run 2339: each outlier and its neighbours in both configurations, atoms.field.self_consistent (local exchange)."""
 import json
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
 
-from physics.matter import field as F, valence as V
+from physics.atoms.field import self_consistent as F
+from physics.atoms import valence as V
 
 MOVES = {  # z: (from, to, electrons moved, measured moved?)
     23: ("4s", "3d", 1, False), 24: ("4s", "3d", 1, True), 25: ("4s", "3d", 1, False), 28: ("4s", "3d", 1, False),

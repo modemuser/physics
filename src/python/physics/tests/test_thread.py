@@ -2,7 +2,7 @@
 
     .venv/bin/python -m physics.tests.test_thread
 
-Each test attaches one borrowed method to the one object, against physics.matter.atom's own eigenstates of the same H
+Each test attaches one borrowed method to the one object, against physics.atoms.measured's own eigenstates of the same H
 (L = 32, a_B = 3: 1s, 2s and a clean 2p triplet). Given H these follow from mathematics; V is still the put-in kernel.
 """
 from __future__ import annotations
@@ -13,7 +13,7 @@ from typing import Any
 
 import numpy as np
 
-from physics.matter import atom
+from physics.atoms import on_the_net
 from physics.quantum import thread as th
 
 SLOW: list[str] = ['test_observer_tunes_the_signed_stream_to_2p']
@@ -22,13 +22,13 @@ L, A_B = 32, 3.0
 
 
 @lru_cache(maxsize=1)
-def _net() -> atom.NetHamiltonian:
-    return atom.net_hamiltonian(L=L, a_B=A_B, potential="coulomb")
+def _net() -> on_the_net.NetHamiltonian:
+    return on_the_net.net_hamiltonian(L=L, a_B=A_B, potential="coulomb")
 
 
 @lru_cache(maxsize=1)
 def _states() -> dict[str, Any]:
-    return atom.net_atom_states(L=L, a_B=A_B, k=8, potential="coulomb")
+    return on_the_net.net_atom_states(L=L, a_B=A_B, k=8, potential="coulomb")
 
 
 @lru_cache(maxsize=1)

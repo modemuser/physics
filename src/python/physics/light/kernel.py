@@ -27,7 +27,7 @@ from numpy.typing import NDArray
 import scipy.fft as sfft  # type: ignore[import-untyped]
 import scipy.sparse.linalg as spla  # type: ignore[import-untyped]
 
-from physics.matter import atom
+from physics.atoms import on_the_net
 from physics import e8
 from physics import light
 from physics.modem import screen
@@ -143,7 +143,7 @@ def light_charges_audit() -> dict[str, Any]:
 
 
 def free_walk_kernel_audit(L: int = 64) -> dict[str, Any]:
-    """Compare zero-frequency diffusive walk sum, unitary walk |(1 - U)^-1|^2, and atom.kernel_table."""
+    """Compare zero-frequency diffusive walk sum, unitary walk |(1 - U)^-1|^2, and on_the_net.kernel_table."""
     q = 2.0 * math.pi * np.fft.fftfreq(L)
     qx, qy, qz = _np_meshgrid(q, q, q, indexing="ij")
     cphi = np.asarray(np.cos(qx) * np.cos(qy) * np.cos(qz), dtype=np.float64)
@@ -231,9 +231,9 @@ def free_walk_kernel_audit(L: int = 64) -> dict[str, Any]:
         theta_q = 0.5 * math.acos(math.cos(2.0 * qv[0]) * math.cos(2.0 * qv[1]) * math.cos(2.0 * qv[2]))
         small_theta_ratios.append((1.0 / (2.0 * (1.0 - math.cos(theta_q)))) / (1.0 / (2.0 * lam_q)))
 
-    # 3. Infinite-lattice table comparison with atom.kernel_table
+    # 3. Infinite-lattice table comparison with on_the_net.kernel_table
     kinf_walk, n_tab = walk_green_table()
-    kinf_atom, n_atom = atom.kernel_table()
+    kinf_atom, n_atom = on_the_net.kernel_table()
     n_chk = min(n_tab, n_atom)
     xi, yi, zi = np.indices((n_chk, n_chk, n_chk))
     sub = (xi % 2 == yi % 2) & (yi % 2 == zi % 2)

@@ -4,8 +4,8 @@ import numpy as np
 from physics import e8
 from physics.machine.tick import tick_matrix, day_vector
 from physics.modem import modulation as mod
-from physics.matter import nucleon_force as nf
-from physics.light import nucleus as ln
+from physics.nuclei.force import exchange as nf
+from physics.nuclei import census as ln
 
 W = tick_matrix()
 b = day_vector()

@@ -3,7 +3,7 @@ from collections import Counter, defaultdict
 from fractions import Fraction as Fr
 from physics import e8, particles as PA
 from physics.modem import screen
-from physics.matter import nucleon_force as NF
+from physics.nuclei.force import exchange as NF
 
 by = defaultdict(Counter)
 for r in e8.ROOTS:

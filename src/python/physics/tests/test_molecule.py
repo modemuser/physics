@@ -1,11 +1,11 @@
-"""Run 2334: the first molecule on the net (physics.matter.molecule)."""
+"""Run 2334: the first molecule on the net (physics.molecules.hydrogen)."""
 from __future__ import annotations
 
 import sys
 
 import numpy as np
 
-from physics.matter import molecule as M
+from physics.molecules import hydrogen as M
 
 L, AB = 96, 8.0
 

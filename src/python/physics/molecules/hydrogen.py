@@ -1,14 +1,14 @@
 """The first molecule on the net: H2+ and H2 (run 2334).
 
 Two protons held at A and B (the Born-Oppenheimer step: no recoil). One electron on the net feels
-H = T + V_A + V_B, with T the walk's dispersion and V the kernel potential, as for the atom (matter.atom); its two
+H = T + V_A + V_B, with T the walk's dispersion and V the kernel potential, as for the atom (atoms.measured); its two
 lowest states are sigma_g and sigma_u. Two electrons in those two places, everything else exact on the net:
 
     singlet (gerade):  lowest of [[2 e_g + J_gg, K_gu], [K_gu, 2 e_u + J_uu]] + V_pp
     triplet:           e_g + e_u + J_gu - K_gu + V_pp
 
 J and K are the net's two-electron integrals over the same alpha K(x - y) (by FFT). The sign of each pair comes from
-light.exchange with the charges from the roots (matter.manybody._charges): e-p attract, e-e and p-p repel. Two atoms
+light.exchange with the charges from the roots (atoms.walkers.signed._charges): e-p attract, e-e and p-p repel. Two atoms
 in the same box are the reference (2 e_1s).
 """
 from __future__ import annotations
@@ -21,18 +21,19 @@ import numpy as np
 import scipy.sparse.linalg as spla
 
 from physics.light import exchange
-from physics.matter import atom, manybody
+from physics.atoms import on_the_net
+from physics.atoms.walkers import signed as manybody
 
 BORROWED_LAWS: tuple[str, ...] = ("law_the_thread",)      # eigsh: the lowest states of a Hamiltonian
 
 
 class Net:
-    """The BCC net of side L with the atom's kinetic operator and coupling (atom._resolve_net_params)."""
+    """The BCC net of side L with the atom's kinetic operator and coupling (on_the_net._resolve_net_params)."""
 
     def __init__(self, L: int | None = None, a_B: float | None = None) -> None:
-        L_val, m, _k, _pot, g, *_ = atom._resolve_net_params(L, a_B, None, 5, None, "kernel")
+        L_val, m, _k, _pot, g, *_ = on_the_net._resolve_net_params(L, a_B, None, 5, None, "kernel")
         self.L, self.m, self.g = L_val, m, g
-        self.kinf, self.n = atom.kernel_table()
+        self.kinf, self.n = on_the_net.kernel_table()
         ii = np.indices((L_val,) * 3).reshape(3, -1)
         sel = (ii[0] % 2 == ii[1] % 2) & (ii[1] % 2 == ii[2] % 2)
         self.xs, self.ys, self.zs = ii[0][sel], ii[1][sel], ii[2][sel]

@@ -13,7 +13,7 @@ frame), one that 5 divides the ring of five. Hence the layers (CRY-NEW-196):
     tick          everything shows; no window is shorter: the tick is the machine's smallest step
 
 Energies: a window of k ticks is read at an energy proportional to 1/k. The scale is one put-in: here a day's window
-at a rest energy given by the caller (the nucleon's: the walk's scale kappa = m_N c^2/daleth, matter.few_body.walk_scale),
+at a rest energy given by the caller (the nucleon's: the walk's scale kappa = m_N c^2/daleth, nuclei.few_body.walk_scale),
 so E_k = m c^2 daleth/k: at the day E = m c^2, at the hour 3 m c^2, at a tick daleth m c^2, at a year m c^2/4. A reading and a guide, not derived; the scale is the one put-in and the shape is the test.
 
     RUNGS                     the four rungs, largest window first

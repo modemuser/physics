@@ -1,27 +1,16 @@
-"""The electron shells: the mirror of `nucleus`. Measured tables (NIST), the atom the package can build today, and the targets.
+"""The atom on the net (run 1933, CRY-1569): part 2 of the electron shells (atoms.measured has the measured shells and
+the full account; atoms.targets the targets).
 
-Three parts, kept apart so that nothing measured leaks into what is computed:
-
-1. The measured shells (NIST Atomic Spectra Database, `registry/data/nist_*.csv`, fetched by `registry/data/fetch_nist_atoms.py`):
-   the levels of hydrogen, deuterium and hydrogen-like helium, and every ionization energy of every element and ion, each with
-   NIST's uncertainty. A value NIST marks as theoretical or derived (in brackets or parentheses) has `measured=False`.
-2. The atom on the net (run 1933, CRY-1569): a light walker with the walk's own dispersion, cos(omega) = cos(m) cos(phi), bound to
-   a fixed heavy site by -g K(r), K the net's own Green function (-> 1/(pi r), CRY-1204). PUT IN: the attraction and its strength
-   g (it stands for alpha), the heavy site, the mass angle m. What the net gives: the shells' multiplicities and the ladder's shape.
-3. The targets: dimensionless measured numbers, each with its error bar, that the structure must reach (`TARGETS`). Today none is
-   reached: no target has a prediction, and the tests say so.
-
-The modem's way back (`screen.split`, `screen.lift`: a machine point is its spacetime point m, its phase s on the screen and its
-class c) is where the attraction and g must come from; until they do, part 2 is a put-in.
+A light walker with the walk's own dispersion, cos(omega) = cos(m) cos(phi), bound to a fixed heavy site by -g K(r), K the
+net's own Green function (-> 1/(pi r), CRY-1204). PUT IN: the attraction and its strength g (it stands for alpha), the
+heavy site, the mass angle m. What the net gives: the shells' multiplicities and the ladder's shape.
 """
 from __future__ import annotations
 
-import csv
 import math
-import os
 from dataclasses import dataclass
 from functools import lru_cache
-from typing import Any, Callable, Optional, Sequence
+from typing import Any, Callable
 
 import numpy as np
 from numpy.typing import NDArray
@@ -33,90 +22,15 @@ from physics import pipeline
 from physics.modem import screen
 
 BORROWED_LAWS: tuple[str, ...] = (
+    "law_born_rule",
     "law_coulomb_1_over_r",
     "law_electric_charges",
-    "law_the_thread",
-    "law_born_rule",
     "law_reduced_mass",
+    "law_the_thread",
 )
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-DATA = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..', 'registry', 'data'))
 
 
-# ---------------------------------------------------------------------------------------------------- 1. the measured shells
-
-@dataclass(frozen=True)
-class Value:
-    x: float          # the value
-    s: float          # its standard uncertainty (NaN where NIST gives none)
-    measured: bool    # False where NIST brackets it as theoretical or derived
-
-    def pull(self, y: float) -> float:
-        """(y - x) / s: how many standard deviations y lies from the measurement."""
-        return (y - self.x) / self.s
-
-
-def _f(t: str) -> float:
-    try:
-        return float(t)
-    except ValueError:
-        return float('nan')
-
-
-def nist_levels(spectrum: str = 'H I') -> list[dict[str, Any]]:
-    """Rows of nist_levels_<spectrum>.csv: config, term, J, level (cm^-1, a Value); the ionization limit has config 'Limit'."""
-    path = os.path.join(DATA, 'nist_levels_' + spectrum.replace(' ', '_') + '.csv')
-    out: list[dict[str, Any]] = []
-    with open(path, encoding="utf-8") as fh:
-        for r in csv.DictReader(fh):
-            conf = 'Limit' if r['Term'] == 'Limit' else r['Configuration']  # many-electron spectra name the limit by the ion left behind
-            v = Value(_f(r['Level (cm-1)']), _f(r['Uncertainty (cm-1)']), r['Prefix'] == '' and r['Suffix'] == '')
-            out.append(dict(config=conf, term=r['Term'], J=r['J'], level=v))
-    return out
-
-
-def limit(spectrum: str = 'H I') -> Value:
-    """The ionization limit above the ground level, cm^-1."""
-    return next(r['level'] for r in nist_levels(spectrum) if r['config'] == 'Limit')
-
-
-def shell(spectrum: str, n: int) -> Value:
-    """The level of shell n as NIST gives it (its row with configuration 'n', over all l and J), cm^-1. n = 1: the ground."""
-    if n == 1:
-        return Value(0.0, 0.0, True)
-    return next(r['level'] for r in nist_levels(spectrum) if r['config'] == str(n))
-
-
-def binding(spectrum: str, n: int) -> Value:
-    """B_n = limit - level of shell n, cm^-1, errors added in quadrature."""
-    a, b = limit(spectrum), shell(spectrum, n)
-    return Value(a.x - b.x, math.hypot(a.s, b.s), a.measured and b.measured)
-
-
-def level(spectrum: str, config: str, J: str) -> Value:
-    val: Value = next(r['level'] for r in nist_levels(spectrum) if r['config'] == config and r['J'] == J)
-    return val
-
-
-def ionization_energies(charge: int = 0) -> dict[int, tuple[str, Value]]:
-    """{Z: (symbol, ionization energy in eV as a Value)} for the ions of the given charge (0: the neutral atoms)."""
-    out: dict[int, tuple[str, Value]] = {}
-    with open(os.path.join(DATA, 'nist_ionization_energies.csv'), encoding="utf-8") as fh:
-        for r in csv.DictReader(fh):
-            if not r['Sp. Name'] or not r['At. num'].isdigit() or int(r['Ion Charge'].replace('+', '') or 0) != charge:
-                continue
-            v = Value(_f(r['Ionization Energy (b) (eV)']), _f(r['Uncertainty (c) (eV)']), r['Prefix'] == '' and r['Suffix'] == '')
-            out[int(r['At. num'])] = (r['Sp. Name'].split()[0], v)
-    return out
-
-
-def closed_shells(drop: float | None = None) -> list[int]:
-    """The Z after which the first ionization energy falls by more than `drop` of itself: where a shell closes, read from data."""
-    if drop is None:
-        drop = float(config.get("shell_drop"))
-    ie = ionization_energies(0)
-    return [z for z in sorted(ie) if z + 1 in ie and ie[z + 1][1].x < (1 - drop) * ie[z][1].x]
 
 
 # ---------------------------------------------------------------------------------------------------- 2. the atom on the net
@@ -308,7 +222,7 @@ def _resolve_net_params(
         coul = config.get("coulomb_attraction")
         if bool(coul.get("reduced_mass", True)):
             mp_me = float(config.get("mass_ratio_mp_me"))
-            from physics.matter import twobody  # the recoil from the two-body walk (run 2325)
+            from physics.atoms import recoil as twobody  # the recoil from the two-body walk (run 2325)
 
             ab_val = ab_val * twobody.recoil_factor(mp_me)
         g_val = math.pi / (math.tan(m_val) * ab_val)
@@ -461,117 +375,3 @@ def net_hamiltonian(
     coords[:, 0], coords[:, 1], coords[:, 2] = sx, sy, sz
     origin_idx = int(np.nonzero((sx == 0) & (sy == 0) & (sz == 0))[0][0])
     return NetHamiltonian(L_val, mv, coords, origin_idx, v_pot)
-
-
-# ---------------------------------------------------------------------------------------------------- 3. the targets
-
-@dataclass
-class Target:
-    id: str
-    name: str
-    value: Callable[[], Value]                 # the measured number, dimensionless where possible, with its error bar
-    reached_by: str                            # what in the package must produce it
-    predict: Optional[Callable[[], float]] = None
-
-
-def _ratio(a: Value, b: Value) -> Value:
-    x = a.x / b.x
-    return Value(x, abs(x) * math.hypot(a.s / a.x, b.s / b.x), a.measured and b.measured)
-
-
-def _split(sp: str, c1: str, J1: str, c2: str, J2: str) -> Value:
-    """(level c1 J1 - level c2 J2) over the ground's binding: a splitting in units of the atom's own Rydberg."""
-    a, b = level(sp, c1, J1), level(sp, c2, J2)
-    return _ratio(Value(a.x - b.x, math.hypot(a.s, b.s), a.measured and b.measured), limit(sp))
-
-
-def _ie_hydrogen() -> Value:
-    return ionization_energies(0)[1][1]
-
-
-def _expand_levels(levels: Sequence[tuple[float, int]]) -> list[float]:
-    return [e for e, c in levels for _ in range(c)]
-
-
-def _predict_for_potential(potential: str) -> dict[str, float]:
-    evs1 = _expand_levels(net_atom_raw(k=14, potential=potential, Z=1))
-    ev2 = _expand_levels(net_atom_raw(k=4, potential=potential, Z=2))
-    return {
-        "A-01": float(-np.mean(evs1[1:5]) / (-evs1[0])),
-        "A-02": float(-np.mean(evs1[5:14]) / (-evs1[0])),
-        "A-04": float((evs1[1] - np.mean(evs1[2:5])) / (-evs1[0])),
-        "A-05": float((-ev2[0]) / (-evs1[0])),
-    }
-
-
-def _predict_A01() -> float:
-    return float(-np.mean(_expand_levels(net_atom_raw(k=14, potential="entropic", Z=1))[1:5]) / (-net_atom_raw(k=14, potential="entropic", Z=1)[0][0]))
-
-
-def _predict_A02() -> float:
-    evs = _expand_levels(net_atom_raw(k=14, potential="entropic", Z=1))
-    return float(-np.mean(evs[5:14]) / (-evs[0]))
-
-
-def _predict_A04() -> float:
-    evs = _expand_levels(net_atom_raw(k=14, potential="entropic", Z=1))
-    return float((evs[1] - np.mean(evs[2:5])) / (-evs[0]))
-
-
-def _predict_A05() -> float:
-    ev1 = _expand_levels(net_atom_raw(k=4, potential="entropic", Z=1))
-    ev2 = _expand_levels(net_atom_raw(k=4, potential="entropic", Z=2))
-    return float((-ev2[0]) / (-ev1[0]))
-
-
-TARGETS: list[Target] = [
-    Target('A-01', "hydrogen: shell 2 against shell 1, B_2/B_1 (Bohr: 1/4)",
-           lambda: _ratio(binding('H I', 2), binding('H I', 1)), "the screen's attraction (the way back)",
-           predict=_predict_A01),
-    Target('A-02', "hydrogen: shell 3 against shell 1, B_3/B_1 (Bohr: 1/9)",
-           lambda: _ratio(binding('H I', 3), binding('H I', 1)), "the screen's attraction (the way back)",
-           predict=_predict_A02),
-    Target('A-03', "hydrogen: fine structure, (2p 3/2 - 2p 1/2)/B_1 (Dirac: alpha^2/16)",
-           lambda: _split('H I', '2p', '3/2', '2p', '1/2'), "alpha from the structure; the odd half D = W - W^-1 (the hand)"),
-    Target('A-04', "hydrogen: Lamb shift, (2s 1/2 - 2p 1/2)/B_1",
-           lambda: _split('H I', '2s', '1/2', '2p', '1/2'), "the screen's phases felt by a bound walker",
-           predict=_predict_A04),
-    Target('A-05', "ionized helium against hydrogen, B_1(He+)/B_1(H) (Bohr: Z^2 = 4, with reduced masses)",
-           lambda: _ratio(limit('He II'), limit('H I')), "charge 2 on the screen",
-           predict=_predict_A05),
-    Target('A-06', "deuterium against hydrogen, B_1(D)/B_1(H) (the reduced mass: where the shell meets the nucleus)",
-           lambda: _ratio(limit('D I'), limit('H I')), "the nucleus as connected E8s (nucleus.py) seen from the shell"),
-    Target('A-07', "hydrogen's ionization energy, eV (the scale)", _ie_hydrogen, "the scale: powers of phi in links"),
-]
-
-MEASURED_CLOSURES = (2, 10, 18, 36, 54, 86)      # the noble gases; closed_shells() reads them from the data
-
-
-def predicted_closures() -> list[int]:
-    """The atomic numbers at which the structure closes a shell. Open."""
-    raise NotImplementedError('A-08: the shells 2, 8, 8, 18, 18, 32 (closures 2, 10, 18, 36, 54, 86) from the screen')
-
-
-def score(potential: str | None = None) -> list[tuple[str, str, float, float, float | None, float | None]]:
-    """One row a target: (id, name, measured, sigma, predicted or None, pull or None)."""
-    out: list[tuple[str, str, float, float, float | None, float | None]] = []
-    cached = _predict_for_potential(potential) if potential is not None else None
-    for t in TARGETS:
-        v = t.value()
-        try:
-            if cached is not None:
-                p = cached.get(t.id)
-            else:
-                p = t.predict() if t.predict else None
-        except NotImplementedError:
-            p = None
-        out.append((t.id, t.name, v.x, v.s, p, None if p is None else v.pull(p)))
-    return out
-
-
-if __name__ == '__main__':
-    for row in score():
-        i, nm, x, s, p, pl = row
-        print(f"{i}  {x:.12g} +- {s:.2g}   {'open' if p is None else f'{p:.9g} ({pl:+.1f} sigma)'}   {nm}")
-    print('closures in the data:', closed_shells())
-    print('net atom, L = 64, a_B = 4:', [(round(e, 4), c) for e, c in net_atom()])

@@ -10,7 +10,8 @@ from pathlib import Path
 import numpy as np
 import scipy.sparse.linalg as spla
 
-from physics.matter import molecule, water as W
+from physics.molecules import hydrogen as molecule
+from physics.molecules import water as W
 
 HARTREE_TO_EV = 27.211386245988
 KCAL_PER_EV = 23.060547830619

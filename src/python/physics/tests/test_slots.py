@@ -1,5 +1,5 @@
 """Runs 2348 to 2358: the ten slots, disjointness from products, the layers 1, 3, 6, the bracket's hop between disjoint
-slots, a linked deuteron core, the table of rules for links, the swap's gain and the Higgs-type relation (physics.matter.slots)."""
+slots, a linked deuteron core, the table of rules for links, the swap's gain and the Higgs-type relation (physics.nuclei.slots)."""
 from __future__ import annotations
 
 import sys
@@ -7,7 +7,7 @@ import sys
 import numpy as np
 
 from physics import e8
-from physics.matter import slots as S
+from physics.nuclei import slots as S
 
 
 def test_slots_disjointness_and_layers() -> None:
@@ -146,7 +146,7 @@ def test_the_machine_is_charge_symmetric() -> None:
     through the screen they differ by T3 alone: own time -1 (p), -2 (n) (run 2396)"""
     from collections import Counter
     from physics import e8
-    from physics.matter import nucleon_force as nf
+    from physics.nuclei.force import exchange as nf
     from physics.modem import screen
     P, N = list(nf.protons()), list(nf.neutrons())
     assert sorted(S.charge_swap(p) for p in P) == sorted(N) and sorted(S.charge_swap(n) for n in N) == sorted(P)

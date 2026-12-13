@@ -2,7 +2,7 @@
 part and the rest; how each part spreads between holons on the raster with twelve neighbours; the balance of holons.
 
 One day convention: the thirty bits g_t = <W^t a, theta>, t = 0..29 (machine.tick.bits, CRY-1480); E and O the sums on
-even and odd ticks. Then (CRY-1559) Y = -(E + O)/6, T3 = (E - O)/30, Q = -(2E + 3O)/15. (light.nucleus._eo_bits begins
+even and odd ticks. Then (CRY-1559) Y = -(E + O)/6, T3 = (E - O)/30, Q = -(2E + 3O)/15. (nuclei.census._eo_bits begins
 the day one tick later, so E and O are swapped there; `eo` here is the one convention.)
 
     eo(r)              (E, O)

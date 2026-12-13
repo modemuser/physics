@@ -1,6 +1,6 @@
 """Water on the net (run 2400): ten electrons, an oxygen and two protons, closed-shell Hartree-Fock.
 
-The same net as the first molecule (matter.molecule.Net): the walk's dispersion as the kinetic term, the found kernel
+The same net as the first molecule (molecules.hydrogen.Net): the walk's dispersion as the kinetic term, the found kernel
 K (1/r from the four links' walks) for every pair, with the signs from the roots (light.exchange). Nuclei of charge Z
 sit on net sites, held still (the Born-Oppenheimer step). Five orbitals are each held by two electrons of opposite
 spin; their antisymmetry (Pauli, a found law) gives the exchange term. The Fock operator on orbital phi:
@@ -21,7 +21,7 @@ import numpy as np
 import scipy.fft as sfft
 import scipy.sparse.linalg as spla
 
-from physics.matter import molecule
+from physics.molecules import hydrogen as molecule
 
 BORROWED_LAWS: tuple[str, ...] = ("law_the_thread",)      # eigsh: the lowest states of an operator
 

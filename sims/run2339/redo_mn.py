@@ -1,7 +1,7 @@
 """Run 2339: Mn redone after its moved configuration did not settle at mix 0.4 (800 steps); the engine now retries
 with gentler mixing by itself. Updates results.json for Z = 25 only."""
 import json
-from physics.matter import field as F
+from physics.atoms.field import self_consistent as F
 import importlib.util, sys
 spec = importlib.util.spec_from_file_location("r", "sims/run2339/run.py"); r = importlib.util.module_from_spec(spec); spec.loader.exec_module(r)
 a, b = (F.solve(25, F.hund(c), max_iter=400) for c in r.configs(25))

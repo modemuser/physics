@@ -1,16 +1,16 @@
-"""Run 2333: what an atom shows close up (physics.matter.valence)."""
+"""Run 2333: what an atom shows close up (physics.atoms.valence)."""
 from __future__ import annotations
 
 import sys
 from fractions import Fraction
 
-from physics.matter import valence as V
+from physics.atoms import valence as V
 from physics.quantum import fermions
 
 TEXTBOOK_ORDER: tuple[str, ...] = ("1s", "2s", "2p", "3s", "3p", "4s", "3d", "4p", "5s", "4d", "5p", "6s", "4f", "5d",
                                    "6p", "7s", "5f", "6d", "7p")
 """The filling order as textbooks list it (Madelung's: n + l, then n). Kept here as the target the package's built
-order must meet (it was matter.valence's typed list until run 2336)."""
+order must meet (it was atoms.valence's typed list until run 2336)."""
 
 
 def test_hydrogens_charge_reaches_out_only_over_its_cloud() -> None:
@@ -41,7 +41,7 @@ def test_two_hydrogens_close_one_place_as_the_even_singlet() -> None:
 def test_the_order_builds_itself() -> None:
     """Run 2336: no list. The neutral atom's screened field (chi'(0) = -1.58807) binds the subshells as Z grows in
     the textbook order (TEXTBOOK_ORDER) through 7p; the d level first binds past Z = 25.97."""
-    from physics.matter import screened
+    from physics.atoms.field import screened
     assert abs(screened.chi_slope_at_zero() + 1.588071) < 1e-5
     th = screened.thresholds()
     built = [o for o, _ in V.fill_order()]

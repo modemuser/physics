@@ -17,7 +17,7 @@ from typing import Any
 import numpy as np
 from numpy.typing import NDArray
 
-from physics.matter import atom
+from physics.atoms import on_the_net
 from physics import config
 from physics import e8
 from physics import particles
@@ -316,7 +316,7 @@ def build_minimal_atom(
     e_m = screen.round_map(e_root)
     proton = Proton.canonical(proton_combo)
     p_m = proton.round_m()
-    states = atom.net_atom_states(L=L, a_B=a_B, k=5, potential="coulomb", Z=1)
+    states = on_the_net.net_atom_states(L=L, a_B=a_B, k=5, potential="coulomb", Z=1)
     cfg_keys = (
         "alpha_em",
         "mass_ratio_mp_me",

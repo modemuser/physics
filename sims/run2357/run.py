@@ -1,8 +1,8 @@
 """run2357: deuteron, triton, helium-3, helium-4 from the day split and the two spreads; singles or deuteron holons."""
 import itertools, json, time
 import numpy as np
-from physics.light import nucleus as LN
-from physics.matter import day_split as DS
+from physics.nuclei import census as LN
+from physics.nuclei import day_split as DS
 t0 = time.time()
 o = LN.nucleus_objects()
 P_, N_, H_ = list(o["protons"]), list(o["neutrons"]), list(o["places"])

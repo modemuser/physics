@@ -1,0 +1,122 @@
+"""The seesaws: a nucleus's particles as E8's roots on the ten slots, each seesaw a root with its opposite (runs 2360 to 2366).
+
+A seesaw is a root r and its opposite -r with their SU(2) (E_r, E_-r, H_r): what sits on one end, sits on the other end
+with every charge reversed. The nucleus's seesaws, on the ten slots (pairs of the five places, nuclei.slots):
+
+    proton(k)      the proton root on slot k                   electron(k) = -proton(k)     (p + e = 0)
+    neutron(k)     the neutron root on slot k                  neutrino(k) = -neutron(k)    (n + nu = 0)
+    w()            the one root with neutron(k) = proton(k) + w() on every slot: isospin is one seesaw
+    place(k, l)    proton(k) + neutron(l) on disjoint slots: a place, the e^c root;  right_electron = -place
+    deuteron(k, l) the linked pair (proton(k), neutron(l)); its partner (neutron(k), proton(l)) sums to the same place
+
+    tower(k, l)    the six seesaws a deuteron and w() make: they close into one SU(4) (A3), simple roots
+                   proton(k) - w() - proton(l), highest root the place; nothing else (CRY-NEW-149)
+    loop_sign()    the w() seesaw's own loop on each slot, eps(w, p) eps(-w, n): -1 on all ten (run 2364)
+
+What the seesaws pull with is nuclei.force.day_product; the spin-isospin state they take, nuclei.spin_isospin.
+Put in: nothing here.
+"""
+from __future__ import annotations
+
+import itertools
+from dataclasses import dataclass
+from fractions import Fraction
+from functools import lru_cache
+
+import numpy as np
+
+from physics import e8
+from physics import particles
+from physics.nuclei import slots
+
+Root = tuple[int, ...]
+
+Slot = frozenset[int]
+
+def _plus(a: Root, b: Root) -> Root:
+    return tuple(x + y for x, y in zip(a, b))
+
+def opposite(r: Root) -> Root:
+    return tuple(-x for x in r)
+
+# ---------------------------------------------------------------- the particles on the slots
+
+@lru_cache(maxsize=1)
+def _on_slots() -> tuple[dict[Slot, Root], dict[Slot, Root]]:
+    return {slots.slot(p): p for p in slots.protons()}, {slots.slot(n): n for n in slots.neutrons()}
+
+def all_slots() -> list[Slot]:
+    return sorted(_on_slots()[0], key=sorted)
+
+def proton(k: Slot) -> Root:
+    return _on_slots()[0][k]
+
+def neutron(k: Slot) -> Root:
+    return _on_slots()[1][k]
+
+def electron(k: Slot) -> Root:
+    return opposite(proton(k))
+
+def neutrino(k: Slot) -> Root:
+    return opposite(neutron(k))
+
+@lru_cache(maxsize=1)
+def w() -> Root:
+    steps = {tuple(n - p for p, n in zip(proton(k), neutron(k))) for k in all_slots()}
+    assert len(steps) == 1, "one w for every slot"
+    return steps.pop()
+
+def place(k: Slot, l: Slot) -> Root:
+    assert not (k & l), "a place is made by a proton and a neutron on disjoint slots"
+    return _plus(proton(k), neutron(l))
+
+def right_electron(k: Slot, l: Slot) -> Root:
+    return opposite(place(k, l))
+
+def deuteron(k: Slot, l: Slot) -> tuple[Root, Root]:
+    return proton(k), neutron(l)
+
+def partner(k: Slot, l: Slot) -> tuple[Root, Root]:
+    """the other deuteron on the same place: the w() seesaw trades the proton and the neutron"""
+    return neutron(k), proton(l)
+
+def deuterons() -> list[tuple[Slot, Slot]]:
+    return [(k, l) for k, l in itertools.permutations(all_slots(), 2) if not (k & l)]
+
+# ---------------------------------------------------------------- the tower: the seesaws close into SU(4)
+
+@dataclass(frozen=True)
+class Seesaw:
+    name: str          # what sits on the up end
+    up: Root
+
+    @property
+    def down(self) -> Root:
+        return opposite(self.up)
+
+def tower(k: Slot, l: Slot) -> list[Seesaw]:
+    """the six seesaws of a deuteron on slots k, l and the w(): A3 = SU(4)"""
+    return [Seesaw("proton k", proton(k)), Seesaw("neutron l", neutron(l)), Seesaw("place", place(k, l)),
+            Seesaw("w", w()), Seesaw("neutron k", neutron(k)), Seesaw("proton l", proton(l))]
+
+def closure(k: Slot, l: Slot) -> list[Root]:
+    """every root in the span of the deuteron and w(): the roots the seesaws reach under the bracket"""
+    B = np.array([proton(k), neutron(l), w()], float).T
+    out = []
+    for r in e8.ROOTS:
+        c, *_ = np.linalg.lstsq(B, np.array(r, float), rcond=None)
+        if np.allclose(B @ c, r):
+            out.append(tuple(r))
+    return out
+
+# ---------------------------------------------------------------- reading a seesaw
+
+def names(r: Root) -> tuple[str, Fraction]:
+    """the package's own label of a root (particles, the one label set) and its charge"""
+    p = particles.particle(r)
+    return p.name, p.charge
+
+def loop_sign() -> set[int]:
+    """the w() seesaw's own loop on each slot, eps(w, proton) eps(-w, neutron): proton -> neutron -> proton (run 2364)"""
+    from physics.particles.feynman import eps
+    return {eps(w(), proton(k)) * eps(opposite(w()), neutron(k)) for k in all_slots()}

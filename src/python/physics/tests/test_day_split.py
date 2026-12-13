@@ -1,4 +1,4 @@
-"""The bottom of the nucleus (matter.day_split): one day convention, the charge from the day, the three parts of a
+"""The bottom of the nucleus (nuclei.day_split): one day convention, the charge from the day, the three parts of a
 nucleon's day, the two spreads."""
 from __future__ import annotations
 
@@ -9,10 +9,10 @@ import numpy as np
 
 from physics import e8
 from physics import particles as P
-from physics.light import nucleus as LN
-from physics.matter import day_split as DS
-from physics.matter import nucleon_force as nf
-from physics.matter import slots as S
+from physics.nuclei import census as LN
+from physics.nuclei import day_split as DS
+from physics.nuclei.force import exchange as nf
+from physics.nuclei import slots as S
 
 
 def test_charge_from_the_day_on_all_roots() -> None:

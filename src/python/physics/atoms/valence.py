@@ -12,7 +12,7 @@ things the sum throws away are there:
            multiplicity NIST gives for the ground level (nist_multiplicity).
 
 Put in: Hund's first rule as that reading. The order the levels fill is built by the atom's screened field
-(fill_order, matter.screened; run 2336), no longer a typed list. Tests in
+(fill_order, atoms.field.screened; run 2336), no longer a typed list. Tests in
 tests/test_valence.py.
 """
 from __future__ import annotations
@@ -30,16 +30,16 @@ from physics.quantum import fermions
 
 def fill_order() -> tuple[tuple[str, int], ...]:
     """(level, number of places) in the order the levels fill: built by the atom's own screened field, the order Z
-    crosses each subshell's threshold (matter.screened, run 2336); no list is typed in."""
-    from physics.matter import screened
+    crosses each subshell's threshold (atoms.field.screened, run 2336); no list is typed in."""
+    from physics.atoms.field import screened
     return screened.fill_order()
 
 
 def enclosed_charge(radii_in_a: tuple[float, ...]) -> tuple[tuple[float, ...], float]:
-    """Hydrogen on the net (matter.atom.net_atom_states): the charge inside rho a for each rho, with a the state's own
+    """Hydrogen on the net (atoms.on_the_net.net_atom_states): the charge inside rho a for each rho, with a the state's own
     size, <r> = (3/2) a. Returns (Q at each rho, a in net sites)."""
-    from physics.matter import atom
-    st = atom.net_atom_states()
+    from physics.atoms import on_the_net
+    st = on_the_net.net_atom_states()
     c, n_side, o, psi = st["coords"], int(st["L"]), int(st["origin_idx"]), st["psi_1s"]
     d = (c - c[o] + n_side // 2) % n_side - n_side // 2
     r = np.sqrt((d.astype(float) ** 2).sum(1))
@@ -104,7 +104,7 @@ def multiplicity(z: int) -> int:
 
 def nist_multiplicity(z: int) -> int:
     """2S + 1 of the neutral atom's ground level, as NIST lists it (registry/data/nist_ionization_energies.csv)."""
-    from physics.matter import atom
+    from physics.atoms import measured as atom
     with open(os.path.join(atom.DATA, "nist_ionization_energies.csv"), encoding="utf-8") as fh:
         for r in csv.DictReader(fh):
             if r["At. num"] == str(z) and r["Ion Charge"].strip() in ("0", ""):
@@ -119,7 +119,7 @@ def nist_multiplicity(z: int) -> int:
 
 @lru_cache(maxsize=1)
 def _ground_shells() -> dict[str, tuple[int, str]]:
-    from physics.matter import atom
+    from physics.atoms import measured as atom
     out: dict[str, tuple[int, str]] = {}
     with open(os.path.join(atom.DATA, "nist_ionization_energies.csv"), encoding="utf-8") as fh:
         for r in csv.DictReader(fh):
@@ -150,8 +150,8 @@ def built_configuration(z: int) -> dict[str, int]:
 
 def outliers(z_range: range = range(1, 104)) -> list[dict[str, Any]]:
     """Atoms whose measured configuration differs from the built one, each with the level being filled (the built
-    order's last), that level's threshold Z_c (matter.screened) and whether the atom lies below it (early) or not."""
-    from physics.matter import screened
+    order's last), that level's threshold Z_c (atoms.field.screened) and whether the atom lies below it (early) or not."""
+    from physics.atoms.field import screened
     zc = {f"{n}{screened.LETTERS[l]}": z for z, n, l in screened.thresholds()}
     out = []
     for z in z_range:

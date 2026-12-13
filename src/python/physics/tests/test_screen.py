@@ -458,7 +458,7 @@ def test_tick_window_reproduces_run1941_and_census() -> None:
     0 pure light), agrees with spacetime.link_reading, and keeps frames=4 as default because moving deuterons tie
     (12 body, 12 light) and the forward-18 hydrogen sum is 19 space vs 11 body at tick level."""
     from physics import spacetime
-    from physics.matter import seesaws as S
+    from physics.nuclei import seesaws as S
 
     totals: collections.Counter[str] = collections.Counter()
     null_shapes: set[tuple[int, ...]] = set()

@@ -1,9 +1,10 @@
-"""Run 2400 & 2401: the water molecule and the water dimer on the net (physics.matter.water)."""
+"""Run 2400 & 2401: the water molecule and the water dimer on the net (physics.molecules.water)."""
 from __future__ import annotations
 
 import sys
 
-from physics.matter import molecule, water as W
+from physics.molecules import hydrogen as molecule
+from physics.molecules import water as W
 
 SLOW: list[str] = []
 

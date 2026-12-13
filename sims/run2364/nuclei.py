@@ -2,8 +2,8 @@
 W layer (tau . tau', unitary sign); effective pull per pair; then the four lightest from run 2363's universal curves."""
 import itertools, json
 import numpy as np
-from physics.light import nucleus as LN
-from physics.matter import slots as S
+from physics.nuclei import census as LN
+from physics.nuclei import slots as S
 slots = sorted({frozenset(S.slot(tuple(p))) for p in LN.nucleus_objects()["protons"]}, key=sorted)
 t3 = np.diag([.5, -.5]); tp = np.array([[0, 1.], [0, 0]]); tm = tp.T; I2 = np.eye(2)
 s = [np.array([[0, 1], [1, 0.]]) / 2, np.array([[0, -1j], [1j, 0]]) / 2, np.diag([.5, -.5])]

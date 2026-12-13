@@ -2,7 +2,7 @@
 import json, itertools, collections
 import numpy as np
 from physics import e8
-from physics.matter import slots as S
+from physics.nuclei import slots as S
 
 R = np.array(e8.ROOTS, dtype=np.int64); C8 = np.array(e8.CARTAN, dtype=np.int64)
 G = (R @ C8 @ R.T).astype(np.int64)

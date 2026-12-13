@@ -5,7 +5,7 @@ import sys
 
 from physics import config
 from physics import labels as L
-from physics.matter import seesaws as S
+from physics.nuclei import seesaws as S
 
 SLOW: list[str] = []
 

@@ -33,9 +33,9 @@ import numpy as np
 
 from physics import e8
 from physics import particles as P
-from physics.light import nucleus as light_nucleus
+from physics.nuclei import census as light_nucleus
 from physics.machine.tick import bits
-from physics.matter import nucleon_force as nf
+from physics.nuclei.force import exchange as nf
 
 Root = tuple[int, ...]
 

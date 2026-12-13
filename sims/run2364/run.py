@@ -3,8 +3,8 @@ import itertools, collections, json
 import numpy as np
 from physics import e8
 from physics.particles.feynman import eps
-from physics.light import nucleus as LN
-from physics.matter import slots as S
+from physics.nuclei import census as LN
+from physics.nuclei import slots as S
 o = LN.nucleus_objects(); PR = [tuple(x) for x in o["protons"]]; NE = [tuple(x) for x in o["neutrons"]]
 R = [tuple(r) for r in e8.ROOTS]; add = lambda a, b: tuple(x + y for x, y in zip(a, b)); neg = lambda a: tuple(-x for x in a)
 P = {frozenset(S.slot(p)): p for p in PR}; N = {frozenset(S.slot(n)): n for n in NE}

@@ -8,7 +8,8 @@ from typing import Any
 import numpy as np
 from numpy.typing import NDArray
 
-from physics.matter import atom
+from physics.atoms import measured as atom
+from physics.atoms import targets
 from physics import config
 from physics.spacetime import gravity
 from physics.modem import projection
@@ -72,7 +73,7 @@ def test_CRY_NEW_16_config_entries_and_cascade():
 
     # Cascade 3: shell_drop threshold moves atom.closed_shells()
     with config.override(shell_drop=0.6):
-        assert len(atom.closed_shells()) <= len(atom.MEASURED_CLOSURES)
+        assert len(atom.closed_shells()) <= len(targets.MEASURED_CLOSURES)
 
 
 def test_CRY_NEW_16_shannon_and_jaynes_maxent():

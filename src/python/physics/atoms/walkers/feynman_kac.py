@@ -3,7 +3,7 @@
 Implements Run 2263 [CRY-NEW-26, CRY-NEW-27, CRY-NEW-28]:
   1. Lattice Green's function G(x) from the four-link walk summed over steps to convergence
      (normalized so G ~ 1/r far out), paired with signed BitStream charges q_e * q_p = -1
-     (V(x) = alpha * q1 * q2 * G(x)), and compared directly against atom.kernel_table K(r).
+     (V(x) = alpha * q1 * q2 * G(x)), and compared directly against on_the_net.kernel_table K(r).
   2. Imaginary-time Feynman-Kac (exp(-dtau * V(x)) at every link step) on the BCC net:
      stationarity, overlap with net 1s, growth-rate ground energy, dtau & L independence,
      and stochastic branching DMC with a shared reference energy E_ref.
@@ -30,7 +30,8 @@ from numpy.typing import NDArray
 import scipy.sparse as sp_sparse
 import scipy.sparse.linalg as spla
 
-from physics.matter import atom
+from physics.atoms import measured as atom
+from physics.atoms import on_the_net
 from physics import config
 from physics import e8
 from physics import particles
@@ -333,7 +334,7 @@ def lattice_green_table(
     """Infinite-lattice four-link walk Green's function G(dx, dy, dz) normalized so G ~ 1/r far out.
 
     Computed directly from the symmetric four-link walk generator (I - P)^-1 (with periodic image
-    constant and r^2 terms removed by fitting to 1/r on `fit`), without calling `atom.kernel_table`.
+    constant and r^2 terms removed by fitting to 1/r on `fit`), without calling `on_the_net.kernel_table`.
     """
     q = 2.0 * math.pi * np.fft.fftfreq(L_ref)
     qh = 2.0 * math.pi * np.fft.rfftfreq(L_ref)
@@ -402,7 +403,7 @@ def coulomb_potential(
 
 
 def analyze_potential_from_structure(L: int = 40, alpha: float | None = None) -> dict[str, Any]:
-    """Step 1: Derive G(x) from the four-link walk sum, normalize G ~ 1/r, and compare with atom.kernel_table."""
+    """Step 1: Derive G(x) from the four-link walk sum, normalize G ~ 1/r, and compare with on_the_net.kernel_table."""
     lat = _bcc_lattice(L)
     charges = bitstream_charges()
     alpha_val = float(config.get("fk_alpha")) if alpha is None else float(alpha)
@@ -420,9 +421,9 @@ def analyze_potential_from_structure(L: int = 40, alpha: float | None = None) ->
     g_sym_30_spec = (math.pi / 2.0) * np.fft.ifftn(s30_k).real[lat.xs, lat.ys, lat.zs]
     real_vs_spectral_diff_30 = float(np.max(np.abs(g_sym_30_real - g_sym_30_spec)))
 
-    # Converged infinite-box walk Green function G(x) vs pi * atom.kernel_table K(r)
+    # Converged infinite-box walk Green function G(x) vs pi * on_the_net.kernel_table K(r)
     g_inf = lattice_green_function(L)
-    kinf_atom, n_atom = atom.kernel_table()
+    kinf_atom, n_atom = on_the_net.kernel_table()
     dx = np.abs(lat.sx)
     dy = np.abs(lat.sy)
     dz = np.abs(lat.sz)
@@ -477,7 +478,7 @@ def analyze_potential_from_structure(L: int = 40, alpha: float | None = None) ->
         "g_sym_100_origin_raw": float(g_sym_100_real[lat.origin_idx]),
         "G_origin": float(g_inf[lat.origin_idx]),
         "pi_K_origin": float(k_pi[lat.origin_idx]),
-        "watson_pi_over_2": float(atom.G0 * math.pi / 2.0),
+        "watson_pi_over_2": float(on_the_net.G0 * math.pi / 2.0),
         "max_abs_diff_vs_pi_K": max_abs_diff_vs_kernel,
         "max_rel_diff_vs_pi_K": max_rel_diff_vs_kernel,
         "V_origin": float(v_pot[lat.origin_idx]),
@@ -493,8 +494,8 @@ def analyze_potential_from_structure(L: int = 40, alpha: float | None = None) ->
 
 # ---- 2. Feynman-Kac / Thread on the four links --------------------------------------------------
 
-def fk_hamiltonian(L: int, v_pot: NDArray[np.float64]) -> atom.NetHamiltonian:
-    """Build an atom.NetHamiltonian for H_FK = (I - P) + V on BCC box L (for physics.quantum.thread)."""
+def fk_hamiltonian(L: int, v_pot: NDArray[np.float64]) -> on_the_net.NetHamiltonian:
+    """Build an on_the_net.NetHamiltonian for H_FK = (I - P) + V on BCC box L (for physics.quantum.thread)."""
     lat = _bcc_lattice(L)
     p_sp = lat.P_sp
 
@@ -504,7 +505,7 @@ def fk_hamiltonian(L: int, v_pot: NDArray[np.float64]) -> atom.NetHamiltonian:
 
     coords = np.empty((lat.n_sites, 3), dtype=np.intp)
     coords[:, 0], coords[:, 1], coords[:, 2] = lat.sx, lat.sy, lat.sz
-    return atom.NetHamiltonian(L=lat.L, matvec=mv, coords=coords, origin_idx=lat.origin_idx, v_pot=v_pot)
+    return on_the_net.NetHamiltonian(L=lat.L, matvec=mv, coords=coords, origin_idx=lat.origin_idx, v_pot=v_pot)
 
 
 def fk_propagate_exact(
@@ -686,7 +687,7 @@ def run_feynman_kac_1s(
 
     # Reference net_atom 1s (with a_B = 1 / alpha)
     ab_equiv = 1.0 / alpha_val
-    net_states = atom.net_atom_states(L=L_val, a_B=ab_equiv, k=5, potential="coulomb", Z=1)
+    net_states = on_the_net.net_atom_states(L=L_val, a_B=ab_equiv, k=5, potential="coulomb", Z=1)
     psi_1s_net: NDArray[np.float64] = np.asarray(net_states["psi_1s"], dtype=np.float64)
     e_1s_net = float(net_states["energies_raw"][0])
     e1c = -0.5 * (alpha_val ** 2)  # Bohr ground energy at m = pi/4 (alpha^2 / 2)
@@ -727,7 +728,7 @@ def run_feynman_kac_1s(
         pot_l = coulomb_potential(l_box, Z=1, alpha=alpha_val)
         v_l: NDArray[np.float64] = pot_l["V"]
         r_l = fk_propagate_exact(l_box, v_l, dtau=dtau_val, n_steps=n_conv, kinetic_mode="lazy_single_link", init="uniform")
-        ns_l = atom.net_atom_states(L=l_box, a_B=ab_equiv, k=5, potential="coulomb", Z=1)
+        ns_l = on_the_net.net_atom_states(L=l_box, a_B=ab_equiv, k=5, potential="coulomb", Z=1)
         ov_l = _amplitude_overlap_signed(r_l["psi_fk"], np.asarray(ns_l["psi_1s"], dtype=np.float64))
         box_scan.append(
             {
@@ -745,7 +746,7 @@ def run_feynman_kac_1s(
     dmc = stochastic_dmc_1s(L=l_dmc, alpha=alpha_val, dtau=dtau_val, n_walkers=4000, n_burn=200, n_meas=300, seed=42)
     pot_dmc = coulomb_potential(l_dmc, Z=1, alpha=alpha_val)
     ev_dmc_ref, evec_dmc_ref = _solve_fk_hamiltonian(l_dmc, pot_dmc["V"], k=2)
-    net_dmc_ref = atom.net_atom_states(L=l_dmc, a_B=ab_equiv, k=5, potential="coulomb", Z=1)
+    net_dmc_ref = on_the_net.net_atom_states(L=l_dmc, a_B=ab_equiv, k=5, potential="coulomb", Z=1)
     ov_dmc_exact = _amplitude_overlap_signed(dmc["psi_dmc"], evec_dmc_ref[:, 0])
     ov_dmc_net = _amplitude_overlap_signed(dmc["psi_dmc"], np.asarray(net_dmc_ref["psi_1s"], dtype=np.float64))
 
@@ -787,7 +788,7 @@ def run_feynman_kac_1s(
 
 # ---- 3. The quarter turn (Wick rotation check via thread.step) -----------------------------------
 
-def _unitary_step(net: atom.NetHamiltonian, psi: NDArray[np.complex128], dt: float, krylov: int) -> NDArray[np.complex128]:
+def _unitary_step(net: on_the_net.NetHamiltonian, psi: NDArray[np.complex128], dt: float, krylov: int) -> NDArray[np.complex128]:
     """Quarter-turn unitary step U(i dt) = exp(-i dt H) via physics.quantum.thread.step."""
     return thread.step(net, 1j * dt, psi, krylov=krylov)
 
@@ -1154,7 +1155,7 @@ def signed_2p_and_u2_test(
     psi_1s = evecs[:, 0]
     psi_2p_aligned = _aligned_triplet(lat, evecs[:, 2:5].T)
 
-    net_states = atom.net_atom_states(L=L_val, a_B=1.0 / alpha_val, k=5, potential="coulomb", Z=1)
+    net_states = on_the_net.net_atom_states(L=L_val, a_B=1.0 / alpha_val, k=5, potential="coulomb", Z=1)
     net_2p_aligned = _aligned_triplet(lat, np.asarray(net_states["psi_2p"], dtype=np.float64))
 
     seeds = (
@@ -1349,7 +1350,7 @@ def _propagate_2e_sector(
 
     coords_1 = np.empty((n_sites, 3), dtype=np.intp)
     coords_1[:, 0], coords_1[:, 1], coords_1[:, 2] = lat.sx, lat.sy, lat.sz
-    net_2e = atom.NetHamiltonian(L=lat.L, matvec=mv_2e, coords=coords_1, origin_idx=lat.origin_idx, v_pot=v_2e.reshape(-1))
+    net_2e = on_the_net.NetHamiltonian(L=lat.L, matvec=mv_2e, coords=coords_1, origin_idx=lat.origin_idx, v_pot=v_2e.reshape(-1))
     krylov = min(int(config.get("thread_krylov")), 24)
 
     sgn = float(fermions.space_sign(sector))  # +1 singlet, -1 triplet, from the sixteen's modes (run 2323)

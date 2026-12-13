@@ -226,7 +226,7 @@ def test_the_proton_is_a_ball_over_the_ten_slots() -> None:
     slots; the ball grammar has no hit for the muon or the charged pion (measured, passed in here)"""
     import math
     from physics.modem import numbers as N
-    from physics.matter import seesaws
+    from physics.nuclei import seesaws
     assert len(seesaws.all_slots()) == math.comb(5, 2) == 10
     r = N.proton_electron_ratio(5)
     assert abs(r - 6 * math.pi ** 5) < 1e-9 and abs(r - math.factorial(6) * N.ball_volume(10)) < 1e-9

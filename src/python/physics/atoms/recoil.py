@@ -16,7 +16,7 @@ import scipy.sparse.linalg as spla
 from numpy.typing import NDArray
 
 from physics.light import exchange
-from physics.matter.feynman_kac import _bcc_lattice, lattice_green_function
+from physics.atoms.walkers.feynman_kac import _bcc_lattice, lattice_green_function
 
 BORROWED_LAWS: tuple[str, ...] = ("law_reduced_mass", "law_the_thread")
 

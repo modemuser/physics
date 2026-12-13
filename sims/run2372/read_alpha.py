@@ -1,11 +1,12 @@
 """run2372: alpha_em left free and read off the light nuclei; package functions only (a fit)."""
 import numpy as np
-from physics.matter import few_body as F, seesaws as S
+from physics.nuclei import few_body as F
+from physics.nuclei import spin_isospin
 MC2 = 938.92; kappa, _ = F.walk_scale(MC2)
 MEAS = np.array([2.2246, 8.482, 7.718, 28.296])
 def parts(xd):
     """(strong bindings d, t, He-3, He-4) and their light per unit alpha_em, MeV"""
-    x = {A: xd * S.pull_per_pair(A, Z) / S.pull_per_pair(2, 1) for A, Z in ((2, 1), (3, 1), (4, 2))}
+    x = {A: xd * spin_isospin.pull_per_pair(A, Z) / spin_isospin.pull_per_pair(2, 1) for A, Z in ((2, 1), (3, 1), (4, 2))}
     bt = F.gain(3, x[3], 50) * kappa
     per = F.light_per_unit(1.0, MC2 / kappa) * kappa      # light per unit alpha_em per inverse raster unit: 4 kappa
     return np.array([F.gain(2, x[2], 400) * kappa, bt, bt, F.gain(4, x[4], 12) * kappa]), \

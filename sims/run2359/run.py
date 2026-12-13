@@ -3,8 +3,8 @@ import itertools, json, sys, time
 import numpy as np
 import scipy.sparse as sp
 import scipy.sparse.linalg as sla
-from physics.light import nucleus as LN
-from physics.matter import day_split as DS
+from physics.nuclei import census as LN
+from physics.nuclei import day_split as DS
 t0 = time.time()
 def log(*a): print(f"[{time.time()-t0:6.1f}s]", *a, flush=True)
 from functools import lru_cache

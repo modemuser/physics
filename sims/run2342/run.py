@@ -7,7 +7,7 @@ from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 
-from physics.matter import exchange_field as X
+from physics.atoms.field import hartree_fock as X
 
 spec = importlib.util.spec_from_file_location("r2339", "sims/run2339/run.py")
 r2339 = importlib.util.module_from_spec(spec)

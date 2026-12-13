@@ -4,8 +4,8 @@ from functools import lru_cache
 import numpy as np
 import scipy.sparse as sp
 import scipy.sparse.linalg as sla
-from physics.light import nucleus as LN
-from physics.matter import day_split as DS
+from physics.nuclei import census as LN
+from physics.nuclei import day_split as DS
 t0 = time.time()
 def log(*a): print(f"[{time.time()-t0:7.1f}s]", *a, flush=True)
 o = LN.nucleus_objects(); PR, NE = [tuple(x) for x in o["protons"]], [tuple(x) for x in o["neutrons"]]

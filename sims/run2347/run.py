@@ -5,7 +5,7 @@ import scipy.sparse as sp
 import scipy.sparse.linalg as sla
 from physics import e8
 from physics.particles.feynman import eps
-from physics.matter import nucleon_force as nf
+from physics.nuclei.force import exchange as nf
 
 P, N = list(nf.protons()), list(nf.neutrons()); NUC = P + N
 IDX = {r: i for i, r in enumerate(NUC)}; isP = [1] * len(P) + [0] * len(N)

@@ -1,7 +1,7 @@
 """run2352: links split by carrier type and by whether the carrier is already filled; closures of each count."""
 import collections, json
 from physics import e8
-from physics.matter import slots as S
+from physics.nuclei import slots as S
 T = ("place", "six", "three", "mover")
 R = [tuple(r) for r in e8.ROOTS]; Rset = set(R)
 MEAS = [2, 8, 20, 28, 50, 82, 126, 184]

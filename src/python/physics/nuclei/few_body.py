@@ -12,7 +12,7 @@ free spread g; slow limit kappa k^2/3, the walk's Schrodinger limit CRY-090). A 
     light_per_unit(alpha, mc2/kappa)   the light between two protons one unit apart, in units of kappa: the push of
                          charge, first order <sum over proton pairs 1/|r_ij|> times it (run 2368)
     light_nuclei(x_d)    binding (units of kappa) of the deuteron, the triton (= helium-3 without its light) and helium-4,
-                         each pair pulled by matter.seesaws.pull_per_pair (the SU(4) mean with a share of the day's
+                         each pair pulled by nuclei.spin_isospin.pull_per_pair (the SU(4) mean with a share of the day's
                          spin split), x_d = the deuteron's pull / kappa
 
 Walkers of several kinds on a region, each at its own place (runs 2359, 2360):
@@ -21,16 +21,16 @@ Walkers of several kinds on a region, each at its own place (runs 2359, 2360):
     walkers(sites, kinds)           the states (one place each, no two alike) and the walk T of the nucleons and of the
                                     electrons; an electron cannot merge with anything: its hop onto a nucleon is a swap
                                     (the seesaw), onto another electron it is blocked; returns also the free walk's floor
-    pool(kind)                      the roots a walker of each kind may carry, from matter.seesaws: 'p' protons, 'n'
+    pool(kind)                      the roots a walker of each kind may carry, from nuclei.seesaws: 'p' protons, 'n'
                                     neutrons, 'h' places, 'e' electrons (opposite a proton) and right electrons
                                     (opposite a place)
     day_force(sites, states, roots, mu)   the day's count of a configuration: sum of |V|^2 plus, over pairs,
-                                    2 [cc K_mu0 + aa K_mu1 + rest K_mu2](x - y) (matter.day_split.pair_parts, spread)
+                                    2 [cc K_mu0 + aa K_mu1 + rest K_mu2](x - y) (nuclei.day_split.pair_parts, spread)
     binding(sites, kinds, kappa, mass_ratio, mu)   the greatest, over distinct root choices, of
                                     sum |V|^2 + kappa e1 (n_N + r n_e) - lowest(kappa T_N + r kappa T_e + D)
 
 Wigner's limit: with a force the same in every spin-isospin channel, these curves are exact for that force; the
-spin-isospin state is taken frozen at its static best (matter.seesaws), its pull per pair the same for every pair.
+spin-isospin state is taken frozen at its static best (nuclei.seesaws), its pull per pair the same for every pair.
 
 Put in, for the walkers: kappa and the electron's mass ratio r (arguments), the kernels' mu (arguments, no default:
 mu = 1/2 was a floated idea of 8 Dec). Put in: the walk's scale kappa = 3/(2m) (prescribed by the walk's slow limit, CRY-090) and the one strength x_d = 54 w /
@@ -45,7 +45,7 @@ import numpy as np
 import scipy.sparse as sp
 import scipy.sparse.linalg as sla
 
-BORROWED_LAWS: tuple[str, ...] = ("law_the_thread",)   # the lowest level of the walk, as for matter.twobody
+BORROWED_LAWS: tuple[str, ...] = ("law_the_thread",)   # the lowest level of the walk, as for atoms.recoil
 
 NB = [(1, 1, 0), (1, -1, 0), (-1, 1, 0), (-1, -1, 0), (1, 0, 1), (1, 0, -1), (-1, 0, 1), (-1, 0, -1),
       (0, 1, 1), (0, 1, -1), (0, -1, 1), (0, -1, -1)]
@@ -138,10 +138,10 @@ def threshold(R2: int = 98, lo: float = 0.6, hi: float = 0.8) -> float:
 
 
 def light_nuclei(x_d: float, R2: tuple[int, int, int] = (98, 32, 8), pull=None) -> dict[str, float]:
-    """bindings in units of kappa; pull(A, Z) -> pull per pair (default matter.seesaws.pull_per_pair)"""
+    """bindings in units of kappa; pull(A, Z) -> pull per pair (default nuclei.spin_isospin.pull_per_pair)"""
     if pull is None:
-        from physics.matter import seesaws
-        pull = seesaws.pull_per_pair
+        from physics.nuclei import spin_isospin
+        pull = spin_isospin.pull_per_pair
     per = {A: pull(A, Z) for A, Z in ((2, 1), (3, 1), (4, 2))}
     return {name: gain(A, x_d * per[A] / per[2], r2) for name, A, r2 in
             (("deuteron", 2, R2[0]), ("triton", 3, R2[1]), ("helium-4", 4, R2[2]))}
@@ -192,25 +192,26 @@ def walkers(sites: list, kinds: str) -> tuple[np.ndarray, dict[str, sp.csr_matri
 
 
 def pool(kind: str) -> list[tuple[int, ...]]:
-    from physics.matter import seesaws, slots
+    from physics.nuclei import seesaws
+    from physics.nuclei import slots
     ks = seesaws.all_slots()
     return {"p": [seesaws.proton(k) for k in ks], "n": [seesaws.neutron(k) for k in ks], "h": list(slots.places()),
             "e": [seesaws.electron(k) for k in ks] + [seesaws.opposite(h) for h in slots.places()]}[kind]
 
 
 def _own(r) -> int:
-    from physics.matter import day_split
+    from physics.nuclei import day_split
     return sum(x * x for x in day_split.day(r))
 
 
 @lru_cache(maxsize=None)
 def _pair_parts(a, b):
-    from physics.matter import day_split
+    from physics.nuclei import day_split
     return day_split.pair_parts(a, b)
 
 
 def day_force(sites: list, states: np.ndarray, roots: list, mu: tuple[float, float, float]) -> np.ndarray:
-    from physics.matter import day_split
+    from physics.nuclei import day_split
     S = np.array(sites)
     D = np.full(len(states), float(sum(_own(r) for r in roots)))
     for i, j in itertools.combinations(range(len(roots)), 2):

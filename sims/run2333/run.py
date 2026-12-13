@@ -1,5 +1,5 @@
 """Run 2333: hydrogen's charge close up, and the open modes against NIST's ground multiplicities."""
-from physics.matter import valence as V
+from physics.atoms import valence as V
 
 q, a = V.enclosed_charge((0.5, 1.0, 2.0, 3.0, 4.0, 6.0))
 print("own size a (sites):", round(a, 3), " Q(rho a):", [round(x, 4) for x in q])

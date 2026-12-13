@@ -2,7 +2,7 @@
 import itertools, json
 import numpy as np
 from physics import e8
-from physics.matter import slots as S
+from physics.nuclei import slots as S
 
 out = {}
 nu = S.neutrinos(); pr = S.protons(); ne = S.neutrons()

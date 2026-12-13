@@ -1,7 +1,7 @@
 import time
 from physics import config
 from physics.machine.tick import DAY
-from physics.matter import few_body as F
+from physics.nuclei import few_body as F
 MC2 = 938.92; kappa = MC2 / DAY; x3 = 0.7653
 light = F.light_per_unit(float(config.get("alpha_em")), MC2 / kappa) * kappa
 print(f"light unit e^2/u = {light:.4f} MeV (u = 3 sqrt5 hbar/(m c) = {3 * 5 ** .5 * 197.327 / MC2:.3f} fm)")

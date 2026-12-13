@@ -1,7 +1,7 @@
 """What two connected E8s exchange between nucleons: the signs of the nuclear force (run 2329).
 
 Light reads a root's charge and carries it at rank 1 (light.exchange): like charges repel. The nucleon roots carry two
-more readings, off the same E8 (light.nucleus.nucleus_objects: the five places h, ten proton and ten neutron roots,
+more readings, off the same E8 (nuclei.census.nucleus_objects: the five places h, ten proton and ten neutron roots,
 the changer c):
 
   nucleon number   b(r) = (1/3) sum_places <r, h>     1 on every proton and neutron root
@@ -17,7 +17,7 @@ scalar and vector, and its kind part prefers N = Z. Summed over the pairs of Z p
   kind             sum tau_a tau_b = ((N - Z)^2 - A)/2
   light            Z (Z - 1)/2
 
-the forms of the binding formula's units, kind and push terms (matter.nucleus), with each sign forced. The strengths
+the forms of the binding formula's units, kind and push terms (nuclei.chart), with each sign forced. The strengths
 and ranges are put in; spin is not included. Tests in tests/test_nucleon_force.py.
 """
 from __future__ import annotations
@@ -27,7 +27,7 @@ from functools import lru_cache
 
 from physics import e8, light
 from physics.light import exchange
-from physics.light import nucleus as light_nucleus
+from physics.nuclei import census as light_nucleus
 
 Root = tuple[int, ...]
 
@@ -52,7 +52,7 @@ def nucleon_number(r: Root) -> Fraction:
 
 
 def kind(r: Root) -> Fraction:
-    """tau(r) = <r, c>: +1 on a proton root, -1 on a neutron root (c as screen.U2 holds it; matter.nucleus's comment
+    """tau(r) = <r, c>: +1 on a proton root, -1 on a neutron root (c as screen.U2 holds it; nuclei.chart's comment
     states the opposite sign for its changer)."""
     return Fraction(e8.inner(r, _objects()[3]))
 

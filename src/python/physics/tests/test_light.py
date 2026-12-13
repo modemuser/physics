@@ -85,7 +85,7 @@ def test_the_walkers_meet_by_the_links_sign() -> None:
     """The helium and lithium walkers' potential takes its sign from light.exchange and its charges from the roots: the
     electron at -1, the nucleus at Z; the nucleus pulls (V < 0 alone with one electron), two electrons push."""
     import numpy as np
-    from physics.matter import manybody as MB
+    from physics.atoms.walkers import signed as MB
     assert MB._charges(3) == (-1.0, 3.0)
     one = MB._potential_atom(np.array([[[3, 1, 1]]]), 32, 2, 0.1)
     two = MB._potential_atom(np.array([[[3, 1, 1], [-3, 1, 1]]]), 32, 0, 0.1)

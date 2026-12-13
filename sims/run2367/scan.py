@@ -1,8 +1,8 @@
 """run2367: the spin split's size lam between SU(4) exact (0) and the full day (1); package functions only."""
-from physics.matter import few_body as F
-from physics.matter import seesaws as S
-day = {A: S.ground_pull(A, Z)[0] for A, Z in ((2, 1), (3, 1), (4, 2))}
-like = S.ground_pull(2, 2)[0]
+from physics.nuclei import few_body as F
+from physics.nuclei import spin_isospin
+day = {A: spin_isospin.ground_pull(A, Z)[0] for A, Z in ((2, 1), (3, 1), (4, 2))}
+like = spin_isospin.ground_pull(2, 2)[0]
 xc = F.threshold(R2=162)
 print(f"day ground pulls {day}, spin-zero pair {like}, threshold {xc:.4f}", flush=True)
 for lam in (0.5, 1/3, 0.25):

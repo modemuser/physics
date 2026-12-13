@@ -4,7 +4,7 @@ from fractions import Fraction as F
 from physics import e8
 from physics.machine.tick import bits
 from physics.modem import modulation as mod
-from physics.matter import slots as S
+from physics.nuclei import slots as S
 R = [tuple(r) for r in e8.ROOTS]; Rset = set(R)
 PARTS = (1, 2, 3, 5)
 def cross(a, b):

@@ -43,7 +43,7 @@ def test_a_quark_shows_colour_by_the_hour_and_none_by_the_day() -> None:
 
 def test_a_nucleon_is_colourless_at_every_tick() -> None:
     """Run 2407 through the loop: the proton root's quark triples are colourless at every tick."""
-    from physics.matter import seesaws as S
+    from physics.nuclei import seesaws as S
     proton = S.proton(S.all_slots()[0])
     coloured = [x for x in P.all_particles() if x.name != "gluon" and L.hour_pair(tuple(x.root)) != (0, 0)]
     up = [tuple(x.root) for x in coloured if x.charge == F(2, 3)]
@@ -85,7 +85,7 @@ def test_meetings_on_one_pixel_do_not_hold_a_nucleon() -> None:
     import numpy as np
     from physics import e8
     from physics.machine import plate as Pl
-    from physics.matter import seesaws as S
+    from physics.nuclei import seesaws as S
     proton = S.proton(S.all_slots()[0])
     col = [x for x in P.all_particles() if x.name != "gluon" and L.hour_pair(tuple(x.root)) != (0, 0)]
     up = [tuple(x.root) for x in col if x.charge == F(2, 3)]
@@ -107,7 +107,7 @@ def test_meetings_on_one_pixel_do_not_hold_a_nucleon() -> None:
 
 
 def _proton_triples() -> list[tuple[tuple[int, ...], ...]]:
-    from physics.matter import seesaws as S
+    from physics.nuclei import seesaws as S
     proton = S.proton(S.all_slots()[0])
     col = [x for x in P.all_particles() if x.name != "gluon" and L.hour_pair(tuple(x.root)) != (0, 0)]
     up = [tuple(int(v) for v in x.root) for x in col if x.charge == F(2, 3)]

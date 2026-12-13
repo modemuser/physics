@@ -30,8 +30,8 @@ import numpy as np
 from numpy.typing import NDArray
 
 from physics import config
-from physics.matter import atom
-from physics.matter import feynman_kac
+from physics.atoms import measured as atom
+from physics.atoms.walkers import feynman_kac
 from physics.light import exchange
 from physics.quantum import fermions, thread
 from physics.quantum.fermions import DOWN, UP
@@ -463,7 +463,7 @@ def run_ct_gfmc_walkers(
     """Propagate N_e signed BCC walkers via exact zero-dtau continuous-time lattice GFMC.
 
     `recorder(step, n_burn, n_steps, pos, sel)`, if given, is called after each resampling with the walkers'
-    positions and the parent index of each new walker (used by `physics.matter.cloud` for forward walking)."""
+    positions and the parent index of each new walker (used by `physics.atoms.walkers.cloud` for forward walking)."""
     rng = np.random.default_rng(seed)
     l_core = min(32, L)
     r2_m = 64 if l_core >= 24 else 16

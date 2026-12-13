@@ -19,10 +19,10 @@ from typing import Any
 import numpy as np
 from numpy.typing import NDArray
 
-from physics.matter import atom
+from physics.atoms import on_the_net
 from physics import config
 from physics import e8
-from physics.matter import hydrogen
+from physics.atoms import hydrogen
 from physics.thermo import information
 from physics.modem import screen
 from physics.machine import tick
@@ -47,7 +47,7 @@ def _bcc_grid(
     NDArray[np.intp],
     NDArray[np.float64],
 ]:
-    """Cached BCC grid arrays matching atom._build_net_operator."""
+    """Cached BCC grid arrays matching on_the_net._build_net_operator."""
     ii = np.indices((L, L, L)).reshape(3, -1)
     sel = (ii[0] % 2 == ii[1] % 2) & (ii[1] % 2 == ii[2] % 2)
     xs, ys, zs = ii[0][sel], ii[1][sel], ii[2][sel]
@@ -286,7 +286,7 @@ def link_walk_counts(L: int = 40, n_steps: int | None = None, a_B: float | None 
     ab_val = float(config.get("a_B")) if a_B is None else float(a_B)
     _xs, _ys, _zs, sx, sy, sz, r = _bcc_grid(L)
 
-    states = atom.net_atom_states(L=L, a_B=ab_val, k=5, potential="coulomb", Z=1)
+    states = on_the_net.net_atom_states(L=L, a_B=ab_val, k=5, potential="coulomb", Z=1)
     p_1s: NDArray[np.float64] = np.asarray(states["psi_1s"], dtype=np.float64) ** 2
 
     fwd = _walk_distributions(L, _FWD_STEPS, n_day)
@@ -372,7 +372,7 @@ def link_walk_counts(L: int = 40, n_steps: int | None = None, a_B: float | None 
     }
 
 
-# ---- 2. Observer's Jaynes weighting vs atom.net_atom 1s -----------------------------------------
+# ---- 2. Observer's Jaynes weighting vs on_the_net.net_atom 1s -----------------------------------------
 
 def _solve_walk_linear_ground(
     L: int,
@@ -504,7 +504,7 @@ def _cached_jaynes_1s(
     arrays: dict[str, NDArray[np.float64]] = walk_data["arrays"]
     r: NDArray[np.float64] = arrays["r"]
     p_1s: NDArray[np.float64] = arrays["p_1s"]
-    ks_tbl, n_tbl = atom.kernel_table()
+    ks_tbl, n_tbl = on_the_net.kernel_table()
     _xs, _ys, _zs, sx, sy, sz, _ = _bcc_grid(L)
     ax, ay, az = np.abs(sx), np.abs(sy), np.abs(sz)
     inside = (ax < n_tbl) & (ay < n_tbl) & (az < n_tbl)
@@ -569,7 +569,7 @@ def _cached_jaynes_1s(
 
         # Fixed <K> = k_mean_1s on box L_box (p ~ exp(-lam * (-kb)) = exp(+lam * kb))
         beta_k, p_k_target = _maxent_mean_np(-kb, -k_mean_1s)
-        st_b = atom.net_atom_states(L=L_box, a_B=a_B_val, k=5, potential="coulomb", Z=1)
+        st_b = on_the_net.net_atom_states(L=L_box, a_B=a_B_val, k=5, potential="coulomb", Z=1)
         p1s_b = np.asarray(st_b["psi_1s"], dtype=np.float64) ** 2
         # For continuum unregulated 1/r on r > 0, check Z(L) at beta = 1.0
         z_invr = float(np.exp(1.0 * inv_rb).sum())
@@ -859,7 +859,7 @@ def _cached_modem_audit(L: int, a_B_list: tuple[float, ...]) -> dict[str, Any]:
     shell_breakdown_ab4: list[dict[str, Any]] = []
 
     for ab_v in a_B_list:
-        st = atom.net_atom_states(L=L, a_B=ab_v, k=5, potential="coulomb", Z=1)
+        st = on_the_net.net_atom_states(L=L, a_B=ab_v, k=5, potential="coulomb", Z=1)
         p_1s = np.asarray(st["psi_1s"], dtype=np.float64) ** 2
         p_2p_avg = (np.asarray(st["psi_2p"], dtype=np.float64) ** 2).mean(axis=0)
         p_2p_avg = p_2p_avg / float(p_2p_avg.sum())
@@ -972,7 +972,7 @@ def _solve_weighted_two_constraints(
 
 @lru_cache(maxsize=4)
 def _cached_2p_candidates(L: int, a_B_val: float, m_angle: float, selected: str) -> dict[str, Any]:
-    states = atom.net_atom_states(L=L, a_B=a_B_val, k=5, potential="coulomb", Z=1)
+    states = on_the_net.net_atom_states(L=L, a_B=a_B_val, k=5, potential="coulomb", Z=1)
     coords: NDArray[np.intp] = states["coords"]
     sx = coords[:, 0].astype(np.float64)
     sy = coords[:, 1].astype(np.float64)

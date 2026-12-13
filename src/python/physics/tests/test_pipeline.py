@@ -8,7 +8,8 @@ import math
 from fractions import Fraction
 from typing import Any
 
-from physics.matter import atom
+from physics.atoms import on_the_net
+from physics.atoms import targets
 from physics import config
 from physics import e8
 from physics.thermo import information
@@ -144,8 +145,8 @@ def test_CRY_NEW_19_gravity_base_layer_and_electric_bitstream_force() -> None:
     assert pa["pair_products"]["e-_vs_nu"]["product"] == Fraction(0)
 
     # Opposite charges attract (bind), like charges repel on a small L=16 BCC net box
-    lv_att = atom.net_atom(L=16, a_B=4.0, k=4, potential="electric", Z=1)
-    lv_rep = atom.net_atom(L=16, a_B=4.0, k=4, potential="electric", Z=-1)
+    lv_att = on_the_net.net_atom(L=16, a_B=4.0, k=4, potential="electric", Z=1)
+    lv_rep = on_the_net.net_atom(L=16, a_B=4.0, k=4, potential="electric", Z=-1)
     assert lv_att[0][0] > 0.5
     # pinned to the ledger's electric_coupling: 1 per cent on it moves this level by 4e-3 and V_em(-1, 1, 1) by 8e-3; tolerance 1e-6
     assert abs(lv_att[0][0] - 1.717667160071139) < 1e-6
@@ -155,8 +156,8 @@ def test_CRY_NEW_19_gravity_base_layer_and_electric_bitstream_force() -> None:
 
 
 def test_CRY_NEW_19_electric_atom_score_slow() -> None:
-    """Run atom.score(potential='electric') on L=64 and confirm finite known-gap predictions (SLOW)."""
-    rows = atom.score(potential="electric")
+    """Run targets.score(potential='electric') on L=64 and confirm finite known-gap predictions (SLOW)."""
+    rows = targets.score(potential="electric")
     assert len(rows) == 7
     row_map = {r[0]: r for r in rows}
     for tid in ("A-01", "A-02", "A-04", "A-05"):

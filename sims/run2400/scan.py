@@ -1,5 +1,6 @@
 import time
-from physics.matter import water as W, molecule
+from physics.molecules import water as W
+from physics.molecules import hydrogen as molecule
 ref = molecule.atom_reference()
 print(f"hydrogen 1s in the same box: {ref['e_1s']:.6f} net units, size a = {ref['a']:.3f} (Hartree = 2|e_1s| if the box is right)", flush=True)
 pairs = [p for p in W.bent_pairs() if p[0] >= 89]

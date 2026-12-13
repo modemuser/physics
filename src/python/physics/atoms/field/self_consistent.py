@@ -139,10 +139,10 @@ def energy(z: int, config: dict[str, Any], **kw: Any) -> float:
 
 def move_energy(z: int, solver: Any = None, **kw: Any) -> dict[str, Any]:
     """Does the engine make an outlier's move (run 2339)? The energy change, in eV, from the built configuration of
-    atom z to the same with its row's move made (matter.valence.configs), each filled by hund and solved with `solver`
-    (default solve; matter.exchange_field passes its own). The engine moves the electron where the change is negative;
-    measured_moves is whether the measured configuration makes the move (matter.valence.outliers)."""
-    from physics.matter import valence
+    atom z to the same with its row's move made (atoms.valence.configs), each filled by hund and solved with `solver`
+    (default solve; atoms.field.hartree_fock passes its own). The engine moves the electron where the change is negative;
+    measured_moves is whether the measured configuration makes the move (atoms.valence.outliers)."""
+    from physics.atoms import valence
     solve_with = solver or solve
     built, moved = valence.configs(z)
     r0 = solve_with(z, hund(built), **kw)

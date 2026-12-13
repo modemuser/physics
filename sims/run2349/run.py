@@ -2,7 +2,7 @@
 import json
 import numpy as np
 from physics import e8
-from physics.matter import slots as S
+from physics.nuclei import slots as S
 
 pr, ne = S.protons(), S.neutrons(); hs = S.places()
 add = lambda a, b: tuple(x + y for x, y in zip(a, b))

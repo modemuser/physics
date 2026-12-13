@@ -1,4 +1,4 @@
-"""Tests for physics.matter.feynman_kac (Run 2263) [CRY-NEW-26, CRY-NEW-27, CRY-NEW-28].
+"""Tests for physics.atoms.walkers.feynman_kac (Run 2263) [CRY-NEW-26, CRY-NEW-27, CRY-NEW-28].
 
 Run directly: .venv/bin/python -m physics.tests.test_feynman_kac
 """
@@ -10,8 +10,8 @@ from typing import Any
 import numpy as np
 
 from physics import config
-from physics.matter import atom
-from physics.matter import feynman_kac
+from physics.atoms import on_the_net
+from physics.atoms.walkers import feynman_kac
 
 SLOW: list[str] = []
 
@@ -52,7 +52,7 @@ def test_CRY_NEW_26_feynman_kac_1s_and_dmc() -> None:
     e0_exact = float(evals[0])
     psi0_exact = evecs[:, 0]
 
-    net_states = atom.net_atom_states(L=L_val, a_B=1.0 / alpha_val, k=5, potential="coulomb", Z=1)
+    net_states = on_the_net.net_atom_states(L=L_val, a_B=1.0 / alpha_val, k=5, potential="coulomb", Z=1)
     psi_net_1s = np.asarray(net_states["psi_1s"], dtype=np.float64)
 
     r_lazy = feynman_kac.fk_propagate_exact(L_val, v_pot, dtau=DTAU, n_steps=1600, kinetic_mode="lazy_single_link", init="uniform")

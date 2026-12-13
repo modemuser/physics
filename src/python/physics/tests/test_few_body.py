@@ -1,11 +1,11 @@
-"""A few nucleons walking on the raster (matter.few_body): experiments reproducing runs 2363, 2364 and 2366."""
+"""A few nucleons walking on the raster (nuclei.few_body): experiments reproducing runs 2363, 2364 and 2366."""
 from __future__ import annotations
 
 import sys
 
 import numpy as np
 
-from physics.matter import few_body as F
+from physics.nuclei import few_body as F
 
 
 # Two deuteron strengths, two readings, kept apart on purpose (shake 2 found them as two bare literals, 13 Dec):
@@ -24,8 +24,8 @@ def test_the_walk_is_the_free_spread() -> None:
 
 def test_light_nuclei_with_the_day_and_w_layer() -> None:
     """run 2364: with the seesaws' ground pulls (54 w deuteron, 30.52 w the rest), x_d = 2: t/d 1.20, He-4/d 3.24"""
-    from physics.matter import seesaws
-    b = F.light_nuclei(2.0, pull=lambda A, Z: seesaws.ground_pull(A, Z)[0])
+    from physics.nuclei import spin_isospin
+    b = F.light_nuclei(2.0, pull=lambda A, Z: spin_isospin.ground_pull(A, Z)[0])
     assert abs(b["triton"] / b["deuteron"] - 1.203) < 0.005 and abs(b["helium-4"] / b["deuteron"] - 3.241) < 0.005
 
 
@@ -38,10 +38,10 @@ def test_light_nuclei_with_su4_exact() -> None:
 def test_light_nuclei_with_a_quarter_of_the_spin_split() -> None:
     """run 2367: pull = 30 (1 - s) + s (the day's ground pull), s = 1/4; the deuteron at 1.244 x_c (x_d = 0.88):
     t/d 3.76, He-4/d 12.61 (the table: 3.81, 12.72), the spin-zero pair loose (27/36 of the deuteron's pull, below x_c)"""
-    from physics.matter import seesaws
+    from physics.nuclei import spin_isospin
     b = F.light_nuclei(X_D_FROM_BINDING)
     assert abs(b["triton"] / b["deuteron"] - 3.76) < 0.01 and abs(b["helium-4"] / b["deuteron"] - 12.61) < 0.02
-    assert X_D_FROM_BINDING * seesaws.pull_per_pair(2, 2) / seesaws.pull_per_pair(2, 1) < F.threshold(R2=162)
+    assert X_D_FROM_BINDING * spin_isospin.pull_per_pair(2, 2) / spin_isospin.pull_per_pair(2, 1) < F.threshold(R2=162)
 
 
 def test_light_between_the_protons_of_helium_3() -> None:
@@ -49,8 +49,8 @@ def test_light_between_the_protons_of_helium_3() -> None:
     here, never inside the package), the raster unit is 1.267 fm and the light of helium-3's proton pair is 0.655 MeV:
     helium-3 7.700 MeV against the triton's 8.355 (the table: 7.718, 8.482)"""
     from physics import config
-    from physics.matter import seesaws
-    x = {A: X_D_FROM_BINDING * seesaws.pull_per_pair(A, Z) / seesaws.pull_per_pair(2, 1) for A, Z in ((2, 1), (3, 1))}
+    from physics.nuclei import spin_isospin
+    x = {A: X_D_FROM_BINDING * spin_isospin.pull_per_pair(A, Z) / spin_isospin.pull_per_pair(2, 1) for A, Z in ((2, 1), (3, 1))}
     kappa = 2.2246 / F.gain(2, x[2], 98)
     assert abs(np.sqrt(3 * 197.327 ** 2 / (2 * 938.92 * kappa)) - 1.267) < 0.001
     light = F.light_per_unit(float(config.get("alpha_em")), 938.92 / kappa) * F.mean_inverse_distance(3, x[3], 32) * kappa
@@ -69,11 +69,11 @@ def test_the_scale_without_the_deuterons_pin() -> None:
     """run 2371: kappa = m c^2/24 (u = 6 hbar/(m c), passed as per=24; the package now uses the day, m c^2/ℸ): at x_d = 0.875 with s = 1/4 the deuteron
     binds 2.196 MeV, the triton 8.334, helium-3 7.688 (measured 2.225, 8.482, 7.718)"""
     from physics import config
-    from physics.matter import seesaws
+    from physics.nuclei import spin_isospin
     kappa, n = F.walk_scale(938.92, per=24)
     assert abs(kappa - 938.92 / 24) < 1e-12 and n == 6
     assert F.walk_scale(938.92) == (938.92 / 30, float(np.sqrt(45)))   # the day (CRY-NEW-174)
-    x = {A: X_D_AT_THE_SCALE * seesaws.pull_per_pair(A, Z) / seesaws.pull_per_pair(2, 1) for A, Z in ((2, 1), (3, 1))}
+    x = {A: X_D_AT_THE_SCALE * spin_isospin.pull_per_pair(A, Z) / spin_isospin.pull_per_pair(2, 1) for A, Z in ((2, 1), (3, 1))}
     assert abs(F.gain(2, x[2], 400) * kappa - 2.196) < 0.002
     bt = F.gain(3, x[3], 50) * kappa
     light = F.light_per_unit(float(config.get("alpha_em")), 938.92 / kappa) * F.mean_inverse_distance(3, x[3], 50) * kappa

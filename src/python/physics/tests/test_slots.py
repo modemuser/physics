@@ -38,9 +38,16 @@ def test_links_single_out_the_place_and_its_movers() -> None:
                 assert fill == {comb(n, 2) + comb(n - 3, 3)} and low == 2 * n
 
 
+def test_carrier_rules_that_give_all_eight() -> None:
+    """Run 2351: counting only links carried by fillers, or only by places, gives 2, 8, 20, 28, 50, 82, 126, 184."""
+    eight = S.eight_places()[0]
+    assert S.carrier_closures(eight, ("six", "three")) == [2, 8, 14, 20, 28, 40, 50, 70, 82, 112, 126, 168, 184, 240]
+    assert S.carrier_closures(eight, ("place",)) == [2, 6, 8, 14, 20, 28, 40, 50, 70, 82, 112, 126, 168, 184, 240]
+
+
 def main() -> int:
     for t in (test_slots_disjointness_and_layers, test_lowest_pair_cost_closes_every_five,
-              test_links_single_out_the_place_and_its_movers):
+              test_links_single_out_the_place_and_its_movers, test_carrier_rules_that_give_all_eight):
         t()
         print(f"ok {t.__name__}")
     return 0

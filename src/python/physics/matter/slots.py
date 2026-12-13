@@ -150,3 +150,27 @@ def shell_links(order: list[Root]) -> list[dict[tuple[str, int], int]]:
         out.append(cnt)
         filled += shell
     return out
+
+
+def carrier_closures(eight: list[Root], counted: tuple[str, ...]) -> list[int]:
+    """Run 2351: places added in order; in each shell a new root's level is the number of filled roots b with
+    c = a + b a root whose type is in `counted`; fewer is lower (a sign put in). Returns the running closures."""
+    R = [tuple(r) for r in e8.ROOTS]
+    Rset = set(R)
+    names = {r: root_type(r, eight) for r in R}
+    filled: list[Root] = []
+    clos: list[int] = []
+    tot = 0
+    for n in range(1, len(eight) + 1):
+        Sn = set(eight[:n])
+        shell = [r for r in R if r not in filled and names[r][1] <= Sn]
+        lev: dict[int, int] = {}
+        for a in shell:
+            e = sum(1 for b in filled
+                    if (c := tuple(x + y for x, y in zip(a, b))) in Rset and names[c][0] in counted)
+            lev[e] = lev.get(e, 0) + 1
+        for e in sorted(lev):
+            tot += lev[e]
+            clos.append(tot)
+        filled += shell
+    return clos

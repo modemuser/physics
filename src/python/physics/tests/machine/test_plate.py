@@ -450,3 +450,30 @@ if __name__ == '__main__':
     t2 = time.time(); E.picture(p.class_counts()); dp = time.time() - t2
     print(f'{n} tests pass.  2,000,000 chronons on 1024 x 1024: a tick {dt * 1e3:.0f} ms, a period {dj * 1e3:.0f} ms, '
           f'a picture {dp * 1e3:.0f} ms')
+
+
+def test_hydrogen_on_the_plate_fuses_at_the_first_tick_or_leaves() -> None:
+    """Run 2415. The proton root and the electron root of two slots sharing one index, started on one pixel with the
+    meeting 'fuse': in 12 of the 60 placements they share a pixel after the first hop and become one ring root, which
+    never parts going forward; in the other 48 they never share a pixel again within 400 ticks (no meeting, they part).
+    A step back splits every fused pair and restores the start."""
+    from collections import Counter
+    from physics import e8
+    from physics.nuclei import seesaws as S
+    sl = S.all_slots()
+    idx = {tuple(r): i for i, r in enumerate(e8.ROOTS)}
+    out = Counter()
+    for k in sl:
+        for l in sl:
+            if len(k & l) != 1:
+                continue
+            p = E.Plate(256, 'ii')
+            p.meet = 'fuse'
+            p.add([(128, 128), (128, 128)], [idx[tuple(S.proton(k))], idx[tuple(S.electron(l))]])
+            c0, r0 = p.c.copy(), p.root.copy()
+            p.step(400)
+            assert p.on is not None and p.off_t is not None
+            out[(int((~p.on).sum()), int(p.off_t.max()))] += 1
+            p.unstep(400)
+            assert bool(p.on.all()) and bool((p.c == c0).all()) and bool((p.root == r0).all())
+    assert out == Counter({(1, 1): 12, (0, -1): 48})

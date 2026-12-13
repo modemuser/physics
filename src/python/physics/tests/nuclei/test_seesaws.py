@@ -179,3 +179,35 @@ def test_the_tick_swings_the_neutron_seesaw_onto_the_proton_seesaw() -> None:
         assert np.array_equal(np.linalg.matrix_power(W, 10) @ n, n)
     assert [role[tuple(int(x) for x in np.linalg.matrix_power(W, s) @ np.array(S.neutron(sl[0])))] for s in range(10)] == [
         ("n", 0), ("p", 4), ("n", 7), ("p", 9), ("n", 3), ("p", 0), ("n", 4), ("p", 7), ("n", 9), ("p", 3)]
+
+
+def test_hydrogen_as_its_seesaw_pair_is_hydrogen_on_even_ticks_and_neutron_neutrino_on_odd() -> None:
+    """Run 2415. Hydrogen as its seesaw pair, the proton root p(k) and the electron root e(l), k != l: every tick the pair
+    changes, (p, e) on even ticks and (n, nu) of other slots on odd ticks, in all 90 placements. Its sum is a root
+    exactly when the slots share one index (60), and then a ring root of one wave of period five."""
+    import numpy as np
+    from physics import particles
+    from physics.machine import plate as E, tick
+    W = tick.tick_matrix()
+    sl = S.all_slots()
+    role = {}
+    for k in sl:
+        for name, f in (("p", S.proton), ("n", S.neutron), ("e", S.electron), ("nu", S.neutrino)):
+            role[tuple(f(k))] = name
+    idx = {tuple(r): i for i, r in enumerate(e8.ROOTS)}
+    sums = 0
+    for k in sl:
+        for l in sl:
+            if k == l:
+                continue
+            p, e = np.array(S.proton(k)), np.array(S.electron(l))
+            for s in range(30):
+                Ws = np.linalg.matrix_power(W, s)
+                got = (role.get(tuple(int(x) for x in Ws @ p)), role.get(tuple(int(x) for x in Ws @ e)))
+                assert got == (("p", "e") if s % 2 == 0 else ("n", "nu"))
+            v = tuple(int(x) for x in p + e)
+            assert (v in idx) == (len(k & l) == 1)
+            if v in idx:
+                sums += 1
+                assert particles.particle(v).name == "ring" and int(E.PURE[idx[v]]) == 5
+    assert sums == 60

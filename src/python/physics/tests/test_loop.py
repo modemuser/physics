@@ -140,11 +140,30 @@ def test_on_the_holon_net_the_left_handed_proton_moves_as_one() -> None:
     assert net.x[0] == tuple(30 * v for v in Mo.piece(u, 1))
 
 
+def test_meetings_on_the_holon_net_do_not_hold_the_mixed_triples() -> None:
+    """Run 2410 (CRY-NEW-203): meetings on the holon net (machine.holons.Net, meet = reflect or pass, on one holon or
+    across an edge) hold none of the 72 mixed-hand proton triples (Q d u, X u u); across an edge they fire, they do
+    not bind. One setting is tested here, the one with most meetings in the run (edge, reflect, signed)."""
+    from physics.machine import holons as H
+    names = {tuple(int(v) for v in x.root): x.name for x in P.all_particles()}
+    mixed = [t for t in _proton_triples() if tuple(sorted(names[q] for q in t)) != ("Q", "Q", "Q")]
+    assert len(mixed) == 72
+    held, met = 0, 0
+    for t3 in mixed:
+        net = H.Net(t3, rule="signed", meet="reflect", where="edge")
+        lp = Lp.Loop(net, [Lp.Snapshot("s", Lp.DAY, f=lambda e: e.spread())]).run(4 * Lp.YEAR)
+        s = [v for _, v in lp.reading("s")]
+        held += s[-1] <= max(s[:4])
+        met += net.met
+    assert held == 0 and met > 0
+
+
 def main() -> int:
     for t in (test_a_day_brings_every_root_back, test_the_readers_close_once_a_window,
               test_a_quark_shows_colour_by_the_hour_and_none_by_the_day, test_a_nucleon_is_colourless_at_every_tick,
               test_windows_are_whole_ticks, test_the_plate_runs_in_the_loop,
-              test_meetings_on_one_pixel_do_not_hold_a_nucleon, test_on_the_holon_net_the_left_handed_proton_moves_as_one):
+              test_meetings_on_one_pixel_do_not_hold_a_nucleon, test_on_the_holon_net_the_left_handed_proton_moves_as_one,
+              test_meetings_on_the_holon_net_do_not_hold_the_mixed_triples):
         t()
         print(f"ok {t.__name__}", flush=True)
     return 0

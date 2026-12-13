@@ -151,12 +151,15 @@ class Net:
     """
 
     RULES = ("bit", "signed", "every")
+    MEETS = (None, "reflect", "pass")
+    WHERE = ("holon", "edge")
 
     def __init__(self, roots: Sequence[Sequence[int]], places: Sequence[Sequence[int]] | None = None,
-                 rule: str = "bit") -> None:
+                 rule: str = "bit", meet: str | None = None, where: str = "holon") -> None:
         from physics import e8
         from physics.machine import tick
-        assert rule in self.RULES, rule
+        assert rule in self.RULES and meet in self.MEETS and where in self.WHERE, (rule, meet, where)
+        self.meet, self.where, self.met = meet, where, 0
         self.W = tick.tick_matrix()
         self.theta = e8.THETA
         self.rule = rule
@@ -175,7 +178,50 @@ class Net:
                 new_x.append(tuple(xi + k * ai for xi, ai in zip(x, a)))
                 new_r.append(wa)
             self.x, self.roots = new_x, new_r
+            if self.meet:
+                self._meetings()
             self.t += 1
+
+    def _partners(self) -> list[list[int]]:
+        """for each chronon, the others it can meet: on its holon, or on a holon one edge (a root) away"""
+        from physics import e8
+        n = len(self.x)
+        out: list[list[int]] = [[] for _ in range(n)]
+        for i in range(n):
+            for j in range(i + 1, n):
+                d = tuple(a - b for a, b in zip(self.x[i], self.x[j]))
+                hit = all(v == 0 for v in d) if self.where == "holon" else (d in e8.INDEX)
+                if hit:
+                    out[i].append(j)
+                    out[j].append(i)
+        return out
+
+    def _meetings(self) -> None:
+        """Pairs with exactly one partner each meet (the plate's rules, put-ins): reflect, <a,b> = -1: (a, b) ->
+        (-b, -a), +1: (a, b) -> (b, a); pass, opposite bits <a,theta> = -<b,theta> = +-1: both reflected in theta."""
+        from physics import e8
+        part = self._partners()
+        for i, ps in enumerate(part):
+            if len(ps) != 1 or ps[0] < i or len(part[ps[0]]) != 1:
+                continue
+            j = ps[0]
+            a, b = self.roots[i], self.roots[j]
+            if self.meet == "reflect":
+                p = e8.inner(a, b)
+                if p == -1:
+                    a, b = tuple(-v for v in b), tuple(-v for v in a)
+                elif p == 1:
+                    a, b = b, a
+                else:
+                    continue
+            else:
+                ga, gb = e8.inner(a, self.theta), e8.inner(b, self.theta)
+                if not (ga == -gb and abs(ga) == 1):
+                    continue
+                a = tuple(v - ga * th for v, th in zip(a, self.theta))
+                b = tuple(v - gb * th for v, th in zip(b, self.theta))
+            self.roots[i], self.roots[j] = a, b
+            self.met += 1
 
     def spread(self) -> int:
         """The largest squared distance (E8's form) between two of the chronons' holons."""

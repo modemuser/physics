@@ -48,9 +48,10 @@ CI names the built PDFs for a download folder, `Exceptional-Universe-<Level>-<ve
 | Sections (every section, every claim) | `book.html#<key>` (each book section carries its key as a label); `docs/SPINE-INDEX.md` | **`registry/headlines.json`** is the table of contents: one entry a section (`key`, `short`, `title`, `says`, `standing`, `open`, `records`, `parts`, `putins`, `names`, `established`); the text of a section is its file under `paper/book/`. The generated draft of every section (`spine.html`, `paper/spine.tex`, the folder `spine/`) and its companion page were retired on 10 and 11 Dec for the book and the illustrated article; they are kept in git at the tag `spine-last` |
 | Claims | `one-map.html` (`#CRY-531` opens one record), `docs/MAP.md`, `docs/SPINE-INDEX.md` | **`registry/results/*.jsonl`**: one JSON object a line, one record a claim, premise or open item; schema in `registry/README.md`; each record's spine section in its own `section` and `also_in_sections` fields |
 | Established results (external targets) | the established results on the map, drawn as diamonds; with the named laws in `docs/ESTABLISHED.md` | **`registry/established.json`**: published or measured results, listed before they were tested, each with its `state`, `records` and `runs`; full text in `notes/HOLLOW-DIAMONDS.md` |
-| What is put in | the ledger on the map | records with `status` `put-in` or `adopted` (with `origin`, `sort`, `group`); each section's `putins` in `registry/headlines.json`; the older premises in `docs/PREMISES.md`; numeric settings in `registry/variables.json` |
+| What is put in | the ledger on the map | records with `status` `put-in` or `adopted` (with `origin`, `sort`, `group`); each section's `putins` in `registry/headlines.json`; the older premises in `docs/PREMISES.md`; numeric settings in `registry/variables.json`; the code's settings, each with its kind, price and users, in `src/python/physics/config.py` (its dials found by `physics.labels.dials()`) |
 | Proofs | `crystal.html` (the Lean tree drawn) | `src/lean/Physics/`, `src/lean/Laws/`, `src/lean/Reached/`, `src/lean/Mixed/`, `src/lean/TopDown/`, `src/lean/Contrib/` (Lean 4, `lakefile.toml`, `lean-toolchain`) |
 | Computations | | `src/python/physics/` (since Dec 2026 the source of truth: a run adds a module and its tests) and `sims/runNNNN/`: `lab_notes.md` (searched first, predictions written before the run, results, failed predictions, limits), and, for most runs, small outputs (`out.txt`, `results.json`) |
+| Names | the labels of physics by level (root, grain, nucleus, reading) | `src/python/physics/labels.py`: a label names an output and moves none |
 | Words | | `notes/GLOSSARY.md` (the project's words against standard terms) |
 
 The pages are served by GitHub Pages at https://modemuser.github.io/physics/ (for example
@@ -278,24 +279,30 @@ The same rules hold for people and for automated agents.
 2. **Predict before running.** A new run goes in its own `sims/runNNNN/` (check the name is free) with `lab_notes.md`:
    what was searched, what is tested, the prediction written before the run, the results, failed predictions, slips and
    limits. Report negative results plainly.
-3. **Never change a statement to make it pass.** No weakened statement, hidden hypothesis, `sorry`, `admit`, `axiom` or
+3. **The package is the physics.** A run is a module: what a run finds goes into `src/python/physics/` as small
+   functions with tests registered in `physics/tests/run_all.py`; the run folder keeps its lab notes. Laws are tests;
+   a borrowed law is declared in the module (`BORROWED_LAWS`) and in `config.py`'s `used_by`. Every number not from the
+   structure lives in `config.py` with its kind and price; none as a literal in a module. Names are labels
+   (`physics/labels.py`), settings are dials (`labels.dials()`): count dials, not names. A slow test is a structure not
+   yet seen. Details in `CONTRIBUTING.md` section 3 and the book's "How it is built".
+4. **Never change a statement to make it pass.** No weakened statement, hidden hypothesis, `sorry`, `admit`, `axiom` or
    `native_decide`. Every Lean file has a header saying what is shown and what is NOT shown, and a `Rests on:` line.
-4. **No measured values in the derived tree.** Measured and published values belong in `registry/established.json` and in
+5. **No measured values in the derived tree.** Measured and published values belong in `registry/established.json` and in
    the records that compare with them, never in `src/lean/Physics/` (`tools/check_forbidden.py` refuses them there).
    They are the checks the project did not write: the universe can be read but never deployed to (`HOW-IT-WAS-MADE.md`,
    "physics as code"), so a test against a measurement is never adjusted to pass; when they disagree, the code moves.
-5. **Every assumption gets a record.** A hypothesis or definition a theorem needs and that is not derived is a put-in:
+6. **Every assumption gets a record.** A hypothesis or definition a theorem needs and that is not derived is a put-in:
    give it a record with `status: put-in`, `origin` and a one-line `origin_note`. Every record carries `direction`.
-6. **Two trees.** Respect the import table above; `python3 tools/check_imports.py` checks it.
-7. **Quarantine.** A pull request from outside touches only `src/lean/Contrib/`, `registry/contrib/` (new records, one JSON
+7. **Two trees.** Respect the import table above; `python3 tools/check_imports.py` checks it.
+8. **Quarantine.** A pull request from outside touches only `src/lean/Contrib/`, `registry/contrib/` (new records, one JSON
    object a line, as in `registry/results/`) and its own run folder.
    Passing CI is necessary, not sufficient: promotion from `src/lean/Contrib/` into `src/lean/Physics/` or `src/lean/Reached/` is a separate
    maintainer commit after a hostile read, recorded in the registry.
-8. **Branches and ids.** Work on a branch, one per line of work. On a branch, new records use placeholder ids
+9. **Branches and ids.** Work on a branch, one per line of work. On a branch, new records use placeholder ids
    (`CRY-NEW-1`, `DRAFT-...`), checked with `python3 scripts/registry.py check --branch`; final ids are assigned at merge
    (`python3 scripts/registry.py next <rope>`). `main` only receives finished steps.
-9. **Run the gates.** `./tools/check.sh` (or `--no-build` plus a build of the modules you changed), and report the
+10. **Run the gates.** `./tools/check.sh` (or `--no-build` plus a build of the modules you changed), and report the
    exact results; never claim a check passed unless it was run after the last edit.
-10. **Commits.** Plain messages, no attribution trailers. Cite only files that are in the repository.
+11. **Commits.** Plain messages, no attribution trailers. Cite only files that are in the repository.
 
 Licences: code, scripts and Lean under Apache 2.0 (`LICENSE`); text and figures under CC BY 4.0 (`LICENSE-text`).

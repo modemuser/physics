@@ -45,6 +45,28 @@ comparison). Then say in the lab notes why it stays there.
 and in the registry (`status: put-in`), never hidden in a constant. A fit or a measured value may guide a run; it is
 never used inside the package to select anything.
 
+**Laws as tests.** Every law is a function of the package and every claim a test that fails if the claim fails; the
+whole suite runs in about five minutes (`python3 -m physics.tests.run_all` from `src/python`). A textbook law the code
+uses is either *borrowed* (not yet given by the structure) or *found* (a test shows it coming out). A module that uses a
+borrowed law declares it, `BORROWED_LAWS = ("law_...",)`, and is listed in that law's `used_by` in
+`src/python/physics/config.py`; `test_config` checks the two agree. A borrowed law is promoted to found only by a test.
+
+**One settings file, priced.** Every number the code uses that does not come out of the structure stands in
+`src/python/physics/config.py`, with its meaning, its kind (given, put in, reading, numerical, borrowed law, found law),
+the functions that use it, and its price: whole number, fraction, algebraic number, or measured real. A measured real
+carries the machine's number it is read as and the record where the gap is worked out. A number chosen with the target
+in view (a coupling solved from the value it is to give, a scale chosen after a curve met the data) counts as an input,
+like a measured value. No literal of physics inside a module: read it from the settings file.
+
+**Names are labels; settings are dials.** The code runs on the structure alone. The names of physics are labels,
+typed by level in `src/python/physics/labels.py` (a root, a grain, a nucleus, a reading): a label names an output and
+moves none. A dial is a setting that moves an output; `labels.dials()` finds them by nudging each setting and watching
+the outputs. Count dials as put-ins, not names. A new output worth naming gets a label there; a new setting must show up
+in `dials()` if it moves anything.
+
+**Speed as a probe.** A slow test is a question: a loop that rebuilds the same thing many times usually rebuilds a
+structure not yet seen. Build it once, name it, and say what it is.
+
 **A pull request is ready without Lean** when the package is coherent (one name for one thing, no duplicate
 definitions), every old test passes, the new tests pass, and the models it touches fit at least as well as on `main`.
 

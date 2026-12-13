@@ -19,7 +19,7 @@ from collections import Counter
 from types import ModuleType
 from typing import Callable, cast
 
-from . import registry, test_coupling, test_atom, test_born, test_boltzmann, test_config, test_established, test_feynman_kac, test_fermions, test_exchange, test_hydrogen, test_information, test_laws, test_light, test_light_kernel, test_light_nucleus, test_manybody, test_masses, test_nucleon_force, test_nucleus, test_plate, test_modem, test_observer, test_particles, test_paper, test_pipeline, test_screen, test_spin, test_thread, test_field, test_higgs, test_icosian, test_molecule, test_outliers, test_twobody, test_valence, test_vertices, test_slots, test_day_split, test_seesaws, test_few_body
+from . import registry, test_coupling, test_atom, test_born, test_boltzmann, test_config, test_established, test_feynman_kac, test_fermions, test_exchange, test_hydrogen, test_information, test_laws, test_light, test_light_kernel, test_light_nucleus, test_manybody, test_masses, test_nucleon_force, test_nucleus, test_plate, test_modem, test_observer, test_particles, test_paper, test_pipeline, test_screen, test_spin, test_thread, test_field, test_higgs, test_icosian, test_molecule, test_outliers, test_twobody, test_valence, test_vertices, test_slots, test_day_split, test_seesaws, test_few_body, test_sweep
 
 
 def _id(name: str) -> str:
@@ -95,6 +95,7 @@ def main() -> int:
     run_module(test_day_split, "day_split", results)
     run_module(test_seesaws, "seesaws", results)
     run_module(test_few_body, "few_body", results)
+    run_module(test_sweep, "sweep", results)
     run_module(test_config, "config", results)
     run_module(test_atom, "atom", results)
     run_module(test_thread, "thread", results)

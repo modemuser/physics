@@ -1,0 +1,11 @@
+s = 1/5  : min chi2   139.85 at kappa/w 38.9250; window length 0.0000
+s = 2/9  : min chi2    27.59 at kappa/w 39.1777; window length 0.0000
+s = 1/4  : min chi2     9.39 at kappa/w 39.5150; window length 0.0276
+s = 3/11 : min chi2    92.97 at kappa/w 39.8080; window length 0.0000
+s = 2/7  : min chi2   179.36 at kappa/w 39.9819; window length 0.0000
+s = 3/10 : min chi2   305.94 at kappa/w 40.1785; window length 0.0000
+chance survivors (per allowed s): 1.279
+s = 1/4, kappa/w = 79/2: chi2 9.51; nuclei {'d': 2.279, 't': 8.343, 'He-3': np.float64(7.751), 'He-4': np.float64(28.025)}
+s = 1/4, kappa/w = 4π²: chi2 10.10; nuclei {'d': 2.286, 't': 8.367, 'He-3': np.float64(7.775), 'He-4': np.float64(28.086)}
+s = 1/4, kappa/w = 118/3: chi2 27.09; nuclei {'d': 2.337, 't': 8.527, 'He-3': np.float64(7.933), 'He-4': np.float64(28.495)}
+s = 1/4, kappa/w = 4ℷ = 40: chi2 128.00; nuclei {'d': 2.11, 't': 7.809, 'He-3': np.float64(7.22), 'He-4': np.float64(26.651)}

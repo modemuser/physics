@@ -1,0 +1,4 @@
+A = 2: 26 points in 2 s
+A = 3: 26 points in 27 s
+A = 4: 26 points in 51 s
+written sims/run2393/curves.json

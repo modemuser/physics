@@ -234,6 +234,15 @@ def test_the_proton_is_a_ball_over_the_ten_slots() -> None:
     assert N.ball_hits(105.6583755 / me, 2e-5) == [] and N.ball_hits(139.57039 / me, 2e-5) == []
 
 
+def test_the_strong_reads_a_third_of_a_day() -> None:
+    """alpha_s = 1/ℷ = 3 alpha_W = 1/10 at the machine (CRY-NEW-182)"""
+    from fractions import Fraction
+    from physics.machine.tick import THIRD, DAY
+    from physics.modem import projection as P
+    assert THIRD == 10 and 3 * THIRD == DAY
+    assert P.strong_coupling() == Fraction(1, THIRD) == 3 * P.weak_coupling()
+
+
 def test_the_strong_running_is_straight_on_the_mercator() -> None:
     """1/alpha_s runs by b0/(2 pi) per e-fold, b0 = 11 - 2 n_f/3 for colour 3; up and back down returns; each threshold
     bends the line by 2/(3 2 pi) per e-fold (run 2392)"""

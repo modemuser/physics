@@ -40,7 +40,7 @@ Marks: ■ proven, ▣ computed, ▤ by-hand, ◆ adopted, ◇ put-in, ○ open,
 | [Spine chapter: Quantum mechanics: the walk](#sp_13) | 53 | 110 | 2 |  |  | 5 |  |  |  |  | 170 | 3 |
 | [Spine chapter: Electromagnetism and light](#sp_14) | 9 | 24 | 2 |  |  | 1 |  |  |  |  | 36 | 2 |
 | [Spine chapter: Gravitation](#sp_15) | 75 | 139 | 10 |  |  | 6 |  | 1 |  |  | 231 | 13 |
-| [Spine chapter: Atomic and nuclear physics](#sp_16) | 2 | 215 | 2 |  |  | 3 |  | 1 | 1 |  | 224 | 4 |
+| [Spine chapter: Atomic and nuclear physics](#sp_16) | 2 | 216 | 2 |  | 1 | 3 |  | 1 | 1 |  | 226 | 4 |
 | [Spine chapter: Particle physics: the masses](#sp_17) | 27 | 119 |  |  | 1 | 5 |  | 4 | 1 |  | 157 |  |
 | [Spine chapter: Thermodynamics](#sp_18) | 12 | 17 | 3 |  |  |  |  |  |  |  | 32 |  |
 | [Spine chapter: Cosmology: the world as a whole](#sp_19) | 4 | 13 | 3 |  |  |  |  |  | 1 |  | 21 | 2 |
@@ -67,7 +67,7 @@ Marks: ■ proven, ▣ computed, ▤ by-hand, ◆ adopted, ◇ put-in, ○ open,
 | [What is put in: E8, the order of nodes, the tower's readings](#putin) | 3 | 4 |  | 2 | 32 | 4 | 59 |  |  | 3 | 107 | 3 |
 | [Pictures, in his words](#pictures) | 2 | 3 |  |  |  | 12 |  |  |  |  | 17 |  |
 
-Worked cases in all: 193 of 2026 results.
+Worked cases in all: 193 of 2027 results.
 
 ## Headlines
 
@@ -2000,10 +2000,12 @@ An established result is a published or measured result about objects the framew
 
 ## What the model takes on trust beyond P1 to P4
 
-**Ours: 49 questions** (49 records). **From established science: 44 questions** (44 records). **Only named: 1 questions** (1 records). Put in and adopted are both inputs; the difference is only who decided (put in: nobody chose it on purpose; adopted: we said yes). Ours has to stand against established science. What is forced is not here at all: it is proven from the rest and sits in the rope sections below. Folded away: 0 housekeeping records (older wordings of P1 to P4, duplicates, project decisions, the net's own numbers). 3 not sorted yet (no origin).
+**Ours: 50 questions** (50 records). **From established science: 44 questions** (44 records). **Only named: 1 questions** (1 records). Put in and adopted are both inputs; the difference is only who decided (put in: nobody chose it on purpose; adopted: we said yes). Ours has to stand against established science. What is forced is not here at all: it is proven from the rest and sits in the rope sections below. Folded away: 0 housekeeping records (older wordings of P1 to P4, duplicates, project decisions, the net's own numbers). 3 not sorted yet (no origin).
 
 ### Ours: the framework's own inputs
 
+- *CRY-NEW-182*
+  - `CRY-NEW-182` (put in, extra) A working assumption: the strong coupling's machine value is a third of a day, 1/alpha_s = ℷ = ℸ/3 = 10 (three times the weak's 1/ℸ); the day's drift does not show the third (colour carriers take 0.6 of its square, leptons 0.4, gluons none). 
 - *CRY-026*
   - `CRY-026` (put in, tower) E8 and the order of its nodes. Our tower; E8 lifted from our hold on 26 Nov; used as the machine from 28 Nov.
 - *CRY-027*
@@ -4479,6 +4481,8 @@ b-Gb against the chart by region (mean, signed): N or Z = 50 2.70 (+2.70) -> 2.2
 - ▣ `CRY-NEW-178` **In the machine the proton and the electron are mirror roots of equal weight (own day 15 each, the neutron too): the machine's m_p/m_e is 1, and the 1836 is binding, a scale reached by running (the modem's), not a ratio of root weights.** Computed (run 2391; matter.seesaws proton/electron/neutron on slot {0, 1}; few_body._own). proton (1, 2, 2, 3, 3, 3, 2, 1), electron its negative; sum of day bits squared 15, 15, 15. — runs 2391 *Open: The proton's mass as the scale where the strong coupling, run through the modem from a machine value, becomes strong; whether that gives 6 pi^5 or the measured 1836.15267.*
 - ▣ `CRY-NEW-179` **The strong coupling run on the modem's Mercator (one loop, quark thresholds) from the hinge reaches alpha_s = 1 at a third of the nucleon when 1/alpha_s(E_h) = 9.20 (measured alpha_s(M_Z) gives 9.33 and 0.29 GeV); the weak's 1/ℸ at the hinge does not serve (strong only at 1.5e-7 GeV); no machine number for alpha_s found.** Computed (run 2392; modem.screening.strong_inverse_coupling, test in test_modem; inputs measured as guides in the run folder: alpha_s(M_Z), quark masses, m_N; E_h = 197 m_N put in). A: 1/alpha_s(E_h) = 9.3303, alpha_s = 1 at 0.2864 GeV, Lambda_3 = 0.1425 GeV. B: 1/alpha_s(E_h) = 30 gives alpha_s(M_Z) = 0.034. C: alpha_s = 1 at m_N/3 needs 1/alpha_s(E_h) = 9.2034 (alpha_s(M_Z) = 0.1198). — runs 2392 *Open: A machine number for alpha_s at the hinge (about 1/9.2 to 1/9.3; 28/3 is 0.03 per cent from the measured run, below the one loop's accuracy and with E_h put in: a guide only). E_h is in nucleon units, so this is consistency, not m_p; m_p/m_e needs the electron against the hinge as well.*
 - ○ `CRY-NEW-180` **Question: is the strong coupling's machine value ℸ/3 = 10? Not at the hinge (10 sigma); 1/alpha_s = 10 falls at 337 GeV (about 2 m_t), 1/alpha_W = 30 at 208 GeV, 1.62 apart; a third of the day is in the code as |b_rest|^2 = 10 of |b|^2 = 30.** Computed (run 2392 follow-up; modem.screening.strong_inverse_coupling, one loop; alpha_s(M_Z), sin^2 theta_W, alpha(M_Z) measured, as guides). 1/alpha_s = 10 at 337 GeV (318 to 357); 1/alpha_W = 30 at 208 GeV, 1/alpha_s = 9.46 there; alpha_s = 3 alpha_W at 368 GeV. — runs 2392 *Open: Whether the strong and the weak read their machine values (ℸ/3 and 1/ℸ) at two places of the modem, and what sets the second; whether the day's third outside the weak and hypercharge part (b_rest, |b_rest|^2 = 10) is the strong's share.*
+- ▣ `CRY-NEW-181` **Pin and sweep of the light nuclei: from curves tabulated once (80 s; matter.sweep), at 1 per cent model errors (He-3 3) the nuclei want s = 0.240 and kappa/w = 39.39 (chi2 0.49); no allow-list pair survives (chance 1.3): s = 1/4 sits at the 95 per cent edge with kappa/w = 39.5, 4 pi^2 and 79/2 just out.** Computed (run 2393; matter.sweep, tests/test_sweep; few_body curves for A = 2, 3, 4, x in [0.60, 1.10]). Spline = direct solve to 1e-6. Region chi2 <= 9.49: s 0.230 to 0.250, kappa/w 39.21 to 39.57. Allowed s: 1/5, 2/9, 1/4, 3/11, 2/7, 3/10; only 1/4 comes near (chi2 9.39). — runs 2393 *Open: The model's own errors (He-3's light at the unit, the box) must shrink before the sweep can pick w; s wants 0.24, between 2/9 and 1/4.*
+- ◇ `CRY-NEW-182` **A working assumption: the strong coupling's machine value is a third of a day, 1/alpha_s = ℷ = ℸ/3 = 10 (three times the weak's 1/ℸ); the day's drift does not show the third (colour carriers take 0.6 of its square, leptons 0.4, gluons none).** Built (run 2394): machine.tick.THIRD = 10, modem.projection.strong_coupling() = 1/10 = 3 weak_coupling(); test in test_modem. Computed: sum over roots of f^2 = 1800 = 60 x 30; colour carriers 1080, leptons 720, gluons, W and ring roots 0. — runs 2394 *Open: Where in the machine the third of a day sits; the place on the modem where the strong reads its value (337 GeV in the measured running).*
 
 <a id="sp_17"></a>
 ## Spine chapter: Particle physics: the masses

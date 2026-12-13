@@ -117,6 +117,15 @@ def weak_coupling(day: int | None = None) -> Fraction:
     return Fraction(1, day)
 
 
+def strong_coupling(day: int | None = None) -> Fraction:
+    """alpha_s = 1/ℷ = 3/day: the strong coupling's machine value, a third of a day (ℷ = machine.tick.THIRD = 10), three
+    times the weak's 1/day. A working assumption (13 Dec, CRY-NEW-182), not derived; the modem reads it at its own place
+    (1/alpha_s = 10 at 337 GeV in the measured running, CRY-NEW-180), which is open."""
+    if day is None:
+        from physics.machine.tick import DAY as day
+    return Fraction(3, day)
+
+
 def body(day: int | None = None) -> int:
     """the body ℶ = 4ℸ: four frames, one a day, 4 x 30 = 120 (machine.tick.BODY at the day ℸ = DAY)"""
     if day is None:

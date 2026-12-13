@@ -1,0 +1,7 @@
+T1 A=2 x=0.9131: spline 0.073626 direct 0.073626
+T1 A=3 x=0.7653: spline 0.271095 direct 0.271095
+T1 A=4 x=0.7653: spline 0.928038 direct 0.928038
+S1 best: s = 0.2398, kappa/w = 39.3875, chi2 = 0.490;  nuclei {'d': 2.224231602704427, 't': 8.459134837889984, 'He-3': np.float64(7.86608557470047), 'He-4': np.float64(28.321890787751254)}
+S2 region: s 0.2298 to 0.2500, kappa/w 39.2100 to 39.5700, area 0.00418
+S3 allow-list: 6 s values x 143 kappa/w values; chance survivors 11.97; survivors 0:
+S4 s = 1/4: best kappa/w 39.5150, chi2 9.389

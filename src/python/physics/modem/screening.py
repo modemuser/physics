@@ -90,3 +90,29 @@ def lepton_places(delta: float) -> tuple[float, float, float]:
     from physics.modem.projection import koide_sqrt_masses
     r = sorted(x * x for x in koide_sqrt_masses(delta))
     return tuple(math.log(m / r[0]) for m in r)
+
+
+def place_for_screening(target: float, energy: float, weight: float, alpha0: float,
+                        fixed: Iterable[tuple[float, float]] = (), lo: float = 1e-4, hi: float = 1e3) -> float:
+    """the mass m at which pairs of total weight N_c Q^2 = weight, together with the fixed pairs (mass, weight), screen
+    Delta alpha = target at sqrt(s) = energy: the modem read in reverse (run 2376)"""
+    s = energy * energy
+    fixed = list(fixed)
+    f = lambda m: pair_screening(s, m, weight, alpha0) + sum(pair_screening(s, mm, w, alpha0) for mm, w in fixed) - target
+    a, b = math.log(lo), math.log(hi)
+    assert f(math.exp(a)) > 0 > f(math.exp(b))
+    for _ in range(200):
+        m = (a + b) / 2
+        if f(math.exp(m)) > 0:
+            a = m
+        else:
+            b = m
+    return math.exp((a + b) / 2)
+
+
+def scalar_pair_screening(s: float, mass: float, charge2: float, alpha0: float) -> float:
+    """Delta alpha of a charged scalar pair (one loop), far above it (alpha/3pi) Q^2 (1/4)(ln(s/m^2) - 8/3); full form
+    (alpha/12pi) Q^2 [ -8/3 + 4 r ... ] approximated here by its far form (valid for m^2 << s)"""
+    if s <= 4 * mass * mass:
+        return 0.0
+    return alpha0 / (3 * math.pi) * charge2 * 0.25 * (math.log(s / (mass * mass)) - 8.0 / 3)

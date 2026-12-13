@@ -198,6 +198,17 @@ def test_the_screenings_weights_and_the_leptons_places() -> None:
     assert abs(L[1] - math.log(0.1056584 / 0.000510999)) < 2e-4 and abs(L[2] - L[1] - math.log(1.77686 / 0.1056584)) < 2e-4
 
 
+def test_the_hadrons_screening_read_backwards() -> None:
+    """run 2376: the hadrons' screening at M_Z (0.0276, data, passed in here) read backwards with the quark weights
+    counted on the roots (sum N_c Q^2 = 11/3): all five quarks screen from one place 307 MeV, near m_N/3 = 313 MeV (which
+    screens 0.02749); with c and b at 1.5 and 4.8 GeV the light three screen from 67 MeV (m_pi/2 = 70)"""
+    from physics.modem import screening as S
+    a0, MZ = 1 / 137.035999, 91.1876
+    assert abs(S.place_for_screening(0.0276, MZ, 11 / 3, a0) - 0.307) < 0.001
+    assert abs(S.place_for_screening(0.0276, MZ, 2.0, a0, fixed=[(1.5, 4 / 3), (4.8, 1 / 3)]) - 0.067) < 0.001
+    assert abs(S.pair_screening(MZ ** 2, 0.93892 / 3, 11 / 3, a0) - 0.02749) < 2e-5
+
+
 if __name__ == "__main__":
     for name, f in list(globals().items()):
         if name.startswith("test_") and callable(f):

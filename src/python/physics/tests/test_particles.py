@@ -178,7 +178,7 @@ def test_the_nucleons_own_light() -> None:
 
 def test_the_down_up_step_in_the_machine() -> None:
     """run 2382: under the standing doublets, at ring mode k = 0 the electron and the down quark (three colours) share one
-    mass and the up quark (three colours) is massless; the neutron step read on the structure is 3 m_e - light/(3 sqrt2)"""
+    mass and the up quark (three colours) is massless; one quark changes, so the step is m_e - light/(3 sqrt2)"""
     import math
     import numpy as np
     from physics.particles import masses as M, hadrons as H
@@ -187,7 +187,7 @@ def test_the_down_up_step_in_the_machine() -> None:
     at0 = lambda D, key: sorted(round(m.m, 9) for m in M.masses_by_mode(D, *tabs[key]) if m.k_left == 0 and m.k_right == 0)
     e, d, u = at0(Dd, "e|L"), at0(Dd, "d|Qd"), at0(Du, "u|Qu")
     assert len(e) == 1 and d == e * 3 and len(u) == 3 and max(u) < 1e-9
-    assert abs(H.neutron_proton_step(1.0, 1.0) - (3 - 1 / (3 * math.sqrt(2)))) < 1e-12
+    assert abs(H.neutron_proton_step(1.0, 1.0) - (1 - 1 / (3 * math.sqrt(2)))) < 1e-12  # one quark changes (CRY-NEW-171)
 
 
 if __name__ == "__main__":

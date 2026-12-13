@@ -23,3 +23,7 @@ the unit from the Compton count, m_e from 6 pi^5. Readings, not derived: one ele
 nucleon's quarks sit in the k = 0 mode, u = 6 hbar/(m c), alpha_em as config has it (not yet through the modem).
 Per the working rule of 13 Dec, the 2.3 per cent is not read as a failure: the light and the step are seen through the
 modem, which is not applied here.
+
+## Withdrawn in part (13 Dec, hostile read, sims/run2382/hostile-read.md; CRY-NEW-171)
+The factor of three colours is wrong: one u becomes one d, so the quark part is one step, m_d - m_u = m_e, and the
+reading gives m_e - light = 0.511 - 0.269 = 0.242 MeV against 1.293: failed. The k = 0 table stands.

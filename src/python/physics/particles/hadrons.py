@@ -83,13 +83,13 @@ def own_light_by_roots(*flavours: Flavour) -> float:
     return float(sum(a.charge * b.charge / math.sqrt(4 - 2 * inner(a.root, b.root)) for a, b in combinations(qs, 2)))
 
 
-def neutron_proton_step(electron: float, light_unit: float, colours: int = 3) -> float:
-    """m_n - m_p read on the structure (run 2382): the quark part is the down-up step of the machine's ring mode k = 0
-    (masses.mass_tables under the standing doublets: m_u = 0, m_d = m_e there), one electron per colour; minus the light
-    part, the difference of own_light_by_roots between proton and neutron, 1/(3 sqrt2), in units light_unit =
-    alpha hbar c / u.  m_n - m_p = colours * electron - light_unit / (3 sqrt2). The factor `colours` is a reading (formed
-    after the split of run 2381 gave 3.06 electrons), not derived."""
-    return colours * electron - light_unit * (own_light_by_roots(*UP_UP_DOWN) - own_light_by_roots(*UP_DOWN_DOWN))
+def neutron_proton_step(quark_step: float, light_unit: float) -> float:
+    """m_n - m_p = (m_d - m_u) - light: one quark changes, u -> d, so the quark part is one down-up step (not one per
+    colour: run 2382's factor 3 counted the three colour copies of one quark as three quarks and is withdrawn, CRY-NEW-171);
+    the light part is the difference of own_light_by_roots between proton and neutron, 1/(3 sqrt2), in units
+    light_unit = alpha hbar c / u. Under the standing doublets at ring mode k = 0, m_u = 0 and m_d = m_e (run 2382), which
+    gives m_e - light: 0.242 MeV against 1.293 measured, a failed reading."""
+    return quark_step - light_unit * (own_light_by_roots(*UP_UP_DOWN) - own_light_by_roots(*UP_DOWN_DOWN))
 
 
 UP_UP_DOWN = (UP, UP, DOWN)

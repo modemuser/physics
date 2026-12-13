@@ -116,3 +116,22 @@ def scalar_pair_screening(s: float, mass: float, charge2: float, alpha0: float) 
     if s <= 4 * mass * mass:
         return 0.0
     return alpha0 / (3 * math.pi) * charge2 * 0.25 * (math.log(s / (mass * mass)) - 8.0 / 3)
+
+
+def strong_inverse_coupling(energy: float, from_energy: float, inverse_alpha0: float,
+                            thresholds: Iterable[float], colours: int = 3, light: int = 3) -> float:
+    """1/alpha_s at energy, run at one loop from 1/alpha_s(from_energy) = inverse_alpha0 (run 2392).
+
+    d(1/alpha_s)/d ln mu = b0/(2 pi), b0 = 11 N_c/3 - 2 n_f/3, with n_f the number of quark masses in thresholds below
+    the scale (one step at each) plus the light quarks always on (light: u, d, s by default). On the modem ln mu is the Mercator distance, so 1/alpha_s is a straight line on it,
+    bent at each quark's place. Masses are arguments: nothing measured is held here.
+    """
+    marks = sorted(set(thresholds))
+    lo, hi = sorted((from_energy, energy))
+    points = [lo] + [m for m in marks if lo < m < hi] + [hi]
+    inv = 0.0
+    for a, b in zip(points, points[1:]):
+        nf = light + sum(1 for m in marks if m <= a)
+        b0 = 11 * colours / 3 - 2 * nf / 3
+        inv += b0 / (2 * math.pi) * math.log(b / a)
+    return inverse_alpha0 + (inv if energy > from_energy else -inv)

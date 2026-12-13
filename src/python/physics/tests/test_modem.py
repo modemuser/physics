@@ -234,6 +234,19 @@ def test_the_proton_is_a_ball_over_the_ten_slots() -> None:
     assert N.ball_hits(105.6583755 / me, 2e-5) == [] and N.ball_hits(139.57039 / me, 2e-5) == []
 
 
+def test_the_strong_running_is_straight_on_the_mercator() -> None:
+    """1/alpha_s runs by b0/(2 pi) per e-fold, b0 = 11 - 2 n_f/3 for colour 3; up and back down returns; each threshold
+    bends the line by 2/(3 2 pi) per e-fold (run 2392)"""
+    import math
+    from physics.modem import screening as Sc
+    assert abs(Sc.strong_inverse_coupling(math.e, 1.0, 5.0, [], light=0) - (5 + 11 / (2 * math.pi))) < 1e-12
+    assert abs(Sc.strong_inverse_coupling(math.e, 1.0, 5.0, []) - (5 + 9 / (2 * math.pi))) < 1e-12   # u, d, s on
+    assert abs(Sc.strong_inverse_coupling(math.e, 1.0, 5.0, [0.5, 0.7]) - (5 + (9 - 4 / 3) / (2 * math.pi))) < 1e-12
+    up = Sc.strong_inverse_coupling(100.0, 0.3, 2.0, [1.27, 4.18])
+    assert abs(Sc.strong_inverse_coupling(0.3, 100.0, up, [1.27, 4.18]) - 2.0) < 1e-12
+
+
+
 if __name__ == "__main__":
     for name, f in list(globals().items()):
         if name.startswith("test_") and callable(f):

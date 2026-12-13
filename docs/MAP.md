@@ -40,7 +40,7 @@ Marks: ■ proven, ▣ computed, ▤ by-hand, ◆ adopted, ◇ put-in, ○ open,
 | [Spine chapter: Quantum mechanics: the walk](#sp_13) | 53 | 110 | 2 |  |  | 5 |  |  |  |  | 170 | 3 |
 | [Spine chapter: Electromagnetism and light](#sp_14) | 9 | 24 | 2 |  |  | 1 |  |  |  |  | 36 | 2 |
 | [Spine chapter: Gravitation](#sp_15) | 75 | 139 | 10 |  |  | 6 |  | 1 |  |  | 231 | 13 |
-| [Spine chapter: Atomic and nuclear physics](#sp_16) | 2 | 214 | 2 |  |  | 2 |  | 1 | 1 |  | 222 | 4 |
+| [Spine chapter: Atomic and nuclear physics](#sp_16) | 2 | 215 | 2 |  |  | 2 |  | 1 | 1 |  | 223 | 4 |
 | [Spine chapter: Particle physics: the masses](#sp_17) | 27 | 119 |  |  | 1 | 5 |  | 4 | 1 |  | 157 |  |
 | [Spine chapter: Thermodynamics](#sp_18) | 12 | 17 | 3 |  |  |  |  |  |  |  | 32 |  |
 | [Spine chapter: Cosmology: the world as a whole](#sp_19) | 4 | 13 | 3 |  |  |  |  |  | 1 |  | 21 | 2 |
@@ -67,7 +67,7 @@ Marks: ■ proven, ▣ computed, ▤ by-hand, ◆ adopted, ◇ put-in, ○ open,
 | [What is put in: E8, the order of nodes, the tower's readings](#putin) | 3 | 4 |  | 2 | 32 | 4 | 59 |  |  | 3 | 107 | 3 |
 | [Pictures, in his words](#pictures) | 2 | 3 |  |  |  | 12 |  |  |  |  | 17 |  |
 
-Worked cases in all: 193 of 2025 results.
+Worked cases in all: 193 of 2026 results.
 
 ## Headlines
 
@@ -4477,6 +4477,7 @@ b-Gb against the chart by region (mean, signed): N or Z = 50 2.70 (+2.70) -> 2.2
 - ▣ `CRY-NEW-176` **x_d is the pull's unit w in units of kappa, which only the deuteron measures alone; with s = 1/4 all four light nuclei hang on w: at w = kappa/36 (x_d = 1) they are 39 to 68 per cent over-bound, at kappa/40 5 to 8 per cent under; the data want w = kappa/39.37 = 0.795 MeV.** Computed (run 2389; few_body, seesaws.ground_pull; kappa = m c^2/ℸ; light included). x_A = pull_A w/kappa, pull_A = ℸ(1 - s) + s X_A (X_2 = 54, X_3 = X_4 = 30.524). s = 1/4, w = kappa/36: d 3.732, t 12.789, He-3 12.170, He-4 39.334 MeV; w = kappa/40: d 2.110, t 7.809, He-3 7.220, He-4 26.651 MeV. — runs 2389 *Open: The pull's unit w = kappa/39.37 from the structure (a guide formed after the number: (m_n - m_p)/phi = 0.7993 MeV, 0.5 per cent; w is the w root of the proton-neutron step).*
 - ✗ `CRY-NEW-177` **The pull's unit as the neutron step through phi fails: w = (m_n - m_p)/phi = kappa/39.155 over-binds d +7.9%, t +2.9%, He-3 +5.4%, He-4 +2.5%; the deuteron near threshold amplifies w about fifteen-fold, so the nuclei pin w to about 0.1 per cent and a 0.5 per cent match is not enough.** Computed (run 2390; s = 1/4, kappa = m c^2/ℸ, light included, nothing fitted; m_n - m_p measured). d 2.400, t 8.726, He-3 8.131, He-4 29.006 MeV. — runs 2390 *Open: The pull's unit w = kappa/39.37 from the structure.*
 - ▣ `CRY-NEW-178` **In the machine the proton and the electron are mirror roots of equal weight (own day 15 each, the neutron too): the machine's m_p/m_e is 1, and the 1836 is binding, a scale reached by running (the modem's), not a ratio of root weights.** Computed (run 2391; matter.seesaws proton/electron/neutron on slot {0, 1}; few_body._own). proton (1, 2, 2, 3, 3, 3, 2, 1), electron its negative; sum of day bits squared 15, 15, 15. — runs 2391 *Open: The proton's mass as the scale where the strong coupling, run through the modem from a machine value, becomes strong; whether that gives 6 pi^5 or the measured 1836.15267.*
+- ▣ `CRY-NEW-179` **The strong coupling run on the modem's Mercator (one loop, quark thresholds) from the hinge reaches alpha_s = 1 at a third of the nucleon when 1/alpha_s(E_h) = 9.20 (measured alpha_s(M_Z) gives 9.33 and 0.29 GeV); the weak's 1/ℸ at the hinge does not serve (strong only at 1.5e-7 GeV); no machine number for alpha_s found.** Computed (run 2392; modem.screening.strong_inverse_coupling, test in test_modem; inputs measured as guides in the run folder: alpha_s(M_Z), quark masses, m_N; E_h = 197 m_N put in). A: 1/alpha_s(E_h) = 9.3303, alpha_s = 1 at 0.2864 GeV, Lambda_3 = 0.1425 GeV. B: 1/alpha_s(E_h) = 30 gives alpha_s(M_Z) = 0.034. C: alpha_s = 1 at m_N/3 needs 1/alpha_s(E_h) = 9.2034 (alpha_s(M_Z) = 0.1198). — runs 2392 *Open: A machine number for alpha_s at the hinge (about 1/9.2 to 1/9.3; 28/3 is 0.03 per cent from the measured run, below the one loop's accuracy and with E_h put in: a guide only). E_h is in nucleon units, so this is consistency, not m_p; m_p/m_e needs the electron against the hinge as well.*
 
 <a id="sp_17"></a>
 ## Spine chapter: Particle physics: the masses

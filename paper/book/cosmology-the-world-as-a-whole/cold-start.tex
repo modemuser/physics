@@ -8,7 +8,7 @@ Suppose the share of ticks that carry a bit grows as
 
 The share is then a logistic curve, and through the projection of the modem the whole history is one height that rises at constant speed:
 
-\[\omega(t) = \frac{1}{1 + e^{-ct}}, \qquad u = \tanh\frac{ct}{2}, \qquad \varphi = \frac{ct}{2}, \qquad N = e^{-ct}, \qquad \psi^2 = (2\omega)^2 .\]
+\[\omega(t) = \frac{1}{1 + e^{-ct}}, \qquad u = \tanh\frac{ct}{2}, \qquad \eta = \frac{ct}{2}, \qquad N = e^{-ct}, \qquad \psi^2 = (2\omega)^2 .\]
 
 With own time $d\tau = N\,dt$ and lengths read by the ruler $\psi^2$, the own time left is $1/c$, and the rate of growth of lengths $H$ obeys
 
@@ -19,12 +19,12 @@ at every time. These identities are theorems in Lean \mk{CRY-1383}.
 The start, with every tick empty, is the coldest state on the counted side: the crowd temperature, the inverse temperature $1/T_c = \ln(\alpha/\omega)$ of the ticks at a place, runs to $+\infty$ there \mk{CRY-1382}. It is not the temperature of radiation. For an observer the start is hot and dense, through the ruler and not through the clock: the redshift of light from an early time is the ratio of rulers, so the temperature of radiation goes as one over the ruler and $T = T_0(1 + z)$ holds of itself (by hand and computed) \mk{CRY-1398, CRY-1570}. What fails is the match with the measured history. The ratio $(dH/d\tau)/H^2$ is $+\tfrac12$ where a decelerating early universe needs a negative value; no reading of time and length that we tried gives a history that slows down and then speeds up; and the helium made comes out near $2\times10^{-8}$ by mass against the measured $0.245$ \mk{CRY-1410, CRY-1570}. The law, its constant $c$ and the statement that now is near $\omega = \tfrac12$ are assumed, not derived, and the whole as a history of the world is a reading. The rest of the section gives the structure, the reading and the failures in turn.
 
 \paragraph{The structure: a logistic share through the map}
-The map at the modem takes a pair of shares to $u = \omega - \alpha$, the height $\varphi$ with $u = \tanh\varphi$, the clock $N = \alpha/\omega = e^{-2\varphi}$ and the ruler $\psi^2 = (2\omega)^2 = (1 + u)^2$. Put the logistic share into it and every quantity is elementary \mk{CRY-1383, CRY-1403}:
+The map at the modem takes a pair of shares to $u = \omega - \alpha$, the height $\eta$ with $u = \tanh\eta$, the clock $N = \alpha/\omega = e^{-2\eta}$ and the ruler $\psi^2 = (2\omega)^2 = (1 + u)^2$. Put the logistic share into it and every quantity is elementary \mk{CRY-1383, CRY-1403}:
 
 \begin{center}\begin{tabular}{lp{0.5\linewidth}l}\hline
 quantity & on the cold start & at $t \to -\infty$, $0$, $+\infty$ \\ \hline
 share with a bit & $\omega = 1/(1 + e^{-ct})$ & $0,\ \tfrac12,\ 1$ \\
-height & $\varphi = ct/2$ & rises by the same amount every tick \\
+height & $\eta = ct/2$ & rises by the same amount every tick \\
 clock & $N = e^{-ct}$ & $\infty,\ 1,\ 0$ \\
 ruler & $\psi^2 = 4e^{2ct}/(1 + e^{ct})^2$ & $0,\ 1,\ 4$ \\
 own time & $\tau = (1 - e^{-ct})/c$ & infinite own past; $1/c$ left \\
@@ -33,16 +33,16 @@ growth of lengths & $H = \dfrac{1}{\psi^2}\dfrac{d\psi^2}{d\tau} = 2c\,\omega$ &
 
 and $dH/d\tau = \tfrac12 H^2$: the growth rate itself rises for ever. In Lean the logistic function is shown to satisfy the law; that it is the only solution is not stated \mk{CRY-1383}. Rounding the ruler to whole places adds steps and leaves the ratio at $+\tfrac12$ (computed) \mk{CRY-1458}.
 
-The law is the same statement as a height that grows at constant speed, since $d\varphi = d\omega/(2\alpha\omega)$:
+The law is the same statement as a height that grows at constant speed, since $d\eta = d\omega/(2\alpha\omega)$:
 
-\[\frac{d\omega}{dt} = c\,\alpha\,\omega \iff \frac{d\varphi}{dt} = \frac{c}{2} .\]
+\[\frac{d\omega}{dt} = c\,\alpha\,\omega \iff \frac{d\eta}{dt} = \frac{c}{2} .\]
 
 It differs from an angle that grows at that rate, which would be $d\omega/dt = c\,(\alpha\omega)^{3/2}$ \mk{CRY-1404}. A rule in which a bit marks an empty tick when the two meet gives the logistic share, to a root mean square of $0.002$ to $0.008$ on the sets tried, with a rate at 76 to 96 per cent of the mean-field value; the marking that is never undone is assumed in the rule, so this restates the kinetics of mass action and does not derive the law \mk{CRY-1457}. The stack of frames does not supply it: over a day 106 roots move up, 106 down and 28 stay, with no net drift \mk{CRY-1404}.
 
 \paragraph{The reading: cold on the counted side, hot through the ruler}
 We read $t$ as the count of ticks, $d\tau = N\,dt$ as an observer's own time and $\psi^2$ as length, as in the section on the map at the modem.
 
-On the counted side the start is the coldest state there is. The crowd temperature of the ticks at a place is $1/T_c = \ln(\alpha/\omega) = \ln N = -2\varphi$: positive below $\omega = \tfrac12$, nought at it, negative above (a theorem in Lean) \mk{CRY-1382}. So $T_c$ runs from $+0$ at the start, through infinity at equal shares, to $-0$ at the end. This is not the temperature of radiation.
+On the counted side the start is the coldest state there is. The crowd temperature of the ticks at a place is $1/T_c = \ln(\alpha/\omega) = \ln N = -2\eta$: positive below $\omega = \tfrac12$, nought at it, negative above (a theorem in Lean) \mk{CRY-1382}. So $T_c$ runs from $+0$ at the start, through infinity at equal shares, to $-0$ at the end. This is not the temperature of radiation.
 
 For an observer the sign is the other way. In a static field a redshift is a ratio of clocks; on the cold start the clock ratio alone would shift light to the blue. The redshift of light from an early time is the ratio of rulers,
 

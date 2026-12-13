@@ -1,24 +1,24 @@
 \section{The map at the modem: two counts as a latitude, a rapidity, a clock rate and a ruler}\label{the-hinge}
 
-This section gives the second equation of the modem, the projection. A root of affine $E_8$ has exactly two counts, and from them we build a step of one tick of time and a velocity across. Measured with the three forms the series of storeys offers, the step is a line, a hyperbola or a circle, and the three meet in one relation, $u = \sin\theta = \tanh\varphi$: Mercator's map, with a latitude, a rapidity and a velocity in units of light's. On the same step stand a clock and a ruler, which turn out to be one rule. The map runs both ways, so that each coordinate fixes the pair of shares, and this is what makes the projection a part of a modem. We state the structure, which is identities of two positive numbers adding to one and is in Lean; then the reading that the clock and the ruler are what a clock and a ruler measure; then what stays open.
+This section gives the second equation of the modem, the projection. A root of affine $E_8$ has exactly two counts, and from them we build a step of one tick of time and a velocity across. Measured with the three forms the series of storeys offers, the step is a line, a hyperbola or a circle, and the three meet in one relation, $u = \sin\theta = \tanh\eta$: Mercator's map, with a latitude, a rapidity and a velocity in units of light's. On the same step stand a clock and a ruler, which turn out to be one rule. The map runs both ways, so that each coordinate fixes the pair of shares, and this is what makes the projection a part of a modem. We state the structure, which is identities of two positive numbers adding to one and is in Lean; then the reading that the clock and the ruler are what a clock and a ruler measure; then what stays open.
 
-The vocabulary is short. The \emph{step} is the vector $(1, u)$, one tick of time and $u = \omega - \alpha$ across, with \emph{null components} $1 - u = 2\alpha$ and $1 + u = 2\omega$. The \emph{latitude} is the angle $\theta$ with $\sin\theta = u$, the angle of the point $(2\sqrt{\alpha\omega},\ \omega - \alpha)$ of the unit circle. The \emph{rapidity}, also called the height, is $\varphi = \tfrac12\ln(\omega/\alpha)$ with $\tanh\varphi = u$. The \emph{clock} is $N = \alpha/\omega$, the ratio of the step's null components, and the \emph{ruler} is $\psi^2 = (2\omega)^2$, the square of one of them. The \emph{half angle} $\lambda$ has $(\sqrt\alpha, \sqrt\omega) = (\cos\lambda, \sin\lambda)$, so that $\theta = 2\lambda - \pi/2$.
+The vocabulary is short. The \emph{step} is the vector $(1, u)$, one tick of time and $u = \omega - \alpha$ across, with \emph{null components} $1 - u = 2\alpha$ and $1 + u = 2\omega$. The \emph{latitude} is the angle $\theta$ with $\sin\theta = u$, the angle of the point $(2\sqrt{\alpha\omega},\ \omega - \alpha)$ of the unit circle. The \emph{rapidity}, also called the height, is $\eta = \tfrac12\ln(\omega/\alpha)$ with $\tanh\eta = u$. The \emph{clock} is $N = \alpha/\omega$, the ratio of the step's null components, and the \emph{ruler} is $\psi^2 = (2\omega)^2$, the square of one of them. The \emph{half angle} $\lambda$ has $(\sqrt\alpha, \sqrt\omega) = (\cos\lambda, \sin\lambda)$, so that $\theta = 2\lambda - \pi/2$.
 
 \textbf{Two counts.} At affine E8 a root has exactly two counts: of the $B = E + Q$ ticks of a day, $E$ are empty and $Q$ carry a bit. The shares are $\alpha = E/B$ and $\omega = Q/B$, with $\alpha + \omega = 1$, and their difference is one number, $u = \omega - \alpha$.
 
 \textbf{The step.} We take the step $(1, u)$, one tick of time and $u$ across, and measure it with the three forms the series of diagrams has: the degenerate one of E9, the positive one below it and the Lorentzian one above. The result is the map of Mercator:
 
-\[u = \frac{Q - E}{Q + E} = \sin\theta = \tanh\varphi, \qquad \cos\theta\cosh\varphi = 1 .\]
+\[u = \frac{Q - E}{Q + E} = \sin\theta = \tanh\eta, \qquad \cos\theta\cosh\eta = 1 .\]
 
-\textbf{Mercator's map.} This is the Gudermannian relation: $\theta$ is a latitude, $\varphi$ a rapidity, and $u$ a velocity in units of light's. It is the second of the two equations of the modem, and it is a theorem in Lean \mk{CRY-1583, CRY-1585}.
+\textbf{Mercator's map.} This is the Gudermannian relation: $\theta$ is a latitude, $\eta$ a rapidity, and $u$ a velocity in units of light's. It is the second of the two equations of the modem, and it is a theorem in Lean \mk{CRY-1583, CRY-1585}.
 
 \textbf{Clock and ruler.} On the same step stand two more quantities,
 
-\[N = \frac{\alpha}{\omega} = \frac{1 - u}{1 + u} = e^{-2\varphi}, \qquad \psi^2 = (2\omega)^2 = (1 + u)^2, \qquad N\psi^2 = 4\alpha\omega = \cos^2\theta ,\]
+\[N = \frac{\alpha}{\omega} = \frac{1 - u}{1 + u} = e^{-2\eta}, \qquad \psi^2 = (2\omega)^2 = (1 + u)^2, \qquad N\psi^2 = 4\alpha\omega = \cos^2\theta ,\]
 
 the ratio of the step's two null components, the square of one, and their product, the step's interval (Lean \mk{CRY-1583}). In textbook words $N$ is the square of the Doppler factor of the velocity $u$. They are one rule, not two. As a process the one rule is one event of two on a link each tick, dealt to one of the link's places (computed \mk{CRY-660, CRY-662}).
 
-\textbf{Both ways.} The map runs both ways. Up: from two whole counts to $u$, then to $\theta$, $\varphi$, $N$ and $\psi$. Down: from any one of them back to the shares,
+\textbf{Both ways.} The map runs both ways. Up: from two whole counts to $u$, then to $\theta$, $\eta$, $N$ and $\psi$. Down: from any one of them back to the shares,
 
 \[\omega = \frac{1 + u}{2} = \frac{1}{1 + N} = \frac{1 + \sin\theta}{2}, \qquad \alpha = 1 - \omega ,\]
 
@@ -40,21 +40,21 @@ Measure the step on a plane with coordinates $(t, x)$ by the three forms
 
 \begin{itemize}
 \item \textbf{The line.} The degenerate form has no length across: $Q_0(1, u) = 1$. The step has the length 1 and $u$ is itself.
-\item \textbf{The hyperbola.} The Lorentzian form normalises the step to $(\cosh\varphi, \sinh\varphi)$ with $\tanh\varphi = u$, $\cosh\varphi = 1/\sqrt{1 - u^2}$: $u$ is a slope, and $\varphi$ the rapidity.
-\item \textbf{The circle.} Normalising the step itself with the positive form gives an angle $a$ with $\tan a = u$, a tangent and not a sine. The sine comes from keeping $u$ and dropping to the unit circle: $u = \sin\theta$ is the height of the point $(\sqrt{1 - u^2},\ u)$, and its cosine is $\cos\theta = 1/\cosh\varphi$.
+\item \textbf{The hyperbola.} The Lorentzian form normalises the step to $(\cosh\eta, \sinh\eta)$ with $\tanh\eta = u$, $\cosh\eta = 1/\sqrt{1 - u^2}$: $u$ is a slope, and $\eta$ the rapidity.
+\item \textbf{The circle.} Normalising the step itself with the positive form gives an angle $a$ with $\tan a = u$, a tangent and not a sine. The sine comes from keeping $u$ and dropping to the unit circle: $u = \sin\theta$ is the height of the point $(\sqrt{1 - u^2},\ u)$, and its cosine is $\cos\theta = 1/\cosh\eta$.
 \end{itemize}
 All three are one theorem in Lean \mk{CRY-1585}. Together,
 
-\[\sin\theta = \tanh\varphi = u, \qquad \cos\theta = \operatorname{sech}\varphi = 2\sqrt{\alpha\omega}, \qquad \frac{d\theta}{d\varphi} = 2\sqrt{\alpha\omega}, \qquad \frac{du}{d\varphi} = 4\alpha\omega ,\]
+\[\sin\theta = \tanh\eta = u, \qquad \cos\theta = \operatorname{sech}\eta = 2\sqrt{\alpha\omega}, \qquad \frac{d\theta}{d\eta} = 2\sqrt{\alpha\omega}, \qquad \frac{du}{d\eta} = 4\alpha\omega ,\]
 
-which is the Gudermannian, $\theta = 2\arctan e^{\varphi} - \pi/2$: $\varphi$ is the height on Mercator's chart and $\theta$ the latitude, with the pole $\theta = \pi/2$ at $\varphi = \infty$ (Lean \mk{CRY-1281, CRY-1312}). The chart is a logarithm: $e^{\varphi}$ is the stereographic radius of the circle's point, and the chart's area factor is $\sec^2\theta = \cosh^2\varphi = 1/(4\alpha\omega)$ (Lean \mk{CRY-1314}).
+which is the Gudermannian, $\theta = 2\arctan e^{\eta} - \pi/2$: $\eta$ is the height on Mercator's chart and $\theta$ the latitude, with the pole $\theta = \pi/2$ at $\eta = \infty$ (Lean \mk{CRY-1281, CRY-1312}). The chart is a logarithm: $e^{\eta}$ is the stereographic radius of the circle's point, and the chart's area factor is $\sec^2\theta = \cosh^2\eta = 1/(4\alpha\omega)$ (Lean \mk{CRY-1314}).
 
 The same three forms are the series itself. The determinant of the Cartan matrix of $E_n$ is $9 - n$; on a plane each, the forms of E8, E9 and E10 are positive, degenerate and Lorentzian, with determinants $1, 0, -1$ (Lean \mk{CRY-1585, CRY-1346}). Circle, line, hyperbola: the section "Coxeter element above E8" follows the Coxeter element through the same three regimes.
 
 \paragraph{The clock, the ruler and the interval: one rule}
 On the step,
 
-\[N = \frac{2\alpha}{2\omega} = \frac{1 - u}{1 + u} = e^{-2\varphi} = \tan^2\!\Big(\frac\pi4 - \frac\theta2\Big), \qquad \psi^2 = (1 + u)^2 = (1 + \sin\theta)^2, \qquad N\psi^2 = 1 - u^2 = \cos^2\theta .\]
+\[N = \frac{2\alpha}{2\omega} = \frac{1 - u}{1 + u} = e^{-2\eta} = \tan^2\!\Big(\frac\pi4 - \frac\theta2\Big), \qquad \psi^2 = (1 + u)^2 = (1 + \sin\theta)^2, \qquad N\psi^2 = 1 - u^2 = \cos^2\theta .\]
 
 The clock is the ratio of the two null components. The ruler is the square of one. Their product is the step's interval. This is Lean \mk{CRY-1583, CRY-1281}. So the clock and the ruler are not two rules laid side by side: both are read off the one step, and neither can be changed without the other.
 
@@ -84,21 +84,21 @@ How this stands: the identities are exact; that the link's events are dealt to i
 \paragraph{Up and down}
 \textbf{Up.} Two positive whole counts $E$ and $Q$ give (Lean \mk{CRY-1584})
 
-\[u = \frac{Q - E}{E + Q}, \qquad N = \frac{E}{Q}, \qquad \psi^2 = \Big(\frac{2Q}{E + Q}\Big)^2, \qquad \theta = \arcsin u, \qquad \varphi = \tfrac12\ln\frac{Q}{E} .\]
+\[u = \frac{Q - E}{E + Q}, \qquad N = \frac{E}{Q}, \qquad \psi^2 = \Big(\frac{2Q}{E + Q}\Big)^2, \qquad \theta = \arcsin u, \qquad \eta = \tfrac12\ln\frac{Q}{E} .\]
 
 \textbf{Down.} From any one coordinate back to the shares:
 
 \[\omega = \frac{1 + u}{2} = \frac{1}{1 + N} = \frac{1 + \sin\theta}{2} = \sin^2\lambda, \qquad \alpha = 1 - \omega .\]
 
-Each of $u$, $\theta$, $\varphi$, $N$ and $\lambda$ is injective on pairs of shares, and each is an order isomorphism: a larger $\omega$ is a larger $\lambda$, $\theta$ and $\varphi$ and a smaller $N$ (Lean \mk{CRY-1584, CRY-1312}). With $k$ empty ticks of $B$, one count less, $k \to k - 1$, raises $\lambda$, $\theta$ and $\varphi$; the last step $k = 1$ stands at $\varphi = \tfrac12\ln(B - 1)$, $N = 1/(B - 1)$ (Lean \mk{CRY-1319}).
+Each of $u$, $\theta$, $\eta$, $N$ and $\lambda$ is injective on pairs of shares, and each is an order isomorphism: a larger $\omega$ is a larger $\lambda$, $\theta$ and $\eta$ and a smaller $N$ (Lean \mk{CRY-1584, CRY-1312}). With $k$ empty ticks of $B$, one count less, $k \to k - 1$, raises $\lambda$, $\theta$ and $\eta$; the last step $k = 1$ stands at $\eta = \tfrac12\ln(B - 1)$, $N = 1/(B - 1)$ (Lean \mk{CRY-1319}).
 
-\textbf{The amplitudes.} The half angle is defined by $(\sqrt\alpha, \sqrt\omega) = (\cos\lambda, \sin\lambda)$, with $\tan\lambda = e^{\varphi}$ and $\theta = 2\lambda - \pi/2$. The amplitude $\sqrt\alpha + i\sqrt\omega = e^{i\lambda}$ squares to
+\textbf{The amplitudes.} The half angle is defined by $(\sqrt\alpha, \sqrt\omega) = (\cos\lambda, \sin\lambda)$, with $\tan\lambda = e^{\eta}$ and $\theta = 2\lambda - \pi/2$. The amplitude $\sqrt\alpha + i\sqrt\omega = e^{i\lambda}$ squares to
 
 \[\big(\sqrt\alpha + i\sqrt\omega\big)^2 = (\alpha - \omega) + 2i\sqrt{\alpha\omega} = i\,e^{i\theta} ,\]
 
 so squaring an amplitude doubles the angle, two to one (Lean \mk{L CRY-1313}; collected in one theorem \mk{L CRY-1323}). By the definition of $\lambda$ the doubling is true by construction. That the squares are chances is Born's rule, which the section on the quantum equations derives from the event of two on a pair of chronons, given the put-ins it lists \mk{CRY-2041}; that the squares are the shares is the dictionary, which is forced (below) \mk{CRY-2064}.
 
-So one pair of shares has three coordinates, and we read them as three perspectives: from outside, heights $\varphi$ that add; from inside, an angle $\theta$; in the modem, amplitudes with the half angle $\lambda$. The three names are a reading; the theorems are about two positive numbers adding to one.
+So one pair of shares has three coordinates, and we read them as three perspectives: from outside, heights $\eta$ that add; from inside, an angle $\theta$; in the modem, amplitudes with the half angle $\lambda$. The three names are a reading; the theorems are about two positive numbers adding to one.
 
 \paragraph{The chronon's square and the shares}
 A chronon is a quaternion of length one, $\chi = (z_1, z_2) = (\sqrt\alpha\,e^{ia}, \sqrt\omega\,e^{ib})$, and Hopf's square keeps the difference of its two phases and drops their sum:
@@ -124,7 +124,7 @@ a height & a power, a product of clock rates & velocities add as heights & Lean 
 an angle & a cosine, squares & Koide's form & Lean \mk{CRY-664} \\
 \hline\end{tabular}\end{center}
 
-A share is a clock rate. A height adds where velocities do not: under Einstein's rule $(v_1 + v_2)/(1 + v_1v_2)$ the rapidity $\varphi$ is additive and $N$ multiplicative; on the walk's shell $\cosh\varphi = \sin w/\sin m$ is the Lorentz factor (Lean \mk{CRY-1352}). The ratio of two clocks is $N_1/N_2 = e^{2(\varphi_2 - \varphi_1)}$ and chains: a redshift is a ratio of clocks (Lean \mk{CRY-1356}). An angle carries the masses of the charged leptons, in the section "The charged-lepton masses"; the product of shares is $\alpha\omega = \tfrac29$ exactly when $u = \pm\tfrac13$ (Lean \mk{CRY-1288}).
+A share is a clock rate. A height adds where velocities do not: under Einstein's rule $(v_1 + v_2)/(1 + v_1v_2)$ the rapidity $\eta$ is additive and $N$ multiplicative; on the walk's shell $\cosh\eta = \sin w/\sin m$ is the Lorentz factor (Lean \mk{CRY-1352}). The ratio of two clocks is $N_1/N_2 = e^{2(\eta_2 - \eta_1)}$ and chains: a redshift is a ratio of clocks (Lean \mk{CRY-1356}). An angle carries the masses of the charged leptons, in the section "The charged-lepton masses"; the product of shares is $\alpha\omega = \tfrac29$ exactly when $u = \pm\tfrac13$ (Lean \mk{CRY-1288}).
 
 \paragraph{The dictionary}
 Each row is one thing in three places: counted, at the modem, measured.
@@ -132,9 +132,9 @@ Each row is one thing in three places: counted, at the modem, measured.
 \begin{center}\begin{tabular}{p{.2\linewidth}p{.2\linewidth}p{.2\linewidth}p{.3\linewidth}}\hline
 counted & the modem & measured & how it stands \\ \hline
 tick count $t$ & $d\tau = N\,dt$ & own time $\tau$ & a reading; not derived from the counts \\
-height $\varphi$ & $N = e^{-2\varphi}$ & clock rate & Lean \mk{CRY-1312} \\
-difference of heights & $1 + z = e^{2(\varphi_1 - \varphi_2)}$ & redshift $z$ & Lean for the ratio \mk{CRY-1356}; that $1 + z$ is this ratio is a reading \\
-rapidity $\varphi$ & $v = \tanh\varphi$ & velocity $v$ & Lean \mk{CRY-1352} \\
+height $\eta$ & $N = e^{-2\eta}$ & clock rate & Lean \mk{CRY-1312} \\
+difference of heights & $1 + z = e^{2(\eta_1 - \eta_2)}$ & redshift $z$ & Lean for the ratio \mk{CRY-1356}; that $1 + z$ is this ratio is a reading \\
+rapidity $\eta$ & $v = \tanh\eta$ & velocity $v$ & Lean \mk{CRY-1352} \\
 mass $m$ & $E = mN$ & energy $E$ & a definition in Lean \mk{CRY-1356} \\
 counts of places & $\psi^2 = (2\omega)^2$ & lengths & Lean with the two rules taken as given \mk{CRY-1320} \\
 a tick & $\alpha = N\omega$ & an event, a tick with a bit & Lean \mk{CRY-1671} \\
@@ -146,38 +146,38 @@ Below the modem there are roots, ticks, bits and counts, and no position, clock,
 \paragraph{Where the two counts are, and are not}
 The two counts are a root's own at E9 (computed exactly \mk{CRY-1508}). E10 adds the second null direction, and the reflection in its node exchanges the two null vectors $\delta$ and $\delta'$, so it swaps the two null coordinates of any vector there (Lean, for every storey from E10 \mk{CRY-1600}). But a root's counts are not its null coordinates at E10: under the ten reflections only the first tick is clean, the day's change of the pair of coordinates is proportional to $(E, Q)$ for 6 of the 240 roots, and their ratio tends to Lehmer's number for every root, not to $E/Q$ (computed exactly \mk{CRY-1510}). The step $(1, u)$ is a vector on a plane of its own; it is not a vector of these lattices \mk{CRY-1585}.
 
-Continuing the Coxeter polynomial through nine does not give Mercator either. With $x = e^s$ its zeros give $n = 9 + 30s^2 + \tfrac{455}{2}s^4 + \dots$ with $s = i\theta$ below nine and $s$ a rapidity above: the continuation is an angle to a rapidity through the one function, and not the pairing $\sin\theta = \tanh\varphi$ (computed, checked for $n = 4$ to $16$ \mk{CRY-1508}). For each of the 240 roots Lean has, side by side, its return on E8, its level moved by $-f$ a day on E9, and the growth of its lift under E10's Coxeter element by Lehmer's number, between 1.1762 and 1.1764 \mk{CRY-1436}; these are three statements about one root, not a chain.
+Continuing the Coxeter polynomial through nine does not give Mercator either. With $x = e^s$ its zeros give $n = 9 + 30s^2 + \tfrac{455}{2}s^4 + \dots$ with $s = i\theta$ below nine and $s$ a rapidity above: the continuation is an angle to a rapidity through the one function, and not the pairing $\sin\theta = \tanh\eta$ (computed, checked for $n = 4$ to $16$ \mk{CRY-1508}). For each of the 240 roots Lean has, side by side, its return on E8, its level moved by $-f$ a day on E9, and the growth of its lift under E10's Coxeter element by Lehmer's number, between 1.1762 and 1.1764 \mk{CRY-1436}; these are three statements about one root, not a chain.
 
 \paragraph{The far time of light is the height}
 Now let the shares belong to a place. With the reading of clock and ruler, the harmonic profile $u = M/(2\rho)$ of the chapter on gravity and light of coordinate speed $d\rho/dt = -N/\psi^2$ \mk{CRY-640, CRY-775, CRY-634}, a radial ray has
 
-\[t(\varphi) = 8M\varphi + 2M\ln\big(1 - e^{-4\varphi}\big) - \frac{2M}{1 - e^{-4\varphi}} .\]
+\[t(\eta) = 8M\eta + 2M\ln\big(1 - e^{-4\eta}\big) - \frac{2M}{1 - e^{-4\eta}} .\]
 
-For $\varphi \ge \varphi_0 > 0$ the difference $t - 8M\varphi$ is bounded, so $t \to \infty$ while the proper distance to the limit tends to nought (Lean \mk{CRY-1282}). By hand, with constant exactly nought, $t(\varphi) = -r_*(R)$, minus Schwarzschild's tortoise coordinate at the areal radius $R = \rho\,\psi^2$ \mk{CRY-1282}. On the map, $e^{-4\varphi} = 1 - 2M/R$; light's circle $R = 3M$ is at $\varphi = \tfrac14\ln 3$ and the last stable circle $R = 6M$ at $\varphi = \tfrac14\ln\tfrac32$ (Lean \mk{CRY-1320}). So the limit $u = 1$ is at infinite height and a quarter turn on the circle. The statement does not say that a count of ticks is the height.
+For $\eta \ge \eta_0 > 0$ the difference $t - 8M\eta$ is bounded, so $t \to \infty$ while the proper distance to the limit tends to nought (Lean \mk{CRY-1282}). By hand, with constant exactly nought, $t(\eta) = -r_*(R)$, minus Schwarzschild's tortoise coordinate at the areal radius $R = \rho\,\psi^2$ \mk{CRY-1282}. On the map, $e^{-4\eta} = 1 - 2M/R$; light's circle $R = 3M$ is at $\eta = \tfrac14\ln 3$ and the last stable circle $R = 6M$ at $\eta = \tfrac14\ln\tfrac32$ (Lean \mk{CRY-1320}). So the limit $u = 1$ is at infinite height and a quarter turn on the circle. The statement does not say that a count of ticks is the height.
 
 \paragraph{Shifts of the height by $i\pi/2$ and $i\pi$}
-Shift $\varphi \to \varphi + i\pi/2$. Then $u \to 1/u$ and $N \to -N$, and the far time shifts by $4\pi iM$. On the harmonic profile the real counterpart is the inversion $\rho \to M^2/(4\rho)$ in the limit sphere,
+Shift $\eta \to \eta + i\pi/2$. Then $u \to 1/u$ and $N \to -N$, and the far time shifts by $4\pi iM$. On the harmonic profile the real counterpart is the inversion $\rho \to M^2/(4\rho)$ in the limit sphere,
 
 \[u \to \frac1u, \quad N \to -N, \quad \alpha \to -\frac{\alpha}{u}, \quad \omega \to \frac{\omega}{u}, \quad \psi \to \frac{\psi}{u}, \qquad \alpha + \omega = 1 \ \text{still},\]
 
 and the spatial part of the metric is unchanged (Lean \mk{CRY-1284}). It is the isometry of Einstein and Rosen (standard). We read the other side as the same counts with time reversed; this is a reading, since the share $\alpha$ there is negative \mk{CRY-1258, CRY-1284}.
 
-Shift instead $\varphi \to \varphi + i\pi$. Then $\tanh\varphi$ does not change, so $u$, $\alpha$, $\omega$ and $N$ do not; $\cos\theta$ changes sign and the far time shifts by exactly $8\pi iM$. On the circle it is the reflection $\theta \to \pi - \theta$, not a full turn (Lean \mk{CRY-1283}); this corrects an earlier record that read it as a full turn \mk{CRY-1258}. Followed along the shift the angle obeys $\theta(\varphi + i\pi) = \pi - \theta(\varphi)$ and $\theta(\varphi + 2i\pi) = \theta(\varphi)$ (in digits, a quadrature along the vertical segment to $10^{-11}$, not a theorem \mk{CRY-1283}); no theorem continues a function of $\theta$ along a path.
+Shift instead $\eta \to \eta + i\pi$. Then $\tanh\eta$ does not change, so $u$, $\alpha$, $\omega$ and $N$ do not; $\cos\theta$ changes sign and the far time shifts by exactly $8\pi iM$. On the circle it is the reflection $\theta \to \pi - \theta$, not a full turn (Lean \mk{CRY-1283}); this corrects an earlier record that read it as a full turn \mk{CRY-1258}. Followed along the shift the angle obeys $\theta(\eta + i\pi) = \pi - \theta(\eta)$ and $\theta(\eta + 2i\pi) = \theta(\eta)$ (in digits, a quadrature along the vertical segment to $10^{-11}$, not a theorem \mk{CRY-1283}); no theorem continues a function of $\theta$ along a path.
 
 Inversion in any sphere keeps the rule of the steady field: Kelvin's transform sends point sources to image point sources, and $N$ by a Möbius map of itself, to $-N$ with the ruler kept exactly for the limit sphere $R = M/2$ (Lean \mk{CRY-1285}); that the transform of any harmonic function is harmonic is standard and not in the Lean file. The lattice has no such inversion.
 
 \paragraph{No temperature is shown}
-A period of the continued far time is not a temperature: a thermal state needs a state, not only a period, and every function of the shares is a function of $u = \tanh\varphi$, whose period belongs to the background. On a one-dimensional lattice chain with the linear clock $N = \kappa y$, the vacuum of the flat chart taken over both sides and traced over the side $N < 0$ has occupations near the Fermi and Dirac values at $\kappa/(2\pi)$: a fit of three modes is $6.4$, $5.2$ and $3.9$ per cent high at 400, 600 and 800 sites (in digits \mk{CRY-1289}). Single occupations differ by up to 18 per cent. This is the standard effect of Unruh reproduced on a lattice, with the theorem of Bisognano and Wichmann behind it quoted from memory and not checked against the source here. With the walk's own generator the two sides do not decouple, the one-sided vacuum is not thermal, the exact decoupling of the flat chart is by construction, and nothing in the counts selects the two-sided vacuum; taking it is circular (by hand) \mk{CRY-1289, CRY-1298}. A collapsing clock on the one-sided band ends at $4M\ln(B - 1)$ within one per cent and gives 3 to 5 per cent of the thermal occupations, with a fitted temperature that does not follow $\kappa$ (in digits); the state is one-sided, so this is what the previous record predicts and not an independent test \mk{CRY-1307}. So $T = 1/(8\pi M)$ is not derived here.
+A period of the continued far time is not a temperature: a thermal state needs a state, not only a period, and every function of the shares is a function of $u = \tanh\eta$, whose period belongs to the background. On a one-dimensional lattice chain with the linear clock $N = \kappa y$, the vacuum of the flat chart taken over both sides and traced over the side $N < 0$ has occupations near the Fermi and Dirac values at $\kappa/(2\pi)$: a fit of three modes is $6.4$, $5.2$ and $3.9$ per cent high at 400, 600 and 800 sites (in digits \mk{CRY-1289}). Single occupations differ by up to 18 per cent. This is the standard effect of Unruh reproduced on a lattice, with the theorem of Bisognano and Wichmann behind it quoted from memory and not checked against the source here. With the walk's own generator the two sides do not decouple, the one-sided vacuum is not thermal, the exact decoupling of the flat chart is by construction, and nothing in the counts selects the two-sided vacuum; taking it is circular (by hand) \mk{CRY-1289, CRY-1298}. A collapsing clock on the one-sided band ends at $4M\ln(B - 1)$ within one per cent and gives 3 to 5 per cent of the thermal occupations, with a fitted temperature that does not follow $\kappa$ (in digits); the state is one-sided, so this is what the previous record predicts and not an independent test \mk{CRY-1307}. So $T = 1/(8\pi M)$ is not derived here.
 
-The walk's mass angle is not the latitude either: on the walk's shell the rest frequency of a body at latitude $\theta$ is $m\tan^2(\pi/4 - \theta/2) = m\,e^{-2\varphi}$, with $m$ and $\theta$ separate variables (Lean \mk{CRY-1286}). A relation between $m$ and $\theta$ is not shown, and the clock's value one at the latitude nought is a lemma, not a theorem that a resting body of every mass sits at $\theta = 0$.
+The walk's mass angle is not the latitude either: on the walk's shell the rest frequency of a body at latitude $\theta$ is $m\tan^2(\pi/4 - \theta/2) = m\,e^{-2\eta}$, with $m$ and $\theta$ separate variables (Lean \mk{CRY-1286}). A relation between $m$ and $\theta$ is not shown, and the clock's value one at the latitude nought is a lemma, not a theorem that a resting body of every mass sits at $\theta = 0$.
 
 \paragraph{The map and the series of storeys}
-The map sits where the series of diagrams turns. The Cartan determinant of $E_n$ is $9 - n$: positive for the finite diagrams, nought at E9 and negative from E10 (computed exactly for $n = 10$ to $14$; in Lean the ten-node determinant $-1$ \mk{L CRY-035}, the order $\daleth$ on E8 \mk{L CRY-080} and the characteristic polynomials for $n = 9$ to $16$ \mk{L CRY-1211}). Correspondingly the Coxeter turn is of finite order below nine, a rotation with a translation along the null direction at nine, and a boost times irrational rotations above \mk{CRY-341, CRY-552, CRY-781, CRY-1206, CRY-1277}. A theorem for every $n$ is not on file. The circle, the line and the hyperbola of the series are, as a reading, the circle of shares, the flat case and the chart of heights of this section, joined through $\sin\theta = \tanh\varphi$ in the flat case; in Lean the boost plane $(c_+\rho^t,\ c_-\rho^{-t})$ is joined to the map for any real $\rho$, though not for the Perron root \mk{CRY-1322, CRY-1287, CRY-1206}.
+The map sits where the series of diagrams turns. The Cartan determinant of $E_n$ is $9 - n$: positive for the finite diagrams, nought at E9 and negative from E10 (computed exactly for $n = 10$ to $14$; in Lean the ten-node determinant $-1$ \mk{L CRY-035}, the order $\daleth$ on E8 \mk{L CRY-080} and the characteristic polynomials for $n = 9$ to $16$ \mk{L CRY-1211}). Correspondingly the Coxeter turn is of finite order below nine, a rotation with a translation along the null direction at nine, and a boost times irrational rotations above \mk{CRY-341, CRY-552, CRY-781, CRY-1206, CRY-1277}. A theorem for every $n$ is not on file. The circle, the line and the hyperbola of the series are, as a reading, the circle of shares, the flat case and the chart of heights of this section, joined through $\sin\theta = \tanh\eta$ in the flat case; in Lean the boost plane $(c_+\rho^t,\ c_-\rho^{-t})$ is joined to the map for any real $\rho$, though not for the Perron root \mk{CRY-1322, CRY-1287, CRY-1206}.
 
-The projection of the stack to a frame is the many-to-one side of the same map, the coil, and on the boost plane of a hyperbolic Coxeter step $u_{\rm stack} = \tanh(t\ln\rho_n + \varphi_0)$. This is a reading: the record behind it is algebra of $\tanh$ in Lean with the series' data computed, and a stack step is not a tick of the day \mk{CRY-004, CRY-020, CRY-835, CRY-1287}.
+The projection of the stack to a frame is the many-to-one side of the same map, the coil, and on the boost plane of a hyperbolic Coxeter step $u_{\rm stack} = \tanh(t\ln\rho_n + \eta_0)$. This is a reading: the record behind it is algebra of $\tanh$ in Lean with the series' data computed, and a stack step is not a tick of the day \mk{CRY-004, CRY-020, CRY-835, CRY-1287}.
 
 \paragraph{Structure and reading}
-The structure: the step and its null components; $u = \sin\theta = \tanh\varphi$ under the three forms; $N$, $\psi^2$ and their product; the way up from whole counts and the way down; the half angle and its doubling; the shifts. Every one of these is an identity of two positive numbers adding to one, in Lean, and the two numbers are a root's counts at affine E8.
+The structure: the step and its null components; $u = \sin\theta = \tanh\eta$ under the three forms; $N$, $\psi^2$ and their product; the way up from whole counts and the way down; the half angle and its doubling; the shifts. Every one of these is an identity of two positive numbers adding to one, in Lean, and the two numbers are a root's counts at affine E8.
 
 The reading, six items of one list \mk{CRY-1553}, of which this section carries one: that the ratio of the step's null components is what a clock measures and the square of one what a ruler measures \mk{CRY-1583, CRY-1553}. For the quantum the choice is of the same kind: the chronon read as a direction, given which the dictionary is forced \mk{CRY-2064}. With these go the smaller readings named above: the three perspectives, the other side of the inversion as time reversed, and the height as the straight count with the circle as the observer's view of it \mk{CRY-1287}.
 
@@ -187,7 +187,7 @@ The reading, six items of one list \mk{CRY-1553}, of which this section carries 
 \item That a root's counts are a place's shares: not shown; 120 of the 240 roots have $\alpha > \omega$ \mk{CRY-1584, CRY-1589}. A place's shares are its visitors' pooled, given one visitor per tick of the place and independent slots, which are assumed \mk{CRY-2065, CRY-662}.
 \item The observer's real place of $\mathbb{Q}(\sqrt2, \sqrt5)$, under which $\omega - \alpha = \sin\theta$ holds; it is counted once in our ledger \mk{CRY-2039}.
 \item One theorem joining the sign of $9 - n$ to the form on the step's own plane; the plane used at E8 is a choice \mk{CRY-1585}.
-\item Whether $\sin\theta = \tanh\varphi$ comes from continuing the Coxeter polynomial through nine, or from the identity only \mk{CRY-1508}.
+\item Whether $\sin\theta = \tanh\eta$ comes from continuing the Coxeter polynomial through nine, or from the identity only \mk{CRY-1508}.
 \item The dealing of a link's events to its places is one assumption, in mean field; it is not derived and not in Lean \mk{CRY-662}.
 \item Anything at $\alpha = 0$: the class $(0, \daleth)$ is outside the theorems \mk{CRY-1584}.
 \item Whether the stack's constant is $\ln\rho$ or $2\ln\rho$ is not settled \mk{CRY-1270}. A temperature and a state that the counts select (the full turn $2\pi$ and the two-sided vacuum are put in); that the angle of the circle is a count of ticks, used by no statement of this section \mk{BOT-126}; a second angle for a sphere \mk{CRY-1314}; a lattice counterpart of the inversion.

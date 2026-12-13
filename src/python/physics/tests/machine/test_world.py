@@ -20,16 +20,9 @@ K0 = SLOTS[0]
 REVERSED = tuple(reversed(tick.STANDARD_ORDER))
 
 
-@lru_cache(maxsize=None)
 def triples(which: str) -> tuple[tuple[Root, Root, Root], ...]:
-    """The quark triples of the proton root (charges 2/3, 2/3, -1/3) or the neutron root (2/3, -1/3, -1/3) on slot K0."""
-    target, charges = {"p": (S.proton(K0), (F(2, 3), F(2, 3), F(-1, 3))),
-                       "n": (S.neutron(K0), (F(2, 3), F(-1, 3), F(-1, 3)))}[which]
-    col = [Root(x.root) for x in P.all_particles() if x.name != "gluon" and L.hour_pair(tuple(x.root)) != (0, 0)]
-    a_s, b_s, c_s = ([r for r in col if P.particle(r).charge == q] for q in charges)
-    found = {tuple(sorted((a, b, c))) for a in a_s for b in b_s for c in c_s
-             if len({a, b, c}) == 3 and a + b + c == Root(target)}
-    return tuple(sorted(found))
+    """The quark triples of the proton or neutron root on slot K0 (nuclei.seesaws.quark_triples)."""
+    return S.quark_triples(K0, which)
 
 
 # ---------------------------------------------------------------- rung 0: the arrow

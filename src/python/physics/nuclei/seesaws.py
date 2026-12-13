@@ -119,3 +119,19 @@ def loop_sign() -> set[int]:
     """the w() seesaw's own loop on each slot, eps(w, proton) eps(-w, neutron): proton -> neutron -> proton (run 2364)"""
     from physics.particles.feynman import eps
     return {eps(w(), proton(k)) * eps(-w(), neutron(k)) for k in all_slots()}
+
+
+@lru_cache(maxsize=None)
+def quark_triples(k: Slot, which: str = "p") -> tuple[tuple[Root, Root, Root], ...]:
+    """The three quark roots (colour non-zero, gluons left out) that sum to the proton root on slot k (charges 2/3,
+    2/3, -1/3; 90 of them: 66 Q d u, 18 Q Q Q, 6 X u u) or to the neutron root (2/3, -1/3, -1/3; 84: 66 Q d u,
+    18 Q Q Q), each triple sorted (run 2411)."""
+    from fractions import Fraction as F
+    from physics import labels as L
+    target, charges = {"p": (proton(k), (F(2, 3), F(2, 3), F(-1, 3))),
+                       "n": (neutron(k), (F(2, 3), F(-1, 3), F(-1, 3)))}[which]
+    col = [Root(x.root) for x in particles.all_particles() if x.name != "gluon" and L.hour_pair(tuple(x.root)) != (0, 0)]
+    a_s, b_s, c_s = ([r for r in col if particles.particle(r).charge == q] for q in charges)
+    found = {tuple(sorted((a, b, c))) for a in a_s for b in b_s for c in c_s
+             if len({a, b, c}) == 3 and a + b + c == Root(target)}
+    return tuple(sorted(found))

@@ -39,6 +39,8 @@ class Chronon:
     x: tuple[int, ...]    # the holon it sits on
     tag: str              # the body it was added as
     born: int             # the tick it was added
+    id: int = -1          # its number in the world, never reused
+    died: int | None = None   # the tick it annihilated, if it did
 
 
 @dataclass
@@ -47,6 +49,7 @@ class World:
     t: int = 0
     chronons: list[Chronon] = field(default_factory=list)
     annihilations: list[tuple[int, tuple[int, ...], str, str]] = field(default_factory=list)
+    dead: list[Chronon] = field(default_factory=list)
 
     def __post_init__(self) -> None:
         self.W = tick.tick_matrix(self.order)
@@ -63,8 +66,9 @@ class World:
             r0 = Root(r)
             assert r0 in e8.INDEX, f"not a root: {tuple(r0)}"
             now = Root(int(v) for v in np.linalg.matrix_power(self.W, self.t) @ np.array(r0, dtype=np.int64))
-            self.chronons.append(Chronon(r0, now, x, tag, self.t))
-            out.append(len(self.chronons) - 1)
+            cid = len(self.chronons) + len(self.dead)
+            self.chronons.append(Chronon(r0, now, x, tag, self.t, cid))
+            out.append(cid)
         self._meet()
         return out
 
@@ -102,9 +106,35 @@ class World:
                         self.annihilations.append((self.t, x, self.chronons[i].tag, self.chronons[j].tag))
                         break
         if gone:
+            for k in sorted(gone):
+                self.chronons[k].died = self.t
+                self.dead.append(self.chronons[k])
             self.chronons = [c for k, c in enumerate(self.chronons) if k not in gone]
 
-    # ------------------------------------------------------------------ readings
+    # ------------------------------------------------------------------ what the machine hands the modem
+    def bits(self, t0: int, n: int) -> dict[int, dict]:
+        """The machine's only output: for every chronon ever added, its tag, birth and death, and for each tick s of
+        the window [t0, t0 + n) its four bits g_s(C4^i root0) = <W^s C4^i root0, theta> (one a link) and whether it was
+        alive then. Plain whole numbers and strings; no root leaves. A window not yet ticked is refused: the machine
+        never runs for a reader, a reader waits for the machine."""
+        assert n >= 1 and 0 <= t0 and t0 + n <= self.t, f"window [{t0}, {t0 + n}) not yet ticked (now {self.t})"
+        powers = [np.linalg.matrix_power(self.W, s) for s in range(t0, t0 + n)]
+        c4 = tick.turn_of_four()
+        theta = np.array(e8.THETA, dtype=np.int64)
+        G = np.array(e8.CARTAN, dtype=np.int64)
+        out: dict[int, dict] = {}
+        for c in sorted(self.chronons + self.dead, key=lambda c: c.id):
+            frames = []
+            v = np.array(c.root0, dtype=np.int64)
+            for _ in range(4):
+                frames.append(v)
+                v = c4 @ v
+            rows = tuple(tuple(int(theta @ G @ (P @ f)) for f in frames) for P in powers)
+            alive = tuple(c.born <= s and (c.died is None or s < c.died) for s in range(t0, t0 + n))
+            out[c.id] = {"tag": c.tag, "born": c.born, "died": c.died, "bits": rows, "alive": alive}
+        return out
+
+    # ------------------------------------------------------------------ readings (the machine's inside view)
     def group(self, tag: str) -> list[Chronon]:
         return [c for c in self.chronons if c.tag == tag]
 

@@ -1,0 +1,64 @@
+"""The universe: a thin thing that connects a machine, one modem and its observers, and holds the game loop (run 2413).
+
+Only the user sees the universe: the machine, the modem's inside, every chronon. An observer is inside and sees only
+the modem's screen. The user prepares; the observer looks.
+
+    u = Universe.new()                       # a world (machine.world), its modem, one observer at depth 0
+    u.prepare("proton", "p")                 # the user puts a body in, by its name, through the modem
+    u.run(4 * YEAR)                          # the machine ticks; nobody is told
+    u.observers[0].look(u.modem, 0, DAY)     # the observer's glimpse: the screen's data and labels, any window ticked
+
+The machine never waits for an observer and never streams to one: a glimpse asks the modem for a window when the
+experiment needs it (asynchronous). The universe holds no physics: no constant, no rule. What it was built with is
+listed by `put_ins()` from config's ledger, so a universe with no put-ins is a measurable goal. The machine's own
+numbers (E8, the nine reflections, thirty ticks a day) are not put-ins: `numbers()` shows them, read only.
+An observer stands outside the machine here; that it is itself made of the machine's chronons is not modelled.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Any
+
+from physics import config
+from physics.machine import loop, world
+from physics.modem.modem import Modem
+from physics.observer import Observer
+
+PARTS = ("machine.world", "modem.modem")
+
+
+@dataclass
+class Universe:
+    machine: Any
+    modem: Modem
+    observers: list[Observer] = field(default_factory=list)
+
+    @classmethod
+    def new(cls, depths: tuple[float, ...] = (0.0,)) -> "Universe":
+        w = world.World()
+        return cls(w, Modem(w), [Observer(y) for y in depths])
+
+    @property
+    def now(self) -> int:
+        return self.machine.t
+
+    def run(self, ticks: int) -> int:
+        """The game loop: tick the machine; whole ticks only. Returns the tick now."""
+        assert isinstance(ticks, int) and ticks >= 0
+        self.machine.step(ticks)
+        return self.now
+
+    def prepare(self, label: str, tag: str, **data: int) -> int:
+        """The user's hand: send a body in by its name and plain data (slot, choice, apart), through the modem."""
+        return self.modem.send(label, tag, **data)
+
+    def put_ins(self) -> tuple[str, ...]:
+        """The put-ins this universe is built with: config's 'put in' settings used by its parts."""
+        return tuple(sorted(s.name for s in config.DEFAULTS.values()
+                            if s.kind == "put in" and any(u.startswith(PARTS) for u in s.used_by)))
+
+    @staticmethod
+    def numbers() -> dict[str, int]:
+        """The machine's own whole numbers, for us to read (not settings)."""
+        return {"rank": 8, "roots": 240, "reflections in a tick": 9, "tick": loop.TICK, "hour": loop.HOUR,
+                "day": loop.DAY, "year": loop.YEAR}

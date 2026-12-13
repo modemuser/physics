@@ -109,6 +109,27 @@ def _make_defaults() -> dict[str, Setting]:
             used_by=("atoms.on_the_net.net_atom", "atoms.on_the_net.net_atom_raw", "atoms.on_the_net.net_atom_states", "atoms.targets.score"),
         ),
         Setting(
+            name="world_crossing",
+            value="every",
+            meaning="How a chronon moves on the holon net in machine.world: it crosses its own edge on every tick (x -> x + alpha_t), so a day moves it 30 P_1 alpha (hypercharge). Alternatives tried in machine.holons: on bit ticks, by the bit's sign (run 2409)",
+            kind="put in",
+            used_by=("machine.world.World",),
+        ),
+        Setting(
+            name="world_meeting",
+            value="annihilate",
+            meaning="The one meeting in machine.world: two chronons on one holon that are exact opposites leave the world (the plate's light rule, CRY-1824); the light is not followed; no other meeting acts (run 2411)",
+            kind="put in",
+            used_by=("machine.world.World",),
+        ),
+        Setting(
+            name="modem_placement",
+            value="theta",
+            meaning="How modem.modem.Modem.send places a body: `apart` edges from the origin along the highest root theta (run 2413)",
+            kind="put in",
+            used_by=("modem.modem.Modem",),
+        ),
+        Setting(
             name="alpha_em",
             value=1.0 / 137.035999084,
             meaning="Put-in fine-structure constant alpha (1/137.036); scale is ratios only, observer ruler is a_B",
@@ -647,7 +668,7 @@ def _prices() -> dict[str, NumberClass]:
         "boltzmann_day_period": NumberClass("whole", 30, "30"),
         "nucleon_spin_split": NumberClass("rational", Fr(1, 4), "1/4"),
         "fk_alpha": NumberClass("rational", Fr(1, 4), "1/4"),
-        **{n: NumberClass("switch") for n in ("net_potential", "coulomb_attraction", "jaynes_1s_target", "place_order",
+        **{n: NumberClass("switch") for n in ("world_crossing", "world_meeting", "modem_placement", "net_potential", "coulomb_attraction", "jaynes_1s_target", "place_order",
                                                "observer_directions_continuous")},
     }
 

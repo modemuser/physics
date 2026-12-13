@@ -14,6 +14,7 @@ from __future__ import annotations
 from physics.machine.tick import DAY  # a 30 is the day: thirty ticks
 
 import math
+from typing import Any
 from dataclasses import dataclass
 from fractions import Fraction
 
@@ -54,6 +55,18 @@ class Observer:
     def light_mass(self, c2: Fraction) -> float:
         return math.sqrt(c2) * self.interval
 
+
+    # ---- eyes: an observer sees only the modem's screen (physics.universe, run 2413)
+    def look(self, modem: "Any", t0: int, n: int) -> dict:
+        """A glimpse of the window [t0, t0 + n) on the modem's screen: its data and labels, and space-time's reading of
+        each body's link vector at each tick ('body', 'light', 'space', or 'nothing' when all four bits are nought).
+        The observer never sees the universe, the machine or the modem's inside; it prepares nothing (the user does).
+        The depth y does not act here yet: the lens is not applied."""
+        from physics import spacetime
+        seen = modem.read(t0, n)
+        for b in seen["bodies"].values():
+            b["seen"] = tuple("nothing" if not any(v) else spacetime.link_reading(v)[0] for v in b["links"])
+        return seen
 
 def from_u(u: float | Fraction) -> Observer:
     return Observer(math.atanh(float(u)))

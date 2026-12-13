@@ -65,6 +65,24 @@ def check_confined(ps: Iterable[P.Particle]) -> None:
         raise AssertionError(f"confinement: {[p.name for p in ps]} carries colour {colour(ps)}")
 
 
+_BARYON = {"Q": Fraction(1, 3), "u": Fraction(1, 3), "d": Fraction(1, 3),
+           "Qbar": Fraction(-1, 3), "u^c": Fraction(-1, 3), "d^c": Fraction(-1, 3)}
+
+
+def baryon(ps: Iterable[P.Particle]) -> Fraction:
+    """Baryon number by name: a third for each quark (Q, u, d), minus a third for each antiquark; nothing for the
+    rest, X included (run 2419). Not a linear function of the roots: the total root does not carry it."""
+    return sum((_BARYON.get(p.name, Fraction(0)) for p in ps), Fraction(0))
+
+
+def lepton(ps: Iterable[P.Particle], k0: int = 0) -> Fraction:
+    """Lepton number: B - (B - L), with B - L the Cartan charge of particles.b_minus_l on the four families leaving out
+    the ring place k0 (run 2320). One for a lepton, minus one for an antilepton, nothing for the Higgs-like doublets
+    (L roots off k0); off the families it is whatever this leaves. Not linear in the roots (B is not)."""
+    ps = list(ps)
+    return baryon(ps) - sum((P.b_minus_l(p, k0) for p in ps), Fraction(0))
+
+
 def charge(ps: Iterable[P.Particle]) -> Fraction:
     return sum((p.charge for p in ps), Fraction(0))
 

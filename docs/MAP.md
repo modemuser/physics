@@ -40,7 +40,7 @@ Marks: ■ proven, ▣ computed, ▤ by-hand, ◆ adopted, ◇ put-in, ○ open,
 | [Spine chapter: Quantum mechanics: the walk](#sp_13) | 53 | 110 | 2 |  |  | 5 |  |  |  |  | 170 | 3 |
 | [Spine chapter: Electromagnetism and light](#sp_14) | 9 | 24 | 2 |  |  | 1 |  |  |  |  | 36 | 2 |
 | [Spine chapter: Gravitation](#sp_15) | 75 | 139 | 10 |  |  | 6 |  | 1 |  |  | 231 | 13 |
-| [Spine chapter: Atomic and nuclear physics](#sp_16) | 2 | 205 | 2 |  |  | 2 |  |  |  |  | 211 | 4 |
+| [Spine chapter: Atomic and nuclear physics](#sp_16) | 2 | 206 | 2 |  |  | 2 |  |  |  |  | 212 | 4 |
 | [Spine chapter: Particle physics: the masses](#sp_17) | 27 | 119 |  |  | 1 | 5 |  | 4 | 1 |  | 157 |  |
 | [Spine chapter: Thermodynamics](#sp_18) | 12 | 17 | 3 |  |  |  |  |  |  |  | 32 |  |
 | [Spine chapter: Cosmology: the world as a whole](#sp_19) | 4 | 13 | 3 |  |  |  |  |  | 1 |  | 21 | 2 |
@@ -67,7 +67,7 @@ Marks: ■ proven, ▣ computed, ▤ by-hand, ◆ adopted, ◇ put-in, ○ open,
 | [What is put in: E8, the order of nodes, the tower's readings](#putin) | 3 | 4 |  | 2 | 32 | 4 | 59 |  |  | 3 | 107 | 3 |
 | [Pictures, in his words](#pictures) | 2 | 3 |  |  |  | 12 |  |  |  |  | 17 |  |
 
-Worked cases in all: 193 of 2014 results.
+Worked cases in all: 193 of 2015 results.
 
 ## Headlines
 
@@ -4466,6 +4466,7 @@ b-Gb against the chart by region (mean, signed): N or Z = 50 2.70 (+2.70) -> 2.2
 - ▣ `CRY-NEW-165` **The ten-ball is the proton's alone: m_p/m_e = 6! V_10 = (5 + 1) pi^5, the unit ball over the ten slots (one pi per place of the ring of five); no other mass ratio (n, mu, tau, pi, K, W, Z, H) is a ball.** Computed (run 2379; modem.numbers ball_volume, ball_hits, proton_electron_ratio; test). Ball grammar (a/b) V_d, d = 1..24, a, b in the structure's integers and 6!, 7!: 3768 expressions. m_p/m_e: 720 V_10 (-1.9e-5; post hoc). No hit for n, mu, tau, pi+-, pi0, K+-, W, Z, H at their tolerances. With V_10 = pi^5/5! the reading is (places + 1) pi^places on the ring of five; ten = C(5, 2) the slots where nucleons sit. — runs 2379 *Open: A count match with a reading, not a mechanism: why a bound mass is a ball over the ten slots. The neutron as 6 pi^5 plus a w-step is untested.*
 - ▣ `CRY-NEW-166` **The neutron step is not a modem number (all alphabet hits at chance); split as Delta_q - Delta_EM with the light from the roots (sum Q_i Q_j: 0 for uud, -1/3 for udd), Delta_EM = 0.269 MeV at one raster step and Delta_q = 1.562 MeV, near m_N/600 (a guide that rests on the distance chosen).** Computed (run 2380; modem.numbers, particles.hadrons, matter.few_body). (m_n - m_p)/m_e = 2.530988, m_n/m_e - 6 pi^5 = 2.565553, (m_n - m_p)/(alpha m_p) = 0.188893, m_n/m_p - 1 = 1.378e-3, the step over the pull's w = 1.360: every hit of size <= 8 within 1e-5 or 1e-4 has chance 0.17 to 0.99. The light: pair sums of quark charges from hadrons.baryon are 0 (uud) and -1/3 (udd); at sqrt2 u = 1.78 fm one pair is 4 alpha kappa/sqrt2 = 0.8075 MeV, so Delta_EM = 0.269 MeV and Delta_q = 1.5625 MeV = 3.058 m_e = m_N/600.9. — runs 2380 *Open: Where the quarks sit inside a nucleon (fixes Delta_EM; one raster step is probably too far: standard estimates 0.6 to 1 MeV, from memory); the down-up step in the modem.*
 - ▣ `CRY-NEW-167` **The quark roots place a nucleon's quarks: like quarks one raster step apart (<a,b> = 1), unlike two (<a,b> = 0); the unlike terms cancel, so the proton's own light exceeds the neutron's by alpha hbar c/(3 sqrt2 u) = 0.269 MeV, and the quark part of the neutron step is 1.5625 MeV.** Computed (run 2381; particles.hadrons.own_light_by_roots; test). hadrons.baryon(u, u, d): <uu> = 1, <ud> = 0, 0; (u, d, d): <ud> = 0, 0, <dd> = 1. With the roots as raster places (neighbours at |r|^2 = 2), sum Q_i Q_j / |a_i - a_j| = +0.09205 (proton), -0.14365 (neutron), difference exactly 1/(3 sqrt2). Times alpha hbar c/u (u = 6 hbar/(m c), 1.1419 MeV): 0.2692 MeV. m_n - m_p = Delta_q - Delta_EM gives Delta_q = 1.5625 MeV. — runs 2381 *Open: Rests on the raster unit u; standard estimates of the light part are larger (from memory). The quark part (the down-up step) is not yet from the structure.*
+- ▣ `CRY-NEW-168` **The down-up step is in the machine: under the standing doublets, at ring mode k = 0 the up quark is massless and the down quark has the electron's mass (three colours each); read on the structure, m_n - m_p = 3 m_e - alpha hbar c/(3 sqrt2 u) = 1.264 MeV.** Computed (run 2382; particles.masses tables and masses_by_mode, hadrons.neutron_proton_step; test). The e, d, u spectra under H_d, H_u: e and d equal at every observer's turn delta (10.898, 46.165, 47.434 day units; delta only rescales), u the same less the largest; carriers 3 and up give none. At k = 0: e 47.434 (once), d 47.434 (three colours), u 0 (three colours). With one electron per colour, the light from the quark roots (CRY-NEW-167) and m_e = m_p/(6 pi^5): m_n - m_p = 1.53303 - 0.26916 = 1.26387 MeV. — runs 2382 *Open: Readings: one electron per colour (formed after the split gave 3.06 m_e), the nucleon's quarks in the k = 0 mode, u = 6 hbar/(m c); the modem not yet applied to the step or the light.*
 
 <a id="sp_17"></a>
 ## Spine chapter: Particle physics: the masses

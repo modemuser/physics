@@ -176,11 +176,26 @@ def test_the_nucleons_own_light() -> None:
     assert abs(d - 1 / (3 * math.sqrt(2))) < 1e-12
 
 
+def test_the_down_up_step_in_the_machine() -> None:
+    """run 2382: under the standing doublets, at ring mode k = 0 the electron and the down quark (three colours) share one
+    mass and the up quark (three colours) is massless; the neutron step read on the structure is 3 m_e - light/(3 sqrt2)"""
+    import math
+    import numpy as np
+    from physics.particles import masses as M, hadrons as H
+    dbl, tabs = M.standing_doublets(), M.mass_tables()
+    Dd, Du = M.standing_day(dbl["H_d"]), M.standing_day(dbl["H_u"])
+    at0 = lambda D, key: sorted(round(m.m, 9) for m in M.masses_by_mode(D, *tabs[key]) if m.k_left == 0 and m.k_right == 0)
+    e, d, u = at0(Dd, "e|L"), at0(Dd, "d|Qd"), at0(Du, "u|Qu")
+    assert len(e) == 1 and d == e * 3 and len(u) == 3 and max(u) < 1e-9
+    assert abs(H.neutron_proton_step(1.0, 1.0) - (3 - 1 / (3 * math.sqrt(2)))) < 1e-12
+
+
 if __name__ == "__main__":
     for n in ("test_every_root_has_a_name_and_the_counts_are_su5_x_su5", "test_charges_textbook_and_the_drift",
               "test_one_family_of_the_ring", "test_hand_from_the_z5_grading",
               "test_pauli_by_structure", "test_confinement_asserts_and_integer_charges",
               "test_hydrogen_is_neutral_and_a_family_cancels",
               "test_every_corner_keeps_charge_and_colour", "test_b_minus_l_is_a_cartan_charge",
-              "test_statistics_is_not_a_grading_of_the_bracket", "test_the_nucleons_own_light"):
+              "test_statistics_is_not_a_grading_of_the_bracket", "test_the_nucleons_own_light",
+              "test_the_down_up_step_in_the_machine"):
         globals()[n](); print("ok", n)

@@ -85,10 +85,76 @@ def test_the_window_curve_in_the_copies_frame() -> None:
     assert kept == 0
 
 
+def test_colour_shows_below_the_day_and_never_in_a_nucleon() -> None:
+    """Run 2407 (CRY-NEW-196). Tick's frame: a single quark's colour averaged over a window of the ladder is nonzero
+    at every start for a tick and for the hour (10 ticks) and exactly zero for a day (30) and a body (120); the 90
+    quark triples (charges 2/3, 2/3, -1/3) that sum to the proton root are colourless at every tick."""
+    from fractions import Fraction as F
+    from physics import particles as P
+    from physics.machine import tick
+    from physics.matter import seesaws as S
+    W = tick.tick_matrix()
+
+    def step(r: tuple[int, ...]) -> tuple[int, ...]:
+        return tuple(int(x) for x in tick.act(W, r))
+
+    def colour(r: tuple[int, ...]) -> tuple[F, ...]:
+        f = P.particle(r).force[:3]
+        m = F(sum(f), 3)
+        return tuple(F(x) - m for x in f)
+
+    def orbit(r: tuple[int, ...], n: int) -> list[tuple[int, ...]]:
+        out = [r]
+        for _ in range(n - 1):
+            out.append(step(out[-1]))
+        return out
+
+    quarks = [tuple(p.root) for p in P.all_particles() if p.name in ("Q", "u", "d", "u^c", "d^c", "Qbar")]
+    for q in quarks:
+        cols = [colour(x) for x in orbit(q, 150)]
+        for k, shows in ((1, True), (10, True), (30, False), (120, False)):
+            for s in range(30):
+                w = tuple(sum((c[i] for c in cols[s:s + k]), F(0)) for i in range(3))
+                assert (w != (0, 0, 0)) == shows
+    proton = S.proton(S.all_slots()[0])
+    byq: dict[F, list[tuple[int, ...]]] = {}
+    for x in P.all_particles():
+        if x.name != "gluon" and colour(tuple(x.root)) != (0, 0, 0):
+            byq.setdefault(F(x.charge), []).append(tuple(x.root))
+    trip = [(a, b, c) for a in byq[F(2, 3)] for b in byq[F(2, 3)] if b > a for c in byq[F(-1, 3)]
+            if tuple(x + y + z for x, y, z in zip(a, b, c)) == tuple(proton)]
+    assert len(trip) == 90
+    for t in trip:
+        orbs = [orbit(q, 30) for q in t]
+        for i in range(30):
+            assert tuple(sum((colour(o[i])[c] for o in orbs), F(0)) for c in range(3)) == (0, 0, 0)
+
+
+def test_the_windows_of_resolution() -> None:
+    """Run 2407 (CRY-NEW-196): the four windows, body, frame, hour, tick, and the rings each leaves unaveraged."""
+    from physics.modem import windows as Wn
+    assert [r.ticks for r in Wn.RUNGS] == [120, 30, 10, 1]
+    assert Wn.window_shows(30) == {"ring of three": False, "ring of five": False}
+    assert Wn.window_shows(10) == {"ring of three": True, "ring of five": False}
+    assert Wn.window_shows(1) == {"ring of three": True, "ring of five": True}
+    assert abs(Wn.energy_gev(1, 0.939) - 28.17) < 1e-9
+    from physics import particles as P
+    u = next(tuple(p.root) for p in P.all_particles() if p.name == "u")
+    assert Wn.colour_seen(u, 10) and not Wn.colour_seen(u, 30)
+    try:
+        Wn.window_shows(0)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("a window below one tick")
+
+
 def main() -> int:
     for t in (test_the_twelve_carriers_are_the_twelve_steps_of_space,
               test_carriers_are_roots_of_e8_and_steps_are_roots_of_e12, test_the_dictionary_is_an_isometry_of_e12,
-              test_two_frames_each_hold_one_motion_still, test_the_window_curve_in_the_copies_frame):
+              test_two_frames_each_hold_one_motion_still, test_the_window_curve_in_the_copies_frame,
+              test_colour_shows_below_the_day_and_never_in_a_nucleon,
+              test_the_windows_of_resolution):
         t()
         print(f"ok {t.__name__}", flush=True)
     return 0

@@ -1,0 +1,80 @@
+"""The windows of resolution: what an observer sees through a window of the machine's own units (run 2407).
+
+A measurement reads the machine through a window of ticks. The natural windows are the machine's units:
+
+    body (beth, four frames, 120 ticks)  >  frame (daleth, a day, 30)  >  hour (daleth/3, 10)  >  tick (aleph, 1)
+
+The labels of the 240 roots ride on the tick's rings of 3 and 5 (CRY-NEW-195), so what a window shows is decided by
+which rings it averages away: a window that 3 divides averages the ring of three (colour's clock in the tick's own
+frame), one that 5 divides the ring of five. Hence the layers (CRY-NEW-196):
+
+    body, frame   colourless: every single quark's colour averages to zero; hadrons, the nucleon colourless
+    hour          colour shows: 10 is not a multiple of 3; the ring of five is averaged away
+    tick          everything shows; no window is shorter: the tick is the machine's smallest step
+
+Energies: a window of k ticks is read at an energy proportional to 1/k. The scale is one put-in: here a day's window
+at a rest energy given by the caller (the nucleon's: the walk's scale kappa = m_N c^2/daleth, matter.few_body.walk_scale),
+so E_k = m c^2 daleth/k. A reading and a guide, not derived; the scale is the one put-in and the shape is the test.
+
+    RUNGS                     the four rungs, largest window first
+    window_shows(k)           which rings a window of k ticks leaves unaveraged
+    energy_gev(k)             the energy of a window of k ticks on that scale
+    colour_seen(root, k)      does a root's colour (tick's frame) survive a window of k ticks, from every start
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from fractions import Fraction
+
+from physics.machine import tick
+
+DAY = tick.DAY
+
+
+@dataclass(frozen=True)
+class Rung:
+    name: str
+    symbol: str
+    ticks: int
+    layer: str
+
+
+RUNGS: tuple[Rung, ...] = (
+    Rung("body", "beth", 4 * DAY, "bodies: four frames; colourless"),
+    Rung("frame", "daleth", DAY, "hadrons: one frame; colourless"),
+    Rung("hour", "daleth/3", DAY // 3, "colour: the ring of three shows"),
+    Rung("tick", "aleph", 1, "everything: both rings; nothing finer"),
+)
+
+
+def window_shows(k: int) -> dict[str, bool]:
+    """Which of the tick's rings a window of k ticks leaves unaveraged (the labels ride on the rings of 3 and 5)."""
+    if k < 1:
+        raise ValueError("no window is shorter than one tick")
+    return {"ring of three": k % 3 != 0, "ring of five": k % 5 != 0}
+
+
+def energy_gev(k: int, rest_energy_gev: float) -> float:
+    """The energy of a window of k ticks, E_k = m c^2 daleth/k, with a day's window at the rest energy (a reading)."""
+    if k < 1:
+        raise ValueError("no window is shorter than one tick")
+    return rest_energy_gev * DAY / k
+
+
+def colour_seen(root: tuple[int, ...], k: int) -> bool:
+    """Does a root's colour, in the tick's own frame (physics.particles), survive the mean over k ticks from some
+    start of the day?"""
+    from physics import particles as P
+    W = tick.tick_matrix()
+    seq = [tuple(int(x) for x in root)]
+    for _ in range(DAY + k):
+        seq.append(tuple(int(x) for x in tick.act(W, seq[-1])))
+
+    def colour(r: tuple[int, ...]) -> tuple[Fraction, ...]:
+        f = P.particle(r).force[:3]
+        m = Fraction(sum(f), 3)
+        return tuple(Fraction(x) - m for x in f)
+
+    cols = [colour(r) for r in seq]
+    return any(tuple(sum((c[i] for c in cols[s:s + k]), Fraction(0)) for i in range(3)) != (0, 0, 0)
+               for s in range(DAY))

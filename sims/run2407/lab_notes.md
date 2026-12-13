@@ -61,7 +61,7 @@ identity in time, the copies' frame in space, no single root both. **Next:** the
 nucleon as three quark roots, the seesaw pairs, a deuteron): do their combined labels win the hour though their parts
 do not. Data comparison (R-ratio, parton momentum fractions) waits until this is understood.
 
-## The ladder of windows: body, frame, hour, tick
+## The windows of resolution: body, frame, hour, tick (code: physics.modem.windows)
 
 **Asked.** High energy as a shrinking window, in the natural units: four frames, one frame, a third of a frame, one
 tick. **Thought before the numbers.** The labels ride on the rings of 3 and 5 only, so a window that is a multiple of
@@ -72,3 +72,30 @@ colour did NOT vanish over a day: in the copies' frame colour (p_1, p_3) has a s
 windows (largest 0.4), 0.91 at the hour, 0.70 at a tick. Prediction failed for single roots in this frame. **Limits:**
 copies' colour is not the tick's frame's colour (the clock of three); single roots are not hadrons. **Next:** a
 nucleon's three quark roots through each rung; colour in the tick's frame at the hour.
+
+## The nucleon through the ladder, colour in the tick's frame
+
+**Asked.** The ladder as energy windows in steps (four frames, one frame, the hour, one tick); hadrons a layer with
+the property of colourlessness; drill deeper and see colour. **Predicted:** in the tick's frame a single quark's colour
+turns with the clock of three, so it averages to zero over a day (a multiple of 3) and not over the hour (10, not a
+multiple of 3); the nucleon is colourless at every tick. **Found** (test
+`test_colour_shows_below_the_day_and_never_in_a_nucleon`): a single quark shows colour in every window at a tick and
+at the hour (1.000), in none at a day and a body (0.000); all 90 quark triples (2/3, 2/3, -1/3) summing to the proton
+root are colourless at every tick, so at every rung. Prediction held. The layer boundary is between the hour and the
+day, where 3 starts to divide the window.
+
+**The rungs on an energy axis (a guide, one scale put in).** With a day's window at the nucleon's rest energy (the
+walk's scale kappa = m_N c^2/30 already in the code) and E proportional to one over the window, E_k = m_N c^2 30/k:
+body 0.23 GeV, day 0.94 GeV, hour 2.8 GeV, tick 28 GeV. Measured landmarks, from memory and not compared as data:
+Lambda_QCD about 0.2 to 0.3 GeV; the nucleon; colour counting in R and quarks in deep inelastic scattering from about
+2 to 3 GeV; gluon jets first seen near 27 to 30 GeV. Below a tick there is no finer window.
+
+## Below a tick, and bigger colliders (a reading, to be tested)
+
+No window is shorter than a tick (`windows.window_shows(0)` raises). On the nucleon's scale the tick sits at
+E = m_N c^2 x 30 = 28 GeV; on the hinge's scale (E_h about 185 GeV taken as the tick) the hour is 18.5 GeV, the day
+6.2 GeV, the body 1.5 GeV. Either way colliders running at TeV reach the tick already. Reading: above the tick more
+energy opens no finer window; it goes into the observer's depth (rapidity: more and harder jets of the same kinds), and
+no layer below quarks and leptons appears at any collider. Neck out: quarks and leptons show no substructure at any
+energy. The weak scale (W, Z, Higgs, top) lies at or above the tick on the nucleon's scale: where it sits among the
+windows (the ring of two, which the labels do not carry) is open, and decides between the two scales.

@@ -101,3 +101,17 @@ examples: [('nu^c', 'other', 4, 4), ('e^c', None, 0, 0), ('d', 'Higgs-shaped', 4
   tick ( 1 ticks): windows with colour != 0: 0.700  max |colour| 2.000  mean |Q - Q_day| 0.3700
   hour (10 ticks): windows with colour != 0: 0.908  max |colour| 0.400  mean |Q - Q_day| 0.0161
   day  (30 ticks): windows with colour != 0: 0.883  max |colour| 0.400  mean |Q - Q_day| 0.0000
+
+--- tick frame: single quark roots, colour averaged over each rung (all starts)
+  tick (  1): windows where a single quark shows colour: 1.000
+  hour ( 10): windows where a single quark shows colour: 1.000
+  day  ( 30): windows where a single quark shows colour: 0.000
+  body (120): windows where a single quark shows colour: 0.000
+
+proton-root triples (2/3, 2/3, -1/3): 90
+--- the nucleon (each triple), total colour by rung
+  tick (  1): windows where the nucleon shows colour: 0.000  (max 0.000)
+  hour ( 10): windows where the nucleon shows colour: 0.000  (max 0.000)
+  day  ( 30): windows where the nucleon shows colour: 0.000  (max 0.000)
+  body (120): windows where the nucleon shows colour: 0.000  (max 0.000)
+triples colourless at tick 0: Counter({True: 90})

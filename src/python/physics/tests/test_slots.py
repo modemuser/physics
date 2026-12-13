@@ -43,6 +43,20 @@ def test_carrier_rules_that_give_all_eight() -> None:
     eight = S.eight_places()[0]
     assert S.carrier_closures(eight, ("six", "three")) == [2, 8, 14, 20, 28, 40, 50, 70, 82, 112, 126, 168, 184, 240]
     assert S.carrier_closures(eight, ("place",)) == [2, 6, 8, 14, 20, 28, 40, 50, 70, 82, 112, 126, 168, 184, 240]
+    # run 2352: every link carried by a place goes into the new place: a + b = +-h_n with b filled
+    from physics import e8
+    R = [tuple(r) for r in e8.ROOTS]
+    names = {r: S.root_type(r, eight) for r in R}
+    filled: list = []
+    for n in range(1, 9):
+        fset = set(filled)
+        shell = [r for r in R if r not in fset and names[r][1] <= set(eight[:n])]
+        for a in shell:
+            for b in filled:
+                c = tuple(x + y for x, y in zip(a, b))
+                if c in names and names[c][0] == "place":
+                    assert c in (eight[n - 1], tuple(-x for x in eight[n - 1]))
+        filled += shell
 
 
 def main() -> int:

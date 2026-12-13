@@ -60,3 +60,15 @@ is no better than three ticks. **So** a lone root is not what the observer sees 
 identity in time, the copies' frame in space, no single root both. **Next:** the hour as the now on bound states (a
 nucleon as three quark roots, the seesaw pairs, a deuteron): do their combined labels win the hour though their parts
 do not. Data comparison (R-ratio, parton momentum fractions) waits until this is understood.
+
+## The ladder of windows: body, frame, hour, tick
+
+**Asked.** High energy as a shrinking window, in the natural units: four frames, one frame, a third of a frame, one
+tick. **Thought before the numbers.** The labels ride on the rings of 3 and 5 only, so a window that is a multiple of
+15 averages both away (the day shows only the day line), the hour (10) averages the ring of five and keeps exactly the
+ring of three, one tick shows everything. **Predicted:** colour vanishes over a day and survives the hour (the shape of
+confinement). **Found:** charge as thought (spread about the day 0.370 at a tick, 0.016 at the hour, 0 at the day);
+colour did NOT vanish over a day: in the copies' frame colour (p_1, p_3) has a steady part, nonzero in 0.88 of day
+windows (largest 0.4), 0.91 at the hour, 0.70 at a tick. Prediction failed for single roots in this frame. **Limits:**
+copies' colour is not the tick's frame's colour (the clock of three); single roots are not hadrons. **Next:** a
+nucleon's three quark roots through each rung; colour in the tick's frame at the hour.

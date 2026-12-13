@@ -8,6 +8,7 @@ installs it, so `import physics` works from any script. (Until 11 Dec it was cal
 Run the tests (about a second; pytest is not installed, but the names are pytest-compatible):
 
     .venv/bin/python -m physics.tests.test_paper
+    .venv/bin/python -m physics.tests.nuclei.test_chart      # one folder's tests: tests/ mirrors the package
 
 Conventions (also in `e8/__init__.py` and `machine/tick.py`): nodes 1..8 Bourbaki, node 0 the affine node (acts on E8 as
 s_theta); words apply the first listed reflection first; default order (4,2,3,5,1,6,7,8,0); bits g_t = <W^t a, theta>,
@@ -16,7 +17,8 @@ t = 0..29; particle labels are `particles` (one set, the tick's frame).
 The package follows the storeys, from what is counted to what is measured, and then the ladder of scale a physicist
 climbs: particles, nuclei, atoms, molecules (13 Dec 2026):
 
-    e8/          the roots, reflections, Weyl orders; lattice (the 120 lines, frames, theta series); series (E_n's numbers);
+    e8/          Root (a root as a vector: -r its opposite, a + b, a @ b; r.name, r.charge, r.bits); the roots,
+                 reflections, Weyl orders; lattice (the 120 lines, frames, theta series); series (E_n's numbers);
                  icosian (E8 as the icosians)
     machine/     the machine and the engines its loop steps: tick (W, bits, counts, the day, the drift); loop (the game
                  loop: engines step, readers read); plate (E8 pixels stepped exactly); holons (one E8 at every lattice point)
@@ -25,24 +27,32 @@ climbs: particles, nuclei, atoms, molecules (13 Dec 2026):
     stack/       frame (a body as four day sums on four links); bodies (a body over several frames)
     observer.py  the observer: depth, shares, the boost plane, frames, the now, the arrow, bodies adding counts, drift
     spacetime/   the complement of E8 in E_n, null links, signature (n - 9, 1); gravity (clock and ruler as a field);
-                 dictionary (the modem's links to space-time's)
+                 dictionary (the modem's links to space-time's); net (Net: the four-link net in a box, its links,
+                 hop, the walk's dispersion; green_table, the one Green function)
     quantum/     Bell, Tsirelson, Sorkin (the package); walk; net (Grover walk); spin; exchange; fermions; born; thread
     light/       light as a root with its opposite (the package); exchange (why like charges repel); kernel; coupling
     particles/   the one label set: each root a pair of SU(5) weights with its name, Y, T3, charge, places; vertices
                  (meetings of three); chain; feynman (signed histories); hadrons; masses; copies; invariants
-    nuclei/      census (the nucleus's objects in one E8); slots (where nucleons sit); seesaws (the particles on the slots,
-                 the tower that closes into SU(4)); one_holon; day_split; force/ (exchange: the signs; day_product: the
-                 pair's energy and channels); spin_isospin (Wigner's SU(4) ground states, the deuteron crystal);
-                 few_body (the light nuclei walking); sweep; chart (every nuclide's binding from helium-4 units)
-    atoms/       measured (NIST shells with error bars); on_the_net (the atom on the net); targets; hydrogen; recoil
-                 (the reduced mass); valence; walkers/ (feynman_kac, signed, cloud: the atom by walking); field/
-                 (self_consistent, hartree_fock, correlation, screened: the atom by its own field)
-    molecules/   hydrogen (H2+ and H2); water
+    nuclei/      Nucleus(Z, N): one object, every view of a nucleus; measured (the IAEA bindings); census (the
+                 nucleus's objects in one E8); slots (where nucleons sit); seesaws (the particles on the slots, the
+                 tower that closes into SU(4)); one_holon; day_split; force/ (exchange: the signs; day_product: the
+                 pair's energy and channels); spin_isospin (SpinIsospin(A, Z): Wigner's SU(4) space, ground states,
+                 the deuteron crystal); few_body (the light nuclei walking); sweep; chart (every nuclide's binding
+                 from helium-4 units)
+    atoms/       Atom(Z): one object, every view of an atom; measured (NIST shells with error bars); on_the_net (the
+                 atom on the net); targets; hydrogen; recoil (the reduced mass); valence; walkers/ (feynman_kac,
+                 signed, cloud: the atom by walking); field/ (grid, self_consistent, hartree_fock, correlation,
+                 screened: the atom by its own field)
+    molecules/   Molecule(nuclei): one object for a molecule; hydrogen (H2+ and H2); water
     thermo/      information; boltzmann
-    labels.py    the names people gave, put on what the machine outputs
-    pipeline.py  Machine (E8) -> BitStream -> Modem (E9) -> View (E12), CPT flips
+    labels.py    the names people gave, put on what the machine outputs; TEXTBOOK (the fields as a textbook
+                 tabulates them) and check(), which sets each name beside what the machine reads off its root
+    pipeline.py  Machine (E8) -> BitStream -> Modem (E9) -> View (E12), CPT flips; in the game loop the Machine is an
+                 engine and ModemReader a reader that gives one View a day
     config.py    the one settings table: givens, put-ins, interpretations, numerics, borrowed and found laws
     blanks.py    the work plan: open blanks as functions that raise NotImplementedError
+    tests/       mirrors the package folder by folder (tests/nuclei/, tests/atoms/, ...); tests/laws/ is the textbook
+                 view: the named laws and the established results; run_all runs them all in the ladder's order
 
 Until 13 Dec nuclei, atoms and molecules were one folder, `matter/` (and the nucleus's census was `light/nucleus.py`);
 runs from 2311 to 2410 were moved to the new paths.
@@ -75,8 +85,8 @@ check that the package agrees with a published statement or a named law, recompu
 a stated tolerance where it is numeric). It is not a proof: the proofs are the Lean theorems each law's docstring cites.
 
     .venv/bin/python -m physics.tests.run_all             # all three suites, one line per test, then the counts (about 15 s)
-    .venv/bin/python -m physics.tests.test_established    # 46 tests, one per established result (registry/established.json)
-    .venv/bin/python -m physics.tests.test_laws           # 39 tests, one per proven named law (crystal.jsonl)
+    .venv/bin/python -m physics.tests.laws.test_established    # 46 tests, one per established result (registry/established.json)
+    .venv/bin/python -m physics.tests.laws.test_laws           # 39 tests, one per proven named law (crystal.jsonl)
     CORE_SLOW=1 .venv/bin/python -m physics.tests.run_all # also tests a module lists in SLOW (none yet)
 
 Counts (7 Dec): established results filled 28 (25 tested), part 20 (14 tested: the filled part), different or not evaded 7 (7 tested as

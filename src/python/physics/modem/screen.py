@@ -1407,29 +1407,128 @@ def d4_bound_state() -> dict[str, Any]:
 
 
 
-# -- How what arrives is read (run 2332) ---------------------------------------------------------------------------
+# -- How what arrives is read (run 2332, run 2405, run 2406) --------------------------------------------------------
 
-def arrives_as(v: Sequence[Any], frames: int = 4) -> dict[str, Any]:
-    """What a vector of E8 arrives as on E12's four links, over a body's four frames by default (frames=4: the day sums
-    of its four images under the turn of four, one frame per link, as in over_four_frames; a window sliding along the
-    turn reads the same, the links' form being symmetric under a cyclic turn of the links), or in one frame (frames=1:
-    the projection pi5, which is the charge image). Read two ways (spacetime.link_reading is the links' form):
+def _link_form(m: Sequence[int | Fraction]) -> tuple[str, Fraction]:
+    """Exact E12 four-link causal form: <m, m> = -2 sum_(i<j) m_i m_j for m = sum m_i n_i.
+    Matches spacetime.link_reading(m) for nonzero m, and avoids building E12 vectors per tick."""
+    if not any(m):
+        return "nothing", Fraction(0)
+    q = -2 * sum((Fraction(m[i]) * Fraction(m[j]) for i in range(4) for j in range(i + 1, 4)), Fraction(0))
+    return ("light" if q == 0 else "body" if q < 0 else "space"), q
+
+
+def _dot_theta(v: Sequence[int | Fraction]) -> int | Fraction:
+    from physics.e8 import THETA
+    val = sum((Fraction(THETA[i]) * int(CARTAN[i, j]) * Fraction(v[j]) for i in range(8) for j in range(8)), Fraction(0))
+    return int(val.numerator) if val.denominator == 1 else val
+
+
+def window(v: Sequence[Any], t: int, order: Sequence[int] | None = None) -> tuple[int | Fraction, ...]:
+    """The tick-level sliding window on E12's four links at tick t (run 1941, CRY-1564; run 2406):
+
+        window(v, t) = (g_t(C4^0 v), g_t(C4^1 v), g_t(C4^2 v), g_t(C4^3 v)),
+
+    where g_t(x) = <W^t x, theta> (t mod 30) and C4 = s_0 s_8 s_7 is the turn of four. Run 1941 ran this on the 240
+    roots (V_t = sum_i g_t(C4^i alpha) n_i), restarting W^t from t = 0..29 in parallel across the four frames rather
+    than chaining 120 ticks sequentially; this function reproduces run 1941 on every root and extends it linearly to
+    arbitrary E8 vectors (sums of roots such as hydrogen, deuteron, helium-4)."""
+    from physics.machine import tick
+    ord_t = tuple(tick.STANDARD_ORDER if order is None else order)
+    t_mod = t % tick.DAY
+    w_t = tick._powers(ord_t)[t_mod]
+    c4 = tick.turn_of_four()
+    if all(isinstance(a, int) or (isinstance(a, Fraction) and a.denominator == 1) for a in v):
+        xi = np.array([int(a) for a in v], dtype=np.int64)
+        out_i: list[int] = []
+        for _ in range(4):
+            out_i.append(int(tick._THETA_ROW @ (w_t @ xi)))
+            xi = c4 @ xi
+        return tuple(out_i)
+    x = [Fraction(a) for a in v]
+    out: list[int | Fraction] = []
+    for _ in range(4):
+        wx = [sum((int(w_t[i, j]) * x[j] for j in range(8)), Fraction(0)) for i in range(8)]
+        out.append(_dot_theta(wx))
+        x = [sum((int(c4[i, j]) * x[j] for j in range(8)), Fraction(0)) for i in range(8)]
+    return tuple(out)
+
+
+def window_day(v: Sequence[Any], order: Sequence[int] | None = None) -> tuple[tuple[int | Fraction, ...], ...]:
+    """All 30 tick-level link tuples (window(v, t) for t in 0..29) for an E8 vector v (run 1941, run 2406)."""
+    from physics.machine import tick
+    ord_t = tuple(tick.STANDARD_ORDER if order is None else order)
+    if all(isinstance(a, int) or (isinstance(a, Fraction) and a.denominator == 1) for a in v):
+        gens = tick.generations(tuple(int(a) for a in v))
+        b4 = [tick.bits(g, ord_t) for g in gens]
+        return tuple(tuple(b4[i][t] for i in range(4)) for t in range(tick.DAY))
+    pows = tick._powers(ord_t)
+    c4 = tick.turn_of_four()
+    x = [Fraction(a) for a in v]
+    per_frame: list[list[int | Fraction]] = []
+    for _ in range(4):
+        bits_i: list[int | Fraction] = []
+        for t in range(tick.DAY):
+            wt = pows[t]
+            wx = [sum((int(wt[i, j]) * x[j] for j in range(8)), Fraction(0)) for i in range(8)]
+            bits_i.append(_dot_theta(wx))
+        per_frame.append(bits_i)
+        x = [sum((int(c4[i, j]) * x[j] for j in range(8)), Fraction(0)) for i in range(8)]
+    return tuple(tuple(per_frame[i][t] for i in range(4)) for t in range(tick.DAY))
+
+
+def arrives_as(v: Sequence[Any], frames: int | str = 4) -> dict[str, Any]:
+    """What a vector of E8 arrives as on E12's four links, over a body's four frames at day level by default
+    (frames=4: the day sums of its four images under the turn of four, one frame per link, as in over_four_frames; a
+    window sliding along the turn reads the same, the links' form being symmetric under a cyclic turn of the links),
+    in one frame (frames=1: the projection pi5, which is the charge image), or at tick level (frames='ticks': the 30
+    tick-level vectors window(v, t) of run 1941).
+
+    Day-level frames=4 stays the default because tick-level plurality/majority disagrees with frames=4 on some day-level
+    bodies (run 2406: 16 of 182 day-level body roots tie at body=12, light=12, including 12 moving deuterons; 12 at-rest
+    deuterons have body=6, nothing=24; the forward-18 hydrogen sum has space=19, body=11; 72 of 300 4-slot helium-4
+    pairs have space > body or body == light).
+
+    Read two ways at day/one-frame level (spacetime.link_reading is the links' form):
 
         form:   'nothing' (zero), 'light' (null), 'body' (time-like), 'space' (space-like)
         count:  'nothing', 'light' (one link used), 'body' (two or more), blind to the sign of a link
 
-    The two agree wherever the image has no mixed signs (-2 sum_(i<j) m_i m_j <= 0, zero iff one link at most). The
-    one-frame image of a root is exactly linear in its charges (charge_image): what arrives in one frame is a charge
-    vector, so every thing with no hypercharge, no weak isospin and no colour, a hydrogen atom among them, arrives as
-    nothing there; over four frames a hydrogen atom that is one root is a body in 36 of 60 placements (run 2405)."""
+    At frames='ticks', returns 'window' (30 four-link tuples), 'ticks' (counts of body/light/space/nothing),
+    'day_form', 'form' (strict plurality among nonzero kinds, 'nothing' if all 30 are zero, or 'mixed' on a tie),
+    'majority' (strict > 15 ticks, or None), and 'links' (the four day sums)."""
     from physics import spacetime
+    if frames == "ticks":
+        win = window_day(v)
+        ticks: dict[str, int] = {"body": 0, "light": 0, "space": 0, "nothing": 0}
+        for m in win:
+            ticks[_link_form(m)[0]] += 1
+        links = tuple(sum((m[i] for m in win[1:]), win[0][i]) for i in range(4))
+        day_form = _link_form(links)[0]
+        if ticks["nothing"] == len(win):
+            form = "nothing"
+        else:
+            nz = [(ticks[k], k) for k in ("body", "light", "space")]
+            top = max(c for c, _ in nz)
+            winners = [k for c, k in nz if c == top]
+            form = winners[0] if len(winners) == 1 else "mixed"
+        majority = next((k for k, c in ticks.items() if c > len(win) // 2), None)
+        return {
+            "links": links,
+            "window": win,
+            "ticks": ticks,
+            "day_form": day_form,
+            "form": form,
+            "majority": majority,
+            "mixed": any(any(x > 0 for x in m) and any(x < 0 for x in m) for m in win),
+        }
     if frames == 4:
         from physics.machine import tick
         m = tick.generation_day_sums(tuple(v))
     elif frames == 1:
         m = pi5(v)
     else:
-        raise ValueError("frames is 4 (a body's four frames) or 1 (one frame)")
+        raise ValueError("frames is 4 (a body's four frames), 1 (one frame), or 'ticks' (tick-level window)")
     used = sum(1 for x in m if x != 0)
     form = "nothing" if used == 0 else spacetime.link_reading(m)[0]
     count = "nothing" if used == 0 else "light" if used == 1 else "body"
@@ -1452,9 +1551,10 @@ def over_four_frames(v: Sequence[Any]) -> dict[str, Any]:
 def two_views() -> dict[str, Any]:
     """E12's two views of E8 as linear maps onto the four links: the light view (one frame, pi5, the charge image) and
     the body view (four frames, the day sums of the turn of four). Each sees four directions of E8; together they see
-    seven; the one direction both see is hypercharge; the one neither sees is zero on every force carrier and takes
-    -1, 0, +1 inside each matter multiplet (run 2405). Returns the ranks and the shared and unseen functionals on the
-    240 roots, in the order of e8.ROOTS."""
+    seven; the one direction both see is hypercharge; the one neither sees is <., s> for the unique pair +-s among the
+    20 neutral ring roots fixed by C4, s = (0,1,1,1,1,0,0,0), equal to ring[2] - ring[1] in Reading A and
+    (B - L)(k0=1) - (B - L)(k0=2) (runs 2405, 2406). Returns the ranks and the shared and unseen functionals on the 240
+    roots, in the order of e8.ROOTS."""
     import sympy as sp
     from physics import e8
     from physics.machine import tick
@@ -1468,6 +1568,48 @@ def two_views() -> dict[str, Any]:
     unseen = f * c[0] if len(c) == 1 else None
     return {"rank_light": p1.rank(), "rank_body": p4.rank(), "rank_both": p1.row_join(p4).rank(),
             "shared": shared, "unseen": unseen}
+
+
+def unseen_direction() -> dict[str, Any]:
+    """Exact identification of two_views()['unseen'] (run 2406): the unique pair +-s among the 20 neutral ring roots
+    fixed by C4, s = (0, 1, 1, 1, 1, 0, 0, 0), giving ring[2] - ring[1] in Reading A (CSB5) and B-L(1) - B-L(2)."""
+    s = (0, 1, 1, 1, 1, 0, 0, 0)
+    vals = tuple(inner(r, s) for r in ROOTS)
+    return {
+        "root": s,
+        "ring_weights": (0, -1, 1, 0, 0),
+        "b_minus_l_pair": (1, 2),
+        "values": vals,
+    }
+
+
+def two_views_at_tick(t: int, order: Sequence[int] | None = None) -> dict[str, Any]:
+    """Rank comparison between the light view (pi5) and the tick-t body window v -> window(v, t) on E8 (run 2406)."""
+    import sympy as sp
+    from physics import particles as PA
+    from physics.machine import tick
+    ord_t = tuple(tick.STANDARD_ORDER if order is None else order)
+    roots = [tuple(r) for r in ROOTS]
+    p1 = sp.Matrix([[sp.Rational(x) for x in pi5(r)] for r in roots])
+    p4_t = sp.Matrix([[sp.Rational(x) for x in window(r, t, ord_t)] for r in roots])
+    rk1 = p1.rank()
+    rkt = p4_t.rank()
+    rkb = p1.row_join(p4_t).rank()
+    inter = p1.row_join(-p4_t).nullspace()
+    y_col = sp.Matrix([sp.Rational(PA.particle(r).Y) for r in roots])
+    shares_y = False
+    if inter:
+        inter_vecs = sp.Matrix.hstack(*[p1 * v[:4, :] for v in inter])
+        shares_y = (inter_vecs.row_join(y_col).rank() == inter_vecs.rank())
+    return {
+        "tick": t % tick.DAY,
+        "rank_light": rk1,
+        "rank_body_tick": rkt,
+        "rank_both": rkb,
+        "inter_dim": len(inter),
+        "shares_Y": shares_y,
+        "unseen_dim": 8 - rkb,
+    }
 
 def charge_image(Y: Fraction, T3: Fraction, colour: Sequence[Fraction | int]) -> tuple[Fraction, ...]:
     """The screen's image from the charges alone: Y (-1, -1, -1, 0) + T3 (1, 1, 1, -2) + colour on the first three

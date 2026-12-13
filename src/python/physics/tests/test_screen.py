@@ -451,3 +451,103 @@ def test_CRY_NEW_15_odd_half_D_and_sigma_lambda_blindness():
     )
     K_std = screen.K_operator()
     assert all(K_inv[i, j] == K_std[i][j] for i in range(8) for j in range(8))
+
+
+def test_tick_window_reproduces_run1941_and_census() -> None:
+    """Run 2406: tick-level window reproduces run 1941 (3596 body, 1280 single-link light, 1020 space, 1304 nothing;
+    0 pure light), agrees with spacetime.link_reading, and keeps frames=4 as default because moving deuterons tie
+    (12 body, 12 light) and the forward-18 hydrogen sum is 19 space vs 11 body at tick level."""
+    from physics import spacetime
+    from physics.matter import seesaws as S
+
+    totals: collections.Counter[str] = collections.Counter()
+    null_shapes: set[tuple[int, ...]] = set()
+    pure_light = 0
+    tie_body_roots = 0
+
+    for r in e8.ROOTS:
+        res = screen.arrives_as(r, frames="ticks")
+        day_res = screen.arrives_as(r)
+        assert res["day_form"] == day_res["form"]
+        assert res["links"] == day_res["links"]
+        assert len(res["window"]) == tick.DAY
+        assert sum(res["ticks"].values()) == tick.DAY
+        for t in (0, 7, 14, 21, 29):
+            assert screen.window(r, t) == res["window"][t]
+            if any(res["window"][t]):
+                assert screen._link_form(res["window"][t]) == spacetime.link_reading(res["window"][t])
+        for m in res["window"]:
+            f, _ = screen._link_form(m)
+            totals[f] += 1
+            if f == "light":
+                null_shapes.add(tuple(sorted(abs(int(x)) for x in m)))
+        if res["ticks"]["light"] > 0 and res["ticks"]["body"] == 0 and res["ticks"]["space"] == 0:
+            pure_light += 1
+        if day_res["form"] == "body" and res["form"] != "body":
+            tie_body_roots += 1
+
+    assert dict(totals) == {"body": 3596, "light": 1280, "space": 1020, "nothing": 1304}
+    assert null_shapes == {(0, 0, 0, 1)}
+    assert pure_light == 0
+    assert tie_body_roots == 16
+
+    # Hydrogen one-root placements (60) and forward-18 sum
+    sl = S.all_slots()
+    one_root = [(k, l) for k in sl for l in sl if len(k & l) == 1]
+    h_day_body = [screen.arrives_as(S._plus(S.proton(k), S.electron(l)), frames="ticks")
+                  for k, l in one_root
+                  if screen.arrives_as(S._plus(S.proton(k), S.electron(l)))["form"] == "body"]
+    assert len(h_day_body) == 36 and all(x["form"] == "body" for x in h_day_body)
+    fwd18 = [S._plus(S.proton(k), S.electron(l)) for k, l in one_root
+             if screen.arrives_as(S._plus(S.proton(k), S.electron(l)))["form"] == "body"
+             and sum(screen.arrives_as(S._plus(S.proton(k), S.electron(l)))["links"]) < 0]
+    fwd18_sum = tuple(sum(c) for c in zip(*fwd18))
+    fwd18_ticks = screen.arrives_as(fwd18_sum, frames="ticks")
+    assert fwd18_ticks["day_form"] == "body" and fwd18_ticks["ticks"] == {"body": 11, "light": 0, "space": 19, "nothing": 0}
+
+    # Deuterons (30): 12 at rest (6 body, 24 nothing), 12 tied (12 body, 12 light, 3 space, 3 nothing), 6 moving body (16,0,6,8)
+    deut_ticks = [screen.arrives_as(S.place(k, l), frames="ticks") for k, l in S.deuterons()]
+    assert sum(1 for x in deut_ticks if x["ticks"] == {"body": 6, "light": 0, "space": 0, "nothing": 24}) == 12
+    assert sum(1 for x in deut_ticks if x["ticks"] == {"body": 12, "light": 12, "space": 3, "nothing": 3}) == 12
+    assert sum(1 for x in deut_ticks if x["ticks"] == {"body": 16, "light": 0, "space": 6, "nothing": 8}) == 6
+
+    # Bare proton (10) and bare neutron (10)
+    assert all(screen.arrives_as(S.proton(k), frames="ticks")["day_form"] == "body" for k in sl)
+    assert sum(1 for k in sl if screen.arrives_as(S.neutron(k), frames="ticks")["day_form"] == "space") == 1
+
+
+def test_unseen_direction_and_tick_level_two_views() -> None:
+    """Run 2406: two_views()['unseen'] is <., s> for the unique C4-fixed neutral ring root pair +-s = +-(0,1,1,1,1,0,0,0),
+    equal to ring[2] - ring[1] in Reading A and (B-L)(1) - (B-L)(2); stacked tick-level body window reaches rank 8 by t=5."""
+    import sympy as sp
+
+    tv = screen.two_views()
+    ud = screen.unseen_direction()
+    s = ud["root"]
+    assert particles.particle(s).name == "ring"
+    assert particles.particle(s).ring == ud["ring_weights"]
+    assert e8.act(tick.turn_of_four(), s) == s
+    assert [r for r in e8.ROOTS if particles.particle(r).name == "ring" and e8.act(tick.turn_of_four(), r) == r] == [
+        tuple(-x for x in s), s
+    ]
+
+    u_col = sp.Matrix(list(ud["values"]))
+    assert sp.Matrix.hstack(tv["unseen"], u_col).rank() == 1
+    ring_diff = sp.Matrix([particles.particle(r).ring[2] - particles.particle(r).ring[1] for r in e8.ROOTS])
+    assert sp.Matrix.hstack(u_col, ring_diff).rank() == 1
+    bl_diff = sp.Matrix([
+        sp.Rational(particles.b_minus_l(particles.particle(r), 1) - particles.b_minus_l(particles.particle(r), 2))
+        for r in e8.ROOTS
+    ])
+    assert sp.Matrix.hstack(u_col, bl_diff).rank() == 1
+
+    # Single-tick views never share Y; stacked ticks t=0..5 span full E8 (rank 8)
+    t0 = screen.two_views_at_tick(0)
+    t1 = screen.two_views_at_tick(1)
+    assert (t0["rank_light"], t0["rank_body_tick"], t0["rank_both"], t0["shares_Y"]) == (4, 3, 7, False)
+    assert (t1["rank_light"], t1["rank_body_tick"], t1["rank_both"], t1["shares_Y"]) == (4, 4, 8, False)
+    p4_stack = sp.Matrix.hstack(*[
+        sp.Matrix([[sp.Rational(x) for x in screen.window(r, t)] for r in e8.ROOTS])
+        for t in range(6)
+    ])
+    assert p4_stack.rank() == 8

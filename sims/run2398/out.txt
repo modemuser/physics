@@ -1,0 +1,5 @@
+D1 dense: 54.0 30.524174696
+k=1 A=2: per pair 54.0  total 54.0 w  gain 54.0000 w  spin 1.0  degeneracy 3  relations (0,)  (0.2s)
+k=2 A=4: per pair 30.524174696  total 183.145048 w  gain 129.1450 w  spin 0.0  degeneracy 1  relations (1, 1, 0, 0, 1, 1)  (0.4s)
+k=3 A=6: per pair 16.779860852  total 251.697913 w  gain 68.5529 w  spin 1.0  degeneracy 3  relations (1, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 1, 1, 1, 1)  (11.8s)
+k=4 A=8: per pair 14.144373656  total 396.042462 w  gain 144.3445 w  spin 0.0  degeneracy 1  relations (1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1)  (27.0s)

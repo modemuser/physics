@@ -63,10 +63,20 @@ def test_closed_units_barely_pull_on_each_other() -> None:
     assert best < S.ground_pull(4, 2)[0] / 40
 
 
+def test_the_deuteron_crystal_alternates_in_spin() -> None:
+    """k deuterons on touching pixels: ground spin 1, 0, 1 for k = 1, 2, 3, the gains alternate (run 2398, CRY-NEW-186)"""
+    c = [S.crystal(k) for k in (1, 2, 3)]
+    assert [x["spin"] for x in c] == [1.0, 0.0, 1.0] and [x["degeneracy"] for x in c] == [3, 1, 3]
+    assert abs(c[1]["pull_per_pair"] - 30.524174696) < 1e-8 and abs(c[2]["pull_per_pair"] - 16.779860852) < 1e-8
+    g = [c[0]["total"], c[1]["total"] - c[0]["total"], c[2]["total"] - c[1]["total"]]
+    assert g[2] < g[1] and g[2] > g[0]
+
+
 def main() -> int:
     for t in (test_the_seesaws_carry_the_package_labels, test_one_w_trades_every_proton_for_its_neutron,
               test_the_tower_closes_into_su4, test_the_day_product_in_slots, test_channels_and_su4_in_the_mean,
-              test_ground_pulls, test_closed_units_barely_pull_on_each_other):
+              test_ground_pulls, test_closed_units_barely_pull_on_each_other,
+              test_the_deuteron_crystal_alternates_in_spin):
         t()
         print(f"ok {t.__name__}", flush=True)
     return 0

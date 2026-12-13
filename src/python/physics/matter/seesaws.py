@@ -279,3 +279,60 @@ def cross_pull(A: int = 4, Z: int = 2) -> tuple[float, float]:
     vals = [sum(4.5 - 6 * len(a & b) for a in u1 for b in u2) / A ** 2
             for u1 in units for u2 in units if not set(u1) & set(u2)]
     return max(vals), min(vals)
+
+
+# ---------------------------------------------------------------- the deuteron crystal (run 2398)
+
+def _sparse_on(A: int, ops: dict[int, np.ndarray]):
+    import scipy.sparse as sp
+    out = sp.identity(1, format="csr")
+    for q in range(A):
+        out = sp.kron(out, sp.csr_matrix(ops[q]) if q in ops else sp.identity(4, format="csr"), format="csr")
+    return out
+
+
+@lru_cache(maxsize=None)
+def _sector_operators(A: int, Z: int):
+    """the pair operators (E_ij, D_ij) and the total spin squared, sparse, on the sector of Z protons"""
+    import scipy.sparse as sp
+    I2 = np.eye(2)
+    sigma = [np.array([[0, 1], [1, 0]]) / 2, np.array([[0, -1j], [1j, 0]]) / 2, np.diag([0.5, -0.5])]
+    t3_total = sum(_sparse_on(A, {i: np.kron(_T3, I2)}) for i in range(A)).diagonal().real
+    sec = np.flatnonzero(np.isclose(t3_total, Z - A / 2))
+    cut = lambda M: M[sec][:, sec].tocsr()
+    iso = [(np.kron(_T3, I2), np.kron(_T3, I2), 1.0), (np.kron(_UP, I2), np.kron(_UP.T, I2), 0.5),
+           (np.kron(_UP.T, I2), np.kron(_UP, I2), 0.5)]
+    pairs = []
+    for i, j in itertools.combinations(range(A), 2):
+        E = 0.5 * sp.identity(4 ** A, format="csr") + 2 * sum(_sparse_on(A, {i: np.kron(I2, s), j: np.kron(I2, s)}) for s in sigma)
+        D = DAY * sum(c * _sparse_on(A, {i: a, j: bb}) for a, bb, c in iso) @ E
+        pairs.append((cut(E), cut(D)))
+    S = [cut(sum(_sparse_on(A, {i: np.kron(I2, s)}) for i in range(A))) for s in sigma]
+    return pairs, sum(s @ s for s in S)
+
+
+def crystal(k: int) -> dict:
+    """k deuterons on mutually touching pixels (k <= 4): the ground pull of A = 2k nucleons, Z = k, every pair neighbours,
+    on distinct slots (as ground_pull, sparse). Returns pull per pair and total (units of w), the slot relations, and the
+    ground state's total spin S (from S(S+1)) and its degeneracy."""
+    import scipy.sparse.linalg as sla
+    A, Z = 2 * k, k
+    ops, S2 = _sector_operators(A, Z)
+    pairs = list(itertools.combinations(range(A), 2))
+    Dsum = sum(2 * D for _, D in ops)
+    best = None
+    for chosen in itertools.combinations(all_slots(), A):
+        bs = tuple(len(chosen[i] & chosen[j]) for i, j in pairs)
+        H = Dsum + sum(2 * (6 * b - 4.5) * E for b, (E, _) in zip(bs, ops))
+        n = H.shape[0]
+        vals, vecs = (np.linalg.eigh(H.toarray()) if n <= 600 else sla.eigsh(H, k=6, which="SA", tol=1e-10))
+        order = np.argsort(vals.real)
+        e0 = vals.real[order[0]]
+        if best is None or -e0 > best[0] + 1e-9:
+            deg = int(np.sum(np.abs(vals.real - e0) < 1e-6))
+            v = vecs[:, order[0]]
+            s2 = float(np.real(np.conj(v) @ (S2 @ v)))
+            best = (-e0, bs, deg, s2)
+    total, bs, deg, s2 = best
+    return {"pull_per_pair": round(total / len(pairs), 9), "total": round(float(total), 6), "relations": bs,
+            "spin": round((-1 + np.sqrt(1 + 4 * s2)) / 2, 6), "degeneracy": deg}

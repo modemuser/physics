@@ -186,6 +186,18 @@ def test_the_screening_of_the_charge_by_pairs() -> None:
     assert abs(S.coupling_seen(91.1876, a0, leptons, 0.0276) - 128.956) < 0.001
 
 
+def test_the_screenings_weights_and_the_leptons_places() -> None:
+    """run 2375: every family of sixteen left-handed roots carries sum Q^2 = 16/3 (8/3 a Dirac family); Koide's form at
+    delta = 2/9 puts the charged leptons at ln(m_mu/m_e) = 5.3316, ln(m_tau/m_mu) = 2.8225 (measured, passed in here
+    from memory: 5.3316, 2.8224)"""
+    import math
+    from fractions import Fraction
+    from physics.modem import screening as S
+    assert set(S.charges_squared_per_family().values()) == {Fraction(16, 3)}
+    L = S.lepton_places(2 / 9)
+    assert abs(L[1] - math.log(0.1056584 / 0.000510999)) < 2e-4 and abs(L[2] - L[1] - math.log(1.77686 / 0.1056584)) < 2e-4
+
+
 if __name__ == "__main__":
     for name, f in list(globals().items()):
         if name.startswith("test_") and callable(f):

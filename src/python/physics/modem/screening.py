@@ -66,3 +66,27 @@ def energy_where(inverse_coupling: float, alpha0: float, pairs, hadrons_at, lo: 
         else:
             a = m
     return math.exp((a + b) / 2)
+
+
+# ---------------------------------------------------------------- the weights and places from the package (run 2375)
+
+def charges_squared_per_family(k0: int = 0) -> dict[int, "Fraction"]:
+    """sum Q^2 over each family's sixteen left-handed roots (colours are separate roots): the screening's weight.
+    A Dirac pair counts its two hands, so sum_f N_c Q^2 over a family's Dirac pairs is half of this."""
+    from collections import defaultdict
+    from fractions import Fraction
+    from physics import particles as P
+    out: dict[int, Fraction] = defaultdict(Fraction)
+    for p in P.all_particles():
+        if P.in_family(p, k0) and p.hand == 1:
+            j = [i for i in p.places if i != k0][0]
+            out[j] += p.charge ** 2
+    return dict(out)
+
+
+def lepton_places(delta: float) -> tuple[float, float, float]:
+    """the charged leptons' places on the Mercator, ln m up to one common shift, from Koide's form at angle delta
+    (projection.koide_sqrt_masses: sqrt m_k = 1 + sqrt2 cos(delta + 2 pi k/3)), lightest first"""
+    from physics.modem.projection import koide_sqrt_masses
+    r = sorted(x * x for x in koide_sqrt_masses(delta))
+    return tuple(math.log(m / r[0]) for m in r)

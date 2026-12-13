@@ -1449,6 +1449,26 @@ def over_four_frames(v: Sequence[Any]) -> dict[str, Any]:
     form = "nothing" if not any(f) else spacetime.link_reading(list(f))[0]
     return {"links": f, "form": form, "at_rest": len(set(f)) == 1 and f[0] != 0}
 
+def two_views() -> dict[str, Any]:
+    """E12's two views of E8 as linear maps onto the four links: the light view (one frame, pi5, the charge image) and
+    the body view (four frames, the day sums of the turn of four). Each sees four directions of E8; together they see
+    seven; the one direction both see is hypercharge; the one neither sees is zero on every force carrier and takes
+    -1, 0, +1 inside each matter multiplet (run 2405). Returns the ranks and the shared and unseen functionals on the
+    240 roots, in the order of e8.ROOTS."""
+    import sympy as sp
+    from physics import e8
+    from physics.machine import tick
+    roots = [tuple(r) for r in e8.ROOTS]
+    p1 = sp.Matrix([[sp.Rational(x) for x in pi5(r)] for r in roots])
+    p4 = sp.Matrix([list(tick.generation_day_sums(r)) for r in roots])
+    n = p1.row_join(-p4).nullspace()
+    shared = p1 * n[0][:4, :] if len(n) == 1 else None
+    f = sp.Matrix([list(r) for r in roots]) * sp.Matrix(e8.CARTAN)
+    c = ((p1.row_join(p4)).T * f).nullspace()
+    unseen = f * c[0] if len(c) == 1 else None
+    return {"rank_light": p1.rank(), "rank_body": p4.rank(), "rank_both": p1.row_join(p4).rank(),
+            "shared": shared, "unseen": unseen}
+
 def charge_image(Y: Fraction, T3: Fraction, colour: Sequence[Fraction | int]) -> tuple[Fraction, ...]:
     """The screen's image from the charges alone: Y (-1, -1, -1, 0) + T3 (1, 1, 1, -2) + colour on the first three
     links: links 0, 1, 2 take the colour components 1, 2, 0 (as physics.particles holds them) less their mean."""

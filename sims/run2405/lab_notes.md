@@ -44,3 +44,17 @@ window sliding along the turn of four reads the same, since the links' form is s
 
 **Limits.** Why hydrogen leaves the first link empty is not read. The 18 space-like and 6 nothing come in the same
 forward and backward pairs (not checked one by one).
+
+## Third round: E12's two views, light and body (13 Dec)
+
+**Asked.** At E12 there are two views, the 3+1 light view and the C4 body view: the same thing, mirrors, or
+complementary? **Searched:** CRY-1550, CRY-1564, CRY-1602 (the four frames on the links); no record compares the two
+maps on E8. **Predicted:** none written (the question came mid-run); the test is exact.
+
+**Found** (`modem.screen.two_views`, test `test_seesaws.test_the_light_view_and_the_body_view`). Both views are linear
+maps from E8 to the four links, rank 4 each; together rank 7. They are not one map apart: they share exactly one
+direction of E8, which is hypercharge, and one direction is seen by neither: 0 on every force carrier (W, X,
+gluons), -1, 0, +1 inside each matter multiplet, -2..2 on the twenty neutral roots. A family-like direction, not yet
+named. Over four frames no root is light (100 in one frame), as CRY-1550 had.
+
+**Limits.** Day sums, not the tick-level sliding window (run 1941's); that is the Gemini batch next.

@@ -116,6 +116,28 @@ def test_hydrogen_is_a_body_over_four_frames() -> None:
     assert sum(x["at_rest"] for x in d) == 12 and all(x["links"] == (-6, -6, -6, -6) for x in d if x["at_rest"])
 
 
+def test_the_light_view_and_the_body_view() -> None:
+    """Run 2405. E12's two views of E8: the light view (one frame, charges) and the body view (four frames of the turn
+    of four) each see four directions; together seven; they share exactly hypercharge; the one direction neither sees
+    is 0 on every force carrier and -1, 0, +1 inside each matter multiplet."""
+    import sympy as sp
+    from physics import e8, particles as PA
+    from physics.modem import screen
+    v = screen.two_views()
+    assert (v["rank_light"], v["rank_body"], v["rank_both"]) == (4, 4, 7)
+    roots = [tuple(r) for r in e8.ROOTS]
+    Y = sp.Matrix([sp.Rational(str(PA.particle(r).Y)) for r in roots])
+    assert sp.Matrix.hstack(v["shared"], Y).rank() == 1
+    u = v["unseen"]
+    g = u / max(abs(x) for x in u if PA.particle(roots[list(u).index(x)]).name != "ring" and x != 0)
+    for i, r in enumerate(roots):
+        name = PA.particle(r).name
+        if name in ("W", "X", "gluon"):
+            assert g[i] == 0
+        elif name != "ring":
+            assert g[i] in (-1, 0, 1)
+
+
 def main() -> int:
     for t in (test_the_seesaws_carry_the_package_labels, test_one_w_trades_every_proton_for_its_neutron,
               test_the_tower_closes_into_su4, test_the_day_product_in_slots, test_channels_and_su4_in_the_mean,

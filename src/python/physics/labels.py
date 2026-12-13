@@ -11,6 +11,14 @@ Levels, each with its own signature:
     GrainLabel    two roots that act as one pixel     deuteron                                  (Slot, Slot) -> Root
     NucleusLabel  nucleons on touching pixels         helium-4 = (A, Z) = (4, 2)                () -> touching(A, Z)
     ReadingLabel  a machine number through the modem  a measured name with its value            () -> (machine, measured)
+    UnitLabel     a duration and what lives that long  tick, hour, day, year                     ticks; its letters
+    CarrierLabel  a carrier of the tick and its charge hypercharge, weak isospin, colour, the ring   Root -> charge^2
+
+The durations (13 Dec): the tick aleph (1 tick; the shares alpha, omega and the chronon chi), the hour gimel (10; colour,
+its pair mu, xi), the day daleth (30; the holon rho), the year beth (120, four days, one frame on each link; the body,
+delta). The carriers (run 2408, CRY-NEW-197): the tick's four carriers (modem.modulation) carry the four charges, on all
+240 roots |P_d a|^2 = weight x charge^2: steady = hypercharge (6/5), two = weak isospin (2), three = colour (1), five =
+the ring of five (rank 4). The hour's pair mu, xi are a root's coordinates on the carrier of three (`hour_pair`).
 
 A deuteron is one root, the place its proton and neutron add to, and the first thing that arrives through the screen
 as a body (CRY-NEW-188); helium-4 is two deuterons (CRY-NEW-186). Nucleus labels hold up to four grains (A <= 8),
@@ -18,8 +26,10 @@ where all pixels touch.
 """
 from __future__ import annotations
 
+import functools
 import sys
 from dataclasses import dataclass
+from fractions import Fraction
 from typing import Any, Callable
 
 from physics import config
@@ -73,6 +83,79 @@ class ReadingLabel:
     machine: Any       # the machine number it is read as
     measured: Any      # the value people measured
     record: str        # where the modem's gap is worked out
+
+
+@dataclass(frozen=True)
+class UnitLabel:
+    """a duration of the machine, in ticks, and what lives that long, with its letters"""
+    name: str
+    hebrew: str
+    ticks: int
+    thing: str
+    greek: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class CarrierLabel:
+    """a carrier of the tick (modem.modulation, period d) and the charge it carries: |P_d a|^2 = weight * charge^2"""
+    name: str
+    period: int
+    rank: int
+    charge: str
+    weight: Fraction
+
+    def squared(self, a: Root) -> Fraction:
+        """the charge squared of root a, read off its part on this carrier"""
+        from physics.modem import modulation
+        return modulation.norm(modulation.piece(tuple(int(x) for x in a), self.period)) / self.weight
+
+
+UNITS = (
+    UnitLabel("tick", "ℵ", 1, "chronon", ("α", "ω", "χ")),
+    UnitLabel("hour", "ℷ", 10, "colour", ("μ", "ξ")),
+    UnitLabel("day", "ℸ", 30, "holon", ("ρ",)),
+    UnitLabel("year", "ℶ", 120, "body", ("δ",)),
+)
+
+CARRIERS = (
+    CarrierLabel("steady", 1, 1, "hypercharge", Fraction(6, 5)),
+    CarrierLabel("two", 2, 1, "weak isospin", Fraction(2)),
+    CarrierLabel("three", 3, 2, "colour", Fraction(1)),
+    CarrierLabel("five", 5, 4, "the ring of five", Fraction(1)),
+)
+
+
+def carrier(charge: str) -> CarrierLabel:
+    return next(c for c in CARRIERS if c.charge == charge)
+
+
+@functools.lru_cache(maxsize=None)
+def _hour_pair(a: Root) -> tuple[Fraction, Fraction]:
+    """(mu, xi): root a's coordinates on the carrier of three, its colour, in the basis (g, W g) of one gluon root g
+    and its image under the tick. The tick turns the pair as (mu, xi) -> (-xi, mu - xi), a third of a turn."""
+    from physics import e8, particles
+    from physics.machine import tick
+    from physics.modem import modulation
+    W = tick.tick_matrix()
+    g = next(tuple(int(x) for x in p.root) for p in particles.all_particles() if p.name == "gluon")
+    wg = tuple(int(x) for x in tick.act(W, g))
+    v = modulation.piece(tuple(int(x) for x in a), 3)
+    C = e8.CARTAN
+
+    def ip(x: Root, y: Root) -> Fraction:
+        return sum((Fraction(x[i]) * int(C[i][j]) * Fraction(y[j]) for i in range(8) for j in range(8)), Fraction(0))
+    gg, gw, ww = ip(g, g), ip(g, wg), ip(wg, wg)
+    bg, bw = ip(v, g), ip(v, wg)
+    det = gg * ww - gw * gw
+    mu, xi = (bg * ww - bw * gw) / det, (bw * gg - bg * gw) / det
+    assert (3 * mu).denominator == 1 and (3 * xi).denominator == 1, (a, mu, xi)   # thirds, never finer
+    return mu, xi
+
+
+def hour_pair(a: Root) -> tuple[Fraction, Fraction]:
+    """(mu, xi): root a's coordinates on the carrier of three, its colour, in the basis (g, W g) of one gluon root g
+    and its image under the tick. The tick turns the pair as (mu, xi) -> (-xi, mu - xi), a third of a turn."""
+    return _hour_pair(tuple(int(x) for x in a))
 
 
 PROTON = RootLabel("proton", seesaws.proton)

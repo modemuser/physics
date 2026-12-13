@@ -27,9 +27,21 @@ THETA = (2, 3, 4, 6, 5, 4, 3, 2)
 Root = tuple[int, ...]
 
 
+
+def _whole(v: Sequence[Any] | NDArray[Any]) -> NDArray[np.int64]:
+    """v as whole numbers; raises if any entry is not a whole number (casting would silently truncate a fraction)."""
+    a = np.asarray(v)
+    if a.dtype.kind in "iub":
+        return a.astype(np.int64, copy=False)
+    out = a.astype(np.int64)
+    if not all(x == y for x, y in zip(a.ravel(), out.ravel())):
+        raise ValueError(f"not whole numbers: {tuple(a.ravel())}")
+    return out
+
 def inner(u: Sequence[int] | NDArray[Any], v: Sequence[int] | NDArray[Any]) -> int:
-    """<u, v> = u^T C v in simple-root coordinates (integers)."""
-    return int(np.asarray(u, dtype=np.int64) @ CARTAN @ np.asarray(v, dtype=np.int64))
+    """<u, v> = u^T C v in simple-root coordinates (integers). A fractional entry is an error, never truncated:
+    for parts with fractions (modem.modulation.piece) use an exact form."""
+    return int(_whole(u) @ CARTAN @ _whole(v))
 
 
 def reflection(v: Sequence[int] | NDArray[Any]) -> NDArray[np.int64]:
@@ -86,13 +98,13 @@ def neg(r: Root) -> Root:
 
 
 def act(M: NDArray[np.int64], r: Root) -> Root:
-    """Image of a root under an integer matrix."""
-    return tuple(int(x) for x in M @ np.array(r, dtype=np.int64))
+    """Image of a root under an integer matrix (whole coordinates only; a fraction is an error)."""
+    return tuple(int(x) for x in M @ _whole(r))
 
 
 def labels_p(r: Root) -> tuple[int, ...]:
     """p_k = <r, a_k>, k = 1..8 (CRY-1435)."""
-    return tuple(int(x) for x in np.array(r, dtype=np.int64) @ CARTAN)
+    return tuple(int(x) for x in _whole(r) @ CARTAN)
 
 
 def orbits(M: NDArray[np.int64]) -> list[list[Root]]:

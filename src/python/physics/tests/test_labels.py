@@ -36,9 +36,54 @@ def test_the_walks_scale_is_moved_by_no_setting() -> None:
     assert set(n for n, v in d.items() if "chart, carbon-12" in v) == {"helium4_binding", "chart_pair", "chart_count"}
 
 
+def test_the_units_and_their_letters() -> None:
+    """The four durations (13 Dec): tick, hour, day, year in ticks, matching the machine's constants, with the thing
+    that lives that long and its Greek letters."""
+    from physics.machine import tick
+    assert [(u.name, u.hebrew, u.ticks) for u in L.UNITS] == [("tick", "ℵ", 1), ("hour", "ℷ", tick.HOUR),
+                                                              ("day", "ℸ", tick.DAY), ("year", "ℶ", tick.YEAR)]
+    assert (tick.HOUR, tick.DAY, tick.YEAR) == (10, 30, 120)
+    assert [u.greek for u in L.UNITS] == [("α", "ω", "χ"), ("μ", "ξ"), ("ρ",), ("δ",)]
+    assert [u.thing for u in L.UNITS] == ["chronon", "colour", "holon", "body"]
+
+
+def test_the_carriers_carry_the_charges() -> None:
+    """Run 2408 (CRY-NEW-197): the tick's four carriers, ranks 1, 1, 2, 4, carry hypercharge, weak isospin, colour and
+    the ring of five; on all 240 roots each carrier's label reads the charge squared exactly."""
+    from fractions import Fraction as F
+    from physics import particles as P
+    from physics.modem import modulation as Mo
+    assert [(c.period, c.rank) for c in L.CARRIERS] == [(1, 1), (2, 1), (3, 2), (5, 4)]
+    assert all(Mo.rank(c.period) == c.rank for c in L.CARRIERS)
+    for p in P.all_particles():
+        f = p.force[:3]
+        m = F(sum(f), 3)
+        colour_sq = sum((F(x) - m) ** 2 for x in f)
+        assert L.carrier("hypercharge").squared(p.root) == F(p.Y) ** 2
+        assert L.carrier("weak isospin").squared(p.root) == F(p.T3) ** 2
+        assert L.carrier("colour").squared(p.root) == colour_sq
+        assert sum(c.squared(p.root) * c.weight for c in L.CARRIERS) == 2
+
+
+def test_the_hours_pair_is_colour() -> None:
+    """mu, xi (labels.hour_pair): zero exactly for the colourless roots, and one tick turns every pair by a third of a
+    turn, (mu, xi) -> (-xi, mu - xi); a gluon at (1, 0) is the basis."""
+    from physics import particles as P
+    from physics.machine import tick
+    W = tick.tick_matrix()
+    for p in P.all_particles():
+        a = tuple(int(x) for x in p.root)
+        mu, xi = L.hour_pair(a)
+        assert ((mu, xi) == (0, 0)) == (L.carrier("colour").squared(a) == 0)
+        assert L.hour_pair(tuple(int(x) for x in tick.act(W, a))) == (-xi, mu - xi)
+    g = next(tuple(int(x) for x in p.root) for p in P.all_particles() if p.name == "gluon")
+    assert L.hour_pair(g) == (1, 0)
+
+
 def main() -> int:
     for t in (test_nucleus_labels_name_the_machines_outputs, test_the_deuteron_grain_is_a_body,
-              test_readings_are_the_measured_reals, test_the_walks_scale_is_moved_by_no_setting):
+              test_readings_are_the_measured_reals, test_the_walks_scale_is_moved_by_no_setting,
+              test_the_units_and_their_letters, test_the_carriers_carry_the_charges, test_the_hours_pair_is_colour):
         t()
         print(f"ok {t.__name__}", flush=True)
     return 0

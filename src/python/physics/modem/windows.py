@@ -105,6 +105,6 @@ def colour_share(root: tuple[int, ...]) -> Fraction:
     carrier of three is a plane (modulation.rank(3) = 2), and a root's part on it is its colour: |P_3 a|^2 equals the
     squared colour weight for all 240 roots, it is zero exactly for the colourless, and the tick turns it by a third of a
     turn. The share is 0 for leptons and the colourless, 1/3 for quarks (and the X), 1 for gluons. The plane's two
-    coordinates are the hour's pair, mu and xi, as alpha and omega are the tick's (basis not yet fixed)."""
+    coordinates are the hour's pair, mu and xi, as alpha and omega are the tick's: `labels.hour_pair`."""
     from physics.modem import modulation as Mo
     return Mo.norm(Mo.piece(tuple(int(x) for x in root), 3)) / 2

@@ -38,6 +38,25 @@ for the 28 with Y = 0), |P_2 a|^2 = 2 T3^2 (carrier of two = weak isospin; zero 
 gluons. **So** the modem's modulation is the forces: the steady part hypercharge, the carriers of two and three weak
 isospin and colour, and the carrier of five the ring of five. The names are the package's labels (the tick's frame, CRY-975: colour the clock of three, weak the clock of two,
 hypercharge the day's reading); the carriers give their charges exactly, with the constants 6/5, 2, 1.
-**Reading (Tom's question), not shown:** the Greek letters name the carriers: the steady part what a day reads (rho),
+**Reading (asked in the session), not shown:** the Greek letters name the carriers: the steady part what a day reads (rho),
 the carrier of three the hour's pair (mu, xi, rank 2), the carrier of two one free number as alpha + omega = 1, the
 carrier of five four numbers as a chronon chi is a quaternion.
+
+## Into the code (labels), and a slip found on the way
+
+`physics.labels` gains `UNITS` (tick, hour, day, year: ticks, the thing, the Greek letters), `CARRIERS` (each carrier
+and its charge, `squared(a)` = charge squared) and `hour_pair(a)` = (mu, xi), a root's coordinates on the carrier of
+three in the basis of one gluon root g and W g; tests in `test_labels.py`. **Slip:** the first `hour_pair` used
+`e8.inner`, which cast its inputs to whole numbers and so truncated the carrier's fractional parts silently (a u
+quark's tick image read (0, 0)). Fixed with an exact form, and `e8.inner`, `e8.act`, `e8.labels_p` now raise on a
+fractional entry (`e8._whole`); `hour_pair` asserts its values are thirds. Full suite rerun with the guards.
+
+## The loop (machine/loop.py)
+
+The machine as an engine loop: `Loop(engine, readers).run(ticks)` steps the engine one tick at a time and hands every
+tick to readers; each reader closes once a window (tick, hour, day, year). Engines: `Roots` (roots that only tick) and
+`machine.plate.Plate` (the hop along the four links, meetings). Readers: `Mean` (exact mean over the window),
+`Snapshot` (a frame at the window's end). Tests (`test_loop.py`): a day brings every root back; readers close 120, 12,
+4, 1 times a year; a quark's colour shows by the hour and not by the day; a nucleon triple is colourless at every tick;
+the plate reads the same colour as the bare roots. Full suite with the integer guards: 425 passed, 0 failed, 15 skipped
+(before test_loop was registered; it passes on its own).

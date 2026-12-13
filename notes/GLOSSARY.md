@@ -18,8 +18,8 @@ is Bourbaki's. The marks of the highest root are 2, 3, 4, 6, 5, 4, 3, 2 (`Physic
 |---|---|---|---|
 | ℵ (aleph), the tick | one step of time: one turn of the nine reflections of affine E8; empty or carrying a bit | `physics.machine.tick` | named; in set theory ℵ is a cardinal, not here |
 | ℸ (daleth), the day | the pure count ℸ = 30 ticks; a day lasts ℸ ℵ and leaves one frame (a holon ρ, one level of the stack) | `machine.tick.DAY` | named; equal to E8's Coxeter number, but the day's element is a different element of the same order |
-| ℶ (beth), the body | the pure count ℶ = 4ℸ = 120 ticks: four frames, one on each of E12's four links; the sum of E9's squared marks | `machine.tick.BODY`, `modem.projection.body` | named; in set theory ℶ is a cardinal, not here |
-| the hour (no symbol) | a third of a day, ℸ/3 = 10 ticks; a day is three hours; the strong coupling's machine value 1/alpha_s = ℸ/3 (working assumption, 13 Dec) | `machine.tick.THIRD`, `modem.projection.strong_coupling` | a word only: a second symbol for a multiple of ℸ would be like writing both 2 pi and tau |
+| ℶ (beth), the year | the pure count ℶ = 4ℸ = 120 ticks: four days, one frame on each of E12's four links, the links come round once (C4 has order 4); the sum of E9's squared marks. What lives a year is a body, δ: E9's null root, one frame step, ℶ units of the mark-weighted count | `machine.tick.YEAR` (= `BODY`) | named 13 Dec (was 'the body'); δ for the body named 13 Dec |
+| ℷ (gimel), the hour | a third of a day, ℷ = ℸ/3 = 10 ticks; a day is three hours, and the three hours show a quark's three colours in turn (`modem.windows.hour_colours`). Its pair of Greek letters μ and ξ, the middle of the alphabet as α and ω are its ends (ν is left to the neutrino); what they count is to be found (candidate: the two free numbers of a colour, which adds to nought) | `machine.tick.HOUR` | named 13 Dec; μ, ξ reserved 13 Dec, no meaning yet |
 
 ## The diagram and its roots
 

@@ -68,3 +68,13 @@ reading couples), then the deuteron.
 ## Slips, limits
 - The mass reading (phase per tick of the carrier a quantum lives on) is put in. Standard tick order only.
 - No binding computed; no scale; nothing fitted.
+
+## Check 3 (after the run, asked by the comparison with the 8 Dec balance; exact, not predicted beforehand)
+Brightness (steady, 2, 3, 5) by the package's names: each modem part hosts one family of carriers whole:
+W (2 roots) 0, 2, 0, 0; gluons (6) 0, 0, 2, 0; ring = the movers (20) 0, 0, 0, 2; the steady line is hypercharge's.
+Matter is spread: L and Lbar (the nucleon and lepton roots) 3/10, 1/2, 0, 6/5; e, e^c 6/5, 0, 0, 4/5;
+Q 1/30, 1/2, 2/3, 4/5; u, u^c 8/15, 0, 2/3, 4/5; d, d^c 2/15, 0, 2/3, 6/5; X 5/6, 1/2, 2/3, 0.
+So colour's carriers live wholly on the period-3 carrier and join no two nucleon roots (CRY-1927); what passes between
+nucleon roots is colourless (movers on 5, the changer on 2). The 8 Dec scratch balance (the older deck plan, kept privately):
+the charge part spreads freely (pushes), the part along the neutrino's bits is taken in at every second pixel (holds),
+one half a pixel put in. Here the same split appears from the tick: steady = spreads, carriers = turn and stay near.

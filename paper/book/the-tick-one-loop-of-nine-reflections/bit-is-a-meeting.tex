@@ -4,7 +4,7 @@ The last section gave each root a clock. This one looks at what the clock reads:
 
 \textbf{The bit.} On each tick a root of E8 leaves a whole number, its inner product with the highest root $\theta$ after $t$ ticks:
 
-\[g_t(\alpha) = \langle W^t\alpha,\ \theta\rangle \in \{0, \pm1, \pm2\}, \qquad W^{30} = 1 .\]
+\[g_t(\alpha) = \langle W^t\alpha,\ \theta\rangle \in \{0, \pm1, \pm2\}, \qquad W^{\daleth} = 1 .\]
 
 \textbf{The bit is a meeting.} The root $\theta$ that reads the bit is itself one of the 240 roots, so the bit is one case of a product of two roots, the meeting $M_t(a, c) = \langle W^t a, c\rangle$. For all $240 \times 240$ pairs and all thirty ticks it lies between $-2$ and $2$.
 
@@ -19,7 +19,7 @@ with $G$ the Gram matrix of the simple roots and $b$ the day vector. The second 
 \textbf{What we read into it.} What we read into this is one sentence: a bit is a meeting of two $\chi$, of which the reader's root is one.
 
 \paragraph{The structure: a bit and a meeting}
-The tick on E8 is the linear part $W$ of the product of the nine simple reflections of affine E8 (section 'Thirty from three arms'). A day is thirty ticks, and $W^{30} = 1$ \mk{CRY-053}. The bit is defined above; on the stack of frames a tick moves a root's level by minus its bit (section 'Seven classes of counts'). The Lean files index the bit one tick later than the formula above; the statements are the same \mk{CRY-1586}.
+The tick on E8 is the linear part $W$ of the product of the nine simple reflections of affine E8 (section 'Thirty from three arms'). A day is thirty ticks, and $W^{\daleth} = 1$ \mk{CRY-053}. The bit is defined above; on the stack of frames a tick moves a root's level by minus its bit (section 'Seven classes of counts'). The Lean files index the bit one tick later than the formula above; the statements are the same \mk{CRY-1586}.
 
 Stepping a vector by the tick shifts its sequence of bits by one, $g_t(W\alpha) = g_{t+1}(\alpha)$, and the 240 sequences of thirty bits are pairwise different. Both are theorems \mk{CRY-1480}.
 
@@ -54,13 +54,13 @@ With the names of the tick's own labels (section 'Seven classes of counts'), com
 \begin{itemize}
 \item a quark meets the six gluon roots on two ticks in three; a lepton never meets a gluon;
 \item a doublet meets the two W roots on every tick; a right-handed singlet never;
-\item a root returns to itself after 2 ticks (the W), 3 (the gluons), 5 (the right-handed electrons and the twenty neutral roots), 6 (the X), 10 (the lepton doublets), 15 (the right-handed quarks) or 30 (the quark doublets);
+\item a root returns to itself after 2 ticks (the W), 3 (the gluons), 5 (the right-handed electrons and the twenty neutral roots), 6 (the X), 10 (the lepton doublets), 15 (the right-handed quarks) or $\daleth$ (the quark doublets);
 \item only the two W roots are carried to their own opposites, after one tick.
 \end{itemize}
 These shares are counts of ticks. Nothing here turns one into the strength of a coupling.
 
 \paragraph{The 256 orders}
-The nine reflections can be multiplied in different orders. Two orders that agree at every join of the diagram, on which of the two neighbours comes first, give the same element (a theorem by induction) \mk{CRY-258}, which leaves $2^8 = 256$ orders, one for each orientation of the eight joins. In each of them the linear part has order 30 (computed exactly) \mk{CRY-246}.
+The nine reflections can be multiplied in different orders. Two orders that agree at every join of the diagram, on which of the two neighbours comes first, give the same element (a theorem by induction) \mk{CRY-258}, which leaves $2^8 = 256$ orders, one for each orientation of the eight joins. In each of them the linear part has order $\daleth$ (computed exactly) \mk{CRY-246}.
 
 For each of the 256 an explicit product $G$ of at most 23 letters, taken from the reflections of nodes 1 to 7 and minus the reflection in $\theta$, keeps the form, fixes $\theta$ and carries that order's tick $W_o$ to the standard one:
 

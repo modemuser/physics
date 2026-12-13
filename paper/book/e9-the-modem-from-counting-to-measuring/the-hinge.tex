@@ -31,7 +31,7 @@ At affine E8 every root has its two counts over a day of thirty ticks, the same 
 
 \[1 - u = 2\alpha, \qquad 1 + u = 2\omega .\]
 
-These identities hold over any field in which $2 \ne 0$, so in particular for rational shares, with no real number needed (Lean \mk{CRY-1583}). The statements below are for $0 < \alpha, \omega < 1$. The class $(0, 30)$, the two roots with a bit on every tick, has $\alpha = 0$ and lies outside them.
+These identities hold over any field in which $2 \ne 0$, so in particular for rational shares, with no real number needed (Lean \mk{CRY-1583}). The statements below are for $0 < \alpha, \omega < 1$. The class $(0, \daleth)$, the two roots with a bit on every tick, has $\alpha = 0$ and lies outside them.
 
 \paragraph{Under the three forms: Mercator}
 Measure the step on a plane with coordinates $(t, x)$ by the three forms
@@ -172,7 +172,7 @@ A period of the continued far time is not a temperature: a thermal state needs a
 The walk's mass angle is not the latitude either: on the walk's shell the rest frequency of a body at latitude $\theta$ is $m\tan^2(\pi/4 - \theta/2) = m\,e^{-2\varphi}$, with $m$ and $\theta$ separate variables (Lean \mk{CRY-1286}). A relation between $m$ and $\theta$ is not shown, and the clock's value one at the latitude nought is a lemma, not a theorem that a resting body of every mass sits at $\theta = 0$.
 
 \paragraph{The map and the series of storeys}
-The map sits where the series of diagrams turns. The Cartan determinant of $E_n$ is $9 - n$: positive for the finite diagrams, nought at E9 and negative from E10 (computed exactly for $n = 10$ to $14$; in Lean the ten-node determinant $-1$ \mk{L CRY-035}, the order 30 on E8 \mk{L CRY-080} and the characteristic polynomials for $n = 9$ to $16$ \mk{L CRY-1211}). Correspondingly the Coxeter turn is of finite order below nine, a rotation with a translation along the null direction at nine, and a boost times irrational rotations above \mk{CRY-341, CRY-552, CRY-781, CRY-1206, CRY-1277}. A theorem for every $n$ is not on file. The circle, the line and the hyperbola of the series are, as a reading, the circle of shares, the flat case and the chart of heights of this section, joined through $\sin\theta = \tanh\varphi$ in the flat case; in Lean the boost plane $(c_+\rho^t,\ c_-\rho^{-t})$ is joined to the map for any real $\rho$, though not for the Perron root \mk{CRY-1322, CRY-1287, CRY-1206}.
+The map sits where the series of diagrams turns. The Cartan determinant of $E_n$ is $9 - n$: positive for the finite diagrams, nought at E9 and negative from E10 (computed exactly for $n = 10$ to $14$; in Lean the ten-node determinant $-1$ \mk{L CRY-035}, the order $\daleth$ on E8 \mk{L CRY-080} and the characteristic polynomials for $n = 9$ to $16$ \mk{L CRY-1211}). Correspondingly the Coxeter turn is of finite order below nine, a rotation with a translation along the null direction at nine, and a boost times irrational rotations above \mk{CRY-341, CRY-552, CRY-781, CRY-1206, CRY-1277}. A theorem for every $n$ is not on file. The circle, the line and the hyperbola of the series are, as a reading, the circle of shares, the flat case and the chart of heights of this section, joined through $\sin\theta = \tanh\varphi$ in the flat case; in Lean the boost plane $(c_+\rho^t,\ c_-\rho^{-t})$ is joined to the map for any real $\rho$, though not for the Perron root \mk{CRY-1322, CRY-1287, CRY-1206}.
 
 The projection of the stack to a frame is the many-to-one side of the same map, the coil, and on the boost plane of a hyperbolic Coxeter step $u_{\rm stack} = \tanh(t\ln\rho_n + \varphi_0)$. This is a reading: the record behind it is algebra of $\tanh$ in Lean with the series' data computed, and a stack step is not a tick of the day \mk{CRY-004, CRY-020, CRY-835, CRY-1287}.
 
@@ -189,7 +189,7 @@ The reading, six items of one list \mk{CRY-1553}, of which this section carries 
 \item One theorem joining the sign of $9 - n$ to the form on the step's own plane; the plane used at E8 is a choice \mk{CRY-1585}.
 \item Whether $\sin\theta = \tanh\varphi$ comes from continuing the Coxeter polynomial through nine, or from the identity only \mk{CRY-1508}.
 \item The dealing of a link's events to its places is one assumption, in mean field; it is not derived and not in Lean \mk{CRY-662}.
-\item Anything at $\alpha = 0$: the class $(0, 30)$ is outside the theorems \mk{CRY-1584}.
+\item Anything at $\alpha = 0$: the class $(0, \daleth)$ is outside the theorems \mk{CRY-1584}.
 \item Whether the stack's constant is $\ln\rho$ or $2\ln\rho$ is not settled \mk{CRY-1270}. A temperature and a state that the counts select (the full turn $2\pi$ and the two-sided vacuum are put in); that the angle of the circle is a count of ticks, used by no statement of this section \mk{BOT-126}; a second angle for a sphere \mk{CRY-1314}; a lattice counterpart of the inversion.
 \end{itemize}
 

@@ -158,7 +158,7 @@ def test_the_fine_structure_constant_through_the_modem() -> None:
     import math
     from fractions import Fraction as F
     from physics.modem import projection as P
-    assert P.weak_mixing(F(-1, 4)) == F(15, 64) and P.weak_coupling() == F(1, 30) and P.frame() == 120
+    assert P.weak_mixing(F(-1, 4)) == F(15, 64) and P.weak_coupling() == F(1, 30) and P.body() == 120
     assert P.fine_structure(F(-1, 4)) == F(1, 128)
     assert P.fine_structure(F(-1, 3)) == F(1, 135) and P.weak_mixing(F(-1, 3)) == F(2, 9)
     assert 1 / P.fine_structure(F(0)) == 120

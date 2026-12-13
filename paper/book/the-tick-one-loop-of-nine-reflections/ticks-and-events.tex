@@ -6,7 +6,7 @@ The tick gives each root a bit or an empty tick, and a day gives it two counts. 
 
 \[\sum_{t=0}^{29}\sqrt{1 - g_t^2} = E \qquad (|g_t| \le 1),\]
 
-for the 180 roots whose bits have size at most one (Lean \mk{CRY-1651}). So $\alpha = E/30$ is the share of own time per tick. Per event, a tick with a bit, the own time is
+for the 180 roots whose bits have size at most one (Lean \mk{CRY-1651}). So $\alpha = E/\daleth$ is the share of own time per tick. Per event, a tick with a bit, the own time is
 
 \[N = \frac{\alpha}{\omega}, \qquad \alpha = N\omega, \qquad 2\alpha = N\psi, \quad \psi = 2\omega\]
 
@@ -49,13 +49,13 @@ Two further checks are computed \mk{CRY-1563}. A radar exchange reproduces $N$ o
 \paragraph{The share of bits as drift and ripple}
 For every integer vector the mean square of the bit is
 
-\[\frac{1}{30}\sum_{t=0}^{29} g_t^2 = v^2 + r, \qquad v = \frac{f}{30}, \qquad r = \frac{|P_2\alpha|^2}{2} + \frac{|P_3\alpha|^2}{3} + \frac{|P_5\alpha|^2}{5} ,\]
+\[\frac1{\daleth}\sum_{t=0}^{29} g_t^2 = v^2 + r, \qquad v = \frac{f}{\daleth}, \qquad r = \frac{|P_2\alpha|^2}{2} + \frac{|P_3\alpha|^2}{3} + \frac{|P_5\alpha|^2}{5} ,\]
 
 with $r > 0$ on all 240 roots; $\omega = v^2 + r$ on the 180 roots and $v^2 + r - \omega = \tfrac{1}{10}$ on the other 60 (Lean \mk{CRY-1652}). It is the identity of the section "Thirty bits as four waves" divided by thirty. Its content is that $r$ is rational and never nought, and the $\tfrac1{10}$ of the 60. By class of counts, in the tick's own labels (Lean for the numbers \mk{CRY-1652}; the names computed \mk{CRY-1557}):
 
 \begin{center}\begin{tabular}{lp{0.5\linewidth}lll}\hline
 $(E, Q)$ & who & $v^2$ & $r$ & $\omega$ \\ \hline
-$(0, 30)$ & the W & 0 & 1 & 1 \\
+$(0, \daleth)$ & the W & 0 & 1 & 1 \\
 $(10, 20)$ & the gluons & 0 & 2/3 & 2/3 \\
 $(14, 16)$ & quark doublets & 1/900 & 569/900 & 8/15 \\
 $(15, 15)$ & lepton doublets & 1/100 & 49/100 & 1/2 \\
@@ -71,7 +71,7 @@ By its three parts $(r_2, r_3, r_5)$, the terms of $r$ on the rings of two, thre
 For the right-handed electron $\tfrac15 = \tfrac1{25} + \tfrac4{25}$: a triangle with sides 1, 2 and $\sqrt5$. The quark doublets miss the identity by exactly $\tfrac1{10}$: read as a velocity, their one bit of size two a day is a step faster than the fastest \mk{CRY-1652, CRY-1557}.
 
 \paragraph{Structure and reading}
-The structure: the counts $E$ and $Q$, the identity of the square root, the four identities of $N$ and $\psi$, the slopes of the four clocks, and $\omega = v^2 + r$ with $r > 0$. The reading, counted once: that a bit is a step at the fastest speed there is, and that what a clock measures is the count per event. Nothing in the bits alone decides the first against the other reading, the signed level as own time; in that one $|f|/30$ equals none of $N$, $\alpha$, $\omega$, $\sqrt{1 - v^2}$ in any class (computed \mk{CRY-1557}).
+The structure: the counts $E$ and $Q$, the identity of the square root, the four identities of $N$ and $\psi$, the slopes of the four clocks, and $\omega = v^2 + r$ with $r > 0$. The reading, counted once: that a bit is a step at the fastest speed there is, and that what a clock measures is the count per event. Nothing in the bits alone decides the first against the other reading, the signed level as own time; in that one $|f|/\daleth$ equals none of $N$, $\alpha$, $\omega$, $\sqrt{1 - v^2}$ in any class (computed \mk{CRY-1557}).
 
 \paragraph{What is open}
 \begin{itemize}

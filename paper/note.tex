@@ -51,7 +51,9 @@ This work started from that picture; the projection is the heart of what we call
 \[
 E + Q = B \quad\Longrightarrow\quad \alpha + \omega = 1, \qquad \alpha = \frac{E}{B}, \quad \omega = \frac{Q}{B} .
 \]
-A single tick is one or the other, $(\alpha, \omega) = (1, 0)$ or $(0, 1)$; over a day of thirty ticks, ten empty and twenty with a bit give $\alpha = 1/3$, $\omega = 2/3$. We take the distinction as given; we do not derive it.
+A single tick is one or the other, $(\alpha, \omega) = (1, 0)$ or $(0, 1)$; over a day of $\daleth = 30$ ticks, ten empty and twenty with a bit give $\alpha = 1/3$, $\omega = 2/3$. We take the distinction as given; we do not derive it.
+
+\paragraph{Three whole numbers.} A tick, $\aleph$, is one step of time, one turn of the nine reflections of affine $E_8$; a day is $\daleth = 30$ ticks and leaves one frame, a holon $\rho$ on $E_9$, and a body is four frames, one on each link of $E_{12}$, $\beth = 4\daleth = 120$ ticks (also the sum of the squared marks of $E_9$), so $\aleph$, $\daleth\,\aleph$ and $\beth\,\aleph$ are the durations of a tick, a frame and a body; in set theory $\aleph$ and $\beth$ name cardinals, here they do not, and the day's thirty is E8's Coxeter number but the day's element is a different one of the same order.
 
 \paragraph{The chronon.} Continue the Dynkin diagram of $E_8$ node by node~\cite{kac1990}; its first $n$ nodes are the diagram of $E_n$, which we call the $n$-th storey. The first storey is the distinction as a root of $E_8$ with its opposite: a chronon. Written by its two shares it is a quaternion of length one,
 \[
@@ -59,9 +61,9 @@ A single tick is one or the other, $(\alpha, \omega) = (1, 0)$ or $(0, 1)$; over
 \]
 whose two sizes are the shares and whose two phases are time. All 240 roots of $E_8$ are its images under $E_8$'s reflections~\cite{conway1999} \mk{L CRY-036}.
 
-\paragraph{The tick and the day.} A tick is the nine simple reflections of affine $E_8$~\cite{kac1990}, each once. A root $a$ of $E_8$ is turned by the tick thirty times and is back where it was: a day \mk{L CRY-053, CRY-1436}. A tick carries a bit when $g_t \ne 0$, the root's product with the highest root $\theta$ \mk{L CRY-053, CRY-1586; C CRY-1508}:
+\paragraph{The tick and the day.} A tick is the nine simple reflections of affine $E_8$~\cite{kac1990}, each once. A root $a$ of $E_8$ is turned by the tick $\daleth$ times and is back where it was: a day \mk{L CRY-053, CRY-1436}. A tick carries a bit when $g_t \ne 0$, the root's product with the highest root $\theta$ \mk{L CRY-053, CRY-1586; C CRY-1508}:
 \[
-g_t(a) = \langle W^t a,\ \theta\rangle \in \{0, \pm1, \pm2\}, \qquad W^{30} = 1 \text{ on } E_8, \qquad E + Q = 30 .
+g_t(a) = \langle W^t a,\ \theta\rangle \in \{0, \pm1, \pm2\}, \qquad W^{\daleth} = 1 \text{ on } E_8, \qquad E + Q = \daleth .
 \]
 So every root has its two counts. The bits a root carries in a day say which kind of particle it is \mk{L CRY-1676, CRY-1679}, and, with the labels read in the tick's own frame, the 240 roots fall into whole multiplets of the standard model, with twelve X and twenty neutral roots beside them and no root left over \mk{L CRY-1588}.
 
@@ -69,11 +71,11 @@ So every root has its two counts. The bits a root carries in a day say which kin
 
 \paragraph{Modulation and demodulation.} Over a day the thirty bits $g_t$ of a root are, exactly, a steady part and three carriers, of period $2$, $3$ and $5$, and nothing else \mk{L CRY-1649} (proven in the standard order of the nine reflections; in any other order a root's bits are the standard bits of a carried root \mk{L CRY-1643}):
 \[
-g_t = \frac{f}{30} + a_2(-1)^t + a_3\cos\!\Big(\frac{2\pi t}{3} + c_3\Big) + \sum_{k=1,2} a_{5,k}\cos\!\Big(\frac{2\pi k t}{5} + c_{5,k}\Big),
+g_t = \frac{f}{\daleth} + a_2(-1)^t + a_3\cos\!\Big(\frac{2\pi t}{3} + c_3\Big) + \sum_{k=1,2} a_{5,k}\cos\!\Big(\frac{2\pi k t}{5} + c_{5,k}\Big),
 \]
 $f$ the day's sum. The periods themselves are classical: the Coxeter polynomial of affine $E_8$ is $(x^2-1)(x^3-1)(x^5-1)/(x-1)$~\cite{gross2009,kac1990} \mk{C CRY-1568}, so the eigenvalues of the tick on $E_8$ have orders 1, 2, 3 and 5 only \mk{L CRY-1633}, the orders of the turns of the diagram's three arms~\cite{steinberg1985}. What is ours is reading the bits as a modulation on these carriers, the split of their energy below, and the demodulation into own time. The energy splits the same way, the steady part's square and the carriers' share \mk{L CRY-1652}:
 \[
-\frac1{30}\sum_t g_t^2 = v^2 + r, \qquad v = \frac{f}{30}, \qquad r = \tfrac12|P_2a|^2 + \tfrac13|P_3a|^2 + \tfrac15|P_5a|^2 ,
+\frac1{\daleth}\sum_t g_t^2 = v^2 + r, \qquad v = \frac{f}{\daleth}, \qquad r = \tfrac12|P_2a|^2 + \tfrac13|P_3a|^2 + \tfrac15|P_5a|^2 ,
 \]
 and for the 180 roots whose bits are $0$ or $\pm1$ this is $\omega$, the share of ticks that carry a bit. Demodulation reads the bits back from the wave, and with them time. A chronon rests on an empty tick and moves one step, the fastest there is, on a tick with a bit; for those 180 roots the own time of that zigzag over a day is exactly the number of empty ticks \mk{L CRY-1651}:
 \[

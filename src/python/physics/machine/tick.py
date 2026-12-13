@@ -1,8 +1,9 @@
 """The machine: the tick W, its bits, its counts, the ring of nine, the latch, the turns of three and four.
 
 Three whole numbers named (13 Dec), as in the papers: the tick ℵ (aleph), one step of time, one turn of the nine
-reflections; the day ℸ (daleth) = DAY = 30 ticks; the frame ℶ (beth) = FRAME = 4ℸ = 120 ticks, four days, one for each
-of the four chronons fed to the stack (and the sum of E9's squared marks). ℸ and ℶ are pure counts; ℵ is the step.
+reflections; the day ℸ (daleth) = DAY = 30 ticks, which leaves one frame (a holon ρ, one level of the stack); the body
+ℶ (beth) = BODY = 4ℸ = 120 ticks, four frames, one on each of E12's four links (and the sum of E9's squared marks).
+ℸ and ℶ are pure counts; ℵ is the step.
 The day's thirty is also E8's Coxeter number; the day's element is a different element of the same order.
 
 Paper, Part I section 1:
@@ -30,7 +31,7 @@ from physics.e8 import CARTAN, I8, ROOTS, S, THETA, Root, act, inner, matrix_ord
 STANDARD_ORDER: tuple[int, ...] = (4, 2, 3, 5, 1, 6, 7, 8, 0)
 LITERAL_ORDER: tuple[int, ...] = (8, 7, 6, 5, 4, 3, 2, 1, 0)
 DAY = 30          # ℸ, the day: thirty ticks
-FRAME = 4 * DAY   # ℶ, the frame: four days, 120 ticks
+BODY = 4 * DAY    # ℶ, the body: four frames, 120 ticks
 _THETA_ROW: NDArray[np.int64] = np.array(THETA, dtype=np.int64) @ CARTAN        # g = _THETA_ROW . (coordinates)
 
 

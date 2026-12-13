@@ -17,8 +17,8 @@ is Bourbaki's. The marks of the highest root are 2, 3, 4, 6, 5, 4, 3, 2 (`Physic
 | term | standard meaning | where | status |
 |---|---|---|---|
 | ℵ (aleph), the tick | one step of time: one turn of the nine reflections of affine E8; empty or carrying a bit | `physics.machine.tick` | named; in set theory ℵ is a cardinal, not here |
-| ℸ (daleth), the day | the pure count ℸ = 30 ticks; a day lasts ℸ ℵ | `machine.tick.DAY` | named; equal to E8's Coxeter number, but the day's element is a different element of the same order |
-| ℶ (beth), the frame | the pure count ℶ = 4ℸ = 120 ticks: four days, one a chronon fed to the stack; the sum of E9's squared marks | `machine.tick.FRAME`, `modem.projection.frame` | named; in set theory ℶ is a cardinal, not here |
+| ℸ (daleth), the day | the pure count ℸ = 30 ticks; a day lasts ℸ ℵ and leaves one frame (a holon ρ, one level of the stack) | `machine.tick.DAY` | named; equal to E8's Coxeter number, but the day's element is a different element of the same order |
+| ℶ (beth), the body | the pure count ℶ = 4ℸ = 120 ticks: four frames, one on each of E12's four links; the sum of E9's squared marks | `machine.tick.BODY`, `modem.projection.body` | named; in set theory ℶ is a cardinal, not here |
 
 ## The diagram and its roots
 

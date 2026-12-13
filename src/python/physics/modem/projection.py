@@ -117,15 +117,15 @@ def weak_coupling(day: int | None = None) -> Fraction:
     return Fraction(1, day)
 
 
-def frame(day: int | None = None) -> int:
-    """the frame ℶ = 4ℸ: four chronons, each a day, 4 x 30 = 120 (machine.tick.FRAME at the day ℸ = DAY)"""
+def body(day: int | None = None) -> int:
+    """the body ℶ = 4ℸ: four frames, one a day, 4 x 30 = 120 (machine.tick.BODY at the day ℸ = DAY)"""
     if day is None:
         from physics.machine.tick import DAY as day
     return 4 * day
 
 
 def fine_structure(u: Fraction) -> Fraction:
-    """alpha_em = alpha_W sin^2 theta_W = (1 - u^2)/120 = cos^2 theta / 120 = 1/(120 cosh^2 phi): the frame read through
+    """alpha_em = alpha_W sin^2 theta_W = (1 - u^2)/120 = cos^2 theta / 120 = 1/(120 cosh^2 phi): the body read through
     the modem (run 2373). At the hinge u = -1/4: 1/128."""
     return weak_coupling() * weak_mixing(u)
 
@@ -142,8 +142,8 @@ class FineStructureHinge:
 
 
 def hinge_of_fine_structure(alpha_em: float) -> FineStructureHinge:
-    """back through the modem: u^2 = 1 - frame alpha_em, u <= 0 (more empty ticks than bits, as at the hinge)"""
-    u2 = 1 - frame() * alpha_em
+    """back through the modem: u^2 = 1 - body alpha_em, u <= 0 (more empty ticks than bits, as at the hinge)"""
+    u2 = 1 - body() * alpha_em
     u = -math.sqrt(u2)
     return FineStructureHinge(u, u2, theta_of_u(u), phi_of_u(u), (1 - u) / 2, (1 + u) / 2)
 

@@ -113,6 +113,32 @@ def test_swapping_proton_and_neutron_breaks_the_machine() -> None:
     assert len(labels.check_root_labels(swapped)) == 20
 
 
+def test_every_particle_has_its_antiparticle_and_the_photon_is_its_own() -> None:
+    """Antimatter. Every particle's antiparticle is its opposite root: on all 240 roots particle(-a) is a.conjugate(),
+    charge, hypercharge, weak isospin and colour all flip, and the names pair as the textbook pairs them: Q with Qbar,
+    L with Lbar, d with d^c, u with u^c, e with e^c; W+ with W-, the gluons, the X and the ring roots pair within their
+    names. No root is its own opposite. The particles that are their own antiparticles are the eight states of weight
+    zero (E8's rank: 248 = 240 + 8): the photon among them, with the Z and the two neutral gluons; the photon's charge
+    is a direction there, not a root. Ten pairs of roots, the ring roots, carry no Standard-Model label at all, so a
+    Standard-Model observer cannot tell them from their antiparticles; the machine can (they are different roots)."""
+    names = _names()
+    pairs = Counter()
+    for r in e8.ROOTS:
+        neg = tuple(-x for x in r)
+        a, b = particles.particle(r), particles.particle(neg)
+        assert neg != tuple(r) and neg in names
+        assert b == a.conjugate()
+        assert (b.charge, b.Y, b.T3) == (-a.charge, -a.Y, -a.T3) and b.colour == tuple(-c for c in a.colour)
+        pairs[frozenset((a.name, b.name))] += 1
+    assert set(pairs) == {frozenset(p) for p in (("Q", "Qbar"), ("L", "Lbar"), ("d", "d^c"), ("u", "u^c"), ("e", "e^c"),
+                                                 ("W",), ("X",), ("gluon",), ("ring",))}
+    assert 248 - len(e8.ROOTS) == 8
+    blind = Counter(particles.particle(r).name for r in e8.ROOTS
+                    if (particles.particle(r).charge, particles.particle(r).Y, particles.particle(r).T3) == (0, 0, 0)
+                    and not any(particles.particle(r).colour))
+    assert blind == Counter({"ring": 20})
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_") and callable(fn):

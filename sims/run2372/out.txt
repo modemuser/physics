@@ -1,0 +1,5 @@
+light per unit alpha_em: He-3 88.63 MeV, He-4 100.76 MeV (so at 1/137: 0.647, 0.735)
+fit of x_d and alpha_em to d, t, He-3, He-4: x_d = 0.8679, 1/alpha_em = -427.2 (137.036); rms misfit 5.40%
+   d 2.076 (2.2246)  t 7.943 (8.482)  He-3 8.149 (7.718)  He-4 28.551 (28.296)
+x_d 0.875: from He-3 - t: 1/alpha_em = 116.0;  from He-4 alone: 1/alpha_em = 92.8
+x_d 0.8776: from He-3 - t: 1/alpha_em = 116.2;  from He-4 alone: 1/alpha_em = 68.1

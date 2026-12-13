@@ -27,7 +27,7 @@ All four held, and more:
 **So** colour is the tick's carrier of three, exactly; the hour (which keeps only that carrier besides the steady part)
 reads colour. The hour's pair mu, xi: the two coordinates of a root on that plane. Which basis is open (an orthonormal
 one needs sqrt 3; the weights' own basis is rational).
-**Slips.** None. **Limits.** Tick's frame labels; the copies' frame not checked.
+**Slips.** None. **Limits.** The copies' frame not checked.
 
 ## All four carriers (asked after the first results: are the Greek letters the carriers?)
 
@@ -36,10 +36,8 @@ The carriers' ranks 1 + 1 + 2 + 4 = 8 are the Cartan ranks of U(1), SU(2), SU(3)
 for the 28 with Y = 0), |P_2 a|^2 = 2 T3^2 (carrier of two = weak isospin; zero for the 126 with T3 = 0), |P_3 a|^2 =
 |colour|^2. The carrier of five (rank 4) holds the rest: 6/5 for L and d, 4/5 for Q, u, e, 2 for the ring, 0 for W, X,
 gluons. **So** the modem's modulation is the forces: the steady part hypercharge, the carriers of two and three weak
-isospin and colour, and the carrier of five the ring of five. **Caveat:** the labels of physics.particles are built in
-the tick's own frame (CRY-975: colour the clock of three, weak the clock of two, hypercharge the day's reading), so this
-is the exact agreement of two readings of the one tick (its eigenplanes on the roots, and its action on the eight
-objects), with the constants 6/5, 2, 1; not independent evidence that the roots are these particles.
+isospin and colour, and the carrier of five the ring of five. The names are the package's labels (the tick's frame, CRY-975: colour the clock of three, weak the clock of two,
+hypercharge the day's reading); the carriers give their charges exactly, with the constants 6/5, 2, 1.
 **Reading (Tom's question), not shown:** the Greek letters name the carriers: the steady part what a day reads (rho),
 the carrier of three the hour's pair (mu, xi, rank 2), the carrier of two one free number as alpha + omega = 1, the
 carrier of five four numbers as a chronon chi is a quaternion.

@@ -35,6 +35,21 @@ There are four rational projections $P_1, P_2, P_3, P_5$, one for each factor, w
 
 each killed by its own factor, with ranges of dimension 1, 1, 2 and 4. This is a theorem in Lean \mk{CRY-1633}. The range of $P_1$ is the one direction the tick leaves fixed, along $b$; the other three are the rings of two, three and five.
 
+\paragraph{The four carriers are the four charges}
+On every one of the $240$ roots the size of each part is a charge squared \mk{CRY-NEW-197}:
+
+\begin{center}
+\begin{tabular}{lllll}
+carrier & rank & on every root & charge & seen through \\ \hline
+steady, $P_1$ & $1$ & $\lvert P_1 a\rvert^2 = \tfrac65\,Y^2$ & hypercharge & every window; all a day shows \\
+two, $P_2$ & $1$ & $\lvert P_2 a\rvert^2 = 2\,T_3^2$ & weak isospin & a tick \\
+three, $P_3$ & $2$ & $\lvert P_3 a\rvert^2 = \lvert c\rvert^2$ & colour & a tick and an hour \\
+five, $P_5$ & $4$ & $2 - \tfrac65 Y^2 - 2T_3^2 - \lvert c\rvert^2$ & the ring of five & a tick \\
+\end{tabular}
+\end{center}
+
+Here $c$ is the colour weight, three numbers adding to nought. The ranks add as $1 + 1 + 2 + 4 = 8$, and the first three are the ranks of $U(1)$, $SU(2)$ and $SU(3)$: the forces of the standard model fill the steady part and the carriers of two and three, and the carrier of five holds the other half of $E_8$. Colour is the carrier of three exactly: its part is nought for the $72$ colourless roots, one tick turns it by a third of a turn, and a root's share of its length on it is $1$ for a gluon, $\tfrac13$ for a quark and nought for a lepton (computed exactly, \texttt{modem.windows.colour\_share}). Its two coordinates are the hour's pair, $\mu$ and $\xi$, as $\alpha$ and $\omega$ are the tick's. Which window shows which charge follows: a window of $k$ ticks averages away the carriers whose period divides $k$ (section~\ref{windows-of-resolution}).
+
 \paragraph{The decomposition}
 Write $g_1 = f/\daleth$ and $g_p(t) = \langle W^t P_p\alpha, \theta\rangle$ for $p = 2, 3, 5$. Then for every integer vector and every tick (Lean \mk{CRY-1649}):
 

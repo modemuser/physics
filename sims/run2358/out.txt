@@ -1,0 +1,3 @@
+N: carriers a - b between nucleon roots, by kind (name, charge): count of ordered pairs {('ring', '0'): 120, ('W', '1'): 10, ('W', '-1'): 10}
+   names of all lepton roots: ['L', 'Lbar', 'e', 'e^c']
+H: linked deuterons 30; of them the Higgs-type relation e^c_k + e_P' + nu_P = 0 with P, P' disjoint, e the charged partner of the neutrino on P', and the place an e^c: 30

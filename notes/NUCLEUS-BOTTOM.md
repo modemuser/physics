@@ -147,3 +147,23 @@ The Higgs has never entered a nucleus computation.
 3. Rebuild the four lightest (d, t, He-3, He-4) from these pieces alone, and see where the numbers stand against
    1 : 3.8 : 3.5 : 12.7 before adding anything.
 4. Then the neutrino's and the Higgs's roles, one at a time, each asked of the framework.
+
+## 9. Done on 13 Dec (steps 1 to 4)
+
+1. **Code** (`matter.day_split`, `test_day_split`): one day convention (tick.bits from W^0); Q = -(2E + 3O)/15 on all
+   240 roots; the three parts of a day; the free spread g with g(0) = 9 Gamma(1/3)^6 / (2^(14/3) pi^4) = 1.34466
+   (three times Watson's integral, computed, no longer read in); the taken-in spread K_mu, mu an argument with no
+   default. Commit cd144d05.
+2. **What a holon holds** (run 2356, CRY-NEW-140): one root. A nucleon root is a nesting of three quark roots (90 ways
+   for a proton, 84 for a neutron); the linked deuteron is one root; nothing with three or more nucleons. Breaks 4 and
+   5 above are answered: both a nucleon and a deuteron fit; quarks are the nesting inside the nucleon's root.
+3. **The four lightest from these pieces alone** (run 2357, CRY-NEW-141): ratios t, He-3, He-4 to d at best 1.25,
+   1.25, 2.0 against 3.81, 3.47, 12.72; with deuteron holons allowed they win everywhere (24 inside). Any pair sum caps
+   He-4/d at 6. The every-second-holon idea taken out changes no shape. **The missing piece is the cost of motion**:
+   the walk has never entered a nucleus.
+4. **Neutrino and Higgs** (run 2358, CRY-NEW-142): no neutrino travels between nucleon roots (carriers: 120 ring
+   movers, 20 W). The deuteron's join is the Higgs-type relation of CRY-1627, root for root, with the neutron's
+   neutrino as the Higgs-type root for the proton's slot.
+
+Next from the bottom: put motion in. A nucleon in a nucleus walks (the walk of the framework, one link a step); its
+cost of being confined to a few holons is the term every pair sum lacks.

@@ -32,3 +32,21 @@ With the scale from u = 6 hbar/(m c) instead of the deuteron's binding, nothing 
 1/4 give the deuteron, triton, helium-3, helium-4 and a_t within 2.5 per cent. The miss is the spin-zero pair: at s = 1/4
 it is bound by a few keV (a = +89 fm) where nature is unbound (-23.7 fm); s = 0.31 fixes it and under-binds the three
 and four. The 6 (and 24) is a count match, a put-in in config ('raster_unit_in_compton'); few_body.walk_scale.
+
+## Round 2: move the strength's pin (x_d), and take it out
+Pins left: the strength x_d and the share s = 1/4. Pin x_d on each measured number in turn (d, t, He-3, He-4, a_t) and
+read the others; and set it from the structure with no pin: x_d = 7/8 (a guide: 0.877 lies 0.2 per cent from it).
+Predictions: R1. Whichever number pins x_d, the others stay within 3 per cent (all bindings move together, ~6 per cent
+per per cent of x_d). R2. x_d = 7/8 gives all within 3 per cent.
+## Round 2 results (out_pins.txt)
+    pin on   x_d      d       t       He-3    He-4    a_t
+    d        0.8767   0.0%   -0.6%   +0.8%   +2.1%   +1.1%
+    t        0.8776  +0.7%    0.0%   +1.5%   +2.7%   +0.8%
+    He-3     0.8756  -0.9%   -1.4%    0.0%   +1.5%   +1.4%
+    He-4     0.8727  -3.1%   -3.3%   -2.1%    0.0%   +2.3%
+    a_t      0.8802  +2.7%   +1.7%   +3.4%   +4.0%    0.0%
+    7/8      0.8750  -1.3%   -1.7%   -0.4%   +1.2%   +1.6%   (no pin)
+R1 HELD except the pin on a_t (He-4 +4.0, He-3 +3.4). R2 HELD: with x_d = 7/8 and no measured number, all five within
+1.7 per cent. 7/8 is a guide (a count), not derived. The pins spread x_d over 0.873 to 0.880 (0.9 per cent); the
+bindings answer ~6 times as strongly (d ln B / d ln x ~ 7 for d, 6 for t, 5 for He-4): a small error in the strength is
+amplified, not one in the scale. With x_d = 7/8, s = 1/4: w = x_d kappa / 36 = 7 m c^2 / 6912 = 0.951 MeV.

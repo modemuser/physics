@@ -347,6 +347,40 @@ def test_every_hydrogen_like_level_is_the_lens_plus_the_lamb_shift() -> None:
     assert abs(gap["H I"] / lamb_1s - 1) < 0.01
 
 
+def test_owed_the_holon_sets_the_energy_at_which_hydrogens_alpha_is_read() -> None:
+    """Run 2459, the chain from the holon to hydrogen's 13.6 eV: the holon's coupling 1/128 (projection.fine_structure
+    at the hinge u = -1/4), read at an energy E_m, screened by the charged pairs (e, mu, tau, top from the PDG table;
+    the five light quarks from one place m_N/3 with the weight 11/3, CRY-NEW-162) down to zero energy
+    (modem.screening.alpha_at_zero), is the alpha(0) at which the lens reads hydrogen's electron. Owed: the holon does
+    not set E_m. Asked: which E_m gives NIST's hydrogen (the lens's binding at that alpha(0) equal to NIST's plus the
+    1s Lamb shift of run 2458). The code's answer: E_m = 185.0 GeV, 1.072 m_t, 2.029 M_Z; read at M_Z the chain gives
+    1/alpha(0) = 136.06, at m_t 136.94 (hydrogen then 0.14 per cent too deep). Put in besides E_m: one-loop screening,
+    the quarks' single place m_N/3 (it screens 0.4 per cent short of the hadron data)."""
+    import math
+    from fractions import Fraction
+    from physics.modem import lens, projection, screening as SC
+    from physics.particles import measured as M
+    inv128 = 1 / float(projection.fine_structure(Fraction(-1, 4)))
+    assert inv128 == 128
+    m = {k: M.mass(i).value / 1000 for k, i in (("e", "S003"), ("mu", "S004"), ("tau", "S035"), ("t", "Q007"),
+                                                  ("p", "S016"), ("n", "S017"))}                     # GeV
+    pairs = [(m["e"], 1.0), (m["mu"], 1.0), (m["tau"], 1.0), (m["t"], 4 / 3), ((m["p"] + m["n"]) / 6, 11 / 3)]
+    from physics import config
+    MZ = M.mass("S044").value / 1000
+    assert abs(1 / SC.alpha_at_zero(inv128, MZ, pairs) - 136.064) < 1e-3
+    assert abs(1 / SC.alpha_at_zero(inv128, m["t"], pairs) - 136.943) < 1e-3
+    E_m = SC.energy_for_alpha_at_zero(config.get("alpha_em"), inv128, pairs, 10.0, 10000.0)
+    assert abs(E_m - 184.99) < 0.01 and abs(E_m / m["t"] - 1.0717) < 1e-4 and abs(E_m / MZ - 2.0286) < 1e-4
+    # through the lens at that alpha(0): NIST's hydrogen plus the 1s Lamb shift (run 2458)
+    m_e, m_p = M.mass("S003").value * 1e6, M.mass("S016").value * 1e6
+    mu = m_e * m_p / (m_e + m_p)
+    a0 = SC.alpha_at_zero(inv128, E_m, pairs)
+    assert abs(lens.seen_binding(mu, math.atanh(a0)) - lens.seen_binding(mu, math.atanh(config.get("alpha_em")))) < 1e-9
+    # owed: nothing in the holon sets E_m; read at the top mass instead, hydrogen comes out 0.14 per cent too deep
+    B_top = lens.seen_binding(mu, math.atanh(SC.alpha_at_zero(inv128, m["t"], pairs)))
+    assert 0.0013 < B_top / lens.seen_binding(mu, math.atanh(config.get("alpha_em"))) - 1 < 0.0015
+
+
 def main() -> int:
     for k, t in list(globals().items()):
         if k.startswith("test_"):

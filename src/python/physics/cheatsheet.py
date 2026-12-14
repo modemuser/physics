@@ -152,7 +152,7 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
         "waves": (r"$f=\sum g_t=-6Y$ (steady wave), $s_2=\sum(-1)^tg_t=30T_3$ (wave of two)", T + "modem/test_seesaw.py::test_the_charges_are_the_day_sums_and_momentum_their_cross_term"),
         "projection": None,
         "screen": (r"$Y(-1,-1,-1,0)+T_3(1,1,1,-2)+$ colour", F + "modem.screen.charge_image"),
-        "lens": None,
+        "lens": (r"the holon's $1/128$ read at $E_m$, screened to $1/\alpha(0)$; NIST's hydrogen needs $E_m=185$ GeV $=1.07\,m_t$ (owed)", T + "atoms/test_binding.py::test_owed_the_holon_sets_the_energy_at_which_hydrogens_alpha_is_read"),
         "einstein": None,
         "quantum": (r"anomalies cancel", T + "laws/test_laws.py::test_CRY_109_anomaly_cancellation"),
         "statistical": None,

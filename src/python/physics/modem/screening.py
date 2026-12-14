@@ -68,6 +68,33 @@ def energy_where(inverse_coupling: float, alpha0: float, pairs, hadrons_at, lo: 
     return math.exp((a + b) / 2)
 
 
+
+def alpha_at_zero(inverse_coupling: float, energy: float, pairs: Iterable[tuple[float, float]],
+                  hadrons: float = 0.0) -> float:
+    """alpha(0) such that the coupling seen at `energy` is 1/inverse_coupling (run 2459): the inverse of
+    coupling_seen in alpha(0), by bisection (1/alpha(s) grows with 1/alpha(0) at one loop)."""
+    pairs = list(pairs)
+    f = lambda inv0: coupling_seen(energy, 1 / inv0, pairs, hadrons) - inverse_coupling
+    lo, hi = inverse_coupling, 4 * inverse_coupling
+    assert f(lo) < 0 < f(hi)
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if f(mid) < 0 else (lo, mid)
+    return 2 / (lo + hi)
+
+
+def energy_for_alpha_at_zero(alpha0: float, inverse_coupling: float, pairs: Iterable[tuple[float, float]],
+                             lo: float, hi: float) -> float:
+    """the energy at which the coupling 1/inverse_coupling must be read for alpha(0) to come out as alpha0 (run 2459)"""
+    pairs = list(pairs)
+    g = lambda E: 1 / alpha_at_zero(inverse_coupling, E, pairs) - 1 / alpha0
+    a, b = math.log(lo), math.log(hi)
+    assert g(lo) * g(hi) < 0
+    for _ in range(200):
+        mid = (a + b) / 2
+        a, b = (mid, b) if g(math.exp(a)) * g(math.exp(mid)) > 0 else (a, mid)
+    return math.exp((a + b) / 2)
+
 # ---------------------------------------------------------------- the weights and places from the package (run 2375)
 
 def charges_squared_per_family(k0: int = 0) -> dict[int, "Fraction"]:

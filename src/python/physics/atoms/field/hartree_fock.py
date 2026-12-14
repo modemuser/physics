@@ -225,10 +225,11 @@ def ionization(z: int, config: dict[str, tuple[float, float]], config_ion: dict[
 
 def first_ionization(z: int, relativistic: bool = False) -> float:
     """First ionization energy (eV) of atom z from its measured configuration (atoms.valence), the electron taken from
-    the outermost subshell (highest n, then lowest l); run 2342 (Ag, Au)."""
+    the outermost subshell: highest n, then highest l (B to Ne lose 2p, not 2s; Pd loses 4d; Fe loses 4s, not 3d);
+    run 2342 (Ag, Au)."""
     from physics.atoms import valence
     cfg = dict(valence.measured_configuration(z))
-    outer = max((o for o, k in cfg.items() if k), key=lambda o: (int(o[:-1]), -"spdfg".index(o[-1])))
+    outer = max((o for o, k in cfg.items() if k), key=lambda o: (int(o[:-1]), "spdfg".index(o[-1])))
     ion = dict(cfg)
     ion[outer] -= 1
     return ionization(z, hund(cfg), hund(ion), relativistic)

@@ -5,6 +5,7 @@ import sys
 from collections import Counter
 
 from physics import particles as P
+from physics.e8 import Root
 from physics.machine import world
 from physics.modem import durations as D, places as PL
 from physics.nuclei import seesaws as S
@@ -64,6 +65,66 @@ def test_what_a_body_is_inside_does_not_move_it() -> None:
     assert all(tr == tracks[-1] for tr in tracks)
 
 
+UNIT = [(1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)]
+STARTS = UNIT + [tuple(-v for v in u) for u in UNIT]
+
+
+def _bonded(roots_a, roots_b) -> bool:
+    w = world.World()
+    a, b = w.add(roots_a), w.add(roots_b)
+    from physics.bus import BondFrame
+    return bool(w.bonds(BondFrame(0, (tuple(a), tuple(b)))))
+
+
+def test_e8_bonds_what_nature_binds() -> None:
+    """The machine's bond (run 2432): two units are bonded when their summed roots add to a root or to zero. A proton
+    and an electron are bonded on the six electron slots whose sum with the proton is the ring root (1 to 6 against
+    K0) and on K0 itself, where the electron is the proton root's opposite (sum zero); two positrons, or two electrons, never (all 100 slot pairs); a proton and an antiproton always (sum zero); a
+    proton and a neutron never: the deuteron is not bonded this way."""
+    p = [S.proton(K0)]
+    assert [l for l in range(10) if _bonded(p, [S.electron(SLOTS[l])])] == [0, 1, 2, 3, 4, 5, 6]
+    assert not any(_bonded([S.proton(a)], [S.proton(b)]) or _bonded([S.electron(a)], [S.electron(b)])
+                   for a in SLOTS for b in SLOTS)
+    assert _bonded(QQQ, [-Root(q) for q in QQQ])
+    assert not any(_bonded(tp, tn) for tp in S.quark_triples(K0, "p")[:6] for tn in S.quark_triples(K0, "n")[:6])
+
+
+def _hydrogen_held(level: int) -> dict:
+    out = Counter()
+    side = 1 << level
+    for l in range(10):
+        for st in STARTS:
+            m = PL.Places(blocks="overlap", level=level)
+            m.add(QQQ, tag="p")
+            m.add([S.electron(SLOTS[l])], at=tuple(side // 2 * v for v in st), tag="e")
+            far = 0
+            for _ in range(240):
+                m.step(1)
+                far = max(far, max(abs(x - y) for x, y in zip(*(p.c for p in m.places))))
+            out[(l in (1, 2, 3, 4, 5, 6), far <= side - 1)] += 1
+    return out
+
+
+def test_blocks_held_by_the_bond_keep_hydrogen_and_nest() -> None:
+    """Overlapping blocks of side 2^K held by the bond (modem.places blocks='overlap'): a Q Q Q proton with an
+    electron on a ring slot, started half a block apart in any of the eight link directions, stays within one block
+    for two years in all 48 cases, at level 1 and, twice as far apart, at level 2. Of the 32 on the other slots the 8
+    on K0 are held too (the electron there is the proton root's opposite: bonded, sum zero, frozen); of the other 24,
+    all part at level 1 and 23 at level 2."""
+    assert _hydrogen_held(1) == Counter({(True, True): 48, (False, False): 24, (False, True): 8})
+    assert _hydrogen_held(2) == Counter({(True, True): 48, (False, False): 23, (False, True): 9})
+
+
+def test_a_proton_and_an_antiproton_are_bonded_and_frozen() -> None:
+    """The gap on antimatter's side: bonded (sum zero), a proton and its antiproton one step apart move together with
+    summed bit zero: frozen one step apart for a year, no meeting. Nothing annihilates a whole body."""
+    m = PL.Places(blocks="overlap", level=1)
+    m.add(QQQ, tag="p")
+    m.add([-Root(q) for q in QQQ], at=(1, 0, 0, 0), tag="pbar")
+    m.step(120)
+    assert [p.c for p in m.places] == [[0, 0, 0, 0], [1, 0, 0, 0]] and not m.world.events
+
+
 def test_places_run_back_exactly() -> None:
     m = PL.Places(world.World(meeting="fuse"))
     m.add(QQQ, tag="p")
@@ -94,7 +155,7 @@ def test_places_read_the_world_only_through_the_bus() -> None:
     tree = ast.parse(inspect.getsource(PL))
     used = {n.attr for n in ast.walk(tree) if isinstance(n, ast.Attribute)
             and isinstance(n.value, ast.Attribute) and n.value.attr == "world"}
-    assert used == {"add", "tick", "meet", "unstep", "t"}, used
+    assert used == {"add", "tick", "meet", "bonds", "unstep", "t"}, used
 
 
 def main() -> int:

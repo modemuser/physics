@@ -6,6 +6,8 @@ what its receiver may read. The bus is clocked: one frame a tick, everything at 
 
     TickFrame   machine -> modem    tick t: for each living chronon (id, bit g, link j); no root crosses
     MeetFrame   modem -> machine    tick t: the chronons the modem found at one place after the tick
+    BondFrame   modem -> machine    tick t: units sharing a block, each its chronon ids; the machine answers which
+                                    pairs are bonded (summed roots add to a root or to zero; run 2432)
     EventFrame  machine -> modem    tick t: what that meeting did (annihilate, fuse), by ids; no root crosses
 
 Places are a projection folded from TickFrames (modem.places): space is the modem's read model of the machine's log.
@@ -25,6 +27,12 @@ class TickFrame:
 class MeetFrame:
     t: int
     ids: tuple[int, ...]                       # living chronons at one place after tick t
+
+
+@dataclass(frozen=True)
+class BondFrame:
+    t: int
+    units: tuple[tuple[int, ...], ...]         # each unit's living chronon ids
 
 
 @dataclass(frozen=True)

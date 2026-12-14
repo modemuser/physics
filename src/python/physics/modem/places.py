@@ -16,6 +16,16 @@ Through the bus only (physics.bus): the places fold the world's TickFrames, hand
 from its EventFrames. Of the world they use adding roots (the modem's way in), the tick, the meeting, running back and
 the clock; never a chronon, a root or a log.
 
+Blocks (run 2431; `blocks='overlap'` or `'tiling'`, `level` K; off by default): a block of side 2^K on each of the four
+links is a place. Everything in one block moves together that tick by the summed bit of all its living chronons,
+keeping its offsets; level 0 is the point. The levels nest: a level-K block holds 2 x 2 blocks of level K - 1 on each
+pair of links (`blocks_at`).
+    overlap   places within 2^K - 1 steps on every link are one body, chained; bodies never leave
+    tiling    the level-K tiling at tick t is offset by o_K(t) = 2^(K-1) ((t >> (K-1)) mod 2) on every link (Margolus
+              at K = 1; a binary counter above, so zooming out 2 in space is zooming out 2 in time); what shares a tile
+              this tick moves together
+Put in: the side 2 and the alternation. Meetings stay at points.
+
 Not here yet: anything that leaves a place. Once merged, chronons share a place for ever; what parts them (light sent
 off, a decay) is open.
 """
@@ -24,7 +34,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Sequence
 
-from physics.bus import MeetFrame
+from physics.bus import BondFrame, MeetFrame
 from physics.machine.world import World
 
 
@@ -47,6 +57,8 @@ class Places:
     history: list[tuple[list[tuple[int, int, int]], list[tuple[int, int, int]], list[int]]] = field(default_factory=list)
     ended: dict[int, int] = field(default_factory=dict)          # chronon id -> the tick an EventFrame said it ended
     home: dict[int, int] = field(default_factory=dict)           # chronon id -> the place it was added at
+    blocks: str | None = None                                    # None, 'overlap' or 'tiling' (run 2431)
+    level: int = 1                                               # K: blocks of side 2^K
 
     @property
     def t(self) -> int:
@@ -75,12 +87,18 @@ class Places:
         for _ in range(n):
             j = self.t % 4
             moving = [(p, self.alive(p)) for p in self.places if p.merged_into is None]
+            together = [u for u, _ in self.bodies()] if self.blocks else [[p] for p, _ in moving]
             frame = self.world.tick()
             bit = {cid: g for cid, g, jj in frame.bits}
             assert all(jj == j for _, _, jj in frame.bits)
+            group_bit = {}
+            for grp in together:
+                gsum = sum(bit[i] for q in grp for i in self.alive(q))
+                for q in grp:
+                    group_bit[q.id] = gsum
             moves = []
             for p, ids in moving:
-                g = sum(bit[i] for i in ids)
+                g = group_bit.get(p.id, 0)
                 p.c[j] += g
                 p.path.append(tuple(p.c))
                 moves.append((p.id, j, g))
@@ -117,6 +135,102 @@ class Places:
                 p = self.places[pid]
                 p.c[j] -= g
                 p.path.pop()
+
+    def offset(self, k: int, t: int | None = None) -> int:
+        """The offset of the level-k tiling at tick t (now by default): 2^(k-1) ((t >> (k-1)) mod 2); 0 at level 0."""
+        t = self.t if t is None else t
+        return 0 if k == 0 else (1 << (k - 1)) * ((t >> (k - 1)) & 1)
+
+    def blocks_at(self, k: int, how: str | None = None) -> list[list[Place]]:
+        """The live places grouped into the bodies of level k now ('overlap': chained within 2^k - 1 steps on every
+        link; 'tiling': one tile of the level-k tiling of this tick). Level 0: each point."""
+        how = how or self.blocks or "tiling"
+        live = sorted(self.live, key=lambda p: p.id)
+        side = 1 << k
+        if how == "tiling" or k == 0:
+            o = self.offset(k)
+            tiles: dict[tuple[int, ...], list[Place]] = {}
+            for p in live:
+                tiles.setdefault(tuple((v - o) // side for v in p.c), []).append(p)
+            return list(tiles.values())
+        parent = {p.id: p.id for p in live}
+
+        def root(i: int) -> int:
+            while parent[i] != i:
+                parent[i] = parent[parent[i]]
+                i = parent[i]
+            return i
+        for a in range(len(live)):
+            for b in range(a + 1, len(live)):
+                if max(abs(x - y) for x, y in zip(live[a].c, live[b].c)) <= side - 1:
+                    parent[root(live[a].id)] = root(live[b].id)
+        groups: dict[int, list[Place]] = {}
+        for p in live:
+            groups.setdefault(root(p.id), []).append(p)
+        return list(groups.values())
+
+    def bodies(self) -> list[tuple[list[Place], list]]:
+        """The bodies now (run 2432): units start as the live places; at each level k = 1 .. K the units sharing a
+        level-k block are handed to the machine (a BondFrame), and the bonded ones, chained, become one unit. Returns
+        each top unit's places and its tree (a place id at the bottom, a list of the units it joined above)."""
+        units: list[tuple[list[Place], object]] = [([p], p.id) for p in sorted(self.live, key=lambda p: p.id)]
+        for k in range(1, self.level + 1):
+            side = 1 << k
+            if self.blocks == "tiling":
+                o = self.offset(k)
+                cand: dict[tuple[int, ...], list[int]] = {}
+                for i, (ps, _) in enumerate(units):
+                    cand.setdefault(tuple((v - o) // side for v in ps[0].c), []).append(i)
+                groups = list(cand.values())
+            else:
+                parent = list(range(len(units)))
+
+                def root(i: int) -> int:
+                    while parent[i] != i:
+                        parent[i] = parent[parent[i]]
+                        i = parent[i]
+                    return i
+                for a in range(len(units)):
+                    for b in range(a + 1, len(units)):
+                        if any(max(abs(x - y) for x, y in zip(p.c, q.c)) <= side - 1
+                               for p in units[a][0] for q in units[b][0]):
+                            parent[root(a)] = root(b)
+                byroot: dict[int, list[int]] = {}
+                for i in range(len(units)):
+                    byroot.setdefault(root(i), []).append(i)
+                groups = list(byroot.values())
+            link = list(range(len(units)))
+
+            def top(i: int) -> int:
+                while link[i] != i:
+                    link[i] = link[link[i]]
+                    i = link[i]
+                return i
+            for g in groups:
+                if len(g) < 2:
+                    continue
+                frame = BondFrame(self.t, tuple(tuple(i for q in units[u][0] for i in self.alive(q)) for u in g))
+                for a, b in self.world.bonds(frame):
+                    link[top(g[a])] = top(g[b])
+            merged: dict[int, list[int]] = {}
+            for i in range(len(units)):
+                merged.setdefault(top(i), []).append(i)
+            units = [([p for i in m for p in units[i][0]], units[m[0]][1] if len(m) == 1 else [units[i][1] for i in m])
+                     for m in merged.values()]
+        return units
+
+    def nesting(self, top: int | None = None) -> list:
+        """The bodies now as a tree, from the top level down to points: each body a list of its level-(k - 1) bodies,
+        a point a place id."""
+        top = self.level if top is None else top
+
+        def build(k: int, places: list[Place]):
+            if k == 0:
+                return [p.id for p in places]
+            ids = {p.id for p in places}
+            return [build(k - 1, [q for q in g if q.id in ids]) for g in self.blocks_at(k - 1)
+                    if any(q.id in ids for q in g)]
+        return [build(top, g) for g in self.blocks_at(top)]
 
     # ------------------------------------------------------------------ where things are
     def place_of(self, chronon: int, t: int | None = None) -> Place:

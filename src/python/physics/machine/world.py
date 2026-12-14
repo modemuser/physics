@@ -35,7 +35,7 @@ from typing import Sequence
 import numpy as np
 
 from physics import e8
-from physics.bus import EventFrame, MeetFrame, TickFrame
+from physics.bus import BondFrame, EventFrame, MeetFrame, TickFrame
 from physics.e8 import Root
 from physics.machine import tick
 
@@ -126,6 +126,22 @@ class World:
         it did, by ids (no root crosses), or None."""
         assert frame.t == self.t
         return self._meet_two([self.chronons[i] for i in frame.ids if self.chronons[i].died is None])
+
+    def bonds(self, frame: BondFrame) -> tuple[tuple[int, int], ...]:
+        """Which pairs of the units handed in are bonded (run 2432): their summed roots add to a root of E8 or to zero,
+        E8's own connection (the fuse meeting's <a, b> = -1 read as a bond). Answers by the units' indices."""
+        assert frame.t == self.t
+        sums = [sum((np.array(self.chronons[i].root, dtype=np.int64) for i in u), np.zeros(8, dtype=np.int64))
+                for u in frame.units]
+        out = []
+        for a in range(len(sums)):
+            for b in range(a + 1, len(sums)):
+                if not sums[a].any() or not sums[b].any():
+                    continue
+                v = sums[a] + sums[b]
+                if not v.any() or Root(int(x) for x in v) in e8.INDEX:
+                    out.append((a, b))
+        return tuple(out)
 
     def _meet_two(self, cs: list[Chronon]) -> EventFrame | None:
         if len(cs) == 2:

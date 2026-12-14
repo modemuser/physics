@@ -242,17 +242,18 @@ def test_hydrogen_in_the_world_meets_as_on_the_plate() -> None:
 
 
 def test_sixty_ticks_give_each_link_one_half_of_the_day() -> None:
-    """The day (30 ticks) and the four links share a factor 2, so tick and link realign after lcm(30, 4) = 60 ticks,
-    two days, half a year. In those sixty ticks each link gets 15 ticks, one half of the day: links 0 and 2 the even
-    ticks of the day, links 1 and 3 the odd ones, each once. A year gives each link the same half twice. Hence the 15
-    of the period's step, and the period-3 and period-5 carriers add to nothing on each link (15 = 3 x 5)."""
+    """Under 't mod 4' the day (30 ticks) and the order share a factor 2, so tick and link realign after
+    lcm(30, 4) = 60 ticks, two days. In those sixty ticks each link gets 15 ticks, one half of the day: links 0 and 2 the
+    even ticks of the day, links 1 and 3 the odd ones, each once. A year gives each link the same half twice. Under the
+    default order (length 8) the period is the year and each link gets the whole day once (modem.durations)."""
     from physics.modem import durations as D
-    assert (D.PERIOD, D.LINK_SHARE, D.SHARED) == (np.lcm(DAY, 4), 15, 2) == (60, 15, 2)
+    assert (D.PERIOD, D.LINK_SHARE, D.SHARED) == (YEAR, DAY, 2) == (120, 30, 2)
     for j in range(4):
-        sixty = sorted(D.link_ticks(j))
+        sixty = sorted(D.link_ticks(j, 60, order="t mod 4"))
         assert sixty == list(range(j % 2, DAY, 2))
-        year = Counter(D.link_ticks(j, YEAR))
+        year = Counter(D.link_ticks(j, YEAR, order="t mod 4"))
         assert set(year) == set(sixty) and set(year.values()) == {2}
+        assert sorted(D.link_ticks(j)) == list(range(DAY))
 
 
 def test_the_four_frame_windows_results_do_not_carry_to_e12s_tick() -> None:
@@ -334,7 +335,7 @@ def test_the_universe_lists_its_put_ins() -> None:
     assert Universe.new().put_ins() == ("lens_plane", "link_order", "modem_placement", "world_meeting")
     n = Universe.numbers()
     assert n["machine"]["day"] == 30 and n["machine"]["roots"] == 240
-    assert n["space-time"] == {"links": 4, "step": 1, "four": 4, "link share": 15, "period": 60}
+    assert n["space-time"] == {"links": 4, "step": 1, "four": 4, "link share": 30, "period": 120}
 
 
 def main() -> int:

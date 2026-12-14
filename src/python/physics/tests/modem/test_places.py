@@ -28,8 +28,8 @@ def test_a_proton_is_one_place_and_moves_as_its_root() -> None:
         assert m.places[0].c == [-3 * k] * 4 and len(m.live) == 1
     old = PL.Places(links="t mod 4")
     old.add(QQQ, tag="p")
-    old.step(D.PERIOD)
-    assert tuple(D.per_link(S.proton(K0), D.PERIOD)) == (-9, 6, -9, 6) == tuple(old.places[0].c)
+    old.step(60)
+    assert tuple(D.per_link(S.proton(K0), 60, order="t mod 4")) == (-9, 6, -9, 6) == tuple(old.places[0].c)
 
 
 def test_hydrogen_as_one_body_is_at_rest() -> None:

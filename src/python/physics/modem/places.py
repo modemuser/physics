@@ -2,7 +2,7 @@
 
 The machine (machine.world.World) ticks the roots and logs each chronon's bit; it keeps no places. The modem keeps the
 places: a projection folded from the machine's log (space is the modem's read model of the machine). A place is a set
-of chronons at one point c of the four links; each tick, on link j = t mod 4,
+of chronons at one point c of the four links; each tick, on link j = links.link(t) (the default order, modem.links),
 
     c_j  ->  c_j + sum over the place's living chronons of g_i,      g_i = <W alpha_i, theta>,
 

@@ -31,6 +31,19 @@ def test_over_a_period_the_slots_drop_out() -> None:
     assert {PP.period_product(a, b) for a, b in itertools.combinations(NUCLEONS, 2)} == {198, -252}
 
 
+def test_under_the_default_order_the_isospin_term_is_gone() -> None:
+    """Open (run 2445): read over the default order's period (the year) every nucleon moves c_j = f on every link, the
+    clock of two adds to nothing, and the product of two periods is -12 f f' = -12 x 9 = -108 (f = -3) for every pair, pp, nn
+    and pn alike: the isospin term 900 t3 t3' of 't mod 4' is gone."""
+    from physics.modem import durations as D
+    vals = set()
+    for a, b in itertools.combinations(NUCLEONS, 2):
+        ca, cb = D.per_link(a, D.PERIOD), D.per_link(b, D.PERIOD)
+        assert len(set(ca)) == 1 and len(set(cb)) == 1
+        vals.add(sum(x * y for x, y in zip(ca, cb)) - sum(ca) * sum(cb))
+    assert vals == {-108}
+
+
 def test_light_nuclei_are_wigners_su4_in_the_observers_durations() -> None:
     """Pull per pair by the mean 900, and the ground spin: deuteron 39/25 (S = 1), pp 11/25 (S = 0), triton and
     helium-3 exactly 1 (S = 1/2), helium-4 exactly 1 (S = 0), A = 5 0.612, A = 6 13/25 (S = 1). In the machine's

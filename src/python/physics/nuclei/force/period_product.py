@@ -23,6 +23,11 @@ On A nucleons it is Wigner's SU(4) with an isospin term: per pair, by the mean 9
 pp or nn pair 11/25 (spin 0), the three and four nucleons exactly 1 (spins 1/2, 0).
 
 Put in: nothing here (the spin split's share s and the scale are nuclei.spin_isospin's and nuclei.few_body's).
+
+Order (cleanup of 14 Dec, run 2445): all of the above is in the link order 't mod 4', period 60, in which it was found.
+Under the default order (forward then mirror, period the year) every root moves c_j = f on every link, the clock of two
+adds to nothing, and the product is -12 f f': the isospin term is gone. ORDER keeps 't mod 4' here; which order the
+nuclear force is read in is open.
 """
 from __future__ import annotations
 
@@ -35,6 +40,8 @@ from physics.nuclei import day_split
 from physics.nuclei.force import day_product as DP
 from physics.nuclei.seesaws import Root
 
+ORDER = "t mod 4"   # the order this force was found in (run 2423); see the docstring
+PERIOD = 60         # lcm(30, 4): its period
 MEAN = 900          # the SU(4) mean of the period product, 30^2 (the day product's is 30)
 
 
@@ -47,8 +54,8 @@ def frequency_parts(a: Root, b: Root) -> tuple[Fraction, Fraction, Fraction]:
 
 
 def period_product(a: Root, b: Root) -> Fraction:
-    """The E12 link form of the two roots' moves over one of the observer's periods."""
-    ca, cb = D.per_link(a, D.PERIOD), D.per_link(b, D.PERIOD)
+    """The E12 link form of the two roots' moves over one period of ORDER ('t mod 4' unless the module's ORDER is set)."""
+    ca, cb = D.per_link(a, PERIOD, order=ORDER), D.per_link(b, PERIOD, order=ORDER)
     return sum((x * y for x, y in zip(ca, cb)), Fraction(0)) - sum(ca) * sum(cb)
 
 

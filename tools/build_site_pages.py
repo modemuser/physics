@@ -249,16 +249,16 @@ def build_section_stubs(root: str, site_dir: str) -> int:
         f"<p>{count} immovable section addresses (<code>/s/&lt;key&gt;.html</code>), each forwarding to its place in <a href='../book.html'>the book</a>.</p>",
     ]
     for part, items in by_part.items():
-        parts_html.append(f"<h2>{html.escape(part)}</h2><table class='data'><thead><tr><th>Id</th><th>Key</th><th>Section</th><th>Open</th></tr></thead><tbody>")
+        parts_html.append(f"<h2>{html.escape(part)}</h2><table class='data'><thead><tr><th>Id</th><th>Key</th><th>Title</th><th>Says</th></tr></thead><tbody>")
         for h in items:
             key = h["key"]
-            short = h.get("short") or h.get("title") or key
-            op = h.get("open") or ""
+            title = h.get("title") or h.get("short") or key
+            says = h.get("says") or ""
             parts_html.append(
                 f"<tr><td><code>{html.escape(h.get('id', ''))}</code></td>"
                 f"<td><a href='{html.escape(key)}.html'><code>{html.escape(key)}</code></a></td>"
-                f"<td><a href='../book.html#{html.escape(key)}'>{html.escape(short)}</a></td>"
-                f"<td class='meta-line'>{html.escape(op)}</td></tr>"
+                f"<td><a href='../book.html#{html.escape(key)}'>{html.escape(title)}</a></td>"
+                f"<td class='meta-line'>{html.escape(says)}</td></tr>"
             )
         parts_html.append("</tbody></table>")
     with open(os.path.join(s_dir, "index.html"), "w", encoding="utf-8") as f:

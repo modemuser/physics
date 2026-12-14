@@ -225,6 +225,9 @@ def check_front_page(site_dir: str) -> None:
     assert "doors-five" in idx_txt
     site_css = open(os.path.join(site_dir, "site.css"), encoding="utf-8").read()
     assert ".doors-five" in site_css
+    s_idx = open(os.path.join(site_dir, "s", "index.html"), encoding="utf-8").read()
+    assert "<th>Title</th><th>Says</th>" in s_idx
+    assert "<th>Open</th>" not in s_idx
 
 
 def check_claims_theme(site_dir: str) -> None:

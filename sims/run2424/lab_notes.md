@@ -35,3 +35,9 @@ Not chased further numerically.
 
 **Limits.** helium-4 on a ball of R2 = 8 (both sides); one root per nucleon; s still a put-in on both sides; the scale's
 divisor chosen by which makes one share work, which is a fit.
+
+**Slip and withdrawal (same day).** Fitting a new share and proposing it (4/11) as a second put-in was wrong: a put-in
+is not added to make a fit work. Tested instead with the one share already in config (1/4): observer pulls, period's
+scale: triton 8.853, helium-3 8.402, helium-4 25.898; a link share's scale: 12.32, 11.508, 41.09; machine's day 8.173,
+7.582, 26.297 (measured 8.482, 7.718, 28.296). The observer's durations do not improve the bindings: thrown out of the
+binding path. fit_share removed; the exact period product (slots drop out, SU(4) at A = 3, 4) stays.

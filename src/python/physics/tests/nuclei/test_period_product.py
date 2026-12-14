@@ -63,24 +63,17 @@ def test_binding_with_the_deuteron_pinned_in_each_durations() -> None:
     assert out == {"machine": (8.173, 7.582), "observer": (8.853, 8.402), "mixed": (10.291, 9.685)}
 
 
-def test_one_share_serves_the_light_nuclei_with_the_link_shares_scale() -> None:
-    """Run 2424, a guide (measured values passed here only: m c^2 938.92, deuteron 2.2246, triton 8.482, helium-3
-    7.718, helium-4 28.296 MeV). The share s fitted nucleus by nucleus: on the machine side with the day's scale
-    (m c^2/30) 0.239, 0.245, 0.225 (run 2367 took 1/4); on the observer side with the period's scale (m c^2/60)
-    0.2747, 0.2965, 0.1909, no one share; with the link share's scale (m c^2/15) 0.3638, 0.3632, 0.3786: one share for
-    the triton and helium-3 to 0.0006 (helium-4 sits on a ball of R2 = 8)."""
+def test_the_observers_pulls_bind_no_better_with_the_share_we_have() -> None:
+    """Run 2424, a test thrown out as a fit: with the one share in config (1/4), deuteron 2.2246 and m c^2 938.92 MeV
+    (measured, passed here only), the observer's pulls bind triton, helium-3, helium-4 at 8.853, 8.402, 25.898 with the
+    period's scale (m c^2/60) and 12.32, 11.508, 41.09 with a link share's (m c^2/15); the machine's day 8.173, 7.582,
+    26.297 (measured 8.482, 7.718, 28.296). The observer's durations do not improve the bindings."""
     from physics import config
     a = float(config.get("alpha_em"))
-    targets = {"triton": 8.482, "helium-3": 7.718, "helium-4": 28.296}
-    got = {}
-    for side, d in (("machine", 30), ("observer", 60), ("observer", 15)):
-        fit = PP.fit_share(PP.grounds(side), d, targets, 938.92, 2.2246, a)
-        got[(side, d)] = tuple(fit[n] for n in targets)
-    want = {("machine", 30): (0.2390, 0.2451, 0.2250), ("observer", 60): (0.2747, 0.2965, 0.1909),
-            ("observer", 15): (0.3638, 0.3632, 0.3786)}
-    for k, v in want.items():
-        assert all(abs(x - y) < 2e-4 for x, y in zip(got[k], v)), (k, got[k])
-    assert abs(got[("observer", 15)][0] - got[("observer", 15)][1]) < 1e-3
+    got = {(side, d): tuple(round(float(v), 3) for v in PP.bindings(PP.grounds(side), d, 0.25, 938.92, 2.2246, a).values())
+           for side, d in (("machine", 30), ("observer", 60), ("observer", 15))}
+    assert got == {("machine", 30): (8.173, 7.582, 26.297), ("observer", 60): (8.853, 8.402, 25.898),
+                   ("observer", 15): (12.32, 11.508, 41.092)}
 
 
 def main() -> int:

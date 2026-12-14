@@ -91,6 +91,27 @@ def test_in_the_balanced_order_it_stretches_too_and_a_root_leaves_the_roots() ->
     assert int(A @ F.G8 @ A) == 14 and list(c) == [1, 1, 1, 1]
 
 
+def test_one_tick_three_forms_machine_modem_observer() -> None:
+    """W keeps E8's form; the modem's tick keeps E8 + four null links orthogonal to each other, not E12's; the full
+    tick keeps E12's form, not the modem's. In E9 alone (E8 + delta, delta the radical) the Coxeter element has the 0
+    and the 1: they are E9's, forced by delta being null and orthogonal to everything."""
+    iso = lambda m, G: np.array_equal(m.T @ G @ m, G)
+    assert iso(F.W, F.G8)
+    assert all(iso(F.restricted(j), F.G_MODEM) and not iso(F.restricted(j), F.G12) for j in range(4))
+    assert all(iso(F.matrix(j), F.G12) and not iso(F.matrix(j), F.G_MODEM) for j in range(4))
+    assert np.array_equal(F.G12 - F.G_MODEM, np.block([[np.zeros((8, 8), dtype=np.int64), np.zeros((8, 4), dtype=np.int64)],
+                                                       [np.zeros((4, 8), dtype=np.int64), np.eye(4, dtype=np.int64) - np.ones((4, 4), dtype=np.int64)]]))
+    from physics.e8.en import cartan
+    G9 = sp.Matrix(cartan(9)); d = sp.Matrix([2, 3, 4, 6, 5, 4, 3, 2, 1])
+    assert (G9 * d).is_zero_matrix
+    B = sp.Matrix.hstack(*[sp.eye(9)[:, k] for k in range(8)], d)
+    T = sp.eye(9)
+    for i in range(9):
+        S = sp.eye(9); S[i, :] = S[i, :] - G9[i, :]; T = T * S
+    X = B.inv() * T * B
+    assert X[:8, 8].is_zero_matrix and X[8, 8] == 1
+
+
 def main() -> int:
     for k, t in list(globals().items()):
         if k.startswith("test_"):

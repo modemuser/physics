@@ -1,5 +1,9 @@
 """The full tick on E12 = E8 + L4 (CRY-1057 in Lean; CRY-NEW-235): what the tick does to a root and to the links.
 
+One tick, three forms on the same vectors (run 2443): the machine's W keeps E8's form; the modem's tick (restricted)
+keeps E8 with four mutually orthogonal null links (four E9 stacks); the full T_j keeps E12's form, where the links
+pair with each other. Each keeps its own form and not the next one's.
+
 In the split basis (a vector of E8 in root coordinates A, and its coordinates c on the four null links n_0..n_3, with
 <n_i, n_i> = 0 and <n_i, n_k> = -1), the tick T_j that lays its bit on link j is
 
@@ -29,6 +33,21 @@ G8 = np.array(e8.CARTAN, dtype=np.int64)
 ROW = THETA @ G8                                         # <x, theta> = ROW @ x
 G12 = np.block([[G8, np.zeros((8, 4), dtype=np.int64)],
                 [np.zeros((4, 8), dtype=np.int64), np.eye(4, dtype=np.int64) - np.ones((4, 4), dtype=np.int64)]])
+
+G_MODEM = np.block([[G8, np.zeros((8, 4), dtype=np.int64)],
+                    [np.zeros((4, 8), dtype=np.int64), np.zeros((4, 4), dtype=np.int64)]])
+"""The modem's form (run 2443): E8 with four null links that do not pair with each other, four stacks side by side, each
+link a delta of E9 (the radical of E9's form). E12's form G12 differs only by the links' mutual pairing <n_i, n_k> = -1."""
+
+
+def restricted(j: int) -> np.ndarray:
+    """The modem's tick: (A, c) -> (W A, c + g e_j), [[W, 0], [n_j theta^T G W, I]]. It keeps G_MODEM (not G12): the
+    0 and the 1 are forced, as in E9, where every isometry fixes the radical delta."""
+    m = np.zeros((12, 12), dtype=np.int64)
+    m[:8, :8] = W
+    m[8:, 8:] = np.eye(4, dtype=np.int64)
+    m[8 + j, :8] = ROW @ W
+    return m
 
 
 def matrix(j: int) -> np.ndarray:

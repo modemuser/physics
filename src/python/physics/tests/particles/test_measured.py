@@ -41,6 +41,53 @@ def test_the_pdg_units_are_the_named_units() -> None:
     assert M.TO_MEV == {u: si.convert(1, u, "MeV") for u in M.TO_MEV}
 
 
+def test_the_neutrino_mixing_is_read_with_its_errors() -> None:
+    """run 2574: the PDG's neutrino mixing (node S067): the three angles as sin^2, the two mass-squared splittings in
+    eV^2 and the CP phase in units of pi, each a Measured with both errors, none a limit; the angles are shares between
+    nothing and one, the solar splitting smaller than the atmospheric one. theta_23 and Delta m^2_32 are fitted once
+    per mass ordering (the PDG gives both, the inverted first): the reader takes the ordering asked for, and
+    Delta m^2_32 has the ordering's sign."""
+    for ordering in ("normal", "inverted"):
+        p = M.pmns(ordering)
+        assert set(p) == {"sin2_theta12", "sin2_theta23", "sin2_theta13", "dm2_21", "dm2_32", "delta_cp"}
+        assert {m.pdgid for m in p.values()} == {"S067P12", "S067P23", "S067P13", "S067DM3", "S067DM1", "S067DEL"}
+        for m in p.values():
+            assert not m.is_limit and m.error_positive and m.error_negative, m
+        for k in ("sin2_theta12", "sin2_theta23", "sin2_theta13"):
+            assert 0 < p[k].value < 1 and p[k].unit == "", p[k]
+        assert p["dm2_21"].unit == p["dm2_32"].unit == "eV**2" and 0 < p["dm2_21"].value < abs(p["dm2_32"].value)
+        assert p["delta_cp"].unit == "pi rad"
+    normal, inverted = M.pmns("normal"), M.pmns("inverted")
+    assert normal["dm2_32"].value > 0 > inverted["dm2_32"].value
+    assert normal["sin2_theta23"].value != inverted["sin2_theta23"].value
+    assert normal["sin2_theta12"] == inverted["sin2_theta12"]
+
+
+def test_every_pdg_value_is_kept_with_its_comment() -> None:
+    """run 2574: the summary table keeps the PDG's first value of a property; the nodes whose properties carry more
+    than one (registry/data/pdg_all_values.csv, fetch_pdg.py --all-values) keep every value with the PDG's comment,
+    the first the same as the summary table's."""
+    vs = M.values("S067DM1")
+    assert len(vs) == 2 and {("normal" in c, "inverted" in c) for c, _ in vs} == {(True, False), (False, True)}
+    assert vs[0][1].value == M.value("S067DM1").value
+    assert len(M.values("S067P12")) == 1
+
+
+def test_the_ckm_magnitudes_the_pdg_summaries_carry() -> None:
+    """run 2574: the PDG's summary tables carry two CKM magnitudes on their own, |V_cb| (node S052, from
+    B_s -> D_s* mu nu) and |V_tb| (the top's |f_LV V_tb|, Q007A02, f_LV = 1 in the standard model); the other seven
+    and the Wolfenstein parameters are in the PDG's review, which its REST service does not serve: None in the matrix.
+    Each present entry is a share of one with both errors, not a limit."""
+    V = M.ckm()
+    assert len(V) == 3 and all(len(row) == 3 for row in V)
+    present = {(i, j): V[i][j].pdgid for i in range(3) for j in range(3) if V[i][j] is not None}
+    assert present == {(1, 2): "S052A00", (2, 2): "Q007A02"}
+    for i, j in present:
+        m = V[i][j]
+        assert 0 < m.value <= 1 + m.error_positive and not m.is_limit and m.error_positive and m.error_negative, m
+    assert V[1][2].value < V[2][2].value
+
+
 def main() -> int:
     for k, t in list(globals().items()):
         if k.startswith("test_"):

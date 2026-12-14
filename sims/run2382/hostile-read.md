@@ -1,7 +1,7 @@
 # Hostile read: CRY-NEW-148 to CRY-NEW-168 (runs 2364 to 2382)
 
-Worktree ~/dev/physics-cloud, branch cloud. Records at registry/results/crystal.jsonl lines 2216 to 2236. I edited no
-repository file. My check scripts are in /private/tmp/claude-501/s/171090059795/scratchpad/ (pauli.py,
+Branch cloud. Records at registry/results/crystal.jsonl lines 2216 to 2236. I edited no
+repository file. My check scripts were in a scratch folder (pauli.py,
 pauli_effect.py, conv.py).
 
 Labels: (a) claim stronger than the computation; (b) choice made after seeing the target and not flagged;

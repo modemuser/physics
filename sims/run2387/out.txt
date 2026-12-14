@@ -9,7 +9,7 @@ kappa  50.00: curve gives He-4 32.280 at the measured triton
 kappa  60.00: curve gives He-4 34.202 at the measured triton
 Traceback (most recent call last):
   File "<stdin>", line 11, in <module>
-  File "/Users/tom/dev/physics-atom/.venv/lib/python3.14/site-packages/scipy/optimize/_zeros_py.py", line 858, in brentq
+  File ".venv/lib/python3.14/site-packages/scipy/optimize/_zeros_py.py", line 858, in brentq
     r = _zeros._brentq(f, a, b, xtol, rtol, maxiter, args, full_output, disp)
 ValueError: f(a) and f(b) must have different signs
 the curve meets the measured pair at kappa = 30.56 MeV = m c^2/30.72: n = 6.788; x_d there 0.9186; deuteron then 2.332 MeV (measured 2.225)

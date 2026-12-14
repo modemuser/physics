@@ -3,16 +3,16 @@
     cd src/python && PYTHONPATH=. python ../../tools/hypercube.py
 
 One self-contained page (inline script and style, no network). Every coordinate comes from the package:
-  * corners (+-1, +-1, +-1, +-1): the two classes of half links of triality, doubled (links.shortest_classes);
-  * links, doubled, at +-2 e_i (links.shortest_classes, class "links"): with the corners the 24 vertices of a 24-cell,
+  * corners (+-1, +-1, +-1, +-1): the two classes of half links of triality, doubled (si.shortest_classes);
+  * links, doubled, at +-2 e_i (si.shortest_classes, class "links"): with the corners the 24 vertices of a 24-cell,
     the apexes of the caps over the tesseract's eight cubic cells (the links themselves, length one, are the cells'
     centres);
-  * roots +-e_i +- e_j, the tesseract's square faces (links.lattice_roots), named by their product of constants;
+  * roots +-e_i +- e_j, the tesseract's square faces (si.lattice_roots), named by their product of constants;
   * laws (cube.LAWS) at the vector of their group, lifted from (L, M, Theta) to (T, L, M, Theta) with T = 0 (below);
   * the edges of the tesseract and their midpoints (counted here: corners that differ in one coordinate).
 
 The lift of a law: a group hbar^a G^b k_B^d of the cube (c = 1) is taken with the power of c that makes each constant
-a root (links.C_POWER: hbar / c, G / c^2, k_B / c^2), so with c^(-a - 2b - 2d). The three roots have no T, so the
+a root (si.C_POWER: hbar / c, G / c^2, k_B / c^2), so with c^(-a - 2b - 2d). The three roots have no T, so the
 group lands in the hyperplane T = 0, at (0, cube.over_links(group)). The group is taken primitive with its first
 nonzero exponent positive (as cube.positive_roots_filled), so a law and its inverse share a place.
 """
@@ -27,7 +27,7 @@ from itertools import product
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src" / "python"))
 
-from physics import cheatsheet, cube, links      # noqa: E402
+from physics import cheatsheet, cube, si      # noqa: E402
 
 OUT = ROOT / "sheets" / "hypercube.html"
 LINK_SYMBOL = {"T": "T", "L": "L", "M": "M", "Theta": "Θ"}
@@ -50,12 +50,12 @@ def _ratio(num: list[str], den: list[str]) -> str:
 
 
 def exponents(v) -> dict[str, Fraction]:
-    """a vector over the links as a product of powers of hbar, G, k_B, c (as links.to_standard, for any vector)"""
-    inv = links._inverse(links._rows())
+    """a vector over the links as a product of powers of hbar, G, k_B, c (as si.to_standard, for any vector)"""
+    inv = si._inverse(si._rows())
     v = [Fraction(x) for x in v]
-    coeffs = {n: sum(v[j] * inv[j][i] for j in range(4)) for i, n in enumerate(links.CONSTANTS)}
+    coeffs = {n: sum(v[j] * inv[j][i] for j in range(4)) for i, n in enumerate(si.CONSTANTS)}
     out = {n: x for n, x in coeffs.items() if x and n != "c"}
-    cpow = coeffs["c"] + sum(x * links.C_POWER[n] for n, x in out.items())
+    cpow = coeffs["c"] + sum(x * si.C_POWER[n] for n, x in out.items())
     if cpow:
         out["c"] = cpow
     return out
@@ -75,8 +75,8 @@ def monomial(v) -> str:
 
 def units(v) -> str:
     """the vector read as a unit over the links (T, L, M, Theta)"""
-    num = [_pow(LINK_SYMBOL[n], int(x)) for n, x in zip(links.LINKS, v) if x > 0]
-    den = [_pow(LINK_SYMBOL[n], -int(x)) for n, x in zip(links.LINKS, v) if x < 0]
+    num = [_pow(LINK_SYMBOL[n], int(x)) for n, x in zip(si.LINKS, v) if x > 0]
+    den = [_pow(LINK_SYMBOL[n], -int(x)) for n, x in zip(si.LINKS, v) if x < 0]
     return _ratio(num, den)
 
 
@@ -91,13 +91,13 @@ def law_place(name: str) -> list[tuple[int, int, int, int]]:
     for e, _ in cube.LAWS[name]:
         p = cube.primitive(e)
         p = p if next(x for x in p if x) > 0 else tuple(-x for x in p)
-        assert sum(x * links.root(n)[0] for x, n in zip(p, cube.AXES)) == 0      # the c-powers leave no time
+        assert sum(x * si.root(n)[0] for x, n in zip(p, cube.AXES)) == 0      # the c-powers leave no time
         out.append((0,) + tuple(cube.over_links(p)))
     return out
 
 
 def data() -> dict:
-    classes = links.shortest_classes()
+    classes = si.shortest_classes()
     points: list[dict] = []
     index: dict[tuple, int] = {}
 
@@ -116,18 +116,18 @@ def data() -> dict:
     for e in sorted(classes["links"], reverse=True):
         v = _ints([2 * x for x in e])
         i = next(k for k, x in enumerate(v) if x)
-        sym = LINK_SYMBOL[links.LINKS[i]]
+        sym = LINK_SYMBOL[si.LINKS[i]]
         sign = "+" if v[i] > 0 else "−"
         planck = monomial([Fraction(x, 2) for x in v])
         add(v, "link", label=sign + sym,
             names=[f"link {sign}{sym}, doubled; the link itself, {sign}{sym} = {planck}, is the centre of the cubic cell "
                    f"at {sign}e_{sym}"])
     constants = {}
-    for n in links.CONSTANTS:
-        r = links.root(n)
+    for n in si.CONSTANTS:
+        r = si.root(n)
         constants[r] = n
         constants[tuple(-x for x in r)] = n
-    for r in sorted(links.lattice_roots(), reverse=True):
+    for r in sorted(si.lattice_roots(), reverse=True):
         name = monomial(r)
         is_const = r in constants
         add(r, "root", label=name if is_const else "", constant=is_const,
@@ -155,9 +155,9 @@ def data() -> dict:
             if law not in points[pid]["laws"]:
                 points[pid]["laws"].append(law)
 
-    hbar_root = links.root("hbar")
-    assert links.charge_squared_root() == hbar_root
-    alpha = links.pure_numbers(("e", "eps_0", "hbar", "c"))
+    hbar_root = si.root("hbar")
+    assert si.charge_squared_root() == hbar_root
+    alpha = si.pure_numbers(("e", "eps_0", "hbar", "c"))
     assert alpha == [{"e": 2, "eps_0": -1, "hbar": -1, "c": -1}], alpha
     ph = points[index[("root", hbar_root)]]
     ph["alpha"] = "α"
@@ -181,9 +181,9 @@ def data() -> dict:
     switch_edges = [[a["id"], b["id"]] for i, a in enumerate(sw) for b in sw[i + 1:]
                     if sum(x != y for x, y in zip(a["s"], b["s"])) == 1]
 
-    equations = [f"{monomial(links.root(n))} = {units(links.root(n))}" for n in links.CONSTANTS]
-    planck = [f"{LINK_SYMBOL[n]} = {monomial([int(n == m) for m in links.LINKS])}" for n in links.LINKS]
-    return {"axes": [LINK_SYMBOL[n] for n in links.LINKS], "points": points, "edges": edges, "caps": caps,
+    equations = [f"{monomial(si.root(n))} = {units(si.root(n))}" for n in si.CONSTANTS]
+    planck = [f"{LINK_SYMBOL[n]} = {monomial([int(n == m) for m in si.LINKS])}" for n in si.LINKS]
+    return {"axes": [LINK_SYMBOL[n] for n in si.LINKS], "points": points, "edges": edges, "caps": caps,
             "switch_edges": switch_edges, "equations": equations, "planck": planck,
             "law_display": LAW_DISPLAY, "between": between,
             "counts": {k: sum(p["kind"] == k for p in points) for k in

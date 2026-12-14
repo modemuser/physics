@@ -382,6 +382,11 @@ CONSTANT_GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
 FINE = T + "modem/test_modem.py::test_the_fine_structure_constant_through_the_modem"
 FAMILY = T + "test_paper.py::test_charges_anomalies_and_weak_mixing_on_a_family_CRY_012_109_010"
 
+_FN = T + "e8/test_first_numbers.py::"
+FIRST_PHI = _FN + "test_two_reflections_turn_by_halves_and_thirds_only"
+FIRST_ROOTS = _FN + "test_where_each_square_root_is_first_built"
+FIRST_TRANS = _FN + "test_the_transcendentals_enter_at_the_projection"
+
 CONSTANTS: dict[str, dict] = {
     r"$c$": {
         "ties": ("distance", "time", "momentum", "energy"),
@@ -503,9 +508,9 @@ CUBE: dict[str, dict[str, tuple[str, str] | None]] = {
         "Born": (r"Born $p=|\psi|^2$: Gleason on E8's 120 lines", _LW + "test_CRY_096_borns_rule_gleason_on_120_lines"),
         "Bell": (r"Bell: CHSH $2\sqrt2$", _LW + "test_CRY_097_bells_value_two_sqrt_two"),
         "Coulomb": (r"Coulomb $e^2/4\pi\varepsilon_0=\alpha\,\hbar c$: at $\hbar$, $\alpha$ in between",
-                    T + "test_links.py::test_coulomb_alpha_is_the_one_pure_number_charge_brings"),
+                    T + "test_si.py::test_coulomb_alpha_is_the_one_pure_number_charge_brings"),
         "electrical standards": (r"von Klitzing $h/e^2=\mu_0c/2\alpha$; Josephson $2e/h$ (charge to the first power)",
-                                 T + "test_links.py::test_the_electrical_standards_sit_where_charge_puts_them"),
+                                 T + "test_si.py::test_the_electrical_standards_sit_where_charge_puts_them"),
         "Coulomb on the net": (r"Coulomb on the net: the walk's 1s is Brown--Ravenhall's",
                                T + "atoms/test_coulomb_from_the_net.py::test_with_two_chiralities_the_1s_is_brown_and_ravenhalls_not_klein_gordons"),
         r"Heisenberg $\Delta x\,\Delta p\ge\frac{\hbar}{2}$ (CRY-091: no test)": None,
@@ -950,9 +955,31 @@ TICK_LAWS: dict[str, dict] = {
         "E5": (r"$|W|=16\beth$: $1920$", LAWS),
         "einstein": (r"$N\alpha_G^2=16\beth$: $1920$ (put in)", LAWS)},
 }
-BIG_ROWS = {**ALPHABET, **SHARES, **TICK_LAWS}
+# The numbers (run 2556), each in the column of the storey that first builds it from whole numbers and reflections,
+# the storeys below counted as parts; "---" before it, open after. Algebraic numbers at E3..E6, the transcendentals
+# at the projection (E9), which reads a fraction u as an angle and a rapidity.
+_NUMBER_BIRTH = {
+    r"$\varphi$": ("E4", r"$\varphi=2\cos\frac\pi5$, $2\cos\frac{2\pi}{5}=\varphi-1$", FIRST_PHI),
+    r"$\sqrt2$": ("E5", r"$2\cos\frac{2\pi}{8}=\sqrt2$", FIRST_ROOTS),
+    r"$\sqrt3$": ("E5", r"$i\sqrt{-3}=\sqrt3$, $i=\zeta_8^2$, $\sqrt{-3}=2\zeta_3+1$ from $E_3$", FIRST_ROOTS),
+    r"$\pi$": ("projection", r"$\theta=\arcsin1=\frac\pi2$", FIRST_TRANS),
+    r"$\ln2$": ("projection", r"$\ln2=2\operatorname{artanh}\frac13$ at the holon's $u=\frac13$", FIRST_TRANS),
+    r"$e$": ("projection", r"$e^{2\varphi}=\frac{1+u}{1-u}$: the base, never a value at a fraction $u$", FIRST_TRANS),
+}
+_BEFORE = ("E0", "E1", "E2", "E3", "E4", "E5", "E6", "E7", "holon", "holons", "waves", "projection")
+NUMBERS: dict[str, dict] = {
+    name: {**{k: (NA, test) for k in _BEFORE[:_BEFORE.index(key)]}, key: (cell, test)}
+    for name, (key, cell, test) in _NUMBER_BIRTH.items()
+}
+NUMBERS[r"$\sqrt3$"]["E6"] = (r"its own clock: $2\cos\frac{2\pi}{12}=\sqrt3$; the diagram's $\frac{\sqrt2+\sqrt6}{2}$", FIRST_ROOTS)
+NUMBERS[r"$\sqrt2$"]["E6"] = (r"the diagram's $\frac{\sqrt2+\sqrt6}{2}$", FIRST_ROOTS)
+for _n in (r"$\pi$", r"$\ln2$", r"$e$"):
+    NUMBERS[_n]["holon"] = (NA, FIRST_TRANS)
+
+BIG_ROWS = {**ALPHABET, **SHARES, **TICK_LAWS, **NUMBERS}
 BIG_GROUPS = (("the alphabet", tuple(ALPHABET)), ("the shares", tuple(SHARES)),
-              ("the laws with the ticks", tuple(TICK_LAWS))) + tuple(ROW_GROUPS) + tuple(CONSTANT_GROUPS)
+              ("the laws with the ticks", tuple(TICK_LAWS))) + tuple(ROW_GROUPS) + tuple(CONSTANT_GROUPS) + \
+    (("the numbers, where each is built", tuple(NUMBERS)),)
 
 # What pops (bold): a constant at the column where it is born or where storeys meet, nowhere else.
 POP = {("E0", r"$\aleph=1$"), ("E1", r"$\frac12$"), ("E1", r"$2$"), ("E3", r"$3$"), ("E4", r"$5$"), ("E4", r"$\varphi=2\cos\frac\pi5$"),

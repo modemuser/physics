@@ -6,7 +6,7 @@ from fractions import Fraction as F
 from math import pi, sqrt
 
 from physics import codata
-from physics import links as K
+from physics import si as K
 
 
 def test_time_restored_the_four_constants_are_a_basis_of_d4() -> None:
@@ -102,6 +102,74 @@ def test_the_derived_units_over_the_links_charge_from_coulomb() -> None:
     assert K.derived()["ohm"] == ((1, -1, 0, 0), -1)          # resistance = 1/(alpha c): T/L over the links, alpha^-1
     assert K.derived()["Hz"] == ((-1, 0, 0, 0), 0)
     assert set(K.NOT_LINKS) == {"mol", "cd", "degC"}
+
+
+def test_the_named_units_are_codatas() -> None:
+    """The named units, built from CODATA's SI values and the exact defining constants, give back the conversions
+    CODATA lists: the Hartree and Rydberg energies in eV, hbar c in MeV fm, one per centimetre (h c) in eV, the atomic
+    mass constant and the electron's mass in MeV, the Bohr radius in metres. A CODATA row printed cut off ("...") is
+    met to its printed digits; a measured row to well inside its uncertainty. The Rydberg energy is half the Hartree."""
+    def row(q):
+        v, u, _ = codata.value(q)
+        return v, max(u / v, 1e-9 if "..." in codata.table()[q]["value_text"] else 1e-13)
+    for (x, a, b), q in (((1, "E_h", "eV"), "Hartree energy in eV"),
+                         ((1, "Ry", "eV"), "Rydberg constant times hc in eV"),
+                         ((1, "a_0", "m"), "Bohr radius"),
+                         ((0.01, "cm^-1", "eV"), "inverse meter-electron volt relationship")):
+        v, tol = row(q)
+        assert abs(K.convert(x, a, b) / v - 1) < 2 * tol, (a, b, K.convert(x, a, b), v)
+    for m, q in (("u", "atomic mass constant energy equivalent in MeV"),
+                 ("m_e", "electron mass energy equivalent in MeV")):           # a mass is an energy through c^2
+        v, tol = row(q)
+        assert abs(K.from_si(K.to_si(1, m) * K.value("c") ** 2, "MeV") / v - 1) < 2 * tol, m
+    v, tol = row("reduced Planck constant times c in MeV fm")
+    assert abs(K.hbar_c("MeV", "fm") / v - 1) < tol
+    assert abs(K.hbar_c("eV", "angstrom") / K.hbar_c("MeV", "fm") / 1e1 - 1) < 1e-14       # 1e6 eV x 1e-5 A
+    assert abs(2 * K.to_si(1, "Ry") / K.to_si(1, "E_h") - 1) < 1e-12
+    assert K.to_si(1, "julian_year") == 365.25 * 86400 and K.from_si(K.to_si(2.5, "GeV"), "GeV") == 2.5
+    assert abs(K.convert(1, "angstrom", "fm") - 1e5) < 1e-9
+
+
+def test_convert_refuses_units_of_different_links() -> None:
+    """A conversion is a pure number only between units over the same links: MeV to fm, the year to the electron's
+    mass and hbar c with its arguments swapped are refused."""
+    for a, b in (("MeV", "fm"), ("julian_year", "m_e"), ("a_0", "E_h"), ("u", "cm^-1")):
+        try:
+            K.convert(1, a, b)
+        except ValueError:
+            continue
+        raise AssertionError((a, b))
+    try:
+        K.hbar_c("fm", "MeV")
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("hbar_c took a length for an energy")
+
+
+def test_every_named_energy_is_over_the_joules_links() -> None:
+    """Every named energy (eV and its multiples, the Hartree and Rydberg energies, the wavenumber read as h c / lambda)
+    has the joule's vector over the links, T^-2 L^2 M; the lengths, masses and the year have L, M and T."""
+    joule = K.derived()["J"][0]
+    units = K.named_units()
+    assert {u for u, (_, v) in units.items() if v == joule} == {"J", "eV", "keV", "MeV", "GeV", "TeV", "E_h", "Ry",
+                                                               "cm^-1"}
+    assert {u for u, (_, v) in units.items() if v == (0, 1, 0, 0)} == {"m", "fm", "angstrom", "a_0", "AU", "pc", "Mpc"}
+    assert {u for u, (_, v) in units.items() if v == (0, 0, 1, 0)} == {"kg", "u", "m_e"}
+    assert {u for u, (_, v) in units.items() if v == (1, 0, 0, 0)} == {"s", "julian_year"}
+
+
+def test_the_pure_part_is_on_the_math_side_and_the_definitions_are_exact() -> None:
+    """physics.units (the links, the roots, triality, the derived units, the exact definitions) stands on the math
+    side, which every side may read; the measured-data modules take their prefixes and lengths from it."""
+    from physics import sides, units
+    from physics.particles import measured as pdg
+    from physics.spacetime import measured as planck
+    assert sides.side("physics.units") == "math" and sides.side("physics.si") == "application"
+    assert pdg.TO_MEV == {"eV": 1e-6, "keV": 1e-3, "MeV": 1.0, "GeV": 1e3, "TeV": 1e6}
+    assert planck.AU == units.AU_M == 149597870700.0 and planck.MPC == units.MPC_M
+    assert K.convert(1, "Mpc", "pc") == 1e6 and K.convert(1, "julian_year", "s") == 365.25 * 86400
+    assert K.root("hbar") == units.root("hbar")
 
 
 def main() -> int:

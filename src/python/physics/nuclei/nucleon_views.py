@@ -122,14 +122,14 @@ def nucleon_quantum() -> dict[str, Any]:
         and len(n_bar) == 3
     )
     w_ok = all(S.proton(k) + S.w() == S.neutron(k) for k in sl)
-    mn_avg = 0.5 * (PM.mass("S016").value + PM.mass("S017").value)
+    mn_avg = few_body.nucleon_rest_energy()
     kappa, u_over_c = few_body.walk_scale(mn_avg)
     return {
         "charges_match_light": charges_ok,
         "w_trades_all_slots": w_ok,
         "loop_sign": S.loop_sign(),
         "pi0_count": hadrons.pi0_count(),
-        "pdg_mN_mev": mn_avg,
+        "mN_mev": mn_avg,
         "kappa_mev": kappa,
         "u_over_compton": u_over_c,
     }

@@ -5,6 +5,7 @@ from __future__ import annotations
 import sys
 from collections import Counter
 
+from physics import codata, si
 from physics.e8 import Root
 from physics.machine import reflect as F
 from physics.nuclei import seesaws as S
@@ -171,9 +172,9 @@ def test_hydrogen_weighs_its_proton_seesaw_not_the_mean_of_both() -> None:
     from physics.particles import measured as M
     assert sum(energy(f(SLOTS[0])) for f in (S.proton, S.electron, S.neutron, S.neutrino)) / 2 == 30
     m_p, m_n, m_e, m_nu = M.mass("S016").value, M.mass("S017").value, M.mass("S003").value, 0.0
-    alpha = 1 / 137.035999
+    alpha = codata.value("fine-structure constant")[0]
     B = alpha ** 2 / 2 * m_e / (1 + m_e / m_p)
-    assert abs(B * 1e6 - 13.598) < 0.001
+    assert abs(si.convert(B, "MeV", "eV") - 13.598) < 0.001
     m_H = m_p + m_e - B
     mean = (m_p + m_e + m_n + m_nu) / 2
     assert abs((mean - (m_p + m_e)) - 0.39117) < 1e-5 and mean - m_H > 25000 * B
@@ -261,7 +262,7 @@ def test_hydrogen_levels_are_the_electron_through_the_lens_at_bohr_speed() -> No
             assert abs(1 + spin.dirac_level(n, j, alpha) - math.sqrt(float(projection.interval(u)))) < 1e-14
             if j == n - 0.5:
                 assert abs(u - alpha / n) < 1e-16
-    m_e, m_p = M.mass("S003").value * 1e6, M.mass("S016").value * 1e6          # eV
+    m_e, m_p = (si.convert(M.mass(i).value, "MeV", "eV") for i in ("S003", "S016"))
     mu = m_e * m_p / (m_e + m_p)
     y = math.atanh(lens.level_speed(1, 0.5, alpha))
     B = lens.seen_binding(mu, y)
@@ -278,7 +279,7 @@ def test_bohr_is_the_slow_limit_of_the_lens() -> None:
     from physics.modem import lens
     from physics.particles import measured as M
     alpha = config.get("alpha_em")
-    m_e, m_p = M.mass("S003").value * 1e6, M.mass("S016").value * 1e6
+    m_e, m_p = (si.convert(M.mass(i).value, "MeV", "eV") for i in ("S003", "S016"))
     mu = m_e * m_p / (m_e + m_p)
     B = lens.seen_binding(mu, math.atanh(alpha))
     bohr = mu * alpha ** 2 / 2
@@ -301,8 +302,8 @@ def lens_levels(spectrum: str, Z: int, N: int) -> list[tuple[str, str, float, fl
     from physics.particles import measured as M
     m_e, m_p, m_n = (M.mass(i).value for i in ("S003", "S016", "S017"))
     nucleus = m_p if N == 0 else Z * m_p + N * m_n - NM.binding(Z, N)
-    mu = m_e * nucleus / (m_e + nucleus) * 1e6                                   # eV
-    per_cm = 1.602176634e-19 / (6.62607015e-34 * 299792458) / 100              # eV -> cm^-1, exact SI
+    mu = si.convert(m_e * nucleus / (m_e + nucleus), "MeV", "eV")
+    per_cm = si.convert(1, "eV", "cm^-1")                                     # eV -> cm^-1, exact SI
     za = Z * config.get("alpha_em")
     ground = 1 / math.cosh(math.atanh(lens.level_speed(1, 0.5, za)))
     out = []
@@ -340,9 +341,9 @@ def test_every_hydrogen_like_level_is_the_lens_plus_the_lamb_shift() -> None:
             if c.endswith("s") and int(c[:-1]) <= 6:
                 assert abs(v / L - (1 / int(c[:-1]) ** 3 - 1)) < 0.006, (spectrum, c, v / L)
     assert 13 < gap["He II"] / gap["H I"] < 13.5 and 58 < gap["Li III"] / gap["H I"] < 59.5
-    m_e, m_p = M.mass("S003").value * 1e6, M.mass("S016").value * 1e6
+    m_e, m_p = (si.convert(M.mass(i).value, "MeV", "eV") for i in ("S003", "S016"))
     mu = m_e * m_p / (m_e + m_p)
-    per_cm = 1.602176634e-19 / (6.62607015e-34 * 299792458) / 100
+    per_cm = si.convert(1, "eV", "cm^-1")
     lamb_1s = (lens.seen_binding(mu, math.atanh(config.get("alpha_em"))) - A.ionization_energies(0)[1][1].x) * per_cm
     assert abs(gap["H I"] / lamb_1s - 1) < 0.01
 
@@ -362,17 +363,17 @@ def test_owed_the_holon_sets_the_energy_at_which_hydrogens_alpha_is_read() -> No
     from physics.particles import measured as M
     inv128 = 1 / float(projection.fine_structure(Fraction(-1, 4)))
     assert inv128 == 128
-    m = {k: M.mass(i).value / 1000 for k, i in (("e", "S003"), ("mu", "S004"), ("tau", "S035"), ("t", "Q007"),
-                                                  ("p", "S016"), ("n", "S017"))}                     # GeV
+    m = {k: si.convert(M.mass(i).value, "MeV", "GeV")
+         for k, i in (("e", "S003"), ("mu", "S004"), ("tau", "S035"), ("t", "Q007"), ("p", "S016"), ("n", "S017"))}
     pairs = [(m["e"], 1.0), (m["mu"], 1.0), (m["tau"], 1.0), (m["t"], 4 / 3), ((m["p"] + m["n"]) / 6, 11 / 3)]
     from physics import config
-    MZ = M.mass("S044").value / 1000
+    MZ = si.convert(M.mass("S044").value, "MeV", "GeV")
     assert abs(1 / SC.alpha_at_zero(inv128, MZ, pairs) - 136.064) < 1e-3
     assert abs(1 / SC.alpha_at_zero(inv128, m["t"], pairs) - 136.943) < 1e-3
     E_m = SC.energy_for_alpha_at_zero(config.get("alpha_em"), inv128, pairs, 10.0, 10000.0)
     assert abs(E_m - 184.99) < 0.01 and abs(E_m / m["t"] - 1.0717) < 1e-4 and abs(E_m / MZ - 2.0286) < 1e-4
     # through the lens at that alpha(0): NIST's hydrogen plus the 1s Lamb shift (run 2458)
-    m_e, m_p = M.mass("S003").value * 1e6, M.mass("S016").value * 1e6
+    m_e, m_p = (si.convert(M.mass(i).value, "MeV", "eV") for i in ("S003", "S016"))
     mu = m_e * m_p / (m_e + m_p)
     a0 = SC.alpha_at_zero(inv128, E_m, pairs)
     assert abs(lens.seen_binding(mu, math.atanh(a0)) - lens.seen_binding(mu, math.atanh(config.get("alpha_em")))) < 1e-9
@@ -402,7 +403,7 @@ def test_the_lens_misses_the_electrons_two_meetings_the_lamb_shift() -> None:
     lnk0 = lamb.bethe_log_1s()
     assert abs(lnk0 - 2.984) < 0.001
     # the 1s Lamb shift against run 2458's residual (NIST ionization energy minus the lens)
-    m_e, m_p = M.mass("S003").value * 1e6, M.mass("S016").value * 1e6
+    m_e, m_p = (si.convert(M.mass(i).value, "MeV", "eV") for i in ("S003", "S016"))
     mu = m_e * m_p / (m_e + m_p)
     residual = lens.seen_binding(mu, math.atanh(alpha)) - A.ionization_energies(0)[1][1].x
     L = lamb.lamb_shift_s(1, 1, alpha, m_e, mu)

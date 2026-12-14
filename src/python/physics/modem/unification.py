@@ -23,12 +23,12 @@ from dataclasses import dataclass
 from fractions import Fraction
 
 from physics import particles
+from physics.units import JULIAN_YEAR_S     # the year as a unit of time (365.25 days of 86 400 s), a definition
 from physics.modem import screening as SC, tick_laws
 
 BORROWED_LAWS: tuple[str, ...] = ("one_loop_running", "proton_lifetime_dim6")
 
 LIGHT_GAUGE = ("gluon", "W")          # the X roots are heavy: they sit at the meeting, if anywhere
-JULIAN_YEAR_S = 365.25 * 24 * 60 * 60  # the year as a unit of time (365.25 days of 86 400 s), a definition
 
 
 def hypercharge_normalisation() -> Fraction:

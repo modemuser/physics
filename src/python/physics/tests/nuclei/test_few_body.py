@@ -5,11 +5,17 @@ import sys
 
 import numpy as np
 
+from physics import config, si
 from physics.nuclei import few_body as F
+
+# measured, passed in here only: the nucleons' mean rest energy m c^2 (CODATA 2022, MeV) and hbar c (MeV fm)
+M_N = F.nucleon_rest_energy()
+HBAR_C = si.hbar_c("MeV", "fm")
+B_D = config.get("deuteron_binding")   # the deuteron's binding (IAEA, nuclei.measured), the setting nuclei.chart reads
 
 
 # Two deuteron strengths, two readings, kept apart on purpose (shake 2 found them as two bare literals, 13 Dec):
-X_D_FROM_BINDING = 0.88   # runs 2367 to 2370: kappa set by the deuteron's binding (2.2246 MeV) at this strength
+X_D_FROM_BINDING = 0.88   # runs 2367 to 2370: kappa set by the deuteron's binding B_D at this strength
 X_D_AT_THE_SCALE = 7 / 8  # run 2371: kappa = m c^2/24 fixed by the walk; 7/8 the strength there (run 2388: 0.908 at m c^2/ℸ)
 
 def test_two_nucleons_bind_above_the_threshold() -> None:
@@ -45,15 +51,15 @@ def test_light_nuclei_with_a_quarter_of_the_spin_split() -> None:
 
 
 def test_light_between_the_protons_of_helium_3() -> None:
-    """run 2368: with kappa from the deuteron (B_d = 2.2246 MeV at x_d = 0.88) and m c^2 = 938.92 MeV (measured, passed in
+    """run 2368: with kappa from the deuteron (B_d from the IAEA table at x_d = 0.88) and m c^2 = M_N (CODATA, measured, passed in
     here, never inside the package), the raster unit is 1.267 fm and the light of helium-3's proton pair is 0.655 MeV:
     helium-3 7.700 MeV against the triton's 8.355 (the table: 7.718, 8.482)"""
     from physics import config
     from physics.nuclei import spin_isospin
     x = {A: X_D_FROM_BINDING * spin_isospin.pull_per_pair(A, Z) / spin_isospin.pull_per_pair(2, 1) for A, Z in ((2, 1), (3, 1))}
-    kappa = 2.2246 / F.gain(2, x[2], 98)
-    assert abs(np.sqrt(3 * 197.327 ** 2 / (2 * 938.92 * kappa)) - 1.267) < 0.001
-    light = F.light_per_unit(float(config.get("alpha_em")), 938.92 / kappa) * F.mean_inverse_distance(3, x[3], 32) * kappa
+    kappa = B_D / F.gain(2, x[2], 98)
+    assert abs(np.sqrt(3 * HBAR_C ** 2 / (2 * M_N * kappa)) - 1.267) < 0.001
+    light = F.light_per_unit(float(config.get("alpha_em")), M_N / kappa) * F.mean_inverse_distance(3, x[3], 32) * kappa
     assert abs(light - 0.655) < 0.002
     assert abs(F.gain(3, x[3], 32) * kappa - light - 7.700) < 0.005
 
@@ -70,13 +76,13 @@ def test_the_scale_without_the_deuterons_pin() -> None:
     binds 2.196 MeV, the triton 8.334, helium-3 7.688 (measured 2.225, 8.482, 7.718)"""
     from physics import config
     from physics.nuclei import spin_isospin
-    kappa, n = F.walk_scale(938.92, per=24)
-    assert abs(kappa - 938.92 / 24) < 1e-12 and n == 6
-    assert F.walk_scale(938.92) == (938.92 / 30, float(np.sqrt(45)))   # the day (CRY-NEW-174)
+    kappa, n = F.walk_scale(M_N, per=24)
+    assert abs(kappa - M_N / 24) < 1e-12 and n == 6
+    assert F.walk_scale(M_N) == (M_N / 30, float(np.sqrt(45)))   # the day (CRY-NEW-174)
     x = {A: X_D_AT_THE_SCALE * spin_isospin.pull_per_pair(A, Z) / spin_isospin.pull_per_pair(2, 1) for A, Z in ((2, 1), (3, 1))}
     assert abs(F.gain(2, x[2], 400) * kappa - 2.196) < 0.002
     bt = F.gain(3, x[3], 50) * kappa
-    light = F.light_per_unit(float(config.get("alpha_em")), 938.92 / kappa) * F.mean_inverse_distance(3, x[3], 50) * kappa
+    light = F.light_per_unit(float(config.get("alpha_em")), M_N / kappa) * F.mean_inverse_distance(3, x[3], 50) * kappa
     assert abs(bt - 8.334) < 0.003 and abs(bt - light - 7.688) < 0.003
 
 

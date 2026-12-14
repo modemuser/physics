@@ -9,6 +9,7 @@ from fractions import Fraction
 
 import numpy as np
 
+from physics import si
 from physics.machine import reflect as F
 from physics.machine.world import World
 from physics.modem import momentum as Mm
@@ -218,7 +219,7 @@ def test_a_body_is_two_lights_back_to_back() -> None:
     assert sp.expand(poly.coeff_monomial(Ee ** 2) - B(x, x)) == 0
     assert sp.expand(poly.coeff_monomial(Eo ** 2) - B(y, y)) == 0
     assert sp.expand(poly.coeff_monomial(Ee * Eo) - 2 * B(x, y)) == 0
-    Px = [sp.Rational(1, 2) * sum(x) - xi for xi in x]                    # links.parity, symbolically
+    Px = [sp.Rational(1, 2) * sum(x) - xi for xi in x]                    # si.parity, symbolically
     rest = [sp.Rational(1, 2) - xi for xi in x]                           # x + y = (1/2)(1,1,1,1) with sum x = 1
     on_unit = {x[3]: 1 - x[0] - x[1] - x[2]}
     assert all(sp.simplify((r - q).subs(on_unit)) == 0 for r, q in zip(rest, Px))
@@ -335,7 +336,7 @@ def test_owed_G_equal_one_in_the_holons_counts() -> None:
     # the world (CODATA 2022): two protons pull with G m_p^2/(hbar c) = 5.906e-39, their charge 1/137.036
     from physics import codata
     G_over, _, _ = codata.value("Newtonian constant of gravitation over h-bar c")              # (GeV/c^2)^-2
-    m_p = codata.value("proton mass energy equivalent in MeV")[0] / 1000
+    m_p = si.convert(codata.value("proton mass energy equivalent in MeV")[0], "MeV", "GeV")
     alpha_G = G_over * m_p ** 2
     alpha_0 = codata.value("fine-structure constant")[0]
     world = alpha_G / alpha_0
@@ -356,7 +357,7 @@ def test_G_looking_down_the_pi_free_coupling_is_a_power_of_two() -> None:
     from physics import codata
     from physics.modem import projection
     alpha_G = (codata.value("Newtonian constant of gravitation over h-bar c")[0]
-               * (codata.value("proton mass energy equivalent in MeV")[0] / 1000) ** 2)
+               * si.convert(codata.value("proton mass energy equivalent in MeV")[0], "MeV", "GeV") ** 2)
     off = lambda x: abs(math.log2(1 / x) - round(math.log2(1 / x)))
     forms = {"1": 1.0, "pi": math.pi, "2pi": 2 * math.pi, "4pi": 4 * math.pi, "8pi": 8 * math.pi, "1/pi": 1 / math.pi}
     gaps = {k: off(f * alpha_G) for k, f in forms.items()}

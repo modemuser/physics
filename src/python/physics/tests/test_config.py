@@ -136,10 +136,17 @@ def test_every_put_in_has_its_price() -> None:
                                        "mass_ratio_mp_me"]
 
 
+TYPED_ALLOWED: dict[str, str] = {}    # "path value": why a literal near a CODATA value is the model's own number
+
+
 def test_put_ins_and_constants_live_in_config() -> None:
     """14 Dec: every put-in number sits in config, where the user can see and turn it; a module flagged PUT IN reads
-    config; no measured constant is typed into the package (CODATA's values come from physics.codata)."""
-    import ast, os, re
+    config; no measured constant is typed into the package or its tests (CODATA's values come from physics.codata).
+    A literal of seven or more significant digits is caught within 1e-8 of any CODATA value at any decimal prefix
+    (eV, keV, MeV, GeV; m^-1 and cm^-1; m and fm), so CODATA's rows in eV, MeV and m^-1 also catch their values in
+    the other prefixes (the Hartree's 219474.63 cm^-1 is its 2.19474631e7 m^-1). A model's number that falls near a
+    constant goes on TYPED_ALLOWED with its reason."""
+    import ast, math, os, re
     from physics import codata
     for name in ("gravity_halvings", "universe_combinations", "strong_per_day", "weak_per_day"):
         assert config.setting(name).kind == "put in" and name in config.PRICES, name
@@ -148,13 +155,16 @@ def test_put_ins_and_constants_live_in_config() -> None:
     flagged = [f for f in files if "PUT IN" in open(f).read() and f != config.__file__
                and "config.get(" not in open(f).read()]
     assert flagged == [], [os.path.relpath(f, root) for f in flagged]
-    known = [v for v, _, _ in (codata.value(q) for q in codata.table()) if v and len(re.sub(r"[^0-9]", "", f"{v:.12g}").strip("0")) >= 7]
+    known = {abs(v) for v, _, _ in (codata.value(q) for q in codata.table())
+             if v and len(re.sub(r"[^0-9]", "", f"{v:.12g}").strip("0")) >= 7}
+    digits = lambda x: len(re.sub(r"[^0-9]", "", repr(x).split("e")[0]).strip("0"))
+    near = lambda x: any(abs(x / (k * 10.0 ** round(math.log10(x / k))) - 1) < 1e-8 for k in known)
     typed = []
-    for f in files:
+    for f in [os.path.join(d, f) for d, _, fs in os.walk(root) for f in fs if f.endswith(".py")]:
         for n in ast.walk(ast.parse(open(f).read())):
-            if isinstance(n, ast.Constant) and isinstance(n.value, float) and len(repr(n.value).replace(".", "").strip("0-")) >= 7:
-                if any(abs(n.value / k - 1) < 1e-8 for k in known if k * n.value > 0):
-                    typed.append(f"{os.path.relpath(f, root)}:{n.lineno} {n.value}")
+            if isinstance(n, ast.Constant) and type(n.value) in (int, float) and n.value and digits(n.value) >= 7:
+                if near(abs(n.value)) and f"{os.path.relpath(f, root)} {n.value!r}" not in TYPED_ALLOWED:
+                    typed.append(f"{os.path.relpath(f, root)}:{n.lineno} {n.value!r}")
     assert typed == [], typed
 
 

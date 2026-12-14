@@ -5,7 +5,7 @@ import itertools
 import math
 from fractions import Fraction
 
-from physics import codata, particles
+from physics import codata, si, particles
 from physics.modem import unification as U
 from physics.particles import measured as M
 
@@ -48,7 +48,7 @@ def test_alpha_one_and_two_meet_at_four_hundred_thirty_two_over_one_hundred_nine
     1/alpha_X = 4638/109; the X roots' mass M_X = M_Z e^(2 pi 432/109), about 6e12 GeV."""
     m = U.meeting(1, 2)
     assert m.turns == Fraction(432, 109) and m.inverse_coupling == Fraction(4638, 109)
-    mx = U.mass_at(m, M.mass("S044").value / 1000)
+    mx = U.mass_at(m, si.convert(M.mass("S044").value, "MeV", "GeV"))
     assert 5e12 < mx < 7e12, mx
 
 
@@ -81,8 +81,8 @@ def test_owed_the_proton_outlives_the_measured_limit() -> None:
     excluded; at the alpha_2 = alpha_3 meeting (about 1.6e16 GeV) the estimate clears it."""
     limit = M.value("S016T")
     assert limit.is_limit and limit.unit == "years"
-    m_z, m_p = M.mass("S044").value / 1000, M.mass("S016").value / 1000
-    hbar = codata.value("reduced Planck constant in eV s")[0] / 1e9    # GeV s
+    m_z, m_p = (si.convert(M.mass(i).value, "MeV", "GeV") for i in ("S044", "S016"))
+    hbar = si.convert(codata.value("reduced Planck constant in eV s")[0], "eV", "GeV")    # GeV s
     m12 = U.meeting(1, 2)
     tau = U.proton_lifetime_years(U.mass_at(m12, m_z), m12.inverse_coupling, m_p, hbar)
     assert 1e22 < tau < 1e24, tau

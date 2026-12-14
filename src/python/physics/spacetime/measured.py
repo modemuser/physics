@@ -7,13 +7,14 @@ definition (648000/pi au): unit conversions, not measurements.
 from __future__ import annotations
 
 import csv
-import math
 import os
 from functools import lru_cache
 
+from physics import units
+
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'registry', 'data', 'planck2018.csv')
-AU = 149597870700.0                          # m, exact (IAU 2012)
-MPC = 1e6 * 648000 / math.pi * AU            # m, from the parsec's definition
+AU = units.AU_M                              # m, exact (IAU 2012; physics.units)
+MPC = units.MPC_M                            # m, from the parsec's definition
 
 
 @lru_cache(maxsize=None)

@@ -6,6 +6,7 @@ import sys
 from fractions import Fraction
 
 from physics.nuclei import nucleon_views as NV
+from physics.particles import measured as PM
 
 
 def test_CRY_NEW_288_nucleon_projection() -> None:
@@ -49,13 +50,15 @@ def test_CRY_NEW_290_nucleon_relativistic() -> None:
 def test_CRY_NEW_291_nucleon_quantum() -> None:
     """Holds: colourless 3-quark baryons (hadrons.baryon) have charges 1 (uud) and 0 (udd) matching light.light_charge
     on all 20 nucleon roots; isospin root w() trades p <-> n with loop_sign = {-1}; pi0_count() == 1;
-    walk_scale(m_N) = (m_N/30, sqrt(45)) with PDG m_N."""
+    walk_scale(m_N) = (m_N/30, sqrt(45)) with m_N from CODATA, which is the PDG's mean within the PDG's errors."""
     q = NV.nucleon_quantum()
     assert q["charges_match_light"] is True
     assert q["w_trades_all_slots"] is True
     assert q["loop_sign"] == {-1}
     assert q["pi0_count"] == Fraction(1)
-    assert abs(q["kappa_mev"] - q["pdg_mN_mev"] / 30.0) < 1e-12
+    assert abs(q["kappa_mev"] - q["mN_mev"] / 30.0) < 1e-12
+    p, n = (PM.mass(i) for i in ("S016", "S017"))
+    assert abs(q["mN_mev"] - (p.value + n.value) / 2) <= (p.error_positive + n.error_positive) / 2
     assert abs(q["u_over_compton"] - math.sqrt(45.0)) < 1e-12
 
 

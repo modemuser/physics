@@ -1,4 +1,4 @@
-"""The machine's links and the standard view (run 2547).
+"""The four links and the cube of physics, pure (runs 2545 to 2548): the math side, which every side may read.
 
 The links are time, length, mass and temperature, each of length one. The constants, with the powers of c that make
 them so, are roots e_i +- e_j of D4 over them:
@@ -14,8 +14,9 @@ Charge adds a unit (current) and two constants (e, eps_0) and exactly one pure n
 4 pi alpha: charge squared sits on hbar's root, and alpha is the number in between. The mole adds a unit and a
 constant (N_A) together and no pure number: amount of substance is a count.
 
-The exponents of the constants over the SI units are the SI's definitions, not measured; values come from
-physics.codata only.
+Nothing here is measured: the exponents are the SI's definitions, and DEFINITIONS holds the exact numbers that are
+definitions, not measurements (decimal prefixes, the Julian year, the astronomical unit, the parsec). The measured
+values (CODATA) and the named units built from them are physics.si, on the application side.
 """
 from __future__ import annotations
 
@@ -23,7 +24,6 @@ from fractions import Fraction
 from itertools import product
 from math import gcd, pi, prod
 
-from physics import codata
 
 LINKS = ("T", "L", "M", "Theta")
 SI_UNITS = ("M", "L", "T", "Theta", "I", "N", "J")         # kg, m, s, K, A, mol, cd
@@ -48,6 +48,8 @@ CONSTANTS = ("c", "hbar", "G", "k_B")
 SI_DEFINING = {"Delta_nu_Cs": "in between: masses and alpha", "c": "root", "h": "root", "e": "alpha",
                "k_B": "root", "N_A": "count", "K_cd": "observer"}
 C_POWER = {"c": 0, "hbar": -1, "G": -2, "k_B": -2}          # the power of c that makes each a root
+_JOULE = (-2, 2, 1, 0)
+_LENGTH, _MASS, _TIME = (0, 1, 0, 0), (0, 0, 1, 0), (1, 0, 0, 0)
 
 
 def over_links(si: tuple) -> tuple:
@@ -132,18 +134,14 @@ def to_standard(link: str) -> dict[str, Fraction]:
     return {n: x for n, x in out.items() if x}
 
 
-def value(name: str) -> float:
-    """a constant's SI value from CODATA; hbar as h / 2 pi from the exact h (CODATA prints hbar cut off at ten
-    digits, 6e-10 short)"""
-    if name == "hbar":
-        return codata.value("Planck constant")[0] / (2 * pi)
-    return codata.value(CODATA_NAME[name])[0]
 
-
-def in_si(link: str) -> float:
-    """the link's size in SI units, from CODATA's constants"""
-    return prod(value(n) ** float(x) for n, x in to_standard(link).items())
-
+# Exact definitions, not measurements: the decimal prefixes, the day of 86 400 s and the Julian year of 365.25 days,
+# the astronomical unit (IAU 2012) and the parsec (648 000 / pi astronomical units).
+PREFIX = {"T": 1e12, "G": 1e9, "M": 1e6, "k": 1e3, "": 1.0, "m": 1e-3, "u": 1e-6, "n": 1e-9, "p": 1e-12, "f": 1e-15}
+JULIAN_YEAR_S = 365.25 * 86400
+AU_M = 149597870700.0
+PARSEC_M = 648000 / pi * AU_M
+MPC_M = 1e6 * PARSEC_M
 
 def in_dual(v) -> bool:
     """v in D4's dual: all coordinates whole or all half-odd, with v . root whole for every constant"""

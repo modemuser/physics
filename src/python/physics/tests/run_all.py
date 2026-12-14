@@ -19,10 +19,10 @@ from collections import Counter
 from types import ModuleType
 from typing import Callable, cast
 
-from . import registry, test_alphabet, test_cube, test_hypercube_page, test_links, test_markov, test_cheatsheet, test_config, test_labels, test_layers_sheet, test_objects, test_observer, test_paper, test_pipeline, test_sides, test_site_status, test_storeys_below, test_textbook_labels, test_universe
+from . import registry, test_alphabet, test_cube, test_depth, test_hypercube_page, test_si, test_markov, test_cheatsheet, test_config, test_labels, test_layers_sheet, test_objects, test_observer, test_paper, test_pipeline, test_sides, test_site_status, test_storeys_below, test_textbook_labels, test_universe, test_unskew
 from .atoms import (test_alpha_from_the_hinge, test_atom, test_binding, test_coulomb_from_the_net, test_element_views, test_feynman_kac, test_field, test_hydrogen, test_manybody, test_outliers, test_recoil,
                     test_valence)
-from .e8 import test_icosian, test_series_overview
+from .e8 import test_first_numbers, test_icosian, test_series_overview
 from .laws import test_edge_cases, test_established, test_laws, test_views_of_the_basics
 from .light import test_coupling, test_kernel, test_light, test_views as test_light_views
 from .machine import test_conservation, test_loop, test_plate, test_reflect, test_world
@@ -39,7 +39,7 @@ from .thermo import test_boltzmann, test_entropy, test_modem_information, test_i
 MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("paper", test_paper), ("cheat sheet", test_cheatsheet), ("site status", test_site_status), ("established", test_established), ("laws", test_laws), ("edge cases", test_edge_cases), ("views of the basics", test_views_of_the_basics),
     ("config", test_config), ("alphabet", test_alphabet), ("labels", test_labels), ("textbook labels", test_textbook_labels), ("objects", test_objects),
-    ("e8/icosian", test_icosian), ("e8/series overview", test_series_overview), ("storeys below", test_storeys_below), ("layers sheet", test_layers_sheet),
+    ("e8/icosian", test_icosian), ("e8/series overview", test_series_overview), ("e8/first numbers", test_first_numbers), ("storeys below", test_storeys_below), ("layers sheet", test_layers_sheet),
     ("machine/plate", test_plate), ("machine/loop", test_loop), ("machine/world", test_world), ("machine/reflect", test_reflect), ("machine/conservation", test_conservation), ("universe", test_universe),
     ("modem", test_modem), ("modem/screen", test_screen), ("modem/four-frame window", test_four_frame_window), ("modem/places", test_places), ("modem/e12 tick", test_e12_tick), ("modem/light", test_light), ("modem/momentum", test_momentum), ("modem/momentum lens", test_momentum_lens), ("modem/recoil", test_recoil), ("modem/seesaw", test_seesaw), ("modem/families seesaw", test_families_seesaw), ("modem/views", test_views), ("modem/forces", test_forces), ("pipeline", test_pipeline), ("observer", test_observer), ("sides", test_sides), ("modem/action", test_action),
     ("spacetime/cosmology", test_cosmology), ("spacetime/cosmos", test_cosmos), ("spacetime/dictionary", test_dictionary), ("spacetime/durations", test_durations), ("spacetime/gravity", test_gravity), ("spacetime/higher", test_higher), ("spacetime/kinematics", test_kinematics), ("spacetime/stretch", test_stretch), ("spacetime/ways", test_ways),
@@ -53,7 +53,7 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("nuclei/sweep", test_sweep), ("nuclei/chart", test_chart), ("nuclei/period product", test_period_product),
     ("atoms", test_atom), ("atoms/binding", test_binding), ("atoms/hydrogen", test_hydrogen), ("atoms/recoil", test_recoil),
     ("atoms/valence", test_valence), ("atoms/element views", test_element_views), ("atoms/outliers", test_outliers), ("atoms/feynman_kac", test_feynman_kac),
-    ("atoms/manybody", test_manybody), ("atoms/field", test_field), ("atoms/coulomb from the net", test_coulomb_from_the_net), ("atoms/alpha from the hinge", test_alpha_from_the_hinge), ("modem/spin law on the roots", test_spin_law_on_the_roots), ("cube", test_cube), ("links", test_links), ("hypercube page", test_hypercube_page), ("markov", test_markov), ("modem/unification", test_unification),
+    ("atoms/manybody", test_manybody), ("atoms/field", test_field), ("atoms/coulomb from the net", test_coulomb_from_the_net), ("atoms/alpha from the hinge", test_alpha_from_the_hinge), ("modem/spin law on the roots", test_spin_law_on_the_roots), ("cube", test_cube), ("depth", test_depth), ("si", test_si), ("hypercube page", test_hypercube_page), ("markov", test_markov), ("modem/unification", test_unification), ("unskew", test_unskew),
     ("molecules/hydrogen", test_hydrogen_molecule), ("molecules/molecule views", test_molecule_views), ("molecules/water", test_water), ("molecules/water views", test_water_views),
     ("thermo/boltzmann", test_boltzmann), ("thermo/information", test_information), ("thermo/kinematics", test_kinematics_stat), ("thermo/temperature", test_temperature), ("thermo/entropy", test_entropy), ("thermo/modem_information", test_modem_information),
 )

@@ -7,8 +7,15 @@ from fractions import Fraction
 
 import numpy as np
 
+from physics import config
 from physics.nuclei import few_body as F, slots, spin_isospin as SI
 from physics.nuclei.force import day_product as DP, period_product as PP
+
+# measured, passed in here only: the nucleons' mean rest energy m c^2 (CODATA 2022, MeV)
+M_N = F.nucleon_rest_energy()
+
+# measured, passed in here only: the deuteron's binding (IAEA, nuclei.measured), the setting nuclei.chart reads
+B_D = config.get("deuteron_binding")
 
 NUCLEONS = list(slots.protons()) + list(slots.neutrons())
 
@@ -57,7 +64,7 @@ def test_light_nuclei_are_wigners_su4_in_the_observers_durations() -> None:
 
 
 def test_binding_with_the_deuteron_pinned_in_each_durations() -> None:
-    """A guide, not a result (measured values passed here only): the deuteron pinned at 2.2246 MeV, m c^2 = 938.92 MeV,
+    """A guide, not a result (measured values passed here only): the deuteron pinned at its binding (IAEA), m c^2 = M_N (CODATA),
     s = 1/4. Machine pulls with the day's scale kappa = m c^2/30: triton 8.173, helium-3 7.582. Observer pulls with
     the period's scale kappa = m c^2/60: triton 8.853, helium-3 8.402 (measured 8.482, 7.718). With the day's scale the
     observer's pulls overbind (triton 10.29): the deuteron's pull falls more than the triton's."""
@@ -67,23 +74,23 @@ def test_binding_with_the_deuteron_pinned_in_each_durations() -> None:
     obsv = lambda A, Z: PP.pull_per_pair(A, Z, 0.25)
     out = {}
     for name, pull, d in (("machine", mach, 30), ("observer", obsv, 60), ("mixed", obsv, 30)):
-        kappa = 938.92 / d
-        xd = brentq(lambda x: F.gain(2, x, 400) * kappa - 2.2246, 0.71, 3.0)
+        kappa = M_N / d
+        xd = brentq(lambda x: F.gain(2, x, 400) * kappa - B_D, 0.71, 3.0)
         x3 = xd * pull(3, 1) / pull(2, 1)
         bt = F.gain(3, x3, 50) * kappa
-        light = F.light_per_unit(float(config.get("alpha_em")), 938.92 / kappa) * F.mean_inverse_distance(3, x3, 50) * kappa
+        light = F.light_per_unit(float(config.get("alpha_em")), M_N / kappa) * F.mean_inverse_distance(3, x3, 50) * kappa
         out[name] = (round(bt, 3), round(bt - light, 3))
     assert out == {"machine": (8.173, 7.582), "observer": (8.853, 8.402), "mixed": (10.291, 9.685)}
 
 
 def test_the_observers_pulls_bind_no_better_with_the_share_we_have() -> None:
-    """Run 2424, a test thrown out as a fit: with the one share in config (1/4), deuteron 2.2246 and m c^2 938.92 MeV
+    """Run 2424, a test thrown out as a fit: with the one share in config (1/4), the deuteron's binding (IAEA) and m c^2 = M_N (CODATA)
     (measured, passed here only), the observer's pulls bind triton, helium-3, helium-4 at 8.853, 8.402, 25.898 with the
     period's scale (m c^2/60) and 12.32, 11.508, 41.09 with a link share's (m c^2/15); the machine's day 8.173, 7.582,
     26.297 (measured 8.482, 7.718, 28.296). The observer's durations do not improve the bindings."""
     from physics import config
     a = float(config.get("alpha_em"))
-    got = {(side, d): tuple(round(float(v), 3) for v in PP.bindings(PP.grounds(side), d, 0.25, 938.92, 2.2246, a).values())
+    got = {(side, d): tuple(round(float(v), 3) for v in PP.bindings(PP.grounds(side), d, 0.25, M_N, B_D, a).values())
            for side, d in (("machine", 30), ("observer", 60), ("observer", 15))}
     assert got == {("machine", 30): (8.173, 7.582, 26.297), ("observer", 60): (8.853, 8.402, 25.898),
                    ("observer", 15): (12.32, 11.508, 41.092)}

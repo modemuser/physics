@@ -4,14 +4,15 @@ from __future__ import annotations
 import math
 from fractions import Fraction
 
-from physics import codata, config
+from physics import codata, config, si
 from physics.modem import projection, screening as SC
 from physics.particles import measured as M
 
 
 def _pairs_and_scales():
-    m = {k: M.mass(i).value / 1000 for k, i in (("e", "S003"), ("mu", "S004"), ("tau", "S035"), ("t", "Q007"),
-                                                  ("p", "S016"), ("n", "S017"), ("W", "S043"), ("Z", "S044"))}  # GeV
+    m = {k: si.convert(M.mass(i).value, "MeV", "GeV")
+         for k, i in (("e", "S003"), ("mu", "S004"), ("tau", "S035"), ("t", "Q007"), ("p", "S016"), ("n", "S017"),
+                      ("W", "S043"), ("Z", "S044"))}
     pairs = [(m["e"], 1.0), (m["mu"], 1.0), (m["tau"], 1.0), (m["t"], 4 / 3), ((m["p"] + m["n"]) / 6, 11 / 3)]
     return pairs, m
 

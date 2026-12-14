@@ -11,7 +11,7 @@ import subprocess
 import tempfile
 from itertools import product
 
-from physics import cheatsheet, cube, links
+from physics import cheatsheet, cube, si
 
 ROOT = pathlib.Path(__file__).resolve().parents[4]
 # the public-text phrases the page must not hold, spelled in pieces so this file does not hold them either
@@ -37,14 +37,14 @@ def test_corners_links_roots_and_edges_are_the_packages() -> None:
     """16 corners: the two classes of half links of triality, doubled; 8 links doubled at +-2 e_i; the 24 roots of D4
     at the square faces; 32 edges between corners that differ in one coordinate; 32 edge midpoints."""
     _, d = _page()
-    cls = links.shortest_classes()
+    cls = si.shortest_classes()
     double = lambda vs: {tuple(int(2 * x) for x in v) for v in vs}
     assert set(_at(d, "corner-even")) == double(cls["even halves"]) and len(_at(d, "corner-even")) == 8
     assert set(_at(d, "corner-odd")) == double(cls["odd halves"]) and len(_at(d, "corner-odd")) == 8
     lk = _at(d, "link")
     assert set(lk) == double(cls["links"])
     assert {p["label"] for p in lk.values()} == {s + n for s in "+−" for n in ("T", "L", "M", "Θ")}
-    assert set(_at(d, "root")) == set(links.lattice_roots()) and len(_at(d, "root")) == 24
+    assert set(_at(d, "root")) == set(si.lattice_roots()) and len(_at(d, "root")) == 24
     pts = d["points"]
     assert len(d["edges"]) == 32 and all(
         sum(x != y for x, y in zip(pts[a]["v"], pts[b]["v"])) == 1 for a, b in d["edges"])
@@ -53,13 +53,13 @@ def test_corners_links_roots_and_edges_are_the_packages() -> None:
 
 
 def test_constants_sit_on_their_roots_with_the_equations() -> None:
-    """c = L/T, hbar/c = L M, G/c^2 = L/M, k_B/c^2 = M/Theta, and their inverses, labelled at links.root(name)."""
+    """c = L/T, hbar/c = L M, G/c^2 = L/M, k_B/c^2 = M/Theta, and their inverses, labelled at si.root(name)."""
     html, d = _page()
     roots = _at(d, "root")
     labels = {"c": "c", "hbar": "ħ/c", "G": "G/c²", "k_B": "k_B/c²"}
     inverse = {"c": "1/c", "hbar": "c/ħ", "G": "c²/G", "k_B": "c²/k_B"}
-    for n in links.CONSTANTS:
-        r = links.root(n)
+    for n in si.CONSTANTS:
+        r = si.root(n)
         assert roots[r]["label"] == labels[n] and roots[r]["constant"]
         assert roots[tuple(-x for x in r)]["label"] == inverse[n]
     assert d["equations"] == ["c = L/T", "ħ/c = L M", "G/c² = L/M", "k_B/c² = M/Θ"]
@@ -85,7 +85,7 @@ def test_laws_sit_where_the_cube_puts_them_with_alpha_on_hbars_root() -> None:
     assert {law for p in between.values() for law in p["laws"]} == {
         n for n in cube.LAWS if cube.place_on_links(n) == "neither"}
     assert all(p["v"][0] == 0 for p in d["points"] if p["laws"])
-    hb = roots[links.root("hbar")]
+    hb = roots[si.root("hbar")]
     assert hb.get("alpha") == "α" and {"Coulomb", "Ampere", "von Klitzing"} <= set(hb["laws"])
 
 

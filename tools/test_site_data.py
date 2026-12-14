@@ -83,8 +83,28 @@ def check_pdg_open_history(site_dir: str) -> None:
 
     op = json.load(open(os.path.join(site_dir, "status", "open.json"), encoding="utf-8"))
     est = json.load(open(os.path.join(ROOT, "registry", "established.json"), encoding="utf-8"))
+    headlines = json.load(open(os.path.join(ROOT, "registry", "headlines.json"), encoding="utf-8"))
+    cited_in_spine = set()
+    for h in headlines:
+        for k in ("records", "putins", "names"):
+            cited_in_spine.update(h.get(k) or [])
+        for p in h.get("parts") or []:
+            cited_in_spine.update(p.get("records") or [])
     assert op["established_total"] == len(est)
-    assert op["open_records_count"] >= op["open_debts_count"] > 0
+    assert op["open_debts_count"] > 0
+    allowed_states = {"hollow", "undecided", "not_evaded", "broken"}
+    for sec in op["sections"]:
+        assert "open_other" not in sec
+        for d in sec["open_debts"]:
+            assert d["kind"] == "debt", d
+            assert d["id"].startswith("CRY-") or d["id"] in cited_in_spine, d
+        for e in sec["established_unreached"]:
+            assert e["state"] in allowed_states, e
+    status_html = open(os.path.join(site_dir, "status", "index.html"), encoding="utf-8").read()
+    open_json_raw = open(os.path.join(site_dir, "status", "open.json"), encoding="utf-8").read()
+    bad_words_re = re.compile(r"\btower\b|\bNOR\b|\bgate\b|ones and noughts", re.I)
+    assert not bad_words_re.search(status_html), "status/index.html contains forbidden old-map words"
+    assert not bad_words_re.search(open_json_raw), "status/open.json contains forbidden old-map words"
 
     hist = json.load(open(os.path.join(site_dir, "status", "history.json"), encoding="utf-8"))
     iaea = json.load(open(os.path.join(site_dir, "status", "iaea.json"), encoding="utf-8"))

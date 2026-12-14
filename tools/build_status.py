@@ -34,7 +34,7 @@ from site_common import (  # noqa: E402
     theme_toggle_script,
 )
 
-UNREACHED_STATES = ("broken", "not_evaded", "different", "undecided", "evaded", "part", "hollow")
+UNREACHED_STATES = ("hollow", "undecided", "not_evaded", "broken")
 
 
 def render_page(title: str, body: str) -> str:
@@ -281,8 +281,13 @@ def build_open_problems_data(root: str) -> dict:
     est = json.load(open(os.path.join(root, "registry", "established.json"), encoding="utf-8"))
 
     hl_by_key = {h["key"]: h for h in headlines if h.get("key")}
+    cited_in_spine: set[str] = set()
     est_to_sec: dict[str, str] = {}
     for h in headlines:
+        for k in ("records", "putins", "names"):
+            cited_in_spine.update(h.get(k) or [])
+        for p in h.get("parts") or []:
+            cited_in_spine.update(p.get("records") or [])
         key = h.get("key")
         if not key:
             continue
@@ -290,24 +295,19 @@ def build_open_problems_data(root: str) -> dict:
             est_to_sec.setdefault(eid, key)
 
     sec_open_debts: dict[str, list[dict]] = collections.defaultdict(list)
-    sec_open_other: dict[str, list[dict]] = collections.defaultdict(list)
     sec_est: dict[str, list[dict]] = collections.defaultdict(list)
 
     open_debts_count = 0
-    open_records_count = 0
     for rid, r in sorted(latest.items()):
-        if r.get("status") != "open":
+        if r.get("status") != "open" or r.get("kind") != "debt":
             continue
-        open_records_count += 1
+        if not (rid.startswith("CRY-") or rid in cited_in_spine):
+            continue
         sec = r.get("section")
         if not sec or sec == "none" or sec not in hl_by_key:
             sec = "no-section"
-        item = {"id": rid, "kind": r.get("kind") or "open", "title": r.get("title") or ""}
-        if r.get("kind") == "debt":
-            open_debts_count += 1
-            sec_open_debts[sec].append(item)
-        else:
-            sec_open_other[sec].append(item)
+        open_debts_count += 1
+        sec_open_debts[sec].append({"id": rid, "kind": "debt", "title": r.get("title") or ""})
 
     est_by_state = collections.Counter()
     est_unreached_count = 0
@@ -336,9 +336,8 @@ def build_open_problems_data(root: str) -> dict:
     ordered_keys = [h["key"] for h in headlines if h.get("key")] + ["no-section"]
     for key in ordered_keys:
         debts = sec_open_debts.get(key, [])
-        others = sec_open_other.get(key, [])
         ests = sec_est.get(key, [])
-        if not (debts or others or ests):
+        if not (debts or ests):
             continue
         h = hl_by_key.get(key) or {}
         sections.append({
@@ -346,13 +345,11 @@ def build_open_problems_data(root: str) -> dict:
             "short": h.get("short") or ("No section yet" if key == "no-section" else key),
             "part": h.get("part") or "",
             "open_debts": debts,
-            "open_other": others,
             "established_unreached": ests,
         })
 
     return {
         "open_debts_count": open_debts_count,
-        "open_records_count": open_records_count,
         "established_total": len(est),
         "established_unreached_count": est_unreached_count,
         "established_by_state": dict(sorted(est_by_state.items())),
@@ -710,11 +707,6 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
                 f"<li><span class='badge badge-warn'>debt</span> {_claim_ref(d['id'])} "
                 f"{html.escape(d['title'])}</li>"
             )
-        for d in s["open_other"]:
-            rows.append(
-                f"<li><span class='badge'>{html.escape(d['kind'])}</span> {_claim_ref(d['id'])} "
-                f"{html.escape(d['title'])}</li>"
-            )
         for e in s["established_unreached"]:
             rows.append(
                 f"<li><span class='badge badge-warn'>established: {html.escape(e['state'])}</span> "
@@ -722,7 +714,6 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
             )
         sec_blocks.append(f"<h3>{sec_link}</h3><ul>{''.join(rows)}</ul>")
 
-    state_summary = ", ".join(f"{k}: {v}" for k, v in open_data["established_by_state"].items())
     body = f"""
 <header class="hero">
   <h1>Status</h1>
@@ -761,9 +752,9 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
 
 <h2>Open problems by spine section</h2>
 <section class="kpis">
-  <div class="kpi"><div class="label">Open debts</div><div class="val">{open_data['open_debts_count']}</div><div class="sub">used but not yet derived</div></div>
-  <div class="kpi"><div class="label">All open records</div><div class="val">{open_data['open_records_count']}</div><div class="sub">debts, questions, and leads</div></div>
-  <div class="kpi"><div class="label">Unreached established</div><div class="val">{open_data['established_unreached_count']}</div><div class="sub">of {open_data['established_total']} ({html.escape(state_summary)})</div></div>
+  <div class="kpi"><div class="label">Open debts</div><div class="val">{open_data['open_debts_count']}</div><div class="sub">used but not yet derived (CRY or spine-cited)</div></div>
+  <div class="kpi"><div class="label">Diamonds not reached or broken</div><div class="val">{open_data['established_unreached_count']}</div><div class="sub">of {open_data['established_total']} (hollow, undecided, not_evaded, broken)</div></div>
+  <div class="kpi"><div class="label">Spine sections</div><div class="val">{len(open_data['sections'])}</div><div class="sub">sections with open debts or unreached targets</div></div>
 </section>
 <p class="meta-line"><a href="open.json">open.json</a></p>
 {''.join(sec_blocks)}
@@ -815,7 +806,7 @@ def main(argv: list[str] | None = None) -> int:
         f"build_status: wrote {out_dir} "
         f"(IAEA {iaea['covered_count']}/{iaea['measured_count']} med={iaea['median_rel_err']*100:.3f}%, "
         f"NIST cfg {nist['config_exact_count']}/{nist['config_covered_count']}, "
-        f"open {open_data['open_records_count']})"
+        f"open debts {open_data['open_debts_count']}, unreached diamonds {open_data['established_unreached_count']})"
     )
     return 0
 

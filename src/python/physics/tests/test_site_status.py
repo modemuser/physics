@@ -49,9 +49,28 @@ def test_nist_status_matches_package() -> None:
 
 
 def test_pdg_and_open_problems_match_registry() -> None:
+    import json
+    import re
     bs: Any = _load_status_builder()
     pdg: dict[str, Any] = bs.build_pdg_data(str(ROOT))
     assert pdg["chart"] == "pdg" and pdg["status"] == "pending" and pdg["coverage"] == 0.0
     op: dict[str, Any] = bs.build_open_problems_data(str(ROOT))
-    assert int(op["open_records_count"]) >= int(op["open_debts_count"]) > 0
+    assert int(op["open_debts_count"]) > 0
     assert len(op["sections"]) > 0
+    headlines = json.loads((ROOT / "registry" / "headlines.json").read_text(encoding="utf-8"))
+    cited: set[str] = set()
+    for h in headlines:
+        for k in ("records", "putins", "names"):
+            cited.update(h.get(k) or [])
+        for p in h.get("parts") or []:
+            cited.update(p.get("records") or [])
+    allowed = {"hollow", "undecided", "not_evaded", "broken"}
+    bad_re = re.compile(r"\btower\b|\bNOR\b|\bgate\b|ones and noughts", re.I)
+    for sec in op["sections"]:
+        for d in sec["open_debts"]:
+            assert d["kind"] == "debt"
+            assert d["id"].startswith("CRY-") or d["id"] in cited
+            assert not bad_re.search(d["title"]), d
+        for e in sec["established_unreached"]:
+            assert e["state"] in allowed
+            assert not bad_re.search(e["name"]), e

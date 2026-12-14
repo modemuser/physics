@@ -298,6 +298,14 @@ def rms_distance(A: int, x: float, R2: int) -> float:
     return float(np.sqrt((v ** 2) @ (1 / inverse_distances(A, R2) ** 2).mean(axis=1)))
 
 
+def nucleon_rest_energy() -> float:
+    """m_N c^2 in MeV: the mean of the proton's and the neutron's rest energy (CODATA 2022; the PDG prints the same
+    two values). The one source of the nucleon's energy for the walk's scale (labels' dials, nuclei.nucleon_views)."""
+    from physics import codata
+    return (codata.value("proton mass energy equivalent in MeV")[0]
+            + codata.value("neutron mass energy equivalent in MeV")[0]) / 2
+
+
 def walk_scale(rest_energy: float, per: int | None = None) -> tuple[float, float]:
     """(kappa, u / (hbar/(m c))): the walk's scale is a day's share of the rest energy, kappa = m c^2/ℸ (CRY-NEW-174),
     and the raster's unit follows from kappa = 3 hbar^2/(2 m u^2): u = sqrt(3 ℸ/2) hbar/(m c) = 3 sqrt5 hbar/(m c)

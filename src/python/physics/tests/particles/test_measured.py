@@ -13,13 +13,15 @@ HADRONS = {"S016": "p", "S017": "n", "S008": "pi+-", "S009": "pi0"}
 
 def test_the_standard_model_is_in_the_table() -> None:
     """Every quark, lepton and boson of the standard model with a measured mass, and the nucleons and pions; masses in
-    MeV whatever unit the PDG gives."""
+    MeV whatever unit the PDG gives. The reader picks the right rows: the electron's, the proton's and the neutron's
+    mass agree with CODATA's energy equivalents (a second source) within the PDG's own error."""
+    from physics import codata
     for pid in {**STANDARD_MODEL, **HADRONS}:
         m = M.mass(pid)
         assert m.value > 0 and m.unit == "MeV", (pid, m)
-    assert abs(M.mass("S003").value - 0.51099895069) < 1e-10
-    assert abs(M.mass("S016").value - 938.27208943) < 1e-6
-    assert abs(M.mass("S017").value - 939.56542194) < 1e-6
+    for pid, name in (("S003", "electron"), ("S016", "proton"), ("S017", "neutron")):
+        m, (c, _, unit) = M.mass(pid), codata.value(f"{name} mass energy equivalent in MeV")
+        assert unit == "MeV" and abs(m.value - c) <= m.error_positive, (pid, m.value, c)
     assert 80000 < M.mass("S043").value < 81000 and 91000 < M.mass("S044").value < 92000
     assert 172000 < M.mass("Q007").value < 174000
 

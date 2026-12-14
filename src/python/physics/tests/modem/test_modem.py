@@ -168,7 +168,7 @@ def test_the_nexus_with_the_lifted_tick() -> None:
 def test_the_fine_structure_constant_through_the_modem() -> None:
     """runs 2372, 2373: alpha_em = alpha_W sin^2 theta_W with sin^2 theta_W = alpha omega and alpha_W = 1/30 is
     (1 - u^2)/120 = cos^2 theta/120 = 1/(120 cosh^2 phi); the hinge u = -1/4 gives 1/128, the thirds 1/135, u^2 = 1/8 gives
-    960/7. Measured (passed in here only; from memory): 1/127.951 at M_Z, 1/137.035999 at zero energy."""
+    960/7. Measured: 1/127.951 at M_Z (passed in here only; from memory), alpha(0) from CODATA."""
     import math
     from fractions import Fraction as F
     from physics.modem import projection as P
@@ -179,7 +179,8 @@ def test_the_fine_structure_constant_through_the_modem() -> None:
     h = P.from_counts(15, 9)                      # the hinge (5/8, 3/8) as counts of a day of 24
     assert P.fine_structure(h.u) == F(1, 128)
     assert abs(1 / float(P.fine_structure(F(-1, 4))) - 120 * math.cosh(h.phi) ** 2) < 1e-9
-    z, zero = P.hinge_of_fine_structure(1 / 127.951), P.hinge_of_fine_structure(1 / 137.035999)
+    alpha_0 = codata.value("fine-structure constant")[0]
+    z, zero = P.hinge_of_fine_structure(1 / 127.951), P.hinge_of_fine_structure(alpha_0)
     assert abs(z.u2 - 0.062141) < 1e-6 and abs(zero.u2 - 0.124318) < 1e-6      # 1/16 and 1/8 are 0.6 per cent away in u^2
     assert abs(1 / float(P.fine_structure(F(-1, 4))) / 127.951 - 1) < 4e-4         # 128 against 127.951 (0.04 per cent)
 
@@ -191,8 +192,8 @@ def test_the_screening_of_the_charge_by_pairs() -> None:
     import math
     from physics.modem import screening as S
     from physics.particles import measured as M
-    gev = lambda i: M.mass(i).value / 1000          # the PDG table's MeV, in GeV
-    a0 = 1 / 137.035999
+    gev = lambda i: links.convert(M.mass(i).value, "MeV", "GeV")          # the PDG table's MeV, in GeV
+    a0 = codata.value("fine-structure constant")[0]
     assert abs(S.pair_screening(1e-12, 1.0, 1.0, a0)) < 1e-12
     assert abs(S.pair_screening(4 * (1 - 1e-9), 1.0, 1.0, a0) - S.pair_screening(4 * (1 + 1e-9), 1.0, 1.0, a0)) < 1e-6      # a square-root cusp
     E, m = 1e4, 1.0
@@ -221,7 +222,7 @@ def test_the_hadrons_screening_read_backwards() -> None:
     screens 0.02749); with c and b at 1.5 and 4.8 GeV the light three screen from 67 MeV (m_pi/2 = 70)"""
     from physics.modem import screening as S
     from physics.particles import measured as M
-    a0, MZ = codata.value("fine-structure constant")[0], M.mass("S044").value / 1000
+    a0, MZ = codata.value("fine-structure constant")[0], links.convert(M.mass("S044").value, "MeV", "GeV")
     assert abs(S.place_for_screening(0.0276, MZ, 11 / 3, a0) - 0.307) < 0.001
     assert abs(S.place_for_screening(0.0276, MZ, 2.0, a0, fixed=[(1.5, 4 / 3), (4.8, 1 / 3)]) - 0.067) < 0.001
     m_n = (codata.value("proton mass energy equivalent in MeV")[0] + codata.value("neutron mass energy equivalent in MeV")[0]) / 2
@@ -234,10 +235,11 @@ def test_the_modems_numbers_and_their_chance() -> None:
     small and close 1.7 per cent of the time; 1/alpha(0) has no hit within 1e-6"""
     import math
     from physics.modem import numbers as N
-    h = N.hits(1836.15267343, 2e-5)[0]
+    mp_me = codata.value("proton-electron mass ratio")[0]
+    h = N.hits(mp_me, 2e-5)[0]
     assert (h.a, h.b, h.powers, h.size) == (6, 1, (5, 0, 0, 0, 0), 5) and abs(h.value - 6 * math.pi ** 5) < 1e-9
-    assert abs(N.chance(1836.15267343, 2e-5, 5) - 0.0168) < 0.003
-    assert N.hits(137.035999, 1e-6) == []
+    assert abs(N.chance(mp_me, 2e-5, 5) - 0.0168) < 0.003
+    assert N.hits(1 / codata.value("fine-structure constant")[0], 1e-6) == []
 
 
 def test_the_proton_is_a_ball_over_the_ten_slots() -> None:
@@ -249,8 +251,9 @@ def test_the_proton_is_a_ball_over_the_ten_slots() -> None:
     assert len(seesaws.all_slots()) == math.comb(5, 2) == 10
     r = N.proton_electron_ratio(5)
     assert abs(r - 6 * math.pi ** 5) < 1e-9 and abs(r - math.factorial(6) * N.ball_volume(10)) < 1e-9
-    me = 0.51099895
-    assert N.ball_hits(105.6583755 / me, 2e-5) == [] and N.ball_hits(139.57039 / me, 2e-5) == []
+    from physics.particles import measured as M
+    me, mmu, mpi = (M.mass(i).value for i in ("S003", "S004", "S008"))
+    assert N.ball_hits(mmu / me, 2e-5) == [] and N.ball_hits(mpi / me, 2e-5) == []
 
 
 def test_the_strong_reads_a_third_of_a_day() -> None:
@@ -314,7 +317,7 @@ def test_gravity_is_the_charge_halved_once_per_tick_of_the_body() -> None:
     aG = P.gravitational_coupling(hinge)
     assert aG == P.fine_structure(hinge) / 2 ** P.body() == Fraction(1, 2 ** 127)
     world_aG = (codata.value("Newtonian constant of gravitation over h-bar c")[0]
-                * (codata.value("proton mass energy equivalent in MeV")[0] / 1000) ** 2)
+                * links.convert(codata.value("proton mass energy equivalent in MeV")[0], "MeV", "GeV") ** 2)
     assert abs(world_aG / float(aG) - 1.0049) < 1e-4
     planck_over_proton = codata.value("Planck mass")[0] / codata.value("proton mass")[0]
     assert abs(float(aG) ** -0.5 / 1.3044e19 - 1) < 1e-4 and abs(planck_over_proton / 1.3012e19 - 1) < 1e-4

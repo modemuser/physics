@@ -4,6 +4,7 @@ Run: .venv/bin/python -m physics.tests.light.test_coupling
 """
 from __future__ import annotations
 
+from physics import config
 from physics.light import coupling
 
 SLOW: list[str] = []
@@ -31,7 +32,7 @@ def test_alpha_guide_is_the_ledger_value() -> None:
     Pinned to 1e-6 (1 per cent on alpha_em moves alpha^-1 by 1.4 and C1/alpha by 0.26)."""
     res = coupling.run_alpha_candidates()
     assert abs(float(res["alpha_guide"]) * float(res["alpha_guide_inv"]) - 1.0) < 1e-12
-    assert abs(float(res["alpha_guide_inv"]) - 137.035999084) < 1e-6
+    assert abs(float(res["alpha_guide_inv"]) - 1 / config.get("alpha_em")) < 1e-9
     assert abs(float(res["left_electron_eL"]["sample"]["C1_over_guide"]) - 25.694249828249998) < 1e-6
 
 

@@ -1,9 +1,12 @@
-"""The machine sheet (run 2559): the storeys E0..E16 as columns, what each first builds as rows, no units anywhere.
+"""The machine sheet (run 2563, after run 2559): the concepts in the order they are built, each at its birth storey as a
+formula, against the storeys; no units anywhere.
 
 With c = hbar = G = k_B = 1 every quantity is a pure number; the machine sits at the centre of the cube of views,
-where every rate is 1. Each thing stands once, in the column of the storey that first builds it from whole numbers
-(the Cartan entries 2, -1, 0) and reflections, the storeys below counting as parts. A number in blue (\\born) is
-shown for the first time; where it comes back higher up it is black (\\again)."""
+where every rate is 1. The core is E0..E9 (one page), the extended storeys E10..E16 a second page. Only three storeys
+carry a name: the chronon (E1), the holon (E8), the modem (E9). A row is a concept (the one; the pair and its shares;
+the turn; the clocks; ...), standing first at the storey that builds it; a storey above shows only what changes there.
+A number (\\val, blue) appears only as the output of a tested law, once on the whole sheet, at or above the storey
+where first_numbers says it is built; no lists of values."""
 from __future__ import annotations
 
 import pathlib
@@ -12,36 +15,73 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from fractions import Fraction
-
-import sympy as sp
 
 from physics import machine_sheet as M
 from physics.e8 import first_numbers as F
 from physics.e8 import series as S
 
 HERE = pathlib.Path(__file__).parent
+OBSOLETE = ("latch", "triangle", "the hub", "the four", "sixteen", "families", "the web", "screen", "the One")
 
 
-def test_the_columns_are_the_storeys_and_the_groups_in_order() -> None:
-    """Columns E0..E16; five row groups in order (the storey, the numbers born, the counts, the shares and couplings,
-    the laws in counts); at most one entry for a row at a storey."""
-    assert M.STOREYS == tuple(range(17))
-    assert M.GROUPS == ("the storey", "the numbers born", "the counts", "the shares and couplings", "the laws in counts")
+def test_the_core_and_the_extended_storeys() -> None:
+    """Columns: the core E0..E9, the extended storeys E10..E16 (like the periodic table's extended rows); at most one
+    entry for a concept at a storey; every concept has an entry."""
+    assert M.CORE == tuple(range(10)) and M.EXTENDED == tuple(range(10, 17))
+    assert M.STOREYS == M.CORE + M.EXTENDED
     es = M.entries()
-    assert all(e[0] in M.STOREYS and e[1] in M.GROUPS for e in es)
-    cells = [(e[0], e[1], e[2]) for e in es]
+    names = [c for c, _ in M.CONCEPTS]
+    assert all(e[0] in M.STOREYS and e[1] in names for e in es)
+    cells = [(e[0], e[1]) for e in es]
     assert len(cells) == len(set(cells))
-    assert [g for g in M.GROUPS if any(e[1] == g for e in es)] == list(M.GROUPS)
+    assert {e[1] for e in es} == set(names)
+
+
+def test_only_the_chronon_the_holon_and_the_modem_are_named() -> None:
+    """The storey names used for exploring are retired: E1 the chronon, E8 the holon, E9 the modem; every other storey
+    is plain E_n, and no retired name stands anywhere on the sheet."""
+    assert M.NAMES == {1: "chronon", 8: "holon", 9: "the modem"}
+    tex = M.render()
+    for word in OBSOLETE:
+        assert word not in tex, word
+
+
+def test_each_concept_stands_first_at_its_birth_storey() -> None:
+    """Rows are concepts in the order they are built: births do not decrease down the sheet, and each concept's first
+    entry is at its birth storey. The births are read from the storeys: the one at E0 (det = |W| = 1, no root); the
+    pair, its shares and what they make (u, N, psi, mass), the turn, the clocks and the roots at E1, the first storey
+    with a root; phi where first_numbers builds it (E4); the hour and the year where |W| first is the year (E4, A4); the
+    day where the clock first is the day (E8), and with it what the holon counts; space-time where the form first has a
+    time (E10)."""
+    from physics.machine import tick
+    births = [b for _, b in M.CONCEPTS]
+    assert births == sorted(births)
+    for c, b in M.CONCEPTS:
+        assert min(e[0] for e in M.entries() if e[1] == c) == b, c
+    birth = dict(M.CONCEPTS)
+    first_root = next(n for n in range(17) if S.positive_real_roots(n, 40) > 0)
+    assert birth["the one"] == 0 and S.det_exact(0) == S.group_order(0) == 1 and S.positive_real_roots(0, 40) == 0
+    for c in (M.PAIR_ROW, "the turn", "the clocks", "the roots and the form", M.U_ROW, M.N_ROW, M.PSI_ROW, "mass"):
+        assert birth[c] == first_root == 1, c
+    assert f"E{birth[M.PHI_ROW]}" == F.NUMBERS["phi"][0]
+    year = next(n for n in range(9) if S.group_order(n) == tick.YEAR)
+    assert birth["the hour and the year"] == year == 4 and S.positive_real_roots(year, 40) == tick.HOUR
+    day = next(n for n in range(17) if S.coxeter_order(n) == tick.DAY)
+    assert birth["the day"] == day == 8
+    for c in ("the bits", "charge", "couplings", "two holons", "gravity"):
+        assert birth[c] == day, c
+    assert birth["space-time"] == next(n for n in range(1, 17) if S.inertia(n)[1] == 1) == 10
 
 
 def test_every_entry_has_a_test_pointer() -> None:
-    """Every entry points at a test of the suite (test:path::function), in the big sheet's style; what has only a
-    function behind it is left off and listed (machine_sheet.NO_TEST)."""
-    for storey, group, label, tex, src in M.entries():
-        assert src.startswith("test:"), (storey, label, src)
-        path, fn = src[len("test:"):].split("::")
-        assert f"def {fn}(" in (HERE / path).read_text(), src
+    """Every entry points at one or more tests of the suite (test:path::function); what has only a function behind it
+    is left off and listed (machine_sheet.NO_TEST)."""
+    for storey, concept, tex, srcs in M.entries():
+        assert srcs, (storey, concept)
+        for src in srcs:
+            assert src.startswith("test:"), (storey, concept, src)
+            path, fn = src[len("test:"):].split("::")
+            assert f"def {fn}(" in (HERE / path).read_text(), src
     for storey, label, tex, src in M.NO_TEST:
         assert not src.startswith("test:"), (storey, label)
 
@@ -61,111 +101,107 @@ def test_the_births_follow_first_numbers() -> None:
     assert M.birth(r"\frac12") == S.first_fraction()
 
 
-def test_no_entry_stands_before_its_birth_storey() -> None:
-    """Every marked number stands at or above the storey where it is first built (checked with first_numbers: the
-    conductor of each square root against the clocks' lcm L(n), the fraction at the first fraction, the
-    transcendentals at the projection)."""
+def test_no_value_stands_before_its_birth_storey() -> None:
+    """Every number shown stands at or above the storey where it is first built (first_numbers: the conductor of each
+    square root against the clocks' lcm L(n), the fraction at the first fraction, the transcendentals at the
+    projection)."""
     trans = int(F.NUMBERS["pi"][0][1:])
-    for storey, group, label, tex, src in M.entries():
-        for role, t in M.marked(tex):
+    for storey, concept, tex, srcs in M.entries():
+        for t in M.values(tex):
             v = M.value(t)
-            b = M.birth(t)
-            assert b <= storey, (storey, label, t, b)
-            if M.transcendental(v):
+            assert M.birth(t) <= storey, (storey, concept, t)
+            if re.fullmatch(r"\\lambda_\{(\d+)\}", t):
+                assert storey >= 10, (storey, t)
+            elif M.transcendental(v):
                 assert storey >= trans, (storey, t)
             elif v.is_Rational and not v.is_Integer:
                 assert storey >= S.first_fraction(), (storey, t)
             elif v.is_Integer:
                 assert storey >= (0 if v in (0, 1) else 1), (storey, t)
-            elif re.fullmatch(r"\\lambda_\{(\d+)\}", t):
-                assert storey >= 10, (storey, t)
             else:
                 assert F.clock_lcm(storey) % M.conductor(v) == 0, (storey, t)
 
 
-def test_no_number_appears_twice() -> None:
-    """Each number is shown new (blue, \\born) once on the whole sheet; where it comes back it is black (\\again) and
-    stands at or above the storey that showed it first. Nothing is drawn at two storeys as new."""
-    born: dict = {}
-    for storey, group, label, tex, src in M.entries():
-        for role, t in M.marked(tex):
-            if role == "born":
-                k = M.key(t)
-                assert k not in born, (t, storey, born.get(k))
-                born[k] = (storey, label)
-    for storey, group, label, tex, src in M.entries():
-        for role, t in M.marked(tex):
-            if role == "again":
-                k = M.key(t)
-                assert k in born, (t, storey, label)
-                assert born[k][0] <= storey, (t, storey, born[k])
+def test_a_number_is_the_output_of_a_law_and_appears_once() -> None:
+    """A number appears only as the output of a tested law (its entry is a formula: it holds '='), at most two in an
+    entry, and each number once on the whole sheet."""
+    seen: dict = {}
+    for storey, concept, tex, srcs in M.entries():
+        vals = M.values(tex)
+        assert len(vals) <= 2, (storey, concept, vals)
+        if vals:
+            assert "=" in tex, (storey, concept)
+        for t in vals:
+            k = M.key(t)
+            assert k not in seen, (t, storey, seen.get(k))
+            seen[k] = (storey, concept)
+
+
+def test_no_lists_of_values() -> None:
+    """Rule 10: no lists of numbers. No entry holds three or more numbers separated by commas; outside a formula (a
+    piece of mathematics with a relation: =, |, <, >, an arrow) an entry holds at most two numerals; the old block of
+    the numbers born is gone, and the sheet has far fewer entries than run 2559's 99."""
+    for storey, concept, tex, srcs in M.entries():
+        assert not M.value_list(tex), (storey, concept, tex)
+        assert M.loose_numerals(tex) <= 2, (storey, concept, tex)
+    assert M.value_list(r"$E=6,12,14$") and M.value_list(r"$\frac12,\frac25,\frac35$")
+    assert not M.value_list(r"$(3,1)$") and M.loose_numerals(r"$\Phi_2\Phi_3\Phi_5$") == 3
+    assert M.loose_numerals(r"$\det(x-w)=\Phi_2\Phi_3\Phi_5$") == 0
+    assert "numbers born" not in M.render()
+    assert len(M.entries()) <= 60
 
 
 def test_no_unit_symbol_appears() -> None:
     """No unit anywhere: no MeV, GeV, eV, kg, and no m, s, K, J set as a unit (upright, or after a number)."""
-    for storey, group, label, tex, src in M.entries():
-        for text in (tex, label):
-            assert not M.has_unit(text), (storey, label, text)
+    for storey, concept, tex, srcs in M.entries():
+        for text in (tex, concept):
+            assert not M.has_unit(text), (storey, concept, text)
     assert not M.has_unit(M.render())
     assert M.has_unit(r"$938\,\mathrm{MeV}$") and M.has_unit(r"$3\,\mathrm{m}$") and M.has_unit("2 kg")
     assert M.has_unit(r"$5\,s$") and not M.has_unit(r"$E_\gimel=3E_\daleth$") and not M.has_unit(r"$m^2=4E_eE_o$")
 
 
-def test_the_storey_row_is_the_series() -> None:
-    """The first group types nothing it does not check: det, roots, |W|, the Coxeter number and the stretch are
-    physics.e8.series's (det_exact, storey_roots, group_order, coxeter_order, stretch_exact)."""
+def test_the_storeys_values_are_the_series() -> None:
+    """The numbers the storeys give are physics.e8.series's and the tick's: E8's 240 roots, the day as E8's Coxeter
+    order, the hour and the year at A4, the norm -2 at E10, and the stretch lambda_n of every extended storey."""
     from physics import e8
-    first = {(e[0], e[2]): [M.value(t) for _, t in M.marked(e[3])] for e in M.entries() if e[1] == "the storey"}
-    for n in range(17):
-        assert first[n, "form"][0] == S.det_exact(n), n
-    for n in range(9):
-        assert first[n, r"roots, $|W|$"][:2] == [len(e8.storey_roots(n)), S.group_order(n)], n
-    for n in range(3, 9):
-        assert first[n, "clocks"][0] == S.coxeter_order(n), n
-    for n in range(10, 17):
-        tex = next(e[3] for e in M.entries() if e[0] == n and e[2] == "clocks")
-        assert f"{S.stretch_exact(n):.5f}" in tex, n
+    from physics.machine import tick
+    at = {(e[0], e[1]): [M.value(t) for t in M.values(e[2])] for e in M.entries()}
+    assert at[8, "the roots and the form"] == [len(e8.storey_roots(8))]
+    assert at[8, "the day"] == [S.coxeter_order(8)] == [tick.DAY]
+    assert at[4, "the hour and the year"] == [S.positive_real_roots(4, 40), S.group_order(4)] == [tick.HOUR, tick.YEAR]
+    assert at[10, "the roots and the form"] == [-2]
+    for n in M.EXTENDED:
+        tex = next(e[2] for e in M.entries() if e[0] == n and e[1] == "the clocks")
+        assert rf"\lambda_{{{n}}}" in tex and f"{S.stretch_exact(n):.5f}" in tex, n
 
 
-def test_the_holon_shares_on_the_sheet_are_its_roots_values() -> None:
-    """The holon's rows at E8 hold exactly the values over its 240 roots (sides E_e, E_o of a day): the shares
-    alpha = E_o/B, omega = E_e/B, the ruler psi = 2 omega, the clock N = E_o/E_e, alpha omega, u = p/E, E, p."""
-    from physics import e8
-    from physics.machine import reflect
-    sides = {tuple(reflect.sides(a)) for a in e8.ROOTS}
-    want = {
-        "sides $E,p$": {e + o for e, o in sides} | {e - o for e, o in sides},
-        "speed $u$": {Fraction(e - o, e + o) for e, o in sides},
-        "clock $N$": {Fraction(o, e) for e, o in sides},
-        r"shares $\alpha,\omega$": {Fraction(o, e + o) for e, o in sides} | {Fraction(e, e + o) for e, o in sides},
-        r"ruler $\psi$": {2 * Fraction(e, e + o) for e, o in sides},
-        r"$\alpha\omega$": {Fraction(o * e, (e + o) ** 2) for e, o in sides},
-    }
-    for label, values in want.items():
-        tex = next(e[3] for e in M.entries() if e[0] == 8 and e[2] == label)
-        shown = M.values_with_signs(tex)
-        assert shown == {sp.Rational(v.numerator, v.denominator) for v in values}, (label, shown)
-
-
-def test_the_footer_lists_what_the_audit_leaves_off() -> None:
-    """The numbers the audit of the big sheet finds with no anchor in their storey stay off the sheet; the footer
-    counts them by row, and with them the numbers no storey up to E16 builds."""
+def test_the_footer_says_what_stays_off() -> None:
+    """The numbers the audit of the big sheet finds with no anchor stay off; the footer counts them, with the numbers no
+    storey up to E16 builds (none of them shown) and the entries with only a function behind them."""
     from physics import unskew
     a = unskew.audit()
     off = M.left_off()
     assert sum(n for _, n, _ in off["no anchor"]) == len(a.no_anchor)
     assert sum(n for _, n, _ in off["built by no storey"]) == sum(1 for x in a.out_of_order if x.birth is None)
-    shown = {M.key(t) for e in M.entries() for _, t in M.marked(e[3])}
+    shown = {M.key(t) for e in M.entries() for t in M.values(e[2])}
     for x in a.out_of_order:
         if x.birth is None:
             assert M.key(x.text) not in shown, x
-    assert "no anchor" in M.render()
+    tex = M.render()
+    assert "no anchor" in tex and all(lab in tex for _, lab, _, _ in M.NO_TEST)
 
 
-def test_the_render_compiles_on_one_page() -> None:
-    """render() is a standalone LaTeX document; tectonic compiles it to one A3 landscape page."""
+def test_the_render_is_two_parts_one_page_each() -> None:
+    """render() is a standalone LaTeX document: the core (E0..E9) on one A3 landscape page, the extended storeys
+    (E10..E16) on a second; tectonic compiles it to two pages."""
     tex = M.render()
     assert r"\documentclass" in tex and "a3paper" in tex and "landscape" in tex
+    core, extended = tex.split(r"\clearpage")
+    assert core.count(r"\begin{tabular}") == extended.count(r"\begin{tabular}") == 1
+    assert all(rf"$\boldsymbol{{E_{{{n}}}}}$" in core for n in M.CORE)
+    assert not any(rf"$\boldsymbol{{E_{{{n}}}}}$" in core for n in M.EXTENDED)
+    assert all(rf"$\boldsymbol{{E_{{{n}}}}}$" in extended for n in M.EXTENDED)
     if shutil.which("tectonic") is None:
         return
     with tempfile.TemporaryDirectory() as d:
@@ -174,8 +210,7 @@ def test_the_render_compiles_on_one_page() -> None:
         r = subprocess.run(["tectonic", "-X", "compile", "--keep-logs", "machine.tex"], cwd=d, capture_output=True,
                            text=True)
         assert r.returncode == 0, r.stderr[-2000:]
-        assert (pathlib.Path(d) / "machine.pdf").exists()
-        assert "(1 page," in (pathlib.Path(d) / "machine.log").read_text()
+        assert "(2 pages," in (pathlib.Path(d) / "machine.log").read_text()
 
 
 def main() -> int:

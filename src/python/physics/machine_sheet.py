@@ -1,22 +1,22 @@
-"""The machine sheet (run 2559): the storeys E0..E16 as columns, what each first builds as rows, no units anywhere.
+"""The machine sheet (run 2563, after run 2559): the concepts in the order they are built, against the storeys; no units.
 
-One of the three sheets that replace the big sheet (cheatsheet.render_big), unskewed by the audit of run 2557
-(physics.unskew). With c = hbar = G = k_B = 1 every quantity is a pure number; the machine sits at the centre of the
-cube of views (physics.cube), where every rate is 1, and units are only a distance from that centre. So this sheet
-carries no unit.
+With c = hbar = G = k_B = 1 every quantity is a pure number; the machine sits at the centre of the cube of views
+(physics.cube), where every rate is 1, and units are only a distance from that centre. So this sheet carries no unit.
 
-- Columns: the storeys E0..E16 (labels.STOREYS); E8 the holon, E9 the projection (the modem), E12 the screen.
-- Rows, in five groups: the storey itself (form, roots, |W|, clocks, links); the numbers born (whole, fraction, surds,
-  phi, the transcendentals at E9); the counts (the alphabet tick, hour, day, year, and bits); the shares and couplings
-  (the holon's fractions at E8 once, the logarithms and the hinge's values at E9); the laws in counts.
-- Each thing stands once, in the column of the storey that first builds it from whole numbers (the Cartan entries
-  2, -1, 0) and reflections, the storeys below counting as parts (physics.e8.first_numbers). The holon's numbers that
-  the big sheet drew at E1..E7 stand at E8; the logarithms (1/T = ln(E_o/E_e)) at E9.
-- A number is marked in the LaTeX: \\born{x} where the sheet shows it first (blue), \\again{x} where it comes back
-  higher up (black). Each number is born once on the whole sheet.
-- Every entry is (storey, group, label, LaTeX, pointer), the pointer a test of the suite, test:<file>::<function>.
-  What has only a function behind it is left off and listed in NO_TEST. The numbers of the big sheet with no anchor
-  in their storey stay off; the footer counts them by row (left_off()).
+- Columns: the core E0..E9 on one A3 page, the extended storeys E10..E16 on a second (like the periodic table's
+  extended rows). Three storeys carry a name: the chronon (E1), the holon (E8), the modem (E9); the others are E_n.
+- Rows: the concepts in the order they are built (CONCEPTS, each with its birth storey): the one; the pair and its
+  shares alpha + omega = 1; the turn and its order; the clocks; the roots and their form; the speed u, the clock N,
+  the ruler psi and the mass, which the shares make at E1; phi and the numbers of the clocks; the hour and the year;
+  the day; the bits; charge; the couplings; two holons; gravity; space-time. A concept stands first at its birth
+  storey, as the formula that builds it; a storey above shows only what changes there (the holon gives the shares
+  their values from the day's two sides, the modem projects them).
+- Numbers (rule 10 of the procedure): a number appears only as the output of a tested law, in its formula, marked
+  \\val{x} (blue), once on the whole sheet, at or above the storey that first builds it (physics.e8.first_numbers);
+  at most two in an entry; no lists of values.
+- Every entry is (storey, concept, LaTeX, pointers), each pointer a test of the suite, test:<file>::<function>.
+  What has only a function behind it is left off and listed in NO_TEST; the big sheet's numbers with no anchor in
+  their storey stay off and are counted in the footer (left_off()).
 
 The sheet holds no physics: every fact lives in its module and the test it points at.
 """
@@ -31,12 +31,23 @@ import sympy as sp
 from physics.e8 import first_numbers as F
 from physics.e8 import series as S
 
-STOREYS: tuple[int, ...] = tuple(range(17))
-GROUPS: tuple[str, ...] = ("the storey", "the numbers born", "the counts", "the shares and couplings",
-                           "the laws in counts")
-NAMES: dict[int, str] = {0: "the One", 1: "the chronon", 2: "the latch", 3: "the triangle", 4: "the hub",
-                         5: "the four", 6: "the sixteen", 7: "the families", 8: "the holon",
-                         9: "the modem: the projection", 10: "the web", 12: "space-time: the screen"}
+CORE: tuple[int, ...] = tuple(range(10))
+EXTENDED: tuple[int, ...] = tuple(range(10, 17))
+STOREYS: tuple[int, ...] = CORE + EXTENDED
+NAMES: dict[int, str] = {1: "chronon", 8: "holon", 9: "the modem"}
+
+PAIR_ROW = r"the pair: $\alpha$, $\omega$"
+U_ROW, N_ROW, PSI_ROW = r"speed $u$", r"clock $N$", r"ruler $\psi$"
+PHI_ROW = r"$\varphi$ and the clocks' numbers"
+# the concepts in the order they are built: (row, birth storey)
+CONCEPTS: tuple[tuple[str, int], ...] = (
+    ("the one", 0),
+    (PAIR_ROW, 1), ("the turn", 1), ("the clocks", 1), ("the roots and the form", 1),
+    (U_ROW, 1), (N_ROW, 1), (PSI_ROW, 1), ("mass", 1),
+    (PHI_ROW, 4), ("the hour and the year", 4),
+    ("the day", 8), ("the bits", 8), ("charge", 8), ("couplings", 8), ("two holons", 8), ("gravity", 8),
+    ("space-time", 10),
+)
 
 # ---- pointers ------------------------------------------------------------------------------------------------------
 T = "test:"
@@ -83,27 +94,24 @@ HALVED = T + "modem/test_modem.py::test_gravity_is_the_charge_halved_once_per_ti
 HORIZON = T + "spacetime/test_gravity.py::test_the_horizon_is_where_the_inversion_meets_itself"
 PULL = T + "spacetime/test_gravity.py::test_CRY_NEW_280_gravity_in_the_holon"
 BITS = T + "test_universe.py::test_a_chronon_is_known_from_eight_ticks_of_its_bits"
-_MS = T + "test_machine_sheet.py::"
-ROOT_VALUES = _MS + "test_the_holon_shares_on_the_sheet_are_its_roots_values"
+
+DET9 = _SO + "test_det_of_the_form_is_nine_minus_n_from_e3"
 
 
-def born(x: str) -> str:
-    return r"\born{" + x + "}"
+def val(x: str) -> str:
+    """a number on the sheet: the output of the law it stands in"""
+    return r"\val{" + x + "}"
 
 
-def again(x: str) -> str:
-    return r"\again{" + x + "}"
-
-
-B, A = born, again
+V = val
 
 # Left off: on the machine's storeys, but only a function of the package behind it, no test (storey, label, LaTeX,
 # pointer). A test that asserts it puts it on the sheet.
 NO_TEST: tuple[tuple[int, str, str, str], ...] = (
-    (9, "Koide", r"$\sqrt{m_k}$ at $\delta=\frac29$", "fn:modem.projection.koide_sqrt_masses"),
-    (12, "charge", r"$Y(-1,-1,-1,0)+T_3(1,1,1,-2)$ on the four links", "fn:modem.screen.charge_image"),
-    (12, "time", r"tick $t$ onto link $\ell(t)$", "fn:modem.links.link"),
-    (12, "entropy", r"the phase bits of a fibre", "fn:thermo.information.phase_bits"),
+    (9, "Koide's roots of the masses", r"$\sqrt{m_k}$ at the phase of the shares", "fn:modem.projection.koide_sqrt_masses"),
+    (12, "the charge on four links", r"$Y$ and $T_3$ on four links", "fn:modem.screen.charge_image"),
+    (12, "the tick onto a link", r"tick $t$ onto link $\ell(t)$", "fn:modem.links.link"),
+    (12, "the phase bits of a fibre", r"the phase bits of a fibre", "fn:thermo.information.phase_bits"),
 )
 
 
@@ -114,145 +122,94 @@ def _clocks(n: int) -> str:
 
 
 @lru_cache(maxsize=1)
-def entries() -> tuple[tuple[int, str, str, str, str], ...]:
-    """(storey, row group, label, LaTeX, test pointer), each thing once at the storey that first builds it"""
-    g1, g2, g3, g4, g5 = GROUPS
-    RW, FS, TC, HD = r"roots, $|W|$", "fractions, surds", r"$\aleph$ tick, $\chi$ chronon", r"$\gimel$ hour, $\daleth$ day"
-    CRD = "clock, ruler, depth"
-    out: list[tuple[int, str, str, str, str]] = []
+def entries() -> tuple[tuple[int, str, str, tuple[str, ...]], ...]:
+    """(storey, concept, LaTeX, test pointers): each concept first at its birth storey, then where it changes"""
+    out: list[tuple[int, str, str, tuple[str, ...]]] = []
 
-    def e(n: int, g: str, label: str, tex: str, src: str) -> None:
-        out.append((n, g, label, tex, src))
+    def e(n: int, concept: str, tex: str, *src: str) -> None:
+        out.append((n, concept, tex, src))
 
-    # 1. the storey itself: form (det first), roots, |W|, clocks (the Coxeter number h first), links
-    e(0, g1, "form", rf"empty: $\det={A('1')}$", FORM)
-    e(0, g1, RW, rf"none: ${A('0')}$; $|W|={A('1')}$", ONE)
-    e(1, g1, "form", rf"$A_1$: $\det={A('2')}$", FORM)
-    e(1, g1, RW, rf"$\pm a$: ${A('2')}$; $|W|={A('2')}$", WEYL)
-    e(1, g1, "clocks", rf"$\Phi_2$: $s={A('-1')}$", COX)
-    e(2, g1, "form", rf"$A_1^2$: $\det={B('4')}$", FORM)
-    e(2, g1, RW, rf"${A('4')}$; $|W|={A('4')}$", WEYL)
-    e(2, g1, "clocks", rf"${_clocks(2)}$", COX)
-    e(3, g1, "form", rf"$A_2A_1$: $\det={B('6')}$; from here $\det=9-n$", FORM)
-    e(3, g1, RW, rf"${B('8')}$; $|W|={B('12')}$", WEYL)
-    e(3, g1, "clocks", rf"$h={A('6')}$: ${_clocks(3)}$", COX)
-    e(4, g1, "form", rf"$A_4$: $\det={B('5')}$", FORM)
-    e(4, g1, RW, rf"${B('20')}$; $|W|={B('120')}=5!$", WEYL)
-    e(4, g1, "clocks", rf"$h={A('5')}$: ${_clocks(4)}$", COX)
-    e(5, g1, "form", rf"$D_5$: $\det={A('4')}$", FORM)
-    e(5, g1, RW, rf"${B('40')}$; $|W|={B('1920')}$", WEYL)
-    e(5, g1, "clocks", rf"$h={A('8')}$: ${_clocks(5)}$", COX)
-    e(6, g1, "form", rf"$E_6$: $\det={A('3')}$", FORM)
-    e(6, g1, RW, rf"${B('72')}$; $|W|={B('51840')}$", WEYL)
-    e(6, g1, "clocks", rf"$h={A('12')}$: ${_clocks(6)}$", COX)
-    e(7, g1, "form", rf"$E_7$: $\det={A('2')}$", FORM)
-    e(7, g1, RW, rf"${B('126')}$; $|W|={B('2903040')}$", WEYL)
-    e(7, g1, "clocks", rf"$h={B('18')}$: ${_clocks(7)}$", COX)
-    e(8, g1, "form", rf"$E_8$: $\det={A('1')}$, unimodular", FORM)
-    e(8, g1, RW, rf"${B('240')}$; $|W|={B('696729600')}$", WEYL)
-    e(8, g1, "clocks", rf"$h={B('30')}$: ${_clocks(8)}$", COX)
-    e(9, g1, "form", rf"$\det={A('0')}$: degenerate $(8,0,1)$, $\delta^2=0$", FORM)
-    e(9, g1, RW, r"infinite: $\delta=\theta+a_9$ imaginary; $|W|$ infinite", ROOTS)
-    e(9, g1, "clocks", r"a shear: $(x-1)^2\Phi_2\Phi_3\Phi_5$", COX)
-    e(9, g1, "links", r"the waves: steady and the clocks $2,3,5$ of ranks $1,2,4$", COX)
-    e(10, g1, "form", rf"$\det={A('-1')}$: unimodular, Lorentzian $(9,1)$", FORM)
-    e(10, g1, RW, rf"$2\delta+a_{{10}}$ imaginary, norm ${B('-2')}$", ROOTS)
-    for n in range(11, 17):
-        det = S.det_exact(n)
-        mark = A if det == -2 else B
-        e(n, g1, "form", rf"$\det={mark(str(det))}$: $({n - 1},1)$" + (r"; beside $E_8$: $(3,1)$" if n == 12 else ""),
-          FORM)
-    for n in range(10, 17):
-        lam = f"{S.stretch_exact(n):.5f}"
-        clk = _clocks(n)
-        tail = {10: ": Lehmer's", 16: r"; toward the root of $x^3=x+1$"}.get(n, "")
-        e(n, g1, "clocks", rf"${B(rf'\lambda_{{{n}}}')}={lam}$" + (rf"; ${clk}$" if clk else "") + tail, COX)
-    e(12, g1, "links", r"four null links span $(3,1)$: the screen", E12)
-    e(16, g1, "links", rf"eight null links; ${B('7')}$ turns, each squaring to $-1$, anticommuting", TURNS)
-
-    # 2. the numbers born
-    e(0, g2, "whole", rf"${B('0')}$, ${B('1')}$: the empty diagram, $\det=|W|$", ONE)
-    e(1, g2, "whole", rf"opposites: a reflection $s$, $s^2=1$, $s={B('-1')}$; ${B('2')}$", PAIRS)
-    e(2, g2, "whole", rf"two unlinked reflections turn by ${A('2')}$", PAIRS)
-    e(3, g2, "whole", rf"two linked reflections turn by ${B('3')}$", PAIRS)
-    e(3, g2, FS, rf"the first fraction: $\cos\frac{{2\pi}}3=-{B(r'\frac12')}$; "
-                 rf"$2\cos\frac{{2\pi}}3+1={B(r'\sqrt{-3}')}$", CLOCKS)
-    e(4, g2, FS, rf"$2\cos\frac\pi5={B(r'\varphi')}$, $2\cos\frac{{2\pi}}5=\varphi-1$, "
-                      rf"$2\varphi-1={B(r'\sqrt5')}$", DIAGRAM)
-    e(5, g2, FS, rf"clock $8$: ${B('i')}=\zeta_8^2$, ${B(r'\sqrt2')}$; with the parts ${B(r'\sqrt3')}$, "
-                      rf"${B(r'\sqrt6')}$, ${B(r'\sqrt{10}')}$, ${B(r'\sqrt{15}')}$", SQRT)
-    e(6, g2, FS, rf"its own clock: $2\cos\frac{{2\pi}}{{12}}={A(r'\sqrt3')}$; the diagram: "
-                      rf"${B(r'\frac{\sqrt2+\sqrt6}2')}$", DIAGRAM)
-    e(7, g2, FS, rf"a cubic: ${B(r'2\cos\frac\pi9')}$, of degree ${A('3')}$", CLOCKS)
-    e(8, g2, FS, r"nothing new: $\mathbb{Q}(\zeta_{30})$ is the hub's field with its parts", PARTS)
-    e(9, g2, "beyond", rf"light at $\theta=\arcsin1={B(r'\frac\pi2')}$; $2\operatorname{{artanh}}\frac13={B(r'\ln2')}$; "
-                               rf"the base ${B('e')}$: $e^{{2\varphi}}=\frac{{1+u}}{{1-u}}$", TRANS)
-    e(10, g2, "beyond", r"Salem numbers: one root $>1$, the rest $|z|\le1$", COX)
-
-    # 3. the counts: the alphabet at its storeys, and bits
-    e(0, g3, TC, rf"$\aleph={A('1')}$", ALPHA)
-    e(1, g3, TC, r"$\chi=\pm a$: one root and its opposite; $\alpha+\omega=\aleph$", ALPHA)
-    e(4, g3, HD, rf"$\gimel={B('10')}$: $A_4$'s positive roots", ALPHA)
-    e(4, g3, r"$\beth$ year", rf"$\beth=|W(A_4)|={A('120')}$", ALPHA)
-    e(8, g3, HD, rf"$\daleth=h={A('30')}$, E8's one clock; $\gimel=\daleth/3$; $\beth=4\daleth$, "
-                               r"E8's positive roots", ALPHA)
-    e(8, g3, TC, rf"the tick $W$: $W^\daleth=1$ in all ${B('256')}$ orders", TICK)
-    e(8, g3, "bits", rf"one bit a tick; a chronon is ${A('8')}$ bits: eight ticks tell the roots apart", BITS)
-    e(9, g3, r"$\beth$ year", r"a frame of four days: $\sum\delta_i=\daleth$, $\sum\delta_i^2=\beth$ on the null root",
-      ALPHA)
-
-    # 4. the shares and couplings: the holon's fractions at E8, the logarithms and the hinge at E9
-    e(8, g4, "sides $E,p$", rf"$E=E_e+E_o$: ${A('6')},{A('12')},{B('14')},{B('15')},{B('19')},{A('20')},{A('30')}$; "
-                            rf"$p=E_e-E_o$: ${A('0')},\pm{A('1')},\pm{A('3')},\pm{A('5')}$", HOLON)
-    e(8, g4, "speed $u$", rf"$u=p/E$: ${A('0')},\pm{B(r'\frac1{19}')},\pm{B(r'\frac15')},\pm{B(r'\frac13')}$", HOLON)
-    e(8, g4, "clock $N$", rf"$N=E_o/E_e$: ${A('1')},{B(r'\frac32')},{B(r'\frac23')},{B(r'\frac{10}9')},"
-                          rf"{B(r'\frac9{10}')},{A('2')},{A(r'\frac12')}$", SIDES)
-    e(8, g4, r"shares $\alpha,\omega$", rf"$\alpha=E_o/B$, $\omega=E_e/B$: ${A(r'\frac12')},{B(r'\frac25')},"
-                                        rf"{B(r'\frac35')},{B(r'\frac9{19}')},{B(r'\frac{10}{19}')},{A(r'\frac13')},"
-                                        rf"{A(r'\frac23')}$", ROOT_VALUES)
-    e(8, g4, r"ruler $\psi$", rf"$\psi=2\omega$: ${A('1')},{B(r'\frac45')},{B(r'\frac65')},{B(r'\frac{18}{19}')},"
-                              rf"{B(r'\frac{20}{19}')},{A(r'\frac23')},{B(r'\frac43')}$", ROOT_VALUES)
-    e(8, g4, r"$\alpha\omega$", rf"$\alpha\omega=\frac{{1-u^2}}4$: ${B(r'\frac14')},{B(r'\frac6{25}')},"
-                                rf"{B(r'\frac{90}{361}')},{B(r'\frac29')}$", SHARES)
-    e(8, g4, "mass $m$", rf"$m=2\sqrt{{E_eE_o}}$: ${A('6')},{A('12')},{A('14')},{A('20')},{A('30')}$; "
-                         rf"${B(r'10\sqrt2')},{B(r'6\sqrt6')},{B(r'6\sqrt{10}')}$", HOLON)
-    e(8, g4, r"charge $\alpha_{em}$", rf"$\alpha_{{em}}=1/\beth={B(r'\frac1{120}')}$ at $u=0$", LAWS)
-    e(8, g4, "couplings", rf"$\alpha_W=1/\daleth={B(r'\frac1{30}')}$, $\alpha_s=1/\gimel={B(r'\frac1{10}')}$", LAWS)
-    e(8, g4, r"mixing $\sin^2\theta_W$", rf"$\mathrm{{Tr}}\,T_3^2/\mathrm{{Tr}}\,Q^2={B(r'\frac38')}$ on a family", FAMILY)
-    e(9, g4, "clock $N$", rf"$1/T=\ln N=-2\varphi$: ${A('0')},\pm{B(r'\ln\frac32')},\pm{B(r'\ln\frac{10}9')},"
-                                  rf"\pm{A(r'\ln2')}$", SIDES)
-    e(9, g4, r"charge $\alpha_{em}$", rf"$\alpha_{{em}}=\frac{{1-u^2}}\beth=\frac{{\alpha\omega}}\daleth$: "
-                                      rf"${B(r'\frac1{128}')}$ at the hinge $u=-{A(r'\frac14')}$", LAWS)
-    e(9, g4, r"mixing $\sin^2\theta_W$", rf"$\alpha\omega$ at the hinge: ${B(r'\frac{15}{64}')}$", FINE)
-    e(9, g4, "couplings", rf"$\alpha_G=\alpha_{{em}}2^{{-\beth}}={B('2^{-127}')}$, put in$^\dagger$", HALVED)
-
-    # 5. the laws in counts
-    e(8, g5, "energy, momentum, mass", r"$E^2-p^2=m^2=4E_eE_o$; $u=p/E$", SHARES)
-    e(8, g5, "two holons: one clock", r"one clock again after $\mathrm{lcm}(n_a,n_b)\mid\daleth$ ticks", TWO_CLOCKS)
-    e(8, g5, "two holons: a push", r"$E_a\Delta u_a=-E_b\Delta u_b$", PUSH)
-    e(8, g5, "two holons: a pair", r"$m^2=m_a^2+m_b^2+4(E_e^aE_o^b+E_o^aE_e^b)$", PAIR)
-    e(8, g5, "entropy", r"$W=\binom BQ$ ways to place $Q$ bits in $B$ ticks; most at $Q=B/2$", DICTIONARY)
-    e(9, g5, CRD, r"$u=\omega-\alpha=\sin\theta=\tanh\varphi$, $N=e^{-2\varphi}$, $\psi^2=(2\omega)^2$",
-      VIEWS)
-    e(9, g5, "energy, momentum, mass", r"$B=E_e+E_o$, $Bu=E_e-E_o$, $m^2=B^2(1-u^2)=4B^2\alpha\omega$", SEESAW_PROJ)
-    e(9, g5, "the waves", r"$E=b_1+15b_2+10b_3+6b_5$: each clock by its turns a day", WAVES)
-    e(9, g5, "scales", r"$E_k=m\daleth/k$: $E_\gimel=3E_\daleth$, $E_\aleph=\daleth E_\daleth$, "
-                              r"$E_\beth=E_\daleth/4$", LAWS)
-    e(9, g5, "Koide", rf"$Q={A(r'\frac23')}$ for every phase $\delta$", KOIDE)
-    e(9, g5, "universe", rf"$N\alpha_G^2=16\beth=|W(D_5)|={A('1920')}$, put in$^\dagger$", LAWS)
-    e(9, g5, "gravity", r"$\alpha/\omega=N$, $\psi^2=(2\omega)^2$, $N^2=1-2M/R$; light at $N/\psi^2$; "
-                        rf"light circles at $R={A('3')}M$, the last stable at ${A('6')}M$", SCHWARZSCHILD)
-    e(9, g5, "entropy", rf"$\rho\to M^2/4\rho$ meets itself at $\rho=M/2$: $R=2M$, $A={B(r'16\pi')}M^2$, $S=A/4$", HORIZON)
-    e(12, g5, "light", r"one link a step; parity keeps time and turns momentum over", PARITY)
-    e(12, g5, "energy, momentum, mass", r"$m^2=(\sum c)^2-|c|^2$: a body is two lights back to back", BACK_TO_BACK)
-    e(12, g5, "gravity", rf"$E$ a rank-2 charge; on four null links the factor ${B(r'-\frac98')}$: every pair attracts",
-      PULL)
-    e(12, g5, "scales", rf"$\kappa=m/\daleth$; the unit $\sqrt{{3\daleth/2}}/m={B(r'3\sqrt5')}/m$", LAWS)
-    e(12, g5, CRD, r"depth $y=k\ln\lambda_{12}$ after $k$ turns; $u=\tanh y$, $N=e^{-2y}$", E12)
-    return tuple(out)
+    # the one
+    e(0, "the one", rf"no root: $\det=|W|=\aleph={V('1')}$, the tick; every quantity starts as one", ONE, ALPHA)
+    # the pair and its shares
+    e(1, PAIR_ROW, r"$\chi=\pm a$, a root and its opposite: two sides, their shares $\alpha+\omega=1$", SHARES, ALPHA)
+    e(8, PAIR_ROW, r"the day's two sides on each root: $\alpha=E_o/B$, $\omega=E_e/B$, $B=E_e+E_o$", SHARES)
+    # the turn and its order
+    e(1, "the turn", r"$s_ax=x-(x,a)\,a$: $s_aa=-a$, $s_a^2=1$", COX)
+    e(2, "the turn", r"two unlinked turns commute: $(s_as_b)^2=1$", PAIRS)
+    e(3, "the turn", rf"two linked turns: $(s_as_b)^3=1$, $\cos\frac{{2\pi}}3=-{V(r'\frac12')}$, the first fraction",
+      PAIRS, CLOCKS)
+    e(9, "the turn", r"$s_0$ about $\delta$: $|W|=\infty$, turns without end", ROOTS)
+    # the clocks: the Coxeter element w and its characteristic polynomial
+    e(1, "the clocks", rf"$w=s_1\cdots s_n$; here $w=s$, $\det(x-w)={_clocks(1)}$: the prime two", COX, BORN)
+    e(3, "the clocks", rf"$\det(x-w)={_clocks(3)}$: the prime three; from here "
+                       r"$(x-1)P_n=x^{n-2}(x^3-x-1)+x^3+x^2-1$", COX, BORN)
+    e(4, "the clocks", rf"$\det(x-w)={_clocks(4)}$: the prime five, a five-fold turn", COX, BORN)
+    e(9, "the clocks", rf"a shear, $\det(x-w)=(x-1)^2{_clocks(9)}$: the waves, steady and three carriers; "
+                       r"$E=b_1+15b_2+10b_3+6b_5$", COX, WAVES)
+    for n in EXTENDED:
+        tail = {10: ", Lehmer's", 16: r"; $\lambda_n\to$ the root of $x^3=x+1$"}.get(n, "")
+        e(n, "the clocks", rf"a stretch: ${V(rf'\lambda_{{{n}}}')}={S.stretch_exact(n):.5f}$" + tail, COX)
+    # the roots and their form
+    e(1, "the roots and the form", rf"$A_1$: $(a,a)=\det={V('2')}$", FORM, WEYL)
+    e(3, "the roots and the form", r"$\det=9-n$ from here: the diagram a T", DET9)
+    e(8, "the roots and the form", rf"$|\Phi|={V('240')}$, one orbit: every root a turned $\chi$; $\det=1$, even",
+      WEYL, FORM)
+    e(9, "the roots and the form", r"$\det=0$: the null root $\delta=\theta+a_9$, $\delta^2=0$", FORM, ROOTS)
+    e(10, "the roots and the form", rf"$\det=-1$; $(2\delta+a_{{10}})^2={V('-2')}$", FORM, ROOTS)
+    # what the shares make: the speed, the clock, the ruler, the mass
+    e(1, U_ROW, r"$u=\omega-\alpha$; the chronon at rest: $\alpha=\omega$", SHARES)
+    e(8, U_ROW, r"$u=p/E$: $|u|<1$ on every root, light is no single holon's", HOLON)
+    e(9, U_ROW, rf"$u=\sin\theta=\tanh y$; light at $\theta={V(r'\frac\pi2')}$", VIEWS, PROJ, TRANS)
+    e(12, U_ROW, r"light: one link a step, $|u|=1$; parity keeps time and turns momentum over", PARITY)
+    e(1, N_ROW, r"$N=\alpha/\omega$", SHARES)
+    e(8, N_ROW, r"$N=E_o/E_e$ on each root", SIDES)
+    e(9, N_ROW, r"$N=e^{-2y}$; the temperature $1/T=\ln N$", SIDES, VIEWS)
+    e(1, PSI_ROW, r"$\psi=2\omega$", SHARES)
+    e(9, PSI_ROW, r"$\psi^2=(2\omega)^2$; light at $N/\psi^2$", SCHWARZSCHILD, VIEWS)
+    e(1, "mass", r"$4\alpha\omega=1-u^2$", SHARES)
+    e(8, "mass", rf"$E=E_e+E_o$, $p=E_e-E_o$, $m^2=E^2-p^2=4E_eE_o$; the fastest root: $u={V(r'\frac13')}$, "
+                 rf"$\alpha\omega={V(r'\frac29')}$", SHARES, HOLON)
+    e(9, "mass", rf"$m^2=B^2(1-u^2)$; three masses on one phase: Koide's $Q={V(r'\frac23')}$", SEESAW_PROJ, KOIDE)
+    e(12, "mass", r"$m^2=(\sum c)^2-|c|^2$: a body is two lights back to back", BACK_TO_BACK)
+    # phi and the numbers of the clocks
+    e(4, PHI_ROW, rf"$2\cos\frac\pi5={V(r'\varphi')}$, the diagram's largest eigenvalue; $2\varphi-1={V(r'\sqrt5')}$",
+      DIAGRAM, SQRT)
+    e(5, PHI_ROW, rf"clock eight: $\zeta_8^2={V('i')}$, $2\cos\frac\pi4={V(r'\sqrt2')}$", SQRT, CLOCKS)
+    e(7, PHI_ROW, rf"clock eighteen: $[\mathbb{{Q}}(2\cos\frac\pi9):\mathbb{{Q}}]={V('3')}$, the first cubic", CLOCKS)
+    # the hour and the year, the day
+    e(4, "the hour and the year", rf"$\gimel=|\Phi^+(A_4)|={V('10')}$, $\beth=|W(A_4)|=5!={V('120')}$", ALPHA, BORN)
+    e(8, "the hour and the year", r"$\beth=|\Phi^+(E_8)|=4\daleth$, $\gimel=\daleth/3$", ALPHA)
+    e(9, "the hour and the year", r"the null root: $\sum\delta_i=\daleth$, $\sum\delta_i^2=\beth$, a frame of four days",
+      ALPHA, FRAME)
+    e(8, "the day", rf"$\daleth=h(E_8)=2\cdot3\cdot5={V('30')}$, one clock $\Phi_\daleth$; the tick $W^\daleth=1$ in "
+                    r"all $2^8$ orders", ALPHA, BORN, TICK)
+    e(9, "the day", r"a window of $k$ ticks reads $E_k=m\daleth/k$: $E_\gimel=3E_\daleth$", LAWS)
+    e(12, "the day", rf"the walk's scale $\kappa=m/\daleth$, its unit $\sqrt{{3\daleth/2}}/m={V(r'3\sqrt5')}/m$", LAWS)
+    # what the holon counts with the day
+    e(8, "the bits", r"one bit a tick: eight ticks tell a chronon from every root; $W=\binom BQ$ ways, most at $Q=B/2$",
+      BITS, DICTIONARY)
+    e(9, "the bits", r"a horizon holds $S=A/4$: $\rho\to M^2/4\rho$ meets itself at $R=2M$", HORIZON)
+    e(8, "charge", rf"a family: anomalies cancel, $\mathrm{{Tr}}\,T_3^2/\mathrm{{Tr}}\,Q^2={V(r'\frac38')}$", FAMILY)
+    e(9, "charge", rf"the weak angle $\sin^2\theta_W=\alpha\omega={V(r'\frac{15}{64}')}$ at the hinge", FINE)
+    e(8, "couplings", r"$\alpha_{em}=1/\beth$ at rest, $\alpha_W=1/\daleth$, $\alpha_s=1/\gimel$", LAWS)
+    e(9, "couplings", rf"$\alpha_{{em}}=(1-u^2)/\beth={V(r'\frac1{128}')}$ at the hinge $u=-{V(r'\frac14')}$; "
+                      r"$\alpha_G=\alpha_{em}2^{-\beth}$, put in$^\dagger$", LAWS, FINE, HALVED)
+    e(8, "two holons", r"one clock again after $\mathrm{lcm}(n_a,n_b)\mid\daleth$ ticks; a push "
+                       r"$E_a\Delta u_a=-E_b\Delta u_b$; a pair $m^2=m_a^2+m_b^2+4(E_e^aE_o^b+E_o^aE_e^b)$",
+      TWO_CLOCKS, PUSH, PAIR)
+    e(8, "gravity", r"its charge is $E=E_e+E_o$: rank two, even, $E(a)=E(-a)$", PULL)
+    e(9, "gravity", r"$\alpha/\omega=N$, $N^2=1-2M/R$: Schwarzschild; far out the pull $M/\rho^2$, Newton", SCHWARZSCHILD)
+    e(12, "gravity", rf"the exchange on four null links, $\epsilon_2={V(r'-\frac98')}<0$: every pair attracts", PULL)
+    # space-time beside the holon
+    e(10, "space-time", r"beside $E_8$: signature $(n-9,1)$, one time", FORM)
+    e(12, "space-time", r"$(3,1)$, spanned by four null links; the lens: depth $y=k\ln\lambda_{12}$ after $k$ turns", E12)
+    e(16, "space-time", r"eight null links; seven turns, $e_i^2=-1$, anticommuting", TURNS)
+    order = {c: i for i, (c, _) in enumerate(CONCEPTS)}
+    return tuple(sorted(out, key=lambda x: (order[x[1]], x[0])))
 
 
-# ---- the marked numbers -------------------------------------------------------------------------------------------
+# ---- the numbers --------------------------------------------------------------------------------------------------
 
 def _close(t: str, i: int) -> int:
     """the index after the brace group that opens at t[i]"""
@@ -264,29 +221,37 @@ def _close(t: str, i: int) -> int:
     raise ValueError(f"unbalanced: {t}")
 
 
-def _marks(tex: str) -> list[tuple[str, str, str]]:
-    """(role, inner LaTeX, what stands just before the mark: '\\pm', '-' or '') for every \\born and \\again"""
+
+
+def values(tex: str) -> list[str]:
+    """the LaTeX of every number an entry shows (\\val{...})"""
     out = []
-    for m in re.finditer(r"\\(born|again)\{", tex):
-        end = _close(tex, m.end() - 1)
-        before = tex[:m.start()]
-        sign = r"\pm" if before.endswith(r"\pm") else ("-" if before.endswith("-") else "")
-        out.append((m.group(1), tex[m.end():end - 1], sign))
+    for m in re.finditer(r"\\val\{", tex):
+        out.append(tex[m.end():_close(tex, m.end() - 1) - 1])
     return out
 
 
-def marked(tex: str) -> list[tuple[str, str]]:
-    """(role, LaTeX) of the numbers an entry shows: role 'born' (shown first here) or 'again'"""
-    return [(r, t) for r, t, _ in _marks(tex)]
+_NUM = r"\{?\s*(?:-|\\pm)?\s*(?:\d+(?:\.\d+)?|\\frac\s*(?:\{[^{}]*\}|\d)\s*(?:\{[^{}]*\}|\d)|\\sqrt\s*(?:\{[^{}]*\}|\d))\s*\}?"
+_RELATION = re.compile(r"=|\\mid|<|>|\\le|\\ge|\\to|\\ne|\\approx")
 
 
-def values_with_signs(tex: str) -> set:
-    """the values an entry shows, with the sign or the plus-minus written before each mark"""
-    out = set()
-    for _, t, sign in _marks(tex):
-        v = value(t)
-        out |= {v, -v} if sign == r"\pm" else {-v if sign == "-" else v}
-    return out
+def value_list(tex: str) -> bool:
+    """three or more numbers separated by commas: a list of values"""
+    t = tex.replace(r"\val", "")
+    return re.search(rf"(?:{_NUM}\s*,\s*){{2,}}{_NUM}", t) is not None
+
+
+def loose_numerals(tex: str) -> int:
+    """the numerals of an entry outside its formulas (a piece of mathematics with a relation); a storey's name E_n is
+    a name, not a numeral"""
+    t = re.sub(r"E_\{?\d+\}?", "E", tex.replace(r"\val", ""))
+    parts = t.split("$")
+    n = 0
+    for i, p in enumerate(parts):
+        if i % 2 == 1 and _RELATION.search(p):
+            continue
+        n += len(re.findall(r"\d+(?:\.\d+)?", p))
+    return n
 
 
 def _arg(t: str, i: int) -> tuple[str, int]:
@@ -459,67 +424,80 @@ def left_off() -> dict[str, list[tuple[str, int, list[tuple[str, str]]]]]:
             "built by no storey": by_row([x for x in a.out_of_order if x.birth is None])}
 
 
-# ---- the page -----------------------------------------------------------------------------------------------------
+
+
+# ---- the pages ----------------------------------------------------------------------------------------------------
 
 
 def _visible(tex: str) -> int:
-    return len(re.sub(r"\\(?:born|again)|\\[A-Za-z]+|[{}$^_]", "", tex))
+    return len(re.sub(r"\\val|\\[A-Za-z]+|[{}$^_]", "", tex))
 
 
-LABEL_CM, TEXT_CM, MIN_CM = 2.7, 41.0, 1.9        # the label column; what A3 landscape leaves for the storeys
+LABEL_CM, TEXT_CM, MIN_CM, EMPTY_CM = 3.4, 37.5, 2.6, 1.2   # the label column; what A3 landscape leaves for the storeys
 
 
-def _widths(es) -> dict[int, float]:
-    """each storey's column width: a share of the page by the amount of text it holds (to the power 0.45), at least
-    MIN_CM, summing to TEXT_CM"""
-    amount = {n: sum(_visible(e[3]) for e in es if e[0] == n) ** 0.45 for n in STOREYS}
+def _widths(es, storeys) -> dict[int, float]:
+    """each storey's column width: a share of the page by the amount of text it holds (to the power 0.5), at least
+    MIN_CM, summing to TEXT_CM; a storey with nothing new on these rows gets EMPTY_CM"""
+    amount = {n: sum(_visible(e[2]) for e in es if e[0] == n) ** 0.5 for n in storeys}
+
+    def width(c: float, a: float) -> float:
+        return max(MIN_CM, c * a) if a else EMPTY_CM
     lo, hi = 0.0, 10.0
     for _ in range(60):
         c = (lo + hi) / 2
-        lo, hi = (c, hi) if sum(max(MIN_CM, c * a) for a in amount.values()) < TEXT_CM else (lo, c)
-    return {n: max(MIN_CM, lo * a) for n, a in amount.items()}
+        lo, hi = (c, hi) if sum(width(c, a) for a in amount.values()) < TEXT_CM else (lo, c)
+    return {n: width(lo, a) for n, a in amount.items()}
+
+
+def _table(storeys: tuple[int, ...]) -> list[str]:
+    """one part of the sheet: the concepts with an entry on these storeys, in the order they are built"""
+    es = [e for e in entries() if e[0] in storeys]
+    width = {n: f"{w:.2f}cm" for n, w in _widths(es, storeys).items()}
+    spec = (rf">{{\bfseries\raggedright\arraybackslash}}p{{{LABEL_CM}cm}}|"
+            + "|".join(rf">{{\raggedright\arraybackslash}}p{{{width[n]}}}" for n in storeys))
+    top = " & ".join(rf"$\boldsymbol{{E_{{{n}}}}}$" + (rf"\newline{{\itshape {NAMES[n]}}}" if n in NAMES else "")
+                     for n in storeys)
+    out = [r"\begin{adjustbox}{max width=\linewidth,max totalheight=0.86\textheight,center}",
+           r"\begin{tabular}{" + spec + "}", r"\rowcolor{band} & " + top + r"\\ \hline\hline"]
+    for concept, birth in CONCEPTS:
+        row = {e[0]: e[2] for e in es if e[1] == concept}
+        if not row:
+            continue
+        cells = [(r"\cellcolor{birth}" if n == birth else "") + row.get(n, "") for n in storeys]
+        out.append(concept + " & " + " & ".join(cells) + r"\\ \hline")
+    return out + [r"\end{tabular}", r"\end{adjustbox}"]
 
 
 def render() -> str:
-    """the machine sheet: a standalone LaTeX document, one A3 landscape page"""
-    es = entries()
+    """the machine sheet: a standalone LaTeX document, the core E0..E9 on one A3 landscape page, the extended storeys
+    E10..E16 on a second"""
     head = [r"\documentclass{article}",
-            r"\usepackage[a3paper,landscape,margin=0.8cm]{geometry}",
+            r"\usepackage[a3paper,landscape,margin=1cm]{geometry}",
             r"\usepackage{amsmath,amssymb,array,xcolor,colortbl,adjustbox}",
-            r"\definecolor{band}{rgb}{0.93,0.95,1}\definecolor{val}{rgb}{0.1,0.3,0.6}",
-            r"\newcommand{\born}[1]{{\color{val}#1}}\newcommand{\again}[1]{#1}",
-            r"\renewcommand{\arraystretch}{1.3}\setlength{\extrarowheight}{1.5pt}\setlength{\tabcolsep}{2.5pt}",
-            r"\pagestyle{empty}\begin{document}\footnotesize\noindent"]
-    width = {n: f"{w:.2f}cm" for n, w in _widths(es).items()}
-    spec = rf">{{\bfseries\raggedright\arraybackslash}}p{{{LABEL_CM}cm}}|" + "|".join(rf">{{\raggedright\arraybackslash}}p{{{width[n]}}}"
-                                                          for n in STOREYS)
-    top = " & ".join(rf"$\boldsymbol{{E_{{{n}}}}}$\newline{{\scriptsize\itshape {NAMES.get(n, '')}}}" for n in STOREYS)
-    out = [r"{\Large\bfseries The machine sheet}\quad the storeys $E_0$ to $E_{16}$; $c=\hbar=G=k_B=1$: every "
-           r"entry a pure number. Each thing stands once, at the storey that first builds it from whole numbers and "
-           r"reflections, the storeys below counting as parts.\par\medskip",
-           r"\begin{adjustbox}{max width=\linewidth,max totalheight=0.9\textheight,center}",
-           r"\begin{tabular}{" + spec + "}", " & " + top + r"\\ \hline\hline"]
-    for g in GROUPS:
-        out.append(rf"\multicolumn{{{len(STOREYS) + 1}}}{{l}}{{\cellcolor{{band}}\itshape {g}}}\\ \hline")
-        labels = list(dict.fromkeys(e[2] for e in es if e[1] == g))
-        for lab in labels:
-            row = {e[0]: e[3] for e in es if e[1] == g and e[2] == lab}
-            out.append(lab + " & " + " & ".join(row.get(n, "") for n in STOREYS) + r"\\ \hline")
-    out += [r"\end{tabular}", r"\end{adjustbox}", r"\par\medskip\scriptsize"]
-    out.append(r"{\color{val}Blue}: a number shown for the first time on the sheet; black: one shown at a lower storey, "
-               r"back. $^\dagger$ put in. Every entry points at a test of the suite (\texttt{physics.machine\_sheet}).")
+            r"\definecolor{band}{rgb}{0.93,0.95,1}\definecolor{birth}{rgb}{0.97,0.97,0.9}"
+            r"\definecolor{num}{rgb}{0.1,0.3,0.6}",
+            r"\newcommand{\val}[1]{{\color{num}#1}}",
+            r"\renewcommand{\arraystretch}{1.5}\setlength{\extrarowheight}{2pt}\setlength{\tabcolsep}{4pt}",
+            r"\pagestyle{empty}\begin{document}\small\noindent"]
     off = left_off()
-    na = off["no anchor"]
-    shown = {key(t) for e in es for _, t in marked(e[3])}
-    here = sum(1 for _, _, v in na for t, _ in v if key(t) in shown)
-    out.append(r"\par\smallskip\textbf{Off the sheet.} The big sheet's numbers with no anchor in their storey, "
-               rf"{sum(n for _, n, _ in na)} in all, by row: "
-               + "; ".join(rf"{lab} {n}" for lab, n, _ in na)
-               + rf". Of these values {here} stand on this sheet once, at the storey that first builds them.")
-    nb = off["built by no storey"]
-    if nb:
-        out.append(rf" Built by no storey up to $E_{{16}}$, {sum(n for _, n, _ in nb)}: "
-                   + "; ".join(lab + " (" + ", ".join(rf"${t}$ at {c}" for t, c in v) + ")" for lab, n, v in nb) + ".")
-    out.append(rf" Only a function behind them, no test, {len(NO_TEST)}: "
-               + "; ".join(rf"{lab} at $E_{{{n}}}$" for n, lab, _, _ in NO_TEST) + ".")
-    return "\n".join(head + out + [r"\end{document}"]) + "\n"
+    na, nb = off["no anchor"], off["built by no storey"]
+    core = [r"{\Large\bfseries The machine sheet}\quad the core, $E_0$ to $E_9$. $c=\hbar=G=k_B=1$: every entry a pure "
+            r"number. A row is a concept, in the order they are built; it stands first, shaded, at the storey that "
+            r"builds it, as a formula; a storey above shows only what changes there.\par\medskip"]
+    core += _table(CORE)
+    core += [r"\par\medskip\footnotesize",
+             r"{\color{num}Blue}: a number, the output of the law it stands in, shown once on the sheet, at or above the "
+             r"storey that first builds it. $^\dagger$ put in. Every entry points at tests of the suite "
+             r"(\texttt{physics.machine\_sheet}); the extended storeys $E_{10}$ to $E_{16}$ are on the next page.",
+             r"\par\smallskip\textbf{Off the sheet.} Lists of values (the holon's fractions over its roots, the root "
+             r"counts and group orders storey by storey, the numbers listed by birth in run 2559); the big sheet's "
+             rf"{sum(n for _, n, _ in na)} numbers with no anchor in their storey; "
+             + ", ".join(sorted({rf"${t}$" for _, _, v in nb for t, _ in v}))
+             + rf", built by no storey up to $E_{{16}}$ ({sum(n for _, n, _ in nb)} cells); with only a function "
+             r"behind them, no test: " + "; ".join(rf"{lab} ($E_{{{n}}}$)" for n, lab, _, _ in NO_TEST) + "."]
+    ext = [r"\clearpage\noindent",
+           r"{\Large\bfseries The machine sheet}\quad the extended storeys, $E_{10}$ to $E_{16}$: the concepts that "
+           r"change there. $c=\hbar=G=k_B=1$.\par\medskip"]
+    ext += _table(EXTENDED)
+    return "\n".join(head + core + ext + [r"\end{document}"]) + "\n"

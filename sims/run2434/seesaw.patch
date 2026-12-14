@@ -1,0 +1,152 @@
+diff --git a/src/python/physics/bus.py b/src/python/physics/bus.py
+index 50b12123..7f300ab6 100644
+--- a/src/python/physics/bus.py
++++ b/src/python/physics/bus.py
+@@ -8,7 +8,8 @@ what its receiver may read. The bus is clocked: one frame a tick, everything at
+     MeetFrame   modem -> machine    tick t: the chronons the modem found at one place after the tick
+     BondFrame   modem -> machine    tick t: units sharing a block, each its chronon ids; the machine answers which
+                                     pairs are bonded (summed roots add to a root or to zero; run 2432)
+-    EventFrame  machine -> modem    tick t: what that meeting did (annihilate, fuse), by ids; no root crosses
++    NearFrame   modem -> machine    tick t: the chronons of two places within one block (run 2434)
++    EventFrame  machine -> modem    tick t: what that meeting did (annihilate, fuse, seesaw), by ids; no root crosses
+ 
+ Places are a projection folded from TickFrames (modem.places): space is the modem's read model of the machine's log.
+ """
+@@ -35,9 +36,16 @@ class BondFrame:
+     units: tuple[tuple[int, ...], ...]         # each unit's living chronon ids
+ 
+ 
++@dataclass(frozen=True)
++class NearFrame:
++    t: int
++    here: tuple[int, ...]                      # living chronons of one place
++    there: tuple[int, ...]                     # living chronons of another place in the same block
++
++
+ @dataclass(frozen=True)
+ class EventFrame:
+     t: int
+-    kind: str                                  # 'annihilate' or 'fuse'
++    kind: str                                  # 'annihilate', 'fuse' or 'seesaw'
+     ids: tuple[int, ...]
+     died: tuple[int, ...]                      # the ids that ended at it
+diff --git a/src/python/physics/machine/world.py b/src/python/physics/machine/world.py
+index bb8e02aa..f0438609 100644
+--- a/src/python/physics/machine/world.py
++++ b/src/python/physics/machine/world.py
+@@ -35,7 +35,7 @@ from typing import Sequence
+ import numpy as np
+ 
+ from physics import e8
+-from physics.bus import BondFrame, EventFrame, MeetFrame, TickFrame
++from physics.bus import BondFrame, EventFrame, MeetFrame, NearFrame, TickFrame
+ from physics.e8 import Root
+ from physics.machine import tick
+ 
+@@ -127,6 +127,30 @@ class World:
+         assert frame.t == self.t
+         return self._meet_two([self.chronons[i] for i in frame.ids if self.chronons[i].died is None])
+ 
++    def seesaw(self, frame: NearFrame, clocks_only: bool = False) -> EventFrame | None:
++        """Two places in one block, handed in by the modem (run 2434): if the difference of their summed roots
++        r = S_here - S_there is a root (with `clocks_only`, one of the 28 roots of the tick's clocks: W, gluons, ring),
++        a chronon a here with <a, r> = 1 and one b there with <b, r> = -1 (the lowest ids) become a - r and b + r: the
++        two places trade their sums, the root r crossing. Returns what it did, by ids, or None."""
++        from physics.machine import plate
++        assert frame.t == self.t
++        here = [self.chronons[i] for i in frame.here if self.chronons[i].died is None]
++        there = [self.chronons[i] for i in frame.there if self.chronons[i].died is None]
++        if not here or not there:
++            return None
++        r = Root(int(v) for v in (sum((np.array(c.root, dtype=np.int64) for c in here), np.zeros(8, dtype=np.int64))
++                                  - sum((np.array(c.root, dtype=np.int64) for c in there), np.zeros(8, dtype=np.int64))))
++        i = e8.INDEX.get(r)
++        if i is None or (clocks_only and int(plate.PURE[i]) == 0):
++            return None
++        a = next((c for c in here if c.root @ r == 1), None)
++        b = next((c for c in there if c.root @ r == -1), None)
++        if a is None or b is None:
++            return None
++        self.events.append((self.t, "seesaw", (a.id, b.id), (a.root, b.root)))
++        a.root, b.root = a.root - r, b.root + r
++        return EventFrame(self.t, "seesaw", (a.id, b.id), ())
++
+     def bonds(self, frame: BondFrame) -> tuple[tuple[int, int], ...]:
+         """Which pairs of the units handed in are bonded (run 2432): their summed roots add to a root of E8 or to zero,
+         E8's own connection (the fuse meeting's <a, b> = -1 read as a bond). Answers by the units' indices."""
+@@ -169,7 +193,8 @@ class World:
+             for s in range(t0, t0 + n):
+                 k = s - c.born
+                 row.append(c.log[k] if 0 <= k < len(c.log) else None)
+-            turned = tuple(t for t, kind, ids, _ in self.events if kind == "fuse" and ids[0] == c.id)
++            turned = tuple(t for t, kind, ids, _ in self.events
++                           if (kind == "fuse" and ids[0] == c.id) or (kind == "seesaw" and c.id in ids))
+             out[c.id] = {"tag": c.tag, "born": c.born, "died": c.died, "turned": turned, "bits": tuple(row)}
+         return out
+ 
+diff --git a/src/python/physics/modem/places.py b/src/python/physics/modem/places.py
+index ae4f109f..3c27c846 100644
+--- a/src/python/physics/modem/places.py
++++ b/src/python/physics/modem/places.py
+@@ -34,7 +34,7 @@ from __future__ import annotations
+ from dataclasses import dataclass, field
+ from typing import Sequence
+ 
+-from physics.bus import BondFrame, MeetFrame
++from physics.bus import BondFrame, MeetFrame, NearFrame
+ from physics.machine.world import World
+ 
+ 
+@@ -59,6 +59,7 @@ class Places:
+     home: dict[int, int] = field(default_factory=dict)           # chronon id -> the place it was added at
+     blocks: str | None = None                                    # None, 'overlap' or 'tiling' (run 2431)
+     level: int = 1                                               # K: blocks of side 2^K
++    seesaw: str | None = None                                    # None, 'any' or 'clock' (run 2434)
+ 
+     @property
+     def t(self) -> int:
+@@ -120,6 +121,8 @@ class Places:
+                     died += ev.died
+             for i in died:
+                 self.ended[i] = self.t
++            if self.seesaw:
++                self._seesaw()
+             self.history.append((moves, merges, died))
+ 
+     def unstep(self, n: int = 1) -> None:
+@@ -136,6 +139,22 @@ class Places:
+                 p.c[j] -= g
+                 p.path.pop()
+ 
++    def _seesaw(self) -> None:
++        """Two live places within one level-K block are handed to the machine, which may rock them: they trade their
++        summed roots, the difference crossing (run 2434). A place rocks at most once a tick."""
++        live = sorted(self.live, key=lambda p: p.id)
++        side = 1 << self.level
++        rocked: set[int] = set()
++        for x in range(len(live)):
++            for y in range(x + 1, len(live)):
++                p, q = live[x], live[y]
++                if p.id in rocked or q.id in rocked or max(abs(a - b) for a, b in zip(p.c, q.c)) > side - 1:
++                    continue
++                ev = self.world.seesaw(NearFrame(self.t, tuple(self.alive(p)), tuple(self.alive(q))),
++                                       clocks_only=self.seesaw == "clock")
++                if ev is not None:
++                    rocked.update((p.id, q.id))
++
+     def offset(self, k: int, t: int | None = None) -> int:
+         """The offset of the level-k tiling at tick t (now by default): 2^(k-1) ((t >> (k-1)) mod 2); 0 at level 0."""
+         t = self.t if t is None else t
+diff --git a/src/python/physics/tests/modem/test_places.py b/src/python/physics/tests/modem/test_places.py
+index 75f21dc0..1b3fe5b2 100644
+--- a/src/python/physics/tests/modem/test_places.py
++++ b/src/python/physics/tests/modem/test_places.py
+@@ -155,7 +155,7 @@ def test_places_read_the_world_only_through_the_bus() -> None:
+     tree = ast.parse(inspect.getsource(PL))
+     used = {n.attr for n in ast.walk(tree) if isinstance(n, ast.Attribute)
+             and isinstance(n.value, ast.Attribute) and n.value.attr == "world"}
+-    assert used == {"add", "tick", "meet", "bonds", "unstep", "t"}, used
++    assert used == {"add", "tick", "meet", "bonds", "seesaw", "unstep", "t"}, used
+ 
+ 
+ def main() -> int:

@@ -876,7 +876,7 @@ def _visible(latex: str) -> int:
     return len(re.sub(r"\\[A-Za-z]+|[{}$^_]", "", latex))
 
 
-# Cells delivered by sub-agents and Gemini (14 Dec): checked tables in sheets/cells/*.tsv, one line a cell,
+# Cells delivered by the runs (14 Dec): checked tables in sheets/cells/*.tsv, one line a cell,
 # row <TAB> column <TAB> latex <TAB> pointer; '---' is a cell that cannot be. They only fill open cells.
 CELLS_DIR = pathlib.Path(__file__).resolve().parents[3] / "sheets" / "cells"
 

@@ -844,14 +844,14 @@ TICK_LAWS: dict[str, dict] = {
         "einstein": (r"$E=mc^2$", _R("light", "einstein"))},
     r"scale $\kappa$": {
         "screen": (r"$\kappa=mc^2/\daleth$, $u=\sqrt{3\daleth/2}\,\hbar/mc$: $3\sqrt5$", LAWS)},
-    r"$\alpha_{em}$": {
+    r"charge $\alpha_{em}$": {
         "holon": (r"$\alpha_{em}=1/\beth$: $\frac1{120}$", LAWS),
         "projection": (r"$\alpha_{em}=\frac{1-u^2}{\beth}=\frac{\alpha\omega}{\daleth}$: $\frac1{128}$ at $u=-\frac14$", LAWS)},
-    r"$\alpha_W$, $\alpha_s$": {
+    r"weak, strong $\alpha_W$, $\alpha_s$": {
         "holon": (r"$\alpha_W=1/\daleth$, $\alpha_s=3/\daleth=1/\gimel$: $\frac1{30}$, $\frac1{10}$", LAWS)},
-    r"$\alpha_G$": {
+    r"gravity $\alpha_G$": {
         "holon": (r"$\alpha_G=\alpha_{em}2^{-\beth}$: $2^{-127}$ (put in)", LAWS)},
-    r"$N\alpha_G^2$": {
+    r"universe $N\alpha_G^2$": {
         "E5": (r"$|W|=16\beth$: $1920$", LAWS),
         "einstein": (r"$N\alpha_G^2=16\beth$: $1920$ (put in)", LAWS)},
 }
@@ -893,7 +893,7 @@ def _load_cells() -> dict[tuple[str, str], tuple[str, str]]:
 
 
 # rows renamed on 14 Dec (the quantity's name, not its formula); tables written before keep landing
-RENAMED = {r"$u=\omega-\alpha$": r"speed $u$", r"$N=\alpha/\omega$": r"clock $N$", r"$4\alpha\omega=1-u^2$": r"mass $4\alpha\omega$", r"$1/T=\ln(\alpha/\omega)$": r"temperature $1/T$", r"$\psi=2\omega$": r"ruler $\psi$", r"$\chi$: $B=E_e+E_o$": r"chronon $\chi$", r"$E_k=mc^2\daleth/k$": r"energy $E_k$", r"$\kappa=mc^2/\daleth$": r"scale $\kappa$", r"$\alpha_{em}=(1-u^2)/\beth$": r"$\alpha_{em}$", r"$\alpha_W=1/\daleth$, $\alpha_s=1/\gimel$": r"$\alpha_W$, $\alpha_s$", r"$\alpha_G=\alpha_{em}2^{-\beth}$": r"$\alpha_G$", r"$N\alpha_G^2=16\beth$": r"$N\alpha_G^2$"}
+RENAMED = {r"$u=\omega-\alpha$": r"speed $u$", r"$N=\alpha/\omega$": r"clock $N$", r"$4\alpha\omega=1-u^2$": r"mass $4\alpha\omega$", r"$1/T=\ln(\alpha/\omega)$": r"temperature $1/T$", r"$\psi=2\omega$": r"ruler $\psi$", r"$\chi$: $B=E_e+E_o$": r"chronon $\chi$", r"$E_k=mc^2\daleth/k$": r"energy $E_k$", r"$\kappa=mc^2/\daleth$": r"scale $\kappa$", r"$\alpha_{em}=(1-u^2)/\beth$": r"charge $\alpha_{em}$", r"$\alpha_W=1/\daleth$, $\alpha_s=1/\gimel$": r"weak, strong $\alpha_W$, $\alpha_s$", r"$\alpha_G=\alpha_{em}2^{-\beth}$": r"gravity $\alpha_G$", r"$N\alpha_G^2=16\beth$": r"universe $N\alpha_G^2$"}
 EXTRA: dict[tuple[str, str], tuple[str, str]] = {(RENAMED.get(r, r), c): v for (r, c), v in _load_cells().items()}
 
 
@@ -928,6 +928,13 @@ def _big_cell_own(row_name: str, key: str, n: int | None) -> tuple[str, str] | N
     return own or extra
 
 
+# the big sheet's first column: a word for each constants row (the keys stay the A3 pages' symbols)
+BIG_LABEL = {r"$c$": r"light $c$", r"$\hbar$": r"action $\hbar$", r"$k_B$": r"heat $k_B$", r"$G$": r"gravity $G$",
+             r"$\alpha$": r"charge $\alpha$", r"$\sin^2\theta_W$": r"mixing $\sin^2\theta_W$",
+             r"$\alpha_s$": r"strong $\alpha_s$", r"$m_p/m_e$": r"proton $m_p/m_e$",
+             r"$m_\mu/m_e$, $m_\tau/m_\mu$": r"leptons $m_\mu/m_e$, $m_\tau/m_\mu$"}
+
+
 def render_big() -> str:
     head = [r"\documentclass[border=20pt]{standalone}",
             r"\usepackage{amsmath,amssymb,array,xcolor,colortbl}",
@@ -959,7 +966,7 @@ def render_big() -> str:
             for k, _, _ in BIG_COLUMNS:
                 c = cells[name, k]
                 row.append(r"\cellcolor{open}" if c is None else rf"\cell{{{c[0]}}}{{{_pop(k, c[1])}}}")
-            out.append(name + " & " + " & ".join(row) + r"\\ \hline")
+            out.append(BIG_LABEL.get(name, name) + " & " + " & ".join(row) + r"\\ \hline")
     out.append(rf"\multicolumn{{{len(BIG_COLUMNS) + 1}}}{{l}}{{Black: the mathematics. {{\color{{val}}Blue: the constants}}, {{\color{{val}}\bfseries bold}} where one is born or storeys meet; $E_1$ to $E_7$ show only what is born there. "
                r"$^\dagger$ put in. Grey: open. --- cannot be.}\\")
     return "\n".join(head + out + [r"\end{tabular}", r"\end{document}"]) + "\n"

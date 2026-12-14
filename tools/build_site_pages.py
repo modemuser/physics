@@ -108,6 +108,7 @@ def build_index(root: str, site_dir: str) -> None:
     has_holo = os.path.isdir(os.path.join(root, "holodeck"))
     has_nist_sheet = os.path.isfile(os.path.join(root, "sheets", "nist.html"))
     has_questions = os.path.isfile(os.path.join(root, "paper", "questions.tex"))
+    has_method = os.path.isfile(os.path.join(root, "METHOD.md"))
     has_made = os.path.isfile(os.path.join(root, "HOW-IT-WAS-MADE.md"))
 
     read_links = [
@@ -118,6 +119,8 @@ def build_index(root: str, site_dir: str) -> None:
     ]
     if has_questions:
         read_links.append("<a href='questions.html'>Questions</a>")
+    if has_method:
+        read_links.append("<a href='method.html'>Method</a>")
     if has_made:
         read_links.append("<a href='how-it-was-made.html'>How it was made</a>")
     read_links.append("<a href='paper/index.html'>PDFs</a>")

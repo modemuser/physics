@@ -146,6 +146,7 @@ def nav(page):
     items = [('Note', 'note.html', 'paper/note.pdf', 'note'), ('Letter', 'letter.html', 'paper/letter.pdf', 'letter'),
              ('Article', 'article.html', 'paper/article.pdf', 'article'), ('Book', 'book.html', 'paper/book.pdf', 'book')]
     if os.path.exists(root + '/paper/questions.tex'): items.append(('Questions', 'questions.html', 'paper/questions.pdf', 'questions'))
+    if os.path.exists(root + '/METHOD.md'): items.append(('Method', 'method.html', None, 'method'))
     if os.path.exists(root + '/HOW-IT-WAS-MADE.md'): items.append(('How it was made', 'how-it-was-made.html', None, 'made'))
     if HOLO: items.append(('The illustrated article', 'article-illustrated.html', None, 'article-illustrated'))
     # with a version (CI writes paper/version.tex) the PDFs carry their download names (10 Dec):
@@ -285,7 +286,51 @@ $body$
     if page == 'book':
         t = apply_chapter_keys(t)
     t = apply_anchor_aliases(t, page)
+    if page == 'method':
+        t = link_method_checks(t)
     open(f'{SITE}/{out_name}', 'w').write(t)
+
+
+METHOD_CHECK_LINKS = (
+    ('<code>test_config</code>', f'{REPO_URL}/blob/main/src/python/physics/tests/test_config.py'),
+    ('<code>test_numbers</code>', f'{REPO_URL}/blob/main/src/python/physics/tests/test_numbers.py'),
+    ('<code>test_sides</code>', f'{REPO_URL}/blob/main/src/python/physics/tests/test_sides.py'),
+    ('<code>lake build</code>', f'{REPO_URL}/blob/main/lakefile.toml'),
+    ('the axiom check', f'{REPO_URL}/blob/main/tools/check_axioms.py'),
+    ('<code>physics/config.py</code>', f'{REPO_URL}/blob/main/src/python/physics/config.py'),
+    ('<code>physics.codata</code>', f'{REPO_URL}/blob/main/src/python/physics/codata.py'),
+    ('<code>particles.measured</code>', f'{REPO_URL}/blob/main/src/python/physics/particles/measured.py'),
+    ('<code>atoms.measured</code>', f'{REPO_URL}/blob/main/src/python/physics/atoms/measured.py'),
+    ('<code>nuclei.measured</code>', f'{REPO_URL}/blob/main/src/python/physics/nuclei/measured.py'),
+    ('<code>spacetime.measured</code>', f'{REPO_URL}/blob/main/src/python/physics/spacetime/measured.py'),
+    ('<code>particles/pdg_views.py</code>', f'{REPO_URL}/blob/main/src/python/physics/particles/pdg_views.py'),
+    ('the atoms against NIST', f'{REPO_URL}/blob/main/src/python/physics/atoms/valence.py'),
+    ('the nuclear chart against the IAEA', f'{REPO_URL}/blob/main/src/python/physics/nuclei/chart.py'),
+    ('<code>sims/runNNNN/lab_notes.md</code>', f'{REPO_URL}/tree/main/sims'),
+    ('<code>/claims/&lt;ID&gt;.html</code>', 'claims/index.html'),
+)
+
+
+def _replace_outside_links(html_text: str, repls: tuple[tuple[str, str], ...]) -> str:
+    parts = re.split(r'(<a\b[^>]*>.*?</a>)', html_text, flags=re.S)
+    for i in range(0, len(parts), 2):
+        seg = parts[i]
+        for target, url in repls:
+            if target in seg:
+                seg = seg.replace(target, f'<a href="{html.escape(url)}">{target}</a>')
+        parts[i] = seg
+    return ''.join(parts)
+
+
+def link_method_checks(html_text: str) -> str:
+    """Link each named check and source in METHOD.md to its source on GitHub (or site page)."""
+    a = html_text.find('<article class="wb">')
+    end = html_text.find('</article>', a) if a >= 0 else -1
+    if a < 0 or end < 0:
+        return html_text
+    head, body, tail = html_text[:a], html_text[a:end], html_text[end:]
+    body = _replace_outside_links(body, METHOD_CHECK_LINKS)
+    return head + body + tail
 
 
 ANCHOR_ALIASES = {
@@ -511,6 +556,8 @@ if __name__ == '__main__':
         n_ill, n_all = illustrate('article-illustrated.html', 'article-illustrated.html')
     if os.path.exists(root + '/paper/book.tex'): build('book.tex', 'book.html', 'book', 'The Exceptional Universe: the book')
     if os.path.exists(root + '/paper/questions.tex'): build('questions.tex', 'questions.html', 'questions', 'The Exceptional Universe: questions and answers')
+    if os.path.exists(root + '/METHOD.md'): build('METHOD.md', 'method.html', 'method', f'Method — {site_common.SITE_TITLE}')
     if os.path.exists(root + '/HOW-IT-WAS-MADE.md'): build('HOW-IT-WAS-MADE.md', 'how-it-was-made.html', 'made', 'The Exceptional Universe: how this was made')
     print('wrote site/: note.html, letter.html, article.html' + (f', article-illustrated.html ({n_ill} of {n_all} beats on the stage)' if HOLO else '') + (', book.html' if os.path.exists(root + '/paper/book.tex') else '')
-          + (', questions.html' if os.path.exists(root + '/paper/questions.tex') else ''))
+          + (', questions.html' if os.path.exists(root + '/paper/questions.tex') else '')
+          + (', method.html' if os.path.exists(root + '/METHOD.md') else ''))

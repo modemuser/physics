@@ -234,6 +234,7 @@ def check_titles(site_dir: str) -> None:
         "index.html",
         os.path.join("s", "index.html"),
         os.path.join("s", "bell.html"),
+        "method.html",
         os.path.join("status", "index.html"),
         os.path.join("status", "iaea.html"),
         os.path.join("status", "nist.html"),
@@ -316,6 +317,22 @@ def check_nav(site_dir: str) -> None:
     assert "class='gh-ico'" in idx and "class='gh-lbl'" in idx
 
 
+def check_method(site_dir: str) -> None:
+    if not os.path.isfile(os.path.join(ROOT, "METHOD.md")):
+        return
+    txt = open(os.path.join(site_dir, "method.html"), encoding="utf-8").read()
+    assert "href='method.html'" in open(os.path.join(site_dir, "note.html"), encoding="utf-8").read()
+    assert "href='method.html'" in open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
+    for token in ("test_config", "test_numbers", "test_sides", "lake build", "pdg_views.py", "nuclei/chart.py"):
+        assert token in txt, token
+    for kind, rel in re.findall(r"https://github\.com/modemuser/physics/(blob|tree)/main/([^'\"#?]+)", txt):
+        target = os.path.join(ROOT, rel)
+        if kind == "blob":
+            assert os.path.isfile(target), f"method.html broken GitHub blob link: {rel}"
+        else:
+            assert os.path.isdir(target), f"method.html broken GitHub tree link: {rel}"
+
+
 def main() -> int:
     site_dir = os.path.join(ROOT, "site")
     check_sheets(site_dir)
@@ -323,6 +340,7 @@ def main() -> int:
     check_nist(site_dir)
     check_pdg_open_history(site_dir)
     check_titles(site_dir)
+    check_method(site_dir)
     check_front_page(site_dir)
     check_claims_theme(site_dir)
     check_nav(site_dir)

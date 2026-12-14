@@ -13,16 +13,7 @@ from fractions import Fraction
 from typing import Any, Sequence
 
 from physics.e8 import THETA, hub_weight
-
-
-def cartan(n: int) -> list[list[int]]:
-    """Cartan matrix of E_n: E8's diagram for nodes 1..8, then a chain 8-9-10-...-n (n >= 3 as the E_n series)."""
-    edges = [(1, 3), (3, 4), (4, 5), (5, 6), (6, 7), (7, 8), (2, 4)] + [(k, k + 1) for k in range(8, n)]
-    mat = [[2 if i == j else 0 for j in range(n)] for i in range(n)]
-    for a, b in edges:
-        if a <= n and b <= n:
-            mat[a - 1][b - 1] = mat[b - 1][a - 1] = -1
-    return mat
+from physics.e8.en import cartan, coxeter   # the diagram's mathematics, in space-time's numbering
 
 
 def det(M: Sequence[Sequence[int | Fraction]]) -> Fraction:

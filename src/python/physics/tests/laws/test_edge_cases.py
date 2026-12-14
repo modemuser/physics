@@ -13,7 +13,7 @@ import numpy as np
 
 from physics import e8, particles as P
 from physics.e8 import Root
-from physics.machine import loop as Lp, tick, walk_in_e8 as world
+from physics.machine import loop as Lp, tick, world
 from physics.nuclei import measured, seesaws as S
 
 SLOTS = S.all_slots()
@@ -76,17 +76,21 @@ def test_hydrogen_does_not_annihilate() -> None:
 
 def test_an_electron_and_a_positron_annihilate() -> None:
     """Observed: e+ e- -> light. Machine: the positron's root is the proton root (Lbar, charge +1), the electron its
-    opposite; placed head on they annihilate at their first meeting and nothing is left (machine.world)."""
+    opposite; sent to one place they annihilate at their first meeting and nothing is left (machine.world, E12's
+    tick): at tick 1 in 4 of the 10 slots (3, 6, 8, 9, where the first bit is empty); in the others they part."""
     pos = Root(S.proton(SLOTS[0]))
     assert P.particle(pos).name == "Lbar" and P.particle(pos).charge == 1
     assert P.particle(-pos).name == "L" and P.particle(-pos).charge == -1
-    W = tick.tick_matrix()
-    d = 2 * sum(np.linalg.matrix_power(W, s) @ np.array(pos, dtype=np.int64) for s in range(5))
-    w = world.WalkInE8()
-    w.add([pos], tag="e+")
-    w.add([-pos], at=tuple(int(v) for v in d), tag="e-")
-    w.step(Lp.DAY)
-    assert len(w.annihilations) == 1 and w.chronons == []
+    met = []
+    for i, k in enumerate(SLOTS):
+        w = world.World()
+        w.add([Root(S.proton(k))], tag="e+")
+        w.add([-Root(S.proton(k))], tag="e-")
+        w.step(Lp.DAY)
+        if w.events:
+            assert [e[:2] for e in w.events] == [(1, "annihilate")] and w.alive == []
+            met.append(i)
+    assert met == [3, 6, 8, 9]
 
 
 def main() -> int:

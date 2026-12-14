@@ -1,0 +1,105 @@
+"""Which side of the modem each module stands on, and which sides it may read (run 2426).
+
+    math         physics.e8                          the diagrams, roots and lattices; reads nothing of physics
+    machine      physics.machine, physics.particles  E8 ticking, and the names of its roots
+    modem        physics.modem, physics.stack        what stands at E9 between the counted and the measured
+    space-time   physics.spacetime                   the complement at E12; takes the tick through the modem
+    observer     physics.observer                    sees the modem's screen only
+    universe     physics.universe                    holds the machine, the modem and the observers
+    application  everything else                     physics computed on top of the sides (atoms, nuclei, light,
+                                                     quantum, thermo, molecules, pipeline, labels, blanks,
+                                                     particles.masses): may read any side; no side reads it
+
+config is everyone's (the settings and their prices). A side may read the sides in ALLOWED; an application may read
+anything. What still reads the wrong way is listed in DEBTS, each with what it reads and why it is still there: the
+test (tests/test_sides.py) fails on a new wrong-way read and on a debt already paid but still listed.
+"""
+from __future__ import annotations
+
+import ast
+import os
+
+SIDES: dict[str, str] = {
+    "physics.e8": "math",
+    "physics.machine": "machine",
+    "physics.particles": "machine",
+    "physics.particles.masses": "application",       # masses are read through the modem (modem.modulation)
+    "physics.modem": "modem",
+    "physics.stack": "modem",                        # E9's stack of frames is the modem's level
+    "physics.spacetime": "space-time",
+    "physics.observer": "observer",
+    "physics.universe": "universe",
+    "physics.config": "settings",
+}
+
+ALLOWED: dict[str, set[str]] = {
+    "math": {"math"},
+    "machine": {"math", "machine"},
+    "modem": {"math", "machine", "modem", "space-time"},
+    "space-time": {"math", "space-time", "modem"},
+    "observer": {"math", "space-time", "modem", "observer"},
+    "universe": {"math", "machine", "modem", "space-time", "observer"},
+}
+
+DEBTS: dict[tuple[str, str], str] = {
+    ("physics.e8", "physics.particles"): "Root.particle, .name, .charge: a root reads its own label",
+    ("physics.e8", "physics.machine.tick"): "Root.bits: a root reads its own day",
+    ("physics.e8.icosian", "physics.machine.tick"): "clocks_of_five compares the tick with the hub-less turn",
+    ("physics.e8.icosian", "physics.modem.screen"): "phi_matrix uses the screen's projection P5_plus",
+    ("physics.machine.holons", "physics.modem.screen"): "the holon net projects onto the screen's window",
+    ("physics.modem.modem", "physics.nuclei.seesaws"): "the modem names nucleons and leptons by slot through the seesaws",
+}
+
+_HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def side(module: str) -> str:
+    """The side of a module: its longest prefix in SIDES; 'application' if none."""
+    best = ""
+    for p in SIDES:
+        if (module == p or module.startswith(p + ".")) and len(p) > len(best):
+            best = p
+    return SIDES[best] if best else "application"
+
+
+def modules() -> dict[str, str]:
+    """module name -> source path, for every module of the package except the tests."""
+    out = {}
+    for dp, dns, fs in os.walk(_HERE):
+        dns[:] = [d for d in dns if d not in ("tests", "__pycache__")]
+        for f in fs:
+            if f.endswith(".py"):
+                rel = os.path.relpath(os.path.join(dp, f), os.path.dirname(_HERE))[:-3].replace(os.sep, ".")
+                out[rel[:-len(".__init__")] if rel.endswith(".__init__") else rel] = os.path.join(dp, f)
+    return out
+
+
+def reads(path: str) -> set[str]:
+    """The physics modules a source file imports (at any depth: inside functions too)."""
+    out = set()
+    for node in ast.walk(ast.parse(open(path).read())):
+        if isinstance(node, ast.Import):
+            out |= {a.name for a in node.names if a.name.startswith("physics")}
+        elif isinstance(node, ast.ImportFrom) and node.module and node.module.startswith("physics"):
+            for a in node.names:
+                full = f"{node.module}.{a.name}"
+                out.add(full if full.replace(".", os.sep) in _submodule_paths() else node.module)
+    return out
+
+
+def _submodule_paths() -> set[str]:
+    return {m.replace(".", os.sep) for m in modules()}
+
+
+def wrong_way() -> set[tuple[str, str]]:
+    """(module, what it reads) for every read a side may not make (applications and settings unchecked)."""
+    out = set()
+    for m, path in modules().items():
+        s = side(m)
+        if s not in ALLOWED:
+            continue
+        for r in reads(path):
+            t = side(r)
+            if t != "settings" and t not in ALLOWED[s]:
+                out.add((m, r))
+    return out

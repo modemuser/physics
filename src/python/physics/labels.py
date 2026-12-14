@@ -159,6 +159,36 @@ def hour_pair(a: Root) -> tuple[Fraction, Fraction]:
     return _hour_pair(tuple(int(x) for x in a))
 
 
+# ---- colour read off the machine's loop (moved from machine.loop on 14 Dec, run 2426: the machine reads no labels)
+
+def colour(engine: "Any") -> tuple[Fraction, Fraction]:
+    """The engine's total colour, the hour's pair (mu, xi) summed over its roots (physics.labels.hour_pair)."""
+    mu = xi = Fraction(0)
+    for r in engine.roots:
+        a, b = hour_pair(r)
+        mu, xi = mu + a, xi + b
+    return mu, xi
+
+
+def colour_by_window(roots: "Any", ticks: int | None = None) -> dict[str, list[tuple[int, Any]]]:
+    """Run roots through the loop and read their total colour through each of the four windows."""
+    from physics.machine.loop import DAY, HOUR, TICK, YEAR, Loop, Mean, Roots
+    ticks = YEAR if ticks is None else ticks
+    readers = [Mean(name, w, f=colour) for name, w in (("tick", TICK), ("hour", HOUR), ("day", DAY), ("year", YEAR))]
+    loop = Loop(Roots(roots), readers).run(ticks)
+    return {r.name: r.out for r in loop.readers}
+
+
+def plate_colour(plate: Any) -> tuple[Fraction, Fraction]:
+    """The total colour (mu, xi) of the chronons on a plate (machine.plate.Plate; its roots are indices into e8.ROOTS)."""
+    from physics import e8
+    mu = xi = Fraction(0)
+    for i in plate.root:
+        a, b = hour_pair(e8.ROOTS[int(i)])
+        mu, xi = mu + a, xi + b
+    return mu, xi
+
+
 PROTON = RootLabel("proton", seesaws.proton)
 NEUTRON = RootLabel("neutron", seesaws.neutron)
 ELECTRON = RootLabel("electron", seesaws.electron)

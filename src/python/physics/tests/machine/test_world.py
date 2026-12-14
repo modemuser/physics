@@ -1,16 +1,16 @@
-"""The world (machine.world) as a ladder: antimatter, the arrow, then bodies added the way nature adds them (run 2411)."""
+"""The world (machine.world, E12's tick) as a ladder: antimatter, the arrow, then bodies added the way nature adds them.
+Run 2411 on the old world (the walk in E8 on the holon net); rerun on E12's tick on 14 Dec (run 2426), when the old
+world was retired: the numbers below are E12's tick's."""
 from __future__ import annotations
 
 import sys
 from collections import Counter
-from fractions import Fraction as F
-from functools import lru_cache
 
 import numpy as np
 
-from physics import e8, labels as L, particles as P
+from physics import e8, particles as P
 from physics.e8 import Root
-from physics.machine import loop as Lp, tick, walk_in_e8 as world
+from physics.machine import loop as Lp, tick, world
 from physics.nuclei import seesaws as S
 
 ROOTS = [Root(r) for r in e8.ROOTS]
@@ -18,6 +18,7 @@ NAME = {r: P.particle(r).name for r in ROOTS}
 SLOTS = S.all_slots()
 K0 = SLOTS[0]
 REVERSED = tuple(reversed(tick.STANDARD_ORDER))
+MIRROR_LINKS = (1, 0, 3, 2)          # a tick run back visits the links 1, 0, 3, 2, 1, ...: the mirror of 0, 1, 2, 3
 
 
 def triples(which: str) -> tuple[tuple[Root, Root, Root], ...]:
@@ -25,19 +26,27 @@ def triples(which: str) -> tuple[tuple[Root, Root, Root], ...]:
     return S.quark_triples(K0, which)
 
 
+def _mirror(c) -> tuple[int, ...]:
+    return tuple(c[j] for j in MIRROR_LINKS)
+
+
+def _places(w: world.World, tag: str) -> list[tuple[int, ...]]:
+    return [tuple(c.c) for c in w.alive if c.tag == tag]
+
+
 # ---------------------------------------------------------------- rung 0: the arrow
 
 def test_the_world_runs_back_exactly() -> None:
-    """A proton and an electron run a year forward and a year back return to where they started: the step is
-    one-to-one; the loop's direction is only its count of ticks and its readers' records."""
-    w = world.WalkInE8()
+    """A proton (three quarks) and an electron run a year forward and a year back return to where they started: the
+    step is one-to-one; the loop's direction is only its count of ticks and its readers' records."""
+    w = world.World()
     w.add(triples("p")[0], tag="p")
     w.add([S.electron(K0)], tag="e")
-    start = [c.x for c in w.chronons]
+    start = [list(c.c) for c in w.chronons]
     w.step(Lp.YEAR)
-    assert [c.x for c in w.chronons] != start
+    assert [list(c.c) for c in w.chronons] != start
     w.unstep(Lp.YEAR)
-    assert [c.x for c in w.chronons] == start and w.t == 0
+    assert [list(c.c) for c in w.chronons] == start and w.t == 0
 
 
 def test_running_back_is_the_other_hand_running_forward() -> None:
@@ -47,72 +56,78 @@ def test_running_back_is_the_other_hand_running_forward() -> None:
 
 
 def test_backward_is_the_antiparticle_forward_in_the_mirror_hand() -> None:
-    """Run 2411 (CRY-NEW-204), CPT in the machine: on all 240 roots, a chronon run backward for a day walks exactly the
-    holons that its opposite, -W^-1 of its root, walks forward for a day when the tick's reflections act in the reverse
-    order. Time reversal = charge conjugation x the reversed hand. And a day of -a forward moves as a day of a back."""
-    Wr = tick.tick_matrix(REVERSED)
+    """CPT on E12's tick: on all 240 roots, a chronon a run back for a day visits exactly the places that -W a_end
+    visits forward for a day with the reflections in the reverse order and the links mirrored (0 <-> 1, 2 <-> 3).
+    Time reversal = charge conjugation x the reversed hand x the mirrored links. And -a forward lands at minus a's place."""
+    W = tick.tick_matrix()
     for a in ROOTS:
-        b = world.WalkInE8()
+        b = world.World()
         b.add([a])
         b.step(Lp.DAY)
-        x_end, a_end = b.chronons[0].x, b.chronons[0].root
+        c_end, a_end = tuple(b.chronons[0].c), b.chronons[0].root
         back = []
         for _ in range(Lp.DAY):
             b.unstep(1)
-            back.append(b.chronons[0].x)
-        m = world.WalkInE8(order=REVERSED)
-        m.add([-Root(int(v) for v in Wr @ np.array(a_end, dtype=np.int64))], at=x_end)
+            back.append(tuple(b.chronons[0].c))
+        m = world.World(order=REVERSED)
+        m.add([-Root(int(v) for v in W @ np.array(a_end, dtype=np.int64))], at=_mirror(c_end))
         fwd = []
         for _ in range(Lp.DAY):
             m.step(1)
-            fwd.append(m.chronons[0].x)
+            fwd.append(_mirror(m.chronons[0].c))
         assert fwd == back, a
-        f = world.WalkInE8()
+        f = world.World()
         f.add([-a])
         f.step(Lp.DAY)
-        assert f.chronons[0].x == tuple(-v for v in x_end)
+        assert tuple(f.chronons[0].c) == tuple(-v for v in c_end)
 
 
 # ---------------------------------------------------------------- rungs 1 to 4: antimatter
 
 def test_a_chronon_and_its_opposite_annihilate_where_they_meet() -> None:
-    """Placed to meet at tick 7 (the opposite one 2 sum_(s<7) W^s a away), every one of the 240 pairs annihilates at its
-    first meeting: 212 at tick 7, 28 earlier (8 at tick 1, 20 at tick 2). The positron's root is the proton's, Lbar."""
-    W = tick.tick_matrix()
+    """Placed to meet at tick 7 (the opposite one 2 sum_(s<7) g_s n_(s mod 4) away), every one of the 240 pairs
+    annihilates at its first meeting, exactly once: 106 at tick 7, the rest earlier (52, 32, 20, 12, 10, 8 at ticks 6
+    to 1). The positron's root is the proton's, Lbar."""
+    W = world.World()
     first = Counter()
     for a in ROOTS:
-        d = 2 * sum(np.linalg.matrix_power(W, s) @ np.array(a, dtype=np.int64) for s in range(7))
-        w = world.WalkInE8()
+        d = [0, 0, 0, 0]
+        for s in range(7):
+            d[s % 4] += 2 * W.bit(Root(int(v) for v in np.linalg.matrix_power(W.W, s) @ np.array(a, dtype=np.int64)))
+        w = world.World()
         w.add([a], tag="+")
-        w.add([-a], at=tuple(int(v) for v in d), tag="-")
+        w.add([-a], at=tuple(d), tag="-")
         w.step(10)
-        assert len(w.annihilations) == 1 and not w.chronons
-        first[w.annihilations[0][0]] += 1
-    assert first == Counter({7: 212, 2: 20, 1: 8})
+        assert len(w.events) == 1 and not w.alive
+        first[w.events[0][0]] += 1
+    assert first == Counter({7: 106, 6: 52, 5: 32, 4: 20, 3: 12, 2: 10, 1: 8})
     assert NAME[Root(S.proton(K0))] == "Lbar" and P.particle(S.proton(K0)).charge == 1
 
 
 def test_a_proton_and_an_electron_never_annihilate() -> None:
-    """No quark of any of the 90 proton triples is the opposite of any of the ten electrons: hydrogen is stable."""
+    """No quark of any of the 90 proton triples is the opposite of any of the ten electrons: hydrogen never
+    annihilates."""
     assert all(q != -Root(S.electron(k)) for t in triples("p") for q in t for k in SLOTS)
-    w = world.WalkInE8()
+    w = world.World()
     w.add(triples("p")[0], tag="p")
     w.add([S.electron(K0)], tag="e")
     w.step(2 * Lp.YEAR)
-    assert w.annihilations == []
+    assert w.events == []
 
 
-def test_a_proton_and_an_antiproton_on_one_holon() -> None:
-    """Of the 8100 pairs of a proton triple and an antiproton triple, 90 annihilate whole (the exact opposites), 1710 lose
-    one pair, 6300 none; never two pairs. What is left keeps its quarks and antiquarks."""
+def test_a_proton_and_an_antiproton_sent_to_one_place() -> None:
+    """Of the 8100 pairs of a proton triple and an antiproton triple sent to one place, over a year: 7719 never meet,
+    362 lose one pair, 19 two; none annihilates whole (six at one place pass, and the quarks part before a pair of
+    opposites stands alone). On the old world 90 annihilated whole at once."""
     count = Counter()
     for t1 in triples("p"):
         for t2 in triples("p"):
-            w = world.WalkInE8()
+            w = world.World()
             w.add(t1, tag="p")
             w.add([-q for q in t2], tag="pbar")
-            count[len(w.annihilations)] += 1
-    assert count == Counter({0: 6300, 1: 1710, 3: 90})
+            w.step(Lp.YEAR)
+            count[len(w.events)] += 1
+    assert count == Counter({0: 7719, 1: 362, 2: 19})
 
 
 def test_the_tick_never_turns_a_quark_into_a_lepton() -> None:
@@ -124,43 +139,42 @@ def test_the_tick_never_turns_a_quark_into_a_lepton() -> None:
 
 # ---------------------------------------------------------------- rungs 5 and 6: bodies, and antimatter apart
 
-def test_hydrogen_the_electron_leaves_its_proton() -> None:
-    """The first failure on the ladder, as predicted: a Q Q Q proton holds (spread 0), but its electron, on a slot sharing
-    one index (p + e is a ring root), drifts away at a steady speed: separation^2 = 69120 y^2 after y years. The mixed
-    proton itself parts. A binding is missing."""
+def test_hydrogen_flies_apart_and_so_does_the_proton() -> None:
+    """The failure on the ladder, on E12's tick: a Q Q Q proton and its electron (on a slot sharing one index, p + e a
+    ring root) sent to one place part for ever. The proton's quarks split into two places, (-16, 14, -16, 14) y and
+    (14, -16, 14, -16) y after y years; the electron goes to (18, -12, 18, -12) y. No meeting. A binding is missing
+    (on the old world the proton held and only the electron left)."""
     k_h = next(k for k in SLOTS if len(k & K0) == 1)
     assert NAME[Root(S.proton(K0)) + Root(S.electron(k_h))] == "ring"
     qqq = [t for t in triples("p") if all(NAME[q] == "Q" for q in t)]
     assert len(qqq) == 18
-    w = world.WalkInE8()
+    w = world.World()
     w.add(qqq[0], tag="p")
     w.add([S.electron(k_h)], tag="e")
-    for y in range(1, 3):
+    for y in range(1, 4):
         w.step(Lp.YEAR)
-        assert w.spread("p") == 0 and w.separation("p", "e") == 69120 * y * y
+        assert set(_places(w, "p")) == {(-16 * y, 14 * y, -16 * y, 14 * y), (14 * y, -16 * y, 14 * y, -16 * y)}
+        assert _places(w, "e") == [(18 * y, -12 * y, 18 * y, -12 * y)]
+    assert w.events == []
 
 
-def test_antimatter_started_apart_seldom_meets() -> None:
-    """A proton triple and its exact antiproton, two edges apart: in 77 of 1800 placements (30 triples x 60 offsets, four
-    years) one pair meets and annihilates, never more; a chronon and its opposite: 176 of 14400. They drift apart by
-    their opposite hypercharges and meet only when placed head on (CRY-NEW-205). Here the first 10 triples x 20 offsets."""
+def test_antimatter_started_apart_never_meets() -> None:
+    """A proton triple and its exact antiproton sent one step apart (20 offsets of -1, 0, 1 on the links, the first 10
+    triples, four years): no pair ever meets. They drift apart by their opposite hypercharges."""
+    offsets = [o for o in np.ndindex(3, 3, 3, 3) if any(x != 1 for x in o)][:20]
     met = Counter()
     for t in triples("p")[:10]:
-        for d in ROOTS[:20]:
-            w = world.WalkInE8()
+        for o in offsets:
+            w = world.World()
             w.add(t, tag="p")
-            w.add([-q for q in t], at=tuple(2 * v for v in d), tag="pbar")
+            w.add([-q for q in t], at=tuple(int(x) - 1 for x in o), tag="pbar")
             w.step(4 * Lp.YEAR)
-            met[len(w.annihilations)] += 1
-    assert set(met) <= {0, 1} and met[0] > 9 * met[1]
+            met[len(w.events)] += 1
+    assert met == Counter({0: 200})
 
 
 def main() -> int:
-    tests = [test_the_world_runs_back_exactly, test_running_back_is_the_other_hand_running_forward,
-             test_backward_is_the_antiparticle_forward_in_the_mirror_hand,
-             test_a_chronon_and_its_opposite_annihilate_where_they_meet, test_a_proton_and_an_electron_never_annihilate,
-             test_a_proton_and_an_antiproton_on_one_holon, test_the_tick_never_turns_a_quark_into_a_lepton,
-             test_hydrogen_the_electron_leaves_its_proton, test_antimatter_started_apart_seldom_meets]
+    tests = [v for k, v in globals().items() if k.startswith("test_")]
     for t in tests:
         t()
         print("ok", t.__name__)

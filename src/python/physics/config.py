@@ -109,18 +109,11 @@ def _make_defaults() -> dict[str, Setting]:
             used_by=("atoms.on_the_net.net_atom", "atoms.on_the_net.net_atom_raw", "atoms.on_the_net.net_atom_states", "atoms.targets.score"),
         ),
         Setting(
-            name="world_crossing",
-            value="every",
-            meaning="How a chronon moves on the holon net in machine.walk_in_e8 (the world of runs 2411 to 2414): it crosses its own edge on every tick (x -> x + alpha_t), so a day moves it 30 P_1 alpha (hypercharge). Alternatives tried in machine.holons: on bit ticks, by the bit's sign (run 2409). Not used by machine.world since run 2416: there a chronon moves by its bit along one link (E12's tick, CRY-1057)",
-            kind="put in",
-            used_by=("machine.walk_in_e8.WalkInE8",),
-        ),
-        Setting(
             name="world_meeting",
             value="annihilate",
-            meaning="The meeting, the only way back from space-time into the machine (machine.world, run 2416): two chronons alone at one place; 'annihilate' (exact opposites leave together, the plate's light rule, CRY-1824) or 'fuse' (also two whose sum is a root of one wave become one, CRY-973). In machine.walk_in_e8 only 'annihilate' (run 2411)",
+            meaning="The meeting, the only way back from space-time into the machine (machine.world, run 2416): two chronons alone at one place; 'annihilate' (exact opposites leave together, the plate's light rule, CRY-1824) or 'fuse' (also two whose sum is a root of one wave become one, CRY-973). (the old world of run 2411, retired 14 Dec, had only 'annihilate')",
             kind="put in",
-            used_by=("machine.world.World", "machine.walk_in_e8.WalkInE8"),
+            used_by=("machine.world.World",),
         ),
         Setting(
             name="link_order",
@@ -682,7 +675,7 @@ def _prices() -> dict[str, NumberClass]:
         "boltzmann_day_period": NumberClass("whole", 30, "30"),
         "nucleon_spin_split": NumberClass("rational", Fr(1, 4), "1/4"),
         "fk_alpha": NumberClass("rational", Fr(1, 4), "1/4"),
-        **{n: NumberClass("switch") for n in ("lens_plane", "link_order", "world_crossing", "world_meeting", "modem_placement", "net_potential", "coulomb_attraction", "jaynes_1s_target", "place_order",
+        **{n: NumberClass("switch") for n in ("lens_plane", "link_order", "world_meeting", "modem_placement", "net_potential", "coulomb_attraction", "jaynes_1s_target", "place_order",
                                                "observer_directions_continuous")},
     }
 

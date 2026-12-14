@@ -183,7 +183,7 @@ def e10_real_roots_by_level(maxlevel: int = 2) -> dict[int, int]:
     """Numbers of positive real roots of E10 whose coefficient on node 2 (the level, deleting node 2 leaves the chain A9 = gl(10)'s
     diagram) is 0, 1, ..., maxlevel: 45, 120, 210 = C(10,2), C(10,3), C(10,6)  [H-047: the levels of 11D supergravity: the 3-form,
     the 6-form].  Generated from the simple roots by reflections that raise a root; no imaginary roots are produced."""
-    from physics.spacetime import cartan
+    from physics.e8.en import cartan
     c_mat = cartan(10)
     n = 10
     simple = [tuple(int(i == j) for i in range(n)) for j in range(n)]

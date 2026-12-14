@@ -117,30 +117,3 @@ class Loop:
 
     def reading(self, name: str) -> list[tuple[int, Any]]:
         return next(r.out for r in self.readers if r.name == name)
-
-
-def colour(engine: Roots) -> tuple[Fraction, Fraction]:
-    """The engine's total colour, the hour's pair (mu, xi) summed over its roots (physics.labels.hour_pair)."""
-    from physics import labels
-    mu = xi = Fraction(0)
-    for r in engine.roots:
-        a, b = labels.hour_pair(r)
-        mu, xi = mu + a, xi + b
-    return mu, xi
-
-
-def colour_by_window(roots: Iterable[Sequence[int]], ticks: int = YEAR) -> dict[str, list[tuple[int, Any]]]:
-    """Run roots through the loop and read their total colour through each of the four windows."""
-    readers = [Mean(name, w, f=colour) for name, w in (("tick", TICK), ("hour", HOUR), ("day", DAY), ("year", YEAR))]
-    loop = Loop(Roots(roots), readers).run(ticks)
-    return {r.name: r.out for r in loop.readers}
-
-
-def plate_colour(plate: Any) -> tuple[Fraction, Fraction]:
-    """The total colour (mu, xi) of the chronons on a plate (machine.plate.Plate; its roots are indices into e8.ROOTS)."""
-    from physics import e8, labels
-    mu = xi = Fraction(0)
-    for i in plate.root:
-        a, b = labels.hour_pair(e8.ROOTS[int(i)])
-        mu, xi = mu + a, xi + b
-    return mu, xi

@@ -11,7 +11,6 @@ after k turns stand as E : Q = 1 : lambda_n^(2k), i.e. y = k ln lambda_n (a read
 those two is not derived).
 """
 from __future__ import annotations
-from physics.machine.tick import DAY  # a 30 is the day: thirty ticks
 
 import math
 from typing import Any
@@ -122,14 +121,8 @@ def after_turns(k: float, n: int = 12) -> Observer:
 # w = sum of the null links (spacetime.observer_time): its two counts fix the starting depth y0 = (1/2) ln(Q/E).
 
 def _coxeter(n: int, order: tuple[int, ...] | None = None):
-    import numpy as np
-    from physics.spacetime import cartan
-    G = np.array(cartan(n), dtype=float)
-    T = np.eye(n)
-    for i in (order if order is not None else tuple(range(n))):
-        S = np.eye(n); S[i, :] -= G[i, :]          # s_i x = x - <x, a_i> a_i  (column vectors in root coordinates)
-        T = T @ S
-    return G, T
+    from physics.e8.en import coxeter
+    return coxeter(n, order)
 
 
 def boost_plane(n: int = 12, order: tuple[int, ...] | None = None):
@@ -199,143 +192,6 @@ def window_shift(window: dict[int, float], n: int = 12) -> float:
     """The depth a window adds: (1/2) ln(sum a_k lambda^k / sum a_k lambda^-k)."""
     lam = stretch(n)
     return 0.5 * math.log(sum(a * lam ** k for k, a in window.items()) / sum(a * lam ** -k for k, a in window.items()))
-
-
-# ---------------------------------------------------------------------------------------------------------------
-# The arrow (run 2305). A root's day gives three counts: n0 = E empty ticks, n+ and n- (Q = n+ + n-). Two tilts:
-#   u = (Q - E)/30        alpha against omega (the modem's angle, hinge.from_counts), and
-#   f = n+ - n- (+2s)     the day sum: the root's level falls f a day, f frames down E9's stack (CRY-056, CRY-1653).
-# f = 0 (28 roots): the level stays in {-1, 0, +1} for ever: the now, no arrow. f != 0: the level marches one way.
-# Reversing the order of the nine reflections reverses every march (and the observer's starting depth at E_n):
-# the arrow is the order of the reflections.
-
-@dataclass(frozen=True)
-class RootReading:
-    E: int
-    Q: int
-    n_plus: int
-    n_minus: int
-    f: int
-    u: Fraction
-    in_the_now: bool
-    drift_per_day: int
-
-
-def read_root(root, order: tuple[int, ...] | None = None) -> RootReading:
-    from physics.machine import tick as TK
-    o = tuple(order) if order is not None else tuple(TK.STANDARD_ORDER)
-    g = TK.bits(root, o)
-    E = sum(1 for x in g if x == 0); Q = DAY - E
-    f = sum(g)
-    return RootReading(E, Q, sum(1 for x in g if x > 0), sum(1 for x in g if x < 0), f, Fraction(Q - E, DAY), f == 0,
-                       TK.stack_level_after(root, DAY, o))
-
-
-def tick_order_in_En(n: int = 12, extra_first: bool = False) -> tuple[int, ...]:
-    """The tick's order of the nine reflections (tick.STANDARD_ORDER, node 0 = the affine node, a_9 here) in E_n's
-    0-based indices, with the nodes 10..n appended (or put first)."""
-    from physics.machine.tick import STANDARD_ORDER
-    nine = tuple(8 if k == 0 else k - 1 for k in STANDARD_ORDER)
-    extra = tuple(range(9, n))
-    return extra + nine if extra_first else nine + extra
-
-
-# ---------------------------------------------------------------------------------------------------------------
-# A body of many constituents (run 2306: add them all up into one fraction). The modem's counts add:
-#     alpha = sum E_i / sum B_i,   omega = sum Q_i / sum B_i   (the mediant of the constituents' fractions),
-# so u_body = (sum Q_i - sum E_i) / sum B_i, the mean of the constituents' u when every B_i = 30; the drifts add too,
-# F = sum f_i frames a day. r and -r have the same counts and opposite drift.
-
-@dataclass(frozen=True)
-class Body:
-    E: int
-    Q: int
-    F: int
-    size: int
-
-    @property
-    def alpha(self) -> Fraction:
-        return Fraction(self.E, self.E + self.Q)
-
-    @property
-    def omega(self) -> Fraction:
-        return Fraction(self.Q, self.E + self.Q)
-
-    @property
-    def u(self) -> Fraction:
-        return self.omega - self.alpha
-
-    @property
-    def in_the_now(self) -> bool:
-        return self.F == 0
-
-    def observer(self) -> Observer:
-        return from_counts(self.E, self.Q)
-
-
-def body_of(roots, order: tuple[int, ...] | None = None) -> Body:
-    rs = [read_root(r, order) for r in roots]
-    return Body(sum(x.E for x in rs), sum(x.Q for x in rs), sum(x.f for x in rs), len(rs))
-
-
-# ---------------------------------------------------------------------------------------------------------------
-# The march in the boost plane (run 2307). A body x_0 = w + sum of its roots (carried by its four frames). Its day:
-#   (A) E9's march carried up: x_D = x_0 - F D delta, delta = a_9 + theta (CRY-056: (alpha, n) -> (alpha, n - f));
-#   (B) E_n's own day: x_D = T_n^(30 D) x_0.
-
-def embed(root, n: int = 12):
-    """An E8 root (simple-root coordinates) as a vector of E_n."""
-    import numpy as np
-    return np.array(list(root) + [0] * (n - 8), dtype=float)
-
-
-def body_vector(roots, n: int = 12):
-    """x_0 = w + sum of the roots: a body carried by its four frames."""
-    import numpy as np
-    from physics.spacetime import observer_time
-    return np.array(observer_time(n)[0], dtype=float) + sum((embed(r, n) for r in roots), np.zeros(n))
-
-
-def march(x0, F: int, days: float, n: int = 12):
-    """(A): x_0 - F D delta."""
-    import numpy as np
-    from physics.spacetime import delta
-    return np.asarray(x0, float) - F * days * np.array(delta(n), dtype=float)
-
-
-def day_turns(x0, days: int, n: int = 12, order: tuple[int, ...] | None = None):
-    """(B): T_n^(30 D) x_0."""
-    import numpy as np
-    _, T = _coxeter(n, order)
-    return np.linalg.matrix_power(T, DAY * days) @ np.asarray(x0, float)
-
-
-# ---------------------------------------------------------------------------------------------------------------
-# Drift by family (run 2308) was read in the old labels, where the drift mixes colour and copies; retired 12 Dec with the
-# old labels (particles.py is the one label set; there the drift is -6 Y and does not see the ring place).
-# A body read in a state drawn afresh each day walks with drift -mean f and variance var(f) a day: Brownian.
-
-def copy_walk_variance(drifts: list[int], days: int = 200, walkers: int = 2000, seed: int = 1) -> tuple[float, float]:
-    """(mean drift a day, variance a day) of a walker that marches -f frames a day, f drawn each day from drifts."""
-    import random
-    rng = random.Random(seed); ends = []
-    for _ in range(walkers):
-        ends.append(-sum(drifts[rng.randrange(len(drifts))] for _ in range(days)))
-    m = sum(ends) / walkers
-    return m / days, sum((x - m) ** 2 for x in ends) / walkers / days
-
-
-
-# ---------------------------------------------------------------------------------------------------------------
-# The drift is a conserved charge (run 2309): f(r) = <r, b> is linear, so it adds at every meeting of three roots
-# (all 2240 vertices). In the one label set (particles, the tick's frame) it is hypercharge exactly: f = -6 Y on all 240
-# roots; the now (f = 0) is Y = 0. In the old labels b = -3 h_T3 - 3 h_Y - 2 h_c1 - 2 h_c2 + b_rest, <b_rest, b_rest> = 10
-# of <b, b> = 30: there the drift reaches into colour and into the copies (one frame a day per copy).
-
-def drift_as_hypercharge(root) -> Fraction:
-    """-f/6: the hypercharge the day's drift reads, equal to particles.particle(root).Y (tested)."""
-    from physics.machine.tick import day_sum
-    return Fraction(-day_sum(root), 6)
 
 
 def screen_boost(y: float):

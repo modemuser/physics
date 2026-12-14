@@ -1,7 +1,8 @@
 """The four-frame window: the reading of runs 2413 and 2414, kept by name (modem.screen.window).
 
 Before run 2416 the screen read each chronon's four bits a tick, one from each turned frame C4^i (the four
-generations), <W^s C4^i a, theta>, while the chronon walked inside E8 (machine.walk_in_e8). Since run 2416 the world
+generations), <W^s C4^i a, theta>, while the chronon walked inside E8 (the old world, retired on 14 Dec, run 2426:
+the four bits are computed here from W, C4 and theta directly). Since run 2416 the world
 ticks by E12's own tick, one bit a tick onto one link, and the screen shows that. These tests state what stays true of
 the window as mathematics: the links' form, the screen's C4, E8 perpendicular to the links, the conjugate ticks, time
 from the four the turn fixes, the day's beat. Whether the E12 tick shows the same is asked in tests/test_universe.py.
@@ -13,11 +14,19 @@ import sys
 import numpy as np
 
 from physics import e8
-from physics.machine import walk_in_e8 as world
 from physics.machine.loop import DAY
 from physics.modem import modem as M
 
 ETA = np.diag([-1.0, 1, 1, 1])
+
+
+def _four_bits(a, s: int) -> tuple[int, ...]:
+    """The window's four bits of root a at tick s: <W^s C4^i a, theta>, i = 0..3."""
+    from physics.machine import tick
+    W, C = tick.tick_matrix(), tick.turn_of_four()
+    th, G = np.array(e8.THETA, dtype=np.int64), np.array(e8.CARTAN, dtype=np.int64)
+    Ws = np.linalg.matrix_power(W, s)
+    return tuple(int(th @ G @ Ws @ np.linalg.matrix_power(C, i) @ np.array(a, dtype=np.int64)) for i in range(4))
 
 
 def test_the_screens_links_carry_e12s_form() -> None:
@@ -40,14 +49,10 @@ def test_the_screens_c4_is_a_quarter_turn_with_a_hand() -> None:
     assert sorted((round(z.real, 9), round(z.imag, 9)) for z in ev) == [(-1, 0), (0, -1), (0, 1), (1, 0)]
     assert round(float(np.linalg.det(L[1:, 1:])), 9) == -1
     C = tick.turn_of_four()
-    w = world.WalkInE8()
-    w.add(list(e8.ROOTS))
-    w.add([tuple(int(x) for x in C @ np.array(r)) for r in e8.ROOTS])
-    w.step(DAY)
-    bits = w.bits(0, DAY)
-    for k in range(240):
+    for a in e8.ROOTS:
         for s in range(DAY):
-            assert np.allclose(M.point(bits[240 + k]["bits"][s]), L @ M.point(bits[k]["bits"][s]))
+            v, w = _four_bits(a, s), _four_bits(tuple(int(x) for x in C @ np.array(a)), s)
+            assert np.allclose(M.point(w), L @ M.point(v))
 
 
 def test_the_screen_shows_the_turned_four_of_the_octonion() -> None:
@@ -135,17 +140,15 @@ def test_the_form_on_the_screen_is_the_form_on_the_links() -> None:
     """A point's reading by -t^2 + x^2 + y^2 + z^2 is the four bits' reading by E12's form (spacetime.link_reading), for
     every root and every tick of a day; at tick 0 every chronon is a point of pure space (its four bits add to 0)."""
     from physics import spacetime
-    w = world.WalkInE8()
-    w.add(list(e8.ROOTS))
-    w.step(DAY)
-    for c in w.bits(0, DAY).values():
-        for s, g in enumerate(c["bits"]):
+    for a in e8.ROOTS:
+        rows = [_four_bits(a, s) for s in range(DAY)]
+        for s, g in enumerate(rows):
             if not any(g):
                 continue
             name, q = spacetime.link_reading(g)
             name2, q2 = spacetime.point_reading(tuple(M.point(g)))
             assert name == name2 and abs(float(q) - q2) < 1e-9
-        assert abs(M.point(c["bits"][0])[0]) < 1e-12
+        assert abs(M.point(rows[0])[0]) < 1e-12
 
 
 def main() -> int:

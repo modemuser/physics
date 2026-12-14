@@ -22,7 +22,7 @@ def test_a_day_brings_every_root_back() -> None:
 def test_the_readers_close_once_a_window() -> None:
     """Over a year: 120 tick readings, 12 hour readings, 4 day readings, 1 year reading, at the window's last tick."""
     g = next(tuple(int(x) for x in p.root) for p in P.all_particles() if p.name == "gluon")
-    out = Lp.colour_by_window([g])
+    out = L.colour_by_window([g])
     assert [len(out[n]) for n in ("tick", "hour", "day", "year")] == [120, 12, 4, 1]
     assert [t for t, _ in out["hour"]][:3] == [10, 20, 30] and out["year"][0][0] == 120
 
@@ -32,7 +32,7 @@ def test_a_quark_shows_colour_by_the_hour_and_none_by_the_day() -> None:
     day turn round by a third of a turn and add to nought; over a day and a year it is nought."""
     for name in ("u", "d", "u^c", "Q"):
         q = next(tuple(int(x) for x in p.root) for p in P.all_particles() if p.name == name)
-        out = Lp.colour_by_window([q])
+        out = L.colour_by_window([q])
         hours = [v for _, v in out["hour"]]
         assert all(v != (0, 0) for v in hours)
         for k in range(0, 12, 3):
@@ -50,7 +50,7 @@ def test_a_nucleon_is_colourless_at_every_tick() -> None:
     down = [tuple(x.root) for x in coloured if x.charge == F(-1, 3)]
     triple = next((a, b, c) for a in up for b in up if b > a for c in down
                   if tuple(x + y + z for x, y, z in zip(a, b, c)) == tuple(proton))
-    out = Lp.colour_by_window(triple, ticks=tick.DAY)
+    out = L.colour_by_window(triple, ticks=tick.DAY)
     assert all(v == (0, 0) for _, v in out["tick"])
 
 
@@ -72,8 +72,8 @@ def test_the_plate_runs_in_the_loop() -> None:
     qs = [next(tuple(int(x) for x in p.root) for p in P.all_particles() if p.name == n) for n in ("u", "u^c", "d")]
     pl = Pl.Plate(L=32)
     pl.add([[16, 16]] * 3, [e8.INDEX[q] for q in qs])
-    a = Lp.Loop(pl, [Lp.Mean("hour", Lp.HOUR, f=Lp.plate_colour)]).run(tick.DAY)
-    b = Lp.Loop(Lp.Roots(qs), [Lp.Mean("hour", Lp.HOUR, f=Lp.colour)]).run(tick.DAY)
+    a = Lp.Loop(pl, [Lp.Mean("hour", Lp.HOUR, f=L.plate_colour)]).run(tick.DAY)
+    b = Lp.Loop(Lp.Roots(qs), [Lp.Mean("hour", Lp.HOUR, f=L.colour)]).run(tick.DAY)
     assert a.reading("hour") == b.reading("hour") and pl.t == tick.DAY
 
 

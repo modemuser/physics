@@ -253,6 +253,25 @@ def test_sixty_ticks_give_each_link_one_half_of_the_day() -> None:
         assert set(year) == set(sixty) and set(year.values()) == {2}
 
 
+def test_the_four_frame_windows_results_do_not_carry_to_e12s_tick() -> None:
+    """Run 2426. On E12's tick a four is four consecutive ticks, one bit on each link, (g_4m, .., g_4m+3); in the old
+    window it was four turned frames at one tick. Over the fifteen fours of a period, for all 240 roots: the machine's
+    C4 turns the four by the screen's L in only 294 of 3600 cases; time does not come from the four C4 fixes alone;
+    there is no beat (no four where all are pure space). Instead every four shows exactly 126 roots at time 0."""
+    from physics.machine import tick
+    from physics.modem import modem as Mo
+    W, C = tick.tick_matrix(), tick.turn_of_four()
+    th, G = np.array(e8.THETA), np.array(e8.CARTAN)
+    Wp = [np.linalg.matrix_power(W, s + 1) for s in range(60)]
+    four = lambda v, m: tuple(float(th @ G @ Wp[4 * m + k] @ v) for k in range(4))
+    R = [np.array(r, float) for r in e8.ROOTS]
+    P4 = (np.eye(8) + C + C @ C + C @ C @ C) / 4
+    turned = sum(np.allclose(Mo.point(four(C @ a, m)), Mo.SCREEN_TURN @ Mo.point(four(a, m))) for a in R for m in range(15))
+    assert turned == 294
+    assert not all(abs(Mo.point(four(a - P4 @ a, m))[0]) < 1e-9 for a in R for m in range(15))
+    assert [sum(abs(Mo.point(four(a, m))[0]) < 1e-9 for a in R) for m in range(15)] == [126] * 15
+
+
 # ---------------------------------------------------------------------------------------------- the mark
 def _pair_that_meets() -> Universe:
     """An electron and a positron sent to one place in a slot whose first bit is 0: they annihilate at tick 1."""

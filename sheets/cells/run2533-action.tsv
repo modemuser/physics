@@ -1,0 +1,21 @@
+$\hbar$	E1	$S=m\,h$ a period: $m=1$ in $2$ steps	test:modem/test_action.py::test_each_storey_clock_turns_whole_turns_a_period
+$\hbar$	E2	$S=m\,h$: $m=1,1$ in $2$	test:modem/test_action.py::test_each_storey_clock_turns_whole_turns_a_period
+$\hbar$	E3	$S=m\,h$: $m=2,3,4$ in $6$	test:modem/test_action.py::test_each_storey_clock_turns_whole_turns_a_period
+$\hbar$	E4	$S=m\,h$: $m=1,2,3,4$ in $5$	test:modem/test_action.py::test_each_storey_clock_turns_whole_turns_a_period
+$\hbar$	E5	$S=m\,h$: $m=1,3,4,5,7$ in $8$	test:modem/test_action.py::test_each_storey_clock_turns_whole_turns_a_period
+$\hbar$	E6	$S=m\,h$: $m=1,4,5,7,8,11$ in $12$	test:modem/test_action.py::test_each_storey_clock_turns_whole_turns_a_period
+$\hbar$	E7	$S=m\,h$: $m=1,5,7,9,11,13,17$ in $18$	test:modem/test_action.py::test_each_storey_clock_turns_whole_turns_a_period
+$\hbar$	holon	$S=\sum_tg_t^2=E_e+E_o$ a day: $6,12,14,15,19,20,30$; a tick $g_t^2=0,1,4$: $\hbar=1$	test:modem/test_action.py::test_the_holon_counts_a_whole_action_a_day
+$\hbar$	holons	$\Delta S=S_a-S_{a'}=S_{b'}-S_b$ whole in a recoil: $|\Delta S|=1$ least, $|\Delta S|\le15$	test:modem/test_action.py::test_a_meeting_hands_over_whole_quanta
+$\hbar$	waves	$W^dP_d=P_d$, $S=j\,h$, $\gcd(j,d)=1$: $d=2,3,5$	test:modem/test_action.py::test_each_carrier_returns_after_its_period_with_whole_turns
+$\hbar$	projection	$E_k\,k=\daleth\,mc^2$, $E_k=h\nu_k$, $\nu_k=1/k$, $h=\daleth\,mc^2$: one turn a day	test:modem/test_action.py::test_every_window_reads_the_same_action
+$\hbar$	screen	$\omega\equiv\omega+2\pi$ a step, $p\equiv p+2\pi$ a link: $\hbar=1$; CODATA $h/\hbar=2\pi$	test:modem/test_action.py::test_on_the_screen_a_step_and_a_link_are_phases_of_period_one_turn
+$\hbar$	lens	$u=\alpha/n$: $\oint p\,dq=2\pi\alpha/u=n\,h$; $r_1=\hbar/(m_ec\alpha)=a_0$ (CODATA)	test:modem/test_action.py::test_the_lens_circular_levels_hold_whole_quanta
+$\hbar$	E10	---	test:modem/test_action.py::test_no_quantum_of_turn_where_the_clock_only_stretches
+$\hbar$	E11	$S=m\,h$ on $\Phi_2$: $m=1$ in $2$; the stretch none	test:modem/test_action.py::test_no_quantum_of_turn_where_the_clock_only_stretches
+$\hbar$	E13	$S=m\,h$ on $\Phi_2\Phi_8$: $m=1,3,4,5,7$ in $8$	test:modem/test_action.py::test_no_quantum_of_turn_where_the_clock_only_stretches
+$\hbar$	E14	$S=m\,h$ on $\Phi_5$: $m=1,2,3,4$ in $5$	test:modem/test_action.py::test_no_quantum_of_turn_where_the_clock_only_stretches
+$\hbar$	E15	$S=m\,h$ on $\Phi_2\Phi_3$: $m=2,3,4$ in $6$	test:modem/test_action.py::test_no_quantum_of_turn_where_the_clock_only_stretches
+$\hbar$	E16	---	test:modem/test_action.py::test_no_quantum_of_turn_where_the_clock_only_stretches
+$\hbar$	einstein	$(aE)^2-(bp)^2=a^2m^2$ only for $b^2=a^2$: one $\hbar$ for $E$ and $p$	test:modem/test_action.py::test_one_hbar_for_energy_and_momentum
+$\hbar$	newton	$S=D\,(E_e+E_o)$ over $D$ days: $\hbar/S\to0$	test:modem/test_action.py::test_the_newtonian_limit_is_many_quanta

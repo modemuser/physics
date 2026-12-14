@@ -244,7 +244,7 @@ THINGS: dict[str, dict[str, tuple[str, str] | None]] = {
         "holons": (r"four: $p(k)+e(l)+n(l)+\nu(k)=0$, the two seesaws in opposition, $E=60$ at rest", T + "atoms/test_binding.py::test_hydrogen_as_four_holons_the_two_seesaws_sum_to_nothing"),
         "waves": (r"neutral: the charges cancel", T + "particles/test_particles.py::test_hydrogen_is_neutral_and_a_family_cancels"),
         "projection": None,
-        "screen": (r"one body, at rest", T + "modem/test_places.py::test_hydrogen_as_one_body_is_at_rest"),
+        "screen": (r"four places held by the bond, at rest, on every slot pair; $p,e$ alone part on 30 of 90", T + "atoms/test_binding.py::test_the_four_holons_hold_as_one_body_at_rest"),
         "lens": None,
         "einstein": (r"Dirac's levels", T + "atoms/test_field.py::test_dirac_one_electron_levels"),
         "quantum": (r"levels $1,\tfrac14,\tfrac19$ from the walk's kernel ($\alpha$ put in)",

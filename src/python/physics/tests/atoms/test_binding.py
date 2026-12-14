@@ -181,6 +181,41 @@ def test_hydrogen_weighs_its_proton_seesaw_not_the_mean_of_both() -> None:
     assert -1.75e-5 < x < -1.73e-5
 
 
+def _held(roots_at: list, years: int = 2) -> tuple[bool, int, int, bool]:
+    """Places at the given points under overlapping blocks of level 1 held by the bond: (one body at every tick,
+    the widest spread on any link, the number of meetings, every place back where it started)."""
+    from physics.modem import places as PL
+    m = PL.Places(blocks="overlap", level=1)
+    for r, at, tag in roots_at:
+        m.add([r], at=at, tag=tag)
+    one, far = True, 0
+    for _ in range(120 * years):
+        m.step(1)
+        one = one and len(m.bodies()) == 1
+        far = max(far, max(abs(x - y) for p in m.live for q in m.live for x, y in zip(p.c, q.c)))
+    home = all(tuple(p.c) == tuple(at) for p, (_, at, _) in zip(m.places, roots_at))
+    return one, far, len(m.world.events), home
+
+
+def test_the_four_holons_hold_as_one_body_at_rest() -> None:
+    """Run 2456. The four holons p(k), e(l), n(l), nu(k) as four places one step apart, under blocks held by the
+    bond (p + nu = -w and e + n = w are roots on every slot, the two pairs sum to zero), for two years: one body at
+    every tick in all 90 placements, never more than one step apart, no meeting. Hydrogen as two places p(k), e(l)
+    holds only where the slots share one index (60); on the 30 disjoint placements the two part, 13 or 14 steps in
+    two years. The neutron and the neutrino hold hydrogen where the proton and the electron alone would part. Every
+    held body is back where it started: at rest."""
+    four, two = Counter(), Counter()
+    for k in SLOTS:
+        for l in SLOTS:
+            if k == l:
+                continue
+            four[(len(k & l),) + _held([(S.proton(k), (0, 0, 0, 0), "p"), (S.electron(l), (1, 0, 0, 0), "e"),
+                                        (S.neutron(l), (0, 1, 0, 0), "n"), (S.neutrino(k), (1, 1, 0, 0), "nu")])] += 1
+            two[(len(k & l),) + _held([(S.proton(k), (0, 0, 0, 0), "p"), (S.electron(l), (1, 0, 0, 0), "e")])] += 1
+    assert four == Counter({(1, True, 1, 0, True): 60, (0, True, 1, 0, True): 30})
+    assert two == Counter({(1, True, 1, 0, True): 60, (0, False, 14, 0, False): 24, (0, False, 13, 0, False): 6})
+
+
 def main() -> int:
     for k, t in list(globals().items()):
         if k.startswith("test_"):

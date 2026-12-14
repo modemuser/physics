@@ -216,6 +216,31 @@ def test_the_four_holons_hold_as_one_body_at_rest() -> None:
     assert two == Counter({(1, True, 1, 0, True): 60, (0, False, 14, 0, False): 24, (0, False, 13, 0, False): 6})
 
 
+def test_the_four_holons_through_the_projection() -> None:
+    """Run 2457. The projection reads a body by its summed sides (E_e, E_o): B = E_e + E_o, Bu = E_e - E_o,
+    m^2 = B^2 - (Bu)^2. On every slot p and e have sides (6, 9), n and nu (9, 6): the seesaws mirror each other's sides.
+    Hydrogen as the pair p, e moves, u = -1/5 (depth tanh y = -1/5, y = ln(2/3)/2), with m^2 = 864 = (6 sqrt6 + 6 sqrt6)^2:
+    the pair weighs exactly its two rest masses. The pair n, nu moves the other way, u = +1/5. The four are at rest,
+    u = 0, m = 60, more than their four rest masses 24 sqrt6 = 58.79 by the factor 1/sqrt(1 - u^2) = 5/(2 sqrt6): the
+    two pairs' opposite motion, in all 90 placements."""
+    import math
+    for f, want in ((S.proton, (6, 9)), (S.electron, (6, 9)), (S.neutron, (9, 6)), (S.neutrino, (9, 6))):
+        assert {F.sides(Root(f(k))) for k in SLOTS} == {want}
+    bodies = Counter()
+    for k in SLOTS:
+        for l in SLOTS:
+            if k == l:
+                continue
+            for name, roots in (("H", (S.proton(k), S.electron(l))), ("n nu", (S.neutron(l), S.neutrino(k))),
+                                ("four", (S.proton(k), S.electron(l), S.neutron(l), S.neutrino(k)))):
+                ev, od = (sum(x) for x in zip(*(F.sides(Root(a)) for a in roots)))
+                bodies[(name, ev + od, ev - od, (ev + od) ** 2 - (ev - od) ** 2)] += 1
+    assert bodies == Counter({("H", 30, -6, 864): 90, ("n nu", 30, 6, 864): 90, ("four", 60, 0, 3600): 90})
+    rest = math.sqrt(4 * 6 * 9)
+    assert abs(math.sqrt(864) - 2 * rest) < 1e-12
+    assert abs(60 / (4 * rest) - 1 / math.sqrt(1 - (1 / 5) ** 2)) < 1e-12
+
+
 def main() -> int:
     for k, t in list(globals().items()):
         if k.startswith("test_"):

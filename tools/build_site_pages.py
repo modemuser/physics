@@ -167,7 +167,7 @@ def build_index(root: str, site_dir: str) -> None:
 <section class="kpis" aria-label="Registry summary">
   <div class="kpi"><div class="label">Registry records</div><div class="val">{counts['total']}</div><div class="sub">{counts['proven']} proven in Lean · {counts['computed']} computed</div></div>
   <div class="kpi"><div class="label">Put in</div><div class="val">{counts['putin']}</div><div class="sub">settings of kind "put in" in <code>physics.config</code></div></div>
-  <div class="kpi"><div class="label">Open items</div><div class="val">{counts['open']}</div><div class="sub">{open_sub}</div></div>
+  <div class="kpi"><div class="label">Open items (all ropes)</div><div class="val">{counts['open']}</div><div class="sub">all ropes: {open_sub}</div></div>
   <div class="kpi"><div class="label">Spine sections</div><div class="val">{counts['sections']}</div><div class="sub">{counts['established']} established targets ({counts['est_filled']} filled, {counts['est_part']} part)</div></div>
 </section>
 

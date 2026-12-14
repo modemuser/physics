@@ -129,6 +129,7 @@ def check_pdg_open_history(site_dir: str) -> None:
             cited_in_spine.update(p.get("records") or [])
     assert op["established_total"] == len(est)
     assert op["open_debts_count"] > 0
+    assert op["open_debts_all_ropes"] >= op["open_debts_count"]
     crystal_ids = {
         json.loads(line)["id"]
         for line in open(os.path.join(ROOT, "registry", "results", "crystal.jsonl"), encoding="utf-8")
@@ -158,6 +159,8 @@ def check_pdg_open_history(site_dir: str) -> None:
     assert "not_evaded" not in status_html
     assert "(CRY or spine-cited)" not in status_html
     assert "Established results not yet reached" in status_html
+    assert "Open debts, new map" in status_html
+    assert "across all ropes" in status_html
     assert "not evaded" in status_html
 
     hist = json.load(open(os.path.join(site_dir, "status", "history.json"), encoding="utf-8"))
@@ -205,7 +208,8 @@ def check_front_page(site_dir: str) -> None:
                     r = json.loads(line)
                     latest[r["id"]] = r
     open_by_kind = collections.Counter(r.get("kind") for r in latest.values() if r.get("status") == "open")
-    expected_sub = f"debts {open_by_kind['debt']}, questions {open_by_kind['question']}, leads {open_by_kind['lead']}"
+    expected_sub = f"all ropes: debts {open_by_kind['debt']}, questions {open_by_kind['question']}, leads {open_by_kind['lead']}"
+    assert "Open items (all ropes)" in idx_txt
     assert expected_sub in idx_txt, expected_sub
     assert "doors-five" in idx_txt
     site_css = open(os.path.join(site_dir, "site.css"), encoding="utf-8").read()

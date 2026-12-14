@@ -341,6 +341,9 @@ def build_open_problems_data(root: str) -> dict:
     sec_open_debts: dict[str, list[dict]] = collections.defaultdict(list)
     sec_est: dict[str, list[dict]] = collections.defaultdict(list)
 
+    open_debts_all_ropes = sum(
+        1 for r in latest.values() if r.get("status") == "open" and r.get("kind") == "debt"
+    )
     open_debts_count = 0
     for rid, r in sorted(latest.items()):
         if r.get("status") != "open" or r.get("kind") != "debt":
@@ -400,6 +403,7 @@ def build_open_problems_data(root: str) -> dict:
 
     return {
         "open_debts_count": open_debts_count,
+        "open_debts_all_ropes": open_debts_all_ropes,
         "established_total": len(est),
         "established_unreached_count": est_unreached_count,
         "established_by_state": dict(sorted(est_by_state.items())),
@@ -854,7 +858,7 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
 
 <h2>Open problems by spine section</h2>
 <section class="kpis">
-  <div class="kpi"><div class="label">Open debts</div><div class="val">{open_data['open_debts_count']}</div><div class="sub">used in a result, still open (new map and spine)</div></div>
+  <div class="kpi"><div class="label">Open debts, new map</div><div class="val">{open_data['open_debts_count']}</div><div class="sub">new map and spine ({open_data['open_debts_all_ropes']} across all ropes)</div></div>
   <div class="kpi"><div class="label">Established results not yet reached</div><div class="val">{open_data['established_unreached_count']}</div><div class="sub">of {open_data['established_total']} (hollow, undecided, not evaded, broken)</div></div>
   <div class="kpi"><div class="label">Spine sections</div><div class="val">{len(open_data['sections'])}</div><div class="sub">sections with open debts or unreached targets</div></div>
 </section>

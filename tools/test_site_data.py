@@ -173,7 +173,7 @@ def check_pdg_open_history(site_dir: str) -> None:
     hist = json.load(open(os.path.join(site_dir, "status", "history.json"), encoding="utf-8"))
     iaea = json.load(open(os.path.join(site_dir, "status", "iaea.json"), encoding="utf-8"))
     assert len(hist) >= 1
-    assert hist[0]["version"] == "v0.1", hist[0]
+    assert hist[0]["version"] == "2026-12-14 (seed)", hist[0]
     assert abs(hist[-1]["charts"]["iaea"]["coverage"] - iaea["coverage"]) < 1e-12
 
 

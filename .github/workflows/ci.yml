@@ -392,6 +392,8 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/v') || (needs.gates.outputs.full == 'true' && github.event_name != 'schedule')
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: write   # commit release status snapshot to main
     steps:
       - uses: actions/checkout@v4
         with:
@@ -413,6 +415,21 @@ jobs:
       - name: Record release status snapshot
         if: startsWith(github.ref, 'refs/tags/v')
         run: python3 tools/build_status.py --record-release --version "${GITHUB_REF_NAME}"
+      - name: Persist release status snapshot to main
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          cp registry/status-history.json /tmp/status-history.json
+          author_name="$(git log -1 --format=%an)"
+          author_email="$(git log -1 --format=%ae)"
+          git fetch origin main
+          wt="$(mktemp -d)"
+          git worktree add "$wt" FETCH_HEAD
+          cp /tmp/status-history.json "$wt/registry/status-history.json"
+          if ! git -C "$wt" diff --quiet -- registry/status-history.json; then
+            git -C "$wt" -c user.name="$author_name" -c user.email="$author_email" commit -m "status: record ${GITHUB_REF_NAME} snapshot" registry/status-history.json
+            git -C "$wt" push origin HEAD:refs/heads/main
+          fi
+          git worktree remove --force "$wt"
       - name: Build the site with tools/build_site.sh (the generators write into site/, then the assets are copied)
         run: tools/build_site.sh
       - name: Verify generated site data matches physics package and registry

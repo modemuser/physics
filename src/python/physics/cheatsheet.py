@@ -668,10 +668,22 @@ _CLK = {1: "2", 2: "2, 2", 3: "2, 3", 4: "5", 5: "2, 8", 6: "3, 12", 7: "2, 18"}
 _RTS = {1: 1, 2: 2, 3: 4, 4: 10, 5: 20, 6: 36, 7: 63}
 _WEY = {1: "2", 2: "4", 3: "12", 4: "120", 5: "1920", 6: "51840", 7: "2903040"}
 _GOLD = {4: r", $\varphi=2\cos\frac\pi5$"}
+SIDES = _SO + "test_the_sides_are_born_storey_by_storey"
+# born at each storey (E_n's roots inside E8's): only the values no lower storey had
+_E_BORN = {1: "$14$", 2: "$15$", 3: "$12$", 4: "$6$, $19$", 7: "$20$"}
+_U_BORN = {1: "$u=0$", 2: r"$\frac15$", 4: r"$\frac1{19}$", 5: r"$\frac13$"}
+_P_BORN = {1: "$p=0$", 2: "$-3$", 4: r"$\pm1$, $3$", 5: "$-5$", 6: "$5$"}
+_T_BORN = {1: "$1/T=0$", 2: r"$\ln\frac32$", 4: r"$\ln\frac23$, $\ln\frac9{10}$, $\ln\frac{10}9$", 5: r"$\ln2$", 6: r"$\ln\frac12$"}
+_M_BORN = {1: "$14$", 2: r"$6\sqrt6$", 3: "$12$", 4: r"$6$, $6\sqrt{10}$", 5: r"$10\sqrt2$", 7: "$20$"}
 for _n in range(1, 8):
     UNITS[_n] = _storey(time=("clocks " + ", ".join(f"${c}$" for c in _CLK[_n].split(", ")) + _GOLD.get(_n, ""), BORN),
                         charge=(rf"${_RTS[_n]}$ positive roots", BORN),
-                        information=(rf"$|W|={_WEY[_n]}$", BORN))
+                        information=(rf"$|W|={_WEY[_n]}$", BORN),
+                        energy=(_E_BORN[_n], SIDES) if _n in _E_BORN else None,
+                        velocity=(_U_BORN[_n], SIDES) if _n in _U_BORN else None,
+                        mass=(_M_BORN[_n], SIDES) if _n in _M_BORN else None,
+                        momentum=(_P_BORN[_n], SIDES) if _n in _P_BORN else None,
+                        temperature=(_T_BORN[_n], SIDES) if _n in _T_BORN else None)
 UNITS[8] = _storey(
     light=(r"$|u|\le\frac13$: not one holon's", _R("distance", "holon")),
     time=(r"$1$ tick; day $30$ ($\Phi_{30}$)", HOLON_UNITS),
@@ -712,6 +724,11 @@ UNITS[12] = _storey(
     entropy=(r"$S=A/4$", _R("area", "projection")),
     information=(r"$4\pi N^2\,2^{-127}$ nats a hole of $N$ protons", _R("area", "projection")),
 )
+
+for _n, _lam, _clk in ((10, "1.17628", ""), (11, "1.23039", r"$\Phi_2$"), (13, "1.28064", r"$\Phi_2\Phi_8$"),
+                       (14, "1.29349", r"$\Phi_5$"), (15, "1.30227", r"$\Phi_2\Phi_3$"), (16, "1.30841", "")):
+    UNITS[_n] = _storey(time=(rf"$\lambda_{{{_n}}}={_lam}$" + (f", {_clk}" if _clk else ""), COX),
+                        distance=(rf"$({_n - 1},1)$: ${_n - 9}$ space directions beside $E_8$", FORM))
 
 # The big sheet (14 Dec): concept rows and constants against the storeys E0..E16 once, left to right. The layers stand
 # inside their storey (LAYERS_AT); the storey's own numbers (UNITS) join the layer it anchors (ANCHOR). The four views
@@ -799,6 +816,7 @@ SHARES: dict[str, dict] = {
         "lens": (r"$N=e^{-2y}$", _R("time", "lens"))},
     r"$4\alpha\omega=1-u^2$": {
         "E0": (r"$4\alpha\omega=1-u^2$", SH),
+        "E5": (r"$\alpha\omega$: $\frac29$", SIDES),
         "holon": (r"$m^2=4\alpha\omega B^2=4E_eE_o$; $\alpha\omega$: $\frac14$, $\frac6{25}$, $\frac{90}{361}$, $\frac29$", SH),
         "projection": (r"$m^2=4B^2\alpha\omega$", _R("mass", "projection"))},
     r"$1/T=\ln(\alpha/\omega)$": {
@@ -839,7 +857,7 @@ POP = {("E0", r"$\aleph=1$"), ("E1", r"$2$"), ("E3", r"$3$"), ("E4", r"$5$"), ("
        ("E4", r"$|W|=120$"), ("E4", r"$10$"), ("E5", r"$|W|=1920$"), ("holon", r"$30$"), ("holon", r"$\daleth=30$"),
        ("holon", r"$1/\alpha=120$"), ("projection", r"$\daleth=30$"), ("projection", r"$\beth=120$"),
        ("projection", r"$\frac1{128}$"), ("projection", r"$\alpha_G=2^{-127}$$^\dagger$"),
-       ("projection", r"$\delta=\tfrac29$"), ("holon", r"$\frac29$"), ("E5", r"$1920$")}
+       ("projection", r"$\delta=\tfrac29$"), ("E5", r"$\frac29$"), ("E5", r"$\frac13$"), ("E5", r"$1920$")}
 
 
 def _pop(key: str, constants: str) -> str:
@@ -904,7 +922,7 @@ def render_big() -> str:
                 c = cells[name, k]
                 row.append(r"\cellcolor{open}" if c is None else rf"\cell{{{c[0]}}}{{{_pop(k, c[1])}}}")
             out.append(name + " & " + " & ".join(row) + r"\\ \hline")
-    out.append(rf"\multicolumn{{{len(BIG_COLUMNS) + 1}}}{{l}}{{Black: the mathematics. {{\color{{val}}Blue: the constants}}, {{\color{{val}}\bfseries bold}} where one is born or storeys meet. "
+    out.append(rf"\multicolumn{{{len(BIG_COLUMNS) + 1}}}{{l}}{{Black: the mathematics. {{\color{{val}}Blue: the constants}}, {{\color{{val}}\bfseries bold}} where one is born or storeys meet; $E_1$ to $E_7$ show only what is born there. "
                r"$^\dagger$ put in. Grey: open. --- cannot be.}\\")
     return "\n".join(head + out + [r"\end{tabular}", r"\end{document}"]) + "\n"
 

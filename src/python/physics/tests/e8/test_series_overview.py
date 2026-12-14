@@ -239,6 +239,42 @@ def test_the_laws_carry_the_ticks() -> None:
     assert config.get("universe_combinations") == 16 * beth == S.group_order(5)
 
 
+def _born(read):
+    """for each storey n = 1..8, the values of read(E_e, E_o) over E_n's roots (E8's roots with support in the first
+    n simple roots) that no lower storey had"""
+    from physics.machine import reflect as F
+    from physics.tests.modem.test_light import ROOTS
+    seen, born = set(), {}
+    for n in range(1, 9):
+        sub = [r for r in ROOTS if all(x == 0 for x in tuple(r)[n:])]
+        assert len(sub) == 2 * S.positive_real_roots(n, 40)          # E_n's roots are the first n coordinates
+        vals = {read(*F.sides(r)) for r in sub}
+        born[n] = vals - seen
+        seen |= vals
+    return born
+
+
+def test_the_sides_are_born_storey_by_storey() -> None:
+    """The holon's energies, speeds and masses, storey by storey (E_n's roots inside E8's): each value is born at one
+    storey and carried up. E1, the chronon: E = 14 at rest (u = 0, m = 14); E2: E = 15, u = 1/5, m = 6 sqrt6; E3: 12;
+    E4: E = 6 and 19, u = 1/19, m = 6 and 6 sqrt10; E5: u = 1/3, so alpha omega = 2/9, m = 10 sqrt2; E6 adds none;
+    E7: 20; E8: 30. |u| = 1 is born nowhere. Momentum comes with a hand: E2 brings -3 only, E4 -1, +1, +3, E5 -5
+    and E6 its mirror +5; so 1/T = ln(E_o/E_e): E2 ln 3/2, E4 ln 2/3, ln 9/10, ln 10/9, E5 ln 2, E6 ln 1/2."""
+    E = _born(lambda e, o: e + o)
+    assert E == {1: {14}, 2: {15}, 3: {12}, 4: {6, 19}, 5: set(), 6: set(), 7: {20}, 8: {30}}
+    u = _born(lambda e, o: abs(Fraction(e - o, e + o)))
+    assert u == {1: {0}, 2: {Fraction(1, 5)}, 3: set(), 4: {Fraction(1, 19)}, 5: {Fraction(1, 3)}, 6: set(), 7: set(), 8: set()}
+    m2 = _born(lambda e, o: 4 * e * o)
+    assert m2 == {1: {196}, 2: {216}, 3: {144}, 4: {36, 360}, 5: {200}, 6: set(), 7: {400}, 8: {900}}
+    shares = _born(lambda e, o: Fraction(o, e + o) * Fraction(e, e + o))
+    assert Fraction(2, 9) in shares[5]
+    p = _born(lambda e, o: e - o)
+    assert p == {1: {0}, 2: {-3}, 3: set(), 4: {-1, 1, 3}, 5: {-5}, 6: {5}, 7: set(), 8: set()}    # E6 mirrors E5
+    t = _born(lambda e, o: Fraction(o, e))                                                          # 1/T = ln(E_o/E_e)
+    assert t == {1: {1}, 2: {Fraction(3, 2)}, 3: set(), 4: {Fraction(2, 3), Fraction(9, 10), Fraction(10, 9)},
+                 5: {Fraction(2)}, 6: {Fraction(1, 2)}, 7: set(), 8: set()}
+
+
 def test_the_holon_gives_each_quantity_its_numbers() -> None:
     """E8 over its 240 roots (the sides E_e, E_o of a day): time 1 tick, a day 30 (the clock Phi_30); energy
     E = E_e + E_o whole, 6 to 30; momentum p = E_e - E_o whole, 0, +-1, +-3, +-5; velocity u = p/E a fraction, 0,

@@ -14,6 +14,8 @@ import math
 from dataclasses import dataclass
 from fractions import Fraction
 
+from physics import config
+
 
 def u_from_shares(alpha: Fraction, omega: Fraction) -> Fraction:
     """u = omega - alpha (requires alpha + omega = 1)."""
@@ -127,7 +129,7 @@ def weak_coupling(day: int | None = None) -> Fraction:
     not derived."""
     if day is None:
         from physics.machine.tick import DAY as day
-    return Fraction(1, day)
+    return Fraction(config.get("weak_per_day"), day)
 
 
 def strong_coupling(day: int | None = None) -> Fraction:
@@ -136,7 +138,7 @@ def strong_coupling(day: int | None = None) -> Fraction:
     (1/alpha_s = 10 at 337 GeV in the measured running, CRY-NEW-180), which is open."""
     if day is None:
         from physics.machine.tick import DAY as day
-    return Fraction(3, day)
+    return Fraction(config.get("strong_per_day"), day)
 
 
 def body(day: int | None = None) -> int:
@@ -154,10 +156,10 @@ def fine_structure(u: Fraction) -> Fraction:
 
 def gravitational_coupling(u: Fraction) -> Fraction:
     """alpha_G = G m^2/(hbar c) in the machine: the charge's coupling halved once per tick of the body,
-    alpha(u) 2^-body = (1 - u^2)/120 x 2^-120; at the hinge 2^-127 (run 2530). PUT IN: the halving per tick of the
-    body (a count match on CODATA's alpha_G, run 2469; no mechanism yet). pi-free: the pi of Gauss and Einstein
+    alpha(u) 2^-body = (1 - u^2)/120 x 2^-120; at the hinge 2^-127 (run 2530). PUT IN (config "gravity_halvings"): the
+    halving per tick of the body (a count match on CODATA's alpha_G, run 2469; no mechanism yet). pi-free: the pi of Gauss and Einstein
     (4 pi G, 8 pi G) comes with the projection onto a sphere."""
-    return fine_structure(u) / 2 ** body()
+    return fine_structure(u) / 2 ** config.get("gravity_halvings")
 
 
 @dataclass(frozen=True)

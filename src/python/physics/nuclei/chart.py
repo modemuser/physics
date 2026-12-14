@@ -1,7 +1,7 @@
 """The binding of a nucleus from helium-4 units on the raster: the formula of table.html, section 5, written out directly.
 
     B(Z, N) = u B(He-4)  +  PAIR (P(u) - 1)  -  UNIT [ push + 1/4 (layers + inner) + odd ]  -  BIT x kind,        u = A / 4
-    BIT = 20 ln 2 x B(deuteron) = 30.83 MeV for a bit of kind
+    BIT = 20 ln 2 x B(deuteron) = 30.84 MeV for a bit of kind
 
 Run the tests against the measured table (IAEA ground states):   .venv/bin/python src/python/physics/tests/nuclei/test_chart.py
 

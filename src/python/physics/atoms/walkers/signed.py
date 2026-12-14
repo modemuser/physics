@@ -43,8 +43,10 @@ BORROWED_LAWS: tuple[str, ...] = (
     "law_pauli_antisymmetry",
 )
 
-# Exact SI 2019 CODATA conversion: h * c / e * 100 [eV * cm]
-CM_INV_TO_EV: float = 6.62607015e-34 * 299792458.0 / 1.602176634e-19 * 100.0
+# h c / e x 100 [eV cm], exact in SI, read from CODATA 2022
+from physics import codata as _codata
+CM_INV_TO_EV: float = (_codata.value("Planck constant")[0] * _codata.value("speed of light in vacuum")[0]
+                       / _codata.value("elementary charge")[0] * 100.0)
 
 # 8 symmetric (+-1, +-1, +-1) hops of the BCC lattice
 _BCC_STEPS: NDArray[np.int64] = np.array(

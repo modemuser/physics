@@ -237,7 +237,7 @@ def test_direction_of_beta_decay():
 def test_stable_nuclides_have_no_beta_way_out():
     st = [k for k, v in MODES.items() if v[1]]
     ok = sum(1 for k in st if released('beta minus', *k) <= 0 and (k[0] <= 2 or released('beta plus or capture', *k) <= 0))
-    assert ok >= 205, (ok, len(st))                                        # of 241 (207 before 8 Dec, 206 before 9 Dec)
+    assert ok >= 204, (ok, len(st))                                        # of 241 (207 before 8 Dec, 206 before 9 Dec; 205 until 14 Dec rested on the deuteron typed as 2.224, IAEA 2.22457)
 
 
 def test_helium_4_does_not_belong_in_the_binding_rule():
@@ -270,7 +270,7 @@ def test_helium_4_does_not_belong_in_the_binding_rule():
 
 def test_bit_of_kind_is_twenty_ln_2_deuterons():
     """The worth of a bit is not fitted: 20 ln 2 x 2.224 = 30.83 MeV. Three per cent either way is clearly worse."""
-    assert abs(nu.bit() - 30.831) < 0.001, nu.bit()
+    assert abs(nu.bit() - 30.839) < 0.001, nu.bit()                        # 30.831 until 14 Dec, from the deuteron typed as 2.224
     at = {w: refit(lambda Z, N, ww=w: columns(Z, N, bit=ww * nu.bit()))[0] for w in (0.97, 1.0, 1.03)}
     assert at[1.0] < at[0.97] - 0.4 and at[1.0] < at[1.03] - 0.05, at      # 2.26, 1.84, 1.92: the table would take 31.07 MeV (1.78)
 

@@ -21,8 +21,10 @@ import numpy as np
 
 from physics.atoms.field.grid import RadialGrid
 
-HARTREE_EV = 27.211386245988
-HARTREE_CM = 219474.6313632
+from physics import codata
+
+HARTREE_EV = codata.value("Hartree energy in eV")[0]                          # CODATA 2022
+HARTREE_CM = codata.value("hartree-inverse meter relationship")[0] / 100      # per cm
 _LETTER = {"s": 0, "p": 1, "d": 2, "f": 3}
 
 

@@ -136,6 +136,28 @@ def test_every_put_in_has_its_price() -> None:
                                        "mass_ratio_mp_me"]
 
 
+def test_put_ins_and_constants_live_in_config() -> None:
+    """14 Dec: every put-in number sits in config, where the user can see and turn it; a module flagged PUT IN reads
+    config; no measured constant is typed into the package (CODATA's values come from physics.codata)."""
+    import ast, os, re
+    from physics import codata
+    for name in ("gravity_halvings", "universe_combinations", "strong_per_day", "weak_per_day"):
+        assert config.setting(name).kind == "put in" and name in config.PRICES, name
+    root = os.path.dirname(os.path.abspath(config.__file__))
+    files = [os.path.join(d, f) for d, _, fs in os.walk(root) if "/tests" not in d for f in fs if f.endswith(".py")]
+    flagged = [f for f in files if "PUT IN" in open(f).read() and f != config.__file__
+               and "config.get(" not in open(f).read()]
+    assert flagged == [], [os.path.relpath(f, root) for f in flagged]
+    known = [v for v, _, _ in (codata.value(q) for q in codata.table()) if v and len(re.sub(r"[^0-9]", "", f"{v:.12g}").strip("0")) >= 7]
+    typed = []
+    for f in files:
+        for n in ast.walk(ast.parse(open(f).read())):
+            if isinstance(n, ast.Constant) and isinstance(n.value, float) and len(repr(n.value).replace(".", "").strip("0-")) >= 7:
+                if any(abs(n.value / k - 1) < 1e-8 for k in known if k * n.value > 0):
+                    typed.append(f"{os.path.relpath(f, root)}:{n.lineno} {n.value}")
+    assert typed == [], typed
+
+
 if __name__ == "__main__":
     for name in sorted(n for n in globals() if n.startswith("test_")):
         globals()[name]()

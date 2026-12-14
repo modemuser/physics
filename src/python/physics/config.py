@@ -36,6 +36,24 @@ class Setting:
 _VALID_KINDS = ("given", "put in", "interpretation", "numerics", "borrowed", "found")
 
 
+def _codata(quantity: str) -> float:
+    """a measured constant, read from CODATA 2022 (physics.codata): never typed here"""
+    from physics import codata
+    return codata.value(quantity)[0]
+
+
+def _iaea(Z: int, N: int) -> float:
+    """a measured binding (MeV), read from the IAEA table (physics.nuclei.measured): never typed here"""
+    from physics.nuclei import measured
+    return measured.binding(Z, N)
+
+
+def _iaea_table(Z: int, N: int) -> float:
+    """a measured binding (MeV) at the rounding of the IAEA table the chart is compared with (ground_states())"""
+    from physics.nuclei import measured
+    return measured.ground_states()[(Z, N)]
+
+
 def _make_defaults() -> dict[str, Setting]:
     entries = [
         Setting(
@@ -138,14 +156,14 @@ def _make_defaults() -> dict[str, Setting]:
         ),
         Setting(
             name="alpha_em",
-            value=1.0 / 137.035999084,
+            value=1.0 / _codata("inverse fine-structure constant"),
             meaning="Put-in fine-structure constant alpha (1/137.036); scale is ratios only, observer ruler is a_B",
             kind="put in",
             used_by=("light.coupling.alpha_guide", "atoms.hydrogen.MinimalAtom", "atoms.hydrogen.scale_ratio_audit", "atoms.field.hartree_fock.light_speed"),
         ),
         Setting(
             name="mass_ratio_mp_me",
-            value=1836.15267343,
+            value=_codata("proton-electron mass ratio"),
             meaning="Proton-to-electron mass ratio m_p/m_e, measured (1836.15267343). In the machine the proton and the electron are mirror roots of equal weight, ratio 1 (CRY-NEW-178); the 1836 is binding, a scale reached by running through the modem, not yet derived. 6 pi^5 (Lenz 1951, 1.9e-5 off) withdrawn as a count match with no structure (CRY-NEW-171). Reduced mass factor mu/m_e = 1 / (1 + m_e/m_p)",
             kind="put in",
             used_by=("atoms.on_the_net.net_atom", "atoms.on_the_net.net_atom_states", "atoms.hydrogen.MinimalAtom", "atoms.hydrogen.scale_ratio_audit"),
@@ -374,14 +392,14 @@ def _make_defaults() -> dict[str, Setting]:
         ),
         Setting(
             name="helium4_binding",
-            value=28.296,
+            value=_iaea_table(2, 2),
             meaning="Measured binding of helium-4 in MeV: the unit of nuclei.chart's cluster chart (a borrowed formula). Moved from a module constant by shake 2 (13 Dec)",
             kind="put in",
             used_by=("nuclei.chart.binding", "nuclei.chart.terms"),
         ),
         Setting(
             name="deuteron_binding",
-            value=2.224,
+            value=_iaea(1, 1),
             meaning="Measured binding of the deuteron in MeV: a bit of kind in nuclei.chart is 20 ln 2 of it. Moved from a module constant by shake 2 (13 Dec)",
             kind="put in",
             used_by=("nuclei.chart.bit",),
@@ -609,6 +627,34 @@ def _make_defaults() -> dict[str, Setting]:
             used_by=("nuclei.chart.binding", "nuclei.chart.residual"),
             to_find="Connected E8 nuclei on the BCC raster deriving PAIR, UNIT, and closures from E8 bond counting",
         ),
+        Setting(
+            name="weak_per_day",
+            value=1,
+            meaning="alpha_W = weak_per_day/day: one per tick of a day, 1/30 (run 2372, a count match, not derived)",
+            kind="put in",
+            used_by=("modem.projection.weak_coupling",),
+        ),
+        Setting(
+            name="strong_per_day",
+            value=3,
+            meaning="alpha_s = strong_per_day/day = 3/30 = 1/10, a third of a day, the hour (CRY-NEW-182, a working assumption)",
+            kind="put in",
+            used_by=("modem.projection.strong_coupling",),
+        ),
+        Setting(
+            name="gravity_halvings",
+            value=120,
+            meaning="alpha_G = alpha(u) 2^-gravity_halvings: the charge's coupling halved once per tick of the body (120); 2^-127 at the hinge (run 2530, CRY-NEW-346; a count match on CODATA's alpha_G, no mechanism yet)",
+            kind="put in",
+            used_by=("modem.projection.gravitational_coupling",),
+        ),
+        Setting(
+            name="universe_combinations",
+            value=1920,
+            meaning="N alpha_G^2 = 1920: the universe's count over Dirac's machine count (run 2532, CRY-NEW-352; read from Planck's H0, 1919.8 +- 11.9; 8 x 240 = 16 x 120 = |W(D5)|, which one open)",
+            kind="put in",
+            used_by=("spacetime.cosmos.count", "spacetime.cosmos.hubble"),
+        ),
     ]
     for e in entries:
         assert e.kind in _VALID_KINDS, e
@@ -657,13 +703,13 @@ def _prices() -> dict[str, NumberClass]:
         "mass_angle": NumberClass("modem", math.pi / 4, "pi/4"),
         "a_B": NumberClass("whole", 4, "4"),
         "g": NumberClass("modem", math.pi / 4, "pi/4"),
-        "alpha_em": NumberClass("measured", machine=Fr(1, 128), form="1/137.035999",
+        "alpha_em": NumberClass("measured", machine=Fr(1, 128), form="1/137.035999177 (CODATA 2022)",
                                 record="CRY-NEW-158, CRY-NEW-159 (1/128 = alpha*omega/30 at the hinge; the modem's 9.036)"),
-        "helium4_binding": NumberClass("measured", form="28.296 MeV", record="CRY-NEW-176 (the light nuclei: He-4 28.38 at kappa = m c^2/ℸ)"),
-        "deuteron_binding": NumberClass("measured", form="2.224 MeV", record="CRY-NEW-175 (sets x_d at kappa = m c^2/ℸ)"),
+        "helium4_binding": NumberClass("measured", form="28.2957 MeV (IAEA)", record="CRY-NEW-176 (the light nuclei: He-4 28.38 at kappa = m c^2/ℸ)"),
+        "deuteron_binding": NumberClass("measured", form="2.22457 MeV (IAEA)", record="CRY-NEW-175 (sets x_d at kappa = m c^2/ℸ)"),
         "chart_pair": NumberClass("measured", form="5.2800 MeV, fitted", record="nuclei.chart (cluster chart, 2457 nuclides)"),
         "chart_count": NumberClass("measured", form="1.0309 MeV, fitted", record="nuclei.chart (cluster chart, 2457 nuclides)"),
-        "mass_ratio_mp_me": NumberClass("measured", machine=1, form="1836.15267343; machine: mirror roots of equal weight",
+        "mass_ratio_mp_me": NumberClass("measured", machine=1, form="1836.152673426 (CODATA 2022); machine: mirror roots of equal weight",
                                         record="CRY-NEW-178"),
         "electric_coupling": NumberClass("modem", math.pi / 4, "pi/4"),
         "shell_drop": NumberClass("rational", Fr(1, 2), "1/2"),
@@ -675,6 +721,10 @@ def _prices() -> dict[str, NumberClass]:
         "boltzmann_day_period": NumberClass("whole", 30, "30"),
         "nucleon_spin_split": NumberClass("rational", Fr(1, 4), "1/4"),
         "fk_alpha": NumberClass("rational", Fr(1, 4), "1/4"),
+        "weak_per_day": NumberClass("whole", 1, "1"),
+        "strong_per_day": NumberClass("whole", 3, "3"),
+        "gravity_halvings": NumberClass("whole", 120, "120 = the body"),
+        "universe_combinations": NumberClass("whole", 1920, "1920"),
         **{n: NumberClass("switch") for n in ("lens_plane", "link_order", "world_meeting", "modem_placement", "net_potential", "coulomb_attraction", "jaynes_1s_target", "place_order",
                                                "observer_directions_continuous")},
     }

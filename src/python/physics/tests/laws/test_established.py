@@ -27,9 +27,9 @@ from physics import quantum
 from physics import spacetime
 from physics.quantum import walk
 from physics.particles import Particle, all_particles
-from physics.particles import measured
+from physics.particles import measured, pdg_views
 
-M_E, M_MU, M_TAU = (measured.mass(i).value for i in ('S003', 'S004', 'S035'))   # PDG, registry/data/pdg_summaries.csv
+M_E, M_MU = (measured.mass(i).value for i in ('S003', 'S004'))   # PDG inputs to Koide's tau; the comparisons: pdg_views
 
 
 def _families() -> list[list[Particle]]:
@@ -561,8 +561,9 @@ Tested: Only the part reached: with the phase delta = 2/9 put in, sqrt(m_k) = mu
     """
     r = sorted(x * x for x in projection.koide_sqrt_masses(2 / 9))
     assert r[0] < r[1] < r[2]
-    assert abs(r[1] / r[0] / (M_MU / M_E) - 1) < 3e-5
-    assert abs(r[2] / r[1] / (M_TAU / M_MU) - 1) < 3e-4
+    mu_e, tau_mu = pdg_views.row("muon_electron_ratio"), pdg_views.row("tau_muon_ratio")    # the PDG comparisons
+    assert abs(mu_e.predicted - r[1] / r[0]) < 1e-12 and abs(tau_mu.predicted - r[2] / r[1]) < 1e-12
+    assert mu_e.within and tau_mu.within
 
 
 def test_H_086_kaluza_klein_E13_five_links():
@@ -585,7 +586,7 @@ Source: Y. Koide, 1982 (memory; not read); the value as in H-022
 Statement: (m_e + m_mu + m_tau)/(sqrt m_e + sqrt m_mu + sqrt m_tau)^2 = 2/3 for the charged leptons, to about 1e-5 with pole masses.
 Tested: Koide's Q = (m_e + m_mu + m_tau)/(sqrt m_e + sqrt m_mu + sqrt m_tau)^2 = 2/3 to about 1e-5 with the 2026 masses quoted in H-096 (m_e = 0.51099895069, m_mu = 105.6583755, m_tau = 1776.93 MeV), and exactly 2/3 for every phase delta of the form sqrt(m_k) = 1 + sqrt 2 cos(delta + 2 pi k/3).
     """
-    assert abs(quantum.koide_Q(M_E, M_MU, M_TAU) - 2 / 3) < 1e-5
+    assert pdg_views.row("koide_Q").within                     # the measured Q against 2/3 (pdg_views)
     for d in np.linspace(0, 6, 13):
         assert abs(projection.koide_ratio(d) - 2 / 3) < 1e-12
 
@@ -657,7 +658,7 @@ Tested: Koide's Q = 2/3 solved for the tau mass with m_e = 0.51099895069 MeV and
     """
     mt = quantum.koide_tau_from(M_E, M_MU)
     assert abs(mt - 1776.969) < 2e-3
-    assert abs(mt - M_TAU) < measured.mass('S035').error_positive
+    assert pdg_views.row("koide_tau").predicted == mt and pdg_views.row("koide_tau").within      # one sigma (pdg_views)
     assert abs(quantum.koide_Q(M_E, M_MU, mt) - 2 / 3) < 1e-12
 
 

@@ -1,0 +1,678 @@
+{
+ "chart": "pdg",
+ "title": "PDG particles, couplings, and masses",
+ "status": "computed",
+ "measured_count": 22,
+ "covered_count": 10,
+ "covered_not_off_count": 5,
+ "coverage": 0.45454545454545453,
+ "median_rel_err": 0.012491419391315421,
+ "median_rel_err_not_off": 2.0575998123466516e-05,
+ "row_count": 15,
+ "within_error_count": 4,
+ "within_1pct_count": 3,
+ "within_limit_count": 1,
+ "off_count": 7,
+ "rows": [
+  {
+   "key": "koide_tau",
+   "name": "tau mass from Koide's Q = 2/3 with the electron and muon",
+   "law": "\\frac{m_e+m_\\mu+m_\\tau}{(\\sqrt{m_e}+\\sqrt{m_\\mu}+\\sqrt{m_\\tau})^2}=\\frac23",
+   "predicted": 1776.9690272931582,
+   "exact": null,
+   "pdgid": [
+    "S035M"
+   ],
+   "measured": 1776.93246513409,
+   "error": 0.08624757282359496,
+   "is_limit": false,
+   "unit": "MeV",
+   "pull": 0.42392102028085554,
+   "rel_err": 2.0575998123466516e-05,
+   "miss": 2.0575998123466516e-05,
+   "status": "within error",
+   "tolerance": "within 1 sigma",
+   "within": true,
+   "off": false,
+   "off_reason": "",
+   "pinned": null,
+   "tests": [
+    "laws/test_established.py::test_H_096_koide_tau_prediction_2026"
+   ],
+   "covers": [
+    "S035M"
+   ]
+  },
+  {
+   "key": "koide_Q",
+   "name": "Koide's Q of the three measured charged leptons",
+   "law": "Q=\\frac{\\sum m_\\ell}{(\\sum \\sqrt{m_\\ell})^2}=\\frac23",
+   "predicted": 0.666666666666667,
+   "exact": null,
+   "pdgid": [
+    "S003M",
+    "S004M",
+    "S035M"
+   ],
+   "measured": 0.6666646025718951,
+   "error": 4.868984556763404e-06,
+   "is_limit": false,
+   "unit": "",
+   "pull": 0.42392715520398655,
+   "rel_err": 3.09615174394722e-06,
+   "miss": 3.09615174394722e-06,
+   "status": "within error",
+   "tolerance": "|rel| <= 1e-05",
+   "within": true,
+   "off": false,
+   "off_reason": "",
+   "pinned": null,
+   "tests": [
+    "laws/test_established.py::test_H_089_koide_Q_two_thirds_alone"
+   ],
+   "covers": []
+  },
+  {
+   "key": "muon_electron_ratio",
+   "name": "muon to electron mass ratio, Koide's form at delta = alpha omega",
+   "law": "\\sqrt{m_k}\\propto 1+\\sqrt2\\cos\\!\\left(\\delta+\\tfrac{2\\pi k}{3}\\right),\\ \\delta=\\alpha\\omega=\\tfrac29:\\ \\frac{m_\\mu}{m_e}",
+   "predicted": 206.77031597272907,
+   "exact": null,
+   "pdgid": [
+    "S004M",
+    "S003M"
+   ],
+   "measured": 206.76828270846718,
+   "error": 4.501453322447532e-06,
+   "is_limit": false,
+   "unit": "",
+   "pull": 451.6906243908407,
+   "rel_err": 9.833540402080671e-06,
+   "miss": 9.833540402080671e-06,
+   "status": "within 1%",
+   "tolerance": "|rel| <= 3e-05",
+   "within": true,
+   "off": false,
+   "off_reason": "",
+   "pinned": null,
+   "tests": [
+    "laws/test_established.py::test_H_082_three_different_lepton_masses_with_two_ninths",
+    "modem/test_modem.py::test_the_screenings_weights_and_the_leptons_places"
+   ],
+   "covers": [
+    "S004M"
+   ]
+  },
+  {
+   "key": "tau_muon_ratio",
+   "name": "tau to muon mass ratio, Koide's form at delta = alpha omega",
+   "law": "\\sqrt{m_k}\\propto 1+\\sqrt2\\cos\\!\\left(\\delta+\\tfrac{2\\pi k}{3}\\right),\\ \\delta=\\tfrac29:\\ \\frac{m_\\tau}{m_\\mu}",
+   "predicted": 16.81804673337755,
+   "exact": null,
+   "pdgid": [
+    "S035M",
+    "S004M"
+   ],
+   "measured": 16.81771517615364,
+   "error": 0.0008162872189681569,
+   "is_limit": false,
+   "unit": "",
+   "pull": 0.4061771594659841,
+   "rel_err": 1.9714760324815052e-05,
+   "miss": 1.9714760324815052e-05,
+   "status": "within error",
+   "tolerance": "|rel| <= 0.0002",
+   "within": true,
+   "off": false,
+   "off_reason": "",
+   "pinned": null,
+   "tests": [
+    "laws/test_established.py::test_H_082_three_different_lepton_masses_with_two_ninths",
+    "modem/test_modem.py::test_the_screenings_weights_and_the_leptons_places"
+   ],
+   "covers": [
+    "S035M"
+   ]
+  },
+  {
+   "key": "sin2_theta_eff",
+   "name": "weak mixing angle at the hinge against the effective angle at the Z",
+   "law": "\\sin^2\\theta_W=\\alpha\\omega=\\frac{1-u^2}{4}=\\frac{15}{64}\\quad(u=-\\tfrac14)",
+   "predicted": 0.234375,
+   "exact": "15/64",
+   "pdgid": [
+    "S044SEF"
+   ],
+   "measured": 0.2314834432284872,
+   "error": 0.00012125983413813213,
+   "is_limit": false,
+   "unit": "",
+   "pull": 23.84595684189123,
+   "rel_err": 0.012491419391315421,
+   "miss": 0.012491419391315421,
+   "status": "off",
+   "tolerance": "off on purpose, miss pinned in [0.012, 0.013]",
+   "within": false,
+   "off": true,
+   "off_reason": "15/64 is read at the hinge; the PDG's effective angle at the Z lies 1.25 per cent below it (no running from the hinge to the Z in the package yet)",
+   "pinned": true,
+   "tests": [
+    "test_layers_sheet.py::test_rates_and_couplings_through_the_six_layers"
+   ],
+   "covers": [
+    "S044SEF"
+   ]
+  },
+  {
+   "key": "w_z_mass_ratio",
+   "name": "W to Z mass ratio from the hinge's weak angle, on shell",
+   "law": "\\frac{m_W}{m_Z}=\\cos\\theta_W=\\sqrt{1-\\tfrac{15}{64}}=\\tfrac78",
+   "predicted": 0.875,
+   "exact": null,
+   "pdgid": [
+    "S043MR"
+   ],
+   "measured": 0.88136,
+   "error": 0.00014999999999998348,
+   "is_limit": false,
+   "unit": "",
+   "pull": -42.40000000000489,
+   "rel_err": -0.007216120540982155,
+   "miss": -0.007216120540982155,
+   "status": "within 1%",
+   "tolerance": "|rel| <= 0.01",
+   "within": true,
+   "off": false,
+   "off_reason": "",
+   "pinned": null,
+   "tests": [
+    "particles/test_pdg_views.py::test_every_row_holds_its_tolerance_or_is_off_on_purpose"
+   ],
+   "covers": [
+    "S043MR"
+   ]
+  },
+  {
+   "key": "w_mass_from_fermi",
+   "name": "W mass from Fermi's constant with the day's weak coupling",
+   "law": "m_W=\\sqrt{\\frac{\\pi\\,\\alpha_W}{\\sqrt2\\,G_F}},\\quad \\alpha_W=\\frac{1}{30}",
+   "predicted": 79.67774236038542,
+   "exact": null,
+   "pdgid": [
+    "S043M"
+   ],
+   "measured": 80.3625,
+   "error": 0.007699999999999818,
+   "is_limit": false,
+   "unit": "GeV",
+   "pull": -88.92956358631042,
+   "rel_err": -0.008520860346736029,
+   "miss": -0.008520860346736029,
+   "status": "within 1%",
+   "tolerance": "|rel| <= 0.015",
+   "within": true,
+   "off": false,
+   "off_reason": "",
+   "pinned": null,
+   "tests": [
+    "laws/test_views_of_the_basics.py::test_alpha_W_in_einstein_is_fermis_constant_over_the_w_mass"
+   ],
+   "covers": [
+    "S043M"
+   ]
+  },
+  {
+   "key": "top_charge",
+   "name": "the up-type quark's charge against the top quark's measured charge",
+   "law": "Q_u=T_3+Y=\\tfrac23",
+   "predicted": 0.6666666666666666,
+   "exact": "2/3",
+   "pdgid": [
+    "Q007TQ"
+   ],
+   "measured": 0.64,
+   "error": 0.08246211251235325,
+   "is_limit": false,
+   "unit": "e",
+   "pull": 0.32338083338177653,
+   "rel_err": 0.04166666666666659,
+   "miss": 0.04166666666666659,
+   "status": "within error",
+   "tolerance": "within 1 sigma",
+   "within": true,
+   "off": false,
+   "off_reason": "",
+   "pinned": null,
+   "tests": [
+    "particles/test_pdg_views.py::test_every_row_holds_its_tolerance_or_is_off_on_purpose"
+   ],
+   "covers": [
+    "Q007TQ"
+   ]
+  },
+  {
+   "key": "up_electron_bare",
+   "name": "u-quark to electron mass ratio, bare holon seesaw",
+   "law": "\\frac{m_u}{m_e}=2\\ \\ \\text{(bare seesaw)}",
+   "predicted": 2.0,
+   "exact": null,
+   "pdgid": [
+    "Q002M",
+    "S003M"
+   ],
+   "measured": 4.2270145507801145,
+   "error": 0.13698658266416963,
+   "is_limit": false,
+   "unit": "",
+   "pull": -16.257172837428662,
+   "rel_err": -0.5268528234351852,
+   "miss": -0.5268528234351852,
+   "status": "off",
+   "tolerance": "off on purpose",
+   "within": false,
+   "off": true,
+   "off_reason": "bare seesaw masses are of order one; the modem's spread is owed",
+   "pinned": null,
+   "tests": [
+    "particles/test_kinematics.py::test_owed_quark_electron_mass_ratios_vs_pdg"
+   ],
+   "covers": [
+    "Q002M"
+   ]
+  },
+  {
+   "key": "down_electron_bare",
+   "name": "d-quark to electron mass ratio, bare holon seesaw",
+   "law": "\\frac{m_d}{m_e}=\\tfrac73\\ \\ \\text{(bare seesaw)}",
+   "predicted": 2.3333333333333335,
+   "exact": null,
+   "pdgid": [
+    "Q001M",
+    "S003M"
+   ],
+   "measured": 9.197670550308581,
+   "error": 0.13698658266417144,
+   "is_limit": false,
+   "unit": "",
+   "pull": -50.109558786523415,
+   "rel_err": -0.7463125776716312,
+   "miss": -0.7463125776716312,
+   "status": "off",
+   "tolerance": "off on purpose",
+   "within": false,
+   "off": true,
+   "off_reason": "bare seesaw masses are of order one; the modem's spread is owed",
+   "pinned": null,
+   "tests": [
+    "particles/test_kinematics.py::test_owed_quark_electron_mass_ratios_vs_pdg"
+   ],
+   "covers": [
+    "Q001M"
+   ]
+  },
+  {
+   "key": "top_electron_bare",
+   "name": "t-quark to electron mass ratio, bare holon seesaw",
+   "law": "\\frac{m_t}{m_e}=\\sqrt{10}\\ \\ \\text{(bare seesaw)}",
+   "predicted": 3.1622776601683795,
+   "exact": null,
+   "pdgid": [
+    "Q007TP",
+    "S003M"
+   ],
+   "measured": 337776.7397651372,
+   "error": 532.7044292696623,
+   "is_limit": false,
+   "unit": "",
+   "pull": -634.0731537572618,
+   "rel_err": -0.9999906379649991,
+   "miss": -0.9999906379649991,
+   "status": "off",
+   "tolerance": "off on purpose",
+   "within": false,
+   "off": true,
+   "off_reason": "bare seesaw masses are of order one; the modem's spread is owed",
+   "pinned": null,
+   "tests": [
+    "particles/test_kinematics.py::test_owed_quark_electron_mass_ratios_vs_pdg"
+   ],
+   "covers": [
+    "Q007TP"
+   ]
+  },
+  {
+   "key": "neutron_proton_bare",
+   "name": "neutron minus proton mass, bare holon",
+   "law": "m_n-m_p=0\\ \\ \\text{(both } m=6\\sqrt6\\text{)}",
+   "predicted": 0.0,
+   "exact": null,
+   "pdgid": [
+    "S017M",
+    "S016M"
+   ],
+   "measured": 1.2933325099999138,
+   "error": 5.608030310904635e-07,
+   "is_limit": false,
+   "unit": "MeV",
+   "pull": -2306215.263289626,
+   "rel_err": -1.0,
+   "miss": -1.0,
+   "status": "off",
+   "tolerance": "off on purpose",
+   "within": false,
+   "off": true,
+   "off_reason": "the bare holon does not split the nucleons; owed",
+   "pinned": null,
+   "tests": [
+    "nuclei/test_nucleon_views.py::test_owed_nucleon_mass_and_splitting_vs_pdg"
+   ],
+   "covers": [
+    "S017M"
+   ]
+  },
+  {
+   "key": "proton_electron_bare",
+   "name": "proton to electron mass ratio, bare holon",
+   "law": "\\frac{m_p}{m_e}=\\frac{E_p}{E_e}=1\\ \\ \\text{(bare holon)}",
+   "predicted": 1.0,
+   "exact": "1",
+   "pdgid": [
+    "S016M",
+    "S003M"
+   ],
+   "measured": 1836.1526734312363,
+   "error": 8.078423941724489e-07,
+   "is_limit": false,
+   "unit": "",
+   "pull": -2271671661.0436873,
+   "rel_err": -0.9994553829785128,
+   "miss": -0.9994553829785128,
+   "status": "off",
+   "tolerance": "off on purpose",
+   "within": false,
+   "off": true,
+   "off_reason": "in the bare holon every root weighs alike; 6 pi^5 is the other row",
+   "pinned": null,
+   "tests": [
+    "nuclei/test_nucleon_views.py::test_owed_nucleon_mass_and_splitting_vs_pdg"
+   ],
+   "covers": []
+  },
+  {
+   "key": "proton_lifetime_x12",
+   "name": "proton lifetime with the X roots where alpha_1 = alpha_2 meet",
+   "law": "\\tau_p\\sim\\frac{M_X^4}{\\alpha_X^2\\,m_p^5},\\quad M_X:\\ \\alpha_1=\\alpha_2",
+   "predicted": 6.526301298432532e+22,
+   "exact": null,
+   "pdgid": [
+    "S016T"
+   ],
+   "measured": 9e+29,
+   "error": null,
+   "is_limit": true,
+   "unit": "years",
+   "pull": null,
+   "rel_err": null,
+   "miss": 7.139575389539094,
+   "status": "off",
+   "tolerance": "off on purpose, miss pinned in [6, 8]",
+   "within": false,
+   "off": true,
+   "off_reason": "the meeting of alpha_1 and alpha_2 puts the X roots too light: the proton decays seven orders below the measured limit; the X roots are excluded there",
+   "pinned": true,
+   "tests": [
+    "modem/test_unification.py::test_owed_the_proton_outlives_the_measured_limit"
+   ],
+   "covers": []
+  },
+  {
+   "key": "proton_lifetime_x23",
+   "name": "proton lifetime with the X roots where alpha_2 = alpha_3 meet",
+   "law": "\\tau_p\\sim\\frac{M_X^4}{\\alpha_X^2\\,m_p^5},\\quad M_X:\\ \\alpha_2=\\alpha_3",
+   "predicted": 3.806805068606824e+36,
+   "exact": null,
+   "pdgid": [
+    "S016T"
+   ],
+   "measured": 9e+29,
+   "error": null,
+   "is_limit": true,
+   "unit": "years",
+   "pull": null,
+   "rel_err": null,
+   "miss": -6.626318129446001,
+   "status": "within limit",
+   "tolerance": "above the lower limit",
+   "within": true,
+   "off": false,
+   "off_reason": "",
+   "pinned": null,
+   "tests": [
+    "modem/test_unification.py::test_owed_the_proton_outlives_the_measured_limit"
+   ],
+   "covers": []
+  }
+ ],
+ "headline": [
+  {
+   "pdgid": "S003M",
+   "name": "electron mass",
+   "covered_by": []
+  },
+  {
+   "pdgid": "S004M",
+   "name": "muon mass",
+   "covered_by": [
+    "muon_electron_ratio"
+   ]
+  },
+  {
+   "pdgid": "S035M",
+   "name": "tau mass",
+   "covered_by": [
+    "koide_tau",
+    "tau_muon_ratio"
+   ]
+  },
+  {
+   "pdgid": "Q002M",
+   "name": "u-quark mass",
+   "covered_by": [
+    "up_electron_bare"
+   ]
+  },
+  {
+   "pdgid": "Q001M",
+   "name": "d-quark mass",
+   "covered_by": [
+    "down_electron_bare"
+   ]
+  },
+  {
+   "pdgid": "Q003M",
+   "name": "s-quark mass",
+   "covered_by": []
+  },
+  {
+   "pdgid": "Q004M",
+   "name": "c-quark mass",
+   "covered_by": []
+  },
+  {
+   "pdgid": "Q005M",
+   "name": "b-quark mass",
+   "covered_by": []
+  },
+  {
+   "pdgid": "Q007TP",
+   "name": "t-quark mass",
+   "covered_by": [
+    "top_electron_bare"
+   ]
+  },
+  {
+   "pdgid": "S043M",
+   "name": "W mass",
+   "covered_by": [
+    "w_mass_from_fermi"
+   ]
+  },
+  {
+   "pdgid": "S044M",
+   "name": "Z mass",
+   "covered_by": []
+  },
+  {
+   "pdgid": "S126M",
+   "name": "Higgs mass",
+   "covered_by": []
+  },
+  {
+   "pdgid": "S043MR",
+   "name": "W/Z mass ratio",
+   "covered_by": [
+    "w_z_mass_ratio"
+   ]
+  },
+  {
+   "pdgid": "S044SEF",
+   "name": "sin^2 theta_eff",
+   "covered_by": [
+    "sin2_theta_eff"
+   ]
+  },
+  {
+   "pdgid": "Q007TQ",
+   "name": "t-quark charge",
+   "covered_by": [
+    "top_charge"
+   ]
+  },
+  {
+   "pdgid": "S016M",
+   "name": "proton mass",
+   "covered_by": []
+  },
+  {
+   "pdgid": "S017M",
+   "name": "neutron mass",
+   "covered_by": [
+    "neutron_proton_bare"
+   ]
+  },
+  {
+   "pdgid": "S008M",
+   "name": "charged pion mass",
+   "covered_by": []
+  },
+  {
+   "pdgid": "S009M",
+   "name": "neutral pion mass",
+   "covered_by": []
+  },
+  {
+   "pdgid": "S067P12",
+   "name": "sin^2 theta_12",
+   "covered_by": []
+  },
+  {
+   "pdgid": "S067P23",
+   "name": "sin^2 theta_23",
+   "covered_by": []
+  },
+  {
+   "pdgid": "S067P13",
+   "name": "sin^2 theta_13",
+   "covered_by": []
+  }
+ ],
+ "missing": [
+  {
+   "pdgid": "S003M",
+   "name": "electron mass",
+   "why": "the unit: the package gives mass ratios, the electron's mass sets the scale"
+  },
+  {
+   "pdgid": "Q003M",
+   "name": "s-quark mass",
+   "why": "no prediction in the package yet"
+  },
+  {
+   "pdgid": "Q004M",
+   "name": "c-quark mass",
+   "why": "no prediction in the package yet"
+  },
+  {
+   "pdgid": "Q005M",
+   "name": "b-quark mass",
+   "why": "no prediction in the package yet"
+  },
+  {
+   "pdgid": "S044M",
+   "name": "Z mass",
+   "why": "no prediction in the package yet"
+  },
+  {
+   "pdgid": "S126M",
+   "name": "Higgs mass",
+   "why": "no prediction in the package yet"
+  },
+  {
+   "pdgid": "S016M",
+   "name": "proton mass",
+   "why": "no prediction in the package yet"
+  },
+  {
+   "pdgid": "S008M",
+   "name": "charged pion mass",
+   "why": "no prediction in the package yet"
+  },
+  {
+   "pdgid": "S009M",
+   "name": "neutral pion mass",
+   "why": "no prediction in the package yet"
+  },
+  {
+   "pdgid": "S067P12",
+   "name": "sin^2 theta_12",
+   "why": "no prediction in the package yet"
+  },
+  {
+   "pdgid": "S067P23",
+   "name": "sin^2 theta_23",
+   "why": "no prediction in the package yet"
+  },
+  {
+   "pdgid": "S067P13",
+   "name": "sin^2 theta_13",
+   "why": "no prediction in the package yet"
+  }
+ ],
+ "no_pdg_value": [
+  {
+   "key": "alpha_s_hinge",
+   "name": "strong coupling at the hinge",
+   "law": "\\alpha_s=\\frac{3}{30}=\\frac{1}{10}",
+   "predicted": 0.1,
+   "exact": "1/10",
+   "why": "the PDG summary table (registry/data/pdg_summaries.csv) has no row for it"
+  },
+  {
+   "key": "alpha_em_hinge",
+   "name": "fine-structure constant at the hinge",
+   "law": "\\alpha=\\alpha_W\\sin^2\\theta_W=\\frac{1}{128}",
+   "predicted": 0.0078125,
+   "exact": "1/128",
+   "why": "the PDG summary table (registry/data/pdg_summaries.csv) has no row for it"
+  },
+  {
+   "key": "alpha_s_meeting",
+   "name": "strong coupling at the Z from the alpha_1 = alpha_2 meeting",
+   "law": "\\frac{1}{\\alpha_3(M_Z)}=\\frac{1}{\\alpha_X}+\\frac{b_3}{2\\pi}\\ln\\frac{M_X}{M_Z}",
+   "predicted": 0.06753407682775713,
+   "exact": "109/1614",
+   "why": "the PDG summary table (registry/data/pdg_summaries.csv) has no row for it"
+  }
+ ],
+ "source": "physics.particles.pdg_views; measured: registry/data/pdg_summaries.csv via physics.particles.measured"
+}

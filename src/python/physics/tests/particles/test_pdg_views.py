@@ -1,0 +1,149 @@
+"""The one list of comparisons with the Particle Data Group (physics.particles.pdg_views, run 2566): every row's
+prediction is the package's own output, every measured value is read from particles.measured, every row names the
+tests that assert through it, and sheets/pdg.json is in step with the list.
+
+Run directly: python -m physics.tests.particles.test_pdg_views
+"""
+from __future__ import annotations
+
+import importlib
+import json
+import math
+import sys
+
+from physics import codata, observer, si
+from physics.modem import projection, unification
+from physics.particles import hadrons, kinematics, measured as PM, pdg_views as V
+from physics import quantum
+
+OFF_ON_PURPOSE = ("sin2_theta_eff", "up_electron_bare", "down_electron_bare", "top_electron_bare",
+                  "neutron_proton_bare", "proton_electron_bare", "proton_lifetime_x12")
+
+
+def test_every_row_holds_its_tolerance_or_is_off_on_purpose() -> None:
+    """A row passes its tolerance (n sigma, a relative bound, a limit), or it is off on purpose: listed here, marked
+    off with its reason, its status 'off', and its miss inside the band where its test pinned it."""
+    for r in V.rows():
+        if r.key in OFF_ON_PURPOSE:
+            assert r.off and r.off_reason and r.status == "off" and not r.within, r
+            assert r.pinned is not False, r
+        else:
+            assert not r.off and r.within, r
+    assert {r.key for r in V.rows() if r.off} == set(OFF_ON_PURPOSE)
+
+
+def test_the_keys_are_one_each_and_row_finds_them() -> None:
+    keys = [r.key for r in V.rows()]
+    assert len(keys) == len(set(keys))
+    for k in keys:
+        assert V.row(k).key == k
+
+
+def test_each_prediction_is_the_package_functions_output() -> None:
+    """The predicted side is the package's own function, called, not typed."""
+    m_e, m_mu = PM.mass("S003").value, PM.mass("S004").value
+    assert V.row("koide_tau").predicted == quantum.koide_tau_from(m_e, m_mu)
+    delta = observer.from_u(observer.THIRDS_U).angle_per_tick
+    r = sorted(x * x for x in projection.koide_sqrt_masses(delta))
+    assert V.row("muon_electron_ratio").predicted == r[1] / r[0]
+    assert V.row("tau_muon_ratio").predicted == r[2] / r[1]
+    assert V.row("sin2_theta_eff").exact == str(unification.hinge_weak_angle())
+    assert V.row("w_z_mass_ratio").predicted == math.sqrt(1 - unification.hinge_weak_angle())
+    assert V.row("top_charge").exact == str(hadrons.quark("u", 0).charge)
+    gaps = kinematics.pdg_matter_ratio_gaps()
+    for key, g in (("up_electron_bare", "u/e"), ("down_electron_bare", "d/e"), ("top_electron_bare", "Q/e")):
+        assert V.row(key).predicted == gaps[g][0]
+    g_f = codata.value("Fermi coupling constant")[0]
+    m_w = math.sqrt(math.pi * float(projection.weak_coupling()) / (math.sqrt(2) * g_f))
+    assert V.row("w_mass_from_fermi").predicted == m_w
+
+
+def test_each_measured_value_is_read_from_particles_measured() -> None:
+    """Every PDG id of every row is in the table; the single-id rows carry the table's value (masses in MeV, the W's in
+    GeV as its row says), the ratios the ratio of the table's values."""
+    for r in V.rows():
+        assert r.pdg and all(PM.value(i).pdgid == i for i in r.pdg), r.key     # KeyError for an id not in the table
+    assert V.row("koide_tau").measured == PM.mass("S035").value
+    assert V.row("sin2_theta_eff").measured == PM.value("S044SEF").value
+    assert V.row("w_z_mass_ratio").measured == PM.value("S043MR").value
+    assert V.row("top_charge").measured == PM.value("Q007TQ").value
+    assert V.row("w_mass_from_fermi").measured == si.convert(PM.mass("S043").value, "MeV", "GeV")
+    assert V.row("muon_electron_ratio").measured == PM.mass("S004").value / PM.mass("S003").value
+    assert V.row("proton_lifetime_x12").measured == PM.value("S016T").value and V.row("proton_lifetime_x12").is_limit
+
+
+def test_each_row_names_existing_tests() -> None:
+    """'path/test_file.py::test_name' resolves to a callable test in physics.tests."""
+    for r in V.rows():
+        assert r.tests, r.key
+        for t in r.tests:
+            path, fn = t.split("::")
+            mod = importlib.import_module("physics.tests." + path[:-len(".py")].replace("/", "."))
+            assert callable(getattr(mod, fn)), t
+
+
+def test_status_follows_the_pull_and_the_relative_error() -> None:
+    """within error: |pull| <= 1; within 1%: |rel| <= 1/100; a lower limit: the prediction above it; else off."""
+    for r in V.rows():
+        if r.is_limit:
+            assert r.pull is None and r.status == ("within limit" if r.predicted >= r.measured else "off")
+            continue
+        assert r.rel_err is not None and r.rel_err == (r.predicted - r.measured) / r.measured
+        if r.error:
+            assert r.pull == (r.predicted - r.measured) / r.error
+        if r.pull is not None and abs(r.pull) <= 1:
+            assert r.status == "within error"
+        elif abs(r.rel_err) <= 1 / 100:
+            assert r.status == "within 1%"
+        else:
+            assert r.status == "off"
+
+
+def test_coverage_is_counted_on_the_headline_list() -> None:
+    """The headline PDG quantities are ids of the table; covered means a row predicts it; the rest are listed missing."""
+    assert all(PM.value(pid).pdgid == pid for pid in V.HEADLINE)
+    c = V.coverage()
+    covered = {pid for r in V.rows() for pid in r.covers}
+    assert covered <= set(V.HEADLINE)
+    assert c["covered_count"] == len(covered) and c["measured_count"] == len(V.HEADLINE)
+    assert c["coverage"] == len(covered) / len(V.HEADLINE)
+    good = {pid for r in V.rows() if not r.off for pid in r.covers}
+    assert c["covered_not_off_count"] == len(good)
+    assert {m["pdgid"] for m in c["missing"]} == set(V.HEADLINE) - covered
+    for pid in ("Q003M", "Q004M", "Q005M", "S044M", "S126M", "S067P12"):
+        assert pid in {m["pdgid"] for m in c["missing"]}
+
+
+def test_the_predictions_with_no_pdg_value_are_listed_apart() -> None:
+    """Couplings the package predicts but the PDG table has no row for (alpha_s(M_Z), alpha(M_Z)): kept apart, not
+    compared; each has its predicted value from the package."""
+    names = {x["key"] for x in V.no_pdg_value()}
+    assert {"alpha_s_hinge", "alpha_em_hinge"} <= names
+    assert next(x for x in V.no_pdg_value() if x["key"] == "alpha_s_hinge")["exact"] == str(projection.strong_coupling())
+
+
+def test_the_json_is_in_step_with_the_rows() -> None:
+    """sheets/pdg.json is what to_json() gives now (rerun `python -m physics.particles.pdg_views` when a row moves),
+    shaped like the NIST status data: chart, title, measured_count, covered_count, coverage, median_rel_err, rows."""
+    with open(V.JSON_PATH, encoding="utf-8") as f:
+        on_disk = json.load(f)
+    now = V.to_json()
+    assert on_disk == json.loads(json.dumps(now))
+    assert now["chart"] == "pdg"
+    for k in ("title", "measured_count", "covered_count", "coverage", "median_rel_err", "rows", "missing"):
+        assert k in now, k
+    assert [r["key"] for r in now["rows"]] == [r.key for r in V.rows()]
+    assert now["within_error_count"] + now["within_1pct_count"] + now["off_count"] + now["within_limit_count"] \
+        == len(now["rows"])
+
+
+def main() -> int:
+    for k, t in list(globals().items()):
+        if k.startswith("test_"):
+            t()
+            print("ok", k, flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

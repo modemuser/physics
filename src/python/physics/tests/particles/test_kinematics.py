@@ -6,7 +6,7 @@ import sys
 from fractions import Fraction
 
 from physics.modem import modulation as M
-from physics.particles import kinematics as PK, measured as PM
+from physics.particles import kinematics as PK, pdg_views as PV
 from physics.quantum import walk
 
 
@@ -52,9 +52,9 @@ def test_owed_quark_electron_mass_ratios_vs_pdg() -> None:
     assert abs(gaps["u/e"][0] - 2.0) < 1e-12
     assert abs(gaps["d/e"][0] - 7.0 / 3.0) < 1e-12
     assert abs(gaps["Q/e"][0] - math.sqrt(10.0)) < 1e-12
-    assert gaps["mu/e"][1] > 100.0
-    assert gaps["t/e"][1] > 1e5
-    assert PM.mass("Q007").value / PM.mass("S003").value > 1e5
+    rows = [PV.row(k) for k in ("up_electron_bare", "down_electron_bare", "top_electron_bare")]   # against the PDG
+    assert all(r.off and r.status == "off" for r in rows)
+    assert PV.row("muon_electron_ratio").measured > 100.0 and rows[2].measured > 1e5
 
 
 def main() -> int:

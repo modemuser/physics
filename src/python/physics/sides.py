@@ -28,6 +28,7 @@ SIDES: dict[str, str] = {
     "physics.machine": "machine",
     "physics.particles": "machine",
     "physics.particles.masses": "application",       # masses are read through the modem (modem.modulation)
+    "physics.particles.pdg_views": "application",     # the PDG comparisons read the modem, the observer and the nucleons
     "physics.modem": "modem",
     "physics.stack": "modem",                        # E9's stack of frames is the modem's level
     "physics.spacetime": "space-time",

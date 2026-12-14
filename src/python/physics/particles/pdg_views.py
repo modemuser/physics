@@ -1,0 +1,436 @@
+"""The package against the Particle Data Group: the ONE list of comparisons (run 2566), the particles' counterpart of
+the NIST view of the atoms and the IAEA chart of the nuclei.
+
+A comparison exists in one place, `COMPARISONS` below; the tests that compare with the PDG assert through it
+(`row(key).within`), and the site reads `sheets/pdg.json`, written from it. Each comparison names
+    key, name, law       a short key, a plain name, the law as a short LaTeX formula
+    predict              a callable into the package that gives the prediction (never a typed value)
+    pdg, measure         the PDG ids read from particles.measured, and how the measured side is made of them
+    tolerance            within n sigma, within a relative bound, above a lower limit, or off on purpose (with its
+                         reason, and the band its test pins the miss in)
+    tests                the tests that assert through the row ('path/test_file.py::test_name' under physics.tests)
+    covers               the headline PDG ids the row predicts (HEADLINE, the coverage)
+
+    rows()        every comparison evaluated: predicted, measured, error, pull, relative error, status
+    row(key)      one of them
+    coverage()    the headline PDG quantities covered by a row, and the ones missing
+    no_pdg_value()  what the package predicts but the PDG table has no row for (alpha_s(M_Z), alpha(M_Z))
+    to_json()     the status data for the site, shaped like the NIST data (chart, title, counts, coverage, rows)
+
+Status of a row: 'within error' when |pull| <= 1, 'within 1%' when |rel| <= 1/100, 'within limit' when a prediction
+lies above a lower limit, else 'off'. Off rows are kept and shown.
+"""
+from __future__ import annotations
+
+import json
+import math
+import os
+import statistics
+from dataclasses import dataclass
+from fractions import Fraction
+from functools import lru_cache
+from typing import Any, Callable
+
+from physics import codata, observer, quantum, si
+from physics.modem import projection, unification
+from physics.nuclei import nucleon_views
+from physics.particles import hadrons, kinematics, measured as PM
+
+BORROWED_LAWS: tuple[str, ...] = ()
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
+JSON_PATH = os.path.join(ROOT, "sheets", "pdg.json")
+TITLE = "PDG particles, couplings, and masses"
+ONE_PER_CENT = 1 / 100
+
+# The headline quantities of the PDG summary tables, by their ids in registry/data/pdg_summaries.csv. alpha_s(M_Z),
+# alpha(M_Z) and the CKM matrix are headline quantities too, but the table has no row for them (see no_pdg_value()).
+HEADLINE: dict[str, str] = {
+    "S003M": "electron mass", "S004M": "muon mass", "S035M": "tau mass",
+    "Q002M": "u-quark mass", "Q001M": "d-quark mass", "Q003M": "s-quark mass",
+    "Q004M": "c-quark mass", "Q005M": "b-quark mass", "Q007TP": "t-quark mass",
+    "S043M": "W mass", "S044M": "Z mass", "S126M": "Higgs mass", "S043MR": "W/Z mass ratio",
+    "S044SEF": "sin^2 theta_eff", "Q007TQ": "t-quark charge",
+    "S016M": "proton mass", "S017M": "neutron mass", "S008M": "charged pion mass", "S009M": "neutral pion mass",
+    "S067P12": "sin^2 theta_12", "S067P23": "sin^2 theta_23", "S067P13": "sin^2 theta_13",
+}
+MISSING_WHY: dict[str, str] = {
+    "S003M": "the unit: the package gives mass ratios, the electron's mass sets the scale",
+}
+
+
+# -- reading the table ------------------------------------------------------------------------------------------------
+
+def read(pdgid: str) -> PM.Measured:
+    """One PDG property, a mass in MeV whatever unit the table uses, anything else as the table gives it."""
+    m = PM.value(pdgid)
+    k = PM.TO_MEV.get(m.unit)
+    if k is None:
+        return m
+    def scale(e: float | None) -> float | None:
+        return None if e is None else e * k
+    return PM.Measured(m.pdgid, m.description, m.value * k, scale(m.error_positive), scale(m.error_negative), "MeV",
+                       m.is_limit, m.text)
+
+
+def _sym(m: PM.Measured) -> float | None:
+    es = [e for e in (m.error_positive, m.error_negative) if e is not None]
+    return sum(es) / len(es) if es else None
+
+
+def _propagate(measure: Callable[..., float], ms: list[PM.Measured]) -> tuple[float, float | None]:
+    """The measured side and its error, linear in each input's (symmetric) error, the inputs independent."""
+    xs = [m.value for m in ms]
+    v = measure(*xs)
+    maybe = [_sym(m) for m in ms]
+    errs = [e for e in maybe if e is not None]
+    if len(errs) < len(maybe):
+        return v, None
+    var = 0.0
+    for i, e in enumerate(errs):
+        shifted = list(xs)
+        shifted[i] += e
+        var += (measure(*shifted) - v) ** 2
+    return v, math.sqrt(var)
+
+
+# -- the predictions: each one call into the package ------------------------------------------------------------------
+
+def _mev(pid: str) -> float:
+    return read(pid).value
+
+
+def _gev(pid: str) -> float:
+    return si.convert(_mev(pid), "MeV", "GeV")
+
+
+def _koide_tau() -> float:
+    return quantum.koide_tau_from(_mev("S003M"), _mev("S004M"))
+
+
+def _lepton_masses() -> list[float]:
+    """Koide's form at the observer's angle per tick at the thirds, alpha omega (2/9), lightest first."""
+    delta = observer.from_u(observer.THIRDS_U).angle_per_tick
+    return sorted(x * x for x in projection.koide_sqrt_masses(delta))
+
+
+def _proton_lifetime(i: int, j: int) -> float:
+    m = unification.meeting(i, j)
+    hbar = si.convert(codata.value("reduced Planck constant in eV s")[0], "eV", "GeV")
+    return unification.proton_lifetime_years(unification.mass_at(m, _gev("S044M")), float(m.inverse_coupling),
+                                             _gev("S016M"), hbar)
+
+
+def _w_mass_from_fermi() -> float:
+    """m_W = sqrt(pi alpha_W/(sqrt2 G_F)), tree level, alpha_W = 1/day, G_F from CODATA, in GeV."""
+    g_f = codata.value("Fermi coupling constant")[0]
+    return math.sqrt(math.pi * float(projection.weak_coupling()) / (math.sqrt(2) * g_f))
+
+
+# -- the list ---------------------------------------------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class Tolerance:
+    kind: str                                   # 'sigma', 'rel', 'limit', 'off'
+    bound: float | None = None                  # n sigma, or the relative bound
+    reason: str = ""                            # for 'off': why it is off
+    band: tuple[float, float] | None = None     # for 'off': the band the test pins the miss in
+
+
+def sigma(n: float) -> Tolerance:
+    return Tolerance("sigma", n)
+
+
+def rel(rel_tol: float) -> Tolerance:
+    return Tolerance("rel", rel_tol)
+
+
+def above_limit() -> Tolerance:
+    return Tolerance("limit")
+
+
+def off(reason: str, miss_tol: tuple[float, float] | None = None) -> Tolerance:
+    return Tolerance("off", None, reason, miss_tol)
+
+
+@dataclass(frozen=True)
+class Comparison:
+    key: str
+    name: str
+    law: str
+    predict: Callable[[], float | Fraction]
+    pdg: tuple[str, ...]
+    measure: Callable[..., float]
+    tolerance: Tolerance
+    tests: tuple[str, ...]
+    covers: tuple[str, ...]
+    unit: str = ""
+
+
+_ESTABLISHED = "laws/test_established.py::"
+_MODEM = "modem/test_modem.py::"
+_SELF = "particles/test_pdg_views.py::test_every_row_holds_its_tolerance_or_is_off_on_purpose"
+def _first(x: float) -> float:
+    return x
+
+
+def _ratio(a: float, b: float) -> float:
+    return a / b
+
+
+def _difference(a: float, b: float) -> float:
+    return a - b
+
+
+def _in_gev(mev: float) -> float:
+    return si.convert(mev, "MeV", "GeV")
+
+
+COMPARISONS: tuple[Comparison, ...] = (
+    Comparison("koide_tau", "tau mass from Koide's Q = 2/3 with the electron and muon",
+               r"\frac{m_e+m_\mu+m_\tau}{(\sqrt{m_e}+\sqrt{m_\mu}+\sqrt{m_\tau})^2}=\frac23",
+               _koide_tau, ("S035M",), _first, sigma(1),
+               (_ESTABLISHED + "test_H_096_koide_tau_prediction_2026",), ("S035M",), "MeV"),
+    Comparison("koide_Q", "Koide's Q of the three measured charged leptons",
+               r"Q=\frac{\sum m_\ell}{(\sum \sqrt{m_\ell})^2}=\frac23",
+               lambda: projection.koide_ratio(observer.from_u(observer.THIRDS_U).angle_per_tick),
+               ("S003M", "S004M", "S035M"), quantum.koide_Q, rel(rel_tol=1e-5),
+               (_ESTABLISHED + "test_H_089_koide_Q_two_thirds_alone",), ()),
+    Comparison("muon_electron_ratio", "muon to electron mass ratio, Koide's form at delta = alpha omega",
+               r"\sqrt{m_k}\propto 1+\sqrt2\cos\!\left(\delta+\tfrac{2\pi k}{3}\right),\ \delta=\alpha\omega=\tfrac29:\ "
+               r"\frac{m_\mu}{m_e}",
+               lambda: _lepton_masses()[1] / _lepton_masses()[0], ("S004M", "S003M"), _ratio, rel(rel_tol=3e-5),
+               (_ESTABLISHED + "test_H_082_three_different_lepton_masses_with_two_ninths",
+                _MODEM + "test_the_screenings_weights_and_the_leptons_places"), ("S004M",)),
+    Comparison("tau_muon_ratio", "tau to muon mass ratio, Koide's form at delta = alpha omega",
+               r"\sqrt{m_k}\propto 1+\sqrt2\cos\!\left(\delta+\tfrac{2\pi k}{3}\right),\ \delta=\tfrac29:\ "
+               r"\frac{m_\tau}{m_\mu}",
+               lambda: _lepton_masses()[2] / _lepton_masses()[1], ("S035M", "S004M"), _ratio, rel(rel_tol=2e-4),
+               (_ESTABLISHED + "test_H_082_three_different_lepton_masses_with_two_ninths",
+                _MODEM + "test_the_screenings_weights_and_the_leptons_places"), ("S035M",)),
+    Comparison("sin2_theta_eff", "weak mixing angle at the hinge against the effective angle at the Z",
+               r"\sin^2\theta_W=\alpha\omega=\frac{1-u^2}{4}=\frac{15}{64}\quad(u=-\tfrac14)",
+               unification.hinge_weak_angle, ("S044SEF",), _first,
+               off("15/64 is read at the hinge; the PDG's effective angle at the Z lies 1.25 per cent below it "
+                   "(no running from the hinge to the Z in the package yet)", miss_tol=(0.012, 0.013)),
+               ("test_layers_sheet.py::test_rates_and_couplings_through_the_six_layers",), ("S044SEF",)),
+    Comparison("w_z_mass_ratio", "W to Z mass ratio from the hinge's weak angle, on shell",
+               r"\frac{m_W}{m_Z}=\cos\theta_W=\sqrt{1-\tfrac{15}{64}}=\tfrac78",
+               lambda: math.sqrt(1 - unification.hinge_weak_angle()), ("S043MR",), _first,
+               rel(rel_tol=ONE_PER_CENT), (_SELF,), ("S043MR",)),
+    Comparison("w_mass_from_fermi", "W mass from Fermi's constant with the day's weak coupling",
+               r"m_W=\sqrt{\frac{\pi\,\alpha_W}{\sqrt2\,G_F}},\quad \alpha_W=\frac{1}{30}",
+               _w_mass_from_fermi, ("S043M",), _in_gev, rel(rel_tol=0.015),
+               ("laws/test_views_of_the_basics.py::test_alpha_W_in_einstein_is_fermis_constant_over_the_w_mass",),
+               ("S043M",), "GeV"),
+    Comparison("top_charge", "the up-type quark's charge against the top quark's measured charge",
+               r"Q_u=T_3+Y=\tfrac23", lambda: hadrons.quark("u", 0).charge, ("Q007TQ",), _first, sigma(1),
+               (_SELF,), ("Q007TQ",), "e"),
+    Comparison("up_electron_bare", "u-quark to electron mass ratio, bare holon seesaw",
+               r"\frac{m_u}{m_e}=2\ \ \text{(bare seesaw)}", lambda: kinematics.pdg_matter_ratio_gaps()["u/e"][0],
+               ("Q002M", "S003M"), _ratio, off("bare seesaw masses are of order one; the modem's spread is owed"),
+               ("particles/test_kinematics.py::test_owed_quark_electron_mass_ratios_vs_pdg",), ("Q002M",)),
+    Comparison("down_electron_bare", "d-quark to electron mass ratio, bare holon seesaw",
+               r"\frac{m_d}{m_e}=\tfrac73\ \ \text{(bare seesaw)}",
+               lambda: kinematics.pdg_matter_ratio_gaps()["d/e"][0],
+               ("Q001M", "S003M"), _ratio, off("bare seesaw masses are of order one; the modem's spread is owed"),
+               ("particles/test_kinematics.py::test_owed_quark_electron_mass_ratios_vs_pdg",), ("Q001M",)),
+    Comparison("top_electron_bare", "t-quark to electron mass ratio, bare holon seesaw",
+               r"\frac{m_t}{m_e}=\sqrt{10}\ \ \text{(bare seesaw)}",
+               lambda: kinematics.pdg_matter_ratio_gaps()["Q/e"][0],
+               ("Q007TP", "S003M"), _ratio, off("bare seesaw masses are of order one; the modem's spread is owed"),
+               ("particles/test_kinematics.py::test_owed_quark_electron_mass_ratios_vs_pdg",), ("Q007TP",)),
+    Comparison("neutron_proton_bare", "neutron minus proton mass, bare holon",
+               r"m_n-m_p=0\ \ \text{(both } m=6\sqrt6\text{)}",
+               lambda: nucleon_views.nucleon_relativistic_vs_pdg()["holon_mn_minus_mp"],
+               ("S017M", "S016M"), _difference, off("the bare holon does not split the nucleons; owed"),
+               ("nuclei/test_nucleon_views.py::test_owed_nucleon_mass_and_splitting_vs_pdg",), ("S017M",), "MeV"),
+    Comparison("proton_electron_bare", "proton to electron mass ratio, bare holon",
+               r"\frac{m_p}{m_e}=\frac{E_p}{E_e}=1\ \ \text{(bare holon)}",
+               lambda: nucleon_views.nucleon_relativistic_vs_pdg()["holon_mp_over_meL"],
+               ("S016M", "S003M"), _ratio, off("in the bare holon every root weighs alike; 6 pi^5 is the other row"),
+               ("nuclei/test_nucleon_views.py::test_owed_nucleon_mass_and_splitting_vs_pdg",), ()),
+    Comparison("proton_lifetime_x12", "proton lifetime with the X roots where alpha_1 = alpha_2 meet",
+               r"\tau_p\sim\frac{M_X^4}{\alpha_X^2\,m_p^5},\quad M_X:\ \alpha_1=\alpha_2",
+               lambda: _proton_lifetime(1, 2), ("S016T",), _first,
+               off("the meeting of alpha_1 and alpha_2 puts the X roots too light: the proton decays seven orders "
+                   "below the measured limit; the X roots are excluded there", miss_tol=(6, 8)),
+               ("modem/test_unification.py::test_owed_the_proton_outlives_the_measured_limit",), (), "years"),
+    Comparison("proton_lifetime_x23", "proton lifetime with the X roots where alpha_2 = alpha_3 meet",
+               r"\tau_p\sim\frac{M_X^4}{\alpha_X^2\,m_p^5},\quad M_X:\ \alpha_2=\alpha_3",
+               lambda: _proton_lifetime(2, 3), ("S016T",), _first, above_limit(),
+               ("modem/test_unification.py::test_owed_the_proton_outlives_the_measured_limit",), (), "years"),
+)
+
+
+@dataclass(frozen=True)
+class Row:
+    key: str
+    name: str
+    law: str
+    predicted: float
+    exact: str | None
+    pdg: tuple[str, ...]
+    measured: float
+    error: float | None
+    is_limit: bool
+    pull: float | None
+    rel_err: float | None
+    miss: float | None              # rel_err, or for a lower limit the orders below it, log10(limit/predicted)
+    status: str
+    within: bool                    # passes its tolerance (never for a row off on purpose)
+    off: bool
+    off_reason: str
+    pinned: bool | None             # for an off row with a band: its miss inside the band
+    tests: tuple[str, ...]
+    covers: tuple[str, ...]
+    unit: str
+    tolerance: str
+
+
+def _status(predicted: float, measured: float, pull: float | None, rel_err: float | None, is_limit: bool) -> str:
+    if is_limit:
+        return "within limit" if predicted >= measured else "off"
+    if pull is not None and abs(pull) <= 1:
+        return "within error"
+    if rel_err is not None and abs(rel_err) <= ONE_PER_CENT:
+        return "within 1%"
+    return "off"
+
+
+def _tolerance_text(t: Tolerance) -> str:
+    if t.kind == "sigma":
+        return f"within {t.bound:g} sigma"
+    if t.kind == "rel":
+        return f"|rel| <= {t.bound:g}"
+    if t.kind == "limit":
+        return "above the lower limit"
+    return "off on purpose" + (f", miss pinned in [{t.band[0]:g}, {t.band[1]:g}]" if t.band else "")
+
+
+def evaluate(c: Comparison) -> Row:
+    p = c.predict()
+    exact = str(p) if isinstance(p, Fraction) else None
+    predicted = float(p)
+    ms = [read(i) for i in c.pdg]
+    is_limit = any(m.is_limit for m in ms)
+    measured, error = _propagate(c.measure, ms)
+    if is_limit:
+        pull = rel_err = None
+        miss = math.log10(measured / predicted)
+    else:
+        rel_err = (predicted - measured) / measured
+        pull = (predicted - measured) / error if error else None
+        miss = rel_err
+    status = _status(predicted, measured, pull, rel_err, is_limit)
+    t = c.tolerance
+    if t.kind == "sigma":
+        within = pull is not None and t.bound is not None and abs(pull) <= t.bound
+    elif t.kind == "rel":
+        within = rel_err is not None and t.bound is not None and abs(rel_err) <= t.bound
+    elif t.kind == "limit":
+        within = predicted >= measured
+    else:
+        within = False
+    pinned = None if t.kind != "off" or t.band is None else (t.band[0] < miss < t.band[1])
+    return Row(c.key, c.name, c.law, predicted, exact, c.pdg, measured, error, is_limit, pull, rel_err, miss, status,
+               within, t.kind == "off", t.reason, pinned, c.tests, c.covers, c.unit, _tolerance_text(t))
+
+
+@lru_cache(maxsize=1)
+def _rows() -> tuple[Row, ...]:
+    return tuple(evaluate(c) for c in COMPARISONS)
+
+
+def rows() -> list[Row]:
+    return list(_rows())
+
+
+def row(key: str) -> Row:
+    for r in _rows():
+        if r.key == key:
+            return r
+    raise KeyError(key)
+
+
+def coverage() -> dict[str, Any]:
+    covered: dict[str, list[str]] = {}
+    good: set[str] = set()
+    for r in _rows():
+        for pid in r.covers:
+            covered.setdefault(pid, []).append(r.key)
+            if not r.off:
+                good.add(pid)
+    missing = [{"pdgid": pid, "name": name, "why": MISSING_WHY.get(pid, "no prediction in the package yet")}
+               for pid, name in HEADLINE.items() if pid not in covered]
+    return {
+        "measured_count": len(HEADLINE),
+        "covered_count": len(covered),
+        "covered_not_off_count": len(good),
+        "coverage": len(covered) / len(HEADLINE),
+        "headline": [{"pdgid": pid, "name": name, "covered_by": covered.get(pid, [])} for pid, name in HEADLINE.items()],
+        "missing": missing,
+    }
+
+
+def no_pdg_value() -> list[dict[str, Any]]:
+    """Predictions the PDG summary table has no row to meet (the table carries no alpha_s(M_Z), alpha(M_Z) or CKM)."""
+    out: list[dict[str, Any]] = []
+    for key, name, law, value in (
+        ("alpha_s_hinge", "strong coupling at the hinge", r"\alpha_s=\frac{3}{30}=\frac{1}{10}",
+         projection.strong_coupling()),
+        ("alpha_em_hinge", "fine-structure constant at the hinge", r"\alpha=\alpha_W\sin^2\theta_W=\frac{1}{128}",
+         unification.hinge_weak_angle() * projection.weak_coupling()),
+        ("alpha_s_meeting", "strong coupling at the Z from the alpha_1 = alpha_2 meeting",
+         r"\frac{1}{\alpha_3(M_Z)}=\frac{1}{\alpha_X}+\frac{b_3}{2\pi}\ln\frac{M_X}{M_Z}",
+         1 / unification.predicted_inverse_coupling(unification.meeting(1, 2), 3)),
+    ):
+        out.append({"key": key, "name": name, "law": law, "predicted": float(value), "exact": str(value),
+                    "why": "the PDG summary table (registry/data/pdg_summaries.csv) has no row for it"})
+    return out
+
+
+def to_json() -> dict[str, Any]:
+    rs = _rows()
+    values = [abs(r.rel_err) for r in rs if r.rel_err is not None]
+    values_not_off = [abs(r.rel_err) for r in rs if r.rel_err is not None and not r.off]
+
+    def count(s: str) -> int:
+        return sum(1 for r in rs if r.status == s)
+    cov = coverage()
+    return {
+        "chart": "pdg",
+        "title": TITLE,
+        "status": "computed",
+        **{k: cov[k] for k in ("measured_count", "covered_count", "covered_not_off_count", "coverage")},
+        "median_rel_err": statistics.median(values) if values else None,
+        "median_rel_err_not_off": statistics.median(values_not_off) if values_not_off else None,
+        "row_count": len(rs),
+        "within_error_count": count("within error"),
+        "within_1pct_count": count("within 1%"),
+        "within_limit_count": count("within limit"),
+        "off_count": count("off"),
+        "rows": [{
+            "key": r.key, "name": r.name, "law": r.law, "predicted": r.predicted, "exact": r.exact,
+            "pdgid": list(r.pdg), "measured": r.measured, "error": r.error, "is_limit": r.is_limit, "unit": r.unit,
+            "pull": r.pull, "rel_err": r.rel_err, "miss": r.miss, "status": r.status, "tolerance": r.tolerance,
+            "within": r.within, "off": r.off, "off_reason": r.off_reason, "pinned": r.pinned,
+            "tests": list(r.tests), "covers": list(r.covers),
+        } for r in rs],
+        "headline": cov["headline"],
+        "missing": cov["missing"],
+        "no_pdg_value": no_pdg_value(),
+        "source": "physics.particles.pdg_views; measured: registry/data/pdg_summaries.csv via physics.particles.measured",
+    }
+
+
+def write(path: str = JSON_PATH) -> str:
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(to_json(), f, indent=1)
+        f.write("\n")
+    return path
+
+
+if __name__ == "__main__":
+    print(write())

@@ -14,7 +14,7 @@ from physics.machine import reflect, tick
 from physics.modem import durations, lens, modulation, projection, screening, tick_laws
 from physics.modem.places import Places
 from physics.nuclei import seesaws
-from physics.particles import measured as PM
+from physics.particles import pdg_views
 from physics.spacetime import cosmos, measured as SM
 
 ROOTS = [Root(r) for r in e8.ROOTS]
@@ -190,13 +190,12 @@ def test_rates_and_couplings_through_the_six_layers() -> None:
 
     # sin^2 theta_W across layers vs CODATA 2022 and PDG S044SEF
     s2w_codata, s2w_sig, _ = codata.value("weak mixing angle")
-    s2w_pdg = PM.value("S044SEF").value
     s2w_hinge = float(projection.weak_mixing(Fraction(-1, 4)))
     assert abs(s2w_hinge - 15.0 / 64.0) < 1e-15
     miss_codata = (s2w_hinge - s2w_codata) / s2w_codata
-    miss_pdg = (s2w_hinge - s2w_pdg) / s2w_pdg
     assert 0.050 < miss_codata < 0.052      # +5.08% vs CODATA on-shell
-    assert 0.012 < miss_pdg < 0.013         # +1.25% vs PDG effective angle at Z
+    s2w_pdg = pdg_views.row("sin2_theta_eff")   # +1.25% vs PDG effective angle at Z: off on purpose, pinned in the row
+    assert s2w_pdg.predicted == s2w_hinge and s2w_pdg.off and s2w_pdg.pinned
     assert (s2w_hinge - s2w_codata) / s2w_sig > 40.0
 
     # Waves formula: sin^2 theta_W = (1 - (f s_2 / (15 E))^2) / 4 = alpha * omega

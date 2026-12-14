@@ -9,9 +9,10 @@ from physics import sides
 def test_every_core_package_has_its_side() -> None:
     assert [sides.side(m) for m in ("physics.e8.en", "physics.machine.world", "physics.particles", "physics.modem.modem",
                                     "physics.stack.frame", "physics.spacetime", "physics.observer", "physics.universe",
-                                    "physics.particles.masses", "physics.nuclei.seesaws", "physics.config")] == [
+                                    "physics.particles.masses", "physics.nuclei.seesaws", "physics.config", "physics.bus")] == [
         "math", "machine", "machine", "modem", "modem", "space-time", "observer", "universe", "application",
-        "application", "settings"]
+        "application", "settings", "bus"]
+    assert not sides.reads(sides.modules()["physics.bus"]), "the bus reads nothing"
 
 
 def test_no_side_reads_the_wrong_way_beyond_its_listed_debts() -> None:

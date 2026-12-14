@@ -10,7 +10,8 @@
                                                      quantum, thermo, molecules, pipeline, labels, blanks,
                                                      particles.masses): may read any side; no side reads it
 
-config is everyone's (the settings and their prices). A side may read the sides in ALLOWED; an application may read
+config is everyone's (the settings and their prices), and so is the bus (physics.bus: the frames that cross between
+the sides; it reads nothing). A side may read the sides in ALLOWED; an application may read
 anything. What still reads the wrong way is listed in DEBTS, each with what it reads and why it is still there: the
 test (tests/test_sides.py) fails on a new wrong-way read and on a debt already paid but still listed.
 """
@@ -30,9 +31,11 @@ SIDES: dict[str, str] = {
     "physics.observer": "observer",
     "physics.universe": "universe",
     "physics.config": "settings",
+    "physics.bus": "bus",
 }
 
 ALLOWED: dict[str, set[str]] = {
+    "bus": set(),
     "math": {"math"},
     "machine": {"math", "machine"},
     "modem": {"math", "machine", "modem", "space-time"},
@@ -100,6 +103,6 @@ def wrong_way() -> set[tuple[str, str]]:
             continue
         for r in reads(path):
             t = side(r)
-            if t != "settings" and t not in ALLOWED[s]:
+            if t not in ("settings", "bus") and t not in ALLOWED[s]:
                 out.add((m, r))
     return out

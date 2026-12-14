@@ -36,6 +36,7 @@ from typing import Sequence
 import numpy as np
 
 from physics import e8
+from physics.bus import EventFrame, MeetFrame, TickFrame
 from physics.e8 import Root
 from physics.machine import tick
 
@@ -98,16 +99,23 @@ class World:
 
     def step(self, n: int = 1) -> None:
         for _ in range(n):
-            j = self.t % 4
-            for c in self.alive:
-                g = self.bit(c.root)
-                if self.own_places:
-                    c.c[j] += g
-                c.log.append((g, j))
-                c.root = Root(int(v) for v in self.W @ np.array(c.root, dtype=np.int64))
-            self.t += 1
+            self.tick()
+
+    def tick(self) -> TickFrame:
+        """One tick; returns what crosses to the modem: each living chronon's (id, bit, link). No root crosses."""
+        j = self.t % 4
+        bits = []
+        for c in self.alive:
+            g = self.bit(c.root)
             if self.own_places:
-                self._meet()
+                c.c[j] += g
+            c.log.append((g, j))
+            bits.append((c.id, g, j))
+            c.root = Root(int(v) for v in self.W @ np.array(c.root, dtype=np.int64))
+        self.t += 1
+        if self.own_places:
+            self._meet()
+        return TickFrame(self.t, tuple(bits))
 
     def unstep(self, n: int = 1) -> None:
         """One tick back, exactly: the meetings of this tick undone, then the hop."""
@@ -132,20 +140,24 @@ class World:
         for cs in at.values():
             self._meet_two(cs)
 
-    def meet(self, ids: Sequence[int]) -> None:
-        """A meeting handed in by the modem (shared places): the chronons now at one place, after this tick."""
-        assert not self.own_places
-        self._meet_two([self.chronons[i] for i in ids if self.chronons[i].died is None])
+    def meet(self, frame: MeetFrame) -> EventFrame | None:
+        """A meeting handed in by the modem (shared places): the chronons at one place after this tick. Returns what
+        it did, by ids (no root crosses), or None."""
+        assert not self.own_places and frame.t == self.t
+        return self._meet_two([self.chronons[i] for i in frame.ids if self.chronons[i].died is None])
 
-    def _meet_two(self, cs: list[Chronon]) -> None:
+    def _meet_two(self, cs: list[Chronon]) -> EventFrame | None:
         if len(cs) == 2:
             a, b = cs
             if a.root == -b.root:
                 self.events.append((self.t, "annihilate", (a.id, b.id), (a.root, b.root)))
                 a.died = b.died = self.t
-            elif self.meeting == "fuse" and a.root @ b.root == -1 and _one_wave(a.root + b.root):
+                return EventFrame(self.t, "annihilate", (a.id, b.id), (a.id, b.id))
+            if self.meeting == "fuse" and a.root @ b.root == -1 and _one_wave(a.root + b.root):
                 self.events.append((self.t, "fuse", (a.id, b.id), (a.root, b.root)))
                 a.root, b.died = a.root + b.root, self.t
+                return EventFrame(self.t, "fuse", (a.id, b.id), (b.id,))
+        return None
 
     # ------------------------------------------------------------------ what the machine hands the modem
     def bits(self, t0: int, n: int) -> dict[int, dict]:

@@ -73,6 +73,17 @@ def test_nothing_leaves_a_place_yet() -> None:
     assert len(m.live) == 1
 
 
+def test_places_read_the_world_only_through_the_bus() -> None:
+    """The places fold TickFrames, hand MeetFrames and read EventFrames: of the world they use only adding roots (the
+    modem's way in), the tick, the meeting, running back and the clock. Never a chronon, a root or a log."""
+    import ast
+    import inspect
+    tree = ast.parse(inspect.getsource(PL))
+    used = {n.attr for n in ast.walk(tree) if isinstance(n, ast.Attribute)
+            and isinstance(n.value, ast.Attribute) and n.value.attr == "world"}
+    assert used == {"add", "tick", "meet", "unstep", "t", "own_places"}, used
+
+
 def main() -> int:
     for k, t in list(globals().items()):
         if k.startswith("test_"):

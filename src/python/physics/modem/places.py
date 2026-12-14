@@ -10,6 +10,9 @@ not move it apart from what shares its place. Places that land on one point afte
 the world (World.meet), which applies its meeting rule if the merged place holds exactly two chronons. A body added is
 one new place; adding meets nothing. Every step is undone exactly (`unstep`).
 
+Through the bus only (physics.bus): the places fold the world's TickFrames, hand it MeetFrames and keep who ended
+from its EventFrames. They never read a chronon of the world, its roots or its log.
+
 Not here yet: anything that leaves a place. Once merged, chronons share a place for ever; what parts them (light sent
 off, a decay) is open.
 """
@@ -18,6 +21,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Sequence
 
+from physics.bus import MeetFrame
 from physics.machine.world import World
 
 
@@ -35,7 +39,8 @@ class Place:
 class Places:
     world: World = field(default_factory=lambda: World(own_places=False))
     places: list[Place] = field(default_factory=list)
-    history: list[tuple[list[tuple[int, int, int]], list[tuple[int, int, int]]]] = field(default_factory=list)
+    history: list[tuple[list[tuple[int, int, int]], list[tuple[int, int, int]], list[int]]] = field(default_factory=list)
+    ended: set[int] = field(default_factory=set)                # chronon ids an EventFrame said ended
 
     def __post_init__(self) -> None:
         assert not self.world.own_places, "the world keeps its own places: give it own_places=False"
@@ -51,7 +56,7 @@ class Places:
         return self.places[-1].id
 
     def _alive(self, p: Place) -> list[int]:
-        return [i for i in p.members if self.world.chronons[i].died is None]
+        return [i for i in p.members if i not in self.ended]
 
     @property
     def live(self) -> list[Place]:
@@ -62,16 +67,18 @@ class Places:
         for _ in range(n):
             j = self.t % 4
             moving = [(p, self._alive(p)) for p in self.live]
-            self.world.step(1)
+            frame = self.world.tick()
+            bit = {cid: g for cid, g, jj in frame.bits}
+            assert all(jj == j for _, _, jj in frame.bits)
             moves = []
             for p, ids in moving:
-                g = sum(self.world.chronons[i].log[-1][0] for i in ids)
+                g = sum(bit[i] for i in ids)
                 p.c[j] += g
                 moves.append((p.id, j, g))
             at: dict[tuple[int, ...], list[Place]] = {}
             for p, _ in moving:
                 at.setdefault(tuple(p.c), []).append(p)
-            merges = []
+            merges, died = [], []
             for ps in at.values():
                 if len(ps) < 2:
                     continue
@@ -80,12 +87,16 @@ class Places:
                     merges.append((keep.id, other.id, len(other.members)))
                     keep.members += other.members
                     other.merged_into = keep.id
-                self.world.meet(self._alive(keep))
-            self.history.append((moves, merges))
+                ev = self.world.meet(MeetFrame(self.t, tuple(self._alive(keep))))
+                if ev is not None:
+                    died += ev.died
+            self.ended.update(died)
+            self.history.append((moves, merges, died))
 
     def unstep(self, n: int = 1) -> None:
         for _ in range(n):
-            moves, merges = self.history.pop()
+            moves, merges, died = self.history.pop()
+            self.ended.difference_update(died)
             for keep, other, k in reversed(merges):
                 self.places[keep].members = self.places[keep].members[:-k]
                 self.places[other].merged_into = None

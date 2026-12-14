@@ -764,12 +764,30 @@ class Pages:
         return self.page(f"{rid}: {d['title'][:90]}", html.escape(rid), "".join(b))
 
     def claim_page(self, r):
-        if r["id"].startswith("CRY-NEW-") or not is_new_map(r):
+        if r["id"].startswith("CRY-NEW-"):
+            return
+        if not is_new_map(r):
+            self.old_map_stub(r["id"])
             return
         d = self.claim_data(r)
         with open(os.path.join(self.out, f"{d['id']}.html"), "w", encoding="utf-8") as f:
             f.write(self.html_page(d))
         self.stats["pages"] += 1
+
+    def old_map_stub(self, rid):
+        """An old-map record gets no page, but its published address stays alive: a stub forwarding to the record on
+        the map (one-map.html#<ID>), with no text of the record."""
+        target = f"../one-map.html#{rid}"
+        canon = f"{self.pages_url}/one-map.html#{rid}"
+        if _SC is not None:
+            body = _SC.redirect_stub_html(target, canon, rid, f"{rid} on the map")
+        else:
+            body = (f"<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>{html.escape(rid)}</title>"
+                    f"<meta http-equiv='refresh' content='0; url={html.escape(target)}'></head>"
+                    f"<body><p>Moved to <a href='{html.escape(target)}'>{html.escape(rid)} on the map</a>.</p></body></html>\n")
+        with open(os.path.join(self.out, f"{rid}.html"), "w", encoding="utf-8") as f:
+            f.write(body)
+        self.stats["old_map_stubs"] += 1
 
     def established_html(self, d):
         eid = d["id"]

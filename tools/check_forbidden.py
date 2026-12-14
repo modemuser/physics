@@ -23,6 +23,7 @@ Implements the explicit allow-list from REVIEW-1.md Point 2 & Addendum:
 Exit 0 if clean, exit 1 if any hit is found.
 """
 import base64
+import collections
 import fnmatch
 import gzip
 import os
@@ -296,15 +297,21 @@ def main():
 
     site_hits = []
     site_scanned = 0
+    site_skipped_hits = collections.Counter()
     for rel in site_files():
         fn = os.path.basename(rel)
         ext = os.path.splitext(fn)[1].lower()
         if ext in BINARY_EXTS or fn == ".DS_Store":
             continue
         srel = site_key(rel)
-        if srel in SITE_ARCHIVE_FILES or srel.startswith("claims/"):
-            continue
         fp = os.path.join(ROOT, rel)
+        if srel in SITE_ARCHIVE_FILES or srel.startswith("claims/"):
+            # skipped, but counted and named, so what the exemption hides stays in plain sight
+            raw = open(fp, encoding="utf-8", errors="replace").read()
+            n = len(SITE_FORB_CI_RE.findall(raw)) + len(SITE_FORB_CS_RE.findall(raw))
+            if n:
+                site_skipped_hits[srel.split("/", 1)[0] + "/" if srel.startswith("claims/") else srel] += n
+            continue
         site_scanned += 1
         raw = open(fp, encoding="utf-8", errors="replace").read()
         for m in SITE_FORB_CI_RE.finditer(raw):
@@ -315,6 +322,9 @@ def main():
     print(f"Forbidden-word scan: {scanned} files scanned, {len(hits)} forbidden hits, {len(measured_hits)} measured-value hits in src/lean/Physics/, "
           f"{len(problems)} private-path problems")
     print(f"Site-only scan: {site_scanned} generated site files scanned, {len(site_hits)} banned hits")
+    if site_skipped_hits:
+        print("  WARNING site files exempted from the site-only scan still hold banned words (not failing): "
+              + ", ".join(f"{k} {v}" for k, v in site_skipped_hits.most_common()))
     for p in problems[:20]:
         print(f"  PRIVATE {p}")
     by_file = {}

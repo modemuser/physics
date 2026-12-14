@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Build site/sheets/ from physics.cheatsheet (read-only) and copy built PDFs / sheets/nist.html.
+"""Build site/sheets/ from physics.cheatsheet (read-only) and copy built PDFs / sheets/nist.html / sheets/hypercube.html.
 
-Never modifies physics/cheatsheet.py, tools/cheatsheet.py, or sheets/nist.html.
+Never modifies physics/cheatsheet.py, tools/cheatsheet.py, sheets/nist.html, or sheets/hypercube.html (tools/hypercube.py
+writes it; the site's copy gets the site title and nav).
 """
 from __future__ import annotations
 
@@ -287,7 +288,36 @@ def build_pdg_placeholder_html() -> str:
     return render_page(f"PDG sheet — {SITE_TITLE}", body, mathjax=False)
 
 
-def build_index(stats: dict, pdfs: dict[str, bool], has_nist: bool, has_pdg: bool, ver: str) -> str:
+HYPERCUBE_BLURB = ("The cube of physics: the units' four directions as a tesseract; "
+                   "turn it to see each law on its edge or face.")
+# the site's nav on the hypercube page, styled with the page's own colours (its palette follows the system theme, so the
+# nav carries no theme button)
+HYPERCUBE_NAV_CSS = (
+    "<style>.sitenav{font:13px/1.4 -apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;display:flex;"
+    "flex-wrap:wrap;align-items:center;gap:.45rem 1rem;padding:.6rem 12px;border-bottom:1px solid var(--faint)}"
+    ".sitenav a,.sitenav a:visited{color:var(--even);text-decoration:none}.sitenav a:hover{text-decoration:underline}"
+    ".sitenav a.home,.sitenav a.home:visited{color:var(--fg);font-weight:600;margin-right:.35rem}"
+    ".sitenav b{color:var(--fg)}.sitenav .sep{color:var(--faint)}</style>"
+)
+
+
+def publish_hypercube_html(raw: str) -> str:
+    """sheets/hypercube.html (written by tools/hypercube.py, self-contained) with the site's title and nav put in; the
+    page's own content is not touched."""
+    if SITE_TITLE not in raw:
+        raw = re.sub(
+            r"<title>(.*?)</title>",
+            lambda m: f"<title>{m.group(1)} — {html.escape(SITE_TITLE)}</title>",
+            raw,
+            count=1,
+        )
+    nav = re.sub(r"<button class='wbtheme'.*?</button>", "", site_nav(active="sheets", prefix="../"))
+    raw = raw.replace("</head>", HYPERCUBE_NAV_CSS + "\n</head>", 1)
+    return re.sub(r"<body[^>]*>", lambda m: m.group(0) + "\n" + nav, raw, count=1)
+
+
+def build_index(stats: dict, pdfs: dict[str, bool], has_nist: bool, has_pdg: bool, ver: str,
+                has_hypercube: bool = False) -> str:
     t = stats["tables"]
     big = stats["big"]
     nist_card = (
@@ -307,6 +337,12 @@ def build_index(stats: dict, pdfs: dict[str, bool], has_nist: bool, has_pdg: boo
         else "<article class='door'><h2>PDG particles sheet</h2>"
         "<p><span class='badge'>Placeholder</span> Placeholder page linked from the NIST sheet while full PDG comparisons are pending.</p>"
         "<div class='links'><a href='pdg.html'>Open placeholder</a> · <a href='../status/pdg.html'>PDG status page</a></div></article>"
+    )
+    hypercube_card = (
+        "<article class='door'><h2>The hypercube</h2>"
+        f"<p>{html.escape(HYPERCUBE_BLURB)}</p>"
+        "<div class='links'><a href='hypercube.html'>Open the hypercube</a></div></article>"
+        if has_hypercube else ""
     )
     p1 = " · <a href='cheatsheet.pdf'>Download PDF</a>" if pdfs.get("cheatsheet.pdf") else ""
     p2 = " · <a href='cheatsheet-big.pdf'>Download PDF</a>" if pdfs.get("cheatsheet-big.pdf") else ""
@@ -330,6 +366,8 @@ def build_index(stats: dict, pdfs: dict[str, bool], has_nist: bool, has_pdg: boo
     <p>Every concept and constant from E<sub>0</sub> through E<sub>16</sub> into standard physics: {big['filled']} of {big['total']} cells filled.</p>
     <div class="links"><a href="cheatsheet-big.html">View HTML</a>{p2}</div>
   </article>
+
+  {hypercube_card}
 
   {nist_card}
 
@@ -369,6 +407,14 @@ def main(argv: list[str] | None = None) -> int:
             if os.path.isfile(ep):
                 shutil.copy2(ep, os.path.join(out_dir, extra))
 
+    hc_html = os.path.join(root, "sheets", "hypercube.html")
+    has_hypercube = os.path.isfile(hc_html)
+    if has_hypercube:
+        with open(hc_html, encoding="utf-8") as f:
+            raw_hc = f.read()
+        with open(os.path.join(out_dir, "hypercube.html"), "w", encoding="utf-8") as f:
+            f.write(publish_hypercube_html(raw_hc))
+
     pdg_html = os.path.join(root, "sheets", "pdg.html")
     has_pdg = os.path.isfile(pdg_html)
     if has_pdg:
@@ -386,12 +432,13 @@ def main(argv: list[str] | None = None) -> int:
     stats["pdfs"] = pdfs
     stats["has_nist"] = has_nist
     stats["has_pdg"] = has_pdg
+    stats["has_hypercube"] = has_hypercube
     with open(os.path.join(out_dir, "sheets.json"), "w", encoding="utf-8") as f:
         json.dump(stats, f, indent=2, sort_keys=True)
         f.write("\n")
 
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
-        f.write(build_index(stats, pdfs, has_nist, has_pdg, site_version(root)))
+        f.write(build_index(stats, pdfs, has_nist, has_pdg, site_version(root), has_hypercube))
 
     print(
         f"build_sheets: wrote {out_dir} "

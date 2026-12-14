@@ -41,6 +41,14 @@ def check_sheets(site_dir: str) -> None:
     nist_html_path = os.path.join(site_dir, "sheets", "nist.html")
     if os.path.isfile(nist_html_path):
         assert 'href="pdg.html"' in open(nist_html_path, encoding="utf-8").read()
+    if os.path.isfile(os.path.join(ROOT, "sheets", "hypercube.html")):
+        # the hypercube page: published with the site's title and nav, linked from the sheets index and the front page
+        assert data["has_hypercube"] is True
+        hc = open(os.path.join(site_dir, "sheets", "hypercube.html"), encoding="utf-8").read()
+        assert SITE_TITLE in hc.split("</title>", 1)[0]
+        assert "<nav class='sitenav'" in hc and "href='../index.html'" in hc
+        assert "href='hypercube.html'" in open(os.path.join(site_dir, "sheets", "index.html"), encoding="utf-8").read()
+        assert "href='sheets/hypercube.html'" in open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
 
 
 def check_iaea(site_dir: str) -> None:
@@ -240,8 +248,11 @@ def check_claims_theme(site_dir: str) -> None:
     assert "background:#f6f6f2" not in sample
     assert "id='wbtheme'" in sample
     assert os.path.isfile(os.path.join(site_dir, "claims", "H-001.html"))
-    assert not os.path.isfile(os.path.join(site_dir, "claims", "BOD-001.html"))
-    assert not os.path.isfile(os.path.join(site_dir, "claims", "CRY-025.html"))
+    # old-map records get no page; their published address forwards to the record on the map
+    for old_id in ("BOD-001", "CRY-025"):
+        stub = open(os.path.join(site_dir, "claims", f"{old_id}.html"), encoding="utf-8").read()
+        assert f"url=../one-map.html#{old_id}" in stub, old_id
+        assert "cite-box" not in stub and len(stub) < 1000, old_id
 
 
 def main() -> int:

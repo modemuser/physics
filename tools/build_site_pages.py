@@ -135,8 +135,16 @@ def build_index(root: str, site_dir: str) -> None:
         "<a href='sheets/cheatsheet.html'>A3 cheat sheets</a>",
         "<a href='sheets/cheatsheet-big.html'>Big sheet (E0–E16)</a>",
     ]
+    has_hypercube = os.path.isfile(os.path.join(root, "sheets", "hypercube.html"))
+    if has_hypercube:
+        sheet_links.append("<a href='sheets/hypercube.html'>The cube of physics</a>")
     if has_nist_sheet:
         sheet_links.append("<a href='sheets/nist.html'>NIST elements sheet</a>")
+    hypercube_line = (
+        "<p><a href='sheets/hypercube.html'>The cube of physics</a>: the units' four directions as a tesseract; "
+        "turn it to see each law on its edge or face.</p>"
+        if has_hypercube else ""
+    )
 
     hash_redirects: dict[str, str] = {}
     rp = os.path.join(root, "registry", "redirects.json")
@@ -187,6 +195,7 @@ def build_index(root: str, site_dir: str) -> None:
   <article class="door">
     <h2>3. Sheets</h2>
     <p>The A3 cheat sheets and the big E<sub>0</sub>–E<sub>16</sub> sheet generated directly from <code>physics.cheatsheet</code>, plus measured periodic tables.</p>
+    {hypercube_line}
     <div class="links">{' · '.join(sheet_links)}</div>
   </article>
 

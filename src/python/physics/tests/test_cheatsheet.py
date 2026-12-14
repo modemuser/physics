@@ -16,7 +16,8 @@ def test_every_cell_points_at_a_test_or_a_function() -> None:
     series_cols = {c[0] for c in C.SERIES_COLUMNS}
     sheets = ([(k, r, cols) for k, r in list(C.ROWS.items()) + list(C.THINGS.items())]
               + [(k, {c: v for c, v in r.items() if c != "ties"}, cols) for k, r in C.CONSTANTS.items()]
-              + [(f"E{n}", r, series_cols) for n, r in C.SERIES.items()])
+              + [(f"E{n}", r, series_cols) for n, r in C.SERIES.items()]
+              + [(f"units E{n}", r, set(C.UNITS_QUANTITIES)) for n, r in C.UNITS.items()])
     for concept, row, want in sheets:
         assert set(row) == want, concept
         for cell in row.values():
@@ -67,19 +68,26 @@ def test_the_series_is_the_first_page_with_e0_to_e16_in_four_bands() -> None:
         assert (row["name"][0] if row["name"] else None) == labels.STOREYS.get(n), n
 
 
-def test_the_series_lists_the_constants_held_at_each_storey() -> None:
-    """A storey's "constants" cell names exactly the rows of CONSTANTS that have a value in the layers sitting at that
-    storey (STOREY_LAYERS: the holon at E8, the waves and the projection at E9, the screen and the lens at E12)."""
-    for n, row in C.SERIES.items():
-        layers = C.STOREY_LAYERS.get(n, ())
-        held = {k for k, r in C.CONSTANTS.items() if any(r[c] is not None and r[c][0] != C.NA for c in layers)}
-        if not held:
-            assert row["constants"] is None, n
-            continue
-        text = row["constants"][0]
-        assert {k for k in C.CONSTANTS if k in text} == held, (n, held)
-    for n, layers in C.STOREY_LAYERS.items():
-        assert all(c in {x[0] for x in C.COLUMNS} for c in layers)
+def test_the_storeys_give_every_concept_row_a_cell() -> None:
+    """14 Dec: the constants column of the series page is split up: the storeys give one cell for every concept
+    row of the first sheet (time, distance, velocity, energy, ...) and one row for every storey E0 to E16; E0 starts
+    every column with 1. The series page keeps no constants column."""
+    flat = [q for _, qs in C.ROW_GROUPS for q in qs]
+    assert list(C.UNITS_QUANTITIES) == flat
+    assert list(C.UNITS) == list(range(17))
+    assert all(set(row) == set(flat) for row in C.UNITS.values())
+    assert all(C.UNITS[0][q][0] == "$1$" for q in flat)
+    assert "constants" not in {c[0] for c in C.SERIES_COLUMNS}
+
+
+def test_the_big_sheet_is_minimal() -> None:
+    """14 Dec: the big sheet puts the concept rows and the constants against every storey E0..E16, the layers and the
+    views; it prints constants and equations only: no source under a cell, no prose outside the formulas."""
+    tex = C.render_big()
+    assert r"\src" not in tex and "test:" not in tex and "fn:" not in tex
+    assert [c for c, _ in C.BIG_COLUMNS] == [f"E{n}" for n in range(17)] + [c[0] for c in C.COLUMNS]
+    assert C.minimal(r"$u=\pm1$: $1-u^2=0$ ($N\psi^2$ owed)") == r"$u=\pm1$, $1-u^2=0$, $N\psi^2$"
+    assert C.minimal(r"$\tfrac{3}{30}$: the hour (put in)") == r"$\tfrac{3}{30}$$^\dagger$"
 
 
 def test_no_cell_is_written_twice() -> None:

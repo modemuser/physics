@@ -1,4 +1,4 @@
-"""Build the cheat sheets of holon theory (the map of the code) into sheets/cheatsheet.pdf.
+"""Build the cheat sheets of holon theory (the map of the code) into sheets/cheatsheet.pdf, and the big sheet into sheets/cheatsheet-big.pdf.
 
     python3 tools/cheatsheet.py
 
@@ -24,12 +24,18 @@ def main() -> int:
     out.mkdir(exist_ok=True)
     (out / "cheatsheet.tex").write_text(C.render())
     subprocess.run(["tectonic", "-X", "compile", "cheatsheet.tex"], cwd=out, check=True, capture_output=True)
+    (out / "cheatsheet-big.tex").write_text(C.render_big())
+    subprocess.run(["tectonic", "-X", "compile", "cheatsheet-big.tex"], cwd=out, check=True, capture_output=True)
     for name, rows in (("series", C.SERIES), ("concepts", C.ROWS), ("things", C.THINGS), ("constants", C.CONSTANTS)):
         cells = [c for r in rows.values() for k, c in r.items() if k != "ties"]
         na = sum(c is not None and c[0] == C.NA for c in cells)
         print(f"{name}: {len(rows)} rows, {sum(c is not None for c in cells) - na} filled, {sum(c is None for c in cells)} open, "
               f"{na} cannot be")
-    print(out / "cheatsheet.pdf")
+    filled = sum(C._big_cell(r, c) != r"\cellcolor{open}" for _, rs in tuple(C.ROW_GROUPS) + tuple(C.CONSTANT_GROUPS)
+                 for r in rs for c, _ in C.BIG_COLUMNS)
+    total = sum(len(rs) for _, rs in tuple(C.ROW_GROUPS) + tuple(C.CONSTANT_GROUPS)) * len(C.BIG_COLUMNS)
+    print(f"big sheet: {filled} of {total} cells filled")
+    print(out / "cheatsheet.pdf", out / "cheatsheet-big.pdf")
     return 0
 
 

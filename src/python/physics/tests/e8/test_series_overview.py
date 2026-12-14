@@ -139,6 +139,36 @@ def test_what_lives_at_e12() -> None:
     assert abs(observer.after_turns(7, 12).y - 7 * math.log(lam)) < 1e-9
 
 
+def test_the_one_gives_every_quantity_one() -> None:
+    """E0, the storey with no node: det 1, Weyl group of order 1, no roots, no clock. The only number it holds is 1, so
+    every quantity starts there as 1: a tick, a link, light's speed, a count of bits (the units page's first row)."""
+    assert S.det_exact(0) == 1 and S.group_order(0) == 1
+    assert S.positive_real_roots(0, 40) == 0 and S.clocks(0) == {}
+
+
+def test_the_holon_gives_each_quantity_its_numbers() -> None:
+    """E8 over its 240 roots (the sides E_e, E_o of a day): time 1 tick, a day 30 (the clock Phi_30); energy
+    E = E_e + E_o whole, 6 to 30; momentum p = E_e - E_o whole, 0, +-1, +-3, +-5; velocity u = p/E a fraction, 0,
+    1/19, 1/5, 1/3 (never 1: light is not one holon's); mass m = 2 sqrt(E_e E_o): whole where the sides are equal
+    (6, 12, 14, 20, 30), a surd where they are not (6 sqrt10, 6 sqrt6, 10 sqrt2: the moving ones)."""
+    import math
+    from physics.machine import reflect as F
+    from physics.tests.modem.test_light import ROOTS
+    assert S.clocks(8) == {30: 1}
+    sides = {tuple(F.sides(a)) for a in ROOTS}
+    E = {e + o for e, o in sides}
+    p = {e - o for e, o in sides}
+    u = {abs(Fraction(e - o, e + o)) for e, o in sides}
+    assert E == {6, 12, 14, 15, 19, 20, 30}
+    assert {abs(x) for x in p} == {0, 1, 3, 5}
+    assert u == {0, Fraction(1, 19), Fraction(1, 5), Fraction(1, 3)}
+    m2 = {4 * e * o for e, o in sides}
+    assert m2 == {36, 144, 196, 200, 216, 360, 400, 900}
+    whole = {round(math.sqrt(x)) for x in m2 if math.isqrt(x) ** 2 == x}
+    surds = {x for x in m2 if math.isqrt(x) ** 2 != x}
+    assert whole == {6, 12, 14, 20, 30} and surds == {200, 216, 360}   # 10 sqrt2, 6 sqrt6, 6 sqrt10
+
+
 def main() -> int:
     for k, t in list(globals().items()):
         if k.startswith("test_"):

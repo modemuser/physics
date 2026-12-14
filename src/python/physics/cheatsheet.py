@@ -11,6 +11,8 @@ the E series (SERIES, run 2521), then the concepts, the things and the constants
 """
 from __future__ import annotations
 
+import re
+
 
 COLUMNS: tuple[tuple[str, str, str], ...] = (
     ("holon", "one holon", "E8: one root, the tick's two sides"),
@@ -466,8 +468,8 @@ CONSTANTS: dict[str, dict] = {
 
 # The overview (run 2521), the first page: the E series E0..E16, one row a storey, what each storey is (its form, roots,
 # Coxeter element), the numbers it brings, and where its cells sit on the other sheets. "lives here" names things of
-# THINGS and layers of COLUMNS; STOREY_LAYERS says which layers sit at a storey, and "constants" lists the rows of
-# CONSTANTS with a value in those layers (tests/test_cheatsheet.py checks both).
+# THINGS and layers of COLUMNS; STOREY_LAYERS says which layers sit at a storey. The constants moved to the big sheet
+# (14 Dec), one row each against every storey and layer.
 SERIES_COLUMNS: tuple[tuple[str, str, str], ...] = (
     ("name", "name", "the storey"),
     ("form", "form", "det of the Cartan matrix; signature"),
@@ -475,7 +477,6 @@ SERIES_COLUMNS: tuple[tuple[str, str, str], ...] = (
     ("Coxeter", "Coxeter", "the n reflections in turn"),
     ("numbers", "numbers", "the kind that first enters"),
     ("lives here", "lives here", "things and layers of the other sheets"),
-    ("constants", "constants", "rows of the constants sheet held here"),
 )
 SERIES_GROUPS: tuple[tuple[str, tuple[int, ...]], ...] = (
     ("below the holon", (0, 1, 2, 3, 4, 5, 6, 7)),
@@ -492,7 +493,6 @@ COX = _SO + "test_the_coxeter_element_turns_then_shears_then_stretches"
 CLOCKS = _SO + "test_the_clocks_bring_their_numbers"
 HOLON_NUMBERS = _SO + "test_the_holon_counts_whole_numbers_and_fractions"
 PROJ_NUMBERS = _SO + "test_the_projection_brings_pi_and_logarithms"
-HELD = T + "test_cheatsheet.py::test_the_series_lists_the_constants_held_at_each_storey"
 NAMED = F + "labels.STOREYS"
 
 
@@ -504,7 +504,7 @@ def _lorentz(n: int, lam: str, clocks: str, degree: int, name: str | None = None
         "roots": (r"infinite; $2\delta+a_{10}$ imaginary, norm $-2$", ROOTS_N),
         "Coxeter": (rf"$\lambda_{{{n}}}={lam}$" + (rf"; clocks {clocks}" if clocks else ""), COX),
         "numbers": (rf"a Salem number of degree {degree}", COX),
-        "lives here": None, "constants": None,
+        "lives here": None,
     }
 
 
@@ -515,7 +515,7 @@ SERIES: dict[int, dict] = {
         "roots": (r"$0$", ROOTS_N),
         "Coxeter": None,
         "numbers": (r"$1$: $\det=|W|=1$", HOLON_NUMBERS),
-        "lives here": None, "constants": None,
+        "lives here": None,
     },
     1: {
         "name": ("the chronon", NAMED),
@@ -524,7 +524,7 @@ SERIES: dict[int, dict] = {
         "Coxeter": (r"order $2$: $-1$", COX),
         "numbers": (r"whole numbers: the clock $-1$, $\Phi_2$", CLOCKS),
         "lives here": (r"the chronon: a root and its opposite", ROOTS_N),
-        "constants": None,
+       
     },
     2: {
         "name": ("the latch", NAMED),
@@ -532,7 +532,7 @@ SERIES: dict[int, dict] = {
         "roots": (r"$4$", ROOTS_N),
         "Coxeter": (r"order $2$: $(x+1)^2$", COX),
         "numbers": (r"nothing new", CLOCKS),
-        "lives here": None, "constants": None,
+        "lives here": None,
     },
     3: {
         "name": ("the triangle", NAMED),
@@ -540,7 +540,7 @@ SERIES: dict[int, dict] = {
         "roots": (r"$8$", ROOTS_N),
         "Coxeter": (r"order $6$: $\Phi_2\Phi_3$", COX),
         "numbers": (r"fractions and $\sqrt{-3}$: $\cos\frac{2\pi}{3}=-\frac12$", CLOCKS),
-        "lives here": None, "constants": None,
+        "lives here": None,
     },
     4: {
         "name": ("the hub", NAMED),
@@ -548,7 +548,7 @@ SERIES: dict[int, dict] = {
         "roots": (r"$20$", ROOTS_N),
         "Coxeter": (r"$h=5$: $\Phi_5$", COX),
         "numbers": (r"$\sqrt5$, $\phi$: $2\cos\frac{2\pi}{5}=\phi-1$", CLOCKS),
-        "lives here": None, "constants": None,
+        "lives here": None,
     },
     5: {
         "name": ("the four", NAMED),
@@ -556,7 +556,7 @@ SERIES: dict[int, dict] = {
         "roots": (r"$40$", ROOTS_N),
         "Coxeter": (r"$h=8$: $\Phi_2\Phi_8$", COX),
         "numbers": (r"$\sqrt2$", CLOCKS),
-        "lives here": None, "constants": None,
+        "lives here": None,
     },
     6: {
         "name": ("the sixteen", NAMED),
@@ -564,7 +564,7 @@ SERIES: dict[int, dict] = {
         "roots": (r"$72$", ROOTS_N),
         "Coxeter": (r"$h=12$: $\Phi_3\Phi_{12}$", COX),
         "numbers": (r"$\sqrt3$", CLOCKS),
-        "lives here": None, "constants": None,
+        "lives here": None,
     },
     7: {
         "name": ("the families", NAMED),
@@ -572,7 +572,7 @@ SERIES: dict[int, dict] = {
         "roots": (r"$126$", ROOTS_N),
         "Coxeter": (r"$h=18$: $\Phi_2\Phi_{18}$", COX),
         "numbers": (r"a cubic: $\mathbb{Q}(\cos\frac{\pi}{9})$ of degree 3", CLOCKS),
-        "lives here": None, "constants": None,
+        "lives here": None,
     },
     8: {
         "name": ("the holon", NAMED),
@@ -582,7 +582,6 @@ SERIES: dict[int, dict] = {
         "numbers": (r"sides whole, $u$ fractions (denominators 3, 5, 19); clock $\mathbb{Q}(\zeta_{30})\ni\sqrt5,\sqrt{-3}$, "
                     r"$\not\ni\sqrt3$: nothing new", HOLON_NUMBERS),
         "lives here": (r"one holon: chronon, quark, electron, nucleon, nucleus (one root each)", ONE_ROOT),
-        "constants": (r"$c$, $k_B$, $G$, $\alpha$, $\sin^2\theta_W$, $\alpha_s$, $m_p/m_e$", HELD),
     },
     9: {
         "name": ("the stack (the modem)", NAMED),
@@ -592,7 +591,6 @@ SERIES: dict[int, dict] = {
         "numbers": (r"$\pi$ and logarithms: $\theta=\arcsin u$, light at $\frac{\pi}{2}$; "
                     r"$\varphi=\frac12\ln\frac{1+u}{1-u}$: the reals", PROJ_NUMBERS),
         "lives here": (r"the waves: steady $+$ clocks 2, 3, 5 of ranks 1, 2, 4", COX),
-        "constants": (r"$c$, $G$, $\alpha$, $\sin^2\theta_W$, $\alpha_s$, $m_\mu/m_e$, $m_\tau/m_\mu$", HELD),
     },
     10: _lorentz(10, "1.17628", "", 10, "the web") | {
         "form": (r"$\det=-1$: unimodular, Lorentzian $(9,1)$", FORM),
@@ -600,8 +598,7 @@ SERIES: dict[int, dict] = {
     11: _lorentz(11, "1.23039", r"$\Phi_2$", 10),
     12: _lorentz(12, "1.26123", r"$\Phi_3$", 10, "space-time") | {
         "form": (r"$\det=-3$; $(11,1)$; the complement of $E_8$ $(3,1)$", FORM),
-        "lives here": (r"the screen: four null links, $(3,1)$; the lens: depth $y=k\ln\lambda_{12}$", _SO + "test_what_lives_at_e12"),
-        "constants": (r"$c$, $G$, $\alpha$, $\alpha_s$, $m_p/m_e$, $m_\mu/m_e$, $m_\tau/m_\mu$", HELD)},
+        "lives here": (r"the screen: four null links, $(3,1)$; the lens: depth $y=k\ln\lambda_{12}$", _SO + "test_what_lives_at_e12")},
     13: _lorentz(13, "1.28064", r"$\Phi_2\Phi_8$", 8),
     14: _lorentz(14, "1.29349", r"$\Phi_5$", 10),
     15: _lorentz(15, "1.30227", r"$\Phi_2\Phi_3$", 12),
@@ -651,9 +648,115 @@ def _table(rows: dict, label_width: str = "1.95cm", groups: tuple = (), ties: bo
     return out + [r"\end{tabular}"]
 
 
+# The units by storey (14 Dec): every concept row of the first sheet as a column, every storey E0..E16 as a row; E0
+# starts every quantity with 1, the storeys above pick up whole numbers, fractions, surds, pi and logarithms. These are
+# the storey columns of the big sheet.
+UNITS_QUANTITIES: tuple[str, ...] = tuple(q for _, qs in ROW_GROUPS for q in qs)
+ONE = _SO + "test_the_one_gives_every_quantity_one"
+HOLON_UNITS = _SO + "test_the_holon_gives_each_quantity_its_numbers"
+_R = lambda q, layer: ROWS[q][layer][1]          # the test behind a concept cell, reused
+
+
+def _storey(**cells) -> dict:
+    return {q: cells.get(q) for q in UNITS_QUANTITIES}
+
+
+UNITS: dict[int, dict] = {n: _storey() for n in range(17)}
+UNITS[0] = {q: ("$1$", ONE) for q in UNITS_QUANTITIES}
+UNITS[1] = _storey(time=(r"clock $-1$: back after $2$", CLOCKS))
+UNITS[8] = _storey(
+    light=(r"$|u|\le\frac13$: not one holon's", _R("distance", "holon")),
+    time=(r"$1$ tick; day $30$ ($\Phi_{30}$)", HOLON_UNITS),
+    distance=(r"$u$ a tick: $0,\frac1{19},\frac15,\frac13$", _R("distance", "holon")),
+    velocity=(r"$u=p/E$: $0,\frac1{19},\frac15,\frac13$", HOLON_UNITS),
+    energy=(r"$E=E_e+E_o$: $6,12,14,15,19,20,30$", HOLON_UNITS),
+    momentum=(r"$p=E_e-E_o$: $0,\pm1,\pm3,\pm5$", HOLON_UNITS),
+    mass=(r"$m=2\sqrt{E_eE_o}$: $6,12,14,20,30$; $10\sqrt2,6\sqrt6,6\sqrt{10}$", HOLON_UNITS),
+    charge=(r"$1/\alpha=120$ at $u=0$", CONSTANTS[r"$\alpha$"]["holon"][1]),
+    gravity=(r"$\alpha_G=\alpha\,2^{-120}$ (put in)", CONSTANTS[r"$G$"]["holon"][1]),
+    information=(r"$1$ bit a tick; $8$ a chronon", _R("information", "holon")),
+    entropy=(r"$\ln\binom{B}{Q}$", _R("entropy", "holon")),
+    temperature=(r"$1/T=\ln\frac{E_o}{E_e}$: $0,\ln\frac{10}9,\ln\frac32,\ln2$", _R("temperature", "holon")),
+)
+UNITS[9] = _storey(
+    light=(r"$u=1$ at $\theta=\frac\pi2$", PROJ_NUMBERS),
+    time=(r"$N=e^{-2\varphi}$", _R("time", "projection")),
+    distance=(r"$\psi=2\omega$", _R("distance", "projection")),
+    velocity=(r"$u=\sin\theta=\tanh\varphi$", _R("velocity", "projection")),
+    energy=(r"$B=E_e+E_o$", _R("energy", "projection")),
+    momentum=(r"$Bu$", _R("momentum", "projection")),
+    mass=(r"$m^2=4B^2\alpha\omega$", _R("mass", "projection")),
+    charge=(r"$\alpha=\frac{1-u^2}{120}$; $\frac1{128}$ at $u=-\frac14$", FINE),
+    gravity=(r"$\alpha_G=2^{-127}$ at the hinge (put in)", CONSTANTS[r"$G$"]["holon"][1]),
+    area=(r"$R=2M$, $A=16\pi M^2$", _R("area", "projection")),
+    entropy=(r"$\ln2$ at $\alpha=\omega$", _R("entropy", "waves")),
+    temperature=(r"$1/T=-2\varphi$", _R("temperature", "projection")),
+)
+UNITS[12] = _storey(
+    light=(r"one link a step", _R("light", "screen")),
+    time=(r"one step", _R("time", "screen")),
+    distance=(r"light: $\frac12$ a cube side a step", _R("distance", "quantum")),
+    velocity=(r"light: $\frac12$", _R("velocity", "quantum")),
+    energy=(r"$E=\frac14\sum_jc_j$", _R("energy", "screen")),
+    mass=(r"$m^2=(\sum c)^2-|c|^2$", _R("mass", "screen")),
+    charge=(r"$Y(-1,-1,-1,0)+T_3(1,1,1,-2)$", _R("charge", "screen")),
+    gravity=(r"$G(x)\to1/r$", _R("gravity", "screen")),
+    entropy=(r"$S=A/4$", _R("area", "projection")),
+    information=(r"$4\pi N^2\,2^{-127}$ nats a hole of $N$ protons", _R("area", "projection")),
+)
+
+# The big sheet (14 Dec): concept rows and constants against every storey, the layers and the views; constants and
+# equations only. Storey columns come from UNITS (the constants start at 1 on E0), layer columns from ROWS and CONSTANTS.
+BIG_COLUMNS: tuple[tuple[str, str], ...] = tuple((f"E{n}", rf"$E_{{{n}}}$") for n in range(17)) + tuple((c[0], c[1]) for c in COLUMNS)
+BIG_GROUPS = (("the storeys", 17), ("the holon", 2), ("the modem", 4), ("the views", 4))
+
+
+def minimal(latex: str) -> str:
+    """a cell as constants and equations only: its formulas joined, a put-in marked with a dagger; a cell with no
+    formula keeps its words"""
+    maths = re.findall(r"\$[^$]+\$", latex)
+    out = ", ".join(maths) if maths else latex
+    return out + (r"$^\dagger$" if "put in" in latex else "")
+
+
+def _big_cell(row_name: str, col: str) -> str:
+    if col.startswith("E"):
+        n = int(col[1:])
+        if row_name in UNITS_QUANTITIES:
+            x = UNITS[n][row_name]
+        else:
+            x = ("$1$", ONE) if n == 0 else None
+    else:
+        x = (ROWS.get(row_name) or CONSTANTS.get(row_name) or {}).get(col)
+    if x is None:
+        return r"\cellcolor{open}"
+    return "---" if x[0] == NA else minimal(x[0])
+
+
+def render_big() -> str:
+    head = [r"\documentclass[border=20pt]{standalone}",
+            r"\usepackage{amsmath,amssymb,array,xcolor,colortbl}",
+            r"\definecolor{open}{gray}{0.9}\definecolor{band}{rgb}{0.93,0.95,1}",
+            r"\renewcommand{\arraystretch}{1.5}\setlength{\tabcolsep}{3pt}", r"\begin{document}\footnotesize"]
+    rows = [r for _, rs in tuple(ROW_GROUPS) + tuple(CONSTANT_GROUPS) for r in rs]
+    empty = {c for c, _ in BIG_COLUMNS if all(_big_cell(r, c) == r"\cellcolor{open}" for r in rows)}
+    width = {c: ("0.9cm" if c in empty else "3.6cm" if c.startswith("E") else "5.4cm") for c, _ in BIG_COLUMNS}
+    spec = r">{\bfseries}p{1.9cm}|" + "|".join(rf">{{\raggedright\arraybackslash}}p{{{width[c]}}}" for c, _ in BIG_COLUMNS)
+    out = [r"\begin{tabular}{" + spec + "}",
+           " & " + " & ".join(rf"\multicolumn{{{k}}}{{c|}}{{\textbf{{{g}}}}}" for g, k in BIG_GROUPS) + r"\\ \hline",
+           " & " + " & ".join(rf"\textbf{{{lab}}}" for _, lab in BIG_COLUMNS) + r"\\ \hline\hline"]
+    for title, names in tuple(ROW_GROUPS) + tuple(CONSTANT_GROUPS):
+        out.append(rf"\multicolumn{{{len(BIG_COLUMNS) + 1}}}{{l}}{{\cellcolor{{band}}\itshape {title}}}\\ \hline")
+        for name in names:
+            out.append(name + " & " + " & ".join(_big_cell(name, c) for c, _ in BIG_COLUMNS) + r"\\ \hline")
+    out.append(rf"\multicolumn{{{len(BIG_COLUMNS) + 1}}}{{l}}{{$^\dagger$ put in. Grey: open. --- cannot be.}}\\")
+    tail = [r"\end{tabular}", r"\end{document}"]
+    return "\n".join(head + out + tail) + "\n"
+
+
 def _series_table() -> list[str]:
     widths = {"name": "2.5cm", "form": "4.6cm", "roots": "4.3cm", "Coxeter": "5.2cm", "numbers": "6.4cm",
-              "lives here": "5.8cm", "constants": "4.6cm"}
+              "lives here": "5.8cm"}
     cols = [c[0] for c in SERIES_COLUMNS]
     spec = ">{\\bfseries}p{1.0cm}|" + "|".join(f">{{\\raggedright\\arraybackslash}}p{{{widths[c]}}}" for c in cols)
     out = [r"\begin{tabular}{" + spec + "}",

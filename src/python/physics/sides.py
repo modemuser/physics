@@ -33,6 +33,7 @@ SIDES: dict[str, str] = {
     "physics.particles.composites": "application",    # hadrons as sets of roots: parts and fused sides
     "physics.particles.hand_pairing": "application",  # the Dirac table's joined pairs fused: the lepton angle 2/9
     "physics.particles.quark_colour": "application",  # the quark angle under the running and colour factors
+    "physics.particles.mixing": "application",        # the Dirac tables diagonalised: CKM and PMNS from the package
     "physics.modem": "modem",
     "physics.stack": "modem",                        # E9's stack of frames is the modem's level
     "physics.spacetime": "space-time",

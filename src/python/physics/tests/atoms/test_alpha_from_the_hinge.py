@@ -24,7 +24,7 @@ def test_the_hinge_read_at_the_z_with_the_w_gives_alpha_at_zero() -> None:
     inv128 = 1 / float(projection.fine_structure(Fraction(-1, 4)))
     inv0 = SC.inverse_alpha_at_zero_read_by_the_modem(inv128, m["Z"], pairs, m["W"])
     target = 1 / codata.value("fine-structure constant")[0]
-    assert abs(inv0 - target) < 0.03, (inv0, target)
+    assert abs(inv0 - target) < config.get("alpha_one_loop_budget"), (inv0, target)
     assert config.get("alpha_reading") == "modem at M_Z"
 
 

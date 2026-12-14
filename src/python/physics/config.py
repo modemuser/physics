@@ -249,6 +249,30 @@ def _make_defaults() -> dict[str, Setting]:
             to_find="the spin's 4 and the orbit's 1/3 from the walk with two chiralities on the net",
         ),
         Setting(
+            name="alpha_one_loop_budget",
+            value=0.03,
+            meaning="The one-loop tolerance on 1/alpha(0) from the hinge: the leptons' higher loops (0.011), the hadrons at "
+                    "one place (0.015), QCD on the quarks' conversion (0.02) (runs 2538, 2544)",
+            kind="numerics",
+            used_by=("particles.goldstones.alpha_zero_room",),
+        ),
+        Setting(
+            name="one_loop_running",
+            value="d(1/alpha_i)/d ln mu = -b_i/(2 pi)",
+            meaning="A gauge coupling runs at one loop, straight on the modem's Mercator, with the slope b_i counted on the roots",
+            kind="borrowed",
+            used_by=("modem.unification.meeting",),
+            to_find="the running from the walk's own screening on the net",
+        ),
+        Setting(
+            name="proton_lifetime_dim6",
+            value="tau ~ M_X^4 / (alpha_X^2 m_p^5)",
+            meaning="The proton's lifetime from one X exchange (dimension six), order of magnitude",
+            kind="borrowed",
+            used_by=("modem.unification.proton_lifetime_years",),
+            to_find="the quark-lepton vertex on the roots and its rate (CRY-460, CRY-NEW-216)",
+        ),
+        Setting(
             name="label_reading",
             value="A",
             meaning="Root labelling reading: 'A' only (physics.particles, the tick's frame); the old labels' 'B' is removed",

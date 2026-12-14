@@ -30,7 +30,7 @@ from .modem import test_spin_law_on_the_roots, test_unification, test_e12_tick, 
 from .molecules import test_hydrogen as test_hydrogen_molecule, test_molecule_views, test_water, test_water_views
 from .nuclei import test_census, test_chart, test_chart_shake, test_established_nuclei, test_rotor, test_day_split, test_few_body, test_force, test_nucleon_views, test_nucleus_views, test_period_product, test_seesaws, test_slots, test_sweep
 from . import test_codata
-from .particles import test_goldstones, test_higgs, test_kinematics as test_particle_kinematics, test_masses, test_measured, test_particles, test_pdg_views, test_quark_angle, test_composites, test_vertices
+from .particles import test_goldstones, test_higgs, test_kinematics as test_particle_kinematics, test_masses, test_measured, test_particles, test_pdg_views, test_quark_angle, test_composites, test_hand_pairing, test_vertices
 from .quantum import test_born, test_exchange, test_fermions, test_spin, test_thread
 from .spacetime import test_cosmology, test_cosmos, test_dictionary, test_durations, test_gravity, test_higher, test_kinematics, test_stretch, test_ways
 from .thermo import test_boltzmann, test_entropy, test_modem_information, test_information, test_kinematics_stat, test_temperature
@@ -44,7 +44,7 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("modem", test_modem), ("modem/screen", test_screen), ("modem/four-frame window", test_four_frame_window), ("modem/places", test_places), ("modem/e12 tick", test_e12_tick), ("modem/light", test_light), ("modem/momentum", test_momentum), ("modem/momentum lens", test_momentum_lens), ("modem/recoil", test_recoil), ("modem/seesaw", test_seesaw), ("modem/families seesaw", test_families_seesaw), ("modem/views", test_views), ("modem/forces", test_forces), ("pipeline", test_pipeline), ("observer", test_observer), ("sides", test_sides), ("modem/action", test_action), ("modem/angular momentum", test_angular_momentum), ("modem/walk spin", test_walk_spin),
     ("spacetime/cosmology", test_cosmology), ("spacetime/cosmos", test_cosmos), ("spacetime/dictionary", test_dictionary), ("spacetime/durations", test_durations), ("spacetime/gravity", test_gravity), ("spacetime/higher", test_higher), ("spacetime/kinematics", test_kinematics), ("spacetime/stretch", test_stretch), ("spacetime/ways", test_ways),
     ("particles", test_particles), ("particles/kinematics", test_particle_kinematics), ("particles/masses", test_masses), ("particles/vertices", test_vertices),
-    ("particles/higgs", test_higgs), ("particles/goldstones", test_goldstones), ("particles/measured", test_measured), ("particles/pdg views", test_pdg_views), ("particles/quark angle", test_quark_angle), ("particles/composites", test_composites), ("codata", test_codata),
+    ("particles/higgs", test_higgs), ("particles/goldstones", test_goldstones), ("particles/measured", test_measured), ("particles/pdg views", test_pdg_views), ("particles/quark angle", test_quark_angle), ("particles/composites", test_composites), ("particles/hand pairing", test_hand_pairing), ("codata", test_codata),
     ("quantum/born", test_born), ("quantum/spin", test_spin), ("quantum/exchange", test_exchange),
     ("quantum/fermions", test_fermions), ("quantum/thread", test_thread),
     ("light", test_light), ("light/kernel", test_kernel), ("light/coupling", test_coupling), ("light/views", test_light_views),

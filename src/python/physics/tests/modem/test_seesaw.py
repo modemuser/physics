@@ -310,6 +310,28 @@ def test_a_holons_distance_is_its_velocity_over_the_ticks() -> None:
     assert max(abs(k[0]) for k in swings) == F_(1, 3)
 
 
+def test_owed_G_equal_one_in_the_holons_counts() -> None:
+    """Run 2468. Set c = hbar = G = 1 in the holon's counts (the link, the tick, a day's squared bits). Every root
+    has a mass, m^2 = 4 E_e E_o (no side is 0), so a horizon r_s = 2 G m. The proton (sides 6, 9): m = 6 sqrt 6 =
+    14.7, r_s = 12 sqrt 6 = 29.4 links; read per tick (a day's count over 30) m = sqrt6/5 and r_s = 2 sqrt6/5 = 0.98
+    of a link. Two protons pull by G m^2 = 216, against the charge's alpha = 1/128: gravity 27648 times the charge.
+    Owed: in the world gravity is far weaker than the charge (needs a measured G, not in the data): with G = 1 the
+    holon's counts are not the world's scales."""
+    from physics.modem import projection
+    alpha = projection.fine_structure(Fraction(-1, 4))
+    m2 = {}
+    for a in ROOTS:
+        ev, od = F.sides(a)
+        assert ev > 0 and od > 0
+        m2[tuple(sorted((ev, od)))] = 4 * ev * od
+    assert sorted(m2.items()) == [((3, 3), 36), ((5, 10), 200), ((6, 6), 144), ((6, 9), 216), ((7, 7), 196),
+                                  ((9, 10), 360), ((10, 10), 400), ((15, 15), 900)]
+    mp2 = m2[(6, 9)]
+    assert (2 * 1) ** 2 * mp2 == 864 and abs(2 * mp2 ** 0.5 - 29.394) < 1e-3          # r_s^2 = 4 G^2 m^2
+    assert abs(2 * (mp2 / 900) ** 0.5 - 0.9798) < 1e-4                                  # per tick
+    assert Fraction(mp2) / alpha == 27648
+
+
 def main() -> int:
     for k, t in list(globals().items()):
         if k.startswith("test_"):

@@ -1,0 +1,109 @@
+"""Statistical views of momentum, mass and velocity (run 2464)."""
+from __future__ import annotations
+
+import math
+import sys
+from fractions import Fraction
+
+from physics import e8
+from physics.machine import reflect as F
+from physics.thermo import information, kinematics as Kin
+
+ROOTS = [e8.Root(r) for r in e8.ROOTS]
+
+
+def test_CRY_NEW_267_momentum_statistical() -> None:
+    """Holds: on the 240 E8 roots under Jaynes weights p_i propto 2^{-E_i/eps}, <p> = 0 for all eps > 0 and
+    <p^2> -> 3 as eps -> inf. In the slow limit E = m + p^2/(2m) of E = m cosh phi, Jaynes gives P(p) propto
+    exp(-p^2/(2mT)) with <p> = 0 and <p^2> = mT; boosted E - v p = (m/cosh y) cosh(phi - y)."""
+    import sympy as sp
+
+    p, m, T, phi, y = sp.symbols("p m T phi y", real=True)
+    m, T = sp.symbols("m T", positive=True)
+    Z = sp.integrate(sp.exp(-(m + p ** 2 / (2 * m)) / T), (p, -sp.oo, sp.oo))
+    mean_p = sp.integrate(p * sp.exp(-(m + p ** 2 / (2 * m)) / T), (p, -sp.oo, sp.oo)) / Z
+    mean_p2 = sp.integrate(p ** 2 * sp.exp(-(m + p ** 2 / (2 * m)) / T), (p, -sp.oo, sp.oo)) / Z
+    assert sp.simplify(mean_p) == 0
+    assert sp.simplify(mean_p2 - m * T) == 0
+    assert sp.simplify((m * sp.cosh(phi) - sp.tanh(y) * m * sp.sinh(phi) - (m / sp.cosh(y)) * sp.cosh(phi - y)).rewrite(sp.exp)) == 0
+
+    for eps in (0.5, 2.0, 10.0, 100.0):
+        ens = Kin.root_momentum_ensemble(eps)
+        assert abs(ens["mean_p"]) < 1e-14
+        assert ens["mean_p2"] > 0.0
+    assert Kin.root_high_T_p2() == Fraction(3)
+    mom = Kin.maxwell_boltzmann_moments(2.5, 0.8)
+    assert abs(mom["mean_p"]) < 1e-15 and abs(mom["mean_p2"] - 2.0) < 1e-14
+
+
+def test_CRY_NEW_268_mass_statistical() -> None:
+    """Holds: over all 240 roots, (m/B)^2 = 4 alpha omega = Var(+-1) exact; 1 on 128 rest roots, < 1 on 112 moving
+    roots, 0 at u = +-1. In the slow Jaynes ensemble, <E> = m + T/2 and m = <p^2>/T."""
+    import sympy as sp
+
+    p = sp.Symbol("p", real=True)
+    m, T = sp.symbols("m T", positive=True)
+    E_slow = m + p ** 2 / (2 * m)
+    w = sp.exp(-E_slow / T)
+    Z = sp.integrate(w, (p, -sp.oo, sp.oo))
+    mean_E = sp.integrate(E_slow * w, (p, -sp.oo, sp.oo)) / Z
+    mean_p2 = sp.integrate(p ** 2 * w, (p, -sp.oo, sp.oo)) / Z
+    assert sp.simplify(mean_E - (m + T / 2)) == 0
+    assert sp.simplify(mean_p2 / T - m) == 0
+
+    rest = moving = 0
+    for a in ROOTS:
+        ev, od = F.sides(a)
+        B = ev + od
+        alpha, omega = Fraction(od, B), Fraction(ev, B)
+        m2_over_B2, _var_u = Kin.stream_mass_variance(B, alpha, omega)
+        assert m2_over_B2 == Fraction(4 * ev * od, B * B) == 4 * alpha * omega
+        if ev == od:
+            assert m2_over_B2 == 1
+            rest += 1
+        else:
+            assert m2_over_B2 < 1
+            moving += 1
+    assert rest == 128 and moving == 112
+    assert Kin.stream_mass_variance(30, Fraction(0), Fraction(1))[0] == 0
+    mom = Kin.maxwell_boltzmann_moments(3.0, 0.4)
+    assert abs(mom["mean_E"] - 3.2) < 1e-14 and abs(mom["mean_p2"] / 0.4 - 3.0) < 1e-14
+
+
+def test_CRY_NEW_269_velocity_statistical() -> None:
+    """Holds: on a stream of B ticks, Var(u_hat) = (1 - u^2)/B = 4 alpha omega / B exact on all 240 roots and matches
+    simulate_stream_window. In the slow Boltzmann ensemble, P(v) propto exp(-m v^2/(2T)) gives <v> = 0, <v^2> = T/m."""
+    import sympy as sp
+
+    v = sp.Symbol("v", real=True)
+    m, T = sp.symbols("m T", positive=True)
+    w = sp.exp(-m * v ** 2 / (2 * T))
+    Z = sp.integrate(w, (v, -sp.oo, sp.oo))
+    mean_v = sp.integrate(v * w, (v, -sp.oo, sp.oo)) / Z
+    mean_v2 = sp.integrate(v ** 2 * w, (v, -sp.oo, sp.oo)) / Z
+    assert sp.simplify(mean_v) == 0
+    assert sp.simplify(mean_v2 - T / m) == 0
+
+    for a in ROOTS:
+        ev, od = F.sides(a)
+        B = ev + od
+        alpha, omega = Fraction(od, B), Fraction(ev, B)
+        u = omega - alpha
+        _m2, var_u = Kin.stream_mass_variance(B, alpha, omega)
+        assert var_u == Fraction(1 - u * u, B) == 4 * alpha * omega / B
+    sim = information.simulate_stream_window(alpha=0.4, omega=0.6, window_ticks=30, n_windows=10)
+    assert abs(float(Kin.stream_mass_variance(30, Fraction(2, 5), Fraction(3, 5))[1]) - 4.0 * sim["exact_window_var"]) < 1e-15
+    mom = Kin.maxwell_boltzmann_moments(2.5, 0.5)
+    assert abs(mom["mean_v"]) < 1e-15 and abs(mom["mean_v2"] - 0.2) < 1e-14
+
+
+def main() -> int:
+    for k, t in list(globals().items()):
+        if k.startswith("test_"):
+            t()
+            print("ok", k, flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

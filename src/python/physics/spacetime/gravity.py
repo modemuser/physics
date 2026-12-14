@@ -14,8 +14,11 @@ import math
 from fractions import Fraction
 
 import numpy as np
+from numpy.typing import NDArray
 
+from physics.modem.modulation import lowest_harmonic, primes_of
 from physics.modem.projection import alpha_omega_from_u, clock as _clock, ruler as _ruler
+from physics.spacetime import net
 
 BORROWED_LAWS: tuple[str, ...] = ("law_geodesic_metric",)
 
@@ -76,7 +79,85 @@ def last_stable_radius(M: Fraction) -> Fraction:
     return 6 * Fraction(M)
 
 
+def net_green_box(L: int) -> NDArray[np.float64]:
+    """Periodic BCC Green function G_box solving (1 - P) G_box = (pi/2)(delta_0 - 1/n) on net.box(L)."""
+    lat = net.box(L)
+    lam = 1.0 - lat.symbol()
+    inv = np.zeros_like(lam, dtype=np.float64)
+    nz = lam > 1e-12
+    inv[nz] = (math.pi / 2.0) / lam[nz]
+    src = np.full(lat.n, -1.0 / lat.n, dtype=np.float64)
+    src[lat.origin] += 1.0
+    return lat.apply(inv, src)
+
+
+def net_excess(M: float, L_ref: int = 128) -> tuple[NDArray[np.float64], int]:
+    """Harmonic excess u(x) = (M/2) G(x) on the four-link BCC net from net.green_table(L_ref)."""
+    g_table, n_half = net.green_table(L_ref)
+    return 0.5 * float(M) * g_table, n_half
+
+
+def depth_of_field(M: Fraction, rho: Fraction) -> float:
+    """Observer depth y = artanh(M/(2 rho)) = -(1/2) ln N of the field at radius rho."""
+    return math.atanh(float(u_of(M, rho)))
+
+
+def carrier_weight_in_field(d: int, M: Fraction, rho: Fraction) -> Fraction:
+    """Exact rational lens weight w_d = prod_{p|d} (1 - u^2)^(m_p/2) for carrier/beat d | 30 at radius rho,
+    with m_p = lowest_harmonic(p) = {2: 2, 3: 6, 5: 10} (so exponents 1, 3, 5)."""
+    u = u_of(M, rho)
+    one_minus_u2 = 1 - u * u
+    out = Fraction(1)
+    for p in primes_of(d):
+        out *= one_minus_u2 ** (lowest_harmonic(p) // 2)
+    return out
+
+
+def clock_index(M: Fraction, rho: Fraction) -> Fraction:
+    """Refractive index n_clk = 1/N = (2 rho + M)/(2 rho - M) from the clock alone."""
+    return 1 / clock(M, rho)
+
+
+def walk_fall_speed_sq(m: float, n0: float, n: float) -> float:
+    """Local squared speed (v/c)^2 = 1 - sin^2 m / sin^2(m N_0 / N) of a body falling from rest at N_0 on the walk."""
+    return 1.0 - (math.sin(m) / math.sin(m * n0 / n)) ** 2
+
+
+def walk_turn_back_clock(m: float, n0: float = 1.0) -> float:
+    """Clock rate N_turn = N_0 m / (pi - m) where the falling walk body reaches the band edge and turns back."""
+    return n0 * m / (math.pi - m)
+
+
+def walk_turn_back_u(m: float) -> float:
+    """Excess u_turn = 1 - 2m/pi at turn-back from N_0 = 1, strictly inside (0, 1) (outside the horizon) for 0 < m < pi/2."""
+    return 1.0 - 2.0 * m / math.pi
+
+
+def horizon_entropy_over_pi(M: Fraction) -> Fraction:
+    """Bekenstein-Hawking entropy S/pi = 4 M^2 = (A/pi)/4 from integrating dM = T_H dS with T_H = 1/(8 pi M)."""
+    return 4 * Fraction(M) ** 2
+
+
 # ---- numeric checks -----------------------------------------------------------------------------
+def _eikonal_deflection(n_scalar, n_arr, b: float, nodes: int = 600) -> float:
+    """Gauss-Legendre quadrature of 2 int_0^x0 b dx/sqrt(n(x)^2 - b^2 x^2) - pi, x = 1/rho."""
+    lo, hi = 0.0, 1.0 / b * 2
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        if n_scalar(mid) - b * mid > 0:
+            lo = mid
+        else:
+            hi = mid
+    x0 = (lo + hi) / 2
+    s_raw, w_raw = np.polynomial.legendre.leggauss(nodes)
+    s_arr = (np.asarray(s_raw, dtype=np.float64) + 1.0) / 2.0
+    w_arr = np.asarray(w_raw, dtype=np.float64) / 2.0
+    x_arr = x0 * (1.0 - s_arr ** 2)
+    denom = np.sqrt(np.maximum(n_arr(x_arr) ** 2 - (b ** 2) * (x_arr ** 2), 1e-300))
+    integrand: NDArray[np.float64] = (b / denom) * (2.0 * x0 * s_arr)
+    return float(2.0 * float((w_arr * integrand).sum()) - math.pi)
+
+
 def bending_isotropic(M: float, b: float, nodes: int = 600) -> float:
     """NUMERIC CHECK.  Deflection of light by the clock and ruler alone: a ray in the isotropic form has index
     n(rho) = psi^2/N = (1+u)^3/(1-u) and conserves n rho sin(angle) = b.  Total turn = 2 int_0^x0 b dx/sqrt(n^2 - b^2 x^2), x = 1/rho,
@@ -86,21 +167,16 @@ def bending_isotropic(M: float, b: float, nodes: int = 600) -> float:
         return (1.0 + M * x / 2.0) ** 3 / (1.0 - M * x / 2.0)
     def _n_arr(x: NDArray[np.float64]) -> NDArray[np.float64]:
         return (1.0 + M * x / 2.0) ** 3 / (1.0 - M * x / 2.0)
-    lo, hi = 0.0, 1.0 / b * 2                     # f(x) = n(x) - b x : positive at 0, negative at hi
-    for _ in range(200):
-        mid = (lo + hi) / 2
-        if _n_scalar(mid) - b * mid > 0:
-            lo = mid
-        else:
-            hi = mid
-    x0 = (lo + hi) / 2
-    s_raw, w_raw = np.polynomial.legendre.leggauss(nodes)
-    s_arr = (np.asarray(s_raw, dtype=np.float64) + 1.0) / 2.0
-    w_arr = np.asarray(w_raw, dtype=np.float64) / 2.0
-    x_arr = x0 * (1.0 - s_arr ** 2)
-    denom = np.sqrt(np.maximum(_n_arr(x_arr) ** 2 - (b ** 2) * (x_arr ** 2), 1e-300))
-    integrand: NDArray[np.float64] = (b / denom) * (2.0 * x0 * s_arr)
-    return float(2.0 * float((w_arr * integrand).sum()) - math.pi)
+    return _eikonal_deflection(_n_scalar, _n_arr, b, nodes)
+
+
+def bending_clock_only(M: float, b: float, nodes: int = 600) -> float:
+    """NUMERIC CHECK.  Deflection of light by the clock alone: n(rho) = 1/N = (1+u)/(1-u), giving 2M/b (half of 4M/b)."""
+    def _n_scalar(x: float) -> float:
+        return (1.0 + M * x / 2.0) / (1.0 - M * x / 2.0)
+    def _n_arr(x: NDArray[np.float64]) -> NDArray[np.float64]:
+        return (1.0 + M * x / 2.0) / (1.0 - M * x / 2.0)
+    return _eikonal_deflection(_n_scalar, _n_arr, b, nodes)
 
 
 def perihelion_shift(M: float, p: float, e: float = 0.3, h: float = 2e-3) -> float:

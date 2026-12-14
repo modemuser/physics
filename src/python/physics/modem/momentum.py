@@ -146,3 +146,13 @@ def seesaw(root):
     from physics.modem import projection
     ev, od = F.sides(root)
     return projection.from_counts(od, ev)
+
+
+def seesaw_boost(root, y: float) -> tuple[float, float, float]:
+    """Boost the chronon's seesaw by rapidity y: (E_e, E_o) -> (E_e e^y, E_o e^-y), returning (E', p', m^2)."""
+    import math
+    from physics.machine import reflect as F
+    ev, od = F.sides(root)
+    ep = ev * math.exp(y)
+    op = od * math.exp(-y)
+    return ep + op, ep - op, 4.0 * ep * op

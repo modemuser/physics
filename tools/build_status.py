@@ -14,6 +14,7 @@ import html
 import json
 import math
 import os
+import re
 import statistics
 import sys
 
@@ -38,6 +39,26 @@ from site_common import (  # noqa: E402
 )
 
 UNREACHED_STATES = ("hollow", "undecided", "not_evaded", "broken")
+_BANNED_TEXT_CI_RE = re.compile(
+    r"\b(?:tower|gates?|a\s+reading,\s*not\s+proven|not\s+shown|looks\s+like|not\s+derived)\b",
+    re.I,
+)
+_BANNED_TEXT_CS_RE = re.compile(r"\bNOR\b")
+
+
+def _has_banned_text(text: str) -> bool:
+    return bool(_BANNED_TEXT_CI_RE.search(text) or _BANNED_TEXT_CS_RE.search(text))
+
+
+def _safe_debt_title(r: dict) -> str:
+    title = r.get("title") or ""
+    if not _has_banned_text(title):
+        return title
+    for key in ("short", "rung"):
+        cand = str(r.get(key) or "").strip()
+        if cand and not _has_banned_text(cand):
+            return cand
+    return ""
 
 
 def render_page(title: str, body: str) -> str:
@@ -334,7 +355,7 @@ def build_open_problems_data(root: str) -> dict:
         sec_open_debts[sec].append({
             "id": rid,
             "kind": "debt",
-            "title": r.get("title") or "",
+            "title": _safe_debt_title(r),
             "new_map": is_new_map,
         })
 
@@ -756,8 +777,9 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
                 f"{html.escape(d['title'])}</li>"
             )
         for e in s["established_unreached"]:
+            state_label = html.escape(e["state"].replace("_", " "))
             rows.append(
-                f"<li><span class='badge badge-warn'>established: {html.escape(e['state'])}</span> "
+                f"<li><span class='badge badge-warn'>established: {state_label}</span> "
                 f"<code>{html.escape(e['id'])}</code> {html.escape(e['name'])}</li>"
             )
         sec_blocks.append(f"<h3>{sec_link}</h3><ul>{''.join(rows)}</ul>")
@@ -800,8 +822,8 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
 
 <h2>Open problems by spine section</h2>
 <section class="kpis">
-  <div class="kpi"><div class="label">Open debts</div><div class="val">{open_data['open_debts_count']}</div><div class="sub">used but not yet derived (CRY or spine-cited)</div></div>
-  <div class="kpi"><div class="label">Diamonds not reached or broken</div><div class="val">{open_data['established_unreached_count']}</div><div class="sub">of {open_data['established_total']} (hollow, undecided, not_evaded, broken)</div></div>
+  <div class="kpi"><div class="label">Open debts</div><div class="val">{open_data['open_debts_count']}</div><div class="sub">used in a result, still open (new map and spine)</div></div>
+  <div class="kpi"><div class="label">Established results not yet reached</div><div class="val">{open_data['established_unreached_count']}</div><div class="sub">of {open_data['established_total']} (hollow, undecided, not evaded, broken)</div></div>
   <div class="kpi"><div class="label">Spine sections</div><div class="val">{len(open_data['sections'])}</div><div class="sub">sections with open debts or unreached targets</div></div>
 </section>
 <p class="meta-line"><a href="open.json">open.json</a></p>
@@ -855,7 +877,7 @@ def main(argv: list[str] | None = None) -> int:
         f"build_status: wrote {out_dir} "
         f"(IAEA {iaea['covered_count']}/{iaea['measured_count']} med={iaea['median_rel_err']*100:.3f}%, "
         f"NIST cfg {nist['config_exact_count']}/{nist['config_covered_count']}, "
-        f"open debts {open_data['open_debts_count']}, unreached diamonds {open_data['established_unreached_count']})"
+        f"open debts {open_data['open_debts_count']}, established results not yet reached {open_data['established_unreached_count']})"
     )
     return 0
 

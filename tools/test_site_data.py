@@ -142,9 +142,18 @@ def check_pdg_open_history(site_dir: str) -> None:
     assert "CRY-025" not in seen_debt_ids
     status_html = open(os.path.join(site_dir, "status", "index.html"), encoding="utf-8").read()
     open_json_raw = open(os.path.join(site_dir, "status", "open.json"), encoding="utf-8").read()
-    bad_words_re = re.compile(r"\btower\b|\bNOR\b|\bgate\b|ones and noughts", re.I)
-    assert not bad_words_re.search(status_html), "status/index.html contains forbidden old-map words"
-    assert not bad_words_re.search(open_json_raw), "status/open.json contains forbidden old-map words"
+    bad_words_re = re.compile(
+        r"\btower\b|\bNOR\b|\bgates?\b|ones and noughts"
+        r"|\ba\s+reading,\s*not\s+proven\b|\bnot\s+shown\b|\blooks\s+like\b|\bnot\s+derived\b",
+        re.I,
+    )
+    assert not bad_words_re.search(status_html), "status/index.html contains forbidden words"
+    assert not bad_words_re.search(open_json_raw), "status/open.json contains forbidden words"
+    assert "Diamonds" not in status_html
+    assert "not_evaded" not in status_html
+    assert "(CRY or spine-cited)" not in status_html
+    assert "Established results not yet reached" in status_html
+    assert "not evaded" in status_html
 
     hist = json.load(open(os.path.join(site_dir, "status", "history.json"), encoding="utf-8"))
     iaea = json.load(open(os.path.join(site_dir, "status", "iaea.json"), encoding="utf-8"))

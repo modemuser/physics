@@ -88,7 +88,11 @@ def test_pdg_and_open_problems_match_registry() -> None:
         if line.strip()
     }
     allowed = {"hollow", "undecided", "not_evaded", "broken"}
-    bad_re = re.compile(r"\btower\b|\bNOR\b|\bgate\b|ones and noughts", re.I)
+    bad_re = re.compile(
+        r"\btower\b|\bNOR\b|\bgates?\b|ones and noughts"
+        r"|\ba\s+reading,\s*not\s+proven\b|\bnot\s+shown\b|\blooks\s+like\b|\bnot\s+derived\b",
+        re.I,
+    )
     seen_debt_ids: set[str] = set()
     for sec in op["sections"]:
         for d in sec["open_debts"]:

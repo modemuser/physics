@@ -112,6 +112,20 @@ def test_one_tick_three_forms_machine_modem_observer() -> None:
     assert X[:8, 8].is_zero_matrix and X[8, 8] == 1
 
 
+def test_the_observer_never_sees_a_tick_whole_the_machine_always_does() -> None:
+    """The machine's W has order 30: its phases are m/30, a tick is sharp. Seen with E12's form, eight ticks of the
+    balanced order have the irreducible non-cyclotomic Salem factor x^6 - 6x^5 - x^4 - 4x^3 - x^2 - 6x + 1: its four
+    roots on the circle are not roots of unity (Kronecker), so their phases (0.3679564, 0.1737793 of a turn) never
+    return and the tick is smeared. What stays sharp: (x - 1)^4, four fixed directions, and x^2 + x + 1, a period of 3."""
+    assert np.array_equal(np.linalg.matrix_power(F.W, 30), np.eye(8, dtype=np.int64))
+    assert not any(np.array_equal(np.linalg.matrix_power(F.W, k), np.eye(8, dtype=np.int64)) for k in range(1, 30))
+    x = sp.symbols("x")
+    salem = sp.Poly(x ** 6 - 6 * x ** 5 - x ** 4 - 4 * x ** 3 - x ** 2 - 6 * x + 1, x)
+    assert salem.is_irreducible
+    angles = sorted(abs(float(sp.arg(r))) / (2 * np.pi) for r in salem.nroots(n=20) if abs(abs(complex(r)) - 1) < 1e-12)
+    assert len(angles) == 4 and abs(angles[0] - 0.1737793) < 1e-6 and abs(angles[2] - 0.3679564) < 1e-6
+
+
 def main() -> int:
     for k, t in list(globals().items()):
         if k.startswith("test_"):

@@ -14,3 +14,6 @@ by the links' mutual pairing <n_i, n_k> = -1. In E9 alone (E8 + delta, G9 delta 
 Reading: the 0 and the 1 are E9's, forced because delta is null and orthogonal to everything; the modem is four E9
 stacks side by side; turning on the links' pairing with each other is the step to E12 and gives theta, the shear and the
 stretch. Not shown: that the observer can build the full T_j from what the modem passes (it needs the root); not in Lean.
+
+Added (same run): the observer never sees a tick whole. W^30 = 1; with E12s form the balanced order has the Salem factor
+x^6 - 6x^5 - x^4 - 4x^3 - x^2 - 6x + 1, phases 0.3679564 and 0.1737793 of a turn that never return. CRY-NEW-238.

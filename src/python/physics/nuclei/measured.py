@@ -3,12 +3,28 @@
     ground_states()   {(Z, N): measured binding in MeV}; the file gives keV a nucleon, taken to 1 keV a nucleon. Only
                       measured bindings: the evaluators' estimates (column me_systematics) are left out, and so are Z or
                       N below 2.
+    binding(Z, N)     the measured binding in MeV, unrounded, the light nuclides included.
+
+The measured levels (IAEA adopted levels, `registry/data/iaea_levels.csv`; run 2572):
+
+    levels(Z, N)                      [Level(energy MeV, J, parity, order, firm, jp)] in rising energy
+    first_level(Z, N, J, parity)      the lowest level whose J-pi is that one candidate (tentative ones count unless
+                                      firm=True); None if there is none
+    parse_jp(text)                    (J, parity, firm) from the file's J-pi text
+
+How the file's J-pi is read: "2+" is firm; "(2+)" and "(2)+" are tentative and keep J = 2 and parity +; a list of
+candidates ("2+ 3+", "(1 2)+", "3/2- (9/2-)", "2-&4-") has J = None and keeps the parity only when every candidate
+has the same one; "+" alone has J = None; "1" alone has parity None; "GE 9/2", "(3/2 TO 7/2)" and blanks have neither.
+Levels with an energy_shift (energies above an unknown level, "+X") are left out: theirs is not an excitation energy.
 """
 from __future__ import annotations
 
 import csv
 import os
+import re
+from fractions import Fraction
 from functools import lru_cache
+from typing import NamedTuple
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..', 'registry', 'data'))
@@ -41,3 +57,81 @@ def binding(Z: int, N: int) -> float:
                     break
                 return float(r['binding']) / 1000 * (Z + N)
     raise KeyError((Z, N))
+
+
+# ---------------------------------------------------------------- the measured levels
+
+class Level(NamedTuple):
+    energy: float                 # MeV above the ground state
+    J: Fraction | None            # None when the file gives no single J
+    parity: int | None            # +1, -1, or None
+    order: int | None             # the evaluators' count among levels of the same J-pi (jp_order)
+    firm: bool                    # a single candidate with no brackets
+    jp: str                       # the file's text
+
+
+_TOKEN = re.compile(r'^(\d+(?:/2)?)?([+-])?$')
+
+
+def parse_jp(text: str) -> tuple[Fraction | None, int | None, bool]:
+    """(J, parity, firm) from the file's J-pi text, as the module's docstring says."""
+    s = text.strip()
+    if not s or any(w in s.upper() for w in ('GE', 'TO', 'LE', '<', '>')):
+        return None, None, False
+    tentative = any(c in s for c in '()[]')
+    s = re.sub(r'\(([+-])\)', r'\1', s)                        # "1/2(+)": a tentative parity on a firm J
+    group = re.fullmatch(r'\(([^()]*)\)([+-])', s)            # "(2)+", "(1 2)+": the parity is outside the bracket
+    if group:
+        tokens = [t if t.endswith(('+', '-')) else t + group.group(2) for t in re.split(r'[\s,&]+', group.group(1)) if t]
+    else:
+        tokens = [t for t in re.split(r'[\s,&]+', re.sub(r'[()\[\]]', ' ', s)) if t]
+    cands = []
+    for t in tokens:
+        m = _TOKEN.match(t)
+        if not m or not (m.group(1) or m.group(2)):
+            return None, None, False
+        J = Fraction(m.group(1)) if m.group(1) else None
+        par = {'+': 1, '-': -1}.get(m.group(2) or '')
+        cands.append((J, par))
+    pars = {p for _, p in cands}
+    parity = pars.pop() if len(pars) == 1 else None
+    if len(cands) == 1:
+        J = cands[0][0]
+        return J, parity, (not tentative and J is not None)
+    return None, parity, False
+
+
+@lru_cache(maxsize=1)
+def _all_levels() -> dict[tuple[int, int], tuple[Level, ...]]:
+    out: dict[tuple[int, int], list[Level]] = {}
+    with open(os.path.join(DATA, 'iaea_levels.csv')) as f_in:
+        for r in csv.DictReader(f_in):
+            if r['energy_shift'].strip():
+                continue
+            try:
+                Z, N, e = int(r['z']), int(r['n']), float(r['energy'])
+            except ValueError:
+                continue
+            J, par, firm = parse_jp(r['jp'])
+            order = int(r['jp_order']) if r['jp_order'].strip().isdigit() else None
+            out.setdefault((Z, N), []).append(Level(e / 1000, J, par, order, firm, r['jp'].strip()))
+    return {k: tuple(sorted(v, key=lambda lv: lv.energy)) for k, v in out.items()}
+
+
+def levels(Z: int, N: int) -> list[Level]:
+    """The measured levels of nuclide (Z, N) in rising energy (MeV); empty if the file has none."""
+    return list(_all_levels().get((Z, N), ()))
+
+
+def nuclides_with_levels() -> list[tuple[int, int]]:
+    """Every (Z, N) the levels file holds a level for."""
+    return sorted(_all_levels())
+
+
+def first_level(Z: int, N: int, J, parity: int, firm: bool = False) -> Level | None:
+    """The lowest level of (Z, N) whose J-pi is the single candidate (J, parity); tentative ones count unless firm."""
+    J = Fraction(J)
+    for lv in _all_levels().get((Z, N), ()):
+        if lv.J == J and lv.parity == parity and (lv.firm or not firm):
+            return lv
+    return None

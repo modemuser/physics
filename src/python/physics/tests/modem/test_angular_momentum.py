@@ -152,12 +152,15 @@ def test_a_rigid_rotor_from_the_casimir_and_two_bosons_give_the_even_band() -> N
     assert AM.symmetric_power_spins(2, 4) == [0, 4, 8]
 
 
-def test_owed_no_reader_for_excited_levels() -> None:
-    """Owed. nuclei.measured reads ground states only; the IAEA levels (registry/data/iaea_levels.csv: energy, jp,
-    jp_order for every level) have no reader, so E(4+)/E(2+) of the even-even nuclides cannot be compared yet. Needed:
-    nuclei.measured.levels(Z, N) -> [(energy in MeV, 2J, parity)], then first_two_plus / first_four_plus."""
+def test_the_reader_for_excited_levels_is_there() -> None:
+    """Holds (owed until run 2572). nuclei.measured reads the IAEA levels (registry/data/iaea_levels.csv):
+    levels(Z, N) and first_level(Z, N, J, parity); E(4+)/E(2+) of the even-even nuclides against the rotor's 10/3 is
+    in nuclei.rotor (tests/nuclei/test_rotor.py)."""
     from physics.nuclei import measured
-    assert not any(hasattr(measured, n) for n in ("levels", "excited_levels", "first_two_plus"))
+    assert all(hasattr(measured, n) for n in ("levels", "first_level"))
+    two, four = measured.first_level(68, 98, 2, +1), measured.first_level(68, 98, 4, +1)
+    assert two is not None and four is not None
+    assert abs(four.energy / two.energy - AM.rotor_ratio(4, 2)) < Fraction(1, 10)
 
 
 def test_the_family_turn_is_a_third_of_a_turn_and_owed_a_cabibbo_reader() -> None:

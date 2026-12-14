@@ -1,10 +1,9 @@
 """The machine: the tick W, its bits, its counts, the ring of nine, the latch, the turns of three and four.
 
-Three whole numbers named (13 Dec), as in the papers: the tick ℵ (aleph), one step of time, one turn of the nine
-reflections; the day ℸ (daleth) = DAY = 30 ticks, which leaves one frame (a holon ρ, one level of the stack); the body
-ℶ (beth) = BODY = 4ℸ = 120 ticks, four frames, one on each of E12's four links (and the sum of E9's squared marks).
-ℸ and ℶ are pure counts; ℵ is the step. The hour, a third of a day, THIRD = ℸ/3 = 10 ticks (a word, no symbol: written ℸ/3, as 2 pi is not given
-its own letter), for the strong coupling's machine value 1/alpha_s = ℸ/3 (a working assumption, CRY-NEW-182).
+The four durations live in physics.alphabet (14 Dec): the tick ℵ (aleph), one step of time, one turn of the nine
+reflections; the hour ℷ (gimel) = HOUR = ℸ/3 = 10 ticks; the day ℸ (daleth) = DAY = 30 ticks, which leaves one frame
+(a holon ρ, one level of the stack); the year ℶ (beth) = YEAR = 4ℸ = 120 ticks, four frames, one on each of E12's four
+links (and the sum of E9's squared marks); what lives a year is a body δ.
 The day's thirty is also E8's Coxeter number; the day's element is a different element of the same order.
 
 Paper, Part I section 1:
@@ -27,16 +26,15 @@ from typing import Sequence
 import numpy as np
 from numpy.typing import NDArray
 
+from physics.alphabet import BETH, DALETH, GIMEL
 from physics.e8 import CARTAN, I8, ROOTS, S, THETA, Root, act, inner, matrix_order, orbits, word
 
 STANDARD_ORDER: tuple[int, ...] = (4, 2, 3, 5, 1, 6, 7, 8, 0)
 LITERAL_ORDER: tuple[int, ...] = (8, 7, 6, 5, 4, 3, 2, 1, 0)
-DAY = 30          # ℸ, the day: thirty ticks
-BODY = 4 * DAY    # ℶ, the year: four days, a day in each of the four frames of the turn of four on E8, 120 ticks;
-                  # what lives a year is a body. It is the observer's period under the default link order (spacetime.durations)
-YEAR = BODY       # ℶ; its thing the body, δ (E9's null root: one frame step, ℶ units of the mark-weighted count)
-THIRD = DAY // 3  # ℷ (gimel), the hour, ℸ/3: a third of a day, ten ticks
-HOUR = THIRD      # ℷ
+DAY = DALETH      # ℸ, the day: thirty ticks
+YEAR = BETH       # ℶ, the year: four days, a day in each of the four frames of the turn of four on E8, 120 ticks;
+                  # what lives a year is a body δ. It is the observer's period under the default link order (spacetime.durations)
+HOUR = GIMEL      # ℷ, the hour, ℸ/3: a third of a day, ten ticks
 _THETA_ROW: NDArray[np.int64] = np.array(THETA, dtype=np.int64) @ CARTAN        # g = _THETA_ROW . (coordinates)
 
 

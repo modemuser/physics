@@ -12,9 +12,10 @@ frame), one that 5 divides the ring of five. Hence the layers (CRY-NEW-196):
     hour          colour shows: 10 is not a multiple of 3; the ring of five is averaged away
     tick          everything shows; no window is shorter: the tick is the machine's smallest step
 
-Energies: a window of k ticks is read at an energy proportional to 1/k. The scale is one put-in: here a day's window
-at a rest energy given by the caller (the nucleon's: the walk's scale kappa = m_N c^2/daleth, nuclei.few_body.walk_scale),
-so E_k = m c^2 daleth/k: at the day E = m c^2, at the hour 3 m c^2, at a tick daleth m c^2, at a year m c^2/4. A reading and a guide, not derived; the scale is the one put-in and the shape is the test.
+Energies: a window of k ticks is read at an energy proportional to 1/k (modem.tick_laws.window_energy). The day's
+window is set at the rest energy given by the caller (the nucleon's: the walk's scale kappa = m_N c^2/daleth,
+nuclei.few_body.walk_scale), one put-in scale; then E_k = m c^2 daleth/k: at the day E = m c^2, at the hour 3 m c^2, at
+a tick daleth m c^2, at a year m c^2/4. The shape E_k proportional to 1/k is what the tests check.
 
     RUNGS                     the four rungs, largest window first
     window_shows(k)           which rings a window of k ticks leaves unaveraged
@@ -26,7 +27,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 from fractions import Fraction
 
+from physics.alphabet import ALEPH
 from physics.machine import tick
+from physics.modem import tick_laws
 
 DAY = tick.DAY
 
@@ -43,7 +46,7 @@ RUNGS: tuple[Rung, ...] = (
     Rung("year", "beth", tick.YEAR, "bodies: four days, one frame on each link; colourless"),
     Rung("day", "daleth", DAY, "hadrons: one frame; colourless"),
     Rung("hour", "gimel", tick.HOUR, "colour: the ring of three shows"),
-    Rung("tick", "aleph", 1, "everything: both rings; nothing finer"),
+    Rung("tick", "aleph", ALEPH, "everything: both rings; nothing finer"),
 )
 
 
@@ -55,10 +58,9 @@ def window_shows(k: int) -> dict[str, bool]:
 
 
 def energy_gev(k: int, rest_energy_gev: float) -> float:
-    """The energy of a window of k ticks, E_k = m c^2 daleth/k, with a day's window at the rest energy (a reading)."""
-    if k < 1:
-        raise ValueError("no window is shorter than one tick")
-    return rest_energy_gev * DAY / k
+    """The energy of a window of k ticks, E_k = m c^2 daleth/k, with the day's window set at the caller's rest energy
+    (modem.tick_laws.window_energy)."""
+    return tick_laws.window_energy(k, rest_energy_gev)
 
 
 def colour_seen(root: tuple[int, ...], k: int) -> bool:

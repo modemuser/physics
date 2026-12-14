@@ -60,7 +60,7 @@ def _eo_bits(r: e8.Root) -> tuple[int, int]:
     cur = np.asarray(r, dtype=np.int64)
     ev = 0
     od = 0
-    for t in range(30):
+    for t in range(tick.DAY):
         cur = wt @ cur
         bit = int(cur @ c8 @ th)
         if t % 2 == 0:

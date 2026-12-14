@@ -15,7 +15,7 @@ from typing import Any
 
 from physics.e8 import ROOTS, Root, inner, neg
 from physics.particles import of, particle
-from physics.machine.tick import bits
+from physics.machine.tick import DAY, bits
 
 ROOTSET = frozenset(ROOTS)
 
@@ -39,7 +39,7 @@ def shared_ticks(a: Root, c: Root) -> tuple[int, int]:
 
 def meeting_share(a: Root, c: Root) -> Fraction:
     s, o = shared_ticks(a, c)
-    return Fraction(s + o, 30)
+    return Fraction(s + o, DAY)
 
 
 def chains(a: Root, t: Root, max_len: int = 4) -> list[tuple[Root, ...]]:

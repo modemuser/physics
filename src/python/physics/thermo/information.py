@@ -21,6 +21,7 @@ from numpy.typing import NDArray
 
 from physics.light import exchange
 from physics import config
+from physics.alphabet import DALETH
 from physics.modem import dictionary
 from physics import e8
 from physics import particles
@@ -733,7 +734,7 @@ def simulate_stream_window(
     """Simulate a sharp 0/1 tick stream of length window_ticks and measure observer window statistics."""
     if abs(alpha + omega - 1.0) > 1e-12 or alpha <= 0.0 or omega <= 0.0:
         raise ValueError(f"Require 0 < alpha, omega < 1 with alpha + omega = 1, got {alpha}, {omega}")
-    B = int(config.get("gravity_base_field").get("window_ticks", 30)) if window_ticks is None else int(window_ticks)
+    B = int(config.get("gravity_base_field").get("window_ticks", DALETH)) if window_ticks is None else int(window_ticks)
     if B < 2 or n_windows < 1:
         raise ValueError("window_ticks must be >= 2 and n_windows >= 1")
     rng = np.random.default_rng(seed)
@@ -769,7 +770,7 @@ def base_layer_statistics(
 ) -> dict[str, dict[str, Any]]:
     """Return machine-side sharp stream quantities separately from observer-side window statistics and price."""
     rate = float(config.get("eps")) if eps is None else float(eps)
-    B = int(config.get("gravity_base_field").get("window_ticks", 30)) if window_ticks is None else int(window_ticks)
+    B = int(config.get("gravity_base_field").get("window_ticks", DALETH)) if window_ticks is None else int(window_ticks)
     alpha, omega = base_shares(r=r, K_val=K_val, profile=profile, source_strength=source_strength)
     alpha_arr = np.asarray(alpha, dtype=np.float64)
     omega_arr = np.asarray(omega, dtype=np.float64)
@@ -820,13 +821,13 @@ def bitstream_charge_modes(g_seq: Sequence[int]) -> dict[str, Fraction]:
     Exact identity on all 240 E8 roots against `particles.particle(root).charge`.
     """
     n_ticks = len(g_seq)
-    if n_ticks == 0 or n_ticks % 30 != 0:
+    if n_ticks == 0 or n_ticks % DALETH != 0:
         raise ValueError(f"bitstream_charge_modes expects a positive multiple of 30 ticks, got {n_ticks}")
-    n_days = n_ticks // 30
+    n_days = n_ticks // DALETH
     dc = sum(int(x) for x in g_seq)
     p2 = sum((1 if t % 2 == 0 else -1) * int(x) for t, x in enumerate(g_seq))
     Y = Fraction(-dc, 6 * n_days)
-    T3 = Fraction(p2, 30 * n_days)
+    T3 = Fraction(p2, DALETH * n_days)
     Q = T3 + Y
     return {
         "dc": Fraction(dc, n_days),

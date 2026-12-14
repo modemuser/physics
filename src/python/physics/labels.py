@@ -33,6 +33,7 @@ from fractions import Fraction
 from typing import Any, Callable
 
 from physics import config
+from physics.alphabet import ALEPH, BETH, DALETH, GIMEL
 from physics.nuclei import seesaws
 from physics.nuclei import spin_isospin
 from physics.e8 import Root
@@ -112,10 +113,10 @@ class CarrierLabel:
 
 
 UNITS = (
-    UnitLabel("tick", "ℵ", 1, "chronon", ("α", "ω", "χ")),
-    UnitLabel("hour", "ℷ", 10, "colour", ("μ", "ξ")),
-    UnitLabel("day", "ℸ", 30, "holon", ("ρ",)),
-    UnitLabel("year", "ℶ", 120, "body", ("δ",)),
+    UnitLabel("tick", "ℵ", ALEPH, "chronon", ("α", "ω", "χ")),
+    UnitLabel("hour", "ℷ", GIMEL, "colour", ("μ", "ξ")),
+    UnitLabel("day", "ℸ", DALETH, "holon", ("ρ",)),
+    UnitLabel("year", "ℶ", BETH, "body", ("δ",)),
 )
 
 CARRIERS = (
@@ -283,7 +284,7 @@ def reading(r: Root) -> Reading:
     from physics import particles
     from physics.nuclei import day_split
     E, O = day_split.eo(r)
-    return Reading(Fraction(-(E + O), 6), Fraction(E - O, 30), Fraction(-(2 * E + 3 * O), 15),
+    return Reading(Fraction(-(E + O), 6), Fraction(E - O, DALETH), Fraction(-(2 * E + 3 * O), 15),
                    carrier("colour").squared(r), particles.particle(r).hand)
 
 

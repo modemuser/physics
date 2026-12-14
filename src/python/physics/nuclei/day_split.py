@@ -146,7 +146,7 @@ def frequency_overlaps(roots: Sequence[Root]) -> dict[int, np.ndarray]:
     V = np.array([bits(r) for r in roots], float)
     Fv = np.fft.fft(V, axis=1)
     ks = sorted({min(k, DAY - k) for k in range(DAY) if np.abs(Fv[:, k]).max() > 1e-9})
-    return {k: sum(np.real(np.outer(Fv[:, q], Fv[:, q].conj())) for q in {k, (30 - k) % 30}) / 30 for k in ks}
+    return {k: sum(np.real(np.outer(Fv[:, q], Fv[:, q].conj())) for q in {k, (DAY - k) % DAY}) / DAY for k in ks}
 
 
 @lru_cache(maxsize=16)
@@ -159,7 +159,7 @@ def kernel_at_frequency(k: int, L: int = 144) -> np.ndarray:
     c = np.cos(kk)
     lam = (c[:, None, None] * c[None, :, None] + c[None, :, None] * c[None, None, :]
            + c[None, None, :] * c[:, None, None]) / 3
-    Kc = np.fft.ifftn(1 / (1 - np.exp(2j * np.pi * k / 30) * lam)).real
+    Kc = np.fft.ifftn(1 / (1 - np.exp(2j * np.pi * k / DAY) * lam)).real
     return Kc / Kc[0, 0, 0]
 
 

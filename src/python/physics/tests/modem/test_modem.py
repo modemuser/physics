@@ -255,10 +255,10 @@ def test_the_proton_is_a_ball_over_the_ten_slots() -> None:
 def test_the_strong_reads_a_third_of_a_day() -> None:
     """alpha_s = 3/ℸ = 3 alpha_W = 1/10 at the machine: the hour (CRY-NEW-182)"""
     from fractions import Fraction
-    from physics.machine.tick import THIRD, DAY
+    from physics.machine.tick import HOUR, DAY
     from physics.modem import projection as P
-    assert THIRD == 10 and 3 * THIRD == DAY
-    assert P.strong_coupling() == Fraction(1, THIRD) == 3 * P.weak_coupling()
+    assert HOUR == 10 and 3 * HOUR == DAY
+    assert P.strong_coupling() == Fraction(1, HOUR) == 3 * P.weak_coupling()
 
 
 def test_the_strong_running_is_straight_on_the_mercator() -> None:

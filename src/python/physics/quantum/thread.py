@@ -208,7 +208,7 @@ def tick_turns() -> dict[Fraction, int]:
     w = np.asarray(tick.tick_matrix(), dtype=np.float64)
     out: dict[Fraction, int] = {}
     for lam in np.linalg.eigvals(w):
-        f = Fraction(round(math.atan2(float(lam.imag), float(lam.real)) / (2.0 * math.pi) * 30), 30)
+        f = Fraction(round(math.atan2(float(lam.imag), float(lam.real)) / (2.0 * math.pi) * tick.DAY), tick.DAY)
         if f == Fraction(-1, 2):
             f = Fraction(1, 2)
         out[f] = out.get(f, 0) + 1

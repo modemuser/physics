@@ -35,6 +35,7 @@ from fractions import Fraction
 
 import numpy as np
 
+from physics.alphabet import DALETH
 from physics.modem import durations as D
 from physics.nuclei import day_split
 from physics.nuclei.force import day_product as DP
@@ -49,7 +50,7 @@ def frequency_parts(a: Root, b: Root) -> tuple[Fraction, Fraction, Fraction]:
     """(k0, k15, hour) of the day product: steady part, clock of two, clocks of three and five."""
     Ea, Oa = day_split.eo(a)
     Eb, Ob = day_split.eo(b)
-    k0, k15 = Fraction((Ea + Oa) * (Eb + Ob), 30), Fraction((Ea - Oa) * (Eb - Ob), 30)
+    k0, k15 = Fraction((Ea + Oa) * (Eb + Ob), DALETH), Fraction((Ea - Oa) * (Eb - Ob), DALETH)
     return k0, k15, DP.day_product(a, b) - k0 - k15
 
 
@@ -67,7 +68,7 @@ def hamiltonian(A: int, Z: int):
     """H = sum over pairs of 2 (-27 E + 900 t.t E) on the spin-isospin states (nuclei.spin_isospin), no slots."""
     from physics.nuclei import spin_isospin
     st = spin_isospin.states(A, Z)
-    return sum(2 * (-27 * E + 30 * Dij) for E, Dij in st.operators)      # Dij = 30 t.t E
+    return sum(2 * (-27 * E + DALETH * Dij) for E, Dij in st.operators)      # Dij = 30 t.t E
 
 
 def ground_pull(A: int, Z: int) -> tuple[float, float]:
@@ -108,4 +109,4 @@ def grounds(side: str) -> dict:
     ks = ((2, 1), (3, 1), (4, 2))
     if side == "observer":
         return {k: ground_pull(*k)[0] for k in ks}
-    return {k: spin_isospin.ground_pull(*k)[0] / 30 for k in ks}
+    return {k: spin_isospin.ground_pull(*k)[0] / DALETH for k in ks}

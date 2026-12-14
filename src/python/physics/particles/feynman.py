@@ -18,7 +18,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from physics.e8 import CARTAN, INDEX, ROOTS, Root, act, inner
-from physics.machine.tick import tick_matrix
+from physics.machine.tick import DAY, tick_matrix
 
 N_ROOTS = len(ROOTS)
 
@@ -75,7 +75,7 @@ def histories(start: Root, M: NDArray[np.int64], n_ticks: int, k_max: int, lifte
     """amp[N, k, b]: sum over histories of N ticks with k corners from `start` to root b. The tick is lifted to the
     signs (S E_a = eta(a) E_(Wa), run 2313) unless lifted=False (the unlifted tick of runs 2282 to 2312)."""
     perm = tick_perm()
-    eta = np.array(tick_signs(30) if lifted else (1,) * N_ROOTS, dtype=np.int64)
+    eta = np.array(tick_signs(DAY) if lifted else (1,) * N_ROOTS, dtype=np.int64)
     v = np.zeros((k_max + 1, N_ROOTS), dtype=np.int64)
     v[0, INDEX[start]] = 1
     out = np.zeros((n_ticks + 1, k_max + 1, N_ROOTS), dtype=np.int64)
@@ -106,7 +106,7 @@ def histories_stack(start: Root, M: NDArray[np.int64], n_ticks: int, k_max: int,
     """amp[k, n + span, b] after n_ticks: histories on E9's stack (root, level), level -= <a, theta> before each tick,
     a corner with a standing root at level 0 keeps the level."""
     perm, g = tick_perm(), theta_bits()
-    eta = np.array(tick_signs(30) if lifted else (1,) * N_ROOTS, dtype=np.int64)
+    eta = np.array(tick_signs(DAY) if lifted else (1,) * N_ROOTS, dtype=np.int64)
     v = np.zeros((k_max + 1, 2 * span + 1, N_ROOTS), dtype=np.int64)
     v[0, span, INDEX[start]] = 1
     for _ in range(n_ticks):
@@ -138,17 +138,17 @@ def _act_on(W: tuple[tuple[int, ...], ...], r: Root) -> Root:
 
 
 @lru_cache(maxsize=None)
-def tick_signs(order: int = 30) -> tuple[int, ...]:
+def tick_signs(order: int = DAY) -> tuple[int, ...]:
     """eta(a) for every root (in ROOTS order): order 30 (eta = -1 on the first simple root, +1 on the others) or
     order 60 (+1 on every simple root); raises if the rules contradict each other."""
-    if order not in (30, 60):
+    if order not in (DAY, 2 * DAY):
         raise ValueError("the lifted tick has order 30 or 60")
     W = tick_matrix()
     img = {r: act(W, r) for r in ROOTS}
     eta: dict[Root, int] = {}
     simple = [tuple(1 if i == j else 0 for i in range(8)) for j in range(8)]
     for i, s in enumerate(simple):
-        eta[s] = -1 if (order == 30 and i == 0) else 1
+        eta[s] = -1 if (order == DAY and i == 0) else 1
     frontier = list(simple)
     roots = set(ROOTS)
     while frontier:
@@ -177,7 +177,7 @@ def tick_signs(order: int = 30) -> tuple[int, ...]:
     return tuple(eta[r] for r in ROOTS)
 
 
-def signed_tick(order: int = 30) -> NDArray[np.int64]:
+def signed_tick(order: int = DAY) -> NDArray[np.int64]:
     """S on the 240 root vectors: S E_a = eta(a) E_(Wa)."""
     perm, eta = tick_perm(), tick_signs(order)
     S = np.zeros((N_ROOTS, N_ROOTS), dtype=np.int64)
@@ -185,7 +185,7 @@ def signed_tick(order: int = 30) -> NDArray[np.int64]:
     return S
 
 
-def standing_amplitudes(standing: Iterable[Root], order: int = 30, power: int = 6) -> dict[Root, int]:
+def standing_amplitudes(standing: Iterable[Root], order: int = DAY, power: int = 6) -> dict[Root, int]:
     """Amplitudes c_h = +-1 on the standing roots that the lifted tick's power S^p carries: c_(W^p h) = eta_p(h) c_h,
     eta_p the sign S^p puts on h (+1 at the first root of each orbit). Raises if an orbit closes with a minus sign:
     then no amplitude on it is carried by the tick."""
@@ -218,12 +218,12 @@ def corner_matrix_with(amplitudes: dict[Root, int], signed: bool = True) -> NDAr
 def tick() -> NDArray[np.int64]:
     """The tick on the algebra's root vectors: the lift of order 30 (the one the standing roots force, run 2313).
     tick_perm() stays the tick on roots as points (where a root goes; labels, bits, counts)."""
-    return signed_tick(30)
+    return signed_tick(DAY)
 
 
 def standing_corners(standing: Iterable[Root]) -> NDArray[np.int64]:
     """sum_h c_h M_h with the amplitudes the lifted tick carries (standing_amplitudes): the corners to use with tick()."""
-    return corner_matrix_with(standing_amplitudes(standing, 30, 6))
+    return corner_matrix_with(standing_amplitudes(standing, DAY, 6))
 
 
 def standing_orbits(roots: Iterable[Root], power: int = 6) -> list[list[Root]]:

@@ -43,7 +43,7 @@ def wave_inv_temperature(root: Sequence[int]) -> float:
     return math.log(float(wave_temp_ratio(root)))
 
 
-def screen_temp_ratio(root: Sequence[int], order: str = L.DEFAULT, ticks: int = 120) -> Fraction:
+def screen_temp_ratio(root: Sequence[int], order: str = L.DEFAULT, ticks: int = tick.YEAR) -> Fraction:
     """Ratio (c_0 + c_2) / (c_1 + c_3) of energy moves on even-indexed vs odd-indexed null links."""
     m = Places(links=order)
     m.add([Root(root)])
@@ -52,7 +52,7 @@ def screen_temp_ratio(root: Sequence[int], order: str = L.DEFAULT, ticks: int = 
     return Fraction(c[0] + c[2], c[1] + c[3])
 
 
-def screen_inv_temperature(root: Sequence[int], order: str = L.DEFAULT, ticks: int = 120) -> float:
+def screen_inv_temperature(root: Sequence[int], order: str = L.DEFAULT, ticks: int = tick.YEAR) -> float:
     """1/T = ln((c_0 + c_2) / (c_1 + c_3)) on the four links of E12."""
     return math.log(float(screen_temp_ratio(root, order=order, ticks=ticks)))
 

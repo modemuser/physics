@@ -39,7 +39,7 @@ def _day_orbit(root: e8.Root) -> list[e8.Root]:
     wt = np.asarray(tick.tick_matrix(), dtype=np.int64)
     cur = np.asarray(root, dtype=np.int64)
     out: list[e8.Root] = []
-    for _ in range(30):
+    for _ in range(tick.DAY):
         out.append((int(cur[0]), int(cur[1]), int(cur[2]), int(cur[3]), int(cur[4]), int(cur[5]), int(cur[6]), int(cur[7])))
         cur = wt @ cur
     return out
@@ -61,8 +61,8 @@ def evaluate_root_candidates(root: e8.Root, lam12: float | None = None) -> dict[
     cnt_neg_u2 = sum(1 for r in orb if e8.inner(r, neg_u2) == -1)
 
     # C1: one-day two-end meeting rate weighted by physics.light (1/6 on chi_i, 1/2 on u2)
-    p_plus = (Fraction(1, 6) * sum(cnt_pos_chi) + Fraction(1, 2) * cnt_pos_u2) / Fraction(30, 1)
-    p_minus = (Fraction(1, 6) * sum(cnt_neg_chi) + Fraction(1, 2) * cnt_neg_u2) / Fraction(30, 1)
+    p_plus = (Fraction(1, 6) * sum(cnt_pos_chi) + Fraction(1, 2) * cnt_pos_u2) / Fraction(tick.DAY, 1)
+    p_minus = (Fraction(1, 6) * sum(cnt_neg_chi) + Fraction(1, 2) * cnt_neg_u2) / Fraction(tick.DAY, 1)
     c1 = p_plus * p_minus
 
     # C2: per-frame-of-four two-end meeting rate using unweighted five-chronon shares
@@ -72,7 +72,7 @@ def evaluate_root_candidates(root: e8.Root, lam12: float | None = None) -> dict[
 
     # C3: E12 stretch with one-day non-meeting count for chi_0 as exponent
     k_meet_chi0 = cnt_pos_chi[0]
-    k_miss_chi0 = 30 - k_meet_chi0
+    k_miss_chi0 = tick.DAY - k_meet_chi0
     c3 = lam_val ** (-k_miss_chi0)
 
     # Diagnostic pair meeting count for {chi_0, -chi_0} (reported only as sub-count, not promoted)

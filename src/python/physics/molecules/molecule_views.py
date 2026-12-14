@@ -48,7 +48,7 @@ def molecule_waves_and_projection(
 
     f = sum(tick.day_sum(r) for r in roots)
     s2 = sum(tick.alternating_sum(r) for r in roots)
-    q = Fraction(-f, 6) + Fraction(s2, 30)
+    q = Fraction(-f, 6) + Fraction(s2, tick.DAY)
 
     ev = sum(F.sides(r)[0] for r in roots)
     od = sum(F.sides(r)[1] for r in roots)

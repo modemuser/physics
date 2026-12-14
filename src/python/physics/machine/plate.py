@@ -274,10 +274,10 @@ class Plate:
             a0 = at_tick_zero_arr(ra, self.t)
             lit = _where_mask_i16(np.abs(SIGMA[a0]) == 2, a0, ha)               # the light of the two, shown or hidden
             minus = ((rb == NEG[ra]) & (hb == NEG[ha]) & (np.abs(SIGMA[ha]) + np.abs(SIGMA[a0]) == 2)
-                     & (HOP[WPOW[self.t % 30][lit]] != 0))                       # only on a tick on which light hops
+                     & (HOP[WPOW[self.t % tick.DAY][lit]] != 0))                       # only on a tick on which light hops
             plus = np.zeros_like(minus)
             pr = _where_mask_i32(minus, -1, 0)
-            w = WPOW[self.t % 30]
+            w = WPOW[self.t % tick.DAY]
             self.root[ia[minus]], self.hid[ia[minus]] = w[ha[minus]], at_tick_zero_arr(ra[minus], self.t)
             self.root[ib[minus]], self.hid[ib[minus]] = w[hb[minus]], at_tick_zero_arr(rb[minus], self.t)
         elif self.meet == 'pass':
@@ -312,7 +312,7 @@ class Plate:
         self.met = (len(j), 0, 0)
         if len(j):
             assert self.hid is not None and self.on is not None and self.off_t is not None and self.mate is not None
-            i, w = self.mate[j], WPOW[self.t % 30]
+            i, w = self.mate[j], WPOW[self.t % tick.DAY]
             self.root[i], self.root[j] = w[self.hid[i]], w[self.hid[j]]
             self.on[j], self.off_t[j] = True, -1
             self._count(i, j)
@@ -455,9 +455,9 @@ def lifted_picture(plate: Plate, size: int, az: float, el: float, colour: str = 
     return picture(rho, gain)
 
 
-WPOW: NDArray[np.int16] = np.zeros((30, 240), dtype=np.int16)
+WPOW: NDArray[np.int16] = np.zeros((tick.DAY, 240), dtype=np.int16)
 WPOW[0] = np.arange(240, dtype=np.int16)
-for _t in range(1, 30):
+for _t in range(1, tick.DAY):
     WPOW[_t] = WPERM[WPOW[_t - 1]]
 
 
@@ -569,7 +569,7 @@ class Mirror:
 
     def now(self, root: int) -> int:
         """Where the tick has carried a root of tick 0 by now (itself when the pixels do not tick)."""
-        return int(WPOW[self.t % 30, root]) if self.bits else int(root)
+        return int(WPOW[self.t % tick.DAY, root]) if self.bits else int(root)
 
     def picture(self, mode: str = 'roots', base: int | None = None) -> NDArray[np.uint8]:
         del base
@@ -617,13 +617,13 @@ _SIGN: NDArray[np.int8] = _sign_table()                                    # the
 def _pure_table() -> NDArray[np.int8]:
     """PURE[a] = 2, 3 or 5 for a root whose thirty bits have that period and add to nought over the day: the roots of
     the A1, A2 and A4 the tick turns (CRY-973; 2, 6 and 20 roots), else 0."""
-    g = np.array([BIT[WPOW[t]] for t in range(30)], dtype=np.int32).T
+    g = np.array([BIT[WPOW[t]] for t in range(tick.DAY)], dtype=np.int32).T
     out = np.zeros(240, dtype=np.int8)
     for a in range(240):
         row = g[a]
         if int(row.sum()) == 0:
             for p in (2, 3, 5):
-                idx = (np.arange(30) + p) % 30
+                idx = (np.arange(tick.DAY) + p) % tick.DAY
                 if bool((row[idx] == row).all()):
                     out[a] = p
                     break
@@ -659,13 +659,13 @@ def at_tick_zero(root: NDArray[np.int16], t: int) -> NDArray[np.int16]: ...
 def at_tick_zero(root: int | NDArray[np.int16], t: int) -> int | NDArray[np.int16]:
     """The root a chronon's root was at tick 0, had it only ticked: W^(-t) root.  Kinds are read at this fixed phase
     (physics.particles), so a line keeps its name while the tick carries the root round its ring."""
-    res = WPOW[(-t) % 30][root]
+    res = WPOW[(-t) % tick.DAY][root]
     return int(res) if isinstance(root, int) else res
 
 
 def at_tick_zero_arr(root: NDArray[np.int16], t: int) -> NDArray[np.int16]:
     """Array version of at_tick_zero."""
-    return WPOW[(-t) % 30][root]
+    return WPOW[(-t) % tick.DAY][root]
 
 
 def vertices(plate: Plate, top: int = 6) -> dict[str, Any]:
@@ -678,7 +678,7 @@ def vertices(plate: Plate, top: int = 6) -> dict[str, Any]:
         d_raw = rd.copy()
         d_pos = rd >= 0
         if bool(d_pos.any()):
-            d_raw[d_pos] = WPOW[(-t) % 30][rd[d_pos]]
+            d_raw[d_pos] = WPOW[(-t) % tick.DAY][rd[d_pos]]
         swap += int((pr == 1).sum())
         k = pr == -1
         rd_k = rd[k]

@@ -26,7 +26,7 @@ def water_waves_and_projection(n_mol: int = 1) -> dict[str, Any]:
     z_tot, n_tot, e_tot = 10 * n_mol, 8 * n_mol, 10 * n_mol
     f = z_tot * tick.day_sum(p_r) + n_tot * tick.day_sum(n_r) + e_tot * tick.day_sum(e_r)
     s2 = z_tot * tick.alternating_sum(p_r) + n_tot * tick.alternating_sum(n_r) + e_tot * tick.alternating_sum(e_r)
-    q = Fraction(-f, 6) + Fraction(s2, 30)
+    q = Fraction(-f, 6) + Fraction(s2, tick.DAY)
 
     ev = z_tot * F.sides(p_r)[0] + n_tot * F.sides(n_r)[0] + e_tot * F.sides(e_r)[0]
     od = z_tot * F.sides(p_r)[1] + n_tot * F.sides(n_r)[1] + e_tot * F.sides(e_r)[1]

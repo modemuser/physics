@@ -85,9 +85,9 @@ class Proton:
         raise RuntimeError(f"No colour-singlet triple found for combo {combo!r}")
 
     def _at_tick_zero(self) -> tuple[e8.Root, e8.Root, e8.Root]:
-        if self.t % 30 == 0:
+        if self.t % tick.DAY == 0:
             return self.quarks
-        winv = np.linalg.matrix_power(tick.tick_matrix(), (-self.t) % 30)
+        winv = np.linalg.matrix_power(tick.tick_matrix(), (-self.t) % tick.DAY)
         qs = [tuple(int(x) for x in (winv @ np.array(q, dtype=np.int64))) for q in self.quarks]
         return (qs[0], qs[1], qs[2])
 
@@ -150,12 +150,12 @@ class Proton:
 
     def tick_step(self, steps: int = 1) -> Proton:
         """Advance all three constituent quarks by `steps` ticks under W."""
-        W = np.linalg.matrix_power(tick.tick_matrix(), steps % 30)
+        W = np.linalg.matrix_power(tick.tick_matrix(), steps % tick.DAY)
         new_quarks: list[e8.Root] = []
         for q in self.quarks:
             q_next = tuple(int(x) for x in (W @ np.array(q, dtype=np.int64)))
             new_quarks.append(q_next)
-        return Proton((new_quarks[0], new_quarks[1], new_quarks[2]), t=(self.t + steps) % 30)
+        return Proton((new_quarks[0], new_quarks[1], new_quarks[2]), t=(self.t + steps) % tick.DAY)
 
     def allowed_gluon_exchanges(self) -> list[tuple[int, int, e8.Root]]:
         """Return all pairwise bracket exchanges (i, j, gluon) keeping both quark kinds and sum invariant."""
@@ -171,9 +171,9 @@ class Proton:
                     if e8.inner(qi, g) == -1 and e8.inner(qj, g) == 1:
                         qi_new = tuple(qi[k] + g[k] for k in range(8))
                         qj_new = tuple(qj[k] - g[k] for k in range(8))
-                        winv = np.linalg.matrix_power(tick.tick_matrix(), (-self.t) % 30)
-                        qi0 = tuple(int(x) for x in (winv @ np.array(qi_new, dtype=np.int64))) if self.t % 30 else qi_new
-                        qj0 = tuple(int(x) for x in (winv @ np.array(qj_new, dtype=np.int64))) if self.t % 30 else qj_new
+                        winv = np.linalg.matrix_power(tick.tick_matrix(), (-self.t) % tick.DAY)
+                        qi0 = tuple(int(x) for x in (winv @ np.array(qi_new, dtype=np.int64))) if self.t % tick.DAY else qi_new
+                        qj0 = tuple(int(x) for x in (winv @ np.array(qj_new, dtype=np.int64))) if self.t % tick.DAY else qj_new
                         li_new = particles.particle(qi0)
                         lj_new = particles.particle(qj0)
                         if (li_new.name, li_new.charge) == (ki, ci) and (lj_new.name, lj_new.charge) == (kj, cj):
@@ -658,11 +658,11 @@ def tick_one_day_roundtrip(mva: MinimalAtom) -> dict[str, Any]:
     """Advance the machine configuration forward one day (30 ticks) and carry it back up [CRY-NEW-22]."""
     # 1. Discrete 4-holon core (Machine -> 30 ticks -> BitStream -> Modem -> View)
     core_roots_0 = (mva.electron_root, *mva.proton.quarks)
-    W30 = np.linalg.matrix_power(tick.tick_matrix(), 30)
+    W30 = np.linalg.matrix_power(tick.tick_matrix(), tick.DAY)
     core_roots_30 = tuple(tuple(int(v) for v in (W30 @ np.array(r, dtype=np.int64))) for r in core_roots_0)
     roots_preserved = (core_roots_30 == core_roots_0)
 
-    p_after_day = mva.proton.tick_step(30)
+    p_after_day = mva.proton.tick_step(tick.DAY)
     singlet_after = p_after_day.is_colour_singlet()
     day_drift_e = tick.day_sum(mva.electron_root)
     day_drift_p = sum(tick.day_sum(q) for q in mva.proton.quarks)
@@ -709,7 +709,7 @@ def tick_one_day_roundtrip(mva: MinimalAtom) -> dict[str, Any]:
         return float(complex((psi * h_grid[xs, ys, zs]).sum()).real)
 
     return {
-        "ticks": 30,
+        "ticks": tick.DAY,
         "discrete_4holon_core": {
             "roots_preserved": roots_preserved,
             "singlet_preserved": singlet_after,

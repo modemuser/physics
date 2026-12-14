@@ -16,6 +16,7 @@ from typing import Iterable, Sequence
 
 import numpy as np
 
+from physics.alphabet import BETH, DALETH
 from physics.modem import durations as D
 from physics.modem import links as L
 from physics.modem import modulation as Mo
@@ -59,17 +60,17 @@ def m2(c: np.ndarray) -> int:
 def mass_form(window: int, order: str = L.DEFAULT) -> np.ndarray:
     """Q = -M^T eta M averaged over the start: m2 of a root's move as a quadratic form on E8."""
     Q = np.zeros((8, 8))
-    for s in range(120):
+    for s in range(BETH):
         M = D.link_map(window, s, order).astype(float)
         Q += -M.T @ ETA @ M
-    return Q / 120
+    return Q / BETH
 
 
 def clock_split(window: int, order: str = L.DEFAULT) -> tuple[np.ndarray, float]:
     """(k, residual): m2 = sum_d k_d |P_d a|^2 over the carriers (steady, 2, 3, 5), by least squares on the forms;
     residual 0 when the mass form is exactly a combination of the tick's clocks."""
     Q = mass_form(window, order)
-    B = np.array([Mo.form(d).astype(float).ravel() / 30 for d in Mo.CARRIERS]).T
+    B = np.array([Mo.form(d).astype(float).ravel() / DALETH for d in Mo.CARRIERS]).T
     k, *_ = np.linalg.lstsq(B, Q.ravel(), rcond=None)
     return k, float(np.linalg.norm(B @ k - Q.ravel()) / np.linalg.norm(Q.ravel()))
 
@@ -126,7 +127,7 @@ def clock_projectors() -> dict:
     import sympy as sp
     from physics import e8
     Gi = sp.Matrix(e8.CARTAN).inv()
-    return {d: Gi * sp.Matrix(Mo.form(d).tolist()) / 30 for d in Mo.CARRIERS}
+    return {d: Gi * sp.Matrix(Mo.form(d).tolist()) / DALETH for d in Mo.CARRIERS}
 
 
 def clock_blocks(B) -> tuple:

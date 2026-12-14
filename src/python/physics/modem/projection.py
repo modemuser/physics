@@ -7,6 +7,8 @@
     down:  omega = (1+u)/2 = 1/(1+N) = (1 + sin theta)/2
     amplitudes: (sqrt(alpha), sqrt(omega)) = (cos lam, sin lam),  tan lam = exp(phi),  theta = 2 lam - pi/2
 Exact (Fractions) wherever the result is rational; angles and heights are floats (they are logarithms).
+The shares' formulas (u_from_shares, alpha_omega_from_u, clock, ruler, interval) live in physics.alphabet; the
+couplings with the ticks in physics.modem.tick_laws; both are read here under their old names.
 """
 from __future__ import annotations
 
@@ -14,19 +16,8 @@ import math
 from dataclasses import dataclass
 from fractions import Fraction
 
-from physics import config
-
-
-def u_from_shares(alpha: Fraction, omega: Fraction) -> Fraction:
-    """u = omega - alpha (requires alpha + omega = 1)."""
-    assert alpha + omega == 1
-    return omega - alpha
-
-
-def alpha_omega_from_u(u: Fraction) -> tuple[Fraction, Fraction]:
-    """Down: omega = (1+u)/2, alpha = 1 - omega."""
-    omega = (1 + Fraction(u)) / 2
-    return 1 - omega, omega
+from physics.alphabet import alpha_omega_from_u, clock, interval, ruler, u_from_shares  # the shares' formulas
+from physics.modem import tick_laws
 
 
 def omega_from_N(N: Fraction) -> Fraction:
@@ -62,21 +53,6 @@ def phi_exact(u: Fraction):
     import sympy as sp
     q = sp.Rational(Fraction(u).numerator, Fraction(u).denominator)
     return sp.log((1 + q) / (1 - q)) / 2
-
-
-def clock(u: Fraction) -> Fraction:
-    """N = alpha/omega = (1-u)/(1+u)."""
-    return (1 - Fraction(u)) / (1 + Fraction(u))
-
-
-def ruler(u: Fraction) -> Fraction:
-    """psi^2 = (2 omega)^2 = (1+u)^2."""
-    return (1 + Fraction(u)) ** 2
-
-
-def interval(u: Fraction) -> Fraction:
-    """N psi^2 = 4 alpha omega = 1 - u^2 = cos^2 theta."""
-    return clock(u) * ruler(u)
 
 
 def amplitudes(u: float) -> tuple[float, float, float]:
@@ -125,41 +101,33 @@ def weak_mixing(u: Fraction) -> Fraction:
 
 
 def weak_coupling(day: int | None = None) -> Fraction:
-    """alpha_W = g^2/(4 pi) = 1/day: one per tick of a day (day = machine.tick.DAY = 30). Put in: a count match (run 2372),
-    not derived."""
-    if day is None:
-        from physics.machine.tick import DAY as day
-    return Fraction(config.get("weak_per_day"), day)
+    """alpha_W = g^2/(4 pi) = 1/ℸ: one per tick of a day (modem.tick_laws.weak_coupling)."""
+    return tick_laws.weak_coupling(day)
 
 
 def strong_coupling(day: int | None = None) -> Fraction:
-    """alpha_s = 3/ℸ: the strong coupling's machine value, the hour, a third of a day (machine.tick.THIRD = 10), three
-    times the weak's 1/day. A working assumption (13 Dec, CRY-NEW-182), not derived; the modem reads it at its own place
-    (1/alpha_s = 10 at 337 GeV in the measured running, CRY-NEW-180), which is open."""
-    if day is None:
-        from physics.machine.tick import DAY as day
-    return Fraction(config.get("strong_per_day"), day)
+    """alpha_s = 3/ℸ = 1/ℷ: the hour, a third of a day, three times the weak's 1/ℸ (modem.tick_laws.strong_coupling;
+    CRY-NEW-182). The modem reads it at its own place (1/alpha_s = 10 at 337 GeV in the measured running,
+    CRY-NEW-180), which is open."""
+    return tick_laws.strong_coupling(day)
 
 
 def body(day: int | None = None) -> int:
-    """the body ℶ = 4ℸ: four frames, one a day, 4 x 30 = 120 (machine.tick.BODY at the day ℸ = DAY)"""
-    if day is None:
-        from physics.machine.tick import DAY as day
-    return 4 * day
+    """the year ℶ = 4ℸ: four frames, one a day, 4 x 30 = 120, what a body lives (modem.tick_laws.year)"""
+    return tick_laws.year(day)
 
 
 def fine_structure(u: Fraction) -> Fraction:
-    """alpha_em = alpha_W sin^2 theta_W = (1 - u^2)/120 = cos^2 theta / 120 = 1/(120 cosh^2 phi): the body read through
-    the modem (run 2373). At the hinge u = -1/4: 1/128."""
-    return weak_coupling() * weak_mixing(u)
+    """alpha_em = alpha_W sin^2 theta_W = (1 - u^2)/ℶ = cos^2 theta/ℶ = 1/(ℶ cosh^2 phi): the body through the modem
+    (run 2373, modem.tick_laws.fine_structure). At the hinge u = -1/4: 1/128."""
+    return tick_laws.fine_structure(u)
 
 
 def gravitational_coupling(u: Fraction) -> Fraction:
-    """alpha_G = G m^2/(hbar c) in the machine: the charge's coupling halved once per tick of the body,
-    alpha(u) 2^-body = (1 - u^2)/120 x 2^-120; at the hinge 2^-127 (run 2530). PUT IN (config "gravity_halvings"): the
-    halving per tick of the body (a count match on CODATA's alpha_G, run 2469; no mechanism yet). pi-free: the pi of Gauss and Einstein
-    (4 pi G, 8 pi G) comes with the projection onto a sphere."""
-    return fine_structure(u) / 2 ** config.get("gravity_halvings")
+    """alpha_G = G m^2/(hbar c) in the machine: the charge's coupling halved once per tick of the year,
+    alpha(u) 2^-ℶ = (1 - u^2)/ℶ x 2^-ℶ; at the hinge 2^-127 (run 2530). The halvings are a put-in read in
+    modem.tick_laws (config "gravity_halvings": a count match on CODATA's alpha_G, run 2469; no mechanism yet)."""
+    return tick_laws.gravitational_coupling(u)
 
 
 @dataclass(frozen=True)

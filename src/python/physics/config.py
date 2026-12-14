@@ -632,28 +632,28 @@ def _make_defaults() -> dict[str, Setting]:
             value=1,
             meaning="alpha_W = weak_per_day/day: one per tick of a day, 1/30 (run 2372, a count match, not derived)",
             kind="put in",
-            used_by=("modem.projection.weak_coupling",),
+            used_by=("modem.tick_laws.weak_coupling", "modem.projection.weak_coupling"),
         ),
         Setting(
             name="strong_per_day",
             value=3,
             meaning="alpha_s = strong_per_day/day = 3/30 = 1/10, a third of a day, the hour (CRY-NEW-182, a working assumption)",
             kind="put in",
-            used_by=("modem.projection.strong_coupling",),
+            used_by=("modem.tick_laws.strong_coupling", "modem.projection.strong_coupling"),
         ),
         Setting(
             name="gravity_halvings",
             value=120,
             meaning="alpha_G = alpha(u) 2^-gravity_halvings: the charge's coupling halved once per tick of the body (120); 2^-127 at the hinge (run 2530, CRY-NEW-346; a count match on CODATA's alpha_G, no mechanism yet)",
             kind="put in",
-            used_by=("modem.projection.gravitational_coupling",),
+            used_by=("modem.tick_laws.gravitational_coupling", "modem.projection.gravitational_coupling"),
         ),
         Setting(
             name="universe_combinations",
             value=1920,
             meaning="N alpha_G^2 = 1920: the universe's count over Dirac's machine count (run 2532, CRY-NEW-352; read from Planck's H0, 1919.8 +- 11.9; 8 x 240 = 16 x 120 = |W(D5)|, which one open)",
             kind="put in",
-            used_by=("spacetime.cosmos.count", "spacetime.cosmos.hubble"),
+            used_by=("modem.tick_laws.universe_count", "spacetime.cosmos.count", "spacetime.cosmos.hubble"),
         ),
     ]
     for e in entries:

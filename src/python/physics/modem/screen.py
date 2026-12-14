@@ -27,7 +27,7 @@ from numpy.typing import NDArray
 
 from physics import config
 from physics.e8 import CARTAN, ROOTS, exact_inverse, inner
-from physics.machine.tick import day_vector, tick_matrix
+from physics.machine.tick import DAY, day_vector, tick_matrix
 
 BORROWED_LAWS: tuple[str, ...] = ("law_landauer_heat",)
 
@@ -220,8 +220,8 @@ def tick_powers() -> tuple[tuple[tuple[int, ...], ...], ...]:
 def _tick_projector(coef_fn: Callable[[int], int], order: tuple[int, ...]) -> tuple[tuple[Fraction, ...], ...]:
     pows = _tick_powers_for(order)
     out = [[Fraction(0) for _ in range(8)] for _ in range(8)]
-    for t in range(30):
-        w = Fraction(coef_fn(t), 30)
+    for t in range(DAY):
+        w = Fraction(coef_fn(t), DAY)
         if w == 0:
             continue
         mt = pows[t]

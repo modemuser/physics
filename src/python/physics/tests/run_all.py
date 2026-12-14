@@ -19,7 +19,7 @@ from collections import Counter
 from types import ModuleType
 from typing import Callable, cast
 
-from . import registry, test_cheatsheet, test_config, test_labels, test_objects, test_observer, test_paper, test_pipeline, test_sides, test_textbook_labels, test_universe
+from . import registry, test_alphabet, test_cheatsheet, test_config, test_labels, test_objects, test_observer, test_paper, test_pipeline, test_sides, test_textbook_labels, test_universe
 from .atoms import (test_atom, test_binding, test_element_views, test_feynman_kac, test_field, test_hydrogen, test_manybody, test_outliers, test_recoil,
                     test_valence)
 from .e8 import test_icosian, test_series_overview
@@ -38,7 +38,7 @@ from .thermo import test_boltzmann, test_entropy, test_information, test_kinemat
 # the run order: the textbook view first (its labels are read by main), then the package's ladder, folder by folder
 MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("paper", test_paper), ("cheat sheet", test_cheatsheet), ("established", test_established), ("laws", test_laws), ("edge cases", test_edge_cases),
-    ("config", test_config), ("labels", test_labels), ("textbook labels", test_textbook_labels), ("objects", test_objects),
+    ("config", test_config), ("alphabet", test_alphabet), ("labels", test_labels), ("textbook labels", test_textbook_labels), ("objects", test_objects),
     ("e8/icosian", test_icosian), ("e8/series overview", test_series_overview),
     ("machine/plate", test_plate), ("machine/loop", test_loop), ("machine/world", test_world), ("machine/reflect", test_reflect), ("machine/conservation", test_conservation), ("universe", test_universe),
     ("modem", test_modem), ("modem/screen", test_screen), ("modem/four-frame window", test_four_frame_window), ("modem/places", test_places), ("modem/e12 tick", test_e12_tick), ("modem/light", test_light), ("modem/momentum", test_momentum), ("modem/momentum lens", test_momentum_lens), ("modem/recoil", test_recoil), ("modem/seesaw", test_seesaw), ("modem/families seesaw", test_families_seesaw), ("modem/views", test_views), ("modem/forces", test_forces), ("pipeline", test_pipeline), ("observer", test_observer), ("sides", test_sides),

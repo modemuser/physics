@@ -26,7 +26,7 @@ def element_waves_and_projection(Z: int, N: int) -> dict[str, Any]:
     p_r, n_r, e_r = S.proton(k0), S.neutron(k0), S.electron(k0)
     f = Z * (tick.day_sum(p_r) + tick.day_sum(e_r)) + N * tick.day_sum(n_r)
     s2 = Z * (tick.alternating_sum(p_r) + tick.alternating_sum(e_r)) + N * tick.alternating_sum(n_r)
-    q = Fraction(-f, 6) + Fraction(s2, 30)
+    q = Fraction(-f, 6) + Fraction(s2, tick.DAY)
 
     pe, po = F.sides(p_r)
     ne, no = F.sides(n_r)

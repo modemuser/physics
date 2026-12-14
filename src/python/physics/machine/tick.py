@@ -102,6 +102,12 @@ def day_sum(root: Root, order: Sequence[int] = STANDARD_ORDER) -> int:
     return inner(root, day_vector(order))
 
 
+def alternating_sum(root: Root, order: Sequence[int] = STANDARD_ORDER) -> int:
+    """s2 = sum_t (-1)^t g_t over a day, t = 0..29: the bits' wave of period two (run 2452). With the day sum
+    f = -6 Y it carries s2 = 30 T3, and the seesaw's momentum is f s2 / 15 (tests/modem/test_seesaw.py)."""
+    return sum(g if t % 2 == 0 else -g for t, g in enumerate(bits(root, order)))
+
+
 def bits(root: Root, order: Sequence[int] = STANDARD_ORDER) -> tuple[int, ...]:
     """The thirty bits g_t = <W^t alpha, theta>, t = 0..29 [L CRY-1480]."""
     p_list = _powers(tuple(order))

@@ -27,3 +27,12 @@ Owed, found on the way: projection.interval computes N psi^2 and divides by zero
 1 - u^2 = 0 there. The check asserts exactly this failure.
 Open in the sheet: Heisenberg's relation (nothing in the package), temperature and entropy in the holon and the waves,
 charge in the projection, the lens and the views; gravity in the holon, the waves, the screen.
+
+Correction, same day (Tom: "I'm doubting that you've got our latest TDD workflow in mind"). The facts above were found
+by probes and the sheet then checked them itself (CHECKS in physics/cheatsheet.py): physics in the wrong place, found
+before testing. Moved: every fact is a test in its module's test file (tests/modem/test_seesaw.py
+test_the_charges_are_the_day_sums_and_momentum_their_cross_term, written first and run red against a missing
+machine.tick.alternating_sum, then green; tests/modem/test_views.py: the projection's clock, ruler, depth and
+temperature, the owed interval at u = -1, Einstein and Newton); the sheet only points at tests.
+Sign slip: my probe counted ticks from 1, tick.bits from 0, which flips the alternating sum. In the package's convention
+s2 = sum_t (-1)^t g_t = +30 T3 and p = f s2 / 15 (not -30 T3 and -f s2/15). CRY-NEW-251 corrected the same day.

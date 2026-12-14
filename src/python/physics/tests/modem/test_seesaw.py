@@ -251,6 +251,25 @@ def test_the_seesaw_is_the_particles_quantum_numbers() -> None:
     assert above == Counter({("gluon", 20, 18): 6, ("W", 30, 24): 2})
 
 
+def test_the_charges_are_the_day_sums_and_momentum_their_cross_term() -> None:
+    """Holds, for all 240 roots (run 2452). The day's bits g_t (t = 0..29, machine.tick.bits) have two sums: their sum
+    f = -6 Y (hypercharge is the steady wave) and their alternating sum s2 = 30 T3 (weak isospin is the wave of period
+    two). The seesaw's momentum is their product, p = E_even - E_odd = f s2 / 15 = -12 Y T3, and the mass follows from
+    the waves alone: E^2 - p^2 = 4 E_even E_odd with E = b_1 + 15 b_2 + 10 b_3 + 6 b_5 (b_d = |P_d a|^2)."""
+    from physics import particles as P
+    from physics.machine import tick
+    from physics.modem import modulation as Mo
+    for a in ROOTS:
+        p = P.particle(a)
+        f, s2 = tick.day_sum(a), tick.alternating_sum(a)
+        assert f == -6 * p.Y and s2 == 30 * p.T3
+        ev, od = F.sides(a)
+        assert ev - od == Fraction(f * s2, 15)
+        b = Mo.brightness(a)
+        E = b[1] + 15 * b[2] + 10 * b[3] + 6 * b[5]
+        assert E == ev + od and E * E - Fraction(f * s2, 15) ** 2 == 4 * ev * od
+
+
 def test_owed_a_single_chronon_cannot_mirror_light_in_space() -> None:
     """Owed (Einstein's box in space). A body is two lights back to back on an axis (x, P x); a light on x. A
     reflection in space keeps the energy on x and on P x: the body's even side must take the light's whole energy and

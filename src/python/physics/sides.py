@@ -30,6 +30,7 @@ SIDES: dict[str, str] = {
     "physics.particles.masses": "application",       # masses are read through the modem (modem.modulation)
     "physics.particles.pdg_views": "application",     # the PDG comparisons read the modem, the observer and the nucleons
     "physics.particles.quark_angle": "application",   # Koide angles of the measured triples, run to one scale through the modem
+    "physics.particles.composites": "application",    # hadrons as sets of roots: parts and fused sides
     "physics.modem": "modem",
     "physics.stack": "modem",                        # E9's stack of frames is the modem's level
     "physics.spacetime": "space-time",

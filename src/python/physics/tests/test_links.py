@@ -90,6 +90,20 @@ def test_the_electrical_standards_sit_where_charge_puts_them() -> None:
     assert abs(r_k * k_j ** 2 * h / 4 - 1) < 1e-9
 
 
+def test_the_derived_units_over_the_links_charge_from_coulomb() -> None:
+    """The machine's units are the four links; current comes from Coulomb (charge^2 = 4 pi alpha hbar c in Gaussian
+    form, so a charge is half a root and carries alpha^(1/2)). Mechanical units are whole over the links; an
+    electrical unit is whole exactly when charge enters squared (ohm, farad, henry, siemens), half when it enters once
+    (coulomb, ampere, volt, tesla, weber). The mole and the candela are not links (a count, the eye); Celsius is the
+    kelvin moved by an offset the observer chose."""
+    whole = {u for u, (v, a) in K.derived().items() if all(x.denominator == 1 for x in v)}
+    assert {"Hz", "N", "Pa", "J", "W"} <= whole
+    assert {"ohm", "F", "H", "S"} <= whole and not {"C", "A", "V", "T", "Wb"} & whole
+    assert K.derived()["ohm"] == ((1, -1, 0, 0), -1)          # resistance = 1/(alpha c): T/L over the links, alpha^-1
+    assert K.derived()["Hz"] == ((-1, 0, 0, 0), 0)
+    assert set(K.NOT_LINKS) == {"mol", "cd", "degC"}
+
+
 def main() -> int:
     for name, fn in list(globals().items()):
         if name.startswith("test_") and callable(fn):

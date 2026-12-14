@@ -36,3 +36,15 @@ K_cd (the candela). G is not among them (measured), nor eps_0 or mu_0 (since 201
 ## Limits
 - The cube's corners are what the constants allow; which in-between numbers (alpha, the masses) the machine
   supplies is the work of the other sheets.
+
+## Part 2: the derived units over the links (test 8)
+The machine's units are the four links (time, length, mass, temperature); current comes from Coulomb (eps_0 as
+the unit, Heaviside's choice: charge^2 = energy x length; the elementary charge (4 pi alpha)^(1/2)). The mole is a
+count, the candela the eye, Celsius the kelvin moved by an offset the observer chose (links.NOT_LINKS).
+Over (T, L, M, Theta), with the power of alpha a unit carries when read in elementary charges:
+Hz (-1,0,0,0); N (-2,1,1,0); Pa (-2,-1,1,0); J (-2,2,1,0); W (-3,2,1,0), all whole.
+Charge squared, whole: ohm (1,-1,0,0) alpha^-1 (resistance is an inverse speed), S (-1,1,0,0) alpha (a speed),
+F (0,1,0,0) alpha (capacitance is a length, as in Gaussian units), H (2,-1,0,0) alpha^-1.
+Charge once, half: C (-1,3/2,1/2,0) alpha^1/2; A (-2,3/2,1/2,0); V (-1,1/2,1/2,0) alpha^-1/2; Wb (0,1/2,1/2,0);
+T (0,-3/2,1/2,0).
+Found while writing the test (the whole/half split was predicted; the vectors were read off after).

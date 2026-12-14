@@ -246,3 +246,29 @@ def charge_times_c(j: Fraction) -> tuple:
     """a charge (Gaussian: sqrt(e^2 / eps_0)) times c^j, over the links"""
     si = tuple(Fraction(2 * a - b, 2) for a, b in zip(SI["e"], SI["eps_0"]))
     return tuple(a + j * b for a, b in zip(over_links(si), over_links(SI["c"])))
+
+
+# The SI's derived units over the links. Current comes from Coulomb: with eps_0 taken as the unit (Heaviside's
+# choice), a charge squared is an energy times a length, and the elementary charge is (4 pi alpha)^(1/2) in the
+# links' units. A unit with n powers of the ampere carries charge^n: over the links half-odd when n is odd, and
+# alpha^(n/2) when read in elementary charges.
+SI_DERIVED: dict[str, tuple[int, int, int, int, int]] = {     # exponents over (M, L, T, Theta, I)
+    "Hz": (0, 0, -1, 0, 0), "N": (1, 1, -2, 0, 0), "Pa": (1, -1, -2, 0, 0), "J": (1, 2, -2, 0, 0),
+    "W": (1, 2, -3, 0, 0), "C": (0, 0, 1, 0, 1), "A": (0, 0, 0, 0, 1), "V": (1, 2, -3, 0, -1),
+    "ohm": (1, 2, -3, 0, -2), "S": (-1, -2, 3, 0, 2), "F": (-1, -2, 4, 0, 2), "H": (1, 2, -2, 0, -2),
+    "Wb": (1, 2, -2, 0, -1), "T": (1, 0, -2, 0, -1),
+}
+NOT_LINKS = {"mol": "a count", "cd": "the observer: the eye's weighting",
+             "degC": "the observer: the kelvin moved by a chosen offset"}
+
+
+def derived() -> dict[str, tuple[tuple[Fraction, ...], Fraction]]:
+    """each derived unit as (vector over the links (T, L, M, Theta), power of alpha in elementary charges)"""
+    charge_sq = (Fraction(-2), Fraction(3), Fraction(1), Fraction(0))        # energy x length over (T, L, M, Theta)
+    current = tuple(x / 2 for x in charge_sq)
+    current = (current[0] - 1,) + current[1:]                                 # a charge per time
+    out = {}
+    for u, (m, l, t, th, i) in SI_DERIVED.items():
+        mech = (Fraction(t), Fraction(l), Fraction(m), Fraction(th))
+        out[u] = (tuple(a + i * b for a, b in zip(mech, current)), Fraction(i, 2))
+    return out

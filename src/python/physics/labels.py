@@ -323,13 +323,19 @@ def check_root_labels(labels: tuple[RootLabel, ...] = (PROTON, NEUTRON, ELECTRON
 
 # ---------------------------------------------------------------- dials: settings that move the machine's outputs
 
+def _nucleon_mev() -> float:
+    """the nucleon's rest energy, the mean of the proton's and the neutron's (CODATA 2022, MeV)"""
+    from physics import codata
+    return (codata.value("proton mass energy equivalent in MeV")[0] + codata.value("neutron mass energy equivalent in MeV")[0]) / 2
+
+
 def _outputs() -> dict[str, Callable[[], float]]:
     from physics.nuclei import few_body
     from physics.nuclei import chart as nu
     from physics.modem import projection
     from fractions import Fraction
     return {
-        "walk scale": lambda: few_body.walk_scale(938.92)[0],
+        "walk scale": lambda: few_body.walk_scale(_nucleon_mev())[0],
         "helium-4 pull": lambda: spin_isospin.touching(4, 2)["total"],
         "pull a pair, triton": lambda: spin_isospin.pull_per_pair(3, 1),
         "chart, carbon-12": lambda: nu.binding(6, 6),

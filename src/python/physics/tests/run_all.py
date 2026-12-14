@@ -28,7 +28,7 @@ from .light import test_coupling, test_kernel, test_light
 from .machine import test_conservation, test_loop, test_plate, test_world
 from .modem import test_four_frame_window, test_modem, test_screen
 from .molecules import test_hydrogen as test_hydrogen_molecule, test_water
-from .nuclei import test_census, test_chart, test_day_split, test_few_body, test_force, test_seesaws, test_slots, test_sweep
+from .nuclei import test_census, test_chart, test_day_split, test_few_body, test_force, test_period_product, test_seesaws, test_slots, test_sweep
 from .particles import test_higgs, test_masses, test_particles, test_vertices
 from .quantum import test_born, test_exchange, test_fermions, test_spin, test_thread
 from .spacetime import test_dictionary, test_durations, test_stretch
@@ -49,7 +49,7 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("light", test_light), ("light/kernel", test_kernel), ("light/coupling", test_coupling),
     ("nuclei/seesaws", test_seesaws), ("nuclei/slots", test_slots), ("nuclei/day_split", test_day_split),
     ("nuclei/force", test_force), ("nuclei/census", test_census), ("nuclei/few_body", test_few_body),
-    ("nuclei/sweep", test_sweep), ("nuclei/chart", test_chart),
+    ("nuclei/sweep", test_sweep), ("nuclei/chart", test_chart), ("nuclei/period product", test_period_product),
     ("atoms", test_atom), ("atoms/hydrogen", test_hydrogen), ("atoms/recoil", test_recoil),
     ("atoms/valence", test_valence), ("atoms/outliers", test_outliers), ("atoms/feynman_kac", test_feynman_kac),
     ("atoms/manybody", test_manybody), ("atoms/field", test_field),

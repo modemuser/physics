@@ -1,0 +1,79 @@
+"""The force between two nucleons in the observer's durations: the product of their periods (run 2423).
+
+nuclei.force.day_product is the product of two days, sum over t < 30 of g_t(a) g_t(b): a machine duration. Split by
+the day's frequencies (Parseval), with E and O the sums of a root's bits on even and odd ticks:
+
+    day_product = (E + O)(E' + O')/30      steady part, k0 (f = E + O = -6Y)
+                + (E - O)(E' - O')/30      the clock of two, k15 (E - O = 30 T3): 30 t3 t3' for nucleons
+                + the clocks of three and five (the hour): for nucleons 6 shared - 24/5, all the slots' part
+
+The observer counts in periods (modem.durations): over a period a root moves c_j = 15 (f/30 - (sigma/2)(-1)^j) on the
+four links, and the clocks of three and five add to nothing there. The product of two periods in E12's link form
+(<n_i, n_j> = -1, i != j; 0, i = j):
+
+    period_product(a, b) = sum_j c_j c'_j - (sum c)(sum c') = 30 (k15 - 3 k0)
+                         = -27 + 900 t3 t3'       for nucleons, whatever slots they share
+
+The slots drop out; the steady part enters as time, weight -3; the clock of two stays. With the w() seesaw completing
+t3 t3' to t . t', as in day_product, and spin through the event of two:
+
+    pair energy = 2 (-27 + 900 t . t) x (spin exchange);  channels (S, T): (1, 0) 1404, (0, 1) 396, mean 900 = 30^2
+
+On A nucleons it is Wigner's SU(4) with an isospin term: per pair, by the mean 900, the deuteron 39/25 (spin 1), the
+pp or nn pair 11/25 (spin 0), the three and four nucleons exactly 1 (spins 1/2, 0).
+
+Put in: nothing here (the spin split's share s and the scale are nuclei.spin_isospin's and nuclei.few_body's).
+"""
+from __future__ import annotations
+
+from fractions import Fraction
+
+import numpy as np
+
+from physics.modem import durations as D
+from physics.nuclei import day_split
+from physics.nuclei.force import day_product as DP
+from physics.nuclei.seesaws import Root
+
+MEAN = 900          # the SU(4) mean of the period product, 30^2 (the day product's is 30)
+
+
+def frequency_parts(a: Root, b: Root) -> tuple[Fraction, Fraction, Fraction]:
+    """(k0, k15, hour) of the day product: steady part, clock of two, clocks of three and five."""
+    Ea, Oa = day_split.eo(a)
+    Eb, Ob = day_split.eo(b)
+    k0, k15 = Fraction((Ea + Oa) * (Eb + Ob), 30), Fraction((Ea - Oa) * (Eb - Ob), 30)
+    return k0, k15, DP.day_product(a, b) - k0 - k15
+
+
+def period_product(a: Root, b: Root) -> Fraction:
+    """The E12 link form of the two roots' moves over one of the observer's periods."""
+    ca, cb = D.per_link(a, D.PERIOD), D.per_link(b, D.PERIOD)
+    return sum((x * y for x, y in zip(ca, cb)), Fraction(0)) - sum(ca) * sum(cb)
+
+
+def period_product_in_slots(a: Root, b: Root) -> Fraction:
+    return -27 + 900 * DP.t3(a) * DP.t3(b)
+
+
+def hamiltonian(A: int, Z: int):
+    """H = sum over pairs of 2 (-27 E + 900 t.t E) on the spin-isospin states (nuclei.spin_isospin), no slots."""
+    from physics.nuclei import spin_isospin
+    st = spin_isospin.states(A, Z)
+    return sum(2 * (-27 * E + 30 * Dij) for E, Dij in st.operators)      # Dij = 30 t.t E
+
+
+def ground_pull(A: int, Z: int) -> tuple[float, float]:
+    """(pull per pair by the mean 900, S(S+1)) of the most-bound spin-isospin state."""
+    from physics.nuclei import spin_isospin
+    st = spin_isospin.states(A, Z)
+    w, v = np.linalg.eigh(hamiltonian(A, Z).toarray())
+    s2 = float((v[:, 0].conj() @ st.spin_squared.toarray() @ v[:, 0]).real)
+    return float(-w[0] / len(st.pairs) / MEAN), s2
+
+
+def pull_per_pair(A: int, Z: int, s: float | None = None) -> float:
+    """By the mean: (1 - s) + s ground_pull, s the spin split's share (config 'nucleon_spin_split' unless given)."""
+    from physics import config
+    s = config.get("nucleon_spin_split") if s is None else s
+    return (1 - s) + s * ground_pull(A, Z)[0]

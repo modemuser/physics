@@ -44,6 +44,7 @@ LAWS: dict[str, list[tuple[tuple[int, int, int], tuple[Fraction, int] | None]]] 
     "Heisenberg": [((1, 0, 0), (Fraction(1, 2), 0))],                # dx dp >= hbar / 2
     "Dirac": [((1, 0, 0), None)],                                    # i hbar d psi = (c alpha p + beta m c^2) psi
     "Schroedinger": [((1, 0, 0), None)],                             # i hbar d psi = -(hbar^2 / 2m) lap psi + V psi
+    "Coulomb": [((1, 0, 0), None)],                                  # F = e^2/(4 pi eps_0 r^2) = alpha hbar c / r^2
     "Fermi energy": [((2, 0, 0), None)],                             # E_F = hbar^2 (3 pi^2 n)^(2/3) / 2m
     "Boltzmann factor": [((0, 0, -1), None)],                        # exp(-E / k_B T)
     "equipartition": [((0, 0, 1), (Fraction(1, 2), 0))],             # <E> = k_B T / 2 a degree of freedom

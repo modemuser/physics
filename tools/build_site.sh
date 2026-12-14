@@ -13,8 +13,12 @@
 #                            (needs pandoc)
 #   holodeck/build_index.py  holodeck/index.html, the holodeck's front page (only with a holodeck/; private until v0.2)
 #   tools/claim_pages.py     site/claims/<ID>.html, one page a record
+#   tools/build_sheets.py    site/sheets/ (cheat sheets and NIST sheet when present)
+#   tools/build_status.py    site/status/ (IAEA, NIST, PDG slot, open problems, trends)
+#   tools/build_site_pages.py site/site.css, index.html, s/<key>.html, redirects, placeholders
+#   tools/check_urls.py      verifies every address and #anchor in registry/urls.json
 # This script then copies what the pages link to: the figures, the holodeck if present, the README,
-# the PDFs if they were built (CI's job papers puts them in paper/), and index.html (a copy of note.html).
+# and the PDFs if they were built (CI's job papers puts them in paper/).
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -24,10 +28,12 @@ PYTHON="${PYTHON:-python3}"
 SITE=site
 
 ASSEMBLE_ONLY=0
+SKIP_URL_CHECK=0
 for arg in "$@"; do
   case "$arg" in
     --assemble) ASSEMBLE_ONLY=1 ;;
-    *) echo "usage: tools/build_site.sh [--assemble]" >&2; exit 2 ;;
+    --skip-url-check) SKIP_URL_CHECK=1 ;;
+    *) echo "usage: tools/build_site.sh [--assemble] [--skip-url-check]" >&2; exit 2 ;;
   esac
 done
 
@@ -44,6 +50,8 @@ if [ "$ASSEMBLE_ONLY" -eq 0 ]; then
   fi
   "$PYTHON" tools/claim_pages.py
   [ -d holodeck ] && "$PYTHON" holodeck/build_index.py   # the holodeck, when it is in the tree (private until v0.2)
+  "$PYTHON" tools/build_sheets.py
+  "$PYTHON" tools/build_status.py
 fi
 
 echo "== the assets"
@@ -78,10 +86,10 @@ if [ "${#named[@]}" -gt 0 ]; then
 fi
 shopt -u nullglob
 
-if [ -f "$SITE/note.html" ]; then
-  cp -f "$SITE/note.html" "$SITE/index.html"
-else
-  echo "WARNING: no site/note.html, so no site/index.html" >&2
+"$PYTHON" tools/build_site_pages.py
+
+if [ "$SKIP_URL_CHECK" -eq 0 ] && [ -f registry/urls.json ]; then
+  "$PYTHON" tools/check_urls.py
 fi
 
 echo "site/ built: $(find "$SITE" -type f | wc -l | tr -d ' ') files"

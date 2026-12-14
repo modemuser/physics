@@ -36,9 +36,15 @@ import re
 import sys
 
 sys.dont_write_bytecode = True  # never leave __pycache__ in the tree it reads
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+try:
+    import site_common as _SC  # type: ignore[import-not-found]
+    PAGES_URL = _SC.SITE_BASE_URL
+except ImportError:
+    _SC = None  # type: ignore[assignment]
+    PAGES_URL = "https://physics.misera.org"
 BASE_URL = "https://github.com/modemuser/physics/blob/main"
-PAGES_URL = "https://physics.misera.org"
 ID_RE = re.compile(r"\b([A-Z]{2,4}-\d+)\b")
 REST_RE = re.compile(r"\*\*Rests on:\*\* ([A-Z, ]+)\.")  # as scripts/premises.py reads it
 SLIM_KEYS = ("id", "title", "status", "direction", "date", "section", "also_in_sections", "cluster", "rung",
@@ -154,6 +160,18 @@ def build_registry(root, lean_dirs=None, heavy_log=None, claim_dir=None):
     return C, reg
 
 
+def load_placeholders(path):
+    """placeholder CRY-NEW-n -> final id (registry/placeholder-ids.json); {} if absent."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            d = json.load(f)
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(d, dict):
+        return {}
+    return {str(k).upper(): str(v).upper() for k, v in d.items() if ID_RE.fullmatch(str(k)) and ID_RE.fullmatch(str(v))}
+
+
 def load_numbers(path):
     """id -> issue number (registry/issue-numbers.json); {} if absent."""
     try:
@@ -246,13 +264,15 @@ def paper_marks(root):
 
 
 class Pages:
-    def __init__(self, C, reg, out, base_url, tags, numbers=None, pages_url=PAGES_URL):
+    def __init__(self, C, reg, out, base_url, tags, numbers=None, pages_url=PAGES_URL, placeholders=None, version="draft"):
         self.C, self.reg, self.out, self.tags = C, reg, out, tags
         self.blob = base_url.rstrip("/")
         self.tree = self.blob.replace("/blob/", "/tree/", 1)
         self.repo = self.blob.split("/blob/")[0]
         self.pages_url = pages_url.rstrip("/")
         self.numbers = numbers if numbers is not None else {}
+        self.placeholders = placeholders if placeholders is not None else {}
+        self.version = version
         self.marks = paper_marks(reg.root)
         self.seen_by = collections.defaultdict(list)
         for r in reg.recs.values():
@@ -445,10 +465,14 @@ class Pages:
     # HTML
     # ================================================================================================
     def rec_link(self, rid, with_title=True):
-        r = self.reg.recs.get(rid)
+        target_id = self.placeholders.get(rid, rid)
+        r = self.reg.recs.get(target_id) or self.reg.recs.get(rid)
         if r is None:
             return f"{html.escape(rid)} <span class='mute'>(not in this repository)</span>"
-        a = f"<a href='{html.escape(rid)}.html'>{html.escape(rid)}</a>"
+        if target_id.startswith("CRY-NEW-"):
+            a = f"<code>{html.escape(rid)}</code>"
+        else:
+            a = f"<a href='{html.escape(target_id)}.html'>{html.escape(rid)}</a>"
         if not with_title:
             return a
         st = r.get("status", "")
@@ -461,15 +485,28 @@ class Pages:
         for m in ID_RE.finditer(text):
             out.append(md_inline(text[pos:m.start()]))
             rid = m.group(1)
-            out.append(f"<a href='{rid}.html'>{rid}</a>" if rid in self.reg.recs else html.escape(rid))
+            target_id = self.placeholders.get(rid, rid)
+            if (target_id in self.reg.recs or rid in self.reg.recs) and not target_id.startswith("CRY-NEW-"):
+                out.append(f"<a href='{target_id}.html'>{rid}</a>")
+            else:
+                out.append(html.escape(rid))
             pos = m.end()
         out.append(md_inline(text[pos:]))
         return "".join(out)
 
     def header(self, here):
-        return ("<nav class='top'><a href='../note.html'>Note</a><a href='../letter.html'>Letter</a>"
-                "<a href='../article.html'>Article</a><a href='../book.html'>Book</a><a href='../one-map.html'>Map</a>"
-                "<a href='index.html'>All claims</a>" f"<span class='here'>{here}</span></nav>")
+        return ("<nav class='top'>"
+                "<a href='../index.html'>Home</a>"
+                "<a href='../note.html'>Note</a>"
+                "<a href='../letter.html'>Letter</a>"
+                "<a href='../article.html'>Article</a>"
+                "<a href='../book.html'>Book</a>"
+                "<a href='../holodeck/index.html'>See</a>"
+                "<a href='../sheets/index.html'>Sheets</a>"
+                "<a href='../status/index.html'>Status</a>"
+                "<a href='../one-map.html'>Map</a>"
+                "<a href='index.html'>All claims</a>"
+                f"<span class='here'>{here}</span></nav>")
 
     def page(self, title, here, body):
         return ("<!DOCTYPE html>\n<html lang='en'><head><meta charset='utf-8'>"
@@ -649,15 +686,40 @@ class Pages:
                 b.append("<h3>Seen by</h3><ul class='plain'>" + "".join(f"<li>{self.rec_link(x)}</li>" for x in d["seen_by"]) + "</ul>")
             if d["corrects"]:
                 b.append("<h3>It corrects</h3><ul class='plain'>" + "".join(f"<li>{self.rec_link(x)}</li>" for x in d["corrects"]) + "</ul>")
+        b.append("<div class='warn' style='background:#f6f6f2;border-left-color:#1a4f8b'>"
+                 "<b>Cite as:</b> <code>" + html.escape(d["claim_page"]) + "</code>"
+                 f" · version <code>{html.escape(self.version)}</code>"
+                 f" · <a href='{self.repo}/releases'>release archive</a>"
+                 "</div>")
         b.append("<footer>Generated from the registry by <code>tools/claim_pages.py</code>. "
                  "The record is the source; this page only lays it out.</footer>")
         return self.page(f"{rid}: {d['title'][:90]}", html.escape(rid), "".join(b))
 
     def claim_page(self, r):
+        if r["id"].startswith("CRY-NEW-"):
+            return
         d = self.claim_data(r)
         with open(os.path.join(self.out, f"{d['id']}.html"), "w", encoding="utf-8") as f:
             f.write(self.html_page(d))
         self.stats["pages"] += 1
+
+    def write_placeholder_stubs(self):
+        with open(os.path.join(self.out, "placeholder-ids.json"), "w", encoding="utf-8") as f:
+            json.dump(self.placeholders, f, indent=2, sort_keys=True)
+            f.write("\n")
+        for ph, target_id in sorted(self.placeholders.items()):
+            canon = f"{self.pages_url}/claims/{target_id}.html"
+            if _SC is not None:
+                body = _SC.redirect_stub_html(f"{target_id}.html", canon, f"{ph} -> {target_id}", f"{ph} -> {target_id}")
+            else:
+                body = (f"<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'>"
+                        f"<title>{html.escape(ph)} -&gt; {html.escape(target_id)}</title>"
+                        f"<link rel='canonical' href='{html.escape(canon)}'>"
+                        f"<meta http-equiv='refresh' content='0; url={html.escape(target_id)}.html'>"
+                        f"<script>location.replace({json.dumps(target_id + '.html')} + (location.hash || ''));</script>"
+                        f"</head><body><p>Moved to <a href='{html.escape(target_id)}.html'>{html.escape(target_id)}</a>.</p></body></html>\n")
+            with open(os.path.join(self.out, f"{ph}.html"), "w", encoding="utf-8") as f:
+                f.write(body)
 
     # ================================================================================================
     # GitHub Markdown (the issue body)
@@ -859,16 +921,25 @@ class Pages:
             body.append(self.rows(rest))
         b.append("<ul class='plain'>" + "".join(toc) + "</ul>")
         b.extend(body)
+        resolver = (
+            "<script>(function(){var m=" + json.dumps(self.placeholders, separators=(",", ":")) + ";"
+            "var q=new URLSearchParams(location.search).get('id')||(location.hash||'').replace(/^#/,'');"
+            "if(q){var k=q.toUpperCase(),t=m[k];if(t)location.replace(t+'.html');}"
+            "})();</script>"
+        )
         with open(os.path.join(self.out, "index.html"), "w", encoding="utf-8") as f:
-            f.write(self.page("Claims: every record by spine section", "all claims", "".join(b)))
+            f.write(self.page("Claims: every record by spine section", "all claims", "".join(b) + resolver))
 
     def rows(self, rs):
         out = ["<table class='idx'>"]
         for r in sorted(rs, key=lambda r: id_key(r["id"])):
+            rid = r["id"]
             st = r.get("status", "")
             t = r.get("title", "")
             t = t if len(t) <= 200 else t[:197].rsplit(" ", 1)[0] + " ..."
-            out.append(f"<tr><td class='id'><a href='{r['id']}.html'>{r['id']}</a></td>"
+            target_id = self.placeholders.get(rid, rid)
+            cell = f"<code>{rid}</code>" if target_id.startswith("CRY-NEW-") else f"<a href='{target_id}.html'>{rid}</a>"
+            out.append(f"<tr><td class='id'>{cell}</td>"
                        f"<td class='st'><span class='status s-{st}'>{html.escape(STATUS_LABEL.get(st, st))}</span></td>"
                        f"<td>{html.escape(t)}</td></tr>")
         out.append("</table>")
@@ -900,7 +971,9 @@ def main(argv=None):
 
     C, reg = build_registry(root, a.lean_dir, a.heavy_log, a.claim_dir)
     numbers = load_numbers(a.numbers or os.path.join(root, "registry", "issue-numbers.json"))
-    P = Pages(C, reg, out, a.base_url, premise_tags(root), numbers)
+    placeholders = load_placeholders(os.path.join(root, "registry", "placeholder-ids.json"))
+    version = _SC.site_version(root) if _SC is not None else "draft"
+    P = Pages(C, reg, out, a.base_url, premise_tags(root), numbers, placeholders=placeholders, version=version)
     with open(os.path.join(out, "claims.css"), "w", encoding="utf-8") as f:
         f.write(CSS)
 
@@ -908,6 +981,7 @@ def main(argv=None):
     for r in latest_records(root, only):
         P.claim_page(r)
     if only is None:
+        P.write_placeholder_stubs()
         P.index_page()
 
     s = P.stats

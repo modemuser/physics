@@ -4,7 +4,7 @@
 
 The new map by subject: the spine's chapters and sections (`registry/headlines.json`), the claims each cites, and the records filed under it (rung = the section's short title, or a line in `registry/sections/crystal.json`). Old-map records are indexed only, from `registry/sections/old-map.json`.
 
-2335 records on the new map; 2335 filed under a section, 0 under no section yet; 0 unfiled. Marks as in MAP.md.
+2418 records on the new map; 2418 filed under a section, 0 under no section yet; 0 unfiled. Marks as in MAP.md.
 
 # Part: I. What is counted: E8
 
@@ -2905,9 +2905,9 @@ Old map: 3 records; none cited by the spine.
 
 ### Points of the root lattice of E8 are connected by E8's own bracket; nine mutually adjacent points carry all 240 roots, and n + 1 of them count the oscillator and the spin-orbit series of the nuclear shell closures; the form of a mass term comes out, no binding energy and no net in space (`nucleus-in-units-of-e8`, HL-75; rung: The nucleus in units of E8)
 
-Claims cite: `CRY-1867`, `CRY-1868`, `CRY-1872`, `CRY-1873`, `CRY-1874`, `CRY-1875`, `CRY-1834`, `CRY-1869`, `CRY-1870`, `CRY-1871`, `CRY-1883`, `CRY-1884`, `CRY-1885`, `CRY-1886`, `CRY-1887`, `CRY-1888`, `CRY-1889`, `CRY-1890`, `CRY-1891`, `CRY-1892`, `CRY-1893`, `CRY-1894`, `CRY-1895`, `CRY-1896`, `CRY-1897`, `CRY-1898`, `CRY-1899`, `CRY-1900`, `CRY-1903`, `CRY-1904`, `CRY-1905`, `CRY-1906`, `CRY-1909`, `CRY-1910`, `CRY-1911`, `CRY-1912`, `CRY-1919`, `CRY-1920`, `CRY-1921`, `CRY-1925`, `CRY-1926`, `CRY-1927`, `CRY-1928`, `CRY-1929`, `CRY-1930`, `CRY-1931`, `CRY-1934`, `CRY-1935`, `CRY-1936`, `CRY-1937`, `CRY-1941`, `CRY-1942`, `CRY-1943`, `CRY-1944`, `CRY-1945`, `CRY-1946`, `CRY-1947`, `CRY-1948`, `CRY-1949`, `CRY-1950`, `CRY-1951`, `CRY-1993`, `CRY-1994`, `CRY-2012`, `CRY-2013`, `CRY-1973`, `CRY-1974`, `CRY-1984`, `CRY-2019`, `CRY-2021`, `CRY-1976`, `CRY-1977`, `CRY-NEW-1`, `CRY-NEW-3`, `CRY-NEW-4`, `CRY-NEW-37`, `CRY-NEW-112`, `CRY-NEW-113`, `CRY-NEW-114`, `CRY-NEW-115`, `CRY-NEW-129`, `CRY-NEW-130`, `CRY-NEW-131`, `CRY-NEW-132`, `CRY-NEW-133`, `CRY-NEW-134`, `CRY-NEW-135`, `CRY-NEW-136`, `CRY-NEW-137`, `CRY-NEW-138`, `CRY-NEW-139`, `CRY-NEW-140`, `CRY-NEW-141`, `CRY-NEW-142`, `CRY-NEW-143`, `CRY-NEW-144`, `CRY-NEW-145`, `CRY-NEW-146`, `CRY-NEW-147`, `CRY-NEW-148`, `CRY-NEW-149`, `CRY-NEW-150`, `CRY-NEW-151`, `CRY-NEW-152`, `CRY-NEW-153`, `CRY-NEW-154`, `CRY-NEW-155`, `CRY-NEW-156`, `CRY-NEW-157`, `CRY-NEW-166`, `CRY-NEW-167`, `CRY-NEW-169`, `CRY-NEW-170`, `CRY-NEW-171`, `CRY-NEW-172`, `CRY-NEW-173`, `CRY-NEW-174`, `CRY-NEW-175`, `CRY-NEW-176`, `CRY-NEW-177`, `CRY-NEW-181`, `CRY-NEW-183`, `CRY-NEW-184`, `CRY-NEW-185`, `CRY-NEW-186`, `CRY-NEW-187`, `CRY-NEW-188`, `CRY-NEW-10`, `CRY-NEW-11`, `CRY-NEW-13`, `CRY-NEW-189`, `CRY-NEW-190`, `CRY-NEW-191`, `CRY-NEW-192`, `CRY-NEW-193`, `CRY-NEW-194`, `CRY-NEW-195`, `CRY-NEW-196`, `CRY-NEW-197`, `CRY-NEW-198`, `CRY-NEW-199`, `CRY-NEW-200`, `CRY-NEW-201`, `CRY-NEW-202`, `CRY-NEW-203`, `CRY-NEW-204`, `CRY-NEW-205`, `CRY-NEW-212`, `CRY-NEW-213`, `CRY-NEW-214`, `CRY-NEW-215`, `CRY-NEW-216`, `CRY-NEW-217`, `CRY-NEW-218`, `CRY-NEW-219`, `CRY-NEW-220`, `CRY-NEW-221`, `CRY-NEW-222`, `CRY-NEW-223`, `CRY-NEW-224`, `CRY-NEW-225`, `CRY-NEW-226`, `CRY-NEW-227`, `CRY-NEW-228`, `CRY-NEW-229`, `CRY-NEW-230`, `CRY-NEW-231`, `CRY-NEW-232`, `CRY-NEW-233`, `CRY-NEW-234`, `CRY-NEW-235`, `CRY-NEW-236`, `CRY-NEW-237`, `CRY-NEW-238`, `CRY-NEW-239`, `CRY-NEW-240`, `CRY-NEW-241`, `CRY-NEW-242`, `CRY-NEW-243`, `CRY-NEW-244`, `CRY-NEW-245`, `CRY-NEW-246`, `CRY-NEW-247`, `CRY-NEW-248`, `CRY-NEW-249`, `CRY-NEW-250`, `CRY-NEW-251`, `CRY-NEW-260`, `CRY-NEW-261`, `CRY-NEW-262`, `CRY-NEW-263`, `CRY-NEW-264`, `CRY-NEW-265`, `CRY-NEW-266`, `CRY-NEW-267`, `CRY-NEW-268`, `CRY-NEW-269`, `CRY-NEW-270`, `CRY-NEW-271`, `CRY-NEW-272`, `CRY-NEW-273`, `CRY-NEW-274`, `CRY-NEW-275`.
+Claims cite: `CRY-1867`, `CRY-1868`, `CRY-1872`, `CRY-1873`, `CRY-1874`, `CRY-1875`, `CRY-1834`, `CRY-1869`, `CRY-1870`, `CRY-1871`, `CRY-1883`, `CRY-1884`, `CRY-1885`, `CRY-1886`, `CRY-1887`, `CRY-1888`, `CRY-1889`, `CRY-1890`, `CRY-1891`, `CRY-1892`, `CRY-1893`, `CRY-1894`, `CRY-1895`, `CRY-1896`, `CRY-1897`, `CRY-1898`, `CRY-1899`, `CRY-1900`, `CRY-1903`, `CRY-1904`, `CRY-1905`, `CRY-1906`, `CRY-1909`, `CRY-1910`, `CRY-1911`, `CRY-1912`, `CRY-1919`, `CRY-1920`, `CRY-1921`, `CRY-1925`, `CRY-1926`, `CRY-1927`, `CRY-1928`, `CRY-1929`, `CRY-1930`, `CRY-1931`, `CRY-1934`, `CRY-1935`, `CRY-1936`, `CRY-1937`, `CRY-1941`, `CRY-1942`, `CRY-1943`, `CRY-1944`, `CRY-1945`, `CRY-1946`, `CRY-1947`, `CRY-1948`, `CRY-1949`, `CRY-1950`, `CRY-1951`, `CRY-1993`, `CRY-1994`, `CRY-2012`, `CRY-2013`, `CRY-1973`, `CRY-1974`, `CRY-1984`, `CRY-2019`, `CRY-2021`, `CRY-1976`, `CRY-1977`, `CRY-NEW-1`, `CRY-NEW-3`, `CRY-NEW-4`, `CRY-NEW-37`, `CRY-NEW-112`, `CRY-NEW-113`, `CRY-NEW-114`, `CRY-NEW-115`, `CRY-NEW-129`, `CRY-NEW-130`, `CRY-NEW-131`, `CRY-NEW-132`, `CRY-NEW-133`, `CRY-NEW-134`, `CRY-NEW-135`, `CRY-NEW-136`, `CRY-NEW-137`, `CRY-NEW-138`, `CRY-NEW-139`, `CRY-NEW-140`, `CRY-NEW-141`, `CRY-NEW-142`, `CRY-NEW-143`, `CRY-NEW-144`, `CRY-NEW-145`, `CRY-NEW-146`, `CRY-NEW-147`, `CRY-NEW-148`, `CRY-NEW-149`, `CRY-NEW-150`, `CRY-NEW-151`, `CRY-NEW-152`, `CRY-NEW-153`, `CRY-NEW-154`, `CRY-NEW-155`, `CRY-NEW-156`, `CRY-NEW-157`, `CRY-NEW-166`, `CRY-NEW-167`, `CRY-NEW-169`, `CRY-NEW-170`, `CRY-NEW-171`, `CRY-NEW-172`, `CRY-NEW-173`, `CRY-NEW-174`, `CRY-NEW-175`, `CRY-NEW-176`, `CRY-NEW-177`, `CRY-NEW-181`, `CRY-NEW-183`, `CRY-NEW-184`, `CRY-NEW-185`, `CRY-NEW-186`, `CRY-NEW-187`, `CRY-NEW-188`, `CRY-NEW-10`, `CRY-NEW-11`, `CRY-NEW-13`, `CRY-NEW-189`, `CRY-NEW-190`, `CRY-NEW-191`, `CRY-NEW-192`, `CRY-NEW-193`, `CRY-NEW-194`, `CRY-NEW-195`, `CRY-NEW-196`, `CRY-NEW-197`, `CRY-NEW-198`, `CRY-NEW-199`, `CRY-NEW-200`, `CRY-NEW-201`, `CRY-NEW-202`, `CRY-NEW-203`, `CRY-NEW-204`, `CRY-NEW-205`, `CRY-NEW-212`, `CRY-NEW-213`, `CRY-NEW-214`, `CRY-NEW-215`, `CRY-NEW-216`, `CRY-NEW-217`, `CRY-NEW-218`, `CRY-NEW-219`, `CRY-NEW-220`, `CRY-NEW-221`, `CRY-NEW-222`, `CRY-NEW-223`, `CRY-NEW-224`, `CRY-NEW-225`, `CRY-NEW-226`, `CRY-NEW-227`, `CRY-NEW-228`, `CRY-NEW-229`, `CRY-NEW-230`, `CRY-NEW-231`, `CRY-NEW-232`, `CRY-NEW-233`, `CRY-NEW-234`, `CRY-NEW-235`, `CRY-NEW-236`, `CRY-NEW-237`, `CRY-NEW-238`, `CRY-NEW-239`, `CRY-NEW-240`, `CRY-NEW-241`, `CRY-NEW-242`, `CRY-NEW-243`, `CRY-NEW-244`, `CRY-NEW-245`, `CRY-NEW-246`, `CRY-NEW-247`, `CRY-NEW-248`, `CRY-NEW-249`, `CRY-NEW-250`, `CRY-NEW-251`, `CRY-NEW-252`, `CRY-NEW-253`, `CRY-NEW-254`, `CRY-NEW-255`, `CRY-NEW-260`, `CRY-NEW-261`, `CRY-NEW-262`, `CRY-NEW-263`, `CRY-NEW-264`, `CRY-NEW-265`, `CRY-NEW-266`, `CRY-NEW-267`, `CRY-NEW-268`, `CRY-NEW-269`, `CRY-NEW-270`, `CRY-NEW-271`, `CRY-NEW-272`, `CRY-NEW-273`, `CRY-NEW-274`, `CRY-NEW-275`, `CRY-NEW-256`, `CRY-NEW-257`, `CRY-NEW-258`, `CRY-NEW-320`, `CRY-NEW-321`, `CRY-NEW-322`, `CRY-NEW-323`, `CRY-NEW-330`, `CRY-NEW-331`, `CRY-NEW-332`, `CRY-NEW-333`, `CRY-NEW-334`, `CRY-NEW-259`, `CRY-NEW-340`, `CRY-NEW-341`, `CRY-NEW-342`, `CRY-NEW-350`, `CRY-NEW-343`, `CRY-NEW-344`, `CRY-NEW-345`, `CRY-NEW-280`, `CRY-NEW-281`, `CRY-NEW-282`, `CRY-NEW-283`, `CRY-NEW-284`, `CRY-NEW-285`, `CRY-NEW-286`, `CRY-NEW-287`, `CRY-NEW-288`, `CRY-NEW-289`, `CRY-NEW-290`, `CRY-NEW-291`, `CRY-NEW-292`, `CRY-NEW-293`, `CRY-NEW-294`, `CRY-NEW-295`, `CRY-NEW-296`, `CRY-NEW-297`, `CRY-NEW-298`, `CRY-NEW-299`, `CRY-NEW-300`, `CRY-NEW-301`, `CRY-NEW-302`, `CRY-NEW-303`, `CRY-NEW-304`, `CRY-NEW-305`, `CRY-NEW-306`, `CRY-NEW-307`, `CRY-NEW-308`, `CRY-NEW-309`, `CRY-NEW-310`, `CRY-NEW-311`, `CRY-NEW-312`, `CRY-NEW-313`, `CRY-NEW-314`, `CRY-NEW-315`, `CRY-NEW-316`, `CRY-NEW-317`, `CRY-NEW-318`, `CRY-NEW-319`, `CRY-NEW-346`, `CRY-NEW-347`, `CRY-NEW-348`, `CRY-NEW-351`, `CRY-NEW-349`, `CRY-NEW-352`, `CRY-NEW-353`, `CRY-NEW-354`, `CRY-NEW-355`, `CRY-NEW-356`, `CRY-NEW-400`, `CRY-NEW-401`, `CRY-NEW-402`, `CRY-NEW-403`, `CRY-NEW-404`, `CRY-NEW-405`, `CRY-NEW-406`, `CRY-NEW-407`, `CRY-NEW-408`.
 
-**Computed** (231)
+**Computed** (303)
 
 - ▣ `CRY-1867` 2026-12-09 Eight places inside E8, recomputed whole: three-fillers 20, 20, 35, 56 (none on the three sevens with no eighth), brackets reach E6, E7, E8;
 - ▣ `CRY-1868` 2026-12-09 The closure series 2, 6, 14, 28, 50, 82, 126, 184 is the textbook's spin-orbit count (Haxel's guess) and an exact count on E8: roots named b
@@ -3126,6 +3126,10 @@ Claims cite: `CRY-1867`, `CRY-1868`, `CRY-1872`, `CRY-1873`, `CRY-1874`, `CRY-18
 - ▣ `CRY-NEW-248` 2026-12-14 A body is two lights back to back (forced: null sides, y = P x, m^2 = 3 E_e E_o); no single chronon mirrors light in space (box needs many);
 - ▣ `CRY-NEW-250` 2026-12-14 The break, step one: the seesaw of the ring modes splits the families by the golden ratio: d, L at 34|39, 6 phi^2, 6/phi^2; u, Q at 36|71, 6
 - ▣ `CRY-NEW-251` 2026-12-14 The cheat sheet of holon theory: concepts by layers (holon; waves, projection, screen, lens; relativistic, quantum, statistical, Newtonian),
+- ▣ `CRY-NEW-252` 2026-12-14 The forces are the clocks: hypercharge on the steady clock (b_1 = 6Y^2/5), weak isospin on the clock of two (b_2 = 2 T3^2), colour on the cl
+- ▣ `CRY-NEW-253` 2026-12-14 The atom is not one root (one holon holds a nucleon or a deuteron): summed, p + e is a ring root 18 lighter (E 12 against 15 + 15), losing 6
+- ▣ `CRY-NEW-254` 2026-12-14 Hydrogen as four holons: p(k) + e(l) + n(l) + nu(k) = 0, the two seesaws in opposition (one pair hydrogen while the other is neutron and neu
+- ▣ `CRY-NEW-255` 2026-12-14 The standard model's measured data set in one place: the PDG 2026 summaries, 450 particles and 4382 properties (registry/data/pdg_summaries.
 - ▣ `CRY-NEW-260` 2026-12-14 Temperature in the holon and the waves: 1/T = ln(E_o/E_e) = ln((15 E - f s2)/(15 E + f s2)) on the steady x two cross term (0 on 128 rest ro
 - ▣ `CRY-NEW-261` 2026-12-14 Temperature on the screen and at the lens: under 't mod 4' over 60 ticks (c_0 + c_2)/(c_1 + c_3) = E_o/E_e on all 240 roots (0 a year under 
 - ▣ `CRY-NEW-262` 2026-12-14 Entropy in the waves and at the lens: seesaw wave entropy h((1+u)/2) (max ln 2 on 128 rest roots) and clock-share entropy -sum (b_d/2) log2(
@@ -3140,6 +3144,74 @@ Claims cite: `CRY-1867`, `CRY-1868`, `CRY-1872`, `CRY-1873`, `CRY-1874`, `CRY-18
 - ▣ `CRY-NEW-272` 2026-12-14 Light, Newtonian limit: with clock alone, n_clk = 1/N = 1 + M/rho + O(M^2) gives bending 2M/b (half of isotropic 4M/b)
 - ▣ `CRY-NEW-273` 2026-12-14 Gravity, quantum view: walk fall (v/c)^2 = 1 - sin^2 m / sin^2(m N_0/N) -> 1 - (N/N_0)^2 as m -> 0, turning back at N/N_0 = m/(pi - m) (u_tu
 - ▣ `CRY-NEW-274` 2026-12-14 Gravity, statistical view: from N^2 = 1 - 2M/R, kappa = 1/(4M) and A = 16 pi M^2; with T_H = 1/(8 pi M) put in, dM = T_H dS gives S = 4 pi M
+- ▣ `CRY-NEW-256` 2026-12-14 The four holons hold as one body at rest: p(k), e(l), n(l), nu(k) as four places under blocks held by the bond stay one body for two years o
+- ▣ `CRY-NEW-257` 2026-12-14 The four holons through the projection: p and e have sides (6, 9), n and nu (9, 6); hydrogen as the pair p, e moves at u = -1/5 and weighs e
+- ▣ `CRY-NEW-258` 2026-12-14 The 13.6 eV is at the lens: Dirac's hydrogen levels are the electron's mass read through the modem's projection, E = m sqrt(1 - u^2) = m sec
+- ▣ `CRY-NEW-320` 2026-12-14 The temperature of two holons: the pair keeps the summed sides, 1/T = ln((E_o^a + E_o^b)/(E_e^a + E_e^b)), the mediant of the two ratios, ke
+- ▣ `CRY-NEW-321` 2026-12-14 The entropy of two holons: E h(E_e/E) on the summed sides is at least the two parts, the gain zero exactly at one temperature; the ways of t
+- ▣ `CRY-NEW-322` 2026-12-14 The time of two holons: both are back after k ticks exactly when k is a multiple of lcm(period a, period b), a divisor of the day; a bonded 
+- ▣ `CRY-NEW-323` 2026-12-14 The distance of two holons: two places apart drift by the difference of their roots; a year moves their separation (f_a - f_b)(1,1,1,1), alo
+- ▣ `CRY-NEW-330` 2026-12-14 The energy at the lens: an observer at depth y reads a chronon of rapidity phi with E' = m cosh(phi + y) = E cosh y + p sinh y, the mass kep
+- ▣ `CRY-NEW-331` 2026-12-14 The ruler and a displacement at the lens: psi = e^y sech y = 1 + tanh y, and a move on the screen boosts as dx' = dx cosh y + dt sinh y with
+- ▣ `CRY-NEW-332` 2026-12-14 Distance on the waves: a body's move splits by the tick's clocks, the steady clock moves time only (8 | window), the space comes from the cl
+- ▣ `CRY-NEW-333` 2026-12-14 Distance statistical: the ruler read from B ticks, psi_hat = 2 omega_hat, is unbiased with variance (1 - u^2)/B and relative variance N/B
+- ▣ `CRY-NEW-334` 2026-12-14 Light on the waves: no chronon is a light (u = 2 f s2/(f^2 + s2^2 + 30(10 b3 + 6 b5)), |u| <= 1/3); a light is a chronon with a heading, whi
+- ▣ `CRY-NEW-259` 2026-12-14 Every hydrogen-like level NIST gives (H I, D I, He II, Li III: 386 levels) is the lens's level plus the Lamb shift: all below the lens from 
+- ▣ `CRY-NEW-340` 2026-12-14 Asked the code what sets u = alpha for hydrogen's electron: the holon's 1/128 (the hinge), screened by the charged pairs down to zero energy
+- ▣ `CRY-NEW-341` 2026-12-14 The lens misses the electron's two meetings: hydrogen's 1s lies above the lens by the Lamb shift, the electron meeting its own light (Bethe'
+- ▣ `CRY-NEW-342` 2026-12-14 A holon's distance is its velocity over the ticks: u a tick, -u the next (the tick swaps the sides), back over a year; the swings over the 2
+- ▣ `CRY-NEW-350` 2026-12-14 The cheat sheet's third page, the constants: c, hbar, k_B (the rates, 1 in the holon), G, alpha, sin^2 theta_W, alpha_s (the couplings), m_p
+- ▣ `CRY-NEW-343` 2026-12-14 G = 1 in the holon's counts (link, tick, a day's squared bits): every root has a mass m^2 = 4 E_e E_o, the proton 6 sqrt 6 with a horizon of
+- ▣ `CRY-NEW-344` 2026-12-14 CODATA 2022's constants in the data (355, physics.codata); against them G = 1 in the holon's counts is 10^40.5 too strong: two protons pull 
+- ▣ `CRY-NEW-345` 2026-12-14 G looking down: with the projection's pi taken off, only the pi-free gravitational coupling alpha_G = G m_p^2/(hbar c) sits at a whole power
+- ▣ `CRY-NEW-280` 2026-12-14 Gravity in one holon: seesaw energy E = E_e + E_o is rank-2 quadratic on E8 (coupling_rank == 2), positive and even on all 240 roots, giving
+- ▣ `CRY-NEW-281` 2026-12-14 Gravity in the waves: E = b_1 + 15 b_2 + 10 b_3 + 6 b_5 > 0 on all 240 roots while sum b_d = 2, and every single carrier vanishes on at leas
+- ▣ `CRY-NEW-282` 2026-12-14 Charge, relativistic view: on E12's four null links a comoving pair at speed v has exact exchange -2<s,s> = (3/2)(1 - v^2); SymPy verifies c
+- ▣ `CRY-NEW-283` 2026-12-14 Charge, statistical view: on E8 under Jaynes weights 2^{-E/eps}, <Q> = 0 for all eps > 0 and <Q^2> -> 1/3 exact; on the BCC box, (1 - P + ka
+- ▣ `CRY-NEW-284` 2026-12-14 Charge, Newtonian view: on the BCC net, discrete Gauss's law (1 - P)(2 K_box) = delta_0 - 1/n holds to < 1e-12, and V(r) = interaction(q1, q
+- ▣ `CRY-NEW-285` 2026-12-14 Quark and electron, relativistic view: over all 200 matter roots E^2 - p^2 = m^2 = 4 E_e E_o exact (e: 6, u: 12, d: 14, L: 6 sqrt 6 at |u|=1
+- ▣ `CRY-NEW-286` 2026-12-14 Quark and electron, Newtonian view: SymPy slow limit gives E = m + m v^2/2 + O(v^4) and walk k^2/(8 tan m); on the screen, all 10 electron r
+- ▣ `CRY-NEW-288` 2026-12-14 Nucleon in projection: all 10 proton roots have (E_e, E_o) = (6, 9), B = 15, p = -3, u = -1/5, N = 3/2, psi^2 = 16/25, m^2 = 216; all 10 neu
+- ▣ `CRY-NEW-289` 2026-12-14 Nucleon at the lens: proton depth y = -artanh(1/5) = -(1/2) ln(3/2), neutron y = +artanh(1/5), both with sech^2 y = 24/25 and identical focu
+- ▣ `CRY-NEW-290` 2026-12-14 Nucleon, relativistic view: bare holon m_p = m_n = 6 sqrt 6; against PDG (particles.measured), m_p / (2 m_u + m_d) > 50 (binding dominates),
+- ▣ `CRY-NEW-291` 2026-12-14 Nucleon, quantum view: colourless 3-quark baryons (hadrons.baryon) have charges 1 and 0 matching light.light_charge on all 20 nucleon roots;
+- ▣ `CRY-NEW-292` 2026-12-14 Nucleon, statistical view: 10 slots each (log2 10 bits), 90 p and 84 n quark triples; thermal Jaynes ensemble (Delta m PDG, e^{-E/T} put in)
+- ▣ `CRY-NEW-293` 2026-12-14 Nucleon, Newtonian view: SymPy slow limit E = m_N + p^2/(2 m_N) with PDG m_p, m_n; on the FCC raster, pn binds at x_d = 0.88 > x_c = 0.706 (
+- ▣ `CRY-NEW-295` 2026-12-14 Nucleus in projection: from Z protons (6,9) and N neutrons (9,6), B = 15 A, Bu = 3(N - Z), u = (N - Z)/(5A), m^2 = B^2 - (Bu)^2; 1-root deut
+- ▣ `CRY-NEW-296` 2026-12-14 Nucleus on the screen: all 30 deuteron places are 'body' in screen.over_four_frames (12 at rest (-6,-6,-6,-6)), move along time only in Plac
+- ▣ `CRY-NEW-297` 2026-12-14 Nucleus at the lens: depth y = artanh((N - Z)/(5A)) (y = 0 on N = Z), sech^2 y = 1 - u^2, and 1-root deuterons have vanishing weak and colou
+- ▣ `CRY-NEW-298` 2026-12-14 Nucleus, relativistic view: across all 2540 IAEA ground states (nuclei.measured) and PDG nucleon masses (particles.measured), B > 0 everywhe
+- ▣ `CRY-NEW-299` 2026-12-14 Nucleus, Newtonian view: along IAEA isobars, the minimum-mass valley tilts from N/Z = 1.0 (O-16, Ca-40) to N/Z > 1.5 (Pb-208, U-238) as clas
+- ▣ `CRY-NEW-302` 2026-12-14 The elements in the waves: for Z protons, N neutrons and Z electrons across all elements, charges cancel Q = -f/6 + s2/30 = 0 with steady wa
+- ▣ `CRY-NEW-303` 2026-12-14 The elements in projection: for Z protons, N neutrons and Z electrons, E_e = 12Z + 9N, E_o = 18Z + 6N, B = 15(2Z + N), Bu = 3(N - 2Z), and u
+- ▣ `CRY-NEW-305` 2026-12-14 The elements, statistical view: Thomas-Fermi E_TF(Z) = (3/(7 B0)) chi'(0) Z^{7/3} tracks Hartree-Fock energies (He, Be, Ne, Ar) from above w
+- ▣ `CRY-NEW-306` 2026-12-14 The elements, Newtonian view: SymPy coordinate scaling r -> lam r proves classical bare Coulomb V -> V/lam -> -oo (no classical ground state
+- ▣ `CRY-NEW-308` 2026-12-14 Molecule in the waves: H2 (2p + 2e) has Q = 0, f = 0, s2 = 0; H2+ (2p + 1e) has Q = +1, f = -3, s2 = +15; two 4-holon H quartets cancel all 
+- ▣ `CRY-NEW-309` 2026-12-14 Molecule in projection: H2 (2p + 2e) has (E_e, E_o) = (24, 36), B = 60, u = -1/5, m^2 = 3456; H2+ has (18, 27), B = 45, u = -1/5, m^2 = 1944
+- ▣ `CRY-NEW-311` 2026-12-14 Molecule, relativistic view: from let_go on run 2334's H2 singlet curve with PDG m_p, m_e (particles.measured) and alpha_em, fractional diss
+- ▣ `CRY-NEW-312` 2026-12-14 Molecule, statistical view: Jaynes ensemble (e^{-E/T} put in) over the 9 bound vibrational levels of H2 from let_go gives p_0 > 0.999 at T =
+- ▣ `CRY-NEW-314` 2026-12-14 Water in the waves: n water molecules (10p + 8n + 10e = 28n holons) have exact Q = 0, f = -24 n, s2 = -120 n
+- ▣ `CRY-NEW-315` 2026-12-14 Water in projection: n water molecules (10p + 8n + 10e) have E_e = 192 n, E_o = 228 n, B = 420 n, Bu = -36 n, u = -3/35, m^2 = 175104 n^2
+- ▣ `CRY-NEW-318` 2026-12-14 Water, relativistic view: from PDG (particles.measured) and IAEA (nuclei.measured), O-16 nuclear mass defect B_IAEA(8,8)/M_H2O_bare is ~7.5e
+- ▣ `CRY-NEW-346` 2026-12-14 Put in: the machine's gravity is the charge halved once per tick of the body, alpha_G(u) = alpha(u) 2^-120 (modem.projection.gravitational_c
+- ▣ `CRY-NEW-347` 2026-12-14 The horizon is where the projection's inversion meets itself: rho -> M^2/(4 rho) swaps the smallest and the largest radius, keeps the areal 
+- ▣ `CRY-NEW-348` 2026-12-14 Planck 2018's parameters in the data (physics.spacetime.measured); a flat universe's Hubble sphere is a hole (r_s = c/H, exact); with Planck
+- ▣ `CRY-NEW-351` 2026-12-14 The E series E0 to E16 in one table, the cheat sheets' first page: det of the form 1, 2, 4 and then 9 - n from E3; positive to E8, (8, 0, 1)
+- ▣ `CRY-NEW-349` 2026-12-14 The universe's count is Dirac's times a round number: N alpha_G^2 = G m_p^3 c/(2 H0 hbar^2) = 1919.80 (CODATA, Planck 2018; 1901.2 over the 
+- ▣ `CRY-NEW-352` 2026-12-14 Put in: the universe is 1920 combinations of Dirac's machine count, N alpha_G^2 = 1920 (spacetime.cosmos); against Planck 2018 Table 2 the d
+- ▣ `CRY-NEW-353` 2026-12-14 Area and information inside the modem: one holon's area is its ruler squared, psi^2 = (2 E_e/B)^2 with N psi^2 = m^2/B^2 and no horizon in o
+- ▣ `CRY-NEW-354` 2026-12-14 The basics in the four views of standard physics: u = v/c with 4 alpha omega = 1/gamma^2, N the lapse, psi the isotropic Schwarzschild facto
+- ▣ `CRY-NEW-355` 2026-12-14 hbar storey by storey: wherever a period closes the action is whole, S = m h; E1..E7's Coxeter elements return after h steps with every mode
+- ▣ `CRY-NEW-356` 2026-12-14 Coulomb from the net carries relativity: the walk's dispersion is omega = q^2/(2t) - q^4 (1/(24t) + 1/(8t^3)) + O(q^6), t = tan m, so light 
+- ▣ `CRY-NEW-400` 2026-12-14 At E0 (the One): det = 1, |W| = 1 = aleph, 0 roots, empty clocks; gimel, daleth, beth, and all six tick laws cannot exist at E0
+- ▣ `CRY-NEW-401` 2026-12-14 Births on E1..E7 in alphabet and shares: (alpha, omega) at E2, E4, E5, E6; hour pair (mu, xi) and colour b_3 at E1 (b_3=2/3), E2 (b_3=0), E3
+- ▣ `CRY-NEW-402` 2026-12-14 On E1..E7: light, gravity, area, c, E_k, and kappa cannot exist (|u| <= 1/3 < 1, positive-definite Cartan form (n, 0, 0), Coxeter order < 30
+- ▣ `CRY-NEW-403` 2026-12-14 Above E9 (E10..E16, k = n - 8 null links, d = n - 9 space directions): exact Minkowski kinematics m^2 = (sum c_j)^2 - sum c_j^2 = T^2 - |p|^
+- ▣ `CRY-NEW-404` 2026-12-14 d-dimensional sphere area Omega_{d-1} = 2 pi^{d/2}/Gamma(d/2) and Laplacian Green's function for d = 1..7 (E10..E16): d = 1 linear (-r/2), d
+- ▣ `CRY-NEW-405` 2026-12-14 Above E9 (E10, E11, E13..E16): Coxeter boost y = ln lambda_n fixes shares (u = tanh y, N = lambda_n^-2, 4 alpha omega = sech^2 y, 1/T = -2 l
+- ▣ `CRY-NEW-406` 2026-12-14 Alphabet and durations across the six layers (holon, holons, waves, projection, screen, lens): b_3 = 2(mu^2 - mu xi + xi^2) on all 240 roots
+- ▣ `CRY-NEW-407` 2026-12-14 Shares across the six layers: holon ruler psi = 2 E_e/B takes {2/3, 4/5, 18/19, 1, 20/19, 6/5, 4/3}; screen 't mod 4' gives c_0+c_2 = 2 E_o 
+- ▣ `CRY-NEW-408` 2026-12-14 Tick laws, rates, and couplings across the six layers: holon kappa = E/daleth in {1/5, 2/5, 7/15, 1/2, 19/30, 2/3, 1}; sin^2 theta_W = (1/4)
 
 **By hand and readings** (2)
 
@@ -3150,7 +3222,7 @@ Claims cite: `CRY-1867`, `CRY-1868`, `CRY-1872`, `CRY-1873`, `CRY-1874`, `CRY-18
 
 - ◇ `CRY-NEW-182` 2026-12-13 A working assumption: the strong coupling's machine value is a third of a day, 1/alpha_s = ℸ/3 = 10, the hour (three times the weak's 1/ℸ);  (not cited by the section)
 
-**Open questions and leads** (7)
+**Open questions and leads** (18)
 
 - ○ `CRY-1871` 2026-12-09 No closure at 184 (9 Dec): the measured masses end at 160 neutrons and the alpha energies at 177; within the formula they ask for an end of 
 - ○ `CRY-NEW-159` 2026-12-13 Question: the machine holds alpha_em = alpha omega / 30 = 1/128 exactly; the modem must carry it to the observed 1/137.035999 at zero energy (not cited by the section)
@@ -3159,6 +3231,17 @@ Claims cite: `CRY-1867`, `CRY-1868`, `CRY-1872`, `CRY-1873`, `CRY-1874`, `CRY-18
 - ◉ `CRY-NEW-249` 2026-12-14 OPEN: Einstein's box in space. Owed, not put in: a light bouncing between mirrors adds its energy to the mass of the box; inside a meeting i
 - ◉ `CRY-NEW-265` 2026-12-14 OPEN: Gravity in the holon, the waves, and Places back-reaction owed: tick excess (Q - E_0)/30 is negative on 120 roots, 0 on 52, positive o
 - ◉ `CRY-NEW-275` 2026-12-14 OPEN: Spin-2 trace subtraction (CRY-1371) and entropic equivalence owed: isotropic monopole (1 - c)/9 T^2 vanishes iff c = 1 (4D trace c = 1
+- ◉ `CRY-NEW-287` 2026-12-14 OPEN: Quark and electron mass ratios vs PDG owed: bare holon seesaw masses give O(1) ratios (m_u/m_e = 2, m_d/m_e = 7/3, m_Q/m_e = sqrt 10) 
+- ◉ `CRY-NEW-294` 2026-12-14 OPEN: Nucleon mass and n-p splitting vs PDG owed: bare holon gives m_n - m_p = 0 (both 6 sqrt 6) and m_p / m_e_L = 1 (both E = 15), whereas 
+- ◉ `CRY-NEW-300` 2026-12-14 OPEN: Nuclear binding from lens and Places owed: bare projection has no mass defect on N = Z (m = 15 A additive), single-root lens weights g
+- ◉ `CRY-NEW-301` 2026-12-14 OPEN: The elements in holons owed: Z(p + e) + N n sums to Q = 0 with E = 15(2Z + N), but bare holon slots are 10 identical slots with no per
+- ◉ `CRY-NEW-304` 2026-12-14 OPEN: The elements at the lens owed: single-root lens weights focus_weight(d, y) depend only on u = (N - 2Z)/(5(2Z + N)) and carry no multi-
+- ◉ `CRY-NEW-307` 2026-12-14 OPEN: Molecule in holons owed: two 4-holon H quartets sum to 0 with E = 120 at rest, yet World.bonds and Places have no covalent singlet-vs-
+- ◉ `CRY-NEW-310` 2026-12-14 OPEN: Molecule at the lens owed: single-root lens weights depend only on u and carry no inter-nuclear coordinate R or covalent bond well
+- ◉ `CRY-NEW-313` 2026-12-14 OPEN: Water in holons owed (compute-heavy): 28-holon composition (10p + 8n + 10e) gives Q = 0, B = 420, yet World.bonds and Places lack bent
+- ◉ `CRY-NEW-316` 2026-12-14 OPEN: Water on the screen owed (compute-heavy): at L = 64, a_B = 4 (131,072 BCC sites), oxygen 1s collapses onto the origin (rho(0) > 1.9) a
+- ◉ `CRY-NEW-317` 2026-12-14 OPEN: Water at the lens owed (compute-heavy): single-root lens weight at y = artanh(-3/35) (sech^2 y = 1216/1225) carries no multi-centre di
+- ◉ `CRY-NEW-319` 2026-12-14 OPEN: Water statistical and Newtonian views owed (compute-heavy): at L = 64, a_B = 4 (2 molecules, 20 electrons), monomer bends (E_93 < E_18
 
 **Failed, withdrawn, superseded or corrected** (21)
 

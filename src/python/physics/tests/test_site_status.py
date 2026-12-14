@@ -1,0 +1,57 @@
+"""Verify the status chart builders match the package (`physics.nuclei`, `physics.atoms`, `registry/`)."""
+from __future__ import annotations
+
+import importlib.util
+import pathlib
+import statistics
+from typing import Any
+
+from physics.atoms import measured as AM, valence as AV
+from physics.atoms.field import hartree_fock as HF
+from physics.nuclei import chart as NC, measured as NM
+
+ROOT = pathlib.Path(__file__).resolve().parents[4]
+
+
+def _load_status_builder() -> Any:
+    path = ROOT / "tools" / "build_status.py"
+    spec = importlib.util.spec_from_file_location("build_status", str(path))
+    assert spec is not None and spec.loader is not None
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_iaea_status_matches_package() -> None:
+    bs: Any = _load_status_builder()
+    iaea: dict[str, Any] = bs.build_iaea_data()
+    gs = NM.ground_states()
+    assert iaea["measured_count"] == len(gs) == 2540
+    assert iaea["covered_count"] == len(gs)
+    assert abs(float(iaea["coverage"]) - 1.0) < 1e-12
+    rels = [abs(float(NC.binding(z, n)) - m) / m for (z, n), m in gs.items()]
+    assert abs(float(iaea["median_rel_err"]) - statistics.median(rels)) < 1e-12
+
+
+def test_nist_status_matches_package() -> None:
+    bs: Any = _load_status_builder()
+    nist: dict[str, Any] = bs.build_nist_data(str(ROOT), include_hf=False)
+    ie = AM.ionization_energies(0)
+    assert nist["measured_count"] == len(ie)
+    assert nist["closures_measured"] == AM.closed_shells()
+    exact = sum(
+        1 for z in ie
+        if {k: v for k, v in AV.built_configuration(z).items() if v}
+        == {k: v for k, v in AV.measured_configuration(z).items() if v}
+    )
+    assert nist["config_exact_count"] == exact
+    assert abs(float(HF.first_ionization(1)) - 13.60569312285) < 1e-6
+
+
+def test_pdg_and_open_problems_match_registry() -> None:
+    bs: Any = _load_status_builder()
+    pdg: dict[str, Any] = bs.build_pdg_data(str(ROOT))
+    assert pdg["chart"] == "pdg" and pdg["status"] == "pending" and pdg["coverage"] == 0.0
+    op: dict[str, Any] = bs.build_open_problems_data(str(ROOT))
+    assert int(op["open_records_count"]) >= int(op["open_debts_count"]) > 0
+    assert len(op["sections"]) > 0

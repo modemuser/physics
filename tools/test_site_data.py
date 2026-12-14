@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Verify that generated site/sheets/ and site/status/ JSON data matches the physics package and registry."""
+from __future__ import annotations
+
+import json
+import os
+import statistics
+import sys
+
+sys.dont_write_bytecode = True
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "src", "python"))
+
+from physics import cheatsheet as C  # noqa: E402
+from physics.atoms import measured as AM, valence as AV  # noqa: E402
+from physics.atoms.field import hartree_fock as HF  # noqa: E402
+from physics.nuclei import chart as NC, measured as NM  # noqa: E402
+
+
+def check_sheets(site_dir: str) -> None:
+    data = json.load(open(os.path.join(site_dir, "sheets", "sheets.json"), encoding="utf-8"))
+    big_rows = [r for _, rs in C.BIG_GROUPS for r in rs]
+    big_filled = sum(C.big_cell(r, k, n) is not None for r in big_rows for k, n, _ in C.BIG_COLUMNS)
+    assert data["big"]["rows"] == len(big_rows), data["big"]
+    assert data["big"]["columns"] == len(C.BIG_COLUMNS), data["big"]
+    assert data["big"]["filled"] == big_filled, data["big"]
+    assert data["tables"]["series"]["rows"] == len(C.SERIES)
+    assert data["tables"]["concepts"]["rows"] == len(C.ROWS)
+    assert data["tables"]["things"]["rows"] == len(C.THINGS)
+    assert data["tables"]["constants"]["rows"] == len(C.CONSTANTS)
+
+
+def check_iaea(site_dir: str) -> None:
+    data = json.load(open(os.path.join(site_dir, "status", "iaea.json"), encoding="utf-8"))
+    gs = NM.ground_states()
+    assert data["measured_count"] == len(gs) == 2540
+    assert data["covered_count"] == len(gs)
+    assert abs(data["coverage"] - 1.0) < 1e-12
+
+    rels = []
+    abs_diffs = []
+    for (z, n), meas in gs.items():
+        comp = float(NC.binding(z, n))
+        ad = abs(comp - meas)
+        abs_diffs.append(ad)
+        rels.append(ad / meas)
+    assert abs(data["median_rel_err"] - statistics.median(rels)) < 1e-12
+    assert abs(data["mean_abs_err_MeV"] - statistics.mean(abs_diffs)) < 1e-12
+
+    by_zn = {(p[0], p[1]): p for p in data["points"]}
+    for z, n in ((2, 2), (26, 30), (82, 126), (92, 146)):
+        p = by_zn[(z, n)]
+        assert abs(p[2] - gs[(z, n)]) < 1e-3
+        assert abs(p[3] - float(NC.binding(z, n))) < 1e-3
+
+
+def check_nist(site_dir: str) -> None:
+    data = json.load(open(os.path.join(site_dir, "status", "nist.json"), encoding="utf-8"))
+    ie = AM.ionization_energies(0)
+    assert data["measured_count"] == len(ie)
+    assert data["closures_measured"] == AM.closed_shells()
+
+    exact = sum(
+        1 for z in ie
+        if {k: v for k, v in AV.built_configuration(z).items() if v}
+        == {k: v for k, v in AV.measured_configuration(z).items() if v}
+    )
+    assert data["config_exact_count"] == exact
+    assert data["config_covered_count"] == len(ie)
+
+    by_z = {e["z"]: e for e in data["elements"]}
+    for z in (1, 2, 3):
+        hf = float(HF.first_ionization(z))
+        assert abs(by_z[z]["hf_eV"] - hf) < 1e-9
+
+
+def check_pdg_open_history(site_dir: str) -> None:
+    pdg = json.load(open(os.path.join(site_dir, "status", "pdg.json"), encoding="utf-8"))
+    assert pdg["chart"] == "pdg" and pdg["status"] == "pending" and pdg["coverage"] == 0.0
+
+    op = json.load(open(os.path.join(site_dir, "status", "open.json"), encoding="utf-8"))
+    est = json.load(open(os.path.join(ROOT, "registry", "established.json"), encoding="utf-8"))
+    assert op["established_total"] == len(est)
+    assert op["open_records_count"] >= op["open_debts_count"] > 0
+
+    hist = json.load(open(os.path.join(site_dir, "status", "history.json"), encoding="utf-8"))
+    iaea = json.load(open(os.path.join(site_dir, "status", "iaea.json"), encoding="utf-8"))
+    assert len(hist) >= 1
+    assert abs(hist[-1]["charts"]["iaea"]["coverage"] - iaea["coverage"]) < 1e-12
+
+
+def main() -> int:
+    site_dir = os.path.join(ROOT, "site")
+    check_sheets(site_dir)
+    check_iaea(site_dir)
+    check_nist(site_dir)
+    check_pdg_open_history(site_dir)
+    print("test_site_data: all site JSON data matches physics package and registry.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

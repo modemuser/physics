@@ -1,0 +1,359 @@
+#!/usr/bin/env python3
+"""Build site/sheets/ from physics.cheatsheet (read-only) and copy built PDFs / sheets/nist.html.
+
+Never modifies physics/cheatsheet.py, tools/cheatsheet.py, or sheets/nist.html.
+"""
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+sys.dont_write_bytecode = True
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "src", "python"))
+
+from physics import cheatsheet as C  # noqa: E402
+from site_common import (  # noqa: E402
+    REPO_URL,
+    SITE_BASE_URL,
+    site_nav,
+    site_version,
+    theme_init_script,
+    theme_toggle_script,
+)
+
+MATHJAX_HEAD = (
+    "<script>window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\\\(', '\\\\)']] } };</script>\n"
+    "<script id='MathJax-script' async src='https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js'></script>\n"
+)
+RECORD_LINK_RE = re.compile(r"^(CRY-\d+)$")
+
+
+def _text_to_html(part: str) -> str:
+    part = part.replace(r'\"o', "ö").replace(r'\"a', "ä").replace(r'\"u', "ü")
+    part = part.replace(r"\'", "'").replace(r"\.", ".")
+    part = part.replace(r"\_", "_")
+    part = part.replace("---", "—").replace("--", "–")
+    return html.escape(part)
+
+
+def cell_to_html(latex: str) -> str:
+    """Convert cell text with $...$ math to HTML while preserving math for MathJax."""
+    out: list[str] = []
+    pos = 0
+    for m in re.finditer(r"\$[^$]+\$", latex):
+        if m.start() > pos:
+            out.append(_text_to_html(latex[pos:m.start()]))
+        out.append(html.escape(m.group(0)))
+        pos = m.end()
+    if pos < len(latex):
+        out.append(_text_to_html(latex[pos:]))
+    return "".join(out)
+
+
+def tag_html(src: str) -> str:
+    tag = C._tag(src).replace(r"\_", "_")  # noqa: SLF001
+    if RECORD_LINK_RE.fullmatch(tag):
+        return f"<a href='../claims/{tag}.html'>{tag}</a>"
+    return html.escape(tag)
+
+
+def render_page(title: str, body: str, mathjax: bool = True) -> str:
+    mj = MATHJAX_HEAD if mathjax else ""
+    return (
+        "<!DOCTYPE html>\n"
+        "<html lang='en'>\n"
+        "<head>\n"
+        "<meta charset='utf-8'>\n"
+        "<meta name='viewport' content='width=device-width, initial-scale=1'>\n"
+        f"<title>{html.escape(title)}</title>\n"
+        f"{theme_init_script()}\n"
+        "<link rel='stylesheet' href='../site.css'>\n"
+        f"{mj}"
+        "</head>\n"
+        "<body>\n"
+        "<div class='site-wrap'>\n"
+        f"{site_nav(active='sheets', prefix='../')}\n"
+        f"{body}\n"
+        f"<footer class='site-foot'>Generated from <code>physics.cheatsheet</code> by <code>tools/build_sheets.py</code>. "
+        f"Cells live once in the package. · <a href='{REPO_URL}'>Source repository</a></footer>\n"
+        "</div>\n"
+        f"{theme_toggle_script()}\n"
+        "</body>\n"
+        "</html>\n"
+    )
+
+
+def render_series_html() -> str:
+    cols = [c[0] for c in C.SERIES_COLUMNS]
+    head_cells = "".join(
+        f"<th>{html.escape(c[1])}<br><span class='meta-line'>{_text_to_html(c[2])}</span></th>"
+        for c in C.SERIES_COLUMNS
+    )
+    rows_html = [f"<tr><th class='rowhead'>Storey</th>{head_cells}</tr>"]
+    for title, ns in C.SERIES_GROUPS:
+        rows_html.append(f"<tr class='band'><th colspan='{len(cols) + 1}'>{_text_to_html(title)}</th></tr>")
+        for n in ns:
+            tds = []
+            for c in cols:
+                x = C.SERIES[n].get(c)
+                if x is None:
+                    tds.append("<td class='open'><span class='meta-line'>·</span></td>")
+                elif x[0] == C.NA:
+                    tds.append(f"<td class='na'>—<span class='src'>{tag_html(x[1])}</span></td>")
+                elif c == "name":
+                    tds.append(f"<td><em>{_text_to_html(x[0])}</em></td>")
+                else:
+                    tds.append(f"<td>{cell_to_html(x[0])}<span class='src'>{tag_html(x[1])}</span></td>")
+            rows_html.append(f"<tr><th class='rowhead'>$E_{{{n}}}$</th>{''.join(tds)}</tr>")
+    return f"<div class='sheet-scroll'><table class='sheet'>{''.join(rows_html)}</table></div>"
+
+
+def render_layer_table_html(rows: dict, groups: tuple = (), ties: bool = False) -> str:
+    cols = C.COLUMNS
+    group_hdr = "".join(f"<th colspan='{n}'>{_text_to_html(t)}</th>" for t, n in C.GROUPS)
+    col_hdr = "".join(
+        f"<th>{html.escape(c[1])}<br><span class='meta-line'>{_text_to_html(c[2])}</span></th>"
+        for c in cols
+    )
+    extra_top = "<th></th>" if ties else ""
+    extra_sub = "<th>ties</th>" if ties else ""
+    out = [
+        f"<tr><th class='rowhead'></th>{group_hdr}{extra_top}</tr>",
+        f"<tr><th class='rowhead'></th>{col_hdr}{extra_sub}</tr>",
+    ]
+    starts = {rs[0]: t for t, rs in groups}
+    ncols = len(cols) + 1 + (1 if ties else 0)
+    for name, row in rows.items():
+        if name in starts:
+            out.append(f"<tr class='band'><th colspan='{ncols}'>{_text_to_html(starts[name])}</th></tr>")
+        tds = []
+        for col_key, _, _ in cols:
+            x = row.get(col_key)
+            if x is None:
+                tds.append("<td class='open'><span class='meta-line'>·</span></td>")
+            elif x[0] == C.NA:
+                tds.append(f"<td class='na'>—<span class='src'>{tag_html(x[1])}</span></td>")
+            else:
+                tds.append(f"<td>{cell_to_html(x[0])}<span class='src'>{tag_html(x[1])}</span></td>")
+        if ties:
+            tds.append(f"<td><span class='meta-line'>{html.escape(', '.join(row['ties']))}</span></td>")
+        out.append(f"<tr><th class='rowhead'>{cell_to_html(name)}</th>{''.join(tds)}</tr>")
+    return f"<div class='sheet-scroll'><table class='sheet'>{''.join(out)}</table></div>"
+
+
+def build_cheatsheet_html() -> str:
+    parts = [
+        "<h1>Holon theory: the A3 cheat sheets</h1>",
+        "<p>Four tables generated directly from <code>physics.cheatsheet</code>. "
+        "<a href='cheatsheet.pdf'>Download printable PDF</a> · <a href='cheatsheet-big.html'>Big sheet (E0–E16)</a> · "
+        "<a href='index.html'>All sheets</a></p>",
+        "<h2>1. The E series (E0–E16)</h2>",
+        render_series_html(),
+        "<h2>2. Concepts by layer</h2>",
+        render_layer_table_html(C.ROWS, groups=C.ROW_GROUPS),
+        "<h2>3. Things by layer</h2>",
+        render_layer_table_html(C.THINGS),
+        "<h2>4. Constants and rates</h2>",
+        render_layer_table_html(C.CONSTANTS, groups=C.CONSTANT_GROUPS, ties=True),
+    ]
+    return render_page("Holon theory: the cheat sheets", "\n".join(parts))
+
+
+def _pop_html(col_key: str, consts: str) -> str:
+    if not consts:
+        return ""
+    items = []
+    for p in consts.split(", "):
+        rendered = cell_to_html(p)
+        if (col_key, p) in C.POP:
+            items.append(f"<strong>{rendered}</strong>")
+        else:
+            items.append(rendered)
+    return ", ".join(items)
+
+
+def build_big_html() -> str:
+    top_headers = []
+    for n in range(17):
+        k = len(C.LAYERS_AT.get(n, (0,)))
+        top_headers.append(f"<th colspan='{k}'>$E_{{{n}}}$</th>")
+    top_headers.append(f"<th colspan='{len(C.VIEWS)}'>standard physics</th>")
+
+    sub_headers = [f"<th><em>{html.escape(lab)}</em></th>" for _, _, lab in C.BIG_COLUMNS]
+    rows_html = [
+        f"<tr><th class='rowhead'>Storey</th>{''.join(top_headers)}</tr>",
+        f"<tr><th class='rowhead'>Layer</th>{''.join(sub_headers)}</tr>",
+    ]
+    ncols = len(C.BIG_COLUMNS) + 1
+    for title, names in C.BIG_GROUPS:
+        rows_html.append(f"<tr class='band'><th colspan='{ncols}'>{_text_to_html(title)}</th></tr>")
+        for name in names:
+            tds = []
+            for k, n, _ in C.BIG_COLUMNS:
+                c = C.big_cell(name, k, n)
+                if c is None:
+                    tds.append("<td class='open'></td>")
+                elif c[0] == "---" and not c[1]:
+                    tds.append("<td class='na'>—</td>")
+                else:
+                    math_h = cell_to_html(c[0]) if c[0] else ""
+                    const_h = f"<span class='consts'>{_pop_html(k, c[1])}</span>" if c[1] else ""
+                    tds.append(f"<td>{math_h}{const_h}</td>")
+            label = C.BIG_LABEL.get(name, name)
+            rows_html.append(f"<tr><th class='rowhead'>{cell_to_html(label)}</th>{''.join(tds)}</tr>")
+
+    body = (
+        "<h1>The big sheet: E<sub>0</sub> to E<sub>16</sub> and standard physics</h1>"
+        "<p>Black: the mathematics. Blue: the constants (bold where one is born or storeys meet). "
+        "Grey: open. — cannot be. <sup>†</sup> put in. "
+        "<a href='cheatsheet-big.pdf'>Download printable PDF</a> · "
+        "<a href='cheatsheet.html'>A3 sheets</a> · <a href='index.html'>All sheets</a></p>"
+        f"<div class='sheet-scroll'><table class='sheet'>{''.join(rows_html)}</table></div>"
+    )
+    return render_page("The big sheet (E0–E16)", body)
+
+
+def collect_sheet_stats() -> dict:
+    tables = {}
+    for name, rows in (("series", C.SERIES), ("concepts", C.ROWS), ("things", C.THINGS), ("constants", C.CONSTANTS)):
+        cells = [c for r in rows.values() for k, c in r.items() if k != "ties"]
+        na = sum(c is not None and c[0] == C.NA for c in cells)
+        filled = sum(c is not None for c in cells) - na
+        open_c = sum(c is None for c in cells)
+        tables[name] = {"rows": len(rows), "filled": filled, "open": open_c, "na": na}
+
+    big_rows = [r for _, rs in C.BIG_GROUPS for r in rs]
+    big_filled = sum(C.big_cell(r, k, n) is not None for r in big_rows for k, n, _ in C.BIG_COLUMNS)
+    big_total = len(big_rows) * len(C.BIG_COLUMNS)
+    return {
+        "tables": tables,
+        "big": {"rows": len(big_rows), "columns": len(C.BIG_COLUMNS), "filled": big_filled, "total": big_total},
+    }
+
+
+def copy_or_compile_pdfs(root: str, out_dir: str) -> dict[str, bool]:
+    src_dir = os.path.join(root, "sheets")
+    avail = {}
+    need_compile = []
+    for name in ("cheatsheet.pdf", "cheatsheet-big.pdf"):
+        src = os.path.join(src_dir, name)
+        dst = os.path.join(out_dir, name)
+        if os.path.isfile(src):
+            shutil.copy2(src, dst)
+            avail[name] = True
+        else:
+            need_compile.append(name)
+            avail[name] = False
+
+    if need_compile and shutil.which("tectonic"):
+        with tempfile.TemporaryDirectory() as td:
+            if "cheatsheet.pdf" in need_compile:
+                tex = os.path.join(td, "cheatsheet.tex")
+                open(tex, "w", encoding="utf-8").write(C.render())
+                subprocess.run(["tectonic", "-X", "compile", "cheatsheet.tex"], cwd=td, check=True, capture_output=True)
+                shutil.copy2(os.path.join(td, "cheatsheet.pdf"), os.path.join(out_dir, "cheatsheet.pdf"))
+                avail["cheatsheet.pdf"] = True
+            if "cheatsheet-big.pdf" in need_compile:
+                tex = os.path.join(td, "cheatsheet-big.tex")
+                open(tex, "w", encoding="utf-8").write(C.render_big())
+                subprocess.run(["tectonic", "-X", "compile", "cheatsheet-big.tex"], cwd=td, check=True, capture_output=True)
+                shutil.copy2(os.path.join(td, "cheatsheet-big.pdf"), os.path.join(out_dir, "cheatsheet-big.pdf"))
+                avail["cheatsheet-big.pdf"] = True
+    return avail
+
+
+def build_index(stats: dict, pdfs: dict[str, bool], has_nist: bool, ver: str) -> str:
+    t = stats["tables"]
+    big = stats["big"]
+    nist_card = (
+        "<article class='door'><h2>NIST elements sheet</h2>"
+        "<p>Periodic-table comparison of NIST ionization energies and ground configurations against <code>atoms.valence</code> and Hartree–Fock.</p>"
+        "<div class='links'><a href='nist.html'>Open NIST sheet</a> · <a href='../status/nist.html'>NIST status chart</a></div></article>"
+        if has_nist
+        else "<article class='door'><h2>NIST elements sheet</h2>"
+        "<p><span class='badge'>Slot</span> Plugs in automatically when <code>sheets/nist.html</code> is present in the tree.</p>"
+        "<div class='links'><a href='../status/nist.html'>NIST status chart</a></div></article>"
+    )
+    p1 = " · <a href='cheatsheet.pdf'>Download PDF</a>" if pdfs.get("cheatsheet.pdf") else ""
+    p2 = " · <a href='cheatsheet-big.pdf'>Download PDF</a>" if pdfs.get("cheatsheet-big.pdf") else ""
+    body = f"""
+<header class="hero">
+  <h1>Sheets</h1>
+  <p class="lead">Overview tables generated directly from <code>physics.cheatsheet</code> without rewriting a single cell.</p>
+  <p class="meta-line">Version <code>{html.escape(ver)}</code> · <a href="{SITE_BASE_URL}/sheets/"><code>{SITE_BASE_URL}/sheets/</code></a></p>
+</header>
+
+<section class="doors">
+  <article class="door">
+    <h2>A3 cheat sheets</h2>
+    <p>Four tables: the E series ({t['series']['filled']} filled), concepts ({t['concepts']['filled']} filled, {t['concepts']['open']} open),
+      things ({t['things']['filled']} filled, {t['things']['open']} open), and constants ({t['constants']['filled']} filled, {t['constants']['open']} open).</p>
+    <div class="links"><a href="cheatsheet.html">View HTML</a>{p1}</div>
+  </article>
+
+  <article class="door">
+    <h2>The big sheet (E<sub>0</sub>–E<sub>16</sub>)</h2>
+    <p>Every concept and constant from E<sub>0</sub> through E<sub>16</sub> into standard physics: {big['filled']} of {big['total']} cells filled.</p>
+    <div class="links"><a href="cheatsheet-big.html">View HTML</a>{p2}</div>
+  </article>
+
+  {nist_card}
+</section>
+"""
+    return render_page("Sheets — The Exceptional Universe", body, mathjax=False)
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--root", default=ROOT)
+    ap.add_argument("--out", default=None)
+    a = ap.parse_args(argv)
+
+    root = os.path.abspath(a.root)
+    out_dir = os.path.abspath(a.out or os.path.join(root, "site", "sheets"))
+    os.makedirs(out_dir, exist_ok=True)
+
+    pdfs = copy_or_compile_pdfs(root, out_dir)
+
+    nist_html = os.path.join(root, "sheets", "nist.html")
+    has_nist = os.path.isfile(nist_html)
+    if has_nist:
+        shutil.copy2(nist_html, os.path.join(out_dir, "nist.html"))
+        for extra in ("nist.json", "nist.pdf"):
+            ep = os.path.join(root, "sheets", extra)
+            if os.path.isfile(ep):
+                shutil.copy2(ep, os.path.join(out_dir, extra))
+
+    with open(os.path.join(out_dir, "cheatsheet.html"), "w", encoding="utf-8") as f:
+        f.write(build_cheatsheet_html())
+    with open(os.path.join(out_dir, "cheatsheet-big.html"), "w", encoding="utf-8") as f:
+        f.write(build_big_html())
+
+    stats = collect_sheet_stats()
+    stats["pdfs"] = pdfs
+    stats["has_nist"] = has_nist
+    with open(os.path.join(out_dir, "sheets.json"), "w", encoding="utf-8") as f:
+        json.dump(stats, f, indent=2, sort_keys=True)
+        f.write("\n")
+
+    with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
+        f.write(build_index(stats, pdfs, has_nist, site_version(root)))
+
+    print(
+        f"build_sheets: wrote {out_dir} "
+        f"(big {stats['big']['filled']}/{stats['big']['total']}, has_nist={has_nist})"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

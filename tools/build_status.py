@@ -1,0 +1,823 @@
+#!/usr/bin/env python3
+"""Build site/status/ (IAEA, NIST, PDG slot, open problems, per-release trends).
+
+All numbers are computed directly from the `physics` package and `registry/`.
+Never modifies sheets/nist.html, tools/measured_charts.py, or registry/data/fetch_pdg.py.
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import datetime
+import glob
+import html
+import json
+import os
+import statistics
+import sys
+
+sys.dont_write_bytecode = True
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "src", "python"))
+
+from physics.atoms import measured as AM, valence as AV  # noqa: E402
+from physics.atoms.field import hartree_fock as HF  # noqa: E402
+from physics.nuclei import chart as NC, measured as NM  # noqa: E402
+from site_common import (  # noqa: E402
+    REPO_URL,
+    SITE_BASE_URL,
+    site_nav,
+    site_version,
+    theme_init_script,
+    theme_toggle_script,
+)
+
+UNREACHED_STATES = ("broken", "not_evaded", "different", "undecided", "evaded", "part", "hollow")
+
+
+def render_page(title: str, body: str) -> str:
+    return (
+        "<!DOCTYPE html>\n"
+        "<html lang='en'>\n"
+        "<head>\n"
+        "<meta charset='utf-8'>\n"
+        "<meta name='viewport' content='width=device-width, initial-scale=1'>\n"
+        f"<title>{html.escape(title)}</title>\n"
+        f"{theme_init_script()}\n"
+        "<link rel='stylesheet' href='../site.css'>\n"
+        "</head>\n"
+        "<body>\n"
+        "<div class='site-wrap'>\n"
+        f"{site_nav(active='status', prefix='../')}\n"
+        f"{body}\n"
+        f"<footer class='site-foot'>Generated from <code>physics</code> and <code>registry/</code> by <code>tools/build_status.py</code>. "
+        f"· <a href='{REPO_URL}'>Source repository</a></footer>\n"
+        "</div>\n"
+        f"{theme_toggle_script()}\n"
+        "</body>\n"
+        "</html>\n"
+    )
+
+
+def build_iaea_data() -> dict:
+    gs = NM.ground_states()
+    points: list[list[float]] = []
+    abs_diffs: list[float] = []
+    rel_errs: list[float] = []
+    bins_spec = (
+        ("A < 16", lambda a: a < 16),
+        ("16 <= A <= 39", lambda a: 16 <= a <= 39),
+        ("40 <= A <= 99", lambda a: 40 <= a <= 99),
+        ("100 <= A <= 208", lambda a: 100 <= a <= 208),
+        ("A >= 209", lambda a: a >= 209),
+    )
+    bin_diffs: dict[str, list[float]] = {name: [] for name, _ in bins_spec}
+    bin_rels: dict[str, list[float]] = {name: [] for name, _ in bins_spec}
+
+    for (z, n), meas in sorted(gs.items()):
+        comp = float(NC.binding(z, n))
+        diff = comp - meas
+        ad = abs(diff)
+        re_val = ad / meas
+        abs_diffs.append(ad)
+        rel_errs.append(re_val)
+        a = z + n
+        for bname, pred in bins_spec:
+            if pred(a):
+                bin_diffs[bname].append(ad)
+                bin_rels[bname].append(re_val)
+                break
+        points.append([z, n, round(meas, 4), round(comp, 4), round(diff, 4), round(re_val, 6)])
+
+    bins_out = []
+    for bname, _ in bins_spec:
+        ds = bin_diffs[bname]
+        rs = bin_rels[bname]
+        bins_out.append({
+            "label": bname,
+            "count": len(ds),
+            "mean_abs_err_MeV": statistics.mean(ds) if ds else 0.0,
+            "median_rel_err": statistics.median(rs) if rs else 0.0,
+        })
+
+    notable_keys = (
+        ("Helium-4", 2, 2),
+        ("Oxygen-16", 8, 8),
+        ("Calcium-40", 20, 20),
+        ("Iron-56", 26, 30),
+        ("Nickel-56", 28, 28),
+        ("Lead-208", 82, 126),
+        ("Uranium-238", 92, 146),
+    )
+    notable = []
+    for label, z, n in notable_keys:
+        if (z, n) in gs:
+            meas = gs[(z, n)]
+            comp = float(NC.binding(z, n))
+            notable.append({
+                "name": label,
+                "Z": z,
+                "N": n,
+                "measured_MeV": meas,
+                "computed_MeV": comp,
+                "diff_MeV": comp - meas,
+                "rel_err": abs(comp - meas) / meas,
+            })
+
+    return {
+        "chart": "iaea",
+        "title": "IAEA nuclear ground-state bindings",
+        "measured_count": len(gs),
+        "covered_count": len(points),
+        "coverage": len(points) / len(gs) if gs else 0.0,
+        "median_rel_err": statistics.median(rel_errs) if rel_errs else 0.0,
+        "mean_abs_err_MeV": statistics.mean(abs_diffs) if abs_diffs else 0.0,
+        "median_abs_err_MeV": statistics.median(abs_diffs) if abs_diffs else 0.0,
+        "bins": bins_out,
+        "notable": notable,
+        "points": points,
+    }
+
+
+def _fmt_cfg(cfg: dict[str, int]) -> str:
+    return " ".join(f"{k}{v}" for k, v in cfg.items() if v)
+
+
+def build_nist_data(root: str, include_hf: bool = True) -> dict:
+    ie_map = AM.ionization_energies(0)
+    closures_meas = AM.closed_shells()
+    elements = []
+    conf_ok_count = 0
+    mult_ok_count = 0
+    mult_tot_count = 0
+    hf_rels: list[float] = []
+    hf_within_5pct = 0
+    outliers = []
+
+    for z in sorted(ie_map):
+        sym, val = ie_map[z]
+        built_cfg = AV.built_configuration(z)
+        meas_cfg = AV.measured_configuration(z)
+        conf_ok = ({k: v for k, v in built_cfg.items() if v} == {k: v for k, v in meas_cfg.items() if v})
+        if conf_ok:
+            conf_ok_count += 1
+        else:
+            outliers.append({
+                "z": z,
+                "sym": sym,
+                "built": _fmt_cfg(built_cfg),
+                "measured": _fmt_cfg(meas_cfg),
+            })
+
+        mult_ours = AV.multiplicity(z)
+        mult_nist = None
+        mult_ok = None
+        try:
+            mult_nist = AV.nist_multiplicity(z)
+            mult_tot_count += 1
+            mult_ok = (mult_ours == mult_nist)
+            if mult_ok:
+                mult_ok_count += 1
+        except (ValueError, KeyError):
+            pass
+
+        hf_ev = None
+        rel_err = None
+        diff_pct = None
+        if include_hf and z <= 18:
+            hf_ev = float(HF.first_ionization(z))
+            rel_err = abs(hf_ev - val.x) / val.x
+            diff_pct = (hf_ev - val.x) / val.x * 100.0
+            hf_rels.append(rel_err)
+            if rel_err <= 0.05:
+                hf_within_5pct += 1
+
+        elements.append({
+            "z": z,
+            "sym": sym,
+            "ie_eV": val.x,
+            "ie_sigma_eV": val.s if val.s == val.s else None,
+            "ie_measured": val.measured,
+            "conf_ok": conf_ok,
+            "conf_built": _fmt_cfg(built_cfg),
+            "conf_nist": _fmt_cfg(meas_cfg),
+            "mult_ours": mult_ours,
+            "mult_nist": mult_nist,
+            "mult_ok": mult_ok,
+            "hf_eV": hf_ev,
+            "rel_err": rel_err,
+            "diff_pct": diff_pct,
+        })
+
+    hydrogen_shells = []
+    b1 = AM.binding("H I", 1)
+    for n in range(1, 7):
+        bn = AM.binding("H I", n)
+        bohr_ratio = 1.0 / (n * n)
+        meas_ratio = bn.x / b1.x
+        hydrogen_shells.append({
+            "n": n,
+            "measured_cm1": bn.x,
+            "ratio_to_B1": meas_ratio,
+            "bohr_ratio": bohr_ratio,
+            "rel_err": abs(bohr_ratio - meas_ratio) / meas_ratio,
+        })
+
+    measured_count = len(ie_map)
+    hf_covered = len(hf_rels)
+    return {
+        "chart": "nist",
+        "title": "NIST atomic shells and ionization energies",
+        "measured_count": measured_count,
+        "covered_count": hf_covered,
+        "coverage": hf_covered / measured_count if measured_count else 0.0,
+        "median_rel_err": statistics.median(hf_rels) if hf_rels else None,
+        "hf_covered_count": hf_covered,
+        "hf_within_5pct": hf_within_5pct,
+        "config_covered_count": len(elements),
+        "config_exact_count": conf_ok_count,
+        "config_match_rate": conf_ok_count / len(elements) if elements else 0.0,
+        "mult_exact_count": mult_ok_count,
+        "mult_measured_count": mult_tot_count,
+        "closures_measured": closures_meas,
+        "has_nist_sheet": os.path.isfile(os.path.join(root, "sheets", "nist.html")),
+        "has_measured_charts": os.path.isfile(os.path.join(root, "tools", "measured_charts.py")),
+        "hydrogen_shells": hydrogen_shells,
+        "outliers": outliers,
+        "elements": elements,
+    }
+
+
+def build_pdg_data(root: str) -> dict:
+    return {
+        "chart": "pdg",
+        "title": "PDG particles, couplings, and masses",
+        "status": "pending",
+        "measured_count": None,
+        "covered_count": 0,
+        "coverage": 0.0,
+        "median_rel_err": None,
+        "has_fetch_pdg": os.path.isfile(os.path.join(root, "registry", "data", "fetch_pdg.py")),
+        "has_pdg_csv": os.path.isfile(os.path.join(root, "registry", "data", "pdg_summaries.csv")),
+    }
+
+
+def build_open_problems_data(root: str) -> dict:
+    latest: dict[str, dict] = {}
+    for fp in sorted(glob.glob(os.path.join(root, "registry", "results", "*.jsonl"))):
+        with open(fp, encoding="utf-8") as f:
+            for line in f:
+                if not line.strip():
+                    continue
+                try:
+                    r = json.loads(line)
+                except ValueError:
+                    continue
+                latest[r["id"]] = r
+
+    headlines = json.load(open(os.path.join(root, "registry", "headlines.json"), encoding="utf-8"))
+    est = json.load(open(os.path.join(root, "registry", "established.json"), encoding="utf-8"))
+
+    hl_by_key = {h["key"]: h for h in headlines if h.get("key")}
+    est_to_sec: dict[str, str] = {}
+    for h in headlines:
+        key = h.get("key")
+        if not key:
+            continue
+        for eid in h.get("established") or []:
+            est_to_sec.setdefault(eid, key)
+
+    sec_open_debts: dict[str, list[dict]] = collections.defaultdict(list)
+    sec_open_other: dict[str, list[dict]] = collections.defaultdict(list)
+    sec_est: dict[str, list[dict]] = collections.defaultdict(list)
+
+    open_debts_count = 0
+    open_records_count = 0
+    for rid, r in sorted(latest.items()):
+        if r.get("status") != "open":
+            continue
+        open_records_count += 1
+        sec = r.get("section")
+        if not sec or sec == "none" or sec not in hl_by_key:
+            sec = "no-section"
+        item = {"id": rid, "kind": r.get("kind") or "open", "title": r.get("title") or ""}
+        if r.get("kind") == "debt":
+            open_debts_count += 1
+            sec_open_debts[sec].append(item)
+        else:
+            sec_open_other[sec].append(item)
+
+    est_by_state = collections.Counter()
+    est_unreached_count = 0
+    for d in est:
+        st = d.get("state") or "hollow"
+        est_by_state[st] += 1
+        if st in UNREACHED_STATES:
+            est_unreached_count += 1
+            sec = est_to_sec.get(d["id"])
+            if not sec:
+                for rid in d.get("records") or []:
+                    rsec = (latest.get(rid) or {}).get("section")
+                    if rsec and rsec in hl_by_key:
+                        sec = rsec
+                        break
+            if not sec:
+                sec = "no-section"
+            sec_est[sec].append({
+                "id": d["id"],
+                "name": d.get("name") or "",
+                "state": st,
+                "tier": d.get("tier"),
+            })
+
+    sections = []
+    ordered_keys = [h["key"] for h in headlines if h.get("key")] + ["no-section"]
+    for key in ordered_keys:
+        debts = sec_open_debts.get(key, [])
+        others = sec_open_other.get(key, [])
+        ests = sec_est.get(key, [])
+        if not (debts or others or ests):
+            continue
+        h = hl_by_key.get(key) or {}
+        sections.append({
+            "key": key,
+            "short": h.get("short") or ("No section yet" if key == "no-section" else key),
+            "part": h.get("part") or "",
+            "open_debts": debts,
+            "open_other": others,
+            "established_unreached": ests,
+        })
+
+    return {
+        "open_debts_count": open_debts_count,
+        "open_records_count": open_records_count,
+        "established_total": len(est),
+        "established_unreached_count": est_unreached_count,
+        "established_by_state": dict(sorted(est_by_state.items())),
+        "sections": sections,
+    }
+
+
+def make_snapshot(version: str, iaea: dict, nist: dict, pdg: dict) -> dict:
+    return {
+        "version": version,
+        "date": datetime.date.today().isoformat(),
+        "charts": {
+            "iaea": {
+                "coverage": iaea["coverage"],
+                "covered_count": iaea["covered_count"],
+                "measured_count": iaea["measured_count"],
+                "median_rel_err": iaea["median_rel_err"],
+            },
+            "nist": {
+                "coverage": nist["coverage"],
+                "covered_count": nist["covered_count"],
+                "measured_count": nist["measured_count"],
+                "median_rel_err": nist["median_rel_err"],
+                "config_match_rate": nist["config_match_rate"],
+            },
+            "pdg": {
+                "coverage": pdg["coverage"],
+                "covered_count": pdg["covered_count"],
+                "measured_count": pdg["measured_count"],
+                "median_rel_err": pdg["median_rel_err"],
+            },
+        },
+    }
+
+
+def build_history(root: str, current_snap: dict, record_release: bool = False) -> list[dict]:
+    hp = os.path.join(root, "registry", "status-history.json")
+    history: list[dict] = []
+    if os.path.isfile(hp):
+        try:
+            loaded = json.load(open(hp, encoding="utf-8"))
+            if isinstance(loaded, list):
+                history = loaded
+        except (OSError, ValueError):
+            history = []
+
+    if record_release:
+        updated = [e for e in history if e.get("version") != current_snap["version"]]
+        updated.append(current_snap)
+        with open(hp, "w", encoding="utf-8") as f:
+            json.dump(updated, f, indent=2)
+            f.write("\n")
+        return updated
+
+    if not history:
+        return [current_snap]
+    out = list(history)
+    if out[-1].get("version") == current_snap["version"]:
+        out[-1] = current_snap
+    else:
+        out.append(current_snap)
+    return out
+
+
+def render_trend_svg(history: list[dict]) -> str:
+    w, h = 760, 230
+    pad_l, pad_r, pad_t, pad_b = 54, 180, 24, 38
+    pw = w - pad_l - pad_r
+    ph = h - pad_t - pad_b
+    n = max(1, len(history))
+
+    def xpos(i: int) -> float:
+        return pad_l + (pw / 2 if n == 1 else i * pw / (n - 1))
+
+    def ypos(cov: float) -> float:
+        return pad_t + ph * (1.0 - max(0.0, min(1.0, cov)))
+
+    lines = [
+        f"<svg viewBox='0 0 {w} {h}' width='{w}' height='{h}' role='img' aria-label='Coverage trend by release'>",
+        f"<rect x='{pad_l}' y='{pad_t}' width='{pw}' height='{ph}' fill='none' stroke='var(--line)'/>",
+    ]
+    for frac in (0.0, 0.25, 0.5, 0.75, 1.0):
+        y = ypos(frac)
+        lines.append(f"<line x1='{pad_l}' y1='{y:.1f}' x2='{pad_l + pw}' y2='{y:.1f}' stroke='var(--line)' stroke-dasharray='3,3'/>")
+        lines.append(f"<text x='{pad_l - 8}' y='{y + 4:.1f}' text-anchor='end' font-size='11' fill='var(--muted)'>{int(frac * 100)}%</text>")
+
+    for i, snap in enumerate(history):
+        x = xpos(i)
+        lbl = html.escape(str(snap.get("version", ""))[:18])
+        lines.append(f"<text x='{x:.1f}' y='{h - 12}' text-anchor='middle' font-size='11' fill='var(--muted)'>{lbl}</text>")
+
+    series = (
+        ("iaea", "IAEA bindings", "#1f7a4d"),
+        ("nist", "NIST ionization (HF)", "#2a6fdb"),
+        ("pdg", "PDG (pending)", "#9a3412"),
+    )
+    for idx, (key, label, color) in enumerate(series):
+        pts = []
+        for i, snap in enumerate(history):
+            cov = ((snap.get("charts") or {}).get(key) or {}).get("coverage") or 0.0
+            pts.append((xpos(i), ypos(float(cov)), float(cov)))
+        if len(pts) > 1:
+            d = " ".join(("M" if j == 0 else "L") + f"{px:.1f},{py:.1f}" for j, (px, py, _) in enumerate(pts))
+            lines.append(f"<path d='{d}' fill='none' stroke='{color}' stroke-width='2.2'/>")
+        for px, py, cov in pts:
+            lines.append(f"<circle cx='{px:.1f}' cy='{py:.1f}' r='4.5' fill='{color}'><title>{label}: {cov * 100:.1f}%</title></circle>")
+        ly = pad_t + 18 + idx * 24
+        lines.append(f"<circle cx='{pad_l + pw + 18}' cy='{ly - 4}' r='4.5' fill='{color}'/>")
+        lines.append(f"<text x='{pad_l + pw + 28}' y='{ly}' font-size='12' fill='var(--fg)'>{html.escape(label)}</text>")
+
+    lines.append("</svg>")
+    return "\n".join(lines)
+
+
+def render_iaea_html(iaea: dict) -> str:
+    bins_rows = "".join(
+        f"<tr><td>{html.escape(b['label'])}</td>"
+        f"<td class='num'>{b['count']}</td>"
+        f"<td class='num'>{b['mean_abs_err_MeV']:.3f} MeV</td>"
+        f"<td class='num'>{b['median_rel_err'] * 100:.3f}%</td></tr>"
+        for b in iaea["bins"]
+    )
+    notable_rows = "".join(
+        f"<tr><td>{html.escape(r['name'])}</td><td class='num'>{r['Z']}</td><td class='num'>{r['N']}</td>"
+        f"<td class='num'>{r['measured_MeV']:.3f}</td><td class='num'>{r['computed_MeV']:.3f}</td>"
+        f"<td class='num'>{r['diff_MeV']:+.3f}</td><td class='num'>{r['rel_err'] * 100:.3f}%</td></tr>"
+        for r in iaea["notable"]
+    )
+    pts_json = json.dumps(iaea["points"], separators=(",", ":"))
+    body = f"""
+<header class="hero">
+  <h1>IAEA nuclear ground-state bindings</h1>
+  <p class="lead">Computed binding energy from <code>physics.nuclei.chart</code> against IAEA measured ground states (<code>physics.nuclei.measured</code>).</p>
+  <p class="meta-line"><a href="index.html">Status overview</a> · <a href="nist.html">NIST atoms</a> · <a href="pdg.html">PDG</a> · <a href="iaea.json">iaea.json</a></p>
+</header>
+
+<section class="kpis">
+  <div class="kpi"><div class="label">Coverage</div><div class="val">{iaea['coverage'] * 100:.1f}%</div><div class="sub">{iaea['covered_count']} of {iaea['measured_count']} nuclides</div></div>
+  <div class="kpi"><div class="label">Median relative error</div><div class="val">{iaea['median_rel_err'] * 100:.3f}%</div><div class="sub">across all measured nuclides</div></div>
+  <div class="kpi"><div class="label">Mean |error|</div><div class="val">{iaea['mean_abs_err_MeV']:.3f} MeV</div><div class="sub">median |error|: {iaea['median_abs_err_MeV']:.3f} MeV</div></div>
+</section>
+
+<section class="chart-box">
+  <h2 style="margin-top:0">Nuclear chart (computed − measured, MeV)</h2>
+  <canvas id="iaeaCanvas" width="900" height="470" aria-label="Nuclear chart of binding residuals"></canvas>
+  <div class="tooltip" id="iaeaTip">Hover over a nuclide to inspect Z, N, measured binding, computed binding, and residual.</div>
+</section>
+
+<h2>Residuals by nuclear mass number A</h2>
+<table class="data">
+  <thead><tr><th>Size bin</th><th class="num">Nuclides</th><th class="num">Mean |error|</th><th class="num">Median rel. error</th></tr></thead>
+  <tbody>{bins_rows}</tbody>
+</table>
+
+<h2>Notable nuclides</h2>
+<table class="data">
+  <thead><tr><th>Nuclide</th><th class="num">Z</th><th class="num">N</th><th class="num">IAEA (MeV)</th><th class="num">Package (MeV)</th><th class="num">Diff (MeV)</th><th class="num">Rel. error</th></tr></thead>
+  <tbody>{notable_rows}</tbody>
+</table>
+
+<script>
+(function () {{
+  var pts = {pts_json};
+  var cv = document.getElementById('iaeaCanvas'), tip = document.getElementById('iaeaTip');
+  var ctx = cv.getContext('2d');
+  var padL = 42, padB = 30, padT = 12, padR = 16;
+  var maxN = 180, maxZ = 120;
+  var cellW = (cv.width - padL - padR) / maxN;
+  var cellH = (cv.height - padT - padB) / maxZ;
+  function colorFor(d) {{
+    var t = Math.max(-1, Math.min(1, d / 6.0));
+    if (t < 0) {{
+      var k = -t;
+      return 'rgb(' + Math.round(235 - 190 * k) + ',' + Math.round(235 - 125 * k) + ',' + Math.round(235 - 15 * k) + ')';
+    }}
+    return 'rgb(' + Math.round(235 - 18 * t) + ',' + Math.round(235 - 140 * t) + ',' + Math.round(235 - 220 * t) + ')';
+  }}
+  var lookup = Object.create(null);
+  function draw() {{
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.strokeStyle = '#8884';
+    ctx.strokeRect(padL, padT, cv.width - padL - padR, cv.height - padT - padB);
+    pts.forEach(function (p) {{
+      var z = p[0], n = p[1], diff = p[4];
+      var x = padL + n * cellW, y = cv.height - padB - (z + 1) * cellH;
+      ctx.fillStyle = colorFor(diff);
+      ctx.fillRect(x, y, Math.max(2, cellW), Math.max(2, cellH));
+      lookup[z + ':' + n] = p;
+    }});
+    ctx.fillStyle = '#777'; ctx.font = '11px system-ui, sans-serif';
+    [0, 50, 100, 150].forEach(function (n) {{ ctx.fillText('N=' + n, padL + n * cellW, cv.height - 10); }});
+    [20, 50, 82].forEach(function (z) {{ ctx.fillText('Z=' + z, 4, cv.height - padB - z * cellH); }});
+  }}
+  draw();
+  cv.addEventListener('mousemove', function (ev) {{
+    var rect = cv.getBoundingClientRect();
+    var sx = (ev.clientX - rect.left) * (cv.width / rect.width);
+    var sy = (ev.clientY - rect.top) * (cv.height / rect.height);
+    var n = Math.floor((sx - padL) / cellW);
+    var z = Math.floor((cv.height - padB - sy) / cellH);
+    var p = lookup[z + ':' + n];
+    if (!p) {{ tip.textContent = 'Hover over a nuclide to inspect Z, N, measured binding, computed binding, and residual.'; return; }}
+    tip.textContent = 'Z=' + p[0] + ', N=' + p[1] + ' (A=' + (p[0] + p[1]) + '): IAEA ' + p[2].toFixed(3) +
+      ' MeV, package ' + p[3].toFixed(3) + ' MeV, diff ' + (p[4] >= 0 ? '+' : '') + p[4].toFixed(3) +
+      ' MeV (' + (p[5] * 100).toFixed(3) + '%)';
+  }});
+}})();
+</script>
+"""
+    return render_page("IAEA status — The Exceptional Universe", body)
+
+
+def render_nist_html(nist: dict) -> str:
+    med_str = f"{nist['median_rel_err'] * 100:.1f}%" if nist["median_rel_err"] is not None else "n/a"
+    sheet_link = " · <a href='../sheets/nist.html'>Periodic sheet</a>" if nist["has_nist_sheet"] else ""
+
+    h_rows = "".join(
+        f"<tr><td class='num'>{r['n']}</td><td class='num'>{r['measured_cm1']:.4f}</td>"
+        f"<td class='num'>{r['ratio_to_B1']:.7f}</td><td class='num'>{r['bohr_ratio']:.7f}</td>"
+        f"<td class='num'>{r['rel_err'] * 100:.4f}%</td></tr>"
+        for r in nist["hydrogen_shells"]
+    )
+    out_rows = "".join(
+        f"<tr><td class='num'>{o['z']}</td><td>{html.escape(o['sym'])}</td>"
+        f"<td><code>{html.escape(o['built'])}</code></td><td><code>{html.escape(o['measured'])}</code></td></tr>"
+        for o in nist["outliers"]
+    )
+    el_json = json.dumps(
+        [[e["z"], e["sym"], round(e["ie_eV"], 4), e["conf_ok"],
+          round(e["hf_eV"], 3) if e["hf_eV"] is not None else None,
+          round(e["diff_pct"], 2) if e["diff_pct"] is not None else None,
+          e["conf_built"], e["conf_nist"]] for e in nist["elements"]],
+        separators=(",", ":"),
+    )
+    body = f"""
+<header class="hero">
+  <h1>NIST atomic shells and ionization energies</h1>
+  <p class="lead">Ground configurations (<code>physics.atoms.valence</code>), shell closures, and Hartree–Fock first ionization energies (<code>Z ≤ 18</code>, Coulomb and α put in) against NIST data.</p>
+  <p class="meta-line"><a href="index.html">Status overview</a> · <a href="iaea.html">IAEA nuclei</a> · <a href="pdg.html">PDG</a>{sheet_link} · <a href="nist.json">nist.json</a></p>
+</header>
+
+<section class="kpis">
+  <div class="kpi"><div class="label">Ionization coverage (HF)</div><div class="val">{nist['coverage'] * 100:.1f}%</div><div class="sub">{nist['hf_covered_count']} of {nist['measured_count']} elements (within 5%: {nist['hf_within_5pct']})</div></div>
+  <div class="kpi"><div class="label">Median relative error (HF)</div><div class="val">{med_str}</div><div class="sub">Hartree–Fock Z = 1..18</div></div>
+  <div class="kpi"><div class="label">Ground configurations</div><div class="val">{nist['config_match_rate'] * 100:.1f}%</div><div class="sub">{nist['config_exact_count']} of {nist['config_covered_count']} match NIST</div></div>
+  <div class="kpi"><div class="label">Shell closures</div><div class="val">{len(nist['closures_measured'])}</div><div class="sub">{', '.join(str(x) for x in nist['closures_measured'])}</div></div>
+</section>
+
+<section class="chart-box">
+  <h2 style="margin-top:0">First ionization energy across Z = 1..{nist['measured_count']} (eV)</h2>
+  <canvas id="nistCanvas" width="900" height="320" aria-label="NIST first ionization energies by Z"></canvas>
+  <div class="tooltip" id="nistTip">Hover over an element bar to inspect Z, NIST ionization energy, Hartree–Fock value, and configuration match.</div>
+</section>
+
+<h2>Hydrogen shell ratios (NIST H I)</h2>
+<table class="data">
+  <thead><tr><th class="num">n</th><th class="num">B<sub>n</sub> (cm<sup>−1</sup>)</th><th class="num">B<sub>n</sub>/B<sub>1</sub> (NIST)</th><th class="num">1/n<sup>2</sup></th><th class="num">Rel. error</th></tr></thead>
+  <tbody>{h_rows}</tbody>
+</table>
+
+<h2>Configuration outliers ({len(nist['outliers'])} of {nist['config_covered_count']})</h2>
+<table class="data">
+  <thead><tr><th class="num">Z</th><th>Symbol</th><th>Built (<code>atoms.valence</code>)</th><th>NIST ground configuration</th></tr></thead>
+  <tbody>{out_rows}</tbody>
+</table>
+
+<script>
+(function () {{
+  var els = {el_json};
+  var cv = document.getElementById('nistCanvas'), tip = document.getElementById('nistTip');
+  var ctx = cv.getContext('2d');
+  var padL = 42, padR = 16, padT = 16, padB = 30;
+  var pw = cv.width - padL - padR, ph = cv.height - padT - padB;
+  var maxZ = els.length, maxIE = 26.0;
+  var barW = pw / maxZ;
+  function draw() {{
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.strokeStyle = '#8884';
+    ctx.strokeRect(padL, padT, pw, ph);
+    els.forEach(function (e, i) {{
+      var x = padL + i * barW;
+      var bh = Math.min(ph, (e[2] / maxIE) * ph);
+      var y = padT + ph - bh;
+      ctx.fillStyle = e[4] !== null ? '#2a6fdb' : (e[3] ? '#1f7a4d' : '#c2410c');
+      ctx.fillRect(x, y, Math.max(2, barW - 1), bh);
+    }});
+    ctx.fillStyle = '#777'; ctx.font = '11px system-ui, sans-serif';
+    [2, 10, 18, 36, 54, 86].forEach(function (z) {{
+      var x = padL + (z - 1) * barW;
+      ctx.fillText('Z=' + z, x, cv.height - 10);
+    }});
+    [5, 10, 15, 20, 25].forEach(function (v) {{
+      var y = padT + ph - (v / maxIE) * ph;
+      ctx.fillText(v + ' eV', 4, y + 4);
+    }});
+  }}
+  draw();
+  cv.addEventListener('mousemove', function (ev) {{
+    var rect = cv.getBoundingClientRect();
+    var sx = (ev.clientX - rect.left) * (cv.width / rect.width);
+    var idx = Math.floor((sx - padL) / barW);
+    if (idx < 0 || idx >= els.length) {{ return; }}
+    var e = els[idx];
+    var hf = e[4] !== null ? (' · HF ' + e[4].toFixed(2) + ' eV (' + (e[5] >= 0 ? '+' : '') + e[5].toFixed(1) + '%)') : '';
+    var cfg = e[3] ? ('config match: ' + e[6]) : ('config differs: ours ' + e[6] + ' vs NIST ' + e[7]);
+    tip.textContent = e[1] + ' (Z=' + e[0] + '): NIST ' + e[2].toFixed(3) + ' eV' + hf + ' · ' + cfg;
+  }});
+}})();
+</script>
+"""
+    return render_page("NIST status — The Exceptional Universe", body)
+
+
+def render_pdg_html(pdg: dict) -> str:
+    body = f"""
+<header class="hero">
+  <h1>PDG particles, couplings, and masses</h1>
+  <p class="lead">Extension slot for particle physics comparisons against PDG summaries.</p>
+  <p class="meta-line"><a href="index.html">Status overview</a> · <a href="iaea.html">IAEA nuclei</a> · <a href="nist.html">NIST atoms</a> · <a href="pdg.json">pdg.json</a></p>
+</header>
+
+<section class="kpis">
+  <div class="kpi"><div class="label">Coverage</div><div class="val">0.0%</div><div class="sub">slot awaiting full PDG comparison</div></div>
+  <div class="kpi"><div class="label">Median relative error</div><div class="val">—</div><div class="sub">not yet scored</div></div>
+  <div class="kpi"><div class="label">Data source</div><div class="val">{'present' if pdg['has_pdg_csv'] else 'pending'}</div><div class="sub"><code>registry/data/fetch_pdg.py</code></div></div>
+</section>
+
+<section class="panel">
+  <p><span class="badge">Slot</span> The PDG comparison chart plugs in here once the PDG comparison module is integrated.</p>
+</section>
+"""
+    return render_page("PDG status — The Exceptional Universe", body)
+
+
+def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, history: list[dict], ver: str) -> str:
+    nist_med = f"{nist['median_rel_err'] * 100:.1f}%" if nist["median_rel_err"] is not None else "n/a"
+    trend_svg = render_trend_svg(history)
+
+    sec_blocks = []
+    for s in open_data["sections"]:
+        key = s["key"]
+        sec_link = (
+            f"<a href='../s/{html.escape(key)}.html'>{html.escape(s['short'])}</a>"
+            if key != "no-section"
+            else html.escape(s["short"])
+        )
+        def _claim_ref(rid: str) -> str:
+            if rid.startswith("CRY-NEW-"):
+                return f"<code>{html.escape(rid)}</code>"
+            return f"<a href='../claims/{html.escape(rid)}.html'>{html.escape(rid)}</a>"
+
+        rows = []
+        for d in s["open_debts"]:
+            rows.append(
+                f"<li><span class='badge badge-warn'>debt</span> {_claim_ref(d['id'])} "
+                f"{html.escape(d['title'])}</li>"
+            )
+        for d in s["open_other"]:
+            rows.append(
+                f"<li><span class='badge'>{html.escape(d['kind'])}</span> {_claim_ref(d['id'])} "
+                f"{html.escape(d['title'])}</li>"
+            )
+        for e in s["established_unreached"]:
+            rows.append(
+                f"<li><span class='badge badge-warn'>established: {html.escape(e['state'])}</span> "
+                f"<code>{html.escape(e['id'])}</code> {html.escape(e['name'])}</li>"
+            )
+        sec_blocks.append(f"<h3>{sec_link}</h3><ul>{''.join(rows)}</ul>")
+
+    state_summary = ", ".join(f"{k}: {v}" for k, v in open_data["established_by_state"].items())
+    body = f"""
+<header class="hero">
+  <h1>Status</h1>
+  <p class="lead">Quantitative comparisons against measured tables (IAEA, NIST, PDG), per-release trends, and open problems by spine section.</p>
+  <p class="meta-line">Version <code>{html.escape(ver)}</code> · <a href="{SITE_BASE_URL}/status/"><code>{SITE_BASE_URL}/status/</code></a></p>
+</header>
+
+<section class="doors">
+  <article class="door">
+    <h2>IAEA nuclei</h2>
+    <p>Ground-state binding energies across all <strong>{iaea['measured_count']}</strong> measured nuclides: coverage
+      <strong>{iaea['coverage'] * 100:.1f}%</strong>, median relative error <strong>{iaea['median_rel_err'] * 100:.3f}%</strong>,
+      mean |error| <strong>{iaea['mean_abs_err_MeV']:.3f} MeV</strong>.</p>
+    <div class="links"><a href="iaea.html">Open IAEA chart</a> · <a href="iaea.json">iaea.json</a></div>
+  </article>
+
+  <article class="door">
+    <h2>NIST atoms</h2>
+    <p>Ground configurations: <strong>{nist['config_exact_count']} / {nist['config_covered_count']}</strong> ({nist['config_match_rate'] * 100:.1f}%).
+      Hartree–Fock first ionization (Z ≤ 18): coverage <strong>{nist['coverage'] * 100:.1f}%</strong>, median relative error <strong>{nist_med}</strong>.</p>
+    <div class="links"><a href="nist.html">Open NIST chart</a> · <a href="nist.json">nist.json</a></div>
+  </article>
+
+  <article class="door">
+    <h2>PDG particles</h2>
+    <p><span class="badge">Slot</span> Coverage <strong>0.0%</strong> — awaiting full PDG comparison wiring.</p>
+    <div class="links"><a href="pdg.html">Open PDG page</a> · <a href="pdg.json">pdg.json</a></div>
+  </article>
+</section>
+
+<section class="chart-box">
+  <h2 style="margin-top:0">Coverage trend across releases</h2>
+  {trend_svg}
+  <p class="meta-line">Stored in <code>registry/status-history.json</code> ({len(history)} release point(s)). <a href="history.json">history.json</a></p>
+</section>
+
+<h2>Open problems by spine section</h2>
+<section class="kpis">
+  <div class="kpi"><div class="label">Open debts</div><div class="val">{open_data['open_debts_count']}</div><div class="sub">used but not yet derived</div></div>
+  <div class="kpi"><div class="label">All open records</div><div class="val">{open_data['open_records_count']}</div><div class="sub">debts, questions, and leads</div></div>
+  <div class="kpi"><div class="label">Unreached established</div><div class="val">{open_data['established_unreached_count']}</div><div class="sub">of {open_data['established_total']} ({html.escape(state_summary)})</div></div>
+</section>
+<p class="meta-line"><a href="open.json">open.json</a></p>
+{''.join(sec_blocks)}
+"""
+    return render_page("Status — The Exceptional Universe", body)
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--root", default=ROOT)
+    ap.add_argument("--out", default=None)
+    ap.add_argument("--record-release", action="store_true", help="Record current snapshot into registry/status-history.json")
+    ap.add_argument("--no-hf", action="store_true", help="Skip Hartree-Fock Z=1..18 solve")
+    a = ap.parse_args(argv)
+
+    root = os.path.abspath(a.root)
+    out_dir = os.path.abspath(a.out or os.path.join(root, "site", "status"))
+    os.makedirs(out_dir, exist_ok=True)
+    ver = site_version(root)
+
+    iaea = build_iaea_data()
+    nist = build_nist_data(root, include_hf=not a.no_hf)
+    pdg = build_pdg_data(root)
+    open_data = build_open_problems_data(root)
+    snap = make_snapshot(ver, iaea, nist, pdg)
+    history = build_history(root, snap, record_release=a.record_release)
+
+    for name, data in (
+        ("iaea.json", iaea),
+        ("nist.json", nist),
+        ("pdg.json", pdg),
+        ("open.json", open_data),
+        ("history.json", history),
+    ):
+        with open(os.path.join(out_dir, name), "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=2)
+            f.write("\n")
+
+    with open(os.path.join(out_dir, "iaea.html"), "w", encoding="utf-8") as f:
+        f.write(render_iaea_html(iaea))
+    with open(os.path.join(out_dir, "nist.html"), "w", encoding="utf-8") as f:
+        f.write(render_nist_html(nist))
+    with open(os.path.join(out_dir, "pdg.html"), "w", encoding="utf-8") as f:
+        f.write(render_pdg_html(pdg))
+    with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
+        f.write(render_status_index(iaea, nist, pdg, open_data, history, ver))
+
+    print(
+        f"build_status: wrote {out_dir} "
+        f"(IAEA {iaea['covered_count']}/{iaea['measured_count']} med={iaea['median_rel_err']*100:.3f}%, "
+        f"NIST cfg {nist['config_exact_count']}/{nist['config_covered_count']}, "
+        f"open {open_data['open_records_count']})"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

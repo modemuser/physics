@@ -145,12 +145,15 @@ CSL = """<?xml version="1.0" encoding="utf-8"?>
 REPO_URL = 'https://github.com/modemuser/physics'   # home: the repository, where the README is the front door
 
 def nav(page):
-    items = [('physics', REPO_URL, None, 'home'), ('the note', 'note.html', 'paper/note.pdf', 'note'), ('the letter', 'letter.html', 'paper/letter.pdf', 'letter'),
+    items = [('physics', 'index.html', None, 'home'), ('the note', 'note.html', 'paper/note.pdf', 'note'), ('the letter', 'letter.html', 'paper/letter.pdf', 'letter'),
              ('the article', 'article.html', 'paper/article.pdf', 'article'), ('the book', 'book.html', 'paper/book.pdf', 'book')]
     if os.path.exists(root + '/paper/questions.tex'): items.append(('questions', 'questions.html', 'paper/questions.pdf', 'questions'))
     if os.path.exists(root + '/HOW-IT-WAS-MADE.md'): items.append(('how it was made', 'how-it-was-made.html', None, 'made'))
     if HOLO: items += [('the illustrated article', 'article-illustrated.html', None, 'article-illustrated'), ('the holodeck', 'holodeck/index.html', None, '')]
-    items += [('the map', 'one-map.html', None, '')]
+    else: items += [('see', 'holodeck/index.html', None, '')]
+    items += [('sheets', 'sheets/index.html', None, ''), ('status', 'status/index.html', None, ''),
+              ('the map', 'one-map.html', None, ''), ('claims', 'claims/index.html', None, ''),
+              ('GitHub', REPO_URL, None, 'repo')]
     out = ''
     # with a version (CI writes paper/version.tex) the PDFs carry their download names (10 Dec):
     # paper/Exceptional-Universe-<Level>-<version>.pdf; without one, the local build's paper/<level>.pdf
@@ -158,7 +161,9 @@ def nav(page):
     ver = re.search(r'\\paperversion\}\{([^}]*)\}', open(vf).read()).group(1) if os.path.exists(vf) else None
     for name, href, pdf, key in items:
         if key == 'home':
-            out += f'<a class="home" href="{href}" title="the repository: code, proofs, records and the README">&#8962; {name}</a>'; continue
+            out += f'<a class="home" href="{href}" title="front page">&#8962; {name}</a>'; continue
+        if key == 'repo':
+            out += f'<a href="{href}" title="the repository: code, proofs, records and the README">{name}</a>'; continue
         out += f'<b>{name}</b>' if key == page else f'<a href="{href}">{name}</a>'
         if pdf and ver:
             stem = pdf[len('paper/'):-len('.pdf')]
@@ -288,7 +293,27 @@ $body$
                   '<script>document.querySelectorAll("a.wbmail").forEach(function (a) { var m = a.dataset.m.split("").reverse().join(""); a.href = "mai" + "lto:" + m; a.textContent = m; });</script>')
     t = re.sub(r'<h1 class="title">(.*?)<br />\s*(.*?)</h1>', r'<h1 class="title">\1</h1>\n<p class="subtitle">\2</p>', t, count=1, flags=re.S)
     t = re.sub(r'(src=")(?:\./)?figures/([^"]+?)\.pdf"', lambda m: f'{m.group(1)}paper/figures/{m.group(2)}.svg"', t)
+    if page == 'book':
+        t = apply_chapter_keys(t)
     open(f'{SITE}/{out_name}', 'w').write(t)
+
+
+def apply_chapter_keys(t):
+    """Give book chapters stable keys from registry/chapters.json while keeping old title anchors as aliases."""
+    cp = os.path.join(root, 'registry', 'chapters.json')
+    if not os.path.exists(cp):
+        return t
+    chapters = json.load(open(cp, encoding='utf-8'))
+    for old_id, new_id in chapters.items():
+        if not old_id or not new_id or old_id == new_id:
+            continue
+        t = t.replace(f'href="#{old_id}"', f'href="#{new_id}"')
+        pat = re.compile(rf'(<h2\b[^>]*?\bid="){re.escape(old_id)}("[^>]*>)')
+        t, n = pat.subn(rf'<span id="{old_id}" aria-hidden="true"></span>\1{new_id}\2', t, count=1)
+        if n == 0:
+            pat_any = re.compile(rf'(\bid="){re.escape(old_id)}(")')
+            t = pat_any.sub(rf'\1{new_id}\2', t, count=1)
+    return t
 
 def ensure_svgs():
     for t in ('note.tex', 'letter.tex', 'article.tex', 'questions.tex'):

@@ -382,10 +382,23 @@ def check_method(site_dir: str) -> None:
     if not os.path.isfile(os.path.join(ROOT, "METHOD.md")):
         return
     txt = open(os.path.join(site_dir, "method.html"), encoding="utf-8").read()
-    assert "href='method.html'" in open(os.path.join(site_dir, "note.html"), encoding="utf-8").read()
-    assert "href='method.html'" in open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
-    for token in ("test_config", "test_numbers", "test_sides", "lake build", "pdg_views.py", "nuclei/chart.py"):
+    note_txt = open(os.path.join(site_dir, "note.html"), encoding="utf-8").read()
+    idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
+    assert "href='method.html'" in note_txt
+    assert "<a href='method.html'>Method</a> · <a href='method.html#code'>Code</a>" in note_txt
+    assert "href='method.html#code'" in txt
+    assert "<section id=\"code\"" in txt
+    method_sec = idx_txt.split('id="method"', 1)[1].split("</section>", 1)[0]
+    assert 'href="method.html"' in method_sec and 'href="method.html#code"' in method_sec
+    for token in (
+        "test_config", "test_numbers", "test_sides", "lake build", "pdg_views.py", "nuclei/chart.py",
+        "src/python/physics", "physics/sides.py", "physics/machine_sheet.py", "physics/universe.py",
+        "test_established.py", "registry/data/", "src/lean/",
+    ):
         assert token in txt, token
+    code_sec = txt.split('<section id="code"', 1)[1].split("</section>", 1)[0]
+    assert "https://github.com/modemuser/physics/tree/main/src/python/physics" in code_sec
+    assert "https://github.com/modemuser/physics/blob/main/src/python/physics/sides.py" in code_sec
     for kind, rel in re.findall(r"https://github\.com/modemuser/physics/(blob|tree)/main/([^'\"#?]+)", txt):
         target = os.path.join(ROOT, rel)
         if kind == "blob":

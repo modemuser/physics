@@ -146,7 +146,9 @@ def nav(page):
     items = [('Note', 'note.html', 'paper/note.pdf', 'note'), ('Letter', 'letter.html', 'paper/letter.pdf', 'letter'),
              ('Article', 'article.html', 'paper/article.pdf', 'article'), ('Book', 'book.html', 'paper/book.pdf', 'book')]
     if os.path.exists(root + '/paper/questions.tex'): items.append(('Questions', 'questions.html', 'paper/questions.pdf', 'questions'))
-    if os.path.exists(root + '/METHOD.md'): items.append(('Method', 'method.html', None, 'method'))
+    if os.path.exists(root + '/METHOD.md'):
+        items.append(('Method', 'method.html', None, 'method'))
+        items.append(('Code', 'method.html#code', None, 'code'))
     if os.path.exists(root + '/HOW-IT-WAS-MADE.md'): items.append(('How it was made', 'how-it-was-made.html', None, 'made'))
     if HOLO: items.append(('The illustrated article', 'article-illustrated.html', None, 'article-illustrated'))
     # with a version (CI writes paper/version.tex) the PDFs carry their download names (10 Dec):
@@ -310,9 +312,52 @@ METHOD_CHECK_LINKS = (
     ('<code>/claims/&lt;ID&gt;.html</code>', 'claims/index.html'),
 )
 
+METHOD_CODE_LINKS = (
+    ('<code>src/python/physics</code>', f'{REPO_URL}/tree/main/src/python/physics'),
+    ('<code>physics/sides.py</code>', f'{REPO_URL}/blob/main/src/python/physics/sides.py'),
+    ('<code>e8</code>', f'{REPO_URL}/tree/main/src/python/physics/e8'),
+    ('<code>alphabet</code>', f'{REPO_URL}/blob/main/src/python/physics/alphabet.py'),
+    ('<code>units</code>', f'{REPO_URL}/blob/main/src/python/physics/units.py'),
+    ('<code>machine</code>', f'{REPO_URL}/tree/main/src/python/physics/machine'),
+    ('<code>particles</code>', f'{REPO_URL}/tree/main/src/python/physics/particles'),
+    ('<code>modem</code>', f'{REPO_URL}/tree/main/src/python/physics/modem'),
+    ('<code>stack</code>', f'{REPO_URL}/tree/main/src/python/physics/stack'),
+    ('<code>spacetime</code>', f'{REPO_URL}/tree/main/src/python/physics/spacetime'),
+    ('<code>observer</code>', f'{REPO_URL}/blob/main/src/python/physics/observer.py'),
+    ('<code>universe</code>', f'{REPO_URL}/blob/main/src/python/physics/universe.py'),
+    ('<code>atoms</code>', f'{REPO_URL}/tree/main/src/python/physics/atoms'),
+    ('<code>nuclei</code>', f'{REPO_URL}/tree/main/src/python/physics/nuclei'),
+    ('<code>molecules</code>', f'{REPO_URL}/tree/main/src/python/physics/molecules'),
+    ('<code>light</code>', f'{REPO_URL}/tree/main/src/python/physics/light'),
+    ('<code>quantum</code>', f'{REPO_URL}/tree/main/src/python/physics/quantum'),
+    ('<code>thermo</code>', f'{REPO_URL}/tree/main/src/python/physics/thermo'),
+    ('<code>config</code>', f'{REPO_URL}/blob/main/src/python/physics/config.py'),
+    ('<code>bus</code>', f'{REPO_URL}/blob/main/src/python/physics/bus.py'),
+    ('<code>codata.py</code>', f'{REPO_URL}/blob/main/src/python/physics/codata.py'),
+    ('<code>registry/data/</code>', f'{REPO_URL}/tree/main/registry/data'),
+    ('<code>physics/tests/</code>', f'{REPO_URL}/tree/main/src/python/physics/tests'),
+    ('<code>tests/laws/</code>', f'{REPO_URL}/tree/main/src/python/physics/tests/laws'),
+    ('<code>tests/NOT_TESTED.md</code>', f'{REPO_URL}/blob/main/src/python/physics/tests/NOT_TESTED.md'),
+    ('<code>src/lean/</code>', f'{REPO_URL}/tree/main/src/lean'),
+    ('<code>Physics</code>', f'{REPO_URL}/tree/main/src/lean/Physics'),
+    ('<code>Reached</code>', f'{REPO_URL}/tree/main/src/lean/Reached'),
+    ('<code>Laws</code>', f'{REPO_URL}/tree/main/src/lean/Laws'),
+    ('<code>Mixed</code>', f'{REPO_URL}/tree/main/src/lean/Mixed'),
+    ('<code>Contrib</code>', f'{REPO_URL}/tree/main/src/lean/Contrib'),
+    ('<code>registry/</code>', f'{REPO_URL}/tree/main/registry'),
+    ('<code>results/*.jsonl</code>', f'{REPO_URL}/tree/main/registry/results'),
+    ('<code>established.json</code>', f'{REPO_URL}/blob/main/registry/established.json'),
+    ('<code>headlines.json</code>', f'{REPO_URL}/blob/main/registry/headlines.json'),
+    ('<code>sheets/</code>', f'{REPO_URL}/tree/main/sheets'),
+    ('<code>tools/</code>', f'{REPO_URL}/tree/main/tools'),
+    ('<code>physics/machine_sheet.py</code>', f'{REPO_URL}/blob/main/src/python/physics/machine_sheet.py'),
+    ('<code>physics/universe.py</code>', f'{REPO_URL}/blob/main/src/python/physics/universe.py'),
+    ('<code>physics/tests/laws/test_established.py</code>', f'{REPO_URL}/blob/main/src/python/physics/tests/laws/test_established.py'),
+)
+
 
 def _replace_outside_links(html_text: str, repls: tuple[tuple[str, str], ...]) -> str:
-    parts = re.split(r'(<a\b[^>]*>.*?</a>)', html_text, flags=re.S)
+    parts = re.split(r'(<a\b[^>]*>.*?</a>|<pre\b[^>]*>.*?</pre>)', html_text, flags=re.S)
     for i in range(0, len(parts), 2):
         seg = parts[i]
         for target, url in repls:
@@ -323,7 +368,19 @@ def _replace_outside_links(html_text: str, repls: tuple[tuple[str, str], ...]) -
 
 
 def link_method_checks(html_text: str) -> str:
-    """Link each named check and source in METHOD.md to its source on GitHub (or site page)."""
+    """Wrap the code section in <section id='code'> and link checks and code paths to their GitHub sources."""
+    code_hdr = '<h3 class="sub" id="the-code-a-generator-with-the-world-as-its-test-suite">'
+    next_hdr = '<h3 class="sub" id="four-lengths-of-text">'
+    c_start = html_text.find(code_hdr)
+    if c_start >= 0:
+        c_end = html_text.find(next_hdr, c_start)
+        if c_end < 0:
+            c_end = html_text.find('<p class="livecap">', c_start)
+        if c_end > c_start:
+            code_sec = html_text[c_start:c_end]
+            code_sec = _replace_outside_links(code_sec, METHOD_CODE_LINKS)
+            html_text = html_text[:c_start] + '<section id="code" class="code-section">\n' + code_sec + '</section>\n' + html_text[c_end:]
+            html_text = html_text.replace('href="#the-code-a-generator-with-the-world-as-its-test-suite"', 'href="#code"')
     a = html_text.find('<article class="wb">')
     end = html_text.find('</article>', a) if a >= 0 else -1
     if a < 0 or end < 0:

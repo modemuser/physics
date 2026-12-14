@@ -862,6 +862,7 @@ def build_index(root: str, site_dir: str) -> None:
         quick_links.append("<a href='questions.html'>Questions</a>")
     if has_method:
         quick_links.append("<a href='method.html'>Method</a>")
+        quick_links.append("<a href='method.html#code'>Code</a>")
     if has_made:
         quick_links.append("<a href='how-it-was-made.html'>How it was made</a>")
     if has_holo:
@@ -949,7 +950,7 @@ def build_index(root: str, site_dir: str) -> None:
 <section id="method">
   <h2>How we work</h2>
   <div class="method-strip">{method_items_html}</div>
-  <p class="meta-line"><a href="method.html">Read the full method</a> · <a href="paper/index.html">Download PDFs</a></p>
+  <p class="meta-line"><a href="method.html">Read the full method</a> · <a href="method.html#code">The code: package, data, tests, proofs</a> · <a href="paper/index.html">Download PDFs</a></p>
 </section>
 
 <section class="counts-foot" id="counts" aria-label="Registry counts">

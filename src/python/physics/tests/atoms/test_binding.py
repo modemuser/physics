@@ -1,4 +1,4 @@
-"""The atom: binding is emission (run 2454). A proton and an electron are roots (nuclei.seesaws); hydrogen is their
+"""The atom is not one root (run 2454; one holon holds a nucleon or a deuteron, nothing larger). A proton and an electron are roots (nuclei.seesaws); hydrogen is their
 sum when their slots share one index (CRY-NEW-212). Laws are tests."""
 from __future__ import annotations
 
@@ -17,9 +17,9 @@ def energy(a) -> int:
     return sum(F.sides(Root(a)))
 
 
-def test_hydrogen_weighs_less_than_its_parts() -> None:
-    """For every proton and electron whose slots share one index, the sum p + e is a root (hydrogen) and
-    E(H) < E(p) + E(e): the binding B = E(p) + E(e) - E(H) is positive."""
+def test_p_plus_e_summed_into_one_root_loses_18() -> None:
+    """For every proton and electron whose slots share one index, the sum p + e is a ring root with E = 12 < 15 + 15:
+    summed into one root they would lose 18 of 30, where hydrogen loses alpha^2 m_e / 2. So hydrogen is not this root."""
     seen = Counter()
     for k, l in PAIRS:
         p, e = S.proton(k), S.electron(l)
@@ -31,9 +31,9 @@ def test_hydrogen_weighs_less_than_its_parts() -> None:
 
 
 def test_owed_a_fusion_sends_no_light() -> None:
-    """Owed (binding is emission). Sent to one point under the 'fuse' meeting, a proton and an electron whose sum is a
-    root merge into one place holding hydrogen; no light leaves, so the binding B goes nowhere: the place's energy
-    before is E(p) + E(e), after E(H)."""
+    """Owed. Sent to one point under the 'fuse' meeting, a proton and an electron whose sum is a root merge into one
+    place holding p + e (12 of 60 pairs, at tick 1), and the 18 goes nowhere. Since hydrogen is not one root, the merge
+    itself is what is wrong: an atom is two places that stay two."""
     from physics.machine import world
     from physics.modem import places as PL
     fused = lost = 0
@@ -83,7 +83,7 @@ def test_p_plus_e_to_hydrogen_and_one_light() -> None:
     assert ways == Counter({("L", 15, "Lbar", 15): 360, ("Lbar", 15, "L", 15): 360})   # a re-split, never a capture
 
 
-def test_hydrogen_cannot_form_as_one_root_by_sending_off_two_lights() -> None:
+def test_the_18_cannot_leave_as_two_lights() -> None:
     """Holds: p + e -> H + two lights, H a ring root (E = 12), the lights c1, c2 roots with c1 + c2 = p + e - H and
     E(c1) + E(c2) = 18: in none of the 60 pairs. With the one-light and the pair tests: the 18 lost by summing p and e
     into one root cannot leave as light in whole chronons (up to two). The atom is not one root: it is two holons held
@@ -106,6 +106,19 @@ def test_hydrogen_cannot_form_as_one_root_by_sending_off_two_lights() -> None:
                     n += 1
         per_pair[n] += 1
     assert per_pair == Counter({0: 60}) and not ways
+
+
+def test_p_minus_e_is_never_a_root() -> None:
+    """Holds: the difference p - e is a root for none of the 100 proton and electron slot pairs (0, 1 or 2 shared
+    indices: 30, 60, 10). With the sum's tests: hydrogen is not one root, either way."""
+    from physics.e8 import INDEX
+    seen = Counter()
+    for k in SLOTS:
+        for l in SLOTS:
+            p, e = S.proton(k), S.electron(l)
+            d = tuple(x - y for x, y in zip(p, e))
+            seen[(len(k & l), d in INDEX, energy(d) if d in INDEX else None)] += 1
+    assert seen == Counter({(0, False, None): 30, (1, False, None): 60, (2, False, None): 10})
 
 
 def main() -> int:

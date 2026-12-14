@@ -25,3 +25,11 @@ Results (tests/atoms/test_binding.py, five tests, all pass; the second asserts i
   alpha^2 m_e / 2. The atom is two holons held together (atom x holons): the next law is the exchange between two
   places whose energy falls as -1/r (the carrier in flight of CRY-NEW-231, with range and sign open).
 Sheet: atom x one holon filled with this; the things sheet now reads from the chronon up to water.
+
+Correction, the same day. The first framing ("summed into one root, hydrogen weighs less than its parts") was wrong
+from the start: the sheet's own nucleus x one holon cell says one root holds a nucleon or a deuteron, nothing larger
+(run 2356). So hydrogen was never one root; I put p and e into one root without reading the sheet. Asked to try the
+difference: p - e is a root for none of the 100 slot pairs (test_p_minus_e_is_never_a_root). The atom x one holon cell
+is now a dash (cannot be). Sign check against measurement: m_H = m_p + m_e - 13.6 eV, so hydrogen is lighter than its
+parts in the observer's space too; the sum's sign was right, its size (18 of 30) and its home (one root) were wrong.
+The binding, alpha^2 m_e / 2, is not a fraction of the counts: by the standing rule it is the modem's.

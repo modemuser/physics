@@ -223,7 +223,7 @@ THINGS: dict[str, dict[str, tuple[str, str] | None]] = {
         "newton": None,
     },
     "atom": {
-        "holon": (r"as one root $E=12<15+15$, but the 18 cannot leave as light", T + "atoms/test_binding.py::test_hydrogen_cannot_form_as_one_root_by_sending_off_two_lights"),
+        "holon": (NA, T + "atoms/test_binding.py::test_p_minus_e_is_never_a_root"),
         "holons": (r"a proton and an electron: they never annihilate", T + "machine/test_world.py::test_a_proton_and_an_electron_never_annihilate"),
         "waves": (r"neutral: the charges cancel", T + "particles/test_particles.py::test_hydrogen_is_neutral_and_a_family_cancels"),
         "projection": None,

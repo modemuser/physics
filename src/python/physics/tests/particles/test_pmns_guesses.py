@@ -1,0 +1,166 @@
+"""Guesses for the neutrino mixing from the structure's own angles (run 2584; physics.particles.pmns_guesses).
+
+GUESSING MODE: every candidate is a guide, counted by its shape, with the chance of a hit. The tests state the hits
+and the misses, the counts and the chances, the whole-matrix patterns with their chi^2, and the phase and the Jarlskog
+invariant of the pattern that holds. Measured values only through particles.measured."""
+from __future__ import annotations
+
+import cmath
+import math
+import sys
+from fractions import Fraction
+
+import numpy as np
+
+from physics.alphabet import DALETH as DAY
+from physics.particles import measured as M
+from physics.particles import pmns_guesses as G
+
+
+def test_the_standard_form_round_trips() -> None:
+    """angles(pdg_matrix(s12, s23, s13, delta)) gives the four back (delta in units of pi, in [0, 2)), and the Jarlskog
+    invariant is s12 c12 s23 c23 s13 c13^2 sin(delta)."""
+    for s12, s23, s13, d in ((0.3, 0.55, 0.02, 1.3), (0.31, 0.45, 0.03, 0.4), (0.5, 0.5, 0.01, 1.5)):
+        U = G.pdg_matrix(s12, s23, s13, d)
+        assert np.allclose(U @ U.conj().T, np.eye(3), atol=1e-12)
+        a = G.angles(U)
+        for k, v in (("s12", s12), ("s23", s23), ("s13", s13), ("delta", d)):
+            assert math.isclose(a[k], v, abs_tol=1e-10), (k, a[k], v)
+        c = lambda s: math.sqrt(1 - s)
+        J = math.sqrt(s12 * s23 * s13) * c(s12) * c(s23) * c(s13) ** 2 * math.sin(math.pi * d)
+        assert math.isclose(G.jarlskog(U), J, abs_tol=1e-12)
+    # rephasing rows and columns leaves the angles, the phase and J unchanged
+    U = G.pdg_matrix(0.3, 0.55, 0.02, 1.3)
+    P = np.diag([cmath.exp(1j * x) for x in (0.4, -1.1, 2.0)])
+    Q = np.diag([cmath.exp(1j * x) for x in (0.7, 0.2, -0.5)])
+    a, b = G.angles(U), G.angles(P @ U @ Q)
+    assert all(math.isclose(a[k], b[k], abs_tol=1e-10) for k in a)
+
+
+def test_the_vocabulary_is_read_from_the_structure() -> None:
+    """The tick's angles on R^8 are 0, +-6, +-10, +-12, 15 thirtieths of a turn (positive ones 6, 10, 12, 15); E8's
+    Coxeter element's smallest is 1 (the smallest turn); the holon's ladder |u| is 0, 1/19, 1/5, 1/3; the shares at
+    u = 1/3 are the thirds and alpha omega = 2/9; phi^2 = phi + 1."""
+    assert G.tick_thirtieths() == (6, 10, 12, 15)
+    assert G.smallest_turn() == Fraction(1, DAY)
+    assert G.ladder() == (Fraction(0), Fraction(1, 19), Fraction(1, 5), Fraction(1, 3))
+    assert G.thirds() == (Fraction(1, 3), Fraction(2, 3))
+    assert math.isclose(G.PHI ** 2, G.PHI + 1)
+    turns = G.structural_angles()
+    assert Fraction(1, DAY) in turns and Fraction(1, 2 * DAY) in turns and Fraction(1, 2) in turns
+    assert len(turns) == len(set(turns)) == 9                 # half of 12/30 is 6/30: nine, not ten
+
+
+def test_targets_come_from_the_pdg_reader() -> None:
+    """The five targets are the PDG's (normal ordering) through particles.measured; the splitting ratio is
+    dm2_21/dm2_32 with errors in quadrature."""
+    pm = M.pmns("normal")
+    t = G.targets()
+    assert t["s12"].value == pm["sin2_theta12"].value and t["s13"].value == pm["sin2_theta13"].value
+    assert t["s23"].value == pm["sin2_theta23"].value and t["delta"].value == pm["delta_cp"].value
+    r = pm["dm2_21"].value / pm["dm2_32"].value
+    assert math.isclose(t["ratio"].value, r)
+    assert 0 < t["ratio"].plus < t["ratio"].value
+
+
+def test_the_shapes_are_counted() -> None:
+    """Every shape has candidates for every quantity it serves; chances are in [0, 1] and grow with n_sigma."""
+    table = G.census()
+    for (shape, q), row in table.items():
+        assert row["count"] > 0, (shape, q)
+        assert 0 <= row["chance_1"] <= row["chance_2"] <= 1, (shape, q, row)
+        assert row["hits_1"] <= row["hits_2"] <= row["count"]
+
+
+def test_theta13_from_the_smallest_turn() -> None:
+    """Guess S3: sin^2 theta13 = sin^2(2 pi/DAY)/2 (the literature's lambda^2/2 with the structure's smallest turn for
+    lambda) is within 1 sigma; with the CKM's measured lambda, lambda^2/2 misses at 2 sigma; no rational of the counts
+    reaches theta13 (the smallest is 1/DAY); phi^-8 hits."""
+    small = G.candidates("small turn", "s13")
+    x = small["sin^2(2pi/DAY)/2"]
+    assert math.isclose(x, math.sin(2 * math.pi / DAY) ** 2 / 2)
+    assert abs(G.pull("s13", x)) < 1
+    assert abs(G.pull("s13", small["lambda_CKM^2/2"])) > 2
+    assert G.census()[("rationals", "s13")]["hits_2"] == 0
+    assert G.census()[("clock", "s13")]["hits_2"] == G.census()[("thirds", "s13")]["hits_2"] == 0
+    assert abs(G.pull("s13", G.candidates("golden", "s13")["phi^-8"])) < 1
+    # the chance of the small-turn shape hitting theta13 at 2 sigma is under a tenth; of all shapes together, not small
+    assert G.census()[("small turn", "s13")]["chance_2"] < 0.1
+    assert 0.3 < G.combined_chance("s13", 2) < 0.7
+
+
+def test_single_angles_theta12_theta23_and_the_ratio() -> None:
+    """s12: 3/10 (rationals, thirds' omega/2 at u = 1/5) and phi^-1/2 (golden) within 1 sigma; the clock shape misses
+    (sin^2 of a tenth of a turn, 0.345, beyond 3 sigma). s23: 8/15 on the value; 1/2 within 2 sigma; the clock and
+    golden shapes miss. The rationals' chance for s12 and s23 is near one: those hits weigh nothing. The splitting
+    ratio: no shape hits at 2 sigma (nearest 1/30, 1/(1 + phi^7) and omega sin^2(2 pi/DAY), each about 3 sigma)."""
+    c = G.census()
+    assert c[("rationals", "s12")]["best"][0] == "3/10" and abs(c[("golden", "s12")]["best"][2]) < 1
+    assert c[("clock", "s12")]["hits_2"] == 0 and c[("clock", "s23")]["hits_2"] == c[("golden", "s23")]["hits_2"] == 0
+    assert c[("rationals", "s23")]["best"][0] == "8/15" and abs(G.pull("s23", 1 / 2)) < 2
+    assert c[("rationals", "s12")]["chance_2"] > 0.9 and c[("rationals", "s23")]["chance_2"] > 0.9
+    assert all(c[(s, "ratio")]["hits_2"] == 0 for s in G.SHAPES if (s, "ratio") in c)
+    assert 2 < abs(G.pull("ratio", 1 / DAY)) < 4
+
+
+def test_the_phase_alone_says_nothing() -> None:
+    """Guess S4: the thirtieths of a turn are finer than the phase's error: a hit at 2 sigma is certain."""
+    row = G.census()[("phase", "delta")]
+    assert row["hits_2"] > 0 and row["chance_2"] == 1
+
+
+def test_the_bare_patterns_miss() -> None:
+    """Guess W1: TBM, BM, GR1, GR2 and the trimaximal F3 have theta13 = 0 (or 1/3): chi^2 above a hundred."""
+    for name, U in G.left_matrices().items():
+        assert G.chi2(G.angles(U)) > 100, name
+
+
+def test_whole_patterns_ranked() -> None:
+    """The whole-matrix family: counted (distinct angle triples), each with chi^2 over the three angles; the patterns
+    that hold within 2 sigma on all three are listed, and the chance that a Haar-random triple is hit by some pattern
+    of the family is computed."""
+    res = G.pattern_results()
+    assert len(res) == G.pattern_count()
+    held = [r for r in res if r["max_pull"] < 2]
+    assert len(held) == 4 and not [r for r in res if r["max_pull"] < 1]
+    # every held triple is a charged leptons' correction (R^dagger on the left) by the smallest turn, 1/DAY
+    for r in held:
+        assert r["side"] == "left" and r["theta"] == Fraction(1, DAY), r
+        assert math.isclose(r["angles"]["s13"], math.sin(2 * math.pi / DAY) ** 2 / 2, rel_tol=1e-12)
+    best = res[0]
+    assert best["left"] == "GR2" and best["plane"] == "12" and best["psi"] == Fraction(1, 5) and best["swap"]
+    tbm = [r for r in held if r["left"] == "TBM"]
+    assert len(tbm) == 1 and tbm[0]["plane"] == "12" and tbm[0]["psi"] == Fraction(1, 5) and tbm[0]["chi2"] < 2
+    assert G.pattern_count() > 2000
+    ch1, ch2 = G.pattern_chance(1, samples=20000), G.pattern_chance(2, samples=20000)
+    assert 0 < ch1 < ch2 < 0.02, (ch1, ch2)
+
+
+def test_the_prediction() -> None:
+    """W3's pattern: delta and J from the one structural phase that holds; stated as a guess to stick our neck out."""
+    p = G.prediction()["patterns"]
+    assert len(p) == 10
+    for q in p:
+        assert 0 <= q["delta"] < 2 and abs(q["J"]) < 0.05
+    # the clock of five's phase psi = +-1/5 turn: TBM and GR2 give delta = 1.563 pi and 1.566 pi (J = -0.032) with
+    # delta within 2 sigma, or 0.437 pi and 0.434 pi (J = +0.032), beyond 4 sigma: the measured phase picks the sign
+    near = [q for q in p if abs(q["delta_pull"]) < 2 and q["left"] in ("TBM", "GR2")]
+    assert {q["left"] for q in near} == {"TBM", "GR2"} and all(q["psi"] == Fraction(4, 5) for q in near)
+    for q in near:
+        assert 1.55 < q["delta"] < 1.57 and -0.033 < q["J"] < -0.032 and 1.8 < q["delta_pull"] < 1.9
+    far = [q for q in p if q["left"] in ("TBM", "GR2") and q["psi"] == Fraction(1, 5)]
+    assert all(q["delta_pull"] < -4 for q in far)
+    J_ckm = M.review("J").value
+    assert all(abs(q["J"]) > 100 * J_ckm for q in near)          # three orders above the quarks' J
+
+
+def main() -> int:
+    for k, t in list(globals().items()):
+        if k.startswith("test_"):
+            t()
+            print("ok", k, flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

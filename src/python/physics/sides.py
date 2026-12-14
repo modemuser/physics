@@ -35,6 +35,7 @@ SIDES: dict[str, str] = {
     "physics.particles.quark_colour": "application",  # the quark angle under the running and colour factors
     "physics.particles.mixing": "application",        # the Dirac tables diagonalised: CKM and PMNS from the package
     "physics.particles.angle_guesses": "application", # guesses for the quark angles from the sides, with their chance
+    "physics.particles.pmns_guesses": "application",  # neutrino mixing patterns from the structure's turns, with their chance
     "physics.modem": "modem",
     "physics.stack": "modem",                        # E9's stack of frames is the modem's level
     "physics.spacetime": "space-time",

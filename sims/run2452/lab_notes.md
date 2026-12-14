@@ -36,3 +36,10 @@ machine.tick.alternating_sum, then green; tests/modem/test_views.py: the project
 temperature, the owed interval at u = -1, Einstein and Newton); the sheet only points at tests.
 Sign slip: my probe counted ticks from 1, tick.bits from 0, which flips the alternating sum. In the package's convention
 s2 = sum_t (-1)^t g_t = +30 T3 and p = f s2 / 15 (not -30 T3 and -f s2/15). CRY-NEW-251 corrected the same day.
+
+Second page (asked the same day): the cheat sheet of things, from the whole down to its parts (water, molecule, the
+elements, atom, nucleus, nucleon, quark and electron, chronon) by the same layers. 36 of 72 cells filled, each pointing
+at a test of the suite. The atom's row: holon (p and e never annihilate), waves (neutral), screen (one body at rest),
+relativistic (Dirac's levels), quantum (1, 1/4, 1/9 from the walk's kernel, alpha put in), statistical (1s as an
+ensemble); grey: projection, lens, Newtonian. The atom's binding lives only in the quantum view, with alpha and the
+charges' sign put in; through the modem (projection, lens) the atom has nothing yet: that is the work.

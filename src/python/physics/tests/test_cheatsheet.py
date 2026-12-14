@@ -13,7 +13,7 @@ HERE = pathlib.Path(__file__).parent
 
 def test_every_cell_points_at_a_test_or_a_function() -> None:
     cols = {c[0] for c in C.COLUMNS}
-    for concept, row in C.ROWS.items():
+    for concept, row in list(C.ROWS.items()) + list(C.THINGS.items()):
         assert set(row) == cols, concept
         for cell in row.values():
             if cell is None:

@@ -154,6 +154,86 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
 }
 
 
+# The second axis: things, from the whole down to its parts. A cell is what the thing is at that layer.
+THINGS: dict[str, dict[str, tuple[str, str] | None]] = {
+    "water": {
+        "holon": None, "waves": None, "projection": None, "screen": None, "lens": None, "einstein": None,
+        "quantum": (r"two molecules repel on the coarse net", T + "molecules/test_water.py::test_water_dimer_repels_on_coarse_net"),
+        "statistical": None, "newton": None,
+    },
+    "molecule": {
+        "holon": None, "waves": None, "projection": None,
+        "screen": (r"two hydrogens close one place as the even singlet",
+                   T + "atoms/test_valence.py::test_two_hydrogens_close_one_place_as_the_even_singlet"),
+        "lens": None, "einstein": None,
+        "quantum": (r"H$_2^+$ binds near $2a$; H$_2$ only in the singlet; water bent",
+                    T + "molecules/test_hydrogen.py::test_h2plus_binds_near_two_radii_and_h2_binds_only_in_the_singlet"),
+        "statistical": None,
+        "newton": (r"let go, the protons swing and stay bound", T + "molecules/test_hydrogen.py::test_let_go_the_protons_swing_and_stay_bound"),
+    },
+    "the elements": {
+        "holon": None, "waves": None, "projection": None,
+        "screen": (r"open modes at a place: the ground multiplicities",
+                   T + "atoms/test_valence.py::test_open_modes_read_the_ground_multiplicities"),
+        "lens": None,
+        "einstein": (r"Dirac lifts gold's ionization", T + "atoms/test_field.py::test_ionization_of_silver_and_gold_with_dirac"),
+        "quantum": (r"the filling order builds itself; Hartree--Fock H to Ar", T + "atoms/test_valence.py::test_the_order_builds_itself"),
+        "statistical": None, "newton": None,
+    },
+    "atom": {
+        "holon": (r"a proton and an electron: they never annihilate", T + "machine/test_world.py::test_a_proton_and_an_electron_never_annihilate"),
+        "waves": (r"neutral: the charges cancel", T + "particles/test_particles.py::test_hydrogen_is_neutral_and_a_family_cancels"),
+        "projection": None,
+        "screen": (r"one body, at rest", T + "modem/test_places.py::test_hydrogen_as_one_body_is_at_rest"),
+        "lens": None,
+        "einstein": (r"Dirac's levels", T + "atoms/test_field.py::test_dirac_one_electron_levels"),
+        "quantum": (r"levels $1,\tfrac14,\tfrac19$ from the walk's kernel ($\alpha$ put in)",
+                    T + "light/test_kernel.py::test_hydrogen_levels_and_lines_from_light_kernel"),
+        "statistical": (r"1s as an ensemble of constructions", T + "thermo/test_boltzmann.py::test_CRY_NEW_24_jaynes_1s_and_measures"),
+        "newton": None,
+    },
+    "nucleus": {
+        "holon": (r"deuteron: proton $+$ neutron a place; neutron $=$ proton $+$ W",
+                  T + "test_objects.py::test_the_seesaws_are_roots_with_their_opposites"),
+        "waves": (r"nucleon and lepton days split 15", T + "nuclei/test_day_split.py::test_nucleon_and_lepton_days_split_15"),
+        "projection": None, "screen": None, "lens": None, "einstein": None,
+        "quantum": (r"light nuclei without a measured pin", T + "nuclei/test_few_body.py::test_the_scale_without_the_deuterons_pin"),
+        "statistical": (r"the whole chart's binding", T + "nuclei/test_chart.py::test_whole_table_mean_miss"),
+        "newton": None,
+    },
+    "nucleon": {
+        "holon": (r"three quark roots, colourless at every tick", T + "machine/test_loop.py::test_a_nucleon_is_colourless_at_every_tick"),
+        "waves": (r"a ball over the ten slots", T + "modem/test_modem.py::test_the_proton_is_a_ball_over_the_ten_slots"),
+        "projection": None,
+        "screen": (r"one place, moving as its root", T + "modem/test_places.py::test_a_proton_is_one_place_and_moves_as_its_root"),
+        "lens": None, "einstein": None, "quantum": None, "statistical": None, "newton": None,
+    },
+    "quark, electron": {
+        "holon": (r"$E$: $e$ 6, $u$ 12, $d$ 14; $p=-12\,Y\,T_3$", T + "modem/test_seesaw.py::test_the_seesaw_is_the_particles_quantum_numbers"),
+        "waves": (r"$f=-6Y$, $s_2=30T_3$", T + "modem/test_seesaw.py::test_the_charges_are_the_day_sums_and_momentum_their_cross_term"),
+        "projection": (r"$B$, $Bu$, $m^2$ from the two sides", T + "modem/test_seesaw.py::test_energy_momentum_and_mass_in_one_place_the_modems_projection"),
+        "screen": (r"its charges as a point on the links", F + "modem.screen.charge_image"),
+        "lens": (r"field masses by depth", T + "modem/test_modem.py::test_focus_limits"),
+        "einstein": None,
+        "quantum": (r"Dirac's equation", T + "laws/test_laws.py::test_CRY_088_dirac"),
+        "statistical": (r"Fermi's sign: modes anticommute", T + "quantum/test_fermions.py::test_modes_at_different_places_anticommute"),
+        "newton": None,
+    },
+    "chronon": {
+        "holon": (r"a root; one bit a tick, a day of 30", T + "laws/test_laws.py::test_CRY_080_recurrence_E8_returns_E9_does_not"),
+        "waves": (r"its brightness on each clock", T + "modem/test_modem.py::test_a_carriers_brightness_is_one_integer_quadratic_form"),
+        "projection": (r"its sides to $u=\tanh\varphi$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
+        "screen": (r"light: one link a tick", T + "modem/test_momentum.py::test_light_speed_tick_by_tick_and_mass_in_the_year"),
+        "lens": (r"depth $y=\varphi$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
+        "einstein": (r"$a,-a$ radiate two lights: $E=mc^2$",
+                     T + "modem/test_light.py::test_e_equals_m_c_squared_opposites_radiate_two_lights_back_to_back"),
+        "quantum": (r"the walk: light $\omega\approx|k|/2$", T + "test_paper.py::test_dictionary_redshift_velocity_heat_walk_bell"),
+        "statistical": (r"$1/T=-2\varphi$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
+        "newton": (r"inertia", T + "modem/test_seesaw.py::test_inertia_a_push_changes_the_lighter_ones_velocity_more"),
+    },
+}
+
+
 # ------------------------------------------------------------------------------------------------- rendering
 def _tag(src: str) -> str:
     if src.startswith(T):
@@ -166,32 +246,40 @@ def _tag(src: str) -> str:
     return src[len(F):].split(".")[-1].replace("_", r"\_")
 
 
-def render() -> str:
+def _table(rows: dict, label_width: str = "1.95cm") -> list[str]:
     cols = [c[0] for c in COLUMNS]
     w = "3.75cm"
+    out = [r"\begin{tabular}{>{\bfseries}p{" + label_width + "}|" + "|".join(f">{{\\raggedright\\arraybackslash}}p{{{w}}}" for _ in cols) + "}"]
+    g = " & ".join(rf"\multicolumn{{{n}}}{{c|}}{{\cellcolor{{band}}\normalsize\bfseries {t}}}" for t, n in GROUPS)
+    out += [r" & " + g + r"\\", " & " + " & ".join(rf"\textbf{{{c[1]}}}\newline{{\scriptsize {c[2]}}}" for c in COLUMNS) + r"\\ \hline\hline"]
+    for name, row in rows.items():
+        cells = []
+        for c in cols:
+            x = row.get(c)
+            cells.append(r"\cellcolor{open}{\color{src}$\cdot$}" if x is None else x[0] + r"\src{" + _tag(x[1]) + "}")
+        out.append(name + " & " + " & ".join(cells) + r"\\ \hline")
+    return out + [r"\end{tabular}"]
+
+
+def render() -> str:
     head = [r"\documentclass[9pt]{extarticle}", r"\usepackage[a3paper,landscape,margin=1.2cm]{geometry}",
             r"\usepackage{amsmath,amssymb,array,xcolor,colortbl}", r"\pagestyle{empty}",
             r"\definecolor{open}{gray}{0.88}\definecolor{src}{gray}{0.45}\definecolor{band}{rgb}{0.93,0.95,1}",
             r"\renewcommand{\arraystretch}{1.55}\setlength{\tabcolsep}{4pt}",
             r"\newcommand{\src}[1]{\newline{\color{src}\scriptsize #1}}",
-            r"\begin{document}", r"\begin{center}{\LARGE\bfseries Holon theory: the cheat sheet}\\[4pt]",
-            r"{\small concepts by layers: the holon (E8), the modem (E9 to E12) and four views of an observer}\end{center}",
-            r"\vspace{2pt}\noindent\small",
-            r"\begin{tabular}{>{\bfseries}p{1.95cm}|" + "|".join(f">{{\\raggedright\\arraybackslash}}p{{{w}}}" for _ in cols) + "}"]
-    g = " & ".join(rf"\multicolumn{{{n}}}{{c|}}{{\cellcolor{{band}}\normalsize\bfseries {t}}}" for t, n in GROUPS)
-    body = [r" & " + g + r"\\", " & " + " & ".join(rf"\textbf{{{c[1]}}}\newline{{\scriptsize {c[2]}}}" for c in COLUMNS) + r"\\ \hline\hline"]
-    for concept, row in ROWS.items():
-        cells = []
-        for c in cols:
-            x = row.get(c)
-            cells.append(r"\cellcolor{open}{\color{src}$\cdot$}" if x is None else x[0] + r"\src{" + _tag(x[1]) + "}")
-        body.append(concept + " & " + " & ".join(cells) + r"\\ \hline")
-    foot = [r"\end{tabular}", r"\vspace{6pt}", "",
-            r"\noindent\scriptsize $g_t$ the chronon's bit at tick $t$; $E_e,E_o$ the squared bits on even and odd ticks of a day; "
-            r"$b_d=|P_da|^2$ its brightness on clock $d$; $f$ and $s_2$ the day's sum and alternating sum of $g_t$; "
-            r"$\alpha,\omega$ the shares $E_o/B$, $E_e/B$; $u=\omega-\alpha$; $\varphi$ the rapidity; $N$ the clock, $\psi^2$ the ruler; "
-            r"$c$ a move on the four links; $\phi$ the golden ratio. "
-            r"Grey: open, nothing in the package yet. Under each formula its source: the record whose test holds it, the test file, "
-            r"or the function that defines it.",
-            r"\end{document}"]
-    return "\n".join(head + body + foot) + "\n"
+            r"\begin{document}"]
+    page1 = [r"\begin{center}{\LARGE\bfseries Holon theory: the cheat sheet}\\[4pt]",
+             r"{\small concepts by layers: the holon (E8), the modem (E9 to E12) and four views of an observer}\end{center}",
+             r"\vspace{2pt}\noindent\small"] + _table(ROWS) + [r"\vspace{6pt}", "",
+             r"\noindent\scriptsize $g_t$ the chronon's bit at tick $t=0..29$; $E_e,E_o$ the squared bits on even and odd ticks of a day; "
+             r"$b_d=|P_da|^2$ its brightness on clock $d$; $f$ and $s_2$ the day's sum and alternating sum of $g_t$; "
+             r"$\alpha,\omega$ the shares $E_o/B$, $E_e/B$; $u=\omega-\alpha$; $\varphi$ the rapidity; $N$ the clock, $\psi^2$ the ruler; "
+             r"$c$ a move on the four links; $\phi$ the golden ratio. "
+             r"Grey: open, nothing in the package yet. Under each formula its source: the record whose test holds it, the test file, "
+             r"or the function that defines it."]
+    page2 = [r"\newpage", r"\begin{center}{\LARGE\bfseries Holon theory: the cheat sheet of things}\\[4pt]",
+             r"{\small from the whole down to its parts, by layers: what each thing is in the holon, through the modem, and in each view}\end{center}",
+             r"\vspace{2pt}\noindent\small"] + _table(THINGS, "2.1cm") + [r"\vspace{6pt}", "",
+             r"\noindent\scriptsize Grey: the thing has nothing at that layer in the package yet; a grey cell in the atom's row is "
+             r"a piece of the atom the holon does not make yet. Under each entry the test that holds it."]
+    return "\n".join(head + page1 + page2 + [r"\end{document}"]) + "\n"

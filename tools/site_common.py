@@ -12,7 +12,7 @@ SITE_BASE_URL = "https://physics.misera.org"
 LEGACY_BASE_URL = "https://modemuser.github.io/physics"
 REPO_URL = "https://github.com/modemuser/physics"
 SITE_TITLE = "Generating the Effective Theories of Physics from Counts and Reflections"
-SITE_SUBTITLE = "Einstein, Dirac, Schrödinger and Bell on one ladder, from quarks to water"
+SITE_SUBTITLE = "From quarks to water: Einstein, Dirac, Schrödinger and Bell on one ladder"
 
 SITE_CSS = """\
 :root {

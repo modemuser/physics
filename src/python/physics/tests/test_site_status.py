@@ -148,11 +148,11 @@ def test_pdg_and_open_problems_match_registry() -> None:
     assert f"{pdg['covered_not_off_count']} / {pdg['measured_count']} not off" in pdg_html
     assert f"<h2>Not yet predicted ({len(pdg['missing'])})</h2>" in pdg_html
     assert f"<h2>Predicted, no PDG value ({len(pdg['no_pdg_value'])})</h2>" in pdg_html
-    rows_tbody = pdg_html.split("id=\"pdg-rows\"", 1)[1].split("<tbody>", 1)[1].split("</tbody>", 1)[0]
+    rows_sec = pdg_html.split("id=\"pdg-rows\"", 1)[1].split("id=\"pdg-missing\"", 1)[0]
     missing_tbody = pdg_html.split("id=\"pdg-missing\"", 1)[1].split("<tbody>", 1)[1].split("</tbody>", 1)[0]
     no_val_tbody = pdg_html.split("id=\"pdg-no-value\"", 1)[1].split("<tbody>", 1)[1].split("</tbody>", 1)[0]
-    assert rows_tbody.count("<tr") == len(pdg["rows"])
-    assert rows_tbody.count("class='row-off'") == int(pdg["off_count"])
+    assert rows_sec.count("<article class='pdg-row") == len(pdg["rows"])
+    assert rows_sec.count("pdg-row-off") == int(pdg["off_count"])
     assert missing_tbody.count("<tr>") == len(pdg["missing"])
     assert no_val_tbody.count("<tr>") == len(pdg["no_pdg_value"])
     assert "https://github.com/modemuser/physics/blob/main/src/python/physics/tests/" in pdg_html

@@ -56,6 +56,10 @@ fi
 
 echo "== the assets"
 mkdir -p "$SITE/paper/figures" "$SITE/sims/run1893"
+if [ -d tools/fonts ]; then
+  mkdir -p "$SITE/fonts"
+  cp -f tools/fonts/*.woff2 "$SITE/fonts/"
+fi
 cp -f README.md "$SITE/"
 cp -f paper/figures/*.svg "$SITE/paper/figures/"
 if [ -d holodeck ]; then   # the holodeck, when it is in the tree (private until v0.2)

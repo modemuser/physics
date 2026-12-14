@@ -1179,29 +1179,6 @@ def render_pdg_html(pdg: dict, root: str = ROOT) -> str:
   <div class="kpi"><div class="label">Median relative error</div><div class="val">{med_str}</div><div class="sub">over rows not off</div></div>
 </section>
 
-<style>
-.devbar{{display:inline-block;width:7rem;height:.55rem;border-radius:3px;background:var(--line,#3334);vertical-align:middle;margin-right:.4rem;overflow:hidden}}
-.devbar>span{{display:block;height:100%;background:var(--accent,#d9a441)}}
-.devbar-none{{opacity:.3}}
-.ov{{display:grid;gap:.15rem;margin:.6rem 0 1.4rem}}
-.ov-row{{display:grid;grid-template-columns:minmax(10rem,1fr) 7.5rem 7rem;align-items:center;gap:.6rem;padding:.2rem .4rem;border-radius:4px;text-decoration:none;color:inherit;font-size:.92rem}}
-.ov-row:hover{{background:var(--line,#3332)}}
-.ov-off .devbar>span{{background:#c0563f}}
-.ov-val{{font-variant-numeric:tabular-nums;text-align:right}}
-.pdg-rows{{display:grid;gap:.8rem;margin-bottom:1.6rem}}
-.pdg-row{{border:1px solid var(--line,#3334);border-radius:8px;padding:.8rem 1rem}}
-.pdg-row-off{{border-left:4px solid #c0563f}}
-.pdg-head{{display:flex;justify-content:space-between;gap:1rem;align-items:baseline}}
-.pdg-name{{font-weight:600}}
-.pdg-nums{{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.4rem 1.2rem;margin:.5rem 0;font-variant-numeric:tabular-nums}}
-.pdg-row .lbl{{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;opacity:.65}}
-.pdg-law{{overflow-x:auto;padding:.2rem 0;opacity:.9}}
-.pdg-off{{font-size:.9rem;margin:.3rem 0}}
-.pdg-test{{font-size:.85rem}}
-.pdg-test .lbl{{display:inline;margin-right:.5rem}}
-@media (max-width:600px){{.ov-row{{grid-template-columns:1fr 5rem;}} .ov-row .ov-val{{grid-column:1/3;text-align:left;opacity:.7}}}}
-</style>
-
 <h2>At a glance</h2>
 <p class="meta-line">Every comparison with a relative deviation, smallest first; the bar is on a log scale from one part in a million to 100 per cent. Click a row for its law, values and test.</p>
 <div class="ov">{''.join(overview)}</div>

@@ -1261,7 +1261,7 @@ def main(argv=None):
     version = _SC.site_version(root) if _SC is not None else "draft"
     P = Pages(C, reg, out, a.base_url, premise_tags(root), numbers, placeholders=placeholders, version=version)
     with open(os.path.join(out, "claims.css"), "w", encoding="utf-8") as f:
-        f.write(CSS + _SC.SITE_NAV_CSS)
+        f.write(_SC.site_css(font_prefix="../fonts/") if _SC is not None else CSS)
 
     only = {x.upper() for x in a.only} if a.only else None
     if only is None:

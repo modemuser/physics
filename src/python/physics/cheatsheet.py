@@ -69,7 +69,7 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
         "newton": (r"$N=1-M/\rho+O(M^2)$: the potential", T + "modem/test_views.py::test_newton_is_the_slow_limit"),
     },
     "distance": {
-        "holon": (r"none: the machine keeps no places", T + "modem/test_places.py::test_places_read_the_world_only_through_the_bus"),
+        "holon": (r"$u$ a tick, back the next: a swing of $0,\frac1{19},\frac15,\frac13$ (128, 60, 40, 12 roots); never 1", T + "modem/test_seesaw.py::test_a_holons_distance_is_its_velocity_over_the_ticks"),
         "holons": (r"separation drifts as $a-b$: a year moves $(f_a-f_b)(1,1,1,1)$, along time", T + "modem/test_places.py::test_CRY_NEW_323_distance_of_two_holons"),
         "waves": (r"$\mathbf c=\sum_d\mathbf c_d$: the steady clock moves time only ($8\mid$ window); space is the clocks 2, 3, 5, none over the year",
                   T + "modem/test_momentum.py::test_CRY_NEW_332_distance_on_the_waves"),

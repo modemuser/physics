@@ -381,6 +381,35 @@ def test_owed_the_holon_sets_the_energy_at_which_hydrogens_alpha_is_read() -> No
     assert 0.0013 < B_top / lens.seen_binding(mu, math.atanh(config.get("alpha_em"))) - 1 < 0.0015
 
 
+def test_the_lens_misses_the_electrons_two_meetings_the_lamb_shift() -> None:
+    """Run 2467. The lens is Dirac's levels, whole for one electron and a point charge (a series in alpha^2); NIST's 1s
+    lies above it by the Lamb shift, which carries ln alpha and so is no term of that series. Leading order,
+    dE = 4 alpha (Z alpha)^4 mu^3/(3 pi n^3 m^2) [ln (Z alpha)^-2 - ln k0 + 5/6 - 1/5]: the electron meeting its own
+    light (Bethe's logarithm ln k0, computed by atoms.lamb.bethe_log_1s from hydrogen's own levels: 2.98387, Bethe's
+    2.98413; 5/6 put in) and the screening pairs (-1/5, from the slope at zero of the same screening that runs 1/128
+    to 1/137). Leading order gives 3.3559e-5 eV against the residual 3.3720e-5 eV: 0.48 per cent short."""
+    import math
+    from physics import config
+    from physics.atoms import lamb
+    from physics.atoms import measured as A
+    from physics.modem import lens, screening as SC
+    from physics.particles import measured as M
+    # the screening's slope at zero: Delta alpha = alpha s/(15 pi m^2), so the pairs' share of the bracket is -1/5
+    alpha = config.get("alpha_em")
+    assert abs(lamb.screening_slope(alpha) - 1 / 15) < 1e-8
+    assert abs(lamb.screening_share(alpha) + 0.2) < 1e-6
+    # Bethe's logarithm of 1s from hydrogen's own levels
+    lnk0 = lamb.bethe_log_1s()
+    assert abs(lnk0 - 2.984) < 0.001
+    # the 1s Lamb shift against run 2458's residual (NIST ionization energy minus the lens)
+    m_e, m_p = M.mass("S003").value * 1e6, M.mass("S016").value * 1e6
+    mu = m_e * m_p / (m_e + m_p)
+    residual = lens.seen_binding(mu, math.atanh(alpha)) - A.ionization_energies(0)[1][1].x
+    L = lamb.lamb_shift_s(1, 1, alpha, m_e, mu)
+    assert 0.004 < 1 - L / residual < 0.006            # leading order 0.48 per cent short: the next orders are not in
+    assert abs(lnk0 - 2.98387) < 1e-5
+
+
 def main() -> int:
     for k, t in list(globals().items()):
         if k.startswith("test_"):

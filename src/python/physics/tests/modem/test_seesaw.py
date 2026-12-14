@@ -290,6 +290,26 @@ def test_owed_a_single_chronon_cannot_mirror_light_in_space() -> None:
     assert backs == 0 and throughs > 0
 
 
+def test_a_holons_distance_is_its_velocity_over_the_ticks() -> None:
+    """The holon has a time (the tick) and a velocity (u = (E_e - E_o)/(E_e + E_o)), so it has a distance: u per tick,
+    a fraction of whole counts. One tick swaps the sides, so the next tick moves -u: over a year the holon is back
+    (the swing; at rest on the screen, run 2456). Over the 240: 128 do not swing (equal sides), 60 swing 1/19 a tick
+    (sides 9, 10), 40 swing 1/5 (6, 9: the proton, the electron), 12 swing 1/3 (5, 10). None goes 1 a tick, light's
+    distance: a whole link a tick is not one holon's."""
+    swings = Counter()
+    for a in ROOTS:
+        b = type(a)(int(x) for x in _W @ np.array(a, dtype=np.int64))
+        (e0, o0), (e1, o1) = F.sides(a), F.sides(b)
+        d0, d1 = Fraction(e0 - o0, e0 + o0), Fraction(e1 - o1, e1 + o1)
+        assert d0 + d1 == 0
+        swings[(abs(d0), tuple(sorted((e0, o0))))] += 1
+    F_ = Fraction
+    assert swings == {(F_(0), (3, 3)): 10, (F_(0), (6, 6)): 50, (F_(0), (7, 7)): 60, (F_(0), (10, 10)): 6,
+                      (F_(0), (15, 15)): 2, (F_(1, 19), (9, 10)): 60, (F_(1, 5), (6, 9)): 40, (F_(1, 3), (5, 10)): 12}
+    # no single holon goes a whole link a tick: light's distance 1 a tick is not one holon's (max |u| = 1/3)
+    assert max(abs(k[0]) for k in swings) == F_(1, 3)
+
+
 def main() -> int:
     for k, t in list(globals().items()):
         if k.startswith("test_"):

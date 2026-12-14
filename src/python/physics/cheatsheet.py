@@ -94,6 +94,17 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
         "statistical": None,
         "newton": None,
     },
+    "distance": {
+        "holon": (r"none: the machine keeps no places", T + "modem/test_places.py::test_places_read_the_world_only_through_the_bus"),
+        "waves": None,
+        "projection": (r"ruler $\psi^2=(2\omega)^2$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
+        "screen": (r"a place moves by its summed bit along the tick's link", T + "modem/test_places.py::test_a_proton_is_one_place_and_moves_as_its_root"),
+        "lens": None,
+        "einstein": (r"areal radius $R=\rho\psi^2$, $N^2=1-2M/R$", T + "test_paper.py::test_gravity_clock_ruler_and_schwarzschild_CRY_188"),
+        "quantum": (r"light: half a cube side a step", T + "test_paper.py::test_dictionary_redshift_velocity_heat_walk_bell"),
+        "statistical": None,
+        "newton": (r"$\rho$; the pull $M/\rho^2$", T + "laws/test_laws.py::test_CRY_083_newtons_gravity"),
+    },
     "time": {
         "holon": (r"the tick $W$, $W^{30}=1$: a day of 30 ticks", T + "laws/test_laws.py::test_CRY_080_recurrence_E8_returns_E9_does_not"),
         "waves": (r"clocks of 2, 3, 5; a root's period the lcm of those it lights", T + "modem/test_modem.py::test_period_is_ring_length"),

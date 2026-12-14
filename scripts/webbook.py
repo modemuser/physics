@@ -295,7 +295,39 @@ $body$
     t = re.sub(r'(src=")(?:\./)?figures/([^"]+?)\.pdf"', lambda m: f'{m.group(1)}paper/figures/{m.group(2)}.svg"', t)
     if page == 'book':
         t = apply_chapter_keys(t)
+    t = apply_anchor_aliases(t, page)
     open(f'{SITE}/{out_name}', 'w').write(t)
+
+
+ANCHOR_ALIASES = {
+    'book': [
+        ('the-number-120', 'the-number-beth-120'),
+        ('four-days-and-the-number-120-again', 'four-days-and-the-number-beth-again'),
+        ('how-many-links-and-a-body-as-120-bits', 'how-many-links-and-a-year-of-beth-bits-the-length-of-a-body'),
+        ('why-no-sizes', 'why-counts-give-no-sizes'),
+    ],
+    'article': [
+        ('bits-in-a-wave-out-modulation', 'sec:modulation'),
+        ('a-body-as-120-dots.', 'a-body-as-beth-dots.'),
+    ],
+    'article-illustrated': [
+        ('bits-in-a-wave-out-modulation', 'sec:modulation'),
+        ('a-body-as-120-dots.', 'a-body-as-beth-dots.'),
+    ],
+    'letter': [
+        ('ref-maxwell1854', 'refs'),
+    ],
+}
+
+
+def apply_anchor_aliases(t, page):
+    """Preserve retired live anchors as hidden span aliases right at their current targets."""
+    for old_id, target_id in ANCHOR_ALIASES.get(page, ()):
+        if f'id="{old_id}"' in t:
+            continue
+        pat = re.compile(rf'(<[a-zA-Z0-9]+\b[^>]*?\bid="{re.escape(target_id)}"[^>]*>)')
+        t, _ = pat.subn(lambda m: f'<span id="{old_id}" aria-hidden="true"></span>{m.group(1)}', t, count=1)
+    return t
 
 
 def apply_chapter_keys(t):

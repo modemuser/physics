@@ -13,10 +13,12 @@ import argparse
 import base64
 import glob
 import gzip
+import html
 import json
 import os
 import re
 import sys
+import urllib.request
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -45,15 +47,37 @@ SKIP_EXTS = {
     ".png", ".jpg", ".jpeg", ".gif", ".ico", ".pdf", ".woff", ".woff2",
     ".pyc", ".olean", ".ilean", ".gz", ".zip", ".tar", ".bin", ".ds_store",
 }
+LIVE_PAGES = (
+    "index.html",
+    "note.html",
+    "letter.html",
+    "article.html",
+    "book.html",
+    "questions.html",
+    "how-it-was-made.html",
+    "one-map.html",
+    "crystal.html",
+    "crystal-old.html",
+    "two_stars.html",
+    "sims/run1893/two_stars.html",
+    "paper/index.html",
+    "claims/index.html",
+    "README.md",
+)
+ID_ATTR_ONLY_RE = re.compile(r'\bid\s*=\s*(?:"([^"]+)"|\'([^\']+)\')', re.I)
+CLAIM_HREF_RE = re.compile(r'href\s*=\s*["\']([A-Z]{2,4}-\d+\.html)["\']')
 
 
-def clean_url(u: str) -> str:
-    u = u.rstrip(".,;:)]}>'\"\\")
+def norm_exact_url(u: str) -> str:
     if u.startswith("http://"):
         u = "https://" + u[len("http://"):]
     if u in ("https://physics.misera.org", "https://modemuser.github.io/physics"):
         u += "/"
     return u
+
+
+def clean_url(u: str) -> str:
+    return norm_exact_url(u.rstrip(".,;:)]}>'\"\\"))
 
 
 def is_legacy(u: str) -> bool:
@@ -110,11 +134,7 @@ def scan_files_urls(paths: list[str]) -> set[str]:
     return found
 
 
-def one_map_ids(site_dir: str) -> list[str]:
-    fp = os.path.join(site_dir, "one-map.html")
-    if not os.path.isfile(fp):
-        return []
-    raw = open(fp, encoding="utf-8", errors="replace").read()
+def _one_map_ids_from_raw(raw: str) -> list[str]:
     for m in re.finditer(r"[A-Za-z0-9+/=]{4000,}", raw):
         try:
             data = json.loads(gzip.decompress(base64.b64decode(m.group(0))).decode("utf-8"))
@@ -123,6 +143,41 @@ def one_map_ids(site_dir: str) -> list[str]:
         except Exception:
             continue
     return []
+
+
+def one_map_ids(site_dir: str) -> list[str]:
+    fp = os.path.join(site_dir, "one-map.html")
+    if not os.path.isfile(fp):
+        return []
+    return _one_map_ids_from_raw(open(fp, encoding="utf-8", errors="replace").read())
+
+
+def collect_live_urls(base_url: str) -> set[str]:
+    base = base_url.rstrip("/")
+    out: set[str] = set()
+    for page in LIVE_PAGES:
+        url = f"{base}/{page}"
+        req = urllib.request.Request(url, headers={"User-Agent": "physics-url-harvester/1.0"})
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            raw = resp.read().decode("utf-8", errors="replace")
+        out.add(f"{SITE_BASE_URL}/{page}")
+        if page == "index.html":
+            out.add(f"{SITE_BASE_URL}/")
+        elif page.endswith("/index.html"):
+            out.add(f"{SITE_BASE_URL}/{page[:-len('index.html')]}")
+        if page.endswith((".html", ".htm")):
+            for m in ID_ATTR_ONLY_RE.finditer(raw):
+                aid = html.unescape(m.group(1) or m.group(2) or "")
+                if aid:
+                    out.add(f"{SITE_BASE_URL}/{page}#{aid}")
+            if page == "one-map.html":
+                for rid in _one_map_ids_from_raw(raw):
+                    if not rid.startswith("CRY-NEW-"):
+                        out.add(f"{SITE_BASE_URL}/one-map.html#{rid}")
+            if page == "claims/index.html":
+                for m in CLAIM_HREF_RE.finditer(raw):
+                    out.add(f"{SITE_BASE_URL}/claims/{m.group(1)}")
+    return out
 
 
 def collect_site_urls(root: str, site_dir: str) -> set[str]:
@@ -135,11 +190,18 @@ def collect_site_urls(root: str, site_dir: str) -> set[str]:
             ext = os.path.splitext(fn)[1].lower()
             if ext not in (".html", ".pdf"):
                 continue
-            rel = os.path.relpath(os.path.join(rdir, fn), site_dir).replace(os.sep, "/")
+            fp = os.path.join(rdir, fn)
+            rel = os.path.relpath(fp, site_dir).replace(os.sep, "/")
             out.add(f"{SITE_BASE_URL}/{rel}")
             if fn == "index.html":
                 parent = os.path.dirname(rel)
                 out.add(f"{SITE_BASE_URL}/" if not parent else f"{SITE_BASE_URL}/{parent}/")
+            if ext == ".html" and not rel.startswith("s/") and not (rel.startswith("claims/") and rel != "claims/index.html"):
+                raw = open(fp, encoding="utf-8", errors="replace").read()
+                for m in ID_ATTR_ONLY_RE.finditer(raw):
+                    aid = html.unescape(m.group(1) or m.group(2) or "")
+                    if aid:
+                        out.add(f"{SITE_BASE_URL}/{rel}#{aid}")
 
     if os.path.isfile(os.path.join(site_dir, "book.html")):
         hp = os.path.join(root, "registry", "headlines.json")
@@ -163,10 +225,10 @@ def collect_site_urls(root: str, site_dir: str) -> set[str]:
     return out
 
 
-def merge_urls(urls_path: str, discovered: set[str]) -> dict:
+def merge_urls(urls_path: str, discovered: set[str], replace: bool = False) -> dict:
     existing_urls: set[str] = set()
     existing_legacy: set[str] = set()
-    if os.path.isfile(urls_path):
+    if not replace and os.path.isfile(urls_path):
         try:
             old = json.load(open(urls_path, encoding="utf-8"))
             existing_urls.update(old.get("urls") or [])
@@ -177,7 +239,7 @@ def merge_urls(urls_path: str, discovered: set[str]) -> dict:
     all_urls = set(existing_urls)
     all_legacy = set(existing_legacy)
     for u in list(SEEDED_URLS) + sorted(discovered):
-        cu = clean_url(u)
+        cu = norm_exact_url(u)
         if is_legacy(cu):
             all_legacy.add(cu)
             all_urls.add(to_canonical(cu))
@@ -197,6 +259,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--root", default=ROOT)
     ap.add_argument("--folder", action="append", default=[], help="Extra folder to scan for site URLs (only URLs kept)")
     ap.add_argument("--from-site", default=None, help="Built site directory to harvest pages and anchors from")
+    ap.add_argument("--from-live", default=None, help="Live site base URL to harvest pages and anchors from")
+    ap.add_argument("--replace", action="store_true", help="Re-seed urls.json from discovered URLs instead of merging old entries")
     ap.add_argument("--urls", default=None, help="Output registry/urls.json path")
     ap.add_argument("--dry-run", action="store_true", help="Print counts without writing")
     a = ap.parse_args(argv)
@@ -210,10 +274,12 @@ def main(argv: list[str] | None = None) -> int:
         if not os.path.isdir(fld):
             ap.error(f"folder not found: {fld}")
         discovered |= scan_folder_urls(os.path.abspath(fld))
+    if a.from_live:
+        discovered |= collect_live_urls(a.from_live)
     if os.path.isdir(site_dir):
         discovered |= collect_site_urls(root, site_dir)
 
-    data = merge_urls(urls_path, discovered)
+    data = merge_urls(urls_path, discovered, replace=a.replace)
     if a.dry_run:
         print(f"harvest_urls (dry-run): {len(data['urls'])} canonical, {len(data['legacy_redirects'])} legacy")
         return 0

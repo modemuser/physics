@@ -33,6 +33,15 @@ def test_checker_passes_and_catches_removals() -> None:
             "<html><body><span id='ch:the-two-counts'></span><h2 id='ch:two-counts'>Counts</h2>"
             "<h3 id='bell'>Bell</h3></body></html>",
         )
+        _write(
+            os.path.join(site, "article.html"),
+            "<html><body><span id='a-body-as-120-dots.' aria-hidden='true'></span>"
+            "<span id='a-body-as-beth-dots.'>Dots</span></body></html>",
+        )
+        _write(
+            os.path.join(site, "note.html"),
+            "<html><body><h2 id='one-distinction.'>One distinction</h2></body></html>",
+        )
         _write(os.path.join(site, "claims", "CRY-2094.html"), "<html><body>CRY-2094</body></html>")
         _write(
             os.path.join(site, "claims", "CRY-NEW-1.html"),
@@ -45,7 +54,13 @@ def test_checker_passes_and_catches_removals() -> None:
 
         urls_path = os.path.join(td, "urls.json")
         redirects_path = os.path.join(td, "redirects.json")
-        _write(redirects_path, json.dumps({"/old-bell.html": "/book.html#bell"}))
+        _write(
+            redirects_path,
+            json.dumps({
+                "/old-bell.html": "/book.html#bell",
+                "/index.html#one-distinction.": "/note.html#one-distinction.",
+            }),
+        )
         _write(
             urls_path,
             json.dumps({
@@ -56,6 +71,9 @@ def test_checker_passes_and_catches_removals() -> None:
                     "https://physics.misera.org/book.html#bell",
                     "https://physics.misera.org/book.html#ch:two-counts",
                     "https://physics.misera.org/book.html#ch:the-two-counts",
+                    "https://physics.misera.org/article.html#a-body-as-120-dots.",
+                    "https://physics.misera.org/index.html#one-distinction.",
+                    "https://physics.misera.org/#one-distinction.",
                     "https://physics.misera.org/s/bell.html",
                     "https://physics.misera.org/old-bell.html",
                 ],
@@ -67,7 +85,7 @@ def test_checker_passes_and_catches_removals() -> None:
         )
 
         total, fails = CU.run_check(site, urls_path, redirects_path)
-        assert total == 10 and not fails, fails
+        assert total == 13 and not fails, fails
 
         # Removing an anchor must fail
         _write(os.path.join(site, "book.html"), "<html><body><h2 id='ch:two-counts'>Counts</h2></body></html>")
@@ -104,6 +122,14 @@ def test_harvest_extracts_only_urls() -> None:
         data = json.loads(raw)
         assert "https://physics.misera.org/claims/CRY-2094.html" in data["urls"]
         assert "https://modemuser.github.io/physics/book.html#bell" in data["legacy_redirects"]
+
+        # Exact site/live URLs preserve trailing periods in anchors (e.g., #a-body-as-120-dots.)
+        site = os.path.join(td, "site")
+        _write(os.path.join(site, "article.html"), "<html><body><span id='a-body-as-120-dots.'></span></body></html>")
+        collected = HU.collect_site_urls(td, site)
+        assert "https://physics.misera.org/article.html#a-body-as-120-dots." in collected, collected
+        merged = HU.merge_urls(urls_path, collected, replace=True)
+        assert "https://physics.misera.org/article.html#a-body-as-120-dots." in merged["urls"]
 
 
 def test_placeholders_resolve() -> None:

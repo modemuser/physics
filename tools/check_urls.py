@@ -78,10 +78,26 @@ def parse_one_map_ids(raw: str) -> set[str]:
 class UrlChecker:
     def __init__(self, site_dir: str, redirects: dict[str, str]) -> None:
         self.site_dir = os.path.abspath(site_dir)
-        self.redirects = {self._norm_key(k): v for k, v in redirects.items()}
+        self.path_redirects: dict[str, str] = {}
+        self.anchor_redirects: dict[tuple[str, str], str] = {}
+        for k, v in redirects.items():
+            kp, ka = split_url(k)
+            if ka is not None:
+                self.anchor_redirects[(self._norm_page_key(kp), ka)] = v
+            else:
+                self.path_redirects[kp] = v
+        self.redirects = self.path_redirects
         self._html_cache: dict[str, str] = {}
         self._ids_cache: dict[str, set[str]] = {}
         self._map_ids_cache: dict[str, set[str]] = {}
+
+    @staticmethod
+    def _norm_page_key(p: str) -> str:
+        if p == "/":
+            return "/index.html"
+        if p.endswith("/"):
+            return p + "index.html"
+        return p
 
     @staticmethod
     def _norm_key(p: str) -> str:
@@ -128,8 +144,17 @@ class UrlChecker:
                 return f"redirect loop at {rel_path}"
             visited.add(state)
 
-            if rel_path in self.redirects:
-                target = self.redirects[rel_path]
+            if anchor is not None and (self._norm_page_key(rel_path), anchor) in self.anchor_redirects:
+                target = self.anchor_redirects[(self._norm_page_key(rel_path), anchor)]
+                t_path, t_anchor = split_url(target)
+                if not t_path.startswith("/"):
+                    t_path = posixpath.normpath(posixpath.join(posixpath.dirname(rel_path), t_path))
+                rel_path = t_path
+                anchor = t_anchor
+                continue
+
+            if rel_path in self.path_redirects:
+                target = self.path_redirects[rel_path]
                 t_path, t_anchor = split_url(target)
                 if not t_path.startswith("/"):
                     t_path = posixpath.normpath(posixpath.join(posixpath.dirname(rel_path), t_path))

@@ -131,6 +131,8 @@ def mask_allowlisted(rel, txt):
     # 0. Anchors that pandoc makes from a heading's English words ("the one rule as a process"): words, not names
     if rel.endswith(".html"):
         txt = re.sub(r'(?:\bid="|href="#)[a-z0-9-]+"', lambda m: " " * len(m.group(0)), txt)
+    if rel == "registry/urls.json":
+        txt = re.sub(r'\.html#[a-z0-9-]+"', lambda m: " " * len(m.group(0)), txt)
     # 1. Physics/math phrases allowed anywhere
     txt = ALLOW_PHRASES_RE.sub(lambda m: " " * len(m.group(0)), txt)
     # 2. Bibliographic authors in spine/refs.json and rendered bibliographies

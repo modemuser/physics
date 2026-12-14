@@ -199,6 +199,78 @@ def test_a_meeting_is_a_point_in_a_tetrahedron_of_four_corners() -> None:
     assert own == Counter({0: 17008, -16: 496, 16: 448, 96: 264, -96: 240, -32: 36, 32: 20})
 
 
+def test_a_body_is_two_lights_back_to_back() -> None:
+    """Holds, proven symbolically. Let a chronon's even side go along x and its odd side along y (directions on the
+    links, sum x = sum y = 1). Its mass is m2(E_e x + E_o y) = E_e^2 m2(x) + E_o^2 m2(y) + 2 E_e E_o B(x, y). For the
+    mass to be the seesaw's, a multiple of E_e E_o whatever the sides, x and y must be null (lights); for the body to be
+    at rest when its sides are equal, x + y = (1/2)(1, 1, 1, 1), that is y = P x. Then m2 = 3 E_e E_o. A body is two
+    lights back to back on an axis x; the corners e_j and the opposite corners P e_j are such axes."""
+    import sympy as sp
+    from physics.modem import links as L
+    Ee, Eo = sp.symbols("E_e E_o")
+    x, y = sp.symbols("x0:4"), sp.symbols("y0:4")
+
+    def B(u, v):
+        return sum(u) * sum(v) - sum(a * b for a, b in zip(u, v))
+    c = [Ee * a + Eo * b for a, b in zip(x, y)]
+    poly = sp.Poly(sp.expand(B(c, c)), Ee, Eo)
+    assert sp.expand(poly.coeff_monomial(Ee ** 2) - B(x, x)) == 0
+    assert sp.expand(poly.coeff_monomial(Eo ** 2) - B(y, y)) == 0
+    assert sp.expand(poly.coeff_monomial(Ee * Eo) - 2 * B(x, y)) == 0
+    Px = [sp.Rational(1, 2) * sum(x) - xi for xi in x]                    # links.parity, symbolically
+    rest = [sp.Rational(1, 2) - xi for xi in x]                           # x + y = (1/2)(1,1,1,1) with sum x = 1
+    on_unit = {x[3]: 1 - x[0] - x[1] - x[2]}
+    assert all(sp.simplify((r - q).subs(on_unit)) == 0 for r, q in zip(rest, Px))
+    cross = sp.expand((2 * B(x, rest)).subs(on_unit))
+    assert sp.simplify(cross - (3 - 2 * B(x, x).subs(on_unit))) == 0      # = 3 for a null x
+    for j in range(4):
+        d = L.heading(j)
+        assert B(d, d) == 0 and 2 * B(d, L.parity(d)) == 3
+
+
+def test_the_seesaw_is_the_particles_quantum_numbers() -> None:
+    """Holds, for every root. A chronon's seesaw depends only on its name: momentum p = E_even - E_odd = -12 Y T3
+    (hypercharge times weak isospin; only the doublets Q, L, X move), and energy, for every particle in a fundamental
+    of colour and weak isospin or a singlet, E = 12 - 6 Y^2 + 2 C2(SU3) + 6 C2(SU2) (C2 = 4/3 for a colour triplet,
+    3/4 for a weak doublet): e 6, u 12, ring 12, d 14, L 15, X 15, Q 19. The gauge bosons lie above it: the gluon has
+    E = 20 (the formula 18), the W 30 (the formula 24). Mass m^2 = E^2 - p^2: e 36, u 144, d 196, L 216, X 200, Q 360,
+    gluon 400, W 900."""
+    from physics import particles as P
+    colour = {"u": 4, "u^c": 4, "d": 4, "d^c": 4, "Q": 4, "Qbar": 4, "X": 4, "gluon": 9}      # 3 C2(SU3)
+    weak = {"Q": 3, "Qbar": 3, "L": 3, "Lbar": 3, "X": 3, "W": 8}                            # 4 C2(SU2)
+    above = Counter()
+    for a in ROOTS:
+        p = P.particle(a)
+        ev, od = F.sides(a)
+        assert ev - od == -12 * p.Y * p.T3
+        formula = 12 - 6 * p.Y ** 2 + Fraction(2 * colour.get(p.name, 0), 3) + Fraction(6 * weak.get(p.name, 0), 4)
+        if p.name in ("gluon", "W"):
+            above[(p.name, ev + od, formula)] += 1
+        else:
+            assert ev + od == formula
+    assert above == Counter({("gluon", 20, 18): 6, ("W", 30, 24): 2})
+
+
+def test_owed_a_single_chronon_cannot_mirror_light_in_space() -> None:
+    """Owed (Einstein's box in space). A body is two lights back to back on an axis (x, P x); a light on x. A
+    reflection in space keeps the energy on x and on P x: the body's even side must take the light's whole energy and
+    the reflected light come out of its odd side. Over every ordered pair of roots no hand-over does it (sampled here);
+    only pass-throughs keep the totals. A mirror needs more energy than one chronon holds: the box needs a body of many
+    chronons."""
+    E = {a: sum(F.sides(a)) for a in ROOTS}
+    backs = throughs = 0
+    for a in ROOTS[::3]:
+        for b in ROOTS[::2]:
+            if b in (a, -a):
+                continue
+            X, Y = E[a] + F.sides(b)[0], F.sides(b)[1]
+            for h, a2, b2 in F.hand_overs(a, b):
+                e2, o2 = F.sides(b2)
+                backs += e2 == X and E[a2] + o2 == Y
+                throughs += E[a2] + e2 == X and o2 == Y
+    assert backs == 0 and throughs > 0
+
+
 def main() -> int:
     for k, t in list(globals().items()):
         if k.startswith("test_"):

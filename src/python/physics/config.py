@@ -273,6 +273,14 @@ def _make_defaults() -> dict[str, Setting]:
             to_find="the quark-lepton vertex on the roots and its rate (CRY-460, CRY-NEW-216)",
         ),
         Setting(
+            name="textbook_law_groups",
+            value="the constants in each law's dimensionless groups, as the textbooks write the law",
+            meaning="Which of hbar, G, k_B (c = 1) each named law carries, with which exponents and coefficient (run 2545)",
+            kind="borrowed",
+            used_by=("cube.LAWS",),
+            to_find="each law's groups from the package's own derivation of the law",
+        ),
+        Setting(
             name="label_reading",
             value="A",
             meaning="Root labelling reading: 'A' only (physics.particles, the tick's frame); the old labels' 'B' is removed",

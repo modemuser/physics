@@ -72,3 +72,14 @@ def weak_inv_temperature(u: float) -> float:
 def weak_tolman(t_inf: float, M: float, rho: float) -> float:
     """Weak-field Tolman temperature T = T_inf (1 + M/rho) + O(M^2)."""
     return float(t_inf) * (1.0 + float(M) / float(rho))
+
+
+def pair_temp_ratio(a: Sequence[int], b: Sequence[int]) -> Fraction:
+    """Two holons keep one pair of sides, the sums: the ratio (E_o^a + E_o^b)/(E_e^a + E_e^b), the mediant of theirs."""
+    (ea, oa), (eb, ob) = F.sides(Root(a)), F.sides(Root(b))
+    return Fraction(oa + ob, ea + eb)
+
+
+def pair_inv_temperature(a: Sequence[int], b: Sequence[int]) -> float:
+    """1/T = ln((E_o^a + E_o^b)/(E_e^a + E_e^b)) of two holons."""
+    return math.log(float(pair_temp_ratio(a, b)))

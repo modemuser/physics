@@ -57,7 +57,7 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
     },
     "time": {
         "holon": (r"the tick $W$, $W^{30}=1$: a day of 30 ticks", T + "laws/test_laws.py::test_CRY_080_recurrence_E8_returns_E9_does_not"),
-        "holons": None,
+        "holons": (r"shared clock: back after $\mathrm{lcm}(n_a,n_b)\mid30$ ticks; bonded $a+b$ divides it", T + "modem/test_modem.py::test_CRY_NEW_322_time_of_two_holons"),
         "waves": (r"clocks of 2, 3, 5; a root's period the lcm of those it lights", T + "modem/test_modem.py::test_period_is_ring_length"),
         "projection": (r"$N=\alpha/\omega=e^{-2\varphi}$, $\psi^2=(2\omega)^2$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
         "screen": (r"tick $t$ onto link $\ell(t)$", F + "modem.links.link"),
@@ -69,7 +69,7 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
     },
     "distance": {
         "holon": (r"none: the machine keeps no places", T + "modem/test_places.py::test_places_read_the_world_only_through_the_bus"),
-        "holons": None,
+        "holons": (r"separation drifts as $a-b$: a year moves $(f_a-f_b)(1,1,1,1)$, along time", T + "modem/test_places.py::test_CRY_NEW_323_distance_of_two_holons"),
         "waves": None,
         "projection": (r"ruler $\psi^2=(2\omega)^2$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
         "screen": (r"a place moves by its summed bit along the tick's link", T + "modem/test_places.py::test_a_proton_is_one_place_and_moves_as_its_root"),
@@ -172,7 +172,7 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
     },
     "entropy": {
         "holon": (r"$W=\binom{B}{Q}$ ways to place $Q$ bits in $B$ ticks", T + "test_paper.py::test_dictionary_redshift_velocity_heat_walk_bell"),
-        "holons": None,
+        "holons": (r"$S=E\,h(E_e/E)\ge S_a+S_b$, equal iff one $T$; ways $\binom{30}{Q_a}\binom{30}{Q_b}$", T + "thermo/test_entropy.py::test_CRY_NEW_321_entropy_of_two_holons"),
         "waves": (r"$h(\tfrac{1+u}{2})$ (max $\ln 2$ at $fs_2=0$); clock $-\sum\tfrac{b_d}{2}\log_2\tfrac{b_d}{2}$ (0 on 28 pure)",
                   T + "thermo/test_entropy.py::test_CRY_NEW_262_entropy_in_the_waves_and_lens"),
         "projection": (r"largest at $\alpha=\omega$", T + "test_paper.py::test_dictionary_redshift_velocity_heat_walk_bell"),
@@ -188,7 +188,7 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
     "temperature": {
         "holon": (r"$1/T=\ln(E_o/E_e)$ (0 on 128 at rest); tick $\ln(E_0/Q)$ (E8: $\ln\tfrac{21}{19}$)",
                   T + "thermo/test_temperature.py::test_CRY_NEW_260_temperature_in_the_holon_and_waves"),
-        "holons": None,
+        "holons": (r"summed sides: $1/T=\ln\frac{E_o^a+E_o^b}{E_e^a+E_e^b}$, the mediant; kept by recoil", T + "thermo/test_temperature.py::test_CRY_NEW_320_temperature_of_two_holons"),
         "waves": (r"$1/T=\ln\frac{15E-fs_2}{15E+fs_2}$ (steady $\times$ two)",
                   T + "thermo/test_temperature.py::test_CRY_NEW_260_temperature_in_the_holon_and_waves"),
         "projection": (r"$1/T=\ln(\alpha/\omega)=-2\varphi$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),

@@ -135,6 +135,38 @@ def test_CRY_NEW_270_temperature_newtonian() -> None:
     assert abs(t_exact - Temp.weak_tolman(3.0, float(M_f), float(rho_f))) < 1e-7
 
 
+def test_CRY_NEW_320_temperature_of_two_holons() -> None:
+    """Holds. Two holons keep one pair of sides, the sums (E_e^a + E_e^b, E_o^a + E_o^b), so the pair has one
+    temperature 1/T = ln((E_o^a + E_o^b)/(E_e^a + E_e^b)): the mediant of the two ratios, so it lies between the two
+    holons' temperatures, equal to both when theirs are equal, and 1/T = 0 for a pair of opposites. A recoil keeps both
+    column sums, so it keeps the pair's temperature (every recoil of the sample)."""
+    S = ROOTS[::4]
+    equal = recoils = 0
+    for a in S:
+        for b in S:
+            ra, rb = Temp.seesaw_temp_ratio(a), Temp.seesaw_temp_ratio(b)
+            rp = Temp.pair_temp_ratio(a, b)
+            ea, eb = F.sides(a), F.sides(b)
+            assert rp == Fraction(ea[1] + eb[1], ea[0] + eb[0])
+            assert min(ra, rb) <= rp <= max(ra, rb)
+            assert abs(Temp.pair_inv_temperature(a, b) - math.log(float(rp))) < 1e-14
+            if ra == rb:
+                assert rp == ra
+                equal += 1
+            elif ra != rb:
+                assert min(ra, rb) < rp < max(ra, rb)
+            if b == -a:
+                assert Temp.pair_inv_temperature(a, b) == Temp.seesaw_inv_temperature(a)
+            if b in (a, -a):
+                continue
+            for _, a2, b2 in F.recoils(a, b):
+                assert Temp.pair_temp_ratio(a2, b2) == rp
+                recoils += 1
+    assert equal > 0 and recoils > 0
+
+
+
+
 def main() -> int:
     for k, t in list(globals().items()):
         if k.startswith("test_"):

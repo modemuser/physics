@@ -7,7 +7,7 @@ from typing import Sequence
 
 from physics import observer
 from physics.e8 import Root
-from physics.machine import tick
+from physics.machine import reflect as F, tick
 from physics.modem import modulation as M
 from physics.thermo import information
 
@@ -48,3 +48,20 @@ def lens_entropy_slope(y: float) -> float:
 def weak_binary_entropy(u: float) -> float:
     """Weak-field binary entropy h((1 + u)/2) = ln 2 - u^2 / 2 + O(u^4) in nats."""
     return math.log(2.0) - 0.5 * (float(u) ** 2)
+
+
+def pair_side_entropy(a: Sequence[int], b: Sequence[int]) -> float:
+    """The seesaw entropy of two holons on their summed sides: E h(E_e/E) with E = E_a + E_b, in nats."""
+    (ea, oa), (eb, ob) = F.sides(Root(a)), F.sides(Root(b))
+    e = ea + oa + eb + ob
+    return e * float(information.binary_entropy((ea + eb) / e, "nat"))
+
+
+def pair_mixing_entropy(a: Sequence[int], b: Sequence[int]) -> float:
+    """What joining two holons gains over keeping them apart: S(a+b sides) - S(a) - S(b); zero at one temperature."""
+    return pair_side_entropy(a, b) - pair_side_entropy(a, a) / 2 - pair_side_entropy(b, b) / 2
+
+
+def pair_ways(a: Sequence[int], b: Sequence[int]) -> int:
+    """The ways two independent days can place their bits: C(30, Q_a) C(30, Q_b)."""
+    return math.comb(tick.DAY, tick.counts(Root(a))[1]) * math.comb(tick.DAY, tick.counts(Root(b))[1])

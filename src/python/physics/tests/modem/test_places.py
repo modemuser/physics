@@ -8,7 +8,7 @@ from collections import Counter
 
 from physics import particles as P
 from physics.e8 import Root
-from physics.machine import world
+from physics.machine import tick, world
 from physics.machine.loop import YEAR
 from physics.modem import durations as D, places as PL
 from physics.nuclei import seesaws as S
@@ -195,6 +195,32 @@ def test_a_reflection_parts_two_places() -> None:
 def tick_root(v, w):
     """W v: the summed root after one tick (the tick is linear)."""
     return w.W @ np.array(v)
+
+
+def test_CRY_NEW_323_distance_of_two_holons() -> None:
+    """Holds. Two places apart drift only by the difference of their roots: after a year (120 ticks) the separation
+    has moved (f_a - f_b)(1, 1, 1, 1), f the day sum, along time only, as the modem's durations say (pair_drift). The
+    pair keeps its distance exactly when f_a = f_b."""
+    from physics.e8 import ROOTS
+    S = [Root(r) for r in ROOTS][::10]
+    kept = drift = 0
+    for a in S:
+        for b in S:
+            if a == b:
+                continue
+            m = PL.Places()
+            m.add([a], at=(0, 0, 0, 0), tag="a")
+            m.add([b], at=(1000, 0, 0, 0), tag="b")
+            s0 = m.separation(0, 1)
+            m.step(D.PERIOD)
+            move = tuple(x - y for x, y in zip(m.separation(0, 1), s0))
+            f = tick.day_sum(a) - tick.day_sum(b)
+            assert move == (f,) * 4 == tuple(D.pair_drift(a, b))
+            if f == 0:
+                kept += 1
+            else:
+                drift += 1
+    assert kept > 0 and drift > 0
 
 
 def main() -> int:

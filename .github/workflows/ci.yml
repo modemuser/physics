@@ -389,7 +389,7 @@ jobs:
 
   site:
     needs: [gates, papers]
-    if: needs.gates.outputs.full == 'true' && github.event_name != 'schedule'
+    if: startsWith(github.ref, 'refs/tags/v') || (needs.gates.outputs.full == 'true' && github.event_name != 'schedule')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -410,8 +410,13 @@ jobs:
           path: paper
       - name: Install Python dependencies
         run: python3 -m pip install -r requirements.txt
+      - name: Record release status snapshot
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: python3 tools/build_status.py --record-release --version "${GITHUB_REF_NAME}"
       - name: Build the site with tools/build_site.sh (the generators write into site/, then the assets are copied)
         run: tools/build_site.sh
+      - name: Verify generated site data matches physics package and registry
+        run: python3 tools/test_site_data.py
       - name: Forbidden words in what is published (site/ included)
         run: python3 tools/check_forbidden.py
       - uses: actions/upload-pages-artifact@v3

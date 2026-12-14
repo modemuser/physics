@@ -171,7 +171,7 @@ def build_index(root: str, site_dir: str) -> None:
   <div class="kpi"><div class="label">Spine sections</div><div class="val">{counts['sections']}</div><div class="sub">{counts['established']} established targets ({counts['est_filled']} filled, {counts['est_part']} part)</div></div>
 </section>
 
-<section class="doors" aria-label="Five doors">
+<section class="doors doors-five" aria-label="Five doors">
   <article class="door">
     <h2>1. Read</h2>
     <p>One line of argument at four lengths — note, letter, article, and book — built directly from the LaTeX sources with clickable record marks.</p>

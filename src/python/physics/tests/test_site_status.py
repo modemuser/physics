@@ -4,7 +4,7 @@ from __future__ import annotations
 import importlib.util
 import pathlib
 import statistics
-from typing import Any
+from typing import Any, cast
 
 from physics.atoms import measured as AM, valence as AV
 from physics.atoms.field import hartree_fock as HF
@@ -40,6 +40,9 @@ def test_iaea_status_matches_package() -> None:
 
 
 def test_nist_status_matches_package() -> None:
+    import math
+    from physics import config
+    from physics.modem import lens
     bs: Any = _load_status_builder()
     nist: dict[str, Any] = bs.build_nist_data(str(ROOT), include_hf=False)
     ie = AM.ionization_energies(0)
@@ -52,6 +55,12 @@ def test_nist_status_matches_package() -> None:
     )
     assert nist["config_exact_count"] == exact
     assert abs(float(HF.first_ionization(1)) - 13.60569312285) < 1e-6
+    alpha = float(config.get("alpha_em"))
+    b1_lens = lens.seen_binding(1.0, math.atanh(lens.level_speed(1, 0.5, alpha)))
+    for row in nist["hydrogen_shells"]:
+        n = int(row["n"])
+        expected = lens.seen_binding(1.0, math.atanh(lens.level_speed(n, n - 0.5, alpha))) / b1_lens
+        assert abs(float(row["package_ratio"]) - expected) < 1e-12
 
 
 def test_pdg_and_open_problems_match_registry() -> None:
@@ -63,13 +72,16 @@ def test_pdg_and_open_problems_match_registry() -> None:
     op: dict[str, Any] = bs.build_open_problems_data(str(ROOT))
     assert int(op["open_debts_count"]) > 0
     assert len(op["sections"]) > 0
-    headlines = json.loads((ROOT / "registry" / "headlines.json").read_text(encoding="utf-8"))
+    headlines = cast(list[dict[str, Any]], json.loads((ROOT / "registry" / "headlines.json").read_text(encoding="utf-8")))
     cited: set[str] = set()
     for h in headlines:
         for k in ("records", "putins", "names"):
-            cited.update(h.get(k) or [])
-        for p in h.get("parts") or []:
-            cited.update(p.get("records") or [])
+            vals = cast(list[str], h.get(k) or [])
+            cited.update(vals)
+        parts = cast(list[dict[str, Any]], h.get("parts") or [])
+        for p in parts:
+            p_recs = cast(list[str], p.get("records") or [])
+            cited.update(p_recs)
     allowed = {"hollow", "undecided", "not_evaded", "broken"}
     bad_re = re.compile(r"\btower\b|\bNOR\b|\bgate\b|ones and noughts", re.I)
     for sec in op["sections"]:

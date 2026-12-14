@@ -57,8 +57,24 @@ STATUS_LABEL = {
     "settled": "settled",
 }
 CSS = """\
-:root { --ink: #1d1d1f; --mute: #5f6368; --rule: #dcdcdc; --bg: #fdfdfb; --code: #f3f3ef; --link: #1a4f8b;
-  --warn: #9a3412; --warnbg: #fff4ec; --ok: #166534; }
+:root { --ink: #1c1b19; --mute: #6b675f; --rule: #dcd8cf; --bg: #fbfaf7; --panel: #f3f0e9;
+  --code: #f0ede5; --link: #8f4f12; --warn: #9a3412; --warnbg: #fff4ec; --ok: #166534;
+  --okbg: #dcfce7; --comp: #1e3a8a; --compbg: #e0ecff; --put: #6b21a8; --putbg: #f3e8ff;
+  --statbg: #ececec; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #e8e6e1; --mute: #9a968d; --rule: #33333b; --bg: #16161a; --panel: #1e1e24;
+    --code: #23232b; --link: #e6ad72; --warn: #f0946d; --warnbg: #2a1d17; --ok: #6ee7b7;
+    --okbg: #142a1f; --comp: #93c5fd; --compbg: #172554; --put: #d8b4fe; --putbg: #2e1065;
+    --statbg: #2a2a33;
+  }
+}
+:root[data-theme="dark"] {
+  --ink: #e8e6e1; --mute: #9a968d; --rule: #33333b; --bg: #16161a; --panel: #1e1e24;
+  --code: #23232b; --link: #e6ad72; --warn: #f0946d; --warnbg: #2a1d17; --ok: #6ee7b7;
+  --okbg: #142a1f; --comp: #93c5fd; --compbg: #172554; --put: #d8b4fe; --putbg: #2e1065;
+  --statbg: #2a2a33;
+}
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink);
   font: 16px/1.55 Georgia, "Times New Roman", serif; }
@@ -66,9 +82,11 @@ main { max-width: 52rem; margin: 0 auto; padding: 0 1.2rem 4rem; }
 a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; }
 nav.top { border-bottom: 1px solid var(--rule); font: 14px/1.4 system-ui, sans-serif; padding: .6rem 1.2rem;
-  background: #f6f6f2; }
-nav.top a { margin-right: 1.1rem; }
-nav.top .here { color: var(--mute); float: right; }
+  background: var(--panel); display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.1rem; }
+nav.top .here { color: var(--mute); margin-left: auto; }
+nav.top .wbtheme { font: 12px/1 system-ui, sans-serif; color: var(--mute); background: var(--bg);
+  border: 1px solid var(--rule); border-radius: 6px; padding: 4px 9px; cursor: pointer; }
+nav.top .wbtheme:hover { color: var(--ink); border-color: var(--mute); }
 h1 { font-size: 1.35rem; line-height: 1.35; margin: 1.4rem 0 .6rem; font-weight: normal; }
 h1 .id { font: bold 1.1rem system-ui, sans-serif; display: block; color: var(--mute); margin-bottom: .2rem; }
 h2 { font: 600 1.02rem system-ui, sans-serif; margin: 2rem 0 .5rem; padding-bottom: .2rem;
@@ -79,13 +97,14 @@ dl.facts { display: grid; grid-template-columns: 9rem 1fr; gap: .25rem 1rem; mar
 dl.facts dt { color: var(--mute); }
 dl.facts dd { margin: 0; }
 .status { font: 600 13px system-ui, sans-serif; padding: .05rem .45rem; border-radius: .25rem;
-  background: #ececec; white-space: nowrap; }
-.s-proven { background: #dcfce7; color: var(--ok); }
-.s-computed { background: #e0ecff; color: #1e3a8a; }
+  background: var(--statbg); white-space: nowrap; }
+.s-proven { background: var(--okbg); color: var(--ok); }
+.s-computed { background: var(--compbg); color: var(--comp); }
 .s-open, .s-failed, .s-withdrawn { background: var(--warnbg); color: var(--warn); }
-.s-put-in, .s-adopted { background: #f3e8ff; color: #6b21a8; }
-p.notshown { border-left: 3px solid var(--rule); padding-left: .8rem; color: #333; }
+.s-put-in, .s-adopted { background: var(--putbg); color: var(--put); }
+p.notshown { border-left: 3px solid var(--rule); padding-left: .8rem; color: var(--ink); }
 .warn { background: var(--warnbg); border-left: 3px solid var(--warn); padding: .5rem .8rem; margin: 1rem 0; }
+.cite-box { background: var(--panel); border-left: 3px solid var(--link); padding: .5rem .8rem; margin: 1rem 0; }
 ul.plain { padding-left: 1.1rem; }
 ul.plain li { margin: .25rem 0; }
 code, pre { font: 13px/1.45 ui-monospace, Menlo, Consolas, monospace; }
@@ -94,7 +113,7 @@ pre { background: var(--code); padding: .6rem .8rem; overflow-x: auto; border-ra
 .mute { color: var(--mute); }
 .flag { color: var(--warn); font: 600 13px system-ui, sans-serif; }
 table.idx { border-collapse: collapse; width: 100%; font: 14px/1.4 system-ui, sans-serif; }
-table.idx td { border-top: 1px solid #eee; padding: .25rem .5rem .25rem 0; vertical-align: top; }
+table.idx td { border-top: 1px solid var(--rule); padding: .25rem .5rem .25rem 0; vertical-align: top; }
 table.idx td.id { white-space: nowrap; width: 6.5rem; }
 table.idx td.st { white-space: nowrap; width: 8rem; }
 footer { margin-top: 3rem; color: var(--mute); font: 13px system-ui, sans-serif; }
@@ -514,13 +533,26 @@ class Pages:
                 "<a href='../status/index.html'>Status</a>"
                 "<a href='../one-map.html'>Map</a>"
                 "<a href='index.html'>All claims</a>"
-                f"<span class='here'>{here}</span></nav>")
+                f"<span class='here'>{here}</span>"
+                "<button class='wbtheme' id='wbtheme' type='button' title='switch between the light and the dark theme'></button>"
+                "</nav>")
 
     def page(self, title, here, body):
+        init_js = _SC.theme_init_script() if _SC is not None else (
+            "<script>try{var t=localStorage.getItem('eu-theme');"
+            "if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>"
+        )
+        toggle_js = _SC.theme_toggle_script() if _SC is not None else (
+            "<script>(function(){var b=document.getElementById('wbtheme'),r=document.documentElement;if(!b)return;"
+            "function now(){return r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}"
+            "function say(){b.textContent=now()==='dark'?'\\u2600 light':'\\u263E dark';}"
+            "b.onclick=function(){var t=now()==='dark'?'light':'dark';r.setAttribute('data-theme',t);"
+            "try{localStorage.setItem('eu-theme',t);}catch(e){}say();};say();})();</script>"
+        )
         return ("<!DOCTYPE html>\n<html lang='en'><head><meta charset='utf-8'>"
                 "<meta name='viewport' content='width=device-width, initial-scale=1'>"
-                f"<title>{html.escape(title)}</title><link rel='stylesheet' href='claims.css'></head><body>"
-                f"{self.header(here)}<main>{body}</main></body></html>\n")
+                f"<title>{html.escape(title)}</title>{init_js}<link rel='stylesheet' href='claims.css'></head><body>"
+                f"{self.header(here)}<main>{body}</main>{toggle_js}</body></html>\n")
 
     def section_html(self, s):
         if not s["key"]:
@@ -694,7 +726,7 @@ class Pages:
                 b.append("<h3>Seen by</h3><ul class='plain'>" + "".join(f"<li>{self.rec_link(x)}</li>" for x in d["seen_by"]) + "</ul>")
             if d["corrects"]:
                 b.append("<h3>It corrects</h3><ul class='plain'>" + "".join(f"<li>{self.rec_link(x)}</li>" for x in d["corrects"]) + "</ul>")
-        b.append("<div class='warn' style='background:#f6f6f2;border-left-color:#1a4f8b'>"
+        b.append("<div class='cite-box'>"
                  "<b>Cite as:</b> <code>" + html.escape(d["claim_page"]) + "</code>"
                  f" · version <code>{html.escape(self.version)}</code>"
                  f" · <a href='{self.repo}/releases'>release archive</a>"

@@ -146,6 +146,20 @@ pre {
   gap: 1rem;
   margin: 1.2rem 0 2rem;
 }
+.doors-five {
+  grid-template-columns: 1fr;
+}
+@media (min-width: 46rem) {
+  .doors-five {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .doors-five > .door:nth-child(-n+3) {
+    grid-column: span 2;
+  }
+  .doors-five > .door:nth-child(n+4) {
+    grid-column: span 3;
+  }
+}
 .door {
   display: flex;
   flex-direction: column;

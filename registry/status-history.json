@@ -1,6 +1,6 @@
 [
   {
-    "version": "v0.1-433-g9103ebc9",
+    "version": "v0.1",
     "date": "2026-12-14",
     "charts": {
       "iaea": {
@@ -13,7 +13,7 @@
         "coverage": 0.16666666666666666,
         "covered_count": 18,
         "measured_count": 108,
-        "median_rel_err": 0.3282836763707243,
+        "median_rel_err": 0.06172040423952717,
         "config_match_rate": 0.8148148148148148
       },
       "pdg": {

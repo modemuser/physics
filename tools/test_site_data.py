@@ -5,6 +5,7 @@ from __future__ import annotations
 import collections
 import glob
 import json
+import math
 import os
 import re
 import statistics
@@ -18,6 +19,7 @@ sys.path.insert(0, os.path.join(ROOT, "src", "python"))
 from physics import cheatsheet as C, config  # noqa: E402
 from physics.atoms import measured as AM, valence as AV  # noqa: E402
 from physics.atoms.field import hartree_fock as HF  # noqa: E402
+from physics.modem import lens  # noqa: E402
 from physics.nuclei import chart as NC, measured as NM  # noqa: E402
 from site_common import SITE_SUBTITLE, SITE_TITLE  # noqa: E402
 
@@ -33,6 +35,10 @@ def check_sheets(site_dir: str) -> None:
     assert data["tables"]["concepts"]["rows"] == len(C.ROWS)
     assert data["tables"]["things"]["rows"] == len(C.THINGS)
     assert data["tables"]["constants"]["rows"] == len(C.CONSTANTS)
+    assert os.path.isfile(os.path.join(site_dir, "sheets", "pdg.html"))
+    nist_html_path = os.path.join(site_dir, "sheets", "nist.html")
+    if os.path.isfile(nist_html_path):
+        assert 'href="pdg.html"' in open(nist_html_path, encoding="utf-8").read()
 
 
 def check_iaea(site_dir: str) -> None:
@@ -95,6 +101,13 @@ def check_nist(site_dir: str) -> None:
         hf = float(HF.first_ionization(z))
         assert abs(by_z[z]["hf_eV"] - hf) < 1e-9
 
+    alpha = float(config.get("alpha_em"))
+    b1_lens = lens.seen_binding(1.0, math.atanh(lens.level_speed(1, 0.5, alpha)))
+    by_n = {row["n"]: row for row in data["hydrogen_shells"]}
+    for n in range(1, 7):
+        bn_lens = lens.seen_binding(1.0, math.atanh(lens.level_speed(n, n - 0.5, alpha)))
+        assert abs(by_n[n]["package_ratio"] - bn_lens / b1_lens) < 1e-12
+
 
 def check_pdg_open_history(site_dir: str) -> None:
     pdg = json.load(open(os.path.join(site_dir, "status", "pdg.json"), encoding="utf-8"))
@@ -128,6 +141,7 @@ def check_pdg_open_history(site_dir: str) -> None:
     hist = json.load(open(os.path.join(site_dir, "status", "history.json"), encoding="utf-8"))
     iaea = json.load(open(os.path.join(site_dir, "status", "iaea.json"), encoding="utf-8"))
     assert len(hist) >= 1
+    assert hist[0]["version"] == "v0.1", hist[0]
     assert abs(hist[-1]["charts"]["iaea"]["coverage"] - iaea["coverage"]) < 1e-12
 
 
@@ -171,6 +185,20 @@ def check_front_page(site_dir: str) -> None:
     open_by_kind = collections.Counter(r.get("kind") for r in latest.values() if r.get("status") == "open")
     expected_sub = f"debts {open_by_kind['debt']}, questions {open_by_kind['question']}, leads {open_by_kind['lead']}"
     assert expected_sub in idx_txt, expected_sub
+    assert "doors-five" in idx_txt
+    site_css = open(os.path.join(site_dir, "site.css"), encoding="utf-8").read()
+    assert ".doors-five" in site_css
+
+
+def check_claims_theme(site_dir: str) -> None:
+    claims_css = open(os.path.join(site_dir, "claims", "claims.css"), encoding="utf-8").read()
+    assert "prefers-color-scheme: dark" in claims_css
+    assert '[data-theme="dark"]' in claims_css
+    assert ".cite-box" in claims_css
+    sample = open(os.path.join(site_dir, "claims", "CRY-2094.html"), encoding="utf-8").read()
+    assert "class='cite-box'" in sample
+    assert "background:#f6f6f2" not in sample
+    assert "id='wbtheme'" in sample
 
 
 def main() -> int:
@@ -181,6 +209,7 @@ def main() -> int:
     check_pdg_open_history(site_dir)
     check_titles(site_dir)
     check_front_page(site_dir)
+    check_claims_theme(site_dir)
     print("test_site_data: all site JSON data matches physics package and registry.")
     return 0
 

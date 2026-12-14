@@ -272,7 +272,22 @@ def copy_or_compile_pdfs(root: str, out_dir: str) -> dict[str, bool]:
     return avail
 
 
-def build_index(stats: dict, pdfs: dict[str, bool], has_nist: bool, ver: str) -> str:
+def build_pdg_placeholder_html() -> str:
+    body = (
+        "<header class='hero'>"
+        "<h1>PDG elements and particles sheet</h1>"
+        "<p class='lead'><span class='badge'>Placeholder</span> Slot for the Particle Data Group summary sheet, linked from the <a href='nist.html'>NIST elements sheet</a>.</p>"
+        "</header>"
+        "<section class='panel'>"
+        "<p>The PDG sheet plugs in here once the PDG comparison table is generated from <code>registry/data/fetch_pdg.py</code>. "
+        "See the <a href='../status/pdg.html'>PDG status page</a>, the <a href='nist.html'>NIST elements sheet</a>, "
+        "the <a href='cheatsheet.html'>A3 cheat sheets</a>, and <a href='index.html'>All sheets</a>.</p>"
+        "</section>"
+    )
+    return render_page(f"PDG sheet — {SITE_TITLE}", body, mathjax=False)
+
+
+def build_index(stats: dict, pdfs: dict[str, bool], has_nist: bool, has_pdg: bool, ver: str) -> str:
     t = stats["tables"]
     big = stats["big"]
     nist_card = (
@@ -283,6 +298,15 @@ def build_index(stats: dict, pdfs: dict[str, bool], has_nist: bool, ver: str) ->
         else "<article class='door'><h2>NIST elements sheet</h2>"
         "<p><span class='badge'>Slot</span> Plugs in automatically when <code>sheets/nist.html</code> is present in the tree.</p>"
         "<div class='links'><a href='../status/nist.html'>NIST status chart</a></div></article>"
+    )
+    pdg_card = (
+        "<article class='door'><h2>PDG particles sheet</h2>"
+        "<p>Particle Data Group summary table linked from the NIST sheet.</p>"
+        "<div class='links'><a href='pdg.html'>Open PDG sheet</a> · <a href='../status/pdg.html'>PDG status page</a></div></article>"
+        if has_pdg
+        else "<article class='door'><h2>PDG particles sheet</h2>"
+        "<p><span class='badge'>Placeholder</span> Placeholder page linked from the NIST sheet while full PDG comparisons are pending.</p>"
+        "<div class='links'><a href='pdg.html'>Open placeholder</a> · <a href='../status/pdg.html'>PDG status page</a></div></article>"
     )
     p1 = " · <a href='cheatsheet.pdf'>Download PDF</a>" if pdfs.get("cheatsheet.pdf") else ""
     p2 = " · <a href='cheatsheet-big.pdf'>Download PDF</a>" if pdfs.get("cheatsheet-big.pdf") else ""
@@ -308,6 +332,8 @@ def build_index(stats: dict, pdfs: dict[str, bool], has_nist: bool, ver: str) ->
   </article>
 
   {nist_card}
+
+  {pdg_card}
 </section>
 """
     return render_page(f"Sheets — {SITE_TITLE}", body, mathjax=False)
@@ -334,6 +360,14 @@ def main(argv: list[str] | None = None) -> int:
             if os.path.isfile(ep):
                 shutil.copy2(ep, os.path.join(out_dir, extra))
 
+    pdg_html = os.path.join(root, "sheets", "pdg.html")
+    has_pdg = os.path.isfile(pdg_html)
+    if has_pdg:
+        shutil.copy2(pdg_html, os.path.join(out_dir, "pdg.html"))
+    else:
+        with open(os.path.join(out_dir, "pdg.html"), "w", encoding="utf-8") as f:
+            f.write(build_pdg_placeholder_html())
+
     with open(os.path.join(out_dir, "cheatsheet.html"), "w", encoding="utf-8") as f:
         f.write(build_cheatsheet_html())
     with open(os.path.join(out_dir, "cheatsheet-big.html"), "w", encoding="utf-8") as f:
@@ -342,12 +376,13 @@ def main(argv: list[str] | None = None) -> int:
     stats = collect_sheet_stats()
     stats["pdfs"] = pdfs
     stats["has_nist"] = has_nist
+    stats["has_pdg"] = has_pdg
     with open(os.path.join(out_dir, "sheets.json"), "w", encoding="utf-8") as f:
         json.dump(stats, f, indent=2, sort_keys=True)
         f.write("\n")
 
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
-        f.write(build_index(stats, pdfs, has_nist, site_version(root)))
+        f.write(build_index(stats, pdfs, has_nist, has_pdg, site_version(root)))
 
     print(
         f"build_sheets: wrote {out_dir} "

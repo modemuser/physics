@@ -12,6 +12,7 @@ import datetime
 import glob
 import html
 import json
+import math
 import os
 import statistics
 import sys
@@ -24,6 +25,7 @@ sys.path.insert(0, os.path.join(ROOT, "src", "python"))
 from physics import config  # noqa: E402
 from physics.atoms import measured as AM, valence as AV  # noqa: E402
 from physics.atoms.field import hartree_fock as HF  # noqa: E402
+from physics.modem import lens  # noqa: E402
 from physics.nuclei import chart as NC, measured as NM  # noqa: E402
 from site_common import (  # noqa: E402
     REPO_URL,
@@ -227,17 +229,20 @@ def build_nist_data(root: str, include_hf: bool = True) -> dict:
         })
 
     hydrogen_shells = []
-    b1 = AM.binding("H I", 1)
+    alpha = float(config.get("alpha_em"))
+    b1_meas = AM.binding("H I", 1)
+    b1_lens = lens.seen_binding(1.0, math.atanh(lens.level_speed(1, 0.5, alpha)))
     for n in range(1, 7):
         bn = AM.binding("H I", n)
-        bohr_ratio = 1.0 / (n * n)
-        meas_ratio = bn.x / b1.x
+        bn_lens = lens.seen_binding(1.0, math.atanh(lens.level_speed(n, n - 0.5, alpha)))
+        package_ratio = bn_lens / b1_lens
+        meas_ratio = bn.x / b1_meas.x
         hydrogen_shells.append({
             "n": n,
             "measured_cm1": bn.x,
             "ratio_to_B1": meas_ratio,
-            "bohr_ratio": bohr_ratio,
-            "rel_err": abs(bohr_ratio - meas_ratio) / meas_ratio,
+            "package_ratio": package_ratio,
+            "rel_err": abs(package_ratio - meas_ratio) / meas_ratio,
         })
 
     measured_count = len(ie_map)
@@ -602,7 +607,7 @@ def render_nist_html(nist: dict) -> str:
 
     h_rows = "".join(
         f"<tr><td class='num'>{r['n']}</td><td class='num'>{r['measured_cm1']:.4f}</td>"
-        f"<td class='num'>{r['ratio_to_B1']:.7f}</td><td class='num'>{r['bohr_ratio']:.7f}</td>"
+        f"<td class='num'>{r['ratio_to_B1']:.7f}</td><td class='num'>{r['package_ratio']:.7f}</td>"
         f"<td class='num'>{r['rel_err'] * 100:.4f}%</td></tr>"
         for r in nist["hydrogen_shells"]
     )
@@ -640,7 +645,7 @@ def render_nist_html(nist: dict) -> str:
 
 <h2>Hydrogen shell ratios (NIST H I)</h2>
 <table class="data">
-  <thead><tr><th class="num">n</th><th class="num">B<sub>n</sub> (cm<sup>−1</sup>)</th><th class="num">B<sub>n</sub>/B<sub>1</sub> (NIST)</th><th class="num">1/n<sup>2</sup></th><th class="num">Rel. error</th></tr></thead>
+  <thead><tr><th class="num">n</th><th class="num">B<sub>n</sub> (cm<sup>−1</sup>)</th><th class="num">B<sub>n</sub>/B<sub>1</sub> (NIST)</th><th class="num">Package (lens)</th><th class="num">Rel. error</th></tr></thead>
   <tbody>{h_rows}</tbody>
 </table>
 
@@ -800,6 +805,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--root", default=ROOT)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--version", default=None, help="Version label for the status page and release snapshot")
     ap.add_argument("--record-release", action="store_true", help="Record current snapshot into registry/status-history.json")
     ap.add_argument("--no-hf", action="store_true", help="Skip Hartree-Fock Z=1..18 solve")
     a = ap.parse_args(argv)
@@ -807,7 +813,7 @@ def main(argv: list[str] | None = None) -> int:
     root = os.path.abspath(a.root)
     out_dir = os.path.abspath(a.out or os.path.join(root, "site", "status"))
     os.makedirs(out_dir, exist_ok=True)
-    ver = site_version(root)
+    ver = a.version or site_version(root)
 
     iaea = build_iaea_data()
     nist = build_nist_data(root, include_hf=not a.no_hf)

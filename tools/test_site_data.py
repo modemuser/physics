@@ -36,6 +36,8 @@ def check_sheets(site_dir: str) -> None:
     assert data["tables"]["things"]["rows"] == len(C.THINGS)
     assert data["tables"]["constants"]["rows"] == len(C.CONSTANTS)
     assert os.path.isfile(os.path.join(site_dir, "sheets", "pdg.html"))
+    pdg_html = open(os.path.join(site_dir, "sheets", "pdg.html"), encoding="utf-8").read()
+    assert "<h1>PDG particles sheet</h1>" in pdg_html
     nist_html_path = os.path.join(site_dir, "sheets", "nist.html")
     if os.path.isfile(nist_html_path):
         assert 'href="pdg.html"' in open(nist_html_path, encoding="utf-8").read()
@@ -189,6 +191,8 @@ def check_titles(site_dir: str) -> None:
         os.path.join("sheets", "index.html"),
         os.path.join("sheets", "cheatsheet.html"),
         os.path.join("sheets", "cheatsheet-big.html"),
+        os.path.join("sheets", "nist.html"),
+        os.path.join("sheets", "pdg.html"),
         os.path.join("paper", "index.html"),
     ]
     for rel in pages:

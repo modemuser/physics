@@ -275,7 +275,7 @@ def copy_or_compile_pdfs(root: str, out_dir: str) -> dict[str, bool]:
 def build_pdg_placeholder_html() -> str:
     body = (
         "<header class='hero'>"
-        "<h1>PDG elements and particles sheet</h1>"
+        "<h1>PDG particles sheet</h1>"
         "<p class='lead'><span class='badge'>Placeholder</span> Slot for the Particle Data Group summary sheet, linked from the <a href='nist.html'>NIST elements sheet</a>.</p>"
         "</header>"
         "<section class='panel'>"
@@ -354,7 +354,16 @@ def main(argv: list[str] | None = None) -> int:
     nist_html = os.path.join(root, "sheets", "nist.html")
     has_nist = os.path.isfile(nist_html)
     if has_nist:
-        shutil.copy2(nist_html, os.path.join(out_dir, "nist.html"))
+        raw_nist = open(nist_html, encoding="utf-8").read()
+        if SITE_TITLE not in raw_nist:
+            raw_nist = re.sub(
+                r"<title>(.*?)</title>",
+                lambda m: f"<title>{m.group(1)} — {html.escape(SITE_TITLE)}</title>",
+                raw_nist,
+                count=1,
+            )
+        with open(os.path.join(out_dir, "nist.html"), "w", encoding="utf-8") as f:
+            f.write(raw_nist)
         for extra in ("nist.json", "nist.pdf"):
             ep = os.path.join(root, "sheets", extra)
             if os.path.isfile(ep):

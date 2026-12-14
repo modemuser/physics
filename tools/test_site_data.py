@@ -236,6 +236,9 @@ def check_claims_theme(site_dir: str) -> None:
     assert "class='cite-box'" in sample
     assert "background:#f6f6f2" not in sample
     assert "id='wbtheme'" in sample
+    assert os.path.isfile(os.path.join(site_dir, "claims", "H-001.html"))
+    assert not os.path.isfile(os.path.join(site_dir, "claims", "BOD-001.html"))
+    assert not os.path.isfile(os.path.join(site_dir, "claims", "CRY-025.html"))
 
 
 def main() -> int:

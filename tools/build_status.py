@@ -815,22 +815,25 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
             if key != "no-section"
             else html.escape(s["short"])
         )
-        def _claim_ref(rid: str) -> str:
+        def _claim_ref(rid: str, new_map: bool = False) -> str:
             if rid.startswith("CRY-NEW-"):
                 return f"<code>{html.escape(rid)}</code>"
-            return f"<a href='../claims/{html.escape(rid)}.html'>{html.escape(rid)}</a>"
+            if new_map:
+                return f"<a href='../claims/{html.escape(rid)}.html'>{html.escape(rid)}</a>"
+            return f"<a href='../one-map.html#{html.escape(rid)}'>{html.escape(rid)}</a>"
 
         rows = []
         for d in s["open_debts"]:
             rows.append(
-                f"<li><span class='badge badge-warn'>debt</span> {_claim_ref(d['id'])} "
+                f"<li><span class='badge badge-warn'>debt</span> {_claim_ref(d['id'], bool(d.get('new_map')))} "
                 f"{html.escape(d['title'])}</li>"
             )
         for e in s["established_unreached"]:
             state_label = html.escape(e["state"].replace("_", " "))
+            eid = html.escape(e["id"])
             rows.append(
                 f"<li><span class='badge badge-warn'>established: {state_label}</span> "
-                f"<code>{html.escape(e['id'])}</code> {html.escape(e['name'])}</li>"
+                f"<a href='../claims/{eid}.html'>{eid}</a> {html.escape(e['name'])}</li>"
             )
         sec_blocks.append(f"<h3>{sec_link}</h3><ul>{''.join(rows)}</ul>")
 

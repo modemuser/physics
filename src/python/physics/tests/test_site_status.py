@@ -75,8 +75,16 @@ def test_pdg_and_open_problems_match_registry() -> None:
     import json
     import re
     bs: Any = _load_status_builder()
+    pdg_disk = cast(dict[str, Any], json.loads((ROOT / "sheets" / "pdg.json").read_text(encoding="utf-8")))
     pdg: dict[str, Any] = bs.build_pdg_data(str(ROOT))
-    assert pdg["chart"] == "pdg" and pdg["status"] == "pending" and pdg["coverage"] == 0.0
+    assert pdg == pdg_disk
+    assert pdg["chart"] == "pdg" and pdg["status"] == "computed"
+    assert int(pdg["row_count"]) == len(pdg["rows"]) > 0
+    assert (
+        int(pdg["within_error_count"]) + int(pdg["within_1pct_count"])
+        + int(pdg["within_limit_count"]) + int(pdg["off_count"])
+        == int(pdg["row_count"])
+    )
     op: dict[str, Any] = bs.build_open_problems_data(str(ROOT))
     assert int(op["open_debts_count"]) > 0
     assert len(op["sections"]) > 0
@@ -123,3 +131,28 @@ def test_pdg_and_open_problems_match_registry() -> None:
     assert float(hist[0]["charts"]["nist"]["coverage"]) == 0.0
     assert hist[0]["registry"]["records_total"] > 0
     assert hist[-1]["version"] == "current"
+    assert abs(float(hist[-1]["charts"]["pdg"]["coverage"]) - float(pdg["coverage"])) < 1e-12
+
+    pdg_html: str = bs.render_pdg_html(pdg, root=str(ROOT))
+    status_html: str = bs.render_status_index(iaea, nist, pdg, op, hist, "current")
+    assert not bad_re.search(pdg_html)
+    assert not bad_re.search(status_html)
+    assert "(pending)" not in pdg_html and "(pending)" not in status_html
+    assert "MathJax" in pdg_html
+    assert f"<div class=\"label\">Rows</div><div class=\"val\">{pdg['row_count']}</div>" in pdg_html
+    assert f"<div class=\"label\">Within error</div><div class=\"val\">{pdg['within_error_count']}</div>" in pdg_html
+    assert f"<div class=\"label\">Within 1%</div><div class=\"val\">{pdg['within_1pct_count']}</div>" in pdg_html
+    assert f"<div class=\"label\">Within limit</div><div class=\"val\">{pdg['within_limit_count']}</div>" in pdg_html
+    assert f"<div class=\"label\">Off</div><div class=\"val\">{pdg['off_count']}</div>" in pdg_html
+    assert f"<div class=\"val\">{pdg['covered_count']} / {pdg['measured_count']}</div>" in pdg_html
+    assert f"{pdg['covered_not_off_count']} / {pdg['measured_count']} not off" in pdg_html
+    assert f"<h2>Not yet predicted ({len(pdg['missing'])})</h2>" in pdg_html
+    assert f"<h2>Predicted, no PDG value ({len(pdg['no_pdg_value'])})</h2>" in pdg_html
+    rows_tbody = pdg_html.split("id=\"pdg-rows\"", 1)[1].split("<tbody>", 1)[1].split("</tbody>", 1)[0]
+    missing_tbody = pdg_html.split("id=\"pdg-missing\"", 1)[1].split("<tbody>", 1)[1].split("</tbody>", 1)[0]
+    no_val_tbody = pdg_html.split("id=\"pdg-no-value\"", 1)[1].split("<tbody>", 1)[1].split("</tbody>", 1)[0]
+    assert rows_tbody.count("<tr") == len(pdg["rows"])
+    assert rows_tbody.count("class='row-off'") == int(pdg["off_count"])
+    assert missing_tbody.count("<tr>") == len(pdg["missing"])
+    assert no_val_tbody.count("<tr>") == len(pdg["no_pdg_value"])
+    assert "https://github.com/modemuser/physics/blob/main/src/python/physics/tests/" in pdg_html

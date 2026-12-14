@@ -138,8 +138,21 @@ def check_nist(site_dir: str) -> None:
 
 
 def check_pdg_open_history(site_dir: str) -> None:
+    pdg_disk = json.load(open(os.path.join(ROOT, "sheets", "pdg.json"), encoding="utf-8"))
     pdg = json.load(open(os.path.join(site_dir, "status", "pdg.json"), encoding="utf-8"))
-    assert pdg["chart"] == "pdg" and pdg["status"] == "pending" and pdg["coverage"] == 0.0
+    assert pdg == pdg_disk
+    assert pdg["chart"] == "pdg" and pdg["status"] == "computed"
+    pdg_html = open(os.path.join(site_dir, "status", "pdg.html"), encoding="utf-8").read()
+    assert f"<div class=\"label\">Rows</div><div class=\"val\">{pdg['row_count']}</div>" in pdg_html
+    assert f"<div class=\"label\">Within error</div><div class=\"val\">{pdg['within_error_count']}</div>" in pdg_html
+    assert f"<div class=\"label\">Within 1%</div><div class=\"val\">{pdg['within_1pct_count']}</div>" in pdg_html
+    assert f"<div class=\"label\">Within limit</div><div class=\"val\">{pdg['within_limit_count']}</div>" in pdg_html
+    assert f"<div class=\"label\">Off</div><div class=\"val\">{pdg['off_count']}</div>" in pdg_html
+    assert f"{pdg['covered_count']} / {pdg['measured_count']}" in pdg_html
+    assert f"{pdg['covered_not_off_count']} / {pdg['measured_count']} not off" in pdg_html
+    assert f"<h2>Not yet predicted ({len(pdg['missing'])})</h2>" in pdg_html
+    assert f"<h2>Predicted, no PDG value ({len(pdg['no_pdg_value'])})</h2>" in pdg_html
+    assert "(pending)" not in pdg_html
 
     op = json.load(open(os.path.join(site_dir, "status", "open.json"), encoding="utf-8"))
     est = json.load(open(os.path.join(ROOT, "registry", "established.json"), encoding="utf-8"))
@@ -178,6 +191,8 @@ def check_pdg_open_history(site_dir: str) -> None:
     )
     assert not bad_words_re.search(status_html), "status/index.html contains forbidden words"
     assert not bad_words_re.search(open_json_raw), "status/open.json contains forbidden words"
+    assert not bad_words_re.search(pdg_html), "status/pdg.html contains forbidden words"
+    assert "(pending)" not in status_html
     assert "Diamonds" not in status_html
     assert "not_evaded" not in status_html
     assert "(CRY or spine-cited)" not in status_html
@@ -195,6 +210,7 @@ def check_pdg_open_history(site_dir: str) -> None:
     assert abs(hist[0]["charts"]["iaea"]["coverage"] - 1.0) < 1e-12
     assert hist[0]["charts"]["nist"]["coverage"] == 0.0
     assert abs(hist[-1]["charts"]["iaea"]["coverage"] - iaea["coverage"]) < 1e-12
+    assert abs(hist[-1]["charts"]["pdg"]["coverage"] - pdg["coverage"]) < 1e-12
     assert not os.path.exists(os.path.join(ROOT, "registry", "status-history.json"))
 
 

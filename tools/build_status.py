@@ -70,11 +70,18 @@ STATUS_PAGES = (("Status overview", "index.html"), ("IAEA nuclei", "iaea.html"),
                 ("PDG", "pdg.html"))
 
 
+MATHJAX_HEAD = (
+    "<script>window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\\\(', '\\\\)']] } };</script>\n"
+    "<script id='MathJax-script' async src='https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js'></script>\n"
+)
+
+
 def status_subnav(current: str, extra: str = "") -> str:
     return subnav(list(STATUS_PAGES), current=current).replace("</p>", extra + "</p>", 1)
 
 
-def render_page(title: str, body: str) -> str:
+def render_page(title: str, body: str, mathjax: bool = False) -> str:
+    mj = MATHJAX_HEAD if mathjax else ""
     return (
         "<!DOCTYPE html>\n"
         "<html lang='en'>\n"
@@ -84,6 +91,7 @@ def render_page(title: str, body: str) -> str:
         f"<title>{html.escape(title)}</title>\n"
         f"{theme_init_script()}\n"
         "<link rel='stylesheet' href='../site.css'>\n"
+        f"{mj}"
         "</head>\n"
         "<body>\n"
         f"{site_nav(active='status', prefix='../')}\n"
@@ -317,17 +325,12 @@ def build_nist_data(root: str, include_hf: bool = True) -> dict:
 
 
 def build_pdg_data(root: str) -> dict:
-    return {
-        "chart": "pdg",
-        "title": "PDG particles, couplings, and masses",
-        "status": "pending",
-        "measured_count": None,
-        "covered_count": 0,
-        "coverage": 0.0,
-        "median_rel_err": None,
-        "has_fetch_pdg": os.path.isfile(os.path.join(root, "registry", "data", "fetch_pdg.py")),
-        "has_pdg_csv": os.path.isfile(os.path.join(root, "registry", "data", "pdg_summaries.csv")),
-    }
+    json_path = os.path.join(root, "sheets", "pdg.json")
+    if os.path.isfile(json_path):
+        with open(json_path, encoding="utf-8") as f:
+            return json.load(f)
+    from physics.particles import pdg_views
+    return pdg_views.to_json()
 
 
 def build_open_problems_data(root: str) -> dict:
@@ -561,6 +564,21 @@ def _tag_snapshot(root: str, tag: str) -> dict:
             nist_covered = min(18, nist_measured)
             nist_cov = nist_covered / nist_measured
 
+    pdg_cov = 0.0
+    pdg_covered = 0
+    pdg_measured: int | None = None
+    pdg_med: float | None = None
+    pdg_raw = _git_show(root, tag, "sheets/pdg.json")
+    if pdg_raw:
+        try:
+            pdg_obj = json.loads(pdg_raw)
+            pdg_cov = float(pdg_obj.get("coverage") or 0.0)
+            pdg_covered = int(pdg_obj.get("covered_count") or 0)
+            pdg_measured = pdg_obj.get("measured_count")
+            pdg_med = pdg_obj.get("median_rel_err_not_off")
+        except ValueError:
+            pass
+
     return {
         "version": tag,
         "date": _git_commit_date(root, tag),
@@ -591,10 +609,10 @@ def _tag_snapshot(root: str, tag: str) -> dict:
                 "config_match_rate": None,
             },
             "pdg": {
-                "coverage": 0.0,
-                "covered_count": 0,
-                "measured_count": None,
-                "median_rel_err": None,
+                "coverage": pdg_cov,
+                "covered_count": pdg_covered,
+                "measured_count": pdg_measured,
+                "median_rel_err": pdg_med,
             },
         },
     }
@@ -636,8 +654,9 @@ def make_snapshot(version: str, iaea: dict, nist: dict, pdg: dict, open_data: di
             "pdg": {
                 "coverage": pdg["coverage"],
                 "covered_count": pdg["covered_count"],
+                "covered_not_off_count": pdg.get("covered_not_off_count"),
                 "measured_count": pdg["measured_count"],
-                "median_rel_err": pdg["median_rel_err"],
+                "median_rel_err": pdg.get("median_rel_err_not_off", pdg["median_rel_err"]),
             },
         },
     }
@@ -686,7 +705,7 @@ def render_trend_svg(history: list[dict]) -> str:
         ("iaea", "IAEA bindings", "#1f7a4d"),
         ("nist", "NIST ionization (HF)", "#2a6fdb"),
         ("established", "Established reached", "#7a4b1f"),
-        ("pdg", "PDG (pending)", "#9a3412"),
+        ("pdg", "PDG particles", "#9a3412"),
     )
     for idx, (key, label, color) in enumerate(series):
         pts = []
@@ -966,30 +985,169 @@ def render_nist_html(nist: dict) -> str:
     return render_page(f"NIST status — {SITE_TITLE}", body)
 
 
-def render_pdg_html(pdg: dict) -> str:
+def _fmt_pdg_num(val: float, sig: int = 6) -> str:
+    if val == 0:
+        return "0"
+    return f"{val:.{sig}g}"
+
+
+def _find_test_line(root: str, rel_path: str, fn_name: str, cache: dict[str, dict[str, int]]) -> int | None:
+    if rel_path not in cache:
+        lines_map: dict[str, int] = {}
+        full = os.path.join(root, "src", "python", "physics", "tests", rel_path)
+        if os.path.isfile(full):
+            with open(full, encoding="utf-8") as f:
+                for idx, line in enumerate(f, 1):
+                    m = re.match(r"def\s+([A-Za-z0-9_]+)\s*\(", line)
+                    if m:
+                        lines_map[m.group(1)] = idx
+        cache[rel_path] = lines_map
+    return cache[rel_path].get(fn_name)
+
+
+def _test_link_html(root: str, spec: str, cache: dict[str, dict[str, int]]) -> str:
+    if "::" not in spec:
+        return f"<code>{html.escape(spec)}</code>"
+    rel_path, fn_name = spec.split("::", 1)
+    line = _find_test_line(root, rel_path, fn_name, cache)
+    anchor = f"#L{line}" if line is not None else ""
+    url = f"{REPO_URL}/blob/main/src/python/physics/tests/{rel_path}{anchor}"
+    return f"<a href='{html.escape(url)}' title='{html.escape(spec)}'><code>{html.escape(fn_name)}</code></a>"
+
+
+def _pdg_status_badge(status: str) -> str:
+    cls = "badge-warn" if status == "off" else "badge-ok"
+    return f"<span class='badge {cls}'>{html.escape(status)}</span>"
+
+
+def render_pdg_html(pdg: dict, root: str = ROOT) -> str:
+    rows = pdg.get("rows") or []
+    missing = pdg.get("missing") or []
+    no_val = pdg.get("no_pdg_value") or []
+    med = pdg.get("median_rel_err_not_off")
+    med_str = f"{med * 100:.3f}%" if med is not None else "—"
+    line_cache: dict[str, dict[str, int]] = {}
+
+    row_trs = []
+    for r in rows:
+        unit = f" {html.escape(r['unit'])}" if r.get("unit") else ""
+        pred_num = _fmt_pdg_num(float(r["predicted"]))
+        if r.get("exact") and r["exact"] != pred_num:
+            pred_html = f"<code>{html.escape(str(r['exact']))}</code> ({html.escape(pred_num)}){unit}"
+        else:
+            pred_html = f"{html.escape(pred_num)}{unit}"
+
+        meas_str = _fmt_pdg_num(float(r["measured"]))
+        if r.get("is_limit"):
+            val_html = f"&gt; {html.escape(meas_str)}{unit}"
+        elif r.get("error") is not None:
+            err_str = _fmt_pdg_num(float(r["error"]), sig=3)
+            val_html = f"{html.escape(meas_str)} ± {html.escape(err_str)}{unit}"
+        else:
+            val_html = f"{html.escape(meas_str)}{unit}"
+        pdg_ids = ", ".join(f"<code>{html.escape(pid)}</code>" for pid in (r.get("pdgid") or []))
+        val_cell = f"{val_html}<div class='meta-line'>{pdg_ids}</div>"
+
+        if r.get("is_limit"):
+            miss = float(r.get("miss") or 0.0)
+            err_cell = f"{miss:.2f} dex below" if miss > 0 else f"{-miss:.2f} dex above"
+        else:
+            rel_val = r.get("rel_err")
+            pull_val = r.get("pull")
+            parts = []
+            if rel_val is not None:
+                pct = float(rel_val) * 100.0
+                parts.append(f"{pct:+.4f}%" if abs(pct) < 0.1 else f"{pct:+.2f}%")
+            if pull_val is not None:
+                pv = float(pull_val)
+                pull_str = f"{pv:+.2f}σ" if abs(pv) < 1000 else f"{pv:+.2e}σ"
+                parts.append(f"<span class='meta-line'>{html.escape(pull_str)}</span>")
+            err_cell = "<br>".join(parts) if parts else "—"
+
+        name_cell = html.escape(r["name"])
+        if r.get("off"):
+            reason = html.escape(r.get("off_reason") or "off")
+            name_cell += f"<div class='meta-line'><strong>Off:</strong> {reason}</div>"
+
+        tests_html = "<br>".join(_test_link_html(root, t, line_cache) for t in (r.get("tests") or []))
+        tr_cls = " class='row-off'" if r.get("off") else ""
+        row_trs.append(
+            f"<tr{tr_cls}>"
+            f"<td>{name_cell}</td>"
+            f"<td>\\({html.escape(r['law'])}\\)</td>"
+            f"<td class='num'>{pred_html}</td>"
+            f"<td class='num'>{val_cell}</td>"
+            f"<td class='num'>{err_cell}</td>"
+            f"<td>{_pdg_status_badge(r['status'])}</td>"
+            f"<td>{tests_html}</td>"
+            f"</tr>"
+        )
+
+    missing_trs = "".join(
+        f"<tr><td><code>{html.escape(m['pdgid'])}</code></td>"
+        f"<td>{html.escape(m['name'])}</td>"
+        f"<td>{html.escape(m.get('missing_reason') or '')}</td></tr>"
+        for m in missing
+    )
+
+    no_val_trs = []
+    for nv in no_val:
+        pred_num = _fmt_pdg_num(float(nv["predicted"]))
+        if nv.get("exact") and nv["exact"] != pred_num:
+            pred_html = f"<code>{html.escape(str(nv['exact']))}</code> ({html.escape(pred_num)})"
+        else:
+            pred_html = html.escape(pred_num)
+        no_val_trs.append(
+            f"<tr><td>{html.escape(nv['name'])}</td>"
+            f"<td>\\({html.escape(nv['law'])}\\)</td>"
+            f"<td class='num'>{pred_html}</td>"
+            f"<td>{html.escape(nv.get('why') or '')}</td></tr>"
+        )
+
     body = f"""
 <header class="hero">
-  <h1>PDG particles, couplings, and masses</h1>
+  <h1>{html.escape(pdg.get('title') or 'PDG particles, couplings, and masses')}</h1>
   {status_subnav("PDG")}
-  <p class="lead">Extension slot for particle physics comparisons against PDG summaries.</p>
-  <p class="meta-line">Data: <a href="pdg.json">pdg.json</a></p>
+  <p class="lead">Comparisons evaluated by <code>physics.particles.pdg_views</code> against PDG 2026 summary tables (<code>physics.particles.measured</code>). Off rows stay on purpose.</p>
+  <p class="meta-line">Data: <a href="pdg.json">pdg.json</a> · <a href="../sheets/pdg.json">sheets/pdg.json</a></p>
 </header>
 
 <section class="kpis">
-  <div class="kpi"><div class="label">Coverage</div><div class="val">0.0%</div><div class="sub">slot awaiting full PDG comparison</div></div>
-  <div class="kpi"><div class="label">Median relative error</div><div class="val">—</div><div class="sub">not yet scored</div></div>
-  <div class="kpi"><div class="label">Data source</div><div class="val">{'present' if pdg['has_pdg_csv'] else 'pending'}</div><div class="sub"><code>registry/data/fetch_pdg.py</code></div></div>
+  <div class="kpi"><div class="label">Rows</div><div class="val">{pdg['row_count']}</div><div class="sub">comparisons against PDG</div></div>
+  <div class="kpi"><div class="label">Within error</div><div class="val">{pdg['within_error_count']}</div><div class="sub">|pull| ≤ 1</div></div>
+  <div class="kpi"><div class="label">Within 1%</div><div class="val">{pdg['within_1pct_count']}</div><div class="sub">|rel. error| ≤ 1%</div></div>
+  <div class="kpi"><div class="label">Within limit</div><div class="val">{pdg['within_limit_count']}</div><div class="sub">above lower limit</div></div>
+  <div class="kpi"><div class="label">Off</div><div class="val">{pdg['off_count']}</div><div class="sub">kept and marked</div></div>
+  <div class="kpi"><div class="label">Headline coverage</div><div class="val">{pdg['covered_count']} / {pdg['measured_count']}</div><div class="sub">{pdg['coverage'] * 100:.1f}% covered · {pdg['covered_not_off_count']} / {pdg['measured_count']} not off</div></div>
+  <div class="kpi"><div class="label">Median relative error</div><div class="val">{med_str}</div><div class="sub">over rows not off</div></div>
 </section>
 
-<section class="panel">
-  <p><span class="badge">Slot</span> The PDG comparison chart plugs in here once the PDG comparison module is integrated.</p>
-</section>
+<h2>Comparisons</h2>
+<div class="sheet-scroll">
+<table class="data" id="pdg-rows">
+  <thead><tr><th>Name</th><th>Law</th><th class="num">Predicted</th><th class="num">PDG value</th><th class="num">Pull / rel. error</th><th>Status</th><th>Test(s)</th></tr></thead>
+  <tbody>{''.join(row_trs)}</tbody>
+</table>
+</div>
+
+<h2>Not yet predicted ({len(missing)})</h2>
+<table class="data" id="pdg-missing">
+  <thead><tr><th>PDG id</th><th>Quantity</th><th>Reason</th></tr></thead>
+  <tbody>{missing_trs}</tbody>
+</table>
+
+<h2>Predicted, no PDG value ({len(no_val)})</h2>
+<table class="data" id="pdg-no-value">
+  <thead><tr><th>Quantity</th><th>Law</th><th class="num">Predicted</th><th>Note</th></tr></thead>
+  <tbody>{''.join(no_val_trs)}</tbody>
+</table>
 """
-    return render_page(f"PDG status — {SITE_TITLE}", body)
+    return render_page(f"PDG status — {SITE_TITLE}", body, mathjax=True)
 
 
 def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, history: list[dict], ver: str) -> str:
     nist_med = f"{nist['median_rel_err'] * 100:.1f}%" if nist["median_rel_err"] is not None else "n/a"
+    pdg_med = f"{pdg['median_rel_err_not_off'] * 100:.3f}%" if pdg.get("median_rel_err_not_off") is not None else "n/a"
     _, iaea_short_note = _iaea_prices_note(iaea)
     trend_svg = render_trend_svg(history)
 
@@ -1049,7 +1207,11 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
 
   <article class="door">
     <h2>PDG particles</h2>
-    <p><span class="badge">Slot</span> Coverage <strong>0.0%</strong> — awaiting full PDG comparison wiring.</p>
+    <p>Headline coverage: <strong>{pdg['covered_count']} / {pdg['measured_count']}</strong> ({pdg['coverage'] * 100:.1f}%;
+      <strong>{pdg['covered_not_off_count']}</strong> not off). Across <strong>{pdg['row_count']}</strong> rows:
+      <strong>{pdg['within_error_count']}</strong> within error, <strong>{pdg['within_1pct_count']}</strong> within 1%,
+      <strong>{pdg['within_limit_count']}</strong> within limit, <strong>{pdg['off_count']}</strong> off;
+      median relative error (not off) <strong>{pdg_med}</strong>.</p>
     <div class="links"><a href="pdg.html">Open PDG page</a> · <a href="pdg.json">pdg.json</a></div>
   </article>
 </section>
@@ -1108,7 +1270,7 @@ def main(argv: list[str] | None = None) -> int:
     with open(os.path.join(out_dir, "nist.html"), "w", encoding="utf-8") as f:
         f.write(render_nist_html(nist))
     with open(os.path.join(out_dir, "pdg.html"), "w", encoding="utf-8") as f:
-        f.write(render_pdg_html(pdg))
+        f.write(render_pdg_html(pdg, root=root))
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
         f.write(render_status_index(iaea, nist, pdg, open_data, history, ver))
 
@@ -1116,6 +1278,7 @@ def main(argv: list[str] | None = None) -> int:
         f"build_status: wrote {out_dir} "
         f"(IAEA {iaea['covered_count']}/{iaea['measured_count']} med={iaea['median_rel_err']*100:.3f}%, "
         f"NIST cfg {nist['config_exact_count']}/{nist['config_covered_count']}, "
+        f"PDG {pdg['covered_count']}/{pdg['measured_count']} [{pdg['covered_not_off_count']} not off], "
         f"open debts {open_data['open_debts_count']}, established results not yet reached {open_data['established_unreached_count']})"
     )
     return 0

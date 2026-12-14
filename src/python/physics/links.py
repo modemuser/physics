@@ -26,19 +26,27 @@ from math import gcd, pi, prod
 from physics import codata
 
 LINKS = ("T", "L", "M", "Theta")
-SI_UNITS = ("M", "L", "T", "Theta", "I", "N")              # kg, m, s, K, A, mol
+SI_UNITS = ("M", "L", "T", "Theta", "I", "N", "J")         # kg, m, s, K, A, mol, cd
 SI: dict[str, tuple[int, ...]] = {                          # exponents over SI_UNITS
-    "c": (0, 1, -1, 0, 0, 0),
-    "hbar": (1, 2, -1, 0, 0, 0),
-    "G": (-1, 3, -2, 0, 0, 0),
-    "k_B": (1, 2, -2, -1, 0, 0),
-    "e": (0, 0, 1, 0, 1, 0),
-    "eps_0": (-1, -3, 4, 0, 2, 0),
-    "N_A": (0, 0, 0, 0, 0, -1),
+    "c": (0, 1, -1, 0, 0, 0, 0),
+    "hbar": (1, 2, -1, 0, 0, 0, 0),
+    "G": (-1, 3, -2, 0, 0, 0, 0),
+    "k_B": (1, 2, -2, -1, 0, 0, 0),
+    "e": (0, 0, 1, 0, 1, 0, 0),
+    "eps_0": (-1, -3, 4, 0, 2, 0, 0),
+    "N_A": (0, 0, 0, 0, 0, -1, 0),
+    "h": (1, 2, -1, 0, 0, 0, 0),
+    "mu_0": (1, 1, -2, 0, -2, 0, 0),
+    "Delta_nu_Cs": (0, 0, -1, 0, 0, 0, 0),
+    "K_cd": (-1, -2, 3, 0, 0, 0, 1),                        # lm / W = cd sr / W
 }
 CODATA_NAME = {"c": "speed of light in vacuum", "hbar": "reduced Planck constant",
                "G": "Newtonian constant of gravitation", "k_B": "Boltzmann constant"}
 CONSTANTS = ("c", "hbar", "G", "k_B")
+# the SI's seven defining constants (2019) and where each sits: a root of the cube, charge through alpha, a count,
+# the observer (the eye's weighting), or in between (one atom's line: the masses and alpha)
+SI_DEFINING = {"Delta_nu_Cs": "in between: masses and alpha", "c": "root", "h": "root", "e": "alpha",
+               "k_B": "root", "N_A": "count", "K_cd": "observer"}
 C_POWER = {"c": 0, "hbar": -1, "G": -2, "k_B": -2}          # the power of c that makes each a root
 
 
@@ -229,7 +237,7 @@ def pure_numbers(names) -> list[dict[str, int]]:
 def charge_squared_root() -> tuple:
     """e^2 / eps_0 over the links, with its power of c taken out as for hbar: the root it sits on"""
     si = tuple(2 * a - b for a, b in zip(SI["e"], SI["eps_0"]))
-    assert si[4] == 0 and si[5] == 0, "current cancels in e^2 / eps_0"
+    assert si[4] == 0 and si[5] == 0 and si[6] == 0, "current cancels in e^2 / eps_0"
     k = C_POWER["hbar"] - 1                      # e^2/eps_0 has the unit of hbar c
     return tuple(a + k * b for a, b in zip(over_links(si), over_links(SI["c"])))
 

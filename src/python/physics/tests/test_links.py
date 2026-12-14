@@ -65,6 +65,31 @@ def test_avogadro_is_a_given_count() -> None:
     assert abs(n_a * m_u - mm) < 3 * dmm
 
 
+def test_the_seven_defining_constants_of_the_si_each_have_a_place() -> None:
+    """c, h, k_B on the cube as roots, e through alpha; N_A and K_cd each bring their own unit and no pure number (a
+    count, the eye); Delta nu_Cs brings no unit and one pure number: one atom's property, fixed by the masses and
+    alpha, which the cube does not hold."""
+    assert set(K.SI_DEFINING) == {"Delta_nu_Cs", "c", "h", "e", "k_B", "N_A", "K_cd"}
+    assert K.pure_numbers(("c", "hbar", "G", "k_B", "N_A", "K_cd")) == []
+    assert len(K.pure_numbers(("c", "hbar", "G", "k_B", "Delta_nu_Cs"))) == 1
+    assert {K.SI_DEFINING[n] for n in ("c", "h", "k_B")} == {"root"}
+    assert K.SI_DEFINING["N_A"] == "count" and K.SI_DEFINING["K_cd"] == "observer"
+    assert K.SI_DEFINING["e"] == "alpha" and K.SI_DEFINING["Delta_nu_Cs"] == "in between: masses and alpha"
+
+
+def test_the_electrical_standards_sit_where_charge_puts_them() -> None:
+    """von Klitzing R_K = h/e^2 = mu_0 c/(2 alpha) (on hbar's root, alpha in between); Josephson K_J = 2e/h (charge to
+    the first power, half a root); Faraday F = N_A e (a count of charges); R_K K_J^2 = 4/h."""
+    v = lambda q: codata.value(q)[0]
+    h, e, c = v("Planck constant"), v("elementary charge"), K.value("c")
+    (a, da, _), (mu0, dmu0, _) = codata.value("fine-structure constant"), codata.value("vacuum mag. permeability")
+    r_k, k_j = v("von Klitzing constant"), v("Josephson constant")
+    assert abs(h / e ** 2 / r_k - 1) < 1e-9 and abs(2 * e / h / k_j - 1) < 1e-9
+    assert abs(mu0 * c / (2 * a) / r_k - 1) < 3 * (da / a + dmu0 / mu0)
+    assert abs(v("Avogadro constant") * e / v("Faraday constant") - 1) < 1e-9
+    assert abs(r_k * k_j ** 2 * h / 4 - 1) < 1e-9
+
+
 def main() -> int:
     for name, fn in list(globals().items()):
         if name.startswith("test_") and callable(fn):

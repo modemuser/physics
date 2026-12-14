@@ -377,10 +377,15 @@ CONSTANT_GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("the rates", (r"$c$", r"$\hbar$", r"$k_B$")),
     ("the couplings", (r"$G$", r"$\alpha$", r"$\sin^2\theta_W$", r"$\alpha_s$")),
     ("the mass ratios", (r"$m_p/m_e$", r"$m_\mu/m_e$, $m_\tau/m_\mu$")),
+    ("the numbers", (r"$\pi$", r"$e$", r"$\ln2$", r"$\varphi$", r"$\sqrt2$")),
 )
 
 FINE = T + "modem/test_modem.py::test_the_fine_structure_constant_through_the_modem"
 FAMILY = T + "test_paper.py::test_charges_anomalies_and_weak_mixing_on_a_family_CRY_012_109_010"
+
+DEPTH_PI = T + "test_depth.py::test_pi_and_ln2_are_irregular_plain_and_regular_with_squares"
+DEPTH_E = T + "test_depth.py::test_e_is_regular_and_infinitely_deep_from_below"
+DEPTH_LADDER = T + "test_depth.py::test_phi_and_sqrt2_are_the_first_two_steps_of_the_markov_ladder"
 
 CONSTANTS: dict[str, dict] = {
     r"$c$": {
@@ -465,6 +470,38 @@ CONSTANTS: dict[str, dict] = {
         "einstein": None,
         "quantum": (r"$Q=\tfrac23$ solved for $m_\tau$ from $m_e,m_\mu$: within one $\sigma$ of the PDG", T + "laws/test_established.py::test_H_096_koide_tau_prediction_2026"),
         "statistical": None, "newton": None,
+    },
+    r"$\pi$": {
+        "ties": ("time",),
+        "holon": (r"plain $[3;7,15,1,292,\dots]$, no pattern; $3+\frac{1^2}{6+\frac{3^2}{6+\dots}}$: odd squares", DEPTH_PI),
+        "holons": None, "waves": None, "projection": None, "screen": None, "lens": None, "einstein": None,
+        "quantum": None, "statistical": None, "newton": None,
+    },
+    r"$e$": {
+        "ties": ("velocity",),
+        "holon": (r"$[2;1,2,1,1,4,1,1,6,\dots]$: regular, terms grow, deeper than any $\sqrt{\ }$", DEPTH_E),
+        "holons": None, "waves": None, "projection": None, "screen": None,
+        "lens": (r"the Mercator: $\omega/\alpha=e^{2\varphi}$", DEPTH_E),
+        "einstein": None, "quantum": None, "statistical": None, "newton": None,
+    },
+    r"$\ln2$": {
+        "ties": ("information", "entropy"),
+        "holon": (r"plain $[0;1,2,3,1,6,\dots]$, no pattern; $\frac{1}{1+\frac{1^2}{1+\frac{2^2}{1+\dots}}}$: squares", DEPTH_PI),
+        "holons": None, "waves": None, "projection": None, "screen": None,
+        "lens": (r"$\ln2=2\operatorname{artanh}\tfrac13$: the Mercator at the thirds", DEPTH_PI),
+        "einstein": None, "quantum": None, "statistical": None, "newton": None,
+    },
+    r"$\varphi$": {
+        "ties": ("mass",),
+        "holon": (r"$[1;1,1,\dots]$: the most irrational, Hurwitz $\sqrt5$, Markov's first step", DEPTH_LADDER),
+        "holons": None, "waves": None, "projection": None, "screen": None, "lens": None, "einstein": None,
+        "quantum": None, "statistical": None, "newton": None,
+    },
+    r"$\sqrt2$": {
+        "ties": ("information",),
+        "holon": (r"$[1;2,2,\dots]$: Markov's second step $\sqrt8$; next $\sqrt{221}/5$", DEPTH_LADDER),
+        "holons": None, "waves": None, "projection": None, "screen": None, "lens": None, "einstein": None,
+        "quantum": None, "statistical": None, "newton": None,
     },
 }
 

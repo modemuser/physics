@@ -40,7 +40,7 @@ Marks: ■ proven, ▣ computed, ▤ by-hand, ◆ adopted, ◇ put-in, ○ open,
 | [Spine chapter: Quantum mechanics: the walk](#sp_13) | 53 | 110 | 2 |  |  | 5 |  |  |  |  | 170 | 3 |
 | [Spine chapter: Electromagnetism and light](#sp_14) | 9 | 24 | 2 |  |  | 1 |  |  |  |  | 36 | 2 |
 | [Spine chapter: Gravitation](#sp_15) | 75 | 139 | 10 |  |  | 6 |  | 1 |  |  | 231 | 13 |
-| [Spine chapter: Atomic and nuclear physics](#sp_16) | 2 | 373 | 2 |  | 1 | 18 |  | 1 | 2 |  | 399 | 4 |
+| [Spine chapter: Atomic and nuclear physics](#sp_16) | 2 | 374 | 2 |  | 1 | 18 |  | 1 | 2 |  | 400 | 4 |
 | [Spine chapter: Particle physics: the masses](#sp_17) | 27 | 119 |  |  | 1 | 5 |  | 4 | 1 |  | 157 |  |
 | [Spine chapter: Thermodynamics](#sp_18) | 12 | 17 | 3 |  |  |  |  |  |  |  | 32 |  |
 | [Spine chapter: Cosmology: the world as a whole](#sp_19) | 4 | 13 | 3 |  |  |  |  |  | 1 |  | 21 | 2 |
@@ -67,7 +67,7 @@ Marks: ■ proven, ▣ computed, ▤ by-hand, ◆ adopted, ◇ put-in, ○ open,
 | [What is put in: E8, the order of nodes, the tower's readings](#putin) | 3 | 4 |  | 2 | 32 | 4 | 59 |  |  | 3 | 107 | 3 |
 | [Pictures, in his words](#pictures) | 2 | 3 |  |  |  | 12 |  |  |  |  | 17 |  |
 
-Worked cases in all: 193 of 2186 results.
+Worked cases in all: 193 of 2187 results.
 
 ## Headlines
 
@@ -1344,7 +1344,7 @@ Worked cases in all: 193 of 2186 results.
 - *computed, in digits:* Over many days four named amounts on a joining root give no ladder of generations: blind, or bounded, or an exponential whose two largest values stay within a factor of three. `CRY-1673`
 - *a reading:* A mass is the amount on the joining root times how often left meets right; the counts give only the second factor. `CRY-1575`
 - *Ahead:* The amount on the joining root (blank 66): four amounts counted over many days give no ladder; the tick-by-tick sum of levels is the first count on a joining root that differs from pair to pair and grows with the days, kept as a lead.
-- Records: `CRY-1575`, `CRY-1578`, `CRY-1664`, `CRY-1665`, `CRY-1666`, `CRY-1690`, `CRY-1673`, `CRY-NEW-45`, `CRY-NEW-46`.
+- Records: `CRY-1575`, `CRY-1578`, `CRY-1664`, `CRY-1665`, `CRY-1666`, `CRY-1690`, `CRY-1673`, `CRY-NEW-45`, `CRY-NEW-379`, `CRY-NEW-46`.
 
 **HL-79. Three generations as five places less the two of the joining root** In the tick's own labels a quark doublet, a right-handed up quark and a right-handed electron (a ten) sit on one of the five places; a right-handed down quark and a lepton doublet (a five-bar) on a pair of places; twenty roots move one place to another. Whenever a ten at {k}, a five-bar on {i, j} and a neutral joining root on {s, t} add to zero, a + b + h = 0, the five places appear once each: {k} with {i, j} and {s, t} is {1, 2, 3, 4, X}; for a right-handed electron and a charged lepton-doublet root that is also enough. So one joining root on two places joins exactly the three other places, three generations: 5 - 2 = 3. The turn of three fixes one pair, {4, X}; with the joining root there the generations are the places 1, 2, 3, and one single mover, from 4 to X, pairs every left-over state with a partner and meets none of the 90 roots of the three generations.
 
@@ -4691,6 +4691,7 @@ b-Gb against the chart by region (mean, signed): N or Z = 50 2.70 (+2.70) -> 2.2
 - ▣ `CRY-NEW-366` **Nothing of the SI is missing from the cube: of its seven defining constants c, h, k_B are roots, e enters through alpha, N_A and K_cd each bring their own unit and no pure number (a count; the eye), and the caesium line brings one pure number, set by the masses and alpha; the electrical standards sit where charge puts them (R_K = h/e^2 = mu_0 c/(2 alpha) on hbar's root, K_J = 2e/h half a root, F = N_A e a count; CODATA).** Computed exactly (run 2548; physics.links.SI_DEFINING; tests/test_links.py tests 6, 7). Ampere, von Klitzing and the gas law added to the cube's laws. — runs 2548 *Open: The in-between numbers (alpha, the masses) are the other sheets' work.*
 - ▣ `CRY-NEW-367` **The SI's derived units over the four links, with current from Coulomb: the mechanical units are whole (Hz = 1/T, N, Pa, J, W); an electrical unit is whole when charge enters squared (ohm = T/L with alpha^-1, an inverse speed; siemens a speed; farad a length; henry T^2/L) and half when it enters once (C, A, V, Wb, T), carrying alpha^(n/2); the mole, the candela and Celsius are not links (a count, the eye, an offset).** Computed exactly (run 2548 part 2; physics.links.derived, NOT_LINKS; tests/test_links.py test 8). eps_0 taken as the unit (Heaviside), e = (4 pi alpha)^(1/2). — runs 2548 *Open: The machine in the links' form (survey done 14 Dec): one place for every unit, settings with exponents over the links.*
 - ▣ `CRY-NEW-368` **The machine's quadratic irrationals on the Markov ladder: phi (the golden split) has Lagrange value sqrt5, the first step, and sqrt2 (Bell's 2 sqrt2, the constants' index 2) 2 sqrt2, the second: the two most badly approximable numbers there are; sqrt3 (a body on a link) has 2 sqrt3, sqrt5 2 sqrt5, sqrt6 2 sqrt6 and the rapidities' sqrt15 numbers 2 sqrt15 to 9 sqrt15, all above 3, off the ladder.** Computed exactly (run 2549; physics.markov; tests/test_markov.py, 3 tests): periodic continued fractions, L the maximum over the period, the ladder sqrt(9 m^2 - 4)/m over the Markov numbers. — runs 2549 *Open: The list of the machine's numbers is chosen by hand from the stated results; why the golden split and Bell's value sit on the first two steps; the cubic plastic number is outside.*
+- ▣ `CRY-NEW-379` **The depth of the numbers: phi and sqrt2 are the first two steps of Markov's ladder (Hurwitz values sqrt5 and sqrt8, then sqrt221/5); e is regular in the plain continued fraction ([2; 1, 2k, 1]) and deeper than any square-root number; pi and ln 2 show no pattern plainly but are regular with whole-number squares (pi = 3 + 1^2/(6 + 3^2/(6 + ...))); and ln 2 = 2 artanh(1/3), the Mercator at the thirds.** Computed exactly where it can be (run 2555; physics.depth; tests/test_depth.py, 3 tests). A finite continued fraction is a fraction (BOT-116), a repeating one a square-root number, the rest infinite. The sheet's constants gain the group 'the numbers'. — runs 2555 *Open: Whether the algebra produces these continued fractions in its own places; the Lagrange value of every square-root number the package produces.*
 
 <a id="sp_17"></a>
 ## Spine chapter: Particle physics: the masses

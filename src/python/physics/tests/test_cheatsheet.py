@@ -51,7 +51,7 @@ def test_every_constant_ties_concept_rows_and_stands_in_a_group() -> None:
         assert row["ties"] and all(t in C.ROWS for t in row["ties"]), name
     flat = [r for _, rows in C.CONSTANT_GROUPS for r in rows]
     assert flat == list(C.CONSTANTS) and len(set(flat)) == len(flat)
-    assert [g for g, _ in C.CONSTANT_GROUPS] == ["the rates", "the couplings", "the mass ratios"]
+    assert [g for g, _ in C.CONSTANT_GROUPS] == ["the rates", "the couplings", "the mass ratios", "the numbers"]
     assert C.render().count(r"\newpage") == 4 and "the constants" in C.render()
 
 

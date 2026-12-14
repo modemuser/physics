@@ -27,6 +27,18 @@ def test_every_cell_points_at_a_test_or_a_function() -> None:
                 assert hasattr(importlib.import_module("physics." + mod), name), src
 
 
+def test_the_concepts_come_in_groups_with_conjugates_in_line() -> None:
+    """The concept rows are drawn in groups (ROW_GROUPS), each row once, in the dict's order: light; where and when
+    (time, distance, velocity); how much (energy, momentum, mass), so that time and energy, distance and momentum stand
+    at the same place in their groups (the conjugate pairs); what couples; counting ways (entropy, temperature)."""
+    from physics import cheatsheet as C
+    flat = [r for _, rows in C.ROW_GROUPS for r in rows]
+    assert flat == list(C.ROWS) and len(set(flat)) == len(flat)
+    g = dict(C.ROW_GROUPS)
+    assert g["where and when"][:2] == ("time", "distance") and g["how much"][:2] == ("energy", "momentum")
+    assert flat[0] == "light"
+
+
 def main() -> int:
     for k, t in list(globals().items()):
         if k.startswith("test_"):

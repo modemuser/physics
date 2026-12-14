@@ -257,14 +257,20 @@ def site_key(rel):
     return rel[len(SITE) + 1:] if rel.startswith(SITE + "/") else rel
 
 
-def one_map_data(raw):
-    """The JSON embedded in one-map.html (gzip, base64), decoded, so the scan reads it."""
+def one_map_split(raw):
+    """Return (raw without gzip+base64 payload, decoded JSON) for one-map.html."""
     for m in re.finditer(r"[A-Za-z0-9+/=]{4000,}", raw):
         try:
-            return gzip.decompress(base64.b64decode(m.group(0))).decode("utf-8", errors="replace")
+            decoded = gzip.decompress(base64.b64decode(m.group(0))).decode("utf-8", errors="replace")
+            return raw[:m.start()] + raw[m.end():], decoded
         except Exception:
             continue
-    return ""
+    return raw, ""
+
+
+def one_map_data(raw):
+    """The JSON embedded in one-map.html (gzip, base64), decoded, so the scan reads it."""
+    return one_map_split(raw)[1]
 
 
 def main():
@@ -284,7 +290,8 @@ def main():
         scanned += 1
         raw = open(fp, encoding="utf-8", errors="replace").read()
         if site_key(rel) == "one-map.html":
-            raw = raw + "\n" + one_map_data(raw)
+            shell, decoded = one_map_split(raw)
+            raw = shell + "\n" + decoded
         txt = mask_allowlisted(rel, raw)
         for m in FORB_CI_RE.finditer(txt):
             hits.append((rel, m.group(0)))
@@ -314,6 +321,8 @@ def main():
             continue
         site_scanned += 1
         raw = open(fp, encoding="utf-8", errors="replace").read()
+        if srel == "one-map.html":
+            raw, _ = one_map_split(raw)
         for m in SITE_FORB_CI_RE.finditer(raw):
             site_hits.append((rel, m.group(0)))
         for m in SITE_FORB_CS_RE.finditer(raw):

@@ -20,3 +20,11 @@ Results (tests/spacetime/test_cosmology.py; reader new, so red first: the module
 - The horizon's information equals the hole of N protons, 4 pi N^2 alpha_G, to 1.4e-7 (CODATA's own rounding).
 Reading: the universe's matter is 2^265 protons' worth, its horizon 2^407 bits; neither is 2^256 (the total is
 2^10.9 above Dirac's 2^254, the baryons 2^6.6 above).
+
+Part 2 (the reading: Dirac's 2^254 is the machine's count, the observed one more, the modem combining it).
+Predicted before running: the observed count over 2^254 is a round machine number if alpha_G is the world's.
+Result: N alpha_G^2 = G m_p^3 c/(2 H0 hbar^2) = 1919.80 with CODATA's alpha_G (1901.20 with the machine's 2^-127;
+the two differ by the modem's 1.0049^2). 1920 = 8 x 240 = 16 x 120 = |W(D5)| (E5's Weyl group): several machine
+counts give it, and the data cannot tell them apart: Planck's table here has no uncertainties, and H0's is about
+0.6 per cent (from the paper, from memory), so 1920 +- 12. Baryons: Omega_b N alpha_G^2 = 94.0. Published relative:
+Weinberg's m^3 ~ hbar^2 H/(G c) (1972), the same combination.

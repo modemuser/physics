@@ -44,6 +44,24 @@ def test_a_flat_universes_hubble_sphere_is_a_hole() -> None:
     assert abs(math.log2(N) - dirac - 10.907) < 0.001 and abs(math.log2(Nb) - dirac - 6.555) < 0.001
 
 
+def test_the_universes_count_is_diracs_times_a_round_number() -> None:
+    """Run 2531, part 2. Dirac's (1/alpha_G)^2 is the machine's count (alpha_G = 2^-127 put in, run 2530); the
+    observed count is more, the modem combining it. Over it: N alpha_G^2 = G m_p^3 c/(2 H0 hbar^2) = 1919.80 with
+    CODATA's alpha_G (1901.20 with the machine's 2^-127: the modem's 1.0049^2 between them); the baryons 94.0.
+    1920 = 8 x 240 = 16 x 120 = |W(D5)|: a count match within H0's precision (about 0.6 per cent; the table carries
+    no uncertainties). The same combination as Weinberg's m^3 ~ hbar^2 H/(G c)."""
+    G_, c_, mp, hbar = (codata.value(q)[0] for q in ("Newtonian constant of gravitation", "speed of light in vacuum",
+                                                        "proton mass", "reduced Planck constant"))
+    H0 = C.hubble()
+    N = c_**3 / (2 * G_ * H0 * mp)
+    alpha_G = G_ * mp * mp / (hbar * c_)
+    assert abs(N * alpha_G**2 / (G_ * mp**3 * c_ / (2 * H0 * hbar**2)) - 1) < 1e-12
+    assert abs(N * alpha_G**2 - 1919.80) < 0.01
+    assert abs(N / 2**254 - 1901.20) < 0.01
+    assert abs(C.value("Ob0")[0] * N * alpha_G**2 - 94.01) < 0.01
+    assert 1920 == 8 * 240 == 16 * 120 == 2**4 * math.factorial(5)
+
+
 def main() -> int:
     for k, t in list(globals().items()):
         if k.startswith("test_"):

@@ -66,9 +66,9 @@ ok    H-045     test_H_045_E10_weyl_vector_norm  (0.0s)
 ok    H-046     test_H_046_cosmological_billiards_E10_signature  (0.0s) 
 ok    H-047     test_H_047_E10_levels_against_11D_supergravity  (0.0s) 
 ok    H-048     test_H_048_anomaly_sums_on_each_family  (0.0s) 
-/Users/tom/dev/physics-cloud/src/python/physics/tests/laws/test_established.py:43: ComplexWarning: Casting complex values to real discards the imaginary part
+~/dev/physics-cloud/src/python/physics/tests/laws/test_established.py:43: ComplexWarning: Casting complex values to real discards the imaginary part
   aa = np.asarray(a, dtype=np.float64)
-/Users/tom/dev/physics-cloud/src/python/physics/tests/laws/test_established.py:44: ComplexWarning: Casting complex values to real discards the imaginary part
+~/dev/physics-cloud/src/python/physics/tests/laws/test_established.py:44: ComplexWarning: Casting complex values to real discards the imaginary part
   bb = np.asarray(b, dtype=np.float64)
 ok    H-064     test_H_064_weyl_walk_on_bcc  (0.0s) 
 ok    H-065     test_H_065_dirac_from_left_and_right_weyl  (0.0s) 

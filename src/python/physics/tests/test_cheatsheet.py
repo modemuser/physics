@@ -51,7 +51,7 @@ def test_every_constant_ties_concept_rows_and_stands_in_a_group() -> None:
         assert row["ties"] and all(t in C.ROWS for t in row["ties"]), name
     flat = [r for _, rows in C.CONSTANT_GROUPS for r in rows]
     assert flat == list(C.CONSTANTS) and len(set(flat)) == len(flat)
-    assert [g for g, _ in C.CONSTANT_GROUPS] == ["the rates", "the couplings", "the mass ratios", "the numbers"]
+    assert [g for g, _ in C.CONSTANT_GROUPS] == ["the rates", "the couplings", "the mass ratios"]
     assert C.render().count(r"\newpage") == 4 and "the constants" in C.render()
 
 
@@ -179,6 +179,19 @@ def test_no_cell_is_written_twice() -> None:
         if isinstance(node, ast.Dict):
             keys = [k.value for k in node.keys if isinstance(k, ast.Constant)]
             assert len(keys) == len(set(keys)), (node.lineno, sorted(k for k in set(keys) if keys.count(k) > 1))
+
+
+def test_each_number_stands_where_a_storey_first_builds_it() -> None:
+    """The number rows of the big sheet (run 2556): each has one birth cell, at the storey that first builds it (phi E4,
+    sqrt2 and sqrt3 E5, pi, ln 2, e the projection), "cannot be" before it, nothing typed after but the own clocks."""
+    births = {}
+    for name, cells in C.NUMBERS.items():
+        keys = [k for k, _, _ in C.BIG_COLUMNS]
+        filled = [k for k in keys if k in cells and cells[k][0] != C.NA]
+        births[name] = filled[0]
+        assert all(cells.get(k, (None,))[0] == C.NA for k in keys[:keys.index(filled[0])]), name
+    assert births == {r"$\varphi$": "E4", r"$\sqrt2$": "E5", r"$\sqrt3$": "E5", r"$\pi$": "projection",
+                      r"$\ln2$": "projection", r"$e$": "projection"}
 
 
 def main() -> int:

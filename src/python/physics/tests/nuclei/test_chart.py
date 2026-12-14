@@ -16,6 +16,8 @@ from collections.abc import Callable
 from typing import Any
 
 import numpy as np
+
+from physics import codata
 from numpy.typing import NDArray
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -162,7 +164,8 @@ def test_last_neutron_pays_or_not():
 # A way out releases energy when what is left is held by more than what was there. n -> p gives 0.782 MeV (neutron less hydrogen).
 # Nucleons leaving are judged on payout_less_cost (the rule in binding already acts on them); beta and helium-4 on binding.
 
-NH = 0.782
+NH = (codata.value("neutron mass energy equivalent in MeV")[0] - codata.value("proton mass energy equivalent in MeV")[0]
+      - codata.value("electron mass energy equivalent in MeV")[0])          # (m_n - m_p - m_e) c^2, CODATA
 WAYS = {
     'neutron out': ((0, -1), 0.0, nu.payout_less_cost), 'proton out': ((-1, 0), 0.0, nu.payout_less_cost),
     'two neutrons out': ((0, -2), 0.0, nu.payout_less_cost), 'two protons out': ((-2, 0), 0.0, nu.payout_less_cost),

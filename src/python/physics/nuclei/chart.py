@@ -10,7 +10,9 @@ What goes in
   fitted     PAIR = 5.280 MeV for a touching pair of units, UNIT = 1.031 MeV for a count
              (least squares on the 2457 measured nuclides of 16 nucleons and more, 9 Dec).
   put in     the ratios: push 1, layers 1/4 (twice that inside nickel-56: inner), odd 1; that exactly one pair is left out; the closures;
-             the visit of twenty positions in the worth of a bit (see BIT below).
+             the visit of twenty positions in the worth of a bit (see BIT below). All in config since run 2558: chart_push,
+             chart_layer, chart_inner, chart_inner_range, chart_odd, chart_left_out, chart_closures, chart_bit_positions
+             (nuclei.chart_shake takes each out in turn).
   a rule     no nucleon is held at a loss (see binding); nothing is put in for it.
   counted    the pairs of a pile P(u) and the spread S(k) of counts over the raster with twelve neighbours.
 
@@ -43,12 +45,17 @@ def _chart(name: str) -> float:
 # A / 20 of them, at the deuteron's worth a unit, that is the first term of the bits of kind when a bit is 20 ln 2 deuterons.
 # Until 8 Dec this was 30 counts a bit, put in (30.99 MeV).
 def bit() -> float:
-    return 20 * math.log(2) * _chart("deuteron_binding")
+    return _chart("chart_bit_positions") * math.log(2) * _chart("deuteron_binding")
 
 
-LAYER = 1 / 4     # counts for a layer seat
-# A kind closes a layer at these numbers: 2 (T_(k-1) + k) = 2, 6, 14, 28, 50, 82, 126, 184, 258, and the full tetrahedra 8 and 20.
-CLOSURES = [0, 2, 6, 8, 14, 20, 28, 50, 82, 126, 184, 258]
+LAYER = _chart("chart_layer")     # counts for a layer seat, as config holds it at import; cost() reads config live
+# A kind closes a layer at the numbers of config's chart_closures: 2 (T_(k-1) + k) = 2, 6, 14, 28, 50, 82, 126, 184, 258,
+# and the full tetrahedra 8 and 20.
+
+# Every number of the chart in config: the measured, the fitted and the put in.
+CHART_SETTINGS: tuple[str, ...] = ("helium4_binding", "deuteron_binding", "chart_pair", "chart_count", "chart_push",
+                                   "chart_layer", "chart_inner", "chart_inner_range", "chart_odd", "chart_left_out",
+                                   "chart_closures", "chart_bit_positions")
 
 
 # ---------------------------------------------------------------- the raster: how counts spread over pixels with twelve neighbours
@@ -129,7 +136,7 @@ def joining(u: float) -> float:
     if u <= 1:
         return 0.0
     def _join_whole(n: int) -> float:
-        return _chart("chart_pair") * max(_pairs_whole(n) - 1, 0.0)
+        return _chart("chart_pair") * max(_pairs_whole(n) - _chart("chart_left_out"), 0.0)
     return _between(_join_whole, u)
 
 
@@ -159,7 +166,9 @@ def kind_bits(Z: int, N: int) -> float:
 
 def _seats(n: int) -> tuple[int, int]:
     """(seats in the open layer, seats filled) for n of a kind; (1, 0) at a closure."""
-    for lo, hi in zip(CLOSURES, CLOSURES[1:]):
+    from physics import config
+    closures = config.get("chart_closures")
+    for lo, hi in zip(closures, closures[1:]):
         if lo < n < hi:
             return hi - lo, n - lo
     return 1, 0
@@ -182,9 +191,11 @@ def inner(Z: int, N: int) -> float:
     Up to 28 of each kind the nucleus is the first day's pile, three holders to a root (nickel-56 is its limit); behind it
     the count a seat is the plain 1/4. Read off as a free count it comes out 0.234 against 1/4 (9 Dec); the reason is a reading.
     """
+    from physics import config
+    lo, hi = config.get("chart_inner_range")
     t = 0.0
     for n in (Z, N):
-        if 8 < n < 28:
+        if lo < n < hi:
             s, f = _seats(n)
             t += 4 * f * (s - f) / s
     return t
@@ -197,7 +208,8 @@ def odd(Z: int, N: int) -> float:
 
 def cost(Z: int, N: int) -> float:
     """The three costs that are counted in UNIT: push, open layers, odd nucleons. The bits of kind are charged in MeV (BIT)."""
-    return push(Z, N) + LAYER * (layers(Z, N) + inner(Z, N)) + odd(Z, N)
+    return (_chart("chart_push") * push(Z, N) + _chart("chart_layer") * (layers(Z, N) + _chart("chart_inner") * inner(Z, N))
+            + _chart("chart_odd") * odd(Z, N))
 
 
 # ---------------------------------------------------------------- the formula
@@ -219,7 +231,8 @@ def binding(Z: int, N: int) -> float:
     binding is that of the nucleus without it. So binding(Z, N) is the most of payout_less_cost over all smaller nuclei
     that can be reached by taking nucleons off, down to helium-4. Nothing is put in for this.
     """
-    key = tuple(_chart(n) for n in ("helium4_binding", "deuteron_binding", "chart_pair", "chart_count"))
+    from physics import config
+    key = tuple(config.get(n) for n in CHART_SETTINGS)
     if _held.get("key") != key:                   # the chart's numbers changed (config.override): start again
         _held.clear()
         _held["key"] = key
@@ -245,8 +258,9 @@ def terms(Z: int, N: int) -> dict[str, float]:
     he4, unit = _chart("helium4_binding"), _chart("chart_count")
     own = unit * u * cost(2, 2)
     return {
-        'units': u * he4, 'pairs': joining(u), 'push': -unit * push(Z, N), 'kind': -bit() * kind_bits(Z, N),
-        'layers': -unit * LAYER * (layers(Z, N) + inner(Z, N)), 'odd': -unit * odd(Z, N), "helium-4's own cost put back": own,
+        'units': u * he4, 'pairs': joining(u), 'push': -unit * _chart("chart_push") * push(Z, N), 'kind': -bit() * kind_bits(Z, N),
+        'layers': -unit * _chart("chart_layer") * (layers(Z, N) + _chart("chart_inner") * inner(Z, N)),
+        'odd': -unit * _chart("chart_odd") * odd(Z, N), "helium-4's own cost put back": own,
         'payout less cost': payout_less_cost(Z, N), 'binding': binding(Z, N),
     }
 

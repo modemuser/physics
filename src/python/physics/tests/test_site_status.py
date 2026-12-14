@@ -6,6 +6,7 @@ import pathlib
 import statistics
 from typing import Any, cast
 
+from physics import codata
 from physics.atoms import measured as AM, valence as AV
 from physics.atoms.field import hartree_fock as HF
 from physics.nuclei import chart as NC, measured as NM
@@ -54,7 +55,7 @@ def test_nist_status_matches_package() -> None:
         == {k: v for k, v in AV.measured_configuration(z).items() if v}
     )
     assert nist["config_exact_count"] == exact
-    assert abs(float(HF.first_ionization(1)) - 13.60569312285) < 1e-6
+    assert abs(float(HF.first_ionization(1)) - codata.value("Rydberg constant times hc in eV")[0]) < 1e-6
     alpha = float(config.get("alpha_em"))
     lim = AM.limit("H I").x
     b1_meas = lim - AM.level("H I", "1s", "1/2").x

@@ -2522,10 +2522,14 @@
    "bender1999",
    "bhuyan2012"
   ],
-  "state": "hollow",
-  "records": [],
-  "runs": [],
-  "note": "Listed 9 Dec 2026. The discussion of 7 to 9 Dec had already looked at the measured table (notes/NUCLEUS.md), so this is listed after a first look, not before."
+  "state": "undecided",
+  "records": [
+   "CRY-NEW-382"
+  ],
+  "runs": [
+   2567
+  ],
+  "note": "Listed 9 Dec 2026. The discussion of 7 to 9 Dec had already looked at the measured table (notes/NUCLEUS.md), so this is listed after a first look, not before. 14 Dec, run 2567: the chart closes at 184 (two-neutron gap 1.1 to 3.5 MeV at N = 184 for Z = 110 to 124, at most 0.72 elsewhere), on the closures put in config with the E8 count behind them; nothing measured reaches 184."
  },
  {
   "id": "H-106",
@@ -2540,10 +2544,14 @@
    "iaea2026",
    "wang2021"
   ],
-  "state": "hollow",
-  "records": [],
-  "runs": [],
-  "note": "Listed 9 Dec 2026. The discussion of 7 to 9 Dec had already looked at the measured table (notes/NUCLEUS.md), so this is listed after a first look, not before."
+  "state": "part",
+  "records": [
+   "CRY-NEW-382"
+  ],
+  "runs": [
+   2567
+  ],
+  "note": "Listed 9 Dec 2026. The discussion of 7 to 9 Dec had already looked at the measured table (notes/NUCLEUS.md), so this is listed after a first look, not before. 14 Dec, run 2567: a peak at all 15 closures in chart and masses; sizes off by -2.1 to +3.8 MeV (rms 2.04); the inner-seat term carries the overshoot at 14 and 20, the layers give too little at 50 and 82."
  },
  {
   "id": "H-107",
@@ -2631,10 +2639,14 @@
   "cites": [
    "ahn2019"
   ],
-  "state": "hollow",
-  "records": [],
-  "runs": [],
-  "note": "Not tested in run 2158. On file in the notes only: the rule of no loss closes the largest misses on the neutron-rich light edge (boron-19, boron-21, carbon-22, helium-10 within 2 to 7 MeV), and notes/DECK-PLAN.md has an earlier scratch comparison (the bound e <= L against the drip line, 8 Dec)."
+  "state": "different",
+  "records": [
+   "CRY-NEW-382"
+  ],
+  "runs": [
+   2567
+  ],
+  "note": "Not tested in run 2158. On file in the notes only: the rule of no loss closes the largest misses on the neutron-rich light edge (boron-19, boron-21, carbon-22, helium-10 within 2 to 7 MeV), and notes/DECK-PLAN.md has an earlier scratch comparison (the bound e <= L against the drip line, 8 Dec). 14 Dec, run 2567: on the light edge the chart's border lies 1 to 6 neutrons inside the measured bound nuclides (F 16 and Ne 20 against 22 and 24), exact at O; from Al on it lies at or beyond the measured edge, a prediction there."
  },
  {
   "id": "H-111",
@@ -2783,13 +2795,16 @@
   ],
   "statement": "A Lambda can be bound in a nucleus: hypernuclei exist, the Lambda not excluded by the nucleons' Pauli principle (textbook, from memory)",
   "test": "Sums of roots (run 2180).",
-  "state": "hollow",
-  "records": [],
+  "state": "part",
+  "records": [
+   "CRY-NEW-382"
+  ],
   "runs": [
-   2180
+   2180,
+   2567
   ],
   "cost": "a day",
-  "note": "Only this: by charges the Lambda (u_R d_L s_R) is the neutron root of the slot {j', k0}, another slot than the neutron's {j, k0}, and Xi0 is the neutron's own root. So in the sums a Lambda is a neutron root on a slot named by the strange generation; whether a set with it is a state, and its binding, are not computed."
+  "note": "Only this: by charges the Lambda (u_R d_L s_R) is the neutron root of the slot {j', k0}, another slot than the neutron's {j, k0}, and Xi0 is the neutron's own root. So in the sums a Lambda is a neutron root on a slot named by the strange generation; whether a set with it is a state, and its binding, are not computed. 14 Dec, run 2567: hadrons.baryon(u, d, s) is a colourless neutral baryon with one strange quark whose roots are neither the neutron's nor the proton's (no exclusion); its binding in a nucleus has no route."
  },
  {
   "id": "H-118",
@@ -2802,13 +2817,16 @@
   ],
   "statement": "Every even-even nucleus with a measured ground-state spin and parity has 0+: 850 of 850 in the file (849 firm, He-10 in brackets; nine more have no entry)",
   "test": "Recount of the file; sums of like nucleon roots (run 2180).",
-  "state": "hollow",
-  "records": [],
+  "state": "part",
+  "records": [
+   "CRY-NEW-382"
+  ],
   "runs": [
-   2180
+   2180,
+   2567
   ],
   "cost": "a day",
-  "note": "Structure now: two like nucleon roots on disjoint slots sum to a place +- the changer, the same vector for the three pairings and with the places' charge of one place: a like pair forgets its slots; a p p and an n n pair at one place are the closed four. No spin is in the roots (CRY-1921), so J = 0 is not reached."
+  "note": "Structure now: two like nucleon roots on disjoint slots sum to a place +- the changer, the same vector for the three pairings and with the places' charge of one place: a like pair forgets its slots; a p p and an n n pair at one place are the closed four. No spin is in the roots (CRY-1921), so J = 0 is not reached. 14 Dec, run 2567: spin_isospin.touching gives S = 0, not degenerate, for He-4, He-6, He-8, Be-6, Be-8, C-8 (Li-6 S = 1); no orbital part, no parity, nothing above A = 8."
  },
  {
   "id": "H-119",
@@ -2822,15 +2840,17 @@
   ],
   "statement": "First 2+ energies and B(E2; 2+_1 -> 0+_1) of even-even nuclei: high energy and small strength at the closures 2, 8, 20, 28, 50, 82, 126, low energy and large strength at mid-shell; R42 = E(4+_1)/E(2+_1) from below 2 at closures to 10/3 for rotors (measured: IAEA adopted levels and gammas in registry/data; 673 nuclei with a 2+, 410 with the B(E2))",
   "test": "Counts on the measured table and the two readings of a gamma (run 2181).",
-  "state": "hollow",
+  "state": "broken",
   "records": [
-   "CRY-1943"
+   "CRY-1943",
+   "CRY-NEW-382"
   ],
   "runs": [
-   2181
+   2181,
+   2567
   ],
   "cost": "a day",
-  "note": "Measured in the repo's table (run 2181): median E(2+_1) 3973 keV doubly magic, 1333 one magic, 252 mid-shell; median B(E2) 4.3, 8.5, 78.7 W.u.; R42 1.26, 1.64, 2.66; higher at a closure than two away in 212 of 227 chains. The structure on five places: the least pair-breaking change of |S|^2 is 0 or 2 and does not follow the trend for Z, N <= 10 (rank correlation -0.16); the closures are not in the pair count; no energy, no spin."
+  "note": "Measured in the repo's table (run 2181): median E(2+_1) 3973 keV doubly magic, 1333 one magic, 252 mid-shell; median B(E2) 4.3, 8.5, 78.7 W.u.; R42 1.26, 1.64, 2.66; higher at a closure than two away in 212 of 227 chains. The structure on five places: the least pair-breaking change of |S|^2 is 0 or 2 and does not follow the trend for Z, N <= 10 (rank correlation -0.16); the closures are not in the pair count; no energy, no spin. 14 Dec, run 2567: no nuclear excitation with angular momentum and no quadrupole operator in the package."
  },
  {
   "id": "H-120",
@@ -2922,15 +2942,17 @@
   ],
   "statement": "A transition between two J = 0 states does not go by one photon (E0 only: 357 rows of the IAEA gamma file with no E1, M1 or E2 label, run 2181).",
   "test": "Spin seated three ways and scored (run 2183).",
-  "state": "hollow",
+  "state": "broken",
   "records": [
-   "CRY-1951"
+   "CRY-1951",
+   "CRY-NEW-382"
   ],
   "runs": [
-   2183
+   2183,
+   2567
   ],
   "cost": "a day",
-  "note": "Run 2183. Inside E8 the photon direction Qdir is a scalar of every so(3) in the commutant and diagonal on a cluster: no J = 1 operator, the rule is not obtained. With spin put in at E12 it is the transversality of spin one (CRY-602, Lean) with the triangle rule: carried from the textbook, not derived on clusters. Hollow until a photon operator on a cluster exists."
+  "note": "Run 2183. Inside E8 the photon direction Qdir is a scalar of every so(3) in the commutant and diagonal on a cluster: no J = 1 operator, the rule is not obtained. With spin put in at E12 it is the transversality of spin one (CRY-602, Lean) with the triangle rule: carried from the textbook, not derived on clusters. Hollow until a photon operator on a cluster exists. 14 Dec, run 2567: no J = 1 photon operator on a cluster in the package (CRY-1951 stands)."
  },
  {
   "id": "H-124",

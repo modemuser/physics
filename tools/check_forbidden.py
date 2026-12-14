@@ -108,7 +108,7 @@ THANKS_SENTENCE_RE = re.compile(
 MEASURED_RE = re.compile(r"\b(?:CODATA|PDG|GeV|MeV|keV|eV_measured|sin2thetaW_exp)\b")
 
 # Site-only scan: generated site pages under site/ must not carry old-map words or the four banned phrases.
-# Verbatim historical archives (frozen papers, README, maps) are skipped here; claims/ is scanned.
+# Papers (edited by hand in paper/ elsewhere), README, and crystal/crystal-old stay skipped here; claims/ is scanned.
 SITE_FORB_CI_RE = re.compile(
     r"\b(?:tower|gates?|a\s+reading,\s*not\s+proven|not\s+shown|looks\s+like|not\s+derived)\b",
     re.I,
@@ -117,7 +117,7 @@ SITE_FORB_CS_RE = re.compile(r"\bNOR\b")
 SITE_ARCHIVE_FILES = {
     "note.html", "letter.html", "article.html", "article-illustrated.html",
     "book.html", "questions.html", "how-it-was-made.html", "README.md",
-    "one-map.html", "crystal.html", "crystal-old.html",
+    "crystal.html", "crystal-old.html",
 }
 
 
@@ -325,6 +325,8 @@ def main():
     if site_skipped_hits:
         print("  WARNING site files exempted from the site-only scan still hold banned words (not failing): "
               + ", ".join(f"{k} {v}" for k, v in site_skipped_hits.most_common()))
+        for k, v in site_skipped_hits.most_common():
+            print(f"    SKIPPED {k}: {v}")
     for p in problems[:20]:
         print(f"  PRIVATE {p}")
     by_file = {}

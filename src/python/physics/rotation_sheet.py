@@ -23,6 +23,15 @@ is the same vector in the textbook's frame (units.to_standard, for any vector); 
 size in SI the product of the Planck units (si.in_si) to its exponents. A unit with n amperes carries charge to the
 n: a charge squared over eps_0 is an energy times a length, so its vector is half of hbar c's, the size carries
 eps_0^(n/2), and read in elementary charges it carries alpha^(n/2) (e = (4 pi alpha)^(1/2) sqrt(eps_0 hbar c)).
+
+The world in links (run 2565). A Planck size is what an observer measures for one link; the other direction is a
+measured thing over its Planck size, a pure number the machine has to explain: m_e/m_P, m_p/m_P, alpha_G = (m_p/m_P)^2,
+e/sqrt(eps_0 hbar c) = sqrt(4 pi alpha), T_CMB/T_P, 1/(H0 t_P), t0/t_P, Lambda l_P^2 = 3 Omega_Lambda (H0 t_P)^2, with
+the machine's law beside it where the package has one (alpha_G = alpha_em 2^-beth at the hinge, the universe's count).
+
+The rhyme. The 16 half links are the corners (+-1/2)^4 of the tesseract and D4's roots are +-e_i +- e_j; E8's 240 roots
+(physics.e8.ROOTS in orthonormal coordinates, BOURBAKI_E8) are 112 of the form +-e_i +- e_j and 128 corners (+-1/2)^8
+with an even number of minus signs: the same construction one level up.
 """
 from __future__ import annotations
 
@@ -50,6 +59,10 @@ UNIT_TEX = {"Hz": "Hz", "N": "N", "Pa": "Pa", "J": "J", "W": "W", "C": "C", "A":
 
 def _f(v) -> Vec:
     return tuple(Fraction(x) for x in v)
+
+
+CODATA_READ = ("vacuum electric permittivity", "electron mass", "proton mass", "elementary charge")
+"""the only CODATA values this module reads by name; every other size comes from physics.si"""
 
 
 def eps_0() -> float:
@@ -128,7 +141,7 @@ def points() -> list[Point]:
 
 
 COLOUR = {"root": "black!70", "link": "red!75!black", "even": "blue!75!black", "odd": "green!50!black"}
-SCALE = 5.4                                                   # cm per unit of length on the page
+SCALE = 4.9                                                   # cm per unit of length on the page
 
 
 def _edges(vs: list[Vec], dot: Fraction) -> list[tuple[Vec, Vec]]:
@@ -367,6 +380,129 @@ def table() -> str:
     return "\n".join(out)
 
 
+# ---- the world in links ------------------------------------------------------------------------------------------
+# The Planck sizes above are what an observer measures for one link. The other direction: a measured thing over its
+# Planck size is a pure number, the number the machine has to explain. Each row is a measured value (physics.codata,
+# physics.spacetime.measured) over the size of its row in the table, and the machine's law beside it where the package
+# has one (the couplings at the hinge, modem.projection; the universe's count, spacetime.cosmos).
+
+
+class WorldRow(NamedTuple):
+    name: str
+    formula: str                      # the pure number, and the law that rewrites it
+    value: float                      # measured over the Planck size
+    test: str                         # the test of tests/test_rotation_sheet.py that checks the row
+    machine: str = ""                 # the machine's law, if the package has one
+    machine_value: float | None = None
+
+
+def _hinge_couplings() -> tuple[Fraction, Fraction]:
+    """the machine's alpha_em and alpha_G at the hinge (modem.projection; the halvings put in, config)"""
+    from physics.modem import projection as P
+    from physics.thermo.modem_information import HINGE_U
+    return P.fine_structure(HINGE_U), P.gravitational_coupling(HINGE_U)
+
+
+def _two_to(x: Fraction, half: bool = False) -> str:
+    """a power of two as TeX, read off the Fraction (and its square root)"""
+    k = x.denominator.bit_length() - 1
+    assert x == Fraction(1, 2 ** k), x
+    return f"2^{{-{k}/2}}" if half and k % 2 else f"2^{{-{k // 2 if half else k}}}"
+
+
+def world() -> list[WorldRow]:
+    from physics.spacetime import cosmos, measured as M
+    mP, tP, TP = si.in_si("M"), si.in_si("T"), si.in_si("Theta")
+    me, mp = codata.value("electron mass")[0], codata.value("proton mass")[0]
+    e = codata.value("elementary charge")[0]
+    H0 = M.hubble()
+    age, _ = M.value("t0")
+    a_em, a_g = _hinge_couplings()
+    return [
+        WorldRow("electron mass", r"$m_e/m_P=m_e\sqrt{G/\hbar c}$", me / mP, "test_masses_in_links"),
+        WorldRow("proton mass", r"$m_p/m_P=m_p\sqrt{G/\hbar c}$", mp / mP, "test_masses_in_links",
+                 rf"$\alpha_G^{{1/2}}={_two_to(a_g, half=True)}$", math.sqrt(a_g)),
+        WorldRow("gravity", r"$\alpha_G=Gm_p^2/\hbar c=(m_p/m_P)^2$", (mp / mP) ** 2, "test_gravity_in_links",
+                 rf"$\alpha_{{em}}2^{{-\beth}}={_two_to(a_g)}$ (halvings put in)", float(a_g)),
+        WorldRow("charge", r"$e/\sqrt{\varepsilon_0\hbar c}=\sqrt{4\pi\alpha}$", e / Row.of("charge").size,
+                 "test_charge_in_links", rf"$\sqrt{{4\pi\alpha_{{em}}}}$, $\alpha_{{em}}=(1-u^2)/\beth={_two_to(a_em)}$",
+                 math.sqrt(4 * math.pi * a_em)),
+        WorldRow("CMB temperature", r"$T_{CMB}/T_P=T_{CMB}\,k_B\sqrt{G/\hbar c^5}$", M.value("Tcmb0")[0] / TP,
+                 "test_cosmos_in_links"),
+        WorldRow("Hubble time", r"$1/H_0t_P$", 1 / (H0 * tP), "test_cosmos_in_links",
+                 r"$2N\alpha_G^{1/2}$, $N\alpha_G^2=16\beth$ (put in)", 2 * cosmos.count(a_g) * math.sqrt(a_g)),
+        WorldRow("age", r"$t_0/t_P$", age * U.PREFIX["G"] * U.JULIAN_YEAR_S / tP, "test_cosmos_in_links"),
+        WorldRow("cosmological constant", r"$\Lambda l_P^2=3\Omega_\Lambda(H_0t_P)^2$",
+                 3 * M.table2("Omega_Lambda")[0] * (H0 * tP) ** 2, "test_cosmos_in_links"),
+    ]
+
+
+def _sci(x: float) -> str:
+    """three digits, with a power of ten when far from one"""
+    k = math.floor(math.log10(abs(x)))
+    if -1 <= k <= 2:
+        return f"${x:.3g}$"
+    m = x / 10 ** k
+    if round(m, 2) >= 10:
+        m, k = m / 10, k + 1
+    return f"${m:.2f}$" if k == 0 else rf"${m:.2f}\times10^{{{k}}}$"
+
+
+def world_table() -> str:
+    head = (r"in links & the pure number & measured & the machine's law & machine & measured/machine "
+            r"& checked by \\")
+    out = [r"\begin{tabular}{@{}l l r l r r l@{}}", r"\toprule", head, r"\midrule"]
+    for w in world():
+        m = (_sci(w.machine_value), f"${w.value / w.machine_value:.4f}$") if w.machine_value is not None else ("", "")
+        test = r"\texttt{\scriptsize " + w.test.replace("_", r"\_") + "}"
+        out.append(" & ".join([w.name, w.formula, _sci(w.value), w.machine, m[0], m[1], test]) + r" \\")
+    out += [r"\bottomrule", r"\end{tabular}"]
+    return "\n".join(out)
+
+
+# ---- the rhyme: the tesseract and E8 ------------------------------------------------------------------------------
+
+_H = Fraction(1, 2)
+BOURBAKI_E8 = (
+    (_H, -_H, -_H, -_H, -_H, -_H, -_H, _H),                   # node 1
+    (1, 1, 0, 0, 0, 0, 0, 0),                                 # node 2
+    (-1, 1, 0, 0, 0, 0, 0, 0),                                # node 3, then e_(k-1) - e_(k-2) for node k
+    (0, -1, 1, 0, 0, 0, 0, 0),
+    (0, 0, -1, 1, 0, 0, 0, 0),
+    (0, 0, 0, -1, 1, 0, 0, 0),
+    (0, 0, 0, 0, -1, 1, 0, 0),
+    (0, 0, 0, 0, 0, -1, 1, 0),
+)
+"""E8's simple roots (physics.e8's nodes 1..8, Bourbaki) in orthonormal coordinates; their Gram matrix is e8.CARTAN"""
+
+
+@lru_cache(maxsize=1)
+def e8_roots() -> tuple[tuple[Fraction, ...], ...]:
+    """the package's 240 roots (physics.e8.ROOTS, coefficients on the simple roots) in orthonormal coordinates"""
+    from physics import e8
+    B = [_f(b) for b in BOURBAKI_E8]
+    return tuple(tuple(sum(c * B[k][i] for k, c in enumerate(r)) for i in range(8)) for r in e8.ROOTS)
+
+
+def e8_forms() -> dict[str, int]:
+    """E8's roots by form: whole (+-e_i +- e_j, as D4's 24 one level down) and half (corners of the 8-cube)"""
+    whole = sum(all(x.denominator == 1 for x in r) for r in e8_roots())
+    return {"whole": whole, "half": len(e8_roots()) - whole}
+
+
+def _hinge_u() -> Fraction:
+    from physics.thermo.modem_information import HINGE_U
+    return HINGE_U
+
+
+def _rhyme() -> str:
+    f = e8_forms()
+    return (r"The 16 half links are the corners $(\pm\frac12)^4$ of a 4-cube, the tesseract, and $D_4$'s roots are "
+            r"$\pm e_i\pm e_j$. $E_8$'s 240 roots are built the same way one level up: "
+            rf"{f['whole']} of the form $\pm e_i\pm e_j$ and {f['half']} corners $(\pm\frac12)^8$ of the 8-cube "
+            r"with an even number of minus signs, there as long as the roots. That is why the pictures rhyme.")
+
+
 def _not_links() -> str:
     names = {"mol": "the mole", "cd": "the candela", "degC": r"the degree Celsius"}
     return "; ".join(f"{names[u]} ({why})" for u, why in U.NOT_LINKS.items())
@@ -376,7 +512,7 @@ def render() -> str:
     """one A3 page: the figure on top, the table below, a few lines on reading it"""
     return "\n".join([
         r"\documentclass[10pt]{article}",
-        r"\usepackage[a3paper,margin=1.4cm]{geometry}",
+        r"\usepackage[a3paper,margin=1.2cm]{geometry}",
         r"\usepackage{amsmath,amssymb,booktabs,xcolor,tikz}",
         r"\pagestyle{empty}\setlength{\parindent}{0pt}",
         r"\begin{document}",
@@ -398,7 +534,8 @@ def render() -> str:
         r"ones. $F_4$'s Coxeter element, of order 12, turns the plane by a twelfth of a full turn and carries the links "
         r"to the even half links, these to the odd and these back to the links: on this plane triality is a turn of "
         r"the picture, and the three colours alternate round each ring. $D_4$'s own Coxeter plane would lay the three "
-        r"classes on one hexagon, one over another. Faint lines: the edges of the two 24-cells.\par\medskip",
+        r"classes on one hexagon, one over another. Faint lines: the edges of the two 24-cells.\par\smallskip",
+        _rhyme() + r"\par\medskip",
         r"{\large\bfseries Reading it}\par\smallskip",
         r"\begin{itemize}\setlength\itemsep{2pt}\setlength\leftmargin{1em}",
         r"\item \textbf{The machine is the centre.} With $c=\hbar=G=k_B=1$ every link has its own length, one, and "
@@ -416,9 +553,16 @@ def render() -> str:
         r"$1/\varepsilon_0 c$ is the impedance of the vacuum; capacitance is $\varepsilon_0$ times a length.",
         r"\item \textbf{Not links}: " + _not_links() + ". None of them adds a direction to the frame.",
         r"\end{itemize}",
-        r"\end{minipage}\par\bigskip",
-        r"\begin{center}\renewcommand{\arraystretch}{1.3}",
+        r"\end{minipage}\par\medskip",
+        r"\begin{center}\renewcommand{\arraystretch}{1.08}",
         table(),
+        r"\end{center}",
+        r"{\large\bfseries The world in links}\par\smallskip",
+        r"A Planck size is what an observer measures for one link. The other direction: a measured thing over its "
+        r"Planck size is a pure number, the number the machine has to explain (CODATA 2022, Planck 2018). Beside it "
+        rf"the machine's law where there is one, at the hinge $u={_frac(_hinge_u())}$.\par",
+        r"\begin{center}\renewcommand{\arraystretch}{1.12}",
+        world_table(),
         r"\end{center}",
         r"\end{document}",
     ])

@@ -1,6 +1,7 @@
 """The rotation sheet (physics.rotation_sheet, run 2561): the units' frame on one page. The figure is D4's 24 roots,
 the 8 links and the 16 half links on F4's Coxeter plane; the table rotates each textbook quantity from the links into
-SI. Checked against physics.units and physics.si; the page is compiled once."""
+SI; the world in links sets measured things over their Planck sizes (run 2565). Checked against physics.units and
+physics.si; the page is compiled once."""
 from __future__ import annotations
 
 import ast
@@ -10,6 +11,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+from fractions import Fraction
 from fractions import Fraction as F
 
 from physics import codata, si
@@ -155,14 +157,17 @@ def test_nothing_measured_is_typed() -> None:
     typed = [n.value for n in ast.walk(ast.parse(src))
              if isinstance(n, ast.Constant) and type(n.value) in (int, float) and digits(n.value) >= 4]
     assert typed == [], typed
-    assert "codata.value(" not in src.replace('codata.value("vacuum electric permittivity")', "")
+    for name in R.CODATA_READ:
+        src = src.replace(f'codata.value("{name}")', "")
+    assert "codata.value(" not in src
+    assert set(R.CODATA_READ) <= {"vacuum electric permittivity", "electron mass", "proton mass", "elementary charge"}
 
 
 def test_the_page_says_what_is_not_a_link_and_compiles_to_one_page() -> None:
     tex = R.render()
     for unit, reason in U.NOT_LINKS.items():
         assert reason in tex, unit
-    for word in ("centre", "point", "rotation", "Coxeter", "triality"):
+    for word in ("centre", "point", "rotation", "Coxeter", "triality", "tesseract", "The world in links"):
         assert word in tex, word
     low = tex.lower()
     assert not [p for p in PHRASES if p.lower() in low]
@@ -176,6 +181,120 @@ def test_the_page_says_what_is_not_a_link_and_compiles_to_one_page() -> None:
         if shutil.which("pdfinfo"):
             info = subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True).stdout
             assert re.search(r"^Pages:\s+1$", info, re.M), info
+
+
+# ---- the world in links: measured things over their Planck sizes, pure numbers --------------------------------------
+
+def _world(name: str) -> R.WorldRow:
+    return next(w for w in R.world() if w.name == name)
+
+
+def test_the_world_in_links_is_measured_over_planck_sizes() -> None:
+    """A handful of rows, each a measured value over its Planck size (si.in_si, the rows of the rotation table), a
+    pure number; each names a test of this module that checks it, and the machine's law where the package has one."""
+    rows = R.world()
+    assert 6 <= len(rows) <= 10
+    tests = {n for n in globals() if n.startswith("test_")}
+    for w in rows:
+        assert w.test in tests, w.test
+        assert w.value > 0 and w.formula.startswith("$"), w.name
+        if w.machine_value is not None:
+            assert w.machine and 0.9 < w.value / w.machine_value < 1.1, w.name      # the machine meets the world
+    names = [w.name for w in rows]
+    for need in ("electron mass", "proton mass", "gravity", "charge", "CMB temperature", "Hubble time"):
+        assert need in names, need
+
+
+def test_masses_in_links() -> None:
+    """m/m_P with m_P = sqrt(hbar c/G) the mass row's Planck size; the electron below the proton by CODATA's ratio."""
+    mP = si.in_si("M")
+    assert math.isclose(R.Row.of("mass").size, mP, rel_tol=1e-15)
+    me, mp = codata.value("electron mass")[0], codata.value("proton mass")[0]
+    assert math.isclose(_world("electron mass").value, me / mP, rel_tol=1e-12)
+    assert math.isclose(_world("proton mass").value, mp / mP, rel_tol=1e-12)
+    ratio = codata.value("proton-electron mass ratio")[0]
+    assert math.isclose(_world("proton mass").value / _world("electron mass").value, ratio, rel_tol=1e-9)
+
+
+def test_gravity_in_links() -> None:
+    """alpha_G = G m_p^2/(hbar c) = (m_p/m_P)^2; the machine's alpha_em 2^-beth at the hinge is 2^-127
+    (modem.projection, the halvings put in), and the proton mass's machine value its square root."""
+    from fractions import Fraction
+    from physics.modem import projection as P
+    from physics.thermo.modem_information import HINGE_U
+    mp = codata.value("proton mass")[0]
+    g = _world("gravity")
+    assert math.isclose(g.value, si.value("G") * mp ** 2 / (si.value("hbar") * si.value("c")), rel_tol=1e-12)
+    assert math.isclose(g.value, _world("proton mass").value ** 2, rel_tol=1e-12)
+    aG = P.gravitational_coupling(HINGE_U)
+    assert aG == P.fine_structure(HINGE_U) / 2 ** P.body() == Fraction(1, 2 ** 127)
+    assert g.machine_value == float(aG) and r"2^{-127}" in g.machine
+    assert math.isclose(_world("proton mass").machine_value, float(aG) ** 0.5, rel_tol=1e-15)
+
+
+def test_charge_in_links() -> None:
+    """e over the Planck charge sqrt(eps_0 hbar c) is sqrt(4 pi alpha) (CODATA); the machine's alpha_em at the
+    hinge, (1 - u^2)/beth, gives sqrt(4 pi alpha_em) beside it."""
+    from physics.modem import projection as P
+    from physics.thermo.modem_information import HINGE_U
+    q = _world("charge")
+    e = codata.value("elementary charge")[0]
+    alpha = codata.value("fine-structure constant")[0]
+    assert math.isclose(q.value, e / R.Row.of("charge").size, rel_tol=1e-12)
+    assert math.isclose(q.value, math.sqrt(4 * math.pi * alpha), rel_tol=1e-9)
+    assert math.isclose(q.machine_value, math.sqrt(4 * math.pi * float(P.fine_structure(HINGE_U))), rel_tol=1e-15)
+
+
+def test_cosmos_in_links() -> None:
+    """Planck 2018: T_CMB/T_P, the Hubble time 1/(H0 t_P), the age t0/t_P and Lambda l_P^2 = 3 Omega_Lambda (H0 t_P)^2.
+    The Hubble time is the law of spacetime.cosmos, 2 N alpha_G^(1/2) with N alpha_G^2 = 16 beth (put in): with the
+    measured alpha_G it is 1/(H t_P) of cosmos.hubble; with the machine's 2^-127 it is the machine's value."""
+    from physics import units
+    from physics.modem import projection as P, tick_laws
+    from physics.spacetime import cosmos, measured as M
+    from physics.thermo.modem_information import HINGE_U
+    tP = si.in_si("T")
+    T = M.value("Tcmb0")
+    assert T[1] == "K" and math.isclose(_world("CMB temperature").value, T[0] / si.in_si("Theta"), rel_tol=1e-12)
+    H0 = M.hubble()
+    assert math.isclose(_world("Hubble time").value, 1 / (H0 * tP), rel_tol=1e-12)
+    age, unit = M.value("t0")
+    assert unit == "Gyr"
+    assert math.isclose(_world("age").value, age * units.PREFIX["G"] * units.JULIAN_YEAR_S / tP, rel_tol=1e-12)
+    lam = _world("cosmological constant")
+    assert math.isclose(lam.value, 3 * M.table2("Omega_Lambda")[0] * (H0 * tP) ** 2, rel_tol=1e-12)
+    mp = codata.value("proton mass")[0]
+    aG = si.value("G") * mp ** 2 / (si.value("hbar") * si.value("c"))
+    H = cosmos.hubble(aG, si.value("G"), mp, si.value("c"))
+    assert math.isclose(1 / (H * tP), 2 * cosmos.count(aG) * aG ** 0.5, rel_tol=1e-9)
+    aGm = float(P.gravitational_coupling(HINGE_U))
+    assert tick_laws.universe_count(aGm) * aGm ** 2 == 16 * P.body()
+    assert math.isclose(_world("Hubble time").machine_value, 2 * cosmos.count(aGm) * aGm ** 0.5, rel_tol=1e-12)
+
+
+def test_the_half_links_are_a_tesseract_and_e8_is_built_the_same_way_one_level_up() -> None:
+    """D4's 24 roots are +-e_i +- e_j and the 16 half links all of (+-1/2)^4, the tesseract's corners. E8's 240 roots
+    (the package's, physics.e8.ROOTS, put in orthonormal coordinates by Bourbaki's simple roots, whose Gram matrix is
+    e8.CARTAN) are 112 of the form +-e_i +- e_j and 128 corners (+-1/2)^8 with an even number of minus signs."""
+    import itertools
+    import numpy as np
+    from physics import e8
+    pm = lambda n: {v for v in itertools.product((-1, 0, 1), repeat=n) if sum(map(abs, v)) == 2}
+    assert {tuple(int(x) for x in r) for r in U.lattice_roots()} == pm(4)
+    cls = U.shortest_classes()
+    corners = {tuple(F(s, 2) for s in v) for v in itertools.product((-1, 1), repeat=4)}
+    assert cls["even halves"] | cls["odd halves"] == corners and len(corners) == 16
+    B = R.BOURBAKI_E8
+    gram = [[sum(F(x) * F(y) for x, y in zip(a, b)) for b in B] for a in B]
+    assert (np.array(gram, dtype=np.int64) == e8.CARTAN).all()
+    roots = R.e8_roots()
+    assert len(roots) == len(set(roots)) == 240 and all(sum(x * x for x in r) == 2 for r in roots)
+    whole = {r for r in roots if all(x.denominator == 1 for x in r)}
+    half = set(roots) - whole
+    assert {tuple(int(x) for x in r) for r in whole} == pm(8) and len(whole) == 112
+    even8 = {tuple(F(s, 2) for s in v) for v in itertools.product((-1, 1), repeat=8) if v.count(-1) % 2 == 0}
+    assert half == even8 and len(half) == 128
+    assert R.e8_forms() == {"whole": 112, "half": 128}
 
 
 def main() -> int:

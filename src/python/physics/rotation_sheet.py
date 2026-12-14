@@ -1,0 +1,424 @@
+"""The rotation sheet (run 2561): the units' frame on one page, and how each textbook quantity rotates from the links
+into SI.
+
+The links are time, length, mass and temperature (T, L, M, Theta), each of length one. The four constants with the
+powers of c that make them so are roots of D4 over them (physics.units):
+
+    c = L / T,   hbar / c = L M,   G / c^2 = L / M,   k_B / c^2 = M / Theta.
+
+The figure. D4's 24 roots are the vertices of a 24-cell; the 8 links and the 16 half links (the corners of the
+tesseract (+-1/2)^4) are the three classes of eight shortest vectors of D4's dual, and together another 24-cell. The
+48 together are the roots of F4: D4's roots its long roots, the three classes its short roots, and F4's mirrors are
+D4's with triality. The drawing is the projection on F4's Coxeter plane. F4's Coxeter element (the product of the
+mirrors of its four simple roots, order 12) keeps the plane and turns it by a twelfth of a full turn; it carries the
+links to the even half links, these to the odd, and these back to the links, so it is a triality, and on the plane
+triality is a turn of the picture. Each set falls on two rings of twelve, the three colours alternating round the
+short rings, and no two of the 48 points fall on one another. D4's own Coxeter plane (order 6) lays the three
+classes on one hexagon, one over another, with two of each at the centre; the plane of units.triality (which fixes a
+plane) lays four of each class on four points. Both hide what F4's plane shows.
+
+The table. A quantity is a point: its vector over the links, from units.SI, units.root and units.derived(). Its
+squared length is its shell: the links on shell 1, the constants' roots on 2. Over the roots and over the constants it
+is the same vector in the textbook's frame (units.to_standard, for any vector); its SI form is that rotation, and its
+size in SI the product of the Planck units (si.in_si) to its exponents. A unit with n amperes carries charge to the
+n: a charge squared over eps_0 is an energy times a length, so its vector is half of hbar c's, the size carries
+eps_0^(n/2), and read in elementary charges it carries alpha^(n/2) (e = (4 pi alpha)^(1/2) sqrt(eps_0 hbar c)).
+"""
+from __future__ import annotations
+
+import math
+from fractions import Fraction
+from functools import lru_cache
+from typing import NamedTuple
+
+from physics import codata, si
+from physics import units as U
+
+Vec = tuple  # four Fractions over the links (T, L, M, Theta)
+TURN = 2 * math.pi
+TWELVE = 12                                                   # F4's Coxeter number
+
+LINK_NAME = {"T": "time", "L": "length", "M": "mass", "Theta": "temperature"}
+LINK_TEX = {"T": r"$T$", "L": r"$L$", "M": r"$M$", "Theta": r"$\Theta$"}
+ROOT_NAME = {"c": "velocity", "hbar": "mass times length", "G": "length per mass", "k_B": "mass per temperature"}
+ROOT_TEX = {"c": r"$c$", "hbar": r"$\hbar/c$", "G": r"$G/c^2$", "k_B": r"$k_B/c^2$"}
+CONST_TEX = {"hbar": r"\hbar", "G": "G", "k_B": "k_B", "eps_0": r"\varepsilon_0", "c": "c"}
+BASE_TEX = (("M", "kg"), ("L", "m"), ("T", "s"), ("Theta", "K"), ("I", "A"))
+UNIT_TEX = {"Hz": "Hz", "N": "N", "Pa": "Pa", "J": "J", "W": "W", "C": "C", "A": "A", "V": "V", "ohm": r"\Omega",
+            "S": "S", "F": "F", "H": "H", "Wb": "Wb", "T": "T"}
+
+
+def _f(v) -> Vec:
+    return tuple(Fraction(x) for x in v)
+
+
+def eps_0() -> float:
+    """the vacuum electric permittivity (CODATA): how charge enters SI"""
+    return codata.value("vacuum electric permittivity")[0]
+
+
+# ---- the figure ---------------------------------------------------------------------------------------------------
+
+F4_SIMPLE = ((0, 1, -1, 0), (0, 0, 1, -1), (0, 0, 0, 1), (Fraction(1, 2), -Fraction(1, 2), -Fraction(1, 2),
+                                                           -Fraction(1, 2)))
+"""F4's simple roots over the links: two long (roots of D4), a link and an odd half link (short)"""
+
+
+def _mirror(r) -> list[list[Fraction]]:
+    r = _f(r)
+    rr = sum(x * x for x in r)
+    return [[Fraction(int(i == j)) - 2 * r[i] * r[j] / rr for j in range(4)] for i in range(4)]
+
+
+@lru_cache(maxsize=1)
+def _coxeter() -> tuple:
+    m = [[Fraction(int(i == j)) for j in range(4)] for i in range(4)]
+    for r in reversed(F4_SIMPLE):                             # this order carries links to the even half links
+        m = U._mul(m, _mirror(r))
+    return tuple(tuple(row) for row in m)
+
+
+def coxeter_element() -> list[list[Fraction]]:
+    """the product of the mirrors of F4's simple roots (last to first), exact"""
+    return [list(r) for r in _coxeter()]
+
+
+@lru_cache(maxsize=1)
+def _plane() -> tuple[tuple[float, ...], tuple[float, ...]]:
+    """an orthonormal basis (a, b) of F4's Coxeter plane in which the Coxeter element turns by +1/12 of a full turn,
+    with the link L drawn straight up: a + i b = sum_k e^(i k theta) c^k e_L picks c's eigenvalue e^(-i theta)."""
+    c = [[float(x) for x in r] for r in _coxeter()]
+    u = [float(x == "L") for x in U.LINKS]
+    a, b, p = [0.0] * 4, [0.0] * 4, u[:]
+    for k in range(TWELVE):
+        th = TURN * k / TWELVE
+        a = [x + math.cos(th) * y for x, y in zip(a, p)]
+        b = [x + math.sin(th) * y for x, y in zip(b, p)]
+        p = [sum(c[i][j] * p[j] for j in range(4)) for i in range(4)]
+    na, nb = math.sqrt(sum(x * x for x in a)), math.sqrt(sum(x * x for x in b))
+    a, b = [x / na for x in a], [x / nb for x in b]
+    # e_L projects on a alone (b . e_L = sum sin = 0); turn by a quarter so it points up
+    return tuple(-x for x in b), tuple(a)
+
+
+def project(v) -> tuple[float, float]:
+    a, b = _plane()
+    v = [float(x) for x in v]
+    return sum(x * y for x, y in zip(v, a)), sum(x * y for x, y in zip(v, b))
+
+
+class Point(NamedTuple):
+    v: Vec
+    kind: str                       # root, link, even, odd
+    xy: tuple[float, float]
+    label: str = ""
+
+
+def points() -> list[Point]:
+    cls = U.shortest_classes()
+    roots = {_f(U.root(n)): ROOT_TEX[n] for n in U.CONSTANTS}
+    out = [Point(_f(r), "root", project(r), roots.get(_f(r), "")) for r in sorted(U.lattice_roots(), reverse=True)]
+    for key, kind in (("links", "link"), ("even halves", "even"), ("odd halves", "odd")):
+        for v in sorted(cls[key], reverse=True):
+            label = ""
+            if kind == "link" and sum(v) == 1:
+                label = LINK_TEX[U.LINKS[next(i for i, x in enumerate(v) if x)]]
+            out.append(Point(_f(v), kind, project(v), label))
+    return out
+
+
+COLOUR = {"root": "black!70", "link": "red!75!black", "even": "blue!75!black", "odd": "green!50!black"}
+SCALE = 5.4                                                   # cm per unit of length on the page
+
+
+def _edges(vs: list[Vec], dot: Fraction) -> list[tuple[Vec, Vec]]:
+    return [(a, b) for i, a in enumerate(vs) for b in vs[i + 1:] if sum(x * y for x, y in zip(a, b)) == dot]
+
+
+def figure() -> str:
+    """TikZ: the 24 roots (a 24-cell, its 96 edges faint), the 24 short vectors (links and half links, the other
+    24-cell, its 96 edges faint), coloured by class; the four constants and the four links labelled"""
+    pts = points()
+    xy = {p.v: p.xy for p in pts}
+    roots = [p.v for p in pts if p.kind == "root"]
+    short = [p.v for p in pts if p.kind != "root"]
+    s = lambda q: f"({SCALE * q[0]:.3f},{SCALE * q[1]:.3f})"
+    out = [r"\begin{tikzpicture}"]
+    for a, b in _edges(roots, Fraction(1)):
+        out.append(rf"\draw[black!14, line width=0.3pt] {s(xy[a])} -- {s(xy[b])};")
+    for a, b in _edges(short, Fraction(1, 2)):
+        out.append(rf"\draw[orange!30, line width=0.3pt] {s(xy[a])} -- {s(xy[b])};")
+    for ring in sorted({round(math.hypot(*p.xy), 6) for p in pts}):
+        out.append(rf"\draw[black!10, dashed] (0,0) circle ({SCALE * ring:.3f});")
+    out.append(r"\fill[black] (0,0) circle (1.6pt);")
+    out.append(r"\node[below right=1pt, font=\scriptsize] at (0,0) {centre: $c=\hbar=G=k_B=1$};")
+    for p in pts:
+        size = "2.6pt" if p.kind == "root" else "2.2pt"
+        shape = "circle" if p.kind == "root" else "circle"
+        out.append(rf"\fill[{COLOUR[p.kind]}] {s(p.xy)} {shape} ({size});")
+        if p.label:
+            r = math.hypot(*p.xy)
+            ux, uy = p.xy[0] / r, p.xy[1] / r
+            at = (p.xy[0] + 0.07 * ux, p.xy[1] + 0.07 * uy)
+            ang = math.degrees(math.atan2(uy, ux))
+            weight = r"\bfseries" if p.kind == "link" else ""
+            out.append(rf"\node[anchor={_anchor(ang)}, inner sep=1pt, font=\large{weight}, text={COLOUR[p.kind]}] "
+                       rf"at {s(at)} {{{p.label}}};")
+    out.append(r"\end{tikzpicture}")
+    return "\n".join(out)
+
+
+def _anchor(deg: float) -> str:
+    """the anchor that puts a label outside its point, along the ray from the centre"""
+    names = ("west", "south west", "south", "south east", "east", "north east", "north", "north west")
+    return names[round((deg % 360) / 45) % 8]
+
+
+# ---- the table ----------------------------------------------------------------------------------------------------
+
+_CURRENT = U.derived()["A"][0]
+
+
+class Row(NamedTuple):
+    name: str
+    group: str
+    si_exp: tuple                     # exponents over (M, L, T, Theta, I)
+    unit: str = ""                    # a named SI unit (units.SI_DERIVED), if any
+    note: str = ""
+
+    @property
+    def amperes(self) -> int:
+        return self.si_exp[4]
+
+    @property
+    def vector(self) -> Vec:
+        """over the links: the mechanical part, and each ampere as a charge per time (Coulomb: half of hbar c)"""
+        m, l, t, th, i = self.si_exp
+        return tuple(Fraction(a) + i * b for a, b in zip((t, l, m, th), _CURRENT))
+
+    @property
+    def alpha(self) -> Fraction:
+        return Fraction(self.amperes, 2)
+
+    @property
+    def shell(self) -> Fraction:
+        return sum(x * x for x in self.vector)
+
+    @property
+    def size(self) -> float:
+        """the Planck size in SI: the product of the Planck units to the exponents, and eps_0^(n/2) for n amperes"""
+        return math.prod(si.in_si(l) ** float(x) for l, x in zip(U.LINKS, self.vector)) * eps_0() ** (self.amperes / 2)
+
+    def tex_alpha(self) -> str:
+        return "" if not self.alpha else rf"$\alpha$" if self.alpha == 1 else rf"$\alpha^{{{_frac(self.alpha)}}}$"
+
+    @classmethod
+    def of(cls, name: str) -> "Row":
+        return next(r for r in quantities() if r.name == name)
+
+
+def _si5(v4, i: int = 0) -> tuple:
+    """SI exponents (M, L, T, Theta) as in units.SI, with i amperes"""
+    return tuple(v4[:4]) + (i,)
+
+
+def _sub(a, b) -> tuple:
+    return tuple(x - y for x, y in zip(a, b))
+
+
+def _add(a, b) -> tuple:
+    return tuple(x + y for x, y in zip(a, b))
+
+
+def quantities() -> list[Row]:
+    base = lambda u: tuple(int(u == x) for x in ("M", "L", "T", "Theta")) + (0,)
+    rows = [Row(LINK_NAME[l], "the links", base({"T": "T", "L": "L", "M": "M", "Theta": "Theta"}[l])) for l in U.LINKS]
+    for n in U.CONSTANTS:
+        root_si = _add(U.SI[n][:4], tuple(U.C_POWER[n] * x for x in U.SI["c"][:4]))
+        rows.append(Row(ROOT_NAME[n], "the roots", _si5(root_si), note=ROOT_TEX[n]))
+    d = U.SI_DERIVED
+    mech = [("frequency", "Hz"), ("momentum", None), ("energy", "J"), ("action", None), ("force", "N"),
+            ("power", "W"), ("pressure", "Pa"), ("area", None), ("volume", None)]
+    other = {"momentum": _si5(_sub(d["J"][:4], U.SI["c"][:4])), "action": _si5(U.SI["hbar"][:4]),
+             "area": (0, 2, 0, 0, 0), "volume": (0, 3, 0, 0, 0)}
+    for name, unit in mech:
+        rows.append(Row(name, "mechanics", d[unit] if unit else other[name], unit or "",
+                        note=r"$\hbar$" if name == "action" else ""))
+    rows.append(Row("entropy", "heat", _si5(U.SI["k_B"][:4]), note=r"$k_B$; in $k_B$ a count of nats"))
+    em = [("charge", "C"), ("current", "A"), ("voltage", "V"), ("resistance", "ohm"), ("conductance", "S"),
+          ("capacitance", "F"), ("inductance", "H"), ("magnetic flux", "Wb"), ("magnetic field", "T")]
+    for name, unit in em:
+        rows.append(Row(name, "charge", d[unit], unit,
+                        note=r"$e=(4\pi\alpha)^{1/2}q$" if name == "charge" else ""))
+    return rows
+
+
+def over_roots(v: Vec) -> tuple[Fraction, ...]:
+    """v as a combination of the roots of c, hbar/c, G/c^2, k_B/c^2"""
+    inv = U._inverse(U._rows())
+    return tuple(sum(Fraction(v[j]) * inv[j][i] for j in range(4)) for i in range(4))
+
+
+def over_constants(v: Vec) -> dict[str, Fraction]:
+    """v as a product of powers of c, hbar, G, k_B (units.to_standard for any vector)"""
+    coeffs = dict(zip(U.CONSTANTS, over_roots(v)))
+    out = {n: x for n, x in coeffs.items() if x and n != "c"}
+    cpow = coeffs["c"] + sum(x * U.C_POWER[n] for n, x in out.items())
+    if cpow:
+        out["c"] = cpow
+    return out
+
+
+def _frac(x: Fraction) -> str:
+    x = Fraction(x)
+    if x.denominator == 1:
+        return str(x.numerator)
+    return ("-" if x < 0 else "") + rf"\frac{{{abs(x.numerator)}}}{{{x.denominator}}}"
+
+
+def _pow(sym: str, k) -> str:
+    return sym if k == 1 else f"{sym}^{{{_frac(k)}}}"
+
+
+def _monomial(e: dict[str, Fraction]) -> str:
+    order = ("hbar", "G", "k_B", "eps_0", "c")
+    num = " ".join(_pow(CONST_TEX[n], e[n]) for n in order if e.get(n, 0) > 0)
+    den = " ".join(_pow(CONST_TEX[n], -e[n]) for n in order if e.get(n, 0) < 0)
+    if not den:
+        return num or "1"
+    if " " in den:
+        den = f"({den})"
+    return f"{num or '1'}/{den}"
+
+
+def constants_tex(r: Row) -> str:
+    """the row over the constants: whole powers outside, half powers under one root"""
+    e = over_constants(r.vector)
+    if r.amperes:
+        e["eps_0"] = Fraction(r.amperes, 2)
+    whole = {n: x for n, x in e.items() if x.denominator == 1}
+    half = {n: 2 * x for n, x in e.items() if x.denominator != 1}
+    order = ("hbar", "G", "k_B", "eps_0", "c")
+    side = lambda d, sign: [_pow(CONST_TEX[n], sign * d[n]) for n in order if sign * d.get(n, 0) > 0]
+    num, den = side(whole, 1), side(whole, -1)
+    if any(x > 0 for x in half.values()):
+        num.append(rf"\sqrt{{{_monomial(half)}}}")
+    elif half:
+        den.append(rf"\sqrt{{{' '.join(side(half, -1))}}}")
+    top = r"\,".join(num) or "1"
+    if not den:
+        return f"${top}$"
+    bottom = den[0] if len(den) == 1 else "(" + r"\,".join(den) + ")"
+    return f"${top}/{bottom}$"
+
+
+def vector_tex(v: Vec) -> str:
+    return "$(" + ",".join(_frac(x) if x.denominator == 1 else rf"\tfrac{{{x.numerator}}}{{{x.denominator}}}"
+                           for x in v) + ")$"
+
+
+def roots_tex(v: Vec) -> str:
+    return vector_tex(over_roots(v))
+
+
+def si_tex(r: Row) -> str:
+    """the SI form: the base units to the row's exponents, and the named unit"""
+    exps = dict(zip(("M", "L", "T", "Theta", "I"), r.si_exp))
+    terms = [sym if exps[k] == 1 else f"{sym}^{{{exps[k]}}}" for k, sym in BASE_TEX if exps[k]]
+    base = r"\,".join(terms) or "1"
+    if r.unit and UNIT_TEX[r.unit] != base:
+        return rf"$\mathrm{{{UNIT_TEX[r.unit]}}}=\mathrm{{{base}}}$"
+    return rf"$\mathrm{{{base}}}$"
+
+
+def _unit_word(r: Row) -> str:
+    if r.unit:
+        return rf"\mathrm{{{UNIT_TEX[r.unit]}}}"
+    exps = dict(zip(("M", "L", "T", "Theta", "I"), r.si_exp))
+    terms = [sym if exps[k] == 1 else f"{sym}^{{{exps[k]}}}" for k, sym in BASE_TEX if exps[k]]
+    return r"\mathrm{" + r"\,".join(terms) + "}"
+
+
+def size_tex(r: Row) -> str:
+    x = r.size
+    k = math.floor(math.log10(abs(x)))
+    m = x / 10 ** k
+    if round(m, 2) >= 10:
+        m, k = m / 10, k + 1
+    power = "" if k == 0 else rf"\times10^{{{k}}}"
+    return rf"${m:.2f}{power}\,{_unit_word(r)}$"
+
+
+def table() -> str:
+    head = (r"quantity & over the links $(T,L,M,\Theta)$ & $|v|^2$ & over the roots $(c,\frac{\hbar}{c},\frac{G}{c^2},"
+            r"\frac{k_B}{c^2})$ & over the constants & $\alpha$ & SI form & Planck size \\")
+    out = [r"\begin{tabular}{@{}l l c l l c l r@{}}", r"\toprule", head, r"\midrule"]
+    group = None
+    for r in quantities():
+        if r.group != group:
+            if group is not None:
+                out.append(r"\addlinespace[2pt]")
+            out.append(rf"\multicolumn{{8}}{{@{{}}l}}{{\textit{{{r.group}}}}} \\")
+            group = r.group
+        name = r.name + (f" ({r.note})" if r.note else "")
+        out.append(" & ".join([name, vector_tex(r.vector), f"${_frac(r.shell)}$", roots_tex(r.vector),
+                               constants_tex(r), r.tex_alpha(), si_tex(r), size_tex(r)]) + r" \\")
+    out += [r"\bottomrule", r"\end{tabular}"]
+    return "\n".join(out)
+
+
+def _not_links() -> str:
+    names = {"mol": "the mole", "cd": "the candela", "degC": r"the degree Celsius"}
+    return "; ".join(f"{names[u]} ({why})" for u, why in U.NOT_LINKS.items())
+
+
+def render() -> str:
+    """one A3 page: the figure on top, the table below, a few lines on reading it"""
+    return "\n".join([
+        r"\documentclass[10pt]{article}",
+        r"\usepackage[a3paper,margin=1.4cm]{geometry}",
+        r"\usepackage{amsmath,amssymb,booktabs,xcolor,tikz}",
+        r"\pagestyle{empty}\setlength{\parindent}{0pt}",
+        r"\begin{document}",
+        r"{\LARGE\bfseries The rotation sheet: the links and SI}\par\medskip",
+        r"The links are time $T$, length $L$, mass $M$ and temperature $\Theta$, each of length one. The constants, "
+        r"with the powers of $c$ that make them so, are roots of $D_4$ over them: "
+        r"$c=L/T$, $\hbar/c=LM$, $G/c^2=L/M$, $k_B/c^2=M/\Theta$ (determinant 2, Gram determinant 4).\par\smallskip",
+        r"\begin{minipage}[c]{0.56\textwidth}\centering",
+        figure(),
+        r"\end{minipage}\hfill",
+        r"\begin{minipage}[c]{0.42\textwidth}\small",
+        r"\textcolor{%s}{$\bullet$}~the 24 roots of $D_4$, the vertices of a 24-cell\\" % COLOUR["root"],
+        r"\textcolor{%s}{$\bullet$}~the 8 links $\pm T,\pm L,\pm M,\pm\Theta$\\" % COLOUR["link"],
+        r"\textcolor{%s}{$\bullet$}~8 half links $\frac12(\pm1,\pm1,\pm1,\pm1)$, an even number of minus signs\\"
+        % COLOUR["even"],
+        r"\textcolor{%s}{$\bullet$}~8 half links, an odd number of minus signs\par\medskip" % COLOUR["odd"],
+        r"The projection is on the Coxeter plane of $F_4$, whose roots are these 48: $D_4$'s roots the long ones, the "
+        r"links and half links (the tesseract's 16 corners; links and half links make the dual 24-cell) the short "
+        r"ones. $F_4$'s Coxeter element, of order 12, turns the plane by a twelfth of a full turn and carries the links "
+        r"to the even half links, these to the odd and these back to the links: on this plane triality is a turn of "
+        r"the picture, and the three colours alternate round each ring. $D_4$'s own Coxeter plane would lay the three "
+        r"classes on one hexagon, one over another. Faint lines: the edges of the two 24-cells.\par\medskip",
+        r"{\large\bfseries Reading it}\par\smallskip",
+        r"\begin{itemize}\setlength\itemsep{2pt}\setlength\leftmargin{1em}",
+        r"\item \textbf{The machine is the centre.} With $c=\hbar=G=k_B=1$ every link has its own length, one, and "
+        r"every quantity is a pure number: the centre of the figure, all four constants at 1.",
+        r"\item \textbf{A quantity is a point}: its vector over the links. Its squared length is its shell: the links "
+        r"on shell 1, the constants' roots on 2, momentum on 3, energy on 9. A whole combination of the roots lies in "
+        r"$D_4$; a link is a half sum of roots, in $D_4$'s dual.",
+        r"\item \textbf{SI is the rotation.} Written over the roots, the same vector is a product of the constants; "
+        r"a link rotated into the standard view is a Planck unit, and a quantity's size in SI is the product of the "
+        r"Planck units to its exponents (CODATA 2022, $\hbar=h/2\pi$ from the exact $h$).",
+        r"\item \textbf{Charge.} $q^2/\varepsilon_0$ is an energy times a length, so a charge is half of "
+        r"$\hbar c$'s vector, and a unit with $n$ amperes carries $\varepsilon_0^{n/2}$ in SI. Read in elementary "
+        r"charges it carries $\alpha^{n/2}$: $e=(4\pi\alpha)^{1/2}\,q$ with $q=\sqrt{\varepsilon_0\hbar c}$; "
+        r"$\alpha$ is the one pure number charge brings. Resistance is an inverse velocity, and its Planck size "
+        r"$1/\varepsilon_0 c$ is the impedance of the vacuum; capacitance is $\varepsilon_0$ times a length.",
+        r"\item \textbf{Not links}: " + _not_links() + ". None of them adds a direction to the frame.",
+        r"\end{itemize}",
+        r"\end{minipage}\par\bigskip",
+        r"\begin{center}\renewcommand{\arraystretch}{1.3}",
+        table(),
+        r"\end{center}",
+        r"\end{document}",
+    ])

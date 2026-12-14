@@ -21,10 +21,10 @@ import numpy as np
 
 from physics.atoms.field.grid import RadialGrid
 
-from physics import links
+from physics import si
 
-HARTREE_EV = links.convert(1, "E_h", "eV")                                    # the Hartree energy in eV (CODATA 2022)
-HARTREE_CM = links.convert(1, "E_h", "cm^-1")                                 # the Hartree energy per cm (h c)
+HARTREE_EV = si.convert(1, "E_h", "eV")                                    # the Hartree energy in eV (CODATA 2022)
+HARTREE_CM = si.convert(1, "E_h", "cm^-1")                                 # the Hartree energy per cm (h c)
 _LETTER = {"s": 0, "p": 1, "d": 2, "f": 3}
 
 

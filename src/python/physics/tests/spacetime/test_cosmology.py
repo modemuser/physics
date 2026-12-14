@@ -4,7 +4,7 @@ from __future__ import annotations
 import math
 import sys
 
-from physics import codata, links
+from physics import codata, si
 from physics.spacetime import measured as C
 
 
@@ -36,7 +36,7 @@ def test_a_flat_universes_hubble_sphere_is_a_hole() -> None:
     R = c_ / H0
     S_nats = 4 * math.pi * R * R / (4 * lP * lP)
     alpha_G = (codata.value("Newtonian constant of gravitation over h-bar c")[0]
-               * links.convert(codata.value("proton mass energy equivalent in MeV")[0], "MeV", "GeV") ** 2)
+               * si.convert(codata.value("proton mass energy equivalent in MeV")[0], "MeV", "GeV") ** 2)
     assert abs(math.log2(N) - 264.893) < 0.001 and abs(math.log2(Nb) - 260.541) < 0.001
     assert abs(math.log2(S_nats / math.log(2)) - 406.973) < 0.001
     assert abs(S_nats / (4 * math.pi * N * N * alpha_G) - 1) < 1e-4

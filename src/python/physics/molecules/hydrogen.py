@@ -127,8 +127,8 @@ def let_go(R_a: "np.ndarray", E_e1s: "np.ndarray", release_at: float = 1.2) -> d
     from scipy.integrate import solve_ivp
     from scipy.interpolate import CubicSpline
     from scipy.linalg import eigh_tridiagonal
-    from physics import config, links
-    hartree_cm = links.convert(1, "E_h", "cm^-1")
+    from physics import config, si
+    hartree_cm = si.convert(1, "E_h", "cm^-1")
     R = np.append(np.asarray(R_a, float), [R_a[-1] + 1.2, R_a[-1] + 2.6])
     E = np.append(0.5 * np.asarray(E_e1s, float), [0.0, 0.0])
     V = CubicSpline(R, E)

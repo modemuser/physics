@@ -44,8 +44,8 @@ BORROWED_LAWS: tuple[str, ...] = (
 )
 
 # h c / e x 100 [eV cm], exact in SI (CODATA 2022), from the named units
-from physics import links as _links
-CM_INV_TO_EV: float = _links.convert(1, "cm^-1", "eV")
+from physics import si as _si
+CM_INV_TO_EV: float = _si.convert(1, "cm^-1", "eV")
 
 # 8 symmetric (+-1, +-1, +-1) hops of the BCC lattice
 _BCC_STEPS: NDArray[np.int64] = np.array(

@@ -9,7 +9,7 @@ import numpy as np
 
 from physics.particles import feynman
 from physics.modem import lens, modulation
-from physics import codata, links, particles
+from physics import codata, si, particles
 from physics.e8 import ROOTS
 from physics.machine.tick import day_sum, rings
 
@@ -192,7 +192,7 @@ def test_the_screening_of_the_charge_by_pairs() -> None:
     import math
     from physics.modem import screening as S
     from physics.particles import measured as M
-    gev = lambda i: links.convert(M.mass(i).value, "MeV", "GeV")          # the PDG table's MeV, in GeV
+    gev = lambda i: si.convert(M.mass(i).value, "MeV", "GeV")          # the PDG table's MeV, in GeV
     a0 = codata.value("fine-structure constant")[0]
     assert abs(S.pair_screening(1e-12, 1.0, 1.0, a0)) < 1e-12
     assert abs(S.pair_screening(4 * (1 - 1e-9), 1.0, 1.0, a0) - S.pair_screening(4 * (1 + 1e-9), 1.0, 1.0, a0)) < 1e-6      # a square-root cusp
@@ -222,11 +222,11 @@ def test_the_hadrons_screening_read_backwards() -> None:
     screens 0.02749); with c and b at 1.5 and 4.8 GeV the light three screen from 67 MeV (m_pi/2 = 70)"""
     from physics.modem import screening as S
     from physics.particles import measured as M
-    a0, MZ = codata.value("fine-structure constant")[0], links.convert(M.mass("S044").value, "MeV", "GeV")
+    a0, MZ = codata.value("fine-structure constant")[0], si.convert(M.mass("S044").value, "MeV", "GeV")
     assert abs(S.place_for_screening(0.0276, MZ, 11 / 3, a0) - 0.307) < 0.001
     assert abs(S.place_for_screening(0.0276, MZ, 2.0, a0, fixed=[(1.5, 4 / 3), (4.8, 1 / 3)]) - 0.067) < 0.001
     m_n = (codata.value("proton mass energy equivalent in MeV")[0] + codata.value("neutron mass energy equivalent in MeV")[0]) / 2
-    assert abs(S.pair_screening(MZ ** 2, links.convert(m_n, "MeV", "GeV") / 3, 11 / 3, a0) - 0.02749) < 2e-5
+    assert abs(S.pair_screening(MZ ** 2, si.convert(m_n, "MeV", "GeV") / 3, 11 / 3, a0) - 0.02749) < 2e-5
 
 
 def test_the_modems_numbers_and_their_chance() -> None:
@@ -317,7 +317,7 @@ def test_gravity_is_the_charge_halved_once_per_tick_of_the_body() -> None:
     aG = P.gravitational_coupling(hinge)
     assert aG == P.fine_structure(hinge) / 2 ** P.body() == Fraction(1, 2 ** 127)
     world_aG = (codata.value("Newtonian constant of gravitation over h-bar c")[0]
-                * links.convert(codata.value("proton mass energy equivalent in MeV")[0], "MeV", "GeV") ** 2)
+                * si.convert(codata.value("proton mass energy equivalent in MeV")[0], "MeV", "GeV") ** 2)
     assert abs(world_aG / float(aG) - 1.0049) < 1e-4
     planck_over_proton = codata.value("Planck mass")[0] / codata.value("proton mass")[0]
     assert abs(float(aG) ** -0.5 / 1.3044e19 - 1) < 1e-4 and abs(planck_over_proton / 1.3012e19 - 1) < 1e-4

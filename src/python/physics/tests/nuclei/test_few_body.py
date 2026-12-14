@@ -5,12 +5,12 @@ import sys
 
 import numpy as np
 
-from physics import config, links
+from physics import config, si
 from physics.nuclei import few_body as F
 
 # measured, passed in here only: the nucleons' mean rest energy m c^2 (CODATA 2022, MeV) and hbar c (MeV fm)
 M_N = F.nucleon_rest_energy()
-HBAR_C = links.hbar_c("MeV", "fm")
+HBAR_C = si.hbar_c("MeV", "fm")
 B_D = config.get("deuteron_binding")   # the deuteron's binding (IAEA, nuclei.measured), the setting nuclei.chart reads
 
 

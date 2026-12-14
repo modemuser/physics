@@ -16,7 +16,7 @@ constant (N_A) together and no pure number: amount of substance is a count.
 
 Nothing here is measured: the exponents are the SI's definitions, and DEFINITIONS holds the exact numbers that are
 definitions, not measurements (decimal prefixes, the Julian year, the astronomical unit, the parsec). The measured
-values (CODATA) and the named units built from them are physics.links, on the application side.
+values (CODATA) and the named units built from them are physics.si, on the application side.
 """
 from __future__ import annotations
 

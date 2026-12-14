@@ -6,7 +6,7 @@ from fractions import Fraction as F
 from math import pi, sqrt
 
 from physics import codata
-from physics import links as K
+from physics import si as K
 
 
 def test_time_restored_the_four_constants_are_a_basis_of_d4() -> None:
@@ -165,7 +165,7 @@ def test_the_pure_part_is_on_the_math_side_and_the_definitions_are_exact() -> No
     from physics import sides, units
     from physics.particles import measured as pdg
     from physics.spacetime import measured as planck
-    assert sides.side("physics.units") == "math" and sides.side("physics.links") == "application"
+    assert sides.side("physics.units") == "math" and sides.side("physics.si") == "application"
     assert pdg.TO_MEV == {"eV": 1e-6, "keV": 1e-3, "MeV": 1.0, "GeV": 1e3, "TeV": 1e6}
     assert planck.AU == units.AU_M == 149597870700.0 and planck.MPC == units.MPC_M
     assert K.convert(1, "Mpc", "pc") == 1e6 and K.convert(1, "julian_year", "s") == 365.25 * 86400

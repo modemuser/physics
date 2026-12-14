@@ -59,6 +59,56 @@ hand), what it rests on, what is still open, and the runs behind it (`sims/runNN
 first, what was predicted before running, what came out, slips). Open items are issues. Withdrawn records stay,
 marked withdrawn.
 
+
+## The code: a generator with the world as its test suite
+
+The method and the code grew together, and the code is now where the physics lives. The package `physics`
+(`src/python/physics`) generates everything: the numbers in the papers, the cheat sheets, the tables on this site. The
+measured world enters as tests: CODATA, the PDG, NIST and the IAEA tables are read by data modules, and a law holds
+where its test against them passes. Changing a setting in config and rerunning the tests shows at once which laws
+still hold and which break.
+
+**The package, by the sides of the modem.** `physics/sides.py` says which side each module stands on and what it may
+read; `test_sides` enforces it.
+
+| Side | Modules | What it holds |
+|---|---|---|
+| math | `e8`, `alphabet`, `units` | the diagrams, roots and lattices; the shares; the four axes and the constants as roots. Reads nothing of physics |
+| machine | `machine`, `particles` | E8 and its tick; the names of its roots (one set of particle labels) |
+| modem | `modem`, `stack` | E9: modulation and demodulation, the projection, the stack of frames |
+| spacetime | `spacetime` | the complement of E8 at E12, signature (3, 1) |
+| observer | `observer` | sees the modem's screen only |
+| universe | `universe` | holds a machine, its modem and its observers; the step loop |
+| application | `atoms`, `nuclei`, `molecules`, `light`, `quantum`, `thermo`, ... | physics computed on top; may read any side, no side reads it |
+
+`config` (the settings and their prices) and `bus` (the frames that cross between the sides) belong to every side.
+
+**The world as data.** `codata.py`, `particles/measured.py`, `atoms/measured.py`, `nuclei/measured.py`,
+`spacetime/measured.py`; the tables themselves and the scripts that fetched them are in `registry/data/`.
+
+**Laws as tests.** `physics/tests/` mirrors the package. `tests/laws/` holds the named laws and the established results
+as tests, one per result, each docstring carrying the result's source and statement; what is not yet tested is listed
+with its reason in `tests/NOT_TESTED.md`. The comparison lists (`particles/pdg_views.py` and its siblings) are read by
+both the tests and this site, so a number on a page is the number a test checked.
+
+**Proofs.** Lean 4 in `src/lean/`: `Physics` (the structure's own objects), `Reached` (named laws, each stated where
+the objects of `Physics` meet it), `Laws` (textbook statements as targets), `Mixed`, and `Contrib` (outside
+contributions awaiting review).
+
+**The record.** `registry/` holds one record per result (`results/*.jsonl`), the established results
+(`established.json`) and the book's sections (`headlines.json`); `sims/runNNNN/lab_notes.md` says for each run what was
+searched, predicted and found. `sheets/` holds the generated cheat sheets, `tools/` the site and the checks.
+
+**Where to start reading.** `physics/machine_sheet.py` builds the storeys E0 to E16 concept by concept, each from the
+functions that compute it; `physics/universe.py` runs a world end to end; `physics/tests/laws/test_established.py`
+is the list of what is claimed against the literature.
+
+Run one module's tests:
+
+```
+cd src/python && python -m physics.tests.particles.test_pdg_views
+```
+
 ## Four lengths of text
 
 The same work is written at four lengths, each saying what the shorter one says with more detail: the note, the

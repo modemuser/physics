@@ -93,6 +93,33 @@ def test_the_quadratic_candidate_is_kept_by_reflection_only() -> None:
     assert all(sum(Mo.brightness_of(a, d) for d in Mo.CARRIERS) == 2 for a in ROOTS)
 
 
+def test_CRY_NEW_332_distance_on_the_waves() -> None:
+    """Holds (run 2510). A body's move over a window splits by the tick's clocks, c = sum over d in (1, 2, 3, 5) of the
+    move of the clock's own piece, c_d = M_w P_d a (modem.durations.clock_moves), exactly. The steady clock (d = 1)
+    moves every link alike when the window is a whole number of link orders (8 ticks; windows 8, 16, 40, 120 here): all
+    time, no space (at 30 it does leave space). So the
+    distance (the space part c - (1/4) sum c) is made by the clocks of 2, 3 and 5 alone, space(c) = sum over d > 1 of
+    space(c_d); over the year (120) those add to nothing on every link, and a window of 8 shows space on some roots."""
+    from fractions import Fraction
+    from physics.modem import durations as D
+    moved = {}
+    for w in (8, 16, 40, 120):
+        n_space = 0
+        for a in ROOTS:
+            cd = D.clock_moves(a, w)
+            c = D.per_link(a, w)
+            assert tuple(sum(cd[d][j] for d in Mo.CARRIERS) for j in range(4)) == c
+            assert D.space_part(cd[1]) == (0, 0, 0, 0)
+            assert D.space_part(c) == tuple(sum(D.space_part(cd[d])[j] for d in (2, 3, 5)) for j in range(4))
+            if w == 120:
+                assert all(x == 0 for d in (2, 3, 5) for x in cd[d])
+            n_space += any(x != 0 for x in D.space_part(c))
+        moved[w] = n_space
+    assert moved[120] == 0 and moved[8] > 0
+    # a window that is not a whole number of link orders (30) leaves space on the steady clock too
+    assert any(any(x != 0 for x in D.space_part(D.clock_moves(a, 30)[1])) for a in ROOTS)
+
+
 def main() -> int:
     for k, t in list(globals().items()):
         if k.startswith("test_"):

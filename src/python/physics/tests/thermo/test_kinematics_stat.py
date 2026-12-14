@@ -97,6 +97,26 @@ def test_CRY_NEW_269_velocity_statistical() -> None:
     assert abs(mom["mean_v"]) < 1e-15 and abs(mom["mean_v2"] - 0.2) < 1e-14
 
 
+def test_CRY_NEW_333_distance_statistical() -> None:
+    """Holds (run 2510). The ruler psi = 2 omega read from B ticks, psi_hat = 2 omega_hat with omega_hat a binomial
+    share: unbiased, Var(psi_hat) = 4 alpha omega / B = (1 - u^2)/B, and relative to the ruler Var(psi_hat)/psi^2 = N/B
+    with N = alpha/omega the clock. Checked by summing the binomial law exactly (B = 6 draws) on all 240 roots, with
+    the roots' own shares; the relative error is e^(-phi)/sqrt(B): the further the observer's depth phi, the sharper."""
+    from math import comb
+    for a in ROOTS:
+        ev, od = F.sides(a)
+        B = ev + od
+        alpha, omega = Fraction(od, B), Fraction(ev, B)
+        n = 6
+        pmf = [comb(n, k) * omega ** k * alpha ** (n - k) for k in range(n + 1)]
+        psi = 2 * omega
+        mean = sum(p * 2 * Fraction(k, n) for k, p in enumerate(pmf))
+        var = sum(p * (2 * Fraction(k, n) - mean) ** 2 for k, p in enumerate(pmf))
+        v, rel = Kin.ruler_variance(n, alpha, omega)
+        assert mean == psi and var == v == Fraction(1 - (omega - alpha) ** 2, n) and rel == var / psi ** 2 == alpha / (omega * n)
+        assert abs(math.sqrt(float(rel * n)) - math.exp(-0.5 * math.log(float(omega / alpha)))) < 1e-12
+
+
 def main() -> int:
     for k, t in list(globals().items()):
         if k.startswith("test_"):

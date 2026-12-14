@@ -156,3 +156,22 @@ def seesaw_boost(root, y: float) -> tuple[float, float, float]:
     ep = ev * math.exp(y)
     op = od * math.exp(-y)
     return ep + op, ep - op, 4.0 * ep * op
+
+
+# ---- a chronon's velocity on the waves, and a move's speed on the screen (run 2510) --------------------------------------
+
+def wave_velocity(root):
+    """u = f s2 / (15 E) from the clocks alone: f the day's sum (the steady wave), s2 its alternating sum (the wave of
+    period two), E = b1 + 15 b2 + 10 b3 + 6 b5 the brightness weighted by turns (exact Fraction)."""
+    from fractions import Fraction
+    from physics.machine import tick
+    b = Mo.brightness(root)
+    E = b[1] + 15 * b[2] + 10 * b[3] + 6 * b[5]
+    return Fraction(tick.day_sum(root) * tick.alternating_sum(root)) / (15 * E)
+
+
+def screen_speed(c) -> float:
+    """|dx|/dt of a link move c on E12's screen (modem.modem.point): 1 for a move on one link (null), 0 for a body at rest."""
+    from physics.modem import modem
+    d = modem.point(tuple(int(x) for x in c))
+    return float(np.linalg.norm(d[1:]) / d[0]) if d[0] else float("inf")

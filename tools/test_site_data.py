@@ -77,11 +77,14 @@ def check_iaea(site_dir: str) -> None:
         assert by_name[name]["kind"] == s.kind
         assert by_name[name]["source"] == expected_src
     iaea_html = open(os.path.join(site_dir, "status", "iaea.html"), encoding="utf-8").read()
+    status_html = open(os.path.join(site_dir, "status", "index.html"), encoding="utf-8").read()
     for name in ("helium4_binding", "deuteron_binding", "chart_pair", "chart_count"):
         assert name in iaea_html, name
     assert "28.2960" not in iaea_html
     assert "<code>28.296</code>" in iaea_html
-    assert "least-squares" in iaea_html
+    fit_rec = config.PRICES["chart_pair"].record
+    assert fit_rec in iaea_html and "2457" in iaea_html and "2540" in iaea_html
+    assert fit_rec in status_html and "2457" in status_html and "2540" in status_html
 
 
 def check_nist(site_dir: str) -> None:

@@ -514,6 +514,35 @@ def render_trend_svg(history: list[dict]) -> str:
     return "\n".join(lines)
 
 
+def _iaea_prices_note(iaea: dict) -> tuple[str, str]:
+    """Build IAEA settings notes directly from config.PRICES fields in iaea['settings']."""
+    settings = iaea.get("settings") or []
+    fitted = [
+        st for st in settings
+        if st.get("kind") == "put in" and "fitted" in str(st.get("source", "")).lower()
+    ]
+    meas = [
+        st for st in settings
+        if st.get("kind") == "put in" and "(IAEA)" in str(st.get("source", ""))
+    ]
+    fitted_names = ", ".join(f"<code>{html.escape(str(st['name']))}</code>" for st in fitted)
+    fitted_recs = "; ".join(dict.fromkeys(html.escape(str(st.get("record") or "")) for st in fitted if st.get("record")))
+    meas_parts = ", ".join(
+        f"<code>{html.escape(str(st['name']))}</code> ({html.escape(str(st.get('source') or ''))})"
+        for st in meas
+    )
+    n_shown = int(iaea.get("measured_count") or 0)
+    full_note = (
+        f"{fitted_names}: {fitted_recs}; {meas_parts}. "
+        f"This page compares against all {n_shown} IAEA measured ground states."
+    )
+    short_note = (
+        f"({len(meas)} IAEA measured bindings, {len(fitted)} fitted terms in <code>physics.config</code>: "
+        f"{fitted_recs}; {n_shown} nuclides compared here)"
+    )
+    return full_note, short_note
+
+
 def render_iaea_html(iaea: dict) -> str:
     bins_rows = "".join(
         f"<tr><td>{html.escape(b['label'])}</td>"
@@ -536,8 +565,10 @@ def render_iaea_html(iaea: dict) -> str:
             f"<tr><td><code>{html.escape(str(st['name']))}</code></td>"
             f"<td>{html.escape(str(st['kind']))}</td>"
             f"<td class='num'><code>{html.escape(val_str)}</code></td>"
-            f"<td>{html.escape(str(st['source']))}</td></tr>"
+            f"<td>{html.escape(str(st['source']))}</td>"
+            f"<td>{html.escape(str(st.get('record') or ''))}</td></tr>"
         )
+    iaea_note, _ = _iaea_prices_note(iaea)
     pts_json = json.dumps(iaea["points"], separators=(",", ":"))
     body = f"""
 <header class="hero">
@@ -554,9 +585,9 @@ def render_iaea_html(iaea: dict) -> str:
 
 <section class="panel">
   <h2 style="margin-top:0">Settings from <code>physics.config</code></h2>
-  <p><code>chart_pair</code> and <code>chart_count</code> are least-squares fits to this same IAEA table, and B(He-4) (<code>helium4_binding</code>) and B(d) (<code>deuteron_binding</code>) are measured values from it.</p>
+  <p>{iaea_note}</p>
   <table class="data">
-    <thead><tr><th>Name</th><th>Kind</th><th class="num">Value</th><th>Source</th></tr></thead>
+    <thead><tr><th>Name</th><th>Kind</th><th class="num">Value</th><th>Source</th><th>Record</th></tr></thead>
     <tbody>{''.join(settings_rows)}</tbody>
   </table>
 </section>
@@ -755,6 +786,7 @@ def render_pdg_html(pdg: dict) -> str:
 
 def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, history: list[dict], ver: str) -> str:
     nist_med = f"{nist['median_rel_err'] * 100:.1f}%" if nist["median_rel_err"] is not None else "n/a"
+    _, iaea_short_note = _iaea_prices_note(iaea)
     trend_svg = render_trend_svg(history)
 
     sec_blocks = []
@@ -796,7 +828,7 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
     <h2>IAEA nuclei</h2>
     <p>Ground-state binding energies across all <strong>{iaea['measured_count']}</strong> measured nuclides: coverage
       <strong>{iaea['coverage'] * 100:.1f}%</strong>, median relative error <strong>{iaea['median_rel_err'] * 100:.3f}%</strong>,
-      mean |error| <strong>{iaea['mean_abs_err_MeV']:.3f} MeV</strong> (2 measured bindings and 2 least-squares fitted terms in <code>physics.config</code>).</p>
+      mean |error| <strong>{iaea['mean_abs_err_MeV']:.3f} MeV</strong> {iaea_short_note}.</p>
     <div class="links"><a href="iaea.html">Open IAEA chart</a> · <a href="iaea.json">iaea.json</a></div>
   </article>
 

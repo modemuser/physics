@@ -146,6 +146,27 @@ def test_the_one_gives_every_quantity_one() -> None:
     assert S.positive_real_roots(0, 40) == 0 and S.clocks(0) == {}
 
 
+def test_the_constants_are_born_below_the_holon() -> None:
+    """Where the holon's constants first appear (the units columns E1..E7): the primes of the day are born one storey
+    each, 2 at E1, 3 at E3, 5 at E4 (with phi = 2 cos pi/5), and E8 joins them into one clock 30 = 2.3.5; 120 is born as
+    |W(E4)| = 5! and returns as E8's positive roots (1/alpha = 120); 1920, the universe's count N alpha_G^2, is |W(E5)|."""
+    from math import lcm
+    clocks = {n: S.clocks(n) for n in range(9)}
+    born = {}
+    for n in range(9):
+        for p in (2, 3, 5):
+            if p not in born and any(k % p == 0 for k in clocks[n]):
+                born[p] = n
+    assert born == {2: 1, 3: 3, 5: 4}
+    assert S.clocks(8) == {30: 1} and lcm(2, 3, 5) == 30
+    roots = [S.positive_real_roots(n, 40) for n in range(9)]
+    assert roots == [0, 1, 2, 4, 10, 20, 36, 63, 120]
+    weyl = [S.group_order(n) for n in range(9)]
+    assert weyl[:6] == [1, 2, 4, 12, 120, 1920] and weyl[4] == roots[8]
+    from physics import config
+    assert config.get("universe_combinations") == weyl[5]
+
+
 def test_the_holon_gives_each_quantity_its_numbers() -> None:
     """E8 over its 240 roots (the sides E_e, E_o of a day): time 1 tick, a day 30 (the clock Phi_30); energy
     E = E_e + E_o whole, 6 to 30; momentum p = E_e - E_o whole, 0, +-1, +-3, +-5; velocity u = p/E a fraction, 0,

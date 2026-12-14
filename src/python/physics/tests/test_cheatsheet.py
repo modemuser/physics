@@ -97,6 +97,7 @@ def test_the_big_sheet_is_minimal() -> None:
     assert C.split_cell(r"$\tfrac{3}{30}$: the hour (put in)") == ("", r"$\tfrac{3}{30}$$^\dagger$")
     assert C.split_cell(r"$E=E_e+E_o$: $6,12,14,15,19,20,30$") == (r"$E=E_e+E_o$", r"$6,12,14,15,19,20,30$")
     assert C.split_cell("one link a step") == ("one link a step", "")
+    assert C.split_cell(r"clocks $5$, $\varphi=2\cos\frac\pi5$; $|W|=120$") == ("", r"$5$, $\varphi=2\cos\frac\pi5$, $|W|=120$")
 
 
 def test_no_cell_is_written_twice() -> None:

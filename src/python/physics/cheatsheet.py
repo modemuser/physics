@@ -663,7 +663,15 @@ def _storey(**cells) -> dict:
 
 UNITS: dict[int, dict] = {n: _storey() for n in range(17)}
 UNITS[0] = {q: ("$1$", ONE) for q in UNITS_QUANTITIES}
-UNITS[1] = _storey(time=(r"clock $-1$: back after $2$", CLOCKS))
+BORN = _SO + "test_the_constants_are_born_below_the_holon"
+_CLK = {1: "2", 2: "2, 2", 3: "2, 3", 4: "5", 5: "2, 8", 6: "3, 12", 7: "2, 18"}
+_RTS = {1: 1, 2: 2, 3: 4, 4: 10, 5: 20, 6: 36, 7: 63}
+_WEY = {1: "2", 2: "4", 3: "12", 4: "120", 5: "1920", 6: "51840", 7: "2903040"}
+_GOLD = {4: r", $\varphi=2\cos\frac\pi5$"}
+for _n in range(1, 8):
+    UNITS[_n] = _storey(time=(rf"clocks ${_CLK[_n]}$" + _GOLD.get(_n, ""), BORN),
+                        charge=(rf"${_RTS[_n]}$ positive roots", BORN),
+                        information=(rf"$|W|={_WEY[_n]}$", BORN))
 UNITS[8] = _storey(
     light=(r"$|u|\le\frac13$: not one holon's", _R("distance", "holon")),
     time=(r"$1$ tick; day $30$ ($\Phi_{30}$)", HOLON_UNITS),
@@ -717,9 +725,9 @@ BIG_COLUMNS: tuple[tuple[str, int | None, str], ...] = tuple(
     for col in ([(k, n, _LABEL[k]) for k in LAYERS_AT[n]] if n in LAYERS_AT else [(f"E{n}", n, "")])
 ) + tuple((k, None, _LABEL[k]) for k in VIEWS)
 
-_MACROS = re.compile(r"\\(?:d|t)?frac|\\sqrt|\\pi|\\ln|\\pm|\\mp|\\times|\\cdot|\\infty|\\ldots|\\dots|\\phi|\\,|\;|\\!")
+_MACROS = re.compile(r"\\(?:d|t)?frac|\\sqrt|\\pi|\\ln|\\cos|\\sin|\\pm|\\mp|\\times|\\cdot|\\infty|\\ldots|\\dots|\\phi|\\,|\;|\\!")
 
-_SYMBOL = re.compile(r"^\s*(1/)?\\?[A-Za-z]+(_\{?[^}=]*\}?)?(\^\{?[^}=]*\}?)?\s*$")
+_SYMBOL = re.compile(r"^\s*(1/)?\|?\\?[A-Za-z]+\|?(_\{?[^}=]*\}?)?(\^\{?[^}=]*\}?)?\s*$")
 
 
 def _is_value(formula: str) -> bool:

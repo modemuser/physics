@@ -20,17 +20,17 @@ from types import ModuleType
 from typing import Callable, cast
 
 from . import registry, test_alphabet, test_cheatsheet, test_config, test_labels, test_layers_sheet, test_objects, test_observer, test_paper, test_pipeline, test_sides, test_site_status, test_storeys_below, test_textbook_labels, test_universe
-from .atoms import (test_atom, test_binding, test_coulomb_from_the_net, test_element_views, test_feynman_kac, test_field, test_hydrogen, test_manybody, test_outliers, test_recoil,
+from .atoms import (test_alpha_from_the_hinge, test_atom, test_binding, test_coulomb_from_the_net, test_element_views, test_feynman_kac, test_field, test_hydrogen, test_manybody, test_outliers, test_recoil,
                     test_valence)
 from .e8 import test_icosian, test_series_overview
 from .laws import test_edge_cases, test_established, test_laws, test_views_of_the_basics
 from .light import test_coupling, test_kernel, test_light, test_views as test_light_views
 from .machine import test_conservation, test_loop, test_plate, test_reflect, test_world
-from .modem import test_e12_tick, test_families_seesaw, test_forces, test_views, test_four_frame_window, test_light, test_modem, test_momentum, test_momentum_lens, test_recoil, test_seesaw, test_places, test_screen, test_action
+from .modem import test_spin_law_on_the_roots, test_unification, test_e12_tick, test_families_seesaw, test_forces, test_views, test_four_frame_window, test_light, test_modem, test_momentum, test_momentum_lens, test_recoil, test_seesaw, test_places, test_screen, test_action
 from .molecules import test_hydrogen as test_hydrogen_molecule, test_molecule_views, test_water, test_water_views
 from .nuclei import test_census, test_chart, test_day_split, test_few_body, test_force, test_nucleon_views, test_nucleus_views, test_period_product, test_seesaws, test_slots, test_sweep
 from . import test_codata
-from .particles import test_higgs, test_kinematics as test_particle_kinematics, test_masses, test_measured, test_particles, test_vertices
+from .particles import test_goldstones, test_higgs, test_kinematics as test_particle_kinematics, test_masses, test_measured, test_particles, test_vertices
 from .quantum import test_born, test_exchange, test_fermions, test_spin, test_thread
 from .spacetime import test_cosmology, test_cosmos, test_dictionary, test_durations, test_gravity, test_higher, test_stretch, test_ways
 from .thermo import test_boltzmann, test_entropy, test_modem_information, test_information, test_kinematics_stat, test_temperature
@@ -44,7 +44,7 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("modem", test_modem), ("modem/screen", test_screen), ("modem/four-frame window", test_four_frame_window), ("modem/places", test_places), ("modem/e12 tick", test_e12_tick), ("modem/light", test_light), ("modem/momentum", test_momentum), ("modem/momentum lens", test_momentum_lens), ("modem/recoil", test_recoil), ("modem/seesaw", test_seesaw), ("modem/families seesaw", test_families_seesaw), ("modem/views", test_views), ("modem/forces", test_forces), ("pipeline", test_pipeline), ("observer", test_observer), ("sides", test_sides), ("modem/action", test_action),
     ("spacetime/cosmology", test_cosmology), ("spacetime/cosmos", test_cosmos), ("spacetime/dictionary", test_dictionary), ("spacetime/durations", test_durations), ("spacetime/gravity", test_gravity), ("spacetime/higher", test_higher), ("spacetime/stretch", test_stretch), ("spacetime/ways", test_ways),
     ("particles", test_particles), ("particles/kinematics", test_particle_kinematics), ("particles/masses", test_masses), ("particles/vertices", test_vertices),
-    ("particles/higgs", test_higgs), ("particles/measured", test_measured), ("codata", test_codata),
+    ("particles/higgs", test_higgs), ("particles/goldstones", test_goldstones), ("particles/measured", test_measured), ("codata", test_codata),
     ("quantum/born", test_born), ("quantum/spin", test_spin), ("quantum/exchange", test_exchange),
     ("quantum/fermions", test_fermions), ("quantum/thread", test_thread),
     ("light", test_light), ("light/kernel", test_kernel), ("light/coupling", test_coupling), ("light/views", test_light_views),
@@ -53,7 +53,7 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("nuclei/sweep", test_sweep), ("nuclei/chart", test_chart), ("nuclei/period product", test_period_product),
     ("atoms", test_atom), ("atoms/binding", test_binding), ("atoms/hydrogen", test_hydrogen), ("atoms/recoil", test_recoil),
     ("atoms/valence", test_valence), ("atoms/element views", test_element_views), ("atoms/outliers", test_outliers), ("atoms/feynman_kac", test_feynman_kac),
-    ("atoms/manybody", test_manybody), ("atoms/field", test_field), ("atoms/coulomb from the net", test_coulomb_from_the_net),
+    ("atoms/manybody", test_manybody), ("atoms/field", test_field), ("atoms/coulomb from the net", test_coulomb_from_the_net), ("atoms/alpha from the hinge", test_alpha_from_the_hinge), ("modem/spin law on the roots", test_spin_law_on_the_roots), ("modem/unification", test_unification),
     ("molecules/hydrogen", test_hydrogen_molecule), ("molecules/molecule views", test_molecule_views), ("molecules/water", test_water), ("molecules/water views", test_water_views),
     ("thermo/boltzmann", test_boltzmann), ("thermo/information", test_information), ("thermo/kinematics", test_kinematics_stat), ("thermo/temperature", test_temperature), ("thermo/entropy", test_entropy), ("thermo/modem_information", test_modem_information),
 )

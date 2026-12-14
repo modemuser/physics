@@ -163,8 +163,21 @@ def test_neon_second_order_all_electrons() -> None:
     assert abs(ne["E2"] + 0.32132) < 2e-5
 
 
+def test_first_ionization_takes_the_p_electron() -> None:
+    """The first ionization of B to Ne and Al to Ar takes the outer p electron, not the s below it: Hartree-Fock
+    (atoms.field.hartree_fock.first_ionization, the configurations averaged, no correlation) below NIST
+    (atoms.measured) and within 15 per cent of it for each (worst O and S, 12.8). Taking the s electron instead put
+    neon at more than twice its measured value."""
+    from physics.atoms import measured
+    from physics.atoms.field import hartree_fock as X
+    ie = measured.ionization_energies(0)
+    for z in (*range(5, 11), *range(13, 19)):
+        hf, nist = X.first_ionization(z), ie[z][1].x
+        assert 0.85 * nist < hf < nist, (z, ie[z][0], hf, nist)
+
+
 def main() -> int:
-    for t in (test_the_engine_on_hydrogen_and_helium, test_the_outliers_early_in_a_row_lie_below_the_threshold, test_exact_exchange_reaches_the_hartree_fock_limit_and_the_lithium_2p, test_dirac_one_electron_levels, test_second_order_correlation_on_helium_and_lithium, test_outlier_configurations_come_from_one_place, test_the_exact_engine_moves_chromium, test_exact_exchange_reaches_beryllium_and_argon, test_helium_and_lithium_ionization_with_exact_exchange, test_the_local_engine_moves_chromium_and_copper, test_ionization_of_silver_and_gold_with_dirac, test_the_exact_engine_moves_with_dirac_and_with_correlation, test_second_order_helium_by_l_max, test_neon_second_order_all_electrons):
+    for t in (test_the_engine_on_hydrogen_and_helium, test_the_outliers_early_in_a_row_lie_below_the_threshold, test_exact_exchange_reaches_the_hartree_fock_limit_and_the_lithium_2p, test_dirac_one_electron_levels, test_second_order_correlation_on_helium_and_lithium, test_outlier_configurations_come_from_one_place, test_the_exact_engine_moves_chromium, test_exact_exchange_reaches_beryllium_and_argon, test_helium_and_lithium_ionization_with_exact_exchange, test_the_local_engine_moves_chromium_and_copper, test_ionization_of_silver_and_gold_with_dirac, test_the_exact_engine_moves_with_dirac_and_with_correlation, test_second_order_helium_by_l_max, test_neon_second_order_all_electrons, test_first_ionization_takes_the_p_electron):
         t()
         print(f"ok {t.__name__}")
     return 0

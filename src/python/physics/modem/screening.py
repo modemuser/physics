@@ -17,7 +17,10 @@ Nothing measured is held here: masses, alpha(0) and the hadrons' part are argume
 from __future__ import annotations
 
 import math
+from functools import lru_cache
 from typing import Iterable
+
+BORROWED_LAWS: tuple[str, ...] = ("spin_screening_law",)
 
 
 def pair_screening(s: float, mass: float, colours_charge2: float, alpha0: float) -> float:
@@ -149,16 +152,108 @@ def strong_inverse_coupling(energy: float, from_energy: float, inverse_alpha0: f
                             thresholds: Iterable[float], colours: int = 3, light: int = 3) -> float:
     """1/alpha_s at energy, run at one loop from 1/alpha_s(from_energy) = inverse_alpha0 (run 2392).
 
-    d(1/alpha_s)/d ln mu = b0/(2 pi), b0 = 11 N_c/3 - 2 n_f/3, with n_f the number of quark masses in thresholds below
+    d(1/alpha_s)/d ln mu = b0/(2 pi), b0 = 11 N_c/3 - 2 n_f/3 counted on E8's gluon roots (strong_b0_from_roots,
+    run 2539; colours must be E8's 3), with n_f the number of quark masses in thresholds below
     the scale (one step at each) plus the light quarks always on (light: u, d, s by default). On the modem ln mu is the Mercator distance, so 1/alpha_s is a straight line on it,
     bent at each quark's place. Masses are arguments: nothing measured is held here.
     """
+    assert colours == 3, "E8's colour roots are SU(3)'s"
     marks = sorted(set(thresholds))
     lo, hi = sorted((from_energy, energy))
     points = [lo] + [m for m in marks if lo < m < hi] + [hi]
     inv = 0.0
     for a, b in zip(points, points[1:]):
         nf = light + sum(1 for m in marks if m <= a)
-        b0 = 11 * colours / 3 - 2 * nf / 3
+        b0 = float(strong_b0_from_roots(nf))
         inv += b0 / (2 * math.pi) * math.log(b / a)
     return inverse_alpha0 + (inv if energy > from_energy else -inv)
+
+
+# ------------------------------------------------------------------- the hinge read the modem's way (run 2538)
+# The on-shell form above is the coupling of a scattering at energy sqrt(s): each light pair carries ln(s/m^2) - 5/3.
+# The modem reads distance only: a pair lighter than the scale mu screens by w (charge squared, colours counted) times
+# its Mercator distance ln(mu^2/m^2) = 2 (phi_mu - phi_m), a heavier pair not at all (MS-bar, decoupled). Above M_W
+# the W pair antiscreens with weight -21/4 and a matching constant 1/6 (counted on E8's W roots, run 2539). Then
+#     1/alpha(0) = 1/alpha(mu) + sum_f (w_f / 3 pi) ln(mu^2/m_f^2) - (1/6)/pi.
+
+def _with_the_w(pairs, w_mass: float):
+    return list(pairs) + [(w_mass, float(w_weight()))]
+
+
+def modem_screening(mu: float, pairs) -> float:
+    """sum over pairs lighter than mu of (w/3 pi) ln(mu^2/m^2): what the pairs add to 1/alpha between 0 and mu"""
+    return sum(w / (3 * math.pi) * 2 * math.log(mu / m) for m, w in pairs if m < mu)
+
+
+def inverse_alpha_at_zero_read_by_the_modem(inverse_coupling: float, mu: float, pairs, w_mass: float) -> float:
+    """1/alpha(0) when 1/inverse_coupling is the modem's coupling at the scale mu (mu >= w_mass: the W counted)"""
+    assert mu >= w_mass
+    return inverse_coupling + modem_screening(mu, _with_the_w(pairs, w_mass)) - float(w_matching()) / math.pi
+
+
+def modem_reading_slope(mu: float, pairs, w_mass: float) -> float:
+    """d(1/alpha(0))/d ln mu at fixed 1/alpha(mu): (2/3 pi) times the weights of the pairs lighter than mu"""
+    return sum(2 * w / (3 * math.pi) for m, w in _with_the_w(pairs, w_mass) if m < mu)
+
+
+def scale_for_inverse_alpha_at_zero(target: float, inverse_coupling: float, pairs, w_mass: float,
+                                    lo: float, hi: float) -> float:
+    """the scale mu in [lo, hi] at which reading inverse_coupling the modem's way gives 1/alpha(0) = target"""
+    g = lambda mu: inverse_alpha_at_zero_read_by_the_modem(inverse_coupling, mu, pairs, w_mass) - target
+    a, b = math.log(lo), math.log(hi)
+    assert g(lo) * g(hi) < 0
+    for _ in range(200):
+        c = (a + b) / 2
+        a, b = (c, b) if g(math.exp(a)) * g(math.exp(c)) > 0 else (a, c)
+    return math.exp((a + b) / 2)
+
+
+# ---------------------------------------------------------- one spin law on E8's gauge roots (run 2539)
+# c(s) = -(-1)^(2s) ((2s)^2 - 1/3) Tr G^2 (config "spin_screening_law", borrowed): 2/3 a Weyl fermion, 1/3 a complex
+# scalar, -11/3 a gauge root. Tr G^2 over the force roots is counted on E8 (particles: gluon, W, X).
+
+def spin_weight(two_s: int) -> "Fraction":
+    """c(s) per Weyl fermion (2s = 1), complex scalar (0) or gauge root (2), per unit Tr G^2"""
+    from fractions import Fraction
+    from physics import config
+    dia, _ = config.get("spin_screening_law")
+    return -(-1) ** two_s * (Fraction(two_s * two_s) - dia)
+
+
+def photon_charge(p) -> "Fraction":
+    return p.charge
+
+
+def colour_t3(p) -> "Fraction":
+    """the colour generator T3c = (w0 - w1)/2 on a root's force weight"""
+    from fractions import Fraction
+    return Fraction(p.force[0] - p.force[1], 2)
+
+
+def gauge_root_trace(name: str, generator) -> "Fraction":
+    """sum over E8's roots of that name (gluon, W, X) of the generator squared"""
+    from fractions import Fraction
+    from physics import particles
+    return sum((generator(p) ** 2 for p in particles.of(name)), Fraction(0))
+
+
+def w_weight() -> "Fraction":
+    """the W pair's screening weight in units of a Dirac pair's 4/3: its roots (spin 1) and the Goldstones they eat
+    (one complex scalar per pair of roots, spin 0)"""
+    from fractions import Fraction
+    t = gauge_root_trace("W", photon_charge)
+    return (spin_weight(2) * t + spin_weight(0) * t / 2) / Fraction(4, 3)
+
+
+def w_matching() -> "Fraction":
+    """the W's matching constant when it decouples: (1/12) Tr Q^2 over its roots"""
+    from physics import config
+    _, m = config.get("spin_screening_law")
+    return m * gauge_root_trace("W", photon_charge)
+
+
+@lru_cache(maxsize=None)
+def strong_b0_from_roots(n_f: int) -> "Fraction":
+    """b0 = -(c(1) Tr_gluon T3c^2 + n_f x 2 Weyl x c(1/2) x 1/2): 11 - (2/3) n_f"""
+    from fractions import Fraction
+    return -(spin_weight(2) * gauge_root_trace("gluon", colour_t3) + n_f * 2 * spin_weight(1) * Fraction(1, 2))

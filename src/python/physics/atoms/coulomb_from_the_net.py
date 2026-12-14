@@ -92,3 +92,45 @@ def largest_tan_m(alpha: float, C_lat: float, part_of_lamb: float = 0.005) -> fl
 def largest_step_m(alpha: float, C_lat: float, part_of_lamb: float = 0.005) -> float:
     """the longest step in metres: tan m times the electron's reduced Compton length (CODATA)"""
     return largest_tan_m(alpha, C_lat, part_of_lamb) * codata.value("reduced Compton wavelength")[0]
+
+
+# ------------------------------------------------------------------------------------------------------------------
+# The 1s on the walk with two chiralities (run 2537): quantum.spin's no-pair 16-component walk (runs 2230, 2265) on
+# the same Green kernel. Its momentum ball leaves a cutoff error falling as 1/(q_c a_B)^2; the limit, over m, is
+#     delta_1s = delta_0 + C_spin alpha^2 tan^2 m,   delta_0 = Brown and Ravenhall's no-pair Dirac 1s.
+
+BOX_1S = 14.0   # Bohr radii: the 1s outside R = 7 a_B weighs e^-14 (1 + 14 + 98) ~ 1e-4, costing ~3e-5 of the Rydberg;
+               # run 2265's 22 a_B was for the 2s and 2p. q_c a_B = 2 pi n_max / BOX_1S, so n_max = 22 reaches 9.9.
+
+
+def spin_walk_1s(alpha: float, m: float, n_max: int, box: float = BOX_1S) -> float:
+    """delta_1s = E_1s/E1c - 1 on the two-chirality walk, a box of `box` Bohr radii, a momentum ball of n_max shells"""
+    from physics.quantum import spin
+    L = spin._choose_box(alpha, m, box)
+    p = spin.solve_walk_fine_structure(alpha, m, L, n_max=n_max, way="V")
+    return p.e_1s / (-math.tan(m) * alpha * alpha / 2) - 1.0
+
+
+def cutoff_limit(alpha: float, m: float, n_maxs: tuple[int, int] = (19, 22)) -> float:
+    """delta_1s with the momentum cutoff removed: linear in x = 1/(q_c a_B)^2, q_c a_B = 2 pi n_max / BOX_1S, to x = 0"""
+    x = [(BOX_1S / (2 * math.pi * n)) ** 2 for n in n_maxs]
+    y = [spin_walk_1s(alpha, m, n) for n in n_maxs]
+    slope = (y[1] - y[0]) / (x[1] - x[0])
+    return y[1] - slope * x[1]
+
+
+def brown_ravenhall_1s(alpha: float) -> float:
+    """Brown and Ravenhall's no-pair Dirac 1s as delta = E/E1c - 1 (quantum.spin's quadrature)"""
+    from physics.quantum import spin
+    return spin.brown_ravenhall_levels(alpha, 1.0)["e_1s"] / (-alpha * alpha / 2) - 1.0
+
+
+def dirac_1s(alpha: float) -> float:
+    """Dirac's 1s as delta = E/E1c - 1: (1 - sqrt(1 - alpha^2))/(alpha^2/2) - 1 = alpha^2/4 + ..."""
+    return (1 - math.sqrt(1 - alpha * alpha)) / (alpha * alpha / 2) - 1.0
+
+
+def klein_gordon_1s(alpha: float) -> float:
+    """Klein and Gordon's 1s as delta: E = M (1 + alpha^2/(1/2 + sqrt(1/4 - alpha^2))^2)^(-1/2); 5 alpha^2/4 + ..."""
+    e = (1 + alpha * alpha / (0.5 + math.sqrt(0.25 - alpha * alpha)) ** 2) ** -0.5
+    return (1 - e) / (alpha * alpha / 2) - 1.0

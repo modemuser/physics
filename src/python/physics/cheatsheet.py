@@ -1,13 +1,13 @@
 """The cheat sheet of holon theory: concepts by layers (run 2452).
 
 Rows are concepts (energy, momentum, ...), columns the layers: the holon (E8, the tick's two sides); the modem's four
-stages (the waves, the projection, the screen, the lens); and four views of an observer (relativistic, quantum,
-statistical, Newtonian). A cell is a formula with its source, one of
+stages (the waves, the projection, the screen, the lens); and four views of an observer (relativistic, Newtonian,
+quantum, statistical: along the cube's edges). A cell is a formula with its source, one of
     test:<file>::<fn>   a test of the suite (tests/<file>): the law as a test
     fn:<module>.<name>  the package function that defines it
 The sheet holds no physics: every fact lives in its module and its test (tests/test_cheatsheet.py resolves them).
 A cell that is None is open: nothing in the package yet. `render()` writes the landscape LaTeX: first the overview of
-the E series (SERIES, run 2521), then the concepts, the things and the constants.
+the E series (SERIES, run 2521), then the cube of physics (CUBE), the concepts, the things and the constants.
 """
 from __future__ import annotations
 
@@ -22,10 +22,12 @@ COLUMNS: tuple[tuple[str, str, str], ...] = (
     ("projection", "projection", "E9: counts to clock and ruler"),
     ("screen", "screen", "E12: the four null links"),
     ("lens", "lens", "the observer's depth y"),
+    # the views along the cube's edges (CUBE): relativistic at the corner c = 1 with Newton, its slow reading, beside
+    # it; then the edges hbar (quantum) and k_B (statistical)
     ("einstein", "relativistic", "Einstein"),
+    ("newton", "Newtonian", "Newton: the slow limit"),
     ("quantum", "quantum", "Schr\\\"odinger, Dirac, Born, Bell"),
     ("statistical", "statistical", "Boltzmann, Shannon"),
-    ("newton", "Newtonian", "Newton: the slow limit"),
 )
 GROUPS = (("the holon", 2), ("the modem", 4), ("the views", 4))
 
@@ -156,7 +158,7 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
         "waves": (r"$f=\sum g_t=-6Y$ (steady wave), $s_2=\sum(-1)^tg_t=30T_3$ (wave of two)", T + "modem/test_seesaw.py::test_the_charges_are_the_day_sums_and_momentum_their_cross_term"),
         "projection": (r"$\alpha=\frac{1-u^2}{120}$: $\frac1{128}$ at the hinge $u=-\frac14$", T + "modem/test_modem.py::test_the_fine_structure_constant_through_the_modem"),
         "screen": (r"$Y(-1,-1,-1,0)+T_3(1,1,1,-2)+$ colour", F + "modem.screen.charge_image"),
-        "lens": (r"the holon's $1/128$ read at $E_m$, screened to $1/\alpha(0)$; NIST's hydrogen needs $E_m=185$ GeV $=1.07\,m_t$ (owed)", T + "atoms/test_binding.py::test_owed_the_holon_sets_the_energy_at_which_hydrogens_alpha_is_read"),
+        "lens": (r"the holon's $1/128$ read by the modem at $M_Z$ (Mercator distances, the $W$ counted): $1/\alpha(0)=137.06$", T + "atoms/test_alpha_from_the_hinge.py::test_the_hinge_read_at_the_z_with_the_w_gives_alpha_at_zero"),
         "einstein": (r"comoving $-2\langle s,s\rangle=\tfrac32(1-v^2)$; $\partial_\mu F^{\mu\nu}=J^\nu$ ($\alpha$ put in, Maxwell borrowed)",
                      T + "light/test_views.py::test_CRY_NEW_282_charge_relativistic"),
         "quantum": (r"anomalies cancel", T + "laws/test_laws.py::test_CRY_109_anomaly_cancellation"),
@@ -422,8 +424,8 @@ CONSTANTS: dict[str, dict] = {
         "holons": None, "waves": None,
         "projection": (r"$\alpha=\frac{1-u^2}{120}$; $\tfrac1{128}$ at the hinge $u=-\tfrac14$", FINE),
         "screen": None,
-        "lens": (r"$\tfrac1{128}$ read at $E_m$, screened to $\alpha(0)$ by $e,\mu,\tau,t$ and the quarks; hydrogen needs $E_m=1.07\,m_t$ (owed)",
-                 T + "atoms/test_binding.py::test_owed_the_holon_sets_the_energy_at_which_hydrogens_alpha_is_read"),
+        "lens": (r"$\tfrac1{128}$ at $M_Z$, each pair by $\frac{N_cQ^2}{3\pi}\ln\frac{\mu^2}{m^2}$, the $W$ at $-\tfrac{21}4$: $1/\alpha(0)=137.06$",
+                 T + "atoms/test_alpha_from_the_hinge.py::test_the_hinge_read_at_the_z_with_the_w_gives_alpha_at_zero"),
         "einstein": None,
         "quantum": (r"one pair screens $0$ at zero energy, far above $\tfrac{\alpha}{3\pi}N_cQ^2(2L-\tfrac53)$", T + "modem/test_modem.py::test_the_screening_of_the_charge_by_pairs"),
         "statistical": None, "newton": None,
@@ -464,6 +466,93 @@ CONSTANTS: dict[str, dict] = {
         "quantum": (r"$Q=\tfrac23$ solved for $m_\tau$ from $m_e,m_\mu$: within one $\sigma$ of the PDG", T + "laws/test_established.py::test_H_096_koide_tau_prediction_2026"),
         "statistical": None, "newton": None,
     },
+}
+
+
+# The cube of physics (14 Dec): c is the unit, not an axis (relativistic is the bottom truth, Newton its slow reading at
+# every corner); the axes are hbar and G (a square) and k_B (a cube). A corner is the set of constants switched on
+# ("c" alone: none); its cell lists its named laws, each (LaTeX, pointer) as everywhere, None where the law is open (no
+# test in the package: its text says what would fill it). The diagonals carry the pure numbers: ends, the number drawn
+# on the line, and the cell of the key below the cube.
+CUBE_AXES = ("hbar", "G", "k_B")
+CUBE_CORNERS: dict[str, tuple[str, str]] = {
+    "c": ("relativistic", r"$c=1$"),
+    "hbar": ("quantum", r"$\hbar$"),
+    "G": ("gravity", r"$G$"),
+    "hbar G": ("quantum in gravity", r"$\hbar\,G$"),
+    "k_B": ("statistical", r"$k_B$"),
+    "hbar k_B": ("quantum statistical", r"$\hbar\,k_B$"),
+    "G k_B": ("heat in gravity", r"$G\,k_B$"),
+    "hbar G k_B": ("horizons", r"$\hbar\,G\,k_B$"),
+}
+_LW = T + "laws/test_laws.py::"
+_LE = T + "laws/test_established.py::"
+_VB = T + "laws/test_views_of_the_basics.py::"
+CUBE: dict[str, dict[str, tuple[str, str] | None]] = {
+    "c": {
+        "Einstein": (r"Einstein $E=m\cosh\varphi$, $p=m\sinh\varphi$, $m^2=E^2-p^2$", T + "modem/test_views.py::test_einstein_from_the_two_sides"),
+        "Lorentz": (r"Lorentz: the interval kept, $\Delta t'=\gamma\,\Delta t$, $L'=L/\gamma$", _LW + "test_CRY_075_lorentz_transformations"),
+        "time dilation": (r"time dilation: a moving walker ticks slower (light clock, twins)", _LW + "test_CRY_149_time_dilation_from_speed"),
+        "E=mc2": (r"$E=mc^2$: $a,-a$ radiate two lights", ROWS["light"]["holons"][1]),
+        "Newton": (r"slow: Newton $E=m+\tfrac12mv^2$, $p=mv$, $v_1+v_2$", T + "modem/test_views.py::test_newton_is_the_slow_limit"),
+    },
+    "hbar": {
+        "Dirac": (r"Dirac $\cos\omega=\cos m\cos k$ on every band", _LW + "test_CRY_088_dirac"),
+        "Klein-Gordon": (r"Klein--Gordon $\omega^2=m^2+k^2$", _LW + "test_CRY_089_klein_gordon_mass_shell"),
+        "Schroedinger": (r"slow: Schr\"odinger $i\partial_t\psi=-\nabla^2\psi/8\nu$", _LW + "test_CRY_090_schroedinger_on_the_walk"),
+        "Born": (r"Born $p=|\psi|^2$: Gleason on E8's 120 lines", _LW + "test_CRY_096_borns_rule_gleason_on_120_lines"),
+        "Bell": (r"Bell: CHSH $2\sqrt2$", _LW + "test_CRY_097_bells_value_two_sqrt_two"),
+        r"Heisenberg $\Delta x\,\Delta p\ge\frac{\hbar}{2}$ (CRY-091: no test)": None,
+    },
+    "G": {
+        "Schwarzschild": (r"Schwarzschild $N^2=1-2M/R$", _LW + "test_CRY_188_schwarzschild_from_the_shares"),
+        "perihelion": (r"perihelion $6\pi M/p$ a turn", _LW + "test_CRY_144_perihelion_advance"),
+        "bending": (r"light bending $4M/b$", _LW + "test_CRY_086_light_bending"),
+        "redshift": (r"redshift $1+z=N_2/N_1$", _LW + "test_CRY_084_gravitational_redshift"),
+        "Shapiro": (r"Shapiro $1/C=1+2M/\rho+O(M^2)$", _LW + "test_CRY_085_shapiro_delay"),
+        "Newton": (r"slow: Newton $M/\rho^2$; weight $=$ inertia", _LW + "test_CRY_083_newtons_gravity"),
+    },
+    "hbar G": {
+        "COW": (r"COW: phase $mghT/\hbar$ from the clock $N$", _LE + "test_H_093_colella_overhauser_werner_phase"),
+        "walk fall": (r"the walk falls: $(v/c)^2\to1-(N/N_0)^2$", ROWS["gravity"]["quantum"][1]),
+        "alpha_G": (r"$\alpha_G=\frac{Gm_p^2}{\hbar c}=(m_p/m_P)^2$: $2^{-127}$ (put in)",
+                    _VB + "test_alpha_G_in_quantum_is_the_proton_mass_over_the_planck_mass_squared"),
+        r"gravity entangles two bodies (CRY-099: no test): each in two places, the branch phases "
+        r"$\frac{Gm_am_bT}{\hbar d}$ differ; owed: two walkers, each in the other's clock $N$": None,
+    },
+    "k_B": {
+        "Shannon": (r"Shannon $H=-\sum p\log_2p$; Jaynes $p_i\propto2^{-E_i/\varepsilon}$", T + "thermo/test_information.py::test_CRY_NEW_16_shannon_and_jaynes_maxent"),
+        "temperature": (r"$1/T=dH/d\omega=\ln(\alpha/\omega)$", T + "thermo/test_information.py::test_CRY_NEW_18_two_sides_stream_temperature_exact"),
+        "Maxwell": (r"slow: $\langle v^2\rangle=T/m$ ($e^{-E/T}$ put in)", ROWS["velocity"]["statistical"][1]),
+        r"Boltzmann $p\propto e^{-E/k_BT}$ (CRY-177: no test)": None,
+    },
+    "hbar k_B": {
+        "Fermi": (r"Fermi $\omega=1/(e^{1/T}+1)$", ROWS["temperature"]["quantum"][1]),
+        "Fermi sign": (r"Fermi's sign: modes anticommute", THINGS["quark, electron"]["statistical"][1]),
+        r"Planck $u_\nu\propto\nu^3/(e^{h\nu/k_BT}-1)$ (CRY-167: no test)": None,
+        r"Unruh $k_BT=\frac{\hbar a}{2\pi c}$ (CRY-113: no test)": None,
+    },
+    "G k_B": {
+        "Tolman": (r"Tolman $T\sqrt{g_{00}}$ constant", _LW + "test_CRY_111_tolmans_law"),
+        "barometric": (r"slow: barometric $n\propto e^{-mgz/k_BT}$", _VB + "test_newton_inverse_T_is_the_barometric_formula"),
+    },
+    "hbar G k_B": {
+        "Bekenstein-Hawking": (r"Bekenstein--Hawking $S=A/4$ from $dM=T_H\,dS$ ($T_H$ put in)", ROWS["gravity"]["statistical"][1]),
+        "surface gravity": (r"$\kappa=1/4M$, $T=\kappa/2\pi$: $T\,dS=dM$", _LE + "test_H_028_kappa_one_over_four_M_and_first_law"),
+        "horizon modes": (r"horizon modes $\omega=1/(e^{2\pi E/\kappa}+1)$", ROWS["light"]["statistical"][1]),
+        "a hole of protons": (r"a hole of $N$ protons: $S=4\pi N^2\,2^{-127}$ (put in)", ROWS["area"]["holons"][1]),
+        r"Hawking's thermal spectrum and evaporation (CRY-082, CRY-176: no test)": None,
+    },
+}
+CUBE_DIAGONALS: dict[str, tuple[str, str, str, tuple[str, str]]] = {
+    r"$\hbar$--$G$": ("hbar", "G", r"$\tfrac12$",
+                      (r"Planck units $l_P=\sqrt{\hbar G/c^3}$, $m_P=\sqrt{\hbar c/G}$: $\tfrac12$", _VB + "test_G_in_quantum_is_in_the_planck_mass")),
+    r"$\hbar$--$k_B$": ("c", "hbar k_B", r"$2\pi$",
+                        (r"Hawking $k_BT=\frac{\hbar\kappa}{2\pi c}$ (Unruh: $a$ for $\kappa$): $2\pi$, one full turn", _LE + "test_H_028_kappa_one_over_four_M_and_first_law")),
+    r"$\hbar$--$G$--$k_B$": ("c", "hbar G k_B", r"$\tfrac14$",
+                             (r"Bekenstein--Hawking $S=\frac{k_BA}{4l_P^2}$: $\tfrac14$", _VB + "test_alpha_G_in_statistical_is_the_entropy_per_squared_proton_count")),
+    r"$G$": ("c", "G", r"$8\pi$",
+             (r"Einstein $G_{\mu\nu}=\frac{8\pi G}{c^4}T_{\mu\nu}$ (at rest): $8\pi$", _LW + "test_CRY_069_einstein_at_rest_scalar_curvature")),
 }
 
 
@@ -736,7 +825,7 @@ for _n, _lam, _clk in ((10, "1.17628", ""), (11, "1.23039", r"$\Phi_2$"), (13, "
 # of standard physics stand apart after E16. Every cell is two things: the mathematics and the constants.
 LAYERS_AT = {8: ("holon", "holons"), 9: ("waves", "projection"), 12: ("screen", "lens")}
 ANCHOR = {8: "holon", 9: "projection", 12: "screen"}
-VIEWS = ("einstein", "quantum", "statistical", "newton")
+VIEWS = tuple(c[0] for c in COLUMNS[-4:])                 # the views in the order of COLUMNS: along the cube's edges
 _LABEL = {c[0]: c[1] for c in COLUMNS}
 BIG_COLUMNS: tuple[tuple[str, int | None, str], ...] = tuple(
     col for n in range(17)
@@ -996,10 +1085,71 @@ def _series_table() -> list[str]:
     return out + [r"\end{tabular}"]
 
 
+# Where the cube is drawn (cm): from the corner c = 1, hbar to the right, G up, k_B into the page; the corners' boxes
+# stand in two columns (left: no hbar, right: hbar), bottom to top in the order of their vertices' heights.
+_CUBE_O = (14.0, 7.4)
+_CUBE_STEP = {"hbar": (7.2, 0.0), "G": (0.0, 7.2), "k_B": (4.2, 2.1)}
+_CUBE_BOX = {"c": ("L", 0), "k_B": ("L", 1), "G": ("L", 2), "G k_B": ("L", 3),
+             "hbar": ("R", 0), "hbar k_B": ("R", 1), "hbar G": ("R", 2), "hbar G k_B": ("R", 3)}
+
+
+def _cube_xy(corner: str) -> tuple[float, float]:
+    x, y = _CUBE_O
+    for a in corner.split():
+        if a in _CUBE_STEP:
+            x, y = x + _CUBE_STEP[a][0], y + _CUBE_STEP[a][1]
+    return x, y
+
+
+def _cube_page() -> list[str]:
+    P = lambda xy: f"({xy[0]:.2f},{xy[1]:.2f})"
+    out = [r"\begin{center}{\LARGE\bfseries Holon theory: the cube of physics}\\[4pt]",
+           r"{\small $c$ is the unit: relativistic at every corner, Newton its slow reading; the axes $\hbar$ and $G$, "
+           r"and $k_B$}\end{center}", r"\vspace{-4pt}\noindent", r"\begin{tikzpicture}[x=1cm,y=1cm]",
+           r"\useasboundingbox (0,0) rectangle (39.4,24.6);"]
+    corners = list(CUBE_CORNERS)
+    sets = {k: set(k.split()) - {"c"} for k in corners}
+    for a in corners:                                               # the twelve edges: one constant switched on
+        for b in corners:
+            if sets[a] < sets[b] and len(sets[b] - sets[a]) == 1:
+                out.append(rf"\draw[src,thick] {P(_cube_xy(a))} -- {P(_cube_xy(b))};")
+    for a, b, num, _ in CUBE_DIAGONALS.values():                    # the pure numbers
+        pa, pb = _cube_xy(a), _cube_xy(b)
+        t = {1: 0.5, 2: 0.72, 3: 0.58}[len(sets[a] ^ sets[b])]
+        mid = (pa[0] + t * (pb[0] - pa[0]), pa[1] + t * (pb[1] - pa[1]))
+        style = "val,thick" if len(sets[a] ^ sets[b]) == 1 else "val,thick,dashed"
+        side = "left" if len(sets[a] ^ sets[b]) == 1 else "fill=white,inner sep=1pt"
+        out.append(rf"\draw[{style}] {P(pa)} -- {P(pb)};")
+        out.append(rf"\node[{side},text=val] at {P(mid)} {{\Large {num}}};")
+    for k, (side, slot) in _CUBE_BOX.items():
+        v = _cube_xy(k)
+        out.append(rf"\fill {P(v)} circle (2.2pt);")
+        out.append(rf"\node[{'below left' if side == 'L' else 'below right'},inner sep=2pt] at {P(v)} {{\large {CUBE_CORNERS[k][1]}}};")
+        x, anchor, edge = (6.25, "north", "east") if side == "L" else (33.15, "north", "west")
+        y = 6.0 + 6.15 * slot
+        rows = [rf"\cellcolor{{band}}\textbf{{{CUBE_CORNERS[k][1]}: {CUBE_CORNERS[k][0]}}}"]
+        for name, cell in CUBE[k].items():
+            rows.append(rf"\cellcolor{{open}}\textcolor{{src}}{{{name}}}" if cell is None else cell[0])
+        body = r"\begin{tabular}{|>{\raggedright\arraybackslash}p{12.0cm}|}\hline " + r"\\ \hline ".join(rows) + r"\\ \hline\end{tabular}"
+        out.append(rf"\node[anchor={anchor},inner sep=0pt] (b{slot}{side}) at ({x:.2f},{y:.2f}) {{\normalsize {body}}};")
+        out.append(rf"\draw[src,thin] (b{slot}{side}.{edge}) -- {P(v)};")
+    key = [rf"{{\color{{val}}\Large {num}}} & {lab} & {cell[0]}" for lab, (_, _, num, cell) in CUBE_DIAGONALS.items()]
+    out.append(r"\node[anchor=north] at (19.8,5.6) {\normalsize\renewcommand{\arraystretch}{1.6}"
+               r"\begin{tabular}{c>{\bfseries}l>{\raggedright\arraybackslash}p{9.6cm}}"
+               r"\multicolumn{3}{l}{\itshape on the diagonals the units cancel: pure numbers}\\ \hline "
+               + r"\\ ".join(key) + r"\\ \hline\end{tabular}};")
+    out.append(r"\end{tikzpicture}")
+    out += [r"\vspace{2pt}", "", r"\noindent\scriptsize A corner is the set of constants switched on; $c=1$ at every one. "
+            r"Grey: open, no test in the package yet; the line says what would fill it. "
+            r"Every line points at the test that holds it."]
+    return out
+
+
 def render() -> str:
     head = [r"\documentclass[9pt]{extarticle}", r"\usepackage[a3paper,landscape,margin=1.2cm]{geometry}",
-            r"\usepackage{amsmath,amssymb,array,xcolor,colortbl}", r"\pagestyle{empty}",
+            r"\usepackage{amsmath,amssymb,array,xcolor,colortbl,tikz}", r"\pagestyle{empty}",
             r"\definecolor{open}{gray}{0.88}\definecolor{src}{gray}{0.45}\definecolor{band}{rgb}{0.93,0.95,1}",
+            r"\definecolor{val}{rgb}{0.1,0.3,0.6}",
             r"\renewcommand{\arraystretch}{1.55}\setlength{\tabcolsep}{4pt}",
             r"\newcommand{\src}[1]{\newline{\color{src}\scriptsize #1}}",
             r"\begin{document}"]
@@ -1013,6 +1163,7 @@ def render() -> str:
              r"Numbers: the kind that first enters in the storey's clocks (the fields $\mathbb{Q}(\cos\frac{2\pi}{d})$ of its $\Phi_d$) "
              r"or, at $E_9$, through the projection. Grey: nothing in the package yet. Under each entry the test that holds it.",
              r"\newpage"]
+    page_cube = _cube_page() + [r"\newpage"]
     page1 = [r"\begin{center}{\LARGE\bfseries Holon theory: the cheat sheet}\\[4pt]",
              r"{\small concepts by layers: the holon (E8), the modem (E9 to E12) and four views of an observer}\end{center}",
              r"\vspace{2pt}\noindent\footnotesize\renewcommand{\arraystretch}{1.35}"] + _table(ROWS, groups=ROW_GROUPS) + [r"\vspace{6pt}", "",
@@ -1032,4 +1183,4 @@ def render() -> str:
              r"\vspace{2pt}\noindent\small"] + _table(CONSTANTS, "2.1cm", CONSTANT_GROUPS, ties=True) + [r"\vspace{6pt}", "",
              r"\noindent\scriptsize The column ties lists the concept rows of the first sheet that a constant links. Grey: nothing in the package yet. "
              r"Under each entry the test or function that holds it."]
-    return "\n".join(head + page0 + page1 + page2 + page3 + [r"\end{document}"]) + "\n"
+    return "\n".join(head + page0 + page_cube + page1 + page2 + page3 + [r"\end{document}"]) + "\n"

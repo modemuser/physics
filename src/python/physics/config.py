@@ -19,6 +19,7 @@ import copy
 import math
 from contextlib import contextmanager
 from dataclasses import dataclass
+from fractions import Fraction
 from typing import Any
 
 
@@ -227,6 +228,49 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="2D screen radius R_scr in screen.cut_and_project",
             kind="put in",
             used_by=("modem.screen.cut_and_project",),
+        ),
+        Setting(
+            name="alpha_reading",
+            value="modem at M_Z",
+            meaning="The holon's 1/128 at the hinge is the coupling the modem reads: each charged pair lighter than the scale "
+                    "screens by its charge squared times its Mercator distance ln(mu^2/m^2), no process constant (MS-bar), "
+                    "the W counted, read at the Z mass (run 2538)",
+            kind="interpretation",
+            used_by=("modem.screening.inverse_alpha_at_zero_read_by_the_modem",),
+        ),
+        Setting(
+            name="spin_screening_law",
+            value=(Fraction(1, 3), Fraction(1, 12)),
+            meaning="One-loop screening of a U(1) generator G by a field of spin s: c(s) = -(-1)^(2s) ((2s)^2 - 1/3) Tr G^2 "
+                    "(the paramagnetic (2s)^2 against the diamagnetic 1/3, the first value), per Weyl fermion, complex scalar "
+                    "or gauge root; a heavy vector decoupled leaves the matching (1/12) Tr G^2 (the second value)",
+            kind="borrowed",
+            used_by=("modem.screening.spin_weight",),
+            to_find="the spin's 4 and the orbit's 1/3 from the walk with two chiralities on the net",
+        ),
+        Setting(
+            name="alpha_one_loop_budget",
+            value=0.03,
+            meaning="The one-loop tolerance on 1/alpha(0) from the hinge: the leptons' higher loops (0.011), the hadrons at "
+                    "one place (0.015), QCD on the quarks' conversion (0.02) (runs 2538, 2544)",
+            kind="numerics",
+            used_by=("particles.goldstones.alpha_zero_room",),
+        ),
+        Setting(
+            name="one_loop_running",
+            value="d(1/alpha_i)/d ln mu = -b_i/(2 pi)",
+            meaning="A gauge coupling runs at one loop, straight on the modem's Mercator, with the slope b_i counted on the roots",
+            kind="borrowed",
+            used_by=("modem.unification.meeting",),
+            to_find="the running from the walk's own screening on the net",
+        ),
+        Setting(
+            name="proton_lifetime_dim6",
+            value="tau ~ M_X^4 / (alpha_X^2 m_p^5)",
+            meaning="The proton's lifetime from one X exchange (dimension six), order of magnitude",
+            kind="borrowed",
+            used_by=("modem.unification.proton_lifetime_years",),
+            to_find="the quark-lepton vertex on the roots and its rate (CRY-460, CRY-NEW-216)",
         ),
         Setting(
             name="label_reading",

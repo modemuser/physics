@@ -20,6 +20,7 @@ from physics.tests import test_cheatsheet                 # noqa: E402
 
 def main() -> int:
     test_cheatsheet.test_every_cell_points_at_a_test_or_a_function()
+    test_cheatsheet.test_the_cube_has_eight_corners_whose_laws_point_at_tests()
     out = ROOT / "sheets"
     out.mkdir(exist_ok=True)
     (out / "cheatsheet.tex").write_text(C.render())
@@ -31,6 +32,9 @@ def main() -> int:
         na = sum(c is not None and c[0] == C.NA for c in cells)
         print(f"{name}: {len(rows)} rows, {sum(c is not None for c in cells) - na} filled, {sum(c is None for c in cells)} open, "
               f"{na} cannot be")
+    laws = [c for r in C.CUBE.values() for c in r.values()]
+    print(f"cube: {len(C.CUBE)} corners, {sum(c is not None for c in laws)} laws filled, {sum(c is None for c in laws)} open, "
+          f"{len(C.CUBE_DIAGONALS)} pure numbers")
     rows = [r for _, rs in C.BIG_GROUPS for r in rs]
     filled = sum(C.big_cell(r, k, n) is not None for r in rows for k, n, _ in C.BIG_COLUMNS)
     total = len(rows) * len(C.BIG_COLUMNS)

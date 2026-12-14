@@ -72,7 +72,7 @@ def test_a_chronon_is_known_from_eight_ticks_of_its_bits() -> None:
     assert [int(np.linalg.matrix_rank(np.array(rows[:k]))) for k in range(1, 13)] == [1, 2, 3, 4, 5, 6, 7, 8, 8, 8, 8, 8]
     w = _all_roots_apart()
     w.step(DAY)
-    assert len({tuple(b[0] for b in c["bits"]) for c in w.world.bits(0, DAY).values()}) == 240
+    assert len({tuple(c["bits"]) for c in w.world.bits(0, DAY).values()}) == 240
     m = M.Modem(w.world)
     assert all(m.demodulate(k) == Root(e8.ROOTS[k]) for k in range(240))
     u = Universe.new()
@@ -107,7 +107,7 @@ def test_a_tick_shows_only_light_and_a_body_needs_four() -> None:
     w.step(60)
     c = Counter()
     for chron in w.world.bits(0, 60).values():
-        steps = [b[0] * M.SCREEN_LINKS[:, b[1]] for b in chron["bits"]]
+        steps = [g * M.SCREEN_LINKS[:, s % 4] for s, g in enumerate(chron["bits"])]
         for x in steps:
             assert not np.any(x) or spacetime.point_reading(tuple(x))[0] == "light"
         for k in range(15):

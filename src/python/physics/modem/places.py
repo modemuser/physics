@@ -36,6 +36,7 @@ from typing import Sequence
 
 from physics.bus import BondFrame, MeetFrame
 from physics.machine.world import World
+from physics.modem import links as L
 
 
 @dataclass
@@ -57,6 +58,7 @@ class Places:
     history: list[tuple[list[tuple[int, int, int]], list[tuple[int, int, int]], list[int]]] = field(default_factory=list)
     ended: dict[int, int] = field(default_factory=dict)          # chronon id -> the tick an EventFrame said it ended
     home: dict[int, int] = field(default_factory=dict)           # chronon id -> the place it was added at
+    links: str = L.DEFAULT                                       # the link order (modem.links; put in, run 2435)
     blocks: str | None = None                                    # None, 'overlap' or 'tiling' (run 2431)
     level: int = 1                                               # K: blocks of side 2^K
 
@@ -85,12 +87,11 @@ class Places:
 
     def step(self, n: int = 1) -> None:
         for _ in range(n):
-            j = self.t % 4
+            j = L.link(self.t, self.links)
             moving = [(p, self.alive(p)) for p in self.places if p.merged_into is None]
             together = [u for u, _ in self.bodies()] if self.blocks else [[p] for p, _ in moving]
             frame = self.world.tick()
-            bit = {cid: g for cid, g, jj in frame.bits}
-            assert all(jj == j for _, _, jj in frame.bits)
+            bit = dict(frame.bits)
             group_bit = {}
             for grp in together:
                 gsum = sum(bit[i] for q in grp for i in self.alive(q))

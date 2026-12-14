@@ -4,7 +4,7 @@ One chronon, three views: the machine holds it as a root turned by the tick; wha
 a tick; the observer sees steps on the four null links and, where several share a place, a body. A frame carries only
 what its receiver may read. The bus is clocked: one frame a tick, everything at once, nothing waits and nothing queues.
 
-    TickFrame   machine -> modem    tick t: for each living chronon (id, bit g, link j); no root crosses
+    TickFrame   machine -> modem    tick t: for each living chronon (id, bit g); no root and no link cross
     MeetFrame   modem -> machine    tick t: the chronons the modem found at one place after the tick
     BondFrame   modem -> machine    tick t: units sharing a block, each its chronon ids; the machine answers which
                                     pairs are bonded (summed roots add to a root or to zero; run 2432)
@@ -20,7 +20,7 @@ from dataclasses import dataclass
 @dataclass(frozen=True)
 class TickFrame:
     t: int                                     # the tick reached: the step went from t - 1 to t
-    bits: tuple[tuple[int, int, int], ...]     # (chronon id, bit g, link j), for every chronon living through the step
+    bits: tuple[tuple[int, int], ...]          # (chronon id, bit g), for every chronon living through the step
 
 
 @dataclass(frozen=True)

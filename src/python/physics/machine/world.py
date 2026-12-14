@@ -11,7 +11,8 @@ world keeps no places. The tick is E12's own (CRY-1057, Lean: T_j = s_(beta_j) s
     modem       the bit g, and only it, crosses: one step along link j
     space-time  the place c (a point of the complement of E8, spanned exactly by the four links)
 
-On an empty tick (g = 0) a chronon stays where it is. Which link a tick takes is a put-in, `link_order`: j = t mod 4.
+On an empty tick (g = 0) a chronon stays where it is. Which link a tick's bit is laid on is the modem's (modem.links,
+run 2435): the world sends bits only.
 
 The way back is a meeting: the modem finds chronons at one place after a tick and hands them in (a MeetFrame, physics.bus);
 exactly two meet, more pass. A meeting is an event of the tick, as on the plate. A put-in, `world_meeting`:
@@ -24,7 +25,7 @@ Both are kept with what they were, so every step can be undone exactly (`unstep`
 Until run 2428 the world kept a place for each chronon and moved it by the chronon's own bit (each of E8's parts carrying
 its own shard of space-time); that reading was retired: a QQQ proton parted by its quarks' T3, which no observer sees.
 
-Every tick the world writes each living chronon's bit and link into its log (a TickFrame, physics.bus); `bits` hands
+Every tick the world writes each living chronon's bit into its log (a TickFrame, physics.bus); `bits` hands
 that log to the modem.
 """
 from __future__ import annotations
@@ -39,7 +40,6 @@ from physics.bus import BondFrame, EventFrame, MeetFrame, TickFrame
 from physics.e8 import Root
 from physics.machine import tick
 
-LINK_ORDER = "t mod 4"     # put in (config 'link_order'): the link the tick at t takes is n_(t mod 4)
 MEETINGS = ("annihilate", "fuse")
 
 
@@ -50,7 +50,7 @@ class Chronon:
     born: int                      # the tick it was added
     id: int                        # its number in the world, never reused
     died: int | None = None        # the tick it left (annihilated, or went to the empty place in a fusion)
-    log: list[tuple[int, int]] = field(default_factory=list)   # (bit, link) for each tick it lived through
+    log: list[int] = field(default_factory=list)   # its bit for each tick it lived through
 
 
 @dataclass
@@ -96,13 +96,13 @@ class World:
             self.tick()
 
     def tick(self) -> TickFrame:
-        """One tick; returns what crosses to the modem: each living chronon's (id, bit, link). No root crosses."""
-        j = self.t % 4
+        """One tick; returns what crosses to the modem: each living chronon's (id, bit). No root crosses, and no link:
+        which link a bit is laid on is the modem's (modem.links)."""
         bits = []
         for c in self.alive:
             g = self.bit(c.root)
-            c.log.append((g, j))
-            bits.append((c.id, g, j))
+            c.log.append(g)
+            bits.append((c.id, g))
             c.root = Root(int(v) for v in self.W @ np.array(c.root, dtype=np.int64))
         self.t += 1
         return TickFrame(self.t, tuple(bits))
@@ -159,8 +159,8 @@ class World:
     # ------------------------------------------------------------------ what the machine hands the modem
     def bits(self, t0: int, n: int) -> dict[int, dict]:
         """The log of the window [t0, t0 + n): for every chronon its tag, birth, death, the ticks at which a meeting
-        changed what it is, and at each tick of the window it lived through, its bit and the
-        link it went onto (None before birth and after death). Whole numbers and strings; no root. A window not yet
+        changed what it is, and at each tick of the window it lived through, its bit (None before birth and after
+        death). Whole numbers and strings; no root, no link. A window not yet
         ticked is refused: the machine never runs for a reader."""
         assert n >= 1 and 0 <= t0 and t0 + n <= self.t, f"window [{t0}, {t0 + n}) not yet ticked (now {self.t})"
         out = {}

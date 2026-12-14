@@ -37,6 +37,7 @@ import numpy as np
 from physics import e8, particles
 from physics.e8 import Root
 from physics.machine import tick
+from physics.modem import links as L
 from physics.nuclei import seesaws as S
 
 _CORNERS = ((1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1))
@@ -115,10 +116,9 @@ class Modem:
         bodies: dict[str, dict[str, Any]] = {}
         for cid, c in hist.items():
             b = bodies.setdefault(c["tag"], {"labels": [], "points": np.zeros((n, 4)), "places": []})
-            for s, step in enumerate(c["bits"]):
-                if step is not None and s >= t0:
-                    g, j = step
-                    b["points"][s - t0] += g * SCREEN_LINKS[:, j]
+            for s, g in enumerate(c["bits"]):
+                if g is not None and s >= t0:
+                    b["points"][s - t0] += g * SCREEN_LINKS[:, L.link(s, self.places.links)]
             if c["died"] is None or c["died"] >= end:
                 if c["born"] < end:
                     b["labels"].append(self.name(cid, end))
@@ -153,7 +153,7 @@ class Modem:
         ticks = [s for s in range(s0, s1) if c["bits"][s] is not None]
         if not ticks:
             return None
-        return _solve(ticks, [c["bits"][s][0] for s in ticks])
+        return _solve(ticks, [c["bits"][s] for s in ticks])
 
     def inside(self, t0: int, n: int) -> dict[str, Any]:
         """Every stage of the window, for us: each chronon's bits, its demodulated root and name at the window's end;

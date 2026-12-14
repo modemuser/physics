@@ -118,9 +118,9 @@ def _make_defaults() -> dict[str, Setting]:
         Setting(
             name="link_order",
             value="t mod 4",
-            meaning="Which of the four null links the tick at t moves a chronon along in machine.world (E12's tick T_j, CRY-1057): j = t mod 4, as on the plate (run 2416). Nothing yet forces the order",
+            meaning="Which of the four null links the modem lays tick t's bit on (modem.links; the machine sends bits only, run 2435): j = t mod 4, as on the plate (run 2416). Nothing yet forces the order; under t mod 4 the clock of two piles on alternate links and every lone weak doublet drifts space-like over a period, under 'forward then mirror' or 'shifted' no lone root moves in space (run 2435)",
             kind="put in",
-            used_by=("machine.world.World",),
+            used_by=("modem.places.Places", "modem.modem.Modem"),
         ),
         Setting(
             name="modem_placement",

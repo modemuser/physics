@@ -106,6 +106,25 @@ def test_the_big_sheet_is_minimal() -> None:
     assert C.split_cell(r"clocks $5$, $\varphi=2\cos\frac\pi5$; $|W|=120$") == ("", r"$5$, $\varphi=2\cos\frac\pi5$, $|W|=120$")
 
 
+def test_the_big_sheets_own_cells_point_at_tests() -> None:
+    """The big sheet's own rows (alphabet, shares, laws with the ticks, the storeys' units) and the cells delivered in
+    sheets/cells/*.tsv point at a test or a function that exists; a delivered cell names a real row and column and
+    fills only a cell that was open (it never overwrites)."""
+    rows = {r for _, rs in C.BIG_GROUPS for r in rs}
+    keys = {k: n for k, n, _ in C.BIG_COLUMNS}
+    cells = [c for r in C.BIG_ROWS.values() for c in r.values()] + list(C.EXTRA.values())
+    for tex, src in cells:
+        if src.startswith(C.T):
+            path, fn = src[len(C.T):].split("::")
+            assert f"def {fn}(" in (HERE / path).read_text(), src
+        else:
+            mod, name = src[len(C.F):].rsplit(".", 1)
+            assert hasattr(importlib.import_module("physics." + mod), name), src
+    for row, col in C.EXTRA:
+        assert row in rows and col in keys, (row, col)
+        assert C.big_cell(row, col, keys[col], extra=False) is None, (row, col)
+
+
 def test_no_cell_is_written_twice() -> None:
     """A row written with the same layer twice keeps only the last (Python's dict literal), so a merge that takes both
     sides can grey a filled cell without a sound (14 Dec: distance x holons). Parse the source: no dict repeats a key."""

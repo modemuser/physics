@@ -11,6 +11,7 @@ the E series (SERIES, run 2521), then the concepts, the things and the constants
 """
 from __future__ import annotations
 
+import pathlib
 import re
 
 
@@ -869,7 +870,34 @@ def _visible(latex: str) -> int:
     return len(re.sub(r"\\[A-Za-z]+|[{}$^_]", "", latex))
 
 
-def big_cell(row_name: str, key: str, n: int | None) -> tuple[str, str] | None:
+# Cells delivered by sub-agents and Gemini (14 Dec): checked tables in sheets/cells/*.tsv, one line a cell,
+# row <TAB> column <TAB> latex <TAB> pointer; '---' is a cell that cannot be. They only fill open cells.
+CELLS_DIR = pathlib.Path(__file__).resolve().parents[3] / "sheets" / "cells"
+
+
+def _load_cells() -> dict[tuple[str, str], tuple[str, str]]:
+    out = {}
+    for f in sorted(CELLS_DIR.glob("*.tsv")):
+        for line in f.read_text().splitlines():
+            if not line.strip() or line.startswith(("#", "row\t")):
+                continue
+            row, col, tex, ptr = line.split("\t")
+            out[(row, col)] = (NA if tex.strip() == "---" else tex, ptr.strip())
+    return out
+
+
+EXTRA: dict[tuple[str, str], tuple[str, str]] = _load_cells()
+
+
+def big_cell(row_name: str, key: str, n: int | None, extra: bool = True) -> tuple[str, str] | None:
+    own = _big_cell_own(row_name, key, n)
+    if own is None and extra and (row_name, key) in EXTRA:
+        x = EXTRA[row_name, key]
+        return ("---", "") if x[0] == NA else split_cell(x[0])
+    return own
+
+
+def _big_cell_own(row_name: str, key: str, n: int | None) -> tuple[str, str] | None:
     """(mathematics, constants) of a row at a column of the big sheet; None where open, ("---", "") where it cannot be"""
     if row_name in BIG_ROWS:
         x = BIG_ROWS[row_name].get(key)

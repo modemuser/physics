@@ -12,7 +12,8 @@ from __future__ import annotations
 
 
 COLUMNS: tuple[tuple[str, str, str], ...] = (
-    ("holon", "the holon", "E8: the tick's two sides"),
+    ("holon", "one holon", "E8: one root, the tick's two sides"),
+    ("holons", "holons", "several E8s: how they hold together"),
     ("waves", "waves", "modulation: steady + clocks 2, 3, 5"),
     ("projection", "projection", "E9: counts to clock and ruler"),
     ("screen", "screen", "E12: the four null links"),
@@ -22,15 +23,18 @@ COLUMNS: tuple[tuple[str, str, str], ...] = (
     ("statistical", "statistical", "Boltzmann, Shannon"),
     ("newton", "Newtonian", "Newton: the slow limit"),
 )
-GROUPS = (("the holon", 1), ("the modem", 4), ("the views", 4))
+GROUPS = (("the holon", 2), ("the modem", 4), ("the views", 4))
 
 T = "test:"
 F = "fn:"
+NA = "n/a"        # a cell where the thing cannot be: (NA, the test that says why); drawn white, not grey
+ONE_ROOT = T + "nuclei/test_force.py::test_what_one_holon_holds_is_what_brackets_into_one_root"
 
 ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
     "energy": {
         "holon": (r"$E=\sum_{\rm day}g_t^2=E_e+E_o$; $E=12-6Y^2+2C_2^{(3)}+6C_2^{(2)}$ (gauge bosons above)",
                   T + "modem/test_seesaw.py::test_the_seesaw_is_the_particles_quantum_numbers"),
+        "holons": (r"two lights back to back keep four-momentum", T + "modem/test_recoil.py::test_four_momentum_is_kept_in_radiation"),
         "waves": (r"$E=b_1+15b_2+10b_3+6b_5$, $b_d=|P_da|^2$: each clock by its turns a day", T + "modem/test_light.py::test_energy_is_the_squared_bits_c_even_with_each_clock_weighted_by_its_turns"),
         "projection": (r"$B=E_e+E_o$", T + "modem/test_seesaw.py::test_energy_momentum_and_mass_in_one_place_the_modems_projection"),
         "screen": (r"$E(c)=\tfrac14\sum_jc_j$; a year's move $E\,(1,1,1,1)$",
@@ -45,6 +49,7 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
     },
     "momentum": {
         "holon": (r"$p=E_e-E_o=-12\,Y\,T_3$", T + "modem/test_seesaw.py::test_the_seesaw_is_the_particles_quantum_numbers"),
+        "holons": (r"recoil: the meeting that keeps both sides", T + "modem/test_seesaw.py::test_recoil_the_meeting_that_keeps_both_sides"),
         "waves": (r"$p=f\,s_2/15=-12\,Y\,T_3$: the cross term of the two charges", T + "modem/test_seesaw.py::test_the_charges_are_the_day_sums_and_momentum_their_cross_term"),
         "projection": (r"$Bu=E_e-E_o$", T + "modem/test_seesaw.py::test_energy_momentum_and_mass_in_one_place_the_modems_projection"),
         "screen": (r"'$t$ mod 4': $\mathbf p\propto f s_2\,(1,-1,1,-1)$; default order: 0 a year",
@@ -58,6 +63,7 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
     "mass": {
         "holon": (r"$m^2=4E_eE_o$; families split by $\phi$: $34|39,\ 6\phi^2,\ 6/\phi^2$ ($d$, $L$); $e$ does not",
                   T + "modem/test_families_seesaw.py::test_the_families_split_by_the_golden_ratio"),
+        "holons": (r"a pair: $m^2=m_a^2+m_b^2+4(E_e^aE_o^b+E_o^aE_e^b)$", T + "modem/test_seesaw.py::test_a_meeting_is_a_point_in_a_tetrahedron_of_four_corners"),
         "waves": (r"$m^2=E^2-p^2$ from $b_d$, $f$, $s_2$", T + "modem/test_seesaw.py::test_the_charges_are_the_day_sums_and_momentum_their_cross_term"),
         "projection": (r"$m^2=B^2(1-u^2)=4B^2\alpha\omega$", T + "modem/test_seesaw.py::test_energy_momentum_and_mass_in_one_place_the_modems_projection"),
         "screen": (r"$m^2=(\sum c)^2-|c|^2$; a body two lights back to back: $3E_eE_o$",
@@ -73,6 +79,7 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
     "velocity": {
         "holon": (r"the sides' ratio $E_e:E_o$; one tick swaps them",
                   T + "modem/test_seesaw.py::test_one_tick_turns_the_seesaw_over"),
+        "holons": (r"a push: $E_a\Delta u_a=-E_b\Delta u_b$", T + "modem/test_seesaw.py::test_inertia_a_push_changes_the_lighter_ones_velocity_more"),
         "waves": (r"$u=f s_2/15E$", T + "modem/test_seesaw.py::test_the_charges_are_the_day_sums_and_momentum_their_cross_term"),
         "projection": (r"$u=\omega-\alpha=\tanh\varphi=\sin\theta$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
         "screen": (r"a boost rocks the seesaw, keeps $E_eE_o$",
@@ -85,6 +92,7 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
     },
     "charge": {
         "holon": (r"$Y$, $T_3$, colour: the root's labels; $Q=T_3+Y$", T + "test_textbook_labels.py::test_charge_is_weak_isospin_plus_hypercharge"),
+        "holons": None,
         "waves": (r"$f=\sum g_t=-6Y$ (steady wave), $s_2=\sum(-1)^tg_t=30T_3$ (wave of two)", T + "modem/test_seesaw.py::test_the_charges_are_the_day_sums_and_momentum_their_cross_term"),
         "projection": None,
         "screen": (r"$Y(-1,-1,-1,0)+T_3(1,1,1,-2)+$ colour", F + "modem.screen.charge_image"),
@@ -96,6 +104,7 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
     },
     "distance": {
         "holon": (r"none: the machine keeps no places", T + "modem/test_places.py::test_places_read_the_world_only_through_the_bus"),
+        "holons": None,
         "waves": None,
         "projection": (r"ruler $\psi^2=(2\omega)^2$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
         "screen": (r"a place moves by its summed bit along the tick's link", T + "modem/test_places.py::test_a_proton_is_one_place_and_moves_as_its_root"),
@@ -107,6 +116,7 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
     },
     "time": {
         "holon": (r"the tick $W$, $W^{30}=1$: a day of 30 ticks", T + "laws/test_laws.py::test_CRY_080_recurrence_E8_returns_E9_does_not"),
+        "holons": None,
         "waves": (r"clocks of 2, 3, 5; a root's period the lcm of those it lights", T + "modem/test_modem.py::test_period_is_ring_length"),
         "projection": (r"$N=\alpha/\omega=e^{-2\varphi}$, $\psi^2=(2\omega)^2$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
         "screen": (r"tick $t$ onto link $\ell(t)$", F + "modem.links.link"),
@@ -118,6 +128,7 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
     },
     "temperature": {
         "holon": None,
+        "holons": None,
         "waves": None,
         "projection": (r"$1/T=\ln(\alpha/\omega)=-2\varphi$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
         "screen": None,
@@ -129,6 +140,7 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
     },
     "entropy": {
         "holon": (r"$W=\binom{B}{Q}$ ways to place $Q$ bits in $B$ ticks", T + "test_paper.py::test_dictionary_redshift_velocity_heat_walk_bell"),
+        "holons": None,
         "waves": None,
         "projection": (r"largest at $\alpha=\omega$", T + "test_paper.py::test_dictionary_redshift_velocity_heat_walk_bell"),
         "screen": (r"phase bits of a fibre", F + "thermo.information.phase_bits"),
@@ -139,8 +151,8 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
         "newton": None,
     },
     "light": {
-        "holon": (r"opposites $a,-a$ meet: two lights back to back, $E=mc^2$",
-                  T + "modem/test_light.py::test_e_equals_m_c_squared_opposites_radiate_two_lights_back_to_back"),
+        "holon": (r"a chronon with one side empty: $u=\pm1$", T + "modem/test_views.py::test_owed_the_interval_of_a_light_running_back"),
+        "holons": (r"opposites $a,-a$ meet: two lights back to back, $E=mc^2$", T + "modem/test_light.py::test_e_equals_m_c_squared_opposites_radiate_two_lights_back_to_back"),
         "waves": None,
         "projection": (r"$u=\pm1$: $1-u^2=0$ ($N\psi^2$ owed at $u=-1$)", T + "modem/test_views.py::test_owed_the_interval_of_a_light_running_back"),
         "screen": (r"one link; parity $P(d)$ keeps time, negates momentum",
@@ -153,6 +165,7 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
     },
     "gravity": {
         "holon": None,
+        "holons": None,
         "waves": None,
         "projection": (r"$u=M/2\rho$: $N=\frac{1-u}{1+u}$, $\psi^2=(1+u)^2$", F + "spacetime.gravity.clock"),
         "screen": None,
@@ -168,12 +181,14 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
 # The second axis: things, from the whole down to its parts. A cell is what the thing is at that layer.
 THINGS: dict[str, dict[str, tuple[str, str] | None]] = {
     "water": {
-        "holon": None, "waves": None, "projection": None, "screen": None, "lens": None, "einstein": None,
+        "holon": (NA, ONE_ROOT), "holons": None,
+        "waves": None, "projection": None, "screen": None, "lens": None, "einstein": None,
         "quantum": (r"two molecules repel on the coarse net", T + "molecules/test_water.py::test_water_dimer_repels_on_coarse_net"),
         "statistical": None, "newton": None,
     },
     "molecule": {
-        "holon": None, "waves": None, "projection": None,
+        "holon": (NA, ONE_ROOT), "holons": None,
+        "waves": None, "projection": None,
         "screen": (r"two hydrogens close one place as the even singlet",
                    T + "atoms/test_valence.py::test_two_hydrogens_close_one_place_as_the_even_singlet"),
         "lens": None, "einstein": None,
@@ -183,7 +198,8 @@ THINGS: dict[str, dict[str, tuple[str, str] | None]] = {
         "newton": (r"let go, the protons swing and stay bound", T + "molecules/test_hydrogen.py::test_let_go_the_protons_swing_and_stay_bound"),
     },
     "the elements": {
-        "holon": None, "waves": None, "projection": None,
+        "holon": (NA, ONE_ROOT), "holons": None,
+        "waves": None, "projection": None,
         "screen": (r"open modes at a place: the ground multiplicities",
                    T + "atoms/test_valence.py::test_open_modes_read_the_ground_multiplicities"),
         "lens": None,
@@ -192,7 +208,8 @@ THINGS: dict[str, dict[str, tuple[str, str] | None]] = {
         "statistical": None, "newton": None,
     },
     "atom": {
-        "holon": (r"a proton and an electron: they never annihilate", T + "machine/test_world.py::test_a_proton_and_an_electron_never_annihilate"),
+        "holon": None,
+        "holons": (r"a proton and an electron: they never annihilate", T + "machine/test_world.py::test_a_proton_and_an_electron_never_annihilate"),
         "waves": (r"neutral: the charges cancel", T + "particles/test_particles.py::test_hydrogen_is_neutral_and_a_family_cancels"),
         "projection": None,
         "screen": (r"one body, at rest", T + "modem/test_places.py::test_hydrogen_as_one_body_is_at_rest"),
@@ -204,8 +221,8 @@ THINGS: dict[str, dict[str, tuple[str, str] | None]] = {
         "newton": None,
     },
     "nucleus": {
-        "holon": (r"deuteron: proton $+$ neutron a place; neutron $=$ proton $+$ W",
-                  T + "test_objects.py::test_the_seesaws_are_roots_with_their_opposites"),
+        "holon": (r"a nucleon or a deuteron, nothing larger", ONE_ROOT),
+        "holons": (r"deuterons on touching pixels: spin 1, 0, 1", T + "nuclei/test_seesaws.py::test_the_deuteron_crystal_alternates_in_spin"),
         "waves": (r"nucleon and lepton days split 15", T + "nuclei/test_day_split.py::test_nucleon_and_lepton_days_split_15"),
         "projection": None, "screen": None, "lens": None, "einstein": None,
         "quantum": (r"light nuclei without a measured pin", T + "nuclei/test_few_body.py::test_the_scale_without_the_deuterons_pin"),
@@ -214,6 +231,7 @@ THINGS: dict[str, dict[str, tuple[str, str] | None]] = {
     },
     "nucleon": {
         "holon": (r"three quark roots, colourless at every tick", T + "machine/test_loop.py::test_a_nucleon_is_colourless_at_every_tick"),
+        "holons": (NA, ONE_ROOT),
         "waves": (r"a ball over the ten slots", T + "modem/test_modem.py::test_the_proton_is_a_ball_over_the_ten_slots"),
         "projection": None,
         "screen": (r"one place, moving as its root", T + "modem/test_places.py::test_a_proton_is_one_place_and_moves_as_its_root"),
@@ -221,6 +239,7 @@ THINGS: dict[str, dict[str, tuple[str, str] | None]] = {
     },
     "quark, electron": {
         "holon": (r"$E$: $e$ 6, $u$ 12, $d$ 14; $p=-12\,Y\,T_3$", T + "modem/test_seesaw.py::test_the_seesaw_is_the_particles_quantum_numbers"),
+        "holons": (NA, ONE_ROOT),
         "waves": (r"$f=-6Y$, $s_2=30T_3$", T + "modem/test_seesaw.py::test_the_charges_are_the_day_sums_and_momentum_their_cross_term"),
         "projection": (r"$B$, $Bu$, $m^2$ from the two sides", T + "modem/test_seesaw.py::test_energy_momentum_and_mass_in_one_place_the_modems_projection"),
         "screen": (r"its charges as a point on the links", F + "modem.screen.charge_image"),
@@ -232,6 +251,7 @@ THINGS: dict[str, dict[str, tuple[str, str] | None]] = {
     },
     "chronon": {
         "holon": (r"a root; one bit a tick, a day of 30", T + "laws/test_laws.py::test_CRY_080_recurrence_E8_returns_E9_does_not"),
+        "holons": (NA, ONE_ROOT),
         "waves": (r"its brightness on each clock", T + "modem/test_modem.py::test_a_carriers_brightness_is_one_integer_quadratic_form"),
         "projection": (r"its sides to $u=\tanh\varphi$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
         "screen": (r"light: one link a tick", T + "modem/test_momentum.py::test_light_speed_tick_by_tick_and_mass_in_the_year"),
@@ -259,7 +279,7 @@ def _tag(src: str) -> str:
 
 def _table(rows: dict, label_width: str = "1.95cm") -> list[str]:
     cols = [c[0] for c in COLUMNS]
-    w = "3.75cm"
+    w = "3.42cm"
     out = [r"\begin{tabular}{>{\bfseries}p{" + label_width + "}|" + "|".join(f">{{\\raggedright\\arraybackslash}}p{{{w}}}" for _ in cols) + "}"]
     g = " & ".join(rf"\multicolumn{{{n}}}{{c|}}{{\cellcolor{{band}}\normalsize\bfseries {t}}}" for t, n in GROUPS)
     out += [r" & " + g + r"\\", " & " + " & ".join(rf"\textbf{{{c[1]}}}\newline{{\scriptsize {c[2]}}}" for c in COLUMNS) + r"\\ \hline\hline"]
@@ -267,7 +287,12 @@ def _table(rows: dict, label_width: str = "1.95cm") -> list[str]:
         cells = []
         for c in cols:
             x = row.get(c)
-            cells.append(r"\cellcolor{open}{\color{src}$\cdot$}" if x is None else x[0] + r"\src{" + _tag(x[1]) + "}")
+            if x is None:
+                cells.append(r"\cellcolor{open}{\color{src}$\cdot$}")
+            elif x[0] == NA:
+                cells.append(r"{\color{src}---}\src{" + _tag(x[1]) + "}")
+            else:
+                cells.append(x[0] + r"\src{" + _tag(x[1]) + "}")
         out.append(name + " & " + " & ".join(cells) + r"\\ \hline")
     return out + [r"\end{tabular}"]
 
@@ -286,11 +311,11 @@ def render() -> str:
              r"$b_d=|P_da|^2$ its brightness on clock $d$; $f$ and $s_2$ the day's sum and alternating sum of $g_t$; "
              r"$\alpha,\omega$ the shares $E_o/B$, $E_e/B$; $u=\omega-\alpha$; $\varphi$ the rapidity; $N$ the clock, $\psi^2$ the ruler; "
              r"$c$ a move on the four links; $\phi$ the golden ratio. "
-             r"Grey: open, nothing in the package yet. Under each formula its source: the record whose test holds it, the test file, "
+             r"Grey: open, nothing in the package yet; a white dash: cannot be there. Under each formula its source: the record whose test holds it, the test file, "
              r"or the function that defines it."]
     page2 = [r"\newpage", r"\begin{center}{\LARGE\bfseries Holon theory: the cheat sheet of things}\\[4pt]",
              r"{\small from the whole down to its parts, by layers: what each thing is in the holon, through the modem, and in each view}\end{center}",
              r"\vspace{2pt}\noindent\small"] + _table(THINGS, "2.1cm") + [r"\vspace{6pt}", "",
-             r"\noindent\scriptsize Grey: the thing has nothing at that layer in the package yet; a grey cell in the atom's row is "
+             r"\noindent\scriptsize Grey: the thing has nothing at that layer in the package yet; a white dash: it cannot be there (the test under it says why: one holon holds one root); a grey cell in the atom's row is "
              r"a piece of the atom the holon does not make yet. Under each entry the test that holds it."]
     return "\n".join(head + page1 + page2 + [r"\end{document}"]) + "\n"

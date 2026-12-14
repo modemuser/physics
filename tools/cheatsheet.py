@@ -26,7 +26,9 @@ def main() -> int:
     subprocess.run(["tectonic", "-X", "compile", "cheatsheet.tex"], cwd=out, check=True, capture_output=True)
     for name, rows in (("concepts", C.ROWS), ("things", C.THINGS)):
         cells = [c for r in rows.values() for c in r.values()]
-        print(f"{name}: {len(rows)} rows, {sum(c is not None for c in cells)} filled, {sum(c is None for c in cells)} open")
+        na = sum(c is not None and c[0] == C.NA for c in cells)
+        print(f"{name}: {len(rows)} rows, {sum(c is not None for c in cells) - na} filled, {sum(c is None for c in cells)} open, "
+              f"{na} cannot be")
     print(out / "cheatsheet.pdf")
     return 0
 

@@ -21,6 +21,11 @@ event of the tick, as on the plate: bodies sent to one place do not meet until a
                    goes to the empty place and meets nothing more
 Both are kept with what they were, so every step can be undone exactly (`unstep`): the machine runs both ways.
 
+Shared places (run 2428; `own_places=False`): the world keeps no places at all. It ticks the roots and logs their bits;
+where chronons are is the modem's (modem.places), which moves each place by the summed bit of what is at it and hands
+the world the meetings (`meet`). The places kept per chronon here (`own_places=True`, the default) are the older
+reading: each of E8's parts carrying its own shard of space-time.
+
 Every tick the world writes each living chronon's bit and link into its log; `bits` hands that log to the modem.
 """
 from __future__ import annotations
@@ -57,6 +62,7 @@ class World:
     t: int = 0
     chronons: list[Chronon] = field(default_factory=list)
     events: list[tuple] = field(default_factory=list)          # (tick, kind, ids, roots before): the meetings, in order
+    own_places: bool = True                                    # False: places are the modem's (run 2428)
 
     def __post_init__(self) -> None:
         assert self.meeting in MEETINGS
@@ -95,11 +101,13 @@ class World:
             j = self.t % 4
             for c in self.alive:
                 g = self.bit(c.root)
-                c.c[j] += g
+                if self.own_places:
+                    c.c[j] += g
                 c.log.append((g, j))
                 c.root = Root(int(v) for v in self.W @ np.array(c.root, dtype=np.int64))
             self.t += 1
-            self._meet()
+            if self.own_places:
+                self._meet()
 
     def unstep(self, n: int = 1) -> None:
         """One tick back, exactly: the meetings of this tick undone, then the hop."""
@@ -114,15 +122,23 @@ class World:
             for c in self.alive:
                 g, j = c.log.pop()
                 c.root = Root(int(v) for v in self.W_inv @ np.array(c.root, dtype=np.int64))
-                c.c[j] -= g
+                if self.own_places:
+                    c.c[j] -= g
 
     def _meet(self) -> None:
         at: dict[tuple[int, ...], list[Chronon]] = {}
         for c in self.alive:
             at.setdefault(tuple(c.c), []).append(c)
-        for place, cs in at.items():
-            if len(cs) != 2:
-                continue
+        for cs in at.values():
+            self._meet_two(cs)
+
+    def meet(self, ids: Sequence[int]) -> None:
+        """A meeting handed in by the modem (shared places): the chronons now at one place, after this tick."""
+        assert not self.own_places
+        self._meet_two([self.chronons[i] for i in ids if self.chronons[i].died is None])
+
+    def _meet_two(self, cs: list[Chronon]) -> None:
+        if len(cs) == 2:
             a, b = cs
             if a.root == -b.root:
                 self.events.append((self.t, "annihilate", (a.id, b.id), (a.root, b.root)))

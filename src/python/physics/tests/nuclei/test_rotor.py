@@ -173,12 +173,12 @@ def test_the_pile_gives_a_rigid_moment_of_inertia_as_a_guide() -> None:
     assert abs(measured.first_level(68, 98, 2, +1).energy / R.rigid_two_plus(166) - 1) < 0.02
 
 
-def test_owed_no_deformation_in_the_package() -> None:
-    """Owed. A quantum rotor needs a deformed shape: R42 near 10/3 between closures and near 2 at them is the
-    measured fact; the package's pile is the most compact set of pixels at every A, its closures enter only the
-    binding's layer cost, and nothing in nuclei/ gives a quadrupole moment or a deformation that grows between
-    closures. Needed: rotor.deformation(Z, N) from the open layers' filling, with I between irrotational and rigid."""
-    assert not hasattr(R, "deformation")
+def test_the_deformation_is_in_the_package() -> None:
+    """Holds (owed until run 2577). The share of the pile that rotates is the chart's open-layer impurity: E(2+) =
+    E_rig(A)/X~ and R42 = 2 + (4/3)X, in nuclei.deformation (tests/nuclei/test_deformation.py)."""
+    from physics.nuclei import deformation
+    assert deformation.r42_interpolated(0) == 2
+    assert deformation.two_plus(68, 98, "c") > 0
 
 
 def main() -> int:

@@ -2840,17 +2840,21 @@
   ],
   "statement": "First 2+ energies and B(E2; 2+_1 -> 0+_1) of even-even nuclei: high energy and small strength at the closures 2, 8, 20, 28, 50, 82, 126, low energy and large strength at mid-shell; R42 = E(4+_1)/E(2+_1) from below 2 at closures to 10/3 for rotors (measured: IAEA adopted levels and gammas in registry/data; 673 nuclei with a 2+, 410 with the B(E2))",
   "test": "Counts on the measured table and the two readings of a gamma (run 2181).",
-  "state": "broken",
+  "state": "part",
   "records": [
    "CRY-1943",
-   "CRY-NEW-382"
+   "CRY-NEW-382",
+   "CRY-NEW-386",
+   "CRY-NEW-391"
   ],
   "runs": [
    2181,
-   2567
+   2567,
+   2572,
+   2577
   ],
   "cost": "a day",
-  "note": "Measured in the repo's table (run 2181): median E(2+_1) 3973 keV doubly magic, 1333 one magic, 252 mid-shell; median B(E2) 4.3, 8.5, 78.7 W.u.; R42 1.26, 1.64, 2.66; higher at a closure than two away in 212 of 227 chains. The structure on five places: the least pair-breaking change of |S|^2 is 0 or 2 and does not follow the trend for Z, N <= 10 (rank correlation -0.16); the closures are not in the pair count; no energy, no spin. 14 Dec, run 2567: no nuclear excitation with angular momentum and no quadrupole operator in the package."
+  "note": "Measured in the repo's table (run 2181): median E(2+_1) 3973 keV doubly magic, 1333 one magic, 252 mid-shell; median B(E2) 4.3, 8.5, 78.7 W.u.; R42 1.26, 1.64, 2.66; higher at a closure than two away in 212 of 227 chains. The structure on five places: the least pair-breaking change of |S|^2 is 0 or 2 and does not follow the trend for Z, N <= 10 (rank correlation -0.16); the closures are not in the pair count; no energy, no spin. 14 Dec, run 2567: no nuclear excitation with angular momentum and no quadrupole operator in the package. Run 2577 (CRY-NEW-391): E(2+) = E_rig(A)/X~ with the chart's open-layer impurity, within a factor 2 for 82 per cent of 675 nuclides, R42 = 2 + (4/3)X; B(E2) owed (no reader)."
  },
  {
   "id": "H-120",

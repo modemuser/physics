@@ -139,6 +139,14 @@ def fine_structure(u: Fraction) -> Fraction:
     return weak_coupling() * weak_mixing(u)
 
 
+def gravitational_coupling(u: Fraction) -> Fraction:
+    """alpha_G = G m^2/(hbar c) in the machine: the charge's coupling halved once per tick of the body,
+    alpha(u) 2^-body = (1 - u^2)/120 x 2^-120; at the hinge 2^-127 (run 2530). PUT IN: the halving per tick of the
+    body (a count match on CODATA's alpha_G, run 2469; no mechanism yet). pi-free: the pi of Gauss and Einstein
+    (4 pi G, 8 pi G) comes with the projection onto a sphere."""
+    return fine_structure(u) / 2 ** body()
+
+
 @dataclass(frozen=True)
 class FineStructureHinge:
     """where a value of alpha_em sits on the modem: |u| = sqrt(1 - 120 alpha_em), theta, phi, shares (alpha > omega)"""

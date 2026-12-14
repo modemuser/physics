@@ -36,7 +36,7 @@ ROW_GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("light", ("light",)),
     ("where and when", ("time", "distance", "velocity")),
     ("how much", ("energy", "momentum", "mass")),
-    ("what couples", ("charge", "gravity")),
+    ("what couples", ("charge", "gravity", "area")),
     ("counting ways", ("information", "entropy", "temperature")),
 )
 
@@ -148,9 +148,9 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
     },
     "charge": {
         "holon": (r"$Y$, $T_3$, colour: the root's labels; $Q=T_3+Y$", T + "test_textbook_labels.py::test_charge_is_weak_isospin_plus_hypercharge"),
-        "holons": None,
+        "holons": (r"two holons: charge $\alpha$, gravity $\alpha\,2^{-120}$; measured ratio $\times1.076$", T + "modem/test_modem.py::test_gravity_is_the_charge_halved_once_per_tick_of_the_body"),
         "waves": (r"$f=\sum g_t=-6Y$ (steady wave), $s_2=\sum(-1)^tg_t=30T_3$ (wave of two)", T + "modem/test_seesaw.py::test_the_charges_are_the_day_sums_and_momentum_their_cross_term"),
-        "projection": None,
+        "projection": (r"$\alpha=\frac{1-u^2}{120}$: $\frac1{128}$ at the hinge $u=-\frac14$", T + "modem/test_modem.py::test_the_fine_structure_constant_through_the_modem"),
         "screen": (r"$Y(-1,-1,-1,0)+T_3(1,1,1,-2)+$ colour", F + "modem.screen.charge_image"),
         "lens": (r"the holon's $1/128$ read at $E_m$, screened to $1/\alpha(0)$; NIST's hydrogen needs $E_m=185$ GeV $=1.07\,m_t$ (owed)", T + "atoms/test_binding.py::test_owed_the_holon_sets_the_energy_at_which_hydrogens_alpha_is_read"),
         "einstein": (r"comoving $-2\langle s,s\rangle=\tfrac32(1-v^2)$; $\partial_\mu F^{\mu\nu}=J^\nu$ ($\alpha$ put in, Maxwell borrowed)",
@@ -164,7 +164,7 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
     "gravity": {
         "holon": (r"$E=E_e+E_o$ rank-2 charge: universal pull, $F_2=-\tfrac98$ (source $M$ owed)",
                   T + "spacetime/test_gravity.py::test_CRY_NEW_280_gravity_in_the_holon"),
-        "holons": None,
+        "holons": (r"two holons pull with $\alpha_G=\alpha\,2^{-120}=2^{-127}$ (halving per tick of the body put in); CODATA $\times1.0049$", T + "modem/test_modem.py::test_gravity_is_the_charge_halved_once_per_tick_of_the_body"),
         "waves": (r"$E=b_1+15b_2+10b_3+6b_5>0$: all four clocks couple (source $u$ owed)",
                   T + "spacetime/test_gravity.py::test_CRY_NEW_281_gravity_in_the_waves"),
         "projection": (r"$u=M/2\rho$: $N=\frac{1-u}{1+u}$, $\psi^2=(1+u)^2$", F + "spacetime.gravity.clock"),
@@ -178,6 +178,18 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
         "statistical": (r"$S=A/4$ from $dM=T_H\,dS$ with Hawking\'s $T_H=1/8\pi M$ put in",
                         T + "spacetime/test_gravity.py::test_CRY_NEW_274_gravity_statistical_horizon"),
         "newton": (r"$M/\rho^2$; weight $=$ inertia", T + "laws/test_laws.py::test_CRY_160_weight_equals_inertia"),
+    },
+    "area": {
+        "holon": None,
+        "holons": (r"a hole of $N$ protons holds $S=4\pi N^2\,2^{-127}$: one nat at $N=2^{63.5}/\sqrt{4\pi}$", T + "spacetime/test_gravity.py::test_the_horizon_is_where_the_inversion_meets_itself"),
+        "waves": None,
+        "projection": (r"$\rho\to M^2/4\rho$ swaps the poles, keeps $R=\rho\psi^2$, $N\to-N$; meets itself at the horizon $\rho=M/2$", T + "spacetime/test_gravity.py::test_the_horizon_is_where_the_inversion_meets_itself"),
+        "screen": None,
+        "lens": None,
+        "einstein": (r"horizon $R=2M$, $A=16\pi M^2$", T + "spacetime/test_gravity.py::test_CRY_NEW_274_gravity_statistical_horizon"),
+        "quantum": None,
+        "statistical": (r"$S=A/4$: the surface holds the information ($T_H$ put in)", T + "spacetime/test_gravity.py::test_CRY_NEW_274_gravity_statistical_horizon"),
+        "newton": None,
     },
     "information": {
         "holon": (r"one bit a tick; eight ticks tell all 240 roots apart: a chronon is 8 bits", T + "test_universe.py::test_a_chronon_is_known_from_eight_ticks_of_its_bits"),
@@ -497,7 +509,7 @@ def render() -> str:
             r"\begin{document}"]
     page1 = [r"\begin{center}{\LARGE\bfseries Holon theory: the cheat sheet}\\[4pt]",
              r"{\small concepts by layers: the holon (E8), the modem (E9 to E12) and four views of an observer}\end{center}",
-             r"\vspace{2pt}\noindent\small"] + _table(ROWS, groups=ROW_GROUPS) + [r"\vspace{6pt}", "",
+             r"\vspace{2pt}\noindent\footnotesize\renewcommand{\arraystretch}{1.35}"] + _table(ROWS, groups=ROW_GROUPS) + [r"\vspace{6pt}", "",
              r"\noindent\scriptsize $g_t$ the chronon's bit at tick $t=0..29$; $E_e,E_o$ the squared bits on even and odd ticks of a day; "
              r"$b_d=|P_da|^2$ its brightness on clock $d$; $f$ and $s_2$ the day's sum and alternating sum of $g_t$; "
              r"$\alpha,\omega$ the shares $E_o/B$, $E_e/B$; $u=\omega-\alpha$; $\varphi$ the rapidity; $N$ the clock, $\psi^2$ the ruler; "

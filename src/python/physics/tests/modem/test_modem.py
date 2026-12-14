@@ -300,6 +300,28 @@ def test_CRY_NEW_322_time_of_two_holons() -> None:
     assert bonded > 0
 
 
+def test_gravity_is_the_charge_halved_once_per_tick_of_the_body() -> None:
+    """Run 2530. Put in: the machine's gravitational coupling is the charge's halved once per tick of the body,
+    alpha_G(u) = alpha(u) 2^-120 (the body 4 x 30 = 120); at the hinge 2^-7 x 2^-120 = 2^-127. Against CODATA 2022:
+    two protons pull with alpha_G = 1.0049 x 2^-127 (the modem's 0.49 per cent, owed); the Planck mass is
+    sqrt(1/alpha_G) proton masses, 2^63.5 = 1.3044e19 in the machine, 1.3012e19 measured; between two holons
+    (protons) gravity over charge is 2^-120 = 7.52e-37 in the machine, 8.09e-37 measured (the charge's 6.6 and
+    gravity's 0.49 per cent together)."""
+    from physics import codata
+    from physics.modem import projection as P
+    hinge = Fraction(-1, 4)
+    aG = P.gravitational_coupling(hinge)
+    assert aG == P.fine_structure(hinge) / 2 ** P.body() == Fraction(1, 2 ** 127)
+    world_aG = (codata.value("Newtonian constant of gravitation over h-bar c")[0]
+                * (codata.value("proton mass energy equivalent in MeV")[0] / 1000) ** 2)
+    assert abs(world_aG / float(aG) - 1.0049) < 1e-4
+    planck_over_proton = codata.value("Planck mass")[0] / codata.value("proton mass")[0]
+    assert abs(float(aG) ** -0.5 / 1.3044e19 - 1) < 1e-4 and abs(planck_over_proton / 1.3012e19 - 1) < 1e-4
+    ratio_machine = aG / P.fine_structure(hinge)
+    ratio_world = world_aG / codata.value("fine-structure constant")[0]
+    assert ratio_machine == Fraction(1, 2 ** 120) and abs(ratio_world / float(ratio_machine) - 1.076) < 1e-3
+
+
 if __name__ == "__main__":
     for name, f in list(globals().items()):
         if name.startswith("test_") and callable(f):

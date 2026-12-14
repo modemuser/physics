@@ -787,8 +787,8 @@ ALPHA = _SO + "test_the_alphabet_is_born_on_the_storeys"
 # The alphabet (14 Dec): the four durations and their letters, each where it is born. Columns: a storey key or a layer.
 ALPHABET: dict[str, dict] = {
     r"$\aleph$ tick $\alpha,\omega,\chi$": {
-        "E0": (r"$\alpha+\omega=1$, $\aleph=1$", ALPHA),
-        "E1": (r"$\chi=\pm a$: one root and its opposite", ALPHA)},
+        "E0": (r"$\aleph=1$", ALPHA),
+        "E1": (r"$\alpha+\omega=1$; $\chi=\pm a$: one root and its opposite", ALPHA)},
     r"$\gimel$ hour $\mu,\xi$": {
         "E3": (r"$\gimel=\daleth/3$: the clock $3$", BORN),
         "E4": (r"$10$ positive roots", ALPHA),
@@ -806,29 +806,35 @@ LAWS = _SO + "test_the_laws_carry_the_ticks"
 # The shares (14 Dec): the formulas of alpha + omega = 1, built up to the chronon, whose two sides make them whole.
 SHARES: dict[str, dict] = {
     r"$u=\omega-\alpha$": {
-        "E0": (r"$u=\omega-\alpha$; at $\alpha=\omega$: $u=0$", SH),
+        "E0": (NA, ONE),
+        "E1": (r"$u=\omega-\alpha$; at $\alpha=\omega$: $u=0$", SH),
         "holon": (r"$u=p/E$: $0$, $\frac1{19}$, $\frac15$, $\frac13$", SH),
         "projection": (r"$u=\sin\theta=\tanh\varphi$", _R("velocity", "projection")),
         "lens": (r"$u=\tanh y$", _R("velocity", "lens"))},
     r"$N=\alpha/\omega$": {
-        "E0": (r"$N=\alpha/\omega$; $N=1$", SH),
+        "E0": (NA, ONE),
+        "E1": (r"$N=\alpha/\omega$; $N=1$", SH),
         "holon": (r"$N=E_o/E_e$", SH),
         "projection": (r"$N=e^{-2\varphi}$", _R("time", "projection")),
         "lens": (r"$N=e^{-2y}$", _R("time", "lens"))},
     r"$4\alpha\omega=1-u^2$": {
-        "E0": (r"$4\alpha\omega=1-u^2$", SH),
+        "E0": (NA, ONE),
+        "E1": (r"$4\alpha\omega=1-u^2$; $4\alpha\omega=1$", SH),
         "E5": (r"$\alpha\omega$: $\frac29$", SIDES),
         "holon": (r"$m^2=4\alpha\omega B^2=4E_eE_o$; $\alpha\omega$: $\frac14$, $\frac6{25}$, $\frac{90}{361}$, $\frac29$", SH),
         "projection": (r"$m^2=4B^2\alpha\omega$", _R("mass", "projection"))},
     r"$1/T=\ln(\alpha/\omega)$": {
-        "E0": (r"$1/T=\ln(\alpha/\omega)$; $1/T=0$", SH),
+        "E0": (NA, ONE),
+        "E1": (r"$1/T=\ln(\alpha/\omega)$; $1/T=0$", SH),
         "holon": (r"$1/T=\ln(E_o/E_e)$", _R("temperature", "holon")),
         "projection": (r"$1/T=-2\varphi$", _R("temperature", "projection"))},
     r"$\psi=2\omega$": {
-        "E0": (r"$\psi=2\omega$; $\psi=1$", SH),
+        "E0": (NA, ONE),
+        "E1": (r"$\psi=2\omega$; $\psi=1$", SH),
         "projection": (r"$\psi^2=(2\omega)^2$", _R("distance", "projection"))},
     r"$\chi$: $B=E_e+E_o$": {
-        "E1": (r"$\chi=\pm a$", ALPHA),
+        "E0": (NA, ONE),
+        "E1": (r"$\chi=\pm a$: $E_e=E_o=7$, $B=14$, $\alpha=\omega$: $\frac12$", SH),
         "holon": (r"$\alpha=E_o/B$, $\omega=E_e/B$, $B=E_e+E_o$: $6, 12, 14, 15, 19, 20, 30$", SH)},
 }
 # The familiar laws with the ticks written in (14 Dec): the whole numbers under them are the new part.
@@ -854,7 +860,7 @@ BIG_GROUPS = (("the alphabet", tuple(ALPHABET)), ("the shares", tuple(SHARES)),
               ("the laws with the ticks", tuple(TICK_LAWS))) + tuple(ROW_GROUPS) + tuple(CONSTANT_GROUPS)
 
 # What pops (bold): a constant at the column where it is born or where storeys meet, nowhere else.
-POP = {("E0", r"$\aleph=1$"), ("E1", r"$2$"), ("E3", r"$3$"), ("E4", r"$5$"), ("E4", r"$\varphi=2\cos\frac\pi5$"),
+POP = {("E0", r"$\aleph=1$"), ("E1", r"$\frac12$"), ("E1", r"$2$"), ("E3", r"$3$"), ("E4", r"$5$"), ("E4", r"$\varphi=2\cos\frac\pi5$"),
        ("E4", r"$|W|=120$"), ("E4", r"$10$"), ("E5", r"$|W|=1920$"), ("holon", r"$30$"), ("holon", r"$\daleth=30$"),
        ("holon", r"$1/\alpha=120$"), ("projection", r"$\daleth=30$"), ("projection", r"$\beth=120$"),
        ("projection", r"$\frac1{128}$"), ("projection", r"$\alpha_G=2^{-127}$$^\dagger$"),
@@ -901,6 +907,8 @@ def _big_cell_own(row_name: str, key: str, n: int | None) -> tuple[str, str] | N
     """(mathematics, constants) of a row at a column of the big sheet; None where open, ("---", "") where it cannot be"""
     if row_name in BIG_ROWS:
         x = BIG_ROWS[row_name].get(key)
+        if x is not None and x[0] == NA:
+            return "---", ""
         return split_cell(x[0]) if x else None
     if n == 0:
         return "", "$1$"

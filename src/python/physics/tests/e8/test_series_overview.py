@@ -186,8 +186,10 @@ def test_the_alphabet_is_born_on_the_storeys() -> None:
 
 
 def test_the_shares_build_up_to_the_chronon() -> None:
-    """From alpha + omega = 1 alone: u = omega - alpha, N = alpha/omega, 4 alpha omega = 1 - u^2, psi = 2 omega, and at
-    alpha = omega (no choice) u = 0, N = 1, 4 alpha omega = 1, psi = 1. The chronon makes them whole: its two sides give
+    """The shares live from E1 on: E0, the One, has no root and nothing to share; E1, one root and its opposite, is the
+    first two, and its chronon has equal sides (7, 7), so alpha = omega = 1/2. From alpha + omega = 1 alone:
+    u = omega - alpha, N = alpha/omega, 4 alpha omega = 1 - u^2, psi = 2 omega; at E1's alpha = omega: u = 0, N = 1,
+    4 alpha omega = 1, psi = 1. The chronon makes them whole: its two sides give
     B = E_e + E_o, alpha = E_o/B, omega = E_e/B, so u = p/E, 4 alpha omega B^2 = m^2 = 4 E_e E_o, alpha/omega = E_o/E_e
     (1/T = ln(alpha/omega), the holon's temperature); over the 240 roots alpha omega takes 1/4, 6/25, 90/361 and 2/9,
     the last at the sides (10, 5), alpha = 1/3 and omega = 2/3."""
@@ -210,6 +212,9 @@ def test_the_shares_build_up_to_the_chronon() -> None:
         products.add(al * om)
     assert products == {Fraction(1, 4), Fraction(6, 25), Fraction(90, 361), Fraction(2, 9)}
     assert P.alpha_omega_from_u(Fraction(-1, 3)) == (Fraction(2, 3), Fraction(1, 3))
+    e1 = {tuple(F.sides(r)) for r in ROOTS if all(x == 0 for x in tuple(r)[1:])}
+    assert e1 == {(7, 7)}                       # E1's chronon: alpha = omega = 1/2, so u = 0, N = 1, 1/T = 0, psi = 1
+    assert S.positive_real_roots(0, 40) == 0    # E0, the One: no root, nothing to share
 
 
 def test_the_laws_carry_the_ticks() -> None:

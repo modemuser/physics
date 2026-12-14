@@ -9,7 +9,8 @@ the modem's screen. The user prepares; the observer looks.
     u.run(4 * YEAR)                          # the machine ticks; nobody is told
     u.observers[0].look(u.modem, 0, DAY)     # the observer's glimpse: the screen's data and labels, any window ticked
 
-The machine never waits for an observer and never streams to one: a glimpse asks the modem for a window when the
+The loop ticks the machine through the modem's places (modem.places): the machine sends its bits, the places fold
+them and hand back the meetings. The machine never waits for an observer and never streams to one: a glimpse asks the modem for a window when the
 experiment needs it (asynchronous). The universe holds no physics: no constant, no rule. What it was built with is
 listed by `put_ins()` from config's ledger, so a universe with no put-ins is a measurable goal. The machine's own
 numbers (E8, the nine reflections, thirty ticks a day) are not put-ins: `numbers()` shows them, read only, by side:
@@ -25,6 +26,7 @@ from typing import Any
 from physics import config
 from physics.machine import loop, world
 from physics.modem.modem import Modem
+from physics.modem.places import Places
 from physics.observer import Observer
 
 PARTS = ("machine.world", "modem.modem", "observer.Observer")
@@ -39,7 +41,7 @@ class Universe:
     @classmethod
     def new(cls, depths: tuple[float, ...] = (0.0,), meeting: str = "annihilate") -> "Universe":
         w = world.World(meeting=meeting)
-        return cls(w, Modem(w), [Observer(y) for y in depths])
+        return cls(w, Modem(w, Places(w)), [Observer(y) for y in depths])
 
     @property
     def now(self) -> int:
@@ -54,9 +56,9 @@ class Universe:
         if ticks < 0 and last is not None and self.now + ticks < last:
             raise ValueError(f"tick {self.now + ticks} is before a marked meeting (tick {last}): a mark is not undone")
         if ticks >= 0:
-            self.machine.step(ticks)
+            self.modem.places.step(ticks)
         else:
-            self.machine.unstep(-ticks)
+            self.modem.places.unstep(-ticks)
         return self.now
 
     def prepare(self, label: str, tag: str, **data: int) -> int:

@@ -25,16 +25,40 @@ import numpy as np
 from physics import e8, particles as P
 from physics.e8 import Root
 from physics.machine import plate as E, tick, world
+from physics.modem.places import Places
 from physics.machine.loop import YEAR
 from physics.particles import invariants as I
 
 
-def _gas(meeting: str, n: int = 400, seed: int = 7, spread: int = 2) -> world.World:
-    """n chronons of random roots on a small stretch of the links, so that many meet."""
+def _gas(meeting: str, n: int = 200, seed: int = 7, ticks: int = 7) -> Places:
+    """n pairs of chronons aimed to meet: each pair a random root a and, `ticks` ticks of its steps away, either -a or
+    (with 'fuse', every other pair) a root b with <a, b> = -1 whose sum is of one wave, placed where it lands on a when
+    both have taken those ticks (or earlier, where their places first coincide); pairs ten thousand steps apart. Since
+    run 2428 places merge and a clump of more than two never meets, so a random dense gas hardly meets at all: the
+    pairs are aimed."""
+    from physics.machine import plate
     rng = np.random.default_rng(seed)
-    w = world.World(meeting=meeting)
-    for _ in range(n):
-        w.add([e8.ROOTS[int(rng.integers(240))]], at=tuple(int(v) for v in rng.integers(-spread, spread + 1, 4)))
+    W = tick.tick_matrix()
+    theta_row = np.array(e8.THETA) @ np.array(e8.CARTAN)
+    roots = [Root(r) for r in e8.ROOTS]
+    w = Places(world.World(meeting=meeting))
+
+    def steps(r: Root) -> np.ndarray:
+        d, x = np.zeros(4, dtype=np.int64), np.array(r, dtype=np.int64)
+        for s in range(ticks):
+            d[s % 4] += int(theta_row @ np.linalg.matrix_power(W, s + 1) @ x)
+        return d
+
+    for k in range(n):
+        a = roots[int(rng.integers(240))]
+        bs = [b for b in roots if a @ b == -1 and plate.PURE[e8.INDEX[a + b]] > 0]
+        if meeting == "fuse" and k % 2 and bs:
+            b = bs[int(rng.integers(len(bs)))]
+        else:
+            b = -a
+        x = np.array([10000 * k, 0, 0, 0], dtype=np.int64)
+        w.add([a], at=tuple(int(v) for v in x))
+        w.add([b], at=tuple(int(v) for v in x + steps(a) - steps(b)))
     return w
 
 
@@ -51,11 +75,12 @@ def test_the_total_root_is_kept_through_ticks_annihilations_and_fusions() -> Non
     never changes, while meetings of both kinds happen. So its day sum (f = -6Y) and sigma = <., u2> are kept too."""
     u2 = np.array(E.U2) @ np.array(e8.CARTAN)
     for meeting in ("annihilate", "fuse"):
-        w = _gas(meeting)
+        g = _gas(meeting)
+        w = g.world
         t0 = _total(w)
         dv = np.array(tick.day_vector(), dtype=np.int64)
         for _ in range(YEAR):
-            w.step()
+            g.step()
             assert _total(w) == t0
         kinds = Counter(e[1] for e in w.events)
         assert kinds["annihilate"] > 0 and (meeting == "annihilate" or kinds["fuse"] > 0)
@@ -65,18 +90,20 @@ def test_the_total_root_is_kept_through_ticks_annihilations_and_fusions() -> Non
 
 
 def test_the_total_place_moves_as_one_chronon_with_the_total_root() -> None:
-    """Summed over every chronon ever added (the dead stay where they died), the places move each tick by
-    g(total) n_j, g(total) = <W^(t+1) total, theta>: the whole gas moves as one chronon would, meetings or none."""
+    """Summed over every place ever made (a place that merged stays where it merged), the places move each tick by
+    g(total) n_j, g(total) = <W^(t+1) total, theta>: the whole gas moves as one chronon would, meetings or none. (Until
+    run 2428 the same held summed over chronons, each with its own place.)"""
     theta_row = np.array(e8.THETA) @ np.array(e8.CARTAN)
     for meeting in ("annihilate", "fuse"):
-        w = _gas(meeting)
+        gas = _gas(meeting)
+        w = gas.world
         total = np.array(_total(w))
-        place = np.sum([c.c for c in w.chronons], axis=0)
+        place = np.sum([p.c for p in gas.places], axis=0)
         for _ in range(YEAR):
             j = w.t % 4
             g = int(theta_row @ np.linalg.matrix_power(w.W, w.t + 1) @ total)
-            w.step()
-            new = np.sum([c.c for c in w.chronons], axis=0)
+            gas.step()
+            new = np.sum([p.c for p in gas.places], axis=0)
             step = np.zeros(4, dtype=np.int64)
             step[j] = g
             assert np.array_equal(new - place, step)
@@ -87,8 +114,9 @@ def test_every_meeting_keeps_charge_and_colour_as_the_screen_names_them() -> Non
     """Read by name, as the screen does: at every meeting of a gas with 'fuse', the charge of the two that met equals
     the charge of what is left (nothing after an annihilation, the sum after a fusion), and the colour weight is kept
     modulo (1, 1, 1)."""
-    w = _gas("fuse")
-    w.step(YEAR)
+    g = _gas("fuse")
+    g.step(YEAR)
+    w = g.world
     seen = Counter()
     for t, kind, ids, before in w.events:
         a, b = (P.particle(Root(int(v) for v in np.linalg.matrix_power(w.W_inv, t) @ np.array(r))) for r in before)
@@ -106,9 +134,10 @@ def test_every_meeting_keeps_charge_and_colour_as_the_screen_names_them() -> Non
 def test_the_count_of_chronons_is_kept_in_the_ledger() -> None:
     """Nothing is made or lost unaccounted: the living, plus two for each annihilation, plus one for each fusion (the
     partner gone to the empty place), is the number added, at every tick."""
-    w = _gas("fuse")
+    g = _gas("fuse")
+    w = g.world
     for _ in range(YEAR):
-        w.step()
+        g.step()
         k = Counter(e[1] for e in w.events)
         assert len(w.alive) + 2 * k["annihilate"] + k["fuse"] == len(w.chronons)
 
@@ -171,13 +200,14 @@ def test_the_meetings_allowed_keep_baryon_and_lepton_number_and_any_sum_would_no
 def test_a_gas_keeps_baryon_and_lepton_number_through_its_meetings() -> None:
     """A gas with 'fuse', read by name at every tick of a year: the baryon number, the lepton number and B - L of the
     living (for each ring place k0) never change, while both kinds of meeting happen."""
-    w = _gas("fuse")
+    g = _gas("fuse")
+    w = g.world
     names = lambda: [P.particle(Root(int(v) for v in _frame0(w, c.root))) for c in w.alive]
     count = lambda: (I.baryon(names()), tuple(I.lepton(names(), k0) for k0 in range(5)),
                      tuple(sum(P.b_minus_l(p, k0) for p in names()) for k0 in range(5)))
     start = count()
     for _ in range(YEAR):
-        w.step()
+        g.step()
         assert count() == start
     assert {e[1] for e in w.events} == {"annihilate", "fuse"}
 

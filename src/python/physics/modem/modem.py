@@ -8,8 +8,8 @@ tick since run 2416).
     observer -> modem     a mark: a look that reaches a meeting writes one, by the meeting's label (`mark`); kept in
                           `marks`, which only grows (run 2417). Nothing else: the user prepares, through `send`
     user    -> modem      labels and data: 'a proton, slot 2, the third triple, 5 steps apart' (`send`)
-    modem   -> machine    roots at places (machine.world.World.add)
-    space-time -> machine a meeting: two chronons alone at one place (machine.world, the only way back)
+    modem   -> machine    roots (machine.world.World.add); where they are is the modem's places (modem.places)
+    modem   -> machine    a meeting: the chronons at one place after a tick (a MeetFrame, physics.bus; the only way back)
 
 Inside (`inside`, for us; an observer never calls it), the stages a window passes:
     demodulation   a chronon's bits -> its root: the rows theta^T G W^(s+1), one a tick, have rank 8 over any eight
@@ -18,7 +18,7 @@ Inside (`inside`, for us; an observer never calls it), the stages a window passe
     modulation     a body's sum -> its steady part and the carriers of period 2, 3, 5 (modem.modulation)
     screen         a chronon's step g n_j laid on the four null links of the screen: n_i = (sqrt3/2; s_i/2) in
                    R^(3,1), s_i the tetrahedron's corners (1,1,1), (1,-1,-1), (-1,1,-1), (-1,-1,1); <n_i, n_j> = -1
-                   (i != j), 0 (i = j): E12's link Gram. Its place is where it started plus its steps. The screen's
+                   (i != j), 0 (i = j): E12's link Gram. Its place is its place's point (modem.places, run 2428). The screen's
                    C4 is L, L n_j = n_(j-1): the next tick's link is L^-1 of this tick's. L is a Lorentz transformation
                    of order 4 that fixes time, is -1 on one axis of space and i on the plane across it (det -1 on
                    space: it has a hand).
@@ -60,8 +60,12 @@ LABELS = ("electron", "positron", "neutrino", "antineutrino", "proton", "antipro
 
 
 class Modem:
-    def __init__(self, machine: Any) -> None:
+    def __init__(self, machine: Any, places: Any = None) -> None:
+        """The modem of a machine; its places (modem.places.Places over that machine) are where things are. Without
+        places the modem can demodulate and name, but not send or read the screen."""
         self.machine = machine
+        self.places = places
+        assert places is None or places.world is machine
         self.marks: list[tuple[int, int, float]] = []      # (tick of the meeting, its number, the depth that read it)
 
     # ------------------------------------------------------------------ in from an observer: a mark
@@ -95,7 +99,7 @@ class Modem:
             roots = [{"electron": S.electron, "positron": lambda s: -Root(S.electron(s)), "neutrino": S.neutrino}[base](k)]
         if label.startswith("anti"):
             roots = [-Root(r) for r in roots]
-        self.machine.add(roots, at=(apart, 0, 0, 0), tag=tag)
+        self.places.add(roots, at=(apart, 0, 0, 0), tag=tag)
         return len(roots)
 
     # ------------------------------------------------------------------ out: bits -> data and labels
@@ -104,28 +108,21 @@ class Modem:
         labels (the names of its living chronons at the window's end), its step at each tick of the window (the sum
         of its living chronons' g n_j) and its place at the window's end (the mean place of its living chronons; ()
         when none lives); and each meeting in the window as its kind, the two bodies, the place and its label
-        ('meeting k'). Reals and labels."""
+        ('meeting k'). Reals and labels. Where a chronon is, is its place's point (modem.places)."""
+        assert self.places is not None, "a modem without places has no screen"
         end = t0 + n
         hist = self.machine.bits(0, end)
         bodies: dict[str, dict[str, Any]] = {}
-        where: dict[tuple[int, int], np.ndarray] = {}
         for cid, c in hist.items():
             b = bodies.setdefault(c["tag"], {"labels": [], "points": np.zeros((n, 4)), "places": []})
-            here = point(c["at"])
             for s, step in enumerate(c["bits"]):
-                where[(cid, s)] = here.copy()
-                if step is None:
-                    continue
-                g, j = step
-                x = g * SCREEN_LINKS[:, j]
-                here = here + x
-                if s >= t0:
-                    b["points"][s - t0] += x
-            where[(cid, end)] = here
+                if step is not None and s >= t0:
+                    g, j = step
+                    b["points"][s - t0] += g * SCREEN_LINKS[:, j]
             if c["died"] is None or c["died"] >= end:
                 if c["born"] < end:
                     b["labels"].append(self.name(cid, end))
-                    b["places"].append(here)
+                    b["places"].append(point(self.places.where(cid, end)))
         out = {tag: {"labels": tuple(sorted(b["labels"])), "points": _reals(b["points"]),
                      "place": _reals(np.mean(b["places"], axis=0)) if b["places"] else ()}
                for tag, b in sorted(bodies.items())}
@@ -133,7 +130,7 @@ class Modem:
         for k, (t, kind, ids, _) in enumerate(self.machine.events):
             if t0 < t <= end:                       # a meeting at tick t ends the step from t - 1: in the window
                 meets.append((kind, self.machine.chronons[ids[0]].tag, self.machine.chronons[ids[1]].tag,
-                              _reals(where[(ids[0], t)]), f"meeting {k}"))
+                              _reals(point(self.places.where(ids[0], t))), f"meeting {k}"))
         return {"turn": _reals(SCREEN_TURN), "bodies": out, "meetings": tuple(meets)}
 
     # ------------------------------------------------------------------ inside, for us

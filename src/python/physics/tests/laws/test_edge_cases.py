@@ -14,6 +14,7 @@ import numpy as np
 from physics import e8, particles as P
 from physics.e8 import Root
 from physics.machine import loop as Lp, tick, world
+from physics.modem.places import Places
 from physics.nuclei import measured, seesaws as S
 
 SLOTS = S.all_slots()
@@ -83,12 +84,12 @@ def test_an_electron_and_a_positron_annihilate() -> None:
     assert P.particle(-pos).name == "L" and P.particle(-pos).charge == -1
     met = []
     for i, k in enumerate(SLOTS):
-        w = world.World()
+        w = Places(world.World())
         w.add([Root(S.proton(k))], tag="e+")
         w.add([-Root(S.proton(k))], tag="e-")
         w.step(Lp.DAY)
-        if w.events:
-            assert [e[:2] for e in w.events] == [(1, "annihilate")] and w.alive == []
+        if w.world.events:
+            assert [e[:2] for e in w.world.events] == [(1, "annihilate")] and w.world.alive == []
             met.append(i)
     assert met == [3, 6, 8, 9]
 

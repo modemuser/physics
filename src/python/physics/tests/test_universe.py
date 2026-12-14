@@ -14,6 +14,7 @@ from physics.e8 import Root
 from physics.machine import plate as E, tick, world
 from physics.machine.loop import DAY, YEAR
 from physics.modem import modem as M
+from physics.modem.places import Places
 from physics.nuclei import seesaws as S
 from physics.observer import Observer, screen_boost
 from physics.universe import Universe
@@ -36,10 +37,12 @@ def _screen(x) -> bool:
     return False
 
 
-def _all_roots_apart(w: world.World) -> None:
+def _all_roots_apart() -> Places:
     """The 240 roots, each sent a thousand steps along the first link from the last, so that none meets another."""
+    w = Places()
     for i, r in enumerate(e8.ROOTS):
         w.add([r], at=(1000 * i, 0, 0, 0))
+    return w
 
 
 # ---------------------------------------------------------------------------------------------- the tick
@@ -48,18 +51,17 @@ def test_the_worlds_tick_is_e12s_tick_and_the_plates_hop() -> None:
     T_j on a root (CRY-1057, Lean) and the plate's hop (machine.plate). The bit takes -2, -1, 0, 1, 2 on 1, 56, 126,
     56, 1 roots, and the world's places over a year are the plate's, chronon by chronon, for all 240 roots (sent a
     thousand steps apart, so that none meets)."""
-    w = world.World()
-    for i, r in enumerate(e8.ROOTS):
-        w.add([r], at=(1000 * i, 0, 0, 0))
+    w = _all_roots_apart()
     far = np.array([[1000 * i, 0, 0, 0] for i in range(240)])
-    assert sorted(Counter(w.bit(c.root) for c in w.chronons).items()) == [(-2, 1), (-1, 56), (0, 126), (1, 56), (2, 1)]
-    assert all(w.bit(Root(r)) == int(E.HOP[i]) for i, r in enumerate(e8.ROOTS))
+    m = w.world
+    assert sorted(Counter(m.bit(c.root) for c in m.chronons).items()) == [(-2, 1), (-1, 56), (0, 126), (1, 56), (2, 1)]
+    assert all(m.bit(Root(r)) == int(E.HOP[i]) for i, r in enumerate(e8.ROOTS))
     p = E.Plate(64, 'ii')
     p.add([(0, 0)] * 240, list(range(240)))
     for _ in range(YEAR):
         w.step()
         p.step()
-        assert np.array_equal(np.array([c.c for c in w.chronons]) - far, p.c)
+        assert np.array_equal(np.array([q.c for q in w.places]) - far, p.c)
 
 
 def test_a_chronon_is_known_from_eight_ticks_of_its_bits() -> None:
@@ -68,11 +70,10 @@ def test_a_chronon_is_known_from_eight_ticks_of_its_bits() -> None:
     W = tick.tick_matrix()
     rows = [np.array(e8.THETA) @ np.array(e8.CARTAN) @ np.linalg.matrix_power(W, s + 1) for s in range(12)]
     assert [int(np.linalg.matrix_rank(np.array(rows[:k]))) for k in range(1, 13)] == [1, 2, 3, 4, 5, 6, 7, 8, 8, 8, 8, 8]
-    w = world.World()
-    _all_roots_apart(w)
+    w = _all_roots_apart()
     w.step(DAY)
-    assert len({tuple(b[0] for b in c["bits"]) for c in w.bits(0, DAY).values()}) == 240
-    m = M.Modem(w)
+    assert len({tuple(b[0] for b in c["bits"]) for c in w.world.bits(0, DAY).values()}) == 240
+    m = M.Modem(w.world)
     assert all(m.demodulate(k) == Root(e8.ROOTS[k]) for k in range(240))
     u = Universe.new()
     u.prepare("electron", "e")
@@ -83,20 +84,18 @@ def test_a_chronon_is_known_from_eight_ticks_of_its_bits() -> None:
 
 
 def test_the_machine_runs_both_ways_through_its_meetings() -> None:
-    """A gas of 400 chronons on a small stretch of the links, with the meeting 'fuse', ticked a year forward and a year
-    back: every place, every root and every meeting comes back exactly. Running back undoes annihilations and
+    """A gas of 200 pairs aimed to meet (tests/machine/test_conservation._gas), with the meeting 'fuse', ticked a year
+    forward and a year back: every place, every root and every meeting comes back exactly. Running back undoes annihilations and
     fusions alike; nothing in the machine is only added."""
-    rng = np.random.default_rng(7)
-    w = world.World(meeting="fuse")
-    for _ in range(400):
-        w.add([e8.ROOTS[int(rng.integers(240))]], at=tuple(int(v) for v in rng.integers(-2, 3, 4)))
-    start = [(c.root, tuple(c.c), c.died) for c in w.chronons]
-    n0 = len(w.events)
+    from physics.tests.machine.test_conservation import _gas
+    w = _gas("fuse")
+    start = [(c.root, c.died) for c in w.world.chronons], [(tuple(p.c), p.merged_into) for p in w.places]
     w.step(YEAR)
-    kinds = Counter(e[1] for e in w.events[n0:])
+    kinds = Counter(e[1] for e in w.world.events)
     assert kinds["fuse"] > 0 and kinds["annihilate"] > 0
     w.unstep(YEAR)
-    assert [(c.root, tuple(c.c), c.died) for c in w.chronons] == start and len(w.events) == n0
+    assert ([(c.root, c.died) for c in w.world.chronons], [(tuple(p.c), p.merged_into) for p in w.places]) == start
+    assert not w.world.events
 
 
 # ---------------------------------------------------------------------------------------------- the screen
@@ -104,11 +103,10 @@ def test_a_tick_shows_only_light_and_a_body_needs_four() -> None:
     """On one tick every step lies on one null link, g n_j: a body's step at a tick is light or nothing, never a body.
     Read over four ticks, one on each link, a step can be a body, light or space: over the fifteen fours of sixty
     ticks the 240 roots give body 30, light 900, space 2370, nothing 300."""
-    w = world.World()
-    _all_roots_apart(w)
+    w = _all_roots_apart()
     w.step(60)
     c = Counter()
-    for chron in w.bits(0, 60).values():
+    for chron in w.world.bits(0, 60).values():
         steps = [b[0] * M.SCREEN_LINKS[:, b[1]] for b in chron["bits"]]
         for x in steps:
             assert not np.any(x) or spacetime.point_reading(tuple(x))[0] == "light"
@@ -125,14 +123,13 @@ def test_over_its_period_a_weak_singlet_rests_and_a_doublet_drifts() -> None:
     weak singlets u, d, e, their opposites, the gluons and the ring: the singlets come back at rest in space, moved
     along time only, by f/2 = -3Y on every link (a hypercharge reading, like the day's step; not a mass); the gluons
     and the ring do not move. Everything with sigma != 0 (L, Q, W, X and their opposites) drifts, space-like."""
-    w = world.World()
-    _all_roots_apart(w)
+    w = _all_roots_apart()
     w.step(60)
     out: dict[str, set] = {}
-    for i, (a, chron) in enumerate(zip(e8.ROOTS, w.chronons)):
+    for i, (a, place) in enumerate(zip(e8.ROOTS, w.places)):
         r = Root(a)
         f, sg = tick.day_sum(r), int(E.SIGMA[i])
-        c = [v - a0 for v, a0 in zip(chron.c, chron.at)]
+        c = [v - a0 for v, a0 in zip(place.c, place.path[0])]
         assert [2 * v for v in c] == [f - 15 * sg * (-1) ** j for j in range(4)]
         x = M.point(c)
         reading = "nothing" if not any(c) else spacetime.point_reading(tuple(x))[0]
@@ -228,10 +225,11 @@ def test_hydrogen_in_the_world_meets_as_on_the_plate() -> None:
         for l in SLOTS:
             if len(k & l) != 1:
                 continue
-            w = world.World(meeting="fuse")
-            w.add([S.proton(k)], tag="p")
-            w.add([S.electron(l)], tag="e")
-            w.step(YEAR)
+            m = Places(world.World(meeting="fuse"))
+            m.add([S.proton(k)], tag="p")
+            m.add([S.electron(l)], tag="e")
+            m.step(YEAR)
+            w = m.world
             out[tuple(e[0] for e in w.events)] += 1
             if w.events:
                 r0 = Root(int(v) for v in np.linalg.matrix_power(w.W_inv, w.t) @ np.array(w.chronons[0].root))
@@ -321,7 +319,7 @@ def test_a_mark_is_only_added_and_the_universe_will_not_run_back_past_it() -> No
     assert len(u.modem.marks) == 1
     u.observers[1].look(u.modem, 0, 1)
     assert u.modem.marks == [(1, 0, 0.0), (1, 0, 0.5)]
-    u.machine.unstep(1)
+    u.modem.places.unstep(1)
     assert u.machine.t == 0 and not u.machine.events and len(u.modem.marks) == 2
 
 

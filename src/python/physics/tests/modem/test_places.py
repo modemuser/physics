@@ -43,7 +43,7 @@ def test_a_proton_and_an_electron_sent_to_one_point_merge_or_never_meet() -> Non
         for l in SLOTS:
             if len(k & l) != 1:
                 continue
-            m = PL.Places(world.World(own_places=False, meeting="fuse"))
+            m = PL.Places(world.World(meeting="fuse"))
             m.add([S.proton(k)], tag="p")
             m.add([S.electron(l)], tag="e")
             t = next((t for t in range(1, 121) if (m.step(1) or len(m.live) == 1)), None)
@@ -51,8 +51,21 @@ def test_a_proton_and_an_electron_sent_to_one_point_merge_or_never_meet() -> Non
     assert first == Counter({None: 48, 1: 12})
 
 
+def test_what_a_body_is_inside_does_not_move_it() -> None:
+    """The machine's labels stay in the machine: a Q Q Q proton and the proton root sent as one chronon (an Lbar, the
+    positron's root) have the same total root and leave the same track, tick by tick for a year; so do all 90
+    triples of the proton root on K0, whatever their quarks' T3, Y and colour."""
+    tracks = []
+    for t in [QQQ] + list(S.quark_triples(K0, "p")) + [(S.proton(K0),)]:
+        m = PL.Places()
+        m.add(t, tag="p")
+        m.step(120)
+        tracks.append(m.places[0].path)
+    assert all(tr == tracks[-1] for tr in tracks)
+
+
 def test_places_run_back_exactly() -> None:
-    m = PL.Places(world.World(own_places=False, meeting="fuse"))
+    m = PL.Places(world.World(meeting="fuse"))
     m.add(QQQ, tag="p")
     m.add([S.electron(K_H)], at=(3, 0, 0, 0), tag="e")
     m.step(240)
@@ -81,7 +94,7 @@ def test_places_read_the_world_only_through_the_bus() -> None:
     tree = ast.parse(inspect.getsource(PL))
     used = {n.attr for n in ast.walk(tree) if isinstance(n, ast.Attribute)
             and isinstance(n.value, ast.Attribute) and n.value.attr == "world"}
-    assert used == {"add", "tick", "meet", "unstep", "t", "own_places"}, used
+    assert used == {"add", "tick", "meet", "unstep", "t"}, used
 
 
 def main() -> int:

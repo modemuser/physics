@@ -9,7 +9,7 @@ authors:
     given-names: Thomas
     affiliation: Independent researcher
 repository-code: "https://github.com/modemuser/physics"
-url: "https://modemuser.github.io/physics/"
+url: "https://physics.misera.org/"
 license:
   - Apache-2.0   # code and Lean
   - CC-BY-4.0    # text, papers and figures (LICENSE-text)

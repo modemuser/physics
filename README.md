@@ -100,20 +100,20 @@ the physics. Lean proved the trunk on which this stands, and it closes the gaps 
 ## Read on
 
 Each layer leads to the next. The web pages are the same text as the PDFs, with live figures where the PDFs have still ones. They
-are served at <https://modemuser.github.io/physics/>; in a clone the same pages are files at the root of the repository.
+are served at <https://physics.misera.org/>; in a clone the same pages are files at the root of the repository.
 
 1. **The note**, *Gravity, the quantum and the atom from one ratio of counts: the modem of the Exceptional Universe*, five
-   pages, a quarter of an hour: [the page](https://modemuser.github.io/physics/note.html) or [the PDF](https://github.com/modemuser/physics/releases/latest/download/Exceptional-Universe-Note.pdf).
-2. **The letter**, fourteen pages, half an hour: [the page](https://modemuser.github.io/physics/letter.html) or
+   pages, a quarter of an hour: [the page](https://physics.misera.org/note.html) or [the PDF](https://github.com/modemuser/physics/releases/latest/download/Exceptional-Universe-Note.pdf).
+2. **The letter**, fourteen pages, half an hour: [the page](https://physics.misera.org/letter.html) or
    [the PDF](https://github.com/modemuser/physics/releases/latest/download/Exceptional-Universe-Letter.pdf). The whole line, from a tick's counts through the modem to Dirac, Schwarzschild, Born's
    rule and the nuclear chart.
-3. **The article**, *The Exceptional Universe*, about 60 pages, an afternoon or two: [the page](https://modemuser.github.io/physics/article.html)
+3. **The article**, *The Exceptional Universe*, about 60 pages, an afternoon or two: [the page](https://physics.misera.org/article.html)
    or [the PDF](https://github.com/modemuser/physics/releases/latest/download/Exceptional-Universe-Article.pdf). The derivations, the numbers, what is put in, and the
    open blanks, each named.
-4. **The book**, the same line at full length, one chapter a storey: [the page](https://modemuser.github.io/physics/book.html) or
+4. **The book**, the same line at full length, one chapter a storey: [the page](https://physics.misera.org/book.html) or
    [the PDF](https://github.com/modemuser/physics/releases/latest/download/Exceptional-Universe-Book.pdf). It is the text we keep writing:
    the article, the letter and the note are amended from it.
-5. **The evidence**: the map [`one-map.html`](https://modemuser.github.io/physics/one-map.html) (every record, its state and its
+5. **The evidence**: the map [`one-map.html`](https://physics.misera.org/one-map.html) (every record, its state and its
    history; `#CRY-531` opens one), the records themselves in [`registry/`](registry/) (schema in
    [`registry/README.md`](registry/README.md)), the Lean libraries in [`src/lean/`](src/lean/) (below), and the runs [`sims/`](sims/), each with lab notes
    written before the run. [`AGENTS.md`](AGENTS.md) is a guide to checking a claim, for people and for programs.
@@ -236,7 +236,7 @@ Read the file: `det_G` ($\det G = -3$), `n_orth_E8` (each $n_i$ is perpendicular
 ($\langle n_i, n_j\rangle = -1$, $\langle n_i, n_i\rangle = 0$), `w_square` ($\langle w, w\rangle = -12$ for
 $w = n_1 + n_2 + n_3 + n_4$). Its header says what it does **not** show. Then `python3 tools/claim.py CRY-531` prints the
 record, what rests on it and how to print the axioms of each theorem; on the map,
-[`one-map.html#CRY-531`](https://modemuser.github.io/physics/one-map.html#CRY-531).
+[`one-map.html#CRY-531`](https://physics.misera.org/one-map.html#CRY-531).
 
 ## The state of the claims
 
@@ -304,7 +304,7 @@ that held it all together, chose among the pieces, and steered. Because so much 
 claim says how it is checked, and the build checks it.
 
 The longer story, of why and how: [How this was made](HOW-IT-WAS-MADE.md), also
-[on the site](https://modemuser.github.io/physics/how-it-was-made.html).
+[on the site](https://physics.misera.org/how-it-was-made.html).
 
 ## Licences, contributing, citing
 

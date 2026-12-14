@@ -38,7 +38,7 @@ import sys
 sys.dont_write_bytecode = True  # never leave __pycache__ in the tree it reads
 
 BASE_URL = "https://github.com/modemuser/physics/blob/main"
-PAGES_URL = "https://modemuser.github.io/physics"
+PAGES_URL = "https://physics.misera.org"
 ID_RE = re.compile(r"\b([A-Z]{2,4}-\d+)\b")
 REST_RE = re.compile(r"\*\*Rests on:\*\* ([A-Z, ]+)\.")  # as scripts/premises.py reads it
 SLIM_KEYS = ("id", "title", "status", "direction", "date", "section", "also_in_sections", "cluster", "rung",

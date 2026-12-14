@@ -79,6 +79,8 @@ def check_iaea(site_dir: str) -> None:
     iaea_html = open(os.path.join(site_dir, "status", "iaea.html"), encoding="utf-8").read()
     for name in ("helium4_binding", "deuteron_binding", "chart_pair", "chart_count"):
         assert name in iaea_html, name
+    assert "28.2960" not in iaea_html
+    assert "<code>28.296</code>" in iaea_html
     assert "least-squares" in iaea_html
 
 

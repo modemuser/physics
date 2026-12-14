@@ -531,7 +531,7 @@ def render_iaea_html(iaea: dict) -> str:
     settings_rows = []
     for st in iaea.get("settings") or []:
         val = st.get("value")
-        val_str = f"{val:.4f}" if isinstance(val, float) else str(val)
+        val_str = f"{val:g}" if isinstance(val, float) else str(val)
         settings_rows.append(
             f"<tr><td><code>{html.escape(str(st['name']))}</code></td>"
             f"<td>{html.escape(str(st['kind']))}</td>"

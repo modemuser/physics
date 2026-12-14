@@ -20,16 +20,16 @@ from types import ModuleType
 from typing import Callable, cast
 
 from . import registry, test_cheatsheet, test_config, test_labels, test_objects, test_observer, test_paper, test_pipeline, test_sides, test_textbook_labels, test_universe
-from .atoms import (test_atom, test_binding, test_feynman_kac, test_field, test_hydrogen, test_manybody, test_outliers, test_recoil,
+from .atoms import (test_atom, test_binding, test_element_views, test_feynman_kac, test_field, test_hydrogen, test_manybody, test_outliers, test_recoil,
                     test_valence)
 from .e8 import test_icosian
 from .laws import test_edge_cases, test_established, test_laws
-from .light import test_coupling, test_kernel, test_light
+from .light import test_coupling, test_kernel, test_light, test_views as test_light_views
 from .machine import test_conservation, test_loop, test_plate, test_reflect, test_world
 from .modem import test_e12_tick, test_families_seesaw, test_forces, test_views, test_four_frame_window, test_light, test_modem, test_momentum, test_momentum_lens, test_recoil, test_seesaw, test_places, test_screen
-from .molecules import test_hydrogen as test_hydrogen_molecule, test_water
-from .nuclei import test_census, test_chart, test_day_split, test_few_body, test_force, test_period_product, test_seesaws, test_slots, test_sweep
-from .particles import test_higgs, test_masses, test_measured, test_particles, test_vertices
+from .molecules import test_hydrogen as test_hydrogen_molecule, test_molecule_views, test_water, test_water_views
+from .nuclei import test_census, test_chart, test_day_split, test_few_body, test_force, test_nucleon_views, test_nucleus_views, test_period_product, test_seesaws, test_slots, test_sweep
+from .particles import test_higgs, test_kinematics as test_particle_kinematics, test_masses, test_measured, test_particles, test_vertices
 from .quantum import test_born, test_exchange, test_fermions, test_spin, test_thread
 from .spacetime import test_dictionary, test_durations, test_gravity, test_stretch, test_ways
 from .thermo import test_boltzmann, test_entropy, test_information, test_kinematics_stat, test_temperature
@@ -42,18 +42,18 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("machine/plate", test_plate), ("machine/loop", test_loop), ("machine/world", test_world), ("machine/reflect", test_reflect), ("machine/conservation", test_conservation), ("universe", test_universe),
     ("modem", test_modem), ("modem/screen", test_screen), ("modem/four-frame window", test_four_frame_window), ("modem/places", test_places), ("modem/e12 tick", test_e12_tick), ("modem/light", test_light), ("modem/momentum", test_momentum), ("modem/momentum lens", test_momentum_lens), ("modem/recoil", test_recoil), ("modem/seesaw", test_seesaw), ("modem/families seesaw", test_families_seesaw), ("modem/views", test_views), ("modem/forces", test_forces), ("pipeline", test_pipeline), ("observer", test_observer), ("sides", test_sides),
     ("spacetime/dictionary", test_dictionary), ("spacetime/durations", test_durations), ("spacetime/gravity", test_gravity), ("spacetime/stretch", test_stretch), ("spacetime/ways", test_ways),
-    ("particles", test_particles), ("particles/masses", test_masses), ("particles/vertices", test_vertices),
+    ("particles", test_particles), ("particles/kinematics", test_particle_kinematics), ("particles/masses", test_masses), ("particles/vertices", test_vertices),
     ("particles/higgs", test_higgs), ("particles/measured", test_measured),
     ("quantum/born", test_born), ("quantum/spin", test_spin), ("quantum/exchange", test_exchange),
     ("quantum/fermions", test_fermions), ("quantum/thread", test_thread),
-    ("light", test_light), ("light/kernel", test_kernel), ("light/coupling", test_coupling),
-    ("nuclei/seesaws", test_seesaws), ("nuclei/slots", test_slots), ("nuclei/day_split", test_day_split),
+    ("light", test_light), ("light/kernel", test_kernel), ("light/coupling", test_coupling), ("light/views", test_light_views),
+    ("nuclei/seesaws", test_seesaws), ("nuclei/nucleon views", test_nucleon_views), ("nuclei/nucleus views", test_nucleus_views), ("nuclei/slots", test_slots), ("nuclei/day_split", test_day_split),
     ("nuclei/force", test_force), ("nuclei/census", test_census), ("nuclei/few_body", test_few_body),
     ("nuclei/sweep", test_sweep), ("nuclei/chart", test_chart), ("nuclei/period product", test_period_product),
     ("atoms", test_atom), ("atoms/binding", test_binding), ("atoms/hydrogen", test_hydrogen), ("atoms/recoil", test_recoil),
-    ("atoms/valence", test_valence), ("atoms/outliers", test_outliers), ("atoms/feynman_kac", test_feynman_kac),
+    ("atoms/valence", test_valence), ("atoms/element views", test_element_views), ("atoms/outliers", test_outliers), ("atoms/feynman_kac", test_feynman_kac),
     ("atoms/manybody", test_manybody), ("atoms/field", test_field),
-    ("molecules/hydrogen", test_hydrogen_molecule), ("molecules/water", test_water),
+    ("molecules/hydrogen", test_hydrogen_molecule), ("molecules/molecule views", test_molecule_views), ("molecules/water", test_water), ("molecules/water views", test_water_views),
     ("thermo/boltzmann", test_boltzmann), ("thermo/information", test_information), ("thermo/kinematics", test_kinematics_stat), ("thermo/temperature", test_temperature), ("thermo/entropy", test_entropy),
 )
 

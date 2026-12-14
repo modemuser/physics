@@ -143,5 +143,6 @@ def let_go(R_a: "np.ndarray", E_e1s: "np.ndarray", release_at: float = 1.2) -> d
     bound = w[w < 0]
     return {"R_e": r_e, "D_e": d_e / 0.5, "swing": (float(sol.y[0].min()), float(sol.y[0].max())),
             "omega_e_cm": float(np.sqrt(V(r_e, 2) / mu)) * hartree_cm, "levels": len(bound),
+            "bound_energies_ha": [float(e) for e in bound],
             "zero_point": float(bound[0] + d_e) / 0.5, "zero_point_cm": float(bound[0] + d_e) * hartree_cm,
             "D_0": float(-bound[0]) / 0.5}

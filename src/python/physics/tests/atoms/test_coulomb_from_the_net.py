@@ -2,12 +2,14 @@
 from __future__ import annotations
 
 import math
+import os
 
 from physics import codata
 from physics.atoms import coulomb_from_the_net as CN
 
 ALPHA = codata.value("fine-structure constant")[0]
 QUARTER, EIGHTH = math.pi / 4, math.pi / 8
+SLOW: list[str] = ["test_with_two_chiralities_the_1s_is_brown_and_ravenhalls_not_klein_gordons"]
 
 
 def test_the_walk_runs_light_at_one_step_a_tick() -> None:
@@ -56,9 +58,26 @@ def test_hydrogen_bounds_the_step_below_four_femtometres() -> None:
     assert 3.0e-15 < CN.largest_step_m(ALPHA, C_lat) < 4.0e-15
 
 
+def test_with_two_chiralities_the_1s_is_brown_and_ravenhalls_not_klein_gordons() -> None:
+    """Run 2537, alpha = 0.3: on the no-pair two-chirality walk the 1s, its momentum cutoff removed (linear in
+    1/(q_c a_B)^2 from n_max = 19, 22 in a box of 14 a_B; the same limits as from 30, 34 in run 2265's 22 a_B, five
+    times faster), is 0.0377 at m = 0.2 and 0.0331 at m = 0.1. delta = delta_0 + C alpha^2 tan^2 m
+    gives delta_0 = 0.0316 against Brown and Ravenhall's 0.0317 (Dirac's 0.0236, Klein and Gordon's 0.140), C = 1.65.
+    With spin the walk's ground is the no-pair Dirac 1s; the scalar walk's was Klein and Gordon's (run 2536)."""
+    a = 0.3
+    d2, d1 = CN.cutoff_limit(a, 0.2), CN.cutoff_limit(a, 0.1)
+    t2, t1 = math.tan(0.2) ** 2, math.tan(0.1) ** 2
+    K = (d2 - d1) / (t2 - t1)
+    d0 = d1 - K * t1
+    br, dirac, kg = CN.brown_ravenhall_1s(a), CN.dirac_1s(a), CN.klein_gordon_1s(a)
+    assert dirac < br < kg and abs(kg - 0.140) < 0.002 and abs(dirac - 0.0236) < 2e-4
+    assert abs(d0 / br - 1) < 0.03, (d0, br)
+    assert 1.3 < K / (a * a) < 2.0, K / (a * a)
+
+
 def main() -> int:
     for name, fn in list(globals().items()):
-        if name.startswith("test_") and callable(fn):
+        if name.startswith("test_") and callable(fn) and (name not in SLOW or os.environ.get("CORE_SLOW") == "1"):
             fn()
             print("ok", name, flush=True)
     return 0

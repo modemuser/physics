@@ -40,7 +40,7 @@ from physics.bus import BondFrame, EventFrame, MeetFrame, TickFrame
 from physics.e8 import Root
 from physics.machine import tick
 
-MEETINGS = ("annihilate", "fuse")
+MEETINGS = ("annihilate", "fuse", "reflect")
 
 
 @dataclass
@@ -171,6 +171,14 @@ class World:
                 self.events.append((self.t, "fuse", (a.id, b.id), (a.root, b.root)))
                 a.root, b.died = a.root + b.root, self.t
                 return EventFrame(self.t, "fuse", (a.id, b.id), (b.id,))
+            if self.meeting == "reflect":
+                from physics.machine import reflect
+                ways = reflect.elastic(a.root, b.root)
+                if len(ways) == 1:                 # one elastic hand-over: no choice to make (run 2446)
+                    _, a2, b2 = ways[0]
+                    self.events.append((self.t, "reflect", (a.id, b.id), (a.root, b.root)))
+                    a.root, b.root = a2, b2
+                    return EventFrame(self.t, "reflect", (a.id, b.id), ())
         return None
 
     # ------------------------------------------------------------------ what the machine hands the modem
@@ -186,7 +194,8 @@ class World:
             for s in range(t0, t0 + n):
                 k = s - c.born
                 row.append(c.log[k] if 0 <= k < len(c.log) else None)
-            turned = tuple(t for t, kind, ids, _ in self.events if kind == "fuse" and ids[0] == c.id)
+            turned = tuple(t for t, kind, ids, _ in self.events
+                           if (kind == "fuse" and ids[0] == c.id) or (kind == "reflect" and c.id in ids))
             out[c.id] = {"tag": c.tag, "born": c.born, "died": c.died, "turned": turned, "bits": tuple(row)}
         return out
 

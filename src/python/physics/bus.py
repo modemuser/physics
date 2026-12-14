@@ -38,6 +38,6 @@ class BondFrame:
 @dataclass(frozen=True)
 class EventFrame:
     t: int
-    kind: str                                  # 'annihilate' or 'fuse'
+    kind: str                                  # 'annihilate', 'fuse' or 'reflect'
     ids: tuple[int, ...]
     died: tuple[int, ...]                      # the ids that ended at it

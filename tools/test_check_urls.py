@@ -4,13 +4,16 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import tempfile
+import types
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import check_urls as CU  # noqa: E402
+import claim_pages as CP  # noqa: E402
 import harvest_urls as HU  # noqa: E402
 from site_common import redirect_stub_html  # noqa: E402
 
@@ -103,9 +106,56 @@ def test_harvest_extracts_only_urls() -> None:
         assert "https://modemuser.github.io/physics/book.html#bell" in data["legacy_redirects"]
 
 
+def test_placeholders_resolve() -> None:
+    with tempfile.TemporaryDirectory() as td:
+        ph_path = os.path.join(td, "placeholder-ids.json")
+        _write(ph_path, json.dumps({"CRY-NEW-12": "CRY-2094", "CRY-123": "CRY-2094", "BAD": "CRY-2094"}))
+        ph = CP.load_placeholders(ph_path)
+        assert ph == {"CRY-NEW-12": "CRY-2094"}, ph
+
+        site = os.path.join(td, "site")
+        claims_dir = os.path.join(site, "claims")
+        os.makedirs(claims_dir, exist_ok=True)
+        _write(os.path.join(claims_dir, "CRY-2094.html"), "<html><body>CRY-2094</body></html>")
+
+        fake_reg = types.SimpleNamespace(
+            root=td,
+            recs={"CRY-2094": {"id": "CRY-2094", "status": "proven", "title": "Target claim"}},
+            headlines=[],
+            by_key={},
+            imports=lambda p: [],
+            find_decl=lambda p, d: None,
+            sections_of=lambda r: (None, [], None),
+        )
+        fake_c = types.SimpleNamespace()
+        pages = CP.Pages(fake_c, fake_reg, claims_dir, CP.BASE_URL, {}, placeholders=ph)
+
+        linked = pages.linkify("See CRY-NEW-12, CRY-NEW-99, and CRY-2094.")
+        assert "<a href='CRY-2094.html'>CRY-NEW-12</a>" in linked, linked
+        assert "CRY-NEW-99" in linked and "<a href='NEW-99.html'>" not in linked and "NEW-99</a>" not in linked, linked
+        assert "<a href='CRY-2094.html'>CRY-2094</a>" in linked, linked
+
+        pages.write_placeholder_stubs()
+        pages.index_page()
+
+        stub_path = os.path.join(claims_dir, "CRY-NEW-12.html")
+        assert os.path.isfile(stub_path)
+        checker = CU.UrlChecker(site, {})
+        assert checker.check("https://physics.misera.org/claims/CRY-NEW-12.html") is None
+
+        idx_html = open(os.path.join(claims_dir, "index.html"), encoding="utf-8").read()
+        m = re.search(r"var m=(\{[^;]+\});", idx_html)
+        assert m is not None, "missing resolver map in claims/index.html"
+        resolver_map = json.loads(m.group(1))
+        assert resolver_map.get("CRY-NEW-12") == "CRY-2094", resolver_map
+        assert "new URLSearchParams(location.search).get('id')" in idx_html
+        assert "location.replace(t+'.html')" in idx_html
+
+
 def main() -> int:
     test_checker_passes_and_catches_removals()
     test_harvest_extracts_only_urls()
+    test_placeholders_resolve()
     print("test_check_urls: all checks passed.")
     return 0
 

@@ -46,6 +46,8 @@ except ImportError:
     PAGES_URL = "https://physics.misera.org"
 BASE_URL = "https://github.com/modemuser/physics/blob/main"
 ID_RE = re.compile(r"\b([A-Z]{2,4}-\d+)\b")
+PLACEHOLDER_RE = re.compile(r"\b(CRY-NEW-\d+)\b")
+LINK_ID_RE = re.compile(r"\b(CRY-NEW-\d+|[A-Z]{2,4}-\d+)\b")
 REST_RE = re.compile(r"\*\*Rests on:\*\* ([A-Z, ]+)\.")  # as scripts/premises.py reads it
 SLIM_KEYS = ("id", "title", "status", "direction", "date", "section", "also_in_sections", "cluster", "rung",
              "corrected_by", "superseded", "see", "importance", "weight", "kind", "open_class")
@@ -169,7 +171,13 @@ def load_placeholders(path):
         return {}
     if not isinstance(d, dict):
         return {}
-    return {str(k).upper(): str(v).upper() for k, v in d.items() if ID_RE.fullmatch(str(k)) and ID_RE.fullmatch(str(v))}
+    out = {}
+    for k, v in d.items():
+        ks = str(k).strip().upper()
+        vs = str(v).strip().upper()
+        if PLACEHOLDER_RE.fullmatch(ks) and ID_RE.fullmatch(vs):
+            out[ks] = vs
+    return out
 
 
 def load_numbers(path):
@@ -482,7 +490,7 @@ class Pages:
 
     def linkify(self, text):
         out, pos = [], 0
-        for m in ID_RE.finditer(text):
+        for m in LINK_ID_RE.finditer(text):
             out.append(md_inline(text[pos:m.start()]))
             rid = m.group(1)
             target_id = self.placeholders.get(rid, rid)
@@ -738,10 +746,11 @@ class Pages:
 
     def gh_linkify(self, text, numbers):
         out, pos = [], 0
-        for m in ID_RE.finditer(text):
+        for m in LINK_ID_RE.finditer(text):
             out.append(gh_text(text[pos:m.start()]))
             rid = m.group(1)
-            n = numbers.get(rid) if rid in self.reg.recs else None
+            target_id = self.placeholders.get(rid, rid)
+            n = numbers.get(target_id) if (target_id in self.reg.recs or rid in self.reg.recs) else None
             out.append(f"[{rid}]({self.repo}/issues/{n})" if n else rid)
             pos = m.end()
         out.append(gh_text(text[pos:]))
@@ -962,6 +971,7 @@ def main(argv=None):
     ap.add_argument("--claim-dir")
     ap.add_argument("--only", nargs="+")
     ap.add_argument("--numbers")
+    ap.add_argument("--placeholders")
     a = ap.parse_args(argv)
     root = os.path.abspath(a.root)
     if not os.path.isdir(os.path.join(root, "registry", "results")):
@@ -971,7 +981,7 @@ def main(argv=None):
 
     C, reg = build_registry(root, a.lean_dir, a.heavy_log, a.claim_dir)
     numbers = load_numbers(a.numbers or os.path.join(root, "registry", "issue-numbers.json"))
-    placeholders = load_placeholders(os.path.join(root, "registry", "placeholder-ids.json"))
+    placeholders = load_placeholders(a.placeholders or os.path.join(root, "registry", "placeholder-ids.json"))
     version = _SC.site_version(root) if _SC is not None else "draft"
     P = Pages(C, reg, out, a.base_url, premise_tags(root), numbers, placeholders=placeholders, version=version)
     with open(os.path.join(out, "claims.css"), "w", encoding="utf-8") as f:

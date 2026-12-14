@@ -168,7 +168,9 @@ def test_the_nexus_with_the_lifted_tick() -> None:
 def test_the_fine_structure_constant_through_the_modem() -> None:
     """runs 2372, 2373: alpha_em = alpha_W sin^2 theta_W with sin^2 theta_W = alpha omega and alpha_W = 1/30 is
     (1 - u^2)/120 = cos^2 theta/120 = 1/(120 cosh^2 phi); the hinge u = -1/4 gives 1/128, the thirds 1/135, u^2 = 1/8 gives
-    960/7. Measured: 1/127.951 at M_Z (passed in here only; from memory), alpha(0) from CODATA."""
+    960/7. Measured: the MS-bar 1/alpha(M_Z) of the 2022 edition, as the 2024 Review quotes it in its review of grand
+    unified theories, (93.4) (particles.measured.review, run 2580; the 2024 electroweak review's own MS-bar value,
+    'inverse_alpha_msbar_mz', is lower by more than two of its errors), alpha(0) from CODATA."""
     import math
     from fractions import Fraction as F
     from physics.modem import projection as P
@@ -180,9 +182,11 @@ def test_the_fine_structure_constant_through_the_modem() -> None:
     assert P.fine_structure(h.u) == F(1, 128)
     assert abs(1 / float(P.fine_structure(F(-1, 4))) - 120 * math.cosh(h.phi) ** 2) < 1e-9
     alpha_0 = codata.value("fine-structure constant")[0]
-    z, zero = P.hinge_of_fine_structure(1 / 127.951), P.hinge_of_fine_structure(alpha_0)
+    from physics.particles import measured
+    inverse_alpha_z = measured.review("inverse_alpha_msbar_mz_2022").value    # MS-bar, (93.4) of the 2024 Review
+    z, zero = P.hinge_of_fine_structure(1 / inverse_alpha_z), P.hinge_of_fine_structure(alpha_0)
     assert abs(z.u2 - 0.062141) < 1e-6 and abs(zero.u2 - 0.124318) < 1e-6      # 1/16 and 1/8 are 0.6 per cent away in u^2
-    assert abs(1 / float(P.fine_structure(F(-1, 4))) / 127.951 - 1) < 4e-4         # 128 against 127.951 (0.04 per cent)
+    assert abs(1 / float(P.fine_structure(F(-1, 4))) / inverse_alpha_z - 1) < 4e-4  # 128 against the MS-bar 1/alpha(M_Z) (0.04 per cent)
 
 
 def test_the_screening_of_the_charge_by_pairs() -> None:

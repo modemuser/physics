@@ -15,6 +15,18 @@ Not in the PDG's REST service (summary tables and listings; run 2574 probed the 
 Q140 one by one, and A to Z with 000 and 001): the other seven CKM
 magnitudes, the Wolfenstein parameters, the Jarlskog invariant, alpha_s(M_Z) and alpha(M_Z). They are in the PDG's
 review, which the service does not serve.
+
+From the review (run 2580): the 2024 Review of Particle Physics (Particle Data Group, Phys. Rev. D 110,
+030001 (2024)), its tables taken by hand into `registry/data/pdg_review_2024.csv`, one row a number with the review,
+section, equation, page and the sentence it is printed in:
+
+    review_rows()        every row as written (value and errors as printed, with their power of ten)
+    review_row(name)     one row, with its source
+    review(name)         one quantity as a Measured (pdgid = the row's name): the CKM review's global fit and direct
+                         determinations, the Wolfenstein parameters and J; alpha_s(M_Z), the electroweak review's
+                         G_F, 1/alpha(M_Z) and sin^2 theta_W in their schemes
+    ckm_review(which)    the nine |V_ij| as a 3 x 3 matrix, rows u, c, t and columns d, s, b: 'fit', the global fit of
+                         the CKM review (12.27), or 'direct', the determinations (12.7)-(12.15)
 """
 from __future__ import annotations
 
@@ -127,3 +139,52 @@ def ckm() -> list[list[Measured | None]]:
     the D nodes, |V_cb| F(1) and G(1) in S052), and the global values are in the PDG's review, not in its REST service."""
     ups, downs = CKM_FLAVOURS
     return [[value(CKM[u, d]) if (u, d) in CKM else None for d in downs] for u in ups]
+
+
+# -- the PDG review (run 2580) ----------------------------------------------------------------------------------------
+
+REVIEW = os.path.join(os.path.dirname(DATA), 'pdg_review_2024.csv')
+REVIEW_EDITION = '2024'      # the Review of Particle Physics, Phys. Rev. D 110, 030001 (2024)
+CKM_REVIEW = ('fit', 'direct')
+
+
+@lru_cache(maxsize=1)
+def review_rows() -> list[dict]:
+    """Every row of registry/data/pdg_review_2024.csv as written: name, quantity, kind (global fit, direct, world
+    average, electroweak fit, ...), scheme (MS-bar, on-shell, effective, or ''), value, error_positive, error_negative
+    (the digits as printed), power_of_ten, unit, review, section, equation, page, where (the sentence), edition."""
+    with open(REVIEW, newline='') as f:
+        return list(csv.DictReader(f))
+
+
+def review_row(name: str) -> dict:
+    """One row of the review table, with its source (review, section, equation, page, where)."""
+    for r in review_rows():
+        if r['name'] == name:
+            return r
+    raise KeyError(name)
+
+
+@lru_cache(maxsize=None)
+def review(name: str) -> Measured:
+    """One quantity of the 2024 Review by its row name ('V_us_fit', 'lambda', 'alpha_s_mz', 'inverse_alpha_msbar_mz',
+    ...): the printed digits times the printed power of ten, both errors likewise; pdgid is the row's name, description
+    the quantity, text the printed value with its review, section, equation and page."""
+    r = review_row(name)
+    scaled = lambda x: float(f"{x}e{r['power_of_ten']}")
+    power = '' if r['power_of_ten'] == '0' else f" x 10^{r['power_of_ten']}"
+    eq = f", eq. ({r['equation']})" if r['equation'] else ''
+    text = (f"{r['value']} +{r['error_positive']} -{r['error_negative']}{power} "
+            f"({r['review']}, sec. {r['section']}{eq}, p. {r['page']}, RPP {r['edition']})")
+    return Measured(name, r['quantity'], scaled(r['value']), scaled(r['error_positive']), scaled(r['error_negative']),
+                    r['unit'], False, text)
+
+
+def ckm_review(which: str = 'fit') -> list[list[Measured]]:
+    """|V_ij| from the 2024 Review's 'CKM quark-mixing matrix' (sec. 12), rows u, c, t and columns d, s, b: 'fit' the
+    global fit in the Standard Model (sec. 12.4, eq. 12.27, three-generation unitarity imposed), 'direct' the
+    determinations of sec. 12.2 one magnitude at a time (eqs. 12.7 to 12.13 and 12.15, no unitarity imposed)."""
+    if which not in CKM_REVIEW:
+        raise ValueError(which)
+    ups, downs = CKM_FLAVOURS
+    return [[review(f'V_{u}{d}_{which}') for d in downs] for u in ups]

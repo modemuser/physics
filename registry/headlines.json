@@ -11901,7 +11901,7 @@
   "short": "The crystal agrees with itself",
   "title": "The crystal agrees with itself: duplicate definitions proven equal, Lean files repaired with headers that name their theorems, and the decisions on how the work is run",
   "long_title": "Housekeeping of the Lean crystal: its duplicate definitions are proven equal or their difference stated; repaired files carry headers that name the theorems they hold; and the decisions on how the work is run (split boxes freely, overnight waves)",
-  "says": "Where the crystal defines one thing twice, the two are proven equal or their exact difference is stated (CRY-044); files repaired after the nightly waves carry headers that name what they prove and what they do not (CRY-1184, CRY-1219); a box may be split into earned and owed parts (CRY-593).",
+  "says": "Where the crystal defines one thing twice, the two are proven equal or their exact difference is stated (CRY-044); files repaired after the batch waves carry headers that name what they prove and what they do not (CRY-1184, CRY-1219); a box may be split into earned and owed parts (CRY-593).",
   "standing": "Lean for the agreement and the repairs; the decisions are the project's.",
   "open": "Nothing of physics; kept so that the crystal stays one crystal.",
   "records": [

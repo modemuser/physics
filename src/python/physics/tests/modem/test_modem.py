@@ -187,29 +187,32 @@ def test_the_fine_structure_constant_through_the_modem() -> None:
 def test_the_screening_of_the_charge_by_pairs() -> None:
     """run 2374: one charged pair's screening vanishes at zero energy, is continuous at its threshold, tends to
     (alpha/3pi) N_c Q^2 (2 Mercator distance - 5/3) far above it; with the leptons, the top and the hadrons' part at M_Z
-    (measured values passed in here, from memory) the coupling seen at M_Z is 1/128.956 (on-shell, quoted 128.95)"""
+    (masses and M_Z from the PDG table; the hadron part 0.0276 and alpha(0) passed in here) the coupling seen at M_Z is 1/128.956 (on-shell, quoted 128.95)"""
     import math
     from physics.modem import screening as S
+    from physics.particles import measured as M
+    gev = lambda i: M.mass(i).value / 1000          # the PDG table's MeV, in GeV
     a0 = 1 / 137.035999
     assert abs(S.pair_screening(1e-12, 1.0, 1.0, a0)) < 1e-12
     assert abs(S.pair_screening(4 * (1 - 1e-9), 1.0, 1.0, a0) - S.pair_screening(4 * (1 + 1e-9), 1.0, 1.0, a0)) < 1e-6      # a square-root cusp
     E, m = 1e4, 1.0
     far = a0 / (3 * math.pi) * (2 * S.mercator_distance(E, m) - 5 / 3)
     assert abs(S.pair_screening(E * E, m, 1.0, a0) - far) < 1e-9
-    leptons = [(0.000510999, 1.0), (0.1056584, 1.0), (1.77686, 1.0), (172.6, 4 / 3)]
-    assert abs(S.coupling_seen(91.1876, a0, leptons, 0.0276) - 128.956) < 0.001
+    leptons = [(gev("S003"), 1.0), (gev("S004"), 1.0), (gev("S035"), 1.0), (gev("Q007"), 4 / 3)]
+    assert abs(S.coupling_seen(gev("S044"), a0, leptons, 0.0276) - 128.956) < 0.001
 
 
 def test_the_screenings_weights_and_the_leptons_places() -> None:
     """run 2375: every family of sixteen left-handed roots carries sum Q^2 = 16/3 (8/3 a Dirac family); Koide's form at
-    delta = 2/9 puts the charged leptons at ln(m_mu/m_e) = 5.3316, ln(m_tau/m_mu) = 2.8225 (measured, passed in here
-    from memory: 5.3316, 2.8224)"""
+    delta = 2/9 puts the charged leptons at ln(m_mu/m_e) = 5.3316, ln(m_tau/m_mu) = 2.8225 (the PDG table's masses)"""
     import math
     from fractions import Fraction
     from physics.modem import screening as S
+    from physics.particles import measured as M
+    m_e, m_mu, m_tau = (M.mass(i).value for i in ("S003", "S004", "S035"))
     assert set(S.charges_squared_per_family().values()) == {Fraction(16, 3)}
     L = S.lepton_places(2 / 9)
-    assert abs(L[1] - math.log(0.1056584 / 0.000510999)) < 2e-4 and abs(L[2] - L[1] - math.log(1.77686 / 0.1056584)) < 2e-4
+    assert abs(L[1] - math.log(m_mu / m_e)) < 2e-4 and abs(L[2] - L[1] - math.log(m_tau / m_mu)) < 2e-4
 
 
 def test_the_hadrons_screening_read_backwards() -> None:
@@ -217,7 +220,8 @@ def test_the_hadrons_screening_read_backwards() -> None:
     counted on the roots (sum N_c Q^2 = 11/3): all five quarks screen from one place 307 MeV, near m_N/3 = 313 MeV (which
     screens 0.02749); with c and b at 1.5 and 4.8 GeV the light three screen from 67 MeV (m_pi/2 = 70)"""
     from physics.modem import screening as S
-    a0, MZ = 1 / 137.035999, 91.1876
+    from physics.particles import measured as M
+    a0, MZ = 1 / 137.035999, M.mass("S044").value / 1000
     assert abs(S.place_for_screening(0.0276, MZ, 11 / 3, a0) - 0.307) < 0.001
     assert abs(S.place_for_screening(0.0276, MZ, 2.0, a0, fixed=[(1.5, 4 / 3), (4.8, 1 / 3)]) - 0.067) < 0.001
     assert abs(S.pair_screening(MZ ** 2, 0.93892 / 3, 11 / 3, a0) - 0.02749) < 2e-5

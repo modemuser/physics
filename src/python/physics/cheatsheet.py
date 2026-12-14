@@ -296,6 +296,104 @@ THINGS: dict[str, dict[str, tuple[str, str] | None]] = {
 }
 
 
+
+# The constants (run 2520): the exchange rates that line up the conjugate rows (1 in the holon), and the dimensionless
+# constants (clean fractions in the holon, deviations on the screen). Same layers as the concepts; "ties" names the
+# concept rows (keys of ROWS) a constant links. A row's name is its LaTeX label.
+CONSTANT_GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("the rates", (r"$c$", r"$\hbar$", r"$k_B$")),
+    ("the couplings", (r"$G$", r"$\alpha$", r"$\sin^2\theta_W$", r"$\alpha_s$")),
+    ("the mass ratios", (r"$m_p/m_e$", r"$m_\mu/m_e$, $m_\tau/m_\mu$")),
+)
+
+FINE = T + "modem/test_modem.py::test_the_fine_structure_constant_through_the_modem"
+FAMILY = T + "test_paper.py::test_charges_anomalies_and_weak_mixing_on_a_family_CRY_012_109_010"
+
+CONSTANTS: dict[str, dict] = {
+    r"$c$": {
+        "ties": ("distance", "time", "momentum", "energy"),
+        "holon": (r"$E=E_e+E_o$ and $p=E_e-E_o$ in one unit: $c=1$", T + "modem/test_seesaw.py::test_the_seesaw_is_the_particles_quantum_numbers"),
+        "holons": None, "waves": None,
+        "projection": (r"$E^2-p^2=m^2$, $|u|\le1$", T + "modem/test_seesaw.py::test_energy_momentum_and_mass_in_one_place_the_modems_projection"),
+        "screen": (r"light: half a cube side a step", T + "test_paper.py::test_dictionary_redshift_velocity_heat_walk_bell"),
+        "lens": None,
+        "einstein": (r"$v=\tanh\varphi<1$; $E=m\cosh\varphi$", T + "modem/test_views.py::test_einstein_from_the_two_sides"),
+        "quantum": None, "statistical": None,
+        "newton": (r"$c\to\infty$: $E=m+\tfrac12mv^2$, $p=mv$", T + "modem/test_views.py::test_newton_is_the_slow_limit"),
+    },
+    r"$\hbar$": {
+        "ties": ("time", "energy", "distance", "momentum"),
+        "holon": None, "holons": None, "waves": None, "projection": None, "screen": None, "lens": None, "einstein": None,
+        "quantum": (r"$E=\hbar\omega$, $p=\hbar k$, $\hbar=1$: $i\partial_t\psi=-\nabla^2\psi/8\nu$", T + "laws/test_laws.py::test_CRY_090_schroedinger_on_the_walk"),
+        "statistical": None, "newton": None,
+    },
+    r"$k_B$": {
+        "ties": ("entropy", "temperature", "energy"),
+        "holon": (r"$1/T=\ln(E_o/E_e)$: $k_B=1$", T + "thermo/test_temperature.py::test_CRY_NEW_260_temperature_in_the_holon_and_waves"),
+        "holons": None, "waves": None, "projection": None, "screen": None, "lens": None, "einstein": None, "quantum": None,
+        "statistical": (r"heat $dE=\varepsilon\,dH$", F + "thermo.information.first_law"),
+        "newton": (r"$dE=T\,dS$", T + "thermo/test_entropy.py::test_CRY_NEW_271_entropy_newtonian"),
+    },
+    r"$G$": {
+        "ties": ("gravity", "mass"),
+        "holon": None, "holons": None, "waves": None,
+        "projection": (r"$u=GM/2\rho$ with $G=1$: $N=\frac{1-u}{1+u}$", F + "spacetime.gravity.clock"),
+        "screen": (r"$u=\tfrac{M}{2}G(x)$, $G(x)\to1/r$ on four links", T + "spacetime/test_gravity.py::test_CRY_NEW_263_gravity_on_the_four_link_screen"),
+        "lens": None,
+        "einstein": (r"Schwarzschild $N^2=1-2M/R$", T + "laws/test_laws.py::test_CRY_188_schwarzschild_from_the_shares"),
+        "quantum": None, "statistical": None,
+        "newton": (r"$M/\rho^2$", T + "laws/test_laws.py::test_CRY_083_newtons_gravity"),
+    },
+    r"$\alpha$": {
+        "ties": ("charge",),
+        "holon": (r"the body $4\times30=120$ ticks: $1/\alpha=120$ at $u=0$", T + "test_paper.py::test_frame_is_four_days_120_is_four_times_30_CRY_1475"),
+        "holons": None, "waves": None,
+        "projection": (r"$\alpha=\frac{1-u^2}{120}$; $\tfrac1{128}$ at the hinge $u=-\tfrac14$", FINE),
+        "screen": None,
+        "lens": (r"$\tfrac1{128}$ read at $E_m$, screened to $\alpha(0)$ by $e,\mu,\tau,t$ and the quarks; hydrogen needs $E_m=1.07\,m_t$ (owed)",
+                 T + "atoms/test_binding.py::test_owed_the_holon_sets_the_energy_at_which_hydrogens_alpha_is_read"),
+        "einstein": None,
+        "quantum": (r"one pair screens $0$ at zero energy, far above $\tfrac{\alpha}{3\pi}N_cQ^2(2L-\tfrac53)$", T + "modem/test_modem.py::test_the_screening_of_the_charge_by_pairs"),
+        "statistical": None, "newton": None,
+    },
+    r"$\sin^2\theta_W$": {
+        "ties": ("charge",),
+        "holon": (r"$\mathrm{Tr}\,T_3^2/\mathrm{Tr}\,Q^2=\tfrac38$ on a family", FAMILY),
+        "holons": None, "waves": None,
+        "projection": (r"$\alpha\omega=\frac{1-u^2}{4}$; $\tfrac{15}{64}$ at the hinge", FINE),
+        "screen": None, "lens": None, "einstein": None, "quantum": None, "statistical": None, "newton": None,
+    },
+    r"$\alpha_s$": {
+        "ties": ("charge",),
+        "holon": None, "holons": None, "waves": None,
+        "projection": (r"$\alpha_s=\frac{3}{30}=3\alpha_W$: a third of a day", T + "modem/test_modem.py::test_the_strong_reads_a_third_of_a_day"),
+        "screen": None,
+        "lens": (r"$1/\alpha_s$ runs by $\frac{b_0}{2\pi}$ per e-fold of the Mercator, $b_0=11-\tfrac23n_f$", T + "modem/test_modem.py::test_the_strong_running_is_straight_on_the_mercator"),
+        "einstein": None, "quantum": None, "statistical": None, "newton": None,
+    },
+    r"$m_p/m_e$": {
+        "ties": ("mass",),
+        "holon": (r"mirror roots of equal weight: both days $15$, ratio $1$", T + "nuclei/test_day_split.py::test_nucleon_and_lepton_days_split_15"),
+        "holons": None, "waves": None, "projection": None, "screen": None,
+        "lens": (r"the net's best single-step scale ratio misses $m_p/m_e$ by $2.5$ per cent",
+                 T + "atoms/test_hydrogen.py::test_scale_ratio_audit_pins_alpha_and_mass_ratio"),
+        "einstein": None, "quantum": None, "statistical": None, "newton": None,
+    },
+    r"$m_\mu/m_e$, $m_\tau/m_\mu$": {
+        "ties": ("mass",),
+        "holon": None,
+        "holons": None,
+        "waves": (r"$\sqrt{m_k}\propto1+\sqrt2\cos(\delta+\tfrac{2\pi k}{3})$: $Q=\tfrac23$ for every $\delta$", T + "test_paper.py::test_koide_two_thirds_for_every_phase_CRY_664"),
+        "projection": (r"$\sqrt{m_k}$ at $\delta=\tfrac29$", F + "modem.projection.koide_sqrt_masses"),
+        "screen": None,
+        "lens": (r"places $\ln\frac{m_\mu}{m_e}$, $\ln\frac{m_\tau}{m_\mu}$ at $\delta=\tfrac29$ against the PDG masses", T + "modem/test_modem.py::test_the_screenings_weights_and_the_leptons_places"),
+        "einstein": None,
+        "quantum": (r"$Q=\tfrac23$ solved for $m_\tau$ from $m_e,m_\mu$: within one $\sigma$ of the PDG", T + "laws/test_established.py::test_H_096_koide_tau_prediction_2026"),
+        "statistical": None, "newton": None,
+    },
+}
+
+
 # ------------------------------------------------------------------------------------------------- rendering
 def _tag(src: str) -> str:
     if src.startswith(T):
@@ -308,16 +406,19 @@ def _tag(src: str) -> str:
     return src[len(F):].split(".")[-1].replace("_", r"\_")
 
 
-def _table(rows: dict, label_width: str = "1.95cm", groups: tuple = ()) -> list[str]:
+def _table(rows: dict, label_width: str = "1.95cm", groups: tuple = (), ties: bool = False) -> list[str]:
     cols = [c[0] for c in COLUMNS]
-    w = "3.42cm"
-    out = [r"\begin{tabular}{>{\bfseries}p{" + label_width + "}|" + "|".join(f">{{\\raggedright\\arraybackslash}}p{{{w}}}" for _ in cols) + "}"]
+    w = "3.12cm" if ties else "3.42cm"
+    spec = ">{\\bfseries}p{" + label_width + "}|" + "|".join(f">{{\\raggedright\\arraybackslash}}p{{{w}}}" for _ in cols)
+    out = [r"\begin{tabular}{" + spec + (r"|>{\raggedright\arraybackslash}p{2.0cm}" if ties else "") + "}"]
     g = " & ".join(rf"\multicolumn{{{n}}}{{c|}}{{\cellcolor{{band}}\normalsize\bfseries {t}}}" for t, n in GROUPS)
-    out += [r" & " + g + r"\\", " & " + " & ".join(rf"\textbf{{{c[1]}}}\newline{{\scriptsize {c[2]}}}" for c in COLUMNS) + r"\\ \hline\hline"]
+    out += [r" & " + g + (r" & " if ties else "") + r"\\",
+            " & " + " & ".join(rf"\textbf{{{c[1]}}}\newline{{\scriptsize {c[2]}}}" for c in COLUMNS)
+            + (r" & \textbf{ties}" if ties else "") + r"\\ \hline\hline"]
     starts = {rs[0]: t for t, rs in groups}
     for name, row in rows.items():
         if name in starts:
-            out.append(rf"\multicolumn{{{len(cols) + 1}}}{{l}}{{\cellcolor{{band}}\scriptsize\itshape {starts[name]}}}\\ \hline")
+            out.append(rf"\multicolumn{{{len(cols) + 1 + ties}}}{{l}}{{\cellcolor{{band}}\scriptsize\itshape {starts[name]}}}\\ \hline")
         cells = []
         for c in cols:
             x = row.get(c)
@@ -327,7 +428,8 @@ def _table(rows: dict, label_width: str = "1.95cm", groups: tuple = ()) -> list[
                 cells.append(r"{\color{src}---}\src{" + _tag(x[1]) + "}")
             else:
                 cells.append(x[0] + r"\src{" + _tag(x[1]) + "}")
-        out.append(name + " & " + " & ".join(cells) + r"\\ \hline")
+        tie = (r" & {\scriptsize " + ", ".join(row["ties"]) + "}") if ties else ""
+        out.append(name + " & " + " & ".join(cells) + tie + r"\\ \hline")
     return out + [r"\end{tabular}"]
 
 
@@ -352,4 +454,9 @@ def render() -> str:
              r"\vspace{2pt}\noindent\small"] + _table(THINGS, "2.1cm") + [r"\vspace{6pt}", "",
              r"\noindent\scriptsize Grey: the thing has nothing at that layer in the package yet; a white dash: it cannot be there (the test under it says why: one holon holds one root); a grey cell in the atom's row is "
              r"a piece of the atom the holon does not make yet. Under each entry the test that holds it."]
-    return "\n".join(head + page1 + page2 + [r"\end{document}"]) + "\n"
+    page3 = [r"\newpage", r"\begin{center}{\LARGE\bfseries Holon theory: the constants}\\[4pt]",
+             r"{\small the rates that line up the conjugate rows (1 in the holon), and the couplings and mass ratios (fractions in the holon, deviations on the screen)}\end{center}",
+             r"\vspace{2pt}\noindent\small"] + _table(CONSTANTS, "2.1cm", CONSTANT_GROUPS, ties=True) + [r"\vspace{6pt}", "",
+             r"\noindent\scriptsize The column ties lists the concept rows of the first sheet that a constant links. Grey: nothing in the package yet. "
+             r"Under each entry the test or function that holds it."]
+    return "\n".join(head + page1 + page2 + page3 + [r"\end{document}"]) + "\n"

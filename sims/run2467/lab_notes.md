@@ -17,7 +17,7 @@ are about 2 per cent and partly cancel).
 
 Results (test_the_lens_misses_the_electrons_two_meetings_the_lamb_shift; atoms/lamb.py new):
 - Bethe's logarithm from hydrogen's own levels: ln k0(1s) = 2.98387 (Bethe's 2.98413; 1e-4 from the grid and the
-  K^-1/2 extrapolation). Check on the way: J(0) = sum |p_0n|^2/dE_n = 3/2 (Thomas-Reiche-Kuhn) to 3e-8.
+  K^-1/2 extrapolation). Check on the way: J(0) = sum |p_0n|^2/dE_n = 3/2 (the TRK sum rule) to 3e-8.
 - The screening's slope at zero is 1/15 to 3e-9 (space-like sign; time-like the package gives -1/15). Slip: at
   s = 1e-6 the one-loop formula cancels terms of size 1e6; a Richardson step at s = 1e-3 fixes it.
 - 1s Lamb shift at leading order 3.3559e-5 eV against the residual 3.3720e-5 eV: 0.48 per cent short. Prediction

@@ -72,6 +72,23 @@ def test_over_a_period_time_is_the_steady_clock_and_direction_the_clock_of_two()
         assert D.per_link(modulation.piece(r, 2), 60, order="t mod 4") == tuple(-15 * sg / 2 * (-1) ** j for j in range(4))
 
 
+
+def test_a_window_moves_a_root_by_one_integer_map_and_a_year_reads_only_the_day_sum() -> None:
+    """c = M a for every root, M = link_map(window), checked against the tick-by-tick fold (D.fold) on all 240 roots. Over the
+    default order's period M has rank 1 and four equal rows, the day vector's (every link reads f); over 't mod 4''s
+    60 ticks rank 2 (the day sum and the clock of two)."""
+    import numpy as np
+    for window, order in ((D.PERIOD, None), (60, "t mod 4"), (7, None)):
+        kw = {} if order is None else {"order": order}
+        M = D.link_map(window, **kw)
+        for a in e8.ROOTS:
+            assert tuple(int(x) for x in M @ np.array(a)) == D.per_link(Root(a), window, **kw) == D.fold(Root(a), window, **kw)
+    M = D.link_map(D.PERIOD)
+    assert np.linalg.matrix_rank(M) == 1 and all((M[j] == M[0]).all() for j in range(4))
+    assert all(int(M[0] @ np.array(a)) == tick.day_sum(Root(a)) for a in e8.ROOTS)
+    assert np.linalg.matrix_rank(D.link_map(60, order="t mod 4")) == 2
+
+
 def main() -> int:
     for k, t in list(globals().items()):
         if k.startswith("test_"):

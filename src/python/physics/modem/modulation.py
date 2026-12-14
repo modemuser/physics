@@ -74,6 +74,22 @@ def projector(d: int) -> tuple[tuple[Fraction, ...], ...]:
     return tuple(tuple(Fraction(int(x), DAY) for x in row) for row in acc)
 
 
+@lru_cache(maxsize=None)
+def form(d: int) -> NDArray[np.int64]:
+    """30 G P_d = sum_t c_d(t) G W^t: a carrier's brightness as one integer quadratic form, |P_d a|^2 = a^T form(d) a / 30
+    (run 2445). Symmetric; the four add to 30 G; the steady one is b b^T (b the day vector in the dual coordinates),
+    so f^2 = a^T b b^T a."""
+    assert d in CARRIERS
+    G = np.array(CARTAN, dtype=np.int64)
+    return sum((ramanujan(d, t) * (G @ Wt) for t, Wt in enumerate(_powers())), np.zeros((8, 8), dtype=np.int64))
+
+
+def brightness_of(root, d: int) -> Fraction:
+    """|P_d a|^2 by the form: the same number as norm(piece(root, d)), without building the piece."""
+    a = np.array([int(x) for x in root], dtype=np.int64)
+    return Fraction(int(a @ form(d) @ a), DAY)
+
+
 def piece(root: Root, d: int) -> tuple[Fraction, ...]:
     """The part of a root on carrier d (simple-root coordinates)."""
     P = projector(d)

@@ -23,6 +23,7 @@ day, the clock of two piled on alternate links (direction in space, faster than 
 """
 from __future__ import annotations
 
+import functools
 from fractions import Fraction
 
 import numpy as np
@@ -48,9 +49,35 @@ def link_ticks(j: int, window: int | None = None, start: int = 0, order: str = L
     return ST.link_ticks(j, DAY, window, start, order)
 
 
+def link_map(window: int, start: int = 0, order: str = L.DEFAULT) -> np.ndarray:
+    """The window's move on the links as one 4 x 8 integer matrix M (run 2445): M_j = sum over the ticks t of the window
+    on link j of theta^T G W^(t+1), so a root (or any vector of E8) moves c = M a. Over the default order's period
+    (the year) every row is the day vector's: rank 1, every link reads only the day sum; over 't mod 4''s 60, rank 2."""
+    W = np.array(tick.tick_matrix(), dtype=np.int64)
+    row = np.array(e8.THETA, dtype=np.int64) @ np.array(e8.CARTAN, dtype=np.int64)
+    r = row @ np.linalg.matrix_power(W, (start + 1) % tick.DAY)
+    M = np.zeros((LINKS, 8), dtype=np.int64)
+    for t in range(start, start + window):
+        M[L.link(t, order)] += r
+        r = r @ W
+    return M
+
+
 def per_link(root: e8.Root | tuple, window: int, start: int = 0, order: str = L.DEFAULT) -> tuple[Fraction, ...]:
     """What a root (or any vector of E8, in simple-root coordinates, Fractions allowed) moves on each link over the
-    window: c_j = sum of its bits <W^(t+1) a, theta> over the ticks t of the window on link j."""
+    window: c_j = sum of its bits <W^(t+1) a, theta> over the ticks t of the window on link j; c = link_map(...) a."""
+    M = _link_map_cached(window, start, order)
+    v = [Fraction(x) for x in root]
+    return tuple(sum((Fraction(int(M[j, i])) * v[i] for i in range(8)), Fraction(0)) for j in range(LINKS))
+
+
+@functools.lru_cache(maxsize=None)
+def _link_map_cached(window: int, start: int, order: str) -> np.ndarray:
+    return link_map(window, start, order)
+
+
+def fold(root: e8.Root | tuple, window: int, start: int = 0, order: str = L.DEFAULT) -> tuple[Fraction, ...]:
+    """per_link tick by tick (the slow path, kept as the check of link_map)."""
     W = np.array(tick.tick_matrix(), dtype=object)
     row = np.array(e8.THETA, dtype=object) @ np.array(e8.CARTAN, dtype=object)
     v = np.array([Fraction(x) for x in root], dtype=object)
@@ -67,7 +94,9 @@ def clocks_seen(window: int, start: int = 0, order: str = L.DEFAULT) -> dict[int
     """Which of the machine's clocks (carriers of period 1, 2, 3, 5) leave something on some link over the window,
     for some root: the clocks an observer counting in this window can see."""
     from physics.modem import modulation
+    M = link_map(window, start, order).astype(object)
     out = {}
     for d in modulation.CARRIERS:
-        out[d] = any(any(per_link(modulation.piece(r, d), window, start, order)) for r in e8.ROOTS)
+        P = np.array(modulation.projector(d), dtype=object)
+        out[d] = any(x != 0 for x in (M @ P).ravel())       # the roots span E8: some root shows d iff M P_d != 0
     return out

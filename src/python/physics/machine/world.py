@@ -68,6 +68,15 @@ class World:
         assert np.array_equal(self.W @ self.W_inv, np.eye(8, dtype=np.int64))
         self._theta = np.array(e8.THETA, dtype=np.int64)
         self._G = np.array(e8.CARTAN, dtype=np.int64)
+        # The tick permutes the 240 roots (eight rings of thirty): a chronon walks its ring, its bit is a function on
+        # the ring. The tables are that structure (run 2445); the matrix stays the rule for anything off them.
+        R = np.array(e8.ROOTS, dtype=np.int64)
+        WR, WiR = R @ self.W.T, R @ self.W_inv.T
+        bits = WR @ self._G @ self._theta
+        roots = [Root(r) for r in e8.ROOTS]
+        self._next = {r: Root(v) for r, v in zip(roots, WR)}
+        self._prev = {r: Root(v) for r, v in zip(roots, WiR)}
+        self._bitof = {r: int(b) for r, b in zip(roots, bits)}
 
     # ------------------------------------------------------------------ adding
     def add(self, roots: Sequence[Sequence[int]], tag: str = "") -> list[int]:
@@ -89,7 +98,15 @@ class World:
 
     # ------------------------------------------------------------------ the tick
     def bit(self, root: Root) -> int:
-        return int(self._theta @ self._G @ self.W @ np.array(root, dtype=np.int64))
+        g = self._bitof.get(root)
+        return g if g is not None else int(self._theta @ self._G @ self.W @ np.array(root, dtype=np.int64))
+
+    def _hop(self, root: Root, back: bool = False) -> Root:
+        nxt = (self._prev if back else self._next).get(root)
+        if nxt is not None:
+            return nxt
+        M = self.W_inv if back else self.W
+        return Root(int(v) for v in M @ np.array(root, dtype=np.int64))
 
     def step(self, n: int = 1) -> None:
         for _ in range(n):
@@ -103,7 +120,7 @@ class World:
             g = self.bit(c.root)
             c.log.append(g)
             bits.append((c.id, g))
-            c.root = Root(int(v) for v in self.W @ np.array(c.root, dtype=np.int64))
+            c.root = self._hop(c.root)
         self.t += 1
         return TickFrame(self.t, tuple(bits))
 
@@ -119,7 +136,7 @@ class World:
             self.t -= 1
             for c in self.alive:
                 c.log.pop()
-                c.root = Root(int(v) for v in self.W_inv @ np.array(c.root, dtype=np.int64))
+                c.root = self._hop(c.root, back=True)
 
     def meet(self, frame: MeetFrame) -> EventFrame | None:
         """A meeting handed in by the modem: the chronons at one place after this tick. Returns what

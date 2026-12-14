@@ -8,7 +8,7 @@ from physics.atoms import valence as V
 
 # Tests that take minutes (run with CORE_SLOW=1): the move scans, Dirac ionizations, neon's second order.
 SLOW: list[str] = ["test_the_local_engine_moves_chromium_and_copper", "test_ionization_of_silver_and_gold_with_dirac",
-                   "test_the_exact_engine_moves_with_dirac_and_with_correlation", "test_neon_second_order_all_electrons"]
+                   "test_the_exact_engine_moves_with_dirac_and_with_correlation"] # neon (3 s) back in the default run (run 2445)
 
 
 def test_the_engine_on_hydrogen_and_helium() -> None:

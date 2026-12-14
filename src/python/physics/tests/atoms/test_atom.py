@@ -19,7 +19,6 @@ from physics import config
 
 SLOW: list[str] = [
     'test_config_cascade_moves_net_atom_and_score',
-    'test_gap_entropic_predictions_measure_lattice_core',
 ]
 
 

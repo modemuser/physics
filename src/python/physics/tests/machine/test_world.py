@@ -183,6 +183,27 @@ def test_antimatter_started_apart_never_meets() -> None:
     assert met == Counter({0: 200})
 
 
+
+def test_the_tick_is_a_permutation_of_the_roots_in_its_rings() -> None:
+    """The world's tick tables (run 2445) are the matrix's action on the 240 roots: a permutation whose cycles are the
+    tick's rings (tick.rings: 23 rings, lengths 15 x 6, 5 x 6, 10 x 4, 30 x 2, 6 x 2, 3 x 2, 2 x 1), its inverse the
+    back table, and the bit table <W a, theta> on each root."""
+    import numpy as np
+    w = world.World()
+    seen, rings = set(), []
+    for r in e8.ROOTS:
+        r = Root(r)
+        assert w._next[r] == Root(int(v) for v in w.W @ np.array(r)) and w._prev[w._next[r]] == r
+        assert w._bitof[r] == int(np.array(e8.THETA) @ np.array(e8.CARTAN) @ w.W @ np.array(r))
+        if r in seen:
+            continue
+        ring, x = [], r
+        while x not in seen:
+            seen.add(x); ring.append(x); x = w._next[x]
+        rings.append(len(ring))
+    assert sorted(rings) == sorted(len(r) for r in tick.rings())
+
+
 def main() -> int:
     tests = [v for k, v in globals().items() if k.startswith("test_")]
     for t in tests:

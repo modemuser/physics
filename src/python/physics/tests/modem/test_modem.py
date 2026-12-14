@@ -13,7 +13,7 @@ from physics import particles
 from physics.e8 import ROOTS
 from physics.machine.tick import day_sum, rings
 
-SLOW: list[str] = ["test_carrier_days_add_up", "test_observer_limits", "test_focus_limits"]
+SLOW: list[str] = []          # carrier days, observer and focus limits: 2 to 6 s, back in the default run (run 2445)
 
 
 def test_ramanujan_sums() -> None:
@@ -36,6 +36,20 @@ def test_brightness_adds_to_two_and_steady_is_day_sum() -> None:
 def test_period_is_ring_length() -> None:
     length = {r: len(ring) for ring in rings() for r in ring}
     assert all(modulation.period(a) == length[a] for a in ROOTS)
+
+
+def test_a_carriers_brightness_is_one_integer_quadratic_form() -> None:
+    """|P_d a|^2 = a^T F_d a / 30 with F_d = 30 G P_d an integer matrix (run 2445): symmetric, the four add to 30 G, the
+    steady one has rank 1 (f^2 / 30); on all 240 roots it equals the norm of the built piece."""
+    import numpy as np
+    from physics.e8 import CARTAN
+    F = {d: modulation.form(d) for d in modulation.CARRIERS}
+    assert all((F[d] == F[d].T).all() for d in F)
+    assert (sum(F.values()) == 30 * np.array(CARTAN)).all()
+    assert [int(np.linalg.matrix_rank(F[d])) for d in modulation.CARRIERS] == [1, 1, 2, 4]
+    for r in ROOTS:
+        for d in modulation.CARRIERS:
+            assert modulation.brightness_of(r, d) == modulation.norm(modulation.piece(r, d))
 
 
 def test_carrier_days_add_up() -> None:

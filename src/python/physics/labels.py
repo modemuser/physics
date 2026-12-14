@@ -108,7 +108,7 @@ class CarrierLabel:
     def squared(self, a: Root) -> Fraction:
         """the charge squared of root a, read off its part on this carrier"""
         from physics.modem import modulation
-        return modulation.norm(modulation.piece(tuple(int(x) for x in a), self.period)) / self.weight
+        return modulation.brightness_of(a, self.period) / self.weight
 
 
 UNITS = (
@@ -269,7 +269,9 @@ class Reading:
     hand: int
 
 
+@functools.lru_cache(maxsize=None)
 def reading(r: Root) -> Reading:
+    """What the machine reads off a root: a property of the root, not of its name (so cached per root, run 2445)."""
     from physics import particles
     from physics.nuclei import day_split
     E, O = day_split.eo(r)

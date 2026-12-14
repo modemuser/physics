@@ -316,6 +316,37 @@ def publish_hypercube_html(raw: str) -> str:
     return re.sub(r"<body[^>]*>", lambda m: m.group(0) + "\n" + nav, raw, count=1)
 
 
+NIST_NAV_CSS = (
+    "\n.sitenav{font:13px/1.4 -apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;display:flex;"
+    "flex-wrap:wrap;align-items:center;gap:.45rem 1rem;padding:.6rem 0;margin-bottom:1rem;"
+    "border-bottom:1px solid #dcd8cf}"
+    ".sitenav a,.sitenav a:visited{color:#7a4b1f;text-decoration:none}.sitenav a:hover{text-decoration:underline}"
+    ".sitenav a.home,.sitenav a.home:visited{color:#1b1b1b;font-weight:600;margin-right:.35rem}"
+    ".sitenav b{color:#1b1b1b}.sitenav .sep{color:#6b675f}"
+)
+
+
+def publish_nist_html(raw: str) -> str:
+    """sheets/nist.html with the site's title and nav put in; the page's own content is not touched."""
+    if SITE_TITLE not in raw:
+        raw = re.sub(
+            r"<title>(.*?)</title>",
+            lambda m: f"<title>{m.group(1)} — {html.escape(SITE_TITLE)}</title>",
+            raw,
+            count=1,
+        )
+    nav = re.sub(r"<button class='wbtheme'.*?</button>", "", site_nav(active="sheets", prefix="../"))
+    if "</style>" in raw:
+        raw = raw.replace("</style>", NIST_NAV_CSS + "\n</style>", 1)
+    elif "</head>" in raw:
+        raw = raw.replace("</head>", "<style>" + NIST_NAV_CSS + "</style>\n</head>", 1)
+    if re.search(r"<body[^>]*>", raw):
+        raw = re.sub(r"<body[^>]*>", lambda m: m.group(0) + "\n" + nav, raw, count=1)
+    elif "</style>" in raw:
+        raw = raw.replace("</style>", "</style>\n" + nav, 1)
+    return raw
+
+
 def build_index(stats: dict, pdfs: dict[str, bool], has_nist: bool, has_pdg: bool, ver: str,
                 has_hypercube: bool = False) -> str:
     t = stats["tables"]
@@ -393,15 +424,8 @@ def main(argv: list[str] | None = None) -> int:
     has_nist = os.path.isfile(nist_html)
     if has_nist:
         raw_nist = open(nist_html, encoding="utf-8").read()
-        if SITE_TITLE not in raw_nist:
-            raw_nist = re.sub(
-                r"<title>(.*?)</title>",
-                lambda m: f"<title>{m.group(1)} — {html.escape(SITE_TITLE)}</title>",
-                raw_nist,
-                count=1,
-            )
         with open(os.path.join(out_dir, "nist.html"), "w", encoding="utf-8") as f:
-            f.write(raw_nist)
+            f.write(publish_nist_html(raw_nist))
         for extra in ("nist.json", "nist.pdf"):
             ep = os.path.join(root, "sheets", extra)
             if os.path.isfile(ep):

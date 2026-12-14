@@ -40,7 +40,10 @@ def check_sheets(site_dir: str) -> None:
     assert "<h1>PDG particles sheet</h1>" in pdg_html
     nist_html_path = os.path.join(site_dir, "sheets", "nist.html")
     if os.path.isfile(nist_html_path):
-        assert 'href="pdg.html"' in open(nist_html_path, encoding="utf-8").read()
+        nist_sheet = open(nist_html_path, encoding="utf-8").read()
+        assert 'href="pdg.html"' in nist_sheet
+        assert SITE_TITLE in nist_sheet.split("</title>", 1)[0]
+        assert "<nav class='sitenav'" in nist_sheet and "href='../index.html'" in nist_sheet
     if os.path.isfile(os.path.join(ROOT, "sheets", "hypercube.html")):
         # the hypercube page: published with the site's title and nav, linked from the sheets index and the front page
         assert data["has_hypercube"] is True

@@ -163,6 +163,10 @@ class World:
     def _meet_two(self, cs: list[Chronon]) -> EventFrame | None:
         if len(cs) == 2:
             a, b = cs
+            if a.root == -b.root and self.meeting == "reflect":
+                # opposites radiate (run 2448): both go on, unchanged, as two lights; the modem gives the headings
+                self.events.append((self.t, "radiate", (a.id, b.id), (a.root, b.root)))
+                return EventFrame(self.t, "radiate", (a.id, b.id), ())
             if a.root == -b.root:
                 self.events.append((self.t, "annihilate", (a.id, b.id), (a.root, b.root)))
                 a.died = b.died = self.t

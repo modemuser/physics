@@ -29,8 +29,20 @@ Put in: the side 2 and the alternation. Meetings stay at points.
 A reflection parts (run 2446): when the world's meeting is a reflection (machine.reflect, meeting 'reflect') the two
 exchange a root and do not merge; they stay two places at the point where they met and each goes on by its own bits.
 Otherwise, once merged, chronons share a place for ever; a decay is open.
+
+Light (run 2448). A place may carry a heading d, a null direction of the links: it is light and steps along d, not on
+the tick's link. A reflection reverses a light's heading, d -> P d (links.parity: time kept, momentum negated). Under
+the 'reflect' meeting two opposites (a, -a) radiate: they go on as two lights at the point where they met, headings e_j
+and P e_j (j the link of the tick), back to back.
+
+Two moves on the same steps: the charge move c (sum of g u, signed, C-odd: what places where a place is and so who
+meets whom) and the energy move `energy` (sum of g^2 u, C-even). Over a day sum g^2 = |P_30 a|^2 + 15 |P_2 a|^2 +
+10 |P_3 a|^2 + 6 |P_5 a|^2: each clock weighted by its turns a day. A body (u = e_j) moves along the links' time; a light
+along its heading, null.
 """
 from __future__ import annotations
+
+from fractions import Fraction
 
 from dataclasses import dataclass, field
 from typing import Sequence
@@ -38,6 +50,9 @@ from typing import Sequence
 from physics.bus import BondFrame, MeetFrame
 from physics.machine.world import World
 from physics.modem import links as L
+
+
+_E = tuple(tuple(int(k == j) for k in range(4)) for j in range(4))     # link j as a step
 
 
 @dataclass
@@ -50,6 +65,8 @@ class Place:
     path: list[tuple[int, ...]] = field(default_factory=list)   # path[k]: the point at tick born + k
     merged_into: int | None = None        # set when this place merged into another
     merged_at: int | None = None          # the tick it merged
+    heading: tuple | None = None          # a light's null direction on the links (run 2448); None for a body
+    energy: list = field(default_factory=lambda: [0, 0, 0, 0])   # the energy move: sum of g^2 u (run 2448)
 
 
 @dataclass
@@ -67,12 +84,17 @@ class Places:
     def t(self) -> int:
         return self.world.t
 
-    def add(self, roots: Sequence[Sequence[int]], at: Sequence[int] = (0, 0, 0, 0), tag: str = "") -> int:
-        """A body, its roots in the frame of tick 0, as one new place at `at`; returns the place's id."""
+    def add(self, roots: Sequence[Sequence[int]], at: Sequence[int] = (0, 0, 0, 0), tag: str = "",
+            heading: int | Sequence | None = None) -> int:
+        """A body, its roots in the frame of tick 0, as one new place at `at`; returns the place's id. With a heading
+        (a link j, or a null direction on the links) the place is light: it moves along that direction (run 2448)."""
         assert len(at) == 4
         ids = self.world.add(roots, tag=tag)
-        c = [int(v) for v in at]
-        p = Place(len(self.places), c, list(ids), tag, self.t, [tuple(c)])
+        c = [v if isinstance(v, Fraction) else int(v) for v in at]
+        if heading is not None and not isinstance(heading, (tuple, list)):
+            heading = L.heading(int(heading))
+        p = Place(len(self.places), c, list(ids), tag, self.t, [tuple(c)],
+                  heading=None if heading is None else tuple(Fraction(x) for x in heading))
         self.places.append(p)
         for i in ids:
             self.home[i] = p.id
@@ -101,14 +123,22 @@ class Places:
             moves = []
             for p, ids in moving:
                 g = group_bit.get(p.id, 0)
-                p.c[j] += g
+                d = p.heading if p.heading is not None else _E[j]        # a light along its heading, a body on link j
+                step = tuple(g * x for x in d)
+                e = sum(bit[i] * bit[i] for i in ids)                     # the place's squared bits: C-even
+                estep = tuple(e * x for x in d)
+                for k in range(4):
+                    if step[k]:
+                        p.c[k] += step[k]
+                    if estep[k]:
+                        p.energy[k] += estep[k]
                 p.path.append(tuple(p.c))
-                moves.append((p.id, j, g))
+                moves.append((p.id, step, estep))
             at: dict[tuple[int, ...], list[Place]] = {}
             for p, ids in moving:
                 if ids:
                     at.setdefault(tuple(p.c), []).append(p)
-            merges, died = [], []
+            merges, died, turned = [], [], []
             for ps in at.values():
                 if len(ps) < 2:
                     continue
@@ -118,32 +148,51 @@ class Places:
                     keep.members += other.members
                     other.merged_into, other.merged_at = keep.id, self.t
                 ev = self.world.meet(MeetFrame(self.t, tuple(self.alive(keep))))
-                if ev is not None and ev.kind == "reflect":
-                    # the two exchanged a root and go on (run 2446): two places again, at the point where they met
+                if ev is not None and ev.kind in ("reflect", "radiate"):
+                    # the two go on as two places at the point where they met (run 2446). A reflection reverses a
+                    # light's heading; two opposites radiate as two lights back to back, e_j and P e_j (run 2448)
                     for keep_id, other_id, k in reversed(mine):
                         self.places[keep_id].members = self.places[keep_id].members[:-k]
                         self.places[other_id].merged_into = self.places[other_id].merged_at = None
+                    two = [keep] + [self.places[o] for _, o, _ in mine]
+                    for q, new in zip(two, self._headings_after(ev.kind, two, j)):
+                        if new != q.heading:
+                            turned.append((q.id, q.heading))
+                            q.heading = new
                     continue
                 merges += mine
                 if ev is not None:
                     died += ev.died
             for i in died:
                 self.ended[i] = self.t
-            self.history.append((moves, merges, died))
+            self.history.append((moves, merges, died, turned))
 
     def unstep(self, n: int = 1) -> None:
         for _ in range(n):
-            moves, merges, died = self.history.pop()
+            moves, merges, died, turned = self.history.pop()
+            for pid, old in reversed(turned):
+                self.places[pid].heading = old
             for i in died:
                 del self.ended[i]
             for keep, other, k in reversed(merges):
                 self.places[keep].members = self.places[keep].members[:-k]
                 self.places[other].merged_into = self.places[other].merged_at = None
             self.world.unstep(1)
-            for pid, j, g in moves:
+            for pid, step, estep in moves:
                 p = self.places[pid]
-                p.c[j] -= g
+                for k in range(4):
+                    if step[k]:
+                        p.c[k] -= step[k]
+                    if estep[k]:
+                        p.energy[k] -= estep[k]
                 p.path.pop()
+
+    @staticmethod
+    def _headings_after(kind: str, two: list, j: int) -> list:
+        """A reflection reverses each light's heading (parity); bodies keep none. Radiation: e_j and P e_j."""
+        if kind == "radiate":
+            return [L.heading(j), L.parity(L.heading(j))]
+        return [None if q.heading is None else L.parity(q.heading) for q in two]
 
     def offset(self, k: int, t: int | None = None) -> int:
         """The offset of the level-k tiling at tick t (now by default): 2^(k-1) ((t >> (k-1)) mod 2); 0 at level 0."""

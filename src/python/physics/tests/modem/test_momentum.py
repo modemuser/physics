@@ -66,8 +66,9 @@ def test_owed_a_change_of_link_order_is_not_a_boost() -> None:
             assert 4 * Mm.m2(c) == f * f * (64 - sum(n * n for n in N))
 
 
-def test_owed_einsteins_box_bounces_add_no_mass() -> None:
-    """Owed (Einstein's box: light bouncing inside adds E/c^2 to the box). A reflection keeps the summed root, so a
+def test_the_charge_move_of_a_bouncing_pair_is_blind_to_the_bounces() -> None:
+    """The charge move is not energy (Einstein's box: light bouncing inside adds E/c^2; the energy move, the squared
+    bits, is in tests/modem/test_light.py, run 2448). A reflection keeps the summed root, so a
     bouncing pair moves, over any window, as the two would without bouncing: over the year its m2 is 12 (f_a + f_b)^2,
     and for two like chronons the pair's mass is exactly twice one's. The bounces add nothing."""
     for a in ROOTS[::5]:
@@ -81,7 +82,8 @@ def test_owed_einsteins_box_bounces_add_no_mass() -> None:
 def test_the_quadratic_candidate_is_kept_by_reflection_only() -> None:
     """The quadratic candidate for energy, the summed brightness sum |a_i|^2 (2 a chronon, positive, the same in every
     window, all clocks counted): a reflection keeps it (4 to 4); a fuse loses 2 (4 to 2); an annihilation loses 4 (to
-    nothing), where light should carry it off. Owed with it: what carries the 2 and the 4."""
+    nothing), where light should carry it off. Run 2448: the energy is not |a|^2 but the squared bits (test_light);
+    there an annihilation under 'reflect' is a radiation into two lights and keeps it."""
     fuse = next((a, b) for a in ROOTS for b in ROOTS if a @ b == -1)
     refl = next((a, b) for a in ROOTS for b in ROOTS if b not in (a, -a) and len(F.elastic(a, b)) == 1)
     _, a2, b2 = F.elastic(*refl)[0]

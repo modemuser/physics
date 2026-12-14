@@ -16,6 +16,8 @@ boost (f/8) N, N the links' shares; equal shares are the rest frame.
 """
 from __future__ import annotations
 
+from fractions import Fraction
+
 ORDERS: dict[str, tuple[int, ...]] = {
     "t mod 4": (0, 1, 2, 3),
     "forward then mirror": (0, 1, 2, 3, 1, 0, 3, 2),
@@ -28,3 +30,19 @@ def link(t: int, order: str = DEFAULT) -> int:
     """The link tick t's bit is laid on."""
     seq = ORDERS[order]
     return seq[t % len(seq)]
+
+
+# ---- light's heading (run 2448) ---------------------------------------------------------------------------------------
+# A light moves along a null direction d of the links (E12's form 1 - J): free along link j, d = e_j. Parity on the links
+# is P = J/2 - I, P(d) = (sum d / 2)(1, 1, 1, 1) - d: an isometry of 1 - J, an involution, it keeps time (1, 1, 1, 1) and
+# negates every momentum. A reflection turns a light's heading d into P d.
+
+def heading(j: int) -> tuple[Fraction, ...]:
+    """The heading of a light along link j: e_j."""
+    return tuple(Fraction(int(k == j)) for k in range(4))
+
+
+def parity(d) -> tuple[Fraction, ...]:
+    """P d = (sum d / 2)(1, 1, 1, 1) - d: the same light heading the other way in space."""
+    s = Fraction(sum(Fraction(x) for x in d), 2)
+    return tuple(s - Fraction(x) for x in d)

@@ -208,3 +208,9 @@ def tick_nodes() -> tuple[int, ...]:
     is the one global tick everywhere above the modem is to be proven, not assumed."""
     from physics.machine.tick import STANDARD_ORDER
     return tuple(9 if i == 0 else i for i in STANDARD_ORDER)
+
+
+def pair_period(a: Root, b: Root) -> int:
+    """The shared clock of two holons: the ticks after which both are back, lcm of their periods."""
+    p, q = period(a), period(b)
+    return p * q // gcd(p, q)

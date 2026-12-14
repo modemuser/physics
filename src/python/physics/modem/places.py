@@ -100,6 +100,10 @@ class Places:
             self.home[i] = p.id
         return p.id
 
+    def separation(self, i: int, j: int) -> tuple:
+        """The separation of two places on the four links, c_i - c_j."""
+        return tuple(x - y for x, y in zip(self.places[i].c, self.places[j].c))
+
     def alive(self, p: Place) -> list[int]:
         return [i for i in p.members if i not in self.ended]
 

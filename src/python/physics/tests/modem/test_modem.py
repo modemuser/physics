@@ -270,6 +270,32 @@ def test_the_strong_running_is_straight_on_the_mercator() -> None:
 
 
 
+def test_CRY_NEW_322_time_of_two_holons() -> None:
+    """Holds. Two holons keep one clock: they are both back after k ticks exactly when k is a multiple of
+    lcm(period a, period b), the pair's period (a divisor of the day, 30), and for a bonded pair a + b = c, a root, c is
+    back whenever both are, so its period divides the pair's. Opposites share a period."""
+    from physics.e8 import Root
+    from physics.machine import tick
+    roots = [Root(r) for r in ROOTS]
+    inside = set(roots)
+    W = tick.tick_matrix()
+    powers = [np.linalg.matrix_power(W, k) for k in range(31)]
+    bonded = 0
+    for a in roots[::8]:
+        for b in roots[::8]:
+            n = modulation.pair_period(a, b)
+            assert n == np.lcm(modulation.period(a), modulation.period(b)) and 30 % n == 0
+            for k in range(1, 31):
+                back = tuple(powers[k] @ np.array(a)) == tuple(a) and tuple(powers[k] @ np.array(b)) == tuple(b)
+                assert back == (k % n == 0)
+            c = a + b
+            if c in inside:
+                bonded += 1
+                assert n % modulation.period(c) == 0
+        assert modulation.pair_period(a, -a) == modulation.period(a)
+    assert bonded > 0
+
+
 if __name__ == "__main__":
     for name, f in list(globals().items()):
         if name.startswith("test_") and callable(f):

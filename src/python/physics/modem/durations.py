@@ -100,3 +100,10 @@ def clocks_seen(window: int, start: int = 0, order: str = L.DEFAULT) -> dict[int
         P = np.array(modulation.projector(d), dtype=object)
         out[d] = any(x != 0 for x in (M @ P).ravel())       # the roots span E8: some root shows d iff M P_d != 0
     return out
+
+
+def pair_drift(a: e8.Root | tuple, b: e8.Root | tuple, window: int | None = None) -> tuple[Fraction, ...]:
+    """How the separation of two places carrying a and b moves over the window (a year by default): what a moves minus
+    what b moves on each link."""
+    w = PERIOD if window is None else window
+    return tuple(x - y for x, y in zip(per_link(a, w), per_link(b, w)))

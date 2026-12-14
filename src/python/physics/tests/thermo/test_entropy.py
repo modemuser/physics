@@ -85,6 +85,33 @@ def test_CRY_NEW_271_entropy_newtonian() -> None:
     assert abs(information.first_law(2.0, eps=1.5) - T_imp * dS_nat) < 1e-13
 
 
+def test_CRY_NEW_321_entropy_of_two_holons() -> None:
+    """Holds. Two holons: the pair's seesaw entropy S = E h(E_e/E) on the summed sides is at least the two parts'
+    E_a h_a + E_b h_b (h concave); the gain, the entropy of mixing, is zero exactly when the two have one temperature
+    (equal E_o/E_e) and positive otherwise. The ways of two independent days multiply, W = C(30, Q_a) C(30, Q_b), so
+    their entropies add, ln W = ln W_a + ln W_b."""
+    S = ROOTS[::2]
+    zero = pos = 0
+    for a in S:
+        for b in S:
+            gain = Ent.pair_mixing_entropy(a, b)
+            ea, eb = F.sides(a), F.sides(b)
+            assert gain >= -1e-12
+            assert abs(Ent.pair_side_entropy(a, b) - gain - Ent.pair_side_entropy(a, a) / 2 - Ent.pair_side_entropy(b, b) / 2) < 1e-9
+            if Fraction(ea[1], ea[0]) == Fraction(eb[1], eb[0]):
+                assert gain < 1e-12
+                zero += 1
+            else:
+                assert gain > 1e-9
+                pos += 1
+            qa, qb = tick.counts(a)[1], tick.counts(b)[1]
+            assert Ent.pair_ways(a, b) == math.comb(30, qa) * math.comb(30, qb)
+            assert abs(math.log(Ent.pair_ways(a, b)) - math.log(math.comb(30, qa)) - math.log(math.comb(30, qb))) < 1e-9
+    assert zero > 0 and pos > 0
+
+
+
+
 def main() -> int:
     for k, t in list(globals().items()):
         if k.startswith("test_"):

@@ -26,7 +26,7 @@ from .e8 import test_icosian, test_series_overview
 from .laws import test_edge_cases, test_established, test_laws, test_views_of_the_basics
 from .light import test_coupling, test_kernel, test_light, test_views as test_light_views
 from .machine import test_conservation, test_loop, test_plate, test_reflect, test_world
-from .modem import test_e12_tick, test_families_seesaw, test_forces, test_views, test_four_frame_window, test_light, test_modem, test_momentum, test_momentum_lens, test_recoil, test_seesaw, test_places, test_screen, test_action
+from .modem import test_spin_law_on_the_roots, test_e12_tick, test_families_seesaw, test_forces, test_views, test_four_frame_window, test_light, test_modem, test_momentum, test_momentum_lens, test_recoil, test_seesaw, test_places, test_screen, test_action
 from .molecules import test_hydrogen as test_hydrogen_molecule, test_molecule_views, test_water, test_water_views
 from .nuclei import test_census, test_chart, test_day_split, test_few_body, test_force, test_nucleon_views, test_nucleus_views, test_period_product, test_seesaws, test_slots, test_sweep
 from . import test_codata
@@ -53,7 +53,7 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("nuclei/sweep", test_sweep), ("nuclei/chart", test_chart), ("nuclei/period product", test_period_product),
     ("atoms", test_atom), ("atoms/binding", test_binding), ("atoms/hydrogen", test_hydrogen), ("atoms/recoil", test_recoil),
     ("atoms/valence", test_valence), ("atoms/element views", test_element_views), ("atoms/outliers", test_outliers), ("atoms/feynman_kac", test_feynman_kac),
-    ("atoms/manybody", test_manybody), ("atoms/field", test_field), ("atoms/coulomb from the net", test_coulomb_from_the_net), ("atoms/alpha from the hinge", test_alpha_from_the_hinge),
+    ("atoms/manybody", test_manybody), ("atoms/field", test_field), ("atoms/coulomb from the net", test_coulomb_from_the_net), ("atoms/alpha from the hinge", test_alpha_from_the_hinge), ("modem/spin law on the roots", test_spin_law_on_the_roots),
     ("molecules/hydrogen", test_hydrogen_molecule), ("molecules/molecule views", test_molecule_views), ("molecules/water", test_water), ("molecules/water views", test_water_views),
     ("thermo/boltzmann", test_boltzmann), ("thermo/information", test_information), ("thermo/kinematics", test_kinematics_stat), ("thermo/temperature", test_temperature), ("thermo/entropy", test_entropy), ("thermo/modem_information", test_modem_information),
 )

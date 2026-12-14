@@ -239,13 +239,14 @@ def _make_defaults() -> dict[str, Setting]:
             used_by=("modem.screening.inverse_alpha_at_zero_read_by_the_modem",),
         ),
         Setting(
-            name="w_screening",
-            value=(Fraction(-21, 4), Fraction(1, 6)),
-            meaning="The W pair's screening weight against a Dirac pair's N_c Q^2 (-22/3 its gauge loop, +1/3 its Goldstone, "
-                    "over 4/3) and its one-loop matching constant (in units of 1/pi in 1/alpha)",
+            name="spin_screening_law",
+            value=(Fraction(1, 3), Fraction(1, 12)),
+            meaning="One-loop screening of a U(1) generator G by a field of spin s: c(s) = -(-1)^(2s) ((2s)^2 - 1/3) Tr G^2 "
+                    "(the paramagnetic (2s)^2 against the diamagnetic 1/3, the first value), per Weyl fermion, complex scalar "
+                    "or gauge root; a heavy vector decoupled leaves the matching (1/12) Tr G^2 (the second value)",
             kind="borrowed",
-            used_by=("modem.screening.inverse_alpha_at_zero_read_by_the_modem",),
-            to_find="the W's loop from the holon's own gauge roots",
+            used_by=("modem.screening.spin_weight",),
+            to_find="the spin's 4 and the orbit's 1/3 from the walk with two chiralities on the net",
         ),
         Setting(
             name="label_reading",

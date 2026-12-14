@@ -172,3 +172,46 @@ def xor_closures() -> tuple[dict[tuple[str, str, int], bool], int]:
             if all(abs(x) <= 1 for x in r):
                 closed[(na, nb, s)] = support(r) == xor(support(ea), support(eb))
     return closed, total
+
+
+# The rotated cube. With c = 1 (time measured in lengths), the base units are length, mass and temperature, and the
+# three constants are diagonals of them: hbar = L M, G = L / M, k_B = M / Theta. These are roots e_i +- e_j of D3.
+# The Planck units are the half sums, l_P = (hbar + G) / 2, m_P = (hbar - G) / 2, T_P = m_P - k_B, read on exponents.
+LINKS = ("L", "M", "Theta")
+ON_LINKS: dict[str, tuple[int, int, int]] = {"hbar": (1, 1, 0), "G": (1, -1, 0), "k_B": (0, 1, -1)}
+
+
+def over_links(name_or_exponents) -> tuple[int, int, int]:
+    """a constant (by name) or a group (exponents of hbar, G, k_B) over the links (L, M, Theta)"""
+    e = name_or_exponents
+    if isinstance(e, str):
+        return ON_LINKS[e]
+    return tuple(sum(x * ON_LINKS[a][i] for x, a in zip(e, AXES)) for i in range(3))
+
+
+def gram(names) -> tuple[tuple[int, ...], ...]:
+    """the inner products of the constants over the links (each link of length 1)"""
+    vs = [over_links(n) for n in names]
+    return tuple(tuple(sum(a * b for a, b in zip(u, v)) for v in vs) for u in vs)
+
+
+def place_on_links(name: str) -> str:
+    """'root' if every group of the law is a root e_i +- e_j over the links, 'doubled link' if it is 2 e_i, else
+    'neither' (a law with groups of both kinds is listed by its first group that is neither, if any)"""
+    kinds = []
+    for e, _ in LAWS[name]:
+        s = sorted(abs(x) for x in over_links(primitive(e)))
+        kinds.append("root" if s == [0, 1, 1] else "doubled link" if s == [0, 0, 2] else "neither")
+    return "neither" if "neither" in kinds else "doubled link" if "doubled link" in kinds else "root"
+
+
+def positive_roots_filled() -> list[tuple[int, int, int]]:
+    """the groups (exponents of hbar, G, k_B, primitive, first nonzero positive) of the corner laws that are roots"""
+    out = set()
+    for n in LAWS:
+        for e, _ in LAWS[n]:
+            p = primitive(e)
+            p = p if next(x for x in p if x) > 0 else tuple(-x for x in p)
+            if sorted(abs(x) for x in over_links(p)) == [0, 1, 1]:
+                out.add(p)
+    return sorted(out)

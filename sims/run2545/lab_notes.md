@@ -55,3 +55,19 @@
 ## Next
 E16's eight links as the cube's corners (CRY-899): the octonion units e_v, v in F2^3, multiply as e_u e_v =
 +- e_(u XOR v); the seven quaternion sub-stages are the planes through the origin; the link they all share is c = 1.
+
+## Part 2: the rotated cube (Tom: hbar, G, k_B are compound; turn the cube and the links appear)
+Found in exploration (scratchpad, before any test), then written as test 5; so no prediction was made in advance.
+- With c = 1 the links are length, mass, temperature and the constants are their diagonals:
+  hbar = L M, G = L/M, k_B = M/Theta, roots e_i +- e_j of D3 (= A3). Gram ((2,0,1),(0,2,-1),(1,-1,2)): hbar and G are
+  the two diagonals of the length-mass face at right angles. The Planck units are the half sums (l_P^2 = hbar G,
+  m_P^2 = hbar/G, T_P^2 = hbar/(G k_B^2)): the 1/2 in them is the 45-degree turn, and det 2 is the face's diagonal
+  square.
+- A search over all integral changes of the unit basis finds 9216 bases with c, hbar, G, k_B as D4 roots and 24 Gram
+  patterns: without a metric on the units the D4 shape alone is basis-dependent. The basis above is the plain one
+  (length, mass, temperature, each of length one), not chosen.
+- Of 24 corner laws, 23 sit on a root or a doubled link (Planck length, Planck mass, COW, alpha_G, Chandrasekhar).
+  Five of the six positive roots hold laws: hbar, G, k_B, hbar/k_B (Unruh, Wien, Bekenstein's bound), hbar/(G k_B)
+  (Hawking's temperature, Bekenstein-Hawking). The sixth, G k_B (L/Theta), holds none of the 28: an empty root.
+  Jeans (k_B/G, over the links L^-1 M^2 Theta^-1) is the one corner law on neither.
+- The in-between laws land on neither (Stefan-Boltzmann -3L + M - 4 Theta, and so on).

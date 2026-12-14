@@ -19,7 +19,7 @@ from collections import Counter
 from types import ModuleType
 from typing import Callable, cast
 
-from . import registry, test_config, test_labels, test_objects, test_observer, test_paper, test_pipeline, test_sides, test_textbook_labels, test_universe
+from . import registry, test_cheatsheet, test_config, test_labels, test_objects, test_observer, test_paper, test_pipeline, test_sides, test_textbook_labels, test_universe
 from .atoms import (test_atom, test_feynman_kac, test_field, test_hydrogen, test_manybody, test_outliers, test_recoil,
                     test_valence)
 from .e8 import test_icosian
@@ -36,7 +36,7 @@ from .thermo import test_boltzmann, test_information
 
 # the run order: the textbook view first (its labels are read by main), then the package's ladder, folder by folder
 MODULES: tuple[tuple[str, ModuleType], ...] = (
-    ("paper", test_paper), ("established", test_established), ("laws", test_laws), ("edge cases", test_edge_cases),
+    ("paper", test_paper), ("cheat sheet", test_cheatsheet), ("established", test_established), ("laws", test_laws), ("edge cases", test_edge_cases),
     ("config", test_config), ("labels", test_labels), ("textbook labels", test_textbook_labels), ("objects", test_objects),
     ("e8/icosian", test_icosian),
     ("machine/plate", test_plate), ("machine/loop", test_loop), ("machine/world", test_world), ("machine/reflect", test_reflect), ("machine/conservation", test_conservation), ("universe", test_universe),

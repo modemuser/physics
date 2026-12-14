@@ -1,0 +1,29 @@
+# Run 2452: the cheat sheet of holon theory (concepts by layers, one landscape table)
+
+Searched first: CRY-NEW-244 to 250 (energy, momentum, mass, the seesaw, the families), the old map's equivalence
+principle (CRY-160 weight equals inertia, CRY-174), the dictionary (modem.dictionary), thermo.information, quantum.
+
+Asked: one big table, rows energy, momentum, mass, velocity, charge, time, temperature, entropy, light (gravity added),
+columns the holon (E8); the modem's layers: the waves (modulation), the projection, the screen, the lens (depth);
+then the views: relativistic, quantum, statistical, Newtonian.
+
+Rule of the sheet: a cell is either checked when the sheet is built (physics.cheatsheet.CHECKS), or points at a test
+that exists in the suite, or at the package function that defines it; an empty cell is open, drawn as a dot.
+tests/test_cheatsheet.py runs every check and resolves every pointer.
+
+Found while probing the cells (predicted: nothing new; wrong, two new facts):
+- f = sum_day g_t = -6 Y for all 240 roots: hypercharge is the steady wave's amplitude.
+- s2 = sum_day (-1)^t g_t = -30 T3 for all 240 roots: weak isospin is the wave of period two.
+  With p = -f s2 / 15 (the sign fixed here; the docstring of run 2449 had f s2/30 per link under 't mod 4'),
+  momentum is the cross term of the two charges: p = -12 Y T3.
+- My first weights for energy by brightness were wrong (30/d on |P_d a|^2): the test of run 2448 has them,
+  E = b_1 + 15 b_2 + 10 b_3 + 6 b_5 with b_d = |P_d a|^2.
+
+Results: physics/cheatsheet.py holds the sheet (10 rows by 9 columns, 64 cells filled, 26 open); every filled cell
+is checked when the sheet is built (15 checks) or resolved to a test or a function (tests/test_cheatsheet.py, 3 pass).
+The sheet: sims/run2452/cheatsheet.pdf (A3 landscape, one page), built from cheatsheet.tex by tectonic.
+Slip: the source line under a formula ended the table row (a LaTeX row break inside a cell); fixed.
+Owed, found on the way: projection.interval computes N psi^2 and divides by zero at u = -1 (a light running back);
+1 - u^2 = 0 there. The check asserts exactly this failure.
+Open in the sheet: Heisenberg's relation (nothing in the package), temperature and entropy in the holon and the waves,
+charge in the projection, the lens and the views; gravity in the holon, the waves, the screen.

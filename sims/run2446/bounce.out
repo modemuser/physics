@@ -1,0 +1,6 @@
+pairs: 7140
+control (annihilate): {'merged': 3707, 'apart': 3433}
+reflect: {'no reflection': 6338, 'together at the year': 200, 'apart at the year': 602}
+reflections per pair (10 = 10 or more): [(1, 409), (2, 135), (3, 49), (4, 21), (5, 15), (6, 1), (9, 42), (10, 130)]
+not merged, (largest distance, distance at the year): [((2, 0), 188), ((7, 5), 101), ((5, 3), 80), ((6, 5), 54), ((5, 4), 31), ((7, 6), 31), ((4, 1), 27), ((5, 5), 27), ((4, 2), 26), ((8, 6), 22), ((6, 3), 20), ((6, 4), 19)]
+two or more bounces and not merged, by names: [(('d', 'd'), 56), (('d^c', 'd^c'), 32), (('Q', 'Q'), 21), (('Lbar', 'Lbar'), 21), (('Qbar', 'Qbar'), 21), (('L', 'L'), 14), (('d', 'Lbar'), 13), (('u^c', 'u^c'), 12), (('Qbar', 'ring'), 11), (('d^c', 'L'), 10), (('Lbar', 'd'), 9), (('e', 'Qbar'), 9)]

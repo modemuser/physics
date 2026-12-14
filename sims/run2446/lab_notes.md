@@ -30,3 +30,17 @@ Predictions:
 Built: machine.reflect; the world's meeting 'reflect' (config world_meeting): annihilate as always; when exactly one
 elastic hand-over exists, the two exchange it; otherwise nothing (a choice among several is not made: open).
 Slip: my first counts were doubled ((c, k) and (-c, -k) hand over the same root).
+
+## Let the light bounce (bounce.py, held.py)
+
+modem.places: a meeting that is a reflection does not merge; the two stay two places at the point where they met and
+each goes on by its own bits (test_a_reflection_parts_two_places). Two lone chronons added at one point, 30 lights x
+every body (7140 pairs), a year: under 'annihilate' 3707 meet and merge for ever; under 'reflect' 802 reflect at least
+once and none of them merges afterwards. Followed for five years:
+- 200 held: back at one point at every year's end, never more than 2 steps apart, bouncing at a steady rate (3, 5, 9,
+  10, 12 or 15 reflections a year).
+- 549 drift apart at a constant rate (2 to 6 steps a year, e.g. 5, 10, 15, 20, 25).
+- 53 stay within 8 steps.
+The pairs that bounce often are mostly the same particle twice (d d, Q Q, Lbar Lbar).
+Not looked at: why a pair is held or drifts (the day sums? the rings?); a light between two bodies (three chronons);
+loss (the meeting does nothing when several hand-overs exist: perfect mirrors for now).

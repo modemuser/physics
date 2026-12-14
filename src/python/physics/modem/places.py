@@ -26,8 +26,9 @@ pair of links (`blocks_at`).
               this tick moves together
 Put in: the side 2 and the alternation. Meetings stay at points.
 
-Not here yet: anything that leaves a place. Once merged, chronons share a place for ever; what parts them (light sent
-off, a decay) is open.
+A reflection parts (run 2446): when the world's meeting is a reflection (machine.reflect, meeting 'reflect') the two
+exchange a root and do not merge; they stay two places at the point where they met and each goes on by its own bits.
+Otherwise, once merged, chronons share a place for ever; a decay is open.
 """
 from __future__ import annotations
 
@@ -111,12 +112,19 @@ class Places:
             for ps in at.values():
                 if len(ps) < 2:
                     continue
-                keep = ps[0]
+                keep, mine = ps[0], []
                 for other in ps[1:]:
-                    merges.append((keep.id, other.id, len(other.members)))
+                    mine.append((keep.id, other.id, len(other.members)))
                     keep.members += other.members
                     other.merged_into, other.merged_at = keep.id, self.t
                 ev = self.world.meet(MeetFrame(self.t, tuple(self.alive(keep))))
+                if ev is not None and ev.kind == "reflect":
+                    # the two exchanged a root and go on (run 2446): two places again, at the point where they met
+                    for keep_id, other_id, k in reversed(mine):
+                        self.places[keep_id].members = self.places[keep_id].members[:-k]
+                        self.places[other_id].merged_into = self.places[other_id].merged_at = None
+                    continue
+                merges += mine
                 if ev is not None:
                     died += ev.died
             for i in died:

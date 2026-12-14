@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import sys
+
+import numpy as np
 from collections import Counter
 
 from physics import particles as P
@@ -163,6 +165,36 @@ def test_places_read_the_world_only_through_the_bus() -> None:
     used = {n.attr for n in ast.walk(tree) if isinstance(n, ast.Attribute)
             and isinstance(n.value, ast.Attribute) and n.value.attr == "world"}
     assert used == {"add", "tick", "meet", "bonds", "unstep", "t"}, used
+
+
+
+def test_a_reflection_parts_two_places() -> None:
+    """Run 2446: two lone chronons added at one point that meet after the next tick, under the 'reflect' meeting with
+    one elastic hand-over, exchange it and stay two places (no merge); under 'annihilate' the same pair merges. The
+    summed root is kept, and unstep restores both places and roots."""
+    from physics.machine import reflect as F
+    from physics.machine.world import World
+    w0 = World()
+    pair = next((a, b) for a in F._ROOTS for b in F._ROOTS
+                if b not in (a, -a) and w0.bit(a) == w0.bit(b) and len(F.elastic(Root(w0._next[a]), Root(w0._next[b]))) == 1)
+    for meeting, merges in (("reflect", False), ("annihilate", True)):
+        m = PL.Places(world=World(meeting=meeting))
+        pa, pb = m.add([pair[0]], tag="light"), m.add([pair[1]], tag="body")
+        before = sum((np.array(r) for r in (m.world.chronons[0].root, m.world.chronons[1].root)), np.zeros(8, dtype=int))
+        m.step()
+        assert (m.places[pb].merged_into is not None) == merges
+        if not merges:
+            assert [e[1] for e in m.world.events] == ["reflect"] and m.places[pa].c == m.places[pb].c
+            after = np.array(m.world.chronons[0].root) + np.array(m.world.chronons[1].root)
+            assert (after == np.array(tick_root(before, m.world))).all()
+        m.unstep()
+        assert m.places[pa].c == m.places[pb].c == [0, 0, 0, 0] and m.places[pb].merged_into is None
+        assert (m.world.chronons[0].root, m.world.chronons[1].root) == tuple(Root(r) for r in pair)
+
+
+def tick_root(v, w):
+    """W v: the summed root after one tick (the tick is linear)."""
+    return w.W @ np.array(v)
 
 
 def main() -> int:

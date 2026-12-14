@@ -6,7 +6,8 @@ statistical, Newtonian). A cell is a formula with its source, one of
     test:<file>::<fn>   a test of the suite (tests/<file>): the law as a test
     fn:<module>.<name>  the package function that defines it
 The sheet holds no physics: every fact lives in its module and its test (tests/test_cheatsheet.py resolves them).
-A cell that is None is open: nothing in the package yet. `render()` writes the landscape LaTeX.
+A cell that is None is open: nothing in the package yet. `render()` writes the landscape LaTeX: first the overview of
+the E series (SERIES, run 2521), then the concepts, the things and the constants.
 """
 from __future__ import annotations
 
@@ -402,8 +403,9 @@ CONSTANTS: dict[str, dict] = {
         "newton": (r"$dE=T\,dS$", T + "thermo/test_entropy.py::test_CRY_NEW_271_entropy_newtonian"),
     },
     r"$G$": {
-        "ties": ("gravity", "mass"),
-        "holon": None, "holons": None, "waves": None,
+        "ties": ("gravity", "mass", "area", "information"),
+        "holon": (r"$\alpha_G=\alpha\,2^{-120}=2^{-127}$: the charge halved once per tick of the body (put in); CODATA $\times1.0049$", T + "modem/test_modem.py::test_gravity_is_the_charge_halved_once_per_tick_of_the_body"),
+        "holons": None, "waves": None,
         "projection": (r"$u=GM/2\rho$ with $G=1$: $N=\frac{1-u}{1+u}$", F + "spacetime.gravity.clock"),
         "screen": (r"$u=\tfrac{M}{2}G(x)$, $G(x)\to1/r$ on four links", T + "spacetime/test_gravity.py::test_CRY_NEW_263_gravity_on_the_four_link_screen"),
         "lens": None,
@@ -432,7 +434,8 @@ CONSTANTS: dict[str, dict] = {
     },
     r"$\alpha_s$": {
         "ties": ("charge",),
-        "holon": None, "holons": None, "waves": None,
+        "holon": (r"$\tfrac{3}{30}=\tfrac1{10}$: the hour, a third of the day (put in)", T + "modem/test_modem.py::test_the_strong_reads_a_third_of_a_day"),
+        "holons": None, "waves": None,
         "projection": (r"$\alpha_s=\frac{3}{30}=3\alpha_W$: a third of a day", T + "modem/test_modem.py::test_the_strong_reads_a_third_of_a_day"),
         "screen": None,
         "lens": (r"$1/\alpha_s$ runs by $\frac{b_0}{2\pi}$ per e-fold of the Mercator, $b_0=11-\tfrac23n_f$", T + "modem/test_modem.py::test_the_strong_running_is_straight_on_the_mercator"),
@@ -458,6 +461,154 @@ CONSTANTS: dict[str, dict] = {
         "quantum": (r"$Q=\tfrac23$ solved for $m_\tau$ from $m_e,m_\mu$: within one $\sigma$ of the PDG", T + "laws/test_established.py::test_H_096_koide_tau_prediction_2026"),
         "statistical": None, "newton": None,
     },
+}
+
+
+# The overview (run 2521), the first page: the E series E0..E16, one row a storey, what each storey is (its form, roots,
+# Coxeter element), the numbers it brings, and where its cells sit on the other sheets. "lives here" names things of
+# THINGS and layers of COLUMNS; STOREY_LAYERS says which layers sit at a storey, and "constants" lists the rows of
+# CONSTANTS with a value in those layers (tests/test_cheatsheet.py checks both).
+SERIES_COLUMNS: tuple[tuple[str, str, str], ...] = (
+    ("name", "name", "the storey"),
+    ("form", "form", "det of the Cartan matrix; signature"),
+    ("roots", "roots", "how many"),
+    ("Coxeter", "Coxeter", "the n reflections in turn"),
+    ("numbers", "numbers", "the kind that first enters"),
+    ("lives here", "lives here", "things and layers of the other sheets"),
+    ("constants", "constants", "rows of the constants sheet held here"),
+)
+SERIES_GROUPS: tuple[tuple[str, tuple[int, ...]], ...] = (
+    ("below the holon", (0, 1, 2, 3, 4, 5, 6, 7)),
+    ("the holon", (8,)),
+    ("the modem", (9, 10, 11, 12)),
+    ("above", (13, 14, 15, 16)),
+)
+STOREY_LAYERS: dict[int, tuple[str, ...]] = {8: ("holon",), 9: ("waves", "projection"), 12: ("screen", "lens")}
+
+_SO = T + "e8/test_series_overview.py::"
+FORM = _SO + "test_the_form_is_positive_then_degenerate_then_lorentzian"
+ROOTS_N = _SO + "test_roots_finite_to_e8_then_infinite_and_imaginary"
+COX = _SO + "test_the_coxeter_element_turns_then_shears_then_stretches"
+CLOCKS = _SO + "test_the_clocks_bring_their_numbers"
+HOLON_NUMBERS = _SO + "test_the_holon_counts_whole_numbers_and_fractions"
+PROJ_NUMBERS = _SO + "test_the_projection_brings_pi_and_logarithms"
+HELD = T + "test_cheatsheet.py::test_the_series_lists_the_constants_held_at_each_storey"
+NAMED = F + "labels.STOREYS"
+
+
+def _lorentz(n: int, lam: str, clocks: str, degree: int, name: str | None = None) -> dict:
+    """A storey above E9: Lorentzian form, infinite roots, a Salem stretch."""
+    return {
+        "name": (name, NAMED) if name else None,
+        "form": (rf"$\det={9 - n}$; Lorentzian $({n - 1},1)$", FORM),
+        "roots": (r"infinite; $2\delta+a_{10}$ imaginary, norm $-2$", ROOTS_N),
+        "Coxeter": (rf"$\lambda_{{{n}}}={lam}$" + (rf"; clocks {clocks}" if clocks else ""), COX),
+        "numbers": (rf"a Salem number of degree {degree}", COX),
+        "lives here": None, "constants": None,
+    }
+
+
+SERIES: dict[int, dict] = {
+    0: {
+        "name": ("the One", NAMED),
+        "form": (r"empty: $\det=1$", FORM),
+        "roots": (r"$0$", ROOTS_N),
+        "Coxeter": None,
+        "numbers": (r"$1$: $\det=|W|=1$", HOLON_NUMBERS),
+        "lives here": None, "constants": None,
+    },
+    1: {
+        "name": ("the chronon", NAMED),
+        "form": (r"$\det=2$; positive", FORM),
+        "roots": (r"$2$: $\pm a$", ROOTS_N),
+        "Coxeter": (r"order $2$: $-1$", COX),
+        "numbers": (r"whole numbers: the clock $-1$, $\Phi_2$", CLOCKS),
+        "lives here": (r"the chronon: a root and its opposite", ROOTS_N),
+        "constants": None,
+    },
+    2: {
+        "name": ("the latch", NAMED),
+        "form": (r"$\det=4$ (not $9-2$); positive", FORM),
+        "roots": (r"$4$", ROOTS_N),
+        "Coxeter": (r"order $2$: $(x+1)^2$", COX),
+        "numbers": (r"nothing new", CLOCKS),
+        "lives here": None, "constants": None,
+    },
+    3: {
+        "name": ("the triangle", NAMED),
+        "form": (r"$\det=6=9-3$: the T begins", FORM),
+        "roots": (r"$8$", ROOTS_N),
+        "Coxeter": (r"order $6$: $\Phi_2\Phi_3$", COX),
+        "numbers": (r"fractions and $\sqrt{-3}$: $\cos\frac{2\pi}{3}=-\frac12$", CLOCKS),
+        "lives here": None, "constants": None,
+    },
+    4: {
+        "name": ("the hub", NAMED),
+        "form": (r"$\det=5$; positive", FORM),
+        "roots": (r"$20$", ROOTS_N),
+        "Coxeter": (r"$h=5$: $\Phi_5$", COX),
+        "numbers": (r"$\sqrt5$, $\phi$: $2\cos\frac{2\pi}{5}=\phi-1$", CLOCKS),
+        "lives here": None, "constants": None,
+    },
+    5: {
+        "name": ("the four", NAMED),
+        "form": (r"$\det=4$; positive", FORM),
+        "roots": (r"$40$", ROOTS_N),
+        "Coxeter": (r"$h=8$: $\Phi_2\Phi_8$", COX),
+        "numbers": (r"$\sqrt2$", CLOCKS),
+        "lives here": None, "constants": None,
+    },
+    6: {
+        "name": ("the sixteen", NAMED),
+        "form": (r"$\det=3$; positive", FORM),
+        "roots": (r"$72$", ROOTS_N),
+        "Coxeter": (r"$h=12$: $\Phi_3\Phi_{12}$", COX),
+        "numbers": (r"$\sqrt3$", CLOCKS),
+        "lives here": None, "constants": None,
+    },
+    7: {
+        "name": ("the families", NAMED),
+        "form": (r"$\det=2$; positive", FORM),
+        "roots": (r"$126$", ROOTS_N),
+        "Coxeter": (r"$h=18$: $\Phi_2\Phi_{18}$", COX),
+        "numbers": (r"a cubic: $\mathbb{Q}(\cos\frac{\pi}{9})$ of degree 3", CLOCKS),
+        "lives here": None, "constants": None,
+    },
+    8: {
+        "name": ("the holon", NAMED),
+        "form": (r"$\det=1$: unimodular, positive definite", FORM),
+        "roots": (r"$240$", ROOTS_N),
+        "Coxeter": (r"$h=30$: $\Phi_{30}$, the day", COX),
+        "numbers": (r"sides whole, $u$ fractions (denominators 3, 5, 19); clock $\mathbb{Q}(\zeta_{30})\ni\sqrt5,\sqrt{-3}$, "
+                    r"$\not\ni\sqrt3$: nothing new", HOLON_NUMBERS),
+        "lives here": (r"one holon: chronon, quark, electron, nucleon, nucleus (one root each)", ONE_ROOT),
+        "constants": (r"$c$, $k_B$, $G$, $\alpha$, $\sin^2\theta_W$, $\alpha_s$, $m_p/m_e$", HELD),
+    },
+    9: {
+        "name": ("the stack (the modem)", NAMED),
+        "form": (r"$\det=0$: degenerate $(8,0,1)$, $\delta^2=0$", FORM),
+        "roots": (r"infinite; $\delta=\theta+a_9$ imaginary, norm $0$", ROOTS_N),
+        "Coxeter": (r"a shear: $(x-1)^2\Phi_2\Phi_3\Phi_5$, no finite order", COX),
+        "numbers": (r"$\pi$ and logarithms: $\theta=\arcsin u$, light at $\frac{\pi}{2}$; "
+                    r"$\varphi=\frac12\ln\frac{1+u}{1-u}$: the reals", PROJ_NUMBERS),
+        "lives here": (r"the waves: steady $+$ clocks 2, 3, 5 of ranks 1, 2, 4", COX),
+        "constants": (r"$c$, $G$, $\alpha$, $\sin^2\theta_W$, $\alpha_s$, $m_\mu/m_e$, $m_\tau/m_\mu$", HELD),
+    },
+    10: _lorentz(10, "1.17628", "", 10, "the web") | {
+        "form": (r"$\det=-1$: unimodular, Lorentzian $(9,1)$", FORM),
+        "Coxeter": (r"$\lambda_{10}=1.17628$: Lehmer's polynomial", COX)},
+    11: _lorentz(11, "1.23039", r"$\Phi_2$", 10),
+    12: _lorentz(12, "1.26123", r"$\Phi_3$", 10, "space-time") | {
+        "form": (r"$\det=-3$; $(11,1)$; the complement of $E_8$ $(3,1)$", FORM),
+        "lives here": (r"the screen: four null links, $(3,1)$; the lens: depth $y=k\ln\lambda_{12}$", _SO + "test_what_lives_at_e12"),
+        "constants": (r"$c$, $G$, $\alpha$, $\alpha_s$, $m_p/m_e$, $m_\mu/m_e$, $m_\tau/m_\mu$", HELD)},
+    13: _lorentz(13, "1.28064", r"$\Phi_2\Phi_8$", 8),
+    14: _lorentz(14, "1.29349", r"$\Phi_5$", 10),
+    15: _lorentz(15, "1.30227", r"$\Phi_2\Phi_3$", 12),
+    16: _lorentz(16, "1.30841", "", 16) | {
+        "Coxeter": (r"$\lambda_{16}=1.30841$, rising to $1.32472$, the root of $x^3=x+1$", COX),
+        "lives here": (r"eight null links with a step: 7 turns that square to $-1$ and anticommute",
+                       T + "test_paper.py::test_turns_available_0_1_0_3_0_1_0_7_CRY_1516_908")},
 }
 
 
@@ -500,6 +651,31 @@ def _table(rows: dict, label_width: str = "1.95cm", groups: tuple = (), ties: bo
     return out + [r"\end{tabular}"]
 
 
+def _series_table() -> list[str]:
+    widths = {"name": "2.5cm", "form": "4.6cm", "roots": "4.3cm", "Coxeter": "5.2cm", "numbers": "6.4cm",
+              "lives here": "5.8cm", "constants": "4.6cm"}
+    cols = [c[0] for c in SERIES_COLUMNS]
+    spec = ">{\\bfseries}p{1.0cm}|" + "|".join(f">{{\\raggedright\\arraybackslash}}p{{{widths[c]}}}" for c in cols)
+    out = [r"\begin{tabular}{" + spec + "}",
+           " & " + " & ".join(rf"\textbf{{{c[1]}}}\newline{{\scriptsize {c[2]}}}" for c in SERIES_COLUMNS) + r"\\ \hline\hline"]
+    for title, ns in SERIES_GROUPS:
+        out.append(rf"\multicolumn{{{len(cols) + 1}}}{{l}}{{\cellcolor{{band}}\small\itshape {title}}}\\ \hline")
+        for n in ns:
+            cells = []
+            for c in cols:
+                x = SERIES[n].get(c)
+                if x is None:
+                    cells.append(r"\cellcolor{open}{\color{src}$\cdot$}")
+                elif x[0] == NA:
+                    cells.append(r"{\color{src}---}\src{" + _tag(x[1]) + "}")
+                elif c == "name":
+                    cells.append(r"\textit{" + x[0] + "}")
+                else:
+                    cells.append(x[0] + r"\src{" + _tag(x[1]) + "}")
+            out.append(rf"$E_{{{n}}}$ & " + " & ".join(cells) + r"\\ \hline")
+    return out + [r"\end{tabular}"]
+
+
 def render() -> str:
     head = [r"\documentclass[9pt]{extarticle}", r"\usepackage[a3paper,landscape,margin=1.2cm]{geometry}",
             r"\usepackage{amsmath,amssymb,array,xcolor,colortbl}", r"\pagestyle{empty}",
@@ -507,6 +683,16 @@ def render() -> str:
             r"\renewcommand{\arraystretch}{1.55}\setlength{\tabcolsep}{4pt}",
             r"\newcommand{\src}[1]{\newline{\color{src}\scriptsize #1}}",
             r"\begin{document}"]
+    page0 = [r"\begin{center}{\LARGE\bfseries Holon theory: the E series}\\[4pt]",
+             r"{\small $E_n$, the first $n$ nodes of the T-shaped diagram (arms 1, 2, $n-4$): what each storey is, the numbers it brings, "
+             r"and where its cells sit on the other sheets}\end{center}",
+             r"\vspace{2pt}\noindent\small"] + _series_table() + [r"\vspace{6pt}", "",
+             r"\noindent\scriptsize $\Phi_d$ the cyclotomic polynomial of the $d$-th roots of unity: a clock of period $d$; $h$ the Coxeter "
+             r"number; $\lambda_n$ the Coxeter element's largest eigenvalue (a Salem number: one root outside the unit circle); "
+             r"$\delta=\theta+a_9$ the null vector of $E_9$; $u$ the projection's one number, $\theta$ its angle, $\varphi$ its rapidity. "
+             r"Numbers: the kind that first enters in the storey's clocks (the fields $\mathbb{Q}(\cos\frac{2\pi}{d})$ of its $\Phi_d$) "
+             r"or, at $E_9$, through the projection. Grey: nothing in the package yet. Under each entry the test that holds it.",
+             r"\newpage"]
     page1 = [r"\begin{center}{\LARGE\bfseries Holon theory: the cheat sheet}\\[4pt]",
              r"{\small concepts by layers: the holon (E8), the modem (E9 to E12) and four views of an observer}\end{center}",
              r"\vspace{2pt}\noindent\footnotesize\renewcommand{\arraystretch}{1.35}"] + _table(ROWS, groups=ROW_GROUPS) + [r"\vspace{6pt}", "",
@@ -526,4 +712,4 @@ def render() -> str:
              r"\vspace{2pt}\noindent\small"] + _table(CONSTANTS, "2.1cm", CONSTANT_GROUPS, ties=True) + [r"\vspace{6pt}", "",
              r"\noindent\scriptsize The column ties lists the concept rows of the first sheet that a constant links. Grey: nothing in the package yet. "
              r"Under each entry the test or function that holds it."]
-    return "\n".join(head + page1 + page2 + page3 + [r"\end{document}"]) + "\n"
+    return "\n".join(head + page0 + page1 + page2 + page3 + [r"\end{document}"]) + "\n"

@@ -157,3 +157,223 @@ def growth_rate(n: int) -> float:
         else:
             lo = mid
     return 1.0 / ((lo + hi) / 2.0)
+
+
+# ---- the series as one table, E0..E16 (run 2521) -------------------------------------------------------------------
+# Exact, in the Bourbaki numbering of physics.e8.en (E8's nodes 1..8, then the chain 8 - 9 - 10 - ... - n), which holds
+# for every n >= 0 (E1 = A1, E2 = A1 x A1, E3 = A2 x A1, E4 = A4, E5 = D5, ...). Index i of a vector is node i + 1.
+
+def _cartan_exact(n: int) -> list[list[int]]:
+    from physics.e8.en import cartan as en_cartan
+    return en_cartan(n) if n else []
+
+
+def det_exact(n: int) -> int:
+    """det of E_n's Cartan matrix, exact (Fractions); the empty E0 has det 1."""
+    mat = [[Fraction(x) for x in row] for row in _cartan_exact(n)]
+    d = Fraction(1)
+    for c in range(n):
+        p = next((r for r in range(c, n) if mat[r][c] != 0), None)
+        if p is None:
+            return 0
+        if p != c:
+            mat[c], mat[p] = mat[p], mat[c]
+            d = -d
+        d *= mat[c][c]
+        for r in range(c + 1, n):
+            f = mat[r][c] / mat[c][c]
+            for k in range(c, n):
+                mat[r][k] -= f * mat[c][k]
+    assert d.denominator == 1
+    return int(d)
+
+
+def inertia(n: int) -> tuple[int, int, int]:
+    """(positive, negative, zero) of E_n's form, by exact congruence over Fractions (Sylvester's law of inertia)."""
+    A = [[Fraction(x) for x in row] for row in _cartan_exact(n)]
+    pos = neg = 0
+    while A:
+        m = len(A)
+        i = next((k for k in range(m) if A[k][k] != 0), None)
+        if i is None:
+            pair = next(((k, j) for k in range(m) for j in range(m) if A[k][j] != 0), None)
+            if pair is None:
+                break
+            k, j = pair                                   # add row and column j to k: A_kk becomes 2 A_kj != 0
+            A[k] = [a + b for a, b in zip(A[k], A[j])]
+            for row in A:
+                row[k] += row[j]
+            i = k
+        piv = A[i][i]
+        pos, neg = pos + (piv > 0), neg + (piv < 0)
+        A = [[A[r][c] - A[r][i] * A[i][c] / piv for c in range(m) if c != i] for r in range(m) if r != i]
+    return pos, neg, n - pos - neg
+
+
+def kind_of_form(n: int) -> str:
+    p, q, z = inertia(n)
+    return "degenerate" if z else ("positive" if q == 0 else ("Lorentzian" if q == 1 else "indefinite"))
+
+
+def norm(n: int, v: tuple[int, ...]) -> int:
+    C = _cartan_exact(n)
+    return sum(v[i] * C[i][j] * v[j] for i in range(n) for j in range(n))
+
+
+def delta(n: int) -> tuple[int, ...]:
+    """delta = theta + a_9, the null vector E9 adds (n >= 9)."""
+    from physics.e8 import THETA
+    return tuple(THETA) + (1,) + (0,) * (n - 9)
+
+
+def in_fundamental_set(n: int, v: tuple[int, ...]) -> bool:
+    """Kac's fundamental set: v a nonzero vector of whole numbers >= 0 with connected support and <v, a_i> <= 0 for every
+    node i; its Weyl orbit holds the positive imaginary roots."""
+    C = _cartan_exact(n)
+    supp = [i for i in range(n) if v[i]]
+    if not supp or any(x < 0 for x in v):
+        return False
+    seen, stack = {supp[0]}, [supp[0]]
+    while stack:
+        i = stack.pop()
+        for j in supp:
+            if j not in seen and C[i][j]:
+                seen.add(j)
+                stack.append(j)
+    return len(seen) == len(supp) and all(sum(v[j] * C[j][i] for j in range(n)) <= 0 for i in range(n))
+
+
+def positive_real_roots(n: int, max_height: int) -> int:
+    """The number of positive real roots of E_n of height (sum of coefficients) at most max_height: the orbit of the
+    simple roots under the simple reflections, cut at that height."""
+    C = _cartan_exact(n)
+    simple = [tuple(int(i == k) for i in range(n)) for k in range(n)]
+    seen = set(simple)
+    frontier = list(simple)
+    while frontier:
+        new = []
+        for v in frontier:
+            for k in range(n):
+                p = sum(v[j] * C[j][k] for j in range(n))
+                w = tuple(x - p * int(i == k) for i, x in enumerate(v))
+                if all(x >= 0 for x in w) and any(w) and sum(w) <= max_height and w not in seen:
+                    seen.add(w)
+                    new.append(w)
+        frontier = new
+    return len(seen)
+
+
+def coxeter_exact(n: int):
+    """The product of the n simple reflections s_1 .. s_n (first applied on the right), a sympy integer matrix on simple-
+    root coordinates. On a tree all orders are conjugate, so its polynomial and order do not depend on the order."""
+    import sympy as sp
+    C = sp.Matrix(_cartan_exact(n)) if n else sp.zeros(0, 0)
+    T = sp.eye(n)
+    for i in range(n):
+        s = sp.eye(n)
+        s[i, :] = s[i, :] - C[i, :]
+        T = T * s
+    return T
+
+
+def coxeter_polynomial(n: int):
+    import sympy as sp
+    return coxeter_exact(n).charpoly(sp.Symbol("x"))
+
+
+def coxeter_order(n: int, cap: int = 60) -> int | None:
+    import sympy as sp
+    T = coxeter_exact(n)
+    M = sp.eye(n)
+    for k in range(1, cap + 1):
+        M = M * T
+        if M == sp.eye(n):
+            return k
+    return None
+
+
+def _factors(n: int):
+    import sympy as sp
+    x = sp.Symbol("x")
+    _, fl = sp.factor_list(coxeter_polynomial(n).as_expr(), x)
+    out = []
+    for f, m in fl:
+        f = sp.Poly(f, x)
+        d = next((d for d in range(1, 200) if sp.totient(d) == f.degree() and f == sp.Poly(sp.cyclotomic_poly(d, x), x)), None)
+        out.append((d, f, m))
+    return out
+
+
+def clocks(n: int) -> dict[int, int]:
+    """{d: multiplicity} of the cyclotomic factors Phi_d of the Coxeter polynomial: the storey's clocks."""
+    return {d: m for d, f, m in _factors(n) if d is not None}
+
+
+def salem_factor(n: int):
+    """The factor of the Coxeter polynomial that is not cyclotomic (from E10), or None."""
+    rest = [f for d, f, m in _factors(n) if d is None]
+    assert len(rest) <= 1
+    return rest[0] if rest else None
+
+
+def is_salem(f) -> bool:
+    """Reciprocal, irreducible, one root > 1, every other root on or inside the unit circle (digits of exact roots)."""
+    c = f.all_coeffs()
+    roots = [complex(r) for r in f.nroots(n=30)]
+    outside = [r for r in roots if abs(r) > 1 + 1e-12]
+    return (c == c[::-1] and f.is_irreducible and len(outside) == 1 and abs(outside[0].imag) < 1e-12
+            and outside[0].real > 1)
+
+
+def stretch_exact(n: int) -> float:
+    """lambda_n: the largest root of the Salem factor (n >= 10), from the exact polynomial."""
+    f = salem_factor(n)
+    assert f is not None
+    return max(complex(r).real for r in f.nroots(n=30) if abs(complex(r).imag) < 1e-20)
+
+
+def quadratic_subfields(h: int) -> set[int]:
+    """The quadratic subfields Q(sqrt q) of Q(zeta_h), as squarefree q: for each subgroup H of index 2 of (Z/h)^*, the
+    period eta = sum_{k in H} zeta^(m k) and its conjugate eta' satisfy x^2 - s x + p with s, p whole (reduced exactly
+    mod Phi_h); for the first m with s^2 - 4p != 0 (a period of a character of smaller conductor can vanish at m = 1),
+    q is the squarefree part of s^2 - 4p."""
+    import itertools
+    import math
+    import sympy as sp
+    x = sp.Symbol("x")
+    G = [k for k in range(1, h + 1) if math.gcd(k, h) == 1]
+    Phi = sp.Poly(sp.cyclotomic_poly(h, x), x)
+    out: set[int] = set()
+    for signs in itertools.product((1, -1), repeat=len(G)):
+        chi = dict(zip(G, signs))
+        if all(s == 1 for s in signs) or any(chi[a * b % h] != chi[a] * chi[b] for a in G for b in G):
+            continue
+        disc = 0
+        for m in range(1, h + 1):                      # the first period that is not 0 = its conjugate generates
+            eta = sp.Poly(sum(x ** (k * m % h) for k in G if chi[k] == 1), x)
+            eta2 = sp.Poly(sum(x ** (k * m % h) for k in G if chi[k] == -1), x)
+            s, p = (eta + eta2).rem(Phi), (eta * eta2).rem(Phi)
+            assert s.degree() <= 0 and p.degree() <= 0
+            disc = int(s.as_expr()) ** 2 - 4 * int(p.as_expr())
+            if disc:
+                break
+        sq = sp.factorint(abs(disc))
+        out.add((1 if disc > 0 else -1) * int(sp.prod(q for q, e in sq.items() if e % 2)))
+    return out
+
+
+def real_quadratics(n: int) -> set[int]:
+    """The real quadratic irrationals sqrt q (q > 1) inside the fields of E_n's clocks."""
+    return {q for d in clocks(n) if d > 2 for q in quadratic_subfields(d) if q > 1}
+
+
+def real_degree(n: int) -> int:
+    """The largest degree of Q(cos 2 pi/d) over E_n's clocks d: phi(d)/2 for d > 2, 1 for d = 1, 2."""
+    import sympy as sp
+    return max(1 if d <= 2 else int(sp.totient(d)) // 2 for d in clocks(n))
+
+
+def first_fraction(nmax: int = 9) -> int:
+    """The first storey whose clocks have a value cos(2 pi k/d) that is a fraction and not whole: the rational clocks
+    are d = 1, 2, 3, 4, 6, and of these only d = 3 (cos = -1/2) and d = 6 (cos = 1/2) give a fraction."""
+    return next(n for n in range(1, nmax + 1) if any(d in (3, 6) for d in clocks(n)))

@@ -1,0 +1,151 @@
+"""The E series from E0 to E16 in one table (run 2521): the form, the roots, the Coxeter element and the numbers each
+storey brings. Exact (integers, Fractions, sympy) except the stretch lambda_n, whose digits come from the exact
+polynomial."""
+from __future__ import annotations
+
+import sys
+from fractions import Fraction
+
+import sympy as sp
+
+from physics import e8
+from physics.e8 import series as S
+
+PLASTIC = max(r for r in sp.Poly(sp.Symbol("x") ** 3 - sp.Symbol("x") - 1).nroots() if r.is_real)
+
+
+def test_det_of_the_form_is_nine_minus_n_from_e3() -> None:
+    """det Cartan(E_n) = 9 - n for n = 3..16, exact; the empty E0 has det 1, E1 = A1 det 2 and E2 = A1 x A1 det 4, so
+    the line 9 - n starts at E3 = A2 x A1 (det 6), where the diagram becomes the T."""
+    assert [S.det_exact(n) for n in range(0, 3)] == [1, 2, 4]
+    assert [S.det_exact(n) for n in range(3, 17)] == [9 - n for n in range(3, 17)]
+
+
+def test_the_form_is_positive_then_degenerate_then_lorentzian() -> None:
+    """The inertia (positive, negative, zero) of E_n's whole form, by exact congruence over Fractions: positive definite
+    for n <= 8, (8, 0, 1) at E9 (one null direction, delta), (n - 1, 1, 0) from E10: one time. The complement of E8 has
+    signature (n - 9, 1) (spacetime.signature). With the dets: 1 (E0), 2, 4, then 9 - n."""
+    from physics import spacetime
+    assert [S.det_exact(n) for n in range(17)] == [1, 2, 4] + [9 - n for n in range(3, 17)]
+    assert [S.inertia(n) for n in range(1, 9)] == [(n, 0, 0) for n in range(1, 9)]
+    assert S.inertia(9) == (8, 0, 1)
+    assert [S.inertia(n) for n in range(10, 17)] == [(n - 1, 1, 0) for n in range(10, 17)]
+    assert [S.kind_of_form(n) for n in (8, 9, 10, 16)] == ["positive", "degenerate", "Lorentzian", "Lorentzian"]
+    assert all(spacetime.signature(n) == (n - 9, 1) for n in range(10, 17))
+
+
+def test_roots_finite_to_e8_then_infinite_and_imaginary() -> None:
+    """E0..E8 have 0, 2, 4, 8, 20, 40, 72, 126, 240 roots (e8.storey_roots) and a finite Weyl group; from E9 the Weyl
+    group is infinite and the positive real roots of height at most 60 already outnumber E8's 120; delta = theta + a_9 is
+    in Kac's fundamental set (support connected, <delta, a_i> <= 0) with norm 0 from E9 on, and 2 delta + a_10 with norm
+    -2 from E10 on: imaginary roots of both kinds. For n <= 8 the form is positive, so the fundamental set is empty."""
+    assert [len(e8.storey_roots(n)) for n in range(0, 9)] == [0, 2, 4, 8, 20, 40, 72, 126, 240]
+    assert S.positive_real_roots(8, 60) == 120
+    assert S.positive_real_roots(9, 60) > 120 and S.positive_real_roots(9, 60) < S.positive_real_roots(9, 90)
+    assert all(S.group_order(n) is None for n in range(9, 17))
+    for n in range(9, 17):
+        d = S.delta(n)
+        assert S.in_fundamental_set(n, d) and S.norm(n, d) == 0
+    for n in range(10, 17):
+        v = tuple(2 * x for x in S.delta(n))
+        v = tuple(x + (1 if i == 9 else 0) for i, x in enumerate(v))
+        assert S.in_fundamental_set(n, v) and S.norm(n, v) == -2
+    assert not S.in_fundamental_set(8, (2, 3, 4, 6, 5, 4, 3, 2))
+
+
+def test_the_coxeter_element_turns_then_shears_then_stretches() -> None:
+    """The product of the n reflections (exact integers): order 2, 2, 6, 5, 8, 12, 18, 30 on E1..E8 (the clocks; E8's 30
+    is the day); at E9 no finite order and the polynomial (x - 1)^2 Phi_2 Phi_3 Phi_5, a shear with the clocks 2, 3, 5,
+    whose degrees are the ranks of the modem's carriers (modem.modulation.rank); from E10 a Salem factor: one root
+    lambda_n > 1, reciprocal, every other root on or inside the unit circle. For n = 3..16 (not 1, 2)
+    (x - 1) P_n(x) = x^(n-2) (x^3 - x - 1) + x^3 + x^2 - 1, so lambda_n rises toward the root of x^3 = x + 1."""
+    from physics.modem import modulation
+    x = sp.Symbol("x")
+    assert [S.coxeter_order(n) for n in range(1, 9)] == [2, 2, 6, 5, 8, 12, 18, 30]
+    assert S.coxeter_order(9) is None
+    assert S.clocks(9) == {1: 2, 2: 1, 3: 1, 5: 1} and S.salem_factor(9) is None
+    assert [modulation.rank(d) for d in (2, 3, 5)] == [sp.totient(d) for d in (2, 3, 5)]
+    for n in range(1, 17):
+        p = S.coxeter_polynomial(n).as_expr()
+        assert (sp.expand((x - 1) * p - (x ** (n - 2) * (x ** 3 - x - 1) + x ** 3 + x ** 2 - 1)) == 0) == (n >= 3)
+    lams = [S.stretch_exact(n) for n in range(10, 17)]
+    assert all(1 < a < b < PLASTIC for a, b in zip(lams, lams[1:]))
+    for n in range(10, 17):
+        f = S.salem_factor(n)
+        assert f is not None and S.is_salem(f)
+    lehmer = x ** 10 + x ** 9 - x ** 7 - x ** 6 - x ** 5 - x ** 4 - x ** 3 + x + 1      # Lehmer, 1933
+    assert sp.expand(S.salem_factor(10).as_expr() - lehmer) == 0
+    assert [S.salem_factor(n).degree() for n in range(10, 17)] == [10, 10, 10, 8, 10, 12, 16]
+    assert [round(a, 5) for a in lams] == [1.17628, 1.23039, 1.26123, 1.28064, 1.29349, 1.30227, 1.30841]
+    assert all(abs(a - S.spectral(n)[0]) < 1e-9 for a, n in zip(lams, range(10, 17)))   # numpy, the other numbering
+    assert round(float(PLASTIC), 5) == 1.32472
+    assert [S.clocks(n) for n in range(10, 17)] == [{}, {2: 1}, {3: 1}, {2: 1, 8: 1}, {5: 1}, {2: 1, 3: 1}, {}]
+
+
+def test_the_clocks_bring_their_numbers() -> None:
+    """The quadratic fields inside each storey's clocks (the cyclotomic fields Q(zeta_d) of its Coxeter polynomial, by
+    Gauss periods reduced exactly mod Phi_d): E1, E2 whole numbers (the clock -1); E3 the first fraction and sqrt(-3)
+    (cos 2pi/3 = -1/2); E4 sqrt5 (Phi_5: 2 cos 2pi/5 = phi - 1); E5 sqrt2; E6 sqrt3; E7 a cubic (Q(cos pi/9) of degree
+    3, no new quadratic); E8 nothing new: Q(zeta_30) holds sqrt5, sqrt(-3), sqrt(-15) and not sqrt3; E9 its clocks 2, 3, 5:
+    nothing new."""
+    assert S.quadratic_subfields(30) == {5, -3, -15} and 3 not in S.quadratic_subfields(30)
+    assert [S.quadratic_subfields(d) for d in (3, 5, 8, 12, 18)] == [{-3}, {5}, {-1, 2, -2}, {-1, 3, -3}, {-3}]
+    real = {n: S.real_quadratics(n) for n in range(1, 10)}
+    assert real == {1: set(), 2: set(), 3: set(), 4: {5}, 5: {2}, 6: {3}, 7: set(), 8: {5}, 9: {5}}
+    assert [S.real_degree(n) for n in range(1, 10)] == [1, 1, 1, 2, 2, 2, 3, 4, 2]
+    assert S.first_fraction() == 3                                 # cos(2 pi/3) = -1/2, the first non-whole clock value
+    first = {}
+    for n in range(1, 10):
+        for q in real[n]:
+            first.setdefault(q, n)
+    assert first == {5: 4, 2: 5, 3: 6}
+
+
+def test_the_holon_counts_whole_numbers_and_fractions() -> None:
+    """On all 240 roots the holon's two sides (E_e, E_o) are whole numbers and u = (E_o - E_e)/(E_e + E_o) a fraction,
+    denominators 1, 3, 5, 19. Its clock, the tick's day of 30 (Phi_30), lies in Q(zeta_30), whose quadratic fields are
+    Q(sqrt5), Q(sqrt-3), Q(sqrt-15): sqrt5 is there, sqrt3 is not. The empty E0 has det 1 and one Weyl element."""
+    from physics.machine import reflect
+    from physics.modem import projection as P
+    dens = set()
+    for a in e8.ROOTS:
+        ev, od = reflect.sides(a)
+        assert isinstance(ev, int) and isinstance(od, int)
+        u = P.from_counts(ev, od).u
+        assert isinstance(u, Fraction)
+        dens.add(u.denominator)
+    assert dens == {1, 3, 5, 19}
+    assert S.clocks(8) == {30: 1} and S.quadratic_subfields(30) == {5, -3, -15}
+    assert e8.weyl_order(0) == 1 and S.det_exact(0) == 1
+
+
+def test_the_projection_brings_pi_and_logarithms() -> None:
+    """The projection reads u as an angle and a rapidity: light (u = 1) at theta = pi/2, the first number that is not
+    algebraic; the proton's u = 1/5 at phi = ln(3/2)/2, a logarithm (not algebraic); u = 0 at 0."""
+    from physics.modem import projection as P
+    assert P.theta_exact(Fraction(1)) == sp.pi / 2 and sp.pi.is_algebraic is False
+    phi = P.phi_exact(Fraction(1, 5))
+    assert sp.simplify(phi - sp.log(sp.Rational(3, 2)) / 2) == 0 and phi.is_algebraic is False
+    assert P.theta_exact(Fraction(0)) == 0 and P.phi_exact(Fraction(0)) == 0
+
+
+def test_what_lives_at_e12() -> None:
+    """E12: the screen, four null links spanning the complement of E8 with signature (3, 1); the lens, the observer's
+    depth y = k ln lambda_12 after k turns of E12's Coxeter element."""
+    import math
+    from physics import observer, spacetime
+    assert len(spacetime.null_links(12)) == 4 and spacetime.signature(12) == (3, 1)
+    lam = S.stretch_exact(12)
+    assert abs(observer.after_turns(7, 12).y - 7 * math.log(lam)) < 1e-9
+
+
+def main() -> int:
+    for k, t in list(globals().items()):
+        if k.startswith("test_"):
+            t()
+            print("ok", k, flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

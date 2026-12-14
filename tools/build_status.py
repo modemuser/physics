@@ -50,6 +50,30 @@ _BANNED_TEXT_CI_RE = re.compile(
 _BANNED_TEXT_CS_RE = re.compile(r"\bNOR\b")
 
 
+_SPINE_RE = re.compile(r"\bspines?\b", re.I)
+_ROPE_RE = re.compile(r"\bropes?\b", re.I)
+
+
+def _public_text(text: str) -> str:
+    def _spine(m: re.Match[str]) -> str:
+        w = m.group(0)
+        pl = "s" if w.lower().endswith("s") else ""
+        if w.isupper():
+            return "BOOK" + ("S" if pl else "")
+        return ("Book" if w[0].isupper() else "book") + pl
+
+    def _rope(m: re.Match[str]) -> str:
+        w = m.group(0)
+        pl = w.lower().endswith("s")
+        if w.isupper():
+            return "LINES OF WORK" if pl else "LINE OF WORK"
+        if w[0].isupper():
+            return "Lines of work" if pl else "Line of work"
+        return "lines of work" if pl else "line of work"
+
+    return _ROPE_RE.sub(_rope, _SPINE_RE.sub(_spine, text))
+
+
 def _has_banned_text(text: str) -> bool:
     return bool(_BANNED_TEXT_CI_RE.search(text) or _BANNED_TEXT_CS_RE.search(text))
 
@@ -57,11 +81,11 @@ def _has_banned_text(text: str) -> bool:
 def _safe_debt_title(r: dict) -> str:
     title = r.get("title") or ""
     if not _has_banned_text(title):
-        return title
+        return _public_text(title)
     for key in ("short", "rung"):
         cand = str(r.get(key) or "").strip()
         if cand and not _has_banned_text(cand):
-            return cand
+            return _public_text(cand)
     return ""
 
 
@@ -369,7 +393,7 @@ def build_open_problems_data(root: str) -> dict:
     sec_open_debts: dict[str, list[dict]] = collections.defaultdict(list)
     sec_est: dict[str, list[dict]] = collections.defaultdict(list)
 
-    open_debts_all_ropes = sum(
+    open_debts_all = sum(
         1 for r in latest.values() if r.get("status") == "open" and r.get("kind") == "debt"
     )
     open_debts_count = 0
@@ -408,7 +432,7 @@ def build_open_problems_data(root: str) -> dict:
                 sec = "no-section"
             sec_est[sec].append({
                 "id": d["id"],
-                "name": d.get("name") or "",
+                "name": _public_text(d.get("name") or ""),
                 "state": st,
                 "tier": d.get("tier"),
             })
@@ -434,7 +458,7 @@ def build_open_problems_data(root: str) -> dict:
         "proven": sum(1 for r in latest.values() if r.get("status") == "proven"),
         "computed": sum(1 for r in latest.values() if r.get("status") == "computed"),
         "open_debts_count": open_debts_count,
-        "open_debts_all_ropes": open_debts_all_ropes,
+        "open_debts_all": open_debts_all,
         "established_total": len(est),
         "established_filled": est_by_state["filled"],
         "established_part": est_by_state["part"],
@@ -510,7 +534,7 @@ def _tag_snapshot(root: str, tag: str) -> dict:
         for p in h.get("parts") or []:
             cited_in_spine.update(p.get("records") or [])
 
-    open_debts_all_ropes = sum(
+    open_debts_all = sum(
         1 for r in latest.values() if r.get("status") == "open" and r.get("kind") == "debt"
     )
     open_debts_count = sum(
@@ -587,7 +611,7 @@ def _tag_snapshot(root: str, tag: str) -> dict:
             "proven": sum(1 for r in latest.values() if r.get("status") == "proven"),
             "computed": sum(1 for r in latest.values() if r.get("status") == "computed"),
             "open_debts_count": open_debts_count,
-            "open_debts_all_ropes": open_debts_all_ropes,
+            "open_debts_all": open_debts_all,
             "established_total": est_total,
             "established_filled": est_filled,
             "established_part": est_part,
@@ -630,7 +654,7 @@ def make_snapshot(version: str, iaea: dict, nist: dict, pdg: dict, open_data: di
             "proven": open_data["proven"],
             "computed": open_data["computed"],
             "open_debts_count": open_data["open_debts_count"],
-            "open_debts_all_ropes": open_data["open_debts_all_ropes"],
+            "open_debts_all": open_data["open_debts_all"],
             "established_total": est_total,
             "established_filled": est_filled,
             "established_part": est_part,
@@ -1185,7 +1209,7 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
 <header class="hero">
   <h1>Status</h1>
   {status_subnav("Status overview")}
-  <p class="lead">Quantitative comparisons against measured tables (IAEA, NIST, PDG), per-release trends, and open problems by spine section.</p>
+  <p class="lead">Quantitative comparisons against measured tables (IAEA, NIST, PDG), per-release trends, and open problems by book section.</p>
   <p class="meta-line">Version <code>{html.escape(ver)}</code> · <a href="{SITE_BASE_URL}/status/"><code>{SITE_BASE_URL}/status/</code></a></p>
 </header>
 
@@ -1222,11 +1246,11 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
   <p class="meta-line">Computed from git <code>v*</code> tags and the current tree ({len(history)} point(s)). <a href="history.json">history.json</a></p>
 </section>
 
-<h2>Open problems by spine section</h2>
+<h2>Open problems by book section</h2>
 <section class="kpis">
-  <div class="kpi"><div class="label">Open debts, new map</div><div class="val">{open_data['open_debts_count']}</div><div class="sub">new map and spine ({open_data['open_debts_all_ropes']} across all ropes)</div></div>
+  <div class="kpi"><div class="label">Open debts, new map</div><div class="val">{open_data['open_debts_count']}</div><div class="sub">new map and book sections ({open_data['open_debts_all']} across all sections)</div></div>
   <div class="kpi"><div class="label">Established results not yet reached</div><div class="val">{open_data['established_unreached_count']}</div><div class="sub">of {open_data['established_total']} (hollow, undecided, not evaded, broken)</div></div>
-  <div class="kpi"><div class="label">Spine sections</div><div class="val">{len(open_data['sections'])}</div><div class="sub">sections with open debts or unreached targets</div></div>
+  <div class="kpi"><div class="label">Book sections</div><div class="val">{len(open_data['sections'])}</div><div class="sub">sections with open debts or unreached targets</div></div>
 </section>
 <p class="meta-line"><a href="open.json">open.json</a></p>
 {''.join(sec_blocks)}

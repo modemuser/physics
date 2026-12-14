@@ -114,6 +114,7 @@ SITE_FORB_CI_RE = re.compile(
     re.I,
 )
 SITE_FORB_CS_RE = re.compile(r"\bNOR\b")
+SITE_ROPE_RE = re.compile(r"\b(?:ropes?|spines?)\b", re.I)   # internal words: only the map and its history (one-map.html) may say them
 SITE_ARCHIVE_FILES = {
     "note.html", "letter.html", "article.html", "article-illustrated.html",
     "book.html", "questions.html", "how-it-was-made.html", "README.md",
@@ -327,6 +328,9 @@ def main():
             site_hits.append((rel, m.group(0)))
         for m in SITE_FORB_CS_RE.finditer(raw):
             site_hits.append((rel, m.group(0)))
+        if srel != "one-map.html":
+            for m in SITE_ROPE_RE.finditer(raw):
+                site_hits.append((rel, m.group(0)))
 
     print(f"Forbidden-word scan: {scanned} files scanned, {len(hits)} forbidden hits, {len(measured_hits)} measured-value hits in src/lean/Physics/, "
           f"{len(problems)} private-path problems")

@@ -59,9 +59,31 @@ def _map_tower(m):
     return "series"
 
 
+def _map_spine(m):
+    w = m.group(0)
+    pl = "s" if w.lower().endswith("s") else ""
+    if w.isupper():
+        return "BOOK" + ("S" if pl else "")
+    if w[0].isupper():
+        return "Book" + pl
+    return "book" + pl
+
+
+def _map_rope(m):
+    w = m.group(0)
+    pl = w.lower().endswith("s")
+    if w.isupper():
+        return "LINES OF WORK" if pl else "LINE OF WORK"
+    if w[0].isupper():
+        return "Lines of work" if pl else "Line of work"
+    return "lines of work" if pl else "line of work"
+
+
 PUBLIC_DROP_CI_RE = re.compile(r"\b(?:gates?|a\s+reading,\s*not\s+proven|not\s+shown|looks\s+like|not\s+derived)\b", re.I)
 PUBLIC_DROP_CS_RE = re.compile(r"\bNOR\b")
 PUBLIC_TOWER_RE = re.compile(r"\btower\b", re.I)
+PUBLIC_SPINE_RE = re.compile(r"\bspines?\b", re.I)
+PUBLIC_ROPE_RE = re.compile(r"\bropes?\b", re.I)
 HTML_STATUS_MEANING = {
     "proven": "a Lean theorem is cited; check that the theorem states what the title says, and read its limits below",
     "adopted": "an assumption taken on as part of the model",
@@ -353,7 +375,7 @@ class Pages:
         self.no_folder = []
 
     def public_words(self, text, track=True):
-        """Filter sentences with banned public-page phrases and map 'tower' -> 'series'."""
+        """Filter sentences with banned public-page phrases and map tower->series, spine->book, rope->line of work."""
         if not text:
             return ""
         parts = re.split(r"(?<=[.!?])\s+", str(text).strip())
@@ -365,7 +387,10 @@ class Pages:
                 if track:
                     self._page_dropped += 1
             else:
-                kept.append(PUBLIC_TOWER_RE.sub(_map_tower, s))
+                s = PUBLIC_TOWER_RE.sub(_map_tower, s)
+                s = PUBLIC_SPINE_RE.sub(_map_spine, s)
+                s = PUBLIC_ROPE_RE.sub(_map_rope, s)
+                kept.append(s)
         return " ".join(kept)
 
     # ---- small pieces -----------------------------------------------------------------------
@@ -747,7 +772,7 @@ class Pages:
                  f"{md_inline(status_meaning)}</dd>")
         if d.get("direction"):
             b.append(f"<dt>Direction</dt><dd>{html.escape(d['direction'])}: {html.escape(d['direction_meaning'])}</dd>")
-        b.append(f"<dt>Spine section</dt><dd>{self.section_html(d['section'])}</dd>")
+        b.append(f"<dt>Book section</dt><dd>{self.section_html(d['section'])}</dd>")
         if c.get("date"):
             b.append(f"<dt>Date</dt><dd>{html.escape(str(c['date']))}</dd>")
         if d["importance"]:
@@ -890,7 +915,7 @@ class Pages:
                 f"<a href='../book.html#{html.escape(h['key'])}'>{html.escape(self.public_words(h.get('short') or h['key']) or h['key'])}</a>"
                 for h in secs
             )
-            b.append(f"<dt>Spine section</dt><dd>{sec_links}</dd>")
+            b.append(f"<dt>Book section</dt><dd>{sec_links}</dd>")
         b.append(f"<dt>Record</dt><dd><a href='{self.blob}/registry/established.json'><code>registry/established.json</code></a></dd>")
         b.append("</dl>")
         for field, heading in (("statement", "Statement"), ("test", "Test"), ("source", "Source"), ("note", "Note")):
@@ -1014,7 +1039,7 @@ class Pages:
                 sec += f"; also [{gh_text(short)}]({self.pages_url}/book.html#{k})"
         else:
             sec = "no section yet" + (f": {gh_text(s['cluster'])}" if s.get("cluster") else "")
-        b.append(f"- **Spine section:** {sec}\n")
+        b.append(f"- **Book section:** {sec}\n")
         if c.get("date"):
             b.append(f"- **Date:** {gh_text(c['date'])}\n")
         if d["importance"]:
@@ -1186,7 +1211,7 @@ class Pages:
             "if(q){var k=q.toUpperCase(),t=m[k];if(t)location.replace(t+'.html');}"
             "})();</script>"
         )
-        idx_title = f"Claims — {_SC.SITE_TITLE}" if _SC is not None else "Claims: every record by spine section"
+        idx_title = f"Claims — {_SC.SITE_TITLE}" if _SC is not None else "Claims: every record by book section"
         with open(os.path.join(self.out, "index.html"), "w", encoding="utf-8") as f:
             f.write(self.page(idx_title, "all claims", "".join(b) + resolver))
 

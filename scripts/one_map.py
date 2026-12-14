@@ -47,11 +47,20 @@ class Blobs:
                 try: self.cache[sha] = json.loads(t)
                 except Exception: self.cache[sha] = None
         return self.cache[sha]
+_CF = None
+def public_subject(subj):
+    """a commit subject as the public page may show it: withheld when it holds a word the forbidden check refuses"""
+    global _CF
+    if _CF is None:
+        import importlib.util, os
+        spec = importlib.util.spec_from_file_location('cf', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools', 'check_forbidden.py'))
+        _CF = importlib.util.module_from_spec(spec); spec.loader.exec_module(_CF)
+    return '(subject withheld)' if _CF.FORB_CI_RE.search(subj) or _CF.FORB_CS_RE.search(subj) else subj
 def commits():
     out = []; cur = None
     for line in git('log', '--reverse', '--format=%x01%H|%cI|%s', '--raw', '--no-abbrev', '--no-renames', '--', *WATCH).splitlines():
         if line.startswith('\x01'):
-            h, when, subj = line[1:].split('|', 2); cur = {'h': h, 'when': when, 'subj': subj, 'ch': []}; out.append(cur)
+            h, when, subj = line[1:].split('|', 2); cur = {'h': h, 'when': when, 'subj': public_subject(subj), 'ch': []}; out.append(cur)
         elif line.startswith(':') and cur is not None:
             meta, path = line.split('\t', 1); f = meta.split()
             cur['ch'].append((path, f[3], f[4][0]))

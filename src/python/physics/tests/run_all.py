@@ -19,7 +19,7 @@ from collections import Counter
 from types import ModuleType
 from typing import Callable, cast
 
-from . import registry, test_alphabet, test_cheatsheet, test_config, test_labels, test_objects, test_observer, test_paper, test_pipeline, test_sides, test_textbook_labels, test_universe
+from . import registry, test_alphabet, test_cheatsheet, test_config, test_labels, test_layers_sheet, test_objects, test_observer, test_paper, test_pipeline, test_sides, test_storeys_below, test_textbook_labels, test_universe
 from .atoms import (test_atom, test_binding, test_coulomb_from_the_net, test_element_views, test_feynman_kac, test_field, test_hydrogen, test_manybody, test_outliers, test_recoil,
                     test_valence)
 from .e8 import test_icosian, test_series_overview
@@ -32,17 +32,17 @@ from .nuclei import test_census, test_chart, test_day_split, test_few_body, test
 from . import test_codata
 from .particles import test_higgs, test_kinematics as test_particle_kinematics, test_masses, test_measured, test_particles, test_vertices
 from .quantum import test_born, test_exchange, test_fermions, test_spin, test_thread
-from .spacetime import test_cosmology, test_cosmos, test_dictionary, test_durations, test_gravity, test_stretch, test_ways
-from .thermo import test_boltzmann, test_entropy, test_information, test_kinematics_stat, test_modem_information, test_temperature
+from .spacetime import test_cosmology, test_cosmos, test_dictionary, test_durations, test_gravity, test_higher, test_stretch, test_ways
+from .thermo import test_boltzmann, test_entropy, test_modem_information, test_information, test_kinematics_stat, test_temperature
 
 # the run order: the textbook view first (its labels are read by main), then the package's ladder, folder by folder
 MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("paper", test_paper), ("cheat sheet", test_cheatsheet), ("established", test_established), ("laws", test_laws), ("edge cases", test_edge_cases), ("views of the basics", test_views_of_the_basics),
     ("config", test_config), ("alphabet", test_alphabet), ("labels", test_labels), ("textbook labels", test_textbook_labels), ("objects", test_objects),
-    ("e8/icosian", test_icosian), ("e8/series overview", test_series_overview),
+    ("e8/icosian", test_icosian), ("e8/series overview", test_series_overview), ("storeys below", test_storeys_below), ("layers sheet", test_layers_sheet),
     ("machine/plate", test_plate), ("machine/loop", test_loop), ("machine/world", test_world), ("machine/reflect", test_reflect), ("machine/conservation", test_conservation), ("universe", test_universe),
-    ("modem", test_modem), ("modem/screen", test_screen), ("modem/four-frame window", test_four_frame_window), ("modem/places", test_places), ("modem/e12 tick", test_e12_tick), ("modem/light", test_light), ("modem/momentum", test_momentum), ("modem/momentum lens", test_momentum_lens), ("modem/recoil", test_recoil), ("modem/seesaw", test_seesaw), ("modem/families seesaw", test_families_seesaw), ("modem/views", test_views), ("modem/forces", test_forces), ("modem/action", test_action), ("pipeline", test_pipeline), ("observer", test_observer), ("sides", test_sides),
-    ("spacetime/cosmology", test_cosmology), ("spacetime/cosmos", test_cosmos), ("spacetime/dictionary", test_dictionary), ("spacetime/durations", test_durations), ("spacetime/gravity", test_gravity), ("spacetime/stretch", test_stretch), ("spacetime/ways", test_ways),
+    ("modem", test_modem), ("modem/screen", test_screen), ("modem/four-frame window", test_four_frame_window), ("modem/places", test_places), ("modem/e12 tick", test_e12_tick), ("modem/light", test_light), ("modem/momentum", test_momentum), ("modem/momentum lens", test_momentum_lens), ("modem/recoil", test_recoil), ("modem/seesaw", test_seesaw), ("modem/families seesaw", test_families_seesaw), ("modem/views", test_views), ("modem/forces", test_forces), ("pipeline", test_pipeline), ("observer", test_observer), ("sides", test_sides), ("modem/action", test_action),
+    ("spacetime/cosmology", test_cosmology), ("spacetime/cosmos", test_cosmos), ("spacetime/dictionary", test_dictionary), ("spacetime/durations", test_durations), ("spacetime/gravity", test_gravity), ("spacetime/higher", test_higher), ("spacetime/stretch", test_stretch), ("spacetime/ways", test_ways),
     ("particles", test_particles), ("particles/kinematics", test_particle_kinematics), ("particles/masses", test_masses), ("particles/vertices", test_vertices),
     ("particles/higgs", test_higgs), ("particles/measured", test_measured), ("codata", test_codata),
     ("quantum/born", test_born), ("quantum/spin", test_spin), ("quantum/exchange", test_exchange),

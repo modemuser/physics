@@ -208,6 +208,9 @@ def build_iaea_data() -> dict:
                 "record": pr.record if (pr is not None and pr.record) else "",
             })
 
+    rms_mev = math.sqrt(sum(d * d for d in abs_diffs) / len(abs_diffs)) if abs_diffs else 0.0
+    within_1pct = sum(1 for r in rel_errs if r <= 0.01)
+
     return {
         "chart": "iaea",
         "title": "IAEA nuclear ground-state bindings",
@@ -217,6 +220,9 @@ def build_iaea_data() -> dict:
         "median_rel_err": statistics.median(rel_errs) if rel_errs else 0.0,
         "mean_abs_err_MeV": statistics.mean(abs_diffs) if abs_diffs else 0.0,
         "median_abs_err_MeV": statistics.median(abs_diffs) if abs_diffs else 0.0,
+        "rms_MeV": rms_mev,
+        "within_1pct_count": within_1pct,
+        "within_1pct_frac": within_1pct / len(rel_errs) if rel_errs else 0.0,
         "settings": chart_settings,
         "bins": bins_out,
         "notable": notable,

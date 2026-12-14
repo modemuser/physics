@@ -85,6 +85,11 @@ def check_iaea(site_dir: str) -> None:
         rels.append(ad / meas)
     assert abs(data["median_rel_err"] - statistics.median(rels)) < 1e-12
     assert abs(data["mean_abs_err_MeV"] - statistics.mean(abs_diffs)) < 1e-12
+    rms_expected = math.sqrt(sum(d * d for d in abs_diffs) / len(abs_diffs))
+    w1_expected = sum(1 for r in rels if r <= 0.01)
+    assert abs(data["rms_MeV"] - rms_expected) < 1e-12
+    assert data["within_1pct_count"] == w1_expected
+    assert abs(data["within_1pct_frac"] - w1_expected / len(rels)) < 1e-12
 
     by_zn = {(p[0], p[1]): p for p in data["points"]}
     for z, n in ((2, 2), (26, 30), (82, 126), (92, 146)):
@@ -259,7 +264,7 @@ def check_titles(site_dir: str) -> None:
 def check_front_page(site_dir: str) -> None:
     idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
     putin_count = sum(1 for s in config.SETTINGS.values() if s.kind == "put in")
-    assert f"<div class=\"label\">Put in</div><div class=\"val\">{putin_count}</div>" in idx_txt, putin_count
+    assert f"{putin_count} put in" in idx_txt, putin_count
     assert "Put in / adopted" not in idx_txt
 
     latest: dict[str, dict] = {}
@@ -271,14 +276,68 @@ def check_front_page(site_dir: str) -> None:
                     latest[r["id"]] = r
     open_by_kind = collections.Counter(r.get("kind") for r in latest.values() if r.get("status") == "open")
     expected_sub = f"all sections: debts {open_by_kind['debt']}, questions {open_by_kind['question']}, leads {open_by_kind['lead']}"
-    assert "Open items (all sections)" in idx_txt
+    assert "open items" in idx_txt
     assert expected_sub in idx_txt, expected_sub
-    assert "doors-five" in idx_txt
+    for sec_id in ("id=\"reaches\"", "id=\"misses\"", "id=\"method\"", "id=\"counts\""):
+        assert sec_id in idx_txt, sec_id
     site_css = open(os.path.join(site_dir, "site.css"), encoding="utf-8").read()
-    assert ".doors-five" in site_css
+    assert ".cards" in site_css
     s_idx = open(os.path.join(site_dir, "s", "index.html"), encoding="utf-8").read()
     assert "<th>Title</th><th>Says</th>" in s_idx
     assert "<th>Open</th>" not in s_idx
+
+
+def check_homepage_cards(site_dir: str) -> None:
+    import build_site_pages as bsp
+    idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
+    data = bsp.build_homepage_data(ROOT, site_dir)
+    all_cards = (
+        data["reaches_measured"]
+        + data["reaches_lean"]
+        + data["reaches_established"]
+        + data["misses_pdg"]
+        + data["misses_established"]
+        + data["misses_missing"]
+    )
+    assert len(data["reaches_lean"]) >= 30
+    assert len(data["reaches_established"]) >= 30
+    assert len(data["misses_pdg"]) > 0 and len(data["misses_established"]) > 0 and len(data["misses_missing"]) > 0
+
+    pdg = json.load(open(os.path.join(ROOT, "sheets", "pdg.json"), encoding="utf-8"))
+    nist = json.load(open(os.path.join(site_dir, "status", "nist.json"), encoding="utf-8"))
+    iaea = json.load(open(os.path.join(site_dir, "status", "iaea.json"), encoding="utf-8"))
+    by_id = {c["id"]: c for c in all_cards}
+    for r in pdg["rows"]:
+        if (r["status"] in ("within error", "within 1%") and not r["off"]) or r["off"]:
+            c = by_id[f"PDG:{r['key']}"]
+            assert c["formula_latex"] == r["law"]
+    nist_c = by_id["NIST"]
+    assert f"{nist['median_rel_err'] * 100:.1f}%" in nist_c["metric_text"]
+    assert f"{nist['hf_within_5pct']} of {nist['hf_covered_count']}" in nist_c["metric_text"]
+    iaea_c = by_id["IAEA"]
+    assert f"{iaea['rms_MeV']:.3f} MeV" in iaea_c["metric_text"]
+    assert f"{iaea['within_1pct_count']} of {iaea['measured_count']}" in iaea_c["metric_text"]
+
+    line_counts: dict[str, int] = {}
+    for c in all_cards:
+        assert f"id='card-{c['id']}'" in idx_txt, c["id"]
+        assert c["code_doc"], c["id"]
+        assert c["proof_url"] and c["words_href"] and c["code_url"], c["id"]
+        m = re.fullmatch(r"https://github\.com/modemuser/physics/blob/main/([^#]+)#L(\d+)", c["proof_url"])
+        assert m, f"proof link missing file#Lline: {c['proof_url']}"
+        rel_p, ln = m.group(1), int(m.group(2))
+        full_p = os.path.join(ROOT, rel_p)
+        assert os.path.isfile(full_p), f"missing proof file: {rel_p}"
+        if full_p not in line_counts:
+            line_counts[full_p] = sum(1 for _ in open(full_p, encoding="utf-8", errors="replace"))
+        assert 1 <= ln <= line_counts[full_p], f"bad line {ln} in {rel_p}"
+
+        m_code = re.fullmatch(r"https://github\.com/modemuser/physics/(?:blob|tree)/main/([^#]+)(?:#L(\d+))?", c["code_url"])
+        assert m_code, f"bad code link: {c['code_url']}"
+        assert os.path.exists(os.path.join(ROOT, m_code.group(1))), f"missing code target: {m_code.group(1)}"
+
+        w_base = c["words_href"].split("#", 1)[0]
+        assert os.path.isfile(os.path.join(site_dir, w_base)), f"missing words target: {c['words_href']}"
 
 
 def check_claims_theme(site_dir: str) -> None:
@@ -342,6 +401,7 @@ def main() -> int:
     check_titles(site_dir)
     check_method(site_dir)
     check_front_page(site_dir)
+    check_homepage_cards(site_dir)
     check_claims_theme(site_dir)
     check_nav(site_dir)
     print("test_site_data: all site JSON data matches physics package and registry.")

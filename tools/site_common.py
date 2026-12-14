@@ -13,6 +13,10 @@ LEGACY_BASE_URL = "https://modemuser.github.io/physics"
 REPO_URL = "https://github.com/modemuser/physics"
 SITE_TITLE = "Generating the Effective Theories of Physics from Counts and Reflections"
 SITE_SUBTITLE = "From quarks to water: Einstein, Dirac, Schrödinger and Bell on one ladder"
+MATHJAX_HEAD = (
+    "<script>window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\\\(', '\\\\)']] } };</script>\n"
+    "<script id='MathJax-script' async src='https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js'></script>\n"
+)
 
 SITE_CSS = """\
 :root {
@@ -291,6 +295,112 @@ table.sheet .src {
   visibility: hidden;
   height: 0;
 }
+.home-lead {
+  font-size: 1.03rem;
+  line-height: 1.62;
+  max-width: 58rem;
+  margin: 0.7rem 0 0.9rem;
+}
+.quick-links {
+  font: 13px/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.65rem;
+  margin-top: 0.5rem;
+}
+.sec-note {
+  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  color: var(--muted);
+  margin: 0.25rem 0 0.9rem;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(21rem, 1fr));
+  gap: 0.9rem;
+  margin: 0.85rem 0 2rem;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.9rem 1.05rem;
+  min-width: 0;
+}
+.card-miss {
+  border-left: 3px solid var(--warn);
+}
+.card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.5rem;
+}
+.card-id {
+  font: 600 12px/1.2 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  color: var(--muted);
+}
+.card-claim {
+  font: 600 1rem/1.38 Georgia, "Iowan Old Style", "Times New Roman", serif;
+  margin: 0;
+}
+.card-formula {
+  font-size: 0.94rem;
+  overflow-x: auto;
+  max-width: 100%;
+  padding: 0.1rem 0;
+}
+.card-metric {
+  font: 600 13px/1.45 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  color: var(--fg);
+  margin: 0;
+}
+.card-doc {
+  font: 13px/1.48 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  color: var(--muted);
+  margin: 0;
+}
+.card-links {
+  margin-top: auto;
+  padding-top: 0.3rem;
+  border-top: 1px solid var(--line);
+  font: 12.5px/1.5 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.65rem;
+}
+.method-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 0.8rem;
+  margin: 0.85rem 0 1rem;
+}
+.method-item {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.75rem 0.95rem;
+  font: 14px/1.48 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  min-width: 0;
+}
+.method-item h3 {
+  font: 600 14px/1.3 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  margin: 0 0 0.3rem;
+}
+.method-item p { margin: 0; color: var(--muted); font-size: 13px; }
+.counts-foot {
+  margin-top: 2rem;
+  padding: 0.75rem 1rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: 13px/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  color: var(--muted);
+}
+.counts-foot strong { color: var(--fg); }
 footer.site-foot {
   margin-top: 2.5rem;
   padding-top: 0.9rem;

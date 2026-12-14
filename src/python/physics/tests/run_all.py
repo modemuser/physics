@@ -32,7 +32,7 @@ from .nuclei import test_census, test_chart, test_day_split, test_few_body, test
 from . import test_codata
 from .particles import test_higgs, test_kinematics as test_particle_kinematics, test_masses, test_measured, test_particles, test_vertices
 from .quantum import test_born, test_exchange, test_fermions, test_spin, test_thread
-from .spacetime import test_cosmology, test_dictionary, test_durations, test_gravity, test_stretch, test_ways
+from .spacetime import test_cosmology, test_cosmos, test_dictionary, test_durations, test_gravity, test_stretch, test_ways
 from .thermo import test_boltzmann, test_entropy, test_information, test_kinematics_stat, test_temperature
 
 # the run order: the textbook view first (its labels are read by main), then the package's ladder, folder by folder
@@ -42,7 +42,7 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("e8/icosian", test_icosian), ("e8/series overview", test_series_overview),
     ("machine/plate", test_plate), ("machine/loop", test_loop), ("machine/world", test_world), ("machine/reflect", test_reflect), ("machine/conservation", test_conservation), ("universe", test_universe),
     ("modem", test_modem), ("modem/screen", test_screen), ("modem/four-frame window", test_four_frame_window), ("modem/places", test_places), ("modem/e12 tick", test_e12_tick), ("modem/light", test_light), ("modem/momentum", test_momentum), ("modem/momentum lens", test_momentum_lens), ("modem/recoil", test_recoil), ("modem/seesaw", test_seesaw), ("modem/families seesaw", test_families_seesaw), ("modem/views", test_views), ("modem/forces", test_forces), ("pipeline", test_pipeline), ("observer", test_observer), ("sides", test_sides),
-    ("spacetime/cosmology", test_cosmology), ("spacetime/dictionary", test_dictionary), ("spacetime/durations", test_durations), ("spacetime/gravity", test_gravity), ("spacetime/stretch", test_stretch), ("spacetime/ways", test_ways),
+    ("spacetime/cosmology", test_cosmology), ("spacetime/cosmos", test_cosmos), ("spacetime/dictionary", test_dictionary), ("spacetime/durations", test_durations), ("spacetime/gravity", test_gravity), ("spacetime/stretch", test_stretch), ("spacetime/ways", test_ways),
     ("particles", test_particles), ("particles/kinematics", test_particle_kinematics), ("particles/masses", test_masses), ("particles/vertices", test_vertices),
     ("particles/higgs", test_higgs), ("particles/measured", test_measured), ("codata", test_codata),
     ("quantum/born", test_born), ("quantum/spin", test_spin), ("quantum/exchange", test_exchange),

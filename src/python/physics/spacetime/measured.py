@@ -36,3 +36,24 @@ def hubble() -> float:
     h, unit = value('H0')
     assert unit == 'km / (Mpc s)'
     return h * 1000 / MPC
+
+
+TABLE2 = os.path.join(os.path.dirname(DATA), 'planck2018_table2.csv')
+BEST = 'TT,TE,EE+lowE+lensing+BAO'
+
+
+@lru_cache(maxsize=None)
+def _table2() -> dict[tuple[str, str], tuple[float, float, float]]:
+    with open(TABLE2) as f:
+        return {(r['parameter'], r['data']): (float(r['value']), float(r['err_plus']), float(r['err_minus']))
+                for r in csv.DictReader(f)}
+
+
+def table2(parameter: str, data: str = BEST) -> tuple[float, float, float]:
+    """Planck 2018 VI, Table 2: (value, upper 68 per cent error, lower 68 per cent error) of a base-LCDM parameter
+    for one data combination (fetch_planck_table2.py; 27 parameters x 6 combinations)"""
+    return _table2()[(parameter, data)]
+
+
+def table2_data() -> list[str]:
+    return sorted({d for _, d in _table2()})

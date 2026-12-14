@@ -1,0 +1,163 @@
+parameter,latex,data,value,err_plus,err_minus
+omega_b,\Omega_{\mathrm{b}} h^2,TT+lowE,0.02212,0.00022,0.00022
+omega_b,\Omega_{\mathrm{b}} h^2,TE+lowE,0.02249,0.00025,0.00025
+omega_b,\Omega_{\mathrm{b}} h^2,EE+lowE,0.0240,0.0012,0.0012
+omega_b,\Omega_{\mathrm{b}} h^2,"TT,TE,EE+lowE",0.02236,0.00015,0.00015
+omega_b,\Omega_{\mathrm{b}} h^2,"TT,TE,EE+lowE+lensing",0.02237,0.00015,0.00015
+omega_b,\Omega_{\mathrm{b}} h^2,"TT,TE,EE+lowE+lensing+BAO",0.02242,0.00014,0.00014
+omega_c,\Omega_{\mathrm{c}} h^2,TT+lowE,0.1206,0.0021,0.0021
+omega_c,\Omega_{\mathrm{c}} h^2,TE+lowE,0.1177,0.0020,0.0020
+omega_c,\Omega_{\mathrm{c}} h^2,EE+lowE,0.1158,0.0046,0.0046
+omega_c,\Omega_{\mathrm{c}} h^2,"TT,TE,EE+lowE",0.1202,0.0014,0.0014
+omega_c,\Omega_{\mathrm{c}} h^2,"TT,TE,EE+lowE+lensing",0.1200,0.0012,0.0012
+omega_c,\Omega_{\mathrm{c}} h^2,"TT,TE,EE+lowE+lensing+BAO",0.11933,0.00091,0.00091
+100theta_MC,100\theta_{\mathrm{MC}},TT+lowE,1.04077,0.00047,0.00047
+100theta_MC,100\theta_{\mathrm{MC}},TE+lowE,1.04139,0.00049,0.00049
+100theta_MC,100\theta_{\mathrm{MC}},EE+lowE,1.03999,0.00089,0.00089
+100theta_MC,100\theta_{\mathrm{MC}},"TT,TE,EE+lowE",1.04090,0.00031,0.00031
+100theta_MC,100\theta_{\mathrm{MC}},"TT,TE,EE+lowE+lensing",1.04092,0.00031,0.00031
+100theta_MC,100\theta_{\mathrm{MC}},"TT,TE,EE+lowE+lensing+BAO",1.04101,0.00029,0.00029
+tau,\tau,TT+lowE,0.0522,0.0080,0.0080
+tau,\tau,TE+lowE,0.0496,0.0085,0.0085
+tau,\tau,EE+lowE,0.0527,0.0090,0.0090
+tau,\tau,"TT,TE,EE+lowE",0.0544,0.0070,0.0081
+tau,\tau,"TT,TE,EE+lowE+lensing",0.0544,0.0073,0.0073
+tau,\tau,"TT,TE,EE+lowE+lensing+BAO",0.0561,0.0071,0.0071
+ln10^10A_s,\ln(10^{10} A_\mathrm{s}),TT+lowE,3.040,0.016,0.016
+ln10^10A_s,\ln(10^{10} A_\mathrm{s}),TE+lowE,3.018,0.020,0.018
+ln10^10A_s,\ln(10^{10} A_\mathrm{s}),EE+lowE,3.052,0.022,0.022
+ln10^10A_s,\ln(10^{10} A_\mathrm{s}),"TT,TE,EE+lowE",3.045,0.016,0.016
+ln10^10A_s,\ln(10^{10} A_\mathrm{s}),"TT,TE,EE+lowE+lensing",3.044,0.014,0.014
+ln10^10A_s,\ln(10^{10} A_\mathrm{s}),"TT,TE,EE+lowE+lensing+BAO",3.047,0.014,0.014
+n_s,n_\mathrm{s},TT+lowE,0.9626,0.0057,0.0057
+n_s,n_\mathrm{s},TE+lowE,0.967,0.011,0.011
+n_s,n_\mathrm{s},EE+lowE,0.980,0.015,0.015
+n_s,n_\mathrm{s},"TT,TE,EE+lowE",0.9649,0.0044,0.0044
+n_s,n_\mathrm{s},"TT,TE,EE+lowE+lensing",0.9649,0.0042,0.0042
+n_s,n_\mathrm{s},"TT,TE,EE+lowE+lensing+BAO",0.9665,0.0038,0.0038
+H0,"H_0\,[{\rm km}\,{\rm s}^{-1}\,{\rm Mpc}^{-1}]",TT+lowE,66.88,0.92,0.92
+H0,"H_0\,[{\rm km}\,{\rm s}^{-1}\,{\rm Mpc}^{-1}]",TE+lowE,68.44,0.91,0.91
+H0,"H_0\,[{\rm km}\,{\rm s}^{-1}\,{\rm Mpc}^{-1}]",EE+lowE,69.9,2.7,2.7
+H0,"H_0\,[{\rm km}\,{\rm s}^{-1}\,{\rm Mpc}^{-1}]","TT,TE,EE+lowE",67.27,0.60,0.60
+H0,"H_0\,[{\rm km}\,{\rm s}^{-1}\,{\rm Mpc}^{-1}]","TT,TE,EE+lowE+lensing",67.36,0.54,0.54
+H0,"H_0\,[{\rm km}\,{\rm s}^{-1}\,{\rm Mpc}^{-1}]","TT,TE,EE+lowE+lensing+BAO",67.66,0.42,0.42
+Omega_Lambda,\Omega_\Lambda,TT+lowE,0.679,0.013,0.013
+Omega_Lambda,\Omega_\Lambda,TE+lowE,0.699,0.012,0.012
+Omega_Lambda,\Omega_\Lambda,EE+lowE,0.711,0.033,0.026
+Omega_Lambda,\Omega_\Lambda,"TT,TE,EE+lowE",0.6834,0.0084,0.0084
+Omega_Lambda,\Omega_\Lambda,"TT,TE,EE+lowE+lensing",0.6847,0.0073,0.0073
+Omega_Lambda,\Omega_\Lambda,"TT,TE,EE+lowE+lensing+BAO",0.6889,0.0056,0.0056
+Omega_m,\Omega_{\mathrm{m}},TT+lowE,0.321,0.013,0.013
+Omega_m,\Omega_{\mathrm{m}},TE+lowE,0.301,0.012,0.012
+Omega_m,\Omega_{\mathrm{m}},EE+lowE,0.289,0.026,0.033
+Omega_m,\Omega_{\mathrm{m}},"TT,TE,EE+lowE",0.3166,0.0084,0.0084
+Omega_m,\Omega_{\mathrm{m}},"TT,TE,EE+lowE+lensing",0.3153,0.0073,0.0073
+Omega_m,\Omega_{\mathrm{m}},"TT,TE,EE+lowE+lensing+BAO",0.3111,0.0056,0.0056
+omega_m,\Omega_{\mathrm{m}} h^2,TT+lowE,0.1434,0.0020,0.0020
+omega_m,\Omega_{\mathrm{m}} h^2,TE+lowE,0.1408,0.0019,0.0019
+omega_m,\Omega_{\mathrm{m}} h^2,EE+lowE,0.1404,0.0034,0.0039
+omega_m,\Omega_{\mathrm{m}} h^2,"TT,TE,EE+lowE",0.1432,0.0013,0.0013
+omega_m,\Omega_{\mathrm{m}} h^2,"TT,TE,EE+lowE+lensing",0.1430,0.0011,0.0011
+omega_m,\Omega_{\mathrm{m}} h^2,"TT,TE,EE+lowE+lensing+BAO",0.14240,0.00087,0.00087
+Omega_m_h3,\Omega_{\mathrm{m}} h^3,TT+lowE,0.09589,0.00046,0.00046
+Omega_m_h3,\Omega_{\mathrm{m}} h^3,TE+lowE,0.09635,0.00051,0.00051
+Omega_m_h3,\Omega_{\mathrm{m}} h^3,EE+lowE,0.0981,0.0016,0.0018
+Omega_m_h3,\Omega_{\mathrm{m}} h^3,"TT,TE,EE+lowE",0.09633,0.00029,0.00029
+Omega_m_h3,\Omega_{\mathrm{m}} h^3,"TT,TE,EE+lowE+lensing",0.09633,0.00030,0.00030
+Omega_m_h3,\Omega_{\mathrm{m}} h^3,"TT,TE,EE+lowE+lensing+BAO",0.09635,0.00030,0.00030
+sigma8,\sigma_8,TT+lowE,0.8118,0.0089,0.0089
+sigma8,\sigma_8,TE+lowE,0.793,0.011,0.011
+sigma8,\sigma_8,EE+lowE,0.796,0.018,0.018
+sigma8,\sigma_8,"TT,TE,EE+lowE",0.8120,0.0073,0.0073
+sigma8,\sigma_8,"TT,TE,EE+lowE+lensing",0.8111,0.0060,0.0060
+sigma8,\sigma_8,"TT,TE,EE+lowE+lensing+BAO",0.8102,0.0060,0.0060
+S8,S_8\equiv \sigma_8(\Omega_{\rm m}/0.3)^{0.5},TT+lowE,0.840,0.024,0.024
+S8,S_8\equiv \sigma_8(\Omega_{\rm m}/0.3)^{0.5},TE+lowE,0.794,0.024,0.024
+S8,S_8\equiv \sigma_8(\Omega_{\rm m}/0.3)^{0.5},EE+lowE,0.781,0.052,0.060
+S8,S_8\equiv \sigma_8(\Omega_{\rm m}/0.3)^{0.5},"TT,TE,EE+lowE",0.834,0.016,0.016
+S8,S_8\equiv \sigma_8(\Omega_{\rm m}/0.3)^{0.5},"TT,TE,EE+lowE+lensing",0.832,0.013,0.013
+S8,S_8\equiv \sigma_8(\Omega_{\rm m}/0.3)^{0.5},"TT,TE,EE+lowE+lensing+BAO",0.825,0.011,0.011
+sigma8_Om^0.25,\sigma_8 \Omega_{\mathrm{m}}^{0.25},TT+lowE,0.611,0.012,0.012
+sigma8_Om^0.25,\sigma_8 \Omega_{\mathrm{m}}^{0.25},TE+lowE,0.587,0.012,0.012
+sigma8_Om^0.25,\sigma_8 \Omega_{\mathrm{m}}^{0.25},EE+lowE,0.583,0.027,0.027
+sigma8_Om^0.25,\sigma_8 \Omega_{\mathrm{m}}^{0.25},"TT,TE,EE+lowE",0.6090,0.0081,0.0081
+sigma8_Om^0.25,\sigma_8 \Omega_{\mathrm{m}}^{0.25},"TT,TE,EE+lowE+lensing",0.6078,0.0064,0.0064
+sigma8_Om^0.25,\sigma_8 \Omega_{\mathrm{m}}^{0.25},"TT,TE,EE+lowE+lensing+BAO",0.6051,0.0058,0.0058
+z_re,z_{\mathrm{re}},TT+lowE,7.50,0.82,0.82
+z_re,z_{\mathrm{re}},TE+lowE,7.11,0.91,0.75
+z_re,z_{\mathrm{re}},EE+lowE,7.10,0.87,0.73
+z_re,z_{\mathrm{re}},"TT,TE,EE+lowE",7.68,0.79,0.79
+z_re,z_{\mathrm{re}},"TT,TE,EE+lowE+lensing",7.67,0.73,0.73
+z_re,z_{\mathrm{re}},"TT,TE,EE+lowE+lensing+BAO",7.82,0.71,0.71
+10^9A_s,10^9 A_{\mathrm{s}},TT+lowE,2.092,0.034,0.034
+10^9A_s,10^9 A_{\mathrm{s}},TE+lowE,2.045,0.041,0.041
+10^9A_s,10^9 A_{\mathrm{s}},EE+lowE,2.116,0.047,0.047
+10^9A_s,10^9 A_{\mathrm{s}},"TT,TE,EE+lowE",2.101,0.031,0.034
+10^9A_s,10^9 A_{\mathrm{s}},"TT,TE,EE+lowE+lensing",2.100,0.030,0.030
+10^9A_s,10^9 A_{\mathrm{s}},"TT,TE,EE+lowE+lensing+BAO",2.105,0.030,0.030
+10^9A_s_e^-2tau,10^9 A_{\mathrm{s}} e^{-2\tau},TT+lowE,1.884,0.014,0.014
+10^9A_s_e^-2tau,10^9 A_{\mathrm{s}} e^{-2\tau},TE+lowE,1.851,0.018,0.018
+10^9A_s_e^-2tau,10^9 A_{\mathrm{s}} e^{-2\tau},EE+lowE,1.904,0.024,0.024
+10^9A_s_e^-2tau,10^9 A_{\mathrm{s}} e^{-2\tau},"TT,TE,EE+lowE",1.884,0.012,0.012
+10^9A_s_e^-2tau,10^9 A_{\mathrm{s}} e^{-2\tau},"TT,TE,EE+lowE+lensing",1.883,0.011,0.011
+10^9A_s_e^-2tau,10^9 A_{\mathrm{s}} e^{-2\tau},"TT,TE,EE+lowE+lensing+BAO",1.881,0.010,0.010
+age_Gyr,"\mathrm{Age}\,[\mathrm{Gyr}]",TT+lowE,13.830,0.037,0.037
+age_Gyr,"\mathrm{Age}\,[\mathrm{Gyr}]",TE+lowE,13.761,0.038,0.038
+age_Gyr,"\mathrm{Age}\,[\mathrm{Gyr}]",EE+lowE,13.64,0.16,0.14
+age_Gyr,"\mathrm{Age}\,[\mathrm{Gyr}]","TT,TE,EE+lowE",13.800,0.024,0.024
+age_Gyr,"\mathrm{Age}\,[\mathrm{Gyr}]","TT,TE,EE+lowE+lensing",13.797,0.023,0.023
+age_Gyr,"\mathrm{Age}\,[\mathrm{Gyr}]","TT,TE,EE+lowE+lensing+BAO",13.787,0.020,0.020
+z_star,z_\ast,TT+lowE,1090.30,0.41,0.41
+z_star,z_\ast,TE+lowE,1089.57,0.42,0.42
+z_star,z_\ast,EE+lowE,1087.8,1.6,1.7
+z_star,z_\ast,"TT,TE,EE+lowE",1089.95,0.27,0.27
+z_star,z_\ast,"TT,TE,EE+lowE+lensing",1089.92,0.25,0.25
+z_star,z_\ast,"TT,TE,EE+lowE+lensing+BAO",1089.80,0.21,0.21
+r_star_Mpc,"r_\ast\,[\mathrm{Mpc}]",TT+lowE,144.46,0.48,0.48
+r_star_Mpc,"r_\ast\,[\mathrm{Mpc}]",TE+lowE,144.95,0.48,0.48
+r_star_Mpc,"r_\ast\,[\mathrm{Mpc}]",EE+lowE,144.29,0.64,0.64
+r_star_Mpc,"r_\ast\,[\mathrm{Mpc}]","TT,TE,EE+lowE",144.39,0.30,0.30
+r_star_Mpc,"r_\ast\,[\mathrm{Mpc}]","TT,TE,EE+lowE+lensing",144.43,0.26,0.26
+r_star_Mpc,"r_\ast\,[\mathrm{Mpc}]","TT,TE,EE+lowE+lensing+BAO",144.57,0.22,0.22
+100theta_star,100\theta_\ast,TT+lowE,1.04097,0.00046,0.00046
+100theta_star,100\theta_\ast,TE+lowE,1.04156,0.00049,0.00049
+100theta_star,100\theta_\ast,EE+lowE,1.04001,0.00086,0.00086
+100theta_star,100\theta_\ast,"TT,TE,EE+lowE",1.04109,0.00030,0.00030
+100theta_star,100\theta_\ast,"TT,TE,EE+lowE+lensing",1.04110,0.00031,0.00031
+100theta_star,100\theta_\ast,"TT,TE,EE+lowE+lensing+BAO",1.04119,0.00029,0.00029
+z_drag,z_{\mathrm{drag}},TT+lowE,1059.39,0.46,0.46
+z_drag,z_{\mathrm{drag}},TE+lowE,1060.03,0.54,0.54
+z_drag,z_{\mathrm{drag}},EE+lowE,1063.2,2.4,2.4
+z_drag,z_{\mathrm{drag}},"TT,TE,EE+lowE",1059.93,0.30,0.30
+z_drag,z_{\mathrm{drag}},"TT,TE,EE+lowE+lensing",1059.94,0.30,0.30
+z_drag,z_{\mathrm{drag}},"TT,TE,EE+lowE+lensing+BAO",1060.01,0.29,0.29
+r_drag_Mpc,"r_{\mathrm{drag}}\,[\mathrm{Mpc}]",TT+lowE,147.21,0.48,0.48
+r_drag_Mpc,"r_{\mathrm{drag}}\,[\mathrm{Mpc}]",TE+lowE,147.59,0.49,0.49
+r_drag_Mpc,"r_{\mathrm{drag}}\,[\mathrm{Mpc}]",EE+lowE,146.46,0.70,0.70
+r_drag_Mpc,"r_{\mathrm{drag}}\,[\mathrm{Mpc}]","TT,TE,EE+lowE",147.05,0.30,0.30
+r_drag_Mpc,"r_{\mathrm{drag}}\,[\mathrm{Mpc}]","TT,TE,EE+lowE+lensing",147.09,0.26,0.26
+r_drag_Mpc,"r_{\mathrm{drag}}\,[\mathrm{Mpc}]","TT,TE,EE+lowE+lensing+BAO",147.21,0.23,0.23
+k_D_per_Mpc,"k_{\mathrm{D}}\,[\mathrm{Mpc}^{-1}]",TT+lowE,0.14054,0.00052,0.00052
+k_D_per_Mpc,"k_{\mathrm{D}}\,[\mathrm{Mpc}^{-1}]",TE+lowE,0.14043,0.00057,0.00057
+k_D_per_Mpc,"k_{\mathrm{D}}\,[\mathrm{Mpc}^{-1}]",EE+lowE,0.1426,0.0012,0.0012
+k_D_per_Mpc,"k_{\mathrm{D}}\,[\mathrm{Mpc}^{-1}]","TT,TE,EE+lowE",0.14090,0.00032,0.00032
+k_D_per_Mpc,"k_{\mathrm{D}}\,[\mathrm{Mpc}^{-1}]","TT,TE,EE+lowE+lensing",0.14087,0.00030,0.00030
+k_D_per_Mpc,"k_{\mathrm{D}}\,[\mathrm{Mpc}^{-1}]","TT,TE,EE+lowE+lensing+BAO",0.14078,0.00028,0.00028
+z_eq,z_{\mathrm{eq}},TT+lowE,3411,48,48
+z_eq,z_{\mathrm{eq}},TE+lowE,3349,46,46
+z_eq,z_{\mathrm{eq}},EE+lowE,3340,81,92
+z_eq,z_{\mathrm{eq}},"TT,TE,EE+lowE",3407,31,31
+z_eq,z_{\mathrm{eq}},"TT,TE,EE+lowE+lensing",3402,26,26
+z_eq,z_{\mathrm{eq}},"TT,TE,EE+lowE+lensing+BAO",3387,21,21
+k_eq_per_Mpc,"k_{\mathrm{eq}}\,[\mathrm{Mpc}^{-1}]",TT+lowE,0.01041,0.00014,0.00014
+k_eq_per_Mpc,"k_{\mathrm{eq}}\,[\mathrm{Mpc}^{-1}]",TE+lowE,0.01022,0.00014,0.00014
+k_eq_per_Mpc,"k_{\mathrm{eq}}\,[\mathrm{Mpc}^{-1}]",EE+lowE,0.01019,0.00025,0.00028
+k_eq_per_Mpc,"k_{\mathrm{eq}}\,[\mathrm{Mpc}^{-1}]","TT,TE,EE+lowE",0.010398,0.000094,0.000094
+k_eq_per_Mpc,"k_{\mathrm{eq}}\,[\mathrm{Mpc}^{-1}]","TT,TE,EE+lowE+lensing",0.010384,0.000081,0.000081
+k_eq_per_Mpc,"k_{\mathrm{eq}}\,[\mathrm{Mpc}^{-1}]","TT,TE,EE+lowE+lensing+BAO",0.010339,0.000063,0.000063
+100theta_s_eq,"100\theta_{\rm{s,eq}}",TT+lowE,0.4483,0.0046,0.0046
+100theta_s_eq,"100\theta_{\rm{s,eq}}",TE+lowE,0.4547,0.0045,0.0045
+100theta_s_eq,"100\theta_{\rm{s,eq}}",EE+lowE,0.4562,0.0092,0.0092
+100theta_s_eq,"100\theta_{\rm{s,eq}}","TT,TE,EE+lowE",0.4490,0.0030,0.0030
+100theta_s_eq,"100\theta_{\rm{s,eq}}","TT,TE,EE+lowE+lensing",0.4494,0.0026,0.0026
+100theta_s_eq,"100\theta_{\rm{s,eq}}","TT,TE,EE+lowE+lensing+BAO",0.4509,0.0020,0.0020

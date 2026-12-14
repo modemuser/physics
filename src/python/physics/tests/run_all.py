@@ -31,7 +31,7 @@ from .molecules import test_hydrogen as test_hydrogen_molecule, test_water
 from .nuclei import test_census, test_chart, test_day_split, test_few_body, test_force, test_period_product, test_seesaws, test_slots, test_sweep
 from .particles import test_higgs, test_masses, test_particles, test_vertices
 from .quantum import test_born, test_exchange, test_fermions, test_spin, test_thread
-from .spacetime import test_dictionary, test_durations, test_stretch
+from .spacetime import test_dictionary, test_durations, test_stretch, test_ways
 from .thermo import test_boltzmann, test_information
 
 # the run order: the textbook view first (its labels are read by main), then the package's ladder, folder by folder
@@ -41,7 +41,7 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("e8/icosian", test_icosian),
     ("machine/plate", test_plate), ("machine/loop", test_loop), ("machine/world", test_world), ("machine/conservation", test_conservation), ("universe", test_universe),
     ("modem", test_modem), ("modem/screen", test_screen), ("modem/four-frame window", test_four_frame_window), ("modem/places", test_places), ("modem/e12 tick", test_e12_tick), ("pipeline", test_pipeline), ("observer", test_observer), ("sides", test_sides),
-    ("spacetime/dictionary", test_dictionary), ("spacetime/durations", test_durations), ("spacetime/stretch", test_stretch),
+    ("spacetime/dictionary", test_dictionary), ("spacetime/durations", test_durations), ("spacetime/stretch", test_stretch), ("spacetime/ways", test_ways),
     ("particles", test_particles), ("particles/masses", test_masses), ("particles/vertices", test_vertices),
     ("particles/higgs", test_higgs),
     ("quantum/born", test_born), ("quantum/spin", test_spin), ("quantum/exchange", test_exchange),

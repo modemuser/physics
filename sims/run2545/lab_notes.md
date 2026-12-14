@@ -56,7 +56,7 @@
 E16's eight links as the cube's corners (CRY-899): the octonion units e_v, v in F2^3, multiply as e_u e_v =
 +- e_(u XOR v); the seven quaternion sub-stages are the planes through the origin; the link they all share is c = 1.
 
-## Part 2: the rotated cube (Tom: hbar, G, k_B are compound; turn the cube and the links appear)
+## Part 2: the rotated cube (hbar, G, k_B are compound; turn the cube and the links appear)
 Found in exploration (scratchpad, before any test), then written as test 5; so no prediction was made in advance.
 - With c = 1 the links are length, mass, temperature and the constants are their diagonals:
   hbar = L M, G = L/M, k_B = M/Theta, roots e_i +- e_j of D3 (= A3). Gram ((2,0,1),(0,2,-1),(1,-1,2)): hbar and G are

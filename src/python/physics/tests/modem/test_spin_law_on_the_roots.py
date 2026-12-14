@@ -23,11 +23,13 @@ def test_one_spin_law_gives_the_ws_minus_twenty_one_quarters_and_its_matching() 
 
 
 def test_the_same_law_on_the_gluon_roots_gives_eleven() -> None:
-    """Sum over the gluon roots of T3c^2 = 3 (the adjoint's Casimir against the 3's 1/2): b0 = 11 - (2/3) n_f, what
-    strong_inverse_coupling uses."""
+    """Sum over the gluon roots of T3c^2 = 3 (the adjoint's Casimir against the 3's 1/2): b0 = 11 - (2/3) n_f, which
+    strong_inverse_coupling now takes from the roots."""
     assert SC.gauge_root_trace("gluon", SC.colour_t3) == 3
     assert [SC.strong_b0_from_roots(nf) for nf in (0, 5, 6)] == [11, Fraction(23, 3), 7]
     assert config.get("spin_screening_law") == (Fraction(1, 3), Fraction(1, 12))
+    import inspect
+    assert "11 *" not in inspect.getsource(SC.strong_inverse_coupling)
 
 
 def main() -> int:

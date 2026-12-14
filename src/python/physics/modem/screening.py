@@ -17,6 +17,7 @@ Nothing measured is held here: masses, alpha(0) and the hadrons' part are argume
 from __future__ import annotations
 
 import math
+from functools import lru_cache
 from typing import Iterable
 
 BORROWED_LAWS: tuple[str, ...] = ("spin_screening_law",)
@@ -151,17 +152,19 @@ def strong_inverse_coupling(energy: float, from_energy: float, inverse_alpha0: f
                             thresholds: Iterable[float], colours: int = 3, light: int = 3) -> float:
     """1/alpha_s at energy, run at one loop from 1/alpha_s(from_energy) = inverse_alpha0 (run 2392).
 
-    d(1/alpha_s)/d ln mu = b0/(2 pi), b0 = 11 N_c/3 - 2 n_f/3, with n_f the number of quark masses in thresholds below
+    d(1/alpha_s)/d ln mu = b0/(2 pi), b0 = 11 N_c/3 - 2 n_f/3 counted on E8's gluon roots (strong_b0_from_roots,
+    run 2539; colours must be E8's 3), with n_f the number of quark masses in thresholds below
     the scale (one step at each) plus the light quarks always on (light: u, d, s by default). On the modem ln mu is the Mercator distance, so 1/alpha_s is a straight line on it,
     bent at each quark's place. Masses are arguments: nothing measured is held here.
     """
+    assert colours == 3, "E8's colour roots are SU(3)'s"
     marks = sorted(set(thresholds))
     lo, hi = sorted((from_energy, energy))
     points = [lo] + [m for m in marks if lo < m < hi] + [hi]
     inv = 0.0
     for a, b in zip(points, points[1:]):
         nf = light + sum(1 for m in marks if m <= a)
-        b0 = 11 * colours / 3 - 2 * nf / 3
+        b0 = float(strong_b0_from_roots(nf))
         inv += b0 / (2 * math.pi) * math.log(b / a)
     return inverse_alpha0 + (inv if energy > from_energy else -inv)
 
@@ -249,6 +252,7 @@ def w_matching() -> "Fraction":
     return m * gauge_root_trace("W", photon_charge)
 
 
+@lru_cache(maxsize=None)
 def strong_b0_from_roots(n_f: int) -> "Fraction":
     """b0 = -(c(1) Tr_gluon T3c^2 + n_f x 2 Weyl x c(1/2) x 1/2): 11 - (2/3) n_f"""
     from fractions import Fraction

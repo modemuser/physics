@@ -1058,60 +1058,87 @@ def render_pdg_html(pdg: dict, root: str = ROOT) -> str:
     med_str = f"{med * 100:.3f}%" if med is not None else "—"
     line_cache: dict[str, dict[str, int]] = {}
 
-    row_trs = []
-    for r in rows:
+    import math
+
+    def _dev(r) -> float | None:
+        """the deviation that orders and draws a row: |relative error|, or the dex past a limit"""
+        if r.get("is_limit"):
+            return None
+        v = r.get("rel_err")
+        return abs(float(v)) if v is not None else None
+
+    def _bar(dev: float | None) -> str:
+        if dev is None:
+            return "<span class='devbar devbar-none'></span>"
+        lo, hi = -6.0, 0.0                                   # 1 ppm .. 100 per cent, log scale
+        x = (min(max(math.log10(max(dev, 1e-9)), lo), hi) - lo) / (hi - lo)
+        return f"<span class='devbar'><span style='width:{max(x, 0.02) * 100:.1f}%'></span></span>"
+
+    def _pred(r) -> str:
         unit = f" {html.escape(r['unit'])}" if r.get("unit") else ""
         pred_num = _fmt_pdg_num(float(r["predicted"]))
         if r.get("exact") and r["exact"] != pred_num:
-            pred_html = f"<code>{html.escape(str(r['exact']))}</code> ({html.escape(pred_num)}){unit}"
-        else:
-            pred_html = f"{html.escape(pred_num)}{unit}"
+            return f"<code>{html.escape(str(r['exact']))}</code> = {html.escape(pred_num)}{unit}"
+        return f"{html.escape(pred_num)}{unit}"
 
+    def _meas(r) -> str:
+        unit = f" {html.escape(r['unit'])}" if r.get("unit") else ""
         meas_str = _fmt_pdg_num(float(r["measured"]))
         if r.get("is_limit"):
-            val_html = f"&gt; {html.escape(meas_str)}{unit}"
-        elif r.get("error") is not None:
-            err_str = _fmt_pdg_num(float(r["error"]), sig=3)
-            val_html = f"{html.escape(meas_str)} ± {html.escape(err_str)}{unit}"
-        else:
-            val_html = f"{html.escape(meas_str)}{unit}"
-        pdg_ids = ", ".join(f"<code>{html.escape(pid)}</code>" for pid in (r.get("pdgid") or []))
-        val_cell = f"{val_html}<div class='meta-line'>{pdg_ids}</div>"
+            return f"&gt; {html.escape(meas_str)}{unit}"
+        if r.get("error") is not None:
+            return f"{html.escape(meas_str)} ± {html.escape(_fmt_pdg_num(float(r['error']), sig=3))}{unit}"
+        return f"{html.escape(meas_str)}{unit}"
 
+    def _dev_text(r) -> str:
         if r.get("is_limit"):
             miss = float(r.get("miss") or 0.0)
-            err_cell = f"{miss:.2f} dex below" if miss > 0 else f"{-miss:.2f} dex above"
-        else:
-            rel_val = r.get("rel_err")
-            pull_val = r.get("pull")
-            parts = []
-            if rel_val is not None:
-                pct = float(rel_val) * 100.0
-                parts.append(f"{pct:+.4f}%" if abs(pct) < 0.1 else f"{pct:+.2f}%")
-            if pull_val is not None:
-                pv = float(pull_val)
-                pull_str = f"{pv:+.2f}σ" if abs(pv) < 1000 else f"{pv:+.2e}σ"
-                parts.append(f"<span class='meta-line'>{html.escape(pull_str)}</span>")
-            err_cell = "<br>".join(parts) if parts else "—"
+            return f"{miss:.2f} dex below the limit" if miss > 0 else f"{-miss:.2f} dex past the limit"
+        parts = []
+        if r.get("rel_err") is not None:
+            pct = float(r["rel_err"]) * 100.0
+            parts.append(f"{pct:+.4f} %" if abs(pct) < 0.1 else f"{pct:+.2f} %")
+        if r.get("pull") is not None:
+            pv = float(r["pull"])
+            parts.append(f"{pv:+.2f} σ" if abs(pv) < 1000 else f"{pv:+.1e} σ")
+        return " · ".join(parts) or "—"
 
-        name_cell = html.escape(r["name"])
-        if r.get("off"):
-            reason = html.escape(r.get("off_reason") or "off")
-            name_cell += f"<div class='meta-line'><strong>Off:</strong> {reason}</div>"
+    groups = (("within error", "Within the measurement's error"), ("within 1%", "Within one per cent"),
+              ("within limit", "Within a measured limit"), ("off", "Off, kept on purpose"))
+    row_blocks = []
+    for status, heading in groups:
+        members = [r for r in rows if r.get("status") == status]
+        if not members:
+            continue
+        members.sort(key=lambda r: (_dev(r) is None, _dev(r) or 0.0))
+        items = []
+        for r in members:
+            pdg_ids = ", ".join(html.escape(pid) for pid in (r.get("pdgid") or []))
+            tests_html = " ".join(_test_link_html(root, t, line_cache) for t in (r.get("tests") or []))
+            off = ""
+            if r.get("off"):
+                off = f"<div class='pdg-off'><strong>Why off:</strong> {html.escape(r.get('off_reason') or 'off')}</div>"
+            items.append(
+                f"<article class='pdg-row{' pdg-row-off' if r.get('off') else ''}' id='pdg-{html.escape(r['key'])}'>"
+                f"<div class='pdg-head'><span class='pdg-name'>{html.escape(r['name'])}</span>"
+                f"{_pdg_status_badge(r['status'])}</div>"
+                f"<div class='pdg-nums'>"
+                f"<div><span class='lbl'>predicted</span>{_pred(r)}</div>"
+                f"<div><span class='lbl'>measured</span>{_meas(r)} <span class='meta-line'>{pdg_ids}</span></div>"
+                f"<div><span class='lbl'>deviation</span>{_bar(_dev(r))} {html.escape(_dev_text(r))}</div>"
+                f"</div>"
+                f"<div class='pdg-law'>\\({html.escape(r['law'])}\\)</div>"
+                f"{off}"
+                f"<div class='pdg-test'><span class='lbl'>test</span>{tests_html}</div>"
+                f"</article>")
+        row_blocks.append(f"<h3>{html.escape(heading)} ({len(members)})</h3><div class='pdg-rows'>{''.join(items)}</div>")
 
-        tests_html = "<br>".join(_test_link_html(root, t, line_cache) for t in (r.get("tests") or []))
-        tr_cls = " class='row-off'" if r.get("off") else ""
-        row_trs.append(
-            f"<tr{tr_cls}>"
-            f"<td>{name_cell}</td>"
-            f"<td>\\({html.escape(r['law'])}\\)</td>"
-            f"<td class='num'>{pred_html}</td>"
-            f"<td class='num'>{val_cell}</td>"
-            f"<td class='num'>{err_cell}</td>"
-            f"<td>{_pdg_status_badge(r['status'])}</td>"
-            f"<td>{tests_html}</td>"
-            f"</tr>"
-        )
+    overview = []
+    for r in sorted((r for r in rows if _dev(r) is not None), key=lambda r: _dev(r)):
+        overview.append(
+            f"<a class='ov-row ov-{html.escape(r['status'].replace(' ', '-').replace('%', 'pc'))}' href='#pdg-{html.escape(r['key'])}'>"
+            f"<span class='ov-name'>{html.escape(r['name'])}</span>{_bar(_dev(r))}"
+            f"<span class='ov-val'>{html.escape(_dev_text(r).split(' · ')[0])}</span></a>")
 
     missing_trs = "".join(
         f"<tr><td><code>{html.escape(m['pdgid'])}</code></td>"
@@ -1152,13 +1179,35 @@ def render_pdg_html(pdg: dict, root: str = ROOT) -> str:
   <div class="kpi"><div class="label">Median relative error</div><div class="val">{med_str}</div><div class="sub">over rows not off</div></div>
 </section>
 
+<style>
+.devbar{{display:inline-block;width:7rem;height:.55rem;border-radius:3px;background:var(--line,#3334);vertical-align:middle;margin-right:.4rem;overflow:hidden}}
+.devbar>span{{display:block;height:100%;background:var(--accent,#d9a441)}}
+.devbar-none{{opacity:.3}}
+.ov{{display:grid;gap:.15rem;margin:.6rem 0 1.4rem}}
+.ov-row{{display:grid;grid-template-columns:minmax(10rem,1fr) 7.5rem 7rem;align-items:center;gap:.6rem;padding:.2rem .4rem;border-radius:4px;text-decoration:none;color:inherit;font-size:.92rem}}
+.ov-row:hover{{background:var(--line,#3332)}}
+.ov-off .devbar>span{{background:#c0563f}}
+.ov-val{{font-variant-numeric:tabular-nums;text-align:right}}
+.pdg-rows{{display:grid;gap:.8rem;margin-bottom:1.6rem}}
+.pdg-row{{border:1px solid var(--line,#3334);border-radius:8px;padding:.8rem 1rem}}
+.pdg-row-off{{border-left:4px solid #c0563f}}
+.pdg-head{{display:flex;justify-content:space-between;gap:1rem;align-items:baseline}}
+.pdg-name{{font-weight:600}}
+.pdg-nums{{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.4rem 1.2rem;margin:.5rem 0;font-variant-numeric:tabular-nums}}
+.pdg-row .lbl{{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;opacity:.65}}
+.pdg-law{{overflow-x:auto;padding:.2rem 0;opacity:.9}}
+.pdg-off{{font-size:.9rem;margin:.3rem 0}}
+.pdg-test{{font-size:.85rem}}
+.pdg-test .lbl{{display:inline;margin-right:.5rem}}
+@media (max-width:600px){{.ov-row{{grid-template-columns:1fr 5rem;}} .ov-row .ov-val{{grid-column:1/3;text-align:left;opacity:.7}}}}
+</style>
+
+<h2>At a glance</h2>
+<p class="meta-line">Every comparison with a relative deviation, smallest first; the bar is on a log scale from one part in a million to 100 per cent. Click a row for its law, values and test.</p>
+<div class="ov">{''.join(overview)}</div>
+
 <h2>Comparisons</h2>
-<div class="sheet-scroll">
-<table class="data" id="pdg-rows">
-  <thead><tr><th>Name</th><th>Law</th><th class="num">Predicted</th><th class="num">PDG value</th><th class="num">Pull / rel. error</th><th>Status</th><th>Test(s)</th></tr></thead>
-  <tbody>{''.join(row_trs)}</tbody>
-</table>
-</div>
+<div id="pdg-rows">{''.join(row_blocks)}</div>
 
 <h2>Not yet predicted ({len(missing)})</h2>
 <table class="data" id="pdg-missing">

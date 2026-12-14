@@ -1,0 +1,120 @@
+"""The atom: binding is emission (run 2454). A proton and an electron are roots (nuclei.seesaws); hydrogen is their
+sum when their slots share one index (CRY-NEW-212). Laws are tests."""
+from __future__ import annotations
+
+import sys
+from collections import Counter
+
+from physics.e8 import Root
+from physics.machine import reflect as F
+from physics.nuclei import seesaws as S
+
+SLOTS = S.all_slots()
+PAIRS = [(k, l) for k in SLOTS for l in SLOTS if len(k & l) == 1]
+
+
+def energy(a) -> int:
+    return sum(F.sides(Root(a)))
+
+
+def test_hydrogen_weighs_less_than_its_parts() -> None:
+    """For every proton and electron whose slots share one index, the sum p + e is a root (hydrogen) and
+    E(H) < E(p) + E(e): the binding B = E(p) + E(e) - E(H) is positive."""
+    seen = Counter()
+    for k, l in PAIRS:
+        p, e = S.proton(k), S.electron(l)
+        h = Root(tuple(x + y for x, y in zip(p, e)))
+        B = energy(p) + energy(e) - energy(h)
+        assert B > 0, (k, l, energy(p), energy(e), energy(h))
+        seen[(energy(p), energy(e), energy(h))] += 1
+    assert seen == Counter({(15, 15, 12): 60})
+
+
+def test_owed_a_fusion_sends_no_light() -> None:
+    """Owed (binding is emission). Sent to one point under the 'fuse' meeting, a proton and an electron whose sum is a
+    root merge into one place holding hydrogen; no light leaves, so the binding B goes nowhere: the place's energy
+    before is E(p) + E(e), after E(H)."""
+    from physics.machine import world
+    from physics.modem import places as PL
+    fused = lost = 0
+    for k, l in PAIRS:
+        m = PL.Places(world.World(meeting="fuse"))
+        m.add([S.proton(k)], tag="p")
+        m.add([S.electron(l)], tag="e")
+        m.step(1)
+        if len(m.live) == 1:
+            fused += 1
+            p, e = S.proton(k), S.electron(l)
+            h = Root(tuple(x + y for x, y in zip(p, e)))
+            lost += energy(p) + energy(e) - energy(h)
+    assert fused == 12 and lost > 0
+
+
+def test_light_in_opposite_pairs_cannot_carry_the_binding() -> None:
+    """Holds: a pair a, -a carries 2 E(a), one of 12, 24, 28, 30, 38, 40, 60; no sum of these is 18. So hydrogen cannot
+    form with p + e kept as its root and the binding sent off as pairs: the light must take part of the root."""
+    from physics.e8 import ROOTS
+    pair = sorted({2 * energy(a) for a in ROOTS})
+    assert pair == [12, 24, 28, 30, 38, 40, 60]
+    reach = {0}
+    for _ in range(3):
+        reach |= {r + q for r in reach for q in pair if r + q <= 18}
+    assert 18 not in reach
+
+
+def test_p_plus_e_to_hydrogen_and_one_light() -> None:
+    """The textbook shape p + e -> H + light, in the holon: for each of the 60 pairs, the roots c (the light) with
+    p + e - c a root (the hydrogen) and E(p) + E(e) = E(p + e - c) + E(c). Counted by what the light and the hydrogen are."""
+    from physics import particles as P
+    from physics.e8 import INDEX, ROOTS
+    ways = Counter()
+    per_pair = Counter()
+    for k, l in PAIRS:
+        p, e = S.proton(k), S.electron(l)
+        s = tuple(x + y for x, y in zip(p, e))
+        n = 0
+        for c in ROOTS:
+            h = tuple(x - y for x, y in zip(s, c))
+            if h in INDEX and energy(h) + energy(c) == energy(p) + energy(e):
+                ways[(P.particle(Root(c)).name, energy(c), P.particle(Root(h)).name, energy(h))] += 1
+                n += 1
+        per_pair[n] += 1
+    assert per_pair == Counter({12: 60})
+    assert ways == Counter({("L", 15, "Lbar", 15): 360, ("Lbar", 15, "L", 15): 360})   # a re-split, never a capture
+
+
+def test_hydrogen_cannot_form_as_one_root_by_sending_off_two_lights() -> None:
+    """Holds: p + e -> H + two lights, H a ring root (E = 12), the lights c1, c2 roots with c1 + c2 = p + e - H and
+    E(c1) + E(c2) = 18: in none of the 60 pairs. With the one-light and the pair tests: the 18 lost by summing p and e
+    into one root cannot leave as light in whole chronons (up to two). The atom is not one root: it is two holons held
+    together (things sheet, atom x holons)."""
+    from physics import particles as P
+    from physics.e8 import INDEX, ROOTS
+    rings = [h for h in ROOTS if P.particle(Root(h)).name == "ring"]
+    ways, per_pair = Counter(), Counter()
+    for k, l in PAIRS:
+        p, e = S.proton(k), S.electron(l)
+        s = tuple(x + y for x, y in zip(p, e))
+        n = 0
+        for h in rings:
+            rest = tuple(x - y for x, y in zip(s, h))
+            for c1 in ROOTS:
+                c2 = tuple(x - y for x, y in zip(rest, c1))
+                if c2 in INDEX and c1 < c2 and energy(c1) + energy(c2) == 18:
+                    n1, n2 = sorted((P.particle(Root(c1)).name, P.particle(Root(c2)).name))
+                    ways[(n1, n2, tuple(sorted((energy(c1), energy(c2)))))] += 1
+                    n += 1
+        per_pair[n] += 1
+    assert per_pair == Counter({0: 60}) and not ways
+
+
+def main() -> int:
+    for k, t in list(globals().items()):
+        if k.startswith("test_"):
+            t()
+            print("ok", k, flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

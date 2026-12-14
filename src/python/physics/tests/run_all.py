@@ -20,7 +20,7 @@ from types import ModuleType
 from typing import Callable, cast
 
 from . import registry, test_cheatsheet, test_config, test_labels, test_objects, test_observer, test_paper, test_pipeline, test_sides, test_textbook_labels, test_universe
-from .atoms import (test_atom, test_feynman_kac, test_field, test_hydrogen, test_manybody, test_outliers, test_recoil,
+from .atoms import (test_atom, test_binding, test_feynman_kac, test_field, test_hydrogen, test_manybody, test_outliers, test_recoil,
                     test_valence)
 from .e8 import test_icosian
 from .laws import test_edge_cases, test_established, test_laws
@@ -50,7 +50,7 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("nuclei/seesaws", test_seesaws), ("nuclei/slots", test_slots), ("nuclei/day_split", test_day_split),
     ("nuclei/force", test_force), ("nuclei/census", test_census), ("nuclei/few_body", test_few_body),
     ("nuclei/sweep", test_sweep), ("nuclei/chart", test_chart), ("nuclei/period product", test_period_product),
-    ("atoms", test_atom), ("atoms/hydrogen", test_hydrogen), ("atoms/recoil", test_recoil),
+    ("atoms", test_atom), ("atoms/binding", test_binding), ("atoms/hydrogen", test_hydrogen), ("atoms/recoil", test_recoil),
     ("atoms/valence", test_valence), ("atoms/outliers", test_outliers), ("atoms/feynman_kac", test_feynman_kac),
     ("atoms/manybody", test_manybody), ("atoms/field", test_field),
     ("molecules/hydrogen", test_hydrogen_molecule), ("molecules/water", test_water),

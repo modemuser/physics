@@ -108,7 +108,7 @@ THANKS_SENTENCE_RE = re.compile(
 MEASURED_RE = re.compile(r"\b(?:CODATA|PDG|GeV|MeV|keV|eV_measured|sin2thetaW_exp)\b")
 
 # Site-only scan: generated site pages under site/ must not carry old-map words or the four banned phrases.
-# Verbatim historical archives (frozen papers, README, maps, and raw record pages under claims/) are skipped here.
+# Verbatim historical archives (frozen papers, README, maps) are skipped here; claims/ is scanned.
 SITE_FORB_CI_RE = re.compile(
     r"\b(?:tower|gates?|a\s+reading,\s*not\s+proven|not\s+shown|looks\s+like|not\s+derived)\b",
     re.I,
@@ -305,12 +305,12 @@ def main():
             continue
         srel = site_key(rel)
         fp = os.path.join(ROOT, rel)
-        if srel in SITE_ARCHIVE_FILES or srel.startswith("claims/"):
+        if srel in SITE_ARCHIVE_FILES:
             # skipped, but counted and named, so what the exemption hides stays in plain sight
             raw = open(fp, encoding="utf-8", errors="replace").read()
             n = len(SITE_FORB_CI_RE.findall(raw)) + len(SITE_FORB_CS_RE.findall(raw))
             if n:
-                site_skipped_hits[srel.split("/", 1)[0] + "/" if srel.startswith("claims/") else srel] += n
+                site_skipped_hits[srel] += n
             continue
         site_scanned += 1
         raw = open(fp, encoding="utf-8", errors="replace").read()

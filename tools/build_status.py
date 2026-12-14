@@ -251,16 +251,28 @@ def build_nist_data(root: str, include_hf: bool = True) -> dict:
 
     hydrogen_shells = []
     alpha = float(config.get("alpha_em"))
-    b1_meas = AM.binding("H I", 1)
+    lim = AM.limit("H I").x
+    dirac_jhalf_levels = (
+        (1, "1s", "2S", "1/2"),
+        (2, "2p", "2P*", "1/2"),
+        (3, "3p", "2P*", "1/2"),
+        (4, "4p", "2P*", "1/2"),
+        (5, "5p", "2P*", "1/2"),
+        (6, "6p", "2P*", "1/2"),
+    )
+    b1_meas = lim - AM.level("H I", "1s", "1/2").x
     b1_lens = lens.seen_binding(1.0, math.atanh(lens.level_speed(1, 0.5, alpha)))
-    for n in range(1, 7):
-        bn = AM.binding("H I", n)
-        bn_lens = lens.seen_binding(1.0, math.atanh(lens.level_speed(n, n - 0.5, alpha)))
+    for n, cfg, term, j_str in dirac_jhalf_levels:
+        bn = lim - AM.level("H I", cfg, j_str).x
+        bn_lens = lens.seen_binding(1.0, math.atanh(lens.level_speed(n, 0.5, alpha)))
         package_ratio = bn_lens / b1_lens
-        meas_ratio = bn.x / b1_meas.x
+        meas_ratio = bn / b1_meas
         hydrogen_shells.append({
             "n": n,
-            "measured_cm1": bn.x,
+            "config": cfg,
+            "term": term,
+            "J": j_str,
+            "measured_cm1": bn,
             "ratio_to_B1": meas_ratio,
             "package_ratio": package_ratio,
             "rel_err": abs(package_ratio - meas_ratio) / meas_ratio,
@@ -671,7 +683,9 @@ def render_nist_html(nist: dict) -> str:
     sheet_link = " · <a href='../sheets/nist.html'>Periodic sheet</a>" if nist["has_nist_sheet"] else ""
 
     h_rows = "".join(
-        f"<tr><td class='num'>{r['n']}</td><td class='num'>{r['measured_cm1']:.4f}</td>"
+        f"<tr><td class='num'>{r['n']}</td>"
+        f"<td><code>{html.escape(r['config'])}</code> {html.escape(r['term'])}<sub>{html.escape(r['J'])}</sub></td>"
+        f"<td class='num'>{r['measured_cm1']:.4f}</td>"
         f"<td class='num'>{r['ratio_to_B1']:.7f}</td><td class='num'>{r['package_ratio']:.7f}</td>"
         f"<td class='num'>{r['rel_err'] * 100:.4f}%</td></tr>"
         for r in nist["hydrogen_shells"]
@@ -708,9 +722,9 @@ def render_nist_html(nist: dict) -> str:
   <div class="tooltip" id="nistTip">Hover over an element bar to inspect Z, NIST ionization energy, Hartree–Fock value, and configuration match.</div>
 </section>
 
-<h2>Hydrogen shell ratios (NIST H I)</h2>
+<h2>Hydrogen Dirac levels (NIST H I, j = 1/2 vs lens)</h2>
 <table class="data">
-  <thead><tr><th class="num">n</th><th class="num">B<sub>n</sub> (cm<sup>−1</sup>)</th><th class="num">B<sub>n</sub>/B<sub>1</sub> (NIST)</th><th class="num">Package (lens)</th><th class="num">Rel. error</th></tr></thead>
+  <thead><tr><th class="num">n</th><th>Level (NIST)</th><th class="num">B<sub>n</sub> (cm<sup>−1</sup>)</th><th class="num">B<sub>n</sub>/B<sub>1</sub> (NIST, j = 1/2)</th><th class="num">Package (Dirac lens, j = 1/2)</th><th class="num">Rel. error</th></tr></thead>
   <tbody>{h_rows}</tbody>
 </table>
 

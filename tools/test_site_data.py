@@ -107,11 +107,18 @@ def check_nist(site_dir: str) -> None:
         assert abs(by_z[z]["hf_eV"] - hf) < 1e-9
 
     alpha = float(config.get("alpha_em"))
+    lim = AM.limit("H I").x
+    b1_meas = lim - AM.level("H I", "1s", "1/2").x
     b1_lens = lens.seen_binding(1.0, math.atanh(lens.level_speed(1, 0.5, alpha)))
     by_n = {row["n"]: row for row in data["hydrogen_shells"]}
-    for n in range(1, 7):
-        bn_lens = lens.seen_binding(1.0, math.atanh(lens.level_speed(n, n - 0.5, alpha)))
+    for n, cfg in ((1, "1s"), (2, "2p"), (3, "3p"), (4, "4p"), (5, "5p"), (6, "6p")):
+        bn_meas = lim - AM.level("H I", cfg, "1/2").x
+        bn_lens = lens.seen_binding(1.0, math.atanh(lens.level_speed(n, 0.5, alpha)))
+        assert by_n[n]["config"] == cfg and by_n[n]["J"] == "1/2"
+        assert abs(by_n[n]["ratio_to_B1"] - bn_meas / b1_meas) < 1e-12
         assert abs(by_n[n]["package_ratio"] - bn_lens / b1_lens) < 1e-12
+    nist_html = open(os.path.join(site_dir, "status", "nist.html"), encoding="utf-8").read()
+    assert "Dirac lens, j = 1/2" in nist_html
 
 
 def check_pdg_open_history(site_dir: str) -> None:

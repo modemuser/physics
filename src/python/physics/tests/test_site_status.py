@@ -56,11 +56,18 @@ def test_nist_status_matches_package() -> None:
     assert nist["config_exact_count"] == exact
     assert abs(float(HF.first_ionization(1)) - 13.60569312285) < 1e-6
     alpha = float(config.get("alpha_em"))
+    lim = AM.limit("H I").x
+    b1_meas = lim - AM.level("H I", "1s", "1/2").x
     b1_lens = lens.seen_binding(1.0, math.atanh(lens.level_speed(1, 0.5, alpha)))
+    cfg_by_n = {1: "1s", 2: "2p", 3: "3p", 4: "4p", 5: "5p", 6: "6p"}
     for row in nist["hydrogen_shells"]:
         n = int(row["n"])
-        expected = lens.seen_binding(1.0, math.atanh(lens.level_speed(n, n - 0.5, alpha))) / b1_lens
-        assert abs(float(row["package_ratio"]) - expected) < 1e-12
+        cfg = cfg_by_n[n]
+        assert row["config"] == cfg and row["J"] == "1/2"
+        expected_meas = (lim - AM.level("H I", cfg, "1/2").x) / b1_meas
+        expected_pkg = lens.seen_binding(1.0, math.atanh(lens.level_speed(n, 0.5, alpha))) / b1_lens
+        assert abs(float(row["ratio_to_B1"]) - expected_meas) < 1e-12
+        assert abs(float(row["package_ratio"]) - expected_pkg) < 1e-12
 
 
 def test_pdg_and_open_problems_match_registry() -> None:

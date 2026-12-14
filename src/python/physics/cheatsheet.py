@@ -224,7 +224,7 @@ THINGS: dict[str, dict[str, tuple[str, str] | None]] = {
     },
     "atom": {
         "holon": (NA, T + "atoms/test_binding.py::test_p_minus_e_is_never_a_root"),
-        "holons": (r"a proton and an electron: they never annihilate", T + "machine/test_world.py::test_a_proton_and_an_electron_never_annihilate"),
+        "holons": (r"four: $p(k)+e(l)+n(l)+\nu(k)=0$, the two seesaws in opposition, $E=60$ at rest", T + "atoms/test_binding.py::test_hydrogen_as_four_holons_the_two_seesaws_sum_to_nothing"),
         "waves": (r"neutral: the charges cancel", T + "particles/test_particles.py::test_hydrogen_is_neutral_and_a_family_cancels"),
         "projection": None,
         "screen": (r"one body, at rest", T + "modem/test_places.py::test_hydrogen_as_one_body_is_at_rest"),

@@ -1,0 +1,614 @@
+<!doctype html><meta charset="utf-8"><title>Atoms: NIST against the package</title>
+<style>
+body{font:15px/1.5 system-ui,sans-serif;margin:24px auto;max-width:1120px;padding:0 16px;color:#1b1b1b;background:#fbfbf8}
+h1{font-size:22px;margin:0 0 4px} p{max-width:860px} .z{font-size:9px;fill:#555} .s{font-size:15px;font-weight:600;text-anchor:middle;fill:#1b1b1b}
+.v{font-size:9px;text-anchor:middle;fill:#333} .c:hover rect{stroke:#1b1b1b} .key span{display:inline-block;width:26px;height:12px;vertical-align:middle;margin:0 2px}
+</style>
+<p style="font-size:13px"><a href="pdg.html">particles (PDG)</a> · <a href="cheatsheet.pdf">the cheat sheets</a> · builder: <code>tools/measured_charts.py</code></p>
+<h1>Atoms: NIST against the package</h1>
+<p>Every element, in the periodic table's shape. Under the symbol: NIST's first ionization energy (eV). Colour: the package's
+Hartree&ndash;Fock ionization energy against NIST's, for Z&nbsp;&le;&nbsp;18 (the Coulomb law and &alpha; put in); hatched where
+the package has no number. A red ring: the package's filling order (<code>atoms.valence</code>) gives a ground configuration
+other than NIST's. Hover a cell for every number.</p>
+<p><b>88 of 108</b> ground configurations as NIST gives them; differing:
+Cr, Cu, Nb, Mo, Ru, Rh, Pd, Ag, La, Ce, Gd, Pt, Au, Ac, Th, Pa, U, Np, Cm, Lr. Hartree&ndash;Fock within 5% of NIST: <b>4 of 18</b>.</p>
+<p class="key"><span style="background:#2a6fdb"></span>ours 100% low <span style="background:#b1c7e7"></span>
+<span style="background:#f0efec"></span>equal <span style="background:#e9c1a6"></span><span style="background:#d95f0e"></span>
+ours 100% high &nbsp; <svg width="26" height="12"><rect width="26" height="12" fill="url(#hatch)"/></svg> no number from the package</p>
+<svg width="1058" height="580" viewBox="0 0 1058 580">
+<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+<rect width="6" height="6" fill="#ecebe6"/><line x1="0" y1="0" x2="0" y2="6" stroke="#d6d4cc" stroke-width="2"/></pattern></defs>
+<g class="c"><title>H (Z 1)
+ionization, NIST: 13.5984 eV (NIST: derived)
+Hartree-Fock: 13.606 eV, +0.1%
+configuration, ours: 1s1
+configuration, NIST: 1s1
+2S+1 ours: 2</title><rect x="40" y="30" width="54" height="50" rx="4" fill="#efece7" stroke="#fff" stroke-width="2"/><text x="45" y="43" class="z">1</text><text x="67.0" y="61" class="s">H</text><text x="67.0" y="74" class="v">13.60</text></g><g class="c"><title>He (Z 2)
+ionization, NIST: 24.5874 eV
+Hartree-Fock: 23.447 eV, -4.6%
+configuration, ours: 1s2
+configuration, NIST: 1s2
+2S+1 ours: 1</title><rect x="992" y="30" width="54" height="50" rx="4" fill="#c5d3e8" stroke="#fff" stroke-width="2"/><text x="997" y="43" class="z">2</text><text x="1019.0" y="61" class="s">He</text><text x="1019.0" y="74" class="v">24.59</text></g><g class="c"><title>Li (Z 3)
+ionization, NIST: 5.3917 eV
+Hartree-Fock: 5.343 eV, -0.9%
+configuration, ours: 1s2 2s1
+configuration, NIST: 1s2 2s1
+2S+1 ours: 2</title><rect x="40" y="82" width="54" height="50" rx="4" fill="#dde3ea" stroke="#fff" stroke-width="2"/><text x="45" y="95" class="z">3</text><text x="67.0" y="113" class="s">Li</text><text x="67.0" y="126" class="v">5.39</text></g><g class="c"><title>Be (Z 4)
+ionization, NIST: 9.3227 eV
+Hartree-Fock: 8.043 eV, -13.7%
+configuration, ours: 1s2 2s2
+configuration, NIST: 1s2 2s2
+2S+1 ours: 1</title><rect x="96" y="82" width="54" height="50" rx="4" fill="#a7c0e6" stroke="#fff" stroke-width="2"/><text x="101" y="95" class="z">4</text><text x="123.0" y="113" class="s">Be</text><text x="123.0" y="126" class="v">9.32</text></g><g class="c"><title>B (Z 5)
+ionization, NIST: 8.2980 eV
+Hartree-Fock: 11.133 eV, +34.2%
+configuration, ours: 1s2 2s2 2p1
+configuration, NIST: 1s2 2s2 2p1
+2S+1 ours: 2</title><rect x="712" y="82" width="54" height="50" rx="4" fill="#e39b6a" stroke="#fff" stroke-width="2"/><text x="717" y="95" class="z">5</text><text x="739.0" y="113" class="s">B</text><text x="739.0" y="126" class="v">8.30</text></g><g class="c"><title>C (Z 6)
+ionization, NIST: 11.2603 eV
+Hartree-Fock: 14.395 eV, +27.8%
+configuration, ours: 1s2 2s2 2p2
+configuration, NIST: 1s2 2s2 2p2
+2S+1 ours: 3</title><rect x="768" y="82" width="54" height="50" rx="4" fill="#e4a377" stroke="#fff" stroke-width="2"/><text x="773" y="95" class="z">6</text><text x="795.0" y="113" class="s">C</text><text x="795.0" y="126" class="v">11.26</text></g><g class="c"><title>N (Z 7)
+ionization, NIST: 14.5341 eV
+Hartree-Fock: 17.882 eV, +23.0%
+configuration, ours: 1s2 2s2 2p3
+configuration, NIST: 1s2 2s2 2p3
+2S+1 ours: 4</title><rect x="824" y="82" width="54" height="50" rx="4" fill="#e5aa81" stroke="#fff" stroke-width="2"/><text x="829" y="95" class="z">7</text><text x="851.0" y="113" class="s">N</text><text x="851.0" y="126" class="v">14.53</text></g><g class="c"><title>O (Z 8)
+ionization, NIST: 13.6181 eV
+Hartree-Fock: 26.853 eV, +97.2%
+configuration, ours: 1s2 2s2 2p4
+configuration, NIST: 1s2 2s2 2p4
+2S+1 ours: 3</title><rect x="880" y="82" width="54" height="50" rx="4" fill="#d96111" stroke="#fff" stroke-width="2"/><text x="885" y="95" class="z">8</text><text x="907.0" y="113" class="s">O</text><text x="907.0" y="126" class="v">13.62</text></g><g class="c"><title>F (Z 9)
+ionization, NIST: 17.4228 eV
+Hartree-Fock: 37.287 eV, +114.0%
+configuration, ours: 1s2 2s2 2p5
+configuration, NIST: 1s2 2s2 2p5
+2S+1 ours: 2</title><rect x="936" y="82" width="54" height="50" rx="4" fill="#d95f0e" stroke="#fff" stroke-width="2"/><text x="941" y="95" class="z">9</text><text x="963.0" y="113" class="s">F</text><text x="963.0" y="126" class="v">17.42</text></g><g class="c"><title>Ne (Z 10)
+ionization, NIST: 21.5645 eV
+Hartree-Fock: 49.202 eV, +128.2%
+configuration, ours: 1s2 2s2 2p6
+configuration, NIST: 1s2 2s2 2p6
+2S+1 ours: 1</title><rect x="992" y="82" width="54" height="50" rx="4" fill="#d95f0e" stroke="#fff" stroke-width="2"/><text x="997" y="95" class="z">10</text><text x="1019.0" y="113" class="s">Ne</text><text x="1019.0" y="126" class="v">21.56</text></g><g class="c"><title>Na (Z 11)
+ionization, NIST: 5.1391 eV
+Hartree-Fock: 4.952 eV, -3.6%
+configuration, ours: 1s2 2s2 2p6 3s1
+configuration, NIST: 1s2 2s2 2p6 3s1
+2S+1 ours: 2</title><rect x="40" y="134" width="54" height="50" rx="4" fill="#cad7e9" stroke="#fff" stroke-width="2"/><text x="45" y="147" class="z">11</text><text x="67.0" y="165" class="s">Na</text><text x="67.0" y="178" class="v">5.14</text></g><g class="c"><title>Mg (Z 12)
+ionization, NIST: 7.6462 eV
+Hartree-Fock: 6.605 eV, -13.6%
+configuration, ours: 1s2 2s2 2p6 3s2
+configuration, NIST: 1s2 2s2 2p6 3s2
+2S+1 ours: 1</title><rect x="96" y="134" width="54" height="50" rx="4" fill="#a7c0e6" stroke="#fff" stroke-width="2"/><text x="101" y="147" class="z">12</text><text x="123.0" y="165" class="s">Mg</text><text x="123.0" y="178" class="v">7.65</text></g><g class="c"><title>Al (Z 13)
+ionization, NIST: 5.9858 eV
+Hartree-Fock: 9.087 eV, +51.8%
+configuration, ours: 1s2 2s2 2p6 3s2 3p1
+configuration, NIST: 1s2 2s2 2p6 3s2 3p1
+2S+1 ours: 2</title><rect x="712" y="134" width="54" height="50" rx="4" fill="#df874c" stroke="#fff" stroke-width="2"/><text x="717" y="147" class="z">13</text><text x="739.0" y="165" class="s">Al</text><text x="739.0" y="178" class="v">5.99</text></g><g class="c"><title>Si (Z 14)
+ionization, NIST: 8.1517 eV
+Hartree-Fock: 11.456 eV, +40.5%
+configuration, ours: 1s2 2s2 2p6 3s2 3p2
+configuration, NIST: 1s2 2s2 2p6 3s2 3p2
+2S+1 ours: 3</title><rect x="768" y="134" width="54" height="50" rx="4" fill="#e1935f" stroke="#fff" stroke-width="2"/><text x="773" y="147" class="z">14</text><text x="795.0" y="165" class="s">Si</text><text x="795.0" y="178" class="v">8.15</text></g><g class="c"><title>P (Z 15)
+ionization, NIST: 10.4867 eV
+Hartree-Fock: 13.789 eV, +31.5%
+configuration, ours: 1s2 2s2 2p6 3s2 3p3
+configuration, NIST: 1s2 2s2 2p6 3s2 3p3
+2S+1 ours: 4</title><rect x="824" y="134" width="54" height="50" rx="4" fill="#e39e6f" stroke="#fff" stroke-width="2"/><text x="829" y="147" class="z">15</text><text x="851.0" y="165" class="s">P</text><text x="851.0" y="178" class="v">10.49</text></g><g class="c"><title>S (Z 16)
+ionization, NIST: 10.3600 eV
+Hartree-Fock: 19.531 eV, +88.5%
+configuration, ours: 1s2 2s2 2p6 3s2 3p4
+configuration, NIST: 1s2 2s2 2p6 3s2 3p4
+2S+1 ours: 3</title><rect x="880" y="134" width="54" height="50" rx="4" fill="#da681b" stroke="#fff" stroke-width="2"/><text x="885" y="147" class="z">16</text><text x="907.0" y="165" class="s">S</text><text x="907.0" y="178" class="v">10.36</text></g><g class="c"><title>Cl (Z 17)
+ionization, NIST: 12.9676 eV
+Hartree-Fock: 25.962 eV, +100.2%
+configuration, ours: 1s2 2s2 2p6 3s2 3p5
+configuration, NIST: 1s2 2s2 2p6 3s2 3p5
+2S+1 ours: 2</title><rect x="936" y="134" width="54" height="50" rx="4" fill="#d95f0e" stroke="#fff" stroke-width="2"/><text x="941" y="147" class="z">17</text><text x="963.0" y="165" class="s">Cl</text><text x="963.0" y="178" class="v">12.97</text></g><g class="c"><title>Ar (Z 18)
+ionization, NIST: 15.7596 eV
+Hartree-Fock: 33.081 eV, +109.9%
+configuration, ours: 1s2 2s2 2p6 3s2 3p6
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6
+2S+1 ours: 1</title><rect x="992" y="134" width="54" height="50" rx="4" fill="#d95f0e" stroke="#fff" stroke-width="2"/><text x="997" y="147" class="z">18</text><text x="1019.0" y="165" class="s">Ar</text><text x="1019.0" y="178" class="v">15.76</text></g><g class="c"><title>K (Z 19)
+ionization, NIST: 4.3407 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s1
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 4s1
+2S+1 ours: 2</title><rect x="40" y="186" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="45" y="199" class="z">19</text><text x="67.0" y="217" class="s">K</text><text x="67.0" y="230" class="v">4.34</text></g><g class="c"><title>Ca (Z 20)
+ionization, NIST: 6.1132 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 4s2
+2S+1 ours: 1</title><rect x="96" y="186" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="101" y="199" class="z">20</text><text x="123.0" y="217" class="s">Ca</text><text x="123.0" y="230" class="v">6.11</text></g><g class="c"><title>Sc (Z 21)
+ionization, NIST: 6.5615 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d1
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d1 4s2
+2S+1 ours: 2</title><rect x="152" y="186" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="157" y="199" class="z">21</text><text x="179.0" y="217" class="s">Sc</text><text x="179.0" y="230" class="v">6.56</text></g><g class="c"><title>Ti (Z 22)
+ionization, NIST: 6.8281 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d2
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d2 4s2
+2S+1 ours: 3</title><rect x="208" y="186" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="213" y="199" class="z">22</text><text x="235.0" y="217" class="s">Ti</text><text x="235.0" y="230" class="v">6.83</text></g><g class="c"><title>V (Z 23)
+ionization, NIST: 6.7462 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d3
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d3 4s2
+2S+1 ours: 4</title><rect x="264" y="186" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="269" y="199" class="z">23</text><text x="291.0" y="217" class="s">V</text><text x="291.0" y="230" class="v">6.75</text></g><g class="c"><title>Cr (Z 24)
+ionization, NIST: 6.7665 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d4
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d5 4s1
+2S+1 ours: 5</title><rect x="320" y="186" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><rect x="323" y="189" width="48" height="44" rx="4" fill="none" stroke="#b3261e" stroke-width="2"/><text x="325" y="199" class="z">24</text><text x="347.0" y="217" class="s">Cr</text><text x="347.0" y="230" class="v">6.77</text></g><g class="c"><title>Mn (Z 25)
+ionization, NIST: 7.4340 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d5
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d5 4s2
+2S+1 ours: 6</title><rect x="376" y="186" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="381" y="199" class="z">25</text><text x="403.0" y="217" class="s">Mn</text><text x="403.0" y="230" class="v">7.43</text></g><g class="c"><title>Fe (Z 26)
+ionization, NIST: 7.9025 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d6
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d6 4s2
+2S+1 ours: 5</title><rect x="432" y="186" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="437" y="199" class="z">26</text><text x="459.0" y="217" class="s">Fe</text><text x="459.0" y="230" class="v">7.90</text></g><g class="c"><title>Co (Z 27)
+ionization, NIST: 7.8810 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d7
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d7 4s2
+2S+1 ours: 4</title><rect x="488" y="186" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="493" y="199" class="z">27</text><text x="515.0" y="217" class="s">Co</text><text x="515.0" y="230" class="v">7.88</text></g><g class="c"><title>Ni (Z 28)
+ionization, NIST: 7.6399 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d8
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d8 4s2
+2S+1 ours: 3</title><rect x="544" y="186" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="549" y="199" class="z">28</text><text x="571.0" y="217" class="s">Ni</text><text x="571.0" y="230" class="v">7.64</text></g><g class="c"><title>Cu (Z 29)
+ionization, NIST: 7.7264 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d9
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s1
+2S+1 ours: 2</title><rect x="600" y="186" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><rect x="603" y="189" width="48" height="44" rx="4" fill="none" stroke="#b3261e" stroke-width="2"/><text x="605" y="199" class="z">29</text><text x="627.0" y="217" class="s">Cu</text><text x="627.0" y="230" class="v">7.73</text></g><g class="c"><title>Zn (Z 30)
+ionization, NIST: 9.3942 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2
+2S+1 ours: 1</title><rect x="656" y="186" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="661" y="199" class="z">30</text><text x="683.0" y="217" class="s">Zn</text><text x="683.0" y="230" class="v">9.39</text></g><g class="c"><title>Ga (Z 31)
+ionization, NIST: 5.9993 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p1
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p1
+2S+1 ours: 2</title><rect x="712" y="186" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="717" y="199" class="z">31</text><text x="739.0" y="217" class="s">Ga</text><text x="739.0" y="230" class="v">6.00</text></g><g class="c"><title>Ge (Z 32)
+ionization, NIST: 7.8994 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p2
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p2
+2S+1 ours: 3</title><rect x="768" y="186" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="773" y="199" class="z">32</text><text x="795.0" y="217" class="s">Ge</text><text x="795.0" y="230" class="v">7.90</text></g><g class="c"><title>As (Z 33)
+ionization, NIST: 9.7886 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p3
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p3
+2S+1 ours: 4</title><rect x="824" y="186" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="829" y="199" class="z">33</text><text x="851.0" y="217" class="s">As</text><text x="851.0" y="230" class="v">9.79</text></g><g class="c"><title>Se (Z 34)
+ionization, NIST: 9.7524 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p4
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p4
+2S+1 ours: 3</title><rect x="880" y="186" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="885" y="199" class="z">34</text><text x="907.0" y="217" class="s">Se</text><text x="907.0" y="230" class="v">9.75</text></g><g class="c"><title>Br (Z 35)
+ionization, NIST: 11.8138 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p5
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p5
+2S+1 ours: 2</title><rect x="936" y="186" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="941" y="199" class="z">35</text><text x="963.0" y="217" class="s">Br</text><text x="963.0" y="230" class="v">11.81</text></g><g class="c"><title>Kr (Z 36)
+ionization, NIST: 13.9996 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6
+2S+1 ours: 1</title><rect x="992" y="186" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="997" y="199" class="z">36</text><text x="1019.0" y="217" class="s">Kr</text><text x="1019.0" y="230" class="v">14.00</text></g><g class="c"><title>Rb (Z 37)
+ionization, NIST: 4.1771 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s1
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 5s1
+2S+1 ours: 2</title><rect x="40" y="238" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="45" y="251" class="z">37</text><text x="67.0" y="269" class="s">Rb</text><text x="67.0" y="282" class="v">4.18</text></g><g class="c"><title>Sr (Z 38)
+ionization, NIST: 5.6949 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 5s2
+2S+1 ours: 1</title><rect x="96" y="238" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="101" y="251" class="z">38</text><text x="123.0" y="269" class="s">Sr</text><text x="123.0" y="282" class="v">5.69</text></g><g class="c"><title>Y (Z 39)
+ionization, NIST: 6.2173 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d1
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d1 5s2
+2S+1 ours: 2</title><rect x="152" y="238" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="157" y="251" class="z">39</text><text x="179.0" y="269" class="s">Y</text><text x="179.0" y="282" class="v">6.22</text></g><g class="c"><title>Zr (Z 40)
+ionization, NIST: 6.6341 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d2
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d2 5s2
+2S+1 ours: 3</title><rect x="208" y="238" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="213" y="251" class="z">40</text><text x="235.0" y="269" class="s">Zr</text><text x="235.0" y="282" class="v">6.63</text></g><g class="c"><title>Nb (Z 41)
+ionization, NIST: 6.7588 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d3
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d4 5s1
+2S+1 ours: 4</title><rect x="264" y="238" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><rect x="267" y="241" width="48" height="44" rx="4" fill="none" stroke="#b3261e" stroke-width="2"/><text x="269" y="251" class="z">41</text><text x="291.0" y="269" class="s">Nb</text><text x="291.0" y="282" class="v">6.76</text></g><g class="c"><title>Mo (Z 42)
+ionization, NIST: 7.0924 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d4
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d5 5s1
+2S+1 ours: 5</title><rect x="320" y="238" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><rect x="323" y="241" width="48" height="44" rx="4" fill="none" stroke="#b3261e" stroke-width="2"/><text x="325" y="251" class="z">42</text><text x="347.0" y="269" class="s">Mo</text><text x="347.0" y="282" class="v">7.09</text></g><g class="c"><title>Tc (Z 43)
+ionization, NIST: 7.1194 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d5
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d5 5s2
+2S+1 ours: 6</title><rect x="376" y="238" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="381" y="251" class="z">43</text><text x="403.0" y="269" class="s">Tc</text><text x="403.0" y="282" class="v">7.12</text></g><g class="c"><title>Ru (Z 44)
+ionization, NIST: 7.3605 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d6
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d7 5s1
+2S+1 ours: 5</title><rect x="432" y="238" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><rect x="435" y="241" width="48" height="44" rx="4" fill="none" stroke="#b3261e" stroke-width="2"/><text x="437" y="251" class="z">44</text><text x="459.0" y="269" class="s">Ru</text><text x="459.0" y="282" class="v">7.36</text></g><g class="c"><title>Rh (Z 45)
+ionization, NIST: 7.4589 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d7
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d8 5s1
+2S+1 ours: 4</title><rect x="488" y="238" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><rect x="491" y="241" width="48" height="44" rx="4" fill="none" stroke="#b3261e" stroke-width="2"/><text x="493" y="251" class="z">45</text><text x="515.0" y="269" class="s">Rh</text><text x="515.0" y="282" class="v">7.46</text></g><g class="c"><title>Pd (Z 46)
+ionization, NIST: 8.3368 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d8
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10
+2S+1 ours: 3</title><rect x="544" y="238" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><rect x="547" y="241" width="48" height="44" rx="4" fill="none" stroke="#b3261e" stroke-width="2"/><text x="549" y="251" class="z">46</text><text x="571.0" y="269" class="s">Pd</text><text x="571.0" y="282" class="v">8.34</text></g><g class="c"><title>Ag (Z 47)
+ionization, NIST: 7.5762 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d9
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s1
+2S+1 ours: 2</title><rect x="600" y="238" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><rect x="603" y="241" width="48" height="44" rx="4" fill="none" stroke="#b3261e" stroke-width="2"/><text x="605" y="251" class="z">47</text><text x="627.0" y="269" class="s">Ag</text><text x="627.0" y="282" class="v">7.58</text></g><g class="c"><title>Cd (Z 48)
+ionization, NIST: 8.9938 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2
+2S+1 ours: 1</title><rect x="656" y="238" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="661" y="251" class="z">48</text><text x="683.0" y="269" class="s">Cd</text><text x="683.0" y="282" class="v">8.99</text></g><g class="c"><title>In (Z 49)
+ionization, NIST: 5.7864 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p1
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p1
+2S+1 ours: 2</title><rect x="712" y="238" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="717" y="251" class="z">49</text><text x="739.0" y="269" class="s">In</text><text x="739.0" y="282" class="v">5.79</text></g><g class="c"><title>Sn (Z 50)
+ionization, NIST: 7.3439 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p2
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p2
+2S+1 ours: 3</title><rect x="768" y="238" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="773" y="251" class="z">50</text><text x="795.0" y="269" class="s">Sn</text><text x="795.0" y="282" class="v">7.34</text></g><g class="c"><title>Sb (Z 51)
+ionization, NIST: 8.6084 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p3
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p3
+2S+1 ours: 4</title><rect x="824" y="238" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="829" y="251" class="z">51</text><text x="851.0" y="269" class="s">Sb</text><text x="851.0" y="282" class="v">8.61</text></g><g class="c"><title>Te (Z 52)
+ionization, NIST: 9.0098 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p4
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p4
+2S+1 ours: 3</title><rect x="880" y="238" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="885" y="251" class="z">52</text><text x="907.0" y="269" class="s">Te</text><text x="907.0" y="282" class="v">9.01</text></g><g class="c"><title>I (Z 53)
+ionization, NIST: 10.4512 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p5
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p5
+2S+1 ours: 2</title><rect x="936" y="238" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="941" y="251" class="z">53</text><text x="963.0" y="269" class="s">I</text><text x="963.0" y="282" class="v">10.45</text></g><g class="c"><title>Xe (Z 54)
+ionization, NIST: 12.1298 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6
+2S+1 ours: 1</title><rect x="992" y="238" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="997" y="251" class="z">54</text><text x="1019.0" y="269" class="s">Xe</text><text x="1019.0" y="282" class="v">12.13</text></g><g class="c"><title>Cs (Z 55)
+ionization, NIST: 3.8939 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s1
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 6s1
+2S+1 ours: 2</title><rect x="40" y="290" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="45" y="303" class="z">55</text><text x="67.0" y="321" class="s">Cs</text><text x="67.0" y="334" class="v">3.89</text></g><g class="c"><title>Ba (Z 56)
+ionization, NIST: 5.2117 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 6s2
+2S+1 ours: 1</title><rect x="96" y="290" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="101" y="303" class="z">56</text><text x="123.0" y="321" class="s">Ba</text><text x="123.0" y="334" class="v">5.21</text></g><g class="c"><title>La (Z 57)
+ionization, NIST: 5.5769 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f1
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 5d1 6s2
+2S+1 ours: 2</title><rect x="152" y="460" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><rect x="155" y="463" width="48" height="44" rx="4" fill="none" stroke="#b3261e" stroke-width="2"/><text x="157" y="473" class="z">57</text><text x="179.0" y="491" class="s">La</text><text x="179.0" y="504" class="v">5.58</text></g><g class="c"><title>Ce (Z 58)
+ionization, NIST: 5.5386 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f2
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f1 5d1 6s2
+2S+1 ours: 3</title><rect x="208" y="460" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><rect x="211" y="463" width="48" height="44" rx="4" fill="none" stroke="#b3261e" stroke-width="2"/><text x="213" y="473" class="z">58</text><text x="235.0" y="491" class="s">Ce</text><text x="235.0" y="504" class="v">5.54</text></g><g class="c"><title>Pr (Z 59)
+ionization, NIST: 5.4702 eV (NIST: derived)
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f3
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f3 6s2
+2S+1 ours: 4</title><rect x="264" y="460" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="269" y="473" class="z">59</text><text x="291.0" y="491" class="s">Pr</text><text x="291.0" y="504" class="v">5.47</text></g><g class="c"><title>Nd (Z 60)
+ionization, NIST: 5.5248 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f4
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f4 6s2
+2S+1 ours: 5</title><rect x="320" y="460" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="325" y="473" class="z">60</text><text x="347.0" y="491" class="s">Nd</text><text x="347.0" y="504" class="v">5.52</text></g><g class="c"><title>Pm (Z 61)
+ionization, NIST: 5.5819 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f5
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f5 6s2
+2S+1 ours: 6</title><rect x="376" y="460" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="381" y="473" class="z">61</text><text x="403.0" y="491" class="s">Pm</text><text x="403.0" y="504" class="v">5.58</text></g><g class="c"><title>Sm (Z 62)
+ionization, NIST: 5.6437 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f6
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f6 6s2
+2S+1 ours: 7</title><rect x="432" y="460" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="437" y="473" class="z">62</text><text x="459.0" y="491" class="s">Sm</text><text x="459.0" y="504" class="v">5.64</text></g><g class="c"><title>Eu (Z 63)
+ionization, NIST: 5.6704 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f7
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f7 6s2
+2S+1 ours: 8</title><rect x="488" y="460" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="493" y="473" class="z">63</text><text x="515.0" y="491" class="s">Eu</text><text x="515.0" y="504" class="v">5.67</text></g><g class="c"><title>Gd (Z 64)
+ionization, NIST: 6.1498 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f8
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f7 5d1 6s2
+2S+1 ours: 7</title><rect x="544" y="460" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><rect x="547" y="463" width="48" height="44" rx="4" fill="none" stroke="#b3261e" stroke-width="2"/><text x="549" y="473" class="z">64</text><text x="571.0" y="491" class="s">Gd</text><text x="571.0" y="504" class="v">6.15</text></g><g class="c"><title>Tb (Z 65)
+ionization, NIST: 5.8638 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f9
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f9 6s2
+2S+1 ours: 6</title><rect x="600" y="460" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="605" y="473" class="z">65</text><text x="627.0" y="491" class="s">Tb</text><text x="627.0" y="504" class="v">5.86</text></g><g class="c"><title>Dy (Z 66)
+ionization, NIST: 5.9391 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f10
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f10 6s2
+2S+1 ours: 5</title><rect x="656" y="460" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="661" y="473" class="z">66</text><text x="683.0" y="491" class="s">Dy</text><text x="683.0" y="504" class="v">5.94</text></g><g class="c"><title>Ho (Z 67)
+ionization, NIST: 6.0215 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f11
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f11 6s2
+2S+1 ours: 4</title><rect x="712" y="460" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="717" y="473" class="z">67</text><text x="739.0" y="491" class="s">Ho</text><text x="739.0" y="504" class="v">6.02</text></g><g class="c"><title>Er (Z 68)
+ionization, NIST: 6.1077 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f12
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f12 6s2
+2S+1 ours: 3</title><rect x="768" y="460" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="773" y="473" class="z">68</text><text x="795.0" y="491" class="s">Er</text><text x="795.0" y="504" class="v">6.11</text></g><g class="c"><title>Tm (Z 69)
+ionization, NIST: 6.1844 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f13
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f13 6s2
+2S+1 ours: 2</title><rect x="824" y="460" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="829" y="473" class="z">69</text><text x="851.0" y="491" class="s">Tm</text><text x="851.0" y="504" class="v">6.18</text></g><g class="c"><title>Yb (Z 70)
+ionization, NIST: 6.2542 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f14 6s2
+2S+1 ours: 1</title><rect x="880" y="460" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="885" y="473" class="z">70</text><text x="907.0" y="491" class="s">Yb</text><text x="907.0" y="504" class="v">6.25</text></g><g class="c"><title>Lu (Z 71)
+ionization, NIST: 5.4259 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d1
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f14 5d1 6s2
+2S+1 ours: 2</title><rect x="936" y="460" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="941" y="473" class="z">71</text><text x="963.0" y="491" class="s">Lu</text><text x="963.0" y="504" class="v">5.43</text></g><g class="c"><title>Hf (Z 72)
+ionization, NIST: 6.8251 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d2
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f14 5d2 6s2
+2S+1 ours: 3</title><rect x="208" y="290" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="213" y="303" class="z">72</text><text x="235.0" y="321" class="s">Hf</text><text x="235.0" y="334" class="v">6.83</text></g><g class="c"><title>Ta (Z 73)
+ionization, NIST: 7.5496 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d3
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f14 5d3 6s2
+2S+1 ours: 4</title><rect x="264" y="290" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="269" y="303" class="z">73</text><text x="291.0" y="321" class="s">Ta</text><text x="291.0" y="334" class="v">7.55</text></g><g class="c"><title>W (Z 74)
+ionization, NIST: 7.8640 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d4
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f14 5d4 6s2
+2S+1 ours: 5</title><rect x="320" y="290" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="325" y="303" class="z">74</text><text x="347.0" y="321" class="s">W</text><text x="347.0" y="334" class="v">7.86</text></g><g class="c"><title>Re (Z 75)
+ionization, NIST: 7.8335 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d5
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f14 5d5 6s2
+2S+1 ours: 6</title><rect x="376" y="290" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="381" y="303" class="z">75</text><text x="403.0" y="321" class="s">Re</text><text x="403.0" y="334" class="v">7.83</text></g><g class="c"><title>Os (Z 76)
+ionization, NIST: 8.4382 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d6
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f14 5d6 6s2
+2S+1 ours: 5</title><rect x="432" y="290" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="437" y="303" class="z">76</text><text x="459.0" y="321" class="s">Os</text><text x="459.0" y="334" class="v">8.44</text></g><g class="c"><title>Ir (Z 77)
+ionization, NIST: 8.9670 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d7
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f14 5d7 6s2
+2S+1 ours: 4</title><rect x="488" y="290" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="493" y="303" class="z">77</text><text x="515.0" y="321" class="s">Ir</text><text x="515.0" y="334" class="v">8.97</text></g><g class="c"><title>Pt (Z 78)
+ionization, NIST: 8.9588 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d8
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f14 5d9 6s1
+2S+1 ours: 3</title><rect x="544" y="290" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><rect x="547" y="293" width="48" height="44" rx="4" fill="none" stroke="#b3261e" stroke-width="2"/><text x="549" y="303" class="z">78</text><text x="571.0" y="321" class="s">Pt</text><text x="571.0" y="334" class="v">8.96</text></g><g class="c"><title>Au (Z 79)
+ionization, NIST: 9.2256 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d9
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f14 5d10 6s1
+2S+1 ours: 2</title><rect x="600" y="290" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><rect x="603" y="293" width="48" height="44" rx="4" fill="none" stroke="#b3261e" stroke-width="2"/><text x="605" y="303" class="z">79</text><text x="627.0" y="321" class="s">Au</text><text x="627.0" y="334" class="v">9.23</text></g><g class="c"><title>Hg (Z 80)
+ionization, NIST: 10.4375 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f14 5d10 6s2
+2S+1 ours: 1</title><rect x="656" y="290" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="661" y="303" class="z">80</text><text x="683.0" y="321" class="s">Hg</text><text x="683.0" y="334" class="v">10.44</text></g><g class="c"><title>Tl (Z 81)
+ionization, NIST: 6.1083 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p1
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f14 5d10 6s2 6p1
+2S+1 ours: 2</title><rect x="712" y="290" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="717" y="303" class="z">81</text><text x="739.0" y="321" class="s">Tl</text><text x="739.0" y="334" class="v">6.11</text></g><g class="c"><title>Pb (Z 82)
+ionization, NIST: 7.4167 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p2
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f14 5d10 6s2 6p2
+2S+1 ours: 3</title><rect x="768" y="290" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="773" y="303" class="z">82</text><text x="795.0" y="321" class="s">Pb</text><text x="795.0" y="334" class="v">7.42</text></g><g class="c"><title>Bi (Z 83)
+ionization, NIST: 7.2855 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p3
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f14 5d10 6s2 6p3
+2S+1 ours: 4</title><rect x="824" y="290" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="829" y="303" class="z">83</text><text x="851.0" y="321" class="s">Bi</text><text x="851.0" y="334" class="v">7.29</text></g><g class="c"><title>Po (Z 84)
+ionization, NIST: 8.4181 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p4
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f14 5d10 6s2 6p4
+2S+1 ours: 3</title><rect x="880" y="290" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="885" y="303" class="z">84</text><text x="907.0" y="321" class="s">Po</text><text x="907.0" y="334" class="v">8.42</text></g><g class="c"><title>At (Z 85)
+ionization, NIST: 9.3175 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p5
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f14 5d10 6s2 6p5
+2S+1 ours: 2</title><rect x="936" y="290" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="941" y="303" class="z">85</text><text x="963.0" y="321" class="s">At</text><text x="963.0" y="334" class="v">9.32</text></g><g class="c"><title>Rn (Z 86)
+ionization, NIST: 10.7485 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f14 5d10 6s2 6p6
+2S+1 ours: 1</title><rect x="992" y="290" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="997" y="303" class="z">86</text><text x="1019.0" y="321" class="s">Rn</text><text x="1019.0" y="334" class="v">10.75</text></g><g class="c"><title>Fr (Z 87)
+ionization, NIST: 4.0727 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s1
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f14 5d10 6s2 6p6 7s1
+2S+1 ours: 2</title><rect x="40" y="342" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="45" y="355" class="z">87</text><text x="67.0" y="373" class="s">Fr</text><text x="67.0" y="386" class="v">4.07</text></g><g class="c"><title>Ra (Z 88)
+ionization, NIST: 5.2784 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f14 5d10 6s2 6p6 7s2
+2S+1 ours: 1</title><rect x="96" y="342" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="101" y="355" class="z">88</text><text x="123.0" y="373" class="s">Ra</text><text x="123.0" y="386" class="v">5.28</text></g><g class="c"><title>Ac (Z 89)
+ionization, NIST: 5.3802 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 5f1
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f14 5d10 6s2 6p6 6d1 7s2
+2S+1 ours: 2</title><rect x="152" y="512" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><rect x="155" y="515" width="48" height="44" rx="4" fill="none" stroke="#b3261e" stroke-width="2"/><text x="157" y="525" class="z">89</text><text x="179.0" y="543" class="s">Ac</text><text x="179.0" y="556" class="v">5.38</text></g><g class="c"><title>Th (Z 90)
+ionization, NIST: 6.3067 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 5f2
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f14 5d10 6s2 6p6 6d2 7s2
+2S+1 ours: 3</title><rect x="208" y="512" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><rect x="211" y="515" width="48" height="44" rx="4" fill="none" stroke="#b3261e" stroke-width="2"/><text x="213" y="525" class="z">90</text><text x="235.0" y="543" class="s">Th</text><text x="235.0" y="556" class="v">6.31</text></g><g class="c"><title>Pa (Z 91)
+ionization, NIST: 5.8900 eV (NIST: derived)
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 5f3
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f14 5d10 6s2 6p6 5f2 6d1 7s2
+2S+1 ours: 4</title><rect x="264" y="512" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><rect x="267" y="515" width="48" height="44" rx="4" fill="none" stroke="#b3261e" stroke-width="2"/><text x="269" y="525" class="z">91</text><text x="291.0" y="543" class="s">Pa</text><text x="291.0" y="556" class="v">5.89</text></g><g class="c"><title>U (Z 92)
+ionization, NIST: 6.1940 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 5f4
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f14 5d10 6s2 6p6 5f3 6d1 7s2
+2S+1 ours: 5</title><rect x="320" y="512" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><rect x="323" y="515" width="48" height="44" rx="4" fill="none" stroke="#b3261e" stroke-width="2"/><text x="325" y="525" class="z">92</text><text x="347.0" y="543" class="s">U</text><text x="347.0" y="556" class="v">6.19</text></g><g class="c"><title>Np (Z 93)
+ionization, NIST: 6.2656 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 5f5
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f14 5d10 6s2 6p6 5f4 6d1 7s2
+2S+1 ours: 6</title><rect x="376" y="512" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><rect x="379" y="515" width="48" height="44" rx="4" fill="none" stroke="#b3261e" stroke-width="2"/><text x="381" y="525" class="z">93</text><text x="403.0" y="543" class="s">Np</text><text x="403.0" y="556" class="v">6.27</text></g><g class="c"><title>Pu (Z 94)
+ionization, NIST: 6.0258 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 5f6
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f14 5d10 6s2 6p6 5f6 7s2
+2S+1 ours: 7</title><rect x="432" y="512" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="437" y="525" class="z">94</text><text x="459.0" y="543" class="s">Pu</text><text x="459.0" y="556" class="v">6.03</text></g><g class="c"><title>Am (Z 95)
+ionization, NIST: 5.9738 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 5f7
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f14 5d10 6s2 6p6 5f7 7s2
+2S+1 ours: 8</title><rect x="488" y="512" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="493" y="525" class="z">95</text><text x="515.0" y="543" class="s">Am</text><text x="515.0" y="556" class="v">5.97</text></g><g class="c"><title>Cm (Z 96)
+ionization, NIST: 5.9922 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 5f8
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f14 5d10 6s2 6p6 5f7 6d1 7s2
+2S+1 ours: 7</title><rect x="544" y="512" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><rect x="547" y="515" width="48" height="44" rx="4" fill="none" stroke="#b3261e" stroke-width="2"/><text x="549" y="525" class="z">96</text><text x="571.0" y="543" class="s">Cm</text><text x="571.0" y="556" class="v">5.99</text></g><g class="c"><title>Bk (Z 97)
+ionization, NIST: 6.1978 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 5f9
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f14 5d10 6s2 6p6 5f9 7s2
+2S+1 ours: 6</title><rect x="600" y="512" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="605" y="525" class="z">97</text><text x="627.0" y="543" class="s">Bk</text><text x="627.0" y="556" class="v">6.20</text></g><g class="c"><title>Cf (Z 98)
+ionization, NIST: 6.2819 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 5f10
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f14 5d10 6s2 6p6 5f10 7s2
+2S+1 ours: 5</title><rect x="656" y="512" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="661" y="525" class="z">98</text><text x="683.0" y="543" class="s">Cf</text><text x="683.0" y="556" class="v">6.28</text></g><g class="c"><title>Es (Z 99)
+ionization, NIST: 6.3684 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 5f11
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f14 5d10 6s2 6p6 5f11 7s2
+2S+1 ours: 4</title><rect x="712" y="512" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="717" y="525" class="z">99</text><text x="739.0" y="543" class="s">Es</text><text x="739.0" y="556" class="v">6.37</text></g><g class="c"><title>Fm (Z 100)
+ionization, NIST: 6.5000 eV (NIST: derived)
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 5f12
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f14 5d10 6s2 6p6 5f12 7s2
+2S+1 ours: 3</title><rect x="768" y="512" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="773" y="525" class="z">100</text><text x="795.0" y="543" class="s">Fm</text><text x="795.0" y="556" class="v">6.50</text></g><g class="c"><title>Md (Z 101)
+ionization, NIST: 6.5800 eV (NIST: derived)
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 5f13
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f14 5d10 6s2 6p6 5f13 7s2
+2S+1 ours: 2</title><rect x="824" y="512" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="829" y="525" class="z">101</text><text x="851.0" y="543" class="s">Md</text><text x="851.0" y="556" class="v">6.58</text></g><g class="c"><title>No (Z 102)
+ionization, NIST: 6.6262 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 5f14
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f14 5d10 6s2 6p6 5f14 7s2
+2S+1 ours: 1</title><rect x="880" y="512" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="885" y="525" class="z">102</text><text x="907.0" y="543" class="s">No</text><text x="907.0" y="556" class="v">6.63</text></g><g class="c"><title>Lr (Z 103)
+ionization, NIST: 4.9600 eV
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 5f14 6d1
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f14 5d10 6s2 6p6 5f14 7s2 7p1
+2S+1 ours: 2</title><rect x="936" y="512" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><rect x="939" y="515" width="48" height="44" rx="4" fill="none" stroke="#b3261e" stroke-width="2"/><text x="941" y="525" class="z">103</text><text x="963.0" y="543" class="s">Lr</text><text x="963.0" y="556" class="v">4.96</text></g><g class="c"><title>Rf (Z 104)
+ionization, NIST: 6.0200 eV (NIST: derived)
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 5f14 6d2
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f14 5d10 6s2 6p6 5f14 6d2 7s2
+2S+1 ours: 3</title><rect x="208" y="342" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="213" y="355" class="z">104</text><text x="235.0" y="373" class="s">Rf</text><text x="235.0" y="386" class="v">6.02</text></g><g class="c"><title>Db (Z 105)
+ionization, NIST: 6.8000 eV (NIST: derived)
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 5f14 6d3
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f14 5d10 6s2 6p6 5f14 6d3 7s2
+2S+1 ours: 4</title><rect x="264" y="342" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="269" y="355" class="z">105</text><text x="291.0" y="373" class="s">Db</text><text x="291.0" y="386" class="v">6.80</text></g><g class="c"><title>Sg (Z 106)
+ionization, NIST: 7.8000 eV (NIST: derived)
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 5f14 6d4
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f14 5d10 6s2 6p6 5f14 6d4 7s2
+2S+1 ours: 5</title><rect x="320" y="342" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="325" y="355" class="z">106</text><text x="347.0" y="373" class="s">Sg</text><text x="347.0" y="386" class="v">7.80</text></g><g class="c"><title>Bh (Z 107)
+ionization, NIST: 7.7000 eV (NIST: derived)
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 5f14 6d5
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f14 5d10 6s2 6p6 5f14 6d5 7s2
+2S+1 ours: 6</title><rect x="376" y="342" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="381" y="355" class="z">107</text><text x="403.0" y="373" class="s">Bh</text><text x="403.0" y="386" class="v">7.70</text></g><g class="c"><title>Hs (Z 108)
+ionization, NIST: 7.6000 eV (NIST: derived)
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 5f14 6d6
+configuration, NIST: 1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 5s2 5p6 4f14 5d10 6s2 6p6 5f14 6d6 7s2
+2S+1 ours: 5</title><rect x="432" y="342" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="437" y="355" class="z">108</text><text x="459.0" y="373" class="s">Hs</text><text x="459.0" y="386" class="v">7.60</text></g><g class="c"><title>Mt (Z 109)
+ionization: not in NIST&#x27;s table
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 
+configuration, NIST: 
+2S+1 ours: 4</title><rect x="488" y="342" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="493" y="355" class="z">109</text><text x="515.0" y="373" class="s">Mt</text><text x="515.0" y="386" class="v"></text></g><g class="c"><title>Ds (Z 110)
+ionization: not in NIST&#x27;s table
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 
+configuration, NIST: 
+2S+1 ours: 3</title><rect x="544" y="342" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="549" y="355" class="z">110</text><text x="571.0" y="373" class="s">Ds</text><text x="571.0" y="386" class="v"></text></g><g class="c"><title>Rg (Z 111)
+ionization: not in NIST&#x27;s table
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 
+configuration, NIST: 
+2S+1 ours: 2</title><rect x="600" y="342" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="605" y="355" class="z">111</text><text x="627.0" y="373" class="s">Rg</text><text x="627.0" y="386" class="v"></text></g><g class="c"><title>Cn (Z 112)
+ionization: not in NIST&#x27;s table
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 
+configuration, NIST: 
+2S+1 ours: 1</title><rect x="656" y="342" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="661" y="355" class="z">112</text><text x="683.0" y="373" class="s">Cn</text><text x="683.0" y="386" class="v"></text></g><g class="c"><title>Nh (Z 113)
+ionization: not in NIST&#x27;s table
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 
+configuration, NIST: 
+2S+1 ours: 2</title><rect x="712" y="342" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="717" y="355" class="z">113</text><text x="739.0" y="373" class="s">Nh</text><text x="739.0" y="386" class="v"></text></g><g class="c"><title>Fl (Z 114)
+ionization: not in NIST&#x27;s table
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 
+configuration, NIST: 
+2S+1 ours: 3</title><rect x="768" y="342" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="773" y="355" class="z">114</text><text x="795.0" y="373" class="s">Fl</text><text x="795.0" y="386" class="v"></text></g><g class="c"><title>Mc (Z 115)
+ionization: not in NIST&#x27;s table
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 
+configuration, NIST: 
+2S+1 ours: 4</title><rect x="824" y="342" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="829" y="355" class="z">115</text><text x="851.0" y="373" class="s">Mc</text><text x="851.0" y="386" class="v"></text></g><g class="c"><title>Lv (Z 116)
+ionization: not in NIST&#x27;s table
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 
+configuration, NIST: 
+2S+1 ours: 3</title><rect x="880" y="342" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="885" y="355" class="z">116</text><text x="907.0" y="373" class="s">Lv</text><text x="907.0" y="386" class="v"></text></g><g class="c"><title>Ts (Z 117)
+ionization: not in NIST&#x27;s table
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 
+configuration, NIST: 
+2S+1 ours: 2</title><rect x="936" y="342" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="941" y="355" class="z">117</text><text x="963.0" y="373" class="s">Ts</text><text x="963.0" y="386" class="v"></text></g><g class="c"><title>Og (Z 118)
+ionization: not in NIST&#x27;s table
+Hartree-Fock: not run (Z &gt; 18)
+configuration, ours: 
+configuration, NIST: 
+2S+1 ours: 1</title><rect x="992" y="342" width="54" height="50" rx="4" fill="url(#hatch)" stroke="#fff" stroke-width="2"/><text x="997" y="355" class="z">118</text><text x="1019.0" y="373" class="s">Og</text><text x="1019.0" y="386" class="v"></text></g>
+</svg>
+<p style="font-size:12px;color:#555">Data: NIST Atomic Spectra Database (<code>registry/data/nist_ionization_energies.csv</code>).
+A value NIST marks as derived is said so in the hover. Computed: <code>physics.atoms.atom.Atom</code>.</p>

@@ -29,7 +29,7 @@ from .machine import test_conservation, test_loop, test_plate, test_reflect, tes
 from .modem import test_e12_tick, test_families_seesaw, test_forces, test_views, test_four_frame_window, test_light, test_modem, test_momentum, test_recoil, test_seesaw, test_places, test_screen
 from .molecules import test_hydrogen as test_hydrogen_molecule, test_water
 from .nuclei import test_census, test_chart, test_day_split, test_few_body, test_force, test_period_product, test_seesaws, test_slots, test_sweep
-from .particles import test_higgs, test_masses, test_particles, test_vertices
+from .particles import test_higgs, test_masses, test_measured, test_particles, test_vertices
 from .quantum import test_born, test_exchange, test_fermions, test_spin, test_thread
 from .spacetime import test_dictionary, test_durations, test_stretch, test_ways
 from .thermo import test_boltzmann, test_information
@@ -43,7 +43,7 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("modem", test_modem), ("modem/screen", test_screen), ("modem/four-frame window", test_four_frame_window), ("modem/places", test_places), ("modem/e12 tick", test_e12_tick), ("modem/light", test_light), ("modem/momentum", test_momentum), ("modem/recoil", test_recoil), ("modem/seesaw", test_seesaw), ("modem/families seesaw", test_families_seesaw), ("modem/views", test_views), ("modem/forces", test_forces), ("pipeline", test_pipeline), ("observer", test_observer), ("sides", test_sides),
     ("spacetime/dictionary", test_dictionary), ("spacetime/durations", test_durations), ("spacetime/stretch", test_stretch), ("spacetime/ways", test_ways),
     ("particles", test_particles), ("particles/masses", test_masses), ("particles/vertices", test_vertices),
-    ("particles/higgs", test_higgs),
+    ("particles/higgs", test_higgs), ("particles/measured", test_measured),
     ("quantum/born", test_born), ("quantum/spin", test_spin), ("quantum/exchange", test_exchange),
     ("quantum/fermions", test_fermions), ("quantum/thread", test_thread),
     ("light", test_light), ("light/kernel", test_kernel), ("light/coupling", test_coupling),

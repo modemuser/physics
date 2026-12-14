@@ -121,6 +121,66 @@ def test_p_minus_e_is_never_a_root() -> None:
     assert seen == Counter({(0, False, None): 30, (1, False, None): 60, (2, False, None): 10})
 
 
+def test_hydrogen_as_four_holons_the_two_seesaws_sum_to_nothing() -> None:
+    """Run 2455. Hydrogen as four holons: p(k), e(l) and the other seesaw, n(l), nu(k). Since e = -p, nu = -n and
+    w = n - p is one root for every slot, p(k) + e(l) + n(l) + nu(k) = w - w = 0. Of all 10^4 slot quartets 310 sum to
+    zero: these 100 (k = j, l = m), 90 that are two zeros (p + e on one slot, n + nu on one slot), and 120 more where two
+    pairs of proton roots share a sum, p(k) + p(m) = p(l) + p(j). Under the tick every one of the 210 with k != l
+    is (p, e, n, nu) on even ticks and (n, nu, p, e) on odd: the two seesaws stand in opposition, one pair hydrogen
+    while the other is neutron and neutrino. All four carry E = 15: the quartet weighs 60 with root sum zero, and its
+    two sides balance, at rest."""
+    import numpy as np
+    from physics.machine import tick
+    W = tick.tick_matrix()
+    zero = [(k, l, m, j) for k in SLOTS for l in SLOTS for m in SLOTS for j in SLOTS
+            if not any(S.proton(k) + S.electron(l) + S.neutron(m) + S.neutrino(j))]
+    assert Counter((k == j, l == m, k == l) for k, l, m, j in zero) == Counter(
+        {(True, True, False): 90, (True, True, True): 10, (False, False, True): 90, (False, False, False): 120})
+    for k, l, m, j in zero:
+        if not (k == j and l == m) and k != l:
+            assert S.proton(k) + S.proton(m) == S.proton(l) + S.proton(j)
+    role = {}
+    for k in SLOTS:
+        for name, f in (("p", S.proton), ("n", S.neutron), ("e", S.electron), ("nu", S.neutrino)):
+            role[tuple(f(k))] = name
+    for k, l, m, j in zero:
+        if k == l:
+            continue
+        q = [np.array(f(x)) for f, x in ((S.proton, k), (S.electron, l), (S.neutron, m), (S.neutrino, j))]
+        for t in range(30):
+            Wt = np.linalg.matrix_power(W, t)
+            got = tuple(role.get(tuple(int(x) for x in Wt @ v)) for v in q)
+            assert got == (("p", "e", "n", "nu") if t % 2 == 0 else ("n", "nu", "p", "e"))
+    for f in (S.proton, S.electron, S.neutron, S.neutrino):
+        assert {energy(f(k)) for k in SLOTS} == {15}
+    for k in SLOTS:
+        for l in SLOTS:
+            if k != l:
+                four = (S.proton(k), S.electron(l), S.neutron(l), S.neutrino(k))
+                odd, even = (sum(x) for x in zip(*(F.sides(Root(a)) for a in four)))
+                assert odd == even == 30
+
+
+def test_hydrogen_weighs_its_proton_seesaw_not_the_mean_of_both() -> None:
+    """Run 2455, against measurement (particles.measured, the PDG table: m_p, m_n, m_e; the neutrino's mass, below
+    1e-6 MeV, taken as 0). In the holon all four roots weigh 15, so the mean of the two seesaws,
+    (E(p) + E(e) + E(n) + E(nu)) / 2 = 30, equals E(p) + E(e): there the mean and the sum cannot be told apart. On the
+    screen they can. The mean would put hydrogen (m_n - m_p - m_e) / 2 = 0.391 MeV above p + e; measured hydrogen sits
+    alpha^2 mu / 2 = 13.6 eV below it. So hydrogen weighs its proton seesaw: a mix (1 - x)(p + e) + x (n + nu) would need
+    x = -B / (m_n - m_p - m_e) = -1.74e-5, a negative weight, i.e. no mix."""
+    from physics.particles import measured as M
+    assert sum(energy(f(SLOTS[0])) for f in (S.proton, S.electron, S.neutron, S.neutrino)) / 2 == 30
+    m_p, m_n, m_e, m_nu = M.mass("S016").value, M.mass("S017").value, M.mass("S003").value, 0.0
+    alpha = 1 / 137.035999
+    B = alpha ** 2 / 2 * m_e / (1 + m_e / m_p)
+    assert abs(B * 1e6 - 13.598) < 0.001
+    m_H = m_p + m_e - B
+    mean = (m_p + m_e + m_n + m_nu) / 2
+    assert abs((mean - (m_p + m_e)) - 0.39117) < 1e-5 and mean - m_H > 25000 * B
+    x = (m_H - (m_p + m_e)) / ((m_n + m_nu) - (m_p + m_e))
+    assert -1.75e-5 < x < -1.73e-5
+
+
 def main() -> int:
     for k, t in list(globals().items()):
         if k.startswith("test_"):

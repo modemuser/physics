@@ -97,7 +97,8 @@ def test_the_big_sheet_is_minimal() -> None:
     assert C.split_cell(r"$\tfrac{3}{30}$: the hour (put in)") == ("", r"$\tfrac{3}{30}$$^\dagger$")
     assert C.split_cell(r"$E=E_e+E_o$: $6,12,14,15,19,20,30$") == (r"$E=E_e+E_o$", r"$6,12,14,15,19,20,30$")
     assert C.split_cell("one link a step") == ("one link a step", "")
-    assert C.BIG_GROUPS[0][0] == "the alphabet" and len(C.ALPHABET) == 4                # aleph, gimel, daleth, beth
+    assert [g for g, _ in C.BIG_GROUPS[:3]] == ["the alphabet", "the shares", "the laws with the ticks"]
+    assert len(C.ALPHABET) == 4                                                          # aleph, gimel, daleth, beth
     rows = [r for _, rs in C.BIG_GROUPS for r in rs]
     shown = {(k, p) for r in rows for k, n, _ in C.BIG_COLUMNS for c in [C.big_cell(r, k, n)] if c for p in c[1].split(", ")}
     assert C.POP <= shown, C.POP - shown                                                 # every bold constant is on the sheet

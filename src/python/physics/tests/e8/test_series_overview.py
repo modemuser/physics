@@ -185,6 +185,60 @@ def test_the_alphabet_is_born_on_the_storeys() -> None:
     assert S.group_order(4) == u["ℶ"] == S.positive_real_roots(8, 40)
 
 
+def test_the_shares_build_up_to_the_chronon() -> None:
+    """From alpha + omega = 1 alone: u = omega - alpha, N = alpha/omega, 4 alpha omega = 1 - u^2, psi = 2 omega, and at
+    alpha = omega (no choice) u = 0, N = 1, 4 alpha omega = 1, psi = 1. The chronon makes them whole: its two sides give
+    B = E_e + E_o, alpha = E_o/B, omega = E_e/B, so u = p/E, 4 alpha omega B^2 = m^2 = 4 E_e E_o, alpha/omega = E_o/E_e
+    (1/T = ln(alpha/omega), the holon's temperature); over the 240 roots alpha omega takes 1/4, 6/25, 90/361 and 2/9,
+    the last at the sides (10, 5), alpha = 1/3 and omega = 2/3."""
+    from physics.machine import reflect as F
+    from physics.modem import projection as P
+    from physics.tests.modem.test_light import ROOTS
+    a = sp.symbols("alpha", positive=True)
+    w = 1 - a
+    u = w - a
+    assert sp.simplify(4 * a * w - (1 - u ** 2)) == 0
+    half = {a: sp.Rational(1, 2)}
+    assert (u.subs(half), (a / w).subs(half), (4 * a * w).subs(half), (2 * w).subs(half)) == (0, 1, 1, 1)
+    products = set()
+    for root in ROOTS:
+        e, o = F.sides(root)
+        B = e + o
+        al, om = Fraction(o, B), Fraction(e, B)
+        assert al + om == 1 and P.u_from_shares(al, om) == Fraction(e - o, e + o)
+        assert 4 * al * om * B * B == 4 * e * o and al / om == Fraction(o, e)
+        products.add(al * om)
+    assert products == {Fraction(1, 4), Fraction(6, 25), Fraction(90, 361), Fraction(2, 9)}
+    assert P.alpha_omega_from_u(Fraction(-1, 3)) == (Fraction(2, 3), Fraction(1, 3))
+
+
+def test_the_laws_carry_the_ticks() -> None:
+    """The familiar laws with the ticks written in (aleph 1, gimel 10, daleth 30, beth 120): a window of k ticks reads
+    E_k = m c^2 daleth/k (the day m c^2, the hour 3 m c^2, the tick daleth m c^2, the year m c^2/4); the walk's scale
+    kappa = m c^2/daleth with the raster's unit sqrt(3 daleth/2) = 3 sqrt5 (hbar/mc); alpha_em = (1 - u^2)/beth =
+    4 alpha omega/beth = alpha omega/daleth (1/beth at u = 0, 1/128 at the hinge u = -1/4); alpha_W = 1/daleth,
+    alpha_s = 3/daleth = 1/gimel; alpha_G = alpha_em 2^-beth (put in); N alpha_G^2 = 16 beth = |W(E5)|."""
+    import math
+    from physics import config
+    from physics.machine import tick
+    from physics.modem import projection as P
+    from physics.modem import windows
+    from physics.nuclei import few_body
+    aleph, gimel, daleth, beth = 1, tick.HOUR, tick.DAY, tick.YEAR
+    assert (gimel, daleth, beth) == (10, 30, 120)
+    assert [windows.energy_gev(k, 1.0) for k in (daleth, gimel, aleph, beth)] == [1.0, 3.0, 30.0, 0.25]
+    kappa, unit = few_body.walk_scale(1.0)
+    assert kappa == 1.0 / daleth and math.isclose(unit, math.sqrt(3 * daleth / 2)) and math.isclose(unit, 3 * math.sqrt(5))
+    for u in (Fraction(0), Fraction(-1, 4)):
+        al, om = P.alpha_omega_from_u(u)
+        assert P.fine_structure(u) == (1 - u * u) / beth == 4 * al * om / beth == al * om / daleth
+    assert P.fine_structure(Fraction(0)) == Fraction(1, beth) and P.fine_structure(Fraction(-1, 4)) == Fraction(1, 128)
+    assert P.weak_coupling() == Fraction(1, daleth) and P.strong_coupling() == Fraction(3, daleth) == Fraction(1, gimel)
+    assert config.get("gravity_halvings") == beth
+    assert P.gravitational_coupling(Fraction(0)) == P.fine_structure(Fraction(0)) / 2 ** beth
+    assert config.get("universe_combinations") == 16 * beth == S.group_order(5)
+
+
 def test_the_holon_gives_each_quantity_its_numbers() -> None:
     """E8 over its 240 roots (the sides E_e, E_o of a day): time 1 tick, a day 30 (the clock Phi_30); energy
     E = E_e + E_o whole, 6 to 30; momentum p = E_e - E_o whole, 0, +-1, +-3, +-5; velocity u = p/E a fraction, 0,

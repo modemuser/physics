@@ -783,14 +783,63 @@ ALPHABET: dict[str, dict] = {
         "holon": (r"$120$ positive roots", ALPHA),
         "projection": (r"$\beth=\sum_i\delta_i^2=4\daleth$, $\beth=120$", ALPHA)},
 }
-BIG_GROUPS = (("the alphabet", tuple(ALPHABET)),) + tuple(ROW_GROUPS) + tuple(CONSTANT_GROUPS)
+SH = _SO + "test_the_shares_build_up_to_the_chronon"
+LAWS = _SO + "test_the_laws_carry_the_ticks"
+# The shares (14 Dec): the formulas of alpha + omega = 1, built up to the chronon, whose two sides make them whole.
+SHARES: dict[str, dict] = {
+    r"$u=\omega-\alpha$": {
+        "E0": (r"$u=\omega-\alpha$; at $\alpha=\omega$: $u=0$", SH),
+        "holon": (r"$u=p/E$: $0$, $\frac1{19}$, $\frac15$, $\frac13$", SH),
+        "projection": (r"$u=\sin\theta=\tanh\varphi$", _R("velocity", "projection")),
+        "lens": (r"$u=\tanh y$", _R("velocity", "lens"))},
+    r"$N=\alpha/\omega$": {
+        "E0": (r"$N=\alpha/\omega$; $N=1$", SH),
+        "holon": (r"$N=E_o/E_e$", SH),
+        "projection": (r"$N=e^{-2\varphi}$", _R("time", "projection")),
+        "lens": (r"$N=e^{-2y}$", _R("time", "lens"))},
+    r"$4\alpha\omega=1-u^2$": {
+        "E0": (r"$4\alpha\omega=1-u^2$", SH),
+        "holon": (r"$m^2=4\alpha\omega B^2=4E_eE_o$; $\alpha\omega$: $\frac14$, $\frac6{25}$, $\frac{90}{361}$, $\frac29$", SH),
+        "projection": (r"$m^2=4B^2\alpha\omega$", _R("mass", "projection"))},
+    r"$1/T=\ln(\alpha/\omega)$": {
+        "E0": (r"$1/T=\ln(\alpha/\omega)$; $1/T=0$", SH),
+        "holon": (r"$1/T=\ln(E_o/E_e)$", _R("temperature", "holon")),
+        "projection": (r"$1/T=-2\varphi$", _R("temperature", "projection"))},
+    r"$\psi=2\omega$": {
+        "E0": (r"$\psi=2\omega$; $\psi=1$", SH),
+        "projection": (r"$\psi^2=(2\omega)^2$", _R("distance", "projection"))},
+    r"$\chi$: $B=E_e+E_o$": {
+        "E1": (r"$\chi=\pm a$", ALPHA),
+        "holon": (r"$\alpha=E_o/B$, $\omega=E_e/B$, $B=E_e+E_o$: $6, 12, 14, 15, 19, 20, 30$", SH)},
+}
+# The familiar laws with the ticks written in (14 Dec): the whole numbers under them are the new part.
+TICK_LAWS: dict[str, dict] = {
+    r"$E_k=mc^2\daleth/k$": {
+        "projection": (r"$E_k=mc^2\daleth/k$: $E_\daleth=mc^2$, $E_\gimel=3mc^2$, $E_\aleph=\daleth mc^2$, $E_\beth=mc^2/4$", LAWS),
+        "einstein": (r"$E=mc^2$", _R("light", "einstein"))},
+    r"$\kappa=mc^2/\daleth$": {
+        "screen": (r"$\kappa=mc^2/\daleth$, $u=\sqrt{3\daleth/2}\,\hbar/mc$: $3\sqrt5$", LAWS)},
+    r"$\alpha_{em}=(1-u^2)/\beth$": {
+        "holon": (r"$\alpha_{em}=1/\beth$: $\frac1{120}$", LAWS),
+        "projection": (r"$\alpha_{em}=\frac{1-u^2}{\beth}=\frac{\alpha\omega}{\daleth}$: $\frac1{128}$ at $u=-\frac14$", LAWS)},
+    r"$\alpha_W=1/\daleth$, $\alpha_s=1/\gimel$": {
+        "holon": (r"$\alpha_W=1/\daleth$, $\alpha_s=3/\daleth=1/\gimel$: $\frac1{30}$, $\frac1{10}$", LAWS)},
+    r"$\alpha_G=\alpha_{em}2^{-\beth}$": {
+        "holon": (r"$\alpha_G=\alpha_{em}2^{-\beth}$: $2^{-127}$ (put in)", LAWS)},
+    r"$N\alpha_G^2=16\beth$": {
+        "E5": (r"$|W|=16\beth$: $1920$", LAWS),
+        "einstein": (r"$N\alpha_G^2=16\beth$: $1920$ (put in)", LAWS)},
+}
+BIG_ROWS = {**ALPHABET, **SHARES, **TICK_LAWS}
+BIG_GROUPS = (("the alphabet", tuple(ALPHABET)), ("the shares", tuple(SHARES)),
+              ("the laws with the ticks", tuple(TICK_LAWS))) + tuple(ROW_GROUPS) + tuple(CONSTANT_GROUPS)
 
 # What pops (bold): a constant at the column where it is born or where storeys meet, nowhere else.
 POP = {("E0", r"$\aleph=1$"), ("E1", r"$2$"), ("E3", r"$3$"), ("E4", r"$5$"), ("E4", r"$\varphi=2\cos\frac\pi5$"),
        ("E4", r"$|W|=120$"), ("E4", r"$10$"), ("E5", r"$|W|=1920$"), ("holon", r"$30$"), ("holon", r"$\daleth=30$"),
        ("holon", r"$1/\alpha=120$"), ("projection", r"$\daleth=30$"), ("projection", r"$\beth=120$"),
        ("projection", r"$\frac1{128}$"), ("projection", r"$\alpha_G=2^{-127}$$^\dagger$"),
-       ("projection", r"$\delta=\tfrac29$")}
+       ("projection", r"$\delta=\tfrac29$"), ("holon", r"$\frac29$"), ("E5", r"$1920$")}
 
 
 def _pop(key: str, constants: str) -> str:
@@ -804,8 +853,8 @@ def _visible(latex: str) -> int:
 
 def big_cell(row_name: str, key: str, n: int | None) -> tuple[str, str] | None:
     """(mathematics, constants) of a row at a column of the big sheet; None where open, ("---", "") where it cannot be"""
-    if row_name in ALPHABET:
-        x = ALPHABET[row_name].get(key)
+    if row_name in BIG_ROWS:
+        x = BIG_ROWS[row_name].get(key)
         return split_cell(x[0]) if x else None
     if n == 0:
         return "", "$1$"
@@ -836,7 +885,7 @@ def render_big() -> str:
                       for c in [cells[r, k]] if c) for k, _, _ in BIG_COLUMNS if k not in empty}
     width = {k: "0.9cm" if k in empty else f"{min(6.5 if n is None else 4.6, max(1.2, 0.16 * longest[k] + 0.3)):.1f}cm"
              for k, n, _ in BIG_COLUMNS}
-    spec = r">{\bfseries}p{1.9cm}|" + "|".join(
+    spec = r">{\bfseries}p{3.0cm}|" + "|".join(
         ("|" if n is None and k == VIEWS[0] else "") + rf">{{\raggedright\arraybackslash}}p{{{width[k]}}}"
         for k, n, _ in BIG_COLUMNS)
     top, sub = [], []

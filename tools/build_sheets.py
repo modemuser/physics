@@ -26,6 +26,7 @@ from site_common import (  # noqa: E402
     REPO_URL,
     SITE_BASE_URL,
     SITE_TITLE,
+    insert_site_nav,
     site_nav,
     site_version,
     theme_init_script,
@@ -82,8 +83,8 @@ def render_page(title: str, body: str, mathjax: bool = True) -> str:
         f"{mj}"
         "</head>\n"
         "<body>\n"
-        "<div class='site-wrap'>\n"
         f"{site_nav(active='sheets', prefix='../')}\n"
+        "<div class='site-wrap'>\n"
         f"{body}\n"
         f"<footer class='site-foot'>Generated from <code>physics.cheatsheet</code> by <code>tools/build_sheets.py</code>. "
         f"Cells live once in the package. · <a href='{REPO_URL}'>Source repository</a></footer>\n"
@@ -290,20 +291,21 @@ def build_pdg_placeholder_html() -> str:
 
 HYPERCUBE_BLURB = ("The cube of physics: the units' four directions as a tesseract; "
                    "turn it to see each law on its edge or face.")
-# the site's nav on the hypercube page, styled with the page's own colours (its palette follows the system theme, so the
-# nav carries no theme button)
-HYPERCUBE_NAV_CSS = (
-    "<style>.sitenav{font:13px/1.4 -apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;display:flex;"
-    "flex-wrap:wrap;align-items:center;gap:.45rem 1rem;padding:.6rem 12px;border-bottom:1px solid var(--faint)}"
-    ".sitenav a,.sitenav a:visited{color:var(--even);text-decoration:none}.sitenav a:hover{text-decoration:underline}"
-    ".sitenav a.home,.sitenav a.home:visited{color:var(--fg);font-weight:600;margin-right:.35rem}"
-    ".sitenav b{color:var(--fg)}.sitenav .sep{color:var(--faint)}</style>"
-)
+def _follow_site_theme(raw: str) -> str:
+    """A page whose palette follows only the system theme (@media (prefers-color-scheme: dark) { :root { ... } }) made
+    to follow the site's theme button as well: data-theme on <html> wins over the system."""
+    m = re.search(r"@media \(prefers-color-scheme: dark\) \{\s*:root \{(.*?)\}\s*\}", raw, re.S)
+    if not m:
+        return raw
+    dark = m.group(1)
+    rule = ("@media (prefers-color-scheme: dark) {\n  :root:not([data-theme=\"light\"]) {" + dark + "}\n}\n"
+            ":root[data-theme=\"dark\"] {" + dark + "}")
+    return raw[:m.start()] + rule + raw[m.end():]
 
 
 def publish_hypercube_html(raw: str) -> str:
-    """sheets/hypercube.html (written by tools/hypercube.py, self-contained) with the site's title and nav put in; the
-    page's own content is not touched."""
+    """sheets/hypercube.html (written by tools/hypercube.py, self-contained) with the site's title and menu put in, and
+    its palette following the menu's theme button; the page's own content is not touched."""
     if SITE_TITLE not in raw:
         raw = re.sub(
             r"<title>(.*?)</title>",
@@ -311,23 +313,19 @@ def publish_hypercube_html(raw: str) -> str:
             raw,
             count=1,
         )
-    nav = re.sub(r"<button class='wbtheme'.*?</button>", "", site_nav(active="sheets", prefix="../"))
-    raw = raw.replace("</head>", HYPERCUBE_NAV_CSS + "\n</head>", 1)
-    return re.sub(r"<body[^>]*>", lambda m: m.group(0) + "\n" + nav, raw, count=1)
+    return insert_site_nav(_follow_site_theme(raw), active="sheets", prefix="../")
 
 
-NIST_NAV_CSS = (
-    "\n.sitenav{font:13px/1.4 -apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;display:flex;"
-    "flex-wrap:wrap;align-items:center;gap:.45rem 1rem;padding:.6rem 0;margin-bottom:1rem;"
-    "border-bottom:1px solid #dcd8cf}"
-    ".sitenav a,.sitenav a:visited{color:#7a4b1f;text-decoration:none}.sitenav a:hover{text-decoration:underline}"
-    ".sitenav a.home,.sitenav a.home:visited{color:#1b1b1b;font-weight:600;margin-right:.35rem}"
-    ".sitenav b{color:#1b1b1b}.sitenav .sep{color:#6b675f}"
+# The NIST sheet is a light page (its colours are fixed in its SVG): it sits on the site's background as a light card,
+# under the site's menu; its own line of links is moved under its title.
+NIST_FRAME_CSS = (
+    "body{margin:0;padding:0 19.2px;background:var(--sn-bg);font:15px/1.5 system-ui,sans-serif}"
+    ".nistwrap{margin:24px auto;max-width:1120px;padding:16px;color:#1b1b1b;background:#fbfbf8;border-radius:10px}"
 )
 
 
 def publish_nist_html(raw: str) -> str:
-    """sheets/nist.html with the site's title and nav put in; the page's own content is not touched."""
+    """sheets/nist.html with the site's title and menu put in; the page's own content is not touched."""
     if SITE_TITLE not in raw:
         raw = re.sub(
             r"<title>(.*?)</title>",
@@ -335,16 +333,19 @@ def publish_nist_html(raw: str) -> str:
             raw,
             count=1,
         )
-    nav = re.sub(r"<button class='wbtheme'.*?</button>", "", site_nav(active="sheets", prefix="../"))
-    if "</style>" in raw:
-        raw = raw.replace("</style>", NIST_NAV_CSS + "\n</style>", 1)
-    elif "</head>" in raw:
-        raw = raw.replace("</head>", "<style>" + NIST_NAV_CSS + "</style>\n</head>", 1)
-    if re.search(r"<body[^>]*>", raw):
-        raw = re.sub(r"<body[^>]*>", lambda m: m.group(0) + "\n" + nav, raw, count=1)
-    elif "</style>" in raw:
-        raw = raw.replace("</style>", "</style>\n" + nav, 1)
-    return raw
+    # its own body rule becomes the card's
+    raw = re.sub(r"(?m)^body\{", ".nistwrap{", raw, count=1)
+    # its line of links above the title goes under the title, as the page's sub-links
+    m = re.search(r"<p style=\"font-size:13px\">(.*?)</p>\s*(<h1>.*?</h1>)", raw, re.S)
+    if m:
+        raw = raw[:m.start()] + m.group(2) + "\n<p class='subnav'>" + m.group(1) + "</p>" + raw[m.end():]
+    if not re.search(r"<body[^>]*>", raw):
+        k = raw.index("</style>") + len("</style>")
+        raw = raw[:k] + "\n<body>\n<div class='nistwrap'>" + raw[k:] + "\n</div>\n</body>\n"
+    else:
+        raw = re.sub(r"<body[^>]*>", lambda mm: mm.group(0) + "\n<div class='nistwrap'>", raw, count=1)
+        raw = raw.replace("</body>", "</div>\n</body>", 1)
+    return insert_site_nav(raw, active="sheets", prefix="../", extra_css=NIST_FRAME_CSS)
 
 
 def build_index(stats: dict, pdfs: dict[str, bool], has_nist: bool, has_pdg: bool, ver: str,

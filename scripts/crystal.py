@@ -269,6 +269,16 @@ if WHICH == 'new' and os.path.isfile(HIST_P):
 page = tpl.replace('/*HIST*/', hist)
 if WHICH != 'new':
     page = page.replace('<b>the Lean crystal</b>', '<a href="crystal.html">the Lean crystal</a>')
+# the site's one menu, fixed on top (tools/site_common.py); the crystal's own bar and panels sit below it
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools')); import site_common
+CRYSTAL_BELOW_MENU = (
+    '#topbar{top:var(--sn-h)} #showbar{top:calc(var(--sn-h) + 8px)}'
+    ' .fp{top:calc(var(--sn-h) + var(--bar) + 6px);max-height:calc(100dvh - var(--sn-h) - var(--bar) - 20px)}'
+    ' aside{top:calc(var(--sn-h) + var(--bar) + 6px)} body.clean aside{top:calc(var(--sn-h) + 10px)}'
+    ' #hist{top:calc(var(--sn-h) + var(--bar))} body.clean #hist{top:var(--sn-h)}'
+    ' @media (max-width:760px){aside, body.clean aside{top:auto}}'
+)
+page = site_common.insert_site_nav(page, active='map', prefix='', fixed=True, extra_css=CRYSTAL_BELOW_MENU)
 open(OUT, 'w', encoding='utf-8').write(
     page.replace('/*DATA*/', json.dumps(data, ensure_ascii=False).replace('</', '<\\/'))
 )

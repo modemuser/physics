@@ -8,6 +8,9 @@ name -> holodeck scene). Run from anywhere: python3 scripts/webbook.py"""
 import json, os, re, subprocess, sys, tempfile, html
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.join(root, 'tools'))
+import site_common   # the site's one menu, its stylesheet and the theme button (tools/site_common.py)
 SITE = root + '/site'   # the pages are written here, as GitHub Pages serves them (not tracked; tools/build_site.sh)
 # the base page style (colours of both themes, body type); taken over from the retired scripts/spine.py
 CSS = """
@@ -17,11 +20,11 @@ CSS = """
 * { box-sizing: border-box; } html { scroll-behavior: smooth; }
 body { margin:0; background:var(--bg); color:var(--fg); font: 17px/1.6 Georgia, 'Iowan Old Style', 'Times New Roman', serif; }
 .wrap { display:grid; grid-template-columns: 17rem minmax(0, 46rem); gap: 2.5rem; max-width: 68rem; margin: 0 auto; padding: 1.5rem 1rem 6rem; }
-nav { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow:auto; font: 13px/1.4 -apple-system, 'Helvetica Neue', Arial, sans-serif; }
-nav h2 { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 1.1em 0 .3em; }
-nav a { display:block; color: inherit; text-decoration:none; padding: 2px 0 2px 8px; border-left: 2px solid transparent; }
-nav a:hover { border-left-color: var(--acc); } nav a.empty { color: var(--muted); }
-nav .ch { font-weight: 600; margin-top: .8em; padding-left: 0; }
+.wrap > nav { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow:auto; font: 13px/1.4 -apple-system, 'Helvetica Neue', Arial, sans-serif; }
+.wrap > nav h2 { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 1.1em 0 .3em; }
+.wrap > nav a { display:block; color: inherit; text-decoration:none; padding: 2px 0 2px 8px; border-left: 2px solid transparent; }
+.wrap > nav a:hover { border-left-color: var(--acc); } .wrap > nav a.empty { color: var(--muted); }
+.wrap > nav .ch { font-weight: 600; margin-top: .8em; padding-left: 0; }
 header h1 { font-size: 2rem; line-height: 1.2; margin: .2em 0 .2em; } header .sub { font-size: 1.15rem; margin: 0 0 .4em; } header .by { color: var(--muted); font-style: italic; }
 .abstract { border-left: 3px solid var(--line); padding-left: 1rem; color: var(--fg); }
 h1.part { font-size: 1.15rem; letter-spacing: .06em; text-transform: uppercase; margin: 4rem 0 0; padding: .6rem 0; border-top: 3px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -45,8 +48,8 @@ dl.terms { margin: .2em 0; } dl.terms dt { font-weight: 600; float: left; clear:
 .fig { margin: 1.4rem 0; } .fig svg { max-width: 100%; height: auto; } .fig h4 { margin: 0 0 .4em; } .moves a { color: var(--acc); } .fig figcaption { font: 13px/1.45 -apple-system, 'Helvetica Neue', Arial, sans-serif; color: var(--muted); margin-top: .4em; }
 .cite { font-size: .85em; } .missing { color: #c0392b; font-size: .85em; } ol.refs { font: 14px/1.5 -apple-system, 'Helvetica Neue', Arial, sans-serif; padding-left: 2em; } ol.refs li { margin: .4em 0; }
 .math.display { display:block; margin: .8em 0; overflow-x:auto; } code { font-size: .88em; }
-@media (max-width: 860px) { .wrap { grid-template-columns: minmax(0,1fr); } nav { position: static; max-height: none; } }
-@media print { nav { display:none; } .wrap { display:block; } .box { break-inside: avoid; } }
+@media (max-width: 860px) { .wrap { grid-template-columns: minmax(0,1fr); } .wrap > nav { position: static; max-height: none; } }
+@media print { .wrap > nav { display:none; } .wrap { display:block; } .box { break-inside: avoid; } }
 """
 EXTRA = """
 :root { --link:#8f4f12; --blank:#a03c14; }
@@ -55,10 +58,7 @@ EXTRA = """
 .wb a, .wb a:visited { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; text-decoration-color: color-mix(in srgb, var(--link) 35%, transparent); }
 .wb a:hover { text-decoration-color: var(--link); }
 .wb a[role="doc-biblioref"], .wb .citation a { text-decoration: none; }
-.wbtheme { margin-left: auto; font: 12px/1 -apple-system, 'Helvetica Neue', Arial, sans-serif; color: var(--muted); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; cursor: pointer; }
-.wbtheme:hover { color: var(--fg); border-color: var(--muted); }
 .wb div.center { text-align: center; font-size: 0.92em; margin: 0.6rem 0 1.2rem; }
-.wbtop { max-width: 72rem; margin: 0 auto; padding: 0 1.2rem; }
 .wbpage { display: grid; grid-template-columns: minmax(0, 46rem); justify-content: center; gap: 0 3.5rem; max-width: 72rem; margin: 0 auto; padding: 0 1.2rem 6rem; }
 @media (min-width: 1100px) { .wbpage.hastoc { grid-template-columns: 15rem minmax(0, 46rem); } }
 .wb { min-width: 0; }
@@ -97,10 +97,6 @@ p.author { color: var(--muted); font-style: italic; margin: 0 0 1.4rem; }
 .wb figure { margin: 1.6rem 0; text-align: center; } .wb figcaption { text-align: left; margin-top: .5rem; }
 .wb #refs { font-size: 14px; } .wb hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
 
-.wbnav { font: 13px/1.4 -apple-system, 'Helvetica Neue', Arial, sans-serif; display:flex; flex-wrap:wrap; gap:.4rem .9rem; padding:.7rem 0; border-bottom:1px solid var(--line); margin-bottom:1rem; }
-.wbnav a, .wbnav a:visited { color: var(--acc); text-decoration:none; } .wbnav b { color: var(--fg); }
-.wbnav .pdf { color: var(--muted); font-size: 12px; }
-.wbnav a.home, .wbnav a.home:visited { color: var(--fg); font-weight: 600; margin-right: .6rem; }
 .wbmk { font: 11px/1 -apple-system, Arial, sans-serif; color: var(--muted); white-space: nowrap; }
 .wbmk a { color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--muted); }
 .wbmk-L { color: var(--lean); } .wbmk-L a { color: var(--lean); border-color: var(--lean); }
@@ -145,32 +141,27 @@ CSL = """<?xml version="1.0" encoding="utf-8"?>
 REPO_URL = 'https://github.com/modemuser/physics'   # home: the repository, where the README is the front door
 
 def nav(page):
-    items = [('physics', 'index.html', None, 'home'), ('the note', 'note.html', 'paper/note.pdf', 'note'), ('the letter', 'letter.html', 'paper/letter.pdf', 'letter'),
-             ('the article', 'article.html', 'paper/article.pdf', 'article'), ('the book', 'book.html', 'paper/book.pdf', 'book')]
-    if os.path.exists(root + '/paper/questions.tex'): items.append(('questions', 'questions.html', 'paper/questions.pdf', 'questions'))
-    if os.path.exists(root + '/HOW-IT-WAS-MADE.md'): items.append(('how it was made', 'how-it-was-made.html', None, 'made'))
-    if HOLO: items += [('the illustrated article', 'article-illustrated.html', None, 'article-illustrated'), ('the holodeck', 'holodeck/index.html', None, '')]
-    else: items += [('see', 'holodeck/index.html', None, '')]
-    items += [('sheets', 'sheets/index.html', None, ''), ('status', 'status/index.html', None, ''),
-              ('the map', 'one-map.html', None, ''), ('claims', 'claims/index.html', None, ''),
-              ('GitHub', REPO_URL, None, 'repo')]
-    out = ''
+    """The site's one menu (tools/site_common.site_nav, Read marked) and the papers' own sub-links, one secondary
+    line under the page's title: the four levels, the questions, how it was made, and this page's PDF."""
+    items = [('Note', 'note.html', 'paper/note.pdf', 'note'), ('Letter', 'letter.html', 'paper/letter.pdf', 'letter'),
+             ('Article', 'article.html', 'paper/article.pdf', 'article'), ('Book', 'book.html', 'paper/book.pdf', 'book')]
+    if os.path.exists(root + '/paper/questions.tex'): items.append(('Questions', 'questions.html', 'paper/questions.pdf', 'questions'))
+    if os.path.exists(root + '/HOW-IT-WAS-MADE.md'): items.append(('How it was made', 'how-it-was-made.html', None, 'made'))
+    if HOLO: items.append(('The illustrated article', 'article-illustrated.html', None, 'article-illustrated'))
     # with a version (CI writes paper/version.tex) the PDFs carry their download names (10 Dec):
     # paper/Exceptional-Universe-<Level>-<version>.pdf; without one, the local build's paper/<level>.pdf
     vf = os.path.join(root, 'paper', 'version.tex')
     ver = re.search(r'\\paperversion\}\{([^}]*)\}', open(vf).read()).group(1) if os.path.exists(vf) else None
+    links, current, pdf_here = [], '', None
     for name, href, pdf, key in items:
-        if key == 'home':
-            out += f'<a class="home" href="{href}" title="front page">&#8962; {name}</a>'; continue
-        if key == 'repo':
-            out += f'<a href="{href}" title="the repository: code, proofs, records and the README">{name}</a>'; continue
-        out += f'<b>{name}</b>' if key == page else f'<a href="{href}">{name}</a>'
-        if pdf and ver:
-            stem = pdf[len('paper/'):-len('.pdf')]
-            pdf = f'paper/Exceptional-Universe-{stem[:1].upper()}{stem[1:]}-{ver}.pdf'
-        if pdf: out += f' <a class="pdf" href="{pdf}">(PDF)</a>'
-    out += '<button class="wbtheme" id="wbtheme" type="button" title="switch between the light and the dark theme"></button>'
-    return f'<div class="wbnav">{out}</div>'
+        links.append((name, href))
+        if key == page or (page == 'article-illustrated' and key == 'article'):
+            current = name if key == page else current
+            if pdf:
+                stem = pdf[len('paper/'):-len('.pdf')]
+                pdf_here = f'paper/Exceptional-Universe-{stem[:1].upper()}{stem[1:]}-{ver}.pdf' if ver else pdf
+    if pdf_here: links.append(('PDF of this page', pdf_here))
+    return site_common.site_nav(active='read', prefix=''), site_common.subnav(links, current=current)
 
 def balanced(s, i):
     """s[i] == '{'; return index after the matching '}'."""
@@ -241,25 +232,22 @@ def build(tex_name, out_name, page, title):
     open(inp, 'w').write(tex)
     live = {k: v for k, v in json.load(open(root + '/scripts/webbook_live.json')).items() if os.path.exists(root + '/' + v)}   # a live figure only where its page is here
     meta = {'wblive': live}; json.dump(meta, open(d + '/meta.json', 'w'))
+    menu, sublinks = nav(page)
     tpl = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
-<script>try {{ var t = localStorage.getItem('eu-theme'); if (t) document.documentElement.setAttribute('data-theme', t); }} catch (e) {{}}</script>
+{site_common.theme_init_script()}
 <style>{CSS}{EXTRA}</style>
+{site_common.site_nav_style()}
 $math$
 $for(header-includes)$$header-includes$$endfor$
-</head><body><div class="wbtop">
-{nav(page)}
-<script>(function () {{ var b = document.getElementById('wbtheme'), r = document.documentElement;
-  function now() {{ return r.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }}
-  function say() {{ b.textContent = now() === 'dark' ? '\u2600 light' : '\u263E dark'; }}
-  b.onclick = function () {{ var t = now() === 'dark' ? 'light' : 'dark'; r.setAttribute('data-theme', t); try {{ localStorage.setItem('eu-theme', t); }} catch (e) {{}} say(); }};
-  say(); }})();</script>
-</div>
+</head><body>
+{menu}
 <div class="wbpage$if(wbtoc)$ hastoc$endif$">
 $if(wbtoc)$<details class="wbtoc" id="wbtoc"><summary>Contents</summary>$wbtoc$</details>$endif$
 <article class="wb">
 $if(title)$<h1 class="title">$title$</h1>$endif$
+{sublinks}
 $if(author)$<p class="author">$for(author)$$author$$endfor$</p>$endif$
 $body$
 <p class="livecap">Generated by scripts/webbook.py from {tex_name if md else 'paper/' + tex_name}; never edit by hand.{'' if md else ' Marks: L proven in Lean, C computed exactly, D computed in digits; each links to the index of records.'}</p>
@@ -274,6 +262,7 @@ $body$
     if (best === cur) return; if (cur !== null && links[cur]) links[cur].classList.remove('here'); cur = best;
     if (best >= 0) {{ links[best].classList.add('here'); var ch = links[best].closest('details.wbch'); if (ch !== auto) {{ if (auto && !auto.dataset.kept) auto.open = false; if (ch && !ch.open) {{ ch.open = true; auto = ch; }} else auto = null; }} if (wide.matches) {{ var lr = links[best].getBoundingClientRect(), tr = t.getBoundingClientRect(); if (lr.top < tr.top + 30 || lr.bottom > tr.bottom - 30) t.scrollTop += lr.top - tr.top - tr.height / 3; }} }} }}
   addEventListener('scroll', spy, {{ passive: true }}); spy(); }})();</script>
+{site_common.theme_toggle_script()}
 </body></html>'''
     open(d + '/tpl.html', 'w').write(tpl)
     open(d + '/numeric.csl', 'w').write(CSL)

@@ -266,6 +266,20 @@ def check_claims_theme(site_dir: str) -> None:
         assert "cite-box" not in stub and len(stub) < 1000, old_id
 
 
+def check_nav(site_dir: str) -> None:
+    """Every page carries the one site menu: same items, same order, its section marked, every link resolving
+    (tools/check_site_nav.py)."""
+    from check_site_nav import check_site_nav
+    n, probs = check_site_nav(site_dir)
+    assert n > 0, "no pages in site/"
+    assert not probs, f"{len(probs)} menu problem(s), e.g. " + "; ".join(probs[:5])
+    # the status pages' own sub-links are one secondary line under the title, not a second menu
+    for name in ("index", "iaea", "nist", "pdg"):
+        page = open(os.path.join(site_dir, "status", f"{name}.html"), encoding="utf-8").read()
+        assert page.count("<p class='subnav'>") == 1, name
+        assert page.index("<h1>") < page.index("<p class='subnav'>"), name
+
+
 def main() -> int:
     site_dir = os.path.join(ROOT, "site")
     check_sheets(site_dir)
@@ -275,6 +289,7 @@ def main() -> int:
     check_titles(site_dir)
     check_front_page(site_dir)
     check_claims_theme(site_dir)
+    check_nav(site_dir)
     print("test_site_data: all site JSON data matches physics package and registry.")
     return 0
 

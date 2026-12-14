@@ -99,7 +99,7 @@ aside svg { display: block; cursor: pointer; }
   <div class="ctl"><button id="play" title="Play (space)">Play</button><button id="prev" title="one step back (left arrow)">◂</button><button id="next" title="one step on (right arrow)">▸</button>
    <select id="speed" title="Speed of play"><option value="0.5">step ×½</option><option value="1">step ×1</option><option value="2" selected>step ×2</option><option value="4">step ×4</option><option value="8">step ×8</option><option value="16">step ×16</option><option value="day">a day a second</option></select></div>
   <div class="ctl zoom"><span style="color:var(--muted);font-size:12px">zoom</span><button data-z="0" title="Z0: everything on one screen (key -)">Z0</button><button data-z="1" title="Z1: glyphs and section names">Z1</button><button data-z="2" title="Z2: each section's records as rows">Z2</button><button data-z="3" title="Z3: a card per record (key +)">Z3</button></div>
-  <div class="ctl"><input id="q" type="search" placeholder="search id or words in titles" aria-label="Search"><span id="hits"></span><button id="theme" title="light or dark">light</button></div>
+  <div class="ctl"><input id="q" type="search" placeholder="search id or words in titles" aria-label="Search"><span id="hits"></span><span id="theme" hidden></span><!-- the theme button is the site menu's now; the id stays, a published address --></div>
  </div>
  <div class="row2">
   <div class="slider"><input id="at" type="range" min="0" value="0" aria-label="The days, each day's commits as steps"><div id="ruler"></div></div>
@@ -160,7 +160,10 @@ const SC = ST.map(st => { const tiles = []; st.forEach((b, bi) => b[5].forEach(t
 function tileAt(fi, t) { const s = SC[F[fi].st]; const x = s.byT.get(t); return x ? { ...x, bandName: s.bands[x.band].name } : null; }
 // ---- the view state ----
 let cur = F.length - 1, zoom = 0, sel = -1, hits = null, timer = null, sideKind = null, sideKey = null, fresh = new Set();
-try { zoom = +(localStorage.getItem('onemap-zoom') || 0); if (localStorage.getItem('onemap-light')) document.body.classList.add('light'); } catch (e) {}
+// the theme is the site's (the menu's button sets data-theme on <html>; else the system's)
+function siteLight() { const t = document.documentElement.getAttribute('data-theme'); return t ? t === 'light' : matchMedia('(prefers-color-scheme: light)').matches; }
+try { zoom = +(localStorage.getItem('onemap-zoom') || 0); } catch (e) {}
+if (siteLight()) document.body.classList.add('light');
 let COL = {}; function readColours() { const cs = getComputedStyle(document.body); for (const k of ['bg', 'panel', 'ink', 'muted', 'line', 'band', 'bandold', 'banddia', 'proven', 'computed', 'adopted', 'putin', 'open', 'off', 'quiet', 'faint', 'named', 'focus', 'new']) COL[k] = cs.getPropertyValue('--' + k).trim(); }
 readColours();
 function buckets() { const b = new Map(); for (let n = 0; n < N; n++) { if (code[n] < 0) continue; const t = tile[n]; let a = b.get(t); if (!a) b.set(t, a = []); a.push(n); } return b; }
@@ -485,8 +488,8 @@ $('q').addEventListener('input', () => { const q = $('q').value.trim().toLowerCa
   if (zoom <= 1) draw(1); else { for (const [n, el] of domEl) el.classList.toggle('hit', !!(hits && hits.has(n))); } });
 $('q').addEventListener('keydown', ev => { if (ev.key === 'Enter' && hits && hits.size) { const list = [...hits].filter(n => code[n] >= 0); if (!list.length) return; const i = list.indexOf(sel); openRec(list[(i + 1) % list.length]); } });
 // ---- theme, keys, resize ----
-$('theme').onclick = () => { const on = !document.body.classList.contains('light'); document.body.classList.toggle('light', on); $('theme').textContent = on ? 'dark' : 'light'; try { localStorage.setItem('onemap-light', on ? '1' : ''); } catch (e) {} readColours(); paintSwatches(); chartImg = null; drawChart(); if (zoom <= 1 && L) draw(1); };
-$('theme').textContent = document.body.classList.contains('light') ? 'dark' : 'light';
+function applyTheme() { document.body.classList.toggle('light', siteLight()); readColours(); paintSwatches(); chartImg = null; drawChart(); if (zoom <= 1 && L) draw(1); }
+document.addEventListener('eu-theme', applyTheme); matchMedia('(prefers-color-scheme: light)').addEventListener('change', applyTheme);
 document.addEventListener('keydown', ev => { if (ev.target.matches('input, select, textarea') && ev.key !== 'Escape') return;
   if (ev.key === '-' || ev.key === '_') setZoom(zoom - 1); else if (ev.key === '+' || ev.key === '=') setZoom(zoom + 1);
   else if (ev.key === 'ArrowRight') { ev.preventDefault(); $('next').click(); } else if (ev.key === 'ArrowLeft') { ev.preventDefault(); $('prev').click(); }

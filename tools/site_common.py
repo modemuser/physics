@@ -12,7 +12,7 @@ SITE_BASE_URL = "https://physics.misera.org"
 LEGACY_BASE_URL = "https://modemuser.github.io/physics"
 REPO_URL = "https://github.com/modemuser/physics"
 SITE_TITLE = "Generating the Effective Theories of Physics from Counts and Reflections"
-SITE_SUBTITLE = "Einstein, Dirac, Schrödinger and Bell on one ladder, from quarks to water"
+SITE_SUBTITLE = "From quarks to water: Einstein, Dirac, Schrödinger and Bell on one ladder"
 
 SITE_CSS = """\
 :root {
@@ -94,32 +94,6 @@ pre {
 .site-narrow {
   max-width: 54rem;
 }
-.sitenav {
-  font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.45rem 1rem;
-  padding: 0.75rem 0;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 1.4rem;
-}
-.sitenav a, .sitenav a:visited { color: var(--acc); text-decoration: none; }
-.sitenav a:hover { text-decoration: underline; }
-.sitenav a.home, .sitenav a.home:visited { color: var(--fg); font-weight: 600; margin-right: 0.35rem; }
-.sitenav b { color: var(--fg); }
-.sitenav .sep { color: var(--line); }
-.sitenav .wbtheme {
-  margin-left: auto;
-  font: 12px/1 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-  color: var(--muted);
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 4px 9px;
-  cursor: pointer;
-}
-.sitenav .wbtheme:hover { color: var(--fg); border-color: var(--muted); }
 .hero {
   padding: 0.4rem 0 1.4rem;
   border-bottom: 1px solid var(--line);
@@ -140,6 +114,7 @@ pre {
   font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   color: var(--muted);
 }
+p.meta-line { margin: 0.5rem 0; }
 .doors {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr));
@@ -325,6 +300,156 @@ footer.site-foot {
 }
 """
 
+# The one site menu (14 Dec: "the menu kind of jumps all over the place"): every page of the site carries this bar,
+# made by site_nav(), with the same items in the same order, at the top of the page, full width, one fixed height
+# (it never wraps: on a narrow screen it scrolls sideways). Its colours are its own (--sn-*), following the site's
+# theme (data-theme on <html>, else the system's), so it looks the same on pages whose own palettes differ.
+# A page's own sub-links go in a line of class "subnav" under the page's title, never in a second bar.
+SITE_NAV_HEIGHT_PX = 44
+SITE_NAV_CSS = """\
+:root {
+  --sn-bg: #fbfaf7; --sn-fg: #1c1b19; --sn-muted: #6b675f; --sn-line: #dcd8cf; --sn-panel: #f3f0e9; --sn-acc: #7a4b1f;
+  --sn-link: #8f4f12; --sn-h: %(h)dpx;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --sn-bg: #16161a; --sn-fg: #e8e6e1; --sn-muted: #9a968d; --sn-line: #33333b; --sn-panel: #1e1e24; --sn-acc: #e0a66b;
+    --sn-link: #e6ad72;
+  }
+}
+:root[data-theme="dark"] {
+  --sn-bg: #16161a; --sn-fg: #e8e6e1; --sn-muted: #9a968d; --sn-line: #33333b; --sn-panel: #1e1e24; --sn-acc: #e0a66b;
+  --sn-link: #e6ad72;
+}
+header.sitebar {
+  box-sizing: border-box;
+  display: block;
+  position: relative;
+  z-index: 40;
+  margin: 0;
+  padding: 0;
+  height: var(--sn-h);
+  background: var(--sn-bg);
+  border-bottom: 1px solid var(--sn-line);
+}
+header.sitebar.fixed { position: fixed; top: 0; left: 0; right: 0; }
+.sitenav {
+  box-sizing: border-box;
+  max-width: 1152px;   /* px, not rem: some pages set their own root size; = 72rem of the site pages */
+  height: calc(var(--sn-h) - 1px);
+  margin: 0 auto;
+  padding: 0 19.2px;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  scrollbar-width: none;
+  font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.sitenav::-webkit-scrollbar { display: none; }
+.sitenav a, .sitenav a:visited {
+  display: inline;
+  flex: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--sn-acc);
+  background: none;
+  text-decoration: none;
+  font: inherit;
+}
+.sitenav a:hover { text-decoration: underline; }
+.sitenav a.home, .sitenav a.home:visited { color: var(--sn-fg); font-weight: 600; margin-right: 5px; }
+.sitenav a[aria-current] {
+  color: var(--sn-fg);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  text-decoration-color: var(--sn-acc);
+}
+.sitenav a.home[aria-current] { text-decoration: none; }
+.sitenav .sep { flex: none; color: var(--sn-line); }
+.sitenav .wbtheme {
+  flex: none;
+  margin: 0 0 0 auto;
+  min-width: 5.6em;
+  font: 12px/1 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  color: var(--sn-muted);
+  background: var(--sn-panel);
+  border: 1px solid var(--sn-line);
+  border-radius: 6px;
+  padding: 4px 9px;
+  cursor: pointer;
+}
+.sitenav .wbtheme:hover { color: var(--sn-fg); border-color: var(--sn-muted); }
+@media (max-width: 640px) {
+  .sitenav { gap: 0 12px; padding: 0 14px; }
+  .sitenav .sep { display: none; }
+  .sitenav .wbtheme { min-width: 0; }
+  .sitenav .wbtheme .wbt { display: none; }
+}
+@media print { header.sitebar { display: none; } }
+.subnav {
+  font: 13px/1.5 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  color: var(--sn-muted);
+  margin: 0.3rem 0 1.2rem;
+}
+.subnav a, .subnav a:visited { color: var(--sn-link); text-decoration: none; }
+.subnav a:hover { text-decoration: underline; }
+.subnav a[aria-current] { color: var(--sn-fg); font-weight: 600; }
+""" % {"h": SITE_NAV_HEIGHT_PX}
+SITE_CSS = SITE_CSS + SITE_NAV_CSS
+
+# The menu's items, in order: (key, label, address from the site's root). The check (tools/check_site_nav.py) reads
+# this list; a page that shows another list, or another order, fails it.
+SITE_NAV_ITEMS = (
+    ("home", "physics", "index.html"),
+    ("read", "Read", "note.html"),
+    ("see", "See", "holodeck/index.html"),
+    ("sheets", "Sheets", "sheets/index.html"),
+    ("status", "Status", "status/index.html"),
+    ("map", "Map", "one-map.html"),
+    ("claims", "Claims", "claims/index.html"),
+)
+SITE_NAV_EXTERNAL = (("repo", "GitHub", REPO_URL),)
+
+# Which menu item a page belongs to, by its address in site/ (first match wins).
+_SECTION_RULES = (
+    ("claims/", "claims"), ("sheets/", "sheets"), ("status/", "status"), ("holodeck/", "see"), ("sims/", "see"),
+    ("paper/", "read"), ("s/", "map"),
+    ("index.html", "home"),
+    ("note.html", "read"), ("letter.html", "read"), ("article.html", "read"), ("article-illustrated.html", "read"),
+    ("book.html", "read"), ("questions.html", "read"), ("how-it-was-made.html", "read"),
+    ("two_stars.html", "see"),
+    ("one-map.html", "map"), ("crystal.html", "map"), ("crystal-old.html", "map"),
+)
+
+
+def nav_section_for(rel_path: str) -> str:
+    """The menu item a page marks as its own, from its address relative to site/ ('' when none)."""
+    rel = rel_path.replace(os.sep, "/").lstrip("./")
+    for pat, key in _SECTION_RULES:
+        if pat.endswith("/") and rel.startswith(pat):
+            return key
+        if rel == pat:
+            return key
+    return ""
+
+
+def nav_prefix_for(rel_path: str) -> str:
+    """'../' once per folder between the page and site/'s root."""
+    return "../" * rel_path.replace(os.sep, "/").strip("/").count("/")
+
+
+def site_nav_style() -> str:
+    """The menu's stylesheet, for a page that does not link site.css."""
+    return "<style id='sitenav-css'>\n" + SITE_NAV_CSS + "</style>"
+
 
 def site_version(root: str) -> str:
     vf = os.path.join(root, "paper", "version.tex")
@@ -356,45 +481,74 @@ def theme_init_script() -> str:
 
 
 def theme_toggle_script() -> str:
+    """The menu's theme button: sets data-theme on <html>, keeps it in localStorage ('eu-theme') and tells the page by
+    an 'eu-theme' event on document (pages with their own colours, the map and the crystal, listen for it)."""
     return (
         "<script>(function () { var b = document.getElementById('wbtheme'), r = document.documentElement;\n"
         "  if (!b) return;\n"
         "  function now() { return r.getAttribute('data-theme') || "
         "(matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }\n"
-        "  function say() { b.textContent = now() === 'dark' ? '\\u2600 light' : '\\u263E dark'; }\n"
+        "  function say() { b.innerHTML = now() === 'dark' ? '\\u2600<span class=\"wbt\"> light</span>' "
+        ": '\\u263E<span class=\"wbt\"> dark</span>'; }\n"
         "  b.onclick = function () { var t = now() === 'dark' ? 'light' : 'dark'; "
-        "r.setAttribute('data-theme', t); try { localStorage.setItem('eu-theme', t); } catch (e) {} say(); };\n"
+        "r.setAttribute('data-theme', t); try { localStorage.setItem('eu-theme', t); } catch (e) {} say(); "
+        "try { document.dispatchEvent(new CustomEvent('eu-theme', { detail: t })); } catch (e) {} };\n"
         "  say(); })();</script>"
     )
 
 
 def site_nav(active: str = "", prefix: str = "") -> str:
-    links = [
-        ("home", "physics", f"{prefix}index.html"),
-        ("read", "Read", f"{prefix}note.html"),
-        ("see", "See", f"{prefix}holodeck/index.html"),
-        ("sheets", "Sheets", f"{prefix}sheets/index.html"),
-        ("status", "Status", f"{prefix}status/index.html"),
-        ("map", "Map", f"{prefix}one-map.html"),
-        ("claims", "Claims", f"{prefix}claims/index.html"),
-    ]
+    """The one site menu: a full-width bar with SITE_NAV_ITEMS in their order, the item of the page's section marked
+    with aria-current (still a link), GitHub, and the theme button. prefix is '../' once per folder below site/."""
     parts = []
-    for key, label, href in links:
-        if key == "home":
-            if active == "home":
-                parts.append(f"<b class='home'>&#8962; {html.escape(label)}</b>")
-            else:
-                parts.append(f"<a class='home' href='{html.escape(href)}'>&#8962; {html.escape(label)}</a>")
-        elif key == active:
-            parts.append(f"<b>{html.escape(label)}</b>")
-        else:
-            parts.append(f"<a href='{html.escape(href)}'>{html.escape(label)}</a>")
-    parts.append(f"<span class='sep'>·</span><a href='{REPO_URL}'>GitHub</a>")
+    for key, label, href in SITE_NAV_ITEMS:
+        cls = " class='home'" if key == "home" else ""
+        cur = " aria-current='page'" if key == active else ""
+        text = f"&#8962; {html.escape(label)}" if key == "home" else html.escape(label)
+        parts.append(f"<a{cls} href='{html.escape(prefix + href)}'{cur}>{text}</a>")
+    for _key, label, href in SITE_NAV_EXTERNAL:
+        parts.append(f"<span class='sep'>·</span><a href='{html.escape(href)}'>{html.escape(label)}</a>")
     parts.append(
         "<button class='wbtheme' id='wbtheme' type='button' "
         "title='switch between the light and the dark theme'></button>"
     )
-    return "<nav class='sitenav' aria-label='Site'>" + "".join(parts) + "</nav>"
+    return ("<header class='sitebar'><nav class='sitenav' aria-label='Site'>" + "".join(parts) + "</nav></header>")
+
+
+def subnav(links: list[tuple[str, str]], current: str = "") -> str:
+    """A page's own sub-links, as one secondary line (under the page's title): [(label, href)], the current one marked."""
+    out = []
+    for label, href in links:
+        cur = " aria-current='page'" if label == current else ""
+        out.append(f"<a href='{html.escape(href)}'{cur}>{html.escape(label)}</a>")
+    return "<p class='subnav'>" + " · ".join(out) + "</p>"
+
+
+def insert_site_nav(raw: str, active: str, prefix: str, fixed: bool = False, extra_css: str = "") -> str:
+    """Put the site's menu into a page made elsewhere (self-contained, its own styles): the theme script and the menu's
+    stylesheet into <head>, the menu right after <body>, the theme button's script before </body>. With fixed, the
+    bar is fixed at the top (for full-window pages that do not scroll); extra_css moves the page's own fixed parts."""
+    head = theme_init_script() + "\n" + site_nav_style() + ("\n<style>" + extra_css + "</style>" if extra_css else "")
+    if "</head>" in raw:
+        raw = raw.replace("</head>", head + "\n</head>", 1)
+    elif "<body" in raw:
+        k = raw.index("<body")
+        raw = raw[:k] + head + "\n" + raw[k:]
+    else:
+        raw = head + "\n" + raw
+    nav = site_nav(active=active, prefix=prefix)
+    if fixed:
+        nav = nav.replace("<header class='sitebar'>", "<header class='sitebar fixed'>", 1)
+    m = re.search(r"<body[^>]*>", raw)
+    if m:
+        raw = raw[:m.end()] + "\n" + nav + raw[m.end():]
+    else:
+        raw = raw.replace("</style>", "</style>\n<body>\n" + nav, 1) if "</style>" in raw else nav + raw
+    if "</body>" in raw:
+        raw = raw.replace("</body>", theme_toggle_script() + "\n</body>", 1)
+    else:
+        raw = raw + "\n" + theme_toggle_script() + "\n"
+    return raw
 
 
 def redirect_stub_html(target_rel: str, canonical_url: str, title: str, label: str) -> str:

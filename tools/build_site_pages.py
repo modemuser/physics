@@ -26,6 +26,9 @@ from site_common import (  # noqa: E402
     SITE_CSS,
     SITE_SUBTITLE,
     SITE_TITLE,
+    insert_site_nav,
+    nav_prefix_for,
+    nav_section_for,
     redirect_stub_html,
     site_nav,
     site_version,
@@ -86,8 +89,8 @@ def render_shell(title: str, active: str, body: str, prefix: str = "", narrow: b
         f"<link rel='stylesheet' href='{prefix}site.css'>\n"
         "</head>\n"
         "<body>\n"
-        f"<div class='{cls}'>\n"
         f"{site_nav(active=active, prefix=prefix)}\n"
+        f"<div class='{cls}'>\n"
         f"{body}\n"
         f"<footer class='site-foot'>Base address: <code>{SITE_BASE_URL}/</code> · "
         f"Generated from the repository; never edit pages by hand. · "
@@ -321,8 +324,10 @@ def build_paper_index_fallback(root: str, site_dir: str) -> None:
     pdir = os.path.join(site_dir, "paper")
     os.makedirs(pdir, exist_ok=True)
     idx = os.path.join(pdir, "index.html")
-    if os.path.isfile(idx):
+    if os.path.isfile(idx) and "class='sitenav'" in open(idx, encoding="utf-8").read():
         return
+    # CI's job papers writes a bare listing (no menu) as paper/index.html; it is replaced here by the site's page,
+    # which lists the same named PDFs, so every page of the site carries the one menu.
     ver = site_version(root)
     levels = [("note", "Note"), ("letter", "Letter"), ("article", "Article"), ("book", "Book"), ("questions", "Questions")]
     rows = []
@@ -345,6 +350,31 @@ def build_paper_index_fallback(root: str, site_dir: str) -> None:
         f.write(render_shell(f"{SITE_TITLE}: the papers", active="read", body=body, prefix="../", narrow=True))
 
 
+# Pages copied in whole by tools/build_site.sh (made elsewhere, self-contained): the menu is put in here.
+# (address in site/, fixed bar?, the page's own CSS to move its fixed parts below the bar)
+FRAMED_PAGES = (
+    ("holodeck/index.html", False, ""),   # made by holodeck/build_index.py, when the holodeck is in the tree
+    ("two_stars.html", True, "#ui{top:calc(var(--sn-h) + 12px)}"),
+    ("sims/run1893/two_stars.html", True, "#ui{top:calc(var(--sn-h) + 12px)}"),
+)
+
+
+def frame_copied_pages(site_dir: str) -> int:
+    n = 0
+    for rel, fixed, css in FRAMED_PAGES:
+        path = os.path.join(site_dir, rel)
+        if not os.path.isfile(path):
+            continue
+        raw = open(path, encoding="utf-8").read()
+        if "class='sitenav'" in raw:
+            continue
+        raw = insert_site_nav(raw, active=nav_section_for(rel), prefix=nav_prefix_for(rel), fixed=fixed, extra_css=css)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(raw)
+        n += 1
+    return n
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--root", default=ROOT)
@@ -362,6 +392,7 @@ def main(argv: list[str] | None = None) -> int:
     n_red = build_redirects(root, site_dir)
     build_holodeck_placeholder(root, site_dir)
     build_paper_index_fallback(root, site_dir)
+    frame_copied_pages(site_dir)
     print(f"build_site_pages: index.html, {n_sec} section stubs in s/, {n_red} redirects")
     return 0
 

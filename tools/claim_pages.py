@@ -108,12 +108,6 @@ body { margin: 0; background: var(--bg); color: var(--ink);
 main { max-width: 52rem; margin: 0 auto; padding: 0 1.2rem 4rem; }
 a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; }
-nav.top { border-bottom: 1px solid var(--rule); font: 14px/1.4 system-ui, sans-serif; padding: .6rem 1.2rem;
-  background: var(--panel); display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.1rem; }
-nav.top .here { color: var(--mute); margin-left: auto; }
-nav.top .wbtheme { font: 12px/1 system-ui, sans-serif; color: var(--mute); background: var(--bg);
-  border: 1px solid var(--rule); border-radius: 6px; padding: 4px 9px; cursor: pointer; }
-nav.top .wbtheme:hover { color: var(--ink); border-color: var(--mute); }
 h1 { font-size: 1.35rem; line-height: 1.35; margin: 1.4rem 0 .6rem; font-weight: normal; }
 h1 .id { font: bold 1.1rem system-ui, sans-serif; display: block; color: var(--mute); margin-bottom: .2rem; }
 h2 { font: 600 1.02rem system-ui, sans-serif; margin: 2rem 0 .5rem; padding-bottom: .2rem;
@@ -587,20 +581,15 @@ class Pages:
         return "".join(out)
 
     def header(self, here):
-        return ("<nav class='top'>"
-                "<a href='../index.html'>Home</a>"
-                "<a href='../note.html'>Note</a>"
-                "<a href='../letter.html'>Letter</a>"
-                "<a href='../article.html'>Article</a>"
-                "<a href='../book.html'>Book</a>"
-                "<a href='../holodeck/index.html'>See</a>"
-                "<a href='../sheets/index.html'>Sheets</a>"
-                "<a href='../status/index.html'>Status</a>"
-                "<a href='../one-map.html'>Map</a>"
-                "<a href='index.html'>All claims</a>"
-                f"<span class='here'>{here}</span>"
-                "<button class='wbtheme' id='wbtheme' type='button' title='switch between the light and the dark theme'></button>"
-                "</nav>")
+        """The site's one menu (site_common.site_nav), Claims marked."""
+        return _SC.site_nav(active="claims", prefix="../")
+
+    @staticmethod
+    def with_subnav(body, here):
+        """The claims' own sub-link (all claims) as one secondary line under the page's title."""
+        line = _SC.subnav([("All claims", "index.html")], current="All claims" if here == "all claims" else "")
+        k = body.find("</h1>")
+        return body[:k + 5] + line + body[k + 5:] if k >= 0 else line + body
 
     def page(self, title, here, body):
         init_js = _SC.theme_init_script() if _SC is not None else (
@@ -617,7 +606,7 @@ class Pages:
         return ("<!DOCTYPE html>\n<html lang='en'><head><meta charset='utf-8'>"
                 "<meta name='viewport' content='width=device-width, initial-scale=1'>"
                 f"<title>{html.escape(title)}</title>{init_js}<link rel='stylesheet' href='claims.css'></head><body>"
-                f"{self.header(here)}<main>{body}</main>{toggle_js}</body></html>\n")
+                f"{self.header(here)}<main>{self.with_subnav(body, here)}</main>{toggle_js}</body></html>\n")
 
     def section_html(self, s):
         if not s["key"]:
@@ -1247,7 +1236,7 @@ def main(argv=None):
     version = _SC.site_version(root) if _SC is not None else "draft"
     P = Pages(C, reg, out, a.base_url, premise_tags(root), numbers, placeholders=placeholders, version=version)
     with open(os.path.join(out, "claims.css"), "w", encoding="utf-8") as f:
-        f.write(CSS)
+        f.write(CSS + _SC.SITE_NAV_CSS)
 
     only = {x.upper() for x in a.only} if a.only else None
     if only is None:

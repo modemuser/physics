@@ -37,6 +37,7 @@ from site_common import (  # noqa: E402
     SITE_TITLE,
     site_nav,
     site_version,
+    subnav,
     theme_init_script,
     theme_toggle_script,
 )
@@ -64,6 +65,15 @@ def _safe_debt_title(r: dict) -> str:
     return ""
 
 
+# The status pages' own sub-links: one line under each page's title, the same on all four, the present page marked.
+STATUS_PAGES = (("Status overview", "index.html"), ("IAEA nuclei", "iaea.html"), ("NIST atoms", "nist.html"),
+                ("PDG", "pdg.html"))
+
+
+def status_subnav(current: str, extra: str = "") -> str:
+    return subnav(list(STATUS_PAGES), current=current).replace("</p>", extra + "</p>", 1)
+
+
 def render_page(title: str, body: str) -> str:
     return (
         "<!DOCTYPE html>\n"
@@ -76,8 +86,8 @@ def render_page(title: str, body: str) -> str:
         "<link rel='stylesheet' href='../site.css'>\n"
         "</head>\n"
         "<body>\n"
-        "<div class='site-wrap'>\n"
         f"{site_nav(active='status', prefix='../')}\n"
+        "<div class='site-wrap'>\n"
         f"{body}\n"
         f"<footer class='site-foot'>Generated from <code>physics</code> and <code>registry/</code> by <code>tools/build_status.py</code>. "
         f"· <a href='{REPO_URL}'>Source repository</a></footer>\n"
@@ -762,8 +772,9 @@ def render_iaea_html(iaea: dict) -> str:
     body = f"""
 <header class="hero">
   <h1>IAEA nuclear ground-state bindings</h1>
+  {status_subnav("IAEA nuclei")}
   <p class="lead">Computed binding energy from <code>physics.nuclei.chart</code> against IAEA measured ground states (<code>physics.nuclei.measured</code>).</p>
-  <p class="meta-line"><a href="index.html">Status overview</a> · <a href="nist.html">NIST atoms</a> · <a href="pdg.html">PDG</a> · <a href="iaea.json">iaea.json</a></p>
+  <p class="meta-line">Data: <a href="iaea.json">iaea.json</a></p>
 </header>
 
 <section class="kpis">
@@ -878,8 +889,9 @@ def render_nist_html(nist: dict) -> str:
     body = f"""
 <header class="hero">
   <h1>NIST atomic shells and ionization energies</h1>
+  {status_subnav("NIST atoms", sheet_link)}
   <p class="lead">Ground configurations (<code>physics.atoms.valence</code>), shell closures, and Hartree–Fock first ionization energies (<code>Z ≤ 18</code>, Coulomb and α put in) against NIST data.</p>
-  <p class="meta-line"><a href="index.html">Status overview</a> · <a href="iaea.html">IAEA nuclei</a> · <a href="pdg.html">PDG</a>{sheet_link} · <a href="nist.json">nist.json</a></p>
+  <p class="meta-line">Data: <a href="nist.json">nist.json</a></p>
 </header>
 
 <section class="kpis">
@@ -958,8 +970,9 @@ def render_pdg_html(pdg: dict) -> str:
     body = f"""
 <header class="hero">
   <h1>PDG particles, couplings, and masses</h1>
+  {status_subnav("PDG")}
   <p class="lead">Extension slot for particle physics comparisons against PDG summaries.</p>
-  <p class="meta-line"><a href="index.html">Status overview</a> · <a href="iaea.html">IAEA nuclei</a> · <a href="nist.html">NIST atoms</a> · <a href="pdg.json">pdg.json</a></p>
+  <p class="meta-line">Data: <a href="pdg.json">pdg.json</a></p>
 </header>
 
 <section class="kpis">
@@ -1013,6 +1026,7 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
     body = f"""
 <header class="hero">
   <h1>Status</h1>
+  {status_subnav("Status overview")}
   <p class="lead">Quantitative comparisons against measured tables (IAEA, NIST, PDG), per-release trends, and open problems by spine section.</p>
   <p class="meta-line">Version <code>{html.escape(ver)}</code> · <a href="{SITE_BASE_URL}/status/"><code>{SITE_BASE_URL}/status/</code></a></p>
 </header>

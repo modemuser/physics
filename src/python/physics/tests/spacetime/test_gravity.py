@@ -57,6 +57,35 @@ def test_owed_gravity_in_the_waves() -> None:
     assert len(Mm.tick_forms(+1)) == 5
 
 
+def test_CRY_NEW_280_gravity_in_the_holon() -> None:
+    """Holds (with sourcing M in gravity.clock still owed in test_owed_gravity_in_the_holon): root seesaw energy
+    E = E_e + E_o is rank-2 quadratic on E8 (coupling_rank == 2), positive and even (E(a) = E(-a) in {6,12,14,15,19,20,30}),
+    so on E12's four null links exchange_factor(2) = -9/8 gives universal attraction (sign(2) = -1) between every pair."""
+    from physics.light import exchange, views as LV
+
+    audit = LV.gravity_charge_audit()
+    assert audit["coupling_rank"] == 2
+    assert audit["exchange_factor_2"] == Fraction(-9, 8)
+    assert audit["sign_2"] == Fraction(-1)
+    assert audit["all_positive_and_even"] is True
+    assert audit["energies"] == {6, 12, 14, 15, 19, 20, 30}
+    assert exchange.interaction(15.0, 15.0, k=2) < 0.0
+    assert exchange.interaction(6.0, 30.0, k=2) < 0.0
+
+
+def test_CRY_NEW_281_gravity_in_the_waves() -> None:
+    """Holds (with sourcing spatial u(x) still owed in test_owed_gravity_in_the_waves): over all 240 roots,
+    E = b_1 + 15 b_2 + 10 b_3 + 6 b_5 > 0 while sum_d b_d = 2, and every single clock vanishes on at least 20 roots
+    (zeros == {1: 28, 2: 126, 3: 72, 5: 20}), so gravity couples to all four clocks weighted by their turns a day."""
+    from physics.light import views as LV
+
+    audit = LV.gravity_charge_audit()
+    assert audit["brightness_sum_two"] is True
+    assert audit["wave_energy_identity"] is True
+    assert audit["clock_zeros"] == {1: 28, 2: 126, 3: 72, 5: 20}
+    assert audit["min_energy"] == 6
+
+
 def test_CRY_NEW_263_gravity_on_the_four_link_screen() -> None:
     """Holds (with put-in mass M and harmonic rule): on the BCC box of four null links, G_box obeys
     (1 - P) G_box = (pi/2)(delta_0 - 1/n); on the infinite net u(x) = (M/2) G(x) tends to M/(2r), matching

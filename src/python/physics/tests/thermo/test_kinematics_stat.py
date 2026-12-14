@@ -18,22 +18,23 @@ def test_CRY_NEW_267_momentum_statistical() -> None:
     exp(-p^2/(2mT)) with <p> = 0 and <p^2> = mT; boosted E - v p = (m/cosh y) cosh(phi - y)."""
     import sympy as sp
 
-    p, m, T, phi, y = sp.symbols("p m T phi y", real=True)
-    m, T = sp.symbols("m T", positive=True)
-    Z = sp.integrate(sp.exp(-(m + p ** 2 / (2 * m)) / T), (p, -sp.oo, sp.oo))
-    mean_p = sp.integrate(p * sp.exp(-(m + p ** 2 / (2 * m)) / T), (p, -sp.oo, sp.oo)) / Z
-    mean_p2 = sp.integrate(p ** 2 * sp.exp(-(m + p ** 2 / (2 * m)) / T), (p, -sp.oo, sp.oo)) / Z
-    assert sp.simplify(mean_p) == 0
-    assert sp.simplify(mean_p2 - m * T) == 0
-    assert sp.simplify((m * sp.cosh(phi) - sp.tanh(y) * m * sp.sinh(phi) - (m / sp.cosh(y)) * sp.cosh(phi - y)).rewrite(sp.exp)) == 0
+    m_sym, T_sym, sym = Kin.maxwell_boltzmann_moments_symbolic()
+    phi, y = sp.symbols("phi y", real=True)
+    assert sp.simplify(sym["mean_p"]) == 0
+    assert sp.simplify(sym["mean_p2"] - m_sym * T_sym) == 0
+    assert sp.simplify((m_sym * sp.cosh(phi) - sp.tanh(y) * m_sym * sp.sinh(phi)
+                        - (m_sym / sp.cosh(y)) * sp.cosh(phi - y)).rewrite(sp.exp)) == 0
 
     for eps in (0.5, 2.0, 10.0, 100.0):
         ens = Kin.root_momentum_ensemble(eps)
         assert abs(ens["mean_p"]) < 1e-14
         assert ens["mean_p2"] > 0.0
     assert Kin.root_high_T_p2() == Fraction(3)
-    mom = Kin.maxwell_boltzmann_moments(2.5, 0.8)
-    assert abs(mom["mean_p"]) < 1e-15 and abs(mom["mean_p2"] - 2.0) < 1e-14
+    for m_val, T_val in ((2.5, 0.8), (1.7, 1.3)):
+        mom = Kin.maxwell_boltzmann_moments(m_val, T_val)
+        disc = Kin.discrete_boltzmann_moments(m_val, T_val)
+        assert abs(mom["mean_p"]) < 1e-15 and abs(mom["mean_p2"] - m_val * T_val) < 1e-14
+        assert abs(disc["mean_p"]) < 1e-12 and abs(disc["mean_p2"] - m_val * T_val) < 1e-10
 
 
 def test_CRY_NEW_268_mass_statistical() -> None:
@@ -41,15 +42,9 @@ def test_CRY_NEW_268_mass_statistical() -> None:
     roots, 0 at u = +-1. In the slow Jaynes ensemble, <E> = m + T/2 and m = <p^2>/T."""
     import sympy as sp
 
-    p = sp.Symbol("p", real=True)
-    m, T = sp.symbols("m T", positive=True)
-    E_slow = m + p ** 2 / (2 * m)
-    w = sp.exp(-E_slow / T)
-    Z = sp.integrate(w, (p, -sp.oo, sp.oo))
-    mean_E = sp.integrate(E_slow * w, (p, -sp.oo, sp.oo)) / Z
-    mean_p2 = sp.integrate(p ** 2 * w, (p, -sp.oo, sp.oo)) / Z
-    assert sp.simplify(mean_E - (m + T / 2)) == 0
-    assert sp.simplify(mean_p2 / T - m) == 0
+    m_sym, T_sym, sym = Kin.maxwell_boltzmann_moments_symbolic()
+    assert sp.simplify(sym["mean_E"] - (m_sym + T_sym / 2)) == 0
+    assert sp.simplify(sym["mean_p2"] / T_sym - m_sym) == 0
 
     rest = moving = 0
     for a in ROOTS:
@@ -66,8 +61,13 @@ def test_CRY_NEW_268_mass_statistical() -> None:
             moving += 1
     assert rest == 128 and moving == 112
     assert Kin.stream_mass_variance(30, Fraction(0), Fraction(1))[0] == 0
-    mom = Kin.maxwell_boltzmann_moments(3.0, 0.4)
-    assert abs(mom["mean_E"] - 3.2) < 1e-14 and abs(mom["mean_p2"] / 0.4 - 3.0) < 1e-14
+    for m_val, T_val in ((3.0, 0.4), (2.2, 0.9)):
+        mom = Kin.maxwell_boltzmann_moments(m_val, T_val)
+        disc = Kin.discrete_boltzmann_moments(m_val, T_val)
+        assert abs(mom["mean_E"] - (m_val + 0.5 * T_val)) < 1e-14
+        assert abs(mom["mean_p2"] / T_val - m_val) < 1e-14
+        assert abs(disc["mean_E"] - (m_val + 0.5 * T_val)) < 1e-10
+        assert abs(disc["mean_p2"] / T_val - m_val) < 1e-10
 
 
 def test_CRY_NEW_269_velocity_statistical() -> None:
@@ -75,14 +75,9 @@ def test_CRY_NEW_269_velocity_statistical() -> None:
     simulate_stream_window. In the slow Boltzmann ensemble, P(v) propto exp(-m v^2/(2T)) gives <v> = 0, <v^2> = T/m."""
     import sympy as sp
 
-    v = sp.Symbol("v", real=True)
-    m, T = sp.symbols("m T", positive=True)
-    w = sp.exp(-m * v ** 2 / (2 * T))
-    Z = sp.integrate(w, (v, -sp.oo, sp.oo))
-    mean_v = sp.integrate(v * w, (v, -sp.oo, sp.oo)) / Z
-    mean_v2 = sp.integrate(v ** 2 * w, (v, -sp.oo, sp.oo)) / Z
-    assert sp.simplify(mean_v) == 0
-    assert sp.simplify(mean_v2 - T / m) == 0
+    m_sym, T_sym, sym = Kin.maxwell_boltzmann_moments_symbolic()
+    assert sp.simplify(sym["mean_v"]) == 0
+    assert sp.simplify(sym["mean_v2"] - T_sym / m_sym) == 0
 
     for a in ROOTS:
         ev, od = F.sides(a)
@@ -93,8 +88,11 @@ def test_CRY_NEW_269_velocity_statistical() -> None:
         assert var_u == Fraction(1 - u * u, B) == 4 * alpha * omega / B
     sim = information.simulate_stream_window(alpha=0.4, omega=0.6, window_ticks=30, n_windows=10)
     assert abs(float(Kin.stream_mass_variance(30, Fraction(2, 5), Fraction(3, 5))[1]) - 4.0 * sim["exact_window_var"]) < 1e-15
-    mom = Kin.maxwell_boltzmann_moments(2.5, 0.5)
-    assert abs(mom["mean_v"]) < 1e-15 and abs(mom["mean_v2"] - 0.2) < 1e-14
+    for m_val, T_val in ((2.5, 0.5), (1.8, 0.7)):
+        mom = Kin.maxwell_boltzmann_moments(m_val, T_val)
+        disc = Kin.discrete_boltzmann_moments(m_val, T_val)
+        assert abs(mom["mean_v"]) < 1e-15 and abs(mom["mean_v2"] - T_val / m_val) < 1e-14
+        assert abs(disc["mean_v"]) < 1e-12 and abs(disc["mean_v2"] - T_val / m_val) < 1e-10
 
 
 def test_CRY_NEW_333_distance_statistical() -> None:

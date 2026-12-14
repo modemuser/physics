@@ -1,0 +1,69 @@
+"""Quark and electron in the relativistic and Newtonian views (run 2472)."""
+from __future__ import annotations
+
+import math
+import sys
+from fractions import Fraction
+
+from physics.modem import modulation as M
+from physics.particles import kinematics as PK, measured as PM
+from physics.quantum import walk
+
+
+def test_CRY_NEW_285_quark_electron_relativistic() -> None:
+    """Holds: over all 200 matter roots, E^2 - p^2 = m^2 = 4 E_e E_o exact (rest singlets e: 6, u: 12, d: 14;
+    moving doublets L: 6 sqrt(6) at |u|=1/5, Q: 6 sqrt(10) at |u|=1/19; antiparticles equal mass, opposite u),
+    and the walk dispersion cos(omega) = cos(m) cos(phi) satisfies the relativistic mass shell."""
+    tbl = PK.matter_seesaw_table()
+    assert tbl["e"]["m2"] == 36 and tbl["e"]["u_abs"] == {Fraction(0)}
+    assert tbl["u"]["m2"] == 144 and tbl["u"]["u_abs"] == {Fraction(0)}
+    assert tbl["d"]["m2"] == 196 and tbl["d"]["u_abs"] == {Fraction(0)}
+    assert tbl["L"]["m2"] == 216 and tbl["L"]["u_abs"] == {Fraction(1, 5)}
+    assert tbl["Q"]["m2"] == 360 and tbl["Q"]["u_abs"] == {Fraction(1, 19)}
+    for name, conj in (("e", "e^c"), ("u", "u^c"), ("d", "d^c"), ("L", "Lbar"), ("Q", "Qbar")):
+        assert tbl[name]["m2"] == tbl[conj]["m2"]
+        assert tbl[name]["E"] == tbl[conj]["E"]
+        assert tbl[name]["u_abs"] == tbl[conj]["u_abs"]
+        assert tbl[name]["shell_ok"] is True
+    m_val = 0.01
+    p_vec = (0.003, -0.002, 0.005)
+    w = walk.law_omega(p_vec[0], p_vec[1], p_vec[2], m_val)
+    assert abs(w * w - (m_val * m_val + sum(x * x for x in p_vec))) < 1e-6
+
+
+def test_CRY_NEW_286_quark_electron_newtonian() -> None:
+    """Holds: SymPy slow limit of E = m cosh phi gives E = m + m v^2/2 + O(v^4), and the walk dispersion
+    arccos(cos m cos(k/2)) - m = k^2/(8 tan m) + O(k^4) (inertia m_walk = tan m); on the screen, every electron root
+    is colourless (b_3 = 0, passes check_confined) while every single quark root has b_3 = 2/3 and fails check_confined."""
+    res = PK.slow_limit_and_confinement()
+    assert res["sympy_slow_limit_ok"] is True
+    assert res["sympy_walk_slow_ok"] is True
+    assert res["electron_confined_count"] == 10
+    assert {M.brightness(r)[3] for r in res["electron_roots"]} == {Fraction(0)}
+    assert res["quark_rejected_count"] == 150
+    assert {M.brightness(r)[3] for r in res["quark_roots"]} == {Fraction(2, 3)}
+
+
+def test_owed_quark_electron_mass_ratios_vs_pdg() -> None:
+    """Owed (CRY-NEW-287): bare holon seesaw masses give O(1) mass ratios (m_u/m_e = 2, m_d/m_e = 7/3,
+    m_Q/m_e = sqrt(10)) and unsplit electron ring modes (6, 6, 6), whereas PDG (particles.measured) spans
+    five orders of magnitude (m_mu/m_e > 100, m_t/m_e > 10^5)."""
+    gaps = PK.pdg_matter_ratio_gaps()
+    assert abs(gaps["u/e"][0] - 2.0) < 1e-12
+    assert abs(gaps["d/e"][0] - 7.0 / 3.0) < 1e-12
+    assert abs(gaps["Q/e"][0] - math.sqrt(10.0)) < 1e-12
+    assert gaps["mu/e"][1] > 100.0
+    assert gaps["t/e"][1] > 1e5
+    assert PM.mass("Q007").value / PM.mass("S003").value > 1e5
+
+
+def main() -> int:
+    for k, t in list(globals().items()):
+        if k.startswith("test_"):
+            t()
+            print("ok", k, flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -13,12 +13,14 @@ import os
 from dataclasses import dataclass
 from functools import lru_cache
 
+from physics import units
+
 BORROWED_LAWS: tuple[str, ...] = ()
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..', 'registry', 'data', 'pdg_summaries.csv'))
 MASS_PROPERTY = {'Q007': 'Q007TP'}    # the top quark: the PDG's mass from direct measurements (no plain 'M' property)
-TO_MEV = {'eV': 1e-6, 'keV': 1e-3, 'MeV': 1.0, 'GeV': 1e3, 'TeV': 1e6}
+TO_MEV = {u + 'eV': units.PREFIX[u] / units.PREFIX['M'] for u in ('', 'k', 'M', 'G', 'T')}   # decimal prefixes (physics.units)
 
 
 @dataclass(frozen=True)

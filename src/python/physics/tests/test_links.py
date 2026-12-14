@@ -154,9 +154,22 @@ def test_every_named_energy_is_over_the_joules_links() -> None:
     units = K.named_units()
     assert {u for u, (_, v) in units.items() if v == joule} == {"J", "eV", "keV", "MeV", "GeV", "TeV", "E_h", "Ry",
                                                                "cm^-1"}
-    assert {u for u, (_, v) in units.items() if v == (0, 1, 0, 0)} == {"m", "fm", "angstrom", "a_0"}
+    assert {u for u, (_, v) in units.items() if v == (0, 1, 0, 0)} == {"m", "fm", "angstrom", "a_0", "AU", "pc", "Mpc"}
     assert {u for u, (_, v) in units.items() if v == (0, 0, 1, 0)} == {"kg", "u", "m_e"}
     assert {u for u, (_, v) in units.items() if v == (1, 0, 0, 0)} == {"s", "julian_year"}
+
+
+def test_the_pure_part_is_on_the_math_side_and_the_definitions_are_exact() -> None:
+    """physics.units (the links, the roots, triality, the derived units, the exact definitions) stands on the math
+    side, which every side may read; the measured-data modules take their prefixes and lengths from it."""
+    from physics import sides, units
+    from physics.particles import measured as pdg
+    from physics.spacetime import measured as planck
+    assert sides.side("physics.units") == "math" and sides.side("physics.links") == "application"
+    assert pdg.TO_MEV == {"eV": 1e-6, "keV": 1e-3, "MeV": 1.0, "GeV": 1e3, "TeV": 1e6}
+    assert planck.AU == units.AU_M == 149597870700.0 and planck.MPC == units.MPC_M
+    assert K.convert(1, "Mpc", "pc") == 1e6 and K.convert(1, "julian_year", "s") == 365.25 * 86400
+    assert K.root("hbar") == units.root("hbar")
 
 
 def main() -> int:

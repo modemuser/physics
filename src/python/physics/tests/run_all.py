@@ -26,13 +26,13 @@ from .e8 import test_icosian
 from .laws import test_edge_cases, test_established, test_laws
 from .light import test_coupling, test_kernel, test_light
 from .machine import test_conservation, test_loop, test_plate, test_reflect, test_world
-from .modem import test_e12_tick, test_families_seesaw, test_views, test_four_frame_window, test_light, test_modem, test_momentum, test_recoil, test_seesaw, test_places, test_screen
+from .modem import test_e12_tick, test_families_seesaw, test_views, test_four_frame_window, test_light, test_modem, test_momentum, test_momentum_lens, test_recoil, test_seesaw, test_places, test_screen
 from .molecules import test_hydrogen as test_hydrogen_molecule, test_water
 from .nuclei import test_census, test_chart, test_day_split, test_few_body, test_force, test_period_product, test_seesaws, test_slots, test_sweep
 from .particles import test_higgs, test_masses, test_particles, test_vertices
 from .quantum import test_born, test_exchange, test_fermions, test_spin, test_thread
-from .spacetime import test_dictionary, test_durations, test_stretch, test_ways
-from .thermo import test_boltzmann, test_information
+from .spacetime import test_dictionary, test_durations, test_gravity, test_stretch, test_ways
+from .thermo import test_boltzmann, test_entropy, test_information, test_kinematics_stat, test_temperature
 
 # the run order: the textbook view first (its labels are read by main), then the package's ladder, folder by folder
 MODULES: tuple[tuple[str, ModuleType], ...] = (
@@ -40,8 +40,8 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("config", test_config), ("labels", test_labels), ("textbook labels", test_textbook_labels), ("objects", test_objects),
     ("e8/icosian", test_icosian),
     ("machine/plate", test_plate), ("machine/loop", test_loop), ("machine/world", test_world), ("machine/reflect", test_reflect), ("machine/conservation", test_conservation), ("universe", test_universe),
-    ("modem", test_modem), ("modem/screen", test_screen), ("modem/four-frame window", test_four_frame_window), ("modem/places", test_places), ("modem/e12 tick", test_e12_tick), ("modem/light", test_light), ("modem/momentum", test_momentum), ("modem/recoil", test_recoil), ("modem/seesaw", test_seesaw), ("modem/families seesaw", test_families_seesaw), ("modem/views", test_views), ("pipeline", test_pipeline), ("observer", test_observer), ("sides", test_sides),
-    ("spacetime/dictionary", test_dictionary), ("spacetime/durations", test_durations), ("spacetime/stretch", test_stretch), ("spacetime/ways", test_ways),
+    ("modem", test_modem), ("modem/screen", test_screen), ("modem/four-frame window", test_four_frame_window), ("modem/places", test_places), ("modem/e12 tick", test_e12_tick), ("modem/light", test_light), ("modem/momentum", test_momentum), ("modem/momentum lens", test_momentum_lens), ("modem/recoil", test_recoil), ("modem/seesaw", test_seesaw), ("modem/families seesaw", test_families_seesaw), ("modem/views", test_views), ("pipeline", test_pipeline), ("observer", test_observer), ("sides", test_sides),
+    ("spacetime/dictionary", test_dictionary), ("spacetime/durations", test_durations), ("spacetime/gravity", test_gravity), ("spacetime/stretch", test_stretch), ("spacetime/ways", test_ways),
     ("particles", test_particles), ("particles/masses", test_masses), ("particles/vertices", test_vertices),
     ("particles/higgs", test_higgs),
     ("quantum/born", test_born), ("quantum/spin", test_spin), ("quantum/exchange", test_exchange),
@@ -54,7 +54,7 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("atoms/valence", test_valence), ("atoms/outliers", test_outliers), ("atoms/feynman_kac", test_feynman_kac),
     ("atoms/manybody", test_manybody), ("atoms/field", test_field),
     ("molecules/hydrogen", test_hydrogen_molecule), ("molecules/water", test_water),
-    ("thermo/boltzmann", test_boltzmann), ("thermo/information", test_information),
+    ("thermo/boltzmann", test_boltzmann), ("thermo/information", test_information), ("thermo/kinematics", test_kinematics_stat), ("thermo/temperature", test_temperature), ("thermo/entropy", test_entropy),
 )
 
 

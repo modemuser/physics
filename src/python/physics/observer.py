@@ -194,16 +194,13 @@ def window_shift(window: dict[int, float], n: int = 12) -> float:
     return 0.5 * math.log(sum(a * lam ** k for k, a in window.items()) / sum(a * lam ** -k for k, a in window.items()))
 
 
-def screen_boost(y: float):
-    """The Lorentz boost of rapidity y on the screen R^(3,1), in the plane spanned by the projections of E_12's boost
-    plane (boost_plane(12): v+, v-) onto the four null links (modem.modem.SCREEN_LINKS). The plane holds a time-like
-    vector, so it is a (1,1) plane with two null directions e1, e2 (<e1, e2> = -1): x = a e1 + b e2 + x_perp goes to
-    e^y a e1 + e^-y b e2 + x_perp (run 2414)."""
+def _screen_boost_nulls():
+    """Orthonormal null pair (e1, e2) spanning E_12's boost plane on the screen, with <e1, e2> = -1 and e1[0] > 0."""
     import numpy as np
     from physics.modem.modem import SCREEN_LINKS
     from physics.spacetime import cartan, null_links
     eta = np.diag([-1.0, 1, 1, 1])
-    lam, vp, vm, G = boost_plane(12)
+    _lam, vp, vm, _G = boost_plane(12)
     links = np.array(null_links(12), dtype=float)
     C = np.array(cartan(12), dtype=float)
     gram = links @ C @ links.T
@@ -215,4 +212,29 @@ def screen_boost(y: float):
     e2 = e2 / -(e1 @ eta @ e2)
     if e1[0] < 0:
         e1, e2 = -e1, -e2
+    return e1, e2, eta
+
+
+def boost_frame():
+    """Orthonormal time and spatial boost-axis basis (t_hat, x_hat) of E_12's boost plane on the screen."""
+    import numpy as np
+    e1, e2, _eta = _screen_boost_nulls()
+    inv_sqrt2 = 1.0 / math.sqrt(2.0)
+    return (e1 + e2) * inv_sqrt2, (e1 - e2) * inv_sqrt2
+
+
+def screen_boost(y: float):
+    """The Lorentz boost of rapidity y on the screen R^(3,1), in the plane spanned by the projections of E_12's boost
+    plane (boost_plane(12): v+, v-) onto the four null links (modem.modem.SCREEN_LINKS). The plane holds a time-like
+    vector, so it is a (1,1) plane with two null directions e1, e2 (<e1, e2> = -1): x = a e1 + b e2 + x_perp goes to
+    e^y a e1 + e^-y b e2 + x_perp (run 2414)."""
+    import numpy as np
+    e1, e2, eta = _screen_boost_nulls()
     return (np.eye(4) + (math.exp(y) - 1) * np.outer(e1, -(e2 @ eta)) + (math.exp(-y) - 1) * np.outer(e2, -(e1 @ eta)))
+
+
+def boost_four_momentum(p4, y: float) -> tuple[float, ...]:
+    """Boost a screen 4-momentum (E, px, py, pz) by rapidity y via screen_boost(y)."""
+    import numpy as np
+    out = screen_boost(y) @ np.asarray(p4, dtype=float)
+    return tuple(float(v) for v in out)

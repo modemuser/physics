@@ -16,6 +16,7 @@ Put in: the fish-eye on every sub-screen, R_d, the backlight's weight 1, the pro
 """
 from __future__ import annotations
 
+import math
 from fractions import Fraction
 from typing import Callable, Sequence
 
@@ -171,3 +172,24 @@ def zero_modes(days: dict[int, NDArray], tol: float = 1e-9) -> dict[str, object]
                 lift[d] = np.linalg.svd(kL.T @ np.asarray(D, dtype=float) @ kR, compute_uv=False)
     return {"rank": r, "left": kR.shape[1], "right": kL.shape[1], "lift": lift}
 
+
+
+def level_speed(n: int, j: float, alpha: float) -> float:
+    """The speed u = sin theta = tanh y at which the lens reads a bound level (run 2458): with kappa = j + 1/2,
+    gamma = sqrt(kappa^2 - alpha^2) and n_r = n - kappa,
+
+        u = alpha / sqrt(n_r^2 + 2 n_r gamma + kappa^2),
+
+    so that the level's energy is the mass through the projection, m sqrt(1 - u^2) = m sech y (equal to Dirac's
+    Coulomb level, tested). On the circular levels (n_r = 0) u = alpha / n, Bohr's speed. Alpha is given."""
+    kappa = j + 0.5
+    if n < kappa or alpha >= kappa:
+        raise ValueError(f"no bound level n={n}, j={j} at alpha={alpha}")
+    nr = n - kappa
+    gamma = math.sqrt(kappa * kappa - alpha * alpha)
+    return alpha / math.sqrt(nr * nr + 2 * nr * gamma + kappa * kappa)
+
+
+def seen_binding(m: float, y: float) -> float:
+    """B = m (1 - sech y): what a mass m loses when the lens reads it at depth y (run 2458)."""
+    return m * (1 - 1 / math.cosh(y))

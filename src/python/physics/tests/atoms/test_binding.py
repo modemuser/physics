@@ -241,6 +241,51 @@ def test_the_four_holons_through_the_projection() -> None:
     assert abs(60 / (4 * rest) - 1 / math.sqrt(1 - (1 / 5) ** 2)) < 1e-12
 
 
+def test_hydrogen_levels_are_the_electron_through_the_lens_at_bohr_speed() -> None:
+    """Run 2458. Dirac's exact Coulomb levels (quantum.spin.dirac_level) are the electron's mass read through the
+    modem's projection: E_{n kappa} = m sqrt(N psi^2) = m sqrt(1 - u^2) = m cos theta = m sech y, at the speed
+    u = sin theta = tanh y = alpha / sqrt(n_r^2 + 2 n_r gamma + kappa^2) (modem.lens.level_speed); on the circular
+    levels u = alpha / n, Bohr's speed. With the reduced mass and alpha put in, the ground binding
+    mu (1 - sech y), tanh y = alpha, lies above NIST's measured 13.5984 eV by the 1s Lamb shift (Dirac has none)."""
+    import math
+    from physics import config
+    from physics.atoms import measured as A
+    from physics.modem import lens, projection
+    from physics.particles import measured as M
+    from physics.quantum import spin
+    alpha = config.get("alpha_em")
+    for n in range(1, 7):
+        for j2 in range(1, 2 * n, 2):
+            j = j2 / 2
+            u = lens.level_speed(n, j, alpha)
+            assert abs(1 + spin.dirac_level(n, j, alpha) - math.sqrt(float(projection.interval(u)))) < 1e-14
+            if j == n - 0.5:
+                assert abs(u - alpha / n) < 1e-16
+    m_e, m_p = M.mass("S003").value * 1e6, M.mass("S016").value * 1e6          # eV
+    mu = m_e * m_p / (m_e + m_p)
+    y = math.atanh(lens.level_speed(1, 0.5, alpha))
+    B = lens.seen_binding(mu, y)
+    nist = A.ionization_energies(0)[1][1].x
+    assert 0 < B - nist < 4e-5, (B, nist, B - nist)
+
+
+def test_bohr_is_the_slow_limit_of_the_lens() -> None:
+    """Run 2458. The lens's binding m (1 - sech y) at tanh y = u is m (u^2/2 + u^4/8 + ...): at u = alpha, Bohr's
+    (1/2) mu alpha^2 = 13.6 eV, the electron's kinetic energy at Bohr's speed (the virial theorem's binding), with the
+    next term mu alpha^4 / 8."""
+    import math
+    from physics import config
+    from physics.modem import lens
+    from physics.particles import measured as M
+    alpha = config.get("alpha_em")
+    m_e, m_p = M.mass("S003").value * 1e6, M.mass("S016").value * 1e6
+    mu = m_e * m_p / (m_e + m_p)
+    B = lens.seen_binding(mu, math.atanh(alpha))
+    bohr = mu * alpha ** 2 / 2
+    assert abs(bohr - 13.5983) < 1e-3
+    assert abs((B - bohr) / (mu * alpha ** 4 / 8) - 1) < 1e-4
+
+
 def main() -> int:
     for k, t in list(globals().items()):
         if k.startswith("test_"):

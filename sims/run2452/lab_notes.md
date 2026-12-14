@@ -28,7 +28,7 @@ Owed, found on the way: projection.interval computes N psi^2 and divides by zero
 Open in the sheet: Heisenberg's relation (nothing in the package), temperature and entropy in the holon and the waves,
 charge in the projection, the lens and the views; gravity in the holon, the waves, the screen.
 
-Correction, same day (Tom: "I'm doubting that you've got our latest TDD workflow in mind"). The facts above were found
+Correction, same day (the test-driven workflow was not followed). The facts above were found
 by probes and the sheet then checked them itself (CHECKS in physics/cheatsheet.py): physics in the wrong place, found
 before testing. Moved: every fact is a test in its module's test file (tests/modem/test_seesaw.py
 test_the_charges_are_the_day_sums_and_momentum_their_cross_term, written first and run red against a missing

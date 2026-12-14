@@ -63,6 +63,26 @@ def test_binding_with_the_deuteron_pinned_in_each_durations() -> None:
     assert out == {"machine": (8.173, 7.582), "observer": (8.853, 8.402), "mixed": (10.291, 9.685)}
 
 
+def test_one_share_serves_the_light_nuclei_with_the_link_shares_scale() -> None:
+    """Run 2424, a guide (measured values passed here only: m c^2 938.92, deuteron 2.2246, triton 8.482, helium-3
+    7.718, helium-4 28.296 MeV). The share s fitted nucleus by nucleus: on the machine side with the day's scale
+    (m c^2/30) 0.239, 0.245, 0.225 (run 2367 took 1/4); on the observer side with the period's scale (m c^2/60)
+    0.2747, 0.2965, 0.1909, no one share; with the link share's scale (m c^2/15) 0.3638, 0.3632, 0.3786: one share for
+    the triton and helium-3 to 0.0006 (helium-4 sits on a ball of R2 = 8)."""
+    from physics import config
+    a = float(config.get("alpha_em"))
+    targets = {"triton": 8.482, "helium-3": 7.718, "helium-4": 28.296}
+    got = {}
+    for side, d in (("machine", 30), ("observer", 60), ("observer", 15)):
+        fit = PP.fit_share(PP.grounds(side), d, targets, 938.92, 2.2246, a)
+        got[(side, d)] = tuple(fit[n] for n in targets)
+    want = {("machine", 30): (0.2390, 0.2451, 0.2250), ("observer", 60): (0.2747, 0.2965, 0.1909),
+            ("observer", 15): (0.3638, 0.3632, 0.3786)}
+    for k, v in want.items():
+        assert all(abs(x - y) < 2e-4 for x, y in zip(got[k], v)), (k, got[k])
+    assert abs(got[("observer", 15)][0] - got[("observer", 15)][1]) < 1e-3
+
+
 def main() -> int:
     for k, t in list(globals().items()):
         if k.startswith("test_"):

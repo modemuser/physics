@@ -77,3 +77,36 @@ def pull_per_pair(A: int, Z: int, s: float | None = None) -> float:
     from physics import config
     s = config.get("nucleon_spin_split") if s is None else s
     return (1 - s) + s * ground_pull(A, Z)[0]
+
+
+def bindings(ground: dict, divisor: int, s: float, rest_energy: float, deuteron: float, alpha: float,
+             R2: tuple[int, int, int] = (400, 50, 8)) -> dict[str, float]:
+    """Triton, helium-3 and helium-4 bindings (energy units of rest_energy) with the deuteron pinned at `deuteron`:
+    the walk's scale kappa = rest_energy / divisor (nuclei.few_body.walk_scale), pulls per pair by the mean
+    (1 - s) + s ground[(A, Z)] for (2, 1), (3, 1), (4, 2). Measured values are arguments only (run 2424)."""
+    from scipy.optimize import brentq
+    from physics.nuclei import few_body as F
+    kappa = rest_energy / divisor
+    xd = brentq(lambda x: F.gain(2, x, R2[0]) * kappa - deuteron, 0.71, 3.0)
+    pull = lambda k: (1 - s) + s * ground[k]
+    x3, x4 = (xd * pull(k) / pull((2, 1)) for k in ((3, 1), (4, 2)))
+    bt = F.gain(3, x3, R2[1]) * kappa
+    light = F.light_per_unit(alpha, rest_energy / kappa) * F.mean_inverse_distance(3, x3, R2[1]) * kappa
+    return {"triton": bt, "helium-3": bt - light, "helium-4": F.gain(4, x4, R2[2]) * kappa}
+
+
+def fit_share(ground: dict, divisor: int, targets: dict[str, float], rest_energy: float, deuteron: float,
+              alpha: float) -> dict[str, float]:
+    """For each nucleus in targets, the share s in (0, 1) at which its binding is the target (a guide, run 2424)."""
+    from scipy.optimize import brentq
+    return {name: brentq(lambda s: bindings(ground, divisor, s, rest_energy, deuteron, alpha)[name] - b, 0.0, 1.0)
+            for name, b in targets.items()}
+
+
+def grounds(side: str) -> dict:
+    """The ground pulls by the mean for (2, 1), (3, 1), (4, 2): 'observer' (the period product) or 'machine' (the day)."""
+    from physics.nuclei import spin_isospin
+    ks = ((2, 1), (3, 1), (4, 2))
+    if side == "observer":
+        return {k: ground_pull(*k)[0] for k in ks}
+    return {k: spin_isospin.ground_pull(*k)[0] / 30 for k in ks}

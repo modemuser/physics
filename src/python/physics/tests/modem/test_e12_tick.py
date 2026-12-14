@@ -1,0 +1,103 @@
+"""The full tick on E12 (modem.e12_tick; CRY-1057, CRY-NEW-235). Experiments."""
+from __future__ import annotations
+
+import sys
+
+import numpy as np
+import sympy as sp
+
+from physics import e8
+from physics.e8.en import coxeter
+from physics.machine import world
+from physics.modem import e12_tick as F
+
+
+def test_on_a_root_at_the_origin_it_is_the_machines_tick() -> None:
+    """At c = 0 (s = 0) the full tick is the restriction the world uses: W alpha, and the bit g on link j."""
+    w = world.World()
+    for r in e8.ROOTS:
+        for j in range(4):
+            A, c = F.apply(j, r, (0, 0, 0, 0))
+            Wr = F.W @ np.array(r)
+            assert np.array_equal(A, Wr) and list(c) == [w.bit(e8.Root(r)) * (k == j) for k in range(4)]
+
+
+def test_it_sends_the_other_links_to_n_k_plus_n_j_plus_theta() -> None:
+    """T_j n_j = n_j, T_j n_k = n_k + n_j + theta for k != j (CRY-1057, Lean)."""
+    for j in range(4):
+        M = F.matrix(j)
+        for k in range(4):
+            col = M[:, 8 + k]
+            want = np.zeros(12, dtype=np.int64); want[8 + k] += 1
+            if k != j:
+                want[8 + j] += 1; want[:8] += F.THETA
+            assert np.array_equal(col, want)
+
+
+def test_it_keeps_e12s_form_and_moves_a_place_by_g_plus_s() -> None:
+    """T_j^T G12 T_j = G12; at a place c the root shifts by s theta and the place moves by g + s on link j,
+    s the sum of the other three coordinates: where a chronon is feeds back into what it is."""
+    for j in range(4):
+        M = F.matrix(j)
+        assert np.array_equal(M.T @ F.G12 @ M, F.G12)
+    A, c = F.apply(1, e8.ROOTS[17], (2, -1, 3, 0))
+    s = 2 + 3 + 0
+    assert np.array_equal(A, F.W @ np.array(e8.ROOTS[17]) + s * F.THETA)
+    assert int(A @ F.G8 @ A) != 2                       # the E8 part leaves the roots
+    v0 = np.concatenate([e8.ROOTS[17], [2, -1, 3, 0]]); v1 = np.concatenate([A, c])
+    assert int(v0 @ F.G12 @ v0) == int(v1 @ F.G12 @ v1)
+
+
+def test_in_the_order_t_mod_4_it_stretches_by_e12s_coxeter_factor() -> None:
+    """Four ticks in the order t mod 4: largest |eigenvalue| lambda_12^4, lambda_12 = 1.26123..., E12's Coxeter
+    element's; the factor x^2 + x + 1 divides the characteristic polynomial, as it divides E12's Coxeter polynomial.
+    The restriction s = 0 removes exactly this stretch."""
+    P = F.product("t mod 4", 4)
+    lam = max(abs(np.linalg.eigvals(np.array(P, dtype=float))))
+    _, T12 = coxeter(12)
+    lam12 = max(abs(np.linalg.eigvals(T12)))
+    assert abs(lam ** 0.25 - lam12) < 1e-9 and abs(lam12 - 1.2612309611) < 1e-9
+    x = sp.symbols("x")
+    cp = sp.Matrix(P).charpoly(x).as_expr()
+    assert sp.rem(cp, x ** 2 + x + 1, x) == 0
+
+
+def test_neither_corner_alone_keeps_e12s_form() -> None:
+    """Putting back only theta (keeping the shear's 1) or only the shear (keeping the 0) breaks the isometry: the 0 and
+    the 1 of the machine's tick go together, and so do theta and the shear of the full tick."""
+    for j in range(4):
+        only_theta = F.matrix(j).copy(); only_theta[8:, 8:] = np.eye(4, dtype=np.int64); only_theta[8 + j, :8] = F.ROW @ F.W
+        only_shear = F.matrix(j).copy(); only_shear[:8, 8:] = 0
+        for m in (only_theta, only_shear):
+            assert not np.array_equal(m.T @ F.G12 @ m, F.G12)
+
+
+def test_in_the_balanced_order_it_stretches_too_and_a_root_leaves_the_roots() -> None:
+    """Forward then mirror (the default): eight ticks have (x - 1)^4 (x^2 + x + 1) times a degree-6 factor, a stretch of
+    1.2579138 a tick along a null direction; a lone root at the origin has E8 norm 14 after four ticks and grows."""
+    P = F.product("forward then mirror", 8)
+    x = sp.symbols("x")
+    cp = sp.factor(sp.Matrix(P).charpoly(x).as_expr())
+    assert cp == (x - 1) ** 4 * (x ** 2 + x + 1) * (x ** 6 - 6 * x ** 5 - x ** 4 - 4 * x ** 3 - x ** 2 - 6 * x + 1)
+    w, V = np.linalg.eig(np.array(P, dtype=float))
+    k = int(np.argmax(abs(w)))
+    assert abs(abs(w[k]) ** (1 / 8) - 1.2579138) < 1e-6
+    v = np.real(V[:, k])
+    assert abs(v @ F.G12 @ v) < 1e-9
+    from physics.modem import links as L
+    A, c = np.array(e8.ROOTS[0]), np.zeros(4, dtype=np.int64)
+    for t in range(4):
+        A, c = F.apply(L.link(t), A, c)
+    assert int(A @ F.G8 @ A) == 14 and list(c) == [1, 1, 1, 1]
+
+
+def main() -> int:
+    for k, t in list(globals().items()):
+        if k.startswith("test_"):
+            t()
+            print("ok", k, flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

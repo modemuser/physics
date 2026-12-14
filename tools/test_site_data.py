@@ -1,0 +1,272 @@
+#!/usr/bin/env python3
+"""Verify that generated site/sheets/ and site/status/ JSON data matches the physics package and registry."""
+from __future__ import annotations
+
+import collections
+import glob
+import json
+import math
+import os
+import re
+import statistics
+import sys
+
+sys.dont_write_bytecode = True
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "src", "python"))
+
+from physics import cheatsheet as C, config  # noqa: E402
+from physics.atoms import measured as AM, valence as AV  # noqa: E402
+from physics.atoms.field import hartree_fock as HF  # noqa: E402
+from physics.modem import lens  # noqa: E402
+from physics.nuclei import chart as NC, measured as NM  # noqa: E402
+from site_common import SITE_SUBTITLE, SITE_TITLE  # noqa: E402
+
+
+def check_sheets(site_dir: str) -> None:
+    data = json.load(open(os.path.join(site_dir, "sheets", "sheets.json"), encoding="utf-8"))
+    big_rows = [r for _, rs in C.BIG_GROUPS for r in rs]
+    big_filled = sum(C.big_cell(r, k, n) is not None for r in big_rows for k, n, _ in C.BIG_COLUMNS)
+    assert data["big"]["rows"] == len(big_rows), data["big"]
+    assert data["big"]["columns"] == len(C.BIG_COLUMNS), data["big"]
+    assert data["big"]["filled"] == big_filled, data["big"]
+    assert data["tables"]["series"]["rows"] == len(C.SERIES)
+    assert data["tables"]["concepts"]["rows"] == len(C.ROWS)
+    assert data["tables"]["things"]["rows"] == len(C.THINGS)
+    assert data["tables"]["constants"]["rows"] == len(C.CONSTANTS)
+    assert os.path.isfile(os.path.join(site_dir, "sheets", "pdg.html"))
+    pdg_html = open(os.path.join(site_dir, "sheets", "pdg.html"), encoding="utf-8").read()
+    assert "<h1>PDG particles sheet</h1>" in pdg_html
+    nist_html_path = os.path.join(site_dir, "sheets", "nist.html")
+    if os.path.isfile(nist_html_path):
+        assert 'href="pdg.html"' in open(nist_html_path, encoding="utf-8").read()
+    if os.path.isfile(os.path.join(ROOT, "sheets", "hypercube.html")):
+        # the hypercube page: published with the site's title and nav, linked from the sheets index and the front page
+        assert data["has_hypercube"] is True
+        hc = open(os.path.join(site_dir, "sheets", "hypercube.html"), encoding="utf-8").read()
+        assert SITE_TITLE in hc.split("</title>", 1)[0]
+        assert "<nav class='sitenav'" in hc and "href='../index.html'" in hc
+        assert "href='hypercube.html'" in open(os.path.join(site_dir, "sheets", "index.html"), encoding="utf-8").read()
+        assert "href='sheets/hypercube.html'" in open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
+
+
+def check_iaea(site_dir: str) -> None:
+    data = json.load(open(os.path.join(site_dir, "status", "iaea.json"), encoding="utf-8"))
+    gs = NM.ground_states()
+    assert data["measured_count"] == len(gs) == 2540
+    assert data["covered_count"] == len(gs)
+    assert abs(data["coverage"] - 1.0) < 1e-12
+
+    rels = []
+    abs_diffs = []
+    for (z, n), meas in gs.items():
+        comp = float(NC.binding(z, n))
+        ad = abs(comp - meas)
+        abs_diffs.append(ad)
+        rels.append(ad / meas)
+    assert abs(data["median_rel_err"] - statistics.median(rels)) < 1e-12
+    assert abs(data["mean_abs_err_MeV"] - statistics.mean(abs_diffs)) < 1e-12
+
+    by_zn = {(p[0], p[1]): p for p in data["points"]}
+    for z, n in ((2, 2), (26, 30), (82, 126), (92, 146)):
+        p = by_zn[(z, n)]
+        assert abs(p[2] - gs[(z, n)]) < 1e-3
+        assert abs(p[3] - float(NC.binding(z, n))) < 1e-3
+
+    expected_names = {
+        name for name, s in config.SETTINGS.items()
+        if any(u.startswith("nuclei.chart.") for u in s.used_by)
+    }
+    by_name = {s["name"]: s for s in data["settings"]}
+    assert set(by_name) == expected_names, (set(by_name), expected_names)
+    for name in expected_names:
+        s = config.SETTINGS[name]
+        pr = config.PRICES.get(name)
+        expected_src = pr.form if (pr is not None and pr.form) else s.meaning
+        assert by_name[name]["kind"] == s.kind
+        assert by_name[name]["source"] == expected_src
+    iaea_html = open(os.path.join(site_dir, "status", "iaea.html"), encoding="utf-8").read()
+    status_html = open(os.path.join(site_dir, "status", "index.html"), encoding="utf-8").read()
+    for name in ("helium4_binding", "deuteron_binding", "chart_pair", "chart_count"):
+        assert name in iaea_html, name
+    assert "28.2960" not in iaea_html
+    assert "<code>28.296</code>" in iaea_html
+    fit_rec = config.PRICES["chart_pair"].record
+    assert fit_rec in iaea_html and "2457" in iaea_html and "2540" in iaea_html
+    assert fit_rec in status_html and "2457" in status_html and "2540" in status_html
+
+
+def check_nist(site_dir: str) -> None:
+    data = json.load(open(os.path.join(site_dir, "status", "nist.json"), encoding="utf-8"))
+    ie = AM.ionization_energies(0)
+    assert data["measured_count"] == len(ie)
+    assert data["closures_measured"] == AM.closed_shells()
+
+    exact = sum(
+        1 for z in ie
+        if {k: v for k, v in AV.built_configuration(z).items() if v}
+        == {k: v for k, v in AV.measured_configuration(z).items() if v}
+    )
+    assert data["config_exact_count"] == exact
+    assert data["config_covered_count"] == len(ie)
+
+    by_z = {e["z"]: e for e in data["elements"]}
+    for z in (1, 2, 3):
+        hf = float(HF.first_ionization(z))
+        assert abs(by_z[z]["hf_eV"] - hf) < 1e-9
+
+    alpha = float(config.get("alpha_em"))
+    lim = AM.limit("H I").x
+    b1_meas = lim - AM.level("H I", "1s", "1/2").x
+    b1_lens = lens.seen_binding(1.0, math.atanh(lens.level_speed(1, 0.5, alpha)))
+    by_n = {row["n"]: row for row in data["hydrogen_shells"]}
+    for n, cfg in ((1, "1s"), (2, "2p"), (3, "3p"), (4, "4p"), (5, "5p"), (6, "6p")):
+        bn_meas = lim - AM.level("H I", cfg, "1/2").x
+        bn_lens = lens.seen_binding(1.0, math.atanh(lens.level_speed(n, 0.5, alpha)))
+        assert by_n[n]["config"] == cfg and by_n[n]["J"] == "1/2"
+        assert abs(by_n[n]["ratio_to_B1"] - bn_meas / b1_meas) < 1e-12
+        assert abs(by_n[n]["package_ratio"] - bn_lens / b1_lens) < 1e-12
+    nist_html = open(os.path.join(site_dir, "status", "nist.html"), encoding="utf-8").read()
+    assert "Dirac lens, j = 1/2" in nist_html
+
+
+def check_pdg_open_history(site_dir: str) -> None:
+    pdg = json.load(open(os.path.join(site_dir, "status", "pdg.json"), encoding="utf-8"))
+    assert pdg["chart"] == "pdg" and pdg["status"] == "pending" and pdg["coverage"] == 0.0
+
+    op = json.load(open(os.path.join(site_dir, "status", "open.json"), encoding="utf-8"))
+    est = json.load(open(os.path.join(ROOT, "registry", "established.json"), encoding="utf-8"))
+    headlines = json.load(open(os.path.join(ROOT, "registry", "headlines.json"), encoding="utf-8"))
+    cited_in_spine = set()
+    for h in headlines:
+        for k in ("records", "putins", "names"):
+            cited_in_spine.update(h.get(k) or [])
+        for p in h.get("parts") or []:
+            cited_in_spine.update(p.get("records") or [])
+    assert op["established_total"] == len(est)
+    assert op["open_debts_count"] > 0
+    assert op["open_debts_all_ropes"] >= op["open_debts_count"]
+    crystal_ids = {
+        json.loads(line)["id"]
+        for line in open(os.path.join(ROOT, "registry", "results", "crystal.jsonl"), encoding="utf-8")
+        if line.strip()
+    }
+    allowed_states = {"hollow", "undecided", "not_evaded", "broken"}
+    seen_debt_ids: set[str] = set()
+    for sec in op["sections"]:
+        assert "open_other" not in sec
+        for d in sec["open_debts"]:
+            assert d["kind"] == "debt", d
+            assert d["id"] in crystal_ids or d["id"] in cited_in_spine, d
+            seen_debt_ids.add(d["id"])
+        for e in sec["established_unreached"]:
+            assert e["state"] in allowed_states, e
+    assert "CRY-025" not in seen_debt_ids
+    status_html = open(os.path.join(site_dir, "status", "index.html"), encoding="utf-8").read()
+    open_json_raw = open(os.path.join(site_dir, "status", "open.json"), encoding="utf-8").read()
+    bad_words_re = re.compile(
+        r"\btower\b|\bNOR\b|\bgates?\b|ones and noughts"
+        r"|\ba\s+reading,\s*not\s+proven\b|\bnot\s+shown\b|\blooks\s+like\b|\bnot\s+derived\b",
+        re.I,
+    )
+    assert not bad_words_re.search(status_html), "status/index.html contains forbidden words"
+    assert not bad_words_re.search(open_json_raw), "status/open.json contains forbidden words"
+    assert "Diamonds" not in status_html
+    assert "not_evaded" not in status_html
+    assert "(CRY or spine-cited)" not in status_html
+    assert "Established results not yet reached" in status_html
+    assert "Open debts, new map" in status_html
+    assert "across all ropes" in status_html
+    assert "not evaded" in status_html
+
+    hist = json.load(open(os.path.join(site_dir, "status", "history.json"), encoding="utf-8"))
+    iaea = json.load(open(os.path.join(site_dir, "status", "iaea.json"), encoding="utf-8"))
+    assert len(hist) >= 1
+    assert hist[0]["version"] == "2026-12-14 (seed)", hist[0]
+    assert abs(hist[-1]["charts"]["iaea"]["coverage"] - iaea["coverage"]) < 1e-12
+
+
+def check_titles(site_dir: str) -> None:
+    pages = [
+        "index.html",
+        os.path.join("s", "index.html"),
+        os.path.join("s", "bell.html"),
+        os.path.join("status", "index.html"),
+        os.path.join("status", "iaea.html"),
+        os.path.join("status", "nist.html"),
+        os.path.join("status", "pdg.html"),
+        os.path.join("sheets", "index.html"),
+        os.path.join("sheets", "cheatsheet.html"),
+        os.path.join("sheets", "cheatsheet-big.html"),
+        os.path.join("sheets", "nist.html"),
+        os.path.join("sheets", "pdg.html"),
+        os.path.join("paper", "index.html"),
+    ]
+    for rel in pages:
+        fp = os.path.join(site_dir, rel)
+        txt = open(fp, encoding="utf-8").read()
+        assert SITE_TITLE in txt, f"{rel} missing SITE_TITLE"
+        masked = re.sub(r"Exceptional-Universe-[A-Za-z0-9._-]+\.pdf", "", txt)
+        assert "Exceptional" not in masked, f"{rel} still contains 'Exceptional'"
+    idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
+    assert SITE_SUBTITLE in idx_txt, "index.html missing SITE_SUBTITLE"
+
+
+def check_front_page(site_dir: str) -> None:
+    idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
+    putin_count = sum(1 for s in config.SETTINGS.values() if s.kind == "put in")
+    assert f"<div class=\"label\">Put in</div><div class=\"val\">{putin_count}</div>" in idx_txt, putin_count
+    assert "Put in / adopted" not in idx_txt
+
+    latest: dict[str, dict] = {}
+    for fp in sorted(glob.glob(os.path.join(ROOT, "registry", "results", "*.jsonl"))):
+        with open(fp, encoding="utf-8") as f:
+            for line in f:
+                if line.strip():
+                    r = json.loads(line)
+                    latest[r["id"]] = r
+    open_by_kind = collections.Counter(r.get("kind") for r in latest.values() if r.get("status") == "open")
+    expected_sub = f"all ropes: debts {open_by_kind['debt']}, questions {open_by_kind['question']}, leads {open_by_kind['lead']}"
+    assert "Open items (all ropes)" in idx_txt
+    assert expected_sub in idx_txt, expected_sub
+    assert "doors-five" in idx_txt
+    site_css = open(os.path.join(site_dir, "site.css"), encoding="utf-8").read()
+    assert ".doors-five" in site_css
+    s_idx = open(os.path.join(site_dir, "s", "index.html"), encoding="utf-8").read()
+    assert "<th>Title</th><th>Says</th>" in s_idx
+    assert "<th>Open</th>" not in s_idx
+
+
+def check_claims_theme(site_dir: str) -> None:
+    claims_css = open(os.path.join(site_dir, "claims", "claims.css"), encoding="utf-8").read()
+    assert "prefers-color-scheme: dark" in claims_css
+    assert '[data-theme="dark"]' in claims_css
+    assert ".cite-box" in claims_css
+    sample = open(os.path.join(site_dir, "claims", "CRY-2094.html"), encoding="utf-8").read()
+    assert "class='cite-box'" in sample
+    assert "background:#f6f6f2" not in sample
+    assert "id='wbtheme'" in sample
+    assert os.path.isfile(os.path.join(site_dir, "claims", "H-001.html"))
+    # old-map records get no page; their published address forwards to the record on the map
+    for old_id in ("BOD-001", "CRY-025"):
+        stub = open(os.path.join(site_dir, "claims", f"{old_id}.html"), encoding="utf-8").read()
+        assert f"url=../one-map.html#{old_id}" in stub, old_id
+        assert "cite-box" not in stub and len(stub) < 1000, old_id
+
+
+def main() -> int:
+    site_dir = os.path.join(ROOT, "site")
+    check_sheets(site_dir)
+    check_iaea(site_dir)
+    check_nist(site_dir)
+    check_pdg_open_history(site_dir)
+    check_titles(site_dir)
+    check_front_page(site_dir)
+    check_claims_theme(site_dir)
+    print("test_site_data: all site JSON data matches physics package and registry.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

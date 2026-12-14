@@ -1,0 +1,27 @@
+[
+  {
+    "version": "2026-12-14 (seed)",
+    "date": "2026-12-14",
+    "charts": {
+      "iaea": {
+        "coverage": 1.0,
+        "covered_count": 2540,
+        "measured_count": 2540,
+        "median_rel_err": 0.001319529097268171
+      },
+      "nist": {
+        "coverage": 0.16666666666666666,
+        "covered_count": 18,
+        "measured_count": 108,
+        "median_rel_err": 0.06172040423952717,
+        "config_match_rate": 0.8148148148148148
+      },
+      "pdg": {
+        "coverage": 0.0,
+        "covered_count": 0,
+        "measured_count": null,
+        "median_rel_err": null
+      }
+    }
+  }
+]

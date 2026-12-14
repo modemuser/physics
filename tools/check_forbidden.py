@@ -23,6 +23,7 @@ Implements the explicit allow-list from REVIEW-1.md Point 2 & Addendum:
 Exit 0 if clean, exit 1 if any hit is found.
 """
 import base64
+import collections
 import fnmatch
 import gzip
 import os
@@ -106,6 +107,19 @@ THANKS_SENTENCE_RE = re.compile(
 # Gate 5: measured-value comparison markers inside Physics/ Lean code
 MEASURED_RE = re.compile(r"\b(?:CODATA|PDG|GeV|MeV|keV|eV_measured|sin2thetaW_exp)\b")
 
+# Site-only scan: generated site pages under site/ must not carry old-map words or the four banned phrases.
+# Verbatim historical archives (frozen papers, README, maps, and raw record pages under claims/) are skipped here.
+SITE_FORB_CI_RE = re.compile(
+    r"\b(?:tower|gates?|a\s+reading,\s*not\s+proven|not\s+shown|looks\s+like|not\s+derived)\b",
+    re.I,
+)
+SITE_FORB_CS_RE = re.compile(r"\bNOR\b")
+SITE_ARCHIVE_FILES = {
+    "note.html", "letter.html", "article.html", "article-illustrated.html",
+    "book.html", "questions.html", "how-it-was-made.html", "README.md",
+    "one-map.html", "crystal.html", "crystal-old.html",
+}
+
 
 def strip_lean_comments(txt):
     out, i, n, depth = [], 0, len(txt), 0
@@ -131,6 +145,8 @@ def mask_allowlisted(rel, txt):
     # 0. Anchors that pandoc makes from a heading's English words ("the one rule as a process"): words, not names
     if rel.endswith(".html"):
         txt = re.sub(r'(?:\bid="|href="#)[a-z0-9-]+"', lambda m: " " * len(m.group(0)), txt)
+    if rel == "registry/urls.json":
+        txt = re.sub(r'\.html#[a-z0-9-]+"', lambda m: " " * len(m.group(0)), txt)
     # 1. Physics/math phrases allowed anywhere
     txt = ALLOW_PHRASES_RE.sub(lambda m: " " * len(m.group(0)), txt)
     # 2. Bibliographic authors in spine/refs.json and rendered bibliographies
@@ -279,8 +295,36 @@ def main():
             for m in MEASURED_RE.finditer(code):
                 measured_hits.append((rel, m.group(0)))
 
+    site_hits = []
+    site_scanned = 0
+    site_skipped_hits = collections.Counter()
+    for rel in site_files():
+        fn = os.path.basename(rel)
+        ext = os.path.splitext(fn)[1].lower()
+        if ext in BINARY_EXTS or fn == ".DS_Store":
+            continue
+        srel = site_key(rel)
+        fp = os.path.join(ROOT, rel)
+        if srel in SITE_ARCHIVE_FILES or srel.startswith("claims/"):
+            # skipped, but counted and named, so what the exemption hides stays in plain sight
+            raw = open(fp, encoding="utf-8", errors="replace").read()
+            n = len(SITE_FORB_CI_RE.findall(raw)) + len(SITE_FORB_CS_RE.findall(raw))
+            if n:
+                site_skipped_hits[srel.split("/", 1)[0] + "/" if srel.startswith("claims/") else srel] += n
+            continue
+        site_scanned += 1
+        raw = open(fp, encoding="utf-8", errors="replace").read()
+        for m in SITE_FORB_CI_RE.finditer(raw):
+            site_hits.append((rel, m.group(0)))
+        for m in SITE_FORB_CS_RE.finditer(raw):
+            site_hits.append((rel, m.group(0)))
+
     print(f"Forbidden-word scan: {scanned} files scanned, {len(hits)} forbidden hits, {len(measured_hits)} measured-value hits in src/lean/Physics/, "
           f"{len(problems)} private-path problems")
+    print(f"Site-only scan: {site_scanned} generated site files scanned, {len(site_hits)} banned hits")
+    if site_skipped_hits:
+        print("  WARNING site files exempted from the site-only scan still hold banned words (not failing): "
+              + ", ".join(f"{k} {v}" for k, v in site_skipped_hits.most_common()))
     for p in problems[:20]:
         print(f"  PRIVATE {p}")
     by_file = {}
@@ -290,9 +334,14 @@ def main():
         print(f"  FORBIDDEN {rel}: {sorted(toks)[:6]}")
     if len(by_file) > 35:
         print(f"  ... and {len(by_file) - 35} more files")
+    site_by_file = {}
+    for rel, tok in site_hits:
+        site_by_file.setdefault(rel, set()).add(tok)
+    for rel, toks in sorted(site_by_file.items())[:35]:
+        print(f"  SITE_FORBIDDEN {rel}: {sorted(toks)[:6]}")
     for rel, tok in measured_hits[:20]:
         print(f"  MEASURED {rel}: {tok!r}")
-    sys.exit(1 if (hits or measured_hits or problems) else 0)
+    sys.exit(1 if (hits or site_hits or measured_hits or problems) else 0)
 
 
 if __name__ == "__main__":

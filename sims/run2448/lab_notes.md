@@ -44,7 +44,7 @@ is, who meets whom) and the energy move (sum g^2 u). Under the 'reflect' meeting
   the light's unbounced momentum. Owed: a recoil, a body's steps turning by the light's turn.
 - Slip and finding: the year's energy move is exact only when no bounce falls inside a day of a changed root: 221 of
   343 exact, 101 short by 2 or 4, 21 over (out of ~120). Energy is sharp over a day, not across an event inside one.
-  The lean to loss is a lead (Tom's mirror box loses a bit each turn), not shown: it may be only where in the day the
+  The lean to loss is a lead (a mirror box loses a bit each turn), not shown: it may be only where in the day the
   bounces fall.
 - Slip: I first asserted the body's year energy move stays E_b (1,1,1,1); it does not (above).
 

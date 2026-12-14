@@ -374,6 +374,7 @@ header.sitebar.fixed { position: fixed; top: 0; left: 0; right: 0; }
 }
 .sitenav a.home[aria-current] { text-decoration: none; }
 .sitenav .sep { flex: none; color: var(--sn-line); }
+.sitenav a.repo .gh-ico { display: none; width: 14px; height: 14px; }
 .sitenav .wbtheme {
   flex: none;
   margin: 0 0 0 auto;
@@ -388,10 +389,18 @@ header.sitebar.fixed { position: fixed; top: 0; left: 0; right: 0; }
 }
 .sitenav .wbtheme:hover { color: var(--sn-fg); border-color: var(--sn-muted); }
 @media (max-width: 640px) {
-  .sitenav { gap: 0 12px; padding: 0 14px; }
+  .sitenav { gap: 0 10px; padding: 0 12px; }
+  .sitenav a.home { margin-right: 0; }
   .sitenav .sep { display: none; }
-  .sitenav .wbtheme { min-width: 0; }
+  .sitenav a.repo { display: inline-flex; align-items: center; }
+  .sitenav a.repo .gh-ico { display: block; }
+  .sitenav a.repo .gh-lbl { display: none; }
+  .sitenav .wbtheme { min-width: 0; padding: 4px 7px; }
   .sitenav .wbtheme .wbt { display: none; }
+}
+@media (max-width: 480px) {
+  .sitenav { font-size: 12px; gap: 0 6px; padding: 0 8px; }
+  .sitenav .wbtheme { padding: 3px 6px; }
 }
 @media print { header.sitebar { display: none; } }
 .subnav {
@@ -497,6 +506,18 @@ def theme_toggle_script() -> str:
     )
 
 
+GH_ICON_SVG = (
+    "<svg class='gh-ico' viewBox='0 0 16 16' width='14' height='14' aria-hidden='true' fill='currentColor'>"
+    "<path d='M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 "
+    "0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53"
+    ".63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 "
+    "0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 "
+    "1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 "
+    "3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 "
+    "16 8c0-4.42-3.58-8-8-8Z'/></svg>"
+)
+
+
 def site_nav(active: str = "", prefix: str = "") -> str:
     """The one site menu: a full-width bar with SITE_NAV_ITEMS in their order, the item of the page's section marked
     with aria-current (still a link), GitHub, and the theme button. prefix is '../' once per folder below site/."""
@@ -507,9 +528,14 @@ def site_nav(active: str = "", prefix: str = "") -> str:
         text = f"&#8962; {html.escape(label)}" if key == "home" else html.escape(label)
         parts.append(f"<a{cls} href='{html.escape(prefix + href)}'{cur}>{text}</a>")
     for _key, label, href in SITE_NAV_EXTERNAL:
-        parts.append(f"<span class='sep'>·</span><a href='{html.escape(href)}'>{html.escape(label)}</a>")
+        parts.append(
+            f"<span class='sep'>·</span><a class='repo' href='{html.escape(href)}' "
+            f"aria-label='{html.escape(label)}' title='{html.escape(label)}'>"
+            f"{GH_ICON_SVG}<span class='gh-lbl'>{html.escape(label)}</span></a>"
+        )
     parts.append(
         "<button class='wbtheme' id='wbtheme' type='button' "
+        "aria-label='switch between the light and the dark theme' "
         "title='switch between the light and the dark theme'></button>"
     )
     return ("<header class='sitebar'><nav class='sitenav' aria-label='Site'>" + "".join(parts) + "</nav></header>")

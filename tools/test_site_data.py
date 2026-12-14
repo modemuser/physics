@@ -309,6 +309,11 @@ def check_nav(site_dir: str) -> None:
         page = open(os.path.join(site_dir, "status", f"{name}.html"), encoding="utf-8").read()
         assert page.count("<p class='subnav'>") == 1, name
         assert page.index("<h1>") < page.index("<p class='subnav'>"), name
+    site_css = open(os.path.join(site_dir, "site.css"), encoding="utf-8").read()
+    for token in ("max-width: 480px", ".gh-ico", ".gh-lbl", ".wbtheme .wbt"):
+        assert token in site_css, token
+    idx = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
+    assert "class='gh-ico'" in idx and "class='gh-lbl'" in idx
 
 
 def main() -> int:

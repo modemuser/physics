@@ -111,3 +111,14 @@ def test_pdg_and_open_problems_match_registry() -> None:
             assert e["state"] in allowed
             assert not bad_re.search(e["name"]), e
     assert "CRY-025" not in seen_debt_ids
+    iaea: dict[str, Any] = bs.build_iaea_data()
+    nist: dict[str, Any] = bs.build_nist_data(str(ROOT), include_hf=False)
+    pdg_d: dict[str, Any] = bs.build_pdg_data(str(ROOT))
+    snap = bs.make_snapshot("current", iaea, nist, pdg_d, op)
+    hist = bs.build_history(str(ROOT), snap)
+    assert len(hist) >= 2 and hist[0]["version"] == "v0.1"
+    assert not any("(seed)" in str(e.get("version", "")) for e in hist)
+    assert abs(float(hist[0]["charts"]["iaea"]["coverage"]) - 1.0) < 1e-12
+    assert float(hist[0]["charts"]["nist"]["coverage"]) == 0.0
+    assert hist[0]["registry"]["records_total"] > 0
+    assert hist[-1]["version"] == "current"

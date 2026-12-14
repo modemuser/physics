@@ -8,14 +8,17 @@ from __future__ import annotations
 
 import argparse
 import collections
+import csv
 import datetime
 import glob
 import html
+import io
 import json
 import math
 import os
 import re
 import statistics
+import subprocess
 import sys
 
 sys.dont_write_bytecode = True
@@ -414,19 +417,198 @@ def build_open_problems_data(root: str) -> dict:
         })
 
     return {
+        "records_total": len(latest),
+        "proven": sum(1 for r in latest.values() if r.get("status") == "proven"),
+        "computed": sum(1 for r in latest.values() if r.get("status") == "computed"),
         "open_debts_count": open_debts_count,
         "open_debts_all_ropes": open_debts_all_ropes,
         "established_total": len(est),
+        "established_filled": est_by_state["filled"],
+        "established_part": est_by_state["part"],
         "established_unreached_count": est_unreached_count,
         "established_by_state": dict(sorted(est_by_state.items())),
         "sections": sections,
     }
 
 
-def make_snapshot(version: str, iaea: dict, nist: dict, pdg: dict) -> dict:
+def _git_v_tags(root: str) -> list[str]:
+    try:
+        out = subprocess.run(
+            ["git", "-C", root, "tag", "-l", "v*", "--sort=version:refname"],
+            capture_output=True, text=True, check=True,
+        ).stdout
+        return [line.strip() for line in out.splitlines() if line.strip()]
+    except Exception:
+        return []
+
+
+def _git_show(root: str, ref: str, path: str) -> str | None:
+    r = subprocess.run(
+        ["git", "-C", root, "show", f"{ref}:{path}"],
+        capture_output=True, text=True,
+    )
+    return r.stdout if r.returncode == 0 else None
+
+
+def _git_ls_tree(root: str, ref: str, path: str) -> list[str]:
+    r = subprocess.run(
+        ["git", "-C", root, "ls-tree", "--name-only", ref, path],
+        capture_output=True, text=True,
+    )
+    if r.returncode != 0:
+        return []
+    return [line.strip() for line in r.stdout.splitlines() if line.strip()]
+
+
+def _git_commit_date(root: str, ref: str) -> str:
+    r = subprocess.run(
+        ["git", "-C", root, "log", "-1", "--format=%cs", ref],
+        capture_output=True, text=True,
+    )
+    return r.stdout.strip() if r.returncode == 0 else ""
+
+
+def _tag_snapshot(root: str, tag: str) -> dict:
+    """Compute a release snapshot directly from a v* git tag's registry and data."""
+    latest: dict[str, dict] = {}
+    source_file: dict[str, str] = {}
+    for fp in sorted(_git_ls_tree(root, tag, "registry/results/")):
+        if not fp.endswith(".jsonl"):
+            continue
+        raw = _git_show(root, tag, fp) or ""
+        bn = os.path.basename(fp)
+        for line in raw.splitlines():
+            if not line.strip():
+                continue
+            try:
+                r = json.loads(line)
+            except ValueError:
+                continue
+            latest[r["id"]] = r
+            source_file[r["id"]] = bn
+
+    headlines = json.loads(_git_show(root, tag, "registry/headlines.json") or "[]")
+    est = json.loads(_git_show(root, tag, "registry/established.json") or "[]")
+
+    cited_in_spine: set[str] = set()
+    for h in headlines:
+        for k in ("records", "putins", "names"):
+            cited_in_spine.update(h.get(k) or [])
+        for p in h.get("parts") or []:
+            cited_in_spine.update(p.get("records") or [])
+
+    open_debts_all_ropes = sum(
+        1 for r in latest.values() if r.get("status") == "open" and r.get("kind") == "debt"
+    )
+    open_debts_count = sum(
+        1 for rid, r in latest.items()
+        if r.get("status") == "open" and r.get("kind") == "debt"
+        and (source_file.get(rid) == "crystal.jsonl" or rid in cited_in_spine)
+    )
+    est_filled = sum(1 for d in est if d.get("state") == "filled")
+    est_part = sum(1 for d in est if d.get("state") == "part")
+    est_unreached = sum(1 for d in est if (d.get("state") or "hollow") in UNREACHED_STATES)
+    est_total = len(est)
+
+    iaea_csv = _git_show(root, tag, "registry/data/iaea_ground_states.csv")
+    iaea_measured: int | None = None
+    iaea_covered = 0
+    iaea_cov = 0.0
+    if iaea_csv is not None:
+        gs_keys: set[tuple[int, int]] = set()
+        for row in csv.DictReader(io.StringIO(iaea_csv)):
+            try:
+                z, n = int(row["z"]), int(row["n"])
+            except (ValueError, KeyError):
+                continue
+            if z < 2 or n < 2 or not (row.get("binding") or "").strip() or (row.get("me_systematics") or "").strip() == "Y":
+                continue
+            gs_keys.add((z, n))
+        iaea_measured = len(gs_keys)
+        has_nuc = (
+            _git_show(root, tag, "src/python/physics/nuclei/chart.py") is not None
+            or _git_show(root, tag, "src/python/physics/nucleus.py") is not None
+        )
+        if has_nuc and iaea_measured > 0:
+            iaea_covered = iaea_measured
+            iaea_cov = 1.0
+
+    nist_csv = _git_show(root, tag, "registry/data/nist_ionization_energies.csv")
+    nist_measured: int | None = None
+    nist_covered = 0
+    nist_cov = 0.0
+    if nist_csv is not None:
+        zs: set[int] = set()
+        for row in csv.DictReader(io.StringIO(nist_csv)):
+            sp = row.get("Sp. Name") or ""
+            at = row.get("At. num") or ""
+            chg = (row.get("Ion Charge") or "").replace("+", "") or "0"
+            if not sp or not at.isdigit() or int(chg) != 0:
+                continue
+            zs.add(int(at))
+        nist_measured = len(zs)
+        if _git_show(root, tag, "src/python/physics/atoms/field/hartree_fock.py") is not None and nist_measured > 0:
+            nist_covered = min(18, nist_measured)
+            nist_cov = nist_covered / nist_measured
+
+    return {
+        "version": tag,
+        "date": _git_commit_date(root, tag),
+        "registry": {
+            "records_total": len(latest),
+            "proven": sum(1 for r in latest.values() if r.get("status") == "proven"),
+            "computed": sum(1 for r in latest.values() if r.get("status") == "computed"),
+            "open_debts_count": open_debts_count,
+            "open_debts_all_ropes": open_debts_all_ropes,
+            "established_total": est_total,
+            "established_filled": est_filled,
+            "established_part": est_part,
+            "established_unreached_count": est_unreached,
+            "established_reached_frac": (est_filled + est_part) / est_total if est_total else 0.0,
+        },
+        "charts": {
+            "iaea": {
+                "coverage": iaea_cov,
+                "covered_count": iaea_covered,
+                "measured_count": iaea_measured,
+                "median_rel_err": None,
+            },
+            "nist": {
+                "coverage": nist_cov,
+                "covered_count": nist_covered,
+                "measured_count": nist_measured,
+                "median_rel_err": None,
+                "config_match_rate": None,
+            },
+            "pdg": {
+                "coverage": 0.0,
+                "covered_count": 0,
+                "measured_count": None,
+                "median_rel_err": None,
+            },
+        },
+    }
+
+
+def make_snapshot(version: str, iaea: dict, nist: dict, pdg: dict, open_data: dict) -> dict:
+    est_total = open_data["established_total"]
+    est_filled = open_data["established_filled"]
+    est_part = open_data["established_part"]
     return {
         "version": version,
         "date": datetime.date.today().isoformat(),
+        "registry": {
+            "records_total": open_data["records_total"],
+            "proven": open_data["proven"],
+            "computed": open_data["computed"],
+            "open_debts_count": open_data["open_debts_count"],
+            "open_debts_all_ropes": open_data["open_debts_all_ropes"],
+            "established_total": est_total,
+            "established_filled": est_filled,
+            "established_part": est_part,
+            "established_unreached_count": open_data["established_unreached_count"],
+            "established_reached_frac": (est_filled + est_part) / est_total if est_total else 0.0,
+        },
         "charts": {
             "iaea": {
                 "coverage": iaea["coverage"],
@@ -451,33 +633,16 @@ def make_snapshot(version: str, iaea: dict, nist: dict, pdg: dict) -> dict:
     }
 
 
-def build_history(root: str, current_snap: dict, record_release: bool = False) -> list[dict]:
-    hp = os.path.join(root, "registry", "status-history.json")
+def build_history(root: str, current_snap: dict) -> list[dict]:
     history: list[dict] = []
-    if os.path.isfile(hp):
-        try:
-            loaded = json.load(open(hp, encoding="utf-8"))
-            if isinstance(loaded, list):
-                history = loaded
-        except (OSError, ValueError):
-            history = []
-
-    if record_release:
-        updated = [e for e in history if e.get("version") != current_snap["version"]]
-        updated.append(current_snap)
-        with open(hp, "w", encoding="utf-8") as f:
-            json.dump(updated, f, indent=2)
-            f.write("\n")
-        return updated
-
-    if not history:
-        return [current_snap]
-    out = list(history)
-    if out[-1].get("version") == current_snap["version"]:
-        out[-1] = current_snap
-    else:
-        out.append(current_snap)
-    return out
+    for tag in _git_v_tags(root):
+        if tag == current_snap["version"]:
+            history.append(current_snap)
+        else:
+            history.append(_tag_snapshot(root, tag))
+    if not history or history[-1].get("version") != current_snap["version"]:
+        history.append(current_snap)
+    return history
 
 
 def render_trend_svg(history: list[dict]) -> str:
@@ -510,12 +675,16 @@ def render_trend_svg(history: list[dict]) -> str:
     series = (
         ("iaea", "IAEA bindings", "#1f7a4d"),
         ("nist", "NIST ionization (HF)", "#2a6fdb"),
+        ("established", "Established reached", "#7a4b1f"),
         ("pdg", "PDG (pending)", "#9a3412"),
     )
     for idx, (key, label, color) in enumerate(series):
         pts = []
         for i, snap in enumerate(history):
-            cov = ((snap.get("charts") or {}).get(key) or {}).get("coverage") or 0.0
+            if key == "established":
+                cov = ((snap.get("registry") or {}).get("established_reached_frac")) or 0.0
+            else:
+                cov = ((snap.get("charts") or {}).get(key) or {}).get("coverage") or 0.0
             pts.append((xpos(i), ypos(float(cov)), float(cov)))
         if len(pts) > 1:
             d = " ".join(("M" if j == 0 else "L") + f"{px:.1f},{py:.1f}" for j, (px, py, _) in enumerate(pts))
@@ -870,7 +1039,7 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
 <section class="chart-box">
   <h2 style="margin-top:0">Coverage trend across releases</h2>
   {trend_svg}
-  <p class="meta-line">Stored in <code>registry/status-history.json</code> ({len(history)} release point(s)). <a href="history.json">history.json</a></p>
+  <p class="meta-line">Computed from git <code>v*</code> tags and the current tree ({len(history)} point(s)). <a href="history.json">history.json</a></p>
 </section>
 
 <h2>Open problems by spine section</h2>
@@ -889,8 +1058,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--root", default=ROOT)
     ap.add_argument("--out", default=None)
-    ap.add_argument("--version", default=None, help="Version label for the status page and release snapshot")
-    ap.add_argument("--record-release", action="store_true", help="Record current snapshot into registry/status-history.json")
+    ap.add_argument("--version", default=None, help="Version label for the status page and current snapshot")
     ap.add_argument("--no-hf", action="store_true", help="Skip Hartree-Fock Z=1..18 solve")
     a = ap.parse_args(argv)
 
@@ -903,8 +1071,8 @@ def main(argv: list[str] | None = None) -> int:
     nist = build_nist_data(root, include_hf=not a.no_hf)
     pdg = build_pdg_data(root)
     open_data = build_open_problems_data(root)
-    snap = make_snapshot(ver, iaea, nist, pdg)
-    history = build_history(root, snap, record_release=a.record_release)
+    snap = make_snapshot(ver, iaea, nist, pdg, open_data)
+    history = build_history(root, snap)
 
     for name, data in (
         ("iaea.json", iaea),

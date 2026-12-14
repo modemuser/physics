@@ -329,6 +329,8 @@ table.sheet .src {
   border-radius: 10px;
   padding: 0.9rem 1.05rem;
   min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
 }
 .card-miss {
   border-left: 3px solid var(--warn);
@@ -349,9 +351,17 @@ table.sheet .src {
 }
 .card-formula {
   font-size: 0.94rem;
-  overflow-x: auto;
+  min-width: 0;
   max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
   padding: 0.1rem 0;
+}
+.card-formula mjx-container {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  vertical-align: middle;
 }
 .card-metric {
   font: 600 13px/1.45 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
@@ -399,8 +409,19 @@ table.sheet .src {
   border-radius: 8px;
   font: 13px/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   color: var(--muted);
+  overflow-wrap: anywhere;
 }
 .counts-foot strong { color: var(--fg); }
+.card-claim, .card-metric, .card-doc, .card-links, .card-links a, .card-links code, .home-lead {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 640px) {
+  .site-wrap { padding: 0 0.85rem 3.5rem; }
+  .hero h1 { font-size: 1.55rem; }
+  .cards { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+  .method-strip { grid-template-columns: minmax(0, 1fr); }
+  .card { padding: 0.8rem 0.85rem; }
+}
 footer.site-foot {
   margin-top: 2.5rem;
   padding-top: 0.9rem;

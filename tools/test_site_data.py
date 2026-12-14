@@ -282,6 +282,8 @@ def check_front_page(site_dir: str) -> None:
         assert sec_id in idx_txt, sec_id
     site_css = open(os.path.join(site_dir, "site.css"), encoding="utf-8").read()
     assert ".cards" in site_css
+    assert "grid-template-columns: minmax(0, 1fr)" in site_css
+    assert "overflow-wrap: anywhere" in site_css
     s_idx = open(os.path.join(site_dir, "s", "index.html"), encoding="utf-8").read()
     assert "<th>Title</th><th>Says</th>" in s_idx
     assert "<th>Open</th>" not in s_idx

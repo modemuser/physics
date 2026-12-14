@@ -52,7 +52,7 @@ def test_every_constant_ties_concept_rows_and_stands_in_a_group() -> None:
     flat = [r for _, rows in C.CONSTANT_GROUPS for r in rows]
     assert flat == list(C.CONSTANTS) and len(set(flat)) == len(flat)
     assert [g for g, _ in C.CONSTANT_GROUPS] == ["the rates", "the couplings", "the mass ratios"]
-    assert C.render().count(r"\newpage") == 3 and "the constants" in C.render()
+    assert C.render().count(r"\newpage") == 4 and "the constants" in C.render()
 
 
 def test_the_series_is_the_first_page_with_e0_to_e16_in_four_bands() -> None:
@@ -123,6 +123,50 @@ def test_the_big_sheets_own_cells_point_at_tests() -> None:
     for row, col in C.EXTRA:
         assert row in rows and col in keys, (row, col)
         assert C.big_cell(row, col, keys[col], extra=False) is None, (row, col)
+
+
+def _resolves(src: str) -> bool:
+    """a pointer names a test that is defined in its file, or a function that its module has"""
+    if src.startswith(C.T):
+        path, fn = src[len(C.T):].split("::")
+        return f"def {fn}(" in (HERE / path).read_text()
+    mod, name = src[len(C.F):].rsplit(".", 1)
+    return hasattr(importlib.import_module("physics." + mod), name)
+
+
+def test_the_cube_has_eight_corners_whose_laws_point_at_tests() -> None:
+    """14 Dec: the cube of physics. c is the unit, not an axis; the axes are hbar, G and k_B, so the corners are the
+    eight sets of them ("c" alone: none switched on), each in CUBE and CUBE_CORNERS once. Every law of a corner points
+    at a test or a function that exists; an open law is None (grey), and none is marked as cannot-be (no test says
+    one cannot). Each diagonal joins two corners that differ in the constants it names, carries its pure number, and
+    its cell points at a test. The page stands second, after the E series and before the concepts."""
+    from itertools import combinations
+    want = {frozenset(s) for n in range(4) for s in combinations(C.CUBE_AXES, n)}
+    sets = {k: frozenset(k.split()) - {"c"} for k in C.CUBE}
+    assert set(sets.values()) == want and len(C.CUBE) == 8
+    assert list(C.CUBE) == list(C.CUBE_CORNERS) and set(C._CUBE_BOX) == set(C.CUBE)
+    for corner, laws in C.CUBE.items():
+        assert laws, corner
+        for name, cell in laws.items():
+            if cell is None:
+                assert "no test" in name, (corner, name)              # an open law says so in its own words
+                continue
+            assert cell[0] != C.NA, (corner, name)
+            assert _resolves(cell[1]), (corner, name, cell[1])
+    for label, (a, b, num, cell) in C.CUBE_DIAGONALS.items():
+        assert a in C.CUBE and b in C.CUBE and num, label
+        named = {x for x, sym in (("hbar", r"\hbar"), ("G", "G"), ("k_B", "k_B")) if sym in label}
+        assert set(sets[a] ^ sets[b]) == named, label
+        assert _resolves(cell[1]), (label, cell[1])
+    tex = C.render()
+    assert tex.index("the E series") < tex.index("the cube of physics") < tex.index("the cheat sheet}")
+
+
+def test_the_views_stand_along_the_cubes_edges() -> None:
+    """The view columns follow the cube: relativistic (the corner c = 1) with Newton, its slow reading, beside it,
+    then the edges hbar (quantum) and k_B (statistical); the big sheet's views in the same order."""
+    assert [c[0] for c in C.COLUMNS[-4:]] == ["einstein", "newton", "quantum", "statistical"]
+    assert C.VIEWS == ("einstein", "newton", "quantum", "statistical")
 
 
 def test_no_cell_is_written_twice() -> None:

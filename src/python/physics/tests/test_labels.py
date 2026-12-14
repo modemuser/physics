@@ -33,7 +33,7 @@ def test_the_walks_scale_is_moved_by_no_setting() -> None:
     d = L.dials()
     assert all("walk scale" not in v for v in d.values())
     assert d["nucleon_spin_split"] == ["pull a pair, triton"]
-    assert set(n for n, v in d.items() if "chart, carbon-12" in v) == {"helium4_binding", "chart_pair", "chart_count"}
+    assert set(n for n, v in d.items() if "chart, carbon-12" in v) == {"helium4_binding", "chart_pair", "chart_count", "chart_push", "chart_left_out"}
 
 
 def test_the_units_and_their_letters() -> None:

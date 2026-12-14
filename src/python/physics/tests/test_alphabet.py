@@ -35,6 +35,14 @@ ALLOWED: dict[str, str] = {
     'nuclei/census.py: assert len(closed_fours) == 30': "30 closed fours: a count of nucleon quadruples",
     "nuclei/chart.py: for name, Z, N in (('helium-4', 2, 2), ('oxygen-16', 8, 8), ('calcium-40', 20, 20), ('iron-56', 26, 30), ('lead-208', 82, 126),": "iron-56's 30 neutrons",
     'nuclei/nucleus_views.py: q_alpha_fe56 = gs[(24, 28)] + b_he4 - gs[(26, 30)]': "iron-56's 30 neutrons",
+    'machine_sheet.py: return sp.Float(S.stretch_exact(int(m.group(1))), 30)': "30 digits for sympy's Float",
+    'machine_sheet.py: z = complex(sp.N(v, 30))': "30 digits for sympy's N",
+    'nuclei/chart_shake.py: NAMED: dict[str, tuple[int, int]] = {"helium-4": (2, 2), "carbon-12": (6, 6), "oxygen-16": (8, 8), "iron-56": (26, 30),': "iron-56's 30 neutrons",
+    'nuclei/chart_shake.py: REGIONS: dict[str, tuple[int, int]] = {"A < 56": (0, 56), "56 <= A < 120": (56, 120), "A >= 120": (120, 10 ** 6)}': 'mass number 120: a region boundary of the chart',
+    'unskew.py: holon = {round(abs(float(sp.N(x.value, 30))), 12) for kk in ("holon", "holons") for x in read.get((cp.row, kk), [])': "30 digits for sympy's N",
+    'unskew.py: return (n.kind, None if n.value is None else round(float(sp.N(n.value, 30)), 12), n.text if n.value is None else "")': "30 digits for sympy's N",
+    'unskew.py: return frozenset(round(abs(float(sp.N(v, 30))), 12) for v in vals)': "30 digits for sympy's N",
+    'unskew.py: val = round(abs(float(sp.N(x.value, 30))), 12)': "30 digits for sympy's N",
     'thermo/information.py: for _ in range(120):': "120 halvings of a bisection",
 }
 

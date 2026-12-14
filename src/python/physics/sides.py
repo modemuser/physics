@@ -36,6 +36,8 @@ SIDES: dict[str, str] = {
     "physics.particles.mixing": "application",        # the Dirac tables diagonalised: CKM and PMNS from the package
     "physics.particles.angle_guesses": "application", # guesses for the quark angles from the sides, with their chance
     "physics.particles.pmns_guesses": "application",  # neutrino mixing patterns from the structure's turns, with their chance
+    "physics.particles.mass_law_guesses": "application",  # one mass law and the Higgs guessed from the sides, with their chance
+    "physics.particles.mixing_broken": "application",  # what breaks the even ticks and the ring's mirror: the odd ticks, carriers, thirds, three corners
     "physics.modem": "modem",
     "physics.stack": "modem",                        # E9's stack of frames is the modem's level
     "physics.spacetime": "space-time",

@@ -12,6 +12,7 @@ import numpy as np
 from physics import e8, particles as P
 from physics.e8 import Root
 from physics.machine import loop as Lp, tick, world
+from physics.modem import links as L
 from physics.modem.places import Places
 from physics.nuclei import seesaws as S
 
@@ -20,7 +21,11 @@ NAME = {r: P.particle(r).name for r in ROOTS}
 SLOTS = S.all_slots()
 K0 = SLOTS[0]
 REVERSED = tuple(reversed(tick.STANDARD_ORDER))
-MIRROR_LINKS = (1, 0, 3, 2)          # a tick run back visits the links 1, 0, 3, 2, 1, ...: the mirror of 0, 1, 2, 3
+SPAN = Lp.YEAR                       # a year: the day and the link order realign
+# a year run back visits the links in the mirror of the order: L(SPAN - 1 - s) = MIRROR_LINKS[L(s)] (0 <-> 2, 1 <-> 3
+# under the balanced order; under 't mod 4' it was 0 <-> 3, 1 <-> 2 over a year, 0 <-> 1, 2 <-> 3 over a day)
+MIRROR_LINKS = tuple(L.link(SPAN - 1 - next(s for s in range(SPAN) if L.link(s) == j)) for j in range(4))
+assert all(L.link(SPAN - 1 - s) == MIRROR_LINKS[L.link(s)] for s in range(SPAN))
 
 
 def triples(which: str) -> tuple[tuple[Root, Root, Root], ...]:
@@ -59,51 +64,51 @@ def test_running_back_is_the_other_hand_running_forward() -> None:
 
 
 def test_backward_is_the_antiparticle_forward_in_the_mirror_hand() -> None:
-    """CPT on E12's tick: on all 240 roots, a chronon a run back for a day visits exactly the places that -W a_end
-    visits forward for a day with the reflections in the reverse order and the links mirrored (0 <-> 1, 2 <-> 3).
+    """CPT on E12's tick: on all 240 roots, a chronon a run back for a year visits exactly the places that -W a_end
+    visits forward for a year with the reflections in the reverse order and the links mirrored (MIRROR_LINKS).
     Time reversal = charge conjugation x the reversed hand x the mirrored links. And -a forward lands at minus a's place."""
     W = tick.tick_matrix()
     for a in ROOTS:
         b = _new()
         b.add([a])
-        b.step(Lp.DAY)
+        b.step(SPAN)
         c_end, a_end = tuple(b.places[0].c), b.world.chronons[0].root
         back = []
-        for _ in range(Lp.DAY):
+        for _ in range(SPAN):
             b.unstep(1)
             back.append(tuple(b.places[0].c))
         m = _new(order=REVERSED)
         m.add([-Root(int(v) for v in W @ np.array(a_end, dtype=np.int64))], at=_mirror(c_end))
         fwd = []
-        for _ in range(Lp.DAY):
+        for _ in range(SPAN):
             m.step(1)
             fwd.append(_mirror(m.places[0].c))
         assert fwd == back, a
         f = _new()
         f.add([-a])
-        f.step(Lp.DAY)
+        f.step(SPAN)
         assert tuple(f.places[0].c) == tuple(-v for v in c_end)
 
 
 # ---------------------------------------------------------------- rungs 1 to 4: antimatter
 
 def test_a_chronon_and_its_opposite_annihilate_where_they_meet() -> None:
-    """Placed to meet at tick 7 (the opposite one 2 sum_(s<7) g_s n_(s mod 4) away), every one of the 240 pairs
-    annihilates at its first meeting, exactly once: 106 at tick 7, the rest earlier (52, 32, 20, 12, 10, 8 at ticks 6
-    to 1). The positron's root is the proton's, Lbar."""
+    """Placed to meet at tick 7 (the opposite one 2 sum_(s<7) g_s n_L(s) away, L the modem's link order), every one of
+    the 240 pairs annihilates at its first meeting, exactly once: 104 at tick 7, the rest earlier (54, 30, 20, 18, 8,
+    6 at ticks 6 to 1; under 't mod 4': 106, then 52, 32, 20, 12, 10, 8). The positron's root is the proton's, Lbar."""
     W = world.World()
     first = Counter()
     for a in ROOTS:
         d = [0, 0, 0, 0]
         for s in range(7):
-            d[s % 4] += 2 * W.bit(Root(int(v) for v in np.linalg.matrix_power(W.W, s) @ np.array(a, dtype=np.int64)))
+            d[L.link(s)] += 2 * W.bit(Root(int(v) for v in np.linalg.matrix_power(W.W, s) @ np.array(a, dtype=np.int64)))
         w = _new()
         w.add([a], tag="+")
         w.add([-a], at=tuple(d), tag="-")
         w.step(10)
         assert len(w.world.events) == 1 and not w.world.alive and not w.live
         first[w.world.events[0][0]] += 1
-    assert first == Counter({7: 106, 6: 52, 5: 32, 4: 20, 3: 12, 2: 10, 1: 8})
+    assert first == Counter({7: 104, 6: 54, 5: 30, 4: 20, 3: 18, 2: 8, 1: 6})
     assert NAME[Root(S.proton(K0))] == "Lbar" and P.particle(S.proton(K0)).charge == 1
 
 
@@ -145,8 +150,9 @@ def test_the_tick_never_turns_a_quark_into_a_lepton() -> None:
 
 def test_the_proton_holds_and_the_electron_leaves() -> None:
     """A Q Q Q proton and its electron (on a slot sharing one index, p + e a ring root) sent to one place as two bodies:
-    the proton holds as one place at (-18, 12, -18, 12) y after y years, and the electron leaves, to (18, -12, 18, -12) y.
-    No meeting. (With a place for each chronon, until run 2428, the proton's quarks parted too.) As one body, hydrogen
+    the proton holds as one place at (-3, -3, -3, -3) y after y years, the electron at (3, 3, 3, 3) y: one point of
+    space, parting along time only (under 't mod 4' until run 2436 the electron left in space: (-18, 12, -18, 12) y
+    and (18, -12, 18, -12) y). No meeting. (With a place for each chronon, until run 2428, the proton's quarks parted too.) As one body, hydrogen
     stays at rest (tests/modem/test_places.py); what binds the electron when it comes as its own body is open."""
     k_h = next(k for k in SLOTS if len(k & K0) == 1)
     assert NAME[Root(S.proton(K0)) + Root(S.electron(k_h))] == "ring"
@@ -157,8 +163,8 @@ def test_the_proton_holds_and_the_electron_leaves() -> None:
     w.add([S.electron(k_h)], tag="e")
     for y in range(1, 4):
         w.step(Lp.YEAR)
-        assert w.points("p") == [(-18 * y, 12 * y, -18 * y, 12 * y)]
-        assert w.points("e") == [(18 * y, -12 * y, 18 * y, -12 * y)]
+        assert w.points("p") == [(-3 * y,) * 4]
+        assert w.points("e") == [(3 * y,) * 4]
     assert w.world.events == []
 
 

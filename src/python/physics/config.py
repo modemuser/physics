@@ -117,8 +117,8 @@ def _make_defaults() -> dict[str, Setting]:
         ),
         Setting(
             name="link_order",
-            value="t mod 4",
-            meaning="Which of the four null links the modem lays tick t's bit on (modem.links; the machine sends bits only, run 2435): j = t mod 4, as on the plate (run 2416). Nothing yet forces the order; under t mod 4 the clock of two piles on alternate links and every lone weak doublet drifts space-like over a period, under 'forward then mirror' or 'shifted' no lone root moves in space (run 2435)",
+            value="forward then mirror",
+            meaning="Which of the four null links the modem lays tick t's bit on (modem.links; the machine sends bits only, run 2435): 0 1 2 3 1 0 3 2, the forward order then its mirror (since run 2436; 't mod 4', as on the plate, run 2416, until then). Among all orders of period dividing 8, nothing faster than light forces every link to take as many even ticks as odd (else weak isospin reaches space and roots move faster than light), and no link preferred forces equal shares: then every lone root moves along time only, c_j = f a year. Which of the 576 such orders is still put in; over a year they agree (run 2435)",
             kind="put in",
             used_by=("modem.places.Places", "modem.modem.Modem"),
         ),

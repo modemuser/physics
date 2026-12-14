@@ -13,7 +13,7 @@ from physics import e8, particles as P, spacetime
 from physics.e8 import Root
 from physics.machine import plate as E, tick, world
 from physics.machine.loop import DAY, YEAR
-from physics.modem import modem as M
+from physics.modem import links as L, modem as M
 from physics.modem.places import Places
 from physics.nuclei import seesaws as S
 from physics.observer import Observer, screen_boost
@@ -37,9 +37,9 @@ def _screen(x) -> bool:
     return False
 
 
-def _all_roots_apart() -> Places:
+def _all_roots_apart(links: str = L.DEFAULT) -> Places:
     """The 240 roots, each sent a thousand steps along the first link from the last, so that none meets another."""
-    w = Places()
+    w = Places(links=links)
     for i, r in enumerate(e8.ROOTS):
         w.add([r], at=(1000 * i, 0, 0, 0))
     return w
@@ -50,8 +50,8 @@ def test_the_worlds_tick_is_e12s_tick_and_the_plates_hop() -> None:
     """The world steps a chronon (alpha, c) to (W alpha, c + g n_j), g = <W alpha, theta>, j = t mod 4: E12's tick
     T_j on a root (CRY-1057, Lean) and the plate's hop (machine.plate). The bit takes -2, -1, 0, 1, 2 on 1, 56, 126,
     56, 1 roots, and the world's places over a year are the plate's, chronon by chronon, for all 240 roots (sent a
-    thousand steps apart, so that none meets)."""
-    w = _all_roots_apart()
+    thousand steps apart, so that none meets), when the modem lays the bits in the plate's order, t mod 4."""
+    w = _all_roots_apart("t mod 4")
     far = np.array([[1000 * i, 0, 0, 0] for i in range(240)])
     m = w.world
     assert sorted(Counter(m.bit(c.root) for c in m.chronons).items()) == [(-2, 1), (-1, 56), (0, 126), (1, 56), (2, 1)]
@@ -107,7 +107,7 @@ def test_a_tick_shows_only_light_and_a_body_needs_four() -> None:
     w.step(60)
     c = Counter()
     for chron in w.world.bits(0, 60).values():
-        steps = [g * M.SCREEN_LINKS[:, s % 4] for s, g in enumerate(chron["bits"])]
+        steps = [g * M.SCREEN_LINKS[:, L.link(s)] for s, g in enumerate(chron["bits"])]
         for x in steps:
             assert not np.any(x) or spacetime.point_reading(tuple(x))[0] == "light"
         for k in range(15):
@@ -116,29 +116,32 @@ def test_a_tick_shows_only_light_and_a_body_needs_four() -> None:
     assert c == Counter(light=900, space=2370, nothing=300, body=30)
 
 
-def test_over_its_period_a_weak_singlet_rests_and_a_doublet_drifts() -> None:
-    """Over sixty ticks (the period of the tick and the link order together) a chronon's place on the links is
-    c_j = (f - 15 sigma (-1)^j) / 2, f its day sum, sigma = <alpha, u2> (CRY-1829: the bit of tick t is
-    f/30 - (sigma/2)(-1)^t plus carriers of period 3 and 5, which add to nothing on each link over sixty ticks). sigma = 0 exactly on the
-    weak singlets u, d, e, their opposites, the gluons and the ring: the singlets come back at rest in space, moved
-    along time only, by f/2 = -3Y on every link (a hypercharge reading, like the day's step; not a mass); the gluons
-    and the ring do not move. Everything with sigma != 0 (L, Q, W, X and their opposites) drifts, space-like."""
+def test_over_a_year_every_root_rests_in_space_and_moves_along_time_by_its_day_sum() -> None:
+    """Over a year (the tick and the balanced link order together, run 2436) a chronon's place moves c_j = f on every
+    link, f its day sum: along time only, nothing in space (a body at rest; f = -6Y, a hypercharge reading, not a mass);
+    the gluons, the ring and the W (f = 0) do not move. The bit of tick t is f/30 - (sigma/2)(-1)^t plus carriers of
+    period 3 and 5 (CRY-1829); the balanced order gives every link as many even ticks as odd, so sigma's part cancels
+    on each. Under 't mod 4' (the default until run 2436) over sixty ticks c_j = (f - 15 sigma (-1)^j)/2: every weak
+    doublet (L, Q, W, X and opposites) drifted, space-like, faster than light (run 2435)."""
+    old = _all_roots_apart("t mod 4")
+    old.step(60)
+    for i, (a, place) in enumerate(zip(e8.ROOTS, old.places)):
+        f, sg = tick.day_sum(Root(a)), int(E.SIGMA[i])
+        assert [2 * (v - a0) for v, a0 in zip(place.c, place.path[0])] == [f - 15 * sg * (-1) ** j for j in range(4)]
     w = _all_roots_apart()
-    w.step(60)
+    w.step(YEAR)
     out: dict[str, set] = {}
     for i, (a, place) in enumerate(zip(e8.ROOTS, w.places)):
         r = Root(a)
         f, sg = tick.day_sum(r), int(E.SIGMA[i])
         c = [v - a0 for v, a0 in zip(place.c, place.path[0])]
-        assert [2 * v for v in c] == [f - 15 * sg * (-1) ** j for j in range(4)]
+        assert c == [f] * 4
         x = M.point(c)
         reading = "nothing" if not any(c) else spacetime.point_reading(tuple(x))[0]
-        if sg == 0:
-            assert np.allclose(x[1:], 0)
+        assert np.allclose(x[1:], 0)
         out.setdefault(P.particle(r).name, set()).add(reading)
-    assert {n for n, v in out.items() if v == {"body"}} == {"u", "u^c", "d", "d^c", "e", "e^c"}
-    assert {n for n, v in out.items() if v == {"nothing"}} == {"gluon", "ring"}
-    assert {n for n, v in out.items() if v == {"space"}} == {"L", "Lbar", "Q", "Qbar", "W", "X"}
+    assert {n for n, v in out.items() if v == {"nothing"}} == {"gluon", "ring", "W"}
+    assert all(v == {"body"} for n, v in out.items() if n not in ("gluon", "ring", "W"))
 
 
 # ---------------------------------------------------------------------------------------------- the observer
@@ -219,13 +222,14 @@ def test_an_electron_and_a_positron_sent_to_one_place_annihilate_only_if_their_f
 def test_hydrogen_in_the_world_meets_as_on_the_plate() -> None:
     """Run 2415 in the world: the proton root and the electron root of two slots sharing one index, sent to one place
     with the meeting 'fuse'. In 12 of the 60 placements they fuse at tick 1 into one ring root (both first bits are
-    0) and stay one; the other 48 never meet within a year. As on the plate, without its wrap-around."""
+    0) and stay one; the other 48 never meet within a year. As on the plate, without its wrap-around, when the modem
+    lays the bits in the plate's order, t mod 4 (under the balanced order 2 more meet, at tick 8: test_places)."""
     out = Counter()
     for k in SLOTS:
         for l in SLOTS:
             if len(k & l) != 1:
                 continue
-            m = Places(world.World(meeting="fuse"))
+            m = Places(world.World(meeting="fuse"), links="t mod 4")
             m.add([S.proton(k)], tag="p")
             m.add([S.electron(l)], tag="e")
             m.step(YEAR)

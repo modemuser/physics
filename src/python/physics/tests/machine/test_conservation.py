@@ -25,6 +25,7 @@ import numpy as np
 from physics import e8, particles as P
 from physics.e8 import Root
 from physics.machine import plate as E, tick, world
+from physics.modem import links as L
 from physics.modem.places import Places
 from physics.machine.loop import YEAR
 from physics.particles import invariants as I
@@ -100,7 +101,7 @@ def test_the_total_place_moves_as_one_chronon_with_the_total_root() -> None:
         total = np.array(_total(w))
         place = np.sum([p.c for p in gas.places], axis=0)
         for _ in range(YEAR):
-            j = w.t % 4
+            j = L.link(w.t)
             g = int(theta_row @ np.linalg.matrix_power(w.W, w.t + 1) @ total)
             gas.step()
             new = np.sum([p.c for p in gas.places], axis=0)

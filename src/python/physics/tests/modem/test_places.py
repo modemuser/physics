@@ -7,6 +7,7 @@ from collections import Counter
 from physics import particles as P
 from physics.e8 import Root
 from physics.machine import world
+from physics.machine.loop import YEAR
 from physics.modem import durations as D, places as PL
 from physics.nuclei import seesaws as S
 
@@ -18,27 +19,32 @@ QQQ = [t for t in S.quark_triples(K0, "p") if all(P.particle(q).name == "Q" for 
 
 def test_a_proton_is_one_place_and_moves_as_its_root() -> None:
     """A Q Q Q proton (whose quarks part when each keeps its own place, CRY-NEW-219) is one place for ever and moves
-    (-9, 6, -9, 6) a period, the proton root's own move: what each quark is inside does not move it apart."""
+    (-3, -3, -3, -3) a year, along time only, the proton root's own move under the balanced link order (run 2436;
+    under 't mod 4' it was (-9, 6, -9, 6) a period, faster than light): what each quark is inside does not move it."""
     m = PL.Places()
     m.add(QQQ, tag="p")
-    assert tuple(D.per_link(S.proton(K0), D.PERIOD)) == (-9, 6, -9, 6)
-    for k in range(1, 11):
-        m.step(D.PERIOD)
-        assert m.places[0].c == [-9 * k, 6 * k, -9 * k, 6 * k] and len(m.live) == 1
+    for k in range(1, 6):
+        m.step(YEAR)
+        assert m.places[0].c == [-3 * k] * 4 and len(m.live) == 1
+    old = PL.Places(links="t mod 4")
+    old.add(QQQ, tag="p")
+    old.step(D.PERIOD)
+    assert tuple(D.per_link(S.proton(K0), D.PERIOD)) == (-9, 6, -9, 6) == tuple(old.places[0].c)
 
 
 def test_hydrogen_as_one_body_is_at_rest() -> None:
     """A proton and an electron (slots sharing one index) as one body move as p + e, a ring root: back at the start
-    after every period, five years long."""
+    after every year (the year realigns the day and the link order)."""
     m = PL.Places()
     m.add([S.proton(K0), S.electron(K_H)], tag="H")
-    for _ in range(10):
-        m.step(D.PERIOD)
+    for _ in range(5):
+        m.step(YEAR)
         assert m.places[0].c == [0, 0, 0, 0]
 
 
 def test_a_proton_and_an_electron_sent_to_one_point_merge_or_never_meet() -> None:
-    """As two bodies at one point, over a year: 12 of the 60 slot pairs merge at tick 1 (as CRY-NEW-212), 48 never."""
+    """As two bodies at one point, over a year: 12 of the 60 slot pairs merge at tick 1 (as CRY-NEW-212), 2 at tick 8,
+    46 never (under 't mod 4': 12 at tick 1, 48 never)."""
     first = Counter()
     for k in SLOTS:
         for l in SLOTS:
@@ -49,7 +55,7 @@ def test_a_proton_and_an_electron_sent_to_one_point_merge_or_never_meet() -> Non
             m.add([S.electron(l)], tag="e")
             t = next((t for t in range(1, 121) if (m.step(1) or len(m.live) == 1)), None)
             first[t] += 1
-    assert first == Counter({None: 48, 1: 12})
+    assert first == Counter({None: 46, 1: 12, 8: 2})
 
 
 def test_what_a_body_is_inside_does_not_move_it() -> None:
@@ -110,9 +116,10 @@ def test_blocks_held_by_the_bond_keep_hydrogen_and_nest() -> None:
     electron on a ring slot, started half a block apart in any of the eight link directions, stays within one block
     for two years in all 48 cases, at level 1 and, twice as far apart, at level 2. Of the 32 on the other slots the 8
     on K0 are held too (the electron there is the proton root's opposite: bonded, sum zero, frozen); of the other 24,
-    all part at level 1 and 23 at level 2."""
+    all part at level 1 and 22 at level 2 (23 under 't mod 4'). Parting here is on the links: under the balanced order
+    (run 2436) what parts is a proton and an electron of opposite f drifting apart along time."""
     assert _hydrogen_held(1) == Counter({(True, True): 48, (False, False): 24, (False, True): 8})
-    assert _hydrogen_held(2) == Counter({(True, True): 48, (False, False): 23, (False, True): 9})
+    assert _hydrogen_held(2) == Counter({(True, True): 48, (False, False): 22, (False, True): 10})
 
 
 def test_a_proton_and_an_antiproton_are_bonded_and_frozen() -> None:

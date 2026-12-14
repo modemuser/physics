@@ -3,16 +3,16 @@
  "title": "PDG particles, couplings, and masses",
  "status": "computed",
  "measured_count": 22,
- "covered_count": 10,
- "covered_not_off_count": 5,
- "coverage": 0.45454545454545453,
+ "covered_count": 12,
+ "covered_not_off_count": 6,
+ "coverage": 0.5454545454545454,
  "median_rel_err": 0.012491419391315421,
- "median_rel_err_not_off": 2.0575998123466516e-05,
- "row_count": 15,
+ "median_rel_err_not_off": 0.0007099222229449095,
+ "row_count": 17,
  "within_error_count": 4,
- "within_1pct_count": 3,
+ "within_1pct_count": 4,
  "within_limit_count": 1,
- "off_count": 7,
+ "off_count": 8,
  "rows": [
   {
    "key": "koide_tau",
@@ -222,6 +222,35 @@
    ]
   },
   {
+   "key": "z_mass_from_fermi",
+   "name": "Z mass from Fermi's constant with the day's weak coupling and the hinge's angle",
+   "law": "m_Z=\\frac{m_W}{\\cos\\theta_W}=\\sqrt{\\frac{\\pi\\,\\alpha_W}{\\sqrt2\\,G_F}}\\Big/\\sqrt{1-\\tfrac{15}{64}}",
+   "predicted": 91.06027698329763,
+   "exact": null,
+   "pdgid": [
+    "S044M"
+   ],
+   "measured": 91.18787329722134,
+   "error": 0.0019668990326380253,
+   "is_limit": false,
+   "unit": "GeV",
+   "pull": -64.87181690896672,
+   "rel_err": -0.0013992684477663524,
+   "miss": -0.0013992684477663524,
+   "status": "within 1%",
+   "tolerance": "|rel| <= 0.01",
+   "within": true,
+   "off": false,
+   "off_reason": "",
+   "pinned": null,
+   "tests": [
+    "particles/test_pdg_views.py::test_every_row_holds_its_tolerance_or_is_off_on_purpose"
+   ],
+   "covers": [
+    "S044M"
+   ]
+  },
+  {
    "key": "top_charge",
    "name": "the up-type quark's charge against the top quark's measured charge",
    "law": "Q_u=T_3+Y=\\tfrac23",
@@ -371,6 +400,38 @@
    ]
   },
   {
+   "key": "neutron_proton_step",
+   "name": "neutron minus proton mass, the machine's down-up step less the quarks' light",
+   "law": "m_n-m_p=(m_d-m_u)-\\frac{\\alpha\\hbar c}{3\\sqrt2\\,u},\\ m_d-m_u=m_e\\ (k=0),\\ u=\\frac{3\\sqrt5\\,\\hbar}{m_N c}",
+   "predicted": 0.2702575215412364,
+   "exact": null,
+   "pdgid": [
+    "S017M",
+    "S016M"
+   ],
+   "measured": 1.2933325099999138,
+   "error": 5.608030310904635e-07,
+   "is_limit": false,
+   "unit": "MeV",
+   "pull": -1824303.5999098308,
+   "rel_err": -0.7910378657834447,
+   "miss": -0.7910378657834447,
+   "status": "off",
+   "tolerance": "off on purpose, miss pinned in [-0.8, -0.78]",
+   "within": false,
+   "off": true,
+   "off_reason": "one electron mass of down-up step less a third of a like pair's light at one raster step gives a fifth of the measured splitting; the step and the light are not seen through the modem here",
+   "pinned": true,
+   "tests": [
+    "particles/test_pdg_views.py::test_every_row_holds_its_tolerance_or_is_off_on_purpose",
+    "particles/test_pdg_views.py::test_the_neutron_step_is_the_machines_down_up_step_less_the_light",
+    "particles/test_particles.py::test_the_down_up_step_in_the_machine"
+   ],
+   "covers": [
+    "S017M"
+   ]
+  },
+  {
    "key": "proton_electron_bare",
    "name": "proton to electron mass ratio, bare holon",
    "law": "\\frac{m_p}{m_e}=\\frac{E_p}{E_e}=1\\ \\ \\text{(bare holon)}",
@@ -391,12 +452,14 @@
    "tolerance": "off on purpose",
    "within": false,
    "off": true,
-   "off_reason": "in the bare holon every root weighs alike; 6 pi^5 is the other row",
+   "off_reason": "in the bare holon every root weighs alike (6 pi^5 is a count match, kept off the list: CRY-NEW-164, CRY-NEW-165)",
    "pinned": null,
    "tests": [
     "nuclei/test_nucleon_views.py::test_owed_nucleon_mass_and_splitting_vs_pdg"
    ],
-   "covers": []
+   "covers": [
+    "S016M"
+   ]
   },
   {
    "key": "proton_lifetime_x12",
@@ -520,7 +583,9 @@
   {
    "pdgid": "S044M",
    "name": "Z mass",
-   "covered_by": []
+   "covered_by": [
+    "z_mass_from_fermi"
+   ]
   },
   {
    "pdgid": "S126M",
@@ -551,13 +616,16 @@
   {
    "pdgid": "S016M",
    "name": "proton mass",
-   "covered_by": []
+   "covered_by": [
+    "proton_electron_bare"
+   ]
   },
   {
    "pdgid": "S017M",
    "name": "neutron mass",
    "covered_by": [
-    "neutron_proton_bare"
+    "neutron_proton_bare",
+    "neutron_proton_step"
    ]
   },
   {
@@ -590,62 +658,52 @@
   {
    "pdgid": "S003M",
    "name": "electron mass",
-   "why": "the unit: the package gives mass ratios, the electron's mass sets the scale"
+   "missing_reason": "the unit: the package gives mass ratios, the electron's mass sets the scale"
   },
   {
    "pdgid": "Q003M",
    "name": "s-quark mass",
-   "why": "no prediction in the package yet"
+   "missing_reason": "no mass law for the second family: the bare seesaw gives one mass per name, the same for all three families (kinematics.matter_seesaw_table); the standing doublets give lepton = down with three masses by ring mode (masses.masses_by_mode) and name no family by a mode; no quark angle like Koide's 2/9"
   },
   {
    "pdgid": "Q004M",
    "name": "c-quark mass",
-   "why": "no prediction in the package yet"
+   "missing_reason": "no mass law for the second family: the bare seesaw is the same for all three families, the standing doublets give the up type two non-zero masses by ring mode and name no family by a mode"
   },
   {
    "pdgid": "Q005M",
    "name": "b-quark mass",
-   "why": "no prediction in the package yet"
-  },
-  {
-   "pdgid": "S044M",
-   "name": "Z mass",
-   "why": "no prediction in the package yet"
+   "missing_reason": "no mass law for the third down-type quark: the bare seesaw is the same for all three families, the standing doublets give lepton = down by ring mode and name no family by a mode"
   },
   {
    "pdgid": "S126M",
    "name": "Higgs mass",
-   "why": "no prediction in the package yet"
-  },
-  {
-   "pdgid": "S016M",
-   "name": "proton mass",
-   "why": "no prediction in the package yet"
+   "missing_reason": "no Higgs potential in the package: the doublet is a pair of roots (unification.higgs_doublet, masses.standing_higgs), with no quartic coupling and no mass law; m_H/m_Z is open (CRY-352)"
   },
   {
    "pdgid": "S008M",
    "name": "charged pion mass",
-   "why": "no prediction in the package yet"
+   "missing_reason": "no meson mass law: hadrons.meson builds the colourless pairs, hadrons.pi0_count the anomaly count; the light quarks at ring mode 0 are m_u = 0, m_d = m_e and no confinement scale is computed; the screening read backwards (test_modem) takes the hadrons' data in"
   },
   {
    "pdgid": "S009M",
    "name": "neutral pion mass",
-   "why": "no prediction in the package yet"
+   "missing_reason": "no meson mass law (as for the charged pion); the pions' charge splitting needs a meson's own light, which the package computes for baryons only (hadrons.own_light_by_roots)"
   },
   {
    "pdgid": "S067P12",
    "name": "sin^2 theta_12",
-   "why": "no prediction in the package yet"
+   "missing_reason": "no mixing law in the package: masses.seesaw_spectrum gives the neutral seesaw's masses, not a mixing matrix; the patterns found in runs (CRY-1007, tri-bimaximal in one labelling) are not in the code"
   },
   {
    "pdgid": "S067P23",
    "name": "sin^2 theta_23",
-   "why": "no prediction in the package yet"
+   "missing_reason": "no mixing law in the package (as for theta_12)"
   },
   {
    "pdgid": "S067P13",
    "name": "sin^2 theta_13",
-   "why": "no prediction in the package yet"
+   "missing_reason": "no mixing law in the package (as for theta_12); the tri-bimaximal pattern of CRY-1007 would put it at 0"
   }
  ],
  "no_pdg_value": [
@@ -655,7 +713,7 @@
    "law": "\\alpha_s=\\frac{3}{30}=\\frac{1}{10}",
    "predicted": 0.1,
    "exact": "1/10",
-   "why": "the PDG summary table (registry/data/pdg_summaries.csv) has no row for it"
+   "why": "the PDG summary table (registry/data/pdg_summaries.csv) has no row for it, and the PDG's REST service has no node that carries it (the W and Z nodes S043, S044 checked, run 2568)"
   },
   {
    "key": "alpha_em_hinge",
@@ -663,7 +721,7 @@
    "law": "\\alpha=\\alpha_W\\sin^2\\theta_W=\\frac{1}{128}",
    "predicted": 0.0078125,
    "exact": "1/128",
-   "why": "the PDG summary table (registry/data/pdg_summaries.csv) has no row for it"
+   "why": "the PDG summary table (registry/data/pdg_summaries.csv) has no row for it, and the PDG's REST service has no node that carries it (the W and Z nodes S043, S044 checked, run 2568)"
   },
   {
    "key": "alpha_s_meeting",
@@ -671,7 +729,7 @@
    "law": "\\frac{1}{\\alpha_3(M_Z)}=\\frac{1}{\\alpha_X}+\\frac{b_3}{2\\pi}\\ln\\frac{M_X}{M_Z}",
    "predicted": 0.06753407682775713,
    "exact": "109/1614",
-   "why": "the PDG summary table (registry/data/pdg_summaries.csv) has no row for it"
+   "why": "the PDG summary table (registry/data/pdg_summaries.csv) has no row for it, and the PDG's REST service has no node that carries it (the W and Z nodes S043, S044 checked, run 2568)"
   }
  ],
  "source": "physics.particles.pdg_views; measured: registry/data/pdg_summaries.csv via physics.particles.measured"

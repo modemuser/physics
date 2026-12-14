@@ -17,7 +17,7 @@ from physics.particles import hadrons, kinematics, measured as PM, pdg_views as 
 from physics import quantum
 
 OFF_ON_PURPOSE = ("sin2_theta_eff", "up_electron_bare", "down_electron_bare", "top_electron_bare",
-                  "neutron_proton_bare", "proton_electron_bare", "proton_lifetime_x12")
+                  "neutron_proton_bare", "neutron_proton_step", "proton_electron_bare", "proton_lifetime_x12")
 
 
 def test_every_row_holds_its_tolerance_or_is_off_on_purpose() -> None:
@@ -56,6 +56,28 @@ def test_each_prediction_is_the_package_functions_output() -> None:
     g_f = codata.value("Fermi coupling constant")[0]
     m_w = math.sqrt(math.pi * float(projection.weak_coupling()) / (math.sqrt(2) * g_f))
     assert V.row("w_mass_from_fermi").predicted == m_w
+    assert V.row("z_mass_from_fermi").predicted == m_w / math.sqrt(1 - unification.hinge_weak_angle())
+
+
+def test_the_neutron_step_is_the_machines_down_up_step_less_the_light() -> None:
+    """m_n - m_p = (m_d - m_u) - alpha hbar c/(3 sqrt2 u): the down-up step of the standing doublets at ring mode 0 (the
+    electron's mass, m_u = 0), the light from the quark roots, u = 3 sqrt5 hbar/(m_N c) the raster's unit
+    (tick_laws.walk_scale); one quark changes (CRY-NEW-171). Off, the miss pinned."""
+    from physics.nuclei import few_body
+    from physics.particles import masses as M
+    dbl, tabs = M.standing_doublets(), M.mass_tables()
+    Dd, Du = M.standing_day(dbl["H_d"]), M.standing_day(dbl["H_u"])
+    at0 = lambda D, key: max((m.m for m in M.masses_by_mode(D, *tabs[key]) if m.k_left == 0 and m.k_right == 0),
+                             default=0)
+    step = (at0(Dd, "d|Qd") - at0(Du, "u|Qu")) / at0(Dd, "e|L")
+    assert abs(step - 1) < 1e-9                                   # the down-up step is one electron mass
+    m_n = few_body.nucleon_rest_energy()
+    _, u_over_compton = few_body.walk_scale(m_n)
+    light_unit = codata.value("fine-structure constant")[0] * m_n / u_over_compton
+    r = V.row("neutron_proton_step")
+    assert abs(r.predicted - hadrons.neutron_proton_step(step * PM.mass("S003").value, light_unit)) < 1e-12
+    assert r.measured == PM.mass("S017").value - PM.mass("S016").value
+    assert r.off and r.pinned and r.status == "off" and "S017M" in r.covers
 
 
 def test_each_measured_value_is_read_from_particles_measured() -> None:
@@ -70,6 +92,7 @@ def test_each_measured_value_is_read_from_particles_measured() -> None:
     assert V.row("w_mass_from_fermi").measured == si.convert(PM.mass("S043").value, "MeV", "GeV")
     assert V.row("muon_electron_ratio").measured == PM.mass("S004").value / PM.mass("S003").value
     assert V.row("proton_lifetime_x12").measured == PM.value("S016T").value and V.row("proton_lifetime_x12").is_limit
+    assert V.row("z_mass_from_fermi").measured == si.convert(PM.mass("S044").value, "MeV", "GeV")
 
 
 def test_each_row_names_existing_tests() -> None:
@@ -110,8 +133,22 @@ def test_coverage_is_counted_on_the_headline_list() -> None:
     good = {pid for r in V.rows() if not r.off for pid in r.covers}
     assert c["covered_not_off_count"] == len(good)
     assert {m["pdgid"] for m in c["missing"]} == set(V.HEADLINE) - covered
-    for pid in ("Q003M", "Q004M", "Q005M", "S044M", "S126M", "S067P12"):
+    for pid in ("Q003M", "Q004M", "Q005M", "S126M", "S067P12"):
         assert pid in {m["pdgid"] for m in c["missing"]}
+    assert "S044M" in covered and not V.row("z_mass_from_fermi").off
+    assert "S016M" in V.row("proton_electron_bare").covers         # m_p's one row since 6 pi^5 was taken off
+
+
+def test_what_stays_missing_says_why() -> None:
+    """Every headline quantity without a row carries its own reason (run 2568), never the placeholder; the reasons land
+    in sheets/pdg.json as 'missing_reason'."""
+    c = V.coverage()
+    assert {m["pdgid"] for m in c["missing"]} == {"S003M", "Q003M", "Q004M", "Q005M", "S126M", "S008M", "S009M",
+                                                  "S067P12", "S067P23", "S067P13"}
+    for m in c["missing"]:
+        assert m["missing_reason"] == V.MISSING_REASON[m["pdgid"]] and m["missing_reason"], m
+    assert set(V.MISSING_REASON) == {m["pdgid"] for m in c["missing"]}
+    assert [m["missing_reason"] for m in V.to_json()["missing"]] == [m["missing_reason"] for m in c["missing"]]
 
 
 def test_the_predictions_with_no_pdg_value_are_listed_apart() -> None:

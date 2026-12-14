@@ -33,8 +33,8 @@ from typing import Any, Callable
 
 from physics import codata, observer, quantum, si
 from physics.modem import projection, unification
-from physics.nuclei import nucleon_views
-from physics.particles import hadrons, kinematics, measured as PM
+from physics.nuclei import few_body, nucleon_views
+from physics.particles import hadrons, kinematics, masses, measured as PM
 
 BORROWED_LAWS: tuple[str, ...] = ()
 
@@ -55,8 +55,27 @@ HEADLINE: dict[str, str] = {
     "S016M": "proton mass", "S017M": "neutron mass", "S008M": "charged pion mass", "S009M": "neutral pion mass",
     "S067P12": "sin^2 theta_12", "S067P23": "sin^2 theta_23", "S067P13": "sin^2 theta_13",
 }
-MISSING_WHY: dict[str, str] = {
+# What stays missing and why (run 2568: the package searched for a law that computes each with the current settings).
+MISSING_REASON: dict[str, str] = {
     "S003M": "the unit: the package gives mass ratios, the electron's mass sets the scale",
+    "Q003M": "no mass law for the second family: the bare seesaw gives one mass per name, the same for all three "
+             "families (kinematics.matter_seesaw_table); the standing doublets give lepton = down with three masses by "
+             "ring mode (masses.masses_by_mode) and name no family by a mode; no quark angle like Koide's 2/9",
+    "Q004M": "no mass law for the second family: the bare seesaw is the same for all three families, the standing "
+             "doublets give the up type two non-zero masses by ring mode and name no family by a mode",
+    "Q005M": "no mass law for the third down-type quark: the bare seesaw is the same for all three families, the "
+             "standing doublets give lepton = down by ring mode and name no family by a mode",
+    "S126M": "no Higgs potential in the package: the doublet is a pair of roots (unification.higgs_doublet, "
+             "masses.standing_higgs), with no quartic coupling and no mass law; m_H/m_Z is open (CRY-352)",
+    "S008M": "no meson mass law: hadrons.meson builds the colourless pairs, hadrons.pi0_count the anomaly count; the "
+             "light quarks at ring mode 0 are m_u = 0, m_d = m_e and no confinement scale is computed; the screening "
+             "read backwards (test_modem) takes the hadrons' data in",
+    "S009M": "no meson mass law (as for the charged pion); the pions' charge splitting needs a meson's own light, which "
+             "the package computes for baryons only (hadrons.own_light_by_roots)",
+    "S067P12": "no mixing law in the package: masses.seesaw_spectrum gives the neutral seesaw's masses, not a mixing "
+               "matrix; the patterns found in runs (CRY-1007, tri-bimaximal in one labelling) are not in the code",
+    "S067P23": "no mixing law in the package (as for theta_12)",
+    "S067P13": "no mixing law in the package (as for theta_12); the tri-bimaximal pattern of CRY-1007 would put it at 0",
 }
 
 
@@ -126,6 +145,32 @@ def _w_mass_from_fermi() -> float:
     """m_W = sqrt(pi alpha_W/(sqrt2 G_F)), tree level, alpha_W = 1/day, G_F from CODATA, in GeV."""
     g_f = codata.value("Fermi coupling constant")[0]
     return math.sqrt(math.pi * float(projection.weak_coupling()) / (math.sqrt(2) * g_f))
+
+
+def _z_mass_from_fermi() -> float:
+    """m_Z = m_W/cos theta_W: the W from Fermi's constant with alpha_W = 1/day, cos^2 theta_W = 1 - 15/64 at the hinge"""
+    return _w_mass_from_fermi() / math.sqrt(1 - unification.hinge_weak_angle())
+
+
+def _down_up_step_in_electrons() -> float:
+    """(m_d - m_u)/m_e under the standing doublets at ring mode 0 (run 2382: m_u = 0, m_d = m_e)"""
+    dbl, tabs = masses.standing_doublets(), masses.mass_tables()
+    d_day, u_day = masses.standing_day(dbl["H_d"]), masses.standing_day(dbl["H_u"])
+
+    def at_mode_zero(day: Any, key: str) -> float:
+        return max((m.m for m in masses.masses_by_mode(day, *tabs[key]) if m.k_left == 0 and m.k_right == 0),
+                   default=0)
+    return (at_mode_zero(d_day, "d|Qd") - at_mode_zero(u_day, "u|Qu")) / at_mode_zero(d_day, "e|L")
+
+
+def _neutron_step() -> float:
+    """m_n - m_p = (m_d - m_u) - alpha hbar c/(3 sqrt2 u) (hadrons.neutron_proton_step; one quark changes, CRY-NEW-171):
+    the down-up step in electron masses (the PDG's m_e as the unit), the light in units alpha hbar c/u = alpha m_N c^2
+    over u/(hbar/(m_N c)), the raster's unit from tick_laws.walk_scale; alpha(0) from CODATA, m_N CODATA's mean; in MeV"""
+    m_n = few_body.nucleon_rest_energy()
+    _, u_over_compton = few_body.walk_scale(m_n)
+    light_unit = codata.value("fine-structure constant")[0] * m_n / u_over_compton
+    return hadrons.neutron_proton_step(_down_up_step_in_electrons() * _mev("S003M"), light_unit)
 
 
 # -- the list ---------------------------------------------------------------------------------------------------------
@@ -224,6 +269,9 @@ COMPARISONS: tuple[Comparison, ...] = (
                _w_mass_from_fermi, ("S043M",), _in_gev, rel(rel_tol=0.015),
                ("laws/test_views_of_the_basics.py::test_alpha_W_in_einstein_is_fermis_constant_over_the_w_mass",),
                ("S043M",), "GeV"),
+    Comparison("z_mass_from_fermi", "Z mass from Fermi's constant with the day's weak coupling and the hinge's angle",
+               r"m_Z=\frac{m_W}{\cos\theta_W}=\sqrt{\frac{\pi\,\alpha_W}{\sqrt2\,G_F}}\Big/\sqrt{1-\tfrac{15}{64}}",
+               _z_mass_from_fermi, ("S044M",), _in_gev, rel(rel_tol=ONE_PER_CENT), (_SELF,), ("S044M",), "GeV"),
     Comparison("top_charge", "the up-type quark's charge against the top quark's measured charge",
                r"Q_u=T_3+Y=\tfrac23", lambda: hadrons.quark("u", 0).charge, ("Q007TQ",), _first, sigma(1),
                (_SELF,), ("Q007TQ",), "e"),
@@ -246,11 +294,20 @@ COMPARISONS: tuple[Comparison, ...] = (
                lambda: nucleon_views.nucleon_relativistic_vs_pdg()["holon_mn_minus_mp"],
                ("S017M", "S016M"), _difference, off("the bare holon does not split the nucleons; owed"),
                ("nuclei/test_nucleon_views.py::test_owed_nucleon_mass_and_splitting_vs_pdg",), ("S017M",), "MeV"),
+    Comparison("neutron_proton_step", "neutron minus proton mass, the machine's down-up step less the quarks' light",
+               r"m_n-m_p=(m_d-m_u)-\frac{\alpha\hbar c}{3\sqrt2\,u},\ m_d-m_u=m_e\ (k=0),\ u=\frac{3\sqrt5\,\hbar}{m_N c}",
+               _neutron_step, ("S017M", "S016M"), _difference,
+               off("one electron mass of down-up step less a third of a like pair's light at one raster step gives a "
+                   "fifth of the measured splitting; the step and the light are not seen through the modem here",
+                   miss_tol=(-0.80, -0.78)),
+               (_SELF, "particles/test_pdg_views.py::test_the_neutron_step_is_the_machines_down_up_step_less_the_light",
+                "particles/test_particles.py::test_the_down_up_step_in_the_machine"), ("S017M",), "MeV"),
     Comparison("proton_electron_bare", "proton to electron mass ratio, bare holon",
                r"\frac{m_p}{m_e}=\frac{E_p}{E_e}=1\ \ \text{(bare holon)}",
                lambda: nucleon_views.nucleon_relativistic_vs_pdg()["holon_mp_over_meL"],
-               ("S016M", "S003M"), _ratio, off("in the bare holon every root weighs alike; 6 pi^5 is the other row"),
-               ("nuclei/test_nucleon_views.py::test_owed_nucleon_mass_and_splitting_vs_pdg",), ()),
+               ("S016M", "S003M"), _ratio, off("in the bare holon every root weighs alike (6 pi^5 is a count match, "
+                                               "kept off the list: CRY-NEW-164, CRY-NEW-165)"),
+               ("nuclei/test_nucleon_views.py::test_owed_nucleon_mass_and_splitting_vs_pdg",), ("S016M",)),
     Comparison("proton_lifetime_x12", "proton lifetime with the X roots where alpha_1 = alpha_2 meet",
                r"\tau_p\sim\frac{M_X^4}{\alpha_X^2\,m_p^5},\quad M_X:\ \alpha_1=\alpha_2",
                lambda: _proton_lifetime(1, 2), ("S016T",), _first,
@@ -362,7 +419,7 @@ def coverage() -> dict[str, Any]:
             covered.setdefault(pid, []).append(r.key)
             if not r.off:
                 good.add(pid)
-    missing = [{"pdgid": pid, "name": name, "why": MISSING_WHY.get(pid, "no prediction in the package yet")}
+    missing = [{"pdgid": pid, "name": name, "missing_reason": MISSING_REASON.get(pid, "")}
                for pid, name in HEADLINE.items() if pid not in covered]
     return {
         "measured_count": len(HEADLINE),
@@ -387,7 +444,8 @@ def no_pdg_value() -> list[dict[str, Any]]:
          1 / unification.predicted_inverse_coupling(unification.meeting(1, 2), 3)),
     ):
         out.append({"key": key, "name": name, "law": law, "predicted": float(value), "exact": str(value),
-                    "why": "the PDG summary table (registry/data/pdg_summaries.csv) has no row for it"})
+                    "why": "the PDG summary table (registry/data/pdg_summaries.csv) has no row for it, and the PDG's "
+                           "REST service has no node that carries it (the W and Z nodes S043, S044 checked, run 2568)"})
     return out
 
 

@@ -26,7 +26,7 @@ from .e8 import test_icosian
 from .laws import test_edge_cases, test_established, test_laws
 from .light import test_coupling, test_kernel, test_light
 from .machine import test_conservation, test_loop, test_plate, test_reflect, test_world
-from .modem import test_e12_tick, test_four_frame_window, test_modem, test_places, test_screen
+from .modem import test_e12_tick, test_four_frame_window, test_modem, test_momentum, test_places, test_screen
 from .molecules import test_hydrogen as test_hydrogen_molecule, test_water
 from .nuclei import test_census, test_chart, test_day_split, test_few_body, test_force, test_period_product, test_seesaws, test_slots, test_sweep
 from .particles import test_higgs, test_masses, test_particles, test_vertices
@@ -40,7 +40,7 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("config", test_config), ("labels", test_labels), ("textbook labels", test_textbook_labels), ("objects", test_objects),
     ("e8/icosian", test_icosian),
     ("machine/plate", test_plate), ("machine/loop", test_loop), ("machine/world", test_world), ("machine/reflect", test_reflect), ("machine/conservation", test_conservation), ("universe", test_universe),
-    ("modem", test_modem), ("modem/screen", test_screen), ("modem/four-frame window", test_four_frame_window), ("modem/places", test_places), ("modem/e12 tick", test_e12_tick), ("pipeline", test_pipeline), ("observer", test_observer), ("sides", test_sides),
+    ("modem", test_modem), ("modem/screen", test_screen), ("modem/four-frame window", test_four_frame_window), ("modem/places", test_places), ("modem/e12 tick", test_e12_tick), ("modem/momentum", test_momentum), ("pipeline", test_pipeline), ("observer", test_observer), ("sides", test_sides),
     ("spacetime/dictionary", test_dictionary), ("spacetime/durations", test_durations), ("spacetime/stretch", test_stretch), ("spacetime/ways", test_ways),
     ("particles", test_particles), ("particles/masses", test_masses), ("particles/vertices", test_vertices),
     ("particles/higgs", test_higgs),

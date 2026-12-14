@@ -81,13 +81,22 @@ def test_the_storeys_give_every_concept_row_a_cell() -> None:
 
 
 def test_the_big_sheet_is_minimal() -> None:
-    """14 Dec: the big sheet puts the concept rows and the constants against every storey E0..E16, the layers and the
-    views; it prints constants and equations only: no source under a cell, no prose outside the formulas."""
+    """14 Dec: the big sheet puts the concept rows and the constants against the storeys E0..E16 once, left to right;
+    the layers stand inside their storey (the holon's two at E8, the waves and the projection at E9, the screen and the
+    lens at E12); the four views of standard physics stand apart after E16, with room for the known laws. Every cell is
+    two things: the mathematics, and the constants (the values the storey holds). No source, no prose."""
     tex = C.render_big()
     assert r"\src" not in tex and "test:" not in tex and "fn:" not in tex
-    assert [c for c, _ in C.BIG_COLUMNS] == [f"E{n}" for n in range(17)] + [c[0] for c in C.COLUMNS]
-    assert C.minimal(r"$u=\pm1$: $1-u^2=0$ ($N\psi^2$ owed)") == r"$u=\pm1$, $1-u^2=0$, $N\psi^2$"
-    assert C.minimal(r"$\tfrac{3}{30}$: the hour (put in)") == r"$\tfrac{3}{30}$$^\dagger$"
+    storeys = [n for _, n, _ in C.BIG_COLUMNS if n is not None]
+    assert storeys == sorted(storeys) and set(storeys) == set(range(17))          # E0 to E16 once, left to right
+    assert {k: n for k, n, _ in C.BIG_COLUMNS if k in {c[0] for c in C.COLUMNS}} == {
+        "holon": 8, "holons": 8, "waves": 9, "projection": 9, "screen": 12, "lens": 12,
+        "einstein": None, "quantum": None, "statistical": None, "newton": None}
+    assert [n for _, n, _ in C.BIG_COLUMNS][-4:] == [None] * 4                       # the views last, apart
+    assert C.split_cell(r"$u=\pm1$: $1-u^2=0$ ($N\psi^2$ owed)") == (r"$1-u^2=0$, $N\psi^2$", r"$u=\pm1$")
+    assert C.split_cell(r"$\tfrac{3}{30}$: the hour (put in)") == ("", r"$\tfrac{3}{30}$$^\dagger$")
+    assert C.split_cell(r"$E=E_e+E_o$: $6,12,14,15,19,20,30$") == (r"$E=E_e+E_o$", r"$6,12,14,15,19,20,30$")
+    assert C.split_cell("one link a step") == ("one link a step", "")
 
 
 def test_no_cell_is_written_twice() -> None:

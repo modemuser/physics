@@ -31,9 +31,9 @@ def main() -> int:
         na = sum(c is not None and c[0] == C.NA for c in cells)
         print(f"{name}: {len(rows)} rows, {sum(c is not None for c in cells) - na} filled, {sum(c is None for c in cells)} open, "
               f"{na} cannot be")
-    filled = sum(C._big_cell(r, c) != r"\cellcolor{open}" for _, rs in tuple(C.ROW_GROUPS) + tuple(C.CONSTANT_GROUPS)
-                 for r in rs for c, _ in C.BIG_COLUMNS)
-    total = sum(len(rs) for _, rs in tuple(C.ROW_GROUPS) + tuple(C.CONSTANT_GROUPS)) * len(C.BIG_COLUMNS)
+    rows = [r for _, rs in tuple(C.ROW_GROUPS) + tuple(C.CONSTANT_GROUPS) for r in rs]
+    filled = sum(C.big_cell(r, k, n) is not None for r in rows for k, n, _ in C.BIG_COLUMNS)
+    total = len(rows) * len(C.BIG_COLUMNS)
     print(f"big sheet: {filled} of {total} cells filled")
     print(out / "cheatsheet.pdf", out / "cheatsheet-big.pdf")
     return 0

@@ -705,54 +705,108 @@ UNITS[12] = _storey(
     information=(r"$4\pi N^2\,2^{-127}$ nats a hole of $N$ protons", _R("area", "projection")),
 )
 
-# The big sheet (14 Dec): concept rows and constants against every storey, the layers and the views; constants and
-# equations only. Storey columns come from UNITS (the constants start at 1 on E0), layer columns from ROWS and CONSTANTS.
-BIG_COLUMNS: tuple[tuple[str, str], ...] = tuple((f"E{n}", rf"$E_{{{n}}}$") for n in range(17)) + tuple((c[0], c[1]) for c in COLUMNS)
-BIG_GROUPS = (("the storeys", 17), ("the holon", 2), ("the modem", 4), ("the views", 4))
+# The big sheet (14 Dec): concept rows and constants against the storeys E0..E16 once, left to right. The layers stand
+# inside their storey (LAYERS_AT); the storey's own numbers (UNITS) join the layer it anchors (ANCHOR). The four views
+# of standard physics stand apart after E16. Every cell is two things: the mathematics and the constants.
+LAYERS_AT = {8: ("holon", "holons"), 9: ("waves", "projection"), 12: ("screen", "lens")}
+ANCHOR = {8: "holon", 9: "projection", 12: "screen"}
+VIEWS = ("einstein", "quantum", "statistical", "newton")
+_LABEL = {c[0]: c[1] for c in COLUMNS}
+BIG_COLUMNS: tuple[tuple[str, int | None, str], ...] = tuple(
+    col for n in range(17)
+    for col in ([(k, n, _LABEL[k]) for k in LAYERS_AT[n]] if n in LAYERS_AT else [(f"E{n}", n, "")])
+) + tuple((k, None, _LABEL[k]) for k in VIEWS)
+
+_MACROS = re.compile(r"\\(?:d|t)?frac|\\sqrt|\\pi|\\ln|\\pm|\\mp|\\times|\\cdot|\\infty|\\ldots|\\dots|\\phi|\\,|\;|\\!")
+
+_SYMBOL = re.compile(r"^\s*(1/)?\\?[A-Za-z]+(_\{?[^}=]*\}?)?(\^\{?[^}=]*\}?)?\s*$")
 
 
-def minimal(latex: str) -> str:
-    """a cell as constants and equations only: its formulas joined, a put-in marked with a dagger; a cell with no
-    formula keeps its words"""
+def _is_value(formula: str) -> bool:
+    """a formula is a constant when what follows its last '=' holds no letter (numbers, fractions, roots, pi, ln, phi)
+    and at most one '=' stands in it: '6, 12', '\frac1{128}', 'u=-\frac14'"""
+    body = formula.strip("$")
+    if body.count("=") > 1:
+        return False
+    if "=" in body and not _SYMBOL.match(body.split("=")[0]):
+        return False                                     # '1-u^2=0' is an equation, 'u=-\frac14' a value
+    rhs = body.split("=")[-1]
+    return re.search(r"[A-Za-z]", _MACROS.sub("", rhs)) is None
+
+
+def split_cell(latex: str) -> tuple[str, str]:
+    """a cell as (mathematics, constants): its formulas sorted into equations and values; a put-in marks the constants
+    (or the mathematics, if it has no constant) with a dagger; a cell with no formula keeps its words as mathematics"""
     maths = re.findall(r"\$[^$]+\$", latex)
-    out = ", ".join(maths) if maths else latex
-    return out + (r"$^\dagger$" if "put in" in latex else "")
-
-
-def _big_cell(row_name: str, col: str) -> str:
-    if col.startswith("E"):
-        n = int(col[1:])
-        if row_name in UNITS_QUANTITIES:
-            x = UNITS[n][row_name]
+    if not maths:
+        return latex, ""
+    eq = ", ".join(m for m in maths if not _is_value(m))
+    val = ", ".join(m for m in maths if _is_value(m))
+    if "put in" in latex:
+        if val:
+            val += r"$^\dagger$"
         else:
-            x = ("$1$", ONE) if n == 0 else None
-    else:
-        x = (ROWS.get(row_name) or CONSTANTS.get(row_name) or {}).get(col)
-    if x is None:
-        return r"\cellcolor{open}"
-    return "---" if x[0] == NA else minimal(x[0])
+            eq += r"$^\dagger$"
+    return eq, val
+
+
+def _join(a: tuple[str, str], b: tuple[str, str]) -> tuple[str, str]:
+    def merge(x: str, y: str) -> str:
+        parts = [p for p in (x, y) if p]
+        return ", ".join(dict.fromkeys(", ".join(parts).split(", "))) if parts else ""
+    return merge(a[0], b[0]), merge(a[1], b[1])
+
+
+def big_cell(row_name: str, key: str, n: int | None) -> tuple[str, str] | None:
+    """(mathematics, constants) of a row at a column of the big sheet; None where open, ("---", "") where it cannot be"""
+    if n == 0:
+        return "", "$1$"
+    if key.startswith("E") and key[1:].isdigit():
+        x = UNITS[n].get(row_name) if row_name in UNITS_QUANTITIES else None
+        return split_cell(x[0]) if x else None
+    x = (ROWS.get(row_name) or CONSTANTS.get(row_name) or {}).get(key)
+    if x is not None and x[0] == NA:
+        return "---", ""
+    own = split_cell(x[0]) if x else None
+    extra = UNITS[n].get(row_name) if n is not None and ANCHOR.get(n) == key and row_name in UNITS_QUANTITIES else None
+    extra = split_cell(extra[0]) if extra else None
+    if own and extra:
+        return _join(own, ("", extra[1]))               # the layer's mathematics stands; the storey adds its constants
+    return own or extra
 
 
 def render_big() -> str:
     head = [r"\documentclass[border=20pt]{standalone}",
             r"\usepackage{amsmath,amssymb,array,xcolor,colortbl}",
-            r"\definecolor{open}{gray}{0.9}\definecolor{band}{rgb}{0.93,0.95,1}",
+            r"\definecolor{open}{gray}{0.9}\definecolor{band}{rgb}{0.93,0.95,1}\definecolor{val}{rgb}{0.1,0.3,0.6}",
+            r"\newcommand{\cell}[2]{#1\par{\color{val}#2}}",
             r"\renewcommand{\arraystretch}{1.5}\setlength{\tabcolsep}{3pt}", r"\begin{document}\footnotesize"]
     rows = [r for _, rs in tuple(ROW_GROUPS) + tuple(CONSTANT_GROUPS) for r in rs]
-    empty = {c for c, _ in BIG_COLUMNS if all(_big_cell(r, c) == r"\cellcolor{open}" for r in rows)}
-    width = {c: ("0.9cm" if c in empty else "3.6cm" if c.startswith("E") else "5.4cm") for c, _ in BIG_COLUMNS}
-    spec = r">{\bfseries}p{1.9cm}|" + "|".join(rf">{{\raggedright\arraybackslash}}p{{{width[c]}}}" for c, _ in BIG_COLUMNS)
-    out = [r"\begin{tabular}{" + spec + "}",
-           " & " + " & ".join(rf"\multicolumn{{{k}}}{{c|}}{{\textbf{{{g}}}}}" for g, k in BIG_GROUPS) + r"\\ \hline",
-           " & " + " & ".join(rf"\textbf{{{lab}}}" for _, lab in BIG_COLUMNS) + r"\\ \hline\hline"]
+    cells = {(r, k): big_cell(r, k, n) for r in rows for k, n, _ in BIG_COLUMNS}
+    empty = {k for k, _, _ in BIG_COLUMNS if all(cells[r, k] is None for r in rows)}
+    width = {k: ("0.9cm" if k in empty else "6.5cm" if n is None else "4.6cm") for k, n, _ in BIG_COLUMNS}
+    spec = r">{\bfseries}p{1.9cm}|" + "|".join(
+        ("|" if n is None and k == VIEWS[0] else "") + rf">{{\raggedright\arraybackslash}}p{{{width[k]}}}"
+        for k, n, _ in BIG_COLUMNS)
+    top, sub = [], []
+    for n in range(17):
+        k = len(LAYERS_AT.get(n, (0,)))
+        top.append(rf"\multicolumn{{{k}}}{{c|}}{{$\boldsymbol{{E_{{{n}}}}}$}}")
+    top.append(rf"\multicolumn{{{len(VIEWS)}}}{{c}}{{\textbf{{standard physics}}}}")
+    sub = [rf"\textit{{{lab}}}" for _, _, lab in BIG_COLUMNS]
+    out = [r"\begin{tabular}{" + spec + "}", " & " + " & ".join(top) + r"\\ \hline",
+           " & " + " & ".join(sub) + r"\\ \hline\hline"]
     for title, names in tuple(ROW_GROUPS) + tuple(CONSTANT_GROUPS):
         out.append(rf"\multicolumn{{{len(BIG_COLUMNS) + 1}}}{{l}}{{\cellcolor{{band}}\itshape {title}}}\\ \hline")
         for name in names:
-            out.append(name + " & " + " & ".join(_big_cell(name, c) for c, _ in BIG_COLUMNS) + r"\\ \hline")
-    out.append(rf"\multicolumn{{{len(BIG_COLUMNS) + 1}}}{{l}}{{$^\dagger$ put in. Grey: open. --- cannot be.}}\\")
-    tail = [r"\end{tabular}", r"\end{document}"]
-    return "\n".join(head + out + tail) + "\n"
-
+            row = []
+            for k, _, _ in BIG_COLUMNS:
+                c = cells[name, k]
+                row.append(r"\cellcolor{open}" if c is None else rf"\cell{{{c[0]}}}{{{c[1]}}}")
+            out.append(name + " & " + " & ".join(row) + r"\\ \hline")
+    out.append(rf"\multicolumn{{{len(BIG_COLUMNS) + 1}}}{{l}}{{Black: the mathematics. {{\color{{val}}Blue: the constants.}} "
+               r"$^\dagger$ put in. Grey: open. --- cannot be.}\\")
+    return "\n".join(head + out + [r"\end{tabular}", r"\end{document}"]) + "\n"
 
 def _series_table() -> list[str]:
     widths = {"name": "2.5cm", "form": "4.6cm", "roots": "4.3cm", "Coxeter": "5.2cm", "numbers": "6.4cm",

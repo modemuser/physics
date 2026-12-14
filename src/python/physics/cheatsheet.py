@@ -805,53 +805,53 @@ SH = _SO + "test_the_shares_build_up_to_the_chronon"
 LAWS = _SO + "test_the_laws_carry_the_ticks"
 # The shares (14 Dec): the formulas of alpha + omega = 1, built up to the chronon, whose two sides make them whole.
 SHARES: dict[str, dict] = {
-    r"$u=\omega-\alpha$": {
+    r"speed $u$": {
         "E0": (NA, ONE),
         "E1": (r"$u=\omega-\alpha$; at $\alpha=\omega$: $u=0$", SH),
         "holon": (r"$u=p/E$: $0$, $\frac1{19}$, $\frac15$, $\frac13$", SH),
         "projection": (r"$u=\sin\theta=\tanh\varphi$", _R("velocity", "projection")),
         "lens": (r"$u=\tanh y$", _R("velocity", "lens"))},
-    r"$N=\alpha/\omega$": {
+    r"clock $N$": {
         "E0": (NA, ONE),
         "E1": (r"$N=\alpha/\omega$; $N=1$", SH),
         "holon": (r"$N=E_o/E_e$", SH),
         "projection": (r"$N=e^{-2\varphi}$", _R("time", "projection")),
         "lens": (r"$N=e^{-2y}$", _R("time", "lens"))},
-    r"$4\alpha\omega=1-u^2$": {
+    r"rest mass $4\alpha\omega$": {
         "E0": (NA, ONE),
         "E1": (r"$4\alpha\omega=1-u^2$; $4\alpha\omega=1$", SH),
         "E5": (r"$\alpha\omega$: $\frac29$", SIDES),
         "holon": (r"$m^2=4\alpha\omega B^2=4E_eE_o$; $\alpha\omega$: $\frac14$, $\frac6{25}$, $\frac{90}{361}$, $\frac29$", SH),
         "projection": (r"$m^2=4B^2\alpha\omega$", _R("mass", "projection"))},
-    r"$1/T=\ln(\alpha/\omega)$": {
+    r"temperature $1/T$": {
         "E0": (NA, ONE),
         "E1": (r"$1/T=\ln(\alpha/\omega)$; $1/T=0$", SH),
         "holon": (r"$1/T=\ln(E_o/E_e)$", _R("temperature", "holon")),
         "projection": (r"$1/T=-2\varphi$", _R("temperature", "projection"))},
-    r"$\psi=2\omega$": {
+    r"ruler $\psi$": {
         "E0": (NA, ONE),
         "E1": (r"$\psi=2\omega$; $\psi=1$", SH),
         "projection": (r"$\psi^2=(2\omega)^2$", _R("distance", "projection"))},
-    r"$\chi$: $B=E_e+E_o$": {
+    r"chronon $\chi$": {
         "E0": (NA, ONE),
         "E1": (r"$\chi=\pm a$: $E_e=E_o=7$, $B=14$, $\alpha=\omega$: $\frac12$", SH),
         "holon": (r"$\alpha=E_o/B$, $\omega=E_e/B$, $B=E_e+E_o$: $6, 12, 14, 15, 19, 20, 30$", SH)},
 }
 # The familiar laws with the ticks written in (14 Dec): the whole numbers under them are the new part.
 TICK_LAWS: dict[str, dict] = {
-    r"$E_k=mc^2\daleth/k$": {
+    r"rest energy $E_k$ (Einstein)": {
         "projection": (r"$E_k=mc^2\daleth/k$: $E_\daleth=mc^2$, $E_\gimel=3mc^2$, $E_\aleph=\daleth mc^2$, $E_\beth=mc^2/4$", LAWS),
         "einstein": (r"$E=mc^2$", _R("light", "einstein"))},
-    r"$\kappa=mc^2/\daleth$": {
+    r"walk scale $\kappa$": {
         "screen": (r"$\kappa=mc^2/\daleth$, $u=\sqrt{3\daleth/2}\,\hbar/mc$: $3\sqrt5$", LAWS)},
-    r"$\alpha_{em}=(1-u^2)/\beth$": {
+    r"fine structure $\alpha_{em}$ (Sommerfeld)": {
         "holon": (r"$\alpha_{em}=1/\beth$: $\frac1{120}$", LAWS),
         "projection": (r"$\alpha_{em}=\frac{1-u^2}{\beth}=\frac{\alpha\omega}{\daleth}$: $\frac1{128}$ at $u=-\frac14$", LAWS)},
-    r"$\alpha_W=1/\daleth$, $\alpha_s=1/\gimel$": {
+    r"weak and strong $\alpha_W$, $\alpha_s$": {
         "holon": (r"$\alpha_W=1/\daleth$, $\alpha_s=3/\daleth=1/\gimel$: $\frac1{30}$, $\frac1{10}$", LAWS)},
-    r"$\alpha_G=\alpha_{em}2^{-\beth}$": {
+    r"gravity $\alpha_G$": {
         "holon": (r"$\alpha_G=\alpha_{em}2^{-\beth}$: $2^{-127}$ (put in)", LAWS)},
-    r"$N\alpha_G^2=16\beth$": {
+    r"large number $N\alpha_G^2$ (Dirac)": {
         "E5": (r"$|W|=16\beth$: $1920$", LAWS),
         "einstein": (r"$N\alpha_G^2=16\beth$: $1920$ (put in)", LAWS)},
 }
@@ -892,7 +892,9 @@ def _load_cells() -> dict[tuple[str, str], tuple[str, str]]:
     return out
 
 
-EXTRA: dict[tuple[str, str], tuple[str, str]] = _load_cells()
+# rows renamed on 14 Dec (the quantity's name, not its formula); tables written before keep landing
+RENAMED = {r"$u=\omega-\alpha$": r"speed $u$", r"$N=\alpha/\omega$": r"clock $N$", r"$4\alpha\omega=1-u^2$": r"rest mass $4\alpha\omega$", r"$1/T=\ln(\alpha/\omega)$": r"temperature $1/T$", r"$\psi=2\omega$": r"ruler $\psi$", r"$\chi$: $B=E_e+E_o$": r"chronon $\chi$", r"$E_k=mc^2\daleth/k$": r"rest energy $E_k$ (Einstein)", r"$\kappa=mc^2/\daleth$": r"walk scale $\kappa$", r"$\alpha_{em}=(1-u^2)/\beth$": r"fine structure $\alpha_{em}$ (Sommerfeld)", r"$\alpha_W=1/\daleth$, $\alpha_s=1/\gimel$": r"weak and strong $\alpha_W$, $\alpha_s$", r"$\alpha_G=\alpha_{em}2^{-\beth}$": r"gravity $\alpha_G$", r"$N\alpha_G^2=16\beth$": r"large number $N\alpha_G^2$ (Dirac)"}
+EXTRA: dict[tuple[str, str], tuple[str, str]] = {(RENAMED.get(r, r), c): v for (r, c), v in _load_cells().items()}
 
 
 def big_cell(row_name: str, key: str, n: int | None, extra: bool = True) -> tuple[str, str] | None:

@@ -1,4 +1,4 @@
-"""The machine's links and the standard view (run 2547): time, length, mass, temperature as the links; the constants
+"""The machine's axes and the standard view (run 2547): time, length, mass, temperature as the axes; the constants
 as D4's roots; triality; Coulomb and Avogadro on the cube."""
 from __future__ import annotations
 
@@ -17,8 +17,8 @@ def test_time_restored_the_four_constants_are_a_basis_of_d4() -> None:
     assert len(K.lattice_roots()) == 24
 
 
-def test_the_links_rotated_into_the_standard_view_are_the_planck_units() -> None:
-    """A link is a half sum of constants: L = sqrt(hbar G / c^3), T = sqrt(hbar G / c^5), M = sqrt(hbar c / G),
+def test_the_axes_rotated_into_the_standard_view_are_the_planck_units() -> None:
+    """An axis is a half sum of constants: L = sqrt(hbar G / c^3), T = sqrt(hbar G / c^5), M = sqrt(hbar c / G),
     Theta = sqrt(hbar c^5 / G) / k_B."""
     h = F(1, 2)
     assert K.to_standard("L") == {"hbar": h, "G": h, "c": F(-3, 2)}
@@ -31,15 +31,15 @@ def test_the_links_rotated_into_the_standard_view_are_the_planck_units() -> None
 
 
 def test_triality_three_classes_of_eight() -> None:
-    """D4's dual has three classes of eight shortest vectors: the links +-e_i and the half links with an even and an
-    odd number of minus signs; a map of order three keeps D4 and carries each class to the next."""
+    """D4's dual has three classes of eight shortest vectors: the axes +-e_i and the corners (+-1/2)^4 with an even and
+    an odd number of minus signs; a map of order three keeps D4 and carries each class to the next."""
     classes = K.shortest_classes()
     assert sorted(len(c) for c in classes.values()) == [8, 8, 8]
     t = K.triality()
     assert K.order(t) == 3 and K.keeps_roots(t)
-    assert K.carry(t, classes["links"]) == classes["even halves"]
-    assert K.carry(t, classes["even halves"]) == classes["odd halves"]
-    assert K.carry(t, classes["odd halves"]) == classes["links"]
+    assert K.carry(t, classes["axes"]) == classes["even corners"]
+    assert K.carry(t, classes["even corners"]) == classes["odd corners"]
+    assert K.carry(t, classes["odd corners"]) == classes["axes"]
 
 
 def test_coulomb_alpha_is_the_one_pure_number_charge_brings() -> None:
@@ -90,18 +90,18 @@ def test_the_electrical_standards_sit_where_charge_puts_them() -> None:
     assert abs(r_k * k_j ** 2 * h / 4 - 1) < 1e-9
 
 
-def test_the_derived_units_over_the_links_charge_from_coulomb() -> None:
-    """The machine's units are the four links; current comes from Coulomb (charge^2 = 4 pi alpha hbar c in Gaussian
-    form, so a charge is half a root and carries alpha^(1/2)). Mechanical units are whole over the links; an
+def test_the_derived_units_over_the_axes_charge_from_coulomb() -> None:
+    """The machine's units are the four axes; current comes from Coulomb (charge^2 = 4 pi alpha hbar c in Gaussian
+    form, so a charge is half a root and carries alpha^(1/2)). Mechanical units are whole over the axes; an
     electrical unit is whole exactly when charge enters squared (ohm, farad, henry, siemens), half when it enters once
-    (coulomb, ampere, volt, tesla, weber). The mole and the candela are not links (a count, the eye); Celsius is the
+    (coulomb, ampere, volt, tesla, weber). The mole and the candela are not axes (a count, the eye); Celsius is the
     kelvin moved by an offset the observer chose."""
     whole = {u for u, (v, a) in K.derived().items() if all(x.denominator == 1 for x in v)}
     assert {"Hz", "N", "Pa", "J", "W"} <= whole
     assert {"ohm", "F", "H", "S"} <= whole and not {"C", "A", "V", "T", "Wb"} & whole
-    assert K.derived()["ohm"] == ((1, -1, 0, 0), -1)          # resistance = 1/(alpha c): T/L over the links, alpha^-1
+    assert K.derived()["ohm"] == ((1, -1, 0, 0), -1)          # resistance = 1/(alpha c): T/L over the axes, alpha^-1
     assert K.derived()["Hz"] == ((-1, 0, 0, 0), 0)
-    assert set(K.NOT_LINKS) == {"mol", "cd", "degC"}
+    assert set(K.NOT_AXES) == {"mol", "cd", "degC"}
 
 
 def test_the_named_units_are_codatas() -> None:
@@ -130,8 +130,8 @@ def test_the_named_units_are_codatas() -> None:
     assert abs(K.convert(1, "angstrom", "fm") - 1e5) < 1e-9
 
 
-def test_convert_refuses_units_of_different_links() -> None:
-    """A conversion is a pure number only between units over the same links: MeV to fm, the year to the electron's
+def test_convert_refuses_units_of_different_axes() -> None:
+    """A conversion is a pure number only between units over the same axes: MeV to fm, the year to the electron's
     mass and hbar c with its arguments swapped are refused."""
     for a, b in (("MeV", "fm"), ("julian_year", "m_e"), ("a_0", "E_h"), ("u", "cm^-1")):
         try:
@@ -147,9 +147,9 @@ def test_convert_refuses_units_of_different_links() -> None:
         raise AssertionError("hbar_c took a length for an energy")
 
 
-def test_every_named_energy_is_over_the_joules_links() -> None:
+def test_every_named_energy_is_over_the_joules_axes() -> None:
     """Every named energy (eV and its multiples, the Hartree and Rydberg energies, the wavenumber read as h c / lambda)
-    has the joule's vector over the links, T^-2 L^2 M; the lengths, masses and the year have L, M and T."""
+    has the joule's vector over the axes, T^-2 L^2 M; the lengths, masses and the year have L, M and T."""
     joule = K.derived()["J"][0]
     units = K.named_units()
     assert {u for u, (_, v) in units.items() if v == joule} == {"J", "eV", "keV", "MeV", "GeV", "TeV", "E_h", "Ry",
@@ -160,7 +160,7 @@ def test_every_named_energy_is_over_the_joules_links() -> None:
 
 
 def test_the_pure_part_is_on_the_math_side_and_the_definitions_are_exact() -> None:
-    """physics.units (the links, the roots, triality, the derived units, the exact definitions) stands on the math
+    """physics.units (the axes, the roots, triality, the derived units, the exact definitions) stands on the math
     side, which every side may read; the measured-data modules take their prefixes and lengths from it."""
     from physics import sides, units
     from physics.particles import measured as pdg

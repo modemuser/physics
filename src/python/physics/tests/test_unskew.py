@@ -1,4 +1,4 @@
-"""The big sheet in the links' frame (physics.unskew, run 2557): each row a vector over (T, L, M, Theta), each column a
+"""The big sheet in the axes' frame (physics.unskew, run 2557): each row a vector over (T, L, M, Theta), each column a
 storey and a corner of the cube, each blue constant read for its kind and the storey where that kind is first built."""
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ CENTRE = {"c": 1, "hbar": 1, "G": 1, "k_B": 1}
 H = Fr(1, 2)
 
 
-def test_the_concept_rows_sit_on_the_links() -> None:
+def test_the_concept_rows_sit_on_the_axes() -> None:
     """time T, distance L, mass M, temperature Theta; velocity c's root L - T; momentum L + M - T; energy 2L + M - 2T;
     area 2L; entropy in k_B a count at the origin."""
     v = {r: U.row_vector(r).vector for r in ("time", "distance", "mass", "temperature", "velocity", "momentum",
@@ -31,7 +31,7 @@ def test_charge_is_a_half_vector_with_alpha_to_the_half() -> None:
 
 
 def test_the_rates_are_their_constants_and_roots() -> None:
-    """c, hbar, k_B, G as constants over the links; with their powers of c each is a root of D4 (shell 2)."""
+    """c, hbar, k_B, G as constants over the axes; with their powers of c each is a root of D4 (shell 2)."""
     want = {r"$c$": ((-1, 1, 0, 0), (-1, 1, 0, 0)), r"$\hbar$": ((-1, 2, 1, 0), (0, 1, 1, 0)),
             r"$k_B$": ((-2, 2, 1, -1), (0, 0, 1, -1)), r"$G$": ((-2, 3, -1, 0), (0, 1, -1, 0))}
     for name, (vec, root) in want.items():
@@ -41,7 +41,7 @@ def test_the_rates_are_their_constants_and_roots() -> None:
 
 
 def test_counts_sit_at_the_origin() -> None:
-    """The alphabet, the shares, the couplings, the mass ratios, the numbers, information and entropy: no link."""
+    """The alphabet, the shares, the couplings, the mass ratios, the numbers, information and entropy: no axis."""
     origin = {r for r in U.big_rows() if U.row_vector(r).vector == (0, 0, 0, 0)}
     assert len(origin) == 23, sorted(origin)
     assert {r"$\alpha$", r"$\sin^2\theta_W$", r"$\alpha_s$", r"$m_p/m_e$", r"$\pi$", "information", "entropy",

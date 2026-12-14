@@ -1,5 +1,5 @@
-"""The hypercube page (tools/hypercube.py): the cube of physics drawn as a tesseract over the four links. The page is
-written into a temporary folder and its embedded data checked against the package (links, cube, cheatsheet)."""
+"""The hypercube page (tools/hypercube.py): the cube of physics drawn as a tesseract over the four axes. The page is
+written into a temporary folder and its embedded data checked against the package (units, cube, cheatsheet)."""
 from __future__ import annotations
 
 import importlib.util
@@ -33,16 +33,16 @@ def _at(d: dict, kind: str) -> dict[tuple, dict]:
     return {tuple(p["v"]): p for p in d["points"] if p["kind"] == kind}
 
 
-def test_corners_links_roots_and_edges_are_the_packages() -> None:
-    """16 corners: the two classes of half links of triality, doubled; 8 links doubled at +-2 e_i; the 24 roots of D4
-    at the square faces; 32 edges between corners that differ in one coordinate; 32 edge midpoints."""
+def test_corners_axes_roots_and_edges_are_the_packages() -> None:
+    """16 corners: the two classes of corners (+-1/2)^4 of triality, doubled; 8 axes doubled at +-2 e_i; the 24 roots
+    of D4 at the square faces; 32 edges between corners that differ in one coordinate; 32 edge midpoints."""
     _, d = _page()
     cls = si.shortest_classes()
     double = lambda vs: {tuple(int(2 * x) for x in v) for v in vs}
-    assert set(_at(d, "corner-even")) == double(cls["even halves"]) and len(_at(d, "corner-even")) == 8
-    assert set(_at(d, "corner-odd")) == double(cls["odd halves"]) and len(_at(d, "corner-odd")) == 8
-    lk = _at(d, "link")
-    assert set(lk) == double(cls["links"])
+    assert set(_at(d, "corner-even")) == double(cls["even corners"]) and len(_at(d, "corner-even")) == 8
+    assert set(_at(d, "corner-odd")) == double(cls["odd corners"]) and len(_at(d, "corner-odd")) == 8
+    lk = _at(d, "axis")
+    assert set(lk) == double(cls["axes"])
     assert {p["label"] for p in lk.values()} == {s + n for s in "+−" for n in ("T", "L", "M", "Θ")}
     assert set(_at(d, "root")) == set(si.lattice_roots()) and len(_at(d, "root")) == 24
     pts = d["points"]
@@ -69,10 +69,10 @@ def test_constants_sit_on_their_roots_with_the_equations() -> None:
 
 
 def test_laws_sit_where_the_cube_puts_them_with_alpha_on_hbars_root() -> None:
-    """Every law of cube.LAWS is on the page: root laws on their root, the squared Planck groups on doubled links,
+    """Every law of cube.LAWS is on the page: root laws on their root, the squared Planck groups on doubled axes,
     the in-between laws and Jeans off the lattice at their own coordinates (T = 0 for all), alpha on hbar's root."""
     _, d = _page()
-    roots, lk, between = _at(d, "root"), _at(d, "link"), _at(d, "between")
+    roots, lk, between = _at(d, "root"), _at(d, "axis"), _at(d, "between")
     placed = {law for p in d["points"] for law in p["laws"]}
     assert placed == set(cube.LAWS)
     assert set(roots[(0, 0, 1, 1)]["laws"]) == {"Hawking temperature", "Bekenstein-Hawking"}
@@ -80,23 +80,23 @@ def test_laws_sit_where_the_cube_puts_them_with_alpha_on_hbars_root() -> None:
     assert roots[(0, 1, 0, -1)]["laws"] == []                     # G k_B: the empty root
     assert lk[(0, 2, 0, 0)]["laws"] == ["Planck length"]
     assert set(lk[(0, 0, 2, 0)]["laws"]) == {"Planck mass", "COW", "alpha_G", "Chandrasekhar"}
-    assert all(cube.place_on_links(law) == "doubled link" for p in lk.values() for law in p["laws"])
+    assert all(cube.place_on_axes(law) == "doubled axis" for p in lk.values() for law in p["laws"])
     assert between[(0, 3, -1, 4)]["laws"] == ["Stefan-Boltzmann"] and between[(0, 1, -2, 1)]["laws"] == ["Jeans"]
     assert {law for p in between.values() for law in p["laws"]} == {
-        n for n in cube.LAWS if cube.place_on_links(n) == "neither"}
+        n for n in cube.LAWS if cube.place_on_axes(n) == "neither"}
     assert all(p["v"][0] == 0 for p in d["points"] if p["laws"])
     hb = roots[si.root("hbar")]
     assert hb.get("alpha") == "α" and {"Coulomb", "Ampere", "von Klitzing"} <= set(hb["laws"])
 
 
 def test_the_cube_of_switches_carries_the_cheat_sheets_corners() -> None:
-    """The standard view's overlay: the eight corners of cheatsheet.CUBE_CORNERS at cube.over_links of their switches,
+    """The standard view's overlay: the eight corners of cheatsheet.CUBE_CORNERS at cube.over_axes of their switches,
     twelve edges, each switching one constant on."""
     _, d = _page()
     sw = [p for p in d["points"] if p["kind"] == "switch"]
     assert {p["key"] for p in sw} == set(cheatsheet.CUBE_CORNERS)
     assert all(p["word"] == cheatsheet.CUBE_CORNERS[p["key"]][0] for p in sw)
-    assert all(tuple(p["v"]) == (0,) + tuple(cube.over_links(tuple(p["s"]))) for p in sw)
+    assert all(tuple(p["v"]) == (0,) + tuple(cube.over_axes(tuple(p["s"]))) for p in sw)
     assert len(d["switch_edges"]) == 12
 
 

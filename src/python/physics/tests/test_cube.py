@@ -39,20 +39,20 @@ def test_corner_groups_multiply_by_xor() -> None:
 
 
 def test_the_rotated_cube_the_constants_are_diagonals_of_length_mass_temperature() -> None:
-    """With c = 1 the links are length, mass and temperature, and the constants are their diagonals:
+    """With c = 1 the axes are length, mass and temperature, and the constants are their diagonals:
     hbar = L M, G = L / M, k_B = M / Theta (roots e_i +- e_j of D3 = A3). hbar and G are the two diagonals of the
     length-mass face, at right angles; the Planck units are the half sums (l_P^2 = hbar G, m_P^2 = hbar / G,
     T_P^2 = hbar / (G k_B^2)): the 1/2 in them is the turn by 45 degrees. Of the 24 corner laws 23 sit on a root or on
-    a doubled link. Of the six positive roots five hold laws: hbar, G, k_B, hbar/k_B (Unruh, Wien, Bekenstein's bound) and
+    a doubled axis. Of the six positive roots five hold laws: hbar, G, k_B, hbar/k_B (Unruh, Wien, Bekenstein's bound) and
     hbar/(G k_B) (Hawking, Bekenstein-Hawking); the sixth, G k_B (L / Theta), holds none of the 28, and Jeans (k_B / G)
     is the one corner law on neither."""
-    assert C.over_links("hbar") == (1, 1, 0) and C.over_links("G") == (1, -1, 0) and C.over_links("k_B") == (0, 1, -1)
+    assert C.over_axes("hbar") == (1, 1, 0) and C.over_axes("G") == (1, -1, 0) and C.over_axes("k_B") == (0, 1, -1)
     assert C.gram(("hbar", "G", "k_B")) == ((2, 0, 1), (0, 2, -1), (1, -1, 2))
-    places = {n: C.place_on_links(n) for n in C.LAWS if C.is_corner_law(n)}
+    places = {n: C.place_on_axes(n) for n in C.LAWS if C.is_corner_law(n)}
     assert {n for n, p in places.items() if p == "neither"} == {"Jeans"}, places
-    assert places["Hawking temperature"] == places["Unruh"] == "root" and places["Planck length"] == "doubled link"
+    assert places["Hawking temperature"] == places["Unruh"] == "root" and places["Planck length"] == "doubled axis"
     assert sorted(C.positive_roots_filled()) == [(0, 0, 1), (0, 1, 0), (1, -1, -1), (1, 0, -1), (1, 0, 0)]
-    assert C.over_links((0, 1, 1)) == (1, 0, -1)                     # G k_B: the empty root
+    assert C.over_axes((0, 1, 1)) == (1, 0, -1)                     # G k_B: the empty root
 
 
 def main() -> int:

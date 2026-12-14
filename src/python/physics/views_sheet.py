@@ -13,7 +13,7 @@ corners, and the drawing showed the half x -> oo empty of laws: no law of cube.L
 keeps {-1, 0}^4, 16 cells, a 4x4 grid (outer 1/c and hbar: the four mechanics Galilei, special relativity,
 Schroedinger, Dirac; inner G and k_B), and states the cut-away half in one note (mirror_note): Carroll at c -> 0,
 ultra-local gravity at G -> oo, hbar -> oo and k_B -> oo open. Shifted by 1/2 the 16 cells are (+-1/2)^4, the shape of
-the rotation sheet's half links. The cells with k_B -> 0 are Okun's cube (Okun 1991); k_B switches heat on.
+the rotation sheet's corners (the tesseract's). The cells with k_B -> 0 are Okun's cube (Okun 1991); k_B switches heat on.
 
 Where a law stands (one rule for every law of cube.LAWS):
 - hbar, G, k_B: as cube.corner, the constants the law carries. A constant carried stands at x = 1 (u = 0); one not
@@ -496,7 +496,7 @@ def render() -> str:
         r"each it does not (the limit where it drops out). On $1/c$: at $u=0$ (Poincar\'e) if its form carries $c$, at "
         r"$u=-1$ (Galilei, the slow limit) if not. In $u$ the three points $0,1,\infty$ stand at $-1,0,+1$, equal "
         r"steps: drawn whole (run 2560), the half $u>0$ held no law. Shifted by $\tfrac12$ the 16 cells are "
-        r"$(\pm\tfrac12)^4$, the tesseract of the rotation sheet's half links; the eight with $k_B\to0$ are Okun's cube.",
+        r"$(\pm\tfrac12)^4$, the tesseract of the rotation sheet's corners; the eight with $k_B\to0$ are Okun's cube.",
         r"\textbf{In-between} (blue, on the edge between two cells): $u_i=|p_i|/\max_j|p_j|-1$, $p$ the primitive "
         r"exponents over $(\hbar,G,k_B)$; on every corner law this is its cell. "
         r"\textbf{Grey cells:} no law of cube.LAWS; the literature's theory and law there.",

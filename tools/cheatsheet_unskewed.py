@@ -1,5 +1,5 @@
 """Bind the unskewed cheat sheet: the machine (the storeys, no units), the views (the cube of theories) and the
-rotation (the links into SI), one PDF, sheets/cheatsheet-unskewed.pdf.
+rotation (the axes into SI), one PDF, sheets/cheatsheet-unskewed.pdf.
 
     python3 tools/cheatsheet_unskewed.py           # rebuild each sheet, then bind
     python3 tools/cheatsheet_unskewed.py --bind    # bind the PDFs as they are

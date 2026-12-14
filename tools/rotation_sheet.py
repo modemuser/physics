@@ -1,5 +1,5 @@
 """Build the rotation sheet (runs 2561, 2565): the units' frame on one page, each textbook quantity rotated from the
-links into SI, and the world in links (measured things over their Planck sizes), into sheets/rotation.pdf.
+axes into SI, and the world in Planck units (measured things over their Planck sizes), into sheets/rotation.pdf.
 
     python3 tools/rotation_sheet.py
 
@@ -22,7 +22,7 @@ def main() -> int:
     out.mkdir(exist_ok=True)
     (out / "rotation.tex").write_text(R.render())
     subprocess.run(["tectonic", "-X", "compile", "rotation.tex"], cwd=out, check=True, capture_output=True)
-    print(f"{len(R.points())} points, {len(R.quantities())} rows, {len(R.world())} rows of the world in links")
+    print(f"{len(R.points())} points, {len(R.quantities())} rows, {len(R.world())} rows of the world in Planck units")
     print(out / "rotation.pdf")
     return 0
 

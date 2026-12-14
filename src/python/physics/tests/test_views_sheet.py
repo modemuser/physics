@@ -36,9 +36,9 @@ def test_the_axes_are_one_over_c_hbar_g_k_b_and_the_one_over_c_axis_runs_galilei
     assert V.c_axis_names() == {-1: "Galilei", 0: "Poincare", 1: "Carroll"}
 
 
-def test_sixteen_corners_a_tesseract_the_machine_at_the_top_and_the_shape_of_the_half_links() -> None:
+def test_sixteen_corners_a_tesseract_the_machine_at_the_top_and_the_shape_of_the_rotation_corners() -> None:
     """{-1, 0}^4: 2^4 = 16 corners, the machine (every constant 1) one of them; shifted by 1/2 they are (+-1/2)^4, the
-    16 half links of the rotation sheet."""
+    16 corners of the rotation sheet's tesseract."""
     cs = V.corners()
     assert len(cs) == 16 and {c.u for c in cs} == set(product((-1, 0), repeat=4))
     centre = V.corner_at((0, 0, 0, 0))

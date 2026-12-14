@@ -1,14 +1,15 @@
-"""The four links and the cube of physics, pure (runs 2545 to 2548): the math side, which every side may read.
+"""The four axes and the cube of physics, pure (runs 2545 to 2548): the math side, which every side may read.
 
-The links are time, length, mass and temperature, each of length one. The constants, with the powers of c that make
-them so, are roots e_i +- e_j of D4 over them:
+The axes are time, length, mass and temperature, each of length one: with the tesseract's corners at (+-1/2)^4 the
+eight +-e_i are twice its cell centres (its eight cubes). The constants, with the powers of c that make them so, are
+roots e_i +- e_j of D4 over them (twice the centres of the tesseract's 24 square faces):
 
     c = L / T,   hbar / c = L M,   G / c^2 = L / M,   k_B / c^2 = M / Theta.
 
-They span D4 (determinant 2, Gram determinant 4); the links lie in D4's dual, each a half sum of constants, so a link
+They span D4 (determinant 2, Gram determinant 4); the axes lie in D4's dual, each a half sum of constants, so an axis
 rotated into the standard view is a Planck unit (L = sqrt(hbar G / c^3) and so on). D4's dual holds three classes of
-eight shortest vectors, the links and two classes of half links, and triality (a map of order three) carries each to
-the next.
+eight shortest vectors, the axes and two classes of corners (the tesseract's sixteen corners (+-1/2)^4), and triality
+(a map of order three) carries each to the next.
 
 Charge adds a unit (current) and two constants (e, eps_0) and exactly one pure number, e^2 / (eps_0 hbar c), which is
 4 pi alpha: charge squared sits on hbar's root, and alpha is the number in between. The mole adds a unit and a
@@ -25,7 +26,7 @@ from itertools import product
 from math import gcd, pi, prod
 
 
-LINKS = ("T", "L", "M", "Theta")
+AXES = ("T", "L", "M", "Theta")
 SI_UNITS = ("M", "L", "T", "Theta", "I", "N", "J")         # kg, m, s, K, A, mol, cd
 SI: dict[str, tuple[int, ...]] = {                          # exponents over SI_UNITS
     "c": (0, 1, -1, 0, 0, 0, 0),
@@ -52,15 +53,15 @@ _JOULE = (-2, 2, 1, 0)
 _LENGTH, _MASS, _TIME = (0, 1, 0, 0), (0, 0, 1, 0), (1, 0, 0, 0)
 
 
-def over_links(si: tuple) -> tuple:
-    """SI exponents (M, L, T, Theta, ...) as a vector over the links (T, L, M, Theta)"""
+def over_axes(si: tuple) -> tuple:
+    """SI exponents (M, L, T, Theta, ...) as a vector over the axes (T, L, M, Theta)"""
     return (si[2], si[1], si[0], si[3])
 
 
 def root(name: str) -> tuple[int, int, int, int]:
-    """the constant times its power of c, over the links"""
+    """the constant times its power of c, over the axes"""
     k = C_POWER[name]
-    return tuple(a + k * b for a, b in zip(over_links(SI[name]), over_links(SI["c"])))
+    return tuple(a + k * b for a, b in zip(over_axes(SI[name]), over_axes(SI["c"])))
 
 
 def _det(m: list[list[Fraction]]) -> Fraction:
@@ -121,9 +122,9 @@ def lattice_roots() -> list[tuple[int, ...]]:
     return [v for v in product(range(-1, 2), repeat=4) if sum(x * x for x in v) == 2 and _in_span(v)]
 
 
-def to_standard(link: str) -> dict[str, Fraction]:
-    """a link as a product of powers of c, hbar, G, k_B (the textbook view)"""
-    v = [Fraction(int(link == x)) for x in LINKS]
+def to_standard(axis: str) -> dict[str, Fraction]:
+    """an axis as a product of powers of c, hbar, G, k_B (the textbook view)"""
+    v = [Fraction(int(axis == x)) for x in AXES]
     inv = _inverse(_rows())
     coeffs = {n: sum(v[j] * inv[j][i] for j in range(4)) for i, n in enumerate(CONSTANTS)}
     out = {n: x for n, x in coeffs.items() if x}
@@ -150,17 +151,18 @@ def in_dual(v) -> bool:
 
 
 def shortest_classes() -> dict[str, set[tuple]]:
-    """the three classes of eight shortest vectors of D4's dual (squared length 1)"""
+    """the three classes of eight shortest vectors of D4's dual (squared length 1): the axes and the even and odd
+    corners of the tesseract (+-1/2)^4"""
     h = Fraction(1, 2)
-    links = {tuple(Fraction(s * int(i == j)) for j in range(4)) for i in range(4) for s in (1, -1)}
-    halves = {tuple(s * h for s in signs) for signs in product((1, -1), repeat=4)}
-    assert all(in_dual(v) for v in links | halves)
-    even = {v for v in halves if sum(1 for x in v if x < 0) % 2 == 0}
-    return {"links": links, "even halves": even, "odd halves": halves - even}
+    axes = {tuple(Fraction(s * int(i == j)) for j in range(4)) for i in range(4) for s in (1, -1)}
+    corners = {tuple(s * h for s in signs) for signs in product((1, -1), repeat=4)}
+    assert all(in_dual(v) for v in axes | corners)
+    even = {v for v in corners if sum(1 for x in v if x < 0) % 2 == 0}
+    return {"axes": axes, "even corners": even, "odd corners": corners - even}
 
 
 def triality() -> list[list[Fraction]]:
-    """an orthogonal map of order three that keeps D4: the half Hadamard matrix times the sign of the last link"""
+    """an orthogonal map of order three that keeps D4: the half Hadamard matrix times the sign of the last axis"""
     h = Fraction(1, 2)
     had = [[h, h, h, h], [h, h, -h, -h], [h, -h, h, -h], [h, -h, -h, h]]
     flip = [Fraction(1), Fraction(1), Fraction(1), Fraction(-1)]
@@ -233,22 +235,22 @@ def pure_numbers(names) -> list[dict[str, int]]:
 
 
 def charge_squared_root() -> tuple:
-    """e^2 / eps_0 over the links, with its power of c taken out as for hbar: the root it sits on"""
+    """e^2 / eps_0 over the axes, with its power of c taken out as for hbar: the root it sits on"""
     si = tuple(2 * a - b for a, b in zip(SI["e"], SI["eps_0"]))
     assert si[4] == 0 and si[5] == 0 and si[6] == 0, "current cancels in e^2 / eps_0"
     k = C_POWER["hbar"] - 1                      # e^2/eps_0 has the unit of hbar c
-    return tuple(a + k * b for a, b in zip(over_links(si), over_links(SI["c"])))
+    return tuple(a + k * b for a, b in zip(over_axes(si), over_axes(SI["c"])))
 
 
 def charge_times_c(j: Fraction) -> tuple:
-    """a charge (Gaussian: sqrt(e^2 / eps_0)) times c^j, over the links"""
+    """a charge (Gaussian: sqrt(e^2 / eps_0)) times c^j, over the axes"""
     si = tuple(Fraction(2 * a - b, 2) for a, b in zip(SI["e"], SI["eps_0"]))
-    return tuple(a + j * b for a, b in zip(over_links(si), over_links(SI["c"])))
+    return tuple(a + j * b for a, b in zip(over_axes(si), over_axes(SI["c"])))
 
 
-# The SI's derived units over the links. Current comes from Coulomb: with eps_0 taken as the unit (Heaviside's
-# choice), a charge squared is an energy times a length, and the elementary charge is (4 pi alpha)^(1/2) in the
-# links' units. A unit with n powers of the ampere carries charge^n: over the links half-odd when n is odd, and
+# The SI's derived units over the axes. Current comes from Coulomb: with eps_0 taken as the unit (Heaviside's
+# choice), a charge squared is an energy times a length, and the elementary charge is (4 pi alpha)^(1/2) in
+# Planck units. A unit with n powers of the ampere carries charge^n: over the axes half-odd when n is odd, and
 # alpha^(n/2) when read in elementary charges.
 SI_DERIVED: dict[str, tuple[int, int, int, int, int]] = {     # exponents over (M, L, T, Theta, I)
     "Hz": (0, 0, -1, 0, 0), "N": (1, 1, -2, 0, 0), "Pa": (1, -1, -2, 0, 0), "J": (1, 2, -2, 0, 0),
@@ -256,12 +258,12 @@ SI_DERIVED: dict[str, tuple[int, int, int, int, int]] = {     # exponents over (
     "ohm": (1, 2, -3, 0, -2), "S": (-1, -2, 3, 0, 2), "F": (-1, -2, 4, 0, 2), "H": (1, 2, -2, 0, -2),
     "Wb": (1, 2, -2, 0, -1), "T": (1, 0, -2, 0, -1),
 }
-NOT_LINKS = {"mol": "a count", "cd": "the observer: the eye's weighting",
+NOT_AXES = {"mol": "a count", "cd": "the observer: the eye's weighting",
              "degC": "the observer: the kelvin moved by a chosen offset"}
 
 
 def derived() -> dict[str, tuple[tuple[Fraction, ...], Fraction]]:
-    """each derived unit as (vector over the links (T, L, M, Theta), power of alpha in elementary charges)"""
+    """each derived unit as (vector over the axes (T, L, M, Theta), power of alpha in elementary charges)"""
     charge_sq = (Fraction(-2), Fraction(3), Fraction(1), Fraction(0))        # energy x length over (T, L, M, Theta)
     current = tuple(x / 2 for x in charge_sq)
     current = (current[0] - 1,) + current[1:]                                 # a charge per time

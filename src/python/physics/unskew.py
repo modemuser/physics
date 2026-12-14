@@ -1,7 +1,7 @@
-"""The big sheet in the links' frame (run 2557): rows on the links, columns on the storeys and the cube, numbers by birth.
+"""The big sheet in the axes' frame (run 2557): rows on the axes, columns on the storeys and the cube, numbers by birth.
 
 The big sheet (physics.cheatsheet.render_big) was built toward textbook physics in the SI basis. Here it is read in the
-frame of physics.units: four links T, L, M, Theta of length one, the constants roots of D4 over them.
+frame of physics.units: four axes T, L, M, Theta of length one, the constants roots of D4 over them.
 
 - A row is a vector over (T, L, M, Theta), taken from units.SI and units.derived(): time T, length L, velocity c's root
   L - T, energy 2L + M - 2T, momentum energy over velocity, area 2L. Counts (the alphabet, the shares, the couplings,
@@ -43,22 +43,22 @@ from physics import units as U
 from physics.e8 import first_numbers as F
 from physics.e8 import series as S
 
-Vec = tuple  # four entries over the links (T, L, M, Theta), whole or half-odd
+Vec = tuple  # four entries over the axes (T, L, M, Theta), whole or half-odd
 INF = float("inf")
 CONSTANTS = ("c", "hbar", "G", "k_B")
 CENTRE = {k: 1 for k in CONSTANTS}
 TOP = 16                                                       # the sheet's last storey
 
 
-# ---- rows on the links --------------------------------------------------------------------------------------------
+# ---- rows on the axes ---------------------------------------------------------------------------------------------
 
 def _f(v) -> Vec:
     return tuple(Fraction(x) for x in v)
 
 
 def _base(unit: str) -> Vec:
-    """an SI base unit (M, L, T, Theta) over the links"""
-    return _f(U.over_links(tuple(int(u == unit) for u in U.SI_UNITS)))
+    """an SI base unit (M, L, T, Theta) over the axes"""
+    return _f(U.over_axes(tuple(int(u == unit) for u in U.SI_UNITS)))
 
 
 def _add(*vs) -> Vec:
@@ -103,7 +103,7 @@ _TICK_LAWS = {
     r"weak, strong $\alpha_W$, $\alpha_s$": ("a law: alpha_W = 1 / daleth and alpha_s = 1 / gimel, two couplings read "
                                              "on the day and the hour", {"coupling": ORIGIN}),
     r"gravity $\alpha_G$": ("a law: alpha_G = alpha_em 2^(-beth), the coupling of gravity in the charge's",
-                            {"coupling": ORIGIN, "G": _f(U.over_links(U.SI["G"]))}),
+                            {"coupling": ORIGIN, "G": _f(U.over_axes(U.SI["G"]))}),
     r"universe $N\alpha_G^2$": ("a law: N alpha_G^2 = 16 beth, a count of bodies times a coupling squared",
                                 {"count": ORIGIN}),
 }
@@ -132,7 +132,7 @@ def _group(row: str) -> str:
 
 
 def row_vector(row: str) -> RowVector:
-    """a row of the big sheet over the links (T, L, M, Theta)"""
+    """a row of the big sheet over the axes (T, L, M, Theta)"""
     if row in _NO_SINGLE:
         reason, parts = _NO_SINGLE[row]
         return RowVector(None, reason=reason, parts=parts)
@@ -142,7 +142,7 @@ def row_vector(row: str) -> RowVector:
         return _rv(_f(CHARGE), CHARGE_ALPHA, reason="half a vector: a charge squared is an energy times a length")
     if row in _SYMBOL:
         name = _SYMBOL[row]
-        return _rv(_f(U.over_links(U.SI[name])), root=_f(U.root(name)))
+        return _rv(_f(U.over_axes(U.SI[name])), root=_f(U.root(name)))
     if row in _ORIGIN_ROWS:
         return _rv(ORIGIN, reason=_ORIGIN_ROWS[row])
     g = _group(row)

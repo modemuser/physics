@@ -1,35 +1,40 @@
-"""The rotation sheet (run 2561): the units' frame on one page, and how each textbook quantity rotates from the links
+"""The rotation sheet (run 2561): the units' frame on one page, and how each textbook quantity rotates from the axes
 into SI.
 
-The links are time, length, mass and temperature (T, L, M, Theta), each of length one. The four constants with the
+The axes are time, length, mass and temperature (T, L, M, Theta), each of length one. The four constants with the
 powers of c that make them so are roots of D4 over them (physics.units):
 
     c = L / T,   hbar / c = L M,   G / c^2 = L / M,   k_B / c^2 = M / Theta.
 
-The figure. D4's 24 roots are the vertices of a 24-cell; the 8 links and the 16 half links (the corners of the
-tesseract (+-1/2)^4) are the three classes of eight shortest vectors of D4's dual, and together another 24-cell. The
+The figure. D4's 24 roots are the vertices of a 24-cell; the 8 axes and the 16 corners of the
+tesseract (+-1/2)^4 are the three classes of eight shortest vectors of D4's dual, and together another 24-cell. The
 48 together are the roots of F4: D4's roots its long roots, the three classes its short roots, and F4's mirrors are
 D4's with triality. The drawing is the projection on F4's Coxeter plane. F4's Coxeter element (the product of the
 mirrors of its four simple roots, order 12) keeps the plane and turns it by a twelfth of a full turn; it carries the
-links to the even half links, these to the odd, and these back to the links, so it is a triality, and on the plane
+axes to the even corners, these to the odd, and these back to the axes, so it is a triality, and on the plane
 triality is a turn of the picture. Each set falls on two rings of twelve, the three colours alternating round the
 short rings, and no two of the 48 points fall on one another. D4's own Coxeter plane (order 6) lays the three
 classes on one hexagon, one over another, with two of each at the centre; the plane of units.triality (which fixes a
 plane) lays four of each class on four points. Both hide what F4's plane shows.
 
-The table. A quantity is a point: its vector over the links, from units.SI, units.root and units.derived(). Its
-squared length is its shell: the links on shell 1, the constants' roots on 2. Over the roots and over the constants it
+The table. A quantity is a point: its vector over the axes, from units.SI, units.root and units.derived(). Its
+squared length is its shell: the axes on shell 1, the constants' roots on 2. Over the roots and over the constants it
 is the same vector in the textbook's frame (units.to_standard, for any vector); its SI form is that rotation, and its
 size in SI the product of the Planck units (si.in_si) to its exponents. A unit with n amperes carries charge to the
 n: a charge squared over eps_0 is an energy times a length, so its vector is half of hbar c's, the size carries
 eps_0^(n/2), and read in elementary charges it carries alpha^(n/2) (e = (4 pi alpha)^(1/2) sqrt(eps_0 hbar c)).
 
-The world in links (run 2565). A Planck size is what an observer measures for one link; the other direction is a
+The world in Planck units (run 2565). A Planck size is what an observer measures for one axis; the other direction is a
 measured thing over its Planck size, a pure number the machine has to explain: m_e/m_P, m_p/m_P, alpha_G = (m_p/m_P)^2,
 e/sqrt(eps_0 hbar c) = sqrt(4 pi alpha), T_CMB/T_P, 1/(H0 t_P), t0/t_P, Lambda l_P^2 = 3 Omega_Lambda (H0 t_P)^2, with
 the machine's law beside it where the package has one (alpha_G = alpha_em 2^-beth at the hinge, the universe's count).
 
-The rhyme. The 16 half links are the corners (+-1/2)^4 of the tesseract and D4's roots are +-e_i +- e_j; E8's 240 roots
+The tesseract. With its corners at (+-1/2)^4, a k-dimensional face of the tesseract is free in k coordinates and
+fixed at +-1/2 in the others, so its centre has k zeros (tesseract()). Doubled, the 8 cell centres (its cubes) are the
+axes, the 24 face centres (its squares) the constants' roots, the 32 edge midpoints the shell |v|^2 = 3 where momentum
+(-1, 1, 1, 0) sits; the 16 corners are the corners themselves.
+
+The rhyme. The 16 corners (+-1/2)^4 are the vertices of the tesseract and D4's roots are +-e_i +- e_j; E8's 240 roots
 (physics.e8.ROOTS in orthonormal coordinates, BOURBAKI_E8) are 112 of the form +-e_i +- e_j and 128 corners (+-1/2)^8
 with an even number of minus signs: the same construction one level up.
 """
@@ -38,17 +43,18 @@ from __future__ import annotations
 import math
 from fractions import Fraction
 from functools import lru_cache
+from itertools import product
 from typing import NamedTuple
 
 from physics import codata, si
 from physics import units as U
 
-Vec = tuple  # four Fractions over the links (T, L, M, Theta)
+Vec = tuple  # four Fractions over the axes (T, L, M, Theta)
 TURN = 2 * math.pi
 TWELVE = 12                                                   # F4's Coxeter number
 
-LINK_NAME = {"T": "time", "L": "length", "M": "mass", "Theta": "temperature"}
-LINK_TEX = {"T": r"$T$", "L": r"$L$", "M": r"$M$", "Theta": r"$\Theta$"}
+AXIS_NAME = {"T": "time", "L": "length", "M": "mass", "Theta": "temperature"}
+AXIS_TEX = {"T": r"$T$", "L": r"$L$", "M": r"$M$", "Theta": r"$\Theta$"}
 ROOT_NAME = {"c": "velocity", "hbar": "mass times length", "G": "length per mass", "k_B": "mass per temperature"}
 ROOT_TEX = {"c": r"$c$", "hbar": r"$\hbar/c$", "G": r"$G/c^2$", "k_B": r"$k_B/c^2$"}
 CONST_TEX = {"hbar": r"\hbar", "G": "G", "k_B": "k_B", "eps_0": r"\varepsilon_0", "c": "c"}
@@ -74,7 +80,7 @@ def eps_0() -> float:
 
 F4_SIMPLE = ((0, 1, -1, 0), (0, 0, 1, -1), (0, 0, 0, 1), (Fraction(1, 2), -Fraction(1, 2), -Fraction(1, 2),
                                                            -Fraction(1, 2)))
-"""F4's simple roots over the links: two long (roots of D4), a link and an odd half link (short)"""
+"""F4's simple roots over the axes: two long (roots of D4), an axis and an odd corner (short)"""
 
 
 def _mirror(r) -> list[list[Fraction]]:
@@ -86,7 +92,7 @@ def _mirror(r) -> list[list[Fraction]]:
 @lru_cache(maxsize=1)
 def _coxeter() -> tuple:
     m = [[Fraction(int(i == j)) for j in range(4)] for i in range(4)]
-    for r in reversed(F4_SIMPLE):                             # this order carries links to the even half links
+    for r in reversed(F4_SIMPLE):                             # this order carries axes to the even corners
         m = U._mul(m, _mirror(r))
     return tuple(tuple(row) for row in m)
 
@@ -99,9 +105,9 @@ def coxeter_element() -> list[list[Fraction]]:
 @lru_cache(maxsize=1)
 def _plane() -> tuple[tuple[float, ...], tuple[float, ...]]:
     """an orthonormal basis (a, b) of F4's Coxeter plane in which the Coxeter element turns by +1/12 of a full turn,
-    with the link L drawn straight up: a + i b = sum_k e^(i k theta) c^k e_L picks c's eigenvalue e^(-i theta)."""
+    with the axis L drawn straight up: a + i b = sum_k e^(i k theta) c^k e_L picks c's eigenvalue e^(-i theta)."""
     c = [[float(x) for x in r] for r in _coxeter()]
-    u = [float(x == "L") for x in U.LINKS]
+    u = [float(x == "L") for x in U.AXES]
     a, b, p = [0.0] * 4, [0.0] * 4, u[:]
     for k in range(TWELVE):
         th = TURN * k / TWELVE
@@ -122,7 +128,7 @@ def project(v) -> tuple[float, float]:
 
 class Point(NamedTuple):
     v: Vec
-    kind: str                       # root, link, even, odd
+    kind: str                       # root, axis, even, odd
     xy: tuple[float, float]
     label: str = ""
 
@@ -131,16 +137,16 @@ def points() -> list[Point]:
     cls = U.shortest_classes()
     roots = {_f(U.root(n)): ROOT_TEX[n] for n in U.CONSTANTS}
     out = [Point(_f(r), "root", project(r), roots.get(_f(r), "")) for r in sorted(U.lattice_roots(), reverse=True)]
-    for key, kind in (("links", "link"), ("even halves", "even"), ("odd halves", "odd")):
+    for key, kind in (("axes", "axis"), ("even corners", "even"), ("odd corners", "odd")):
         for v in sorted(cls[key], reverse=True):
             label = ""
-            if kind == "link" and sum(v) == 1:
-                label = LINK_TEX[U.LINKS[next(i for i, x in enumerate(v) if x)]]
+            if kind == "axis" and sum(v) == 1:
+                label = AXIS_TEX[U.AXES[next(i for i, x in enumerate(v) if x)]]
             out.append(Point(_f(v), kind, project(v), label))
     return out
 
 
-COLOUR = {"root": "black!70", "link": "red!75!black", "even": "blue!75!black", "odd": "green!50!black"}
+COLOUR = {"root": "black!70", "axis": "red!75!black", "even": "blue!75!black", "odd": "green!50!black"}
 SCALE = 4.9                                                   # cm per unit of length on the page
 
 
@@ -149,8 +155,8 @@ def _edges(vs: list[Vec], dot: Fraction) -> list[tuple[Vec, Vec]]:
 
 
 def figure() -> str:
-    """TikZ: the 24 roots (a 24-cell, its 96 edges faint), the 24 short vectors (links and half links, the other
-    24-cell, its 96 edges faint), coloured by class; the four constants and the four links labelled"""
+    """TikZ: the 24 roots (a 24-cell, its 96 edges faint), the 24 short vectors (axes and corners, the other
+    24-cell, its 96 edges faint), coloured by class; the four constants and the four axes labelled"""
     pts = points()
     xy = {p.v: p.xy for p in pts}
     roots = [p.v for p in pts if p.kind == "root"]
@@ -174,7 +180,7 @@ def figure() -> str:
             ux, uy = p.xy[0] / r, p.xy[1] / r
             at = (p.xy[0] + 0.07 * ux, p.xy[1] + 0.07 * uy)
             ang = math.degrees(math.atan2(uy, ux))
-            weight = r"\bfseries" if p.kind == "link" else ""
+            weight = r"\bfseries" if p.kind == "axis" else ""
             out.append(rf"\node[anchor={_anchor(ang)}, inner sep=1pt, font=\large{weight}, text={COLOUR[p.kind]}] "
                        rf"at {s(at)} {{{p.label}}};")
     out.append(r"\end{tikzpicture}")
@@ -205,7 +211,7 @@ class Row(NamedTuple):
 
     @property
     def vector(self) -> Vec:
-        """over the links: the mechanical part, and each ampere as a charge per time (Coulomb: half of hbar c)"""
+        """over the axes: the mechanical part, and each ampere as a charge per time (Coulomb: half of hbar c)"""
         m, l, t, th, i = self.si_exp
         return tuple(Fraction(a) + i * b for a, b in zip((t, l, m, th), _CURRENT))
 
@@ -220,7 +226,7 @@ class Row(NamedTuple):
     @property
     def size(self) -> float:
         """the Planck size in SI: the product of the Planck units to the exponents, and eps_0^(n/2) for n amperes"""
-        return math.prod(si.in_si(l) ** float(x) for l, x in zip(U.LINKS, self.vector)) * eps_0() ** (self.amperes / 2)
+        return math.prod(si.in_si(a) ** float(x) for a, x in zip(U.AXES, self.vector)) * eps_0() ** (self.amperes / 2)
 
     def tex_alpha(self) -> str:
         return "" if not self.alpha else rf"$\alpha$" if self.alpha == 1 else rf"$\alpha^{{{_frac(self.alpha)}}}$"
@@ -245,7 +251,7 @@ def _add(a, b) -> tuple:
 
 def quantities() -> list[Row]:
     base = lambda u: tuple(int(u == x) for x in ("M", "L", "T", "Theta")) + (0,)
-    rows = [Row(LINK_NAME[l], "the links", base({"T": "T", "L": "L", "M": "M", "Theta": "Theta"}[l])) for l in U.LINKS]
+    rows = [Row(AXIS_NAME[a], "the axes", base({"T": "T", "L": "L", "M": "M", "Theta": "Theta"}[a])) for a in U.AXES]
     for n in U.CONSTANTS:
         root_si = _add(U.SI[n][:4], tuple(U.C_POWER[n] * x for x in U.SI["c"][:4]))
         rows.append(Row(ROOT_NAME[n], "the roots", _si5(root_si), note=ROOT_TEX[n]))
@@ -363,7 +369,7 @@ def size_tex(r: Row) -> str:
 
 
 def table() -> str:
-    head = (r"quantity & over the links $(T,L,M,\Theta)$ & $|v|^2$ & over the roots $(c,\frac{\hbar}{c},\frac{G}{c^2},"
+    head = (r"quantity & over the axes $(T,L,M,\Theta)$ & $|v|^2$ & over the roots $(c,\frac{\hbar}{c},\frac{G}{c^2},"
             r"\frac{k_B}{c^2})$ & over the constants & $\alpha$ & SI form & Planck size \\")
     out = [r"\begin{tabular}{@{}l l c l l c l r@{}}", r"\toprule", head, r"\midrule"]
     group = None
@@ -380,8 +386,8 @@ def table() -> str:
     return "\n".join(out)
 
 
-# ---- the world in links ------------------------------------------------------------------------------------------
-# The Planck sizes above are what an observer measures for one link. The other direction: a measured thing over its
+# ---- the world in Planck units -----------------------------------------------------------------------------------
+# The Planck sizes above are what an observer measures for one axis. The other direction: a measured thing over its
 # Planck size is a pure number, the number the machine has to explain. Each row is a measured value (physics.codata,
 # physics.spacetime.measured) over the size of its row in the table, and the machine's law beside it where the package
 # has one (the couplings at the hinge, modem.projection; the universe's count, spacetime.cosmos).
@@ -419,21 +425,22 @@ def world() -> list[WorldRow]:
     age, _ = M.value("t0")
     a_em, a_g = _hinge_couplings()
     return [
-        WorldRow("electron mass", r"$m_e/m_P=m_e\sqrt{G/\hbar c}$", me / mP, "test_masses_in_links"),
-        WorldRow("proton mass", r"$m_p/m_P=m_p\sqrt{G/\hbar c}$", mp / mP, "test_masses_in_links",
+        WorldRow("electron mass", r"$m_e/m_P=m_e\sqrt{G/\hbar c}$", me / mP, "test_masses_in_planck_units"),
+        WorldRow("proton mass", r"$m_p/m_P=m_p\sqrt{G/\hbar c}$", mp / mP, "test_masses_in_planck_units",
                  rf"$\alpha_G^{{1/2}}={_two_to(a_g, half=True)}$", math.sqrt(a_g)),
-        WorldRow("gravity", r"$\alpha_G=Gm_p^2/\hbar c=(m_p/m_P)^2$", (mp / mP) ** 2, "test_gravity_in_links",
+        WorldRow("gravity", r"$\alpha_G=Gm_p^2/\hbar c=(m_p/m_P)^2$", (mp / mP) ** 2, "test_gravity_in_planck_units",
                  rf"$\alpha_{{em}}2^{{-\beth}}={_two_to(a_g)}$ (halvings put in)", float(a_g)),
         WorldRow("charge", r"$e/\sqrt{\varepsilon_0\hbar c}=\sqrt{4\pi\alpha}$", e / Row.of("charge").size,
-                 "test_charge_in_links", rf"$\sqrt{{4\pi\alpha_{{em}}}}$, $\alpha_{{em}}=(1-u^2)/\beth={_two_to(a_em)}$",
+                 "test_charge_in_planck_units",
+                 rf"$\sqrt{{4\pi\alpha_{{em}}}}$, $\alpha_{{em}}=(1-u^2)/\beth={_two_to(a_em)}$",
                  math.sqrt(4 * math.pi * a_em)),
         WorldRow("CMB temperature", r"$T_{CMB}/T_P=T_{CMB}\,k_B\sqrt{G/\hbar c^5}$", M.value("Tcmb0")[0] / TP,
-                 "test_cosmos_in_links"),
-        WorldRow("Hubble time", r"$1/H_0t_P$", 1 / (H0 * tP), "test_cosmos_in_links",
+                 "test_cosmos_in_planck_units"),
+        WorldRow("Hubble time", r"$1/H_0t_P$", 1 / (H0 * tP), "test_cosmos_in_planck_units",
                  r"$2N\alpha_G^{1/2}$, $N\alpha_G^2=16\beth$ (put in)", 2 * cosmos.count(a_g) * math.sqrt(a_g)),
-        WorldRow("age", r"$t_0/t_P$", age * U.PREFIX["G"] * U.JULIAN_YEAR_S / tP, "test_cosmos_in_links"),
+        WorldRow("age", r"$t_0/t_P$", age * U.PREFIX["G"] * U.JULIAN_YEAR_S / tP, "test_cosmos_in_planck_units"),
         WorldRow("cosmological constant", r"$\Lambda l_P^2=3\Omega_\Lambda(H_0t_P)^2$",
-                 3 * M.table2("Omega_Lambda")[0] * (H0 * tP) ** 2, "test_cosmos_in_links"),
+                 3 * M.table2("Omega_Lambda")[0] * (H0 * tP) ** 2, "test_cosmos_in_planck_units"),
     ]
 
 
@@ -449,7 +456,7 @@ def _sci(x: float) -> str:
 
 
 def world_table() -> str:
-    head = (r"in links & the pure number & measured & the machine's law & machine & measured/machine "
+    head = (r"in Planck units & the pure number & measured & the machine's law & machine & measured/machine "
             r"& checked by \\")
     out = [r"\begin{tabular}{@{}l l r l r r l@{}}", r"\toprule", head, r"\midrule"]
     for w in world():
@@ -484,6 +491,27 @@ def e8_roots() -> tuple[tuple[Fraction, ...], ...]:
     return tuple(tuple(sum(c * B[k][i] for k, c in enumerate(r)) for i in range(8)) for r in e8.ROOTS)
 
 
+TESSERACT_PARTS = (("cells", 3), ("faces", 2), ("edges", 1), ("corners", 0))
+"""the tesseract's parts by their dimension k"""
+
+
+def tesseract() -> dict[str, set[Vec]]:
+    """the centres of the parts of the tesseract [-1/2, 1/2]^4: a k-dimensional part is free in k coordinates and fixed
+    at +-1/2 in the others, so its centre has k zeros"""
+    return {name: {v for v in product((-_H, Fraction(0), _H), repeat=4) if v.count(0) == k}
+            for name, k in TESSERACT_PARTS}
+
+
+def _tesseract_note() -> str:
+    """the four parts of the tesseract and what sits at twice their centres: one sentence for the reading notes"""
+    n = {k: len(v) for k, v in tesseract().items()}
+    momentum = vector_tex(Row.of("momentum").vector)
+    return (r"\item \textbf{The tesseract} $[-\frac12,\frac12]^4$, part by part: twice its "
+            rf"{n['cells']} cell centres are the axes, twice its {n['faces']} face centres the constants' roots, "
+            rf"twice its {n['edges']} edge midpoints the shell $|v|^2=3$ (momentum {momentum}), and its "
+            rf"{n['corners']} vertices the corners.")
+
+
 def e8_forms() -> dict[str, int]:
     """E8's roots by form: whole (+-e_i +- e_j, as D4's 24 one level down) and half (corners of the 8-cube)"""
     whole = sum(all(x.denominator == 1 for x in r) for r in e8_roots())
@@ -497,15 +525,15 @@ def _hinge_u() -> Fraction:
 
 def _rhyme() -> str:
     f = e8_forms()
-    return (r"The 16 half links are the corners $(\pm\frac12)^4$ of a 4-cube, the tesseract, and $D_4$'s roots are "
+    return (r"The 16 corners $(\pm\frac12)^4$ are the vertices of a 4-cube, the tesseract, and $D_4$'s roots are "
             r"$\pm e_i\pm e_j$. $E_8$'s 240 roots are built the same way one level up: "
             rf"{f['whole']} of the form $\pm e_i\pm e_j$ and {f['half']} corners $(\pm\frac12)^8$ of the 8-cube "
             r"with an even number of minus signs, there as long as the roots. That is why the pictures rhyme.")
 
 
-def _not_links() -> str:
+def _not_axes() -> str:
     names = {"mol": "the mole", "cd": "the candela", "degC": r"the degree Celsius"}
-    return "; ".join(f"{names[u]} ({why})" for u, why in U.NOT_LINKS.items())
+    return "; ".join(f"{names[u]} ({why})" for u, why in U.NOT_AXES.items())
 
 
 def render() -> str:
@@ -516,8 +544,9 @@ def render() -> str:
         r"\usepackage{amsmath,amssymb,booktabs,xcolor,tikz}",
         r"\pagestyle{empty}\setlength{\parindent}{0pt}",
         r"\begin{document}",
-        r"{\LARGE\bfseries The rotation sheet: the links and SI}\par\medskip",
-        r"The links are time $T$, length $L$, mass $M$ and temperature $\Theta$, each of length one. The constants, "
+        r"{\LARGE\bfseries The rotation sheet: the axes and SI}\par\medskip",
+        r"The axes are time $T$, length $L$, mass $M$ and temperature $\Theta$, each of length one (twice the centres of "
+        r"the tesseract's eight cubic cells). The constants, "
         r"with the powers of $c$ that make them so, are roots of $D_4$ over them: "
         r"$c=L/T$, $\hbar/c=LM$, $G/c^2=L/M$, $k_B/c^2=M/\Theta$ (determinant 2, Gram determinant 4).\par\smallskip",
         r"\begin{minipage}[c]{0.56\textwidth}\centering",
@@ -525,40 +554,41 @@ def render() -> str:
         r"\end{minipage}\hfill",
         r"\begin{minipage}[c]{0.42\textwidth}\small",
         r"\textcolor{%s}{$\bullet$}~the 24 roots of $D_4$, the vertices of a 24-cell\\" % COLOUR["root"],
-        r"\textcolor{%s}{$\bullet$}~the 8 links $\pm T,\pm L,\pm M,\pm\Theta$\\" % COLOUR["link"],
-        r"\textcolor{%s}{$\bullet$}~8 half links $\frac12(\pm1,\pm1,\pm1,\pm1)$, an even number of minus signs\\"
+        r"\textcolor{%s}{$\bullet$}~the 8 axes $\pm T,\pm L,\pm M,\pm\Theta$\\" % COLOUR["axis"],
+        r"\textcolor{%s}{$\bullet$}~8 corners $\frac12(\pm1,\pm1,\pm1,\pm1)$, an even number of minus signs\\"
         % COLOUR["even"],
-        r"\textcolor{%s}{$\bullet$}~8 half links, an odd number of minus signs\par\medskip" % COLOUR["odd"],
+        r"\textcolor{%s}{$\bullet$}~8 corners, an odd number of minus signs\par\medskip" % COLOUR["odd"],
         r"The projection is on the Coxeter plane of $F_4$, whose roots are these 48: $D_4$'s roots the long ones, the "
-        r"links and half links (the tesseract's 16 corners; links and half links make the dual 24-cell) the short "
-        r"ones. $F_4$'s Coxeter element, of order 12, turns the plane by a twelfth of a full turn and carries the links "
-        r"to the even half links, these to the odd and these back to the links: on this plane triality is a turn of "
+        r"axes and the tesseract's 16 corners (together the dual 24-cell) the short "
+        r"ones. $F_4$'s Coxeter element, of order 12, turns the plane by a twelfth of a full turn and carries the axes "
+        r"to the even corners, these to the odd and these back to the axes: on this plane triality is a turn of "
         r"the picture, and the three colours alternate round each ring. $D_4$'s own Coxeter plane would lay the three "
         r"classes on one hexagon, one over another. Faint lines: the edges of the two 24-cells.\par\smallskip",
         _rhyme() + r"\par\medskip",
         r"{\large\bfseries Reading it}\par\smallskip",
         r"\begin{itemize}\setlength\itemsep{2pt}\setlength\leftmargin{1em}",
-        r"\item \textbf{The machine is the centre.} With $c=\hbar=G=k_B=1$ every link has its own length, one, and "
+        r"\item \textbf{The machine is the centre.} With $c=\hbar=G=k_B=1$ every axis has its own length, one, and "
         r"every quantity is a pure number: the centre of the figure, all four constants at 1.",
-        r"\item \textbf{A quantity is a point}: its vector over the links. Its squared length is its shell: the links "
+        r"\item \textbf{A quantity is a point}: its vector over the axes. Its squared length is its shell: the axes "
         r"on shell 1, the constants' roots on 2, momentum on 3, energy on 9. A whole combination of the roots lies in "
-        r"$D_4$; a link is a half sum of roots, in $D_4$'s dual.",
+        r"$D_4$; an axis is a half sum of roots, in $D_4$'s dual.",
         r"\item \textbf{SI is the rotation.} Written over the roots, the same vector is a product of the constants; "
-        r"a link rotated into the standard view is a Planck unit, and a quantity's size in SI is the product of the "
+        r"an axis rotated into the standard view is a Planck unit, and a quantity's size in SI is the product of the "
         r"Planck units to its exponents (CODATA 2022, $\hbar=h/2\pi$ from the exact $h$).",
         r"\item \textbf{Charge.} $q^2/\varepsilon_0$ is an energy times a length, so a charge is half of "
         r"$\hbar c$'s vector, and a unit with $n$ amperes carries $\varepsilon_0^{n/2}$ in SI. Read in elementary "
         r"charges it carries $\alpha^{n/2}$: $e=(4\pi\alpha)^{1/2}\,q$ with $q=\sqrt{\varepsilon_0\hbar c}$; "
         r"$\alpha$ is the one pure number charge brings. Resistance is an inverse velocity, and its Planck size "
         r"$1/\varepsilon_0 c$ is the impedance of the vacuum; capacitance is $\varepsilon_0$ times a length.",
-        r"\item \textbf{Not links}: " + _not_links() + ". None of them adds a direction to the frame.",
+        _tesseract_note(),
+        r"\item \textbf{Not axes}: " + _not_axes() + ". None of them adds a direction to the frame.",
         r"\end{itemize}",
         r"\end{minipage}\par\medskip",
-        r"\begin{center}\renewcommand{\arraystretch}{1.08}",
+        r"\begin{center}\renewcommand{\arraystretch}{1.0}",
         table(),
         r"\end{center}",
-        r"{\large\bfseries The world in links}\par\smallskip",
-        r"A Planck size is what an observer measures for one link. The other direction: a measured thing over its "
+        r"{\large\bfseries The world in Planck units}\par\smallskip",
+        r"A Planck size is what an observer measures for one axis. The other direction: a measured thing over its "
         r"Planck size is a pure number, the number the machine has to explain (CODATA 2022, Planck 2018). Beside it "
         rf"the machine's law where there is one, at the hinge $u={_frac(_hinge_u())}$.\par",
         r"\begin{center}\renewcommand{\arraystretch}{1.12}",

@@ -9,7 +9,7 @@ import numpy as np
 
 from physics.particles import feynman
 from physics.modem import lens, modulation
-from physics import particles
+from physics import codata, links, particles
 from physics.e8 import ROOTS
 from physics.machine.tick import day_sum, rings
 
@@ -221,10 +221,11 @@ def test_the_hadrons_screening_read_backwards() -> None:
     screens 0.02749); with c and b at 1.5 and 4.8 GeV the light three screen from 67 MeV (m_pi/2 = 70)"""
     from physics.modem import screening as S
     from physics.particles import measured as M
-    a0, MZ = 1 / 137.035999, M.mass("S044").value / 1000
+    a0, MZ = codata.value("fine-structure constant")[0], M.mass("S044").value / 1000
     assert abs(S.place_for_screening(0.0276, MZ, 11 / 3, a0) - 0.307) < 0.001
     assert abs(S.place_for_screening(0.0276, MZ, 2.0, a0, fixed=[(1.5, 4 / 3), (4.8, 1 / 3)]) - 0.067) < 0.001
-    assert abs(S.pair_screening(MZ ** 2, 0.93892 / 3, 11 / 3, a0) - 0.02749) < 2e-5
+    m_n = (codata.value("proton mass energy equivalent in MeV")[0] + codata.value("neutron mass energy equivalent in MeV")[0]) / 2
+    assert abs(S.pair_screening(MZ ** 2, links.convert(m_n, "MeV", "GeV") / 3, 11 / 3, a0) - 0.02749) < 2e-5
 
 
 def test_the_modems_numbers_and_their_chance() -> None:

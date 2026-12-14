@@ -32,6 +32,13 @@ def test_the_table_is_large_and_kept_whole() -> None:
     assert any(r["is_limit"] for r in rows)
 
 
+def test_the_pdg_units_are_the_named_units() -> None:
+    """The PDG's energy units, read into MeV, are the named units of physics.links, to the last bit. (The table stays
+    on the machine's side and reads no links: the sides forbid it; the test holds the two together.)"""
+    from physics import links
+    assert M.TO_MEV == {u: links.convert(1, u, "MeV") for u in M.TO_MEV}
+
+
 def main() -> int:
     for k, t in list(globals().items()):
         if k.startswith("test_"):

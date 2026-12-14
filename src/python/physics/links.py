@@ -20,6 +20,7 @@ physics.codata only.
 from __future__ import annotations
 
 from fractions import Fraction
+from functools import lru_cache
 from itertools import product
 from math import gcd, pi, prod
 
@@ -272,3 +273,73 @@ def derived() -> dict[str, tuple[tuple[Fraction, ...], Fraction]]:
         mech = (Fraction(t), Fraction(l), Fraction(m), Fraction(th))
         out[u] = (tuple(a + i * b for a, b in zip(mech, current)), Fraction(i, 2))
     return out
+
+
+# ---------------------------------------------------------------- named units
+# The units the textbooks use, each a value in SI and a vector over the links (T, L, M, Theta). Every value is built
+# from CODATA (physics.codata) and the SI's exact defining constants; a decimal prefix or the day's 86 400 s is a
+# definition, not a measurement. Every unit of the package enters through here.
+
+_JOULE = (-2, 2, 1, 0)
+_LENGTH, _MASS, _TIME = (0, 1, 0, 0), (0, 0, 1, 0), (1, 0, 0, 0)
+
+
+def named_units() -> dict[str, tuple[float, tuple[int, int, int, int]]]:
+    """{unit: (value in SI, vector over the links (T, L, M, Theta))}.
+
+    Energies (over the joule's links): J; eV = e x 1 V with e the elementary charge (exact in SI; e enters the links
+    through alpha, SI_DEFINING["e"]), and keV, MeV, GeV, TeV; E_h the Hartree energy; Ry the Rydberg energy (h c R_inf);
+    cm^-1, a wavenumber read as the energy h c / lambda (h c x 100 J, from the exact h and c: CODATA prints its
+    wavenumber relationships cut off). Lengths: m, fm, angstrom, a_0 the Bohr radius. Masses: kg, u the atomic mass
+    constant, m_e the electron's mass. Time: s and the Julian year (365.25 days of 86 400 s, a definition)."""
+    return dict(_named())
+
+
+@lru_cache(maxsize=1)
+def _named() -> tuple:
+    q = lambda name: codata.value(name)[0]
+    ev = q("elementary charge")                                   # J per eV: e x 1 V
+    hc = q("Planck constant") * value("c")                        # J m
+    return (
+        ("J", (1.0, _JOULE)), ("eV", (ev, _JOULE)), ("keV", (1e3 * ev, _JOULE)), ("MeV", (1e6 * ev, _JOULE)),
+        ("GeV", (1e9 * ev, _JOULE)), ("TeV", (1e12 * ev, _JOULE)),
+        ("E_h", (q("Hartree energy"), _JOULE)), ("Ry", (q("Rydberg constant times hc in J"), _JOULE)),
+        ("cm^-1", (hc * 1e2, _JOULE)),
+        ("m", (1.0, _LENGTH)), ("fm", (1e-15, _LENGTH)), ("angstrom", (1e-10, _LENGTH)),
+        ("a_0", (q("Bohr radius"), _LENGTH)),
+        ("kg", (1.0, _MASS)), ("u", (q("atomic mass constant"), _MASS)), ("m_e", (q("electron mass"), _MASS)),
+        ("s", (1.0, _TIME)), ("julian_year", (365.25 * 86400, _TIME)),
+    )
+
+
+def _unit(unit: str) -> tuple[float, tuple[int, int, int, int]]:
+    units = named_units()
+    if unit not in units:
+        raise KeyError(f"no named unit {unit!r}; known: {sorted(units)}")
+    return units[unit]
+
+
+def to_si(x: float, unit: str) -> float:
+    """x in the named unit, in SI"""
+    return x * _unit(unit)[0]
+
+
+def from_si(x: float, unit: str) -> float:
+    """x in SI, in the named unit"""
+    return x / _unit(unit)[0]
+
+
+def convert(x: float, from_unit: str, to_unit: str) -> float:
+    """x from one named unit to another; refused (ValueError) when their vectors over the links differ"""
+    (a, va), (b, vb) = _unit(from_unit), _unit(to_unit)
+    if va != vb:
+        raise ValueError(f"{from_unit} is {va} over the links, {to_unit} is {vb}: not the same quantity")
+    return x * a / b
+
+
+def hbar_c(unit_energy: str = "MeV", unit_length: str = "fm") -> float:
+    """hbar c in an energy unit times a length unit (MeV fm unless named), hbar = h / 2 pi from the exact h"""
+    (e, ve), (l, vl) = _unit(unit_energy), _unit(unit_length)
+    if ve != _JOULE or vl != _LENGTH:
+        raise ValueError(f"hbar c takes an energy and a length, not {unit_energy} and {unit_length}")
+    return value("hbar") * value("c") / (e * l)

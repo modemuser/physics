@@ -5,6 +5,7 @@ from __future__ import annotations
 import sys
 from collections import Counter
 
+from physics import links
 from physics.e8 import Root
 from physics.machine import reflect as F
 from physics.nuclei import seesaws as S
@@ -302,7 +303,7 @@ def lens_levels(spectrum: str, Z: int, N: int) -> list[tuple[str, str, float, fl
     m_e, m_p, m_n = (M.mass(i).value for i in ("S003", "S016", "S017"))
     nucleus = m_p if N == 0 else Z * m_p + N * m_n - NM.binding(Z, N)
     mu = m_e * nucleus / (m_e + nucleus) * 1e6                                   # eV
-    per_cm = 1.602176634e-19 / (6.62607015e-34 * 299792458) / 100              # eV -> cm^-1, exact SI
+    per_cm = links.convert(1, "eV", "cm^-1")                                     # eV -> cm^-1, exact SI
     za = Z * config.get("alpha_em")
     ground = 1 / math.cosh(math.atanh(lens.level_speed(1, 0.5, za)))
     out = []
@@ -342,7 +343,7 @@ def test_every_hydrogen_like_level_is_the_lens_plus_the_lamb_shift() -> None:
     assert 13 < gap["He II"] / gap["H I"] < 13.5 and 58 < gap["Li III"] / gap["H I"] < 59.5
     m_e, m_p = M.mass("S003").value * 1e6, M.mass("S016").value * 1e6
     mu = m_e * m_p / (m_e + m_p)
-    per_cm = 1.602176634e-19 / (6.62607015e-34 * 299792458) / 100
+    per_cm = links.convert(1, "eV", "cm^-1")
     lamb_1s = (lens.seen_binding(mu, math.atanh(config.get("alpha_em"))) - A.ionization_energies(0)[1][1].x) * per_cm
     assert abs(gap["H I"] / lamb_1s - 1) < 0.01
 

@@ -23,6 +23,7 @@ def _load_status_builder() -> Any:
 
 
 def test_iaea_status_matches_package() -> None:
+    from physics import config
     bs: Any = _load_status_builder()
     iaea: dict[str, Any] = bs.build_iaea_data()
     gs = NM.ground_states()
@@ -31,6 +32,11 @@ def test_iaea_status_matches_package() -> None:
     assert abs(float(iaea["coverage"]) - 1.0) < 1e-12
     rels = [abs(float(NC.binding(z, n)) - m) / m for (z, n), m in gs.items()]
     assert abs(float(iaea["median_rel_err"]) - statistics.median(rels)) < 1e-12
+    expected = {name for name, s in config.SETTINGS.items() if any(u.startswith("nuclei.chart.") for u in s.used_by)}
+    by_name = {s["name"]: s for s in iaea["settings"]}
+    assert set(by_name) == expected
+    for name in expected:
+        assert by_name[name]["kind"] == config.SETTINGS[name].kind
 
 
 def test_nist_status_matches_package() -> None:

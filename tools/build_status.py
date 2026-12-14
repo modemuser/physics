@@ -21,6 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src", "python"))
 
+from physics import config  # noqa: E402
 from physics.atoms import measured as AM, valence as AV  # noqa: E402
 from physics.atoms.field import hartree_fock as HF  # noqa: E402
 from physics.nuclei import chart as NC, measured as NM  # noqa: E402
@@ -126,6 +127,19 @@ def build_iaea_data() -> dict:
                 "rel_err": abs(comp - meas) / meas,
             })
 
+    chart_settings = []
+    for name, s in config.SETTINGS.items():
+        if any(u.startswith("nuclei.chart.") for u in s.used_by):
+            pr = config.PRICES.get(name)
+            chart_settings.append({
+                "name": name,
+                "kind": s.kind,
+                "number_class": pr.number if pr is not None else None,
+                "value": s.value,
+                "source": pr.form if (pr is not None and pr.form) else s.meaning,
+                "record": pr.record if (pr is not None and pr.record) else "",
+            })
+
     return {
         "chart": "iaea",
         "title": "IAEA nuclear ground-state bindings",
@@ -135,6 +149,7 @@ def build_iaea_data() -> dict:
         "median_rel_err": statistics.median(rel_errs) if rel_errs else 0.0,
         "mean_abs_err_MeV": statistics.mean(abs_diffs) if abs_diffs else 0.0,
         "median_abs_err_MeV": statistics.median(abs_diffs) if abs_diffs else 0.0,
+        "settings": chart_settings,
         "bins": bins_out,
         "notable": notable,
         "points": points,
@@ -478,6 +493,16 @@ def render_iaea_html(iaea: dict) -> str:
         f"<td class='num'>{r['diff_MeV']:+.3f}</td><td class='num'>{r['rel_err'] * 100:.3f}%</td></tr>"
         for r in iaea["notable"]
     )
+    settings_rows = []
+    for st in iaea.get("settings") or []:
+        val = st.get("value")
+        val_str = f"{val:.4f}" if isinstance(val, float) else str(val)
+        settings_rows.append(
+            f"<tr><td><code>{html.escape(str(st['name']))}</code></td>"
+            f"<td>{html.escape(str(st['kind']))}</td>"
+            f"<td class='num'><code>{html.escape(val_str)}</code></td>"
+            f"<td>{html.escape(str(st['source']))}</td></tr>"
+        )
     pts_json = json.dumps(iaea["points"], separators=(",", ":"))
     body = f"""
 <header class="hero">
@@ -490,6 +515,15 @@ def render_iaea_html(iaea: dict) -> str:
   <div class="kpi"><div class="label">Coverage</div><div class="val">{iaea['coverage'] * 100:.1f}%</div><div class="sub">{iaea['covered_count']} of {iaea['measured_count']} nuclides</div></div>
   <div class="kpi"><div class="label">Median relative error</div><div class="val">{iaea['median_rel_err'] * 100:.3f}%</div><div class="sub">across all measured nuclides</div></div>
   <div class="kpi"><div class="label">Mean |error|</div><div class="val">{iaea['mean_abs_err_MeV']:.3f} MeV</div><div class="sub">median |error|: {iaea['median_abs_err_MeV']:.3f} MeV</div></div>
+</section>
+
+<section class="panel">
+  <h2 style="margin-top:0">Settings from <code>physics.config</code></h2>
+  <p><code>chart_pair</code> and <code>chart_count</code> are least-squares fits to this same IAEA table, and B(He-4) (<code>helium4_binding</code>) and B(d) (<code>deuteron_binding</code>) are measured values from it.</p>
+  <table class="data">
+    <thead><tr><th>Name</th><th>Kind</th><th class="num">Value</th><th>Source</th></tr></thead>
+    <tbody>{''.join(settings_rows)}</tbody>
+  </table>
 </section>
 
 <section class="chart-box">
@@ -726,7 +760,7 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
     <h2>IAEA nuclei</h2>
     <p>Ground-state binding energies across all <strong>{iaea['measured_count']}</strong> measured nuclides: coverage
       <strong>{iaea['coverage'] * 100:.1f}%</strong>, median relative error <strong>{iaea['median_rel_err'] * 100:.3f}%</strong>,
-      mean |error| <strong>{iaea['mean_abs_err_MeV']:.3f} MeV</strong>.</p>
+      mean |error| <strong>{iaea['mean_abs_err_MeV']:.3f} MeV</strong> (2 measured bindings and 2 least-squares fitted terms in <code>physics.config</code>).</p>
     <div class="links"><a href="iaea.html">Open IAEA chart</a> · <a href="iaea.json">iaea.json</a></div>
   </article>
 

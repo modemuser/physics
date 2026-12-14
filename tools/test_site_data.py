@@ -13,7 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src", "python"))
 
-from physics import cheatsheet as C  # noqa: E402
+from physics import cheatsheet as C, config  # noqa: E402
 from physics.atoms import measured as AM, valence as AV  # noqa: E402
 from physics.atoms.field import hartree_fock as HF  # noqa: E402
 from physics.nuclei import chart as NC, measured as NM  # noqa: E402
@@ -55,6 +55,23 @@ def check_iaea(site_dir: str) -> None:
         p = by_zn[(z, n)]
         assert abs(p[2] - gs[(z, n)]) < 1e-3
         assert abs(p[3] - float(NC.binding(z, n))) < 1e-3
+
+    expected_names = {
+        name for name, s in config.SETTINGS.items()
+        if any(u.startswith("nuclei.chart.") for u in s.used_by)
+    }
+    by_name = {s["name"]: s for s in data["settings"]}
+    assert set(by_name) == expected_names, (set(by_name), expected_names)
+    for name in expected_names:
+        s = config.SETTINGS[name]
+        pr = config.PRICES.get(name)
+        expected_src = pr.form if (pr is not None and pr.form) else s.meaning
+        assert by_name[name]["kind"] == s.kind
+        assert by_name[name]["source"] == expected_src
+    iaea_html = open(os.path.join(site_dir, "status", "iaea.html"), encoding="utf-8").read()
+    for name in ("helium4_binding", "deuteron_binding", "chart_pair", "chart_count"):
+        assert name in iaea_html, name
+    assert "least-squares" in iaea_html
 
 
 def check_nist(site_dir: str) -> None:

@@ -32,6 +32,7 @@ SIDES: dict[str, str] = {
     "physics.particles.quark_angle": "application",   # Koide angles of the measured triples, run to one scale through the modem
     "physics.particles.composites": "application",    # hadrons as sets of roots: parts and fused sides
     "physics.particles.hand_pairing": "application",  # the Dirac table's joined pairs fused: the lepton angle 2/9
+    "physics.particles.quark_colour": "application",  # the quark angle under the running and colour factors
     "physics.modem": "modem",
     "physics.stack": "modem",                        # E9's stack of frames is the modem's level
     "physics.spacetime": "space-time",

@@ -245,7 +245,7 @@ def _make_defaults() -> dict[str, Setting]:
                     "(the paramagnetic (2s)^2 against the diamagnetic 1/3, the first value), per Weyl fermion, complex scalar "
                     "or gauge root; a heavy vector decoupled leaves the matching (1/12) Tr G^2 (the second value)",
             kind="borrowed",
-            used_by=("modem.screening.spin_weight",),
+            used_by=("modem.screening.spin_weight", "particles.quark_angle.strong_b0"),
             to_find="the spin's 4 and the orbit's 1/3 from the walk with two chiralities on the net",
         ),
         Setting(
@@ -261,8 +261,38 @@ def _make_defaults() -> dict[str, Setting]:
             value="d(1/alpha_i)/d ln mu = -b_i/(2 pi)",
             meaning="A gauge coupling runs at one loop, straight on the modem's Mercator, with the slope b_i counted on the roots",
             kind="borrowed",
-            used_by=("modem.unification.meeting",),
+            used_by=("modem.unification.meeting", "particles.quark_angle.inverse_alpha_s",
+                     "particles.quark_colour.masses_at"),
             to_find="the running from the walk's own screening on the net",
+        ),
+        Setting(
+            name="quark_mass_running",
+            value="m(mu_2)/m(mu_1) = (alpha_s(mu_2)/alpha_s(mu_1))^(gamma0/(2 b0)), gamma0 = 6 C_F",
+            meaning="A quark's MS-bar mass runs at one loop with the mass anomalous dimension gamma0 = 6 C_F, the same for "
+                    "every flavour (runs 2570, 2579)",
+            kind="borrowed",
+            used_by=("particles.quark_angle.mass_exponent_numerator", "particles.quark_angle.run_mass",
+                     "particles.quark_colour.masses_at", "particles.quark_colour.one_loop_spread"),
+            to_find="the mass's anomalous dimension from the walk with colour on the net: the gluon cloud a quark's "
+                    "mass carries, counted on the roots",
+        ),
+        Setting(
+            name="pole_mass_step",
+            value="m(m) = M/(1 + C_F alpha_s(M)/pi)",
+            meaning="A quark's pole mass M and its MS-bar mass at itself differ at one loop by the gluon's self-energy "
+                    "(runs 2570, 2579: the top's direct mass taken as its pole mass; c and b taken to their pole masses)",
+            kind="borrowed",
+            used_by=("particles.quark_angle.common_scale_masses", "particles.quark_colour.own_masses",
+                     "particles.quark_colour.pole_masses"),
+            to_find="the step between the mass the machine sets and the mass the screen measures, on the modem",
+        ),
+        Setting(
+            name="strong_reading",
+            value="m_Z",
+            meaning="The package's alpha_s = strong_per_day/day is the coupling at the Z mass, where alpha_reading reads the "
+                    "hinge's 1/128 (runs 2570, 2579); where the package reads alpha_s is open (CRY-NEW-180)",
+            kind="interpretation",
+            used_by=("particles.quark_colour.strong_anchor",),
         ),
         Setting(
             name="proton_lifetime_dim6",

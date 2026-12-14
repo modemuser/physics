@@ -1,0 +1,179 @@
+"""The gluons put in, two ways, on the quarks' Koide angle (run 2579; physics.particles.quark_colour).
+
+(1) The running: the six quarks run with the package's one-loop QCD (b0 = 11 - (2/3) n_f on E8's gluon roots,
+gamma0 = 6 C_F, alpha_s = strong_per_day/day read at m_Z) and delta(mu), r(mu) read from 2 GeV to the Planck mass,
+all six at one scale and with each heavy quark held at its own mass below it; the crossings of the Dirac table's
+angles against the package's own scales. (2) Colour: SU(3)'s invariant ratios on the Dirac table's angle, counted,
+at three schemes. Misses are kept as tests that state the miss."""
+from __future__ import annotations
+
+import math
+import sys
+from fractions import Fraction
+
+from physics import codata
+from physics.modem import unification as U
+from physics.particles import hand_pairing as H
+from physics.particles import measured as M
+from physics.particles import quark_angle as K
+from physics.particles import quark_colour as C
+
+QUARK_BRANCHES = ("up", "minus_up", "down", "minus_down")
+
+
+def test_a_common_factor_leaves_the_angle() -> None:
+    """r and delta are functions of the mass ratios: m -> lambda m leaves them for any lambda."""
+    for branch in QUARK_BRANCHES:
+        ms = C.masses_at(M.mass("S044").value, "common")
+        r, d = C.branch_angle(branch, ms)
+        for lam in (10 ** -3, 0.37, 10 ** 5):
+            r2, d2 = C.branch_angle(branch, {q: lam * m for q, m in ms.items()})
+            assert math.isclose(r, r2, rel_tol=1e-12) and math.isclose(d, d2, rel_tol=1e-12), (branch, lam)
+
+
+def test_the_package_scales() -> None:
+    """The package's own scales: the Z mass (its couplings' reading), the thresholds c, b and m_t(m_t), the three
+    meetings of the couplings run from the hinge (modem.unification) and the Planck mass (CODATA), lowest first."""
+    s = C.package_scales()
+    assert list(s.values()) == sorted(s.values()), s
+    mz = M.mass("S044").value
+    assert s["m_Z"] == mz
+    for (i, j) in ((1, 2), (1, 3), (2, 3)):
+        assert math.isclose(s[f"alpha_{i} = alpha_{j}"], U.mass_at(U.meeting(i, j), mz), rel_tol=1e-12)
+    assert math.isclose(s["Planck"], codata.value("Planck mass energy equivalent in GeV")[0] * M.TO_MEV["GeV"])
+    assert 10 ** 15 < s["alpha_1 = alpha_2"] < 10 ** 16 < s["alpha_2 = alpha_3"] < 10 ** 20 < s["Planck"]
+
+
+def test_all_six_at_one_scale_the_angle_does_not_run() -> None:
+    """P1: with all six at one scale, delta(mu) and r(mu) are one pair of numbers from 2 GeV to the Planck mass, the
+    one-scale values of run 2570 (QCD's running is the same factor for every flavour)."""
+    for branch in QUARK_BRANCHES:
+        t = K.triple(branch, "common")
+        for mu, r, d in C.curve(branch, "common"):
+            assert abs(d - t.delta) < 1e-9 and abs(r - t.r) < 1e-9, (branch, mu, d, t.delta)
+        for name, mu in C.package_scales().items():
+            r, d = C.angle_at(branch, mu, "common")
+            assert abs(d - t.delta) < 1e-9, (branch, name)
+
+
+def test_held_at_their_own_mass_the_angle_moves_below_the_top_only() -> None:
+    """P2: each heavy quark held at its own mass below it: the angle moves between 2 GeV and its heaviest's own mass,
+    monotonically, and is the one-scale angle above. Up: 0.0737 at 2 GeV to 0.0610; down: the quoted 0.1096 at
+    2 GeV to 0.1048 at m_b(m_b)."""
+    own = C.own_masses()
+    for branch, heaviest in (("up", "t"), ("minus_up", "t"), ("down", "b"), ("minus_down", "b")):
+        t = K.triple(branch, "common")
+        pts = C.curve(branch, "decoupled")
+        below = [d for mu, r, d in pts if mu < own[heaviest][0]]
+        above = [d for mu, r, d in pts if mu >= own[heaviest][0]]
+        assert all(a > b for a, b in zip(below, below[1:])), branch
+        assert all(abs(d - t.delta) < 1e-9 for d in above), branch
+    assert abs(C.angle_at("down", K.LIGHT_SCALE, "decoupled")[1] - K.triple("down", "quoted").delta) < 1e-12
+    assert abs(C.angle_at("up", K.LIGHT_SCALE, "decoupled")[1] - 0.07367) < 1e-4
+
+
+def test_the_running_never_reaches_the_dirac_tables_angle() -> None:
+    """The verdict on (1): in neither convention, at no scale from 2 GeV to the Planck mass, does a quark angle reach its
+    sector's Dirac-table angle (546/2209, 650/2601), the colour-summed angle, a quarter or the leptons' 2/9. At every
+    scale of the package above the top the angle is the one-scale angle: a factor 4.06 (up) and 2.38 (down) below."""
+    v = C.run_verdict()
+    for (branch, convention, target), hits in v.items():
+        if target != "floor":
+            assert hits == [], (branch, convention, target, hits)
+    for branch, sector in C.BRANCHES.items():
+        rule = float(next(iter(H.rule_delta(sector))))
+        for name, mu in C.package_scales().items():
+            if mu >= C.own_masses()["t"][0]:
+                assert C.angle_at(branch, mu, "decoupled")[1] < 0.7 * rule, (branch, name)
+    assert abs(float(next(iter(H.rule_delta("up")))) / K.triple("up", "common").delta - 4.06) < 0.01
+    assert abs(float(next(iter(H.rule_delta("down")))) / K.triple("down", "common").delta - 2.38) < 0.01
+
+
+def test_the_minus_down_branch_crosses_the_floor_just_below_the_bottom() -> None:
+    """P2's guide, and a slip of its prediction: (-d, s, b), held at their own masses, crosses 4/25 (the floor of any
+    fused pair) once, at 3.8 GeV, 0.09 e-folds below m_b(m_b). The scale is not chosen by the crossing: the curve ends
+    at m_b(m_b) on the one-scale angle 0.15923(58), which lies 1.3 PDG errors below 4/25, so any crossing falls next
+    to m_b. All six at one scale: no crossing (the angle is flat at 1.3 errors below)."""
+    v = C.run_verdict()
+    assert v["minus_down", "common", "floor"] == []
+    (mu, name, dist), = v["minus_down", "decoupled", "floor"]
+    assert K.LIGHT_SCALE < mu < C.own_masses()["b"][0] and name == "m_b" and -0.1 < dist < -0.08, (mu, name, dist)
+    t = K.triple("minus_down", "common")
+    pull = (t.delta - float(C.targets("down")["floor"])) / t.delta_err
+    assert -1.4 < pull < -1.3, pull
+    for branch in ("up", "minus_up", "down"):
+        assert v[branch, "decoupled", "floor"] == [] and v[branch, "common", "floor"] == [], branch
+
+
+def test_the_one_loop_spread_is_small_against_the_miss() -> None:
+    """The one-scale angle moves by under 0.002 when every conversion to one scale is scaled by (1 +- alpha_s(2 GeV)/pi)
+    (the size of the next loop): far below the miss (0.19 up, 0.15 down)."""
+    for branch in QUARK_BRANCHES:
+        s = C.one_loop_spread(branch)
+        assert 0 < s < 0.002, (branch, s)
+
+
+def test_what_the_running_would_need() -> None:
+    """P5: the one-scale angle reaches the Dirac table's angle only if m_2/m_3 grows by a factor 14 (up) or 4.5 (down):
+    flavour-blind running gives a factor 1 exactly."""
+    k_up = C.needed_factor("up")
+    k_down = C.needed_factor("down")
+    assert 12 < k_up < 16 and 4 < k_down < 5, (k_up, k_down)
+    r, d = C.branch_angle("up", C.scaled_heaviest("up", k_up))
+    assert abs(d - float(next(iter(H.rule_delta("up"))))) < 1e-9
+
+
+def test_pole_masses_of_charm_and_bottom() -> None:
+    """P3: c and b at their one-loop pole masses (M = m(m)(1 + C_F alpha_s(m)/pi)), the top's direct mass, u, d, s at
+    2 GeV: the angle moves by under 0.01 from the quoted one."""
+    pole = C.pole_masses()
+    q = {q: M.mass(pid).value for pid, q in K.QUARK.items()}
+    assert pole["c"] > q["c"] and pole["b"] > q["b"] and pole["t"] == q["t"]
+    for branch in QUARK_BRANCHES:
+        d_pole = C.scheme_angle(branch, "pole")[1]
+        assert abs(d_pole - K.triple(branch, "quoted").delta) < 0.01, branch
+
+
+def test_colour_factors_of_su3() -> None:
+    """The ratios below one of SU(3)'s invariants 1, T_F = 1/2, C_F = 4/3, C_A = 3, d_A = 8 (counted on E8's colour
+    and gluon roots): eight values."""
+    inv = C.colour_invariants()
+    assert inv == {"1": 1, "T_F": Fraction(1, 2), "C_F": Fraction(4, 3), "C_A": 3, "d_A": 8}, inv
+    f = sorted(C.colour_factors().values())
+    assert f == sorted({Fraction(1, 2), Fraction(3, 4), Fraction(1, 3), Fraction(1, 8), Fraction(3, 8), Fraction(1, 6),
+                        Fraction(1, 16), Fraction(4, 9)}), f
+    for sector in ("up", "down"):
+        assert len(C.colour_candidates(sector)) == 16, sector
+
+
+def test_colour_verdict_and_the_count() -> None:
+    """(2): every colour candidate against every quark branch at the quoted scales, one scale and the pole masses of c
+    and b. Wide window (the larger of 2 PDG errors and the scheme spread): 6 of 12 entries hit, chance gives 1.47, the
+    entries are not independent (the minus branches, the schemes). Narrow window (the larger of 2 PDG errors and the
+    next loop's size in that scheme): 1 hit, (u, c, t) with pole c and b at 1.1 PDG errors below
+    (1/C_A) alpha omega(15/61); chance gives 0.20. No colour factor hits an up and a down branch in one scheme; at one
+    scale (where the running would set the masses) no candidate within 2 PDG errors and the next loop."""
+    v = C.colour_verdict()
+    assert len(v) == len(QUARK_BRANCHES) * len(C.SCHEMES)
+    for key, e in v.items():
+        assert 0 < e["chance"] < 1 and 0 < e["narrow"] <= e["window"], key
+    n = C.colour_count()
+    assert n["entries"] == len(v) and n["candidates"] == 16
+    assert n["hits"] == sum(len(e["hits"]) for e in v.values()) == 16 and n["entries_hit"] == 6
+    assert abs(n["expected"] - 1.47) < 0.01
+    assert n["narrow_hits"] == n["narrow_entries_hit"] == 1 and abs(n["narrow_expected"] - 0.20) < 0.01
+    assert v["up", "pole"]["narrow_hits"] == ["1/C_A x colour sum"]
+    assert abs(v["up", "pole"]["nearest"][2] + 1.14) < 0.01
+    third_of_colour_sum = float(C.colour_factors()["1/C_A"] * C.targets("up")["colour sum"])
+    assert abs(v["up", "pole"]["delta"] - third_of_colour_sum) < C.pole_spread("up")
+    for branch in QUARK_BRANCHES:
+        assert v[branch, "common"]["narrow_hits"] == [], branch
+    assert v["down", "quoted"]["hits"] == ["C_F/C_A x Dirac table", "C_F/C_A x colour sum"]
+    assert C.shared_factor() == {"quoted": [], "common": [], "pole": []}
+
+
+if __name__ == "__main__":
+    for name in sorted(n for n in globals() if n.startswith("test_")):
+        globals()[name]()
+        print(f"ok  {name}")
+    sys.exit(0)

@@ -49,6 +49,8 @@ from physics.machine import reflect
 from physics.particles import COLOUR, all_particles, of
 from physics.particles import measured as M
 
+BORROWED_LAWS: tuple[str, ...] = ("spin_screening_law", "one_loop_running", "quark_mass_running", "pole_mass_step")
+
 # ------------------------------------------------------------------------------------------------ the triples
 
 TRIPLES: dict[str, tuple[str, str, str]] = {

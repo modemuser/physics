@@ -15,8 +15,11 @@ import posixpath
 import sys
 
 sys.dont_write_bytecode = True
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "src", "python"))
 
+from physics import config  # noqa: E402
 from site_common import (  # noqa: E402
     REPO_URL,
     SITE_BASE_URL,
@@ -29,8 +32,6 @@ from site_common import (  # noqa: E402
     theme_init_script,
     theme_toggle_script,
 )
-
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def load_registry_counts(root: str) -> dict[str, int]:
@@ -46,15 +47,25 @@ def load_registry_counts(root: str) -> dict[str, int]:
                     continue
                 latest[r["id"]] = r
     st = collections.Counter(r.get("status") for r in latest.values())
+    open_by_kind = collections.Counter(r.get("kind") for r in latest.values() if r.get("status") == "open")
     headlines = json.load(open(os.path.join(root, "registry", "headlines.json"), encoding="utf-8"))
     est = json.load(open(os.path.join(root, "registry", "established.json"), encoding="utf-8"))
     est_st = collections.Counter(d.get("state") for d in est)
+    putin_count = sum(1 for s in config.SETTINGS.values() if s.kind == "put in")
+    open_debts = open_by_kind["debt"]
+    open_questions = open_by_kind["question"]
+    open_leads = open_by_kind["lead"]
+    open_other = st["open"] - (open_debts + open_questions + open_leads)
     return {
         "total": len(latest),
         "proven": st["proven"],
         "computed": st["computed"],
-        "putin": st["put-in"] + st["adopted"],
+        "putin": putin_count,
         "open": st["open"],
+        "open_debts": open_debts,
+        "open_questions": open_questions,
+        "open_leads": open_leads,
+        "open_other": open_other,
         "sections": len(headlines),
         "established": len(est),
         "est_filled": est_st["filled"],
@@ -142,6 +153,9 @@ def build_index(root: str, site_dir: str) -> None:
         else ""
     )
 
+    open_sub = f"debts {counts['open_debts']}, questions {counts['open_questions']}, leads {counts['open_leads']}"
+    if counts["open_other"] > 0:
+        open_sub += f", other {counts['open_other']}"
     body = f"""
 <header class="hero">
   <h1>{html.escape(SITE_TITLE)}</h1>
@@ -152,8 +166,8 @@ def build_index(root: str, site_dir: str) -> None:
 
 <section class="kpis" aria-label="Registry summary">
   <div class="kpi"><div class="label">Registry records</div><div class="val">{counts['total']}</div><div class="sub">{counts['proven']} proven in Lean · {counts['computed']} computed</div></div>
-  <div class="kpi"><div class="label">Put in / adopted</div><div class="val">{counts['putin']}</div><div class="sub">counted once in the ledger</div></div>
-  <div class="kpi"><div class="label">Open items</div><div class="val">{counts['open']}</div><div class="sub">debts and open questions</div></div>
+  <div class="kpi"><div class="label">Put in</div><div class="val">{counts['putin']}</div><div class="sub">settings of kind "put in" in <code>physics.config</code></div></div>
+  <div class="kpi"><div class="label">Open items</div><div class="val">{counts['open']}</div><div class="sub">{open_sub}</div></div>
   <div class="kpi"><div class="label">Spine sections</div><div class="val">{counts['sections']}</div><div class="sub">{counts['established']} established targets ({counts['est_filled']} filled, {counts['est_part']} part)</div></div>
 </section>
 

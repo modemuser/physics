@@ -2,6 +2,8 @@
 """Verify that generated site/sheets/ and site/status/ JSON data matches the physics package and registry."""
 from __future__ import annotations
 
+import collections
+import glob
 import json
 import os
 import re
@@ -153,6 +155,24 @@ def check_titles(site_dir: str) -> None:
     assert SITE_SUBTITLE in idx_txt, "index.html missing SITE_SUBTITLE"
 
 
+def check_front_page(site_dir: str) -> None:
+    idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
+    putin_count = sum(1 for s in config.SETTINGS.values() if s.kind == "put in")
+    assert f"<div class=\"label\">Put in</div><div class=\"val\">{putin_count}</div>" in idx_txt, putin_count
+    assert "Put in / adopted" not in idx_txt
+
+    latest: dict[str, dict] = {}
+    for fp in sorted(glob.glob(os.path.join(ROOT, "registry", "results", "*.jsonl"))):
+        with open(fp, encoding="utf-8") as f:
+            for line in f:
+                if line.strip():
+                    r = json.loads(line)
+                    latest[r["id"]] = r
+    open_by_kind = collections.Counter(r.get("kind") for r in latest.values() if r.get("status") == "open")
+    expected_sub = f"debts {open_by_kind['debt']}, questions {open_by_kind['question']}, leads {open_by_kind['lead']}"
+    assert expected_sub in idx_txt, expected_sub
+
+
 def main() -> int:
     site_dir = os.path.join(ROOT, "site")
     check_sheets(site_dir)
@@ -160,6 +180,7 @@ def main() -> int:
     check_nist(site_dir)
     check_pdg_open_history(site_dir)
     check_titles(site_dir)
+    check_front_page(site_dir)
     print("test_site_data: all site JSON data matches physics package and registry.")
     return 0
 

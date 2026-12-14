@@ -93,8 +93,11 @@ def check_iaea(site_dir: str) -> None:
     status_html = open(os.path.join(site_dir, "status", "index.html"), encoding="utf-8").read()
     for name in ("helium4_binding", "deuteron_binding", "chart_pair", "chart_count"):
         assert name in iaea_html, name
-    assert "28.2960" not in iaea_html
-    assert "<code>28.296</code>" in iaea_html
+    for name in ("helium4_binding", "deuteron_binding"):
+        val_str = f"{float(config.get(name)):g}"
+        expected_note = f"<code>{name}</code> = <code>{val_str}</code> MeV ({config.PRICES[name].form})"
+        assert expected_note in iaea_html, expected_note
+        assert f"<code>{val_str}</code>" in iaea_html
     fit_rec = config.PRICES["chart_pair"].record
     assert fit_rec in iaea_html and "2457" in iaea_html and "2540" in iaea_html
     assert fit_rec in status_html and "2457" in status_html and "2540" in status_html

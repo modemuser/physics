@@ -712,8 +712,12 @@ def _iaea_prices_note(iaea: dict) -> tuple[str, str]:
     ]
     fitted_names = ", ".join(f"<code>{html.escape(str(st['name']))}</code>" for st in fitted)
     fitted_recs = "; ".join(dict.fromkeys(html.escape(str(st.get("record") or "")) for st in fitted if st.get("record")))
+
+    def _fmt_val(v: object) -> str:
+        return f"{v:g}" if isinstance(v, float) else str(v)
+
     meas_parts = ", ".join(
-        f"<code>{html.escape(str(st['name']))}</code> ({html.escape(str(st.get('source') or ''))})"
+        f"<code>{html.escape(str(st['name']))}</code> = <code>{html.escape(_fmt_val(st.get('value')))}</code> MeV ({html.escape(str(st.get('source') or ''))})"
         for st in meas
     )
     n_shown = int(iaea.get("measured_count") or 0)

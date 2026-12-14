@@ -345,6 +345,29 @@ def test_owed_G_equal_one_in_the_holons_counts() -> None:
     assert abs(math.log2(1 / alpha_G) - 126.993) < 1e-3
 
 
+def test_G_looking_down_the_pi_free_coupling_is_a_power_of_two() -> None:
+    """Run 2469. G looking down: the observer's G has units; its unit-free number is alpha_G = G m_p^2/(hbar c)
+    (CODATA). The projection adds pi (Gauss's 4 pi over a sphere, Einstein's 8 pi); taking it off, only the pi-free
+    alpha_G sits near a whole power of two: 1/alpha_G = 2^126.993, while pi, 2 pi, 4 pi, 8 pi, 1/pi times it sit a
+    third of a binary step away. And 127 = 7 + 120: the holon's charge 1/128 = 2^-7 (the hinge) thinned by 2^-120,
+    120 the frame's count (4 x 30). The modem moves it by 0.49 per cent (alpha_G 2^127 = 1.0049), where it moves the
+    charge by 6.6 per cent (alpha(0) 128 = 0.934). A count match: what halves gravity 120 times is owed."""
+    import math
+    from physics import codata
+    from physics.modem import projection
+    alpha_G = (codata.value("Newtonian constant of gravitation over h-bar c")[0]
+               * (codata.value("proton mass energy equivalent in MeV")[0] / 1000) ** 2)
+    off = lambda x: abs(math.log2(1 / x) - round(math.log2(1 / x)))
+    forms = {"1": 1.0, "pi": math.pi, "2pi": 2 * math.pi, "4pi": 4 * math.pi, "8pi": 8 * math.pi, "1/pi": 1 / math.pi}
+    gaps = {k: off(f * alpha_G) for k, f in forms.items()}
+    assert gaps["1"] < 0.01 and all(g > 0.33 for k, g in gaps.items() if k != "1"), gaps
+    assert round(math.log2(1 / alpha_G)) == 127
+    a_holon = projection.fine_structure(Fraction(-1, 4))
+    assert a_holon == Fraction(1, 2 ** 7) and 127 == 7 + 4 * 30
+    assert abs(alpha_G * 2 ** 127 - 1.0049) < 1e-4
+    assert abs(codata.value("fine-structure constant")[0] * 128 - 0.9341) < 1e-4
+
+
 def main() -> int:
     for k, t in list(globals().items()):
         if k.startswith("test_"):

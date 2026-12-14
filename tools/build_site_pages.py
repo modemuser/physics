@@ -21,6 +21,8 @@ from site_common import (  # noqa: E402
     REPO_URL,
     SITE_BASE_URL,
     SITE_CSS,
+    SITE_SUBTITLE,
+    SITE_TITLE,
     redirect_stub_html,
     site_nav,
     site_version,
@@ -142,9 +144,8 @@ def build_index(root: str, site_dir: str) -> None:
 
     body = f"""
 <header class="hero">
-  <h1>The Exceptional Universe</h1>
-  <p class="lead">Particles from E<sub>8</sub>, spacetime from E<sub>12</sub>, and the modem at E<sub>9</sub> between them:
-    the papers, the sheets, the experimental status charts, and the machine-checked registry.</p>
+  <h1>{html.escape(SITE_TITLE)}</h1>
+  <p class="lead">{html.escape(SITE_SUBTITLE)}</p>
   <p class="meta-line">Version <code>{html.escape(ver)}</code> · Unreviewed work in progress ·
     <a href="{SITE_BASE_URL}/"><code>{SITE_BASE_URL}/</code></a></p>
 </header>
@@ -206,7 +207,7 @@ def build_index(root: str, site_dir: str) -> None:
 {hash_script}
 """
     with open(os.path.join(site_dir, "index.html"), "w", encoding="utf-8") as f:
-        f.write(render_shell("The Exceptional Universe", active="home", body=body))
+        f.write(render_shell(SITE_TITLE, active="home", body=body))
 
 
 def build_section_stubs(root: str, site_dir: str) -> int:
@@ -224,7 +225,7 @@ def build_section_stubs(root: str, site_dir: str) -> int:
         by_part.setdefault(part, []).append(h)
         target_rel = f"../book.html#{key}"
         canon = f"{SITE_BASE_URL}/book.html#{key}"
-        stub = redirect_stub_html(target_rel, canon, f"{title} — The Exceptional Universe", f"book section: {title}")
+        stub = redirect_stub_html(target_rel, canon, f"{title} — {SITE_TITLE}", f"book section: {title}")
         with open(os.path.join(s_dir, f"{key}.html"), "w", encoding="utf-8") as f:
             f.write(stub)
         count += 1
@@ -247,7 +248,7 @@ def build_section_stubs(root: str, site_dir: str) -> int:
             )
         parts_html.append("</tbody></table>")
     with open(os.path.join(s_dir, "index.html"), "w", encoding="utf-8") as f:
-        f.write(render_shell("Spine sections", active="map", body="".join(parts_html), prefix="../"))
+        f.write(render_shell(f"Spine sections — {SITE_TITLE}", active="map", body="".join(parts_html), prefix="../"))
     return count
 
 
@@ -290,7 +291,7 @@ def build_holodeck_placeholder(root: str, site_dir: str) -> None:
 </div>
 """
     with open(os.path.join(hdir, "index.html"), "w", encoding="utf-8") as f:
-        f.write(render_shell("See: the holodeck", active="see", body=body, prefix="../", narrow=True))
+        f.write(render_shell(f"See: the holodeck — {SITE_TITLE}", active="see", body=body, prefix="../", narrow=True))
 
 
 def build_paper_index_fallback(root: str, site_dir: str) -> None:
@@ -313,12 +314,12 @@ def build_paper_index_fallback(root: str, site_dir: str) -> None:
             pdf_link = f"<a href='{REPO_URL}/releases/latest/download/Exceptional-Universe-{label}.pdf'>PDF (latest release)</a>"
         rows.append(f"<li><a href='../{slug}.html'><b>{label}</b> (web page)</a> · {pdf_link}</li>")
     body = (
-        "<h1>The Exceptional Universe: the papers</h1>"
+        f"<h1>{html.escape(SITE_TITLE)}: the papers</h1>"
         f"<p>Version <code>{html.escape(ver)}</code>. Older versions are attached to <a href='{REPO_URL}/releases'>GitHub releases</a>.</p>"
         f"<ul>{''.join(rows)}</ul>"
     )
     with open(idx, "w", encoding="utf-8") as f:
-        f.write(render_shell("The Exceptional Universe: the papers", active="read", body=body, prefix="../", narrow=True))
+        f.write(render_shell(f"{SITE_TITLE}: the papers", active="read", body=body, prefix="../", narrow=True))
 
 
 def main(argv: list[str] | None = None) -> int:

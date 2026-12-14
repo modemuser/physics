@@ -368,8 +368,8 @@ jobs:
           done
           # the stable page that always lists the current PDFs (the README links here)
           {
-            echo '<!doctype html><meta charset="utf-8"><title>The Exceptional Universe: the papers</title>'
-            echo "<h1>The Exceptional Universe</h1><p>Version $v. Older versions: the repository's releases.</p><ul>"
+            echo '<!doctype html><meta charset="utf-8"><title>Generating the Effective Theories of Physics from Counts and Reflections: the papers</title>'
+            echo "<h1>Generating the Effective Theories of Physics from Counts and Reflections: the papers</h1><p>Version $v. Older versions: the repository's releases.</p><ul>"
             for f in note letter article book questions; do
               L="$(echo "${f:0:1}" | tr a-z A-Z)${f:1}"
               echo "<li><a href=\"Exceptional-Universe-$L-$v.pdf\">$L</a> (<a href=\"../$f.html\">web page</a>)</li>"

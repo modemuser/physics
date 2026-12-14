@@ -936,8 +936,9 @@ class Pages:
             "if(q){var k=q.toUpperCase(),t=m[k];if(t)location.replace(t+'.html');}"
             "})();</script>"
         )
+        idx_title = f"Claims — {_SC.SITE_TITLE}" if _SC is not None else "Claims: every record by spine section"
         with open(os.path.join(self.out, "index.html"), "w", encoding="utf-8") as f:
-            f.write(self.page("Claims: every record by spine section", "all claims", "".join(b) + resolver))
+            f.write(self.page(idx_title, "all claims", "".join(b) + resolver))
 
     def rows(self, rs):
         out = ["<table class='idx'>"]

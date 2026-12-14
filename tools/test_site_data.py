@@ -4,17 +4,20 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import statistics
 import sys
 
 sys.dont_write_bytecode = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src", "python"))
 
 from physics import cheatsheet as C  # noqa: E402
 from physics.atoms import measured as AM, valence as AV  # noqa: E402
 from physics.atoms.field import hartree_fock as HF  # noqa: E402
 from physics.nuclei import chart as NC, measured as NM  # noqa: E402
+from site_common import SITE_SUBTITLE, SITE_TITLE  # noqa: E402
 
 
 def check_sheets(site_dir: str) -> None:
@@ -89,12 +92,37 @@ def check_pdg_open_history(site_dir: str) -> None:
     assert abs(hist[-1]["charts"]["iaea"]["coverage"] - iaea["coverage"]) < 1e-12
 
 
+def check_titles(site_dir: str) -> None:
+    pages = [
+        "index.html",
+        os.path.join("s", "index.html"),
+        os.path.join("s", "bell.html"),
+        os.path.join("status", "index.html"),
+        os.path.join("status", "iaea.html"),
+        os.path.join("status", "nist.html"),
+        os.path.join("status", "pdg.html"),
+        os.path.join("sheets", "index.html"),
+        os.path.join("sheets", "cheatsheet.html"),
+        os.path.join("sheets", "cheatsheet-big.html"),
+        os.path.join("paper", "index.html"),
+    ]
+    for rel in pages:
+        fp = os.path.join(site_dir, rel)
+        txt = open(fp, encoding="utf-8").read()
+        assert SITE_TITLE in txt, f"{rel} missing SITE_TITLE"
+        masked = re.sub(r"Exceptional-Universe-[A-Za-z0-9._-]+\.pdf", "", txt)
+        assert "Exceptional" not in masked, f"{rel} still contains 'Exceptional'"
+    idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
+    assert SITE_SUBTITLE in idx_txt, "index.html missing SITE_SUBTITLE"
+
+
 def main() -> int:
     site_dir = os.path.join(ROOT, "site")
     check_sheets(site_dir)
     check_iaea(site_dir)
     check_nist(site_dir)
     check_pdg_open_history(site_dir)
+    check_titles(site_dir)
     print("test_site_data: all site JSON data matches physics package and registry.")
     return 0
 

@@ -24,6 +24,7 @@ from physics import cheatsheet as C  # noqa: E402
 from site_common import (  # noqa: E402
     REPO_URL,
     SITE_BASE_URL,
+    SITE_TITLE,
     site_nav,
     site_version,
     theme_init_script,
@@ -165,7 +166,7 @@ def build_cheatsheet_html() -> str:
         "<h2>4. Constants and rates</h2>",
         render_layer_table_html(C.CONSTANTS, groups=C.CONSTANT_GROUPS, ties=True),
     ]
-    return render_page("Holon theory: the cheat sheets", "\n".join(parts))
+    return render_page(f"Cheat sheets — {SITE_TITLE}", "\n".join(parts))
 
 
 def _pop_html(col_key: str, consts: str) -> str:
@@ -219,7 +220,7 @@ def build_big_html() -> str:
         "<a href='cheatsheet.html'>A3 sheets</a> · <a href='index.html'>All sheets</a></p>"
         f"<div class='sheet-scroll'><table class='sheet'>{''.join(rows_html)}</table></div>"
     )
-    return render_page("The big sheet (E0–E16)", body)
+    return render_page(f"The big sheet (E0–E16) — {SITE_TITLE}", body)
 
 
 def collect_sheet_stats() -> dict:
@@ -309,7 +310,7 @@ def build_index(stats: dict, pdfs: dict[str, bool], has_nist: bool, ver: str) ->
   {nist_card}
 </section>
 """
-    return render_page("Sheets — The Exceptional Universe", body, mathjax=False)
+    return render_page(f"Sheets — {SITE_TITLE}", body, mathjax=False)
 
 
 def main(argv: list[str] | None = None) -> int:

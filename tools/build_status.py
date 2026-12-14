@@ -27,6 +27,7 @@ from physics.nuclei import chart as NC, measured as NM  # noqa: E402
 from site_common import (  # noqa: E402
     REPO_URL,
     SITE_BASE_URL,
+    SITE_TITLE,
     site_nav,
     site_version,
     theme_init_script,
@@ -561,7 +562,7 @@ def render_iaea_html(iaea: dict) -> str:
 }})();
 </script>
 """
-    return render_page("IAEA status — The Exceptional Universe", body)
+    return render_page(f"IAEA status — {SITE_TITLE}", body)
 
 
 def render_nist_html(nist: dict) -> str:
@@ -662,7 +663,7 @@ def render_nist_html(nist: dict) -> str:
 }})();
 </script>
 """
-    return render_page("NIST status — The Exceptional Universe", body)
+    return render_page(f"NIST status — {SITE_TITLE}", body)
 
 
 def render_pdg_html(pdg: dict) -> str:
@@ -683,7 +684,7 @@ def render_pdg_html(pdg: dict) -> str:
   <p><span class="badge">Slot</span> The PDG comparison chart plugs in here once the PDG comparison module is integrated.</p>
 </section>
 """
-    return render_page("PDG status — The Exceptional Universe", body)
+    return render_page(f"PDG status — {SITE_TITLE}", body)
 
 
 def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, history: list[dict], ver: str) -> str:
@@ -767,7 +768,7 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
 <p class="meta-line"><a href="open.json">open.json</a></p>
 {''.join(sec_blocks)}
 """
-    return render_page("Status — The Exceptional Universe", body)
+    return render_page(f"Status — {SITE_TITLE}", body)
 
 
 def main(argv: list[str] | None = None) -> int:

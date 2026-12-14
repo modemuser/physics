@@ -39,3 +39,37 @@ Reading: energy is the diagonal of the clocks (brightness, each clock by its tur
 clocks hang together; exactly, under 't mod 4' over 60 ticks, the steady clock times the clock of two). Recoil needs
 the Compton channel (an inelastic hand-over that keeps the total energy) and a body that carries momentum: lights of
 unequal energy, or a body read inside the year.
+
+## Second part: the one place (asked: put the claim in code; energy, mass and momentum in one place in the modem)
+
+Proven in code (tests/modem/test_recoil.py, test_seesaw.py):
+- The tick acts on quadratic forms by B -> W^T B W. Forms it fixes (energies): dimension 5, every one block-diagonal on
+  the clocks. Forms it negates: exactly one, A, living only on the steady x two block, a^T A a = +-f s2 / 15.
+- A chronon's day of squared bits splits by the tick's parity into two sides, E_even + E_odd = E, E_even - E_odd =
+  2 f s2 / 30 (the form A). Read through the modem's projection, from_counts(E_odd, E_even): B = E, B u = p,
+  B^2 interval = m^2 = 4 E_even E_odd, u = v = tanh(phi). At rest E = 6, 12, 14, 20, 30; moving E = 15 (v = +-1/3,
+  m^2 = 200; v = +-1/5, m^2 = 216), E = 19 (v = +-1/19, m^2 = 360).
+- One tick swaps the sides (parity on the seesaw). A boost E_even -> l E_even, E_odd -> E_odd / l keeps the mass and
+  adds ln l to the rapidity.
+- Recoil: a meeting keeping both sides of the pair keeps energy and momentum. Of the ordered pairs from ROOTS[::2],
+  exactly one such hand-over that moves energy for 2 846 (a recoil, forced), one that moves nothing for 876, none for
+  1 902. Built: the world's meeting 'recoil' (opposites radiate; the one side-keeping hand-over applied). In a sample,
+  355 recoils and 79 reflections in 30 ticks.
+- Inertia: in every push (energies kept, momentum moved) E_a du_a = -E_b du_b.
+- Geometry: the links are a tetrahedron's corners (lights); a chronon with even ticks on link j and odd on link k
+  moves E_even e_j + E_odd e_k, m2 = 2 E_even E_odd, on the edge between the two corners at u; the centre is rest.
+
+Probes on the way: with each chronon's energy fixed (the old 'reflect'), keeping the four-momentum needs the body to
+lose mass (m2 drops by 1728 or 1440 straight back) and allows 3 to 9 sideways turns: no forced choice; no meeting turns
+the light and keeps the body's rest mass. That led to the sides.
+
+Not closed: Einstein's box in the places. A light's heading momentum (corner to corner, in the places) and the
+seesaw's momentum (on an edge, in the chronon's own day) are not yet one quantity in the places' steps: under the
+default order every link gets both parities, so the seesaw's momentum has no direction in space there.
+- The four corners (asked: energy, mass, momentum, recoil, inertia, rest mass as one shape): two chronons that meet
+  have four sides, a table of two bodies by two parities; normalised, a point in a tetrahedron. Energies, momenta and
+  rest masses are row sums, differences and products; the pair's momentum and mass are column difference and product,
+  m_pair^2 = m_a^2 + m_b^2 + 4 (E_e^a E_o^b + E_o^a E_e^b) (the cross term: the mass of relative motion, Einstein's
+  box). A recoil keeps both column sums (a line in the tetrahedron): pair mass kept in all 18 512 recoils of the
+  sample; the two rest masses together kept in 17 008, changed by +-16, +-32, +-96 in the rest, the cross term making
+  up the difference (test_a_meeting_is_a_point_in_a_tetrahedron_of_four_corners).

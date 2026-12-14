@@ -40,7 +40,7 @@ from physics.bus import BondFrame, EventFrame, MeetFrame, TickFrame
 from physics.e8 import Root
 from physics.machine import tick
 
-MEETINGS = ("annihilate", "fuse", "reflect")
+MEETINGS = ("annihilate", "fuse", "reflect", "recoil")
 
 
 @dataclass
@@ -163,7 +163,7 @@ class World:
     def _meet_two(self, cs: list[Chronon]) -> EventFrame | None:
         if len(cs) == 2:
             a, b = cs
-            if a.root == -b.root and self.meeting == "reflect":
+            if a.root == -b.root and self.meeting in ("reflect", "recoil"):
                 # opposites radiate (run 2448): both go on, unchanged, as two lights; the modem gives the headings
                 self.events.append((self.t, "radiate", (a.id, b.id), (a.root, b.root)))
                 return EventFrame(self.t, "radiate", (a.id, b.id), ())
@@ -175,6 +175,17 @@ class World:
                 self.events.append((self.t, "fuse", (a.id, b.id), (a.root, b.root)))
                 a.root, b.died = a.root + b.root, self.t
                 return EventFrame(self.t, "fuse", (a.id, b.id), (b.id,))
+            if self.meeting == "recoil":
+                # energy and momentum kept (run 2449): the one hand-over that keeps both sides of the pair's seesaw;
+                # a recoil when it moves energy between the two, a reflection when it does not
+                from physics.machine import reflect
+                ways = reflect.seesaw_kept(a.root, b.root)
+                if len(ways) == 1:
+                    _, a2, b2 = ways[0]
+                    kind = "recoil" if reflect.sides(a2) != reflect.sides(a.root) else "reflect"
+                    self.events.append((self.t, kind, (a.id, b.id), (a.root, b.root)))
+                    a.root, b.root = a2, b2
+                    return EventFrame(self.t, kind, (a.id, b.id), ())
             if self.meeting == "reflect":
                 from physics.machine import reflect
                 ways = reflect.elastic(a.root, b.root)
@@ -199,7 +210,7 @@ class World:
                 k = s - c.born
                 row.append(c.log[k] if 0 <= k < len(c.log) else None)
             turned = tuple(t for t, kind, ids, _ in self.events
-                           if (kind == "fuse" and ids[0] == c.id) or (kind == "reflect" and c.id in ids))
+                           if (kind == "fuse" and ids[0] == c.id) or (kind in ("reflect", "recoil") and c.id in ids))
             out[c.id] = {"tag": c.tag, "born": c.born, "died": c.died, "turned": turned, "bits": tuple(row)}
         return out
 

@@ -49,3 +49,42 @@ def turn(a: Root, a2: Root) -> str:
 @lru_cache(maxsize=None)
 def _rings() -> tuple[tuple[Root, ...], ...]:
     return tuple(tuple(Root(r) for r in ring) for ring in tick.rings())
+
+
+# ---- the seesaw and recoil (run 2449) -----------------------------------------------------------------------------------
+# A chronon's day of squared bits splits by the tick's parity into two sides, E_even + E_odd = E (its energy); their
+# difference is its momentum (the one form the tick negates), their product its mass (modem.momentum.seesaw). A meeting
+# that keeps energy and momentum keeps both sides of the pair.
+
+@lru_cache(maxsize=None)
+def sides(a: Root) -> tuple[int, int]:
+    """(E_even, E_odd): the squared bits of the next day on even and on odd ticks (ticks counted from the meeting)."""
+    W = tick.tick_matrix()
+    row = [sum(e8.THETA[i] * e8.CARTAN[i][k] for i in range(8)) for k in range(8)]
+    v, ev, od = list(a), 0, 0
+    for t in range(1, 31):
+        v = [sum(W[i][k] * v[k] for k in range(8)) for i in range(8)]
+        g = sum(row[k] * v[k] for k in range(8))
+        if t % 2 == 0:
+            ev += g * g
+        else:
+            od += g * g
+    return int(ev), int(od)
+
+
+@lru_cache(maxsize=None)
+def seesaw_kept(a: Root, b: Root) -> tuple[tuple[Root, Root, Root], ...]:
+    """The hand-overs (h, a', b') that keep both sides of the pair: energy and momentum kept."""
+    sa, sb = sides(a), sides(b)
+    out = []
+    for h, a2, b2 in hand_overs(a, b):
+        s2, t2 = sides(a2), sides(b2)
+        if s2[0] + t2[0] == sa[0] + sb[0] and s2[1] + t2[1] == sa[1] + sb[1]:
+            out.append((h, a2, b2))
+    return tuple(out)
+
+
+def recoils(a: Root, b: Root) -> tuple[tuple[Root, Root, Root], ...]:
+    """Of those, the ones that move energy between the two (a recoil): a's sides change."""
+    sa = sides(a)
+    return tuple(x for x in seesaw_kept(a, b) if sides(x[1]) != sa)

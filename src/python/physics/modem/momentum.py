@@ -11,6 +11,7 @@ The tests (tests/modem/test_momentum.py) hold the shape: what holds, and, named 
 """
 from __future__ import annotations
 
+import functools
 from typing import Iterable, Sequence
 
 import numpy as np
@@ -78,3 +79,70 @@ def brightness(roots: Iterable[Sequence[int]]) -> int:
     from physics.e8 import CARTAN
     G = np.array(CARTAN, dtype=np.int64)
     return int(sum(int(np.array(r) @ G @ np.array(r)) for r in roots))
+
+
+# ---- where energy and momentum land on the tick's clocks (run 2449) ----------------------------------------------------
+# The tick acts on quadratic forms by B -> W^T B W. A day's sum of a form is fixed by it: energy is a W-invariant form.
+# A form summed over the ticks of one parity is fixed by W^2; its part that W negates is what flips between even and
+# odd links: momentum. Both spaces are computed exactly here.
+
+def _form_basis() -> list[tuple[int, int]]:
+    return [(i, j) for i in range(8) for j in range(i, 8)]
+
+
+def _conjugation():
+    import sympy as sp
+    from physics.machine import tick
+    W = sp.Matrix(tick.tick_matrix())
+    idx = _form_basis()
+    cols = []
+    for m in range(len(idx)):
+        B = sp.zeros(8, 8)
+        i, j = idx[m]
+        B[i, j] = B[j, i] = 1
+        C = W.T * B * W
+        cols.append(sp.Matrix([C[i, j] for i, j in idx]))
+    return sp.Matrix.hstack(*cols), idx
+
+
+@functools.lru_cache(maxsize=None)
+def tick_forms(sign: int) -> tuple:
+    """The symmetric forms B on E8 with W^T B W = sign B, as exact sympy matrices: sign +1 the energies (dimension 5),
+    sign -1 the momenta that flip with the tick's parity (dimension 1)."""
+    import sympy as sp
+    C, idx = _conjugation()
+    out = []
+    for v in (C - sign * sp.eye(len(idx))).nullspace():
+        B = sp.zeros(8, 8)
+        for k, (i, j) in enumerate(idx):
+            B[i, j] = B[j, i] = v[k]
+        out.append(B)
+    return tuple(out)
+
+
+@functools.lru_cache(maxsize=None)
+def clock_projectors() -> dict:
+    """P_d, the tick's clocks as exact projectors on E8 (sympy), from the brightness forms: form(d) = 30 G P_d."""
+    import sympy as sp
+    from physics import e8
+    Gi = sp.Matrix(e8.CARTAN).inv()
+    return {d: Gi * sp.Matrix(Mo.form(d).tolist()) / 30 for d in Mo.CARRIERS}
+
+
+def clock_blocks(B) -> tuple:
+    """The pairs of clocks (d, e) on which the form B has a nonzero block P_d^T B P_e."""
+    P = clock_projectors()
+    return tuple((d, e) for d in Mo.CARRIERS for e in Mo.CARRIERS if not (P[d].T * B * P[e]).is_zero_matrix)
+
+
+# ---- the one place: energy, momentum and mass on the modem's projection (run 2449) -----------------------------------
+
+def seesaw(root):
+    """A chronon's day read through the modem's projection: its two sides (E_even, E_odd), the squared bits on even and
+    on odd ticks, are the projection's two counts. from_counts(E_odd, E_even) gives B = E (energy), B u = p (momentum,
+    E_even - E_odd), B^2 interval = m^2 = 4 E_even E_odd (mass), u = v = tanh(phi) (velocity, rapidity phi),
+    N = E_odd / E_even = exp(-2 phi). One tick swaps the sides: p -> -p, E and m kept."""
+    from physics.machine import reflect as F
+    from physics.modem import projection
+    ev, od = F.sides(root)
+    return projection.from_counts(od, ev)

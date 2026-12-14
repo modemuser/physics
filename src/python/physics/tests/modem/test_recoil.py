@@ -122,6 +122,36 @@ def test_through_the_modem_momentum_is_a_cross_term_of_two_clocks() -> None:
     assert s2s == Counter({0: 126, 15: 56, -15: 56, 30: 1, -30: 1})
 
 
+def test_energy_is_the_clocks_diagonal_and_the_parity_momentum_their_one_cross_term() -> None:
+    """Holds, proven exactly. The tick acts on quadratic forms by B -> W^T B W. The forms it fixes (energies: a day's
+    sum of any form is one) are 5, and every one is block-diagonal on the clocks: no cross term between two clocks.
+    The forms it negates (what flips between even and odd ticks) are exactly one, A, and A lives only on the cross
+    block of the steady clock and the clock of two: a^T A a = f s2 / 15 for every root. So in any order whose links
+    split the ticks by parity over whole half-periods, the momentum is a multiple of A: in 't mod 4' over 60 ticks
+    p = (a^T A a / 2)(1, -1, 1, -1) (test below)."""
+    import sympy as sp
+    from physics.modem import momentum as Mm
+    inv, anti = Mm.tick_forms(+1), Mm.tick_forms(-1)
+    assert len(inv) == 5 and len(anti) == 1
+    assert all(d == e for B in inv for d, e in Mm.clock_blocks(B))
+    A = anti[0]
+    assert set(Mm.clock_blocks(A)) == {(1, 2), (2, 1)}
+    ratios = set()
+    for a in ROOTS:
+        v, g = np.array(a, dtype=np.int64), []
+        for _ in range(30):
+            v = _W @ v
+            g.append(int(_ROW @ v))
+        f, s2 = sum(g), sum((-1) ** t * g[t] for t in range(30))
+        x = sp.Matrix(list(a))
+        q = (x.T * A * x)[0]
+        if f * s2 == 0:
+            assert q == 0
+        else:
+            ratios.add(sp.Rational(q) / (f * s2))
+    assert len(ratios) == 1 and abs(ratios.pop()) == sp.Rational(1, 15)     # A is fixed up to its scale and sign
+
+
 def main() -> int:
     for k, t in list(globals().items()):
         if k.startswith("test_"):

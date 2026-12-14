@@ -1,0 +1,211 @@
+"""Energy, momentum and mass in one place (run 2449): a chronon's day of squared bits split by the tick's parity into
+two sides, read through the modem's projection; recoil and inertia as the seesaw. Experiments."""
+from __future__ import annotations
+
+import sys
+from collections import Counter
+from fractions import Fraction
+
+import numpy as np
+
+from physics.machine import reflect as F
+from physics.machine.world import World
+from physics.modem import momentum as Mm
+from physics.modem.places import Places
+from physics.tests.modem.test_light import ROOTS, _ROW, _W, energy
+
+
+def _bits(a, n):
+    v, g = np.array(a, dtype=np.int64), []
+    for _ in range(n):
+        v = _W @ v
+        g.append(int(_ROW @ v))
+    return g
+
+
+def test_the_two_sides_are_energy_and_their_difference_the_momentum_form() -> None:
+    """Holds. E_even + E_odd = E (the day's squared bits), and E_even - E_odd = 2 f s2 / 30, f = sum_day g_t,
+    s2 = sum_day (-1)^t g_t: the one form the tick negates (test_recoil), up to its sign, for every root."""
+    from physics.modem import momentum
+    import sympy as sp
+    A = momentum.tick_forms(-1)[0]
+    signs = set()
+    for a in ROOTS:
+        ev, od = F.sides(a)
+        g = _bits(a, 30)
+        f, s2 = sum(g), sum((-1) ** (t + 1) * g[t] for t in range(30))
+        assert ev + od == energy(a) and 30 * (ev - od) == 2 * f * s2
+        q = (sp.Matrix(list(a)).T * A * sp.Matrix(list(a)))[0]
+        if ev != od:
+            signs.add(sp.sign(q) * (1 if ev > od else -1) * sp.Abs(q) / abs(ev - od))
+        else:
+            assert q == 0
+    assert len(signs) == 1
+
+
+def test_energy_momentum_and_mass_in_one_place_the_modems_projection() -> None:
+    """Holds. The two sides are the projection's two counts: from_counts(E_odd, E_even) gives B = E, B u = p,
+    B^2 (1 - u^2) = m^2 = 4 E_even E_odd, so E^2 - p^2 = m^2 for every chronon; u = v = tanh(phi) is its velocity. At
+    rest (u = 0, m = E): E = 6, 12, 14, 20, 30. Moving: E = 15 at v = +-1/3 (m^2 = 200) or +-1/5 (m^2 = 216); E = 19 at
+    v = +-1/19 (m^2 = 360)."""
+    seen = Counter()
+    for a in ROOTS:
+        h = Mm.seesaw(a)
+        ev, od = F.sides(a)
+        p, m2 = h.B * h.u, h.B * h.B * h.interval
+        assert h.B == energy(a) and p == ev - od and m2 == 4 * ev * od and h.B ** 2 - p * p == m2
+        seen[(h.B, h.u, m2)] += 1
+    assert seen == Counter({(6, 0, 36): 10, (12, 0, 144): 50, (14, 0, 196): 60, (20, 0, 400): 6, (30, 0, 900): 2,
+                            (15, Fraction(1, 3), 200): 6, (15, Fraction(-1, 3), 200): 6,
+                            (15, Fraction(1, 5), 216): 20, (15, Fraction(-1, 5), 216): 20,
+                            (19, Fraction(1, 19), 360): 30, (19, Fraction(-1, 19), 360): 30})
+
+
+def test_one_tick_turns_the_seesaw_over() -> None:
+    """Holds. One tick later a chronon's even ticks are its odd ones: the sides swap, so its momentum flips and its
+    energy and mass are kept: the tick is parity on the seesaw."""
+    for a in ROOTS:
+        v = _W @ np.array(a, dtype=np.int64)
+        b = type(a)(int(x) for x in v)
+        assert F.sides(b) == tuple(reversed(F.sides(a)))
+
+
+def test_a_boost_rocks_the_seesaw_and_keeps_the_mass() -> None:
+    """Holds. A boost moves energy from one side to the other, E_even -> l E_even, E_odd -> E_odd / l: the product,
+    the mass, is kept, and the velocity adds as rapidities (u = tanh phi, phi + ln l). Shown on every chronon for
+    l = 2, 3, 1/2 (exact; the sides become fractions)."""
+    from physics.modem import projection
+    import math
+    for a in ROOTS[::5]:
+        ev, od = F.sides(a)
+        for l in (Fraction(2), Fraction(3), Fraction(1, 2)):
+            e2, o2 = ev * l, od / l
+            assert 4 * e2 * o2 == 4 * ev * od
+            u0, u1 = Fraction(ev - od, ev + od), (e2 - o2) / (e2 + o2)
+            assert math.isclose(projection.phi_of_u(float(u1)), projection.phi_of_u(float(u0)) + math.log(l))
+
+
+def test_recoil_the_meeting_that_keeps_both_sides() -> None:
+    """Holds: recoil. Of the ordered pairs of distinct, non-opposite roots of ROOTS[::2], the hand-overs that keep both
+    sides of the pair (energy and momentum) are exactly one for 2 846 pairs, and it moves energy between the two (a
+    recoil, no choice to make), and exactly one that moves nothing for 876 (a reflection); 1 902 have none. What the
+    light gives, the body takes, side by side, so the moves are symmetric."""
+    S = ROOTS[::2]
+    per, moved = Counter(), Counter()
+    for a in S:
+        for b in S:
+            if b in (a, -a):
+                continue
+            k, r = F.seesaw_kept(a, b), F.recoils(a, b)
+            per[(len(k), len(r))] += 1
+            for _, a2, b2 in r:
+                (e0, o0), (e1, o1) = F.sides(a), F.sides(a2)
+                assert [x + y for x, y in zip(F.sides(a2), F.sides(b2))] == [x + y for x, y in zip(F.sides(a), F.sides(b))]
+                moved[(e1 - e0, o1 - o0)] += 1
+    assert all(moved[(x, y)] == moved[(-x, -y)] for x, y in moved)
+    assert (per[(1, 1)], per[(1, 0)], per[(0, 0)]) == (2846, 876, 1902)
+
+
+def test_inertia_a_push_changes_the_lighter_ones_velocity_more() -> None:
+    """Holds: inertia. In every recoil that keeps both energies (a pure push, momentum moved, energy not), the momenta
+    change by equal and opposite amounts, so E_a du_a = -E_b du_b: the one with more energy changes its velocity less,
+    by the ratio of the energies."""
+    pushes = 0
+    for a in ROOTS[::2]:
+        for b in ROOTS[::2]:
+            if b in (a, -a):
+                continue
+            for _, a2, b2 in F.recoils(a, b):
+                if sum(F.sides(a2)) != sum(F.sides(a)):
+                    continue
+                pushes += 1
+                ua, ua2 = Mm.seesaw(a).u, Mm.seesaw(a2).u
+                ub, ub2 = Mm.seesaw(b).u, Mm.seesaw(b2).u
+                assert energy(a) * (ua2 - ua) == -energy(b) * (ub2 - ub) != 0
+    assert pushes > 0
+
+
+def test_the_recoil_meeting_keeps_energy_and_momentum_in_the_world() -> None:
+    """Holds. Under the world's 'recoil' meeting, pairs of chronons added at one point, 30 ticks: each meeting applied
+    is the one hand-over that keeps both sides of the pair it met; 355 recoils and 79 reflections in this sample."""
+    kinds = Counter()
+    for a in ROOTS[::6]:
+        for b in ROOTS[::7]:
+            if b in (a, -a):
+                continue
+            m = Places(world=World(meeting="recoil"))
+            m.add([a]); m.add([b])
+            m.step(30)
+            for t, kind, ids, before in m.world.events:
+                kinds[kind] += 1
+                if kind in ("recoil", "reflect"):
+                    assert len(F.seesaw_kept(*before)) == 1
+                    assert (kind == "recoil") == bool(F.recoils(*before))
+    assert kinds == Counter({"recoil": 355, "reflect": 79})
+
+
+def test_the_seesaw_is_an_edge_of_the_links_tetrahedron() -> None:
+    """Holds. The four links' space parts (e_j - (1/4)(1,1,1,1)) are the corners of a regular tetrahedron; a light on one
+    link sits at a corner (null, v = 1). A chronon whose even ticks go to link j and odd ticks to link k moves its day's
+    energy E_even e_j + E_odd e_k: m2 = 2 E_even E_odd (the seesaw's mass, 4 E_even E_odd, in the link form's units);
+    its space part lies on the edge from corner j to corner k, at the corner itself only when one side is empty (light).
+    Its place along the edge is the seesaw's u; the chronons' u = 0, +-1/5, +-1/3, +-1/19 are points in between. The
+    centre, (1,1,1,1), is rest: only a chronon spread over all four corners is at rest in space."""
+    from physics.modem import links as L
+    from physics.tests.modem.test_light import m2
+    corners = [tuple(Fraction(x) - Fraction(1, 4) for x in L.heading(j)) for j in range(4)]
+    d2 = {sum((x - y) ** 2 for x, y in zip(corners[i], corners[k])) for i in range(4) for k in range(i + 1, 4)}
+    assert len(d2) == 1 and all(m2(L.heading(j)) == 0 for j in range(4))
+    for a in ROOTS:
+        ev, od = F.sides(a)
+        for j, k in ((0, 1), (0, 2), (2, 3)):
+            c = [ev * (i == j) + od * (i == k) for i in range(4)]
+            assert m2(c) == 2 * ev * od == Mm.seesaw(a).B ** 2 * Mm.seesaw(a).interval / 2
+            E = sum(c)
+            point = tuple(Fraction(x, E) - Fraction(1, 4) for x in c)        # the space part per unit energy
+            w = Fraction(ev, E)
+            assert point == tuple(w * x + (1 - w) * y for x, y in zip(corners[j], corners[k]))
+            assert 2 * w - 1 == Mm.seesaw(a).u
+    assert m2([1, 1, 1, 1]) == 12
+
+
+def test_a_meeting_is_a_point_in_a_tetrahedron_of_four_corners() -> None:
+    """Holds. Two chronons that meet have four sides: a table of two bodies by two parities, (E_e^a, E_o^a, E_e^b,
+    E_o^b). These four are the corners; divided by the total energy they are barycentric coordinates, a point in a
+    tetrahedron. Everything else is a combination: each one's energy (row sum), momentum (row difference), rest mass
+    (4 x row product); the pair's momentum (column difference) and its mass (4 x column product), which is
+        m_pair^2 = m_a^2 + m_b^2 + 4 (E_e^a E_o^b + E_o^a E_e^b),
+    the cross term the mass of their relative motion (Einstein's box). A recoil keeps both column sums: the point moves
+    on a line, the pair's mass kept in all 18 512 recoils of the sample; the two rest masses together are kept in
+    17 008 and in the rest change by +-16, +-32 or +-96, the cross term taking up exactly the difference: rest mass
+    turning into motion and back."""
+    from collections import Counter
+    own = Counter()
+    n = 0
+    for a in ROOTS[::2]:
+        for b in ROOTS[::2]:
+            if b in (a, -a):
+                continue
+            for _, a2, b2 in F.recoils(a, b):
+                n += 1
+                (ea, oa), (eb, ob) = F.sides(a), F.sides(b)
+                (ea2, oa2), (eb2, ob2) = F.sides(a2), F.sides(b2)
+                assert (ea + eb, oa + ob) == (ea2 + eb2, oa2 + ob2)
+                pair = 4 * (ea + eb) * (oa + ob)
+                assert pair == 4 * ea * oa + 4 * eb * ob + 4 * (ea * ob + oa * eb)
+                assert pair == 4 * (ea2 + eb2) * (oa2 + ob2)
+                own[4 * ea2 * oa2 + 4 * eb2 * ob2 - 4 * ea * oa - 4 * eb * ob] += 1
+    assert n == 18512
+    assert own == Counter({0: 17008, -16: 496, 16: 448, 96: 264, -96: 240, -32: 36, 32: 20})
+
+
+def main() -> int:
+    for k, t in list(globals().items()):
+        if k.startswith("test_"):
+            t()
+            print("ok", k, flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

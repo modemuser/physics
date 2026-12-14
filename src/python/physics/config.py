@@ -111,7 +111,7 @@ def _make_defaults() -> dict[str, Setting]:
         Setting(
             name="world_meeting",
             value="annihilate",
-            meaning="The meeting, the only way back from space-time into the machine (machine.world, run 2416): two chronons alone at one place; 'annihilate' (exact opposites leave together, the plate's light rule, CRY-1824) or 'fuse' (also two whose sum is a root of one wave become one, CRY-973) or 'reflect' (also, when exactly one elastic hand-over exists, the two exchange a root and stay the particles they were: light reflected off a body, machine.reflect, run 2446). (the old world of run 2411, retired 14 Dec, had only 'annihilate')",
+            meaning="The meeting, the only way back from space-time into the machine (machine.world, run 2416): two chronons alone at one place; 'annihilate' (exact opposites leave together, the plate's light rule, CRY-1824) or 'fuse' (also two whose sum is a root of one wave become one, CRY-973) or 'reflect' (also, when exactly one elastic hand-over exists, the two exchange a root and stay the particles they were: light reflected off a body, machine.reflect, run 2446; and opposites radiate as two lights, run 2448) or 'recoil' (opposites radiate; and when exactly one hand-over keeps both sides of the pair's seesaw, energy and momentum, it is applied: a recoil when it moves energy between the two, run 2449). (the old world of run 2411, retired 14 Dec, had only 'annihilate')",
             kind="put in",
             used_by=("machine.world.World",),
         ),

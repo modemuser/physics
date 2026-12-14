@@ -148,7 +148,7 @@ class Places:
                     keep.members += other.members
                     other.merged_into, other.merged_at = keep.id, self.t
                 ev = self.world.meet(MeetFrame(self.t, tuple(self.alive(keep))))
-                if ev is not None and ev.kind in ("reflect", "radiate"):
+                if ev is not None and ev.kind in ("reflect", "recoil", "radiate"):
                     # the two go on as two places at the point where they met (run 2446). A reflection reverses a
                     # light's heading; two opposites radiate as two lights back to back, e_j and P e_j (run 2448)
                     for keep_id, other_id, k in reversed(mine):

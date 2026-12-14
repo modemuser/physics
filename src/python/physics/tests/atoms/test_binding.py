@@ -286,6 +286,67 @@ def test_bohr_is_the_slow_limit_of_the_lens() -> None:
     assert abs((B - bohr) / (mu * alpha ** 4 / 8) - 1) < 1e-4
 
 
+HYDROGEN_LIKE = (("H I", 1, 0), ("D I", 1, 1), ("He II", 2, 2), ("Li III", 3, 4))
+
+
+def lens_levels(spectrum: str, Z: int, N: int) -> list[tuple[str, str, float, float]]:
+    """(configuration, J, NIST level, lens level) in cm^-1 above the ground, for every level of a hydrogen-like
+    spectrum that NIST names by n and l."""
+    import math
+    import re
+    from physics import config
+    from physics.atoms import measured as A
+    from physics.modem import lens
+    from physics.nuclei import measured as NM
+    from physics.particles import measured as M
+    m_e, m_p, m_n = (M.mass(i).value for i in ("S003", "S016", "S017"))
+    nucleus = m_p if N == 0 else Z * m_p + N * m_n - NM.binding(Z, N)
+    mu = m_e * nucleus / (m_e + nucleus) * 1e6                                   # eV
+    per_cm = 1.602176634e-19 / (6.62607015e-34 * 299792458) / 100              # eV -> cm^-1, exact SI
+    za = Z * config.get("alpha_em")
+    ground = 1 / math.cosh(math.atanh(lens.level_speed(1, 0.5, za)))
+    out = []
+    for r in A.nist_levels(spectrum):
+        m = re.fullmatch(r"(\d+)[spdfghik]", r["config"])
+        if not m or not r["J"] or math.isnan(r["level"].x):
+            continue
+        n, j = int(m.group(1)), float(sum(__import__("fractions").Fraction(x) for x in [r["J"]]))
+        lev = mu * (1 / math.cosh(math.atanh(lens.level_speed(n, j, za))) - ground) * per_cm
+        out.append((r["config"], r["J"], r["level"].x, lev))
+    return out
+
+
+def test_every_hydrogen_like_level_is_the_lens_plus_the_lamb_shift() -> None:
+    """Run 2458, part 2. Every level NIST gives for H I, D I, He II and Li III (66, 66, 127, 127 levels named by n, l)
+    against the lens (Dirac's levels through the projection, the nucleus's reduced mass, Z alpha put in). Measured
+    from the ground, every other level lies below the lens by L(nl) - L(1s) (the lens has no Lamb shift, which lifts
+    1s the most): all 382 below; the s levels follow L(1s)(1/n^3 - 1) to half a per cent (n = 2..6); the largest gap
+    L grows with Z as the Lamb shift does: He II 13.2 and Li III 58.7 times H I (Z^4 = 16, 81 softened by the
+    logarithm); H I's L is the 1s Lamb shift found from the ionization energy (8.15 GHz) to a per cent."""
+    import math
+    from physics import config
+    from physics.atoms import measured as A
+    from physics.modem import lens
+    from physics.particles import measured as M
+    gap = {}
+    for spectrum, Z, N in HYDROGEN_LIKE:
+        rows = [r for r in lens_levels(spectrum, Z, N) if r[0] != "1s"]
+        assert len(rows) == {"H I": 66, "D I": 66, "He II": 127, "Li III": 127}[spectrum] - 1
+        res = {(c, J): nist - lev for c, J, nist, lev in rows}
+        assert all(v < 0 for v in res.values()), spectrum
+        L = -min(res.values())
+        gap[spectrum] = L
+        for (c, J), v in res.items():
+            if c.endswith("s") and int(c[:-1]) <= 6:
+                assert abs(v / L - (1 / int(c[:-1]) ** 3 - 1)) < 0.006, (spectrum, c, v / L)
+    assert 13 < gap["He II"] / gap["H I"] < 13.5 and 58 < gap["Li III"] / gap["H I"] < 59.5
+    m_e, m_p = M.mass("S003").value * 1e6, M.mass("S016").value * 1e6
+    mu = m_e * m_p / (m_e + m_p)
+    per_cm = 1.602176634e-19 / (6.62607015e-34 * 299792458) / 100
+    lamb_1s = (lens.seen_binding(mu, math.atanh(config.get("alpha_em"))) - A.ionization_energies(0)[1][1].x) * per_cm
+    assert abs(gap["H I"] / lamb_1s - 1) < 0.01
+
+
 def main() -> int:
     for k, t in list(globals().items()):
         if k.startswith("test_"):

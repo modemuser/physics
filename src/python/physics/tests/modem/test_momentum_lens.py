@@ -68,6 +68,66 @@ def test_CRY_NEW_266_momentum_at_the_lens() -> None:
         assert np.max(np.abs(comp - direct)) < 1e-12
 
 
+def test_CRY_NEW_330_energy_at_the_lens() -> None:
+    """Holds (run 2510). A chronon at its own depth phi = (1/2) ln(E_e/E_o) has E = m cosh phi (m = 2 sqrt(E_e E_o)); an
+    observer at depth y reads it through the screen boost (observer.screen_boost, on E12's (1,1) boost plane) as
+    E' = E cosh y + p sinh y = m cosh(phi + y), the mass kept, and E' - E = (m cosh phi)(cosh y - 1) + p sinh y. All 240
+    roots; at y = 0 the lens is the identity; the lens energy never falls below the mass."""
+    import sympy as sp
+    from physics.modem import lens
+
+    ph, yy, m = sp.symbols("phi y m", real=True)
+    assert sp.simplify((m * sp.cosh(ph) * sp.cosh(yy) + m * sp.sinh(ph) * sp.sinh(yy) - m * sp.cosh(ph + yy)).rewrite(sp.exp)) == 0
+
+    for a in ROOTS:
+        ev, od = F.sides(a)
+        E, p, mass = ev + od, ev - od, 2.0 * math.sqrt(ev * od)
+        phi = 0.5 * math.log(ev / od)
+        assert abs(E - mass * math.cosh(phi)) < 1e-11
+        assert abs(lens.energy_seen(a, 0.0) - E) < 1e-11
+        for y in (0.3, -0.7, 1.1):
+            E_seen, m_seen = lens.energy_seen(a, y), lens.mass_seen(a, y)
+            assert abs(E_seen - mass * math.cosh(phi + y)) < 1e-10
+            assert abs(E_seen - (E * math.cosh(y) + p * math.sinh(y))) < 1e-10
+            assert abs(m_seen - mass) < 1e-10
+            assert E_seen >= mass - 1e-10
+
+
+def test_CRY_NEW_331_distance_at_the_lens() -> None:
+    """Holds (run 2510). The ruler at the observer's depth y: psi = e^y sech y = 1 + tanh y, so psi^2 = (2 omega)^2 of
+    the projection's counts, for all 240 roots at their own depth. A displacement on the screen (a root's move over a
+    window, modem.point of its link move) boosts by the lens as dx' = dx cosh y + dt sinh y, dt' = dt cosh y + dx sinh y
+    in the boost plane, the perpendicular parts kept and the interval dt^2 - |dx|^2 kept: a step on one link (a null
+    one) stays null."""
+    import numpy as np
+    from physics import observer
+    from physics.modem import lens, modem as Mod, momentum as Mm, projection as J
+
+    eta = np.diag([-1.0, 1.0, 1.0, 1.0])
+    for a in ROOTS:
+        ev, od = F.sides(a)
+        y = observer.from_counts(od, ev).y
+        assert abs(float(J.from_counts(od, ev).psi2) - lens.ruler_at_depth(y)) < 1e-12
+        assert abs(lens.ruler_at_depth(y) ** 0.5 - (1.0 + math.tanh(y))) < 1e-12
+
+    t_hat, x_hat = observer.boost_frame()
+    for a in ROOTS:
+        for w in (1, 2, 3, 5, 8, 30):
+            c = Mm.move([a], w)
+            d = Mod.point(tuple(int(x) for x in c))
+            dt, dx = -float(d @ eta @ t_hat), float(d @ eta @ x_hat)
+            perp = d - dt * t_hat - dx * x_hat
+            for y in (0.4, -0.9):
+                d2 = lens.seen_displacement(c, y)
+                dt2, dx2 = -float(d2 @ eta @ t_hat), float(d2 @ eta @ x_hat)
+                assert abs(dx2 - (dx * math.cosh(y) + dt * math.sinh(y))) < 1e-9
+                assert abs(dt2 - (dt * math.cosh(y) + dx * math.sinh(y))) < 1e-9
+                assert np.max(np.abs(d2 - dt2 * t_hat - dx2 * x_hat - perp)) < 1e-9
+                assert abs(float(d2 @ eta @ d2) - float(d @ eta @ d)) < 1e-8
+            if w == 1:
+                assert abs(float(d @ eta @ d)) < 1e-12 and abs(float(lens.seen_displacement(c, 0.4) @ eta @ lens.seen_displacement(c, 0.4))) < 1e-9
+
+
 def main() -> int:
     for k, t in list(globals().items()):
         if k.startswith("test_"):

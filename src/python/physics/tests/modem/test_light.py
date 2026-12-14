@@ -163,6 +163,38 @@ def test_light_runs_back_exactly() -> None:
     assert all(p.energy == [0] * 4 for p in m.places)
 
 
+def test_CRY_NEW_334_light_on_the_waves() -> None:
+    """Holds (run 2510). On the clocks a chronon's velocity is u = f s2/(15 E) with E = b1 + 15 b2 + 10 b3 + 6 b5, where
+    b1 = f^2/30 and 15 b2 = s2^2/30, so u = 2 f s2/(f^2 + s2^2 + 30(10 b3 + 6 b5)) (momentum.wave_velocity, all 240
+    roots). |u| = 1 would need f = +-s2 and the clocks of 3 and 5 dark, so that all the bits fall on one parity: no
+    root does it. The most any root gets is |u| = 1/3 and every root has both sides nonempty, so no chronon is a light
+    on the waves. A light is a chronon with a heading: along a link j it keeps the waves' energy E (the year's energy
+    move is 4 E e_j, time part E) and on the screen its move has |dx| = dt, speed exactly 1, null."""
+    from physics.modem import momentum as Mm
+    best = Fraction(0)
+    for a in ROOTS:
+        f, s2 = tick.day_sum(a), tick.alternating_sum(a)
+        b = Mo.brightness(a)
+        assert b[1] == Fraction(f * f, 30) and 15 * b[2] == Fraction(s2 * s2, 30)
+        E = b[1] + 15 * b[2] + 10 * b[3] + 6 * b[5]
+        u = Mm.wave_velocity(a)
+        assert u == Fraction(2 * f * s2) / (f * f + s2 * s2 + 30 * (10 * b[3] + 6 * b[5]))
+        ev, od = F.sides(a)
+        assert u == Fraction(ev - od, ev + od) and E == ev + od and ev > 0 and od > 0
+        best = max(best, abs(u))
+        assert abs(u) < 1 and not (abs(f) == abs(s2) and b[3] == 0 and b[5] == 0)
+    assert best == Fraction(1, 3)
+    for a in ROOTS:
+        m = Places()
+        p = m.add([a], heading=L.heading(0))
+        m.step(120)
+        e = m.places[p].energy
+        assert e == [4 * energy(a), 0, 0, 0] and sum(e) / 4 == energy(a)
+        assert abs(Mm.screen_speed(e) - 1.0) < 1e-12
+    # the same chronon as a body over the year moves along time only: speed 0 (for the roots with a day sum)
+    assert all(Mm.screen_speed(Mm.move([a], 120)) < 1e-12 for a in ROOTS if tick.day_sum(a) != 0)
+
+
 def main() -> int:
     for k, t in list(globals().items()):
         if k.startswith("test_"):

@@ -107,3 +107,20 @@ def pair_drift(a: e8.Root | tuple, b: e8.Root | tuple, window: int | None = None
     what b moves on each link."""
     w = PERIOD if window is None else window
     return tuple(x - y for x, y in zip(per_link(a, w), per_link(b, w)))
+def clock_moves(root: e8.Root | tuple, window: int, start: int = 0, order: str = L.DEFAULT) -> dict[int, tuple[Fraction, ...]]:
+    """The window's move split by the tick's clocks (run 2510): {d: M_w P_d a} for d = 1 (steady), 2, 3, 5, each on the
+    four links; they add to per_link(root, window, start, order) exactly (the projectors add to the identity)."""
+    from physics.modem import modulation
+    a = [Fraction(x) for x in root]
+    out = {}
+    for d in modulation.CARRIERS:
+        P = modulation.projector(d)
+        piece = [sum((P[i][k] * a[k] for k in range(8)), Fraction(0)) for i in range(8)]
+        out[d] = per_link(tuple(piece), window, start, order)
+    return out
+
+
+def space_part(c) -> tuple[Fraction, ...]:
+    """c - (1/4) sum c on the four links: the move's space part (what the links' common time leaves)."""
+    t = sum((Fraction(x) for x in c), Fraction(0)) / 4
+    return tuple(Fraction(x) - t for x in c)

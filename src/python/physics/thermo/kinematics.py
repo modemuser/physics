@@ -45,3 +45,11 @@ def stream_mass_variance(B: int, alpha: Fraction, omega: Fraction) -> tuple[Frac
     assert a + w == 1
     var_pm = 4 * a * w
     return var_pm, var_pm / int(B)
+
+
+def ruler_variance(B: int, alpha: Fraction, omega: Fraction) -> tuple[Fraction, Fraction]:
+    """The ruler psi = 2 omega read from B ticks, psi_hat = 2 omega_hat (run 2510): (Var(psi_hat), Var(psi_hat)/psi^2) =
+    ((1 - u^2)/B, N/B) exact, N = alpha/omega the clock; the mean is psi (unbiased). Ticks drawn independently."""
+    a, w = Fraction(alpha), Fraction(omega)
+    assert a + w == 1
+    return 4 * a * w / int(B), a / (w * int(B))

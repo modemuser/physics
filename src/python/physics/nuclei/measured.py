@@ -28,3 +28,16 @@ def ground_states() -> dict[tuple[int, int], float]:
                 continue
             out[(Z, N)] = round(float(r['binding']) / 1000, 3) * (Z + N)
     return out
+
+
+@lru_cache(maxsize=None)
+def binding(Z: int, N: int) -> float:
+    """The measured binding of nuclide (Z, N) in MeV, unrounded, for every nuclide the IAEA gives a measured value
+    (the deuteron and the light ones included; ground_states() leaves Z or N below 2 out and rounds)."""
+    with open(os.path.join(DATA, 'iaea_ground_states.csv')) as f_in:
+        for r in csv.DictReader(f_in):
+            if r['z'] == str(Z) and r['n'] == str(N):
+                if not r['binding'].strip() or r['me_systematics'].strip() == 'Y':
+                    break
+                return float(r['binding']) / 1000 * (Z + N)
+    raise KeyError((Z, N))

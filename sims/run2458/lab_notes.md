@@ -27,3 +27,19 @@ So the 13.6 eV is at the lens: the electron's mass read at depth tanh y = alpha.
 Coulomb potential behind Dirac's levels. Left for the hunt: what sets the electron's speed u = alpha relative to the
 proton. Alpha itself is read through the modem, alpha = (1 - u^2)/120 (projection.fine_structure, 1/128 at the hinge
 u = -1/4); with 1/128 the same lens gives 15.586 eV (computed with the package's functions, not asserted).
+
+## Part 2: every hydrogen-like level against NIST (predictions before running)
+
+H I, D I, He II, Li III (registry/data/nist_levels_*.csv), each level n, j against the lens:
+E(nj) - E(1s) = mu (sech y_nj - sech y_1s), tanh y = level_speed(n, j, Z alpha), mu = m_e M/(m_e + M), M the
+nucleus: m_p (PDG) for H, Z m_p + N m_n - B (PDG, IAEA binding, new accessor nuclei.measured.binding) for D, He-4,
+Li-7. Prediction: NIST - lens = L(1s) - L(nl) > 0 for every level (the lens has no Lamb shift), at most the ground's
+Lamb shift (H: 8.17 GHz = 0.27 cm^-1), growing about as Z^4 (He II about 13 times H's).
+
+Results, part 2 (test_every_hydrogen_like_level_is_the_lens_plus_the_lamb_shift; nuclei.measured.binding added):
+- Slip: my sign was wrong. Measured from the ground, NIST lies BELOW the lens by L(nl) - L(1s) (the Lamb shift lifts
+  1s the most). And my first filter compared J with '1s', so the ground stayed in; fixed.
+- All 382 non-ground levels of H I (65), D I (65), He II (126), Li III (126) lie below the lens; the s levels follow
+  L(1s)(1/n^3 - 1) to half a per cent for n = 2..6; the largest gap is 0.2724 cm^-1 for H (the 1s Lamb shift found
+  from the ionization energy, to a per cent), 0.2732 D, 3.597 He II (13.2 x H), 15.98 Li III (58.7 x H): Z^4
+  softened by the logarithm, as Lamb's shift grows.

@@ -209,11 +209,12 @@ def test_the_screenings_weights_and_the_leptons_places() -> None:
     import math
     from fractions import Fraction
     from physics.modem import screening as S
-    from physics.particles import measured as M
-    m_e, m_mu, m_tau = (M.mass(i).value for i in ("S003", "S004", "S035"))
+    from physics.particles import pdg_views
     assert set(S.charges_squared_per_family().values()) == {Fraction(16, 3)}
     L = S.lepton_places(2 / 9)
-    assert abs(L[1] - math.log(m_mu / m_e)) < 2e-4 and abs(L[2] - L[1] - math.log(m_tau / m_mu)) < 2e-4
+    mu_e, tau_mu = pdg_views.row("muon_electron_ratio"), pdg_views.row("tau_muon_ratio")    # the PDG comparisons
+    assert abs(L[1] - math.log(mu_e.predicted)) < 1e-12 and abs(L[2] - L[1] - math.log(tau_mu.predicted)) < 1e-12
+    assert mu_e.within and tau_mu.within
 
 
 def test_the_hadrons_screening_read_backwards() -> None:

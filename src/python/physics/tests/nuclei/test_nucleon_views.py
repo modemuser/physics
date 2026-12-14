@@ -90,11 +90,12 @@ def test_CRY_NEW_293_nucleon_newtonian() -> None:
 def test_owed_nucleon_mass_and_splitting_vs_pdg() -> None:
     """Owed (CRY-NEW-294): bare holon gives m_n - m_p = 0 (both m = 6 sqrt 6) and m_p / m_e_L = 1 (both E = 15),
     whereas PDG (particles.measured) gives m_n - m_p > 0 and m_p / m_e > 1800."""
+    from physics.particles import pdg_views
     rel = NV.nucleon_relativistic_vs_pdg()
     assert rel["holon_mn_minus_mp"] == 0.0
     assert rel["holon_mp_over_meL"] == Fraction(1)
-    assert rel["pdg_mn_minus_mp_mev"] > 1.0
-    assert rel["pdg_mp_over_me"] > 1800.0
+    split, ratio = pdg_views.row("neutron_proton_bare"), pdg_views.row("proton_electron_bare")    # against the PDG
+    assert split.off and ratio.off and split.measured > 1.0 and ratio.measured > 1800.0
 
 
 def main() -> int:

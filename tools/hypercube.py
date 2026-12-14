@@ -1,11 +1,11 @@
-"""Draw the cube of physics as a hypercube (tesseract) over the four links, into sheets/hypercube.html.
+"""Draw the cube of physics as a hypercube (tesseract) over the four axes, into sheets/hypercube.html.
 
     cd src/python && PYTHONPATH=. python ../../tools/hypercube.py
 
 One self-contained page (inline script and style, no network). Every coordinate comes from the package:
-  * corners (+-1, +-1, +-1, +-1): the two classes of half links of triality, doubled (si.shortest_classes);
-  * links, doubled, at +-2 e_i (si.shortest_classes, class "links"): with the corners the 24 vertices of a 24-cell,
-    the apexes of the caps over the tesseract's eight cubic cells (the links themselves, length one, are the cells'
+  * corners (+-1, +-1, +-1, +-1): the corners (+-1/2)^4, doubled, two classes of triality (si.shortest_classes);
+  * axes, doubled, at +-2 e_i (si.shortest_classes, class "axes"): with the corners the 24 vertices of a 24-cell,
+    the apexes of the caps over the tesseract's eight cubic cells (the axes themselves, length one, are the cells'
     centres);
   * roots +-e_i +- e_j, the tesseract's square faces (si.lattice_roots), named by their product of constants;
   * laws (cube.LAWS) at the vector of their group, lifted from (L, M, Theta) to (T, L, M, Theta) with T = 0 (below);
@@ -13,7 +13,7 @@ One self-contained page (inline script and style, no network). Every coordinate 
 
 The lift of a law: a group hbar^a G^b k_B^d of the cube (c = 1) is taken with the power of c that makes each constant
 a root (si.C_POWER: hbar / c, G / c^2, k_B / c^2), so with c^(-a - 2b - 2d). The three roots have no T, so the
-group lands in the hyperplane T = 0, at (0, cube.over_links(group)). The group is taken primitive with its first
+group lands in the hyperplane T = 0, at (0, cube.over_axes(group)). The group is taken primitive with its first
 nonzero exponent positive (as cube.positive_roots_filled), so a law and its inverse share a place.
 """
 from __future__ import annotations
@@ -30,7 +30,7 @@ sys.path.insert(0, str(ROOT / "src" / "python"))
 from physics import cheatsheet, cube, si      # noqa: E402
 
 OUT = ROOT / "sheets" / "hypercube.html"
-LINK_SYMBOL = {"T": "T", "L": "L", "M": "M", "Theta": "Θ"}
+AXIS_SYMBOL = {"T": "T", "L": "L", "M": "M", "Theta": "Θ"}
 CONST_SYMBOL = {"hbar": "ħ", "G": "G", "k_B": "k_B", "c": "c"}
 LAW_DISPLAY = {"Schroedinger": "Schrödinger", "Ampere": "Ampère", "alpha_G": "α_G"}
 SUP = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
@@ -50,7 +50,7 @@ def _ratio(num: list[str], den: list[str]) -> str:
 
 
 def exponents(v) -> dict[str, Fraction]:
-    """a vector over the links as a product of powers of hbar, G, k_B, c (as si.to_standard, for any vector)"""
+    """a vector over the axes as a product of powers of hbar, G, k_B, c (as si.to_standard, for any vector)"""
     inv = si._inverse(si._rows())
     v = [Fraction(x) for x in v]
     coeffs = {n: sum(v[j] * inv[j][i] for j in range(4)) for i, n in enumerate(si.CONSTANTS)}
@@ -74,9 +74,9 @@ def monomial(v) -> str:
 
 
 def units(v) -> str:
-    """the vector read as a unit over the links (T, L, M, Theta)"""
-    num = [_pow(LINK_SYMBOL[n], int(x)) for n, x in zip(si.LINKS, v) if x > 0]
-    den = [_pow(LINK_SYMBOL[n], -int(x)) for n, x in zip(si.LINKS, v) if x < 0]
+    """the vector read as a unit over the axes (T, L, M, Theta)"""
+    num = [_pow(AXIS_SYMBOL[n], int(x)) for n, x in zip(si.AXES, v) if x > 0]
+    den = [_pow(AXIS_SYMBOL[n], -int(x)) for n, x in zip(si.AXES, v) if x < 0]
     return _ratio(num, den)
 
 
@@ -92,7 +92,7 @@ def law_place(name: str) -> list[tuple[int, int, int, int]]:
         p = cube.primitive(e)
         p = p if next(x for x in p if x) > 0 else tuple(-x for x in p)
         assert sum(x * si.root(n)[0] for x, n in zip(p, cube.AXES)) == 0      # the c-powers leave no time
-        out.append((0,) + tuple(cube.over_links(p)))
+        out.append((0,) + tuple(cube.over_axes(p)))
     return out
 
 
@@ -110,17 +110,17 @@ def data() -> dict:
         index[(kind, v)] = p["id"]
         return p
 
-    for cls, kind in (("even halves", "corner-even"), ("odd halves", "corner-odd")):
+    for cls, kind in (("even corners", "corner-even"), ("odd corners", "corner-odd")):
         for h in sorted(classes[cls], reverse=True):
-            add([2 * x for x in h], kind, names=[f"half link of triality, doubled ({cls.split()[0]} class)"])
-    for e in sorted(classes["links"], reverse=True):
+            add([2 * x for x in h], kind, names=[f"corner (+-1/2)^4, doubled ({cls.split()[0]} class of triality)"])
+    for e in sorted(classes["axes"], reverse=True):
         v = _ints([2 * x for x in e])
         i = next(k for k, x in enumerate(v) if x)
-        sym = LINK_SYMBOL[si.LINKS[i]]
+        sym = AXIS_SYMBOL[si.AXES[i]]
         sign = "+" if v[i] > 0 else "−"
         planck = monomial([Fraction(x, 2) for x in v])
-        add(v, "link", label=sign + sym,
-            names=[f"link {sign}{sym}, doubled; the link itself, {sign}{sym} = {planck}, is the centre of the cubic cell "
+        add(v, "axis", label=sign + sym,
+            names=[f"axis {sign}{sym}, doubled; the axis itself, {sign}{sym} = {planck}, is the centre of the cubic cell "
                    f"at {sign}e_{sym}"])
     constants = {}
     for n in si.CONSTANTS:
@@ -138,7 +138,7 @@ def data() -> dict:
 
     between = []
     for law in cube.LAWS:
-        place = cube.place_on_links(law)
+        place = cube.place_on_axes(law)
         for v in law_place(law):
             if place == "neither" or sorted(abs(x) for x in v) not in ([0, 0, 1, 1], [0, 0, 0, 2]):
                 key = ("between", v)
@@ -146,11 +146,11 @@ def data() -> dict:
                     points[index[key]]["laws"].append(law)
                 else:
                     add(v, "between", laws=[law],
-                        names=["corner law on no root and no doubled link" if cube.is_corner_law(law)
+                        names=["corner law on no root and no doubled axis" if cube.is_corner_law(law)
                                else "in-between law: a group with an exponent beyond 1"])
                 between.append(law)
                 continue
-            kind = "root" if sorted(abs(x) for x in v) == [0, 0, 1, 1] else "link"
+            kind = "root" if sorted(abs(x) for x in v) == [0, 0, 1, 1] else "axis"
             pid = index[(kind, v)]
             if law not in points[pid]["laws"]:
                 points[pid]["laws"].append(law)
@@ -167,27 +167,27 @@ def data() -> dict:
     corners = [p["id"] for p in points if p["kind"].startswith("corner")]
     edges = [[a, b] for i, a in enumerate(corners) for b in corners[i + 1:]
              if sum(x != y for x, y in zip(points[a]["v"], points[b]["v"])) == 1]
-    caps = [[index[("link", tuple(p["v"]))], c] for p in points if p["kind"] == "link"
+    caps = [[index[("axis", tuple(p["v"]))], c] for p in points if p["kind"] == "axis"
             for c in corners if sum(x * y for x, y in zip(points[c]["v"], p["v"])) == 2]
 
     for key, (word, _tex) in cheatsheet.CUBE_CORNERS.items():
         switched = set(key.split()) - {"c"}
         s = tuple(int(a in switched) for a in cube.AXES)
-        v = (0,) + tuple(cube.over_links(s))
+        v = (0,) + tuple(cube.over_axes(s))
         label = " ".join(CONST_SYMBOL[a] for a in cube.AXES if a in switched) or "c = 1"
         add(v, "switch", label=label, key=key, word=word, s=list(s),
-            names=[f"corner of the cube of switches: {word}", "the image of the switches under cube.over_links"])
+            names=[f"corner of the cube of switches: {word}", "the image of the switches under cube.over_axes"])
     sw = [p for p in points if p["kind"] == "switch"]
     switch_edges = [[a["id"], b["id"]] for i, a in enumerate(sw) for b in sw[i + 1:]
                     if sum(x != y for x, y in zip(a["s"], b["s"])) == 1]
 
     equations = [f"{monomial(si.root(n))} = {units(si.root(n))}" for n in si.CONSTANTS]
-    planck = [f"{LINK_SYMBOL[n]} = {monomial([int(n == m) for m in si.LINKS])}" for n in si.LINKS]
-    return {"axes": [LINK_SYMBOL[n] for n in si.LINKS], "points": points, "edges": edges, "caps": caps,
+    planck = [f"{AXIS_SYMBOL[n]} = {monomial([int(n == m) for m in si.AXES])}" for n in si.AXES]
+    return {"axes": [AXIS_SYMBOL[n] for n in si.AXES], "points": points, "edges": edges, "caps": caps,
             "switch_edges": switch_edges, "equations": equations, "planck": planck,
             "law_display": LAW_DISPLAY, "between": between,
             "counts": {k: sum(p["kind"] == k for p in points) for k in
-                       ("corner-even", "corner-odd", "link", "root", "mid", "between", "switch")}}
+                       ("corner-even", "corner-odd", "axis", "root", "mid", "between", "switch")}}
 
 
 def render(d: dict) -> str:
@@ -213,13 +213,13 @@ TEMPLATE = r"""<!DOCTYPE html>
 <style>
 :root {
   --bg: #fbfbf9; --fg: #222; --muted: #777; --faint: #c8c8c4; --panel: #f1f1ed; --edge: #8a8a86;
-  --even: #2f6fb0; --odd: #c7672a; --link: #2e8b57; --root: #6b4fa0; --law: #444; --between: #9a9a9a;
+  --even: #2f6fb0; --odd: #c7672a; --axis: #2e8b57; --root: #6b4fa0; --law: #444; --between: #9a9a9a;
   --alpha: #c0392b; --switch: #b08a1e; --mid: #b9b9b4; --cap: #d8d4c8;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #17181a; --fg: #e4e4e0; --muted: #9a9a96; --faint: #444; --panel: #222326; --edge: #8c8c88;
-    --even: #6fa8e0; --odd: #e8935a; --link: #5cc488; --root: #b29be0; --law: #d6d6d2; --between: #8a8a8a;
+    --even: #6fa8e0; --odd: #e8935a; --axis: #5cc488; --root: #b29be0; --law: #d6d6d2; --between: #8a8a8a;
     --alpha: #ff7b6b; --switch: #e0bd4f; --mid: #555; --cap: #3d3b35;
   }
 }
@@ -267,26 +267,28 @@ button { font: inherit; background: var(--bg); color: var(--fg); border: 1px sol
 </fieldset>
 </aside>
 <div class="cap">
-<p>The four links are time T, length L, mass M and temperature Θ, each of length one. The constants, each with the power of
+<p>The four axes are time T, length L, mass M and temperature Θ, each of length one, the centres of the
+tesseract [−1, 1]<sup>4</sup>'s eight cubic cells. The constants, each with the power of
 c that makes it so, are roots ±e<sub>i</sub> ± e<sub>j</sub> of D<sub>4</sub> over them:</p>
 <p class="eq">%%EQUATIONS%%</p>
 <p>They sit at the centres of the 24 square faces of the tesseract [−1, 1]<sup>4</sup>. Its 16 corners
-(±1, ±1, ±1, ±1) are the half links of triality, doubled: two classes of eight, an even and an odd number of minus signs.
-The links, doubled, sit at ±2e<sub>i</sub>, the apexes of caps over the eight cubic cells; with the 16 corners they are
-the 24 vertices of a 24-cell, whose 24 octahedral cells are centred on the roots. Triality carries the links to the even
-corners, the even to the odd, the odd back to the links.</p>
+(±1, ±1, ±1, ±1) are twice the corners (±½)<sup>4</sup> of D<sub>4</sub>'s dual: two classes of eight, an even and an
+odd number of minus signs.
+The axes, doubled, sit at ±2e<sub>i</sub>, the apexes of caps over the eight cubic cells; with the 16 corners they are
+the 24 vertices of a 24-cell, whose 24 octahedral cells are centred on the roots. Triality carries the axes to the even
+corners, the even to the odd, the odd back to the axes.</p>
 <p>A law sits at the vector of its dimensionless group. A group ħ<sup>a</sup> G<sup>b</sup> k<sub>B</sub><sup>d</sup> of the
 three-dimensional cube (c = 1) is taken here with the power of c that makes each constant a root, c<sup>−a−2b−2d</sup>;
 the three roots have no T, so every law lands in the hyperplane T = 0, at the cube's own place over (L, M, Θ). The group
 is taken primitive with its first exponent positive, so a law and its inverse share a place. Squared Planck groups
-(Planck length and mass, COW, α<sub>G</sub>, Chandrasekhar) sit on doubled links; the in-between laws (Stefan–Boltzmann,
+(Planck length and mass, COW, α<sub>G</sub>, Chandrasekhar) sit on doubled axes; the in-between laws (Stefan–Boltzmann,
 Hawking's luminosity and lifetime, the thermal wavelength) and Jeans sit off the lattice, grey, at their own coordinates.
 Coulomb, Ampère and von Klitzing sit on ħ's root with α in between: e²/(4π ε<sub>0</sub>) = α ħ c.</p>
 <p>The standard view looks along T, with all six angles at zero: the hyperplane T = 0 is then the cube of the switches
 ħ, G, k<sub>B</sub> with c = 1, drawn as the image of {0, 1}<sup>3</sup> (a parallelepiped: k<sub>B</sub> is not at right
-angles to ħ and G). The links rotated into the standard view, written over the constants, are the Planck units:</p>
+angles to ħ and G). The axes rotated into the standard view, written over the constants, are the Planck units:</p>
 <p class="eq">%%PLANCK%%</p>
-<p class="muted">Generated from the package (links, cube, cheatsheet); every coordinate is exact.</p>
+<p class="muted">Generated from the package (units, cube, cheatsheet); every coordinate is exact.</p>
 </div>
 </main>
 <script type="application/json" id="data">%%DATA%%</script>
@@ -299,7 +301,7 @@ const ang = [0, 0, 0, 0, 0, 0];
 const SPEED = { 0: 0.11, 5: 0.07 };
 const LAYERS = [
   ["corner-even", "corners, even class", true, "--even"], ["corner-odd", "corners, odd class", true, "--odd"],
-  ["link", "links (doubled)", true, "--link"], ["root", "constants on the roots", true, "--root"],
+  ["axis", "axes (doubled)", true, "--axis"], ["root", "constants on the roots", true, "--root"],
   ["laws", "laws", true, "--law"], ["between", "in-between laws", true, "--between"],
   ["mid", "edge midpoints", false, "--mid"], ["caps", "24-cell caps", false, "--cap"],
   ["switch", "cube of switches", false, "--switch"], ["edges", "tesseract edges", true, "--edge"]];
@@ -331,7 +333,7 @@ function buildControls() {
   k.innerHTML = [
     ["--even", `${c["corner-even"]} corners (±1,±1,±1,±1), even number of minus signs`],
     ["--odd", `${c["corner-odd"]} corners, odd number of minus signs`],
-    ["--link", `${c.link} links, doubled, at ±2e<sub>i</sub>`],
+    ["--axis", `${c.axis} axes, doubled, at ±2e<sub>i</sub>`],
     ["--root", `${c.root} roots ±e<sub>i</sub>±e<sub>j</sub>: the square faces; the constants labelled`],
     ["--law", "a ring: laws sit there (names beside)"],
     ["--alpha", "α: charge on ħ's root"],
@@ -394,7 +396,7 @@ function text(t, x, y) {                                       // "k_B" drawn wi
 }
 function visible(p) {
   if (p.kind === "root") return on.root || (on.laws && p.laws.length > 0);
-  if (p.kind === "link") return on.link || (on.laws && p.laws.length > 0);
+  if (p.kind === "axis") return on.axis || (on.laws && p.laws.length > 0);
   return !!on[p.kind];
 }
 let scr = [];
@@ -413,13 +415,13 @@ function draw() {
   if (on.edges) D.edges.forEach(([a, b]) => line(a, b, css("--edge"), 1.2, 0.75));
   if (on.switch) D.switch_edges.forEach(([a, b]) => line(a, b, css("--switch"), 1.6, 0.9));
   const order = P.map((p, i) => i).filter(i => visible(P[i])).sort((a, b) => scr[a].z - scr[b].z);
-  const colour = { "corner-even": "--even", "corner-odd": "--odd", link: "--link", root: "--root", mid: "--mid",
+  const colour = { "corner-even": "--even", "corner-odd": "--odd", axis: "--axis", root: "--root", mid: "--mid",
                    between: "--between", switch: "--switch" };
   ctx.textBaseline = "middle";
   for (const i of order) {
     const p = P[i], s = scr[i];
-    const r = { "corner-even": 4.5, "corner-odd": 4.5, link: 5, root: 3.6, mid: 2, between: 2.6, switch: 3.2 }[p.kind] * Math.sqrt(s.f);
-    const showDot = p.kind === "root" ? on.root : p.kind === "link" ? on.link : true;
+    const r = { "corner-even": 4.5, "corner-odd": 4.5, axis: 5, root: 3.6, mid: 2, between: 2.6, switch: 3.2 }[p.kind] * Math.sqrt(s.f);
+    const showDot = p.kind === "root" ? on.root : p.kind === "axis" ? on.axis : true;
     if (showDot) {
       ctx.fillStyle = css(colour[p.kind]);
       ctx.globalAlpha = p.kind === "mid" ? 0.8 : 1;
@@ -431,7 +433,7 @@ function draw() {
     }
     ctx.font = "12px system-ui, sans-serif";
     let dy = 0;
-    if (p.label && ((p.kind === "root" && on.root) || (p.kind === "link" && on.link) || p.kind === "switch")) {
+    if (p.label && ((p.kind === "root" && on.root) || (p.kind === "axis" && on.axis) || p.kind === "switch")) {
       ctx.fillStyle = css(colour[p.kind]);
       ctx.font = p.kind === "switch" ? "bold 12px system-ui, sans-serif" : "12px system-ui, sans-serif";
       text(p.label, s.x + r + 4, s.y + (p.kind === "switch" ? 12 : 0)); dy = 13;

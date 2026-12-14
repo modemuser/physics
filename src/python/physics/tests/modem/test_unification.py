@@ -2,10 +2,9 @@
 from __future__ import annotations
 
 import itertools
-import math
 from fractions import Fraction
 
-from physics import codata, si, particles
+from physics import si, particles
 from physics.modem import unification as U
 from physics.particles import measured as M
 
@@ -79,16 +78,12 @@ def test_owed_the_proton_outlives_the_measured_limit() -> None:
     """OWED (H-140): tau ~ M_X^4/(alpha_X^2 m_p^5) with the X roots at the alpha_1 = alpha_2 meeting: about 7e22 years,
     below the PDG's mode-independent limit (S016T, > 9e29 years) by about seven orders. The X roots there are
     excluded; at the alpha_2 = alpha_3 meeting (about 1.6e16 GeV) the estimate clears it."""
-    limit = M.value("S016T")
-    assert limit.is_limit and limit.unit == "years"
-    m_z, m_p = (si.convert(M.mass(i).value, "MeV", "GeV") for i in ("S044", "S016"))
-    hbar = si.convert(codata.value("reduced Planck constant in eV s")[0], "eV", "GeV")    # GeV s
-    m12 = U.meeting(1, 2)
-    tau = U.proton_lifetime_years(U.mass_at(m12, m_z), m12.inverse_coupling, m_p, hbar)
-    assert 1e22 < tau < 1e24, tau
-    assert 6 < math.log10(limit.value / tau) < 8, limit.value / tau
-    m23 = U.meeting(2, 3)
-    assert U.proton_lifetime_years(U.mass_at(m23, m_z), m23.inverse_coupling, m_p, hbar) > limit.value
+    from physics.particles import pdg_views
+    x12, x23 = pdg_views.row("proton_lifetime_x12"), pdg_views.row("proton_lifetime_x23")    # against S016T
+    assert x12.is_limit and x12.unit == "years" and x12.pdg == ("S016T",)
+    assert 1e22 < x12.predicted < 1e24, x12.predicted
+    assert x12.off and x12.pinned, x12.miss                  # 6 < log10(limit/tau) < 8, pinned in the row
+    assert x23.within and x23.status == "within limit"
 
 
 def main() -> int:

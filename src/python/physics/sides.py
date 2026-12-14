@@ -24,10 +24,11 @@ import os
 SIDES: dict[str, str] = {
     "physics.e8": "math",
     "physics.alphabet": "math",
-    "physics.units": "math",                         # the four links, the constants as roots, exact definitions                      # the four durations and the shares: whole numbers and fractions
+    "physics.units": "math",                         # the four axes, the constants as roots, exact definitions                       # the four durations and the shares: whole numbers and fractions
     "physics.machine": "machine",
     "physics.particles": "machine",
     "physics.particles.masses": "application",       # masses are read through the modem (modem.modulation)
+    "physics.particles.pdg_views": "application",     # the PDG comparisons read the modem, the observer and the nucleons
     "physics.modem": "modem",
     "physics.stack": "modem",                        # E9's stack of frames is the modem's level
     "physics.spacetime": "space-time",

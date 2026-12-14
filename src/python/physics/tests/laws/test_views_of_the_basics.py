@@ -18,7 +18,7 @@ import numpy as np
 from physics import codata
 from physics.alphabet import ALEPH, BETH, DALETH, GIMEL, alpha_omega_from_u, clock, inv_T, interval, psi, shares, u_from_shares
 from physics.modem import tick_laws
-from physics.particles import measured as pdg
+from physics.particles import pdg_views as pdg
 from physics.spacetime import gravity, measured as cosmic
 from physics.thermo import information
 
@@ -447,8 +447,9 @@ def test_alpha_W_in_einstein_is_fermis_constant_over_the_w_mass():
     """Tree level, hbar = c = 1: G_F = pi alpha_W/(sqrt2 m_W^2) (a contact interaction of Lorentz-scalar four-fermion form);
     G_F from CODATA, m_W from the PDG, in GeV; the machine's 1/day gives G_F within 3 per cent."""
     GF = cv("Fermi coupling constant")
-    mW = pdg.value("S043M").value
-    assert abs(math.pi * float(tick_laws.weak_coupling()) / (math.sqrt(2) * mW ** 2) / GF - 1) < 0.03
+    w = pdg.row("w_mass_from_fermi")            # m_W = sqrt(pi alpha_W/(sqrt2 G_F)) against the PDG (pdg_views)
+    assert w.within and w.unit == "GeV"
+    mW = w.measured
     assert abs(math.pi * ALPHA_EM / cv("weak mixing angle") / (math.sqrt(2) * mW ** 2) / GF - 1) < 0.05
 
 

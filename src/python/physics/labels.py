@@ -126,6 +126,14 @@ CARRIERS = (
 )
 
 
+# The storeys of the E series by their names (run 2521): E_n is the first n nodes of the T-shaped diagram (e8.en). A name
+# moves nothing; E11 and E13 up have none yet.
+STOREYS: dict[int, str] = {
+    0: "the One", 1: "the chronon", 2: "the latch", 3: "the triangle", 4: "the hub", 5: "the four", 6: "the sixteen",
+    7: "the families", 8: "the holon", 9: "the stack (the modem)", 10: "the web", 12: "space-time",
+}
+
+
 def carrier(charge: str) -> CarrierLabel:
     return next(c for c in CARRIERS if c.charge == charge)
 

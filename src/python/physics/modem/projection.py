@@ -49,6 +49,19 @@ def phi_of_u(u: float) -> float:
     return math.atanh(u)
 
 
+def theta_exact(u: Fraction):
+    """theta = asin u, exact (sympy): pi enters here, light (u = 1) at pi/2 (run 2521)."""
+    import sympy as sp
+    return sp.asin(sp.Rational(Fraction(u).numerator, Fraction(u).denominator))
+
+
+def phi_exact(u: Fraction):
+    """phi = atanh u = (1/2) ln((1 + u)/(1 - u)), exact (sympy), |u| < 1: a logarithm of a fraction (run 2521)."""
+    import sympy as sp
+    q = sp.Rational(Fraction(u).numerator, Fraction(u).denominator)
+    return sp.log((1 + q) / (1 - q)) / 2
+
+
 def clock(u: Fraction) -> Fraction:
     """N = alpha/omega = (1-u)/(1+u)."""
     return (1 - Fraction(u)) / (1 + Fraction(u))

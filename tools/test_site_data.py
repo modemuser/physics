@@ -124,14 +124,22 @@ def check_pdg_open_history(site_dir: str) -> None:
             cited_in_spine.update(p.get("records") or [])
     assert op["established_total"] == len(est)
     assert op["open_debts_count"] > 0
+    crystal_ids = {
+        json.loads(line)["id"]
+        for line in open(os.path.join(ROOT, "registry", "results", "crystal.jsonl"), encoding="utf-8")
+        if line.strip()
+    }
     allowed_states = {"hollow", "undecided", "not_evaded", "broken"}
+    seen_debt_ids: set[str] = set()
     for sec in op["sections"]:
         assert "open_other" not in sec
         for d in sec["open_debts"]:
             assert d["kind"] == "debt", d
-            assert d["id"].startswith("CRY-") or d["id"] in cited_in_spine, d
+            assert d["id"] in crystal_ids or d["id"] in cited_in_spine, d
+            seen_debt_ids.add(d["id"])
         for e in sec["established_unreached"]:
             assert e["state"] in allowed_states, e
+    assert "CRY-025" not in seen_debt_ids
     status_html = open(os.path.join(site_dir, "status", "index.html"), encoding="utf-8").read()
     open_json_raw = open(os.path.join(site_dir, "status", "open.json"), encoding="utf-8").read()
     bad_words_re = re.compile(r"\btower\b|\bNOR\b|\bgate\b|ones and noughts", re.I)

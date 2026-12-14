@@ -286,7 +286,9 @@ def build_pdg_data(root: str) -> dict:
 
 def build_open_problems_data(root: str) -> dict:
     latest: dict[str, dict] = {}
+    source_file: dict[str, str] = {}
     for fp in sorted(glob.glob(os.path.join(root, "registry", "results", "*.jsonl"))):
+        bn = os.path.basename(fp)
         with open(fp, encoding="utf-8") as f:
             for line in f:
                 if not line.strip():
@@ -296,6 +298,7 @@ def build_open_problems_data(root: str) -> dict:
                 except ValueError:
                     continue
                 latest[r["id"]] = r
+                source_file[r["id"]] = bn
 
     headlines = json.load(open(os.path.join(root, "registry", "headlines.json"), encoding="utf-8"))
     est = json.load(open(os.path.join(root, "registry", "established.json"), encoding="utf-8"))
@@ -321,13 +324,19 @@ def build_open_problems_data(root: str) -> dict:
     for rid, r in sorted(latest.items()):
         if r.get("status") != "open" or r.get("kind") != "debt":
             continue
-        if not (rid.startswith("CRY-") or rid in cited_in_spine):
+        is_new_map = source_file.get(rid) == "crystal.jsonl"
+        if not (is_new_map or rid in cited_in_spine):
             continue
         sec = r.get("section")
         if not sec or sec == "none" or sec not in hl_by_key:
             sec = "no-section"
         open_debts_count += 1
-        sec_open_debts[sec].append({"id": rid, "kind": "debt", "title": r.get("title") or ""})
+        sec_open_debts[sec].append({
+            "id": rid,
+            "kind": "debt",
+            "title": r.get("title") or "",
+            "new_map": is_new_map,
+        })
 
     est_by_state = collections.Counter()
     est_unreached_count = 0

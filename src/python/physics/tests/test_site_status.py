@@ -82,13 +82,21 @@ def test_pdg_and_open_problems_match_registry() -> None:
         for p in parts:
             p_recs = cast(list[str], p.get("records") or [])
             cited.update(p_recs)
+    crystal_ids = {
+        json.loads(line)["id"]
+        for line in (ROOT / "registry" / "results" / "crystal.jsonl").read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    }
     allowed = {"hollow", "undecided", "not_evaded", "broken"}
     bad_re = re.compile(r"\btower\b|\bNOR\b|\bgate\b|ones and noughts", re.I)
+    seen_debt_ids: set[str] = set()
     for sec in op["sections"]:
         for d in sec["open_debts"]:
             assert d["kind"] == "debt"
-            assert d["id"].startswith("CRY-") or d["id"] in cited
+            assert d["id"] in crystal_ids or d["id"] in cited
             assert not bad_re.search(d["title"]), d
+            seen_debt_ids.add(d["id"])
         for e in sec["established_unreached"]:
             assert e["state"] in allowed
             assert not bad_re.search(e["name"]), e
+    assert "CRY-025" not in seen_debt_ids

@@ -37,7 +37,7 @@ ROW_GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("where and when", ("time", "distance", "velocity")),
     ("how much", ("energy", "momentum", "mass")),
     ("what couples", ("charge", "gravity")),
-    ("counting ways", ("entropy", "temperature")),
+    ("counting ways", ("information", "entropy", "temperature")),
 )
 
 ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
@@ -173,6 +173,18 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
         "statistical": (r"$S=A/4$ from $dM=T_H\,dS$ with Hawking\'s $T_H=1/8\pi M$ put in",
                         T + "spacetime/test_gravity.py::test_CRY_NEW_274_gravity_statistical_horizon"),
         "newton": (r"$M/\rho^2$; weight $=$ inertia", T + "laws/test_laws.py::test_CRY_160_weight_equals_inertia"),
+    },
+    "information": {
+        "holon": (r"one bit a tick; eight ticks tell all 240 roots apart: a chronon is 8 bits", T + "test_universe.py::test_a_chronon_is_known_from_eight_ticks_of_its_bits"),
+        "holons": None,
+        "waves": None,
+        "projection": None,
+        "screen": None,
+        "lens": None,
+        "einstein": None,
+        "quantum": None,
+        "statistical": (r"Shannon $H=-\sum p\log_2 p$; first law $dE=\varepsilon\,dH$", T + "thermo/test_information.py::test_CRY_NEW_16_shannon_and_jaynes_maxent"),
+        "newton": None,
     },
     "entropy": {
         "holon": (r"$W=\binom{B}{Q}$ ways to place $Q$ bits in $B$ ticks", T + "test_paper.py::test_dictionary_redshift_velocity_heat_walk_bell"),
@@ -328,7 +340,7 @@ CONSTANTS: dict[str, dict] = {
         "statistical": None, "newton": None,
     },
     r"$k_B$": {
-        "ties": ("entropy", "temperature", "energy"),
+        "ties": ("information", "entropy", "temperature", "energy"),
         "holon": (r"$1/T=\ln(E_o/E_e)$: $k_B=1$", T + "thermo/test_temperature.py::test_CRY_NEW_260_temperature_in_the_holon_and_waves"),
         "holons": None, "waves": None, "projection": None, "screen": None, "lens": None, "einstein": None, "quantum": None,
         "statistical": (r"heat $dE=\varepsilon\,dH$", F + "thermo.information.first_law"),

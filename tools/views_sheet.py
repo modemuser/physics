@@ -1,9 +1,9 @@
-"""Build the views sheet (the cube of physics unwrapped, every axis in the modem's u) into sheets/views.pdf.
+"""Build the views sheet (Okun's cube with heat, 16 cells, every axis in the modem's u) into sheets/views.pdf.
 
     python3 tools/views_sheet.py
 
-Writes sheets/views.tex from physics.views_sheet.render() and compiles it with tectonic. Prints the corners that hold
-laws, the named theories and the in-between laws.
+Writes sheets/views.tex from physics.views_sheet.render() and compiles it with tectonic. Prints every cell (its names, its
+laws, or the literature's theory where no law of cube.LAWS stands) and the in-between laws.
 """
 from __future__ import annotations
 
@@ -26,10 +26,12 @@ def main() -> int:
         print(r.stdout[-3000:], r.stderr[-3000:])
         return r.returncode
     cs = V.corners()
-    print(f"{len(cs)} corners, {sum(bool(c.laws) for c in cs)} with laws, {sum(bool(c.names) for c in cs)} named")
+    print(f"{len(cs)} cells, {sum(bool(c.laws) for c in cs)} with laws, {sum(bool(c.names) for c in cs)} named by laws or "
+          f"an algebra, {len(V.LITERATURE)} by the literature")
     for c in cs:
-        if c.laws or c.names:
-            print(" ", c.u, "|", ", ".join(c.names) or "-", "|", ", ".join(c.laws) or "-")
+        lit = V.LITERATURE.get(c.u)
+        names = ", ".join(c.names) or (f"[literature] {lit.name}" if lit else "-")
+        print(" ", c.u, "|", names, "|", ", ".join(c.laws) or "-")
     for b in V.in_between():
         print("  in-between:", b.law, b.u, "along", b.axis)
     print(out / "views.pdf")

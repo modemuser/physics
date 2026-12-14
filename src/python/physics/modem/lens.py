@@ -196,39 +196,9 @@ def seen_binding(m: float, y: float) -> float:
 # ---------------------------------------------------------------------------------------------------------------
 # What an observer at depth y reads of energy and distance (run 2510). The lens is the screen boost of rapidity y
 # (observer.screen_boost) on E12's (1,1) boost plane, with orthonormal axes (t_hat, x_hat) (observer.boost_frame).
+# What the observer reads through it (seen_displacement, energy_seen, mass_seen) is on the observer's side: physics.observer.
 
 def ruler_at_depth(y: float) -> float:
     """psi^2 = (e^y sech y)^2 = (1 + tanh y)^2: the ruler at depth y (the projection's (2 omega)^2 with u = tanh y)."""
     import math
     return (math.exp(y) / math.cosh(y)) ** 2
-
-
-def seen_displacement(c, y: float) -> NDArray[np.float64]:
-    """The screen displacement of a link move c (a root's move over a window, modem.durations.link_map) as an observer
-    at depth y sees it: the lens boost of modem.modem.point(c)."""
-    from physics import observer
-    from physics.modem import modem
-    return observer.screen_boost(y) @ modem.point(tuple(int(x) for x in c))
-
-
-def seen_four_momentum(root: Root, y: float) -> NDArray[np.float64]:
-    """A chronon's four-momentum E t_hat + p x_hat on the screen (E = E_e + E_o, p = E_e - E_o, its squared bits on even
-    and odd ticks), boosted by the lens of depth y."""
-    from physics import observer
-    from physics.machine import reflect
-    ev, od = reflect.sides(root)
-    t_hat, x_hat = observer.boost_frame()
-    return np.asarray(observer.boost_four_momentum((ev + od) * t_hat + (ev - od) * x_hat, y), dtype=float)
-
-
-def energy_seen(root: Root, y: float) -> float:
-    """E' = -<p', t_hat>: the energy at depth y; E' = m cosh(phi + y) for a chronon of rapidity phi."""
-    from physics import observer
-    t_hat, _ = observer.boost_frame()
-    return -float(seen_four_momentum(root, y) @ np.diag([-1.0, 1.0, 1.0, 1.0]) @ t_hat)
-
-
-def mass_seen(root: Root, y: float) -> float:
-    """sqrt(-<p', p'>): the mass an observer at depth y reads; the lens keeps it."""
-    p4 = seen_four_momentum(root, y)
-    return float(np.sqrt(max(0.0, -(p4 @ np.diag([-1.0, 1.0, 1.0, 1.0]) @ p4))))

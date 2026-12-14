@@ -84,9 +84,9 @@ def test_CRY_NEW_330_energy_at_the_lens() -> None:
         E, p, mass = ev + od, ev - od, 2.0 * math.sqrt(ev * od)
         phi = 0.5 * math.log(ev / od)
         assert abs(E - mass * math.cosh(phi)) < 1e-11
-        assert abs(lens.energy_seen(a, 0.0) - E) < 1e-11
+        assert abs(observer.energy_seen(F.sides(a), 0.0) - E) < 1e-11
         for y in (0.3, -0.7, 1.1):
-            E_seen, m_seen = lens.energy_seen(a, y), lens.mass_seen(a, y)
+            E_seen, m_seen = observer.energy_seen(F.sides(a), y), observer.mass_seen(F.sides(a), y)
             assert abs(E_seen - mass * math.cosh(phi + y)) < 1e-10
             assert abs(E_seen - (E * math.cosh(y) + p * math.sinh(y))) < 1e-10
             assert abs(m_seen - mass) < 1e-10
@@ -118,14 +118,14 @@ def test_CRY_NEW_331_distance_at_the_lens() -> None:
             dt, dx = -float(d @ eta @ t_hat), float(d @ eta @ x_hat)
             perp = d - dt * t_hat - dx * x_hat
             for y in (0.4, -0.9):
-                d2 = lens.seen_displacement(c, y)
+                d2 = observer.seen_displacement(c, y)
                 dt2, dx2 = -float(d2 @ eta @ t_hat), float(d2 @ eta @ x_hat)
                 assert abs(dx2 - (dx * math.cosh(y) + dt * math.sinh(y))) < 1e-9
                 assert abs(dt2 - (dt * math.cosh(y) + dx * math.sinh(y))) < 1e-9
                 assert np.max(np.abs(d2 - dt2 * t_hat - dx2 * x_hat - perp)) < 1e-9
                 assert abs(float(d2 @ eta @ d2) - float(d @ eta @ d)) < 1e-8
             if w == 1:
-                assert abs(float(d @ eta @ d)) < 1e-12 and abs(float(lens.seen_displacement(c, 0.4) @ eta @ lens.seen_displacement(c, 0.4))) < 1e-9
+                assert abs(float(d @ eta @ d)) < 1e-12 and abs(float(observer.seen_displacement(c, 0.4) @ eta @ observer.seen_displacement(c, 0.4))) < 1e-9
 
 
 def main() -> int:

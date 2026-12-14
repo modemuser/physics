@@ -238,3 +238,36 @@ def boost_four_momentum(p4, y: float) -> tuple[float, ...]:
     import numpy as np
     out = screen_boost(y) @ np.asarray(p4, dtype=float)
     return tuple(float(v) for v in out)
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# What an observer at depth y reads through the lens (run 2510; moved here from modem.lens, which may not read the
+# observer). A chronon enters by its two sides (E_e, E_o), its squared bits on even and odd ticks (machine.reflect.sides).
+
+def seen_displacement(c, y: float):
+    """The screen displacement of a link move c (a root's move over a window, modem.durations.link_map) as an observer
+    at depth y sees it: the lens boost of modem.modem.point(c)."""
+    from physics.modem import modem
+    return screen_boost(y) @ modem.point(tuple(int(x) for x in c))
+
+
+def seen_four_momentum(sides: tuple[int, int], y: float):
+    """A chronon's four-momentum E t_hat + p x_hat on the screen (E = E_e + E_o, p = E_e - E_o), boosted by depth y."""
+    import numpy as np
+    ev, od = sides
+    t_hat, x_hat = boost_frame()
+    return np.asarray(boost_four_momentum((ev + od) * t_hat + (ev - od) * x_hat, y), dtype=float)
+
+
+def energy_seen(sides: tuple[int, int], y: float) -> float:
+    """E' = -<p', t_hat>: the energy at depth y; E' = m cosh(phi + y) for a chronon of rapidity phi."""
+    import numpy as np
+    t_hat, _ = boost_frame()
+    return -float(seen_four_momentum(sides, y) @ np.diag([-1.0, 1.0, 1.0, 1.0]) @ t_hat)
+
+
+def mass_seen(sides: tuple[int, int], y: float) -> float:
+    """sqrt(-<p', p'>): the mass an observer at depth y reads; the lens keeps it."""
+    import numpy as np
+    p4 = seen_four_momentum(sides, y)
+    return float(np.sqrt(max(0.0, -(p4 @ np.diag([-1.0, 1.0, 1.0, 1.0]) @ p4))))

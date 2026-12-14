@@ -669,7 +669,7 @@ _RTS = {1: 1, 2: 2, 3: 4, 4: 10, 5: 20, 6: 36, 7: 63}
 _WEY = {1: "2", 2: "4", 3: "12", 4: "120", 5: "1920", 6: "51840", 7: "2903040"}
 _GOLD = {4: r", $\varphi=2\cos\frac\pi5$"}
 for _n in range(1, 8):
-    UNITS[_n] = _storey(time=(rf"clocks ${_CLK[_n]}$" + _GOLD.get(_n, ""), BORN),
+    UNITS[_n] = _storey(time=("clocks " + ", ".join(f"${c}$" for c in _CLK[_n].split(", ")) + _GOLD.get(_n, ""), BORN),
                         charge=(rf"${_RTS[_n]}$ positive roots", BORN),
                         information=(rf"$|W|={_WEY[_n]}$", BORN))
 UNITS[8] = _storey(
@@ -765,8 +765,48 @@ def _join(a: tuple[str, str], b: tuple[str, str]) -> tuple[str, str]:
     return merge(a[0], b[0]), merge(a[1], b[1])
 
 
+ALPHA = _SO + "test_the_alphabet_is_born_on_the_storeys"
+# The alphabet (14 Dec): the four durations and their letters, each where it is born. Columns: a storey key or a layer.
+ALPHABET: dict[str, dict] = {
+    r"$\aleph$ tick $\alpha,\omega,\chi$": {
+        "E0": (r"$\alpha+\omega=1$, $\aleph=1$", ALPHA),
+        "E1": (r"$\chi=\pm a$: one root and its opposite", ALPHA)},
+    r"$\gimel$ hour $\mu,\xi$": {
+        "E3": (r"$\gimel=\daleth/3$: the clock $3$", BORN),
+        "E4": (r"$10$ positive roots", ALPHA),
+        "holon": (r"$\gimel=\daleth/3$, $\gimel=10$; $\mu,\xi$ colour", ALPHA)},
+    r"$\daleth$ day $\rho$": {
+        "holon": (r"$\daleth=\mathrm{lcm}(2,3,5)$, $\daleth=30$", ALPHA),
+        "projection": (r"$\daleth=\sum_i\delta_i$, $\daleth=30$", ALPHA)},
+    r"$\beth$ year $\delta$": {
+        "E4": (r"$|W|=120$", ALPHA),
+        "holon": (r"$120$ positive roots", ALPHA),
+        "projection": (r"$\beth=\sum_i\delta_i^2=4\daleth$, $\beth=120$", ALPHA)},
+}
+BIG_GROUPS = (("the alphabet", tuple(ALPHABET)),) + tuple(ROW_GROUPS) + tuple(CONSTANT_GROUPS)
+
+# What pops (bold): a constant at the column where it is born or where storeys meet, nowhere else.
+POP = {("E0", r"$\aleph=1$"), ("E1", r"$2$"), ("E3", r"$3$"), ("E4", r"$5$"), ("E4", r"$\varphi=2\cos\frac\pi5$"),
+       ("E4", r"$|W|=120$"), ("E4", r"$10$"), ("E5", r"$|W|=1920$"), ("holon", r"$30$"), ("holon", r"$\daleth=30$"),
+       ("holon", r"$1/\alpha=120$"), ("projection", r"$\daleth=30$"), ("projection", r"$\beth=120$"),
+       ("projection", r"$\frac1{128}$"), ("projection", r"$\alpha_G=2^{-127}$$^\dagger$"),
+       ("projection", r"$\delta=\tfrac29$")}
+
+
+def _pop(key: str, constants: str) -> str:
+    return ", ".join(rf"{{\boldmath{p}}}" if (key, p) in POP else p for p in constants.split(", ")) if constants else ""
+
+
+def _visible(latex: str) -> int:
+    """about how many characters a cell prints (commands, braces and dollars dropped)"""
+    return len(re.sub(r"\\[A-Za-z]+|[{}$^_]", "", latex))
+
+
 def big_cell(row_name: str, key: str, n: int | None) -> tuple[str, str] | None:
     """(mathematics, constants) of a row at a column of the big sheet; None where open, ("---", "") where it cannot be"""
+    if row_name in ALPHABET:
+        x = ALPHABET[row_name].get(key)
+        return split_cell(x[0]) if x else None
     if n == 0:
         return "", "$1$"
     if key.startswith("E") and key[1:].isdigit():
@@ -789,10 +829,13 @@ def render_big() -> str:
             r"\definecolor{open}{gray}{0.9}\definecolor{band}{rgb}{0.93,0.95,1}\definecolor{val}{rgb}{0.1,0.3,0.6}",
             r"\newcommand{\cell}[2]{#1\par{\color{val}#2}}",
             r"\renewcommand{\arraystretch}{1.5}\setlength{\tabcolsep}{3pt}", r"\begin{document}\footnotesize"]
-    rows = [r for _, rs in tuple(ROW_GROUPS) + tuple(CONSTANT_GROUPS) for r in rs]
+    rows = [r for _, rs in BIG_GROUPS for r in rs]
     cells = {(r, k): big_cell(r, k, n) for r in rows for k, n, _ in BIG_COLUMNS}
     empty = {k for k, _, _ in BIG_COLUMNS if all(cells[r, k] is None for r in rows)}
-    width = {k: ("0.9cm" if k in empty else "6.5cm" if n is None else "4.6cm") for k, n, _ in BIG_COLUMNS}
+    longest = {k: max((_visible(c[0]) if len(c[0]) > len(c[1]) else _visible(c[1])) for r in rows
+                      for c in [cells[r, k]] if c) for k, _, _ in BIG_COLUMNS if k not in empty}
+    width = {k: "0.9cm" if k in empty else f"{min(6.5 if n is None else 4.6, max(1.2, 0.16 * longest[k] + 0.3)):.1f}cm"
+             for k, n, _ in BIG_COLUMNS}
     spec = r">{\bfseries}p{1.9cm}|" + "|".join(
         ("|" if n is None and k == VIEWS[0] else "") + rf">{{\raggedright\arraybackslash}}p{{{width[k]}}}"
         for k, n, _ in BIG_COLUMNS)
@@ -804,15 +847,15 @@ def render_big() -> str:
     sub = [rf"\textit{{{lab}}}" for _, _, lab in BIG_COLUMNS]
     out = [r"\begin{tabular}{" + spec + "}", " & " + " & ".join(top) + r"\\ \hline",
            " & " + " & ".join(sub) + r"\\ \hline\hline"]
-    for title, names in tuple(ROW_GROUPS) + tuple(CONSTANT_GROUPS):
+    for title, names in BIG_GROUPS:
         out.append(rf"\multicolumn{{{len(BIG_COLUMNS) + 1}}}{{l}}{{\cellcolor{{band}}\itshape {title}}}\\ \hline")
         for name in names:
             row = []
             for k, _, _ in BIG_COLUMNS:
                 c = cells[name, k]
-                row.append(r"\cellcolor{open}" if c is None else rf"\cell{{{c[0]}}}{{{c[1]}}}")
+                row.append(r"\cellcolor{open}" if c is None else rf"\cell{{{c[0]}}}{{{_pop(k, c[1])}}}")
             out.append(name + " & " + " & ".join(row) + r"\\ \hline")
-    out.append(rf"\multicolumn{{{len(BIG_COLUMNS) + 1}}}{{l}}{{Black: the mathematics. {{\color{{val}}Blue: the constants.}} "
+    out.append(rf"\multicolumn{{{len(BIG_COLUMNS) + 1}}}{{l}}{{Black: the mathematics. {{\color{{val}}Blue: the constants}}, {{\color{{val}}\bfseries bold}} where one is born or storeys meet. "
                r"$^\dagger$ put in. Grey: open. --- cannot be.}\\")
     return "\n".join(head + out + [r"\end{tabular}", r"\end{document}"]) + "\n"
 

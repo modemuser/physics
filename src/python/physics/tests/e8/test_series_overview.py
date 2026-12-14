@@ -167,6 +167,24 @@ def test_the_constants_are_born_below_the_holon() -> None:
     assert config.get("universe_combinations") == weyl[5]
 
 
+def test_the_alphabet_is_born_on_the_storeys() -> None:
+    """The four durations and their letters on the storeys: the tick aleph = 1 is E0's one number (alpha + omega = 1),
+    its chronon chi E1's one root with its opposite; the hour gimel = 10 = daleth/3 first counts E4's positive roots;
+    the day daleth = 30 is E8's one clock; E9's null root delta holds the day and the year at once:
+    sum delta_i = 30 = daleth and sum delta_i^2 = 120 = beth = 4 daleth; and 120 was born as |W(E4)| and is E8's
+    positive roots."""
+    from physics import labels
+    u = {x.hebrew: x.ticks for x in labels.UNITS}
+    assert u == {"ℵ": 1, "ℷ": 10, "ℸ": 30, "ℶ": 120}
+    assert S.det_exact(0) == S.group_order(0) == u["ℵ"]
+    assert S.positive_real_roots(1, 40) == 1
+    assert S.positive_real_roots(4, 40) == u["ℷ"] == u["ℸ"] // 3
+    assert S.clocks(8) == {u["ℸ"]: 1}
+    d = S.delta(9)
+    assert sum(d) == u["ℸ"] and sum(x * x for x in d) == u["ℶ"] == 4 * u["ℸ"]
+    assert S.group_order(4) == u["ℶ"] == S.positive_real_roots(8, 40)
+
+
 def test_the_holon_gives_each_quantity_its_numbers() -> None:
     """E8 over its 240 roots (the sides E_e, E_o of a day): time 1 tick, a day 30 (the clock Phi_30); energy
     E = E_e + E_o whole, 6 to 30; momentum p = E_e - E_o whole, 0, +-1, +-3, +-5; velocity u = p/E a fraction, 0,

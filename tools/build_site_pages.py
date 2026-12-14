@@ -135,9 +135,13 @@ def build_index(root: str, site_dir: str) -> None:
 
     sheet_links = [
         "<a href='sheets/index.html'>All sheets</a>",
+    ]
+    if os.path.isfile(os.path.join(root, "sheets", "cheatsheet-unskewed.pdf")):
+        sheet_links.append("<a href='sheets/cheatsheet-unskewed.pdf'>Unskewed cheat sheet (PDF)</a>")
+    sheet_links.extend([
         "<a href='sheets/cheatsheet.html'>A3 cheat sheets</a>",
         "<a href='sheets/cheatsheet-big.html'>Big sheet (E0–E16)</a>",
-    ]
+    ])
     has_hypercube = os.path.isfile(os.path.join(root, "sheets", "hypercube.html"))
     if has_hypercube:
         sheet_links.append("<a href='sheets/hypercube.html'>The cube of physics</a>")
@@ -178,7 +182,7 @@ def build_index(root: str, site_dir: str) -> None:
 <section class="kpis" aria-label="Registry summary">
   <div class="kpi"><div class="label">Registry records</div><div class="val">{counts['total']}</div><div class="sub">{counts['proven']} proven in Lean · {counts['computed']} computed</div></div>
   <div class="kpi"><div class="label">Put in</div><div class="val">{counts['putin']}</div><div class="sub">settings of kind "put in" in <code>physics.config</code></div></div>
-  <div class="kpi"><div class="label">Open items (all ropes)</div><div class="val">{counts['open']}</div><div class="sub">all ropes: {open_sub}</div></div>
+  <div class="kpi"><div class="label">Open items (all sections)</div><div class="val">{counts['open']}</div><div class="sub">all sections: {open_sub}</div></div>
   <div class="kpi"><div class="label">Spine sections</div><div class="val">{counts['sections']}</div><div class="sub">{counts['established']} established targets ({counts['est_filled']} filled, {counts['est_part']} part)</div></div>
 </section>
 

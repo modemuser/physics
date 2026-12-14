@@ -38,6 +38,21 @@ def check_sheets(site_dir: str) -> None:
     assert os.path.isfile(os.path.join(site_dir, "sheets", "pdg.html"))
     pdg_html = open(os.path.join(site_dir, "sheets", "pdg.html"), encoding="utf-8").read()
     assert "<h1>PDG particles sheet</h1>" in pdg_html
+    sheets_idx = open(os.path.join(site_dir, "sheets", "index.html"), encoding="utf-8").read()
+    for name in ("cheatsheet-unskewed.pdf", "machine.pdf", "views.pdf", "rotation.pdf"):
+        if os.path.isfile(os.path.join(ROOT, "sheets", name)):
+            assert os.path.isfile(os.path.join(site_dir, "sheets", name)), name
+            assert f"href='{name}'" in sheets_idx, name
+    assert "the machine, the views, the rotation" in sheets_idx.lower()
+    assert "textbook-facing" in sheets_idx
+    if os.path.isfile(os.path.join(ROOT, "sheets", "cheatsheet-unskewed.pdf")):
+        assert sheets_idx.index("cheatsheet-unskewed.pdf") < sheets_idx.index("cheatsheet.html")
+    if os.path.isfile(os.path.join(ROOT, "sheets", "pdg.json")):
+        assert os.path.isfile(os.path.join(site_dir, "sheets", "pdg.json"))
+        assert json.load(open(os.path.join(site_dir, "sheets", "pdg.json"), encoding="utf-8")) == json.load(
+            open(os.path.join(ROOT, "sheets", "pdg.json"), encoding="utf-8")
+        )
+        assert "href='pdg.json'" in sheets_idx
     nist_html_path = os.path.join(site_dir, "sheets", "nist.html")
     if os.path.isfile(nist_html_path):
         nist_sheet = open(nist_html_path, encoding="utf-8").read()
@@ -165,7 +180,7 @@ def check_pdg_open_history(site_dir: str) -> None:
             cited_in_spine.update(p.get("records") or [])
     assert op["established_total"] == len(est)
     assert op["open_debts_count"] > 0
-    assert op["open_debts_all_ropes"] >= op["open_debts_count"]
+    assert op["open_debts_all"] >= op["open_debts_count"]
     crystal_ids = {
         json.loads(line)["id"]
         for line in open(os.path.join(ROOT, "registry", "results", "crystal.jsonl"), encoding="utf-8")
@@ -198,7 +213,7 @@ def check_pdg_open_history(site_dir: str) -> None:
     assert "(CRY or spine-cited)" not in status_html
     assert "Established results not yet reached" in status_html
     assert "Open debts, new map" in status_html
-    assert "across all ropes" in status_html
+    assert "across all sections" in status_html
     assert "not evaded" in status_html
 
     hist = json.load(open(os.path.join(site_dir, "status", "history.json"), encoding="utf-8"))
@@ -254,8 +269,8 @@ def check_front_page(site_dir: str) -> None:
                     r = json.loads(line)
                     latest[r["id"]] = r
     open_by_kind = collections.Counter(r.get("kind") for r in latest.values() if r.get("status") == "open")
-    expected_sub = f"all ropes: debts {open_by_kind['debt']}, questions {open_by_kind['question']}, leads {open_by_kind['lead']}"
-    assert "Open items (all ropes)" in idx_txt
+    expected_sub = f"all sections: debts {open_by_kind['debt']}, questions {open_by_kind['question']}, leads {open_by_kind['lead']}"
+    assert "Open items (all sections)" in idx_txt
     assert expected_sub in idx_txt, expected_sub
     assert "doors-five" in idx_txt
     site_css = open(os.path.join(site_dir, "site.css"), encoding="utf-8").read()

@@ -19,6 +19,7 @@ import copy
 import math
 from contextlib import contextmanager
 from dataclasses import dataclass
+from fractions import Fraction
 from typing import Any
 
 
@@ -227,6 +228,24 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="2D screen radius R_scr in screen.cut_and_project",
             kind="put in",
             used_by=("modem.screen.cut_and_project",),
+        ),
+        Setting(
+            name="alpha_reading",
+            value="modem at M_Z",
+            meaning="The holon's 1/128 at the hinge is the coupling the modem reads: each charged pair lighter than the scale "
+                    "screens by its charge squared times its Mercator distance ln(mu^2/m^2), no process constant (MS-bar), "
+                    "the W counted, read at the Z mass (run 2538)",
+            kind="interpretation",
+            used_by=("modem.screening.inverse_alpha_at_zero_read_by_the_modem",),
+        ),
+        Setting(
+            name="w_screening",
+            value=(Fraction(-21, 4), Fraction(1, 6)),
+            meaning="The W pair's screening weight against a Dirac pair's N_c Q^2 (-22/3 its gauge loop, +1/3 its Goldstone, "
+                    "over 4/3) and its one-loop matching constant (in units of 1/pi in 1/alpha)",
+            kind="borrowed",
+            used_by=("modem.screening.inverse_alpha_at_zero_read_by_the_modem",),
+            to_find="the W's loop from the holon's own gauge roots",
         ),
         Setting(
             name="label_reading",

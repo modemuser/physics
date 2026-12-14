@@ -19,6 +19,8 @@ from __future__ import annotations
 import math
 from typing import Iterable
 
+BORROWED_LAWS: tuple[str, ...] = ("w_screening",)
+
 
 def pair_screening(s: float, mass: float, colours_charge2: float, alpha0: float) -> float:
     """Delta alpha of one charged pair (real part, one loop), s and mass^2 in the same units"""
@@ -162,3 +164,45 @@ def strong_inverse_coupling(energy: float, from_energy: float, inverse_alpha0: f
         b0 = 11 * colours / 3 - 2 * nf / 3
         inv += b0 / (2 * math.pi) * math.log(b / a)
     return inverse_alpha0 + (inv if energy > from_energy else -inv)
+
+
+# ------------------------------------------------------------------- the hinge read the modem's way (run 2538)
+# The on-shell form above is the coupling of a scattering at energy sqrt(s): each light pair carries ln(s/m^2) - 5/3.
+# The modem reads distance only: a pair lighter than the scale mu screens by w (charge squared, colours counted) times
+# its Mercator distance ln(mu^2/m^2) = 2 (phi_mu - phi_m), a heavier pair not at all (MS-bar, decoupled). Above M_W
+# the W pair antiscreens with weight -21/4 and a matching constant 1/6 (config "w_screening", borrowed). Then
+#     1/alpha(0) = 1/alpha(mu) + sum_f (w_f / 3 pi) ln(mu^2/m_f^2) - (1/6)/pi.
+
+def _with_the_w(pairs, w_mass: float):
+    w_weight, _ = __import__("physics.config", fromlist=["get"]).get("w_screening")
+    return list(pairs) + [(w_mass, float(w_weight))]
+
+
+def modem_screening(mu: float, pairs) -> float:
+    """sum over pairs lighter than mu of (w/3 pi) ln(mu^2/m^2): what the pairs add to 1/alpha between 0 and mu"""
+    return sum(w / (3 * math.pi) * 2 * math.log(mu / m) for m, w in pairs if m < mu)
+
+
+def inverse_alpha_at_zero_read_by_the_modem(inverse_coupling: float, mu: float, pairs, w_mass: float) -> float:
+    """1/alpha(0) when 1/inverse_coupling is the modem's coupling at the scale mu (mu >= w_mass: the W counted)"""
+    from physics import config
+    assert mu >= w_mass
+    _, matching = config.get("w_screening")
+    return inverse_coupling + modem_screening(mu, _with_the_w(pairs, w_mass)) - float(matching) / math.pi
+
+
+def modem_reading_slope(mu: float, pairs, w_mass: float) -> float:
+    """d(1/alpha(0))/d ln mu at fixed 1/alpha(mu): (2/3 pi) times the weights of the pairs lighter than mu"""
+    return sum(2 * w / (3 * math.pi) for m, w in _with_the_w(pairs, w_mass) if m < mu)
+
+
+def scale_for_inverse_alpha_at_zero(target: float, inverse_coupling: float, pairs, w_mass: float,
+                                    lo: float, hi: float) -> float:
+    """the scale mu in [lo, hi] at which reading inverse_coupling the modem's way gives 1/alpha(0) = target"""
+    g = lambda mu: inverse_alpha_at_zero_read_by_the_modem(inverse_coupling, mu, pairs, w_mass) - target
+    a, b = math.log(lo), math.log(hi)
+    assert g(lo) * g(hi) < 0
+    for _ in range(200):
+        c = (a + b) / 2
+        a, b = (c, b) if g(math.exp(a)) * g(math.exp(c)) > 0 else (a, c)
+    return math.exp((a + b) / 2)

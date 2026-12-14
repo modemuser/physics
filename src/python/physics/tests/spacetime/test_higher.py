@@ -1,0 +1,195 @@
+"""Storeys above E9 (E10, E11, E13..E16, run 2541): d = n - 9 space directions, k = n - 8 null links,
+Tangherlini black holes, sphere areas, Green's functions, Coxeter boost shares, and d = 3 uniqueness."""
+from __future__ import annotations
+
+import math
+import sys
+from fractions import Fraction
+
+import numpy as np
+import sympy as sp
+
+from physics import config, spacetime
+from physics.alphabet import BETH, DALETH
+from physics.e8 import series as S
+from physics.spacetime import higher as H
+
+HIGHER = (10, 11, 13, 14, 15, 16)
+
+
+def test_link_kinematics_and_light_speed_in_d_space_directions() -> None:
+    """For E10..E16 (k = n - 8 null links, d = n - 9 space directions):
+    - m^2 = (sum c_j)^2 - sum c_j^2 = T^2 - |p|^2 with T^2 = ((k-1)/k)(sum c_j)^2 and |p|^2 = sum (c_j - E)^2;
+    - single link e_i has m^2 = 0 and |p|/T = 1; rest body (1,...,1) has |p| = 0 and m^2 = k(k-1);
+    - tight-frame simplex vectors v_1..v_k in R^d obey sum v_j v_j^T = I_d and 1 - P_d(q) = |q|^2/(2k) + O(q^4),
+      giving walk light speed 1/sqrt(k) (1/2 at E12);
+    - Hurwitz-Radon spinor step holds at k = 2, 4, 8 (E10, E12, E16) and fails at k = 3, 5, 6, 7 (E11, E13, E14, E15)."""
+    for n in range(10, 17):
+        d = H.space_dim(n)
+        k = H.link_count(n)
+        assert d == n - 9 and k == n - 8 == d + 1
+        assert spacetime.signature(n) == (d, 1)
+
+        # Single link: light (m^2 = 0, |p|/T = 1)
+        e0 = tuple(1 if j == 0 else 0 for j in range(k))
+        kin_l = H.link_kinematics(e0, n)
+        assert kin_l["mass_sq"] == 0
+        assert kin_l["p_sq"] == kin_l["T_sq"] == Fraction(k - 1, k)
+        assert spacetime.link_reading(e0, n) == ("light", Fraction(0))
+
+        # Rest body (1,...,1) and boosted body (2, 1, ..., 0)
+        rest = (1,) * k
+        kin_r = H.link_kinematics(rest, n)
+        assert kin_r["p_sq"] == 0 and kin_r["mass_sq"] == k * (k - 1)
+        assert spacetime.link_reading(rest, n) == ("body", Fraction(-k * (k - 1)))
+
+        sample = tuple((j % 3) + 1 for j in range(k))
+        kin_s = H.link_kinematics(sample, n)
+        assert kin_s["mass_sq"] == kin_s["T_sq"] - kin_s["p_sq"]
+        assert spacetime.link_reading(sample, n)[1] == -kin_s["mass_sq"]
+
+        # Tight-frame simplex vectors in R^d and scalar walk dispersion
+        V = H.simplex_vectors(d)
+        assert V.shape == (k, d)
+        assert np.allclose(V.sum(axis=0), 0.0, atol=1e-12)
+        assert np.allclose(V @ V.T, np.eye(k) - np.ones((k, k)) / k, atol=1e-12)
+        assert np.allclose(V.T @ V, np.eye(d), atol=1e-12)
+
+        q = np.zeros(d)
+        q[0] = 1e-4
+        one_minus_p = 1.0 - H.walk_symbol(q, d)
+        assert abs(one_minus_p / (q[0] ** 2 / (2.0 * k)) - 1.0) < 1e-6
+        assert abs(H.walk_light_speed(n) - 1.0 / math.sqrt(k)) < 1e-15
+
+    assert H.walk_light_speed(12) == 0.5
+    assert [n for n in range(10, 17) if spacetime.has_step(n - 8)] == [10, 12, 16]
+    assert [n for n in range(10, 17) if not spacetime.has_step(n - 8)] == [11, 13, 14, 15]
+
+
+def test_sphere_area_and_green_falloff_in_d_dimensions() -> None:
+    """Sphere surface coefficient Omega_{d-1} and d-dimensional Laplacian Green's function for d = 1..7 (E10..E16):
+    - d = 1..7: Omega_{d-1} = 2, 2 pi, 4 pi, 2 pi^2, 8/3 pi^2, pi^3, 16/15 pi^3;
+    - d = 1 (E10): linear Green's function -r/2 (no decay);
+    - d = 2 (E11): logarithmic -ln(r)/(2 pi) (no decay);
+    - d >= 3 (E12..E16): G(r) = r^{-(d-2)} / ((d-2) Omega_{d-1}), decaying with force ~ r^{-(d-1)}."""
+    expected_omega = {
+        1: (Fraction(2), 0),
+        2: (Fraction(2), 1),
+        3: (Fraction(4), 1),
+        4: (Fraction(2), 2),
+        5: (Fraction(8, 3), 2),
+        6: (Fraction(1), 3),
+        7: (Fraction(16, 15), 3),
+    }
+    r = sp.Symbol("r", positive=True)
+    for d in range(1, 8):
+        coeff, p_pow = H.sphere_area_coeff(d)
+        assert (coeff, p_pow) == expected_omega[d]
+        omega_sym = sp.Rational(coeff.numerator, coeff.denominator) * sp.pi ** p_pow
+        gamma_exact = sp.gamma(sp.Rational(d, 2))
+        assert sp.simplify(omega_sym - 2 * sp.pi ** sp.Rational(d, 2) / gamma_exact) == 0
+
+        gf = H.green_falloff(d)
+        if d == 1:
+            assert gf["kind"] == "linear" and gf["decays"] is False
+        elif d == 2:
+            assert gf["kind"] == "logarithmic" and gf["decays"] is False
+        else:
+            assert gf["kind"] == "power" and gf["decays"] is True
+            assert gf["exponent"] == d - 2 and gf["force_exponent"] == d - 1
+            # Verify radial d-D harmonicity: (d^2/dr^2 + (d-1)/r d/dr) r^{-(d-2)} == 0
+            g_sym = r ** (-(d - 2))
+            lap = sp.diff(g_sym, r, 2) + sp.Rational(d - 1) / r * sp.diff(g_sym, r)
+            assert sp.simplify(lap) == 0
+
+
+def test_tangherlini_schwarzschild_from_modem_shares_for_d_ge_3() -> None:
+    """For d >= 3 (E12..E16): with u = mu / (4 rho^{d-2}), N = (1-u)/(1+u), psi^2 = (1+u)^2, R^{d-2} = rho^{d-2} psi^2,
+    the Tangherlini clock identity N^2 = 1 - mu / R^{d-2} holds identically over Fractions, and dM = T_H dS gives
+    S = A_H / 4. Fails for d = 1, 2 (E10, E11: no asymptotically flat decaying potential)."""
+    for d in (1, 2):
+        try:
+            H.tangherlini_clock_ruler(Fraction(1), Fraction(4), d)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError(f"Expected ValueError for d={d}")
+
+    mu_s, r_h = sp.symbols("mu R_H", positive=True)
+    for d in range(3, 8):
+        for mu in (Fraction(1), Fraction(3, 2)):
+            for rho in (Fraction(2), Fraction(5)):
+                res = H.tangherlini_clock_ruler(mu, rho, d)
+                assert res["N"] ** 2 == 1 - mu / res["R_pow"]
+                assert res["horizon_R_pow"] == mu
+
+        # Symbolic Bekenstein-Hawking check in d space dimensions (G_D = 1):
+        # M(R_H) = (d - 1) Omega_{d-1} R_H^{d-2} / (16 pi), T_H = (d - 2) / (4 pi R_H),
+        # so dM / T_H = ((d-1)/4) Omega_{d-1} R_H^{d-2} dR_H = d(A_H / 4).
+        coeff, p_pow = H.sphere_area_coeff(d)
+        omega = sp.Rational(coeff.numerator, coeff.denominator) * sp.pi ** p_pow
+        mass_h = (d - 1) * omega * r_h ** (d - 2) / (16 * sp.pi)
+        t_h = sp.Rational(d - 2, 4) / (sp.pi * r_h)
+        area_h = omega * r_h ** (d - 1)
+        assert sp.simplify(sp.diff(mass_h, r_h) / t_h - sp.diff(area_h / 4, r_h)) == 0
+
+
+def test_coxeter_boost_shares_entropy_temperature_and_info_above_e9() -> None:
+    """E10, E11, E13..E16 Coxeter boost state (one turn y = ln lambda_n), clocks, and tick laws:
+    - every n = 10..16 has lambda_n > 1, u = tanh y, N = lambda_n^-2, 4 alpha omega = sech^2 y, 1/T = -2 ln lambda_n,
+      psi = 1 + tanh y, E:Q = 1:lambda_n^2, h(y) = ln(2 cosh y) - y tanh y, k_B = 1, link bits log2(n-8);
+    - gimel (clock 3 Phi_3) enters only at E12 and E15 (clocks {2: 1, 3: 1}); absent at E10, E11, E13, E14, E16;
+    - k link stacks (n - 8) give E_{k daleth} = mc^2/(n - 8) and kappa walk unit sqrt(d daleth / 2)."""
+    for n in HIGHER:
+        st = H.coxeter_boost_state(n, turns=1)
+        lam = S.stretch_exact(n)
+        y = math.log(lam)
+        assert lam > 1.0
+        assert abs(st["y"] - y) < 1e-12
+        assert abs(st["u"] - math.tanh(y)) < 1e-12
+        assert abs(st["N"] - lam ** -2) < 1e-12
+        assert abs(st["four_alpha_omega"] - 1.0 / math.cosh(y) ** 2) < 1e-12
+        assert abs(st["inv_T"] - (-2.0 * y)) < 1e-12
+        assert abs(st["psi"] - (1.0 + math.tanh(y))) < 1e-12
+        assert abs(st["omega"] / st["alpha"] - lam ** 2) < 1e-11
+        expected_h = math.log(2.0 * math.cosh(y)) - y * math.tanh(y)
+        assert abs(st["entropy_nat"] - expected_h) < 1e-12
+        assert abs(st["link_bits"] - math.log2(n - 8)) < 1e-12
+        assert st["link_stacks"] == n - 8
+        assert st["has_clock_3"] is (n == 15)
+        assert abs(H.walk_scale_unit(n) - math.sqrt((n - 9) * DALETH / 2.0)) < 1e-12
+        assert abs(H.period_energy_fraction(n) - Fraction(1, n - 8)) == 0
+
+    assert H.walk_scale_unit(12) == 3.0 * math.sqrt(5.0)
+    assert float(config.get("k_B")) == 1.0
+
+
+def test_d_equals_3_uniqueness_cannot_be_above_e9() -> None:
+    """Why d != 3 / k != 4 storeys (E10, E11, E13..E16) cannot hold standard 3D constants or the 4-link year:
+    - Ehrenfest stability of Kepler/Coulomb bound orbits (d > 2 and 4 - d > 0) holds ONLY at d = 3 (E12);
+    - gauge coupling length dimension [g^2] = L^(d-3) vanishes ONLY at d = 3 (E12), so dimensionless
+      alpha, alpha_em, alpha_W, alpha_s, sin^2 theta_W cannot exist at E10, E11, E13..E16;
+    - k * daleth = beth holds ONLY at k = 4 (E12); E16 (k = 8) has 8 daleth = 2 beth and C(8,4) = 70 four-link stages;
+    - alpha_G = alpha_em 2^-beth and N alpha_G^2 = 16 beth both require d = 3, k = 4."""
+    for n in range(10, 17):
+        d = H.space_dim(n)
+        k = H.link_count(n)
+        assert H.ehrenfest_stable_orbits(d) is (d == 3)
+        assert (H.gauge_coupling_length_dim(d) == 0) is (d == 3)
+        assert H.has_four_link_year(n) is (n == 12)
+        if n != 12:
+            assert k * DALETH != BETH
+    assert 8 * DALETH == 2 * BETH
+    assert spacetime.stages_of_our_kind(8, 4) == 70
+
+
+def main() -> int:
+    for k, t in list(globals().items()):
+        if k.startswith("test_"):
+            t()
+            print("ok", k, flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -13,7 +13,8 @@ HERE = pathlib.Path(__file__).parent
 
 def test_every_cell_points_at_a_test_or_a_function() -> None:
     cols = {c[0] for c in C.COLUMNS}
-    for concept, row in list(C.ROWS.items()) + list(C.THINGS.items()):
+    for concept, row in list(C.ROWS.items()) + list(C.THINGS.items()) + [(k, {c: v for c, v in r.items() if c != "ties"})
+                                                                          for k, r in C.CONSTANTS.items()]:
         assert set(row) == cols, concept
         for cell in row.values():
             if cell is None:
@@ -37,6 +38,17 @@ def test_the_concepts_come_in_groups_with_conjugates_in_line() -> None:
     g = dict(C.ROW_GROUPS)
     assert g["where and when"][:2] == ("time", "distance") and g["how much"][:2] == ("energy", "momentum")
     assert flat[0] == "light"
+
+
+def test_every_constant_ties_concept_rows_and_stands_in_a_group() -> None:
+    """The third sheet (run 2520): each constant's "ties" are keys of ROWS, every constant stands in one group, once, in
+    the dict's order, and the sheet is the third page."""
+    for name, row in C.CONSTANTS.items():
+        assert row["ties"] and all(t in C.ROWS for t in row["ties"]), name
+    flat = [r for _, rows in C.CONSTANT_GROUPS for r in rows]
+    assert flat == list(C.CONSTANTS) and len(set(flat)) == len(flat)
+    assert [g for g, _ in C.CONSTANT_GROUPS] == ["the rates", "the couplings", "the mass ratios"]
+    assert C.render().count(r"\newpage") == 2 and "the constants" in C.render()
 
 
 def test_no_cell_is_written_twice() -> None:

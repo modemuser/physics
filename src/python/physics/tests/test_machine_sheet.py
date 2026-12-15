@@ -87,11 +87,12 @@ def test_every_entry_has_a_test_pointer() -> None:
 
 
 def test_the_births_follow_first_numbers() -> None:
-    """birth() reads the storey where a number is first built from physics.e8.first_numbers: 0 and 1 at E0, the other
-    whole numbers at E1, 1/2 and sqrt-3 at E3, phi and sqrt5 at E4, i, sqrt2, sqrt3, sqrt6, sqrt15 at E5, a cubic of
-    the clock 18 at E7, pi, ln 2 and e at the projection E9, the stretch lambda_n at E_n."""
+    """birth() reads the storey where a number is born from physics.e8.first_numbers, each storey alone: 0 and 1 at E0,
+    the other whole numbers at E1, 1/2 and sqrt-3 at E3, phi and sqrt5 at E4, i and sqrt2 at E5, sqrt3 at E6, a cubic of
+    the clock 18 at E7, pi, ln 2 and e at the projection E9, the stretch lambda_n at E_n; sqrt6 at E6 and sqrt15 at E8,
+    each from its storey's diagram."""
     want = {"0": 0, "1": 0, "-1": 1, "120": 1, r"\frac12": 3, r"\sqrt{-3}": 3, r"\varphi": 4, r"\sqrt5": 4,
-            "i": 5, r"\sqrt2": 5, r"\sqrt3": 5, r"\sqrt6": 5, r"\sqrt{15}": 5, r"2\cos\frac\pi9": 7,
+            "i": 5, r"\sqrt2": 5, r"\sqrt3": 6, r"\sqrt6": 6, r"\sqrt{15}": 8, r"2\cos\frac\pi9": 7,
             r"\frac\pi2": 9, r"\ln2": 9, "e": 9, r"\lambda_{12}": 12}
     assert {t: M.birth(t) for t in want} == want
     named = {"1/2": r"\frac12", "sqrt-3": r"\sqrt{-3}", "phi": r"\varphi", "sqrt5": r"\sqrt5", "i": "i",
@@ -102,14 +103,15 @@ def test_the_births_follow_first_numbers() -> None:
 
 
 def test_no_value_stands_before_its_birth_storey() -> None:
-    """Every number shown stands at or above the storey where it is first built (first_numbers: the conductor of each
-    square root against the clocks' lcm L(n), the fraction at the first fraction, the transcendentals at the
-    projection)."""
+    """Every number shown stands at or above the storey where it is born (first_numbers: the conductor of each square
+    root against the storey's own clocks and diagram, each storey alone, the fraction at the first fraction, the transcendentals at
+    the projection); every number shown has a birth storey."""
     trans = int(F.NUMBERS["pi"][0][1:])
     for storey, concept, tex, srcs in M.entries():
         for t in M.values(tex):
             v = M.value(t)
-            assert M.birth(t) <= storey, (storey, concept, t)
+            b = M.birth(t)
+            assert b is not None and b <= storey, (storey, concept, t)
             if re.fullmatch(r"\\lambda_\{(\d+)\}", t):
                 assert storey >= 10, (storey, t)
             elif M.transcendental(v):

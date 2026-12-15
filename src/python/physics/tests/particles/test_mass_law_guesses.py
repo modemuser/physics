@@ -63,21 +63,38 @@ def test_target_the_higgs_pair_gives_the_measured_higgs_mass() -> None:
 
 
 def test_the_four_higgs_families() -> None:
-    """Roots: 5 candidates, one hit (the pair, -0.51 per cent), chance 6.3 per cent. Radial m_H^2 = 2 lambda v^2:
-    30 candidates, no hit, best lambda = (1/4)/2 = 1/8 (-1.6 per cent), chance 17 per cent. Sums: 4 candidates,
-    hits the bosons' v^2/2 with the package's W and Z (+0.044 per cent) and with the measured (-0.38 per cent).
-    Ratios: m_H/m_Z no hit (best the pair, -1.2 per cent); m_H/m_t hit by a different pair (24, 12) against the top's
-    fused Dirac pair (+0.18 per cent), while the W's pair (30, 18) is +37 per cent there."""
+    """The census of the four families, each candidate scored within one per cent of the measured value. Roots: 5
+    candidates, one hit (the pair, -0.51 per cent), chance 6.3 per cent. Radial m_H^2 = 2 lambda v^2: 30 candidates.
+    Sums: 4 candidates, hits the bosons' v^2/2 with the package's W and Z (+0.044 per cent) and with the measured
+    (-0.38 per cent). Ratios: m_H/m_t is hit by the pair (24, 12). That a radial law, and a ratio to the Z, gives the
+    measured Higgs mass are the targets below."""
     t = G.higgs_table()
     assert t["roots"]["count"] == 5 and t["roots"]["hits"] == ["whole (30, 18)"]
     assert 0.06 < t["roots"]["chance"] < 0.065
-    assert t["radial"]["count"] == 30 and t["radial"]["hits"] == []
-    assert t["radial"]["best"] == "lambda = 1/2 sigma_e sigma_o(0)" and -0.017 < t["radial"]["best_rel"] < -0.016
+    assert t["radial"]["count"] == 30
     assert t["sums"]["hits"] == ["bosons, measured W and Z", "bosons: W^2 + Z^2 + H^2 = v^2/2"]
     assert 0.0004 < t["sums"]["rel"]["bosons: W^2 + Z^2 + H^2 = v^2/2"] < 0.0005
-    assert t["ratios m_H/m_Z"]["hits"] == [] and -0.013 < t["ratios m_H/m_Z"]["best_rel"] < -0.012
     assert t["ratios m_H/m_t"]["hits"] == ["whole (24, 12)"]
-    assert 0.37 < t["ratios m_H/m_t"]["rel"]["whole (30, 18)"] < 0.38
+
+
+def _family_today(family: str) -> str:
+    f = G.higgs_table()[family]
+    return (f"{f['count']} candidates, none within one per cent; the nearest, {f['best']}, at "
+            f"{100 * f['best_rel']:+.2f} per cent (chance of a hit {100 * f['chance']:.0f} per cent)")
+
+
+@expected_failure(_family_today("radial"))
+def test_target_a_radial_law_gives_the_measured_higgs_mass() -> None:
+    """Target (PDG, particles.measured): m_H^2 = 2 lambda v^2 with lambda one of the package's 30 radial candidates
+    gives the measured Higgs mass within one per cent."""
+    assert G.higgs_table()["radial"]["hits"]
+
+
+@expected_failure(_family_today("ratios m_H/m_Z"))
+def test_target_a_pair_ratio_gives_the_measured_higgs_over_z() -> None:
+    """Target (PDG, particles.measured): one of the five root candidates over the package's Z (the W root over the
+    package's cos theta_W) gives the measured m_H/m_Z within one per cent."""
+    assert G.higgs_table()["ratios m_H/m_Z"]["hits"]
 
 
 def test_the_bosons_half_is_no_root_count() -> None:

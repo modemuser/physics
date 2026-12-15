@@ -1,16 +1,21 @@
 """Where each number is first built, from the bottom (run 2556).
 
 A storey E_n is n reflections with whole numbers only: its Cartan matrix has 2 on the diagonal and -1 or 0 off it, its
-diagram ones on its links. A number is built at E_n when it comes out of that algebra, the storeys below counting as
-parts (E_n holds them as sub-diagrams).
+diagram ones on its links. The rule: a number is born at the storey that first builds it, each storey read alone,
+from its own clocks and its own diagram (birth, the one function every sheet reads). Counted with its parts (E_n holds
+the storeys below as sub-diagrams) a number comes at the same storey or earlier (with_parts, CRY-NEW-369): sqrt3 is
+born at E6, its own clock of twelve, while E5 with its parts already holds it as i times E3's sqrt-3. The count with
+parts is kept beside the rule, never read as the birth.
 
 Two reflections of E8 meet at 90 or 60 degrees, so a pair turns by order 2 or 3 and brings only whole numbers and
 cos(2 pi/3) = -1/2. A five-fold turn needs the hub's four reflections in turn (E4, the diagram A4): its clock Phi_5
 gives 2 cos(2 pi/5) = phi - 1, and the diagram with ones on its links has largest eigenvalue 2 cos(pi/5) = phi.
 
-The numbers each storey makes with its parts are the cyclotomic field Q(zeta_L), L the least common multiple of every
-clock (order of a Coxeter eigenvalue) of E1..E_n: 2, 2, 6, 30, 120, 120, 360, 360. A real quadratic sqrt q lies in
-Q(zeta_L) exactly when its conductor (|q| for q = 1 mod 4, else 4|q|) divides L (Kronecker-Weber, the quadratic case).
+The numbers a storey makes alone are the cyclotomic field Q(zeta_l), l the least common multiple of its own clocks
+(orders of its Coxeter eigenvalues) and, up to E8, of 2h for its diagram's eigenvalues 2 cos(pi m/h); with its
+parts, Q(zeta_L), L the least common multiple of every clock of E1..E_n: 2, 2, 6, 30, 120, 120, 360, 360. A
+quadratic sqrt q lies in Q(zeta_m) exactly when its conductor (|q| for q = 1 mod 4, else 4|q|) divides m
+(Kronecker-Weber, the quadratic case).
 
 pi, e and ln 2 are not algebraic (Lindemann), so no storey builds them; they enter where the projection (E9) reads a
 fraction u as an angle and a rapidity: light at theta = asin 1 = pi/2; u = 1/3, a value of the holon's u, at
@@ -26,6 +31,9 @@ import sympy as sp
 
 from physics.e8 import series as S
 from physics.counts import RANK
+
+
+LAST_STOREY = 16                     # number: the series' last storey (run 2521's table E0..E16)
 
 
 def _lcm(a: int, b: int) -> int:
@@ -64,18 +72,37 @@ def conductor(q: int) -> int:
     return abs(q) if q % 4 == 1 else 4 * abs(q)
 
 
-def first_storey(q: int, top: int = RANK) -> int | None:
-    """the first E_n whose algebra with its parts holds sqrt q (None up to E_top)"""
+@lru_cache(maxsize=None)
+def own_conductor(n: int) -> int:
+    """the storey alone: the least common multiple of E_n's own clocks and, up to E8, of its diagram's clock 2h (the
+    diagram's eigenvalues 2 cos(pi m/h) lie in Q(zeta_2h); a rational largest eigenvalue, E1 to E3, adds nothing).
+    The clocks' field is not real, so with the diagram's real field it makes all of Q(zeta_lcm)."""
+    out = 1
+    for d in S.clocks(n):
+        out = _lcm(out, d)
+    if n <= RANK and not largest_eigenvalue(n).is_rational:
+        out = _lcm(out, 2 * S.coxeter_order(n))
+    return out
+
+
+def birth_of_conductor(m: int, top: int = LAST_STOREY) -> int | None:
+    """the storey where a number of conductor m (the least m with the number in Q(zeta_m)) is born: the first E_n that
+    holds Q(zeta_m) alone, its own clocks and diagram (None up to E_top). The rule every sheet reads."""
+    return next((n for n in range(1, top + 1) if own_conductor(n) % m == 0), None)
+
+
+def birth(q: int, top: int = LAST_STOREY) -> int | None:
+    """the storey where sqrt q (q squarefree, either sign) is born, each storey alone: sqrt-3 at E3, sqrt5 at E4, i and
+    sqrt2 at E5, sqrt3 (its clock of twelve, CRY-NEW-351) and sqrt6 (its diagram) at E6, sqrt15 at E8 (its diagram,
+    2 cos(pi/30)); sqrt10 and sqrt7 at no storey up to E16"""
+    return birth_of_conductor(conductor(q), top)
+
+
+def with_parts(q: int, top: int = RANK) -> int | None:
+    """the first E_n whose algebra with its parts (the sub-storeys) holds sqrt q (None up to E_top): the count of
+    CRY-NEW-369, kept beside the rule, not the birth (sqrt3 at E5 here, born at E6)"""
     for n in range(1, top + 1):
         if clock_lcm(n) % conductor(q) == 0:
-            return n
-    return None
-
-
-def own_storey(q: int, top: int = RANK) -> int | None:
-    """the first E_n whose own clocks hold the real sqrt q (q > 0; run 2521's reading, parts not counted)"""
-    for n in range(1, top + 1):
-        if q in S.real_quadratics(n):
             return n
     return None
 
@@ -141,7 +168,7 @@ def largest_eigenvalue(n: int) -> sp.Expr:
     return sp.re(r)
 
 
-# Each number: (the storey where it is first built, how; with its parts counted)
+# Each number: (the storey where it is born, each storey alone; how)
 NUMBERS: dict[str, tuple[str, str]] = {
     "1/2": ("E3", "two linked reflections turn by a third: cos(2 pi/3) = -1/2"),
     "sqrt-3": ("E3", "the same third: 2 cos(2 pi/3) + 1 = i sqrt3"),
@@ -149,9 +176,10 @@ NUMBERS: dict[str, tuple[str, str]] = {
     "sqrt5": ("E4", "2 phi - 1"),
     "i": ("E5", "clock 8: zeta_8^2"),
     "sqrt2": ("E5", "clock 8: 2 cos(2 pi/8)"),
-    "sqrt3": ("E5", "i times E3's sqrt-3 (its own clock first at E6, 2 cos(2 pi/12))"),
-    "sqrt6": ("E5", "sqrt2 sqrt3; E6's diagram: 2 cos(pi/12) = (sqrt2 + sqrt6)/2"),
-    "sqrt15": ("E5", "sqrt3 sqrt5"),
+    "sqrt3": ("E6", "its own clock of twelve: 2 cos(2 pi/12); with the parts E5 holds it as i times E3's sqrt-3"),
+    "sqrt6": ("E6", "E6's diagram: 2 cos(pi/12) = (sqrt2 + sqrt6)/2; with the parts E5, sqrt2 sqrt3"),
+    "sqrt15": ("E8", "E8's diagram: 2 cos(pi/30) generates the real field of Q(zeta_60), which holds sqrt15; "
+                     "with the parts E5, sqrt3 sqrt5"),
     "pi": ("E9", "the projection: light at asin 1 = pi/2"),
     "ln2": ("E9", "the projection at the holon's u = 1/3: 2 artanh(1/3)"),
     "e": ("E9", "the projection's base: e^(2 phi) = (1 + u)/(1 - u); never a value at a fraction"),

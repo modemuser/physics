@@ -184,15 +184,16 @@ def test_no_cell_is_written_twice() -> None:
 
 
 def test_each_number_stands_where_a_storey_first_builds_it() -> None:
-    """The number rows of the big sheet (run 2556): each has one birth cell, at the storey that first builds it (phi E4,
-    sqrt2 and sqrt3 E5, pi, ln 2, e the projection), "cannot be" before it, nothing typed after but the own clocks."""
+    """The number rows of the big sheet (run 2556): each has one birth cell, at the storey that first builds it, each
+    storey alone (phi E4, sqrt2 E5, sqrt3 E6, pi, ln 2, e the projection; first_numbers.birth), "cannot be" before it,
+    nothing typed after but the own clocks."""
     births = {}
     for name, cells in C.NUMBERS.items():
         keys = [k for k, _, _ in C.BIG_COLUMNS]
         filled = [k for k in keys if k in cells and cells[k][0] != C.NA]
         births[name] = filled[0]
         assert all(cells.get(k, (None,))[0] == C.NA for k in keys[:keys.index(filled[0])]), name
-    assert births == {r"$\varphi$": "E4", r"$\sqrt2$": "E5", r"$\sqrt3$": "E5", r"$\pi$": "projection",
+    assert births == {r"$\varphi$": "E4", r"$\sqrt2$": "E5", r"$\sqrt3$": "E6", r"$\pi$": "projection",
                       r"$\ln2$": "projection", r"$e$": "projection"}
 
 
@@ -457,7 +458,7 @@ def test_the_condensed_sheet_has_e0_e1_to_e7_merged_e8_e9_e12_and_the_views() ->
             else:
                 assert got is None and src is None, (r, key)
     assert C.condensed_source(r"$\varphi$", "E1-E7") == "E4"
-    assert C.condensed_source(r"$\sqrt3$", "E1-E7") == "E5"                 # its own clock at E6 is not a first birth
+    assert C.condensed_source(r"$\sqrt3$", "E1-E7") == "E6"                 # born at E6, its own clock (each storey alone)
 
 
 def test_the_condensed_sheet_heads_its_columns_with_the_series() -> None:

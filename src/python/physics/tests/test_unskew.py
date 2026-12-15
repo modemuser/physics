@@ -84,7 +84,7 @@ def test_cell_numbers_reads_each_kind() -> None:
     assert kinds(r"$6, 12, 14$") == [("whole", 1)] * 3
     assert kinds(r"$u=0$, $\aleph=1$") == [("whole", 0), ("whole", 0)]
     assert kinds(r"$u=\pm\frac1{19}$") == [("fraction", 3), ("fraction", 3)]
-    assert kinds(r"$6\sqrt6$") == [("quadratic surd", 5)]
+    assert kinds(r"$6\sqrt6$") == [("quadratic surd", 6)]                 # born at E6, its diagram (each storey alone)
     assert kinds(r"$\varphi=2\cos\frac\pi5$") == [("quadratic surd", 4)]
     assert kinds(r"$c_w=\frac1{\sqrt2}$") == [("quadratic surd", 5)]
     assert kinds(r"$1/T=\ln\frac32$") == [("transcendental", 9)]
@@ -100,9 +100,10 @@ def test_cell_numbers_reads_each_kind() -> None:
 
 
 def test_the_births_are_first_numbers() -> None:
-    """unskew.first_storey keeps the clocks' lcm once a storey and agrees with first_numbers.first_storey to E16."""
+    """unskew.first_storey is first_numbers.birth to the sheet's last storey: each storey alone (sqrt3 at E6)."""
     from physics.e8 import first_numbers as F
-    assert all(U.first_storey(q) == F.first_storey(q, 16) for q in (-3, 2, 3, 5, 6, 7, 10, 15))
+    assert all(U.first_storey(q) == F.birth(q, U.TOP) for q in (-3, 2, 3, 5, 6, 7, 10, 15))
+    assert U.first_storey(3) == 6
 
 
 def test_out_of_order_numbers() -> None:
@@ -138,16 +139,18 @@ def test_every_blue_constant_is_read_or_listed() -> None:
 
 
 def test_the_audit_headline_counts() -> None:
-    """Discovery numbers (run 2557), written after the first run, not predicted: see the lab notes. 36 out of order:
-    13 at E2, 4 at E1, 7 at E4, 2 each at E5 and E6, 3 at E15 (1/sqrt7, built by no storey), 5 in the holon layer;
-    100 with no anchor, 36 of them standing again in the holon's cell of their row."""
+    """Discovery numbers (run 2557), written after the first run, not predicted: see the lab notes. 37 out of order:
+    13 at E2, 4 at E1, 7 at E4, 2 each at E5 and E6, 3 at E15 (1/sqrt7, built by no storey), 6 in the holon layer
+    (since 15 Dec, births read each storey alone, first_numbers.birth: the holon's 6 sqrt10 too, as sqrt10 is built by
+    no storey's clocks or diagram; the sqrt3 row's E5 cell cannot be, sqrt3 being born at E6); 100 with no anchor, 36
+    of them standing again in the holon's cell of their row."""
     a = U.audit()
-    assert a.counts == {"rows": 44, "columns": 24, "filled": 648, "cannot be": 267, "open": 141,
-                        "numbers": 517, "out of order": 36, "no anchor": 100, "unread": 3}, a.counts
+    assert a.counts == {"rows": 44, "columns": 24, "filled": 647, "cannot be": 268, "open": 141,
+                        "numbers": 517, "out of order": 37, "no anchor": 100, "unread": 3}, a.counts
     by_col: dict[str, int] = {}
     for o in a.out_of_order:
         by_col[o.column] = by_col.get(o.column, 0) + 1
-    assert by_col == {"E1": 4, "E2": 13, "E4": 7, "E5": 2, "E6": 2, "E15": 3, "holon": 4, "holons": 1}
+    assert by_col == {"E1": 4, "E2": 13, "E4": 7, "E5": 2, "E6": 2, "E15": 3, "holon": 5, "holons": 1}
     assert sum(x.in_holon_row for x in a.no_anchor) == 36
 
 

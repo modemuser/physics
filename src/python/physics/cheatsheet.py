@@ -253,7 +253,7 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
     },
     "charge": {
         "holon": (r"$Y$, $T_3$, colour: the root's labels; $Q=T_3+Y$", T + "test_textbook_labels.py::test_charge_is_weak_isospin_plus_hypercharge"),
-        "holons": (r"two holons: charge $\alpha_{em}$, gravity $\alpha_G=\alpha_{em}2^{-120}$; CODATA $\alpha_G/\alpha_{em}$: $\times1.076$", T + "modem/test_modem.py::test_gravity_is_the_charge_halved_once_per_tick_of_the_body"),
+        "holons": (r"two holons: charge $\alpha_{em}$, gravity $\alpha_G=\alpha_{em}2^{-120}$; CODATA $\alpha_G/\alpha_{em}$: $\times1.076$", T + "modem/test_modem.py::test_gravity_is_the_charge_halved_once_per_tick_of_the_year"),
         "waves": (r"$f=\sum g_t=-6Y$ (steady wave), $s_2=\sum(-1)^tg_t=30T_3$ (wave of two)", T + "modem/test_seesaw.py::test_the_charges_are_the_day_sums_and_momentum_their_cross_term"),
         "projection": (r"$\alpha_{em}=\frac{1-u^2}{120}$: $" + ALPHA_HINGE + "$ at $u=" + U_HINGE + "$", T + "modem/test_modem.py::test_the_fine_structure_constant_through_the_modem"),
         "screen": (r"$Y(-1,-1,-1,0)+T_3(1,1,1,-2)+$ colour", F + "modem.screen.charge_image"),
@@ -269,7 +269,7 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
     "gravity": {
         "holon": (r"$E=E_e+E_o$ rank-2 charge: universal pull, $F_2=-\tfrac98$ (source $M$ owed)",
                   T + "spacetime/test_gravity.py::test_CRY_NEW_280_gravity_in_the_holon"),
-        "holons": (r"two holons pull with $\alpha_G=\alpha_{em}2^{-120}$ (halving per tick of the body put in)", T + "modem/test_modem.py::test_gravity_is_the_charge_halved_once_per_tick_of_the_body"),
+        "holons": (r"two holons pull with $\alpha_G=\alpha_{em}2^{-120}$ (halving per tick of the year put in)", T + "modem/test_modem.py::test_gravity_is_the_charge_halved_once_per_tick_of_the_year"),
         "waves": (r"$E=b_1+15b_2+10b_3+6b_5>0$: all four clocks couple (source $u$ owed)",
                   T + "spacetime/test_gravity.py::test_CRY_NEW_281_gravity_in_the_waves"),
         "projection": (r"$u=M/2r$: $N=\frac{1-u}{1+u}$, $\psi^2=(1+u)^2$", F + "spacetime.gravity.clock"),
@@ -487,6 +487,7 @@ FAMILY = T + "test_paper.py::test_charges_anomalies_and_weak_mixing_on_a_family_
 _FN = T + "e8/test_first_numbers.py::"
 FIRST_PHI = _FN + "test_two_reflections_turn_by_halves_and_thirds_only"
 FIRST_ROOTS = _FN + "test_where_each_square_root_is_first_built"
+SQRT3_BORN = _FN + "test_sqrt3_is_born_at_e6_with_each_storey_alone"
 FIRST_TRANS = _FN + "test_the_transcendentals_enter_at_the_projection"
 
 CONSTANTS: dict[str, dict] = {
@@ -516,7 +517,7 @@ CONSTANTS: dict[str, dict] = {
     },
     r"$G$": {
         "ties": ("gravity", "mass", "area", "information"),
-        "holon": (r"$\alpha_G=\alpha_{em}2^{-\beth}$ at rest: $" + ALPHA_G_REST + r"$: the charge halved once per tick of the body (put in)",
+        "holon": (r"$\alpha_G=\alpha_{em}2^{-\beth}$ at rest: $" + ALPHA_G_REST + r"$: the charge halved once per tick of the year (put in)",
                   T + "e8/test_series_overview.py::test_the_laws_carry_the_ticks"),
         "holons": None, "waves": None,
         "projection": (r"$u=GM/2r$ with $G=1$: $N=\frac{1-u}{1+u}$", F + "spacetime.gravity.clock"),
@@ -1079,12 +1080,13 @@ TICK_LAWS: dict[str, dict] = {
         "E5": (r"$|W|=16\beth$: $\fn{e8.series.group_order(5)}$", LAWS)},
 }
 # The numbers (run 2556), each in the column of the storey that first builds it from whole numbers and reflections,
-# the storeys below counted as parts; "---" before it, open after. Algebraic numbers at E3..E6, the transcendentals
+# each storey read alone (first_numbers.birth: sqrt3 at E6; with the parts counted E5 would hold it); "---" before it,
+# open after. Algebraic numbers at E3..E6, the transcendentals
 # at the projection (E9), which reads a fraction u as an angle and a rapidity.
 _NUMBER_BIRTH = {
     r"$\varphi$": ("E4", r"$\phi=2\cos\frac\pi5$, $2\cos\frac{2\pi}{5}=\phi-1$", FIRST_PHI),
     r"$\sqrt2$": ("E5", r"$2\cos\frac{2\pi}{8}=\sqrt2$", FIRST_ROOTS),
-    r"$\sqrt3$": ("E5", r"$i\sqrt{-3}=\sqrt3$, $i=\zeta_8^2$, $\sqrt{-3}=2\zeta_3+1$ from $E_3$", FIRST_ROOTS),
+    r"$\sqrt3$": ("E6", r"its own clock: $2\cos\frac{2\pi}{12}=\sqrt3$; the diagram's $\frac{\sqrt2+\sqrt6}{2}$", SQRT3_BORN),
     r"$\pi$": ("projection", r"$\theta=\arcsin1=\frac\pi2$", FIRST_TRANS),
     r"$\ln2$": ("projection", r"$\ln2=2\operatorname{artanh}\frac13$ at the holon's $u=\frac13$", FIRST_TRANS),
     r"$e$": ("projection", r"$e^{2\eta}=\frac{1+u}{1-u}$: the base, never a value at a fraction $u$", FIRST_TRANS),
@@ -1094,7 +1096,6 @@ NUMBERS: dict[str, dict] = {
     name: {**{k: (NA, test) for k in _BEFORE[:_BEFORE.index(key)]}, key: (cell, test)}
     for name, (key, cell, test) in _NUMBER_BIRTH.items()
 }
-NUMBERS[r"$\sqrt3$"]["E6"] = (r"its own clock: $2\cos\frac{2\pi}{12}=\sqrt3$; the diagram's $\frac{\sqrt2+\sqrt6}{2}$", FIRST_ROOTS)
 NUMBERS[r"$\sqrt2$"]["E6"] = (r"the diagram's $\frac{\sqrt2+\sqrt6}{2}$", FIRST_ROOTS)
 for _n in (r"$\pi$", r"$\ln2$", r"$e$"):
     NUMBERS[_n]["holon"] = (NA, FIRST_TRANS)

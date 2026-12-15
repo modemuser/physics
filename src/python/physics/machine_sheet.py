@@ -92,7 +92,7 @@ WAVES = T + "modem/test_light.py::test_energy_is_the_squared_bits_c_even_with_ea
 PARITY = T + "modem/test_light.py::test_parity_keeps_time_and_negates_momentum"
 TWO_CLOCKS = T + "modem/test_modem.py::test_CRY_NEW_322_time_of_two_holons"
 FINE = T + "modem/test_modem.py::test_the_fine_structure_constant_through_the_modem"
-HALVED = T + "modem/test_modem.py::test_gravity_is_the_charge_halved_once_per_tick_of_the_body"
+HALVED = T + "modem/test_modem.py::test_gravity_is_the_charge_halved_once_per_tick_of_the_year"
 HORIZON = T + "spacetime/test_gravity.py::test_the_horizon_is_where_the_inversion_meets_itself"
 PULL = T + "spacetime/test_gravity.py::test_CRY_NEW_280_gravity_in_the_holon"
 BITS = T + "test_universe.py::test_a_chronon_is_known_from_eight_ticks_of_its_bits"
@@ -378,10 +378,11 @@ def transcendental(v: sp.Expr) -> bool:
     return bare.has(*alphabet.turn_atoms()) or v.has(sp.log) or v.has(alphabet.e_exact())
 
 
-def birth(t: str) -> int:
-    """the storey where a marked number is first built (first_numbers): 0 and 1 at E0, other whole numbers at E1, a
-    fraction at the first fraction (E3), an algebraic number at the first E_n whose clocks with the parts hold it
-    (L(n) divisible by its conductor), pi, logarithms and e at the projection (E9), the stretch lambda_n at E_n"""
+def birth(t: str) -> int | None:
+    """the storey where a marked number is born (first_numbers): 0 and 1 at E0, other whole numbers at E1, a fraction
+    at the first fraction (E3), an algebraic number at the first E_n that holds it alone, its own clocks and diagram
+    (first_numbers.birth_of_conductor; None where no storey alone does), pi, logarithms and e at the projection (E9),
+    the stretch lambda_n at E_n"""
     m = re.fullmatch(r"\\lambda_\{(\d+)\}", t)
     if m:
         return int(m.group(1))
@@ -393,7 +394,7 @@ def birth(t: str) -> int:
     if v.is_Rational:
         return S.first_fraction()
     c = conductor(v)
-    return next(n for n in range(1, 17) if F.clock_lcm(n) % c == 0)
+    return F.birth_of_conductor(c)
 
 
 # ---- units --------------------------------------------------------------------------------------------------------

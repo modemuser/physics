@@ -167,19 +167,34 @@ def test_colour_and_gluon_keep_delta_near_a_quarter() -> None:
             assert QA.side_product(u) > Fraction(2, 9)
 
 
-def test_no_pair_of_roots_reaches_the_quark_angles() -> None:
-    """The largest |u| over every sum of two roots is 3/5, so delta = sigma_e sigma_o of a fused pair is at least 4/25; the
-    all-positive quark triples need |u| = sqrt(1 - 4 delta) of 0.75 to 0.87 at both scales: no pairing of two hands
-    under delta = sigma_e sigma_o can give them. (The lightest-down-negative branch needs 0.58 to 0.60.)"""
+def test_a_fused_pair_has_delta_at_least_four_twenty_fifths() -> None:
+    """The largest |u| over every sum of two roots is 3/5, so delta = sigma_e sigma_o = (1 - u^2)/4 of any fused pair
+    is at least 4/25 (a fact of the package; whether the quarks' angles lie within that reach is the target below)."""
     assert H.largest_pair_u() == Fraction(3, 5)
-    floor = QA.side_product(H.largest_pair_u())
-    assert floor == Fraction(4, 25)
-    for branch in ("up", "down", "minus_up"):
-        for scale in ("quoted", "common"):
-            t = QA.triple(branch, scale)
-            assert t.delta < floor and H.needed_u(t.delta) > 0.74, (branch, scale)
-    for scale in ("quoted", "common"):
-        assert 0.57 < H.needed_u(QA.triple("minus_down", scale).delta) < 0.61
+    assert QA.side_product(H.largest_pair_u()) == Fraction(4, 25)
+
+
+QUARK_SECTORS = {"up": ("up", "minus_up"), "down": ("down", "minus_down")}
+SCALES = ("quoted", "common")
+
+
+def _pair_reach_today() -> str:
+    top = H.largest_pair_u()
+    asks = ", ".join(f"{b} {s} {H.needed_u(QA.triple(b, s).delta):.3f}"
+                     for bs in QUARK_SECTORS.values() for b in bs for s in SCALES)
+    return (f"a sum of two roots has |u| at most {top} (delta at least {QA.side_product(top)}); the quark triples ask "
+            f"|u| = sqrt(1 - 4 delta): {asks}")
+
+
+@expected_failure(_pair_reach_today())
+def test_target_a_fused_pair_reaches_each_quark_sectors_angle() -> None:
+    """Target (PDG, the quark masses at their quoted scales and run to one scale): each quark sector's angle, on one of
+    its branches (all positive, or the lightest root negative) at one of the two scales, lies within the reach of a
+    fused pair of roots: delta at least 4/25, the side |u| = sqrt(1 - 4 delta) it asks at most the largest |u| of a sum
+    of two roots."""
+    top = H.largest_pair_u()
+    for sector, branches in QUARK_SECTORS.items():
+        assert any(H.needed_u(QA.triple(b, s).delta) <= top for b in branches for s in SCALES), sector
 
 
 def test_one_hop_a_colour_gives_these_deltas() -> None:

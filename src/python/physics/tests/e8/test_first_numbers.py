@@ -20,11 +20,30 @@ def test_the_clocks_with_their_parts() -> None:
 
 
 def test_where_each_square_root_is_first_built() -> None:
-    """With the parts: sqrt-3 at E3; sqrt5 (phi) at E4; i, sqrt2, sqrt3, sqrt6, sqrt10, sqrt15 at E5; sqrt7 never.
-    Each storey's own clock (run 2521): sqrt5 at E4, sqrt2 at E5, sqrt3 at E6, sqrt6 never on its own."""
-    with_parts = {q: F.first_storey(q) for q in (-3, 5, -1, 2, 3, 6, 10, 15, 7)}
-    assert with_parts == {-3: 3, 5: 4, -1: 5, 2: 5, 3: 5, 6: 5, 10: 5, 15: 5, 7: None}
-    assert {q: F.own_storey(q) for q in (5, 2, 3, 6)} == {5: 4, 2: 5, 3: 6, 6: None}
+    """Born, each storey alone (the rule: its own clocks, run 2521, and its own diagram): sqrt-3 at E3, sqrt5 at E4, i
+    and sqrt2 at E5, sqrt3 (clock of twelve) and sqrt6 (diagram, 2 cos(pi/12)) at E6, sqrt15 at E8 (diagram,
+    2 cos(pi/30)); sqrt10 and sqrt7 at no storey up to E16. With the parts (the count beside the rule, CRY-NEW-369):
+    sqrt-3 at E3; sqrt5 (phi) at E4; i, sqrt2, sqrt3, sqrt6, sqrt10, sqrt15 at E5; sqrt7 never."""
+    qs = (-3, 5, -1, 2, 3, 6, 10, 15, 7)
+    assert {q: F.birth(q) for q in qs} == {-3: 3, 5: 4, -1: 5, 2: 5, 3: 6, 6: 6, 10: None, 15: 8, 7: None}
+    assert {q: F.with_parts(q) for q in qs} == {-3: 3, 5: 4, -1: 5, 2: 5, 3: 5, 6: 5, 10: 5, 15: 5, 7: None}
+    assert all(q in F.S.real_quadratics(n) for q, n in ((5, 4), (2, 5), (3, 6)))
+
+
+def test_sqrt3_is_born_at_e6_with_each_storey_alone() -> None:
+    """The rule: a number is born at the storey that first builds it, each storey read alone (its own clocks and
+    diagram). sqrt3 is born at E6, its clock of twelve, 2 cos(2 pi/12); E5's clock of eight and diagram (2 cos(pi/8))
+    do not hold it. With the parts counted (the sub-storeys), E5 holds it already as i times E3's sqrt-3: that count
+    is kept beside the rule, not as the birth (CRY-NEW-351, CRY-NEW-369). The cheat sheet's numbers row, the big sheet's births and its audit read the one rule."""
+    from physics import cheatsheet as C
+    from physics import machine_sheet as M
+    from physics import unskew as U
+    assert F.birth(3) == 6 and F.with_parts(3) == 5 and F.own_conductor(5) % F.conductor(3) != 0
+    assert all(3 not in F.S.real_quadratics(n) for n in range(1, 6)) and 3 in F.S.real_quadratics(6)
+    assert F.NUMBERS["sqrt3"][0] == "E6"
+    row = C.NUMBERS[r"$\sqrt3$"]
+    assert next(k for k, (cell, _) in row.items() if cell != C.NA) == "E6"
+    assert M.birth(r"\sqrt3") == 6 and U.first_storey(3) == 6
 
 
 def test_the_diagram_with_ones_on_its_links() -> None:

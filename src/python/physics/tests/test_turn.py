@@ -743,7 +743,7 @@ def test_i_is_not_among_the_days_roots() -> None:
         P = P * W
     assert P == sp.eye(8)
     assert sp.rem(W.charpoly(x).as_expr(), x + 1, x) == 0
-    assert DAY % F.conductor(-1) != 0 and F.first_storey(-1) == 5 and DAY % F.conductor(5) == 0
+    assert DAY % F.conductor(-1) != 0 and F.birth(-1) == 5 and DAY % F.conductor(5) == 0
 
 
 # ---------------------------------------------------------------- the storeys: the machine reads no turn and no e

@@ -17,7 +17,7 @@ frame of physics.units: four axes T, L, M, Theta of length one, the constants ro
   of a storey above E9, checked against physics.e8.series), measured (a put-in dagger, or a decimal its cell compares
   with data) or symbol only, each kind with the storey where it is first built (physics.e8.first_numbers): 0 and 1 at
   E0, other whole numbers at E1 (counting, with opposites), fractions at E3 (series.first_fraction), sqrt q at
-  first_storey(q), pi, logarithms and e at the projection (E9). What the parser cannot read goes on a list, unread.
+  first_storey(q) (born there, each storey alone: first_numbers.birth), pi, logarithms and e at the projection (E9). What the parser cannot read goes on a list, unread.
 
 audit() places every cell and lists the numbers shown below the storey where their kind is first built (out of order),
 and the numbers in the storey columns that are neither the storey's own nor measured (no anchor). A storey's own
@@ -409,14 +409,9 @@ def _kind(v: sp.Expr) -> tuple[str, int | None, str]:
     return "quadratic surd", max(births), f"sqrt {sorted(qs)}"      # every real sqrt q comes after the first fraction
 
 
-@lru_cache(maxsize=None)
-def _clock_lcm(n: int) -> int:
-    return F.clock_lcm(n)
-
-
 def first_storey(q: int) -> int | None:
-    """first_numbers.first_storey(q, 16) with the clocks' lcm kept once a storey"""
-    return next((n for n in range(1, TOP + 1) if _clock_lcm(n) % F.conductor(q) == 0), None)
+    """the storey where sqrt q is born, each storey alone, up to the sheet's last (first_numbers.birth, the one rule)"""
+    return F.birth(q, TOP)
 
 
 @lru_cache(maxsize=None)

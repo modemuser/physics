@@ -1,6 +1,6 @@
 {
  "rule": "firm rule 10: bare numbers per module; may only fall (tests/test_numbers.py)",
- "total": 697,
+ "total": 696,
  "modules": {
   "atoms/coulomb_from_the_net.py": 9,
   "atoms/element_views.py": 4,
@@ -33,7 +33,7 @@
   "machine/plate.py": 25,
   "machine/reflect.py": 1,
   "machine/root_reading.py": 1,
-  "machine_sheet.py": 9,
+  "machine_sheet.py": 8,
   "markov.py": 6,
   "modem/dictionary.py": 1,
   "modem/links.py": 1,

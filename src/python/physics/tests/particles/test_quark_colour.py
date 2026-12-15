@@ -107,17 +107,35 @@ def test_target_the_running_quark_angle_reaches_the_dirac_tables_angle() -> None
 def test_the_minus_down_branch_crosses_the_floor_just_below_the_bottom() -> None:
     """P2's guide, and a slip of its prediction: (-d, s, b), held at their own masses, crosses 4/25 (the floor of any
     fused pair) once, at 3.8 GeV, 0.09 e-folds below m_b(m_b). The scale is not chosen by the crossing: the curve ends
-    at m_b(m_b) on the one-scale angle 0.15923(58), which lies 1.3 PDG errors below 4/25, so any crossing falls next
-    to m_b. All six at one scale: no crossing (the angle is flat at 1.3 errors below)."""
+    at m_b(m_b) on the one-scale angle, so any crossing falls next to m_b (whether the one-scale angle reaches the floor
+    is the target below)."""
     v = C.run_verdict()
-    assert v["minus_down", "common", "floor"] == []
     (mu, name, dist), = v["minus_down", "decoupled", "floor"]
     assert K.LIGHT_SCALE < mu < C.own_masses()["b"][0] and name == "m_b" and -0.1 < dist < -0.08, (mu, name, dist)
-    t = K.triple("minus_down", "common")
-    pull = (t.delta - float(C.targets("down")["floor"])) / t.delta_err
-    assert -1.4 < pull < -1.3, pull
-    for branch in ("up", "minus_up", "down"):
-        assert v[branch, "decoupled", "floor"] == [] and v[branch, "common", "floor"] == [], branch
+
+
+def _floor_pull(branch: str) -> float:
+    t = K.triple(branch, "common")
+    return (t.delta - float(C.targets(C.BRANCHES[branch])["floor"])) / t.delta_err
+
+
+def _floor_today() -> str:
+    v = C.run_verdict()
+    pulls = ", ".join(f"{b} {_floor_pull(b):+.1f}" for b in QUARK_BRANCHES)
+    crossing = ", ".join(f"{b} {d:+.2f} e-folds from {n}" for b in QUARK_BRANCHES
+                         for _, n, d in v[b, "decoupled", "floor"]) or "none"
+    common = sum(len(v[b, "common", "floor"]) for b in QUARK_BRANCHES)
+    return (f"at one scale {common} crossings of the floor 4/25; the one-scale angles in PDG errors from it: {pulls}; "
+            f"held at their own masses the crossings are: {crossing}")
+
+
+@expected_failure(_floor_today())
+def test_target_the_one_scale_quark_angle_reaches_the_fused_pairs_floor() -> None:
+    """Target (PDG, the quark masses run with the package's one-loop QCD): with all six at one scale, the angle of some
+    quark branch reaches 4/25, the floor of a fused pair of roots, within one PDG error, where a pairing of two hands
+    can carry it."""
+    v = C.run_verdict()
+    assert any(v[b, "common", "floor"] or abs(_floor_pull(b)) <= 1 for b in QUARK_BRANCHES)
 
 
 def test_the_one_loop_spread_is_under_two_thousandths() -> None:

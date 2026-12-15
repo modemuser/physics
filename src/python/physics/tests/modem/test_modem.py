@@ -310,9 +310,9 @@ def test_CRY_NEW_322_time_of_two_holons() -> None:
     assert bonded > 0
 
 
-def test_gravity_is_the_charge_halved_once_per_tick_of_the_body() -> None:
-    """Run 2530. Put in: the machine's gravitational coupling is the charge's halved once per tick of the body,
-    alpha_G(u) = alpha(u) 2^-120 (the body 4 x 30 = 120); at the hinge 2^-7 x 2^-120 = 2^-127. Against CODATA 2022:
+def test_gravity_is_the_charge_halved_once_per_tick_of_the_year() -> None:
+    """Run 2530. Put in: the machine's gravitational coupling is the charge's halved once per tick of the year,
+    alpha_G(u) = alpha(u) 2^-ℶ (the year ℶ = 4 x 30 = 120, projection.body); at the hinge 2^-7 x 2^-120 = 2^-127. Against CODATA 2022:
     two protons pull with alpha_G = 1.0049 x 2^-127 (the modem's 0.49 per cent, owed); the Planck mass is
     sqrt(1/alpha_G) proton masses, 2^63.5 = 1.3044e19 in the machine, 1.3012e19 measured; between two holons
     (protons) gravity over charge is 2^-120 = 7.52e-37 in the machine, 8.09e-37 measured (the charge's 6.6 and

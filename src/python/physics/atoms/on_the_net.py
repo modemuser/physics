@@ -155,6 +155,87 @@ def _solve_net_atom(
     return tuple(grouped), g_eff
 
 
+_np_where: Any = getattr(np, "where")
+_np_meshgrid: Any = getattr(np, "meshgrid")
+_np_flatnonzero: Any = getattr(np, "flatnonzero")
+_np_sort: Any = getattr(np, "sort")
+_np_stack: Any = getattr(np, "stack")
+_np_clip: Any = getattr(np, "clip")
+
+
+def _orbits(L: int) -> tuple[NDArray[np.intp], NDArray[np.intp], NDArray[np.intp], NDArray[np.intp], NDArray[np.intp],
+                             NDArray[np.float64]]:
+    """The orbits of the cube's group O_h on the net's places about the origin, one place 0 <= x <= y <= z <= L/2 each:
+    (rx, ry, rz) the orbits, `on_grid` the net's places on the half box (flat), `of_orbit` the orbit of each, and the
+    sign flips' count w(x) w(y) w(z) of each, w(0) = w(L/2) = 1, w = 2 else."""
+    half = L // 2
+    x = np.arange(half + 1)
+    w1 = _np_where((x == 0) | (x == half), 1.0, 2.0)
+    shp = (half + 1,) * 3
+    gx, gy, gz = _np_meshgrid(x, x, x, indexing="ij")
+    net = (gx % 2 == gy % 2) & (gy % 2 == gz % 2)
+    on_grid: NDArray[np.intp] = np.asarray(_np_flatnonzero(net.ravel()), dtype=np.intp)
+    ax, ay, az = np.unravel_index(on_grid, shp)
+    rx, ry, rz = np.nonzero(net & (gx <= gy) & (gy <= gz))
+    orbit_at = np.full(shp, -1, dtype=np.intp)
+    orbit_at[rx, ry, rz] = np.arange(rx.shape[0])
+    srt = _np_sort(_np_stack([ax, ay, az]), axis=0)
+    return rx, ry, rz, on_grid, orbit_at[srt[0], srt[1], srt[2]], w1[ax] * w1[ay] * w1[az]
+
+
+def net_orbit_count(L: int) -> tuple[int, int]:
+    """(the orbits of O_h on the net's places, the places they cover): sum over the orbits of
+    |orbit| = w(x) w(y) w(z) s(x, y, z), s = 1, 3 or 6 distinct orders of the axes, is L^3/4, every place once"""
+    rx, ry, rz, _g, _o, _w = _orbits(L)
+    half = L // 2
+    w = [_np_where((a == 0) | (a == half), 1, 2) for a in (rx, ry, rz)]
+    orders = _np_where((rx == ry) & (ry == rz), 1, _np_where((rx == ry) | (ry == rz), 3, 6))
+    return int(rx.shape[0]), int((w[0] * w[1] * w[2] * orders).sum())
+
+
+@lru_cache(maxsize=32)
+def net_ground(L: int, a_B: float, m: float) -> float:
+    """The 1s of net_atom (kernel potential, Z = 1) as E_1s/E1c, solved once per orbit of the cube's group (run 2587).
+
+    The walk's dispersion and -g K(r) about the heavy place are both invariant under O_h, the cube's 48 symmetries: the
+    eight sign flips of (x, y, z) and the six orders of the axes. The 1s lies in its trivial representation, so its
+    amplitude is one number an orbit, and an orbit is one place 0 <= x <= y <= z <= L/2 (net_orbit_count: the orbits'
+    sizes add up to the L^3/4 places). The flips turn the box's periodic Fourier transform into the cosine transform
+    DCT-I on the half box; the orders leave one place in six. In the orthonormal basis of orbit sums,
+    u = sqrt(|orbit|) psi, the operator is symmetric and its lowest eigenvalue is net_atom's: the same H restricted to
+    the 1s's sector. The vector has about (L^3/4)/48 entries instead of L^3/4, and Lanczos need not resolve the 2s, 2p
+    cluster that net_atom's k = 2 asks for: the next level of the sector is the 2s.
+    """
+    import scipy.fft as sfft_mod
+    import scipy.sparse.linalg as spla
+    sfft: Any = sfft_mod
+    rx, ry, rz, on_grid, of_orbit, w_flips = _orbits(L)
+    shp = (L // 2 + 1,) * 3
+    n_orbits = int(rx.shape[0])
+    sq = np.sqrt(np.bincount(of_orbit, minlength=n_orbits).astype(np.float64))   # the orders' count s, rooted
+    sw = np.sqrt(w_flips)
+    kinf, n = kernel_table()
+    r = np.sqrt(rx ** 2.0 + ry ** 2 + rz ** 2)
+    inside = (rx < n) & (ry < n) & (rz < n)
+    kv = 1.0 / (np.pi * np.maximum(r, 1.0))
+    kv[inside] = kinf[rx[inside], ry[inside], rz[inside]]
+    g_val = math.pi / (math.tan(m) * a_B)
+    v_pot = -g_val * kv
+    c = np.cos(2 * np.pi * np.arange(L // 2 + 1) / L)
+    t_kin = np.arccos(_np_clip(math.cos(m) * c[:, None, None] * c[None, :, None] * c[None, None, :], -1.0, 1.0)) - m
+
+    def mv(u: NDArray[np.float64]) -> NDArray[np.float64]:
+        grid = np.zeros(shp)
+        grid.ravel()[on_grid] = (u / sq)[of_orbit] / sw
+        out: NDArray[np.float64] = sfft.idctn(t_kin * sfft.dctn(grid, type=1), type=1).ravel()[on_grid] * sw
+        return np.asarray(np.bincount(of_orbit, weights=out, minlength=n_orbits) / sq + v_pot * u, dtype=np.float64)
+
+    lin_op: Any = getattr(spla, "LinearOperator")((n_orbits, n_orbits), matvec=mv, dtype=np.float64)
+    ev = getattr(spla, "eigsh")(lin_op, k=1, which="SA", tol=1e-10, v0=np.random.default_rng(1).normal(size=n_orbits),
+                                return_eigenvectors=False)
+    return float(ev[0]) / (-math.tan(m) * (g_val / math.pi) ** 2 / 2.0)
+
+
 def _resolve_net_params(
     L: int | None,
     a_B: float | None,

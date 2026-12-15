@@ -35,6 +35,26 @@ def test_light_charges_electron_and_nucleon() -> None:
     assert ch["q_e_times_q_p"] == -1
 
 
+def test_the_walks_kinetic_energy_only_crosses_between_the_sublattices() -> None:
+    """arccos(cos m P) - m = (pi/2 - m) - arcsin(cos m P), and arcsin(cos m P) = B(P^2) P: the hop applied on the step-2
+    grid of the even places is the whole half box's transform, in all eight parity sectors (L = 32, 48); and the levels
+    of a sector's orbits under the axis orders it keeps are its lowest levels (L = 64, a_B = 3)."""
+    import math
+    import numpy as np
+    m = math.pi / 4.0
+    for L in (32, 48):
+        for par in ("eee", "eeo", "eoe", "oee", "eoo", "oeo", "ooe", "ooo"):
+            sec = kernel.build_sector(L, 0.3, m, par, -1)
+            v = np.random.default_rng(L).normal(size=sec.n)
+            assert np.abs(sec.matvec(v) - sec.matvec_by_cosines(v)).max() < 1e-12, (L, par)
+    alpha = 1.0 / (math.tan(m) * 3.0)
+    for par, k in (("eee", 2), ("eeo", 2), ("ooe", 1)):
+        sec = kernel.build_sector(64, alpha, m, par, -1)
+        by_orbits, by_places = kernel.solve_sector(sec, k), kernel.solve_sector(sec, k + 1, by_orbits=False)[:k]
+        assert sec.n_orbits < sec.n
+        assert max(abs(a - b) for a, b in zip(by_orbits, by_places)) < 1e-10, (par, by_orbits, by_places)
+
+
 def test_hydrogen_levels_and_lines_from_light_kernel() -> None:
     res = kernel.run_hydrogen_from_light(cases=((3.0, 192), (4.0, 256)))
     row4 = res["rows"][1]

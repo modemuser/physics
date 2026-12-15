@@ -21,6 +21,18 @@ def test_the_walk_runs_light_at_one_step_a_tick() -> None:
     assert abs(CN.compton_length(QUARTER) - 1) < 1e-12
 
 
+def test_the_1s_needs_one_place_an_orbit_of_the_cube() -> None:
+    """The net and -g K(r) keep the cube's 48 symmetries about the heavy place; the 1s is their trivial representation.
+    The orbits 0 <= x <= y <= z <= L/2 cover the L^3/4 places once each, and the 1s solved on the orbits is the 1s
+    solved on every place (a_B = 4, L = 48 at m = pi/4; a_B = 3, L = 32 at m = pi/8)."""
+    from physics.atoms import on_the_net
+    for side in (32, 48, 50):
+        orbits, places = on_the_net.net_orbit_count(side)
+        assert places == side ** 3 // 4 and orbits < places // 24
+    for a, m, side in ((4.0, QUARTER, 48), (3.0, EIGHTH, 32)):
+        assert abs(CN.core_shift(a, m, side) - CN.core_shift_by_places(a, m, side)) < 1e-10
+
+
 def test_the_nets_ground_lies_deeper_by_c_over_a_B_squared() -> None:
     """delta_1s = E_1s/E1c - 1: 0.50 at a_B = 4 (run 1933's core); a_B^2 delta settles near 4 at m = pi/4 (a_B = 8, 12, 16)."""
     assert abs(CN.core_shift(4.0, QUARTER) - 0.5014) < 2e-3

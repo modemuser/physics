@@ -59,9 +59,16 @@ def box_for(a_B: float) -> int:
 
 
 def core_shift(a_B: float, m: float, L: int | None = None) -> float:
-    """delta_1s = E_1s/E1c - 1 on the net, the walker bound by -g K(r) with g = pi/(tan m a_B)"""
-    L = box_for(a_B) if L is None else L
-    return on_the_net.net_atom(L=L, a_B=a_B, m=m, k=2, potential="kernel")[0][0] - 1.0
+    """delta_1s = E_1s/E1c - 1 on the net, the walker bound by -g K(r) with g = pi/(tan m a_B): the 1s solved once per
+    orbit of the cube's 48 symmetries (on_the_net.net_ground; core_shift_by_places is the whole box's solve)"""
+    side = box_for(a_B) if L is None else L
+    return on_the_net.net_ground(side, a_B, m) - 1.0
+
+
+def core_shift_by_places(a_B: float, m: float, L: int | None = None) -> float:
+    """delta_1s from net_atom's solve over every place of the box: the check of core_shift on a small box"""
+    side = box_for(a_B) if L is None else L
+    return on_the_net.net_atom(L=side, a_B=a_B, m=m, k=2, potential="kernel")[0][0] - 1.0
 
 
 def relativistic_part(m: float) -> float:

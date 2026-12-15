@@ -44,6 +44,10 @@ _np_lstsq: Any = getattr(np.linalg, "lstsq")
 _np_where: Any = getattr(np, "where")
 _np_flatnonzero: Any = getattr(np, "flatnonzero")
 _np_clip: Any = getattr(np, "clip")
+_np_concatenate: Any = getattr(np, "concatenate")
+_np_count_nonzero: Any = getattr(np, "count_nonzero")
+_np_sort: Any = getattr(np, "sort")
+_np_unique: Any = getattr(np, "unique")
 _sfft_dct: Any = getattr(sfft, "dct")
 _sfft_idct: Any = getattr(sfft, "idct")
 _sfft_dst: Any = getattr(sfft, "dst")
@@ -307,7 +311,17 @@ def walk_kernel_at(dx: FloatArray, dy: FloatArray, dz: FloatArray) -> FloatArray
 
 @dataclass(frozen=True)
 class ParitySector:
-    """Parity sector (px, py, pz) in {'e', 'o'}^3 on periodic BCC box L (L % 4 == 0)."""
+    """Parity sector (px, py, pz) in {'e', 'o'}^3 on periodic BCC box L (L % 4 == 0).
+
+    The places are ordered even sublattice first (all coordinates even, n_even of them, a dense grid shape_even), then
+    the odd one (shape_odd). The walk's kinetic energy is
+
+        arccos(cos m P) - m = (pi/2 - m) - arcsin(cos m P),   arcsin(cos m P) = B(P^2) P,   B(s^2) = arcsin(cos m s)/s,
+
+    P the hop (the mean over the eight links), cos qx cos qy cos qz in momentum. P takes a walker from one sublattice
+    to the other, P^2 keeps it: apart from the constant, the kinetic energy only crosses between the sublattices, and
+    B(P^2) acts on the even sublattice alone, a grid of step 2 whose cosine and sine transforms are 1/8 of the half
+    box's (matvec; matvec_by_cosines is the transform over the whole half box)."""
 
     L: int
     par: str
@@ -319,6 +333,13 @@ class ParitySector:
     t_kin: FloatArray
     v_pot: FloatArray
     n: int
+    n_even: int
+    shape_even: tuple[int, int, int]
+    shape_odd: tuple[int, int, int]
+    b_hop: FloatArray
+    of_orbit: IntArray
+    n_orbits: int
+    m: float
 
     def _transform(self, arr: FloatArray, inverse: bool = False) -> FloatArray:
         out = arr
@@ -330,14 +351,42 @@ class ParitySector:
             out = np.asarray(fn(out, type=1, axis=ax_i), dtype=np.float64)
         return out
 
-    def matvec(self, vec: FloatArray) -> FloatArray:
+    def matvec_by_cosines(self, vec: FloatArray) -> FloatArray:
+        """the kinetic energy's symbol arccos(cos m c) - m applied by the transform over the whole half box"""
         grid = np.zeros(self.shape, dtype=np.float64)
         grid.ravel()[self.idx] = vec * self.inv_sw
         out = self._transform(self.t_kin * self._transform(grid, inverse=False), inverse=True)
         return out.ravel()[self.idx] * self.sw + self.v_pot * vec
 
+    def _b_even(self, arr: FloatArray) -> FloatArray:
+        """B(P^2) on the even sublattice: its type-I transform (step 2), the symbol, back"""
+        return self._transform(self.b_hop * self._transform(arr, inverse=False), inverse=True)
 
-def _build_sector(L: int, alpha: float, m: float, par: str, q_product: int) -> ParitySector:
+    def _hop(self, arr: FloatArray, to_odd: bool) -> FloatArray:
+        """P between the sublattices, one axis at a time: (f(x - 1) + f(x + 1))/2, the sector's mirrors at 0 and L/2"""
+        out = arr
+        for ax_i, p in enumerate(self.par):
+            a = np.moveaxis(out, ax_i, 0)
+            if to_odd and p == "o":       # sin: the even places 0 and L/2 carry nothing
+                z = np.zeros((1,) + a.shape[1:])
+                a = _np_concatenate([z, a, z])
+            elif not to_odd and p == "e":  # cos: the odd place -1 is 1, L/2 + 1 is L/2 - 1
+                a = _np_concatenate([a[:1], a, a[-1:]])
+            out = np.moveaxis(0.5 * (a[:-1] + a[1:]), 0, ax_i)
+        return out
+
+    def matvec(self, vec: FloatArray) -> FloatArray:
+        f = vec * self.inv_sw
+        f_e = f[: self.n_even].reshape(self.shape_even)
+        f_o = f[self.n_even :].reshape(self.shape_odd)
+        c0 = math.pi / 2.0 - self.m
+        out = np.empty(self.n, dtype=np.float64)
+        out[: self.n_even] = (c0 * f_e - self._b_even(self._hop(f_o, to_odd=False))).ravel()
+        out[self.n_even :] = (c0 * f_o - self._hop(self._b_even(f_e), to_odd=True)).ravel()
+        return out * self.sw + self.v_pot * vec
+
+
+def build_sector(L: int, alpha: float, m: float, par: str, q_product: int) -> ParitySector:
     if L % 4 != 0:
         raise ValueError(f"L must be divisible by 4, got {L}")
     half = L // 2
@@ -357,8 +406,14 @@ def _build_sector(L: int, alpha: float, m: float, par: str, q_product: int) -> P
     gx = axes[0][0][:, None, None].astype(np.int64)
     gy = axes[1][0][None, :, None].astype(np.int64)
     gz = axes[2][0][None, None, :].astype(np.int64)
-    sel = ((gx % 2) == (gy % 2)) & ((gy % 2) == (gz % 2))
-    idx = np.asarray(_np_flatnonzero(sel.ravel()), dtype=np.intp)
+    even = (gx % 2 == 0) & (gy % 2 == 0) & (gz % 2 == 0)
+    odd = (gx % 2 == 1) & (gy % 2 == 1) & (gz % 2 == 1)
+    idx = np.asarray(_np_concatenate([_np_flatnonzero(even.ravel()), _np_flatnonzero(odd.ravel())]), dtype=np.intp)
+    n_even = int(even.sum())
+    shape_even = (int(_np_count_nonzero(axes[0][0] % 2 == 0)), int(_np_count_nonzero(axes[1][0] % 2 == 0)),
+                  int(_np_count_nonzero(axes[2][0] % 2 == 0)))
+    shape_odd = (int(_np_count_nonzero(axes[0][0] % 2 == 1)), int(_np_count_nonzero(axes[1][0] % 2 == 1)),
+                 int(_np_count_nonzero(axes[2][0] % 2 == 1)))
     ix, iy, iz = np.unravel_index(idx, shp)
     vx = axes[0][0][ix]
     vy = axes[1][0][iy]
@@ -370,6 +425,23 @@ def _build_sector(L: int, alpha: float, m: float, par: str, q_product: int) -> P
     c0, c1, c2 = np.cos(axes[0][2]), np.cos(axes[1][2]), np.cos(axes[2][2])
     cphi = c0[:, None, None] * c1[None, :, None] * c2[None, None, :]
     t_kin = np.asarray(np.arccos(_np_clip(math.cos(m) * cphi, -1.0, 1.0)) - m, dtype=np.float64)
+    # B(P^2) on the even sublattice: cos^2 q = (1 + cos 2q)/2 at the even places' own frequencies 2q = pi j/(L/4)
+    c2_axes: list[FloatArray] = []
+    for a, p in enumerate(par):
+        n_e = shape_even[a]
+        j = np.arange(n_e, dtype=np.float64) if p == "e" else np.arange(1, n_e + 1, dtype=np.float64)
+        c2_axes.append(np.asarray((1.0 + np.cos(math.pi * j / float(half // 2))) / 2.0, dtype=np.float64))
+    s_hop = np.sqrt(c2_axes[0][:, None, None] * c2_axes[1][None, :, None] * c2_axes[2][None, None, :])
+    mu = math.cos(m)
+    b_hop = np.full(s_hop.shape, mu)
+    pos = s_hop > 0.0
+    b_hop[pos] = np.arcsin(mu * s_hop[pos]) / s_hop[pos]
+    # the axis orders the sector keeps (axes of one parity can be exchanged): one entry per orbit
+    coords: Any = np.asarray(_np_stack([vx, vy, vz]), dtype=np.int64)
+    for group in [[a for a in range(3) if par[a] == p] for p in "eo"]:
+        if len(group) > 1:
+            coords[group] = _np_sort(coords[group], axis=0)
+    of_orbit = np.asarray(_np_unique(coords, axis=1, return_inverse=True)[1], dtype=np.intp).ravel()
     return ParitySector(
         L=L,
         par=par,
@@ -381,14 +453,32 @@ def _build_sector(L: int, alpha: float, m: float, par: str, q_product: int) -> P
         t_kin=t_kin,
         v_pot=v_pot,
         n=len(idx),
+        n_even=n_even,
+        shape_even=shape_even,
+        shape_odd=shape_odd,
+        b_hop=b_hop,
+        of_orbit=of_orbit,
+        n_orbits=int(of_orbit.max()) + 1,
+        m=float(m),
     )
 
 
-def _solve_sector(sec: ParitySector, k_eigs: int) -> list[float]:
+def solve_sector(sec: ParitySector, k_eigs: int, by_orbits: bool = True) -> list[float]:
+    """The lowest k_eigs levels of the sector, by default those symmetric under the axis orders the sector keeps
+    (eee: all six; eeo, ooe: x <-> y): the 1s and 2s, the 2p_z and 3p_z, the 3d_xy all are. In the orthonormal basis of
+    orbit sums u = sqrt(|orbit|) psi the operator stays symmetric; by_orbits=False solves on every place."""
     lin_op_cls: Any = getattr(spla, "LinearOperator")
     eigsh_fn: Any = getattr(spla, "eigsh")
-    op: Any = lin_op_cls((sec.n, sec.n), matvec=sec.matvec, dtype=np.float64)
-    v0 = np.random.default_rng(1).normal(size=sec.n)
+    sq = np.sqrt(np.bincount(sec.of_orbit, minlength=sec.n_orbits).astype(np.float64))
+
+    def on_orbits(u: FloatArray) -> FloatArray:
+        out = sec.matvec((u / sq)[sec.of_orbit])
+        return np.asarray(np.bincount(sec.of_orbit, weights=out, minlength=sec.n_orbits) / sq, dtype=np.float64)
+
+    mv: Callable[[FloatArray], FloatArray] = on_orbits if by_orbits else sec.matvec
+    n_dim = sec.n_orbits if by_orbits else sec.n
+    op: Any = lin_op_cls((n_dim, n_dim), matvec=mv, dtype=np.float64)
+    v0 = np.random.default_rng(1).normal(size=n_dim)
     ncv = max(2 * k_eigs + 8, 20)
     ev_raw = eigsh_fn(op, k=k_eigs, which="SA", tol=1e-9, ncv=ncv, maxiter=100000, v0=v0, return_eigenvectors=False)
     return sorted(float(x) for x in ev_raw)
@@ -406,9 +496,9 @@ def run_hydrogen_from_light(
     for a_b, l_box in cases:
         alpha = 1.0 / (m_mass * a_b)
         e1_c = -m_mass * (alpha ** 2) / 2.0
-        ev_eee = _solve_sector(_build_sector(l_box, alpha, m, "eee", q_prod), 3)
-        ev_eeo = _solve_sector(_build_sector(l_box, alpha, m, "eeo", q_prod), 2)
-        ev_ooe = _solve_sector(_build_sector(l_box, alpha, m, "ooe", q_prod), 1)
+        ev_eee = solve_sector(build_sector(l_box, alpha, m, "eee", q_prod), 2)   # the 1s and 2s: the next is the 3s
+        ev_eeo = solve_sector(build_sector(l_box, alpha, m, "eeo", q_prod), 2)
+        ev_ooe = solve_sector(build_sector(l_box, alpha, m, "ooe", q_prod), 1)
 
         e_1s, e_2s = ev_eee[0], ev_eee[1]
         e_2p, e_3p = ev_eeo[0], ev_eeo[1]

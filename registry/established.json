@@ -4289,5 +4289,104 @@
   "records": [],
   "runs": [],
   "note": "Expected failure: no linear-response susceptibility or bath dissipation kernel on the walk."
+ },
+ {
+  "id": "H-183",
+  "name": "Friedmann cosmic expansion equations",
+  "kind": "root",
+  "module": "physics.spacetime.friedmann",
+  "test": "src/python/physics/tests/established/test_est_cosmology.py::test_target_H_183_friedmann_equations",
+  "tier": 1,
+  "source": "A. Friedmann, 'Ueber die Kruemmung des Raumes', Z. Phys. 10, 377-386 (1922), doi:10.1007/BF01332580 (Crossref checked).",
+  "statement": "Homogeneous isotropic expansion obeys Friedmann equations (dot a / a)^2 = 8 pi G rho / 3 - k / a^2 + Lambda / 3 derived without putting in continuum FLRW metrics.",
+  "cost": "months",
+  "source_status": "checked",
+  "cites": [
+   "friedmann1922"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": [],
+  "note": "Expected failure: spacetime.cosmology currently puts in FLRW dynamics rather than deriving it from the discrete stack."
+ },
+ {
+  "id": "H-184",
+  "name": "Hubble-Lemaitre expansion law and H0 (low-redshift limit)",
+  "kind": "limit",
+  "limit_of": "H-183",
+  "module": "physics.spacetime.friedmann",
+  "test": "src/python/physics/tests/established/test_est_cosmology.py::test_target_H_184_hubble_lemaitre_law_limit",
+  "tier": 1,
+  "source": "E. Hubble, 'A Relation Between Distance and Radial Velocity Among Extra-Galactic Nebulae', PNAS 15, 168-173 (1929), doi:10.1073/pnas.15.3.168; Planck 2018 Table 2 H0 = 67.66(42) km/s/Mpc (Crossref checked).",
+  "statement": "In the low-redshift limit z << 1, cosmic recession obeys v = H0 d with H0 matching Planck 2018 Table 2 within 3 sigma.",
+  "cost": "months",
+  "source_status": "checked",
+  "cites": [
+   "hubble1929",
+   "planck2020"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": [],
+  "note": "Expected failure: depends on derived Friedmann expansion (H-183) to predict H0 without putting in cosmic age/rate."
+ },
+ {
+  "id": "H-185",
+  "name": "Dark energy and late-time cosmic acceleration (Omega_Lambda)",
+  "kind": "root",
+  "module": "physics.spacetime.dark_energy",
+  "test": "src/python/physics/tests/established/test_est_cosmology.py::test_target_H_185_dark_energy_acceleration",
+  "tier": 1,
+  "source": "A. G. Riess et al., Astron. J. 116, 1009-1038 (1998), doi:10.1086/300499; S. Perlmutter et al., ApJ 517, 565-586 (1999), doi:10.1086/307221; Planck 2018 Table 2 Omega_Lambda = 0.6889(56) (Crossref checked).",
+  "statement": "Late-time accelerated cosmic expansion driven by vacuum energy Omega_Lambda matching Planck 2018 Table 2 within 3 sigma.",
+  "cost": "months",
+  "source_status": "checked",
+  "cites": [
+   "riess1998",
+   "perlmutter1999",
+   "planck2020"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": [],
+  "note": "Expected failure: no derived cosmological constant or dark-energy fraction Omega_Lambda exists."
+ },
+ {
+  "id": "H-186",
+  "name": "Cosmic baryon asymmetry (Omega_b h^2)",
+  "kind": "root",
+  "module": "physics.spacetime.baryogenesis",
+  "test": "src/python/physics/tests/established/test_est_cosmology.py::test_target_H_186_baryon_asymmetry",
+  "tier": 1,
+  "source": "Planck Collaboration VI (N. Aghanim et al.), Astron. Astrophys. 641, A6 (2020), Table 2 omega_b = 0.02242(14) (checked in physics.data.planck).",
+  "statement": "Dynamical baryon-number, C/CP violation, and out-of-equilibrium departure predict relic baryon density Omega_b h^2 matching Planck 2018 within 3 sigma.",
+  "cost": "months",
+  "source_status": "checked",
+  "cites": [
+   "planck2020"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": [],
+  "note": "Expected failure: no dynamical baryogenesis mechanism exists."
+ },
+ {
+  "id": "H-187",
+  "name": "Big Bang Nucleosynthesis constraints (N_nu, Omega_b h^2)",
+  "kind": "table",
+  "module": "physics.spacetime.bbn",
+  "test": "src/python/physics/tests/established/test_est_cosmology.py::test_target_H_187_bbn_abundances_table",
+  "tier": 1,
+  "source": "B. D. Fields, K. A. Olive, T.-H. Yeh, and C. Young, 'Big-Bang Nucleosynthesis after Planck', JCAP 03 (2020) 010, arXiv:1912.01132, doi:10.1088/1475-7516/2020/03/010 (N_nu = 2.86 +- 0.15); Planck 2018 Table 2 omega_b (Crossref and arXiv checked).",
+  "statement": "Primordial light-element synthesis agrees with BBN effective neutrino count N_nu and baryon density Omega_b h^2 within 2 sigma.",
+  "cost": "months",
+  "source_status": "checked",
+  "cites": [
+   "planck2020"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": [],
+  "note": "Expected failure: no dynamical early-universe weak freeze-out or nuclear reaction network exists."
  }
 ]

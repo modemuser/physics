@@ -1,5 +1,5 @@
 """The targets of the electron shells: dimensionless measured numbers, each with its error bar, that the structure must
-reach (part 3; atoms.measured has the measured shells, atoms.on_the_net the atom on the net). Today none is reached: no
+reach (part 3; data.nist has the measured shells, atoms.on_the_net the atom on the net). Today none is reached: no
 target has a prediction, and the tests say so.
 """
 from __future__ import annotations
@@ -10,7 +10,7 @@ from typing import Callable, Optional, Sequence
 
 import numpy as np
 
-from physics.atoms.measured import Value, binding, closed_shells, ionization_energies, level, limit
+from physics.data.nist import Value, binding, closed_shells, ionization_energies, level, limit
 from physics.atoms.on_the_net import net_atom, net_atom_raw
 
 

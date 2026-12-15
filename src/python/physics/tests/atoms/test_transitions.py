@@ -143,7 +143,7 @@ def _deuterium_today() -> str:
     """today's reach on deuterium's rows, computed; and the rows with the deuteron's radius in the package's size term"""
     try:
         rows = _pulls("D")
-        from physics import codata
+        from physics.data import codata
         from physics.atoms import lamb, transitions as X
     except (ImportError, AttributeError) as e:
         return f"no package frequencies yet ({e})"
@@ -178,7 +178,7 @@ def test_target_every_measured_deuterium_transition_is_the_packages_within_its_e
 def _per_hundredth_fm(t) -> float:
     """how far a row's package frequency moves, kHz, when the nucleus's radius grows by 0.01 fm: the size term
     (2/3)(Z alpha)^4 mu^3 r^2/n^3 goes as r^2, so d nu = 2 (0.01 fm/r) times its share of nu"""
-    from physics import codata
+    from physics.data import codata
     from physics.atoms import lamb, transitions as X
     size = lambda n, l, j, iso: lamb.finite_size(n, l, 1, X.alpha(), X.reduced_mass(iso))
     r = codata.value("proton rms charge radius")[0]

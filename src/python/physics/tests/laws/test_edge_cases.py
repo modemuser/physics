@@ -15,13 +15,14 @@ from physics import e8, particles as P
 from physics.e8 import Root
 from physics.machine import loop as Lp, tick, world
 from physics.modem.places import Places
-from physics.nuclei import measured, seesaws as S
+from physics.nuclei import seesaws as S
+from physics.data import iaea
 
 SLOTS = S.all_slots()
 
 
 def _ground_rows() -> list[dict[str, str]]:
-    with open(os.path.join(measured.DATA, "iaea_ground_states.csv")) as f:
+    with open(os.path.join(iaea.DATA, "iaea_ground_states.csv")) as f:
         return list(csv.DictReader(f))
 
 

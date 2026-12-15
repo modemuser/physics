@@ -4,8 +4,8 @@ states the target (tests/targets.py), never a passing test that asserts the miss
 The guard reads every test module, in five readings. A test_ function without @expected_failure is a miss written as a
 pass when
   1. its docstring speaks of a published or measured target AND of a miss (MISS, TARGET); or
-  2. it sets the package against a measured value from one of rule 3's data modules (physics.codata,
-     particles.measured, atoms.measured, nuclei.measured, spacetime.measured: a difference or quotient with the package
+  2. it sets the package against a measured value from one of rule 3's data modules (physics.data.codata,
+     data.pdg, data.nist, data.iaea, data.planck: a difference or quotient with the package
      on one side and only measured values on the other, followed through the module's names and the test's own, or a
      helper that sets the package's formula against the same formula fed the measured table) and
        - asserts a band on it that leaves out agreement: lo < x < hi leaving out both 0 and 1, x > k or x < -k with
@@ -22,7 +22,7 @@ pass when
      (particles.mixing's ckm_measured, pmns_pulls ...), or a call whose name says measured; or
   6. its name or docstring says a miss (SAID) and it calls a function of the package that reads a measured value
      itself or through the functions it calls, followed up to DEPTH calls deep across the package's modules
-     (hand_pairing.quark_verdict -> compare -> quark_angle.triple, which reads particles.measured; hydrogen's
+     (hand_pairing.quark_verdict -> compare -> quark_angle.triple, which reads data.pdg; hydrogen's
      scale_ratio_audit, which reads CODATA's alpha and m_p/m_e through config); physics.config is followed only into a
      setting whose value reads a data module (config.get("alpha_em") reads CODATA, config.get("turn") reads nothing
      measured).
@@ -66,8 +66,8 @@ OLDER: set[tuple[str, str]] = set()
 # through): a test that sets the package against a measured value (from one of the data modules, directly or through a
 # name built from one) and asserts a band on the deviation that leaves out agreement, or says in its name, docstring or
 # comments that it is off and bounds the deviation by a typed number. The data modules, as rule 3 names them:
-DATA_MODULES = ("physics.codata", "physics.particles.measured", "physics.atoms.measured", "physics.nuclei.measured",
-                "physics.spacetime.measured", "physics.data.codata_transitions")
+DATA_MODULES = ("physics.data.codata", "physics.data.codata_transitions", "physics.data.pdg", "physics.data.nist",
+                "physics.data.iaea", "physics.data.planck", "physics.data.gwtc", "physics.data.gpb")
 # words of a miss, read in a test's name, docstring and comments, only where the test sets the package against a
 # measured value
 OFF = re.compile(r"\bmiss(?:es|ed)?\b|\bmean miss\b|per ?cent off|%\s*off|\boff (?:CODATA|PDG|NIST|IAEA|Planck|the measured)"
@@ -346,7 +346,7 @@ def misses_pinned_in_the_package(source: str) -> list[str]:
 # test_mixing's test_the_ckm_is_missed and test_the_pmns_is_missed and test_mixing_broken's test_the_ckm_is_missed,
 # whose measured values come through the package (mixing.ckm_measured, measured_wolfenstein, pmns_pulls), so no data
 # module is imported in the test and no deviation is seen; and test_families_from_the_side's
-# test_the_modems_family_splits_are_smaller_than_every_measured_step, which imports particles.measured but sets the
+# test_the_modems_family_splits_are_smaller_than_every_measured_step, which imports data.pdg but sets the
 # measured steps against the package's largest split by a plain comparison (x > top), no difference or quotient, and
 # whose words ('smaller than every measured') OFF did not know. A test whose name or docstring says a miss and that
 # reads a measured value by any road asserts the miss.
@@ -602,7 +602,7 @@ def test_the_guard_sees_a_miss_written_as_a_pass() -> None:
 AUDIT_FIVE = {
     "test_layers_sheet": '''
 from fractions import Fraction
-from physics import codata
+from physics.data import codata
 from physics.modem import projection
 def test_rates_and_couplings_through_the_six_layers() -> None:
     """comparing sin^2 theta_W = 15/64 against CODATA weak mixing angle"""
@@ -614,9 +614,10 @@ def test_rates_and_couplings_through_the_six_layers() -> None:
 ''',
     "spacetime/test_cosmos": '''
 from fractions import Fraction
-from physics import codata
+from physics.data import codata
 from physics.modem import projection as P
-from physics.spacetime import cosmos, measured as C
+from physics.spacetime import cosmos
+from physics.data import planck as C
 def test_the_hubble_constant_from_1920() -> None:
     """with the machine's 2^-127 H0 = 66.99, 1.6 sigma low"""
     G, mp, c = (codata.value(q)[0] for q in ("G", "m_p", "c"))
@@ -625,7 +626,7 @@ def test_the_hubble_constant_from_1920() -> None:
     assert abs(h_machine - 66.99) < 0.01 and 1.5 < (H - h_machine) / s < 1.7
 ''',
     "particles/test_anomalous_moment": '''
-from physics import codata
+from physics.data import codata
 from physics.particles import anomalous_moment as A
 def test_against_schwinger_a_miss_by_ten() -> None:
     """a_e comes out 9.52 to 10.05 times the measured anomaly"""
@@ -636,10 +637,10 @@ def test_against_schwinger_a_miss_by_ten() -> None:
 ''',
     "atoms/test_field": '''
 def test_first_ionization_takes_the_p_electron() -> None:
-    """Hartree-Fock below NIST (atoms.measured) and within 15 per cent of it for each"""
-    from physics.atoms import measured
+    """Hartree-Fock below NIST (data.nist) and within 15 per cent of it for each"""
+    from physics.data import nist
     from physics.atoms.field import hartree_fock as X
-    ie = measured.ionization_energies(0)
+    ie = nist.ionization_energies(0)
     for z in range(5, 11):
         hf, nist = X.first_ionization(z), ie[z][1].x
         assert 0.85 * nist < hf < nist, (z, hf, nist)
@@ -647,7 +648,7 @@ def test_first_ionization_takes_the_p_electron() -> None:
     "nuclei/test_chart": '''
 import numpy as np
 from physics.nuclei import chart as nu
-from physics.nuclei.measured import ground_states
+from physics.data.iaea import ground_states
 M = dict(ground_states())
 MISS = {k: nu.binding(*k) - M[k] for k in M}
 def mean_miss() -> float:
@@ -659,17 +660,18 @@ def test_whole_table_mean_miss():
 }
 
 AGREEMENTS = '''
-from physics import codata
-from physics.atoms import measured
+from physics.data import codata
+from physics.data import nist
 from physics.modem import lens, projection
-from physics.spacetime import cosmos, measured as C
+from physics.spacetime import cosmos
+from physics.data import planck as C
 def test_a_difference_within_the_error() -> None:
     """The package's value meets CODATA's within its error."""
     v, s, _ = codata.value("weak mixing angle")
     assert abs(projection.weak_mixing(0) - v) <= s
 def test_a_ratio_band_round_one() -> None:
     """Within a per mille of NIST."""
-    assert 0.999 < lens.seen_binding(1, 2) / measured.ionization_energies(0)[1][1].x < 1.001
+    assert 0.999 < lens.seen_binding(1, 2) / nist.ionization_energies(0)[1][1].x < 1.001
 def test_the_data_alone() -> None:
     """A fact of the measured table: the masses lie in their band (no package value in it)."""
     H, s, _ = C.table2("H0")
@@ -695,7 +697,7 @@ CEILINGS_AND_PINS = {
     "nuclei/test_chart": '''
 import numpy as np
 from physics.nuclei import chart as nu
-from physics.nuclei.measured import ground_states
+from physics.data.iaea import ground_states
 M = dict(ground_states())
 MISS = {k: nu.binding(*k) - M[k] for k in M}
 def mean_miss(sel=lambda Z, N: True) -> float:
@@ -758,8 +760,9 @@ MISS_BAND = (6, 8)
 LEFT_ALONE = '''
 import numpy as np
 from physics.nuclei import chart as nu
-from physics.nuclei.measured import ground_states
-from physics.particles import measured as PM, pdg_views as V
+from physics.data.iaea import ground_states
+from physics.data import pdg as PM
+from physics.particles import pdg_views as V
 M = dict(ground_states())
 MISS = {k: nu.binding(*k) - M[k] for k in M}
 def refit(build, sel=lambda Z, N: True):
@@ -844,7 +847,7 @@ def test_the_ckm_is_missed() -> None:
     "modem/test_families_from_the_side": '''
 import math
 from physics.modem import families_from_the_side as FS
-from physics.particles import measured as PM
+from physics.data import pdg as PM
 TRIPLES = {"charged leptons": ("S003", "S004", "S035")}
 def test_the_modems_family_splits_are_smaller_than_every_measured_step() -> None:
     """Each of the measured triple's two steps is larger than every modem split."""
@@ -859,7 +862,7 @@ SAID_LEFT_ALONE = '''
 import math
 from physics.particles import mixing as X
 from physics.particles import hand_pairing as H
-from physics.particles import measured as PM
+from physics.data import pdg as PM
 def test_the_partners_v_has_an_exact_one() -> None:
     """The partners' V: an exact 1 and a rotation, J = 0 (a fact of the package; that it is the CKM is a target)."""
     r = X.try_result("partners", (1, 2, 3))

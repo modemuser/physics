@@ -6,10 +6,11 @@ from physics import config
 import math
 from fractions import Fraction
 
-from physics import codata
+from physics.data import codata
 from physics.e8 import inner
 from physics.modem import projection, screening as SC
-from physics.particles import goldstones as G, measured as M
+from physics.particles import goldstones as G
+from physics.data import pdg as M
 
 BUDGET = config.get("alpha_one_loop_budget")
 

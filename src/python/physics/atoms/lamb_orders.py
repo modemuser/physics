@@ -131,7 +131,7 @@ def muon_pairs(n: int, l: int, Z: int, alpha: float, m: float, mu: float) -> flo
     if l:
         return 0.0
     from physics.atoms.lamb import screening_share
-    from physics.particles import measured as PM
+    from physics.data import pdg as PM
     ratio = PM.mass("S003").value / PM.mass("S004").value                   # m/m_mu, the PDG's masses
     za, half = Z * alpha, alphabet.half_turn()                               # pi, the half turn
     return 4 * alpha * za ** 4 * mu ** 3 / (3 * half * n ** 3 * m * m) * screening_share(alpha) * ratio ** 2

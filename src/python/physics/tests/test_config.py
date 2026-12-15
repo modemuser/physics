@@ -58,7 +58,7 @@ def test_every_module_using_borrowed_law_lists_it() -> None:
     expected_by_mod: dict[str, set[str]] = {}
     for s in law_entries:
         for ref in s.used_by:
-            mod_name = ref.rsplit(".", 1)[0]      # the module's path under physics, e.g. atoms.measured
+            mod_name = ref.rsplit(".", 1)[0]      # the module's path under physics, e.g. data.nist
             expected_by_mod.setdefault(mod_name, set()).add(s.name)
 
     py_files = sorted(p for p in pkg_dir.rglob("*.py") if "tests" not in p.parts)
@@ -141,14 +141,14 @@ TYPED_ALLOWED: dict[str, str] = {}    # "path value": why a literal near a CODAT
 
 def test_put_ins_and_constants_live_in_config() -> None:
     """14 Dec: every put-in number sits in config, where the user can see and turn it; a module flagged PUT IN reads
-    config; no measured constant is typed into the package or its tests (CODATA's values come from physics.codata).
+    config; no measured constant is typed into the package or its tests (CODATA's values come from physics.data.codata).
     A literal of seven or more significant digits is caught within 1e-8 of any CODATA value at any decimal prefix
     (eV, keV, MeV, GeV; m^-1 and cm^-1; m and fm), so CODATA's rows in eV, MeV and m^-1 also catch their values in
     the other prefixes (the Hartree's 219474.63 cm^-1 is its 2.19474631e7 m^-1). A model's number that falls near a
     constant goes on TYPED_ALLOWED with its reason. The measured transitions of physics.data.codata_transitions
     (CODATA 2022's Table XI) are scanned the same way."""
     import ast, math, os, re
-    from physics import codata
+    from physics.data import codata
     for name in ("gravity_halvings", "universe_combinations", "strong_per_day", "weak_per_day"):
         assert config.setting(name).kind == "put in" and name in config.PRICES, name
     root = os.path.dirname(os.path.abspath(config.__file__))

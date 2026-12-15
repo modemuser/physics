@@ -24,12 +24,12 @@ class Atom:
 
     @property
     def symbol(self) -> str:
-        from physics.atoms import measured
-        return measured.ionization_energies(0)[self.Z][0]
+        from physics.data import nist
+        return nist.ionization_energies(0)[self.Z][0]
 
     def ionization_measured(self, charge: int = 0) -> Any:
-        from physics.atoms import measured
-        return measured.ionization_energies(charge)[self.Z][1]
+        from physics.data import nist
+        return nist.ionization_energies(charge)[self.Z][1]
 
     def configuration(self) -> dict[str, int]:
         from physics.atoms import valence

@@ -28,7 +28,7 @@ from numpy.typing import NDArray
 
 from physics import alphabet
 from physics import config
-from physics.atoms import measured as atom
+from physics.data import nist as atom
 from physics.atoms.walkers import feynman_kac
 from physics.light import exchange
 from physics.quantum import fermions, thread

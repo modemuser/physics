@@ -6,7 +6,7 @@ from __future__ import annotations
 import math
 import sys
 
-from physics.particles import measured as M
+from physics.data import pdg as M
 
 STANDARD_MODEL = {"S003": "e", "S004": "mu", "S035": "tau", "S043": "W", "S044": "Z", "S126": "H",
                   "Q001": "d", "Q002": "u", "Q003": "s", "Q004": "c", "Q005": "b", "Q007": "t"}
@@ -17,7 +17,7 @@ def test_the_standard_model_is_in_the_table() -> None:
     """Every quark, lepton and boson of the standard model with a measured mass, and the nucleons and pions; masses in
     MeV whatever unit the PDG gives. The reader picks the right rows: the electron's, the proton's and the neutron's
     mass agree with CODATA's energy equivalents (a second source) within the PDG's own error."""
-    from physics import codata
+    from physics.data import codata
     for pid in {**STANDARD_MODEL, **HADRONS}:
         m = M.mass(pid)
         assert m.value > 0 and m.unit == "MeV", (pid, m)
@@ -202,7 +202,7 @@ def test_the_couplings_of_the_review_meet_their_second_sources() -> None:
     LEP fits took as input (Z boson review); the MS-bar values lie below it. The weak angle in its three schemes: the
     on-shell s_W^2 below the MS-bar s-hat_Z^2 below the effective leptonic one; the earlier edition's MS-bar pair
     (quoted in the review of grand unified theories, (93.4), (93.5)) is a second MS-bar reading."""
-    from physics import codata
+    from physics.data import codata
     g, (c, dc, unit) = M.review("G_F"), codata.value("Fermi coupling constant")
     assert unit == "GeV^-2" and g.unit == "GeV**-2" and abs(g.value - c) <= math.hypot(_sigma(g), dc)
     a, b = M.review("alpha_s_mz"), M.review("alpha_s_mz_ew_fit")

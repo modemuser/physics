@@ -29,7 +29,7 @@ R42 = 10/3 and the vibrator's 2 (rotor.law_ratio).
                            I_rig = I_pile: the impure share rotates rigidly, the rest as a fluid
         c                  E_rig(A)/X~: the impure share of the pile carries the rotation
     r42(Z, N, cand)        a and b: the rotor's 10/3; c: r42_interpolated(X)
-    table(cand), score(rows, factors)   against the measured first 2+ and 4+ (nuclei.measured, the IAEA levels)
+    table(cand), score(rows, factors)   against the measured first 2+ and 4+ (data.iaea, the IAEA levels)
 
 Nothing is taken from the data and nothing is put in here. The irrotational moment of a uniform ellipsoid (a_irrotational,
 b) is the textbook's flow without a curl, a borrowed law: used here, the structure does not give it yet.
@@ -43,7 +43,7 @@ from typing import Iterable, NamedTuple
 
 from physics import alphabet
 from physics import config
-from physics.nuclei import measured
+from physics.data import iaea
 from physics.nuclei import rotor as R
 
 EVEN = 2
@@ -162,7 +162,7 @@ def table(candidate: str) -> dict[tuple[int, int], Row]:
     t42 = R.r42_table()
     out = {}
     for Z, N in R.even_even():
-        two = measured.first_level(Z, N, R.YRAST[0], +1)
+        two = iaea.first_level(Z, N, R.YRAST[0], +1)
         if two is None or two.energy <= 0:
             continue
         out[(Z, N)] = Row(two_plus(Z, N, candidate), two.energy, float(r42(Z, N, candidate)), t42.get((Z, N)))

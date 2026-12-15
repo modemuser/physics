@@ -30,7 +30,8 @@ import mpmath
 import sympy as sp
 
 from physics import config
-from physics.spacetime import echoes, measured, two_bodies
+from physics.spacetime import echoes, two_bodies
+from physics.data import gpb, gwtc
 
 _DPS = 30
 _DEPTH = 400       # number: the continued fractions' depth (a numerics setting)
@@ -63,7 +64,7 @@ def ring_far_field_coefficient() -> sp.Expr:
 def gpb_frame_dragging(G: float, c: float) -> float:
     """Gravity Probe B's frame-dragging drift in rad/s: G J cos(delta)/(2 c^2 r^3), J = (C/M a^2) M a^2 w of the Earth;
     G and c handed in by the caller (CODATA)."""
-    fd = lambda p: measured.frame_dragging(p)[0]
+    fd = lambda p: gpb.frame_dragging(p)[0]
     GM, a = fd("earth_GM"), fd("earth_equatorial_radius")
     GJ = GM * fd("earth_inertia_factor") * a**2 * fd("earth_rotation_rate")
     r = a + fd("gpb_altitude")
@@ -200,7 +201,7 @@ def echo_delay_seconds(event: str, planck_length: float, c: float, links: float 
     if config.get("echo_surface") == "none":
         raise ValueError("no surface outside the clock's stop: no echoes")
     _kerr()
-    a, _, _ = measured.gw(event, "final_spin")
+    a, _, _ = gwtc.gw(event, "final_spin")
     M = echoes.remnant_mass_seconds(event, c)
     l = (config.get("echo_surface_links") if links is None else links) * planck_length / c
     with mpmath.workdps(echoes._DPS):

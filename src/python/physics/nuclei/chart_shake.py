@@ -25,7 +25,7 @@ from numpy.typing import NDArray
 from physics import alphabet, config, counts
 from physics.nuclei import chart as nu
 from physics.nuclei import few_body
-from physics.nuclei.measured import ground_states
+from physics.data.iaea import ground_states
 
 BORROWED_LAWS: tuple[str, ...] = ()
 

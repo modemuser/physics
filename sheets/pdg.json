@@ -716,5 +716,5 @@
    "why": "the PDG summary table (registry/data/pdg_summaries.csv) has no row for it, and the PDG's REST service has no node that carries it (the W and Z nodes S043, S044 checked, run 2568)"
   }
  ],
- "source": "physics.particles.pdg_views; measured: registry/data/pdg_summaries.csv via physics.particles.measured"
+ "source": "physics.particles.pdg_views; measured: registry/data/pdg_summaries.csv via physics.data.pdg"
 }

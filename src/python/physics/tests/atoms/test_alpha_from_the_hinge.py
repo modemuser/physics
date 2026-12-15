@@ -4,9 +4,10 @@ from __future__ import annotations
 import math
 from fractions import Fraction
 
-from physics import alphabet, codata, config, si
+from physics import alphabet, config, si
+from physics.data import codata
 from physics.modem import projection, screening as SC
-from physics.particles import measured as M
+from physics.data import pdg as M
 
 
 def _pairs_and_scales():

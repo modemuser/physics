@@ -46,7 +46,8 @@ from functools import lru_cache
 from itertools import product
 from typing import NamedTuple
 
-from physics import alphabet, codata, si
+from physics import alphabet, si
+from physics.data import codata
 from physics import units as U
 from physics.counts import RANK, ROOT_COUNT
 
@@ -390,8 +391,8 @@ def table() -> str:
 
 # ---- the world in Planck units -----------------------------------------------------------------------------------
 # The Planck sizes above are what an observer measures for one axis. The other direction: a measured thing over its
-# Planck size is a pure number, the number the machine has to explain. Each row is a measured value (physics.codata,
-# physics.spacetime.measured) over the size of its row in the table, and the machine's law beside it where the package
+# Planck size is a pure number, the number the machine has to explain. Each row is a measured value (physics.data.codata,
+# physics.data.planck) over the size of its row in the table, and the machine's law beside it where the package
 # has one (the couplings at the hinge, modem.projection; the universe's count, spacetime.cosmos).
 
 
@@ -419,7 +420,8 @@ def _two_to(x: Fraction, half: bool = False) -> str:
 
 
 def world() -> list[WorldRow]:
-    from physics.spacetime import cosmos, measured as M
+    from physics.spacetime import cosmos
+    from physics.data import planck as M
     mP, tP, TP = si.in_si("M"), si.in_si("T"), si.in_si("Theta")
     me, mp = codata.value("electron mass")[0], codata.value("proton mass")[0]
     e = codata.value("elementary charge")[0]

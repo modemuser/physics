@@ -262,7 +262,8 @@ def test_the_seesaws_light_states_come_in_pairs_and_ring_mode_zero_keeps_its_dir
 
 
 def _light_neutrinos_today() -> str:
-    from physics.particles import measured as PM, neutrino_table as N
+    from physics.particles import neutrino_table as N
+    from physics.data import pdg as PM
     m = PM.value("S007NE")
     err = max(m.error_positive, m.error_negative)
     pull = lambda n: f"{(n - m.value) / err:+.1f}"
@@ -278,11 +279,12 @@ def _light_neutrinos_today() -> str:
 
 @expected_failure(_light_neutrinos_today())
 def test_target_the_number_of_light_neutrinos_is_the_pdgs() -> None:
-    """Target (PDG, particles.measured S007NE: the number of light neutrino types from the Z's invisible width,
+    """Target (PDG, data.pdg S007NE: the number of light neutrino types from the Z's invisible width,
     2.9963 +- 0.0074): Gamma_inv/Gamma_nu, the sum of (g_Z/g_nu)^2 over the Z-coupled neutral members of the families
     whose mass lets a pair fit under the Z (PAIR m < m_Z), is the PDG's within its error. The mass law with no free
     number is the modem's projection (neutrino_table.light_by_the_modem)."""
-    from physics.particles import measured as PM, neutrino_table as N
+    from physics.particles import neutrino_table as N
+    from physics.data import pdg as PM
     m = PM.value("S007NE")
     n_light = N.invisible_count(N.light_by_the_modem())
     assert abs(n_light - m.value) <= max(m.error_positive, m.error_negative), n_light

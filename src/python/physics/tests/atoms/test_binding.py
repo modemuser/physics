@@ -5,7 +5,8 @@ from __future__ import annotations
 import sys
 from collections import Counter
 
-from physics import codata, si
+from physics import si
+from physics.data import codata
 from physics.e8 import Root
 from physics.machine import reflect as F
 from physics.nuclei import seesaws as S
@@ -164,13 +165,13 @@ def test_hydrogen_as_four_holons_the_two_seesaws_sum_to_nothing() -> None:
 
 
 def test_hydrogen_weighs_its_proton_seesaw_not_the_mean_of_both() -> None:
-    """Run 2455, against measurement (particles.measured, the PDG table: m_p, m_n, m_e; the neutrino's mass, below
+    """Run 2455, against measurement (data.pdg, the PDG table: m_p, m_n, m_e; the neutrino's mass, below
     1e-6 MeV, taken as 0). In the holon all four roots weigh 15, so the mean of the two seesaws,
     (E(p) + E(e) + E(n) + E(nu)) / 2 = 30, equals E(p) + E(e): there the mean and the sum cannot be told apart. On the
     screen they can. The mean would put hydrogen (m_n - m_p - m_e) / 2 = 0.391 MeV above p + e; measured hydrogen sits
     alpha^2 mu / 2 = 13.6 eV below it. So hydrogen weighs its proton seesaw: a mix (1 - x)(p + e) + x (n + nu) would need
     x = -B / (m_n - m_p - m_e) = -1.74e-5, a negative weight, i.e. no mix."""
-    from physics.particles import measured as M
+    from physics.data import pdg as M
     assert sum(energy(f(SLOTS[0])) for f in (S.proton, S.electron, S.neutron, S.neutrino)) / 2 == 30
     m_p, m_n, m_e, m_nu = M.mass("S016").value, M.mass("S017").value, M.mass("S003").value, 0.0
     alpha = codata.value("fine-structure constant")[0]
@@ -253,7 +254,7 @@ def test_hydrogen_levels_are_the_electron_through_the_lens_at_bohr_speed() -> No
     import math
     from physics import config
     from physics.modem import lens, projection
-    from physics.particles import measured as M
+    from physics.data import pdg as M
     from physics.quantum import spin
     alpha = config.get("alpha_em")
     for n in range(1, 7):
@@ -277,7 +278,7 @@ def test_bohr_is_the_slow_limit_of_the_lens() -> None:
     import math
     from physics import config
     from physics.modem import lens
-    from physics.particles import measured as M
+    from physics.data import pdg as M
     alpha = config.get("alpha_em")
     m_e, m_p = (si.convert(M.mass(i).value, "MeV", "eV") for i in ("S003", "S016"))
     mu = m_e * m_p / (m_e + m_p)
@@ -296,10 +297,10 @@ def lens_levels(spectrum: str, Z: int, N: int) -> list[tuple[str, str, float, fl
     import math
     import re
     from physics import config
-    from physics.atoms import measured as A
+    from physics.data import nist as A
     from physics.modem import lens
-    from physics.nuclei import measured as NM
-    from physics.particles import measured as M
+    from physics.data import iaea as NM
+    from physics.data import pdg as M
     m_e, m_p, m_n = (M.mass(i).value for i in ("S003", "S016", "S017"))
     nucleus = m_p if N == 0 else Z * m_p + N * m_n - NM.binding(Z, N)
     mu = si.convert(m_e * nucleus / (m_e + nucleus), "MeV", "eV")
@@ -326,9 +327,9 @@ def test_every_hydrogen_like_level_is_the_lens_plus_the_lamb_shift() -> None:
     logarithm); H I's L is the 1s Lamb shift found from the ionization energy (8.15 GHz) to a per cent."""
     import math
     from physics import config
-    from physics.atoms import measured as A
+    from physics.data import nist as A
     from physics.modem import lens
-    from physics.particles import measured as M
+    from physics.data import pdg as M
     gap = {}
     for spectrum, Z, N in HYDROGEN_LIKE:
         rows = [r for r in lens_levels(spectrum, Z, N) if r[0] != "1s"]
@@ -360,7 +361,7 @@ def test_owed_the_holon_sets_the_energy_at_which_hydrogens_alpha_is_read() -> No
     import math
     from fractions import Fraction
     from physics.modem import lens, projection, screening as SC
-    from physics.particles import measured as M
+    from physics.data import pdg as M
     inv128 = 1 / float(projection.fine_structure(Fraction(-1, 4)))
     assert inv128 == 128
     m = {k: si.convert(M.mass(i).value, "MeV", "GeV")
@@ -393,7 +394,7 @@ def test_the_lamb_shift_beyond_the_lens_at_leading_order() -> None:
     from physics import config
     from physics.atoms import lamb
     from physics.modem import screening as SC
-    from physics.particles import measured as M
+    from physics.data import pdg as M
     # the screening's slope at zero: Delta alpha = alpha s/(15 pi m^2), so the pairs' share of the bracket is -1/5
     alpha = config.get("alpha_em")
     assert abs(lamb.screening_slope(alpha) - 1 / 15) < 1e-8
@@ -424,7 +425,7 @@ def test_bethes_logarithm_of_every_level_from_hydrogens_own_levels() -> None:
 def _lamb_cm():
     from physics import config
     from physics.atoms import lamb
-    from physics.particles import measured as M
+    from physics.data import pdg as M
     alpha = config.get("alpha_em")
     m_e, m_p = (si.convert(M.mass(i).value, "MeV", "eV") for i in ("S003", "S016"))
     mu = m_e * m_p / (m_e + m_p)
@@ -439,7 +440,7 @@ def test_the_lamb_shift_of_every_level_at_leading_order() -> None:
     The classic shift 2s - 2p_1/2 comes within one per cent of NIST's (the next orders are not in); 2p_1/2 falls,
     2p_3/2 rises; s levels fall off as 1/n^3 to the change of ln k0."""
     from physics.atoms import lamb
-    from physics.atoms import measured as A
+    from physics.data import nist as A
     alpha, m_e, mu, per_cm = _lamb_cm()
     L = lambda n, l, j: lamb.lamb_shift(n, l, j, 1, alpha, m_e, mu) * per_cm
     assert abs(L(1, 0, 0.5) / (lamb.lamb_shift_s(1, 1, alpha, m_e, mu) * per_cm) - 1) < 1e-4
@@ -614,9 +615,9 @@ def _hydrogen() -> tuple[float, float, float, float]:
     import math
     from physics import config
     from physics.atoms import lamb
-    from physics.atoms import measured as A
+    from physics.data import nist as A
     from physics.modem import lens
-    from physics.particles import measured as M
+    from physics.data import pdg as M
     alpha = config.get("alpha_em")
     m_e, m_p = (si.convert(M.mass(i).value, "MeV", "eV") for i in ("S003", "S016"))
     mu = m_e * m_p / (m_e + m_p)

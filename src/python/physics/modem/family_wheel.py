@@ -31,7 +31,7 @@ theta give cos^2 3 delta = 5/32 for every kind, r^2 = 40 for the 10 and 40(13 - 
 the 5bar, colour unsplit; over the day the screen wheel repeats with period five. No reading is Koide's r^2 = 2, none
 has Brannen's phase (every phase of a projection is algebraic): those targets stand as expected failures.
 
-The measured wheels (measured_wheel) take sqrt m from particles.measured, a target only.
+The measured wheels (measured_wheel) take sqrt m from data.pdg, a target only.
 """
 from __future__ import annotations
 
@@ -50,7 +50,7 @@ from physics.machine import trinification as TR
 from physics.machine import two_ticks as T
 from physics.machine.tick import DAY
 from physics.modem import families_from_the_side as FS
-from physics.particles import measured as PM
+from physics.data import pdg as PM
 
 GRAM = TR.GRAM
 LEFT_KINDS: tuple[str, ...] = ("Q", "u^c", "e^c", "d^c", "L")
@@ -265,7 +265,7 @@ class MeasuredWheel:
 
 
 def measured_wheel(sector: str) -> MeasuredWheel:
-    """Brannen's invariants of a measured triple, sqrt m from particles.measured (PDG), lightest first."""
+    """Brannen's invariants of a measured triple, sqrt m from data.pdg (PDG), lightest first."""
     m = [PM.mass(i).value for i in SECTORS[sector]]
     w = wheel([math.sqrt(x) for x in m])
     return MeasuredWheel(float(w.r2), cos3delta(w), folded_phase(w), (m[1] / m[0], m[2] / m[1]))

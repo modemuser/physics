@@ -5,9 +5,10 @@ import math
 import sys
 from fractions import Fraction
 
-from physics import codata
+from physics.data import codata
 from physics.modem import projection as P
-from physics.spacetime import cosmos, measured as C
+from physics.spacetime import cosmos
+from physics.data import planck as C
 from physics.tests.targets import expected_failure, run_module
 
 KMS_MPC = 1000 / C.mpc()        # 1 km/s/Mpc in 1/s

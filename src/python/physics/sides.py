@@ -62,6 +62,12 @@ SIDES: dict[str, str] = {
     "physics.universe": "universe",
     "physics.config": "settings",
     "physics.bus": "bus",
+    # The data modules (15 Dec) keep the sides of the packages they moved out of (pdg from particles; planck, gwtc and
+    # gpb from spacetime), so the reads of them stay as they were; codata, nist, iaea are application, as before.
+    "physics.data.pdg": "machine",
+    "physics.data.planck": "space-time",
+    "physics.data.gwtc": "space-time",
+    "physics.data.gpb": "space-time",
 }
 
 ALLOWED: dict[str, set[str]] = {

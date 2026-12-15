@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import sys
 
-from physics import codata
+from physics.data import codata
 
 
 def test_the_codata_table_reads() -> None:
@@ -17,7 +17,7 @@ def test_the_codata_table_reads() -> None:
 
 def test_codata_agrees_with_the_pdg_table() -> None:
     """The proton's mass in MeV from CODATA and from PDG's summaries agree within their errors."""
-    from physics.particles import measured as M
+    from physics.data import pdg as M
     c, dc, _ = codata.value("proton mass energy equivalent in MeV")
     p = M.mass("S016")
     assert abs(c - p.value) < 3 * max(dc, 1e-6), (c, p.value)

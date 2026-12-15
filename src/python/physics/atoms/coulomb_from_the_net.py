@@ -29,7 +29,7 @@ from __future__ import annotations
 import math
 
 from physics import alphabet
-from physics import codata
+from physics.data import codata
 from physics.atoms import lamb, on_the_net
 
 

@@ -1,5 +1,5 @@
 """The one list of comparisons with the Particle Data Group (physics.particles.pdg_views, run 2566): every row's
-prediction is the package's own output, every measured value is read from particles.measured, every row names the
+prediction is the package's own output, every measured value is read from data.pdg, every row names the
 tests that assert through it, and sheets/pdg.json is in step with the list.
 
 Run directly: python -m physics.tests.particles.test_pdg_views
@@ -11,9 +11,11 @@ import json
 import math
 import sys
 
-from physics import alphabet, codata, si
+from physics import alphabet, si
+from physics.data import codata
 from physics.modem import projection, unification
-from physics.particles import hadrons, kinematics, koide_table, measured as PM, pdg_views as V
+from physics.particles import hadrons, kinematics, koide_table, pdg_views as V
+from physics.data import pdg as PM
 from physics import quantum
 from physics.tests.targets import expected_failure, run_module
 
@@ -98,7 +100,7 @@ def test_the_neutron_step_is_the_machines_down_up_step_less_the_light() -> None:
     assert r.off and "S017M" in r.covers
 
 
-def test_each_measured_value_is_read_from_particles_measured() -> None:
+def test_each_measured_value_is_read_from_data_pdg() -> None:
     """Every PDG id of every row is in the table; the single-id rows carry the table's value (masses in MeV, the W's in
     GeV as its row says), the ratios the ratio of the table's values."""
     for r in V.rows():

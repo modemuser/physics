@@ -14,7 +14,7 @@ from fractions import Fraction
 
 from physics import config
 from physics.nuclei import deformation as D
-from physics.nuclei import measured
+from physics.data import iaea
 from physics.nuclei import rotor as R
 from physics.tests.targets import expected_failure, run_module
 
@@ -239,10 +239,10 @@ def test_owed_the_light_piles_are_too_coarse_to_deform() -> None:
 
 def test_owed_no_b_e2_or_quadrupole_reader() -> None:
     """Owed. The IAEA files hold B(E2) (iaea_gammas.csv, column b_e2, Weisskopf units) and spectroscopic quadrupole
-    moments (iaea_levels.csv, column electric_quadrupole), but nuclei.measured has no reader for either, so the
+    moments (iaea_levels.csv, column electric_quadrupole), but data.iaea has no reader for either, so the
     deformation's beta is not compared with them in the package (sims/run2577/lab_notes.md has the comparison done
     outside it, as a guide)."""
-    assert not any(hasattr(measured, n) for n in ("b_e2", "transitions", "gammas", "quadrupole"))
+    assert not any(hasattr(iaea, n) for n in ("b_e2", "transitions", "gammas", "quadrupole"))
 
 
 def main() -> int:

@@ -15,7 +15,8 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics import alphabet, codata, e8
+from physics import alphabet, e8
+from physics.data import codata
 from physics.alphabet import BETH, DALETH, GIMEL
 from physics.e8 import series as S
 from physics.machine import reflect, tick

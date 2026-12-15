@@ -10,7 +10,7 @@ import sys
 from fractions import Fraction
 
 from physics import alphabet
-from physics.particles import measured as M
+from physics.data import pdg as M
 from physics.particles import quark_angle as K
 from physics.tests.targets import expected_failure, run_module
 
@@ -193,7 +193,7 @@ def test_higgs_guides() -> None:
     (m_W^2 + m_Z^2 + m_t^2)/2 = m_H^2, Koide's Q of (W, Z, H), and the root ladder m = 2 sqrt(E_e E_o) with the
     Higgs an L-shaped root against the W root: 0.49 against the measured 1.557. The W root is the heaviest of all
     kinds on that law, so no single root places the Higgs above the W."""
-    from physics import codata
+    from physics.data import codata
     v = K.fermi_vev(codata.value("Fermi coupling constant")[0]) * 1e3      # MeV
     g = K.higgs_guides(v)
     assert abs(g["m_H = v/2"]["rel"]) > 0.01                                  # a miss of about 1.6 per cent

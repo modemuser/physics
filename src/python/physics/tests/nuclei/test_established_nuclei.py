@@ -3,7 +3,7 @@ package as it is, with no new setting and no refit (run 2567). A pass where the 
 not reached is a target marked an expected failure (rule 14), its reason giving today's distance. H-119 (first 2+ energies and B(E2)) and H-123 (no single photon
 between two 0+ states) have no route in the package: sims/run2567/lab_notes.md says what would be needed.
 
-Every measured value comes from nuclei.measured (IAEA) inside the module; the tests pin differences and outputs, written
+Every measured value comes from data.iaea (IAEA) inside the module; the tests pin differences and outputs, written
 after the run saw them (run 2567, 14 Dec), with bands round what was seen so a change shows.
 
 Run:  PYTHONPATH=. python -m physics.tests.nuclei.test_established_nuclei
@@ -71,7 +71,7 @@ def _gap_sizes_today() -> str:
 
 @expected_failure(_gap_sizes_today())
 def test_target_H106_the_gap_sizes_are_iaeas() -> None:
-    """Target (IAEA, nuclei.measured): at every closure the chart's gap equals the measured one within 0.1 MeV."""
+    """Target (IAEA, data.iaea): at every closure the chart's gap equals the measured one within 0.1 MeV."""
     assert all(abs(chart - meas) < 0.1 for meas, chart, _lines in EST.closure_gaps().values())
 
 
@@ -98,7 +98,7 @@ def _drip_today() -> str:
 
 @expected_failure(_drip_today())
 def test_target_H110_the_drip_line_is_the_measured_one() -> None:
-    """Target (IAEA, nuclei.measured): where the masses show the drip (an unbound measured isotope beyond the heaviest
+    """Target (IAEA, data.iaea): where the masses show the drip (an unbound measured isotope beyond the heaviest
     bound one) the chart's border is the heaviest bound nuclide, and no element has a measured bound nuclide beyond the
     chart's border."""
     table = EST.drip_table()
@@ -120,7 +120,7 @@ def test_H117_the_lambda_is_a_baryon_of_its_own() -> None:
 def test_H118_even_even_ground_spin_is_zero_on_touching_slots() -> None:
     """In part: every even-even nucleus the touching slots hold (A <= 8: helium-4, -6, -8, beryllium-6, -8, carbon-8)
     has a ground state of total spin S = 0, not degenerate (nuclei.spin_isospin.touching). No orbital part and no
-    parity are in the package, and nothing above A = 8; the measured J^pi are not in nuclei.measured."""
+    parity are in the package, and nothing above A = 8; the measured J^pi are not in data.iaea."""
     spins = EST.even_even_spins()
     assert sorted(spins) == [(2, 2), (2, 4), (2, 6), (4, 2), (4, 4), (6, 2)], sorted(spins)
     for k, (S, degeneracy) in spins.items():

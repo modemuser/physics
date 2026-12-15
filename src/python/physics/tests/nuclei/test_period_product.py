@@ -14,7 +14,7 @@ from physics.nuclei.force import day_product as DP, period_product as PP
 # measured, passed in here only: the nucleons' mean rest energy m c^2 (CODATA 2022, MeV)
 M_N = F.nucleon_rest_energy()
 
-# measured, passed in here only: the deuteron's binding (IAEA, nuclei.measured), the setting nuclei.chart reads
+# measured, passed in here only: the deuteron's binding (IAEA, data.iaea), the setting nuclei.chart reads
 B_D = config.get("deuteron_binding")
 
 NUCLEONS = list(slots.protons()) + list(slots.neutrons())

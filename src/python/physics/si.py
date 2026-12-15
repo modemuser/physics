@@ -12,7 +12,8 @@ from __future__ import annotations
 from functools import lru_cache
 from math import prod
 
-from physics import alphabet, codata
+from physics import alphabet
+from physics.data import codata
 from physics.units import *  # noqa: F401,F403  (the pure part, importable from here)
 from physics.units import (_JOULE, _LENGTH, _MASS, _TIME, _apply, _det, _in_span, _inverse, _mul, _rows,  # noqa: F401
                            AU_M, CODATA_NAME, JULIAN_YEAR_S, PREFIX, mpc_m, parsec_m, to_standard)
@@ -33,7 +34,7 @@ def in_si(axis: str) -> float:
 
 # ---------------------------------------------------------------- named units
 # The units the textbooks use, each a value in SI and a vector over the axes (T, L, M, Theta). Every value is built
-# from CODATA (physics.codata) and the SI's exact defining constants; a decimal prefix or the day's 86 400 s is a
+# from CODATA (physics.data.codata) and the SI's exact defining constants; a decimal prefix or the day's 86 400 s is a
 # definition, not a measurement. Every unit of the package enters through here.
 
 

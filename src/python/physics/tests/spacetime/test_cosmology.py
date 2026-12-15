@@ -4,8 +4,9 @@ from __future__ import annotations
 import math
 import sys
 
-from physics import alphabet, codata, si
-from physics.spacetime import measured as C
+from physics import alphabet, si
+from physics.data import codata
+from physics.data import planck as C
 
 
 def test_the_planck_2018_table_reads() -> None:

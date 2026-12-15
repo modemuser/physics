@@ -33,12 +33,13 @@ import math
 from fractions import Fraction
 from functools import lru_cache
 
-from physics import alphabet, codata, config
+from physics import alphabet, config
+from physics.data import codata
 from physics.alphabet import DALETH
 from physics.modem import unification as U
 from physics.particles import COLOUR, of
 from physics.particles import hand_pairing as H
-from physics.particles import measured as M
+from physics.data import pdg as M
 from physics.particles import quark_angle as K
 
 BORROWED_LAWS: tuple[str, ...] = ("one_loop_running", "quark_mass_running", "pole_mass_step")

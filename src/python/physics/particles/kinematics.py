@@ -7,7 +7,8 @@ from typing import Any
 
 from physics import particles as P
 from physics.machine import reflect as F
-from physics.particles import invariants as Inv, measured as PM
+from physics.particles import invariants as Inv
+from physics.data import pdg as PM
 
 BORROWED_LAWS: tuple[str, ...] = ()
 
@@ -85,7 +86,7 @@ def slow_limit_and_confinement() -> dict[str, Any]:
 
 
 def pdg_matter_ratio_gaps() -> dict[str, tuple[float, float]]:
-    """Compare bare holon seesaw mass ratios against PDG (particles.measured) mass ratios."""
+    """Compare bare holon seesaw mass ratios against PDG (data.pdg) mass ratios."""
     tbl = matter_seesaw_table()
     m_holon = {k: math.sqrt(float(tbl[k]["m2"])) for k in ("e", "u", "d", "L", "Q")}
     me_pdg = PM.mass("S003").value

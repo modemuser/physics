@@ -187,8 +187,8 @@ def _hartree_fock(z: int) -> float:
 
 def _p_row_ionizations() -> dict[int, tuple[str, float, float, float]]:
     """{Z: (symbol, Hartree-Fock, NIST, NIST's uncertainty)} on the p rows, in eV"""
-    from physics.atoms import measured
-    ie = measured.ionization_energies(0)
+    from physics.data import nist
+    ie = nist.ionization_energies(0)
     return {z: (ie[z][0], _hartree_fock(z), ie[z][1].x, ie[z][1].s) for z in P_ROWS}
 
 

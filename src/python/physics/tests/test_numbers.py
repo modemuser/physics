@@ -22,7 +22,7 @@ that counts it (`len(roots)`, `DAY`), a ratio by the counts it divides; written 
 
 NOT scanned, by place:
   - `config.py`, the ledger: its numbers are the put-ins and numerics, each with its kind and price;
-  - the data modules `codata.py` and `*/measured.py`: where a number meets a measurement (rule 3);
+  - the data modules, every module in `data/` (`physics.data`): where a number meets a measurement (rule 3);
   - numerics settings, which are not physics: the value assigned to a name, passed to a keyword, given as a
     parameter's default, or looped over by a `for`, when a part of the name (split at "_", any case) is in NUMERICS
     below: tolerances, iteration and step counts, the size of the computing net or basis (`L`, `l_box`, `n_quad`),
@@ -52,7 +52,7 @@ from functools import lru_cache
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))          # the package, physics/
 BASELINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "numbers_baseline.json")
-LEDGER_AND_DATA = {"config.py", "codata.py"}                                   # plus every */measured.py
+LEDGER_AND_DATA = {"config.py"}                                                # plus every module in data/
 NUMERICS = {"tol", "tols", "tolerance", "eps", "epsilon", "rtol", "atol",                     # tolerances
             "step", "steps", "dt", "dtau", "iter", "iters", "maxiter", "trials", "krylov",           # iterations
             "grid", "size", "sizes", "maxsize", "l", "box", "quad", "basis", "points", "chunk", "batch",  # nets, bases
@@ -190,7 +190,7 @@ def bare_in_source(source: str) -> list[tuple[int, str]]:
 
 
 def _scanned(rel: str) -> bool:
-    return rel not in LEDGER_AND_DATA and os.path.basename(rel) != "measured.py"
+    return rel not in LEDGER_AND_DATA and not rel.startswith("data/")
 
 
 @lru_cache(maxsize=1)

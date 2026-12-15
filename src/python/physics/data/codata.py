@@ -1,4 +1,4 @@
-"""CODATA's recommended values of the fundamental constants (NIST, the 2022 adjustment), as measured data.
+"""CODATA (NIST), the 2022 adjustment: the recommended values of the fundamental physical constants, as data.
 
 Read from registry/data/codata_constants.csv (fetched by registry/data/fetch_codata.py; nothing changed in the
 values). value(quantity) gives (value, standard uncertainty, unit) under NIST's own name of the quantity.
@@ -9,7 +9,7 @@ import csv
 import os
 from functools import lru_cache
 
-DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'registry', 'data', 'codata_constants.csv')
+DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'registry', 'data', 'codata_constants.csv')
 
 
 @lru_cache(maxsize=None)

@@ -18,10 +18,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src", "python"))
 
 from physics import cheatsheet as C, config  # noqa: E402
-from physics.atoms import measured as AM, valence as AV  # noqa: E402
+from physics.atoms import valence as AV  # noqa: E402
+from physics.data import nist as AM  # noqa: E402
 from physics.atoms.field import hartree_fock as HF  # noqa: E402
 from physics.modem import lens  # noqa: E402
-from physics.nuclei import chart as NC, measured as NM  # noqa: E402
+from physics.nuclei import chart as NC  # noqa: E402
+from physics.data import iaea as NM  # noqa: E402
 from physics.tests.targets import expected_failure  # noqa: E402
 from site_common import SITE_SUBTITLE, SITE_TITLE  # noqa: E402
 
@@ -697,9 +699,9 @@ def check_scoreboard_contract(site_dir: str) -> None:
     glance_order = re.findall(r'data-sb-dataset="([a-z]+)"', glances_html.split('class="sb-glances"', 1)[1])
     assert glance_order == ["pdg", "iaea", "nist", "codata", "planck"], glance_order
 
-    from physics import codata
-    from physics.particles import measured as PM
-    from physics.spacetime import measured as SM
+    from physics.data import codata
+    from physics.data import pdg as PM
+    from physics.data import planck as SM
     assert codata.edition() in glances_html
     assert str(PM.summaries()[0]["edition"]) in glances_html
     assert "NIST" in glances_html and "IAEA" in glances_html and "Planck 2018" in glances_html

@@ -5,7 +5,7 @@ A comparison exists in one place, `COMPARISONS` below; the tests that compare wi
 (`row(key).within`), and the site reads `sheets/pdg.json`, written from it. Each comparison names
     key, name, law       a short key, a plain name, the law as a short LaTeX formula
     predict              a callable into the package that gives the prediction (never a typed value)
-    pdg, measure         the PDG ids read from particles.measured, and how the measured side is made of them
+    pdg, measure         the PDG ids read from data.pdg, and how the measured side is made of them
     tolerance            within n sigma, within a relative bound, above a lower limit, or a target row: a measured
                          value the package does not reach yet, with its reason; the row still shows the number, and
                          its agreement (within the PDG's error, or above its limit) is a test marked an expected
@@ -33,10 +33,12 @@ from fractions import Fraction
 from functools import lru_cache
 from typing import Any, Callable
 
-from physics import alphabet, codata, quantum, si
+from physics import alphabet, quantum, si
+from physics.data import codata
 from physics.modem import projection, unification
 from physics.nuclei import few_body, nucleon_views
-from physics.particles import hadrons, kinematics, koide_table, masses, measured as PM
+from physics.particles import hadrons, kinematics, koide_table, masses
+from physics.data import pdg as PM
 
 BORROWED_LAWS: tuple[str, ...] = ()
 
@@ -496,7 +498,7 @@ def to_json() -> dict[str, Any]:
         "headline": cov["headline"],
         "missing": cov["missing"],
         "no_pdg_value": no_pdg_value(),
-        "source": "physics.particles.pdg_views; measured: registry/data/pdg_summaries.csv via physics.particles.measured",
+        "source": "physics.particles.pdg_views; measured: registry/data/pdg_summaries.csv via physics.data.pdg",
     }
 
 

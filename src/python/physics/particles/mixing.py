@@ -46,7 +46,7 @@ from physics.machine.tick import DAY
 from physics.particles import feynman
 from physics.particles import hand_pairing as HP
 from physics.particles import masses as Ms
-from physics.particles import measured
+from physics.data import pdg
 
 K0 = 0                                  # the ring place set aside (particles.in_family's default)
 FAMILIES = tuple(range(1, counts.FAMILIES + 1))   # the generations (modem.unification's default)
@@ -340,7 +340,7 @@ def try_result(name: str, families: tuple[int, ...] = FAMILIES, colour: int = 0)
 
 def ckm_measured(which: str = "fit") -> tuple[NDArray[np.float64], NDArray[np.float64]]:
     """(|V_ij|, error) of the 2024 review, rows u, c, t, columns d, s, b (the larger of the two errors)."""
-    m = measured.ckm_review(which)
+    m = pdg.ckm_review(which)
     val = np.array([[x.value for x in row] for row in m])
     err = np.array([[max(x.error_positive, x.error_negative) for x in row] for row in m])
     return val, err
@@ -362,7 +362,7 @@ def wolfenstein(V: NDArray) -> dict[str, float]:
 
 def measured_wolfenstein() -> dict[str, float]:
     names = {"lambda": "lambda", "A": "A", "rho_bar": "rho_bar", "eta_bar": "eta_bar", "J": "J"}
-    return {k: measured.review(v).value for k, v in names.items()}
+    return {k: pdg.review(v).value for k, v in names.items()}
 
 
 def measured_block_weights(Lu: list[list[int]], Ld: list[list[int]], which: str = "fit") -> NDArray[np.float64]:
@@ -402,7 +402,7 @@ def splitting_ratio(m: NDArray[np.float64]) -> float:
 
 
 def measured_pmns(ordering: str = "normal") -> dict[str, float]:
-    m = measured.pmns(ordering)
+    m = pdg.pmns(ordering)
     out = {k: m[k].value for k in ("sin2_theta12", "sin2_theta23", "sin2_theta13")}
     out["splitting_ratio"] = m["dm2_21"].value / m["dm2_32"].value
     return out
@@ -410,7 +410,7 @@ def measured_pmns(ordering: str = "normal") -> dict[str, float]:
 
 def measured_pmns_matrix(ordering: str = "normal") -> NDArray[np.complex128]:
     """The standard parametrisation U = R23 U13(delta) R12 at the measured angles and phase."""
-    m = measured.pmns(ordering)
+    m = pdg.pmns(ordering)
     s12, s23, s13 = (math.sqrt(m[k].value) for k in ("sin2_theta12", "sin2_theta23", "sin2_theta13"))
     c12, c23, c13 = (math.sqrt(1 - x * x) for x in (s12, s23, s13))
     e = alphabet.spiral(m["delta_cp"].value / 2)     # the PDG gives delta in units of pi, half turns
@@ -426,7 +426,7 @@ def measured_pmns_block_weights(Le: list[list[int]], Ln: list[list[int]]) -> NDA
 
 def pmns_pulls(U: NDArray, ordering: str = "normal") -> dict[str, float]:
     """(computed - measured) / error of the three angles' sin^2."""
-    m = measured.pmns(ordering)
+    m = pdg.pmns(ordering)
     a = pmns_angles(U)
     return {k: (a[k] - m[k].value) / max(m[k].error_positive, m[k].error_negative) for k in a}
 

@@ -1,7 +1,7 @@
 """The first molecule on the net: H2+ and H2 (run 2334).
 
 Two protons held at A and B (the Born-Oppenheimer step: no recoil). One electron on the net feels
-H = T + V_A + V_B, with T the walk's dispersion and V the kernel potential, as for the atom (atoms.measured); its two
+H = T + V_A + V_B, with T the walk's dispersion and V the kernel potential, as for the atom (data.nist); its two
 lowest states are sigma_g and sigma_u. Two electrons in those two places, everything else exact on the net:
 
     singlet (gerade):  lowest of [[2 e_g + J_gg, K_gu], [K_gu, 2 e_u + J_uu]] + V_pp

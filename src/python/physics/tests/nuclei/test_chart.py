@@ -20,19 +20,19 @@ from typing import Any
 
 import numpy as np
 
-from physics import codata
+from physics.data import codata
 from numpy.typing import NDArray
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..', '..'))
 DATA = os.path.join(ROOT, 'registry', 'data')
 from physics.nuclei import chart as nu
-from physics.nuclei.measured import ground_states
+from physics.data.iaea import ground_states
 from physics.tests.targets import expected_failure
 
 
 def load() -> dict[tuple[int, int], float]:
-    """{(Z, N): measured binding in MeV} (nuclei.measured)."""
+    """{(Z, N): measured binding in MeV} (data.iaea)."""
     return dict(ground_states())
 
 
@@ -372,7 +372,7 @@ def test_the_chart_beside_weizsaecker_on_the_same_nuclides():
 
 
 # ------------------------------------------------------------------------------------------------ the targets
-# Each states the measured table reached (IAEA, nuclei.measured.bindings: the evaluation's value and uncertainty) on a
+# Each states the measured table reached (IAEA, data.iaea.bindings: the evaluation's value and uncertainty) on a
 # group of nuclides; the reason gives today's miss on that group, computed. Until 15 Dec the groups were 'known gaps';
 # the four targets after the whole table's were, until the guard's third reading (15 Dec), passing tests that held the
 # miss under a typed ceiling (per nucleon above 100, four nuclides by name, the light nuclides, the parity classes) and
@@ -385,7 +385,7 @@ def _off(keys) -> list[tuple[int, int]]:
 
 
 def _evaluated() -> dict[tuple[int, int], tuple[float, float]]:
-    from physics.nuclei.measured import bindings
+    from physics.data.iaea import bindings
     return bindings()
 
 

@@ -58,7 +58,7 @@ def test_target_koide_from_the_rolling() -> None:
 
 @expected_failure("the rolling's phases are fractions of the turn; its lepton masses have no Brannen phase near 2/9 rad")
 def test_target_brannen_phase_from_the_rolling() -> None:
-    """T4: the rolling's lepton phase is Brannen's measured phase (particles.measured), the side product
+    """T4: the rolling's lepton phase is Brannen's measured phase (data.pdg), the side product
     sigma_e sigma_o = 2/9 of the leptons' joined pair."""
     measured = FW.measured_wheel("charged leptons").delta
     assert abs(measured - float(KT.phase("leptons"))) < PHASE_TOL      # the measured phase is the side product

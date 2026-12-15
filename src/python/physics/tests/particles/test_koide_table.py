@@ -23,7 +23,7 @@ diagonal (d = 0); the missing piece is each family's own entry, d, of size sqrt2
   F4   CRY-664's object, the three events of two round the family cycle, built and compared;
   F5   the masses that follow, leptons and quarks, one round.
 
-The targets (particles.measured through quark_angle): T1 Koide's Q, T2 Brannen's phase, T3 the lepton ratios, T4 the
+The targets (data.pdg through quark_angle): T1 Koide's Q, T2 Brannen's phase, T3 the lepton ratios, T4 the
 order with the states on the families, T5 the down quarks, T6 the up quarks, T7 Foot's angle.
 
 Run: python -m physics.tests.particles.test_koide_table
@@ -40,7 +40,7 @@ import sympy as sp
 from physics import alphabet
 from physics.particles import hand_pairing as HP
 from physics.particles import koide_table as K
-from physics.particles import measured as PM
+from physics.data import pdg as PM
 from physics.particles import mixing as X
 from physics.particles import quark_angle as QA
 from physics.tests.targets import expected_failure, run_module

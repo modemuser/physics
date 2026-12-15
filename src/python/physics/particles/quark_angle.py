@@ -22,7 +22,7 @@ tick and the ring of nine of CRY-1171: three hops a tick), 12 values; r^2 = 2p w
 to one of the holon's shares (a guess, CRY-725 has p = 1/2 for the leptons), 7 values. A hit is a value within
 n_sigma errors; its chance is the share of the domain (delta in [0, pi/3], r in [0, sqrt2]) the windows cover.
 
-The scales. Measured masses come from particles.measured (PDG): e, mu, tau pole; u, d, s MS-bar at 2 GeV; c at
+The scales. Measured masses come from data.pdg (PDG): e, mu, tau pole; u, d, s MS-bar at 2 GeV; c at
 m_c(m_c), b at m_b(m_b), MS-bar; t from direct measurements (taken as the pole mass). The quarks are also run to one
 scale at one loop: 1/alpha_s runs with b0 = 11 - (2/3) n_f counted on E8's gluon roots as in modem.screening
 (strong_b0, the spin law of config "spin_screening_law"), and m(mu) with the borrowed one-loop law
@@ -50,7 +50,7 @@ from physics import config
 from physics.alphabet import DALETH
 from physics.machine import reflect
 from physics.particles import COLOUR, all_particles, of
-from physics.particles import measured as M
+from physics.data import pdg as M
 
 BORROWED_LAWS: tuple[str, ...] = ("spin_screening_law", "one_loop_running", "quark_mass_running", "pole_mass_step")
 

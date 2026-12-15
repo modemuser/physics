@@ -2,7 +2,7 @@
 
 The chart is nuclei.chart's cluster chart, B(Z, N) its binding (no nucleon held at a loss) and P(Z, N) its
 payout_less_cost (the formula before that rule); the closures are config's chart_closures; the measured values are
-IAEA's (nuclei.measured).
+IAEA's (data.iaea).
 
     closure_gaps()           H-106: at every closure c with measured lines, D(c) = S2(c) - S2(c + 2), the two nucleons
                              after c worth less than the two before, averaged over the measured lines of the other kind:
@@ -37,8 +37,8 @@ from physics import config, e8
 from physics.nuclei import chart as nu
 from physics.nuclei import chart_shake as CS
 from physics.nuclei import slots, spin_isospin
-from physics.nuclei.measured import binding as measured_binding
-from physics.nuclei.measured import ground_states
+from physics.data.iaea import binding as measured_binding
+from physics.data.iaea import ground_states
 from physics.particles import hadrons as H
 
 BORROWED_LAWS: tuple[str, ...] = ()

@@ -196,7 +196,8 @@ def finite_size(n: int, l: int, Z: int, alpha: float, mu: float) -> float:
     """The proton's size on a level (eV, mu in eV): its charge spread over the rms radius r_p (CODATA) lifts an s level
     by (2/3)(Z alpha)^4 mu^3 r_p^2/n^3 (hbar = c = 1), the field inside the charge read at |psi(0)|^2; other levels
     not at this order."""
-    from physics import codata, si
+    from physics import si
+    from physics.data import codata
     if l:
         return 0.0
     r_p = codata.value("proton rms charge radius")[0] / si.hbar_c("eV", "m")              # in 1/eV
@@ -236,7 +237,8 @@ def rydberg_scale(alpha: float, m: float) -> float:
     from the measured alpha and the PDG's m_e, m in eV); for 'Rydberg constant', CODATA's R_inf over alpha^2 m/(2 h c),
     so every level, all of them proportional to m at fixed m/M, rides on R_inf (partly circular against NIST's
     hydrogen table: CODATA fits R_inf chiefly from hydrogen and deuterium spectroscopy)"""
-    from physics import codata, si
+    from physics import si
+    from physics.data import codata
     scale = config.get("hydrogen_scale")
     if scale == "alpha and m_e":
         return 1.0

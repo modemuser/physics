@@ -1,4 +1,4 @@
-"""The atom on the net (run 1933, CRY-1569): part 2 of the electron shells (atoms.measured has the measured shells and
+"""The atom on the net (run 1933, CRY-1569): part 2 of the electron shells (data.nist has the measured shells and
 the full account; atoms.targets the targets).
 
 A light walker with the walk's own dispersion, cos(omega) = cos(m) cos(phi), bound to a fixed heavy site by -g K(r), K the

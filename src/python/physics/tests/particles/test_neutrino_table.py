@@ -24,8 +24,8 @@ roots as the columns. The facts:
       ordering's branch of the fundamental domain [0, turn/6]): facts about the function, not adopted;
   F7  Brannen's published relative (2006): the leptons' phase plus pi/12, set beside the package's phase.
 
-The targets (particles.measured, PDG): T1 the ratio Delta m^2_21/|Delta m^2_32| for normal ordering, within two errors,
-from the package's neutrino table. Planck's bound on the sum of the masses is not in spacetime.measured (its m_nu row
+The targets (data.pdg, PDG): T1 the ratio Delta m^2_21/|Delta m^2_32| for normal ordering, within two errors,
+from the package's neutrino table. Planck's bound on the sum of the masses is not in data.planck (its m_nu row
 is base LCDM's fixed masses, not a bound), and the table fixes no scale: that target is left out.
 
 Run: python -m physics.tests.particles.test_neutrino_table
@@ -42,7 +42,7 @@ from physics import alphabet, config
 from physics.particles import hand_pairing as HP
 from physics.particles import koide_table as K
 from physics.particles import masses as Ms
-from physics.particles import measured as PM
+from physics.data import pdg as PM
 from physics.particles import neutrino_table as N
 from physics.particles import quark_angle as QA
 from physics.tests.targets import expected_failure, run_module
@@ -145,7 +145,7 @@ def test_the_ratio_on_each_branch() -> None:
 
 
 def test_the_phases_that_reach_the_measured_ratio() -> None:
-    """A fact about the function, not adopted: the measured ratio of each ordering (particles.measured) is reached at
+    """A fact about the function, not adopted: the measured ratio of each ordering (data.pdg) is reached at
     exactly one phase on that ordering's branch; the normal one lies above delta_nu."""
     for ordering in N.ORDERINGS:
         R, _ = N.measured_ratio(ordering)

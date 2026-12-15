@@ -47,7 +47,7 @@ from physics import particles as P
 from physics.particles import hand_pairing as HP
 from physics.particles import koide_table as K
 from physics.particles import masses as Ms
-from physics.particles import measured as PM
+from physics.data import pdg as PM
 from physics.particles import quark_angle as QA
 
 TABLE = "ring|L0"                                   # masses.mass_tables: the neutrinos' Dirac table
@@ -212,7 +212,7 @@ def phases_reaching(R: float, which: str) -> tuple[float, ...]:
 # ---- the measured ratio and the published relative -------------------------------------------------------------------
 
 def measured_ratio(which: str) -> tuple[float, float]:
-    """(Delta m^2_21/|Delta m^2_32|, its error) of the PDG's fit for the given ordering (particles.measured.pmns), the
+    """(Delta m^2_21/|Delta m^2_32|, its error) of the PDG's fit for the given ordering (data.pdg.pmns), the
     errors the larger side of each, added in quadrature."""
     p = PM.pmns(which)
     d21, d32 = p["dm2_21"], p["dm2_32"]

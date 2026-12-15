@@ -257,8 +257,8 @@ def all_results() -> list[tuple[str, tuple, dict]]:
 
 def lambda_window(n_sigma: float = 2, which: str = "sigma") -> tuple[float, float]:
     """(centre, half width) of a lambda hit: n_sigma errors of the 2024 fit, or which='per cent' one per cent."""
-    from physics.particles import measured
-    m = measured.review("lambda")
+    from physics.data import pdg
+    m = pdg.review("lambda")
     if which == "per cent":
         return m.value, m.value / 10 ** 2
     return m.value, n_sigma * max(m.error_positive, m.error_negative)

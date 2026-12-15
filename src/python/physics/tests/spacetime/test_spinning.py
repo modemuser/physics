@@ -25,8 +25,10 @@ from __future__ import annotations
 import math
 import sys
 
-from physics import codata, config
-from physics.spacetime import measured, spinning
+from physics import config
+from physics.data import codata
+from physics.spacetime import spinning
+from physics.data import gpb, gwtc
 from physics.tests.targets import expected_failure, run_module
 
 
@@ -61,9 +63,9 @@ def test_gravity_probe_b_frame_dragging() -> None:
     39.2."""
     G = codata.value("Newtonian constant of gravitation")[0]
     rate = spinning.gpb_frame_dragging(G, _c())          # rad/s
-    mas = measured.frame_dragging("mas_per_rad")[0] * measured.frame_dragging("julian_year")[0]
-    v, e, _ = measured.frame_dragging("gpb_frame_dragging")
-    gr, _, _ = measured.frame_dragging("gpb_frame_dragging_gr")
+    mas = gpb.frame_dragging("mas_per_rad")[0] * gpb.frame_dragging("julian_year")[0]
+    v, e, _ = gpb.frame_dragging("gpb_frame_dragging")
+    gr, _, _ = gpb.frame_dragging("gpb_frame_dragging_gr")
     assert abs(rate * mas - v) < e and abs(rate * mas / gr - 1) < 2e-2
 
 
@@ -75,7 +77,7 @@ def test_kerr_modes_reduce_to_leaver() -> None:
 
 def test_kerr_ringdown_at_gw150914_spin() -> None:
     """(c), (d) the package's l=m=2 mode at GWTC-1's a_f equals Berti, Cardoso, Will's fit to a per cent."""
-    a, _, _ = measured.gw("GW150914", "final_spin")
+    a, _, _ = gwtc.gw("GW150914", "final_spin")
     kerr = 1.5251 - 1.1568 * (1 - a) ** 0.1292
     assert abs(spinning.kerr_ringdown(a).real / kerr - 1) < 1e-2
 
@@ -85,7 +87,7 @@ def test_kerr_ringdown_at_gw150914_spin() -> None:
 def test_abedi_delay_with_spin() -> None:
     """(e) Abedi et al.: 0.2925 +- 0.0092 s; the package's spinning delay within one sigma."""
     dt = spinning.echo_delay_seconds("GW150914", codata.value("Planck length")[0], _c())
-    v, p, _ = measured.gw("GW150914", "abedi_echo_delay")
+    v, p, _ = gwtc.gw("GW150914", "abedi_echo_delay")
     assert abs(dt - v) < p
 
 

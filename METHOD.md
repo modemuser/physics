@@ -41,10 +41,11 @@ names its test, and the test names the claim. "Computed" means: this test passes
 - **Put-ins.** Every number the structure does not yet give is one named setting in `physics/config.py`, with its kind
   (put in, interpretation, numerics, borrowed law, found law) and a price (whole, rational, real). Modules read it by
   name. A module that calls something put in without reading the ledger fails `test_config`.
-- **Measured values** come only from five data modules: CODATA 2022 (`physics.codata`), the PDG
-  (`particles.measured`), NIST atomic data (`atoms.measured`), the IAEA nuclear tables (`nuclei.measured`), Planck 2018
-  (`spacetime.measured`). No measured number is typed anywhere, tests included; `test_config` scans the package for
-  typed CODATA values.
+- **Measured values** come only from the data modules in `physics.data`, each named by its source: CODATA 2022
+  (`data.codata`, and its measured transitions in `data.codata_transitions`), the PDG (`data.pdg`), NIST atomic data
+  (`data.nist`), the IAEA nuclear tables (`data.iaea`), Planck 2018 (`data.planck`), the GWTC-1 gravitational-wave
+  remnants (`data.gwtc`) and Gravity Probe B (`data.gpb`). No measured number is typed anywhere, tests included;
+  `test_config` scans the package for typed CODATA values.
 - **Numbers.** A number appears only as the output of a law, at the storey that first builds it, or where it meets a
   measurement. `test_numbers` counts bare numbers in every module and fails if any module gains one.
 - **Sides.** Code on the machine's side may not read the observer's side (`test_sides`): the measured world cannot leak
@@ -98,8 +99,9 @@ read; `test_sides` enforces it.
 
 `config` (the settings and their prices) and `bus` (the frames that cross between the sides) belong to every side.
 
-**The world as data.** `codata.py`, `particles/measured.py`, `atoms/measured.py`, `nuclei/measured.py`,
-`spacetime/measured.py`; the tables themselves and the scripts that fetched them are in `registry/data/`.
+**The world as data.** `physics/data/`: `codata.py`, `codata_transitions.py`, `pdg.py`, `nist.py`, `iaea.py`,
+`planck.py`, `gwtc.py`, `gpb.py`, one module a source; the tables themselves and the scripts that fetched them are in
+`registry/data/`.
 
 **Laws as tests.** `physics/tests/` mirrors the package. `tests/laws/` holds the named laws and the established results
 as tests, one per result, each docstring carrying the result's source and statement; what is not yet tested is listed

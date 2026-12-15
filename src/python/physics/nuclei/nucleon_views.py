@@ -10,7 +10,8 @@ from physics.light import exchange
 from physics.machine import reflect as F
 from physics.modem import lens, modulation as M, projection as J
 from physics.nuclei import few_body, seesaws as S, spin_isospin
-from physics.particles import hadrons, measured as PM
+from physics.particles import hadrons
+from physics.data import pdg as PM
 from physics.thermo import information
 
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -78,7 +79,7 @@ def nucleon_lens() -> dict[str, Any]:
 
 
 def nucleon_relativistic_vs_pdg() -> dict[str, Any]:
-    """Compare holon bare nucleon mass (6 sqrt 6) against PDG (particles.measured) and quark EM self-energy."""
+    """Compare holon bare nucleon mass (6 sqrt 6) against PDG (data.pdg) and quark EM self-energy."""
     sl = S.all_slots()
     p0, n0, e0 = S.proton(sl[0]), S.neutron(sl[0]), S.electron(sl[0])
     m2_p = 4 * F.sides(p0)[0] * F.sides(p0)[1]

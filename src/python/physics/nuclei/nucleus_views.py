@@ -11,8 +11,9 @@ from physics.bus import BondFrame
 from physics.machine import reflect as F, world
 from physics.machine.loop import YEAR
 from physics.modem import lens, modulation as M, places as PL, projection as J, screen
-from physics.nuclei import chart, measured as NM, seesaws as S, spin_isospin
-from physics.particles import measured as PM
+from physics.nuclei import chart, seesaws as S, spin_isospin
+from physics.data import iaea as NM
+from physics.data import pdg as PM
 
 BORROWED_LAWS: tuple[str, ...] = ()
 

@@ -14,7 +14,8 @@ import tempfile
 from fractions import Fraction
 from fractions import Fraction as F
 
-from physics import alphabet, codata, si
+from physics import alphabet, si
+from physics.data import codata
 from physics import rotation_sheet as R
 from physics import units as U
 
@@ -251,7 +252,8 @@ def test_cosmos_in_planck_units() -> None:
     measured alpha_G it is 1/(H t_P) of cosmos.hubble; with the machine's 2^-127 it is the machine's value."""
     from physics import units
     from physics.modem import projection as P, tick_laws
-    from physics.spacetime import cosmos, measured as M
+    from physics.spacetime import cosmos
+    from physics.data import planck as M
     from physics.thermo.modem_information import HINGE_U
     tP = si.in_si("T")
     T = M.value("Tcmb0")

@@ -12,7 +12,8 @@ import numpy as np
 from numpy.typing import NDArray
 
 from physics.atoms import on_the_net
-from physics import codata, config
+from physics import config
+from physics.data import codata
 from physics.atoms import hydrogen
 from physics.tests.targets import expected_failure, run_module
 

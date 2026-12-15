@@ -46,8 +46,9 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 sys.path.insert(0, os.path.join(ROOT, "src", "python"))
 
-from physics import alphabet, cheatsheet as C, codata, config, e8, particles, quantum, si, spacetime  # noqa: E402
-from physics.atoms import measured as AM  # noqa: E402
+from physics import alphabet, cheatsheet as C, config, e8, particles, quantum, si, spacetime  # noqa: E402
+from physics.data import codata  # noqa: E402
+from physics.data import nist as AM  # noqa: E402
 from physics.e8 import first_numbers as FN, lattice, series as ES  # noqa: E402
 from physics.machine import reflect, tick  # noqa: E402
 from physics.modem import (  # noqa: E402
@@ -60,8 +61,9 @@ from physics.modem import (  # noqa: E402
     rolling_triangle as RT,
     screening as SC,
 )
-from physics.nuclei import measured as NM  # noqa: E402
-from physics.particles import koide_table as KT, measured as PM  # noqa: E402
+from physics.data import iaea as NM  # noqa: E402
+from physics.particles import koide_table as KT  # noqa: E402
+from physics.data import pdg as PM  # noqa: E402
 from physics.quantum import gravity_entangles as GE  # noqa: E402
 from physics.spacetime import evaporation as EV, gravity as G, jacobson as JB  # noqa: E402
 from physics.thermo import entropy as TE, modem_information as MI  # noqa: E402

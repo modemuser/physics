@@ -21,14 +21,14 @@ The unit of entry, the whole data set as the denominator:
 
     CODATA   every recommended value of the 2022 adjustment (codata.table()): the constants are the data set
     PDG      every row of the PDG summary tables that carries a value (masses, widths, branching fractions, moments,
-             mixings, limits: particles.measured.summaries()), and every row of the 2024 Review's tables
-             (particles.measured.review_rows()); a summary row with no value is a listing, not a measurement
-    NIST     every element's first ionization energy (atoms.measured.ionization_energies(0)), and every level NIST
-             gives for hydrogen, H I (atoms.measured.nist_levels('H I')), the ionization limit included
-    IAEA     every measured binding of a nuclide of two nucleons or more (nuclei.measured.bindings()), and every
-             ground state's J-pi the IAEA gives (nuclei.measured.ground_spins())
+             mixings, limits: data.pdg.summaries()), and every row of the 2024 Review's tables
+             (data.pdg.review_rows()); a summary row with no value is a listing, not a measurement
+    NIST     every element's first ionization energy (data.nist.ionization_energies(0)), and every level NIST
+             gives for hydrogen, H I (data.nist.nist_levels('H I')), the ionization limit included
+    IAEA     every measured binding of a nuclide of two nucleons or more (data.iaea.bindings()), and every
+             ground state's J-pi the IAEA gives (data.iaea.ground_spins())
     Planck   the 27 parameters of Planck 2018 VI, Table 2, in the combination the package quotes,
-             TT,TE,EE+lowE+lensing+BAO (spacetime.measured.table2_parameters()): the other five combinations
+             TT,TE,EE+lowE+lensing+BAO (data.planck.table2_parameters()): the other five combinations
              measure the same parameters with less data
 
     table()      every row (cached: the Hartree-Fock atoms and the swap's clusters take most of the time)
@@ -46,7 +46,8 @@ from dataclasses import dataclass
 from functools import lru_cache, partial
 from typing import Callable
 
-from physics import codata, config, si
+from physics import config, si
+from physics.data import codata
 
 BORROWED_LAWS: tuple[str, ...] = ()
 
@@ -325,7 +326,7 @@ def _pdg_row(pid: str, m, comparisons: list) -> Row:
 
 
 def _pdg_rows() -> list[Row]:
-    from physics.particles import measured as PM
+    from physics.data import pdg as PM
     attached = _pdg_attached()
     out = []
     for r in PM.summaries():
@@ -361,7 +362,7 @@ def _hartree_fock(z: int) -> float:
 
 def _hydrogen_mu_ev() -> float:
     """hydrogen's reduced mass in eV, the PDG's electron and proton"""
-    from physics.particles import measured as PM
+    from physics.data import pdg as PM
     m_e, m_p = (si.convert(PM.mass(i).value, "MeV", "eV") for i in ("S003", "S016"))
     return m_e * m_p / (m_e + m_p)
 
@@ -390,7 +391,7 @@ def _hydrogen_shift_cm(n: int, l: int, j: float) -> float:
     alpha (Z alpha)^6, Salpeter's recoil, the proton's size (atoms.lamb.level_shift; alpha put in, the PDG's electron
     and reduced mass, CODATA's proton radius)"""
     from physics.atoms import lamb
-    from physics.particles import measured as PM
+    from physics.data import pdg as PM
     m_e = si.convert(PM.mass("S003").value, "MeV", "eV")
     return lamb.level_shift(n, l, j, 1, float(config.get("alpha_em")), m_e, _hydrogen_mu_ev()) * si.convert(1, "eV", "cm^-1")
 
@@ -399,7 +400,7 @@ def _hydrogen_scale() -> float:
     """the factor of the scale (config hydrogen_scale; atoms.lamb.rydberg_scale): 1 for alpha^2 m_e/2 from alpha and
     the PDG's m_e, CODATA's R_inf over it for 'Rydberg constant'"""
     from physics.atoms import lamb
-    from physics.particles import measured as PM
+    from physics.data import pdg as PM
     return lamb.rydberg_scale(float(config.get("alpha_em")), si.convert(PM.mass("S003").value, "MeV", "eV"))
 
 
@@ -426,7 +427,7 @@ def _nist_rows() -> list[Row]:
 
 
 def _nist_ionization_rows() -> list[Row]:
-    from physics.atoms import measured as AM
+    from physics.data import nist as AM
     out = []
     for z, (sym, v) in AM.ionization_energies(0).items():
         args = ("NIST", ("ionization", z), f"{sym} first ionization energy", "eV", v.x, _none_if_nan(v.s))
@@ -459,7 +460,7 @@ def nist_hydrogen_rows(with_lamb: bool = False) -> tuple[Row, ...]:
     with_lamb: beside the table's rows, the same levels with the Lamb shift and the proton's size (HYDROGEN_QED_LAWS)"""
     import re
     from fractions import Fraction
-    from physics.atoms import measured as AM
+    from physics.data import nist as AM
     saved = dict(_CALLS)
     out = []
     per_cm = si.convert(1, "eV", "cm^-1")
@@ -469,7 +470,7 @@ def nist_hydrogen_rows(with_lamb: bool = False) -> tuple[Row, ...]:
                 _none_if_nan(v.s))
         named = re.fullmatch(r"(\d+)[spdfghik]", c)
         if c == "1s":
-            out.append(_row(*args, inp=("physics.atoms.measured:shell", "the zero the levels are counted from "
+            out.append(_row(*args, inp=("physics.data.nist:shell", "the zero the levels are counted from "
                                                                         "(NIST's ground of hydrogen is level 0)")))
         elif c == "Limit" and with_lamb:
             out.append(_row(*args, compare=Compare(_hydrogen_ionization_qed_cm, QED_LAW, QED_TEST, _QED)))
@@ -509,7 +510,7 @@ _CHART = ("the cluster chart: a borrowed formula (law_nuclear_cluster_formula) w
 
 def _swap(z: int, n: int) -> float:
     """the swap's largest eigenvalue on the cluster over the deuteron's, times the deuteron's measured binding"""
-    from physics.nuclei import measured as NM
+    from physics.data import iaea as NM
     from physics.nuclei.force import exchange as NF
     return NF.cluster_gain(z, n) / NF.cluster_gain(1, 1) * NM.binding(1, 1)
 
@@ -522,7 +523,7 @@ def _chart(z: int, n: int) -> float:
 @lru_cache(maxsize=1)
 def _iaea_chart_rows() -> dict[tuple[int, int], Row]:
     """the bindings the cluster chart is compared with (cached apart: the chart is fast, the swap and the spins not)"""
-    from physics.nuclei import measured as NM
+    from physics.data import iaea as NM
     ground = NM.ground_states()
     out = {}
     for (z, n), (b, u) in NM.bindings().items():
@@ -535,7 +536,8 @@ def _iaea_chart_rows() -> dict[tuple[int, int], Row]:
 
 
 def _iaea_rows() -> list[Row]:
-    from physics.nuclei import established, measured as NM
+    from physics.nuclei import established
+    from physics.data import iaea as NM
     charted = _iaea_chart_rows()
     out = []
     for (z, n), (b, u) in NM.bindings().items():
@@ -568,14 +570,15 @@ def _hubble_kms_mpc() -> float:
     """H0 in km/s/Mpc of the flat universe whose Hubble sphere holds 1920 proton masses over the machine's
     alpha_G^2 (spacetime.cosmos.hubble with modem.projection's 2^-127 at the hinge)"""
     from physics.modem import projection
-    from physics.spacetime import cosmos, measured as SM
+    from physics.spacetime import cosmos
+    from physics.data import planck as SM
     h = cosmos.hubble(projection.gravitational_coupling(_hinge()), si.value("G"), codata.value("proton mass")[0],
                       si.value("c"))
     return h * SM.mpc() / 1000
 
 
 def _planck_rows() -> list[Row]:
-    from physics.spacetime import measured as SM
+    from physics.data import planck as SM
     compared = {"H0": Compare(_hubble_kms_mpc, "physics.spacetime.cosmos.hubble",
                               "physics.tests.spacetime.test_cosmos::test_target_the_hubble_constant_from_the_package_is_plancks",
                               "the machine's alpha_G = 2^-127 and config's universe_combinations = 1920, which was "

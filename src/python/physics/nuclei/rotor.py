@@ -6,7 +6,7 @@ The laws (each a law on the yrast line J = 0, 2, 4 of an even-even nuclide):
     gamma-soft   E proportional to tau(tau + 3), tau = J/2 (the O(5) seniority of a gamma-soft rotor): 5/2
 
     law_ratio(name), nearest_law(r)      the three R42 = E(4+_1)/E(2+_1) and the one nearest a measured r
-    even_even(), r42(Z, N), r42_table()  the measured ratio (nuclei.measured.first_level, tentative J-pi counted unless
+    even_even(), r42(Z, N), r42_table()  the measured ratio (data.iaea.first_level, tentative J-pi counted unless
                                          firm=True) for every even-even nuclide with a 0+ ground state, a 2+ and a 4+
     r42_summary()                        counts, quartiles, shares by the nearest law, what lies above the rotor
     closure_distance(n), layer_impurity(n)   the chart's structure for a kind: the distance to the nearest closure of
@@ -39,7 +39,8 @@ from scipy import stats
 
 from physics import config
 from physics.modem import angular_momentum as AM
-from physics.nuclei import chart, measured
+from physics.nuclei import chart
+from physics.data import iaea
 
 EVEN = 2
 YRAST = (2, 4)                 # the first excited J of the even band and the next
@@ -74,10 +75,10 @@ def nearest_law(r: float) -> str:
 def even_even() -> tuple[tuple[int, int], ...]:
     """Every even-even (Z, N), Z and N above nought, whose lowest measured level is a 0+ at zero."""
     out = []
-    for Z, N in measured.nuclides_with_levels():
+    for Z, N in iaea.nuclides_with_levels():
         if Z == 0 or N == 0 or Z % EVEN or N % EVEN:
             continue
-        lv = measured.levels(Z, N)
+        lv = iaea.levels(Z, N)
         if lv and lv[0].energy == 0 and lv[0].J == 0 and lv[0].parity == +1:
             out.append((Z, N))
     return tuple(out)
@@ -85,7 +86,7 @@ def even_even() -> tuple[tuple[int, int], ...]:
 
 def r42(Z: int, N: int, firm: bool = False) -> float | None:
     """E(4+_1)/E(2+_1) as measured, or None."""
-    two, four = (measured.first_level(Z, N, J, +1, firm=firm) for J in YRAST)
+    two, four = (iaea.first_level(Z, N, J, +1, firm=firm) for J in YRAST)
     if two is None or four is None or two.energy <= 0:
         return None
     return four.energy / two.energy
@@ -195,7 +196,7 @@ def rigid_guide(firm: bool = False) -> dict:
     for (Z, N), r in t.items():
         if nearest_law(r) != "rotor":
             continue
-        two = measured.first_level(Z, N, YRAST[0], +1, firm=firm)
+        two = iaea.first_level(Z, N, YRAST[0], +1, firm=firm)
         ratios.append(two.energy / rigid_two_plus(Z + N))
     q1, med, q3 = statistics.quantiles(ratios, n=4)
     return dict(n=len(ratios), ratio_q1=q1, ratio_median=med, ratio_q3=q3, ratio_min=min(ratios), ratio_max=max(ratios))

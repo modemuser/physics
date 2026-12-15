@@ -2,8 +2,8 @@
 """Scoreboard builder for 'Where it stands' on the homepage and the five dataset pages.
 
 Reads exclusively from `physics.scoreboard` (`table()` and `summary()`) plus package metadata
-for data editions (`physics.codata`, `physics.particles.measured`, `physics.atoms.measured`,
-`physics.nuclei.measured`, `physics.spacetime.measured`, `physics.si`). Never computes or fabricates physics.
+for data editions (`physics.data.codata`, `physics.data.pdg`, `physics.data.nist`,
+`physics.data.iaea`, `physics.data.planck`, `physics.si`). Never computes or fabricates physics.
 """
 from __future__ import annotations
 
@@ -15,11 +15,13 @@ import os
 import re
 from typing import Any
 
-from physics import codata, si
-from physics.atoms import measured as AM
-from physics.nuclei import measured as NM
-from physics.particles import measured as PM, pdg_views as PV
-from physics.spacetime import measured as SM
+from physics import si
+from physics.data import codata
+from physics.data import nist as AM
+from physics.data import iaea as NM
+from physics.particles import pdg_views as PV
+from physics.data import pdg as PM
+from physics.data import planck as SM
 from site_common import REPO_URL
 from site_words import sw, sw_html
 

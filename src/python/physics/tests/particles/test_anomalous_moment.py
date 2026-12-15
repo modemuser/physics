@@ -15,7 +15,8 @@ from functools import lru_cache
 
 import numpy as np
 
-from physics import alphabet, codata
+from physics import alphabet
+from physics.data import codata
 from physics.e8 import INDEX, ROOTS
 from physics.light import light_charge
 from physics.machine.tick import DAY

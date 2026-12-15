@@ -21,7 +21,7 @@ w^HOUR turns colour alone (the colour cycle C). Run 2609's table is the three ev
   F4  the leptons: every construction gives back run 2609's table;
   F5  the masses of every construction, side by side.
 
-Targets (particles.measured through quark_angle, at one scale): T1 the down quarks' ratios, T2 the up quarks', T3 the
+Targets (data.pdg through quark_angle, at one scale): T1 the down quarks' ratios, T2 the up quarks', T3 the
 quarks' Koide Q, T4 the leptons unchanged.
 
 Run: python -m physics.tests.particles.test_colour_table

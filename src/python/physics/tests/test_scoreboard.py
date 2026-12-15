@@ -18,11 +18,12 @@ import math
 import os
 import sys
 
-from physics import codata, config
-from physics.atoms import measured as AM
-from physics.nuclei import measured as NM
-from physics.particles import measured as PM
-from physics.spacetime import measured as SM
+from physics import config
+from physics.data import codata
+from physics.data import nist as AM
+from physics.data import iaea as NM
+from physics.data import pdg as PM
+from physics.data import planck as SM
 from physics.tests.targets import expected_failure, run_module
 
 DATASETS = ("CODATA", "PDG", "NIST", "IAEA", "Planck")

@@ -39,7 +39,7 @@ from physics.alphabet import DALETH as DAY
 from physics.e8 import INDEX
 from physics.particles import feynman
 from physics.particles import masses as Ms
-from physics.particles import measured
+from physics.data import pdg
 from physics.particles import mixing as X
 from physics.particles import pmns_guesses as G
 from physics.particles import pmns_turn as T
@@ -355,5 +355,5 @@ def exchange_residual(kind: str, s: int) -> float:
 
 def measured_targets(ordering: str = "normal") -> dict[str, float]:
     """sin^2 of the three angles at the PDG values (for the report)"""
-    m = measured.pmns(ordering)
+    m = pdg.pmns(ordering)
     return {k: m[k].value for k in ("sin2_theta12", "sin2_theta23", "sin2_theta13")}

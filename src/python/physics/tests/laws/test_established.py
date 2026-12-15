@@ -28,9 +28,10 @@ from physics import quantum
 from physics import spacetime
 from physics.quantum import walk
 from physics.particles import Particle, all_particles
-from physics.particles import measured, pdg_views
+from physics.particles import pdg_views
+from physics.data import pdg
 
-M_E, M_MU = (measured.mass(i).value for i in ('S003', 'S004'))   # PDG inputs to Koide's tau; the comparisons: pdg_views
+M_E, M_MU = (pdg.mass(i).value for i in ('S003', 'S004'))   # PDG inputs to Koide's tau; the comparisons: pdg_views
 
 
 def _families() -> list[list[Particle]]:

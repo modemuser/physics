@@ -30,10 +30,12 @@ sys.path.insert(0, os.path.join(ROOT, "src", "python"))
 
 import build_scoreboard  # noqa: E402
 from physics import config  # noqa: E402
-from physics.atoms import measured as AM, valence as AV  # noqa: E402
+from physics.atoms import valence as AV  # noqa: E402
+from physics.data import nist as AM  # noqa: E402
 from physics.atoms.field import hartree_fock as HF  # noqa: E402
 from physics.modem import lens  # noqa: E402
-from physics.nuclei import chart as NC, measured as NM  # noqa: E402
+from physics.nuclei import chart as NC  # noqa: E402
+from physics.data import iaea as NM  # noqa: E402
 from site_common import (  # noqa: E402
     REPO_URL,
     SITE_BASE_URL,
@@ -819,7 +821,7 @@ def render_iaea_html(iaea: dict, sb_data: dict | None = None) -> str:
 <header class="hero">
   <h1>{sw_html('st.iaea_title')}</h1>
   {status_subnav("iaea")}
-  <p class="lead">{sw_html('st.iaea_lead')} (<code>physics.nuclei.chart</code>, <code>physics.nuclei.measured</code>)</p>
+  <p class="lead">{sw_html('st.iaea_lead')} (<code>physics.nuclei.chart</code>, <code>physics.data.iaea</code>)</p>
   <p class="meta-line">Data: <a href="iaea.json">iaea.json</a></p>
 </header>
 {build_scoreboard.render_dataset_scoreboard_panel(sb_data, "iaea") if sb_data else ""}
@@ -1324,7 +1326,7 @@ def render_pdg_html(pdg: dict, root: str = ROOT, sb_data: dict | None = None) ->
 <header class="hero">
   <h1>{html.escape(pdg.get('title') or sw('st.pdg_title'))}</h1>
   {status_subnav("pdg")}
-  <p class="lead">{sw_html('st.pdg_lead')} (<code>physics.particles.pdg_views</code>, <code>physics.particles.measured</code>)</p>
+  <p class="lead">{sw_html('st.pdg_lead')} (<code>physics.particles.pdg_views</code>, <code>physics.data.pdg</code>)</p>
   <p class="meta-line">Data: <a href="pdg.json">pdg.json</a> · <a href="../sheets/pdg.json">sheets/pdg.json</a></p>
 </header>
 {build_scoreboard.render_dataset_scoreboard_panel(sb_data, "pdg") if sb_data else ""}
@@ -1378,7 +1380,7 @@ def render_codata_html(sb_data: dict) -> str:
 <header class="hero">
   <h1>{sw_html('st.codata_title')}</h1>
   {status_subnav("codata")}
-  <p class="lead">{sw_html('st.codata_lead', edition=ds['edition'])} (<code>physics.codata</code>)</p>
+  <p class="lead">{sw_html('st.codata_lead', edition=ds['edition'])} (<code>physics.data.codata</code>)</p>
   <p class="meta-line">Data: <a href="scoreboard.json">scoreboard.json</a> · Entries: {s['total']}</p>
 </header>
 {build_scoreboard.render_dataset_scoreboard_panel(sb_data, "codata")}
@@ -1393,7 +1395,7 @@ def render_planck_html(sb_data: dict) -> str:
 <header class="hero">
   <h1>{sw_html('st.planck_title')}</h1>
   {status_subnav("planck")}
-  <p class="lead">{sw_html('st.planck_lead', edition=ds['edition'])} (<code>physics.spacetime.measured</code>)</p>
+  <p class="lead">{sw_html('st.planck_lead', edition=ds['edition'])} (<code>physics.data.planck</code>)</p>
   <p class="meta-line">Data: <a href="scoreboard.json">scoreboard.json</a> · Entries: {s['total']}</p>
 </header>
 {build_scoreboard.render_dataset_scoreboard_panel(sb_data, "planck")}

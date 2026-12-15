@@ -23,7 +23,7 @@ one ring place, s the d of another). Its content is one of
     right         each quark by its singlet kind (u or d; the conjugates u^c, d^c have the same sides);
     dirac         each quark by its Q root and its singlet kind.
 COMPOSITIONS are the five pairs tried: parts on the four contents, whole on the left quarks (whole on left+gluons is
-the same, since a colour cycle of gluons sums to the zero vector). The comparison with the PDG (particles.measured)
+the same, since a colour cycle of gluons sums to the zero vector). The comparison with the PDG (data.pdg)
 is by ratios to the proton and by the signs of three splittings.
 """
 from __future__ import annotations
@@ -39,7 +39,7 @@ from physics import particles as P
 from physics.e8 import inner
 from physics.machine import reflect
 from physics.particles import hadrons as H
-from physics.particles import measured as M
+from physics.data import pdg as M
 from physics.particles.quark_angle import side_product
 
 Sides = tuple[int, int]

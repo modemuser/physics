@@ -1,6 +1,8 @@
-"""The measured particles: the Particle Data Group's summary values, every particle and property the PDG API lists
-(`registry/data/pdg_summaries.csv`, fetched by `registry/data/fetch_pdg.py`). The mirror of `atoms.measured` (NIST) and
-`nuclei.measured` (IAEA): measured values are the screen's targets, never inputs to the machine.
+"""Particle Data Group, the PDG API (edition 2026) and the Review of Particle Physics (2024): the measured particles.
+
+The PDG's summary values, every particle and property the PDG API lists (`registry/data/pdg_summaries.csv`, fetched by
+`registry/data/fetch_pdg.py`). The mirror of `physics.data.nist` (NIST) and `physics.data.iaea` (IAEA): measured values
+are the screen's targets, never inputs to the machine.
 
     summaries()      every row as the PDG gives it (particle id, property id, description, value, errors, unit, limit)
     value(pdgid)     one property by its PDG id (e.g. 'S016M', the proton's mass), as a Measured

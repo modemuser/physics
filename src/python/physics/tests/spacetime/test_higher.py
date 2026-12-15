@@ -13,7 +13,7 @@ from physics import alphabet, config, spacetime
 from physics.alphabet import BETH, DALETH
 from physics.e8 import series as S
 from physics.spacetime import higher as H
-from physics.spacetime import measured as PL
+from physics.data import planck as PL
 from physics.tests.targets import expected_failure, run_module
 
 HIGHER = (10, 11, 13, 14, 15, 16)
@@ -270,7 +270,7 @@ def test_the_overlap_of_sets_by_storey_and_size() -> None:
 
 
 def _planck_dark_to_ordinary() -> tuple[float, float]:
-    """Omega_c h^2 / Omega_b h^2 from Planck 2018 VI Table 2 (spacetime.measured's default data combination), with its
+    """Omega_c h^2 / Omega_b h^2 from Planck 2018 VI Table 2 (data.planck's default data combination), with its
     error from the two 68 per cent errors (their correlation left out)"""
     c, cp, cm = PL.table2("omega_c")
     b, bp, bm = PL.table2("omega_b")
@@ -293,7 +293,7 @@ def _dark_today() -> str:
 
 @expected_failure(_dark_today())
 def test_target_the_dark_to_ordinary_ratio_is_plancks() -> None:
-    """Target (Planck 2018 VI, Table 2, spacetime.measured): the ratio of cold dark to ordinary matter,
+    """Target (Planck 2018 VI, Table 2, data.planck): the ratio of cold dark to ordinary matter,
     Omega_c h^2 / Omega_b h^2, comes from the package within Planck's error: the weight of the other link sets in ours,
     from a law of how another set's content is read here (H-147)."""
     r, e = _planck_dark_to_ordinary()

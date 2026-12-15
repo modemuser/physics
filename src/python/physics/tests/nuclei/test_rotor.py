@@ -1,4 +1,4 @@
-"""The measured levels (nuclei.measured.levels, first_level) and E(4+)/E(2+) of the even-even nuclides against the three
+"""The measured levels (data.iaea.levels, first_level) and E(4+)/E(2+) of the even-even nuclides against the three
 textbook laws and the chart's closures (nuclei.rotor, run 2572). Experiments: each test asserts what holds; a measured
 target the package does not reach is an expected failure (rule 14), its reason giving today's distance.
 
@@ -10,7 +10,7 @@ import sys
 from fractions import Fraction
 
 from physics import config
-from physics.nuclei import measured
+from physics.data import iaea
 from physics.nuclei import rotor as R
 from physics.tests.targets import expected_failure, run_module
 
@@ -20,19 +20,19 @@ from physics.tests.targets import expected_failure, run_module
 def test_levels_reads_energy_spin_parity_and_order() -> None:
     """Holds. Er-166: the ground state is 0+ at zero; levels come in rising energy, in MeV; the yrast band 2+, 4+, 6+
     is the first of each J-pi (order 1), firm assignments."""
-    lv = measured.levels(68, 98)
+    lv = iaea.levels(68, 98)
     assert lv[0].energy == 0 and lv[0].J == 0 and lv[0].parity == +1 and lv[0].firm
     assert all(a.energy <= b.energy for a, b in zip(lv, lv[1:]))
-    yrast = [measured.first_level(68, 98, J, +1) for J in (2, 4, 6)]
+    yrast = [iaea.first_level(68, 98, J, +1) for J in (2, 4, 6)]
     assert all(lvl is not None and lvl.order == 1 and lvl.firm for lvl in yrast)
     assert 0 < yrast[0].energy < yrast[1].energy < yrast[2].energy < 1      # MeV, a deformed rotor's band
-    assert measured.first_level(68, 98, Fraction(1, 2), +1) is None          # an even-even nuclide has no half-whole level here
+    assert iaea.first_level(68, 98, Fraction(1, 2), +1) is None          # an even-even nuclide has no half-whole level here
 
 
 def test_ambiguous_spin_parity_is_parsed_as_stated() -> None:
     """Holds. '2+' firm; '(2+)' and '(2)+' tentative, J = 2, parity +; a list of candidates has J = None and keeps a
     parity only when all agree; '+' alone has no J; '1' alone has no parity; 'GE 9/2' and blanks have neither."""
-    P = measured.parse_jp
+    P = iaea.parse_jp
     assert P("2+") == (Fraction(2), +1, True)
     assert P("(2+)") == (Fraction(2), +1, False)
     assert P("(2)+") == (Fraction(2), +1, False)
@@ -56,7 +56,7 @@ def test_shifted_levels_are_left_out_and_tentative_ones_are_optional() -> None:
     import csv
     import os
     shifted, plain = set(), {}
-    with open(os.path.join(measured.DATA, "iaea_levels.csv")) as f_in:
+    with open(os.path.join(iaea.DATA, "iaea_levels.csv")) as f_in:
         for r in csv.DictReader(f_in):
             k = (int(r["z"]), int(r["n"]))
             if r["energy_shift"].strip():
@@ -64,10 +64,10 @@ def test_shifted_levels_are_left_out_and_tentative_ones_are_optional() -> None:
             elif r["energy"].strip():
                 plain[k] = plain.get(k, 0) + 1
     for k in sorted(shifted)[::50]:
-        assert len(measured.levels(*k)) == plain.get(k, 0)
+        assert len(iaea.levels(*k)) == plain.get(k, 0)
     n_both = n_firm_higher = 0
     for (Z, N) in R.even_even():
-        a, b = measured.first_level(Z, N, 2, +1), measured.first_level(Z, N, 2, +1, firm=True)
+        a, b = iaea.first_level(Z, N, 2, +1), iaea.first_level(Z, N, 2, +1, firm=True)
         if a and b:
             n_both += 1
             assert b.energy >= a.energy
@@ -77,7 +77,7 @@ def test_shifted_levels_are_left_out_and_tentative_ones_are_optional() -> None:
 
 def test_the_levels_readers_are_there() -> None:
     """Holds. The levels reader that run 2571 owed is there."""
-    assert all(hasattr(measured, n) for n in ("levels", "first_level", "parse_jp"))
+    assert all(hasattr(iaea, n) for n in ("levels", "first_level", "parse_jp"))
 
 
 # ---------------------------------------------------------------- the three laws
@@ -133,7 +133,7 @@ def _above_the_rotor_today() -> str:
 
 @expected_failure(_above_the_rotor_today())
 def test_target_the_package_gives_the_actinides_above_the_rotor_their_r42() -> None:
-    """Target (nuclei.measured levels): at U-240, Pu-244, Pu-246 and Rf-256 the package's E(4+)/E(2+) (deformation (c))
+    """Target (data.iaea levels): at U-240, Pu-244, Pu-246 and Rf-256 the package's E(4+)/E(2+) (deformation (c))
     is the measured, above the rigid rotor's 10/3, to one per cent."""
     from physics.nuclei import deformation as D
     rows = D.table("c")
@@ -188,10 +188,10 @@ def test_the_pile_gives_a_rigid_moment_of_inertia_as_a_guide() -> None:
     assert 0.9 < g["ratio_median"] < 1.2
     import statistics
     t = R.r42_table()
-    v = [measured.first_level(Z, N, 2, +1).energy / R.rigid_two_plus(Z + N) for (Z, N), r in t.items() if r > 3.2]
+    v = [iaea.first_level(Z, N, 2, +1).energy / R.rigid_two_plus(Z + N) for (Z, N), r in t.items() if r > 3.2]
     q1, med, q3 = statistics.quantiles(v, n=4)
     assert len(v) > 90 and 0.95 < med < 1.1 and q3 / q1 < 1.35
-    assert abs(measured.first_level(68, 98, 2, +1).energy / R.rigid_two_plus(166) - 1) < 0.02
+    assert abs(iaea.first_level(68, 98, 2, +1).energy / R.rigid_two_plus(166) - 1) < 0.02
 
 
 def test_the_deformation_is_in_the_package() -> None:

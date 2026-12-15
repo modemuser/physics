@@ -11,7 +11,7 @@ from physics.nuclei import few_body as F
 # measured, passed in here only: the nucleons' mean rest energy m c^2 (CODATA 2022, MeV) and hbar c (MeV fm)
 M_N = F.nucleon_rest_energy()
 HBAR_C = si.hbar_c("MeV", "fm")
-B_D = config.get("deuteron_binding")   # the deuteron's binding (IAEA, nuclei.measured), the setting nuclei.chart reads
+B_D = config.get("deuteron_binding")   # the deuteron's binding (IAEA, data.iaea), the setting nuclei.chart reads
 
 
 # Two deuteron strengths, two readings, kept apart on purpose (shake 2 found them as two bare literals, 13 Dec):

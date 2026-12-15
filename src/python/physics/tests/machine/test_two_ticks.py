@@ -219,7 +219,7 @@ def test_the_measured_couplings_meet_pair_by_pair_and_the_clocks_part_at_once() 
     clocks have no stage where two are fused and the third apart: c parts into the tick by one reflection (w = s_theta
     c'). Hypercharge is the tick's steady part, not a clock (facts; the target is the expected failure below)."""
     from physics.modem import unification as U
-    from physics.particles import measured as M
+    from physics.data import pdg as M
     inv_em = M.review("inverse_alpha_msbar_mz").value
     s2 = M.review("sin2_theta_w_msbar_mz").value
     start = (float(U.hypercharge_normalisation()) * inv_em * (1 - s2), inv_em * s2, 1 / M.review("alpha_s_mz").value)

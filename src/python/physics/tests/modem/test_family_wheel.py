@@ -16,7 +16,7 @@ side. The chapter:
      (1, 1, 1) is E8's |P_F a| = 2 |a_x|.
   3. The candidates, each once: theta, the hypercharge direction, the screen's and the window's parts of both, the
      seesaw's E; colour on the same readings.
-  4. The phase and one round against the measured masses (particles.measured), a target only.
+  4. The phase and one round against the measured masses (data.pdg), a target only.
 
 Run: python -m physics.tests.modem.test_family_wheel
 """
@@ -237,7 +237,7 @@ def test_every_phase_is_algebraic() -> None:
 # ---- 4. the phase and the measured masses ----------------------------------------------------------------------------
 
 def test_the_measured_wheels() -> None:
-    """The measured charged leptons (particles.measured): r^2 = 2 to the masses' precision and the folded phase within
+    """The measured charged leptons (data.pdg): r^2 = 2 to the masses' precision and the folded phase within
     a hundred-thousandth of the leptons' side product sigma_e sigma_o (hand_pairing's delta, an existing law). The three sectors' |cos 3 delta| differ, so one axis (one |cos 3 delta| for every kind) cannot carry all
     three."""
     m = {s: FW.measured_wheel(s) for s in FW.SECTORS}
@@ -260,7 +260,7 @@ def test_target_koides_two_thirds_from_the_triangle() -> None:
 
 
 def test_target_brannens_phase_from_the_triangle() -> None:
-    """Target: Brannen's phase of the charged leptons (measured, particles.measured: delta = 0.22222 rad) from the
+    """Target: Brannen's phase of the charged leptons (measured, data.pdg: delta = 0.22222 rad) from the
     family triangle. Reached (run 2609): the centre-and-arm table's phase is hand_pairing's sigma_e sigma_o = 2/9 rad,
     the side product of the leptons' joined pair, in radians. (Every phase of a projection along one axis is algebraic, never 2/9 rad.)"""
     from physics.particles import koide_table as KT
@@ -275,7 +275,7 @@ def _ratio_target(sector: str, kinds: tuple[str, ...]) -> None:
 
 
 def test_target_lepton_mass_ratios_from_the_wheel() -> None:
-    """Target: m_mu/m_e and m_tau/m_mu (particles.measured) from the wheel of the package's family triangle, read as
+    """Target: m_mu/m_e and m_tau/m_mu (data.pdg) from the wheel of the package's family triangle, read as
     sqrt m, to a per cent. Reached (run 2609) by the triangle's centre-and-arm table at hand_pairing's phase. (The
     readings along one axis give none: (7.11, massless), (1, 4), (6.85, 10.47), ...)"""
     from physics.particles import koide_table as KT
@@ -288,13 +288,13 @@ def test_target_lepton_mass_ratios_from_the_wheel() -> None:
 
 @expected_failure("no candidate wheel is near the up-type steps (589, 136; quoted scales, running ignored)")
 def test_target_up_type_mass_ratios_from_the_wheel() -> None:
-    """Target: m_c/m_u and m_t/m_c (particles.measured) from the wheel of the package's family triangle."""
+    """Target: m_c/m_u and m_t/m_c (data.pdg) from the wheel of the package's family triangle."""
     _ratio_target("up type", ("Q", "u^c"))
 
 
 @expected_failure("no candidate wheel is near the down-type steps (19.8, 45.1; quoted scales, running ignored)")
 def test_target_down_type_mass_ratios_from_the_wheel() -> None:
-    """Target: m_s/m_d and m_b/m_s (particles.measured) from the wheel of the package's family triangle."""
+    """Target: m_s/m_d and m_b/m_s (data.pdg) from the wheel of the package's family triangle."""
     _ratio_target("down type", ("Q", "d^c"))
 
 

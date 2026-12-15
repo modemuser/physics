@@ -65,7 +65,7 @@ from physics.modem import families_from_the_side as FS
 from physics.modem import family_wheel as FW
 from physics.particles import family_ladder as FL
 from physics.particles import hand_pairing as HP
-from physics.particles import measured as PM
+from physics.data import pdg as PM
 from physics.particles import mixing as X
 from physics.particles import quark_angle as QA
 
@@ -415,7 +415,7 @@ def lepton_ratios() -> tuple[float, float]:
 
 
 def measured_lepton_ratios() -> tuple[float, float]:
-    """m_mu/m_e and m_tau/m_mu of the measured charged leptons (particles.measured, PDG)."""
+    """m_mu/m_e and m_tau/m_mu of the measured charged leptons (data.pdg, PDG)."""
     e, mu, tau = (PM.mass(i).value for i in QA.TRIPLES["leptons"])
     return mu / e, tau / mu
 

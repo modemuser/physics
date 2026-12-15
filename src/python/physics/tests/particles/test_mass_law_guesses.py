@@ -12,7 +12,7 @@ from fractions import Fraction
 from physics.modem import unification
 from physics.particles import composites as C
 from physics.particles import mass_law_guesses as G
-from physics.particles import measured as PM
+from physics.data import pdg as PM
 from physics.particles import quark_angle as QA
 from physics.tests.targets import expected_failure, run_module
 
@@ -56,7 +56,7 @@ def _higgs_pair_today() -> str:
 
 @expected_failure(_higgs_pair_today())
 def test_target_the_higgs_pair_gives_the_measured_higgs_mass() -> None:
-    """Target (PDG, particles.measured): m_H = sqrt(12/5) m_W, the Higgs pair over the W root, gives the measured Higgs
+    """Target (PDG, data.pdg): m_H = sqrt(12/5) m_W, the Higgs pair over the W root, gives the measured Higgs
     mass within its error, with the measured W or the package's W (alpha_W = 1/30)."""
     h = G.higgs_from_pair()
     assert any(abs(h[w + " pull"]) <= 1 for w in ("measured W", "package W"))
@@ -85,14 +85,14 @@ def _family_today(family: str) -> str:
 
 @expected_failure(_family_today("radial"))
 def test_target_a_radial_law_gives_the_measured_higgs_mass() -> None:
-    """Target (PDG, particles.measured): m_H^2 = 2 lambda v^2 with lambda one of the package's 30 radial candidates
+    """Target (PDG, data.pdg): m_H^2 = 2 lambda v^2 with lambda one of the package's 30 radial candidates
     gives the measured Higgs mass within one per cent."""
     assert G.higgs_table()["radial"]["hits"]
 
 
 @expected_failure(_family_today("ratios m_H/m_Z"))
 def test_target_a_pair_ratio_gives_the_measured_higgs_over_z() -> None:
-    """Target (PDG, particles.measured): one of the five root candidates over the package's Z (the W root over the
+    """Target (PDG, data.pdg): one of the five root candidates over the package's Z (the W root over the
     package's cos theta_W) gives the measured m_H/m_Z within one per cent."""
     assert G.higgs_table()["ratios m_H/m_Z"]["hits"]
 
@@ -139,7 +139,7 @@ def _uniform_forms_today() -> str:
 
 @expected_failure(_uniform_forms_today())
 def test_target_a_uniform_form_gives_the_measured_masses() -> None:
-    """Target (PDG, particles.measured): a law-like form m = M g h leaving nothing massless gives every measured mass of
+    """Target (PDG, data.pdg): a law-like form m = M g h leaving nothing massless gives every measured mass of
     the table to one per cent."""
     forms = G.all_forms()
     assert any(not f["massless"] and all(abs(x) <= math.log10(1.01) for x in f["residuals"].values())
@@ -171,7 +171,7 @@ def test_neutrino_prediction() -> None:
 
 
 def _measured_split_ratio() -> tuple[float, float]:
-    """Delta m^2_21 / Delta m^2_31 (normal ordering) from particles.measured, with its error"""
+    """Delta m^2_21 / Delta m^2_31 (normal ordering) from data.pdg, with its error"""
     pm = PM.pmns("normal")
     a, b = pm["dm2_21"], pm["dm2_32"]
     d31 = a.value + abs(b.value)
@@ -191,7 +191,7 @@ def _neutrino_today() -> str:
 
 @expected_failure(_neutrino_today())
 def test_target_the_neutrinos_dirac_pair_gives_the_measured_masses() -> None:
-    """Target (PDG, particles.measured: the splittings in normal ordering and the beta-decay limit on the electron
+    """Target (PDG, data.pdg: the splittings in normal ordering and the beta-decay limit on the electron
     antineutrino's mass): the neutrinos' fused Dirac pair on the best form gives masses below the limit and the ratio of
     the splittings within its error."""
     n = G.neutrino_prediction()

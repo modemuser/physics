@@ -39,8 +39,8 @@ class Nucleus:
         return cls(lab.Z, lab.A - lab.Z)
 
     def measured(self) -> float | None:
-        from physics.nuclei import measured
-        return measured.ground_states().get((self.Z, self.N))
+        from physics.data import iaea
+        return iaea.ground_states().get((self.Z, self.N))
 
     def chart(self) -> float:
         from physics.nuclei import chart

@@ -62,21 +62,21 @@ _VALID_KINDS = ("given", "put in", "interpretation", "numerics", "borrowed", "fo
 
 
 def _codata(quantity: str) -> float:
-    """a measured constant, read from CODATA 2022 (physics.codata): never typed here"""
-    from physics import codata
+    """a measured constant, read from CODATA 2022 (physics.data.codata): never typed here"""
+    from physics.data import codata
     return codata.value(quantity)[0]
 
 
 def _iaea(Z: int, N: int) -> float:
-    """a measured binding (MeV), read from the IAEA table (physics.nuclei.measured): never typed here"""
-    from physics.nuclei import measured
-    return measured.binding(Z, N)
+    """a measured binding (MeV), read from the IAEA table (physics.data.iaea): never typed here"""
+    from physics.data import iaea
+    return iaea.binding(Z, N)
 
 
 def _iaea_table(Z: int, N: int) -> float:
     """a measured binding (MeV) at the rounding of the IAEA table the chart is compared with (ground_states())"""
-    from physics.nuclei import measured
-    return measured.ground_states()[(Z, N)]
+    from physics.data import iaea
+    return iaea.ground_states()[(Z, N)]
 
 
 def _zeta(k: int) -> float:
@@ -243,7 +243,7 @@ def _make_defaults() -> dict[str, Setting]:
             value=0.5,
             meaning="Fractional ionization-energy drop threshold defining closed shells in atom.closed_shells",
             kind="put in",
-            used_by=("atoms.measured.closed_shells",),
+            used_by=("data.nist.closed_shells",),
         ),
         Setting(
             name="reflection_order",

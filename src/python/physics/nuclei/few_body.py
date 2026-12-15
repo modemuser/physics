@@ -301,7 +301,7 @@ def rms_distance(A: int, x: float, R2: int) -> float:
 def nucleon_rest_energy() -> float:
     """m_N c^2 in MeV: the mean of the proton's and the neutron's rest energy (CODATA 2022; the PDG prints the same
     two values). The one source of the nucleon's energy for the walk's scale (labels' dials, nuclei.nucleon_views)."""
-    from physics import codata
+    from physics.data import codata
     return (codata.value("proton mass energy equivalent in MeV")[0]
             + codata.value("neutron mass energy equivalent in MeV")[0]) / 2
 

@@ -4,7 +4,7 @@
 
 One GET of the paper's source from arXiv (1807.06209, about 14 MB with figures); only ms.tex is read from the
 archive, in memory; the table labelled LCDMcompare is parsed: each parameter, each column, the value and its upper
-and lower 68 per cent errors as printed. Nothing is changed in the values. Read by physics.spacetime.measured.
+and lower 68 per cent errors as printed. Nothing is changed in the values. Read by physics.data.planck.
 """
 import csv, io, os, re, tarfile, urllib.request
 

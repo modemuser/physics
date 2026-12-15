@@ -240,7 +240,7 @@ def test_three_family_masses_from_the_package() -> None:
                   "steps are ln(m_mu/m_e) = 5.33, ln(m_tau/m_mu) = 2.82; the corners in time order give the down quarks "
                   "steps (1.96, 0.78) against (2.98, 3.89) measured and leave the up quarks (0, x, x)")
 def test_family_mass_ratios_from_the_package() -> None:
-    """Target: the two steps ln(m_2/m_1), ln(m_3/m_2) of every sector (particles.measured; quarks at one scale,
+    """Target: the two steps ln(m_2/m_1), ln(m_3/m_2) of every sector (data.pdg; quarks at one scale,
     mass_law_guesses.measured_masses) from the package's family masses, within a tenth."""
     for sector in FL.SECTORS:
         meas = FL.measured_log_steps(sector)

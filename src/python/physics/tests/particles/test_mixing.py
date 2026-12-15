@@ -16,7 +16,7 @@ import sys
 import numpy as np
 
 from physics import alphabet
-from physics.particles import measured as PM
+from physics.data import pdg as PM
 from physics.particles import mixing as X
 from physics.tests.targets import expected_failure, run_module
 
@@ -188,7 +188,7 @@ def _ckm_today() -> str:
 
 @expected_failure(_ckm_today())
 def test_target_the_ckm_matrix_is_the_pdgs() -> None:
-    """Target (PDG 2024 fit, particles.measured.ckm_review): a try of the package on a triple of families gives a full V
+    """Target (PDG 2024 fit, data.pdg.ckm_review): a try of the package on a triple of families gives a full V
     whose nine magnitudes lie within three errors of the fit's."""
     assert any(X.try_result(t, fam)["defined"] and X.hits(X.try_result(t, fam)["V"]) == 9
                for t in X.TRIES for fam in CKM_TRIPLES)
@@ -224,7 +224,7 @@ def test_charged_leptons_and_neutrinos() -> None:
 
 
 def _measured_splitting_ratio() -> tuple[float, float]:
-    """Delta m^2_21 / Delta m^2_32 (normal ordering), read from particles.measured, with its error"""
+    """Delta m^2_21 / Delta m^2_32 (normal ordering), read from data.pdg, with its error"""
     pm = PM.pmns("normal")
     a, b = pm["dm2_21"], pm["dm2_32"]
     ea, eb = max(a.error_positive, a.error_negative), max(b.error_positive, b.error_negative)
@@ -240,7 +240,7 @@ def _splitting_today() -> str:
 
 @expected_failure(_splitting_today())
 def test_target_the_neutrino_splitting_ratio_is_the_measured() -> None:
-    """Target (PDG, particles.measured.pmns, normal ordering): the light neutral table of type I, on a triple and a ring
+    """Target (PDG, data.pdg.pmns, normal ordering): the light neutral table of type I, on a triple and a ring
     orbit, gives the ratio of the splittings Delta m^2_21 / Delta m^2_32 within its error."""
     r, e = _measured_splitting_ratio()
     assert any(abs(x - r) <= e for x in _type_one_splitting_ratios())
@@ -277,7 +277,7 @@ def _pmns_today() -> str:
 
 @expected_failure(_pmns_today())
 def test_target_the_pmns_matrix_is_the_measured_one() -> None:
-    """Target (PDG, particles.measured.pmns, normal ordering): a construction of the package (a triple, a ring orbit,
+    """Target (PDG, data.pdg.pmns, normal ordering): a construction of the package (a triple, a ring orbit,
     every e as a partner) gives the three sin^2 of the mixing angles within three errors of the measured."""
     assert any(all(abs(v) <= 3 for v in X.pmns_pulls(X.pmns_result(fam, orbit, partners="all")["U"]).values())
                for fam in CKM_TRIPLES for orbit in range(X.ring_orbit_count()))

@@ -6,7 +6,7 @@
 Walks the API's particle ids (S: stable and leptons, bosons; Q: quarks; M: mesons; B: baryons) by plain GET of
 https://pdgapi.lbl.gov/summaries/<id> and keeps every property of every particle it finds, one row each, as the API gives
 it (the first PDG value: OUR AVERAGE, OUR FIT, OUR EVALUATION or a limit). An id the API does not know is skipped.
-Nothing is changed in the values. Read by physics.particles.measured.
+Nothing is changed in the values. Read by physics.data.pdg.
 
 Some properties carry more than one PDG value, each with a comment (the neutrino mixing's theta_23 and Delta m^2_32,
 fitted once per mass ordering, the inverted first). With --all-values the nodes in ALL_VALUES_NODES are fetched one at

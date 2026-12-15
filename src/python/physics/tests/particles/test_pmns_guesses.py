@@ -3,7 +3,7 @@
 GUESSING MODE: every candidate is a guide, counted by its shape, with the chance of a hit. The tests state the hits
 (a target not reached is an expected failure, tests/targets.py), the counts and the chances, the whole-matrix
 patterns with their chi^2, and the phase and the Jarlskog invariant of the pattern that holds. Measured values only
-through particles.measured."""
+through data.pdg."""
 from __future__ import annotations
 
 import cmath
@@ -15,7 +15,7 @@ import numpy as np
 
 from physics import alphabet
 from physics.alphabet import DALETH as DAY
-from physics.particles import measured as M
+from physics.data import pdg as M
 from physics.particles import pmns_guesses as G
 from physics.tests.targets import expected_failure, run_module
 
@@ -55,7 +55,7 @@ def test_the_vocabulary_is_read_from_the_structure() -> None:
 
 
 def test_targets_come_from_the_pdg_reader() -> None:
-    """The five targets are the PDG's (normal ordering) through particles.measured; the splitting ratio is
+    """The five targets are the PDG's (normal ordering) through data.pdg; the splitting ratio is
     dm2_21/dm2_32 with errors in quadrature."""
     pm = M.pmns("normal")
     t = G.targets()
@@ -126,7 +126,7 @@ def _ratio_today() -> str:
 
 @expected_failure(_ratio_today())
 def test_target_a_shape_gives_the_splitting_ratio() -> None:
-    """Target (PDG, particles.measured.pmns, normal ordering): a candidate of the structure's shapes gives the measured
+    """Target (PDG, data.pdg.pmns, normal ordering): a candidate of the structure's shapes gives the measured
     ratio of the neutrino splittings dm2_21/dm2_32 within 2 sigma."""
     c = G.census()
     assert any(c[(s, "ratio")]["hits_2"] > 0 for s in G.SHAPES if (s, "ratio") in c)

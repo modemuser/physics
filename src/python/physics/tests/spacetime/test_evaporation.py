@@ -46,7 +46,8 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics import alphabet, codata, cube
+from physics import alphabet, cube
+from physics.data import codata
 from physics.modem import dictionary
 from physics.spacetime import evaporation as ev, gravity, horizons
 from physics.tests.targets import expected_failure, run_module

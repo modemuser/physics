@@ -20,7 +20,7 @@ def test_the_two_body_walk_is_one_walker_with_the_reduced_mass() -> None:
 
 
 def test_the_recoil_factor_comes_from_the_rates() -> None:
-    """m_e/mu = (t_e + t_p)/t_e = 1 + m_e/m_p, the factor atoms.measured applies to the Bohr radius."""
+    """m_e/mu = (t_e + t_p)/t_e = 1 + m_e/m_p, the factor data.nist applies to the Bohr radius."""
     mp = float(config.get("mass_ratio_mp_me"))
     mu = mp * 1.0 / (mp + 1.0)  # the reduced mass in units of m_e, from the textbook definition, not from the rates
     assert abs(T.recoil_factor(mp) - 1.0 / mu) < 1e-14

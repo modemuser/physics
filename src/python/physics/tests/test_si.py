@@ -6,7 +6,7 @@ from fractions import Fraction as F
 import math
 from math import sqrt
 
-from physics import codata
+from physics.data import codata
 from physics import si as K
 
 
@@ -164,8 +164,8 @@ def test_the_pure_part_is_on_the_math_side_and_the_definitions_are_exact() -> No
     """physics.units (the axes, the roots, triality, the derived units, the exact definitions) stands on the math
     side, which every side may read; the measured-data modules take their prefixes and lengths from it."""
     from physics import sides, units
-    from physics.particles import measured as pdg
-    from physics.spacetime import measured as planck
+    from physics.data import pdg as pdg
+    from physics.data import planck as planck
     assert sides.side("physics.units") == "math" and sides.side("physics.si") == "application"
     assert pdg.TO_MEV == {"eV": 1e-6, "keV": 1e-3, "MeV": 1.0, "GeV": 1e3, "TeV": 1e6}
     assert planck.AU == units.AU_M == 149597870700.0 and planck.mpc() == units.mpc_m()

@@ -1,6 +1,6 @@
 """One complex time: the thread through the machine, the modem and the observer.
 
-One step, U(z) = exp(-z H), for a complex time z = |z| e^{i theta} on the four links' net (the same H as physics.atoms.measured:
+One step, U(z) = exp(-z H), for a complex time z = |z| e^{i theta} on the four links' net (the same H as physics.data.nist:
 the walk's own dispersion arccos(cos m cos q1 cos q2 cos q3) - m, plus the potential V). The angle theta is how the
 thread is read:
 
@@ -18,8 +18,8 @@ thread is read:
 The machine's own synchronization is the tick's turns, rational fractions of a turn (tick_turns: 0, 1/2, 1/3, 1/5, 2/5
 and their opposites, the parts b, u2, the clock plane and the two five-fold planes); the observer's is a continuous angle.
 
-Shows (computed; tests in tests/test_thread.py): the three readings above on the net, against physics.atoms.measured's own
-eigenstates. Does NOT show: where V comes from (here the put-in Coulomb kernel of physics.atoms.measured; the walk's own Green's
+Shows (computed; tests in tests/test_thread.py): the three readings above on the net, against physics.data.nist's own
+eigenstates. Does NOT show: where V comes from (here the put-in Coulomb kernel of physics.data.nist; the walk's own Green's
 function is the candidate, run 2262), nor (until run 2327) why the observer's angle is a quarter turn: only theta = +-pi/2 keeps the total the observer
 reads (angles_that_keep_the_total), given that total is the sum of squares (the Born rule, found in run 2328: quantum.born). Given H, the three readings are
 guaranteed by mathematics (one analytic function of z); what the module adds is that one object, read at three angles,
@@ -138,7 +138,7 @@ def inversion(net: on_the_net.NetHamiltonian) -> NDArray[np.intp]:
 
 
 def _wrap(L: int, c: int) -> int:
-    """The box's signed coordinate of c, in (-L/2, L/2] as physics.atoms.measured uses."""
+    """The box's signed coordinate of c, in (-L/2, L/2] as physics.data.nist uses."""
     v = c % L
     return v - L if v > L // 2 else v
 

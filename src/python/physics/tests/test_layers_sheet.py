@@ -7,7 +7,8 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics import alphabet, codata, config, e8, labels, observer, particles, storeys
+from physics import alphabet, config, e8, labels, observer, particles, storeys
+from physics.data import codata
 from physics.alphabet import ALEPH, BETH, DALETH, GIMEL, side_shares
 from physics.e8 import Root
 from physics.machine import reflect, tick
@@ -15,7 +16,8 @@ from physics.modem import durations, lens, modulation, projection, screening, ti
 from physics.modem.places import Places
 from physics.nuclei import seesaws
 from physics.particles import pdg_views
-from physics.spacetime import cosmos, measured as SM
+from physics.spacetime import cosmos
+from physics.data import planck as SM
 from physics.tests.targets import expected_failure, run_module
 
 ROOTS = [Root(r) for r in e8.ROOTS]

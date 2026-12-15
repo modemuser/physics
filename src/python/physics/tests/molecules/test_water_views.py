@@ -55,7 +55,7 @@ def test_owed_water_at_the_lens() -> None:
 
 
 def test_CRY_NEW_318_water_relativistic() -> None:
-    """Holds: from PDG (particles.measured) and IAEA (nuclei.measured), O-16 nuclear mass defect
+    """Holds: from PDG (data.pdg) and IAEA (data.iaea), O-16 nuclear mass defect
     B_IAEA(8,8)/M_H2O_bare is ~7.5e-3, and oxygen 1s Dirac shift from hartree_fock.one_electron_1s(8)
     matches (8 alpha)^2 / 4."""
     rel = WV.water_relativistic_scales()

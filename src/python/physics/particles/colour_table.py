@@ -68,7 +68,7 @@ from physics.particles import feynman
 from physics.particles import hand_pairing as HP
 from physics.particles import koide_table as K
 from physics.particles import masses as Ms
-from physics.particles import measured as PM
+from physics.data import pdg as PM
 from physics.particles import mixing as X
 from physics.particles import quark_angle as QA
 

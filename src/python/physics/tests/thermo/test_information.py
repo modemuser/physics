@@ -8,7 +8,7 @@ from typing import Any
 import numpy as np
 from numpy.typing import NDArray
 
-from physics.atoms import measured as atom
+from physics.data import nist as atom
 from physics.atoms import targets
 from physics import alphabet, config
 from physics.spacetime import gravity

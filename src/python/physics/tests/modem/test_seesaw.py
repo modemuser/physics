@@ -335,7 +335,7 @@ def test_owed_G_equal_one_in_the_holons_counts() -> None:
     assert abs(2 * (mp2 / 900) ** 0.5 - 0.9798) < 1e-4                                  # per tick
     assert Fraction(mp2) / alpha == 27648
     # the world (CODATA 2022): two protons pull with G m_p^2/(hbar c) = 5.906e-39, their charge 1/137.036
-    from physics import codata
+    from physics.data import codata
     G_over, _, _ = codata.value("Newtonian constant of gravitation over h-bar c")              # (GeV/c^2)^-2
     m_p = si.convert(codata.value("proton mass energy equivalent in MeV")[0], "MeV", "GeV")
     alpha_G = G_over * m_p ** 2
@@ -354,7 +354,7 @@ def test_G_looking_down_the_pi_free_coupling_is_a_power_of_two() -> None:
     120 the frame's count (4 x 30). The modem moves it by 0.49 per cent (alpha_G 2^127 = 1.0049), where it moves the
     charge by 6.6 per cent (alpha(0) 128 = 0.934). A count match: what halves gravity 120 times is owed."""
     import math
-    from physics import codata
+    from physics.data import codata
     from physics.modem import projection
     alpha_G = (codata.value("Newtonian constant of gravitation over h-bar c")[0]
                * si.convert(codata.value("proton mass energy equivalent in MeV")[0], "MeV", "GeV") ** 2)
@@ -375,7 +375,7 @@ def test_G_looking_down_the_pi_free_coupling_is_a_power_of_two() -> None:
 def _gravity_over_charge() -> tuple[float, float, float]:
     """(the holon's counts with G = 1: two protons' pull over the charge's alpha; CODATA's alpha_G/alpha; its
     standard uncertainty, from G's)"""
-    from physics import codata
+    from physics.data import codata
     from physics.modem import projection
     G_over, s_over, _ = codata.value("Newtonian constant of gravitation over h-bar c")
     m_p = si.convert(codata.value("proton mass energy equivalent in MeV")[0], "MeV", "GeV")

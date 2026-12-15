@@ -4,7 +4,7 @@
 
 One plain GET of the small table astropy keeps of that column (astropy/cosmology/data/Planck18.ecsv): H0, Omega_m,
 T_CMB, N_eff, the neutrino masses, Omega_b, and in its header Omega_c, n_s, sigma_8, tau, z_reion and the age t0.
-Nothing is changed in the values. Read by physics.spacetime.measured.
+Nothing is changed in the values. Read by physics.data.planck.
 """
 import csv, os, re, urllib.request
 

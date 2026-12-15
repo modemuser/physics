@@ -6,10 +6,12 @@ import pathlib
 import statistics
 from typing import Any, cast
 
-from physics import codata
-from physics.atoms import measured as AM, valence as AV
+from physics.data import codata
+from physics.atoms import valence as AV
+from physics.data import nist as AM
 from physics.atoms.field import hartree_fock as HF
-from physics.nuclei import chart as NC, measured as NM
+from physics.nuclei import chart as NC
+from physics.data import iaea as NM
 
 ROOT = pathlib.Path(__file__).resolve().parents[4]
 

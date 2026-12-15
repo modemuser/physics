@@ -5,7 +5,7 @@
 One plain GET of https://physics.nist.gov/cuu/Constants/Table/allascii.txt; every row kept as NIST gives it: the
 quantity, the value and its standard uncertainty as printed (digit groups, '...' for a truncated exact value,
 '(exact)'), the unit, and the value and uncertainty read as numbers. Nothing is changed in the values. Read by
-physics.codata.
+physics.data.codata.
 """
 import csv, os, re, urllib.request
 

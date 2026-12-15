@@ -3,7 +3,7 @@
 First the rule of composition: the sides (E_e, E_o) of a root are a quadratic form of the root, so on a root sum
 alpha + beta = gamma they add only up to a cross term, and that cross term is a binding on every root triple. Then the
 brackets that build X, W and the gluon. Then the hadrons as sets of quark roots under five compositions, compared
-with the PDG (particles.measured). Exploring: a match is a guide; a target the package does not reach is a test that
+with the PDG (data.pdg). Exploring: a match is a guide; a target the package does not reach is a test that
 states it, marked an expected failure (rule 14)."""
 from __future__ import annotations
 
@@ -192,7 +192,7 @@ def _hadrons_today() -> str:
 
 @expected_failure(_hadrons_today())
 def test_target_the_hadron_masses_are_the_pdgs() -> None:
-    """Target (PDG, particles.measured): under one composition every hadron's mass ratio to the proton (Delta++, Lambda,
+    """Target (PDG, data.pdg): under one composition every hadron's mass ratio to the proton (Delta++, Lambda,
     Sigma+, Xi0, Omega-, pi+, K+, omega, phi) lies within 5 per cent of the measured, and the n - p, pi+ - pi0 and
     K0 - K+ splittings have the measured sign."""
     assert any(all(v["match"] for v in C.compare(r, c).values()) for r, c in C.COMPOSITIONS)

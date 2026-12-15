@@ -35,10 +35,11 @@ def test_the_seesaws_are_roots_with_their_opposites() -> None:
 
 
 def test_a_nucleus_is_one_object_for_every_view() -> None:
-    from physics.nuclei import Nucleus, chart, measured, spin_isospin
+    from physics.nuclei import Nucleus, chart, spin_isospin
+    from physics.data import iaea
     he4 = Nucleus.named("helium-4")
     assert (he4.Z, he4.N, he4.A, he4.name) == (2, 2, 4, "helium-4")
-    assert he4.measured() == measured.ground_states()[(2, 2)] and he4.chart() == chart.binding(2, 2)
+    assert he4.measured() == iaea.ground_states()[(2, 2)] and he4.chart() == chart.binding(2, 2)
     assert he4.pull_per_pair() == spin_isospin.pull_per_pair(4, 2)
     assert Nucleus(1, 1).spin_isospin()["spin"] == 1.0                  # the deuteron's spin one
     assert Nucleus(26, 30).measured() is not None and Nucleus(1, 1).measured() is None   # the table starts at Z, N = 2
@@ -51,9 +52,10 @@ def test_a_nucleus_is_one_object_for_every_view() -> None:
 
 
 def test_an_atom_is_one_object_for_every_view() -> None:
-    from physics.atoms import Atom, measured, valence
+    from physics.atoms import Atom, valence
+    from physics.data import nist
     li = Atom(3)
-    assert li.symbol == "Li" and li.ionization_measured() == measured.ionization_energies(0)[3][1]
+    assert li.symbol == "Li" and li.ionization_measured() == nist.ionization_energies(0)[3][1]
     assert li.configuration() == valence.built_configuration(3) == {"1s": 2, "2s": 1}
     assert li.multiplicity() == 2
 

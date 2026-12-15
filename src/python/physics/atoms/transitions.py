@@ -32,17 +32,17 @@ def alpha() -> float:
 
 def electron_mass() -> float:
     """m_e in eV (the PDG)"""
-    from physics.particles import measured as PM
+    from physics.data import pdg as PM
     return si.convert(PM.mass("S003").value, "MeV", "eV")
 
 
 def nucleus_mass(isotope: str) -> float:
     """the nucleus's mass in eV: the proton's (the PDG) for 'H', the deuteron's (CODATA 2022) for 'D'"""
     if isotope == "H":
-        from physics.particles import measured as PM
+        from physics.data import pdg as PM
         return si.convert(PM.mass("S016").value, "MeV", "eV")
     if isotope == "D":
-        from physics import codata
+        from physics.data import codata
         return si.convert(codata.value("deuteron mass energy equivalent in MeV")[0], "MeV", "eV")
     raise ValueError(f"no nucleus for {isotope!r}")
 
@@ -87,7 +87,7 @@ def level_energy(level: str, isotope: str, part=energy) -> float:
 
 def frequency(isotope: str, lower: str, upper: str, part=energy) -> float:
     """nu = [E(upper) - E(lower)]/h on the scale (config hydrogen_scale), kHz; part as in level_energy"""
-    from physics import codata
+    from physics.data import codata
     from physics.atoms import lamb
     de = level_energy(upper, isotope, part) - level_energy(lower, isotope, part)
     per_khz = codata.value("Planck constant")[0] * 1e3                       # J per kHz, h exact

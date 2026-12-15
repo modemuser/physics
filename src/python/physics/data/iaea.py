@@ -1,4 +1,6 @@
-"""The measured nuclei: the binding of every nuclide's ground state (IAEA, `registry/data/iaea_ground_states.csv`).
+"""IAEA Nuclear Data Section, LiveChart (ENSDF, AME/NUBASE): the measured nuclei, ground states and levels, as data.
+
+The binding of every nuclide's ground state (`registry/data/iaea_ground_states.csv`).
 
     ground_states()   {(Z, N): measured binding in MeV}; the file gives keV a nucleon, taken to 1 keV a nucleon. Only
                       measured bindings: the evaluators' estimates (column me_systematics) are left out, and so are Z or

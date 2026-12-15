@@ -31,7 +31,7 @@ The kinds of a literal site follow the survey (numbers-inventory.md, section 1),
   b  a structural count with a holder   f  indices, slices, axis=
      (8, 9, 15, 30, 60, 120, 240, 248, 1j)  g  plotting, formatting, colours, sheets
   c  a count or ratio with no name      h  a put-in-looking float (not dyadic, not 10^k) outside config and data
-  d  exponents, halving, signs          data  config.py, codata.py, */measured.py (the ledger and the data modules)
+  d  exponents, halving, signs          data  config.py, data/*.py (the ledger and the data modules)
 """
 from __future__ import annotations
 
@@ -118,7 +118,7 @@ KINDS = {"a": "0 and 1 as identities", "b": "structural count, a holder exists",
          "c": "structural count or ratio, no shared name", "d": "exponents, halving, signs",
          "e": "tolerances, numerics, 10^k scales", "f": "indices, slices, axis=",
          "g": "plotting, formatting, colours, sheets", "h": "put-in-looking float outside config and data",
-         "data": "config, codata, */measured.py"}
+         "data": "config, data/*.py"}
 HOLDERS = {8, 9, 15, 30, 60, 120, 240, 248}
 AXIS_KW = {"axis", "axes", "ndmin"}
 DRAW_KW = {"color", "colour", "fontsize", "figsize", "dpi", "linewidth", "lw", "zorder", "markersize", "ms", "fc", "ec"}
@@ -204,8 +204,7 @@ def scan_file(path: pathlib.Path, tree: ast.AST) -> list[dict]:
     """every numeric literal of one module: line, col, value, kind, enclosing function, in a __main__ block; with the
     node's id (to rewrite the same tree)"""
     r = rel(path)
-    base = os.path.basename(r)
-    data = r in ("config.py", "codata.py") or base == "measured.py"
+    data = r == "config.py" or r.startswith("data/")
     parent: dict[int, ast.AST] = {}
     for n in ast.walk(tree):
         for ch in ast.iter_child_nodes(n):

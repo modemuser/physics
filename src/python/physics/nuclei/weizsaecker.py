@@ -4,7 +4,7 @@
     delta = +1 (Z, N even), -1 (Z, N odd), 0 (A odd)
 
 (von Weizsaecker 1935; Bethe and Bacher 1936.) Its five coefficients are fitted here by least squares to the measured
-bindings (nuclei.measured, IAEA) of the same nuclides the scoreboard compares the cluster chart with, so the chart's
+bindings (data.iaea, IAEA) of the same nuclides the scoreboard compares the cluster chart with, so the chart's
 deviations can be set beside the textbook's on equal terms: same nuclides, same measured values, same statistics
 (scoreboard.deviations). Nothing in the package uses this formula; it is the fair benchmark a referee asks for.
 
@@ -27,14 +27,14 @@ COEFFICIENTS = ("volume", "surface", "coulomb", "asymmetry", "pairing")
 def chart_nuclides() -> list[tuple[int, int]]:
     """the nuclides the scoreboard compares the cluster chart with: every IAEA ground state with Z, N >= 2 and a
     measured binding, less helium-4 (the chart's unit, an input)"""
-    from physics.nuclei import measured as NM
+    from physics.data import iaea as NM
     from physics.scoreboard import IAEA_INPUTS
     return sorted(k for k in NM.ground_states() if k not in IAEA_INPUTS)
 
 
 def measured(keys: list[tuple[int, int]]) -> dict[tuple[int, int], float]:
-    """the IAEA's measured binding of each, in MeV, unrounded (nuclei.measured.bindings, as the scoreboard reads it)"""
-    from physics.nuclei import measured as NM
+    """the IAEA's measured binding of each, in MeV, unrounded (data.iaea.bindings, as the scoreboard reads it)"""
+    from physics.data import iaea as NM
     b = NM.bindings()
     return {k: b[k][0] for k in keys}
 

@@ -22,7 +22,7 @@ from __future__ import annotations
 import math
 import sys
 
-from physics import codata
+from physics.data import codata
 from physics.particles import anomalous_moment as A
 from physics.spacetime import kerr_newman as KN
 from physics.tests.targets import expected_failure, run_module

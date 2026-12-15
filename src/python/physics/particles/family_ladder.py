@@ -34,7 +34,7 @@ mixing.family_matrix (rows: family i's right-handed root; columns: family j's do
 4. The colours: every invariant is computed per colour and compared.
 
 Nothing is put in beyond the package's labels, the tick and its lift, the standing doublets (masses.standing_higgs)
-and convention C1. Measured masses come from particles.measured (through mass_law_guesses.measured_masses).
+and convention C1. Measured masses come from data.pdg (through mass_law_guesses.measured_masses).
 """
 from __future__ import annotations
 

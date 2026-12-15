@@ -6,7 +6,7 @@ import sys
 from fractions import Fraction
 
 from physics.nuclei import nucleon_views as NV
-from physics.particles import measured as PM
+from physics.data import pdg as PM
 
 
 def test_CRY_NEW_288_nucleon_projection() -> None:
@@ -37,7 +37,7 @@ def test_CRY_NEW_289_nucleon_lens() -> None:
 
 
 def test_CRY_NEW_290_nucleon_relativistic() -> None:
-    """Holds: bare holon E^2 - p^2 = m^2 = 216 for both p and n; against PDG (particles.measured),
+    """Holds: bare holon E^2 - p^2 = m^2 = 216 for both p and n; against PDG (data.pdg),
     m_p / (2 m_u + m_d) > 50 (binding dominates), m_n - m_p > m_e (beta decay Q > 0), and quark-root EM self-energy
     lifts proton over neutron by +1/(3 sqrt 2) in alpha hbar c / u."""
     rel = NV.nucleon_relativistic_vs_pdg()
@@ -89,7 +89,7 @@ def test_CRY_NEW_293_nucleon_newtonian() -> None:
 
 def test_owed_nucleon_mass_and_splitting_vs_pdg() -> None:
     """Owed (CRY-NEW-294): bare holon gives m_n - m_p = 0 (both m = 6 sqrt 6) and m_p / m_e_L = 1 (both E = 15),
-    whereas PDG (particles.measured) gives m_n - m_p > 0 and m_p / m_e > 1800."""
+    whereas PDG (data.pdg) gives m_n - m_p > 0 and m_p / m_e > 1800."""
     from physics.particles import pdg_views
     rel = NV.nucleon_relativistic_vs_pdg()
     assert rel["holon_mn_minus_mp"] == 0.0

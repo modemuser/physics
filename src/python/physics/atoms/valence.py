@@ -104,7 +104,7 @@ def multiplicity(z: int) -> int:
 
 def nist_multiplicity(z: int) -> int:
     """2S + 1 of the neutral atom's ground level, as NIST lists it (registry/data/nist_ionization_energies.csv)."""
-    from physics.atoms import measured as atom
+    from physics.data import nist as atom
     with open(os.path.join(atom.DATA, "nist_ionization_energies.csv"), encoding="utf-8") as fh:
         for r in csv.DictReader(fh):
             if r["At. num"] == str(z) and r["Ion Charge"].strip() in ("0", ""):
@@ -119,7 +119,7 @@ def nist_multiplicity(z: int) -> int:
 
 @lru_cache(maxsize=1)
 def _ground_shells() -> dict[str, tuple[int, str]]:
-    from physics.atoms import measured as atom
+    from physics.data import nist as atom
     out: dict[str, tuple[int, str]] = {}
     with open(os.path.join(atom.DATA, "nist_ionization_energies.csv"), encoding="utf-8") as fh:
         for r in csv.DictReader(fh):

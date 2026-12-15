@@ -13,8 +13,9 @@ from physics.atoms.field import hartree_fock as HF
 from physics.machine import reflect as F, tick
 from physics.modem import lens, projection as J
 from physics.molecules import hydrogen as HM, water as W
-from physics.nuclei import measured as NM, seesaws as S
-from physics.particles import measured as PM
+from physics.nuclei import seesaws as S
+from physics.data import iaea as NM
+from physics.data import pdg as PM
 
 BORROWED_LAWS: tuple[str, ...] = ()
 

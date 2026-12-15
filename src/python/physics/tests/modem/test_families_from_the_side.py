@@ -41,7 +41,7 @@ from physics.machine import two_ticks as T
 from physics.machine.tick import DAY
 from physics.modem import families_from_the_side as FS
 from physics.modem import momentum as Mm
-from physics.particles import measured as PM
+from physics.data import pdg as PM
 from physics.tests.targets import expected_failure, run_module
 
 PHI = FS.golden()

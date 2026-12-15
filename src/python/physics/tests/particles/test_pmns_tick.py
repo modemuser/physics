@@ -3,7 +3,7 @@
 (a) the charged-lepton table tick by tick and the powers of the tick that keep the families; (b) the charged leptons
 and the neutrinos read at ticks s apart, s = 0 .. DAY - 1, with three neutrino tables; (c) the tick's spectrum on the
 lepton and quark roots as energies per tick; (d) the exchange on the neutrino tables at every offset. Measured values
-only through particles.measured."""
+only through data.pdg."""
 from __future__ import annotations
 
 import sys
@@ -148,7 +148,7 @@ def _offsets_today() -> str:
 
 @expected_failure(_offsets_today())
 def test_target_an_offset_gives_the_three_measured_angles() -> None:
-    """Target (PDG, particles.measured.pmns): at some offset s one of the four neutrino tables gives sin^2 of the three
+    """Target (PDG, data.pdg.pmns): at some offset s one of the four neutrino tables gives sin^2 of the three
     mixing angles within 2 sigma of the measured."""
     assert any(K.forced_offsets(kind, TWO_SIGMA) for kind in K.KINDS)
 

@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import math
 
-from physics.atoms import measured as atom
+from physics.data import nist as atom
 from physics.atoms import on_the_net
 from physics.atoms import targets as atom_targets
 from physics import config

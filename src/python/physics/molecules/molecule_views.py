@@ -16,7 +16,7 @@ from physics.machine import reflect as F, tick
 from physics.modem import projection as J
 from physics.molecules import hydrogen as HM
 from physics.nuclei import seesaws as S
-from physics.particles import measured as PM
+from physics.data import pdg as PM
 from physics.quantum import fermions
 from physics.thermo import information
 

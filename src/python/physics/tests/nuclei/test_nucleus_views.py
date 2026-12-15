@@ -49,7 +49,7 @@ def test_CRY_NEW_297_nucleus_lens() -> None:
 
 
 def test_CRY_NEW_298_nucleus_relativistic() -> None:
-    """Holds: across all 2540 measured IAEA ground states (nuclei.measured) and PDG nucleon masses (particles.measured),
+    """Holds: across all 2540 measured IAEA ground states (data.iaea) and PDG nucleon masses (data.pdg),
     every nuclide has positive mass defect B > 0, peak B/A lies near A = 56..62 (< 0.01 m_N), beta-minus Q-values
     match nuclei.chart signs (> 95.8%), and alpha decay is exothermic in U-238 and endothermic in Fe-56."""
     rel = NUV.nucleus_relativistic_vs_iaea()

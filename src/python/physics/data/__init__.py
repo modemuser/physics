@@ -1,5 +1,13 @@
 """The data modules: measured values as their sources print them, read from registry/data (procedure, rule 3).
 
-Every measured number the package compares with comes from a module here or from one of the older data modules
-(physics.codata, particles.measured, atoms.measured, nuclei.measured, spacetime.measured), which move here later.
+Every measured number the package compares with comes from a module here, one module a source:
+
+    codata                CODATA 2022 (NIST): the recommended values of the constants
+    codata_transitions    CODATA 2022, Table XI: hydrogen's and deuterium's measured transition frequencies
+    pdg                   the Particle Data Group: the API's summary values and the 2024 Review's tables
+    nist                  the NIST Atomic Spectra Database: levels and ionization energies
+    iaea                  the IAEA's LiveChart: ground states and levels of the nuclides
+    planck                Planck 2018 VI: the cosmological parameters
+    gwtc                  GWTC-1: the gravitational-wave remnants
+    gpb                   Gravity Probe B and the Earth's values: frame dragging
 """

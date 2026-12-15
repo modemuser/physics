@@ -44,7 +44,7 @@ from physics import e8
 from physics import particles as P
 from physics.alphabet import DALETH as DAY
 from physics.particles import masses as Ms
-from physics.particles import measured
+from physics.data import pdg
 from physics.particles import mixing as X
 from physics.particles import pmns_guesses as G
 
@@ -327,7 +327,7 @@ def sum_rule_cos_delta(s12: float, s23: float, s13: float) -> float:
 def sum_rule_delta(ordering: str = "normal") -> tuple[float, float]:
     """delta / pi in [1, 2) from the sum rule at the measured angles, and its error (each angle moved by its larger
     error, in quadrature)"""
-    pm = measured.pmns(ordering)
+    pm = pdg.pmns(ordering)
     keys = ("sin2_theta12", "sin2_theta23", "sin2_theta13")
     x = [pm[k].value for k in keys]
     half = alphabet.half_turn()                          # delta in half turns
@@ -363,6 +363,6 @@ def complementarity() -> tuple[float, float]:
     """(theta_12 of the guess + 2 pi turn, measured theta_12 + arcsin |V_us| of the fit), radians"""
     s12 = G.angles(guess_matrix())["s12"]
     c = math.asin(math.sqrt(s12)) + alphabet.turn() * float(turn())
-    m12 = measured.pmns("normal")["sin2_theta12"].value
-    vus = measured.ckm_review("fit")[0][1].value
+    m12 = pdg.pmns("normal")["sin2_theta12"].value
+    vus = pdg.ckm_review("fit")[0][1].value
     return c, math.asin(math.sqrt(m12)) + math.asin(vus)

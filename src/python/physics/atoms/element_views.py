@@ -5,7 +5,7 @@ import math
 from fractions import Fraction
 from typing import Any
 
-from physics.atoms import measured as AM
+from physics.data import nist as AM
 from physics.atoms.field import hartree_fock as HF, screened
 from physics.machine import reflect as F, tick
 from physics.modem import lens, projection as J
@@ -15,7 +15,7 @@ BORROWED_LAWS: tuple[str, ...] = ()
 
 
 def nist_closed_shells() -> list[int]:
-    """Measured noble-gas shell closures from NIST ionization energies (atoms.measured)."""
+    """Measured noble-gas shell closures from NIST ionization energies (data.nist)."""
     return AM.closed_shells()
 
 

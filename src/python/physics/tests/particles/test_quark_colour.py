@@ -12,10 +12,10 @@ import math
 import sys
 from fractions import Fraction
 
-from physics import codata
+from physics.data import codata
 from physics.modem import unification as U
 from physics.particles import hand_pairing as H
-from physics.particles import measured as M
+from physics.data import pdg as M
 from physics.particles import quark_angle as K
 from physics.particles import quark_colour as C
 from physics.tests.targets import expected_failure, run_module

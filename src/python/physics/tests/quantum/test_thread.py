@@ -2,7 +2,7 @@
 
     .venv/bin/python -m physics.tests.quantum.test_thread
 
-Each test attaches one borrowed method to the one object, against physics.atoms.measured's own eigenstates of the same H
+Each test attaches one borrowed method to the one object, against physics.data.nist's own eigenstates of the same H
 (L = 32, a_B = 3: 1s, 2s and a clean 2p triplet). Given H these follow from mathematics; V is still the put-in kernel.
 """
 from __future__ import annotations

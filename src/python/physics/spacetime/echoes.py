@@ -30,7 +30,8 @@ import sympy
 
 from physics import alphabet, config
 from physics.modem import dictionary
-from physics.spacetime import gravity, horizons, measured
+from physics.spacetime import gravity, horizons
+from physics.data import gwtc
 
 _DPS = 120
 
@@ -152,11 +153,11 @@ def echo_amplitudes(M: float = 1.0, n: int = 3, l: int = 2) -> list[float]:
 # ---------------------------------------------------------------- a published remnant
 
 def remnant_mass_seconds(event: str, c: float) -> float:
-    """GM/c^3 of the remnant in the detector frame, M_source (1 + z) (spacetime.measured.gw, GWTC-1); c in m/s is
+    """GM/c^3 of the remnant in the detector frame, M_source (1 + z) (data.gwtc.gw, GWTC-1); c in m/s is
     handed in by the caller (CODATA, read on the screen's side)."""
-    m, _, _ = measured.gw(event, "final_mass_source")
-    z, _, _ = measured.gw(event, "redshift")
-    gm, _, _ = measured.gw("sun", "GM_nominal")
+    m, _, _ = gwtc.gw(event, "final_mass_source")
+    z, _, _ = gwtc.gw(event, "redshift")
+    gm, _, _ = gwtc.gw("sun", "GM_nominal")
     return m * (1 + z) * gm / c ** 3
 
 

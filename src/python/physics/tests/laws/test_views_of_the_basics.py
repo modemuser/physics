@@ -2,7 +2,7 @@
 
 Each test is the textbook form of a row in one view, tied to the machine's form of the same row: the shares of
 physics.alphabet, the clock and ruler of physics.spacetime.gravity, the laws of physics.modem.tick_laws. Every measured
-number is read from physics.codata, particles.measured or spacetime.measured. The alphabet rows cannot be in a standard
+number is read from physics.data.codata, data.pdg or data.planck. The alphabet rows cannot be in a standard
 view: standard physics has no tick, its laws do not change when time is rescaled by any real factor, and a tick is whole.
 
 Run: PYTHONPATH=. python -m physics.tests.laws.test_views_of_the_basics
@@ -15,12 +15,13 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics import codata
+from physics.data import codata
 from physics.alphabet import (ALEPH, BETH, DALETH, GIMEL, alpha_omega_from_u, clock, half_turn, inv_T, interval, psi, side_shares,
                               side_shares_from_u, turn, u_from_shares)
 from physics.modem import tick_laws
 from physics.particles import pdg_views as pdg
-from physics.spacetime import gravity, measured as cosmic
+from physics.spacetime import gravity
+from physics.data import planck as cosmic
 from physics.thermo import information
 
 

@@ -9,7 +9,8 @@ import numpy as np
 
 from physics.particles import feynman
 from physics.modem import lens, modulation
-from physics import alphabet, codata, si, particles
+from physics import alphabet, si, particles
+from physics.data import codata
 from physics.e8 import ROOTS
 from physics.machine.tick import day_sum, rings
 from physics.tests.targets import expected_failure
@@ -196,7 +197,7 @@ def test_the_fine_structure_constant_through_the_modem() -> None:
     """runs 2372, 2373: alpha_em = alpha_W sin^2 theta_W with sin^2 theta_W = alpha omega and alpha_W = 1/30 is
     (1 - u^2)/120 = cos^2 theta/120 = 1/(120 cosh^2 phi); the hinge u = -1/4 gives 1/128, the thirds 1/135, u^2 = 1/8 gives
     960/7. Measured: the MS-bar 1/alpha(M_Z) of the 2022 edition, as the 2024 Review quotes it in its review of grand
-    unified theories, (93.4) (particles.measured.review, run 2580; the 2024 electroweak review's own MS-bar value,
+    unified theories, (93.4) (data.pdg.review, run 2580; the 2024 electroweak review's own MS-bar value,
     'inverse_alpha_msbar_mz', is lower by more than two of its errors), alpha(0) from CODATA."""
     import math
     from fractions import Fraction as F
@@ -209,8 +210,8 @@ def test_the_fine_structure_constant_through_the_modem() -> None:
     assert P.fine_structure(h.u) == F(1, 128)
     assert abs(1 / float(P.fine_structure(F(-1, 4))) - 120 * math.cosh(h.phi) ** 2) < 1e-9
     alpha_0 = codata.value("fine-structure constant")[0]
-    from physics.particles import measured
-    inverse_alpha_z = measured.review("inverse_alpha_msbar_mz_2022").value    # MS-bar, (93.4) of the 2024 Review
+    from physics.data import pdg
+    inverse_alpha_z = pdg.review("inverse_alpha_msbar_mz_2022").value    # MS-bar, (93.4) of the 2024 Review
     z, zero = P.hinge_of_fine_structure(1 / inverse_alpha_z), P.hinge_of_fine_structure(alpha_0)
     assert abs(z.u2 - 0.062141) < 1e-6 and abs(zero.u2 - 0.124318) < 1e-6      # 1/16 and 1/8 are 0.6 per cent away in u^2
     assert abs(1 / float(P.fine_structure(F(-1, 4))) / inverse_alpha_z - 1) < 4e-4  # 128 against the MS-bar 1/alpha(M_Z) (0.04 per cent)
@@ -222,7 +223,7 @@ def test_the_screening_of_the_charge_by_pairs() -> None:
     (masses and M_Z from the PDG table; the hadron part 0.0276 and alpha(0) passed in here) the coupling seen at M_Z is 1/128.956 (on-shell, quoted 128.95)"""
     import math
     from physics.modem import screening as S
-    from physics.particles import measured as M
+    from physics.data import pdg as M
     gev = lambda i: si.convert(M.mass(i).value, "MeV", "GeV")          # the PDG table's MeV, in GeV
     a0 = codata.value("fine-structure constant")[0]
     assert abs(S.pair_screening(1e-12, 1.0, 1.0, a0)) < 1e-12
@@ -240,7 +241,7 @@ def _where_the_machines_coupling_is_seen() -> tuple[float, float]:
     hadrons' 0.0276 at M_Z (data, passed in here) run on as free quarks u d s c b (sum N_c Q^2 = 11/3) with the PDG's
     alpha_s(M_Z). Returns (the machine's 1/alpha, the energy in GeV, the 1/alpha seen there)."""
     from physics.modem import projection as P, screening as S
-    from physics.particles import measured as M
+    from physics.data import pdg as M
     gev = lambda i: si.convert(M.mass(i).value, "MeV", "GeV")
     a0 = codata.value("fine-structure constant")[0]
     mz, alpha_s = gev("S044"), float(M.review_row("alpha_s_mz")["value"])
@@ -291,7 +292,7 @@ def test_the_hadrons_screening_read_backwards() -> None:
     counted on the roots (sum N_c Q^2 = 11/3): all five quarks screen from one place 307 MeV, near m_N/3 = 313 MeV (which
     screens 0.02749); with c and b at 1.5 and 4.8 GeV the light three screen from 67 MeV (m_pi/2 = 70)"""
     from physics.modem import screening as S
-    from physics.particles import measured as M
+    from physics.data import pdg as M
     a0, MZ = codata.value("fine-structure constant")[0], si.convert(M.mass("S044").value, "MeV", "GeV")
     assert abs(S.place_for_screening(0.0276, MZ, 11 / 3, a0) - 0.307) < 0.001
     assert abs(S.place_for_screening(0.0276, MZ, 2.0, a0, fixed=[(1.5, 4 / 3), (4.8, 1 / 3)]) - 0.067) < 0.001
@@ -321,7 +322,7 @@ def test_the_proton_is_a_ball_over_the_ten_slots() -> None:
     assert len(seesaws.all_slots()) == math.comb(5, 2) == 10
     r = N.proton_electron_ratio(5)
     assert abs(r - 6 * alphabet.half_turn() ** 5) < 1e-9 and abs(r - math.factorial(6) * N.ball_volume(10)) < 1e-9
-    from physics.particles import measured as M
+    from physics.data import pdg as M
     me, mmu, mpi = (M.mass(i).value for i in ("S003", "S004", "S008"))
     assert N.ball_hits(mmu / me, 2e-5) == [] and N.ball_hits(mpi / me, 2e-5) == []
     assert N.ball_hits(r, 1e-9)[0][:3] == (720, 1, 10)          # 6 pi^5 = 6! V_10 is a hit of the ten-ball itself
@@ -383,7 +384,7 @@ def test_gravity_is_the_charge_halved_once_per_tick_of_the_year() -> None:
     sqrt(1/alpha_G) proton masses, 2^63.5 = 1.3044e19 in the machine, 1.3012e19 measured; between two holons
     (protons) gravity over charge is 2^-120 = 7.52e-37 in the machine, 8.09e-37 measured (the charge's 6.6 and
     gravity's 0.49 per cent together)."""
-    from physics import codata
+    from physics.data import codata
     from physics.modem import projection as P
     hinge = Fraction(-1, 4)
     aG = P.gravitational_coupling(hinge)

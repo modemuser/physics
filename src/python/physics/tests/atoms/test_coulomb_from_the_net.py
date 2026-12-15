@@ -4,7 +4,8 @@ from __future__ import annotations
 import math
 import os
 
-from physics import alphabet, codata
+from physics import alphabet
+from physics.data import codata
 from physics.atoms import coulomb_from_the_net as CN
 
 ALPHA = codata.value("fine-structure constant")[0]

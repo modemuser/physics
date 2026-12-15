@@ -316,9 +316,9 @@ def test_the_lepton_mass_gaps_come_from_meetings_over_frames_CRY_NEW_60():
     tau ln(m_tau/m_mu)/ln lambda_12 = 12.16 above the muon. Read N = 240 - c_k (additive) or N = 240 - c_k - ln k /
     ln lambda_12 (multiplicative) for k = 1, 2, 3 frames: some left-right pair under some definition of a body over
     frames gives both gaps within half a tick."""
-    from physics.particles import measured
+    from physics.data import pdg
     from physics.stack import bodies as B
-    m_e, m_mu, m_tau = (measured.mass(i).value for i in ("S003", "S004", "S035"))
+    m_e, m_mu, m_tau = (pdg.mass(i).value for i in ("S003", "S004", "S035"))
     gaps = (math.log(m_mu / m_e) / math.log(B.LAMBDA12), math.log(m_tau / m_mu) / math.log(B.LAMBDA12))
     rows = []
     for a, c in _electron_pairs():

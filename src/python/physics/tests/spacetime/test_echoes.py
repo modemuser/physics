@@ -27,8 +27,10 @@ import math
 import sys
 from fractions import Fraction
 
-from physics import codata, config
-from physics.spacetime import echoes, measured
+from physics import config
+from physics.data import codata
+from physics.spacetime import echoes
+from physics.data import gwtc
 from physics.tests.targets import expected_failure, run_module
 
 
@@ -50,14 +52,14 @@ def test_no_significant_echoes() -> None:
 def test_abedi_echo_delay() -> None:
     """(b) Abedi et al.: GW150914 echoes at Delta t = 0.2925 +- 0.0092 s. The package's delay must sit within one sigma."""
     dt = echoes.echo_delay_seconds("GW150914", codata.value("Planck length")[0], _c())
-    v, p, _ = measured.gw("GW150914", "abedi_echo_delay")
+    v, p, _ = gwtc.gw("GW150914", "abedi_echo_delay")
     assert abs(dt - v) < p
 
 
 def test_ringdown_is_kerrs() -> None:
     """(c) GW150914's ringdown is Kerr's: the package's l=m=2 frequency for GWTC-1's remnant equals Kerr's
     M omega = 1.5251 - 1.1568 (1 - a)^0.1292 (Berti, Cardoso, Will 2006) to a per cent."""
-    a, _, _ = measured.gw("GW150914", "final_spin")
+    a, _, _ = gwtc.gw("GW150914", "final_spin")
     kerr = 1.5251 - 1.1568 * (1 - a) ** 0.1292
     assert abs(echoes.kerr_ringdown(a).real / kerr - 1) < 1e-2
 

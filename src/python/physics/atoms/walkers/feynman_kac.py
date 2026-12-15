@@ -28,7 +28,7 @@ from numpy.typing import NDArray
 import scipy.sparse.linalg as spla
 
 from physics import alphabet
-from physics.atoms import measured as atom
+from physics.data import nist as atom
 from physics.atoms import on_the_net
 from physics import config
 from physics import e8

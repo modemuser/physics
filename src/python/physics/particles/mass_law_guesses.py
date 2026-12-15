@@ -37,7 +37,7 @@ from fractions import Fraction
 from functools import lru_cache
 
 from physics import alphabet
-from physics import codata
+from physics.data import codata
 from physics import particles as P
 from physics.alphabet import DALETH
 from physics.e8 import inner
@@ -45,7 +45,7 @@ from physics.modem import projection, unification
 from physics.particles import composites as C
 from physics.particles import hand_pairing as HP
 from physics.particles import masses as Ms
-from physics.particles import measured as M
+from physics.data import pdg as M
 from physics.particles import quark_angle as QA
 from physics.thermo.modem_information import HINGE_U
 

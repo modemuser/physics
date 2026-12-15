@@ -176,13 +176,13 @@ def test_the_swap_on_clusters_of_nucleon_roots() -> None:
 @expected_failure("the swap's largest eigenvalues against the deuteron's are 1.73, 1.73 and 2.83 for triton, helium-3 "
                   "and helium-4; the measured binding ratios are 3.8, 3.5 and 12.7 (run 2347)")
 def test_the_swap_gives_the_light_nuclei_bindings() -> None:
-    """Target (IAEA bindings, nuclei.measured): the swap's largest eigenvalue on a cluster, against the deuteron's,
+    """Target (IAEA bindings, data.iaea): the swap's largest eigenvalue on a cluster, against the deuteron's,
     gives the measured binding of triton, helium-3 and helium-4 against the deuteron's, within a tenth."""
-    from physics.nuclei import measured
-    deuteron = measured.binding(1, 1)
+    from physics.data import iaea
+    deuteron = iaea.binding(1, 1)
     for z, n in ((1, 2), (2, 1), (2, 2)):                       # helium-4's gain (40 s) only once the others hold
         ratio = NF.cluster_gain(z, n) / NF.cluster_gain(1, 1)
-        seen = measured.binding(z, n) / deuteron
+        seen = iaea.binding(z, n) / deuteron
         assert abs(ratio / seen - 1) < 0.1, (z, n, ratio, seen)
 
 

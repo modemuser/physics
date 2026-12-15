@@ -1,7 +1,7 @@
 """Guesses for the neutrino mixing from the structure's own angles (run 2584). GUESSING MODE: every candidate here is a
 guide, counted with the family it belongs to, and the chance that the family hits by luck is computed beside it.
 
-The targets (particles.measured, the PDG's neutrino mixing for the normal ordering): sin^2 theta12, sin^2 theta23,
+The targets (data.pdg, the PDG's neutrino mixing for the normal ordering): sin^2 theta12, sin^2 theta23,
 sin^2 theta13, the phase delta (in units of pi) and the splitting ratio dm2_21/dm2_32. A pull is (x - value)/error with
 the error on x's side; a hit at n sigma is |pull| < n.
 
@@ -42,7 +42,7 @@ from physics import alphabet
 from physics import e8
 from physics.alphabet import DALETH as DAY
 from physics.machine import reflect, tick
-from physics.particles import measured
+from physics.data import pdg
 from physics.particles.hand_pairing import side_shares   # (sigma_o, sigma_e) at a side |u|
 
 PHI = alphabet.phi()          # the golden ratio, forced (no setting): 2 cos(turn/10)
@@ -63,8 +63,8 @@ class Target:
 
 @lru_cache(maxsize=None)
 def targets(ordering: str = "normal") -> dict[str, Target]:
-    """s12, s23, s13 (sin^2), delta (units of pi), ratio = dm2_21/dm2_32, from particles.measured.pmns."""
-    pm = measured.pmns(ordering)
+    """s12, s23, s13 (sin^2), delta (units of pi), ratio = dm2_21/dm2_32, from data.pdg.pmns."""
+    pm = pdg.pmns(ordering)
     t = {k: Target(pm[n].value, pm[n].error_positive, pm[n].error_negative)
          for k, n in (("s12", "sin2_theta12"), ("s23", "sin2_theta23"), ("s13", "sin2_theta13"), ("delta", "delta_cp"))}
     a, b = pm["dm2_21"], pm["dm2_32"]
@@ -182,7 +182,7 @@ def _thirds() -> dict[str, float]:
 def _small_turn() -> dict[str, float]:
     so, se = thirds()
     lams = {"sin^2(2pi/DAY)": math.sin(alphabet.turn() * smallest_turn()) ** 2,
-            "lambda_CKM^2": measured.review("lambda").value ** 2}
+            "lambda_CKM^2": pdg.review("lambda").value ** 2}
     out = {}
     for name, l2 in lams.items():
         for fname, f in (("", 1), ("/2", Fraction(1, 2)), ("*2", 2), ("*sigma_o", so), ("*sigma_e", se),

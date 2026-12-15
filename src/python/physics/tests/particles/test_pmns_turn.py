@@ -5,7 +5,7 @@ state is the symmetric mode; against the Klein split of the ring's reflection th
 electron row. The package's own type-I neutrino table gives no such basis. (2) No operator that keeps the family roots
 turns them by a thirtieth of a turn; the Coxeter element's plane as a guide. (3) The guess at its fixed construction:
 angles, phase, J, the untouched row, both orderings; the same turn on the down quarks; theta_12 + theta_turn. (4) The
-splitting ratio of the package's light neutral tables. Measured values only through particles.measured."""
+splitting ratio of the package's light neutral tables. Measured values only through data.pdg."""
 from __future__ import annotations
 
 import math
@@ -17,7 +17,7 @@ import numpy as np
 from physics import alphabet
 from physics.alphabet import DALETH as DAY
 from physics.particles import masses as Ms
-from physics.particles import measured as M
+from physics.data import pdg as M
 from physics.particles import mixing as X
 from physics.particles import pmns_guesses as G
 from physics.particles import pmns_turn as T

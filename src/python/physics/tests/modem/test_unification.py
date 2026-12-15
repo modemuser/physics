@@ -6,7 +6,7 @@ from fractions import Fraction
 
 from physics import si, particles
 from physics.modem import unification as U
-from physics.particles import measured as M
+from physics.data import pdg as M
 
 
 def test_the_normalisation_of_hypercharge_is_counted_on_the_roots() -> None:
@@ -62,7 +62,7 @@ def test_with_the_light_content_the_three_couplings_do_not_meet() -> None:
 
 def test_alpha_s_from_the_alpha_1_alpha_2_meeting_differs_from_the_hinges() -> None:
     """alpha_3(M_Z) from the alpha_1 = alpha_2 meeting: 1/alpha_3 = 4638/109 - 7 (432/109) = 1614/109 = 14.81,
-    against the hinge's 10. (No measured alpha_s(M_Z) in particles.measured to compare with.)"""
+    against the hinge's 10. (No measured alpha_s(M_Z) in data.pdg to compare with.)"""
     assert U.predicted_inverse_coupling(U.meeting(1, 2), 3) == Fraction(1614, 109)
     assert U.hinge_inverse_couplings()[2] == 10
 

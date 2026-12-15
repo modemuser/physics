@@ -45,7 +45,7 @@ def test_owed_molecule_at_the_lens() -> None:
 
 
 def test_CRY_NEW_311_molecule_relativistic() -> None:
-    """Holds: from let_go on run 2334's H2 singlet curve with PDG m_p, m_e (particles.measured) and alpha_em,
+    """Holds: from let_go on run 2334's H2 singlet curve with PDG m_p, m_e (data.pdg) and alpha_em,
     the fractional dissociation defect D_0 / (2 m_H) is ~2.4e-9 (O(10^-9)), and the Dirac 1-electron shift
     from hartree_fock.one_electron_1s(1) is ~alpha^2 / 4."""
     rel = MV.h2_relativistic_defect()

@@ -36,10 +36,12 @@ import traceback
 from fractions import Fraction
 from typing import Callable
 
-from physics import alphabet, codata, config
+from physics import alphabet, config
+from physics.data import codata
 from physics.e8 import ROOTS
 from physics.modem import dictionary, projection
-from physics.spacetime import cosmos, gravity, horizons, measured
+from physics.spacetime import cosmos, gravity, horizons
+from physics.data import planck
 
 MASSES = (Fraction(1), Fraction(3, 2), Fraction(7))
 
@@ -183,7 +185,7 @@ def test_gibbons_hawking_de_sitter_against_the_count() -> None:
     S_dS = 4 pi N^2 alpha_G = 4 pi sqrt(1920) N^(3/2) identically (a consequence of that definition, not a lead); with
     CODATA's alpha_G and Planck's H0 the two agree to the 0.02 sigma of the 1920 fit (circular, 1920 came from H0)."""
     G, mp, c, hbar = _consts()
-    H0 = measured.hubble()
+    H0 = planck.hubble()
     S = horizons.de_sitter_entropy(H0, G, hbar, c)
     assert 122 < math.log10(S) < 123 and 122 < math.log10(S / math.log(2)) < 123
     assert abs(horizons.gibbons_hawking_temperature(H0) * horizons.turn() / H0 - 1) < 1e-15

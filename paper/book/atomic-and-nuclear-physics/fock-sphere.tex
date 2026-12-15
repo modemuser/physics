@@ -1,9 +1,144 @@
-% STUB (15 Dec, the book's structure): prints nothing until written. Owner: the writer of part 4b.
-% Replace these comment lines with one \section{...}\label{...} and its text (a part opening: plain paragraphs, no \section).
-% What goes here: Section 'Fock's sphere and hydrogen's levels': stereographic projection of momentum space sends
-% hydrogen's momentum-space Coulomb equation to the four-sphere's harmonics; Dirac's Coulomb levels are the electron's
-% mass read through the modem's lens at Bohr's speed; every hydrogen-like level NIST gives is the lens plus the Lamb
-% shift (alpha put in). Records: computed CRY-NEW-430, CRY-NEW-258, CRY-NEW-259. Tests: light.test_fock::*,
-% atoms.test_binding::test_hydrogen_levels_are_the_electron_through_the_lens_at_bohr_speed,
-% ::test_every_hydrogen_like_level_is_the_lens_plus_the_lamb_shift. Article: section 4, 'Fock's sphere and hydrogen's
-% levels'.
+% Fock's sphere and hydrogen's levels (15 Dec). Unfolds the article's section 4, 'Fock's sphere and hydrogen's levels'.
+% Records: C CRY-NEW-430 (physics.light.fock); C CRY-NEW-258, CRY-NEW-259, CRY-NEW-340, CRY-NEW-341 (physics.modem.lens,
+% physics.atoms.lamb); the continuum identities CRY-1985, CRY-1989, CRY-1995 to CRY-1997, CRY-2003, CRY-2005, CRY-2079,
+% CRY-2085, CRY-2086, CRY-2089; the net's states on the sphere CRY-2077, CRY-2078, CRY-2087; levels in holons CRY-1986 to
+% CRY-1988, CRY-1990, CRY-1991, CRY-2010, CRY-2088 (moved here from first-atom.tex on 15 Dec).
+% Tests: cd src/python && python -m physics.tests.light.test_fock (6 tests);
+% python -m physics.tests.atoms.test_binding (the lens, NIST's levels, the Lamb shift; one expected failure, hydrogen's
+% ionization energy, listed in appendix B, 'The atoms').
+\section{Fock's sphere and hydrogen's levels}\label{fock-sphere}
+
+Hydrogen has two facts that any account of it must give: its levels fall as $1/n^2$, and level $n$ holds $n^2$ states (twice that with spin). The previous section found the shape of the attraction on the net, Coulomb's $1/r$ as the walk's own kernel, and put in its strength. This section takes that $1/r$ and derives both facts by Fock's projection of momentum space onto a sphere~\cite{fock1935}, as the package does it \mk{C CRY-NEW-430}. Three things are ours. The sphere's latitude is the modem's, $\xi_4 = \tanh\eta = \sin\theta = u$, so the levels are steps of $\ln n$ along Mercator's cylinder. Fock's point is the square of a chronon. And Dirac's levels are the electron's mass read through the modem's projection at Bohr's speed, which every hydrogen-like level that NIST lists meets once the Lamb shift is added \mk{C CRY-NEW-258, CRY-NEW-259}. The strength of the attraction, the fine-structure constant, is put in at its measured value (the setting \texttt{alpha\_em}); so is the proton's mass over the electron's (\texttt{mass\_ratio\_mp\_me}), which enters through the reduced mass.
+
+\paragraph{The Coulomb equation in momentum space}
+A body of mass $\mu$ bound by $-k/r$ obeys, in momentum space,
+\[
+\Big(\frac{p^2}{2\mu} - E\Big)\,\phi(\mathbf p) = \frac{k}{2\pi^2}\int\frac{\phi(\mathbf p')}{|\mathbf p - \mathbf p'|^2}\,d^3p' ,
+\]
+the kernel $1/|\mathbf p - \mathbf p'|^2$ being the transform of $1/r$. For a bound level put $p_0^2 = -2\mu E$, so that the left side is $(p_0^2 + p^2)\,\phi/2\mu$. In hydrogen $k = Z\alpha_{\rm em}$ and $\mu$ is the reduced mass.
+
+\paragraph{Fock's projection}
+Fock projects momentum space stereographically onto the unit sphere $S^3$,
+\[
+\xi = \Big(\frac{2p_0\,\mathbf p}{p_0^2 + p^2},\ \frac{p_0^2 - p^2}{p_0^2 + p^2}\Big) = (\vec\xi, \xi_4), \qquad |\xi| = 1 .
+\]
+The projection is conformal: the sphere's metric pulled back is $\big(2p_0/(p_0^2 + p^2)\big)^2\delta_{ij}$. Hence, exactly,
+\[
+|\mathbf p - \mathbf p'|^2 = \frac{(p_0^2 + p^2)(p_0^2 + p'^2)}{4p_0^2}\,|\xi - \xi'|^2, \qquad d^3p = \Big(\frac{p_0^2 + p^2}{2p_0}\Big)^3 d\Omega
+\]
+\mk{C CRY-NEW-430}.
+
+\paragraph{The equation on the sphere}
+Put both into the right side:
+\begin{align*}
+\frac{k}{2\pi^2}\int\frac{\phi(\mathbf p')\,d^3p'}{|\mathbf p - \mathbf p'|^2}
+&= \frac{k}{2\pi^2}\int\phi(\mathbf p')\,\frac{4p_0^2}{(p_0^2 + p^2)(p_0^2 + p'^2)\,|\xi - \xi'|^2}\,\frac{(p_0^2 + p'^2)^3}{8p_0^3}\,d\Omega' \\
+&= \frac{k}{2p_0\,(p_0^2 + p^2)}\,\frac{1}{2\pi^2}\int\frac{(p_0^2 + p'^2)^2\,\phi(\mathbf p')}{|\xi - \xi'|^2}\,d\Omega' .
+\end{align*}
+With $\Phi(\xi) = (p_0^2 + p^2)^2\,\phi(\mathbf p)$ the left side is $\Phi/\big(2\mu(p_0^2 + p^2)\big)$, the factor $p_0^2 + p^2$ cancels, and the equation lives on the sphere alone:
+\[
+\Phi = \frac{k\mu}{p_0}\,\mathcal K\Phi, \qquad \mathcal K\Phi(\xi) = \frac{1}{2\pi^2}\int_{S^3}\frac{\Phi(\xi')}{|\xi - \xi'|^2}\,d\Omega' .
+\]
+
+\paragraph{The kernel is the sphere's Laplacian}
+$\mathcal K$ depends on $\xi\cdot\xi' = \cos\chi$ alone, $|\xi - \xi'|^2 = 2(1 - \cos\chi)$, so it commutes with the turns $SO(4)$ of the sphere and acts on the harmonics of each degree as a number. By the theorem of Funk and Hecke, on the harmonics of degree $n - 1$, whose zonal one is $\sin n\chi/\sin\chi$, worth $n$ at $\chi = 0$,
+\[
+\mathcal K\big|_{n} = \frac{4\pi}{2\pi^2}\int_0^\pi\frac{1}{2(1 - \cos\chi)}\,\frac{\sin n\chi}{n\sin\chi}\,\sin^2\chi\,d\chi
+= \frac{1}{\pi n}\int_0^\pi \sin n\chi\,\cot\frac\chi2\,d\chi = \frac1n ,
+\]
+which the package computes by quadrature for $n = 1, \dots, 7$ \mk{C CRY-NEW-430}. On the same harmonics the sphere's Laplacian is $-(n - 1)(n + 1) = -(n^2 - 1)$, found by the package as $\sum_{a<b}L_{ab}^2$, the turns of the four coordinates, on the exact harmonic polynomials. So
+\[
+\mathcal K = \big(1 - \Delta_{S^3}\big)^{-1/2},
+\]
+and the Coulomb equation is the sphere's Laplacian (test \texttt{test\_stereographic\_projection\_sends\_the\_coulomb\_equation\_to\_the\_spheres\_laplacian}).
+
+\paragraph{The levels and their $n^2$}
+A solution on the harmonics of degree $n - 1$ needs $(k\mu/p_0)\cdot\tfrac1n = 1$, so $p_0 = k\mu/n$ and
+\[
+E_n = -\frac{p_0^2}{2\mu} = \frac{E_1}{n^2}, \qquad E_1 = -\frac{\mu k^2}{2}
+\]
+(test \texttt{test\_the\_levels\_are\_E1\_over\_n\_squared}). Level $n$ holds all harmonic polynomials of degree $n - 1$ in four coordinates, as many as the polynomials of that degree less those of degree $n - 3$,
+\[
+\binom{n + 2}{3} - \binom{n}{3} = n^2 ,
+\]
+on which $SO(4)$'s Casimir is $n^2 - 1 = 4j(j + 1)$ with $n = 2j + 1$: the level is the multiplet $(j, j)$ of $SU(2)\times SU(2)$. The turns of space, $SO(3)$ fixing $\xi_4$, split it into $l = 0, 1, \dots, n - 1$, $\sum_l(2l + 1) = n^2$ (test \texttt{test\_the\_degeneracy\_of\_level\_n\_is\_n\_squared}), as Pauli~\cite{pauli1926} and Bargmann~\cite{bargmann1936} found \mk{C CRY-NEW-430}. Pauli's own road gives the same level from the algebra: on $(j, j)$, with his identity $A^2 = m^2k^2 + 2mH(L^2 + \hbar^2)$ for the Runge--Lenz vector of a $1/r$ field, $E = -E_0/(1 + 4j(j + 1)) = -E_0/n^2$ \mk{C CRY-1989}. The multiplets fix every level's labels and its count; the $1/n^2$ needs the $1/r$.
+
+The harmonics brought back are Fock's momentum forms,
+\[
+\phi_{nl}(\mathbf p) = (p_0^2 + p^2)^{-2}\,|\vec\xi\,|^l\,C^{(l+1)}_{n-l-1}(\xi_4),
+\]
+with $C$ Gegenbauer's polynomials. They solve the momentum equation itself at $p_0 = k\mu/n$ for every $l < n$, checked to $n = 3$ with the angles done by Legendre's $Q_l$ and the radius by quadrature, and not at a $p_0$ between two levels. The 2s is $-\xi_4$ and the $2p_z$ is $\xi_z$; the quarter turn of the sphere in the plane of $\xi_z$ and $\xi_4$, which keeps $\mathcal K$, carries one into the other: level 2 is one $SO(4)$ multiplet (test \texttt{test\_a\_quarter\_turn\_of\_the\_sphere\_carries\_2s\_into\_2p}) \mk{C CRY-NEW-430}.
+
+\paragraph{The sphere's latitude is the modem's}
+Write $p/p_0 = e^{-\eta}$. Then
+\[
+\xi_4 = \frac{1 - e^{-2\eta}}{1 + e^{-2\eta}} = \tanh\eta = \sin\theta = u, \qquad |\vec\xi\,| = \frac{2e^{-\eta}}{1 + e^{-2\eta}} = \operatorname{sech}\eta = \cos\theta ,
+\]
+the modem's projection (section~\ref{the-hinge}); since $p_0 \propto 1/n$, level $n$ is level 1 moved by $\ln n$ along Mercator's cylinder (test \texttt{test\_fock\_latitude\_is\_the\_modems\_u}) \mk{C CRY-1989, CRY-NEW-430}. The s states are $\sin n\chi/\sin\chi = U_{n-1}(u)$, Chebyshev's polynomials of the second kind in the modem's $u$.
+
+The probability on the sphere carries the modem's ruler. Fock's harmonics are orthonormal with the flat measure on $S^3$, but hydrogen's norm is taken in $d^3p$, and in the modem's coordinates, with the clock $N = (1 - u)/(1 + u) = p^2/p_0^2$ and the ruler $\psi = 1 + u$,
+\[
+d^3p = p_0^3\,\psi^{-3}\,d\Omega_3 = p_0^3\,N^{3/2}\,d\eta\,d\Omega_2, \qquad |\phi|^2\,d^3p = \psi\,|Y|^2\,d\Omega_3 ,
+\]
+exactly \mk{H CRY-2079, CRY-2089}. With the shares of the next paragraph $\psi = 1 + u = 2\omega$. Since $|Y|^2$ is even in $u$, the weight shifts the mean latitude off the equator: $\langle u\rangle = \tfrac14, \tfrac12, \tfrac16, \tfrac12, \tfrac38, \tfrac18$ for 1s, 2s, 2p, 3s, 3p, 3d, not $0$ as a flat sphere would give, and the virial theorem $\langle p^2\rangle = p_0^2$ reads $\langle N\rangle = 1$, the mean clock one, for every state (1s to 4f checked) \mk{H CRY-2089}. The net's states give $\langle u\rangle = 0.247$, $0.509$, $0.169$ at their best sphere ($a_B = 8$), the 1s pulled down by its contact tail; at the sphere of its own energy the 1s gives $0.220$, twelve per cent low \mk{D CRY-2087}. At $p = p_0$ the modem reads $u = 0$, $N = \psi = 1$. The prediction that the 1s is flat on the sphere failed, already in the continuum \mk{H CRY-2079}.
+
+\paragraph{Fock's point is the square of a chronon}
+Read $p_0$ as a time part and $\mathbf p$ as a space part of one chronon,
+\[
+\chi_p = \frac{p_0 + \mathbf p}{|p_0 + \mathbf p|}, \qquad \chi_p^2 = \frac{p_0^2 - p^2 + 2p_0\,\mathbf p}{p_0^2 + p^2} = (\xi_4;\ \vec\xi\,),
+\]
+since $\mathbf p^2 = -p^2$ for a pure quaternion. With its shares $\omega = \chi_0^2 = p_0^2/(p_0^2 + p^2)$ and $\alpha = |\vec\chi|^2 = p^2/(p_0^2 + p^2)$,
+\[
+\omega - \alpha = \xi_4 = u, \qquad 4\alpha\omega = |\vec\xi\,|^2 = 1 - u^2
+\]
+(test \texttt{test\_focks\_point\_is\_the\_square\_of\_a\_chronon}) \mk{C CRY-1995, CRY-NEW-430}. This is the half-angle form of stereographic projection; ours is that the half angle is a chronon and its two parts the modem's two shares. The split that gives Fock is time against space, not Hopf's $z_1\,|\,z_2$: as quadratic forms on the chronon the two latitudes have signatures $(1, 3)$ and $(2, 2)$, and $(2, 2)$ is no storey's form, since every complement of $E_8$ has signature $(n - 9, 1)$ \mk{C CRY-2003}. The two splits do two jobs. For any pair of chronons $\mathrm{Re}(\chi_1\bar\chi_2) = \tfrac14|\chi_1 + \chi_2|^2 - \tfrac14|\chi_1 - \chi_2|^2$, and in the gauge $\chi_1 = \chi_p$, $\chi_2 = \bar\chi_p$ the sum is the time part and the difference the space part: Fock's split is the split of a pair into the sum and difference channels of the event of two, $\omega = \tfrac14|\chi_1 + \chi_2|^2$, $\alpha = \tfrac14|\chi_1 - \chi_2|^2$ \mk{C CRY-2085}. Hopf's latitude $|z_1|^2 - |z_2|^2$, with $z_1 = \xi_4 + i\xi_z$ and $z_2 = \xi_x + i\xi_y$, is fixed by $L_z$ and by the Runge--Lenz $K_z$; level 2's $z_1, \bar z_1, z_2, \bar z_2$ are their joint eigenstates, the parabolic states, and in position space the split is the parabolic coordinates, $|z_1|^2 = (r + x)/2$, $|z_2|^2 = (r - x)/2$ \mk{C CRY-2086}.
+
+In general Fock's point is the relative turn of two chronons, $\xi = \chi_1\bar\chi_2$, and the atom's $SO(4)$ turns each on its own. Level $n$ is spanned by the entries of $D^j(\chi_1)\,D^j(\chi_2)^\dagger$, $j = (n - 1)/2$, $n^2$ states, of degree $n - 1$ in the pair's relative turn (checked on 1s to 3d) \mk{C CRY-1996}. The phase that a chronon's square forgets acts on the atom: $\chi_1 \to \chi_1e^{i\phi}$ sends $\xi$ to $(\cos\phi + \sin\phi\,X_1)\,\xi$ with $X_1 = \chi_1 i\bar\chi_1$, a left turn about that chronon's own light-like direction, half rotation and half Runge--Lenz; only the relative phase of the two is seen \mk{C CRY-1997}. Fock's $SO(4)$, the left turns of each chronon, is exactly the part of $Sp(2) = Spin(5)$ on a quaternionic pair that fixes the pair share $|\chi_1|^2 - |\chi_2|^2$ \mk{C CRY-2005}.
+
+\paragraph{How many holons a level needs}
+Under the four's $SO(4)$, and under Fock's alike, the 248 of $E_8$ is
+\[
+248 = (1,0) + (0,1) + 12\,(\tfrac12,\tfrac12) + 32\,(\tfrac12,0) + 32\,(0,\tfrac12) + 66\,(0,0) ,
+\]
+so one holon holds only hydrogen's levels 1 and 2 in this embedding \mk{C CRY-1986, CRY-2005}. Every piece has $j_1 + j_2 \le 1$, so the $(j, j)$ of level $n$ first appears in $248^{\otimes(n-1)}$: level $n$ needs exactly $n - 1$ holons (attained for $n = 1$ to $7$), as the symmetric traceless part of $n - 1$ four-vectors $(\tfrac12, \tfrac12)$; inside one holon the nine states of $n = 3$ are exactly what the bracket of a four-vector with its dual leaves out \mk{C CRY-1987, CRY-2010}. Over every $sl_2 + sl_2$ inside $E_8$, constructed root by root (189 characters of the 248), one holon holds levels 1 to $N$ together only for $N \le 4$, and no level above $n = 7$; the maxima are already reached inside $so(16)$ \mk{C CRY-1988, CRY-2088}. So the ladder beyond $n = 4$ lives across holons, whichever $SO(4)$ the atom's is. Two cautions stand beside this count. Under the map of Kustaanheimo and Stiefel~\cite{kustaanheimo1965} the four's $so(4)$ is the point group and its four-vectors are not hydrogen's states \mk{C CRY-1990}; and only under a chosen real form of $E_8$, $E_{8(-24)}$, does the four's $so(4)$ with one pair of four-vectors close into $so(4,2) = su(2,2)$, the conformal group that holds every hydrogen level in one representation \mk{C CRY-1991}. Which $so(4)$ is the atom's is open.
+
+\paragraph{On the net itself}
+The states of the first atom (section~\ref{first-atom}) sit on this sphere. Fourier transformed on the body-centred net and compared with Fock's forms, $(p_0^2 + p^2)^{-2}$ for 1s, $(p^2 - p_0^2)/(p_0^2 + p^2)^3$ for 2s and $p_z/(p_0^2 + p^2)^3$ for $2p_z$, the overlaps at a Bohr radius of eight links are \mk{D CRY-2077}
+\begin{center}\small\begin{tabular}{lllll}\hline
+state & $p_0 = 1/na_B$ & $p_0$ from the net's level & best $p_0$ & hydrogen sampled on the net \\ \hline
+1s & 0.99784 & 0.99909 & 0.99963 & 0.99999 \\
+2s & 0.99778 & 0.99908 & 0.99963 & 0.9999 \\
+$2p_z$ & 0.99988 & 0.99990 & 0.99992 & 0.99996 \\
+\hline\end{tabular}\end{center}
+At $a_B = 4$ the s states are at $0.91$ to $0.92$ and the $2p_z$ at $0.9996$. For the s states $1 -$ overlap falls as $a_B^{-4.9}$, the square of the level's $a_B^{-2}$ shift. What is left is the contact spike: the net's s states have extra amplitude at the nucleus's place, $f(0)/f_H(0) = 2.71, 1.74, 1.44$ at $a_B = 4, 6, 8$, and with it the net's own tail $gf(0)/\big(2\lambda(q)(T(q) - E)\big)$, the kernel's symbol over the walk's kinetic phase, gives $0.96$ to $1.00$ of the state at momentum $pa = 1$. On the sphere the missing part sits at the south pole, $u \to -1$. The best $p_0$ of the 1s, $1.07/a_B$, is its radius's, not its energy's: the net's 1s is more compact than its level says, by the contact spike. Only the s and $p_z$ sectors were done, and the 2s and 2p at $a_B = 6$ and 8 touch their box \mk{D CRY-2077}. Pauli's Runge--Lenz vector, written with the net's differences and the continuum tail $\alpha_{\rm em}/r$, $K_z = A_z/p_0$ with $A_z = (\mathbf p\times\mathbf L - \mathbf L\times\mathbf p)_z/2M - \alpha_{\rm em}z/r$, acts on the net's states as on hydrogen's \mk{D CRY-2078}:
+\begin{center}\small\begin{tabular}{lllll}\hline
+$a_B$ & $|\langle 2p_z|K_z|2s\rangle|$ & hydrogen sampled & $\|K_z\,1s\|^2$ & hydrogen sampled \\ \hline
+4 & 0.916 & 0.994 & 0.057 & 0.010 \\
+6 & 0.989 & 0.997 & 0.0072 & 0.0041 \\
+8 & 0.997 & 0.9986 & 0.0019 & 0.0020 \\
+\hline\end{tabular}\end{center}
+The net's own breaking, beyond the sampling's, falls as $a_B^{-5.7}$ and then $a_B^{-5.3}$, about the square of the 2s to 2p split \mk{D CRY-2078}. With one $p_0$ for both, the net's 2s is $-\xi_4$ and its $2p_z$ is $\xi_z$ with coefficients equal to $2.4$ per cent at $a_B = 8$, and the quarter turn of the sphere in the $(\xi_4, \xi_z)$ plane carries the one onto the other to $0.990$, the same turn about $x$ gives $0.0005$, and the net's mean clock is $\langle N\rangle = 1.18, 1.10, 1.012$ for 1s, 2s, 2p, the s states lifted by the contact spike \mk{D CRY-2087}. The operator is Pauli's continuum form; the full algebra $[K_i, K_j] = i\epsilon_{ijk}L_k$ and $n = 3$ on the net are open. The net has $SO(4)$ in the limit, with its breaking measured.
+
+\paragraph{Dirac's levels through the projection}
+Dirac's Coulomb levels~\cite{dirac1928} are one angle addition and one projection. With the radial count $n_r$ and $\kappa = j + \tfrac12$, $n_r + \kappa\cos\psi = n - \delta_j$ and $\kappa\sin\psi = Z\alpha_{\rm em}$, so
+\[
+\frac{E}{m} = \Big[1 + \frac{(Z\alpha_{\rm em})^2}{(n - \delta_j)^2}\Big]^{-1/2} = \cos\theta, \qquad \theta = \arg\big(n_r + \kappa\,e^{i\psi}\big) :
+\]
+whole counts $n_r$ and $\kappa$, an angle $\psi$ between them, read back by the projection \mk{C CRY-1985}. In the modem's terms, with $\gamma = \sqrt{\kappa^2 - (Z\alpha_{\rm em})^2}$ and since $(n_r + \gamma)^2 + (Z\alpha_{\rm em})^2 = n_r^2 + 2n_r\gamma + \kappa^2$,
+\[
+E_{n\kappa} = m\sqrt{1 - u^2} = m\cos\theta = m\operatorname{sech}\eta, \qquad u = \sin\theta = \tanh\eta = \frac{Z\alpha_{\rm em}}{\sqrt{n_r^2 + 2n_r\gamma + \kappa^2}} ,
+\]
+for $n = 1$ to $6$ and every $j$, to $10^{-14}$ \mk{C CRY-NEW-258}. On the circular levels, $n_r = 0$ and $\kappa = n$, the speed is $u = Z\alpha_{\rm em}/n$, Bohr's~\cite{bohr1913}. The ground binding is $\mu(1 - \operatorname{sech}\eta)$ with $\tanh\eta = \alpha_{\rm em}$, whose slow limit is Bohr's $\tfrac12\mu\alpha_{\rm em}^2$ with the next term $\mu\alpha_{\rm em}^4/8$ (tests \texttt{test\_hydrogen\_levels\_are\_the\_electron\_through\_the\_lens\_at\_bohr\_speed}, \texttt{test\_bohr\_is\_the\_slow\_limit\_of\_the\_lens}). Hydrogen's $13.6$~eV is the electron's mass read through the lens at Bohr's speed \mk{C CRY-NEW-258}.
+
+\paragraph{Every hydrogen-like level NIST gives}
+NIST's atomic spectra database~\cite{kramida2024} lists 386 levels of H\,I, D\,I, He\,II and Li\,III. Measured from the ground, every one of them lies below the lens's level by $L(nl) - L(1s)$, a difference of Lamb shifts, which Dirac's levels do not have; the $s$ levels follow $L(1s)\,(n^{-3} - 1)$ to half a per cent; the largest gap grows with $Z$ as the Lamb shift does ($13.2$ and $58.7$ times hydrogen's in He\,II and Li\,III); and hydrogen's largest gap equals its 1s Lamb shift, found from the ionization energy, to a per cent (test \texttt{test\_every\_hydrogen\_like\_level\_is\_the\_lens\_plus\_the\_lamb\_shift}) \mk{C CRY-NEW-259}. The reduced mass carries the nucleus's mass from the PDG's nucleons and the IAEA's binding.
+
+\paragraph{The Lamb shift is no term of the lens}
+The lens is a series in $\alpha_{\rm em}^2$; the Lamb shift carries $\ln\alpha_{\rm em}$, so it is no term of the lens. It is the electron's two further meetings: with its own light, through Bethe's logarithm, $\ln k_0(1s) = 2.98387$, computed from hydrogen's own levels, and with the screening pairs, the $-\tfrac15$ from the slope at zero of the same screening that runs the holon's $1/128$ toward $1/137$ (section~\ref{fine-structure-through-the-modem}):
+\[
+\Delta E = \frac{4\alpha_{\rm em}(Z\alpha_{\rm em})^4\mu^3}{3\pi n^3m^2}\Big[\ln(Z\alpha_{\rm em})^{-2} - \ln k_0 + \tfrac56 - \tfrac15\Big]
+\]
+on the s levels, at leading order $0.48$ per cent short of the residual (test \texttt{test\_the\_lamb\_shift\_beyond\_the\_lens\_at\_leading\_order}) \mk{C CRY-NEW-341}. Asked what sets $u = \alpha_{\rm em}$ for hydrogen's electron, the package answers with the holon's $1/128$ screened by the charged pairs down to zero energy; it gives NIST's hydrogen through the lens when read at $E_m = 185.0$~GeV, and that the holon sets $E_m$ is owed (test \texttt{test\_owed\_the\_holon\_sets\_the\_energy\_at\_which\_hydrogens\_alpha\_is\_read}) \mk{C CRY-NEW-340}.
+
+\paragraph{What is open}
+The target is hydrogen's first ionization energy from the package, the lens's $1s$ binding less the $1s$ Lamb shift, within NIST's uncertainty of $10^{-11}$~eV. It is not reached: the lens lies $3.37\times10^{-5}$~eV above NIST's value, and with the leading-order Lamb shift the package lies $1.42\times10^{-7}$~eV above, the next orders not in (test \texttt{test\_target\_hydrogens\_ionization\_energy\_is\_nists}, an expected failure; appendix~\ref{app:not-reached}, the atoms). Put in: the fine-structure constant at its measured value, the proton's mass over the electron's, and with them Coulomb's strength. Found: the $1/r$ (section~\ref{first-atom}), the levels $E_1/n^2$ with their $n^2$ (the sphere), and Dirac's levels as the projection. Open: which $so(4)$ of $E_8$ is the atom's, and the energy at which the holon reads $\alpha_{\rm em}$.

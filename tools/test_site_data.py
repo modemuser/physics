@@ -451,6 +451,31 @@ def check_method(site_dir: str) -> None:
             assert os.path.isdir(target), f"method.html broken GitHub tree link: {rel}"
 
 
+def check_cited(site_dir: str) -> None:
+    """Every externally cited address in CITED_ADDRESSES must exist and keep its anchor."""
+    import tempfile
+    from check_site_nav import check_cited_addresses
+    from site_common import CITED_ADDRESSES
+
+    addrs = {addr: note for addr, note in CITED_ADDRESSES}
+    for req in ("book.html#bell", "claims/CRY-2094.html"):
+        assert req in addrs and addrs[req].strip(), f"missing or unnoted cited address: {req}"
+    assert check_cited_addresses(site_dir) == []
+
+    with tempfile.TemporaryDirectory() as td:
+        os.makedirs(os.path.join(td, "claims"), exist_ok=True)
+        open(os.path.join(td, "book.html"), "w", encoding="utf-8").write("<html><body><h3 id='bell'>Bell</h3></body></html>")
+        open(os.path.join(td, "claims", "CRY-2094.html"), "w", encoding="utf-8").write("<html><body>CRY-2094</body></html>")
+        assert check_cited_addresses(td) == []
+
+        os.remove(os.path.join(td, "claims", "CRY-2094.html"))
+        assert any("claims/CRY-2094.html" in p for p in check_cited_addresses(td))
+
+        open(os.path.join(td, "claims", "CRY-2094.html"), "w", encoding="utf-8").write("<html><body>CRY-2094</body></html>")
+        open(os.path.join(td, "book.html"), "w", encoding="utf-8").write("<html><body><h3>Bell</h3></body></html>")
+        assert any("book.html#bell" in p for p in check_cited_addresses(td))
+
+
 def main() -> int:
     site_dir = os.path.join(ROOT, "site")
     check_sheets(site_dir)
@@ -463,6 +488,7 @@ def main() -> int:
     check_homepage_cards(site_dir)
     check_claims_theme(site_dir)
     check_nav(site_dir)
+    check_cited(site_dir)
     print("test_site_data: all site JSON data matches physics package and registry.")
     return 0
 

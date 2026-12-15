@@ -29,6 +29,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from site_common import (  # noqa: E402
     ANALYTICS_HEAD,
+    CITED_ADDRESSES,
     SITE_HOME,
     SITE_NAV_EXTERNAL,
     SITE_SECTIONS,
@@ -453,9 +454,35 @@ def check_reachability(
     return probs
 
 
+def check_cited_addresses(site_dir: str) -> list[str]:
+    """Every address in CITED_ADDRESSES must exist as a non-redirect HTML page and keep its #anchor id."""
+    probs: list[str] = []
+    if not CITED_ADDRESSES:
+        return ["CITED_ADDRESSES is empty"]
+    site_abs = os.path.abspath(site_dir)
+    for addr, note in CITED_ADDRESSES:
+        if not note or not note.strip():
+            probs.append(f"cited address {addr!r} is missing a note on who cites it")
+        rel_path, _, anchor = addr.partition("#")
+        full = os.path.normpath(os.path.join(site_abs, rel_path))
+        if not (full == site_abs or full.startswith(site_abs + os.sep)) or not os.path.isfile(full):
+            probs.append(f"cited address missing: {addr}")
+            continue
+        text = open(full, encoding="utf-8", errors="replace").read()
+        if REDIRECT_RE.search(text[:2000]):
+            probs.append(f"cited address {addr} resolves to a redirect stub instead of a full page")
+            continue
+        if anchor:
+            id_pat = re.compile(r"""\bid\s*=\s*(?:"%s"|'%s')""" % (re.escape(anchor), re.escape(anchor)))
+            if not id_pat.search(text):
+                probs.append(f"cited address {addr} is missing element id={anchor!r}")
+    return probs
+
+
 def check_site_nav(site_dir: str) -> tuple[int, list[str]]:
     """(pages checked, problems)."""
     probs: list[str] = check_rules_config()
+    probs += check_cited_addresses(site_dir)
     css_cache: dict[str, str] = {}
     pages: dict[str, str] = {}
     redirects: dict[str, str] = {}

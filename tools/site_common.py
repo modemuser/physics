@@ -967,6 +967,13 @@ SITE_SECTIONS = (
 SITE_NAV_ITEMS = (SITE_HOME,) + tuple((k, lab, href) for k, lab, href, _pages in SITE_SECTIONS)
 SITE_NAV_EXTERNAL = (("repo", "GitHub", REPO_URL),)
 
+# Externally cited permanent addresses: (site-relative address with optional #anchor, who cites it).
+# Never rename, move, or remove a cited address or its anchor (checked by tools/check_site_nav.py).
+CITED_ADDRESSES: tuple[tuple[str, str], ...] = (
+    ("book.html#bell", "Cited by published paper (Bell / CHSH section of the book; keep book.html and id='bell')"),
+    ("claims/CRY-2094.html", "Cited by published paper (CRY-2094 claim page: taking out the one i)"),
+)
+
 # Which menu item a page belongs to, by its address in site/ (first match wins).
 _SECTION_RULES = (
     ("claims/", "claims"), ("sheets/nist.html", "status"), ("sheets/", "sheets"), ("status/", "status"),

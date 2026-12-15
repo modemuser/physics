@@ -41,6 +41,7 @@ SIDES: dict[str, str] = {
     "physics.particles.neutrino_table": "application",  # Koide's table at the neutrinos' own pairs (ring|L0): the splitting ratio
     "physics.scoreboard": "application",   # the five data sets against the package: reads every side
     "physics.particles.colour_table": "application",  # Koide's table on family x colour, and the clock of two (run 2610)
+    "physics.particles.phase_pairs": "application",  # the families' phase rule read in the ticks and in the sides (CRY-NEW-433)
     "physics.particles.angle_guesses": "application", # guesses for the quark angles from the sides, with their chance
     "physics.particles.pmns_guesses": "application",  # neutrino mixing patterns from the structure's turns, with their chance
     "physics.particles.mass_law_guesses": "application",  # one mass law and the Higgs guessed from the sides, with their chance

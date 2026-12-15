@@ -4,7 +4,7 @@
 
 The new map by subject: the spine's chapters and sections (`registry/headlines.json`), the claims each cites, and the records filed under it (rung = the section's short title, or a line in `registry/sections/crystal.json`). Old-map records are indexed only, from `registry/sections/old-map.json`.
 
-2487 records on the new map; 2487 filed under a section, 0 under no section yet; 0 unfiled. Marks as in MAP.md.
+2489 records on the new map; 2489 filed under a section, 0 under no section yet; 0 unfiled. Marks as in MAP.md.
 
 # Part: I. What is counted: E8
 
@@ -1105,7 +1105,7 @@ Old map: 1 records; none cited by the spine.
 
 ### The map at the modem: two counts as a latitude, a rapidity, a clock rate and a ruler (`the-hinge`, HL-35; rung: The map at the modem)
 
-Claims cite: `CRY-1281`, `CRY-1282`, `CRY-1283`, `CRY-1284`, `CRY-1285`, `CRY-1286`, `CRY-1287`, `CRY-1289`, `CRY-1307`, `CRY-1258`, `CRY-1298`, `CRY-004`, `CRY-020`, `CRY-835`, `CRY-035`, `CRY-341`, `CRY-552`, `CRY-781`, `CRY-1206`, `CRY-1277`, `CRY-1322`, `CRY-252`, `CRY-1211`, `CRY-080`, `CRY-1583`, `CRY-1584`, `CRY-1585`, `CRY-1312`, `CRY-1313`, `CRY-1314`, `CRY-1323`, `CRY-1508`, `CRY-1510`, `CRY-660`, `CRY-662`, `CRY-1346`, `CRY-1436`, `CRY-1553`, `CRY-2064`, `CRY-2065`, `CRY-NEW-114`, `CRY-NEW-115`, `CRY-NEW-157`, `CRY-NEW-158`, `CRY-NEW-159`, `CRY-NEW-160`, `CRY-NEW-161`, `CRY-NEW-162`, `CRY-NEW-163`, `CRY-NEW-171`, `CRY-NEW-188`, `CRY-NEW-208`, `CRY-NEW-209`, `CRY-NEW-210`, `CRY-NEW-211`.
+Claims cite: `CRY-1281`, `CRY-1282`, `CRY-1283`, `CRY-1284`, `CRY-1285`, `CRY-1286`, `CRY-1287`, `CRY-1289`, `CRY-1307`, `CRY-1258`, `CRY-1298`, `CRY-004`, `CRY-020`, `CRY-835`, `CRY-035`, `CRY-341`, `CRY-552`, `CRY-781`, `CRY-1206`, `CRY-1277`, `CRY-1322`, `CRY-252`, `CRY-1211`, `CRY-080`, `CRY-1583`, `CRY-1584`, `CRY-1585`, `CRY-1312`, `CRY-1313`, `CRY-1314`, `CRY-1323`, `CRY-1508`, `CRY-1510`, `CRY-660`, `CRY-662`, `CRY-1346`, `CRY-1436`, `CRY-1553`, `CRY-2064`, `CRY-2065`, `CRY-NEW-114`, `CRY-NEW-115`, `CRY-NEW-157`, `CRY-NEW-158`, `CRY-NEW-159`, `CRY-NEW-160`, `CRY-NEW-161`, `CRY-NEW-162`, `CRY-NEW-163`, `CRY-NEW-171`, `CRY-NEW-188`, `CRY-NEW-208`, `CRY-NEW-209`, `CRY-NEW-210`, `CRY-NEW-211`, `CRY-NEW-433`.
 
 **Lean** (19)
 
@@ -1129,7 +1129,7 @@ Claims cite: `CRY-1281`, `CRY-1282`, `CRY-1283`, `CRY-1284`, `CRY-1285`, `CRY-12
 - ■ `CRY-1584` 2026-12-07 In Lean: from two positive whole counts E and Q to the Hinge and back: u = (Q - E)/(E + Q), N = E/Q, psi^2 = (2Q/(E + Q))^2, theta = arcsin 
 - ■ `CRY-1585` 2026-12-07 In Lean: the step (1, u) under the three forms: the degenerate form gives 1, the Lorentzian one (cosh phi, sinh phi) with tanh phi = u, the 
 
-**Computed** (12)
+**Computed** (13)
 
 - ▣ `CRY-1311` 2026-12-06 Turning time and reading a temperature on the 1D walk near a limit: the vacuum of the flat chart over both sides is near-thermal at kappa/(2 (not cited by the section)
 - ▣ `CRY-1326` 2026-12-06 Tolman's law makes E_loc/T_loc = 8 pi M E_inf the same at every radius for one mode of fixed far energy, while the shares of the two rules h (not cited by the section)
@@ -1143,6 +1143,7 @@ Claims cite: `CRY-1281`, `CRY-1282`, `CRY-1283`, `CRY-1284`, `CRY-1285`, `CRY-12
 - ▣ `CRY-NEW-209` 2026-12-13 The screen is 3 + 1 reals and a C4: the four bits on the screen's null links give a point of R^(3,1) with E12's form, the turn of four is a 
 - ▣ `CRY-NEW-210` 2026-12-13 Time on the screen is the four the turn fixes, carried into view by the tick: the modem turns, then ticks, then reads; in the other order (o
 - ▣ `CRY-NEW-211` 2026-12-13 The day's beat on the screen: every chronon is pure space at ticks 28, 29 and 0 of every day and at no other; run back the beat falls at 0, 
+- ▣ `CRY-NEW-433` 2026-12-15 Two pairs of counts a root: the ticks (alpha, omega) and the sides (sigma_e, sigma_o); the leptons' phase 2/9 reads the sides
 
 **By hand and readings** (7)
 
@@ -3340,7 +3341,7 @@ Old map: 1 records; none cited by the spine.
 
 ### Koide's relation from three balanced mixings round a triangle (`lepton-masses`, HL-76; rung: The charged-lepton masses)
 
-Claims cite: `CRY-664`, `CRY-725`, `CRY-708`, `CRY-703`, `CRY-732`, `CRY-731`, `CRY-709`, `CRY-843`, `CRY-841`, `CRY-846`, `CRY-853`, `CRY-1513`, `CRY-1514`, `CRY-1517`, `CRY-1519`, `CRY-1555`, `CRY-1571`, `CRY-1574`, `CRY-1603`, `CRY-1604`, `CRY-1589`, `CRY-NEW-38`, `CRY-NEW-39`, `CRY-NEW-42`, `CRY-NEW-43`, `CRY-NEW-54`, `CRY-NEW-55`, `CRY-NEW-68`, `CRY-NEW-69`, `CRY-NEW-71`, `CRY-NEW-72`, `CRY-NEW-101`, `CRY-NEW-161`, `CRY-NEW-427`, `CRY-NEW-428`.
+Claims cite: `CRY-664`, `CRY-725`, `CRY-708`, `CRY-703`, `CRY-732`, `CRY-731`, `CRY-709`, `CRY-843`, `CRY-841`, `CRY-846`, `CRY-853`, `CRY-1513`, `CRY-1514`, `CRY-1517`, `CRY-1519`, `CRY-1555`, `CRY-1571`, `CRY-1574`, `CRY-1603`, `CRY-1604`, `CRY-1589`, `CRY-NEW-38`, `CRY-NEW-39`, `CRY-NEW-42`, `CRY-NEW-43`, `CRY-NEW-54`, `CRY-NEW-55`, `CRY-NEW-68`, `CRY-NEW-69`, `CRY-NEW-71`, `CRY-NEW-72`, `CRY-NEW-101`, `CRY-NEW-161`, `CRY-NEW-427`, `CRY-NEW-428`, `CRY-NEW-432`.
 
 **Lean** (6)
 
@@ -3351,7 +3352,7 @@ Claims cite: `CRY-664`, `CRY-725`, `CRY-708`, `CRY-703`, `CRY-732`, `CRY-731`, `
 - ■ `CRY-909` 2026-12-03 In Lean: counted against a body's own steps the mass ratios and Koide's relation are the same at every potential and speed; counted against  (not cited by the section)
 - ■ `CRY-1604` 2026-12-07 In Lean: a vector with rational coordinates in the plane of a triangle lattice has a rational squared tangent of its angle, (p_1 + 2 p_2)^2/
 
-**Computed** (43)
+**Computed** (44)
 
 - ▣ `CRY-648` 2026-12-01 Exploration: Koide's circulant against the tower's own objects: with a P-invariant vacuum E8's coupling is exactly the circulant at (a, delt (not cited by the section)
 - ▣ `CRY-654` 2026-12-01 Exploration: a phase for the family coupling and how copies and links are joined: the affine node of E12 is the one mixer, the family A3 and (not cited by the section)
@@ -3396,6 +3397,7 @@ Claims cite: `CRY-664`, `CRY-725`, `CRY-708`, `CRY-703`, `CRY-732`, `CRY-731`, `
 - ▣ `CRY-NEW-72` 2026-12-12 How much of each Higgs-shaped root the screen can hold: one sequence shifted by two golden layers
 - ▣ `CRY-NEW-427` 2026-12-15 Koide's wheel is the families' table with a diagonal, and the package builds it: every Hermitian table commuting with the family cycle P is 
 - ▣ `CRY-NEW-428` 2026-12-15 Colour and the clock of two on the quarks' table: the tables commuting with the family cycle P and the colour cycle C on the nine cells (fam
+- ▣ `CRY-NEW-432` 2026-12-15 Koide's table at the neutrinos' own pairs: hand_pairing's rule, unchanged, joins 60 pairs of the ring|L0 table at |u| = 1/13, so delta_nu = 
 
 **Put in or adopted** (1)
 

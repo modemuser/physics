@@ -381,6 +381,24 @@ def test_f_all_picture_data_recomputation(site_dir: str) -> None:
     shares_exp = KT.mass_state_shares("leptons")
     assert np.max(np.abs(np.array(kw["state_shares"]) - shares_exp)) < 1e-12
     assert abs(kw["delta_leptons"] - float(KT.phase("leptons"))) < 1e-12
+    assert kw["phase_exact"] == str(KT.phase("leptons"))
+    r_mu_e, r_tau_mu = KT.lepton_ratios()
+    m_mu_e, m_tau_mu = KT.measured_lepton_ratios()
+    assert abs(kw["lepton_ratios"]["mu_over_e"] - r_mu_e) < 1e-12
+    assert abs(kw["lepton_ratios"]["tau_over_mu"] - r_tau_mu) < 1e-12
+    assert abs(kw["measured_ratios"]["mu_over_e"] - m_mu_e) < 1e-12
+    assert abs(kw["measured_ratios"]["tau_over_mu"] - m_tau_mu) < 1e-12
+    assert abs(kw["ratio_rel_devs"]["mu_over_e"] - (r_mu_e / m_mu_e - 1.0)) < 1e-12
+    assert abs(kw["ratio_rel_devs"]["tau_over_mu"] - (r_tau_mu / m_tau_mu - 1.0)) < 1e-12
+    assert abs(kw["max_ratio_rel_dev"] - KT.lepton_ratio_deviation()) < 1e-12
+    assert kw["test_citation"] == "particles/test_koide_table.py::test_T3_the_lepton_mass_ratios"
+    m_t3 = re.fullmatch(
+        r"(src/python/physics/tests/particles/test_koide_table\.py)#L(\d+)",
+        kw["test_path"],
+    )
+    assert m_t3, kw["test_path"]
+    t3_lines = open(os.path.join(ROOT, m_t3.group(1)), encoding="utf-8").read().splitlines()
+    assert "def test_T3_the_lepton_mass_ratios" in t3_lines[int(m_t3.group(2)) - 1]
     m_pdg = [PM.mass(k).value for k in ("S003", "S004", "S035")]
     assert max(abs(a - b) for a, b in zip(kw["measured_masses_MeV"], m_pdg)) < 1e-9
     assert len(kw["delta_steps"]) >= 25
@@ -389,6 +407,13 @@ def test_f_all_picture_data_recomputation(site_dir: str) -> None:
         ev = sorted(np.linalg.eigvalsh(np.array(T_d.evalf().tolist(), dtype=complex)) ** 2)
         assert max(abs(a - b) for a, b in zip(st["masses"], ev)) < 1e-9
         assert abs(st["Q"] - 2.0 / 3.0) < 1e-12
+        assert abs(st["mu_over_e"] - (st["masses"][1] / st["masses"][0])) < 1e-12
+        assert abs(st["tau_over_mu"] - (st["masses"][2] / st["masses"][1])) < 1e-12
+    hd_js = open(os.path.join(ROOT, "holodeck", "holodeck.js"), encoding="utf-8").read()
+    koide_fn = hd_js.split("function renderKoideWheel", 1)[1].split("function renderRollingTriangle", 1)[0]
+    assert "isPaused = true" in koide_fn, "Koide view must open paused at leptons phase"
+    assert "Other phases" in koide_fn, "Koide view must label stepping mode as 'Other phases'"
+    assert "lepton_ratios" in koide_fn and "test_citation" in koide_fn
 
     # 4. Rolling triangle (gimel-hour/waves -> gimel-hour__waves.json)
     rt_d = _load_json(site_dir, "gimel-hour__waves.json")

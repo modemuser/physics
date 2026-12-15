@@ -1300,6 +1300,21 @@ def build_view_koide_wheel() -> dict:
     comp_sum = sum(masses_lep)
     comp_mev = [m * pdg_sum / comp_sum for m in masses_lep]
 
+    r_mu_e, r_tau_mu = KT.lepton_ratios()
+    m_mu_e, m_tau_mu = KT.measured_lepton_ratios()
+    dev_mu_e = r_mu_e / m_mu_e - 1.0
+    dev_tau_mu = r_tau_mu / m_tau_mu - 1.0
+    max_dev = KT.lepton_ratio_deviation()
+
+    t3_rel = "src/python/physics/tests/particles/test_koide_table.py"
+    t3_line = 1
+    for idx, ln in enumerate(open(os.path.join(ROOT, t3_rel), encoding="utf-8"), 1):
+        if ln.lstrip().startswith("def test_T3_the_lepton_mass_ratios"):
+            t3_line = idx
+            break
+    t3_path = f"{t3_rel}#L{t3_line}"
+    t3_citation = "particles/test_koide_table.py::test_T3_the_lepton_mass_ratios"
+
     # Triangle vertex coordinates (precomputed in Python for zero trig in JS)
     full_turn = alphabet.turn()
     vertices = []
@@ -1334,6 +1349,8 @@ def build_view_koide_wheel() -> dict:
             "roots": roots_d,
             "masses": masses_d,
             "masses_MeV": m_d_mev,
+            "mu_over_e": masses_d[1] / masses_d[0],
+            "tau_over_mu": masses_d[2] / masses_d[1],
             "Q": q_d,
         })
 
@@ -1347,11 +1364,18 @@ def build_view_koide_wheel() -> dict:
         "moving_weight": move,
         "Q": q_val,
         "delta_leptons": delta_lep,
+        "phase_exact": str(KT.phase("leptons")),
         "lepton_step_index": lep_idx,
         "heaviest_mode": heaviest,
         "state_shares": shares,
         "computed_masses_MeV": comp_mev,
         "measured_masses_MeV": m_pdg,
+        "lepton_ratios": {"mu_over_e": r_mu_e, "tau_over_mu": r_tau_mu},
+        "measured_ratios": {"mu_over_e": m_mu_e, "tau_over_mu": m_tau_mu},
+        "ratio_rel_devs": {"mu_over_e": dev_mu_e, "tau_over_mu": dev_tau_mu},
+        "max_ratio_rel_dev": max_dev,
+        "test_citation": t3_citation,
+        "test_path": t3_path,
         "lepton_names": ["e", "μ", "τ"],
         "vertices": vertices,
         "delta_steps": delta_steps,

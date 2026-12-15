@@ -53,6 +53,18 @@ BATCH12_HOLODECK_CAPTURES: tuple[tuple[str, str, str], ...] = (
     ("pic12-nist", "holodeck/index.html#const-hbar/lens", "Picture 12: Hydrogen-like lens levels vs NIST"),
 )
 
+BATCH13_CAPTURES: tuple[tuple[str, str, str], ...] = (
+    ("home-top", "index.html", "Homepage top: title, subtitle, abstract, glances"),
+    ("home-glances", "index.html#where-it-stands", "Where it stands: five glances and editions"),
+    ("status-iaea", "status/iaea.html", "Status: IAEA nuclei"),
+    ("status-nist", "status/nist.html", "Status: NIST atoms"),
+    ("status-pdg", "status/pdg.html", "Status: PDG particles"),
+    ("status-codata", "status/codata.html", "Status: CODATA constants"),
+    ("status-planck", "status/planck.html", "Status: Planck cosmology"),
+    ("drilldown-entry", "status/pdg.html#pdg-muon_electron_ratio", "Drill-down: PDG muon/electron ratio entry"),
+    ("koide-view", "holodeck/index.html#const-lepton-ratios/waves", "Koide view opened at leptons phase (2/9)"),
+)
+
 
 def build_device_metrics(width: int, height: int, dpr: int = 2) -> dict:
     """Return CDP Emulation.setDeviceMetricsOverride kwargs; mobile=True below 500px bypasses macOS min window width."""
@@ -500,15 +512,22 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--wait-ms", type=int, default=1200, help="Wait ms after page load before capture")
     ap.add_argument("--check-width", action="store_true", help="Fail if innerWidth != target or scrollWidth > target")
     ap.add_argument("--batch12", action="store_true", help="Capture Batch 12 (12 new pictures + grid + 4-frame strips)")
+    ap.add_argument("--batch13", action="store_true", help="Capture Batch 13 (front page, glances, 5 status pages, drilldown, Koide view)")
     a = ap.parse_args(argv)
+    if a.batch13:
+        caps, title = BATCH13_CAPTURES, "Batch 13 screenshots"
+    elif a.batch12:
+        caps, title = BATCH12_HOLODECK_CAPTURES, "Batch 12 screenshots"
+    else:
+        caps, title = DEFAULT_HOLODECK_CAPTURES, "Batch 11 screenshots"
     run_captures(
         site_dir=os.path.abspath(a.site),
         out_dir=os.path.abspath(a.out),
-        captures=BATCH12_HOLODECK_CAPTURES if a.batch12 else DEFAULT_HOLODECK_CAPTURES,
+        captures=caps,
         wait_ms=a.wait_ms,
         check_width=a.check_width,
         capture_strips=a.batch12,
-        title="Batch 12 screenshots" if a.batch12 else "Batch 11 screenshots",
+        title=title,
     )
     return 0
 

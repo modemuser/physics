@@ -1308,36 +1308,58 @@
 
   // ---- Kind 6: koide-wheel (run 2609) ----
   function renderKoideWheel(cell, data) {
+    var mode = "leptons";
     var stepIdx = data.lepton_step_index;
-    isPaused = false;
+    isPaused = true;
 
     stageEl.innerHTML = pictureShellHtml(
       "The families' table, Koide's wheel",
-      "Circulant T = d·1 + cP + c̄P⁻¹ on three families: staying (3d²) equals moving (6|c|²), giving Q = 2/3 for every phase δ.",
+      "Circulant T = d·1 + cP + c̄P⁻¹ on three families: staying (3d²) equals moving (6|c|²), giving Q = 2/3; at the leptons' phase δ = αω = " + escapeHtml(data.phase_exact) + " the mass ratios match PDG within 10⁻⁴.",
       cell,
-      "<button type='button' id='hd-play-btn' class='hd-btn'>Pause</button>" +
+      "<button type='button' id='hd-koide-lep' class='hd-btn is-active'>Leptons (δ = αω = " + escapeHtml(data.phase_exact) + ")</button>" +
+      "<button type='button' id='hd-koide-other' class='hd-btn'>Other phases</button>" +
+      "<span id='hd-koide-other-ctl' class='hd-koide-other-ctl'>" +
+      "<button type='button' id='hd-play-btn' class='hd-btn'>Play</button>" +
       "<button type='button' id='hd-step-btn' class='hd-btn'>Step δ</button>" +
-      "<label>Phase δ: <input type='range' id='hd-koide-slider' min='0' max='" + (data.delta_steps.length - 1) + "' value='" + stepIdx + "'></label>",
+      "<label>Other phases δ: <input type='range' id='hd-koide-slider' min='0' max='" + (data.delta_steps.length - 1) + "' value='" + stepIdx + "'></label>" +
+      "</span>",
       "hd-koide-cv",
       660,
-      460
+      480
     );
 
     var cv = document.getElementById("hd-koide-cv");
+    var lepBtn = document.getElementById("hd-koide-lep");
+    var otherBtn = document.getElementById("hd-koide-other");
+    var otherCtl = document.getElementById("hd-koide-other-ctl");
     var playBtn = document.getElementById("hd-play-btn");
     var stepBtn = document.getElementById("hd-step-btn");
     var slider = document.getElementById("hd-koide-slider");
     var readout = document.getElementById("hd-stage-readout");
 
+    function fmtPct(rel) {
+      var pct = rel * 100;
+      var s = Math.abs(pct) < 0.01 ? pct.toFixed(4) : pct.toFixed(2);
+      return (pct >= 0 ? "+" : "") + s + "%";
+    }
+
+    function syncModeUi() {
+      lepBtn.classList.toggle("is-active", mode === "leptons");
+      otherBtn.classList.toggle("is-active", mode !== "leptons");
+      otherCtl.style.opacity = mode === "leptons" ? "0.75" : "1";
+    }
+
     function draw() {
-      var info = prepCanvas(cv, 660, 460, 400);
+      syncModeUi();
+      var info = prepCanvas(cv, 660, 480, 420);
       var ctx = info.ctx, w = info.w, h = info.h, c = info.colors;
       ctx.clearRect(0, 0, w, h);
       ctx.fillStyle = c.bg;
       ctx.fillRect(0, 0, w, h);
 
       var st = data.delta_steps[stepIdx];
-      var cx = w * 0.27, cy = h * 0.42, rad = Math.min(w * 0.17, h * 0.25);
+      var atLeptons = mode === "leptons" || st.is_lepton;
+      var cx = w * 0.25, cy = h * 0.42, rad = Math.min(w * 0.155, h * 0.23);
 
       // Triangle vertices & stay loops + cycle arrows
       var pts = data.vertices.map(function (v) {
@@ -1346,89 +1368,161 @@
 
       for (var i = 0; i < 3; i++) {
         var a = pts[i], b = pts[(i + 1) % 3];
-        // Forward cycle c P
         ctx.strokeStyle = c.acc;
         ctx.lineWidth = 2.4;
         ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
         ctx.fillStyle = c.acc;
         drawArrowHead(ctx, a.x, a.y, (a.x + b.x * 2) / 3, (a.y + b.y * 2) / 3, 7);
 
-        // Stay loop d 1 at each family vertex
-        var lx = a.x + a.ux * 26, ly = a.y + a.uy * 26;
+        var lx = a.x + a.ux * 24, ly = a.y + a.uy * 24;
         ctx.strokeStyle = c.ok;
         ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(lx, ly, 12, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(lx, ly, 11, 0, Math.PI * 2); ctx.stroke();
       }
 
       pts.forEach(function (p) {
         ctx.fillStyle = c.bg;
         ctx.strokeStyle = c.fg;
         ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(p.x, p.y, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.arc(p.x, p.y, 15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         ctx.fillStyle = c.fg;
-        ctx.font = "600 13.5px " + c.fontUi;
+        ctx.font = "600 13px " + c.fontUi;
         ctx.fillText("F" + p.family, p.x - 8, p.y + 5);
       });
 
       ctx.fillStyle = c.fg;
       ctx.font = "600 13px " + c.fontUi;
       ctx.fillText("T = d·1 + cP + c̄P⁻¹", 16, 22);
-      ctx.fillStyle = st.is_lepton ? c.ok : c.warn;
-      ctx.fillText("δ = " + st.delta.toFixed(4) + (st.is_lepton ? " (leptons 2/9)" : ""), 16, h - 18);
+      ctx.fillStyle = atLeptons ? c.ok : c.warn;
+      ctx.fillText(
+        atLeptons
+          ? "δ = αω = " + data.phase_exact + " = " + st.delta.toFixed(4) + " (leptons)"
+          : "Other phases: δ = " + st.delta.toFixed(4) + " (not the lepton result)",
+        16,
+        h - 18
+      );
 
-      // Right side: staying vs moving bars + modes/masses against PDG
-      var rx0 = w * 0.54, rw = w * 0.42;
+      // Right side: equipartition + lepton mass ratios vs PDG + three modes
+      var rx0 = w * 0.50, rw = w * 0.46;
       ctx.fillStyle = c.fg;
-      ctx.font = "600 13.5px " + c.fontUi;
-      ctx.fillText("Equipartition (Q = " + st.Q.toFixed(4) + " = 2/3):", rx0, 34);
+      ctx.font = "600 13px " + c.fontUi;
+      ctx.fillText("Equipartition (Q = " + st.Q.toFixed(4) + " = 2/3):", rx0, 26);
 
-      var barW = rw * 0.44;
+      var barW = rw * 0.36;
       ctx.fillStyle = c.ok;
-      ctx.fillRect(rx0, 48, barW, 20);
+      ctx.fillRect(rx0, 38, barW, 14);
       ctx.fillStyle = c.acc;
-      ctx.fillRect(rx0, 74, barW, 20);
+      ctx.fillRect(rx0, 56, barW, 14);
       ctx.fillStyle = c.fg;
       ctx.font = "13px " + c.fontUi;
-      ctx.fillText("stay 3d² = " + data.staying_weight.toFixed(1), rx0 + barW + 8, 63);
-      ctx.fillText("move 6|c|² = " + data.moving_weight.toFixed(1), rx0 + barW + 8, 89);
+      ctx.fillText("stay 3d² = " + data.staying_weight.toFixed(1), rx0 + barW + 8, 50);
+      ctx.fillText("move 6|c|² = " + data.moving_weight.toFixed(1), rx0 + barW + 8, 68);
 
-      // Computed vs PDG lepton masses (log/sqrt bar display)
+      var rMuE = mode === "leptons" ? data.lepton_ratios.mu_over_e : st.mu_over_e;
+      var rTauMu = mode === "leptons" ? data.lepton_ratios.tau_over_mu : st.tau_over_mu;
+      var mMuE = data.measured_ratios.mu_over_e;
+      var mTauMu = data.measured_ratios.tau_over_mu;
+      var devMuE = (rMuE / mMuE) - 1;
+      var devTauMu = (rTauMu / mTauMu) - 1;
+
       ctx.fillStyle = c.fg;
-      ctx.font = "600 13.5px " + c.fontUi;
-      ctx.fillText("Three modes √m_k vs PDG (MeV):", rx0, 134);
+      ctx.font = "600 13px " + c.fontUi;
+      ctx.fillText(
+        atLeptons ? "Lepton mass ratios vs PDG:" : "Other phases ratios vs PDG:",
+        rx0,
+        98
+      );
+      ctx.font = "13px " + c.fontMono;
+      ctx.fillStyle = atLeptons ? c.ok : c.fg;
+      ctx.fillText(
+        "m_μ/m_e: " + rMuE.toFixed(3) + " vs " + mMuE.toFixed(3) + " (" + fmtPct(devMuE) + ")",
+        rx0,
+        120
+      );
+      ctx.fillText(
+        "m_τ/m_μ: " + rTauMu.toFixed(3) + " vs " + mTauMu.toFixed(3) + " (" + fmtPct(devTauMu) + ")",
+        rx0,
+        142
+      );
 
-      var maxSqrt = 45;
+      ctx.fillStyle = c.fg;
+      ctx.font = "600 13px " + c.fontUi;
+      ctx.fillText("Three modes √m_k vs PDG (MeV):", rx0, 178);
+
       data.lepton_names.forEach(function (nm, k) {
-        var yy = 152 + k * 76;
+        var yy = 192 + k * 70;
         var comp = st.masses_MeV[k];
         var pdg = data.measured_masses_MeV[k];
-        var cw = Math.max(4, Math.min(rw - 20, (Math.abs(st.roots[k]) / 2.6) * (rw - 20)));
-        ctx.fillStyle = c.acc;
-        ctx.fillRect(rx0, yy, cw, 18);
+        var cw = Math.max(4, Math.min(rw - 16, (Math.abs(st.roots[k]) / 2.6) * (rw - 16)));
+        ctx.fillStyle = atLeptons ? c.ok : c.acc;
+        ctx.fillRect(rx0, yy, cw, 15);
         ctx.fillStyle = c.fg;
         ctx.font = "13px " + c.fontMono;
-        ctx.fillText(nm + " model: " + comp.toFixed(2) + " MeV", rx0, yy + 35);
+        ctx.fillText(nm + " model: " + comp.toFixed(2) + " MeV", rx0, yy + 32);
         ctx.fillStyle = c.muted;
-        ctx.fillText("PDG: " + pdg.toFixed(2) + " MeV (share 1/3, 1/3, 1/3)", rx0, yy + 54);
+        ctx.fillText("PDG: " + pdg.toFixed(2) + " MeV", rx0, yy + 50);
       });
-      void maxSqrt;
 
       readout.innerHTML =
-        "<div class='hd-kv'><span>Phase δ</span><strong>" + st.delta.toFixed(5) + (st.is_lepton ? " (leptons 2/9)" : "") + "</strong></div>" +
-        "<div class='hd-kv'><span>Koide Q</span><strong>" + st.Q.toFixed(6) + " (2/3)</strong></div>" +
-        "<div class='hd-kv'><span>Staying / moving</span><strong>" + data.staying_weight.toFixed(2) + " / " + data.moving_weight.toFixed(2) + "</strong></div>" +
-        "<div class='hd-kv'><span>Heaviest mode</span><strong>v_" + data.heaviest_mode + " (1/3 on each family)</strong></div>";
+        "<div class='hd-kv'><span>Mode / Phase δ</span><strong>" +
+        (atLeptons ? "Leptons: δ = αω = " + escapeHtml(data.phase_exact) + " (" + st.delta.toFixed(5) + ")" : "Other phases: δ = " + st.delta.toFixed(5) + " (illustrative)") +
+        "</strong></div>" +
+        "<div class='hd-kv'><span>m_μ / m_e (ours vs PDG)</span><strong>" + rMuE.toFixed(3) + " vs " + mMuE.toFixed(3) + " (" + fmtPct(devMuE) + ")</strong></div>" +
+        "<div class='hd-kv'><span>m_τ / m_μ (ours vs PDG)</span><strong>" + rTauMu.toFixed(3) + " vs " + mTauMu.toFixed(3) + " (" + fmtPct(devTauMu) + ")</strong></div>" +
+        "<div class='hd-kv'><span>Koide Q / Test</span><strong>" + st.Q.toFixed(6) + " (2/3) · <code>" + escapeHtml(data.test_citation) + "</code></strong></div>";
     }
 
-    slider.addEventListener("input", function () { isPaused = true; playBtn.textContent = "Play"; stepIdx = parseInt(slider.value, 10); draw(); });
-    stepBtn.addEventListener("click", function () { isPaused = true; playBtn.textContent = "Play"; stepIdx = (stepIdx + 1) % data.delta_steps.length; slider.value = String(stepIdx); draw(); });
-    playBtn.addEventListener("click", function () { isPaused = !isPaused; playBtn.textContent = isPaused ? "Play" : "Pause"; });
-    currentStepFn = function (k) { isPaused = true; playBtn.textContent = "Play"; stepIdx = (data.lepton_step_index + k * 6) % data.delta_steps.length; slider.value = String(stepIdx); draw(); };
+    lepBtn.addEventListener("click", function () {
+      mode = "leptons";
+      isPaused = true;
+      playBtn.textContent = "Play";
+      stepIdx = data.lepton_step_index;
+      slider.value = String(stepIdx);
+      draw();
+    });
+    otherBtn.addEventListener("click", function () {
+      mode = "other";
+      draw();
+    });
+    slider.addEventListener("input", function () {
+      mode = "other";
+      isPaused = true;
+      playBtn.textContent = "Play";
+      stepIdx = parseInt(slider.value, 10);
+      draw();
+    });
+    stepBtn.addEventListener("click", function () {
+      mode = "other";
+      isPaused = true;
+      playBtn.textContent = "Play";
+      stepIdx = (stepIdx + 1) % data.delta_steps.length;
+      slider.value = String(stepIdx);
+      draw();
+    });
+    playBtn.addEventListener("click", function () {
+      mode = "other";
+      isPaused = !isPaused;
+      playBtn.textContent = isPaused ? "Play" : "Pause";
+      draw();
+    });
+    currentStepFn = function (k) {
+      isPaused = true;
+      playBtn.textContent = "Play";
+      if (k === 0) {
+        mode = "leptons";
+        stepIdx = data.lepton_step_index;
+      } else {
+        mode = "other";
+        stepIdx = (data.lepton_step_index + k * 6) % data.delta_steps.length;
+      }
+      slider.value = String(stepIdx);
+      draw();
+    };
 
     draw();
     typesetMath(stageEl);
     activeTimer = setInterval(function () {
-      if (!isPaused) {
+      if (!isPaused && mode === "other") {
         stepIdx = (stepIdx + 1) % data.delta_steps.length;
         slider.value = String(stepIdx);
         draw();

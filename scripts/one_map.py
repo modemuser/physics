@@ -15,7 +15,7 @@ At each step a record sits in the structure that existed then (the eras):
      stay in the archived old layout under their own line (their `section` is an index only, never a move).
 State codes are those of scripts/spine_map.py (code(), codes()); the layout rule is registry.placed()'s, applied to each commit's layout.
 Four zoom levels, a slider over days, a sidebar on click; one-map.html#CRY-531 opens a record."""
-import subprocess, json, os, sys, datetime, collections, gzip, base64, time, re
+import subprocess, json, os, sys, datetime, collections, gzip, base64, time, re, html
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(root, 'scripts'))
 import registry as R, spine_index as S, spine_map as SM
@@ -372,6 +372,7 @@ def main():
     # the site's one menu on top (tools/site_common.py); the record panel opens below it
     sys.path.insert(0, os.path.join(root, 'tools')); import site_common
     tpl = tpl.replace('<h1>The one map</h1>', '<h1>The one map</h1>\n  ' + site_common.section_line('map', 'map', prefix=''), 1)
+    tpl = tpl.replace('/*TITLE*/', html.escape(site_common.SITE_TITLE), 1)
     page = site_common.insert_site_nav(tpl, active='map', prefix='', extra_css='aside{top:var(--sn-h)}.row1 .subnav{margin:0;font-size:12px;white-space:nowrap}')
     open(out, 'w', encoding='utf-8').write(page.replace('/*DATA*/', b64))
     # ---- checks ----

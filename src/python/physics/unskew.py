@@ -198,7 +198,6 @@ class _Unread(Exception):
 
 TRANSCENDENTAL_AT = int(F.NUMBERS["pi"][0][1:])
 FRACTION_AT = S.first_fraction()
-GOLDEN = (1 + sp.sqrt(5)) / 2
 MEASURED_WORDS = ("measured", "CODATA", "PDG", "per cent", "NIST", "IAEA", "Planck 2018")
 
 
@@ -325,7 +324,7 @@ class _Parser:
         if x == r"\pi":
             return alphabet.half_turn_exact()          # pi, the half turn
         if x in (r"\varphi", r"\phi"):
-            return GOLDEN
+            return alphabet.phi_exact()
         if x == r"\ln":
             return sp.log(self.atom())
         if x == r"\log":
@@ -389,7 +388,7 @@ def _kind(v: sp.Expr) -> tuple[str, int | None, str]:
     v = sp.expand(sp.radsimp(v))
     if v.has(sp.cos) or v.has(sp.sin):
         raise _Unread("a cosine that does not reduce")
-    if v.has(*alphabet.turn_atoms()) or v.has(sp.log) or v.has(sp.exp) or v.has(sp.E):
+    if v.has(*alphabet.turn_atoms()) or v.has(sp.log) or v.has(sp.exp) or v.has(alphabet.e_exact()):
         return "transcendental", TRANSCENDENTAL_AT, ""
     if v.is_Integer:
         return "whole", 0 if v in (0, 1) else 1, ""
@@ -498,13 +497,17 @@ def _lcm(xs) -> int:
     return out
 
 
-_BORN_VALUES = {"1/2": sp.Rational(1, 2), "phi": GOLDEN, "sqrt5": sp.sqrt(5), "sqrt2": sp.sqrt(2),
-                "sqrt3": sp.sqrt(3), "sqrt6": sp.sqrt(6), "sqrt15": sp.sqrt(15)}
+def _born_values() -> dict[str, sp.Expr]:
+    """the named numbers of first_numbers.NUMBERS that a storey builds (sqrt5 = 2 phi - 1)"""
+    return {"1/2": sp.Rational(1, 2), "phi": alphabet.phi_exact(), "sqrt5": 2 * alphabet.phi_exact() - 1,
+            "sqrt2": sp.sqrt(2), "sqrt3": sp.sqrt(3), "sqrt6": sp.sqrt(6), "sqrt15": sp.sqrt(15)}
 
 
-@alphabet.turn_cache(maxsize=None)
+@lru_cache(maxsize=None)
 def own_numbers(n: int) -> frozenset[float]:
-    """the numbers the package computes for E_n itself (absolute values, rounded to 12 places)"""
+    """the numbers the package computes for E_n itself (absolute values, rounded to 12 places); its clocks' numbers
+    zeta_d^k + zeta_d^-k and their halves (2 cos and cos of k/d of the turn through the modem) exact from the clocks
+    (first_numbers.clock_cosine), with no turn read"""
     vals: set = {0, 1}
     if n:
         det, inert = S.det_exact(n), S.inertia(n)
@@ -515,17 +518,16 @@ def own_numbers(n: int) -> frozenset[float]:
             h = S.coxeter_order(n)
             vals |= {S.group_order(n), h, n * h // 2, F.largest_eigenvalue(n)}
         clocks = [d for d in S.clocks(n) if d > 1]
-        turn = alphabet.turn_exact()
         if clocks:
             L = _lcm(clocks)
             vals.add(L)
             for d in clocks:
                 for k in range(1, d):
                     if gcd(k, d) == 1:
-                        vals |= {k * L // d, sp.cos(turn * k / d), 2 * sp.cos(turn * k / d)}
+                        vals |= {k * L // d, F.clock_cosine(k, d) / 2, F.clock_cosine(k, d)}
         vals |= {sp.sqrt(q) for q in S.real_quadratics(n)}
         vals |= {sp.sqrt(q) for q in range(2, 400) if _squarefree(q) == q and first_storey(q) == n}
-        vals |= {v for k, v in _BORN_VALUES.items() if F.NUMBERS[k][0] == f"E{n}"}
+        vals |= {v for k, v in _born_values().items() if F.NUMBERS[k][0] == f"E{n}"}
         if n == FRACTION_AT:
             vals.add(sp.Rational(1, 2))
     return frozenset(round(abs(float(sp.N(v, 30))), 12) for v in vals)

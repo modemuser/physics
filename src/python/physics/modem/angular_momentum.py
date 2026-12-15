@@ -334,7 +334,7 @@ def screen_spin_weights() -> dict:
             wv = np.asarray(tick.tick_matrix(), dtype=float) @ vn
             cos = float(np.real(np.vdot(vn, np.asarray(CARTAN) @ wv) / np.vdot(vn, np.asarray(CARTAN) @ vn)))
             k = int(round(math.acos(max(-1.0, min(1.0, cos))) * DALETH / full_turn))
-            out[_CLOCK_NAMES[k]] = sp.nsimplify(sp.simplify(lam / (2 * 2 * BETH)), [sp.sqrt(5)])
+            out[_CLOCK_NAMES[k]] = sp.nsimplify(sp.simplify(lam / (2 * 2 * BETH)), [2 * alphabet.phi_exact() - 1])
     return out
 
 

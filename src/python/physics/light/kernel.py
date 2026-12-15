@@ -147,6 +147,7 @@ def light_charges_audit() -> dict[str, Any]:
 
 def free_walk_kernel_audit(L: int = 64) -> dict[str, Any]:
     """Compare zero-frequency diffusive walk sum, unitary walk |(1 - U)^-1|^2, and on_the_net.kernel_table."""
+    I = alphabet.i()  # the chronon's i
     full_turn = alphabet.turn()
     q = full_turn * np.fft.fftfreq(L)
     G0 = on_the_net.watson_g0()                          # Gamma(1/4)^4/(4 pi^3), pi the half turn
@@ -215,7 +216,7 @@ def free_walk_kernel_audit(L: int = 64) -> dict[str, Any]:
         lam_q = 1.0 - c_omega
         omega_q = math.acos(max(-1.0, min(1.0, c_omega)))
         # Pick the eigenvalue matching e^{+i omega_q}
-        ev_omega = min(evs, key=lambda z: abs(z - np.exp(1j * omega_q)))
+        ev_omega = min(evs, key=lambda z: abs(z - np.exp(I * omega_q)))
         born_green = float(abs(1.0 / (1.0 - ev_omega)) ** 2)
         target_k = 1.0 / (2.0 * lam_q)
         max_omega_err = max(max_omega_err, abs(born_green - target_k))

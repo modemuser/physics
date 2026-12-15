@@ -24,8 +24,8 @@ IRRATIONAL_NAMES = ("pi", "phi", "e", "sqrt2", "sqrt3")
 
 
 def irrationals() -> tuple[tuple[str, float], ...]:
-    """the alphabet's irrationals (name, value), pi the half turn read once"""
-    return tuple(zip(IRRATIONAL_NAMES, (alphabet.half_turn(), (1 + math.sqrt(5)) / 2, math.e, math.sqrt(2), math.sqrt(3))))
+    """the alphabet's irrationals (name, value), pi the half turn read once, phi and e the alphabet's"""
+    return tuple(zip(IRRATIONAL_NAMES, (alphabet.half_turn(), alphabet.phi(), alphabet.e(), math.sqrt(2), math.sqrt(3))))
 MAX_POWER = 5
 
 

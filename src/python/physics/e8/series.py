@@ -50,12 +50,25 @@ def coxeter_element(n: int) -> FloatArray:
 
 
 def spectral(n: int) -> tuple[float, float]:
-    """(largest |eigenvalue|, smallest nonzero angle / 2pi of the unit-circle eigenvalues) of the Coxeter element."""
-    full_turn = alphabet.turn()
+    """(largest |eigenvalue|, smallest nonzero angle of the unit-circle eigenvalues as a fraction of the turn) of the
+    Coxeter element. The smallest angle is the eigenvalue with the largest real part. When one of the storey's clocks
+    returns it (z^d = 1, d in clocks(n)) its angle is 1/d, a fraction of the day's kind and no turn is read: the
+    integer polynomial holds every conjugate of z, so z is the clock's first root. Above E9 a Salem conjugate on the
+    circle can lie nearer to 1 than any clock's root; its angle is a real number (_continuum_angle)."""
     ev = np.linalg.eigvals(coxeter_element(n))
     rho = float(max(abs(ev)))
-    angs = [abs(np.angle(z)) / full_turn for z in ev if abs(abs(z) - 1) < 1e-6 and abs(np.angle(z)) > 1e-6]
-    return rho, (min(angs) if angs else 0.0)
+    unit = [z for z in ev if abs(abs(z) - 1) < 1e-6 and abs(z - 1) > 1e-6]
+    if not unit:
+        return rho, 0.0
+    z = max(unit, key=lambda w: w.real)
+    d = next((d for d in sorted(clocks(n)) if d > 1 and abs(z ** d - 1) < 1e-9), None)
+    return rho, (float(Fraction(1, d)) if d else _continuum_angle(z))
+
+
+def _continuum_angle(z: complex) -> float:
+    """The angle of a unit-circle eigenvalue that no clock returns (a Salem conjugate, from E10), as a fraction of the
+    turn: a real number, read through the turn (the storeys' allowlist, tests/test_turn.py)."""
+    return float(abs(np.angle(z)) / alphabet.turn())
 
 
 def triangle_number(n: int) -> Fraction | None:

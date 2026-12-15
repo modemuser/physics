@@ -17,11 +17,13 @@ from __future__ import annotations
 
 import sympy as sp
 
+from physics import alphabet
+
 MACHINE: dict[str, tuple[sp.Expr, str]] = {
-    "phi": (sp.GoldenRatio, "the families' golden split; the screen's golden radii (modem.screen.PHI)"),
+    "phi": (alphabet.phi_exact(), "the families' golden split; the screen's golden radii (modem.screen.PHI)"),
     "sqrt2": (sp.sqrt(2), "CHSH 2 sqrt2; the constants' index 2 over the units (links)"),
     "sqrt3": (sp.sqrt(3), "a body on a link at sqrt3/2; omega_L = sqrt3 omega"),
-    "sqrt5": (sp.sqrt(5), "Q(sqrt5) values written in sqrt5"),
+    "sqrt5": (2 * alphabet.phi_exact() - 1, "Q(sqrt5) values written in sqrt5 = 2 phi - 1"),
     "sqrt6": (sp.sqrt(6), "the four at rest, m = 24 sqrt6"),
     "tanh 5/243": (sp.sqrt(15) / 27, "a matter root's rapidity, tanh^2 = 5/243 (CRY-1744)"),
     "tanh 5/147": (sp.sqrt(15) / 21, "tanh^2 = 5/147 (CRY-1744)"),

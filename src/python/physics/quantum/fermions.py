@@ -18,6 +18,8 @@ import numpy as np
 import scipy.sparse as sp
 from numpy.typing import NDArray
 
+from physics import alphabet
+
 BORROWED_LAWS: tuple[str, ...] = ("law_pauli_antisymmetry",)
 
 UP, DOWN = 0, 1
@@ -46,8 +48,9 @@ def hat_t(k: int) -> NDArray[np.int64]:
 
 def place_modes() -> tuple[NDArray[np.complex128], NDArray[np.complex128]]:
     """The sixteen's two fermion modes (CRY-766): up = (T2 + i T3)/2, down = (T0 T2 + i T1 T3)/2."""
+    I = alphabet.i()  # the chronon's i
     t = [hat_t(k).astype(np.complex128) for k in range(4)]
-    return 0.5 * (t[2] + 1j * t[3]), 0.5 * (t[0] @ t[2] + 1j * t[1] @ t[3])
+    return 0.5 * (t[2] + I * t[3]), 0.5 * (t[0] @ t[2] + I * t[1] @ t[3])
 
 
 def place_parity() -> NDArray[np.complex128]:
@@ -110,14 +113,16 @@ def mode_amplitude(orbitals: Sequence[Sequence[complex]], spins: Sequence[int],
 def place_spin() -> tuple[NDArray[np.complex128], NDArray[np.complex128], NDArray[np.complex128]]:
     """A place's spin, built from its two modes (the reading made code): S+ = up^dagger down, S- = down^dagger up,
     S_z = (n_up - n_down)/2; returns (S_x, S_y, S_z)."""
+    I = alphabet.i()  # the chronon's i
     a, b = place_modes()
     sp_ = a.conj().T @ b
     sm = b.conj().T @ a
-    return (sp_ + sm) / 2, (sp_ - sm) / 2j, (a.conj().T @ a - b.conj().T @ b) / 2
+    return (sp_ + sm) / 2, (sp_ - sm) / (2 * I), (a.conj().T @ a - b.conj().T @ b) / 2
 
 
 def net_spin(n_places: int) -> tuple[sp.csr_matrix, sp.csr_matrix, sp.csr_matrix]:
     """The total spin of a net, sum over places of each place's spin (built from the net's modes)."""
+    I = alphabet.i()  # the chronon's i
     c = net_modes(n_places)
     tot = []
     for comp in range(3):
@@ -126,7 +131,7 @@ def net_spin(n_places: int) -> tuple[sp.csr_matrix, sp.csr_matrix, sp.csr_matrix
             u, d = c[x][UP], c[x][DOWN]
             splus, sminus = u.conj().T @ d, d.conj().T @ u
             nz = u.conj().T @ u - d.conj().T @ d
-            acc = acc + [(splus + sminus) / 2, (splus - sminus) / 2j, nz / 2][comp]
+            acc = acc + [(splus + sminus) / 2, (splus - sminus) / (2 * I), nz / 2][comp]
         tot.append(sp.csr_matrix(acc))
     return tot[0], tot[1], tot[2]
 

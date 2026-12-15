@@ -25,7 +25,7 @@ from typing import Any, Sequence, overload
 import numpy as np
 from numpy.typing import NDArray
 
-from physics import e8
+from physics import alphabet, e8
 from physics.machine import tick
 
 R: NDArray[np.int64] = np.array(e8.ROOTS, dtype=np.int64)
@@ -481,9 +481,10 @@ def _palette() -> NDArray[np.uint8]:
     line = np.minimum(np.arange(240, dtype=np.int16), NEG)
     ids = {v: k for k, v in enumerate(sorted(set(int(x) for x in line.tolist())))}
     pal = np.zeros((240, 3), dtype=np.uint8)
+    golden = alphabet.phi() - 1                 # the hue's golden step, 1/phi
     for a in range(240):
         k = ids[int(line[a])]
-        h = (k * 0.6180339887) % 1.0
+        h = (k * golden) % 1.0
         r_c, g_c, b_c = colorsys.hsv_to_rgb(h, 0.75, 1.0 if a == int(line[a]) else 0.55)
         pal[a] = (int(255 * r_c), int(255 * g_c), int(255 * b_c))
     return pal

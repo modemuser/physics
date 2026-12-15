@@ -217,9 +217,10 @@ def turn_in_clock(m: float, N: Any) -> Any:
 def step(psi: NDArray[np.complex128], theta: NDArray[np.float64]) -> NDArray[np.complex128]:
     """One tick for a stack of walkers: psi (n, 2, L), theta (n, L). C(theta) = cos theta - i sin theta sigma_x, then
     the upper component one link right, the lower one left (periodic: the box is wider than the light cone)."""
+    I = alphabet.i()  # the chronon's i
     c, s = np.cos(theta), np.sin(theta)
-    up = c * psi[:, 0] - 1j * s * psi[:, 1]
-    dn = c * psi[:, 1] - 1j * s * psi[:, 0]
+    up = c * psi[:, 0] - I * s * psi[:, 1]
+    dn = c * psi[:, 1] - I * s * psi[:, 0]
     out = np.empty_like(psi)
     out[:, 0] = np.roll(up, 1, axis=-1)
     out[:, 1] = np.roll(dn, -1, axis=-1)
@@ -347,6 +348,7 @@ def walk_pair(m_a: float, m_b: float, lam: float, places_a: Places, places_b: Pl
               l_box: int, rule: str | None = None, pair_part: str = "once", arrival: str = "at once") -> PairRun:
     """Two walkers, two possibilities for each one's place, each read in the other's clock, for `ticks` ticks on a line of l_box places. rule
     defaults to config turn_inside_each_possibility (INTERPRETATION, QUA-038 old map)."""
+    I = alphabet.i()  # the chronon's i
     full_turn = alphabet.turn()
     half = full_turn / 2                                 # unwrap into (-half turn, half turn]
     rule = rule or config.get("turn_inside_each_possibility")
@@ -377,7 +379,7 @@ def walk_pair(m_a: float, m_b: float, lam: float, places_a: Places, places_b: Pl
         out["la"][t] = sum(sg * law_a[rows[i, j]] for i, j, sg in SIGNS)
         out["lb"][t] = sum(sg * law_b[rows[i, j]] for i, j, sg in SIGNS)
         chi = -(acc["ra"] + acc["rb"]) / 2 if pair_part == "once" else np.zeros(4)
-        c = np.exp(1j * chi) / 2
+        c = np.exp(I * chi) / 2
         g_a, g_b = ga[:4, :4], gb[:4, :4]
         xm = (c[:, None] * c.conj()[None, :]) * g_b.T              # X[n, n'] = c_n conj(c_n') <beta_n'|beta_n>
         norm = np.trace(xm @ g_a).real

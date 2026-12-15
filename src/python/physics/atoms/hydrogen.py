@@ -657,6 +657,7 @@ def carry_down_audit(mva: MinimalAtom) -> dict[str, Any]:
 
 def tick_one_day_roundtrip(mva: MinimalAtom) -> dict[str, Any]:
     """Advance the machine configuration forward one day (30 ticks) and carry it back up [CRY-NEW-22]."""
+    I = alphabet.i()  # the chronon's i
     # 1. Discrete 4-holon core (Machine -> 30 ticks -> BitStream -> Modem -> View)
     core_roots_0 = (mva.electron_root, *mva.proton.quarks)
     W30 = np.linalg.matrix_power(tick.tick_matrix(), tick.DAY)
@@ -681,14 +682,14 @@ def tick_one_day_roundtrip(mva: MinimalAtom) -> dict[str, Any]:
     e2p = float(states["energies_raw"][2])
 
     # Stationary Coulomb evolution: eigenstates pick up phase exp(-i * 30 * E), so |<psi(0)|psi(30)>| == 1
-    ov_coul_1s = abs(complex(np.exp(-1j * 30.0 * e1s)))
-    ov_coul_2p = abs(complex(np.exp(-1j * 30.0 * e2p)))
+    ov_coul_1s = abs(complex(np.exp(-I * 30.0 * e1s)))
+    ov_coul_2p = abs(complex(np.exp(-I * 30.0 * e2p)))
 
     # Free BCC walk (without put-in Coulomb attraction): exact complex unitary propagator in momentum space
     q = alphabet.turn() * np.fft.fftfreq(L)
     cphi_full = np.cos(q)[:, None, None] * np.cos(q)[None, :, None] * np.cos(q)[None, None, :]
     eq_full = np.arccos(np.minimum(np.maximum(math.cos(m_val) * cphi_full, -1.0), 1.0)) - m_val
-    u_free_k = np.exp(-1j * 30.0 * eq_full)
+    u_free_k = np.exp(-I * 30.0 * eq_full)
 
     places = box(L)
     xs, ys, zs = places.xs, places.ys, places.zs

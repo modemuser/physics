@@ -162,7 +162,7 @@ def kernel_at_frequency(k: int, L: int = 144) -> np.ndarray:
     c = np.cos(kk)
     lam = (c[:, None, None] * c[None, :, None] + c[None, :, None] * c[None, None, :]
            + c[None, None, :] * c[:, None, None]) / 3
-    Kc = np.fft.ifftn(1 / (1 - np.exp(1j * full_turn * k / DAY) * lam)).real
+    Kc = np.fft.ifftn(1 / (1 - alphabet.spiral(Fraction(k, DAY)) * lam)).real
     return Kc / Kc[0, 0, 0]
 
 

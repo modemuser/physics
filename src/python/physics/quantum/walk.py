@@ -144,16 +144,16 @@ def mass_shell_residual(k: Sequence[float] | NDArray[np.float64], m: float) -> f
 
 
 # ---- the Weyl step (forward block) -------------------------------------------------------------------
-SIG: list[NDArray[np.complex128]] = [
-    np.array([[0, 1], [1, 0]], dtype=np.complex128),
-    np.array([[0, -1j], [1j, 0]], dtype=np.complex128),
-    np.array([[1, 0], [0, -1]], dtype=np.complex128),
-]
-_SIG = SIG
+def pauli() -> list[NDArray[np.complex128]]:
+    """sigma_x, sigma_y, sigma_z, with the chronon's i (read once per call)."""
+    I = alphabet.i()  # the chronon's i
+    return [np.array([[0, 1], [1, 0]], dtype=np.complex128), np.array([[0, -I], [I, 0]], dtype=np.complex128),
+            np.array([[1, 0], [0, -1]], dtype=np.complex128)]
 
 
 def _exp_sigma(a: int, q: float) -> NDArray[np.complex128]:
-    return math.cos(q / 2) * np.eye(2, dtype=np.complex128) + 1j * math.sin(q / 2) * SIG[a]
+    I = alphabet.i()  # the chronon's i
+    return math.cos(q / 2) * np.eye(2, dtype=np.complex128) + I * math.sin(q / 2) * pauli()[a]
 
 
 def weyl_step(q: Sequence[float] | NDArray[np.float64]) -> NDArray[np.complex128]:
@@ -188,13 +188,15 @@ def weyl_nodes() -> list[tuple[float, float, float]]:
 
 def node_chirality(q: Sequence[float] | NDArray[np.float64], h: float = 1e-5) -> int:
     """Sign of det[m_1 m_2 m_3] where W(q + dq) = 1 + i sum_j (m_j . sigma) dq_j near a node (W = 1 there)."""
+    I = alphabet.i()  # the chronon's i
+    sig = pauli()
     q_arr = np.asarray(q, dtype=np.float64)
     m: list[list[float]] = []
     for j in range(3):
         d = np.zeros(3, dtype=np.float64)
         d[j] = h
-        d_mat = (weyl_step(q_arr + d) - weyl_step(q_arr - d)) / (2 * h) / 1j
-        m.append([float((d_mat @ s)[0, 0].real + (d_mat @ s)[1, 1].real) / 2.0 for s in SIG])
+        d_mat = (weyl_step(q_arr + d) - weyl_step(q_arr - d)) / (2 * h) / I
+        m.append([float((d_mat @ s)[0, 0].real + (d_mat @ s)[1, 1].real) / 2.0 for s in sig])
     return int(np.sign(np.linalg.det(np.array(m, dtype=np.float64))))
 
 

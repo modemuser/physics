@@ -19,6 +19,10 @@ every one reads the accessor. config.py holds the given's own value and is the o
 
 The cascade: under config.override(turn=other) every law that carries a full turn moves with it, as 1/turn or as turn;
 a law that does not keeps a private turn, and the test names it.
+
+Since run 2601 the chronon's i, the base e and the golden phi are one object each (alphabet.i, spiral, e, phi): no i, e
+or phi is spelled in the package outside the alphabet, the day's roots of unity hold -1 and not i, and the machine side
+reads no turn and no e except where STOREY_ALLOWLIST says why.
 """
 from __future__ import annotations
 
@@ -467,6 +471,395 @@ def test_the_cascade_half_quarter_and_eighth_turns_follow_the_one_turn() -> None
     private = [k for k, (_, p) in laws.items() if abs(moved[k] / base[k] / (other / T0) ** p - 1) > 1e-12]
     assert private == [], f"a private turn in: {private}"
     assert A.turn() == T0 and config.get("mass_angle") == math.pi / 4
+
+
+# ---------------------------------------------------------------- the chronon's i, the base e, the golden phi (run 2601)
+#
+# The owner, 15 Dec: "the I is the one thing connecting everything. It's the spiral part of complex time in the
+# chronon, and it carries through the whole structure ... let's do the same what we just did for pi. Let's do it for I
+# and for E as well, I guess. And perhaps phi."
+#
+#     i            the chronon's own unit with square -1 (alphabet.i, i_exact), in the chronon's complex form
+#     spiral(x)    e^(i turn x), x a fraction of the turn: the chronon's spiral; spiral(1/4) = i is Euler's link
+#     e            the base of the modem's continuous power (alphabet.e, e_exact)
+#     phi          forced, not given: 2 cos(turn/10) = phi, phi^2 = phi + 1, a number of the day's field Q(zeta_DAY);
+#                  sqrt5 = 2 phi - 1 (alphabet.phi, phi_exact)
+#
+# The machine (e8, machine, stack, the machine side of particles, and the storey numbers of unskew and machine_sheet)
+# may use whole numbers, fractions, phi, -1 and i; it may not read the turn, pi or e: those enter at the modem.
+
+LIBRARIES = MODULE_NAMES | {"constants", "S"}
+IEP_NOT_SCANNED = {os.path.join(ROOT, "alphabet.py"): "the accessors of i, e and phi",
+                   os.path.join(ROOT, "config.py"): "the given's own value"}
+
+
+def _callee(n: ast.AST) -> str | None:
+    """The bare name a call calls: `sqrt` for math.sqrt(..), np.sqrt(..), sqrt(..)."""
+    if not isinstance(n, ast.Call):
+        return None
+    f = n.func
+    return f.attr if isinstance(f, ast.Attribute) else (f.id if isinstance(f, ast.Name) else None)
+
+
+def _number_value(n: ast.AST):
+    """The value of a numeric literal, with its sign, or None."""
+    sign = 1
+    if isinstance(n, ast.UnaryOp) and isinstance(n.op, ast.USub):
+        n, sign = n.operand, -1
+    if isinstance(n, ast.Constant) and isinstance(n.value, (int, float, complex)) and not isinstance(n.value, bool):
+        return sign * n.value
+    return None
+
+
+def i_spelling(n: ast.AST) -> str | None:
+    """The spelling of an i at this node: an imaginary literal (1j, 2j, 0.1j; 0j is a zero, not an i), complex(a, b)
+    with b not a literal nought, sympy's I, sqrt(-1), cmath.rect (a spiral in polar form)."""
+    if isinstance(n, ast.Constant) and isinstance(n.value, complex) and n.value.imag != 0:
+        return "literal"
+    if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "complex":
+        im = n.args[1] if len(n.args) > 1 else next((k.value for k in n.keywords if k.arg == "imag"), None)
+        if im is not None and _number_value(im) != 0:
+            return "complex(re, im)"
+    if isinstance(n, ast.Attribute) and n.attr in ("I", "ImaginaryUnit") and _chain_root(n.value) in LIBRARIES:
+        return "sympy"
+    if (isinstance(n, ast.ImportFrom) and n.module and n.module.split(".")[0] == "sympy"
+            and any(a.name in ("I", "ImaginaryUnit") for a in n.names)):
+        return "import"
+    if _callee(n) == "sqrt" and n.args and _number_value(n.args[0]) == -1:
+        return "sqrt(-1)"
+    if _callee(n) == "rect" and isinstance(n.func, ast.Attribute) and _chain_root(n.func) == "cmath":
+        return "rect"
+    return None
+
+
+def e_spelling(n: ast.AST) -> str | None:
+    """The spelling of e at this node: math.e and its kin, sympy's E and Exp1, an import of them, exp(1), a typed
+    2.718..."""
+    if isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name):
+        if n.attr == "e" and n.value.id in {"math", "cmath", "np", "numpy", "mpmath", "mp", "torch"}:
+            return "attribute"
+        if n.attr in ("E", "Exp1") and n.value.id in ("sp", "sympy", "S"):
+            return "sympy"
+    if isinstance(n, ast.Attribute) and n.attr == "Exp1" and _chain_root(n.value) in LIBRARIES:
+        return "sympy"
+    if isinstance(n, ast.ImportFrom) and n.module:
+        root = n.module.split(".")[0]
+        if root in ("math", "cmath", "numpy", "mpmath", "torch") and any(a.name == "e" for a in n.names):
+            return "import"
+        if root == "sympy" and any(a.name in ("E", "Exp1") for a in n.names):
+            return "import"
+    if _callee(n) == "exp" and len(n.args) == 1 and _number_value(n.args[0]) == 1:
+        return "exp(1)"
+    if isinstance(n, ast.Constant) and isinstance(n.value, float) and abs(n.value - 2.718281828459045) < 1e-4:
+        return "literal"
+    return None
+
+
+def phi_spelling(n: ast.AST) -> str | None:
+    """The spelling of the golden ratio or sqrt5 at this node: a typed 1.618..., 0.618... or 2.236..., sympy's
+    GoldenRatio, mpmath's phi, scipy's golden, sqrt(5), 5 ** 0.5."""
+    if isinstance(n, ast.Constant) and isinstance(n.value, float) and any(
+            abs(n.value - v) < 1e-6 for v in (1.618033988749895, 0.6180339887498949, 2.23606797749979)):
+        return "literal"
+    if isinstance(n, ast.Attribute) and _chain_root(n.value) in LIBRARIES | {"mpmath", "mp"}:
+        if n.attr == "GoldenRatio" or (n.attr == "phi" and _chain_root(n.value) in ("mpmath", "mp")) \
+                or n.attr in ("golden", "golden_ratio"):
+            return "attribute"
+    if isinstance(n, ast.ImportFrom) and n.module and n.module.split(".")[0] in ("sympy", "mpmath", "scipy") \
+            and any(a.name in ("GoldenRatio", "phi", "golden", "golden_ratio") for a in n.names):
+        return "import"
+    if _callee(n) == "sqrt" and n.args and _number_value(n.args[0]) == 5:
+        return "sqrt(5)"
+    if isinstance(n, ast.BinOp) and isinstance(n.op, ast.Pow) and _number_value(n.left) == 5 \
+            and _number_value(n.right) == 0.5:
+        return "5 ** 0.5"
+    return None
+
+
+SPELLINGS: dict[str, Callable[[ast.AST], str | None]] = {"i": i_spelling, "e": e_spelling, "phi": phi_spelling}
+
+
+def spelled(kind: str) -> list[str]:
+    """'path:line: text' of every i, e or phi spelled in the package outside the tests and the alphabet."""
+    look = SPELLINGS[kind]
+    out = []
+    for d, dns, fs in os.walk(ROOT):
+        dns[:] = [x for x in dns if x not in ("tests", "__pycache__")]
+        for f in sorted(fs):
+            p = os.path.join(d, f)
+            if not f.endswith(".py") or p in IEP_NOT_SCANNED:
+                continue
+            src = open(p).read()
+            lines = src.split("\n")
+            for n in ast.walk(ast.parse(src)):
+                if look(n):
+                    out.append(f"{os.path.relpath(p, ROOT)}:{n.lineno}: {lines[n.lineno - 1].strip()}")
+    return sorted(set(out))
+
+
+def test_the_i_e_and_phi_guards_see_every_spelling() -> None:
+    """The scanners' own check: every spelling is caught; a zero 0j, complex(x, 0.0), a local name, our own objects'
+    attributes, the accessors and an exp of a variable are not."""
+    cases = {
+        "i": (["1j", "2j * x", "0.1j", "-1j * s", "x / 1j", "complex(0, 1)", "complex(a, b)", "complex(0, imag=1)",
+               "sp.I", "sympy.I", "sp.S.ImaginaryUnit", "from sympy import I", "cmath.sqrt(-1)", "np.emath.sqrt(-1)",
+               "sp.sqrt(-1)", "cmath.rect(1.0, x)"],
+              ["0j", "1 + 0j", "complex(x, 0.0)", "complex(x)", "A.i()", "alphabet.spiral(x)", "I", "x.imag",
+               "np.sqrt(-x)", "self.I"]),
+        "e": (["math.e", "np.e", "numpy.e", "cmath.e", "mpmath.e", "sp.E", "sympy.E", "sp.S.Exp1", "from math import e",
+               "from sympy import E", "math.exp(1)", "np.exp(1.0)", "sp.exp(1)", "2.718281828459045", "2.71828"],
+              ["A.e()", "alphabet.e_exact()", "np.exp(x)", "math.exp(-1)", "self.e", "e", "I.e", "2.0"]),
+        "phi": (["1.618033988749895", "0.6180339887", "2.23606797749979", "sp.GoldenRatio", "sp.S.GoldenRatio",
+                 "mpmath.phi", "scipy.constants.golden", "from sympy import GoldenRatio", "math.sqrt(5)",
+                 "np.sqrt(5.0)", "sp.sqrt(5)", "sqrt(5)", "5 ** 0.5", "5.0 ** 0.5"],
+                ["A.phi()", "2 * A.phi_exact() - 1", "math.sqrt(3)", "math.sqrt(5 * x)", "x ** 0.5", "1.6", "phi",
+                 "self.phi", "math.sqrt(5.0 / 3.0)"]),
+    }
+    for kind, (caught, missed) in cases.items():
+        look = SPELLINGS[kind]
+
+        def hits(src: str) -> bool:
+            return any(look(n) for n in ast.walk(ast.parse(src)))
+        assert all(hits(s) for s in caught), (kind, [s for s in caught if not hits(s)])
+        assert not any(hits(s) for s in missed), (kind, [s for s in missed if hits(s)])
+
+
+def test_no_i_e_or_phi_spelled_in_the_package() -> None:
+    """Every i of the package is the chronon's (alphabet.i, spiral, i_exact), every e the modem's base (alphabet.e,
+    e_exact), every phi and sqrt5 the day's golden ratio (alphabet.phi, phi_exact; sqrt5 = 2 phi - 1)."""
+    found = {k: spelled(k) for k in SPELLINGS}
+    assert all(v == [] for v in found.values()), "\n".join(f"{k}: {h}" for k, v in found.items() for h in v)
+
+
+def test_the_chronons_i() -> None:
+    """A chronon is a quaternion: its units 1, e_x, e_y, e_z multiply as Hamilton's (whole numbers), the same table as
+    the walk's quaternion on the four links (quantum.walk, modem.walk_spin). Its i is its first unit with square -1,
+    e_x, read in the chronon's complex form q = (q0 + q1 i) + (q2 + q3 i) j as the complex number q0 + q1 i;
+    i^2 = -1, and the form is multiplicative on the complex slice span(1, e_x)."""
+    import sympy as sp
+    from physics.modem import walk_spin
+    from physics.quantum import walk
+    one, ex, ey, ez = A.CHRONON_UNITS
+    minus = tuple(-c for c in one)
+    assert A.chronon_product(ex, ex) == A.chronon_product(ey, ey) == A.chronon_product(ez, ez) == minus
+    assert A.chronon_product(ex, ey) == ez and A.chronon_product(ey, ex) == tuple(-c for c in ez)
+    for a in A.CHRONON_UNITS:
+        for b in A.CHRONON_UNITS:
+            want = np.array(A.chronon_product(a, b), dtype=float)
+            assert (walk._qmul(np.array(a, float), np.array(b, float)) == want).all()
+            assert (walk_spin._qmul(np.array(a, float), np.array(b, float)) == want).all()
+    i = A.i()
+    assert isinstance(i, complex) and i.real == 0 and i * i == -1 and i ** 4 == 1
+    assert i == complex(*ex[:2])
+
+    def form(q: tuple) -> complex:
+        return complex(q[0], q[1])
+    for p in ((1, 2, 0, 0), (-3, 1, 0, 0), (0, 1, 0, 0)):
+        for q in ((2, -5, 0, 0), (0, 1, 0, 0), (4, 0, 0, 0)):
+            assert form(A.chronon_product(p, q)) == form(p) * form(q)
+    assert A.i_exact() ** 2 == -1 and complex(A.i_exact()) == i
+    assert sp.simplify(A.i_exact() - sp.sqrt(-1)) == 0
+
+
+def test_the_chronons_i_is_e8s() -> None:
+    """E8's roots are the icosians (e8.icosian, from the tick and the hub-less turn): with a root e as the unit, the
+    roots x with x x = -e (the unit's opposite) are the chronon's i's of E8, as many as the day has ticks; each L_x is a
+    whole-number matrix with L_x^2 = -1, and its eigenvalues are the alphabet's +-i, each on half of the eight."""
+    from physics import e8
+    from physics.e8.icosian import Icosians
+    from physics.machine.tick import DAY
+    I8 = Icosians()
+    opposite = tuple(-int(c) for c in I8.e)
+    xs = [r for r in e8.ROOTS if I8.mul(r, r) == opposite]
+    assert len(xs) == DAY
+    i = A.i()
+    for x in xs[:3]:
+        L = I8.left(x)
+        assert (L @ L == -np.eye(8, dtype=np.int64)).all()
+        ev = np.linalg.eigvals(L.astype(float))
+        assert sum(abs(z - i) < 1e-12 for z in ev) == 4 and sum(abs(z + i) < 1e-12 for z in ev) == 4
+
+
+def test_eulers_link_of_the_turn_and_the_chronons_i() -> None:
+    """spiral(x) = e^(i turn x): spiral(1/4) = i (Euler: the quarter turn is the chronon's i), spiral(1/2) = -1,
+    spiral(1) = 1; quarter_turn() is spiral(1/4); the spiral takes arrays; e^(i turn x) with the alphabet's e. Under
+    another turn the spiral follows the turn and the chronon's i does not move."""
+    T, i = A.turn(), A.i()
+    assert abs(A.spiral(Fraction(1, 4)) - i) < 1e-15 and A.quarter_turn() == A.spiral(Fraction(1, 4))
+    assert abs(A.spiral(Fraction(1, 2)) + 1) < 1e-15 and abs(A.spiral(1) - 1) < 1e-15
+    for x in (Fraction(1, 30), 0.3, -2.5):
+        assert abs(A.spiral(x) - A.e() ** (i * T * float(x))) < 1e-14
+        assert abs(A.spiral(x) - cmath.exp(1j * T * float(x))) < 1e-15
+    xs = np.arange(30) / 30
+    assert np.abs(A.spiral(xs) - np.exp(1j * T * xs)).max() < 1e-15
+    with config.override(turn=T * 3 / 2):
+        assert A.i() == i and abs(A.spiral(Fraction(1, 4)) - cmath.exp(1j * T * 3 / 8)) < 1e-15
+    assert abs(A.spiral(Fraction(1, 4)) - i) < 1e-15
+
+
+def test_e_is_the_modems_base() -> None:
+    """e: ln e = 1, exactly e_exact = exp(1); the modem's continuous power reads e, the machine counts no e."""
+    import sympy as sp
+    assert math.log(A.e()) == 1 and A.e() == math.e
+    assert A.e_exact() == sp.exp(1) and sp.log(A.e_exact()) == 1
+
+
+def test_phi_is_forced_by_the_day() -> None:
+    """phi is no given: phi^2 = phi + 1; 2 cos(turn/10) = phi and 2 cos(turn/5) = phi - 1 (the clock of five's
+    eigenvalue, in the day's field Q(zeta_DAY): the conductor 5 of Q(sqrt5) divides DAY); sqrt5 = 2 phi - 1 exactly;
+    the icosians' centre Phi (an integer matrix) has Phi^2 = Phi + 1 and acts as phi on the screen plane."""
+    import sympy as sp
+    from physics.e8 import first_numbers as F
+    from physics.e8.icosian import phi_matrix
+    from physics.machine.tick import DAY
+    p, P = A.phi(), A.phi_exact()
+    assert abs(p * p - p - 1) < 1e-15 and sp.expand(P ** 2 - P - 1) == 0
+    assert abs(2 * math.cos(A.turn() / 10) - p) < 1e-15 and abs(2 * math.cos(A.turn() / 5) - (p - 1)) < 1e-15
+    assert sp.simplify(2 * sp.cos(A.turn_exact() / 10) - P) == 0
+    assert 2 * P - 1 == sp.sqrt(5) and 2 * p - 1 == math.sqrt(5)
+    assert DAY % F.conductor(5) == 0
+    Phi = phi_matrix()
+    assert (Phi @ Phi == Phi + np.eye(8, dtype=np.int64)).all()
+    assert F.clock_cosine(1, 10) == P and F.clock_cosine(1, 5) == P - 1
+
+
+def test_i_is_not_among_the_days_roots() -> None:
+    """The day returns every root, W^DAY = 1, so every power of the tick has its eigenvalues among the DAY-th roots of
+    unity. -1 is one of them (x + 1 divides the tick's polynomial; W^15 negates two roots), i is not: 4 does not divide
+    DAY, gcd(x^DAY - 1, x^2 + 1) = 1, Phi_4 = x^2 + 1 divides no characteristic polynomial of a power of the tick, and
+    the day's field Q(zeta_DAY) holds no square root of -1 (its conductor 4 does not divide DAY). So the i comes from
+    the chronon, not from the day. Among the storeys' clocks it is first built at E5 (D5's clock of eight)."""
+    import sympy as sp
+    from physics.e8 import first_numbers as F
+    from physics.machine import tick
+    x = sp.Symbol("x")
+    DAY = tick.DAY
+    W = sp.Matrix(tick.tick_matrix().tolist())
+    assert sp.gcd(x ** DAY - 1, x ** 2 + 1) == 1 and DAY % 4 != 0
+    P = sp.eye(8)
+    for k in range(DAY):
+        cp = P.charpoly(x).as_expr()
+        assert sp.gcd(cp, x ** 2 + 1) == 1, k
+        P = P * W
+    assert P == sp.eye(8)
+    assert sp.rem(W.charpoly(x).as_expr(), x + 1, x) == 0
+    assert DAY % F.conductor(-1) != 0 and F.first_storey(-1) == 5 and DAY % F.conductor(5) == 0
+
+
+# ---------------------------------------------------------------- the storeys: the machine reads no turn and no e
+
+TURN_READERS = {"turn", "half_turn", "quarter_turn", "turn_exact", "half_turn_exact", "turn_atoms", "turn_cache",
+                "spiral", "e", "e_exact"}
+# The machine side: E8 and its series (math side), the machine, E9's stack, the machine side of particles (the names
+# of the roots; physics.sides), and the two sheets' storey numbers (unskew.own_numbers, machine_sheet).
+MACHINE_EXTRA = ("physics.unskew", "physics.machine_sheet")
+# (module, function) -> why the machine leans on the continuum there. The allowlist is a result.
+STOREY_ALLOWLIST: dict[tuple[str, str], str] = {
+    ("physics.e8.series", "_continuum_angle"):
+        "above E9 the Coxeter element's unit-circle eigenvalues are Salem conjugates that no clock returns: their angle "
+        "is a real number, a fraction of the turn only through the turn",
+    ("physics.particles.goldstones", "lightest_allowed"):
+        "the modem's running of 1/alpha(0), (w/3 pi) ln(mu^2/m^2): a logarithm of masses, kept in particles (machine "
+        "side in physics.sides) though it is the modem's",
+    ("physics.particles.goldstones", "most_allowed_at"):
+        "the same running of 1/alpha(0), read as how many states the room allows",
+    ("physics.unskew", "_Parser.atom"): "reads the written pi of a sheet's formula as the half turn",
+    ("physics.unskew", "_kind"): "a written number is transcendental when it carries the turn's pi or e",
+    ("physics.unskew", "audit"): "caches the audit of the written formulas on the turn (their pi reads the turn)",
+    ("physics.machine_sheet", "value"): "reads the written pi and e of a sheet's formula",
+    ("physics.machine_sheet", "conductor"): "reads a written cosine's argument as a fraction of the turn",
+    ("physics.machine_sheet", "transcendental"): "a written number is transcendental when it carries the turn or e",
+}
+
+
+def _alphabet_names(tree: ast.AST) -> set[str]:
+    """The names a module imports from physics.alphabet that read the turn or e, and the module's aliases of it."""
+    names, aliases = set(), set()
+    for n in ast.walk(tree):
+        if isinstance(n, ast.ImportFrom) and n.module == "physics.alphabet":
+            names |= {a.asname or a.name for a in n.names if a.name in TURN_READERS}
+        if isinstance(n, ast.ImportFrom) and n.module == "physics" and any(a.name == "alphabet" for a in n.names):
+            aliases |= {a.asname or a.name for a in n.names if a.name == "alphabet"}
+        if isinstance(n, ast.Import):
+            aliases |= {a.asname for a in n.names if a.name == "physics.alphabet" and a.asname}
+    return names | {f"{a}.{r}" for a in aliases for r in TURN_READERS}
+
+
+def turn_reads(src: str) -> list[tuple[str, int]]:
+    """(the function, line) of every read of the turn or e in a module's source: alphabet.turn(), a decorator
+    @alphabet.turn_cache, a name imported from the alphabet; at module level the function is '<module>'."""
+    tree = ast.parse(src)
+    names = _alphabet_names(tree)
+    out: list[tuple[str, int]] = []
+
+    def visit(n: ast.AST, where: list[str]) -> None:
+        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            inner = where + [n.name]
+            for d in getattr(n, "decorator_list", []):
+                visit(d, inner)
+            for c in n.body:
+                visit(c, inner)
+            return
+        text = None
+        if isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name):
+            text = f"{n.value.id}.{n.attr}"
+        elif isinstance(n, ast.Name):
+            text = n.id
+        if text in names:
+            out.append((".".join(where) or "<module>", n.lineno))
+        for c in ast.iter_child_nodes(n):
+            visit(c, where)
+    visit(tree, [])
+    return out
+
+
+def machine_modules() -> dict[str, str]:
+    from physics import sides
+    return {m: p for m, p in sides.modules().items()
+            if m.startswith(("physics.e8", "physics.machine", "physics.stack")) or m in MACHINE_EXTRA
+            or (m.startswith("physics.particles") and sides.side(m) == "machine")}
+
+
+def test_the_storey_guard_sees_every_read() -> None:
+    """The scanner's own check: a call of a turn reader, a decorator, an imported name, an alias and a read inside a
+    method are caught, with their function; i, phi and a local turn are not."""
+    src = ("from physics import alphabet\nfrom physics.alphabet import turn as T, phi\nimport physics.alphabet as AB\n"
+           "def f():\n    return alphabet.turn()\n@alphabet.turn_cache(maxsize=1)\ndef g():\n    return T() + phi()\n"
+           "class C:\n    def m(self):\n        return AB.spiral(1) * alphabet.e()\n"
+           "def ok(turn):\n    return alphabet.i() * alphabet.phi() * turn\n")
+    got = sorted(turn_reads(src))
+    assert got == [("C.m", 11), ("C.m", 11), ("f", 5), ("g", 6), ("g", 8)], got
+
+
+def test_the_machine_reads_no_turn_and_no_e() -> None:
+    """No module of the machine side reads the turn, pi or e (they enter at the modem), except where it is listed in
+    STOREY_ALLOWLIST with its reason; no entry is stale."""
+    found: dict[tuple[str, str], list[int]] = {}
+    for m, p in machine_modules().items():
+        for fn, line in turn_reads(open(p).read()):
+            found.setdefault((m, fn), []).append(line)
+    unlisted = sorted(f"{m}.{fn}: lines {ls}" for (m, fn), ls in found.items() if (m, fn) not in STOREY_ALLOWLIST)
+    stale = sorted(f"{m}.{fn}" for (m, fn) in STOREY_ALLOWLIST if (m, fn) not in found)
+    assert unlisted == [] and stale == [], "\n".join(["read the turn:"] + unlisted + ["stale:"] + stale)
+    assert all(r.strip() for r in STOREY_ALLOWLIST.values())
+
+
+def test_the_machines_numbers_do_not_move_with_the_turn() -> None:
+    """Under another turn the machine's numbers stay: the Coxeter plane's radii (e8.lattice, machine.two_ticks), the
+    diagrams' largest eigenvalues 2 cos(turn/2h) (e8.first_numbers), the Coxeter element's smallest angle as a
+    fraction of the day up to E9 (e8.series), the storeys' own numbers with their clock cosines (unskew.own_numbers)."""
+    from physics import unskew
+    from physics.e8 import first_numbers as F, lattice, series as S
+    from physics.machine import two_ticks
+
+    def read() -> list:
+        return ([lattice.coxeter_orbit_radii(), two_ticks.coxeter_radii(two_ticks.fused_in_tick_order())]
+                + [float(F.largest_eigenvalue(n)) for n in range(1, 9)]
+                + [S.spectral(n) for n in range(4, 10)] + [unskew.own_numbers(n) for n in (3, 4, 8)])
+    base = read()
+    with config.override(turn=A.turn() * 3 / 2):
+        moved = read()
+    assert moved == base
 
 
 def main() -> int:

@@ -13,6 +13,8 @@ from typing import Any
 import numpy as np
 from numpy.typing import NDArray
 
+from physics import alphabet
+
 BORROWED_LAWS: tuple[str, ...] = ("law_born_rule",)
 
 J: NDArray[np.float64] = np.array([[0., -1.], [1., 0.]], dtype=np.float64)
@@ -74,8 +76,9 @@ def no_signalling_defect(d: int = 4, seed: int = 0) -> float:
 
 def margolus_levitin_overlap(m: float, t: float) -> float:
     """|<psi, exp(-iHt) psi>| for the equal superposition of the two levels -m and +m: |cos(m t)|."""
-    e0 = np.exp(-1j * (-m) * t)
-    e1 = np.exp(-1j * m * t)
+    I = alphabet.i()  # the chronon's i
+    e0 = np.exp(-I * (-m) * t)
+    e1 = np.exp(-I * m * t)
     return float(abs(0.5 * (e0 + e1)))
 
 

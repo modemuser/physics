@@ -19,11 +19,11 @@ which no fraction u gives.
 """
 from __future__ import annotations
 
+from functools import lru_cache
 from math import gcd
 
 import sympy as sp
 
-from physics import alphabet
 from physics.e8 import series as S
 
 
@@ -88,9 +88,41 @@ def adjacency(n: int) -> sp.Matrix:
     return a
 
 
+@lru_cache(maxsize=None)
+def real_cyclotomic(m: int) -> sp.Poly:
+    """Psi_m(x), the minimal polynomial of zeta_m + 1/zeta_m (= 2 cos(turn/m) through the modem), from the clock's own
+    cyclotomic polynomial: z^(phi(m)/2) Psi_m(z + 1/z) = Phi_m(z), so the resultant of Phi_m(z) and z^2 - x z + 1 is
+    Psi_m(x)^2 (each value twice, from zeta^k and zeta^-k). No turn is read: a clock's numbers are algebraic."""
+    x, z = sp.symbols("x z")
+    if m <= 2:
+        return sp.Poly(x - 2 if m == 1 else x + 2, x)
+    return sp.Poly(sp.resultant(sp.cyclotomic_poly(m, z), z ** 2 - x * z + 1, z), x).sqf_part().monic()
+
+
+@lru_cache(maxsize=None)
+def clock_cosine(k: int, d: int) -> sp.Expr:
+    """zeta_d^k + zeta_d^-k, the clock of d's number at its k-th tick (2 cos(turn k/d) through the modem), exact: a root
+    of Psi_m, m = d/gcd(k, d). Its values fall as k runs from 0 to m/2, so the j-th root from the top is the j-th tick
+    prime to m; radicals up to degree two, sympy's exact root (CRootOf) above. A number of the field Q(zeta_d)."""
+    g = gcd(k, d)
+    m = d // g
+    j = (k // g) % m
+    j = min(j, m - j)
+    p = real_cyclotomic(m)
+    if m <= 2:
+        return -p.nth(0)
+    ticks = [t for t in range(1, (m + 1) // 2) if gcd(t, m) == 1]
+    x = p.gens[0]
+    roots = sp.solve(p.as_expr(), x) if p.degree() <= 2 else p.real_roots()
+    roots = sorted(roots, key=lambda r: -float(r))
+    assert len(roots) == len(ticks), (k, d)
+    return roots[ticks.index(j)]
+
+
 def largest_eigenvalue(n: int) -> sp.Expr:
-    """the largest eigenvalue of E_n's diagram, exact: 2 cos(pi/h) of its largest component (h its Coxeter number);
-    pi/h is the turn over 2h, the half turn of the Coxeter element's angle turn/h"""
+    """the largest eigenvalue of E_n's diagram, exact: zeta_2h + 1/zeta_2h of its largest component (h its Coxeter
+    number), the clock of 2h's first number (2 cos(pi/h) through the modem); found where its irreducible factor is the
+    clock's Psi_2h, with no turn read"""
     x = sp.symbols("x")
     p = sp.Poly(adjacency(n).charpoly(x).as_expr(), x)
     best = None
@@ -99,11 +131,12 @@ def largest_eigenvalue(n: int) -> sp.Expr:
         if best is None or sp.re(r) > sp.re(best[0]):
             best = (r, f)
     r, f = best
-    half = alphabet.half_turn_exact()
     for h in range(2, 61):
-        cand = 2 * sp.cos(half / h)
-        if abs(float(cand) - float(sp.re(r))) < 1e-12 and sp.rem(f, sp.minimal_polynomial(cand, x), x) == 0:
-            return sp.nsimplify(sp.radsimp(sp.cos(half / h).rewrite(sp.sqrt)) * 2) if h in (3, 4, 5, 6, 8, 10, 12) else cand
+        psi = real_cyclotomic(2 * h).as_expr().subs(sp.Symbol("x"), x)
+        if sp.rem(f, psi, x) == 0:
+            cand = clock_cosine(1, 2 * h)
+            assert abs(float(cand) - float(sp.re(r))) < 1e-12, (n, h)
+            return cand
     return sp.re(r)
 
 

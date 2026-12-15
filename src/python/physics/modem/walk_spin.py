@@ -120,7 +120,8 @@ def x16() -> np.ndarray:
 
 
 def _mass(m: float) -> np.ndarray:
-    return math.cos(m) * np.eye(4 * LINKS) - 1j * math.sin(m) * x16()
+    I = alphabet.i()  # the chronon's i
+    return math.cos(m) * np.eye(4 * LINKS) - I * math.sin(m) * x16()
 
 
 def pair_step(q, m: float) -> np.ndarray:
@@ -145,6 +146,7 @@ def momentum_step(psi: np.ndarray, m: float) -> np.ndarray:
 
 def real_step(psi: np.ndarray, m: float) -> tuple[np.ndarray, np.ndarray]:
     """One tick in real space and its link fluxes: flux[a][x] is the net amount through the link x -> x + e_a."""
+    I = alphabet.i()  # the chronon's i
     s16 = np.kron(np.eye(HANDS), S8)
     r16 = np.kron(np.eye(HANDS), REV)
     phi = np.einsum("ij,j...->i...", s16, psi)
@@ -153,8 +155,8 @@ def real_step(psi: np.ndarray, m: float) -> tuple[np.ndarray, np.ndarray]:
     for sl, G, order in GROUPS:
         f = phi[sl]
         for a in order:
-            fp = np.einsum("ij,j...->i...", (np.eye(LINKS) - 1j * G[a]) / 2, f)
-            fm = np.einsum("ij,j...->i...", (np.eye(LINKS) + 1j * G[a]) / 2, f)
+            fp = np.einsum("ij,j...->i...", (np.eye(LINKS) - I * G[a]) / 2, f)
+            fm = np.einsum("ij,j...->i...", (np.eye(LINKS) + I * G[a]) / 2, f)
             flux[a] += (np.abs(fp) ** 2).sum(0) - np.roll((np.abs(fm) ** 2).sum(0), -1, axis=a)
             f = np.roll(fp, 1, axis=1 + a) + np.roll(fm, -1, axis=1 + a)
         out[sl] = f
@@ -164,6 +166,7 @@ def real_step(psi: np.ndarray, m: float) -> tuple[np.ndarray, np.ndarray]:
 def _hand_spin(G) -> tuple[list[np.ndarray], int]:
     """The spin-1/2 generators of one hand at rest (8 x 8), from dV/dk at k = 2q = 0, and the sign that makes
     [J_x, J_y] = i J_z."""
+    I = alphabet.i()  # the chronon's i
     v0 = REV @ S8
     w, vecs = np.linalg.eigh(v0)
     basis = vecs[:, np.isclose(w, 1)]
@@ -171,13 +174,13 @@ def _hand_spin(G) -> tuple[list[np.ndarray], int]:
     gens = []
     for a in range(SPACE):
         dv = -REV @ np.block([[G[a], z], [z, G[a]]]) @ S8 / 2       # dV/dk_a at k = 0
-        g = basis.T @ dv @ basis / 1j
+        g = basis.T @ dv @ basis / I
         gens.append((g + g.conj().T) / 2)
     cas = sum(g @ g for g in gens)
     ew, ev = np.linalg.eigh(cas)
     sub = ev[:, ew > 1 / 2]
     g4 = [sub.conj().T @ g @ sub for g in gens]
-    sign = 1 if np.allclose(g4[0] @ g4[1] - g4[1] @ g4[0], 1j * g4[2]) else -1
+    sign = 1 if np.allclose(g4[0] @ g4[1] - g4[1] @ g4[0], I * g4[2]) else -1
     q4 = basis @ sub
     return [sign * q4 @ g @ q4.conj().T for g in g4], sign
 
@@ -200,7 +203,8 @@ def rest_sector_spin(G) -> tuple[list[np.ndarray], int]:
 
 def _eig_unitary(u: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     """Orthonormal eigenvectors of a unitary (a generic Hermitian combination) and its eigenphases."""
-    h = (u + u.conj().T) / 2 + math.sqrt(2) * (u - u.conj().T) / 2j
+    I = alphabet.i()  # the chronon's i
+    h = (u + u.conj().T) / 2 + math.sqrt(2) * (u - u.conj().T) / (2 * I)
     _, v = np.linalg.eigh(h)
     lam = np.einsum("ia,ij,ja->a", v.conj(), u, v)
     return np.angle(lam), v
@@ -216,16 +220,18 @@ def _omegas(q, m: float) -> tuple[float, float]:
 
 
 def _octet_projector(q, m: float, tol: float = 1e-7) -> np.ndarray:
+    I = alphabet.i()  # the chronon's i
     ph, v = _eig_unitary(pair_step(q, m))
     ow, ot = _omegas(q, m)
-    use = (np.abs(np.exp(1j * ph) - np.exp(-1j * ow)) < tol) | (np.abs(np.exp(1j * ph) - np.exp(-1j * ot)) < tol)
+    use = (np.abs(np.exp(I * ph) - np.exp(-I * ow)) < tol) | (np.abs(np.exp(I * ph) - np.exp(-I * ot)) < tol)
     return v[:, use] @ v[:, use].conj().T
 
 
 def spin_up_at_rest(m: float, split_eps: float = 0.05) -> np.ndarray:
     """A positive-energy spin-up state at rest of the w-type doublet (told from the t-type along a generic direction)."""
+    I = alphabet.i()  # the chronon's i
     ph, v = _eig_unitary(pair_step(np.zeros(SPACE), m))
-    sel = np.abs(np.exp(1j * ph) - np.exp(-1j * m)) < 1e-8
+    sel = np.abs(np.exp(I * ph) - np.exp(-I * m)) < 1e-8
     basis, _ = np.linalg.qr(v[:, sel])
     jz = basis.conj().T @ spin_generators()[2] @ basis
     ev, ef = np.linalg.eigh((jz + jz.conj().T) / 2)
@@ -234,7 +240,7 @@ def spin_up_at_rest(m: float, split_eps: float = 0.05) -> np.ndarray:
     qg = split_eps * direction / np.linalg.norm(direction)
     ph_q, v_q = _eig_unitary(pair_step(qg, m))
     ow, _ = _omegas(qg, m)
-    isw = np.abs(np.exp(1j * ph_q) - np.exp(-1j * ow)) < 1e-9
+    isw = np.abs(np.exp(I * ph_q) - np.exp(-I * ow)) < 1e-9
     pw = v_q[:, isw] @ v_q[:, isw].conj().T
     mx = up.conj().T @ pw @ up
     _, f2 = np.linalg.eigh((mx + mx.conj().T) / 2)
@@ -243,12 +249,13 @@ def spin_up_at_rest(m: float, split_eps: float = 0.05) -> np.ndarray:
 
 def _substeps(q) -> list[tuple[int, np.ndarray, np.ndarray]]:
     """(axis a, alpha_a = -i G_a, O_s) for the twelve sub-steps: O_s maps psi(q) to the group's state before s."""
+    I = alphabet.i()  # the chronon's i
     s16 = np.kron(np.eye(HANDS), S8)
     out = []
     for sl, G, order in GROUPS:
         o = s16[sl, :].astype(complex)
         for a in order:
-            out.append((a, -1j * G[a], o.copy()))
+            out.append((a, -I * G[a], o.copy()))
             o = _f(a, q, G) @ o
     return out
 
@@ -256,6 +263,7 @@ def _substeps(q) -> list[tuple[int, np.ndarray, np.ndarray]]:
 def link_current_moment(m: float, ref: np.ndarray, fd_step: float = 1e-4) -> np.ndarray:
     """M_ba = lim (wide packet) sum_x x_b j_a(x) per tick for psi(q) = f(q) P_+(q) ref / |..|, f a real Gaussian:
     Re[i u^dag V_a d_b u + u^dag K_ba u] at q = 0, V_a = sum_s O_s^dag alpha_a O_s, K_ba = sum_s i O_s^dag alpha_a d_b O_s."""
+    I = alphabet.i()  # the chronon's i
     zero = np.zeros(SPACE)
     base = _substeps(zero)
     h = 1e-6
@@ -269,20 +277,20 @@ def link_current_moment(m: float, ref: np.ndarray, fd_step: float = 1e-4) -> np.
     for i, (a, al, o) in enumerate(base):
         V[a] += o.conj().T @ al @ o
         for b in range(SPACE):
-            K[b, a] += 1j * o.conj().T @ al @ d_o[b][i]
+            K[b, a] += I * o.conj().T @ al @ d_o[b][i]
     u0 = ref / np.linalg.norm(ref)
 
     def u_of(q):
         v = _octet_projector(q, m) @ ref
         v = v / np.linalg.norm(v)
-        return v * np.exp(-1j * np.angle(u0.conj() @ v))
+        return v * np.exp(-I * np.angle(u0.conj() @ v))
 
     du = []
     for b in range(SPACE):
         e = np.zeros(SPACE)
         e[b] = fd_step
         du.append((u_of(e) - u_of(-e)) / (2 * fd_step))
-    return np.array([[float(np.real(1j * u0.conj() @ V[a] @ du[b] + u0.conj() @ K[b, a] @ u0)) for a in range(SPACE)]
+    return np.array([[float(np.real(I * u0.conj() @ V[a] @ du[b] + u0.conj() @ K[b, a] @ u0)) for a in range(SPACE)]
                      for b in range(SPACE)])
 
 

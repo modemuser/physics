@@ -29,6 +29,8 @@ from physics import config
 from physics.e8 import CARTAN, ROOTS, exact_inverse, inner
 from physics.machine.tick import DAY, day_vector, tick_matrix
 
+from physics import alphabet
+
 BORROWED_LAWS: tuple[str, ...] = ("law_landauer_heat",)
 
 
@@ -36,7 +38,7 @@ def _order() -> tuple[int, ...]:
     return tuple(int(x) for x in config.get("reflection_order"))
 
 U2: tuple[int, ...] = (1, 2, 2, 3, 2, 2, 1, 1)
-PHI: float = (1.0 + math.sqrt(5.0)) / 2.0
+PHI: float = alphabet.phi()          # the golden ratio, forced (no setting): 2 cos(turn/10)
 LINKS: tuple[tuple[int, int, int, int], ...] = (
     (1, 0, 0, 0),
     (0, 1, 0, 0),
@@ -331,7 +333,7 @@ def P5_plus() -> np.ndarray:
     assert check_K_squared()
     p5 = np.array([[float(x) for x in r] for r in P5()], dtype=np.float64)
     k5 = np.array([[float(x) for x in r] for r in K_operator()], dtype=np.float64)
-    return 0.5 * (p5 + k5 / math.sqrt(5.0))
+    return 0.5 * (p5 + k5 / (2 * alphabet.phi() - 1))
 
 
 def P5_minus() -> np.ndarray:
@@ -339,7 +341,7 @@ def P5_minus() -> np.ndarray:
     assert check_K_squared()
     p5 = np.array([[float(x) for x in r] for r in P5()], dtype=np.float64)
     k5 = np.array([[float(x) for x in r] for r in K_operator()], dtype=np.float64)
-    return 0.5 * (p5 - k5 / math.sqrt(5.0))
+    return 0.5 * (p5 - k5 / (2 * alphabet.phi() - 1))
 
 
 def P5_planes() -> tuple[np.ndarray, np.ndarray]:
@@ -775,8 +777,8 @@ def _screen_basis_data_for(order: tuple[int, ...]) -> dict[str, Any]:
     W = tick_matrix(order).astype(np.float64)
     p5_np = np.array([[float(x) for x in r] for r in _P5_for(order)], dtype=np.float64)
     k5_np = np.array([[float(x) for x in r] for r in _K_operator_for(order)], dtype=np.float64)
-    P51 = 0.5 * (p5_np + k5_np / math.sqrt(5.0))
-    P52 = 0.5 * (p5_np - k5_np / math.sqrt(5.0))
+    P51 = 0.5 * (p5_np + k5_np / (2 * alphabet.phi() - 1))
+    P52 = 0.5 * (p5_np - k5_np / (2 * alphabet.phi() - 1))
     B_a4 = np.array(_a4_basis_for(order), dtype=np.float64).T   # 8 x 4
     B_st = np.array(_a4_still_basis_for(order), dtype=np.float64).T  # 8 x 4
 
@@ -1276,6 +1278,7 @@ def odd_tick_matrix() -> tuple[tuple[int, ...], ...]:
 
 def odd_eigenvalues_on_parts() -> dict[str, dict[str, Any]]:
     """Exact verification and eigenvalues of D = W - W^-1 on the five W-eigenspaces [CRY-NEW-15]."""
+    I = alphabet.i()  # the chronon's i
     D = _to_frac_mat(odd_tick_matrix())
     C8 = [[Fraction(int(CARTAN[i, j])) for j in range(8)] for i in range(8)]
     assert _mat_mul(_mat_T(D), C8) == [[-x for x in r] for r in _mat_mul(C8, D)]
@@ -1289,13 +1292,13 @@ def odd_eigenvalues_on_parts() -> dict[str, dict[str, Any]]:
     two_D2_p5 = [[2 * x for x in r] for r in _mat_mul(D2, p5)]
     rhs_p5 = [[-5 * p5[i][j] - K[i][j] for j in range(8)] for i in range(8)]
     assert two_D2_p5 == rhs_p5
-    s5 = math.sqrt(5.0)
+    s5 = 2 * alphabet.phi() - 1                     # sqrt5 = 2 phi - 1
     return {
         "b": {"dim": 1, "eigenvalues": (0.0j,)},
         "u2": {"dim": 1, "eigenvalues": (0.0j,)},
-        "V3": {"dim": 2, "eigenvalues": (1j * math.sqrt(3.0), -1j * math.sqrt(3.0))},
-        "V(5,1)": {"dim": 2, "eigenvalues": (1j * math.sqrt((5.0 + s5) / 2.0), -1j * math.sqrt((5.0 + s5) / 2.0))},
-        "V(5,2)": {"dim": 2, "eigenvalues": (1j * math.sqrt((5.0 - s5) / 2.0), -1j * math.sqrt((5.0 - s5) / 2.0))},
+        "V3": {"dim": 2, "eigenvalues": (I * math.sqrt(3.0), -I * math.sqrt(3.0))},
+        "V(5,1)": {"dim": 2, "eigenvalues": (I * math.sqrt((5.0 + s5) / 2.0), -I * math.sqrt((5.0 + s5) / 2.0))},
+        "V(5,2)": {"dim": 2, "eigenvalues": (I * math.sqrt((5.0 - s5) / 2.0), -I * math.sqrt((5.0 - s5) / 2.0))},
     }
 
 

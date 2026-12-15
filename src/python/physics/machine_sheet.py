@@ -273,7 +273,7 @@ def _atom(t: str, i: int) -> tuple[str, int]:
                 b, k = _arg(t, k)
                 return f"(({a})/({b}))", k
             return f"{fn}({a})", k
-    for macro, name in ((r"\pi", "pi"), (r"\varphi", "((1+sqrt(5))/2)")):
+    for macro, name in ((r"\pi", "PI"), (r"\varphi", "PHI")):
         if t.startswith(macro, i):
             return name, i + len(macro)
     if t[i] == "{":
@@ -319,7 +319,8 @@ def value(t: str) -> sp.Expr:
     m = re.fullmatch(r"\\lambda_\{(\d+)\}", t)
     if m:
         return sp.Float(S.stretch_exact(int(m.group(1))), 30)
-    return sp.sympify(_expr(t), locals={"I": sp.I, "E": sp.E})
+    return sp.sympify(_expr(t), locals={"I": alphabet.i_exact(), "E": alphabet.e_exact(), "PI": alphabet.half_turn_exact(),
+                                        "PHI": alphabet.phi_exact()})
 
 
 def key(t: str) -> tuple:
@@ -362,7 +363,7 @@ def conductor(v: sp.Expr) -> int:
     for a in v.atoms(sp.cos):
         d = sp.Rational(a.args[0] / turn).q
         out = out * d // gcd(out, d)
-    if v.has(sp.I):
+    if v.has(alphabet.i_exact()):
         out = out * 4 // gcd(out, 4)
     return out
 
@@ -373,7 +374,7 @@ TRANSCENDENTAL_AT = int(F.NUMBERS["pi"][0][1:])
 def transcendental(v: sp.Expr) -> bool:
     """a turn (pi, the half turn) outside a cosine (a cosine of a rational turn is algebraic), a logarithm or e"""
     bare = v.subs({a: sp.Dummy() for a in v.atoms(sp.cos)})
-    return bare.has(*alphabet.turn_atoms()) or v.has(sp.log) or v.has(sp.E)
+    return bare.has(*alphabet.turn_atoms()) or v.has(sp.log) or v.has(alphabet.e_exact())
 
 
 def birth(t: str) -> int:

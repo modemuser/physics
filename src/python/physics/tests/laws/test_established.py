@@ -482,7 +482,7 @@ Tested: The forward block of the tick is the published Weyl walk: its four eigen
         ph_w = np.array(sorted(float(x) for x in np.angle(np.linalg.eigvals(Wk))), dtype=np.float64)
         assert _allclose(ph_w, [-E, E], atol=1e-9)
     k = np.array([1e-4, -2e-4, 3e-4])
-    sig = walk.SIG
+    sig = walk.pauli()
     assert _allclose(walk.weyl_step(k), np.eye(2) + 0.5j * sum((k[a] * sig[a] for a in range(3)), np.zeros((2, 2), dtype=np.complex128)), atol=1e-7)
 
 

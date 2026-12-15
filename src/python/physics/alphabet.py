@@ -27,6 +27,22 @@ The full turn (15 Dec, run 2596): the 2 pi is one shared object, the full turn, 
                     S^u = sum_j P_j e^(i TURN j u/DAY) (particles.anomalous_moment.continuous_power)
     turn_exact()    the same turn as an exact sympy number, (TURN/pi) pi = 2 pi
 
+The chronon's i, the base e and the golden phi (15 Dec, run 2601): one shared object each.
+
+    i()             the chronon's own i: a chronon is a quaternion (CHRONON_UNITS 1, e_x, e_y, e_z, chronon_product
+                    Hamilton's, in whole numbers); its first unit with square -1, e_x, read in the chronon's complex form
+                    q = (q0 + q1 i) + (q2 + q3 i) j as q0 + q1 i (i_exact() for sympy). The day does not hold it:
+                    W^DAY = 1 puts the tick's eigenvalues among the DAY-th roots of unity, which hold -1 (DAY even) and
+                    not i (4 does not divide DAY); E8 holds it as its icosians, 30 roots x with x x = -1
+    spiral(x)       e^(i TURN x), x a fraction of the turn: the chronon's spiral, the phase of complex time;
+                    quarter_turn() = spiral(1/4) = i is Euler's link between the turn and the chronon's i
+    e()             e, the base of the modem's continuous power (e_exact() for sympy): the machine counts no e
+    phi()           the golden ratio, forced and not given: 2 cos(TURN/10) = phi, phi^2 = phi + 1, a number of the day's
+                    field Q(zeta_DAY); sqrt5 = 2 phi - 1 (phi_exact() for sympy)
+
+The machine (E8, the tick, the stack) uses whole numbers, fractions, phi, -1 and i; the turn, pi and e enter at the
+modem (tests/test_turn.py: the storeys' guard and its allowlist).
+
 Only the full turn is counted: the tick's half day S^15 is not -1 (it negates 2 of the 240 roots), while E8's Coxeter
 element has c^15 = -1 (tests/test_turn.py). Every 2 pi of the package reads turn(), and since run 2598 every pi is a
 fraction of it (pi the half turn, pi/2 the quarter, pi/4 the eighth); tests/test_turn.py guards both.
@@ -40,7 +56,7 @@ import cmath
 import functools
 import math
 from fractions import Fraction
-from typing import Any, Callable
+from typing import Any, Callable, Sequence
 
 ALEPH = 1                 # ℵ, the tick: one step of time
 DALETH = 30 * ALEPH       # ℸ, the day: thirty ticks, the order of the tick on E8
@@ -64,9 +80,85 @@ def half_turn() -> float:
     return turn() / 2
 
 
+# ---- the chronon's i (run 2601)
+
+CHRONON_UNITS: tuple[tuple[int, int, int, int], ...] = ((1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1))
+"""The chronon's quaternion units 1, e_x, e_y, e_z (q = q0 + q1 e_x + q2 e_y + q3 e_z)."""
+
+
+def chronon_product(a: Sequence, b: Sequence) -> tuple:
+    """Hamilton's product of two chronons q = (q0, q1, q2, q3), exact on whole numbers and Fractions:
+    e_x^2 = e_y^2 = e_z^2 = -1, e_x e_y = e_z (the walk's quaternion on the four links, quantum.walk)."""
+    a0, a1, a2, a3 = a
+    b0, b1, b2, b3 = b
+    return (a0 * b0 - a1 * b1 - a2 * b2 - a3 * b3, a0 * b1 + a1 * b0 + a2 * b3 - a3 * b2,
+            a0 * b2 - a1 * b3 + a2 * b0 + a3 * b1, a0 * b3 + a1 * b2 - a2 * b1 + a3 * b0)
+
+
+def _chronon_unit() -> tuple[int, int, int, int]:
+    """The chronon's first unit with square -1 (e_x)."""
+    one = CHRONON_UNITS[0]
+    return next(u for u in CHRONON_UNITS if chronon_product(u, u) == tuple(-c for c in one))
+
+
+@functools.lru_cache(maxsize=1)
+def i() -> complex:
+    """The chronon's own i: its first unit with square -1, e_x, in the chronon's complex form
+    q = (q0 + q1 i) + (q2 + q3 i) j read as q0 + q1 i. i^2 = -1. Nothing sets it (it is no setting): read it once per
+    call of a function, never at import and never inside a loop."""
+    u = _chronon_unit()
+    return complex(u[0], u[1])
+
+
+@functools.lru_cache(maxsize=1)
+def i_exact():
+    """The chronon's i as an exact sympy number (sympy's imaginary unit, the same complex form as i())."""
+    import sympy as sp
+    u = _chronon_unit()
+    return sp.Integer(u[0]) + sp.Integer(u[1]) * sp.I
+
+
+def spiral(x: Any) -> Any:
+    """e^(i TURN x), x a fraction of the turn (a number, a Fraction or a numpy array): the chronon's spiral, the phase
+    of complex time. spiral(1/4) = i, spiral(1/2) = -1, spiral(1) = 1. Reads the turn and the i once per call."""
+    z = i() * turn()
+    if hasattr(x, "shape"):
+        import numpy as np
+        return np.exp(z * x)
+    return cmath.exp(z * x)
+
+
 def quarter_turn() -> complex:
-    """i = e^(i TURN/4): the quarter turn of the shared turn; i^2 = -1 and four quarter turns are the turn."""
-    return cmath.exp(1j * turn() / 4)
+    """e^(i TURN/4) = spiral(1/4): the quarter turn of the shared turn, Euler's link to the chronon's i (equal to i at
+    the given); four quarter turns are the turn."""
+    return spiral(Fraction(1) / 4)                 # one turn over four
+
+
+# ---- the base e and the golden phi (run 2601)
+
+def e() -> float:
+    """e, the base of the modem's continuous power: ln e = 1. Transcendental, so no storey builds it; the machine
+    counts no e (it enters where the projection reads a fraction u as a rapidity, e^(2 phi) = (1 + u)/(1 - u))."""
+    return math.exp(1)
+
+
+def e_exact():
+    """e as an exact sympy number, exp(1)."""
+    import sympy as sp
+    return sp.exp(1)
+
+
+def phi() -> float:
+    """The golden ratio, forced and not given: the root > 1 of x^2 = x + 1, 2 cos(TURN/10) (the clock of five's
+    eigenvalue, a number of the day's field Q(zeta_DAY)). sqrt5 = 2 phi - 1."""
+    return (1 + math.sqrt(5)) / 2
+
+
+@functools.lru_cache(maxsize=1)
+def phi_exact():
+    """The golden ratio as an exact sympy number, (1 + sqrt5)/2; 2 phi_exact() - 1 is sympy's sqrt(5)."""
+    import sympy as sp
+    return (1 + sp.sqrt(5)) / 2
 
 
 def turn_cache(maxsize: int | None = None) -> Callable[[Callable[..., Any]], Callable[..., Any]]:

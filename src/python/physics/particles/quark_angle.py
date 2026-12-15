@@ -89,9 +89,10 @@ def koide_sqrt(A: float, r: float, delta: float) -> tuple[float, float, float]:
 
 def koide_parameters(sqrt_masses) -> tuple[float, float, float]:
     """(A, r, delta) of three (signed) square roots of masses, delta folded into [0, pi/3]"""
+    I = alphabet.i()  # the chronon's i
     full_turn = alphabet.turn()
     s = list(sqrt_masses)
-    F = sum(x * cmath.exp(-1j * full_turn * k / 3) for k, x in enumerate(s))
+    F = sum(x * cmath.exp(-I * full_turn * k / 3) for k, x in enumerate(s))
     A = sum(s) / 3
     r = 2 * abs(F) / (3 * abs(A) * math.sqrt(2))
     third = full_turn / 3

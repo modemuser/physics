@@ -30,7 +30,7 @@ import numpy as np
 import sympy as sp
 from numpy.typing import NDArray
 
-from physics import alphabet, config
+from physics import config
 from physics import particles as P
 from physics.alphabet import DALETH as DAY, GIMEL as HOUR
 from physics.e8 import CARTAN, I8, INDEX, ROOT_ARRAY, ROOTS, Root, act, inner, reflection, word
@@ -340,11 +340,12 @@ def five_clock_polynomials() -> set[tuple[tuple[int, int], ...]]:
 # ---- the rings -------------------------------------------------------------------------------------------------------
 
 def coxeter_radii(c: NDArray[np.int64]) -> list[float]:
-    """The radius of each of c's rings in its Coxeter plane (the eigenvector of e^(i turn/DAY)), over the smallest, in
-    the order of e8.orbits(c)."""
+    """The radius of each of c's rings in its Coxeter plane (the eigenvector of the day's first root zeta_DAY, found
+    with no turn read: e8.lattice.first_root_of_the_day), over the smallest, in the order of e8.orbits(c)."""
     from physics.e8 import orbits
+    from physics.e8.lattice import first_root_of_the_day
     vals, vecs = np.linalg.eig(np.asarray(c, dtype=float))
-    u = vecs[:, int(np.argmin(np.abs(vals - np.exp(1j * alphabet.turn() / DAY))))]
+    u = vecs[:, first_root_of_the_day(vals)]
     G = CARTAN.astype(float)
     rad = [abs(np.conj(u) @ G @ np.array(o[0], dtype=float)) for o in orbits(c)]
     return [r / min(rad) for r in rad]

@@ -119,7 +119,7 @@ def doublet_object_tables(d: int, families: tuple[int, ...] = X.FAMILIES, colour
 
 def _phase(k: int, root) -> complex:
     """e^(2 pi i <a, w_k>/3): <a, w_k> is the k-th simple-root coordinate of a (E8 is simply laced)."""
-    return cmath.exp(1j * alphabet.turn() * root[k] / THIRDS)
+    return alphabet.spiral(root[k] / THIRDS)
 
 
 def character_relative_phases(k: int, families: tuple[int, ...] = X.FAMILIES, colour: int = 0) -> NDArray:
@@ -145,11 +145,12 @@ def hand_keys() -> list[tuple[int, tuple[int, ...]]]:
 def hand_tables(sign: int, families: tuple[int, ...] = X.FAMILIES, colour: int = 0) -> tuple[NDArray, NDArray]:
     """(guess) the partners' tables with the doublet column of family j turned by omega^(sign j) for up and
     omega^(-sign j) for down, omega = e^(2 pi i/3)."""
+    I = alphabet.i()  # the chronon's i
     full_turn = alphabet.turn()
     out = []
     for sector, s in zip(SECTORS, (sign, -sign)):
         M = X.family_matrix(sector, families, colour, partners="all").astype(complex)
-        ph = np.array([cmath.exp(1j * full_turn * s * j / THIRDS) for j in families])
+        ph = np.array([cmath.exp(I * full_turn * s * j / THIRDS) for j in families])
         out.append(M * ph[None, :])
     return out[0], out[1]
 
@@ -171,10 +172,11 @@ def corners(name: str) -> NDArray[np.float64]:
 def _frames(S: tuple[str, ...], delta: float) -> list[NDArray]:
     """A(t) for t = 1 .. DAY in the order of feynman.histories (the line ticks, then may meet; S^DAY = 1, so the last
     frame is the frame of tick 0)."""
+    I = alphabet.i()  # the chronon's i
     out = []
     for t in range(1, DAY + 1):
         A = sum(_terms(n)[t % DAY] for n in S)
-        out.append(cmath.exp(1j * delta * t) * A)
+        out.append(cmath.exp(I * delta * t) * A)
     return out
 
 

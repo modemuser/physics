@@ -31,12 +31,17 @@ import scipy.sparse.linalg as sla
 from physics.nuclei.force.day_product import _T3, _UP
 from physics.nuclei.seesaws import all_slots
 
+from physics import alphabet
+
 BORROWED_LAWS: tuple[str, ...] = ("law_the_thread",)   # eigsh in touching: the lowest state of a Hamiltonian
 
 # ---------------------------------------------------------------- the spin-isospin states and their pair operators
 
 _I2 = np.eye(2)
-_SPIN = (np.array([[0, 1], [1, 0]]) / 2, np.array([[0, -1j], [1j, 0]]) / 2, np.diag([0.5, -0.5]))   # s = sigma / 2
+def _spin() -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """s = sigma / 2, sigma_y with the chronon's i"""
+    I = alphabet.i()  # the chronon's i
+    return np.array([[0, 1], [1, 0]]) / 2, np.array([[0, -I], [I, 0]]) / 2, np.diag([0.5, -0.5])
 _ISOSPIN = ((np.kron(_T3, _I2), np.kron(_T3, _I2), 1.0), (np.kron(_UP, _I2), np.kron(_UP.T, _I2), 0.5),
             (np.kron(_UP.T, _I2), np.kron(_UP, _I2), 0.5))          # t.t' = t3 t3' + (t+ t-' + t- t+')/2
 
@@ -61,6 +66,7 @@ class SpinIsospin:
 
     def __init__(self, A: int, Z: int) -> None:
         self.A, self.Z = A, Z
+        spin = _spin()
         t3_total = sum(on(A, {i: np.kron(_T3, _I2)}) for i in range(A)).diagonal().real
         sector = np.flatnonzero(np.isclose(t3_total, Z - A / 2))
         cut = lambda M: M[sector][:, sector].tocsr()
@@ -68,10 +74,10 @@ class SpinIsospin:
         self.operators = []
         for i, j in self.pairs:
             E = 0.5 * sp.identity(4 ** A, format="csr") + 2 * sum(on(A, {i: np.kron(_I2, s), j: np.kron(_I2, s)})
-                                                                  for s in _SPIN)
+                                                                  for s in spin)
             D = DAY * sum(c * on(A, {i: a, j: b}) for a, b, c in _ISOSPIN) @ E
             self.operators.append((cut(E), cut(D)))
-        S = [cut(sum(on(A, {i: np.kron(_I2, s)}) for i in range(A))) for s in _SPIN]
+        S = [cut(sum(on(A, {i: np.kron(_I2, s)}) for i in range(A))) for s in spin]
         self.spin_squared = sum(s @ s for s in S)
 
     def hamiltonian(self, relations: tuple[int, ...]) -> Any:

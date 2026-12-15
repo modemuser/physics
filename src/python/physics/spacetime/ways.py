@@ -67,10 +67,11 @@ class Screen:
 
 def screen(v: np.ndarray, row: np.ndarray | None = None, phases: np.ndarray | None = None) -> Screen:
     """Group ways by place; amplitudes are the phases of v @ row (or given phases)."""
+    I = alphabet.i()  # the chronon's i
     if phases is None:
         a = v.astype(float) @ row
         phases = a / np.abs(a)
     places, inv, count = np.unique(v[:, 8:], axis=0, return_inverse=True, return_counts=True)
     inv = inv.ravel()
-    total = np.bincount(inv, weights=phases.real, minlength=len(places)) + 1j * np.bincount(inv, weights=phases.imag, minlength=len(places))
+    total = np.bincount(inv, weights=phases.real, minlength=len(places)) + I * np.bincount(inv, weights=phases.imag, minlength=len(places))
     return Screen(places, count, total)

@@ -335,8 +335,8 @@ def cyclo_is_zero(a: Cyclo) -> bool:
 
 
 def cyclo_value(a: Cyclo) -> complex:
-    full_turn = alphabet.turn()
-    return complex(sum(float(x) * np.exp(1j * full_turn * k / ORDER) for k, x in enumerate(a)))
+    w = alphabet.spiral(np.arange(len(a)) / ORDER)                  # e^(i turn k/ORDER), the 60th roots read once
+    return complex(sum(float(x) * w[k] for k, x in enumerate(a)))
 
 
 # -- the turning part -------------------------------------------------------------------------------------------------
@@ -382,10 +382,9 @@ def _tick_powers() -> tuple[NDArray[np.int64], ...]:
 def tick_projectors() -> list[NDArray[np.complex128]]:
     """P_j = (1/DAY) sum_(s < DAY) e^(-i TURN j s/DAY) S^s, j = 0 .. DAY - 1: the lifted tick's spectral projectors
     (S^DAY = 1, counted), S P_j = e^(i TURN j/DAY) P_j, sum_j P_j = 1. TURN = alphabet.turn(), read now."""
-    full_turn = alphabet.turn()
     Sp = np.array(_tick_powers()[:DAY], dtype=float)
     s = np.arange(DAY)
-    phases = np.exp(-1j * full_turn * np.outer(np.arange(DAY), s) / DAY) / DAY
+    phases = alphabet.spiral(-np.outer(np.arange(DAY), s) / DAY) / DAY
     return list(np.tensordot(phases, Sp, axes=([1], [0])))
 
 
@@ -393,9 +392,9 @@ def continuous_power(u: float, nyquist: int = 1) -> NDArray[np.complex128]:
     """S^u = sum_j P_j e^(i TURN j' u/DAY), j' the principal angle of j (the eigenvalue -1 read as +15 or -15 by
     nyquist): the modem reads the tick's power continuously, each tick an angle TURN/DAY. At whole u it is the
     counted power; at u = DAY it is e^(i TURN j') = 1 on every j, the counted day S^DAY = 1."""
-    full_turn = alphabet.turn()
     P = tick_projectors()
-    return sum(P[j] * np.exp(1j * full_turn * _principal(j, nyquist) * u / DAY) for j in range(DAY))
+    w = alphabet.spiral(np.array([_principal(j, nyquist) for j in range(DAY)]) * u / DAY)
+    return sum(P[j] * w[j] for j in range(DAY))
 
 
 def insertion_modem(start: Root, M: NDArray[np.int64], n_ticks: int, k_max: int,

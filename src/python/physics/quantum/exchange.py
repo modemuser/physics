@@ -82,8 +82,9 @@ def _swap_matrix(dim: int) -> ComplexArray:
 
 def _unitary_eigenmodes(mat: FloatArray) -> tuple[FloatArray, ComplexArray]:
     """Diagonalize a real orthogonal matrix via skew/symmetric combo into orthonormal eigenvectors."""
+    I = alphabet.i()  # the chronon's i
     h1 = 0.5 * (mat + mat.T)
-    h2 = 0.5 * (mat - mat.T) / 1j
+    h2 = 0.5 * (mat - mat.T) / I
     _, vecs = np.linalg.eigh(h1 + 0.37 * h2)
     evals = _np_diag(vecs.conj().T @ mat @ vecs)
     angles = np.angle(evals)
@@ -107,6 +108,8 @@ def half_turn_exchange_audit() -> dict[str, Any]:
         "V_L": float(np.max(np.abs(d_8 @ vl_step(q_test) @ d_8.T - vl_step(q_rot)))),
         "W16": float(np.max(np.abs(d_16 @ w16_step(q_test) @ d_16.T - w16_step(q_rot)))),
     }
+
+    I = alphabet.i()  # the chronon's i
 
     def _analyze(name: str, r_op: FloatArray) -> dict[str, Any]:
         dim = r_op.shape[0]
@@ -149,7 +152,7 @@ def half_turn_exchange_audit() -> dict[str, Any]:
                 float(np.max(np.abs(r4 + np.eye(dim)))),
             ),
             "R_eigenphases_over_pi": [round(float(x), 6) for x in ang_pi],
-            "R2_eigenvalues": [complex(round(z.real, 6), round(z.imag, 6)) for z in r2_diag],
+            "R2_eigenvalues": [round(z.real, 6) + I * round(z.imag, 6) for z in r2_diag],
             "same_state_U_half_min": float(min(same_phases)),
             "same_state_U_half_max": float(max(same_phases)),
             "same_state_U_half_max_imag": float(max(same_imag)),
@@ -176,10 +179,11 @@ def half_turn_exchange_audit() -> dict[str, Any]:
 
 def link_matrices_bcc() -> dict[tuple[int, int, int], tuple[ComplexArray, ComplexArray]]:
     """Return {(sx, sy, sz): (H_link, V_link)} such that hop8(q) = sum e^{i q.d} H_link(d)."""
+    I = alphabet.i()  # the chronon's i
     proj: dict[tuple[int, int], ComplexArray] = {}
     for a in range(3):
         for sgn in (-1, 1):
-            proj[(a, sgn)] = 0.5 * (_I4 + 1j * float(sgn) * _L_GENS[a])
+            proj[(a, sgn)] = 0.5 * (_I4 + I * float(sgn) * _L_GENS[a])
 
     z4c = np.zeros((4, 4), dtype=np.complex128)
     revc = _REV.astype(np.complex128)
@@ -198,13 +202,14 @@ def link_matrices_bcc() -> dict[tuple[int, int, int], tuple[ComplexArray, Comple
 
 def real_space_loop_audit() -> dict[str, Any]:
     """Check Fourier reconstruction and closed/semicircle BCC link-product operators; phases in half turns."""
+    I = alphabet.i()  # the chronon's i
     links = link_matrices_bcc()
     half = alphabet.half_turn()
     q_test = np.array([0.31, -0.17, 0.44], dtype=np.float64)
     rec_hop = np.zeros((8, 8), dtype=np.complex128)
     rec_vl = np.zeros((8, 8), dtype=np.complex128)
     for d, (h_d, v_d) in links.items():
-        phase = np.exp(1j * (d[0] * q_test[0] + d[1] * q_test[1] + d[2] * q_test[2]))
+        phase = np.exp(I * (d[0] * q_test[0] + d[1] * q_test[1] + d[2] * q_test[2]))
         rec_hop += phase * h_d
         rec_vl += phase * v_d
     recon_err_hop = float(np.max(np.abs(rec_hop - hop8_step(q_test))))
@@ -267,13 +272,14 @@ def _polar_unitary(mat: ComplexArray) -> ComplexArray:
 
 def momentum_berry_holonomy(r_q: float = 0.2, n_steps: int = 128) -> dict[str, Any]:
     """Compute Wilczek-Zee holonomy of positive-frequency bands around q_y = 0 circle in (q_x, q_z)."""
+    I = alphabet.i()  # the chronon's i
 
     full_turn = alphabet.turn()
     half = full_turn / 2                                 # phases in half turns
 
     def _band_basis(mat: FloatArray, min_ang: float = 1e-4, max_ang: float = half - 1e-4) -> ComplexArray:
         h1 = 0.5 * (mat + mat.T)
-        h2 = 0.5 * (mat - mat.T) / 1j
+        h2 = 0.5 * (mat - mat.T) / I
         _, vecs = np.linalg.eigh(h1 + 0.37 * h2)
         evals = _np_diag(vecs.conj().T @ mat @ vecs)
         ang = np.angle(evals)
@@ -292,12 +298,12 @@ def momentum_berry_holonomy(r_q: float = 0.2, n_steps: int = 128) -> dict[str, A
             elif band_tag == "omega_only":
                 # Isolate the single +-omega branch (cos omega = cos qx cos qy cos qz)
                 h1 = 0.5 * (step + step.T)
-                h2 = 0.5 * (step - step.T) / 1j
+                h2 = 0.5 * (step - step.T) / I
                 _, vecs = np.linalg.eigh(h1 + 0.37 * h2)
                 evals = _np_diag(vecs.conj().T @ step @ vecs)
                 c_om = math.cos(r_q * math.cos(th)) * math.cos(r_q * math.sin(th))
                 om = math.acos(max(-1.0, min(1.0, c_om)))
-                idx = int(_np_argmin(np.abs(evals - np.exp(1j * om))))
+                idx = int(_np_argmin(np.abs(evals - np.exp(I * om))))
                 b = np.asarray(vecs[:, idx : idx + 1], dtype=np.complex128)
             else:
                 raise ValueError(band_tag)

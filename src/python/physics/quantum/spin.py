@@ -187,19 +187,21 @@ def _v_batch(q: FloatArray, gens: tuple[FloatArray, ...], with_s8: bool = True) 
 
 def _u_batch(q: FloatArray, m: float) -> ComplexArray:
     """Evaluate batched 16x16 complex unitary two-chirality step U(q, m)."""
+    I = alphabet.i()  # the chronon's i
     nq = len(q)
     diag16 = np.zeros((nq, 16, 16), dtype=np.float64)
     diag16[:, :8, :8] = _v_batch(q, _L_GENS, with_s8=True)
     diag16[:, 8:, 8:] = _v_batch(q, _R_GENS, with_s8=True)
-    mass_op = math.cos(m) * np.eye(16, dtype=np.complex128) - 1j * math.sin(m) * _X16
+    mass_op = math.cos(m) * np.eye(16, dtype=np.complex128) - I * math.sin(m) * _X16
     return mass_op[None, :, :] @ diag16
 
 
 def _control_u_batch(q: FloatArray, m: float) -> ComplexArray:
     """4-component Dirac control step with full cubic symmetry (no doubler pocket)."""
+    I = alphabet.i()  # the chronon's i
     s0 = np.eye(2, dtype=np.complex128)
     sx = np.array([[0.0, 1.0], [1.0, 0.0]], dtype=np.complex128)
-    sy = np.array([[0.0, -1j], [1j, 0.0]], dtype=np.complex128)
+    sy = np.array([[0.0, -I], [I, 0.0]], dtype=np.complex128)
     sz = np.array([[1.0, 0.0], [0.0, -1.0]], dtype=np.complex128)
     z2 = np.zeros((2, 2), dtype=np.complex128)
     al = [np.block([[s, z2], [z2, -s]]) for s in (sx, sy, sz)]
@@ -221,8 +223,8 @@ def _control_u_batch(q: FloatArray, m: float) -> ComplexArray:
         fallback,
     )
     dirac_dir = sum(n_hat[:, a, None, None] * al[a][None, :, :] for a in range(3))
-    u0 = cphi[:, None, None] * np.eye(4, dtype=np.complex128)[None, :, :] - 1j * sphi[:, None, None] * dirac_dir
-    mass_op = math.cos(m) * np.eye(4, dtype=np.complex128) - 1j * math.sin(m) * be
+    u0 = cphi[:, None, None] * np.eye(4, dtype=np.complex128)[None, :, :] - I * sphi[:, None, None] * dirac_dir
+    mass_op = math.cos(m) * np.eye(4, dtype=np.complex128) - I * math.sin(m) * be
     return mass_op[None, :, :] @ u0
 
 
@@ -244,6 +246,7 @@ def _solve_intertwiner(u1: ComplexArray, u2: ComplexArray, nc: int) -> tuple[flo
 
 def _spin_generators_16() -> tuple[ComplexArray, ...]:
     """Extract the 3 spin-1/2 SU(2) generators on the 16-component walk's pocket at q = 0."""
+    I = alphabet.i()  # the chronon's i
     v0 = np.asarray(walk.tick([0.0, 0.0, 0.0], walk.L), dtype=np.float64)
     w_vals, vecs = np.linalg.eig(v0)
     idx = [i for i in range(8) if abs(w_vals[i] - 1.0) < 1e-8]
@@ -254,13 +257,13 @@ def _spin_generators_16() -> tuple[ComplexArray, ...]:
         eps = [0.0, 0.0, 0.0]
         eps[a] = h
         dv = (np.asarray(walk.tick(eps, walk.L)) - np.asarray(walk.tick([-x for x in eps], walk.L))) / (2.0 * h)
-        g_mat = q_basis.conj().T @ dv @ q_basis / 1j
+        g_mat = q_basis.conj().T @ dv @ q_basis / I
         gens_raw.append(0.5 * (g_mat + g_mat.conj().T))
     cas = gens_raw[0] @ gens_raw[0] + gens_raw[1] @ gens_raw[1] + gens_raw[2] @ gens_raw[2]
     ew, ev = np.linalg.eigh(cas)
     sub = ev[:, ew > 0.5]
     g4 = [sub.conj().T @ g @ sub for g in gens_raw]
-    comm = g4[0] @ g4[1] - g4[1] @ g4[0] - 1j * g4[2]
+    comm = g4[0] @ g4[1] - g4[1] @ g4[0] - I * g4[2]
     sgn = 1.0 if float(np.max(np.abs(comm))) < 1e-5 else -1.0
     q4 = q_basis @ sub
     j_left = [sgn * (q4 @ g @ q4.conj().T) for g in g4]
@@ -287,6 +290,7 @@ _mirror_ctx_cache: _MirrorContext | None = None
 
 
 def _get_mirror_context() -> _MirrorContext:
+    I = alphabet.i()  # the chronon's i
     global _mirror_ctx_cache
     if _mirror_ctx_cache is not None:
         return _mirror_ctx_cache
@@ -314,7 +318,7 @@ def _get_mirror_context() -> _MirrorContext:
 
     u0 = _u_batch(np.zeros((1, 3), dtype=np.float64), 0.5)[0]
     u0h = u0.conj().T
-    _, v0 = np.linalg.eigh(0.5 * (u0 + u0h) + 0.7 * (u0 - u0h) / 2j)
+    _, v0 = np.linalg.eigh(0.5 * (u0 + u0h) + 0.7 * (u0 - u0h) / (2 * I))
     e0 = -np.angle(np.diag(v0.conj().T @ u0 @ v0))
     v0 = v0[:, np.argsort(e0)]
     s5_0 = v0[:, 8:13]
@@ -392,6 +396,7 @@ def _j2_for_odd_modes(
     q_cut: float,
 ) -> list[float]:
     """Reconstruct odd modes onto the full ball briefly to compute <J^2> for 2p_1/2 vs 2p_3/2 labeling."""
+    I = alphabet.i()  # the chronon's i
     full_turn = alphabet.turn()
     no = len(o3)
     k_modes = vecs_o.shape[1]
@@ -448,9 +453,9 @@ def _j2_for_odd_modes(
         norm2 = float(np.vdot(chi_orig, chi_orig).real)
         chi_orig = chi_orig / math.sqrt(max(norm2, 1e-30))
         dc = [_d_dq(chi_orig, ax) for ax in range(3)]
-        lx = -1j * (q_full[:, 1:2] * dc[2] - q_full[:, 2:3] * dc[1])
-        ly = -1j * (q_full[:, 2:3] * dc[0] - q_full[:, 0:1] * dc[2])
-        lz = -1j * (q_full[:, 0:1] * dc[1] - q_full[:, 1:2] * dc[0])
+        lx = -I * (q_full[:, 1:2] * dc[2] - q_full[:, 2:3] * dc[1])
+        ly = -I * (q_full[:, 2:3] * dc[0] - q_full[:, 0:1] * dc[2])
+        lz = -I * (q_full[:, 0:1] * dc[1] - q_full[:, 1:2] * dc[0])
         l_vec = (lx, ly, lz)
         jp = [l_vec[a] + chi_orig @ ctx.j_spin[a].T for a in range(3)]
         jm = [l_vec[a] - chi_orig @ ctx.j_spin[a].T for a in range(3)]
@@ -485,6 +490,7 @@ class _Ball:
 
 def _ball(alpha: float, m: float, L: int, n_max: int, kernel: str) -> _Ball:
     """Bands of the walk on the octant (positive-energy spin-1/2 bands 9..12 in the mirror basis) and the kernel."""
+    I = alphabet.i()  # the chronon's i
     full_turn = alphabet.turn()
     ctx = _get_mirror_context()
     g = (full_turn / 2) * alpha                          # pi alpha, pi the half turn
@@ -508,7 +514,7 @@ def _ball(alpha: float, m: float, L: int, n_max: int, kernel: str) -> _Ball:
     for i in range(0, no, 5000):
         u_blk = _u_batch(q_oct[i : i + 5000], m)
         uh_blk = np.conj(np.swapaxes(u_blk, 1, 2))
-        _, vecs = np.linalg.eigh(0.5 * (u_blk + uh_blk) + 0.7 * (u_blk - uh_blk) / 2j)
+        _, vecs = np.linalg.eigh(0.5 * (u_blk + uh_blk) + 0.7 * (u_blk - uh_blk) / (2 * I))
         energies = -np.angle(np.einsum("mia,mij,mja->ma", vecs.conj(), u_blk, vecs))
         order = np.argsort(energies, axis=1)
         energies = np.take_along_axis(energies, order, 1)
@@ -674,11 +680,12 @@ def _sector(
 
 def _start_vector(ball: _Ball, blocks: list[_Block], dim: int, rng: np.random.Generator) -> ComplexArray:
     """Lanczos start: hydrogen's 1s in momentum space, 1/(1 + q^2 a_B^2)^2, with a little noise."""
+    I = alphabet.i()  # the chronon's i
     v0 = np.zeros(dim, dtype=np.complex128)
     for d, s0, s1, n_d, qs_d, _, _, _, _, _ in blocks:
         q2_d = np.sum(ball.q_oct[qs_d] ** 2, axis=1)
         wt = 1.0 / (1.0 + q2_d * ball.a_b * ball.a_b) ** 2
-        v0[s0:s1] = np.repeat(wt, d) * (1.0 + 0.1j * rng.normal(size=n_d * d))
+        v0[s0:s1] = np.repeat(wt, d) * (1.0 + (0.1 * I) * rng.normal(size=n_d * d))
     return v0
 
 
@@ -874,6 +881,7 @@ def solve_control_fine_structure(
     way: str = "V",
 ) -> dict[str, float]:
     """Solve the 4-component Dirac control (`model_B`) in the same momentum ball and `K_sph` kernel."""
+    I = alphabet.i()  # the chronon's i
     full_turn = alphabet.turn()
     t0 = time.perf_counter()
     g = (full_turn / 2) * alpha                          # pi alpha, pi the half turn
@@ -892,7 +900,7 @@ def solve_control_fine_structure(
 
     u_all = _control_u_batch(q_full, m)
     uh = np.conj(np.swapaxes(u_all, 1, 2))
-    _, vecs = np.linalg.eigh(0.5 * (u_all + uh) + 0.7 * (u_all - uh) / 2j)
+    _, vecs = np.linalg.eigh(0.5 * (u_all + uh) + 0.7 * (u_all - uh) / (2 * I))
     energies = -np.angle(np.einsum("mia,mij,mja->ma", vecs.conj(), u_all, vecs))
     order = np.argsort(energies, axis=1)
     energies = np.take_along_axis(energies, order, 1)
@@ -939,7 +947,7 @@ def solve_control_fine_structure(
 
     q2_f = np.sum(q_full * q_full, axis=1)
     wt = np.repeat(1.0 / (1.0 + q2_f * a_b * a_b) ** 2, 2)
-    v0 = wt * (1.0 + 0.1j * np.random.default_rng(3).normal(size=nq * 2))
+    v0 = wt * (1.0 + (0.1 * I) * np.random.default_rng(3).normal(size=nq * 2))
     op_b = LinearOperator((nq * 2, nq * 2), matvec=_mv, dtype=np.complex128)  # type: ignore[call-arg]
     ev, evec = eigsh(op_b, k=10, which="SA", tol=1e-5, v0=v0)  # type: ignore[arg-type]
     ord_e = np.argsort(ev)
@@ -1078,6 +1086,7 @@ def _eigenphases_pi(mat: ComplexArray) -> list[float]:
 
 def quarter_turn_audit() -> dict[str, Any]:
     """Test C4x, C4y, C4z intertwiners and R^4 across hop8, full V_L, 16x16 W(k, m), and Dirac control."""
+    I = alphabet.i()  # the chronon's i
     rng = np.random.default_rng(1)
     qs = rng.uniform(-1.3, 1.3, (8, 3))
     c4_axes: dict[str, FloatArray] = {
@@ -1127,7 +1136,7 @@ def quarter_turn_audit() -> dict[str, Any]:
     k_rot_y = tuple(float(x) for x in (rot_y @ np.asarray(k_sample, dtype=np.float64)))
     w_real_1 = np.asarray(walk.mass_tick(k_sample, 0.5), dtype=np.float64)
     w_real_2 = np.asarray(walk.mass_tick(k_rot_y, 0.5), dtype=np.float64)
-    s_cplx = np.diag(np.concatenate([np.ones(8, dtype=np.complex128), 1j * np.ones(8, dtype=np.complex128)]))
+    s_cplx = np.diag(np.concatenate([np.ones(8, dtype=np.complex128), I * np.ones(8, dtype=np.complex128)]))
     err_real_equiv = float(
         np.max(np.abs(s_cplx @ w_real_1 @ s_cplx.conj().T - _u_batch(0.5 * np.array([k_sample]), 0.5)[0]))
     )
@@ -1140,7 +1149,7 @@ def quarter_turn_audit() -> dict[str, Any]:
     sz = np.array([[1.0, 0.0], [0.0, -1.0]], dtype=np.complex128)
     j_z = 0.5 * np.block([[sz, np.zeros((2, 2))], [np.zeros((2, 2)), sz]])
     spinor = alphabet.turn() / 8                         # C4z turns by a quarter turn; the spinor by half of it, an eighth
-    r_ctrl_z = math.cos(spinor) * np.eye(4, dtype=np.complex128) - 1j * math.sin(spinor) * (2.0 * j_z)
+    r_ctrl_z = math.cos(spinor) * np.eye(4, dtype=np.complex128) - I * math.sin(spinor) * (2.0 * j_z)
     err_ctrl_z_exact = float(
         np.max(np.abs(r_ctrl_z @ _control_u_batch(qs, 0.5) @ r_ctrl_z.conj().T - _control_u_batch(qs @ c4_axes["C4z"].T, 0.5)))
     )

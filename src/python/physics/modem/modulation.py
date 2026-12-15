@@ -182,6 +182,7 @@ def _plane_projectors(d: int) -> list[NDArray[np.float64]]:
 def lowest_harmonic(d: int, m_max: int = 60) -> int:
     """m_d: the smallest m >= 1 with sum over the 240 roots of e^(i m psi) != 0, psi a root's angle on a plane (line)
     of carrier d; the smallest over the planes of the carrier.  Computed (run 2299)."""
+    I = alphabet.i()  # the chronon's i
     G = CARTAN.astype(float)
     best = m_max
     for P in _plane_projectors(d):
@@ -196,7 +197,7 @@ def lowest_harmonic(d: int, m_max: int = 60) -> int:
                 break
         ang = [np.arctan2(0.0 if e2 is None else float(v @ G @ e2), float(v @ G @ e1)) for v in pieces]
         for m in range(1, m_max + 1):
-            if abs(sum(np.exp(1j * m * a) for a in ang)) > 1e-6:
+            if abs(sum(np.exp(I * m * a) for a in ang)) > 1e-6:
                 best = min(best, m)
                 break
     return best

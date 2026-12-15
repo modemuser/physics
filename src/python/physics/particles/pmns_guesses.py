@@ -45,7 +45,7 @@ from physics.alphabet import alpha_omega_from_u
 from physics.machine import reflect, tick
 from physics.particles import measured
 
-PHI = (1 + math.sqrt(5)) / 2
+PHI = alphabet.phi()          # the golden ratio, forced (no setting): 2 cos(turn/10)
 GOLDEN_POWERS = range(1, len(e8.THETA) + 1)     # n = 1 .. 8, the rank
 RATIO_DECADES = 3                                # the splitting ratio's reference: log-uniform over 10^-3 .. 1
 ROUND_DIGITS = 12                                # two values equal to this many digits are one candidate
@@ -295,7 +295,7 @@ def pdg_matrix(s12: float, s23: float, s13: float, delta: float) -> NDArray[np.c
     """the standard form R_23 U_13(delta) R_12 from sin^2 of the three angles and delta in units of pi, half turns"""
     c = lambda s: math.sqrt(1 - s)
     r = math.sqrt
-    e = cmath.exp(1j * alphabet.half_turn() * delta)
+    e = alphabet.spiral(delta / 2)                                    # delta half turns
     R23 = np.array([[1, 0, 0], [0, c(s23), r(s23)], [0, -r(s23), c(s23)]], dtype=complex)
     U13 = np.array([[c(s13), 0, r(s13) / e], [0, 1, 0], [-r(s13) * e, 0, c(s13)]], dtype=complex)
     R12 = np.array([[c(s12), r(s12), 0], [-r(s12), c(s12), 0], [0, 0, 1]], dtype=complex)
@@ -328,7 +328,7 @@ def rotation(i: int, j: int, theta: float, psi: float) -> NDArray[np.complex128]
     full_turn = alphabet.turn()
     R = np.eye(3, dtype=complex)
     c, s = math.cos(full_turn * theta), math.sin(full_turn * theta)
-    e = cmath.exp(1j * full_turn * psi)
+    e = alphabet.spiral(psi)
     R[i, i] = R[j, j] = c
     R[i, j], R[j, i] = s / e, -s * e
     return R
@@ -340,7 +340,7 @@ def left_matrices() -> dict[str, NDArray[np.complex128]]:
     (cos theta12 = phi/2), and the family cycle's Fourier matrix F3 (the cycle a third of a turn)"""
     a, _w = thirds()
     half = Fraction(1, 2)
-    w3 = cmath.exp(1j * alphabet.turn() * a)
+    w3 = alphabet.spiral(a)
     F3 = np.array([[w3 ** (j * k) for k in range(3)] for j in range(3)], dtype=complex) / math.sqrt(3)
     return {"TBM": pdg_matrix(float(a), float(half), 0.0, 0.0),
             "BM": pdg_matrix(float(half), float(half), 0.0, 0.0),

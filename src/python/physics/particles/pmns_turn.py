@@ -104,7 +104,7 @@ def exchange() -> NDArray[np.float64]:
 
 def fourier_basis() -> NDArray[np.complex128]:
     """columns D f_k, f_k(j) = w^(jk)/sqrt N, w = e^(2 pi i/N): the cycle's eigenvectors, k = 0 the electron"""
-    w = cmath.exp(1j * alphabet.turn() / N)
+    w = alphabet.spiral(Fraction(1, N))
     F = np.array([[w ** (j * k) for k in range(N)] for j in range(N)]) / math.sqrt(N)
     return alignment() @ F
 
@@ -235,9 +235,11 @@ def coxeter_elements() -> tuple[NDArray[np.int64], ...]:
 
 
 def coxeter_plane(c: NDArray[np.int64]) -> NDArray[np.complex128]:
-    """the eigenvector u of c for e^(2 pi i/DAY); a root r projects to z(r) = u^dagger G r, and z(c r) = e^(2 pi i/DAY) z(r)"""
+    """the eigenvector u of c for e^(2 pi i/DAY); a root r projects to z(r) = u^dagger G r, and z(c r) = e^(2 pi i/DAY) z(r).
+    The day's first root is found with no turn read (e8.lattice.first_root_of_the_day)."""
+    from physics.e8.lattice import first_root_of_the_day
     vals, vecs = np.linalg.eig(np.array(c, dtype=float))
-    i = int(np.argmin(np.abs(vals - cmath.exp(1j * alphabet.turn() / DAY))))
+    i = first_root_of_the_day(vals)
     return vecs[:, i]
 
 

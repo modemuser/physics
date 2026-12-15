@@ -10,7 +10,6 @@ Surface counts on the four-link BCC screen compared with Bekenstein-Hawking S = 
 """
 from __future__ import annotations
 
-import cmath
 import math
 from fractions import Fraction
 from typing import Any
@@ -169,10 +168,8 @@ def von_neumann_entropy(rho: NDArray[np.complex128], unit: str = "bit") -> float
 
 def two_body_reduced_entropy(phi: dict[tuple[int, int], Fraction], unit: str = "bit") -> float:
     """Reduced von Neumann entropy of one body's two possibilities from gravity_entangles phase table phi_ij."""
-    table = np.empty((2, 2), dtype=np.complex128)
-    for i in range(2):
-        for j in range(2):
-            table[i, j] = 0.5 * cmath.exp(1j * float(phi[i, j]))
+    phases = np.array([[float(phi[i, j]) for j in range(2)] for i in range(2)])
+    table = 0.5 * alphabet.spiral(phases / turn())             # e^(i phi): phi as a fraction of the turn
     rho_a = reduced_density_matrix(table)
     return von_neumann_entropy(rho_a, unit=unit)
 

@@ -183,6 +183,7 @@ def walk_green_sum(L: int, n_steps: int, symmetric: bool = True) -> NDArray[np.f
     For larger n_steps, evaluates the exact spectral geometric sum of the same series in Fourier space.
     Normalized by (pi / 2), a quarter turn, so the infinite-volume limit behaves as 1 / r far out.
     """
+    I = alphabet.i()  # the chronon's i
     lat = box(L)
     T = alphabet.turn()
     inv_n = 1.0 / float(lat.n)
@@ -209,10 +210,10 @@ def walk_green_sum(L: int, n_steps: int, symmetric: bool = True) -> NDArray[np.f
         lam = np.cos(q)[:, None, None] * np.cos(q)[None, :, None] * np.cos(q)[None, None, :]
         lam_c = lam.astype(np.complex128)
     else:
-        e1 = np.exp(-1j * q[:, None, None]) * np.exp(-1j * q[None, :, None]) * np.exp(-1j * q[None, None, :])
-        e2 = np.exp(-1j * q[:, None, None]) * np.exp(1j * q[None, :, None]) * np.exp(1j * q[None, None, :])
-        e3 = np.exp(1j * q[:, None, None]) * np.exp(-1j * q[None, :, None]) * np.exp(1j * q[None, None, :])
-        e4 = np.exp(1j * q[:, None, None]) * np.exp(1j * q[None, :, None]) * np.exp(-1j * q[None, None, :])
+        e1 = np.exp(-I * q[:, None, None]) * np.exp(-I * q[None, :, None]) * np.exp(-I * q[None, None, :])
+        e2 = np.exp(-I * q[:, None, None]) * np.exp(I * q[None, :, None]) * np.exp(I * q[None, None, :])
+        e3 = np.exp(I * q[:, None, None]) * np.exp(-I * q[None, :, None]) * np.exp(I * q[None, None, :])
+        e4 = np.exp(I * q[:, None, None]) * np.exp(I * q[None, :, None]) * np.exp(-I * q[None, None, :])
         lam_c = 0.25 * (e1 + e2 + e3 + e4)
 
     # Sum_{t=0}^{N-1} lam^t + 0.5 * lam^N on non-zero-mode Fourier components (subtracts 1/N_sites)
@@ -673,7 +674,8 @@ def run_feynman_kac_1s(
 
 def _unitary_step(net: on_the_net.NetHamiltonian, psi: NDArray[np.complex128], dt: float, krylov: int) -> NDArray[np.complex128]:
     """Quarter-turn unitary step U(i dt) = exp(-i dt H) via physics.quantum.thread.step."""
-    return thread.step(net, 1j * dt, psi, krylov=krylov)
+    I = alphabet.i()  # the chronon's i
+    return thread.step(net, I * dt, psi, krylov=krylov)
 
 
 def wick_rotation_check(
@@ -683,6 +685,7 @@ def wick_rotation_check(
     n_steps: int = 400,
 ) -> dict[str, Any]:
     """Step 3: Unitary real-time walk with the same H_FK = (I - P) + V via thread.step (quarter turn)."""
+    I = alphabet.i()  # the chronon's i
     lat = box(L)
     alpha_val = float(config.get("fk_alpha")) if alpha is None else float(alpha)
     pot = coulomb_potential(L, Z=1, alpha=alpha_val)
@@ -726,7 +729,7 @@ def wick_rotation_check(
         st1 = _unitary_step(net, st0, dt, krylov)
         ov1 = complex(np.vdot(st0, st1))
         e_rt = -float(np.angle(ov1)) / dt
-        diff_vec = st1 - np.exp(-1j * e_rt * dt) * st0
+        diff_vec = st1 - np.exp(-I * e_rt * dt) * st0
         eig_res = math.sqrt(float((diff_vec.real * diff_vec.real + diff_vec.imag * diff_vec.imag).sum()))
         state_checks.append(
             {
@@ -1393,7 +1396,7 @@ def stochastic_dmc_helium(
     arr_e = np.asarray(e_samples, dtype=np.float64)
     blocks = cast(list[NDArray[np.float64]], _np_array_split(arr_e, 5))
     e_mean = float(np.mean(arr_e))
-    e_se = float(np.std([float(np.mean(b)) for b in blocks], ddof=1) / math.sqrt(5.0))
+    e_se = float(np.std([float(np.mean(b)) for b in blocks], ddof=1) / math.sqrt(len(blocks)))
 
     # Compare against single-electron E_H and E_He+ on the same box L and alpha
     ev_h, _ = _solve_fk_hamiltonian(L, coulomb_potential(L, Z=1, alpha=alpha)["V"], k=2)

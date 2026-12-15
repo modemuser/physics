@@ -24,10 +24,11 @@ from typing import Sequence
 import numpy as np
 from numpy.typing import NDArray
 
+from physics import alphabet
 from physics.e8 import CARTAN, I8, ROOTS, word
 
 HUBLESS_ORDER: tuple[int, ...] = (2, 3, 5, 1, 6, 7, 8)
-PHI = (1 + 5 ** 0.5) / 2
+PHI = alphabet.phi()          # the golden ratio, forced (no setting): 2 cos(turn/10)
 
 Mat = NDArray[np.int64]
 QMat = list[list[Fraction]]
@@ -280,7 +281,7 @@ class Icosians:
 def galois_halves() -> tuple[NDArray[np.float64], NDArray[np.float64]]:
     """Orthogonal projectors onto Phi's phi and -1/phi eigenspaces (Phi is symmetric in the E8 form)."""
     Phi = phi_matrix().astype(np.float64)
-    s5 = 5 ** 0.5
+    s5 = 2 * alphabet.phi() - 1                     # sqrt5 = 2 phi - 1
     Pp = (Phi + (PHI - 1) * np.eye(8)) / s5
     return Pp, np.eye(8) - Pp
 

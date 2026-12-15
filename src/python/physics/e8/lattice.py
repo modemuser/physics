@@ -10,7 +10,6 @@ from typing import Any
 import numpy as np
 from numpy.typing import NDArray
 
-from physics import alphabet
 from physics.alphabet import DALETH
 from physics.e8 import CARTAN, ROOTS, ROOT_ARRAY, Root, labels_p, word
 
@@ -130,13 +129,23 @@ def coxeter_element() -> NDArray[np.int64]:
     return word(tuple(range(8, 0, -1)))
 
 
+def first_root_of_the_day(w: NDArray[np.complex128]) -> int:
+    """The index of zeta_DAY among eigenvalues w of an element whose clock is the day: of those with w^DAY = 1 and no
+    smaller power one, the one in the upper half plane with the largest real part (the smallest angle). No turn."""
+    def order(z: complex) -> int | None:
+        return next((d for d in range(1, DALETH + 1) if abs(z ** d - 1) < 1e-9), None)
+    up = [idx for idx in range(len(w)) if complex(w[idx]).imag > 0 and order(complex(w[idx])) == DALETH]
+    assert up, "no eigenvalue of order DAY"
+    return max(up, key=lambda idx: complex(w[idx]).real)
+
+
 def coxeter_orbit_radii() -> list[float]:
     """Radii of the eight orbits of the Coxeter element in its first plane, sorted, divided by the smallest.
-    The plane's functional is the left eigenvector of c for exp(2 pi i / 30); |f(r)| is constant along an orbit."""
+    The plane's functional is the left eigenvector of c for the day's first root zeta_30 (c^DAY = 1, and zeta_30 is
+    the eigenvalue of upper half plane with the largest real part: no turn is read); |f(r)| is constant along an orbit."""
     c = coxeter_element()
     w, v = np.linalg.eig(c.T.astype(float))
-    target = np.exp(1j * alphabet.turn() / DALETH)
-    k = min(range(len(w)), key=lambda idx: abs(complex(w[idx]) - target))
+    k = first_root_of_the_day(w)
     u = v[:, k]
     radii: dict[Root, float] = {}
     x_seen: set[Root] = set()

@@ -142,7 +142,7 @@ def test_the_audit_headline_counts() -> None:
     13 at E2, 4 at E1, 7 at E4, 2 each at E5 and E6, 3 at E15 (1/sqrt7, built by no storey), 5 in the holon layer;
     100 with no anchor, 36 of them standing again in the holon's cell of their row."""
     a = U.audit()
-    assert a.counts == {"rows": 44, "columns": 24, "filled": 658, "cannot be": 267, "open": 131,
+    assert a.counts == {"rows": 44, "columns": 24, "filled": 659, "cannot be": 267, "open": 130,
                         "numbers": 528, "out of order": 36, "no anchor": 100, "unread": 3}, a.counts
     by_col: dict[str, int] = {}
     for o in a.out_of_order:

@@ -1,14 +1,13 @@
 """Area, information, c and k_B across the holon, the modem and the views (run 2700)."""
 from __future__ import annotations
 
-import cmath
 import math
 import sys
 from fractions import Fraction
 
 import numpy as np
 
-from physics import config, e8, observer
+from physics import alphabet, config, e8, observer
 from physics.alphabet import DALETH, clock, turn
 from physics.machine import reflect as F, tick
 from physics.modem import momentum as Mm
@@ -166,8 +165,7 @@ def test_information_in_quantum_von_neumann_entropy_of_reduced_state() -> None:
     p_plus = 0.5 * (1.0 + abs(math.cos(delta / 2.0)))
     assert abs(SB.two_body_reduced_entropy(phi_each, unit="bit") - information.binary_entropy(p_plus, "bit")) < 1e-12
 
-    half_turn = turn() / 2.0
-    psi_max = 0.5 * np.array([[1.0, 1.0], [1.0, cmath.exp(1j * half_turn)]], dtype=np.complex128)
+    psi_max = 0.5 * np.array([[1.0, 1.0], [1.0, alphabet.spiral(Fraction(1, 2))]], dtype=np.complex128)
     assert abs(GE.concurrence_of_table(psi_max) - 1.0) < 1e-12
     assert abs(SB.von_neumann_entropy(SB.reduced_density_matrix(psi_max), unit="bit") - 1.0) < 1e-12
 

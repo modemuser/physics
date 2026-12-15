@@ -58,11 +58,12 @@ def ring_shift(root: Root) -> tuple[str, int] | None:
 def day(M: NDArray[np.int64], delta: float = 0.0, carrier: int = 1,
         tick: NDArray[np.int64] | None = None) -> NDArray[np.complex128]:
     """D(delta) = sum_t c_d(t) e^(i delta t) W^-t M W^t on the 240 roots (W the lifted tick unless one is given)."""
+    I = alphabet.i()  # the chronon's i
     Wm = _w(tick)
     A, Ainv = np.eye(len(ROOTS)), np.eye(len(ROOTS))
     out = np.zeros((len(ROOTS), len(ROOTS)), dtype=complex)
     for t in range(DAY):
-        out += ramanujan(carrier, t) * cmath.exp(1j * delta * t) * (Ainv @ M @ A)
+        out += ramanujan(carrier, t) * cmath.exp(I * delta * t) * (Ainv @ M @ A)
         A, Ainv = Wm @ A, Ainv @ Wm.T
     return out
 

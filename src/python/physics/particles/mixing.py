@@ -355,7 +355,7 @@ def wolfenstein(V: NDArray) -> dict[str, float]:
     lam = abs(V[0, 1])
     A = abs(V[1, 2]) / lam ** 2 if lam > ZERO_TOL else math.inf
     den = V[1, 0] * np.conj(V[1, 2])
-    z = -V[0, 0] * np.conj(V[0, 2]) / den if abs(den) > ZERO_TOL else complex(math.nan, math.nan)
+    z = -V[0, 0] * np.conj(V[0, 2]) / den if abs(den) > ZERO_TOL else math.nan * (1 + alphabet.i())
     return {"lambda": float(lam), "A": float(A), "rho_bar": float(z.real), "eta_bar": float(z.imag),
             "J": jarlskog(V)}
 
@@ -413,7 +413,7 @@ def measured_pmns_matrix(ordering: str = "normal") -> NDArray[np.complex128]:
     m = measured.pmns(ordering)
     s12, s23, s13 = (math.sqrt(m[k].value) for k in ("sin2_theta12", "sin2_theta23", "sin2_theta13"))
     c12, c23, c13 = (math.sqrt(1 - x * x) for x in (s12, s23, s13))
-    e = cmath.exp(1j * alphabet.half_turn() * m["delta_cp"].value)     # the PDG gives delta in units of pi, the half turn
+    e = alphabet.spiral(m["delta_cp"].value / 2)     # the PDG gives delta in units of pi, half turns
     return np.array([[c12 * c13, s12 * c13, s13 / e],
                      [-s12 * c23 - c12 * s23 * s13 * e, c12 * c23 - s12 * s23 * s13 * e, s23 * c13],
                      [s12 * s23 - c12 * c23 * s13 * e, -c12 * s23 - s12 * c23 * s13 * e, c23 * c13]])
@@ -458,8 +458,9 @@ def tick_profile(sector: str, families: tuple[int, ...] = tuple(range(1, Ms.RING
 def turn_factor(delta: float) -> complex:
     """The one number the day at the observer's turn delta multiplies every Dirac table by: the mean of e^(i delta t)
     over the ticks that carry the table (the even ticks)."""
+    I = alphabet.i()  # the chronon's i
     n = tick_profile("up")
-    return complex(sum(k * cmath.exp(1j * delta * t) for t, k in enumerate(n)) / sum(n))
+    return complex(sum(k * cmath.exp(I * delta * t) for t, k in enumerate(n)) / sum(n))
 
 
 def ring_orbit_count() -> int:

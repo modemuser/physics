@@ -1,6 +1,6 @@
 {
  "rule": "firm rule 10: bare numbers per module; may only fall (tests/test_numbers.py)",
- "total": 696,
+ "total": 695,
  "modules": {
   "atoms/coulomb_from_the_net.py": 9,
   "atoms/element_views.py": 4,
@@ -10,7 +10,7 @@
   "atoms/field/screened.py": 16,
   "atoms/field/self_consistent.py": 6,
   "atoms/hydrogen.py": 18,
-  "atoms/lamb.py": 10,
+  "atoms/lamb.py": 9,
   "atoms/on_the_net.py": 4,
   "atoms/targets.py": 11,
   "atoms/valence.py": 25,

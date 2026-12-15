@@ -300,6 +300,22 @@ def test_the_lens_gives_nists_hydrogen_levels_to_parts_in_a_million() -> None:
     assert s["within"][1] == s["count"]
 
 
+def test_the_lamb_shift_brings_nists_hydrogen_levels_to_parts_in_ten_billion() -> None:
+    """Run 2703. Beside the lens: the lens with what it leaves out at the next orders (atoms.lamb.level_shift;
+    HYDROGEN_QED_LAWS): the two-body recoil, the Lamb shift of every level at leading order and its next order on the
+    s levels, the proton's size. Against the same 66 rows the rms falls from the ground's Lamb shift (0.27 cm^-1) to
+    2e-5 cm^-1 (0.6 MHz), the median from 2.5e-6 to about 1e-10, and 27 of 66 come within NIST's error (the rows NIST
+    gives to 2e-5 cm^-1 and wider); the target, every row, stays in test_binding."""
+    board = _board()
+    s = board.deviation_summary("NIST", board.HYDROGEN_QED_LAWS, kinds=("H I",))
+    lens = board.deviation_summary("NIST", board.HYDROGEN_LAWS, kinds=("H I",))
+    assert s["count"] == lens["count"] == 66 and s["unit"] == "cm^-1"
+    assert s["rms"] < 3e-5 < 0.2 < lens["rms"], (s, lens)
+    assert s["median"] < 2e-10 and s["largest"] < 1e-9, s
+    rows = [r for r in board.nist_hydrogen_rows(with_lamb=True) if r.sigma is not None]
+    assert sum(abs(r.sigma) <= 1 for r in rows) >= 25
+
+
 def main() -> int:
     return run_module(globals())
 

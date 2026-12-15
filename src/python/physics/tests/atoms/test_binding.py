@@ -409,10 +409,114 @@ def test_the_lamb_shift_beyond_the_lens_at_leading_order() -> None:
     assert abs(lnk0 - 2.98387) < 1e-5
 
 
+def test_bethes_logarithm_of_every_level_from_hydrogens_own_levels() -> None:
+    """Run 2703. Bethe's logarithm of any level (n, l), from hydrogen's own levels (atoms.lamb.bethe_log; the levels
+    below and beside n are taken out of the resolvent and added one by one, the rest by Dalgarno and Lewis's
+    resolvent): ln k0(n, l) = (n^3/2) sum_m |p_nm|^2 (E_m - E_n) ln(|E_m - E_n|/Ry). Against Drake and Swainson
+    (PRA 41, 1243, 1990) to 2e-4."""
+    from physics.atoms import lamb
+    published = {(1, 0): 2.984128556, (2, 0): 2.811769893, (2, 1): -0.030016709, (3, 0): 2.767663612,
+                 (3, 1): -0.038190229, (3, 2): -0.005232148, (4, 0): 2.749811840, (4, 3): -0.001733661}
+    for (n, l), v in published.items():
+        assert abs(lamb.bethe_log(n, l) - v) < 2e-4, (n, l, lamb.bethe_log(n, l), v)
+
+
+def _lamb_cm():
+    from physics import config
+    from physics.atoms import lamb
+    from physics.particles import measured as M
+    alpha = config.get("alpha_em")
+    m_e, m_p = (si.convert(M.mass(i).value, "MeV", "eV") for i in ("S003", "S016"))
+    mu = m_e * m_p / (m_e + m_p)
+    per_cm = si.convert(1, "eV", "cm^-1")
+    return alpha, m_e, mu, per_cm
+
+
+def test_the_lamb_shift_of_every_level_at_leading_order() -> None:
+    """Run 2703. The leading Lamb shift of a level (n, l, j), in units of a = alpha (Z alpha)^4 mu^3/(pi n^3 m^2):
+    s levels a (4/3)[ln (Z alpha)^-2 - ln k0(n, 0) + 5/6 - 1/5]; others a [-(4/3) ln k0(n, l) - 1/(2 kappa (2l + 1))],
+    the electron's anomalous moment turning the spin-orbit term (kappa = l for j = l - 1/2, -(l + 1) for j = l + 1/2).
+    The classic shift 2s - 2p_1/2 comes within one per cent of NIST's (the next orders are not in); 2p_1/2 falls,
+    2p_3/2 rises; s levels fall off as 1/n^3 to the change of ln k0."""
+    from physics.atoms import lamb
+    from physics.atoms import measured as A
+    alpha, m_e, mu, per_cm = _lamb_cm()
+    L = lambda n, l, j: lamb.lamb_shift(n, l, j, 1, alpha, m_e, mu) * per_cm
+    assert abs(L(1, 0, 0.5) / (lamb.lamb_shift_s(1, 1, alpha, m_e, mu) * per_cm) - 1) < 1e-4
+    nist = A.level("H I", "2s", "1/2").x - A.level("H I", "2p", "1/2").x
+    ours = L(2, 0, 0.5) - L(2, 1, 0.5)
+    assert abs(ours / nist - 1) < 0.01, (ours, nist)
+    assert L(2, 1, 0.5) < 0 < L(2, 1, 1.5)
+    for n in range(2, 6):
+        assert abs(L(n, 0, 0.5) * n ** 3 / L(1, 0, 0.5) - 1) < 0.05
+
+
+def test_the_protons_size_lifts_the_s_levels() -> None:
+    """Run 2703. A proton of rms charge radius r_p (CODATA) lifts an s level by (2/3)(Z alpha)^4 mu^3 r_p^2/n^3 (the
+    Coulomb field inside the charge, read at |psi(0)|^2 = (Z alpha mu)^3/(pi n^3)); other levels not at this order.
+    1s: 1.1 MHz, 4.6e-9 eV."""
+    from physics.atoms import lamb
+    alpha, m_e, mu, per_cm = _lamb_cm()
+    s1 = lamb.finite_size(1, 0, 1, alpha, mu)
+    assert 4.5e-9 < s1 < 4.65e-9, s1
+    assert abs(lamb.finite_size(2, 0, 1, alpha, mu) * 8 / s1 - 1) < 1e-12
+    assert lamb.finite_size(2, 1, 1, alpha, mu) == 0
+
+
+def test_the_two_body_recoil_beyond_the_reduced_mass() -> None:
+    """Run 2703. The reduced mass in the lens is not the whole recoil: two bodies of masses m and M bound by Dirac's
+    levels f = sech y carry, at order (Z alpha)^4 m^2/M, E = mu (f - 1) - mu^2 (f - 1)^2/(2(m + M)) (Barker and Glover
+    1955; atoms.lamb.recoil). It deepens 1s by 23.8 MHz, 7.9e-4 cm^-1, and fades as 1/n^4."""
+    from physics.atoms import lamb
+    alpha, m_e, mu, per_cm = _lamb_cm()
+    big = m_e * mu / (m_e - mu)                                              # the proton, from m and mu
+    r1 = lamb.recoil(1, 0.5, alpha, m_e + big, mu) * per_cm
+    assert -8.0e-4 < r1 < -7.9e-4, r1
+    assert abs(lamb.recoil(2, 0.5, alpha, m_e + big, mu) * per_cm * 16 / r1 - 1) < 0.01
+
+
+def test_the_lamb_shifts_next_order_on_the_s_levels() -> None:
+    """Run 2703. The next order of the Lamb shift, alpha (Z alpha)^5 m (mu/m)^3/n^3 times 4(1 + 11/128 - ln2/2) + 5/48
+    (the electron's own light, Karplus, Klein and Schwinger 1951 and Baranger, Bethe and Feynman 1953; the screening
+    pairs, Baranger, Dyson and Salpeter 1952; put in, config lamb_next_order) on s levels only: 57.0 MHz at 1s,
+    1.90e-3 cm^-1, the 0.7 per cent leading order leaves."""
+    from physics.atoms import lamb
+    alpha, m_e, mu, per_cm = _lamb_cm()
+    n1 = lamb.next_order(1, 0, 1, alpha, m_e, mu) * per_cm
+    assert 1.89e-3 < n1 < 1.91e-3, n1
+    assert lamb.next_order(2, 1, 1, alpha, m_e, mu) == 0
+
+
+def _hydrogen_levels_against_nist() -> str:
+    """today's count: the package's hydrogen levels (atoms.lamb.level_shift on the lens) within NIST's error"""
+    try:
+        from physics import scoreboard as board
+        rows = [r for r in board.nist_hydrogen_rows(with_lamb=True) if r.sigma is not None]
+    except (ImportError, AttributeError, TypeError) as e:
+        return f"no corrected levels yet ({e})"
+    worst = max(rows, key=lambda r: abs(r.sigma))
+    within = sum(abs(r.sigma) <= 1 for r in rows)
+    limit = next(r for r in rows if r.key[1] == "Limit")
+    return (f"{within} of {len(rows)} within NIST's error; largest pull {worst.sigma:.3g} ({worst.name}); the ground "
+            f"lies {limit.ours - limit.measured:.2g} cm^-1 off: alpha (Z alpha)^6 with its logarithms, two loops "
+            f"alpha^2 (Z alpha)^4 and the recoil (Z alpha)^5 m^2/M are not in (run 2703)")
+
+
+@expected_failure(_hydrogen_levels_against_nist())
+def test_target_every_hydrogen_level_is_nists_within_its_error() -> None:
+    """Target (NIST ASD, H I): every hydrogen level NIST names by n, l and j, and the ionization limit (66 rows), from
+    the package (the lens, the recoil, the Lamb shift, the proton's size) within NIST's stated uncertainty."""
+    from physics import scoreboard as board
+    rows = [r for r in board.nist_hydrogen_rows(with_lamb=True) if r.sigma is not None]
+    assert len(rows) == 66
+    assert all(abs(r.sigma) <= 1 for r in rows), [(r.name, r.sigma) for r in rows if abs(r.sigma) > 1]
+
+
 # ---------------------------------------------------------------------------------------------------- the targets
 
 def _hydrogen() -> tuple[float, float, float, float]:
-    """(the lens's 1s binding, the leading-order 1s Lamb shift, NIST's ionization energy, its uncertainty) in eV"""
+    """(the lens's 1s binding, what the lens leaves out of 1s (atoms.lamb.level_shift: the recoil, the Lamb shift to
+    its next order, the proton's size), NIST's ionization energy, its uncertainty) in eV"""
     import math
     from physics import config
     from physics.atoms import lamb
@@ -423,20 +527,20 @@ def _hydrogen() -> tuple[float, float, float, float]:
     m_e, m_p = (si.convert(M.mass(i).value, "MeV", "eV") for i in ("S003", "S016"))
     mu = m_e * m_p / (m_e + m_p)
     nist = A.ionization_energies(0)[1][1]
-    return lens.seen_binding(mu, math.atanh(alpha)), lamb.lamb_shift_s(1, 1, alpha, m_e, mu), nist.x, nist.s
+    return lens.seen_binding(mu, math.atanh(alpha)), lamb.level_shift(1, 0, 0.5, 1, alpha, m_e, mu), nist.x, nist.s
 
 
 def _hydrogen_today() -> str:
     B, L, nist, s = _hydrogen()
-    return (f"the lens lies {B - nist:.4e} eV above NIST's {nist} +- {s:.1g} (the Lamb shift); with the leading-order "
-            f"Lamb shift {L:.4e} eV the package lies {B - L - nist:.2e} eV above ({100 * (1 - L / (B - nist)):.2f} per "
-            f"cent of the shift short): the next orders are not in")
+    return (f"the lens lies {B - nist:.4e} eV above NIST's {nist} +- {s:.1g} (the Lamb shift); with the recoil, the "
+            f"Lamb shift to alpha (Z alpha)^5 and the proton's size ({L:.4e} eV) the package lies {B - L - nist:.2e} eV "
+            f"off, {abs(B - L - nist) / s:.0f} of NIST's errors: alpha (Z alpha)^6 and two loops are not in (run 2703)")
 
 
 @expected_failure(_hydrogen_today())
 def test_target_hydrogens_ionization_energy_is_nists() -> None:
-    """Target (NIST ASD): hydrogen's first ionization energy from the package, the lens's 1s binding less the 1s Lamb
-    shift, is NIST's within its uncertainty."""
+    """Target (NIST ASD): hydrogen's first ionization energy from the package, the lens's 1s binding less what the
+    lens leaves out of 1s (atoms.lamb.level_shift), is NIST's within its uncertainty."""
     B, L, nist, s = _hydrogen()
     assert abs(B - L - nist) <= s, (B - L, nist)
 

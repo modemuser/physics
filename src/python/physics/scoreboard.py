@@ -164,6 +164,8 @@ CODATA_INPUTS: dict[str, tuple[str, str]] = {
     "vacuum electric permittivity": ("physics.rotation_sheet:CODATA_READ", "charge's axis in SI"),
     "proton mass": ("physics.rotation_sheet:CODATA_READ", "the proton in Planck units, the mass of alpha_G"),
     "reduced Compton wavelength": ("physics.atoms.coulomb_from_the_net:largest_step_m", "the net's step in metres"),
+    "proton rms charge radius": ("physics.atoms.lamb:finite_size", "the proton's size on hydrogen's s levels "
+                                                                  "(run 2703)"),
     "Fermi coupling constant": ("physics.particles.pdg_views:_w_mass_from_fermi", "G_F sets the W mass's scale"),
     "reduced Planck constant in eV s": ("physics.particles.pdg_views:_proton_lifetime",
                                         "turns the proton's lifetime into years"),
@@ -380,7 +382,28 @@ def _hydrogen_level_cm(n: int, j: float) -> float:
     return _hydrogen_mu_ev() * (_sech_at(n, j) - _sech_at(1, 1 / 2)) * si.convert(1, "eV", "cm^-1")
 
 
+def _hydrogen_shift_cm(n: int, l: int, j: float) -> float:
+    """what the lens leaves out of a hydrogen level, cm^-1: the leading Lamb shift and the proton's size
+    (atoms.lamb.level_shift; alpha put in, the PDG's electron and reduced mass, CODATA's proton radius)"""
+    from physics.atoms import lamb
+    from physics.particles import measured as PM
+    m_e = si.convert(PM.mass("S003").value, "MeV", "eV")
+    return lamb.level_shift(n, l, j, 1, float(config.get("alpha_em")), m_e, _hydrogen_mu_ev()) * si.convert(1, "eV", "cm^-1")
+
+
+def _hydrogen_level_qed_cm(n: int, l: int, j: float) -> float:
+    """a level above the ground, cm^-1: the lens plus what it leaves out, on the level and on the ground"""
+    return _hydrogen_level_cm(n, j) + _hydrogen_shift_cm(n, l, j) - _hydrogen_shift_cm(1, 0, 1 / 2)
+
+
+def _hydrogen_ionization_qed_cm() -> float:
+    """the ionization limit, cm^-1: the lens's ground binding less the ground's Lamb shift and the proton's size"""
+    return _hydrogen_ionization_ev() * si.convert(1, "eV", "cm^-1") - _hydrogen_shift_cm(1, 0, 1 / 2)
+
+
 _LENS = "Dirac's level through the lens; alpha and the Coulomb law put in, the reduced mass from the PDG; no Lamb shift"
+_QED = ("Dirac's level through the lens with the leading Lamb shift of every level (Bethe's logarithm from hydrogen's "
+        "own levels; the form factor's slope and the anomalous moment put in) and the proton's size (CODATA's r_p)")
 _HF = "Hartree-Fock from NIST's ground configuration (configurations averaged, no correlation); Coulomb and alpha put in"
 
 
@@ -411,12 +434,19 @@ def _nist_ionization_rows() -> list[Row]:
     return out
 
 
-@lru_cache(maxsize=1)
 def _nist_hydrogen_rows() -> tuple[Row, ...]:
-    """NIST's levels of hydrogen, H I (cached apart: the lens is fast, the ionization rows' Hartree-Fock is not)"""
+    """NIST's levels of hydrogen, H I, against the lens (the table's rows)"""
+    return nist_hydrogen_rows()
+
+
+@lru_cache(maxsize=2)
+def nist_hydrogen_rows(with_lamb: bool = False) -> tuple[Row, ...]:
+    """NIST's levels of hydrogen, H I (cached apart: the lens is fast, the ionization rows' Hartree-Fock is not);
+    with_lamb: beside the table's rows, the same levels with the Lamb shift and the proton's size (HYDROGEN_QED_LAWS)"""
     import re
     from fractions import Fraction
     from physics.atoms import measured as AM
+    saved = dict(_CALLS)
     out = []
     per_cm = si.convert(1, "eV", "cm^-1")
     for r in AM.nist_levels("H I"):
@@ -427,11 +457,16 @@ def _nist_hydrogen_rows() -> tuple[Row, ...]:
         if c == "1s":
             out.append(_row(*args, inp=("physics.atoms.measured:shell", "the zero the levels are counted from "
                                                                         "(NIST's ground of hydrogen is level 0)")))
+        elif c == "Limit" and with_lamb:
+            out.append(_row(*args, compare=Compare(_hydrogen_ionization_qed_cm, QED_LAW, QED_TEST, _QED)))
         elif c == "Limit":
             cmp = Compare(lambda: _hydrogen_ionization_ev() * per_cm, "physics.modem.lens.seen_binding",
                           "physics.tests.atoms.test_binding::"
                           "test_hydrogen_levels_are_the_electron_through_the_lens_at_bohr_speed", _LENS)
             out.append(_row(*args, compare=cmp))
+        elif named and J and not math.isnan(v.x) and with_lamb:
+            n, l, j = int(named.group(1)), "spdfghik".index(c[-1]), float(Fraction(J))
+            out.append(_row(*args, compare=Compare(partial(_hydrogen_level_qed_cm, n, l, j), QED_LAW, QED_TEST, _QED)))
         elif named and J and not math.isnan(v.x):
             n, j = int(named.group(1)), float(Fraction(J))
             cmp = Compare(partial(_hydrogen_level_cm, n, j), "physics.modem.lens.level_speed",
@@ -441,6 +476,9 @@ def _nist_hydrogen_rows() -> tuple[Row, ...]:
         else:
             out.append(_row(*args, why="the lens gives the levels by n, l and j; NIST's level of the whole shell n "
                                        "is not computed"))
+    if with_lamb:                                    # rows beside the table: the table's calls stay the lens's
+        _CALLS.clear()
+        _CALLS.update(saved)
     return tuple(out)
 
 
@@ -568,7 +606,7 @@ def refresh() -> None:
     """forget the cached board (after config.override, say)"""
     _table.cache_clear()
     _rows.cache_clear()
-    _nist_hydrogen_rows.cache_clear()
+    nist_hydrogen_rows.cache_clear()
     _iaea_chart_rows.cache_clear()
     _CALLS.clear()
 
@@ -593,6 +631,9 @@ def recall(row: Row) -> float:
 
 CHART_LAW = "physics.nuclei.chart.binding"                                   # the cluster chart's rows of the IAEA
 HYDROGEN_LAWS = ("physics.modem.lens.level_speed", "physics.modem.lens.seen_binding")   # Dirac's levels through the lens
+QED_LAW = "physics.atoms.lamb.level_shift"
+QED_TEST = "physics.tests.test_scoreboard::test_the_lamb_shift_brings_nists_hydrogen_levels_to_parts_in_ten_billion"
+HYDROGEN_QED_LAWS = (QED_LAW,)   # beside the lens: the lens with the Lamb shift of every level and the proton's size
 BANDS = (10 ** -2, 10 ** -3)            # the relative deviations a summary counts within: one per cent, one per mille
 
 
@@ -600,6 +641,7 @@ BANDS = (10 ** -2, 10 ** -3)            # the relative deviations a summary coun
 # the table holds (each part is cached and the table's builder takes it), without the slow rest of the data set
 _PARTS: dict[tuple, Callable[[], tuple[Row, ...]]] = {
     ("NIST", HYDROGEN_LAWS, ("H I",)): _nist_hydrogen_rows,
+    ("NIST", HYDROGEN_QED_LAWS, ("H I",)): partial(nist_hydrogen_rows, True),
     ("IAEA", (CHART_LAW,), None): lambda: tuple(_iaea_chart_rows().values())}
 
 

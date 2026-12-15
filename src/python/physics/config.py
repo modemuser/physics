@@ -271,6 +271,44 @@ def _make_defaults() -> dict[str, Setting]:
             used_by=("modem.screening.inverse_alpha_at_zero_read_by_the_modem",),
         ),
         Setting(
+            name="lamb_form_factor_slope",
+            value=Fraction(11, 24),
+            meaning="Put in (run 2467, 2703): the electron meeting its own light, the part of Bethe's bracket beyond the "
+                    "logarithm on an s level: the slope of the electron's charge form factor read with the infrared "
+                    "logarithm split at the bound energies (QED, Bethe 1947 and Kroll-Lamb 1949); 11/24",
+            kind="put in",
+            used_by=("atoms.lamb.lamb_shift", "atoms.lamb.lamb_shift_s"),
+        ),
+        Setting(
+            name="lamb_anomalous_moment",
+            value=Fraction(3, 8),
+            meaning="Put in (run 2467, 2703): the electron's anomalous moment alpha/2 pi on the Lamb shift, 3/(8 kappa "
+                    "(2l + 1)) of Bethe's bracket with a minus sign (kappa Dirac's: -(l + 1) at j = l + 1/2, l at "
+                    "j = l - 1/2; +3/8 on s levels); 3/8",
+            kind="put in",
+            used_by=("atoms.lamb.lamb_shift", "atoms.lamb.lamb_shift_s"),
+        ),
+        Setting(
+            name="lamb_next_order",
+            value=4 * (1 + Fraction(11, 128) - math.log(2) / 2) + float(Fraction(5, 48)),
+            meaning="Put in (run 2703): the Lamb shift's next order on an s level, alpha (Z alpha)^5 m/n^3 times "
+                    "4(1 + 11/128 - ln2/2) (the electron's own light: Karplus, Klein and Schwinger 1951; Baranger, "
+                    "Bethe and Feynman 1953) + 5/48 (the screening pairs: Baranger, Dyson and Salpeter 1952); 57 MHz at "
+                    "hydrogen's 1s",
+            kind="put in",
+            used_by=("atoms.lamb.next_order",),
+        ),
+        Setting(
+            name="law_two_body_recoil",
+            value="E = mu (f - 1) - mu^2 (f - 1)^2 / (2 (m + M))",
+            meaning="Borrowed (run 2703; Barker and Glover 1955): two bodies bound by Dirac's levels f = sech y carry "
+                    "beyond the reduced mass a recoil of order (Z alpha)^4 m^2/M, 23.8 MHz at hydrogen's 1s",
+            kind="borrowed",
+            used_by=("atoms.lamb.recoil",),
+            to_find="the recoil from the two-body walk (atoms.recoil finds the reduced mass; the next term is the "
+                    "same walk's relativistic part)",
+        ),
+        Setting(
             name="scoreboard_close",
             value=1e-3,
             meaning="The scoreboard's 'close' (physics.scoreboard, 15 Dec): a value of the package outside the measured "
@@ -1041,6 +1079,10 @@ def _prices() -> dict[str, NumberClass]:
         "gravity_halvings": NumberClass("whole", 120, "120 = the body"),
         "universe_combinations": NumberClass("whole", 1920, "1920"),
         "scoreboard_close": NumberClass("rational", Fr(1, 1000), "1/1000: one part in a thousand"),
+        "lamb_form_factor_slope": NumberClass("rational", Fr(11, 24), "11/24"),
+        "lamb_anomalous_moment": NumberClass("rational", Fr(3, 8), "3/8"),
+        "lamb_next_order": NumberClass("modem", 4 * (1 + 11 / 128 - math.log(2) / 2) + 5 / 48,
+                                       "4(1 + 11/128 - ln2/2) + 5/48"),
         **{n: NumberClass("switch") for n in ("body_reads_own_field", "moving_source_reading", "lens_plane", "link_order", "world_meeting", "modem_placement", "net_potential", "coulomb_attraction", "jaynes_1s_target", "place_order",
                                                "observer_directions_continuous", "walk_turn_in_clock",
                                                "turn_inside_each_possibility", "tick_element", "one_i",

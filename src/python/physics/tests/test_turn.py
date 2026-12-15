@@ -245,7 +245,7 @@ PAPERS_PI: dict[str, str] = {
         'CODATA: Stefan-Boltzmann sigma = 2 pi^5 k^4/(15 h^3 c^2) from measured k, h, c',
     "tests/modem/test_action.py: assert math.isclose(h / hbar, 2 * math.pi, rel_tol=1e-9)     # the paper's pi":
         "CODATA: h/hbar = 2 pi, the measured world's pi",
-    "tests/particles/test_anomalous_moment.py: c2 = (Fraction(197, 144) + math.pi ** 2 / 12 - math.pi ** 2 / 2 * math.log(2) + 0.75 * zeta3) / math.pi ** 2     # the paper's pi":
+    "tests/particles/test_anomalous_moment.py: return (Fraction(197, 144) + math.pi ** 2 / 12 - math.pi ** 2 / 2 * math.log(2) + 0.75 * zeta3) / math.pi ** 2  # the paper's pi":
         'Petermann, Sommerfield (1957): the two-loop closed form as published',
     "tests/test_rotation_sheet.py: assert math.isclose(e / q.size, math.sqrt(4 * math.pi * alpha), rel_tol=1e-9)     # the paper's pi":
         'CODATA: e = sqrt(4 pi alpha) Planck charges from measured e, alpha',

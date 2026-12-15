@@ -15,6 +15,7 @@ from physics.machine.world import World
 from physics.modem import momentum as Mm
 from physics.modem.places import Places
 from physics.tests.modem.test_light import ROOTS, _ROW, _W, energy
+from physics.tests.targets import expected_failure, run_module
 
 
 def _bits(a, n):
@@ -317,9 +318,9 @@ def test_owed_G_equal_one_in_the_holons_counts() -> None:
     has a mass, m^2 = 4 E_e E_o (no side is 0), so a horizon r_s = 2 G m. The proton (sides 6, 9): m = 6 sqrt 6 =
     14.7, r_s = 12 sqrt 6 = 29.4 links; read per tick (a day's count over 30) m = sqrt6/5 and r_s = 2 sqrt6/5 = 0.98
     of a link. Two protons pull by G m^2 = 216, against the charge's alpha = 1/128: gravity 27648 times the charge.
-    Owed: in the world (CODATA 2022) two protons pull with G m_p^2/(hbar c) = 5.906e-39, 8.09e-37 of their charge:
-    G = 1 in the counts is 10^40.5 too strong, so the holon's counts are not the world's scales. A lead with no
-    mechanism: 1/alpha_G = 2^126.993, half a per cent from 2^127."""
+    Owed: in the world (CODATA 2022) two protons pull with G m_p^2/(hbar c) = 5.906e-39, 8.09e-37 of their charge
+    (that the counts give the world's ratio is the target below). A lead with no mechanism: 1/alpha_G = 2^126.993,
+    half a per cent from 2^127."""
     from physics.modem import projection
     alpha = projection.fine_structure(Fraction(-1, 4))
     m2 = {}
@@ -341,7 +342,6 @@ def test_owed_G_equal_one_in_the_holons_counts() -> None:
     alpha_0 = codata.value("fine-structure constant")[0]
     world = alpha_G / alpha_0
     assert abs(alpha_G / 5.9062e-39 - 1) < 1e-4 and abs(world / 8.0935e-37 - 1) < 1e-3
-    assert abs(math.log10(27648 / world) - 40.53) < 0.01            # G = 1 in the counts is 10^40.5 too strong
     # a lead, no mechanism: 1/alpha_G = 2^126.993
     assert abs(math.log2(1 / alpha_G) - 126.993) < 1e-3
 
@@ -370,12 +370,35 @@ def test_G_looking_down_the_pi_free_coupling_is_a_power_of_two() -> None:
     assert abs(codata.value("fine-structure constant")[0] * 128 - 0.9341) < 1e-4
 
 
+# ---------------------------------------------------------------------------------------------------- the targets
+
+def _gravity_over_charge() -> tuple[float, float, float]:
+    """(the holon's counts with G = 1: two protons' pull over the charge's alpha; CODATA's alpha_G/alpha; its
+    standard uncertainty, from G's)"""
+    from physics import codata
+    from physics.modem import projection
+    G_over, s_over, _ = codata.value("Newtonian constant of gravitation over h-bar c")
+    m_p = si.convert(codata.value("proton mass energy equivalent in MeV")[0], "MeV", "GeV")
+    world = G_over * m_p ** 2 / codata.value("fine-structure constant")[0]
+    from physics.nuclei import seesaws
+    ev, od = F.sides(seesaws.proton(frozenset({0, 1})))                              # the proton's sides
+    counts = float(Fraction(4 * ev * od) / projection.fine_structure(Fraction(-1, 4)))
+    return counts, world, world * s_over / G_over
+
+
+@expected_failure(f"with G = 1 in the holon's counts two protons pull {_gravity_over_charge()[0]:.0f} times their "
+                  f"charge, the world {_gravity_over_charge()[1]:.3e}: 10^"
+                  f"{math.log10(_gravity_over_charge()[0] / _gravity_over_charge()[1]):.1f} too strong; the counts "
+                  f"are not the world's scales")
+def test_target_gravity_over_charge_in_the_counts_is_the_worlds() -> None:
+    """Target (CODATA 2022): two protons' gravitational pull over their electric one from the package's counts is
+    CODATA's G m_p^2/(hbar c alpha) within its standard uncertainty."""
+    counts, world, s = _gravity_over_charge()
+    assert abs(counts - world) <= s, (counts, world)
+
+
 def main() -> int:
-    for k, t in list(globals().items()):
-        if k.startswith("test_"):
-            t()
-            print("ok", k, flush=True)
-    return 0
+    return run_module(globals())
 
 
 if __name__ == "__main__":

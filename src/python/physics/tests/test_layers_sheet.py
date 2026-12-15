@@ -16,6 +16,7 @@ from physics.modem.places import Places
 from physics.nuclei import seesaws
 from physics.particles import pdg_views
 from physics.spacetime import cosmos, measured as SM
+from physics.tests.targets import expected_failure, run_module
 
 ROOTS = [Root(r) for r in e8.ROOTS]
 
@@ -136,7 +137,9 @@ def test_shares_through_the_six_layers() -> None:
 
 
 def test_tick_laws_through_the_six_layers() -> None:
-    """The six tick laws across all open layer cells, with CODATA 2022 and Planck 2018 checks."""
+    """The six tick laws across all open layer cells: alpha_em = 1/128 at the hinge and 1/120 at u = 0, alpha_G =
+    2^-127 at the hinge (facts; CODATA's values are the targets below), and 1920 with CODATA's alpha_G against Planck
+    2018's H0."""
     # E_k and kappa on holon, holons, waves, projection, screen, lens
     es_holon = {Fraction(sum(reflect.sides(a)), DALETH) for a in ROOTS}
     assert es_holon == {
@@ -147,7 +150,6 @@ def test_tick_laws_through_the_six_layers() -> None:
     assert tick_laws.walk_scale(1.0)[0] == 1.0 / DALETH
 
     # alpha_em, alpha_W, alpha_s, alpha_G across layers + CODATA comparison
-    inv_alpha_codata, _, _ = codata.value("inverse fine-structure constant")
     G_cod, mp_cod, c_cod, hbar_cod = (
         codata.value(q)[0] for q in ("Newtonian constant of gravitation", "proton mass",
                                      "speed of light in vacuum", "reduced Planck constant")
@@ -155,15 +157,10 @@ def test_tick_laws_through_the_six_layers() -> None:
     alpha_G_codata = G_cod * mp_cod * mp_cod / (hbar_cod * c_cod)
     H0_planck, H0_sig, _ = SM.table2("H0")
 
-    a_hinge = float(tick_laws.fine_structure(Fraction(-1, 4)))
-    a_zero = float(tick_laws.fine_structure(Fraction(0)))
-    assert abs((1.0 / a_hinge) / inv_alpha_codata - 128.0 / inv_alpha_codata) < 1e-12
-    assert 0.06 < abs(a_hinge * inv_alpha_codata - 1.0) < 0.08   # ~7.0% off at hinge before screening
-    assert 0.13 < abs(a_zero * inv_alpha_codata - 1.0) < 0.15
-
-    aG_hinge = float(tick_laws.gravitational_coupling(Fraction(-1, 4)))
-    assert abs(aG_hinge - 2.0 ** -127) < 1e-45
-    assert 0.004 < abs(aG_hinge / alpha_G_codata - 1.0) < 0.006   # ~0.49% off CODATA
+    # the package's couplings at the hinge (u = -1/4) and at u = 0: facts; against CODATA they are the targets below
+    assert 1 / tick_laws.fine_structure(Fraction(-1, 4)) == 2 ** 7
+    assert 1 / tick_laws.fine_structure(Fraction(0)) == BETH
+    assert tick_laws.gravitational_coupling(Fraction(-1, 4)) == Fraction(1, 2 ** 127)
 
     # N alpha_G^2 = 16 beth = 1920 = 8 * 240 vs Planck H0
     assert config.get("universe_combinations") == 16 * BETH == 8 * len(ROOTS)
@@ -184,19 +181,14 @@ def test_tick_laws_through_the_six_layers() -> None:
 
 
 def test_rates_and_couplings_through_the_six_layers() -> None:
-    """Rates (c, k_B) and couplings (G, alpha, sin^2 theta_W, alpha_s) across open layer columns,
-    comparing sin^2 theta_W = 15/64 against CODATA weak mixing angle and PDG sin^2 theta_eff."""
+    """Rates (c, k_B) and couplings (G, alpha, sin^2 theta_W, alpha_s) across open layer columns: the package's weak
+    mixing angle is 15/64 at the hinge (a fact; CODATA's on-shell angle and the PDG's effective angle at the Z are the
+    targets below)."""
     assert float(config.get("k_B")) == 1.0
 
-    # sin^2 theta_W across layers vs CODATA 2022 and PDG S044SEF
-    s2w_codata, s2w_sig, _ = codata.value("weak mixing angle")
+    # sin^2 theta_W at the hinge: the package's own number
+    assert projection.weak_mixing(Fraction(-1, 4)) == Fraction(15, 64)
     s2w_hinge = float(projection.weak_mixing(Fraction(-1, 4)))
-    assert abs(s2w_hinge - 15.0 / 64.0) < 1e-15
-    miss_codata = (s2w_hinge - s2w_codata) / s2w_codata
-    assert 0.050 < miss_codata < 0.052      # +5.08% vs CODATA on-shell
-    s2w_pdg = pdg_views.row("sin2_theta_eff")   # +1.25% vs PDG effective angle at Z: off on purpose, pinned in the row
-    assert s2w_pdg.predicted == s2w_hinge and s2w_pdg.off and s2w_pdg.pinned
-    assert (s2w_hinge - s2w_codata) / s2w_sig > 40.0
 
     # Waves formula: sin^2 theta_W = (1 - (f s_2 / (15 E))^2) / 4 = alpha * omega
     for a in ROOTS[::12]:
@@ -216,12 +208,65 @@ def test_rates_and_couplings_through_the_six_layers() -> None:
     assert abs(lens.light_mass(1.0, Fraction(1))) == 0.0
 
 
+# ---------------------------------------------------------------------------------------------------- the targets
+
+def _off(ours: float, measured: float, sigma: float) -> str:
+    return f"{ours:.6g} against {measured:.6g} +- {sigma:.2g}: {100 * (ours / measured - 1):+.2f} per cent, " \
+           f"{(ours - measured) / sigma:+.3g} sigma"
+
+
+def _alpha_G_codata() -> tuple[float, float]:
+    """CODATA 2022's G m_p^2/(hbar c), with its standard uncertainty (G's relative one)"""
+    G, sG, _ = codata.value("Newtonian constant of gravitation")
+    mp, hbar, c = (codata.value(q)[0] for q in ("proton mass", "reduced Planck constant", "speed of light in vacuum"))
+    a = G * mp * mp / (hbar * c)
+    return a, a * sG / G
+
+
+_ALPHA = codata.value("fine-structure constant")
+_S2W = codata.value("weak mixing angle")
+
+
+@expected_failure("the tick law gives 1/128 at the hinge: " + _off(float(tick_laws.fine_structure(Fraction(-1, 4))),
+                                                                  *_ALPHA[:2])
+                  + f"; 1/120 at u = 0; the screening down to zero energy is not in the tick law")
+def test_target_the_fine_structure_constant_from_the_tick_laws_is_codatas() -> None:
+    """Target (CODATA 2022): the fine-structure constant from the package's tick laws is CODATA's within its standard
+    uncertainty."""
+    ours = float(tick_laws.fine_structure(Fraction(-1, 4)))
+    assert abs(ours - _ALPHA[0]) <= _ALPHA[1], ours
+
+
+@expected_failure("2^-127 at the hinge: " + _off(2.0 ** -127, *_alpha_G_codata()))
+def test_target_the_gravitational_coupling_from_the_tick_laws_is_codatas() -> None:
+    """Target (CODATA 2022): the gravitational coupling of two protons, alpha_G = G m_p^2/(hbar c), from the package's
+    tick laws is CODATA's within its standard uncertainty."""
+    ours = float(tick_laws.gravitational_coupling(Fraction(-1, 4)))
+    a, s = _alpha_G_codata()
+    assert abs(ours - a) <= s, ours
+
+
+@expected_failure("15/64 at the hinge against the on-shell angle: " + _off(15 / 64, *_S2W[:2])
+                  + "; no running from the hinge to the W and Z scale in the package yet")
+def test_target_the_weak_mixing_angle_from_the_package_is_codatas() -> None:
+    """Target (CODATA 2022): the weak mixing angle from the package is CODATA's on-shell sin^2 theta_W within its
+    standard uncertainty."""
+    ours = float(projection.weak_mixing(Fraction(-1, 4)))
+    assert abs(ours - _S2W[0]) <= _S2W[1], ours
+
+
+@expected_failure("15/64 at the hinge against the effective angle at the Z: "
+                  + _off(pdg_views.row("sin2_theta_eff").predicted, pdg_views.row("sin2_theta_eff").measured,
+                         pdg_views.row("sin2_theta_eff").error or 0.0)
+                  + "; the row is off on purpose in particles.pdg_views (no running to the Z)")
+def test_target_the_effective_weak_angle_at_the_z_from_the_package_is_the_pdgs() -> None:
+    """Target (PDG, S044SEF): the effective weak mixing angle at the Z from the package is the PDG's within its error."""
+    r = pdg_views.row("sin2_theta_eff")
+    assert r.error is not None and abs(r.predicted - r.measured) <= r.error, (r.predicted, r.measured)
+
+
 def main() -> int:
-    for k, t in list(globals().items()):
-        if k.startswith("test_"):
-            t()
-            print("ok", k, flush=True)
-    return 0
+    return run_module(globals())
 
 
 if __name__ == "__main__":

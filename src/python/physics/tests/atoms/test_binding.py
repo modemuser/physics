@@ -9,6 +9,7 @@ from physics import codata, si
 from physics.e8 import Root
 from physics.machine import reflect as F
 from physics.nuclei import seesaws as S
+from physics.tests.targets import expected_failure, run_module
 
 SLOTS = S.all_slots()
 PAIRS = [(k, l) for k in SLOTS for l in SLOTS if len(k & l) == 1]
@@ -247,10 +248,10 @@ def test_hydrogen_levels_are_the_electron_through_the_lens_at_bohr_speed() -> No
     modem's projection: E_{n kappa} = m sqrt(N psi^2) = m sqrt(1 - u^2) = m cos theta = m sech y, at the speed
     u = sin theta = tanh y = alpha / sqrt(n_r^2 + 2 n_r gamma + kappa^2) (modem.lens.level_speed); on the circular
     levels u = alpha / n, Bohr's speed. With the reduced mass and alpha put in, the ground binding
-    mu (1 - sech y), tanh y = alpha, lies above NIST's measured 13.5984 eV by the 1s Lamb shift (Dirac has none)."""
+    mu (1 - sech y), tanh y = alpha, is 13.598468 eV (a fact of the package; Dirac has no Lamb shift; NIST's energy is
+    the target at the end of this module)."""
     import math
     from physics import config
-    from physics.atoms import measured as A
     from physics.modem import lens, projection
     from physics.particles import measured as M
     from physics.quantum import spin
@@ -265,9 +266,8 @@ def test_hydrogen_levels_are_the_electron_through_the_lens_at_bohr_speed() -> No
     m_e, m_p = (si.convert(M.mass(i).value, "MeV", "eV") for i in ("S003", "S016"))
     mu = m_e * m_p / (m_e + m_p)
     y = math.atanh(lens.level_speed(1, 0.5, alpha))
-    B = lens.seen_binding(mu, y)
-    nist = A.ionization_energies(0)[1][1].x
-    assert 0 < B - nist < 4e-5, (B, nist, B - nist)
+    assert y == math.atanh(alpha)
+    assert abs(lens.seen_binding(mu, y) - 13.598468) < 1e-6, lens.seen_binding(mu, y)
 
 
 def test_bohr_is_the_slow_limit_of_the_lens() -> None:
@@ -388,12 +388,11 @@ def test_the_lens_misses_the_electrons_two_meetings_the_lamb_shift() -> None:
     dE = 4 alpha (Z alpha)^4 mu^3/(3 pi n^3 m^2) [ln (Z alpha)^-2 - ln k0 + 5/6 - 1/5]: the electron meeting its own
     light (Bethe's logarithm ln k0, computed by atoms.lamb.bethe_log_1s from hydrogen's own levels: 2.98387, Bethe's
     2.98413; 5/6 put in) and the screening pairs (-1/5, from the slope at zero of the same screening that runs 1/128
-    to 1/137). Leading order gives 3.3559e-5 eV against the residual 3.3720e-5 eV: 0.48 per cent short."""
-    import math
+    to 1/137). Leading order gives 3.3559e-5 eV (a fact of the package; that it closes NIST's residual, the measured
+    1s above the lens, is the target at the end of this module)."""
     from physics import config
     from physics.atoms import lamb
-    from physics.atoms import measured as A
-    from physics.modem import lens, screening as SC
+    from physics.modem import screening as SC
     from physics.particles import measured as M
     # the screening's slope at zero: Delta alpha = alpha s/(15 pi m^2), so the pairs' share of the bracket is -1/5
     alpha = config.get("alpha_em")
@@ -402,21 +401,48 @@ def test_the_lens_misses_the_electrons_two_meetings_the_lamb_shift() -> None:
     # Bethe's logarithm of 1s from hydrogen's own levels
     lnk0 = lamb.bethe_log_1s()
     assert abs(lnk0 - 2.984) < 0.001
-    # the 1s Lamb shift against run 2458's residual (NIST ionization energy minus the lens)
+    # the 1s Lamb shift at leading order
     m_e, m_p = (si.convert(M.mass(i).value, "MeV", "eV") for i in ("S003", "S016"))
     mu = m_e * m_p / (m_e + m_p)
-    residual = lens.seen_binding(mu, math.atanh(alpha)) - A.ionization_energies(0)[1][1].x
     L = lamb.lamb_shift_s(1, 1, alpha, m_e, mu)
-    assert 0.004 < 1 - L / residual < 0.006            # leading order 0.48 per cent short: the next orders are not in
+    assert abs(L - 3.35587e-5) < 1e-10, L
     assert abs(lnk0 - 2.98387) < 1e-5
 
 
+# ---------------------------------------------------------------------------------------------------- the targets
+
+def _hydrogen() -> tuple[float, float, float, float]:
+    """(the lens's 1s binding, the leading-order 1s Lamb shift, NIST's ionization energy, its uncertainty) in eV"""
+    import math
+    from physics import config
+    from physics.atoms import lamb
+    from physics.atoms import measured as A
+    from physics.modem import lens
+    from physics.particles import measured as M
+    alpha = config.get("alpha_em")
+    m_e, m_p = (si.convert(M.mass(i).value, "MeV", "eV") for i in ("S003", "S016"))
+    mu = m_e * m_p / (m_e + m_p)
+    nist = A.ionization_energies(0)[1][1]
+    return lens.seen_binding(mu, math.atanh(alpha)), lamb.lamb_shift_s(1, 1, alpha, m_e, mu), nist.x, nist.s
+
+
+def _hydrogen_today() -> str:
+    B, L, nist, s = _hydrogen()
+    return (f"the lens lies {B - nist:.4e} eV above NIST's {nist} +- {s:.1g} (the Lamb shift); with the leading-order "
+            f"Lamb shift {L:.4e} eV the package lies {B - L - nist:.2e} eV above ({100 * (1 - L / (B - nist)):.2f} per "
+            f"cent of the shift short): the next orders are not in")
+
+
+@expected_failure(_hydrogen_today())
+def test_target_hydrogens_ionization_energy_is_nists() -> None:
+    """Target (NIST ASD): hydrogen's first ionization energy from the package, the lens's 1s binding less the 1s Lamb
+    shift, is NIST's within its uncertainty."""
+    B, L, nist, s = _hydrogen()
+    assert abs(B - L - nist) <= s, (B - L, nist)
+
+
 def main() -> int:
-    for k, t in list(globals().items()):
-        if k.startswith("test_"):
-            t()
-            print("ok", k, flush=True)
-    return 0
+    return run_module(globals())
 
 
 if __name__ == "__main__":

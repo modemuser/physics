@@ -2,9 +2,11 @@
 from __future__ import annotations
 
 import sys
+from functools import lru_cache
 
 from physics.atoms.field import self_consistent as F
 from physics.atoms import valence as V
+from physics.tests.targets import expected_failure
 
 # Tests that take minutes (run with CORE_SLOW=1): the move scans, Dirac ionizations, neon's second order.
 SLOW: list[str] = ["test_the_local_engine_moves_chromium_and_copper", "test_ionization_of_silver_and_gold_with_dirac",
@@ -165,21 +167,52 @@ def test_neon_second_order_all_electrons() -> None:
 
 def test_first_ionization_takes_the_p_electron() -> None:
     """The first ionization of B to Ne and Al to Ar takes the outer p electron, not the s below it: Hartree-Fock
-    (atoms.field.hartree_fock.first_ionization, the configurations averaged, no correlation) below NIST
-    (atoms.measured) and within 15 per cent of it for each (worst O and S, 12.8). Taking the s electron instead put
-    neon at more than twice its measured value."""
-    from physics.atoms import measured
+    (atoms.field.hartree_fock.first_ionization, the configurations averaged, no correlation) gives, in eV, the twelve
+    values below (a fact of the package; NIST's energies are the target that follows). Taking the s electron instead
+    put neon at more than twice its measured value."""
+    ours = {5: 7.9386, 6: 10.8114, 7: 14.0032, 8: 11.8776, 9: 15.6556, 10: 19.8105,
+            13: 5.4977, 14: 7.6593, 15: 10.0486, 16: 9.0386, 17: 11.7827, 18: 14.7661}
+    for z, e in ours.items():
+        assert abs(_hartree_fock(z) - e) < 0.002, (z, _hartree_fock(z))
+
+
+P_ROWS = (*range(5, 11), *range(13, 19))
+
+
+@lru_cache(maxsize=None)
+def _hartree_fock(z: int) -> float:
     from physics.atoms.field import hartree_fock as X
+    return X.first_ionization(z)
+
+
+def _p_row_ionizations() -> dict[int, tuple[str, float, float, float]]:
+    """{Z: (symbol, Hartree-Fock, NIST, NIST's uncertainty)} on the p rows, in eV"""
+    from physics.atoms import measured
     ie = measured.ionization_energies(0)
-    for z in (*range(5, 11), *range(13, 19)):
-        hf, nist = X.first_ionization(z), ie[z][1].x
-        assert 0.85 * nist < hf < nist, (z, ie[z][0], hf, nist)
+    return {z: (ie[z][0], _hartree_fock(z), ie[z][1].x, ie[z][1].s) for z in P_ROWS}
+
+
+def _p_rows_today() -> str:
+    off = {sym: 100 * (hf / nist - 1) for sym, hf, nist, _ in _p_row_ionizations().values()}
+    lo, hi = min(off, key=off.get), max(off, key=off.get)
+    below = sum(v < 0 for v in off.values())
+    return (f"Hartree-Fock with no correlation lies below NIST on {below} of {len(off)}, by {-off[hi]:.1f} ({hi}) to "
+            f"{-off[lo]:.1f} per cent ({lo}); the correlation is not in first_ionization")
+
+
+@expected_failure(_p_rows_today())
+def test_target_the_first_ionization_of_the_p_rows_is_nists() -> None:
+    """Target (NIST ASD): the first ionization energies of B to Ne and Al to Ar from the package are NIST's within
+    NIST's uncertainty."""
+    for z, (sym, ours, nist, s) in _p_row_ionizations().items():
+        assert abs(ours - nist) <= s, (sym, ours, nist)
 
 
 def main() -> int:
-    for t in (test_the_engine_on_hydrogen_and_helium, test_the_outliers_early_in_a_row_lie_below_the_threshold, test_exact_exchange_reaches_the_hartree_fock_limit_and_the_lithium_2p, test_dirac_one_electron_levels, test_second_order_correlation_on_helium_and_lithium, test_outlier_configurations_come_from_one_place, test_the_exact_engine_moves_chromium, test_exact_exchange_reaches_beryllium_and_argon, test_helium_and_lithium_ionization_with_exact_exchange, test_the_local_engine_moves_chromium_and_copper, test_ionization_of_silver_and_gold_with_dirac, test_the_exact_engine_moves_with_dirac_and_with_correlation, test_second_order_helium_by_l_max, test_neon_second_order_all_electrons, test_first_ionization_takes_the_p_electron):
-        t()
-        print(f"ok {t.__name__}")
+    for t in (test_the_engine_on_hydrogen_and_helium, test_the_outliers_early_in_a_row_lie_below_the_threshold, test_exact_exchange_reaches_the_hartree_fock_limit_and_the_lithium_2p, test_dirac_one_electron_levels, test_second_order_correlation_on_helium_and_lithium, test_outlier_configurations_come_from_one_place, test_the_exact_engine_moves_chromium, test_exact_exchange_reaches_beryllium_and_argon, test_helium_and_lithium_ionization_with_exact_exchange, test_the_local_engine_moves_chromium_and_copper, test_ionization_of_silver_and_gold_with_dirac, test_the_exact_engine_moves_with_dirac_and_with_correlation, test_second_order_helium_by_l_max, test_neon_second_order_all_electrons, test_first_ionization_takes_the_p_electron,
+              test_target_the_first_ionization_of_the_p_rows_is_nists):
+        out = t()
+        print(f"xfail {t.__name__} -- {out[len('expected failure: '):]}" if isinstance(out, str) else f"ok {t.__name__}")
     return 0
 
 

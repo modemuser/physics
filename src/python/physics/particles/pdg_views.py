@@ -259,7 +259,8 @@ COMPARISONS: tuple[Comparison, ...] = (
                unification.hinge_weak_angle, ("S044SEF",), _first,
                off("15/64 is read at the hinge; the PDG's effective angle at the Z lies 1.25 per cent below it "
                    "(no running from the hinge to the Z in the package yet)", miss_tol=(0.012, 0.013)),
-               ("test_layers_sheet.py::test_rates_and_couplings_through_the_six_layers",), ("S044SEF",)),
+               ("test_layers_sheet.py::test_target_the_effective_weak_angle_at_the_z_from_the_package_is_the_pdgs",),
+               ("S044SEF",)),
     Comparison("w_z_mass_ratio", "W to Z mass ratio from the hinge's weak angle, on shell",
                r"\frac{m_W}{m_Z}=\cos\theta_W=\sqrt{1-\tfrac{15}{64}}=\tfrac78",
                lambda: math.sqrt(1 - unification.hinge_weak_angle()), ("S043MR",), _first,

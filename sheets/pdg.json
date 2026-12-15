@@ -157,7 +157,7 @@
    "off_reason": "15/64 is read at the hinge; the PDG's effective angle at the Z lies 1.25 per cent below it (no running from the hinge to the Z in the package yet)",
    "pinned": true,
    "tests": [
-    "test_layers_sheet.py::test_rates_and_couplings_through_the_six_layers"
+    "test_layers_sheet.py::test_target_the_effective_weak_angle_at_the_z_from_the_package_is_the_pdgs"
    ],
    "covers": [
     "S044SEF"

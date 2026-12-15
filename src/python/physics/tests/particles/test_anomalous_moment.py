@@ -20,6 +20,7 @@ from physics.light import light_charge
 from physics.machine.tick import DAY
 from physics.particles import anomalous_moment as A
 from physics.particles import feynman
+from physics.tests.targets import expected_failure, run_module
 
 
 # ------------------------------------------------------------------------------------------------ the constructions
@@ -138,34 +139,23 @@ def test_two_loops() -> None:
 
 
 def test_against_schwinger_a_miss_by_ten() -> None:
-    """With alpha = g_c^2 the one-loop coefficient is 8/5 (theta's turn, e) against Schwinger's 1/(2 pi): 16 pi/5 =
-    10.05 times too large; the screen's turn (mean 13 over the five e) 82 times. The 8/5 is rational: the sum over a
-    finite day supplies no pi. Through two loops, with the measured alpha (CODATA 2022), a_e comes out 9.52 to 10.05
-    times the measured anomaly (9.47 to 10.00 times the muon's); with the hinge's alpha = 1/128, 10.16 to 10.76 times."""
-    T = alphabet.turn()                                  # Schwinger's 1/(2 pi): one over the turn
+    """With alpha = g_c^2 the one-loop coefficient on the discrete day is 8/5 (theta's turn, e): in units of
+    Schwinger's 1/(2 pi), 16 pi/5 = 10.05; with the screen's turn the mean over the five e is 13, 2 pi 13 = 81.7. The 8/5
+    is rational: the sum over a finite day supplies no pi. (Facts of the package; Schwinger's coefficient and the
+    measured anomalies are the targets at the end of this module.)"""
+    T = alphabet.turn()                                  # 2 pi, the full turn
+    assert [s[2] for s in _series("e", DAY, A.theta_turn)] == [Fraction(8, 5)] * 5
     assert math.isclose(float(Fraction(8, 5)) * T, 10.05, abs_tol=10 ** -2)
-    assert math.isclose(np.mean([float(s[2]) for s in _series("e", DAY, A.turn)]) * T, 81.7, abs_tol=10 ** -1)
-    alpha = codata.value("fine-structure constant")[0]
-    a_e = codata.value("electron mag. mom. anomaly")[0]
-    from physics.modem.tick_laws import fine_structure
-    hinge = float(fine_structure(Fraction(-1, 4)))
-    ratios = [A.anomaly(alpha, s) / a_e for s in _series("e", DAY, A.theta_turn)]
-    assert all(9.52 < r < 10.06 for r in ratios)
-    ratios_h = [A.anomaly(hinge, s) / a_e for s in _series("e", DAY, A.theta_turn)]
-    assert all(10.15 < r < 10.77 for r in ratios_h)
-    a_mu = codata.value("muon mag. mom. anomaly")[0]
-    assert all(9.47 < A.anomaly(alpha, s) / a_mu < 10.0 for s in _series("e", DAY, A.theta_turn))
+    assert np.mean([float(s[2]) for s in _series("e", DAY, A.turn)]) == 13
+    assert math.isclose(13 * T, 81.7, abs_tol=10 ** -1)
 
 
 def test_against_petermann_the_sign_holds() -> None:
     """The second coefficient, of alpha^2, is -0.328479/pi^2 = -0.033282 (Petermann, Sommerfield 1957, closed form
     197/144 + pi^2/12 - (pi^2/2) ln 2 + (3/4) zeta(3)); the machine's a_4 with theta's turn on e is negative on all five
-    families (the sign holds) and 10 to 356 times larger."""
-    zeta3 = sum(1 / n ** 3 for n in range(1, 10 ** 5))
-    c2 = (Fraction(197, 144) + math.pi ** 2 / 12 - math.pi ** 2 / 2 * math.log(2) + 0.75 * zeta3) / math.pi ** 2     # the paper's pi
-    assert math.isclose(c2, -0.033282, abs_tol=10 ** -6)
-    r = [float(s[4]) / c2 for s in _series("e", DAY, A.theta_turn)]
-    assert all(x > 0 for x in r) and 10 < min(r) < 11 and 355 < max(r) < 357
+    families: the sign holds. (Its size is the target at the end of this module.)"""
+    assert math.isclose(_petermann(), -0.033282, abs_tol=10 ** -6)
+    assert all(float(s[4]) < 0 for s in _series("e", DAY, A.theta_turn))
 
 
 def test_what_the_matrix_power_collapses() -> None:
@@ -292,20 +282,91 @@ def test_the_modems_read_out_on_the_left_lines_and_the_screens_turn() -> None:
 
 
 def test_the_modems_read_out_against_the_measured_moment() -> None:
-    """(Q3, Gaussian reading) One loop through the modem, a = a_2 alpha with the measured alpha (CODATA 2022): 8.48
-    times the measured electron anomaly (the discrete day: 10.07 at one loop). Still a miss by eight and a half."""
-    alpha = codata.value("fine-structure constant")[0]
-    a_e = codata.value("electron mag. mom. anomaly")[0]
+    """(Q3, Gaussian reading) One loop through the modem on the electron's first line: a_2 = 1.3469, so a = a_2 alpha
+    (the discrete day: a_2 = 8/5). A fact of the package; CODATA's measured anomaly is the target below."""
     a2 = A.one_loop_modem_value(A.lines()["e"][0], DAY, A.theta_turn).real
-    assert 8.47 < a2 * alpha / a_e < 8.48
+    assert math.isclose(a2, 1.3469, abs_tol=10 ** -4)
+
+
+# ---------------------------------------------------------------------------------------------------- the targets
+
+def _petermann() -> float:
+    """Petermann's and Sommerfield's coefficient of (alpha/pi)^2, divided by pi^2: the coefficient of alpha^2"""
+    zeta3 = sum(1 / n ** 3 for n in range(1, 10 ** 5))
+    return (Fraction(197, 144) + math.pi ** 2 / 12 - math.pi ** 2 / 2 * math.log(2) + 0.75 * zeta3) / math.pi ** 2  # the paper's pi
+
+
+def _alpha() -> float:
+    return codata.value("fine-structure constant")[0]
+
+
+def _modem_a_e() -> float:
+    return A.one_loop_modem_value(A.lines()["e"][0], DAY, A.theta_turn).real * _alpha()
+
+
+def _two_loops(alpha: float) -> list[float]:
+    return [A.anomaly(alpha, s) for s in _series("e", DAY, A.theta_turn)]
+
+
+def _times(values: list[float], measured: float) -> str:
+    r = [v / measured for v in values]
+    return f"{min(r):.2f} to {max(r):.2f} times" if len(r) > 1 else f"{r[0]:.2f} times"
+
+
+def _a_e_reason() -> str:
+    from physics.modem.tick_laws import fine_structure
+    a_e = codata.value("electron mag. mom. anomaly")[0]
+    return (f"through the modem's read-out at one loop {_times([_modem_a_e()], a_e)} the measured anomaly; through two "
+            f"loops on the discrete day {_times(_two_loops(_alpha()), a_e)} on the five e "
+            f"({_times(_two_loops(float(fine_structure(Fraction(-1, 4)))), a_e)} with the hinge's 1/128)")
+
+
+def _a_mu_reason() -> str:
+    a_mu = codata.value("muon mag. mom. anomaly")[0]
+    return (f"the discrete day's two loops on the five e give {_times(_two_loops(_alpha()), a_mu)} the muon's "
+            f"measured anomaly; no line of the muon's own")
+
+
+@expected_failure(f"the one-loop coefficient through the modem's read-out is "
+                  f"{A.one_loop_modem_value(A.lines()['e'][0], DAY, A.theta_turn).real * alphabet.turn():.4f}/(2 pi), "
+                  f"on the discrete day 8/5 = {float(Fraction(8, 5)) * alphabet.turn():.2f}/(2 pi)")
+def test_target_the_one_loop_coefficient_is_schwingers() -> None:
+    """Target (Schwinger 1948): the one-loop anomalous moment from the package is alpha/(2 pi), the coefficient 1/(2 pi)
+    on every charged lepton."""
+    a2 = A.one_loop_modem_value(A.lines()["e"][0], DAY, A.theta_turn).real
+    assert math.isclose(a2, 1 / alphabet.turn(), rel_tol=10 ** -9), a2
+
+
+@expected_failure(f"a_4 with theta's turn on the five e is negative (the sign holds) and "
+                  f"{min(float(s[4]) / _petermann() for s in _series('e', DAY, A.theta_turn)):.1f} to "
+                  f"{max(float(s[4]) / _petermann() for s in _series('e', DAY, A.theta_turn)):.0f} times Petermann's")
+def test_target_the_two_loop_coefficient_is_petermanns() -> None:
+    """Target (Petermann, Sommerfield 1957): the package's coefficient of alpha^2 in the electron's anomaly is
+    -0.328479/pi^2 = -0.033282."""
+    a4 = float(_series("e", DAY, A.theta_turn)[0][4])
+    assert math.isclose(a4, _petermann(), rel_tol=10 ** -6), a4
+
+
+@expected_failure(_a_e_reason())
+def test_target_the_electron_anomaly_is_codatas() -> None:
+    """Target (CODATA 2022): the electron's anomalous magnetic moment from the package (one loop through the modem's
+    read-out, the measured alpha put in) is CODATA's within its standard uncertainty."""
+    a_e, s, _ = codata.value("electron mag. mom. anomaly")
+    assert abs(_modem_a_e() - a_e) <= s, _modem_a_e()
+
+
+@expected_failure(_a_mu_reason())
+def test_target_the_muon_anomaly_is_codatas() -> None:
+    """Target (CODATA 2022): the muon's anomalous magnetic moment from the package is CODATA's within its standard
+    uncertainty (today the discrete day's series on the electron's first line, summed at the measured alpha: no line
+    of the muon's own)."""
+    a_mu, s, _ = codata.value("muon mag. mom. anomaly")
+    ours = A.anomaly(_alpha(), _series("e", DAY, A.theta_turn)[0])
+    assert abs(ours - a_mu) <= s, ours
 
 
 def main() -> int:
-    for k, t in list(globals().items()):
-        if k.startswith("test_"):
-            t()
-            print("ok", k, flush=True)
-    return 0
+    return run_module(globals())
 
 
 if __name__ == "__main__":

@@ -3,8 +3,10 @@
 Each test is an experiment with a number in it. Three kinds:
   holds       what the formula gets right today; the bound is a floor, so a change that makes it worse fails.
   sharp       a number of the formula checked against its neighbours (30 against 29 and 31, and so on).
-  known gap   what the formula gets wrong today, written as a test that the gap is still there.
-              When one of these fails, something got better: move it up to 'holds'.
+  target      the measured table reached: each a test that states the target, marked an expected failure
+              (tests/targets.py) while the formula does not reach it, the reason giving today's miss. When one
+              passes, the target is reached and its mark goes. (Until 15 Dec these were 'known gaps', tests that the
+              gap is still there; rule 14 forbids a passing test that asserts a miss.)
 Only measured bindings are used; the evaluators' estimates in the file (column me_systematics) are left out.
 """
 from __future__ import annotations
@@ -25,6 +27,7 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..', '..'))
 DATA = os.path.join(ROOT, 'registry', 'data')
 from physics.nuclei import chart as nu
 from physics.nuclei.measured import ground_states
+from physics.tests.targets import expected_failure
 
 
 def load() -> dict[tuple[int, int], float]:
@@ -97,16 +100,14 @@ def test_helium_4_is_exact():
 
 
 def test_whole_table_mean_miss():
+    """The formula is set against 2540 measured nuclides; its bindings of six named ones, in MeV, are the package's own
+    numbers below (a fact: a change of the formula shows here). That they are IAEA's, over the whole table and by size,
+    is the target at the end of this module."""
     assert len(M) == 2540
-    assert mean_miss() < 1.85, mean_miss()                                 # 1.84 MeV over 2540 measured nuclides
-
-
-def test_miss_by_size():
-    bounds = {(16, 39): 3.1, (40, 99): 2.31, (100, 208): 1.6, (209, 300): 2.3}      # MeV a nucleus: 2.96, 2.21, 1.37, 2.23.
-    # With the bit of kind at 20 ln 2 deuterons (8 Dec) the heaviest are held too much: 209 and up was under 1.8 with 30 counts a bit.
-    for (lo, hi), b in bounds.items():
-        m = mean_miss(lambda Z, N, l=lo, h=hi: l <= Z + N <= h)
-        assert m < b, (lo, hi, m)
+    ours = {(2, 2): 28.296, (8, 8): 129.2432, (20, 20): 340.8994, (26, 30): 492.9591, (82, 126): 1636.5325,
+            (92, 146): 1804.0942}
+    for k, b in ours.items():
+        assert abs(nu.binding(*k) - b) < 1e-3, (k, nu.binding(*k))
 
 
 def test_per_nucleon_above_100():
@@ -295,50 +296,119 @@ def test_the_fitted_numbers_are_the_fit():
     assert abs(pair - nu._chart("chart_pair")) < 0.002 and abs(unit - nu._chart("chart_count")) < 0.001, (pair, unit)
 
 
-# ------------------------------------------------------------------------------------------------ known gaps
+# ------------------------------------------------------------------------------------------------ the targets
+# Each states the measured table reached (IAEA, nuclei.measured.bindings: the evaluation's value and uncertainty) on a
+# group of nuclides; the reason gives today's miss on that group, computed. Until 15 Dec the groups were 'known gaps'.
 
-def test_gap_valley_too_steep():
-    """Six or more protons from the most stable, the formula holds too little; in the middle a little too much."""
-    far: list[float] = []
-    mid: list[float] = []
-    for (Z, N), v in MISS.items():
+def _off(keys) -> list[tuple[int, int]]:
+    """the nuclides of `keys` whose formula binding lies outside the evaluation's uncertainty"""
+    measured = _evaluated()
+    return [k for k in keys if abs(nu.binding(*k) - measured[k][0]) > measured[k][1]]
+
+
+def _evaluated() -> dict[tuple[int, int], tuple[float, float]]:
+    from physics.nuclei.measured import bindings
+    return bindings()
+
+
+def _whole_table_today() -> str:
+    sizes = {(16, 39): None, (40, 99): None, (100, 208): None, (209, 300): None}
+    by = ", ".join(f"{lo} to {hi}: {mean_miss(lambda Z, N, l=lo, h=hi: l <= Z + N <= h):.2f}" for lo, hi in sizes)
+    return (f"mean miss {mean_miss():.2f} MeV over {len(M)} measured nuclides, within the uncertainty on "
+            f"{len(M) - len(_off(M))}; by size (MeV a nucleus) {by}")
+
+
+@expected_failure(_whole_table_today())
+def test_target_every_binding_of_the_chart_is_iaeas():
+    """Target (IAEA ground states): the formula's binding of every measured nuclide is the evaluation's within its
+    uncertainty."""
+    assert _off(M) == []
+
+
+def _valley() -> tuple[list[tuple[int, int]], list[tuple[int, int]]]:
+    """(six or more protons from the most stable of their size, within one of it), sizes 40 and up"""
+    far: list[tuple[int, int]] = []
+    mid: list[tuple[int, int]] = []
+    for (Z, N) in MISS:
         A = Z + N
         if A < 40:
             continue
         zs = [z for (z, _n) in M if z + _n == A]
         zm = max(zs, key=lambda z: M[(z, A - z)] + 0.782 * z)
         if abs(Z - zm) >= 6:
-            far.append(v)
+            far.append((Z, N))
         elif abs(Z - zm) <= 1:
-            mid.append(v)
-    assert float(np.mean(far)) < -1.5 and float(np.mean(mid)) > 0.4, (np.mean(far), np.mean(mid))
+            mid.append((Z, N))
+    return far, mid
 
 
+def _valley_today() -> str:
+    far, mid = _valley()
+    return (f"six or more protons from the most stable the formula holds {float(np.mean([MISS[k] for k in far])):+.2f} "
+            f"MeV a nucleus, in the middle {float(np.mean([MISS[k] for k in mid])):+.2f}: the valley too steep")
 
 
+@expected_failure(_valley_today())
+def test_gap_valley_too_steep():
+    """Target (IAEA): across the valley of stability, far from the most stable nuclide and in its middle, the formula's
+    binding is the evaluation's within its uncertainty."""
+    far, mid = _valley()
+    assert _off(far + mid) == []
+
+
+CLOSURES = (('n', 50), ('n', 82), ('p', 50), ('p', 28), ('p', 14))
+
+
+def _beside(kind: str, a: int) -> list[tuple[int, int]]:
+    """the nuclides two before, at and two after a closure of `a` protons or neutrons"""
+    return [k for other in range(2, 180, 2) for d in (-2, 0, 2)
+            for k in [(a + d, other) if kind == 'p' else (other, a + d)] if k in M]
+
+
+def _closures_today() -> str:
+    drops = ", ".join(f"{a} {'neutrons' if kind == 'n' else 'protons'} {mean_drop(kind, a)[1]:.1f} against "
+                      f"{mean_drop(kind, a)[0]:.1f}" for kind, a in CLOSURES)
+    return f"the drop after a closure, formula against measured, MeV: {drops}: too weak when large, too strong when small"
+
+
+@expected_failure(_closures_today())
 def test_gap_closures_too_weak_when_large_too_strong_when_small() -> None:
-    for kind, a in (('n', 50), ('n', 82), ('p', 50), ('p', 28)):
-        meas, form, _n = mean_drop(kind, a)
-        assert form < meas - 0.4, (kind, a, meas, form)                    # e.g. 82 neutrons: 4.5 measured, 2.5
-    for kind, a in (('p', 14),):    # with no nucleon held at a loss: 8 neutrons 9.0 against 8.3 (was 10.8), 8 protons 10.4 against 12.2 (was 14.4)
-        meas, form, _n = mean_drop(kind, a)
-        assert form > meas + 1.0, (kind, a, meas, form)                    # 14 protons: 7.9 measured
+    """Target (IAEA): beside each closure (50 and 82 neutrons, 50, 28 and 14 protons) the formula's binding is the
+    evaluation's within its uncertainty, so each closure's drop is the measured one."""
+    for kind, a in CLOSURES:
+        assert _off(_beside(kind, a)) == [], (kind, a)
 
 
+def _cusp() -> tuple[list[tuple[int, int]], list[tuple[int, int]]]:
+    on = [k for k in MISS if k[0] == k[1] and k[0] + k[1] >= 16]
+    beside = [k for k in MISS if abs(k[0] - k[1]) == 1 and k[0] + k[1] >= 16]
+    return on, beside
+
+
+@expected_failure(f"measured, N = Z is held {float(np.mean([MISS[k] for k in _cusp()[1]]) - np.mean([MISS[k] for k in _cusp()[0]])):.2f}"
+                  f" MeV more against its neighbours than the formula holds it (mean misses "
+                  f"{float(np.mean([MISS[k] for k in _cusp()[0]])):+.2f} on, {float(np.mean([MISS[k] for k in _cusp()[1]])):+.2f} beside)")
 def test_gap_cusp_at_N_equals_Z():
-    on = np.mean([v for k, v in MISS.items() if k[0] == k[1] and k[0] + k[1] >= 16])
-    beside = np.mean([v for k, v in MISS.items() if abs(k[0] - k[1]) == 1 and k[0] + k[1] >= 16])
-    assert beside - on > 0.7, (on, beside)                                 # N = Z is held about 1 MeV more than its neighbours
+    """Target (IAEA): on N = Z and beside it (size 16 and up) the formula's binding is the evaluation's within its
+    uncertainty: the cusp at N = Z comes from the formula."""
+    on, beside = _cusp()
+    assert _off(on + beside) == []
 
 
+def _sizes(lo: int, hi: int) -> list[tuple[int, int]]:
+    return [k for k in MISS if lo <= k[0] + k[1] < hi]
+
+
+@expected_failure(f"the formula holds sizes 40 to 90 {float(np.mean([MISS[k] for k in _sizes(40, 90)])):+.2f} MeV a "
+                  f"nucleus, 130 to 170 {float(np.mean([MISS[k] for k in _sizes(130, 170)])):+.2f}: a slow wave with size")
 def test_gap_slow_wave_with_size() -> None:
-    def s(lo: int, hi: int) -> float:
-        return float(np.mean([v for k, v in MISS.items() if lo <= k[0] + k[1] < hi]))
-    assert s(40, 90) > 0.8 and s(130, 170) < -1.0, (s(40, 90), s(130, 170))   # 0.96, -1.50 since the inner seats of 9 Dec (the light end was 1.7 below 60)
+    """Target (IAEA): at sizes 40 to 90 and 130 to 170 the formula's binding is the evaluation's within its
+    uncertainty: no slow wave with size."""
+    assert _off(_sizes(40, 90) + _sizes(130, 170)) == []
 
 
-def test_gap_count_across_the_valley_is_lower() -> None:
-    """Read on lines of fixed size alone, the count's worth is 0.92 MeV, not the 1.033 of the whole fit; kind over push stays 30."""
+def _count_across_the_valley() -> tuple[float, float]:
+    """(the count's worth, kind over push) read on lines of fixed size alone: a fit of the measured bindings"""
     by: dict[int, list[tuple[int, int]]] = {}
     for k in M:
         if k[0] + k[1] >= 16:
@@ -360,8 +430,21 @@ def test_gap_count_across_the_valley_is_lower() -> None:
     X[:, 0], X[:, 1], X[:, 2], X[:, 3] = c_push, c_kind, c_lay, c_odd
     lstsq_fn: Any = np.linalg.lstsq
     c: NDArray[np.float64] = lstsq_fn(X, centred(lambda Z, N: M[(Z, N)]), rcond=None)[0]
-    assert 29 < float(c[1] / c[0]) < 30.5, float(c[1] / c[0])                # 29.7
-    assert 0.90 < float(c[0]) < 0.94, float(c[0])                            # 0.920, against UNIT = 1.033
+    return float(c[0]), float(c[1] / c[0])
+
+
+def test_kind_over_push_across_the_valley_stays_thirty() -> None:
+    """Read on lines of fixed size alone (a fit of the measured bindings with the formula's columns), kind over push
+    is 29.7: the formula's thirty counts a bit of kind hold across the valley."""
+    assert 29 < _count_across_the_valley()[1] < 30.5, _count_across_the_valley()
+
+
+@expected_failure(f"read on lines of fixed size the count's worth is {_count_across_the_valley()[0]:.3f} MeV, the "
+                  f"whole fit's {nu._chart('chart_count')}")
+def test_gap_count_across_the_valley_is_lower() -> None:
+    """Target (IAEA): read on lines of fixed size alone, the count's worth is the whole fit's chart_count, to the fit's
+    printed digit (0.001 MeV): one worth across the valley and along it."""
+    assert abs(_count_across_the_valley()[0] - nu._chart("chart_count")) < 1e-3, _count_across_the_valley()
 
 
 VALLEY_FLOOR = 223      # of 244 sizes (228 with 30 counts a bit of kind, before 8 Dec; 226 before the inner seats of 9 Dec)
@@ -371,8 +454,8 @@ if __name__ == '__main__':
     bad = 0
     for n, f in tests:
         try:
-            f()
-            print('ok   ', n)
+            out = f()
+            print(f'xfail {n} -- {out[len("expected failure: "):]}' if isinstance(out, str) else f'ok    {n}')
         except AssertionError as e:
             bad += 1
             print('FAIL ', n, e)

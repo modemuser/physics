@@ -8,6 +8,7 @@ from fractions import Fraction
 from physics import codata
 from physics.modem import projection as P
 from physics.spacetime import cosmos, measured as C
+from physics.tests.targets import expected_failure, run_module
 
 KMS_MPC = 1000 / C.mpc()        # 1 km/s/Mpc in 1/s
 
@@ -20,6 +21,12 @@ def _consts():
 def _alpha_G() -> float:
     G, mp, c, hbar = _consts()
     return G * mp * mp / (hbar * c)
+
+
+def _h_machine() -> float:
+    """H0 in km/s/Mpc from 1920 and the machine's alpha_G = 2^-127 at the hinge"""
+    G, mp, c, _ = _consts()
+    return cosmos.hubble(P.gravitational_coupling(Fraction(-1, 4)), G, mp, c) / KMS_MPC
 
 
 def test_how_tightly_the_data_pin_1920() -> None:
@@ -35,15 +42,14 @@ def test_how_tightly_the_data_pin_1920() -> None:
 
 def test_the_hubble_constant_from_1920() -> None:
     """With CODATA's alpha_G, 1920 gives H0 = 67.653, 0.02 sigma from Planck (circular: 1920 came from it); with the
-    machine's 2^-127 (no modem shift on gravity) H0 = 66.99, 1.6 sigma low: the modem's 0.49 per cent on alpha_G is
-    needed. Across the six data combinations N alpha_G^2 runs 1898 (TE+lowE) to 1942 (TT+lowE), each within its
+    machine's 2^-127 (no modem shift on gravity) H0 = 66.99 km/s/Mpc (a fact of the package; Planck's H0 from it is the
+    target below). Across the six data combinations N alpha_G^2 runs 1898 (TE+lowE) to 1942 (TT+lowE), each within its
     own one sigma of 1920 (0.55 to 0.9 sigma)."""
     G, mp, c, hbar = _consts()
     H, s, _ = C.table2("H0")
     h_world = cosmos.hubble(_alpha_G(), G, mp, c) / KMS_MPC
-    h_machine = cosmos.hubble(P.gravitational_coupling(Fraction(-1, 4)), G, mp, c) / KMS_MPC
     assert abs(h_world - 67.653) < 0.001 and abs((h_world - H) / s) < 0.05
-    assert abs(h_machine - 66.99) < 0.01 and 1.5 < (H - h_machine) / s < 1.7
+    assert abs(_h_machine() - 66.99) < 0.01
     for d in C.table2_data():
         h, up, lo = C.table2("H0", d)
         n = c ** 3 / (2 * G * h * KMS_MPC * mp) * _alpha_G() ** 2
@@ -62,12 +68,23 @@ def test_fractions_of_1920_against_omega() -> None:
     assert abs((5 / 16 - Om) / s - 0.25) < 1e-9 and abs((11 / 16 - OL) / sL + 0.25) < 1e-9
 
 
+def _planck_h0_miss() -> str:
+    H, s, _ = C.table2("H0")
+    h = _h_machine()
+    return f"H0 = {h:.2f} from 1920 and alpha_G = 2^-127, Planck {H} +- {s}: {(h - H) / s:+.1f} sigma; the modem's " \
+           f"half per cent on alpha_G is not in the package's gravity"
+
+
+@expected_failure(_planck_h0_miss())
+def test_target_the_hubble_constant_from_the_package_is_plancks() -> None:
+    """Target (Planck 2018 VI, Table 2): the Hubble constant from the package (1920 combinations and the machine's own
+    alpha_G = 2^-127 in place of CODATA's G m_p^2/(hbar c)) is Planck's H0 within its 68 per cent limits."""
+    H, s, _ = C.table2("H0")
+    assert abs(_h_machine() - H) <= s, _h_machine()
+
+
 def main() -> int:
-    for k, t in list(globals().items()):
-        if k.startswith("test_"):
-            t()
-            print("ok", k)
-    return 0
+    return run_module(globals())
 
 
 if __name__ == "__main__":

@@ -3999,5 +3999,62 @@
   "records": [],
   "runs": [],
   "note": "Expected failure: identical-chronon exchange symmetry is currently assumed in quantum.exchange rather than derived from microcausality and SO+(3,1)."
+ },
+ {
+  "id": "H-168",
+  "name": "Yang-Mills non-abelian gauge field equations",
+  "kind": "root",
+  "module": "physics.gauge.yang_mills",
+  "test": "src/python/physics/tests/established/test_est_gauge.py::test_target_H_168_yang_mills_equations",
+  "tier": 1,
+  "source": "C. N. Yang and R. L. Mills, 'Conservation of Isotopic Spin and Isotopic Gauge Invariance', Phys. Rev. 96, 191-195 (1954), doi:10.1103/PhysRev.96.191 (Crossref checked).",
+  "statement": "A local non-abelian gauge symmetry G produces covariant field strength F = dA + [A, A] and dynamical Yang-Mills equations D_mu F^{mu nu} = J^nu.",
+  "cost": "months",
+  "source_status": "checked",
+  "cites": [],
+  "state": "hollow",
+  "records": [],
+  "runs": [],
+  "note": "Expected failure: E8 tick sorts roots into SU(3)xSU(2)xU(1) multiplets, but no dynamical non-abelian gauge connection or Yang-Mills action exists."
+ },
+ {
+  "id": "H-169",
+  "name": "Electroweak symmetry breaking and the Fermi constant",
+  "kind": "root",
+  "module": "physics.gauge.electroweak",
+  "test": "src/python/physics/tests/established/test_est_gauge.py::test_target_H_169_electroweak_symmetry_breaking",
+  "tier": 1,
+  "source": "S. Weinberg, 'A Model of Leptons', Phys. Rev. Lett. 19, 1264-1266 (1967), doi:10.1103/PhysRevLett.19.1264; S. L. Glashow, Nucl. Phys. 22, 579-588 (1961), doi:10.1016/0029-5582(61)90469-2; G_F = 1.1663788(6)e-5 GeV^-2 (PDG RPP 2024, p. 186) (Crossref checked).",
+  "statement": "Spontaneous breaking of SU(2)_L x U(1)_Y to U(1)_EM gives massive W/Z bosons and predicts the Fermi coupling G_F = 1 / (sqrt(2) v^2) matching PDG 2024 within uncertainty.",
+  "cost": "months",
+  "source_status": "checked",
+  "cites": [
+   "glashow1961",
+   "weinberg1967"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": [],
+  "note": "Expected failure: weak-doublet and hypercharge charges sit on E8 roots, but no Higgs VEV or W/Z mass scale predicts G_F."
+ },
+ {
+  "id": "H-170",
+  "name": "QCD asymptotic freedom and strong coupling at M_Z",
+  "kind": "root",
+  "module": "physics.gauge.qcd",
+  "test": "src/python/physics/tests/established/test_est_gauge.py::test_target_H_170_qcd_asymptotic_freedom",
+  "tier": 1,
+  "source": "D. J. Gross and F. Wilczek, 'Ultraviolet Behavior of Non-Abelian Gauge Theories', Phys. Rev. Lett. 30, 1343-1346 (1973), doi:10.1103/PhysRevLett.30.1343; H. D. Politzer, Phys. Rev. Lett. 30, 1346-1349 (1973), doi:10.1103/PhysRevLett.30.1346; alpha_s(M_Z^2) = 0.1180(9) (PDG RPP 2024, p. 172) (Crossref checked).",
+  "statement": "Non-abelian SU(3)_c colour forces negative beta function (beta_0 = 11 - 2 n_f / 3 > 0) and logarithmic running to alpha_s(M_Z^2) matching PDG 2024 within uncertainty.",
+  "cost": "months",
+  "source_status": "checked",
+  "cites": [
+   "gross1973",
+   "politzer1973"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": [],
+  "note": "Expected failure: SU(3) colour triplets appear in the E8 root decomposition, but no QCD beta function or running strong coupling alpha_s(M_Z) is derived."
  }
 ]

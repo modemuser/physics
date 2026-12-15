@@ -307,7 +307,7 @@ THINGS: dict[str, dict[str, tuple[str, str] | None]] = {
         "einstein": (r"IAEA $B>0$ ($M<Zm_p+Nm_n$); peak $B/A$ at Fe/Ni; beta and alpha decay $Q$-values",
                      T + "nuclei/test_nucleus_views.py::test_CRY_NEW_298_nucleus_relativistic"),
         "quantum": (r"light nuclei without a measured pin", T + "nuclei/test_few_body.py::test_the_scale_without_the_deuterons_pin"),
-        "statistical": (r"the whole chart's binding", T + "nuclei/test_chart.py::test_whole_table_mean_miss"),
+        "statistical": (r"the whole chart's binding", T + "nuclei/test_chart.py::test_target_every_binding_of_the_chart_is_iaeas"),
         "newton": (r"Coulomb push tilts IAEA valley $N/Z$: $1\to>1.5$",
                    T + "nuclei/test_nucleus_views.py::test_CRY_NEW_299_nucleus_newtonian"),
     },

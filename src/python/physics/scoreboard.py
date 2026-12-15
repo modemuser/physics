@@ -231,15 +231,15 @@ def _codata_compared() -> dict[str, Compare]:
             "k_B, hbar, c the SI's"),
         "weak mixing angle": Compare(
             lambda: float(unification.hinge_weak_angle()), "physics.modem.unification.hinge_weak_angle",
-            "physics.tests.test_layers_sheet::test_rates_and_couplings_through_the_six_layers",
+            "physics.tests.test_layers_sheet::test_target_the_weak_mixing_angle_from_the_package_is_codatas",
             "15/64 at the hinge against CODATA's on-shell angle"),
         "electron mag. mom. anomaly": Compare(
             _electron_anomaly, "physics.particles.anomalous_moment.one_loop_modem_value",
-            "physics.tests.particles.test_anomalous_moment::test_the_modems_read_out_against_the_measured_moment",
+            "physics.tests.particles.test_anomalous_moment::test_target_the_electron_anomaly_is_codatas",
             "alpha put in"),
         "muon mag. mom. anomaly": Compare(
             _muon_anomaly, "physics.particles.anomalous_moment.anomaly",
-            "physics.tests.particles.test_anomalous_moment::test_against_schwinger_a_miss_by_ten",
+            "physics.tests.particles.test_anomalous_moment::test_target_the_muon_anomaly_is_codatas",
             "the electron's first line (the test spans all five), alpha put in"),
         "Newtonian constant of gravitation over h-bar c": Compare(
             _alpha_g_over_proton_squared, "physics.modem.tick_laws.gravitational_coupling",
@@ -397,7 +397,7 @@ def _nist_rows() -> list[Row]:
             out.append(_row(*args, compare=cmp))
         elif outer in ("2p", "3p"):
             cmp = Compare(partial(_hartree_fock, z), "physics.atoms.field.hartree_fock.first_ionization",
-                          "physics.tests.atoms.test_field::test_first_ionization_takes_the_p_electron", _HF)
+                          "physics.tests.atoms.test_field::test_target_the_first_ionization_of_the_p_rows_is_nists", _HF)
             out.append(_row(*args, compare=cmp))
         elif outer is not None and int(outer[:-1]) <= 3 or sym in ("Ag", "Au"):
             out.append(_row(*args, why="computed by atoms.field.hartree_fock.first_ionization; no test compares it "
@@ -463,7 +463,7 @@ def _iaea_rows() -> list[Row]:
             out.append(_row(*args, inp=IAEA_INPUTS[(z, n)]))
         elif (z, n) in ground:
             out.append(_row(*args, compare=Compare(partial(_chart, z, n), "physics.nuclei.chart.binding",
-                                                   "physics.tests.nuclei.test_chart::test_whole_table_mean_miss",
+                                                   "physics.tests.nuclei.test_chart::test_target_every_binding_of_the_chart_is_iaeas",
                                                    _CHART)))
         elif (z, n) in SWAP_CLUSTERS:
             out.append(_row(*args, compare=Compare(partial(_swap, z, n), "physics.nuclei.force.exchange.cluster_gain",
@@ -498,7 +498,7 @@ def _hubble_kms_mpc() -> float:
 def _planck_rows() -> list[Row]:
     from physics.spacetime import measured as SM
     compared = {"H0": Compare(_hubble_kms_mpc, "physics.spacetime.cosmos.hubble",
-                              "physics.tests.spacetime.test_cosmos::test_the_hubble_constant_from_1920",
+                              "physics.tests.spacetime.test_cosmos::test_target_the_hubble_constant_from_the_package_is_plancks",
                               "the machine's alpha_G = 2^-127 and config's universe_combinations = 1920, which was "
                               "read from this H0 with CODATA's alpha_G (circular)")}
     out = []

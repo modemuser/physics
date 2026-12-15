@@ -28,8 +28,6 @@ CENSUS_MODULES = ("physics.tests.test_alphabet", "physics.tests.e8.test_first_nu
 UNUSED_ALLOWED: dict[str, str] = {
     "atoms.field.self_consistent.HARTREE_CM": "the Hartree energy per cm beside HARTREE_EV; no reader yet",
     "cheatsheet.STOREY_LAYERS": "which layers sit at a storey; a comment still cites it, LAYERS_AT does the work",
-    "config:observer_directions_continuous": "an interpretation in the ledger; no module reads it yet",
-    "config:place_order": "an interpretation in the ledger; no module reads it yet",
     "cube.FRAME_AXES": "the names of the three frame axes, documentation of ON_FRAME_AXES beside it",
     "labels.OUTPUTS": "every output label built at import; no reader yet",
     "machine_sheet.PARTS": "a test pointer the machine sheet no longer cites",

@@ -136,6 +136,20 @@ def tick_keeps(p: float, seed: int = 0) -> bool:
     return bool(abs(np.sum(np.abs(m @ x) ** p) - np.sum(np.abs(x) ** p)) < 1e-10)
 
 
+def certain_reading(psi: NDArray[np.float64]) -> Mat:
+    """The reading certain on the line of psi, read under config 'observer_directions_continuous' (put in): with the
+    observer's directions continuous, a reading not below nothing in every direction and certain on psi is
+    M = psi psi^T (|psi| = 1), the Born rule. Under any other value only the stage's lines constrain M, and M is not
+    fixed: certainty_gap gives how far it may depart."""
+    from physics import config
+    name = "observer_directions_continuous"
+    if config.get(name) != config.DEFAULTS[name].value:
+        raise ValueError(f"{name} = {config.get(name)!r}: on the lattice's lines alone the reading certain on psi is "
+                         "not fixed (certainty_gap: 1/2 on the roots' lines)")
+    u = np.asarray(psi, dtype=np.float64) / np.linalg.norm(psi)
+    return np.outer(u, u)
+
+
 def reading(state: Mat, line: NDArray[np.float64]) -> float:
     """The share read on a line: r^T M r (M = psi psi^T for a state psi: the Born rule (r . psi)^2)."""
     r = line / np.linalg.norm(line)

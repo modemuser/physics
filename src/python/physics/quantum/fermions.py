@@ -89,7 +89,11 @@ def net_vacuum(n_places: int) -> NDArray[np.complex128]:
 
 def machine_order(coords: NDArray[np.int64], L: int) -> NDArray[np.int64]:
     """The machine's counting order of places (put in, config 'place_order'): a place's rank is its number when the
-    net's places are counted coordinate by coordinate, (x, y, z) -> (x mod L) L^2 + (y mod L) L + (z mod L)."""
+    net's places are counted coordinate by coordinate, (x, y, z) -> (x mod L) L^2 + (y mod L) L + (z mod L). Any other
+    value of the setting names no order the code knows."""
+    from physics import config
+    if config.get("place_order") != config.DEFAULTS["place_order"].value:
+        raise ValueError(f"place_order = {config.get('place_order')!r}: the code counts places in the machine's order only")
     w = np.mod(np.asarray(coords, dtype=np.int64), L)
     return np.asarray(w[..., 0] * L * L + w[..., 1] * L + w[..., 2], dtype=np.int64)
 

@@ -168,6 +168,29 @@ def test_put_ins_and_constants_live_in_config() -> None:
     assert typed == [], typed
 
 
+def test_every_setting_is_read() -> None:
+    """15 Dec: a Setting that nothing reads is a number nobody watches. Every Setting's name (or an alias of it) is
+    read somewhere in the package outside config.py: as a string (config.get("name"), config.setting("name"), a
+    BORROWED_LAWS entry) or as a keyword (config.override(name=...))."""
+    import ast, os
+    root = os.path.dirname(os.path.abspath(config.__file__))
+    seen: set[str] = set()
+    for d, _, fs in os.walk(root):
+        for f in fs:
+            p = os.path.join(d, f)
+            if not f.endswith(".py") or p == os.path.abspath(config.__file__):
+                continue
+            for n in ast.walk(ast.parse(open(p).read())):
+                if isinstance(n, ast.Constant) and isinstance(n.value, str):
+                    seen.add(n.value)
+                elif isinstance(n, ast.keyword) and n.arg:
+                    seen.add(n.arg)
+    names = {a: c for a, c in config._ALIASES.items()}
+    read = {names.get(n, n) for n in seen}
+    unread = sorted(n for n in config.DEFAULTS if n not in read)
+    assert unread == [], f"Settings nothing reads: {unread}"
+
+
 if __name__ == "__main__":
     for name in sorted(n for n in globals() if n.startswith("test_")):
         globals()[name]()

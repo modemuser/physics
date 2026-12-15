@@ -26,7 +26,7 @@ def test_every_frame_reading_is_a_quadratic_form() -> None:
     assert B.frame_readings_are_quadratic()
     psi = np.random.default_rng(2).normal(size=8)
     psi /= np.linalg.norm(psi)
-    state = np.outer(psi, psi)
+    state = B.certain_reading(psi)  # psi psi^T under the observer's continuous directions (config)
     x = B.root_lines()
     for f in B.frames()[::97]:
         assert abs(sum(B.reading(state, x[i]) for i in f) - 1.0) < 1e-12

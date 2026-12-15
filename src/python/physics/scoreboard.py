@@ -35,6 +35,8 @@ The unit of entry, the whole data set as the denominator:
     summary()    per data set the count of each class and the total
     recall(row)  the row's package call made again, uncached
     classify(ours, measured, uncertainty, lower_limit=False)   (class, deviation in sigma, relative deviation)
+    deviation_summary(dataset, functions, kinds)   how close the compared rows come, whatever the error bars: the
+                 median relative deviation, the rms, the counts within 1 and 0.1 per cent (the papers tie to it)
 """
 from __future__ import annotations
 
@@ -383,8 +385,10 @@ _HF = "Hartree-Fock from NIST's ground configuration (configurations averaged, n
 
 
 def _nist_rows() -> list[Row]:
-    import re
-    from fractions import Fraction
+    return _nist_ionization_rows() + list(_nist_hydrogen_rows())
+
+
+def _nist_ionization_rows() -> list[Row]:
     from physics.atoms import measured as AM
     out = []
     for z, (sym, v) in AM.ionization_energies(0).items():
@@ -404,6 +408,16 @@ def _nist_rows() -> list[Row]:
                                        "with NIST"))
         else:
             out.append(_row(*args))
+    return out
+
+
+@lru_cache(maxsize=1)
+def _nist_hydrogen_rows() -> tuple[Row, ...]:
+    """NIST's levels of hydrogen, H I (cached apart: the lens is fast, the ionization rows' Hartree-Fock is not)"""
+    import re
+    from fractions import Fraction
+    from physics.atoms import measured as AM
+    out = []
     per_cm = si.convert(1, "eV", "cm^-1")
     for r in AM.nist_levels("H I"):
         c, J, v = r["config"], r["J"], r["level"]
@@ -427,7 +441,7 @@ def _nist_rows() -> list[Row]:
         else:
             out.append(_row(*args, why="the lens gives the levels by n, l and j; NIST's level of the whole shell n "
                                        "is not computed"))
-    return out
+    return tuple(out)
 
 
 # ---------------------------------------------------------------------------------------------------- IAEA
@@ -453,18 +467,31 @@ def _chart(z: int, n: int) -> float:
     return float(chart.binding(z, n))
 
 
+@lru_cache(maxsize=1)
+def _iaea_chart_rows() -> dict[tuple[int, int], Row]:
+    """the bindings the cluster chart is compared with (cached apart: the chart is fast, the swap and the spins not)"""
+    from physics.nuclei import measured as NM
+    ground = NM.ground_states()
+    out = {}
+    for (z, n), (b, u) in NM.bindings().items():
+        if (z, n) in ground and (z, n) not in IAEA_INPUTS:
+            out[(z, n)] = _row("IAEA", ("binding", z, n), f"binding of Z = {z}, N = {n}", "MeV", b, u,
+                               compare=Compare(partial(_chart, z, n), "physics.nuclei.chart.binding",
+                                               "physics.tests.nuclei.test_chart::test_target_every_binding_of_the_chart_is_iaeas",
+                                               _CHART))
+    return out
+
+
 def _iaea_rows() -> list[Row]:
     from physics.nuclei import established, measured as NM
-    ground = NM.ground_states()
+    charted = _iaea_chart_rows()
     out = []
     for (z, n), (b, u) in NM.bindings().items():
         args = ("IAEA", ("binding", z, n), f"binding of Z = {z}, N = {n}", "MeV", b, u)
         if (z, n) in IAEA_INPUTS:
             out.append(_row(*args, inp=IAEA_INPUTS[(z, n)]))
-        elif (z, n) in ground:
-            out.append(_row(*args, compare=Compare(partial(_chart, z, n), "physics.nuclei.chart.binding",
-                                                   "physics.tests.nuclei.test_chart::test_target_every_binding_of_the_chart_is_iaeas",
-                                                   _CHART)))
+        elif (z, n) in charted:
+            out.append(charted[(z, n)])
         elif (z, n) in SWAP_CLUSTERS:
             out.append(_row(*args, compare=Compare(partial(_swap, z, n), "physics.nuclei.force.exchange.cluster_gain",
                                                    "physics.tests.nuclei.test_force::"
@@ -515,13 +542,20 @@ _BUILDERS: tuple[tuple[str, Callable[[], list[Row]]], ...] = (
 _CALLS: dict[tuple[str, tuple], Callable[[], float]] = {}
 
 
+@lru_cache(maxsize=None)
+def _rows(dataset: str) -> tuple[Row, ...]:
+    """one data set's rows (cached apart, so a summary of one data set does not build the other four)"""
+    t = time.perf_counter()
+    out = tuple(dict(_BUILDERS)[dataset]())
+    SECONDS[dataset] = time.perf_counter() - t
+    return out
+
+
 @lru_cache(maxsize=1)
 def _table() -> tuple[Row, ...]:
     out: list[Row] = []
-    for ds, build in _BUILDERS:
-        t = time.perf_counter()
-        out += build()
-        SECONDS[ds] = time.perf_counter() - t
+    for ds, _ in _BUILDERS:
+        out += _rows(ds)
     return tuple(out)
 
 
@@ -533,6 +567,9 @@ def table() -> list[Row]:
 def refresh() -> None:
     """forget the cached board (after config.override, say)"""
     _table.cache_clear()
+    _rows.cache_clear()
+    _nist_hydrogen_rows.cache_clear()
+    _iaea_chart_rows.cache_clear()
     _CALLS.clear()
 
 
@@ -550,3 +587,49 @@ def recall(row: Row) -> float:
     """the row's package call made again (not cached by the board)"""
     _table()
     return _CALLS[(row.dataset, row.key)]()
+
+
+# ---------------------------------------------------------------------------------------------------- how close
+
+CHART_LAW = "physics.nuclei.chart.binding"                                   # the cluster chart's rows of the IAEA
+HYDROGEN_LAWS = ("physics.modem.lens.level_speed", "physics.modem.lens.seen_binding")   # Dirac's levels through the lens
+BANDS = (10 ** -2, 10 ** -3)            # the relative deviations a summary counts within: one per cent, one per mille
+
+
+# parts of a data set that build alone, keyed (dataset, functions, kinds) as deviation_summary is called: the same rows
+# the table holds (each part is cached and the table's builder takes it), without the slow rest of the data set
+_PARTS: dict[tuple, Callable[[], tuple[Row, ...]]] = {
+    ("NIST", HYDROGEN_LAWS, ("H I",)): _nist_hydrogen_rows,
+    ("IAEA", (CHART_LAW,), None): lambda: tuple(_iaea_chart_rows().values())}
+
+
+def deviations(pairs: list[tuple[float, float]], unit: str = "") -> dict:
+    """How close a list of (ours, measured) comes, whatever the error bars: count; median and largest |relative
+    deviation| (median_percent the median in per cent); the rms and the mean of |ours - measured| in the unit; how
+    many lie within each of BANDS (bands_percent the bands in per cent)."""
+    rel = sorted(abs(o - m) / abs(m) for o, m in pairs)
+    n = len(rel)
+    median = (rel[(n - 1) // 2] + rel[n // 2]) / 2
+    per_cent = 10 ** 2
+    return {"count": n, "median": median, "median_percent": median * per_cent, "largest": rel[-1],
+            "rms": math.sqrt(sum((o - m) ** 2 for o, m in pairs) / n), "mean": sum(abs(o - m) for o, m in pairs) / n,
+            "unit": unit,
+            "within": tuple(sum(x <= b for x in rel) for b in BANDS),
+            "bands_percent": tuple(b * per_cent for b in BANDS)}
+
+
+def deviation_summary(dataset: str, functions: tuple[str, ...] | None = None,
+                      kinds: tuple[str, ...] | None = None) -> dict:
+    """deviations() of a data set's compared rows (those with a value of ours and a relative deviation), only those
+    whose package function is in `functions` and whose key's kind is in `kinds` where these are given; the unit is
+    the rows' own when they share one. E.g. deviation_summary("IAEA", (CHART_LAW,)): the cluster chart against every
+    IAEA binding it is compared with; deviation_summary("NIST", HYDROGEN_LAWS, kinds=("H I",)): hydrogen's levels."""
+    alone = _PARTS.get((dataset, functions, kinds))
+    source = alone() if alone is not None else _rows(dataset)              # the same rows the table holds, cached
+    rows = [r for r in source if r.ours is not None and r.relative is not None
+            and (functions is None or r.function in functions) and (kinds is None or r.key[0] in kinds)]
+    units = {r.unit for r in rows}
+    out = deviations([(r.ours, r.measured) for r in rows], units.pop() if len(units) == 1 else "")
+    if not out["unit"]:
+        out["rms"] = out["mean"] = None                                       # no rms or mean across units
+    return out

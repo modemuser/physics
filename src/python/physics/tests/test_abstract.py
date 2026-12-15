@@ -71,6 +71,9 @@ CLAIMS = (
     "the sum of the events of two",
     "the phase sigma_e sigma_o = 2/9",
     "the lepton mass ratios",
+    "the chart's bindings",
+    "the chart's two fitted numbers",
+    "hydrogen's levels in NIST's table",
     "what we put in is counted once",
 )
 # The targets the abstract names as not yet reached (each must have a '% not yet:' line).

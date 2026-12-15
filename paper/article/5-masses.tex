@@ -17,6 +17,12 @@
 % Numbers: physics.particles.koide_table.lepton_ratios(), measured_lepton_ratios(), lepton_ratio_deviation(),
 % phase(), event_angle(), foot_angle(); neutrino_table.phase(), splitting_ratio(masses()), measured_ratio("normal"),
 % phases_reaching(...), brannen_phase(); colour_table.phase(sector, rule), asks(); quark_angle.triple("leptons").
+% The last subsection (15 Dec), how close the nuclei and hydrogen come: CRY-NEW-442 (with CRY-1869, CRY-NEW-371,
+% CRY-NEW-112, CRY-NEW-258, CRY-NEW-259, CRY-NEW-430). Numbers: physics.scoreboard.deviation_summary("IAEA",
+% (CHART_LAW,)), deviation_summary("NIST", HYDROGEN_LAWS, kinds=("H I",)), physics.nuclei.weizsaecker.side_by_side();
+% tests: test_scoreboard.py::test_the_chart_gives_iaeas_bindings_to_a_median_deviation_under_a_fifth_of_a_per_cent,
+% ::test_the_lens_gives_nists_hydrogen_levels_to_parts_in_a_million; nuclei/test_chart.py::
+% test_weizsaeckers_five_terms_are_a_least_squares_fit_on_the_charts_nuclides, ::test_the_chart_beside_weizsaecker_on_the_same_nuclides.
 \section{The masses}\label{sec:masses}
 
 The masses of the three families are where the standard model keeps most of its free numbers: nine charged masses, and the neutrinos' beside them. In this section we derive what the family structure of section~2 forces on them and what it does not. There are four steps. The cycle of the three families forces any family table to be a circulant, which is Koide's form~\cite{koide1982,koide1983} with Brannen's phase~\cite{brannen2006}; the form alone carries no content, since any three masses can be written in it. Koide's $Q = 2/3$ is the statement that the table's staying part weighs as much as its moving part, which is Foot's angle~\cite{foot1994}, a quarter of the half turn. The sum of the three events of two round the cycle is such a table, and with the phase read from the pairs that the Dirac mass joins, it gives the charged-lepton ratios. The same rule, applied unchanged to the neutrinos and the quarks, does not reach their measured values, and we say by how much.
@@ -194,3 +200,50 @@ with equality only when the three phases agree, and a step of colour alone, $1 \
 But the clock of two does not part up from down. Split the hand $h(a, b) = \langle a, (W - W^{-1})b\rangle$ by the tick's clocks, with the projectors $\sum_t c_d(t)\,W^t/\daleth$ from Ramanujan's sums, $d = 1, 2, 3, 5$, which add to one. On every entry of the three Dirac tables the clock of two gives nothing, since $W = W^{-1} = -1$ there, and the steady line and the clock of three give nothing either: the whole hand, the up quarks' antisymmetry with it, is the clock of five's \mk{C CRY-NEW-428}. The Dirac tables' cycle invariant is $-1$ in all three sectors whatever the clock of two's sign on their rows: it is unchanged by signs on rows and columns, and on the doublet's mode each table is $\sqrt2$ times itself \mk{C CRY-NEW-428}. The package puts up and down on different modes of the clock of two at one phase and one $|c|/d$.
 
 \paragraph{Not reached.} The quark masses are not reached. No table the package builds, on three cells or on nine, under any of the three phase rules, gives $m_s/m_d$ and $m_b/m_s$, or $m_c/m_u$ and $m_t/m_c$, within two errors at one scale, nor the down or the up quarks' $Q$: the singlet keeps $Q = 2/3$ ($50/147$ for the nine-cycle) against about $0.74$ and $0.87$, and the phases near $1/4$ stand against asks of about $0.105$ and $0.061$. Each is a failing test that states its target (section~6 and appendix~B) \mk{CRY-NEW-427, CRY-NEW-428}. What raises moving above the half share, and what gives up and down different phases, are open.
+
+\subsection{How close the nuclei and hydrogen come}\label{sec:masses-how-close}
+
+Two tables of measured masses are reached to a fraction of a per cent and less, though not within their measured errors, which are keV and less: every nuclear binding and every level of hydrogen within its error stays a target, a failing test (section~6 and appendix~B). We give the comparison whole, with what is put in, and with the fair benchmark beside it.
+
+\paragraph{The nuclear chart.} Take helium-4 as the unit and pile $U = A/4$ units on a net of twelve neighbours. With $B_\alpha$ and $B_d$ the measured bindings of helium-4 and the deuteron,
+\[
+B(Z, N) = U B_\alpha + a_P\big[P(U) - 1\big] - a_U\big[K(Z, N) - U K(2, 2)\big] - 20\ln 2\; B_d\,\Big[\log_2\tbinom{A}{A/2} - \log_2\tbinom{A}{Z}\Big],
+\]
+\[
+K(Z, N) = Z^2\,\Gamma(\tfrac{A}{2}) - Z + \tfrac14\big(L + L_{\rm in}\big) + 3\,\epsilon\,o, \qquad \epsilon = 1 - \frac{P(U)}{6U},
+\]
+where $P(U)$ counts the touching pairs of the closest pile, $\Gamma(k)$ is the net's lattice Green function averaged over the pairs of the $k$ points nearest a centre (the protons' push), $L$ and $L_{\rm in}$ count open layers, $o$ the odd kinds, and the last bracket the bits short of the most it could take to say which nucleons are protons, $(N - Z)^2/(2A\ln 2)$ to second order. No nucleon is held at a loss: $B$ is the largest value on the way down, and helium-4 comes out exactly. What is borrowed and what is put in, each a setting of the package \mk{D CRY-1869; C CRY-NEW-371}:
+\begin{itemize}
+\item borrowed: the formula's form, a semi-empirical cluster formula (\texttt{law\_nuclear\_cluster\_formula}); the signs and pair forms of its volume, kind and push terms are found from the nucleon roots \mk{C CRY-NEW-112}, their sizes are not;
+\item measured: $B_\alpha$ and $B_d$, the units;
+\item fitted: $a_P$ a touching pair and $a_U$ a count, by least squares on the nuclides with $Z, N \ge 8$;
+\item put in: the weights of push, layers and odd, the inner layer and its range, the pair left out, the twenty positions of a bit and the closures; several were set with the measured table in view.
+\end{itemize}
+
+\paragraph{The benchmark.} Weizs\"acker's semi-empirical formula~\cite{weizsacker1935,bethe1936},
+\[
+B(Z, N) = a_V A - a_S A^{2/3} - a_C\,\frac{Z(Z - 1)}{A^{1/3}} - a_A\,\frac{(N - Z)^2}{A} + a_p\,\frac{\delta}{A^{1/2}},
+\]
+$\delta = +1, -1, 0$ for even-even, odd-odd and odd $A$, is fitted by least squares, five coefficients, to the same measured bindings the chart is compared with; it is a borrowed yardstick in the package (\texttt{nuclei.weizsaecker}), not our physics. On the IAEA's 2539 measured bindings with $Z, N \ge 2$, helium-4 left out as the unit~\cite{iaea2026}:
+\begin{center}\small
+\begin{tabular}{lcc}
+\toprule
+ & cluster chart & Weizs\"acker \\
+\midrule
+fitted numbers & 2 & 5 \\
+measured inputs & $B_\alpha$, $B_d$ & none \\
+median $|\Delta B|/B$ & $0.13\%$ & $0.18\%$ \\
+within $1\%$ & 2387 & 2308 \\
+within $0.1\%$ & 1059 & 851 \\
+rms of $\Delta B$ & $2.21$ MeV & $3.54$ MeV \\
+mean $|\Delta B|$ & $1.69$ MeV & $2.51$ MeV \\
+\bottomrule
+\end{tabular}
+\end{center}
+\mk{D CRY-NEW-442, CRY-1869}. The chart is closer on every measure, with fewer fitted numbers and more put in; its two measured units and its ratios set in view of the table are the price. The comparison with the published mass formulas that carry full shell corrections is open. The chart holds too little along $Z$ or $N = 50$ and $82$ and too much above lead \mk{D CRY-1869}: these are the shapes its failing tests state.
+
+\paragraph{Hydrogen's levels.} Dirac's Coulomb levels~\cite{dirac1928} are the electron's mass read through the projection: with $\kappa = j + \tfrac12$, $\gamma = \sqrt{\kappa^2 - \alpha_{\rm em}^2}$ and $n_r = n - \kappa$,
+\[
+E_{nj} = \mu\,\mathrm{sech}\,\eta_{nj} = \mu\sqrt{1 - u_{nj}^2}, \qquad u_{nj} = \tanh\eta_{nj} = \frac{\alpha_{\rm em}}{\sqrt{n_r^2 + 2n_r\gamma + \kappa^2}},
+\]
+which is $\alpha_{\rm em}/n$, Bohr's speed, on the circular levels \mk{C CRY-NEW-258}; Fock's sphere gives the same levels' degeneracy, its fourth coordinate the modem's $u$ \mk{C CRY-NEW-430}. Put in: the measured $\alpha_{\rm em}$ and Coulomb's law; the reduced mass $\mu$ is the PDG's~\cite{pdg2026}. Against all 66 levels of hydrogen in NIST's table that the lens names, the ionization limit with them~\cite{kramida2024}, the levels above the ground $\mu(\mathrm{sech}\,\eta_{nj} - \mathrm{sech}\,\eta_{1,1/2})$ have a median relative deviation of $2.5\times10^{-6}$ and a largest of $3.3\times10^{-6}$. Their rms, $0.27\ \mathrm{cm}^{-1}$, is the ground's Lamb shift~\cite{lamb1947}: every level lies below the lens's by $L(nl) - L(1s)$, a difference of Lamb shifts \mk{D CRY-NEW-442, CRY-NEW-259}. The Lamb shift carries $\ln\alpha_{\rm em}$ and is no term of the lens, a series in $\alpha_{\rm em}^2$; the package adds it at leading order, from Bethe's logarithm~\cite{bethe1947} and the screening pairs \mk{C CRY-NEW-341}.

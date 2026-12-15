@@ -12,6 +12,7 @@ Only measured bindings are used; the evaluators' estimates in the file (column m
 from __future__ import annotations
 
 import csv
+import math
 import os
 import sys
 from collections.abc import Callable
@@ -327,6 +328,47 @@ def test_leaving_one_pair_out_beats_counting_all():
 def test_the_fitted_numbers_are_the_fit():
     _miss, (pair, unit) = refit(columns)
     assert abs(pair - nu._chart("chart_pair")) < 0.002 and abs(unit - nu._chart("chart_count")) < 0.001, (pair, unit)
+
+
+# ------------------------------------------------------------------------------------------------ the yardstick
+# The fair comparison a referee asks for (15 Dec): Weizsaecker's five terms (borrowed, nuclei.weizsaecker), fitted by
+# least squares to the same measured nuclides the chart is compared on. Facts, either way they come out.
+
+def test_weizsaeckers_five_terms_are_a_least_squares_fit_on_the_charts_nuclides():
+    """The yardstick's five coefficients are the least-squares fit on the nuclides the chart is compared with (the
+    residual is orthogonal to every column), they have the textbook's signs and sizes (volume about 15.7, surface
+    about 17, Coulomb about 0.7, asymmetry about 22, pairing about 12 MeV), and its count of fitted numbers is five."""
+    from physics.nuclei import weizsaecker as W
+    keys = W.chart_nuclides()
+    assert len(keys) == len(M) - 1 and (2, 2) not in keys
+    c = W.fit()
+    assert tuple(c) == W.COEFFICIENTS and W.fitted_count() == 5
+    measured = W.measured(keys)
+    X = np.array([W.columns(*k) for k in keys])
+    y = np.array([measured[k] for k in keys])
+    r = y - X @ np.array(list(c.values()))
+    assert np.all(np.abs(X.T @ r) < 1e-9 * np.abs(X.T @ y)), X.T @ r
+    lo = {"volume": 14.5, "surface": 15, "coulomb": 0.6, "asymmetry": 19, "pairing": 8}
+    hi = {"volume": 17, "surface": 20, "coulomb": 0.8, "asymmetry": 26, "pairing": 15}
+    assert all(lo[n] < c[n] < hi[n] for n in W.COEFFICIENTS), c
+
+
+def test_the_chart_beside_weizsaecker_on_the_same_nuclides():
+    """On the same nuclides, the chart (two fitted numbers, beside the measured helium-4 and deuteron and its put-in
+    ratios) against Weizsaecker's five fitted terms: the chart's median relative deviation, rms in MeV and share
+    within 1 per cent are each better, as are its mean absolute deviation and its share within 0.1 per cent (today
+    0.13 against 0.18 per cent, 2.21 against 3.54 MeV rms, 2387 against 2308 of 2539 within 1 per cent, 1059 against
+    851 within 0.1, 1.69 against 2.51 MeV in the mean), and the chart's deviations are the scoreboard's."""
+    from physics import scoreboard
+    from physics.nuclei import weizsaecker as W
+    side = W.side_by_side()
+    ch, ws = side["chart"], side["weizsaecker"]
+    assert side["fitted"] == {"chart": 2, "weizsaecker": 5}
+    board = scoreboard.deviation_summary("IAEA", (scoreboard.CHART_LAW,))
+    assert ch["count"] == ws["count"] == board["count"] and math.isclose(ch["median"], board["median"])
+    assert ch["within"] == board["within"] and math.isclose(ch["rms"], board["rms"])
+    assert ch["median"] < ws["median"] and ch["rms"] < ws["rms"] and ch["within"][0] > ws["within"][0], side
+    assert ch["mean"] < ws["mean"] and ch["within"][1] > ws["within"][1], side
 
 
 # ------------------------------------------------------------------------------------------------ the targets

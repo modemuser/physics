@@ -263,6 +263,43 @@ def test_the_classes_and_the_close_setting() -> None:
         assert board.classify(1 + close / 2, 1.0, close / 10)[0] == "missed"
 
 
+# ---------------------------------------------------------------------------------------------------- how close
+# Facts about the board's deviations (15 Dec), not targets: the target, every entry within its measured error, stays
+# the expected failure of its data set above. These say how close the package comes where it is not within error, by
+# the board's own rows, so the papers tie their sentences to deviation_summary.
+
+def test_the_chart_gives_iaeas_bindings_to_a_median_deviation_under_a_fifth_of_a_per_cent() -> None:
+    """The cluster chart (nuclei.chart.binding: two fitted numbers, helium-4 and the deuteron measured) against every
+    IAEA binding it is compared with: a median relative deviation under 0.2 per cent; over nine in ten within 1 per
+    cent and over two in five within 0.1 per cent (today 0.13 per cent; 2387 and 1059 of 2539). The summary is the
+    rows' own: their count and their median."""
+    board = _board()
+    s = board.deviation_summary("IAEA", (board.CHART_LAW,))
+    rows = [r for r in board.table() if r.dataset == "IAEA" and r.function == board.CHART_LAW]
+    assert s["count"] == len(rows) == len(NM.ground_states()) - 1                      # helium-4 is the unit, an input
+    rel = sorted(abs(r.relative) for r in rows)
+    assert math.isclose(s["median"], (rel[(len(rel) - 1) // 2] + rel[len(rel) // 2]) / 2)
+    assert s["unit"] == "MeV" and s["rms"] > 0
+    assert s["median"] < 2e-3, s
+    wide, narrow = s["within"]
+    assert s["bands_percent"] == (1, 0.1)
+    assert wide == sum(x <= 1e-2 for x in rel) and narrow == sum(x <= 1e-3 for x in rel)
+    assert wide > 0.9 * s["count"] and narrow > 0.4 * s["count"], s
+
+
+def test_the_lens_gives_nists_hydrogen_levels_to_parts_in_a_million() -> None:
+    """Dirac's levels through the lens (modem.lens.level_speed and seen_binding; alpha put in, the reduced mass from
+    the PDG) against every hydrogen level NIST lists that the lens names, the ionization limit with them: every one
+    within 10^-5, the median under 3 parts in a million (today 2.5e-6 on 66, the largest 3.3e-6; the rms, 0.27 cm^-1,
+    is the ground's Lamb shift, no term of the lens; atoms.lamb adds it at leading order)."""
+    board = _board()
+    s = board.deviation_summary("NIST", board.HYDROGEN_LAWS, kinds=("H I",))
+    rows = [r for r in board.table() if r.dataset == "NIST" and r.key[0] == "H I" and r.function in board.HYDROGEN_LAWS]
+    assert s["count"] == len(rows) and s["unit"] == "cm^-1"
+    assert s["median"] < 3e-6 and s["largest"] < 1e-5, s
+    assert s["within"][1] == s["count"]
+
+
 def main() -> int:
     return run_module(globals())
 

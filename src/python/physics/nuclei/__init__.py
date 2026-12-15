@@ -16,5 +16,6 @@ From the bottom up:
     few_body      a few nucleons walking on the raster: the light nuclei
     sweep         pin and sweep of the light nuclei
     chart         every nuclide's binding from helium-4 units: the chart of nuclides
+    weizsaecker   Weizsaecker's five terms fitted to the same nuclides: a borrowed yardstick beside the chart
 """
 from physics.nuclei.nucleus import Nucleus  # noqa: F401  (the one object for a nucleus)

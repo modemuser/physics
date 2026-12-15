@@ -140,7 +140,7 @@ def test_bit_driven_mirror_ticks_and_is_reversible():
         m.random(seed=6)
     start = a.S.copy()
     a.step(211); b.step(211)
-    assert bool((a.S != E.WPOW[211 % 30][b.S]).any())          # not the plain rule carried along by the tick
+    assert bool((a.S != E.TICK_POW[211 % 30][b.S]).any())          # not the plain rule carried along by the tick
     a.unstep(211)
     assert a.t == 0 and bool((a.S == start).all())
     u = E.Mirror(32, bits=True)                          # a uniform plate stays one chronon (a root with its opposite)
@@ -248,8 +248,8 @@ def test_the_period_five_roots_are_the_differences_on_the_electrons_ring():
     assert sorted(np.bincount(E.PURE)[[2, 3, 5]].tolist()) == [2, 6, 20]
     e = E.roots_of('e', (0,))[0]
     ring = [e]
-    while int(E.WPERM[ring[-1]]) != e:
-        ring.append(int(E.WPERM[ring[-1]]))
+    while int(E.TICK_PERM[ring[-1]]) != e:
+        ring.append(int(E.TICK_PERM[ring[-1]]))
     assert len(ring) == 5 and all(E.PROD[a, b] == 1 for a in ring for b in ring if a != b)
     diff = {int(E.REFL[E.NEG[b], a]) for a in ring for b in ring if a != b}           # a - b
     assert diff == set(np.nonzero(E.PURE == 5)[0].tolist())
@@ -259,7 +259,7 @@ def test_an_electron_and_a_late_positron_fuse_and_split_again():
     p = E.Plate(64, 'ii')
     p.meet, p.track = 'fuse', True
     e = E.roots_of('e', (0,))[0]
-    for root in (e, int(E.NEG[E.WPERM[e]])):
+    for root in (e, int(E.NEG[E.TICK_PERM[e]])):
         k0 = len(p.root); p.add_disc((32, 32), 4, per_pixel=1); p.root[k0:] = root
     n, c0, r0 = len(p.root), p.c.copy(), p.root.copy()
     p.step(40)
@@ -353,13 +353,13 @@ def test_the_sheet_that_holds():
 
 def test_free_outside_held_inside():
     """The combined rule, exact fractions: the place enters only as its difference from the group's centre, and every
-    tick each state's difference from the group's mean goes to -W^-1 of itself.  An electron and the quark root QUARK stay
+    tick each state's difference from the group's mean goes to -w^-1 of itself.  An electron and the quark root QUARK stay
     within half a link for 240 ticks while their centre moves as the mean of the two lone motions; states stay whole
     in halves.  Without the trade the same two part."""
     Li = np.array(E.LOOP.tolist(), dtype=object); th = np.array([int(v) for v in E.TH8], dtype=object)
     thr = np.array([int(v) for v in E.THROW], dtype=object)
-    W = (np.eye(8, dtype=int) - np.outer(th.astype(int), thr.astype(int))) @ np.array(E.LOOP.tolist(), dtype=int)
-    Wi = np.rint(np.linalg.inv(W)).astype(int); assert bool((W @ Wi == np.eye(8, dtype=int)).all())
+    w = (np.eye(8, dtype=int) - np.outer(th.astype(int), thr.astype(int))) @ np.array(E.LOOP.tolist(), dtype=int)
+    wi = np.rint(np.linalg.inv(w)).astype(int); assert bool((w @ wi == np.eye(8, dtype=int)).all())
     sp2 = np.array(E.SPACE2, dtype=object)
     def run(trade: bool) -> tuple[list[F], NDArray[Any], int]:
         a_cur: NDArray[Any] = np.array([[F(int(v)) for v in E.R[i]] for i in (E.roots_of('e', (0,))[0], QUARK)], dtype=object)
@@ -371,7 +371,7 @@ def test_free_outside_held_inside():
             p = rel.sum(1) - rel[:, j] - a1 @ thr
             a_cur = a1 + np.outer(p, th); X[:, j] = X[:, j] + p
             if trade:
-                m = a_cur.sum(0) / 2; a_cur = m + (a_cur - m) @ (-Wi).astype(object).T
+                m = a_cur.sum(0) / 2; a_cur = m + (a_cur - m) @ (-wi).astype(object).T
             c = X.sum(0) / 2
             vals: list[F] = [F(abs(v)) / 2 for v in ((X - c) @ sp2).ravel().tolist()]
             far.append(max(vals))
@@ -395,8 +395,8 @@ def test_sharing_a_modem():
         return "skip"
     Li = np.array(E.LOOP.tolist(), dtype=object); th = np.array([int(v) for v in E.TH8], dtype=object)
     thr = np.array([int(v) for v in E.THROW], dtype=object)
-    W = (np.eye(8, dtype=int) - np.outer(th.astype(int), thr.astype(int))) @ np.array(E.LOOP.tolist(), dtype=int)
-    nWi = (-np.rint(np.linalg.inv(W)).astype(int)).astype(object); sp2 = np.array(E.SPACE2, dtype=object)
+    w = (np.eye(8, dtype=int) - np.outer(th.astype(int), thr.astype(int))) @ np.array(E.LOOP.tolist(), dtype=int)
+    nwi = (-np.rint(np.linalg.inv(w)).astype(int)).astype(object); sp2 = np.array(E.SPACE2, dtype=object)
     def run(start: tuple[int, int, int, int], ticks: int = 240) -> tuple[str, F | int]:
         a_cur: NDArray[Any] = np.array([[F(int(v)) for v in E.R[i]] for i in (E.roots_of('e', (0,))[0], QUARK)], dtype=object)
         X: NDArray[Any] = np.array([[F(v) for v in s] for s in ((0, 0, 0, 0), start)], dtype=object); together, far = '', 0
@@ -408,7 +408,7 @@ def test_sharing_a_modem():
             for g in G:
                 rel = X[g] - X[g].sum(0) / len(g); p = rel.sum(1) - rel[:, j] - a1[g] @ thr
                 ag = a1[g] + np.outer(p, th); X[g, j] = X[g, j] + p
-                m = ag.sum(0) / len(g); a2[g] = m + (ag - m) @ nWi.T
+                m = ag.sum(0) / len(g); a2[g] = m + (ag - m) @ nwi.T
             a_cur = a2
         return together, far_val
     tg, far = run((-1, 0, 2, 0))
@@ -428,7 +428,7 @@ def test_a_modem_and_its_four():
         assert [sum(1 for u in range(day * 30, day * 30 + 30) if u % 4 == r) for r in range(4)] == want
     assert all((u % 30) % 2 == (u % 4) % 2 for u in range(60))
     for i in (E.roots_of('e', (0,))[0], QUARK, int(E.U2POS)):
-        b = [int(E.BIT[E.WPOW[(t + 1) % 30][i]]) for t in range(30)]
+        b = [int(E.BIT[E.TICK_POW[(t + 1) % 30][i]]) for t in range(30)]
         ev, od = sum(b[0::2]), sum(b[1::2])
         assert ev + od == int(E.DAYSUM[i])
         if i == int(E.U2POS):

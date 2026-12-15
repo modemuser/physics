@@ -15,6 +15,7 @@ retelling of the papers.
     test_side_words_have_no_typed_numbers           no digit outside {placeholder} tokens in paper/site-words.tex
     test_side_words_do_not_retell_papers            no 6+ consecutive word overlap with any sentence in paper/*.tex
     test_no_free_prose_in_site_templates_and_builders  no free prose (>= 3 words) in site templates, tools/build_*.py, or holodeck/
+    test_the_tick_is_lowercase_w_in_the_package     the package's strings and comments write the tick w, never W (15 Dec)
 """
 from __future__ import annotations
 
@@ -544,6 +545,50 @@ def test_no_free_prose_in_site_templates_and_builders() -> None:
             continue
         hits.extend(_scan_html_template(tpl))
     assert not hits, f"free prose ({len(hits)} hits) outside paper/site-words.tex; sample: " + "; ".join(hits[:12])
+
+
+# The tick is lowercase w (Tom, 15 Dec): the tick is one element w of E_9's Weyl group W, so the papers write w = s_0 c',
+# w^\daleth = 1, g_t(a) = <w^t a, \vartheta>, \chi_w and the clocks w_2, w_3, w_5. Capital W keeps two meanings only:
+# the Weyl group itself (|W|, W(E_8)) and the W boson (W^\pm, m_W). These patterns are the tick written as capital W.
+TICK_AS_CAPITAL_W = re.compile(
+    r"\\?chi_W\b"                                                    # the tick's polynomial chi_W
+    r"|(?<![A-Za-z\\_])W\^(?:\{(?![+-]\}|\\pm)|\\daleth|\\gimel|-?[0-9](?!\s*[-+]\s*Z\^)|-?t\b|\(|DAY|HOUR|HALF|[kjnps]\b)"  # its powers
+    r"|(?<![A-Za-z\\_|])W\s*=\s*s_"                                     # w = s_0 c', w = s_theta c'
+    r"|(?<![A-Za-z\\_])W\s*h_Y"                                        # w h_Y = h_Y
+    r"|(?<![A-Za-z\\_])W_\{?[235]\b"                                    # the tick's clocks w_2, w_3, w_5
+    r"|\btick(?:'s)? \$?W\b(?![-(])"                                    # "the tick W"
+)
+# Not yet: atoms/, config.py and scoreboard.py follow when the agent working there is done (15 Dec).
+TICK_W_NOT_YET = ("atoms/", "config.py", "scoreboard.py", "tests/atoms/", "tests/test_scoreboard.py", "tests/test_config.py")
+
+
+def _strings_and_comments(path: Path):
+    """(line, text) of every string constant (docstrings, LaTeX, f-string parts) and every comment of a module."""
+    import io
+    import tokenize
+    src = path.read_text(encoding="utf-8")
+    for node in ast.walk(ast.parse(src)):
+        if isinstance(node, ast.Constant) and isinstance(node.value, str):
+            yield node.lineno, node.value
+    for tok in tokenize.generate_tokens(io.StringIO(src).readline):
+        if tok.type == tokenize.COMMENT:
+            yield tok.start[0], tok.string
+
+
+def test_the_tick_is_lowercase_w_in_the_package() -> None:
+    """The package writes the tick as w, the literature's letter for one element of the Weyl group W (Tom, 15 Dec):
+    no string or comment of the package writes the tick, its powers, its polynomial or its clocks with capital W."""
+    pkg = Path(__file__).resolve().parents[1]
+    me = Path(__file__).resolve()
+    hits = []
+    for p in sorted(pkg.rglob("*.py")):
+        rel = p.relative_to(pkg).as_posix()
+        if p.resolve() == me or "__pycache__" in p.parts or rel.startswith(TICK_W_NOT_YET):
+            continue
+        for line, text in _strings_and_comments(p):
+            for m in TICK_AS_CAPITAL_W.finditer(text):
+                hits.append(f"{rel}:{line}: ...{text[max(0, m.start() - 20):m.end() + 20]!r}...")
+    assert not hits, f"the tick written as capital W ({len(hits)}):\n" + "\n".join(hits[:40])
 
 
 def main() -> int:

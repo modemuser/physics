@@ -17,7 +17,7 @@ def test_the_observers_clock_has_three_phases() -> None:
 
 
 def test_with_the_modems_tick_every_place_is_in_phase() -> None:
-    """Control: with the restricted tick every way to a place has the same E8 part W^n alpha, so the same phase:
+    """Control: with the restricted tick every way to a place has the same E8 part w^n alpha, so the same phase:
     coherence 1 exactly, for every root tried and every circle phase."""
     for i in range(0, 240, 40):
         v = Wy.ways(6, e8.ROOTS[i], "restricted")

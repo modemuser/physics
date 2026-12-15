@@ -184,7 +184,7 @@ def entries() -> tuple[tuple[int, str, str, tuple[str, ...]], ...]:
     e(8, "the hour and the year", r"$\beth=|\Phi^+(E_8)|=4\daleth$, $\gimel=\daleth/3$", ALPHA)
     e(9, "the hour and the year", r"the null root: $\sum\delta_i=\daleth$, $\sum\delta_i^2=\beth$, a frame of four days",
       ALPHA, FRAME)
-    e(8, "the day", rf"$\daleth=h(E_8)=2\cdot3\cdot5={V(r'\fn{counts.DAY}')}$, one clock $\Phi_\daleth$; the tick $W^\daleth=1$ in "
+    e(8, "the day", rf"$\daleth=h(E_8)=2\cdot3\cdot5={V(r'\fn{counts.DAY}')}$, one clock $\Phi_\daleth$; the tick $w^\daleth=1$ in "
                     r"all $2^{\fn{counts.RANK}}$ orders", ALPHA, BORN, TICK)
     e(9, "the day", r"a window of $k$ ticks reads $E_k=m\daleth/k$: $E_\gimel=3E_\daleth$", LAWS)
     e(12, "the day", rf"the walk's scale $\kappa=m/\daleth$, its unit $\sqrt{{3\daleth/2}}/m={V(r'3\sqrt5')}/m$", LAWS)

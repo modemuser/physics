@@ -169,7 +169,7 @@ def test_CRY_NEW_19_electric_atom_score_slow() -> None:
 
 
 def test_CRY_NEW_20_cpt_three_binary_flips() -> None:
-    """C (a->-a), P (W->W^-1), T (delta->-delta) individual actions and exact CPT invariance including D4 bound state."""
+    """C (a->-a), P (W->w^-1), T (delta->-delta) individual actions and exact CPT invariance including D4 bound state."""
     ca = pipeline.cpt_audit()
     assert ca["C_antiparticle_matches"] == 240
     assert ca["P_swaps_n2_n3"] is True

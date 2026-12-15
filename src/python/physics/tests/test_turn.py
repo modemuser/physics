@@ -71,14 +71,14 @@ def test_the_turn_is_read_at_call_time() -> None:
 # ---------------------------------------------------------------- the counted day
 
 def test_the_counted_day_returns_every_root() -> None:
-    """W^DAY is the identity on all 240 roots, and no fewer ticks return them all: the day is counted."""
+    """w^DAY is the identity on all 240 roots, and no fewer ticks return them all: the day is counted."""
     from physics import e8
     from physics.machine import tick
-    W = tick.tick_matrix()
+    w = tick.tick_matrix()
     R = np.array(e8.ROOTS, dtype=np.int64).T
-    assert (np.linalg.matrix_power(W, tick.DAY) @ R == R).all()
+    assert (np.linalg.matrix_power(w, tick.DAY) @ R == R).all()
     assert tick.tick_order() == tick.DAY
-    assert all(not (np.linalg.matrix_power(W, n) @ R == R).all() for n in range(1, tick.DAY))
+    assert all(not (np.linalg.matrix_power(w, n) @ R == R).all() for n in range(1, tick.DAY))
 
 
 def test_the_counted_day_signs_included() -> None:
@@ -107,17 +107,17 @@ def test_the_modems_continuous_power() -> None:
 
 
 def test_only_the_full_turn_is_counted() -> None:
-    """The tick's half day W^15 is not -1: it negates exactly 2 of the 240 roots. E8's Coxeter element
+    """The tick's half day w^15 is not -1: it negates exactly 2 of the 240 roots. E8's Coxeter element
     c = s_1 ... s_8 has c^15 = -1 (Euler's half turn). Recorded, not a defect: the day counts the full turn only."""
     from physics import e8
     from physics.machine import tick
     half = tick.DAY // 2
-    W = tick.tick_matrix()
+    w = tick.tick_matrix()
     R = np.array(e8.ROOTS, dtype=np.int64).T
-    Wh = np.linalg.matrix_power(W, half)
-    eye = np.eye(len(W), dtype=np.int64)
-    assert not (Wh == -eye).all()
-    assert int(((Wh @ R) == -R).all(axis=0).sum()) == 2
+    wh = np.linalg.matrix_power(w, half)
+    eye = np.eye(len(w), dtype=np.int64)
+    assert not (wh == -eye).all()
+    assert int(((wh @ R) == -R).all(axis=0).sum()) == 2
     c = e8.word(range(1, len(e8.THETA) + 1))
     assert (np.linalg.matrix_power(c, half) == -eye).all()
 
@@ -724,8 +724,8 @@ def test_phi_is_forced_by_the_day() -> None:
 
 
 def test_i_is_not_among_the_days_roots() -> None:
-    """The day returns every root, W^DAY = 1, so every power of the tick has its eigenvalues among the DAY-th roots of
-    unity. -1 is one of them (x + 1 divides the tick's polynomial; W^15 negates two roots), i is not: 4 does not divide
+    """The day returns every root, w^DAY = 1, so every power of the tick has its eigenvalues among the DAY-th roots of
+    unity. -1 is one of them (x + 1 divides the tick's polynomial; w^15 negates two roots), i is not: 4 does not divide
     DAY, gcd(x^DAY - 1, x^2 + 1) = 1, Phi_4 = x^2 + 1 divides no characteristic polynomial of a power of the tick, and
     the day's field Q(zeta_DAY) holds no square root of -1 (its conductor 4 does not divide DAY). So the i comes from
     the chronon, not from the day. Among the storeys' clocks it is first built at E5 (D5's clock of eight)."""
@@ -734,15 +734,15 @@ def test_i_is_not_among_the_days_roots() -> None:
     from physics.machine import tick
     x = sp.Symbol("x")
     DAY = tick.DAY
-    W = sp.Matrix(tick.tick_matrix().tolist())
+    w = sp.Matrix(tick.tick_matrix().tolist())
     assert sp.gcd(x ** DAY - 1, x ** 2 + 1) == 1 and DAY % 4 != 0
     P = sp.eye(8)
     for k in range(DAY):
         cp = P.charpoly(x).as_expr()
         assert sp.gcd(cp, x ** 2 + 1) == 1, k
-        P = P * W
+        P = P * w
     assert P == sp.eye(8)
-    assert sp.rem(W.charpoly(x).as_expr(), x + 1, x) == 0
+    assert sp.rem(w.charpoly(x).as_expr(), x + 1, x) == 0
     assert DAY % F.conductor(-1) != 0 and F.birth(-1) == 5 and DAY % F.conductor(5) == 0
 
 

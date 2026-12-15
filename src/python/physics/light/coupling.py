@@ -54,7 +54,7 @@ def evaluate_root_candidates(root: e8.Root, lam12: float | None = None) -> dict[
     neg_u2 = e8.neg(u2)
     orb = _day_orbit(root)
 
-    # Counts of ticks with <W^t root, c> == -1
+    # Counts of ticks with <w^t root, c> == -1
     cnt_pos_chi = [sum(1 for r in orb if e8.inner(r, c) == -1) for c in chis]
     cnt_neg_chi = [sum(1 for r in orb if e8.inner(r, c) == -1) for c in neg_chis]
     cnt_pos_u2 = sum(1 for r in orb if e8.inner(r, u2) == -1)

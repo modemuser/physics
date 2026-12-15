@@ -142,14 +142,14 @@ def carrier(charge: str) -> CarrierLabel:
 
 @functools.lru_cache(maxsize=None)
 def _hour_pair(a: Root) -> tuple[Fraction, Fraction]:
-    """(mu, xi): root a's coordinates on the carrier of three, its colour, in the basis (g, W g) of one gluon root g
+    """(mu, xi): root a's coordinates on the carrier of three, its colour, in the basis (g, w g) of one gluon root g
     and its image under the tick. The tick turns the pair as (mu, xi) -> (-xi, mu - xi), a third of a turn."""
     from physics import e8, particles
     from physics.machine import tick
     from physics.modem import modulation
-    W = tick.tick_matrix()
+    w = tick.tick_matrix()
     g = next(tuple(int(x) for x in p.root) for p in particles.all_particles() if p.name == "gluon")
-    wg = tuple(int(x) for x in tick.act(W, g))
+    wg = tuple(int(x) for x in tick.act(w, g))
     v = modulation.piece(tuple(int(x) for x in a), 3)
     C = e8.CARTAN
 
@@ -164,7 +164,7 @@ def _hour_pair(a: Root) -> tuple[Fraction, Fraction]:
 
 
 def hour_pair(a: Root) -> tuple[Fraction, Fraction]:
-    """(mu, xi): root a's coordinates on the carrier of three, its colour, in the basis (g, W g) of one gluon root g
+    """(mu, xi): root a's coordinates on the carrier of three, its colour, in the basis (g, w g) of one gluon root g
     and its image under the tick. The tick turns the pair as (mu, xi) -> (-xi, mu - xi), a third of a turn."""
     return _hour_pair(tuple(int(x) for x in a))
 

@@ -172,25 +172,25 @@ if __name__ == "__main__":
 def test_the_tick_swings_the_neutron_seesaw_onto_the_proton_seesaw() -> None:
     """CRY-1873 (run 2156), per slot and with both seesaws. Under the tick the neutron never rests: each tick it lands on a seesaw root of another slot, a proton
     and a neutron in turn (slot 0: n0 p4 n7 p9 n3 p0 n4 p7 n9 p3), five neutron slots and five proton slots, back after
-    ten ticks. Five ticks on, both seesaws stand on the same slot: W^5 neutron(k) = proton(k) and W^5 neutrino(k) =
-    electron(k) on all ten slots, and W^5 takes the proton seesaw back to the neutron's."""
+    ten ticks. Five ticks on, both seesaws stand on the same slot: w^5 neutron(k) = proton(k) and w^5 neutrino(k) =
+    electron(k) on all ten slots, and w^5 takes the proton seesaw back to the neutron's."""
     import numpy as np
     from physics.machine import tick
-    W = tick.tick_matrix()
+    w = tick.tick_matrix()
     sl = S.all_slots()
     role = {}
     for i, k in enumerate(sl):
         for name, f in (("p", S.proton), ("n", S.neutron), ("e", S.electron), ("nu", S.neutrino)):
             role[tuple(f(k))] = (name, i)
-    W5 = np.linalg.matrix_power(W, 5)
+    w5 = np.linalg.matrix_power(w, 5)
     for k in sl:
         n, p, e, nu = (np.array(f(k)) for f in (S.neutron, S.proton, S.electron, S.neutrino))
-        assert np.array_equal(W5 @ n, p) and np.array_equal(W5 @ nu, e) and np.array_equal(W5 @ p, n)
-        path = [role.get(tuple(int(x) for x in np.linalg.matrix_power(W, s) @ n)) for s in range(10)]
+        assert np.array_equal(w5 @ n, p) and np.array_equal(w5 @ nu, e) and np.array_equal(w5 @ p, n)
+        path = [role.get(tuple(int(x) for x in np.linalg.matrix_power(w, s) @ n)) for s in range(10)]
         assert all(path) and [r[0] for r in path] == ["n", "p"] * 5
         assert len({r[1] for r in path[::2]}) == 5 and len({r[1] for r in path[1::2]}) == 5
-        assert np.array_equal(np.linalg.matrix_power(W, 10) @ n, n)
-    assert [role[tuple(int(x) for x in np.linalg.matrix_power(W, s) @ np.array(S.neutron(sl[0])))] for s in range(10)] == [
+        assert np.array_equal(np.linalg.matrix_power(w, 10) @ n, n)
+    assert [role[tuple(int(x) for x in np.linalg.matrix_power(w, s) @ np.array(S.neutron(sl[0])))] for s in range(10)] == [
         ("n", 0), ("p", 4), ("n", 7), ("p", 9), ("n", 3), ("p", 0), ("n", 4), ("p", 7), ("n", 9), ("p", 3)]
 
 
@@ -201,7 +201,7 @@ def test_hydrogen_as_its_seesaw_pair_is_hydrogen_on_even_ticks_and_neutron_neutr
     import numpy as np
     from physics import particles
     from physics.machine import plate as E, tick
-    W = tick.tick_matrix()
+    w = tick.tick_matrix()
     sl = S.all_slots()
     role = {}
     for k in sl:
@@ -215,8 +215,8 @@ def test_hydrogen_as_its_seesaw_pair_is_hydrogen_on_even_ticks_and_neutron_neutr
                 continue
             p, e = np.array(S.proton(k)), np.array(S.electron(l))
             for s in range(30):
-                Ws = np.linalg.matrix_power(W, s)
-                got = (role.get(tuple(int(x) for x in Ws @ p)), role.get(tuple(int(x) for x in Ws @ e)))
+                ws = np.linalg.matrix_power(w, s)
+                got = (role.get(tuple(int(x) for x in ws @ p)), role.get(tuple(int(x) for x in ws @ e)))
                 assert got == (("p", "e") if s % 2 == 0 else ("n", "nu"))
             v = tuple(int(x) for x in p + e)
             assert (v in idx) == (len(k & l) == 1)

@@ -1,7 +1,7 @@
 """Why the families' phase reads the sides and the observer's angle the ticks (tests/modem/test_why_sides.py).
 
-A vector v has its day of bits g_t = <W^t v, theta>, and the tick splits it into the modem's carriers d = 1, 2, 3, 5
-(modem.modulation): g_t = sum_d <W^t P_d v, theta>. The two pairs of counts of modem.two_pairs read this day
+A vector v has its day of bits g_t = <w^t v, theta>, and the tick splits it into the modem's carriers d = 1, 2, 3, 5
+(modem.modulation): g_t = sum_d <w^t P_d v, theta>. The two pairs of counts of modem.two_pairs read this day
 differently:
 
     the sides are quadratic in the carriers (Parseval on the day):
@@ -155,10 +155,10 @@ def holds_a_root_sum(roots: Iterable[Sequence[int]]) -> bool:
 
 
 def ticked(a: Sequence[int]) -> Root:
-    """W a: the root one tick on."""
-    W = tick.tick_matrix()
+    """w a: the root one tick on."""
+    w = tick.tick_matrix()
     v = _vec(a)
-    return Root(tuple(int(sum(int(W[i, k]) * v[k] for k in range(len(v)))) for i in range(len(v))))
+    return Root(tuple(int(sum(int(w[i, k]) * v[k] for k in range(len(v)))) for i in range(len(v))))
 
 
 # ---- what the carriers fix --------------------------------------------------------------------------------------------

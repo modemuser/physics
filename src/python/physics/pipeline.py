@@ -1,11 +1,11 @@
 """Object-oriented pipeline following the three signatures of E_n's form:
 
-  - Machine  (positive, E8 and below): chronons/holons ticking under W; emits BitStream only.
+  - Machine  (positive, E8 and below): chronons/holons ticking under w; emits BitStream only.
   - Modem    (degenerate E9, null delta = frame count): modulate -> project -> screen -> lens -> View.
   - View     (Lorentzian E12, signature (3, 1)): observer events and intervals, no hidden access;
              ViewRecognizer builds observer-side objects (e.g. ObservedAtom) from View alone.
 
-Also implements C, P, T binary flips (a -> -a, W -> W^-1, delta -> -delta) and signed BitStream
+Also implements C, P, T binary flips (a -> -a, w -> w^-1, delta -> -delta) and signed BitStream
 electric charge modes (Q = T3 + Y = -dc/6 + p2/30).
 """
 from __future__ import annotations
@@ -105,7 +105,7 @@ def day_signs(root: e8.Root, order: Sequence[int] | None = None) -> tuple[int, .
 # ---- 1. Machine (positive E8 form) --------------------------------------------------------------
 
 class Machine:
-    """E8 positive-definite machine: chronons ticking under W; emits BitStream only.
+    """E8 positive-definite machine: chronons ticking under w; emits BitStream only.
 
     Internal state (chronon roots, levels, pre-spacetime pairs) stays private. Nothing in Machine
     exposes atoms, observer coordinates, or named labels.
@@ -164,7 +164,7 @@ class Machine:
         return ia, ib
 
     def tick(self, steps: int = 1) -> None:
-        """Advance every chronon by W^steps inside E8."""
+        """Advance every chronon by w^steps inside E8."""
         n_steps = int(steps) % DAY
         if n_steps == 0:
             return
@@ -779,7 +779,7 @@ def apply_C(roots: Sequence[e8.Root]) -> list[e8.Root]:
 
 
 def apply_P(order: Sequence[int]) -> tuple[int, ...]:
-    """P flip: W -> W^-1 by reversing the reflection order (spatial mirror n2 <-> n3)."""
+    """P flip: w -> w^-1 by reversing the reflection order (spatial mirror n2 <-> n3)."""
     return tuple(int(x) for x in reversed(order))
 
 
@@ -849,7 +849,7 @@ def cpt_audit() -> dict[str, Any]:
     psi_C = psi[perm_C]
     overlap_C = float((psi * psi_C).sum())
 
-    # P acts on E8 D4 coin C_ref44 via W -> W^-1: C_ref44 depends only on inner(r1, r2), which is W-invariant (+1)
+    # P acts on E8 D4 coin C_ref44 via w -> w^-1: C_ref44 depends only on inner(r1, r2), which is w-invariant (+1)
     overlap_P = 1.0
 
     # T reverses E9 frame count delta -> -delta (neutral on pure-E8 edges: +1; or reverses walk edge direction (u, w) -> (w, u): -1)
@@ -918,14 +918,14 @@ def pipeline_pair_sign_analysis() -> dict[str, Any]:
 
     # Exact E8 norm weights of T3 carrier b_p2/30 and Y carrier b_dc/6 -> Weinberg angle sin^2 theta_W = 3/8
     ord_t = tuple(int(x) for x in config.get("reflection_order"))
-    Winv = tick.tick_matrix(tuple(reversed(ord_t)))
+    winv = tick.tick_matrix(tuple(reversed(ord_t)))
     x = np.array(e8.THETA, dtype=np.int64)
     b_dc = np.zeros(RANK, dtype=np.int64)
     b_p2 = np.zeros(RANK, dtype=np.int64)
     for t_step in range(DAY):
         b_dc += x
         b_p2 += (1 if t_step % 2 == 0 else -1) * x
-        x = Winv @ x
+        x = winv @ x
     t3_norm_sq = Fraction(e8.inner(b_p2, b_p2), 900)
     y_norm_sq = Fraction(e8.inner(b_dc, b_dc), 36)
     weinberg = t3_norm_sq / (t3_norm_sq + y_norm_sq)

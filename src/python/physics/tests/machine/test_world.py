@@ -58,16 +58,16 @@ def test_the_world_runs_back_exactly() -> None:
 
 
 def test_running_back_is_the_other_hand_running_forward() -> None:
-    """Each reflection is its own inverse, so W^-1 is the tick's reflections in the reverse order."""
-    W, Wr = tick.tick_matrix(), tick.tick_matrix(REVERSED)
-    assert np.array_equal(Wr @ W, np.eye(8, dtype=np.int64))
+    """Each reflection is its own inverse, so w^-1 is the tick's reflections in the reverse order."""
+    w, wr = tick.tick_matrix(), tick.tick_matrix(REVERSED)
+    assert np.array_equal(wr @ w, np.eye(8, dtype=np.int64))
 
 
 def test_backward_is_the_antiparticle_forward_in_the_mirror_hand() -> None:
-    """CPT on E12's tick: on all 240 roots, a chronon a run back for a year visits exactly the places that -W a_end
+    """CPT on E12's tick: on all 240 roots, a chronon a run back for a year visits exactly the places that -w a_end
     visits forward for a year with the reflections in the reverse order and the links mirrored (MIRROR_LINKS).
     Time reversal = charge conjugation x the reversed hand x the mirrored links. And -a forward lands at minus a's place."""
-    W = tick.tick_matrix()
+    w = tick.tick_matrix()
     for a in ROOTS:
         b = _new()
         b.add([a])
@@ -78,7 +78,7 @@ def test_backward_is_the_antiparticle_forward_in_the_mirror_hand() -> None:
             b.unstep(1)
             back.append(tuple(b.places[0].c))
         m = _new(order=REVERSED)
-        m.add([-Root(int(v) for v in W @ np.array(a_end, dtype=np.int64))], at=_mirror(c_end))
+        m.add([-Root(int(v) for v in w @ np.array(a_end, dtype=np.int64))], at=_mirror(c_end))
         fwd = []
         for _ in range(SPAN):
             m.step(1)
@@ -96,12 +96,12 @@ def test_a_chronon_and_its_opposite_annihilate_where_they_meet() -> None:
     """Placed to meet at tick 7 (the opposite one 2 sum_(s<7) g_s n_L(s) away, L the modem's link order), every one of
     the 240 pairs annihilates at its first meeting, exactly once: 104 at tick 7, the rest earlier (54, 30, 20, 18, 8,
     6 at ticks 6 to 1; under 't mod 4': 106, then 52, 32, 20, 12, 10, 8). The positron's root is the proton's, Lbar."""
-    W = world.World()
+    wd = world.World()
     first = Counter()
     for a in ROOTS:
         d = [0, 0, 0, 0]
         for s in range(7):
-            d[L.link(s)] += 2 * W.bit(Root(int(v) for v in np.linalg.matrix_power(W.W, s) @ np.array(a, dtype=np.int64)))
+            d[L.link(s)] += 2 * wd.bit(Root(int(v) for v in np.linalg.matrix_power(wd.w, s) @ np.array(a, dtype=np.int64)))
         w = _new()
         w.add([a], tag="+")
         w.add([-a], at=tuple(d), tag="-")
@@ -142,8 +142,8 @@ def test_a_proton_and_an_antiproton_sent_to_one_place() -> None:
 def test_the_tick_never_turns_a_quark_into_a_lepton() -> None:
     """The tick keeps the name of every one of the 240 roots, so no chronon of a proton ever becomes a lepton: in the
     world a proton does not decay (measured lifetime above 1e34 years, from memory, a guide)."""
-    W = tick.tick_matrix()
-    assert all(NAME[Root(int(v) for v in W @ np.array(a, dtype=np.int64))] == NAME[a] for a in ROOTS)
+    w = tick.tick_matrix()
+    assert all(NAME[Root(int(v) for v in w @ np.array(a, dtype=np.int64))] == NAME[a] for a in ROOTS)
 
 
 # ---------------------------------------------------------------- rungs 5 and 6: bodies, and antimatter apart
@@ -187,14 +187,14 @@ def test_antimatter_started_apart_never_meets() -> None:
 def test_the_tick_is_a_permutation_of_the_roots_in_its_rings() -> None:
     """The world's tick tables (run 2445) are the matrix's action on the 240 roots: a permutation whose cycles are the
     tick's rings (tick.rings: 23 rings, lengths 15 x 6, 5 x 6, 10 x 4, 30 x 2, 6 x 2, 3 x 2, 2 x 1), its inverse the
-    back table, and the bit table <W a, theta> on each root."""
+    back table, and the bit table <w a, theta> on each root."""
     import numpy as np
     w = world.World()
     seen, rings = set(), []
     for r in e8.ROOTS:
         r = Root(r)
-        assert w._next[r] == Root(int(v) for v in w.W @ np.array(r)) and w._prev[w._next[r]] == r
-        assert w._bitof[r] == int(np.array(e8.THETA) @ np.array(e8.CARTAN) @ w.W @ np.array(r))
+        assert w._next[r] == Root(int(v) for v in w.w @ np.array(r)) and w._prev[w._next[r]] == r
+        assert w._bitof[r] == int(np.array(e8.THETA) @ np.array(e8.CARTAN) @ w.w @ np.array(r))
         if r in seen:
             continue
         ring, x = [], r

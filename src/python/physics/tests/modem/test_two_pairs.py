@@ -7,7 +7,7 @@
    asserts the miss. It turns green, and its mark goes, when the target is reached.**
 **4. Every brief to an agent opens with these four lines, copied verbatim.**
 
-The chapter. The day's bits g_t = <W^t a, theta> (machine.tick.bits) give a root two pairs of whole counts:
+The chapter. The day's bits g_t = <w^t a, theta> (machine.tick.bits) give a root two pairs of whole counts:
 
   the ticks   (E, Q): E empty ticks (g_t = 0), Q ticks with a bit; alpha = E/30, omega = Q/30, u = omega - alpha.
               The owner's definition: alpha the share of empty ticks, omega of ticks with a bit, alpha + omega = 1.

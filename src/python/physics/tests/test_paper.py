@@ -55,9 +55,9 @@ def test_W_is_identity_on_E8_and_shifts_the_level_by_f_CRY_053_056():
 
 
 def test_bits_shift_by_one_under_W_CRY_1480():
-    W = tick.tick_matrix()
+    w = tick.tick_matrix()
     for r in ROOTS[::5]:
-        g, g1 = tick.bits(r), tick.bits(e8.act(W, r))
+        g, g1 = tick.bits(r), tick.bits(e8.act(w, r))
         assert g1 == g[1:] + g[:1]
     assert len({tick.bits(r) for r in ROOTS}) == 240          # the 30 bits differ for all 240 roots
     assert all(sum(tick.bits(r)) == tick.day_sum(r) for r in ROOTS)     # over a day the signed bits add to f [C CRY-1508]
@@ -176,8 +176,8 @@ def test_det_of_En_is_9_minus_n_CRY_1346_1437():
 
 
 def test_coxeter_polynomial_and_the_one_function_through_nine_CRY_1508():
-    # charpoly of W on E8 = (x^6 (x^3 - x - 1) + x^3 + x^2 - 1)/(x - 1) = x^8 + x^7 - x^5 - x^4 - x^3 + x + 1
-    cox8 = e8.word(tick.STANDARD_ORDER[:-1])      # the eight reflections of E8 (W without s_0)
+    # charpoly of w on E8 = (x^6 (x^3 - x - 1) + x^3 + x^2 - 1)/(x - 1) = x^8 + x^7 - x^5 - x^4 - x^3 + x + 1
+    cox8 = e8.word(tick.STANDARD_ORDER[:-1])      # the eight reflections of E8 (w without s_0)
     poly_fn: Any = getattr(np, "poly")
     assert list(np.rint(poly_fn(cox8.astype(float))).astype(int)) == [1, 1, 0, -1, -1, -1, 0, 1, 1]
     import sympy as sp
@@ -334,7 +334,7 @@ def test_dictionary_redshift_velocity_heat_walk_bell():
 
 
 def test_paper_level_is_one_tick_off_the_stack_action_inside_a_day():
-    """Paper: level_(t+1) = level_t - g_t with g_t = <W^t a, theta>.  The E9 action (s_0 last) moves the level by -g_(t+1) at tick t,
+    """Paper: level_(t+1) = level_t - g_t with g_t = <w^t a, theta>.  The E9 action (s_0 last) moves the level by -g_(t+1) at tick t,
     so the two differ by g_0 - g_t inside a day and agree at 0 and 30.  Recorded as a convention note, not a failure."""
     for r in ROOTS[::9]:
         g = tick.bits(r)

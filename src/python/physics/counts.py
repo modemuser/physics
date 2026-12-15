@@ -13,11 +13,11 @@
     LINKS           YEAR / DAY                      the year's four days, one frame on each of E12's null links
     SPACE           LINKS - 1                       E12's complement of E8 has LINKS = n - 8 null links and signature
                                                     (n - 9, 1): SPACE directions of space
-    CLOCKS          the primes of the day           the clocks of two, three and five (W^(DAY/p) is the clock of p
+    CLOCKS          the primes of the day           the clocks of two, three and five (w^(DAY/p) is the clock of p
                                                     alone); CLOCK_OF_TWO, CLOCK_OF_THREE, CLOCK_OF_FIVE
     PAIR            order of one reflection         the event of two: done twice it gives back what went in
-    HALF_DAY        DAY / PAIR                      W^HALF_DAY is the clock of two alone
-    HOUR            DAY / CLOCK_OF_THREE            the alphabet's ℷ; W^HOUR the clock of three
+    HALF_DAY        DAY / PAIR                      w^HALF_DAY is the clock of two alone
+    HOUR            DAY / CLOCK_OF_THREE            the alphabet's ℷ; w^HOUR the clock of three
     FAMILIES        CLOCK_OF_THREE                  the fused hour turns the three families (trinification's family A2)
     COLOURS         CLOCK_OF_THREE                  and the three colours (its colour A2) alike
 

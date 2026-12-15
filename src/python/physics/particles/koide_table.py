@@ -1,9 +1,9 @@
 """Koide's wheel as a table with a diagonal (run 2609).
 
-The form. A 3 x 3 table that commutes with the cycle P of the three families (the fused hour w carries family
+The form. A 3 x 3 table that commutes with the cycle P of the three families (the fused hour w* carries family
 1 -> 2 -> 3; P^3 = 1) and is Hermitian is a circulant
 
-    T = d 1 + c P + conj(c) P^-1,   T v_k = (d + 2|c| cos(arg c + k turn/3)) v_k,   v_k = (w^(-jk))_j,  w = spiral(1/3),
+    T = d 1 + c P + conj(c) P^-1,   T v_k = (d + 2|c| cos(arg c + k turn/3)) v_k,   v_k = (z^(-jk))_j,  z = spiral(1/3),
 
 and with sqrt m_k its eigenvalues
 
@@ -94,7 +94,7 @@ def _cycle() -> tuple[tuple[int, ...], ...]:
 
 
 def family_cycle() -> sp.Matrix:
-    """P with P e_j = e_(w j): the fused hour's action on the three family weights (1 -> 2 -> 3 -> 1)."""
+    """P with P e_j = e_(w* j): the fused hour's action on the three family weights (1 -> 2 -> 3 -> 1)."""
     return sp.Matrix(_cycle())
 
 
@@ -132,8 +132,8 @@ def commuting_hermitian_form() -> sp.Matrix:
 
 
 def mode(k: int) -> sp.Matrix:
-    """v_k = (w^(-jk))_j, w = spiral(1/3), j = 0, 1, 2 along the cycle from family 1: P v_k = w^k v_k, so T v_k has the
-    eigenvalue d + 2|c| cos(arg c + k turn/3). The coordinator's (1, w^k, w^2k) is v_(-k): the same three modes, the
+    """v_k = (z^(-jk))_j, z = spiral(1/3), j = 0, 1, 2 along the cycle from family 1: P v_k = z^k v_k, so T v_k has the
+    eigenvalue d + 2|c| cos(arg c + k turn/3). The coordinator's (1, z^k, z^2k) is v_(-k): the same three modes, the
     label k -> -k is the hand."""
     order = cycle_order()
     v = [sp.Integer(0)] * len(FAMILIES)
@@ -316,7 +316,7 @@ def event_of_two(u) -> sp.Matrix:
 
 
 def events_table(delta) -> sp.Matrix:
-    """Sum over the cycle's pairs (j, w j) of the event of two on (j, w j), the identity on the idle family."""
+    """Sum over the cycle's pairs (j, w* j) of the event of two on (j, w* j), the identity on the idle family."""
     u = spiral_exact(delta / alphabet.turn_exact())
     n = len(FAMILIES)
     order = cycle_order()

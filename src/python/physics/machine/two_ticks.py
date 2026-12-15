@@ -1,21 +1,21 @@
-"""Two forms of the three clocks: the tick W (side by side, with the steady part) and E8's Coxeter element c (fused,
+"""Two forms of the three clocks: the tick w (side by side, with the steady part) and E8's Coxeter element c (fused,
 multiplied), read with the package's own labels (run 2599).
 
-Run 2597 (tests/machine/test_two_coxeter_elements.py): W = 1 (+) W_2 (+) W_3 (+) W_5 on 1 + 1 + 2 + 4 directions, class
-A4 + A2 + A1; c ~ W_2 (x) W_3 (x) W_5, class E8; W = s_theta c' with c' the eight reflections in the tick's order.
+Run 2597 (tests/machine/test_two_coxeter_elements.py): w = 1 (+) w_2 (+) w_3 (+) w_5 on 1 + 1 + 2 + 4 directions, class
+A4 + A2 + A1; c ~ w_2 (x) w_3 (x) w_5, class E8; w = s_theta c' with c' the eight reflections in the tick's order.
 By the Chinese remainder theorem DAY = 2 x 3 x 5, a power of the fused clock is one clock on copies:
 
-    c^15 = -1 = W_2 on eight copies,   c^10 ~ W_3 on four copies (Phi_3^4),   c^6 ~ W_5 on two copies (Phi_5^2).
+    c^15 = -1 = w_2 on eight copies,   c^10 ~ w_3 on four copies (Phi_3^4),   c^6 ~ w_5 on two copies (Phi_5^2).
 
 What is read here:
   - the labels a power of c keeps (names, hypercharge); hypercharge's direction h_Y = -5 b is kept by every power of
-    W and by no power of any Coxeter element (c^k has no fixed direction for 0 < k < DAY);
+    w and by no power of any Coxeter element (c^k has no fixed direction for 0 < k < DAY);
   - the hour as four turns of three (E8 > SU(3)^4): the frame forced by asking it to turn colour and the generations
     1 -> 2 -> 3, and a Coxeter element whose hour it is (hour_frame, colour_family_hour, coxeter_with_hour);
-  - W's half turn W^15: the reflection in two roots (half_turn_roots);
-  - the classes one reflection from c and from W (neighbours), the clock of five's centraliser, and which fusions of
+  - w's half turn w^15: the reflection in two roots (half_turn_roots);
+  - the classes one reflection from c and from w (neighbours), the clock of five's centraliser, and which fusions of
     clocks exist (clock_parts, fusion, five_clock_polynomials);
-  - the 23 rings of W against the 8 rings of c (ring_table) and c's rings in the Coxeter plane (coxeter_radii).
+  - the 23 rings of w against the 8 rings of c (ring_table) and c's rings in the Coxeter plane (coxeter_radii).
 
 A characteristic polynomial is read as its cyclotomic factors, ((d, multiplicity), ...): Phi_d turns by the primitive
 angles j/d of a turn; d | DAY keeps the day; a factor Phi_d with d = 6, 10, 15, 30 is a fusion of the clocks p | d.
@@ -38,21 +38,21 @@ from physics.machine import tick as TK
 
 CLOCKS: tuple[int, ...] = counts.CLOCKS       # the primes of the day
 RANK = len(CARTAN)
-HALF = counts.HALF_DAY                        # the half day: W^HALF is the clock of two alone
-FIFTH = DAY // counts.CLOCK_OF_FIVE           # W^FIFTH is the clock of five alone
+HALF = counts.HALF_DAY                        # the half day: w^HALF is the clock of two alone
+FIFTH = DAY // counts.CLOCK_OF_FIVE           # w^FIFTH is the clock of five alone
 X = sp.symbols("x")
 
 
 # ---- the two elements ------------------------------------------------------------------------------------------------
 
 def tick() -> NDArray[np.int64]:
-    """W, the nine reflections (the tick), whatever config tick_element says."""
+    """w, the nine reflections (the tick), whatever config tick_element says."""
     with config.override(tick_element="nine reflections"):
         return TK.tick_matrix()
 
 
 def fused_in_tick_order() -> NDArray[np.int64]:
-    """c' = s_theta W: the eight reflections in the tick's own order (node 0 is applied last)."""
+    """c' = s_theta w: the eight reflections in the tick's own order (node 0 is applied last)."""
     return word([k for k in TK.STANDARD_ORDER if k != 0])
 
 
@@ -222,7 +222,7 @@ def _a2_turn(system: list[Root], orient: int = 0) -> NDArray[np.int64]:
 
 
 def colour_family_hour(orient_right: int = 0, orient_weak: int = 0) -> NDArray[np.int64]:
-    """w = (colour turn as the tick's hour W^10 turns it)(the generations' turn 1 -> 2 -> 3)(a turn of the right A2)(a
+    """w* = (colour turn as the tick's hour w^10 turns it)(the generations' turn 1 -> 2 -> 3)(a turn of the right A2)(a
     turn of the weak A2): an element of order 3 with Phi_3^4."""
     colour, family, right, weak = hour_frame()
     H = np.linalg.matrix_power(tick(), HOUR)
@@ -260,12 +260,12 @@ def coxeter_with_hour(w: NDArray[np.int64]) -> NDArray[np.int64]:
     raise ValueError("no whole-number matching of the hour's frames")
 
 
-# ---- W's half turn ---------------------------------------------------------------------------------------------------
+# ---- w's half turn ---------------------------------------------------------------------------------------------------
 
 def half_turn_roots() -> list[Root]:
-    """The roots W^15 negates."""
-    Wh = np.linalg.matrix_power(tick(), HALF)
-    return [r for r in ROOTS if act(Wh, r) == -r]
+    """The roots w^15 negates."""
+    wh = np.linalg.matrix_power(tick(), HALF)
+    return [r for r in ROOTS if act(wh, r) == -r]
 
 
 # ---- the classes one reflection away, and the clock of five's centraliser --------------------------------------------
@@ -280,7 +280,7 @@ def neighbours(g: NDArray[np.int64]) -> Counter:
 
 
 def clock_space_roots(p: int) -> tuple[list[Root], list[Root]]:
-    """(the roots lying in the space W^(DAY/p) turns, the roots it keeps): for p = 5 the ring A4 and the forces' A4."""
+    """(the roots lying in the space w^(DAY/p) turns, the roots it keeps): for p = 5 the ring A4 and the forces' A4."""
     a = np.linalg.matrix_power(tick(), DAY // p)
     avg = sum((np.linalg.matrix_power(a, t) for t in range(p)), np.zeros((RANK, RANK), dtype=np.int64))
     moving = [r for r in ROOTS if not (avg @ np.array(r)).any()]
@@ -320,7 +320,7 @@ def _group(gens: list[NDArray[np.int64]]) -> list[NDArray[np.int64]]:
 
 @lru_cache(maxsize=1)
 def centraliser_of_the_clock_of_five() -> tuple[NDArray[np.int64], ...]:
-    """+-W^(6k) y, k = 0 .. 4, y in the Weyl group of the forces' A4 (the roots W^6 keeps): the elements commuting with
+    """+-w^(6k) y, k = 0 .. 4, y in the Weyl group of the forces' A4 (the roots w^6 keeps): the elements commuting with
     the clock of five, signs tied (minus_one_on_clock_space_in_weyl(5) is False)."""
     a = np.linalg.matrix_power(tick(), FIFTH)
     forces = _group([reflection(r) for r in clock_space_roots(5)[1]])

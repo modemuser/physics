@@ -8,7 +8,7 @@
 **4. Every brief to an agent opens with these four lines, copied verbatim.**
 
 The chapter. Leptons carry the family cycle P only; a quark of one charge has nine cells (family, colour), and the hour
-W^HOUR turns colour alone (the colour cycle C). Run 2609's table is the three events of two round P,
+w^HOUR turns colour alone (the colour cycle C). Run 2609's table is the three events of two round P,
 1 + s (u P + conj(u) P^-1), s^2 = 1/2, Q = 2/3 for every phase. Here the events run on the nine cells:
 
   F0  the steps from the package: C; the rolling's triangle at its clicks is the joint step P (x) C; the rolling's
@@ -60,7 +60,7 @@ def _sym_phase():
 # ---- F0: the steps from the package --------------------------------------------------------------------------------
 
 def test_the_colour_cycle_is_a_turn_of_three_at_every_family() -> None:
-    """The hour W^HOUR keeps each quark cell's family place and turns its colour slot c -> c + 1: C is a permutation of
+    """The hour w^HOUR keeps each quark cell's family place and turns its colour slot c -> c + 1: C is a permutation of
     the three slots with C^3 = 1, C != 1, the same at every family place."""
     C = CT.colour_cycle()
     assert C ** 3 == sp.eye(3) and C != sp.eye(3)
@@ -261,7 +261,7 @@ def test_the_masses_follow_koides_form() -> None:
 # ---- F6: the clock of two ------------------------------------------------------------------------------------------
 
 def test_the_clock_of_two_is_the_reflection_in_the_w_root() -> None:
-    """W^HALF (the clock of two alone) negates exactly the two W roots and fixes 126 roots, among them every
+    """w^HALF (the clock of two alone) negates exactly the two W roots and fixes 126 roots, among them every
     right-handed root (u, d, e and their conjugates); it exchanges each quark doublet's two members,
     Q_u(j, c) <-> Q_d(j, c), keeping family and colour."""
     census = CT.two_clock_census()
@@ -273,8 +273,8 @@ def test_the_clock_of_two_is_the_reflection_in_the_w_root() -> None:
 
 
 def test_the_hand_lives_on_the_clock_of_five() -> None:
-    """The hand h(a, b) = <a, (W - W^-1) b> on every entry of the three Dirac tables, split by the tick's clocks
-    (projectors sum_t c_d(t) W^t/DAY, d = 1, 2, 3, 5): the clock of two gives exactly nothing (W = W^-1 = -1 there),
+    """The hand h(a, b) = <a, (w - w^-1) b> on every entry of the three Dirac tables, split by the tick's clocks
+    (projectors sum_t c_d(t) w^t/DAY, d = 1, 2, 3, 5): the clock of two gives exactly nothing (w = w^-1 = -1 there),
     and so do the steady line and the clock of three; the whole hand, the up quarks' antisymmetry with it, is the clock
     of five's."""
     assert CT.projectors_sum_to_one()
@@ -288,7 +288,7 @@ def test_the_hand_lives_on_the_clock_of_five() -> None:
 
 
 def test_the_lifted_clock_of_two_has_up_even_and_down_odd() -> None:
-    """The lifted tick's W^HALF is an involution on the 240 root vectors; on the fixed roots its sign is +1 on every
+    """The lifted tick's w^HALF is an involution on the 240 root vectors; on the fixed roots its sign is +1 on every
     u and u^c (and the ring and the gluons) and -1 on every d, d^c, e and e^c: the right-handed up quarks are its even
     mode, the right-handed down quarks and charged leptons its odd mode, at every family and colour."""
     assert CT.lifted_two_is_an_involution()

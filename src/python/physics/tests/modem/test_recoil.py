@@ -66,7 +66,7 @@ def test_owed_a_perfect_mirror_cannot_recoil() -> None:
         assert m2(cb) == 12 * Eb * Eb - 48 * Ea * Ea
         return Eb < 2 * Ea
 
-    # over the orbits of (a, b) -> (+-W^t a, +-W^t b): energies and elastic reflections are the orbit's (test_light)
+    # over the orbits of (a, b) -> (+-w^t a, +-w^t b): energies and elastic reflections are the orbit's (test_light)
     no_body = n = 0
     for a, b, size in F.pair_orbits():
         if len(F.elastic(a, b)) == 1:
@@ -131,7 +131,7 @@ def test_through_the_modem_momentum_is_a_cross_term_of_two_clocks() -> None:
 
 
 def test_energy_is_the_clocks_diagonal_and_the_parity_momentum_their_one_cross_term() -> None:
-    """Holds, proven exactly. The tick acts on quadratic forms by B -> W^T B W. The forms it fixes (energies: a day's
+    """Holds, proven exactly. The tick acts on quadratic forms by B -> w^T B w. The forms it fixes (energies: a day's
     sum of any form is one) are 5, and every one is block-diagonal on the clocks: no cross term between two clocks.
     The forms it negates (what flips between even and odd ticks) are exactly one, A, and A lives only on the cross
     block of the steady clock and the clock of two: a^T A a = f s2 / 15 for every root. So in any order whose links

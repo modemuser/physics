@@ -2,17 +2,17 @@
 
 The cells. A lepton of one charge has three cells, its families j (ring places 1, 2, 3); a quark nine, (j, c) with c
 its colour slot. The family cycle P is the fused hour on the family weights (particles.koide_table); the colour cycle C
-is the hour W^HOUR on the colour slots (modem.rolling_triangle.colour_turn), c -> c + 1 at every family place.
+is the hour w^HOUR on the colour slots (modem.rolling_triangle.colour_turn), c -> c + 1 at every family place.
 
 The form. A table on the nine cells commuting with P (x) 1 and 1 (x) C is sum_(a, b) c_ab P^a C^b (the commutant has
-dimension 9). On the joint mode v_k (x) y_l (P v_k = w^k v_k, C y_l = w^l y_l, w = spiral(1/3)) its eigenvalue is
-sum c_ab w^(ak + bl). The colour-singlet modes (l = 0) see C as 1: there the table is the circulant
+dimension 9). On the joint mode v_k (x) y_l (P v_k = z^k v_k, C y_l = z^l y_l, z = spiral(1/3)) its eigenvalue is
+sum c_ab z^(ak + bl). The colour-singlet modes (l = 0) see C as 1: there the table is the circulant
 
     d 1 + c P + conj(c) P^-1,   d = sum_b c_0b,   c = sum_b c_1b,   Q = (1 + 2|c|^2/d^2)/3.
 
 Every eigenvalue is threefold (three colour triplets) when the table is a function of one family-moving step P C^b.
 
-The steps from the package. The rolling R = W^(DAY/2 + 1) (run 2608) carries the quark cells round an orbit of fifteen
+The steps from the package. The rolling R = w^(DAY/2 + 1) (run 2608) carries the quark cells round an orbit of fifteen
 (five places by three colours) and the lepton cells round an orbit of five. Where its triangle clicks onto the three
 family places its corners are (1, c), (2, c + 1), (3, c + 2): the orbits of the joint step P (x) C. Its first return to
 the family cells is one cycle of nine for the quarks (cube 1 (x) C^2) and P for the leptons.
@@ -36,9 +36,9 @@ sector's side |u| (run 2609); shared, that over the clocks the joint step advanc
 rolling, that times the rolling steps of one family loop over the steps of the cell's own orbit (5/15 quarks, 5/5
 leptons).
 
-The clock of two (F6). The tick is 1 + W2 + W3 + W5 on the eight directions. W^(DAY/2) is the clock of two alone: the
+The clock of two (F6). The tick is 1 + w_2 + w_3 + w_5 on the eight directions. w^(DAY/2) is the clock of two alone: the
 reflection in the W root. It fixes every right-handed root and exchanges the doublet's members. The hand
-<a, (W - W^-1) b> has no part on it (W = W^-1 = -1 there): on every Dirac entry the hand is the clock of five's. In the
+<a, (w - w^-1) b> has no part on it (w = w^-1 = -1 there): on every Dirac entry the hand is the clock of five's. In the
 lifted tick its sign is +1 on u, u^c and -1 on d, d^c, e, e^c. The day is unchanged by it; its odd ticks are its image
 of the even ticks; the Dirac tables sit on the even ticks, and each right-handed row joins the doublet pair's mode of
 its own sign. The cycle invariant chi = -1 does not follow that sign.
@@ -126,7 +126,7 @@ def _next_family(j: int) -> int:
 
 
 def family_step(sector: str) -> sp.Matrix:
-    """P (x) 1: (j, c) -> (w j, c)."""
+    """P (x) 1: (j, c) -> (w* j, c)."""
     return _perm(sector, {(j, c): (_next_family(j), c) for j, c in cells(sector)})
 
 
@@ -139,7 +139,7 @@ def _colour_images(sector: str) -> tuple:
 
 
 def colour_step(sector: str) -> sp.Matrix:
-    """The hour W^HOUR on the cells: 1 (x) C for the quarks."""
+    """The hour w^HOUR on the cells: 1 (x) C for the quarks."""
     return _perm(sector, dict(_colour_images(sector)))
 
 
@@ -241,7 +241,7 @@ def commuting_form(c: dict) -> sp.Matrix:
 
 
 def colour_mode(l: int) -> sp.Matrix:
-    """y_l = (w^(-cl))_c along C's cycle from slot COLOURS[0]: C y_l = w^l y_l."""
+    """y_l = (z^(-cl))_c along C's cycle from slot COLOURS[0]: C y_l = z^l y_l."""
     C = colour_cycle()
     order, c = [COLOURS[0]], COLOURS[0]
     while len(order) < len(COLOURS):
@@ -458,34 +458,34 @@ def clock_of_two() -> NDArray[np.int64]:
 
 def two_clock_census() -> Counter:
     """(name, fixed as a point) -> count over the 240 roots."""
-    W2 = clock_of_two()
-    return Counter((P.particle(r).name, act(W2, r) == tuple(r)) for r in ROOTS)
+    w2 = clock_of_two()
+    return Counter((P.particle(r).name, act(w2, r) == tuple(r)) for r in ROOTS)
 
 
 def negated_names() -> dict[str, int]:
-    W2 = clock_of_two()
-    return dict(Counter(P.particle(r).name for r in ROOTS if act(W2, r) == tuple(-x for x in r)))
+    w2 = clock_of_two()
+    return dict(Counter(P.particle(r).name for r in ROOTS if act(w2, r) == tuple(-x for x in r)))
 
 
 def swaps_doublet_members() -> bool:
-    W2 = clock_of_two()
-    return all(act(W2, FL.doublet("up", j, c).root) == FL.doublet("down", j, c).root
-               and act(W2, FL.doublet("down", j, c).root) == FL.doublet("up", j, c).root
+    w2 = clock_of_two()
+    return all(act(w2, FL.doublet("up", j, c).root) == FL.doublet("down", j, c).root
+               and act(w2, FL.doublet("down", j, c).root) == FL.doublet("up", j, c).root
                for j in FAMILIES for c in COLOURS)
 
 
 @lru_cache(maxsize=1)
 def _powers() -> tuple[sp.Matrix, ...]:
-    W = sp.Matrix(T.tick().tolist())
-    out = [sp.eye(W.rows)]
+    w = sp.Matrix(T.tick().tolist())
+    out = [sp.eye(w.rows)]
     for _ in range(DAY - 1):
-        out.append(W * out[-1])
+        out.append(w * out[-1])
     return tuple(out)
 
 
 @lru_cache(maxsize=None)
 def clock_projector(d: int) -> sp.Matrix:
-    """sum_t c_d(t) W^t / DAY: the projector on the tick's clock of d (Ramanujan's sums)."""
+    """sum_t c_d(t) w^t / DAY: the projector on the tick's clock of d (Ramanujan's sums)."""
     pw = _powers()
     return sum((ramanujan(d, t) * pw[t] for t in range(DAY)), sp.zeros(pw[0].rows)) / DAY
 
@@ -517,7 +517,7 @@ def table_hand_parts(sector: str) -> dict[int, dict[tuple[int, int], int]]:
 
 @lru_cache(maxsize=1)
 def lifted_two() -> NDArray[np.int64]:
-    """The lifted tick's W^(DAY/2) on the 240 root vectors."""
+    """The lifted tick's w^(DAY/2) on the 240 root vectors."""
     return np.linalg.matrix_power(feynman.tick(), T.HALF)
 
 

@@ -25,7 +25,7 @@ def test_owed_gravity_in_the_holon() -> None:
     tot_diff = 0
     rest = 0
     energies = set()
-    W = tick.tick_matrix()
+    w = tick.tick_matrix()
     for a in ROOTS:
         e0, q = tick.counts(a)
         tot_diff += q - e0
@@ -34,7 +34,7 @@ def test_owed_gravity_in_the_holon() -> None:
         energies.add(ev + od)
         if ev == od:
             rest += 1
-        ew, ow = F.sides(e8.act(W, a))
+        ew, ow = F.sides(e8.act(w, a))
         assert Fraction(ew - ow, ew + ow) == -Fraction(ev - od, ev + od)
     assert signs == Counter({-1: 120, 0: 52, 1: 68})
     assert Fraction(tot_diff, 30) == -12

@@ -9,7 +9,7 @@ and the hand (the tick runs 0 -> 1 -> 2 -> 3 -> 4 one way). The chapter:
 
   1. What a mass couples: every per-family invariant of the three sectors' roots (screen, window, seesaw) and the places
      along the tick's direction; the family's own pair is never joined.
-  2. The hand: the directed number h(a, b) = <a, W b> - <b, W a> on the own pairs and on every entry of the families'
+  2. The hand: the directed number h(a, b) = <a, w b> - <b, w a> on the own pairs and on every entry of the families'
      tables; the lifted tick's signs along the walk from the set-aside place, and why they are no family's.
   3. One value per family: the package's law (the lifted day of the standing doublets) gives 15 (0, sqrt3, sqrt3);
      every weighting the same on both entries of a pair of families keeps (r, r, 0); every weighting by roots keeps the
@@ -103,7 +103,7 @@ def test_no_family_is_joined_to_itself() -> None:
 # ---------------------------------------------------------------- 2. the hand
 
 def test_the_hand_of_the_own_pair() -> None:
-    """h(a, b) = <a, W b> - <b, W a> of a family's doublet a and its right-handed singlet b: (+1, 0, 0) for the
+    """h(a, b) = <a, w b> - <b, w a> of a family's doublet a and its right-handed singlet b: (+1, 0, 0) for the
     leptons, (-1, 0, 0) for the down quarks (every colour), (0, 0, 0) for the up: the hand of the own pair sees family
     1 alone (the pair {0, 1} are neighbours along the tick); two and one again."""
     assert [FL.own_pair_hand("leptons", j) for j in FL.FAMILIES] == [1, 0, 0]
@@ -128,7 +128,7 @@ def test_the_hand_on_the_tables() -> None:
 
 def test_the_lifted_ticks_signs_are_no_familys() -> None:
     """The day's sign S^DAY is +1 on every family root (order-30 lift). The sign along the walk from place 0 to place j
-    (W^(p j), p the power that moves the ring one step and keeps the forces, p = 6) is (-1, -1, +1) for e^c and u^c in
+    (w^(p j), p the power that moves the ring one step and keeps the forces, p = 6) is (-1, -1, +1) for e^c and u^c in
     the package's lift, but a change of the lift's gauge (conjugation by a character of the root lattice, still a lift)
     flips it for some family while the day's sign stays: the walk's sign is not a property of the family."""
     assert FL.walk_power() == 6

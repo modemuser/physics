@@ -1,18 +1,18 @@
 """Modulation: the modem's carriers as the tick's own parts (run 2297).
 
-The tick W (order 30) splits the eight directions into four orthogonal parts [C CRY-1893, run 2163]:
+The tick w (order 30) splits the eight directions into four orthogonal parts [C CRY-1893, run 2163]:
 
-    steady   ker(W - 1)             rank 1   the day vector b, |b|^2 = 30, f(a) = <a, b>
-    two      ker(W + 1)             rank 1   (A1, Gram determinant 2)
-    three    ker(W^2 + W + 1)       rank 2   (A2, determinant 3)
-    five     ker(W^4 + .. + W + 1)  rank 4   (A4, determinant 5)
+    steady   ker(w - 1)             rank 1   the day vector b, |b|^2 = 30, f(a) = <a, b>
+    two      ker(w + 1)             rank 1   (A1, Gram determinant 2)
+    three    ker(w^2 + w + 1)       rank 2   (A2, determinant 3)
+    five     ker(w^4 + .. + w + 1)  rank 4   (A4, determinant 5)
 
 Their projectors are the day averaged with Ramanujan's sums c_d(t) (the sum of the d-th primitive roots of unity to
-the power t):  P_d = (1/30) sum_{t=0}^{29} c_d(t) W^t.  A root's brightness on a part is the squared length of its
+the power t):  P_d = (1/30) sum_{t=0}^{29} c_d(t) w^t.  A root's brightness on a part is the squared length of its
 piece there; the four add to 2; the steady one is f^2/30; a root's tick period is the lcm of the carriers it lights.
 
 Read as an LCD pixel: a steady backlight and three sub-screens, one per carrier. The same weights act on the day's
-corners: D_d = sum_t c_d(t) W^-t M W^t is the day as the carrier d sees it; D_1 is the day of run 2282, and
+corners: D_d = sum_t c_d(t) w^-t M w^t is the day as the carrier d sees it; D_1 is the day of run 2282, and
 sum_d D_d over all d | 30 is 30 M. The lowest harmonic a carrier shows is twice the carrier (run 2299).
 
 Put in: nothing beyond the tick (physics.machine.tick, standard order) and, for D_d, the corners M
@@ -61,29 +61,29 @@ def ramanujan(d: int, t: int) -> int:
 
 @lru_cache(maxsize=None)
 def _powers() -> tuple[NDArray[np.int64], ...]:
-    W = tick_matrix()
+    w = tick_matrix()
     out = [np.eye(RANK, dtype=np.int64)]
     for _ in range(DAY - 1):
-        out.append(W @ out[-1])
+        out.append(w @ out[-1])
     return tuple(out)
 
 
 @lru_cache(maxsize=None)
 def projector(d: int) -> tuple[tuple[Fraction, ...], ...]:
-    """P_d = (1/30) sum_t c_d(t) W^t, exact, acting on simple-root coordinates (column vectors)."""
+    """P_d = (1/30) sum_t c_d(t) w^t, exact, acting on simple-root coordinates (column vectors)."""
     assert d in CARRIERS
-    acc = sum((ramanujan(d, t) * Wt for t, Wt in enumerate(_powers())), np.zeros((RANK, RANK), dtype=np.int64))
+    acc = sum((ramanujan(d, t) * wt for t, wt in enumerate(_powers())), np.zeros((RANK, RANK), dtype=np.int64))
     return tuple(tuple(Fraction(int(x), DAY) for x in row) for row in acc)
 
 
 @lru_cache(maxsize=None)
 def form(d: int) -> NDArray[np.int64]:
-    """30 G P_d = sum_t c_d(t) G W^t: a carrier's brightness as one integer quadratic form, |P_d a|^2 = a^T form(d) a / 30
+    """30 G P_d = sum_t c_d(t) G w^t: a carrier's brightness as one integer quadratic form, |P_d a|^2 = a^T form(d) a / 30
     (run 2445). Symmetric; the four add to 30 G; the steady one is b b^T (b the day vector in the dual coordinates),
     so f^2 = a^T b b^T a."""
     assert d in CARRIERS
     G = np.array(CARTAN, dtype=np.int64)
-    return sum((ramanujan(d, t) * (G @ Wt) for t, Wt in enumerate(_powers())), np.zeros((RANK, RANK), dtype=np.int64))
+    return sum((ramanujan(d, t) * (G @ wt) for t, wt in enumerate(_powers())), np.zeros((RANK, RANK), dtype=np.int64))
 
 
 def brightness_of(root, d: int) -> Fraction:
@@ -128,9 +128,9 @@ def tick_operator(tick: NDArray[np.int64]) -> NDArray[np.int64]:
     if tick.ndim == 2:
         return tick
     n = len(ROOTS)
-    Wm = np.zeros((n, n), dtype=np.int64)
-    Wm[tick, np.arange(n)] = 1
-    return Wm
+    wm = np.zeros((n, n), dtype=np.int64)
+    wm[tick, np.arange(n)] = 1
+    return wm
 
 
 def _perm_and_signs(tick: NDArray[np.int64]) -> tuple[NDArray[np.int64], NDArray[np.int64]]:
@@ -141,15 +141,15 @@ def _perm_and_signs(tick: NDArray[np.int64]) -> tuple[NDArray[np.int64], NDArray
 
 
 def carrier_day(M: NDArray[np.int64], perm: NDArray[np.int64], d: int) -> NDArray[np.int64]:
-    """D_d = sum_t c_d(t) W^-t M W^t on the 240 roots, W the tick: a permutation (feynman.tick_perm: the root at
+    """D_d = sum_t c_d(t) w^-t M w^t on the 240 roots, w the tick: a permutation (feynman.tick_perm: the root at
     index i goes to index perm[i]) or the signed tick (feynman.signed_tick).  d any divisor of 30."""
     n = len(ROOTS)
-    Wm = tick_operator(perm)
+    wm = tick_operator(perm)
     out = np.zeros((n, n), dtype=np.int64)
     A, Ainv = np.eye(n, dtype=np.int64), np.eye(n, dtype=np.int64)
     for t in range(DAY):
         out += ramanujan(d, t) * (Ainv @ M @ A)
-        A, Ainv = Wm @ A, Ainv @ Wm.T
+        A, Ainv = wm @ A, Ainv @ wm.T
     return out
 
 
@@ -162,9 +162,9 @@ def carrier_day_float(M: NDArray[np.float64], perm: NDArray[np.int64], d: int) -
     n = len(ROOTS)
     p, s = _perm_and_signs(perm)
     out = np.zeros((n, n))
-    cur, sg = np.arange(n), np.ones(n)   # W^t E_i = sg[i] E_cur[i]
+    cur, sg = np.arange(n), np.ones(n)   # w^t E_i = sg[i] E_cur[i]
     for t in range(DAY):
-        # (W^-t M W^t)[i, j] = sg[i] sg[j] M[cur[i], cur[j]]
+        # (w^-t M w^t)[i, j] = sg[i] sg[j] M[cur[i], cur[j]]
         out += ramanujan(d, t) * (sg[:, None] * M[np.ix_(cur, cur)] * sg[None, :])
         sg, cur = sg * s[cur], p[cur]
     return out
@@ -174,9 +174,9 @@ def carrier_day_float(M: NDArray[np.float64], perm: NDArray[np.int64], d: int) -
 def _plane_projectors(d: int) -> list[NDArray[np.float64]]:
     """The real planes (or line) of carrier d: for 5 the two planes of e^(+-2 pi i/5) and e^(+-4 pi i/5)."""
     full_turn = alphabet.turn()
-    Ws = [Wt.astype(float) for Wt in _powers()]
+    ws = [wt.astype(float) for wt in _powers()]
     if d == 5:
-        return [sum(2 * np.cos(full_turn * k * t / 5) * Wt for t, Wt in enumerate(Ws)) / DAY for k in (1, 2)]
+        return [sum(2 * np.cos(full_turn * k * t / 5) * wt for t, wt in enumerate(ws)) / DAY for k in (1, 2)]
     return [np.array([[float(x) for x in row] for row in projector(d)])]
 
 

@@ -212,8 +212,8 @@ def test_the_screen_and_window_axes() -> None:
 
 
 def test_the_screen_axis_over_the_day() -> None:
-    """Read at tick t = 1 .. 5, <W^t v, P_s theta>, the e^c wheel has r^2 = 5 phi^-4, 40, 20 phi^-4, 20 phi^-4, 40 and
-    cos^2 3 delta = 1, 5/32, 1, 1, 5/32, then repeats (W turns the screen by a fifth): period five."""
+    """Read at tick t = 1 .. 5, <w^t v, P_s theta>, the e^c wheel has r^2 = 5 phi^-4, 40, 20 phi^-4, 20 phi^-4, 40 and
+    cos^2 3 delta = 1, 5/32, 1, 1, 5/32, then repeats (w turns the screen by a fifth): period five."""
     seq = FW.screen_wheel_over_the_day("e^c")
     assert len(seq) == DAY
     inv4 = 1 / PHI ** 4

@@ -68,10 +68,10 @@ def colour_seen(root: tuple[int, ...], k: int) -> bool:
     """Does a root's colour, in the tick's own frame (physics.particles), survive the mean over k ticks from some
     start of the day?"""
     from physics import particles as P
-    W = tick.tick_matrix()
+    w = tick.tick_matrix()
     seq = [tuple(int(x) for x in root)]
     for _ in range(DAY + k):
-        seq.append(tuple(int(x) for x in tick.act(W, seq[-1])))
+        seq.append(tuple(int(x) for x in tick.act(w, seq[-1])))
 
     def colour(r: tuple[int, ...]) -> tuple[Fraction, ...]:
         f = P.particle(r).force[:3]
@@ -88,10 +88,10 @@ def hour_colours(root: tuple[int, ...]) -> list[tuple[Fraction, ...]]:
     gimel = 10 = 1 mod 3, each hour starts one step further round the ring of three: for every quark root the three
     hours show its three colours in turn, and they add to zero over the day (run 2407)."""
     from physics import particles as P
-    W = tick.tick_matrix()
+    w = tick.tick_matrix()
     seq = [tuple(int(x) for x in root)]
     for _ in range(DAY - 1):
-        seq.append(tuple(int(x) for x in tick.act(W, seq[-1])))
+        seq.append(tuple(int(x) for x in tick.act(w, seq[-1])))
 
     def colour(r: tuple[int, ...]) -> tuple[Fraction, ...]:
         f = P.particle(r).force[:3]

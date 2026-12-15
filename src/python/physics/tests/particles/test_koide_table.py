@@ -80,7 +80,7 @@ def test_a_hermitian_table_commuting_with_the_cycle_is_a_circulant() -> None:
 
 
 def test_the_modes_and_the_eigenvalues() -> None:
-    """Eigenvectors (w^(jk))_j with w = spiral(1/3); eigenvalues d + 2|c| cos(arg c + k turn/3), checked exactly at
+    """Eigenvectors (z^(jk))_j with z = spiral(1/3); eigenvalues d + 2|c| cos(arg c + k turn/3), checked exactly at
     symbolic d, |c| and arg c."""
     d, g = sp.symbols("d g", real=True)
     a = sp.symbols("a", positive=True)
@@ -192,7 +192,7 @@ def test_the_hermitian_gram_has_q_five_ninths() -> None:
 
 
 def test_the_gram_with_the_hand_is_no_circulant() -> None:
-    """G + i h, h(a, b) = <a, W b> - <b, W a> the tick's hand (run 2604): on every left kind the hand is not cyclic
+    """G + i h, h(a, b) = <a, w b> - <b, w a> the tick's hand (run 2604): on every left kind the hand is not cyclic
     (one pair of families has h = 0), so the table is no circulant; its Q is 11/18 for every kind."""
     qs = set()
     for t in K.kinds():

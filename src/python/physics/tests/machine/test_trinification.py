@@ -1,18 +1,18 @@
 """Trinification in the fused hour: what one reflection does to it, three families as E8 > E6 x SU(3), and the weak
 angle where the couplings are equal (run 2600).
 
-Run 2599 (CRY-NEW-417) built a Coxeter element c* (the fused clock) whose hour c*^10 = w is four turns of three at once
+Run 2599 (CRY-NEW-417) built a Coxeter element c* (the fused clock) whose hour c*^10 = w* is four turns of three at once
 on four orthogonal A2 (the quad): colour (the gluons), family (the ring roots on places 1, 2, 3), right (e^c, e and
 the ring root on places 0, 4) and weak (W, L, Lbar on places 0, 4): colour x family x SU(3)_L x SU(3)_R. The tick's
-hour W^10 turns colour alone (Phi_1^6 Phi_3). The chapter:
+hour w^10 turns colour alone (Phi_1^6 Phi_3). The chapter:
 
-  A. One reflection from c* to the tick's class. The tick's hour W^10 is exactly the fused hour's colour turn:
-     w = W^10 t_family t_right t_weak. Fifteen of the 120 reflections s_r take c* into the tick's class
+  A. One reflection from c* to the tick's class. The tick's hour w^10 is exactly the fused hour's colour turn:
+     w* = w^10 t_family t_right t_weak. Fifteen of the 120 reflections s_r take c* into the tick's class
      (A4 + A2 + A1); they are one ring of c*, and E9's node theta is among them. Each of their hours (s_r c*)^10 turns
-     one A2 alone, fifteen different A2, and NONE of them is invariant under w: the one reflection never keeps one of
+     one A2 alone, fifteen different A2, and NONE of them is invariant under w*: the one reflection never keeps one of
      the hour's four turns, so it does not take the four turns to colour alone. It FAILS, for every Coxeter element
-     (every c with c^10 = w is a conjugate h c* h^-1 with h commuting with w, and every Coxeter element's pair
-     (c, c^10) is conjugate to (c*, w)); the tick's own pair (c', W) shows it: W^10's gluons are not among the four A2
+     (every c with c^10 = w* is a conjugate h c* h^-1 with h commuting with w*, and every Coxeter element's pair
+     (c, c^10) is conjugate to (c*, w*)); the tick's own pair (c', w) shows it: w^10's gluons are not among the four A2
      of c'^10. The steady direction each of the fifteen brings is not hypercharge's. Hypercharge lies in the span of
      the weak and right A2, |Y_weak|^2 = |T3|^2/3, |Y_right|^2 = 4|T3|^2/3, and T3 lies in the weak A2 alone.
   B. Three families. The roots orthogonal to the family A2 are E6 (72); 240 = 72 + 6 + 6 x 27 by the projection onto
@@ -20,9 +20,9 @@ hour W^10 turns colour alone (Phi_1^6 Phi_3). The chapter:
      (their conjugates in the opposite weight of the 3bar), the three families on the three weights; that 27 is
      (3, 3bar, 1) + (3bar, 1, 3) + (1, 3, 3bar) under colour, weak, right: Q and a d-like triplet; d^c and u^c; the
      leptons, two ring roots and e^c. The whole-number isometries of E8 keeping the quad permute its four A2 in all 24
-     ways (2592 each, 62208 in all), and 162 of each commute with the hour w: colour and family are exchanged by an
+     ways (2592 each, 62208 in all), and 162 of each commute with the hour w*: colour and family are exchanged by an
      element of W(E8) that commutes with the fused hour. c* itself keeps the quad only at the powers c*^5k.
-  C. Equal couplings at the fused point. No power of c* cycles colour -> weak -> right; elements commuting with w and
+  C. Equal couplings at the fused point. No power of c* cycles colour -> weak -> right; elements commuting with w* and
      keeping the family A2 do, some of order three. With hypercharge's two parts, sin^2 theta_W =
      |T3|^2/(|T3|^2 + |Y_weak|^2 + |Y_right|^2 g_L^2/g_R^2), at g_L = g_R k/(1 + k) with k =
      modem.unification.hypercharge_normalisation() = 3/5: 3/8, the published value (Georgi and Glashow 1974; for
@@ -56,8 +56,8 @@ def _neg(r) -> Root:
 # ---- A. one reflection from the fused clock to the tick's class -------------------------------------------------------
 
 def test_the_fused_hour_is_the_ticks_hour_times_three_turns() -> None:
-    """The tick's hour W^10 is exactly the fused hour's colour turn (w on the gluons' plane, 1 beside it), so
-    w = W^10 t_family t_right t_weak: the fused hour is the tick's hour with the family, right and weak turns added."""
+    """The tick's hour w^10 is exactly the fused hour's colour turn (w* on the gluons' plane, 1 beside it), so
+    w* = w^10 t_family t_right t_weak: the fused hour is the tick's hour with the family, right and weak turns added."""
     H = np.linalg.matrix_power(T.tick(), HOUR)
     t = {n: TR.turn_in_hour(n) for n in TR.NAMES}
     assert (H == t["colour"]).all()
@@ -79,7 +79,7 @@ def test_fifteen_reflections_take_the_fused_clock_to_the_ticks_class() -> None:
 
 def test_each_neighbour_hour_turns_one_a2_but_never_one_of_the_four() -> None:
     """Each hour (s_r c*)^10 of the fifteen has Phi_1^6 Phi_3 and turns one A2 alone; the fifteen A2 are different and
-    none is invariant under the fused hour w (w keeps 40 A2, the quad's four among them). So no reflection takes the
+    none is invariant under the fused hour w* (w* keeps 40 A2, the quad's four among them). So no reflection takes the
     four turns to colour alone: the claim FAILS for c*."""
     cs, w = TR.fused_clock(), TR.fused_hour()
     kept = TR.invariant_a2s(w)
@@ -103,8 +103,8 @@ def test_e9s_node_on_the_fused_clock_turns_quarks_not_colour() -> None:
 
 
 def test_the_failure_holds_for_every_fused_clock_with_that_hour() -> None:
-    """Conjugating c* by an element h commuting with w gives another c with c^10 = w (all of them are such conjugates:
-    both counts are |C(w)|/|C(c*)|); its neighbour hours turn h of c*'s A2, still not invariant under w. Checked for
+    """Conjugating c* by an element h commuting with w* gives another c with c^10 = w* (all of them are such conjugates:
+    both counts are |C(w*)|/|C(c*)|); its neighbour hours turn h of c*'s A2, still not invariant under w*. Checked for
     the family turn and for an element cycling colour -> weak -> right."""
     cs, w = TR.fused_clock(), TR.fused_hour()
     cyc = TR.quad_symmetries(TR.CYCLE_COLOUR_WEAK_RIGHT, commuting_with=w)[0]
@@ -116,7 +116,7 @@ def test_the_failure_holds_for_every_fused_clock_with_that_hour() -> None:
 
 
 def test_the_ticks_own_pair_shows_the_same() -> None:
-    """For c' (the tick's order) the tick W = s_theta c' is one of its fifteen neighbours, W^10 turns the gluons, and
+    """For c' (the tick's order) the tick w = s_theta c' is one of its fifteen neighbours, w^10 turns the gluons, and
     the gluons' A2 is not among the 40 A2 invariant under c'^10. So the tick's colour is not one of the fused hour's
     four turns. Checked for all 128 Coxeter elements: no tick-class neighbour's hour turns an A2 kept by c^10."""
     cp = T.fused_in_tick_order()
@@ -186,8 +186,8 @@ def test_each_family_is_one_weight_and_one_twenty_seven() -> None:
 
 def test_the_four_a2_are_alike_even_for_the_hour() -> None:
     """The whole-number isometries of E8 (= W(E8)) keeping the quad permute its four A2 in all 24 ways, 2592 for each
-    permutation (62208 in all); 162 of each commute with the fused hour w (3888 in all). So colour and family are
-    swapped, and colour -> weak -> right is cycled, by elements commuting with w."""
+    permutation (62208 in all); 162 of each commute with the fused hour w* (3888 in all). So colour and family are
+    swapped, and colour -> weak -> right is cycled, by elements commuting with w*."""
     w = TR.fused_hour()
     total = commuting = 0
     for perm in TR.permutations_of_the_quad():
@@ -200,8 +200,8 @@ def test_the_four_a2_are_alike_even_for_the_hour() -> None:
 
 
 def test_the_fused_clock_keeps_the_quad_only_at_its_fifth_powers() -> None:
-    """c*^k keeps the quad (each A2 to itself) for k = 5, 10, 15, 20, 25 and for no other k in 1 .. 29: c*^5 = -w^-1,
-    c*^10 = w, c*^15 = -1. The quad's symmetry group has order 2^8 3^5, no factor five, so it cannot hold c*."""
+    """c*^k keeps the quad (each A2 to itself) for k = 5, 10, 15, 20, 25 and for no other k in 1 .. 29: c*^5 = -w*^-1,
+    c*^10 = w*, c*^15 = -1. The quad's symmetry group has order 2^8 3^5, no factor five, so it cannot hold c*."""
     cs, w = TR.fused_clock(), TR.fused_hour()
     keeps = [k for k in range(1, DAY) if TR.keeps_the_quad(np.linalg.matrix_power(cs, k))]
     assert keeps == [5, 10, 15, 20, 25]
@@ -213,7 +213,7 @@ def test_the_fused_clock_keeps_the_quad_only_at_its_fifth_powers() -> None:
 # ---- C. equal couplings at the fused point ----------------------------------------------------------------------------
 
 def test_a_turn_of_three_cycles_colour_weak_right_and_commutes_with_the_hour() -> None:
-    """No power of c* sends colour to weak, weak to right and right to colour. Among the 162 elements commuting with w
+    """No power of c* sends colour to weak, weak to right and right to colour. Among the 162 elements commuting with w*
     that do (keeping the family A2), 27 have order three: a Z3 of the fused hour cycling colour, SU(3)_L, SU(3)_R."""
     cs, w = TR.fused_clock(), TR.fused_hour()
     want = {"colour": "weak", "weak": "right", "right": "colour", "family": "family"}

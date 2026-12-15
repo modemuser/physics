@@ -277,7 +277,7 @@ def turn() -> Fraction:
 
 
 def clock_of_five() -> Fraction:
-    """a ring step, 1/5 of a turn (W^6 on ring mode k = 1; the tick's angle 6/DAY)"""
+    """a ring step, 1/5 of a turn (w^6 on ring mode k = 1; the tick's angle 6/DAY)"""
     return Fraction(1, Ms.RING)
 
 

@@ -144,10 +144,10 @@ _ = math
 
 class HolonNet:
     """Chronons moving on the holon net, an engine for machine.loop (run 2409). A chronon sits at a lattice point x
-    (a holon) and is an edge to x + alpha; on a tick it crosses its edge and turns, alpha -> W alpha. Three rules for
+    (a holon) and is an edge to x + alpha; on a tick it crosses its edge and turns, alpha -> w alpha. Three rules for
     when it crosses, all kept ('the obvious one or all'):
-        'bit'     on the ticks it carries a bit, <W alpha, theta> != 0 (the default: a tick moves only with a bit)
-        'signed'  by the bit's sign, x -> x + <W alpha, theta> alpha
+        'bit'     on the ticks it carries a bit, <w alpha, theta> != 0 (the default: a tick moves only with a bit)
+        'signed'  by the bit's sign, x -> x + <w alpha, theta> alpha
         'every'   on every tick; a day's move is then 30 P_1 alpha, its steady part (hypercharge)
     """
 
@@ -161,7 +161,7 @@ class HolonNet:
         from physics.machine import tick
         assert rule in self.RULES and meet in self.MEETS and where in self.WHERE, (rule, meet, where)
         self.meet, self.where, self.met = meet, where, 0
-        self.W = tick.tick_matrix()
+        self.w = tick.tick_matrix()
         self.theta = e8.THETA
         self.rule = rule
         self.roots = [tuple(int(v) for v in r) for r in roots]
@@ -173,7 +173,7 @@ class HolonNet:
         for _ in range(n):
             new_x, new_r = [], []
             for x, a in zip(self.x, self.roots):
-                wa = e8.act(self.W, a)
+                wa = e8.act(self.w, a)
                 g = e8.inner(wa, self.theta)
                 k = {"bit": int(g != 0), "signed": g, "every": 1}[self.rule]
                 new_x.append(tuple(xi + k * ai for xi, ai in zip(x, a)))

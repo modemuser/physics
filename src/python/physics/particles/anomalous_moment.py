@@ -224,7 +224,7 @@ ORDER = 2 * DAY           # zeta_60: the tick's 30th roots of one and i = zeta_6
 
 
 def return_period(a: Root) -> tuple[int, int]:
-    """(p, s): the least p with W^p a = a, and the sign s with S^p E_a = s E_a."""
+    """(p, s): the least p with w^p a = a, and the sign s with S^p E_a = s E_a."""
     perm, eta = feynman.tick_perm(), feynman.tick_signs(DAY)
     i = INDEX[tuple(a)]
     k, p, sign = i, 0, 1

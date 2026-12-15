@@ -1,7 +1,7 @@
 """The bottom of the nucleus (13 Dec, notes/NUCLEUS-BOTTOM.md): a root's day split into its charge part, its neutrino
 part and the rest; how each part spreads between holons on the raster with twelve neighbours; the balance of holons.
 
-One day convention: the thirty bits g_t = <W^t a, theta>, t = 0..29 (machine.tick.bits, CRY-1480); E and O the sums on
+One day convention: the thirty bits g_t = <w^t a, theta>, t = 0..29 (machine.tick.bits, CRY-1480); E and O the sums on
 even and odd ticks. Then (CRY-1559) Y = -(E + O)/6, T3 = (E - O)/30, Q = -(2E + 3O)/15. (nuclei.census._eo_bits begins
 the day one tick later, so E and O are swapped there; `eo` here is the one convention.)
 
@@ -15,7 +15,7 @@ the day one tick later, so E and O are swapped there; `eo` here is the one conve
     balance(...)       D = sum over pairs of holons x, y of [cc g + aa K_nu + rest K_rest](x - y), each kernel / its value at 0
     cross_terms(a, b)  the cross terms of two roots over E8's form, the modem's four parts and the day (run 2354)
     frequency_overlaps(roots)       the day's overlaps by frequency k of 30 (FFT of the thirty bits; run 2346)
-    kernel_at_frequency(k)          the raster's spread carried by one turn per step e^{i w}, w = 2 pi k / 30, nothing put in
+    kernel_at_frequency(k)          the raster's spread carried by one turn per step e^{i q}, q = 2 pi k / 30, nothing put in
     balance_by_frequency(...)       D split by frequency: sum over k of OV_k x kernel_k
     best_roots_by_frequency(...)    least D over every choice of one root a pixel (exhaustive)
     lowest_by_sweeps(...)           least D by single-pixel sweeps (not proven lowest)
@@ -154,7 +154,7 @@ def frequency_overlaps(roots: Sequence[Root]) -> dict[int, np.ndarray]:
 @alphabet.turn_cache(maxsize=16)
 def kernel_at_frequency(k: int, L: int = 144) -> np.ndarray:
     """K_k(x)/K_k(0) on an L-periodic box: the raster's spread (twelve neighbours) when a count is turned by
-    e^{i w} per step, w = 2 pi k / 30: Re of the inverse transform of 1/(1 - e^{i w} lambda); k = 0 is the free spread."""
+    e^{i q} per step, q = 2 pi k / 30: Re of the inverse transform of 1/(1 - e^{i q} lambda); k = 0 is the free spread."""
     full_turn = alphabet.turn()
     if k == 0:
         return _kernel_table(0.0, L)

@@ -193,8 +193,8 @@ def test_a_reflection_parts_two_places() -> None:
 
 
 def tick_root(v, w):
-    """W v: the summed root after one tick (the tick is linear)."""
-    return w.W @ np.array(v)
+    """w v: the summed root after one tick (the tick is linear)."""
+    return w.w @ np.array(v)
 
 
 def test_CRY_NEW_323_distance_of_two_holons() -> None:

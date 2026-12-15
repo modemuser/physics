@@ -90,7 +90,7 @@ def test_a_meeting_hands_over_whole_quanta() -> None:
 
 def test_each_carrier_returns_after_its_period_with_whole_turns() -> None:
     """On the tick's carriers d = 2, 3, 5 (physics.modem.modulation) the tick returns after exactly d ticks,
-    W^d P_d = P_d and W^k P_d != P_d for 0 < k < d; Phi_d(W) P_d = 0 with rank phi(d), so the modes turn j whole turns
+    w^d P_d = P_d and w^k P_d != P_d for 0 < k < d; Phi_d(w) P_d = 0 with rank phi(d), so the modes turn j whole turns
     a period, j coprime to d (d = 2: 1; d = 3: 1, 2; d = 5: 1, 2, 3, 4): the action of a period is j h. The steady
     part does not turn (period 1, j = 0). Over a day each mode turns DALETH j/d whole turns."""
     assert A.carrier_period(1) == 1 and A.carrier_turns(1) == (0,)
@@ -175,7 +175,7 @@ def test_one_hbar_for_energy_and_momentum() -> None:
 # ---- the Newton view: many quanta --------------------------------------------------------------------------------------------
 
 def test_the_newtonian_limit_is_many_quanta() -> None:
-    """Over D days, ticked out one tick at a time (no use of W^DALETH = 1), a root's action is D (E_e + E_o) exactly; the
+    """Over D days, ticked out one tick at a time (no use of w^DALETH = 1), a root's action is D (E_e + E_o) exactly; the
     share of one quantum in it, 1/(D (E_e + E_o)), falls as 1/D: hbar/S -> 0, the classical limit."""
     for r in e8.ROOTS[::24]:
         root = e8.Root(r)

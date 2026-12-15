@@ -7,7 +7,7 @@ integers and Fractions wherever the result is rational.  No tick runs above E9, 
 
 The two lines of the paper:
 
-    W = s_0 s_1 ... s_8                 (the nine reflections of E9, once each, acting on the 240 roots of E8)
+    w = s_0 s_1 ... s_8                 (the nine reflections of E9, once each, acting on the 240 roots of E8)
     alpha + omega = 1,   u = omega - alpha = sin(theta) = tanh(phi)      (the modem's projection)
 
 Everything else is these two lines read storey by storey, from what is counted to what is measured:

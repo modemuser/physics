@@ -4,18 +4,18 @@ The owner, 15 Dec: "the 3 generations are kind of the same 3 colors. But what sp
 triangles coinciding, but you have to see it from the side to see the difference. And what makes us see things from a
 different angle? It's the modem projecting."
 
-Run 2600 (machine.trinification): the fused hour c*^10 = w turns four orthogonal A2 at once (colour, family, right,
-weak), and elements commuting with w exchange colour and family: inside E8 the three families are the same three as
+Run 2600 (machine.trinification): the fused hour c*^10 = w* turns four orthogonal A2 at once (colour, family, right,
+weak), and elements commuting with w* exchange colour and family: inside E8 the three families are the same three as
 the three colours. The chapter here reads the same four A2 through the modem:
 
-  1. The modulation. The tick W splits E8 into the steady line, the carrier of two, the carrier of three and the
-     carrier of five, and the carrier of five into two planes, W turning one by a fifth and the other by two fifths
-     (W + W^-1 = phi - 1 and -phi there, phi^2 = phi + 1). Each A2's plane has a share tr(P_X P_A) on each.
+  1. The modulation. The tick w splits E8 into the steady line, the carrier of two, the carrier of three and the
+     carrier of five, and the carrier of five into two planes, w turning one by a fifth and the other by two fifths
+     (w + w^-1 = phi - 1 and -phi there, phi^2 = phi + 1). Each A2's plane has a share tr(P_X P_A) on each.
      Under the fused clock c* all four are alike (one carrier of the whole day); the tick tells them apart: colour on
      the carrier of three alone, family on the carrier of five alone, weak and right on the steady line, the carrier
      of two and the carrier of five. The exchange colour <-> family keeps the hour and never commutes with the tick:
      it carries the carrier of three onto the family plane, orthogonal to it.
-  2. From the side. A vector's day of squared bits g_t = <W^t v, theta>, split by the tick's parity, is the projection's
+  2. From the side. A vector's day of squared bits g_t = <w^t v, theta>, split by the tick's parity, is the projection's
      two counts (momentum.seesaw): E = E_even + E_odd = DAY sum_X |P_X theta|^2 |P_X v|^2/rank_X and
      E_even - E_odd = +-2 DAY <P_1 v, theta><P_2 v, theta>. The three family weights and the three colour weights
      stand at rest (u = 0); the colours have one energy, the families two: the ends of the triangle {1, 2, 3} on the
@@ -55,7 +55,7 @@ def _is(x, a, b) -> bool:
 # ---- 1. the modulation -----------------------------------------------------------------------------------------------
 
 def test_the_carrier_of_five_is_two_planes() -> None:
-    """P_5 = P_(5:1) + P_(5:2), two planes of rank two; W + W^-1 is phi - 1 on the first and -phi on the second, with
+    """P_5 = P_(5:1) + P_(5:2), two planes of rank two; w + w^-1 is phi - 1 on the first and -phi on the second, with
     phi^2 = phi + 1. The five pieces are orthogonal projectors (E8's form) adding to one."""
     assert sp.simplify(PHI ** 2 - PHI - 1) == 0 and PHI > 1
     Ps = FS.planes()
@@ -73,7 +73,7 @@ def test_the_carrier_of_five_is_two_planes() -> None:
 
 
 def test_the_tick_cycles_the_places() -> None:
-    """W carries the ring's places round one cycle of five, keeping names."""
+    """w carries the ring's places round one cycle of five, keeping names."""
     cyc = FS.place_cycle()
     assert sorted(cyc) == list(range(5)) and cyc[0] == 0
     assert cyc == (0, 1, 2, 3, 4)
@@ -112,24 +112,24 @@ def test_the_four_are_alike_under_the_fused_clock() -> None:
 
 
 def test_the_exchange_keeps_the_hour_and_not_the_tick() -> None:
-    """Every whole-number isometry swapping colour and family and commuting with w fails to commute with W; it carries
+    """Every whole-number isometry swapping colour and family and commuting with w* fails to commute with w; it carries
     the carrier of three onto the family plane, which is orthogonal to it (tr(P_3 g P_3 g^-1) = 0)."""
     gs = FS.exchanges()
     assert gs
-    W = T.tick()
+    w = T.tick()
     for g in gs:
-        assert not (g @ W == W @ g).all()
+        assert not (g @ w == w @ g).all()
         assert FS.carried_overlap(g) == 0
         assert FS.carries_carrier_of_three_onto_family(g)
 
 
 def test_only_the_ticks_own_powers_keep_the_quad_and_the_tick() -> None:
-    """The quad's whole-number symmetries commuting with W are exactly +-W^(5k), k = 0 .. 5 (twelve): they keep each of
+    """The quad's whole-number symmetries commuting with w are exactly +-w^(5k), k = 0 .. 5 (twelve): they keep each of
     the four A2; none moves one onto another."""
     perms = FS.tick_commuting_quad_permutations()
     assert perms == {(0, 1, 2, 3): 12}, perms
-    W = T.tick()
-    own = {(s * np.linalg.matrix_power(W, 5 * k)).tobytes() for s in (1, -1) for k in range(6)}
+    w = T.tick()
+    own = {(s * np.linalg.matrix_power(w, 5 * k)).tobytes() for s in (1, -1) for k in range(6)}
     assert {g.tobytes() for g in FS.tick_commuting_quad_symmetries()} == own
 
 
@@ -178,7 +178,7 @@ def test_the_day_does_not_split_the_families() -> None:
 
 
 def test_the_planes_of_five_are_the_screen_and_the_window() -> None:
-    """The plane W turns by a fifth is modem.screen's 72-degree screen plane (P5_plus), the other its window."""
+    """The plane w turns by a fifth is modem.screen's 72-degree screen plane (P5_plus), the other its window."""
     from physics.modem import screen
     Ps = FS.planes()
     for X, Q in ((FS.SCREEN, screen.P5_plus()), (FS.WINDOW, screen.P5_minus())):
@@ -241,7 +241,7 @@ def test_each_choice_of_the_family_a2_splits_at_most_two_and_one() -> None:
 
 
 def test_the_colours_are_one_orbit() -> None:
-    """The three colour weights: one energy, the same shares on every plane, and W carries them into each other
+    """The three colour weights: one energy, the same shares on every plane, and w carries them into each other
     (as vectors, the carrier of three turned by a third)."""
     cw = FS.colour_weights()
     E = {c: FS.energy_by_planes(v) for c, v in cw.items()}

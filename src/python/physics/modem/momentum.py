@@ -35,12 +35,12 @@ def move_in(root: Sequence[int], seq: Sequence[int], window: int) -> np.ndarray:
     """The move under an explicit link sequence (tick t on link seq[t mod len(seq)]), for orders not in modem.links."""
     from physics import e8
     from physics.machine import tick
-    W = np.array(tick.tick_matrix(), dtype=np.int64)
+    w = np.array(tick.tick_matrix(), dtype=np.int64)
     row = np.array(e8.THETA, dtype=np.int64) @ np.array(e8.CARTAN, dtype=np.int64)
-    v, c = W @ np.array(root, dtype=np.int64), np.zeros(4, dtype=np.int64)
+    v, c = w @ np.array(root, dtype=np.int64), np.zeros(4, dtype=np.int64)
     for t in range(window):
         c[seq[t % len(seq)]] += row @ v
-        v = W @ v
+        v = w @ v
     return c
 
 
@@ -84,8 +84,8 @@ def brightness(roots: Iterable[Sequence[int]]) -> int:
 
 
 # ---- where energy and momentum land on the tick's clocks (run 2449) ----------------------------------------------------
-# The tick acts on quadratic forms by B -> W^T B W. A day's sum of a form is fixed by it: energy is a W-invariant form.
-# A form summed over the ticks of one parity is fixed by W^2; its part that W negates is what flips between even and
+# The tick acts on quadratic forms by B -> w^T B w. A day's sum of a form is fixed by it: energy is a w-invariant form.
+# A form summed over the ticks of one parity is fixed by w^2; its part that w negates is what flips between even and
 # odd links: momentum. Both spaces are computed exactly here.
 
 def _form_basis() -> list[tuple[int, int]]:
@@ -95,21 +95,21 @@ def _form_basis() -> list[tuple[int, int]]:
 def _conjugation():
     import sympy as sp
     from physics.machine import tick
-    W = sp.Matrix(tick.tick_matrix())
+    w = sp.Matrix(tick.tick_matrix())
     idx = _form_basis()
     cols = []
     for m in range(len(idx)):
         B = sp.zeros(RANK, RANK)
         i, j = idx[m]
         B[i, j] = B[j, i] = 1
-        C = W.T * B * W
+        C = w.T * B * w
         cols.append(sp.Matrix([C[i, j] for i, j in idx]))
     return sp.Matrix.hstack(*cols), idx
 
 
 @functools.lru_cache(maxsize=None)
 def tick_forms(sign: int) -> tuple:
-    """The symmetric forms B on E8 with W^T B W = sign B, as exact sympy matrices: sign +1 the energies (dimension 5),
+    """The symmetric forms B on E8 with w^T B w = sign B, as exact sympy matrices: sign +1 the energies (dimension 5),
     sign -1 the momenta that flip with the tick's parity (dimension 1)."""
     import sympy as sp
     C, idx = _conjugation()

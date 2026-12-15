@@ -2,11 +2,11 @@
 
 E8's structure constants: [E_a, E_b] = eps(a, b) E_(a+b) when a + b is a root, with the standard bimultiplicative sign
 eps(a, b) = prod_ij e_ij^(a_i b_j) on simple-root coordinates, e_ii = -1, e_ij = -1 for i < j joined in the diagram,
-+1 otherwise (Frenkel-Kac). A line is a root that ticks (a -> W a); on a tick it may meet a standing root h with
++1 otherwise (Frenkel-Kac). A line is a root that ticks (a -> w a); on a tick it may meet a standing root h with
 <a, h> = -1 and become a + h, with amplitude g eps(a, h). The amplitude for a line to come back to itself after N ticks
 with k corners is a sum over histories, signed (Feynman) or unsigned (counting). Put in: the set of standing roots (the roots the tick keeps standing for every meeting to borrow from; seen
 through the modem, the Higgs field),
-that one tick allows at most one corner. The tick moves E_a to eta(a) E_(Wa), its lift to the signs (run 2313,
+that one tick allows at most one corner. The tick moves E_a to eta(a) E_(wa), its lift to the signs (run 2313,
 tick_signs, signed_tick); before run 2313 it moved E_a with no sign (a put-in).
 """
 from __future__ import annotations
@@ -49,9 +49,9 @@ def eps(a: Root, b: Root) -> int:
 
 
 def tick_perm() -> NDArray[np.int64]:
-    """Index of W a for every root a."""
-    W = tick_matrix()
-    return np.array([INDEX[act(W, r)] for r in ROOTS], dtype=np.int64)
+    """Index of w a for every root a."""
+    w = tick_matrix()
+    return np.array([INDEX[act(w, r)] for r in ROOTS], dtype=np.int64)
 
 
 def corner_matrix(standing: Iterable[Root], signed: bool = True) -> NDArray[np.int64]:
@@ -74,7 +74,7 @@ def corner_matrix(standing: Iterable[Root], signed: bool = True) -> NDArray[np.i
 
 def histories(start: Root, M: NDArray[np.int64], n_ticks: int, k_max: int, lifted: bool = True) -> NDArray[np.int64]:
     """amp[N, k, b]: sum over histories of N ticks with k corners from `start` to root b. The tick is lifted to the
-    signs (S E_a = eta(a) E_(Wa), run 2313) unless lifted=False (the unlifted tick of runs 2282 to 2312)."""
+    signs (S E_a = eta(a) E_(wa), run 2313) unless lifted=False (the unlifted tick of runs 2282 to 2312)."""
     perm = tick_perm()
     eta = np.array(tick_signs(DAY) if lifted else (1,) * N_ROOTS, dtype=np.int64)
     v = np.zeros((k_max + 1, N_ROOTS), dtype=np.int64)
@@ -127,15 +127,15 @@ def histories_stack(start: Root, M: NDArray[np.int64], n_ticks: int, k_max: int,
 
 
 # ---- the tick lifted to the signs (run 2313) ----------------------------------------------------------------------
-# sigma(E_a) = eta(a) E_(Wa), sigma(h) = W h, an automorphism of E8's algebra when
-#     eta(a + b) = eta(a) eta(b) eps(Wa, Wb) eps(a, b)   and   eta(-a) = eta(a) eps(a, -a) eps(Wa, -Wa).
+# sigma(E_a) = eta(a) E_(wa), sigma(h) = w h, an automorphism of E8's algebra when
+#     eta(a + b) = eta(a) eta(b) eps(wa, wb) eps(a, b)   and   eta(-a) = eta(a) eps(a, -a) eps(wa, -wa).
 # eta is fixed by its values on the simple roots (a torus's worth of freedom). The freedom multiplies S^30 by
 # sigma^f(a) (f the drift), sigma = prod_i s_i^(b_i): two classes (run 2313). With +1 on every simple root S has order
 # 60 and S^30 = (-1)^f (the weak doublets Q, L, X come back with a minus sign after a day); flipping the first simple
 # root gives order 30. tick_signs(order) returns either.
 
-def _act_on(W: tuple[tuple[int, ...], ...], r: Root) -> Root:
-    return act(W, r)
+def _act_on(w: tuple[tuple[int, ...], ...], r: Root) -> Root:
+    return act(w, r)
 
 
 @lru_cache(maxsize=None)
@@ -144,8 +144,8 @@ def tick_signs(order: int = DAY) -> tuple[int, ...]:
     order 60 (+1 on every simple root); raises if the rules contradict each other."""
     if order not in (DAY, 2 * DAY):
         raise ValueError("the lifted tick has order 30 or 60")
-    W = tick_matrix()
-    img = {r: act(W, r) for r in ROOTS}
+    w = tick_matrix()
+    img = {r: act(w, r) for r in ROOTS}
     eta: dict[Root, int] = {}
     simple = [tuple(1 if i == j else 0 for i in range(RANK)) for j in range(RANK)]
     for i, s in enumerate(simple):
@@ -179,7 +179,7 @@ def tick_signs(order: int = DAY) -> tuple[int, ...]:
 
 
 def signed_tick(order: int = DAY) -> NDArray[np.int64]:
-    """S on the 240 root vectors: S E_a = eta(a) E_(Wa)."""
+    """S on the 240 root vectors: S E_a = eta(a) E_(wa)."""
     perm, eta = tick_perm(), tick_signs(order)
     S = np.zeros((N_ROOTS, N_ROOTS), dtype=np.int64)
     S[perm, np.arange(N_ROOTS)] = eta
@@ -187,7 +187,7 @@ def signed_tick(order: int = DAY) -> NDArray[np.int64]:
 
 
 def standing_amplitudes(standing: Iterable[Root], order: int = DAY, power: int = 6) -> dict[Root, int]:
-    """Amplitudes c_h = +-1 on the standing roots that the lifted tick's power S^p carries: c_(W^p h) = eta_p(h) c_h,
+    """Amplitudes c_h = +-1 on the standing roots that the lifted tick's power S^p carries: c_(w^p h) = eta_p(h) c_h,
     eta_p the sign S^p puts on h (+1 at the first root of each orbit). Raises if an orbit closes with a minus sign:
     then no amplitude on it is carried by the tick."""
     S = np.linalg.matrix_power(signed_tick(order), power)
@@ -229,7 +229,7 @@ def standing_corners(standing: Iterable[Root]) -> NDArray[np.int64]:
 
 def standing_orbits(roots: Iterable[Root], power: int = 6) -> list[list[Root]]:
     """The orbits of the tick's power S^power (on roots as points, tick_perm) that the given roots fall into, in the
-    order their first root appears; each orbit starts at that root and follows W^power. With power 6 the Q = 0 colourless
+    order their first root appears; each orbit starts at that root and follows w^power. With power 6 the Q = 0 colourless
     roots fall into 8 orbits of 5 (run 2315: 2 neutral L, 2 neutral Lbar, 4 ring), the unit a standing set is built
     from (standing_corners, standing_amplitudes). The orbit is the full orbit among all 240 roots, whether or not
     the rest of it is in the given set."""

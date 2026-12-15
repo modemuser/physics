@@ -1,7 +1,7 @@
 """The modem as one object, both ways: the only passage between the machine and an observer (run 2413; on E12's
 tick since run 2416).
 
-    machine -> modem      one bit a tick: each chronon's bit g = <W alpha, theta> and the link it went onto, its tag,
+    machine -> modem      one bit a tick: each chronon's bit g = <w alpha, theta> and the link it went onto, its tag,
                           birth, death, starting place and the ticks a meeting changed it (machine.world.World.bits)
     modem   -> observer   the screen: 3 + 1 reals, the C4 that turns them, and labels (`read`); no whole vector of the
                           machine crosses
@@ -12,7 +12,7 @@ tick since run 2416).
     modem   -> machine    a meeting: the chronons at one place after a tick (a MeetFrame, physics.bus; the only way back)
 
 Inside (`inside`, for us; an observer never calls it), the stages a window passes:
-    demodulation   a chronon's bits -> its root: the rows theta^T G W^(s+1), one a tick, have rank 8 over any eight
+    demodulation   a chronon's bits -> its root: the rows theta^T G w^(s+1), one a tick, have rank 8 over any eight
                    ticks and tell all 240 roots apart over a day, so eight bits fix the root (between two meetings)
     dictionary     root -> its name (particles); a body's names are its labels
     modulation     a body's sum -> its steady part and the carriers of period 2, 3, 5 (modem.modulation)
@@ -142,7 +142,7 @@ class Modem:
         return "?" if r is None else particles.particle(r).name
 
     def demodulate(self, cid: int, t: int | None = None) -> Root | None:
-        """A chronon's root (in the frame of tick 0) at tick t, from its bits: solve theta^T G W^(s+1) a = g over the
+        """A chronon's root (in the frame of tick 0) at tick t, from its bits: solve theta^T G w^(s+1) a = g over the
         ticks since it was born or a meeting last changed it, up to a day of them. None while too few are known."""
         T = self.machine.t
         t = T if t is None else t
@@ -175,9 +175,9 @@ class Modem:
 
 
 def _row(s: int) -> np.ndarray:
-    """The row of tick s: the bit of a root a (frame of tick 0) at tick s is theta^T G W^(s+1) a."""
-    W = tick.tick_matrix()
-    return np.array(e8.THETA, dtype=np.int64) @ np.array(e8.CARTAN, dtype=np.int64) @ np.linalg.matrix_power(W, s + 1)
+    """The row of tick s: the bit of a root a (frame of tick 0) at tick s is theta^T G w^(s+1) a."""
+    w = tick.tick_matrix()
+    return np.array(e8.THETA, dtype=np.int64) @ np.array(e8.CARTAN, dtype=np.int64) @ np.linalg.matrix_power(w, s + 1)
 
 
 def _solve(ticks: Any, bits: list[int]) -> Root | None:

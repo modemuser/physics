@@ -6,14 +6,14 @@ The chapter, as tests:
   - REFLECTIONS, affine E8's nodes: the eight simple reflections and the reflection in the highest root;
   - ROOT_COUNT and DIMENSION: E8 has 240 roots and dimension 248 (published: Conway and Sloane, Sphere Packings,
     Lattices and Groups, ch. 4 and 8; Bourbaki, Lie groups ch. VI, planche VII);
-  - DAY, the order of the tick: the smallest t with W^t = 1 on the tick's own matrix, for every one of the 256 orders;
+  - DAY, the order of the tick: the smallest t with w^t = 1 on the tick's own matrix, for every one of the 256 orders;
   - E8's Coxeter number is the day: h = 30 (published: Bourbaki, planche VII; Humphreys, Reflection Groups 3.18),
     also |roots| / rank;
   - YEAR, the sum of E9's squared marks, four days (the alphabet's ℶ = 4ℸ); LINKS = YEAR/DAY are E12's null links,
     and SPACE = LINKS - 1 the space of E12's complement, signature (SPACE, 1) (observed: three directions of space);
   - CLOCKS, the primes of the day; PAIR, the event of two, the order of one reflection (done twice it gives back what
-    went in), the clock of two; HALF_DAY = DAY/PAIR, W^HALF_DAY the clock of two alone;
-  - HOUR = DAY/3, W^HOUR the clock of three; FAMILIES and COLOURS, the clock of three: the hour's A2 for colour and for
+    went in), the clock of two; HALF_DAY = DAY/PAIR, w^HALF_DAY the clock of two alone;
+  - HOUR = DAY/3, w^HOUR the clock of three; FAMILIES and COLOURS, the clock of three: the hour's A2 for colour and for
     family each have n(n - 1) roots with n = 3, and trinification's families take three weights (observed: three
     colours and three families of the standard model);
   - the five homes of the day (alphabet.DALETH, tick.DAY, modem.durations.DAY, modem.windows.DAY, chart_shake.DAY) and
@@ -74,7 +74,7 @@ def test_e8_has_dimension_248() -> None:
 
 
 def test_the_day_is_the_order_of_the_tick() -> None:
-    """DAY: the smallest t with W^t = 1 on the tick's own matrix (machine.tick.tick_matrix), the same for all 256
+    """DAY: the smallest t with w^t = 1 on the tick's own matrix (machine.tick.tick_matrix), the same for all 256
     application orders of the nine reflections (CRY-246)."""
     from physics import counts as C
     from physics.machine import tick
@@ -114,14 +114,14 @@ def test_the_links_are_e12s_null_links_and_space_is_three() -> None:
 
 
 def test_the_clocks_are_the_primes_of_the_day() -> None:
-    """CLOCKS: the primes dividing the day, (2, 3, 5), their product the day; W^(DAY/p) has order p (the clock of p
+    """CLOCKS: the primes dividing the day, (2, 3, 5), their product the day; w^(DAY/p) has order p (the clock of p
     alone)."""
     from physics import counts as C
     from physics.machine import tick
-    W = tick.tick_matrix()
+    w = tick.tick_matrix()
     assert int(np.prod(C.CLOCKS)) == C.DAY
     assert all(C.DAY % p == 0 and all(p % q for q in range(2, p)) for p in C.CLOCKS)
-    assert all(_order(np.linalg.matrix_power(W, C.DAY // p)) == p for p in C.CLOCKS)
+    assert all(_order(np.linalg.matrix_power(w, C.DAY // p)) == p for p in C.CLOCKS)
     assert (C.CLOCK_OF_TWO, C.CLOCK_OF_THREE, C.CLOCK_OF_FIVE) == C.CLOCKS == (2, 3, 5)
 
 
@@ -136,7 +136,7 @@ def test_pair_is_the_event_of_two() -> None:
 
 
 def test_hour_families_and_colours_are_the_clock_of_three() -> None:
-    """HOUR = DAY/3 (alphabet's ℷ), W^HOUR of order 3. Target, observed: three colours and three families. The hour's
+    """HOUR = DAY/3 (alphabet's ℷ), w^HOUR of order 3. Target, observed: three colours and three families. The hour's
     colour A2 (the gluons) and family A2 (the ring roots on places 1, 2, 3) each have n(n - 1) roots, SU(n) with
     n = COLOURS = FAMILIES; trinification's families take FAMILIES distinct weights."""
     from physics import alphabet as A, counts as C

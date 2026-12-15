@@ -17,9 +17,9 @@ ROOTS = [e8.Root(r) for r in e8.ROOTS]
 
 def test_CRY_NEW_260_temperature_in_the_holon_and_waves() -> None:
     """Holds on all 240 roots: the seesaw's ratio E_o/E_e equals (15 E - f s2)/(15 E + f s2) from the waves (steady x
-    two), flips under one tick W, and is 1 (1/T = 0) on the 128 rest roots. Tick counts (E_0, Q) give W-invariant
+    two), flips under one tick w, and is 1 (1/T = 0) on the 128 rest roots. Tick counts (E_0, Q) give w-invariant
     ratios in 7 classes (21/19 across all 240 roots)."""
-    W = tick.tick_matrix()
+    w = tick.tick_matrix()
     ratios = Counter()
     tot_e0, tot_q = 0, 0
     for a in ROOTS:
@@ -32,7 +32,7 @@ def test_CRY_NEW_260_temperature_in_the_holon_and_waves() -> None:
         assert r_wave == Fraction(15 * E - f * s2, 15 * E + f * s2) == r_side
         assert abs(Temp.seesaw_inv_temperature(a) - math.log(od / ev)) < 1e-14
         assert abs(Temp.wave_inv_temperature(a) - Temp.seesaw_inv_temperature(a)) < 1e-14
-        wa = e8.act(W, a)
+        wa = e8.act(w, a)
         assert Temp.seesaw_temp_ratio(wa) == 1 / r_side
         ratios[r_side] += 1
 

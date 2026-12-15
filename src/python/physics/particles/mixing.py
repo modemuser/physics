@@ -8,7 +8,7 @@ A family. Two conventions, both the package's own:
     places  convention C1 (particles.in_family, modem.unification.family): a ring place k0 is set aside; family j is
             Q(j), u(j), e(j) at place j and d({j, k0}), L({j, k0}) on the pair; generations j = 1, 2, 3 (the default
             of modem.unification). One colour at a time; the doublet Q(j, c) is one object, so its charge -1/3 root is
-            taken as eps(w, Q_u) [E_w, E_(Q_u)] with w = Q_d - Q_u the weak lowering root (the same for L(0) and
+            taken as eps(W, Q_u) [E_W, E_(Q_u)] with W = Q_d - Q_u the weak lowering root (the same for L(0) and
             L(-1)).
     modes   masses.masses_by_mode: a family is a ring mode k = 0, +-1, +-2 of a whole table.
 
@@ -17,7 +17,7 @@ U = U_L,e^dagger U_L,nu (PMNS). Where a sector's masses are degenerate V is fixe
 weights W_ab = sum_(i in a, j in b) |V_ij|^2 are what is defined.
 
 The rule CRY-837 states: a mass table that commutes with the family cycle gives a permutation. On the ring of five the
-cycle is one ring step (W^6); the whole tables commute with it (modes). Setting k0 aside and taking three of the four
+cycle is one ring step (w^6); the whole tables commute with it (modes). Setting k0 aside and taking three of the four
 families breaks it; what is then missing is a split of the degenerate pairs and a difference between up and down.
 
 The tries for what splits them (each fixed before the comparison, run 2581's lab notes):
@@ -100,7 +100,7 @@ SECTORS = {
 
 def doublet_root(sector: str, j: int, colour: int | None) -> tuple[P.Particle, int]:
     """(the left-handed root of family j in the sector, its sign): the sign aligns a doublet's lower charge with its
-    upper by the weak lowering root, eps(w, a_upper) with w = a_lower - a_upper."""
+    upper by the weak lowering root, eps(W, a_upper) with W = a_lower - a_upper."""
     name = SECTORS[sector][4]
     places = {j} if name == "Q" else {j, K0}
     col = colour if name == "Q" else None
@@ -133,11 +133,11 @@ def day(delta: float = 0.0) -> NDArray[np.complex128]:
 
 def _orbit_terms(M: NDArray) -> list[NDArray[np.float64]]:
     """S^-t M S^t for the ticks of one day (S the lifted tick)."""
-    W = Ms._w()
-    out, A = [], np.eye(len(W))
+    w = Ms._w()
+    out, A = [], np.eye(len(w))
     for _ in range(DAY):
         out.append(A.T @ M @ A)
-        A = W @ A
+        A = w @ A
     return out
 
 

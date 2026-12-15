@@ -1,13 +1,13 @@
 """The families from the side (run 2602): the two triangles of E8, colour and family, read through the modem.
 
 Inside E8 the three families are the same three as the three colours: the family A2 and the colour A2 are two of the
-four orthogonal A2 the fused hour c*^10 = w turns, and elements of W(E8) commuting with w exchange them
+four orthogonal A2 the fused hour c*^10 = w* turns, and elements of W(E8) commuting with w* exchange them
 (machine.trinification, run 2600). Seen through the modem they part:
 
-The modulation. The tick W splits E8 into its carriers (modem.modulation): the steady line P_1, the carrier of two P_2,
-the carrier of three P_3 and the carrier of five P_5; the carrier of five is two planes, told apart by S = W + W^-1:
+The modulation. The tick w splits E8 into its carriers (modem.modulation): the steady line P_1, the carrier of two P_2,
+the carrier of three P_3 and the carrier of five P_5; the carrier of five is two planes, told apart by S = w + w^-1:
 
-    S = phi - 1 on the plane W turns by a fifth (P_(5:1)),   S = -phi on the plane it turns by two fifths (P_(5:2)),
+    S = phi - 1 on the plane w turns by a fifth (P_(5:1)),   S = -phi on the plane it turns by two fifths (P_(5:2)),
     phi^2 = phi + 1, phi the larger root of the factor x^2 - x - 1 read off S's characteristic polynomial (golden),
 
     P_(5:1) = P_5 (S + phi)/(2 phi - 1),   P_(5:2) = P_5 (phi - 1 - S)/(2 phi - 1)       (2 phi - 1 = sqrt 5).
@@ -16,7 +16,7 @@ An A2's plane A has the share tr(P_X P_A) on each plane X; the five shares add t
 clock c* the carriers are the Ramanujan averages of c*'s powers (fused_shares): one carrier, the whole day, holds all
 four A2 alike.
 
-From the side. A vector's day of bits g_t = <W^t v, theta>, t = 1 .. DAY, split by the tick's parity into the squared
+From the side. A vector's day of bits g_t = <w^t v, theta>, t = 1 .. DAY, split by the tick's parity into the squared
 bits on even and odd ticks, is the projection's two counts (momentum.seesaw for a root; sides, through_the_projection
 for any vector): E = E_even + E_odd, u = (E_even - E_odd)/E = sin theta = tanh phi. By the planes (the cross terms of
 two planes average out over a day; an invariant form on a turning plane is a multiple of the identity):
@@ -30,8 +30,8 @@ What the tests hold (tests/modem/test_families_from_the_side.py):
   - shares (P_1, P_2, P_3, screen + window): colour (0, 0, 2, 0), family (0, 0, 0, 2) with screen (2/15)(9 - phi^2) and
     window (2/15)(9 - phi^-2), weak (1/5, 1, 0, 4/5), right (4/5, 0, 0, 6/5); under c* each A2 has 2 on the one carrier
     of the whole day. The planes of five are modem.screen's screen (P5_plus) and window (P5_minus).
-  - the exchange colour <-> family commuting with w never commutes with W: it carries P_3 onto the family plane,
-    tr(P_3 g P_3 g^-1) = 0; the quad's symmetries commuting with W are +-W^(5k) alone.
+  - the exchange colour <-> family commuting with w* never commutes with w: it carries P_3 onto the family plane,
+    tr(P_3 g P_3 g^-1) = 0; the quad's symmetries commuting with w are +-w^(5k) alone.
   - theta's pieces (1/DAY, 1/2, 2/3, 2/5, 2/5): the day weighs screen and window alike, so E(lambda_j) = 4 for all
     three families and the seesaw of every family root is the same for j = 1, 2, 3; the colours have E = 20/3.
   - from the side: on the screen the places 1, 2, 3 are three corners of a pentagon (legs (2/5)(3 - phi), base phi^2
@@ -90,9 +90,9 @@ def tick_matrix() -> sp.Matrix:
 
 @lru_cache(maxsize=1)
 def tick_sum() -> sp.Matrix:
-    """S = W + W^-1 (W^-1 = W^(DAY - 1))."""
-    W = tick_matrix()
-    return W + W ** (DAY - 1)
+    """S = w + w^-1 (w^-1 = w^(DAY - 1))."""
+    w = tick_matrix()
+    return w + w ** (DAY - 1)
 
 
 @lru_cache(maxsize=1)
@@ -165,7 +165,7 @@ def fused_shares(roots: Sequence[Root]) -> dict[int, Fraction | sp.Expr]:
 # ---- the exchange colour <-> family ----------------------------------------------------------------------------------
 
 def exchanges() -> list[NDArray[np.int64]]:
-    """The whole-number isometries swapping colour and family, keeping right and weak, commuting with the hour w."""
+    """The whole-number isometries swapping colour and family, keeping right and weak, commuting with the hour w*."""
     return TR.quad_symmetries(TR.SWAP_COLOUR_FAMILY, commuting_with=TR.fused_hour())
 
 
@@ -185,11 +185,11 @@ def carries_carrier_of_three_onto_family(g: NDArray[np.int64]) -> bool:
 
 
 def tick_commuting_quad_permutations() -> dict[tuple[int, ...], int]:
-    """perm -> the number of the quad's whole-number symmetries realising it that commute with W (nonzero only)."""
-    W = T.tick()
+    """perm -> the number of the quad's whole-number symmetries realising it that commute with w (nonzero only)."""
+    w = T.tick()
     out = {}
     for perm in TR.permutations_of_the_quad():
-        n = len(TR.quad_symmetries(perm, commuting_with=W))
+        n = len(TR.quad_symmetries(perm, commuting_with=w))
         if n:
             out[perm] = n
     return out
@@ -198,13 +198,13 @@ def tick_commuting_quad_permutations() -> dict[tuple[int, ...], int]:
 # ---- the places ------------------------------------------------------------------------------------------------------
 
 def place_cycle() -> tuple[int, ...]:
-    """The ring places in the order W carries them, from place 0 (read on the e^c roots, one at each place)."""
-    W = T.tick()
+    """The ring places in the order w carries them, from place 0 (read on the e^c roots, one at each place)."""
+    w = T.tick()
     r = next(p.root for p in P.all_particles() if p.name == "e^c" and p.places == (0,))
     out = [0]
     x = np.array(r)
     while True:
-        x = W @ x
+        x = w @ x
         p = P.particle(Root(tuple(int(v) for v in x)))
         assert p.name == "e^c" and len(p.places) == 1
         if p.places[0] == 0:
@@ -215,15 +215,15 @@ def place_cycle() -> tuple[int, ...]:
 # ---- from the side: a day of bits, the projection --------------------------------------------------------------------
 
 def sides(v: Sequence) -> tuple[Fraction, Fraction]:
-    """(E_even, E_odd): the squared bits g_t = <W^t v, theta> on even and odd ticks, t = 1 .. DAY (as machine.reflect
+    """(E_even, E_odd): the squared bits g_t = <w^t v, theta> on even and odd ticks, t = 1 .. DAY (as machine.reflect
     .sides for a root; exact for any vector)."""
-    W = T.tick()
+    w = T.tick()
     row = [sum((Fraction(int(THETA[i])) * int(GRAM[i, k]) for i in range(len(THETA))), Fraction(0))
            for k in range(len(THETA))]
     x = [Fraction(c) for c in v]
     ev, od = Fraction(0), Fraction(0)
     for t in range(1, DAY + 1):
-        x = [sum((int(W[i][k]) * x[k] for k in range(len(x))), Fraction(0)) for i in range(len(x))]
+        x = [sum((int(w[i][k]) * x[k] for k in range(len(x))), Fraction(0)) for i in range(len(x))]
         g = sum((row[k] * x[k] for k in range(len(x))), Fraction(0))
         if t % 2 == 0:
             ev += g * g
@@ -296,9 +296,9 @@ def family_energies() -> dict[int, Fraction]:
 
 
 def tick_permutes(vs: list[tuple[Fraction, ...]]) -> bool:
-    """W maps the set of vectors onto itself."""
-    W = T.tick()
-    img = {tuple(sum((int(W[i][k]) * v[k] for k in range(len(v))), Fraction(0)) for i in range(len(v))) for v in vs}
+    """w maps the set of vectors onto itself."""
+    w = T.tick()
+    img = {tuple(sum((int(w[i][k]) * v[k] for k in range(len(v))), Fraction(0)) for i in range(len(v))) for v in vs}
     return img == set(vs)
 
 
@@ -337,9 +337,9 @@ def triangle_energies(name: str) -> list[list[Fraction]]:
 
 
 def tick_commuting_quad_symmetries() -> list[NDArray[np.int64]]:
-    """The quad's whole-number symmetries that commute with W (all of them keep each A2, tick_commuting_quad_permutations)."""
-    W = T.tick()
-    return [g for perm in TR.permutations_of_the_quad() for g in TR.quad_symmetries(perm, commuting_with=W)]
+    """The quad's whole-number symmetries that commute with w (all of them keep each A2, tick_commuting_quad_permutations)."""
+    w = T.tick()
+    return [g for perm in TR.permutations_of_the_quad() for g in TR.quad_symmetries(perm, commuting_with=w)]
 
 
 def family_roots(j: int, names: Sequence[str]) -> list[P.Particle]:

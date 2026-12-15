@@ -60,9 +60,9 @@ PHASE_DENOMINATOR = 2 * DAY * DAY                    # an eigen-angle is read ex
 @lru_cache(maxsize=1)
 def _tick() -> tuple[NDArray[np.int64], NDArray[np.int64]]:
     """(image index, sign) of the lifted tick for every root: S E_i = sign_i E_(image_i)"""
-    W = Ms._w()
-    perm = np.argmax(np.abs(W), axis=0)
-    return perm, np.rint(W[perm, np.arange(W.shape[1])]).astype(np.int64)
+    w = Ms._w()
+    perm = np.argmax(np.abs(w), axis=0)
+    return perm, np.rint(w[perm, np.arange(w.shape[1])]).astype(np.int64)
 
 
 def _power(t: int) -> tuple[NDArray[np.int64], NDArray[np.int64]]:

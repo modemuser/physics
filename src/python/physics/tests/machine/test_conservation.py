@@ -1,6 +1,6 @@
 """What the world on E12's tick keeps (run 2419): conservation through the tick and through every meeting.
 
-    the total root      sum_i W^-t alpha_i (the tick-0 frame): the tick turns every root by W; an annihilation takes
+    the total root      sum_i w^-t alpha_i (the tick-0 frame): the tick turns every root by w; an annihilation takes
                         a and -a away (sum 0); a fusion makes a, b into a + b. Every linear label of it is kept with
                         it: electric charge, colour, day sum f = -6Y, sigma.
     the total place     summed over every chronon ever added (one that left stays where it left), it moves each tick
@@ -39,15 +39,15 @@ def _gas(meeting: str, n: int = 200, seed: int = 7, ticks: int = 7) -> Places:
     pairs are aimed."""
     from physics.machine import plate
     rng = np.random.default_rng(seed)
-    W = tick.tick_matrix()
+    w = tick.tick_matrix()
     theta_row = np.array(e8.THETA) @ np.array(e8.CARTAN)
     roots = [Root(r) for r in e8.ROOTS]
-    w = Places(world.World(meeting=meeting))
+    pl = Places(world.World(meeting=meeting))
 
     def steps(r: Root) -> np.ndarray:
         d, x = np.zeros(4, dtype=np.int64), np.array(r, dtype=np.int64)
         for s in range(ticks):
-            d[s % 4] += int(theta_row @ np.linalg.matrix_power(W, s + 1) @ x)
+            d[s % 4] += int(theta_row @ np.linalg.matrix_power(w, s + 1) @ x)
         return d
 
     for k in range(n):
@@ -58,13 +58,13 @@ def _gas(meeting: str, n: int = 200, seed: int = 7, ticks: int = 7) -> Places:
         else:
             b = -a
         x = np.array([10000 * k, 0, 0, 0], dtype=np.int64)
-        w.add([a], at=tuple(int(v) for v in x))
-        w.add([b], at=tuple(int(v) for v in x + steps(a) - steps(b)))
-    return w
+        pl.add([a], at=tuple(int(v) for v in x))
+        pl.add([b], at=tuple(int(v) for v in x + steps(a) - steps(b)))
+    return pl
 
 
 def _frame0(w: world.World, r: Root) -> np.ndarray:
-    return np.linalg.matrix_power(w.W_inv, w.t) @ np.array(r, dtype=np.int64)
+    return np.linalg.matrix_power(w.w_inv, w.t) @ np.array(r, dtype=np.int64)
 
 
 def _total(w: world.World) -> tuple[int, ...]:
@@ -92,7 +92,7 @@ def test_the_total_root_is_kept_through_ticks_annihilations_and_fusions() -> Non
 
 def test_the_total_place_moves_as_one_chronon_with_the_total_root() -> None:
     """Summed over every place ever made (a place that merged stays where it merged), the places move each tick by
-    g(total) n_j, g(total) = <W^(t+1) total, theta>: the whole gas moves as one chronon would, meetings or none. (Until
+    g(total) n_j, g(total) = <w^(t+1) total, theta>: the whole gas moves as one chronon would, meetings or none. (Until
     run 2428 the same held summed over chronons, each with its own place.)"""
     theta_row = np.array(e8.THETA) @ np.array(e8.CARTAN)
     for meeting in ("annihilate", "fuse"):
@@ -102,7 +102,7 @@ def test_the_total_place_moves_as_one_chronon_with_the_total_root() -> None:
         place = np.sum([p.c for p in gas.places], axis=0)
         for _ in range(YEAR):
             j = L.link(w.t)
-            g = int(theta_row @ np.linalg.matrix_power(w.W, w.t + 1) @ total)
+            g = int(theta_row @ np.linalg.matrix_power(w.w, w.t + 1) @ total)
             gas.step()
             new = np.sum([p.c for p in gas.places], axis=0)
             step = np.zeros(4, dtype=np.int64)
@@ -120,11 +120,11 @@ def test_every_meeting_keeps_charge_and_colour_as_the_screen_names_them() -> Non
     w = g.world
     seen = Counter()
     for t, kind, ids, before in w.events:
-        a, b = (P.particle(Root(int(v) for v in np.linalg.matrix_power(w.W_inv, t) @ np.array(r))) for r in before)
+        a, b = (P.particle(Root(int(v) for v in np.linalg.matrix_power(w.w_inv, t) @ np.array(r))) for r in before)
         if kind == "annihilate":
             left: list = []
         else:
-            left = [P.particle(Root(int(v) for v in np.linalg.matrix_power(w.W_inv, t) @ (np.array(before[0]) + np.array(before[1]))))]
+            left = [P.particle(Root(int(v) for v in np.linalg.matrix_power(w.w_inv, t) @ (np.array(before[0]) + np.array(before[1]))))]
         assert I.charge([a, b]) == I.charge(left)
         d = [x - y for x, y in zip(I.colour([a, b]), I.colour(left))]
         assert d[0] == d[1] == d[2]

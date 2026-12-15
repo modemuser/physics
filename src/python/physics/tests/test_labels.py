@@ -70,12 +70,12 @@ def test_the_hours_pair_is_colour() -> None:
     turn, (mu, xi) -> (-xi, mu - xi); a gluon at (1, 0) is the basis."""
     from physics import particles as P
     from physics.machine import tick
-    W = tick.tick_matrix()
+    w = tick.tick_matrix()
     for p in P.all_particles():
         a = tuple(int(x) for x in p.root)
         mu, xi = L.hour_pair(a)
         assert ((mu, xi) == (0, 0)) == (L.carrier("colour").squared(a) == 0)
-        assert L.hour_pair(tuple(int(x) for x in tick.act(W, a))) == (-xi, mu - xi)
+        assert L.hour_pair(tuple(int(x) for x in tick.act(w, a))) == (-xi, mu - xi)
     g = next(tuple(int(x) for x in p.root) for p in P.all_particles() if p.name == "gluon")
     assert L.hour_pair(g) == (1, 0)
 

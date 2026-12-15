@@ -47,7 +47,7 @@ def _all_roots_apart(links: str = L.DEFAULT) -> Places:
 
 # ---------------------------------------------------------------------------------------------- the tick
 def test_the_worlds_tick_is_e12s_tick_and_the_plates_hop() -> None:
-    """The world steps a chronon (alpha, c) to (W alpha, c + g n_j), g = <W alpha, theta>, j = t mod 4: E12's tick
+    """The world steps a chronon (alpha, c) to (w alpha, c + g n_j), g = <w alpha, theta>, j = t mod 4: E12's tick
     T_j on a root (CRY-1057, Lean) and the plate's hop (machine.plate). The bit takes -2, -1, 0, 1, 2 on 1, 56, 126,
     56, 1 roots, and the world's places over a year are the plate's, chronon by chronon, for all 240 roots (sent a
     thousand steps apart, so that none meets), when the modem lays the bits in the plate's order, t mod 4."""
@@ -65,15 +65,15 @@ def test_the_worlds_tick_is_e12s_tick_and_the_plates_hop() -> None:
 
 
 def test_a_chronon_is_known_from_eight_ticks_of_its_bits() -> None:
-    """One bit a tick: the rows theta^T G W^(s+1) have rank s + 1 up to eight and stay at eight, and the bits of a day
+    """One bit a tick: the rows theta^T G w^(s+1) have rank s + 1 up to eight and stay at eight, and the bits of a day
     tell all 240 roots apart. So the modem knows a chronon after eight ticks: '?' before, its name after."""
-    W = tick.tick_matrix()
-    rows = [np.array(e8.THETA) @ np.array(e8.CARTAN) @ np.linalg.matrix_power(W, s + 1) for s in range(12)]
+    w = tick.tick_matrix()
+    rows = [np.array(e8.THETA) @ np.array(e8.CARTAN) @ np.linalg.matrix_power(w, s + 1) for s in range(12)]
     assert [int(np.linalg.matrix_rank(np.array(rows[:k]))) for k in range(1, 13)] == [1, 2, 3, 4, 5, 6, 7, 8, 8, 8, 8, 8]
-    w = _all_roots_apart()
-    w.step(DAY)
-    assert len({tuple(c["bits"]) for c in w.world.bits(0, DAY).values()}) == 240
-    m = M.Modem(w.world)
+    apart = _all_roots_apart()
+    apart.step(DAY)
+    assert len({tuple(c["bits"]) for c in apart.world.bits(0, DAY).values()}) == 240
+    m = M.Modem(apart.world)
     assert all(m.demodulate(k) == Root(e8.ROOTS[k]) for k in range(240))
     u = Universe.new()
     u.prepare("electron", "e")
@@ -236,7 +236,7 @@ def test_hydrogen_in_the_world_meets_as_on_the_plate() -> None:
             w = m.world
             out[tuple(e[0] for e in w.events)] += 1
             if w.events:
-                r0 = Root(int(v) for v in np.linalg.matrix_power(w.W_inv, w.t) @ np.array(w.chronons[0].root))
+                r0 = Root(int(v) for v in np.linalg.matrix_power(w.w_inv, w.t) @ np.array(w.chronons[0].root))
                 assert P.particle(r0).name == "ring"
     assert out == Counter({(): 48, (1,): 12})
 
@@ -263,10 +263,10 @@ def test_the_four_frame_windows_results_do_not_carry_to_e12s_tick() -> None:
     there is no beat (no four where all are pure space). Instead every four shows exactly 126 roots at time 0."""
     from physics.machine import tick
     from physics.modem import modem as Mo
-    W, C = tick.tick_matrix(), tick.turn_of_four()
+    w, C = tick.tick_matrix(), tick.turn_of_four()
     th, G = np.array(e8.THETA), np.array(e8.CARTAN)
-    Wp = [np.linalg.matrix_power(W, s + 1) for s in range(60)]
-    four = lambda v, m: tuple(float(th @ G @ Wp[4 * m + k] @ v) for k in range(4))
+    wp = [np.linalg.matrix_power(w, s + 1) for s in range(60)]
+    four = lambda v, m: tuple(float(th @ G @ wp[4 * m + k] @ v) for k in range(4))
     R = [np.array(r, float) for r in e8.ROOTS]
     P4 = (np.eye(8) + C + C @ C + C @ C @ C) / 4
     turned = sum(np.allclose(Mo.point(four(C @ a, m)), Mo.SCREEN_TURN @ Mo.point(four(a, m))) for a in R for m in range(15))

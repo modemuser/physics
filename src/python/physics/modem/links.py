@@ -1,6 +1,6 @@
 """Which of the four null links the modem lays tick t's bit on (run 2435): the modem's, not the machine's.
 
-The machine gives each chronon one bit a tick, g = <W alpha, theta>; the modem lays it on one of the four links, and
+The machine gives each chronon one bit a tick, g = <w alpha, theta>; the modem lays it on one of the four links, and
 which one is this order (config `link_order`; the default since run 2436 is 'forward then mirror'). Under 't mod 4'
 (the default until then, and the plate's order) the even ticks always go to links 0
 and 2 and the odd to 1 and 3, so the period-two part of the bit (the clock of two) piles on alternate links: over a

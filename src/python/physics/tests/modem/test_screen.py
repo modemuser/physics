@@ -1,9 +1,9 @@
 """Tests for physics.modem.screen ("the modem's screen", runs 2246-2254).  Run: .venv/bin/python -m physics.tests.modem.test_screen
 
 Verifies every exact rational/integer identity and sqrt(5) eigenspace relation:
-  - Projectors P1, P2, P3, P5, K = (2(W + W^-1) + I)P5, K^2 = 5 P5, P5+, P5-
-  - Sigma = I + W + W^-1 unimodular on A4 with eigenvalue phi
-  - Lambda = W^2 + W^-2 - I = Sigma^2 - 2 Sigma - 2 I, integer, det 4, SNF (1,1,1,1,1,1,2,2)
+  - Projectors P1, P2, P3, P5, K = (2(w + w^-1) + I)P5, K^2 = 5 P5, P5+, P5-
+  - Sigma = I + w + w^-1 unimodular on A4 with eigenvalue phi
+  - Lambda = w^2 + w^-2 - I = Sigma^2 - 2 Sigma - 2 I, integer, det 4, SNF (1,1,1,1,1,1,2,2)
   - Covariance of E8 ball under round = {4, 4, 4} and under pi5 = {1, 1, 4}
   - Nine-cell under pi5: 5 points, 5 regular tetrahedra, 36 edges onto 12 space steps, 80 signed triangles onto single null links, 20 movers to 0
   - Four corners of the nine-cell A3 tetrahedron in 4 distinct classes of E8 / Lambda E8 = Z/2 x Z/2
@@ -11,7 +11,7 @@ Verifies every exact rational/integer identity and sqrt(5) eigenspace relation:
   - Cut-and-project 10-fold symmetry and Sigma scaling by phi on V_(5,1)
   - Two-way modem split/lift bijection on all 240 roots and E8 ball |x|^2 <= 8
   - Fibre counting, five chi (1 point, 5 phases), and 20 neutrino singlets (all phase)
-  - Odd half D = W - W^-1 (2i sin theta) and invariance of Sigma/Lambda/projectors under W -> W^-1
+  - Odd half D = w - w^-1 (2i sin theta) and invariance of Sigma/Lambda/projectors under w -> w^-1
 """
 from __future__ import annotations
 
@@ -45,7 +45,7 @@ def _allclose(a: Any, b: Any, atol: float = 1e-12) -> bool:
 
 
 def test_CRY_NEW_4_projectors_and_K_squared():
-    """K = (2(W + W^-1) + I)P5 satisfies K^2 = 5 P5 in exact rationals; P1..P5 partition I and P5+- split V5."""
+    """K = (2(w + w^-1) + I)P5 satisfies K^2 = 5 P5 in exact rationals; P1..P5 partition I and P5+- split V5."""
     p1, p2, p3, p5 = screen.P1(), screen.P2(), screen.P3(), screen.P5()
     pv4 = screen.PV4()
     C8 = [[Fraction(int(e8.CARTAN[i, j])) for j in range(8)] for i in range(8)]
@@ -78,7 +78,7 @@ def test_CRY_NEW_4_projectors_and_K_squared():
 
 
 def test_CRY_NEW_4_sigma_unimodular_and_eigenvalue_phi():
-    """Sigma = I + W + W^-1 is unimodular (det 1) on A4 with eigenvalues phi, phi, -1/phi, -1/phi."""
+    """Sigma = I + w + w^-1 is unimodular (det 1) on A4 with eigenvalues phi, phi, -1/phi, -1/phi."""
     S_a4 = screen.sigma_on_a4()
     assert len(S_a4) == 4 and len(S_a4[0]) == 4
     assert screen.matrix_det(S_a4) == Fraction(1)
@@ -104,7 +104,7 @@ def test_CRY_NEW_4_sigma_unimodular_and_eigenvalue_phi():
 
 
 def test_CRY_NEW_5_lambda_integer_det4_snf_and_eigenvalues():
-    """Lambda = W^2 + W^-2 - I = Sigma^2 - 2 Sigma - 2 I is integer with det 4 and SNF (1,1,1,1,1,1,2,2)."""
+    """Lambda = w^2 + w^-2 - I = Sigma^2 - 2 Sigma - 2 I is integer with det 4 and SNF (1,1,1,1,1,1,2,2)."""
     Lam = screen.lambda_matrix()
     Sig = screen.sigma_matrix()
     # Check Lambda == Sigma^2 - 2*Sigma - 2*I
@@ -166,9 +166,9 @@ def test_CRY_NEW_1_nine_cell_under_pi5():
             assert not screen.is_cell(list(S_a) + [r])
 
     # Tick swaps S_a <-> S_b
-    W = tick.tick_matrix()
+    w = tick.tick_matrix()
     def step(v: tuple[int, ...]) -> tuple[int, ...]:
-        return tuple(int(x) for x in (W @ np.array(v, dtype=np.int64)))
+        return tuple(int(x) for x in (w @ np.array(v, dtype=np.int64)))
     assert {step(p) for p in S_a} == set(S_b)
     assert {step(p) for p in S_b} == set(S_a)
 
@@ -390,7 +390,7 @@ def test_CRY_NEW_15_fibres_five_chi_and_neutrino_singlets():
 
 
 def test_CRY_NEW_15_odd_half_D_and_sigma_lambda_blindness():
-    """D = W - W^-1 has eigenvalues 2i sin(theta) while Sigma, Lambda, and projectors are invariant under W <-> W^-1."""
+    """D = w - w^-1 has eigenvalues 2i sin(theta) while Sigma, Lambda, and projectors are invariant under w <-> w^-1."""
     oe = screen.odd_eigenvalues_on_parts()
     assert oe["b"]["eigenvalues"] == (0.0j,)
     assert oe["u2"]["eigenvalues"] == (0.0j,)
@@ -406,19 +406,19 @@ def test_CRY_NEW_15_odd_half_D_and_sigma_lambda_blindness():
         assert len(evs) == len(exp)
         assert all(abs(a - b) < 1e-11 for a, b in zip(evs, exp))
 
-    # Symmetry under W <-> W^-1: compute Sigma, Lambda, K, P1..P5 from reversed reflection order (W_rev == W^-1)
-    W = np.array(tick.tick_matrix(), dtype=np.int64)
-    Winv = np.array(tick.tick_matrix(list(reversed(tick.STANDARD_ORDER))), dtype=np.int64)
-    assert bool((W @ Winv == np.eye(8, dtype=np.int64)).all())
+    # Symmetry under w <-> w^-1: compute Sigma, Lambda, K, P1..P5 from reversed reflection order (w_rev == w^-1)
+    w = np.array(tick.tick_matrix(), dtype=np.int64)
+    winv = np.array(tick.tick_matrix(list(reversed(tick.STANDARD_ORDER))), dtype=np.int64)
+    assert bool((w @ winv == np.eye(8, dtype=np.int64)).all())
     pows_inv = [np.eye(8, dtype=np.int64)]
     for _ in range(29):
-        pows_inv.append(Winv @ pows_inv[-1])
+        pows_inv.append(winv @ pows_inv[-1])
 
-    # Sigma, Lambda, D under W -> W^-1
+    # Sigma, Lambda, D under w -> w^-1
     I8 = np.eye(8, dtype=np.int64)
-    Sig_inv = I8 + Winv + pows_inv[29]
+    Sig_inv = I8 + winv + pows_inv[29]
     Lam_inv = pows_inv[2] + pows_inv[28] - I8
-    D_inv = Winv - pows_inv[29]
+    D_inv = winv - pows_inv[29]
     assert bool((Sig_inv == np.array(screen.sigma_matrix(), dtype=np.int64)).all())
     assert bool((Lam_inv == np.array(screen.lambda_matrix(), dtype=np.int64)).all())
     assert bool((D_inv == -np.array(screen.odd_tick_matrix(), dtype=np.int64)).all())
@@ -446,7 +446,7 @@ def test_CRY_NEW_15_odd_half_D_and_sigma_lambda_blindness():
         proj_std = getattr(screen, nm)()
         assert all(proj_inv[i, j] == proj_std[i][j] for i in range(8) for j in range(8))
 
-    K_inv = (2 * (Winv + pows_inv[29]) + I8).astype(object) @ np.array(
+    K_inv = (2 * (winv + pows_inv[29]) + I8).astype(object) @ np.array(
         [[x for x in r] for r in screen.P5()], dtype=object
     )
     K_std = screen.K_operator()

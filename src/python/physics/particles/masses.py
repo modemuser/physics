@@ -1,15 +1,15 @@
 """Masses on the ring of five: the day's mass tables in the one label set, sorted by the ring's modes (run 2311).
 
 The tick keeps every particle's name and moves its ring place by one (a -> a + 1 mod 5, all 240 roots; tested); on the
-forces it acts with order 6 (it turns colour and swaps weak isospin: L(-1) -> L(0)), so W^6 keeps every charge and moves
-the ring by one. A day, D = sum_t W^-t M W^t, commutes with W and so with W^6, and its masses are labelled by the ring mode k
-(the W-eigenvalue e^(2 pi i k/5) on the ring), k = 0, +-1, +-2. A mass table is a block of D from one set of names
+forces it acts with order 6 (it turns colour and swaps weak isospin: L(-1) -> L(0)), so w^6 keeps every charge and moves
+the ring by one. A day, D = sum_t w^-t M w^t, commutes with w and so with w^6, and its masses are labelled by the ring mode k
+(the w-eigenvalue e^(2 pi i k/5) on the ring), k = 0, +-1, +-2. A mass table is a block of D from one set of names
 (left-handed, the columns) to another (right-handed, the rows); its masses are the block's singular values.
 
-    day(M, delta, carrier)  D(delta) = sum_{t=0}^{29} c_d(t) e^(i delta t) W^-t M W^t      (the observer's turn delta,
+    day(M, delta, carrier)  D(delta) = sum_{t=0}^{29} c_d(t) e^(i delta t) w^-t M w^t      (the observer's turn delta,
                             run 2293; carrier d as in physics.modem.modulation, d = 1 the plain day)
     block(D, rows, cols)    the table between two sets of particles
-    ring_modes(ps)          for particles closed under the tick: the ring mode of each W-eigenvector on them
+    ring_modes(ps)          for particles closed under the tick: the ring mode of each w-eigenvector on them
     masses_by_mode(...)     the masses of a table, each with its ring mode k
 
     standing_doublets()     H_d (neutral L) and H_u (neutral Lbar), each two S^6 orbits of five (runs 2315, 2316)
@@ -57,14 +57,14 @@ def ring_shift(root: Root) -> tuple[str, int] | None:
 
 def day(M: NDArray[np.int64], delta: float = 0.0, carrier: int = 1,
         tick: NDArray[np.int64] | None = None) -> NDArray[np.complex128]:
-    """D(delta) = sum_t c_d(t) e^(i delta t) W^-t M W^t on the 240 roots (W the lifted tick unless one is given)."""
+    """D(delta) = sum_t c_d(t) e^(i delta t) w^-t M w^t on the 240 roots (w the lifted tick unless one is given)."""
     I = alphabet.i()  # the chronon's i
-    Wm = _w(tick)
+    wm = _w(tick)
     A, Ainv = np.eye(len(ROOTS)), np.eye(len(ROOTS))
     out = np.zeros((len(ROOTS), len(ROOTS)), dtype=complex)
     for t in range(DAY):
         out += ramanujan(carrier, t) * cmath.exp(I * delta * t) * (Ainv @ M @ A)
-        A, Ainv = Wm @ A, Ainv @ Wm.T
+        A, Ainv = wm @ A, Ainv @ wm.T
     return out
 
 
@@ -77,15 +77,15 @@ def block(D: NDArray[np.complex128], rows: Sequence[P.Particle], cols: Sequence[
 
 
 def ring_modes(ps: Sequence[P.Particle], tick: NDArray[np.int64] | None = None) -> tuple[NDArray[np.complex128], list[int]]:
-    """An orthonormal eigenbasis of W^6 on particles closed under the tick (columns), with each vector's ring mode k:
-    W^6 v = e^(2 pi i k/5) v, k in {0, +-1, +-2}. W^6 moves the ring by one place (6 = 1 mod 5) and fixes the force
-    weight (W acts there with order 6), so k is the ring's own mode."""
+    """An orthonormal eigenbasis of w^6 on particles closed under the tick (columns), with each vector's ring mode k:
+    w^6 v = e^(2 pi i k/5) v, k in {0, +-1, +-2}. w^6 moves the ring by one place (6 = 1 mod 5) and fixes the force
+    weight (w acts there with order 6), so k is the ring's own mode."""
     full_turn = alphabet.turn()
     idx = [INDEX[p.root] for p in ps]
-    W6 = np.linalg.matrix_power(_w(tick), 6)[np.ix_(idx, idx)]       # one tick also turns the forces (order 6 there):
-    if not np.allclose(W6 @ W6.T, np.eye(len(idx))):              # W^6 is what keeps a set of names and charges
-        raise ValueError("the particles are not closed under W^6")
-    vals, vecs = np.linalg.eig(W6)
+    w6 = np.linalg.matrix_power(_w(tick), 6)[np.ix_(idx, idx)]       # one tick also turns the forces (order 6 there):
+    if not np.allclose(w6 @ w6.T, np.eye(len(idx))):              # w^6 is what keeps a set of names and charges
+        raise ValueError("the particles are not closed under w^6")
+    vals, vecs = np.linalg.eig(w6)
     ks = [int(round(cmath.phase(v) / (full_turn / RING))) % RING for v in vals]
     ks = [k - RING if k > 2 else k for k in ks]
     out = np.zeros_like(vecs)
@@ -106,7 +106,7 @@ class Mass:
 def masses_by_mode(D: NDArray[np.complex128], rows: Sequence[P.Particle], cols: Sequence[P.Particle],
                    tol: float = 1e-9, tick: NDArray[np.int64] | None = None) -> list[Mass]:
     """Singular values of the table rows x cols with the ring mode of each singular pair. Degenerate pairs are split
-    by the mode first (the table is diagonalised inside each ring mode), so k is exact whenever D commutes with W^6."""
+    by the mode first (the table is diagonalised inside each ring mode), so k is exact whenever D commutes with w^6."""
     B = block(D, rows, cols)
     bR, kR = ring_modes(rows, tick)
     bL, kL = ring_modes(cols, tick)

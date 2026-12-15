@@ -227,30 +227,30 @@ def seesaw_readings(t: Triangle) -> tuple[Fraction, ...]:
 
 
 def day_sums(t: Triangle) -> tuple[Fraction, ...]:
-    """sum over the day of <W^t v, theta>, t = 1 .. DAY, for each corner."""
-    W = T.tick()
+    """sum over the day of <w^t v, theta>, t = 1 .. DAY, for each corner."""
+    w = T.tick()
     row = np.array(THETA, dtype=np.int64) @ np.array(GRAM.tolist(), dtype=np.int64)
     out = []
     for r in t.roots:
         x, s = np.array(r, dtype=np.int64), 0
         for _ in range(DAY):
-            x = W @ x
+            x = w @ x
             s += int(row @ x)
         out.append(Fraction(s))
     return tuple(out)
 
 
 def screen_wheel_over_the_day(kind: str) -> list[tuple[sp.Expr, sp.Expr]]:
-    """(r^2, cos^2 3 delta) of the kind's family triangle read at tick t = 1 .. DAY: <W^t v, P_s theta>."""
+    """(r^2, cos^2 3 delta) of the kind's family triangle read at tick t = 1 .. DAY: <w^t v, P_s theta>."""
     (t,) = [x for x in family_triangles() if x.name == kind]
-    W = T.tick()
+    w = T.tick()
     dual = (axes()["screen theta"].T * GRAM).applyfunc(_s)
     xs = [np.array(r, dtype=np.int64) for r in t.roots]
     out = []
     for _ in range(DAY):
-        xs = [W @ x for x in xs]
-        w = wheel([_s(sum(dual[k] * int(x[k]) for k in range(len(x)))) for x in xs])
-        out.append((w.r2, w.cos2_3delta))
+        xs = [w @ x for x in xs]
+        wh = wheel([_s(sum(dual[k] * int(x[k]) for k in range(len(x)))) for x in xs])
+        out.append((wh.r2, wh.cos2_3delta))
     return out
 
 

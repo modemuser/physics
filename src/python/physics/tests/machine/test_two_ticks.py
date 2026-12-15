@@ -1,22 +1,22 @@
 """The product form of the three clocks read as a tool: what E8's Coxeter element c tells of the generations, of the
 tick's half turn, of the order in which the clocks part, and of the rings (run 2599).
 
-Run 2597 found the tick W = 1 (+) W_2 (+) W_3 (+) W_5 (the clocks side by side, with the steady part) and E8's
-Coxeter element c ~ W_2 (x) W_3 (x) W_5 (the clocks multiplied, one fused clock), W = s_theta c'. The chapter:
+Run 2597 found the tick w = 1 (+) w_2 (+) w_3 (+) w_5 (the clocks side by side, with the steady part) and E8's
+Coxeter element c ~ w_2 (x) w_3 (x) w_5 (the clocks multiplied, one fused clock), w = s_theta c'. The chapter:
 
-  1. Generations from the fused clock. c^10 ~ W_3 on four copies, c^6 ~ W_5 on two, c^15 = -1. No power c^k
+  1. Generations from the fused clock. c^10 ~ w_3 on four copies, c^6 ~ w_5 on two, c^15 = -1. No power c^k
      (0 < k < DAY) of any Coxeter element keeps a direction, so none keeps hypercharge, so none keeps the gauge labels,
      not even up to the Standard Model's Weyl group S3 x S2 (hypercharge is invariant under it). At most 60 names are
      kept by a fused hour. The hour IS four turns of three at once (E8 > SU(3)^4): it can be chosen to turn colour and
      the generations 1 -> 2 -> 3 together, and then its two other turns are forced: the weak A2 (W, L, Lbar on places
      0, 4) and the right A2 (e^c, e and the ring root on places 0, 4), which hold hypercharge and T3. That hour carries
      only Q (9 roots, and 9 of Qbar) to the next generation with its name.
-  2. W's half turn W^15 is the reflection in the W boson's two roots.
+  2. w's half turn w^15 is the reflection in the W boson's two roots.
   3. The clocks part all at once: no element of W(E8) has a fusion of two clocks with the third apart (no Phi_5 Phi_6,
      no Phi_3 Phi_10; Phi_15 fills all eight directions). Of the eight classes one reflection away from c, only the
      tick's keeps the day. The measured couplings meet pair by pair at three scales; the clocks give no order to
      compare with: the comparison fails.
-  4. The 23 rings of W and the 8 rings of c' (Zamolodchikov's radii): three W rings lie whole in one c' ring (the W
+  4. The 23 rings of w and the 8 rings of c' (Zamolodchikov's radii): three w rings lie whole in one c' ring (the W
      pair, e and e^c, the last two in the heaviest); no ordering by length.
 
 Run: python -m physics.tests.machine.test_two_ticks
@@ -60,9 +60,9 @@ def test_no_power_of_any_coxeter_element_keeps_hypercharge() -> None:
     for c in T.coxeter_elements():
         for k in range(1, DAY):
             assert T.fixed_dimension(np.linalg.matrix_power(c, k)) == 0
-    W = T.tick()
+    w = T.tick()
     for k in range(DAY):
-        assert (np.linalg.matrix_power(W, k) @ hY == hY).all()
+        assert (np.linalg.matrix_power(w, k) @ hY == hY).all()
 
 
 def test_how_many_labels_a_fused_power_keeps() -> None:
@@ -86,9 +86,9 @@ def test_conjugating_by_the_labels_stabiliser_changes_no_count() -> None:
     keep every name; conjugating c' by them leaves the counts of names kept by its powers unchanged."""
     from physics.e8 import reflection
     cp = T.fused_in_tick_order()
-    W = T.tick()
-    assert T.kept_labels(W)["names"] == 240
-    movers = [W] + [reflection(r) for r in ROOTS if P.particle(r).name in ("gluon", "ring")][:6]
+    w = T.tick()
+    assert T.kept_labels(w)["names"] == 240
+    movers = [w] + [reflection(r) for r in ROOTS if P.particle(r).name in ("gluon", "ring")][:6]
     for g in movers:
         gi = np.rint(np.linalg.inv(g)).astype(np.int64)
         assert T.kept_labels(g)["names"] == 240
@@ -114,7 +114,7 @@ def test_the_hours_frame_is_forced_by_colour_and_the_generations() -> None:
 
 def test_a_coxeter_element_whose_hour_turns_colour_and_the_generations() -> None:
     """There is a Coxeter element c with c^10 = the colour-family hour (conjugate of c' by a whole-number isometry of
-    E8): c has Phi_30 and order DAY. Its hour moves the colours as the tick's hour W^10 does and the ring places
+    E8): c has Phi_30 and order DAY. Its hour moves the colours as the tick's hour w^10 does and the ring places
     1 -> 2 -> 3; it keeps names on 60 roots (the most found for any hour) and carries to the next generation with the
     same name only Q (9) and Qbar (9): every other kind changes its name, because hypercharge and T3 lie in the weak
     and the right A2, which the same hour turns."""
@@ -142,11 +142,11 @@ def test_the_ticks_own_fused_clock_moves_almost_no_generation() -> None:
     assert sum(T.next_family_steps(T.colour_family_hour()).values()) == 18
 
 
-# ---- 2. W's half turn ------------------------------------------------------------------------------------------------
+# ---- 2. w's half turn ------------------------------------------------------------------------------------------------
 
 def test_the_ticks_half_turn_is_the_reflection_in_the_w_boson() -> None:
-    """W^15 negates exactly two roots, the W boson's: force weight (0, 0, 0, +-1, -+1), T3 = -+1, Y = 0, no colour,
-    ring weight 0, charge -+1; and W^15 = s_W. Under c^15 = -1 every root goes to its conjugate."""
+    """w^15 negates exactly two roots, the W boson's: force weight (0, 0, 0, +-1, -+1), T3 = -+1, Y = 0, no colour,
+    ring weight 0, charge -+1; and w^15 = s_W. Under c^15 = -1 every root goes to its conjugate."""
     pair = T.half_turn_roots()
     ps = [P.particle(r) for r in pair]
     assert [p.name for p in ps] == ["W", "W"]
@@ -169,7 +169,7 @@ def test_the_eight_classes_one_reflection_below_c() -> None:
 
 
 def test_the_ticks_neighbours() -> None:
-    """s_r W over the 120 positive roots: 30 of them fuse the tick into a Coxeter element (Phi_30); the others keeping
+    """s_r w over the 120 positive roots: 30 of them fuse the tick into a Coxeter element (Phi_30); the others keeping
     the day are Phi_5^2 (6), Phi_2^2 Phi_3^2 Phi_6 (5), Phi_1^2 Phi_2^2 Phi_3^2 (5), Phi_1^2 Phi_2^2 Phi_5 (3),
     Phi_1^2 Phi_3 Phi_5 (1). None has a fusion of two clocks with the third apart."""
     nb = T.neighbours(T.tick())
@@ -180,9 +180,9 @@ def test_the_ticks_neighbours() -> None:
 
 
 def test_the_clock_of_five_and_its_commutant() -> None:
-    """W^6 (the clock of five) moves a space holding the twenty ring roots (an A4) and fixes one holding the twenty
-    force roots (an A4). -1 on the moving space is not in W(E8) (not whole), so the centraliser of W^6 ties signs:
-    it is +-<W^6> x W(A4 of the forces), 1200 elements, all whole and commuting with W^6."""
+    """w^6 (the clock of five) moves a space holding the twenty ring roots (an A4) and fixes one holding the twenty
+    force roots (an A4). -1 on the moving space is not in W(E8) (not whole), so the centraliser of w^6 ties signs:
+    it is +-<w^6> x W(A4 of the forces), 1200 elements, all whole and commuting with w^6."""
     moving, fixed = T.clock_space_roots(5)
     assert Counter(P.particle(r).name for r in moving) == {"ring": 20}
     assert len(fixed) == 20 and {P.particle(r).name for r in fixed} == {"gluon", "W", "X"}
@@ -195,12 +195,12 @@ def test_the_clock_of_five_and_its_commutant() -> None:
 
 
 def test_no_fusion_of_two_clocks_beside_the_third() -> None:
-    """An element with one factor Phi_5 or Phi_10 has w^6 in the class of W^6 (A4, by the classification of A4 in E8)
-    and so lies, after conjugation, in the centraliser of W^6. The polynomials there with Phi_5 are Phi_5 times the
+    """An element with one factor Phi_5 or Phi_10 has g^6 in the class of w^6 (A4, by the classification of A4 in E8)
+    and so lies, after conjugation, in the centraliser of w^6. The polynomials there with Phi_5 are Phi_5 times the
     six cycle types of S5 other than the five-cycle (the tick's Phi_1 Phi_2 Phi_3 among them; the five-cycle
     gives Phi_5^2), with Phi_10 their negatives: twelve: never Phi_5 Phi_6
     (2 and 3 fused, 5 apart) nor Phi_3 Phi_10 (2 and 5 fused, 3 apart). Phi_15 fills all eight directions (it is -c),
-    so 3 and 5 fused leave no room for the clock of two. The fusions that exist are -W (Phi_1 Phi_2 Phi_6 Phi_10: the
+    so 3 and 5 fused leave no room for the clock of two. The fusions that exist are -w (Phi_1 Phi_2 Phi_6 Phi_10: the
     half turn put into the clocks of three and five apart) and -c (Phi_15)."""
     polys = T.five_clock_polynomials()
     assert len(polys) == 12
@@ -216,7 +216,7 @@ def test_the_measured_couplings_meet_pair_by_pair_and_the_clocks_part_at_once() 
     """The measured couplings (PDG 2024, MS-bar at M_Z: 1/alpha_em, sin^2 theta_W, alpha_s) on the package's one-loop
     slopes (modem.unification, b = (41/10, -19/6, -7), k = 3/5) meet going up as hypercharge-weak (4.05 turns,
     about 1e13 GeV), hypercharge-colour (4.55 turns, about 2.4e14 GeV), weak-colour (5.51 turns, about 1e17 GeV). The
-    clocks have no stage where two are fused and the third apart: c parts into the tick by one reflection (W = s_theta
+    clocks have no stage where two are fused and the third apart: c parts into the tick by one reflection (w = s_theta
     c'). Hypercharge is the tick's steady part, not a clock (facts; the target is the expected failure below)."""
     from physics.modem import unification as U
     from physics.particles import measured as M
@@ -251,10 +251,10 @@ def test_the_fused_rings_have_zamolodchikovs_radii() -> None:
 
 
 def test_the_ticks_rings_in_the_fused_rings() -> None:
-    """Each W ring carries one name (the tick keeps names). In the table of shared roots (23 W rings x 8 c' rings, the
-    c' rings by radius m_1 .. m_8), three W rings lie whole in one c' ring: the W pair in m_4, e and e^c (rings of
+    """Each w ring carries one name (the tick keeps names). In the table of shared roots (23 w rings x 8 c' rings, the
+    c' rings by radius m_1 .. m_8), three w rings lie whole in one c' ring: the W pair in m_4, e and e^c (rings of
     five) in m_8, the heaviest. The X rings lie in m_7 and m_8, the gluon rings in m_2 and m_6, the Q rings spread
-    over all eight. No ordering of W's rings by length: rings of five sit in m_1, m_3, m_5, m_7 and m_8. The e and e^c
+    over all eight. No ordering of w's rings by length: rings of five sit in m_1, m_3, m_5, m_7 and m_8. The e and e^c
     rows belong to c' (the tick's own order); the W pair's is forced (r and -r share a ring of any c)."""
     rows = T.ring_table(T.fused_in_tick_order())
     assert len(rows) == 23 and all(sum(r["counts"]) == r["length"] for r in rows)

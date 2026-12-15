@@ -13,11 +13,11 @@ mixing.family_matrix (rows: family i's right-handed root; columns: family j's do
 
 2. The hand. The tick runs one way; the directed number of two roots is
 
-       h(a, b) = <a, W b> - <b, W a>                       (h(b, a) = -h(a, b); W^-1 would give -h)
+       h(a, b) = <a, w b> - <b, w a>                       (h(b, a) = -h(a, b); w^-1 would give -h)
 
-   The lifted tick S E_a = eta(a) E_(W a) (particles.feynman) carries signs; along an open walk a -> W^n a the sign
-   prod_t eta(W^t a) changes under a change of the lift's gauge, eta'(a) = eta(a) chi(a) chi(W a) with chi a character
-   of the root lattice (chi(a) = prod_i c_i^(a_i), c_i = +-1; S' = chi S chi, again a lift), by chi(a) chi(W^n a); a
+   The lifted tick S E_a = eta(a) E_(w a) (particles.feynman) carries signs; along an open walk a -> w^n a the sign
+   prod_t eta(w^t a) changes under a change of the lift's gauge, eta'(a) = eta(a) chi(a) chi(w a) with chi a character
+   of the root lattice (chi(a) = prod_i c_i^(a_i), c_i = +-1; S' = chi S chi, again a lift), by chi(a) chi(w^n a); a
    closed walk (the day) keeps its sign.
 
 3. One value per family. The families' table M has zero diagonal, entries +-ENTRY and the cycle invariant
@@ -163,16 +163,16 @@ def own_pair_sides(sector: str, j: int, colour: int | None = None) -> tuple[int,
 # ---- 2. the hand ------------------------------------------------------------------------------------------------------
 
 @lru_cache(maxsize=1)
-def _W() -> np.ndarray:
+def _w() -> np.ndarray:
     return np.array(tick_matrix(), dtype=np.int64)
 
 
 def hand(a: Sequence[int], b: Sequence[int]) -> int:
-    """h(a, b) = <a, W b> - <b, W a>."""
-    W = _W()
-    Wa = tuple(int(v) for v in W @ np.array(a))
-    Wb = tuple(int(v) for v in W @ np.array(b))
-    return inner(tuple(a), Wb) - inner(tuple(b), Wa)
+    """h(a, b) = <a, w b> - <b, w a>."""
+    w = _w()
+    wa = tuple(int(v) for v in w @ np.array(a))
+    wb = tuple(int(v) for v in w @ np.array(b))
+    return inner(tuple(a), wb) - inner(tuple(b), wa)
 
 
 def own_pair_hand(sector: str, j: int, colour: int | None = None) -> int:
@@ -190,7 +190,7 @@ def _eta(eta: Sequence[int] | None) -> Sequence[int]:
 
 
 def path_sign(root: Root, n: int, eta: Sequence[int] | None = None) -> int:
-    """prod_{t < n} eta(W^t a): the sign the lifted tick puts on E_a over n ticks."""
+    """prod_{t < n} eta(w^t a): the sign the lifted tick puts on E_a over n ticks."""
     e, perm = _eta(eta), F.tick_perm()
     i, s = INDEX[tuple(root)], 1
     for _ in range(n):
@@ -205,7 +205,7 @@ def day_sign(root: Root, eta: Sequence[int] | None = None) -> int:
 
 @lru_cache(maxsize=1)
 def walk_power() -> int:
-    """The least p with W^p moving every root's places one step along the cycle and keeping its force weight."""
+    """The least p with w^p moving every root's places one step along the cycle and keeping its force weight."""
     perm, c = F.tick_perm(), cycle()
     step = {k: c[(c.index(k) + 1) % len(c)] for k in c}
     idx = np.arange(len(ROOTS))
@@ -228,7 +228,7 @@ def walk_root(name: str) -> P.Particle:
 
 
 def walk_sign(name: str, j: int, eta: Sequence[int] | None = None) -> int:
-    """The lifted tick's sign along the walk from the name's root at K0 to place j: W^(p d), d = forward_distance(j)."""
+    """The lifted tick's sign along the walk from the name's root at K0 to place j: w^(p d), d = forward_distance(j)."""
     return path_sign(walk_root(name).root, walk_power() * forward_distance(j), eta)
 
 
@@ -238,16 +238,16 @@ def character(c: Sequence[int]) -> Callable[[Root], int]:
 
 
 def lift_in_gauge(c: Sequence[int]) -> tuple[int, ...]:
-    """eta'(a) = eta(a) chi(a) chi(W a): the lift conjugated by the character."""
+    """eta'(a) = eta(a) chi(a) chi(w a): the lift conjugated by the character."""
     chi, eta, perm = character(c), F.tick_signs(DAY), F.tick_perm()
     return tuple(int(eta[i] * chi(r) * chi(ROOTS[int(perm[i])])) for i, r in enumerate(ROOTS))
 
 
 def is_lift(eta: Sequence[int]) -> bool:
-    """The rules of an automorphism (feynman): eta(a + b) = eta(a) eta(b) eps(W a, W b) eps(a, b) whenever a + b is a
-    root, eta(-a) = eta(a) eps(a, -a) eps(W a, -W a)."""
-    W = tick_matrix()
-    img = {r: act(W, r) for r in ROOTS}
+    """The rules of an automorphism (feynman): eta(a + b) = eta(a) eta(b) eps(w a, w b) eps(a, b) whenever a + b is a
+    root, eta(-a) = eta(a) eps(a, -a) eps(w a, -w a)."""
+    w = tick_matrix()
+    img = {r: act(w, r) for r in ROOTS}
     e = {r: eta[i] for i, r in enumerate(ROOTS)}
     for a in ROOTS:
         na = -Root(a)

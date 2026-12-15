@@ -292,8 +292,8 @@ def test_CRY_NEW_322_time_of_two_holons() -> None:
     from physics.machine import tick
     roots = [Root(r) for r in ROOTS]
     inside = set(roots)
-    W = tick.tick_matrix()
-    powers = [np.linalg.matrix_power(W, k) for k in range(31)]
+    w = tick.tick_matrix()
+    powers = [np.linalg.matrix_power(w, k) for k in range(31)]
     bonded = 0
     for a in roots[::8]:
         for b in roots[::8]:

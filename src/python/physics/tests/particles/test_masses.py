@@ -52,9 +52,9 @@ def test_every_carrier_keeps_the_ring_modes_and_the_lens_only_scales() -> None:
 
 
 def test_the_tick_lifted_to_the_signs() -> None:
-    """Run 2313: sigma(E_a) = eta(a) E_(Wa) is an automorphism (checked on every pair inside tick_signs); two classes:
+    """Run 2313: sigma(E_a) = eta(a) E_(wa) is an automorphism (checked on every pair inside tick_signs); two classes:
     order 30 and order 60 with S^30 = (-1)^f (the weak doublets come back with a minus sign); S carries the corners,
-    S M_h S^-1 = eta(h) M_(Wh); only the order-30 lift carries amplitudes on the standing roots."""
+    S M_h S^-1 = eta(h) M_(wh); only the order-30 lift carries amplitudes on the standing roots."""
     from physics.machine import tick
     S30, S60 = F.signed_tick(30), F.signed_tick(60)
     assert np.array_equal(np.linalg.matrix_power(S30, 30), np.eye(240, dtype=np.int64))

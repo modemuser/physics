@@ -12,7 +12,7 @@ SLOW: list[str] = []
 
 
 def test_a_day_brings_every_root_back() -> None:
-    """W^30 = 1: after a day of the loop every root is itself again."""
+    """w^30 = 1: after a day of the loop every root is itself again."""
     roots = [tuple(int(x) for x in p.root) for p in P.all_particles()]
     e = Lp.Roots(roots)
     Lp.Loop(e).run(tick.DAY)

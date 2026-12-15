@@ -1,9 +1,9 @@
 """A body spread over k frames: meetings of the electron's left with its right counted over several frames (run 2274).
 
-A meeting on tick t: M_t(a, c) = <W^t a, c> = -1 (the turned left and the right add to a root) [C CRY-1575].
+A meeting on tick t: M_t(a, c) = <w^t a, c> = -1 (the turned left and the right add to a root) [C CRY-1575].
 Three ways to spread a body over frames, each put in for the exploration, none derived:
     D1  frames by the turn of four C4 (CRY-1470): frame i holds C4^i of the pair (both turned, left only, right only);
-    D2  holons on the screen: right on the neighbour x + h; they meet across the link when W^t a + h + c is a root;
+    D2  holons on the screen: right on the neighbour x + h; they meet across the link when w^t a + h + c is a root;
     D3  frames as levels of E9's stack: the left's level moves level_(t+1) = level_t - g_t over all t in Z; the right
         sits unturned in frame n; m_n counts meetings while the left is in frame n.
 """
@@ -33,7 +33,7 @@ def turned(a: Root, t: int) -> Root:
 
 
 def meeting_ticks(a: Root, c: Root) -> list[int]:
-    """Ticks t of the day with <W^t a, c> = -1."""
+    """Ticks t of the day with <w^t a, c> = -1."""
     out, x = [], a
     for t in range(DAY):
         if inner(x, c) == -1:
@@ -75,7 +75,7 @@ def ring_links() -> list[Root]:
 
 
 def d2_count(eL: Root, ec: Root, h: Root, link_turns: bool) -> int:
-    """Ticks on which left (holon x), link h and right (holon x + h) close a square: W^t eL + h + ec is a root.
+    """Ticks on which left (holon x), link h and right (holon x + h) close a square: w^t eL + h + ec is a root.
     Ticks with h + ec = 0 (the link is the right reversed: no second holon) are not counted."""
     n, a, hh = 0, eL, h
     for _ in range(DAY):

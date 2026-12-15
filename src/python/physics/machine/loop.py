@@ -10,7 +10,7 @@ A physics engine's loop, in the machine's words:
             if t % reader.window == 0:
                 reader.close(t)              # and gives one reading per window: tick, hour, day or year
 
-The update is the engine's: `Roots` turns each root by the tick W on its own (no neighbours); `machine.plate.Plate` adds
+The update is the engine's: `Roots` turns each root by the tick w on its own (no neighbours); `machine.plate.Plate` adds
 the hop along the four links and the meetings, which is where pixels are connected. A frame is drawn once a day, as in
 an engine that draws a frame every so many physics steps. A reader is a window (a whole number of ticks, `UNITS` of
 physics.labels: aleph 1, gimel 10, daleth 30, beth 120) and a function of the engine's state; `Mean` averages it over
@@ -35,16 +35,16 @@ class Engine(Protocol):
 
 
 class Roots:
-    """Roots that only tick: each turned by W on its own, at no place (the simplest engine)."""
+    """Roots that only tick: each turned by w on its own, at no place (the simplest engine)."""
 
     def __init__(self, roots: Iterable[Sequence[int]]) -> None:
-        self.W = tick.tick_matrix()
+        self.w = tick.tick_matrix()
         self.roots: list[Root] = [tuple(int(x) for x in r) for r in roots]
         self.t = 0
 
     def step(self, n: int = 1) -> None:
         for _ in range(n):
-            self.roots = [tuple(int(x) for x in tick.act(self.W, r)) for r in self.roots]
+            self.roots = [tuple(int(x) for x in tick.act(self.w, r)) for r in self.roots]
             self.t += 1
 
 

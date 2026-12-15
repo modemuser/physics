@@ -13,13 +13,13 @@ from physics.modem import e12_tick as F
 
 
 def test_on_a_root_at_the_origin_it_is_the_machines_tick() -> None:
-    """At c = 0 (s = 0) the full tick is the restriction the world uses: W alpha, and the bit g on link j."""
+    """At c = 0 (s = 0) the full tick is the restriction the world uses: w alpha, and the bit g on link j."""
     w = world.World()
     for r in e8.ROOTS:
         for j in range(4):
             A, c = F.apply(j, r, (0, 0, 0, 0))
-            Wr = F.W @ np.array(r)
-            assert np.array_equal(A, Wr) and list(c) == [w.bit(e8.Root(r)) * (k == j) for k in range(4)]
+            wr = F.w @ np.array(r)
+            assert np.array_equal(A, wr) and list(c) == [w.bit(e8.Root(r)) * (k == j) for k in range(4)]
 
 
 def test_it_sends_the_other_links_to_n_k_plus_n_j_plus_theta() -> None:
@@ -42,7 +42,7 @@ def test_it_keeps_e12s_form_and_moves_a_place_by_g_plus_s() -> None:
         assert np.array_equal(M.T @ F.G12 @ M, F.G12)
     A, c = F.apply(1, e8.ROOTS[17], (2, -1, 3, 0))
     s = 2 + 3 + 0
-    assert np.array_equal(A, F.W @ np.array(e8.ROOTS[17]) + s * F.THETA)
+    assert np.array_equal(A, F.w @ np.array(e8.ROOTS[17]) + s * F.THETA)
     assert int(A @ F.G8 @ A) != 2                       # the E8 part leaves the roots
     v0 = np.concatenate([e8.ROOTS[17], [2, -1, 3, 0]]); v1 = np.concatenate([A, c])
     assert int(v0 @ F.G12 @ v0) == int(v1 @ F.G12 @ v1)
@@ -66,7 +66,7 @@ def test_neither_corner_alone_keeps_e12s_form() -> None:
     """Putting back only theta (keeping the shear's 1) or only the shear (keeping the 0) breaks the isometry: the 0 and
     the 1 of the machine's tick go together, and so do theta and the shear of the full tick."""
     for j in range(4):
-        only_theta = F.matrix(j).copy(); only_theta[8:, 8:] = np.eye(4, dtype=np.int64); only_theta[8 + j, :8] = F.ROW @ F.W
+        only_theta = F.matrix(j).copy(); only_theta[8:, 8:] = np.eye(4, dtype=np.int64); only_theta[8 + j, :8] = F.ROW @ F.w
         only_shear = F.matrix(j).copy(); only_shear[:8, 8:] = 0
         for m in (only_theta, only_shear):
             assert not np.array_equal(m.T @ F.G12 @ m, F.G12)
@@ -92,11 +92,11 @@ def test_in_the_balanced_order_it_stretches_too_and_a_root_leaves_the_roots() ->
 
 
 def test_one_tick_three_forms_machine_modem_observer() -> None:
-    """W keeps E8's form; the modem's tick keeps E8 + four null links orthogonal to each other, not E12's; the full
+    """w keeps E8's form; the modem's tick keeps E8 + four null links orthogonal to each other, not E12's; the full
     tick keeps E12's form, not the modem's. In E9 alone (E8 + delta, delta the radical) the Coxeter element has the 0
     and the 1: they are E9's, forced by delta being null and orthogonal to everything."""
     iso = lambda m, G: np.array_equal(m.T @ G @ m, G)
-    assert iso(F.W, F.G8)
+    assert iso(F.w, F.G8)
     assert all(iso(F.restricted(j), F.G_MODEM) and not iso(F.restricted(j), F.G12) for j in range(4))
     assert all(iso(F.matrix(j), F.G12) and not iso(F.matrix(j), F.G_MODEM) for j in range(4))
     assert np.array_equal(F.G12 - F.G_MODEM, np.block([[np.zeros((8, 8), dtype=np.int64), np.zeros((8, 4), dtype=np.int64)],
@@ -113,12 +113,12 @@ def test_one_tick_three_forms_machine_modem_observer() -> None:
 
 
 def test_the_observer_never_sees_a_tick_whole_the_machine_always_does() -> None:
-    """The machine's W has order 30: its phases are m/30, a tick is sharp. Seen with E12's form, eight ticks of the
+    """The machine's w has order 30: its phases are m/30, a tick is sharp. Seen with E12's form, eight ticks of the
     balanced order have the irreducible non-cyclotomic Salem factor x^6 - 6x^5 - x^4 - 4x^3 - x^2 - 6x + 1: its four
     roots on the circle are not roots of unity (Kronecker), so their phases (0.3679564, 0.1737793 of a turn) never
     return and the tick is smeared. What stays sharp: (x - 1)^4, four fixed directions, and x^2 + x + 1, a period of 3."""
-    assert np.array_equal(np.linalg.matrix_power(F.W, 30), np.eye(8, dtype=np.int64))
-    assert not any(np.array_equal(np.linalg.matrix_power(F.W, k), np.eye(8, dtype=np.int64)) for k in range(1, 30))
+    assert np.array_equal(np.linalg.matrix_power(F.w, 30), np.eye(8, dtype=np.int64))
+    assert not any(np.array_equal(np.linalg.matrix_power(F.w, k), np.eye(8, dtype=np.int64)) for k in range(1, 30))
     x = sp.symbols("x")
     salem = sp.Poly(x ** 6 - 6 * x ** 5 - x ** 4 - 4 * x ** 3 - x ** 2 - 6 * x + 1, x)
     assert salem.is_irreducible

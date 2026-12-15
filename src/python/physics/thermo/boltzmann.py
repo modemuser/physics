@@ -1080,7 +1080,7 @@ def _cached_2p_candidates(L: int, a_B_val: float, m_angle: float, selected: str)
         "verdict": "fails: 5-fold Z_5 phase symmetry at single spacetime m=(1,1,1,0), zero spatial lobes and wrong multiplicity (5 vs 3)",
     }
 
-    # 4. Tick sense / odd half D = W - W^-1
+    # 4. Tick sense / odd half D = w - w^-1
     D_mat = np.array(screen.odd_tick_matrix(), dtype=np.float64)
     p1_mat = np.array([[float(x) for x in row] for row in screen.P1()], dtype=np.float64)
     p2_mat = np.array([[float(x) for x in row] for row in screen.P2()], dtype=np.float64)
@@ -1099,7 +1099,7 @@ def _cached_2p_candidates(L: int, a_B_val: float, m_angle: float, selected: str)
         "V5_sense_multiplicity": 2,
         "gives_2p_shape": False,
         "gives_1_3_degeneracy": False,
-        "verdict": "fails: D = W - W^-1 vanishes on lepton axis (b, u2) and P3(chi) = 0; only flips a 2-fold sense on V5",
+        "verdict": "fails: D = w - w^-1 vanishes on lepton axis (b, u2) and P3(chi) = 0; only flips a 2-fold sense on V5",
     }
 
     # 5. Quantum angular momentum (L^2 = 2) / odd inversion parity psi(-x) = -psi(x) on H_lin = T_walk + lam r

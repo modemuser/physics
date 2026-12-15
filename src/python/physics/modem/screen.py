@@ -10,9 +10,9 @@ Records cited:
     CRY-1376  Landauer kT ln 2 per bit as a reading (temperature not derived)
     CRY-NEW-1 cells on E8's lattice, nine-cells S_a and S_b, five chi as edges
     CRY-NEW-4 E8 = A4^still + A4 with glue Z/5Z, cut-and-project onto V_(5,1), inflation Sigma, Pisano periods
-    CRY-NEW-5 Lambda = W^2 + W^-2 - I and Pi_5 o Lambda = A_round o Pi_5 with {4, 4, 4} covariance
+    CRY-NEW-5 Lambda = w^2 + w^-2 - I and Pi_5 o Lambda = A_round o Pi_5 with {4, 4, 4} covariance
     CRY-NEW-12 E8 / Lambda E8 = Z/2 x Z/2, M / A_round M, nine-cell A3 tetrahedron corners in all 4 cosets
-    CRY-NEW-15 two-way modem (split/lift), fibre counting, odd half D = W - W^-1, phase-window heat reading
+    CRY-NEW-15 two-way modem (split/lift), fibre counting, odd half D = w - w^-1, phase-window heat reading
 """
 from __future__ import annotations
 
@@ -207,16 +207,16 @@ def smith_normal_form(M: Sequence[Sequence[int]]) -> tuple[int, ...]:
 
 @lru_cache(maxsize=8)
 def _tick_powers_for(order: tuple[int, ...]) -> tuple[tuple[tuple[int, ...], ...], ...]:
-    W = [[int(x) for x in row] for row in tick_matrix(order)]
+    w = [[int(x) for x in row] for row in tick_matrix(order)]
     eye = [[1 if i == j else 0 for j in range(RANK)] for i in range(RANK)]
     pows = [eye]
     for _ in range(29):
-        pows.append(_mat_mul_int(W, pows[-1]))
+        pows.append(_mat_mul_int(w, pows[-1]))
     return tuple(tuple(tuple(r) for r in M) for M in pows)
 
 
 def tick_powers() -> tuple[tuple[tuple[int, ...], ...], ...]:
-    """Exact powers W^0 .. W^29 (W^30 = I) of the tick matrix on R^8 (order from config)."""
+    """Exact powers w^0 .. w^29 (w^30 = I) of the tick matrix on R^8 (order from config)."""
     return _tick_powers_for(_order())
 
 
@@ -266,7 +266,7 @@ def _P2_for(order: tuple[int, ...]) -> tuple[tuple[Fraction, ...], ...]:
 
 
 def P2() -> tuple[tuple[Fraction, ...], ...]:
-    """Orthogonal projector onto the 1D alternating line u2 (W u2 = -u2)."""
+    """Orthogonal projector onto the 1D alternating line u2 (w u2 = -u2)."""
     return _P2_for(_order())
 
 
@@ -307,17 +307,17 @@ def PV4() -> tuple[tuple[Fraction, ...], ...]:
 @lru_cache(maxsize=8)
 def _K_operator_for(order: tuple[int, ...]) -> tuple[tuple[Fraction, ...], ...]:
     pows = _tick_powers_for(order)
-    W = pows[1]
-    Winv = pows[29]
+    w = pows[1]
+    winv = pows[29]
     comb = [
-        [Fraction(2 * (W[i][j] + Winv[i][j]) + (1 if i == j else 0)) for j in range(RANK)]
+        [Fraction(2 * (w[i][j] + winv[i][j]) + (1 if i == j else 0)) for j in range(RANK)]
         for i in range(RANK)
     ]
     return _to_frac_mat(_mat_mul(comb, _P5_for(order)))
 
 
 def K_operator() -> tuple[tuple[Fraction, ...], ...]:
-    """Exact rational operator K = (2(W + W^-1) + I) P5 with K^2 = 5 P5."""
+    """Exact rational operator K = (2(w + w^-1) + I) P5 with K^2 = 5 P5."""
     return _K_operator_for(_order())
 
 
@@ -355,15 +355,15 @@ def P5_planes() -> tuple[np.ndarray, np.ndarray]:
 @lru_cache(maxsize=8)
 def _sigma_matrix_for(order: tuple[int, ...]) -> tuple[tuple[int, ...], ...]:
     pows = _tick_powers_for(order)
-    I, W, Winv = pows[0], pows[1], pows[29]
+    I, w, winv = pows[0], pows[1], pows[29]
     return tuple(
-        tuple(int(I[i][j] + W[i][j] + Winv[i][j]) for j in range(RANK))
+        tuple(int(I[i][j] + w[i][j] + winv[i][j]) for j in range(RANK))
         for i in range(RANK)
     )
 
 
 def sigma_matrix() -> tuple[tuple[int, ...], ...]:
-    """Integer one-tick symmetric sum Sigma = I + W + W^-1 on E8 [CRY-NEW-4, CRY-NEW-12]."""
+    """Integer one-tick symmetric sum Sigma = I + w + w^-1 on E8 [CRY-NEW-4, CRY-NEW-12]."""
     return _sigma_matrix_for(_order())
 
 
@@ -378,24 +378,24 @@ def _lambda_matrix_for(order: tuple[int, ...]) -> tuple[tuple[int, ...], ...]:
 
 
 def lambda_matrix() -> tuple[tuple[int, ...], ...]:
-    """Integer two-tick symmetric sum Lambda = W^2 + W^-2 - I = Sigma^2 - 2 Sigma - 2 I, det 4 [CRY-NEW-5, CRY-NEW-12]."""
+    """Integer two-tick symmetric sum Lambda = w^2 + w^-2 - I = Sigma^2 - 2 Sigma - 2 I, det 4 [CRY-NEW-5, CRY-NEW-12]."""
     return _lambda_matrix_for(_order())
 
 
 def sigma_action(v: Sequence[int]) -> tuple[int, ...]:
-    """Apply Sigma = I + W + W^-1 to an 8D root-lattice vector."""
+    """Apply Sigma = I + w + w^-1 to an 8D root-lattice vector."""
     S = sigma_matrix()
     return tuple(sum(S[i][j] * int(v[j]) for j in range(RANK)) for i in range(RANK))
 
 
 def lambda_action(v: Sequence[int]) -> tuple[int, ...]:
-    """Apply Lambda = W^2 + W^-2 - I to an 8D root-lattice vector."""
+    """Apply Lambda = w^2 + w^-2 - I to an 8D root-lattice vector."""
     L = lambda_matrix()
     return tuple(sum(L[i][j] * int(v[j]) for j in range(RANK)) for i in range(RANK))
 
 
 def eigenvalues_on_parts() -> dict[str, dict[str, Any]]:
-    """Eigenvalues of Sigma and Lambda on the five orthogonal eigenspaces of W [CRY-NEW-12].
+    """Eigenvalues of Sigma and Lambda on the five orthogonal eigenspaces of w [CRY-NEW-12].
 
     Verifies Sigma * P_i = lambda_i * P_i and Lambda * P_i = mu_i * P_i exactly (with K = sqrt(5)(P5+ - P5-)).
     """
@@ -445,7 +445,7 @@ def is_cell(points: Sequence[Sequence[int]]) -> bool:
 @lru_cache(maxsize=8)
 def _five_chi_for(order: tuple[int, ...]) -> tuple[tuple[int, ...], ...]:
     b = tuple(int(x) for x in day_vector(order))
-    W = np.array(tick_matrix(order), dtype=np.int64)
+    w = np.array(tick_matrix(order), dtype=np.int64)
     cands = [r for r in ROOTS if inner(r, b) == -6]
     for comb in itertools.combinations(cands, 5):
         if tuple(sum(comb[a][k] for a in range(5)) for k in range(RANK)) != tuple(-x for x in b):
@@ -453,15 +453,15 @@ def _five_chi_for(order: tuple[int, ...]) -> tuple[tuple[int, ...], ...]:
         if all(inner(comb[i], comb[j]) == 1 for i in range(5) for j in range(i + 1, 5)):
             ordered = [comb[0]]
             for _ in range(4):
-                ordered.append(tuple(int(x) for x in (W @ np.array(ordered[-1], dtype=np.int64))))
+                ordered.append(tuple(int(x) for x in (w @ np.array(ordered[-1], dtype=np.int64))))
             assert set(ordered) == set(comb)
-            assert tuple(int(x) for x in (W @ np.array(ordered[-1], dtype=np.int64))) == ordered[0]
+            assert tuple(int(x) for x in (w @ np.array(ordered[-1], dtype=np.int64))) == ordered[0]
             return tuple(ordered)
     raise RuntimeError("Could not locate five_chi in ROOTS")
 
 
 def five_chi() -> tuple[tuple[int, ...], ...]:
-    """The tick's ordered five chi roots (sum = -b, mutual inner products +1, W chi_k = chi_{(k+1)%5}) [CRY-1676, CRY-NEW-1]."""
+    """The tick's ordered five chi roots (sum = -b, mutual inner products +1, w chi_k = chi_{(k+1)%5}) [CRY-1676, CRY-NEW-1]."""
     return _five_chi_for(_order())
 
 
@@ -492,10 +492,10 @@ def _nine_cells_for(order: tuple[int, ...]) -> tuple[tuple[tuple[int, ...], ...]
 
 
 def nine_cells() -> tuple[tuple[tuple[int, ...], ...], tuple[tuple[int, ...], ...]]:
-    """Return (S_a, S_b): the two nine-cells containing origin and the five chi, swapped by W [CRY-NEW-1].
+    """Return (S_a, S_b): the two nine-cells containing origin and the five chi, swapped by w [CRY-NEW-1].
 
     Each nine-cell is ordered [p0, h1..h5, a1..a3] where p0 = 0, h1..h5 = five_chi(), and a_k / b_k follow
-    the 6-cycle W(a_0) = b_0, W(b_0) = a_1, W(a_1) = b_1, W(b_1) = a_2, W(a_2) = b_2, W(b_2) = a_0.
+    the 6-cycle w(a_0) = b_0, w(b_0) = a_1, w(a_1) = b_1, w(b_1) = a_2, w(a_2) = b_2, w(b_2) = a_0.
     """
     return _nine_cells_for(_order())
 
@@ -548,26 +548,26 @@ def _v4_setup_for(order: tuple[int, ...]) -> tuple[list[list[Fraction]], list[li
     """Return (BV4_8x4, Phi5_4x4) matching CRY-1836 and run 2246 for `order`."""
     p3 = _P3_for(order)
     a2_roots = [r for r in ROOTS if _mat_vec(p3, tuple(Fraction(x) for x in r)) == tuple(Fraction(x) for x in r)]
-    W = tick_matrix(order)
+    w = tick_matrix(order)
     r1 = a2_roots[0]
-    Wr1 = tuple(int(x) for x in (W @ np.array(r1, dtype=np.int64)))
-    other_r2 = next(r for r in a2_roots if inner(r, r1) == -1 and r != Wr1)
+    wr1 = tuple(int(x) for x in (w @ np.array(r1, dtype=np.int64)))
+    other_r2 = next(r for r in a2_roots if inner(r, r1) == -1 and r != wr1)
     b = tuple(int(x) for x in day_vector(order))
     C8 = [[Fraction(int(CARTAN[i, j])) for j in range(RANK)] for i in range(RANK)]
-    W_frac = [[Fraction(int(W[i, j])) for j in range(RANK)] for i in range(RANK)]
+    w_frac = [[Fraction(int(w[i, j])) for j in range(RANK)] for i in range(RANK)]
 
-    for r2w in (Wr1, other_r2):
+    for r2w in (wr1, other_r2):
         cols = [b, U2, r1, r2w]
         BV4 = [[Fraction(cols[j][i]) for j in range(4)] for i in range(RANK)]
         GV4 = _mat_mul(_mat_mul(_mat_T(BV4), C8), BV4)
         GV4_inv = exact_inverse(GV4)
-        WBV4 = _mat_mul(W_frac, BV4)
-        WV4 = _mat_mul(GV4_inv, _mat_mul(_mat_T(BV4), _mat_mul(C8, WBV4)))
+        wbv4 = _mat_mul(w_frac, BV4)
+        wv4 = _mat_mul(GV4_inv, _mat_mul(_mat_T(BV4), _mat_mul(C8, wbv4)))
         w0 = [Fraction(0), Fraction(0), Fraction(-2, 3), Fraction(-1, 3)]
-        w1 = _mat_vec(WV4, w0)
-        w2 = _mat_vec(WV4, w1)
+        w1 = _mat_vec(wv4, w0)
+        w2 = _mat_vec(wv4, w1)
         cfive = [
-            [Fraction(1, 15) + w[0], w[1], w[2], w[3]] for w in (w0, w1, w2)
+            [Fraction(1, 15) + x[0], x[1], x[2], x[3]] for x in (w0, w1, w2)
         ] + [
             [Fraction(-1, 10), Fraction(1, 2), Fraction(0), Fraction(0)],
             [Fraction(-1, 10), Fraction(-1, 2), Fraction(0), Fraction(0)],
@@ -767,7 +767,7 @@ def _sigma_on_a4_for(order: tuple[int, ...]) -> tuple[tuple[int, ...], ...]:
 
 
 def sigma_on_a4() -> tuple[tuple[int, ...], ...]:
-    """Exact 4x4 unimodular integer matrix of Sigma = I + W + W^-1 in the A4 basis [CRY-NEW-4]."""
+    """Exact 4x4 unimodular integer matrix of Sigma = I + w + w^-1 in the A4 basis [CRY-NEW-4]."""
     return _sigma_on_a4_for(_order())
 
 
@@ -775,7 +775,7 @@ def sigma_on_a4() -> tuple[tuple[int, ...], ...]:
 def _screen_basis_data_for(order: tuple[int, ...]) -> dict[str, Any]:
     """Orthonormal bases and exact-projection matrices for V_(5,1), V_(5,2), and V_4."""
     C8 = CARTAN.astype(np.float64)
-    W = tick_matrix(order).astype(np.float64)
+    w = tick_matrix(order).astype(np.float64)
     p5_np = np.array([[float(x) for x in r] for r in _P5_for(order)], dtype=np.float64)
     k5_np = np.array([[float(x) for x in r] for r in _K_operator_for(order)], dtype=np.float64)
     P51 = 0.5 * (p5_np + k5_np / (2 * alphabet.phi() - 1))
@@ -788,12 +788,12 @@ def _screen_basis_data_for(order: tuple[int, ...]) -> dict[str, Any]:
 
     m0 = B_a4[:, 0]
     e1 = norm_e8(P51 @ m0)
-    We1 = W @ e1
-    e2 = norm_e8(We1 - float(We1 @ C8 @ e1) * e1)
+    we1 = w @ e1
+    e2 = norm_e8(we1 - float(we1 @ C8 @ e1) * e1)
 
     f1 = norm_e8(P52 @ m0)
-    Wf1 = W @ f1
-    f2 = norm_e8(Wf1 - float(Wf1 @ C8 @ f1) * f1)
+    wf1 = w @ f1
+    f2 = norm_e8(wf1 - float(wf1 @ C8 @ f1) * f1)
 
     G_st = B_st.T @ C8 @ B_st
     U_st = np.linalg.cholesky(G_st).T
@@ -1021,7 +1021,7 @@ def pisano_period(n: int) -> int:
     return k
 
 
-# ---- 6. Two-way modem (split/lift), fibres, odd half D = W - W^-1, and heat reading ----------
+# ---- 6. Two-way modem (split/lift), fibres, odd half D = w - w^-1, and heat reading ----------
 
 @lru_cache(maxsize=8)
 def _exact_glue_maps_for(order: tuple[int, ...]) -> dict[str, Any]:
@@ -1268,17 +1268,17 @@ def fibre_of(m: Sequence[int], radius_sq: int) -> list[tuple[int, ...]]:
 @lru_cache(maxsize=8)
 def _odd_tick_matrix_for(order: tuple[int, ...]) -> tuple[tuple[int, ...], ...]:
     pows = _tick_powers_for(order)
-    W, Winv = pows[1], pows[29]
-    return tuple(tuple(int(W[i][j] - Winv[i][j]) for j in range(RANK)) for i in range(RANK))
+    w, winv = pows[1], pows[29]
+    return tuple(tuple(int(w[i][j] - winv[i][j]) for j in range(RANK)) for i in range(RANK))
 
 
 def odd_tick_matrix() -> tuple[tuple[int, ...], ...]:
-    """Integer antisymmetric half D = W - W^-1 (2i sin theta on each eigenspace) [CRY-NEW-15]."""
+    """Integer antisymmetric half D = w - w^-1 (2i sin theta on each eigenspace) [CRY-NEW-15]."""
     return _odd_tick_matrix_for(_order())
 
 
 def odd_eigenvalues_on_parts() -> dict[str, dict[str, Any]]:
-    """Exact verification and eigenvalues of D = W - W^-1 on the five W-eigenspaces [CRY-NEW-15]."""
+    """Exact verification and eigenvalues of D = w - w^-1 on the five w-eigenspaces [CRY-NEW-15]."""
     I = alphabet.i()  # the chronon's i
     D = _to_frac_mat(odd_tick_matrix())
     C8 = [[Fraction(int(CARTAN[i, j])) for j in range(RANK)] for i in range(RANK)]
@@ -1433,8 +1433,8 @@ def window(v: Sequence[Any], t: int, order: Sequence[int] | None = None) -> tupl
 
         window(v, t) = (g_t(C4^0 v), g_t(C4^1 v), g_t(C4^2 v), g_t(C4^3 v)),
 
-    where g_t(x) = <W^t x, theta> (t mod 30) and C4 = s_0 s_8 s_7 is the turn of four. Run 1941 ran this on the 240
-    roots (V_t = sum_i g_t(C4^i alpha) n_i), restarting W^t from t = 0..29 in parallel across the four frames rather
+    where g_t(x) = <w^t x, theta> (t mod 30) and C4 = s_0 s_8 s_7 is the turn of four. Run 1941 ran this on the 240
+    roots (V_t = sum_i g_t(C4^i alpha) n_i), restarting w^t from t = 0..29 in parallel across the four frames rather
     than chaining 120 ticks sequentially; this function reproduces run 1941 on every root and extends it linearly to
     arbitrary E8 vectors (sums of roots such as hydrogen, deuteron, helium-4)."""
     from physics.machine import tick

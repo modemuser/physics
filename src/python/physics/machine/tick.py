@@ -1,4 +1,4 @@
-"""The machine: the tick W, its bits, its counts, the ring of nine, the latch, the turns of three and four.
+"""The machine: the tick w, its bits, its counts, the ring of nine, the latch, the turns of three and four.
 
 The four durations live in physics.alphabet (14 Dec): the tick ℵ (aleph), one step of time, one turn of the nine
 reflections; the hour ℷ (gimel) = HOUR = ℸ/3 = 10 ticks; the day ℸ (daleth) = DAY = 30 ticks, which leaves one frame
@@ -7,14 +7,14 @@ links (and the sum of E9's squared marks); what lives a year is a body δ.
 The day's thirty is also E8's Coxeter number; the day's element is a different element of the same order.
 
 Paper, Part I section 1:
-    W = s_0 s_1 ... s_8,  W^30 = 1 on E8,  W^30 alpha = alpha + f(alpha) delta on the stack, f(alpha) = <alpha, b>
-    g_t(alpha) = <W^t alpha, theta>,  g_t(W alpha) = g_{t+1}(alpha),  level_{t+1} = level_t - g_t.
+    w = s_0 s_1 ... s_8,  w^30 = 1 on E8,  w^30 alpha = alpha + f(alpha) delta on the stack, f(alpha) = <alpha, b>
+    g_t(alpha) = <w^t alpha, theta>,  g_t(w alpha) = g_{t+1}(alpha),  level_{t+1} = level_t - g_t.
 
 Conventions (see e8.py): words apply the FIRST listed factor first.  The default order is the standard
 one of runs 1912 and 1914, node order (4,2,3,5,1,6,7,8,0) as applied (matrix s_0 s_8 s_7 s_6 s_1 s_5 s_3 s_2 s_4);
 the paper's literal "s_0 s_1 ... s_8" as a matrix is the application order (8,7,...,0), LITERAL_ORDER.
-All 256 orders (one per orientation of E9's diagram) are conjugate, CRY-258.  Bits are g_t = <W^t a, theta>, t = 0..29
-(runs 1917 and 1918 used the shift <W^(t+1) a, theta>; day sums, counts and rings do not see the shift).
+All 256 orders (one per orientation of E9's diagram) are conjugate, CRY-258.  Bits are g_t = <w^t a, theta>, t = 0..29
+(runs 1917 and 1918 used the shift <w^(t+1) a, theta>; day sums, counts and rings do not see the shift).
 """
 from __future__ import annotations
 
@@ -39,8 +39,8 @@ _THETA_ROW: NDArray[np.int64] = np.array(THETA, dtype=np.int64) @ CARTAN        
 
 def applied(order: Sequence[int] = STANDARD_ORDER) -> tuple[int, ...]:
     """The reflections the tick applies, read from config 'tick_element' at call time: the nine in the given order
-    (the tick W, E9's Coxeter element, the default), or with E9's node 0 taken back, 'eight reflections' (E8's own
-    Coxeter element c' = s_theta W when node 0 is applied last; run 2597)."""
+    (the tick w, E9's Coxeter element, the default), or with E9's node 0 taken back, 'eight reflections' (E8's own
+    Coxeter element c' = s_theta w when node 0 is applied last; run 2597)."""
     from physics import config
     assert sorted(order) == list(range(REFLECTIONS))
     element = config.get("tick_element")
@@ -52,13 +52,13 @@ def applied(order: Sequence[int] = STANDARD_ORDER) -> tuple[int, ...]:
 
 
 def tick_matrix(order: Sequence[int] = STANDARD_ORDER) -> NDArray[np.int64]:
-    """W: the nine reflections once each, in the given application order (CRY-246); E8's Coxeter element under
+    """w: the nine reflections once each, in the given application order (CRY-246); E8's Coxeter element under
     config tick_element = 'eight reflections' (applied)."""
     return word(applied(order))
 
 
 def tick_order(order: Sequence[int] = STANDARD_ORDER) -> int:
-    """Order of W on E8: 30 for every one of the 256 orders [C CRY-246]."""
+    """Order of w on E8: 30 for every one of the 256 orders [C CRY-246]."""
     return matrix_order(tick_matrix(order))
 
 
@@ -93,7 +93,7 @@ def _powers(order: tuple[int, ...]) -> tuple[NDArray[np.int64], ...]:
 
 @lru_cache(maxsize=None)
 def _powers_of(reflections: tuple[int, ...]) -> tuple[NDArray[np.int64], ...]:
-    """W^0 .. W^DAY, cached on the reflections actually applied (so a change of tick_element is never stale)."""
+    """w^0 .. w^DAY, cached on the reflections actually applied (so a change of tick_element is never stale)."""
     w_mat = word(reflections)
     p_list: list[NDArray[np.int64]] = [I8]
     for _ in range(DAY):
@@ -102,8 +102,8 @@ def _powers_of(reflections: tuple[int, ...]) -> tuple[NDArray[np.int64], ...]:
 
 
 def day_vector(order: Sequence[int] = STANDARD_ORDER) -> tuple[int, ...]:
-    """b = sum_{t<30} W^(-t) theta, so that f(alpha) = <alpha, b> [L CRY-056].
-    Standard order: (3,6,8,15,10,6,3,1), <b,b> = 30, W b = b."""
+    """b = sum_{t<30} w^(-t) theta, so that f(alpha) = <alpha, b> [L CRY-056].
+    Standard order: (3,6,8,15,10,6,3,1), <b,b> = 30, w b = b."""
     winv = word(tuple(reversed(applied(order))))
     x, b = np.array(THETA, dtype=np.int64), np.zeros(RANK, dtype=np.int64)
     for _ in range(DAY):
@@ -124,7 +124,7 @@ def alternating_sum(root: Root, order: Sequence[int] = STANDARD_ORDER) -> int:
 
 
 def bits(root: Root, order: Sequence[int] = STANDARD_ORDER) -> tuple[int, ...]:
-    """The thirty bits g_t = <W^t alpha, theta>, t = 0..29 [L CRY-1480]."""
+    """The thirty bits g_t = <w^t alpha, theta>, t = 0..29 [L CRY-1480]."""
     p_list = _powers(tuple(order))
     a = np.array(root, dtype=np.int64)
     return tuple(int(_THETA_ROW @ (p_list[t] @ a)) for t in range(DAY))
@@ -171,7 +171,7 @@ def level_after_a_day(root: Root, order: Sequence[int] = STANDARD_ORDER) -> int:
 
 
 def rings(order: Sequence[int] = STANDARD_ORDER) -> list[list[Root]]:
-    """The rings (orbits) of W on the 240 roots: 23 of them [C CRY-1508]."""
+    """The rings (orbits) of w on the 240 roots: 23 of them [C CRY-1508]."""
     return orbits(tick_matrix(order))
 
 

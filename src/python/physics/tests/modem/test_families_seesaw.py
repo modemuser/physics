@@ -1,6 +1,6 @@
 """The break, first step (run 2451): the seesaw of the ring modes. A single chronon's seesaw is family-blind (it is its
-quantum numbers, test_seesaw); a family is a mode psi_k = sum_j w^(jk) a_j / sqrt 5 over the five ring places of a name
-(a_j = W^(6j) a_0, w = exp(2 pi i / 5)). Experiments."""
+quantum numbers, test_seesaw); a family is a mode psi_k = sum_j z^(jk) a_j / sqrt 5 over the five ring places of a name
+(a_j = w^(6j) a_0, z = exp(2 pi i / 5)). Experiments."""
 from __future__ import annotations
 
 import cmath
@@ -45,7 +45,7 @@ def modes(name: str) -> list[tuple[float, float]]:
 
 
 def test_the_families_split_by_the_golden_ratio() -> None:
-    """Holds. The seesaw forms are kept by W^6, so a name's ring modes are its families' seesaws. They split: d, d^c,
+    """Holds. The seesaw forms are kept by w^6, so a name's ring modes are its families' seesaws. They split: d, d^c,
     L, Lbar have E = 34, 34, 39, 39 at k = 0, 6 phi^2 = 9 + 3 sqrt 5 at |k| = 1 and 6 / phi^2 = 9 - 3 sqrt 5 at |k| = 2;
     u, u^c: 36, 6, 6; Q, Qbar: 71, 6, 6; e, e^c: 6, 6, 6 (family-blind); the ring: 0, 15 - 3 sqrt 5, 15 + 3 sqrt 5.
     Momentum sits in k = 0 only (L: -15 = 5 x -3; Q: +5); the families k != 0 are at rest. Every name's modes add to

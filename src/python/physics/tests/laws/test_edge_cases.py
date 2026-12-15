@@ -63,8 +63,8 @@ def test_the_proton_is_stable() -> None:
     Machine: the tick keeps every root's name, so no quark of a proton ever becomes a lepton (run 2411)."""
     h1 = [r for r in _ground_rows() if r["z"] == "1" and r["n"] == "0"]
     assert h1 and h1[0]["half_life"].strip() == "STABLE"
-    W = tick.tick_matrix()
-    assert all(P.particle(Root(int(v) for v in W @ np.array(a, dtype=np.int64))).name == P.particle(a).name
+    w = tick.tick_matrix()
+    assert all(P.particle(Root(int(v) for v in w @ np.array(a, dtype=np.int64))).name == P.particle(a).name
                for a in e8.ROOTS)
 
 

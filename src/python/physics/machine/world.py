@@ -5,9 +5,9 @@ E12 is E8 plus the four null links (CRY-1656: every vector of E12 is one of E8 p
 links). A chronon is a root alpha of E8 (what it is). Where it is belongs to the modem (modem.places, run 2428): the
 world keeps no places. The tick is E12's own (CRY-1057, Lean: T_j = s_(beta_j) s8 s7 s6 s1 s5 s3 s2 s4, an isometry of E8 + L4):
 
-    T_j (alpha, c) = (W alpha, c + g n_j),        g = <W alpha, theta>   (the bit: -2, -1, 0, 1, 2 on 1, 56, 126, 56, 1)
+    T_j (alpha, c) = (w alpha, c + g n_j),        g = <w alpha, theta>   (the bit: -2, -1, 0, 1, 2 on 1, 56, 126, 56, 1)
 
-    machine     alpha -> W alpha                    (E8's tick; nothing of the links)
+    machine     alpha -> w alpha                    (E8's tick; nothing of the links)
     modem       the bit g, and only it, crosses: one step along link j
     space-time  the place c (a point of the complement of E8, spanned exactly by the four links)
 
@@ -64,30 +64,30 @@ class World:
 
     def __post_init__(self) -> None:
         assert self.meeting in MEETINGS
-        self.W = tick.tick_matrix(self.order)
-        self.W_inv = np.round(np.linalg.inv(self.W)).astype(np.int64)
-        assert np.array_equal(self.W @ self.W_inv, np.eye(RANK, dtype=np.int64))
+        self.w = tick.tick_matrix(self.order)
+        self.w_inv = np.round(np.linalg.inv(self.w)).astype(np.int64)
+        assert np.array_equal(self.w @ self.w_inv, np.eye(RANK, dtype=np.int64))
         self._theta = np.array(e8.THETA, dtype=np.int64)
         self._G = np.array(e8.CARTAN, dtype=np.int64)
         # The tick permutes the 240 roots (eight rings of thirty): a chronon walks its ring, its bit is a function on
         # the ring. The tables are that structure (run 2445); the matrix stays the rule for anything off them.
         R = np.array(e8.ROOTS, dtype=np.int64)
-        WR, WiR = R @ self.W.T, R @ self.W_inv.T
-        bits = WR @ self._G @ self._theta
+        wR, wiR = R @ self.w.T, R @ self.w_inv.T
+        bits = wR @ self._G @ self._theta
         roots = [Root(r) for r in e8.ROOTS]
-        self._next = {r: Root(v) for r, v in zip(roots, WR)}
-        self._prev = {r: Root(v) for r, v in zip(roots, WiR)}
+        self._next = {r: Root(v) for r, v in zip(roots, wR)}
+        self._prev = {r: Root(v) for r, v in zip(roots, wiR)}
         self._bitof = {r: int(b) for r, b in zip(roots, bits)}
 
     # ------------------------------------------------------------------ adding
     def add(self, roots: Sequence[Sequence[int]], tag: str = "") -> list[int]:
-        """Add a body now: its chronons by their roots in the frame of tick 0 (the root now is W^t of it, so a proton
+        """Add a body now: its chronons by their roots in the frame of tick 0 (the root now is w^t of it, so a proton
         sent at any tick is the same proton). Where it is, is the modem's."""
         out = []
         for r in roots:
             r0 = Root(r)
             assert r0 in e8.INDEX, f"not a root: {tuple(r0)}"
-            now = Root(int(v) for v in np.linalg.matrix_power(self.W, self.t) @ np.array(r0, dtype=np.int64))
+            now = Root(int(v) for v in np.linalg.matrix_power(self.w, self.t) @ np.array(r0, dtype=np.int64))
             cid = len(self.chronons)
             self.chronons.append(Chronon(now, tag, self.t, cid))
             out.append(cid)
@@ -100,13 +100,13 @@ class World:
     # ------------------------------------------------------------------ the tick
     def bit(self, root: Root) -> int:
         g = self._bitof.get(root)
-        return g if g is not None else int(self._theta @ self._G @ self.W @ np.array(root, dtype=np.int64))
+        return g if g is not None else int(self._theta @ self._G @ self.w @ np.array(root, dtype=np.int64))
 
     def _hop(self, root: Root, back: bool = False) -> Root:
         nxt = (self._prev if back else self._next).get(root)
         if nxt is not None:
             return nxt
-        M = self.W_inv if back else self.W
+        M = self.w_inv if back else self.w
         return Root(int(v) for v in M @ np.array(root, dtype=np.int64))
 
     def step(self, n: int = 1) -> None:

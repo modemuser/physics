@@ -4,7 +4,7 @@ The machine (machine.world.World) ticks the roots and logs each chronon's bit; i
 places: a projection folded from the machine's log (space is the modem's read model of the machine). A place is a set
 of chronons at one point c of the four links; each tick, on link j = links.link(t) (the default order, modem.links),
 
-    c_j  ->  c_j + sum over the place's living chronons of g_i,      g_i = <W alpha_i, theta>,
+    c_j  ->  c_j + sum over the place's living chronons of g_i,      g_i = <w alpha_i, theta>,
 
 and since bits are linear a place moves as its total root: what each chronon is inside (its T3, its Y, its colour) does
 not move it apart from what shares its place. Places that land on one point after a tick merge: a meeting, handed to

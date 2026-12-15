@@ -86,7 +86,7 @@ def test_a_body_at_rest_and_a_free_light_carry_the_same_energy() -> None:
 
 
 def _orbit_symmetry_holds() -> bool:
-    """The tick W keeps every root's name and energy, E(W a) = E(a) (a day is W's period); the sign a -> -a conjugates
+    """The tick w keeps every root's name and energy, E(w a) = E(a) (a day is w's period); the sign a -> -a conjugates
     the name and keeps the energy. With both isometries, a pair's elastic reflections and their energies are carried
     along its orbit (machine.reflect.pair_orbits)."""
     for a in ROOTS:
@@ -101,7 +101,7 @@ def _orbit_symmetry_holds() -> bool:
 def test_a_reflection_keeps_each_chronons_energy() -> None:
     """In every elastic reflection with one hand-over (14 888 ordered pairs) the light's energy and the body's are
     each kept: a perfect mirror; the light only turns. (Physics: a mirror of finite mass takes a recoil; owed.)
-    The pairs (a, b), b != +-a, fall into 1434 orbits of (a, b) -> (+-W^t a, +-W^t b) (sizes 6 to 60, summing to
+    The pairs (a, b), b != +-a, fall into 1434 orbits of (a, b) -> (+-w^t a, +-w^t b) (sizes 6 to 60, summing to
     240 x 238); one pair an orbit carries it, and 14 888 = sum over the orbits with one elastic hand-over of |orbit|.
     By pairs, the old loop, for every eighth light against every body."""
     assert _orbit_symmetry_holds()

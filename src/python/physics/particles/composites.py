@@ -2,7 +2,7 @@
 (run 2575; exploring: a match is a guide).
 
 The sides. Each root a has two sides (E_e, E_o), the squared bits of its day on even and odd ticks
-(machine.reflect.sides). The day's bit at tick t is g_t(a) = <row, W^t a>, linear in a, so
+(machine.reflect.sides). The day's bit at tick t is g_t(a) = <row, w^t a>, linear in a, so
     E_e(a) = sum_{t even} g_t(a)^2,   E_o(a) = sum_{t odd} g_t(a)^2
 are quadratic forms, defined on every vector of the lattice, not only on roots. With
     E = E_e + E_o,   D = E_e - E_o,   m^2 = 4 E_e E_o = E^2 - D^2,

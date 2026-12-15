@@ -1,6 +1,6 @@
 """A root's two pairs of whole counts over a day, and the projection's reading of each (tests/modem/test_two_pairs.py).
 
-The day's bits g_t = <W^t v, theta> (machine.tick.bits; linear in v, so any lattice vector has them) give two pairs:
+The day's bits g_t = <w^t v, theta> (machine.tick.bits; linear in v, so any lattice vector has them) give two pairs:
 
     the ticks  (E, Q)      E ticks empty (g_t = 0), Q ticks with a bit, E + Q = DAY;
                alpha = E/DAY, omega = Q/DAY (the owner's shares), u = omega - alpha;

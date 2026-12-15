@@ -18,7 +18,7 @@
    the walk's spin generators there are J_a = s (i/2) G_a: the walk's spin is the left (right hand: right) turn of one
    chronon, Casimir 3/4 on all of it.
 
-3. A root on the walk's components. The bit of tick t, g_t(a) = <W^(t+1) a, theta>, goes onto link l(t)
+3. A root on the walk's components. The bit of tick t, g_t(a) = <w^(t+1) a, theta>, goes onto link l(t)
    (modem.links); a root's link counts are x_t = sum_(s<t) g_s e_l(s) and its step p_t = g_t e_l(t). The screen's
    angular momentum is the bilinear form K_a[i][j] = (s_i x s_j)_a of the tetrahedron's corners:
 
@@ -307,12 +307,12 @@ def gordon_ratio(m: float) -> float:
 @lru_cache(maxsize=1)
 def _bit_rows() -> tuple[tuple[int, ...], ...]:
     """row_t with g_t(a) = row_t . a over a year (the modem's convention, modem.durations.link_map)."""
-    W = np.asarray(tick.tick_matrix(), dtype=np.int64)
-    r = np.asarray(THETA, dtype=np.int64) @ np.asarray(CARTAN, dtype=np.int64) @ W
+    w = np.asarray(tick.tick_matrix(), dtype=np.int64)
+    r = np.asarray(THETA, dtype=np.int64) @ np.asarray(CARTAN, dtype=np.int64) @ w
     out = []
     for _ in range(BETH):
         out.append(tuple(int(x) for x in r))
-        r = r @ W
+        r = r @ w
     return tuple(out)
 
 

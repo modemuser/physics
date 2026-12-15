@@ -1,9 +1,9 @@
 """The plate engine: a plate of E8 pixels, stepped exactly, at three resolutions.
 
-Purely physical: the roots, the tick W and theta come from this package (e8, tick); the rule is the hop of
+Purely physical: the roots, the tick w and theta come from this package (e8, tick); the rule is the hop of
 run 2139 (CRY-1812; CRY-1657, CRY-1057):
 
-    chronon (x, alpha)  ->  (x + g(alpha) n_j,  W alpha),     g(alpha) = <W alpha, theta>,   j = t mod 4
+    chronon (x, alpha)  ->  (x + g(alpha) n_j,  w alpha),     g(alpha) = <w alpha, theta>,   j = t mod 4
 
 x lives on the four null links (Z^4, three of space and one of time); the plate is its image under a layout pi that
 lays the four links on the four plate directions (a put-in; three layouts, as in run 2139).  This is the dots-only
@@ -32,13 +32,13 @@ from physics.counts import RANK
 
 R: NDArray[np.int64] = np.array(e8.ROOTS, dtype=np.int64)
 C: NDArray[np.int64] = np.array(e8.CARTAN, dtype=np.int64)
-_W: NDArray[np.int64] = np.array(tick.tick_matrix(), dtype=np.int64)
-WPERM: NDArray[np.int16] = np.array([e8.INDEX[tuple(int(v) for v in _W @ R[i])] for i in range(ROOT_COUNT)], dtype=np.int16)
-WINV: NDArray[np.int16] = np.empty(ROOT_COUNT, dtype=np.int16)
-WINV[WPERM] = np.arange(ROOT_COUNT, dtype=np.int16)
+_w: NDArray[np.int64] = np.array(tick.tick_matrix(), dtype=np.int64)
+TICK_PERM: NDArray[np.int16] = np.array([e8.INDEX[tuple(int(v) for v in _w @ R[i])] for i in range(ROOT_COUNT)], dtype=np.int16)
+TICK_INV: NDArray[np.int16] = np.empty(ROOT_COUNT, dtype=np.int16)
+TICK_INV[TICK_PERM] = np.arange(ROOT_COUNT, dtype=np.int16)
 _G0: NDArray[np.int64] = R @ (np.array(e8.THETA, dtype=np.int64) @ C)  # <alpha, theta>
-HOP: NDArray[np.int32] = _G0[WPERM].astype(np.int32)                    # g(alpha) = <W alpha, theta>
-U2: NDArray[np.int64] = np.array((1, 2, 2, 3, 2, 2, 1, 1), dtype=np.int64)       # W u2 = -u2 (CRY-1635)
+HOP: NDArray[np.int32] = _G0[TICK_PERM].astype(np.int32)                    # g(alpha) = <w alpha, theta>
+U2: NDArray[np.int64] = np.array((1, 2, 2, 3, 2, 2, 1, 1), dtype=np.int64)       # w u2 = -u2 (CRY-1635)
 SIGMA: NDArray[np.int32] = (R @ C @ U2).astype(np.int32)                         # <alpha, u2>: -2..2 on 1, 56, 126, 56, 1 roots
 SPACE2: NDArray[np.int64] = np.array([[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]], dtype=np.int64)   # twice the links' space parts
 LAYOUTS: dict[str, NDArray[np.int64]] = {
@@ -120,7 +120,7 @@ def _period_tables() -> NDArray[np.int32]:
         root = np.arange(ROOT_COUNT)
         for s in range(60):
             out[p, np.arange(ROOT_COUNT), (p + s) % 4] += HOP[root]
-            root = WPERM[root]
+            root = TICK_PERM[root]
         assert bool((root == np.arange(ROOT_COUNT)).all())
     return out
 
@@ -194,7 +194,7 @@ class Plate:
             if self.meet == 'light':                     # this meeting comes before the hop, so the lights part at once
                 self._meeting(self.track)
             self.c[:, self.t % 4] += HOP[self.root] if self.on is None else HOP[self.root] * self.on
-            self.root = WPERM[self.root]
+            self.root = TICK_PERM[self.root]
             self.t += 1
             if self.meet and self.meet != 'light':
                 self._meeting(self.track)
@@ -214,7 +214,7 @@ class Plate:
             elif self.meet and self.meet != 'light':
                 self._meeting(False)                     # a meeting done twice gives back what went in
             self.t -= 1
-            self.root = WINV[self.root]
+            self.root = TICK_INV[self.root]
             self.c[:, self.t % 4] -= HOP[self.root] if self.on is None else HOP[self.root] * self.on
             if self.meet == 'light':
                 self._meeting(False)
@@ -276,10 +276,10 @@ class Plate:
             a0 = at_tick_zero_arr(ra, self.t)
             lit = _where_mask_i16(np.abs(SIGMA[a0]) == 2, a0, ha)               # the light of the two, shown or hidden
             minus = ((rb == NEG[ra]) & (hb == NEG[ha]) & (np.abs(SIGMA[ha]) + np.abs(SIGMA[a0]) == 2)
-                     & (HOP[WPOW[self.t % tick.DAY][lit]] != 0))                       # only on a tick on which light hops
+                     & (HOP[TICK_POW[self.t % tick.DAY][lit]] != 0))                       # only on a tick on which light hops
             plus = np.zeros_like(minus)
             pr = _where_mask_i32(minus, -1, 0)
-            w = WPOW[self.t % tick.DAY]
+            w = TICK_POW[self.t % tick.DAY]
             self.root[ia[minus]], self.hid[ia[minus]] = w[ha[minus]], at_tick_zero_arr(ra[minus], self.t)
             self.root[ib[minus]], self.hid[ib[minus]] = w[hb[minus]], at_tick_zero_arr(rb[minus], self.t)
         elif self.meet == 'pass':
@@ -314,7 +314,7 @@ class Plate:
         self.met = (len(j), 0, 0)
         if len(j):
             assert self.hid is not None and self.on is not None and self.off_t is not None and self.mate is not None
-            i, w = self.mate[j], WPOW[self.t % tick.DAY]
+            i, w = self.mate[j], TICK_POW[self.t % tick.DAY]
             self.root[i], self.root[j] = w[self.hid[i]], w[self.hid[j]]
             self.on[j], self.off_t[j] = True, -1
             self._count(i, j)
@@ -457,10 +457,10 @@ def lifted_picture(plate: Plate, size: int, az: float, el: float, colour: str = 
     return picture(rho, gain)
 
 
-WPOW: NDArray[np.int16] = np.zeros((tick.DAY, ROOT_COUNT), dtype=np.int16)
-WPOW[0] = np.arange(ROOT_COUNT, dtype=np.int16)
+TICK_POW: NDArray[np.int16] = np.zeros((tick.DAY, ROOT_COUNT), dtype=np.int16)
+TICK_POW[0] = np.arange(ROOT_COUNT, dtype=np.int16)
 for _t in range(1, tick.DAY):
-    WPOW[_t] = WPERM[WPOW[_t - 1]]
+    TICK_POW[_t] = TICK_PERM[TICK_POW[_t - 1]]
 
 
 def roots_of(name: str, places: tuple[int, ...] | None = None) -> list[int]:
@@ -560,19 +560,19 @@ class Mirror:
         for _ in range(n):
             self._event(self.t)
             if self.bits:
-                self._tick(WPERM)                         # every pixel ticks: a -> W a
+                self._tick(TICK_PERM)                         # every pixel ticks: a -> w a
             self.t += 1
 
     def unstep(self, n: int = 1) -> None:
         for _ in range(n):
             self.t -= 1
             if self.bits:
-                self._tick(WINV)
+                self._tick(TICK_INV)
             self._event(self.t)
 
     def now(self, root: int) -> int:
         """Where the tick has carried a root of tick 0 by now (itself when the pixels do not tick)."""
-        return int(WPOW[self.t % tick.DAY, root]) if self.bits else int(root)
+        return int(TICK_POW[self.t % tick.DAY, root]) if self.bits else int(root)
 
     def picture(self, mode: str = 'roots', base: int | None = None) -> NDArray[np.uint8]:
         del base
@@ -620,7 +620,7 @@ _SIGN: NDArray[np.int8] = _sign_table()                                    # the
 def _pure_table() -> NDArray[np.int8]:
     """PURE[a] = 2, 3 or 5 for a root whose thirty bits have that period and add to nought over the day: the roots of
     the A1, A2 and A4 the tick turns (CRY-973; 2, 6 and 20 roots), else 0."""
-    g = np.array([BIT[WPOW[t]] for t in range(tick.DAY)], dtype=np.int32).T
+    g = np.array([BIT[TICK_POW[t]] for t in range(tick.DAY)], dtype=np.int32).T
     out = np.zeros(ROOT_COUNT, dtype=np.int8)
     for a in range(ROOT_COUNT):
         row = g[a]
@@ -660,15 +660,15 @@ def at_tick_zero(root: NDArray[np.int16], t: int) -> NDArray[np.int16]: ...
 
 
 def at_tick_zero(root: int | NDArray[np.int16], t: int) -> int | NDArray[np.int16]:
-    """The root a chronon's root was at tick 0, had it only ticked: W^(-t) root.  Kinds are read at this fixed phase
+    """The root a chronon's root was at tick 0, had it only ticked: w^(-t) root.  Kinds are read at this fixed phase
     (physics.particles), so a line keeps its name while the tick carries the root round its ring."""
-    res = WPOW[(-t) % tick.DAY][root]
+    res = TICK_POW[(-t) % tick.DAY][root]
     return int(res) if isinstance(root, int) else res
 
 
 def at_tick_zero_arr(root: NDArray[np.int16], t: int) -> NDArray[np.int16]:
     """Array version of at_tick_zero."""
-    return WPOW[(-t) % tick.DAY][root]
+    return TICK_POW[(-t) % tick.DAY][root]
 
 
 def vertices(plate: Plate, top: int = 6) -> dict[str, Any]:
@@ -681,7 +681,7 @@ def vertices(plate: Plate, top: int = 6) -> dict[str, Any]:
         d_raw = rd.copy()
         d_pos = rd >= 0
         if bool(d_pos.any()):
-            d_raw[d_pos] = WPOW[(-t) % tick.DAY][rd[d_pos]]
+            d_raw[d_pos] = TICK_POW[(-t) % tick.DAY][rd[d_pos]]
         swap += int((pr == 1).sum())
         k = pr == -1
         rd_k = rd[k]

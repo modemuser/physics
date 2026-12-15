@@ -24,7 +24,7 @@ The pair as x ^ p. For two roots a, b the bivector a ^ b is the generator of the
 |a ^ b|^2 = |a|^2 |b|^2 - <a, b>^2 = 4 - <a, b>^2: 3 for a pair that meets (a third of a turn), 4 for an orthogonal
 pair (half a turn).
 
-Through the modem. A root's bit g_t = <W^(t+1) a, theta> is laid on link l(t) (modem.links); its screen position
+Through the modem. A root's bit g_t = <w^(t+1) a, theta> is laid on link l(t) (modem.links); its screen position
 x_t is the sum of the spatial parts of the links so far, its momentum per tick p_t = g_t n_l(t), and over a year its
 screen angular momentum is L = sum_t x_t x p_t. Every root comes back to its place (no orbital part), every L points
 along one screen axis, and sigma(a) = L_x(a)/YEAR (spatial parts of the links in their own units, corners/2) is a
@@ -274,12 +274,12 @@ def _link_space() -> np.ndarray:
 @lru_cache(maxsize=1)
 def _bit_rows() -> tuple[np.ndarray, ...]:
     """row_t with g_t(a) = row_t . a, t = 0 .. YEAR - 1 (the modem's convention, modem.durations.link_map)."""
-    W = np.asarray(tick.tick_matrix(), dtype=np.int64)
-    r = np.asarray(THETA, dtype=np.int64) @ np.asarray(CARTAN, dtype=np.int64) @ W
+    w = np.asarray(tick.tick_matrix(), dtype=np.int64)
+    r = np.asarray(THETA, dtype=np.int64) @ np.asarray(CARTAN, dtype=np.int64) @ w
     out = []
     for _ in range(BETH):
         out.append(r.copy())
-        r = r @ W
+        r = r @ w
     return tuple(out)
 
 
@@ -325,8 +325,8 @@ def screen_spin_weights() -> dict:
     import sympy as sp
     G = sp.Matrix(np.asarray(CARTAN).tolist())
     M = G.inv() * sp.Matrix(_screen_form().tolist())
-    W = sp.Matrix(np.asarray(tick.tick_matrix()).tolist())
-    assert (W * M - M * W).is_zero_matrix
+    w = sp.Matrix(np.asarray(tick.tick_matrix()).tolist())
+    assert (w * M - M * w).is_zero_matrix
     out = {}
     for lam, _mult, vecs in M.eigenvects():
         for v in vecs:

@@ -3,7 +3,7 @@ labels, what one reflection does to them, three families as E8 > E6 x SU(3), and
 are equal.
 
 Run 2599 (machine.two_ticks): the fused clock c* (a Coxeter element of E8, built as g c' g^-1) has the hour
-c*^10 = w, four turns of three at once on four orthogonal A2, the quad:
+c*^10 = w*, four turns of three at once on four orthogonal A2, the quad:
 
     colour = the gluons,  family = the ring roots on places 1, 2, 3,
     right  = e^c, e on places 0, 4 and the ring root between them,  weak = W, L, Lbar on places 0, 4,
@@ -15,12 +15,12 @@ colour x family x SU(3)_L x SU(3)_R. Read here:
   - hypercharge and T3 split over the quad (dual_direction, charge_parts);
   - the family A2's centraliser (E6), the projection of the roots onto the family plane (family_weight_classes), one
     family's weight and its 27 (family_weight, twenty_seven, trinification_content);
-  - the whole-number isometries of E8 keeping the quad, and those commuting with w (quad_symmetries, quad_images);
+  - the whole-number isometries of E8 keeping the quad, and those commuting with w* (quad_symmetries, quad_images);
   - the weak angle as a law of g_L/g_R through hypercharge's two parts (weak_angle).
 
-Every c with c^10 = w is h c* h^-1 with h commuting with w: the map c -> c^10 on Coxeter elements is equivariant and
-all of them are conjugate, so the number of c with c^10 = w is |C(w)|/|C(c*)|, which is also the size of c*'s orbit
-under C(w) (C(c*) lies in C(w)). What holds for c* and is kept by conjugation with C(w) holds for all of them.
+Every c with c^10 = w* is h c* h^-1 with h commuting with w*: the map c -> c^10 on Coxeter elements is equivariant and
+all of them are conjugate, so the number of c with c^10 = w* is |C(w*)|/|C(c*)|, which is also the size of c*'s orbit
+under C(w*) (C(c*) lies in C(w*)). What holds for c* and is kept by conjugation with C(w*) holds for all of them.
 """
 from __future__ import annotations
 
@@ -60,13 +60,13 @@ def quad_part(name: str) -> list[Root]:
 
 @lru_cache(maxsize=1)
 def fused_hour() -> NDArray[np.int64]:
-    """w: colour turned as the tick's hour turns it, the families 1 -> 2 -> 3, and a turn of right and of weak."""
+    """w*: colour turned as the tick's hour turns it, the families 1 -> 2 -> 3, and a turn of right and of weak."""
     return T.colour_family_hour()
 
 
 @lru_cache(maxsize=1)
 def fused_clock() -> NDArray[np.int64]:
-    """c*: a Coxeter element with c*^10 = w (run 2599)."""
+    """c*: a Coxeter element with c*^10 = w* (run 2599)."""
     return T.coxeter_with_hour(fused_hour())
 
 
@@ -178,7 +178,7 @@ def quad_hit_by_one_reflection(c: NDArray[np.int64], kept: set[frozenset] | None
 
 
 def turn_in_hour(name: str) -> NDArray[np.int64]:
-    """The fused hour's turn on one A2 of the quad alone: w on that plane, 1 beside it."""
+    """The fused hour's turn on one A2 of the quad alone: w* on that plane, 1 beside it."""
     Pm = projector(quad_part(name))
     M = sp.eye(RANK) + (sp.Matrix(fused_hour().tolist()) - sp.eye(RANK)) * Pm
     assert all(e.is_integer for e in M)

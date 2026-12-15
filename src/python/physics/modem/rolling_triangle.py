@@ -4,14 +4,14 @@ The owner, 15 Dec: "if we kind of see the two triangles from the side, and it tu
 Now imagine a triangle rolling inside the pentagon, where the corners click into place at every step. That removes 2
 things from the pentagon. So it leaves 3."
 
-The tick W holds the clocks 2, 3, 5 side by side (machine.two_ticks): W^HOUR turns the carrier of three alone (colour,
-t_colour) and W^(DAY/5) the carrier of five alone (the ring of places, one place a step, t_ring). One step of the
+The tick w holds the clocks 2, 3, 5 side by side (machine.two_ticks): w^HOUR turns the carrier of three alone (colour,
+t_colour) and w^(DAY/5) the carrier of five alone (the ring of places, one place a step, t_ring). One step of the
 rolling advances both by one and the clock of two by none; by the Chinese remainder theorem
 
-    R = t_colour t_ring = W^HOUR W^(DAY/5) = W^k,   k = 1 mod 3, 1 mod 5, 0 mod 2,   k = DAY/2 + 1,   R = W^(DAY/2) W,
+    R = t_colour t_ring = w^HOUR w^(DAY/5) = w^k,   k = 1 mod 3, 1 mod 5, 0 mod 2,   k = DAY/2 + 1,   R = w^(DAY/2) w,
 
 the tick with its clock of two silenced. R has order DAY/2, the clocks Phi_1^2 Phi_3 Phi_5, and generates the even
-ticks <W^2>. The fused counterpart is c*^k = -c* (Phi_15), which keeps no A2 of the quad.
+ticks <w^2>. The fused counterpart is c*^k = -c* (Phi_15), which keeps no A2 of the quad.
 
 The corners. The Q roots of one charge are five places by three colour slots, and they are one orbit of R:
 (p, c) -> (next place, next slot). The triangle is three cells in a row on this orbit; at step s it occupies three
@@ -87,19 +87,19 @@ def rolling_power() -> int:
 
 @lru_cache(maxsize=1)
 def colour_turn() -> NDArray[np.int64]:
-    """t_colour = W^HOUR: the carrier of three turned by a third, the rest kept."""
+    """t_colour = w^HOUR: the carrier of three turned by a third, the rest kept."""
     return np.linalg.matrix_power(tick(), HOUR)
 
 
 @lru_cache(maxsize=1)
 def ring_step() -> NDArray[np.int64]:
-    """t_ring = W^(DAY/5): the carrier of five turned by one place, the rest kept."""
+    """t_ring = w^(DAY/5): the carrier of five turned by one place, the rest kept."""
     return np.linalg.matrix_power(tick(), DAY // ROLLED[-1])
 
 
 @lru_cache(maxsize=1)
 def rolling() -> NDArray[np.int64]:
-    """R = W^k, k = rolling_power()."""
+    """R = w^k, k = rolling_power()."""
     return np.linalg.matrix_power(tick(), rolling_power())
 
 
@@ -144,7 +144,7 @@ def fused_rolling() -> NDArray[np.int64]:
 
 
 def rolling_ticks() -> list[int]:
-    """The powers of W the rolling's steps are: k s mod DAY over one roll."""
+    """The powers of w the rolling's steps are: k s mod DAY over one roll."""
     return [rolling_power() * s % DAY for s in range(order(rolling()))]
 
 
@@ -159,7 +159,7 @@ def turns_colour_as_the_hour() -> bool:
 # ---- F2: the corners and the empty pair ------------------------------------------------------------------------------
 
 def cycle() -> tuple[int, ...]:
-    """The ring places in the order W carries them (modem.families_from_the_side.place_cycle)."""
+    """The ring places in the order w carries them (modem.families_from_the_side.place_cycle)."""
     return FS.place_cycle()
 
 

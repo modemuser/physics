@@ -83,15 +83,15 @@ def test_target_up_quarks_split_by_family() -> None:
 # ---- F1: the rolling as an element ---------------------------------------------------------------------------------
 
 def test_the_rolling_is_the_tick_with_its_clock_of_two_silenced() -> None:
-    """R = W^k, k the least power advancing the clock of three and the clock of five by one and two by none;
-    R = W^HOUR W^(DAY/5) = t_colour t_ring = W^(DAY/2) W."""
+    """R = w^k, k the least power advancing the clock of three and the clock of five by one and two by none;
+    R = w^HOUR w^(DAY/5) = t_colour t_ring = w^(DAY/2) w."""
     k = RT.rolling_power()
     assert (k % 3, k % 5, k % 2) == (1, 1, 0)
     assert k == DAY // 2 + 1
-    W = RT.tick()
-    assert (RT.rolling() == np.linalg.matrix_power(W, k)).all()
+    w = RT.tick()
+    assert (RT.rolling() == np.linalg.matrix_power(w, k)).all()
     assert (RT.rolling() == RT.colour_turn() @ RT.ring_step()).all()
-    assert (RT.colour_turn() == np.linalg.matrix_power(W, HOUR)).all()
+    assert (RT.colour_turn() == np.linalg.matrix_power(w, HOUR)).all()
 
 
 def test_the_rollings_order_and_clocks() -> None:
@@ -109,12 +109,12 @@ def test_the_rolling_is_no_power_of_a_coxeter_element() -> None:
 
 
 def test_the_rolling_generates_the_even_ticks() -> None:
-    """<R> = <W^2>: gcd(k, DAY) = 2, so the rolling's fifteen steps are the fifteen even ticks."""
+    """<R> = <w^2>: gcd(k, DAY) = 2, so the rolling's fifteen steps are the fifteen even ticks."""
     assert sorted(RT.rolling_ticks()) == list(range(0, DAY, 2))
 
 
 def test_the_rolling_turns_colour_as_the_hour_and_rolls_the_family_triangle() -> None:
-    """R keeps the colour A2 and acts on it as W^HOUR; it carries the family A2 (places 1, 2, 3) onto the ring A2 on the
+    """R keeps the colour A2 and acts on it as w^HOUR; it carries the family A2 (places 1, 2, 3) onto the ring A2 on the
     next three places along the tick."""
     assert RT.turns_colour_as_the_hour()
     assert RT.quad_images(RT.rolling())["colour"] == "colour"

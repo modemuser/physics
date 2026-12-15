@@ -80,7 +80,7 @@ Tested: Part: on one family (SU(5) family in particles: the 10 at a ring place w
 def test_CRY_064_unitarity():
     r"""CRY-064 unitarity   [whole]
 proved in Lean: Physics/SpaceTime/CombinedTick.Vs_orthogonal, Physics/SpaceTime/CombinedTick.reversal_Vs_one, Physics/SpaceTime/ThirdsOnLinks.W_unitary, Physics/Matter/TurnIsTimeSpacePhase.Sθ_unitary, Physics/SpaceTime/RuleInTimeOnLinks.tower_keeps_squares, Physics/SpaceTime/RuleInTimeOnLinks.tower_runs_backwards
-Tested: The tick and the mass tick are orthogonal (real unitary) for every k and m: V*(k) V*(k)^T = 1, V_R likewise, W = (cos m - sin m K) U orthogonal; A A^T = (c^2 + s^2)-type: each forward block is orthogonal; B(s) = A(-s)^T.
+Tested: The tick and the mass tick are orthogonal (real unitary) for every k and m: V*(k) V*(k)^T = 1, V_R likewise, w = (cos m - sin m K) U orthogonal; A A^T = (c^2 + s^2)-type: each forward block is orthogonal; B(s) = A(-s)^T.
     """
     rng = np.random.default_rng(1)
     for _ in range(10):
@@ -233,7 +233,7 @@ Tested: The interval of l n_1 + f n_2 on E12's null links is -2 l f, kept by (l,
 def test_CRY_080_recurrence_E8_returns_E9_does_not():
     r"""CRY-080 recurrence and Loschmidt's paradox   [whole]
 proved in Lean: Physics/Stack/Turn.order_thirty, Physics/Stack/RecurrenceAndLadder.E8_turn_returns_exact_30, Physics/Stack/RecurrenceAndLadder.E9_step9_all_step_never_returns, Physics/SpaceTime/CombinedTick.reversal_Vs, Physics/SpaceTime/RuleInTimeOnLinks.tower_runs_backwards
-Tested: The tick W has order 30 on E8 (every root returns after 30 ticks), while on E9's stack the level moves by -f(alpha) each day: a root returns to its starting point only if its day sum f vanishes, so 212 of the 240 roots never return (those with f != 0), 28 with f = 0 do.
+Tested: The tick w has order 30 on E8 (every root returns after 30 ticks), while on E9's stack the level moves by -f(alpha) each day: a root returns to its starting point only if its day sum f vanishes, so 212 of the 240 roots never return (those with f != 0), 28 with f = 0 do.
     """
     assert tick.tick_order() == 30
     assert bool((np.linalg.matrix_power(tick.tick_matrix(), 30) == e8.I8).all())
@@ -364,7 +364,7 @@ Tested: For a wave with cos omega = F and all link momenta at most eps: |i (e^{-
 def test_CRY_093_noether_on_the_tick():
     r"""CRY-093 Noether   [whole]
 proved in Lean: Physics/SpaceTime/NoetherOnTheTick.noether_on_the_tick
-Tested: On the net's tick W (Grover walk on the torus (Z/3)^3, 162 links): for every translation T_a and every t, <W^t f, T_a W^t f> = <f, T_a f>, the norm is kept, and for any Q with Q W = W Q (a polynomial in W) <W^t f, Q W^t f> = <f, Q f>. R8 and V* do not commute (CRY-705) is NOT tested.
+Tested: On the net's tick w (Grover walk on the torus (Z/3)^3, 162 links): for every translation T_a and every t, <w^t f, T_a w^t f> = <f, T_a f>, the norm is kept, and for any Q with Q w = w Q (a polynomial in w) <w^t f, Q w^t f> = <f, Q f>. R8 and V* do not commute (CRY-705) is NOT tested.
     """
     nb = net.torus(3, 3)
     Wm = net.tick_matrix(nb)

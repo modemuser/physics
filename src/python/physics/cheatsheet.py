@@ -162,7 +162,7 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
                    T + "spacetime/test_gravity.py::test_CRY_NEW_272_light_newtonian"),
     },
     "time": {
-        "holon": (r"the tick $W$, $W^{" + DAY + "}=1$: a day of " + DAY + " ticks", T + "laws/test_laws.py::test_CRY_080_recurrence_E8_returns_E9_does_not"),
+        "holon": (r"the tick $w$, $w^{" + DAY + "}=1$: a day of " + DAY + " ticks", T + "laws/test_laws.py::test_CRY_080_recurrence_E8_returns_E9_does_not"),
         "holons": (r"shared clock: back after $\mathrm{lcm}(n_a,n_b)\mid30$ ticks; bonded $a+b$ divides it", T + "modem/test_modem.py::test_CRY_NEW_322_time_of_two_holons"),
         "waves": (r"clocks of 2, 3, 5; a root's period the lcm of those it lights", T + "modem/test_modem.py::test_period_is_ring_length"),
         "projection": (r"$N=\sigma_o/\sigma_e=e^{-2\eta}$, $\psi^2=(2\sigma_e)^2$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
@@ -1016,7 +1016,7 @@ ALPHABET: dict[str, dict] = {
         "E3": (r"$\gimel=\daleth/3$: the clock $3$", BORN),
         "E4": (r"$10$ positive roots", ALPHA),
         "holon": (r"$\gimel=\daleth/3$, $\gimel=10$; $\mu,\xi$ colour", ALPHA),
-        "waves": (r"the rolling $R=W^{\gimel}W^{\daleth/5}$: the carriers of 3 and 5 a step each, of 2 none; order $\daleth/2$",
+        "waves": (r"the rolling $R=w^{\gimel}w^{\daleth/5}$: the carriers of 3 and 5 a step each, of 2 none; order $\daleth/2$",
                   T + "modem/test_rolling_triangle.py::test_the_rolling_is_the_tick_with_its_clock_of_two_silenced")},
     r"$\daleth$ day $\rho$": {
         "holon": (r"$\daleth=\mathrm{lcm}(2,3,5)$, $\daleth=" + DAY + "$", ALPHA),

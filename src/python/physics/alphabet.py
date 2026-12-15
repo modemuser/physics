@@ -40,7 +40,7 @@ The chronon's i, the base e and the golden phi (15 Dec, run 2601): one shared ob
     i()             the chronon's own i: a chronon is a quaternion (CHRONON_UNITS 1, e_x, e_y, e_z, chronon_product
                     Hamilton's, in whole numbers); its first unit with square -1, e_x, read in the chronon's complex form
                     q = (q0 + q1 i) + (q2 + q3 i) j as q0 + q1 i (i_exact() for sympy). The day does not hold it:
-                    W^DAY = 1 puts the tick's eigenvalues among the DAY-th roots of unity, which hold -1 (DAY even) and
+                    w^DAY = 1 puts the tick's eigenvalues among the DAY-th roots of unity, which hold -1 (DAY even) and
                     not i (4 does not divide DAY); E8 holds it as its icosians, 30 roots x with x x = -1
     spiral(x)       e^(i TURN x), x a fraction of the turn: the chronon's spiral, the phase of complex time;
                     quarter_turn() = spiral(1/4) = i is Euler's link between the turn and the chronon's i

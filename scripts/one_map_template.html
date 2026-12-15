@@ -13,7 +13,6 @@ a { color: #7cc7e0; cursor: pointer; text-decoration: none; } a:hover { text-dec
 .wrap { padding: 8px 14px 40px; transition: margin-right .15s; } body.side .wrap { margin-right: 420px; }
 #top { position: sticky; top: 0; z-index: 6; background: var(--bg); border-bottom: 1px solid var(--line); padding: 4px 0 4px; }
 .row1 { display: flex; gap: 10px 16px; align-items: center; flex-wrap: wrap; }
-nav.pages { font-size: 12px; color: var(--muted); white-space: nowrap; } nav.pages b { color: var(--ink); font-weight: 600; }
 h1 { font: 600 16px 'Space Grotesk', Inter, system-ui, sans-serif; margin: 0; white-space: nowrap; }
 #big { font: 600 24px/1 'Space Grotesk', Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; min-width: 6.2em; }
 #era { color: var(--muted); font-size: 12px; white-space: nowrap; } #era b { color: var(--ink); font-weight: 600; }
@@ -94,7 +93,6 @@ aside svg { display: block; cursor: pointer; }
 <div id="top">
  <div class="row1">
   <h1>The one map</h1>
-  <nav class="pages" aria-label="Pages"><b>the map</b> · <a href="crystal.html" title="The Lean files as a crystal, with its history day by day">the Lean crystal</a></nav>
   <div id="big">…</div><div id="era"></div>
   <div class="ctl"><button id="play" title="Play (space)">Play</button><button id="prev" title="one step back (left arrow)">◂</button><button id="next" title="one step on (right arrow)">▸</button>
    <select id="speed" title="Speed of play"><option value="0.5">step ×½</option><option value="1">step ×1</option><option value="2" selected>step ×2</option><option value="4">step ×4</option><option value="8">step ×8</option><option value="16">step ×16</option><option value="day">a day a second</option></select></div>

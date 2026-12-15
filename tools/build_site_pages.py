@@ -29,10 +29,12 @@ from site_common import (  # noqa: E402
     SITE_CSS,
     SITE_SUBTITLE,
     SITE_TITLE,
+    breadcrumb,
     insert_site_nav,
     nav_prefix_for,
     nav_section_for,
     redirect_stub_html,
+    section_line,
     site_nav,
     site_version,
     theme_init_script,
@@ -853,7 +855,7 @@ def build_index(root: str, site_dir: str) -> None:
     has_hypercube = os.path.isfile(os.path.join(root, "sheets", "hypercube.html"))
 
     quick_links = [
-        "<a href='note.html'>The note</a>",
+        "<a href='note.html'>Note</a>",
         "<a href='letter.html'>Letter</a>",
         "<a href='article.html'>Article</a>",
         "<a href='book.html'>Book</a>",
@@ -863,14 +865,17 @@ def build_index(root: str, site_dir: str) -> None:
     if has_method:
         quick_links.append("<a href='method.html'>Method</a>")
         quick_links.append("<a href='method.html#code'>Code</a>")
+    if os.path.isfile(os.path.join(root, "tools", "build_feynman_page.py")):
+        quick_links.append("<a href='feynman.html'>Feynman diagrams</a>")
     if has_made:
         quick_links.append("<a href='how-it-was-made.html'>How it was made</a>")
     if has_holo:
         quick_links.append("<a href='holodeck/index.html'>Holodeck</a>")
+    quick_links.append("<a href='two_stars.html'>Two stars</a>")
     if os.path.isfile(os.path.join(root, "sheets", "cheatsheet-unskewed.pdf")):
         quick_links.append("<a href='sheets/cheatsheet-unskewed.pdf'>Unskewed cheat sheet</a>")
     if has_hypercube:
-        quick_links.append("<a href='sheets/hypercube.html'>Cube of physics</a>")
+        quick_links.append("<a href='sheets/hypercube.html'>Hypercube</a>")
     quick_links.extend([
         "<a href='sheets/index.html'>Sheets</a>",
         "<a href='status/index.html'>Status</a>",
@@ -1012,6 +1017,7 @@ def build_section_stubs(root: str, site_dir: str) -> int:
 
     parts_html = [
         "<h1>Book sections</h1>",
+        breadcrumb([("Read", "../note.html"), ("Book", "../book.html")], "Book sections"),
         f"<p>{count} immovable section addresses (<code>/s/&lt;key&gt;.html</code>), each forwarding to its place in <a href='../book.html'>the book</a>.</p>",
     ]
     for part, items in by_part.items():
@@ -1028,7 +1034,7 @@ def build_section_stubs(root: str, site_dir: str) -> int:
             )
         parts_html.append("</tbody></table>")
     with open(os.path.join(s_dir, "index.html"), "w", encoding="utf-8") as f:
-        f.write(render_shell(f"Book sections — {SITE_TITLE}", active="map", body="".join(parts_html), prefix="../"))
+        f.write(render_shell(f"Book sections — {SITE_TITLE}", active="read", body="".join(parts_html), prefix="../"))
     return count
 
 
@@ -1062,8 +1068,9 @@ def build_holodeck_placeholder(root: str, site_dir: str) -> None:
         return
     hdir = os.path.join(site_dir, "holodeck")
     os.makedirs(hdir, exist_ok=True)
-    body = """
+    body = f"""
 <h1>See: the holodeck</h1>
+{section_line("see", "holodeck", prefix="../")}
 <div class="panel">
   <p><span class="badge">Placeholder</span> The layered interactive scenes (<code>holodeck/</code>) enter the repository in the next step of the site plan.</p>
   <p>Meanwhile you can browse the papers under <a href="../note.html">Read</a>, the cheat sheets under <a href="../sheets/index.html">Sheets</a>,
@@ -1097,6 +1104,7 @@ def build_paper_index_fallback(root: str, site_dir: str) -> None:
         rows.append(f"<li><a href='../{slug}.html'><b>{label}</b> (web page)</a> · {pdf_link}</li>")
     body = (
         f"<h1>{html.escape(SITE_TITLE)}: the papers</h1>"
+        f"{breadcrumb([('Read', '../note.html')], 'PDFs')}"
         f"<p>Version <code>{html.escape(ver)}</code>. Older versions are attached to <a href='{REPO_URL}/releases'>GitHub releases</a>.</p>"
         f"<ul>{''.join(rows)}</ul>"
     )
@@ -1108,8 +1116,7 @@ def build_paper_index_fallback(root: str, site_dir: str) -> None:
 # (address in site/, fixed bar?, the page's own CSS to move its fixed parts below the bar)
 FRAMED_PAGES = (
     ("holodeck/index.html", False, ""),   # made by holodeck/build_index.py, when the holodeck is in the tree
-    ("two_stars.html", True, "#ui{top:calc(var(--sn-h) + 12px)}"),
-    ("sims/run1893/two_stars.html", True, "#ui{top:calc(var(--sn-h) + 12px)}"),
+    ("two_stars.html", True, "#ui{top:calc(var(--sn-h) + 12px)} #ui .subnav{margin:0 0 8px;font-size:12px}"),
 )
 
 
@@ -1122,10 +1129,19 @@ def frame_copied_pages(site_dir: str) -> int:
         raw = open(path, encoding="utf-8").read()
         if "class='sitenav'" in raw:
             continue
+        if rel == "two_stars.html":
+            raw = raw.replace("</h1>", "</h1>" + section_line("see", "two-stars", prefix=""), 1)
+        elif rel == "holodeck/index.html":
+            raw = raw.replace("</h1>", "</h1>\n" + section_line("see", "holodeck", prefix="../"), 1)
         raw = insert_site_nav(raw, active=nav_section_for(rel), prefix=nav_prefix_for(rel), fixed=fixed, extra_css=css)
         with open(path, "w", encoding="utf-8") as f:
             f.write(raw)
         n += 1
+    # Canonicalize sims/run1893/two_stars.html as a redirect stub to two_stars.html
+    sim_dir = os.path.join(site_dir, "sims", "run1893")
+    os.makedirs(sim_dir, exist_ok=True)
+    with open(os.path.join(sim_dir, "two_stars.html"), "w", encoding="utf-8") as f:
+        f.write(redirect_stub_html("../../two_stars.html", f"{SITE_BASE_URL}/two_stars.html", "Two stars below the limit", "Two stars"))
     return n
 
 

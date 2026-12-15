@@ -67,7 +67,6 @@ aside .rec { font-family:var(--body); } aside .rec b { font-family:var(--mono); 
 .st { font-size:11px; color:var(--muted); }
 
 /* the crystal's history (registry/crystal-history.json): the two crystallisations growing towards each other */
-nav.pages { font-size:12px; color:var(--muted); flex:none; white-space:nowrap; } nav.pages b { color:var(--ink); font-weight:600; } nav.pages a { color:var(--up); text-decoration:none; } nav.pages a:hover { text-decoration:underline; }
 #hist { position:fixed; left:0; right:0; top:var(--bar); bottom:0; background:var(--bg); z-index:15; display:none; flex-direction:column; }
 body.hist #hist { display:flex; } body.clean #hist { top:0; }
 #hhead { flex:none; padding:5px 12px 3px; border-bottom:1px solid var(--line); display:flex; flex-direction:column; gap:2px; }
@@ -97,7 +96,6 @@ body.hist #hist { display:flex; } body.clean #hist { top:0; }
 <canvas id="cv"></canvas><div id="tip"></div>
 <div id="topbar">
 <h1>the framework: the Lean crystal</h1>
-<nav class="pages" aria-label="Pages"><a href="one-map.html" title="The map of the results, through time">the map</a> · <b>the Lean crystal</b></nav>
 <button id="histbtn" title="the crystal day by day: the bottom-up and the top-down crystallisation growing towards each other (h)">history</button>
 <input type="search" id="q" placeholder="file, theorem or record id">
 <label>base: <select id="basemode"><option value="files" selected>files</option><option value="premises">premises</option></select></label>

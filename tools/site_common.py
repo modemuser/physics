@@ -1036,7 +1036,9 @@ header.sitebar.fixed { position: fixed; top: 0; left: 0; right: 0; }
 }
 .sitenav a.home[aria-current] { text-decoration: none; }
 .sitenav .sep { flex: none; color: var(--sn-line); }
-.sitenav a.repo .gh-ico { display: none; width: 14px; height: 14px; }
+.sitenav a.repo { display: inline-flex; align-items: center; gap: 4px; }
+.sitenav a.repo .gh-ico { display: inline-block; width: 14px; height: 14px; flex: none; }
+.sitenav a.repo .ext-mark { font-size: 0.9em; line-height: 1; }
 .sitenav .wbtheme {
   flex: none;
   margin: 0 0 0 auto;
@@ -1053,9 +1055,10 @@ header.sitebar.fixed { position: fixed; top: 0; left: 0; right: 0; }
 @media (max-width: 640px) {
   .sitenav { gap: 0 10px; padding: 0 12px; }
   .sitenav a.home { margin-right: 0; }
+  .sitenav a.home .home-lbl { display: none; }
   .sitenav .sep { display: none; }
   .sitenav a.repo { display: inline-flex; align-items: center; }
-  .sitenav a.repo .gh-ico { display: block; }
+  .sitenav a.repo .gh-ico { display: inline-block; }
   .sitenav a.repo .gh-lbl { display: none; }
   .sitenav .wbtheme { min-width: 0; padding: 4px 7px; }
   .sitenav .wbtheme .wbt { display: none; }
@@ -1065,14 +1068,34 @@ header.sitebar.fixed { position: fixed; top: 0; left: 0; right: 0; }
   .sitenav .wbtheme { padding: 3px 6px; }
 }
 @media print { header.sitebar { display: none; } }
-.subnav {
+.subnav, .breadcrumb {
   font: 13px/1.5 var(--font-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif);
   color: var(--sn-muted);
   margin: 0.3rem 0 1.2rem;
 }
-.subnav a, .subnav a:visited { color: var(--sn-link); text-decoration: none; }
-.subnav a:hover { text-decoration: underline; }
+.subnav a, .subnav a:visited, .breadcrumb a, .breadcrumb a:visited { color: var(--sn-link); text-decoration: none; }
+.subnav a:hover, .breadcrumb a:hover { text-decoration: underline; }
 .subnav a[aria-current] { color: var(--sn-fg); font-weight: 600; }
+.breadcrumb span { color: var(--sn-fg); font-weight: 600; }
+.title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.45rem 1.2rem;
+  flex-wrap: wrap;
+}
+.title-row h1 { margin-bottom: 0.15rem; }
+.page-action {
+  margin-left: auto;
+  font: 13px/1.4 var(--font-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif);
+  color: var(--sn-link);
+  white-space: nowrap;
+}
+a[href^="http"]:not([href^="https://physics.misera.org"]):not([href^="https://modemuser.github.io/physics"]):not(.external)::after {
+  content: "\\00a0\\2197";
+  font-size: 0.78em;
+  opacity: 0.75;
+}
 """ % {"h": SITE_NAV_HEIGHT_PX}
 
 
@@ -1124,27 +1147,19 @@ SITE_SECTIONS = (
     ("claims", "Claims", "claims/index.html", ()),
 )
 
-# The menu's items, in order: (key, label, address from the site's root). The check (tools/check_site_nav.py) reads
-# this list; a page that shows another list, or another order, fails it.
-SITE_NAV_ITEMS = (
-    ("home", "physics", "index.html"),
-    ("read", "Read", "note.html"),
-    ("see", "See", "holodeck/index.html"),
-    ("sheets", "Sheets", "sheets/index.html"),
-    ("status", "Status", "status/index.html"),
-    ("map", "Map", "one-map.html"),
-    ("claims", "Claims", "claims/index.html"),
-)
+# The menu's items, in order: (key, label, address from the site's root). Derived from SITE_HOME and SITE_SECTIONS.
+SITE_NAV_ITEMS = (SITE_HOME,) + tuple((k, lab, href) for k, lab, href, _pages in SITE_SECTIONS)
 SITE_NAV_EXTERNAL = (("repo", "GitHub", REPO_URL),)
 
 # Which menu item a page belongs to, by its address in site/ (first match wins).
 _SECTION_RULES = (
-    ("claims/", "claims"), ("sheets/", "sheets"), ("status/", "status"), ("holodeck/", "see"), ("sims/", "see"),
-    ("paper/", "read"), ("s/", "map"),
+    ("claims/", "claims"), ("sheets/nist.html", "status"), ("sheets/", "sheets"), ("status/", "status"),
+    ("holodeck/", "see"), ("sims/", "see"),
+    ("paper/", "read"), ("s/", "read"),
     ("index.html", "home"),
     ("note.html", "read"), ("letter.html", "read"), ("article.html", "read"), ("article-illustrated.html", "read"),
-    ("book.html", "read"), ("questions.html", "read"), ("method.html", "read"), ("how-it-was-made.html", "read"),
-    ("feynman.html", "read"),
+    ("book.html", "read"), ("questions.html", "read"),
+    ("method.html", "method"), ("how-it-was-made.html", "method"), ("feynman.html", "method"),
     ("two_stars.html", "see"),
     ("one-map.html", "map"), ("crystal.html", "map"), ("crystal-old.html", "map"),
 )
@@ -1252,13 +1267,18 @@ def site_nav(active: str = "", prefix: str = "") -> str:
     for key, label, href in SITE_NAV_ITEMS:
         cls = " class='home'" if key == "home" else ""
         cur = " aria-current='page'" if key == active else ""
-        text = f"&#8962; {html.escape(label)}" if key == "home" else html.escape(label)
-        parts.append(f"<a{cls} href='{html.escape(prefix + href)}'{cur}>{text}</a>")
+        if key == "home":
+            text = f"&#8962;<span class='home-lbl'> {html.escape(label)}</span>"
+        else:
+            text = html.escape(label)
+        aria = " aria-label='Home'" if key == "home" else ""
+        parts.append(f"<a{cls} href='{html.escape(prefix + href)}'{cur}{aria}>{text}</a>")
     for _key, label, href in SITE_NAV_EXTERNAL:
         parts.append(
-            f"<span class='sep'>·</span><a class='repo' href='{html.escape(href)}' "
-            f"aria-label='{html.escape(label)}' title='{html.escape(label)}'>"
-            f"{GH_ICON_SVG}<span class='gh-lbl'>{html.escape(label)}</span></a>"
+            f"<span class='sep'>·</span><a class='repo external' rel='noopener' href='{html.escape(href)}' "
+            f"aria-label='{html.escape(label)} (external)' title='{html.escape(label)} (external)'>"
+            f"{GH_ICON_SVG}<span class='gh-lbl'>{html.escape(label)}</span>"
+            f"<span class='ext-mark' aria-hidden='true'> &#8599;</span></a>"
         )
     parts.append(
         "<button class='wbtheme' id='wbtheme' type='button' "

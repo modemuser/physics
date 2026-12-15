@@ -46,7 +46,8 @@ def check_sheets(site_dir: str) -> None:
     assert "the machine, the views, the rotation" in sheets_idx.lower()
     assert "textbook-facing" in sheets_idx
     if os.path.isfile(os.path.join(ROOT, "sheets", "cheatsheet-unskewed.pdf")):
-        assert sheets_idx.index("cheatsheet-unskewed.pdf") < sheets_idx.index("cheatsheet.html")
+        doors_html = sheets_idx.split('<section class="doors">', 1)[1]
+        assert doors_html.index("cheatsheet-unskewed.pdf") < doors_html.index("cheatsheet.html")
     if os.path.isfile(os.path.join(ROOT, "sheets", "pdg.json")):
         assert os.path.isfile(os.path.join(site_dir, "sheets", "pdg.json"))
         assert json.load(open(os.path.join(site_dir, "sheets", "pdg.json"), encoding="utf-8")) == json.load(
@@ -56,7 +57,8 @@ def check_sheets(site_dir: str) -> None:
     nist_html_path = os.path.join(site_dir, "sheets", "nist.html")
     if os.path.isfile(nist_html_path):
         nist_sheet = open(nist_html_path, encoding="utf-8").read()
-        assert 'href="pdg.html"' in nist_sheet
+        assert "href='../status/pdg.html'" in nist_sheet
+        assert "aria-current='page'>Periodic sheet</a>" in nist_sheet
         assert SITE_TITLE in nist_sheet.split("</title>", 1)[0]
         assert "<nav class='sitenav'" in nist_sheet and "href='../index.html'" in nist_sheet
     if os.path.isfile(os.path.join(ROOT, "sheets", "hypercube.html")):
@@ -385,7 +387,7 @@ def check_method(site_dir: str) -> None:
     note_txt = open(os.path.join(site_dir, "note.html"), encoding="utf-8").read()
     idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
     assert "href='method.html'" in note_txt
-    assert "<a href='method.html'>Method</a> · <a href='method.html#code'>Code</a>" in note_txt
+    assert "<a href='method.html' aria-current='page'>Method</a> · <a href='method.html#code'>Code</a>" in txt
     assert "href='method.html#code'" in txt
     assert "<section id=\"code\"" in txt
     method_sec = idx_txt.split('id="method"', 1)[1].split("</section>", 1)[0]

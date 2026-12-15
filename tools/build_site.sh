@@ -77,7 +77,6 @@ if [ -d holodeck ]; then   # the holodeck, when it is in the tree (private until
     cp -R "$d" "$SITE/holodeck/scenes/$name"
   done
 fi
-cp -f sims/run1893/two_stars.html "$SITE/sims/run1893/two_stars.html"
 cp -f sims/run1893/two_stars.html "$SITE/two_stars.html"
 
 # The PDFs, if built: tectonic's paper/<level>.pdf (the pages link these), and the download names and their

@@ -27,6 +27,7 @@ from site_common import (  # noqa: E402
     SITE_BASE_URL,
     SITE_TITLE,
     insert_site_nav,
+    section_line,
     site_nav,
     site_version,
     theme_init_script,
@@ -155,10 +156,10 @@ def render_layer_table_html(rows: dict, groups: tuple = (), ties: bool = False) 
 
 def build_cheatsheet_html() -> str:
     parts = [
-        "<h1>Holon theory: the A3 cheat sheets</h1>",
-        "<p>Four tables generated directly from <code>physics.cheatsheet</code>. "
-        "<a href='cheatsheet.pdf'>Download printable PDF</a> · <a href='cheatsheet-big.html'>Big sheet (E0–E16)</a> · "
-        "<a href='index.html'>All sheets</a></p>",
+        "<div class='title-row'><h1>Holon theory: the A3 cheat sheets</h1>"
+        "<a class='page-action' href='cheatsheet.pdf'>PDF of this page</a></div>",
+        section_line("sheets", "cheatsheet", prefix="../"),
+        "<p>Four tables generated directly from <code>physics.cheatsheet</code>.</p>",
         "<h2>1. The E series (E0–E16)</h2>",
         render_series_html(),
         "<h2>2. Concepts by layer</h2>",
@@ -215,11 +216,11 @@ def build_big_html() -> str:
             rows_html.append(f"<tr><th class='rowhead'>{cell_to_html(label)}</th>{''.join(tds)}</tr>")
 
     body = (
-        "<h1>The big sheet: E<sub>0</sub> to E<sub>16</sub> and standard physics</h1>"
-        "<p>Black: the mathematics. Blue: the constants (bold where one is born or storeys meet). "
-        "Grey: open. — cannot be. <sup>†</sup> put in. "
-        "<a href='cheatsheet-big.pdf'>Download printable PDF</a> · "
-        "<a href='cheatsheet.html'>A3 sheets</a> · <a href='index.html'>All sheets</a></p>"
+        "<div class='title-row'><h1>The big sheet: E<sub>0</sub> to E<sub>16</sub> and standard physics</h1>"
+        "<a class='page-action' href='cheatsheet-big.pdf'>PDF of this page</a></div>"
+        + section_line("sheets", "cheatsheet-big", prefix="../")
+        + "<p>Black: the mathematics. Blue: the constants (bold where one is born or storeys meet). "
+        "Grey: open. — cannot be. <sup>†</sup> put in.</p>"
         f"<div class='sheet-scroll'><table class='sheet'>{''.join(rows_html)}</table></div>"
     )
     return render_page(f"The big sheet (E0–E16) — {SITE_TITLE}", body)
@@ -281,12 +282,13 @@ def build_pdg_placeholder_html(has_pdg_json: bool = False) -> str:
     body = (
         "<header class='hero'>"
         "<h1>PDG particles sheet</h1>"
-        "<p class='lead'>Summary table slot for Particle Data Group comparisons, linked from the <a href='nist.html'>NIST elements sheet</a>.</p>"
+        f"{section_line('sheets', 'pdg-sheet', prefix='../')}"
+        "<p class='lead'>Summary table slot for Particle Data Group comparisons, linked from the <a href='nist.html'>Periodic sheet</a>.</p>"
         "</header>"
         "<section class='panel'>"
         "<p>Live PDG comparisons and coverage live on the <a href='../status/pdg.html'>PDG status page</a>"
-        f"{data_note}. Also see the <a href='nist.html'>NIST elements sheet</a>, "
-        "the <a href='cheatsheet.html'>A3 cheat sheets</a>, and <a href='index.html'>All sheets</a>.</p>"
+        f"{data_note}. Also see the <a href='nist.html'>Periodic sheet</a>, "
+        "the <a href='cheatsheet.html'>A3 sheets</a>, and <a href='index.html'>Overview</a>.</p>"
         "</section>"
     )
     return render_page(f"PDG sheet — {SITE_TITLE}", body, mathjax=False)
@@ -316,11 +318,12 @@ def publish_hypercube_html(raw: str) -> str:
             raw,
             count=1,
         )
+    raw = raw.replace("</h1>", "</h1>\n" + section_line("sheets", "hypercube", prefix="../"), 1)
     return insert_site_nav(_follow_site_theme(raw), active="sheets", prefix="../")
 
 
 # The NIST sheet is a light page (its colours are fixed in its SVG): it sits on the site's background as a light card,
-# under the site's menu; its own line of links is moved under its title.
+# under the site's menu; it belongs to Status and shows Status's section line under its title.
 NIST_FRAME_CSS = (
     "body{margin:0;padding:0 19.2px;background:var(--sn-bg);font:15px/1.5 system-ui,sans-serif}"
     ".nistwrap{margin:24px auto;max-width:1120px;padding:16px;color:#1b1b1b;background:#fbfbf8;border-radius:10px}"
@@ -328,7 +331,7 @@ NIST_FRAME_CSS = (
 
 
 def publish_nist_html(raw: str) -> str:
-    """sheets/nist.html with the site's title and menu put in; the page's own content is not touched."""
+    """sheets/nist.html with the site's title, menu, and Status section line put in."""
     if SITE_TITLE not in raw:
         raw = re.sub(
             r"<title>(.*?)</title>",
@@ -338,17 +341,16 @@ def publish_nist_html(raw: str) -> str:
         )
     # its own body rule becomes the card's
     raw = re.sub(r"(?m)^body\{", ".nistwrap{", raw, count=1)
-    # its line of links above the title goes under the title, as the page's sub-links
-    m = re.search(r"<p style=\"font-size:13px\">(.*?)</p>\s*(<h1>.*?</h1>)", raw, re.S)
-    if m:
-        raw = raw[:m.start()] + m.group(2) + "\n<p class='subnav'>" + m.group(1) + "</p>" + raw[m.end():]
+    # remove its old custom link line and place Status's section line under the title
+    raw = re.sub(r"<p style=\"font-size:13px\">.*?</p>\s*", "", raw, count=1, flags=re.S)
+    raw = raw.replace("</h1>", "</h1>\n" + section_line("status", "nist-sheet", prefix="../"), 1)
     if not re.search(r"<body[^>]*>", raw):
         k = raw.index("</style>") + len("</style>")
         raw = raw[:k] + "\n<body>\n<div class='nistwrap'>" + raw[k:] + "\n</div>\n</body>\n"
     else:
         raw = re.sub(r"<body[^>]*>", lambda mm: mm.group(0) + "\n<div class='nistwrap'>", raw, count=1)
         raw = raw.replace("</body>", "</div>\n</body>", 1)
-    return insert_site_nav(raw, active="sheets", prefix="../", extra_css=NIST_FRAME_CSS)
+    return insert_site_nav(raw, active="status", prefix="../", extra_css=NIST_FRAME_CSS)
 
 
 def build_index(stats: dict, pdfs: dict[str, bool], has_nist: bool, has_pdg: bool, ver: str,
@@ -397,6 +399,7 @@ def build_index(stats: dict, pdfs: dict[str, bool], has_nist: bool, has_pdg: boo
     body = f"""
 <header class="hero">
   <h1>Sheets</h1>
+  {section_line("sheets", "sheets-index", prefix="../")}
   <p class="lead">The unskewed cheat sheet drawn from the machine out, beside the textbook-facing tables from <code>physics.cheatsheet</code>.</p>
   <p class="meta-line">Version <code>{html.escape(ver)}</code> · <a href="{SITE_BASE_URL}/sheets/"><code>{SITE_BASE_URL}/sheets/</code></a> · Data: {' · '.join(data_links)}</p>
 </header>

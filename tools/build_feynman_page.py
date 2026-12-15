@@ -28,7 +28,7 @@ sys.path.insert(0, os.path.join(ROOT, "src", "python"))
 import numpy as np  # noqa: E402
 
 from build_site_pages import render_shell  # noqa: E402
-from site_common import REPO_URL, nav_section_for  # noqa: E402
+from site_common import REPO_URL, nav_section_for, section_line  # noqa: E402
 
 from physics import particles as P  # noqa: E402
 from physics.e8 import INDEX, ROOTS, Root, inner  # noqa: E402
@@ -344,6 +344,7 @@ def build(site_dir: str) -> str:
 {CSS}
 <header class="hero">
   <h1>Feynman diagrams from the code</h1>
+  {section_line('method', 'feynman', prefix='')}
   <p class="lead">A line is a root of E8 that ticks. A corner is where it meets a standing root. A diagram is a path
   through the 240 roots, and the sum over all of them is one power of a 240 &times; 240 integer matrix.</p>
   <p class="meta-line">Every picture below is drawn from a history the generator walks through the package

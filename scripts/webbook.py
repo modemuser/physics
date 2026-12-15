@@ -133,31 +133,25 @@ CSL = """<?xml version="1.0" encoding="utf-8"?>
 
 REPO_URL = 'https://github.com/modemuser/physics'   # home: the repository, where the README is the front door
 
-def nav(page):
-    """The site's one menu (tools/site_common.site_nav, Read marked) and the papers' own sub-links, one secondary
-    line under the page's title: the four levels, the questions, how it was made, and this page's PDF."""
-    items = [('Note', 'note.html', 'paper/note.pdf', 'note'), ('Letter', 'letter.html', 'paper/letter.pdf', 'letter'),
-             ('Article', 'article.html', 'paper/article.pdf', 'article'), ('Book', 'book.html', 'paper/book.pdf', 'book')]
-    if os.path.exists(root + '/paper/questions.tex'): items.append(('Questions', 'questions.html', 'paper/questions.pdf', 'questions'))
-    if os.path.exists(root + '/METHOD.md'):
-        items.append(('Method', 'method.html', None, 'method'))
-        items.append(('Code', 'method.html#code', None, 'code'))
-    if os.path.exists(root + '/HOW-IT-WAS-MADE.md'): items.append(('How it was made', 'how-it-was-made.html', None, 'made'))
-    if HOLO: items.append(('The illustrated article', 'article-illustrated.html', None, 'article-illustrated'))
-    # with a version (CI writes paper/version.tex) the PDFs carry their download names (10 Dec):
-    # paper/Exceptional-Universe-<Level>-<version>.pdf; without one, the local build's paper/<level>.pdf
+def nav(page, out_name):
+    """The site's one menu (tools/site_common.site_nav) and the section line from SITE_SECTIONS, plus any page-specific PDF action."""
+    sec = site_common.nav_section_for(out_name)
     vf = os.path.join(root, 'paper', 'version.tex')
     ver = re.search(r'\\paperversion\}\{([^}]*)\}', open(vf).read()).group(1) if os.path.exists(vf) else None
-    links, current, pdf_here = [], '', None
-    for name, href, pdf, key in items:
-        links.append((name, href))
-        if key == page or (page == 'article-illustrated' and key == 'article'):
-            current = name if key == page else current
-            if pdf:
-                stem = pdf[len('paper/'):-len('.pdf')]
-                pdf_here = f'paper/Exceptional-Universe-{stem[:1].upper()}{stem[1:]}-{ver}.pdf' if ver else pdf
-    if pdf_here: links.append(('PDF of this page', pdf_here))
-    return site_common.site_nav(active='read', prefix=''), site_common.subnav(links, current=current)
+    pdf_action = ''
+    if page in ('note', 'letter', 'article', 'book', 'questions'):
+        label = page[:1].upper() + page[1:]
+        plain_pdf = f'paper/{page}.pdf'
+        named_pdf = f'paper/Exceptional-Universe-{label}-{ver}.pdf' if ver else None
+        if named_pdf and os.path.exists(os.path.join(root, named_pdf)):
+            href = named_pdf
+        elif os.path.exists(os.path.join(root, plain_pdf)):
+            href = plain_pdf
+        else:
+            href = f'{REPO_URL}/releases/latest/download/Exceptional-Universe-{label}.pdf'
+        pdf_action = f"<a class='page-action' href='{html.escape(href)}'>PDF of this page</a>"
+    cur_key = 'article' if page == 'article-illustrated' else page
+    return site_common.site_nav(active=sec, prefix=''), site_common.section_line(sec, current_key=cur_key, prefix=''), pdf_action
 
 def balanced(s, i):
     """s[i] == '{'; return index after the matching '}'."""
@@ -219,16 +213,42 @@ def pre(tex):
             out += '\\href{#wbblank-' + a + '}{' + (b if b.strip() != '\\relax' else '') + '}'; i = e2
     return out
 
+def _prep_markdown(raw_md: str) -> tuple[str, str]:
+    """Extract leading '# Title' and promote '##' -> '#', '###' -> '##' outside fenced code blocks."""
+    lines = raw_md.splitlines(keepends=True)
+    md_title = ''
+    out = []
+    in_fence = False
+    for idx, ln in enumerate(lines):
+        if idx == 0 and ln.startswith('# '):
+            md_title = ln[2:].strip()
+            continue
+        if ln.lstrip().startswith('```'):
+            in_fence = not in_fence
+            out.append(ln)
+            continue
+        if not in_fence and ln.startswith('##'):
+            ln = ln[1:]
+        out.append(ln)
+    return md_title, ''.join(out)
+
+
 def build(tex_name, out_name, page, title):
     md = tex_name.endswith('.md')   # a Markdown page at the repository's root (HOW-IT-WAS-MADE.md), else a paper in paper/
     src = f'{root}/{tex_name}' if md else f'{root}/paper/{tex_name}'
-    tex = open(src).read() if md else pre(open(src).read())
+    raw_src = open(src).read()
+    md_title = ''
+    if md:
+        md_title, tex = _prep_markdown(raw_src)
+    else:
+        tex = pre(raw_src)
     d = tempfile.mkdtemp()
     inp = d + ('/in.md' if md else '/in.tex')
     open(inp, 'w').write(tex)
     live = {k: v for k, v in json.load(open(root + '/scripts/webbook_live.json')).items() if os.path.exists(root + '/' + v)}   # a live figure only where its page is here
     meta = {'wblive': live}; json.dump(meta, open(d + '/meta.json', 'w'))
-    menu, sublinks = nav(page)
+    menu, sublinks, pdf_action = nav(page, out_name)
+    h1_id = ' id="method"' if page == 'method' else (' id="how-this-was-made"' if page == 'made' else '')
     tpl = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
@@ -242,7 +262,7 @@ $for(header-includes)$$header-includes$$endfor$
 <div class="wbpage$if(wbtoc)$ hastoc$endif$">
 $if(wbtoc)$<details class="wbtoc" id="wbtoc"><summary>Contents</summary>$wbtoc$</details>$endif$
 <article class="wb">
-$if(title)$<h1 class="title">$title$</h1>$endif$
+$if(title)$<div class="title-row"><h1 class="title"{h1_id}>$title$</h1>{pdf_action}</div>$endif$
 {sublinks}
 $if(author)$<p class="author">$for(author)$$author$$endfor$</p>$endif$
 $body$
@@ -269,6 +289,8 @@ $body$
            '--lua-filter', root + '/scripts/webbook.lua',
            '--citeproc', '--bibliography', root + '/paper/refs.bib', '--csl', d + '/numeric.csl',
            '-M', 'reference-section-title=References', '-M', 'link-citations=true', '--wrap=none', '-o', f'{SITE}/{out_name}', inp]
+    if md and md_title:
+        cmd.extend(['-M', f'title={md_title}'])
     r = subprocess.run(cmd, capture_output=True, text=True, cwd=root)
     if r.stderr.strip(): print(r.stderr.strip(), file=sys.stderr)
     if r.returncode: sys.exit(r.returncode)
@@ -276,7 +298,11 @@ $body$
     # the contact address: plain in the PDFs, put together in the browser here so that harvesters do not read it in the source
     t = t.replace('WBMAILTOKEN', f'<a class="wbmail" href="#" data-m="{CONTACT[::-1]}">e-mail</a>'
                   '<script>document.querySelectorAll("a.wbmail").forEach(function (a) { var m = a.dataset.m.split("").reverse().join(""); a.href = "mai" + "lto:" + m; a.textContent = m; });</script>')
-    t = re.sub(r'<h1 class="title">(.*?)<br />\s*(.*?)</h1>', r'<h1 class="title">\1</h1>\n<p class="subtitle">\2</p>', t, count=1, flags=re.S)
+    t = re.sub(
+        r'<div class="title-row"><h1 class="title"([^>]*)>(.*?)<br />\s*(.*?)</h1>(.*?)</div>',
+        r'<div class="title-row"><h1 class="title"\1>\2</h1>\4</div>\n<p class="subtitle">\3</p>',
+        t, count=1, flags=re.S,
+    )
     t = re.sub(r'(src=")(?:\./)?figures/([^"]+?)\.pdf"', lambda m: f'{m.group(1)}paper/figures/{m.group(2)}.svg"', t)
     if page == 'book':
         t = apply_chapter_keys(t)
@@ -362,8 +388,8 @@ def _replace_outside_links(html_text: str, repls: tuple[tuple[str, str], ...]) -
 
 def link_method_checks(html_text: str) -> str:
     """Wrap the code section in <section id='code'> and link checks and code paths to their GitHub sources."""
-    code_hdr = '<h3 class="sub" id="the-code-a-generator-with-the-world-as-its-test-suite">'
-    next_hdr = '<h3 class="sub" id="four-lengths-of-text">'
+    code_hdr = '<h2 class="section" id="the-code-a-generator-with-the-world-as-its-test-suite">'
+    next_hdr = '<h2 class="section" id="four-lengths-of-text">'
     c_start = html_text.find(code_hdr)
     if c_start >= 0:
         c_end = html_text.find(next_hdr, c_start)
@@ -577,6 +603,11 @@ def illustrate(src='article.html', out='article-illustrated.html', strict=True):
             + 'as you read. Passages with no figure leave the stage empty. The same text as <a href="article.html">the article</a>.</p>')
     t = t.replace('<article class="wb">', '<article class="wb">' + hint, 1)
     t = t.replace('</article></div>', '</article>\n<aside class="istage off" id="istage" aria-label="figure for the passage being read"><div class="icap" id="icap"></div><div id="ibox"></div></aside></div>', 1)
+    t = t.replace(
+        site_common.section_line('read', current_key='article', prefix=''),
+        site_common.breadcrumb([('Read', 'note.html'), ('Article', 'article.html')], 'Illustrated article'),
+        1,
+    )
     t = t.replace('Generated by scripts/webbook.py from paper/article.tex;', 'Generated by scripts/webbook.py from paper/article.tex and holodeck/article_beats.json;', 1)
     t = t.replace('</style>', ICSS + '</style>', 1)
     js = {bid: {'n': bid, 's': b.get('scene') if b['status'] in ('EXISTS', 'ADAPT') else None} for bid, b in beats.items()}

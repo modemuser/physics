@@ -611,8 +611,13 @@ class Pages:
 
     @staticmethod
     def with_subnav(body, here):
-        """The claims' own sub-link (all claims) as one secondary line under the page's title."""
-        line = _SC.subnav([("All claims", "index.html")], current="All claims" if here == "all claims" else "")
+        """Item pages show the breadcrumb 'Claims > <ID>'; claims/index.html has no second line."""
+        if here == "all claims":
+            return body
+        label = html.unescape(here)
+        line = _SC.breadcrumb([("Claims", "index.html")], label) if _SC is not None else (
+            f"<p class='breadcrumb' aria-label='Breadcrumb'><a href='index.html'>Claims</a> &#8250; <span>{html.escape(label)}</span></p>"
+        )
         k = body.find("</h1>")
         return body[:k + 5] + line + body[k + 5:] if k >= 0 else line + body
 

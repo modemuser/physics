@@ -249,14 +249,15 @@ prem = [dict(name=t, kind=KIND.get(t, 'put in'), label=PLABEL.get(t, ''), text=N
 libdepth = {lib: max([D[i] for i in range(N) if nodes[i]['lib'] == lib] or [0]) for lib in LIBS}
 data = dict(nodes=nodes, folders=folders, date=today, chain=chain, maxdepth=max(D) if D else 0, libdepth=libdepth, prem=prem)
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools')); import site_common
 tpl = open('scripts/crystal_template.html', encoding='utf-8').read()
 OUT = os.path.join('site', 'crystal.html' if WHICH == 'new' else 'crystal-old.html')   # the pages, as GitHub Pages serves them
 os.makedirs('site', exist_ok=True)
 TITLE = 'Physics: the Lean crystal' if WHICH == 'new' else 'Physics: the top-down Lean crystal'
-OTHER = ('crystal-old.html', 'the top-down crystal') if WHICH == 'new' else ('crystal.html', 'the full crystal')
+CUR_KEY = 'crystal' if WHICH == 'new' else 'crystal-old'
 tpl = (
     tpl.replace('<title>the framework: the Lean crystal</title>', '<title>' + TITLE + '</title>')
-       .replace('<h1>the framework: the Lean crystal</h1>', '<h1>' + TITLE + '</h1> <a href="' + OTHER[0] + '" style="font-size:12px">' + OTHER[1] + '</a>')
+       .replace('<h1>the framework: the Lean crystal</h1>', '<h1>' + TITLE + '</h1>\n' + site_common.section_line('map', CUR_KEY, prefix=''))
 )
 # The crystal's history (since 10 Dec 2026): registry/crystal-history.json, frozen from the private archive's git by
 # tools/migrate/freeze_crystal_history.py: the files and imports of each day, the bottom-up and the top-down
@@ -267,12 +268,10 @@ hist = 'null'
 if WHICH == 'new' and os.path.isfile(HIST_P):
     hist = open(HIST_P, encoding='utf-8').read().strip().replace('</', '<\\/')
 page = tpl.replace('/*HIST*/', hist)
-if WHICH != 'new':
-    page = page.replace('<b>the Lean crystal</b>', '<a href="crystal.html">the Lean crystal</a>')
 # the site's one menu, fixed on top (tools/site_common.py); the crystal's own bar and panels sit below it
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools')); import site_common
 CRYSTAL_BELOW_MENU = (
     '#topbar{top:var(--sn-h)} #showbar{top:calc(var(--sn-h) + 8px)}'
+    ' #topbar .subnav{margin:0;font-size:12px;flex:none;white-space:nowrap}'
     ' .fp{top:calc(var(--sn-h) + var(--bar) + 6px);max-height:calc(100dvh - var(--sn-h) - var(--bar) - 20px)}'
     ' aside{top:calc(var(--sn-h) + var(--bar) + 6px)} body.clean aside{top:calc(var(--sn-h) + 10px)}'
     ' #hist{top:calc(var(--sn-h) + var(--bar))} body.clean #hist{top:var(--sn-h)}'

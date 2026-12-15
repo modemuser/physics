@@ -62,13 +62,14 @@ def check_sheets(site_dir: str) -> None:
         assert SITE_TITLE in nist_sheet.split("</title>", 1)[0]
         assert "<nav class='sitenav'" in nist_sheet and "href='../index.html'" in nist_sheet
     if os.path.isfile(os.path.join(ROOT, "sheets", "hypercube.html")):
-        # the hypercube page: published with the site's title and nav, linked from the sheets index and the front page
+        # the hypercube page: published with the site's title and nav, linked from the sheets index and Sheets section line
         assert data["has_hypercube"] is True
         hc = open(os.path.join(site_dir, "sheets", "hypercube.html"), encoding="utf-8").read()
         assert SITE_TITLE in hc.split("</title>", 1)[0]
         assert "<nav class='sitenav'" in hc and "href='../index.html'" in hc
         assert "href='hypercube.html'" in open(os.path.join(site_dir, "sheets", "index.html"), encoding="utf-8").read()
-        assert "href='sheets/hypercube.html'" in open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
+        assert "href='../sheets/hypercube.html' aria-current='page'>Hypercube</a>" in hc
+        assert 'class="quick-links"' not in open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
 
 
 def check_iaea(site_dir: str) -> None:
@@ -370,7 +371,9 @@ def check_claims_theme(site_dir: str) -> None:
 def check_nav(site_dir: str) -> None:
     """Every page carries the one site menu: same items, same order, its section marked, every link resolving
     (tools/check_site_nav.py)."""
-    from check_site_nav import check_site_nav
+    import tempfile
+    from build_site_pages import render_shell
+    from check_site_nav import check_page, check_site_nav
     n, probs = check_site_nav(site_dir)
     assert n > 0, "no pages in site/"
     assert not probs, f"{len(probs)} menu problem(s), e.g. " + "; ".join(probs[:5])
@@ -384,6 +387,39 @@ def check_nav(site_dir: str) -> None:
         assert token in site_css, token
     idx = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
     assert "class='gh-ico'" in idx and "class='gh-lbl'" in idx
+    assert 'class="quick-links"' not in idx
+
+    # Rule 1 repeated-nav checks: 5+ top-bar/section-line links in <p> or <ul> fail; single body links pass
+    with tempfile.TemporaryDirectory() as td:
+        for rel in ("index.html", "note.html", "letter.html", "article.html", "book.html", "questions.html",
+                    "method.html", "feynman.html", "how-it-was-made.html", "two_stars.html", "one-map.html",
+                    "crystal.html", "crystal-old.html", "holodeck/index.html", "sheets/index.html",
+                    "sheets/cheatsheet.html", "sheets/cheatsheet-big.html", "sheets/hypercube.html",
+                    "sheets/pdg.html", "sheets/nist.html", "status/index.html", "status/pdg.html",
+                    "status/nist.html", "status/iaea.html", "claims/index.html"):
+            p = os.path.join(td, rel)
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            open(p, "w", encoding="utf-8").write("<html></html>")
+        open(os.path.join(td, "site.css"), "w", encoding="utf-8").write(site_css)
+        cache: dict[str, str] = {}
+        bad_p = render_shell("Test", active="home", body=(
+            "<p><a href='note.html'>Note</a> · <a href='letter.html'>Letter</a> · "
+            "<a href='article.html'>Article</a> · <a href='book.html'>Book</a> · <a href='one-map.html'>Map</a></p>"
+        ))
+        assert any("Rule 1" in pr for pr in check_page(td, "index.html", bad_p, cache)), "expected <p> repeated nav to fail"
+        bad_ul = render_shell("Test", active="home", body=(
+            "<ul><li><a href='note.html'>Note</a></li><li><a href='letter.html'>Letter</a></li>"
+            "<li><a href='article.html'>Article</a></li><li><a href='book.html'>Book</a></li>"
+            "<li><a href='one-map.html'>Map</a></li></ul>"
+        ))
+        assert any("Rule 1" in pr for pr in check_page(td, "index.html", bad_ul, cache)), "expected <ul> repeated nav to fail"
+        good_body = render_shell("Test", active="home", body=(
+            "<p>Read <a href='note.html'>the note</a> or <a href='method.html'>the method</a> in full.</p>"
+        ))
+        assert check_page(td, "index.html", good_body, cache) == []
+        from site_common import ANALYTICS_HEAD
+        assert any("analytics beacon" in pr for pr in check_page(td, "index.html", good_body.replace(ANALYTICS_HEAD, ""), cache))
+        assert any("analytics beacon" in pr for pr in check_page(td, "index.html", good_body.replace(ANALYTICS_HEAD, ANALYTICS_HEAD + ANALYTICS_HEAD), cache))
 
 
 def check_method(site_dir: str) -> None:
@@ -415,6 +451,31 @@ def check_method(site_dir: str) -> None:
             assert os.path.isdir(target), f"method.html broken GitHub tree link: {rel}"
 
 
+def check_cited(site_dir: str) -> None:
+    """Every externally cited address in CITED_ADDRESSES must exist and keep its anchor."""
+    import tempfile
+    from check_site_nav import check_cited_addresses
+    from site_common import CITED_ADDRESSES
+
+    addrs = {addr: note for addr, note in CITED_ADDRESSES}
+    for req in ("book.html#bell", "claims/CRY-2094.html"):
+        assert req in addrs and addrs[req].strip(), f"missing or unnoted cited address: {req}"
+    assert check_cited_addresses(site_dir) == []
+
+    with tempfile.TemporaryDirectory() as td:
+        os.makedirs(os.path.join(td, "claims"), exist_ok=True)
+        open(os.path.join(td, "book.html"), "w", encoding="utf-8").write("<html><body><h3 id='bell'>Bell</h3></body></html>")
+        open(os.path.join(td, "claims", "CRY-2094.html"), "w", encoding="utf-8").write("<html><body>CRY-2094</body></html>")
+        assert check_cited_addresses(td) == []
+
+        os.remove(os.path.join(td, "claims", "CRY-2094.html"))
+        assert any("claims/CRY-2094.html" in p for p in check_cited_addresses(td))
+
+        open(os.path.join(td, "claims", "CRY-2094.html"), "w", encoding="utf-8").write("<html><body>CRY-2094</body></html>")
+        open(os.path.join(td, "book.html"), "w", encoding="utf-8").write("<html><body><h3>Bell</h3></body></html>")
+        assert any("book.html#bell" in p for p in check_cited_addresses(td))
+
+
 def main() -> int:
     site_dir = os.path.join(ROOT, "site")
     check_sheets(site_dir)
@@ -427,6 +488,7 @@ def main() -> int:
     check_homepage_cards(site_dir)
     check_claims_theme(site_dir)
     check_nav(site_dir)
+    check_cited(site_dir)
     print("test_site_data: all site JSON data matches physics package and registry.")
     return 0
 

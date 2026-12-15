@@ -1,7 +1,61 @@
-% STUB (15 Dec, the book's structure): prints nothing until written. Owner: the writer of part 1b.
-% Replace these comment lines with one \section{...}\label{...} and its text (a part opening: plain paragraphs, no \section).
-% What goes here: Section 'Kinematics above E12, and why three directions': Minkowski kinematics on k = n - 8 null
-% links in d = n - 9 directions; the Coxeter boost fixes the shares; only d = 3 holds the standard constants; sphere
-% areas and Green functions in d directions. Records: computed CRY-NEW-403, CRY-NEW-404, CRY-NEW-405. Tests:
-% spacetime.test_higher::test_link_kinematics_and_light_speed_in_d_space_directions,
-% spacetime.test_higher::test_d_equals_3_uniqueness_cannot_be_above_e9.
+% Kinematics above E12, and why three directions (written 15 Dec from CRY-NEW-403, CRY-NEW-404, CRY-NEW-405).
+% Tests (all pass): physics.tests.spacetime.test_higher::test_link_kinematics_and_light_speed_in_d_space_directions,
+% ::test_sphere_area_and_green_falloff_in_d_dimensions, ::test_tangherlini_schwarzschild_from_modem_shares_for_d_ge_3,
+% ::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9, ::test_d_equals_3_uniqueness_cannot_be_above_e9.
+% Left out: the docstring's alpha_G and N alpha_G^2 (no assertion holds them), the walk unit sqrt(d daleth / 2) and the
+% single-link share 1/(n - 8) of a k-day period (asserted, but with no reading in the book yet), the inverse temperature.
+\section{Kinematics above \texorpdfstring{$E_{12}$}{E12}, and why three directions}\label{kinematics-above-e12}
+
+The complement of $E_8$ in $E_n$ has signature $(n - 9, 1)$ (section~\ref{space-time}), so every storey above $E_9$ is a candidate spacetime: $k = n - 8$ null links and $d = n - 9 = k - 1$ directions of space, one at $E_{10}$, two at $E_{11}$, three at $E_{12}$, seven at $E_{16}$. This section asks what each of them carries. We find that every one carries Minkowski's kinematics exactly, a walk with a light cone, a field of a mass with its dark sphere, and the same reading at the modem; but that only $d = 3$ holds stable orbits, couplings without dimension and a year of four days. Three directions are observed and put in once \mk{P CRY-540}; this section says what that observation selects among, and does not derive it.
+
+\subsection*{Minkowski's kinematics on \texorpdfstring{$k$}{k} links}
+
+The $k$ null links have mutual products $-1$, the Gram matrix $1 - J$ (section~\ref{null-links} for $k = 4$). A place $\sum_j c_j n_j$ has
+\[
+m^2 = -\Big\langle \sum_j c_j n_j, \sum_j c_j n_j\Big\rangle = \Big(\sum_j c_j\Big)^2 - \sum_j c_j^2 = T^2 - |\vec p|^2,
+\]
+\[
+T^2 = \frac{k-1}{k}\Big(\sum_j c_j\Big)^2, \qquad |\vec p|^2 = \sum_j (c_j - \bar c)^2 ,
+\]
+with $\bar c$ the mean of the $c_j$. A single link is light, $m^2 = 0$ and $|\vec p| = T$; the place $(1, \dots, 1)$, one step along every link, is a body at rest, $\vec p = 0$ and $m^2 = k(k-1)$; and every place obeys $m^2 = T^2 - |\vec p|^2$ \mk{C CRY-NEW-403}. At $k = 4$ the rest body has $m^2 = 12$, the observer's time of section~\ref{space-time}.
+
+The space parts of the $k$ links are the vertices $\vec v_1, \dots, \vec v_k$ of a regular simplex in $\mathbb R^d$, a tight frame:
+\[\sum_j \vec v_j = 0, \qquad \sum_j \vec v_j\,\vec v_j^{\,T} = I_d, \qquad \langle \vec v_i, \vec v_j\rangle = \delta_{ij} - \tfrac1k .\]
+A walk that moves one link a step, to each link alike, has the symbol $P_d(\vec q) = \tfrac1k\sum_j\cos(\vec q\cdot\vec v_j)$, and the tight frame gives
+\[1 - P_d(\vec q) = \frac{|\vec q|^2}{2k} + O(|\vec q|^4),\]
+isotropic to second order in every $d$, with light speed $1/\sqrt k$: one half at $E_{12}$, the half cube side a step of section~\ref{lorentz} \mk{C CRY-NEW-403}. A step that turns what it carries about every direction of space, $k - 1$ anticommuting real matrices of square $-1$, exists only at $k = 2, 4, 8$, at $E_{10}$, $E_{12}$ and $E_{16}$ (section~\ref{storeys-with-a-step}) \mk{C CRY-NEW-403; L CRY-877}.
+
+\subsection*{The field of a mass in \texorpdfstring{$d$}{d} directions}
+
+A count spread from one place falls off as the Green function of Laplace's operator in $d$ directions. With the area of the unit sphere
+\[\Omega_{d-1} = \frac{2\pi^{d/2}}{\Gamma(d/2)} = 2,\ 2\pi,\ 4\pi,\ 2\pi^2,\ \tfrac83\pi^2,\ \pi^3,\ \tfrac{16}{15}\pi^3 \qquad (d = 1, \dots, 7),\]
+the Green function is linear, $-r/2$, at $d = 1$; logarithmic, $-\ln r/(2\pi)$, at $d = 2$; and for $d \ge 3$
+\[G(r) = \frac{r^{-(d-2)}}{(d-2)\,\Omega_{d-1}},\]
+a power that falls, with a force that falls as $r^{-(d-1)}$ \mk{C CRY-NEW-404}. Only from $d = 3$ on does the pull of a mass vanish far away.
+
+There the modem's clock and ruler give the field of a mass in $d$ directions, Tangherlini's~\cite{tangherlini1963}, as they give Schwarzschild's at $d = 3$ (part~\ref{part:gravity}). With the share $u = \mu/(4r^{d-2})$ at the radius $r$, the clock $N = (1 - u)/(1 + u)$, the ruler $\psi^2 = (1 + u)^2$ and the area radius $R$ with $R^{d-2} = r^{d-2}\psi^2$,
+\[N^2 = 1 - \frac{\mu}{R^{d-2}}\]
+holds identically, in rational arithmetic, and the clock stops at $R^{d-2} = \mu$, the dark sphere's radius $R_H$. With the mass $M = (d-1)\,\Omega_{d-1}R_H^{d-2}/(16\pi)$ and the temperature $T_H = (d-2)/(4\pi R_H)$, $dM = T_H\,dS$ gives $S = A_H/4$, a quarter of the area of the dark sphere, in every $d$ from 3 to 7~\cite{bekenstein1973,hawking1975} \mk{C CRY-NEW-404}. At $d = 1$ and $2$ there is no field that falls, and no such sphere.
+
+\subsection*{The modem's reading of one turn}
+
+Section~\ref{stretch-above-the-stack} found that the turn of all the reflections of $E_n$ is a boost of rapidity $y = \ln\lambda_n$ for every $n \ge 10$. Read at the modem (section~\ref{the-hinge}), one turn is a pair of shares:
+\[u = \tanh y, \qquad N = \lambda_n^{-2}, \qquad \frac{\omega}{\alpha} = \lambda_n^2, \qquad 4\alpha\omega = \operatorname{sech}^2 y, \qquad h(y) = \ln(2\cosh y) - y\tanh y ,\]
+$h$ the entropy of the pair of shares in nats, and $\log_2 k$ the bits it takes to name a link \mk{C CRY-NEW-405}. So the turn above the stack fixes the shares, storey by storey, by the one number $\lambda_n$. The Coxeter polynomial carries the clock of three, the factor $x^2 + x + 1$, only at $E_{12}$ and $E_{15}$ among $E_{10}$ to $E_{16}$ \mk{C CRY-NEW-405}.
+
+\subsection*{What only three directions hold}
+
+Four properties hold at $d = 3$ alone among the storeys $E_{10}$ to $E_{16}$, each a plain consequence of $d$:
+\begin{itemize}
+\item \emph{Stable orbits.} A body bound by a force falling as $r^{-(d-1)}$ has stable orbits only if the force falls (\,$d > 2$) and the centrifugal term wins at small radius (\,$4 - d > 0$): $d = 3$ only~\cite{ehrenfest1917,tegmark1997}.
+\item \emph{Couplings without dimension.} A gauge coupling in $d$ directions has length dimension $[g^2] = L^{\,d-3}$, so a pure number such as the fine-structure constant or the weak mixing angle exists only at $d = 3$.
+\item \emph{A year of four days.} One day on each link in turn makes a year only when $k\,\daleth = \beth$, at $k = 4$; at $E_{16}$ eight links take two years, $8\daleth = 2\beth$, and hold $\binom84 = 70$ stages of our kind (section~\ref{other-link-sets}).
+\item \emph{A step with spin} exists at $k = 2, 4, 8$, and of these $k = 4$ alone has three directions.
+\end{itemize}
+All four are computed \mk{C CRY-NEW-405, CRY-NEW-403}. So the storeys above $E_9$ all carry spacetime's kinematics, and $E_{12}$ is the one whose constants are pure numbers, whose orbits hold and whose four links close a year. Why the series stops at twelve is open; twelve stays the observed three directions of space, counted once \mk{P CRY-540}.
+
+\subsection*{How this stands, and what is open}
+
+Computed: the kinematics on $k$ links, the simplex walk and its light speed, the list of storeys with a step, the sphere areas and Green functions, the clock identity and $S = A_H/4$ in every $d \ge 3$, the shares of one turn, and the four properties of $d = 3$ \mk{C CRY-NEW-403, CRY-NEW-404, CRY-NEW-405}. Put in: three directions of space \mk{P CRY-540}.
+
+Open: why the observed storey is the one with four links; whether the shares one turn fixes are those a frame carries; and the field of a mass at $d \ge 4$ beyond the clock identity, its orbits and its light.

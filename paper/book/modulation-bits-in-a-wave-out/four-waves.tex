@@ -68,7 +68,7 @@ On the ring of three $a_3^2$ is rational. On the ring of five the two squared am
 
 (computed exactly, with fractions and sympy; not in Lean \mk{C CRY-1556}).
 
-The first is the larger when the root's two places are neighbours on the ring of five; for day sums of size 6, 4 and 1 both are $\tfrac25$ (computed \mk{C CRY-1717}; corrects \mk{C CRY-1556}).
+The first is the larger when the root's two seats are neighbours on the ring of five; for day sums of size 6, 4 and 1 both are $\tfrac25$ (computed \mk{C CRY-1717}; corrects \mk{C CRY-1556}).
 
 Among the 240 roots exactly 2 lie wholly in the ring of two, 6 in the ring of three and 20 in the ring of five, and no root with a day sum other than nought is steady only (Lean \mk{L CRY-1650}). In the package's labels the 2 are the $W^\pm$, the 6 the gluons and the 20 the singlets (computed \mk{C CRY-1556}). They are the 28 roots with day sum nought.
 
@@ -89,23 +89,23 @@ a steady climb with a part of period thirty, for every integer vector and every 
 \paragraph{Through the map}
 So far the structure. Now take the level $n(t)$ as a height on the modem's map,
 
-\[\eta = \kappa\,n(t): \qquad N(t) = e^{-2\kappa n(t)}, \qquad u(t) = \tanh\big(\kappa\,n(t)\big) .\]
+\[\eta = \eta_1\,n(t): \qquad N(t) = e^{-2\eta_1 n(t)}, \qquad u(t) = \tanh\big(\eta_1\,n(t)\big) .\]
 
-The constant $\kappa$ is not given by the structure. What follows is the mathematics of that step (computed \mk{C CRY-1556}):
+The constant $\eta_1$, the height of one level, is not given by the structure. What follows is the mathematics of that step (computed \mk{C CRY-1556}):
 
 \begin{itemize}
 \item heights add, so $u(t)$ is the composition of the steady velocity and the three ring velocities by Einstein's rule $(v_1 + v_2)/(1 + v_1v_2)$ (exact, symbolic);
 \item the clock rate $N(t)$ is a product of four Doppler factors;
-\item the steady part alone makes the share of bits a logistic curve, $d\omega/dt = c\,\alpha\omega$ with $c = -2\kappa f/\daleth$;
+\item the steady part alone makes the share of bits a logistic curve, $d\omega/dt = c\,\alpha\omega$ with $c = -2\eta_1 f/\daleth$;
 \item the ripples give a comb of sidebands at multiples of $1/\daleth$ of a tick, with products of modified Bessel functions as weights (in digits: the expansion agrees with the direct transform to $3\times10^{-15}$).
 \end{itemize}
-The line at $1/\daleth$ of a tick itself exists only for the 60 quark doublets, the only roots that carry all three rings; it is of third order in $\kappa$ (computed \mk{C CRY-1566}).
+The line at $1/\daleth$ of a tick itself exists only for the 60 quark doublets, the only roots that carry all three rings; it is of third order in $\eta_1$ (computed \mk{C CRY-1566}).
 
 These identities hold for any whole-number sequence with these three periods. What is $E_8$'s is the three ring frequencies, the amplitudes and the whole levels \mk{C CRY-1556}.
 
 \paragraph{What stays open}
 \begin{itemize}
-\item The constant $\kappa$ that joins the level to a height, if the level is the height: nothing fixes one unit of level in height (blank 62). No constant is singled out; with one $\kappa$ the day's average of the running share cannot equal the root's own share, since a root and its opposite have the same counts and opposite levels \mk{C CRY-1556}.
+\item The constant $\eta_1$ that joins the level to a height, if the level is the height: nothing fixes one unit of level in height (blank 62). No constant is singled out; with one $\eta_1$ the day's average of the running share cannot equal the root's own share, since a root and its opposite have the same counts and opposite levels \mk{C CRY-1556}.
 \item The theorems are for the standard order of the nine reflections. In the other 255 orders the statement would follow from conjugacy \mk{L CRY-1643}; it is not stated.
 \item Why the eight directions split $1 + 1 + 2 + 4$: no theorem joins each arm of the diagram to its ring (blank 2) \mk{L CRY-1633}.
 \item The amplitudes in $\mathbb{Q}(\varphi)$ and everything read through the map are computed, not in Lean.

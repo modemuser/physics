@@ -47,10 +47,10 @@ With $\Phi(\xi) = (p_0^2 + p^2)^2\,\phi(\mathbf p)$ the left side is $\Phi/\big(
 \]
 
 \paragraph{The kernel is the sphere's Laplacian}
-$\mathcal K$ depends on $\xi\cdot\xi' = \cos\chi$ alone, $|\xi - \xi'|^2 = 2(1 - \cos\chi)$, so it commutes with the turns $SO(4)$ of the sphere and acts on the harmonics of each degree as a number. By the theorem of Funk and Hecke~\cite{funk1916,hecke1918}, on the harmonics of degree $n - 1$, whose zonal one is $\sin n\chi/\sin\chi$, worth $n$ at $\chi = 0$,
+$\mathcal K$ depends on $\xi\cdot\xi' = \cos\Theta$ alone, $|\xi - \xi'|^2 = 2(1 - \cos\Theta)$, so it commutes with the turns $SO(4)$ of the sphere and acts on the harmonics of each degree as a number. By the theorem of Funk and Hecke~\cite{funk1916,hecke1918}, on the harmonics of degree $n - 1$, whose zonal one is $\sin n\Theta/\sin\Theta$, worth $n$ at $\Theta = 0$,
 \[
-\mathcal K\big|_{n} = \frac{4\pi}{2\pi^2}\int_0^\pi\frac{1}{2(1 - \cos\chi)}\,\frac{\sin n\chi}{n\sin\chi}\,\sin^2\chi\,d\chi
-= \frac{1}{\pi n}\int_0^\pi \sin n\chi\,\cot\frac\chi2\,d\chi = \frac1n ,
+\mathcal K\big|_{n} = \frac{4\pi}{2\pi^2}\int_0^\pi\frac{1}{2(1 - \cos\Theta)}\,\frac{\sin n\Theta}{n\sin\Theta}\,\sin^2\Theta\,d\Theta
+= \frac{1}{\pi n}\int_0^\pi \sin n\Theta\,\cot\frac\Theta2\,d\Theta = \frac1n ,
 \]
 which the package computes by quadrature for $n = 1, \dots, 7$ \mk{C CRY-NEW-430}. On the same harmonics the sphere's Laplacian is $-(n - 1)(n + 1) = -(n^2 - 1)$, found by the package as $\sum_{a<b}L_{ab}^2$, the turns of the four coordinates, on the exact harmonic polynomials. So
 \[
@@ -80,7 +80,7 @@ Write $p/p_0 = e^{-\eta}$. Then
 \[
 \xi_4 = \frac{1 - e^{-2\eta}}{1 + e^{-2\eta}} = \tanh\eta = \sin\theta = u, \qquad |\vec\xi\,| = \frac{2e^{-\eta}}{1 + e^{-2\eta}} = \operatorname{sech}\eta = \cos\theta ,
 \]
-the modem's projection (section~\ref{the-hinge}); since $p_0 \propto 1/n$, level $n$ is level 1 moved by $\ln n$ along Mercator's cylinder (test \texttt{test\_fock\_latitude\_is\_the\_modems\_u}) \mk{C CRY-1989, CRY-NEW-430}. The s states are $\sin n\chi/\sin\chi = U_{n-1}(u)$, Chebyshev's polynomials of the second kind in the modem's $u$.
+the modem's projection (section~\ref{the-hinge}); since $p_0 \propto 1/n$, level $n$ is level 1 moved by $\ln n$ along Mercator's cylinder (test \texttt{test\_fock\_latitude\_is\_the\_modems\_u}) \mk{C CRY-1989, CRY-NEW-430}. The s states are $\sin n\Theta/\sin\Theta = U_{n-1}(u)$, Chebyshev's polynomials of the second kind in the modem's $u$.
 
 The probability on the sphere carries the modem's ruler. Fock's harmonics are orthonormal with the flat measure on $S^3$, but hydrogen's norm is taken in $d^3p$, and in the modem's coordinates, with the clock $N = (1 - u)/(1 + u) = p^2/p_0^2$ and the ruler $\psi = 1 + u$,
 \[
@@ -126,11 +126,11 @@ $a_B$ & $|\langle 2p_z|K_z|2s\rangle|$ & hydrogen sampled & $\|K_z\,1s\|^2$ & hy
 The net's own breaking, beyond the sampling's, falls as $a_B^{-5.7}$ and then $a_B^{-5.3}$, about the square of the 2s to 2p split \mk{D CRY-2078}. With one $p_0$ for both, the net's 2s is $-\xi_4$ and its $2p_z$ is $\xi_z$ with coefficients equal to $2.4$ per cent at $a_B = 8$, and the quarter turn of the sphere in the $(\xi_4, \xi_z)$ plane carries the one onto the other to $0.990$, the same turn about $x$ gives $0.0005$, and the net's mean clock is $\langle N\rangle = 1.18, 1.10, 1.012$ for 1s, 2s, 2p, the s states lifted by the contact spike \mk{D CRY-2087}. The operator is Pauli's continuum form; the full algebra $[K_i, K_j] = i\epsilon_{ijk}L_k$ and $n = 3$ on the net are open. The net has $SO(4)$ in the limit, with its breaking measured.
 
 \paragraph{Dirac's levels through the projection}
-Dirac's Coulomb levels~\cite{dirac1928} are one angle addition and one projection. With the radial count $n_r$ and $\kappa_D = j + \tfrac12$, $n_r + \kappa_D\cos\psi = n - \delta_j$ and $\kappa_D\sin\psi = Z\alpha_{\rm em}$, so
+Dirac's Coulomb levels~\cite{dirac1928} are one angle addition and one projection. With the radial count $n_r$ and $\kappa_D = j + \tfrac12$, $n_r + \kappa_D\cos\beta = n - \delta_j$ and $\kappa_D\sin\beta = Z\alpha_{\rm em}$, so
 \[
-\frac{E}{m} = \Big[1 + \frac{(Z\alpha_{\rm em})^2}{(n - \delta_j)^2}\Big]^{-1/2} = \cos\theta, \qquad \theta = \arg\big(n_r + \kappa_D\,e^{i\psi}\big) :
+\frac{E}{m} = \Big[1 + \frac{(Z\alpha_{\rm em})^2}{(n - \delta_j)^2}\Big]^{-1/2} = \cos\theta, \qquad \theta = \arg\big(n_r + \kappa_D\,e^{i\beta}\big) :
 \]
-whole counts $n_r$ and $\kappa_D$, an angle $\psi$ between them, read back by the projection \mk{C CRY-1985}. In the modem's terms, with $\gamma = \sqrt{\kappa_D^2 - (Z\alpha_{\rm em})^2}$ and since $(n_r + \gamma)^2 + (Z\alpha_{\rm em})^2 = n_r^2 + 2n_r\gamma + \kappa_D^2$,
+whole counts $n_r$ and $\kappa_D$, an angle $\beta$ between them, read back by the projection \mk{C CRY-1985}. In the modem's terms, with $\gamma = \sqrt{\kappa_D^2 - (Z\alpha_{\rm em})^2}$ and since $(n_r + \gamma)^2 + (Z\alpha_{\rm em})^2 = n_r^2 + 2n_r\gamma + \kappa_D^2$,
 \[
 E_{n\kappa_D} = m\sqrt{1 - u^2} = m\cos\theta = m\operatorname{sech}\eta, \qquad u = \sin\theta = \tanh\eta = \frac{Z\alpha_{\rm em}}{\sqrt{n_r^2 + 2n_r\gamma + \kappa_D^2}} ,
 \]

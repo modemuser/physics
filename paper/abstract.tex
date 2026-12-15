@@ -64,16 +64,18 @@ Taking it as the sum of the events of two, with $2/9$ as its phase, the product 
 % claim: the sum of the events of two | physics.tests.particles.test_koide_table::test_three_events_of_two_are_the_centre_and_arm_table
 % claim: the phase sigma_e sigma_o = 2/9 | physics.tests.particles.test_koide_table::test_the_phase_is_the_side_share_product_in_radians
 % claim: the lepton mass ratios | physics.tests.particles.test_koide_table::test_T3_the_lepton_mass_ratios
-Built on the measured alpha particle and deuteron with two fitted numbers, a cluster chart gives the IAEA's 2539 measured nuclear bindings to a median of 0.13\%, 2387 of them within 1\%; Dirac's levels read through the projection, with the measured fine-structure constant put in, give all 66 levels of hydrogen in NIST's table within $10^{-5}$.
+Built on the measured alpha particle and deuteron with two fitted numbers, a cluster chart gives the IAEA's 2539 measured nuclear bindings to a median of 0.13\%, 2387 of them within 1\%; Dirac's levels read through the projection, with the measured fine-structure constant put in, give all 66 levels of hydrogen in NIST's table within $10^{-5}$, and to a median of $1.3\times10^{-10}$ with the Lamb shift added.
 % number: 2539 | physics.scoreboard:deviation_summary("IAEA", (CHART_LAW,))["count"]
 % number: 0.13 | physics.scoreboard:deviation_summary("IAEA", (CHART_LAW,))["median_percent"]
 % number: 2387 | physics.scoreboard:deviation_summary("IAEA", (CHART_LAW,))["within"][0]
 % number: 1 | physics.scoreboard:deviation_summary("IAEA", (CHART_LAW,))["bands_percent"][0]
 % number: 66 | physics.scoreboard:deviation_summary("NIST", HYDROGEN_LAWS, kinds=("H I",))["count"]
 % number: 10^{-5} | physics.scoreboard:deviation_summary("NIST", HYDROGEN_LAWS, kinds=("H I",))["largest"]
+% number: 1.3\times10^{-10} | physics.scoreboard:deviation_summary("NIST", HYDROGEN_QED_LAWS, kinds=("H I",))["median"]
 % claim: the chart's bindings | physics.tests.test_scoreboard::test_the_chart_gives_iaeas_bindings_to_a_median_deviation_under_a_fifth_of_a_per_cent
 % claim: the chart's two fitted numbers | physics.tests.nuclei.test_chart::test_the_chart_beside_weizsaecker_on_the_same_nuclides
 % claim: hydrogen's levels in NIST's table | physics.tests.test_scoreboard::test_the_lens_gives_nists_hydrogen_levels_to_parts_in_a_million
+% claim: hydrogen's levels with the Lamb shift | physics.tests.test_scoreboard::test_the_lamb_shift_brings_nists_hydrogen_levels_to_parts_in_ten_billion
 
 The counting below the modem is proven in Lean 4, and the rest is computed and tested in code.
 What we put in is counted once.

@@ -358,7 +358,7 @@ information	E13	$h_{\rm top}=\ln\lambda_{13}$ $\log_2 5$	test:spacetime/test_hig
 information	E14	$h_{\rm top}=\ln\lambda_{14}$ $\log_2 6$	test:spacetime/test_higher.py::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9
 information	E15	$h_{\rm top}=\ln\lambda_{15}$ $\log_2 7$	test:spacetime/test_higher.py::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9
 information	E16	$h_{\rm top}=\ln\lambda_{16}$ $3$	test:spacetime/test_higher.py::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9
-entropy	E1	$W=\binom{\daleth}{Q}$ $Q=\fn{storeys.born('Q_day', 1)}$	test:test_storeys_below.py::test_e1_to_e7_concepts_born_and_cannot_be
+entropy	E1	$\Omega=\binom{\daleth}{Q}$ $Q=\fn{storeys.born('Q_day', 1)}$	test:test_storeys_below.py::test_e1_to_e7_concepts_born_and_cannot_be
 entropy	E2	$Q=\fn{storeys.born('Q_day', 2)}$	test:test_storeys_below.py::test_e1_to_e7_concepts_born_and_cannot_be
 entropy	E3	$Q=12$	test:test_storeys_below.py::test_e1_to_e7_concepts_born_and_cannot_be
 entropy	E4	$Q=6$	test:test_storeys_below.py::test_e1_to_e7_concepts_born_and_cannot_be

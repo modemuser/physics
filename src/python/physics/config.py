@@ -736,7 +736,7 @@ def _make_defaults() -> dict[str, Setting]:
         Setting(
             name="observer_directions_continuous",
             value="a reading is not below nothing in every direction, not only on the lattice's lines",
-            meaning="The observer's directions are continuous (angles are the observer's, the stage is counted); with it a reading certain on a state psi is psi psi^T, the Born rule (run 2328). On the lattice's lines alone the gap narrows over shells 1 to 3 (operator norm of the departure: 1/2, 1/(2 sqrt3), 1/(2 sqrt7)) and does not close; the same premise as CRY-2030/2039",
+            meaning="The observer's directions are continuous (angles are the observer's, the stage is counted); with it a reading certain on a state Psi is Psi Psi^T, the Born rule (run 2328). On the lattice's lines alone the gap narrows over shells 1 to 3 (operator norm of the departure: 1/2, 1/(2 sqrt3), 1/(2 sqrt7)) and does not close; the same premise as CRY-2030/2039",
             kind="put in",
             used_by=("quantum.born.certain_reading",),
         ),
@@ -852,7 +852,7 @@ def _make_defaults() -> dict[str, Setting]:
         ),
         Setting(
             name="law_pauli_antisymmetry",
-            value="psi(x2 s2, x1 s1) = -psi(x1 s1, x2 s2)",
+            value="Psi(x2 s2, x1 s1) = -Psi(x1 s1, x2 s2)",
             meaning="Found (run 2323): electrons put in by the sixteen's two fermion modes (CRY-766), each place's parity carried past the earlier places, have the Slater determinant as amplitude, so the swap of two electrons flips the sign for every spin (same-spin pairs included); a triplet is spatially antisymmetric, a singlet symmetric. Put in: the order of the places; read: a place's two modes as spin",
             kind="found",
             used_by=(
@@ -866,8 +866,8 @@ def _make_defaults() -> dict[str, Setting]:
         ),
         Setting(
             name="law_born_rule",
-            value="P = |psi|^2",
-            meaning="Quadratic Born probability rule and Hilbert-space inner-product overlaps. Found (run 2328), given that the readings of a complete set of outcomes add to one and the observer's directions are continuous (observer_directions_continuous): the tick keeps only the sum of squares; every reading with the same sum over E8's 2025 frames of root lines is a quadratic form r^T M r (dimension 36; Lean CRY-096); certainty on psi forces M = psi psi^T only in the continuum (gap, as the operator norm of M - psi psi^T: 1/2, 1/(2 sqrt3), 1/(2 sqrt7) over shells 1 to 3)",
+            value="P = |Psi|^2",
+            meaning="Quadratic Born probability rule and Hilbert-space inner-product overlaps. Found (run 2328), given that the readings of a complete set of outcomes add to one and the observer's directions are continuous (observer_directions_continuous): the tick keeps only the sum of squares; every reading with the same sum over E8's 2025 bases of root lines is a quadratic form r^T M r (dimension 36; Lean CRY-096); certainty on Psi forces M = Psi Psi^T only in the continuum (gap, as the operator norm of M - Psi Psi^T: 1/2, 1/(2 sqrt3), 1/(2 sqrt7) over shells 1 to 3)",
             kind="found",
             used_by=(
                 "quantum.correlation",

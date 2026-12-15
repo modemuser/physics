@@ -74,6 +74,7 @@ CLAIMS = (
     "the chart's bindings",
     "the chart's two fitted numbers",
     "hydrogen's levels in NIST's table",
+    "hydrogen's levels with the Lamb shift",
     "what we put in is counted once",
 )
 # The targets the abstract names as not yet reached (each must have a '% not yet:' line).
@@ -143,7 +144,7 @@ def _tex_value(printed: str) -> float:
 
 def shows(printed: str, v) -> bool:
     """Whether the package's output v is printed as `printed`: a decimal to its digits, 10^{-k} as the order of
-    magnitude (10^(-k-1) < v <= 10^(-k)), a whole number or a fraction exactly when v is exact, else to 1e-9."""
+    magnitude (10^(-k-1) < v <= 10^(-k)), a\\times10^{-k} to the mantissa's digits, a whole number or a fraction exactly when v is exact, else to 1e-9."""
     m = re.fullmatch(r"10\^\{(-?\d+)\}", printed)
     if m:
         k = int(m.group(1))
@@ -151,6 +152,9 @@ def shows(printed: str, v) -> bool:
     m = re.fullmatch(r"-?\d+\.(\d+)", printed)
     if m:
         return f"{float(v):.{len(m.group(1))}f}" == printed
+    m = re.fullmatch(r"(-?\d+(?:\.(\d+))?)\\times\s*10\^\{(-?\d+)\}", printed)
+    if m:
+        return f"{float(v):.{len(m.group(2) or '')}e}" == f"{m.group(1)}e{int(m.group(3)):+03d}"
     if re.fullmatch(r"-?\d+(?:/\d+)?", printed) and isinstance(v, (int, Fraction)):
         return Fraction(v) == Fraction(printed)
     want = _tex_value(printed)

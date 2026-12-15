@@ -312,7 +312,7 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
         "newton": None,
     },
     "entropy": {
-        "holon": (r"$W=\binom{B}{Q}$ ways to place $Q$ bits in $B$ ticks", T + "test_paper.py::test_dictionary_redshift_velocity_heat_walk_bell"),
+        "holon": (r"$\Omega=\binom{B}{Q}$ ways to place $Q$ bits in $B$ ticks", T + "test_paper.py::test_dictionary_redshift_velocity_heat_walk_bell"),
         "holons": (r"$S=E\,h(E_e/E)\ge S_a+S_b$, equal iff one $T$; ways $\binom{30}{Q_a}\binom{30}{Q_b}$", T + "thermo/test_entropy.py::test_CRY_NEW_321_entropy_of_two_holons"),
         "waves": (r"$h(\tfrac{1+u}{2})$ (max $\ln 2$ at $fs_2=0$); clock $-\sum\tfrac{b_d}{2}\log_2\tfrac{b_d}{2}$ (0 on 28 pure)",
                   T + "thermo/test_entropy.py::test_CRY_NEW_262_entropy_in_the_waves_and_lens"),

@@ -189,7 +189,7 @@ def entries() -> tuple[tuple[int, str, str, tuple[str, ...]], ...]:
     e(9, "the day", r"a window of $k$ ticks reads $E_k=m\daleth/k$: $E_\gimel=3E_\daleth$", LAWS)
     e(12, "the day", rf"the walk's scale $\kappa=m/\daleth$, its unit $\sqrt{{3\daleth/2}}/m={V(r'3\sqrt5')}/m$", LAWS)
     # what the holon counts with the day
-    e(8, "the bits", r"one bit a tick: eight ticks tell a chronon from every root; $W=\binom BQ$ ways, most at $Q=B/2$",
+    e(8, "the bits", r"one bit a tick: eight ticks tell a chronon from every root; $\Omega=\binom BQ$ ways, most at $Q=B/2$",
       BITS, DICTIONARY)
     e(9, "the bits", r"a horizon holds $S=A/4$: $\rho\to M^2/4\rho$ meets itself at $R=2M$", HORIZON)
     e(8, "charge", rf"a family: anomalies cancel, $\mathrm{{Tr}}\,T_3^2/\mathrm{{Tr}}\,Q^2={V(r'\frac38')}$", FAMILY)

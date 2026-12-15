@@ -23,6 +23,11 @@
 % tests: test_scoreboard.py::test_the_chart_gives_iaeas_bindings_to_a_median_deviation_under_a_fifth_of_a_per_cent,
 % ::test_the_lens_gives_nists_hydrogen_levels_to_parts_in_a_million; nuclei/test_chart.py::
 % test_weizsaeckers_five_terms_are_a_least_squares_fit_on_the_charts_nuclides, ::test_the_chart_beside_weizsaecker_on_the_same_nuclides.
+% The Lamb shift of every level (15 Dec): CRY-NEW-443 (run 2703); numbers from physics.scoreboard.deviation_summary(
+% "NIST", HYDROGEN_QED_LAWS, kinds=("H I",)), physics.atoms.lamb (bethe_log, lamb_shift, level_shift) and the reasons of
+% atoms/test_binding.py's two hydrogen targets; tests test_scoreboard::test_the_lamb_shift_brings_nists_hydrogen_levels_
+% to_parts_in_ten_billion, atoms/test_binding.py (Bethe's logarithms, the Lamb shift of every level, the proton's size,
+% the recoil, the next order).
 \section{The masses}\label{sec:masses}
 
 The masses of the three families are where the standard model keeps most of its free numbers: nine charged masses, and the neutrinos' beside them. In this section we derive what the family structure of section~2 forces on them and what it does not. There are four steps. The cycle of the three families forces any family table to be a circulant, which is Koide's form~\cite{koide1982,koide1983} with Brannen's phase~\cite{brannen2006}; the form alone carries no content, since any three masses can be written in it. Koide's ratio $Q_K = 2/3$ (K for Koide; $Q$ alone is the count of ticks with a bit) is the statement that the table's staying part weighs as much as its moving part, which is Foot's angle~\cite{foot1994}, a quarter of the half turn. The sum of the three events of two round the cycle is such a table, and with the phase read from the pairs that the Dirac mass joins, it gives the charged-lepton ratios. The same rule, applied unchanged to the neutrinos and the quarks, does not reach their measured values, and we say by how much.
@@ -247,3 +252,24 @@ mean $|\Delta B|$ & $1.69$ MeV & $2.51$ MeV \\
 E_{nj} = \mu\,\mathrm{sech}\,\eta_{nj} = \mu\sqrt{1 - u_{nj}^2}, \qquad u_{nj} = \tanh\eta_{nj} = \frac{\alpha_{\rm em}}{\sqrt{n_r^2 + 2n_r\gamma + \kappa_D^2}},
 \]
 which is $\alpha_{\rm em}/n$, Bohr's speed, on the circular levels \mk{C CRY-NEW-258}; Fock's sphere gives the same levels' degeneracy, its fourth coordinate the modem's $u$ \mk{C CRY-NEW-430}. Put in: the measured $\alpha_{\rm em}$ and Coulomb's law; the reduced mass $\mu$ is the PDG's~\cite{pdg2026}. Against all 66 levels of hydrogen in NIST's table that the lens, Dirac's levels read through the projection, names, the ionization limit with them~\cite{kramida2024}, the levels above the ground $\mu(\mathrm{sech}\,\eta_{nj} - \mathrm{sech}\,\eta_{1,1/2})$ have a median relative deviation of $2.5\times10^{-6}$ and a largest of $3.3\times10^{-6}$. Their rms, $0.27\ \mathrm{cm}^{-1}$, is the ground's Lamb shift~\cite{lamb1947}: every level lies below the lens's by $L(nl) - L(1s)$, a difference of Lamb shifts \mk{D CRY-NEW-442, CRY-NEW-259}. The Lamb shift carries $\ln\alpha_{\rm em}$ and is no term of the lens, a series in $\alpha_{\rm em}^2$; the package adds it at leading order, from Bethe's logarithm~\cite{bethe1947} and the screening pairs \mk{C CRY-NEW-341}.
+
+\paragraph{The Lamb shift of every level.} The package adds what the lens leaves out, level by level \mk{D CRY-NEW-443}. The electron meeting its own light gives Bethe's logarithm~\cite{bethe1947}, the mean logarithm of the energies the light reaches, weighted over hydrogen's own levels,
+\[
+\ln k_0(n, l) = \frac{n^3}{2}\sum_{m}\big|\langle nl|\mathbf p|m\rangle\big|^2 (E_m - E_n)\ln\frac{|E_m - E_n|}{\mathrm{Ry}} ,
+\]
+in atomic units, computed for every level: the levels at or below $n$ one by one, the rest by Dalgarno and Lewis's resolvent; it agrees with Drake and Swainson's published values~\cite{drake1990} for $1s$ to $4f$ to $10^{-7}$. The leading Lamb shift of the level $n$, $l$, $j = l \pm \tfrac12$, with $m_e$ the electron's mass and $Z = 1$, is then
+\[
+\Delta E_{nlj} = \frac{4\alpha_{\rm em}(Z\alpha_{\rm em})^4\mu^3}{3\pi n^3m_e^2}\Big[\delta_{l0}\Big(\ln(Z\alpha_{\rm em})^{-2} + \tfrac{11}{24} - \tfrac15\Big) - \ln k_0(n, l) \pm \frac{3}{8(2l + 1)\kappa_D}\Big] :
+\]
+the logarithm, the form factor's slope $\tfrac{11}{24}$ and the screening pairs' $-\tfrac15$, the slope at zero of the package's own screening, on the $s$ levels, which need the electron at the proton; Bethe's logarithm on every level; and the anomalous moment as the spin--orbit term it turns, $+\tfrac38$ on the $s$ levels. Its $2s - 2p_{1/2}$ splitting is Lamb and Retherford's~\cite{lamb1947} within one per cent. Three terms join it: the proton's size, $\tfrac23(Z\alpha_{\rm em})^4\mu^3r_p^2/n^3$ on the $s$ levels with the measured radius $r_p$~\cite{mohr2025}; the two-body recoil beyond the reduced mass, $-\mu^2(f - 1)^2/2(m_e + M)$ with $f = \mathrm{sech}\,\eta$ the lens's level and $M$ the proton's mass~\cite{barker1955}; and the next order on the $s$ levels, $\alpha_{\rm em}(Z\alpha_{\rm em})^5 m_e(\mu/m_e)^3/n^3$ times $4\big(1 + \tfrac{11}{128} - \tfrac12\ln 2\big) + \tfrac{5}{48}$~\cite{karplus1951,baranger1953,baranger1952}. Against the same 66 rows:
+\begin{center}\small
+\begin{tabular}{lccc}
+\toprule
+ & median & largest & within NIST's error \\
+\midrule
+the lens & $2.5\times10^{-6}$ & $3.3\times10^{-6}$ & 0 \\
+with every term above & $1.3\times10^{-10}$ & $6.3\times10^{-10}$ & 27 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The next order is the step that counts: with the leading shift, the size and the recoil alone the median is $1.8\times10^{-8}$ and none is within error. What remains is the ground's, $0.39$~MHz on every level: $\alpha_{\rm em}(Z\alpha_{\rm em})^6$ with its logarithms, two loops $\alpha_{\rm em}^2(Z\alpha_{\rm em})^4$ and Salpeter's recoil $(Z\alpha_{\rm em})^5m_e^2/M$ are not in. A floor stands beside them: the Rydberg constant formed from the measured $\alpha_{\rm em}$ and $m_e$, $\alpha_{\rm em}^2m_e/2$, lies below CODATA's by more than NIST's error on the ionization limit, on $5f$ to $6h$ and on $2s$; those rows need the Rydberg constant itself as the scale. Put in: $\tfrac{11}{24}$, $\tfrac38$ and the next order's coefficient; borrowed: the two-body recoil. Every level within NIST's error stays the target, a failing test (appendix~\ref{app:not-reached}).

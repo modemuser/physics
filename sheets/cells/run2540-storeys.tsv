@@ -8,7 +8,7 @@ $\aleph$ tick $\alpha,\omega,\chi$	E7	---	test:test_storeys_below.py::test_e1_to
 $\aleph$ tick $\alpha,\omega,\chi$	holon	$\alpha=E_o/B$ $\omega=E_e/B$	test:test_layers_sheet.py::test_alphabet_through_the_six_layers
 $\aleph$ tick $\alpha,\omega,\chi$	holons	$\alpha=\frac{E_o^a+E_o^b}{B}$ $\omega=\frac{E_e^a+E_e^b}{B}$	test:test_layers_sheet.py::test_alphabet_through_the_six_layers
 $\aleph$ tick $\alpha,\omega,\chi$	waves	$\alpha=\frac{15E-fs_2}{30E}$ $\omega=\frac{15E+fs_2}{30E}$	test:test_layers_sheet.py::test_alphabet_through_the_six_layers
-$\aleph$ tick $\alpha,\omega,\chi$	projection	$\alpha=\frac{1-\tanh\varphi}{2}$ $\omega=\frac{1+\tanh\varphi}{2}$	test:test_layers_sheet.py::test_alphabet_through_the_six_layers
+$\aleph$ tick $\alpha,\omega,\chi$	projection	$\alpha=\frac{1-\tanh\eta}{2}$ $\omega=\frac{1+\tanh\eta}{2}$	test:test_layers_sheet.py::test_alphabet_through_the_six_layers
 $\aleph$ tick $\alpha,\omega,\chi$	E10	$y=\ln\lambda_{10}$ $\lambda_{10}=1.17628$	test:spacetime/test_higher.py::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9
 $\aleph$ tick $\alpha,\omega,\chi$	E11	$y=\ln\lambda_{11}$ $\lambda_{11}=1.23039$	test:spacetime/test_higher.py::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9
 $\aleph$ tick $\alpha,\omega,\chi$	screen	$\aleph=1$ $\alpha=\omega=\frac12$	test:test_layers_sheet.py::test_alphabet_through_the_six_layers
@@ -24,7 +24,6 @@ $\gimel$ hour $\mu,\xi$	E5	---	test:test_storeys_below.py::test_e1_to_e7_alphabe
 $\gimel$ hour $\mu,\xi$	E6	---	test:test_storeys_below.py::test_e1_to_e7_alphabet_born_and_cannot_be
 $\gimel$ hour $\mu,\xi$	E7	$b_3=2$ $\pm(1,1)$	test:test_storeys_below.py::test_e1_to_e7_alphabet_born_and_cannot_be
 $\gimel$ hour $\mu,\xi$	holons	$\sum(\mu,\xi)=(0,0)$ $b_3=0$	test:test_layers_sheet.py::test_alphabet_through_the_six_layers
-$\gimel$ hour $\mu,\xi$	waves	$b_3=2(\mu^2-\mu\xi+\xi^2)$ $0$ $\frac23$ $2$	test:test_layers_sheet.py::test_alphabet_through_the_six_layers
 $\gimel$ hour $\mu,\xi$	projection	$\sum P_3 a=0$ $V_3\perp b,u_2$	test:test_layers_sheet.py::test_alphabet_through_the_six_layers
 $\gimel$ hour $\mu,\xi$	E10	---	test:spacetime/test_higher.py::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9
 $\gimel$ hour $\mu,\xi$	E11	---	test:spacetime/test_higher.py::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9
@@ -64,11 +63,11 @@ $\beth$ year $\delta$	waves	$\sum_{\beth}P_{2,3,5}a=0$	test:test_layers_sheet.py
 $\beth$ year $\delta$	E10	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
 $\beth$ year $\delta$	E11	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
 $\beth$ year $\delta$	screen	$\beth=\mathrm{lcm}(\daleth,8)=4\daleth$ $120$	test:test_layers_sheet.py::test_alphabet_through_the_six_layers
-$\beth$ year $\delta$	lens	$2^{-\beth}$ (put in)	test:test_layers_sheet.py::test_alphabet_through_the_six_layers
+$\beth$ year $\delta$	lens	$\alpha_G/\alpha_{em}=2^{-\beth}$ (put in)	test:test_layers_sheet.py::test_alphabet_through_the_six_layers
 $\beth$ year $\delta$	E13	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
 $\beth$ year $\delta$	E14	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
 $\beth$ year $\delta$	E15	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
-$\beth$ year $\delta$	E16	$8\daleth=2\beth$ $70$	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
+$\beth$ year $\delta$	E16	$8\daleth=2\beth$ $\binom84=70$	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
 $u=\omega-\alpha$	E2	$u=-\frac15$	test:test_storeys_below.py::test_e1_to_e7_shares_born_and_empty_storeys
 $u=\omega-\alpha$	E3	---	test:test_storeys_below.py::test_e1_to_e7_shares_born_and_empty_storeys
 $u=\omega-\alpha$	E4	$u=\pm\frac1{19}$ $u=\frac15$	test:test_storeys_below.py::test_e1_to_e7_shares_born_and_empty_storeys
@@ -159,7 +158,7 @@ $\chi$: $B=E_e+E_o$	projection	$B=E_e+E_o$	test:modem/test_seesaw.py::test_energ
 $\chi$: $B=E_e+E_o$	E10	$E:Q=1:\lambda_{10}^2$	test:spacetime/test_higher.py::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9
 $\chi$: $B=E_e+E_o$	E11	$E:Q=1:\lambda_{11}^2$	test:spacetime/test_higher.py::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9
 $\chi$: $B=E_e+E_o$	screen	$c_0+c_2=2E_o$ $c_1+c_3=2E_e$	test:test_layers_sheet.py::test_shares_through_the_six_layers
-$\chi$: $B=E_e+E_o$	lens	$E'=m\cosh(\varphi+y)$	test:test_layers_sheet.py::test_shares_through_the_six_layers
+$\chi$: $B=E_e+E_o$	lens	$E'=m\cosh(\eta+y)$	test:test_layers_sheet.py::test_shares_through_the_six_layers
 $\chi$: $B=E_e+E_o$	E13	$E:Q=1:\lambda_{13}^2$	test:spacetime/test_higher.py::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9
 $\chi$: $B=E_e+E_o$	E14	$E:Q=1:\lambda_{14}^2$	test:spacetime/test_higher.py::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9
 $\chi$: $B=E_e+E_o$	E15	$E:Q=1:\lambda_{15}^2$	test:spacetime/test_higher.py::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9
@@ -178,7 +177,7 @@ $E_k=mc^2\daleth/k$	waves	$E_\daleth=b_1+15b_2+10b_3+6b_5$	test:test_layers_shee
 $E_k=mc^2\daleth/k$	E10	$E_{2\daleth}=mc^2/2$	test:spacetime/test_higher.py::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9
 $E_k=mc^2\daleth/k$	E11	$E_{3\daleth}=mc^2/3$	test:spacetime/test_higher.py::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9
 $E_k=mc^2\daleth/k$	screen	$E_\beth=\frac14\sum c_j$	test:test_layers_sheet.py::test_tick_laws_through_the_six_layers
-$E_k=mc^2\daleth/k$	lens	$E_k'=m\cosh(\varphi+y)\daleth/k$	test:test_layers_sheet.py::test_tick_laws_through_the_six_layers
+$E_k=mc^2\daleth/k$	lens	$E_k'=m\cosh(\eta+y)\daleth/k$	test:test_layers_sheet.py::test_tick_laws_through_the_six_layers
 $E_k=mc^2\daleth/k$	E13	$E_{5\daleth}=mc^2/5$	test:spacetime/test_higher.py::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9
 $E_k=mc^2\daleth/k$	E14	$E_{6\daleth}=mc^2/6$	test:spacetime/test_higher.py::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9
 $E_k=mc^2\daleth/k$	E15	$E_{7\daleth}=mc^2/7$	test:spacetime/test_higher.py::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9
@@ -195,18 +194,18 @@ $\kappa=mc^2/\daleth$	holon	$\kappa=E/\daleth$ $\frac15$ $\frac25$ $\frac7{15}$ 
 $\kappa=mc^2/\daleth$	holons	$\kappa=(E_a+E_b)/\daleth$	test:test_layers_sheet.py::test_tick_laws_through_the_six_layers
 $\kappa=mc^2/\daleth$	waves	$\kappa=(b_1+15b_2+10b_3+6b_5)/\daleth$	test:test_layers_sheet.py::test_tick_laws_through_the_six_layers
 $\kappa=mc^2/\daleth$	projection	$\kappa=B/\daleth$	test:test_layers_sheet.py::test_tick_laws_through_the_six_layers
-$\kappa=mc^2/\daleth$	E10	$\kappa=mc^2/\daleth$ $u=\sqrt{15}\hbar/mc$	test:spacetime/test_higher.py::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9
-$\kappa=mc^2/\daleth$	E11	$\kappa=mc^2/\daleth$ $u=\sqrt{30}\hbar/mc$	test:spacetime/test_higher.py::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9
-$\kappa=mc^2/\daleth$	lens	$\kappa'=m\cosh(\varphi+y)/\daleth$	test:test_layers_sheet.py::test_tick_laws_through_the_six_layers
-$\kappa=mc^2/\daleth$	E13	$\kappa=mc^2/\daleth$ $u=\sqrt{60}\hbar/mc$	test:spacetime/test_higher.py::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9
-$\kappa=mc^2/\daleth$	E14	$\kappa=mc^2/\daleth$ $u=\sqrt{75}\hbar/mc$	test:spacetime/test_higher.py::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9
-$\kappa=mc^2/\daleth$	E15	$\kappa=mc^2/\daleth$ $u=\sqrt{90}\hbar/mc$	test:spacetime/test_higher.py::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9
-$\kappa=mc^2/\daleth$	E16	$\kappa=mc^2/\daleth$ $u=\sqrt{105}\hbar/mc$	test:spacetime/test_higher.py::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9
+$\kappa=mc^2/\daleth$	E10	$\kappa=mc^2/\daleth$ $\Delta x=\sqrt{15}\hbar/mc$	test:spacetime/test_higher.py::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9
+$\kappa=mc^2/\daleth$	E11	$\kappa=mc^2/\daleth$ $\Delta x=\sqrt{30}\hbar/mc$	test:spacetime/test_higher.py::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9
+$\kappa=mc^2/\daleth$	lens	$\kappa'=m\cosh(\eta+y)/\daleth$	test:test_layers_sheet.py::test_tick_laws_through_the_six_layers
+$\kappa=mc^2/\daleth$	E13	$\kappa=mc^2/\daleth$ $\Delta x=\sqrt{60}\hbar/mc$	test:spacetime/test_higher.py::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9
+$\kappa=mc^2/\daleth$	E14	$\kappa=mc^2/\daleth$ $\Delta x=\sqrt{75}\hbar/mc$	test:spacetime/test_higher.py::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9
+$\kappa=mc^2/\daleth$	E15	$\kappa=mc^2/\daleth$ $\Delta x=\sqrt{90}\hbar/mc$	test:spacetime/test_higher.py::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9
+$\kappa=mc^2/\daleth$	E16	$\kappa=mc^2/\daleth$ $\Delta x=\sqrt{105}\hbar/mc$	test:spacetime/test_higher.py::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9
 $\alpha_{em}=(1-u^2)/\beth$	E0	---	test:test_storeys_below.py::test_e0_cannot_hold_higher_durations_or_tick_laws
 $\alpha_{em}=(1-u^2)/\beth$	E1	---	test:test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings
 $\alpha_{em}=(1-u^2)/\beth$	E2	---	test:test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings
 $\alpha_{em}=(1-u^2)/\beth$	E3	---	test:test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings
-$\alpha_{em}=(1-u^2)/\beth$	E4	$\alpha_{em}=\frac{1-u^2}{\beth}$ $\frac1{120}$ $\frac1{125}$ $\frac3{361}$	test:test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings
+$\alpha_{em}=(1-u^2)/\beth$	E4	$\alpha_{em}=\frac{1-u^2}{\beth}$, $\beth=|W(E_4)|$ $\frac1{120}$ $\frac1{125}$ $\frac3{361}$	test:test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings
 $\alpha_{em}=(1-u^2)/\beth$	E5	$\alpha_{em}=\frac1{135}$	test:test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings
 $\alpha_{em}=(1-u^2)/\beth$	E6	---	test:test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings
 $\alpha_{em}=(1-u^2)/\beth$	E7	---	test:test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings
@@ -214,7 +213,6 @@ $\alpha_{em}=(1-u^2)/\beth$	holons	$\alpha_{em}=\frac{1-u^2}{\beth}$ $\frac1{128
 $\alpha_{em}=(1-u^2)/\beth$	waves	$\alpha_{em}=\frac{1-(fs_2/15E)^2}{\beth}$	test:test_layers_sheet.py::test_tick_laws_through_the_six_layers
 $\alpha_{em}=(1-u^2)/\beth$	E10	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
 $\alpha_{em}=(1-u^2)/\beth$	E11	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
-$\alpha_{em}=(1-u^2)/\beth$	screen	$\alpha_{em}=\frac{1-u^2}{\beth}$ $\frac1{128}$	test:test_layers_sheet.py::test_tick_laws_through_the_six_layers
 $\alpha_{em}=(1-u^2)/\beth$	lens	$\alpha_{em}=\frac{\operatorname{sech}^2 y}{\beth}$	test:test_layers_sheet.py::test_tick_laws_through_the_six_layers
 $\alpha_{em}=(1-u^2)/\beth$	E13	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
 $\alpha_{em}=(1-u^2)/\beth$	E14	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
@@ -228,12 +226,10 @@ $\alpha_W=1/\daleth$, $\alpha_s=1/\gimel$	E4	$\alpha_s=1/\gimel$ $\alpha_s=\frac
 $\alpha_W=1/\daleth$, $\alpha_s=1/\gimel$	E5	---	test:test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings
 $\alpha_W=1/\daleth$, $\alpha_s=1/\gimel$	E6	---	test:test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings
 $\alpha_W=1/\daleth$, $\alpha_s=1/\gimel$	E7	$b_3=2$	test:test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings
-$\alpha_W=1/\daleth$, $\alpha_s=1/\gimel$	holons	$\alpha_W=1/\daleth$ $\alpha_s=1/\gimel$ (put in)	test:test_layers_sheet.py::test_tick_laws_through_the_six_layers
 $\alpha_W=1/\daleth$, $\alpha_s=1/\gimel$	waves	$\alpha_s/\alpha_W=3$ $3$	test:test_layers_sheet.py::test_tick_laws_through_the_six_layers
 $\alpha_W=1/\daleth$, $\alpha_s=1/\gimel$	projection	$\alpha_W=\alpha_{em}/\sin^2\theta_W=1/\daleth$	test:test_layers_sheet.py::test_tick_laws_through_the_six_layers
 $\alpha_W=1/\daleth$, $\alpha_s=1/\gimel$	E10	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
 $\alpha_W=1/\daleth$, $\alpha_s=1/\gimel$	E11	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
-$\alpha_W=1/\daleth$, $\alpha_s=1/\gimel$	screen	$\alpha_s=\frac1{10}$ (put in)	test:test_layers_sheet.py::test_tick_laws_through_the_six_layers
 $\alpha_W=1/\daleth$, $\alpha_s=1/\gimel$	lens	$1/\alpha_s(y)=1/\alpha_s+\frac{b_0}{2\pi}y$	test:test_layers_sheet.py::test_tick_laws_through_the_six_layers
 $\alpha_W=1/\daleth$, $\alpha_s=1/\gimel$	E13	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
 $\alpha_W=1/\daleth$, $\alpha_s=1/\gimel$	E14	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
@@ -247,12 +243,10 @@ $\alpha_G=\alpha_{em}2^{-\beth}$	E4	$\alpha_G=\alpha_{em}2^{-\beth}$ $\alpha_G=\
 $\alpha_G=\alpha_{em}2^{-\beth}$	E5	$\alpha_G=\frac{2^{-120}}{135}$ (put in)	test:test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings
 $\alpha_G=\alpha_{em}2^{-\beth}$	E6	---	test:test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings
 $\alpha_G=\alpha_{em}2^{-\beth}$	E7	---	test:test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings
-$\alpha_G=\alpha_{em}2^{-\beth}$	holons	$\alpha_G=\alpha_{em}2^{-\beth}$ $2^{-127}$ (put in)	test:test_layers_sheet.py::test_tick_laws_through_the_six_layers
 $\alpha_G=\alpha_{em}2^{-\beth}$	waves	$\alpha_G=\frac{1-(fs_2/15E)^2}{\beth}2^{-\beth}$ (put in)	test:test_layers_sheet.py::test_tick_laws_through_the_six_layers
 $\alpha_G=\alpha_{em}2^{-\beth}$	projection	$\alpha_G=\frac{1-u^2}{\beth}2^{-\beth}$ $2^{-127}$ (put in)	test:test_layers_sheet.py::test_tick_laws_through_the_six_layers
 $\alpha_G=\alpha_{em}2^{-\beth}$	E10	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
 $\alpha_G=\alpha_{em}2^{-\beth}$	E11	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
-$\alpha_G=\alpha_{em}2^{-\beth}$	screen	$\alpha_G=2^{-127}$ (put in)	test:test_layers_sheet.py::test_tick_laws_through_the_six_layers
 $\alpha_G=\alpha_{em}2^{-\beth}$	lens	$\alpha_G=\frac{\operatorname{sech}^2 y}{\beth}2^{-\beth}$ (put in)	test:test_layers_sheet.py::test_tick_laws_through_the_six_layers
 $\alpha_G=\alpha_{em}2^{-\beth}$	E13	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
 $\alpha_G=\alpha_{em}2^{-\beth}$	E14	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
@@ -266,13 +260,10 @@ $N\alpha_G^2=16\beth$	E4	---	test:test_storeys_below.py::test_e1_to_e7_tick_laws
 $N\alpha_G^2=16\beth$	E6	---	test:test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings
 $N\alpha_G^2=16\beth$	E7	---	test:test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings
 $N\alpha_G^2=16\beth$	holon	$8\times240=16\beth$ $1920$	test:test_layers_sheet.py::test_tick_laws_through_the_six_layers
-$N\alpha_G^2=16\beth$	holons	$N\alpha_G^2=16\beth$ $1920$ (put in)	test:test_layers_sheet.py::test_tick_laws_through_the_six_layers
-$N\alpha_G^2=16\beth$	waves	$N\alpha_G^2=16\beth$ $1920$ (put in)	test:test_layers_sheet.py::test_tick_laws_through_the_six_layers
-$N\alpha_G^2=16\beth$	projection	$N\alpha_G^2=16\beth$ $1920$ (put in)	test:test_layers_sheet.py::test_tick_laws_through_the_six_layers
+$N\alpha_G^2=16\beth$	holons	$n_p\alpha_G^2=16\beth$ (put in)	test:test_layers_sheet.py::test_tick_laws_through_the_six_layers
 $N\alpha_G^2=16\beth$	E10	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
 $N\alpha_G^2=16\beth$	E11	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
-$N\alpha_G^2=16\beth$	screen	$N\alpha_G^2=16\beth$ $1920$ (put in)	test:test_layers_sheet.py::test_tick_laws_through_the_six_layers
-$N\alpha_G^2=16\beth$	lens	$N\alpha_G^2=16\beth$ $1920$ (put in)	test:test_layers_sheet.py::test_tick_laws_through_the_six_layers
+$N\alpha_G^2=16\beth$	lens	$H_0=\frac{c^3}{2Gn_pm_p}$ with $n_p\alpha_G^2=16\beth$: against Planck 2018 (put in)	test:test_layers_sheet.py::test_tick_laws_through_the_six_layers
 $N\alpha_G^2=16\beth$	E13	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
 $N\alpha_G^2=16\beth$	E14	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
 $N\alpha_G^2=16\beth$	E15	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
@@ -284,12 +275,12 @@ light	E4	---	test:test_storeys_below.py::test_e1_to_e7_concepts_born_and_cannot_
 light	E5	---	test:test_storeys_below.py::test_e1_to_e7_concepts_born_and_cannot_be
 light	E6	---	test:test_storeys_below.py::test_e1_to_e7_concepts_born_and_cannot_be
 light	E7	---	test:test_storeys_below.py::test_e1_to_e7_concepts_born_and_cannot_be
-light	E10	$m^2=0$ $\rho_{2}-1=1$ $c_w=\frac1{\sqrt2}$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
-light	E11	$m^2=0$ $\rho_{3}-1=0$ $c_w=\frac1{\sqrt3}$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
-light	E13	$m^2=0$ $\rho_{5}-1=0$ $c_w=\frac1{\sqrt5}$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
-light	E14	$m^2=0$ $\rho_{6}-1=1$ $c_w=\frac1{\sqrt6}$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
-light	E15	$m^2=0$ $\rho_{7}-1=0$ $c_w=\frac1{\sqrt7}$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
-light	E16	$m^2=0$ $\rho_{8}-1=7$ $c_w=\frac1{\sqrt8}$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
+light	E10	$m^2=0$ $\mathrm{HR}(2)-1=1$ $c_w=\frac1{\sqrt2}$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
+light	E11	$m^2=0$ $\mathrm{HR}(3)-1=0$ $c_w=\frac1{\sqrt3}$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
+light	E13	$m^2=0$ $\mathrm{HR}(5)-1=0$ $c_w=\frac1{\sqrt5}$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
+light	E14	$m^2=0$ $\mathrm{HR}(6)-1=1$ $c_w=\frac1{\sqrt6}$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
+light	E15	$m^2=0$ $\mathrm{HR}(7)-1=0$ $c_w=\frac1{\sqrt7}$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
+light	E16	$m^2=0$ $\mathrm{HR}(8)-1=7$ $c_w=\frac1{\sqrt8}$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
 distance	E1	$|u|=0$	test:test_storeys_below.py::test_e1_to_e7_concepts_born_and_cannot_be
 distance	E2	$|u|=\frac15$	test:test_storeys_below.py::test_e1_to_e7_concepts_born_and_cannot_be
 distance	E3	---	test:test_storeys_below.py::test_e1_to_e7_concepts_born_and_cannot_be
@@ -300,28 +291,28 @@ distance	E7	---	test:test_storeys_below.py::test_e1_to_e7_concepts_born_and_cann
 velocity	E3	---	test:test_storeys_below.py::test_e1_to_e7_concepts_born_and_cannot_be
 velocity	E6	$u=\frac13$	test:test_storeys_below.py::test_e1_to_e7_concepts_born_and_cannot_be
 velocity	E7	---	test:test_storeys_below.py::test_e1_to_e7_concepts_born_and_cannot_be
-velocity	E10	$|p|/T\le1$ $c_w=\frac1{\sqrt2}$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
-velocity	E11	$|p|/T\le1$ $c_w=\frac1{\sqrt3}$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
-velocity	E13	$|p|/T\le1$ $c_w=\frac1{\sqrt5}$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
-velocity	E14	$|p|/T\le1$ $c_w=\frac1{\sqrt6}$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
-velocity	E15	$|p|/T\le1$ $c_w=\frac1{\sqrt7}$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
-velocity	E16	$|p|/T\le1$ $c_w=\frac1{\sqrt8}$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
+velocity	E10	$|p|/p_0\le1$ $c_w=\frac1{\sqrt2}$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
+velocity	E11	$|p|/p_0\le1$ $c_w=\frac1{\sqrt3}$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
+velocity	E13	$|p|/p_0\le1$ $c_w=\frac1{\sqrt5}$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
+velocity	E14	$|p|/p_0\le1$ $c_w=\frac1{\sqrt6}$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
+velocity	E15	$|p|/p_0\le1$ $c_w=\frac1{\sqrt7}$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
+velocity	E16	$|p|/p_0\le1$ $c_w=\frac1{\sqrt8}$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
 energy	E5	---	test:test_storeys_below.py::test_e1_to_e7_concepts_born_and_cannot_be
 energy	E6	---	test:test_storeys_below.py::test_e1_to_e7_concepts_born_and_cannot_be
-energy	E10	$E=\frac12\sum c_j$ $T^2=\frac{1}2(\sum c_j)^2$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
-energy	E11	$E=\frac13\sum c_j$ $T^2=\frac{2}3(\sum c_j)^2$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
-energy	E13	$E=\frac15\sum c_j$ $T^2=\frac{4}5(\sum c_j)^2$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
-energy	E14	$E=\frac16\sum c_j$ $T^2=\frac{5}6(\sum c_j)^2$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
-energy	E15	$E=\frac17\sum c_j$ $T^2=\frac{6}7(\sum c_j)^2$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
-energy	E16	$E=\frac18\sum c_j$ $T^2=\frac{7}8(\sum c_j)^2$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
+energy	E10	$E=\frac12\sum c_j$ $p_0^2=\frac{1}2(\sum c_j)^2$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
+energy	E11	$E=\frac13\sum c_j$ $p_0^2=\frac{2}3(\sum c_j)^2$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
+energy	E13	$E=\frac15\sum c_j$ $p_0^2=\frac{4}5(\sum c_j)^2$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
+energy	E14	$E=\frac16\sum c_j$ $p_0^2=\frac{5}6(\sum c_j)^2$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
+energy	E15	$E=\frac17\sum c_j$ $p_0^2=\frac{6}7(\sum c_j)^2$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
+energy	E16	$E=\frac18\sum c_j$ $p_0^2=\frac{7}8(\sum c_j)^2$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
 momentum	E3	---	test:test_storeys_below.py::test_e1_to_e7_concepts_born_and_cannot_be
 momentum	E7	---	test:test_storeys_below.py::test_e1_to_e7_concepts_born_and_cannot_be
-momentum	E10	$|p|^2=\sum(c_j-E)^2$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
-momentum	E11	$|p|^2=\sum(c_j-E)^2$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
-momentum	E13	$|p|^2=\sum(c_j-E)^2$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
-momentum	E14	$|p|^2=\sum(c_j-E)^2$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
-momentum	E15	$|p|^2=\sum(c_j-E)^2$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
-momentum	E16	$|p|^2=\sum(c_j-E)^2$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
+momentum	E10	$|p|^2=\frac12(c_0-c_1)^2$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
+momentum	E11	$|p|^2=\sum_{j=0}^{2}(c_j-E)^2$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
+momentum	E13	$|p|^2=\sum_{j=0}^{4}(c_j-E)^2$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
+momentum	E14	$|p|^2=\sum_{j=0}^{5}(c_j-E)^2$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
+momentum	E15	$|p|^2=\sum_{j=0}^{6}(c_j-E)^2$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
+momentum	E16	$|p|^2=\sum_{j=0}^{7}(c_j-E)^2$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
 mass	E6	---	test:test_storeys_below.py::test_e1_to_e7_concepts_born_and_cannot_be
 mass	E10	$m^2=(\sum c)^2-\sum c^2$ $2$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
 mass	E11	$m^2=(\sum c)^2-\sum c^2$ $6$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
@@ -344,10 +335,10 @@ gravity	E6	---	test:test_storeys_below.py::test_e1_to_e7_concepts_born_and_canno
 gravity	E7	---	test:test_storeys_below.py::test_e1_to_e7_concepts_born_and_cannot_be
 gravity	E10	---	test:spacetime/test_higher.py::test_tangherlini_schwarzschild_from_modem_shares_for_d_ge_3
 gravity	E11	---	test:spacetime/test_higher.py::test_tangherlini_schwarzschild_from_modem_shares_for_d_ge_3
-gravity	E13	$N^2=1-\mu/R^2$ $u=\mu/(4\rho^2)$	test:spacetime/test_higher.py::test_tangherlini_schwarzschild_from_modem_shares_for_d_ge_3
-gravity	E14	$N^2=1-\mu/R^3$ $u=\mu/(4\rho^3)$	test:spacetime/test_higher.py::test_tangherlini_schwarzschild_from_modem_shares_for_d_ge_3
-gravity	E15	$N^2=1-\mu/R^4$ $u=\mu/(4\rho^4)$	test:spacetime/test_higher.py::test_tangherlini_schwarzschild_from_modem_shares_for_d_ge_3
-gravity	E16	$N^2=1-\mu/R^5$ $u=\mu/(4\rho^5)$	test:spacetime/test_higher.py::test_tangherlini_schwarzschild_from_modem_shares_for_d_ge_3
+gravity	E13	$N^2=1-\mu/R^2$ $u=\mu/(4r^2)$	test:spacetime/test_higher.py::test_tangherlini_schwarzschild_from_modem_shares_for_d_ge_3
+gravity	E14	$N^2=1-\mu/R^3$ $u=\mu/(4r^3)$	test:spacetime/test_higher.py::test_tangherlini_schwarzschild_from_modem_shares_for_d_ge_3
+gravity	E15	$N^2=1-\mu/R^4$ $u=\mu/(4r^4)$	test:spacetime/test_higher.py::test_tangherlini_schwarzschild_from_modem_shares_for_d_ge_3
+gravity	E16	$N^2=1-\mu/R^5$ $u=\mu/(4r^5)$	test:spacetime/test_higher.py::test_tangherlini_schwarzschild_from_modem_shares_for_d_ge_3
 area	E1	---	test:test_storeys_below.py::test_e1_to_e7_concepts_born_and_cannot_be
 area	E2	---	test:test_storeys_below.py::test_e1_to_e7_concepts_born_and_cannot_be
 area	E3	---	test:test_storeys_below.py::test_e1_to_e7_concepts_born_and_cannot_be
@@ -374,12 +365,12 @@ entropy	E4	$Q=6$	test:test_storeys_below.py::test_e1_to_e7_concepts_born_and_can
 entropy	E5	$h(\frac13)=\ln3-\frac23\ln2$	test:test_storeys_below.py::test_e1_to_e7_concepts_born_and_cannot_be
 entropy	E6	---	test:test_storeys_below.py::test_e1_to_e7_concepts_born_and_cannot_be
 entropy	E7	$Q=20$	test:test_storeys_below.py::test_e1_to_e7_concepts_born_and_cannot_be
-entropy	E10	$h(y)=\ln(2\cosh y)-y\tanh y$	test:spacetime/test_higher.py::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9
-entropy	E11	$h(y)=\ln(2\cosh y)-y\tanh y$	test:spacetime/test_higher.py::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9
-entropy	E13	$h(y)=\ln(2\cosh y)-y\tanh y$ $S=A_H/4$	test:spacetime/test_higher.py::test_tangherlini_schwarzschild_from_modem_shares_for_d_ge_3
-entropy	E14	$h(y)=\ln(2\cosh y)-y\tanh y$ $S=A_H/4$	test:spacetime/test_higher.py::test_tangherlini_schwarzschild_from_modem_shares_for_d_ge_3
-entropy	E15	$h(y)=\ln(2\cosh y)-y\tanh y$ $S=A_H/4$	test:spacetime/test_higher.py::test_tangherlini_schwarzschild_from_modem_shares_for_d_ge_3
-entropy	E16	$h(y)=\ln(2\cosh y)-y\tanh y$ $S=A_H/4$	test:spacetime/test_higher.py::test_tangherlini_schwarzschild_from_modem_shares_for_d_ge_3
+entropy	E10	$h(\ln\lambda_{10})$	test:spacetime/test_higher.py::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9
+entropy	E11	$h(\ln\lambda_{11})$	test:spacetime/test_higher.py::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9
+entropy	E13	$S=A_H/4=\Omega_{3}R_H^{3}/4$	test:spacetime/test_higher.py::test_tangherlini_schwarzschild_from_modem_shares_for_d_ge_3
+entropy	E14	$S=A_H/4=\Omega_{4}R_H^{4}/4$	test:spacetime/test_higher.py::test_tangherlini_schwarzschild_from_modem_shares_for_d_ge_3
+entropy	E15	$S=A_H/4=\Omega_{5}R_H^{5}/4$	test:spacetime/test_higher.py::test_tangherlini_schwarzschild_from_modem_shares_for_d_ge_3
+entropy	E16	$S=A_H/4=\Omega_{6}R_H^{6}/4$	test:spacetime/test_higher.py::test_tangherlini_schwarzschild_from_modem_shares_for_d_ge_3
 temperature	E3	---	test:test_storeys_below.py::test_e1_to_e7_concepts_born_and_cannot_be
 temperature	E7	---	test:test_storeys_below.py::test_e1_to_e7_concepts_born_and_cannot_be
 temperature	E10	$1/T=-2\ln\lambda_{10}$	test:spacetime/test_higher.py::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9
@@ -397,13 +388,12 @@ $c$	E6	---	test:test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings
 $c$	E7	---	test:test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings
 $c$	holons	$E^2-p^2=m^2$ $c=1$	test:test_layers_sheet.py::test_rates_and_couplings_through_the_six_layers
 $c$	waves	$15E\ge|fs_2|$ $c=1$	test:test_layers_sheet.py::test_rates_and_couplings_through_the_six_layers
-$c$	E10	$|p|/T=1$ $c_w=\frac1{\sqrt2}$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
-$c$	E11	$|p|/T=1$ $c_w=\frac1{\sqrt3}$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
-$c$	lens	$m=c(1-u^2)$ $c=1$	test:test_layers_sheet.py::test_rates_and_couplings_through_the_six_layers
-$c$	E13	$|p|/T=1$ $c_w=\frac1{\sqrt5}$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
-$c$	E14	$|p|/T=1$ $c_w=\frac1{\sqrt6}$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
-$c$	E15	$|p|/T=1$ $c_w=\frac1{\sqrt7}$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
-$c$	E16	$|p|/T=1$ $c_w=\frac1{\sqrt8}$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
+$c$	E10	$|p|/p_0=1$ $c_w=\frac1{\sqrt2}$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
+$c$	E11	$|p|/p_0=1$ $c_w=\frac1{\sqrt3}$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
+$c$	E13	$|p|/p_0=1$ $c_w=\frac1{\sqrt5}$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
+$c$	E14	$|p|/p_0=1$ $c_w=\frac1{\sqrt6}$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
+$c$	E15	$|p|/p_0=1$ $c_w=\frac1{\sqrt7}$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
+$c$	E16	$|p|/p_0=1$ $c_w=\frac1{\sqrt8}$	test:spacetime/test_higher.py::test_link_kinematics_and_light_speed_in_d_space_directions
 $k_B$	E1	---	test:test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings
 $k_B$	E2	$k_B=1$ $1/T=\ln\frac32$	test:test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings
 $k_B$	E3	---	test:test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings
@@ -413,7 +403,7 @@ $k_B$	E6	---	test:test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings
 $k_B$	E7	---	test:test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings
 $k_B$	holons	$k_B=1$ $1/T=\ln\frac{E_o^a+E_o^b}{E_e^a+E_e^b}$	test:test_layers_sheet.py::test_rates_and_couplings_through_the_six_layers
 $k_B$	waves	$k_B=1$ $1/T=\ln\frac{15E-fs_2}{15E+fs_2}$	test:test_layers_sheet.py::test_rates_and_couplings_through_the_six_layers
-$k_B$	projection	$k_B=1$ $1/T=-2\varphi$	test:test_layers_sheet.py::test_rates_and_couplings_through_the_six_layers
+$k_B$	projection	$k_B=1$ $1/T=-2\eta$	test:test_layers_sheet.py::test_rates_and_couplings_through_the_six_layers
 $k_B$	E10	$k_B=1$ $1/T=-2\ln\lambda_{10}$	test:spacetime/test_higher.py::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9
 $k_B$	E11	$k_B=1$ $1/T=-2\ln\lambda_{11}$	test:spacetime/test_higher.py::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9
 $k_B$	screen	$k_B=1$ $1/T=\ln\frac{c_0+c_2}{c_1+c_3}$	test:test_layers_sheet.py::test_rates_and_couplings_through_the_six_layers
@@ -429,11 +419,10 @@ $G$	E4	$\alpha_G=\frac{2^{-120}}{120}$ (put in)	test:test_storeys_below.py::test
 $G$	E5	---	test:test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings
 $G$	E6	---	test:test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings
 $G$	E7	---	test:test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings
-$G$	holons	$\alpha_G=\alpha\,2^{-\beth}$ $2^{-127}$ (put in)	test:test_layers_sheet.py::test_tick_laws_through_the_six_layers
 $G$	waves	$\alpha_G=\frac{1-(fs_2/15E)^2}{\beth}2^{-\beth}$ (put in)	test:test_layers_sheet.py::test_tick_laws_through_the_six_layers
 $G$	E10	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
 $G$	E11	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
-$G$	lens	$\alpha_G=\frac{\operatorname{sech}^2 y}{\beth}2^{-\beth}$ (put in)	test:test_layers_sheet.py::test_tick_laws_through_the_six_layers
+$G$	lens	$\alpha_G=\frac{\operatorname{sech}^2 y}{\beth}2^{-\beth}$: $2^{-127}$ at $u=-\frac14$, CODATA $\times1.0049$ (put in)	test:test_layers_sheet.py::test_tick_laws_through_the_six_layers
 $G$	E13	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
 $G$	E14	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
 $G$	E15	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
@@ -441,15 +430,14 @@ $G$	E16	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_
 $\alpha$	E1	---	test:test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings
 $\alpha$	E2	---	test:test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings
 $\alpha$	E3	---	test:test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings
-$\alpha$	E4	$\alpha=\frac{1-u^2}{\beth}$ $\frac1{120}$ $\frac1{125}$ $\frac3{361}$	test:test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings
-$\alpha$	E5	$\alpha=\frac1{135}$	test:test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings
+$\alpha$	E4	$\alpha_{em}=\frac{1-u^2}{\beth}$, $\beth=|W(E_4)|$ $\frac1{120}$ $\frac1{125}$ $\frac3{361}$	test:test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings
+$\alpha$	E5	$\alpha_{em}=\frac1{135}$	test:test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings
 $\alpha$	E6	---	test:test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings
 $\alpha$	E7	---	test:test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings
-$\alpha$	holons	$\alpha=\frac{1-u^2}{\beth}$ $\frac1{128}$	test:test_layers_sheet.py::test_tick_laws_through_the_six_layers
-$\alpha$	waves	$\alpha=\frac{1-(fs_2/15E)^2}{\beth}$	test:test_layers_sheet.py::test_tick_laws_through_the_six_layers
+$\alpha$	holons	$\alpha_{em}=\frac{1-u^2}{\beth}$ $\frac1{128}$	test:test_layers_sheet.py::test_tick_laws_through_the_six_layers
+$\alpha$	waves	$\alpha_{em}=\frac{1-(fs_2/15E)^2}{\beth}$	test:test_layers_sheet.py::test_tick_laws_through_the_six_layers
 $\alpha$	E10	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
 $\alpha$	E11	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
-$\alpha$	screen	$\alpha=\frac1{128}$	test:test_layers_sheet.py::test_tick_laws_through_the_six_layers
 $\alpha$	E13	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
 $\alpha$	E14	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
 $\alpha$	E15	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
@@ -458,14 +446,13 @@ $\sin^2\theta_W$	E1	---	test:test_storeys_below.py::test_e1_to_e7_tick_laws_and_
 $\sin^2\theta_W$	E2	$\frac{\mathrm{Tr}\,T_3^2}{\mathrm{Tr}\,Q^2}=\frac9{40}$ $\frac9{40}$	test:test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings
 $\sin^2\theta_W$	E3	$\frac3{20}$	test:test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings
 $\sin^2\theta_W$	E4	$\frac9{34}$	test:test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings
-$\sin^2\theta_W$	E5	$\frac9{40}$ $\alpha\omega=\frac29$	test:test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings
+$\sin^2\theta_W$	E5	$\frac{\mathrm{Tr}\,T_3^2}{\mathrm{Tr}\,Q^2}=\frac9{40}$ $\frac9{40}$	test:test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings
 $\sin^2\theta_W$	E6	$\frac3{10}$	test:test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings
 $\sin^2\theta_W$	E7	$\frac{27}{92}$	test:test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings
 $\sin^2\theta_W$	holons	$\frac{\mathrm{Tr}\,T_3^2}{\mathrm{Tr}\,Q^2}=\frac38$ $\frac38$	test:test_paper.py::test_charges_anomalies_and_weak_mixing_on_a_family_CRY_012_109_010
 $\sin^2\theta_W$	waves	$\sin^2\theta_W=\frac14\left(1-\left(\frac{fs_2}{15E}\right)^2\right)$	test:test_layers_sheet.py::test_rates_and_couplings_through_the_six_layers
 $\sin^2\theta_W$	E10	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
 $\sin^2\theta_W$	E11	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
-$\sin^2\theta_W$	screen	$\sin^2\theta_W=\frac{15}{64}$ $\frac{15}{64}$	test:test_layers_sheet.py::test_rates_and_couplings_through_the_six_layers
 $\sin^2\theta_W$	lens	$\sin^2\theta_W=\frac14\operatorname{sech}^2 y$ $\frac{15}{64}$	test:test_layers_sheet.py::test_rates_and_couplings_through_the_six_layers
 $\sin^2\theta_W$	E13	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
 $\sin^2\theta_W$	E14	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
@@ -482,7 +469,6 @@ $\alpha_s$	holons	$\alpha_s=1/\gimel$ $\frac1{10}$ (put in)	test:test_layers_she
 $\alpha_s$	waves	$\alpha_s/\alpha_W=3$ $3$	test:test_layers_sheet.py::test_tick_laws_through_the_six_layers
 $\alpha_s$	E10	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
 $\alpha_s$	E11	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
-$\alpha_s$	screen	$\alpha_s=\frac1{10}$ (put in)	test:test_layers_sheet.py::test_tick_laws_through_the_six_layers
 $\alpha_s$	E13	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
 $\alpha_s$	E14	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
 $\alpha_s$	E15	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9

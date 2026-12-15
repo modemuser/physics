@@ -55,24 +55,24 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
         "projection": (r"$u=\pm1$: $1-u^2=0$ ($N\psi^2$ owed at $u=-1$)", T + "modem/test_views.py::test_owed_the_interval_of_a_light_running_back"),
         "screen": (r"one link; parity $P(d)$ keeps time, negates momentum",
                    T + "modem/test_light.py::test_parity_keeps_time_and_negates_momentum"),
-        "lens": (r"light mass $m=c(1-u^2)$ if a carrier lifts it", F + "modem.lens.light_mass"),
+        "lens": (r"light mass $m_L=m_0(1-u^2)$ if a carrier lifts it", F + "modem.lens.light_mass"),
         "einstein": (r"$m=0$; bending $4M/b$", T + "laws/test_laws.py::test_CRY_086_light_bending"),
         "quantum": (r"a pair: $\cos2(a-b)$, CHSH $2\sqrt2$", T + "laws/test_laws.py::test_CRY_097_bells_value_two_sqrt_two"),
         "statistical": (r"horizon modes $\omega=1/(e^{2\pi E/\kappa}+1)$", F + "modem.dictionary.horizon_mode_share"),
-        "newton": (r"clock $n=1/N=1+M/\rho+O(M^2)$: bending $2M/b$ (half of $4M/b$)",
+        "newton": (r"clock $n=1/N=1+M/r+O(M^2)$: bending $2M/b$ (half of $4M/b$)",
                    T + "spacetime/test_gravity.py::test_CRY_NEW_272_light_newtonian"),
     },
     "time": {
         "holon": (r"the tick $W$, $W^{30}=1$: a day of 30 ticks", T + "laws/test_laws.py::test_CRY_080_recurrence_E8_returns_E9_does_not"),
         "holons": (r"shared clock: back after $\mathrm{lcm}(n_a,n_b)\mid30$ ticks; bonded $a+b$ divides it", T + "modem/test_modem.py::test_CRY_NEW_322_time_of_two_holons"),
         "waves": (r"clocks of 2, 3, 5; a root's period the lcm of those it lights", T + "modem/test_modem.py::test_period_is_ring_length"),
-        "projection": (r"$N=\alpha/\omega=e^{-2\varphi}$, $\psi^2=(2\omega)^2$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
+        "projection": (r"$N=\alpha/\omega=e^{-2\eta}$, $\psi^2=(2\omega)^2$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
         "screen": (r"tick $t$ onto link $\ell(t)$", F + "modem.links.link"),
         "lens": (r"$N=e^{-2y}$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
         "einstein": (r"$d\tau=N\,dt$; $1+z=N_2/N_1$", T + "test_paper.py::test_dictionary_redshift_velocity_heat_walk_bell"),
         "quantum": (r"unitarity", T + "laws/test_laws.py::test_CRY_064_unitarity"),
         "statistical": (r"cold start $\dot\omega=c\,\alpha\omega$, $N=e^{-ct}$", F + "modem.dictionary.cold_start_clock"),
-        "newton": (r"$N=1-M/\rho+O(M^2)$: the potential", T + "modem/test_views.py::test_newton_is_the_slow_limit"),
+        "newton": (r"$N=1-M/r+O(M^2)$: the potential", T + "modem/test_views.py::test_newton_is_the_slow_limit"),
     },
     "distance": {
         "holon": (r"$u$ a tick, back the next: a swing of $0,\frac1{19},\frac15,\frac13$ (128, 60, 40, 12 roots); never 1", T + "modem/test_seesaw.py::test_a_holons_distance_is_its_velocity_over_the_ticks"),
@@ -83,22 +83,22 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
         "screen": (r"a place moves by its summed bit along the tick's link", T + "modem/test_places.py::test_a_proton_is_one_place_and_moves_as_its_root"),
         "lens": (r"$\psi=e^{y}\operatorname{sech}y=1+\tanh y$; $\Delta x'=\Delta x\cosh y+\Delta t\sinh y$, interval kept",
                  T + "modem/test_momentum_lens.py::test_CRY_NEW_331_distance_at_the_lens"),
-        "einstein": (r"areal radius $R=\rho\psi^2$, $N^2=1-2M/R$", T + "test_paper.py::test_gravity_clock_ruler_and_schwarzschild_CRY_188"),
+        "einstein": (r"areal radius $R=r\psi^2$, $N^2=1-2M/R$", T + "test_paper.py::test_gravity_clock_ruler_and_schwarzschild_CRY_188"),
         "quantum": (r"light: half a cube side a step", T + "test_paper.py::test_dictionary_redshift_velocity_heat_walk_bell"),
         "statistical": (r"ruler from $B$ ticks: $\mathrm{Var}(\hat\psi)=\frac{1-u^2}{B}$, relative $N/B$ (ticks independent)",
                         T + "thermo/test_kinematics_stat.py::test_CRY_NEW_333_distance_statistical"),
-        "newton": (r"$\rho$; the pull $M/\rho^2$", T + "laws/test_laws.py::test_CRY_083_newtons_gravity"),
+        "newton": (r"$r$; the pull $M/r^2$", T + "laws/test_laws.py::test_CRY_083_newtons_gravity"),
     },
     "velocity": {
         "holon": (r"the sides' ratio $E_e:E_o$; one tick swaps them",
                   T + "modem/test_seesaw.py::test_one_tick_turns_the_seesaw_over"),
         "holons": (r"a push: $E_a\Delta u_a=-E_b\Delta u_b$", T + "modem/test_seesaw.py::test_inertia_a_push_changes_the_lighter_ones_velocity_more"),
         "waves": (r"$u=f s_2/15E$", T + "modem/test_seesaw.py::test_the_charges_are_the_day_sums_and_momentum_their_cross_term"),
-        "projection": (r"$u=\omega-\alpha=\tanh\varphi=\sin\theta$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
+        "projection": (r"$u=\omega-\alpha=\tanh\eta=\sin\theta$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
         "screen": (r"a boost rocks the seesaw, keeps $E_eE_o$",
                    T + "modem/test_seesaw.py::test_a_boost_rocks_the_seesaw_and_keeps_the_mass"),
-        "lens": (r"depth $y=\tfrac12\ln(E_e/E_o)=\varphi$, $u=\tanh y$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
-        "einstein": (r"$v=\tanh\varphi$; $v_1\oplus v_2=\frac{v_1+v_2}{1+v_1v_2}$", T + "modem/test_views.py::test_einstein_from_the_two_sides"),
+        "lens": (r"depth $y=\tfrac12\ln(E_e/E_o)=\eta$, $u=\tanh y$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
+        "einstein": (r"$v=\tanh\eta$; $v_1\oplus v_2=\frac{v_1+v_2}{1+v_1v_2}$", T + "modem/test_views.py::test_einstein_from_the_two_sides"),
         "quantum": (r"light: $d\omega/dk=\tfrac12$ (half a cube side a step)", T + "test_paper.py::test_dictionary_redshift_velocity_heat_walk_bell"),
         "statistical": (r"stream $\mathrm{Var}(\hat u)=\frac{1-u^2}{B}$; slow $\langle v^2\rangle=T/m$ ($e^{-E/T}$ put in)",
                         T + "thermo/test_kinematics_stat.py::test_CRY_NEW_269_velocity_statistical"),
@@ -112,8 +112,8 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
         "projection": (r"$B=E_e+E_o$", T + "modem/test_seesaw.py::test_energy_momentum_and_mass_in_one_place_the_modems_projection"),
         "screen": (r"$E(c)=\tfrac14\sum_jc_j$; a year's move $E\,(1,1,1,1)$",
                    T + "modem/test_recoil.py::test_owed_no_body_carries_momentum_over_the_year"),
-        "lens": (r"$E'=m\cosh(\varphi+y)=E\cosh y+p\sinh y$, $m$ kept", T + "modem/test_momentum_lens.py::test_CRY_NEW_330_energy_at_the_lens"),
-        "einstein": (r"$E=m\cosh\varphi$", T + "modem/test_views.py::test_einstein_from_the_two_sides"),
+        "lens": (r"$E'=m\cosh(\eta+y)=E\cosh y+p\sinh y$, $m$ kept", T + "modem/test_momentum_lens.py::test_CRY_NEW_330_energy_at_the_lens"),
+        "einstein": (r"$E=m\cosh\eta$", T + "modem/test_views.py::test_einstein_from_the_two_sides"),
         "quantum": (r"$E=\omega$, at rest $\omega=m$; slow: $i\partial_t\psi=-\nabla^2\psi/8\nu$",
                     T + "laws/test_laws.py::test_CRY_090_schroedinger_on_the_walk"),
         "statistical": (r"$p_i\propto2^{-E_i/\varepsilon}$ (Jaynes)",
@@ -129,21 +129,21 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
                    T + "modem/test_recoil.py::test_through_the_modem_momentum_is_a_cross_term_of_two_clocks"),
         "lens": (r"$p=E\tanh y=m\sinh y$; lens boost $p_\parallel'=p_\parallel\cosh y+E_\parallel\sinh y$",
                  T + "modem/test_momentum_lens.py::test_CRY_NEW_266_momentum_at_the_lens"),
-        "einstein": (r"$p=m\sinh\varphi$", T + "modem/test_views.py::test_einstein_from_the_two_sides"),
+        "einstein": (r"$p=m\sinh\eta$", T + "modem/test_views.py::test_einstein_from_the_two_sides"),
         "quantum": (r"$p=k$; translations kept (Noether)", T + "laws/test_laws.py::test_CRY_093_noether_on_the_tick"),
         "statistical": (r"E8: $\langle p\rangle=0$, $\langle p^2\rangle\to3$; slow: $\langle p^2\rangle=mT$ (weight $e^{-E/T}$ put in)",
                         T + "thermo/test_kinematics_stat.py::test_CRY_NEW_267_momentum_statistical"),
         "newton": (r"$p=mv+O(v^3)$; $m_a\Delta v_a=-m_b\Delta v_b$", T + "modem/test_views.py::test_newton_is_the_slow_limit"),
     },
     "mass": {
-        "holon": (r"$m^2=4E_eE_o$; families split by $\phi$: $34|39,\ 6\phi^2,\ 6/\phi^2$ ($d$, $L$); $e$ does not",
+        "holon": (r"$m^2=4E_eE_o$; the families of d and L split by the golden ratio: $34|39$, $6\phi^2$, $6/\phi^2$; of e not",
                   T + "modem/test_families_seesaw.py::test_the_families_split_by_the_golden_ratio"),
         "holons": (r"a pair: $m^2=m_a^2+m_b^2+4(E_e^aE_o^b+E_o^aE_e^b)$", T + "modem/test_seesaw.py::test_a_meeting_is_a_point_in_a_tetrahedron_of_four_corners"),
         "waves": (r"$m^2=E^2-p^2$ from $b_d$, $f$, $s_2$", T + "modem/test_seesaw.py::test_the_charges_are_the_day_sums_and_momentum_their_cross_term"),
         "projection": (r"$m^2=B^2(1-u^2)=4B^2\alpha\omega$", T + "modem/test_seesaw.py::test_energy_momentum_and_mass_in_one_place_the_modems_projection"),
         "screen": (r"$m^2=(\sum c)^2-|c|^2$; a body two lights back to back: $3E_eE_o$",
                    T + "modem/test_seesaw.py::test_a_body_is_two_lights_back_to_back"),
-        "lens": (r"field masses $D(y)=\sum_{d|30}\prod_{p|d}\mathrm{sech}^{2p}y\,D_d$: $y=0$ all, $y\to\infty$ steady",
+        "lens": (r"carrier masses $D(y)=\sum_{d|30}\prod_{p|d}\mathrm{sech}^{2p}y\,D_d$: $y=0$ all, $y\to\infty$ steady",
                  T + "modem/test_modem.py::test_focus_limits"),
         "einstein": (r"$m^2=E^2-p^2$", T + "modem/test_views.py::test_einstein_from_the_two_sides"),
         "quantum": (r"Klein--Gordon shell; Dirac", T + "laws/test_laws.py::test_CRY_089_klein_gordon_mass_shell"),
@@ -154,47 +154,49 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
     },
     "charge": {
         "holon": (r"$Y$, $T_3$, colour: the root's labels; $Q=T_3+Y$", T + "test_textbook_labels.py::test_charge_is_weak_isospin_plus_hypercharge"),
-        "holons": (r"two holons: charge $\alpha$, gravity $\alpha\,2^{-120}$; measured ratio $\times1.076$", T + "modem/test_modem.py::test_gravity_is_the_charge_halved_once_per_tick_of_the_body"),
+        "holons": (r"two holons: charge $\alpha_{em}$, gravity $\alpha_G=\alpha_{em}2^{-120}$; CODATA $\alpha_G/\alpha_{em}$: $\times1.076$", T + "modem/test_modem.py::test_gravity_is_the_charge_halved_once_per_tick_of_the_body"),
         "waves": (r"$f=\sum g_t=-6Y$ (steady wave), $s_2=\sum(-1)^tg_t=30T_3$ (wave of two)", T + "modem/test_seesaw.py::test_the_charges_are_the_day_sums_and_momentum_their_cross_term"),
-        "projection": (r"$\alpha=\frac{1-u^2}{120}$: $\frac1{128}$ at the hinge $u=-\frac14$", T + "modem/test_modem.py::test_the_fine_structure_constant_through_the_modem"),
+        "projection": (r"$\alpha_{em}=\frac{1-u^2}{120}$: $\frac1{128}$ at $u=-\frac14$", T + "modem/test_modem.py::test_the_fine_structure_constant_through_the_modem"),
         "screen": (r"$Y(-1,-1,-1,0)+T_3(1,1,1,-2)+$ colour", F + "modem.screen.charge_image"),
-        "lens": (r"the holon's $1/128$ read by the modem at $M_Z$ (Mercator distances, the $W$ counted): $1/\alpha(0)=137.06$", T + "atoms/test_alpha_from_the_hinge.py::test_the_hinge_read_at_the_z_with_the_w_gives_alpha_at_zero"),
-        "einstein": (r"comoving $-2\langle s,s\rangle=\tfrac32(1-v^2)$; $\partial_\mu F^{\mu\nu}=J^\nu$ ($\alpha$ put in, Maxwell borrowed)",
+        "lens": (r"the holon's $1/128$ read by the modem at $M_Z$ (Mercator distances, the $W$ counted): $1/\alpha_{em}(0)=137.06$ (the reading at $u=-\frac14$ put in; PDG masses)", T + "atoms/test_alpha_from_the_hinge.py::test_the_hinge_read_at_the_z_with_the_w_gives_alpha_at_zero"),
+        "einstein": (r"comoving $-2\langle s,s\rangle=\tfrac32(1-v^2)$; $\partial_\mu F^{\mu\nu}=J^\nu$ ($\alpha_{em}$ put in, Maxwell borrowed)",
                      T + "light/test_views.py::test_CRY_NEW_282_charge_relativistic"),
         "quantum": (r"anomalies cancel", T + "laws/test_laws.py::test_CRY_109_anomaly_cancellation"),
-        "statistical": (r"E8: $\langle Q\rangle=0$, $\langle Q^2\rangle\to\tfrac13$; Debye $G_D\to e^{-\kappa_D r}/r$ ($e^{-q\Phi/T},\alpha$ put in)",
+        "statistical": (r"E8: $\langle Q\rangle=0$, $\langle Q^2\rangle\to\tfrac13$; Debye $G_D\to e^{-\kappa_D r}/r$ ($e^{-q\Phi/T}$, $\alpha_{em}$ put in)",
                         T + "light/test_views.py::test_CRY_NEW_283_charge_statistical"),
-        "newton": (r"Gauss $(1-P)(2K_{\rm box})=\delta_0-\tfrac1n$; $F=\alpha\frac{q_1q_2}{r^2}$ ($\alpha$ put in)",
+        "newton": (r"Gauss $(1-P)(2K_{\rm box})=\delta_0-\tfrac1n$; $F=\alpha_{em}\frac{q_1q_2}{r^2}$ ($\alpha_{em}$ put in)",
                    T + "light/test_views.py::test_CRY_NEW_284_charge_newtonian"),
     },
     "gravity": {
         "holon": (r"$E=E_e+E_o$ rank-2 charge: universal pull, $F_2=-\tfrac98$ (source $M$ owed)",
                   T + "spacetime/test_gravity.py::test_CRY_NEW_280_gravity_in_the_holon"),
-        "holons": (r"two holons pull with $\alpha_G=\alpha\,2^{-120}=2^{-127}$ (halving per tick of the body put in); CODATA $\times1.0049$", T + "modem/test_modem.py::test_gravity_is_the_charge_halved_once_per_tick_of_the_body"),
+        "holons": (r"two holons pull with $\alpha_G=\alpha_{em}2^{-120}$ (halving per tick of the body put in)", T + "modem/test_modem.py::test_gravity_is_the_charge_halved_once_per_tick_of_the_body"),
         "waves": (r"$E=b_1+15b_2+10b_3+6b_5>0$: all four clocks couple (source $u$ owed)",
                   T + "spacetime/test_gravity.py::test_CRY_NEW_281_gravity_in_the_waves"),
-        "projection": (r"$u=M/2\rho$: $N=\frac{1-u}{1+u}$, $\psi^2=(1+u)^2$", F + "spacetime.gravity.clock"),
+        "projection": (r"$u=M/2r$: $N=\frac{1-u}{1+u}$, $\psi^2=(1+u)^2$", F + "spacetime.gravity.clock"),
         "screen": (r"$u=\tfrac{M}{2}G(x)$, $(1-P)G=\tfrac{\pi}{2}\delta_0$ ($G\to 1/r$ on four links)",
                    T + "spacetime/test_gravity.py::test_CRY_NEW_263_gravity_on_the_four_link_screen"),
-        "lens": (r"$y=\operatorname{artanh}\tfrac{M}{2\rho}=-\tfrac12\ln N$; $w_d\to 0$ ($d>1$) at $\rho\to\tfrac{M}{2}$",
+        "lens": (r"$y=\operatorname{artanh}\tfrac{M}{2r}=-\tfrac12\ln N$; $w_d\to 0$ ($d>1$) at $r\to\tfrac{M}{2}$",
                  T + "spacetime/test_gravity.py::test_CRY_NEW_264_gravity_at_the_lens"),
-        "einstein": (r"Schwarzschild $N^2=1-2M/R$; perihelion", T + "laws/test_laws.py::test_CRY_188_schwarzschild_from_the_shares"),
-        "quantum": (r"walk fall $(v/c)^2=1-\frac{\sin^2 m}{\sin^2(mN_0/N)}\to 1-(\tfrac{N}{N_0})^2$; turns at $\tfrac{m}{\pi-m}$",
-                    T + "spacetime/test_gravity.py::test_CRY_NEW_273_gravity_quantum_walk_fall"),
-        "statistical": (r"$S=A/4$ from $dM=T_H\,dS$ with Hawking\'s $T_H=1/8\pi M$ put in",
-                        T + "spacetime/test_gravity.py::test_CRY_NEW_274_gravity_statistical_horizon"),
-        "newton": (r"$M/\rho^2$; weight $=$ inertia", T + "laws/test_laws.py::test_CRY_160_weight_equals_inertia"),
+        "einstein": (r"$G_{ab}+\Lambda g_{ab}=8\pi G\,T_{ab}$ from $\delta Q=T\,dS$ on every local horizon; Schwarzschild's vacuum: residual $0$",
+                     T + "spacetime/test_jacobson.py::test_einstein_from_horizons"),
+        "quantum": (r"gravity entangles two bodies: $\Delta=\frac{Gm_am_bT}{\hbar}\sum_\pm\frac1{d_{ij}}$, each possibility read in the other's clock (Bose et al.)",
+                    T + "quantum/test_gravity_entangles.py::test_07_target_Bose_et_al_the_walks_phase_is_the_newtonian_phase"),
+        "statistical": (r"Hawking's $T_H=\kappa/2\pi=1/8\pi M$ from the crowd's count along light: $1/T=\ln(\alpha/\omega)=2\pi E/\kappa$",
+                        T + "spacetime/test_evaporation.py::test_hawking_temperature_from_the_crowds_count"),
+        "newton": (r"$M/r^2$; weight equals inertia", T + "laws/test_laws.py::test_CRY_160_weight_equals_inertia"),
     },
     "area": {
         "holon": None,
-        "holons": (r"a dark sphere of $N$ protons holds $S=4\pi N^2\,2^{-127}$: one nat at $N=2^{63.5}/\sqrt{4\pi}$", T + "spacetime/test_gravity.py::test_the_horizon_is_where_the_inversion_meets_itself"),
+        "holons": (r"a dark sphere of $n_p$ protons holds $S=4\pi n_p^2\,2^{-127}$: one nat at $n_p=2^{63.5}/\sqrt{4\pi}$", T + "spacetime/test_gravity.py::test_the_horizon_is_where_the_inversion_meets_itself"),
         "waves": None,
-        "projection": (r"$\rho\to M^2/4\rho$ swaps the poles, keeps $R=\rho\psi^2$, $N\to-N$; meets itself at the horizon $\rho=M/2$", T + "spacetime/test_gravity.py::test_the_horizon_is_where_the_inversion_meets_itself"),
+        "projection": (r"$r\to M^2/4r$ swaps the poles, keeps $R=r\psi^2$, $N\to-N$; meets itself at the horizon $r=M/2$", T + "spacetime/test_gravity.py::test_the_horizon_is_where_the_inversion_meets_itself"),
         "screen": None,
         "lens": None,
         "einstein": (r"horizon $R=2M$, $A=16\pi M^2$", T + "spacetime/test_gravity.py::test_CRY_NEW_274_gravity_statistical_horizon"),
         "quantum": None,
-        "statistical": (r"$S=A/4$: the surface holds the information ($T_H$ put in)", T + "spacetime/test_gravity.py::test_CRY_NEW_274_gravity_statistical_horizon"),
+        "statistical": (r"$S=A/4=4\pi M^2$ from $dM=T_H\,dS$ with the crowd's temperature; half of it radiated at $t=(1-2^{-3/2})\,t_{\rm evap}$ (Page)",
+                        T + "spacetime/test_evaporation.py::test_page_curve_over_the_evaporation"),
         "newton": None,
     },
     "information": {
@@ -206,7 +208,8 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
         "lens": None,
         "einstein": None,
         "quantum": None,
-        "statistical": (r"Shannon $H=-\sum p\log_2 p$; first law $dE=\varepsilon\,dH$", T + "thermo/test_information.py::test_CRY_NEW_16_shannon_and_jaynes_maxent"),
+        "statistical": (r"Page: $S(k)=S(n-k)$ for k of n bits radiated, greatest at $k=n/2$, nought at the end: the information comes out",
+                        T + "spacetime/test_evaporation.py::test_page_curve_turns_at_half_the_bits"),
         "newton": None,
     },
     "entropy": {
@@ -228,17 +231,17 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
         "holon": (r"$1/T=\ln(E_o/E_e)$ (0 on 128 at rest); tick $\ln(E_0/Q)$ (E8: $\ln\tfrac{21}{19}$)",
                   T + "thermo/test_temperature.py::test_CRY_NEW_260_temperature_in_the_holon_and_waves"),
         "holons": (r"summed sides: $1/T=\ln\frac{E_o^a+E_o^b}{E_e^a+E_e^b}$, the mediant; kept by recoil", T + "thermo/test_temperature.py::test_CRY_NEW_320_temperature_of_two_holons"),
-        "waves": (r"$1/T=\ln\frac{15E-fs_2}{15E+fs_2}$ (steady $\times$ two)",
+        "waves": (r"$1/T=\ln\frac{15E-fs_2}{15E+fs_2}$ (the steady clock times the clock of two)",
                   T + "thermo/test_temperature.py::test_CRY_NEW_260_temperature_in_the_holon_and_waves"),
-        "projection": (r"$1/T=\ln(\alpha/\omega)=-2\varphi$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
+        "projection": (r"$1/T=\ln(\alpha/\omega)=-2\eta$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
         "screen": (r"'$t$ mod 4': $1/T=\ln\frac{c_0+c_2}{c_1+c_3}$; default order: 0 a year",
                    T + "thermo/test_temperature.py::test_CRY_NEW_261_temperature_on_the_screen_and_lens"),
         "lens": (r"$1/T=-2y$; Tolman $T_{\rm loc}=T_\infty e^{2y}$",
                  T + "thermo/test_temperature.py::test_CRY_NEW_261_temperature_on_the_screen_and_lens"),
-        "einstein": (r"Tolman; horizon $T=1/8\pi M$", T + "laws/test_laws.py::test_CRY_111_tolmans_law"),
+        "einstein": (r"Tolman $TN=T_\infty$: $T^2(1-2M/R)=T_\infty^2$", T + "laws/test_laws.py::test_CRY_111_tolmans_law"),
         "quantum": (r"$\omega=1/(e^{1/T}+1)$ (Fermi)", T + "test_paper.py::test_dictionary_redshift_velocity_heat_walk_bell"),
         "statistical": (r"$1/T=dH/d\omega$", T + "thermo/test_information.py::test_CRY_NEW_18_two_sides_stream_temperature_exact"),
-        "newton": (r"$1/T=-2u+O(u^3)$; Tolman $T=T_\infty(1+M/\rho+O(M^2))$",
+        "newton": (r"$1/T=-2u+O(u^3)$; Tolman $T=T_\infty(1+M/r+O(M^2))$",
                    T + "thermo/test_temperature.py::test_CRY_NEW_270_temperature_newtonian"),
     },
 }
@@ -250,13 +253,13 @@ THINGS: dict[str, dict[str, tuple[str, str] | None]] = {
         "holon": (r"a root; one bit a tick, a day of 30", T + "laws/test_laws.py::test_CRY_080_recurrence_E8_returns_E9_does_not"),
         "holons": (NA, ONE_ROOT),
         "waves": (r"its brightness on each clock", T + "modem/test_modem.py::test_a_carriers_brightness_is_one_integer_quadratic_form"),
-        "projection": (r"its sides to $u=\tanh\varphi$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
+        "projection": (r"its sides to $u=\tanh\eta$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
         "screen": (r"light: one link a tick", T + "modem/test_momentum.py::test_light_speed_tick_by_tick_and_mass_in_the_year"),
-        "lens": (r"depth $y=\varphi$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
+        "lens": (r"depth $y=\eta$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
         "einstein": (r"$a,-a$ radiate two lights: $E=mc^2$",
                      T + "modem/test_light.py::test_e_equals_m_c_squared_opposites_radiate_two_lights_back_to_back"),
         "quantum": (r"the walk: light $\omega\approx|k|/2$", T + "test_paper.py::test_dictionary_redshift_velocity_heat_walk_bell"),
-        "statistical": (r"$1/T=-2\varphi$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
+        "statistical": (r"$1/T=-2\eta$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
         "newton": (r"inertia", T + "modem/test_seesaw.py::test_inertia_a_push_changes_the_lighter_ones_velocity_more"),
     },
     "quark, electron": {
@@ -265,7 +268,7 @@ THINGS: dict[str, dict[str, tuple[str, str] | None]] = {
         "waves": (r"$f=-6Y$, $s_2=30T_3$", T + "modem/test_seesaw.py::test_the_charges_are_the_day_sums_and_momentum_their_cross_term"),
         "projection": (r"$B$, $Bu$, $m^2$ from the two sides", T + "modem/test_seesaw.py::test_energy_momentum_and_mass_in_one_place_the_modems_projection"),
         "screen": (r"its charges as a point on the links", F + "modem.screen.charge_image"),
-        "lens": (r"field masses by depth", T + "modem/test_modem.py::test_focus_limits"),
+        "lens": (r"carrier masses by depth", T + "modem/test_modem.py::test_focus_limits"),
         "einstein": (r"$E^2-p^2=m^2$: $e$ 6, $u$ 12, $d$ 14, $L$ $6\sqrt6$, $Q$ $6\sqrt{10}$ (PDG ratios owed)",
                      T + "particles/test_kinematics.py::test_CRY_NEW_285_quark_electron_relativistic"),
         "quantum": (r"Dirac's equation", T + "laws/test_laws.py::test_CRY_088_dirac"),
@@ -284,7 +287,7 @@ THINGS: dict[str, dict[str, tuple[str, str] | None]] = {
                  T + "nuclei/test_nucleon_views.py::test_CRY_NEW_289_nucleon_lens"),
         "einstein": (r"$m_p=m_n=6\sqrt6$; PDG $m_p\gg 3m_q$, $m_n-m_p>m_e$ (splitting owed)",
                      T + "nuclei/test_nucleon_views.py::test_CRY_NEW_290_nucleon_relativistic"),
-        "quantum": (r"3-quark singlet $Q=1,0$; $n=p+w$; $\pi^0=1$; $u=\sqrt{45}/m_N$",
+        "quantum": (r"3-quark singlet $Q=1,0$; $n=p+w$; $\pi^0=1$; $\Delta x=\sqrt{45}/m_N$",
                     T + "nuclei/test_nucleon_views.py::test_CRY_NEW_291_nucleon_quantum"),
         "statistical": (r"10 slots; 90 $p$, 84 $n$ triples; $n/p=e^{-\Delta m/T}$ ($\Delta m$ PDG, $e^{-E/T}$ put in)",
                         T + "nuclei/test_nucleon_views.py::test_CRY_NEW_292_nucleon_statistical"),
@@ -301,7 +304,7 @@ THINGS: dict[str, dict[str, tuple[str, str] | None]] = {
                    T + "nuclei/test_nucleus_views.py::test_CRY_NEW_296_nucleus_screen"),
         "lens": (r"$y=\operatorname{artanh}\tfrac{N-Z}{5A}$; 1-root $d$: $b_2=b_3=0$",
                  T + "nuclei/test_nucleus_views.py::test_CRY_NEW_297_nucleus_lens"),
-        "einstein": (r"IAEA $B>0$ ($M<Zm_p+Nm_n$); peak $B/A$ at Fe/Ni; $\beta,\alpha$ $Q$-values",
+        "einstein": (r"IAEA $B>0$ ($M<Zm_p+Nm_n$); peak $B/A$ at Fe/Ni; beta and alpha decay $Q$-values",
                      T + "nuclei/test_nucleus_views.py::test_CRY_NEW_298_nucleus_relativistic"),
         "quantum": (r"light nuclei without a measured pin", T + "nuclei/test_few_body.py::test_the_scale_without_the_deuterons_pin"),
         "statistical": (r"the whole chart's binding", T + "nuclei/test_chart.py::test_whole_table_mean_miss"),
@@ -314,12 +317,12 @@ THINGS: dict[str, dict[str, tuple[str, str] | None]] = {
         "waves": (r"neutral: the charges cancel", T + "particles/test_particles.py::test_hydrogen_is_neutral_and_a_family_cancels"),
         "projection": (r"$p,e$: $u=-\tfrac15$; $n,\nu$: $u=+\tfrac15$; the four at rest, $m=60=\frac{24\sqrt6}{\sqrt{1-u^2}}$", T + "atoms/test_binding.py::test_the_four_holons_through_the_projection"),
         "screen": (r"four places held by the bond, at rest, on every slot pair; $p,e$ alone part on 30 of 90", T + "atoms/test_binding.py::test_the_four_holons_hold_as_one_body_at_rest"),
-        "lens": (r"levels $=\mu\,\mathrm{sech}\,y$, $\tanh y=Z\alpha/n$ (Bohr speed): all 386 NIST levels of H, D, He$^+$, Li$^{2+}$ $=$ lens $+$ Lamb ($\alpha$ put in)", T + "atoms/test_binding.py::test_every_hydrogen_like_level_is_the_lens_plus_the_lamb_shift"),
+        "lens": (r"levels $=\mu\,\mathrm{sech}\,y$, $\tanh y=Z\alpha_{em}/n$ (Bohr speed): all 386 NIST levels of H, D, He$^+$, Li$^{2+}$ $=$ lens $+$ Lamb ($\alpha_{em}$ put in)", T + "atoms/test_binding.py::test_every_hydrogen_like_level_is_the_lens_plus_the_lamb_shift"),
         "einstein": (r"Dirac's levels", T + "atoms/test_field.py::test_dirac_one_electron_levels"),
-        "quantum": (r"levels $1,\tfrac14,\tfrac19$ from the walk's kernel ($\alpha$ put in)",
+        "quantum": (r"levels $1,\tfrac14,\tfrac19$ from the walk's kernel ($\alpha_{em}$ put in)",
                     T + "light/test_kernel.py::test_hydrogen_levels_and_lines_from_light_kernel"),
         "statistical": (r"1s as an ensemble of constructions", T + "thermo/test_boltzmann.py::test_CRY_NEW_24_jaynes_1s_and_measures"),
-        "newton": (r"Bohr: $B=\tfrac12\mu\alpha^2$, kinetic energy at $v=\alpha$", T + "atoms/test_binding.py::test_bohr_is_the_slow_limit_of_the_lens"),
+        "newton": (r"Bohr: $B=\tfrac12\mu\alpha_{em}^2$, kinetic energy at $v=\alpha_{em}$", T + "atoms/test_binding.py::test_bohr_is_the_slow_limit_of_the_lens"),
     },
     "the elements": {
         "holon": (NA, ONE_ROOT), "holons": None,
@@ -346,7 +349,7 @@ THINGS: dict[str, dict[str, tuple[str, str] | None]] = {
         "screen": (r"two hydrogens close one place as the even singlet",
                    T + "atoms/test_valence.py::test_two_hydrogens_close_one_place_as_the_even_singlet"),
         "lens": None,
-        "einstein": (r"H$_2$ $D_0/2m_H\approx 1.3\times 10^{-9}$; Dirac shift $\alpha^2/4$ ($\alpha$ put in)",
+        "einstein": (r"H$_2$ $D_0/2m_H\approx 1.3\times 10^{-9}$; Dirac shift $\alpha_{em}^2/4$ ($\alpha_{em}$ put in)",
                      T + "molecules/test_molecule_views.py::test_CRY_NEW_311_molecule_relativistic"),
         "quantum": (r"H$_2^+$ binds near $2a$; H$_2$ only in the singlet; water bent",
                     T + "molecules/test_hydrogen.py::test_h2plus_binds_near_two_radii_and_h2_binds_only_in_the_singlet"),
@@ -361,7 +364,7 @@ THINGS: dict[str, dict[str, tuple[str, str] | None]] = {
         "projection": (r"$B=420n$, $Bu=-36n$, $u=-\tfrac{3}{35}$",
                        T + "molecules/test_water_views.py::test_CRY_NEW_315_water_projection"),
         "screen": None, "lens": None,
-        "einstein": (r"$^{16}$O defect $\approx 7.5\times 10^{-3}$ (IAEA); O $1s$ Dirac shift $(8\alpha)^2/4$ ($\alpha$ put in)",
+        "einstein": (r"$^{16}$O defect $\approx 7.5\times 10^{-3}$ (IAEA); O $1s$ Dirac shift $(8\alpha_{em})^2/4$ ($\alpha_{em}$ put in)",
                      T + "molecules/test_water_views.py::test_CRY_NEW_318_water_relativistic"),
         "quantum": (r"two molecules repel on the coarse net", T + "molecules/test_water.py::test_water_dimer_repels_on_coarse_net"),
         "statistical": None, "newton": None,
@@ -395,7 +398,7 @@ CONSTANTS: dict[str, dict] = {
         "projection": (r"$E^2-p^2=m^2$, $|u|\le1$", T + "modem/test_seesaw.py::test_energy_momentum_and_mass_in_one_place_the_modems_projection"),
         "screen": (r"light: half a cube side a step", T + "test_paper.py::test_dictionary_redshift_velocity_heat_walk_bell"),
         "lens": None,
-        "einstein": (r"$v=\tanh\varphi<1$; $E=m\cosh\varphi$", T + "modem/test_views.py::test_einstein_from_the_two_sides"),
+        "einstein": (r"$v=\tanh\eta<1$; $E=m\cosh\eta$", T + "modem/test_views.py::test_einstein_from_the_two_sides"),
         "quantum": None, "statistical": None,
         "newton": (r"$c\to\infty$: $E=m+\tfrac12mv^2$, $p=mv$", T + "modem/test_views.py::test_newton_is_the_slow_limit"),
     },
@@ -414,32 +417,33 @@ CONSTANTS: dict[str, dict] = {
     },
     r"$G$": {
         "ties": ("gravity", "mass", "area", "information"),
-        "holon": (r"$\alpha_G=\alpha\,2^{-120}=2^{-127}$: the charge halved once per tick of the body (put in); CODATA $\times1.0049$", T + "modem/test_modem.py::test_gravity_is_the_charge_halved_once_per_tick_of_the_body"),
+        "holon": (r"$\alpha_G=\alpha_{em}2^{-\beth}$ at rest: $\frac{2^{-120}}{120}$: the charge halved once per tick of the body (put in)",
+                  T + "e8/test_series_overview.py::test_the_laws_carry_the_ticks"),
         "holons": None, "waves": None,
-        "projection": (r"$u=GM/2\rho$ with $G=1$: $N=\frac{1-u}{1+u}$", F + "spacetime.gravity.clock"),
+        "projection": (r"$u=GM/2r$ with $G=1$: $N=\frac{1-u}{1+u}$", F + "spacetime.gravity.clock"),
         "screen": (r"$u=\tfrac{M}{2}G(x)$, $G(x)\to1/r$ on four links", T + "spacetime/test_gravity.py::test_CRY_NEW_263_gravity_on_the_four_link_screen"),
         "lens": None,
         "einstein": (r"Schwarzschild $N^2=1-2M/R$", T + "laws/test_laws.py::test_CRY_188_schwarzschild_from_the_shares"),
         "quantum": None, "statistical": None,
-        "newton": (r"$M/\rho^2$", T + "laws/test_laws.py::test_CRY_083_newtons_gravity"),
+        "newton": (r"$M/r^2$", T + "laws/test_laws.py::test_CRY_083_newtons_gravity"),
     },
     r"$\alpha$": {
         "ties": ("charge",),
-        "holon": (r"the body $4\times30=120$ ticks: $1/\alpha=120$ at $u=0$", T + "test_paper.py::test_frame_is_four_days_120_is_four_times_30_CRY_1475"),
+        "holon": (r"the body $4\times30=120$ ticks: $1/\alpha_{em}=120$ at $u=0$", T + "test_paper.py::test_frame_is_four_days_120_is_four_times_30_CRY_1475"),
         "holons": None, "waves": None,
-        "projection": (r"$\alpha=\frac{1-u^2}{120}$; $\tfrac1{128}$ at the hinge $u=-\tfrac14$", FINE),
+        "projection": (r"$\alpha_{em}=\frac{1-u^2}{120}$; $\tfrac1{128}$ at $u=-\tfrac14$", FINE),
         "screen": None,
-        "lens": (r"$\tfrac1{128}$ at $M_Z$, each pair by $\frac{N_cQ^2}{3\pi}\ln\frac{\mu^2}{m^2}$, the $W$ at $-\tfrac{21}4$: $1/\alpha(0)=137.06$",
+        "lens": (r"$\tfrac1{128}$ at $M_Z$, each pair by $\frac{N_cQ^2}{3\pi}\ln\frac{\mu^2}{m^2}$, the $W$ at $-\tfrac{21}4$: $1/\alpha_{em}(0)=137.06$",
                  T + "atoms/test_alpha_from_the_hinge.py::test_the_hinge_read_at_the_z_with_the_w_gives_alpha_at_zero"),
         "einstein": None,
-        "quantum": (r"one pair screens $0$ at zero energy, far above $\tfrac{\alpha}{3\pi}N_cQ^2(2L-\tfrac53)$", T + "modem/test_modem.py::test_the_screening_of_the_charge_by_pairs"),
+        "quantum": (r"one pair screens $0$ at zero energy, far above $\tfrac{\alpha_{em}}{3\pi}N_cQ^2(2L-\tfrac53)$", T + "modem/test_modem.py::test_the_screening_of_the_charge_by_pairs"),
         "statistical": None, "newton": None,
     },
     r"$\sin^2\theta_W$": {
         "ties": ("charge",),
         "holon": (r"$\mathrm{Tr}\,T_3^2/\mathrm{Tr}\,Q^2=\tfrac38$ on a family", FAMILY),
         "holons": None, "waves": None,
-        "projection": (r"$\alpha\omega=\frac{1-u^2}{4}$; $\tfrac{15}{64}$ at the hinge", FINE),
+        "projection": (r"$\alpha\omega=\frac{1-u^2}{4}$; $\tfrac{15}{64}$ at $u=-\tfrac14$", FINE),
         "screen": None, "lens": None, "einstein": None, "quantum": None, "statistical": None, "newton": None,
     },
     r"$\alpha_s$": {
@@ -455,15 +459,18 @@ CONSTANTS: dict[str, dict] = {
         "ties": ("mass",),
         "holon": (r"mirror roots of equal weight: both days $15$, ratio $1$", T + "nuclei/test_day_split.py::test_nucleon_and_lepton_days_split_15"),
         "holons": None, "waves": None, "projection": None, "screen": None,
-        "lens": (r"the net's best single-step scale ratio misses $m_p/m_e$ by $2.5$ per cent",
+        "lens": (r"the net's single-step scale ratios: none reaches $m_p/m_e$ (a negative audit against CODATA)",
                  T + "atoms/test_hydrogen.py::test_scale_ratio_audit_pins_alpha_and_mass_ratio"),
         "einstein": None, "quantum": None, "statistical": None, "newton": None,
     },
     r"$m_\mu/m_e$, $m_\tau/m_\mu$": {
         "ties": ("mass",),
-        "holon": None,
-        "holons": None,
-        "waves": (r"$\sqrt{m_k}\propto1+\sqrt2\cos(\delta+\tfrac{2\pi k}{3})$: $Q=\tfrac23$ for every $\delta$", T + "test_paper.py::test_koide_two_thirds_for_every_phase_CRY_664"),
+        "holon": (r"E8's triangle: $T=|x|\,1+|\lambda|(uP+\bar uP^{-1})$, $|x|^2=\frac43$, $|\lambda|^2=\frac23$: $Q=\frac23$ for every phase",
+                  T + "particles/test_koide_table.py::test_the_centre_and_arm_table_is_koides"),
+        "holons": (r"three events of two round the family cycle: $H_{12}+H_{23}+H_{31}=1+s(uP+\bar uP^{-1})$, $s^2=\frac12$",
+                   T + "particles/test_koide_table.py::test_three_events_of_two_are_the_centre_and_arm_table"),
+        "waves": (r"the circulant $T=d\,1+cP+\bar cP^{-1}$: $Q=\frac13(1+2|c|^2/d^2)$, $\frac23$ at $|c|/d=1/\sqrt2$",
+                  T + "particles/test_koide_table.py::test_the_circulant_law"),
         "projection": (r"$\sqrt{m_k}$ at $\delta=\tfrac29$", F + "modem.projection.koide_sqrt_masses"),
         "screen": None,
         "lens": (r"places $\ln\frac{m_\mu}{m_e}$, $\ln\frac{m_\tau}{m_\mu}$ at $\delta=\tfrac29$ against the PDG masses", T + "modem/test_modem.py::test_the_screenings_weights_and_the_leptons_places"),
@@ -495,7 +502,7 @@ _LE = T + "laws/test_established.py::"
 _VB = T + "laws/test_views_of_the_basics.py::"
 CUBE: dict[str, dict[str, tuple[str, str] | None]] = {
     "c": {
-        "Einstein": (r"Einstein $E=m\cosh\varphi$, $p=m\sinh\varphi$, $m^2=E^2-p^2$", T + "modem/test_views.py::test_einstein_from_the_two_sides"),
+        "Einstein": (r"Einstein $E=m\cosh\eta$, $p=m\sinh\eta$, $m^2=E^2-p^2$", T + "modem/test_views.py::test_einstein_from_the_two_sides"),
         "Lorentz": (r"Lorentz: the interval kept, $\Delta t'=\gamma\,\Delta t$, $L'=L/\gamma$", _LW + "test_CRY_075_lorentz_transformations"),
         "time dilation": (r"time dilation: a moving walker ticks slower (light clock, twins)", _LW + "test_CRY_149_time_dilation_from_speed"),
         "E=mc2": (r"$E=mc^2$: $a,-a$ radiate two lights", ROWS["light"]["holons"][1]),
@@ -507,9 +514,9 @@ CUBE: dict[str, dict[str, tuple[str, str] | None]] = {
         "Schroedinger": (r"slow: Schr\"odinger $i\partial_t\psi=-\nabla^2\psi/8\nu$", _LW + "test_CRY_090_schroedinger_on_the_walk"),
         "Born": (r"Born $p=|\psi|^2$: Gleason on E8's 120 lines", _LW + "test_CRY_096_borns_rule_gleason_on_120_lines"),
         "Bell": (r"Bell: CHSH $2\sqrt2$", _LW + "test_CRY_097_bells_value_two_sqrt_two"),
-        "Coulomb": (r"Coulomb $e^2/4\pi\varepsilon_0=\alpha\,\hbar c$: at $\hbar$, $\alpha$ in between",
+        "Coulomb": (r"Coulomb $e^2/4\pi\varepsilon_0=\alpha_{em}\hbar c$: at $\hbar$, $\alpha_{em}$ in between",
                     T + "test_si.py::test_coulomb_alpha_is_the_one_pure_number_charge_brings"),
-        "electrical standards": (r"von Klitzing $h/e^2=\mu_0c/2\alpha$; Josephson $2e/h$ (charge to the first power)",
+        "electrical standards": (r"von Klitzing $h/e^2=\mu_0c/2\alpha_{em}$; Josephson $2e/h$ (charge to the first power)",
                                  T + "test_si.py::test_the_electrical_standards_sit_where_charge_puts_them"),
         "Coulomb on the net": (r"Coulomb on the net: the walk's 1s is Brown--Ravenhall's",
                                T + "atoms/test_coulomb_from_the_net.py::test_with_two_chiralities_the_1s_is_brown_and_ravenhalls_not_klein_gordons"),
@@ -520,12 +527,12 @@ CUBE: dict[str, dict[str, tuple[str, str] | None]] = {
         "perihelion": (r"perihelion $6\pi M/p$ a turn", _LW + "test_CRY_144_perihelion_advance"),
         "bending": (r"light bending $4M/b$", _LW + "test_CRY_086_light_bending"),
         "redshift": (r"redshift $1+z=N_2/N_1$", _LW + "test_CRY_084_gravitational_redshift"),
-        "Shapiro": (r"Shapiro $1/C=1+2M/\rho+O(M^2)$", _LW + "test_CRY_085_shapiro_delay"),
-        "Newton": (r"slow: Newton $M/\rho^2$; weight $=$ inertia", _LW + "test_CRY_083_newtons_gravity"),
+        "Shapiro": (r"Shapiro $1/C=1+2M/r+O(M^2)$", _LW + "test_CRY_085_shapiro_delay"),
+        "Newton": (r"slow: Newton $M/r^2$; weight $=$ inertia", _LW + "test_CRY_083_newtons_gravity"),
     },
     "hbar G": {
         "COW": (r"COW: phase $mghT/\hbar$ from the clock $N$", _LE + "test_H_093_colella_overhauser_werner_phase"),
-        "walk fall": (r"the walk falls: $(v/c)^2\to1-(N/N_0)^2$", ROWS["gravity"]["quantum"][1]),
+        "walk fall": (r"the walk falls: $(v/c)^2\to1-(N/N_0)^2$", T + "spacetime/test_gravity.py::test_CRY_NEW_273_gravity_quantum_walk_fall"),
         "alpha_G": (r"$\alpha_G=\frac{Gm_p^2}{\hbar c}=(m_p/m_P)^2$: $2^{-127}$ (put in)",
                     _VB + "test_alpha_G_in_quantum_is_the_proton_mass_over_the_planck_mass_squared"),
         "gravity entangles": (r"gravity entangles two bodies: two possibilities for each place, each read in the "
@@ -551,10 +558,10 @@ CUBE: dict[str, dict[str, tuple[str, str] | None]] = {
         "barometric": (r"slow: barometric $n\propto e^{-mgz/k_BT}$", _VB + "test_newton_inverse_T_is_the_barometric_formula"),
     },
     "hbar G k_B": {
-        "Bekenstein-Hawking": (r"Bekenstein--Hawking $S=A/4$ from $dM=T_H\,dS$ ($T_H$ put in)", ROWS["gravity"]["statistical"][1]),
+        "Bekenstein-Hawking": (r"Bekenstein--Hawking $S=A/4$ from $dM=T_H\,dS$, $T_H$ from the crowd's count", ROWS["area"]["statistical"][1]),
         "surface gravity": (r"$\kappa=1/4M$, $T=\kappa/2\pi$: $T\,dS=dM$", _LE + "test_H_028_kappa_one_over_four_M_and_first_law"),
         "horizon modes": (r"horizon modes $\omega=1/(e^{2\pi E/\kappa}+1)$", ROWS["light"]["statistical"][1]),
-        "a dark sphere of protons": (r"a dark sphere of $N$ protons: $S=4\pi N^2\,2^{-127}$ (put in)", ROWS["area"]["holons"][1]),
+        "a dark sphere of protons": (r"a dark sphere of $n_p$ protons: $S=4\pi n_p^2\,2^{-127}$ (put in)", ROWS["area"]["holons"][1]),
         "Hawking spectrum": (r"Hawking's thermal spectrum: the reader at the peel rate $\kappa$ reads $e^{-2\pi W/\kappa}$, the crowd's share",
                              T + "spacetime/test_horizons.py::test_hawking_thermal_spectrum_is_the_crowds_share"),
         "evaporation": (r"Hawking's evaporation: $P=\sigma AT_H^4=\frac{1}{15360\pi M^2}$, $t=5120\pi M_0^3$ (photons, no greybody factors)",
@@ -696,7 +703,7 @@ SERIES: dict[int, dict] = {
         "roots": (r"infinite; $\delta=\theta+a_9$ imaginary, norm $0$", ROOTS_N),
         "Coxeter": (r"a shear: $(x-1)^2\Phi_2\Phi_3\Phi_5$, no finite order", COX),
         "numbers": (r"$\pi$ and logarithms: $\theta=\arcsin u$, light at $\frac{\pi}{2}$; "
-                    r"$\varphi=\frac12\ln\frac{1+u}{1-u}$: the reals", PROJ_NUMBERS),
+                    r"$\eta=\frac12\ln\frac{1+u}{1-u}$: the reals", PROJ_NUMBERS),
         "lives here": (r"the waves: steady $+$ clocks 2, 3, 5 of ranks 1, 2, 4", COX),
     },
     10: _lorentz(10, "1.17628", "", 10, "the web") | {
@@ -774,7 +781,7 @@ BORN = _SO + "test_the_constants_are_born_below_the_holon"
 _CLK = {1: "2", 2: "2, 2", 3: "2, 3", 4: "5", 5: "2, 8", 6: "3, 12", 7: "2, 18"}
 _RTS = {1: 1, 2: 2, 3: 4, 4: 10, 5: 20, 6: 36, 7: 63}
 _WEY = {1: "2", 2: "4", 3: "12", 4: "120", 5: "1920", 6: "51840", 7: "2903040"}
-_GOLD = {4: r", $\varphi=2\cos\frac\pi5$"}
+_GOLD = {4: r", $\phi=2\cos\frac\pi5$"}
 SIDES = _SO + "test_the_sides_are_born_storey_by_storey"
 # born at each storey (E_n's roots inside E8's): only the values no lower storey had
 _E_BORN = {1: "$14$", 2: "$15$", 3: "$12$", 4: "$6$, $19$", 7: "$20$"}
@@ -799,25 +806,25 @@ UNITS[8] = _storey(
     energy=(r"$E=E_e+E_o$: $6,12,14,15,19,20,30$", HOLON_UNITS),
     momentum=(r"$p=E_e-E_o$: $0,\pm1,\pm3,\pm5$", HOLON_UNITS),
     mass=(r"$m=2\sqrt{E_eE_o}$: $6,12,14,20,30$; $10\sqrt2,6\sqrt6,6\sqrt{10}$", HOLON_UNITS),
-    charge=(r"$1/\alpha=120$ at $u=0$", CONSTANTS[r"$\alpha$"]["holon"][1]),
-    gravity=(r"$\alpha_G=\alpha\,2^{-120}$ (put in)", CONSTANTS[r"$G$"]["holon"][1]),
+    charge=(r"$1/\alpha_{em}=120$ at $u=0$", CONSTANTS[r"$\alpha$"]["holon"][1]),
+    gravity=(r"$\alpha_G=\alpha_{em}2^{-120}$ (put in)", CONSTANTS[r"$G$"]["holon"][1]),
     information=(r"$1$ bit a tick; $8$ a chronon", _R("information", "holon")),
     entropy=(r"$\ln\binom{B}{Q}$", _R("entropy", "holon")),
     temperature=(r"$1/T=\ln\frac{E_o}{E_e}$: $0,\ln\frac{10}9,\ln\frac32,\ln2$", _R("temperature", "holon")),
 )
 UNITS[9] = _storey(
     light=(r"$u=1$ at $\theta=\frac\pi2$", PROJ_NUMBERS),
-    time=(r"$N=e^{-2\varphi}$", _R("time", "projection")),
+    time=(r"$N=e^{-2\eta}$", _R("time", "projection")),
     distance=(r"$\psi=2\omega$", _R("distance", "projection")),
-    velocity=(r"$u=\sin\theta=\tanh\varphi$", _R("velocity", "projection")),
+    velocity=(r"$u=\sin\theta=\tanh\eta$", _R("velocity", "projection")),
     energy=(r"$B=E_e+E_o$", _R("energy", "projection")),
     momentum=(r"$Bu$", _R("momentum", "projection")),
     mass=(r"$m^2=4B^2\alpha\omega$", _R("mass", "projection")),
-    charge=(r"$\alpha=\frac{1-u^2}{120}$; $\frac1{128}$ at $u=-\frac14$", FINE),
-    gravity=(r"$\alpha_G=2^{-127}$ at the hinge (put in)", CONSTANTS[r"$G$"]["holon"][1]),
+    charge=(r"$\alpha_{em}=\frac{1-u^2}{120}$; $\frac1{128}$ at $u=-\frac14$", FINE),
+    gravity=(r"$\alpha_G=2^{-127}$ (put in)", CONSTANTS[r"$G$"]["holon"][1]),
     area=(r"$R=2M$, $A=16\pi M^2$", _R("area", "projection")),
     entropy=(r"$\ln2$ at $\alpha=\omega$", _R("entropy", "waves")),
-    temperature=(r"$1/T=-2\varphi$", _R("temperature", "projection")),
+    temperature=(r"$1/T=-2\eta$", _R("temperature", "projection")),
 )
 UNITS[12] = _storey(
     light=(r"one link a step", _R("light", "screen")),
@@ -829,7 +836,7 @@ UNITS[12] = _storey(
     charge=(r"$Y(-1,-1,-1,0)+T_3(1,1,1,-2)$", _R("charge", "screen")),
     gravity=(r"$G(x)\to1/r$", _R("gravity", "screen")),
     entropy=(r"$S=A/4$", _R("area", "projection")),
-    information=(r"$4\pi N^2\,2^{-127}$ nats a dark sphere of $N$ protons", _R("area", "projection")),
+    information=(r"$4\pi n_p^2\,2^{-127}$ nats a dark sphere of $n_p$ protons", _R("area", "projection")),
 )
 
 for _n, _lam, _clk in ((10, "1.17628", ""), (11, "1.23039", r"$\Phi_2$"), (13, "1.28064", r"$\Phi_2\Phi_8$"),
@@ -898,7 +905,9 @@ ALPHABET: dict[str, dict] = {
     r"$\gimel$ hour $\mu,\xi$": {
         "E3": (r"$\gimel=\daleth/3$: the clock $3$", BORN),
         "E4": (r"$10$ positive roots", ALPHA),
-        "holon": (r"$\gimel=\daleth/3$, $\gimel=10$; $\mu,\xi$ colour", ALPHA)},
+        "holon": (r"$\gimel=\daleth/3$, $\gimel=10$; $\mu,\xi$ colour", ALPHA),
+        "waves": (r"the rolling $R=W^{\gimel}W^{\daleth/5}$: the carriers of 3 and 5 a step each, of 2 none; order $\daleth/2$",
+                  T + "modem/test_rolling_triangle.py::test_the_rolling_is_the_tick_with_its_clock_of_two_silenced")},
     r"$\daleth$ day $\rho$": {
         "holon": (r"$\daleth=\mathrm{lcm}(2,3,5)$, $\daleth=30$", ALPHA),
         "projection": (r"$\daleth=\sum_i\delta_i$, $\daleth=30$", ALPHA)},
@@ -915,25 +924,25 @@ SHARES: dict[str, dict] = {
         "E0": (NA, ONE),
         "E1": (r"$u=\omega-\alpha$; at $\alpha=\omega$: $u=0$", SH),
         "holon": (r"$u=p/E$: $0$, $\frac1{19}$, $\frac15$, $\frac13$", SH),
-        "projection": (r"$u=\sin\theta=\tanh\varphi$", _R("velocity", "projection")),
+        "projection": (r"$u=\sin\theta=\tanh\eta$", _R("velocity", "projection")),
         "lens": (r"$u=\tanh y$", _R("velocity", "lens"))},
     r"clock $N$": {
         "E0": (NA, ONE),
         "E1": (r"$N=\alpha/\omega$; $N=1$", SH),
         "holon": (r"$N=E_o/E_e$", SH),
-        "projection": (r"$N=e^{-2\varphi}$", _R("time", "projection")),
+        "projection": (r"$N=e^{-2\eta}$", _R("time", "projection")),
         "lens": (r"$N=e^{-2y}$", _R("time", "lens"))},
     r"mass $4\alpha\omega$": {
         "E0": (NA, ONE),
         "E1": (r"$4\alpha\omega=1-u^2$; $4\alpha\omega=1$", SH),
-        "E5": (r"$\alpha\omega$: $\frac29$", SIDES),
+        "E5": (r"$4\alpha\omega$: $\frac89$; $\alpha\omega$: $\frac29$", T + "test_storeys_below.py::test_e1_to_e7_shares_born_and_empty_storeys"),
         "holon": (r"$m^2=4\alpha\omega B^2=4E_eE_o$; $\alpha\omega$: $\frac14$, $\frac6{25}$, $\frac{90}{361}$, $\frac29$", SH),
         "projection": (r"$m^2=4B^2\alpha\omega$", _R("mass", "projection"))},
     r"temperature $1/T$": {
         "E0": (NA, ONE),
         "E1": (r"$1/T=\ln(\alpha/\omega)$; $1/T=0$", SH),
         "holon": (r"$1/T=\ln(E_o/E_e)$", _R("temperature", "holon")),
-        "projection": (r"$1/T=-2\varphi$", _R("temperature", "projection"))},
+        "projection": (r"$1/T=-2\eta$", _R("temperature", "projection"))},
     r"ruler $\psi$": {
         "E0": (NA, ONE),
         "E1": (r"$\psi=2\omega$; $\psi=1$", SH),
@@ -947,30 +956,29 @@ SHARES: dict[str, dict] = {
 TICK_LAWS: dict[str, dict] = {
     r"energy $E_k$": {
         "projection": (r"$E_k=mc^2\daleth/k$: $E_\daleth=mc^2$, $E_\gimel=3mc^2$, $E_\aleph=\daleth mc^2$, $E_\beth=mc^2/4$", LAWS),
-        "einstein": (r"$E=mc^2$", _R("light", "einstein"))},
+        "einstein": (r"$E=mc^2$", _R("light", "holons"))},
     r"scale $\kappa$": {
-        "screen": (r"$\kappa=mc^2/\daleth$, $u=\sqrt{3\daleth/2}\,\hbar/mc$: $3\sqrt5$", LAWS)},
+        "screen": (r"$\kappa=mc^2/\daleth$, $\Delta x=\sqrt{3\daleth/2}\,\hbar/mc$: $3\sqrt5$", LAWS)},
     r"charge $\alpha_{em}$": {
         "holon": (r"$\alpha_{em}=1/\beth$: $\frac1{120}$", LAWS),
         "projection": (r"$\alpha_{em}=\frac{1-u^2}{\beth}=\frac{\alpha\omega}{\daleth}$: $\frac1{128}$ at $u=-\frac14$", LAWS)},
     r"weak, strong $\alpha_W$, $\alpha_s$": {
-        "holon": (r"$\alpha_W=1/\daleth$, $\alpha_s=3/\daleth=1/\gimel$: $\frac1{30}$, $\frac1{10}$", LAWS)},
+        "holon": (r"$\alpha_W=1/\daleth$, $\alpha_s=3/\daleth=1/\gimel$: $\frac1{30}$, $\frac1{10}$ (the hour's three a day put in)", LAWS)},
     r"gravity $\alpha_G$": {
-        "holon": (r"$\alpha_G=\alpha_{em}2^{-\beth}$: $2^{-127}$ (put in)", LAWS)},
+        "holon": (r"$\alpha_G=\alpha_{em}2^{-\beth}$ at rest: $\frac{2^{-120}}{120}$ (put in)", LAWS)},
     r"universe $N\alpha_G^2$": {
-        "E5": (r"$|W|=16\beth$: $1920$", LAWS),
-        "einstein": (r"$N\alpha_G^2=16\beth$: $1920$ (put in)", LAWS)},
+        "E5": (r"$|W|=16\beth$: $1920$", LAWS)},
 }
 # The numbers (run 2556), each in the column of the storey that first builds it from whole numbers and reflections,
 # the storeys below counted as parts; "---" before it, open after. Algebraic numbers at E3..E6, the transcendentals
 # at the projection (E9), which reads a fraction u as an angle and a rapidity.
 _NUMBER_BIRTH = {
-    r"$\varphi$": ("E4", r"$\varphi=2\cos\frac\pi5$, $2\cos\frac{2\pi}{5}=\varphi-1$", FIRST_PHI),
+    r"$\varphi$": ("E4", r"$\phi=2\cos\frac\pi5$, $2\cos\frac{2\pi}{5}=\phi-1$", FIRST_PHI),
     r"$\sqrt2$": ("E5", r"$2\cos\frac{2\pi}{8}=\sqrt2$", FIRST_ROOTS),
     r"$\sqrt3$": ("E5", r"$i\sqrt{-3}=\sqrt3$, $i=\zeta_8^2$, $\sqrt{-3}=2\zeta_3+1$ from $E_3$", FIRST_ROOTS),
     r"$\pi$": ("projection", r"$\theta=\arcsin1=\frac\pi2$", FIRST_TRANS),
     r"$\ln2$": ("projection", r"$\ln2=2\operatorname{artanh}\frac13$ at the holon's $u=\frac13$", FIRST_TRANS),
-    r"$e$": ("projection", r"$e^{2\varphi}=\frac{1+u}{1-u}$: the base, never a value at a fraction $u$", FIRST_TRANS),
+    r"$e$": ("projection", r"$e^{2\eta}=\frac{1+u}{1-u}$: the base, never a value at a fraction $u$", FIRST_TRANS),
 }
 _BEFORE = ("E0", "E1", "E2", "E3", "E4", "E5", "E6", "E7", "holon", "holons", "waves", "projection")
 NUMBERS: dict[str, dict] = {
@@ -988,9 +996,9 @@ BIG_GROUPS = (("the alphabet", tuple(ALPHABET)), ("the shares", tuple(SHARES)),
     (("the numbers, where each is built", tuple(NUMBERS)),)
 
 # What pops (bold): a constant at the column where it is born or where storeys meet, nowhere else.
-POP = {("E0", r"$\aleph=1$"), ("E1", r"$\frac12$"), ("E1", r"$2$"), ("E3", r"$3$"), ("E4", r"$5$"), ("E4", r"$\varphi=2\cos\frac\pi5$"),
+POP = {("E0", r"$\aleph=1$"), ("E1", r"$\frac12$"), ("E1", r"$2$"), ("E3", r"$3$"), ("E4", r"$5$"), ("E4", r"$\phi=2\cos\frac\pi5$"),
        ("E4", r"$|W|=120$"), ("E4", r"$10$"), ("E5", r"$|W|=1920$"), ("holon", r"$30$"), ("holon", r"$\daleth=30$"),
-       ("holon", r"$1/\alpha=120$"), ("projection", r"$\daleth=30$"), ("projection", r"$\beth=120$"),
+       ("holon", r"$1/\alpha_{em}=120$"), ("projection", r"$\daleth=30$"), ("projection", r"$\beth=120$"),
        ("projection", r"$\frac1{128}$"), ("projection", r"$\alpha_G=2^{-127}$$^\dagger$"),
        ("projection", r"$\delta=\tfrac29$"), ("E5", r"$\frac29$"), ("E5", r"$\frac13$"), ("E5", r"$1920$")}
 
@@ -1058,9 +1066,10 @@ def _big_cell_own(row_name: str, key: str, n: int | None) -> tuple[str, str] | N
 
 # the big sheet's first column: a word for each constants row (the keys stay the A3 pages' symbols)
 BIG_LABEL = {r"$c$": r"light $c$", r"$\hbar$": r"action $\hbar$", r"$k_B$": r"heat $k_B$", r"$G$": r"gravity $G$",
-             r"$\alpha$": r"charge $\alpha$", r"$\sin^2\theta_W$": r"mixing $\sin^2\theta_W$",
+             r"$\alpha$": r"fine structure $\alpha_{em}$", r"$\sin^2\theta_W$": r"mixing $\sin^2\theta_W$",
              r"$\alpha_s$": r"strong $\alpha_s$", r"$m_p/m_e$": r"proton $m_p/m_e$",
-             r"$m_\mu/m_e$, $m_\tau/m_\mu$": r"leptons $m_\mu/m_e$, $m_\tau/m_\mu$"}
+             r"$m_\mu/m_e$, $m_\tau/m_\mu$": r"leptons $m_\mu/m_e$, $m_\tau/m_\mu$",
+             r"universe $N\alpha_G^2$": r"universe $n_p\alpha_G^2$", r"$\varphi$": r"golden $\phi$"}
 
 
 def render_big() -> str:
@@ -1198,7 +1207,7 @@ def render() -> str:
              r"\vspace{2pt}\noindent\small"] + _series_table() + [r"\vspace{6pt}", "",
              r"\noindent\scriptsize $\Phi_d$ the cyclotomic polynomial of the $d$-th roots of unity: a clock of period $d$; $h$ the Coxeter "
              r"number; $\lambda_n$ the Coxeter element's largest eigenvalue (a Salem number: one root outside the unit circle); "
-             r"$\delta=\theta+a_9$ the null vector of $E_9$; $u$ the projection's one number, $\theta$ its angle, $\varphi$ its rapidity. "
+             r"$\delta=\theta+a_9$ the null vector of $E_9$; $u$ the projection's one number, $\theta$ its angle, $\eta$ its rapidity. "
              r"Numbers: the kind that first enters in the storey's clocks (the fields $\mathbb{Q}(\cos\frac{2\pi}{d})$ of its $\Phi_d$) "
              r"or, at $E_9$, through the projection. Grey: nothing in the package yet. Under each entry the test that holds it.",
              r"\newpage"]
@@ -1208,7 +1217,7 @@ def render() -> str:
              r"\vspace{2pt}\noindent\footnotesize\renewcommand{\arraystretch}{1.35}"] + _table(ROWS, groups=ROW_GROUPS) + [r"\vspace{6pt}", "",
              r"\noindent\scriptsize $g_t$ the chronon's bit at tick $t=0..29$; $E_e,E_o$ the squared bits on even and odd ticks of a day; "
              r"$b_d=|P_da|^2$ its brightness on clock $d$; $f$ and $s_2$ the day's sum and alternating sum of $g_t$; "
-             r"$\alpha,\omega$ the shares $E_o/B$, $E_e/B$; $u=\omega-\alpha$; $\varphi$ the rapidity; $N$ the clock, $\psi^2$ the ruler; "
+             r"$\alpha,\omega$ the shares $E_o/B$, $E_e/B$; $u=\omega-\alpha$; $\eta$ the rapidity; $N$ the clock, $\psi^2$ the ruler; "
              r"$c$ a move on the four links; $\phi$ the golden ratio. "
              r"Grey: open, nothing in the package yet; a white dash: cannot be there. Under each formula its source: the record whose test holds it, the test file, "
              r"or the function that defines it."]

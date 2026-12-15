@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import importlib
 import pathlib
+import re
 import sys
 
 from physics import cheatsheet as C
@@ -103,7 +104,7 @@ def test_the_big_sheet_is_minimal() -> None:
     shown = {(k, p) for r in rows for k, n, _ in C.BIG_COLUMNS for c in [C.big_cell(r, k, n)] if c for p in c[1].split(", ")}
     assert C.POP <= shown, C.POP - shown                                                 # every bold constant is on the sheet
     assert r"\boldmath" in tex
-    assert C.split_cell(r"clocks $5$, $\varphi=2\cos\frac\pi5$; $|W|=120$") == ("", r"$5$, $\varphi=2\cos\frac\pi5$, $|W|=120$")
+    assert C.split_cell(r"clocks $5$, $\phi=2\cos\frac\pi5$; $|W|=120$") == ("", r"$5$, $\phi=2\cos\frac\pi5$, $|W|=120$")
 
 
 def test_the_big_sheets_own_cells_point_at_tests() -> None:
@@ -192,6 +193,240 @@ def test_each_number_stands_where_a_storey_first_builds_it() -> None:
         assert all(cells.get(k, (None,))[0] == C.NA for k in keys[:keys.index(filled[0])]), name
     assert births == {r"$\varphi$": "E4", r"$\sqrt2$": "E5", r"$\sqrt3$": "E5", r"$\pi$": "projection",
                       r"$\ln2$": "projection", r"$e$": "projection"}
+
+
+# ---- the cell audit of 15 Dec (the cell audit of the site batch of 15 Dec): one test per kind ----------
+
+def _all_cells():
+    """every filled cell of every sheet: (where, latex, pointer); open (None) and cannot-be (NA) cells left out"""
+    tables = (("concepts", C.ROWS), ("things", C.THINGS), ("constants", C.CONSTANTS), ("big", C.BIG_ROWS),
+              ("series", C.SERIES), ("units", C.UNITS))
+    for name, tab in tables:
+        for row, cells in tab.items():
+            for col, x in cells.items():
+                if col != "ties" and x is not None and x[0] != C.NA:
+                    yield (name, row, col), x[0], x[1]
+    for (row, col), x in C.EXTRA.items():
+        if x[0] != C.NA:
+            yield ("delivered", row, col), x[0], x[1]
+    for corner, laws in C.CUBE.items():
+        for name, x in laws.items():
+            if x is not None:
+                yield ("cube", corner, name), x[0], x[1]
+    for label, (_, _, _, x) in C.CUBE_DIAGONALS.items():
+        yield ("diagonal", label, ""), x[0], x[1]
+
+
+def _raw(row: str, col: str) -> tuple[str, str] | None:
+    """the (latex, pointer) the big sheet draws at (row, col) before it is split: the sheet's own cell first (as
+    big_cell reads it), a delivered one (sheets/cells) only where the own one is open"""
+    n = {k: m for k, m, _ in C.BIG_COLUMNS}[col]
+    if row in C.BIG_ROWS:
+        own = C.BIG_ROWS[row].get(col)
+    elif n == 0:
+        own = ("$1$", C.ONE)
+    elif col.startswith("E") and col[1:].isdigit():
+        own = C.UNITS[n].get(row) if row in C.UNITS_QUANTITIES else None
+    else:
+        own = (C.ROWS.get(row) or C.CONSTANTS.get(row) or {}).get(col)
+    return own if own is not None else C.EXTRA.get((row, col))
+
+
+_LEPTONS = r"$m_\mu/m_e$, $m_\tau/m_\mu$"
+_VB_ = "laws/test_views_of_the_basics.py::"
+# disagree (10 lines): each audited cell, the test it must cite and what its formula must (and must not) say
+AUDIT_DISAGREE: dict[tuple[str, str], tuple[str, tuple[str, ...], tuple[str, ...]]] = {
+    (r"energy $E_k$", "einstein"): ("modem/test_light.py::test_e_equals_m_c_squared_opposites_radiate_two_lights_back_to_back",
+                                    (r"E=mc^2",), ()),
+    ("temperature", "einstein"): ("laws/test_laws.py::test_CRY_111_tolmans_law", ("Tolman",), (r"8\pi M",)),
+    (_LEPTONS, "newton"): (_VB_ + "test_mass_ratio_in_newton_is_the_inverse_ratio_of_recoil_speeds",
+                           (r"m_\mu/m_e=|v_e/v_\mu|", r"m_\tau/m_\mu=|v_\mu/v_\tau|"), (r"v_p",)),
+    (_LEPTONS, "einstein"): (_VB_ + "test_mass_ratio_in_einstein_is_the_ratio_of_rest_energies",
+                             (r"E_\mu/E_e=m_\mu/m_e", r"E_\tau/E_\mu=m_\tau/m_\mu"), ()),
+    (_LEPTONS, "statistical"): (_VB_ + "test_mass_ratio_in_statistical_is_the_squared_ratio_of_thermal_wavelengths",
+                                (r"m_\mu/m_e=(\lambda_e/\lambda_\mu)^2", r"m_\tau/m_\mu=(\lambda_\mu/\lambda_\tau)^2"), ()),
+    (r"$\sin^2\theta_W$", "E5"): ("test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings",
+                                  (r"\mathrm{Tr}\,T_3^2", r"\frac9{40}"), (r"\frac29",)),
+    (r"mass $4\alpha\omega$", "E5"): ("test_storeys_below.py::test_e1_to_e7_shares_born_and_empty_storeys",
+                                      (r"4\alpha\omega", r"\frac89"), ()),
+    ("temperature", "waves"): ("thermo/test_temperature.py::test_CRY_NEW_260_temperature_in_the_holon_and_waves",
+                               (r"1/T=\ln\frac{15E-fs_2}{15E+fs_2}",), (r"$\times$",)),
+    ("mass", "holon"): ("modem/test_families_seesaw.py::test_the_families_split_by_the_golden_ratio", (r"\phi",), ()),
+    (r"$\hbar$", "einstein"): ("modem/test_action.py::test_one_hbar_for_energy_and_momentum", (r"b^2=a^2",), ()),
+}
+# what split_cell must not tear out of these cells' words: lone symbols that are no law and no constant
+AUDIT_LONE = {("mass", "holon"): {"$d$", "$L$", "$e$", r"$\phi$"}, (r"$\hbar$", "einstein"): {r"$\hbar$", "$E$", "$p$"},
+              ("temperature", "waves"): {r"$\times$"}}
+
+
+def test_audit_disagree_each_cell_cites_the_test_of_its_own_law() -> None:
+    """A cell cites the test that checks its own law, and says all of what that test checks (the lepton ratios' second
+    halves; E5's weak mixing 9/40 is a trace, not the shares' 2/9); split_cell tears no lone symbol or operator out of
+    a cell's words. Every split piece of every big-sheet cell is a formula or a value, never a bare operator."""
+    for (row, col), (test, must, must_not) in AUDIT_DISAGREE.items():
+        cell = _raw(row, col)
+        assert cell is not None, (row, col)
+        tex, src = cell
+        assert src == C.T + test, (row, col, src)
+        assert all(m in tex for m in must), (row, col, [m for m in must if m not in tex])
+        assert not any(m in tex for m in must_not), (row, col, [m for m in must_not if m in tex])
+    keys = {k: n for k, n, _ in C.BIG_COLUMNS}
+    for (row, col), lone in AUDIT_LONE.items():
+        maths, vals = C.big_cell(row, col, keys[col])
+        pieces = set(maths.split(", ")) | set(vals.replace(r"$^\dagger$", "").split(", "))
+        assert not pieces & lone, (row, col, pieces & lone)
+    rows = [r for _, rs in C.BIG_GROUPS for r in rs]
+    for row in rows:
+        for col, n, _ in C.BIG_COLUMNS:
+            c = C.big_cell(row, col, n)
+            for piece in (c[0].split(", ") + c[1].split(", ")) if c else ():
+                assert piece.strip("$^\\dagger") not in {r"\times", r"\cdot", r"\pm", "="}, (row, col, piece)
+
+
+def test_audit_wrong_storey_a_law_stands_where_it_is_built_and_is_not_repeated() -> None:
+    """A law stands at the storey that first builds it; a later storey where nothing changes stays open or shows what
+    changes. No row repeats a cell verbatim in the next filled column (E0's one excepted). 2^-127 is the coupling at
+    u = -1/4, the projection's: not at the holon (u = 0: 2^-120/120) nor between holons; the CODATA comparison stands
+    where the measurement is met. The universe's put-in stands once between holons, its Planck comparison at the lens.
+    Above E9 each storey says its own k links and its own horizon, not the generic law."""
+    rows = [r for _, rs in C.BIG_GROUPS for r in rs]
+    for row in rows:
+        prev = None
+        for col, n, _ in C.BIG_COLUMNS:
+            c = C.big_cell(row, col, n)
+            if not c or c[0] == "---" or n == 0:
+                continue
+            assert prev is None or c != prev[1], (row, prev[0], col, c)
+            prev = (col, c)
+    for row, col in ((r"gravity $\alpha_G$", "holon"), (r"gravity $\alpha_G$", "holons"), ("gravity", "holons"),
+                     (r"$G$", "holon"), (r"$G$", "holons")):
+        cell = _raw(row, col)
+        assert cell is None or ("127" not in cell[0] and "CODATA" not in cell[0]), (row, col, cell)
+    assert r"\frac{2^{-120}}{120}" in _raw(r"gravity $\alpha_G$", "holon")[0]
+    assert "CODATA" in _raw(r"$G$", "lens")[0]
+    universe = r"universe $N\alpha_G^2$"
+    for col in ("waves", "projection", "screen", "einstein"):
+        assert _raw(universe, col) is None, (universe, col)
+    assert "Planck" in _raw(universe, "lens")[0]
+    for row, col in ((r"charge $\alpha_{em}$", "screen"), (r"$\alpha$", "screen"), (r"weak, strong $\alpha_W$, $\alpha_s$", "screen"),
+                     (r"$\alpha_s$", "screen"), (r"$\sin^2\theta_W$", "screen"), (r"weak, strong $\alpha_W$, $\alpha_s$", "holons")):
+        assert _raw(row, col) is None, (row, col)
+    assert r"|W(E_4)|" in _raw(r"charge $\alpha_{em}$", "E4")[0]
+    for n in (10, 11, 13, 14, 15, 16):
+        k = n - 8
+        assert rf"\lambda_{{{n}}}" in _raw("entropy", f"E{n}")[0] or rf"\Omega_{{{n - 10}}}" in _raw("entropy", f"E{n}")[0], n
+        assert "h(y)" not in _raw("entropy", f"E{n}")[0], n
+        mom = _raw("momentum", f"E{n}")[0]
+        assert (rf"\sum_{{j=0}}^{{{k - 1}}}" in mom) or (k == 2 and r"(c_0-c_1)^2" in mom), (n, mom)
+
+
+def test_audit_textbook_vs_model_the_model_law_where_the_package_has_it() -> None:
+    """Where the package computes its own law, the cell shows it, and the textbook law stays in the views: Hawking's
+    T_H comes from the crowd's count (spacetime.evaporation), not put in; S = A/4 from that T_H and the first law;
+    Einstein's equation from delta Q = T dS on local horizons (spacetime.jacobson); the leptons' table is the
+    package's circulant (particles.koide_table), not Brannen's cosine."""
+    want = {("gravity", "statistical"): ("spacetime/test_evaporation.py::test_hawking_temperature_from_the_crowds_count", r"T_H"),
+            ("area", "statistical"): ("spacetime/test_evaporation.py::test_page_curve_over_the_evaporation", r"S=A/4"),
+            ("gravity", "einstein"): ("spacetime/test_jacobson.py::test_einstein_from_horizons", r"8\pi G\,T_{ab}"),
+            (_LEPTONS, "waves"): ("particles/test_koide_table.py::test_the_circulant_law", r"P^{-1}")}
+    for (row, col), (test, text) in want.items():
+        tex, src = _raw(row, col)
+        assert src == C.T + test and text in tex, (row, col, tex, src)
+        assert "put in" not in tex and r"\cos(\delta" not in tex, (row, col, tex)
+    assert "put in" not in C.CUBE["hbar G k_B"]["Bekenstein-Hawking"][0]
+
+
+_DECIMAL = re.compile(r"\d\.\d")
+_MEASURED = ("CODATA", "PDG", "NIST", "IAEA", "Planck", "measured")
+
+
+def test_audit_number_or_fit_no_number_stands_without_its_law() -> None:
+    """Rule 10: a number is the output of a tested law, where a storey first builds it or where it meets a measurement.
+    A decimal stands only as `symbol = value` or beside the measurement it is compared with (CODATA, PDG, NIST, IAEA,
+    Planck); a count stands with the law that counts it (C(8,4) = 70); a put-in is marked as one."""
+    rows = [r for _, rs in C.BIG_GROUPS for r in rs]
+    for row in rows:
+        for col, n, _ in C.BIG_COLUMNS:
+            c = C.big_cell(row, col, n)
+            raw = _raw(row, col)
+            for piece in (c[1].split(", ") if c else ()):
+                body = piece.replace(r"$^\dagger$", "").strip("$")
+                if _DECIMAL.search(body) and "=" not in body:
+                    assert any(w in raw[0] for w in _MEASURED), (row, col, piece)
+    assert r"\binom84=70" in _raw(r"$\beth$ year $\delta$", "E16")[0]
+    assert "=" in _raw(r"$\beth$ year $\delta$", "lens")[0]
+    assert "put in" in _raw("charge", "lens")[0]
+    assert "put in" in _raw(r"weak, strong $\alpha_W$, $\alpha_s$", "holon")[0]
+    assert not _DECIMAL.search(_raw(r"$m_p/m_e$", "lens")[0])
+
+
+_COLLISIONS = (                                         # (pattern, what it would mean): each a symbol taken twice
+    (r"\\rho", "rho is the holon's: r the radius, a Hurwitz-Radon count HR(k), a density operator w"),
+    (r"\\varphi", "phi is the golden ratio, the rapidity eta"),
+    (r"\|p\|/T|T\^2=", "T is the temperature: the time component of a link vector is p_0"),
+    (r"(?<![A-Za-z])u=\\sqrt|2mu\^2|(?<![A-Za-z])u=3\\sqrt", "u is the speed: the raster's spacing is Delta x"),
+    (r"m=c\(1-u\^2\)", "c is light's: the carrier's lift is m_0"),
+    (r"N\\alpha_G|N\^2\\,2|\$N\$ protons|\$N\$ holons|N\\ln240|N\^2\$|N\^\*|N=M/m_p", "N is the clock: a count of protons or holons is n_p, n"),
+    (r"hinge|membrane|field masses", "rule 13: old-map words; the modem at u = -1/4, carriers"),
+)
+
+
+def test_audit_terms_and_symbols_the_procedure_fixes_do_not_collide() -> None:
+    """Rule 13 and the fixed symbols: rho only for the holon (the day's letter), r the radius, phi the golden ratio and
+    eta the rapidity, alpha and omega the shares (the fine-structure constant is alpha_em: a bare alpha in a formula
+    without omega is the share's name taken twice), T the temperature, u the speed, c light's, N the clock; no old-map
+    word. Row labels as drawn on the big sheet obey the same (rho only in the day's row)."""
+    import re as _re
+    shares = set(C.ALPHABET) | set(C.SHARES)
+    for where, tex, _ in _all_cells():
+        for pat, why in _COLLISIONS:
+            assert not _re.search(pat, tex), (where, why, tex)
+        if where[0] in ("big", "delivered") and where[1] in shares:
+            continue
+        for block in _re.findall(r"\$[^$]+\$", tex):
+            assert not (_re.search(r"\\alpha(?![_A-Za-z])", block) and r"\omega" not in block), (where, block)
+    for _, rs in C.BIG_GROUPS:
+        for row in rs:
+            label = C.BIG_LABEL.get(row, row)
+            assert r"\varphi" not in label, label
+            assert r"\rho" not in label or r"\daleth" in label, label
+            assert not _re.search(r"N\\alpha_G", label), label
+
+
+def test_audit_misleading_picture_drawn_as_written_is_true() -> None:
+    """A cell drawn as written shows nothing false: light's mass is the carrier's lift m_0 (not light's c); the screen's
+    shell is the steps' max|x_i| = r (6r^2 + 2 places), the falloff in the distance |x|; the proton's lens cell states a
+    negative audit, not a ratio of 2.5; the holon's gravity says its source M is owed."""
+    assert r"m_0(1-u^2)" in _raw("light", "lens")[0]
+    assert r"m=c(1-u^2)" not in (_raw(r"$c$", "lens") or ("",))[0]
+    screen = _raw("area", "screen")[0]
+    assert r"\max_i|x_i|=r" in screen and r"1/|x|" in screen
+    assert "owed" in _raw("gravity", "holon")[0]
+    assert "none" in _raw(r"$m_p/m_e$", "lens")[0]
+
+
+AUDIT_MISSING = {                       # (row, column): what the package computes there (a part of the test's path)
+    (r"$\gimel$ hour $\mu,\xi$", "waves"): "modem/test_rolling_triangle.py::",
+    (_LEPTONS, "holons"): "particles/test_koide_table.py::test_three_events_of_two",
+    (_LEPTONS, "holon"): "particles/test_koide_table.py::test_the_centre_and_arm_table",
+    ("gravity", "einstein"): "spacetime/test_jacobson.py::",
+    ("gravity", "statistical"): "spacetime/test_evaporation.py::",
+    ("information", "statistical"): "spacetime/test_evaporation.py::test_page_curve",
+    ("gravity", "quantum"): "quantum/test_gravity_entangles.py::",
+}
+
+
+def test_audit_missing_cell_every_computed_cell_is_filled() -> None:
+    """The cells the package computes are filled, each pointing at its test: the rolling triangle (run 2608), the
+    leptons' table from three events of two and from E8's triangle (run 2609), Einstein's equation from local
+    horizons (run 2605), Hawking's temperature and Page's curve (run 2606), gravity entangling two bodies; light
+    cannot be below E8 (white, not grey)."""
+    for (row, col), test in AUDIT_MISSING.items():
+        cell = _raw(row, col)
+        assert cell is not None and test in cell[1], (row, col, cell)
+        assert _resolves(cell[1]), (row, col, cell[1])
+    for n in range(1, 8):
+        assert C.big_cell("light", f"E{n}", n) == ("---", ""), n
 
 
 def main() -> int:

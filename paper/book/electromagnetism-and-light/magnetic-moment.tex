@@ -1,5 +1,76 @@
-% STUB (15 Dec, the book's structure): prints nothing until written. Owner: the writer of part 4a.
-% Replace these comment lines with one \section{...}\label{...} and its text (a part opening: plain paragraphs, no \section).
-% What goes here: Section 'The electron's magnetic moment': g = 2 from the Dirac table on the signed histories; the
-% one-loop term through the modem's read-out; the anomalies as targets not reached (appendix B, 'The magnetic
-% anomalies'). Records: computed CRY-NEW-411, CRY-NEW-412. Tests: particles.test_anomalous_moment::*.
+% The electron's magnetic moment on the signed histories and through the modem's read-out (15 Dec).
+% Records: C CRY-NEW-411 (run 2591), C CRY-NEW-412 (run 2592); physics.particles.anomalous_moment.
+% Tests: cd src/python && python -m physics.tests.particles.test_anomalous_moment (20 that hold, 4 expected failures:
+% the targets, listed in appendix B, 'The magnetic anomalies').
+\section{The electron's magnetic moment: \texorpdfstring{$g = 2$}{g = 2}, and the loop through the modem's read-out}\label{magnetic-moment}
+
+The electron's magnetic moment is the oldest precision test of quantum electrodynamics. Dirac's equation gives $g = 2$; the loop of one photon adds Schwinger's $\alpha/2\pi$~\cite{schwinger1948}, and two loops Petermann's and Sommerfield's term~\cite{petermann1957,sommerfield1957}. This section asks the same of the package. Its result: $g = 2$ comes out of the walk's Dirac table; the one-loop term has the right form and the read-out of the modem supplies Schwinger's $1/2\pi$ exactly, but its coefficient is $8.46$ where Schwinger's is $1$; the two-loop term has Petermann's sign and not his size. The anomalies are targets not reached, each a failing test (appendix~\ref{app:not-reached}, the magnetic anomalies). The constructions below were fixed, and written in the run's notes, before any comparison with $\alpha/2\pi$ \mk{C CRY-NEW-411}.
+
+\paragraph{$g = 2$ at no corners}
+At no corner of the photon the moment is the walk's own. The walk's Gordon split, the sum $\sum x \times j$ of the walk's current, is $2S/\tan m$ with $S$ the spin and $m$ the mass angle, that is
+\[
+g_{\rm Dirac} = 2 \qquad \mk{C CRY-NEW-411}
+\]
+(test \texttt{test\_the\_dirac\_table\_gives\_g\_two}). This is Dirac's value~\cite{dirac1928} on the package's walk, with nothing put in.
+
+\paragraph{The lines and the photon}
+A line is a charged lepton's root: the five right singlets $e$ and the ten $L$ of charge $-1$. Each ticks with the lifted tick $S$, of order thirty, and comes back to itself after a day with the sign $+1$ (test \texttt{test\_the\_lines\_are\_the\_charged\_leptons\_and\_return\_after\_a\_day}). Inside the day each has a period of its own: the tick carries an $e$ root round an orbit of five roots and back with the sign $-1$, $S^5E_a = -E_a$, and an $L$ root round ten, with the sign $+1$ (test \texttt{test\_each\_line\_comes\_back\_after\_its\_own\_period}). A line may take one corner a tick, $a \to a + h$ with amplitude $g_c\,\varepsilon(a, h)$, where $h$ is a standing root with $\langle a, h\rangle = -1$. The photon's corners are its twelve roots: $\pm\chi_1, \dots, \pm\chi_5$, the day's five chronons, and $\pm u_2$, the $W$'s root. The tick maps the set to itself, and their Cartan weights give the charge on all 240 roots,
+\[
+Q(a) = \tfrac16\sum_i\langle\chi_i, a\rangle + \tfrac12\,\langle u_2, a\rangle
+\]
+(test \texttt{test\_the\_photon\_is\_six\_chronon\_pairs\_closed\_under\_the\_tick}). An external field acts at one tick by a diagonal insertion $X$ on the line's root: the charge $Q$, or a turn, either the screen's turn $\sigma(a)$ of the root or the turn about $E_8$'s highest root, $J_\vartheta(a) = \langle a, \vartheta\rangle/2$, the $su(2)$ of $E_9$'s node.
+
+\paragraph{The moment as a ratio of returns}
+Summed over every history that leaves $a$ and comes back to it in $N$ ticks with $k$ corners, with the insertion at one of the ticks,
+\[
+A_X^{(k)}(N) = \sum_{t < N}\ \sum_{k_1 + k_2 = k} \mathrm{row}^{(k_2)}_{N-t}\; X\; \mathrm{col}^{(k_1)}_t ,
+\]
+where $\mathrm{col}_t$ is the power $\big((1 + g_cC)S\big)^t$ applied to the line's root and $\mathrm{row}_s$ the same power read back, cut by the number of corners. No history is listed: the matrix power does in about $300$ products of a 240-vector what single histories do in about $1.6\times10^{7}$ at four corners (test \texttt{test\_what\_the\_matrix\_power\_collapses}), and with $X = 1$ it is $N$ times the return amplitude, order by order (test \texttt{test\_the\_insertion\_with\_one\_is\_the\_return\_times\_the\_day}). The $g$-factor is Dirac's value times the loop's change of the turn's coupling over the charge's,
+\[
+g(g_c) = g_{\rm Dirac}\,\frac{A_J(g_c)/A_J^{(0)}}{A_Q(g_c)/A_Q^{(0)}}, \qquad a = \frac g2 - 1 = \sum_k a_k\,g_c^k ,
+\]
+so the return amplitude, the self-energy, cancels in the ratio, as Ward's identity cancels it in quantum electrodynamics.
+
+\paragraph{The photon must be its twelve roots}
+A photon taken as its Cartan element keeps the root and multiplies the line by its charge: its corners factor out of both insertions, and
+\[
+a = 0 \quad \text{at every order, exactly}
+\]
+for both turns (test \texttt{test\_a\_photon\_that\_keeps\_the\_root\_gives\_no\_anomaly}). The moment needs the photon's twelve roots. With them every corner moves the charge by one, so odd orders vanish (test \texttt{test\_odd\_orders\_vanish\_and\_one\_loop\_does\_not\_depend\_on\_the\_window}) \mk{C CRY-NEW-411}.
+
+\paragraph{One loop on the discrete day}
+With the turn about $\vartheta$, the one-loop term is the same on every family:
+\[
+a_2 = \tfrac85 \ \text{on all five } e, \qquad a_2 = -\tfrac{18}5 \ \text{on all ten } L ,
+\]
+as Schwinger's term is the same for the electron and the muon (test \texttt{test\_one\_loop\_with\_thetas\_turn\_is\_the\_same\_for\_every\_family}); with the screen's turn it is not, $17, 9, 17, 11, 11$ on the five $e$. It is a constant of the loop and not a rate: $a_2(N)$ exists only where the line comes back, at multiples of five ticks on $e$ and of ten on $L$, and there it does not move, at every such $N$ up to ten days, so $a_2(N)/N \to 0$. The one-loop term belongs to the line's own period, a sixth of the day on $e$, not to the day (test \texttt{test\_one\_loop\_belongs\_to\_the\_lines\_period\_not\_to\_the\_day}) \mk{C CRY-NEW-412}. Read with $\alpha = g_c^2$, the coefficient $\tfrac85$ is
+\[
+\frac85 = \frac{16\pi}{5}\cdot\frac{1}{2\pi} = 10.05\times\frac{1}{2\pi} ,
+\]
+ten times Schwinger's (test \texttt{test\_against\_schwinger\_a\_miss\_by\_ten}). It is rational: a finite signed sum over a day supplies no $\pi$ \mk{C CRY-NEW-411}.
+
+\paragraph{Two loops}
+With the turn about $\vartheta$ on the five $e$,
+\[
+a_4 = -\tfrac{196}{25},\ -\tfrac{227}{50},\ -\tfrac{17}{50},\ -\tfrac{246}{25},\ -\tfrac{296}{25},
+\]
+the same over one, two and four days, and all negative: the sign of Petermann's and Sommerfield's $-0.328479/\pi^2$ holds, on every family (tests \texttt{test\_two\_loops}, \texttt{test\_against\_petermann\_the\_sign\_holds}). The size does not: $10$ to $356$ times too large. On the $L$ lines $a_4$ grows by $-72$ a day, a rate \mk{C CRY-NEW-411}.
+
+\paragraph{Through the modem's read-out}
+The day is discrete; the observer's reading of it is not. Read the insertion at a continuous phase of the tick, $S^u = \sum_j P_je^{2\pi i ju/30}$ with $j$ the principal angle of the tick's eigenvalue, and average it over one tick,
+\[
+\bar X = \int_0^1 S^{-u}\,X\,S^u\,du = D + \frac{30}{2\pi}\,Y ,
+\]
+with $D$ the part the tick leaves steady and $Y$ the part that turns with it. At every return window the tree is the discrete one, since a full period integrates a trigonometric polynomial exactly, and the odd orders still vanish (test \texttt{test\_the\_modems\_read\_out\_keeps\_the\_tree\_and\_the\_odd\_orders}). Averaged over the tick's orbit, the turn about $\vartheta$ is $-\tfrac1{10}$ of the averaged charge on all 240 roots, because the tick fixes one direction of the Cartan; so the steady part gives no anomaly, and the whole moment comes from the part of the turn that turns (test \texttt{test\_the\_steady\_part\_of\_a\_turn\_is\_a\_multiple\_of\_the\_charge}). On all five $e$, for either reading of the tick's eigenvalue $-1$,
+\[
+a_2 = \frac{1}{2\pi}\cdot\tfrac23\,(11\varphi - 7)\sqrt{3 - \varphi} = \frac{8.4628}{2\pi} = 1.3469, \qquad \varphi = 2\cos\tfrac\pi5 ,
+\]
+exactly, in the field of the sixtieth roots of unity \mk{C CRY-NEW-412} (test \texttt{test\_the\_modems\_read\_out\_gives\_schwingers\_one\_over\_two\_pi}). The $1/2\pi$ of Schwinger's term is the read-out's own, from $(e^{is} - 1)/(is)$ over a phase $s$ of the tick: the discrete day could not give it, the modem does. Its coefficient is $8.46$ where Schwinger's is $1$; the discrete day gave $10.05$. On the ten $L$ lines the read-out is not settled: the eigenvalue $-1$ has no principal angle, and the two readings give complex conjugate $a_2$, whose real part takes four values; the screen's turn is steady on every orbit, so the read-out leaves its $17, 9, 17, 11, 11$ unchanged (test \texttt{test\_the\_modems\_read\_out\_on\_the\_left\_lines\_and\_the\_screens\_turn}).
+
+\paragraph{What the coupling is}
+Nothing in the package fixes the corner's amplitude $g_c$ against the fine-structure constant: no computation joins a corner of the photon's roots to Coulomb's law. Three readings stand side by side (test \texttt{test\_the\_coupling\_is\_not\_fixed\_by\_the\_structure}): Gaussian, $g_c^2 = \alpha$, as the package's light kernel writes $V \to \alpha/r$; the walk's own kernel, $g_c^2 = \pi\alpha$; Heaviside and Lorentz's $4\pi\alpha$. Every reading with a $\pi$ moves the one-loop coefficient away from Schwinger's, to $31.6$ and $126$ times. With the Gaussian reading the electron's first line gives $a = 1.3469\,\alpha$ at one loop (test \texttt{test\_the\_modems\_read\_out\_against\_the\_measured\_moment}) \mk{C CRY-NEW-412}.
+
+\paragraph{The targets}
+Four targets are tests that state them and fail, each with its reason (appendix~\ref{app:not-reached}, the magnetic anomalies): Schwinger's coefficient $1/2\pi$ on every charged lepton (the package: $8.46/2\pi$ through the read-out, $10.05/2\pi$ on the discrete day); Petermann's and Sommerfield's $-0.328479/\pi^2$ (the sign holds, the size is $10$ to $356$ times); the electron's anomaly of CODATA 2022 within its uncertainty ($8.48$ times at one loop through the read-out); and the muon's, for which the package has no line of its own.
+
+What is chosen in this construction, for the ledger: the photon's twelve roots at amplitude one; the turn about $\vartheta$ as the spin (the screen's turn gives answers that are not the same on every family); $\alpha = g_c^2$; and, for the read-out, the principal angle of the tick's eigenvalues. What is found: $g = 2$; that a photon which keeps the root gives no anomaly; the vanishing odd orders; a one-loop term that is the same on every family and belongs to the line's own period; Petermann's sign; and the $1/2\pi$ from the read-out. Open: the prefactor $\tfrac23(11\varphi - 7)\sqrt{3 - \varphi}$ in place of $1$; the corners read at a continuous phase too; $a_4$ through the modem; the left lines' branch; the corner's amplitude tied to Coulomb's law; the physical electron, with $e$ and $L$ mixed by the Higgs corners \mk{C CRY-NEW-411, CRY-NEW-412}.

@@ -24,14 +24,14 @@ from .atoms import (test_alpha_from_the_hinge, test_atom, test_binding, test_cou
                     test_valence)
 from .e8 import test_first_numbers, test_icosian, test_series_overview
 from .laws import test_edge_cases, test_established, test_laws, test_views_of_the_basics
-from .light import test_coupling, test_kernel, test_light, test_views as test_light_views
+from .light import test_coupling, test_fock, test_kernel, test_light, test_views as test_light_views
 from .machine import test_conservation, test_loop, test_plate, test_reflect, test_two_coxeter_elements, test_two_ticks, test_trinification, test_world
 from .modem import test_spin_law_on_the_roots, test_families_from_the_side, test_family_wheel, test_rolling_triangle, test_unification, test_e12_tick, test_families_seesaw, test_forces, test_views, test_four_frame_window, test_light, test_modem, test_momentum, test_momentum_lens, test_recoil, test_seesaw, test_places, test_screen, test_action, test_angular_momentum, test_walk_spin, test_x_spin
 from .molecules import test_hydrogen as test_hydrogen_molecule, test_molecule_views, test_water, test_water_views
 from .nuclei import test_census, test_chart, test_chart_shake, test_established_nuclei, test_rotor, test_deformation, test_day_split, test_few_body, test_force, test_nucleon_views, test_nucleus_views, test_period_product, test_seesaws, test_slots, test_sweep
 from . import test_codata
 from .particles import test_goldstones, test_colour_table, test_family_ladder, test_koide_table, test_higgs, test_kinematics as test_particle_kinematics, test_masses, test_measured, test_particles, test_pdg_views, test_quark_angle, test_composites, test_hand_pairing, test_quark_colour, test_mixing, test_angle_guesses, test_pmns_guesses, test_mass_law_guesses, test_mixing_broken, test_pmns_turn, test_pmns_tick, test_anomalous_moment, test_vertices
-from .quantum import test_born, test_exchange, test_fermions, test_gravity_entangles, test_spin, test_thread
+from .quantum import test_born, test_exchange, test_fermions, test_gravity_entangles, test_singlet, test_spin, test_thread
 from .spacetime import test_cosmology, test_evaporation, test_jacobson, test_cosmos, test_dictionary, test_durations, test_gravity, test_higher, test_horizons, test_kinematics, test_stretch, test_ways
 from .thermo import test_boltzmann, test_entropy, test_modem_information, test_information, test_kinematics_stat, test_surface_bits, test_temperature
 
@@ -46,8 +46,8 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("particles", test_particles), ("particles/kinematics", test_particle_kinematics), ("particles/masses", test_masses), ("particles/vertices", test_vertices),
     ("particles/higgs", test_higgs), ("particles/goldstones", test_goldstones), ("particles/family ladder", test_family_ladder), ("particles/koide table", test_koide_table), ("particles/colour table", test_colour_table), ("particles/measured", test_measured), ("particles/pdg views", test_pdg_views), ("particles/quark angle", test_quark_angle), ("particles/composites", test_composites), ("particles/hand pairing", test_hand_pairing), ("particles/quark colour", test_quark_colour), ("particles/mixing", test_mixing), ("particles/angle guesses", test_angle_guesses), ("particles/pmns guesses", test_pmns_guesses), ("particles/mass law guesses", test_mass_law_guesses), ("particles/mixing broken", test_mixing_broken), ("particles/pmns turn", test_pmns_turn), ("particles/pmns tick", test_pmns_tick), ("particles/anomalous moment", test_anomalous_moment), ("codata", test_codata),
     ("quantum/born", test_born), ("quantum/spin", test_spin), ("quantum/gravity_entangles", test_gravity_entangles), ("spacetime/horizons", test_horizons), ("spacetime/evaporation", test_evaporation), ("spacetime/jacobson", test_jacobson), ("quantum/exchange", test_exchange),
-    ("quantum/fermions", test_fermions), ("quantum/thread", test_thread),
-    ("light", test_light), ("light/kernel", test_kernel), ("light/coupling", test_coupling), ("light/views", test_light_views),
+    ("quantum/fermions", test_fermions), ("quantum/thread", test_thread), ("quantum/singlet", test_singlet),
+    ("light", test_light), ("light/kernel", test_kernel), ("light/fock", test_fock), ("light/coupling", test_coupling), ("light/views", test_light_views),
     ("nuclei/seesaws", test_seesaws), ("nuclei/nucleon views", test_nucleon_views), ("nuclei/nucleus views", test_nucleus_views), ("nuclei/slots", test_slots), ("nuclei/day_split", test_day_split),
     ("nuclei/force", test_force), ("nuclei/census", test_census), ("nuclei/few_body", test_few_body),
     ("nuclei/sweep", test_sweep), ("nuclei/chart", test_chart), ("nuclei/chart shake", test_chart_shake), ("nuclei/established", test_established_nuclei), ("nuclei/rotor", test_rotor), ("nuclei/deformation", test_deformation), ("nuclei/period product", test_period_product),

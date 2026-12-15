@@ -122,14 +122,14 @@ def _make_defaults() -> dict[str, Setting]:
             value=OfTurn(Fraction(1, 8)),
             meaning="Walker mass angle m in cos(omega) = cos(m) cos(phi) on the BCC net: pi/4, an eighth of the turn (moves with it)",
             kind="put in",
-            used_by=("atoms.on_the_net.net_atom", "atoms.on_the_net.net_atom_raw", "atoms.targets.score"),
+            used_by=("atoms.on_the_net.net_atom", "atoms.on_the_net.net_atom_raw", "atoms.targets.score", "light.fock.mass"),
         ),
         Setting(
             name="a_B",
             value=4.0,
             meaning="Put-in Bohr radius in net links for kernel mode (gives g = pi / (tan(m) a_B))",
             kind="put in",
-            used_by=("atoms.on_the_net.net_atom", "atoms.on_the_net.net_atom_raw"),
+            used_by=("atoms.on_the_net.net_atom", "atoms.on_the_net.net_atom_raw", "light.fock.coupling"),
         ),
         Setting(
             name="g",
@@ -663,6 +663,20 @@ def _make_defaults() -> dict[str, Setting]:
             kind="put in",
             used_by=("quantum.born.certainty_gap",),  # structural: embodied in the continuum (basis-free) maximum, not read as a value
         ),
+        Setting(
+            name="one_i",
+            value=True,
+            meaning="One i for all walkers (CRY-857, adopted 2 Dec): two chronons share the chronon's i, so the pair at a meeting is kept on (L(e_x) x 1) D = (1 x L(e_x)) D. With it the event of two's difference channel gives the singlet's -a.b on every direction (CRY-2037); without it E = -a_x b_x - a_z b_z, the direction e_y dead (CRY-2037 H)",
+            kind="put in",
+            used_by=("quantum.singlet.pair",),
+        ),
+        Setting(
+            name="reading_direction_is_hopf_image",
+            value="the same at both ends",
+            meaning="A direction of E12's space is the Hopf image h(q) = Im(conj(q) e_x q) of the reading chronon, by the same turn of axes at both ends (CRY-2037 put-in 1); 'a mirror at the far end' gives -a_x b_x + a_y b_y - a_z b_z",
+            kind="put in",
+            used_by=("quantum.singlet.joint",),
+        ),
         # ---- Borrowed & Found Law Ledger ----
         Setting(
             name="law_coulomb_1_over_r",
@@ -679,6 +693,7 @@ def _make_defaults() -> dict[str, Setting]:
                 "atoms.walkers.signed.helium_exchange_splittings",
                 "atoms.walkers.signed.lithium_three_walker",
                 "quantum.spin.run_fine_structure_sweep",
+                "light.fock.residual",
             ),
             to_find="The walk on the four links summed over steps (extending run 2262's day sum; atom.kernel_table was already this Green's function; strength alpha remains put in)",
             found_by="atoms.test_feynman_kac.test_CRY_NEW_26_walk_green_function_matches_kernel",
@@ -727,6 +742,7 @@ def _make_defaults() -> dict[str, Setting]:
                 "atoms.walkers.signed.helium_exchange_splittings",
                 "atoms.walkers.signed.lithium_three_walker",
                 "quantum.spin.run_fine_structure_sweep",
+                "light.fock.residual",
             ),
             found_by="quantum.test_thread.test_only_a_quarter_turn_keeps_the_total",
         ),
@@ -772,6 +788,7 @@ def _make_defaults() -> dict[str, Setting]:
                 "thermo.boltzmann.jaynes_1s_comparison",
                 "atoms.walkers.feynman_kac.wick_rotation_check",
                 "quantum.born.reading",
+                "quantum.singlet.joint",
             ),
             found_by="quantum.test_born.test_every_frame_reading_is_a_quadratic_form",
         ),
@@ -972,7 +989,8 @@ def _prices() -> dict[str, NumberClass]:
         "universe_combinations": NumberClass("whole", 1920, "1920"),
         **{n: NumberClass("switch") for n in ("lens_plane", "link_order", "world_meeting", "modem_placement", "net_potential", "coulomb_attraction", "jaynes_1s_target", "place_order",
                                                "observer_directions_continuous", "walk_turn_in_clock",
-                                               "turn_inside_each_possibility", "tick_element")},
+                                               "turn_inside_each_possibility", "tick_element", "one_i",
+                                               "reading_direction_is_hopf_image")},
     }
 
 

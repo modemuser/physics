@@ -33,7 +33,9 @@ from fractions import Fraction
 from functools import lru_cache
 from pathlib import Path
 
-from physics.tests.targets import expected_failure, run_module
+from physics import alphabet
+
+from physics.tests.targets import run_module
 
 ROOT = Path(__file__).resolve().parents[4]          # the repository (this file is src/python/physics/tests/)
 PAPER = ROOT / "paper"
@@ -133,7 +135,7 @@ def _tex_value(printed: str) -> float:
     """A printed form with pi and a mass M (at M = 1) as a value: '1/(8\\pi M)' -> 1/(8 pi)."""
     s = printed.replace("\\pi", " pi ").replace("{", "(").replace("}", ")").replace("^", "**")
     s = re.sub(r"(?<=[\w)])\s+(?=[\w(])", "*", " ".join(s.split()))
-    return float(eval(s, {"__builtins__": {}}, {"pi": math.pi, "M": 1}))   # noqa: S307
+    return float(eval(s, {"__builtins__": {}}, {"pi": float(alphabet.half_turn()), "M": 1}))   # noqa: S307
 
 
 def shows(printed: str, v) -> bool:
@@ -176,7 +178,6 @@ def test_each_claim_is_tied_to_a_test() -> None:
         assert not fns[name], f"claim '{claim}': {module}::{name} is an expected failure, not a passing test"
 
 
-@expected_failure("a claim of the abstract has no passing test in the package yet: its '% claim:' line says TODO")
 def test_every_claim_has_a_passing_test() -> None:
     """Target: every claim the abstract states has a passing test in the package (no '% claim: ... | TODO' line)."""
     todo = [c for c, ref in tagged("claim") if ref == "TODO"]

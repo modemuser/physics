@@ -22,7 +22,7 @@ Then $V_{11} = 80$, $V_{20} = 16625$, $V_{28} = 278208$ and $V_{30} = 518400 = 7
 and $V_{15n} = 2025\,n^8$. All of this is a theorem \mk{CRY-716}.
 
 \paragraph{A count of bases}
-Computed over all 5,852,925 choices of eight of the thirty orbit vectors, every $8\times8$ minor is $0$ or $\pm1$. Since $\det C = 1$, the Cauchy–Binet formula then turns $V_k$ into a count,
+Computed over all 5,852,925 choices of eight of the thirty orbit vectors, every $8\times8$ minor is $0$ or $\pm1$. Since $\det C = 1$, the Cauchy--Binet formula then turns $V_k$ into a count,
 
 \[V_k = \sum_{|S| = 8,\ S \subset \{0,\dots,k-1\}} \det\big[\rho_j\big]_{j\in S}^{\,2} = \#\{\text{bases among } \rho_0, \dots, \rho_{k-1}\},\]
 
@@ -65,6 +65,6 @@ The gaps $9$ and $8$ between the windows, after a start of $1 + 10$, are the exa
 \paragraph{What is shown, and what is not}
 Proved in Lean: the orbit satisfies $\rho_{k+15} = -\rho_k$, its first eight vectors are a basis, $\det\sum_{j<15}\rho_j\rho_j^T = 2025$, and $V_k$ at 11, 20, 28 and 30 vectors is $80$, $16625$, $278208$ and $720^2$, with exact class laws on three residue classes mod 15; the other eleven classes and the statement that the volume is a count of bases are not in Lean \mk{L CRY-716}. Computed, not proven: that every $8\times8$ minor is $0$ or $\pm1$ (among the fifteen vectors, 4410 vanish, 1035 are $+1$ and 990 are $-1$), so that $V_k$ counts bases, a polynomial of degree 8 on each class and checked for $k$ up to 660; the step to a count by the Cauchy--Binet formula needs $\det C = 1$, which is Lean \mk{C CRY-704, CRY-698}. The agreement of the end ratio with the triangle is computed in digits and is not an identity \mk{D CRY-710, CRY-714}. The uniqueness of $(11, 20, 28)$ among the triples is an exact enumeration against a measured guide, found by scanning; it is a reading and not a result, with a chance for the end pair of about 2 to 6 per cent and 6 to 18 per cent after the look-elsewhere effect \mk{R CRY-710, CRY-702}.
 
-Assumed, not derived here: the extension of E8 to $E_9$ through $E_{13}$ with the cut at the ninth node, and an imaginary unit put in by hand in the boosts of $\mathrm{Spin}(1,3)$ \mk{CRY-418}; and the physical readings of three generations against a fourth copy, the tree-level unification angle of the weak force with its running at one loop, the breaking by the Higgs with an unbroken quantized photon, the Peccei--Quinn anomaly, and confinement of colour \mk{CRY-438}.
+Put in here: the extension of E8 to $E_9$ through $E_{13}$ with the cut at the ninth node, and an imaginary unit put in by hand in the boosts of $\mathrm{Spin}(1,3)$ \mk{CRY-418}; and the physical readings of three generations against a fourth copy, the tree-level unification angle of the weak force with its running at one loop, the breaking by the Higgs with an unbroken quantized photon, the Peccei--Quinn anomaly, and confinement of colour \mk{CRY-438}.
 
 What stays open: what would select the lengths 11, 20 and 28, and where the muon sits.

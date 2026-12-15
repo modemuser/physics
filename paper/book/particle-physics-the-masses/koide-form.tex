@@ -1,9 +1,71 @@
-% STUB (15 Dec, the book's structure): prints nothing until written. Owner: the writer of part 5.
-% Replace these comment lines with one \section{...}\label{...} and its text (a part opening: plain paragraphs, no \section).
-% What goes here: Section 'The family cycle forces Koide's form': the family cycle P is a turn of three; every
-% Hermitian table commuting with P is a circulant d 1 + c P + conj(c) P^-1; Q = (1 + moving/staying)/3, so Koide's 2/3
-% is staying equal to moving; the Dirac table is the circulant without its diagonal. Records: computed exactly
-% CRY-NEW-427. Tests: particles.test_koide_table::test_the_family_cycle_is_a_turn_of_three,
-% ::test_a_hermitian_table_commuting_with_the_cycle_is_a_circulant, ::test_the_circulant_law,
-% ::test_koide_is_equipartition_of_staying_and_moving, ::test_the_dirac_table_is_the_circulant_without_diagonal.
-% Article: section 5, first two subsections.
+% koide-form (15 Dec): the article's section 5, subsections 'The family cycle forces Koide's form' and 'Koide's two
+% thirds is staying equal to moving', unfolded. Record: CRY-NEW-427 (computed exactly; run 2609); Lean CRY-664, CRY-731.
+% Tests (src/python/physics/tests/particles/test_koide_table.py): test_the_family_cycle_is_a_turn_of_three,
+% test_a_hermitian_table_commuting_with_the_cycle_is_a_circulant, test_the_modes_and_the_eigenvalues,
+% test_the_circulant_law, test_koide_is_equipartition_of_staying_and_moving, test_foots_angle_is_the_event_of_twos_angle,
+% test_the_dirac_table_is_the_circulant_without_diagonal; target T7 (Foot's angle, passes).
+% particles/test_quark_angle.py::test_the_form_round_trips (any triple has its circulant).
+\section{The family cycle forces Koide's form}\label{koide-form}
+
+We begin with what the family structure forces on any mass table of the three families, before any mass is computed. The answer is a form: the cycle of the families admits only one shape of table, and that shape is Koide's relation written with Brannen's phase~\cite{koide1982,koide1983,brannen2006}. The form by itself is empty, and we show why; but it tells us exactly which two numbers a theory of the family masses has to supply, and it gives Koide's $2/3$ a meaning: the part of the table that leaves each family in place weighs exactly as much as the part that moves it.
+
+\paragraph{The cycle.} The fused hour of chapter~\ref{ch:the-day-thirty-ticks-kinds-and-charges}, the tick's hour fused with the turns of three of trinification, carries the three family weights round, $\lambda_1 \to \lambda_2 \to \lambda_3 \to \lambda_1$; the family triangle it turns is the one of section~\ref{generations-on-a-ring}. On the three families the hour is a permutation $P$, $Pe_j = e_{P(j)}$, with
+\[
+P^3 = 1, \qquad P \neq 1, \qquad P^{-1} = P^{\mathsf T},
+\]
+a turn of three \mk{C CRY-NEW-427}. A family table is a $3\times3$ table $T$ on the families. We call it a table the cycle leaves alone when $PTP^{-1} = T$.
+
+\paragraph{The tables the cycle leaves alone are the circulants.} The condition $PTP^{-1} = T$ reads $T_{P(i)P(j)} = T_{ij}$: each entry is constant along the orbits of the cycle on ordered pairs of families. There are three such orbits, the diagonal $\{(j,j)\}$ and the two senses $\{(j, P(j))\}$, $\{(j, P^{-1}(j))\}$, so
+\[
+T = a_0\,1 + a_1 P + a_2 P^2 .
+\]
+If $T$ is Hermitian, $a_0$ is real and $a_2 = \bar a_1$, because $P^\dagger = P^{-1} = P^2$. Every Hermitian family table the cycle leaves alone is therefore a circulant,
+\begin{equation}
+T = d\,1 + c\,P + \bar c\,P^{-1}, \qquad d \in \mathbb R,\quad c \in \mathbb C,
+\label{eq:book-circulant}
+\end{equation}
+which the package solves exactly on a table of nine free entries \mk{C CRY-NEW-427}. We call $d\,1$ the staying part (it keeps each family where it is) and $cP + \bar cP^{-1}$ the moving part (it carries each family to the next, one way with $c$ and back with $\bar c$).
+
+\paragraph{The modes.} The eigenvectors of a circulant are the modes of the cycle. With $w = e^{2\pi i/3}$ and the families taken in the order the cycle visits them, $v_k = (w^{-jk})_{j=0,1,2}/\sqrt3$ has $Pv_k = w^k v_k$, $P^{-1}v_k = w^{-k}v_k$, so
+\begin{equation}
+Tv_k = \big(d + c\,w^k + \bar c\,w^{-k}\big)\,v_k, \qquad
+\lambda_k = d + 2|c|\cos\!\Big(\delta + \frac{2\pi k}{3}\Big), \qquad \delta = \arg c, \quad k = 0, 1, 2,
+\label{eq:book-koideform}
+\end{equation}
+checked exactly at symbolic $d$, $|c|$ and $\delta$ \mk{C CRY-NEW-427}. If a mass is the square of an eigenvalue, $\sqrt{m_k} = \lambda_k$, this is Koide's form with Brannen's phase \cite{koide1982,koide1983,brannen2006}; see also~\cite{rivero2005,zenczykowski2012}. Here the form is not assumed. It follows from two things: the cycle, which the tick supplies, and Hermiticity, which a mass table has. That a mass is the square of an eigenvalue, $\sqrt m$ and not $m$ on the table, is the one further step; section~\ref{colour-table} shows why the package's table is a table of $\sqrt m$ and not of $m$.
+
+Every mode has share $1/3$ on each family, $|\langle e_j, v_k\rangle|^2 = 1/3$. A circulant's mass states therefore never sit on a family; the family with the largest share is not defined. This will matter for the order of the leptons (section~\ref{lepton-masses}).
+
+\paragraph{The form alone is empty.} Equation~\eqref{eq:book-koideform} has three real parameters, $d$, $|c|$ and $\delta$, for three eigenvalues. The map between them is the discrete Fourier transform on three points, $d = \tfrac13\sum_k\lambda_k$, $c = \tfrac13\sum_k \lambda_k w^{-k}$ in the order of the modes, and it is invertible. Any three real numbers are the spectrum of one circulant, up to the labelling of the modes, and the package reads $(d, |c|, \delta)$ back from any triple of masses and rebuilds the triple from them \mk{D CRY-NEW-427}. So the form is no prediction. What a theory of the family masses must supply is two numbers, the ratio $|c|/d$ and the phase $\delta$; the overall scale $d$ is a third, which nothing in this part fixes.
+
+\paragraph{Koide's ratio is the weight of the moving part.} Take the signed square roots of the masses to be the eigenvalues of $T$. Then $\sum_k\sqrt{m_k} = \operatorname{tr}T$ and $\sum_k m_k = \operatorname{tr}T^2$. Since $\operatorname{tr}P = \operatorname{tr}P^{-1} = \operatorname{tr}P^2 = 0$ and $\operatorname{tr}(PP^{-1}) = 3$,
+\[
+\operatorname{tr}T = 3d, \qquad \operatorname{tr}T^2 = 3d^2 + 6|c|^2 ,
+\]
+and Koide's ratio is
+\begin{equation}
+Q \equiv \frac{\sum_k m_k}{\big(\sum_k\sqrt{m_k}\big)^2} = \frac{\operatorname{tr}T^2}{(\operatorname{tr}T)^2} = \frac{1 + 2|c|^2/d^2}{3}
+\label{eq:book-Q}
+\end{equation}
+at every phase \mk{C CRY-NEW-427}. The two terms are the two parts of the table. In the Frobenius norm, $\|d\,1\|^2 = 3d^2$ and $\|cP + \bar cP^{-1}\|^2 = 6|c|^2$, so
+\[
+Q = \frac13\Big(1 + \frac{\text{moving}}{\text{staying}}\Big),
+\]
+and $Q = 2/3$ is $|c|/d = 1/\sqrt2$: the staying part weighs exactly as much as the moving part \mk{C CRY-NEW-427}. $Q$ runs from $1/3$, all staying (three equal masses), upward with the share of motion. The older statement in terms of one event of two, $H = \cos t\,\sigma_z + \sin t\,\sigma_x$ summed round the cycle, is the special case: staying $3$, moving $6\sin^2t$, equal exactly at the hop share $\sin^2 t = 1/2$ \mk{L CRY-731; C CRY-725, CRY-NEW-427}.
+
+\paragraph{Signed and positive roots.} Koide stated his relation with positive roots $\sqrt{m_k} \ge 0$. Equation~\eqref{eq:book-Q} with signed eigenvalues agrees with it exactly when all three are non-negative. At $|c|/d = 1/\sqrt2$ the eigenvalues are $d\,(1 + \sqrt2\cos(\delta + 2\pi k/3))$, and $1 + \sqrt2\cos x < 0$ only for $x$ within $\pi/4$ of $\pi$; the three angles $\delta + 2\pi k/3$ avoid that window exactly when $|\delta| \le \pi/12$ modulo $2\pi/3$. So with signed roots Koide's relation holds at every phase, and with positive roots for every phase up to $\pi/12$ \mk{L CRY-664, CRY-731}. At $\delta = \pi/12$ the lightest root is zero; this edge returns with the neutrinos (section~\ref{higgs-and-neutrinos}).
+
+\paragraph{Foot's angle.} Foot read Koide's relation as an angle~\cite{foot1994}. Let $\theta$ be the angle between the vector of roots $(\sqrt{m_1}, \sqrt{m_2}, \sqrt{m_3})$ and the symmetric vector $(1, 1, 1)$. Then
+\begin{equation}
+\cos^2\theta = \frac{\big(\sum_k\sqrt{m_k}\big)^2}{3\sum_k m_k} = \frac{1}{3Q}
+\label{eq:book-foot}
+\end{equation}
+for every circulant, and $Q = 2/3$ is $\cos^2\theta = 1/2$, $\theta = \pi/4$ \mk{C CRY-NEW-427}. In the table's terms, the component of the roots along $(1,1,1)$ is the staying part and the component across it the moving part; equal weights make the angle $\pi/4$. The event of two of the next section weighs staying and swapping by the same $s$, $s^2 = 1/2$, so its own angle is $\arccos s = \pi/4$, a quarter of the half turn: Foot's angle is the event of two's angle \mk{C CRY-NEW-427}. The measured charged leptons~\cite{pdg2026} make Foot's angle with $(1,1,1)$ equal to $\pi/4$ within two standard errors, the error carried from their measured $Q$ \mk{D CRY-NEW-427}. This is a target met; it is Koide's relation in Foot's words and adds no number to it.
+
+\paragraph{The package's Dirac table is the circulant without its diagonal.} The table that the day of the standing roots gives the three families in every sector (section~\ref{lepton-masses} and section~\ref{higgs-and-neutrinos}) has a zero diagonal, all six entries of one size $a$, and cycle invariant $T_{12}T_{23}T_{31}/(T_{21}T_{32}T_{13}) = -1$. With separate phases on its rows and columns it is the circulant~\eqref{eq:book-circulant} with
+\[
+d = 0, \qquad |c| = a, \qquad \arg c = \frac{2\pi}{12},
+\]
+eigenvalues $a(\sqrt3, 0, -\sqrt3)$, masses $(0, r, r)$, in all three sectors \mk{C CRY-NEW-427}. By equation~\eqref{eq:book-Q} a table with no staying part sits at the other end from three equal masses: nothing but motion. The measured masses need a staying part, and the package's Dirac table has none. Where it comes from is the subject of the next section; that phases on the moving part alone cannot supply it is shown in section~\ref{routes-to-the-diagonal}.
+
+\paragraph{What is shown, and what is not.} Computed exactly: the cycle is a turn of three; every Hermitian table it leaves alone is a circulant with the eigenvalues~\eqref{eq:book-koideform}; $Q = (1 + \text{moving}/\text{staying})/3$; Foot's angle is $\arccos\sqrt{1/(3Q)}$ and at $Q = 2/3$ the event of two's angle; the Dirac table is the circulant with $d = 0$ \mk{C CRY-NEW-427}. Proved in Lean: Koide's $2/3$ for three events of two at every phase, and the window $|\delta| \le \pi/12$ of positive roots \mk{L CRY-664, CRY-731}. Open here: that a mass is the square of an eigenvalue (section~\ref{colour-table} shows the table is one of $\sqrt m$, not of $m$), and any value of $|c|/d$ or $\delta$: the form needs both from outside it.

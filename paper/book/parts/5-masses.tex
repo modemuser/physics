@@ -1,4 +1,12 @@
-% STUB (15 Dec, the book's structure): prints nothing until written. Owner: the writer of part 5.
-% Replace these comment lines with one \section{...}\label{...} and its text (a part opening: plain paragraphs, no \section).
-% What goes here: Part 5 opening: one paragraph (the article's section 5 opening): the cycle forces Koide's form, the
-% events table and its phase, the quarks not reached. Optional.
+% Part V opening (15 Dec): the article's section 5 opening, unfolded (paper/article/5-masses.tex). No \section here.
+% Records: CRY-NEW-427 (koide_table), CRY-NEW-390, 433, 436, 437 (the phase is the side shares' product, forced by the
+% charges), CRY-NEW-428 (colour_table), CRY-NEW-432 (neutrino_table), CRY-NEW-395 (mixing). Tests (src/python/physics/
+% tests/): particles/test_koide_table.py, test_colour_table.py, test_neutrino_table.py, test_mixing.py;
+% modem/test_two_pairs.py, test_why_sides.py, test_lepton_power.py.
+The masses of the three families are where the standard model keeps most of its free numbers: nine charged masses, the neutrinos' beside them, and the mixings. This part asks what the family structure of part~\ref{part:tick-and-standard-model} forces on them and what it does not. The answer has three layers, and we keep them apart throughout.
+
+The form is forced. The cycle of the three families leaves a family table alone only if the table is a circulant, and a circulant is Koide's form with Brannen's phase~\cite{koide1982,brannen2006}; Koide's $Q = 2/3$ says that the table's staying part weighs as much as its moving part \mk{C CRY-NEW-427}. The form alone predicts nothing, since any three masses can be written in it.
+
+The charged leptons are reached. The sum of the three events of two round the cycle is such a table, with $Q = 2/3$ at every phase \mk{L CRY-664, CRY-731}, and its phase is the product of the side shares $\sigma_e\sigma_o$ of the pairs of roots that the Dirac mass joins: $2/9$ for the charged leptons, forced by their charges at a Yukawa vertex \mk{C CRY-NEW-390, CRY-NEW-437}. Read in radians, that phase gives $m_\mu/m_e$ and $m_\tau/m_\mu$ within $10^{-4}$ of measured \mk{D CRY-NEW-427}. Two interpretations enter, the choice of the events' table and the reading in radians; each is counted once in the ledger (appendix~\ref{app:ledger}).
+
+The rest is not reached. The same rule, applied unchanged, misses the neutrinos' splitting ratio by a factor of about seven \mk{D CRY-NEW-432}; the quarks ask for more motion than the half share of an event allows, and neither colour nor the clock of two supplies it \mk{C CRY-NEW-428}; the package's own tables give no mixing angle \mk{C CRY-NEW-395}. Each of these is a failing test that states its target, collected in appendix~\ref{app:not-reached}.

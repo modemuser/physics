@@ -3901,5 +3901,67 @@
    2709
   ],
   "note": "In part (runs 2708, 2709; physics.atoms.transitions; tests/atoms/test_transitions.py): 7 of 21 H rows and 2 of 8 D rows lie within uncertainty, hydrogen shape R_B = 1.724 against the data's own 1.705, and NIST level order holds with Spearman 0.999875 (3 of 2145 pairs inverted). Higher-order QED and nuclear terms (three loops, Friar radii, alpha^6 nuclear terms) are omitted, leaving 5 expected-failure targets (lines R_B = 296 for H, 42.33 for D)."
+ },
+ {
+  "id": "H-163",
+  "name": "Special relativity: the full 3+1 Lorentz group SO+(3,1)",
+  "kind": "root",
+  "module": "physics.spacetime.lorentz",
+  "test": "src/python/physics/tests/established/test_est_spacetime.py::test_target_H_163_full_lorentz_group",
+  "tier": 1,
+  "source": "A. Einstein, 'Zur Elektrodynamik bewegter Koerper', Ann. Phys. 322, 891-921 (1905), doi:10.1002/andp.19053221004 (Crossref checked).",
+  "statement": "Physical laws and massless dispersion are invariant under the full 3+1 proper orthochronous Lorentz group SO+(3,1), closed under rotations and non-collinear boosts.",
+  "cost": "days",
+  "source_status": "checked",
+  "cites": [
+   "einstein1905c"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": [],
+  "note": "Expected failure: collinear boosts along one axis exist in Physics/SpaceTime/KinematicsOnTheWalk, but 3+1 rotations and full SO+(3,1) on the walk states remain open."
+ },
+ {
+  "id": "H-164",
+  "name": "Galilean velocity addition and absolute time (v/c -> 0 limit)",
+  "kind": "limit",
+  "limit_of": "H-163",
+  "module": "physics.modem.projection",
+  "test": "src/python/physics/tests/established/test_est_spacetime.py::test_target_H_164_galilean_limit",
+  "tier": 2,
+  "source": "A. Einstein, 'Zur Elektrodynamik bewegter Koerper', Ann. Phys. 322, 891-921 (1905), doi:10.1002/andp.19053221004 (Crossref checked).",
+  "statement": "In the low-velocity limit v/c -> 0, relativistic velocity addition reduces to Galilean addition u1 + u2 with O((v/c)^3) correction and time dilation approaches 1.",
+  "cost": "hours",
+  "source_status": "checked",
+  "cites": [
+   "einstein1905c"
+  ],
+  "state": "filled",
+  "records": [
+   "CRY-075",
+   "CRY-733"
+  ],
+  "runs": [
+   1752
+  ],
+  "note": "Reached: projection rapidity addition reproduces (u1 + u2)/(1 + u1 u2) -> u1 + u2 at O(eps^3) and spacetime.kinematics reproduces the Poincare -> Galilei contraction."
+ },
+ {
+  "id": "H-165",
+  "name": "Thomas precession from non-collinear Lorentz boosts",
+  "kind": "limit",
+  "limit_of": "H-163",
+  "module": "physics.spacetime.lorentz",
+  "test": "src/python/physics/tests/established/test_est_spacetime.py::test_target_H_165_thomas_precession",
+  "tier": 2,
+  "source": "L. H. Thomas, 'The Motion of the Spinning Electron', Nature 117, 514 (1926), doi:10.1038/117514a0 (Crossref checked).",
+  "statement": "Successive non-collinear boosts generate a spatial Wigner rotation, giving Thomas precession rate omega_T = (gamma - 1)(v x a)/v^2.",
+  "cost": "days",
+  "source_status": "checked",
+  "cites": [],
+  "state": "hollow",
+  "records": [],
+  "runs": [],
+  "note": "Expected failure: depends on 3+1 non-collinear boost composition (H-163)."
  }
 ]

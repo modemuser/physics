@@ -34,6 +34,7 @@ SIDES: dict[str, str] = {
     "physics.particles.composites": "application",    # hadrons as sets of roots: parts and fused sides
     "physics.particles.hand_pairing": "application",  # the Dirac table's joined pairs fused: the lepton angle 2/9
     "physics.particles.quark_colour": "application",  # the quark angle under the running and colour factors
+    "physics.particles.r_series": "application",      # the R ratio's QCD series and the running at three loops (run 2717)
     "physics.particles.mixing": "application",        # the Dirac tables diagonalised: CKM and PMNS from the package
     "physics.particles.family_ladder": "application",  # per-family invariants of place and hand; the mass law on them (run 2604)
     "physics.modem.why_sides": "modem",               # why the families' phase reads the sides: the carriers' beat (CRY-NEW-433)

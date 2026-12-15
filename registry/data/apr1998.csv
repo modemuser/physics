@@ -1,0 +1,8 @@
+quantity,n_b_fm3,value,unit,reference
+saturation density,0.16,0.16,fm^-3,"Akmal, Pandharipande and Ravenhall, PRC 58, 1804 (1998), section I: rho_0 = 0.16 fm^-3 the equilibrium (saturation) density of nuclear matter; doi:10.1103/PhysRevC.58.1804; arXiv:nucl-th/9804027"
+E SNM corrected,0.16,-16.00,MeV,"Akmal, Pandharipande and Ravenhall, PRC 58, 1804 (1998), Table VI, last column (A18+dv+UIX* with its correction); doi:10.1103/PhysRevC.58.1804; arXiv:nucl-th/9804027"
+E SNM corrected,0.20,-15.09,MeV,"Akmal, Pandharipande and Ravenhall, PRC 58, 1804 (1998), Table VI, last column (A18+dv+UIX* with its correction); doi:10.1103/PhysRevC.58.1804; arXiv:nucl-th/9804027"
+E PNM,0.16,17.94,MeV,"Akmal, Pandharipande and Ravenhall, PRC 58, 1804 (1998), Table VII, A18+dv+UIX*; doi:10.1103/PhysRevC.58.1804; arXiv:nucl-th/9804027"
+E PNM,0.20,22.92,MeV,"Akmal, Pandharipande and Ravenhall, PRC 58, 1804 (1998), Table VII, A18+dv+UIX*; doi:10.1103/PhysRevC.58.1804; arXiv:nucl-th/9804027"
+proton fraction beta stable,0.204,0.073,,"Akmal, Pandharipande and Ravenhall, PRC 58, 1804 (1998), section IV A: the low-density phase of A18+dv+UIX* beta-stable matter at its transition (Maxwell construction); doi:10.1103/PhysRevC.58.1804; arXiv:nucl-th/9804027"
+proton fraction beta stable,0.237,0.057,,"Akmal, Pandharipande and Ravenhall, PRC 58, 1804 (1998), section IV A: the high-density phase of A18+dv+UIX* beta-stable matter at its transition (Maxwell construction); doi:10.1103/PhysRevC.58.1804; arXiv:nucl-th/9804027"

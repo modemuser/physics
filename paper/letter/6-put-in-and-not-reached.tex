@@ -20,8 +20,8 @@ and Planck~\cite{planck2020} \mk{C}. Names of physics are labels and move no out
 is kept for what must be exact and general, statements about every root, every net, every storey; where a calculation
 is strong, computed is enough.
 
-\paragraph{The ledger.} The settings file holds 111 entries: 53 put in, 21 interpretations of mathematical objects as physics,
-21 borrowed laws, 6 found laws, 6 numerical parameters and 4 given. Of the numbers put in or given, 20 are whole, 8
+\paragraph{The ledger.} The settings file holds 113 entries: 53 put in, 21 interpretations of mathematical objects as physics,
+23 borrowed laws, 6 found laws, 6 numerical parameters and 4 given. Of the numbers put in or given, 20 are whole, 8
 rational, none algebraic, 8 read at the modem, 20 switches, and 6 are measured reals \mk{C}. The few that carry the
 most:
 \begin{itemize}
@@ -51,12 +51,12 @@ most:
   chart has ten settings, two of them fitted, beside the measured bindings of helium-4 and the deuteron. The modem has
   its switches, such as the order in which a tick's bits are laid on the four links. Close to a spinning body Kerr's exterior is put in, and the dark sphere has no reflecting surface unless one is put in, a switch left at none.
 \end{itemize}
-The other borrowed laws are the one-loop running of couplings and of quark masses, the pole-mass step, Boltzmann's
+The other borrowed laws are the one-loop running of couplings and of quark masses, the strong coupling's running at two and three loops and the series of $R$ in it to the third order~\cite{navas2024,baikov2012}, the pole-mass step, Boltzmann's
 maximum entropy, Landauer's heat, the dimension-six proton lifetime, the spin screening law, the nuclear cluster
 formula, the six recoil, binding and polarizability laws of hydrogen above, the textbooks' dimensionless groups, the published bound on real quantum theory~\cite{renou2021}, and for the compact star the perfect fluid as the source of the interior equation, Hinderer's tidal Love number~\cite{hinderer2008} and the torsional modes of a solid ball. Found, each by its test: the $1/r$ of the kernel, the force between
 charges, the quarter turn of the thread, Pauli's antisymmetry, Born's rule and the reduced mass \mk{C}.
 
-\paragraph{What is not reached.} The package's 130 targets of physics that are not reached are expected failures: 125 single targets and five that ask a whole data set. Each states its target, and its reason is the package's present answer.
+\paragraph{What is not reached.} The package's 136 targets of physics that are not reached are expected failures: 131 single targets and five that ask a whole data set. Each states its target, and its reason is the package's present answer.
 \begin{itemize}
 \item \emph{The quark and family masses} (38 tests). Target: the quarks' mass ratios, run to one scale, the neutrinos' splittings, and the three
   families' masses from the package. Every table that keeps colour triplets has Koide's $Q_K = 2/3$, as the leptons do,
@@ -85,15 +85,21 @@ charges, the quarter turn of the thread, Pauli's antisymmetry, Born's rule and t
   two-loop coefficient, and the electron's and the muon's anomalies as CODATA gives them. The one-loop coefficient on
   the day is $8/5$ per turn, and the anomaly comes out about eight and a half times the measured; the muon has no
   line of its own.
-\item \emph{The strong force and collisions} (8). Target: the ratio $R$ of the cross-sections of $e^+e^-$ to hadrons
-  and to muon pairs within the errors of the PDG's compilation~\cite{workman2022} below charm and above bottom; the
+\item \emph{The strong force and collisions} (10). Target: the ratio $R$ of the cross-sections of $e^+e^-$ to hadrons
+  and to muon pairs within the errors of the PDG's compilation~\cite{workman2022} below charm and above bottom, from the
+  package's strong coupling and, below charm, from the measured one as well; the package's strong coupling at the $Z$'s
+  mass, the PDG's world average $\alpha_s = 0.1180 \pm 0.0009$~\cite{navas2024}; the
   levels of charmonium and bottomonium as the PDG gives them; the string tension between Barnes, Godfrey and Swanson's
   two fits to charmonium~\cite{barnes2005}; the lightest body a collision wakes a pion, and the charged multiplicity of
-  hadronic $W^\pm$ and $Z$ decays; and CCFR's Gross--Llewellyn Smith integral~\cite{kim1998}. $R$ with the package's
-  three colours, which it counts in every window, and its strong coupling lies $2.6$ and $1.5$ standard errors below
-  the measured under charm and above bottom; the package has no potential that rises with the separation of a quark and
+  hadronic $W^\pm$ and $Z$ decays; and CCFR's Gross--Llewellyn Smith integral~\cite{kim1998}. $R$, from the established
+  series of quantum chromodynamics to the third order in $\alpha_s$~\cite{baikov2012} with the package's three colours,
+  which it counts in every window, and its strong coupling, lies $2.5$ and $1.4$ standard errors below the measured
+  under charm and above bottom. The orders do not close the gap; the coupling does: the package's $\alpha_s$ at the
+  $Z$'s mass is $1/10$, $20$ standard errors below the PDG's, and with the PDG's the window above bottom is reached,
+  while below charm $1.4$ standard errors remain, established quantum chromodynamics' own miss in that window, carried
+  mostly by one point at $2.6$~GeV. The package has no potential that rises with the separation of a quark and
   an antiquark, makes no bodies from a collision's energy, and has no structure function
-  \mk{C CRY-NEW-509}.
+  \mk{C CRY-NEW-509; D CRY-NEW-510}.
 \item \emph{Phases and the clock} (4). Target: the aluminium ion clock's $9.4\times10^{-19}$~\cite{brewer2019} from
   the phase one ion's events of two reach in a second, and Parzanchevski and Sarnak's law of how the ring's counts cover
   the turns of a sphere~\cite{parzanchevski2018}, as predicted before computing. The package fixes no length of a tick;
@@ -119,14 +125,21 @@ charges, the quarter turn of the thread, Pauli's antisymmetry, Born's rule and t
   five shapes left: the valley too steep, the closures, the cusp at $N = Z$, a slow
   wave with size, and the count across the valley. The gaps at the closures, the border against the drip line, and the
   actinides' $E(4^+)/E(2^+)$ above the rigid rotor's are not reached; nor are the light elements' drip lines, the alpha energies of the heaviest chains and polonium's jump across $N = 126$ within $0.1$~MeV, nor NICER's radius of a pulsar~\cite{miller2019,riley2019} from a ball of the last nuclei.
-\item \emph{Compact stars} (5). Target: Sirius B's mass and radius~\cite{bond2017} on the package's white-dwarf curve; NICER's
+\item \emph{Compact stars} (9). Target: Sirius B's mass and radius~\cite{bond2017} on the package's white-dwarf curve; NICER's
   radii of two pulsars at their masses~\cite{miller2019,riley2019,miller2021,riley2021}; GW170817's tidal deformability of a
   star of $1.4$ suns~\cite{abbott2018}; SGR 1806-20's lowest oscillation, $18$~Hz~\cite{israel2005,watts2006}, as the
-  fundamental torsional mode; and, the package's own, the last nucleus holding at the centre of a star made of it. The
-  white dwarf at zero temperature comes out $6.5$ per cent small, with no heat and no hydrogen layer in the package. A star of
-  the last nuclei, held past contact by the count, is $23$~km in radius at every mass from $1.3$ to $2.1$ suns against
-  NICER's $12.4$ to $13.7$, its deformability is $7175$ against $190$, its torsional mode $193$~Hz; and at its centre the
-  electrons, at $200$~MeV, turn the last nucleus into lighter ones from $1.7$~MeV on.
+  fundamental torsional mode; the outer crust's sequence of nuclei as Baym, Pethick and Sutherland's masses give
+  it~\cite{baym1971,ruester2006} and as measured masses give it, and with measured masses each of its measured layers'
+  takeovers within $0.1$~MeV; the proton fraction of uniform matter past the neutron drip as Akmal, Pandharipande and
+  Ravenhall give it~\cite{akmal1998}; and, the package's own, the last nucleus holding at the centre of a star made of
+  it. The white dwarf at zero temperature comes out $6.5$ per cent small, with no heat and no hydrogen layer in the
+  package. A star of the last nuclei, held past contact by the count, is $23$~km in radius at every mass from $1.3$ to
+  $2.1$ suns against NICER's $12.4$ to $13.7$, its deformability is $7175$ against $190$, its torsional mode $193$~Hz;
+  and at its centre the electrons, at $200$~MeV, turn the last nucleus into lighter ones from $1.7$~MeV on. The chart's
+  crust has $7$ of the $12$ nuclei of Baym, Pethick and Sutherland's in order, with no iron; with measured masses the
+  measured layers come whole and in order, but one takeover lies $0.19$~MeV off; and the package's nucleons are ideal
+  gases, with a proton fraction of $0.0049$ at a nucleus's own density, $0.16$ nucleons a cubic femtometre, against Akmal, Pandharipande and Ravenhall's $0.054$
+  \mk{D CRY-NEW-507, CRY-NEW-511}.
 \item \emph{The atoms} (16). Target: every element's ground-level multiplicity, the first ionization energies,
   Bohr's and helium's ratios from the walk on the net, hydrogen's ionization energy and every one of hydrogen's 66
   levels as NIST~\cite{kramida2024} gives them, and every measured transition of hydrogen and deuterium CODATA 2022

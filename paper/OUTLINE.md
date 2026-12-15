@@ -599,6 +599,11 @@ which link order) and prints it in full in the sheets (below).
   was the ninth until the plate was mended, 16 Dec.)
 - I. Phases and the clock (4, added 15 Dec, run 2714): `e8.test_phase_reach` (PS (3.9) without and with its divisor factor,
   the counts' size, Brewer 2019's clock).
+- H, continued (10 since 16 Dec, run 2717): `collision.test_collision_labels::test_the_package_alpha_s_at_the_z_is_the_pdgs`
+  (alpha_s(M_Z) = 1/10 against the PDG's 0.1180 +- 0.0009), `::test_the_r_ratio_below_charm_with_the_pdgs_alpha_s_is_the_pdgs`
+  (established QCD's own miss below charm, +1.4); the R windows now use the series to a^3.
+- Compact stars (9 since 16 Dec, run 2716): `nuclei.test_star` (five) and `nuclei.test_crust` (BPS's sequence, the sequence
+  from measured masses, the measured part's takeovers, APR's proton fraction).
   (The counts above are of their day; the letter's section 6 and test_paper.LETTER_GROUPS hold the current ones.)
 
 The abstract names A (the quark masses), B (Cabibbo's angle) and E (the light nuclei) as not yet reached.

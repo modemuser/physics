@@ -1082,6 +1082,24 @@ def _make_defaults() -> dict[str, Setting]:
             to_find="the crystal's shear waves on the net in the star's clock and ruler",
         ),
         Setting(
+            name="law_r_ratio_series",
+            value="R = N_c sum Q^2 [1 + a + c2 a^2 + c3 a^3] + (sum Q)^2 c3_SI a^3, a = alpha_s/pi",
+            meaning="Borrowed (run 2717; Baikov, Chetyrkin, Kuehn and Rittinger 2012, eq. 13; PDG QCD review eq. 9.7-9.9): "
+                    "the established perturbative series of e+e- -> hadrons over mu+mu- to the third order",
+            kind="borrowed",
+            used_by=("particles.r_series.coefficients", "particles.r_series.r_ratio"),
+            to_find="the series' coefficients from the colour clock's own counting",
+        ),
+        Setting(
+            name="law_multi_loop_running",
+            value="b1 = (17 C_A^2 - n_f T_R (10 C_A + 6 C_F))/(24 pi^2), b2 = (2857 - 5033 n_f/9 + 325 n_f^2/27)/(128 pi^3)",
+            meaning="Borrowed (run 2717; PDG QCD review eq. 9.3): the two- and three-loop coefficients of the running of "
+                    "alpha_s; the one-loop b0 is the package's own",
+            kind="borrowed",
+            used_by=("particles.r_series.beta", "particles.r_series.alpha_s"),
+            to_find="the higher loops from the colour clock's counting, as b0 is",
+        ),
+        Setting(
             name="weak_per_day",
             value=1,
             meaning="alpha_W = weak_per_day/day: one per tick of a day, 1/30 (run 2372, a count match, not derived)",

@@ -53,10 +53,10 @@ marks say which is which.
 
 \subsection{What is put in}
 
-\paragraph{The ledger in numbers.} The settings file holds 111 settings:
+\paragraph{The ledger in numbers.} The settings file holds 113 settings:
 \begin{equation*}
-\underbrace{53}_{\text{put in}} + \underbrace{21}_{\text{interpretations}} + \underbrace{21}_{\text{borrowed}}
-+ \underbrace{6}_{\text{found}} + \underbrace{6}_{\text{numerics}} + \underbrace{4}_{\text{given}} = 111 .
+\underbrace{53}_{\text{put in}} + \underbrace{21}_{\text{interpretations}} + \underbrace{23}_{\text{borrowed}}
++ \underbrace{6}_{\text{found}} + \underbrace{6}_{\text{numerics}} + \underbrace{4}_{\text{given}} = 113 .
 \end{equation*}
 Sixty-two carry a price: the put-ins, the given and five of the interpretations. Of these, 20 are whole, 8 rational,
 none algebraic, 8 read at the modem, 20 switches, and 6 are measured reals \mk{C}. The six measured reals are the score
@@ -96,14 +96,14 @@ deuteron, and the two fitted scales of the nuclear chart. Appendix~\ref{app:ledg
   helium-4 and the deuteron. The modem has its switches, such as the order in which a tick's bits are laid on the four
   links.
 \end{itemize}
-The other borrowed laws are the one-loop running of couplings and of quark masses, the pole-mass step, Boltzmann's
+The other borrowed laws are the one-loop running of couplings and of quark masses, the strong coupling's running at two and three loops and the series of $R$ in it to the third order (appendix~\ref{app:not-reached})~\cite{navas2024,baikov2012}, the pole-mass step, Boltzmann's
 maximum entropy, Landauer's heat, the dimension-six proton lifetime, the spin screening law, the nuclear cluster
 formula, the six recoil, binding and polarizability laws of hydrogen above, the textbooks' dimensionless groups, the published bound on real quantum theory~\cite{renou2021}, and for the compact star (section~\ref{sec:compact-star}) the perfect fluid as the source of the interior equation, Hinderer's tidal Love number~\cite{hinderer2008} and the torsional modes of a solid ball. Found, each by its test: the $1/r$ of the kernel, the force between
 charges, the quarter turn of the thread, Pauli's antisymmetry, Born's rule and the reduced mass \mk{C}.
 
 \subsection{What is not reached}
 
-\paragraph{The expected failures.} The package's 130 targets of physics that are not reached are expected failures: 125
+\paragraph{The expected failures.} The package's 136 targets of physics that are not reached are expected failures: 131
 single targets and five that ask a whole data set. Each states its target, and its reason is the package's present
 answer. By group, in the letter's order (appendix~\ref{app:not-reached} gives each):
 \begin{itemize}
@@ -126,10 +126,22 @@ answer. By group, in the letter's order (appendix~\ref{app:not-reached} gives ea
   and $m_p/m_e$, and no closer. The machine's $1/128$ is seen at a scale 2.6 to 3.5 per cent above the Higgs field's $v/\sqrt2$.
 \item \emph{The magnetic anomalies} (4). The one-loop coefficient is not Schwinger's $1/2\pi$~\cite{schwinger1948},
   and the anomalies come out eight and a half to ten times the measured.
-\item \emph{The strong force and collisions} (8). $R = N_c\sum_q Q_q^2(1 + \alpha_s/\pi)$, the ratio of the
-  cross-sections of $e^+e^-$ to hadrons and to muon pairs, with the package's $N_c = 3$ and its $\alpha_s$, counts three
-  colours in every window of the PDG's compilation~\cite{workman2022} and lies within the error between charm and
-  bottom, but $2.6$ standard errors below the measured under charm and $1.5$ above bottom. With no potential that
+\item \emph{The strong force and collisions} (10). The ratio of the cross-sections of $e^+e^-$ to hadrons and to muon
+  pairs is, in established quantum chromodynamics~\cite{navas2024,baikov2012},
+  \begin{equation*}
+  R = N_c\sum_q Q_q^2\,\big(1 + a + c_2a^2 + c_3a^3\big) + \Big(\sum_q Q_q\Big)^2 c_3^{\rm SI}a^3, \qquad a = \frac{\alpha_s}{\pi},
+  \end{equation*}
+  with $Q_q$ the charges of the quarks open at the energy, $\alpha_s$ the strong coupling, $c_2$ and $c_3$ depending on
+  the number of open quarks and $c_3^{\rm SI} = -1.240$ the singlet term; the package
+  gives the published coefficients, and finds that Baikov et al.'s total $c_2 = 1.40902$ for five flavours is a
+  misprint for their own exact form's $1.40923$, the PDG's. With the package's $N_c = 3$, which $R$ counts in every
+  window of the PDG's compilation~\cite{workman2022}, and its $\alpha_s$, $R$ lies within the error between charm and
+  bottom, but $2.5$ standard errors below the measured under charm and $1.4$ above bottom. The orders do not close the
+  gap: the $a^2$ and $a^3$ terms move it by $0.011$ at most. The coupling does: the package's $\alpha_s$ at the $Z$'s
+  mass, $1/10$, lies $20$ standard errors below the PDG's $0.1180 \pm 0.0009$, a target not reached; with the PDG's,
+  run at three loops, the window above bottom is reached ($+0.9$ standard errors), and below charm $1.4$ remain,
+  established quantum chromodynamics' own miss in that window, carried mostly by one point at $2.6$~GeV, a target not
+  reached either \mk{D CRY-NEW-510}. With no potential that
   rises with the separation of a quark and an antiquark, the levels of charmonium and bottomonium and the string
   tension of Barnes, Godfrey and Swanson's fits~\cite{barnes2005} are not reached; with no waking by energy, no
   collision makes a pion or a charged multiplicity; with no structure function, CCFR's Gross--Llewellyn Smith
@@ -157,13 +169,20 @@ answer. By group, in the letter's order (appendix~\ref{app:not-reached} gives ea
   the chart's gaps at the closures and its border against the drip line are not the measured ones; its alpha energies of the
   heaviest chains miss by $0.37$~MeV on average and polonium's jump across $N = 126$ by $0.4$; and a ball of the last
   nuclei of a pulsar's mass has a radius of $16$~km, against NICER's $13$~\cite{miller2019,riley2019}.
-\item \emph{Compact stars} (5). With the package's electrons and its interior equation, Sirius B at its measured mass
+\item \emph{Compact stars} (9). With the package's electrons and its interior equation, Sirius B at its measured mass
   comes out $0.00757$ solar radii against Bond's $0.008098 \pm 0.000046$~\cite{bond2017}: no heat and no hydrogen layer.
   The star of the last nuclei (section~\ref{sec:compact-star}) has $23$~km at the masses of both NICER
   pulsars~\cite{miller2019,riley2019,miller2021,riley2021}, against $12.4$ to $13.7$; a tidal deformability of $7175$ at
   $1.4$ suns against GW170817's $190^{+390}_{-120}$~\cite{abbott2018}; a fundamental torsional mode of $193$~Hz against
   SGR 1806-20's $18$~\cite{israel2005,watts2006}; and the last nucleus gives up two protons for two neutrons from
   $\mu_e = 1.7$~MeV, where the electrons at the star's centre stand at $200$.
+  The outer crust (section~\ref{sec:compact-star}) from the package's chart has $7$ of the $12$ nuclei that Baym,
+  Pethick and Sutherland's masses give~\cite{baym1971,ruester2006} in order, and $7$ of the $15$ that measured masses
+  give, with no iron-56 and a drip nucleus barium-182 against krypton-118; with measured masses the measured layers
+  come whole and in order, but selenium-84 gives way to germanium-82 at an electron chemical potential of $8.57$~MeV
+  against $8.38$; and the package's nucleons are ideal Fermi gases, whose proton fraction past the drip is $0.0049$ at
+  $0.16$ nucleons a cubic femtometre against Akmal, Pandharipande and Ravenhall's $0.054$~\cite{akmal1998}, with no
+  symmetry energy of interacting nucleons \mk{D CRY-NEW-511}.
 \item \emph{The atoms} (16). The filling in Madelung's order~\cite{madelung1936} misses seven ground multiplicities;
   Hartree--Fock of the $p$ rows lies below NIST without correlation; the walkers on the net feel the lattice's core
   and miss Bohr's and helium's ratios and lithium's ionization energies. Hydrogen's ionization energy, with the Lamb

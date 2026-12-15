@@ -70,7 +70,8 @@ DATA_MODULES = ("physics.data.codata", "physics.data.codata_transitions", "physi
                 "physics.data.iaea", "physics.data.planck", "physics.data.gwtc", "physics.data.gpb",
                 "physics.data.nicer", "physics.data.hst", "physics.data.nanograv", "physics.data.gw170817",
                 "physics.data.sgr1806", "physics.data.clocks", "physics.data.pdg_r_ratio", "physics.data.pdg_mc",
-                "physics.data.bgs2005", "physics.data.ccfr1998")
+                "physics.data.bgs2005", "physics.data.ccfr1998",
+                "physics.data.ruester2006", "physics.data.bps1971", "physics.data.apr1998")
 # words of a miss, read in a test's name, docstring and comments, only where the test sets the package against a
 # measured value
 OFF = re.compile(r"\bmiss(?:es|ed)?\b|\bmean miss\b|per ?cent off|%\s*off|\boff (?:CODATA|PDG|NIST|IAEA|Planck|the measured)"

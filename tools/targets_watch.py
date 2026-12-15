@@ -48,6 +48,12 @@ SLOW: dict[tuple[str, str], str] = {
                  "test_target_every_planck_parameter_comes_from_the_package_within_its_error")},
     ("physics.tests.atoms.test_field", "test_target_the_first_ionization_of_the_p_rows_is_nists"):
         "the module's import runs Hartree-Fock over the elements: about 21 s",
+    **{("physics.tests.nuclei.test_crust", n): "the module's import builds the chart's held nuclides and scans the "
+       "crust twice (chart and measured masses) for the marks' reasons: about 15 s"
+       for n in ("test_target_the_outer_crust_is_baym_pethick_sutherlands",
+                 "test_target_the_outer_crust_is_the_one_from_measured_masses",
+                 "test_target_with_measured_masses_the_crust_is_the_measured_part_of_table_vii",
+                 "test_target_the_proton_fraction_of_beta_stable_matter_is_aprs")},
 }
 
 

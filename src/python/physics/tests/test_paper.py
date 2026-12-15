@@ -436,7 +436,7 @@ LETTER_GROUPS: dict[str, tuple[str, ...]] = {
     "The Hubble constant": ("cosmos",),
     "Dark matter": ("higher",),
     "The nuclei": ("force", "deformation", "chart", "established_nuclei", "rotor", "end_of_table"),
-    "Compact stars": ("star",),
+    "Compact stars": ("star", "crust"),
     "The atoms": ("valence", "field", "binding", "atom", "manybody", "feynman_kac", "transitions"),
     "The data sets": ("scoreboard",),
 }

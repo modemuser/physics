@@ -9,6 +9,7 @@ of whole sets (the product of their principal cosines), exactly.
 """
 from __future__ import annotations
 
+import functools
 import itertools
 import math
 from fractions import Fraction
@@ -209,8 +210,14 @@ def coxeter_boost_state(n: int, turns: int = 1) -> dict[str, Any]:
 E16 = RANK + RANK
 
 
+@functools.lru_cache(maxsize=None)
+def _link_gram_k(k: int) -> tuple[tuple[Fraction, ...], ...]:
+    """spacetime.link_gram(k + RANK), computed once a storey"""
+    return tuple(tuple(row) for row in spacetime.link_gram(k + RANK))
+
+
 def _gram(links: Sequence[int], other: Sequence[int] | None = None) -> list[list[Fraction]]:
-    g = spacetime.link_gram(E16)
+    g = _link_gram_k(E16 - RANK)
     return [[g[i][j] for j in (links if other is None else other)] for i in links]
 
 
@@ -235,7 +242,7 @@ def _solve(m: list[list[Fraction]], b: list[Fraction]) -> list[Fraction]:
 def project_on_links(v: Sequence[Fraction | int], links: Sequence[int]) -> tuple[Fraction, ...]:
     """the orthogonal projection of v (coefficients on E16's eight links) onto the span of `links` (two or more, whose
     Gram is invertible), as coefficients on the eight links"""
-    g = spacetime.link_gram(E16)
+    g = _link_gram_k(E16 - RANK)
     rhs = [sum((g[i][k] * Fraction(v[k]) for k in range(len(g))), Fraction(0)) for i in links]
     c = _solve(_gram(links), rhs)
     out = [Fraction(0)] * len(g)
@@ -317,3 +324,133 @@ def overlap_of_the_others() -> Fraction:
     of ours (the lead CRY-2095 reads it as the weight of the others, dark matter; that reading is not in the package)"""
     by_k = overlaps_by_shared_links()
     return sum((sum(v, Fraction(0)) for k, v in by_k.items() if k != LINKS), Fraction(0))
+
+
+# -- how another set is read in ours, any storey (run 2702) -----------------------------------------------------------
+# k null links with Gram 1 - J (E_(8+k)); a set of m of them; ours, A, the first m. Two readings of another set B: as a
+# vector (its body at rest T_B, or its light along its own links, projected onto A and read with the package's mass law
+# m^2 = -<v, v>, spacetime.link_reading), or as a whole set (its four-volume, the product of the principal cosines).
+
+def _gram_k(k: int, links: Sequence[int], other: Sequence[int] | None = None) -> list[list[Fraction]]:
+    g = _link_gram_k(k)
+    return [[g[i][j] for j in (links if other is None else other)] for i in links]
+
+
+def _form_k(k: int, v: Sequence[Fraction | int], w: Sequence[Fraction | int]) -> Fraction:
+    g = _link_gram_k(k)
+    return sum((g[i][j] * Fraction(v[i]) * Fraction(w[j]) for i in range(k) for j in range(k)), Fraction(0))
+
+
+def _project_k(k: int, v: Sequence[Fraction | int], links: Sequence[int]) -> tuple[Fraction, ...]:
+    """the orthogonal projection of v (coefficients on the k links) onto the span of `links`, with the Gram 1 - J"""
+    g = _link_gram_k(k)
+    rhs = [sum((g[i][j] * Fraction(v[j]) for j in range(k)), Fraction(0)) for i in links]
+    c = _solve(_gram_k(k, links), rhs)
+    out = [Fraction(0)] * k
+    for ci, i in zip(c, links):
+        out[i] += ci
+    return tuple(out)
+
+
+def _indicator(k: int, links: Sequence[int]) -> tuple[int, ...]:
+    return tuple(int(i in links) for i in range(k))
+
+
+def landing_share(k: int, m: int) -> Fraction:
+    """c with P_A(n_j) = c T_A for a link n_j outside a set A of m of the k links: (1 - J_m) c 1 = -1 gives
+    c = 1/(m - 1), at rest along A's own time (1/3 for a set of four)"""
+    A = tuple(range(m))
+    return _multiple_of(_project_k(k, _indicator(k, (m,)), A), _indicator(k, A))
+
+
+@functools.lru_cache(maxsize=None)
+def _blades(k: int, m: int) -> tuple[Fraction, ...]:
+    """det G_AB / |det G_AA| for every other set B of m of the k links (ours A the first m), the sets in the links'
+    own order: the signed overlap of two sets as unit four-volumes (|det G_BB| = |det G_AA|, one value for every set)"""
+    A = tuple(range(m))
+    den = abs(spacetime.det(_gram_k(k, A)))
+    return tuple(spacetime.det(_gram_k(k, A, B)) / den for B in _others(k, m))
+
+
+def blade_overlap_sum(k: int, m: int, power: int = 1) -> Fraction:
+    """sum over the other sets B of m of the k links of |det G_AB / det G_AA| ** power: the product of the principal
+    cosines (power 1) or its square (power 2); m (k - m)/(m - 1) ** power, only the sets sharing m - 1 links counting"""
+    return sum((abs(b) ** power for b in _blades(k, m)), Fraction(0))
+
+
+def signed_blade_sum(k: int, m: int) -> Fraction:
+    """the same with the sign of det G_AB kept"""
+    return sum(_blades(k, m), Fraction(0))
+
+
+def _others(k: int, m: int) -> list[tuple[int, ...]]:
+    A = tuple(range(m))
+    return [B for B in itertools.combinations(range(k), m) if B != A]
+
+
+def projected_mass_squared_by_shared(k: int = E16 - RANK, m: int = LINKS) -> dict[int, Fraction]:
+    """s -> m^2(P_A T_B) / m^2(T_A) for a set B sharing s links with ours, the mass read by spacetime.link_reading on
+    the first such set; every other set sharing s links gives the same squared length"""
+    A = tuple(range(m))
+    _, q_a = spacetime.link_reading(_indicator(k, A), k + RANK)
+    out: dict[int, Fraction] = {}
+    seen: dict[int, Fraction] = {}
+    for B in _others(k, m):
+        s, p = len(set(A) & set(B)), _project_k(k, _indicator(k, B), A)
+        q = _form_k(k, p, p)
+        if s not in seen:
+            seen[s] = q
+            out[s] = spacetime.link_reading(p, k + RANK)[1] / q_a
+            if out[s] != q / _form_k(k, _indicator(k, A), _indicator(k, A)):
+                raise ValueError("the Gram and spacetime.link_reading disagree")
+        elif q != seen[s]:
+            raise ValueError(f"sets sharing {s} links read differently")
+    return out
+
+
+def projected_mass_squared_of_the_others(k: int = E16 - RANK, m: int = LINKS) -> Fraction:
+    """sum over the other sets of m^2(P_A T_B) / m^2(T_A): their bodies at rest, read quadratically"""
+    A = tuple(range(m))
+    t_a = _indicator(k, A)
+    return sum((_form_k(k, p, p) for p in (_project_k(k, _indicator(k, B), A) for B in _others(k, m))),
+               Fraction(0)) / _form_k(k, t_a, t_a)
+
+
+def projected_mass_of_the_others(k: int = E16 - RANK, m: int = LINKS) -> float:
+    """sum over the other sets of m(P_A T_B) / m(T_A): their bodies at rest, each read with the package's mass law"""
+    A = tuple(range(m))
+    t_a = _indicator(k, A)
+    q_a = _form_k(k, t_a, t_a)
+    return sum(math.sqrt(_form_k(k, p, p) / q_a) for p in (_project_k(k, _indicator(k, B), A) for B in _others(k, m)))
+
+
+def projected_energy_of_the_others(k: int = E16 - RANK, m: int = LINKS) -> Fraction:
+    """sum over the other sets of <T_B, T_A>/<T_A, T_A>: their bodies' energy along our time, in units of ours"""
+    A = tuple(range(m))
+    t_a = _indicator(k, A)
+    return sum((_form_k(k, _indicator(k, B), t_a) for B in _others(k, m)), Fraction(0)) / _form_k(k, t_a, t_a)
+
+
+def projected_light_of_the_others(k: int = E16 - RANK, m: int = LINKS) -> Fraction:
+    """their light along their own links outside ours, each landing as landing_share T_A, summed, in units of T_A"""
+    A = set(range(m))
+    return sum((len(set(B) - A) for B in _others(k, m)), 0) * landing_share(k, m)
+
+
+def unshared_mass_by_shared(k: int = E16 - RANK, m: int = LINKS) -> dict[int, Fraction]:
+    """s -> m(P_A(sum of B's links outside ours)) / m(T_A), with the package's mass law (spacetime.link_reading): what is
+    new in B, read here, (m - s)/(m - 1) of our body; equal to the overlap of the whole sets at s = m - 1 only"""
+    A = tuple(range(m))
+    _, q_a = spacetime.link_reading(_indicator(k, A), k + RANK)
+    out: dict[int, Fraction] = {}
+    for B in _others(k, m):
+        s = len(set(A) & set(B))
+        if s in out:
+            continue
+        _, q = spacetime.link_reading(_project_k(k, _indicator(k, tuple(set(B) - set(A))), A), k + RANK)
+        r = q / q_a
+        num, den = math.isqrt(r.numerator), math.isqrt(r.denominator)
+        if Fraction(num * num, den * den) != r:
+            raise ValueError(f"mass ratio squared {r} is not a square")
+        out[s] = Fraction(num, den)
+    return out

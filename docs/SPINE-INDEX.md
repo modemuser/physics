@@ -4,7 +4,7 @@
 
 The new map by subject: the spine's chapters and sections (`registry/headlines.json`), the claims each cites, and the records filed under it (rung = the section's short title, or a line in `registry/sections/crystal.json`). Old-map records are indexed only, from `registry/sections/old-map.json`.
 
-2495 records on the new map; 2495 filed under a section, 0 under no section yet; 0 unfiled. Marks as in MAP.md.
+2496 records on the new map; 2496 filed under a section, 0 under no section yet; 0 unfiled. Marks as in MAP.md.
 
 # Part: I. What is counted: E8
 
@@ -865,18 +865,19 @@ Old map: 5 records; none cited by the spine.
 
 ### The fourth generation against the number of light neutrinos (`fourth-and-the-z`, HL-30; rung: The fourth and the Z)
 
-Claims cite: `CRY-1576`, `CRY-1674`, `CRY-1695`, `CRY-1667`, `CRY-1622`, `CRY-1627`, `CRY-809`, `CRY-NEW-438`.
+Claims cite: `CRY-1576`, `CRY-1674`, `CRY-1695`, `CRY-1667`, `CRY-1622`, `CRY-1627`, `CRY-809`, `CRY-NEW-438`, `CRY-NEW-440`.
 
 **Lean** (1)
 
 - ■ `CRY-1667` 2026-12-06 In Lean: a neutral lepton-doublet root's level is -n times its day sum (±3) after n days; summed over a day it is -(30 + 6(gL + gR)) or 66 -
 
-**Computed** (4)
+**Computed** (5)
 
 - ▣ `CRY-1576` 2026-12-07 The fourth generation against the count of light neutrinos, and the rows for equal shares: every generation's neutrino pairs with the Z's di
 - ▣ `CRY-1674` 2026-12-06 The fourth generation over many days: the four neutrinos pair alike with the Z's direction; the turn of three fixes the fourth and the pair 
 - ▣ `CRY-1695` 2026-12-06 Light neutrinos counted five ways against the measured 2.9963 +- 0.0074: by charges 4 (older labels) or 10 (tick's frame); with a joining ro
 - ▣ `CRY-NEW-438` 2026-12-15 The number of light neutrinos as a target of the package: not reached; by the charges its families hold four neutral doublet members, the ri
+- ▣ `CRY-NEW-440` 2026-12-15 Which neutral members the Z sees and which are light: the modem's mass makes all light (4 or 10), the ring's seesaw lowers them in conjugate
 
 Old map: 0 records; none cited by the spine.
 

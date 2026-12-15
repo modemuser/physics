@@ -17,6 +17,7 @@ from physics.spacetime import measured as PL
 from physics.tests.targets import expected_failure, run_module
 
 HIGHER = (10, 11, 13, 14, 15, 16)
+LINKS_E16 = H.link_count(H.E16)
 
 
 def test_link_kinematics_and_light_speed_in_d_space_directions() -> None:
@@ -218,6 +219,56 @@ def test_the_overlap_of_whole_link_sets() -> None:
     assert H.overlap_of_the_others() == Fraction(16, 3)
 
 
+def test_the_package_mass_law_reads_another_set_as_a_vector() -> None:
+    """Run 2702. The package's mass of a thing on links is m^2 = -<v, v> (spacetime.link_reading), of degree one in the
+    counts, and gravity takes M linearly (spacetime.gravity). Another set B's body at rest T_B, projected onto ours,
+    P_A(T_B) = (the shared links) + ((4 - s)/3) T_A, has m^2 / m_A^2 = 10/9, 23/18, 3/2, 16/9 for s = 3, 2, 1, 0 shared
+    links (CRY-1518) and energy along our time <T_B, T_A>/<T_A, T_A> = (16 - s)/12. Summed over the other 69: energy
+    242/3, squared mass 806/9, mass sum_s N_s sqrt(m^2/m_A^2); their light along their own unshared links, each landing
+    at T_A/3, 140/3. No vector reading leaves out the sets sharing two links or fewer, so none gives the overlap 16/3."""
+    by_s = H.projected_mass_squared_by_shared()
+    assert by_s == {3: Fraction(10, 9), 2: Fraction(23, 18), 1: Fraction(3, 2), 0: Fraction(16, 9)}
+    assert H.projected_energy_of_the_others() == Fraction(242, 3)
+    assert H.projected_mass_squared_of_the_others() == Fraction(806, 9)
+    assert H.projected_light_of_the_others() == Fraction(140, 3)
+    counts = {s: len(v) for s, v in H.overlaps_by_shared_links().items()}
+    m = H.projected_mass_of_the_others()
+    assert abs(m - sum(counts[s] * math.sqrt(r) for s, r in by_s.items())) < 1e-12
+    assert abs(m - float(H.overlap_of_the_others())) > 1
+
+
+def test_what_is_new_in_a_set_weighs_its_overlap_only_on_the_sheet_neighbours() -> None:
+    """Run 2702. Read with the package's mass law, the part of B outside ours, P_A(sum of B's 4 - s unshared links) =
+    ((4 - s)/3) T_A, weighs (4 - s)/3 of our body: 1/3 for the 16 sets sharing three links, exactly their overlap as
+    whole sets; but 2/3, 1, 4/3 for the 53 sharing two links or fewer, whose overlap is 0 (they add 124/3). So the mass
+    law and the overlap agree on the sheet neighbours and part on the rest: the 16/3 needs the sets whose four links
+    land on fewer than four directions of ours (two or more links on the same T_A/3) to weigh nothing."""
+    by_s = H.unshared_mass_by_shared()
+    assert by_s == {3: Fraction(1, 3), 2: Fraction(2, 3), 1: Fraction(1), 0: Fraction(4, 3)}
+    overlaps = H.overlaps_by_shared_links()
+    assert by_s[3] == overlaps[3][0]
+    assert sum(len(overlaps[s]) * by_s[s] for s in by_s) == H.projected_light_of_the_others()
+    assert sum(len(overlaps[s]) * by_s[s] for s in (2, 1, 0)) == Fraction(124, 3)
+
+
+def test_the_overlap_of_sets_by_storey_and_size() -> None:
+    """Run 2702. On k null links with Gram 1 - J (E_(8+k)), a set of m links: a link outside the set lands on it as
+    T/(m - 1); only the m (k - m) sets sharing m - 1 links overlap it, each by 1/(m - 1), so the others overlap it by
+    m (k - m)/(m - 1) (16/3 at E16 with m = 4; 4 at E15, 20/3 at E17, 0 at E12), and squared by m (k - m)/(m - 1)^2
+    (16/9). The signed products det G_AB / |det G_AA|, sets taken in the links' own order, are +1/(m - 1) and -1/(m - 1)
+    and cancel for even m (0 at E16, 8 of each sign): the 16/3 is the unsigned overlap (the prediction of one sign
+    failed, run 2702)."""
+    for k in range(5, 13):
+        for m in range(2, k - 1):
+            assert H.landing_share(k, m) == Fraction(1, m - 1), (k, m)
+            assert H.blade_overlap_sum(k, m) == Fraction(m * (k - m), m - 1), (k, m)
+            assert H.blade_overlap_sum(k, m, power=2) == Fraction(m * (k - m), (m - 1) ** 2), (k, m)
+            if m % 2 == 0:
+                assert H.signed_blade_sum(k, m) == 0, (k, m)
+    assert H.blade_overlap_sum(LINKS_E16, 4) == H.overlap_of_the_others() == Fraction(16, 3)
+    assert H.blade_overlap_sum(4, 4) == 0
+
+
 def _planck_dark_to_ordinary() -> tuple[float, float]:
     """Omega_c h^2 / Omega_b h^2 from Planck 2018 VI Table 2 (spacetime.measured's default data combination), with its
     error from the two 68 per cent errors (their correlation left out)"""
@@ -230,10 +281,14 @@ def _planck_dark_to_ordinary() -> tuple[float, float]:
 def _dark_today() -> str:
     r, e = _planck_dark_to_ordinary()
     others = H.overlap_of_the_others()
-    return (f"the package has no law for the weight with which another link set's content counts in ours; read as the "
-            f"overlap of whole sets (product of principal cosines, linear, equal content in every set: the lead "
-            f"CRY-2095, chosen after the five weights of CRY-1518) the other 69 weigh {others} = {float(others):.4f} "
-            f"of ours, {(float(others) - r) / e:+.2f} errors from Planck's {r:.4f} +- {e:.4f} ({PL.BEST})")
+    return (f"no law of the package makes the overlap a weight (run 2702): its mass law (m^2 = -<v, v>, read on the "
+            f"projection of another set's links outside ours or of its body) weighs {float(H.projected_light_of_the_others()):.1f} "
+            f"to {float(H.projected_energy_of_the_others()):.1f} of ours, because the sets sharing two links or fewer "
+            f"weigh too; the overlap of whole sets (product of principal cosines, linear, equal content in every set: "
+            f"CRY-2095) gives {others} = {float(others):.4f}, {(float(others) - r) / e:+.2f} errors from Planck's "
+            f"{r:.4f} +- {e:.4f} ({PL.BEST}), and would need a put-in reading: a set whose links land on fewer than "
+            f"four directions of ours has no place here and weighs nothing; squared (Born) it gives "
+            f"{H.blade_overlap_sum(LINKS_E16, 4, power=2)}")
 
 
 @expected_failure(_dark_today())

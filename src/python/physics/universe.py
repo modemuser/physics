@@ -23,7 +23,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
-from physics import config
+from physics import config, counts
 from physics.machine import loop, world
 from physics.modem.modem import Modem
 from physics.modem.places import Places
@@ -74,6 +74,6 @@ class Universe:
     def numbers() -> dict[str, dict[str, int]]:
         """The whole numbers each side counts in, for us to read (not settings): the machine's and space-time's."""
         from physics.modem import durations
-        machine = {"rank": 8, "roots": 240, "reflections in a tick": 9, "tick": loop.TICK, "hour": loop.HOUR,
+        machine = {"rank": counts.RANK, "roots": counts.ROOT_COUNT, "reflections in a tick": counts.REFLECTIONS, "tick": loop.TICK, "hour": loop.HOUR,
                    "day": loop.DAY, "year": loop.YEAR}
         return {"machine": machine, "space-time": {"links": durations.LINKS, **durations.OBSERVER}}

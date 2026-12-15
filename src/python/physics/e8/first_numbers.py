@@ -25,6 +25,7 @@ from math import gcd
 import sympy as sp
 
 from physics.e8 import series as S
+from physics.counts import RANK
 
 
 def _lcm(a: int, b: int) -> int:
@@ -33,17 +34,17 @@ def _lcm(a: int, b: int) -> int:
 
 def pair_orders() -> set[int]:
     """the orders of s_i s_j over all pairs of E8's simple reflections, i != j: 2 (unlinked) or 3 (linked)"""
-    c = S._cartan_exact(8)
+    c = S._cartan_exact(RANK)
     out = set()
-    for i in range(8):
-        for j in range(i + 1, 8):
-            si = sp.eye(8)
-            sj = sp.eye(8)
-            for k in range(8):
+    for i in range(RANK):
+        for j in range(i + 1, RANK):
+            si = sp.eye(RANK)
+            sj = sp.eye(RANK)
+            for k in range(RANK):
                 si[i, k] -= c[i][k]
                 sj[j, k] -= c[j][k]
             m, p, o = si * sj, si * sj, 1
-            while p != sp.eye(8):
+            while p != sp.eye(RANK):
                 p, o = p * m, o + 1
             out.add(o)
     return out
@@ -63,7 +64,7 @@ def conductor(q: int) -> int:
     return abs(q) if q % 4 == 1 else 4 * abs(q)
 
 
-def first_storey(q: int, top: int = 8) -> int | None:
+def first_storey(q: int, top: int = RANK) -> int | None:
     """the first E_n whose algebra with its parts holds sqrt q (None up to E_top)"""
     for n in range(1, top + 1):
         if clock_lcm(n) % conductor(q) == 0:
@@ -71,7 +72,7 @@ def first_storey(q: int, top: int = 8) -> int | None:
     return None
 
 
-def own_storey(q: int, top: int = 8) -> int | None:
+def own_storey(q: int, top: int = RANK) -> int | None:
     """the first E_n whose own clocks hold the real sqrt q (q > 0; run 2521's reading, parts not counted)"""
     for n in range(1, top + 1):
         if q in S.real_quadratics(n):

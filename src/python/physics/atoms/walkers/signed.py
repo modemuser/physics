@@ -737,7 +737,7 @@ def helium_exchange_splittings(verbose: bool = True) -> dict[str, Any]:
     box_checks = [
         _run_he_logged(96, 0.15, 5.0, 110),
         pt_160_015,
-        _run_he_logged(224, 0.15, 5.0, 120),
+        _run_he_logged(224, 0.15, 5.0, 120),  # number: 120: a random seed of a helium run
     ]
 
     # 3. Continuum sweep at L * alpha ~ 24..25.6 (every alpha tried is included!)

@@ -20,13 +20,14 @@ from physics.alphabet import BETH, DALETH
 from physics.modem import durations as D
 from physics.modem import links as L
 from physics.modem import modulation as Mo
+from physics.counts import RANK
 
 ETA = np.eye(4, dtype=np.int64) - np.ones((4, 4), dtype=np.int64)
 
 
 def move(roots: Iterable[Sequence[int]], window: int, start: int = 0, order: str = L.DEFAULT) -> np.ndarray:
     """c = M_w (sum of the roots): the body's move on the four links over the window."""
-    A = sum((np.array(r, dtype=np.int64) for r in roots), np.zeros(8, dtype=np.int64))
+    A = sum((np.array(r, dtype=np.int64) for r in roots), np.zeros(RANK, dtype=np.int64))
     return D.link_map(window, start, order) @ A
 
 
@@ -59,7 +60,7 @@ def m2(c: np.ndarray) -> int:
 
 def mass_form(window: int, order: str = L.DEFAULT) -> np.ndarray:
     """Q = -M^T eta M averaged over the start: m2 of a root's move as a quadratic form on E8."""
-    Q = np.zeros((8, 8))
+    Q = np.zeros((RANK, RANK))
     for s in range(BETH):
         M = D.link_map(window, s, order).astype(float)
         Q += -M.T @ ETA @ M
@@ -88,7 +89,7 @@ def brightness(roots: Iterable[Sequence[int]]) -> int:
 # odd links: momentum. Both spaces are computed exactly here.
 
 def _form_basis() -> list[tuple[int, int]]:
-    return [(i, j) for i in range(8) for j in range(i, 8)]
+    return [(i, j) for i in range(RANK) for j in range(i, RANK)]
 
 
 def _conjugation():
@@ -98,7 +99,7 @@ def _conjugation():
     idx = _form_basis()
     cols = []
     for m in range(len(idx)):
-        B = sp.zeros(8, 8)
+        B = sp.zeros(RANK, RANK)
         i, j = idx[m]
         B[i, j] = B[j, i] = 1
         C = W.T * B * W
@@ -114,7 +115,7 @@ def tick_forms(sign: int) -> tuple:
     C, idx = _conjugation()
     out = []
     for v in (C - sign * sp.eye(len(idx))).nullspace():
-        B = sp.zeros(8, 8)
+        B = sp.zeros(RANK, RANK)
         for k, (i, j) in enumerate(idx):
             B[i, j] = B[j, i] = v[k]
         out.append(B)

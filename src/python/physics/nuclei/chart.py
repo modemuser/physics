@@ -267,6 +267,6 @@ def terms(Z: int, N: int) -> dict[str, float]:
 
 
 if __name__ == '__main__':
-    for name, Z, N in (('helium-4', 2, 2), ('oxygen-16', 8, 8), ('calcium-40', 20, 20), ('iron-56', 26, 30), ('lead-208', 82, 126),
+    for name, Z, N in (('helium-4', 2, 2), ('oxygen-16', 8, 8), ('calcium-40', 20, 20), ('iron-56', 26, 30), ('lead-208', 82, 126),  # number: iron-56's 30 neutrons
                        ('uranium-238', 92, 146)):
         print(f'{name:12s} {binding(Z, N):9.2f} MeV')

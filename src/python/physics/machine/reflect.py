@@ -20,6 +20,7 @@ from numpy.typing import NDArray
 from physics import e8, particles as P
 from physics.e8 import Root
 from physics.machine import tick
+from physics.counts import RANK
 
 _ROOTS: tuple[Root, ...] = tuple(Root(r) for r in e8.ROOTS)
 
@@ -113,11 +114,11 @@ def _rings() -> tuple[tuple[Root, ...], ...]:
 def sides(a: Root) -> tuple[int, int]:
     """(E_even, E_odd): the squared bits of the next day on even and on odd ticks (ticks counted from the meeting)."""
     W = tick.tick_matrix()
-    row = [sum(e8.THETA[i] * e8.CARTAN[i][k] for i in range(8)) for k in range(8)]
+    row = [sum(e8.THETA[i] * e8.CARTAN[i][k] for i in range(RANK)) for k in range(RANK)]
     v, ev, od = list(a), 0, 0
     for t in range(1, 31):
-        v = [sum(W[i][k] * v[k] for k in range(8)) for i in range(8)]
-        g = sum(row[k] * v[k] for k in range(8))
+        v = [sum(W[i][k] * v[k] for k in range(RANK)) for i in range(RANK)]
+        g = sum(row[k] * v[k] for k in range(RANK))
         if t % 2 == 0:
             ev += g * g
         else:

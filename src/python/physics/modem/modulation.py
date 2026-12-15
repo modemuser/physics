@@ -30,9 +30,10 @@ from numpy.typing import NDArray
 from physics import alphabet
 from physics.e8 import CARTAN, ROOTS, Root
 from physics.machine.tick import DAY, tick_matrix
+from physics.counts import RANK
 
 CARRIERS: tuple[int, ...] = (1, 2, 3, 5)          # 1 = the steady part
-DIVISORS_30: tuple[int, ...] = (1, 2, 3, 5, 6, 10, 15, 30)
+DIVISORS_30: tuple[int, ...] = tuple(d for d in range(1, DAY + 1) if DAY % d == 0)     # the divisors of the day
 
 
 def _mobius(n: int) -> int:
@@ -61,7 +62,7 @@ def ramanujan(d: int, t: int) -> int:
 @lru_cache(maxsize=None)
 def _powers() -> tuple[NDArray[np.int64], ...]:
     W = tick_matrix()
-    out = [np.eye(8, dtype=np.int64)]
+    out = [np.eye(RANK, dtype=np.int64)]
     for _ in range(DAY - 1):
         out.append(W @ out[-1])
     return tuple(out)
@@ -71,7 +72,7 @@ def _powers() -> tuple[NDArray[np.int64], ...]:
 def projector(d: int) -> tuple[tuple[Fraction, ...], ...]:
     """P_d = (1/30) sum_t c_d(t) W^t, exact, acting on simple-root coordinates (column vectors)."""
     assert d in CARRIERS
-    acc = sum((ramanujan(d, t) * Wt for t, Wt in enumerate(_powers())), np.zeros((8, 8), dtype=np.int64))
+    acc = sum((ramanujan(d, t) * Wt for t, Wt in enumerate(_powers())), np.zeros((RANK, RANK), dtype=np.int64))
     return tuple(tuple(Fraction(int(x), DAY) for x in row) for row in acc)
 
 
@@ -82,7 +83,7 @@ def form(d: int) -> NDArray[np.int64]:
     so f^2 = a^T b b^T a."""
     assert d in CARRIERS
     G = np.array(CARTAN, dtype=np.int64)
-    return sum((ramanujan(d, t) * (G @ Wt) for t, Wt in enumerate(_powers())), np.zeros((8, 8), dtype=np.int64))
+    return sum((ramanujan(d, t) * (G @ Wt) for t, Wt in enumerate(_powers())), np.zeros((RANK, RANK), dtype=np.int64))
 
 
 def brightness_of(root, d: int) -> Fraction:
@@ -94,11 +95,11 @@ def brightness_of(root, d: int) -> Fraction:
 def piece(root: Root, d: int) -> tuple[Fraction, ...]:
     """The part of a root on carrier d (simple-root coordinates)."""
     P = projector(d)
-    return tuple(sum((P[i][j] * root[j] for j in range(8)), Fraction(0)) for i in range(8))
+    return tuple(sum((P[i][j] * root[j] for j in range(RANK)), Fraction(0)) for i in range(RANK))
 
 
 def norm(v: tuple[Fraction, ...]) -> Fraction:
-    return sum((v[i] * int(CARTAN[i, j]) * v[j] for i in range(8) for j in range(8)), Fraction(0))
+    return sum((v[i] * int(CARTAN[i, j]) * v[j] for i in range(RANK) for j in range(RANK)), Fraction(0))
 
 
 def brightness(root: Root) -> dict[int, Fraction]:
@@ -118,7 +119,7 @@ def period(root: Root) -> int:
 def rank(d: int) -> int:
     """Rank of the part: 1, 1, 2, 4 (the trace of the projector)."""
     P = projector(d)
-    return int(sum((P[i][i] for i in range(8)), Fraction(0)))
+    return int(sum((P[i][i] for i in range(RANK)), Fraction(0)))
 
 
 def tick_operator(tick: NDArray[np.int64]) -> NDArray[np.int64]:

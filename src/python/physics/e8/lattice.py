@@ -12,6 +12,7 @@ from numpy.typing import NDArray
 
 from physics.alphabet import DALETH
 from physics.e8 import CARTAN, ROOTS, ROOT_ARRAY, Root, labels_p, word
+from physics.counts import RANK
 
 
 # ---- the 120 lines, the 2025 frames, the parity proof ------------------------------------------------
@@ -43,7 +44,7 @@ def frames() -> tuple[tuple[int, ...], ...]:
     out: list[tuple[int, ...]] = []
 
     def ext(cl: list[int], cand: list[int]) -> None:
-        if len(cl) == 8:
+        if len(cl) == RANK:
             out.append(tuple(cl))
             return
         for c in cand:
@@ -54,7 +55,7 @@ def frames() -> tuple[tuple[int, ...], ...]:
 
 
 def frames_per_line() -> set[int]:
-    cnt = [0] * 120
+    cnt = [0] * len(line_indices())
     for f in frames():
         for ln_idx in f:
             cnt[ln_idx] += 1
@@ -68,14 +69,15 @@ def parity_proof_exists() -> bool:
     f_list = frames()
     n_f = len(f_list)
     rows: list[int] = []
-    for ln_idx in range(120):
+    n_lines = len(line_indices())                        # the 120 lines: the roots up to sign
+    for ln_idx in range(n_lines):
         bits = 0
         for j, f in enumerate(f_list):
             if ln_idx in f:
                 bits |= 1 << j
         rows.append(bits)
     rows.append((1 << n_f) - 1)                        # sum of the chosen frames' count is odd
-    rhs = [0] * 120 + [1]
+    rhs = [0] * n_lines + [1]
     # eliminate; inconsistent system means 'no x': but we ask the dual: does an x with A x = 0 and 1.x = 1 exist?
     r = len(rows)
     rows = [rows[i] | (rhs[i] << n_f) for i in range(r)]
@@ -97,11 +99,12 @@ def frame_function_rank() -> tuple[int, int]:
     """Rank of the 2025 x 120 incidence matrix of lines in frames over the rationals, and the nullity (frame functions that
     vanish on every frame): 85 and 35 = dim of the traceless symmetric 8 x 8 matrices [CRY-627 / CRY-096]."""
     f_list = frames()
-    a_mat = np.zeros((len(f_list), 120), dtype=np.float64)
+    n_lines = len(line_indices())
+    a_mat = np.zeros((len(f_list), n_lines), dtype=np.float64)
     for j, f in enumerate(f_list):
         a_mat[j, list(f)] = 1.0
     rank = int(np.linalg.matrix_rank(a_mat))
-    return rank, 120 - rank
+    return rank, n_lines - rank
 
 
 # ---- the theta series --------------------------------------------------------------------------------
@@ -110,12 +113,12 @@ def theta_series(nmax: int = 3) -> list[int]:
     all coordinates integers or all half integers, with even coordinate sum; enumerated directly."""
     assert nmax <= 3
     out = [0] * nmax
-    ints = np.array(list(itertools.product(range(-2, 3), repeat=8)), dtype=np.int64)
+    ints = np.array(list(itertools.product(range(-2, 3), repeat=RANK)), dtype=np.int64)
     ev = ints[ints.sum(1) % 2 == 0]
     nn = (ev * ev).sum(1)
     for n in range(1, nmax + 1):
         out[n - 1] += int((nn == 2 * n).sum())
-    odd = np.array(list(itertools.product((-3, -1, 1, 3), repeat=8)), dtype=np.int64)      # twice the half-integer coordinates
+    odd = np.array(list(itertools.product((-3, -1, 1, 3), repeat=RANK)), dtype=np.int64)      # twice the half-integer coordinates
     odd = odd[odd.sum(1) % 4 == 0]
     nn = (odd * odd).sum(1)
     for n in range(1, nmax + 1):
@@ -126,7 +129,7 @@ def theta_series(nmax: int = 3) -> list[int]:
 # ---- the Coxeter plane ------------------------------------------------------------------------------
 def coxeter_element() -> NDArray[np.int64]:
     """c = s_1 s_2 ... s_8 (a Coxeter element of E8: order 30), s_8 applied first."""
-    return word(tuple(range(8, 0, -1)))
+    return word(tuple(range(RANK, 0, -1)))
 
 
 def first_root_of_the_day(w: NDArray[np.complex128]) -> int:

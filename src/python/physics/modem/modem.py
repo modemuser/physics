@@ -39,6 +39,7 @@ from physics.e8 import Root
 from physics.machine import tick
 from physics.modem import links as L
 from physics.nuclei import seesaws as S
+from physics.counts import RANK
 
 _CORNERS = ((1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1))
 SCREEN_LINKS = np.array([[math.sqrt(3) / 2, *(c / 2 for c in s)] for s in _CORNERS]).T   # columns n_i, rows (t, x, y, z)
@@ -166,7 +167,7 @@ class Modem:
         sums: dict[str, list[int]] = {}
         for cid, c in hist.items():
             if (c["died"] is None or c["died"] >= end) and chronons[cid]["root"] is not None:
-                acc = sums.setdefault(c["tag"], [0] * 8)
+                acc = sums.setdefault(c["tag"], [0] * RANK)
                 sums[c["tag"]] = [a + int(v) for a, v in zip(acc, chronons[cid]["root"])]
         carriers = {tag: {d: modulation.piece(tuple(v), d) for d in (1, 2, 3, 5)} for tag, v in sums.items()}
         return {"chronons": chronons, "sums": sums, "carriers": carriers, "read": self.read(t0, n),
@@ -182,7 +183,7 @@ def _row(s: int) -> np.ndarray:
 def _solve(ticks: Any, bits: list[int]) -> Root | None:
     A = np.array([_row(s) for s in ticks], dtype=np.int64)
     g = np.array(bits, dtype=np.int64)
-    if np.linalg.matrix_rank(A) < 8:
+    if np.linalg.matrix_rank(A) < RANK:
         return None
     a = np.rint(np.linalg.lstsq(A.astype(float), g.astype(float), rcond=None)[0]).astype(np.int64)
     assert np.array_equal(A @ a, g), "the bits are not those of one lattice vector"

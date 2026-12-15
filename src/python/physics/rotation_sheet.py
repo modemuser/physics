@@ -48,6 +48,7 @@ from typing import NamedTuple
 
 from physics import alphabet, codata, si
 from physics import units as U
+from physics.counts import RANK
 
 Vec = tuple  # four Fractions over the axes (T, L, M, Theta)
 TURN = alphabet.turn                                          # the full turn, read at call time: TURN()
@@ -489,7 +490,7 @@ def e8_roots() -> tuple[tuple[Fraction, ...], ...]:
     """the package's 240 roots (physics.e8.ROOTS, coefficients on the simple roots) in orthonormal coordinates"""
     from physics import e8
     B = [_f(b) for b in BOURBAKI_E8]
-    return tuple(tuple(sum(c * B[k][i] for k, c in enumerate(r)) for i in range(8)) for r in e8.ROOTS)
+    return tuple(tuple(sum(c * B[k][i] for k, c in enumerate(r)) for i in range(RANK)) for r in e8.ROOTS)
 
 
 TESSERACT_PARTS = (("cells", 3), ("faces", 2), ("edges", 1), ("corners", 0))

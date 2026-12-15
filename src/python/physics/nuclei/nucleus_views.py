@@ -120,7 +120,7 @@ def nucleus_relativistic_vs_iaea() -> dict[str, Any]:
 
     b_he4 = gs[(2, 2)]
     q_alpha_u238 = gs[(90, 144)] + b_he4 - gs[(92, 146)]
-    q_alpha_fe56 = gs[(24, 28)] + b_he4 - gs[(26, 30)]
+    q_alpha_fe56 = gs[(24, 28)] + b_he4 - gs[(26, 30)]  # number: iron-56's 30 neutrons
 
     return {
         "nuclide_count": len(gs),

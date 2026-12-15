@@ -48,7 +48,9 @@ element has c^15 = -1 (tests/test_turn.py). Every 2 pi of the package reads turn
 fraction of it (pi the half turn, pi/2 the quarter, pi/4 the eighth); tests/test_turn.py guards both.
 
 Exact Fractions wherever the value is rational; 1/T is a logarithm (a float). This module reads nothing of the
-package but the settings (config, read inside turn()): every side may read it (physics.sides puts it with the math).
+package but the counts (physics.counts, which reads E8 alone: the day, the hour and the year are computed there, never
+typed here) and the settings (config, read inside turn()): every side may read it (physics.sides puts it with the
+math).
 """
 from __future__ import annotations
 
@@ -58,10 +60,12 @@ import math
 from fractions import Fraction
 from typing import Any, Callable, Sequence
 
+from physics import counts
+
 ALEPH = 1                 # ℵ, the tick: one step of time
-DALETH = 30 * ALEPH       # ℸ, the day: thirty ticks, the order of the tick on E8
-GIMEL = DALETH // 3       # ℷ, the hour: a third of a day, ten ticks
-BETH = 4 * DALETH         # ℶ, the year: four days, one frame on each of the four links
+DALETH = counts.DAY       # ℸ, the day: thirty ticks, the order of the tick on E8 (physics.counts)
+GIMEL = counts.HOUR       # ℷ, the hour: a third of a day, ten ticks
+BETH = counts.YEAR        # ℶ, the year: four days, one frame on each of the four links (E9's squared marks)
 
 LETTERS: dict[str, int] = {"ℵ": ALEPH, "ℷ": GIMEL, "ℸ": DALETH, "ℶ": BETH}
 

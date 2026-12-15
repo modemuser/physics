@@ -26,16 +26,17 @@ import numpy as np
 from physics import e8
 from physics.machine import tick
 from physics.modem import links as L
+from physics.counts import RANK, LINKS
 
 W = np.array(tick.tick_matrix(), dtype=np.int64)
 THETA = np.array(e8.THETA, dtype=np.int64)
 G8 = np.array(e8.CARTAN, dtype=np.int64)
 ROW = THETA @ G8                                         # <x, theta> = ROW @ x
-G12 = np.block([[G8, np.zeros((8, 4), dtype=np.int64)],
-                [np.zeros((4, 8), dtype=np.int64), np.eye(4, dtype=np.int64) - np.ones((4, 4), dtype=np.int64)]])
+G12 = np.block([[G8, np.zeros((RANK, LINKS), dtype=np.int64)],
+                [np.zeros((LINKS, RANK), dtype=np.int64), np.eye(LINKS, dtype=np.int64) - np.ones((LINKS, LINKS), dtype=np.int64)]])
 
-G_MODEM = np.block([[G8, np.zeros((8, 4), dtype=np.int64)],
-                    [np.zeros((4, 8), dtype=np.int64), np.zeros((4, 4), dtype=np.int64)]])
+G_MODEM = np.block([[G8, np.zeros((RANK, LINKS), dtype=np.int64)],
+                    [np.zeros((LINKS, RANK), dtype=np.int64), np.zeros((LINKS, LINKS), dtype=np.int64)]])
 """The modem's form (run 2443): E8 with four null links that do not pair with each other, four stacks side by side, each
 link a delta of E9 (the radical of E9's form). E12's form G12 differs only by the links' mutual pairing <n_i, n_k> = -1."""
 
@@ -43,23 +44,23 @@ link a delta of E9 (the radical of E9's form). E12's form G12 differs only by th
 def restricted(j: int) -> np.ndarray:
     """The modem's tick: (A, c) -> (W A, c + g e_j), [[W, 0], [n_j theta^T G W, I]]. It keeps G_MODEM (not G12): the
     0 and the 1 are forced, as in E9, where every isometry fixes the radical delta."""
-    m = np.zeros((12, 12), dtype=np.int64)
-    m[:8, :8] = W
-    m[8:, 8:] = np.eye(4, dtype=np.int64)
-    m[8 + j, :8] = ROW @ W
+    m = np.zeros((RANK + LINKS, RANK + LINKS), dtype=np.int64)
+    m[:RANK, :RANK] = W
+    m[RANK:, RANK:] = np.eye(LINKS, dtype=np.int64)
+    m[RANK + j, :RANK] = ROW @ W
     return m
 
 
 def matrix(j: int) -> np.ndarray:
     """T_j as a 12 x 12 integer matrix on (A, c)."""
-    m = np.zeros((12, 12), dtype=np.int64)
-    m[:8, :8] = W
-    m[8:, 8:] = np.eye(4, dtype=np.int64)
-    m[8 + j, :8] = ROW @ W
-    for k in range(4):
+    m = np.zeros((RANK + LINKS, RANK + LINKS), dtype=np.int64)
+    m[:RANK, :RANK] = W
+    m[RANK:, RANK:] = np.eye(LINKS, dtype=np.int64)
+    m[RANK + j, :RANK] = ROW @ W
+    for k in range(LINKS):
         if k != j:
-            m[:8, 8 + k] = THETA
-            m[8 + j, 8 + k] += 1
+            m[:RANK, RANK + k] = THETA
+            m[RANK + j, RANK + k] += 1
     return m
 
 
@@ -75,7 +76,7 @@ def apply(j: int, A: Sequence[int], c: Sequence[int]) -> tuple[np.ndarray, np.nd
 
 def product(order: str, ticks: int) -> np.ndarray:
     """T_(L(ticks-1)) ... T_(L(0)) for a link order of modem.links (object integers: no overflow)."""
-    P = np.eye(12, dtype=object)
+    P = np.eye(RANK + LINKS, dtype=object)
     for t in range(ticks):
         P = matrix(L.link(t, order)).astype(object).dot(P)
     return P

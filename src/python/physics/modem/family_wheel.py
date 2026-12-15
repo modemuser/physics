@@ -44,7 +44,7 @@ from typing import Sequence
 import numpy as np
 import sympy as sp
 
-from physics import alphabet
+from physics import alphabet, counts
 from physics.e8 import THETA, Root
 from physics.machine import trinification as TR
 from physics.machine import two_ticks as T
@@ -55,7 +55,7 @@ from physics.particles import measured as PM
 GRAM = TR.GRAM
 LEFT_KINDS: tuple[str, ...] = ("Q", "u^c", "e^c", "d^c", "L")
 COLOURED: tuple[str, ...] = ("Q", "u^c", "d^c")
-FAMILIES: tuple[int, ...] = (1, 2, 3)
+FAMILIES: tuple[int, ...] = tuple(range(1, counts.FAMILIES + 1))
 SIDE_AXES: tuple[str, ...] = ("screen theta", "window theta")
 SECTORS: dict[str, tuple[str, str, str]] = {"charged leptons": ("S003", "S004", "S035"),
                                             "up type": ("Q002", "Q004", "Q007"),

@@ -58,7 +58,7 @@ import numpy as np
 import sympy as sp
 from numpy.typing import NDArray
 
-from physics import alphabet, config
+from physics import alphabet, config, counts
 from physics.machine import trinification as TR
 from physics.modem import families_from_the_side as FS
 from physics.modem import family_wheel as FW
@@ -69,7 +69,7 @@ from physics.particles import mixing as X
 from physics.particles import quark_angle as QA
 
 FAMILIES = X.FAMILIES
-PAIR = 2                                 # an event of two joins two families
+PAIR = counts.PAIR                       # an event of two joins two families
 SECTORS = ("leptons", "down", "up")
 
 

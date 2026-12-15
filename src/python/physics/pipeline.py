@@ -22,7 +22,7 @@ from numpy.typing import NDArray
 
 from physics.light import exchange
 from physics import alphabet
-from physics import config
+from physics import config, counts
 from physics import e8
 from physics.thermo import information
 from physics import particles
@@ -31,6 +31,7 @@ from physics.modem import screen
 from physics import spacetime
 from physics.machine import tick
 from physics.machine.loop import Loop, Reader
+from physics.counts import RANK, REFLECTIONS
 
 BORROWED_LAWS: tuple[str, ...] = (
     "law_electric_charges",
@@ -456,7 +457,7 @@ def _decode_table_for(order: tuple[int, ...]) -> dict[tuple[tuple[int, ...], tup
             if key in tbl:
                 raise AssertionError(f"Non-unique (bits, signs) key for order {order}")
             tbl[key] = r
-        assert len(tbl) == 240
+        assert len(tbl) == counts.ROOT_COUNT
         _DECODE_CACHE[order] = tbl
     return _DECODE_CACHE[order]
 
@@ -483,12 +484,12 @@ class Modem:
     @staticmethod
     def e9_cartan() -> list[list[int]]:
         """9x9 Cartan matrix of affine E9 (degenerate: det = 0, radical = span{delta})."""
-        return spacetime.cartan(9)
+        return spacetime.cartan(REFLECTIONS)
 
     @staticmethod
     def delta_vector() -> tuple[int, ...]:
         """Unique null vector delta = a_9 + theta in E9 simple-root coordinates."""
-        return tuple(int(x) for x in spacetime.delta(9))
+        return tuple(int(x) for x in spacetime.delta(REFLECTIONS))
 
     @staticmethod
     def project_e9_to_e8(v_e9: Sequence[int]) -> tuple[int, ...]:
@@ -496,10 +497,10 @@ class Modem:
 
         Exact quotient E9 / Z*delta -> E8: kills delta completely so project(v + k*delta) == project(v).
         """
-        if len(v_e9) != 9:
+        if len(v_e9) != REFLECTIONS:
             raise ValueError(f"Expected length-9 E9 vector, got length {len(v_e9)}")
         k = int(v_e9[8])
-        return tuple(int(v_e9[i]) - k * int(e8.THETA[i]) for i in range(8))
+        return tuple(int(v_e9[i]) - k * int(e8.THETA[i]) for i in range(RANK))
 
     def modulate(self, stream: BitStream) -> _ModulatedState:
         chans: list[_ModulatedChannel] = []
@@ -537,7 +538,7 @@ class Modem:
             with config.override(reflection_order=mc.order):
                 f_drift = mc.delta_sign * tick.day_sum(mc.root, mc.order)
                 v_e9 = tuple(list(mc.root) + [0])
-                v_plus_drift = tuple(v_e9[i] + f_drift * self.delta_vector()[i] for i in range(9))
+                v_plus_drift = tuple(v_e9[i] + f_drift * self.delta_vector()[i] for i in range(REFLECTIONS))
                 root_proj = self.project_e9_to_e8(v_plus_drift)
                 m_pi5, phase_s, coset_c = screen.split(root_proj)
             chans.append(
@@ -919,8 +920,8 @@ def pipeline_pair_sign_analysis() -> dict[str, Any]:
     ord_t = tuple(int(x) for x in config.get("reflection_order"))
     Winv = tick.tick_matrix(tuple(reversed(ord_t)))
     x = np.array(e8.THETA, dtype=np.int64)
-    b_dc = np.zeros(8, dtype=np.int64)
-    b_p2 = np.zeros(8, dtype=np.int64)
+    b_dc = np.zeros(RANK, dtype=np.int64)
+    b_p2 = np.zeros(RANK, dtype=np.int64)
     for t_step in range(DAY):
         b_dc += x
         b_p2 += (1 if t_step % 2 == 0 else -1) * x

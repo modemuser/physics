@@ -30,6 +30,7 @@ from physics.e8 import CARTAN, ROOTS, exact_inverse, inner
 from physics.machine.tick import DAY, day_vector, tick_matrix
 
 from physics import alphabet
+from physics.counts import RANK, ROOT_COUNT
 
 BORROWED_LAWS: tuple[str, ...] = ("law_landauer_heat",)
 
@@ -207,7 +208,7 @@ def smith_normal_form(M: Sequence[Sequence[int]]) -> tuple[int, ...]:
 @lru_cache(maxsize=8)
 def _tick_powers_for(order: tuple[int, ...]) -> tuple[tuple[tuple[int, ...], ...], ...]:
     W = [[int(x) for x in row] for row in tick_matrix(order)]
-    eye = [[1 if i == j else 0 for j in range(8)] for i in range(8)]
+    eye = [[1 if i == j else 0 for j in range(RANK)] for i in range(RANK)]
     pows = [eye]
     for _ in range(29):
         pows.append(_mat_mul_int(W, pows[-1]))
@@ -221,14 +222,14 @@ def tick_powers() -> tuple[tuple[tuple[int, ...], ...], ...]:
 
 def _tick_projector(coef_fn: Callable[[int], int], order: tuple[int, ...]) -> tuple[tuple[Fraction, ...], ...]:
     pows = _tick_powers_for(order)
-    out = [[Fraction(0) for _ in range(8)] for _ in range(8)]
+    out = [[Fraction(0) for _ in range(RANK)] for _ in range(RANK)]
     for t in range(DAY):
         w = Fraction(coef_fn(t), DAY)
         if w == 0:
             continue
         mt = pows[t]
-        for i in range(8):
-            for j in range(8):
+        for i in range(RANK):
+            for j in range(RANK):
                 out[i][j] += w * mt[i][j]
     return tuple(tuple(r) for r in out)
 
@@ -293,8 +294,8 @@ def P5() -> tuple[tuple[Fraction, ...], ...]:
 def _PV4_for(order: tuple[int, ...]) -> tuple[tuple[Fraction, ...], ...]:
     p1, p2, p3 = _P1_for(order), _P2_for(order), _P3_for(order)
     return tuple(
-        tuple(p1[i][j] + p2[i][j] + p3[i][j] for j in range(8))
-        for i in range(8)
+        tuple(p1[i][j] + p2[i][j] + p3[i][j] for j in range(RANK))
+        for i in range(RANK)
     )
 
 
@@ -309,8 +310,8 @@ def _K_operator_for(order: tuple[int, ...]) -> tuple[tuple[Fraction, ...], ...]:
     W = pows[1]
     Winv = pows[29]
     comb = [
-        [Fraction(2 * (W[i][j] + Winv[i][j]) + (1 if i == j else 0)) for j in range(8)]
-        for i in range(8)
+        [Fraction(2 * (W[i][j] + Winv[i][j]) + (1 if i == j else 0)) for j in range(RANK)]
+        for i in range(RANK)
     ]
     return _to_frac_mat(_mat_mul(comb, _P5_for(order)))
 
@@ -325,7 +326,7 @@ def check_K_squared() -> bool:
     K = K_operator()
     K2 = _mat_mul(K, K)
     p5 = P5()
-    return all(K2[i][j] == 5 * p5[i][j] for i in range(8) for j in range(8))
+    return all(K2[i][j] == 5 * p5[i][j] for i in range(RANK) for j in range(RANK))
 
 
 def P5_plus() -> np.ndarray:
@@ -356,8 +357,8 @@ def _sigma_matrix_for(order: tuple[int, ...]) -> tuple[tuple[int, ...], ...]:
     pows = _tick_powers_for(order)
     I, W, Winv = pows[0], pows[1], pows[29]
     return tuple(
-        tuple(int(I[i][j] + W[i][j] + Winv[i][j]) for j in range(8))
-        for i in range(8)
+        tuple(int(I[i][j] + W[i][j] + Winv[i][j]) for j in range(RANK))
+        for i in range(RANK)
     )
 
 
@@ -371,8 +372,8 @@ def _lambda_matrix_for(order: tuple[int, ...]) -> tuple[tuple[int, ...], ...]:
     pows = _tick_powers_for(order)
     I, W2, Winv2 = pows[0], pows[2], pows[28]
     return tuple(
-        tuple(int(W2[i][j] + Winv2[i][j] - I[i][j]) for j in range(8))
-        for i in range(8)
+        tuple(int(W2[i][j] + Winv2[i][j] - I[i][j]) for j in range(RANK))
+        for i in range(RANK)
     )
 
 
@@ -384,13 +385,13 @@ def lambda_matrix() -> tuple[tuple[int, ...], ...]:
 def sigma_action(v: Sequence[int]) -> tuple[int, ...]:
     """Apply Sigma = I + W + W^-1 to an 8D root-lattice vector."""
     S = sigma_matrix()
-    return tuple(sum(S[i][j] * int(v[j]) for j in range(8)) for i in range(8))
+    return tuple(sum(S[i][j] * int(v[j]) for j in range(RANK)) for i in range(RANK))
 
 
 def lambda_action(v: Sequence[int]) -> tuple[int, ...]:
     """Apply Lambda = W^2 + W^-2 - I to an 8D root-lattice vector."""
     L = lambda_matrix()
-    return tuple(sum(L[i][j] * int(v[j]) for j in range(8)) for i in range(8))
+    return tuple(sum(L[i][j] * int(v[j]) for j in range(RANK)) for i in range(RANK))
 
 
 def eigenvalues_on_parts() -> dict[str, dict[str, Any]]:
@@ -402,18 +403,18 @@ def eigenvalues_on_parts() -> dict[str, dict[str, Any]]:
     L = _to_frac_mat(lambda_matrix())
     p1, p2, p3, p5 = P1(), P2(), P3(), P5()
     K = K_operator()
-    assert _mat_mul(S, p1) == [[3 * p1[i][j] for j in range(8)] for i in range(8)]
-    assert _mat_mul(L, p1) == [[p1[i][j] for j in range(8)] for i in range(8)]
-    assert _mat_mul(S, p2) == [[-p2[i][j] for j in range(8)] for i in range(8)]
-    assert _mat_mul(L, p2) == [[p2[i][j] for j in range(8)] for i in range(8)]
-    assert _mat_mul(S, p3) == [[Fraction(0) for _ in range(8)] for _ in range(8)]
-    assert _mat_mul(L, p3) == [[-2 * p3[i][j] for j in range(8)] for i in range(8)]
+    assert _mat_mul(S, p1) == [[3 * p1[i][j] for j in range(RANK)] for i in range(RANK)]
+    assert _mat_mul(L, p1) == [[p1[i][j] for j in range(RANK)] for i in range(RANK)]
+    assert _mat_mul(S, p2) == [[-p2[i][j] for j in range(RANK)] for i in range(RANK)]
+    assert _mat_mul(L, p2) == [[p2[i][j] for j in range(RANK)] for i in range(RANK)]
+    assert _mat_mul(S, p3) == [[Fraction(0) for _ in range(RANK)] for _ in range(RANK)]
+    assert _mat_mul(L, p3) == [[-2 * p3[i][j] for j in range(RANK)] for i in range(RANK)]
     # Exact algebraic check on V_5: Sigma P_5 = (P_5 + K)/2 and Lambda P_5 = (-3 P_5 - K)/2
     # Since K = sqrt(5) on V_(5,1) and -sqrt(5) on V_(5,2), this gives phi, -1/phi and -phi^2, -1/phi^2.
     SP5 = _mat_mul(S, p5)
     LP5 = _mat_mul(L, p5)
-    assert all(2 * SP5[i][j] == p5[i][j] + K[i][j] for i in range(8) for j in range(8))
-    assert all(2 * LP5[i][j] == -3 * p5[i][j] - K[i][j] for i in range(8) for j in range(8))
+    assert all(2 * SP5[i][j] == p5[i][j] + K[i][j] for i in range(RANK) for j in range(RANK))
+    assert all(2 * LP5[i][j] == -3 * p5[i][j] - K[i][j] for i in range(RANK) for j in range(RANK))
     return {
         "b": {"dim": 1, "sigma": Fraction(3), "lambda": Fraction(1)},
         "u2": {"dim": 1, "sigma": Fraction(-1), "lambda": Fraction(1)},
@@ -435,7 +436,7 @@ def is_cell(points: Sequence[Sequence[int]]) -> bool:
         pi = pts[i]
         for j in range(i + 1, n):
             pj = pts[j]
-            diff = tuple(pi[k] - pj[k] for k in range(8))
+            diff = tuple(pi[k] - pj[k] for k in range(RANK))
             if inner(diff, diff) != 2:
                 return False
     return True
@@ -447,7 +448,7 @@ def _five_chi_for(order: tuple[int, ...]) -> tuple[tuple[int, ...], ...]:
     W = np.array(tick_matrix(order), dtype=np.int64)
     cands = [r for r in ROOTS if inner(r, b) == -6]
     for comb in itertools.combinations(cands, 5):
-        if tuple(sum(comb[a][k] for a in range(5)) for k in range(8)) != tuple(-x for x in b):
+        if tuple(sum(comb[a][k] for a in range(5)) for k in range(RANK)) != tuple(-x for x in b):
             continue
         if all(inner(comb[i], comb[j]) == 1 for i in range(5) for j in range(i + 1, 5)):
             ordered = [comb[0]]
@@ -483,7 +484,7 @@ def _nine_cells_for(order: tuple[int, ...]) -> tuple[tuple[tuple[int, ...], ...]
     a2 = _step_fn(b1)
     b2 = _step_fn(a2)
     assert _step_fn(b2) == a0
-    origin = (0,) * 8
+    origin = (0,) * RANK
     S_a = (origin,) + chi + (a0, a1, a2)
     S_b = (origin,) + chi + (b0, b1, b2)
     assert is_cell(S_a) and is_cell(S_b)
@@ -502,16 +503,16 @@ def nine_cells() -> tuple[tuple[tuple[int, ...], ...], tuple[tuple[int, ...], ..
 def nine_cell_edges(cell: Sequence[Sequence[int]]) -> list[tuple[int, ...]]:
     """The 72 directed root edges p_j - p_i (i != j) of a nine-cell [CRY-NEW-1]."""
     pts = [tuple(int(x) for x in p) for p in cell]
-    return [tuple(pts[j][k] - pts[i][k] for k in range(8)) for i in range(len(pts)) for j in range(len(pts)) if i != j]
+    return [tuple(pts[j][k] - pts[i][k] for k in range(RANK)) for i in range(len(pts)) for j in range(len(pts)) if i != j]
 
 
 def nine_cell_triangles(cell: Sequence[Sequence[int]]) -> list[tuple[int, ...]]:
     """The 168 signed barycentric triangle vectors +- (p_i + p_j + p_k - (sum p)/3) of a nine-cell [CRY-NEW-1]."""
     pts = [tuple(int(x) for x in p) for p in cell]
-    s3 = tuple(sum(pts[m][k] for m in range(len(pts))) // 3 for k in range(8))
+    s3 = tuple(sum(pts[m][k] for m in range(len(pts))) // 3 for k in range(RANK))
     out: list[tuple[int, ...]] = []
     for i, j, m in itertools.combinations(range(len(pts)), 3):
-        v = tuple(pts[i][k] + pts[j][k] + pts[m][k] - s3[k] for k in range(8))
+        v = tuple(pts[i][k] + pts[j][k] + pts[m][k] - s3[k] for k in range(RANK))
         out.append(v)
         out.append(tuple(-x for x in v))
     return out
@@ -531,7 +532,7 @@ def movers() -> tuple[tuple[int, ...], ...]:
 @lru_cache(maxsize=8)
 def _still_roots_for(order: tuple[int, ...]) -> tuple[tuple[int, ...], ...]:
     p5 = _P5_for(order)
-    zero = (Fraction(0),) * 8
+    zero = (Fraction(0),) * RANK
     return tuple(r for r in ROOTS if _mat_vec(p5, tuple(Fraction(x) for x in r)) == zero)
 
 
@@ -552,12 +553,12 @@ def _v4_setup_for(order: tuple[int, ...]) -> tuple[list[list[Fraction]], list[li
     Wr1 = tuple(int(x) for x in (W @ np.array(r1, dtype=np.int64)))
     other_r2 = next(r for r in a2_roots if inner(r, r1) == -1 and r != Wr1)
     b = tuple(int(x) for x in day_vector(order))
-    C8 = [[Fraction(int(CARTAN[i, j])) for j in range(8)] for i in range(8)]
-    W_frac = [[Fraction(int(W[i, j])) for j in range(8)] for i in range(8)]
+    C8 = [[Fraction(int(CARTAN[i, j])) for j in range(RANK)] for i in range(RANK)]
+    W_frac = [[Fraction(int(W[i, j])) for j in range(RANK)] for i in range(RANK)]
 
     for r2w in (Wr1, other_r2):
         cols = [b, U2, r1, r2w]
-        BV4 = [[Fraction(cols[j][i]) for j in range(4)] for i in range(8)]
+        BV4 = [[Fraction(cols[j][i]) for j in range(4)] for i in range(RANK)]
         GV4 = _mat_mul(_mat_mul(_mat_T(BV4), C8), BV4)
         GV4_inv = exact_inverse(GV4)
         WBV4 = _mat_mul(W_frac, BV4)
@@ -596,7 +597,7 @@ def phi5_matrix() -> tuple[tuple[Fraction, ...], ...]:
 @lru_cache(maxsize=8)
 def _pi5_matrix_for(order: tuple[int, ...]) -> tuple[tuple[int, ...], ...]:
     BV4, Phi5 = _v4_setup_for(order)
-    C8 = [[Fraction(int(CARTAN[i, j])) for j in range(8)] for i in range(8)]
+    C8 = [[Fraction(int(CARTAN[i, j])) for j in range(RANK)] for i in range(RANK)]
     GV4 = _mat_mul(_mat_mul(_mat_T(BV4), C8), BV4)
     V4_from_E8 = _mat_mul(exact_inverse(GV4), _mat_mul(_mat_T(BV4), C8))
     Pi5 = _mat_mul(exact_inverse(Phi5), V4_from_E8)
@@ -624,9 +625,9 @@ def pi5(v: Sequence[Any]) -> tuple[Any, ...]:
     P = pi5_matrix()
     if all(isinstance(x, (int, np.integer)) for x in v):
         iv = [int(x) for x in v]
-        return tuple(sum(P[i][j] * iv[j] for j in range(8)) for i in range(4))
+        return tuple(sum(P[i][j] * iv[j] for j in range(RANK)) for i in range(4))
     fv = [Fraction(x) for x in v]
-    return tuple(sum((P[i][j] * fv[j] for j in range(8)), Fraction(0)) for i in range(4))
+    return tuple(sum((P[i][j] * fv[j] for j in range(RANK)), Fraction(0)) for i in range(4))
 
 
 def round_map(v: Sequence[Any]) -> tuple[Any, ...]:
@@ -634,9 +635,9 @@ def round_map(v: Sequence[Any]) -> tuple[Any, ...]:
     R = round_matrix()
     if all(isinstance(x, (int, np.integer)) for x in v):
         iv = [int(x) for x in v]
-        return tuple(sum(R[i][j] * iv[j] for j in range(8)) for i in range(4))
+        return tuple(sum(R[i][j] * iv[j] for j in range(RANK)) for i in range(4))
     fv = [Fraction(x) for x in v]
-    return tuple(sum((R[i][j] * fv[j] for j in range(8)), Fraction(0)) for i in range(4))
+    return tuple(sum((R[i][j] * fv[j] for j in range(RANK)), Fraction(0)) for i in range(4))
 
 
 def minkowski_norm(m: Sequence[Any]) -> int | Fraction:
@@ -735,15 +736,15 @@ def _e8_glue_generator_for(order: tuple[int, ...]) -> tuple[tuple[int, ...], tup
     st = _a4_still_basis_for(order)
     mv = _a4_basis_for(order)
     cols = st + mv
-    B8 = [[Fraction(cols[j][i]) for j in range(8)] for i in range(8)]
+    B8 = [[Fraction(cols[j][i]) for j in range(RANK)] for i in range(RANK)]
     B8_inv = exact_inverse(B8)
     for r in ROOTS:
         c = _mat_vec(B8_inv, tuple(Fraction(x) for x in r))
         if any(x.denominator == 5 for x in c):
             c_st = c[:4]
             c_a4 = c[4:]
-            v_st = tuple(sum((c_st[j] * st[j][i] for j in range(4)), Fraction(0)) for i in range(8))
-            n2 = sum((v_st[i] * int(CARTAN[i, j]) * v_st[j] for i in range(8) for j in range(8)), Fraction(0))
+            v_st = tuple(sum((c_st[j] * st[j][i] for j in range(4)), Fraction(0)) for i in range(RANK))
+            n2 = sum((v_st[i] * int(CARTAN[i, j]) * v_st[j] for i in range(RANK) for j in range(RANK)), Fraction(0))
             if n2 == Fraction(4, 5):
                 return r, c_st, c_a4
     raise RuntimeError("No glue generator found")
@@ -756,8 +757,8 @@ def e8_glue_generator() -> tuple[tuple[int, ...], tuple[Fraction, ...], tuple[Fr
 
 @lru_cache(maxsize=8)
 def _sigma_on_a4_for(order: tuple[int, ...]) -> tuple[tuple[int, ...], ...]:
-    B_a4 = [[Fraction(_a4_basis_for(order)[j][i]) for j in range(4)] for i in range(8)]
-    C8 = [[Fraction(int(CARTAN[i, j])) for j in range(8)] for i in range(8)]
+    B_a4 = [[Fraction(_a4_basis_for(order)[j][i]) for j in range(4)] for i in range(RANK)]
+    C8 = [[Fraction(int(CARTAN[i, j])) for j in range(RANK)] for i in range(RANK)]
     G_a4 = _mat_mul(_mat_mul(_mat_T(B_a4), C8), B_a4)
     S_frac = _to_frac_mat(_sigma_matrix_for(order))
     SB = _mat_mul(S_frac, B_a4)
@@ -999,7 +1000,7 @@ def cut_and_project(
     return {
         "xy": _vstack_f64(all_xy, 2),
         "perp52": _vstack_f64(all_p52, 2),
-        "e8_coords": _vstack_i64(all_e8, 8),
+        "e8_coords": _vstack_i64(all_e8, RANK),
         "coset": np.array(all_cos, dtype=np.int64),
     }
 
@@ -1027,7 +1028,7 @@ def _exact_glue_maps_for(order: tuple[int, ...]) -> dict[str, Any]:
     """Cached exact rational maps between V_4, V_5, M, and (A4^still, A4) coordinates."""
     BV4, Phi5 = _v4_setup_for(order)
     BV4_Phi5 = _to_frac_mat(_mat_mul(BV4, Phi5))  # 8 x 4: m in M -> V_4 in Q^8
-    C8 = [[Fraction(int(CARTAN[i, j])) for j in range(8)] for i in range(8)]
+    C8 = [[Fraction(int(CARTAN[i, j])) for j in range(RANK)] for i in range(RANK)]
 
     B_st_rows = _a4_still_basis_for(order)  # 4 x 8
     B_st = _mat_T([[Fraction(x) for x in r] for r in B_st_rows])  # 8 x 4
@@ -1063,12 +1064,12 @@ def _norm2_exact(v: Sequence[Any]) -> Fraction:
     """Exact E8 squared norm v^T C_8 v over Fraction."""
     fv = [Fraction(x) for x in v]
     tot = Fraction(0)
-    for i in range(8):
+    for i in range(RANK):
         vi = fv[i]
         if vi == 0:
             continue
         row = CARTAN[i]
-        tot += vi * sum((int(row[j]) * fv[j] for j in range(8)), Fraction(0))
+        tot += vi * sum((int(row[j]) * fv[j] for j in range(RANK)), Fraction(0))
     return tot
 
 
@@ -1081,7 +1082,7 @@ def v4_from_m(m: Sequence[int]) -> tuple[Fraction, ...]:
         raise ValueError(f"Expected 4-vector m, got length {len(m)}")
     fm = [Fraction(int(x)) for x in m]
     M: tuple[tuple[Fraction, ...], ...] = _exact_glue_maps()["BV4_Phi5"]
-    return tuple(sum((M[i][j] * fm[j] for j in range(4)), Fraction(0)) for i in range(8))
+    return tuple(sum((M[i][j] * fm[j] for j in range(4)), Fraction(0)) for i in range(RANK))
 
 
 def glue_class_m(m: Sequence[int]) -> int:
@@ -1098,7 +1099,7 @@ def glue_class_m(m: Sequence[int]) -> int:
 
 def glue_class_s(s: Sequence[Any]) -> int:
     """Unique glue class k in 0..4 of a screen point s in A4* = P_5(E8) subset V_5 [CRY-NEW-4, CRY-NEW-15]."""
-    if len(s) != 8:
+    if len(s) != RANK:
         raise ValueError(f"Expected 8-vector s in V_5, got length {len(s)}")
     fs = tuple(Fraction(x) for x in s)
     gm = _exact_glue_maps()
@@ -1121,7 +1122,7 @@ def split(x: Sequence[int]) -> tuple[tuple[int, int, int, int], tuple[Fraction, 
         s = P5(x) in Q^8 (screen phase in A4* subset V_5, invisible to observer)
         c = round_coset(x) in {(0,0),(1,0),(0,1),(1,1)} (E8 / Lambda E8 lens class, fixed by m).
     """
-    if len(x) != 8:
+    if len(x) != RANK:
         raise ValueError(f"Expected 8-vector x, got length {len(x)}")
     ix = tuple(int(v) for v in x)
     m_raw = pi5(ix)
@@ -1153,7 +1154,7 @@ def lift(
         raise ValueError(f"Glue class mismatch: m has k={km}, s has k={ks}")
     v4 = v4_from_m(im)
     fs = tuple(Fraction(v) for v in s)
-    x_frac = tuple(v4[i] + fs[i] for i in range(8))
+    x_frac = tuple(v4[i] + fs[i] for i in range(RANK))
     if any(v.denominator != 1 for v in x_frac):
         raise ValueError("Lifted vector is not in integer E8 root lattice")
     return tuple(int(v.numerator) for v in x_frac)
@@ -1191,7 +1192,7 @@ def _a4_coset_ball_vectors(k: int, radius_sq: Fraction | int | float) -> list[tu
         if (float(n2) <= r2_val + 1e-12) if r2_exact is None else (n2 <= r2_exact):
             s_vec = tuple(
                 sum((B_a4[i][j] * z_frac[j] for j in range(4)), Fraction(0))
-                for i in range(8)
+                for i in range(RANK)
             )
             out.append(s_vec)
     return out
@@ -1268,7 +1269,7 @@ def fibre_of(m: Sequence[int], radius_sq: int) -> list[tuple[int, ...]]:
 def _odd_tick_matrix_for(order: tuple[int, ...]) -> tuple[tuple[int, ...], ...]:
     pows = _tick_powers_for(order)
     W, Winv = pows[1], pows[29]
-    return tuple(tuple(int(W[i][j] - Winv[i][j]) for j in range(8)) for i in range(8))
+    return tuple(tuple(int(W[i][j] - Winv[i][j]) for j in range(RANK)) for i in range(RANK))
 
 
 def odd_tick_matrix() -> tuple[tuple[int, ...], ...]:
@@ -1280,17 +1281,17 @@ def odd_eigenvalues_on_parts() -> dict[str, dict[str, Any]]:
     """Exact verification and eigenvalues of D = W - W^-1 on the five W-eigenspaces [CRY-NEW-15]."""
     I = alphabet.i()  # the chronon's i
     D = _to_frac_mat(odd_tick_matrix())
-    C8 = [[Fraction(int(CARTAN[i, j])) for j in range(8)] for i in range(8)]
+    C8 = [[Fraction(int(CARTAN[i, j])) for j in range(RANK)] for i in range(RANK)]
     assert _mat_mul(_mat_T(D), C8) == [[-x for x in r] for r in _mat_mul(C8, D)]
     p1, p2, p3, p5 = P1(), P2(), P3(), P5()
     K = K_operator()
-    zero = [[Fraction(0) for _ in range(8)] for _ in range(8)]
+    zero = [[Fraction(0) for _ in range(RANK)] for _ in range(RANK)]
     assert _mat_mul(D, p1) == zero
     assert _mat_mul(D, p2) == zero
     D2 = _mat_mul(D, D)
     assert _mat_mul(D2, p3) == [[-3 * x for x in r] for r in p3]
     two_D2_p5 = [[2 * x for x in r] for r in _mat_mul(D2, p5)]
-    rhs_p5 = [[-5 * p5[i][j] - K[i][j] for j in range(8)] for i in range(8)]
+    rhs_p5 = [[-5 * p5[i][j] - K[i][j] for j in range(RANK)] for i in range(RANK)]
     assert two_D2_p5 == rhs_p5
     s5 = 2 * alphabet.phi() - 1                     # sqrt5 = 2 phi - 1
     return {
@@ -1338,8 +1339,8 @@ def d4_bound_state() -> dict[str, Any]:
     """
     R = np.array(ROOTS, dtype=np.int64)
     PR = R @ CARTAN @ R.T
-    rmap = {tuple(int(x) for x in R[i]): i for i in range(240)}
-    flip = np.array([rmap[tuple(int(-x) for x in R[i])] for i in range(240)], dtype=np.int64)
+    rmap = {tuple(int(x) for x in R[i]): i for i in range(ROOT_COUNT)}
+    flip = np.array([rmap[tuple(int(-x) for x in R[i])] for i in range(ROOT_COUNT)], dtype=np.int64)
     T_op = (PR == 1).astype(np.float64) / 56.0
     ev_T, V_T = np.linalg.eigh(T_op)
     signs_T = np.array([1.0 if float(v) > 0.0 else -1.0 for v in ev_T], dtype=np.float64)
@@ -1348,13 +1349,13 @@ def d4_bound_state() -> dict[str, Any]:
     # Central D4 subsystem on hub node 4 and leaves 2, 3, 5 (indices 1, 2, 3, 4)
     d4_roots = tuple(tuple(int(x) for x in r) for r in ROOTS if r[0] == 0 and r[5] == 0 and r[6] == 0 and r[7] == 0)
     assert len(d4_roots) == 24
-    verts_25 = (tuple([0] * 8),) + d4_roots
+    verts_25 = (tuple([0] * RANK),) + d4_roots
     vset_25 = {v: i for i, v in enumerate(verts_25)}
 
     edges_25: list[tuple[int, int]] = []
     for ui, u in enumerate(verts_25):
         ua = np.array(u, dtype=np.int64)
-        for ri in range(240):
+        for ri in range(ROOT_COUNT):
             w = tuple(int(x) for x in (ua + R[ri]))
             if w in vset_25:
                 edges_25.append((ui, ri))
@@ -1423,7 +1424,7 @@ def _link_form(m: Sequence[int | Fraction]) -> tuple[str, Fraction]:
 
 def _dot_theta(v: Sequence[int | Fraction]) -> int | Fraction:
     from physics.e8 import THETA
-    val = sum((Fraction(THETA[i]) * int(CARTAN[i, j]) * Fraction(v[j]) for i in range(8) for j in range(8)), Fraction(0))
+    val = sum((Fraction(THETA[i]) * int(CARTAN[i, j]) * Fraction(v[j]) for i in range(RANK) for j in range(RANK)), Fraction(0))
     return int(val.numerator) if val.denominator == 1 else val
 
 
@@ -1451,9 +1452,9 @@ def window(v: Sequence[Any], t: int, order: Sequence[int] | None = None) -> tupl
     x = [Fraction(a) for a in v]
     out: list[int | Fraction] = []
     for _ in range(4):
-        wx = [sum((int(w_t[i, j]) * x[j] for j in range(8)), Fraction(0)) for i in range(8)]
+        wx = [sum((int(w_t[i, j]) * x[j] for j in range(RANK)), Fraction(0)) for i in range(RANK)]
         out.append(_dot_theta(wx))
-        x = [sum((int(c4[i, j]) * x[j] for j in range(8)), Fraction(0)) for i in range(8)]
+        x = [sum((int(c4[i, j]) * x[j] for j in range(RANK)), Fraction(0)) for i in range(RANK)]
     return tuple(out)
 
 
@@ -1473,10 +1474,10 @@ def window_day(v: Sequence[Any], order: Sequence[int] | None = None) -> tuple[tu
         bits_i: list[int | Fraction] = []
         for t in range(tick.DAY):
             wt = pows[t]
-            wx = [sum((int(wt[i, j]) * x[j] for j in range(8)), Fraction(0)) for i in range(8)]
+            wx = [sum((int(wt[i, j]) * x[j] for j in range(RANK)), Fraction(0)) for i in range(RANK)]
             bits_i.append(_dot_theta(wx))
         per_frame.append(bits_i)
-        x = [sum((int(c4[i, j]) * x[j] for j in range(8)), Fraction(0)) for i in range(8)]
+        x = [sum((int(c4[i, j]) * x[j] for j in range(RANK)), Fraction(0)) for i in range(RANK)]
     return tuple(tuple(per_frame[i][t] for i in range(4)) for t in range(tick.DAY))
 
 
@@ -1611,7 +1612,7 @@ def two_views_at_tick(t: int, order: Sequence[int] | None = None) -> dict[str, A
         "rank_both": rkb,
         "inter_dim": len(inter),
         "shares_Y": shares_y,
-        "unseen_dim": 8 - rkb,
+        "unseen_dim": RANK - rkb,
     }
 
 def charge_image(Y: Fraction, T3: Fraction, colour: Sequence[Fraction | int]) -> tuple[Fraction, ...]:

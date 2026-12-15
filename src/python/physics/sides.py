@@ -1,7 +1,7 @@
 """Which side of the modem each module stands on, and which sides it may read (run 2426).
 
-    math         physics.e8, physics.alphabet        the diagrams, roots and lattices; the durations and the shares;
-                                                     reads nothing of physics
+    math         physics.e8, physics.counts,         the diagrams, roots and lattices; the counts computed from them;
+                 physics.alphabet                    the durations and the shares; reads nothing of physics but math
     machine      physics.machine, physics.particles  E8 ticking, and the names of its roots
     modem        physics.modem, physics.stack        what stands at E9 between the counted and the measured
     space-time   physics.spacetime                   the complement at E12; takes the tick through the modem
@@ -24,6 +24,7 @@ import os
 SIDES: dict[str, str] = {
     "physics.e8": "math",
     "physics.alphabet": "math",
+    "physics.counts": "math",                        # the counts of the structure, computed from E8's objects
     "physics.units": "math",                         # the four axes, the constants as roots, exact definitions                       # the four durations and the shares: whole numbers and fractions
     "physics.machine": "machine",
     "physics.particles": "machine",

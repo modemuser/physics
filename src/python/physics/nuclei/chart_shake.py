@@ -22,18 +22,18 @@ from typing import Any
 import numpy as np
 from numpy.typing import NDArray
 
-from physics import alphabet, config
+from physics import alphabet, config, counts
 from physics.nuclei import chart as nu
 from physics.nuclei import few_body
 from physics.nuclei.measured import ground_states
 
 BORROWED_LAWS: tuple[str, ...] = ()
 
-DAY: int = alphabet.DALETH          # ℸ, thirty ticks
+DAY: int = counts.DAY               # ℸ, thirty ticks
 
-NAMED: dict[str, tuple[int, int]] = {"helium-4": (2, 2), "carbon-12": (6, 6), "oxygen-16": (8, 8), "iron-56": (26, 30),
+NAMED: dict[str, tuple[int, int]] = {"helium-4": (2, 2), "carbon-12": (6, 6), "oxygen-16": (8, 8), "iron-56": (26, 30),  # number: iron-56's 30 neutrons
                                      "lead-208": (82, 126)}
-REGIONS: dict[str, tuple[int, int]] = {"A < 56": (0, 56), "56 <= A < 120": (56, 120), "A >= 120": (120, 10 ** 6)}
+REGIONS: dict[str, tuple[int, int]] = {"A < 56": (0, 56), "56 <= A < 120": (56, 120), "A >= 120": (120, 10 ** 6)}  # number: mass number 120: a region boundary of the chart
 
 
 def raster_neighbours() -> int:

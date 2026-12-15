@@ -29,6 +29,7 @@ from physics import e8, light
 from physics.light import exchange
 from physics.nuclei import census as light_nucleus
 from physics.e8 import Root
+from physics.counts import RANK
 
 
 
@@ -145,7 +146,7 @@ def carriers(v: Root) -> dict[int, Fraction]:
 def nucleon_number_direction() -> Root:
     """H, the sum of the five places: the direction nucleon number is read along."""
     places = _objects()[0]
-    return tuple(sum(h[i] for h in places) for i in range(8))
+    return tuple(sum(h[i] for h in places) for i in range(RANK))
 
 
 def on_the_links(z: int, n: int) -> tuple[int, ...]:
@@ -248,7 +249,7 @@ def clusters(a: int) -> list[list[Root]]:
                 continue
             grow(pts + [q])
 
-    grow([tuple([0] * 8)])
+    grow([tuple([0] * RANK)])
     return [sorted(c) for c in out]
 
 

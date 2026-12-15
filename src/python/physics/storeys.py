@@ -15,6 +15,7 @@ from physics.e8 import Root, series as S
 from physics.machine import reflect, tick
 from physics.modem import lens, modulation, tick_laws
 from physics.modem.places import Places
+from physics.counts import RANK
 
 T = TypeVar("T")
 
@@ -23,7 +24,7 @@ def born_on_storeys(read: Callable[[Root], T]) -> dict[int, set[T]]:
     """For each storey n = 1..8, the set of values of read(root) on E_n's roots not seen on any lower storey."""
     seen: set[T] = set()
     born: dict[int, set[T]] = {}
-    for n in range(1, 9):
+    for n in range(1, RANK + 1):
         vals = {read(r) for r in e8.storey_roots(n)}
         born[n] = vals - seen
         seen |= vals
@@ -75,7 +76,7 @@ def storey_alphabet_born() -> dict[str, dict[int, object]]:
     """Alphabet births on E1..E8: primes of daleth in clocks, hour_pair (mu, xi), colour norm b3, and Weyl orders."""
     seen_primes: set[int] = set()
     primes_born: dict[int, set[int]] = {}
-    for n in range(1, 9):
+    for n in range(1, RANK + 1):
         clks = S.clocks(n)
         ps = {p for p in (2, 3, 5) if any(d % p == 0 for d in clks)}
         primes_born[n] = ps - seen_primes
@@ -84,8 +85,8 @@ def storey_alphabet_born() -> dict[str, dict[int, object]]:
         "hour_pair": born_on_storeys(labels.hour_pair),
         "b3": born_on_storeys(lambda r: modulation.brightness_of(r, 3)),
         "daleth_primes_born": primes_born,
-        "weyl_orders": {n: S.group_order(n) for n in range(1, 9)},
-        "positive_roots": {n: S.positive_real_roots(n, DALETH + 10) for n in range(1, 9)},
+        "weyl_orders": {n: S.group_order(n) for n in range(1, RANK + 1)},
+        "positive_roots": {n: S.positive_real_roots(n, DALETH + 10) for n in range(1, RANK + 1)},
     }
 
 
@@ -111,7 +112,7 @@ def storey_couplings_summary() -> dict[int, dict[str, object]]:
     u_count = int(config.get("universe_combinations"))
     out: dict[int, dict[str, object]] = {}
     ao_seen: set[Fraction] = set()
-    for n in range(1, 9):
+    for n in range(1, RANK + 1):
         rs = e8.storey_roots(n)
         sub = {tuple(r) for r in rs}
         tr_t3 = sum((labels.reading(r).weak_isospin ** 2 for r in rs), Fraction(0))
@@ -144,7 +145,7 @@ def storey_couplings_summary() -> dict[int, dict[str, object]]:
 def e1_to_e7_cannot_be_checks() -> dict[int, dict[str, object]]:
     """Exact invariants proving why light, gravity, area, and c cannot exist on E1..E7."""
     out: dict[int, dict[str, object]] = {}
-    for n in range(1, 8):
+    for n in range(1, RANK):
         rs = e8.storey_roots(n)
         max_u = max(abs(Fraction(reflect.sides(r)[0] - reflect.sides(r)[1], sum(reflect.sides(r)))) for r in rs)
         inert = S.inertia(n)

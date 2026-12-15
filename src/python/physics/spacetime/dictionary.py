@@ -21,6 +21,7 @@ from functools import lru_cache
 from typing import Sequence
 
 from physics import e8, spacetime
+from physics.counts import RANK
 
 N = 12
 Vec = tuple[Fraction, ...]
@@ -47,7 +48,7 @@ def _vec(v: Sequence[Fraction | int]) -> Vec:
 
 
 def _ext(v8: Sequence[Fraction | int]) -> Vec:
-    return _vec(tuple(v8) + (0,) * (N - 8))
+    return _vec(tuple(v8) + (0,) * (N - RANK))
 
 
 def _refl_node(k: int, x: Vec) -> Vec:
@@ -92,8 +93,8 @@ def _minus_e8(x: Vec) -> Vec:
     import sympy as sp
     C = sp.Matrix(_C())
     xm = sp.Matrix([sp.Rational(a.numerator, a.denominator) for a in x])
-    pr = sp.Matrix(_C())[:8, :8].inv() * (C * xm)[:8, 0]
-    out = xm - 2 * sp.Matrix(list(pr) + [0] * (N - 8))
+    pr = sp.Matrix(_C())[:RANK, :RANK].inv() * (C * xm)[:RANK, 0]
+    out = xm - 2 * sp.Matrix(list(pr) + [0] * (N - RANK))
     return tuple(Fraction(int(sp.numer(v)), int(sp.denom(v))) for v in out)
 
 

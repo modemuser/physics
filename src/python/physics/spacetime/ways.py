@@ -17,6 +17,7 @@ import numpy as np
 from physics import alphabet
 from physics.modem import e12_tick as F
 from physics.modem import links as L
+from physics.counts import RANK
 
 
 def clock(order: str = L.DEFAULT, period: int = 8) -> list[tuple[float, np.ndarray]]:
@@ -71,7 +72,7 @@ def screen(v: np.ndarray, row: np.ndarray | None = None, phases: np.ndarray | No
     if phases is None:
         a = v.astype(float) @ row
         phases = a / np.abs(a)
-    places, inv, count = np.unique(v[:, 8:], axis=0, return_inverse=True, return_counts=True)
+    places, inv, count = np.unique(v[:, RANK:], axis=0, return_inverse=True, return_counts=True)
     inv = inv.ravel()
     total = np.bincount(inv, weights=phases.real, minlength=len(places)) + I * np.bincount(inv, weights=phases.imag, minlength=len(places))
     return Screen(places, count, total)

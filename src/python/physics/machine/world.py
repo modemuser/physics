@@ -39,6 +39,7 @@ from physics import e8
 from physics.bus import BondFrame, EventFrame, MeetFrame, TickFrame
 from physics.e8 import Root
 from physics.machine import tick
+from physics.counts import RANK
 
 MEETINGS = ("annihilate", "fuse", "reflect", "recoil")
 
@@ -65,7 +66,7 @@ class World:
         assert self.meeting in MEETINGS
         self.W = tick.tick_matrix(self.order)
         self.W_inv = np.round(np.linalg.inv(self.W)).astype(np.int64)
-        assert np.array_equal(self.W @ self.W_inv, np.eye(8, dtype=np.int64))
+        assert np.array_equal(self.W @ self.W_inv, np.eye(RANK, dtype=np.int64))
         self._theta = np.array(e8.THETA, dtype=np.int64)
         self._G = np.array(e8.CARTAN, dtype=np.int64)
         # The tick permutes the 240 roots (eight rings of thirty): a chronon walks its ring, its bit is a function on
@@ -148,7 +149,7 @@ class World:
         """Which pairs of the units handed in are bonded (run 2432): their summed roots add to a root of E8 or to zero,
         E8's own connection (the fuse meeting's <a, b> = -1 read as a bond). Answers by the units' indices."""
         assert frame.t == self.t
-        sums = [sum((np.array(self.chronons[i].root, dtype=np.int64) for i in u), np.zeros(8, dtype=np.int64))
+        sums = [sum((np.array(self.chronons[i].root, dtype=np.int64) for i in u), np.zeros(RANK, dtype=np.int64))
                 for u in frame.units]
         out = []
         for a in range(len(sums)):

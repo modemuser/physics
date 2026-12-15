@@ -25,6 +25,7 @@ from physics import particles
 from physics.modem import screen
 from physics.machine import tick
 from physics.spacetime.net import box
+from physics.counts import RANK
 
 BORROWED_LAWS: tuple[str, ...] = (
     "law_coulomb_1_over_r",
@@ -78,7 +79,7 @@ class Proton:
                 p2 = _p3_vec(q2)
                 for q3 in ds:
                     p3 = _p3_vec(q3)
-                    if all(p1[k] + p2[k] + p3[k] == 0 for k in range(8)):
+                    if all(p1[k] + p2[k] + p3[k] == 0 for k in range(RANK)):
                         # Order with down-type first if canonical Q(-1/3) + ubar + ubar example
                         if combo == "ubar+ubar+Q":
                             return cls((q3, q1, q2))
@@ -130,11 +131,11 @@ class Proton:
 
     def is_colour_singlet(self) -> bool:
         c0, c1, c2 = self.colour_vectors()
-        return all(c0[k] + c1[k] + c2[k] == 0 for k in range(8))
+        return all(c0[k] + c1[k] + c2[k] == 0 for k in range(RANK))
 
     def sum_root_vector(self) -> tuple[int, ...]:
         q0, q1, q2 = self.quarks
-        return tuple(q0[k] + q1[k] + q2[k] for k in range(8))
+        return tuple(q0[k] + q1[k] + q2[k] for k in range(RANK))
 
     def round_m(self) -> tuple[int, int, int, int]:
         return screen.round_map(self.sum_root_vector())
@@ -170,8 +171,8 @@ class Proton:
                 kj, cj = particles.particle(q0s[j]).name, particles.particle(q0s[j]).charge
                 for g in gluons:
                     if e8.inner(qi, g) == -1 and e8.inner(qj, g) == 1:
-                        qi_new = tuple(qi[k] + g[k] for k in range(8))
-                        qj_new = tuple(qj[k] - g[k] for k in range(8))
+                        qi_new = tuple(qi[k] + g[k] for k in range(RANK))
+                        qj_new = tuple(qj[k] - g[k] for k in range(RANK))
                         winv = np.linalg.matrix_power(tick.tick_matrix(), (-self.t) % tick.DAY)
                         qi0 = tuple(int(x) for x in (winv @ np.array(qi_new, dtype=np.int64))) if self.t % tick.DAY else qi_new
                         qj0 = tuple(int(x) for x in (winv @ np.array(qj_new, dtype=np.int64))) if self.t % tick.DAY else qj_new
@@ -188,8 +189,8 @@ class Proton:
         if particles.particle(gluon).name != "gluon":
             raise ValueError("Passed root is not a tick-frame gluon")
         qs = list(self.quarks)
-        qi_new = tuple(qs[i][k] + gluon[k] for k in range(8))
-        qj_new = tuple(qs[j][k] - gluon[k] for k in range(8))
+        qi_new = tuple(qs[i][k] + gluon[k] for k in range(RANK))
+        qj_new = tuple(qs[j][k] - gluon[k] for k in range(RANK))
         if qi_new not in e8.INDEX or qj_new not in e8.INDEX:
             raise ValueError("Gluon exchange does not land on E8 roots")
         qs[i] = qi_new
@@ -230,12 +231,12 @@ class Proton:
                     i2 = e8.INDEX[u2]
                     for d_r in ds:
                         p3 = _p3_vec(d_r)
-                        if all(p1[k] + p2[k] + p3[k] == 0 for k in range(8)):
+                        if all(p1[k] + p2[k] + p3[k] == 0 for k in range(RANK)):
                             ordered += 1
                             i3 = e8.INDEX[d_r]
                             s_tup = tuple(sorted((i1, i2, i3)))
                             unordered_sets.add((s_tup[0], s_tup[1], s_tup[2]))
-                            s_vec = tuple(u1[k] + u2[k] + d_r[k] for k in range(8))
+                            s_vec = tuple(u1[k] + u2[k] + d_r[k] for k in range(RANK))
                             m_r = screen.round_map(s_vec)
                             round_ms.add(m_r)
                             # Check transverse distance from lepton axis (1, 1, -1)/sqrt(3)
@@ -262,7 +263,7 @@ class Proton:
         lepton_len = math.sqrt(float(p1_norm2 + p2_norm2))
         c0, c1, _c2 = self.colour_vectors()
         rad0 = math.sqrt(float(screen.norm2_exact(c0)))
-        side0 = math.sqrt(float(screen.norm2_exact([c0[i] - c1[i] for i in range(8)])))
+        side0 = math.sqrt(float(screen.norm2_exact([c0[i] - c1[i] for i in range(RANK)])))
         rad_k = rad0 * scale_v3
         side_k = side0 * scale_v3
         return {
@@ -361,8 +362,8 @@ def _v4_gram_float() -> NDArray[np.float64]:
         for j in range(4):
             vj = [float(x) for x in basis[j]]
             tot = 0.0
-            for a in range(8):
-                for b in range(8):
+            for a in range(RANK):
+                for b in range(RANK):
                     tot += vi[a] * float(C8[a, b]) * vj[b]
             g_mat[i, j] = tot
     return g_mat
@@ -514,7 +515,7 @@ def carry_down_audit(mva: MinimalAtom) -> dict[str, Any]:
         k_v = glues[idx]
         s_v = min_vecs_by_k[k_v]
         x_v = screen.lift(m_v, s_v, c_v)
-        if len(x_v) != 8 or screen.split(x_v) != (m_v, s_v, c_v):
+        if len(x_v) != RANK or screen.split(x_v) != (m_v, s_v, c_v):
             all_lifted_integer = False
         k_bad = (k_v + 1) % 5
         try:
@@ -682,14 +683,14 @@ def tick_one_day_roundtrip(mva: MinimalAtom) -> dict[str, Any]:
     e2p = float(states["energies_raw"][2])
 
     # Stationary Coulomb evolution: eigenstates pick up phase exp(-i * 30 * E), so |<psi(0)|psi(30)>| == 1
-    ov_coul_1s = abs(complex(np.exp(-I * 30.0 * e1s)))
-    ov_coul_2p = abs(complex(np.exp(-I * 30.0 * e2p)))
+    ov_coul_1s = abs(complex(np.exp(-I * 30.0 * e1s)))  # number: an evolution time of 30, any time keeps a stationary state's overlap
+    ov_coul_2p = abs(complex(np.exp(-I * 30.0 * e2p)))  # number: an evolution time of 30, any time keeps a stationary state's overlap
 
     # Free BCC walk (without put-in Coulomb attraction): exact complex unitary propagator in momentum space
     q = alphabet.turn() * np.fft.fftfreq(L)
     cphi_full = np.cos(q)[:, None, None] * np.cos(q)[None, :, None] * np.cos(q)[None, None, :]
     eq_full = np.arccos(np.minimum(np.maximum(math.cos(m_val) * cphi_full, -1.0), 1.0)) - m_val
-    u_free_k = np.exp(-I * 30.0 * eq_full)
+    u_free_k = np.exp(-I * 30.0 * eq_full)  # number: an evolution time of 30, the same as the Coulomb check's
 
     places = box(L)
     xs, ys, zs = places.xs, places.ys, places.zs
@@ -756,7 +757,7 @@ def scale_ratio_audit() -> dict[str, Any]:
     }
     all_bases = {**lambda_bases, **sigma_extra_bases}
 
-    def generate_candidates(bases: dict[str, float], k_min: int = -30, k_max: int = 30) -> list[tuple[str, int, float]]:
+    def generate_candidates(bases: dict[str, float], k_min: int = -30, k_max: int = 30) -> list[tuple[str, int, float]]:  # number: k from -30 to 30: the range of powers searched for a base
         out: list[tuple[str, int, float]] = []
         for name, base in bases.items():
             for k in range(k_min, k_max + 1):
@@ -811,7 +812,7 @@ def scale_ratio_audit() -> dict[str, Any]:
     best_shared: dict[str, Any] = {"abs_rel_error": 1e9}
     for n1, b1 in all_bases.items():
         for n2, b2 in all_bases.items():
-            for k in range(-30, 31):
+            for k in range(-30, 31):  # number: k from -30 to 30: the range of powers searched for a shared k
                 if k == 0:
                     continue
                 v1 = b1 ** k

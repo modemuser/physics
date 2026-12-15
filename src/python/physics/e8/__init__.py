@@ -157,8 +157,7 @@ def _closure() -> list[Root]:
     return sorted(roots)
 
 
-ROOTS: list[Root] = [Root(r) for r in _closure()]
-assert len(ROOTS) == 240
+ROOTS: list[Root] = [Root(r) for r in _closure()]           # 240 of them: counts.ROOT_COUNT, tests/test_counts.py
 INDEX: dict[Root, int] = {r: i for i, r in enumerate(ROOTS)}
 ROOT_ARRAY: NDArray[np.int64] = np.array(ROOTS, dtype=np.int64)
 

@@ -39,7 +39,7 @@ from functools import lru_cache
 import numpy as np
 from numpy.typing import NDArray
 
-from physics import alphabet
+from physics import alphabet, counts
 from physics import particles as P
 from physics.e8 import INDEX
 from physics.machine.tick import DAY
@@ -49,8 +49,8 @@ from physics.particles import masses as Ms
 from physics.particles import measured
 
 K0 = 0                                  # the ring place set aside (particles.in_family's default)
-FAMILIES = (1, 2, 3)                    # the generations (modem.unification's default)
-COLOURS = (0, 1, 2)
+FAMILIES = tuple(range(1, counts.FAMILIES + 1))   # the generations (modem.unification's default)
+COLOURS = tuple(range(counts.COLOURS))
 DEGENERATE_TOL = 10 ** -7               # relative: two masses closer than this are one degenerate level
 ZERO_TOL = 10 ** -12                    # a number below this is zero
 PERTURB_EPS = 10 ** -6                  # the small weight of a second-order term (the limit does not depend on it)

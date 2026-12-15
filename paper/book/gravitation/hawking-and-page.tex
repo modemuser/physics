@@ -1,10 +1,75 @@
-% STUB (15 Dec, the book's structure): prints nothing until written. Owner: the writer of part 3a.
-% Replace these comment lines with one \section{...}\label{...} and its text (a part opening: plain paragraphs, no \section).
-% What goes here: Section 'Hawking's temperature, evaporation and Page's curve': T_H = kappa/2pi = 1/(8 pi M) from the
-% crowd's count along outgoing light, a thermal spectrum, Unruh's reader and Tolman at the stop; Stefan-Boltzmann from
-% whole counts, luminosity 1/(15360 pi M^2), lifetime 5120 pi M^3 (photons only, geometric optics), negative heat
-% capacity, Zurek's 4/3; Page's curve turning at half the bits; one shared turn. Greybody factors and species are a
-% target not reached (group D). Records: computed CRY-NEW-424, CRY-NEW-415; old CRY-082, CRY-176, CRY-179 stay open
-% (not Lean). Tests: spacetime.test_evaporation::*, spacetime.test_horizons::test_hawking_*, ::test_page_*,
-% ::test_unruh_*, ::test_the_turn_is_one_shared_object_in_every_horizon_law. Article: section 3, 'Hawking's
-% temperature from the count' and 'Evaporation and Page's curve'.
+\section{Hawking's temperature from the count, evaporation and Page's curve}\label{hawking-and-page}
+The dark sphere of section~\ref{dark-holes} has a surface gravity $\kappa = 1/4M$, and the static count there runs to heat death. This section follows the count instead along outgoing light, and finds Hawking's temperature~\cite{hawking1974,hawking1975} with no reader at the horizon and with one step counted. From the temperature follow the sphere's radiation, its lifetime and the curve of the radiation's entropy that Page drew~\cite{page1993}. Every step is computed on the package's clock and ruler \mk{C CRY-NEW-424}.
+
+A mode of energy $E$ is a count whose shares obey
+\[\frac{\omega}{\alpha} = e^{-E/T},\]
+the crowd's temperature of section~\ref{crowd-temperature}, of the Fermi form $\omega = 1/(e^{E/T} + 1)$ \mk{L CRY-870}. We find the mode's shares at the clock's stop.
+
+\paragraph{The count along outgoing light}
+Outgoing light moves at $dr/dt = N/\psi^2$. Along it the count's ratio $\alpha/\omega = N$ changes at
+\[\frac{d}{dt}\ln\frac{\alpha}{\omega} = \frac{N'}{N}\,\frac{N}{\psi^2} = \frac{N'}{\psi^2} \;\longrightarrow\; \kappa = \frac{1}{4M}\]
+at the stop: the clock cancels and the rate stays finite. Held at $r$, a reader's share of that rate is
+\[\frac{N'/\psi^2}{\kappa} = \frac{64M^2r^2}{(2r + M)^4} \le 1,\]
+one only at the stop: the stop is where the clock's slope per ruler length is greatest \mk{C CRY-NEW-424}. Far time along the ray is $t = \int \psi^2 N^{-1}\,dr$. With $x = 2r/M$ the integrand is $(M/2)(x+1)^3/(x^2(x-1))$, whose partial fractions,
+\[\frac{(x+1)^3}{x^2(x-1)} = 1 + \frac{8}{x - 1} - \frac4x - \frac1{x^2},\]
+give
+\[t(r) = \frac M2\Big[x + 8\ln(x - 1) - 4\ln x + \frac1x\Big] .\]
+Near the stop $t \approx 4M\ln(x - 1) = \kappa^{-1}\ln(x - 1)$ and $\alpha/\omega \approx (x - 1)/2$, so $\ln(\alpha/\omega) - \kappa t$ settles to a constant: along outgoing light the count's ratio there is $e^{\kappa t}$ \mk{C CRY-NEW-424}. A far turn of energy $E$ is then
+\[e^{-iEt} = \Big(\frac\alpha\omega\Big)^{-iE/\kappa} .\]
+The same rate shows in the length of light: near the stop light's proper distance $\ell = \int\psi^2\,dr$ from it grows as $d\ell/dt = N$, and $N/\ell \to \kappa$, so $\ell$ grows by $\kappa\ell$ a unit of far time and a steady far turn reads $\ell^{\,iE/\kappa}$ there. On the old map this was put in \mk{P WAL-115}; the package derives it from its clock and ruler \mk{C CRY-NEW-424}.
+
+\paragraph{Through the stop}
+Continued through the stop, the count has $\alpha < 0 < \omega$. This is a step of the calculation, never a place a body reaches: a body is never inside, and the count's two possibilities are possibilities in the observer's grid, not two places of one body. The ratio is negative there, and
+\[\ln\frac\alpha\omega = \ln\Big|\frac\alpha\omega\Big| + s\,i\pi, \qquad s = \pm1,\]
+a half turn one way round the stop or the other. The mode's two possibilities, outside and inside, at mirror ratios $x$ and $-x$, weigh
+\[w_s = \frac{\big|e^{-i(E/\kappa)(\ln x + s\,i\pi)}\big|^2}{\big|e^{-i(E/\kappa)\ln x}\big|^2} = e^{2\pi s E/\kappa} .\]
+With $s = +1$ the share $w/(1 + w)$ of the leaving possibility runs to one at high $E$, and the radiated energy $\int E\,w/(1 + w)\,dE$ grows without end. Only $s = -1$,
+\[w = e^{-2\pi E/\kappa},\]
+keeps the count finite, and its total is the Fermi integral $\pi^2T^2/12$ \mk{C CRY-NEW-424}. Taken as the mode's $\omega/\alpha$, this weight gives $1/T = 2\pi/\kappa$ for every $E$:
+\[T_H = \frac{\kappa}{2\pi} = \frac{1}{8\pi M}, \qquad \frac{dT_H}{dM} = -\frac{1}{8\pi M^2} < 0\]
+\mk{C CRY-NEW-424}. The dark sphere warms as it loses mass: its heat capacity is negative. The spectrum is thermal, the Fermi share $1/(e^{E/T_H} + 1)$, and the count's weight equals the weight of Unruh's reader of section~\ref{local-horizons} at $g = \kappa$, for every $E$: two routes, one weight \mk{C CRY-NEW-414, CRY-NEW-424}. A reader held at rest near the stop, carried out by Tolman's law, reads the same $\kappa/2\pi$ far away \mk{C CRY-NEW-414}.
+
+\paragraph{The one step}
+The one step this rests on is that the count passes the stop unmarked: the state is regular at the horizon, Unruh's~\cite{unruh1976}. On the old map the temperature needed more, a full turn and a two-sided vacuum, neither derived; the package gives the full turn as one shared object and leaves only this step. The first law then fixes the rest. Any temperature $T = c\,\kappa$ gives
+\[S = \frac{2M^2}{c}, \qquad T\,S = \frac M2,\]
+whatever $c$, and $S = A/4$ exactly when $c = 1/2\pi$ \mk{C CRY-NEW-424}. This was proven on the old map \mk{L WAL-032} and is checked again on the package's objects. So is the old map's area over four from a ratio of ways: with the weight a ratio of ways, $e^{S(M - E) - S(M)}$, its slope at small $E$ is $S'(M)$, and with the count's weight $e^{-2\pi E/\kappa}$ it is $8\pi M$, so $S = 4\pi M^2$ with $S(0) = 0$ \mk{L WAL-050; C CRY-NEW-424}. And the old map's pull on a line, greatest at the stop, is the reader's share above \mk{L WAL-051; C CRY-NEW-424}.
+
+Every $2\pi$ here is the one full turn of the package, its setting \texttt{turn}: under a change of the turn every horizon temperature, Hawking's, Unruh's, Gibbons and Hawking's and the thermal share's, moves exactly as its inverse \mk{C CRY-NEW-415}.
+
+\paragraph{Whole counts on the modes}
+A mode with whole counts, one arrangement a count, holds Planck's $1/(e^{k/T} - 1)$. Over modes $d^3k/(2\pi)^3$, two helicities, the outgoing half of the directions at mean cosine one half,
+\[\int_0^\infty \frac{x^3\,dx}{e^x - 1} = \Gamma(4)\,\zeta(4) = \frac{\pi^4}{15}, \qquad u_{\rm rad} = \frac{\pi^2}{15}\,T^4, \qquad \sigma = \frac{u_{\rm rad}}{4\,T^4} = \frac{(2\pi)^2}{240},\]
+with $\zeta(4)/(2\pi)^4 = |B_4|/(2\cdot4!)$ from Bernoulli's number $B_4 = -1/30$. In SI units with CODATA's constants this is CODATA's Stefan--Boltzmann constant \mk{C CRY-NEW-424}. For a Fermi count on one line, one Dirac field in one direction of space, particle and antiparticle over modes $dk/2\pi$, the energy and entropy fluxes are
+\[\frac{\pi}{12}\,T^2, \qquad \frac{\pi}{6}\,T,\]
+as the old map stated them; checked on the count's Fermi share, they stay open there as targets of a proof \mk{CRY-176; C CRY-NEW-424}.
+
+\paragraph{The lifetime}
+Over the sphere's area $16\pi M^2$ at $T_H$, for photons alone and with no greybody factors, the dark sphere radiates
+\[P = \sigma A\,T_H^4 = \frac{\pi^2}{60}\cdot 16\pi M^2\cdot\frac{1}{(8\pi M)^4} = \frac{1}{15360\,\pi M^2} .\]
+Then $M^2\,dM = -dt/15360\pi$, and
+\[M(t)^3 = M_0^3 - \frac{t}{5120\,\pi}, \qquad t_{\rm ev} = 5120\,\pi M_0^3 ,\]
+exactly cubic in the mass; a step-by-step integration of $dM/dt = -P(M)$ lands on $M(t)$ \mk{C CRY-NEW-424}. For any law $dM/dt = -C/M^2$ the mass is $(M_0^3 - 3Ct)^{1/3}$ and the lifetime $M_0^3/3C$; the old map's statement of it and of the negative heat capacity stays open there as a target of a proof, checked here on the count's $T_H$ and the package's $C$ \mk{CRY-082; C CRY-NEW-424}. In geometric optics the sphere takes in light over the capture cross-section of the light circle,
+\[\pi b_c^2 = \pi\,\frac{R^2}{N^2}\Big|_{R = 3M} = 27\pi M^2,\]
+which raises $P$ by $27/16$ \mk{C CRY-NEW-424}. The radiated whole counts carry $\tfrac43$ of the entropy the sphere loses,
+\[dS_{\rm rad} = \frac43\,\frac{dM}{T_H},\]
+Zurek's ratio~\cite{zurek1982} \mk{C CRY-NEW-424}.
+
+\paragraph{The sphere's bits}
+By the first law with $T_H$ and $S(0) = 0$,
+\[S_{\rm BH} = \int_0^M \frac{dM'}{T_H(M')} = 4\pi M^2 = \frac A4 ,\]
+Bekenstein and Hawking's entropy~\cite{bekenstein1973,hawking1975}. So the dark sphere's possibilities are $n = S_{\rm BH}/\ln 2$ bits, and it radiates them one by one: the $k$-th leaves when $S_{\rm BH}(M) = (n - k)\ln 2$ \mk{C CRY-NEW-424}.
+
+\paragraph{Page's curve}
+We take, with Page~\cite{page1993}, the sphere and its radiation in a typical pure state on $2^n$ possibilities. The radiation of $k$ bits then has the average entropy of a part of dimension $m = 2^{\min(k, n-k)}$ in a pure state on $m\,n'$ possibilities, $n' = 2^{\max(k, n-k)}$,
+\[S_{m,n'} = \sum_{j = n'+1}^{m n'} \frac1j - \frac{m - 1}{2n'} .\]
+It is checked exactly on small counts, against the density of the reduced state's eigenvalues, and against sampled pure states built with the chronon's $i$ \mk{C CRY-NEW-424}. For a pure total the two sides' entropies are equal, so the curve is symmetric, $S(k) = S(n - k)$. It rises, is greatest at $k = n/2$, stays within half a nat of $\min(k, n - k)\ln 2$, and falls to nought at $k = n$ \mk{C CRY-NEW-424}. Half the bits have left when $M^2$ has halved, at $M = M_0/\sqrt2$, so on the evaporation's clock
+\[t_{\rm Page} = \big(1 - 2^{-3/2}\big)\,t_{\rm ev},\]
+and the curve over the bits' leaving times rises to $t_{\rm Page}$ and falls to nought at $t_{\rm ev}$ \mk{C CRY-NEW-424}. On random pure states of qubits built with the chronon's $i$, not only Gaussian ones, the total's entropy is nought, the inside's equals the outside's and is at most $\min(|a|, |b|)\ln 2$ for parts of $|a|$ and $|b|$ bits, an empty inside has none, and for any pure state on three parts $R$, $E$, $L$
+\[I(R{:}E) + I(R{:}L) = 2\,S_R ,\]
+the identity behind Hayden and Preskill's mirror. The old map's statement of these on a free-fermion model stays open there as a target of a proof \mk{CRY-179; C CRY-NEW-424}.
+
+\paragraph{Nothing is lost at the modem}
+Page's question is whether the radiation carries what fell in. At the modem nothing is lost either way. Modulation splits a root into its pieces on the four carriers, the steady one and those of period two, three and five, and demodulation adds them back, exactly, for every one of the $240$ roots. The projection $(E, Q) \mapsto u = (Q - E)/B$ keeps the shares and forgets the count $B$: $(1, 3)$ and $(2, 6)$ read the same $u$, $N$ and angle. With $B$, the tick count the observer keeps, it is one to one, and the counts come back for every split of $B$ \mk{C CRY-NEW-414}. That the radiation of a dark sphere carries its bits out is open; the curve above is what a typical pure state gives.
+
+\paragraph{Not reached}
+One target of this section stays a failing test that states it (appendix~\ref{app:not-reached}) \mk{CRY-NEW-424}. Page's rates of each species~\cite{page1976}, about $81$ per cent of the power in neutrinos, $17$ in photons and $2$ in gravitons when only massless species are emitted, need greybody factors $\Gamma_{s,l}(E)$ for spins $\tfrac12$, $1$ and $2$: the scattering off the barrier round the light circle, which tends to nought for light at low energy and to the capture cross-section's share at high. The package has no such scattering; its photon rate is the bound above, between the area's and the capture cross-section's. The old records of the near-horizon limit, the evaporation and Page's curve on the old map, which stated these as targets for Lean, stay open there: the package checks them on its own objects in computation, not in Lean \mk{CRY-082, CRY-176, CRY-179}.

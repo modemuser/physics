@@ -33,6 +33,7 @@ from physics import si
 from physics.e8 import ROOTS, act, e8_mass_ratios
 from physics.machine import two_ticks as T
 from physics.machine.tick import DAY
+from physics.tests.targets import expected_failure, run_module
 
 HALF, HOUR, FIFTH = DAY // 2, DAY // 3, DAY // 5
 PHI = T.clock_parts
@@ -211,12 +212,12 @@ def test_no_fusion_of_two_clocks_beside_the_third() -> None:
     assert T.fusion(PHI(-T.tick())) == ((2, 3), (2, 5))
 
 
-def test_the_measured_couplings_meet_pair_by_pair_and_the_clocks_do_not() -> None:
+def test_the_measured_couplings_meet_pair_by_pair_and_the_clocks_part_at_once() -> None:
     """The measured couplings (PDG 2024, MS-bar at M_Z: 1/alpha_em, sin^2 theta_W, alpha_s) on the package's one-loop
     slopes (modem.unification, b = (41/10, -19/6, -7), k = 3/5) meet going up as hypercharge-weak (4.05 turns,
     about 1e13 GeV), hypercharge-colour (4.55 turns, about 2.4e14 GeV), weak-colour (5.51 turns, about 1e17 GeV). The
     clocks have no stage where two are fused and the third apart: c parts into the tick by one reflection (W = s_theta
-    c'). Hypercharge is the tick's steady part, not a clock. The order of the meetings has nothing to match: FAILS."""
+    c'). Hypercharge is the tick's steady part, not a clock (facts; the target is the expected failure below)."""
     from physics.modem import unification as U
     from physics.particles import measured as M
     inv_em = M.review("inverse_alpha_msbar_mz").value
@@ -230,6 +231,15 @@ def test_the_measured_couplings_meet_pair_by_pair_and_the_clocks_do_not() -> Non
     assert 1e13 < U.mass_at(meet[(1, 2)], mz) < 1e14 < U.mass_at(meet[(1, 3)], mz) < 1e15 < U.mass_at(meet[(2, 3)], mz)
     assert PHI(T.tick()) == ((1, 1), (2, 1), (3, 1), (5, 1))
     assert not any(T.one_pair_fused_third_apart(p) for p in T.five_clock_polynomials())
+
+
+@expected_failure("the clocks part all at once (no element fuses two beside the third), so they give no order (run 2599)")
+def test_the_clocks_order_the_couplings_meetings() -> None:
+    """Target (PDG couplings on the one-loop running): the order in which the measured couplings meet going up
+    (hypercharge-weak, hypercharge-colour, weak-colour) is the order in which the clocks part, from a chain of partial
+    fusions between E8's Coxeter element and the tick."""
+    chain = [p for p in T.five_clock_polynomials() if T.one_pair_fused_third_apart(p)]
+    assert len(chain) >= 2, "no partial fusion between the fused clock and the tick"
 
 
 # ---- 4. the rings ----------------------------------------------------------------------------------------------------
@@ -262,11 +272,7 @@ def test_the_ticks_rings_in_the_fused_rings() -> None:
 
 
 def main() -> int:
-    for k, t in list(globals().items()):
-        if k.startswith("test_"):
-            t()
-            print("ok", k, flush=True)
-    return 0
+    return run_module(globals())
 
 
 if __name__ == "__main__":

@@ -42,6 +42,7 @@ from physics.machine.tick import DAY
 from physics.modem import families_from_the_side as FS
 from physics.modem import momentum as Mm
 from physics.particles import measured as PM
+from physics.tests.targets import expected_failure, run_module
 
 PHI = FS.golden()
 
@@ -264,12 +265,12 @@ TRIPLES = {"charged leptons": ("S003", "S004", "S035"), "up type": ("Q002", "Q00
            "down type": ("Q001", "Q003", "Q005")}
 
 
-def test_the_splits_against_the_measured_family_masses() -> None:
+def test_the_modems_family_splits_are_smaller_than_every_measured_step() -> None:
     """Target, one round, no tuning; each reading as it stands (no power chosen to relate it to a mass). The modem's
     splits are two equal and one apart: the family weights on the screen (9 phi + 8)/5, the pair roots on the screen
     phi^4, the right and the weak A2 taken as the family 5/2 on the day. Every measured triple (charged leptons, up type,
     down type) has three different masses, and each of its two steps ln(m_2/m_1), ln(m_3/m_2) is larger than every
-    modem split: the split is not the hierarchy."""
+    modem split (a fact about the package's splits; the target is the expected failure below)."""
     splits = {"family weights, screen": float((9 * PHI + 8) / 5), "pair roots, screen": float(PHI ** 4),
               "right, day": float(Fraction(10, 3) / Fraction(4, 3)), "weak, day": float(Fraction(25, 3) / Fraction(10, 3))}
     n = {j: FS.piece_norms(v)[FS.SCREEN] for j, v in FS.family_weights().items()}
@@ -281,6 +282,17 @@ def test_the_splits_against_the_measured_family_masses() -> None:
         assert len(set(m)) == 3
         steps[name] = [math.log(m[1] / m[0]), math.log(m[2] / m[1])]
     assert all(x > top for v in steps.values() for x in v), (top, steps)
+
+
+@expected_failure("the modem splits the families two and one only, and below every measured step (run 2602)")
+def test_the_family_mass_ratios_come_from_the_package() -> None:
+    """Target (PDG): each measured triple's two steps ln(m_2/m_1), ln(m_3/m_2) equal two of the modem's family splits
+    (as they stand, no power chosen), to one per cent."""
+    logs = [math.log(float((9 * PHI + 8) / 5)), math.log(float(PHI ** 4)), math.log(float(Fraction(5, 2)))]
+    for name, ids in TRIPLES.items():
+        m = [PM.mass(i).value for i in ids]
+        for step in (math.log(m[1] / m[0]), math.log(m[2] / m[1])):
+            assert any(math.isclose(step, x, rel_tol=0.01) for x in logs), (name, step, logs)
 
 
 # ---- 4. the colours stay equal ---------------------------------------------------------------------------------------
@@ -296,11 +308,7 @@ def test_what_splits_the_families_leaves_the_colours_equal() -> None:
 
 
 def main() -> int:
-    for k, t in list(globals().items()):
-        if k.startswith("test_"):
-            t()
-            print("ok", k, flush=True)
-    return 0
+    return run_module(globals())
 
 
 if __name__ == "__main__":

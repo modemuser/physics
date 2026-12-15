@@ -1127,6 +1127,16 @@ def _make_defaults() -> dict[str, Setting]:
             kind="interpretation",
             used_by=("spacetime.echoes.echo_amplitudes",),
         ),
+        Setting(
+            name="spin_drag_source",
+            value="link current",
+            meaning="what a walker's spin sources in the flow (run 2707): 'link current', the rest excess carried by the "
+                    "walk's own link current (the boosted rest field's velocity read as the number current; drags spin "
+                    "2 per unit J, as g_EM); or 'symmetric', the mean of the energy flux and the translations' momentum "
+                    "density, (m j_N + pi)/2 (Belinfante's form; 2r/(1+r), r = m/tan m)",
+            kind="put in",
+            used_by=("spacetime.kerr_newman.g_grav",),
+        ),
     ]
     for e in entries:
         assert e.kind in _VALID_KINDS, e
@@ -1236,7 +1246,7 @@ def _prices() -> dict[str, NumberClass]:
         "hydrogen_scale": NumberClass("switch"),
         **{n: NumberClass("switch") for n in ("body_reads_own_field", "moving_source_reading", "lens_plane", "link_order", "world_meeting", "modem_placement", "net_potential", "coulomb_attraction", "jaynes_1s_target", "place_order",
                                                "observer_directions_continuous", "walk_turn_in_clock",
-                                               "turn_inside_each_possibility", "tick_element", "one_i", "echo_surface", "echo_reflectivity", "spinning_exterior",
+                                               "turn_inside_each_possibility", "tick_element", "one_i", "echo_surface", "echo_reflectivity", "spinning_exterior", "spin_drag_source",
                                                "reading_direction_is_hopf_image")},
     }
 

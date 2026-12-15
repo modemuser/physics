@@ -1,0 +1,228 @@
+"""The spinning dark sphere (run 2706). Chapter: tests/spacetime/test_spinning.py.
+
+What comes from the package. A turning body is a ring of the package's moving sources: each element dm at velocity V
+writes the boosted rest excess h_0i = -k U V_i, U = dm/|x - x'| (two_bodies.boosted_rest_field, k = 4). Summed over a
+ring of radius b turning at Omega (J = m b^2 Omega) and expanded far away (1/|x - x'| = 1/r + x.x'/r^3 + ...):
+
+    h_0i = -(k/2) (J x x)_i / r^3,    g_t phi = -(k/2) J sin^2(theta)/r = -2 J sin^2(theta)/r     (Lense-Thirring)
+
+and a gyroscope precesses at Omega_LT = (G/c^2 r^3) [3 (J.n) n - J]; averaged over a polar orbit of radius r and
+projected on the guide star's direction (declination delta): G J cos(delta)/(2 c^2 r^3) (Gravity Probe B).
+
+PUT IN (config 'spinning_exterior' = 'kerr'): the exterior at all strengths is Kerr's, in Boyer-Lindquist form,
+    Delta = r^2 - 2Mr + a^2,  Sigma = r^2 + a^2 cos^2 theta,   N^2 = Delta Sigma / ((r^2 + a^2)^2 - a^2 Delta sin^2 theta)
+the package's clock (alpha/omega) for the observer who turns with the frame. N stops where Delta = 0, r_+ = M + sqrt(M^2 - a^2);
+for a > M it never stops. Light's time is the Kerr tortoise r_*, dr_*/dr = (r^2 + a^2)/Delta, which runs to -infinity
+at the stop: a wave stepped on the clock freezes there, never crossing and never returning (spacetime.freeze;
+no ticks left at the stop). So at the stop every mode is ingoing and nothing comes out,
+e^{-i (w - m Omega_H)(t + r_*)}: Leaver's boundary condition, read as the frozen wave, not as a mode continued inside.
+(CRY-NEW-424's continuation to alpha < 0 "inside" is a textbook step that contradicts the model; not used here.)
+Leaver's continued fractions (Leaver 1985) give the modes, all decaying: the ergoregion (g_tt > 0 between r_+ and
+r_E = M + sqrt(M^2 - a^2 cos^2 theta)) does not make the sphere unstable, since nothing amplified comes back out of
+the stop (Friedman 1978's instability needs a surface that returns the wave).
+The far field, the frame dragging and the ringdown live outside: they do not touch the stop.
+"""
+from __future__ import annotations
+
+import math
+
+import mpmath
+import sympy as sp
+
+from physics import config
+from physics.spacetime import echoes, measured, two_bodies
+
+_DPS = 30
+_DEPTH = 400       # number: the continued fractions' depth (a numerics setting)
+
+
+def _kerr() -> None:
+    if config.get("spinning_exterior") != "kerr":
+        raise NotImplementedError("no spinning exterior but Kerr's is coded")
+
+
+# ---------------------------------------------------------------- from the package: the far field
+
+def ring_far_field_coefficient() -> sp.Expr:
+    """c in g_t phi = c J sin^2(theta)/r far from a turning ring of the package's moving sources (k from
+    two_bodies.boosted_rest_field)."""
+    k = two_bodies.boosted_rest_field()["k"]
+    x, y, z, b, Om, m, ph, e = sp.symbols("x y z b Omega m phi e", real=True)
+    X = sp.Matrix([x, y, z])
+    xp = sp.Matrix([b * sp.cos(ph), b * sp.sin(ph), 0])
+    V = Om * sp.Matrix([-xp[1], xp[0], 0])
+    d2 = ((X - e * xp).T * (X - e * xp))[0]                       # e counts powers of b/r
+    inv = sp.series(1 / sp.sqrt(d2), e, 0, 2).removeO().subs(e, 1)  # 1/r + x.x'/r^3
+    h = [sp.integrate(sp.expand(-k * m / (2 * sp.pi) * V[i] * inv), (ph, 0, 2 * sp.pi)) for i in range(2)]
+    g_tphi = sp.simplify(h[0] * (-y) + h[1] * x)                  # h_0i d x^i/d phi
+    J = m * b**2 * Om
+    r = sp.sqrt(x**2 + y**2 + z**2)
+    return sp.simplify(g_tphi / (J * (x**2 + y**2) / r**3))
+
+
+def gpb_frame_dragging(G: float, c: float) -> float:
+    """Gravity Probe B's frame-dragging drift in rad/s: G J cos(delta)/(2 c^2 r^3), J = (C/M a^2) M a^2 w of the Earth;
+    G and c handed in by the caller (CODATA)."""
+    fd = lambda p: measured.frame_dragging(p)[0]
+    GM, a = fd("earth_GM"), fd("earth_equatorial_radius")
+    GJ = GM * fd("earth_inertia_factor") * a**2 * fd("earth_rotation_rate")
+    r = a + fd("gpb_altitude")
+    coeff = -ring_far_field_coefficient() / 2            # Omega_LT = (|c|/2) (G/c^2 r^3)[3(J.n)n - J], |c| from the ring
+    return float(coeff) * GJ * math.cos(math.radians(fd("guide_star_declination"))) / (2 * c**2 * r**3)
+
+
+# ---------------------------------------------------------------- the put-in exterior: clock, stop, ergoregion
+
+def clock_sq(M: float, a: float, r: float, th: float) -> float:
+    """N^2 of the observer turning with the frame (Kerr, put in)."""
+    _kerr()
+    D, S = r * r - 2 * M * r + a * a, r * r + (a * math.cos(th)) ** 2
+    return D * S / ((r * r + a * a) ** 2 - a * a * D * math.sin(th) ** 2)
+
+
+def clock_stop(M: float, a: float):
+    """r_+ where N stops; None when a > M (the clock never stops)."""
+    _kerr()
+    return None if a > M else M + math.sqrt(M * M - a * a)
+
+
+def ergo_radius(M: float, a: float, th: float) -> float:
+    """g_tt = 0: r_E = M + sqrt(M^2 - a^2 cos^2 theta)."""
+    _kerr()
+    return M + math.sqrt(M * M - (a * math.cos(th)) ** 2)
+
+
+def tortoise(M, a, r):
+    """r_* = r + (2M r_+/(r_+ - r_-)) ln((r - r_+)/2M) - (2M r_-/(r_+ - r_-)) ln((r - r_-)/2M)."""
+    with mpmath.workdps(echoes._DPS):
+        M, a, r = (mpmath.mpf(v) for v in (M, a, r))
+        q = mpmath.sqrt(M * M - a * a)
+        rp, rm = M + q, M - q
+        return r + 2 * M * rp / (rp - rm) * mpmath.log((r - rp) / (2 * M)) - 2 * M * rm / (rp - rm) * mpmath.log((r - rm) / (2 * M))
+
+
+def stop_returns_nothing() -> bool:
+    """A wave stepped on the clock toward the stop freezes: no share crosses, none comes back (spacetime.freeze)."""
+    from physics.spacetime import freeze
+    r = freeze.send(ticks=freeze_ticks())
+    return r["crossed"] == 0 and r["returned"] == 0
+
+
+def freeze_ticks() -> int:
+    """the ticks the frozen-wave check runs (numerics)"""
+    return 10 ** 3
+
+
+def surface_gravity(M: float, a: float) -> float:
+    """kappa = (r_+ - r_-)/(2 (r_+^2 + a^2)); the clock near the stop N = kappa l, l the proper distance."""
+    rp = clock_stop(M, a)
+    return (2 * rp - 2 * M) / (2 * (rp * rp + a * a))
+
+
+def horizon_rate(M: float, a: float) -> float:
+    """Omega_H = a/(r_+^2 + a^2): the stop's turn."""
+    rp = clock_stop(M, a)
+    return a / (rp * rp + a * a)
+
+
+def walk_turn_back_links(Mw: float, a: float, m: int = 2) -> float:
+    """The walk's band edge read for a wave (gravity.walk_turn_back_clock at m = 0, a wave of phase E a tick): the
+    local phase E/N reaches the half turn where N = |E|/(turn/2); with N = kappa l near the stop and E = (w - m Omega_H)
+    t_link, the wave turns back at l/l_link = |M w - m M Omega_H| / ((turn/2) M kappa)."""
+    from physics import alphabet
+    return abs(Mw - m * horizon_rate(1.0, a)) / (alphabet.half_turn() * surface_gravity(1.0, a))
+
+
+# ---------------------------------------------------------------- Leaver's continued fractions (units 2M = 1)
+
+def _cf(alpha, beta, gamma):
+    """beta_0 - alpha_0 gamma_1/(beta_1 - alpha_1 gamma_2/(beta_2 - ...)), evaluated from the bottom."""
+    v = beta(_DEPTH)
+    for n in range(_DEPTH - 1, -1, -1):
+        v = beta(n) - alpha(n) * gamma(n + 1) / v
+    return v
+
+
+def _angular(w, A, a, m, s):
+    k1, k2 = abs(m - s) / mpmath.mpf(2), abs(m + s) / mpmath.mpf(2)
+    al = lambda n: -2 * (n + 1) * (n + 2 * k1 + 1)
+    be = lambda n: (n * (n - 1) + 2 * n * (k1 + k2 + 1 - 2 * a * w)
+                    - (2 * a * w * (2 * k1 + s + 1) - (k1 + k2) * (k1 + k2 + 1)) - (a * a * w * w + s * (s + 1) + A))
+    ga = lambda n: 2 * a * w * (n + k1 + k2 + s)
+    return _cf(al, be, ga)
+
+
+def _radial(w, A, a, m, s, n_over):
+    b = mpmath.sqrt(1 - 4 * a * a)
+    i = mpmath.mpc(0, 1)
+    p = w / 2 - a * m
+    c0 = 1 - s - i * w - 2 * i / b * p
+    c1 = -4 + 2 * i * w * (2 + b) + 4 * i / b * p
+    c2 = s + 3 - 3 * i * w - 2 * i / b * p
+    c3 = w * w * (4 + 2 * b - a * a) - 2 * a * m * w - s - 1 + (2 + b) * i * w - A + (4 * w + 2 * i) / b * p
+    c4 = s + 1 - 2 * w * w - (2 * s + 3) * i * w - (4 * w + 2 * i) / b * p
+    al = lambda n: n * n + (c0 + 1) * n + c0
+    be = lambda n: -2 * n * n + (c1 + 2) * n + c3
+    ga = lambda n: n * n + (c2 - 3) * n + c4 - c2 + 2
+    if n_over == 0:
+        return _cf(al, be, ga)
+    # the n-th inversion (Leaver): beta_n - alpha_(n-1) gamma_n/(beta_(n-1) - ... beta_0) - alpha_n gamma_(n+1)/(beta_(n+1) - ...)
+    up = be(0)
+    for k in range(1, n_over):
+        up = be(k) - al(k - 1) * ga(k) / up
+    down = _cf(lambda j: al(j + n_over + 1), lambda j: be(j + n_over + 1), lambda j: ga(j + n_over + 1))
+    return be(n_over) - al(n_over - 1) * ga(n_over) / up - al(n_over) * ga(n_over + 1) / down
+
+
+def kerr_ringdown(a: float, l: int = 2, m: int = 2, n: int = 0) -> complex:
+    """M w of Kerr's (l, m, n) gravitational mode (s = -2), the root of Leaver's radial and angular fractions, a in
+    units of M. Seeded from the Schwarzschild WKB mode (echoes.ringdown)."""
+    _kerr()
+    s = -2
+    with mpmath.workdps(_DPS):
+        w0 = echoes.ringdown(l, n)
+        guess_w = mpmath.mpc(2 * w0.real, 2 * w0.imag)
+        guess_A = mpmath.mpf(l * (l + 1) - s * (s + 1))
+        aL = mpmath.mpf(a) / 2
+        steps = max(1, int(math.ceil(a / 0.05)))
+        w, A = guess_w, guess_A
+        for j in range(1, steps + 1):                    # follow the mode from a = 0 up
+            aj = aL * j / steps
+            w, A = mpmath.findroot(lambda w_, A_: (_radial(w_, A_, aj, m, s, n), _angular(w_, A_, aj, m, s)), (w, A))
+        return complex(w.real / 2, w.imag / 2)
+
+
+# ---------------------------------------------------------------- echoes with spin (needs a surface put in)
+
+def echo_delay_seconds(event: str, planck_length: float, c: float, links: float | None = None) -> float:
+    """Delta t = 2 (r_*(r_peak) - r_*(r_s)) for the remnant's (M, a), equatorial: r_peak the prograde light ring,
+    r_s at proper distance echo_surface_links links from the stop; ValueError with no surface (the package's own)."""
+    if config.get("echo_surface") == "none":
+        raise ValueError("no surface outside the clock's stop: no echoes")
+    _kerr()
+    a, _, _ = measured.gw(event, "final_spin")
+    M = echoes.remnant_mass_seconds(event, c)
+    l = (config.get("echo_surface_links") if links is None else links) * planck_length / c
+    with mpmath.workdps(echoes._DPS):
+        Mm, am = mpmath.mpf(M), mpmath.mpf(a) * M
+        q = mpmath.sqrt(Mm * Mm - am * am)
+        rp, rm = Mm + q, Mm - q
+        eps = (l / 2) ** 2 * (rp - rm) / (rp * rp)        # l = 2 sqrt(r_+^2 (r - r_+)/(r_+ - r_-)) near the stop
+        r_peak = 2 * Mm * (1 + mpmath.cos(2 * mpmath.acos(-mpmath.mpf(a)) / 3))
+        return float(2 * (tortoise(Mm, am, r_peak) - tortoise(Mm, am, rp + eps)))
+
+
+# ---------------------------------------------------------------- a body's own ticks on the way in
+
+def infall_proper_time(M: float, R0: float, R1: float) -> float:
+    """A body dropped from rest at areal radius R0: its own time to R1 on the package's clock and ruler (isotropic
+    Schwarzschild, gravity.clock and ruler), tau = int psi^2 drho / sqrt(E^2/N^2 - 1), E = N(rho0)."""
+    from physics.spacetime import gravity
+    rho = lambda R: (R - M + math.sqrt(R * R - 2 * M * R)) / 2
+    with mpmath.workdps(_DPS):
+        Mm = mpmath.mpf(M)
+        N = lambda r: (2 * r - Mm) / (2 * r + Mm)
+        psi2 = lambda r: (1 + Mm / (2 * r)) ** 2
+        E = N(mpmath.mpf(rho(R0)))
+        f = lambda r: psi2(r) * N(r) / mpmath.sqrt(E * E - N(r) ** 2)
+        return float(mpmath.quad(f, [mpmath.mpf(rho(R1)), mpmath.mpf(rho(R0))]))

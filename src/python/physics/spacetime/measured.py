@@ -67,3 +67,41 @@ def table2_parameters(data: str = BEST) -> list[str]:
 
 def table2_data() -> list[str]:
     return sorted({d for _, d in _table2()})
+
+
+GW = os.path.join(os.path.dirname(DATA), 'gw_remnants.csv')
+
+
+@lru_cache(maxsize=None)
+def _gw() -> dict[tuple[str, str], tuple[float, float, float, str, str]]:
+    with open(GW) as f:
+        return {(r['event'], r['parameter']): (float(r['value']), float(r['err_plus']), float(r['err_minus']), r['unit'],
+                                               r['reference']) for r in csv.DictReader(f)}
+
+
+def gw(event: str, parameter: str) -> tuple[float, float, float]:
+    """A published gravitational-wave number (registry/data/gw_remnants.csv): (value, upper error, lower error);
+    GWTC-1 remnants (90 per cent intervals), Abedi et al.'s echo delay, the IAU nominal GM of the sun"""
+    v, p, m, _, _ = _gw()[(event, parameter)]
+    return v, p, m
+
+
+def gw_reference(event: str, parameter: str) -> str:
+    return _gw()[(event, parameter)][4]
+
+
+FRAME_DRAGGING = os.path.join(os.path.dirname(DATA), 'frame_dragging.csv')
+
+
+@lru_cache(maxsize=None)
+def _fd() -> dict[str, tuple[float, float, float, str, str]]:
+    with open(FRAME_DRAGGING) as f:
+        return {r['parameter']: (float(r['value']), float(r['err_plus']), float(r['err_minus']), r['unit'],
+                                 r['reference']) for r in csv.DictReader(f)}
+
+
+def frame_dragging(parameter: str) -> tuple[float, float, float]:
+    """A number for the frame-dragging target (registry/data/frame_dragging.csv): Gravity Probe B's drift and orbit,
+    the Earth's spin; (value, upper error, lower error)"""
+    v, p, m, _, _ = _fd()[parameter]
+    return v, p, m

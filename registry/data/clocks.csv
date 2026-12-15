@@ -1,0 +1,4 @@
+parameter,value,unit,reference
+al27_systematic,9.4e-19,fractional,"Brewer et al., Phys. Rev. Lett. 123, 033201 (2019), abstract and conclusion: total systematic uncertainty Delta nu/nu = 9.4 x 10^-19; doi:10.1103/PhysRevLett.123.033201 (checked at api.crossref.org); arXiv:1902.07694 (read 15 Dec 2026)"
+al27_stability_1s,1.2e-15,fractional at tau = 1 s,"Brewer et al. 2019, abstract and Fig. 4: frequency stability sigma(tau) = 1.2 x 10^-15 / sqrt(tau), tau the averaging time in seconds; arXiv:1902.07694"
+al27_wavelength,267e-9,m,"Brewer et al. 2019: the clock laser is locked to the 1S0 <-> 3P0 transition (lambda ~ 267 nm, as printed); arXiv:1902.07694"

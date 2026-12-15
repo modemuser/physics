@@ -7,6 +7,8 @@
     meson(q, qbar)               a quark and the conjugate of a quark of the same colour
     symmetric_threes(flavours)   the flavour triples with repetition (the decuplet's content for u, d, s)
     pi0_count()                  N_c sum over u_L, d_L of 2 T3 Q^2: the count behind pi0 -> 2 gamma (Adler, Bell-Jackiw)
+    r_ratio(*flavours)           N_c sum Q^2 over the given flavours, every colour counted: the leading count of
+                                 e+e- -> hadrons over e+e- -> mu+mu- (run 2715; a sum over the labels, no physics added)
 
 A flavour is a pair (kind, place). Charges come from the one label set (physics.particles), never put in.
 """
@@ -62,6 +64,12 @@ def pi0_count(place: int = 0) -> Fraction:
     """N_c sum over the left-handed u and d of one family, all colours, of 2 T3 Q^2."""
     return sum((2 * p.T3 * p.charge ** 2 for p in P.all_particles() if p.name == "Q" and p.places == (place,)),
                Fraction(0))
+
+
+def r_ratio(*flavours: Flavour) -> Fraction:
+    """N_c sum Q^2: the squared charges of the left-handed quarks of the given flavours, summed over the colours (the
+    colours are counted, not typed): 2 for u, d, s; 10/3 with a second up-type; 11/3 with a third down-type."""
+    return sum((quark(k, c, pl).charge ** 2 for k, pl in flavours for c in P.COLOUR), Fraction(0))
 
 
 def own_light_pairs(*flavours: Flavour) -> Fraction:

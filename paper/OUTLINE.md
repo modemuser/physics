@@ -593,6 +593,13 @@ which link order) and prints it in full in the sheets (below).
   `::test_c_gives_the_doubly_closed_and_the_lightest_their_two_plus`, `::test_c_gives_zirconium_96_and_98_their_two_plus`.
 - F. The atoms (1): `atoms.test_valence::test_every_ground_multiplicity_comes_from_the_package`.
 - G. (gone, 15 Dec: the abstract's guard passes since the singlet and Fock's sphere were tied.)
+- H. The strong force and collisions (8, added 15 Dec, run 2715): `collision.test_collision_labels::test_the_r_ratio_below_charm_is_the_pdgs`,
+  `::test_the_r_ratio_above_bottom_is_the_pdgs`; `collision.test_collision_targets` (charmonium, bottomonium, string tension,
+  lightest wake, charged multiplicity, GLS values). (`collision.test_plate_guards::test_target_every_fusion_on_the_plate_wakes_whole`
+  was the ninth until the plate was mended, 16 Dec.)
+- I. Phases and the clock (4, added 15 Dec, run 2714): `e8.test_phase_reach` (PS (3.9) without and with its divisor factor,
+  the counts' size, Brewer 2019's clock).
+  (The counts above are of their day; the letter's section 6 and test_paper.LETTER_GROUPS hold the current ones.)
 
 The abstract names A (the quark masses), B (Cabibbo's angle) and E (the light nuclei) as not yet reached.
 

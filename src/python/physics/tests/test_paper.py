@@ -430,6 +430,8 @@ LETTER_GROUPS: dict[str, tuple[str, ...]] = {
     "The mixing": ("angular_momentum", "pmns_guesses", "mixing", "mixing_broken", "pmns_tick"),
     "The couplings": ("two_ticks", "layers_sheet", "seesaw", "hydrogen", "modem"),
     "The magnetic anomalies": ("anomalous_moment",),
+    "The strong force and collisions": ("collision_labels", "collision_targets"),
+    "Phases and the clock": ("phase_reach",),
     "Gravity beyond the vacuum, the greybody factors and the echoes": ("jacobson", "evaporation", "echoes", "spinning"),
     "The Hubble constant": ("cosmos",),
     "Dark matter": ("higher",),

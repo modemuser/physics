@@ -21,7 +21,7 @@ The chapter:
                                                                               test_unruh_tolman_at_the_clocks_stop
     4. Gibbons and Hawking 1977: T = H/(2 pi), S = pi/(G H^2)                  test_gibbons_hawking_de_sitter_against_the_count
     5. Jacobson 1995: delta Q = T dS                                          test_jacobson_first_law_with_the_readers_temperature
-                                                                              test_jacobson_einsteins_equations  (expected failure)
+                                                                              test_jacobson_einsteins_equations
     6. Page 1993: what goes in comes out                                      test_page_demodulation_is_lossless_on_the_roots
                                                                               test_page_projection_keeps_the_shares_and_needs_the_count
                                                                               test_page_curve_from_the_holes_bits
@@ -235,15 +235,15 @@ def test_jacobson_first_law_with_the_readers_temperature() -> None:
         assert abs(T * dS - 1) < 1e-6, (M, T * dS)
 
 
-@expected_failure("the package has the static spherical clock only: no local horizon at every event and direction, no "
-                  "focusing of its generators (Raychaudhuri) and no flux of energy across it, so delta Q = T dS cannot "
-                  "be imposed everywhere; G_ab = 8 pi T_ab is reached only at rest (CRY-069)")
 def test_jacobson_einsteins_equations() -> None:
     """Target: imposing delta Q = T dS on every local horizon gives Einstein's equations G_ab + Lambda g_ab = 8 pi G T_ab
-    (Jacobson 1995). Needs from the package: a local horizon through any event, its focusing and the flux across it."""
-    from physics.spacetime import gravity as g
-    for piece in ("local_horizon", "focusing", "flux_across"):
-        assert hasattr(g, piece) or hasattr(horizons, piece), piece
+    (Jacobson 1995). Reached (run 2605): the package's local horizon (Unruh's temperature from the reader), its focusing
+    (Raychaudhuri on the package's clock and ruler) and the flux across it force R_kk/T_kk = TURN/eta = 4 TURN = 8 pi for
+    every null k; all null k give X_ab = f g_ab, Bianchi fixes f up to Lambda. Borrowed: Jacobson's principle and the
+    metric form (config). Two bodies at rest and a uniform ball stay expected failures in test_jacobson."""
+    from physics.spacetime import jacobson
+    coeff, residual = jacobson.einstein_from_horizons(Fraction(1))
+    assert abs(coeff - 4 * alphabet.turn()) < 1e-8 and residual == 0
 
 
 # ---------------------------------------------------------------- 6. Page 1993

@@ -786,8 +786,19 @@ def _make_defaults() -> dict[str, Setting]:
             value="ds^2 = -N^2 dt^2 + psi^4 dx^2",
             meaning="GR geodesic motion (light bending, perihelion advance, gravitational redshift) from clock/ruler fields",
             kind="borrowed",
-            used_by=("spacetime.gravity.light_bending", "spacetime.gravity.perihelion", "modem.dictionary.redshift"),
+            used_by=("spacetime.gravity.light_bending", "spacetime.gravity.perihelion", "modem.dictionary.redshift",
+                     "spacetime.jacobson.einstein_from_horizons"),
             to_find="Clock N = alpha/omega and ruler psi^2 = (2 omega)^2 from the E9 hinge with harmonic excess u = M/(2 rho) (CRY-188, STA-034)",
+        ),
+        Setting(
+            name="law_clausius_local_horizon",
+            value="delta Q = T dS at every local horizon",
+            meaning="Jacobson 1995: the Clausius relation imposed on every local horizon, with Unruh's temperature and "
+                    "S = A/4, gives Einstein's equations with Lambda as an integration constant",
+            kind="borrowed",
+            used_by=("spacetime.jacobson.einstein_from_horizons",),
+            to_find="The flux across a local horizon as a count of what crosses the net's links (run 2605: the package gives "
+                    "T, eta = 1/4 and the focusing; the principle itself is put in)",
         ),
         Setting(
             name="law_nuclear_cluster_formula",

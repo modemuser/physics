@@ -26,12 +26,13 @@ import json
 import math
 from pathlib import Path
 import time
-from typing import Any, cast
+import warnings
+from typing import Any, Callable, cast
 
 import numpy as np
 from numpy.typing import NDArray
 import scipy.fft as sfft  # type: ignore[import-untyped]
-from scipy.sparse.linalg import LinearOperator, eigsh  # type: ignore[import-untyped]
+from scipy.sparse.linalg import LinearOperator, eigsh, lobpcg  # type: ignore[import-untyped]
 
 from physics import config
 from physics.quantum import walk
@@ -224,10 +225,14 @@ def _control_u_batch(q: FloatArray, m: float) -> ComplexArray:
 
 
 def _solve_intertwiner(u1: ComplexArray, u2: ComplexArray, nc: int) -> tuple[float, float, ComplexArray, float]:
-    """Solve D U_1(q) = U_2(q) D across a batch via SVD; return (s_min, s_2nd, D, max_comm_err)."""
+    """Solve D U_1(q) = U_2(q) D across a batch via SVD; return (s_min, s_2nd, D, max_comm_err).
+
+    D is the null vector of the stacked (batch nc^2) x nc^2 matrix, a right singular vector: the reduced SVD
+    (full_matrices=False) gives the same singular values and right vectors without the unused batch nc^2 square of
+    left ones (run 2593: 2048 x 2048 for the 16-component walk, 1.2 s a call; now 0.13 s, the same bits)."""
     eye = np.eye(nc, dtype=np.complex128)
     mat = np.concatenate([np.kron(eye, b) - np.kron(a.T, eye) for a, b in zip(u1, u2)], axis=0)
-    _, sv, vh = np.linalg.svd(mat)
+    _, sv, vh = np.linalg.svd(mat, full_matrices=False)
     d_mat = vh[-1].conj().reshape(nc, nc, order="F")
     norm_scale = math.sqrt(abs(float(np.trace(d_mat.conj().T @ d_mat).real)) / float(nc))
     d_mat = d_mat / max(norm_scale, 1e-30)
@@ -454,23 +459,29 @@ def _j2_for_odd_modes(
     return j2_plus
 
 
-def solve_walk_fine_structure(
-    alpha: float,
-    m: float,
-    L: int,
-    n_max: int = 18,
-    way: str = "V",
-    all_sectors: bool = False,
-    tol: float = 1e-5,
-    kernel: str = "sph",
-) -> FineStructurePoint:
-    """Solve bound s_1/2, 2p_1/2, 2p_3/2 levels of the 16-component walk in momentum-ball octants."""
-    if way not in ("V", "S"):
-        raise ValueError(f"way must be 'V' or 'S', got {way!r}")
-    if kernel not in ("sph", "per"):
-        raise ValueError(f"kernel must be 'sph' or 'per', got {kernel!r}")
+_Block = tuple[int, int, int, int, IntArray, ComplexArray, ComplexArray, FloatArray, FloatArray, FloatArray]
 
-    t0 = time.perf_counter()
+
+@dataclass(frozen=True)
+class _Ball:
+    """The momentum ball's octant 0 <= n_x, n_y, n_z with |q| < q_c, its walk bands and the kernel's DCT-I."""
+
+    ctx: _MirrorContext
+    a_b: float
+    q_cut: float
+    o3: IntArray
+    q_oct: FloatArray
+    sq_mult: FloatArray
+    b_oct: ComplexArray
+    kin_oct: FloatArray
+    kf: FloatArray
+    n_dct: int
+    idx_int: IntArray
+    idx_bnd: IntArray
+
+
+def _ball(alpha: float, m: float, L: int, n_max: int, kernel: str) -> _Ball:
+    """Bands of the walk on the octant (positive-energy spin-1/2 bands 9..12 in the mirror basis) and the kernel."""
     ctx = _get_mirror_context()
     g = math.pi * alpha
     mass_tan = math.tan(m)
@@ -526,132 +537,254 @@ def solve_walk_fine_structure(
     kf = np.asarray(sfft.dctn(k_oct, type=1, workers=1), dtype=np.float64)
 
     interior = (o3[:, 0] > 0) & (o3[:, 1] > 0) & (o3[:, 2] > 0)
-    idx_int = np.flatnonzero(interior)
-    idx_bnd = np.flatnonzero(~interior)
+    return _Ball(
+        ctx=ctx, a_b=a_b, q_cut=q_cut, o3=o3, q_oct=q_oct, sq_mult=sq_mult, b_oct=b_oct, kin_oct=kin_oct,
+        kf=kf, n_dct=n_dct, idx_int=np.flatnonzero(interior), idx_bnd=np.flatnonzero(~interior),
+    )
+
+
+def _sector(
+    ball: _Ball, sx: int, sy: int, sz: int, way: str
+) -> tuple[list[_Block], int, Callable[[ComplexArray], ComplexArray]]:
+    """The Hamiltonian H = T + B^+ K B restricted to the mirror sector (s_x, s_y, s_z), as a matrix-free operator.
+
+    The three mirrors M_a: q_a -> -q_a carry the walk into itself, D_a U(q, m) D_a^T = U(M_a q, m) with a real 16x16
+    D_a (`_get_mirror_context`), and the kernel K(q - q') is even in each component of q - q' (it depends on
+    cos q_a and |q|); so H commutes with the three mirrors and its states split into eight sectors. In a sector every
+    one of the 16 mirror-basis components c has a definite parity e_a(c) = s_a p_a(c) along each axis, and the
+    convolution with K becomes a DCT-I (e = +1) or DST-I (e = -1) along that axis on the octant alone.
+    """
+    ctx = ball.ctx
+    o3 = ball.o3
+    no = len(o3)
+    n_dct = ball.n_dct
+    ex, ey, ez = sx * ctx.px, sy * ctx.py, sz * ctx.pz
+    allowed = np.ones((no, 16), dtype=bool)
+    allowed[o3[:, 0] == 0] &= (ex[None, :] == 1)
+    allowed[o3[:, 1] == 0] &= (ey[None, :] == 1)
+    allowed[o3[:, 2] == 0] &= (ez[None, :] == 1)
+
+    b_by_d: dict[int, tuple[list[int], list[ComplexArray], list[FloatArray], list[float]]] = {
+        1: ([], [], [], []),
+        2: ([], [], [], []),
+        4: ([], [], [], []),
+    }
+    for qi_raw in ball.idx_bnd:
+        qi = int(qi_raw)
+        bp = ball.b_oct[qi][allowed[qi], :]
+        ev_p, vp = np.linalg.eigh(bp.conj().T @ bp)
+        kb = ev_p > 0.5
+        d = int(np.sum(kb))
+        if d == 0:
+            continue
+        ub = vp[:, kb]
+        ek, uk = np.linalg.eigh(ub.conj().T @ np.diag(ball.kin_oct[qi]) @ ub)
+        b_by_d[d][0].append(qi)
+        b_by_d[d][1].append(ball.b_oct[qi] @ (ub @ uk))
+        b_by_d[d][2].append(ek)
+        b_by_d[d][3].append(float(ball.sq_mult[qi]))
+
+    blocks: list[_Block] = []
+    off_v = 0
+    idx_int = ball.idx_int
+    for d in (4, 2, 1):
+        qp: list[IntArray] = []
+        bp_l: list[ComplexArray] = []
+        kp_l: list[FloatArray] = []
+        wp_l: list[FloatArray] = []
+        if d == 4 and len(idx_int) > 0:
+            qp.append(idx_int)
+            bp_l.append(ball.b_oct[idx_int])
+            kp_l.append(ball.kin_oct[idx_int])
+            wp_l.append(ball.sq_mult[idx_int])
+        if b_by_d[d][0]:
+            qp.append(np.asarray(b_by_d[d][0], dtype=np.int64))
+            bp_l.append(np.stack(b_by_d[d][1]))
+            kp_l.append(np.stack(b_by_d[d][2]))
+            wp_l.append(np.asarray(b_by_d[d][3], dtype=np.float64))
+        if not qp:
+            continue
+        qs_d = np.concatenate(qp)
+        bs_d = np.concatenate(bp_l)
+        ks_d = np.concatenate(kp_l)
+        ws_d = np.concatenate(wp_l)
+        n_d = len(qs_d)
+        blocks.append((d, off_v, off_v + n_d * d, n_d, qs_d, bs_d, bs_d.conj(), ks_d, ws_d, 1.0 / ws_d))
+        off_v += n_d * d
+    dim = off_v
+
+    grp_info: list[
+        tuple[tuple[int, ...], tuple[int, int, int], tuple[int, ...], FloatArray, IntArray, tuple[IntArray, ...]]
+    ] = []
+    for (gpx, gpy, gpz), cs in ctx.groups:
+        ep = (sx * gpx, sy * gpy, sz * gpz)
+        axes_shape = tuple(n_dct + 1 if e == 1 else n_dct - 1 for e in ep)
+        sl = tuple(slice(None) if e == 1 else slice(1, n_dct) for e in ep)
+        off = np.array([0 if e == 1 else 1 for e in ep], dtype=np.int64)
+        valid = np.ones(no, dtype=bool)
+        for a in range(3):
+            if ep[a] == -1:
+                valid &= o3[:, a] > 0
+        v_idx = np.flatnonzero(valid)
+        g_idx = tuple((o3[v_idx] - off[None, :]).T)
+        grp_info.append((cs, ep, axes_shape, ball.kf[sl], v_idx, g_idx))
+
+    chi_all = np.zeros((no, 16), dtype=np.complex128)
+    vchi_all = np.zeros((no, 16), dtype=np.complex128)
+
+    def _mv(vec: ComplexArray) -> ComplexArray:
+        chi_all.fill(0.0)
+        for d, s0, s1, n_d, qs_d, bs_d, _, _, _, inv_w in blocks:
+            a_d = vec[s0:s1].reshape(n_d, d)
+            chi_all[qs_d] = np.einsum("qcb,qb->qc", bs_d, a_d) * inv_w[:, None]
+        vchi_all.fill(0.0)
+        for cs, ep, axes_shape, kf_sl, v_idx, g_idx in grp_info:
+            g_arr = np.zeros((2,) + axes_shape, dtype=np.complex128)
+            for j, c in enumerate(cs):
+                g_arr[j][g_idx] = chi_all[v_idx, c]
+            for ax in range(3):
+                g_arr = (
+                    sfft.dct(g_arr, type=1, axis=ax + 1, workers=1)
+                    if ep[ax] == 1
+                    else sfft.dst(g_arr, type=1, axis=ax + 1, workers=1)
+                )
+            g_arr = cast(ComplexArray, g_arr) * kf_sl[None, :, :, :]
+            for ax in range(3):
+                g_arr = (
+                    sfft.idct(g_arr, type=1, axis=ax + 1, workers=1)
+                    if ep[ax] == 1
+                    else sfft.idst(g_arr, type=1, axis=ax + 1, workers=1)
+                )
+            for j, c in enumerate(cs):
+                vchi_all[v_idx, c] = g_arr[j][g_idx]
+        if way == "S":
+            vchi_all[:] = vchi_all @ ctx.x16_m.T
+        out = np.empty(dim, dtype=np.complex128)
+        for d, s0, s1, n_d, qs_d, _, bsc_d, ks_d, w_d, _ in blocks:
+            a_d = vec[s0:s1].reshape(n_d, d)
+            out[s0:s1] = (ks_d * a_d + np.einsum("qcb,qc->qb", bsc_d, vchi_all[qs_d]) * w_d[:, None]).reshape(-1)
+        return out
+
+    return blocks, dim, _mv
+
+
+def _start_vector(ball: _Ball, blocks: list[_Block], dim: int, rng: np.random.Generator) -> ComplexArray:
+    """Lanczos start: hydrogen's 1s in momentum space, 1/(1 + q^2 a_B^2)^2, with a little noise."""
+    v0 = np.zeros(dim, dtype=np.complex128)
+    for d, s0, s1, n_d, qs_d, _, _, _, _, _ in blocks:
+        q2_d = np.sum(ball.q_oct[qs_d] ** 2, axis=1)
+        wt = 1.0 / (1.0 + q2_d * ball.a_b * ball.a_b) ** 2
+        v0[s0:s1] = np.repeat(wt, d) * (1.0 + 0.1j * rng.normal(size=n_d * d))
+    return v0
+
+
+def solve_walk_1s(
+    alpha: float,
+    m: float,
+    L: int,
+    n_max: int,
+    way: str = "V",
+    tol: float = 1e-7,
+    kernel: str = "sph",
+) -> float:
+    """E_1s of the 16-component walk alone: one mirror sector, one root, the free walk's resolvent as preconditioner.
+
+    Two structures, each giving the same number as the full solve (`solve_walk_fine_structure(...).e_1s`, kept as the
+    check; `tests/quantum/test_spin.py` compares them):
+
+    1. The sector. H = T + B^+ K B commutes with the three mirrors M_a: q_a -> -q_a (see `_sector`), and their product
+       is inversion, M_x M_y M_z = P, with eigenvalue s_x s_y s_z = (-1)^l. The 1s (l = 0) has four copies, one for
+       each positive-energy band (two spin states in each of the two chiralities), and they fall one each into the four
+       sectors with s_x s_y s_z = +1: (+,+,+), (-,+,-), (+,-,-), (-,-,+). So (+,+,+) holds exactly one 1s, and it is
+       that sector's lowest root: one sector of eight, and of the full solve's two sectors (1s, 2s; 2p pair) only the
+       first, with one root in place of two.
+
+    2. The resolvent. The bound state solves the walk's momentum-space Schroedinger equation, Fock's form of hydrogen,
+
+           (T(q) + E_b) a(q) = -(B^+ K B a)(q),     T(q) = omega(q) - m,     E = -E_b < 0,
+
+       with omega(q) the band's quasi-energy (-arg of an eigenvalue of U(q, m)); so a = (T + E_b)^{-1} (-V a), and the
+       free resolvent (T + E_b)^{-1}, diagonal in the band basis and positive (T >= 0), damps every q where T >> |V|.
+       Used as LOBPCG's preconditioner with E_b = alpha^2 tan m / 2 (the Rydberg of the mass tan m), the iteration has
+       only the Coulomb part left to resolve: about a dozen products with H against some sixty for Lanczos on the
+       same sector, which must span the whole kinetic width T up to q_c^2 / (2 tan m). If LOBPCG's residual stays
+       above `tol`, Lanczos on the sector finishes the job.
+    """
+    if way not in ("V", "S"):
+        raise ValueError(f"way must be 'V' or 'S', got {way!r}")
+    if kernel not in ("sph", "per"):
+        raise ValueError(f"kernel must be 'sph' or 'per', got {kernel!r}")
+    ball = _ball(alpha, m, L, n_max, kernel)
+    blocks, dim, mv = _sector(ball, 1, 1, 1, way)
+    v0 = _start_vector(ball, blocks, dim, np.random.default_rng(7))
+    kin = np.concatenate([blk[7].reshape(-1) for blk in blocks])
+    e_b = 0.5 * alpha * alpha * math.tan(m)
+    if float(np.min(kin)) <= -e_b:
+        raise ValueError("the free resolvent (T + E_b)^-1 is not positive on this ball")
+    resolvent = 1.0 / (kin + e_b)
+
+    def _mm(x: ComplexArray) -> ComplexArray:
+        x2 = np.asarray(x).reshape(dim, -1)
+        return np.column_stack([mv(x2[:, j]) for j in range(x2.shape[1])])
+
+    op = LinearOperator((dim, dim), matvec=mv, matmat=_mm, dtype=np.complex128)  # type: ignore[call-arg]
+    pre = LinearOperator(  # type: ignore[call-arg]
+        (dim, dim),
+        matvec=lambda v: np.asarray(v).reshape(-1) * resolvent,
+        matmat=lambda x: np.asarray(x) * resolvent[:, None],
+        dtype=np.complex128,
+    )
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", UserWarning)
+        lam, vec = lobpcg(op, v0.reshape(-1, 1), M=pre, largest=False, tol=tol, maxiter=100)  # type: ignore[arg-type]
+    x = np.asarray(vec, dtype=np.complex128)[:, 0]
+    e_1s = float(np.asarray(lam)[0])
+    if float(np.linalg.norm(mv(x) - e_1s * x)) <= tol * float(np.linalg.norm(x)):
+        return e_1s
+    op1 = LinearOperator((dim, dim), matvec=mv, dtype=np.complex128)  # type: ignore[call-arg]
+    ev = eigsh(op1, k=1, which="SA", tol=1e-5, v0=x)[0]  # type: ignore[arg-type]
+    return float(np.asarray(ev)[0])
+
+
+def solve_walk_fine_structure(
+    alpha: float,
+    m: float,
+    L: int,
+    n_max: int = 18,
+    way: str = "V",
+    all_sectors: bool = False,
+    tol: float = 1e-5,
+    kernel: str = "sph",
+) -> FineStructurePoint:
+    """Solve bound s_1/2, 2p_1/2, 2p_3/2 levels of the 16-component walk in momentum-ball octants.
+
+    The full solve: the even sector (+,+,+) for 1s and 2s, the odd sector (+,+,-) for the 2p pair and their <J^2>
+    (and, with all_sectors, the six other sectors as a check). For the 1s alone `solve_walk_1s` is the same sector
+    with only its lowest root, preconditioned (16.6 s to 0.9 s at n_max = 19, run 2593); a test compares the two.
+    """
+    if way not in ("V", "S"):
+        raise ValueError(f"way must be 'V' or 'S', got {way!r}")
+    if kernel not in ("sph", "per"):
+        raise ValueError(f"kernel must be 'sph' or 'per', got {kernel!r}")
+
+    t0 = time.perf_counter()
+    ball = _ball(alpha, m, L, n_max, kernel)
+    ctx = ball.ctx
+    mass_tan = math.tan(m)
+    a_b = ball.a_b
+    q_cut = ball.q_cut
     rng = np.random.default_rng(7)
 
     def _run_sector(sx: int, sy: int, sz: int, k_eigs: int, compute_j2: bool = False) -> tuple[FloatArray, list[float]]:
-        ex, ey, ez = sx * ctx.px, sy * ctx.py, sz * ctx.pz
-        allowed = np.ones((no, 16), dtype=bool)
-        allowed[o3[:, 0] == 0] &= (ex[None, :] == 1)
-        allowed[o3[:, 1] == 0] &= (ey[None, :] == 1)
-        allowed[o3[:, 2] == 0] &= (ez[None, :] == 1)
-
-        b_by_d: dict[int, tuple[list[int], list[ComplexArray], list[FloatArray], list[float]]] = {
-            1: ([], [], [], []),
-            2: ([], [], [], []),
-            4: ([], [], [], []),
-        }
-        for qi_raw in idx_bnd:
-            qi = int(qi_raw)
-            bp = b_oct[qi][allowed[qi], :]
-            ev_p, vp = np.linalg.eigh(bp.conj().T @ bp)
-            kb = ev_p > 0.5
-            d = int(np.sum(kb))
-            if d == 0:
-                continue
-            ub = vp[:, kb]
-            ek, uk = np.linalg.eigh(ub.conj().T @ np.diag(kin_oct[qi]) @ ub)
-            b_by_d[d][0].append(qi)
-            b_by_d[d][1].append(b_oct[qi] @ (ub @ uk))
-            b_by_d[d][2].append(ek)
-            b_by_d[d][3].append(float(sq_mult[qi]))
-
-        blocks: list[
-            tuple[int, int, int, int, IntArray, ComplexArray, ComplexArray, FloatArray, FloatArray, FloatArray]
-        ] = []
-        off_v = 0
-        for d in (4, 2, 1):
-            qp: list[IntArray] = []
-            bp_l: list[ComplexArray] = []
-            kp_l: list[FloatArray] = []
-            wp_l: list[FloatArray] = []
-            if d == 4 and len(idx_int) > 0:
-                qp.append(idx_int)
-                bp_l.append(b_oct[idx_int])
-                kp_l.append(kin_oct[idx_int])
-                wp_l.append(sq_mult[idx_int])
-            if b_by_d[d][0]:
-                qp.append(np.asarray(b_by_d[d][0], dtype=np.int64))
-                bp_l.append(np.stack(b_by_d[d][1]))
-                kp_l.append(np.stack(b_by_d[d][2]))
-                wp_l.append(np.asarray(b_by_d[d][3], dtype=np.float64))
-            if not qp:
-                continue
-            qs_d = np.concatenate(qp)
-            bs_d = np.concatenate(bp_l)
-            ks_d = np.concatenate(kp_l)
-            ws_d = np.concatenate(wp_l)
-            n_d = len(qs_d)
-            blocks.append((d, off_v, off_v + n_d * d, n_d, qs_d, bs_d, bs_d.conj(), ks_d, ws_d, 1.0 / ws_d))
-            off_v += n_d * d
-        dim = off_v
-
-        grp_info: list[
-            tuple[tuple[int, ...], tuple[int, int, int], tuple[int, ...], FloatArray, IntArray, tuple[IntArray, ...]]
-        ] = []
-        for (gpx, gpy, gpz), cs in ctx.groups:
-            ep = (sx * gpx, sy * gpy, sz * gpz)
-            axes_shape = tuple(n_dct + 1 if e == 1 else n_dct - 1 for e in ep)
-            sl = tuple(slice(None) if e == 1 else slice(1, n_dct) for e in ep)
-            off = np.array([0 if e == 1 else 1 for e in ep], dtype=np.int64)
-            valid = np.ones(no, dtype=bool)
-            for a in range(3):
-                if ep[a] == -1:
-                    valid &= o3[:, a] > 0
-            v_idx = np.flatnonzero(valid)
-            g_idx = tuple((o3[v_idx] - off[None, :]).T)
-            grp_info.append((cs, ep, axes_shape, kf[sl], v_idx, g_idx))
-
-        chi_all = np.zeros((no, 16), dtype=np.complex128)
-        vchi_all = np.zeros((no, 16), dtype=np.complex128)
-
-        def _mv(vec: ComplexArray) -> ComplexArray:
-            chi_all.fill(0.0)
-            for d, s0, s1, n_d, qs_d, bs_d, _, _, _, inv_w in blocks:
-                a_d = vec[s0:s1].reshape(n_d, d)
-                chi_all[qs_d] = np.einsum("qcb,qb->qc", bs_d, a_d) * inv_w[:, None]
-            vchi_all.fill(0.0)
-            for cs, ep, axes_shape, kf_sl, v_idx, g_idx in grp_info:
-                g_arr = np.zeros((2,) + axes_shape, dtype=np.complex128)
-                for j, c in enumerate(cs):
-                    g_arr[j][g_idx] = chi_all[v_idx, c]
-                for ax in range(3):
-                    g_arr = (
-                        sfft.dct(g_arr, type=1, axis=ax + 1, workers=1)
-                        if ep[ax] == 1
-                        else sfft.dst(g_arr, type=1, axis=ax + 1, workers=1)
-                    )
-                g_arr = cast(ComplexArray, g_arr) * kf_sl[None, :, :, :]
-                for ax in range(3):
-                    g_arr = (
-                        sfft.idct(g_arr, type=1, axis=ax + 1, workers=1)
-                        if ep[ax] == 1
-                        else sfft.idst(g_arr, type=1, axis=ax + 1, workers=1)
-                    )
-                for j, c in enumerate(cs):
-                    vchi_all[v_idx, c] = g_arr[j][g_idx]
-            if way == "S":
-                vchi_all[:] = vchi_all @ ctx.x16_m.T
-            out = np.empty(dim, dtype=np.complex128)
-            for d, s0, s1, n_d, qs_d, _, bsc_d, ks_d, w_d, _ in blocks:
-                a_d = vec[s0:s1].reshape(n_d, d)
-                out[s0:s1] = (ks_d * a_d + np.einsum("qcb,qc->qb", bsc_d, vchi_all[qs_d]) * w_d[:, None]).reshape(-1)
-            return out
-
-        v0 = np.zeros(dim, dtype=np.complex128)
-        for d, s0, s1, n_d, qs_d, _, _, _, _, _ in blocks:
-            q2_d = np.sum(q_oct[qs_d] ** 2, axis=1)
-            wt = 1.0 / (1.0 + q2_d * a_b * a_b) ** 2
-            v0[s0:s1] = np.repeat(wt, d) * (1.0 + 0.1j * rng.normal(size=n_d * d))
-
-        op = LinearOperator((dim, dim), matvec=_mv, dtype=np.complex128)  # type: ignore[call-arg]
+        blocks, dim, mv = _sector(ball, sx, sy, sz, way)
+        v0 = _start_vector(ball, blocks, dim, rng)
+        op = LinearOperator((dim, dim), matvec=mv, dtype=np.complex128)  # type: ignore[call-arg]
         ev, evec = eigsh(op, k=k_eigs, which="SA", tol=tol, v0=v0)  # type: ignore[arg-type]
         order = np.argsort(ev)
         ev = np.asarray(ev[order], dtype=np.float64)
         evec = np.asarray(evec[:, order], dtype=np.complex128)
         j2_vals = (
-            _j2_for_odd_modes(ctx, blocks, o3, q_oct, sx, sy, sz, evec, n_max, L, q_cut)
+            _j2_for_odd_modes(ctx, blocks, ball.o3, ball.q_oct, sx, sy, sz, evec, n_max, L, q_cut)
             if compute_j2
             else []
         )

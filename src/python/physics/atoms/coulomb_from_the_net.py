@@ -111,11 +111,15 @@ BOX_1S = 14.0   # Bohr radii: the 1s outside R = 7 a_B weighs e^-14 (1 + 14 + 98
 
 
 def spin_walk_1s(alpha: float, m: float, n_max: int, box: float = BOX_1S) -> float:
-    """delta_1s = E_1s/E1c - 1 on the two-chirality walk, a box of `box` Bohr radii, a momentum ball of n_max shells"""
+    """delta_1s = E_1s/E1c - 1 on the two-chirality walk, a box of `box` Bohr radii, a momentum ball of n_max shells.
+
+    Solved in the 1s's own mirror sector (+,+,+), its lowest root only, preconditioned by the free walk's resolvent
+    (quantum.spin.solve_walk_1s, run 2593); the full two-sector solve (solve_walk_fine_structure) gives the same E_1s
+    and tests/quantum/test_spin.py compares them."""
     from physics.quantum import spin
     L = spin._choose_box(alpha, m, box)
-    p = spin.solve_walk_fine_structure(alpha, m, L, n_max=n_max, way="V")
-    return p.e_1s / (-math.tan(m) * alpha * alpha / 2) - 1.0
+    e_1s = spin.solve_walk_1s(alpha, m, L, n_max=n_max, way="V")
+    return e_1s / (-math.tan(m) * alpha * alpha / 2) - 1.0
 
 
 def cutoff_limit(alpha: float, m: float, n_maxs: tuple[int, int] = (19, 22)) -> float:

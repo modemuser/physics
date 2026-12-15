@@ -14,8 +14,11 @@ are N_k per outside tick, N_k/p_k = psi^2 (d_k - d_(k+1))/(N... ) summed: the pr
 
 Against WAL-140 (run 1249, the old map): there a wave was an amplitude on a two-angle walk, the clock entered as a turn
 angle, and the band edge turned it back (all light returned). Here the wave is counts carried by ticks: a share that
-has no tick waits; nothing turns. The current package's walk (gravity.walk_turn_back_clock) still turns a massive
-walker back at N = N0 m/(pi - m): the two levels disagree (open).
+has no tick waits; nothing turns. One picture at the stop (run 2710): the freeze; nothing is evaluated beyond the
+stop anywhere in the package (tests/spacetime/test_freeze.py). The walk's turn-back (gravity.walk_turn_back_clock,
+N = N0 m/(pi - m)) is restated as what happens OUTSIDE the stop: the walk's bounded band turns a massive walker back
+before the stop; light (m -> 0) is not turned back and freezes. The wave reading of that band edge (run 2706's
+fraction of a link) was withdrawn and has left the package.
 """
 from __future__ import annotations
 

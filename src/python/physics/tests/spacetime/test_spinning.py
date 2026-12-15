@@ -25,7 +25,7 @@ from __future__ import annotations
 import math
 import sys
 
-from physics import config
+from physics import alphabet, config
 from physics.data import codata
 from physics.spacetime import spinning
 from physics.data import gpb, gwtc
@@ -41,7 +41,7 @@ def test_clock_stops_at_kerrs_horizon() -> None:
     for a in (0.0, 0.3, 0.69, 0.99):
         rp = 1 + math.sqrt(1 - a * a)
         assert abs(spinning.clock_stop(1.0, a) - rp) < 1e-12
-        for th in (0.3, 1.0, math.pi / 2):
+        for th in (0.3, 1.0, alphabet.turn() / 4):
             assert spinning.clock_sq(1.0, a, rp, th) == 0 or abs(spinning.clock_sq(1.0, a, rp, th)) < 1e-12
             assert spinning.clock_sq(1.0, a, rp * 1.01, th) > 0
 
@@ -104,7 +104,7 @@ def test_spinning_dark_sphere_is_stable() -> None:
 def test_ergoregion_outside_the_stop() -> None:
     """g_tt = 0 at r_E = M + sqrt(M^2 - a^2 cos^2 theta) >= r_+, equal at the poles."""
     a = 0.69
-    assert spinning.ergo_radius(1.0, a, math.pi / 2) == 2.0
+    assert spinning.ergo_radius(1.0, a, alphabet.turn() / 4) == 2.0
     assert abs(spinning.ergo_radius(1.0, a, 0.0) - spinning.clock_stop(1.0, a)) < 1e-12
 
 
@@ -115,13 +115,6 @@ def test_infall_own_time_is_finite_on_the_clock_and_ruler() -> None:
     eta = m.acos(-1 / 3)
     gr = m.sqrt(6 ** 3 / 8) * (eta + m.sin(eta))
     assert abs(spinning.infall_proper_time(1.0, 6.0, 2.0) / gr - 1) < 1e-8
-
-
-def test_walk_turns_a_wave_back_outside_the_stop() -> None:
-    """A question (run 2706): on the walk the band edge turns a wave back where N = |E|/(turn/2), a fraction of a link
-    outside the stop (Schwarzschild's l=2 mode: about half a link)."""
-    l0 = spinning.walk_turn_back_links(spinning.kerr_ringdown(0.0).real, 0.0)
-    assert 0 < l0 < 1
 
 
 def main() -> int:

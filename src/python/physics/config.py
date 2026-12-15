@@ -1096,9 +1096,10 @@ def _make_defaults() -> dict[str, Setting]:
         Setting(
             name="echo_surface",
             value="none",
-            meaning="Is there a reflecting last place outside the dark sphere's clock stop? 'none': modes continue through "
-                    "the stop (CRY-NEW-424), no echoes; 'one link': a last place echo_surface_links links (a link the "
-                    "Planck length) outside the stop sends a share R back (run 2705)",
+            meaning="Is there a reflecting last place outside the dark sphere's clock stop? 'none': a wave freezes at "
+                    "the stop, neither passing nor coming back (spacetime.freeze, runs 2706, 2710), no echoes; 'one link': "
+                    "a last place echo_surface_links links (a link the Planck length) outside the stop sends a share R "
+                    "back (run 2705)",
             kind="interpretation",
             used_by=("spacetime.echoes.echo_amplitudes", "spacetime.echoes.echo_delay_seconds"),
         ),
@@ -1122,20 +1123,11 @@ def _make_defaults() -> dict[str, Setting]:
         Setting(
             name="echo_reflectivity",
             value="thermal",
-            meaning="the surface's amplitude reflectivity: 'thermal', R = exp(-TURN omega/(2 kappa)), the square root of "
-                    "the weight between a mode's two possibilities (CRY-NEW-424); or 'full', R = 1 (run 2705)",
+            meaning="the put-in surface's amplitude reflectivity: 'thermal', R = exp(-TURN omega/(2 kappa)), the square "
+                    "root of the outside reader's weight between the pitches -omega and +omega (horizons.reader_weight, "
+                    "read outside only, run 2710; Oshita, Wang, Afshordi 2020); or 'full', R = 1 (run 2705)",
             kind="interpretation",
             used_by=("spacetime.echoes.echo_amplitudes",),
-        ),
-        Setting(
-            name="spin_drag_source",
-            value="link current",
-            meaning="what a walker's spin sources in the flow (run 2707): 'link current', the rest excess carried by the "
-                    "walk's own link current (the boosted rest field's velocity read as the number current; drags spin "
-                    "2 per unit J, as g_EM); or 'symmetric', the mean of the energy flux and the translations' momentum "
-                    "density, (m j_N + pi)/2 (Belinfante's form; 2r/(1+r), r = m/tan m)",
-            kind="put in",
-            used_by=("spacetime.kerr_newman.g_grav",),
         ),
     ]
     for e in entries:
@@ -1246,7 +1238,7 @@ def _prices() -> dict[str, NumberClass]:
         "hydrogen_scale": NumberClass("switch"),
         **{n: NumberClass("switch") for n in ("body_reads_own_field", "moving_source_reading", "lens_plane", "link_order", "world_meeting", "modem_placement", "net_potential", "coulomb_attraction", "jaynes_1s_target", "place_order",
                                                "observer_directions_continuous", "walk_turn_in_clock",
-                                               "turn_inside_each_possibility", "tick_element", "one_i", "echo_surface", "echo_reflectivity", "spinning_exterior", "spin_drag_source",
+                                               "turn_inside_each_possibility", "tick_element", "one_i", "echo_surface", "echo_reflectivity", "spinning_exterior",
                                                "reading_direction_is_hopf_image")},
     }
 

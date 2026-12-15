@@ -5,6 +5,7 @@
     N^2 = 1 - 2M/R                  (isotropic Schwarzschild: ds^2 = -N^2 dt^2 + psi^4 (d rho^2 + rho^2 dOmega^2))  [L CRY-188]
     speed of light N/psi^2,  light bending 4M/b [L CRY-086],  perihelion 6 pi M/p [L CRY-144],  Newton M/rho^2 [L CRY-083]
     circles at R = 3M (light) and 6M (stable bodies) [L CRY-789, CRY-823]
+Nothing passes the clock's stop (run 2710): rho < M/2 (u > 1, R < 2M) is refused, never continued; at the stop N = 0.
 Exact (Fractions) for the clock, ruler, areal radius.  The bending and the perihelion are NUMERIC CHECKS by quadrature
 and by integrating the orbit equation; they are not proofs.
 """
@@ -24,9 +25,24 @@ from physics.spacetime import net
 BORROWED_LAWS: tuple[str, ...] = ("law_geodesic_metric",)
 
 
+def beyond_the_stop(what: str) -> ValueError:
+    """The one refusal: nothing passes the clock's stop (run 2710, spacetime.freeze)."""
+    return ValueError(f"{what} is beyond the clock's stop: nothing passes it, nothing is evaluated there")
+
+
 def u_of(M: Fraction, rho: Fraction) -> Fraction:
-    """u = M / (2 rho)."""
-    return Fraction(M) / (2 * Fraction(rho))
+    """u = M / (2 rho), at most 1 (the clock's stop); beyond it refused."""
+    u = Fraction(M) / (2 * Fraction(rho))
+    if u > 1 or rho <= 0:
+        raise beyond_the_stop(f"rho = {rho} (u = {u})")
+    return u
+
+
+def _outside(M: Fraction, R: Fraction) -> Fraction:
+    """an areal radius R >= 2M, the stop or outside it; beyond it refused"""
+    if Fraction(R) < 2 * Fraction(M):
+        raise beyond_the_stop(f"R = {R}")
+    return Fraction(R)
 
 
 def clock(M: Fraction, rho: Fraction) -> Fraction:
@@ -51,7 +67,7 @@ def light_speed(M: Fraction, rho: Fraction) -> Fraction:
 
 def schwarzschild_clock_squared(M: Fraction, R: Fraction) -> Fraction:
     """1 - 2M/R, to be compared with N^2 at R = rho psi^2."""
-    return 1 - 2 * Fraction(M) / Fraction(R)
+    return 1 - 2 * Fraction(M) / _outside(M, R)
 
 
 def shares(M: Fraction, rho: Fraction) -> tuple[Fraction, Fraction]:
@@ -62,6 +78,7 @@ def shares(M: Fraction, rho: Fraction) -> tuple[Fraction, Fraction]:
 def static_acceleration(M: Fraction, rho: Fraction) -> Fraction:
     """dN/d rho = 2 M / (rho^2 (1 + u)^2 (2 + ...)) in closed form: N = (2rho - M)/(2rho + M), dN/drho = 4 M /(2 rho + M)^2.
     Tends to M/rho^2 at large rho (Newton's limit) [L CRY-083]."""
+    u_of(M, rho)
     return 4 * Fraction(M) / (2 * Fraction(rho) + Fraction(M)) ** 2
 
 
@@ -72,6 +89,7 @@ def circular_light_radius(M: Fraction) -> Fraction:
 
 def circular_angular_momentum_sq(M: Fraction, R: Fraction) -> Fraction:
     """L^2 = M R^2/(R - 3M) of a body on a circle of areal radius R."""
+    _outside(M, R)
     return Fraction(M) * Fraction(R) ** 2 / (Fraction(R) - 3 * Fraction(M))
 
 
@@ -126,7 +144,12 @@ def walk_fall_speed_sq(m: float, n0: float, n: float) -> float:
 
 def walk_turn_back_clock(m: float, n0: float = 1.0) -> float:
     """Clock rate N_turn = N_0 m / (pi - m) where the falling walk body reaches the band edge and turns back; the band
-    edge is the half turn pi."""
+    edge is the half turn pi. What happens OUTSIDE the stop (run 2710): N_turn > 0 for m > 0, so on the walk a body of
+    mass angle m is turned back by the walk's bounded band (a phase of at most a half turn a tick) where its local phase
+    per tick reaches the edge, before the stop; light (m -> 0) is not turned back (N_turn -> 0) and freezes at the stop
+    (spacetime.freeze). Nothing passes the stop either way; that a massive walker comes back before it while a count
+    carried by ticks freezes is the walk's band edge, a Planck-scale statement (for any known particle m is tiny and
+    N_turn ~ m/pi), not a property of the stop."""
     return n0 * m / (alphabet.half_turn() - m)
 
 

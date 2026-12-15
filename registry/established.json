@@ -3018,15 +3018,19 @@
   ],
   "statement": "Frame dragging per unit angular momentum is the same for intrinsic spin and for orbital motion (gravitational spin ratio 1, against g = 2 for electromagnetism).",
   "test": "Does the flow sourced by the walk drag a spin and an orbit equally per unit J?",
-  "state": "part",
+  "state": "filled",
   "records": [
-   "CRY-1975"
+   "CRY-1975",
+   "CRY-NEW-447",
+   "CRY-NEW-503"
   ],
   "runs": [
-   2186
+   2186,
+   2707,
+   2710
   ],
   "cost": "a day",
-  "note": "Run 2186: with the walk's link current as source, spin drags twice (ratio 2.00): the electromagnetic g, not gravity's. With the symmetric mean of energy flux and momentum density the ratio is 2r/(1+r), r = m/tan m (0.985, 0.956, 0.874 at m = 0.3, 0.5, 0.8), exactly 1 only if weighted by tan m; the symmetric source and that weight are put in."
+  "note": "Reached (run 2710): the step's own rotation generator, found from W(q, m) to first order in q, is L + G with G closing into so(3) and <G_z> = <S_z> = 1/2 on the walker at rest, so the conserved angular momentum is J = L + S, S once; the gravitomagnetic source, the momentum density whose first moment is that conserved J (Belinfante's form, as Kobzarev and Okun 1962 require), drags spin 1 per unit S at every mass angle. Run 2186's link current (ratio 2) is electromagnetism's source (g = 2), not gravity's; its symmetric mixture with the energy flux (2r/(1+r)) is not used. Assumption written on it: the far field's angular momentum is the conserved one (a free walker's far field cannot change); first order in q (wide packet)."
  },
  {
   "id": "H-127",

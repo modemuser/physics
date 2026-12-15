@@ -133,13 +133,12 @@ def test_the_clocks_stop_is_the_crowds_heat_death() -> None:
 
 
 def test_hawking_from_the_crowds_temperature() -> None:
-    """Target: T_H = kappa/TURN = 1/(8 pi M) (Hawking 1975) from the crowd's count. Reached (run 2606) through the crowd
-    of a horizon mode: along outgoing light the crowd's ln(alpha/omega) runs at kappa, continued through the clock's stop
-    (alpha < 0 inside: the count continued through the stop as a step of the calculation, never a place a body
-    reaches) the mode's two possibilities weigh exp(-TURN E/kappa), and the crowd takes that as its omega/alpha, so
-    1/T = TURN E/kappa for every E. One step stays counted (WAL-049 reworded): the count passes the stop unmarked
-    (Unruh's state, regular at the horizon). The static shares alone give T -> 0 at the stop (CRY-858): a fact, not
-    this route."""
+    """Target: T_H = kappa/TURN = 1/(8 pi M) (Hawking 1975) from the crowd's count. Reached (runs 2606, 2710) from the
+    outside alone: an infaller's ticks left to the stop run out as e^(-kappa t) in the outside's ticks (kappa = dN/dl
+    at the stop); a count steady in its own ticks, read in the outside's, weighs its pitches -E and +E by
+    exp(-TURN E/kappa), and the crowd takes that as its omega/alpha, so 1/T = TURN E/kappa for every E. Nothing is
+    continued through the stop (spacetime.freeze). The static shares alone give T -> 0 at the stop (CRY-858): a fact,
+    not this route."""
     from physics.spacetime import evaporation
     for M in MASSES:
         T_H = horizons.hawking_temperature(M)

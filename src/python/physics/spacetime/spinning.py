@@ -16,7 +16,7 @@ for a > M it never stops. Light's time is the Kerr tortoise r_*, dr_*/dr = (r^2 
 at the stop: a wave stepped on the clock freezes there, never crossing and never returning (spacetime.freeze;
 no ticks left at the stop). So at the stop every mode is ingoing and nothing comes out,
 e^{-i (w - m Omega_H)(t + r_*)}: Leaver's boundary condition, read as the frozen wave, not as a mode continued inside.
-(CRY-NEW-424's continuation to alpha < 0 "inside" is a textbook step that contradicts the model; not used here.)
+Nothing is evaluated beyond the stop (run 2710): clock_sq, tortoise and infall_proper_time refuse r < r_+ (R < 2M).
 Leaver's continued fractions (Leaver 1985) give the modes, all decaying: the ergoregion (g_tt > 0 between r_+ and
 r_E = M + sqrt(M^2 - a^2 cos^2 theta)) does not make the sphere unstable, since nothing amplified comes back out of
 the stop (Friedman 1978's instability needs a surface that returns the wave).
@@ -29,7 +29,7 @@ import math
 import mpmath
 import sympy as sp
 
-from physics import config
+from physics import alphabet, config
 from physics.spacetime import echoes, two_bodies
 from physics.data import gpb, gwtc
 
@@ -40,6 +40,13 @@ _DEPTH = 400       # number: the continued fractions' depth (a numerics setting)
 def _kerr() -> None:
     if config.get("spinning_exterior") != "kerr":
         raise NotImplementedError("no spinning exterior but Kerr's is coded")
+
+
+def _outside(M, a, r) -> None:
+    """r >= r_+ when the clock stops; beyond the stop refused (run 2710)"""
+    from physics.spacetime import gravity
+    if a <= M and r < M + math.sqrt(M * M - a * a):
+        raise gravity.beyond_the_stop(f"r = {r}")
 
 
 # ---------------------------------------------------------------- from the package: the far field
@@ -54,7 +61,8 @@ def ring_far_field_coefficient() -> sp.Expr:
     V = Om * sp.Matrix([-xp[1], xp[0], 0])
     d2 = ((X - e * xp).T * (X - e * xp))[0]                       # e counts powers of b/r
     inv = sp.series(1 / sp.sqrt(d2), e, 0, 2).removeO().subs(e, 1)  # 1/r + x.x'/r^3
-    h = [sp.integrate(sp.expand(-k * m / (2 * sp.pi) * V[i] * inv), (ph, 0, 2 * sp.pi)) for i in range(2)]
+    T = alphabet.turn_exact()
+    h = [sp.integrate(sp.expand(-k * m / T * V[i] * inv), (ph, 0, T)) for i in range(2)]
     g_tphi = sp.simplify(h[0] * (-y) + h[1] * x)                  # h_0i d x^i/d phi
     J = m * b**2 * Om
     r = sp.sqrt(x**2 + y**2 + z**2)
@@ -75,8 +83,9 @@ def gpb_frame_dragging(G: float, c: float) -> float:
 # ---------------------------------------------------------------- the put-in exterior: clock, stop, ergoregion
 
 def clock_sq(M: float, a: float, r: float, th: float) -> float:
-    """N^2 of the observer turning with the frame (Kerr, put in)."""
+    """N^2 of the observer turning with the frame (Kerr, put in); refused beyond the stop."""
     _kerr()
+    _outside(M, a, r)
     D, S = r * r - 2 * M * r + a * a, r * r + (a * math.cos(th)) ** 2
     return D * S / ((r * r + a * a) ** 2 - a * a * D * math.sin(th) ** 2)
 
@@ -94,7 +103,8 @@ def ergo_radius(M: float, a: float, th: float) -> float:
 
 
 def tortoise(M, a, r):
-    """r_* = r + (2M r_+/(r_+ - r_-)) ln((r - r_+)/2M) - (2M r_-/(r_+ - r_-)) ln((r - r_-)/2M)."""
+    """r_* = r + (2M r_+/(r_+ - r_-)) ln((r - r_+)/2M) - (2M r_-/(r_+ - r_-)) ln((r - r_-)/2M); refused beyond the stop."""
+    _outside(float(M), float(a), float(r))
     with mpmath.workdps(echoes._DPS):
         M, a, r = (mpmath.mpf(v) for v in (M, a, r))
         q = mpmath.sqrt(M * M - a * a)
@@ -124,14 +134,6 @@ def horizon_rate(M: float, a: float) -> float:
     """Omega_H = a/(r_+^2 + a^2): the stop's turn."""
     rp = clock_stop(M, a)
     return a / (rp * rp + a * a)
-
-
-def walk_turn_back_links(Mw: float, a: float, m: int = 2) -> float:
-    """The walk's band edge read for a wave (gravity.walk_turn_back_clock at m = 0, a wave of phase E a tick): the
-    local phase E/N reaches the half turn where N = |E|/(turn/2); with N = kappa l near the stop and E = (w - m Omega_H)
-    t_link, the wave turns back at l/l_link = |M w - m M Omega_H| / ((turn/2) M kappa)."""
-    from physics import alphabet
-    return abs(Mw - m * horizon_rate(1.0, a)) / (alphabet.half_turn() * surface_gravity(1.0, a))
 
 
 # ---------------------------------------------------------------- Leaver's continued fractions (units 2M = 1)
@@ -190,7 +192,7 @@ def kerr_ringdown(a: float, l: int = 2, m: int = 2, n: int = 0) -> complex:
         for j in range(1, steps + 1):                    # follow the mode from a = 0 up
             aj = aL * j / steps
             w, A = mpmath.findroot(lambda w_, A_: (_radial(w_, A_, aj, m, s, n), _angular(w_, A_, aj, m, s)), (w, A))
-        return complex(w.real / 2, w.imag / 2)
+        return complex(w) / 2
 
 
 # ---------------------------------------------------------------- echoes with spin (needs a surface put in)
@@ -217,8 +219,11 @@ def echo_delay_seconds(event: str, planck_length: float, c: float, links: float 
 
 def infall_proper_time(M: float, R0: float, R1: float) -> float:
     """A body dropped from rest at areal radius R0: its own time to R1 on the package's clock and ruler (isotropic
-    Schwarzschild, gravity.clock and ruler), tau = int psi^2 drho / sqrt(E^2/N^2 - 1), E = N(rho0)."""
+    Schwarzschild, gravity.clock and ruler), tau = int psi^2 drho / sqrt(E^2/N^2 - 1), E = N(rho0). At R1 = 2M the
+    limit of the own time, finite and never attained (run 2706); beyond the stop refused."""
     from physics.spacetime import gravity
+    if R1 < 2 * M:
+        raise gravity.beyond_the_stop(f"R = {R1}")
     rho = lambda R: (R - M + math.sqrt(R * R - 2 * M * R)) / 2
     with mpmath.workdps(_DPS):
         Mm = mpmath.mpf(M)

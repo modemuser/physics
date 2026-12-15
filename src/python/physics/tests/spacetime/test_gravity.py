@@ -282,17 +282,20 @@ def test_owed_entropic_base_layer_violates_equivalence() -> None:
 
 def test_the_horizon_is_where_the_inversion_meets_itself() -> None:
     """Run 2530. The two poles of the projection: the inversion rho -> M^2/(4 rho) sends the smallest isotropic radius
-    to the largest, keeps the areal radius R = rho psi^2 and turns the clock N to -N (old map CRY-1284, in Lean). It
+    to the largest, keeps the areal radius R = rho psi^2 and turns the clock N to -N (old map CRY-1284, in Lean): in the
+    projection's own u = M/(2 rho) it is u -> 1/u (modem.projection), a mirror of the projection, not a place beyond
+    the stop (gravity refuses rho < M/2, run 2710). It
     meets itself at rho = M/2, the horizon: R = 2M is the least areal radius, A = 16 pi M^2, and the surface holds
     S = A/4 = 4 pi M^2 (CRY-NEW-274). For N holons of the proton's mass with the machine's alpha_G = 2^-127 (put in,
     run 2530): S = 4 pi N^2 2^-127, one nat at N = 2^63.5/sqrt(4 pi)."""
     import math
     from physics.modem import projection as P
     for M in (Fraction(1), Fraction(3), Fraction(5, 2)):
-        for rho in (M / 10, M / 3, M, 4 * M, 50 * M):
+        for rho in (M, 4 * M, 50 * M):
+            u = gravity.u_of(M, rho)
             inv = M * M / (4 * rho)
-            assert gravity.areal_radius(M, inv) == gravity.areal_radius(M, rho)
-            assert gravity.clock(M, inv) == -gravity.clock(M, rho)
+            assert inv * P.ruler(1 / u) == gravity.areal_radius(M, rho)
+            assert P.clock(1 / u) == -gravity.clock(M, rho)
             assert gravity.areal_radius(M, rho) >= gravity.areal_radius(M, M / 2) == 2 * M
         assert gravity.clock(M, M / 2) == 0
         assert gravity.horizon_entropy_over_pi(M) == (2 * M) ** 2          # S/pi = R^2 = A/(4 pi)

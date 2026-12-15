@@ -19,7 +19,7 @@ Facts of the package:
     light's time in the package's clock and ruler is the tortoise coordinate              test_light_time_is_tortoise
     the delay tends to 4M ln(M/eps_R), eps_R = l^2/(8M)                                   test_delay_small_surface
     by default the package has no surface: a wave freezes at the stop (run 2706)      test_default_no_surface
-    the thermal reflectivity is the crowd's weight's square root                          test_thermal_reflectivity
+    a put-in surface's thermal reflectivity: the outside reader's weight's square root    test_thermal_reflectivity
 """
 from __future__ import annotations
 
@@ -95,8 +95,9 @@ def test_default_no_surface() -> None:
 
 
 def test_thermal_reflectivity() -> None:
-    """R(omega) = exp(-TURN omega/(2 kappa)) = exp(-omega/(2 T_H)): the square root of the weight exp(-TURN E/kappa)
-    between a mode's two possibilities; at Schwarzschild's l=2 mode about one per cent."""
+    """For a surface put in: R(omega) = exp(-TURN omega/(2 kappa)) = exp(-omega/(2 T_H)), the square root of the outside
+    reader's weight exp(-TURN E/kappa) between the pitches -E and +E (outside only, run 2710; Oshita, Wang, Afshordi
+    2020); at Schwarzschild's l=2 mode about one per cent."""
     R = echoes.thermal_reflectivity(M=1.0, omega=echoes.ringdown(2).real)
     assert 1e-3 < R < 2e-2
 

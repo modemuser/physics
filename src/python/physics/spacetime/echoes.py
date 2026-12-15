@@ -12,12 +12,13 @@ A wave on the dark sphere's outside feels the Regge-Wheeler potential in light's
 (Iyer and Will 1987), and the barrier lets through |T|^2 = 1/(1 + exp(TURN (V0 - w^2)/sqrt(-2 V0''))).
 
 What the package says of a surface: nothing reflects. A wave stepped on the clock freezes at the stop, never crossing
-and never returning (spacetime.freeze, run 2706: no ticks are left there). FLAGGED: the earlier reason given
-here, CRY-NEW-424's continuation of modes through the stop to alpha < 0 "inside", is a textbook step that contradicts
-the model; thermal_reflectivity below still rests on it. By default (config echo_surface = 'none') there is no surface outside the stop and
-no echo. A last place put in echo_surface_links links out (a link the Planck length) with amplitude reflectivity
-'thermal', R = exp(-TURN w/(2 kappa)) = exp(-w/(2 T_H)), the square root of the weight between a mode's two
-possibilities, or 'full', R = 1 (config echo_reflectivity), gives echoes
+and never returning (spacetime.freeze, run 2706: no ticks are left there), and nothing is evaluated beyond the stop
+(run 2710: tortoise and light_time refuse inside, light's time to the stop is infinite). By default (config
+echo_surface = 'none') there is no surface outside the stop and no echo. A last place put in echo_surface_links links
+out (a link the Planck length) with amplitude reflectivity 'thermal', R = exp(-TURN w/(2 kappa)) = exp(-w/(2 T_H)),
+the square root of the outside reader's weight between the pitches -w and +w at the stop's rate kappa
+(horizons.reader_weight; the Boltzmann reflectivity proposed for such surfaces by Oshita, Wang and Afshordi, JCAP 04
+(2020) 016), or 'full', R = 1 (config echo_reflectivity), gives echoes
     A_k = |T|^2 R (R |R_b|)^(k-1)      against the ringdown, |R_b|^2 = 1 - |T|^2.
 The spinning dark sphere is spacetime.spinning (run 2706, Kerr's outside put in); kerr_ringdown reads it.
 """
@@ -48,16 +49,24 @@ def areal(M: Fraction, rho: Fraction) -> Fraction:
 
 
 def tortoise(M, R):
-    """r_*(R) = R + 2M ln(R/2M - 1)."""
+    """r_*(R) = R + 2M ln(R/2M - 1); -infinity at the stop (light's time to it diverges), refused beyond it."""
     with mpmath.workdps(_DPS):
         M, R = _mp(M), _mp(R)
-        return R + 2 * M * mpmath.log(R / (2 * M) - 1)
+        if R < 2 * M:
+            raise gravity.beyond_the_stop(f"R = {R}")
+        return R + 2 * M * mpmath.log(R / (2 * M) - 1) if R > 2 * M else -mpmath.inf
 
 
 def light_time(M: Fraction, rho1: Fraction, rho2: Fraction):
-    """int_{rho1}^{rho2} psi^2/N drho: light's time in the package's clock and ruler (quadrature, a numeric check)."""
+    """int_{rho1}^{rho2} psi^2/N drho: light's time in the package's clock and ruler (quadrature, a numeric check);
+    infinite to the stop, refused beyond it."""
     with mpmath.workdps(_DPS):
         m = _mp(M)
+        lo = min(_mp(rho1), _mp(rho2))
+        if lo < m / 2:
+            raise gravity.beyond_the_stop(f"rho = {lo}")
+        if lo == m / 2:
+            return mpmath.inf
         f = lambda r: (1 + m / (2 * r)) ** 2 * (2 * r + m) / (2 * r - m)
         return mpmath.quad(f, [_mp(rho1), _mp(rho2)])
 
@@ -111,21 +120,22 @@ def ringdown(l: int = 2, n: int = 0) -> complex:
               - V6 / V2 * (5 + 4 * a ** 2) / 288) / (-2 * V2)  # number: Iyer and Will 1987, the WKB coefficients
         w2 = V0 + s * Lam - alphabet.i() * a * s * (1 + Om)
         w = mpmath.sqrt(w2)
-        return complex(w.real, -abs(w.imag))
+        return complex(w.real) - alphabet.i() * abs(complex(w).imag)
 
 
 def barrier_transmission(M: float, omega: float, l: int = 2) -> float:
     """|T|^2 = 1/(1 + exp(TURN (V0 - w^2)/sqrt(-2 V0''))), first order WKB at the potential's top."""
     V0, _, V2, *_ = _potential_derivatives(l)
     x = float((V0 - (M * omega) ** 2) / mpmath.sqrt(-2 * V2))
-    return 1 / (1 + mpmath.e ** (horizons.turn() * x))
+    return 1 / (1 + mpmath.exp(horizons.turn() * x))
 
 
 def thermal_reflectivity(M: float, omega: float) -> float:
-    """R = exp(-TURN w/(2 kappa)), kappa = dictionary.surface_gravity(M) = 1/(4M): the square root of the weight
-    exp(-TURN E/kappa) between a mode's two possibilities (CRY-NEW-424)."""
+    """R = sqrt(horizons.reader_weight(w, kappa)) = exp(-TURN w/(2 kappa)), kappa = dictionary.surface_gravity(M) =
+    1/(4M): the square root of the outside reader's weight between the pitches -w and +w (read outside only, run
+    2710), for a surface put in; the package itself has none."""
     kappa = float(dictionary.surface_gravity(Fraction(M)))
-    return float(mpmath.e ** (-horizons.turn() * omega / (2 * kappa)))
+    return horizons.reader_weight(omega, kappa) ** Fraction(1, 2)
 
 
 def reflectivity(M: float, omega: float) -> float:

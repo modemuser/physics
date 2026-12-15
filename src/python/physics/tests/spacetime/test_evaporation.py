@@ -4,18 +4,18 @@ No textbook law says how a horizon's count gives its temperature, so these tests
 and the old map's statements, each checked against the CURRENT package. The objects: the crowd's 1/T = ln(alpha/omega)
 (modem.dictionary), the clock N = alpha/omega and the ruler psi^2 at the clock's stop rho = M/2 (spacetime.gravity),
 the area and the reader's weight (spacetime.horizons), the one turn (alphabet.turn), and the module under test,
-spacetime.evaporation. A mode is counted in the crowd's own ratio alpha/omega; its two possibilities in the observer's
-grid are outside and inside the stop; inside is the count continued through the stop as a step of the calculation,
-never a place a body reaches. The dark sphere (the limit in which the clock N = alpha/omega stops, at areal radius 2M)
-and its radiation are two sets of possibilities, the total pure. "Black hole" is said only where a target is cited.
+spacetime.evaporation. Nothing passes the clock's stop (run 2710; spacetime.freeze): a mode is read outside only, by
+the outside's ticks against the ticks an infaller has left to the stop. The dark sphere (the limit in which the clock
+N = alpha/omega stops, at areal radius 2M) and its radiation are two sets of possibilities, the total pure. "Black
+hole" is said only where a target is cited.
 
 The chapter:
     1. Hawking 1975: T_H = kappa/(2 pi) = 1/(8 pi M) from the crowd's count
          test_hawking_the_crowds_inverse_temperature_runs_at_kappa_along_outgoing_light
-         test_hawking_inside_the_stop_the_crowds_ratio_turns_negative
+         test_hawking_the_infallers_ticks_run_out_at_kappa
          test_hawking_temperature_from_the_crowds_count                       (target)
-         test_hawking_the_finite_count_picks_the_way_round_the_stop
-         test_hawking_the_crowds_weight_is_the_readers_weight
+         test_hawking_the_weight_needs_no_way_round_the_stop
+         test_hawking_the_weight_is_the_outside_readers_at_the_freeze_rate
     2. Hawking 1975, Page 1976: evaporation
          test_stefan_boltzmann_from_the_crowds_whole_counts
          test_hawking_luminosity                                               (target)
@@ -82,28 +82,31 @@ def test_hawking_the_crowds_inverse_temperature_runs_at_kappa_along_outgoing_lig
         assert abs(slope / float(1 / gravity.light_speed(M, rho)) - 1) < 1e-8
 
 
-def test_hawking_inside_the_stop_the_crowds_ratio_turns_negative() -> None:
-    """Inside the stop (rho < M/2) the package's shares have alpha < 0 < omega, so the crowd's ratio alpha/omega is
-    negative: its 1/T is ln|alpha/omega| with a half turn, either way round the stop (the phase of -1). Inside the stop
-    is the count continued through the stop, a step of the calculation, never a place a body reaches."""
+def test_hawking_the_infallers_ticks_run_out_at_kappa() -> None:
+    """Outside only (run 2710, the freeze of run 2706 in closed form): kappa is the clock's slope in the ruler's length
+    at the stop, dN/dl = N'/psi^2 = 1/(4M) exactly, so near the stop N = kappa l. Along ingoing light the ticks an
+    infaller has left to the stop are l (int N dt = int psi^2 drho), and d ln l/dt = -N/l -> -kappa: the infaller's
+    count runs out as e^(-kappa t) in the outside's ticks, which diverge while its own converge."""
     for M in MASSES:
-        rho = horizons.clock_stop(M) * Fraction(9, 10)
-        alpha, omega = gravity.shares(M, rho)
-        assert alpha < 0 < omega and ev.crowd_ratio(M, rho) < 0
-        for way in (1, -1):
-            z = ev.crowd_log(float(ev.crowd_ratio(M, rho)), way)
-            assert abs(z.real - math.log(abs(float(alpha / omega)))) < 1e-12
-            assert abs(z.imag - way * alphabet.half_turn()) < 1e-12
+        stop = horizons.clock_stop(M)
+        assert ev.kappa_of(M) == dictionary.surface_gravity(M) == Fraction(1, 4) / M
+        rates = [ev.freeze_rate(M, stop + M * Fraction(1, 10 ** k)) for k in (2, 4, 6, 8)]
+        assert all(abs(r / float(ev.kappa_of(M)) - 1) < 3 * 10 ** -k for r, k in zip(rates, (2, 4, 6, 8))), rates
+        for k in (6, 8):
+            r1, r2 = stop + M * Fraction(1, 10 ** k), stop + M * Fraction(2, 10 ** k)
+            dln = math.log(ev.ticks_left(M, r1) / ev.ticks_left(M, r2))
+            dt = ev.light_time(M, r2) - ev.light_time(M, r1)       # ingoing light: the outside's ticks from r2 to r1
+            assert abs(-dln / dt / float(ev.kappa_of(M)) - 1) < 1e-4 * 10 ** (6 - k), (M, k)
 
 
 def test_hawking_temperature_from_the_crowds_count() -> None:
     """Target: k_B T_H = hbar kappa/(2 pi c), kappa = 1/(4M): T_H = 1/(8 pi M) (S. W. Hawking, Commun. Math. Phys. 43,
-    199 (1975)). From the crowd: a far steady turn of pitch E, e^(-i E t), is (alpha/omega)^(-i E/kappa) in the crowd's
-    ratio near the stop (test above). Its two possibilities, outside (alpha/omega > 0) and inside (alpha/omega < 0),
-    weigh w = |amplitude inside|^2/|amplitude outside|^2 = e^(-TURN E/kappa); the crowd takes w as its omega/alpha, so
-    1/T = ln(alpha/omega) = TURN E/kappa: T = kappa/TURN for every E, Hawking's T_H, with no reader at the horizon.
-    The one step this uses: the mode is one function of the crowd's ratio through the stop (the count passes the stop
-    unmarked); the way round is forced by the finite count (next test)."""
+    199 (1975)), reached from the outside alone, nothing continued through the stop. A count steady in the infaller's
+    own ticks, e^(i x), read in the outside's ticks t with x = e^(-kappa t) (test above), over t in (-inf, inf), x > 0
+    only: F(nu) = int dt e^(i nu t) e^(i x) = Gamma(-i nu/kappa) (-i)^(i nu/kappa)/kappa; its pitches -E and +E weigh
+    w = |F(-E)|^2/|F(E)|^2 = e^(-TURN E/kappa) (the 2 pi the phase of the shared i). The crowd takes w as its
+    omega/alpha: 1/T = ln(alpha/omega) = TURN E/kappa, T = kappa/TURN for every E. It rests on one statement: the
+    arriving count is steady in its own ticks up to the stop (the freeze: its own ticks converge)."""
     for M in MASSES:
         kappa = float(dictionary.surface_gravity(M))
         T_H = horizons.hawking_temperature(M)
@@ -114,31 +117,27 @@ def test_hawking_temperature_from_the_crowds_count() -> None:
             assert abs(math.log(ev.mode_weight(E, kappa)) + alphabet.turn() * E / kappa) < 1e-12
 
 
-def test_hawking_the_finite_count_picks_the_way_round_the_stop() -> None:
-    """The other way round the stop gives w = e^(+TURN E/kappa): the mode's share w/(1 + w) runs to 1 and the radiated
-    count int E share dE grows without end. The finite count takes e^(-TURN E/kappa); its total is T^2 pi^2/12, the
-    crowd's Fermi integral."""
+def test_hawking_the_weight_needs_no_way_round_the_stop() -> None:
+    """Read outside only, the weight is below one for every E > 0 (no way round the stop to choose): the mode's share
+    w/(1 + w) falls to nought and the radiated count is finite, T^2 pi^2/12, the crowd's Fermi integral."""
     for M in MASSES:
         kappa = float(dictionary.surface_gravity(M))
         T = ev.crowd_hawking_temperature(M)
-        assert ev.finite_way(kappa) == -1
-        assert ev.mode_share(10 * kappa, kappa, 1) > 1 - 1e-12 and ev.mode_share(10 * kappa, kappa, -1) < 1e-12
-        grows = [ev.radiated_energy(kappa, 1, k * kappa) for k in (1, 2, 4)]
-        assert grows[2] > 3 * grows[1] > 9 * grows[0] / 2
-        total = ev.radiated_energy(kappa, -1, 60 * kappa)
+        assert all(ev.mode_weight(k * kappa, kappa) < 1 for k in (0.01, 1, 10))
+        assert ev.mode_share(10 * kappa, kappa) < 1e-12
+        total = ev.radiated_energy(kappa, 60 * kappa)
         assert abs(total / (T * T * alphabet.half_turn() ** 2 / 12) - 1) < 1e-9
 
 
-def test_hawking_the_crowds_weight_is_the_readers_weight() -> None:
-    """The crowd's weight across the stop equals the reader's computed weight (horizons.reader_weight at g = kappa,
-    the damped power integral, old map WAL-042) for every E: two routes, one weight."""
+def test_hawking_the_weight_is_the_outside_readers_at_the_freeze_rate() -> None:
+    """The mode's weight is the outside reader's (horizons.reader_weight, the damped power integral, old map WAL-042)
+    at g = the rate at which the infaller's ticks run out, read near the stop (freeze_rate), to the nearness read."""
     for M in MASSES:
-        kappa = float(dictionary.surface_gravity(M))
+        g = ev.freeze_rate(M, horizons.clock_stop(M) + M * Fraction(1, 10 ** 14))
+        kappa = float(ev.kappa_of(M))
         for E in (kappa / 3, kappa, 4 * kappa):
-            assert abs(ev.mode_weight(E, kappa) / horizons.reader_weight(E, kappa) - 1) < 1e-10
+            assert abs(horizons.reader_weight(E, g) / ev.mode_weight(E, kappa) - 1) < 1e-12
 
-
-# ---------------------------------------------------------------- 2. evaporation
 
 def test_stefan_boltzmann_from_the_crowds_whole_counts() -> None:
     """Target: sigma = 2 pi^5 k_B^4/(15 h^3 c^2) = pi^2 k_B^4/(60 hbar^3 c^2) (Stefan 1879, Boltzmann 1884; CODATA).
@@ -355,10 +354,11 @@ def test_old_map_WAL_050_area_over_four_from_the_weight() -> None:
 
 def test_old_map_WAL_051_the_pull_is_greatest_at_the_stop() -> None:
     """WAL-051 (old Lean, AreaOverFour): the clock's slope per ruler length N'/psi^2 is kappa = 1/(4M) at the stop and
-    nowhere greater; held at rho a reader's share of it is 64 M^2 rho^2/(2 rho + M)^4 <= 1, equal to one at the stop."""
+    nowhere outside it greater; held at rho a reader's share of it is 64 M^2 rho^2/(2 rho + M)^4 <= 1, equal to one at
+    the stop (inside the stop nothing is evaluated, run 2710)."""
     for M in MASSES:
         kappa = dictionary.surface_gravity(M)
-        for k in range(1, 40):
+        for k in range(10, 40):
             rho = horizons.clock_stop(M) * Fraction(k, 10)
             share = ev.crowd_rate_along_light(M, rho) / kappa
             assert share == 64 * M * M * rho * rho / (2 * rho + M) ** 4 and share <= 1

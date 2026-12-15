@@ -1,4 +1,4 @@
-"""Hawking from the crowd, evaporation and the Page curve (run 2606).  Chapter: tests/spacetime/test_evaporation.py.
+"""Hawking from the crowd, evaporation and the Page curve (runs 2606, 2710).  Chapter: tests/spacetime/test_evaporation.py.
 
 Everything is read from the package's objects: the crowd's 1/T = ln(alpha/omega) (modem.dictionary), the clock N =
 alpha/omega, the ruler psi^2 and the light speed N/psi^2 (spacetime.gravity), the clock's stop rho = M/2 and the area
@@ -7,26 +7,29 @@ alpha/omega, the ruler psi^2 and the light speed N/psi^2 (spacetime.gravity), th
     the crowd along light   d ln(alpha/omega)/dt = (N'/N)(N/psi^2) = N'/psi^2 -> kappa = 1/(4M) at the stop:
                             near the stop the crowd's ratio is e^(kappa t) along outgoing light
     far time of light       t(rho) = (M/2)[x + 8 ln(x - 1) - 4 ln x + 1/x], x = 2 rho/M  (int psi^2/N drho)
-    a mode                  a far turn e^(-i E t) is (alpha/omega)^(-i E/kappa) in the crowd's ratio
-    through the stop        inside, alpha < 0: the crowd's 1/T = ln|alpha/omega| + (way) i TURN/2; the two possibilities
-                            of the mode weigh w = e^((way) TURN E/kappa); the finite count takes way = -1
-                            ("inside" is the count continued through the stop as a step of the calculation, never a
-                            place a body reaches: whole counts approach the stop, alpha = 0, and never reach it)
+    kappa                   dN/dl at the stop, l the ruler's length: N = kappa l near it
+    the infaller's ticks    left to the stop along ingoing light: int N dt = l; d ln l/dt = -N/l -> -kappa:
+                            its count runs out as e^(-kappa t) in the outside's ticks (the freeze, run 2706)
+    a mode, outside only    a count steady in the infaller's ticks, e^(i x), x = e^(-kappa t), read in the outside's
+                            ticks over t in (-inf, inf) (x > 0: the stop approached, never passed):
+                            F(nu) = int dt e^(i nu t) e^(i x) = Gamma(-i nu/kappa) (-i)^(i nu/kappa)/kappa
+                            (horizons.reader_weight), w = |F(-E)|^2/|F(E)|^2 = e^(-TURN E/kappa)
     the mode's crowd        w = omega/alpha: 1/T = ln(alpha/omega) = TURN E/kappa, T = kappa/TURN = T_H for every E
     Stefan-Boltzmann        u = g (sphere/TURN^3) int k^3/(e^(k/T) - 1) dk = TURN^2 T^4/60, sigma = u/4 = TURN^2/240
     luminosity              P = sigma A T_H^4 = 1/(7680 TURN M^2) = 1/(15360 pi M^2)
     lifetime                t = 2560 TURN M0^3 = 5120 pi M0^3,  M(t)^3 = M0^3 - 3 C t
     Page                    S_(m,n) = sum_(k=n+1)^(mn) 1/k - (m - 1)/(2n), m <= n
 
-The one step the temperature rests on: the mode is one function of the crowd's ratio through the stop (the count
-passes the stop unmarked, the old map's WAL-049 said in counts); no reader at the horizon is used. The Page curve rests
-on Page's typical pure state of the dark sphere and its radiation. The dark sphere is the model's term: the limit in
-which the clock N = alpha/omega stops, at areal radius 2M (rho = M/2); "black hole" is said only where a published
-target is cited.
+Nothing passes the clock's stop (run 2710): no mode is continued through it (the earlier route of run 2606, a mode
+as one function of the crowd's ratio through the stop to alpha < 0, is removed). The one statement the temperature
+rests on: the arriving count is steady in its own ticks up to the stop (the freeze: those ticks converge, run 2706);
+the 2 pi is the phase of the shared i in the damped power integral, a step of the integral, not a place. The Page
+curve rests on Page's typical pure state of the dark sphere and its radiation. The dark sphere is the model's term:
+the limit in which the clock N = alpha/omega stops, at areal radius 2M (rho = M/2); "black hole" is said only where a
+published target is cited.
 """
 from __future__ import annotations
 
-import cmath
 import math
 import sys
 from fractions import Fraction
@@ -43,7 +46,8 @@ _HALF = Fraction(1, 2)
 # ---------------------------------------------------------------- the crowd along outgoing light
 
 def crowd_ratio(M: Fraction, rho: Fraction) -> Fraction:
-    """alpha/omega at rho from the package's shares: the crowd's Boltzmann ratio, e^(1/T)."""
+    """alpha/omega at rho from the package's shares: the crowd's Boltzmann ratio, e^(1/T); 0 at the stop, refused
+    beyond it (gravity.u_of)."""
     alpha, omega = gravity.shares(M, rho)
     return alpha / omega
 
@@ -55,7 +59,8 @@ def crowd_rate_along_light(M: Fraction, rho: Fraction) -> Fraction:
 
 
 def kappa_of(M: Fraction) -> Fraction:
-    """The crowd's rate along light at the clock's stop: kappa = 1/(4M)."""
+    """The crowd's rate along light at the clock's stop, the clock's slope in the ruler's length there:
+    kappa = N'/psi^2 = dN/dl = 1/(4M)."""
     M = Fraction(M)
     return crowd_rate_along_light(M, horizons.clock_stop(M))
 
@@ -74,51 +79,42 @@ def proper_distance(M: Fraction | float, rho: Fraction | float) -> float:
     l = d + M ln(1 + 2d/M) + M d/(2 rho), the ruler's length from the stop."""
     M, rho = Fraction(M), Fraction(rho)
     d = rho - M / 2
+    if d < 0:
+        raise gravity.beyond_the_stop(f"rho = {rho}")
     return float(d) + float(M) * math.log1p(float(2 * d / M)) + float(M * d / (2 * rho))
 
 
-# ---------------------------------------------------------------- a mode through the stop
+# ---------------------------------------------------------------- the infaller's ticks, read from outside
 
-def crowd_log(x: float, way: int) -> complex:
-    """The crowd's 1/T = ln(alpha/omega) at ratio x; for x < 0 (inside the stop) ln|x| plus way half turns, way = +-1
-    the way round the stop. Inside the stop is the count continued through the stop, a step of the calculation, never a
-    place a body reaches."""
-    if x > 0:
-        return complex(math.log(x), 0.0)
-    return math.log(-x) + way * alphabet.half_turn() * alphabet.i()
+def ticks_left(M: Fraction | float, rho: Fraction | float) -> float:
+    """The ticks an infaller has left to the stop along ingoing light from rho: int N dt = int psi^2 drho = l, the
+    ruler's length to the stop (finite: its own ticks converge, run 2706)."""
+    return proper_distance(M, rho)
 
 
-def mode_amplitude(E: float, kappa: float, x: float, way: int) -> complex:
-    """A far turn of pitch E, e^(-i E t), at the crowd's ratio x = e^(kappa t): exp(-i (E/kappa) ln x)."""
-    return cmath.exp(-alphabet.i() * (E / kappa) * crowd_log(x, way))
+def freeze_rate(M: Fraction | float, rho: Fraction | float) -> float:
+    """-d ln(ticks left)/dt along ingoing light at rho: (dl/drho)(N/psi^2)/l = N/l, the rate at which the infaller's
+    count runs out in the outside's ticks; -> kappa at the stop (N = kappa l)."""
+    M, rho = Fraction(M), Fraction(rho)
+    return float(gravity.clock(M, rho)) / ticks_left(M, rho)
 
 
-def mode_weight(E: float, kappa: float, way: int | None = None) -> float:
-    """w = |amplitude inside|^2/|amplitude outside|^2 at mirror ratios -x and x; the same at every x."""
-    way = finite_way(kappa) if way is None else way
-    x = float(_HALF)
-    return abs(mode_amplitude(E, kappa, -x, way)) ** 2 / abs(mode_amplitude(E, kappa, x, way)) ** 2
+def mode_weight(E: float, kappa: float) -> float:
+    """w of the pitches -E against +E in a count steady in the infaller's ticks, read in the outside's ticks (which
+    run as x = e^(-kappa t), outside only): horizons.reader_weight(E, kappa) = e^(-TURN E/kappa)."""
+    return horizons.reader_weight(E, kappa)
 
 
-def mode_share(E: float, kappa: float, way: int | None = None) -> float:
+def mode_share(E: float, kappa: float) -> float:
     """The mode's share omega = w/(1 + w): of its two possibilities, the one that leaves."""
-    w = mode_weight(E, kappa, way)
+    w = mode_weight(E, kappa)
     return w / (1 + w)
 
 
-def finite_way(kappa: float) -> int:
-    """The way round the stop for which the share falls below a half and so to nought at high E: the radiated count is
-    finite only then."""
-    for way in (1, -1):
-        if mode_share(kappa, kappa, way) < _HALF:
-            return way
-    raise ValueError("no way round the stop keeps the count finite")
-
-
-def radiated_energy(kappa: float, way: int, E_max: float) -> float:
+def radiated_energy(kappa: float, E_max: float) -> float:
     """int_0^E_max E share(E) dE: the energy the mode line carries up to E_max."""
     import mpmath
-    return float(mpmath.quad(lambda E: float(E) * mode_share(float(E), kappa, way), [0, E_max]))
+    return float(mpmath.quad(lambda E: float(E) * mode_share(float(E), kappa), [0, E_max]))
 
 
 def crowd_temperature_of_mode(E: float, M: Fraction) -> float:

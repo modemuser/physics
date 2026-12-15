@@ -1,4 +1,4 @@
-"""One spinning charge, two g's (run 2707). Chapter: tests/spacetime/test_kerr_newman.py.
+"""One spinning charge, two g's (runs 2707, 2710). Chapter: tests/spacetime/test_kerr_newman.py.
 
 From the package (modem.walk_spin, run 2186, CRY-1975): the walk's link current j_N, read at the twelve conditional
 sub-steps, has for a positive-energy spin-1/2 state at rest, wide packet,
@@ -8,16 +8,24 @@ sub-steps, has for a positive-energy spin-1/2 state at rest, wide packet,
 so the electromagnetic g (charge rides the number current) is g_EM = 2 (Dirac). The translations' momentum density
 pi = Re psi^dag q psi has, at q = 0, sum x x pi = L and no spin part: Re[i u^dag d_b (q_a u)]_(q=0) = Re[i delta_ab].
 
-Gravity, the same state (setting 'spin_drag_source'): the boosted rest field (two_bodies, k = 4) needs the rest excess's
-velocity. Read as the walk's own number current ('link current'), the spin/orbit drag ratio is the same 2 as g_EM:
-spin counted twice (EIN-083, CRY-1975). The symmetric source (m j_N + pi)/2 gives
+Gravity, the same state (run 2710: forced, no setting). The far field's angular momentum is a conserved charge: for a
+free walker it cannot change, so the gravitomagnetic source is the momentum density whose first moment is the walk's
+own conserved generator of rotations (Belinfante 1940; Kobzarev and Okun 1962). The package finds that generator from
+the step itself: to first order in q (the wide packet, all the far field reads) the rotation about axis c,
 
-    g_grav = (m 2/tan m) / (m/tan m + 1) = 2r/(1+r),   r = m/tan m = 1 - m^2/3 - ...,   so 1 - m^2/6 + ...
+    (q_a d_b - q_b d_a) W(q, m) + i [G_c, W(q, m)] = 0      (a, b, c cyclic),
 
-exactly 1 only if the energy weight is the inertial mass tan m. Searched in the package for what forces either the
-symmetrisation or that weight: the boosted rest field is a symmetric tensor by construction (h_0i = h_i0) but takes
-the velocity as given; the clock and ruler (gravity) are static; the modem reads frequencies, and the walk's rest
-frequency is m, not tan m. Not found: (c) stays an expected failure.
+has one traceless solution G_c up to the step's internal symmetries (which commute with all three G and are left
+out: the least solution). The three close, [G_x, G_y] = i G_z, Casimir 0, 3/4 and 2, and on the walker's spin-up
+state at rest <G_z> = <S_z> = 1/2 at every m. Neither L alone, nor L + 2S (the link current's moment), nor L + S on all
+sixteen components is kept; L + G is. So J = L + S on the walker, S counted once, and the source is
+pi_B = pi + curl(g)/2, g = psi^dag G psi (Belinfante's form, int x x curl(g)/2 = int g): its first moment is L + S, so
+spin drags once per unit S, orbit once per unit L:
+
+    g_grav = (<G_z> + spin part of pi's moment)/<S_z> = 1 at every m.
+
+The number current (link current) carries the charge: it is electromagnetism's source (g_EM = 2), not gravity's; it
+is not conserved as a moment (L + 2S is not kept by the step).
 
 PUT IN (config 'spinning_exterior' = 'kerr', extended here with the charge): the exterior is Kerr-Newman's,
     Delta = r^2 - 2Mr + a^2 + Q^2,  Sigma = r^2 + a^2 cos^2 theta,  A = Q r/Sigma (dt - a sin^2 theta dphi),
@@ -68,8 +76,12 @@ def kn_g() -> sp.Expr:
 
 
 def clock_sq(M: float, a: float, Q: float, r: float, th: float) -> float:
-    """N^2 of the observer turning with the frame (Kerr-Newman, put in)."""
+    """N^2 of the observer turning with the frame (Kerr-Newman, put in); refused beyond the stop (run 2710)."""
     _kerr()
+    rp = clock_stop(M, a, Q)
+    if rp is not None and r < rp:
+        from physics.spacetime import gravity
+        raise gravity.beyond_the_stop(f"r = {r}")
     D, S = r * r - 2 * M * r + a * a + Q * Q, r * r + (a * math.cos(th)) ** 2
     return D * S / ((r * r + a * a) ** 2 - a * a * D * math.sin(th) ** 2)
 
@@ -86,13 +98,6 @@ def clock_stop(M: float, a: float, Q: float):
 def g_em(m: float) -> float:
     """The walk's electromagnetic g: the link current's Gordon split (the same code as particles.anomalous_moment.dirac_g)."""
     return 2 * W.gordon_ratio(m)
-
-
-def current_orbit_coefficient(m: float) -> float:
-    """v/q of the walk's w band at rest, from cos w = cos m cos q: 1/tan m (finite difference of the package's shell)."""
-    q = _FD
-    w = W._omegas(np.array([q, 0.0, 0.0]), m)[0]
-    return 2 * (w - m) / q**2
 
 
 def momentum_spin_moment(m: float) -> float:
@@ -116,24 +121,97 @@ def momentum_spin_moment(m: float) -> float:
     return (Mba(0, 1) - Mba(1, 0)) / sz
 
 
+_ROT_FD = 1e-5      # finite-difference step for the step's first-order change (numerics)
+_ROT_RCOND = 1e-7   # below this relative singular value a direction is one of the step's internal symmetries (numerics)
+_CYCLIC = ((1, 2), (2, 0), (0, 1))   # the plane (a, b) turned about axis c
+
+
+def _hermitian_basis(n: int) -> list[np.ndarray]:
+    """an orthonormal basis of the n x n Hermitian matrices (Frobenius)"""
+    I = alphabet.i()
+    out = []
+    for j in range(n):
+        for k in range(j, n):
+            e = np.zeros((n, n), complex)
+            e[j, k] = e[k, j] = 1
+            out.append(e if j == k else e / math.sqrt(2))
+            if j != k:
+                f = np.zeros((n, n), complex)
+                f[j, k], f[k, j] = I, -I
+                out.append(f / math.sqrt(2))
+    return out
+
+
+def _first_order(m: float):
+    """W(0, m) and dW/dq_a at q = 0 (central differences)."""
+    n = W.SPACE
+    w0 = W.pair_step(np.zeros(n), m)
+    w1 = [(W.pair_step(_ROT_FD * np.eye(n)[a], m) - W.pair_step(-_ROT_FD * np.eye(n)[a], m)) / (2 * _ROT_FD)
+          for a in range(n)]
+    return w0, w1
+
+
+def _rotation_equations(m: float, axis: int, G: np.ndarray, homogeneous: bool) -> np.ndarray:
+    """[G, W0] and, per q_a, i [G, dW/dq_a] + (the orbit's change of W about `axis`): zero when L + G keeps the step."""
+    I = alphabet.i()
+    w0, w1 = _first_order(m)
+    a_, b_ = _CYCLIC[axis]
+    c = lambda X: G @ X - X @ G
+    rows = [c(w0).ravel()]
+    for k in range(W.SPACE):
+        orbit = 0 if homogeneous else ((w1[b_] if k == a_ else 0) - (w1[a_] if k == b_ else 0))
+        rows.append((I * c(w1[k]) + orbit).ravel())
+    return np.concatenate(rows)
+
+
+_GENERATORS: dict = {}
+
+
+def rotation_generators(m: float) -> tuple[np.ndarray, ...]:
+    """(G_x, G_y, G_z): the least traceless Hermitian G_c with which L + G keeps the step to first order in q."""
+    if m not in _GENERATORS:
+        basis = _hermitian_basis(4 * W.LINKS)
+        out = []
+        for axis in range(W.SPACE):
+            A = np.array([_rotation_equations(m, axis, B, True) for B in basis]).T
+            b = -_rotation_equations(m, axis, np.zeros_like(basis[0]), False)
+            x = np.linalg.lstsq(np.vstack([A.real, A.imag]), np.concatenate([b.real, b.imag]), rcond=_ROT_RCOND)[0]
+            out.append(sum(c * B for c, B in zip(x, basis)))
+        _GENERATORS[m] = tuple(out)
+    return _GENERATORS[m]
+
+
+def rotation_residual(m: float, K: np.ndarray, axis: int = 2) -> float:
+    """How far L + K misses keeping the step about `axis` at first order, relative to the orbit's own change."""
+    miss = _rotation_equations(m, axis, K, False)
+    orbit = _rotation_equations(m, axis, np.zeros_like(K), False)
+    return float(np.linalg.norm(miss) / np.linalg.norm(orbit))
+
+
+def rotation_casimir(m: float) -> np.ndarray:
+    """The eigenvalues of G_x^2 + G_y^2 + G_z^2: j(j + 1)."""
+    return np.linalg.eigvalsh(sum(g @ g for g in rotation_generators(m)))
+
+
+def rest_spin(m: float, K: np.ndarray | None = None) -> float:
+    """<K> on the walker's spin-up state at rest; K the walk's spin S_z when not given."""
+    ref = W.spin_up_at_rest(m)
+    u = ref / np.linalg.norm(ref)
+    K = W.spin_generators()[2] if K is None else K
+    return float(np.real(u.conj() @ K @ u))
+
+
+def source_spin_moment(m: float) -> float:
+    """The spin part of the gravitomagnetic source's first moment per unit S: pi's own (none) plus Belinfante's
+    curl(g)/2 term, whose moment is <G_z> (int x x curl(g)/2 = int g)."""
+    return (momentum_spin_moment(m) + rest_spin(m, rotation_generators(m)[2])) / rest_spin(m)
+
+
 def g_grav(m: float) -> float:
-    """The spin/orbit drag ratio of the same state, per unit J, with the source of 'spin_drag_source'."""
-    spin_j = g_em(m) / math.tan(m)                  # 2/tan m per unit S
-    orbit_j = current_orbit_coefficient(m)          # 1/tan m per unit L
-    how = config.get("spin_drag_source")
-    if how == "link current":
-        return spin_j / orbit_j
-    if how == "symmetric":
-        return (m * spin_j + momentum_spin_moment(m)) / (m * orbit_j + 1)
-    raise ValueError(f"spin_drag_source: {how!r}")
-
-
-def drag_reason() -> str:
-    m = 0.3  # number: a mass angle for the reason
-    r = m / math.tan(m)
-    return (f"with the package's source ({config.get('spin_drag_source')}) spin drags {g_grav(m):.4f} per unit J at "
-            f"m = {m} (g_EM's 2); the symmetric source gives 2r/(1+r) = {2 * r / (1 + r):.4f}, 1 only with the energy "
-            f"weight tan m: nothing in the package forces the symmetrisation or that weight")
+    """The spin/orbit drag ratio of the same state, per unit J: the source's spin moment per unit S over its orbit
+    moment per unit L (pi = Re psi^dag q psi: L, by construction of the translations)."""
+    orbit_per_L = 1
+    return source_spin_moment(m) / orbit_per_L
 
 
 # ---------------------------------------------------------------- the electron

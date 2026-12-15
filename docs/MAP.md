@@ -1680,7 +1680,7 @@ Worked cases in all: 193 of 2267 results.
 - *Ahead:* The Lie algebra of the rank-12 construction and its charge and spin assignment against ours (blank 24); Hayashi, Kawano, Tatar and Watari (arXiv:0901.4941) has not been read; the record of the F-theory relative is still marked open and is to be closed with the literature check of 7 Dec.
 - Records: `CRY-1628`, `CRY-643`, `CRY-636`, `CRY-633`, `CRY-645`, `CRY-1989`, `CRY-1990`, `CRY-1995`, `CRY-2077`, `CRY-2079`, `CRY-2028`, `CRY-2031`, `CRY-2030`, `CRY-1887`, `CRY-1893`, `CRY-1868`, `CRY-1921`, `CRY-1999`, `CRY-2074`, `CRY-1863`, `CRY-NEW-5`, `CRY-NEW-149`, `CRY-NEW-186`, `CRY-NEW-174`, `CRY-NEW-160`, `CRY-NEW-161`, `CRY-NEW-45`.
 
-Not yet under a headline: 28 named laws: Fresnel's drag `CRY-072`; Feynman's sum over paths: the action form and the limit `CRY-095`; Sorkin's three-slit test `CRY-161`; superposition and the double slit `CRY-169`; the atomic nucleus `CRY-158`; the laws of thermodynamics `CRY-110`; Maxwell's demon `CRY-116`; the second law in time `CRY-175`; Friedmann `CRY-079`; cosmological redshift `CRY-081`; the Big Bang `CRY-131`; heat death `CRY-132`; the microwave background `CRY-133`; dark energy `CRY-134`; Hubble's law `CRY-136`; the cosmological principle `CRY-137`; CP violation and the matter excess `CRY-138`; structure formation `CRY-139`; the Chandrasekhar limit `CRY-140`; inflation `CRY-141`; the arrow of time `CRY-142`; Z2 gauge: loop signs are the complete invariant `CRY-068`; the strong coupling constant (alpha_s) `CRY-345`; the electron-to-proton mass ratio (m_e / m_p) `CRY-346`; the strong CP angle (theta_QCD) `CRY-355`; the cosmological constant in Planck units (Lambda l_Pl^2) `CRY-356`; the baryon-to-photon and dark-matter ratios (eta_B, Omega_DM / Omega_b) `CRY-357`; the fine-structure constant `CRY-152`; 13 established results: `H-153`, `H-154`, `H-155`, `H-156`, `H-157`, `H-158`, `H-159`, `H-160`, `H-161`, `H-162`, `H-163`, `H-164`, `H-165`.
+Not yet under a headline: 28 named laws: Fresnel's drag `CRY-072`; Feynman's sum over paths: the action form and the limit `CRY-095`; Sorkin's three-slit test `CRY-161`; superposition and the double slit `CRY-169`; the atomic nucleus `CRY-158`; the laws of thermodynamics `CRY-110`; Maxwell's demon `CRY-116`; the second law in time `CRY-175`; Friedmann `CRY-079`; cosmological redshift `CRY-081`; the Big Bang `CRY-131`; heat death `CRY-132`; the microwave background `CRY-133`; dark energy `CRY-134`; Hubble's law `CRY-136`; the cosmological principle `CRY-137`; CP violation and the matter excess `CRY-138`; structure formation `CRY-139`; the Chandrasekhar limit `CRY-140`; inflation `CRY-141`; the arrow of time `CRY-142`; Z2 gauge: loop signs are the complete invariant `CRY-068`; the strong coupling constant (alpha_s) `CRY-345`; the electron-to-proton mass ratio (m_e / m_p) `CRY-346`; the strong CP angle (theta_QCD) `CRY-355`; the cosmological constant in Planck units (Lambda l_Pl^2) `CRY-356`; the baryon-to-photon and dark-matter ratios (eta_B, Omega_DM / Omega_b) `CRY-357`; the fine-structure constant `CRY-152`; 15 established results: `H-153`, `H-154`, `H-155`, `H-156`, `H-157`, `H-158`, `H-159`, `H-160`, `H-161`, `H-162`, `H-163`, `H-164`, `H-165`, `H-166`, `H-167`.
 
 
 ## The names
@@ -1847,7 +1847,7 @@ The big names the climb aims at, each on the one record that states the law on t
 
 ## Established results
 
-165 established results: 41 filled, 4 escaped, 44 in part, 12 different, 3 evaded, 5 not evaded, 19 not decided, 1 broken, 36 hollow.
+167 established results: 41 filled, 4 escaped, 44 in part, 12 different, 3 evaded, 5 not evaded, 19 not decided, 1 broken, 38 hollow.
 
 An established result is a published or measured result about objects the framework also has (a measured value, a published theorem or derivation, or a published objection), listed before it is tested (`registry/established.json`; the full text is `notes/HOLLOW-DIAMONDS.md`; drawn on the map as a diamond). Observations are targets, not put-ins. The list of everything green, named laws and established results, is `ESTABLISHED.md`. States: filled; escaped: a no-go theorem that does not apply, for a stated reason; filled in part or on a condition; different: the framework gives a definite other answer; evaded by incompleteness: a no-go theorem escaped only because something is not yet specified; not evaded: the no-go theorem bites; not decided; broken: the framework cannot reach it as it stands; hollow: listed, not yet tried.
 
@@ -2018,6 +2018,8 @@ An established result is a published or measured result about objects the framew
 | H-163 | Special relativity: the full 3+1 Lorentz group SO+(3,1) | 1 | hollow |  |
 | H-164 | Galilean velocity addition and absolute time (v/c -> 0 limit) | 2 | filled | `CRY-075`, `CRY-733` |
 | H-165 | Thomas precession from non-collinear Lorentz boosts | 2 | hollow |  |
+| H-166 | CPT theorem for local Lorentz-invariant dynamics | 1 | hollow |  |
+| H-167 | Spin-statistics theorem from microcausality and SO+(3,1) | 1 | hollow |  |
 
 ## What is presupposed
 

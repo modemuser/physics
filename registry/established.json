@@ -3963,5 +3963,41 @@
   "records": [],
   "runs": [],
   "note": "Expected failure: depends on 3+1 non-collinear boost composition (H-163)."
+ },
+ {
+  "id": "H-166",
+  "name": "CPT theorem for local Lorentz-invariant dynamics",
+  "kind": "root",
+  "module": "physics.quantum.qft",
+  "test": "src/python/physics/tests/established/test_est_matter.py::test_target_H_166_cpt_theorem",
+  "tier": 1,
+  "source": "G. Lueders, 'Proof of the TCP theorem', Ann. Phys. 2, 1-15 (1957), doi:10.1016/0003-4916(57)90032-5 (Crossref checked).",
+  "statement": "Any local, Lorentz-invariant quantum field theory with Hermitian Hamiltonian is invariant under combined charge conjugation, parity, and time reversal (CPT), forcing equal particle and antiparticle masses and lifetimes.",
+  "cost": "months",
+  "source_status": "checked",
+  "cites": [],
+  "state": "hollow",
+  "records": [],
+  "runs": [],
+  "note": "Expected failure: no local Lorentz-invariant interacting QFT on the walk (rests on SO+(3,1), H-163)."
+ },
+ {
+  "id": "H-167",
+  "name": "Spin-statistics theorem from microcausality and SO+(3,1)",
+  "kind": "root",
+  "module": "physics.quantum.qft",
+  "test": "src/python/physics/tests/established/test_est_matter.py::test_target_H_167_spin_statistics_theorem",
+  "tier": 1,
+  "source": "W. Pauli, 'The Connection Between Spin and Statistics', Phys. Rev. 58, 716-722 (1940), doi:10.1103/PhysRev.58.716 (Crossref checked).",
+  "statement": "Lorentz invariance and microcausality require integer-spin fields to commute and half-integer-spin fields to anticommute at space-like separations.",
+  "cost": "months",
+  "source_status": "checked",
+  "cites": [
+   "pauli1940"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": [],
+  "note": "Expected failure: identical-chronon exchange symmetry is currently assumed in quantum.exchange rather than derived from microcausality and SO+(3,1)."
  }
 ]

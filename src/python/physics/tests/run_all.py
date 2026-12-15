@@ -21,7 +21,7 @@ from typing import Callable, cast
 
 from . import registry, test_alphabet, test_counts, test_numwatch, test_turn, test_targets, test_cube, test_depth, test_hypercube_page, test_si, test_views_sheet, test_rotation_sheet, test_machine_sheet, test_scoreboard, test_numbers, test_markov, test_cheatsheet, test_config, test_labels, test_layers_sheet, test_objects, test_observer, test_paper, test_abstract, test_one_text, test_paper_sheets, test_pipeline, test_sides, test_site_status, test_storeys_below, test_textbook_labels, test_universe, test_unskew, test_introductions, test_procedure
 from .collision import test_collision_labels, test_collision_targets, test_plate_guards
-from .established import test_est_spacetime
+from .established import test_est_matter, test_est_spacetime
 from .atoms import (test_alpha_from_the_hinge, test_atom, test_binding, test_coulomb_from_the_net, test_element_views, test_feynman_kac, test_field, test_hydrogen, test_manybody, test_outliers, test_recoil as test_atoms_recoil,
                     test_valence)
 from .e8 import test_first_numbers, test_icosian, test_series_overview
@@ -39,7 +39,7 @@ from .thermo import test_boltzmann, test_entropy, test_modem_information, test_i
 
 # the run order: the textbook view first (its labels are read by main), then the package's ladder, folder by folder
 MODULES: tuple[tuple[str, ModuleType], ...] = (
-    ("paper", test_paper), ("cheat sheet", test_cheatsheet), ("paper sheets", test_paper_sheets), ("site status", test_site_status), ("established", test_established), ("established/spacetime", test_est_spacetime), ("laws", test_laws), ("edge cases", test_edge_cases), ("views of the basics", test_views_of_the_basics),
+    ("paper", test_paper), ("cheat sheet", test_cheatsheet), ("paper sheets", test_paper_sheets), ("site status", test_site_status), ("established", test_established), ("established/matter", test_est_matter), ("established/spacetime", test_est_spacetime), ("laws", test_laws), ("edge cases", test_edge_cases), ("views of the basics", test_views_of_the_basics),
     ("scoreboard", test_scoreboard),
     ("config", test_config), ("alphabet", test_alphabet), ("counts", test_counts), ("turn", test_turn), ("targets", test_targets), ("abstract", test_abstract), ("one text", test_one_text), ("introductions", test_introductions), ("procedure", test_procedure), ("labels", test_labels), ("textbook labels", test_textbook_labels), ("objects", test_objects),
     ("e8/icosian", test_icosian), ("e8/series overview", test_series_overview), ("e8/first numbers", test_first_numbers), ("storeys below", test_storeys_below), ("layers sheet", test_layers_sheet),

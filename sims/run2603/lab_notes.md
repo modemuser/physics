@@ -23,7 +23,7 @@ existing module edited.
   Koide-balanced, by descent: g_0^2 + g_1^2 + g_2^2 = 4(g_0 g_1 + g_1 g_2 + g_2 g_0) has no nonzero rational solution).
 - `seen.py Koide wheel triangle side projection`: CRY-1729, CRY-674 (the family helix), CRY-657, CRY-1112, the tower
   notes on the wheel. `seen.py Brannen phase family weight axis`: CRY-654, CRY-657, CRY-658, CRY-661, CRY-670, CRY-676.
-- The 2/9 dossier (`~/coils/the-one/notes/two-ninths-dossier.md`), section 3: by Lindemann-Weierstrass no angle phi
+- The 2/9 dossier (the older notes on the angle 2/9), section 3: by Lindemann-Weierstrass no angle phi
   with e^(i phi) algebraic equals 2/9 radian (row 36, CRY-784); 2/9 of a turn (rows 17, 18) is a different number.
 - The package: `modem.projection.koide_sqrt_masses` and `koide_ratio` (Q = 2/3 for every delta, CRY-664),
   `particles.quark_angle.koide_parameters` (A, r, delta of three signed roots; there r = 1 is Q = 2/3, i.e. the

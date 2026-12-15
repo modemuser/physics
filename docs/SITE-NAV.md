@@ -1,0 +1,27 @@
+# Site navigation rules
+
+One structure for the whole site, so menus never shift between pages.
+
+1. **Two levels, never three.** Level 1 is the top bar (`<header class='sitebar'><nav class='sitenav' aria-label='Site'>`), identical on every page. Level 2 is the section line (`<p class='subnav'>`) under the page title: the pages of that section. Nothing else is navigation: no third bar, no page-local `<nav>`, no tabs acting as menus.
+2. **One table is the source.** `SITE_HOME` and `SITE_SECTIONS` in `tools/site_common.py` hold the ordered sections and each section's ordered pages `(key, label, address)`. The top bar and every section line are generated from that table and nothing else.
+3. **Identical section line across a section.** Every page in a section shows the same items in the same order, with only the current page marked (`aria-current='page'`). A page-specific action (PDF of this page, download, print) is not navigation: it goes as a small right-aligned action link (`.page-action`) in the page header, never in the section line.
+4. **One section per page; breadcrumbs on item pages.** Every page belongs to one section. A section page is listed in its section line. An item page (one claim, one established target, a secondary index such as PDFs or book sections) is not listed in any line; it shows a breadcrumb (`<p class='breadcrumb'>`), `Section › [Index ›] This page`, where every part except the last is an internal link and the last is plain text. One click always goes up.
+5. **Reachable from the homepage.** Every non-redirect page is reachable from `index.html`: a section page or section index in at most 2 clicks, an item page in at most 3 clicks. No orphan pages. `tools/check_site_nav.py` crawls from `index.html` and fails on any unreachable or overly deep page.
+6. **Consistent labels.** One short noun per page, identical wherever it appears (bar, section line, breadcrumb, homepage, links in text). Bar labels name sections, not pages.
+7. **External links.** In the top bar and section lines, only GitHub leaves the site. It is visibly external: GitHub mark, label, and `↗`, with class `external` and `rel="noopener"`. Every other bar, line, or breadcrumb link is internal. In body text, links to outside sources (papers, PDG, NIST, IAEA) carry `↗` via one CSS rule on `a[href^="http"]` excluding the site's own hosts.
+8. **Nothing moves.** The top bar and section line keep fixed height and position; clicking never alters which sections the bar shows or which pages a line shows. Browser back always works (no scripts swapping menus or rewriting history).
+9. **Size limits.** At most 7 sections in the top bar (beside Home and GitHub) and at most 9 pages in a section line. Larger sections use an index page (as Claims does).
+
+## Sections
+
+| Bar | Section line |
+|---|---|
+| `⌂ physics` | homepage (no section line) |
+| `Read` | `Note · Letter · Article · Book · Questions` |
+| `Method` | `Method · Code · Feynman diagrams · How it was made` |
+| `See` | `Holodeck · Two stars` |
+| `Sheets` | `Overview · A3 sheets · Big sheet · Hypercube · PDG sheet` |
+| `Status` | `Overview · PDG · NIST · IAEA · Periodic sheet` |
+| `Map` | `Map · Crystal · Old crystal` |
+| `Claims` | index page (claim pages carry `Claims › <ID>`) |
+| `GitHub ↗` | external link to the repository |

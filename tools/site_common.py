@@ -1082,6 +1082,48 @@ def site_css(font_prefix: str = "fonts/") -> str:
 
 SITE_CSS = site_css("fonts/")
 
+# The one table of sections and pages (docs/SITE-NAV.md): bar and section lines are generated from it.
+SITE_HOME = ("home", "physics", "index.html")
+SITE_SECTIONS = (
+    ("read", "Read", "note.html", (
+        ("note", "Note", "note.html"),
+        ("letter", "Letter", "letter.html"),
+        ("article", "Article", "article.html"),
+        ("book", "Book", "book.html"),
+        ("questions", "Questions", "questions.html"),
+    )),
+    ("method", "Method", "method.html", (
+        ("method", "Method", "method.html"),
+        ("code", "Code", "method.html#code"),
+        ("feynman", "Feynman diagrams", "feynman.html"),
+        ("made", "How it was made", "how-it-was-made.html"),
+    )),
+    ("see", "See", "holodeck/index.html", (
+        ("holodeck", "Holodeck", "holodeck/index.html"),
+        ("two-stars", "Two stars", "two_stars.html"),
+    )),
+    ("sheets", "Sheets", "sheets/index.html", (
+        ("sheets-index", "Overview", "sheets/index.html"),
+        ("cheatsheet", "A3 sheets", "sheets/cheatsheet.html"),
+        ("cheatsheet-big", "Big sheet", "sheets/cheatsheet-big.html"),
+        ("hypercube", "Hypercube", "sheets/hypercube.html"),
+        ("pdg-sheet", "PDG sheet", "sheets/pdg.html"),
+    )),
+    ("status", "Status", "status/index.html", (
+        ("status-index", "Overview", "status/index.html"),
+        ("pdg", "PDG", "status/pdg.html"),
+        ("nist", "NIST", "status/nist.html"),
+        ("iaea", "IAEA", "status/iaea.html"),
+        ("nist-sheet", "Periodic sheet", "sheets/nist.html"),
+    )),
+    ("map", "Map", "one-map.html", (
+        ("map", "Map", "one-map.html"),
+        ("crystal", "Crystal", "crystal.html"),
+        ("crystal-old", "Old crystal", "crystal-old.html"),
+    )),
+    ("claims", "Claims", "claims/index.html", ()),
+)
+
 # The menu's items, in order: (key, label, address from the site's root). The check (tools/check_site_nav.py) reads
 # this list; a page that shows another list, or another order, fails it.
 SITE_NAV_ITEMS = (
@@ -1224,6 +1266,45 @@ def site_nav(active: str = "", prefix: str = "") -> str:
         "title='switch between the light and the dark theme'></button>"
     )
     return ("<header class='sitebar'><nav class='sitenav' aria-label='Site'>" + "".join(parts) + "</nav></header>")
+
+
+def section_by_key(key: str):
+    """Return the SITE_SECTIONS row for key, or None."""
+    for sec in SITE_SECTIONS:
+        if sec[0] == key:
+            return sec
+    return None
+
+
+def section_page_for(rel_path: str) -> tuple[str, str] | None:
+    """Return (section_key, page_key) if rel_path is listed in SITE_SECTIONS, else None."""
+    rel = rel_path.replace(os.sep, "/").lstrip("./")
+    for sec_key, _sec_label, _idx_href, pages in SITE_SECTIONS:
+        for page_key, _page_label, href in pages:
+            if "#" in href:
+                continue
+            if rel == href:
+                return sec_key, page_key
+    return None
+
+
+def section_line(section_key: str, current_key: str = "", prefix: str = "") -> str:
+    """Level 2 navigation: identical section line on every page of a section, from SITE_SECTIONS."""
+    sec = section_by_key(section_key)
+    if not sec or not sec[3]:
+        return ""
+    links = []
+    for page_key, label, href in sec[3]:
+        cur = " aria-current='page'" if page_key == current_key else ""
+        links.append(f"<a href='{html.escape(prefix + href)}'{cur}>{html.escape(label)}</a>")
+    return "<p class='subnav'>" + " · ".join(links) + "</p>"
+
+
+def breadcrumb(trail: list[tuple[str, str]], current: str) -> str:
+    """Breadcrumb for item pages: Section › [Index ›] This page, every part except the last a link."""
+    parts = [f"<a href='{html.escape(href)}'>{html.escape(label)}</a>" for label, href in trail]
+    parts.append(f"<span>{html.escape(current)}</span>")
+    return "<p class='breadcrumb' aria-label='Breadcrumb'>" + " &#8250; ".join(parts) + "</p>"
 
 
 def subnav(links: list[tuple[str, str]], current: str = "") -> str:

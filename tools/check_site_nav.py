@@ -385,6 +385,12 @@ def check_page(
             f"{rel}: analytics beacon missing or duplicated in <head> "
             f"(head={head_html.count(ANALYTICS_HEAD)}, total={text.count('static.cloudflareinsights.com/beacon.min.js')})"
         )
+    if "location.hostname === 'physics.misera.org'" not in head_html or re.search(
+        r"<script\b[^>]*\bsrc\s*=\s*['\"]https://static\.cloudflareinsights\.com/beacon\.min\.js['\"]",
+        text,
+        re.I,
+    ):
+        probs.append(f"{rel}: analytics beacon is not guarded to physics.misera.org")
 
     scanner = _RepeatedNavScanner(site_dir, rel, _nav_targets())
     scanner.feed(text)

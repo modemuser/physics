@@ -418,8 +418,16 @@ def check_nav(site_dir: str) -> None:
         ))
         assert check_page(td, "index.html", good_body, cache) == []
         from site_common import ANALYTICS_HEAD
+        assert "location.hostname === 'physics.misera.org'" in ANALYTICS_HEAD, "ANALYTICS_HEAD must guard on physics.misera.org"
+        assert not re.search(
+            r"<script\b[^>]*\bsrc\s*=\s*['\"]https://static\.cloudflareinsights\.com/beacon\.min\.js['\"]",
+            ANALYTICS_HEAD,
+            re.I,
+        ), "ANALYTICS_HEAD must not emit an unguarded <script src=...beacon.min.js>"
         assert any("analytics beacon" in pr for pr in check_page(td, "index.html", good_body.replace(ANALYTICS_HEAD, ""), cache))
         assert any("analytics beacon" in pr for pr in check_page(td, "index.html", good_body.replace(ANALYTICS_HEAD, ANALYTICS_HEAD + ANALYTICS_HEAD), cache))
+        unguarded = "<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"x\"}'></script>"
+        assert any("analytics beacon" in pr for pr in check_page(td, "index.html", good_body.replace(ANALYTICS_HEAD, unguarded), cache))
 
 
 def check_method(site_dir: str) -> None:

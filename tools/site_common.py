@@ -17,12 +17,16 @@ MATHJAX_HEAD = (
     "<script>window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\\\(', '\\\\)']] } };</script>\n"
     "<script id='MathJax-script' async src='https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js'></script>\n"
 )
+ANALYTICS_HOST = "physics.misera.org"
 ANALYTICS_BEACON_TOKEN = "dafdeb4866864bf490d131c04b0de113"
 ANALYTICS_HEAD = (
-    "<!-- Cloudflare Web Analytics --><script type='module' "
-    "src='https://static.cloudflareinsights.com/beacon.min.js' "
-    f"data-cf-beacon='{{\"token\": \"{ANALYTICS_BEACON_TOKEN}\"}}'></script>"
-    "<!-- End Cloudflare Web Analytics -->"
+    "<!-- Cloudflare Web Analytics --><script>"
+    f"if (location.hostname === '{ANALYTICS_HOST}') {{ "
+    "var s = document.createElement('script'); s.defer = true; "
+    "s.src = 'https://static.cloudflareinsights.com/beacon.min.js'; "
+    f"s.setAttribute('data-cf-beacon', '{{\"token\": \"{ANALYTICS_BEACON_TOKEN}\"}}'); "
+    "document.head.appendChild(s); }"
+    "</script><!-- End Cloudflare Web Analytics -->"
 )
 
 SITE_CSS_BODY = """\

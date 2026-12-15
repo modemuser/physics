@@ -218,7 +218,7 @@ def test_the_centre_and_arm_table_is_koides() -> None:
 
 def test_the_phase_is_the_side_share_product_in_radians() -> None:
     """arg c = sigma_e sigma_o = (1 - u^2)/4 at the joined pairs' side |u| (hand_pairing): 2/9 for the leptons
-    (|u| = 1/3). The name keeps 'alpha_omega' because paper/abstract.tex cites it; the product is of the side shares
+    (|u| = 1/3). The product is of the side shares
     (tests/modem/test_two_pairs.py::test_the_leptons_phase_reads_the_sides_of_the_fused_pair);
     entered as spiral(delta/turn), and delta/turn is not a ratio of whole numbers (the turn is transcendental)."""
     assert K.phase("leptons") == Fraction(2, 9)

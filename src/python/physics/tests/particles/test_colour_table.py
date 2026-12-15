@@ -205,9 +205,9 @@ def test_the_half_share_caps_c_over_d_on_the_singlet() -> None:
 # ---- F3: the phase -------------------------------------------------------------------------------------------------
 
 def test_the_phase_rules() -> None:
-    """tick: alpha omega at the sector's |u| (run 2609); shared: times 1/(clocks the joint step advances), 1/2 for the
-    quarks (family and colour), 1 for the leptons; rolling: times (rolling steps of one family loop)/(steps of the cell's
-    own orbit), 5/15 for the quarks, 5/5 for the leptons. Exact:
+    """tick: the side product sigma_e sigma_o at the sector's side |u| (run 2609); shared: times 1/(clocks the joint
+    step advances), 1/2 for the quarks (family and colour), 1 for the leptons; rolling: times (rolling steps of one
+    family loop)/(steps of the cell's own orbit), 5/15 for the quarks, 5/5 for the leptons. Exact:
         down  650/2601, 325/2601, 650/7803      up  546/2209, 273/2209, 182/2209      leptons 2/9 in all three."""
     want = {"down": (Fraction(650, 2601), Fraction(325, 2601), Fraction(650, 7803)),
             "up": (Fraction(546, 2209), Fraction(273, 2209), Fraction(182, 2209)),

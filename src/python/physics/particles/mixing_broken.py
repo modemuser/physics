@@ -47,7 +47,7 @@ SHARED_TOL = 10 ** -9                        # |V_ij| this close to 1 is an exac
 
 
 def turns() -> tuple[float, float]:
-    """The turns of (d): 0, and the thirds' turn alpha omega at u = 1/3 (the leptons' Koide angle, hand_pairing)."""
+    """The turns of (d): 0, and the thirds' turn sigma_e sigma_o at the side u = 1/3 (the leptons' Koide angle, hand_pairing)."""
     (delta,) = HP.rule_delta("leptons")
     return 0.0, float(delta)
 

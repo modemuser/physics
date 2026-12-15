@@ -11,7 +11,7 @@ sin^2 theta_W = 15/64 at the hinge.
 1. The Higgs, four families of candidates:
    roots     two Higgs-shaped roots (the neutral L, H_d, and the neutral Lbar, H_u) fused into one vector (the whole
              rule) or taken as free parts, neutral sums only: m_H/m_W = m(pair)/m(W root);
-   radial    m_H^2 = 2 lambda v^2 with lambda = f x, x from the structure's vocabulary (the four angles per tick of the
+   radial    m_H^2 = 2 lambda v^2 with lambda = f x, x from the structure's vocabulary (the four side products of the
              holon's u, the hinge's weak angle and its two shares, the three couplings at the hinge), f in {1/2, 1, 2};
    sums      sum rules over the bosons and the top (the literature's guides), with the package's W and Z;
    ratios    m_H/m_W, m_H/m_Z, m_H/m_t against the root candidates read on the W root, the Z (W root over the
@@ -21,8 +21,8 @@ sin^2 theta_W = 15/64 at the hinge.
 2. One law for all: m_i = M g(i) h(i), M one scale fitted on the log-masses (one number), g from i's sides (the fused
    Dirac pair for a fermion, the root or the fused pair for a boson, the fused quark vector for the proton), h the
    Koide ring factor (1 + r sqrt2 cos(delta + 2 pi k/3))^2 for a family member k, its ring mean 1 + r^2 for a single.
-   G_FORMS: g = 2 sqrt(E_e E_o) ("mass"), E, |D|, 1. H_RULES: delta = alpha omega of the sector's fused pair, r = 1
-   ("tick", run 2576); delta = alpha omega/3 ("hop"); (delta, r) of the measured triple at one scale ("measured",
+   G_FORMS: g = 2 sqrt(E_e E_o) ("mass"), E, |D|, 1. H_RULES: delta = sigma_e sigma_o of the sector's fused pair, r = 1
+   ("tick", run 2576); delta = sigma_e sigma_o/3 ("hop"); (delta, r) of the measured triple at one scale ("measured",
    six fitted numbers: the reference for what g alone can do, not a law). Scored by the rms of log10(m/m_measured)
    over e, mu, tau, u, d, s, c, b, t (one scale, the Z mass), W, Z, H, p.
 
@@ -161,9 +161,9 @@ def higgs_pair_kinds() -> set[tuple]:
 # ------------------------------------------------------------------------------------------------ 1. the Higgs: radial
 
 def vocabulary() -> dict[str, Fraction]:
-    """the structure's numbers: the angle per tick at the holon's four u, the hinge's weak angle and its shares
-    (alpha, omega at u = 1/4), the couplings alpha_W, alpha_s, alpha_em at the hinge"""
-    out = {f"alpha omega({u})": QA.alpha_omega(u) for u in QA.holon_u_values()}
+    """the structure's numbers: the side product sigma_e sigma_o at the holon's four side u, the hinge's weak angle
+    and its shares (alpha, omega at u = 1/4), the couplings alpha_W, alpha_s, alpha_em at the hinge"""
+    out = {f"sigma_e sigma_o({u})": QA.side_product(u) for u in QA.holon_u_values()}
     hinge_u = HINGE_U
     a, o = HP.shares(hinge_u)
     out.update({"sin2 theta_W hinge": unification.hinge_weak_angle(), "alpha at the hinge": a,
@@ -319,7 +319,7 @@ def ring_factors(delta: float, r: float) -> list[float]:
 def sector_rule(sector: str, rule: str) -> tuple[float, float]:
     """(delta, r) of a sector under a rule"""
     if rule in LAW_LIKE:
-        d = QA.alpha_omega(_u(fused_pair_sides(sector)))
+        d = QA.side_product(_u(fused_pair_sides(sector)))
         return float(d / QA.HOPS_A_TICK if (rule == "hop" and sector in ("up", "down")) else d), 1.0
     t = QA.triple(sector, "quoted" if sector == "leptons" else "common")
     return t.delta, t.r
@@ -386,7 +386,7 @@ def neutrino_prediction(form: str | None = None, rule: str | None = None) -> dic
     against the measured (normal ordering), and the masses with the scale set by the measured Delta m^2_31 instead"""
     form, rule = (form, rule) if form else best_form()
     s = fused_pair_sides("neutrinos")
-    d = float(QA.alpha_omega(_u(s)))
+    d = float(QA.side_product(_u(s)))
     hs = ring_factors(d, 1.0)
     fit = uniform_form(form, rule)
     ev = GEV * M.TO_MEV["MeV"] / M.TO_MEV["eV"]

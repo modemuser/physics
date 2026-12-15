@@ -18,7 +18,7 @@ The package's own scales: the Z mass (where its couplings are read), the thresho
 meetings of the couplings run from the hinge (modem.unification) and the Planck mass (CODATA). A crossing of a target
 angle is stated with the package scale nearest to it and its distance in e-folds, ln(mu/scale).
 
-Colour. The Dirac table's angle of a sector (particles.hand_pairing: the joined pair fused, delta = alpha omega at
+Colour. The Dirac table's angle of a sector (particles.hand_pairing: the joined pair fused, delta = sigma_e sigma_o at
 |u| = 5/47 up, 1/51 down) and the colour-summed pair's (15/61, 3/73), times a colour factor: every ratio below one of
 SU(3)'s invariants 1, T_F = 1/2, C_F, C_A = N, d_A = N^2 - 1 (N the colours, N^2 - 1 the gluon roots plus the colour
 rank), all of them, counted. Compared at the quoted scales, at one scale and with c and b at their one-loop pole masses,
@@ -165,8 +165,8 @@ def targets(sector: str) -> dict[str, Fraction]:
     (rule,) = H.rule_delta(sector)
     (cs,) = H.colour_sum_u(sector)
     (lep,) = H.rule_delta("leptons")
-    return {"Dirac table": rule, "colour sum": K.alpha_omega(cs), "a quarter": K.alpha_omega(Fraction(0)),
-            "leptons": lep, "floor": K.alpha_omega(H.largest_pair_u())}
+    return {"Dirac table": rule, "colour sum": K.side_product(cs), "a quarter": K.side_product(Fraction(0)),
+            "leptons": lep, "floor": K.side_product(H.largest_pair_u())}
 
 
 @lru_cache(maxsize=1)

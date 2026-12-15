@@ -9,14 +9,15 @@ With F = sum_k sqrt(m_k) e^(-2 pi i k/3): A = (sum sqrt m)/3, r sqrt2 = 2|F|/(3A
 
 The holon's ladder. Each root a of E8 has two sides, the squared bits of its day on even and odd ticks (E_e, E_o)
 (machine.reflect.sides), and u = (E_e - E_o)/(E_e + E_o). Over the 240 roots |u| takes the values 0, 1/19, 1/5, 1/3,
-and the angle per tick at u is the side product sigma_e sigma_o = (1 - u^2)/4 (observer.Observer.angle_per_tick):
-1/4, 90/361, 6/25, 2/9 (the side shares, not the tick shares alpha, omega: tests/modem/test_two_pairs.py).
+and the side product at u is sigma_e sigma_o = (1 - u^2)/4, with sigma_e, sigma_o = (1 +- u)/2 the side shares
+(side_product): 1/4, 90/361, 6/25, 2/9. It reads the sides, not the ticks: the tick shares alpha, omega of a root
+give another product (tests/modem/test_two_pairs.py).
 The leptons' delta is 2/9, at u = 1/3. A law of the package picks u by kind: every root of a kind has the same
 sides up to their exchange (u_by_kind): the quark doublet Q at 1/19, the lepton doublet L at 1/5, the leptoquark
 gauge roots X at 1/3, all singlets, gluons, W and ring roots at 0. So the lepton doublet's own u gives 6/25, and the
 2/9 that the leptons carry is the X's (kind_law_delta).
 
-The candidates (counted): delta in {alpha omega(u)/3, alpha omega(u), 3 alpha omega(u)} for the four u (the hop, the
+The candidates (counted): delta in {sigma_e sigma_o(u)/3, sigma_e sigma_o(u), 3 sigma_e sigma_o(u)} for the four u (the hop, the
 tick and the ring of nine of CRY-1171: three hops a tick), 12 values; r^2 = 2p with p = (1 +- u)/2, a hop share equal
 to one of the holon's shares (a guess, CRY-725 has p = 1/2 for the leptons), 7 values. A hit is a value within
 n_sigma errors; its chance is the share of the domain (delta in [0, pi/3], r in [0, sqrt2]) the windows cover.
@@ -33,7 +34,7 @@ alpha_s = strong_per_day/day = 1/10 (config), read at the Z mass: where the pack
 (CRY-NEW-180), so this is the run's choice. The PDG table holds no alpha_s.
 
 The module stands on the machine's side (physics.particles): it reads the roots, their labels, the sides, the PDG
-table and config only. The comparison with the observer's angle and with modem.screening is in its test.
+table and config only. The comparison with modem.screening is in its test.
 """
 from __future__ import annotations
 
@@ -126,9 +127,10 @@ def heaviest_from_two(m1: float, m2: float, r: float, signs: tuple[int, int] = (
 
 # ------------------------------------------------------------------------------------------------ the holon's ladder
 
-def alpha_omega(u: Fraction) -> Fraction:
-    """the angle per tick at u: (1 - u^2)/4, the product of the projection's two shares at u. Every caller in
-    particles passes a side u, so it is sigma_e sigma_o there; alpha omega only at a tick u (tests/modem/test_two_pairs)."""
+def side_product(u: Fraction) -> Fraction:
+    """the side product at a side |u|: sigma_e sigma_o = (1 - u^2)/4, sigma_e, sigma_o = (1 +- u)/2 the shares of the
+    squared bits on even and odd ticks. Every caller passes a side u; the tick shares' product alpha omega is another
+    count (tests/modem/test_two_pairs)."""
     return (1 - u * u) / 4
 
 
@@ -151,11 +153,11 @@ def holon_u_values() -> tuple[Fraction, ...]:
 
 
 def kind_law_delta() -> dict[str, Fraction]:
-    """the angle per tick at the u of each sector's doublet (every root of a kind has one |u|)"""
+    """the side product at the u of each sector's doublet (every root of a kind has one |u|)"""
     out = {}
     for sector, kind in DOUBLET.items():
         (u,) = u_by_kind()[kind]
-        out[sector] = alpha_omega(u)
+        out[sector] = side_product(u)
     return out
 
 
@@ -175,13 +177,14 @@ def yukawa_pair_u() -> dict[str, Fraction]:
 
 
 def delta_candidates() -> dict[str, Fraction]:
-    """alpha omega(u)/3 (a hop), alpha omega(u) (a tick), 3 alpha omega(u) (the ring of nine), for each holon u"""
+    """sigma_e sigma_o(u)/3 (a hop), sigma_e sigma_o(u) (a tick), 3 sigma_e sigma_o(u) (the ring of nine), for each
+    holon u"""
     out = {}
     for u in holon_u_values():
-        ao = alpha_omega(u)
-        out[f"alpha omega({u})/{HOPS_A_TICK}"] = ao / HOPS_A_TICK
-        out[f"alpha omega({u})"] = ao
-        out[f"{HOPS_A_TICK} alpha omega({u})"] = ao * HOPS_A_TICK
+        sp = side_product(u)
+        out[f"sigma_e sigma_o({u})/{HOPS_A_TICK}"] = sp / HOPS_A_TICK
+        out[f"sigma_e sigma_o({u})"] = sp
+        out[f"{HOPS_A_TICK} sigma_e sigma_o({u})"] = sp * HOPS_A_TICK
     return out
 
 

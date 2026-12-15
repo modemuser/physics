@@ -3,10 +3,10 @@
 % are the package's: regenerate them with
 %   cd src/python && python -m physics.config --ledger      (the counts, the laws, the price list)
 %   cd src/python && python -m physics.config               (every setting: value, meaning, users)
-% the short description of each setting is written from its meaning there. Counts when written: given 4, put in 44, interpretation 19, numerics 6, borrowed 11, found 6, total 90.
+% the short description of each setting is written from its meaning there. Counts when written: given 4, put in 44, interpretation 19, numerics 6, borrowed 12, found 6, total 91.
 \section{The ledger of what is put in}\label{app:ledger}
 
-Every number and choice the code reads that the structure does not give is a setting in one file, with a kind, a value, a meaning and the functions that read it (section~6). The tables below list all 90 of them by kind: 4 given, 44 put in, 19 interpretations, 6 numerics, 11 borrowed laws, 6 found laws. The \emph{price} of a number put in or given is the kind of number it is: whole, rational, algebraic, read at the modem, measured, or a switch between readings; a priced interpretation is marked too. \emph{Used by} names the package's modules and, after the colon, their functions.
+Every number and choice the code reads that the structure does not give is a setting in one file, with a kind, a value, a meaning and the functions that read it (section~6). The tables below list all 91 of them by kind: 4 given, 44 put in, 19 interpretations, 6 numerics, 12 borrowed laws, 6 found laws. The \emph{price} of a number put in or given is the kind of number it is: whole, rational, algebraic, read at the modem, measured, or a switch between readings; a priced interpretation is marked too. \emph{Used by} names the package's modules and, after the colon, their functions.
 
 {\footnotesize\setlength{\tabcolsep}{3pt}
 
@@ -115,7 +115,7 @@ Sizes, steps and tolerances of the calculation.
 \texttt{thread\_\allowbreak{}krylov} & The Krylov dimension for $U(z) = e^{-zH}$. & $30$ & \texttt{quantum.\allowbreak{}thread}: \texttt{step}, \texttt{machine}, \texttt{observer}; \texttt{atoms.\allowbreak{}walkers.\allowbreak{}feynman\_\allowbreak{}kac}: \texttt{fk\_\allowbreak{}propagate\_\allowbreak{}exact}, \texttt{wick\_\allowbreak{}rotation\_\allowbreak{}check}, \texttt{\_\allowbreak{}run\_\allowbreak{}signed\_\allowbreak{}fk\_\allowbreak{}from\_\allowbreak{}seed}, \texttt{\_\allowbreak{}propagate\_\allowbreak{}2e\_\allowbreak{}sector}; \texttt{atoms.\allowbreak{}walkers.\allowbreak{}signed}: \texttt{core\_\allowbreak{}cusp\_\allowbreak{}table} \\
 \end{longtable}
 
-\subsection*{Borrowed laws (11)}
+\subsection*{Borrowed laws (12)}
 Textbook laws the construction uses that no test yet shows coming out of the structure; each states what is to be found.
 % from: python -m physics.config --ledger (the borrowed laws)
 \begin{longtable}{@{}>{\raggedright}p{0.17\linewidth}>{\raggedright}p{0.31\linewidth}>{\raggedright}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}@{}}
@@ -132,6 +132,7 @@ Textbook laws the construction uses that no test yet shows coming out of the str
 \texttt{law\_\allowbreak{}geodesic\_\allowbreak{}metric} & $ds^2 = -N^2 dt^2 + \psi^4 d\mathbf x^2$ & the clock $N = \alpha/\omega$ and the ruler $\psi^2 = (2\omega)^2$ from the modem, with the harmonic excess & \texttt{spacetime.\allowbreak{}gravity}: \texttt{light\_\allowbreak{}bending}, \texttt{perihelion}; \texttt{modem.\allowbreak{}dictionary}: \texttt{redshift}; \texttt{spacetime.\allowbreak{}jacobson}: \texttt{einstein\_\allowbreak{}from\_\allowbreak{}horizons} \\
 \texttt{law\_\allowbreak{}clausius\_\allowbreak{}local\_\allowbreak{}horizon} & $\delta Q = T\,dS$ on every local horizon & the flux across a local horizon as a count of what crosses the net's links; the package gives $T$, $\eta = 1/4$ and the focusing & \texttt{spacetime.\allowbreak{}jacobson}: \texttt{einstein\_\allowbreak{}from\_\allowbreak{}horizons} \\
 \texttt{law\_\allowbreak{}nuclear\_\allowbreak{}cluster\_\allowbreak{}formula} & $B(Z,N) = u\,B_{\mathrm{He4}} + \mathrm{PAIR}\,(P-1) - \mathrm{UNIT}[\dots] - \mathrm{BIT}\cdot\text{kind}$ & the scales PAIR and UNIT and the closures from the bonds of connected $E_8$ nuclei; the signs and forms of the terms are found & \texttt{nuclei.\allowbreak{}chart}: \texttt{binding}, \texttt{residual} \\
+\texttt{renou\_\allowbreak{}real\_\allowbreak{}bound} & $T \le 7.6605$ for every real quantum model of Renou's network~\cite{renou2021} & nothing in the package: the ceiling of the other theory, which the package's $6\sqrt2$ is tested against & \texttt{quantum.\allowbreak{}real\_\allowbreak{}vs\_\allowbreak{}complex}: \texttt{real\_\allowbreak{}bound} \\
 \end{longtable}
 
 \subsection*{Found laws (6)}

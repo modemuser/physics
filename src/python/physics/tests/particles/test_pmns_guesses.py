@@ -42,8 +42,8 @@ def test_the_standard_form_round_trips() -> None:
 
 def test_the_vocabulary_is_read_from_the_structure() -> None:
     """The tick's angles on R^8 are 0, +-6, +-10, +-12, 15 thirtieths of a turn (positive ones 6, 10, 12, 15); E8's
-    Coxeter element's smallest is 1 (the smallest turn); the holon's ladder |u| is 0, 1/19, 1/5, 1/3; the shares at
-    u = 1/3 are the thirds and alpha omega = 2/9; phi^2 = phi + 1."""
+    Coxeter element's smallest is 1 (the smallest turn); the holon's ladder |u| is 0, 1/19, 1/5, 1/3; the side shares
+    at u = 1/3 are the thirds and sigma_e sigma_o = 2/9; phi^2 = phi + 1."""
     assert G.tick_thirtieths() == (6, 10, 12, 15)
     assert G.smallest_turn() == Fraction(1, DAY)
     assert G.ladder() == (Fraction(0), Fraction(1, 19), Fraction(1, 5), Fraction(1, 3))
@@ -107,10 +107,10 @@ def test_theta13_from_a_rational_or_a_clock_of_the_counts() -> None:
 
 
 def test_single_angles_theta12_theta23_and_the_ratio() -> None:
-    """s12: 3/10 (rationals, thirds' omega/2 at u = 1/5) and phi^-1/2 (golden) within 1 sigma; the clock shape misses
+    """s12: 3/10 (rationals, thirds' sigma_e/2 at u = 1/5) and phi^-1/2 (golden) within 1 sigma; the clock shape misses
     (sin^2 of a tenth of a turn, 0.345, beyond 3 sigma). s23: 8/15 on the value; 1/2 within 2 sigma; the clock and
     golden shapes miss. The rationals' chance for s12 and s23 is near one: those hits weigh nothing. The splitting
-    ratio: no shape hits at 2 sigma (nearest 1/30, 1/(1 + phi^7) and omega sin^2(2 pi/DAY), each about 3 sigma)."""
+    ratio: no shape hits at 2 sigma (nearest 1/30, 1/(1 + phi^7) and sigma_e sin^2(2 pi/DAY), each about 3 sigma)."""
     c = G.census()
     assert c[("rationals", "s12")]["best"][0] == "3/10" and abs(c[("golden", "s12")]["best"][2]) < 1
     assert c[("clock", "s12")]["hits_2"] == 0 and c[("clock", "s23")]["hits_2"] == c[("golden", "s23")]["hits_2"] == 0

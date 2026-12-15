@@ -385,9 +385,9 @@ def _make_defaults() -> dict[str, Setting]:
         Setting(
             name="family_phase_unit",
             value="radian",
-            meaning="The families' phase alpha omega (hand_pairing) is read as an angle in radians, not as a part of the "
-                    "turn: with it the leptons' table gives m_mu/m_e and m_tau/m_mu within 1e-4 (run 2609). 'turn' reads "
-                    "the same alpha omega as alpha omega turns",
+            meaning="The families' phase sigma_e sigma_o (the side product, hand_pairing) is read as an angle in "
+                    "radians, not as a part of the turn: with it the leptons' table gives m_mu/m_e and m_tau/m_mu within "
+                    "1e-4 (run 2609). 'turn' reads the same sigma_e sigma_o as sigma_e sigma_o turns",
             kind="interpretation",
             used_by=("particles.koide_table.table",),
         ),

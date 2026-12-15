@@ -151,7 +151,7 @@ def test_colour_verdict_and_the_count() -> None:
     and b. Wide window (the larger of 2 PDG errors and the scheme spread): 6 of 12 entries hit, chance gives 1.47, the
     entries are not independent (the minus branches, the schemes). Narrow window (the larger of 2 PDG errors and the
     next loop's size in that scheme): 1 hit, (u, c, t) with pole c and b at 1.1 PDG errors below
-    (1/C_A) alpha omega(15/61); chance gives 0.20. No colour factor hits an up and a down branch in one scheme; at one
+    (1/C_A) sigma_e sigma_o(15/61); chance gives 0.20. No colour factor hits an up and a down branch in one scheme; at one
     scale (where the running would set the masses) no candidate within 2 PDG errors and the next loop."""
     v = C.colour_verdict()
     assert len(v) == len(QUARK_BRANCHES) * len(C.SCHEMES)

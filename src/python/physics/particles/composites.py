@@ -40,7 +40,7 @@ from physics.e8 import inner
 from physics.machine import reflect
 from physics.particles import hadrons as H
 from physics.particles import measured as M
-from physics.particles.quark_angle import alpha_omega
+from physics.particles.quark_angle import side_product
 
 Sides = tuple[int, int]
 RANK = len(P.CS5[0])                                       # the eight coordinates of a root
@@ -81,9 +81,10 @@ def u_of(s: Sides) -> Fraction | None:
 
 
 def angle(s: Sides) -> Fraction | None:
-    """the angle per tick at the sides' u: sigma_e sigma_o = (1 - u^2)/4 (the side shares, not alpha omega)"""
+    """the side product at the sides' u: sigma_e sigma_o = (1 - u^2)/4 (the side shares, not the tick shares'
+    alpha omega)"""
     u = u_of(s)
-    return None if u is None else alpha_omega(u)
+    return None if u is None else side_product(u)
 
 
 def _basis() -> list[tuple[int, ...]]:
@@ -281,7 +282,7 @@ def composite_sides(name: str, rule: str, content: str) -> Sides:
 
 
 def table(rule: str, content: str) -> dict[str, dict]:
-    """every hadron: sides, u, angle per tick, mass on the sides"""
+    """every hadron: sides, u, the side product (angle), mass on the sides"""
     out = {}
     for name in HADRONS:
         s = composite_sides(name, rule, content)

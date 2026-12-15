@@ -29,7 +29,7 @@ SIDES: dict[str, str] = {
     "physics.machine": "machine",
     "physics.particles": "machine",
     "physics.particles.masses": "application",       # masses are read through the modem (modem.modulation)
-    "physics.particles.pdg_views": "application",     # the PDG comparisons read the modem, the observer and the nucleons
+    "physics.particles.pdg_views": "application",     # the PDG comparisons read the modem, the families' phase and the nucleons
     "physics.particles.quark_angle": "application",   # Koide angles of the measured triples, run to one scale through the modem
     "physics.particles.composites": "application",    # hadrons as sets of roots: parts and fused sides
     "physics.particles.hand_pairing": "application",  # the Dirac table's joined pairs fused: the lepton angle 2/9

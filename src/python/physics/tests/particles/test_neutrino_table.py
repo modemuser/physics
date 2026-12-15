@@ -8,16 +8,16 @@
 **4. Every brief to an agent opens with these four lines, copied verbatim.**
 
 The chapter. particles.koide_table builds the charged leptons' masses as the spectrum of the three events of two round
-the family cycle, T = 1 + s (u P + conj(u) P^-1), s = 1/sqrt2, u = spiral(delta/turn), with delta = alpha omega at the
-joined pairs' |u| of the sector's Dirac table (hand_pairing's rule, fixed on the leptons). The same table gives Koide's
-Q = 2/3 for every phase. The neutrinos have no singlet in quark_angle's labels (SINGLET); the package's own Dirac
+the family cycle, T = 1 + s (u P + conj(u) P^-1), s = 1/sqrt2, u = spiral(delta/turn), with delta = sigma_e sigma_o,
+the side product at the joined pairs' side |u| of the sector's Dirac table (hand_pairing's rule, fixed on the
+leptons). The same table gives Koide's Q = 2/3 for every phase. The neutrinos have no singlet in quark_angle's labels (SINGLET); the package's own Dirac
 table for them is masses.mass_tables()["ring|L0"]: the twenty ring roots as the right-handed rows, the ten neutral L
 roots as the columns. The facts:
 
   F1  the neutrinos' Dirac table is ring x L(0), the ring the right-handed field;
   F2  hand_pairing's rule, applied unchanged: the joined pairs (non-zero entries of the lifted day's block), each a
       Yukawa vertex, all of one entry size (the leptons') and one fused |u|;
-  F3  the phase delta_nu = alpha omega at that |u|, in the unit config names (radians);
+  F3  the phase delta_nu = sigma_e sigma_o, the side product at that |u|, in the unit config names (radians);
   F4  the table at delta_nu: Q = 2/3 exactly, the masses (1 + sqrt2 cos(delta + k turn/3))^2 as a function of delta;
   F5  the ordering the table gives at delta_nu (the PDG fits both: the package's answer);
   F6  the splitting ratio as a function of delta, and the phases at which it equals the measured ratio (one on each
@@ -88,8 +88,8 @@ def test_the_neutrinos_pairs_share_a_ring_place_the_leptons_do_not() -> None:
 
 # ---- F3: the phase --------------------------------------------------------------------------------------------------
 
-def test_the_neutrinos_phase_is_alpha_omega_at_their_u() -> None:
-    """delta_nu = alpha omega = (1 - u^2)/4 at |u| = 1/13: 42/169, read in radians (config family_phase_unit); not
+def test_the_neutrinos_phase_is_the_side_product_at_their_u() -> None:
+    """delta_nu = sigma_e sigma_o = (1 - u^2)/4 at the side |u| = 1/13: 42/169, read in radians (config family_phase_unit); not
     the leptons' 2/9: the shift from the leptons is 40/1521."""
     assert config.get("family_phase_unit") == "radian"
     assert N.phase() == Fraction(42, 169)

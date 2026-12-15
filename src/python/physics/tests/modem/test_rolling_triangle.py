@@ -25,6 +25,7 @@ from physics import alphabet
 from physics.machine.tick import DAY, HOUR
 from physics.modem import family_wheel as FW
 from physics.modem import rolling_triangle as RT
+from physics.particles import koide_table as KT
 from physics.particles import mixing as X
 from physics.tests.targets import expected_failure, run_module
 
@@ -57,10 +58,10 @@ def test_target_koide_from_the_rolling() -> None:
 
 @expected_failure("the rolling's phases are fractions of the turn; its lepton masses have no Brannen phase near 2/9 rad")
 def test_target_brannen_phase_from_the_rolling() -> None:
-    """T4: the rolling's lepton phase is Brannen's measured phase (particles.measured), alpha omega at the thirds."""
+    """T4: the rolling's lepton phase is Brannen's measured phase (particles.measured), the side product
+    sigma_e sigma_o = 2/9 of the leptons' joined pair."""
     measured = FW.measured_wheel("charged leptons").delta
-    a, w = alphabet.alpha_omega_from_u(Fraction(1, 3))
-    assert abs(measured - float(a * w)) < PHASE_TOL                     # the measured phase is alpha omega
+    assert abs(measured - float(KT.phase("leptons"))) < PHASE_TOL      # the measured phase is the side product
     assert any(RT.three_different(m := RT.rolling_masses("leptons", rule))
                and abs(RT.brannen_phase(m) - measured) < PHASE_TOL for rule in RT.RULES)
 

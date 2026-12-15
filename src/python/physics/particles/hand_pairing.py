@@ -107,7 +107,7 @@ def rule_u(sector: str) -> frozenset:
 
 def rule_delta(sector: str) -> frozenset:
     """Koide's delta = sigma_e sigma_o = (1 - u^2)/4 at each side |u| of the joined pairs"""
-    return frozenset(QA.alpha_omega(u) for u in rule_u(sector))
+    return frozenset(QA.side_product(u) for u in rule_u(sector))
 
 
 def shares(u: Fraction) -> tuple[Fraction, Fraction]:
@@ -139,7 +139,7 @@ def prediction(sector: str, law: str, u: Fraction | None = None) -> dict:
     """the rule's delta, r, Q and mass ratios for a sector at one |u| of its joined pairs (the only one if u is None)"""
     if u is None:
         (u,) = rule_u(sector)
-    delta, r2 = QA.alpha_omega(u), r_squared(u, law)
+    delta, r2 = QA.side_product(u), r_squared(u, law)
     r = math.sqrt(r2)
     return {"u": u, "delta": float(delta), "delta_exact": delta, "r": r, "r_squared": r2, "Q": QA.q_of_r(r),
             "ratios": form_ratios(float(delta), r)}
@@ -192,8 +192,8 @@ def compare(sector: str, law: str, n_sigma: float = 2) -> dict[tuple[str, str, F
 
 # ------------------------------------------------------------------------------------------------ the rules tried
 
-def _ao(us) -> frozenset:
-    return frozenset(QA.alpha_omega(abs(u)) for u in us)
+def _sp(us) -> frozenset:
+    return frozenset(QA.side_product(abs(u)) for u in us)
 
 
 def lepton_rules_tried() -> dict[str, frozenset]:
@@ -204,13 +204,13 @@ def lepton_rules_tried() -> dict[str, frozenset]:
     shared = {k[2] for k in cen if k[1]}
     mass_term = {k[2] for k in C.pair_u("L", "e^c")}
     (third,) = rule_u("leptons")
-    tick = QA.alpha_omega(third)
+    tick = QA.side_product(third)
     return {
-        "doublet alone": _ao({u_L}),
-        "summed sides (mediant)": _ao({QA.yukawa_pair_u()["leptons"]}),
-        "all L + e pairs": _ao(all_le),
-        "shared ring place (convention C1)": _ao(shared),
-        "mass term L + e^c": _ao(mass_term),
+        "doublet alone": _sp({u_L}),
+        "summed sides (mediant)": _sp({QA.yukawa_pair_u()["leptons"]}),
+        "all L + e pairs": _sp(all_le),
+        "shared ring place (convention C1)": _sp(shared),
+        "mass term L + e^c": _sp(mass_term),
         "a hop": frozenset({tick / QA.HOPS_A_TICK}),
         "the ring of nine": frozenset({tick * QA.HOPS_A_TICK}),
         "joined by the day": rule_delta("leptons"),
@@ -227,7 +227,7 @@ def quark_verdict(law: str = "triangle") -> dict[str, dict]:
         (u,) = rule_u(sector)
         main = cmp[sector, "common", u]
         out[sector] = {
-            "u": u, "delta": QA.alpha_omega(u), "r_squared": r_squared(u, law),
+            "u": u, "delta": QA.side_product(u), "r_squared": r_squared(u, law),
             "delta_ratio": main["delta_ratio"], "delta_in_spreads": main["delta_in_spreads"],
             "delta_hits": sum(v["delta_hit"] for v in cmp.values()), "r_hits": sum(v["r_hit"] for v in cmp.values()),
             "entries": len(cmp),
@@ -265,7 +265,7 @@ def with_one_gluon_u(sector: str) -> frozenset:
 
 @lru_cache(maxsize=1)
 def largest_pair_u() -> Fraction:
-    """the largest |u| over every sum of two roots: delta = alpha omega cannot fall below alpha omega there"""
+    """the largest |u| over every sum of two roots: delta = sigma_e sigma_o cannot fall below its value there"""
     from physics.e8 import ROOTS
     best = Fraction(0)
     for i, a in enumerate(ROOTS):
@@ -277,18 +277,18 @@ def largest_pair_u() -> Fraction:
 
 
 def needed_u(delta: float) -> float:
-    """the |u| at which alpha omega = (1 - u^2)/4 equals a measured delta"""
+    """the side |u| at which sigma_e sigma_o = (1 - u^2)/4 equals a measured delta"""
     return math.sqrt(1 - 4 * delta)
 
 
 def hop_variant(law: str = "triangle") -> dict[tuple[str, str], dict]:
-    """delta = alpha omega/3 for the quarks only (a colour factor of one hop a colour, not fixed by the structure):
+    """delta = sigma_e sigma_o/3 for the quarks only (a colour factor of one hop a colour, not fixed by the structure):
     against each branch at both scales, hit within max(2 errors, scheme spread); delta uniform on a sixth of the turn"""
     sixth = alphabet.turn() / 6
     out = {}
     for sector in ("up", "down"):
         (u,) = rule_u(sector)
-        d = float(QA.alpha_omega(u) / QA.HOPS_A_TICK)
+        d = float(QA.side_product(u) / QA.HOPS_A_TICK)
         for branch in BRANCHES[sector]:
             sd, _ = scheme_spread(branch)
             for scale in QA.scales_of(branch):

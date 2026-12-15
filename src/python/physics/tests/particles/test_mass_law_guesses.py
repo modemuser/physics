@@ -34,11 +34,11 @@ def test_higgs_shaped_pairs_census() -> None:
 
 
 def test_the_higgs_pair_sits_at_the_hinges_u() -> None:
-    """The Higgs pair (30, 18): E = 48, D = 12, u = 1/4, the hinge's u, alpha omega = 15/64 = sin^2 theta_W there;
-    m^2 = 2160 = (12/5) 30^2, so m_H/m_W = sqrt(12/5) = 2 sqrt(3/5)."""
+    """The Higgs pair (30, 18): E = 48, D = 12, u = 1/4, the hinge's u; its side product sigma_e sigma_o = 15/64 is
+    the hinge's sin^2 theta_W = alpha omega; m^2 = 2160 = (12/5) 30^2, so m_H/m_W = sqrt(12/5) = 2 sqrt(3/5)."""
     E, D = C.energy_momentum(G.higgs_pair())
     assert (E, D) == (48, 12)
-    assert QA.alpha_omega(Fraction(D, E)) == unification.hinge_weak_angle() == Fraction(15, 64)
+    assert QA.side_product(Fraction(D, E)) == unification.hinge_weak_angle() == Fraction(15, 64)
     assert C.mass_squared(G.higgs_pair()) * 5 == 12 * 30 ** 2
     h = G.higgs_from_pair()
     assert abs(h["ratio_squared"] - 12 / 5) < 1e-12
@@ -62,7 +62,7 @@ def test_the_four_higgs_families() -> None:
     assert t["roots"]["count"] == 5 and t["roots"]["hits"] == ["whole (30, 18)"]
     assert 0.06 < t["roots"]["chance"] < 0.065
     assert t["radial"]["count"] == 30 and t["radial"]["hits"] == []
-    assert t["radial"]["best"] == "lambda = 1/2 alpha omega(0)" and -0.017 < t["radial"]["best_rel"] < -0.016
+    assert t["radial"]["best"] == "lambda = 1/2 sigma_e sigma_o(0)" and -0.017 < t["radial"]["best_rel"] < -0.016
     assert t["sums"]["hits"] == ["bosons, measured W and Z", "bosons: W^2 + Z^2 + H^2 = v^2/2"]
     assert 0.0004 < t["sums"]["rel"]["bosons: W^2 + Z^2 + H^2 = v^2/2"] < 0.0005
     assert t["ratios m_H/m_Z"]["hits"] == [] and -0.013 < t["ratios m_H/m_Z"]["best_rel"] < -0.012
@@ -87,7 +87,7 @@ def test_measured_lambda() -> None:
 
 def test_uniform_forms_miss_by_about_a_decade() -> None:
     """Twelve forms m = M g h: every rms of log10 m is between 0.85 and 1.09 decades; none below one half. The best
-    law-like form leaving nothing massless is g = 2 sqrt(E_e E_o), h at delta = alpha omega (0.94 decades); |D| makes
+    law-like form leaving nothing massless is g = 2 sqrt(E_e E_o), h at delta = sigma_e sigma_o (0.94 decades); |D| makes
     the W and Z massless."""
     forms = G.all_forms()
     assert len(forms) == 12
@@ -114,7 +114,7 @@ def test_neutrino_prediction() -> None:
     measured 0.030: broken. Scaled to the measured Delta m^2_31: 1.6e-6, 0.0034, 0.050 eV, sum 0.054 eV."""
     n = G.neutrino_prediction()
     assert n["sides"] == (21, 18) and n["u"] == Fraction(1, 13)
-    assert QA.alpha_omega(n["u"]) == Fraction(42, 169)
+    assert QA.side_product(n["u"]) == Fraction(42, 169)
     assert min(n["dirac_masses_eV"]) > 10 ** 5 * n["beta_limit_eV"]
     assert 0.0045 < n["split_ratio"] < 0.0046 and 0.029 < n["split_ratio_measured"] < 0.031
     assert 0.053 < n["sum_from_dm31_eV"] < 0.054

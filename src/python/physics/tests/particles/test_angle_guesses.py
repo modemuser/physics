@@ -91,10 +91,10 @@ def test_the_free_shapes_are_counted() -> None:
         assert 0.45 < v["p/q", b, "delta"]["local_narrow"] < 0.55, (b, v["p/q", b, "delta"])
     for b in ("down", "minus_down"):
         assert v["p/q", b, "delta"]["local_narrow"] > 0.85, (b, v["p/q", b, "delta"])
-    for shape in ("p/q", "alpha omega(a/b)"):
+    for shape in ("p/q", "sigma_e sigma_o(a/b)"):
         for b in QUARK_BRANCHES:
             assert v[shape, b, "delta"]["local_wide"] == 1, (shape, b)
-    # the leptons: 2/9 is a narrow hit of p/q and of alpha omega(a/b), at a local chance near one per cent
+    # the leptons: 2/9 is a narrow hit of p/q and of sigma_e sigma_o(a/b), at a local chance near one per cent
     assert v["p/q", "leptons", "delta"]["narrow_hits"] == ["2/9"]
     assert v["p/q", "leptons", "delta"]["local_narrow"] < 0.02
     c = G.free_count()
@@ -131,8 +131,8 @@ def test_the_single_wide_hits_of_the_uniform_forms() -> None:
 # values filled from the first green run (listed in the lab notes' slips where a prediction did not state them)
 U_DELTA_TRIED, U_DELTA_PASSED, U_DELTA_DOUBLE_WIDE = 182, 65, 0
 U_R_TRIED, U_R_PASSED, U_R_DOUBLE_WIDE = 563, 63, 0
-FREE_COUNTS = {"p/q": 386, "alpha omega(a/b)": 381, "r shares": 304, "r 1+-u": 762, "r p/q": 490}
-FREE_NARROW_HITS = {"p/q": 2, "alpha omega(a/b)": 3, "r shares": 1, "r 1+-u": 4, "r p/q": 2}
+FREE_COUNTS = {"p/q": 386, "sigma_e sigma_o(a/b)": 381, "r shares": 304, "r 1+-u": 762, "r p/q": 490}
+FREE_NARROW_HITS = {"p/q": 2, "sigma_e sigma_o(a/b)": 3, "r shares": 1, "r 1+-u": 4, "r p/q": 2}
 
 
 def main() -> None:

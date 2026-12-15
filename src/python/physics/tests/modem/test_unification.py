@@ -51,31 +51,31 @@ def test_alpha_one_and_two_meet_at_four_hundred_thirty_two_over_one_hundred_nine
     assert 5e12 < mx < 7e12, mx
 
 
-def test_owed_the_three_meet_at_one_scale() -> None:
-    """OWED (H-139): with the light content the three do not meet. Where alpha_1 = alpha_2, 1/alpha_3 = 4114/109
-    against 4638/109: a miss of 524/109 = 4.81 in 1/alpha. The other two meetings at 120/23 and 488/111 turns."""
+def test_with_the_light_content_the_three_couplings_do_not_meet() -> None:
+    """H-139: with the light content the three do not meet. Where alpha_1 = alpha_2, 1/alpha_3 = 4114/109 against
+    4638/109: a miss of 524/109 = 4.81 in 1/alpha. The other two meetings at 120/23 and 488/111 turns."""
     assert U.miss_at(U.meeting(1, 2), 3) == Fraction(-524, 109)
     assert U.meeting(2, 3).turns == Fraction(120, 23) and U.meeting(1, 3).turns == Fraction(488, 111)
     m4 = U.meeting(1, 2, families=(1, 2, 3, 4))
     assert m4.turns == Fraction(432, 109), "a whole family shifts all three slopes alike"
 
 
-def test_owed_alpha_s_from_the_meeting_is_the_hinges() -> None:
-    """OWED: alpha_3(M_Z) from the alpha_1 = alpha_2 meeting: 1/alpha_3 = 4638/109 - 7 (432/109) = 1614/109 = 14.81,
+def test_alpha_s_from_the_alpha_1_alpha_2_meeting_differs_from_the_hinges() -> None:
+    """alpha_3(M_Z) from the alpha_1 = alpha_2 meeting: 1/alpha_3 = 4638/109 - 7 (432/109) = 1614/109 = 14.81,
     against the hinge's 10. (No measured alpha_s(M_Z) in particles.measured to compare with.)"""
     assert U.predicted_inverse_coupling(U.meeting(1, 2), 3) == Fraction(1614, 109)
     assert U.hinge_inverse_couplings()[2] == 10
 
 
-def test_owed_sin2_from_the_hinges_alpha_em_and_alpha_s_is_the_hinges() -> None:
-    """OWED: with all three meeting, alpha_em = 1/128 and alpha_s = 1/10 give t = 304/67 and
+def test_sin2_from_the_hinges_alpha_em_and_alpha_s_differs_from_the_hinges() -> None:
+    """With all three meeting, alpha_em = 1/128 and alpha_s = 1/10 give t = 304/67 and
     sin^2 = 2753/12864 = 0.2140, against the hinge's 15/64 = 0.2344."""
     t, s2 = U.weak_angle_from_three_meeting()
     assert (t, s2) == (Fraction(304, 67), Fraction(2753, 12864))
 
 
 def test_owed_the_proton_outlives_the_measured_limit() -> None:
-    """OWED (H-140): tau ~ M_X^4/(alpha_X^2 m_p^5) with the X roots at the alpha_1 = alpha_2 meeting: about 7e22 years,
+    """H-140: tau ~ M_X^4/(alpha_X^2 m_p^5) with the X roots at the alpha_1 = alpha_2 meeting: about 7e22 years,
     below the PDG's mode-independent limit (S016T, > 9e29 years) by about seven orders. The X roots there are
     excluded; at the alpha_2 = alpha_3 meeting (about 1.6e16 GeV) the estimate clears it."""
     from physics.particles import pdg_views

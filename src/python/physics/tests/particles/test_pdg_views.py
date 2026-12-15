@@ -11,9 +11,9 @@ import json
 import math
 import sys
 
-from physics import alphabet, codata, observer, si
+from physics import alphabet, codata, si
 from physics.modem import projection, unification
-from physics.particles import hadrons, kinematics, measured as PM, pdg_views as V
+from physics.particles import hadrons, kinematics, koide_table, measured as PM, pdg_views as V
 from physics import quantum
 from physics.tests.targets import expected_failure, run_module
 
@@ -60,7 +60,7 @@ def test_each_prediction_is_the_package_functions_output() -> None:
     """The predicted side is the package's own function, called, not typed."""
     m_e, m_mu = PM.mass("S003").value, PM.mass("S004").value
     assert V.row("koide_tau").predicted == quantum.koide_tau_from(m_e, m_mu)
-    delta = observer.from_u(observer.THIRDS_U).angle_per_tick
+    delta = float(koide_table.phase("leptons"))             # the side product sigma_e sigma_o of the leptons' pair
     r = sorted(x * x for x in projection.koide_sqrt_masses(delta))
     assert V.row("muon_electron_ratio").predicted == r[1] / r[0]
     assert V.row("tau_muon_ratio").predicted == r[2] / r[1]

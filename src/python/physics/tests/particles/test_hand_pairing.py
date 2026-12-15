@@ -2,8 +2,8 @@
 
 The rule is fixed on the leptons first: a sector's mass pair is the doublet root and the singlet root that the lifted
 day's Dirac block joins (the Yukawa vertex as a root sum, singlet = doublet + a standing root); the pair fused into one
-vector is read by its sides, u = (E_e - E_o)/(E_e + E_o), and Koide's delta = alpha omega = (1 - u^2)/4. Two laws for
-the amplitude r are carried (the triangle, r = 1; the shares, r^2 = omega/(2 alpha)); on the leptons both give r = 1.
+vector is read by its sides, u = (E_e - E_o)/(E_e + E_o), and Koide's delta = sigma_e sigma_o = (1 - u^2)/4. Two laws for
+the amplitude r are carried (the triangle, r = 1; the shares, r^2 = sigma_+/(2 sigma_-)); on the leptons both give r = 1.
 The lepton tests were written and seen red before the quark side was computed. Exploring: a match is a guide; misses
 stay as tests that state the miss."""
 from __future__ import annotations
@@ -37,7 +37,7 @@ def test_day_joins_exactly_the_vertex_pairs() -> None:
 
 
 def test_lepton_rule_gives_two_ninths_and_r_one() -> None:
-    """The rule: one |u| on the joined pairs, 1/3; delta = alpha omega = 2/9; r = 1 under both laws (Q = 2/3)."""
+    """The rule: one |u| on the joined pairs, 1/3; delta = sigma_e sigma_o = 2/9; r = 1 under both laws (Q = 2/3)."""
     assert H.rule_u("leptons") == frozenset({THIRD})
     assert H.rule_delta("leptons") == frozenset({Fraction(2, 9)})
     for law in H.R_LAWS:
@@ -80,7 +80,7 @@ def test_quark_rule_gives_one_u_a_sector() -> None:
 
 
 def test_quark_rule_values() -> None:
-    """The rule's |u|: up 5/47, the fused pair (21, 26) on all 60; down 1/51, (25, 26) on all 90. delta = alpha omega =
+    """The rule's |u|: up 5/47, the fused pair (21, 26) on all 60; down 1/51, (25, 26) on all 90. delta = sigma_e sigma_o =
     546/2209 (up) and 650/2601 (down). The guess of Q2 (|u| in {1/19, 1/9, 1/5}) failed: the fused pairs are not roots
     and carry their own energies 47 and 51 (the leptons' 27)."""
     assert H.rule_u("up") == frozenset({Fraction(5, 47)})
@@ -137,15 +137,15 @@ def test_colour_and_gluon_keep_delta_near_a_quarter() -> None:
     assert H.with_one_gluon_u("down") == frozenset({Fraction(1, 31), Fraction(1, 71), Fraction(1, 111)})
     for sector in ("up", "down"):
         for u in H.colour_sum_u(sector) | H.with_one_gluon_u(sector):
-            assert QA.alpha_omega(u) > Fraction(2, 9)
+            assert QA.side_product(u) > Fraction(2, 9)
 
 
 def test_no_pair_of_roots_reaches_the_quark_angles() -> None:
-    """The largest |u| over every sum of two roots is 3/5, so delta = alpha omega of a fused pair is at least 4/25; the
+    """The largest |u| over every sum of two roots is 3/5, so delta = sigma_e sigma_o of a fused pair is at least 4/25; the
     all-positive quark triples need |u| = sqrt(1 - 4 delta) of 0.75 to 0.87 at both scales: no pairing of two hands
-    under delta = alpha omega can give them. (The lightest-down-negative branch needs 0.58 to 0.60.)"""
+    under delta = sigma_e sigma_o can give them. (The lightest-down-negative branch needs 0.58 to 0.60.)"""
     assert H.largest_pair_u() == Fraction(3, 5)
-    floor = QA.alpha_omega(H.largest_pair_u())
+    floor = QA.side_product(H.largest_pair_u())
     assert floor == Fraction(4, 25)
     for branch in ("up", "down", "minus_up"):
         for scale in ("quoted", "common"):
@@ -156,7 +156,7 @@ def test_no_pair_of_roots_reaches_the_quark_angles() -> None:
 
 
 def test_one_hop_a_colour_guide() -> None:
-    """A guide, not fixed by the structure: delta = alpha omega/3 for the quarks (one hop instead of one tick) gives
+    """A guide, not fixed by the structure: delta = sigma_e sigma_o/3 for the quarks (one hop instead of one tick) gives
     0.0824 (up) and 0.0833 (down). Up: inside the scheme spread at the quoted scales (both branches), 1.6 and 1.1
     spreads off at one scale; down: 4.5 to 11.9 spreads off. A hit at the quoted scales only, where the scheme spread
     is the window."""

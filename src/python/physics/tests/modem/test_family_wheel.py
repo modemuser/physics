@@ -27,11 +27,11 @@ import sys
 import numpy as np
 import sympy as sp
 
-from physics import alphabet, observer
 from physics.machine.tick import DAY
 from physics.modem import family_wheel as FW
 from physics.modem import families_from_the_side as FS
 from physics.modem import projection as PR
+from physics.particles import koide_table as KT
 from physics.particles import quark_angle as QA
 from physics.tests.targets import expected_failure
 
@@ -71,8 +71,9 @@ def test_the_colour_triangle_has_one_centre() -> None:
 def test_brannens_invariants_of_a_triple() -> None:
     """For sqrt m_k = 1 + sqrt2 cos(delta + k turn/3) (projection.koide_sqrt_masses): r^2 = 2, Q = (1 + r^2/2)/3 = 2/3,
     the folded phase is delta, and cos^2 of the triple's angle to (1, 1, 1) is 1/(3Q) (Koide's 45 degrees). The same
-    (A, r, delta) as quark_angle.koide_parameters (whose r is this r over sqrt2)."""
-    d = observer.from_u(observer.THIRDS_U).angle_per_tick
+    (A, r, delta) as quark_angle.koide_parameters (whose r is this r over sqrt2). Shown at the leptons' phase, the side
+    product sigma_e sigma_o = 2/9 (koide_table.phase)."""
+    d = float(KT.phase("leptons"))
     g = PR.koide_sqrt_masses(d)
     w = FW.wheel(g)
     assert abs(float(w.r2) - 2) < 1e-12 and abs(FW.folded_phase(w) - d) < 1e-12
@@ -153,12 +154,12 @@ def test_the_wheels_along_theta() -> None:
 
 
 def test_what_koide_asks_of_theta() -> None:
-    """Along theta, r^2 = 2 asks A^2 = |P_F theta|^2/3 = 2/9 = alpha omega at the thirds (the share product); the
-    centres' readings are thirds of whole numbers, A^2 in {1/9, 4/9, 16/9}."""
+    """Along theta, r^2 = 2 asks A^2 = |P_F theta|^2/3 = 2/9, the leptons' side product sigma_e sigma_o
+    (koide_table.phase); the centres' readings are thirds of whole numbers, A^2 in {1/9, 4/9, 16/9}."""
     th = FW.axes()["theta"]
     need = FW.norm(FW.plane("family") * th) / 3
-    a, w = alphabet.alpha_omega_from_u(observer.THIRDS_U)
-    assert need == sp.Rational(a * w)
+    phase = KT.phase("leptons")
+    assert need == sp.Rational(phase.numerator, phase.denominator)
     assert {FW.wheel(FW.readings(t, th)).A ** 2 for t in FW.family_triangles()} == \
         {sp.Rational(1, 9), sp.Rational(4, 9), sp.Rational(16, 9)}
 
@@ -237,13 +238,12 @@ def test_every_phase_is_algebraic() -> None:
 
 def test_the_measured_wheels() -> None:
     """The measured charged leptons (particles.measured): r^2 = 2 to the masses' precision and the folded phase within
-    a hundred-thousandth of the observer's angle per tick at the thirds, alpha omega (hand_pairing's delta, an existing
-    law). The three sectors' |cos 3 delta| differ, so one axis (one |cos 3 delta| for every kind) cannot carry all
+    a hundred-thousandth of the leptons' side product sigma_e sigma_o (hand_pairing's delta, an existing law). The three sectors' |cos 3 delta| differ, so one axis (one |cos 3 delta| for every kind) cannot carry all
     three."""
     m = {s: FW.measured_wheel(s) for s in FW.SECTORS}
     lep = m["charged leptons"]
     assert abs(lep.r2 - 2) < 1e-4
-    assert abs(lep.delta - observer.from_u(observer.THIRDS_U).angle_per_tick) < 1e-5
+    assert abs(lep.delta - float(KT.phase("leptons"))) < 1e-5
     c = sorted(abs(w.cos3delta) for w in m.values())
     assert c[1] - c[0] > 1e-2 and c[2] - c[1] > 1e-2, c
 
@@ -261,8 +261,8 @@ def test_target_koides_two_thirds_from_the_triangle() -> None:
 
 def test_target_brannens_phase_from_the_triangle() -> None:
     """Target: Brannen's phase of the charged leptons (measured, particles.measured: delta = 0.22222 rad) from the
-    family triangle. Reached (run 2609): the centre-and-arm table's phase is hand_pairing's alpha omega = 2/9 rad, the
-    observer's angle in radians. (Every phase of a projection along one axis is algebraic, never 2/9 rad.)"""
+    family triangle. Reached (run 2609): the centre-and-arm table's phase is hand_pairing's sigma_e sigma_o = 2/9 rad,
+    the side product of the leptons' joined pair, in radians. (Every phase of a projection along one axis is algebraic, never 2/9 rad.)"""
     from physics.particles import koide_table as KT
     lep = FW.measured_wheel("charged leptons")
     assert abs(float(KT.phase("leptons")) - lep.delta) < 1e-4

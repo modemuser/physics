@@ -9,7 +9,7 @@ The vocabulary, each read from the structure:
     tick_thirtieths()   the tick's angles on R^8 in thirtieths of a turn (positive ones: 6, 10, 12, 15)
     smallest_turn()     E8's Coxeter element's smallest angle, one thirtieth of a turn
     ladder()            the holon's |u| over its 240 roots (machine.reflect.sides): 0, 1/19, 1/5, 1/3
-    thirds()            the shares (alpha, omega) at u = 1/3: (1/3, 2/3)
+    thirds()            the side shares (sigma_o, sigma_e) at the side u = 1/3: (1/3, 2/3)
     PHI                 the ring of five's golden ratio
     structural_angles() k/DAY of a turn and its half, k in the tick's angles and the smallest turn
 
@@ -41,9 +41,9 @@ from numpy.typing import NDArray
 from physics import alphabet
 from physics import e8
 from physics.alphabet import DALETH as DAY
-from physics.alphabet import alpha_omega_from_u
 from physics.machine import reflect, tick
 from physics.particles import measured
+from physics.particles.hand_pairing import shares as side_shares   # (sigma_o, sigma_e) at a side |u|
 
 PHI = alphabet.phi()          # the golden ratio, forced (no setting): 2 cos(turn/10)
 GOLDEN_POWERS = range(1, len(e8.THETA) + 1)     # n = 1 .. 8, the rank
@@ -123,8 +123,8 @@ def ladder() -> tuple[Fraction, ...]:
 
 
 def thirds() -> tuple[Fraction, Fraction]:
-    """(alpha, omega) at the top of the ladder"""
-    return alpha_omega_from_u(ladder()[-1])
+    """the side shares (sigma_o, sigma_e) = ((1 - u)/2, (1 + u)/2) at the top of the side ladder"""
+    return side_shares(ladder()[-1])
 
 
 @lru_cache(maxsize=1)
@@ -143,7 +143,7 @@ def structural_phases() -> tuple[Fraction, ...]:
 # -- the single-number shapes -------------------------------------------------------------------------------------------
 
 def _rationals() -> dict[str, float]:
-    qs = {d for u in ladder() for x in (*alpha_omega_from_u(u), (1 - u * u) / 4) for d in (Fraction(x).denominator,)}
+    qs = {d for u in ladder() for x in (*side_shares(u), (1 - u * u) / 4) for d in (Fraction(x).denominator,)}
     qs = {q for q in qs if 1 < q <= DAY} | {DAY}
     vals = {Fraction(p, q) for q in qs for p in range(1, q)}
     return {f"{v.numerator}/{v.denominator}": float(v) for v in sorted(vals)}
@@ -172,9 +172,9 @@ def _golden() -> dict[str, float]:
 def _thirds() -> dict[str, float]:
     out = {}
     for u in ladder():
-        a, w = alpha_omega_from_u(u)
-        for name, v in (("alpha", a), ("omega", w), ("alpha omega", a * w), ("alpha^2", a * a), ("omega^2", w * w),
-                        ("alpha/2", a / 2), ("omega/2", w / 2)):
+        a, w = side_shares(u)
+        for name, v in (("sigma_o", a), ("sigma_e", w), ("sigma_e sigma_o", a * w), ("sigma_o^2", a * a),
+                        ("sigma_e^2", w * w), ("sigma_o/2", a / 2), ("sigma_e/2", w / 2)):
             out[f"{name} at u={u}"] = float(v)
     return out
 
@@ -185,8 +185,8 @@ def _small_turn() -> dict[str, float]:
             "lambda_CKM^2": measured.review("lambda").value ** 2}
     out = {}
     for name, l2 in lams.items():
-        for fname, f in (("", 1), ("/2", Fraction(1, 2)), ("*2", 2), ("*alpha", a), ("*omega", w),
-                         ("*alpha omega", a * w)):
+        for fname, f in (("", 1), ("/2", Fraction(1, 2)), ("*2", 2), ("*sigma_o", a), ("*sigma_e", w),
+                         ("*sigma_e sigma_o", a * w)):
             out[f"{name}{fname}"] = l2 * float(f)
     return out
 

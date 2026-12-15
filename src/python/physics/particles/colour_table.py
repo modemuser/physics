@@ -31,9 +31,10 @@ colour over three, an average and no spectrum of the table). On the singlet fami
 lepton circulant d = 1, c = s u: moving through colour adds nothing to |c|/d = 1/sqrt2. For any mean of family-moving
 steps the singlet's |c|/d is s |mean of the phases| <= s.
 
-The phase per family step, three rules from the package's counts: tick, alpha omega at the sector's |u| (run 2609);
-shared, that over the clocks the joint step advances (family and colour: 2; leptons 1); rolling, that times the rolling
-steps of one family loop over the steps of the cell's own orbit (5/15 quarks, 5/5 leptons).
+The phase per family step, three rules from the package's counts: tick, the side product sigma_e sigma_o at the
+sector's side |u| (run 2609); shared, that over the clocks the joint step advances (family and colour: 2; leptons 1);
+rolling, that times the rolling steps of one family loop over the steps of the cell's own orbit (5/15 quarks, 5/5
+leptons).
 
 The clock of two (F6). The tick is 1 + W2 + W3 + W5 on the eight directions. W^(DAY/2) is the clock of two alone: the
 reflection in the W root. It fixes every right-handed root and exchanges the doublet's members. The hand

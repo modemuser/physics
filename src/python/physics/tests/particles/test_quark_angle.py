@@ -27,15 +27,18 @@ def test_the_form_round_trips() -> None:
     assert math.isclose(K.q_of_r(1.0), 2 / 3)
 
 
-def test_the_holon_ladder_of_u_from_its_roots() -> None:
-    """|u| = |E_e - E_o|/(E_e + E_o) over the 240 roots takes four values, 0, 1/19, 1/5, 1/3, and the package's
-    observer gives the same angle per tick alpha omega = (1 - u^2)/4 at each: 1/4, 90/361, 6/25, 2/9."""
-    from physics import observer
+def test_the_holon_ladder_of_u_and_its_side_products() -> None:
+    """|u| = |E_e - E_o|/(E_e + E_o) over the 240 roots takes four values, 0, 1/19, 1/5, 1/3, and the side product
+    sigma_e sigma_o = E_e E_o/(E_e + E_o)^2 = (1 - u^2)/4 of every root is the ladder's at its |u|: 1/4, 90/361,
+    6/25, 2/9."""
+    from physics import e8
+    from physics.machine import reflect
     us = K.holon_u_values()
     assert us == (Fraction(0), Fraction(1, 19), Fraction(1, 5), Fraction(1, 3)), us
-    for u in us:
-        assert math.isclose(float(K.alpha_omega(u)), observer.from_u(u).angle_per_tick, rel_tol=1e-12)
-    assert [K.alpha_omega(u) for u in us] == [Fraction(1, 4), Fraction(90, 361), Fraction(6, 25), Fraction(2, 9)]
+    for r in e8.ROOTS:
+        ev, od = reflect.sides(r)
+        assert K.side_product(abs(Fraction(ev - od, ev + od))) == Fraction(ev * od, (ev + od) ** 2)
+    assert [K.side_product(u) for u in us] == [Fraction(1, 4), Fraction(90, 361), Fraction(6, 25), Fraction(2, 9)]
 
 
 def test_u_is_fixed_by_the_kind_of_root() -> None:
@@ -97,19 +100,19 @@ def test_candidates_counted() -> None:
 
 def test_the_hits_at_two_standard_deviations() -> None:
     """The verdict at two standard deviations (errors from the PDG errors only), every triple and both scales: 15
-    verdicts. The leptons hit alpha omega(1/3) and r = 1 (the control). Of the quark triples, (-s, c, b) at one scale
+    verdicts. The leptons hit sigma_e sigma_o(1/3) and r = 1 (the control). Of the quark triples, (-s, c, b) at one scale
     has r within 1.1 sigma of r^2 = 1 + 1/19 (it leaves at the world's stronger alpha_s, see lab notes). The ladder's
-    nearest candidates: alpha omega(1/3)/3 = 2/27 for the up triple's delta, r(+1/5) (r^2 = 6/5, Q = 11/15, the lepton
+    nearest candidates: sigma_e sigma_o(1/3)/3 = 2/27 for the up triple's delta, r(+1/5) (r^2 = 6/5, Q = 11/15, the lepton
     doublet's u) for the down triple's r. The up and down triples on the ladder are the targets
     test_the_quark_angles_come_from_the_ladder and test_the_quark_radii_come_from_the_ladder."""
     v = K.verdicts(n_sigma=2)
     assert len(v) == 15
-    assert v["leptons", "quoted"]["delta"] == ["alpha omega(1/3)"], v["leptons", "quoted"]
+    assert v["leptons", "quoted"]["delta"] == ["sigma_e sigma_o(1/3)"], v["leptons", "quoted"]
     assert v["leptons", "quoted"]["r"] == ["r(0)"]
     assert v["minus_strange_charm_bottom", "common"]["r"] == ["r(+1/19)"]
     assert abs(v["minus_strange_charm_bottom", "common"]["nearest_r"][1]) < 1.1
     for scale in ("quoted", "common"):
-        assert v["up", scale]["nearest_delta"][0] == "alpha omega(1/3)/3"
+        assert v["up", scale]["nearest_delta"][0] == "sigma_e sigma_o(1/3)/3"
         assert v["down", scale]["nearest_r"][0] == "r(+1/5)"
 
 
@@ -125,7 +128,7 @@ def _family_triples_hit(what: str) -> dict[str, bool]:
                   "(run 2570)")
 def test_the_quark_angles_come_from_the_ladder() -> None:
     """Target (PDG masses): the up triple's and the down triple's Koide angle delta is a candidate of the holon's
-    ladder within two standard deviations, on one branch at one scale, as the leptons' is alpha omega(1/3)."""
+    ladder within two standard deviations, on one branch at one scale, as the leptons' is sigma_e sigma_o(1/3)."""
     hit = _family_triples_hit("delta")
     assert hit["up"] and hit["down"], hit
 
@@ -155,7 +158,7 @@ def test_no_law_picks_the_x_for_the_leptons() -> None:
     give angles within 0.001 of 1/4: all miss the measured deltas by thousands of their errors."""
     assert K.yukawa_pair_u() == {"leptons": Fraction(1, 7), "up": Fraction(1, 31), "down": Fraction(1, 33)}
     lep = K.triple("leptons")
-    for delta in (K.kind_law_delta()["leptons"], K.alpha_omega(K.yukawa_pair_u()["leptons"])):
+    for delta in (K.kind_law_delta()["leptons"], K.side_product(K.yukawa_pair_u()["leptons"])):
         assert abs(float(delta) - lep.delta) > 1000 * lep.delta_err
 
 

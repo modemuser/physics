@@ -6,10 +6,11 @@ right-handed rows and the ten neutral L roots as the columns (the ring orbits ar
 in the seesaw, masses.ring_orbits).
 
 The rule, applied unchanged (hand_pairing, fixed on the leptons): the joined pairs are the non-zero entries of the
-lifted day's Dirac block; each pair fused into one vector has |u|, and the phase is delta = alpha omega = (1 - u^2)/4,
-read in the unit config.get("family_phase_unit") names. On ring|L0 the day joins 60 pairs, each a Yukawa vertex
-(b - a a standing root), each with the leptons' entry size, each sharing a ring place (no joined lepton pair does),
-all fused to |u| = 1/13: delta_nu = 42/169 rad, against the leptons' 2/9 (a shift of 40/1521).
+lifted day's Dirac block; each pair fused into one vector has a side |u|, and the phase is the side product
+delta = sigma_e sigma_o = (1 - u^2)/4, read in the unit config.get("family_phase_unit") names. On ring|L0 the day
+joins 60 pairs, each a Yukawa vertex (b - a a standing root), each with the leptons' entry size, each sharing a ring
+place (no joined lepton pair does), all fused to |u| = 1/13: delta_nu = 42/169 rad, against the leptons' 2/9 (a shift
+of 40/1521).
 
 The table is the one koide_table builds (config.get("family_root_table"), the three events of two round the family
 cycle) at delta_nu:
@@ -103,8 +104,9 @@ def rule_u() -> frozenset:
 
 
 def phase() -> Fraction:
-    """delta_nu = alpha omega at the joined pairs' |u| (one |u|, so one phase), in the unit's number."""
-    (d,) = {QA.alpha_omega(u) for u in rule_u()}
+    """delta_nu = sigma_e sigma_o, the side product at the joined pairs' side |u| (one |u|, so one phase), in the
+    unit's number."""
+    (d,) = {QA.side_product(u) for u in rule_u()}
     return d
 
 

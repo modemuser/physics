@@ -33,10 +33,10 @@ from fractions import Fraction
 from functools import lru_cache
 from typing import Any, Callable
 
-from physics import alphabet, codata, observer, quantum, si
+from physics import alphabet, codata, quantum, si
 from physics.modem import projection, unification
 from physics.nuclei import few_body, nucleon_views
-from physics.particles import hadrons, kinematics, masses, measured as PM
+from physics.particles import hadrons, kinematics, koide_table, masses, measured as PM
 
 BORROWED_LAWS: tuple[str, ...] = ()
 
@@ -130,10 +130,15 @@ def _koide_tau() -> float:
     return quantum.koide_tau_from(_mev("S003M"), _mev("S004M"))
 
 
+def _lepton_phase() -> float:
+    """the leptons' phase: sigma_e sigma_o, the side product of the joined pair's sides (9, 18), 2/9
+    (koide_table.phase; the same pair's tick shares give alpha omega = 6/25, modem.two_pairs)"""
+    return float(koide_table.phase("leptons"))
+
+
 def _lepton_masses() -> list[float]:
-    """Koide's form at the observer's angle per tick at the thirds, alpha omega (2/9), lightest first."""
-    delta = observer.from_u(observer.THIRDS_U).angle_per_tick
-    return sorted(x * x for x in projection.koide_sqrt_masses(delta))
+    """Koide's form at the leptons' side product sigma_e sigma_o (2/9), lightest first."""
+    return sorted(x * x for x in projection.koide_sqrt_masses(_lepton_phase()))
 
 
 def _proton_lifetime(i: int, j: int) -> float:
@@ -242,7 +247,7 @@ COMPARISONS: tuple[Comparison, ...] = (
                (_ESTABLISHED + "test_H_096_koide_tau_prediction_2026",), ("S035M",), "MeV"),
     Comparison("koide_Q", "Koide's Q of the three measured charged leptons",
                r"Q=\frac{\sum m_\ell}{(\sum \sqrt{m_\ell})^2}=\frac23",
-               lambda: projection.koide_ratio(observer.from_u(observer.THIRDS_U).angle_per_tick),
+               lambda: projection.koide_ratio(_lepton_phase()),
                ("S003M", "S004M", "S035M"), quantum.koide_Q, rel(rel_tol=1e-5),
                (_ESTABLISHED + "test_H_089_koide_Q_two_thirds_alone",), ()),
     Comparison("muon_electron_ratio", "muon to electron mass ratio, Koide's form at delta = alpha omega",

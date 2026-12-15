@@ -39,8 +39,8 @@ event's s and the triangle's |lambda|/|x| are one number, 1/sqrt2, from two coun
 
 The phase. u = spiral(delta/turn) with delta = sigma_e sigma_o = (1 - u_pair^2)/4 at the joined pairs' side |u_pair|
 (particles.hand_pairing, run 2576): the product of the fused pair's side shares, in radians, 2/9 for the leptons. It
-reads the sides, not the ticks: the tick shares of the same pair give alpha omega = 6/25 (tests/modem/test_two_pairs.py). delta/turn is
-no ratio of whole numbers: the phase enters as the observer's angle, not as a part of the turn.
+reads the sides, not the ticks: the tick shares of the same pair give alpha omega = 6/25 (tests/modem/test_two_pairs.py).
+delta/turn is no ratio of whole numbers: the phase enters as the sides' product in radians, not as a part of the turn.
 
 The table of a sector (table) is the events of two at the sector's own phase: the table hand_pairing's "triangle" law
 names (r = 1 for every sector). The choice of this construction among the four above is the run's: it is the one

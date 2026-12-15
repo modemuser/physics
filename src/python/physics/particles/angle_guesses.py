@@ -18,14 +18,14 @@ the year (alphabet).
 
 Uniform forms (one rule, each sector reading its own slot; the leptons' exact values are the filter):
     delta   n/X (n = 1, 2, 3);  (2/9) (X_lep/X)^(+-1) (the leptons' angle carried by each sector's slot);
-            alpha omega(X/Y) = (1 - (X/Y)^2)/4;
-    r^2     omega/(2 alpha) at u = X/Y (the shares law of run 2576);  1 + X/Y;  1 - X/Y;  X/Y.
+            sigma_e sigma_o(X/Y) = (1 - (X/Y)^2)/4 (the side product at u = X/Y);
+    r^2     sigma_+/(2 sigma_-) at u = X/Y (the shares law of run 2576);  1 + X/Y;  1 - X/Y;  X/Y.
 A form passes the leptons when its lepton value lies within 2 of their PDG errors; it is then scored on the quark
 branches: narrow window 2 PDG errors at one scale, wide window the larger of that and the scheme spread. A double hit
 is an up branch and a down branch at once. The double hits chance gives: over the passing forms, the sum of
 p_up p_down, p the share of the domain (delta in [0, pi/3], r in [0, sqrt2]) the sector's windows cover.
 
-Free forms (per sector, any slot or count): delta = p/q, delta = alpha omega(a/b), r^2 = omega/(2 alpha) at a/b,
+Free forms (per sector, any slot or count): delta = p/q, delta = sigma_e sigma_o(a/b), r^2 = sigma_+/(2 sigma_-) at a/b,
 r^2 = 1 +- a/b, r^2 = p/q, all numbers from the vocabulary. Their distinct values are counted, and at each target the
 local chance is the share of the band [t/2, 3t/2] the candidates' windows cover: how likely a value there is to fall
 next to some candidate.
@@ -48,9 +48,9 @@ QUARK_SECTORS = {"up": ("up", "minus_up"), "down": ("down", "minus_down")}
 PARTS = ("doublet", "singlet", "fused", "colour sum", "mediant")
 READS = ("lo", "hi", "E", "D")
 NUMERATORS = (1, 2, 3)
-DELTA_FAMILIES = ("n/X", "lepton scaled", "alpha omega")
+DELTA_FAMILIES = ("n/X", "lepton scaled", "sigma_e sigma_o")
 R_FAMILIES = ("shares", "1+u", "1-u", "X/Y")
-FREE_SHAPES = ("p/q", "alpha omega(a/b)", "r shares", "r 1+-u", "r p/q")
+FREE_SHAPES = ("p/q", "sigma_e sigma_o(a/b)", "r shares", "r 1+-u", "r p/q")
 BAND = Fraction(1, 2)                                           # the local band [t (1 - BAND), t (1 + BAND)]
 
 
@@ -166,7 +166,7 @@ def uniform_forms() -> dict[str, dict[str, tuple]]:
         out["lepton scaled"][f"2/9 x lep/{x}"] = tuple(lep * Fraction(xv[0], v) for v in xv)
         out["lepton scaled"][f"2/9 x {x}/lep"] = tuple(lep * Fraction(v, xv[0]) for v in xv)
     for name, u in _ratios():
-        out["alpha omega"][name] = tuple(QA.alpha_omega(q) for q in u)
+        out["sigma_e sigma_o"][name] = tuple(QA.side_product(q) for q in u)
         out["shares"][name] = tuple(H.r_squared(q, "shares") for q in u)
         out["1+u"][name] = tuple(1 + q for q in u)
         out["1-u"][name] = tuple(1 - q for q in u)
@@ -258,8 +258,8 @@ def free_candidates(shape: str) -> dict[Fraction, str]:
             elif shape == "r p/q":
                 put(q, f"{a}/{b}", "r")
             elif q < 1:
-                if shape == "alpha omega(a/b)":
-                    put(QA.alpha_omega(q), f"alpha omega({a}/{b})", "delta")
+                if shape == "sigma_e sigma_o(a/b)":
+                    put(QA.side_product(q), f"sigma_e sigma_o({a}/{b})", "delta")
                 elif shape == "r shares":
                     put(H.r_squared(q, "shares"), f"shares({a}/{b})", "r")
                 elif shape == "r 1+-u":

@@ -97,7 +97,7 @@ def test_CRY_NEW_27_signed_2p_and_u2_comparison() -> None:
         res: dict[str, Any] = feynman_kac.signed_2p_and_u2_test()
     assert res["weyl_minus_one_in_E8"] is True
     assert res["Pi5_neg_is_minus_Pi5"] is True
-    assert res["W_u2_equals_minus_u2"] is True
+    assert res["w_u2_equals_minus_u2"] is True
     assert res["bcc_inversion_preserves_parity"] is True
 
     c2p: dict[str, Any] = res["chronon_pair_2p"]

@@ -22,10 +22,10 @@ $N=\alpha/\omega$	einstein	$d\tau=N\,dt$, $N^2=1-2M/R$	test:laws/test_views_of_t
 $N=\alpha/\omega$	quantum	$N=P_\downarrow/P_\uparrow=\tan^2(\theta/2)$	test:laws/test_views_of_the_basics.py::test_quantum_N_is_the_ratio_of_born_weights
 $N=\alpha/\omega$	statistical	$N=e^{(\varepsilon-\mu)/k_BT}$, $f=1/(1+N)$	test:laws/test_views_of_the_basics.py::test_statistical_N_is_the_odds_of_the_fermi_function
 $N=\alpha/\omega$	newton	$N\approx1+\Phi/c^2$, $\Phi=-GM/r$	test:laws/test_views_of_the_basics.py::test_newton_N_is_one_plus_the_potential_over_c_squared
-$4\alpha\omega=1-u^2$	einstein	$4\alpha\omega=1/\gamma^2=m^2/E^2$	test:laws/test_views_of_the_basics.py::test_einstein_u_is_v_over_c_and_4_alpha_omega_is_one_over_gamma_squared
-$4\alpha\omega=1-u^2$	quantum	$4\alpha\omega=\sin^2\theta=\langle\sigma_x\rangle^2+\langle\sigma_y\rangle^2$	test:laws/test_views_of_the_basics.py::test_quantum_4_alpha_omega_is_the_transverse_polarisation_squared
-$4\alpha\omega=1-u^2$	statistical	$4\alpha\omega=\mathrm{Var}(\sigma)=1-\langle\sigma\rangle^2$	test:laws/test_views_of_the_basics.py::test_statistical_4_alpha_omega_is_the_variance
-$4\alpha\omega=1-u^2$	newton	$4\alpha\omega\approx1-v^2/c^2$	test:laws/test_views_of_the_basics.py::test_newton_u_and_4_alpha_omega_in_the_slow_limit
+$4\sigma_e\sigma_o=1-u^2$	einstein	$4\sigma_e\sigma_o=1/\gamma^2=m^2/E^2$	test:laws/test_views_of_the_basics.py::test_einstein_u_is_v_over_c_and_4_alpha_omega_is_one_over_gamma_squared
+$4\sigma_e\sigma_o=1-u^2$	quantum	$4\sigma_e\sigma_o=\sin^2\theta=\langle\sigma_x\rangle^2+\langle\sigma_y\rangle^2$	test:laws/test_views_of_the_basics.py::test_quantum_4_alpha_omega_is_the_transverse_polarisation_squared
+$4\sigma_e\sigma_o=1-u^2$	statistical	$4\sigma_e\sigma_o=\mathrm{Var}(\sigma)=1-\langle\sigma\rangle^2$	test:laws/test_views_of_the_basics.py::test_statistical_4_alpha_omega_is_the_variance
+$4\sigma_e\sigma_o=1-u^2$	newton	$4\sigma_e\sigma_o\approx1-v^2/c^2$	test:laws/test_views_of_the_basics.py::test_newton_u_and_4_alpha_omega_in_the_slow_limit
 $1/T=\ln(\alpha/\omega)$	einstein	$\nu'/\nu=\sqrt N$, $1/T=2\ln(\nu'/\nu)$	test:laws/test_views_of_the_basics.py::test_einstein_inverse_T_is_twice_the_log_of_the_doppler_factor
 $1/T=\ln(\alpha/\omega)$	quantum	$\hat w=e^{-H/k_BT}/Z$, $\ln(w_{22}/w_{11})=-\Delta E/k_BT$	test:laws/test_views_of_the_basics.py::test_quantum_inverse_T_is_the_gibbs_ratio_of_a_two_level_state
 $1/T=\ln(\alpha/\omega)$	statistical	$p_2/p_1=e^{-\Delta E/k_BT}$	test:laws/test_views_of_the_basics.py::test_statistical_inverse_T_is_the_boltzmann_ratio_of_two_weights

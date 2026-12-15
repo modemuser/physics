@@ -102,7 +102,7 @@ class Proton:
         )
 
     def charges(self) -> tuple[Fraction, Fraction, Fraction]:
-        """Weak/EM charges in the proton's co-moving tick-0 frame (invariant under W)."""
+        """Weak/EM charges in the proton's co-moving tick-0 frame (invariant under w)."""
         q0, q1, q2 = self._at_tick_zero()
         return (
             particles.particle(q0).charge,
@@ -111,7 +111,7 @@ class Proton:
         )
 
     def hypercharges(self) -> tuple[Fraction, Fraction, Fraction]:
-        """Hypercharge Y = -dc/6 at the instantaneous tick (invariant under W even without un-ticking)."""
+        """Hypercharge Y = -dc/6 at the instantaneous tick (invariant under w even without un-ticking)."""
         return (
             particles.particle(self.quarks[0]).Y,
             particles.particle(self.quarks[1]).Y,
@@ -151,11 +151,11 @@ class Proton:
         return 0.0 if val < 1e-12 else val
 
     def tick_step(self, steps: int = 1) -> Proton:
-        """Advance all three constituent quarks by `steps` ticks under W."""
-        W = np.linalg.matrix_power(tick.tick_matrix(), steps % tick.DAY)
+        """Advance all three constituent quarks by `steps` ticks under w."""
+        w = np.linalg.matrix_power(tick.tick_matrix(), steps % tick.DAY)
         new_quarks: list[e8.Root] = []
         for q in self.quarks:
-            q_next = tuple(int(x) for x in (W @ np.array(q, dtype=np.int64)))
+            q_next = tuple(int(x) for x in (w @ np.array(q, dtype=np.int64)))
             new_quarks.append(q_next)
         return Proton((new_quarks[0], new_quarks[1], new_quarks[2]), t=(self.t + steps) % tick.DAY)
 
@@ -661,8 +661,8 @@ def tick_one_day_roundtrip(mva: MinimalAtom) -> dict[str, Any]:
     I = alphabet.i()  # the chronon's i
     # 1. Discrete 4-holon core (Machine -> 30 ticks -> BitStream -> Modem -> View)
     core_roots_0 = (mva.electron_root, *mva.proton.quarks)
-    W30 = np.linalg.matrix_power(tick.tick_matrix(), tick.DAY)
-    core_roots_30 = tuple(tuple(int(v) for v in (W30 @ np.array(r, dtype=np.int64))) for r in core_roots_0)
+    w30 = np.linalg.matrix_power(tick.tick_matrix(), tick.DAY)
+    core_roots_30 = tuple(tuple(int(v) for v in (w30 @ np.array(r, dtype=np.int64))) for r in core_roots_0)
     roots_preserved = (core_roots_30 == core_roots_0)
 
     p_after_day = mva.proton.tick_step(tick.DAY)

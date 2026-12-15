@@ -29,7 +29,7 @@ def _mva() -> hydrogen.MinimalAtom:
 
 
 def test_CRY_NEW_22_proton_singlet_tick_and_gluon_exchange() -> None:
-    """Proton three-quark colour singlets close on the lepton axis and stay singlets under tick W and gluon bracket exchange."""
+    """Proton three-quark colour singlets close on the lepton axis and stay singlets under tick w and gluon bracket exchange."""
     counts = hydrogen.Proton.all_singlet_counts()
     assert counts["ubar(u)+ubar(u)+Q(-1/3)"]["ordered_count"] == 750
     assert counts["ubar(u)+ubar(u)+dbar"]["ordered_count"] == 1500

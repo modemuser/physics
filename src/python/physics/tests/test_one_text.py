@@ -558,8 +558,8 @@ TICK_AS_CAPITAL_W = re.compile(
     r"|(?<![A-Za-z\\_])W_\{?[235]\b"                                    # the tick's clocks w_2, w_3, w_5
     r"|\btick(?:'s)? \$?W\b(?![-(])"                                    # "the tick W"
 )
-# Not yet: atoms/, config.py and scoreboard.py follow when the agent working there is done (15 Dec).
-TICK_W_NOT_YET = ("atoms/", "config.py", "scoreboard.py", "tests/atoms/", "tests/test_scoreboard.py", "tests/test_config.py")
+# Every module is checked (atoms, config and the scoreboard followed on 15 Dec).
+TICK_W_NOT_YET: tuple[str, ...] = ()
 
 
 def _strings_and_comments(path: Path):

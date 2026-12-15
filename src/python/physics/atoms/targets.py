@@ -89,7 +89,7 @@ TARGETS: list[Target] = [
            lambda: _ratio(binding('H I', 3), binding('H I', 1)), "the screen's attraction (the way back)",
            predict=_predict_A02),
     Target('A-03', "hydrogen: fine structure, (2p 3/2 - 2p 1/2)/B_1 (Dirac: alpha^2/16)",
-           lambda: _split('H I', '2p', '3/2', '2p', '1/2'), "alpha from the structure; the odd half D = W - W^-1 (the hand)"),
+           lambda: _split('H I', '2p', '3/2', '2p', '1/2'), "alpha from the structure; the odd half D = w - w^-1 (the hand)"),
     Target('A-04', "hydrogen: Lamb shift, (2s 1/2 - 2p 1/2)/B_1",
            lambda: _split('H I', '2s', '1/2', '2p', '1/2'), "the screen's phases felt by a bound walker",
            predict=_predict_A04),

@@ -133,7 +133,7 @@ def test_hydrogen_as_four_holons_the_two_seesaws_sum_to_nothing() -> None:
     two sides balance, at rest."""
     import numpy as np
     from physics.machine import tick
-    W = tick.tick_matrix()
+    w = tick.tick_matrix()
     zero = [(k, l, m, j) for k in SLOTS for l in SLOTS for m in SLOTS for j in SLOTS
             if not any(S.proton(k) + S.electron(l) + S.neutron(m) + S.neutrino(j))]
     assert Counter((k == j, l == m, k == l) for k, l, m, j in zero) == Counter(
@@ -150,8 +150,8 @@ def test_hydrogen_as_four_holons_the_two_seesaws_sum_to_nothing() -> None:
             continue
         q = [np.array(f(x)) for f, x in ((S.proton, k), (S.electron, l), (S.neutron, m), (S.neutrino, j))]
         for t in range(30):
-            Wt = np.linalg.matrix_power(W, t)
-            got = tuple(role.get(tuple(int(x) for x in Wt @ v)) for v in q)
+            wt = np.linalg.matrix_power(w, t)
+            got = tuple(role.get(tuple(int(x) for x in wt @ v)) for v in q)
             assert got == (("p", "e", "n", "nu") if t % 2 == 0 else ("n", "nu", "p", "e"))
     for f in (S.proton, S.electron, S.neutron, S.neutrino):
         assert {energy(f(k)) for k in SLOTS} == {15}

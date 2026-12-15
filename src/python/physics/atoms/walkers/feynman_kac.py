@@ -1121,7 +1121,7 @@ def signed_2p_and_u2_test(
         "config_sign_source": str(config.get("fk_sign_source")),
         "weyl_minus_one_in_E8": weyl_m1_in_e8,
         "Pi5_neg_is_minus_Pi5": inv_map_ok,
-        "W_u2_equals_minus_u2": u2_flips_per_tick,
+        "w_u2_equals_minus_u2": u2_flips_per_tick,
         "bcc_inversion_preserves_parity": bcc_inversion_preserves_parity,
         "chronon_pair_2p": {
             "axes": chronon_axes,
@@ -1479,7 +1479,7 @@ def claims_table() -> list[dict[str, Any]]:
             "put_ins": ["fk_alpha", "fk_dtau", "fk_box_L", "fk_sign_source", "reflection_order"],
         },
         {
-            "claim": "Period-2 flip of u2 (W u2 = -u2, tested both per tick and per hop) preserves spatial inversion parity on BCC and yields even 1s or staggered 1s (zero overlap with 2p), not 2p.",
+            "claim": "Period-2 flip of u2 (w u2 = -u2, tested both per tick and per hop) preserves spatial inversion parity on BCC and yields even 1s or staggered 1s (zero overlap with 2p), not 2p.",
             "status": "computed",
             "put_ins": ["fk_alpha", "fk_dtau", "reflection_order"],
         },
@@ -1648,7 +1648,7 @@ def format_report(results: dict[str, Any]) -> str:
         [
             "",
             f"--- 4. SIGN FROM {{a, -a}} VS PERIOD-2 u2 FLIP [wall time: {tm['step4_signed_2p_u2']:.2f}s] ---",
-            f"Structural checks: -1 in W(E8)={s4['weyl_minus_one_in_E8']}, Pi5(-a)=-Pi5(a)={s4['Pi5_neg_is_minus_Pi5']}, W*u2=-u2={s4['W_u2_equals_minus_u2']}, BCC(-x)%2==x%2={s4['bcc_inversion_preserves_parity']}",
+            f"Structural checks: -1 in W(E8)={s4['weyl_minus_one_in_E8']}, Pi5(-a)=-Pi5(a)={s4['Pi5_neg_is_minus_Pi5']}, w*u2=-u2={s4['w_u2_equals_minus_u2']}, BCC(-x)%2==x%2={s4['bcc_inversion_preserves_parity']}",
             f"Chronon pair {{a, -a}} 2p: E_2p={c2p['E_2p_mean']:.7f} (split={c2p['threefold_splitting']:.2e}), orth_err={c2p['max_orthogonality_err']:.2e}",
             f"  SVD overlaps with H_FK 2p={[round(x, 6) for x in c2p['svd_overlaps_H_FK_2p']]}, with net_atom 2p={[round(x, 6) for x in c2p['svd_overlaps_net_2p']]}",
             f"  2s:2p ratio (no exact degeneracy at finite core): E_2s/E_2p={c2p['ratio_2s_to_2p_L40']:.4f} (L=40) -> {c2p['ratio_2s_to_2p_L64']:.4f} (L=64: 2s={c2p['E_2s_L64_over_E1c']:.4f} E1c, 2p={c2p['E_2p_L64_over_E1c']:.4f} E1c)",

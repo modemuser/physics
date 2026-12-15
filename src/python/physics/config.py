@@ -230,7 +230,7 @@ def _make_defaults() -> dict[str, Setting]:
         Setting(
             name="reflection_order",
             value=(4, 2, 3, 5, 1, 6, 7, 8, 0),
-            meaning="Affine E8 simple reflection order defining the tick W = s_4 s_2 ... s_0",
+            meaning="Affine E8 simple reflection order defining the tick w = s_4 s_2 ... s_0",
             kind="put in",
             used_by=(
                 "modem.screen.tick_powers",
@@ -978,7 +978,7 @@ def _make_defaults() -> dict[str, Setting]:
         Setting(
             name="tick_element",
             value="nine reflections",
-            meaning="Which element of order thirty is the tick: 'nine reflections', W = s_0 s_1 ... s_8, E9's Coxeter "
+            meaning="Which element of order thirty is the tick: 'nine reflections', w = s_0 s_1 ... s_8, E9's Coxeter "
                     "element (the steady part and the clocks of 2, 3, 5 side by side); or 'eight reflections', E9's node "
                     "taken back, c' = s_theta W, E8's own Coxeter element (the same three clocks multiplied, no steady "
                     "part; run 2597, tests/machine/test_two_coxeter_elements)",

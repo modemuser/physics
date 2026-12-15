@@ -86,7 +86,7 @@ runs_in = "run_all"
 
 [[rule]]
 number = "8"
-statement = "When two pieces of work are ready, do both at once on disjoint files; never edit a working tree while a batch runs in it."
+statement = "We never work alone: when two pieces of work are ready, do both at once on disjoint files; physics runs go to subagents, site and mechanical batches to a second agent on its own branch, which is never left idle (its next batch is written the turn the last one is done); the coordinator reviews, commits and talks; never edit a working tree while a batch runs in it."
 held_by = "discipline"
 why = "who works where is decided in talk; a lock file a batch leaves in its working tree, refused by the tools, could hold the second half"
 

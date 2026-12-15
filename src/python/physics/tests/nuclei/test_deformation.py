@@ -1,6 +1,7 @@
 """A deformation from the package's own pieces and the first 2+ energy of every even-even nuclide (nuclei.deformation,
-run 2577). Experiments: each test asserts what holds or, named 'owed', exactly how it misses today. The bands round the
-measured comparisons were written after the run saw them, so that a change shows.
+run 2577). Experiments: each test asserts what holds or, named 'owed', what the package lacks today; a measured target
+not reached is an expected failure (tests/targets.py). The bands round the measured comparisons were written after the
+run saw them, so that a change shows.
 
 Run:  cd src/python && PYTHONPATH=. python -m physics.tests.nuclei.test_deformation
 """
@@ -15,6 +16,7 @@ from physics import config
 from physics.nuclei import deformation as D
 from physics.nuclei import measured
 from physics.nuclei import rotor as R
+from physics.tests.targets import expected_failure, run_module
 
 FACTORS = (1.5, 2.0)                       # within a factor of the measured E(2+)
 
@@ -154,26 +156,66 @@ def test_c_the_impure_share_rotates() -> None:
     assert o["n"] == 532 and _close(o["within"][2.0], 0.880, 0.01) and _close(o["rms_log"], 0.466, 0.01)
 
 
-def test_owed_c_misses_where_a_layer_is_small_or_nearly_closed() -> None:
-    """Owed, the misses of (c). (1) The chart's layer 6 to 8 has two seats: one lifted pair closes it again, x~(6) = 0,
-    and eleven light nuclides (He-8, Be-10, C-10 to C-20, O-14, Ne-16, Mg-18: a kind at 6) get no E(2+). (2) One kind two from a closure
-    (0 < X <= 1/10, 26 nuclides): too high by a median e^0.61 = 1.8. (3) The actinides: too high by e^0.35 = 1.4 (their
-    layers 82..126 and 126..184 are filled below half, X median 0.68, while the measured sit at E_rig x 1.1). (4) The
-    doubly closed: Ca-40 1.55 against 3.90 MeV, Pb-208 2.40 against 4.09, O-16 5.06 against 6.92; He-6 and Be-6 14 times
-    too high. (5) Zr-96 and Zr-98: 4.6 to 5.2 times too low (the textbook subshell at 40 is not a chart closure)."""
+LIGHT_AT_SIX = [(2, 6), (4, 6), (6, 4), (6, 6), (6, 8), (6, 10), (6, 12), (6, 14), (8, 6), (10, 6), (12, 6)]
+
+
+def test_c_reads_the_two_seat_layer_as_closed_and_counts_the_near_closures() -> None:
+    """Holds (the package's own numbers). The chart's layer 6 to 8 has two seats: one lifted pair closes it again,
+    x~(6) = 0, so (c) gives no E(2+) to the eleven nuclides with a kind at 6 (He-8, Be-10, C-10 to C-20, O-14, Ne-16,
+    Mg-18), and to no other. 26 nuclides with a measured 2+ have one kind two from a closure (0 < X <= 1/10). The
+    measured E(2+) of these and of the other groups (c) leaves open are the targets below, each within the tighter of
+    FACTORS."""
     rows = D.table("c")
-    assert sorted(k for k, v in rows.items() if not math.isfinite(v.e_pred)) == [
-        (2, 6), (4, 6), (6, 4), (6, 6), (6, 8), (6, 10), (6, 12), (6, 14), (8, 6), (10, 6), (12, 6)]
+    assert sorted(k for k, v in rows.items() if not math.isfinite(v.e_pred)) == LIGHT_AT_SIX
     assert D.lifted_impurity(6) == 0
-    near = [math.log(v.e_pred / v.e_meas) for k, v in rows.items() if 0 < D.impurity(*k) <= 0.1]
-    assert len(near) == 26 and _close(statistics.median(near), 0.61, 0.05), statistics.median(near)
-    assert _close(by_region("c")["actinides"]["median_log"], 0.353, 0.02)
-    for (Z, N), lo, hi in (((20, 20), 2.3, 2.7), ((82, 126), 1.6, 1.8), ((8, 8), 1.3, 1.45)):
-        assert lo < rows[(Z, N)].e_meas / rows[(Z, N)].e_pred < hi, (Z, N)
-    for k in ((2, 4), (4, 2)):
-        assert 13 < rows[k].e_pred / rows[k].e_meas < 15
-    for k in ((40, 56), (40, 58)):
-        assert 4.5 < rows[k].e_meas / rows[k].e_pred < 5.3
+    assert len([k for k in rows if 0 < D.impurity(*k) <= 0.1]) == 26
+
+
+def _within(keys: list[tuple[int, int]], factor: float = FACTORS[0]) -> list[tuple[int, int]]:
+    """the nuclides among `keys` whose E(2+) from (c) is NOT within `factor` of the measured (infinite counts as out)"""
+    rows = D.table("c")
+    return [k for k in keys if not (math.isfinite(rows[k].e_pred)
+                                    and abs(math.log(rows[k].e_pred / rows[k].e_meas)) <= math.log(factor))]
+
+
+@expected_failure("the layer 6 to 8 has two seats: one lifted pair closes it again, x~(6) = 0, and the eleven light "
+                  "nuclides with a kind at 6 get no E(2+) (run 2577)")
+def test_c_gives_the_light_nuclides_with_a_kind_at_six_their_two_plus() -> None:
+    """Target (IAEA levels): (c) gives the eleven light nuclides with a kind at 6 their measured first 2+ within a
+    factor 1.5."""
+    assert _within(LIGHT_AT_SIX) == []
+
+
+@expected_failure("with one kind two from a closure (0 < X <= 1/10, 26 nuclides) (c) is too high by a median e^0.61 "
+                  "= 1.8 (run 2577)")
+def test_c_gives_the_nuclides_beside_a_closure_their_two_plus() -> None:
+    """Target (IAEA levels): (c) gives every nuclide with one kind two from a closure its measured first 2+ within a
+    factor 1.5."""
+    rows = D.table("c")
+    assert _within([k for k in rows if 0 < D.impurity(*k) <= 0.1]) == []
+
+
+@expected_failure("(c) is too high on the actinides by a median e^0.35 = 1.4: their layers 82..126 and 126..184 are "
+                  "filled below half (X median 0.68) while the measured sit at E_rig x 1.1 (run 2577)")
+def test_c_gives_the_actinides_their_two_plus() -> None:
+    """Target (IAEA levels): (c) gives every actinide (A from 222, X > 0) its measured first 2+ within a factor 1.5."""
+    rows = D.table("c")
+    assert _within([k for k in rows if region(*k) == "actinides"]) == []
+
+
+@expected_failure("the doubly closed come out low: Ca-40 1.55 against 3.90 MeV, Pb-208 2.40 against 4.09, O-16 5.06 "
+                  "against 6.92; He-6 and Be-6 come out 14 times too high (run 2577)")
+def test_c_gives_the_doubly_closed_and_the_lightest_their_two_plus() -> None:
+    """Target (IAEA levels): (c) gives Ca-40, Pb-208, O-16, He-6 and Be-6 their measured first 2+ within a factor
+    1.5."""
+    assert _within([(20, 20), (82, 126), (8, 8), (2, 4), (4, 2)]) == []
+
+
+@expected_failure("Zr-96 and Zr-98 come out 4.6 to 5.2 times too low: the textbook subshell at 40 is not a closure of "
+                  "the chart (run 2577)")
+def test_c_gives_zirconium_96_and_98_their_two_plus() -> None:
+    """Target (IAEA levels): (c) gives Zr-96 and Zr-98 their measured first 2+ within a factor 1.5."""
+    assert _within([(40, 56), (40, 58)]) == []
 
 
 def test_owed_r42_at_the_closures_is_below_the_vibrator() -> None:
@@ -203,11 +245,7 @@ def test_owed_no_b_e2_or_quadrupole_reader() -> None:
 
 
 def main() -> int:
-    for name, fn in list(globals().items()):
-        if name.startswith("test_") and callable(fn):
-            fn()
-            print("ok", name, flush=True)
-    return 0
+    return run_module(globals())
 
 
 if __name__ == "__main__":

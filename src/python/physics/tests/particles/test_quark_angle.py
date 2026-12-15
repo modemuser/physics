@@ -1,8 +1,8 @@
 """Koide's angle for the quarks against the holon's ladder of u (run 2570; physics.particles.quark_angle).
 
 The form sqrt(m_k) = A (1 + r sqrt2 cos(delta + 2 pi k/3)) read off each triple of PDG masses (r = 1 is Q = 2/3), the
-candidates computed from the holon's sides of its 240 roots, the hits and misses stated, the chance of a hit counted,
-the quarks also run to one scale, and the Higgs guides. Misses are kept as tests that state the miss."""
+candidates computed from the holon's sides of its 240 roots, the hits stated, the chance of a hit counted, the quarks
+also run to one scale, and the Higgs guides. A target not reached is an expected failure (tests/targets.py)."""
 from __future__ import annotations
 
 import math
@@ -12,6 +12,7 @@ from fractions import Fraction
 from physics import alphabet
 from physics.particles import measured as M
 from physics.particles import quark_angle as K
+from physics.tests.targets import expected_failure, run_module
 
 
 def test_the_form_round_trips() -> None:
@@ -94,25 +95,49 @@ def test_candidates_counted() -> None:
     assert max(K.r_squared_candidates().values()) == Fraction(4, 3)
 
 
-def test_hits_and_misses() -> None:
-    """The verdict at two standard deviations (errors from the PDG errors only), every triple and both scales. The
-    leptons hit alpha omega(1/3) and r = 1 (the control). Of the quark triples, one hit in all: (-s, c, b) at one scale
-    has r within 1.1 sigma of r^2 = 1 + 1/19; it leaves at the world's stronger alpha_s (see lab notes) and its delta
-    misses. Nothing else hits: no quark delta and no other r. The up triple at the quoted scales sits 2.7 sigma from
-    2/27 = (2/9)/3 (a miss at two sigma) and 89 sigma at one scale; the down triple's Q is 2.2 sigma from 11/15
-    (r^2 = 6/5, the lepton doublet's u) at the quoted scales and 9.7 sigma at one scale."""
+def test_the_hits_at_two_standard_deviations() -> None:
+    """The verdict at two standard deviations (errors from the PDG errors only), every triple and both scales: 15
+    verdicts. The leptons hit alpha omega(1/3) and r = 1 (the control). Of the quark triples, (-s, c, b) at one scale
+    has r within 1.1 sigma of r^2 = 1 + 1/19 (it leaves at the world's stronger alpha_s, see lab notes). The ladder's
+    nearest candidates: alpha omega(1/3)/3 = 2/27 for the up triple's delta, r(+1/5) (r^2 = 6/5, Q = 11/15, the lepton
+    doublet's u) for the down triple's r. The up and down triples on the ladder are the targets
+    test_the_quark_angles_come_from_the_ladder and test_the_quark_radii_come_from_the_ladder."""
     v = K.verdicts(n_sigma=2)
+    assert len(v) == 15
     assert v["leptons", "quoted"]["delta"] == ["alpha omega(1/3)"], v["leptons", "quoted"]
     assert v["leptons", "quoted"]["r"] == ["r(0)"]
-    hits = {key: (x["delta"], x["r"]) for key, x in v.items() if key[0] != "leptons" and (x["delta"] or x["r"])}
-    assert hits == {("minus_strange_charm_bottom", "common"): ([], ["r(+1/19)"])}, hits
-    assert len(v) == 15
-    near, pull = v["up", "quoted"]["nearest_delta"]
-    assert near == "alpha omega(1/3)/3" and 2.5 < pull < 3, (near, pull)
-    assert v["up", "common"]["nearest_delta"][1] < -80
-    near, pull = v["down", "quoted"]["nearest_r"]
-    assert near == "r(+1/5)" and -2.5 < pull < -2, (near, pull)
-    assert v["down", "common"]["nearest_r"][1] > 9
+    assert v["minus_strange_charm_bottom", "common"]["r"] == ["r(+1/19)"]
+    assert abs(v["minus_strange_charm_bottom", "common"]["nearest_r"][1]) < 1.1
+    for scale in ("quoted", "common"):
+        assert v["up", scale]["nearest_delta"][0] == "alpha omega(1/3)/3"
+        assert v["down", scale]["nearest_r"][0] == "r(+1/5)"
+
+
+def _family_triples_hit(what: str) -> dict[str, bool]:
+    """for the up and the down triple: does some branch (all roots positive, or the lightest negative) at some scale
+    have a ladder candidate for `what` ('delta' or 'r') within two standard deviations"""
+    v = K.verdicts(n_sigma=2)
+    return {name: any(v[key][what] for key in v if key[0] in (name, "minus_" + name)) for name in ("up", "down")}
+
+
+@expected_failure("no quark triple's delta is within 2 sigma of a ladder candidate on any branch or scale; nearest, "
+                  "the up triple at the quoted scales 2.7 sigma from (2/9)/3 = 2/27, and 88 sigma at one scale "
+                  "(run 2570)")
+def test_the_quark_angles_come_from_the_ladder() -> None:
+    """Target (PDG masses): the up triple's and the down triple's Koide angle delta is a candidate of the holon's
+    ladder within two standard deviations, on one branch at one scale, as the leptons' is alpha omega(1/3)."""
+    hit = _family_triples_hit("delta")
+    assert hit["up"] and hit["down"], hit
+
+
+@expected_failure("no up or down r within 2 sigma of the ladder: the down triple's Q is 2.2 sigma from 11/15 "
+                  "(r^2 = 6/5) at the quoted scales and 9.7 sigma at one scale; the one quark r on the ladder is the "
+                  "waterfall (-s, c, b) at one scale (run 2570)")
+def test_the_quark_radii_come_from_the_ladder() -> None:
+    """Target (PDG masses): the up triple's and the down triple's Koide radius r is a candidate of the holon's ladder
+    within two standard deviations, on one branch at one scale, as the leptons' is r = 1."""
+    hit = _family_triples_hit("r")
+    assert hit["up"] and hit["down"], hit
 
 
 def test_the_earlier_down_fit_is_the_negative_branch() -> None:
@@ -174,11 +199,7 @@ def test_higgs_guides() -> None:
 
 
 def main() -> int:
-    for k, t in list(globals().items()):
-        if k.startswith("test_"):
-            t()
-            print("ok", k, flush=True)
-    return 0
+    return run_module(globals())
 
 
 if __name__ == "__main__":

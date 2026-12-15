@@ -6,6 +6,7 @@ import sys
 from fractions import Fraction
 
 from physics.nuclei.force import exchange as NF
+from physics.tests.targets import expected_failure, run_module
 
 
 def test_the_nucleon_roots_read_number_kind_and_charge() -> None:
@@ -161,8 +162,8 @@ def test_the_tick_carriers_of_the_nuclear_force() -> None:
 def test_the_swap_on_clusters_of_nucleon_roots() -> None:
     """Run 2347 (out.txt): 22 carriers between nucleon roots; 11, 20, 10 clusters of 2, 3, 4; the swap with the
     bracket's signs is symmetric, with largest eigenvalue 1 for deuteron, pp, nn and sqrt3 for triton and helium-3.
-    (Helium-4's 2 sqrt2 takes 40 s and is run in the run's folder; the measured ratios 3.8, 3.5, 12.7 to the deuteron
-    are not reached: 1.73, 1.73, 2.83.)"""
+    (Helium-4's 2 sqrt2 takes 40 s and is run in the run's folder.) The gains against the deuteron's as binding ratios
+    are the target test_the_swap_gives_the_light_nuclei_bindings."""
     import math
     assert len(NF.carrier_roots()) == 22 and len(NF.nucleon_roots()) == 20
     assert [len(NF.clusters(a)) for a in (2, 3, 4)] == [11, 20, 10]
@@ -170,6 +171,19 @@ def test_the_swap_on_clusters_of_nucleon_roots() -> None:
         assert abs(NF.cluster_gain(z, n) - g) < 1e-9, (z, n)
     top, bot, asym = NF.swap_spectrum(NF.swap_operator(NF.clusters(4)[0], 2))
     assert asym == 0 and top == -bot and top <= 2 * math.sqrt(2) + 1e-9
+
+
+@expected_failure("the swap's largest eigenvalues against the deuteron's are 1.73, 1.73 and 2.83 for triton, helium-3 "
+                  "and helium-4; the measured binding ratios are 3.8, 3.5 and 12.7 (run 2347)")
+def test_the_swap_gives_the_light_nuclei_bindings() -> None:
+    """Target (IAEA bindings, nuclei.measured): the swap's largest eigenvalue on a cluster, against the deuteron's,
+    gives the measured binding of triton, helium-3 and helium-4 against the deuteron's, within a tenth."""
+    from physics.nuclei import measured
+    deuteron = measured.binding(1, 1)
+    for z, n in ((1, 2), (2, 1), (2, 2)):                       # helium-4's gain (40 s) only once the others hold
+        ratio = NF.cluster_gain(z, n) / NF.cluster_gain(1, 1)
+        seen = measured.binding(z, n) / deuteron
+        assert abs(ratio / seen - 1) < 0.1, (z, n, ratio, seen)
 
 
 def test_holons_holding_a_nucleon_or_a_deuteron() -> None:
@@ -210,20 +224,7 @@ def test_what_one_holon_holds_is_what_brackets_into_one_root() -> None:
 
 
 def main() -> int:
-    for t in (test_the_nucleon_roots_read_number_kind_and_charge,
-              test_the_nuclear_force_is_charge_independent_and_prefers_n_equal_z,
-              test_summed_over_a_nucleus_the_terms_take_the_formulas_forms,
-              test_one_coupling_read_twice_forces_the_core_and_leaves_one_ratio,
-              test_what_passes_rides_the_carriers_and_what_arrives_is_a_body_only_with_both_kinds,
-              test_what_arrives_is_a_charge_vector_read_two_ways,
-              test_carriers_on_the_tick,
-              test_the_tick_carriers_of_the_nuclear_force,
-              test_the_swap_on_clusters_of_nucleon_roots,
-              test_holons_holding_a_nucleon_or_a_deuteron,
-              test_what_one_holon_holds_is_what_brackets_into_one_root):
-        t()
-        print(f"ok {t.__name__}")
-    return 0
+    return run_module(globals())
 
 
 if __name__ == "__main__":

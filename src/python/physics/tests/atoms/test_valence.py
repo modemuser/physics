@@ -6,11 +6,16 @@ from fractions import Fraction
 
 from physics.atoms import valence as V
 from physics.quantum import fermions
+from physics.tests.targets import expected_failure, run_module
 
 TEXTBOOK_ORDER: tuple[str, ...] = ("1s", "2s", "2p", "3s", "3p", "4s", "3d", "4p", "5s", "4d", "5p", "6s", "4f", "5d",
                                    "6p", "7s", "5f", "6d", "7p")
 """The filling order as textbooks list it (Madelung's: n + l, then n). Kept here as the target the package's built
 order must meet (it was atoms.valence's typed list until run 2336)."""
+
+SEVEN: tuple[int, ...] = (24, 41, 42, 46, 58, 64, 96)
+"""Cr, Nb, Mo, Pd, Ce, Gd, Cm: the atoms whose 2S + 1 run 2337 named, before comparing, as set apart by a ground
+configuration other than the built one."""
 
 
 def test_hydrogens_charge_reaches_out_only_over_its_cloud() -> None:
@@ -50,31 +55,43 @@ def test_the_order_builds_itself() -> None:
 
 
 def test_the_spin_rule_holds_by_induction_and_reads_the_whole_table() -> None:
-    """Run 2337: S = (1/2) min(k, 2n - k) equals the modes' S^2 for n = 1, 3 at every k (n = 5 in the run); with it,
-    2S + 1 equals NIST's ground multiplicity for 95 of the 102 elements H to Lr that NIST gives in LS coupling (Pb is
-    given in jj); the misses are exactly Cr, Nb, Mo, Pd, Ce, Gd, Cm, as predicted before comparing."""
+    """Run 2337: S = (1/2) min(k, 2n - k) equals the modes' S^2 for n = 1, 3 at every k (n = 5 in the run). Read over
+    the whole table H to Lr, NIST gives the ground level in LS coupling for 102 elements (Pb is given in jj), and 2S + 1
+    equals NIST's ground multiplicity at all 95 of them outside the seven named before comparing (Cr, Nb, Mo, Pd, Ce,
+    Gd, Cm, where the built filling is not the atom's own). The whole table is the target
+    test_every_ground_multiplicity_comes_from_the_package."""
     for n in (1, 3):
         assert all(V.hund_spin_squared(n, k) == V.level_spin_squared(n, k) for k in range(2 * n + 1))
-    misses, skipped = [], []
+    agree, skipped = [], []
     for z in range(1, 104):
         try:
             measured = V.nist_multiplicity(z)
         except ValueError:
             skipped.append(z)
             continue
-        if V.multiplicity(z) != measured:
-            misses.append(z)
+        if z not in SEVEN:
+            assert V.multiplicity(z) == measured, z
+            agree.append(z)
     assert skipped == [82]
-    assert misses == [24, 41, 42, 46, 58, 64, 96], misses
+    assert len(agree) == 95
+
+
+@expected_failure("the built (Madelung) filling gives 2S + 1 off NIST's at Cr, Nb, Mo, Pd, Ce, Gd, Cm, which take an "
+                  "s electron into d or an f electron into d (run 2337; the move is the put-in guide LEVEL_MOVES, "
+                  "runs 2338 to 2344)")
+def test_every_ground_multiplicity_comes_from_the_package() -> None:
+    """Target (NIST): 2S + 1 of the package's ground state equals NIST's ground-level multiplicity for every element H
+    to Lr that NIST gives in LS coupling."""
+    for z in range(1, 104):
+        try:
+            measured = V.nist_multiplicity(z)
+        except ValueError:
+            continue
+        assert V.multiplicity(z) == measured, z
 
 
 def main() -> int:
-    for t in (test_hydrogens_charge_reaches_out_only_over_its_cloud, test_open_modes_read_the_ground_multiplicities,
-              test_two_hydrogens_close_one_place_as_the_even_singlet, test_the_order_builds_itself,
-              test_the_spin_rule_holds_by_induction_and_reads_the_whole_table):
-        t()
-        print(f"ok {t.__name__}")
-    return 0
+    return run_module(globals())
 
 
 if __name__ == "__main__":

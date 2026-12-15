@@ -1,8 +1,9 @@
 """Guesses for the neutrino mixing from the structure's own angles (run 2584; physics.particles.pmns_guesses).
 
 GUESSING MODE: every candidate is a guide, counted by its shape, with the chance of a hit. The tests state the hits
-and the misses, the counts and the chances, the whole-matrix patterns with their chi^2, and the phase and the Jarlskog
-invariant of the pattern that holds. Measured values only through particles.measured."""
+(a target not reached is an expected failure, tests/targets.py), the counts and the chances, the whole-matrix
+patterns with their chi^2, and the phase and the Jarlskog invariant of the pattern that holds. Measured values only
+through particles.measured."""
 from __future__ import annotations
 
 import cmath
@@ -16,6 +17,7 @@ from physics import alphabet
 from physics.alphabet import DALETH as DAY
 from physics.particles import measured as M
 from physics.particles import pmns_guesses as G
+from physics.tests.targets import expected_failure, run_module
 
 
 def test_the_standard_form_round_trips() -> None:
@@ -75,19 +77,33 @@ def test_the_shapes_are_counted() -> None:
 
 def test_theta13_from_the_smallest_turn() -> None:
     """Guess S3: sin^2 theta13 = sin^2(2 pi/DAY)/2 (the literature's lambda^2/2 with the structure's smallest turn for
-    lambda) is within 1 sigma; with the CKM's measured lambda, lambda^2/2 misses at 2 sigma; no rational of the counts
-    reaches theta13 (the smallest is 1/DAY); phi^-8 hits."""
+    lambda) is within 1 sigma of the PDG's; phi^-8 (golden) is within 1 sigma too. The chance of the small-turn shape
+    hitting theta13 at 2 sigma is under a tenth; of all shapes together between 0.3 and 0.7. The literature's form with
+    the CKM's own lambda, and the counts' rationals, clocks and thirds, are the targets
+    test_theta13_from_the_measured_cabibbo_angle and test_theta13_from_a_rational_or_a_clock_of_the_counts."""
     small = G.candidates("small turn", "s13")
     x = small["sin^2(2pi/DAY)/2"]
     assert math.isclose(x, math.sin(alphabet.turn() / DAY) ** 2 / 2)
     assert abs(G.pull("s13", x)) < 1
-    assert abs(G.pull("s13", small["lambda_CKM^2/2"])) > 2
-    assert G.census()[("rationals", "s13")]["hits_2"] == 0
-    assert G.census()[("clock", "s13")]["hits_2"] == G.census()[("thirds", "s13")]["hits_2"] == 0
     assert abs(G.pull("s13", G.candidates("golden", "s13")["phi^-8"])) < 1
-    # the chance of the small-turn shape hitting theta13 at 2 sigma is under a tenth; of all shapes together, not small
     assert G.census()[("small turn", "s13")]["chance_2"] < 0.1
     assert 0.3 < G.combined_chance("s13", 2) < 0.7
+
+
+@expected_failure("with the CKM's measured lambda, lambda^2/2 lies beyond 2 sigma of sin^2 theta13; the structure's "
+                  "smallest turn in its place is within 1 sigma (run 2584)")
+def test_theta13_from_the_measured_cabibbo_angle() -> None:
+    """Target (PDG): the literature's sin^2 theta13 = lambda^2/2 with the CKM's measured lambda gives the measured
+    sin^2 theta13 within 2 sigma."""
+    assert abs(G.pull("s13", G.candidates("small turn", "s13")["lambda_CKM^2/2"])) < 2
+
+
+@expected_failure("no rational of the counts reaches theta13 (the smallest is 1/DAY), and the clock and thirds shapes "
+                  "have no candidate within 2 sigma; only the small turn and the golden shape reach it (run 2584)")
+def test_theta13_from_a_rational_or_a_clock_of_the_counts() -> None:
+    """Target (PDG): a rational of the counts, or a candidate of the clock or of the thirds, gives the measured
+    sin^2 theta13 within 2 sigma."""
+    assert any(G.census()[(shape, "s13")]["hits_2"] > 0 for shape in ("rationals", "clock", "thirds"))
 
 
 def test_single_angles_theta12_theta23_and_the_ratio() -> None:
@@ -156,11 +172,7 @@ def test_the_prediction() -> None:
 
 
 def main() -> int:
-    for k, t in list(globals().items()):
-        if k.startswith("test_"):
-            t()
-            print("ok", k, flush=True)
-    return 0
+    return run_module(globals())
 
 
 if __name__ == "__main__":

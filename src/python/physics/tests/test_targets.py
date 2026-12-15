@@ -11,22 +11,16 @@ import pathlib
 import re
 import sys
 
-from physics.tests.targets import expected_failure, run_module
+from physics.tests.targets import run_module
 
 HERE = pathlib.Path(__file__).resolve().parent
 MISS = re.compile(r"\bFAILS\b|\bdoes not reach\b|\bdisagree|\bnot the hierarchy\b|\bnothing to match\b|\bnot reached\b"
                   r"|\bmisses\b|\bdoes not match\b|\bis not the measured\b", re.I)
 TARGET = re.compile(r"measured|published|target|PDG|CODATA|NIST|IAEA|Planck", re.I)
 
-# written before rule 14; each owes a split into a passing fact and an expected-failure target (or a 'hit within' wording)
-OLDER = {
-    ("atoms/test_valence.py", "test_the_spin_rule_holds_by_induction_and_reads_the_whole_table"),
-    ("particles/test_pmns_guesses.py", "test_theta13_from_the_smallest_turn"),
-    ("particles/test_quark_angle.py", "test_hits_and_misses"),
-    ("modem/test_angular_momentum.py", "test_the_family_turn_is_a_third_of_a_turn_and_the_smallest_turn_guides_to_cabibbo"),
-    ("nuclei/test_force.py", "test_the_swap_on_clusters_of_nucleon_roots"),
-    ("nuclei/test_deformation.py", "test_owed_c_misses_where_a_layer_is_small_or_nearly_closed"),
-}
+# written before rule 14 and still owing their split into a passing fact and an expected-failure target; empty since
+# run 2607, which split the last six (it only shrinks: a new miss written as a pass fails the guard instead)
+OLDER: set[tuple[str, str]] = set()
 
 
 def misses_written_as_passes(source: str) -> list[str]:
@@ -68,12 +62,6 @@ def test_the_method_is_named_everywhere() -> None:
         text = (root / name).read_text()
         assert "test-driven physics" in text.lower(), name
         assert "expected failure" in text.lower(), name
-
-
-@expected_failure("six tests written before rule 14 still owe their split into fact and target (OLDER)")
-def test_every_older_miss_is_split_into_a_fact_and_a_target() -> None:
-    """Target: OLDER is empty."""
-    assert not OLDER, sorted(OLDER)
 
 
 def main() -> int:

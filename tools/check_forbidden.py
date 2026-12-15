@@ -26,6 +26,8 @@ import base64
 import collections
 import fnmatch
 import gzip
+import hashlib
+import json
 import os
 import re
 import subprocess
@@ -215,7 +217,7 @@ def ignored(rel, pats):
 def candidate_files():
     """(paths git would publish, problems with the private paths)."""
     problems = []
-    if os.path.isdir(os.path.join(ROOT, ".git")):
+    if os.path.exists(os.path.join(ROOT, ".git")):       # a folder, or a worktree's .git file
         out = subprocess.run(["git", "-C", ROOT, "ls-files", "-co", "--exclude-standard", "-z"],
                              capture_output=True, check=True).stdout
         rels = sorted({x.decode() for x in out.split(b"\0") if x})
@@ -267,10 +269,47 @@ def one_map_data(raw):
     return ""
 
 
+# A cache of files found clean, kept outside the repository (never published): the key is the file's content hash
+# together with the hash of this script, so a changed file, or a changed rule, is always scanned again. A file with a
+# hit is never cached. --no-cache scans everything (15 Dec: the full scan took 95 s at every wrap-up; with the cache
+# only what changed is read through the rules).
+_RULES = hashlib.blake2b(open(os.path.abspath(__file__), "rb").read(), digest_size=8).hexdigest()
+_CACHE_FILE = os.path.join(os.environ.get("XDG_CACHE_HOME", os.path.expanduser("~/.cache")), "check_forbidden",
+                           hashlib.blake2b(os.path.abspath(__file__).encode(), digest_size=8).hexdigest() + ".json")
+USE_CACHE = "--no-cache" not in sys.argv
+
+
+def _load_cache():
+    if not USE_CACHE:
+        return set()
+    try:
+        d = json.load(open(_CACHE_FILE))
+        return set(d["clean"]) if d.get("rules") == _RULES else set()
+    except (OSError, ValueError, KeyError):
+        return set()
+
+
+def _save_cache(clean):
+    if not USE_CACHE:
+        return
+    try:
+        os.makedirs(os.path.dirname(_CACHE_FILE), exist_ok=True)
+        json.dump({"rules": _RULES, "clean": sorted(clean)}, open(_CACHE_FILE, "w"))
+    except OSError:
+        pass
+
+
+def _key(scope, rel, data):
+    return scope + ":" + rel + ":" + hashlib.blake2b(data, digest_size=12).hexdigest()
+
+
 def main():
     hits = []
     measured_hits = []
     scanned = 0
+    fresh = 0
+    was_clean = _load_cache()
+    now_clean = set()
 
     rels, problems = candidate_files()
     have = set(rels)
@@ -282,18 +321,28 @@ def main():
             continue
         fp = os.path.join(ROOT, rel)
         scanned += 1
-        raw = open(fp, encoding="utf-8", errors="replace").read()
+        data = open(fp, "rb").read()
+        key = _key("repo", rel, data)
+        if key in was_clean:
+            now_clean.add(key)
+            continue
+        fresh += 1
+        raw = data.decode("utf-8", errors="replace")
         if site_key(rel) == "one-map.html":
             raw = raw + "\n" + one_map_data(raw)
-        txt = mask_allowlisted(rel, raw)
-        for m in FORB_CI_RE.finditer(txt):
-            hits.append((rel, m.group(0)))
-        for m in FORB_CS_RE.finditer(txt):
-            hits.append((rel, m.group(0)))
+        n_before = len(hits) + len(measured_hits)
+        if FORB_CI_RE.search(raw) or FORB_CS_RE.search(raw):        # the masks only matter where a word is there
+            txt = mask_allowlisted(rel, raw)
+            for m in FORB_CI_RE.finditer(txt):
+                hits.append((rel, m.group(0)))
+            for m in FORB_CS_RE.finditer(txt):
+                hits.append((rel, m.group(0)))
         if rel.startswith("src/lean/Physics/") and ext == ".lean":
             code = strip_lean_comments(raw)
             for m in MEASURED_RE.finditer(code):
                 measured_hits.append((rel, m.group(0)))
+        if len(hits) + len(measured_hits) == n_before:
+            now_clean.add(key)
 
     site_hits = []
     site_scanned = 0
@@ -313,15 +362,27 @@ def main():
                 site_skipped_hits[srel.split("/", 1)[0] + "/" if srel.startswith("claims/") else srel] += n
             continue
         site_scanned += 1
-        raw = open(fp, encoding="utf-8", errors="replace").read()
+        data = open(fp, "rb").read()
+        key = _key("site", rel, data)
+        if key in was_clean:
+            now_clean.add(key)
+            continue
+        fresh += 1
+        raw = data.decode("utf-8", errors="replace")
+        n_before = len(site_hits)
         for m in SITE_FORB_CI_RE.finditer(raw):
             site_hits.append((rel, m.group(0)))
         for m in SITE_FORB_CS_RE.finditer(raw):
             site_hits.append((rel, m.group(0)))
+        if len(site_hits) == n_before:
+            now_clean.add(key)
 
     print(f"Forbidden-word scan: {scanned} files scanned, {len(hits)} forbidden hits, {len(measured_hits)} measured-value hits in src/lean/Physics/, "
           f"{len(problems)} private-path problems")
     print(f"Site-only scan: {site_scanned} generated site files scanned, {len(site_hits)} banned hits")
+    print(f"  ({fresh} files read through the rules, the rest unchanged since a clean scan"
+          + ("; --no-cache: all read)" if not USE_CACHE else ")"))
+    _save_cache(now_clean)
     if site_skipped_hits:
         print("  WARNING site files exempted from the site-only scan still hold banned words (not failing): "
               + ", ".join(f"{k} {v}" for k, v in site_skipped_hits.most_common()))

@@ -36,6 +36,7 @@ SIDES: dict[str, str] = {
     "physics.particles.quark_colour": "application",  # the quark angle under the running and colour factors
     "physics.particles.mixing": "application",        # the Dirac tables diagonalised: CKM and PMNS from the package
     "physics.particles.family_ladder": "application",  # per-family invariants of place and hand; the mass law on them (run 2604)
+    "physics.modem.why_sides": "modem",               # why the families' phase reads the sides: the carriers' beat (CRY-NEW-433)
     "physics.modem.rolling_triangle": "application",  # the rolling of colour and ring; reads the families' table (mixing, family_ladder) (run 2608)
     "physics.particles.koide_table": "application",   # the families' circulant with a diagonal: Koide's table (run 2609)
     "physics.particles.neutrino_table": "application",  # Koide's table at the neutrinos' own pairs (ring|L0): the splitting ratio

@@ -33,7 +33,7 @@ from . import test_codata
 from .particles import test_goldstones, test_higgs, test_kinematics as test_particle_kinematics, test_masses, test_measured, test_particles, test_pdg_views, test_quark_angle, test_composites, test_hand_pairing, test_quark_colour, test_mixing, test_angle_guesses, test_pmns_guesses, test_mass_law_guesses, test_mixing_broken, test_pmns_turn, test_pmns_tick, test_anomalous_moment, test_vertices
 from .quantum import test_born, test_exchange, test_fermions, test_gravity_entangles, test_spin, test_thread
 from .spacetime import test_cosmology, test_cosmos, test_dictionary, test_durations, test_gravity, test_higher, test_horizons, test_kinematics, test_stretch, test_ways
-from .thermo import test_boltzmann, test_entropy, test_modem_information, test_information, test_kinematics_stat, test_temperature
+from .thermo import test_boltzmann, test_entropy, test_modem_information, test_information, test_kinematics_stat, test_surface_bits, test_temperature
 
 # the run order: the textbook view first (its labels are read by main), then the package's ladder, folder by folder
 MODULES: tuple[tuple[str, ModuleType], ...] = (
@@ -55,7 +55,7 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("atoms/valence", test_valence), ("atoms/element views", test_element_views), ("atoms/outliers", test_outliers), ("atoms/feynman_kac", test_feynman_kac),
     ("atoms/manybody", test_manybody), ("atoms/field", test_field), ("atoms/coulomb from the net", test_coulomb_from_the_net), ("atoms/alpha from the hinge", test_alpha_from_the_hinge), ("modem/spin law on the roots", test_spin_law_on_the_roots), ("cube", test_cube), ("depth", test_depth), ("si", test_si), ("hypercube page", test_hypercube_page), ("views sheet", test_views_sheet), ("rotation sheet", test_rotation_sheet), ("machine sheet", test_machine_sheet), ("numbers", test_numbers), ("markov", test_markov), ("modem/unification", test_unification), ("unskew", test_unskew),
     ("molecules/hydrogen", test_hydrogen_molecule), ("molecules/molecule views", test_molecule_views), ("molecules/water", test_water), ("molecules/water views", test_water_views),
-    ("thermo/boltzmann", test_boltzmann), ("thermo/information", test_information), ("thermo/kinematics", test_kinematics_stat), ("thermo/temperature", test_temperature), ("thermo/entropy", test_entropy), ("thermo/modem_information", test_modem_information),
+    ("thermo/boltzmann", test_boltzmann), ("thermo/information", test_information), ("thermo/kinematics", test_kinematics_stat), ("thermo/temperature", test_temperature), ("thermo/entropy", test_entropy), ("thermo/modem_information", test_modem_information), ("thermo/surface_bits", test_surface_bits),
 )
 
 

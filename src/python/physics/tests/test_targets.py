@@ -68,7 +68,8 @@ OLDER: set[tuple[str, str]] = set()
 # comments that it is off and bounds the deviation by a typed number. The data modules, as rule 3 names them:
 DATA_MODULES = ("physics.data.codata", "physics.data.codata_transitions", "physics.data.pdg", "physics.data.nist",
                 "physics.data.iaea", "physics.data.planck", "physics.data.gwtc", "physics.data.gpb",
-                "physics.data.nicer")
+                "physics.data.nicer", "physics.data.hst", "physics.data.nanograv", "physics.data.gw170817",
+                "physics.data.sgr1806")
 # words of a miss, read in a test's name, docstring and comments, only where the test sets the package against a
 # measured value
 OFF = re.compile(r"\bmiss(?:es|ed)?\b|\bmean miss\b|per ?cent off|%\s*off|\boff (?:CODATA|PDG|NIST|IAEA|Planck|the measured)"

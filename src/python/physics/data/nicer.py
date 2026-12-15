@@ -2,6 +2,7 @@
 
 Read from registry/data/nicer.csv (nothing changed in the values; each row's source and DOI in its reference column):
 PSR J0030+0451 by two independent analyses, Miller et al. 2019 (ApJL 887, L24) and Riley et al. 2019 (ApJL 887, L21),
+and PSR J0740+6620 by Riley et al. 2021 (ApJL 918, L27) and Miller et al. 2021 (ApJL 918, L28),
 the values and credible intervals of their abstracts (pages opened 15 Dec 2026).
 
     nicer(analysis, parameter)       (value, upper error, lower error); parameter 'mass' (solar masses) or

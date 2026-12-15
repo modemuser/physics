@@ -9,11 +9,17 @@
 % test_rotor, test_deformation>; python -m physics.tests.machine.test_loop; python -m physics.tests.machine.test_world.
 % How close the chart comes (15 Dec): CRY-NEW-442; physics.scoreboard.deviation_summary("IAEA", (CHART_LAW,)),
 % physics.nuclei.weizsaecker.fit(), side_by_side(); tests test_scoreboard, test_chart (the yardstick).
-% Expected failures of the group 'The nuclei' (20): test_force 1, test_deformation 5, test_chart 11, test_established_nuclei 2, test_rotor 1.
+% Expected failures of the group 'The nuclei' (25): test_force 1, test_deformation 5, test_chart 11, test_established_nuclei 2, test_rotor 1,
+% test_end_of_table 5; of the group 'Compact stars' (5): test_star 5.
+% The end of the table and the star (15 Dec): CRY-NEW-506 (run 2712, physics.nuclei.end_of_table, tests/nuclei/test_end_of_table.py)
+% and CRY-NEW-507 (run 2713, physics.nuclei.star, tests/nuclei/test_star.py); numbers from end_of_table.end(), separations(),
+% fusion(), touching(), alpha_jump(Z, 184), polonium_jump(); star.white_dwarf_limit(), white_dwarf_radius(1.018), end_star_max(),
+% end_star_radius(M), end_star(1.4), end_star_centre(1.4), end_star_tidal(1.4), end_star_torsion(1.4), end_capture(),
+% equilibrium(mu_e), drip_mu_e().
 \section{The nucleus in units of $E_8$}\label{nucleus-in-units-of-e8}
-The first atom bound a light body to a fixed heavy one through the net's kernel, and in $E_8$ the atom was four holons (section~\ref{first-atom}). This section asks what $E_8$ counts for the nucleus. We put a holon, one grain of $E_8$, at every point of the root lattice of $E_8$ and call two adjacent when they differ by a root; what connects them is $E_8$'s own bracket. The section has seven parts. First, what one $E_8$ counts: how many holons can touch, what they carry, and which series of closed shells they give. Second, the pull between two nucleon roots, with its signs and channels, read off the ten slots of the five seats and the seesaws. Third, the nucleon and the nucleus on the screen, on the holon net and in the views through the modem. Fourth, the light nuclei on the walk, and the deuteron crystal. Fifth, the shells against the measured chart, the chart as a borrowed formula with its put-ins in the package's settings, the established results and the first $2^+$ energies of the even nuclei. Sixth, the numbers the nucleus reads that are not the machine's own. Seventh, what is put in and what is open.
+The first atom bound a light body to a fixed heavy one through the net's kernel, and in $E_8$ the atom was four holons (section~\ref{first-atom}). This section asks what $E_8$ counts for the nucleus. We put a holon, one grain of $E_8$, at every point of the root lattice of $E_8$ and call two adjacent when they differ by a root; what connects them is $E_8$'s own bracket. The section has eight parts. First, what one $E_8$ counts: how many holons can touch, what they carry, and which series of closed shells they give. Second, the pull between two nucleon roots, with its signs and channels, read off the ten slots of the five seats and the seesaws. Third, the nucleon and the nucleus on the screen, on the holon net and in the views through the modem. Fourth, the light nuclei on the walk, and the deuteron crystal. Fifth, the shells against the measured chart, the chart as a borrowed formula with its put-ins in the package's settings, the established results and the first $2^+$ energies of the even nuclei. Sixth, where the table of nuclei ends, and a star made of its last nucleus. Seventh, the numbers the nucleus reads that are not the machine's own. Eighth, what is put in and what is open.
 
-Two things are said at the start. Counts give the form of a term and not its size: no count we tried gives the measured bindings of two, three and four nucleons \mk{C CRY-1898}. And the bindings of the light nuclei from the structure are a target not reached. The swap of the holons alone gives the triton, helium-3 and helium-4 over the deuteron as $1.73$, $1.73$ and $2.83$ against the measured $3.81$, $3.47$ and $12.7$ (test \texttt{test\_the\_swap\_gives\_the\_light\_nuclei\_bindings}, an expected failure); the walk gives helium-3 and helium-4 within $2.2$ and $0.3$ per cent, but only after the deuteron and the triton have set its two settings \mk{D CRY-NEW-175}. The seventeen nuclear targets not reached are listed at the end of the section and in appendix~\ref{app:not-reached}.
+Two things are said at the start. Counts give the form of a term and not its size: no count we tried gives the measured bindings of two, three and four nucleons \mk{C CRY-1898}. And the bindings of the light nuclei from the structure are a target not reached. The swap of the holons alone gives the triton, helium-3 and helium-4 over the deuteron as $1.73$, $1.73$ and $2.83$ against the measured $3.81$, $3.47$ and $12.7$ (test \texttt{test\_the\_swap\_gives\_the\_light\_nuclei\_bindings}, an expected failure); the walk gives helium-3 and helium-4 within $2.2$ and $0.3$ per cent, but only after the deuteron and the triton have set its two settings \mk{D CRY-NEW-175}. The thirty targets of this section not reached, twenty-five of the nuclei and five of the compact star, are listed at the end of the section and in appendix~\ref{app:not-reached}.
 
 Terms used in what follows:
 
@@ -404,6 +410,89 @@ The 357 transitions from a $0^+$ to a $0^+$ carry the label E0 or none, never E1
 
 Neither reading stands as stated \mk{H CRY-1944}. If only the charge sheds, only proton roots take the step, and for lithium-7 against beryllium-7 the mirror ratio is 0 or infinite on 94 per cent of the transitions between orbits. If the seats' own directions shed, the same on both kinds, the ratio is exactly 1, and the weak E1 between $T = 0$ states cannot come out. The charge direction $Q_{\rm dir} = s_5/6 + c/2$ has a part equal on both kinds and a part opposite; that the two act with different weights is what the table asks for (by hand), and nothing gives the weights. A like pair of nucleon roots is the vector of one seat and no scalar of the five; the count of pairs has no pairing gap and does not follow the measured $E(2^+_1)$ \mk{C CRY-1945}.
 
+\subsection{Where the table ends, and a star of its last nucleus}\label{end-of-the-table}
+% number: 146 | physics.nuclei.end_of_table:end()["Z_max"]
+% number: 240 | physics.nuclei.end_of_table:end()["N_max"]
+% number: 386 | physics.nuclei.end_of_table:end()["A_max"]
+% number: 0.83 | physics.nuclei.end_of_table:separations(146, 240)["S_p"]
+% number: 6.86 | physics.nuclei.end_of_table:separations(146, 240)["S_n"]
+% number: 5.08 | physics.nuclei.end_of_table:separations(146, 240)["S_d"]
+% number: -16.16 | physics.nuclei.end_of_table:separations(146, 240)["S_alpha"]
+% number: 2035 | physics.nuclei.end_of_table:-fusion(146, 240)["chart_gain"]
+% number: 1521 | physics.nuclei.end_of_table:touching(146, 240)["push"]
+% number: 127 | physics.nuclei.end_of_table:touching(146, 240)["pull"]
+% number: 0.79 | physics.nuclei.end_of_table:alpha_jump(116, 184)
+% number: 1.4562974 | physics.nuclei.star:white_dwarf_limit(newton=True)["M_max"]
+% number: 1.4166 | physics.nuclei.star:white_dwarf_limit(newton=False)["M_max"]
+% number: 0.007569 | physics.nuclei.star:white_dwarf_radius(1.018)["R_sun_lattice"]
+% number: 8.94 | physics.nuclei.star:end_star_max()["M_max"]
+% number: 23.2 | physics.nuclei.star:end_star_radius(1.4)
+% number: 7175 | physics.nuclei.star:end_star_tidal(1.4)["Lambda"]
+% number: 193 | physics.nuclei.star:end_star_torsion(1.4)["f_inf"]
+% number: 200 | physics.nuclei.star:end_star_centre(1.4)["mu_e"]
+% number: 1.71 | physics.nuclei.star:end_capture()["mu_e"]
+% number: 24.3 | physics.nuclei.star:drip_mu_e()
+
+\paragraph{The end of the table}
+Two things end the table, the count and the chart. By the count each kind of nucleon fills at most one $E_8$: the layers named by up to three of the eight places close at $184$, the $56$ central roots that no place names close the root system at $240$, and beyond $240$ of one kind no root is left (computed exactly) \mk{C CRY-NEW-506}. By the chart a nuclide holds together as long as no proton, neutron or deuteron falls off it, that is, while its separation energies
+\[
+S_p = B(Z, N) - B(Z - 1, N), \qquad S_n = B(Z, N) - B(Z, N - 1), \qquad S_d = B(Z, N) - B(Z - 1, N - 1) - B_d
+\]
+are all positive, with $B$ the chart's binding and $B_d$ the deuteron's. The two meet at one last nucleus. The count stops the neutrons at $N_{\max} = 240$; the chart alone would carry them much further, its own neutron border lying at $304$ for $Z = 130$. The chart's push of the protons stops them at the count's last neutron: the proton border climbs about $2.4$ neutrons a proton, $200$ at $Z = 130$, $221$ at $140$, $238$ at $146$, and passes $240$ at $147$, the odd elements $145$ and $147$ holding nothing at $N \le 240$. So
+\[
+Z_{\max} = 146, \qquad N_{\max} = 240, \qquad A_{\max} = 386 ,
+\]
+and the last nucleus, $(Z, N) = (146, 240)$, we name Maxium \mk{D CRY-NEW-506}. With the count's own end of the last layer put in the chart in place of its closures, the end is the same. Without the count the chart alone would hold nuclei to $Z = 288$, $A = 1018$. Oganesson-294, $Z = 118$ and $N = 176$, the heaviest nuclide made~\cite{iaea2026}, lies inside the end, held with $S_p = 1.89$, $S_n = 8.64$ and $S_d = 8.09$~MeV (test \texttt{test\_target\_oganesson\_294\_is\_inside\_the\_end}).
+
+\paragraph{What sticks to Maxium}
+At the last nucleus, in MeV,
+\[
+S_p = +0.83, \qquad S_n = +6.86, \qquad S_d = +5.08, \qquad S_\alpha = -16.16 :
+\]
+a proton barely sticks, a neutron and a deuteron stick, and an alpha particle does not; Maxium goes by alpha decay, as every nucleus near the end, with $Q_\alpha$ of $12$ to $16$~MeV \mk{D CRY-NEW-506}. Two Maxium nuclei cannot fuse: the count forbids $2N = 480$ neutrons in one nucleus, and the chart, asked anyway, binds the fused pair $2035$~MeV less than the two apart and does not hold it at all. Touching, with no root in common, they push apart. The push between two balls of $193$ pixels each on the raster of twelve neighbours, the least over every touching placement, is $1521$~MeV, near the textbook's $Z^2e^2/2R \approx 1750$~MeV at $R = 8.78$~fm; the pull, the chart's pair energy for each touching pair of helium-4 units, is $127$~MeV from $24$ pairs at the placement with most contacts. Alone they fly apart, the push twelve times the pull; a body of them must be held by something else, a sea of electrons and gravity \mk{D CRY-NEW-506}. A body-centred crystal of them at contact, each of radius $R = \sqrt{5/3}\,r_{\rm ch}$ with $r_{\rm ch}$ scaled from the IAEA's heaviest measured charge radius, curium-248's, has the density $1.54\times10^{17}$~kg\,m$^{-3}$ for every $A$, $0.68$ of a nucleus's own; a uniform Newtonian ball of it of a pulsar's mass has a radius of $16.4$~km, against NICER's $13.0$~\cite{miller2019,riley2019}, a failing test.
+
+\paragraph{Across 184: a prediction}
+Nothing measured reaches $N = 184$; the heaviest alpha energies end at $177$. The package predicts that for the even elements from $110$ to $122$ the alpha energy rises from $N = 184$ to $186$, the parent two neutrons past the layer's end decaying onto it, and that this step is the largest of the two-neutron steps from $N = 176$ to $192$: by $0.42$, $0.82$, $1.27$, $0.79$, $1.08$, $2.17$ and $2.66$~MeV for $Z = 110$ to $122$, a band of $0.4$ to $2.7$~MeV growing with $Z$, below polonium's jump across $126$, $3.17$~MeV on the chart and $3.55$ measured (test \texttt{test\_prediction\_q\_alpha\_jumps\_across\_184}) \mk{D CRY-NEW-506}. Two earlier forms of it failed and stay failed: the jump of $1.5$ to $3$~MeV for $Z = 114$ to $120$ written before the run, and its first test, a jump above $1$~MeV for each of $Z = 114$ to $120$, which fails at $Z = 116$ with $0.79$~MeV (section~\ref{negative-results}).
+
+\paragraph{The interior equation}
+To ask whether such a body can be a star we need a pressure and an interior equation. The package's Einstein tensor (section~\ref{local-horizons}), taken on the general static spherical metric
+\[
+ds^2 = -e^{2\Phi(R)}\,dt^2 + \frac{dR^2}{1 - 2m(R)/R} + R^2\,d\Omega^2 ,
+\]
+with $R$ the areal radius and $m(R)$ the mass inside it, with its coupling $8\pi$ and a perfect fluid at rest as its source, $T^a{}_b = \operatorname{diag}(-\mathcal E, p, p, p)$ of energy density $\mathcal E$ and pressure $p$, and with $\nabla_aT^a{}_R = 0$, gives
+\[
+\frac{dm}{dR} = 4\pi R^2\,\mathcal E, \qquad \frac{d\Phi}{dR} = \frac{m + 4\pi R^3p}{R\,(R - 2m)}, \qquad \frac{dp}{dR} = -(\mathcal E + p)\,\frac{d\Phi}{dR} ,
+\]
+the balance of Tolman, Oppenheimer and Volkoff~\cite{tolman1939,oppenheimer1939}, exactly (symbolically), and to lowest order in $1/c^2$ Newton's hydrostatic balance $dp/dR = -\rho\,Gm/R^2$, $\rho$ the mass density (tests \texttt{test\_target\_the\_interior\_balance\_is\_tolman\_oppenheimer\_volkoff}, \texttt{test\_target\_newtons\_balance\_in\_the\_slow\_limit}) \mk{C CRY-NEW-507}. Borrowed: the perfect fluid, the far view of a crowd of counts at rest (\texttt{law\_perfect\_fluid\_source}), beside Jacobson's principle as before. Outside, the package's $N^2 = 1 - 2M/R$.
+
+\paragraph{The electrons, counted}
+An electron's place carries the sixteen's two modes, nilpotent and anticommuting, so each momentum holds at most two electrons. The momenta $\mathbf k = 2\pi\mathbf j/n$, $\mathbf j$ whole, of a periodic net of $n^3$ places, counted inside $|\mathbf k| < k_F$ two to a momentum, are $k_F^3/3\pi^2$ a place in the far view, within $0.3$ per cent at $n = 96$; and the walk's dispersion, $\cos\nu = \cos m_0\cos q_x\cos q_y\cos q_z$ for the angle $\nu$ a step, the mass angle $m_0$ and the momentum $\mathbf q$, is Einstein's $\nu^2 = m_0^2 + q^2$ in the far view, the error falling as the square \mk{D CRY-NEW-507}. With $x = p_F/m_ec$, $p_F$ the largest momentum and $\lambda_e = \hbar/m_ec$, the gas at zero temperature has
+\[
+n_e = \frac{x^3}{3\pi^2\lambda_e^3}, \qquad p_e = \frac{m_ec^2}{3\pi^2\lambda_e^3}\int_0^x\frac{t^4\,dt}{\sqrt{1 + t^2}} ,
+\]
+equal to the count by quadrature, to $n^2\,d(\mathcal E/n)/dn$, and to the slow and the fast limits. The nuclei sit in the gas as a Coulomb lattice. By Ewald's sum its energy is $C\,Z^2e^2/a$ an ion, $a$ the Wigner--Seitz radius, with $C = -0.8959293$ body-centred and $-0.8958736$ face-centred; strained at fixed volume it has $c_{44} = 0.18277$ and $c' = 0.02449$, and the angle average $(2c' + 3c_{44})/5 = 0.1194\,nZ^2e^2/a$ is Ogata and Ichimaru's effective shear modulus~\cite{ogata1990} \mk{D CRY-NEW-507}.
+
+\paragraph{White dwarfs check the machinery}
+Carbon-12 has $\mu_e = A/Z = 2$ nucleons per electron. The package's largest Newtonian white dwarf of it weighs $1.4562974$ suns, and Chandrasekhar's limit~\cite{chandrasekhar1931},
+\[
+M_{\rm Ch} = 2.018\,\frac{\sqrt{3\pi}}{2}\Big(\frac{\hbar c}{G}\Big)^{3/2}\frac{1}{(\mu_e m_u)^2} = \frac{5.83}{\mu_e^2}\ \text{suns},
+\]
+with $2.018$ the Lane--Emden constant of index three and $m_u$ the atomic mass unit, is $1.4562975$: reached, to one part in ten million (test \texttt{test\_target\_chandrasekhars\_limit\_is\_the\_largest\_white\_dwarf}) \mk{D CRY-NEW-507}. With the interior equation the largest is $1.4166$ suns, $2.7$ per cent lower, the balance turning unstable at a finite central density; with the lattice, Newtonian, $1.4237$. Sirius B weighs $1.018 \pm 0.011$ suns and measures $0.008098 \pm 0.000046$ solar radii~\cite{bond2017}; the package's carbon matter gives $0.007569$ with the lattice and $0.008004$ with the electrons alone. That is a failing test: the star's heat, $25\,369$~K, and its hydrogen layer are not in the package.
+
+\paragraph{A star of Maxium}
+The idea under test is a compact star as a solid of Maxium nuclei in a sea of electrons, squeezed by its own gravity. At contact the electrons have $x = 391$ and a chemical potential $\mu_e = 200$~MeV; their pressure is $2.45\times10^{32}$~Pa, only $0.017$ of the energy density, and the lattice takes $12.6$ per cent of it back. Electrons and lattice alone hold at most $0.664$ suns. Past contact the count forbids two end nuclei to share roots, since one nucleus of both would need $2N = 480 > 240$ neutrons: the core is hard, its energy density held at contact for every higher pressure. The package gives nothing past contact but the count's no, and a hard core has infinite sound speed, a limit that breaks causality. With it, the largest star weighs
+\[
+M_{\max} = 8.94\ \text{suns at}\ R = 30.1\ \text{km}, \qquad \frac{2M}{R} = 0.877 < \frac89 ,
+\]
+below Buchdahl's bound, and passes PSR J0740+6620's $2.08 \pm 0.07$ suns~\cite{fonseca2021}: a target reached (test \texttt{test\_target\_the\_largest\_mass\_reaches\_j0740}) \mk{D CRY-NEW-507}. Everything else misses.
+\begin{itemize}
+\item The radius at $1.4$ suns is $23.2$~km, a hard core of $14.1$~km in an envelope of about $9$~km held by the electrons, and it stays at $23.2$ to $23.3$~km from $1.34$ to $2.08$ suns, against NICER's $13.02^{+1.24}_{-1.06}$ and $12.71^{+1.14}_{-1.19}$~km for PSR J0030+0451~\cite{miller2019,riley2019} and $12.39^{+1.30}_{-0.98}$ and $13.7^{+2.6}_{-1.5}$~km for PSR J0740+6620~\cite{riley2021,miller2021}.
+\item The Love number from the interior equation, by Hinderer's tidal equation~\cite{hinderer2008}, borrowed, is $k_2 = 0.060$ at $M/R = 0.089$, so the tidal deformability $\Lambda_{\rm tid} = \tfrac23k_2(R/M)^5 = 7175$, against GW170817's $190^{+390}_{-120}$~\cite{abbott2018}.
+\item The fundamental torsional mode, $l = 2$ and no node, of the whole solid star with the Coulomb crystal's shear modulus, by the Newtonian toroidal equation, borrowed and checked on Lamb's uniform sphere, rings at $213$~Hz in the star's own clock and $193$~Hz seen from far, against the $18$~Hz of SGR 1806-20's giant flare~\cite{israel2005,watts2006}.
+\item Maxium does not survive at the centre. With two electrons it becomes $(144, 240)$ and two free neutrons once $\mu_e$ passes $1.71$~MeV, far below the $200$~MeV there. Over the $7430$ nuclides the chart holds, the one of least energy in the electron sea, least $(Mc^2 + Z\mu_e)/A$, is nickel-62 at $\mu_e$ of $0.5$ to $2$~MeV, calcium-48 at $5$, germanium-82 at $10$ and nickel-78 at $20$, never Maxium, and matter in equilibrium drips neutrons from $\mu_e = 24.3$~MeV \mk{D CRY-NEW-507}.
+\end{itemize}
+So the idea fails, and plainly: a star of the heaviest element is too large, too soft to tides, rings ten times too fast, and is undone at its centre by the package's own chart before any measurement is asked. Five failing tests state the targets (appendix~\ref{app:not-reached}, compact stars). The next targets are the outer crust as Baym, Pethick and Sutherland computed it~\cite{baym1971}, the sequence of nuclei with depth to the neutron drip, from the chart's equilibrium sequence above, and a core with free neutrons past the drip.
+
 \subsection{The neutron's step, the proton's mass and the couplings}
 
 \paragraph{The neutron's step}
@@ -443,7 +532,7 @@ The day's drift does not show the third. Over the 240 roots $\sum f^2 = 1800 = 6
 For the four lightest nuclei one real number remains once $\kappa_{\rm hop} = mc^2/\daleth$ and $s = \tfrac14$ are put in: the pull's unit, $\varepsilon \approx \kappa_{\rm hop}/39.4$, which only the deuteron measures alone (the paragraph on the day as the walk's scale) \mk{D CRY-NEW-175, CRY-NEW-176}; no closed form for it has survived the sweep, and the one through the neutron's step failed \mk{D CRY-NEW-177, CRY-NEW-181}. Four measured reals are read by the nucleus, each with a machine value and an open gap: $\alpha_{\rm em}$ (machine $1/128$, the modem's $9.036$ open), $\alpha_s$ (machine $\daleth/3$ assumed, its place on the modem open), $m_p/m_e$ (machine $1$, the $1836$ a running scale) and $m_n - m_p$ (the machine's down-up step, not yet read by the pull). The chart carries its own two fitted numbers and two measured bindings.
 
 \paragraph{Targets not reached}
-Twenty nuclear targets are failing tests that state them (appendix~\ref{app:not-reached}, the nuclei): the bindings of the light nuclei from the swap of the holons (one, in \texttt{test\_force.py}); the first $2^+$ energies of five groups of even nuclides (five, in \texttt{test\_deformation.py}); the eleven targets of the chart (in \texttt{test\_chart.py}); the gap sizes at the closures and the drip line (two, in \texttt{test\_established\_nuclei.py}); and the ratio $R_{4/2}$ of the actinides that lie above the rotor's $10/3$ (one, in \texttt{test\_rotor.py}). Beside them stand the gap sizes and the drip line of the established results, and the owed tests of the nucleon's mass and the nucleus's binding through the views \mk{CRY-NEW-294, CRY-NEW-300}.
+Thirty targets of this section are failing tests that state them (appendix~\ref{app:not-reached}, the nuclei and the compact stars): the bindings of the light nuclei from the swap of the holons (one, in \texttt{test\_force.py}); the first $2^+$ energies of five groups of even nuclides (five, in \texttt{test\_deformation.py}); the eleven targets of the chart (in \texttt{test\_chart.py}); the gap sizes at the closures and the drip line (two, in \texttt{test\_established\_nuclei.py}); the ratio $R_{4/2}$ of the actinides that lie above the rotor's $10/3$ (one, in \texttt{test\_rotor.py}); the light elements' drip lines on both sides, the alpha energies of the heaviest chains, polonium's jump across $126$ and NICER's radius of a ball of the last nuclei (five, in \texttt{test\_end\_of\_table.py}); and Sirius B, NICER's radii, GW170817's deformability, SGR 1806-20's lowest oscillation and the last nucleus at a star's centre (five, in \texttt{test\_star.py}). Beside them stand the gap sizes and the drip line of the established results, and the owed tests of the nucleon's mass and the nucleus's binding through the views \mk{CRY-NEW-294, CRY-NEW-300}.
 
 \paragraph{What is open}
 \begin{itemize}

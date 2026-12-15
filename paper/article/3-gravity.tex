@@ -5,7 +5,7 @@
 % orbit equation, vartheta the orbital angle (phi is the golden ratio, chi the chronon), eta the rapidity.
 \section{Gravity}
 
-This section reads the modem's two shares as a clock and a ruler and follows that reading to its end: Schwarzschild's metric, the classical tests, the motion of two bodies at first post-Newtonian order, the limit where the clock stops, Einstein's equations from local horizons, Hawking's temperature, the evaporation of the dark sphere and Page's curve, and the stop itself: what arrives there freezes, no echo returns, and a spinning body drags space by its total angular momentum. We say at each step what is proven in Lean, what is computed and what is put in or borrowed. Three things are taken for the metric and all its tests, and what would give them is open: the reading of the shares as a clock and a ruler \mk{P CRY-640}; a harmonic excess outside a source \mk{P CRY-775}; and the metric form with geodesic motion, a borrowed law \mk{P CRY-776}. The later steps each add one more, named where it enters: two switches for two bodies, Jacobson's principle for Einstein's equations, a count steady in its own ticks up to the stop for Hawking's temperature, Page's typical state for his curve, and Kerr's exterior for the spinning dark sphere. Units are $G = c = \hbar = k_B = 1$.
+This section reads the modem's two shares as a clock and a ruler and follows that reading to its end: Schwarzschild's metric, the classical tests, the motion of two bodies at first post-Newtonian order, the limit where the clock stops, Einstein's equations from local horizons and, with a perfect fluid, the balance of a compact star, Hawking's temperature, the evaporation of the dark sphere and Page's curve, and the stop itself: what arrives there freezes, no echo returns, and a spinning body drags space by its total angular momentum. We say at each step what is proven in Lean, what is computed and what is put in or borrowed. Three things are taken for the metric and all its tests, and what would give them is open: the reading of the shares as a clock and a ruler \mk{P CRY-640}; a harmonic excess outside a source \mk{P CRY-775}; and the metric form with geodesic motion, a borrowed law \mk{P CRY-776}. The later steps each add one more, named where it enters: two switches for two bodies, Jacobson's principle for Einstein's equations, a perfect fluid for the star, a count steady in its own ticks up to the stop for Hawking's temperature, Page's typical state for his curve, and Kerr's exterior for the spinning dark sphere. Units are $G = c = \hbar = k_B = 1$.
 
 \subsection{The clock and the ruler}
 
@@ -264,6 +264,46 @@ $\Lambda$ enters only as that constant of integration. Read off de Sitter's hori
 read off and not fixed \mk{C CRY-NEW-426}.
 
 \paragraph{Checks.} Schwarzschild's vacuum obeys the equation of state exactly: $R_{ab}k^ak^b = 0$ at every sample place and direction for every $M$. A ball of dust of density $\rho_0$, with Newton's excess $u = M(3 - r^2)/4$ inside in units of its radius, continued from $u = M/2r$ outside, obeys $R_{ab}k^ak^b = 8\pi\rho_0$ (with $u^a k_a = -1$ for the dust's velocity $u^a$) with no term of first order in $M$ left over \mk{C CRY-NEW-426}. Every $2\pi$ in these laws, Unruh's, Hawking's, Gibbons and Hawking's and the $8\pi = 4 \cdot 2\pi$, is the one full turn: under a change of the turn every horizon temperature moves exactly as its inverse, and no law keeps a private $2\pi$ \mk{C CRY-NEW-415}.
+
+\subsection{A compact star}\label{sec:compact-star}
+% Run 2713 (CRY-NEW-507): physics.nuclei.star; tests tests/nuclei/test_star.py (15 pass, 5 expected failures).
+% Numbers: star.white_dwarf_limit(newton=True/False), white_dwarf_radius(1.018), end_star_max(), end_star_radius(M),
+% end_star(1.4), end_star_centre(1.4), end_star_tidal(1.4), end_star_torsion(1.4), end_capture(), equilibrium(mu_e),
+% drip_mu_e(), madelung(), shear_constants(); end_of_table.end() for the last nucleus.
+% number: 1.4562974 | physics.nuclei.star:white_dwarf_limit(newton=True)["M_max"]
+% number: 1.4166 | physics.nuclei.star:white_dwarf_limit(newton=False)["M_max"]
+% number: 0.007569 | physics.nuclei.star:white_dwarf_radius(1.018)["R_sun_lattice"]
+% number: 8.94 | physics.nuclei.star:end_star_max()["M_max"]
+% number: 23.2 | physics.nuclei.star:end_star_radius(1.4)
+% number: 7175 | physics.nuclei.star:end_star_tidal(1.4)["Lambda"]
+% number: 193 | physics.nuclei.star:end_star_torsion(1.4)["f_inf"]
+% number: 200 | physics.nuclei.star:end_star_centre(1.4)["mu_e"]
+% number: 1.71 | physics.nuclei.star:end_capture()["mu_e"]
+% number: 24.3 | physics.nuclei.star:drip_mu_e()
+
+\paragraph{The interior equation.} The Einstein tensor of the package, the one above, taken on the general static spherical metric
+\[
+ds^2 = -e^{2\Phi(R)}\,dt^2 + \frac{dR^2}{1 - 2m(R)/R} + R^2\,d\Omega^2 ,
+\]
+with $R$ the areal radius and $m(R)$ the mass inside it, with the coupling $8\pi$ and a perfect fluid at rest as its source, $T^a{}_b = \operatorname{diag}(-\mathcal E, p, p, p)$ of energy density $\mathcal E$ and pressure $p$, and with $\nabla_aT^a{}_R = 0$, gives
+\[
+\frac{dm}{dR} = 4\pi R^2\,\mathcal E, \qquad \frac{dp}{dR} = -(\mathcal E + p)\,\frac{m + 4\pi R^3p}{R\,(R - 2m)} ,
+\]
+the balance of Tolman, Oppenheimer and Volkoff~\cite{tolman1939,oppenheimer1939}, exactly, and to lowest order in $1/c^2$ Newton's $dp/dR = -\rho\,Gm/R^2$, with $\rho$ the mass density \mk{C CRY-NEW-507}. The perfect fluid is borrowed: it is the far view of a crowd of counts at rest. Outside the star the package's own $N^2 = 1 - 2M/R$ holds.
+
+\paragraph{The electrons, counted.} An electron's place has the sixteen's two modes, each taken at most once, so a momentum holds two electrons. The momenta $\mathbf k = 2\pi\mathbf j/n$, $\mathbf j$ whole, of a periodic net of $n^3$ places inside $|\mathbf k| < k_F$ number $k_F^3/3\pi^2$ a place in the far view, to $0.3$ per cent at $n = 96$; and the walk's dispersion, $\cos\nu = \cos m_0\,\cos q_x\cos q_y\cos q_z$ for the angle $\nu$ a step, the mass angle $m_0$ and the momentum $\mathbf q$, is $\nu^2 = m_0^2 + q^2$ in the far view \mk{D CRY-NEW-507}. So with $x = p_F/m_ec$, $p_F$ the electrons' largest momentum and $\lambda_e = \hbar/m_ec$, the electrons' pressure is
+\[
+p_e = \frac{m_ec^2}{3\pi^2\lambda_e^3}\int_0^x\frac{t^4\,dt}{\sqrt{1 + t^2}} ,
+\]
+equal to the count by quadrature, with its slow and its fast limits. The nuclei sit in the electrons as a Coulomb lattice; Ewald's sum gives its energy, $-0.895929\,Z^2e^2/a$ an ion for the body-centred lattice of Wigner--Seitz radius $a$, and its effective shear modulus $0.1194\,nZ^2e^2/a$, $n$ the ions per volume, Ogata and Ichimaru's~\cite{ogata1990} \mk{D CRY-NEW-507}.
+
+\paragraph{White dwarfs check the machinery.} For carbon-12, with $\mu_e = A/Z = 2$ nucleons per electron, the largest Newtonian white dwarf weighs $1.4562974$ suns, and Chandrasekhar's limit~\cite{chandrasekhar1931},
+\[
+M_{\rm Ch} = 2.018\,\frac{\sqrt{3\pi}}{2}\Big(\frac{\hbar c}{G}\Big)^{3/2}\frac{1}{(\mu_e m_u)^2} = \frac{5.83}{\mu_e^2}\ \text{suns},
+\]
+with $2.018$ the Lane--Emden constant of index three and $m_u$ the atomic mass unit, is $1.4562975$: reached, to $10^{-7}$ \mk{D CRY-NEW-507}. With the interior equation the largest is $1.4166$ suns, $2.7$ per cent lower: the balance turns unstable first. We had predicted within $2$ per cent; that failed. Sirius B, $1.018 \pm 0.011$ suns~\cite{bond2017}, comes out $0.007569$ solar radii with the electrons and the lattice, $0.008004$ with the electrons alone, against $0.008098 \pm 0.000046$: a failing test, since its heat, $25\,369$~K, and its hydrogen layer are not in the package.
+
+\paragraph{A star of the last nuclei.} The idea of section~\ref{sec:masses-how-close} is a star made of the last nucleus of the table, Maxium, $(Z, N) = (146, 240)$, in a sea of electrons. At contact, with the nuclei of radius $8.78$~fm on a body-centred lattice, the density is $1.54\times10^{17}$~kg\,m$^{-3}$; the electrons' chemical potential is $\mu_e = 200$~MeV, their pressure only $0.017$ of the energy density, and the lattice takes $12.6$ per cent of it back. Electrons and lattice alone hold at most $0.664$ suns. Past contact the count forbids two end nuclei to share roots, since one nucleus of both would need $2N = 480 > 240$ neutrons: the core is hard, its energy density held at contact for every higher pressure, a limit of infinite sound speed. With it the largest star weighs $8.94$ suns at $30.1$~km, $2M/R = 0.877$, below Buchdahl's $8/9$; that passes PSR J0740+6620's $2.08 \pm 0.07$ suns~\cite{fonseca2021} \mk{D CRY-NEW-507}. Everything else fails. At $1.4$ suns the radius is $23.2$~km, a hard core of $14.1$~km in an envelope held by the electrons, and it stays near $23$~km up to $2.07$ suns, against NICER's $12.71$ and $13.02$~km for PSR J0030+0451~\cite{riley2019,miller2019} and $12.39$ and $13.7$ for PSR J0740+6620~\cite{riley2021,miller2021}. The Love number from the interior equation~\cite{hinderer2008}, $k_2 = 0.060$, gives a tidal deformability $\Lambda_{\rm tid} = \tfrac23k_2(R/M)^5 = 7175$ against GW170817's $190^{+390}_{-120}$~\cite{abbott2018}. The fundamental torsional mode, $l = 2$, of the whole solid star rings at $193$~Hz seen from far, against the $18$~Hz of SGR 1806-20's giant flare~\cite{israel2005,watts2006}. And the last nucleus does not survive at the centre: Maxium with two electrons becomes $(144, 240)$ and two free neutrons once $\mu_e$ passes $1.71$~MeV, and the chart's own nucleus of least energy in the electron sea is nickel-62 at $1$~MeV, calcium-48 at $5$, germanium-82 at $10$ and nickel-78 at $20$, never Maxium, with neutrons dripping from $\mu_e = 24.3$~MeV \mk{D CRY-NEW-507}. A star of the heaviest element fails, by the package's own chart before any measurement. The five failing tests are in section~6; the next target is the outer crust of Baym, Pethick and Sutherland~\cite{baym1971}, with free neutrons past the drip.
 
 \subsection{Hawking's temperature from the count}
 

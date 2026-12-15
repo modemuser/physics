@@ -1,0 +1,4 @@
+object,parameter,value,err_plus,err_minus,unit,reference
+Sirius B,mass,1.018,0.011,0.011,M_sun,"Bond et al., ApJ 840, 70 (2017), abstract: the dynamical mass from HST and ground-based astrometry; doi:10.3847/1538-4357/aa6af8; arXiv:1703.10625"
+Sirius B,radius,0.008098,0.000046,0.000046,R_sun,"Bond et al., ApJ 840, 70 (2017), section 6 (from the STIS spectra and absolute flux; internal errors of the model fit only); doi:10.3847/1538-4357/aa6af8; arXiv:1703.10625"
+Sirius B,effective_temperature,25369,46,46,K,"Bond et al., ApJ 840, 70 (2017), section 6 (model-atmosphere fit to the STIS spectra); doi:10.3847/1538-4357/aa6af8; arXiv:1703.10625"

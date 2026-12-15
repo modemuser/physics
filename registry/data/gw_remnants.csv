@@ -5,3 +5,4 @@ GW150914,redshift,0.09,0.03,0.03,1,"LIGO/Virgo, GWTC-1, Phys. Rev. X 9, 031040 (
 GW150914,abedi_echo_delay,0.2925,0.00916,0.00916,s,"Abedi, Dykaar, Afshordi, Phys. Rev. D 96, 082004 (2017); doi:10.1103/PhysRevD.96.082004"
 GW150914,abedi_p_value,0.011,0,0,1,"Abedi, Dykaar, Afshordi, Phys. Rev. D 96, 082004 (2017), combined three events (~2.5 sigma); doi:10.1103/PhysRevD.96.082004"
 sun,GM_nominal,1.3271244e20,0,0,m^3 s^-2,"IAU 2015 Resolution B3, nominal solar mass parameter (exact by definition)"
+sun,R_nominal,6.957e8,0,0,m,"IAU 2015 Resolution B3, nominal solar radius (exact by definition)"

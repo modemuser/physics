@@ -4,7 +4,7 @@
 
 The new map by subject: the spine's chapters and sections (`registry/headlines.json`), the claims each cites, and the records filed under it (rung = the section's short title, or a line in `registry/sections/crystal.json`). Old-map records are indexed only, from `registry/sections/old-map.json`.
 
-2499 records on the new map; 2499 filed under a section, 0 under no section yet; 0 unfiled. Marks as in MAP.md.
+2508 records on the new map; 2508 filed under a section, 0 under no section yet; 0 unfiled. Marks as in MAP.md.
 
 # Part: I. What is counted: E8
 
@@ -2776,7 +2776,7 @@ Old map: 22 records; none cited by the spine.
 
 ### The black sphere: the limit in which the lapse vanishes, the clock a ratio of whole counts, the far time diverging for the smooth profile, a massive body turning back outside it, and whether a place fills open (`dark-holes`, HL-73; rung: The limit u to 1)
 
-Claims cite: `CRY-739`, `CRY-1175`, `CRY-1259`, `CRY-1262`, `CRY-791`, `CRY-1264`, `CRY-1269`, `CRY-1261`, `CRY-1302`, `CRY-1306`, `CRY-1232`, `CRY-1263`, `CRY-1266`, `CRY-1272`, `CRY-1279`, `CRY-1307`, `WAL-051`, `WAL-050`, `CRY-1593`, `CRY-1670`, `CRY-NEW-414`, `CRY-NEW-424`, `CRY-NEW-426`.
+Claims cite: `CRY-739`, `CRY-1175`, `CRY-1259`, `CRY-1262`, `CRY-791`, `CRY-1264`, `CRY-1269`, `CRY-1261`, `CRY-1302`, `CRY-1306`, `CRY-1232`, `CRY-1263`, `CRY-1266`, `CRY-1272`, `CRY-1279`, `CRY-1307`, `WAL-051`, `WAL-050`, `CRY-1593`, `CRY-1670`, `CRY-NEW-414`, `CRY-NEW-424`, `CRY-NEW-426`, `CRY-NEW-445`, `CRY-NEW-446`, `CRY-NEW-447`.
 
 **Lean** (13)
 
@@ -2794,7 +2794,7 @@ Claims cite: `CRY-739`, `CRY-1175`, `CRY-1259`, `CRY-1262`, `CRY-791`, `CRY-1264
 - ■ `CRY-1593` 2026-12-07 In Lean: whole counts E >= 0 and Q > 0 give u = (Q - E)/(Q + E) <= 1, and u > 1 would need a negative share; the areal radius R = rho psi^2 
 - ■ `CRY-1670` 2026-12-06 In Lean, batch 26's two statements as one, in the paper's u: whole counts give u <= 1 and u > 1 needs a negative share; at u = 1 the share a
 
-**Computed** (42)
+**Computed** (46)
 
 - ▣ `CRY-610` 2026-12-01 Negative: the one-place horizon's entropy, temperature and first law do not pin T/W (not cited by the section)
 - ▣ `CRY-1232` 2026-12-05 Two uniform bodies below the limit, brought together: the summed excess first reaches 1 near each centre for compact bodies, along the whole
@@ -2836,8 +2836,12 @@ Claims cite: `CRY-739`, `CRY-1175`, `CRY-1259`, `CRY-1262`, `CRY-791`, `CRY-1264
 - ▣ `CRY-1444` 2026-12-07 With a whole-number budget B = 100 the last active place sits at x = 8.50, just outside M/2 = 8; a falling detector reads vacuum (2e-4) down (not cited by the section)
 - ▣ `CRY-1453` 2026-12-07 On the static ruler chain light slows only to 1/4 and a pair's meeting rate to 0.266 at u = 1, so nothing stops there; two chi closing at tw (not cited by the section)
 - ▣ `CRY-NEW-414` 2026-12-15 Horizons as published targets, a chapter of tests on the package's own clock and ruler: S = A/4 from dM = T d(eta A) at R = 2M (Bekenstein, 
-- ▣ `CRY-NEW-424` 2026-12-15 Hawking from the crowd, evaporation and the Page curve: along outgoing light the crowd's ln(alpha/omega) runs at kappa = 1/(4M); continued t
+- ▣ `CRY-NEW-424` 2026-12-15 Hawking from the crowd, evaporation and the Page curve: along outgoing light the crowd's ln(alpha/omega) runs at kappa = 1/(4M), the clock's
 - ▣ `CRY-NEW-426` 2026-12-15 Einstein's equations from local horizons (Jacobson 1995) on the package's objects: S = A/4 from shell counts; Unruh's temperature from the r
+- ▣ `CRY-NEW-445` 2026-12-15 Echoes from the dark sphere: light's time on the package's clock and ruler is the tortoise coordinate; the ringdown from the package's clock
+- ▣ `CRY-NEW-446` 2026-12-15 The spinning dark sphere: Lense-Thirring's g_t phi = -2J sin^2 theta / r derived from a ring of the package's moving sources; Gravity Probe 
+- ▣ `CRY-NEW-447` 2026-12-15 One spinning charge, two g's: the walk's own link current gives g_EM = 2, Kerr-Newman's mu = Qa (Carter 1968); the electron's a/M = 2.85e44 
+- ▣ `CRY-NEW-503` 2026-12-15 Closing the dark sphere: nothing passes the clock's stop, and spin gravitates once. No function of the package evaluates a clock, count, mod (not cited by the section)
 
 **By hand and readings** (3)
 
@@ -2875,9 +2879,9 @@ Old map: 151 records; cited by the spine: `WAL-050`, `WAL-051`.
 
 ### A light walker bound to a fixed heavy one has hydrogen's shells and the dipole rule (`first-atom`, HL-74; rung: The first atom)
 
-Claims cite: `CRY-1569`, `CRY-1631`, `CRY-2071`, `CRY-2070`, `CRY-2077`, `CRY-2078`, `CRY-2079`, `CRY-2072`, `CRY-NEW-6`, `CRY-NEW-7`, `CRY-NEW-8`, `CRY-NEW-34`, `CRY-NEW-53`, `CRY-NEW-108`, `CRY-NEW-106`, `CRY-NEW-110`, `CRY-NEW-111`, `CRY-NEW-116`, `CRY-NEW-117`, `CRY-NEW-118`, `CRY-NEW-119`, `CRY-NEW-120`, `CRY-NEW-121`, `CRY-NEW-122`, `CRY-NEW-123`, `CRY-NEW-124`, `CRY-NEW-126`, `CRY-NEW-128`, `CRY-NEW-22`, `CRY-NEW-23`, `CRY-NEW-24`, `CRY-NEW-25`, `CRY-NEW-26`, `CRY-NEW-27`, `CRY-NEW-28`, `CRY-NEW-29`, `CRY-NEW-30`, `CRY-NEW-31`, `CRY-NEW-32`, `CRY-NEW-430`, `CRY-NEW-443`.
+Claims cite: `CRY-1569`, `CRY-1631`, `CRY-2071`, `CRY-2070`, `CRY-2077`, `CRY-2078`, `CRY-2079`, `CRY-2072`, `CRY-NEW-6`, `CRY-NEW-7`, `CRY-NEW-8`, `CRY-NEW-34`, `CRY-NEW-53`, `CRY-NEW-108`, `CRY-NEW-106`, `CRY-NEW-110`, `CRY-NEW-111`, `CRY-NEW-116`, `CRY-NEW-117`, `CRY-NEW-118`, `CRY-NEW-119`, `CRY-NEW-120`, `CRY-NEW-121`, `CRY-NEW-122`, `CRY-NEW-123`, `CRY-NEW-124`, `CRY-NEW-126`, `CRY-NEW-128`, `CRY-NEW-22`, `CRY-NEW-23`, `CRY-NEW-24`, `CRY-NEW-25`, `CRY-NEW-26`, `CRY-NEW-27`, `CRY-NEW-28`, `CRY-NEW-29`, `CRY-NEW-30`, `CRY-NEW-31`, `CRY-NEW-32`, `CRY-NEW-430`, `CRY-NEW-443`, `CRY-NEW-444`, `CRY-NEW-448`.
 
-**Computed** (43)
+**Computed** (46)
 
 - ▣ `CRY-1569` 2026-12-07 The first atom on the net: a light walker bound to a fixed heavy one by the net's own kernel has hydrogen's shells: the states with angular 
 - ▣ `CRY-1706` 2026-12-06 The first atom's states sorted by the net's three mirrors: shells of 1, 1 + 3 and 9 with the signs of s, p and d states; <2p_z|z|1s> = 0.41  (not cited by the section)
@@ -2922,6 +2926,9 @@ Claims cite: `CRY-1569`, `CRY-1631`, `CRY-2071`, `CRY-2070`, `CRY-2077`, `CRY-20
 - ▣ `CRY-NEW-108` 2026-12-12 The recoil from a coupled two-body walk: the reduced mass exact on the net
 - ▣ `CRY-NEW-430` 2026-12-15 Fock's sphere in the package: stereographic projection of momentum space sends hydrogen's momentum-space Coulomb equation to the sphere's La
 - ▣ `CRY-NEW-443` 2026-12-15 Hydrogen's 66 NIST levels with the Lamb shift: Bethe's logarithm of every level computed from hydrogen's own levels, the leading Lamb shift 
+- ▣ `CRY-NEW-444` 2026-12-15 Hydrogen's 66 NIST levels with the next QED orders (two loops, alpha (Z alpha)^6 with its logarithms, Salpeter's recoil, D60, radiative reco
+- ▣ `CRY-NEW-448` 2026-12-15 Hydrogen and deuterium against the 29 measured transitions CODATA 2022 takes as input (Table XI, 16 experiments): 7 of 21 hydrogen rows with
+- ▣ `CRY-NEW-504` 2026-12-15 The Birge ratio of the package's hydrogen against the measured transitions (CODATA 2022, Table XI): with the scale divided out, each row a r (not cited by the section)
 
 **By hand and readings** (2)
 
@@ -2934,7 +2941,7 @@ Old map: 3 records; none cited by the spine.
 
 Claims cite: `CRY-1867`, `CRY-1868`, `CRY-1872`, `CRY-1873`, `CRY-1874`, `CRY-1875`, `CRY-1834`, `CRY-1869`, `CRY-1870`, `CRY-1871`, `CRY-1883`, `CRY-1884`, `CRY-1885`, `CRY-1886`, `CRY-1887`, `CRY-1888`, `CRY-1889`, `CRY-1890`, `CRY-1891`, `CRY-1892`, `CRY-1893`, `CRY-1894`, `CRY-1895`, `CRY-1896`, `CRY-1897`, `CRY-1898`, `CRY-1899`, `CRY-1900`, `CRY-1903`, `CRY-1904`, `CRY-1905`, `CRY-1906`, `CRY-1909`, `CRY-1910`, `CRY-1911`, `CRY-1912`, `CRY-1919`, `CRY-1920`, `CRY-1921`, `CRY-1925`, `CRY-1926`, `CRY-1927`, `CRY-1928`, `CRY-1929`, `CRY-1930`, `CRY-1931`, `CRY-1934`, `CRY-1935`, `CRY-1936`, `CRY-1937`, `CRY-1941`, `CRY-1942`, `CRY-1943`, `CRY-1944`, `CRY-1945`, `CRY-1946`, `CRY-1947`, `CRY-1948`, `CRY-1949`, `CRY-1950`, `CRY-1951`, `CRY-1993`, `CRY-1994`, `CRY-2012`, `CRY-2013`, `CRY-1973`, `CRY-1974`, `CRY-1984`, `CRY-2019`, `CRY-2021`, `CRY-1976`, `CRY-1977`, `CRY-NEW-1`, `CRY-NEW-3`, `CRY-NEW-4`, `CRY-NEW-37`, `CRY-NEW-112`, `CRY-NEW-113`, `CRY-NEW-114`, `CRY-NEW-115`, `CRY-NEW-129`, `CRY-NEW-130`, `CRY-NEW-131`, `CRY-NEW-132`, `CRY-NEW-133`, `CRY-NEW-134`, `CRY-NEW-135`, `CRY-NEW-136`, `CRY-NEW-137`, `CRY-NEW-138`, `CRY-NEW-139`, `CRY-NEW-140`, `CRY-NEW-141`, `CRY-NEW-142`, `CRY-NEW-143`, `CRY-NEW-144`, `CRY-NEW-145`, `CRY-NEW-146`, `CRY-NEW-147`, `CRY-NEW-148`, `CRY-NEW-149`, `CRY-NEW-150`, `CRY-NEW-151`, `CRY-NEW-152`, `CRY-NEW-153`, `CRY-NEW-154`, `CRY-NEW-155`, `CRY-NEW-156`, `CRY-NEW-157`, `CRY-NEW-166`, `CRY-NEW-167`, `CRY-NEW-169`, `CRY-NEW-170`, `CRY-NEW-171`, `CRY-NEW-172`, `CRY-NEW-173`, `CRY-NEW-174`, `CRY-NEW-175`, `CRY-NEW-176`, `CRY-NEW-177`, `CRY-NEW-181`, `CRY-NEW-183`, `CRY-NEW-184`, `CRY-NEW-185`, `CRY-NEW-186`, `CRY-NEW-187`, `CRY-NEW-188`, `CRY-NEW-10`, `CRY-NEW-11`, `CRY-NEW-13`, `CRY-NEW-189`, `CRY-NEW-190`, `CRY-NEW-191`, `CRY-NEW-192`, `CRY-NEW-193`, `CRY-NEW-194`, `CRY-NEW-195`, `CRY-NEW-196`, `CRY-NEW-197`, `CRY-NEW-198`, `CRY-NEW-199`, `CRY-NEW-200`, `CRY-NEW-201`, `CRY-NEW-202`, `CRY-NEW-203`, `CRY-NEW-204`, `CRY-NEW-205`, `CRY-NEW-212`, `CRY-NEW-213`, `CRY-NEW-214`, `CRY-NEW-215`, `CRY-NEW-216`, `CRY-NEW-217`, `CRY-NEW-218`, `CRY-NEW-219`, `CRY-NEW-220`, `CRY-NEW-221`, `CRY-NEW-222`, `CRY-NEW-223`, `CRY-NEW-224`, `CRY-NEW-225`, `CRY-NEW-226`, `CRY-NEW-227`, `CRY-NEW-228`, `CRY-NEW-229`, `CRY-NEW-230`, `CRY-NEW-231`, `CRY-NEW-232`, `CRY-NEW-233`, `CRY-NEW-234`, `CRY-NEW-235`, `CRY-NEW-236`, `CRY-NEW-237`, `CRY-NEW-238`, `CRY-NEW-239`, `CRY-NEW-240`, `CRY-NEW-241`, `CRY-NEW-242`, `CRY-NEW-243`, `CRY-NEW-244`, `CRY-NEW-245`, `CRY-NEW-246`, `CRY-NEW-247`, `CRY-NEW-248`, `CRY-NEW-249`, `CRY-NEW-250`, `CRY-NEW-251`, `CRY-NEW-252`, `CRY-NEW-253`, `CRY-NEW-254`, `CRY-NEW-255`, `CRY-NEW-260`, `CRY-NEW-261`, `CRY-NEW-262`, `CRY-NEW-263`, `CRY-NEW-264`, `CRY-NEW-265`, `CRY-NEW-266`, `CRY-NEW-267`, `CRY-NEW-268`, `CRY-NEW-269`, `CRY-NEW-270`, `CRY-NEW-271`, `CRY-NEW-272`, `CRY-NEW-273`, `CRY-NEW-274`, `CRY-NEW-275`, `CRY-NEW-256`, `CRY-NEW-257`, `CRY-NEW-258`, `CRY-NEW-320`, `CRY-NEW-321`, `CRY-NEW-322`, `CRY-NEW-323`, `CRY-NEW-330`, `CRY-NEW-331`, `CRY-NEW-332`, `CRY-NEW-333`, `CRY-NEW-334`, `CRY-NEW-259`, `CRY-NEW-340`, `CRY-NEW-341`, `CRY-NEW-342`, `CRY-NEW-350`, `CRY-NEW-343`, `CRY-NEW-344`, `CRY-NEW-345`, `CRY-NEW-280`, `CRY-NEW-281`, `CRY-NEW-282`, `CRY-NEW-283`, `CRY-NEW-284`, `CRY-NEW-285`, `CRY-NEW-286`, `CRY-NEW-287`, `CRY-NEW-288`, `CRY-NEW-289`, `CRY-NEW-290`, `CRY-NEW-291`, `CRY-NEW-292`, `CRY-NEW-293`, `CRY-NEW-294`, `CRY-NEW-295`, `CRY-NEW-296`, `CRY-NEW-297`, `CRY-NEW-298`, `CRY-NEW-299`, `CRY-NEW-300`, `CRY-NEW-301`, `CRY-NEW-302`, `CRY-NEW-303`, `CRY-NEW-304`, `CRY-NEW-305`, `CRY-NEW-306`, `CRY-NEW-307`, `CRY-NEW-308`, `CRY-NEW-309`, `CRY-NEW-310`, `CRY-NEW-311`, `CRY-NEW-312`, `CRY-NEW-313`, `CRY-NEW-314`, `CRY-NEW-315`, `CRY-NEW-316`, `CRY-NEW-317`, `CRY-NEW-318`, `CRY-NEW-319`, `CRY-NEW-346`, `CRY-NEW-347`, `CRY-NEW-348`, `CRY-NEW-351`, `CRY-NEW-349`, `CRY-NEW-352`, `CRY-NEW-353`, `CRY-NEW-354`, `CRY-NEW-355`, `CRY-NEW-356`, `CRY-NEW-357`, `CRY-NEW-358`, `CRY-NEW-359`, `CRY-NEW-360`, `CRY-NEW-361`, `CRY-NEW-362`, `CRY-NEW-363`, `CRY-NEW-364`, `CRY-NEW-365`, `CRY-NEW-366`, `CRY-NEW-367`, `CRY-NEW-368`, `CRY-NEW-369`, `CRY-NEW-370`, `CRY-NEW-371`, `CRY-NEW-372`, `CRY-NEW-373`, `CRY-NEW-374`, `CRY-NEW-375`, `CRY-NEW-376`, `CRY-NEW-377`, `CRY-NEW-378`, `CRY-NEW-380`, `CRY-NEW-381`, `CRY-NEW-382`, `CRY-NEW-383`, `CRY-NEW-384`, `CRY-NEW-385`, `CRY-NEW-386`, `CRY-NEW-387`, `CRY-NEW-388`, `CRY-NEW-389`, `CRY-NEW-390`, `CRY-NEW-391`, `CRY-NEW-392`, `CRY-NEW-393`, `CRY-NEW-394`, `CRY-NEW-395`, `CRY-NEW-396`, `CRY-NEW-397`, `CRY-NEW-398`, `CRY-NEW-399`, `CRY-NEW-409`, `CRY-NEW-410`, `CRY-NEW-411`, `CRY-NEW-412`, `CRY-NEW-500`, `CRY-NEW-501`, `CRY-NEW-502`, `CRY-NEW-400`, `CRY-NEW-401`, `CRY-NEW-402`, `CRY-NEW-403`, `CRY-NEW-404`, `CRY-NEW-405`, `CRY-NEW-406`, `CRY-NEW-407`, `CRY-NEW-408`, `CRY-NEW-442`.
 
-**Computed** (354)
+**Computed** (355)
 
 - ▣ `CRY-1867` 2026-12-09 Eight places inside E8, recomputed whole: three-fillers 20, 20, 35, 56 (none on the three sevens with no eighth), brackets reach E6, E7, E8;
 - ▣ `CRY-1868` 2026-12-09 The closure series 2, 6, 14, 28, 50, 82, 126, 184 is the textbook's spin-orbit count (Haxel's guess) and an exact count on E8: roots named b
@@ -3290,6 +3297,7 @@ Claims cite: `CRY-1867`, `CRY-1868`, `CRY-1872`, `CRY-1873`, `CRY-1874`, `CRY-18
 - ▣ `CRY-NEW-501` 2026-12-15 Information across holons, quantum reduced states and Newton: frame bits DALETH H_2(omega), quantum reduced-state von Neumann entropy S_vN(r
 - ▣ `CRY-NEW-502` 2026-12-15 The rates c = 1 at the lens and k_B = 1 across holons, waves, projection, screen and lens: boost preserves null moves dt^2 - |dx|^2 = 0 with
 - ▣ `CRY-NEW-442` 2026-12-15 How close the package comes, whatever the error bars: the cluster chart gives the IAEA's 2539 measured bindings to a median relative deviati [also: first-atom]
+- ▣ `CRY-NEW-506` 2026-12-15 Where the table of nuclei ends: with each kind filling one E8's 240 roots and the cluster chart holding what no proton, neutron or deuteron  (not cited by the section)
 
 **By hand and readings** (2)
 
@@ -3659,13 +3667,14 @@ Claims cite: `CRY-858`, `CRY-864`, `CRY-870`, `CRY-1291`, `CRY-1269`.
 - ■ `CRY-1382` 2026-12-07 In Lean: on the Hinge the crowd's inverse temperature 1/T_c := ln(alpha/omega) equals ln N and -2 phi, is positive, zero, negative as omega  (not cited by the section)
 - ■ `CRY-1439` 2026-12-07 In Lean: one theorem collects over all 23 W-rings that the plain share sorts them into 12 cold, 6 at the equator, 4 hot and 1 at the limit,  (not cited by the section)
 
-**Computed** (5)
+**Computed** (6)
 
 - ▣ `CRY-864` 2026-12-02 Second read of the crowd and its temperature (CRY-858): the identities, the frame crowd on E8 and the horizon numbers are confirmed; three s
 - ▣ `CRY-1291` 2026-12-06 The crowd rule's inverse temperature 1/T_c = ln N equals -2 phi (and -kappa t + bounded along a light ray): it is the chart height, not the 
 - ▣ `CRY-1375` 2026-12-06 Radiation pressure P = rho/3 is exact on the four tetrahedral null links (0.333333333333) and 0.316 to 0.331 for the massless BCC walk; it f (not cited by the section)
 - ▣ `CRY-1396` 2026-12-07 The crowd temperature of ticks, 1/T_c = ln(alpha/omega) = -2 phi, runs from +0 at the empty start through infinity at empty space to -0 at t (not cited by the section)
 - ▣ `CRY-1424` 2026-12-07 Radiation pressure is rho/3 exactly on the four null links, 0.33 to 0.31 on the massless BCC walk, and P V/(N T) is 1.0029 for a dilute Ferm (not cited by the section)
+- ▣ `CRY-NEW-505` 2026-12-15 The temperature of a moving body is its rest temperature (Landsberg), and a moving reader sees a black body T0/(gamma (1 - beta cos theta))  (not cited by the section)
 
 **By hand and readings** (1)
 

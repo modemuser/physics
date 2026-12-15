@@ -247,6 +247,23 @@ mean $|\Delta B|$ & $1.69$ MeV & $2.51$ MeV \\
 \end{center}
 \mk{D CRY-NEW-442, CRY-1869}. The chart is closer on every measure, with fewer fitted numbers and more put in; its two measured units and its ratios set in view of the table are the price. The comparison with the published mass formulas that carry full shell corrections is open. The chart holds too little along $Z$ or $N = 50$ and $82$ and too much above lead \mk{D CRY-1869}: these are the shapes its failing tests state.
 
+% number: 146 | physics.nuclei.end_of_table:end()["Z_max"]
+% number: 240 | physics.nuclei.end_of_table:end()["N_max"]
+% number: 386 | physics.nuclei.end_of_table:end()["A_max"]
+% number: 0.83 | physics.nuclei.end_of_table:separations(146, 240)["S_p"]
+% number: 6.86 | physics.nuclei.end_of_table:separations(146, 240)["S_n"]
+% number: 5.08 | physics.nuclei.end_of_table:separations(146, 240)["S_d"]
+% number: -16.16 | physics.nuclei.end_of_table:separations(146, 240)["S_alpha"]
+% number: 2035 | physics.nuclei.end_of_table:-fusion(146, 240)["chart_gain"]
+% number: 1521 | physics.nuclei.end_of_table:touching(146, 240)["push"]
+% number: 127 | physics.nuclei.end_of_table:touching(146, 240)["pull"]
+% number: 0.79 | physics.nuclei.end_of_table:alpha_jump(116, 184)
+\paragraph{The end of the table.} By the count each kind of nucleon fills at most one $E_8$: the closures of the count end at $184$, and the $56$ central roots named by no place close the root system at $240$, beyond which no root of the kind is left. By the chart a nuclide holds together when no proton, neutron or deuteron falls off it,
+\[
+S_p = B(Z, N) - B(Z - 1, N) > 0, \qquad S_n = B(Z, N) - B(Z, N - 1) > 0, \qquad S_d = B(Z, N) - B(Z - 1, N - 1) - B_d > 0 .
+\]
+The two meet at one last nucleus, which we name Maxium: the count stops the neutrons at $N = 240$, where the chart's own border would run on to $304$ at $Z = 130$, and the chart's push stops the protons at that $N$, at $Z = 146$, so $A = 386$ \mk{D CRY-NEW-506}. Oganesson-294, the heaviest nuclide made~\cite{iaea2026}, lies inside the end. At Maxium $S_p = 0.83$, $S_n = 6.86$ and $S_d = 5.08$~MeV, while $S_\alpha = -16.2$~MeV: a proton, a neutron and a deuteron stick, an alpha particle does not. Two Maxium nuclei cannot fuse, for the count forbids $2N = 480$ neutrons in one nucleus, and the chart, asked anyway, binds the fused pair $2035$~MeV less than the two apart. Touching with no root in common they push apart, $1521$~MeV of push against $127$~MeV of pull from $24$ touching pairs of helium-4 units, so a body of them needs something else to hold it, an electron sea and gravity: the star of section~\ref{sec:compact-star} \mk{D CRY-NEW-506}. Across $N = 184$ the package predicts, where nothing is measured, that for the even elements $110$ to $122$ the alpha energy rises from $N = 184$ to $186$ by $0.42$ to $2.66$~MeV, growing with $Z$, the largest two-neutron step between $176$ and $192$, as polonium's across $126$ ($3.17$ on the chart, $3.55$ measured). Our predictions written before the run failed in part: the end at $Z$ of $150$ to $200$ and $A$ of $400$ to $440$; the jump of $1.5$ to $3$~MeV for $Z = 114$ to $120$, and a first form of it, above $1$~MeV for each of them, which fails at $Z = 116$ with $0.79$~MeV; and a pull of tens of MeV between two touching nuclei. The light elements' drip lines, the alpha energies of the heaviest chains to $0.1$~MeV and polonium's jump are failing tests (section~6).
+
 \paragraph{Hydrogen's levels.} Dirac's Coulomb levels~\cite{dirac1928} are the electron's mass read through the projection: with $\kappa_D = j + \tfrac12$, $\gamma = \sqrt{\kappa_D^2 - \alpha_{\rm em}^2}$ and $n_r = n - \kappa_D$,
 \[
 E_{nj} = \mu\,\mathrm{sech}\,\eta_{nj} = \mu\sqrt{1 - u_{nj}^2}, \qquad u_{nj} = \tanh\eta_{nj} = \frac{\alpha_{\rm em}}{\sqrt{n_r^2 + 2n_r\gamma + \kappa_D^2}},

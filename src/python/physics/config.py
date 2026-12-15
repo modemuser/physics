@@ -1055,6 +1055,33 @@ def _make_defaults() -> dict[str, Setting]:
             to_find="Connected E8 nuclei on the BCC raster deriving PAIR, UNIT, and closures from E8 bond counting",
         ),
         Setting(
+            name="law_perfect_fluid_source",
+            value="T^a_b = diag(-eps, p, p, p)",
+            meaning="Borrowed (run 2713): the source of the interior equation is a perfect fluid at rest, the far view of a "
+                    "crowd of counts; with the package's Einstein tensor and coupling 8 pi it gives Tolman-Oppenheimer-Volkoff",
+            kind="borrowed",
+            used_by=("nuclei.star.interior_equations", "nuclei.star.star"),
+            to_find="the crowd's own stress from its counts on the net, isotropic at rest",
+        ),
+        Setting(
+            name="law_tidal_love_number",
+            value="Hinderer 2008: y = r H'/H along the interior; k2(C, y)",
+            meaning="Borrowed (run 2713; Hinderer, ApJ 677, 1216 (2008), with its erratum): the tidal equation for H and the "
+                    "k2 formula from the compactness and y at the surface; Lambda = (2/3) k2 / C^5",
+            kind="borrowed",
+            used_by=("nuclei.star.love_k2", "nuclei.star.end_star_tidal"),
+            to_find="the static even-parity perturbation of the package's own interior",
+        ),
+        Setting(
+            name="law_toroidal_modes",
+            value="dW/dr = W/r + T/mu, dT/dr = ((l-1)(l+2) mu/r^2 - rho w^2) W - 3T/r",
+            meaning="Borrowed (run 2713; Aki and Richards): Newtonian toroidal oscillations of a solid ball, read from far "
+                    "through the surface clock sqrt(1 - 2M/R); checked on Lamb's uniform sphere",
+            kind="borrowed",
+            used_by=("nuclei.star.end_star_torsion", "nuclei.star.uniform_sphere_torsion"),
+            to_find="the crystal's shear waves on the net in the star's clock and ruler",
+        ),
+        Setting(
             name="weak_per_day",
             value=1,
             meaning="alpha_W = weak_per_day/day: one per tick of a day, 1/30 (run 2372, a count match, not derived)",

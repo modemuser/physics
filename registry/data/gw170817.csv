@@ -1,0 +1,2 @@
+parameter,value,err_plus,err_minus,unit,reference
+Lambda_1.4,190,390,120,,"LIGO and Virgo (Abbott et al.), PRL 121, 161101 (2018), section III: the tidal deformability of a 1.4 solar-mass star with a common equation of state, 90 per cent symmetric credible interval; doi:10.1103/PhysRevLett.121.161101; arXiv:1805.11581"

@@ -2,7 +2,7 @@
 
 Read from registry/data/gw_remnants.csv (nothing changed in the values): GWTC-1's remnant masses, spins and redshifts
 (Table III, 90 per cent intervals), with Abedi, Dykaar and Afshordi's echo delay (Phys. Rev. D 96, 082004, 2017) and
-the IAU's nominal GM of the sun beside them. gw(event, parameter) gives (value, upper error, lower error).
+the IAU's nominal GM and radius of the sun beside them. gw(event, parameter) gives (value, upper error, lower error).
 """
 from __future__ import annotations
 

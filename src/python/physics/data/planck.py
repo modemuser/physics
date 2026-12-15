@@ -5,6 +5,11 @@ The base-LCDM parameters of Table 2 (TT,TE,EE+lowE+lensing+BAO by default, and a
 Read from registry/data/planck2018.csv (fetched by registry/data/fetch_cosmology.py; nothing changed in the values).
 value(name) gives (value, unit). hubble() is H0 in 1/s, with the megaparsec from the exact au and the parsec's
 definition (648000/pi au): unit conversions, not measurements.
+
+The microwave sky's dipole, read from registry/data/cmb_dipole.csv (typed from the papers, run 2711): Planck 2018 I
+(A&A 641, A1, Table 2 and Table 3: the dipole amplitude, its direction, the Sun's beta and speed), Planck 2013 XXVII
+(A&A 571, A27: the speed from aberration and modulation) and the monopole T0 that Planck uses, from FIRAS (Fixsen 2009,
+ApJ 707, 916), each row with its own reference. cmb(name) gives (value, uncertainty, systematic uncertainty, unit).
 """
 from __future__ import annotations
 
@@ -69,3 +74,24 @@ def table2_parameters(data: str = BEST) -> list[str]:
 
 def table2_data() -> list[str]:
     return sorted({d for _, d in _table2()})
+
+
+DIPOLE = os.path.join(os.path.dirname(DATA), 'cmb_dipole.csv')
+
+
+@lru_cache(maxsize=None)
+def _dipole() -> dict[str, dict[str, str]]:
+    with open(DIPOLE) as f:
+        return {r['parameter']: r for r in csv.DictReader(f)}
+
+
+def cmb(name: str) -> tuple[float, float, float, str]:
+    """the microwave sky's dipole and monopole (cmb_dipole.csv): (value, uncertainty, systematic uncertainty (0 where
+    the source adds it into the first), unit); names: dipole_amplitude, dipole_l, dipole_b, beta_sun, v_sun,
+    v_aberration, T0"""
+    r = _dipole()[name]
+    return float(r['value']), float(r['uncertainty']), float(r['uncertainty_syst'] or 0), r['unit']
+
+
+def cmb_reference(name: str) -> str:
+    return _dipole()[name]['reference']

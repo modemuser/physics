@@ -851,6 +851,13 @@ def build_index(root: str, site_dir: str) -> None:
   <p class="meta-line">Version <code>{html.escape(ver)}</code> · {sw_html('home.meta_unreviewed')} · <a href="{SITE_BASE_URL}/"><code>{SITE_BASE_URL}/</code></a></p>
 </header>
 
+<section class="start-card" id="start-here">
+  <p class="start-kicker">{sw_html('home.start_kicker')}</p>
+  <h2><a href="book.html#the-theories-on-one-map">{sw_html('home.start_title')}</a></h2>
+  <p>{sw_html('home.start_desc')}</p>
+  <p class="links"><a href="book.html#the-theories-on-one-map">{sw_html('home.start_link')}</a></p>
+</section>
+
 {build_scoreboard.render_glances_section(data['scoreboard'])}
 
 <section id="reaches">

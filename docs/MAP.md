@@ -1234,7 +1234,7 @@ Worked cases in all: 193 of 2265 results.
 - *Lean:* Whole counts give u <= 1, and u > 1 would need a negative share (counts are never negative, put in: a black sphere, not a black hole); at u = 1 the share alpha and the clock are 0; the areal radius R = rho psi^2 is at least 2M, equal only at rho = M/2, and rho -> M^2/(4 rho) keeps it and exchanges inside and outside. `CRY-1593`, `CRY-1670`
 - *a reading:* The number kappa/(2 pi) = 1/(8 pi M) of the limit is read as a temperature; no thermal spectrum is derived, and Tolman's law makes the local temperature of a field in equilibrium grow without bound in the same limit. (By hand: the reading is given in the section 'What is given by hand'.) `CRY-791`, `CRY-739`
 - *Named laws under it:* Hawking temperature `CRY-082` (part in Lean); Tolman's law `CRY-111` (whole); the first law of a horizon `CRY-112` (empty); Unruh `CRY-113` (empty); area over four `CRY-114` (empty); Hawking evaporation `CRY-176` (empty); the holographic bound `CRY-178` (empty); the information puzzle and the Page curve `CRY-179` (empty); singularities and what replaces them `CRY-180` (empty); the Bekenstein bound `CRY-182` (empty)
-- *Established results:* Hawking temperature and Bekenstein-Hawking entropy `H-028` (in part); Bekenstein bound and Bousso's covariant bound `H-029` (hollow); Jacobson 1995: Einstein equation as an equation of state `H-051` (hollow); Logarithmic correction to area entropy `H-054` (hollow); Quasi-normal-mode area quantum (Hod, Dreyer) `H-055` (hollow); Immirzi parameter from entropy `H-056` (hollow); Black-hole evaporation time `H-057` (hollow); Tolman-Ehrenfest: temperature in a static field `H-100` (filled); No surface at Sgr A*: thermal, energy-balance and tidal-disruption arguments `H-138` (not decided); Ergoregion instability of spinning reflecting compact objects, and echo searches `H-142` (not decided)
+- *Established results:* Hawking temperature and Bekenstein-Hawking entropy `H-028` (filled); Bekenstein bound and Bousso's covariant bound `H-029` (hollow); Jacobson 1995: Einstein equation as an equation of state `H-051` (hollow); Logarithmic correction to area entropy `H-054` (hollow); Quasi-normal-mode area quantum (Hod, Dreyer) `H-055` (hollow); Immirzi parameter from entropy `H-056` (hollow); Black-hole evaporation time `H-057` (hollow); Tolman-Ehrenfest: temperature in a static field `H-100` (filled); No surface at Sgr A*: thermal, energy-balance and tidal-disruption arguments `H-138` (not decided); Ergoregion instability of spinning reflecting compact objects, and echo searches `H-142` (not decided)
 - *Puts in:* `CRY-813`, `CRY-640`, `CRY-775`, `CRY-1266`
 - *Ahead:* That no place becomes full (needs a further rule); how matter that would turn back at the limit is absorbed (an open problem against observation); a thermal spectrum and a derived temperature; what fixes B; which count is the entropy; a common limit sphere of two bodies; anything at or inside rho = M/2. Not a singularity-free theorem: a place with alpha = 0 exactly is allowed by the first statement (blank 38); the thermal spectrum and the 1/4 of entropy over area (blank 39).
 - Records: `CRY-739`, `CRY-1175`, `CRY-1259`, `CRY-1262`, `CRY-791`, `CRY-1264`, `CRY-1269`, `CRY-1261`, `CRY-1302`, `CRY-1306`, `CRY-1232`, `CRY-1263`, `CRY-1266`, `CRY-1272`, `CRY-1279`, `CRY-1307`, `WAL-051`, `WAL-050`, `CRY-1593`, `CRY-1670`, `CRY-NEW-414`, `CRY-NEW-424`, `CRY-NEW-426`, `CRY-NEW-445`, `CRY-NEW-446`, `CRY-NEW-447`.
@@ -1680,7 +1680,7 @@ Worked cases in all: 193 of 2265 results.
 - *Ahead:* The Lie algebra of the rank-12 construction and its charge and spin assignment against ours (blank 24); Hayashi, Kawano, Tatar and Watari (arXiv:0901.4941) has not been read; the record of the F-theory relative is still marked open and is to be closed with the literature check of 7 Dec.
 - Records: `CRY-1628`, `CRY-643`, `CRY-636`, `CRY-633`, `CRY-645`, `CRY-1989`, `CRY-1990`, `CRY-1995`, `CRY-2077`, `CRY-2079`, `CRY-2028`, `CRY-2031`, `CRY-2030`, `CRY-1887`, `CRY-1893`, `CRY-1868`, `CRY-1921`, `CRY-1999`, `CRY-2074`, `CRY-1863`, `CRY-NEW-5`, `CRY-NEW-149`, `CRY-NEW-186`, `CRY-NEW-174`, `CRY-NEW-160`, `CRY-NEW-161`, `CRY-NEW-45`.
 
-Not yet under a headline: 28 named laws: Fresnel's drag `CRY-072`; Feynman's sum over paths: the action form and the limit `CRY-095`; Sorkin's three-slit test `CRY-161`; superposition and the double slit `CRY-169`; the atomic nucleus `CRY-158`; the laws of thermodynamics `CRY-110`; Maxwell's demon `CRY-116`; the second law in time `CRY-175`; Friedmann `CRY-079`; cosmological redshift `CRY-081`; the Big Bang `CRY-131`; heat death `CRY-132`; the microwave background `CRY-133`; dark energy `CRY-134`; Hubble's law `CRY-136`; the cosmological principle `CRY-137`; CP violation and the matter excess `CRY-138`; structure formation `CRY-139`; the Chandrasekhar limit `CRY-140`; inflation `CRY-141`; the arrow of time `CRY-142`; Z2 gauge: loop signs are the complete invariant `CRY-068`; the strong coupling constant (alpha_s) `CRY-345`; the electron-to-proton mass ratio (m_e / m_p) `CRY-346`; the strong CP angle (theta_QCD) `CRY-355`; the cosmological constant in Planck units (Lambda l_Pl^2) `CRY-356`; the baryon-to-photon and dark-matter ratios (eta_B, Omega_DM / Omega_b) `CRY-357`; the fine-structure constant `CRY-152`; 0 established results.
+Not yet under a headline: 28 named laws: Fresnel's drag `CRY-072`; Feynman's sum over paths: the action form and the limit `CRY-095`; Sorkin's three-slit test `CRY-161`; superposition and the double slit `CRY-169`; the atomic nucleus `CRY-158`; the laws of thermodynamics `CRY-110`; Maxwell's demon `CRY-116`; the second law in time `CRY-175`; Friedmann `CRY-079`; cosmological redshift `CRY-081`; the Big Bang `CRY-131`; heat death `CRY-132`; the microwave background `CRY-133`; dark energy `CRY-134`; Hubble's law `CRY-136`; the cosmological principle `CRY-137`; CP violation and the matter excess `CRY-138`; structure formation `CRY-139`; the Chandrasekhar limit `CRY-140`; inflation `CRY-141`; the arrow of time `CRY-142`; Z2 gauge: loop signs are the complete invariant `CRY-068`; the strong coupling constant (alpha_s) `CRY-345`; the electron-to-proton mass ratio (m_e / m_p) `CRY-346`; the strong CP angle (theta_QCD) `CRY-355`; the cosmological constant in Planck units (Lambda l_Pl^2) `CRY-356`; the baryon-to-photon and dark-matter ratios (eta_B, Omega_DM / Omega_b) `CRY-357`; the fine-structure constant `CRY-152`; 10 established results: `H-153`, `H-154`, `H-155`, `H-156`, `H-157`, `H-158`, `H-159`, `H-160`, `H-161`, `H-162`.
 
 
 ## The names
@@ -1846,7 +1846,7 @@ The big names the climb aims at, each on the one record that states the law on t
 
 ## Established results
 
-152 established results: 34 filled, 4 escaped, 44 in part, 8 different, 3 evaded, 5 not evaded, 19 not decided, 1 broken, 34 hollow.
+162 established results: 40 filled, 4 escaped, 44 in part, 12 different, 3 evaded, 5 not evaded, 19 not decided, 1 broken, 34 hollow.
 
 An established result is a published or measured result about objects the framework also has (a measured value, a published theorem or derivation, or a published objection), listed before it is tested (`registry/established.json`; the full text is `notes/HOLLOW-DIAMONDS.md`; drawn on the map as a diamond). Observations are targets, not put-ins. The list of everything green, named laws and established results, is `ESTABLISHED.md`. States: filled; escaped: a no-go theorem that does not apply, for a stated reason; filled in part or on a condition; different: the framework gives a definite other answer; evaded by incompleteness: a no-go theorem escaped only because something is not yet specified; not evaded: the no-go theorem bites; not decided; broken: the framework cannot reach it as it stands; hollow: listed, not yet tried.
 
@@ -1879,7 +1879,7 @@ An established result is a published or measured result about objects the framew
 | H-025 | Gleason and the Born rule on 120 lines | 1 | in part | `CRY-642`, `CRY-627` |
 | H-026 | Margolus-Levitin bound | 1 | filled | `CRY-635` |
 | H-027 | Landauer bound | 1 | not decided | `CRY-642` |
-| H-028 | Hawking temperature and Bekenstein-Hawking entropy | 1 | in part | `CRY-791`, `CRY-739`, `CRY-790`, `WAL-050`, `WAL-051`, `CRY-642`, `CRY-646` |
+| H-028 | Hawking temperature and Bekenstein-Hawking entropy | 1 | filled | `CRY-791`, `CRY-739`, `CRY-790`, `WAL-050`, `WAL-051`, `CRY-642`, `CRY-646`, `CRY-NEW-424`, `CRY-NEW-503` |
 | H-029 | Bekenstein bound and Bousso's covariant bound | 1 | hollow |  |
 | H-030 | Witten on chiral fermions from Kaluza-Klein | 1 | escaped | `CRY-838`, `CRY-832` |
 | H-031 | The even Weyl law versus the published odd one | 2 | different | `CRY-636`, `CRY-643` |
@@ -2004,6 +2004,16 @@ An established result is a published or measured result about objects the framew
 | H-150 | One-loop vacuum polarisation: the running of the fine-structure constant | 2 | in part | `CRY-NEW-160`, `CRY-NEW-161`, `CRY-NEW-162`, `CRY-NEW-163` |
 | H-151 | Lehmer's number at E10 and Salem numbers up to the plastic number | 2 | filled | `CRY-265`, `CRY-1211`, `CRY-330`, `CRY-1170`, `CRY-NEW-58` |
 | H-152 | The E8 to A4 cut-and-project quasicrystal: ten-fold order with inflation by the golden ratio | 3 | in part | `CRY-NEW-5`, `CRY-NEW-9`, `CRY-NEW-56`, `CRY-NEW-125` |
+| H-153 | Chandrasekhar's limit for ideal white dwarfs | 1 | filled | `CRY-NEW-507` |
+| H-154 | Tolman-Oppenheimer-Volkoff's equation of hydrostatic balance | 1 | filled | `CRY-NEW-507` |
+| H-155 | Largest neutron-star mass at least PSR J0740+6620 | 2 | filled | `CRY-NEW-507` |
+| H-156 | NICER's radii of PSR J0030+0451 and PSR J0740+6620 | 2 | different | `CRY-NEW-506`, `CRY-NEW-507` |
+| H-157 | GW170817's tidal deformability at 1.4 solar masses | 2 | different | `CRY-NEW-507` |
+| H-158 | Sirius B's mass and radius (HST) | 2 | different | `CRY-NEW-507` |
+| H-159 | SGR 1806-20's lowest crust torsional oscillation | 2 | different | `CRY-NEW-507` |
+| H-160 | Oganesson-294 inside the nuclide table's end | 2 | filled | `CRY-NEW-506` |
+| H-161 | Temperature of a moving body and the CMB dipole (Landsberg; Planck) | 1 | filled | `CRY-NEW-505` |
+| H-162 | Hydrogen's measured transitions and their Birge ratio (CODATA 2022) | 2 | in part | `CRY-NEW-448`, `CRY-NEW-504` |
 
 ## What is presupposed
 

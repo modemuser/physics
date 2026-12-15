@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""procedure: the firm rules of the method as data (procedure/rules.toml), and the readings the tools share.
+
+    rules()               the rules, in order: number, statement, held_by, and why (discipline) or runs_in (code)
+    four_lines()          the four lines every brief opens with, verbatim (with their heading line)
+    failed_prediction()   the line every brief carries on a prediction that failed
+    lab_notes_missing(t)  the sections a run's lab notes lack: searched first, predictions (before results), results, slips
+    private_firm_count()  how many firm rules the private list holds, or None when it is not on this machine
+    private_four_lines()  the private list's four lines, or None
+
+The private list and the private registry are found by a local file outside the repository,
+<home>/.config/physics/procedure.toml (keys `procedure` and `registry_tree`), or by the environment variables
+PROCEDURE_MD and REGISTRY_TREE; without them the checks that need them are skipped and the brief searches this
+repository's scripts/.
+
+    python tools/procedure.py             print the rules and what holds each
+    python tools/procedure.py --lab-notes check the lab notes of every run from 2700 (exit 1 on a gap)
+"""
+from __future__ import annotations
+
+import os
+import re
+import sys
+import tomllib
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+RULES = ROOT / "procedure" / "rules.toml"
+FIRST_CHECKED_RUN = 2700
+
+# a lab-notes section is a heading (any level) whose words carry these
+SECTIONS = (("searched first", r"\bsearch"), ("predictions", r"\bpredict"), ("results", r"\bresult"),
+            ("slips", r"\bslip"))
+
+
+def data() -> dict[str, Any]:
+    with RULES.open("rb") as f:
+        return tomllib.load(f)
+
+
+def rules() -> list[dict[str, Any]]:
+    return list(data()["rule"])
+
+
+def four_lines() -> str:
+    return str(data()["four_lines"]).strip()
+
+
+def failed_prediction() -> str:
+    return str(data()["failed_prediction"]).strip()
+
+
+def lab_notes_missing(text: str) -> list[str]:
+    """The sections a lab notes text lacks (by heading, case-insensitive, any level), and 'predictions before results'
+    when the predictions' heading comes after the results'."""
+    heads = [(i, h) for i, h in enumerate(re.findall(r"(?m)^#+\s+(.*)$", text))]
+    first: dict[str, int] = {}
+    for name, pat in SECTIONS:
+        hit = [i for i, h in heads if re.search(pat, h, re.I)]
+        if hit:
+            first[name] = hit[0]
+    out = [name for name, _ in SECTIONS if name not in first]
+    if not out and first["predictions"] > first["results"]:
+        out.append("predictions before results")
+    return out
+
+
+def run_number(path: str) -> int | None:
+    m = re.match(r"sims/run(\d+)(?:/|$)", path)
+    return int(m.group(1)) if m else None
+
+
+def local_config() -> dict[str, str]:
+    """The private locations: <home>/.config/physics/procedure.toml, overridden by PROCEDURE_MD and REGISTRY_TREE."""
+    cfg: dict[str, str] = {}
+    path = Path.home() / ".config" / "physics" / "procedure.toml"
+    if path.is_file():
+        with path.open("rb") as f:
+            cfg = {k: str(v) for k, v in tomllib.load(f).items()}
+    for key, env in (("procedure", "PROCEDURE_MD"), ("registry_tree", "REGISTRY_TREE")):
+        if os.environ.get(env) is not None:
+            cfg[key] = os.environ[env]
+    return {k: v for k, v in cfg.items() if v}
+
+
+def _private_text() -> str | None:
+    p = local_config().get("procedure")
+    return Path(p).expanduser().read_text() if p and Path(p).expanduser().is_file() else None
+
+
+def _firm_section(text: str) -> str:
+    m = re.search(r"(?ms)^## Firm rules.*?(?=^## Updating this procedure|\Z)", text)
+    return m.group(0) if m else ""
+
+
+def private_firm_count() -> int | None:
+    """The numbered lines of the private list's firm rules (the session reminder counts them the same way)."""
+    text = _private_text()
+    return None if text is None else len(re.findall(r"(?m)^\d+\. ", _firm_section(text)))
+
+
+def private_four_lines() -> list[str] | None:
+    """The four numbered bold lines of the private list's firm rules, each joined across its wrapped lines."""
+    text = _private_text()
+    if text is None:
+        return None
+    lines = _firm_section(text).splitlines()
+    out: list[str] = []
+    for k in range(1, 5):
+        i = next((j for j, x in enumerate(lines) if x.startswith(f"**{k}. ")), None)
+        if i is None:
+            return []
+        block = [lines[i]]
+        for x in lines[i + 1:]:
+            if x.startswith("**") or not x.strip() or re.match(r"\d+\. ", x):
+                break
+            block.append(x)
+        out.append(" ".join(" ".join(block).split()))
+    return out
+
+
+def held_by(rule: dict[str, Any]) -> list[str]:
+    h = rule.get("held_by")
+    return [h] if isinstance(h, str) else [str(x) for x in h or []]
+
+
+def main(argv: list[str]) -> int:
+    if "--lab-notes" in argv:
+        bad = 0
+        for run in sorted((ROOT / "sims").glob("run*"), key=lambda p: int(re.sub(r"\D", "", p.name) or 0)):
+            n = run_number(f"sims/{run.name}")
+            if n is None or n < FIRST_CHECKED_RUN:
+                continue
+            notes = run / "lab_notes.md"
+            lack = ["lab_notes.md"] if not notes.is_file() else lab_notes_missing(notes.read_text())
+            if lack:
+                bad += 1
+                print(f"{run.name}: lacks {', '.join(lack)}")
+        print(f"lab notes: {bad} run(s) with a gap")
+        return 1 if bad else 0
+    for r in rules():
+        h = held_by(r)
+        where = f"discipline ({r.get('why', '')})" if h == ["discipline"] else f"{', '.join(h)} [{r.get('runs_in')}]"
+        print(f"{r['number']:>4}  {r['statement']}\n      held by: {where}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

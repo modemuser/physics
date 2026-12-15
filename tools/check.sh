@@ -65,6 +65,13 @@ echo "== Gate 4: Computed records check =="
 echo "== Gate 5: Forbidden words & no measured-value comparisons in src/lean/Physics/ =="
 "$PYTHON" tools/check_forbidden.py
 
+echo "== Gate 5b: Site navigation (procedure rule 12; when site/ is built) =="
+if [ -d site ]; then
+  "$PYTHON" tools/check_site_nav.py
+else
+  echo "(site/ not built: tools/build_site.sh first; skipping tools/check_site_nav.py)"
+fi
+
 echo "== Gate 6: Module headers, Rests on put-ins, and Records ids =="
 "$PYTHON" tools/check_headers.py
 

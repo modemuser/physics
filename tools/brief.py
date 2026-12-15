@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""brief: write a brief for an agent the way the method's rules say (the four lines; rules 5, 14b and 20a of
+procedure/rules.toml).
+
+    python tools/brief.py --topic "the dark sphere" --words "dark sphere" --words "horizon echo" --task task.md
+    python tools/brief.py ... --task -          # the task from standard input
+
+The brief, in this order:
+  1. the four lines, verbatim, from procedure/rules.toml (the one constant);
+  2. "Search done": the records searched twice or more with different words, by registry.py find and seen.py, run
+     here and shown (the best hits of each); it says which registry it searched: the private tree named by
+     REGISTRY_TREE or <home>/.config/physics/procedure.toml (tools/procedure.py), else this repository's scripts/;
+  3. the firm rules' one-liners from procedure/rules.toml;
+  4. the line on a failed prediction;
+  5. the task.
+"""
+from __future__ import annotations
+
+import argparse
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import procedure  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+HITS = 8          # the best hits shown of each search
+WIDTH = 160       # characters of each hit
+
+
+def _registry() -> tuple[str, Path, str]:
+    """(python, scripts folder, what to call it in the brief)."""
+    tree = procedure.local_config().get("registry_tree")
+    if tree:
+        t = Path(tree).expanduser()
+        if (t / "scripts" / "registry.py").is_file():
+            py = t / ".venv" / "bin" / "python"
+            return (str(py) if py.exists() else sys.executable), t / "scripts", "the private registry tree"
+    return sys.executable, ROOT / "scripts", "this repository's scripts/"
+
+
+def _search(python: str, scripts: Path, script: str, words: list[str]) -> list[str]:
+    args = [python, str(scripts / script)] + (["find"] if script == "registry.py" else []) + words
+    try:
+        out = subprocess.run(args, cwd=scripts.parent, capture_output=True, text=True, timeout=120)
+        lines = [x for x in out.stdout.splitlines() if x.strip()]
+    except (OSError, subprocess.TimeoutExpired) as e:
+        return [f"(the search did not run: {e})"]
+    if not lines:
+        return ["(no output)"]
+    head, hits = lines[0], [x.strip() for x in lines[1:] if x.lstrip().startswith("[")]
+    return [head] + [("  " + h)[:WIDTH] for h in hits[:HITS]]
+
+
+def search_section(word_sets: list[list[str]]) -> str:
+    python, scripts, which = _registry()
+    out = ["## Search done", "", f"Searched with: {which}, two scripts, {len(word_sets)} sets of words.", ""]
+    for words in word_sets:
+        for script in ("registry.py", "seen.py"):
+            call = f"{script} find {' '.join(words)}" if script == "registry.py" else f"{script} {' '.join(words)}"
+            out += [f"{call}:", *_search(python, scripts, script, words), ""]
+    return "\n".join(out)
+
+
+def build(topic: str, word_sets: list[list[str]], task: str) -> str:
+    distinct = {tuple(w) for w in word_sets if w}
+    if len(distinct) < 2:
+        raise SystemExit("brief: search twice, with different words (two --words)")
+    rules = "\n".join(f"{r['number']}. {r['statement']}" for r in procedure.rules())
+    parts = [procedure.four_lines(), "", f"Topic: {topic}", "", search_section(word_sets),
+             "## The firm rules", "", rules, "", procedure.failed_prediction(), "", "## Task", "", task.strip()]
+    return "\n".join(parts) + "\n"
+
+
+def main(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--topic", required=True)
+    ap.add_argument("--words", action="append", required=True, help="one set of search words; give two or more")
+    ap.add_argument("--task", required=True, help="a file with the task, or - for standard input")
+    a = ap.parse_args(argv)
+    task = sys.stdin.read() if a.task == "-" else Path(a.task).read_text()
+    print(build(a.topic, [w.split() for w in a.words], task), end="")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -72,3 +72,7 @@ proton radius.)
 Put in or borrowed, with prices: lamb_form_factor_slope 11/24 and lamb_anomalous_moment 3/8 (rational; the 5/6 of run
 2467 split), lamb_next_order 4(1 + 11/128 - ln2/2) + 5/48 (modem), law_two_body_recoil (borrowed, Barker-Glover);
 read: CODATA's proton rms charge radius. Bethe's logarithms are computed, not borrowed.
+
+## Slips
+
+None recorded (heading added on 15 Dec, when the lab notes' sections became a test; nothing else changed).

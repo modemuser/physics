@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""commit: make a commit the way the method's rules say (rules 5b, 6 and 18a of procedure/rules.toml).
+
+    python tools/commit.py "message" [paths...]     add the paths (if given) and commit them, or commit what is staged
+    python tools/commit.py --dry-run "message" [paths...]
+
+  * the author and committer are the author of CITATION.cff with the public address (rule 6);
+  * a message with an attribution trailer or a generated-with line is refused, and so is an empty one (rule 6);
+  * a run folder from 2700 in the commit must have its lab notes' sections: searched first, predictions before
+    results, results, slips (rule 5b; tools/procedure.py reads them);
+  * after a commit that touches src/python/physics, tools/targets_watch.py --fast runs and its last line is printed;
+    a REACHED or an ERROR is shown loudly and the exit code is 1 (rule 18a).
+Nothing is pushed.
+"""
+from __future__ import annotations
+
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import procedure  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+ADDRESS = "physics@misera.org"            # the public contact address (CONTRIBUTING.md)
+PACKAGE = "src/python/physics/"
+
+# An attribution trailer, a generated-with line, the robot mark. The trailer's word is built in two pieces, as
+# tools/check_forbidden.py builds its own list: written whole, this file would trip the list it holds to.
+SIGNATURE = re.compile(r"(?im)^\s*co-auth" + r"ored-by\s*:|^\W*generated with\b|\U0001F916")
+
+
+def refusals(message: str) -> list[str]:
+    """Why a commit message is refused: empty, or carrying a signature (rule 6). An empty list lets it through."""
+    if not message.strip():
+        return ["an empty message"]
+    return [f"a signature: {m.group(0).strip()!r}" for m in SIGNATURE.finditer(message)]
+
+
+def author() -> tuple[str, str]:
+    """(name, address): the first author of CITATION.cff, given names then family names, and the public address."""
+    cff = (ROOT / "CITATION.cff").read_text()
+    given = re.search(r"(?m)^\s*-?\s*given-names:\s*(\S.*?)\s*$", cff)
+    family = re.search(r"(?m)^\s*-?\s*family-names:\s*(\S.*?)\s*$", cff)
+    if not (given and family):
+        raise SystemExit("commit: CITATION.cff names no author")
+    return f"{given.group(1)} {family.group(1)}", ADDRESS
+
+
+def touches_package(paths: list[str]) -> bool:
+    return any(p.startswith(PACKAGE) for p in paths)
+
+
+def watch_command() -> list[str]:
+    return [sys.executable, "tools/targets_watch.py", "--fast"]
+
+
+def is_loud(line: str) -> bool:
+    """A watch line that reports a reached target or an error: a count of REACHED or ERROR above nought (either order
+    of word and count), or the word alone."""
+    counts = re.findall(r"\b(?:REACHED|ERROR)\b\s*(\d+)|(\d+)\s+(?:REACHED|ERROR)\b", line)
+    if counts:
+        return any(int(a or b) > 0 for a, b in counts)
+    return "REACHED" in line or "ERROR" in line
+
+
+def lab_notes_gaps(paths: list[str]) -> list[str]:
+    """The runs from 2700 among the paths whose lab notes lack a section."""
+    out: list[str] = []
+    for run in sorted({n for n in (procedure.run_number(p) for p in paths) if n is not None}):
+        if run < procedure.FIRST_CHECKED_RUN:
+            continue
+        notes = ROOT / "sims" / f"run{run}" / "lab_notes.md"
+        lack = ["lab_notes.md"] if not notes.is_file() else procedure.lab_notes_missing(notes.read_text())
+        if lack:
+            out.append(f"run{run}: lacks {', '.join(lack)}")
+    return out
+
+
+def _git(*args: str, env: dict[str, str] | None = None) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True, env=env)
+
+
+def main(argv: list[str]) -> int:
+    dry = "--dry-run" in argv
+    args = [a for a in argv if a != "--dry-run"]
+    if not args:
+        print(__doc__)
+        return 2
+    message, paths = args[0], args[1:]
+    why = refusals(message)
+    if why:
+        print("commit: refused, the message carries " + "; ".join(why))
+        return 2
+    if paths and not dry:
+        added = _git("add", "--", *paths)
+        if added.returncode:
+            print(added.stderr.strip())
+            return 2
+    staged = _git("diff", "--cached", "--name-only", *(["--", *paths] if paths else [])).stdout.split()
+    if dry and paths:
+        staged = sorted(set(staged) | set(paths))
+    if not staged:
+        print("commit: nothing staged")
+        return 2
+    gaps = lab_notes_gaps(staged)
+    if gaps:
+        print("commit: refused, lab notes incomplete (rule 5b): " + "; ".join(gaps))
+        return 2
+    name, email = author()
+    if dry:
+        print(f"commit (dry run): {len(staged)} path(s) as {name} <{email}>; watch: {touches_package(staged)}")
+        return 0
+    env = {**os.environ, "GIT_AUTHOR_NAME": name, "GIT_AUTHOR_EMAIL": email,
+           "GIT_COMMITTER_NAME": name, "GIT_COMMITTER_EMAIL": email}
+    done = _git("commit", "-m", message, *(["--", *paths] if paths else []), env=env)
+    print((done.stdout + done.stderr).strip())
+    if done.returncode:
+        return done.returncode
+    changed = _git("diff-tree", "--no-commit-id", "--name-only", "-r", "HEAD").stdout.split()
+    if not touches_package(changed):
+        return 0
+    print("commit: the package changed; running the targets watch (rule 18a) ...", flush=True)
+    watch = subprocess.run(watch_command(), cwd=ROOT, capture_output=True, text=True)
+    lines = [x for x in (watch.stdout + watch.stderr).splitlines() if x.strip()]
+    last = lines[-1] if lines else "(the watch printed nothing)"
+    if watch.returncode or is_loud(last):
+        bar = "!" * 100
+        print(f"{bar}\n{chr(10).join(x for x in lines if 'REACHED' in x or 'ERROR' in x) or last}\n{bar}")
+        return 1
+    print(last)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

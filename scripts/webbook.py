@@ -320,6 +320,12 @@ METHOD_CHECK_LINKS = (
     ('the nuclear chart against the IAEA', f'{REPO_URL}/blob/main/src/python/physics/nuclei/chart.py'),
     ('<code>sims/runNNNN/lab_notes.md</code>', f'{REPO_URL}/tree/main/sims'),
     ('<code>/claims/&lt;ID&gt;.html</code>', 'claims/index.html'),
+    ('<code>procedure/rules.toml</code>', f'{REPO_URL}/blob/main/procedure/rules.toml'),
+    ('<code>procedure/README.md</code>', f'{REPO_URL}/blob/main/procedure/README.md'),
+    ('<code>tools/commit.py</code>', f'{REPO_URL}/blob/main/tools/commit.py'),
+    ('<code>tools/brief.py</code>', f'{REPO_URL}/blob/main/tools/brief.py'),
+    ('<code>tools/check.sh</code>', f'{REPO_URL}/blob/main/tools/check.sh'),
+    ('<code>test_procedure</code>', f'{REPO_URL}/blob/main/src/python/physics/tests/test_procedure.py'),
 )
 
 METHOD_CODE_LINKS = (

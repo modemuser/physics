@@ -76,6 +76,17 @@ first, what was predicted before running, what came out, slips). Open items are 
 marked withdrawn.
 
 
+## The method as code
+
+The method is half of what this work finds, so it is kept as code beside the physics. Its firm rules are data in
+`procedure/rules.toml`: each rule has a one-line statement and says what holds it. Most are
+held by a check, a test of the package or a step of `tools/check.sh`, and a check, once written, holds even when
+memory does not. A rule no code can hold yet is marked discipline, with the reason, until a check exists. The steps
+that were easiest to forget are tools: `tools/commit.py` makes a commit without a signature and runs the watch on the
+targets after a change to the package; `tools/brief.py` writes a brief that opens with the method's four lines and
+carries the search of the records it ran first. `test_procedure` checks the list, the tools and the lab notes of every
+run (`procedure/README.md`).
+
 ## The code: a generator with the world as its test suite
 
 The method and the code grew together, and the code is now where the physics lives. The package `physics`

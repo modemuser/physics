@@ -1,0 +1,349 @@
+"""The procedure as code: the firm rules of the method, each held by a check or named as discipline.
+
+The rules are data, in one public source, procedure/rules.toml: each rule has its number (the numbering of the firm
+list the method keeps; a rule held by two different checks is split, 18a and 18b), a one-line statement, and what
+holds it: the tests or tools that enforce it (path::function, each run by physics.tests.run_all or tools/check.sh), or
+"discipline" with the reason no code holds it yet. Three tools hold the steps that were remembered and then forgotten:
+tools/commit.py (commits: no signature, the author of CITATION.cff, the targets watch after a package commit),
+tools/brief.py (briefs: the four lines first, the search done and shown, the firm rules, a failed prediction kept), and
+the lab notes of every run (searched first, predictions, results, slips), read by tools/procedure.py.
+
+    test_every_rule_has_a_statement_and_what_holds_it   a statement and held_by; discipline carries its reason
+    test_every_check_named_exists                       each path::function names a file and a function in it
+    test_every_check_runs_in_run_all_or_check_sh        and runs where the rule says: run_all's modules or check.sh
+    test_the_rules_follow_the_private_list              numbered 1, 2, ... in order; as many as the private list
+    test_the_four_lines_are_the_private_lists           the four lines, word for word, as the private list has them
+    test_the_commit_tool_refuses_a_signature            an attribution trailer or a generated-with line is refused
+    test_the_commit_tool_takes_the_authors_name_from_the_citation
+    test_the_commit_tool_watches_the_targets_after_a_package_commit
+    test_no_commit_on_this_branch_carries_a_signature   since the merge base with main (or the last 200)
+    test_the_brief_opens_with_the_four_lines            verbatim, first
+    test_the_brief_carries_its_search                   two searches with different words, each named, the tree named
+    test_the_brief_lists_the_rules_and_keeps_failed_predictions_failed
+    test_the_lab_notes_reading_on_examples              what counts as a heading of each section
+    test_every_run_has_its_lab_notes                    every tracked run from 2700: searched, predictions, results, slips
+    test_a_run_folder_holds_no_script_without_its_reason
+"""
+from __future__ import annotations
+
+import ast
+import importlib.util
+import re
+import subprocess
+import sys
+from functools import lru_cache
+from pathlib import Path
+from types import ModuleType
+from typing import Any, Callable, cast
+
+from physics.tests.targets import run_module
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[3]                       # the repository (this file is src/python/physics/tests/)
+TOOLS = ROOT / "tools"
+RULES = ROOT / "procedure" / "rules.toml"
+FIRST_CHECKED_RUN = 2700                     # the lab-notes sections are checked from this run on (15 Dec)
+
+
+def _load(name: str) -> ModuleType:
+    """A tool of tools/ as a module (tools/ is not a package; the tools import each other by their directory)."""
+    path = TOOLS / f"{name}.py"
+    assert path.exists(), f"no {path.relative_to(ROOT)}"
+    if str(TOOLS) not in sys.path:
+        sys.path.insert(0, str(TOOLS))
+    spec = importlib.util.spec_from_file_location(f"tools_{name}", path)
+    assert spec is not None and spec.loader is not None
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _fn(mod: ModuleType, name: str) -> Callable[..., Any]:
+    f = getattr(mod, name, None)
+    assert callable(f), f"{mod.__name__} has no {name}"
+    return cast(Callable[..., Any], f)
+
+
+@lru_cache(maxsize=1)
+def _procedure() -> ModuleType:
+    return _load("procedure")
+
+
+def _rules() -> list[dict[str, Any]]:
+    return cast(list[dict[str, Any]], _fn(_procedure(), "rules")())
+
+
+def _held(rule: dict[str, Any]) -> list[str]:
+    h = rule.get("held_by")
+    return [h] if isinstance(h, str) else [str(x) for x in cast(list[Any], h or [])]
+
+
+def _code_checks() -> list[tuple[str, str]]:
+    return [(str(r["number"]), c) for r in _rules() for c in _held(r) if c != "discipline"]
+
+
+def test_every_rule_has_a_statement_and_what_holds_it() -> None:
+    assert RULES.exists(), "no procedure/rules.toml"
+    rules = _rules()
+    assert rules, "procedure/rules.toml holds no rule"
+    for r in rules:
+        n = str(r.get("number", ""))
+        assert re.fullmatch(r"\d+[a-z]?", n), f"rule number {n!r}"
+        st = str(r.get("statement", "")).strip()
+        assert st and "\n" not in st, f"rule {n}: one line of statement"
+        held = _held(r)
+        assert held, f"rule {n}: no held_by"
+        if held == ["discipline"]:
+            assert str(r.get("why", "")).strip(), f"rule {n}: discipline must say why no code holds it yet"
+        else:
+            assert "discipline" not in held, f"rule {n}: held by code or by discipline, not both"
+            assert all("::" in c for c in held), f"rule {n}: held_by is path::function"
+
+
+def test_every_check_named_exists() -> None:
+    absent: list[str] = []
+    for n, c in _code_checks():
+        path, fn = c.split("::")
+        f = ROOT / path
+        if not f.is_file():
+            absent.append(f"rule {n}: no file {path}")
+            continue
+        names = {x.name for x in ast.walk(ast.parse(f.read_text())) if isinstance(x, (ast.FunctionDef, ast.AsyncFunctionDef))}
+        if fn not in names:
+            absent.append(f"rule {n}: no function {fn} in {path}")
+    for r in _rules():
+        tool = r.get("tool")
+        if tool is not None and not (ROOT / str(tool)).is_file():
+            absent.append(f"rule {r['number']}: no tool {tool}")
+    four = cast(dict[str, Any], _fn(_procedure(), "data")())
+    for c in cast(list[str], four.get("four_lines_held_by", [])):
+        path, fn = c.split("::")
+        if not (ROOT / path).is_file() or f"def {fn}(" not in (ROOT / path).read_text():
+            absent.append(f"the four lines: no {c}")
+    if not (ROOT / str(four.get("four_lines_tool", ""))).is_file():
+        absent.append("the four lines: no tool")
+    assert absent == [], absent
+
+
+def _run_all_modules() -> set[str]:
+    """The test modules physics.tests.run_all runs, read from its imports (importing it would import every test)."""
+    tree = ast.parse((HERE / "run_all.py").read_text())
+    out: set[str] = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ImportFrom) and node.level == 1:
+            pkg = (node.module + "/") if node.module else ""
+            out |= {f"src/python/physics/tests/{pkg}{a.name}.py" for a in node.names}
+    return out
+
+
+def test_every_check_runs_in_run_all_or_check_sh() -> None:
+    run_all = _run_all_modules()
+    check_sh = (TOOLS / "check.sh").read_text()
+    wrong: list[str] = []
+    for r in _rules():
+        for c in _held(r):
+            if c == "discipline":
+                continue
+            path = c.split("::")[0]
+            where = r.get("runs_in")
+            if path.startswith("src/python/physics/tests/"):
+                ok, said = path in run_all, "run_all"
+            else:
+                ok, said = re.search(rf"(?m)^[^#\n]*\b{re.escape(path)}\b", check_sh) is not None, "check.sh"
+            if not ok:
+                wrong.append(f"rule {r['number']}: {path} runs in neither run_all nor tools/check.sh")
+            elif where != said:
+                wrong.append(f"rule {r['number']}: runs_in says {where!r}, the check runs in {said}")
+    assert wrong == [], wrong
+
+
+def test_the_rules_follow_the_private_list() -> str | None:
+    numbers = [str(r["number"]) for r in _rules()]
+    bases = [int(re.sub(r"[a-z]$", "", n)) for n in numbers]
+    assert sorted(set(bases)) == list(range(1, max(bases) + 1)), f"a number is missing: {numbers}"
+    assert numbers == sorted(numbers, key=lambda n: (int(re.sub(r"[a-z]$", "", n)), n)), f"out of order: {numbers}"
+    for b in set(bases):
+        split = [n for n in numbers if int(re.sub(r"[a-z]$", "", n)) == b]
+        assert split == [str(b)] or split == [f"{b}{chr(ord('a') + i)}" for i in range(len(split))], split
+    count = cast(Callable[[], "int | None"], _fn(_procedure(), "private_firm_count"))()
+    if count is None:
+        return "skip"                                # the private list is not on this machine
+    assert max(bases) == count, f"procedure/rules.toml has {max(bases)} rules, the private list {count}"
+
+
+def test_the_four_lines_are_the_private_lists() -> str | None:
+    ours = cast(str, _fn(_procedure(), "four_lines")())
+    lines = [x for x in ours.strip().splitlines() if x.strip()]
+    assert len(lines) == 5 and lines[0].startswith("**TEST-DRIVEN PHYSICS."), lines
+    assert [x[:4] for x in lines[1:]] == ["**1.", "**2.", "**3.", "**4."], lines
+    theirs = cast(Callable[[], "list[str] | None"], _fn(_procedure(), "private_four_lines"))()
+    if theirs is None:
+        return "skip"
+    def norm(s: str) -> str:
+        return " ".join(s.replace("**", "").split())
+    assert [norm(x) for x in lines[1:]] == [norm(x) for x in theirs], (lines[1:], theirs)
+
+
+# -- commits (rules 6 and 18) -------------------------------------------------------------------------------------
+
+def test_the_commit_tool_refuses_a_signature() -> None:
+    commit = _load("commit")
+    refusals = _fn(commit, "refusals")
+    # the trailer is built in two pieces, as tools/check_forbidden.py builds its own list: whole, the word is refused
+    trailer = "Co-" + "Authored-By: Someone <someone@example.invalid>"
+    assert refusals("A plain message\n\nWith a body.") == []
+    assert refusals(f"A message\n\n{trailer}") != []
+    assert refusals("A message\n\n\U0001F916 Generated with a tool (https://example.invalid)") != []
+    assert refusals("A message\n\nGenerated with something") != []
+    assert refusals("Tables generated with the package") == []       # ordinary words, not a signature line
+    assert refusals("") != []                                         # an empty message is refused too
+
+
+def test_the_commit_tool_takes_the_authors_name_from_the_citation() -> None:
+    commit = _load("commit")
+    name, email = cast(tuple[str, str], _fn(commit, "author")())
+    cff = (ROOT / "CITATION.cff").read_text()
+    given = re.search(r"given-names:\s*(\S.*)", cff)
+    family = re.search(r"family-names:\s*(\S.*)", cff)
+    assert given and family
+    assert name == f"{given.group(1).strip()} {family.group(1).strip()}"
+    assert email == "physics@misera.org"
+
+
+def test_the_commit_tool_watches_the_targets_after_a_package_commit() -> None:
+    commit = _load("commit")
+    touches = _fn(commit, "touches_package")
+    assert touches(["src/python/physics/atoms/lamb.py"]) and touches(["docs/MAP.md", "src/python/physics/config.py"])
+    assert not touches(["docs/MAP.md", "sims/run2703/lab_notes.md", "src/lean/Physics/E8/Basic.lean"])
+    cmd = [str(x) for x in _fn(commit, "watch_command")()]
+    assert cmd[-2:] == ["tools/targets_watch.py", "--fast"] or cmd[-2:] == [str(TOOLS / "targets_watch.py"), "--fast"], cmd
+    loud = _fn(commit, "is_loud")
+    assert loud("targets: 66; ok 64, REACHED 1, ERROR 0; wall 9.8s") and loud("targets: 66; ok 65, REACHED 0, ERROR 1")
+    assert loud("1 REACHED, 0 ERROR") and not loud("targets: 66; ok 60, REACHED 0, ERROR 0, skipped (SLOW) 6; wall 9.8s")
+
+
+def _git(*args: str) -> str | None:
+    try:
+        out = subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    return out.stdout if out.returncode == 0 else None
+
+
+def test_no_commit_on_this_branch_carries_a_signature() -> str | None:
+    """Every commit since the merge base with main (or, without main, the last 200) is free of an attribution trailer
+    and of a generated-with line: the same reading the commit tool refuses by."""
+    if _git("rev-parse", "HEAD") is None:
+        return "skip"                                  # not a git checkout
+    base = (_git("merge-base", "HEAD", "main") or _git("merge-base", "HEAD", "origin/main") or "").strip()
+    span = [f"{base}..HEAD"] if base else ["-200"]
+    log = _git("log", "--format=%H%x00%B%x01", *span) or ""
+    refusals = _fn(_load("commit"), "refusals")
+    signed: list[str] = []
+    for entry in log.split("\x01"):
+        if "\x00" not in entry:
+            continue
+        sha, body = entry.strip().split("\x00", 1)
+        if [r for r in refusals(body) if "empty" not in r]:
+            signed.append(sha[:10])
+    assert signed == [], f"commits carrying a signature: {signed}"
+
+
+# -- briefs (rules 5, 14, 20 and the four lines) --------------------------------------------------------------------
+
+WORDS = (("dark", "sphere"), ("spinning", "charge"))
+
+
+@lru_cache(maxsize=1)
+def _brief() -> str:
+    brief = _load("brief")
+    return str(_fn(brief, "build")("the dark sphere", [list(w) for w in WORDS], "Do the task."))
+
+
+def test_the_brief_opens_with_the_four_lines() -> None:
+    four = cast(str, _fn(_procedure(), "four_lines")()).strip()
+    assert _brief().startswith(four + "\n"), _brief()[:400]
+
+
+def test_the_brief_carries_its_search() -> None:
+    text = _brief()
+    m = re.search(r"(?m)^## Search done\b(.*?)(?=^## |\Z)", text, re.S)
+    assert m, "no 'Search done' section"
+    section = m.group(1)
+    assert re.search(r"(?i)searched with:", section), "the search does not say which registry it used"
+    for words in WORDS:
+        assert f"registry.py find {' '.join(words)}" in section, words
+        assert f"seen.py {' '.join(words)}" in section, words
+    assert text.index("## Search done") < text.index("## Task"), "the search comes before the task"
+
+
+def test_the_brief_lists_the_rules_and_keeps_failed_predictions_failed() -> None:
+    text = _brief()
+    line = cast(str, _fn(_procedure(), "failed_prediction")())
+    assert line.startswith("A prediction that failed stays failed, in its test and its notes:")
+    assert line in text
+    for r in _rules():
+        assert str(r["statement"]).strip() in text, f"rule {r['number']} not in the brief"
+    assert text.rstrip().endswith("Do the task.")
+
+
+# -- runs (rule 5: lab notes) ---------------------------------------------------------------------------------------
+
+def test_the_lab_notes_reading_on_examples() -> None:
+    missing = _fn(_procedure(), "lab_notes_missing")
+    good = "# Run\n## Searched first\nx\n## Predictions (before computing)\ny\n### Results\nz\n## Slips, limits\nnone recorded\n"
+    assert missing(good) == []
+    assert missing(good.replace("## Slips, limits", "## Limits")) == ["slips"]
+    assert missing(good.replace("## Searched first", "## Search")) == []
+    assert missing(good.replace("Predictions (before", "Predicted (before")) == []
+    late = "# Run\n## Searched first\n## Results\n## Predictions\n## Slips\n"
+    assert missing(late) == ["predictions before results"]
+    assert missing("Searched first\nPredictions\nResults\nSlips\n") == ["searched first", "predictions", "results", "slips"]
+
+
+def _tracked_runs() -> list[Path]:
+    listed = _git("ls-files", "sims")
+    if listed is None:
+        names = {p.name for p in (ROOT / "sims").glob("run*") if p.is_dir()}
+    else:
+        names = {line.split("/")[1] for line in listed.splitlines() if line.count("/") >= 2}
+    runs = [ROOT / "sims" / n for n in names if re.fullmatch(r"run\d+", n)]
+    return sorted((r for r in runs if int(r.name[3:]) >= FIRST_CHECKED_RUN), key=lambda r: int(r.name[3:]))
+
+
+def test_every_run_has_its_lab_notes() -> None:
+    """Every run from 2700 that git holds (committed or staged; a run still being written is checked by tools/commit.py
+    when it is committed) has lab_notes.md with the sections searched first, predictions (before the results), results
+    and slips."""
+    missing = _fn(_procedure(), "lab_notes_missing")
+    bad: list[str] = []
+    for run in _tracked_runs():
+        notes = run / "lab_notes.md"
+        if not notes.is_file():
+            bad.append(f"{run.name}: no lab_notes.md")
+            continue
+        lack = cast(list[str], missing(notes.read_text()))
+        if lack:
+            bad.append(f"{run.name}: {', '.join(lack)}")
+    assert bad == [], bad
+
+
+def test_a_run_folder_holds_no_script_without_its_reason() -> None:
+    """The physics goes into the package; a run from 2700 keeps no script unless its lab notes have a heading that says
+    why the script stays there (a heading with the word script)."""
+    bad: list[str] = []
+    for run in _tracked_runs():
+        scripts = sorted(p.name for p in run.glob("*.py"))
+        notes = run / "lab_notes.md"
+        said = notes.is_file() and re.search(r"(?mi)^#+ .*\bscript", notes.read_text()) is not None
+        if scripts and not said:
+            bad.append(f"{run.name}: {scripts}")
+    assert bad == [], bad
+
+
+def main() -> int:
+    return run_module(globals())
+
+
+if __name__ == "__main__":
+    sys.exit(main())

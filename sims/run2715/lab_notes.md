@@ -110,3 +110,79 @@ Targets (test_collision_targets, 6 expected failures): charmonium levels, bottom
   failing windows towards the data.
 - The targets' interfaces (quarkonium.levels, string_tension, collision.lightest_wake, charged_multiplicity,
   structure.gls) are a proposal for the work, named in the module's docstring.
+
+## The fix (16 Dec): every fusion on the plate wakes whole
+
+Searched first (the coordinator's brief, two sets of words): `registry.py find plate fuse hidden` (CRY-1821, CRY-1829,
+CRY-1835, CRY-2045, CRY-2049 among 11) and `registry.py find unstep reversible plate` (CRY-1811, CRY-1812, CRY-1815,
+CRY-1816 among 14), with `seen.py` on both; the defect itself is this run's failed prediction above (CRY-NEW-509).
+New here relative to those: the plate's fuse rule made reversible through any number of fusions of one chronon.
+
+Seen red first: `test_target_every_fusion_on_the_plate_wakes_whole` xfail (26 second fusions in 60 ticks; the visible
+root sum changes from tick 50 back; at 0, 39 roots and 40 places differ).
+
+### The cause, read in `Plate._meeting` and `Plate._unfuse`
+
+At a fusion at tick t the holder i1 (which shows a + b) gets `hid[i1] = a` and the partner i2 gets `hid[i2] = b`,
+`on[i2] = False`, `off_t[i2] = t`, `mate[i2] = i1`; the wake at t (stepping back) sets root[i1] = w^t hid[i1],
+root[i2] = w^t hid[i2]. `hid` holds one root a chronon, but a chronon can hold several fusions not yet woken:
+- as holder twice: i1 fuses at t1 (hiding j1), then at t2 > t1 again (hiding j2): `hid[i1]` is written anew at t2, so
+  the wake at t1 gives i1 its root of t2, not of t1;
+- as holder, then hidden: i1 holds j1 from t1 and is itself hidden at t2 by another holder k: `hid[i1]` is written with
+  its own root at t2, and the root it had before t1 is lost the same way.
+The partner's slot is safe: a hidden chronon meets nothing, so it is hidden at most once until it wakes, and each
+fusion has exactly one hidden partner, unique to it while it lasts.
+
+The annihilation branch ('light') writes `hid` too, but as a swap: (root, hid) -> (w hid, root at tick 0), a bijection
+undone by the same meeting stepping back; nothing is overwritten that is not kept, so it needs no change.
+
+### Predictions (before the change)
+
+1. The fix: a stack of hidden roots a chronon, threaded through the hidden partners. At a fusion the partner j (unique
+   to the fusion) keeps what `hid[i1]` and `hid[i2]` were before it (two new arrays, `under_mate[j]`, `under_own[j]`);
+   the wake at t sets the roots from `hid` as now, then pops: hid[mate] = under_mate[j], hid[j] = under_own[j]. Wakes
+   go in reverse order of fusions, so each wake finds on top what its own fusion pushed. Vectorised as now: at one
+   tick every chronon is in at most one pair, so no index repeats.
+2. Forward nothing changes: `hid`, `on`, `off_t`, `mate` and the roots are written as before, the new arrays are only
+   read going back. So every forward result stands: the count with the hidden, the visible root sum, the closed
+   vertex a + b - c = 0 (it reads hid at the tick of the fusion), the visible colour, labels.plate_colour's miss.
+3. Back through single fusions nothing changes (the pop restores a value no later wake reads).
+4. The target turns green; its mark goes. Every other test of the list keeps its result: no other test steps a
+   fusing plate back through a second fusion (test_plate's electrons and late positrons each fuse once;
+   machine.world has its own meetings and does not use Plate's fuse). Speed: the same within noise.
+5. With the wake also resetting `mate[j] = -1` the whole state (roots, places, hid, on, off_t, mate) is the start's
+   after 60 forward and 60 back.
+
+### What was written
+
+- `machine/plate.py`: two arrays, `under_mate` and `under_own` (set up with `hid` when the fuse rule first meets). At a
+  fusion, before `hid` is written: `under_mate[i2], under_own[i2] = hid[i1], hid[i2]`. In `_unfuse`, after the roots
+  are set from `hid` as before: `hid[i], hid[j] = under_mate[j], under_own[j]`, and `mate[j] = -1` with `off_t[j] = -1`.
+  Three lines in the engine, vectorised; the forward step is unchanged but for one extra write a fusion.
+- `tests/collision/test_plate_guards.py`: the target's expected-failure mark removed (and `_wake_today`, its reason);
+  docstrings that said "not today" now say it holds; a new guard,
+  `test_the_fusing_gas_forward_and_back_is_the_start_exactly`: two gases of 1500 on 32 x 32 (seeds 3 and 5), 60 ticks
+  forward (second fusions > 0) and 60 back; going back at every tick the hidden are exactly those with a fusion tick
+  set and not after now; at 0 the roots, places, `hid` (as the rule set it up, the roots of tick 1 before any fusion),
+  `on`, `off_t` and `mate` are the start's. 0.1 s.
+
+### Results
+
+- Before (same commands, the tree as found): test_plate_guards 10 ok and 1 xfail (the target); the guard did not exist.
+- After: test_plate_guards 12 ok, no xfail. Checked in scratch that both the target and the new guard FAIL with the
+  old wake (no pop) put back by a monkeypatch: the guard catches the defect.
+- Every other test of the list kept its result exactly (ok/FAIL/xfail lines diffed before and after): machine/test_plate
+  27 ok, test_loop 11 ok, test_conservation 7 ok, nuclei/test_seesaws 10 ok, spacetime/test_durations 6 ok,
+  test_universe 16 ok, test_sides 3 ok, test_targets 10 ok, test_numbers 6 ok; test_procedure 14 ok and 1 FAIL both
+  before and after (`test_a_run_folder_holds_no_script_without_its_reason`: run2714's probe.py, not touched here).
+  machine.world does not use the plate's fuse (it only reads plate.PURE), so test_conservation and test_universe do
+  not step this code.
+- Speed: test_plate's benchmark, 2,000,000 chronons on 1024 x 1024, a tick 13 ms before, 12 ms after (noise).
+- Predictions 1 to 5: all HELD.
+
+### Slips
+
+- The first draft of the guard compared `hid` after a re-step; replaced by the plain statement (hid at 0 equals the
+  roots at tick 1 before any fusion, which is what the rule's set-up writes) before any run of it.
+- `under_mate` and `under_own` keep stale values for a chronon that is visible; they are read only while it is hidden,
+  so the guard does not compare them.

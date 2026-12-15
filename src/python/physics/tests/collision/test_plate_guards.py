@@ -11,7 +11,9 @@ tests pin that, so a change to the plate that breaks it is caught:
                     a + b from a and b, so every linear label (charge, day sum, colour) is kept
     the vertex      a hidden pair and the opposite of what it made add to nothing, a + b + (-c) = 0, as each seesaw
                     r + (-r) = 0 does (nuclei.seesaws: p + e, n + nu); the seesaws' own pairs never fuse
-    hidden whole    a hidden chronon does not move; a fused pair wakes as it went in, at any tick, not only at the start
+    hidden whole    a hidden chronon does not move; a fused pair wakes as it went in, at any tick, not only at the start;
+                    a chronon that fuses again keeps each fusion's hidden roots, and the wakes give them back in
+                    reverse order: the gas forward and back is the plate it started as (roots, places, hid, on)
     colour          every hadron the package names is a whole turn of the clock of three: its colour weight a multiple
                     of (1, 1, 1) (particles.invariants) and its hour pair (labels.hour_pair, the carrier of three) zero;
                     a set with a third of a turn left over is never read as one body (check_confined refuses it);
@@ -23,8 +25,9 @@ world's total root, charge and colour at every meeting, its ledger of chronons, 
 (tests/machine/test_conservation.py, machine.world); hadrons built one quark per colour with their charges
 (tests/particles/test_particles.py, tests/laws/test_established.py H_115, H_116).
 
-A fusion of a chronon that already holds one is not woken whole today: that is a target of the machine running both
-ways, stated in test_target_every_fusion_on_the_plate_wakes_whole as an expected failure.
+The target of the machine running both ways, test_target_every_fusion_on_the_plate_wakes_whole, was an expected failure
+until the plate kept a stack of hidden roots a chronon (run 2715, The fix): a chronon that fused a second time lost the
+hidden root of its first fusion.
 """
 from __future__ import annotations
 
@@ -40,7 +43,7 @@ from physics import e8, labels as L, particles as P
 from physics.machine import plate as E
 from physics.nuclei import seesaws as S
 from physics.particles import hadrons as H, invariants as I
-from physics.tests.targets import expected_failure, run_module
+from physics.tests.targets import run_module
 
 SLOW = ["test_every_slots_quark_triples_are_whole_turns"]       # about 7 s: seesaws.quark_triples on ten slots
 
@@ -114,8 +117,8 @@ def test_the_count_with_the_hidden_is_kept_through_fuse_and_wake() -> None:
 def test_the_visible_roots_add_to_one_root_at_every_tick() -> None:
     """The visible roots in the tick-0 frame add to the same root at every tick (a fusion shows a + b and hides b);
     with it every linear label of the plate is kept: the gas of 1500 forward 60 ticks, and electrons with late
-    positrons, each fusing once, forward 40 and back to the start. (Back through the gas it is not kept today: a
-    chronon that fuses twice is not woken whole, test_target_every_fusion_on_the_plate_wakes_whole.)"""
+    positrons, each fusing once, forward 40 and back to the start. (Back through the gas, second fusions included:
+    test_target_every_fusion_on_the_plate_wakes_whole.)"""
     p = _gas()
     total = _root_sum(p)
     for _ in range(60):
@@ -214,22 +217,6 @@ def _second_fusions(p: E.Plate, ticks: int) -> int:
     return again
 
 
-def _wake_today() -> str:
-    p = _gas()
-    r0, c0 = p.root.copy(), p.c.copy()
-    again = _second_fusions(p, 60)
-    total, first = _root_sum(p), None
-    for _ in range(60):
-        p.unstep()
-        if first is None and _root_sum(p) != total:
-            first = p.t
-    return (f"plate._meeting writes hid anew for a chronon that holds a fusion and fuses again, so the first hidden "
-            f"root is lost: in a gas of 1500 on 32 x 32, {again} second fusions in 60 ticks; stepping back, the visible "
-            f"root sum and colour change from tick {first} on, and at 0 {int((p.root != r0).sum())} roots and "
-            f"{int((p.c != c0).any(1).sum())} places differ from the start")
-
-
-@expected_failure(_wake_today())
 def test_target_every_fusion_on_the_plate_wakes_whole() -> None:
     """Target (the machine runs both ways, as the world's meetings do: tests/test_universe.py): every fusion on the
     plate wakes as it went in, a chronon that fuses a second time included. The gas of 1500 on 32 x 32, 60 ticks
@@ -241,6 +228,26 @@ def test_target_every_fusion_on_the_plate_wakes_whole() -> None:
         p.unstep()
         assert _root_sum(p) == total and _visible_colour(p) == colour
     assert bool((p.root == r0).all()) and bool((p.c == c0).all())
+
+
+def test_the_fusing_gas_forward_and_back_is_the_start_exactly() -> None:
+    """Guard: the gas of 1500 on 32 x 32 (seed 3: 26 second fusions in 60 ticks) and a second gas (seed 5), 60 ticks
+    forward and 60 back: the whole state is the start's, every root, every place on the four links, every hidden root
+    (plate.hid as the fuse rule set it up at the first tick, the roots then, before any fusion), every chronon
+    visible, no tick of hiding and no mate left. Going back, at every tick the hidden are exactly those whose fusion
+    tick is behind."""
+    for seed in (3, 5):
+        p = _gas(seed)
+        r0, c0 = p.root.copy(), p.c.copy()
+        assert _second_fusions(p, 60) > 0
+        for _ in range(60):
+            p.unstep()
+            assert p.on is not None and p.off_t is not None
+            assert bool((p.on == (p.off_t < 0)).all()) and bool((p.off_t[p.off_t >= 0] <= p.t).all())
+        assert p.t == 0 and bool((p.root == r0).all()) and bool((p.c == c0).all())
+        assert p.hid is not None and p.on is not None and p.off_t is not None and p.mate is not None
+        assert bool((p.hid == E.TICK_PERM[r0]).all())
+        assert bool(p.on.all()) and bool((p.off_t == -1).all()) and bool((p.mate == -1).all())
 
 
 # ------------------------------------------------------------------------------------------------ colour
@@ -311,7 +318,7 @@ def test_a_third_of_a_turn_left_over_is_never_read_as_one_body() -> None:
 def test_the_visible_colour_of_a_fusing_plate_is_kept() -> None:
     """The gas of 1500, 60 ticks forward: the hour pair of the visible roots in the tick-0 frame never changes (a
     fusion shows a + b and hides b). Read over every chronon, hidden ones included (as labels.plate_colour sums them,
-    in the current frame), it is not kept: the hidden partner is counted again. Back through the gas: the target
+    in the current frame), it is not kept: the hidden partner is counted again. Back through the gas:
     test_target_every_fusion_on_the_plate_wakes_whole."""
     p = _gas()
     start = _visible_colour(p)

@@ -138,9 +138,14 @@ class Plate:
         self.nmeet: NDArray[np.int64] | None = None          # how many turning meetings each chronon has had
         self._sgn: int = 1
         self.on: NDArray[np.bool_] | None = None             # for meet = 'fuse': False once a chronon is back in the empty pixel
-        self.hid: NDArray[np.int16] | None = None            # hidden roots, only for meet = 'light'
+        self.hid: NDArray[np.int16] | None = None            # hidden roots ('light': what it turns into; 'fuse': what it was)
         self.off_t: NDArray[np.int64] | None = None
         self.mate: NDArray[np.int64] | None = None
+        # 'fuse': a chronon may hold several fusions not yet woken; each fusion's hidden partner j (hidden once until it
+        # wakes) keeps what hid[mate[j]] and hid[j] were before it, so the wakes pop hid in reverse order (a stack a
+        # chronon, threaded through its hidden partners; run 2715)
+        self.under_mate: NDArray[np.int16] | None = None
+        self.under_own: NDArray[np.int16] | None = None
         self.axes: dict[str, int] = {}
 
     # -- starts -----------------------------------------------------------------------------------------------
@@ -225,6 +230,7 @@ class Plate:
                 n = len(self.root)
                 self.on, self.hid = np.ones(n, dtype=bool), self.root.copy()
                 self.off_t, self.mate = np.full(n, -1, dtype=np.int64), np.full(n, -1, dtype=np.int64)
+                self.under_mate, self.under_own = self.hid.copy(), self.hid.copy()
             pid = _where_mask_i64(self.on, pid, -1 - np.arange(len(pid), dtype=np.int64))           # one back in the empty pixel meets nothing
         order = np.array(sorted(range(len(pid)), key=lambda idx: int(pid[idx])), dtype=np.int64)
         sp = pid[order]
@@ -239,12 +245,15 @@ class Plate:
         if self.meet == 'fuse':
             # Two become one (a put-in): when the two add to a root that carries one wave only (the A1, A2, A4 of
             # CRY-973), one takes the sum and the other goes back to the empty pixel.  Both keep, hidden,
-            # what they were, with the tick of the meeting, so a step back splits the sum again.
+            # what they were, with the tick of the meeting, so a step back splits the sum again.  What hid held before
+            # (an earlier fusion of either, not yet woken) goes under, kept by the one hidden (run 2715).
             c = REFL[rb, ra]                                                 # a + b where <a,b> = -1
             minus = (pr == -1) & (PURE[c] > 0)
             pr = _where_mask_i32(minus, -1, 0)
             i1, i2 = ia[minus], ib[minus]
             assert self.hid is not None and self.on is not None and self.off_t is not None and self.mate is not None
+            assert self.under_mate is not None and self.under_own is not None
+            self.under_mate[i2], self.under_own[i2] = self.hid[i1], self.hid[i2]
             self.hid[i1] = at_tick_zero_arr(ra[minus], self.t)
             self.hid[i2] = at_tick_zero_arr(rb[minus], self.t)
             self.root[i1], self.on[i2], self.off_t[i2], self.mate[i2] = c[minus], False, self.t, i1
@@ -306,9 +315,11 @@ class Plate:
         self.met = (len(j), 0, 0)
         if len(j):
             assert self.hid is not None and self.on is not None and self.off_t is not None and self.mate is not None
+            assert self.under_mate is not None and self.under_own is not None
             i, w = self.mate[j], TICK_POW[self.t % tick.DAY]
             self.root[i], self.root[j] = w[self.hid[i]], w[self.hid[j]]
-            self.on[j], self.off_t[j] = True, -1
+            self.hid[i], self.hid[j] = self.under_mate[j], self.under_own[j]        # pop: the fusion before shows again
+            self.on[j], self.off_t[j], self.mate[j] = True, -1, -1
             self._count(i, j)
 
     def places(self) -> NDArray[np.int32]:

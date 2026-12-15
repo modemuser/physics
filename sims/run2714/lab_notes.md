@@ -130,3 +130,6 @@ Not reached, not built: navigation to a given phase (PS's diagonal algorithm, a 
   len(binary_icosahedral()), a numerics default, alphabet.i().
 - Limits: the worst case is a lower estimate (sampled targets); the rate's constant is measured, the exponent is the
   theorem's; the Ramanujan check runs to degree 60 only; KBS 2014 is a relative (Z[omega_10], not the icosians).
+
+## Slips (16 Dec)
+- The one-round driver `probe.py` (it only called `physics.e8.reach` for l = 1 to 8 and wrote `out.txt`) was removed: a run folder keeps lab notes and small outputs; the numbers it printed are the functions of `e8/reach.py`, tested in `tests/e8/test_phase_reach.py`.

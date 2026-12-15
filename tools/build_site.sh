@@ -11,7 +11,7 @@
 #   scripts/webbook.py       site/note.html, letter.html, article.html, article-illustrated.html (the article with the
 #                            holodeck's scenes beside it, beats in holodeck/article_beats.json; only with a holodeck/), book.html, questions.html
 #                            (needs pandoc)
-#   holodeck/build_index.py  holodeck/index.html, the holodeck's front page (only with a holodeck/; private until v0.2)
+#   holodeck/build.py        site/holodeck/ (walkable big sheet and data JSONs from the package)
 #   tools/claim_pages.py     site/claims/<ID>.html, one page a record
 #   tools/build_sheets.py    site/sheets/ (cheat sheets and NIST sheet when present)
 #   tools/build_status.py    site/status/ (IAEA, NIST, PDG slot, open problems, trends)
@@ -50,7 +50,6 @@ if [ "$ASSEMBLE_ONLY" -eq 0 ]; then
     echo "WARNING: pandoc not found: the web papers (note.html, letter.html, ...) are not built" >&2
   fi
   "$PYTHON" tools/claim_pages.py
-  [ -d holodeck ] && "$PYTHON" holodeck/build_index.py   # the holodeck, when it is in the tree (private until v0.2)
   "$PYTHON" tools/build_sheets.py
   "$PYTHON" tools/build_status.py
   "$PYTHON" tools/build_feynman_page.py
@@ -64,18 +63,8 @@ if [ -d tools/fonts ]; then
 fi
 cp -f README.md "$SITE/"
 cp -f paper/figures/*.svg "$SITE/paper/figures/"
-if [ -d holodeck ]; then   # the holodeck, when it is in the tree (private until v0.2)
-  mkdir -p "$SITE/holodeck/scenes"
-  cp -f holodeck/index.html "$SITE/holodeck/"
-  for d in holodeck/lib registry/data; do
-    [ -d "$d" ] && cp -R "$d" "$SITE/holodeck/"
-  done
-  for d in holodeck/scenes/*/; do
-    name=$(basename "$d")
-    [ "$name" = "_template" ] && continue
-    rm -rf "$SITE/holodeck/scenes/$name"
-    cp -R "$d" "$SITE/holodeck/scenes/$name"
-  done
+if [ -f holodeck/build.py ]; then
+  "$PYTHON" holodeck/build.py --site "$SITE"
 fi
 cp -f sims/run1893/two_stars.html "$SITE/two_stars.html"
 

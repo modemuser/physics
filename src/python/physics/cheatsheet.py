@@ -187,7 +187,7 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
     },
     "area": {
         "holon": None,
-        "holons": (r"a hole of $N$ protons holds $S=4\pi N^2\,2^{-127}$: one nat at $N=2^{63.5}/\sqrt{4\pi}$", T + "spacetime/test_gravity.py::test_the_horizon_is_where_the_inversion_meets_itself"),
+        "holons": (r"a dark sphere of $N$ protons holds $S=4\pi N^2\,2^{-127}$: one nat at $N=2^{63.5}/\sqrt{4\pi}$", T + "spacetime/test_gravity.py::test_the_horizon_is_where_the_inversion_meets_itself"),
         "waves": None,
         "projection": (r"$\rho\to M^2/4\rho$ swaps the poles, keeps $R=\rho\psi^2$, $N\to-N$; meets itself at the horizon $\rho=M/2$", T + "spacetime/test_gravity.py::test_the_horizon_is_where_the_inversion_meets_itself"),
         "screen": None,
@@ -554,7 +554,7 @@ CUBE: dict[str, dict[str, tuple[str, str] | None]] = {
         "Bekenstein-Hawking": (r"Bekenstein--Hawking $S=A/4$ from $dM=T_H\,dS$ ($T_H$ put in)", ROWS["gravity"]["statistical"][1]),
         "surface gravity": (r"$\kappa=1/4M$, $T=\kappa/2\pi$: $T\,dS=dM$", _LE + "test_H_028_kappa_one_over_four_M_and_first_law"),
         "horizon modes": (r"horizon modes $\omega=1/(e^{2\pi E/\kappa}+1)$", ROWS["light"]["statistical"][1]),
-        "a hole of protons": (r"a hole of $N$ protons: $S=4\pi N^2\,2^{-127}$ (put in)", ROWS["area"]["holons"][1]),
+        "a dark sphere of protons": (r"a dark sphere of $N$ protons: $S=4\pi N^2\,2^{-127}$ (put in)", ROWS["area"]["holons"][1]),
         "Hawking spectrum": (r"Hawking's thermal spectrum: the reader at the peel rate $\kappa$ reads $e^{-2\pi W/\kappa}$, the crowd's share",
                              T + "spacetime/test_horizons.py::test_hawking_thermal_spectrum_is_the_crowds_share"),
         "evaporation": (r"Hawking's evaporation: $P=\sigma AT_H^4=\frac{1}{15360\pi M^2}$, $t=5120\pi M_0^3$ (photons, no greybody factors)",
@@ -829,7 +829,7 @@ UNITS[12] = _storey(
     charge=(r"$Y(-1,-1,-1,0)+T_3(1,1,1,-2)$", _R("charge", "screen")),
     gravity=(r"$G(x)\to1/r$", _R("gravity", "screen")),
     entropy=(r"$S=A/4$", _R("area", "projection")),
-    information=(r"$4\pi N^2\,2^{-127}$ nats a hole of $N$ protons", _R("area", "projection")),
+    information=(r"$4\pi N^2\,2^{-127}$ nats a dark sphere of $N$ protons", _R("area", "projection")),
 )
 
 for _n, _lam, _clk in ((10, "1.17628", ""), (11, "1.23039", r"$\Phi_2$"), (13, "1.28064", r"$\Phi_2\Phi_8$"),

@@ -5,7 +5,9 @@ and the old map's statements, each checked against the CURRENT package. The obje
 (modem.dictionary), the clock N = alpha/omega and the ruler psi^2 at the clock's stop rho = M/2 (spacetime.gravity),
 the area and the reader's weight (spacetime.horizons), the one turn (alphabet.turn), and the module under test,
 spacetime.evaporation. A mode is counted in the crowd's own ratio alpha/omega; its two possibilities in the observer's
-grid are outside and inside the stop. The hole and its radiation are two sets of possibilities, the total pure.
+grid are outside and inside the stop; inside is the count continued through the stop as a step of the calculation,
+never a place a body reaches. The dark sphere (the limit in which the clock N = alpha/omega stops, at areal radius 2M)
+and its radiation are two sets of possibilities, the total pure. "Black hole" is said only where a target is cited.
 
 The chapter:
     1. Hawking 1975: T_H = kappa/(2 pi) = 1/(8 pi M) from the crowd's count
@@ -26,7 +28,7 @@ The chapter:
          test_page_curve_turns_at_half_the_bits
          test_page_curve_over_the_evaporation                                  (target)
          test_page_a_pure_pair_has_equal_sides
-         test_zurek_the_radiations_entropy_is_four_thirds_of_the_holes_loss    (target)
+         test_zurek_the_radiations_entropy_is_four_thirds_of_the_spheres_loss  (target)
     4. The old map against the package
          test_old_map_WAL_032_temperature_times_entropy
          test_old_map_WAL_050_area_over_four_from_the_weight
@@ -81,7 +83,8 @@ def test_hawking_the_crowds_inverse_temperature_runs_at_kappa_along_outgoing_lig
 
 def test_hawking_inside_the_stop_the_crowds_ratio_turns_negative() -> None:
     """Inside the stop (rho < M/2) the package's shares have alpha < 0 < omega, so the crowd's ratio alpha/omega is
-    negative: its 1/T is ln|alpha/omega| with a half turn, either way round the stop (the phase of -1)."""
+    negative: its 1/T is ln|alpha/omega| with a half turn, either way round the stop (the phase of -1). Inside the stop
+    is the count continued through the stop, a step of the calculation, never a place a body reaches."""
     for M in MASSES:
         rho = horizons.clock_stop(M) * Fraction(9, 10)
         alpha, omega = gravity.shares(M, rho)
@@ -188,7 +191,7 @@ def test_hawking_lifetime_is_the_cube_of_the_mass() -> None:
 
 
 def test_geometric_optics_cross_section_from_the_light_circle() -> None:
-    """Target: at high frequency a hole takes in light over the capture cross-section pi b_c^2 = 27 pi M^2, b_c = 3 sqrt3 M
+    """Target: at high frequency a black hole takes in light over the capture cross-section pi b_c^2 = 27 pi M^2, b_c = 3 sqrt3 M
     (Misner, Thorne, Wheeler 25.6; Sanchez, Phys. Rev. D 18, 1030 (1978)), above the horizon's area 16 pi M^2. From the
     package: the light circle R = 3M and b_c^2 = R^2/N^2 with N^2 = 1 - 2M/R: 27 M^2 exactly. With it the geometric-optics
     luminosity is 27/16 of the area's."""
@@ -202,7 +205,7 @@ def test_geometric_optics_cross_section_from_the_light_circle() -> None:
                   "Gamma_(s,l)(E) for spin 1/2, 1, 2, so Page's rates (and the species mix: neutrinos, photons, "
                   "gravitons) are not reached; the package's photon rate is the geometric-optics bound only")
 def test_page_1976_rates_with_greybody_factors_and_species() -> None:
-    """Target: the emission rates of a Schwarzschild hole with the greybody factors of each spin and the massless
+    """Target: the emission rates of a Schwarzschild black hole with the greybody factors of each spin and the massless
     species (D. N. Page, Phys. Rev. D 13, 198 (1976)): about 81% of the power in neutrinos, 17% in photons, 2% in
     gravitons. Needs from the package: Gamma_(s,l)(E) for each spin, which tends to 0 as E -> 0 for light and to the
     capture cross-section's share at high E."""
@@ -246,7 +249,7 @@ def test_page_average_entropy_of_random_pure_states() -> None:
 def test_page_curve_turns_at_half_the_bits() -> None:
     """Target: the radiation's entropy rises, turns when half the bits have left, and falls back to nought (Page 1993).
     Over k of n bits radiated, S(k) = S_(2^k, 2^(n-k)): S(k) = S(n - k) (the total is pure: the radiation's entropy is the
-    hole's), greatest at k = n/2, within half a nat of min(k, n - k) ln 2, nought at k = 0 and k = n."""
+    dark sphere's), greatest at k = n/2, within half a nat of min(k, n - k) ln 2, nought at k = 0 and k = n."""
     for n in (6, 10, 11):
         S = ev.page_curve(n)
         assert len(S) == n + 1 and S[0] == 0 and S[n] == 0
@@ -258,16 +261,16 @@ def test_page_curve_turns_at_half_the_bits() -> None:
 
 def test_page_curve_over_the_evaporation() -> None:
     """Target: the Page time, when half the initial entropy S_BH = A/4 has been radiated: M = M0/sqrt2 and
-    t_Page = (1 - 2^(-3/2)) t_evap (Page 1993 with Hawking's M^3 decay). The hole's possibilities: S_BH/ln 2 bits with
+    t_Page = (1 - 2^(-3/2)) t_evap (Page 1993 with Hawking's M^3 decay). The dark sphere's possibilities: S_BH/ln 2 bits with
     S_BH = TURN 2 M^2 = A/4 from the crowd's T_H and the first law; it radiates whole bits; the k-th leaves at t_k with
     S_BH(M(t_k)) = (n - k) ln 2. Page's curve over t_k rises to t_Page and falls to nought at t_evap."""
     for M in MASSES:
-        assert ev.hole_entropy_over_turn(M) == 2 * M * M
-        assert abs(ev.hole_entropy_over_turn(M) * alphabet.turn() / (float(horizons.area_over_pi(M)) * alphabet.half_turn() / 4) - 1) < 1e-12
+        assert ev.sphere_entropy_over_turn(M) == 2 * M * M
+        assert abs(ev.sphere_entropy_over_turn(M) * alphabet.turn() / (float(horizons.area_over_pi(M)) * alphabet.half_turn() / 4) - 1) < 1e-12
     assert abs(ev.page_time_share() - (1 - 2 ** -1.5)) < 1e-12
     n = 12
     M0, steps = ev.bit_times(n)
-    assert abs(ev.hole_bits(M0) - n) < 1e-9
+    assert abs(ev.sphere_bits(M0) - n) < 1e-9
     times = [t for t, _ in steps]
     S = [s for _, s in steps]
     assert times[0] == 0 and abs(times[-1] / ev.lifetime(M0) - 1) < 1e-12
@@ -294,12 +297,12 @@ def test_page_a_pure_pair_has_equal_sides() -> None:
         assert (sa > 1e-3) == (rule == "each possibility")
 
 
-def test_zurek_the_radiations_entropy_is_four_thirds_of_the_holes_loss() -> None:
-    """Target: black-body radiation into empty space carries entropy 4/3 of what the hole loses, dS_rad = (4/3) dM/T_H
-    against dS_BH = dM/T_H (W. H. Zurek, Phys. Rev. Lett. 49, 1683 (1982); Page 1983 finds about 1.5 with greybody
+def test_zurek_the_radiations_entropy_is_four_thirds_of_the_spheres_loss() -> None:
+    """Target: black-body radiation into empty space carries entropy 4/3 of what the black hole loses,
+    dS_rad = (4/3) dM/T_H against dS_BH = dM/T_H (W. H. Zurek, Phys. Rev. Lett. 49, 1683 (1982); Page 1983 finds about 1.5 with greybody
     factors). From the crowd's whole counts: the entropy of the counts on a mode, (1 + n) ln(1 + n) - n ln n, over all
     modes, against their energy over T."""
-    assert abs(ev.radiated_entropy_over_hole_loss() - 4 / 3) < 1e-12
+    assert abs(ev.radiated_entropy_over_sphere_loss() - 4 / 3) < 1e-12
 
 
 # ---------------------------------------------------------------- 4. the old map against the package
@@ -309,7 +312,7 @@ def test_old_map_WAL_032_temperature_times_entropy() -> None:
     S = A/4 exactly when c = 1/TURN. Checked with the crowd's T_H (c = 1/TURN) and S = A/4 from the package's area, and
     with the family S(c) = 2 M^2/c."""
     for M in MASSES:
-        S = ev.hole_entropy_over_turn(M) * alphabet.turn()
+        S = ev.sphere_entropy_over_turn(M) * alphabet.turn()
         assert abs(ev.crowd_hawking_temperature(M) * S - float(M) / 2) < 1e-12
         for c in (Fraction(1, 3), Fraction(2)):
             S_c = ev.first_law_entropy(M, c)
@@ -359,8 +362,8 @@ def test_old_map_WAL_115_lights_length_grows_at_kappa() -> None:
 
 
 def test_old_map_CRY_082_negative_heat_capacity_and_the_cubic_decay() -> None:
-    """CRY-082 (target Lean, Reached/HorizonThermodynamics): dT_H/dM = -1/(8 pi M^2) < 0 (the hole warms as it loses
-    mass); for dM/dt = -C/M^2, M(t) = (M0^3 - 3 C t)^(1/3) and the lifetime M0^3/(3C). Checked on the crowd's T_H and the
+    """CRY-082 (target Lean, Reached/HorizonThermodynamics): dT_H/dM = -1/(8 pi M^2) < 0 (the dark sphere warms as it
+    loses mass); for dM/dt = -C/M^2, M(t) = (M0^3 - 3 C t)^(1/3) and the lifetime M0^3/(3C). Checked on the crowd's T_H and the
     package's C."""
     for M in MASSES:
         h = 1e-6 * float(M)

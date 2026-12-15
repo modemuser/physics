@@ -1,7 +1,8 @@
 """Horizons: the published targets of the cube's corner hbar G k_B, checked against the package's own objects (run 2595).
 
 No textbook law says why all horizons are alike, so these tests are the chapter. A horizon here is the standard one:
-a black hole's, an accelerated reader's, the cosmological one. The modem is the package's (E9: modulation with
+a black hole's (in the model's terms the dark sphere's, where the clock N = alpha/omega stops at areal radius 2M), an
+accelerated reader's, the cosmological one. The modem is the package's (E9: modulation with
 demodulation, and the projection u = sin theta = tanh phi); whether a horizon is a modem is what the tests decide.
 Each test names one published target, its formula and its authors, and checks it against the CURRENT package: the clock
 N = alpha/omega and the ruler psi^2 = (2 omega)^2 (physics.spacetime.gravity), the surface gravity kappa = 1/(4M)
@@ -24,7 +25,7 @@ The chapter:
                                                                               test_jacobson_einsteins_equations
     6. Page 1993: what goes in comes out                                      test_page_demodulation_is_lossless_on_the_roots
                                                                               test_page_projection_keeps_the_shares_and_needs_the_count
-                                                                              test_page_curve_from_the_holes_bits
+                                                                              test_page_curve_from_the_spheres_bits
     the shared turn (the owner, 15 Dec)                                       test_the_turn_is_one_shared_object_in_every_horizon_law
 """
 from __future__ import annotations
@@ -150,8 +151,9 @@ def test_the_clocks_stop_is_the_crowds_heat_death() -> None:
 def test_hawking_from_the_crowds_temperature() -> None:
     """Target: T_H = kappa/TURN = 1/(8 pi M) (Hawking 1975) from the crowd's count. Reached (run 2606) through the crowd
     of a horizon mode: along outgoing light the crowd's ln(alpha/omega) runs at kappa, continued through the clock's stop
-    (alpha < 0 inside) the mode's two possibilities weigh exp(-TURN E/kappa), and the crowd takes that as its omega/alpha,
-    so 1/T = TURN E/kappa for every E. One step stays counted (WAL-049 reworded): the count passes the stop unmarked
+    (alpha < 0 inside: the count continued through the stop as a step of the calculation, never a place a body
+    reaches) the mode's two possibilities weigh exp(-TURN E/kappa), and the crowd takes that as its omega/alpha, so
+    1/T = TURN E/kappa for every E. One step stays counted (WAL-049 reworded): the count passes the stop unmarked
     (Unruh's state, regular at the horizon). The static shares alone give T -> 0 at the stop (CRY-858): a fact, not
     this route."""
     from physics.spacetime import evaporation
@@ -195,7 +197,7 @@ def test_gibbons_hawking_de_sitter_against_the_count() -> None:
     """Target: the cosmological horizon at R = c/H has T = H/(2 pi) and S = A/4 = pi c^5/(hbar G H^2) (G. W. Gibbons and
     S. W. Hawking, Phys. Rev. D 15, 2738 (1977)). With Planck 2018's H0: S about 2.2e122 (k_B), 3.2e122 bits.
     Against the package's count N = universe_combinations/alpha_G^2 (cosmos.count; 1920 and the 120 halvings are put-ins):
-    S_dS is not the count. cosmos.hubble makes the Hubble sphere a hole of N proton masses, so
+    S_dS is not the count. cosmos.hubble makes the Hubble sphere a dark sphere of N proton masses, so
     S_dS = 4 pi N^2 alpha_G = 4 pi sqrt(1920) N^(3/2) identically (a consequence of that definition, not a lead); with
     CODATA's alpha_G and Planck's H0 the two agree to the 0.02 sigma of the 1920 fit (circular, 1920 came from H0)."""
     G, mp, c, hbar = _consts()
@@ -206,7 +208,7 @@ def test_gibbons_hawking_de_sitter_against_the_count() -> None:
     aG = G * mp * mp / (hbar * c)
     N = cosmos.count(aG)
     assert 79 < math.log10(N) < 80
-    S_count = horizons.hole_entropy_of_count(aG)
+    S_count = horizons.sphere_entropy_of_count(aG)
     assert abs(horizons.de_sitter_entropy(cosmos.hubble(aG, G, mp, c), G, hbar, c) / S_count - 1) < 1e-12
     assert abs(S_count / N ** 1.5 / (2 * alphabet.turn() * math.sqrt(config.get("universe_combinations"))) - 1) < 1e-12     # 4 pi: two turns
     assert abs(S / S_count - 1) < 1e-3                       # the 1920 fit to Planck's H0, read back
@@ -214,7 +216,7 @@ def test_gibbons_hawking_de_sitter_against_the_count() -> None:
     # the machine's alpha_G = 2^-127: S = 4 pi 1920^2 2^381 nats
     aG_m = projection.gravitational_coupling(Fraction(-1, 4))
     assert aG_m == Fraction(1, 2 ** 127)
-    bits_m = horizons.hole_entropy_of_count(aG_m) / math.log(2)
+    bits_m = horizons.sphere_entropy_of_count(aG_m) / math.log(2)
     assert abs(math.log2(bits_m) - (math.log2(2 * alphabet.turn() * 1920 ** 2 / math.log(2)) + 381)) < 1e-9
     assert 406 < math.log2(bits_m) < 408 and 264 < math.log2(cosmos.count(aG_m)) < 266
 
@@ -269,10 +271,10 @@ def test_page_projection_keeps_the_shares_and_needs_the_count() -> None:
             assert horizons.counts_from_read_out(h.u, B) == (B - Q, Q)
 
 
-def test_page_curve_from_the_holes_bits() -> None:
+def test_page_curve_from_the_spheres_bits() -> None:
     """Target: the Page curve (D. N. Page, Phys. Rev. Lett. 71, 1291 and 3743 (1993)): the radiation's entropy after k
     of n bits have left rises and falls, turning at half; Page's average for a part of dimension m of a pure state on
-    m n' is sum_{j = n'+1}^{m n'} 1/j - (m - 1)/(2 n'). Reached (run 2606) over the hole's own bits S_BH/ln 2 and the
+    m n' is sum_{j = n'+1}^{m n'} 1/j - (m - 1)/(2 n'). Reached (run 2606) over the dark sphere's own bits S_BH/ln 2 and the
     evaporation's times; Page's typical pure state is the assumption named there. (The crowd's ways ln C(n, k) rise
     and fall too, as n H(k/n), about twice Page's at half: a different count.)"""
     from physics.spacetime import evaporation
@@ -284,7 +286,7 @@ def test_page_curve_from_the_holes_bits() -> None:
     assert all(abs(float(S[k]) - page(k)) < 1e-12 for k in range(n + 1))
     assert max(range(n + 1), key=lambda k: S[k]) == n // 2
     M0, steps = evaporation.bit_times(n)
-    assert abs(evaporation.hole_bits(M0) - n) < 1e-9 and steps[0][1] == 0 and steps[-1][1] == 0
+    assert abs(evaporation.sphere_bits(M0) - n) < 1e-9 and steps[0][1] == 0 and steps[-1][1] == 0
 
 # ---------------------------------------------------------------- the shared turn
 

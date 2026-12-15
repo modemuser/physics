@@ -10,6 +10,8 @@ alpha/omega, the ruler psi^2 and the light speed N/psi^2 (spacetime.gravity), th
     a mode                  a far turn e^(-i E t) is (alpha/omega)^(-i E/kappa) in the crowd's ratio
     through the stop        inside, alpha < 0: the crowd's 1/T = ln|alpha/omega| + (way) i TURN/2; the two possibilities
                             of the mode weigh w = e^((way) TURN E/kappa); the finite count takes way = -1
+                            ("inside" is the count continued through the stop as a step of the calculation, never a
+                            place a body reaches: whole counts approach the stop, alpha = 0, and never reach it)
     the mode's crowd        w = omega/alpha: 1/T = ln(alpha/omega) = TURN E/kappa, T = kappa/TURN = T_H for every E
     Stefan-Boltzmann        u = g (sphere/TURN^3) int k^3/(e^(k/T) - 1) dk = TURN^2 T^4/60, sigma = u/4 = TURN^2/240
     luminosity              P = sigma A T_H^4 = 1/(7680 TURN M^2) = 1/(15360 pi M^2)
@@ -18,7 +20,9 @@ alpha/omega, the ruler psi^2 and the light speed N/psi^2 (spacetime.gravity), th
 
 The one step the temperature rests on: the mode is one function of the crowd's ratio through the stop (the count
 passes the stop unmarked, the old map's WAL-049 said in counts); no reader at the horizon is used. The Page curve rests
-on Page's typical pure state of the hole and its radiation.
+on Page's typical pure state of the dark sphere and its radiation. The dark sphere is the model's term: the limit in
+which the clock N = alpha/omega stops, at areal radius 2M (rho = M/2); "black hole" is said only where a published
+target is cited.
 """
 from __future__ import annotations
 
@@ -77,7 +81,8 @@ def proper_distance(M: Fraction | float, rho: Fraction | float) -> float:
 
 def crowd_log(x: float, way: int) -> complex:
     """The crowd's 1/T = ln(alpha/omega) at ratio x; for x < 0 (inside the stop) ln|x| plus way half turns, way = +-1
-    the way round the stop."""
+    the way round the stop. Inside the stop is the count continued through the stop, a step of the calculation, never a
+    place a body reaches."""
     if x > 0:
         return complex(math.log(x), 0.0)
     return math.log(-x) + way * alphabet.half_turn() * alphabet.i()
@@ -237,7 +242,7 @@ def geometric_optics_luminosity_times_turn(M: Fraction) -> Fraction:
     return stefan_boltzmann_over_turn_squared() * capture_cross_section_over_pi(M) * _HALF * kappa_of(M) ** 4
 
 
-# ---------------------------------------------------------------- the hole's possibilities
+# ---------------------------------------------------------------- the dark sphere's possibilities
 
 def first_law_entropy(M: Fraction, c: Fraction | float) -> Fraction | float:
     """S = int_0^M dM'/T(M') with T = c kappa(M') = c/(4M'): S = M/(2 c kappa(M)) = 2 M^2/c."""
@@ -245,20 +250,20 @@ def first_law_entropy(M: Fraction, c: Fraction | float) -> Fraction | float:
     return M / (2 * c * kappa_of(M))
 
 
-def hole_entropy_over_turn(M: Fraction) -> Fraction:
+def sphere_entropy_over_turn(M: Fraction) -> Fraction:
     """S_BH/TURN from the crowd's T_H = kappa/TURN and the first law, S(0) = 0: 2 M^2 (S_BH = 4 pi M^2 = A/4)."""
     M = Fraction(M)
     return M / kappa_of(M) * _HALF
 
 
-def hole_bits(M: Fraction | float) -> float:
-    """S_BH/ln 2: the hole's possibilities counted in bits."""
-    return float(hole_entropy_over_turn(Fraction(M))) * alphabet.turn() / math.log(2)
+def sphere_bits(M: Fraction | float) -> float:
+    """S_BH/ln 2: the dark sphere's possibilities counted in bits."""
+    return float(sphere_entropy_over_turn(Fraction(M))) * alphabet.turn() / math.log(2)
 
 
 def mass_with_bits(bits: float) -> float:
-    """The mass whose hole holds `bits` bits: S/TURN = c2 M^2, M = sqrt(bits ln 2/(TURN c2))."""
-    c2 = float(hole_entropy_over_turn(Fraction(1)))
+    """The mass whose dark sphere holds `bits` bits: S/TURN = c2 M^2, M = sqrt(bits ln 2/(TURN c2))."""
+    c2 = float(sphere_entropy_over_turn(Fraction(1)))
     return math.sqrt(bits * math.log(2) / (alphabet.turn() * c2))
 
 
@@ -282,12 +287,12 @@ def page_entropy(m: int, n: int) -> Fraction:
 
 
 def page_curve(n_bits: int) -> list[Fraction]:
-    """S(k) = S_(2^k, 2^(n-k)) over k = 0..n bits radiated: the radiation and the hole, a pure total."""
+    """S(k) = S_(2^k, 2^(n-k)) over k = 0..n bits radiated: the radiation and the dark sphere, a pure total."""
     return [page_entropy(2 ** k, 2 ** (n_bits - k)) for k in range(n_bits + 1)]
 
 
 def bit_times(n_bits: int) -> tuple[float, list[tuple[float, Fraction]]]:
-    """(M0, [(t_k, S(k))]): the hole holds n bits at M0; the k-th bit leaves when S_BH = (n - k) ln 2, at
+    """(M0, [(t_k, S(k))]): the dark sphere holds n bits at M0; the k-th bit leaves when S_BH = (n - k) ln 2, at
     t_k = (M0^3 - M_k^3) TURN/(3 C)."""
     M0 = mass_with_bits(n_bits)
     C = float(luminosity_times_turn(Fraction(1)))
@@ -304,9 +309,9 @@ def page_time_share() -> float:
     return 1 - (mass_with_bits(1) / mass_with_bits(2)) ** 3
 
 
-def radiated_entropy_over_hole_loss() -> float:
+def radiated_entropy_over_sphere_loss() -> float:
     """The entropy the radiated whole counts carry, int x^2 [(1 + n) ln(1 + n) - n ln n] dx with n = 1/(e^x - 1),
-    over their energy in units of T, int x^3 n dx; the hole loses dM/T_H (first law)."""
+    over their energy in units of T, int x^3 n dx; the dark sphere loses dM/T_H (first law)."""
     import mpmath
     def s(x):
         n = 1 / mpmath.expm1(x)

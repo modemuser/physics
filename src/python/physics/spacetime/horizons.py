@@ -1,6 +1,7 @@
 """Horizons as published targets: the cube's corner hbar G k_B (run 2595).  Chapter: tests/spacetime/test_horizons.py.
 
-A horizon is the standard one: a black hole's, an accelerated reader's, the cosmological one. Everything here is read
+A horizon is the standard one: a black hole's (in the model's terms the dark sphere's, where the clock N = alpha/omega
+stops at areal radius 2M), an accelerated reader's, the cosmological one. Everything here is read
 from the package's objects: the clock N = alpha/omega and the ruler psi^2 (spacetime.gravity), the surface gravity
 kappa = 1/(4M) (modem.dictionary), the modem's carriers (modem.modulation) and projection (modem.projection), the
 cosmos (spacetime.cosmos).
@@ -16,7 +17,7 @@ cosmos (spacetime.cosmos).
                           i, computed and not typed (old map WAL-042)
     proper acceleration   a = N'/(N psi^2) of a static reader;  N a -> kappa at the stop (Tolman)
     area coefficient      dM = T d(eta A), A = 4 pi R^2 at R = 2M:  eta = TURN/(8 pi) = 1/4
-    de Sitter             S = eta A/l_P^2 at R = c/H;  a hole of N proton masses: S = 16 pi eta N^2 alpha_G
+    de Sitter             S = eta A/l_P^2 at R = c/H;  a dark sphere of N proton masses: S = 16 pi eta N^2 alpha_G
     demodulation          the four carriers' pieces add back to the root (lossless)
     read-out back         (u, B) -> (E, Q) = (B (1 - u)/2, B (1 + u)/2)
 
@@ -134,8 +135,8 @@ def de_sitter_entropy(H: float, G: float, hbar: float, c: float) -> float:
     return area_coefficient(Fraction(1)) * 2 * alphabet.turn() * R * R / (hbar * G / c ** 3)
 
 
-def hole_entropy_of_count(alpha_G: float | Fraction) -> float:
-    """S/k_B of a hole of N = cosmos.count(alpha_G) proton masses: eta A/l_P^2 = 16 pi eta N^2 alpha_G (16 pi: eight
+def sphere_entropy_of_count(alpha_G: float | Fraction) -> float:
+    """S/k_B of a dark sphere of N = cosmos.count(alpha_G) proton masses: eta A/l_P^2 = 16 pi eta N^2 alpha_G (16 pi: eight
     turns, the sphere's two turns times A = 4 R^2 at R = 2M)."""
     N = cosmos.count(alpha_G)
     return 4 * 2 * alphabet.turn() * area_coefficient(Fraction(1)) * N * N * float(alpha_G)

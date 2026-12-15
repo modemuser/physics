@@ -81,7 +81,7 @@ def test_area_on_the_screen_links_crossing_shells_and_spheres() -> None:
 
 def test_information_of_holons_frame_bits_and_hole_crossing() -> None:
     """A frame of DALETH ticks holds DALETH * H_2(omega) bits (DALETH at rest, <= DALETH across all 240 roots); N
-    holons hold N log2 240 bits (N ln 240 nats), and a hole of N protons' mass overtakes past N* = ln 240/(4 pi alpha_G)
+    holons hold N log2 240 bits (N ln 240 nats), and a dark sphere of N protons' mass overtakes past N* = ln 240/(4 pi alpha_G)
     with alpha_G = 2^-127 put in."""
     for a in ROOTS:
         ev, od = F.sides(a)

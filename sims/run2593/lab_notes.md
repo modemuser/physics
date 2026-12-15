@@ -8,7 +8,7 @@ Searched first: earlier shakes (runs 2567, 2588, 2589: orbits of the cube's 48, 
 shapes of the slots); `spin.solve_walk_fine_structure` already works by mirror sectors (runs 2230, 2265: the octant
 DCT-I / DST-I solver, `all_sectors=False` solves (+,+,+) and (+,+,-) only). What is new is relative to those.
 
-Test runner: `~/dev/physics-atom/.venv` has no pytest (pip list: numpy, scipy, sympy, mpmath, pyright only), so the
+Test runner: the project's virtual environment has no pytest (pip list: numpy, scipy, sympy, mpmath, pyright only), so the
 test functions were timed one by one by a small harness (import the module, call each `test_*`, time it): the same
 asserts, no pytest. Nothing was installed.
 
@@ -84,7 +84,7 @@ Ravenhall's 0.031722 (d0/BR - 1 = -0.5 per cent), C = K/alpha^2 = 1.657: the doc
 
 ## Slips
 
-- The brief's pytest command fails: no pytest in `~/dev/physics-atom/.venv`. Timed by the harness above instead.
+- The brief's pytest command fails: no pytest in the project's virtual environment. Timed by the harness above instead.
 - The brief placed the 100 s test in `test_spin.py`; it is in `tests/atoms/test_coulomb_from_the_net.py` (test_spin
   was 11 s in all).
 - `solve_walk_1s` first had `n_max: int = 18` as a default: one new bare number, `test_numbers` red (spin.py 114 for

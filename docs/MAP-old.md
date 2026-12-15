@@ -1140,7 +1140,7 @@ Worked cases in all: 88 of 693 results.
 - *Established results:* Marolf: emergent gravity requires kinematic non-locality `H-018` (hollow); Regge calculus `H-063` (hollow)
 - *Puts in:* `CRY-775`, `CRY-776`, `CRY-640`
 - *Ahead:* A working walk with a non-integer lapse; why a body is a steady additive source; the far field in Lean.
-- Records: `CRY-828`, `CRY-825`, `CRY-829`, `CRY-826`, `CRY-776`, `CRY-775`, `CRY-649`, `CRY-662`, `CRY-834`, `CRY-1504`, `CRY-1701`, `CRY-1808`.
+- Records: `CRY-828`, `CRY-825`, `CRY-829`, `CRY-826`, `CRY-776`, `CRY-775`, `CRY-649`, `CRY-662`, `CRY-834`, `CRY-1504`, `CRY-1701`, `CRY-1808`, `CRY-NEW-413`.
 
 **HL-70. Newton's constant in lattice units, as an upper bound** If the heaviest body (one vertex absorbing at every step, at mass angle pi/2) fixes G as the end point of the third-law relation M = G nu, passive mass is the mass angle nu, and action equals reaction on the walk, then G = 24/(pi^2 (3 G_0 - 1)) = 0.7648 in squared axis steps, with G_0 = Gamma(1/4)^4/(4 pi^3) = 1.3932, the body-centred cubic lattice Green function at the origin (Watson's integral). The Planck length is then 0.8745 axis steps, and one axis step is 1.1435 Planck lengths. In general G T = (48/pi^2) W, with W the body's absorbing weight and T the total density per vertex; a one-walker quarter-turn body needs T >= 6.359, so under that reading this value is an upper bound on G, not a value. The assumptions about passive mass and the third law have not been tested.
 

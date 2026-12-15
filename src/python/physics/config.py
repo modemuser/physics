@@ -793,6 +793,27 @@ def _make_defaults() -> dict[str, Setting]:
             kind="put in",
             used_by=("modem.tick_laws.universe_count", "spacetime.cosmos.count", "spacetime.cosmos.hubble"),
         ),
+        Setting(
+            name="walk_turn_in_clock",
+            value="m N",
+            meaning="How a walker's coin turns in a clock N: theta = m N, the mass angle turns with the local clock, so a "
+                    "body at rest turns by m N a tick (BOD-014, QUA-004; the rest-frame phase of the COW test). The "
+                    "hops keep one link a step: the walk carries the clock, not the ruler (run 2594)",
+            kind="put in",
+            used_by=("quantum.gravity_entangles.turn_in_clock",),
+        ),
+        Setting(
+            name="turn_inside_each_possibility",
+            value="each possibility",
+            meaning="QUA-038 (old map): a body's turn follows the clock inside each possibility of the grid, the table of "
+                    "joint places: each possibility carries its own counts, and the modem shows one amount for each "
+                    "possibility ('each possibility'); or the modem shows one amount for all, the other body's counts "
+                    "summed over its places and read once ('as read', the semiclassical reading). The first shares two "
+                    "bodies at Newton's rate, the second keeps a product: the yes or no the two-mass experiment decides "
+                    "(run 2594)",
+            kind="interpretation",
+            used_by=("quantum.gravity_entangles.walk_pair", "quantum.gravity_entangles.turns_at_rest"),
+        ),
     ]
     for e in entries:
         assert e.kind in _VALID_KINDS, e
@@ -873,7 +894,8 @@ def _prices() -> dict[str, NumberClass]:
         "gravity_halvings": NumberClass("whole", 120, "120 = the body"),
         "universe_combinations": NumberClass("whole", 1920, "1920"),
         **{n: NumberClass("switch") for n in ("lens_plane", "link_order", "world_meeting", "modem_placement", "net_potential", "coulomb_attraction", "jaynes_1s_target", "place_order",
-                                               "observer_directions_continuous")},
+                                               "observer_directions_continuous", "walk_turn_in_clock",
+                                               "turn_inside_each_possibility")},
     }
 
 

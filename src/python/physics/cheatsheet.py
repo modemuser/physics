@@ -528,8 +528,10 @@ CUBE: dict[str, dict[str, tuple[str, str] | None]] = {
         "walk fall": (r"the walk falls: $(v/c)^2\to1-(N/N_0)^2$", ROWS["gravity"]["quantum"][1]),
         "alpha_G": (r"$\alpha_G=\frac{Gm_p^2}{\hbar c}=(m_p/m_P)^2$: $2^{-127}$ (put in)",
                     _VB + "test_alpha_G_in_quantum_is_the_proton_mass_over_the_planck_mass_squared"),
-        r"gravity entangles two bodies (CRY-099: no test): each in two places, the branch phases "
-        r"$\frac{Gm_am_bT}{\hbar d}$ differ; owed: two walkers, each in the other's clock $N$": None,
+        "gravity entangles": (r"gravity entangles two bodies: two possibilities for each place, each read in the "
+                              r"other's clock; $\Delta=\frac{Gm_am_bT}{\hbar}\sum_\pm\frac1{d_{ij}}$ (pair once); "
+                              r"one amount for all keeps a product",
+                              T + "quantum/test_gravity_entangles.py::test_07_target_Bose_et_al_the_walks_phase_is_the_newtonian_phase"),
     },
     "k_B": {
         "Shannon": (r"Shannon $H=-\sum p\log_2p$; Jaynes $p_i\propto2^{-E_i/\varepsilon}$", T + "thermo/test_information.py::test_CRY_NEW_16_shannon_and_jaynes_maxent"),

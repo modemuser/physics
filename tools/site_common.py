@@ -1102,6 +1102,7 @@ _SECTION_RULES = (
     ("index.html", "home"),
     ("note.html", "read"), ("letter.html", "read"), ("article.html", "read"), ("article-illustrated.html", "read"),
     ("book.html", "read"), ("questions.html", "read"), ("method.html", "read"), ("how-it-was-made.html", "read"),
+    ("feynman.html", "read"),
     ("two_stars.html", "see"),
     ("one-map.html", "map"), ("crystal.html", "map"), ("crystal-old.html", "map"),
 )

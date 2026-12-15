@@ -242,14 +242,6 @@ p.meta-line { margin: 0.5rem 0; }
   max-width: 56rem;
   margin: 0.7rem 0 0.9rem;
 }
-.quick-links {
-  font: 13.5px/1.55 var(--font-ui);
-  color: var(--muted);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 0.65rem;
-  margin-top: 0.55rem;
-}
 .sec-note {
   font: 14.5px/1.55 var(--font-body);
   color: var(--muted);

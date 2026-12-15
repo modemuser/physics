@@ -858,40 +858,6 @@ def build_index(root: str, site_dir: str) -> None:
     data = build_homepage_data(root, site_dir)
     counts = data["counts"]
     ver = site_version(root)
-    has_holo = os.path.isdir(os.path.join(root, "holodeck"))
-    has_questions = os.path.isfile(os.path.join(root, "paper", "questions.tex"))
-    has_method = os.path.isfile(os.path.join(root, "METHOD.md"))
-    has_made = os.path.isfile(os.path.join(root, "HOW-IT-WAS-MADE.md"))
-    has_hypercube = os.path.isfile(os.path.join(root, "sheets", "hypercube.html"))
-
-    quick_links = [
-        "<a href='note.html'>Note</a>",
-        "<a href='letter.html'>Letter</a>",
-        "<a href='article.html'>Article</a>",
-        "<a href='book.html'>Book</a>",
-    ]
-    if has_questions:
-        quick_links.append("<a href='questions.html'>Questions</a>")
-    if has_method:
-        quick_links.append("<a href='method.html'>Method</a>")
-        quick_links.append("<a href='method.html#code'>Code</a>")
-    if os.path.isfile(os.path.join(root, "tools", "build_feynman_page.py")):
-        quick_links.append("<a href='feynman.html'>Feynman diagrams</a>")
-    if has_made:
-        quick_links.append("<a href='how-it-was-made.html'>How it was made</a>")
-    if has_holo:
-        quick_links.append("<a href='holodeck/index.html'>Holodeck</a>")
-    quick_links.append("<a href='two_stars.html'>Two stars</a>")
-    if os.path.isfile(os.path.join(root, "sheets", "cheatsheet-unskewed.pdf")):
-        quick_links.append("<a href='sheets/cheatsheet-unskewed.pdf'>Unskewed cheat sheet</a>")
-    if has_hypercube:
-        quick_links.append("<a href='sheets/hypercube.html'>Hypercube</a>")
-    quick_links.extend([
-        "<a href='sheets/index.html'>Sheets</a>",
-        "<a href='status/index.html'>Status</a>",
-        "<a href='one-map.html'>Map</a>",
-        "<a href='claims/index.html'>Claims</a>",
-    ])
 
     hash_redirects: dict[str, str] = {}
     rp = os.path.join(root, "registry", "redirects.json")
@@ -931,7 +897,6 @@ def build_index(root: str, site_dir: str) -> None:
   <p class="lead">{html.escape(SITE_SUBTITLE)}</p>
   <p class="home-lead">{data['note_opening_html']}</p>
   <p class="meta-line">Version <code>{html.escape(ver)}</code> · Unreviewed work in progress · <a href="{SITE_BASE_URL}/"><code>{SITE_BASE_URL}/</code></a></p>
-  <div class="quick-links">{' · '.join(quick_links)}</div>
 </header>
 
 <section id="reaches">

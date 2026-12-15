@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import collections
 import html
+from html.parser import HTMLParser
 import os
 import posixpath
 import re
@@ -63,6 +64,99 @@ def _attr(attrs: str, name: str) -> str | None:
 def _clean_text(fragment: str) -> str:
     txt = html.unescape(re.sub(r"<[^>]+>", "", fragment))
     return " ".join(txt.split())
+
+
+def _nav_targets() -> set[str]:
+    targets = {SITE_HOME[2]}
+    for _key, _label, idx_href, pages in SITE_SECTIONS:
+        targets.add(idx_href)
+        for _pk, _pl, href in pages:
+            targets.add(href)
+    return targets
+
+
+_CONTAINER_BLOCKS = {"p", "ul", "ol", "div"}
+_CHILD_BLOCKS = {"p", "ul", "ol", "div", "section", "article", "table", "header", "footer", "h1", "h2", "h3", "h4", "h5", "h6"}
+
+
+class _RepeatedNavScanner(HTMLParser):
+    """Detect Rule 1 violations: paragraphs/lists/leaf-divs of 5+ links repeating top-bar or section-line targets."""
+
+    def __init__(self, site_dir: str, rel: str, nav_targets: set[str]) -> None:
+        super().__init__(convert_charrefs=True)
+        self.site_dir = site_dir
+        self.rel = rel
+        self.nav_targets = nav_targets
+        self.in_sitebar = 0
+        self.stack: list[dict] = []
+        self.probs: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        t = tag.lower()
+        ad = {k.lower(): (v or "") for k, v in attrs}
+        cls = ad.get("class", "").split()
+        if t == "header" and "sitebar" in cls:
+            self.in_sitebar += 1
+            return
+        if self.in_sitebar:
+            return
+        if t in _CHILD_BLOCKS and self.stack:
+            self.stack[-1]["child_blocks"] += 1
+        if t in _CONTAINER_BLOCKS:
+            skip = ("subnav" in cls) or ("breadcrumb" in cls)
+            self.stack.append({
+                "tag": t,
+                "cls": " ".join(cls),
+                "skip": skip,
+                "direct_links": [],
+                "all_links": [],
+                "child_blocks": 0,
+            })
+        elif t == "a" and self.stack:
+            href = ad.get("href", "")
+            self.stack[-1]["direct_links"].append(href)
+            for frame in self.stack:
+                frame["all_links"].append(href)
+
+    def handle_endtag(self, tag: str) -> None:
+        t = tag.lower()
+        if t == "header" and self.in_sitebar:
+            self.in_sitebar -= 1
+            return
+        if self.in_sitebar:
+            return
+        if t in _CONTAINER_BLOCKS and self.stack and self.stack[-1]["tag"] == t:
+            fr = self.stack.pop()
+            if fr["skip"]:
+                return
+            if t == "div" and fr["child_blocks"] > 0:
+                return
+            links = fr["direct_links"] if t == "div" else fr["all_links"]
+            if len(links) < 5:
+                return
+            nav_hits: list[str] = []
+            other: list[str] = []
+            all_html_are_nav = True
+            for href in links:
+                if _is_external_href(href) or href.startswith("#"):
+                    other.append(href)
+                    continue
+                frag = "#" + href.split("#", 1)[1] if "#" in href else ""
+                resolved = _resolve_internal(self.site_dir, self.rel, href)
+                full = (resolved + frag) if resolved else ""
+                if full in self.nav_targets:
+                    nav_hits.append(full)
+                else:
+                    other.append(full or href)
+                    if resolved and resolved.endswith(".html"):
+                        all_html_are_nav = False
+            if (len(nav_hits) >= 5 and len(other) == 0 and len(set(nav_hits)) >= 2) or (
+                len(set(nav_hits)) >= 5 and all_html_are_nav and len(nav_hits) / len(links) >= 0.75
+            ):
+                cls_note = f" class={fr['cls']!r}" if fr["cls"] else ""
+                self.probs.append(
+                    f"{self.rel}: <{t}{cls_note}> has {len(nav_hits)}/{len(links)} top-bar/section-line links (Rule 1 forbids extra navigation blocks)"
+                )
 
 
 def expected_bar_items(rel: str) -> list[tuple[str, str]]:
@@ -281,6 +375,11 @@ def check_page(
         probs.append(f"{rel}: stylesheet missing Rule 7 external link ↗ rule")
     if "id='wbtheme'" not in bars[0] or "localStorage.setItem('eu-theme'" not in text:
         probs.append(f"{rel}: the theme button or its script is missing")
+
+    scanner = _RepeatedNavScanner(site_dir, rel, _nav_targets())
+    scanner.feed(text)
+    scanner.close()
+    probs.extend(scanner.probs)
     return probs
 
 

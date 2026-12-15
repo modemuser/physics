@@ -143,14 +143,6 @@ def place_for_screening(target: float, energy: float, weight: float, alpha0: flo
     return math.exp((a + b) / 2)
 
 
-def scalar_pair_screening(s: float, mass: float, charge2: float, alpha0: float) -> float:
-    """Delta alpha of a charged scalar pair (one loop), far above it (alpha/3pi) Q^2 (1/4)(ln(s/m^2) - 8/3); full form
-    (alpha/12pi) Q^2 [ -8/3 + 4 r ... ] approximated here by its far form (valid for m^2 << s)"""
-    if s <= 4 * mass * mass:
-        return 0.0
-    return alpha0 / (3 * alphabet.half_turn()) * charge2 * 0.25 * (math.log(s / (mass * mass)) - 8.0 / 3)     # pi, the half turn
-
-
 def strong_inverse_coupling(energy: float, from_energy: float, inverse_alpha0: float,
                             thresholds: Iterable[float], colours: int = 3, light: int = 3) -> float:
     """1/alpha_s at energy, run at one loop from 1/alpha_s(from_energy) = inverse_alpha0 (run 2392).

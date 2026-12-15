@@ -83,3 +83,5 @@
 - **Before (after Run 2263):** `given: 2, put in: 20, interpretation: 12, numerics: 0, borrowed: 11, found: 1 (total: 46)`
 - **After (Run 2264):** `given: 2, put in: 16, interpretation: 12, numerics: 5, borrowed: 9, found: 1 (total: 45)`
   - Moved 5 solver settings (`net_box_L`, `net_levels_k`, `fk_dtau`, `fk_box_L`, plus new `thread_krylov`) into `numerics`; kept `cut_and_project_radius` in `put in`; merged `law_feynman_kac`, `law_wick_rotation`, `law_schroedinger` into `law_the_thread` (`borrowed`, `-2` borrowed laws).
+
+- Driver removed from the package on 15 Dec, last in commit 1facc051: atoms.walkers.signed's claims_table_2264, run_2264_experiments, format_report_2264 and write_summary_svg_2264; helium_exchange_splittings and lithium_three_walker now take their grid (this run's: helium (128, 0.20), (160, 0.15), (208, 0.12), (256, 0.10), (320, 0.08) with the box check 96, 160, 224 at 0.15; lithium (96, 0.20), (128, 0.15), (192, 0.10), (256, 0.08)), the tests run small ones.

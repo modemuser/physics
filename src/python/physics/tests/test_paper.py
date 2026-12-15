@@ -20,6 +20,7 @@ from physics import spacetime
 from physics.machine import tick
 from physics.particles import all_particles, particle
 from physics.blanks import list_blanks
+from physics.tests.targets import expected_failure
 
 ROOTS = e8.ROOTS
 
@@ -270,6 +271,68 @@ def test_light_is_one_link_212_of_the_roots_CRY_1520():
     assert not any(frame.kind_of_frame(frame.frame(r)) == "null" for r in ROOTS)      # no root's frame is light
 
 
+def test_a_ladder_frame_and_frames_added_have_interval_minus_three_quarters_t_squared_CRY_1515_1520():
+    """The 128 matter roots are ladders, frames f = (F, F+1, F+2, F+3) up to order: <v, v> = -(3/4) T^2 + 5 with T
+    the frame's own time [C CRY-1515]; m ladder frames added, averaged over their relative cyclic alignments, give
+    -(3/4) T^2 + 5 m with T the total [C CRY-1520]."""
+    lad = [frame.frame(r) for r in ROOTS if sorted(frame.frame(r)) == list(range(min(frame.frame(r)), min(frame.frame(r)) + 4))]
+    assert len(lad) == 128
+    assert all(frame.interval(f) == F(-3, 4) * frame.own_time(f) ** 2 + 5 for f in lad)
+    for m in (2, 3):
+        T = sum(frame.own_time(f) for f in lad[:m])
+        assert frame.averaged(lad[:m]) == F(-3, 4) * T * T + 5 * m
+
+
+def _electron_pairs() -> list[tuple]:
+    from physics.particles import chain
+    return [(eL, ec) for _, eL, ec in chain.electrons()]
+
+
+def test_meetings_of_the_electrons_left_and_right_over_frames_CRY_NEW_60_61():
+    """Run 2274 (CRY-NEW-60, CRY-NEW-61), exact integers over the 50 left-right electron pairs of one label set. A
+    meeting on tick t: <w^t e_L, e^c> = -1; the left meets the right 18 ticks a day (D1, c_1 = 18 for every pair).
+    D2, the right on the neighbouring holon across one of the ten ring links: with the link fixed a link carries 0, 6
+    or 12 meetings; with the link turning each pair meets across exactly two links, 18 ticks each. D3, frames as the
+    levels of E9's stack: the left drifts, and every frame holds m / |f| = 6 meetings, so k frames hold 6 k."""
+    from physics.stack import bodies as B
+    pairs = _electron_pairs()
+    assert len(pairs) == 50
+    assert all(B.m(a, c) == 18 and B.d1_counts(a, c, "both")[0] == 18 for a, c in pairs)
+    assert all(B.d1_counts(a, c, mode, True)[0] == 18 for a, c in pairs for mode in ("both", "left", "right"))
+    links = B.ring_links()
+    fixed = Counter(B.d2_count(a, c, h, False) for a, c in pairs for h in links)
+    assert set(fixed) == {0, 6, 12}
+    assert all(sorted(B.d2_count(a, c, h, True) for h in links) == [0] * 8 + [18, 18] for a, c in pairs)
+    for a, c in pairs:
+        lv = B.d3_levels(a, c)
+        assert lv is not None and all(lv[n] == 6 for n in range(-6, 7))
+        assert B.d3_counts(a, c) == [6, 12, 18, 24]
+
+
+@expected_failure("run 2274 (CRY-NEW-60, CRY-NEW-101): no pair and no definition (D1, D2, D3) gives the gaps; the "
+                  "additive counts need c = 18, 41, 53 and 41 occurs only at k = 4")
+def test_the_lepton_mass_gaps_come_from_meetings_over_frames_CRY_NEW_60():
+    """Target (PDG): the muon sits ln(m_mu/m_e)/ln lambda_12 = 22.97 ticks of E12's stretch above the electron and the
+    tau ln(m_tau/m_mu)/ln lambda_12 = 12.16 above the muon. Read N = 240 - c_k (additive) or N = 240 - c_k - ln k /
+    ln lambda_12 (multiplicative) for k = 1, 2, 3 frames: some left-right pair under some definition of a body over
+    frames gives both gaps within half a tick."""
+    from physics.particles import measured
+    from physics.stack import bodies as B
+    m_e, m_mu, m_tau = (measured.mass(i).value for i in ("S003", "S004", "S035"))
+    gaps = (math.log(m_mu / m_e) / math.log(B.LAMBDA12), math.log(m_tau / m_mu) / math.log(B.LAMBDA12))
+    rows = []
+    for a, c in _electron_pairs():
+        rows += [B.d1_counts(a, c, mode, d) for mode in ("both", "left", "right") for d in (False, True)]
+        rows.append(B.d3_counts(a, c) or [0] * 4)
+    hits = []
+    for r in rows:
+        for n in (lambda c, k: B.n_add(c), B.n_mult):
+            N = [n(r[k], k + 1) for k in range(3)]
+            if abs(N[0] - N[1] - gaps[0]) < 0.5 and abs(N[1] - N[2] - gaps[1]) < 0.5:
+                hits.append(r)
+    assert hits, gaps
+
+
 def test_six_orders_of_the_four_renderings_CRY_1470_1512():
     assert frame.renderings_gram()[0] == [30, 24, 22, 24]
     rows = Counter(frame.gram_for_cycles())
@@ -363,15 +426,15 @@ LETTER_GROUPS: dict[str, tuple[str, ...]] = {
     "The quark and family masses": ("colour_table", "koide_table", "family_ladder", "quark_angle",
                                     "families_from_the_side", "family_wheel", "rolling_triangle", "pdg_views",
                                     "neutrino_table", "hand_pairing", "quark_colour", "composites", "mass_law_guesses",
-                                    "particles"),
+                                    "particles", "paper"),
     "The mixing": ("angular_momentum", "pmns_guesses", "mixing", "mixing_broken", "pmns_tick"),
-    "The couplings": ("two_ticks", "layers_sheet", "seesaw", "hydrogen"),
+    "The couplings": ("two_ticks", "layers_sheet", "seesaw", "hydrogen", "modem"),
     "The magnetic anomalies": ("anomalous_moment",),
     "Gravity beyond the vacuum, and the greybody factors": ("jacobson", "evaporation"),
     "The Hubble constant": ("cosmos",),
     "Dark matter": ("higher",),
     "The nuclei": ("force", "deformation", "chart", "established_nuclei", "rotor"),
-    "The atoms": ("valence", "field", "binding"),
+    "The atoms": ("valence", "field", "binding", "atom", "manybody", "feynman_kac"),
     "The data sets": ("scoreboard",),
 }
 NOT_PHYSICS = ("one_text",)

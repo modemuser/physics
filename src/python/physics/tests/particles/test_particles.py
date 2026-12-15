@@ -295,3 +295,38 @@ def main() -> int:
 if __name__ == "__main__":
     import sys
     sys.exit(main())
+
+
+def test_CRY_NEW_73_a_free_line_climbs_the_stack_at_its_hypercharge_rate() -> None:
+    """Target: the hypercharge Y of the Standard Model. Run 2286 (CRY-NEW-73): a line with no corners, followed on E9's
+    stack for a day (feynman.histories_stack), ends one level per -6Y lower: e_L (Y = -1/2) drops 3 levels a day, and
+    every root ends where its hypercharge puts it, with its whole amplitude on one level."""
+    import numpy as np
+    from physics import particles as P
+    from physics.e8 import ROOTS
+    from physics.machine.tick import DAY
+    from physics.particles import feynman as F
+    none = np.zeros((len(ROOTS), len(ROOTS)), dtype=np.int64)
+    span = 2 * DAY
+    for r in ROOTS:
+        amp = F.histories_stack(r, none, DAY, 0, span=span)[0]
+        levels = np.nonzero(np.abs(amp).sum(axis=1))[0]
+        assert len(levels) == 1, (r, levels)
+        assert int(levels[0]) - span == -P.particle(r).drift, (P.particle(r).name, int(levels[0]) - span)
+    e_l = [p for p in P.all_particles() if p.name == "L" and p.charge == -1][0]
+    assert e_l.drift == 3
+
+
+def test_every_left_electron_reaches_its_partners_conjugate_by_meetings() -> None:
+    """The chains of meetings (particles.chain): an electron's mass needs its left root e_L to become -e^c. Over the
+    50 pairs (5 left electrons, 10 e^c) of the one label set, e_L reaches -e^c in one meeting when the two differ by a
+    root (d^2 = 2: 30 pairs, one chain) and in two otherwise (d^2 = 4: 20 pairs, twelve chains). Each meeting weighs the
+    share of the day on which both carry a bit: the best chains weigh 2/5 (one meeting) and 1/9 (two), while e_L and
+    e^c themselves share a tenth of the day in every pair."""
+    from collections import Counter
+    from fractions import Fraction
+    from physics.particles import chain
+    rows = chain.survey(3)
+    assert Counter((r["d2"], r["L"], r["n_chains"], r["best_weight"]) for r in rows) == Counter(
+        {(2, 1, 1, Fraction(2, 5)): 30, (4, 2, 12, Fraction(1, 9)): 20})
+    assert {r["left_share_with_right"] for r in rows} == {Fraction(1, 10)}

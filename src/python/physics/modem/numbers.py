@@ -125,14 +125,6 @@ def ball_hits(target: float, tolerance: float) -> list[tuple[int, int, int, floa
     return sorted(out, key=lambda h: (h[4], abs(math.log(h[3] / target))))
 
 
-def ball_chance(target: float, tolerance: float, size: int, trials: int = 20000, seed: int = 1) -> float:
-    """share of random targets (target e^t, |t| <= 1) with a ball hit of size <= size within tolerance"""
-    lv, sz, _ = ball_table()
-    keep = lv[sz <= size]
-    ts = math.log(target) + np.random.default_rng(seed).uniform(-1, 1, trials)
-    return float(np.mean(np.searchsorted(keep, ts + tolerance) > np.searchsorted(keep, ts - tolerance)))
-
-
 def proton_electron_ratio(places: int = 5) -> float:
     """m_p/m_e read on the ring of `places` places (5): (places + 1) pi^places = (places + 1)! V_{C(places, 2)}, the unit
     ball over the C(5, 2) = 10 slots where nucleons sit, times 6!. = 6 pi^5 = 1836.118. A count match (measured

@@ -21,10 +21,8 @@ spinor sign from the still-borrowed spin-statistics link to exchange symmetry.
 """
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
-import json
+from dataclasses import dataclass
 import math
-from pathlib import Path
 import time
 import warnings
 from typing import Any, Callable, cast
@@ -35,7 +33,6 @@ import scipy.fft as sfft  # type: ignore[import-untyped]
 from scipy.sparse.linalg import LinearOperator, eigsh, lobpcg  # type: ignore[import-untyped]
 
 from physics import alphabet
-from physics import config
 from physics.quantum import walk
 
 # Ensure borrowed laws used by the fine-structure solver are declared honestly.
@@ -999,79 +996,31 @@ def _next_smooth_235(n: int) -> int:
         val += 1
 
 
-def _choose_box(alpha: float, m: float, box_mult: float = 22.0) -> int:
+def _choose_box(alpha: float, m: float, box_mult: float) -> int:
+    """The even box side, at least 64 links, that is box_mult Bohr radii a_B = 1 / (alpha tan m) wide."""
     a_b = 1.0 / (alpha * math.tan(m))
     l_raw = max(64, int(round(box_mult * a_b)))
     return l_raw + (l_raw % 2)
 
 
-def run_fine_structure_sweep(verbose: bool = True) -> dict[str, Any]:
-    """Run the small-m fine-structure sweep across m and alpha, plus way-S and convergence controls."""
-    t_start = time.perf_counter()
-    eighth = alphabet.turn() / 8                         # the mass angle pi/4, an eighth of the turn
-    pts: list[FineStructurePoint] = []
-    masses = (eighth, 0.5, 0.3, 0.2, 0.1)
+def run_fine_structure_sweep(
+    alphas: tuple[float, ...],
+    masses: tuple[float, ...],
+    n_max: int,
+    box_mult: float,
+    way: str = "V",
+) -> list[FineStructurePoint]:
+    """The small-m sweep of run 2265 (CRY-NEW-32): the walk's 2p_3/2 - 2p_1/2 split against Dirac's at each coupling
+    alpha and mass angle m, each in a box `box_mult` Bohr radii a_B = 1 / (alpha tan m) wide (`_choose_box`).
 
-    for alpha in (0.3, 0.2):
-        for m in masses:
-            l_box = _choose_box(alpha, m, 22.0)
-            pt = solve_walk_fine_structure(alpha, m, l_box, n_max=22, way="V", all_sectors=False)
-            pts.append(pt)
-            if verbose:
-                print(
-                    f"[Part A] m={pt.m:.4f} a={pt.alpha:.2f} L={pt.L:4d} aB={pt.a_B:5.2f} "
-                    f"w/D={pt.ratio_walk_dirac:.4f} w/D*c2={pt.ratio_times_cos2:.4f} "
-                    f"(2s-2p12)/sp={pt.s_p_gap_frac:+.4f} ({pt.elapsed_s:.1f}s)",
-                    flush=True,
-                )
-
-    for m in (eighth, 0.5, 0.3, 0.2, 0.1):
-        l_box = _choose_box(0.1, m, 22.0)
-        pt = solve_walk_fine_structure(0.1, m, l_box, n_max=22, way="V", all_sectors=False)
-        pts.append(pt)
-        if verbose:
-            print(
-                f"[Part A] m={pt.m:.4f} a={pt.alpha:.2f} L={pt.L:4d} aB={pt.a_B:5.2f} "
-                f"w/D={pt.ratio_walk_dirac:.4f} w/D*c2={pt.ratio_times_cos2:.4f} "
-                f"(2s-2p12)/sp={pt.s_p_gap_frac:+.4f} ({pt.elapsed_s:.1f}s)",
-                flush=True,
-            )
-
-    way_s_pt = solve_walk_fine_structure(0.3, 0.3, _choose_box(0.3, 0.3, 22.0), n_max=22, way="S", all_sectors=False)
-    if verbose:
-        print(
-            f"[Part A way S] m={way_s_pt.m:.4f} a={way_s_pt.alpha:.2f} L={way_s_pt.L:4d} "
-            f"w/D={way_s_pt.ratio_walk_dirac:+.4f} (2s-2p12)/sp={way_s_pt.s_p_gap_frac:+.4f} "
-            f"j2=({way_s_pt.j2_2p12:.2f}, {way_s_pt.j2_2p32:.2f}) ({way_s_pt.elapsed_s:.1f}s)",
-            flush=True,
-        )
-
-    cry2072_v = solve_walk_fine_structure(1.0 / 3.0, eighth, 128, n_max=22, way="V", all_sectors=False)
-    conv_nm18_384 = solve_walk_fine_structure(0.3, 0.2, 384, n_max=18, way="V", all_sectors=False)
-    conv_nm22_512 = solve_walk_fine_structure(0.3, 0.2, 512, n_max=22, way="V", all_sectors=False)
-    sector_check = solve_walk_fine_structure(0.3, eighth, _choose_box(0.3, eighth, 22.0), n_max=18, way="V", all_sectors=True)
-    ctrl_b = solve_control_fine_structure(0.3, 0.2, 384, n_max=16, way="V")
-    if verbose:
-        print(
-            f"[Conv] CRY-2072(L=128): w/D={cry2072_v.ratio_walk_dirac:.4f} | "
-            f"nm18(L=384): w/D={conv_nm18_384.ratio_walk_dirac:.4f}, (2s-2p12)/sp={conv_nm18_384.s_p_gap_frac:+.4f} | "
-            f"L=512: w/D={conv_nm22_512.ratio_walk_dirac:.4f}, (2s-2p12)/sp={conv_nm22_512.s_p_gap_frac:+.4f} | "
-            f"all_sec_spread={sector_check.sector_spread_frac:.2e} | ctrl_B(L=384): c/D={ctrl_b['ratio_ctrl_dirac']:.4f}",
-            flush=True,
-        )
-
-    return {
-        "sweep": [asdict(p) for p in pts],
-        "way_s": asdict(way_s_pt),
-        "cry2072_check": asdict(cry2072_v),
-        "convergence": {
-            "n_max_18_L384": asdict(conv_nm18_384),
-            "n_max_22_L512": asdict(conv_nm22_512),
-            "all_sectors_m_pi4": asdict(sector_check),
-            "control_B": ctrl_b,
-        },
-        "total_elapsed_s": time.perf_counter() - t_start,
-    }
+    The run's own grid (alpha = 0.3, 0.2, 0.1; m = pi/4, 0.5, 0.3, 0.2, 0.1; box_mult = 22, n_max = 22) and its checks
+    (way S, the larger boxes, all eight sectors, the Dirac control) are in sims/run2265/lab_notes.md; the tests run a
+    small grid, the control (`solve_control_fine_structure`) and the eight sectors (`all_sectors=True`) directly."""
+    return [
+        solve_walk_fine_structure(alpha, m, _choose_box(alpha, m, box_mult), n_max=n_max, way=way, all_sectors=False)
+        for alpha in alphas
+        for m in masses
+    ]
 
 
 # ---------------------------------------------------------------------------
@@ -1218,180 +1167,3 @@ def quarter_turn_audit() -> dict[str, Any]:
 # ---------------------------------------------------------------------------
 # Experiment driver, formatting, and SVG plot
 # ---------------------------------------------------------------------------
-
-
-def run_2265_experiments(verbose: bool = True) -> dict[str, Any]:
-    """Run Part A (small-m fine-structure sweep) and Part B (quarter-turn R^4 audit)."""
-    part_b = quarter_turn_audit()
-    if verbose:
-        print(
-            f"[Part B] hop8 R^4={part_b['hop8_without_S8']['R4_sign']:+d} "
-            f"(err={part_b['hop8_without_S8']['comm_err']:.2e}), "
-            f"V_L D_8^4={part_b['V_L_with_S8']['R4_sign']:+d} "
-            f"(err={part_b['V_L_with_S8']['comm_err']:.2e}), "
-            f"W16 D_16^4={part_b['W16_walk']['R4_sign']:+d}",
-            flush=True,
-        )
-    part_a = run_fine_structure_sweep(verbose=verbose)
-    return {
-        "part_a": part_a,
-        "part_b": part_b,
-        "ledger_before_counts": config.counts_by_kind(),
-    }
-
-
-def format_report_2265(data: dict[str, Any]) -> str:
-    """Format Run 2265 Part A and Part B results as a clean plain-text report."""
-    lines: list[str] = ["=== RUN 2265: SMALL-M FINE STRUCTURE & FULL-TURN SIGN ===", ""]
-    lines.append("PART A: Fine structure on the 16-component walk (spherical-cutoff Green kernel K_sph)")
-    lines.append(
-        f"{'way':3s} {'m':>7s} {'alpha':>6s} {'L':>5s} {'a_B':>7s} {'nmax':>4s} "
-        f"{'w/Dirac':>9s} {'w/D*c2':>9s} {'BR/D':>8s} {'(2s-p12)/sp':>12s} {'BR_2s':>8s} {'t(s)':>6s}"
-    )
-    pa = data["part_a"]
-    for row in [*pa["sweep"], pa["way_s"], pa["cry2072_check"]]:
-        lines.append(
-            f"{row['way']:3s} {row['m']:7.4f} {row['alpha']:6.3f} {row['L']:5d} {row['a_B']:7.2f} "
-            f"{row['n_max']:4d} {row['ratio_walk_dirac']:+9.4f} {row['ratio_times_cos2']:+9.4f} "
-            f"{row['br_ratio_dirac']:8.4f} {row['s_p_gap_frac']:+12.4f} {row['br_s_p_gap_frac']:+8.4f} "
-            f"{row['elapsed_s']:6.1f}"
-        )
-
-    conv = pa["convergence"]
-    c18 = conv["n_max_18_L384"]
-    c512 = conv["n_max_22_L512"]
-    sc = conv["all_sectors_m_pi4"]
-    cb = conv["control_B"]
-    lines.append("")
-    lines.append("Convergence & control at m=0.2000, alpha=0.300 (plus all-sector check at m=pi/4):")
-    lines.append(
-        f"  walk nmax=18 L=384: w/D={c18['ratio_walk_dirac']:.4f}, w/D*c2={c18['ratio_times_cos2']:.4f}, "
-        f"(2s-2p12)/sp={c18['s_p_gap_frac']:+.4f}"
-    )
-    lines.append(
-        f"  walk nmax=22 L=512: w/D={c512['ratio_walk_dirac']:.4f}, w/D*c2={c512['ratio_times_cos2']:.4f}, "
-        f"(2s-2p12)/sp={c512['s_p_gap_frac']:+.4f}"
-    )
-    lines.append(
-        f"  all-sector m=pi/4 a=0.30 L={sc['L']}: w/D={sc['ratio_walk_dirac']:.4f}, "
-        f"sector_spread_frac={sc['sector_spread_frac']:.2e}"
-    )
-    lines.append(
-        f"  Dirac control_B L=384 nmax=16: ctrl/D={cb['ratio_ctrl_dirac']:.4f}, "
-        f"ctrl/D*c2={cb['ratio_times_cos2']:.4f}, (2s-2p12)/sp={cb['s_p_gap_frac']:+.4f}"
-    )
-    lines.append("")
-
-    pb = data["part_b"]
-    lines.append("PART B: Sign of a full turn R^4")
-    lines.append(
-        f"  Axis min singular values (walk C4x/C4y/C4z): "
-        f"hop8={pb['axis_min_singular_values']['hop8']}, "
-        f"V_L={pb['axis_min_singular_values']['V_L']}, "
-        f"W16={pb['axis_min_singular_values']['W16']}"
-    )
-    lines.append(
-        f"  hop8 (no S8, C4y):  comm_err={pb['hop8_without_S8']['comm_err']:.2e}, "
-        f"R^4={pb['hop8_without_S8']['R4_sign']:+d} (||R^4+I||={pb['hop8_without_S8']['R4_plus_I_err']:.2e}), "
-        f"phases/pi={pb['hop8_without_S8']['eigenphases_over_pi']}"
-    )
-    lines.append(
-        f"  V_L  (with S8, C4y): comm_err={pb['V_L_with_S8']['comm_err']:.2e}, "
-        f"R^4={pb['V_L_with_S8']['R4_sign']:+d} (||D^4-I||={pb['V_L_with_S8']['R4_minus_I_err']:.2e}), "
-        f"phases/pi={pb['V_L_with_S8']['eigenphases_over_pi']}"
-    )
-    lines.append(
-        f"  W16  (2-chir, C4y): comm_err_cplx={pb['W16_walk']['comm_err_cplx']:.2e}, "
-        f"comm_err_real={pb['W16_walk']['comm_err_real']:.2e}, "
-        f"D16^4={pb['W16_walk']['R4_sign']:+d} (||D^4-I||={pb['W16_walk']['R4_minus_I_err']:.2e})"
-    )
-    lines.append(
-        f"  ctrl (Dirac4, C4z):  comm_err={pb['dirac_control_C4z']['exact_comm_err']:.2e}, "
-        f"R^4={pb['dirac_control_C4z']['R4_sign']:+d} (||R^4+I||={pb['dirac_control_C4z']['R4_plus_I_err']:.2e}), "
-        f"phases/pi={pb['dirac_control_C4z']['eigenphases_over_pi']}"
-    )
-    lines.append(f"  Reading note: {pb['spin_statistics_reading']}")
-    return "\n".join(lines) + "\n"
-
-
-def write_summary_svg_2265(data: dict[str, Any], path: Path) -> None:
-    """Write a clean 2-panel SVG summarizing Part A fine structure convergence as m -> 0."""
-    rows = data["part_a"]["sweep"]
-    by_alpha: dict[float, list[dict[str, Any]]] = {}
-    for r in rows:
-        by_alpha.setdefault(round(float(r["alpha"]), 3), []).append(r)
-
-    w, h = 880, 380
-    colors = {0.3: "#1d4ed8", 0.2: "#047857", 0.1: "#b45309"}
-    parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">',
-        '<rect width="100%" height="100%" fill="#fafafa"/>',
-        '<text x="440" y="26" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#111">'
-        "Run 2265 Part A: Small-m Fine Structure Limit (walk/Dirac &amp; 2s-2p1/2)</text>",
-    ]
-
-    # Left panel: walk/Dirac vs m
-    lx0, ly0, pw, ph = 65, 55, 340, 260
-    parts.append(f'<rect x="{lx0}" y="{ly0}" width="{pw}" height="{ph}" fill="#fff" stroke="#ccc"/>')
-    for yv, label in ((1.0, "1.0"), (1.5, "1.5"), (2.0, "2.0"), (2.5, "2.5")):
-        yy = ly0 + ph - ((yv - 0.8) / 1.8) * ph
-        parts.append(f'<line x1="{lx0}" y1="{yy:.1f}" x2="{lx0+pw}" y2="{yy:.1f}" stroke="#eee"/>')
-        parts.append(f'<text x="{lx0-8}" y="{yy+4:.1f}" text-anchor="end" font-family="monospace" font-size="11" fill="#444">{label}</text>')
-
-    # Sec^2(m) reference curve
-    sec_pts: list[str] = []
-    for k in range(41):
-        mv = 0.08 + (0.80 - 0.08) * k / 40.0
-        xx = lx0 + ((mv - 0.05) / 0.80) * pw
-        yv = 1.0 / (math.cos(mv) ** 2)
-        yy = ly0 + ph - ((yv - 0.8) / 1.8) * ph
-        sec_pts.append(f"{xx:.1f},{yy:.1f}")
-    parts.append(f'<polyline fill="none" stroke="#888" stroke-width="1.5" stroke-dasharray="5,4" points="{" ".join(sec_pts)}"/>')
-
-    for a_val, a_rows in sorted(by_alpha.items()):
-        pts_str: list[str] = []
-        col = colors.get(a_val, "#333")
-        for r in sorted(a_rows, key=lambda x: float(x["m"])):
-            xx = lx0 + ((float(r["m"]) - 0.05) / 0.80) * pw
-            yy = ly0 + ph - ((float(r["ratio_walk_dirac"]) - 0.8) / 1.8) * ph
-            pts_str.append(f"{xx:.1f},{yy:.1f}")
-            parts.append(f'<circle cx="{xx:.1f}" cy="{yy:.1f}" r="3.5" fill="{col}"/>')
-        parts.append(f'<polyline fill="none" stroke="{col}" stroke-width="2" points="{" ".join(pts_str)}"/>')
-    parts.append(f'<text x="{lx0+pw/2:.1f}" y="{ly0+ph+28}" text-anchor="middle" font-family="monospace" font-size="12" fill="#222">mass angle m (dashed = sec^2 m)</text>')
-
-    # Right panel: (2s - 2p1/2) / split vs m
-    rx0 = 490
-    parts.append(f'<rect x="{rx0}" y="{ly0}" width="{pw}" height="{ph}" fill="#fff" stroke="#ccc"/>')
-    for yv in (-0.2, 0.0, 0.2, 0.4, 0.6):
-        yy = ly0 + ph - ((yv + 0.3) / 1.0) * ph
-        col_line = "#aaa" if abs(yv) < 1e-9 else "#eee"
-        parts.append(f'<line x1="{rx0}" y1="{yy:.1f}" x2="{rx0+pw}" y2="{yy:.1f}" stroke="{col_line}"/>')
-        parts.append(f'<text x="{rx0-8}" y="{yy+4:.1f}" text-anchor="end" font-family="monospace" font-size="11" fill="#444">{yv:+.1f}</text>')
-
-    for a_val, a_rows in sorted(by_alpha.items()):
-        pts_str_r: list[str] = []
-        col = colors.get(a_val, "#333")
-        for r in sorted(a_rows, key=lambda x: float(x["m"])):
-            xx = rx0 + ((float(r["m"]) - 0.05) / 0.80) * pw
-            yy = ly0 + ph - ((float(r["s_p_gap_frac"]) + 0.3) / 1.0) * ph
-            pts_str_r.append(f"{xx:.1f},{yy:.1f}")
-            parts.append(f'<circle cx="{xx:.1f}" cy="{yy:.1f}" r="3.5" fill="{col}"/>')
-        parts.append(f'<polyline fill="none" stroke="{col}" stroke-width="2" points="{" ".join(pts_str_r)}"/>')
-    parts.append(f'<text x="{rx0+pw/2:.1f}" y="{ly0+ph+28}" text-anchor="middle" font-family="monospace" font-size="12" fill="#222">(2s - 2p1/2) / p-split vs m</text>')
-
-    # Legend
-    parts.append('<text x="680" y="75" font-family="monospace" font-size="11" fill="#1d4ed8">blue: alpha=0.3</text>')
-    parts.append('<text x="680" y="92" font-family="monospace" font-size="11" fill="#047857">green: alpha=0.2</text>')
-    parts.append('<text x="680" y="109" font-family="monospace" font-size="11" fill="#b45309">amber: alpha=0.1</text>')
-    parts.append("</svg>\n")
-    path.write_text("\n".join(parts), encoding="utf-8")
-
-
-def save_run_2265_outputs(out_dir: Path, data: dict[str, Any]) -> str:
-    """Write out.txt, results.json, and summary.svg into `out_dir` and return formatted text."""
-    out_dir.mkdir(parents=True, exist_ok=True)
-    report = format_report_2265(data)
-    (out_dir / "out.txt").write_text(report, encoding="utf-8")
-    (out_dir / "results.json").write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
-    write_summary_svg_2265(data, out_dir / "summary.svg")
-    return report

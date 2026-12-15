@@ -39,6 +39,9 @@ def test_CRY_NEW_22_proton_singlet_tick_and_gluon_exchange() -> None:
     assert counts["ubar(u)+ubar(u)+dbar"]["round_m"] == [(-1, -1, -1, 0)]
     assert all(bool(row["all_on_lepton_axis"]) for row in counts.values())
 
+    for combo in ("ubar+ubar+Q", "ubar+ubar+dbar", "Q+Q+Q", "Q+Q+dbar"):   # the proton's charge +1, colourless, each way
+        q = hydrogen.Proton.canonical(combo)
+        assert q.total_charge() == Fraction(1) and q.is_colour_singlet() is True, combo
     p = hydrogen.Proton.canonical("ubar+ubar+Q")
     assert p.round_m() == (-2, -2, -2, 1)
     assert p.total_charge() == Fraction(1)

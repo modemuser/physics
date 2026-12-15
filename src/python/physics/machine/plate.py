@@ -19,13 +19,12 @@ Three resolutions, each exact for what it keeps:
 from __future__ import annotations
 
 from collections import Counter
-import colorsys
 from typing import Any, Sequence, overload
 
 import numpy as np
 from numpy.typing import NDArray
 
-from physics import alphabet, e8
+from physics import e8
 from physics.counts import ROOT_COUNT
 from physics.machine import tick
 from physics.counts import RANK
@@ -100,13 +99,6 @@ def _where_mask_i16(cond: NDArray[np.bool_], yes: NDArray[np.int16], no: NDArray
 
 
 def _clip_f64(arr: NDArray[np.float64], lo: float, hi: float) -> NDArray[np.float64]:
-    out = arr.copy()
-    out[out < lo] = lo
-    out[out > hi] = hi
-    return out
-
-
-def _clip_i64(arr: NDArray[np.int64], lo: int, hi: int) -> NDArray[np.int64]:
     out = arr.copy()
     out[out < lo] = lo
     out[out > hi] = hi
@@ -426,37 +418,6 @@ def picture(rho: NDArray[Any], gain: float = 1.0, top: float | None = None) -> N
     return out
 
 
-def lifted_picture(plate: Plate, size: int, az: float, el: float, colour: str = 'sigma', gain: float = 1.0) -> NDArray[np.uint8]:
-    """The chronons at their lifted places, seen from an angle: the plate's two directions and the dropped space axis
-    (lattice time as colour when colour = 'time').  An orthographic view; no modem in it."""
-    T, xyz = plate.lifted()
-    lay = LAYOUTS[plate.layout]
-    # the plate's own position (with the start's pixel) for the two kept directions, the lifted place for the third
-    p = plate.origin + plate.c @ lay.astype(np.int32)
-    drop = {'i': 1, 'ii': 0, 'iii': 2}[plate.layout]
-    pts = np.empty((len(p), 3), dtype=np.float64)
-    pts[:, 0] = p[:, 0] - plate.L / 2
-    pts[:, 1] = p[:, 1] - plate.L / 2
-    pts[:, 2] = xyz[:, drop]
-    ca, sa, ce, se = float(np.cos(az)), float(np.sin(az)), float(np.cos(el)), float(np.sin(el))
-    x1 = ca * pts[:, 0] + sa * pts[:, 1]
-    y1 = -sa * pts[:, 0] + ca * pts[:, 1]
-    u = x1
-    v = ce * y1 - se * pts[:, 2]
-    scale = size / (1.6 * plate.L)
-    iu = np.round(u * scale + size / 2).astype(np.int64)
-    iv = np.round(v * scale + size / 2).astype(np.int64)
-    ok = (iu >= 0) & (iu < size) & (iv >= 0) & (iv < size)
-    if colour == 'time':
-        span = max(int(np.abs(T).max()), 1) if len(T) else 1
-        k = _clip_i64(np.round(2 + 2 * T / span).astype(np.int64), 0, 4)
-    else:
-        k = (plate.sigma() + 2).astype(np.int64)
-    idx = k[ok] * size * size + iv[ok] * size + iu[ok]
-    rho = np.bincount(idx, minlength=5 * size * size).reshape(5, size, size)
-    return picture(rho, gain)
-
-
 TICK_POW: NDArray[np.int16] = np.zeros((tick.DAY, ROOT_COUNT), dtype=np.int16)
 TICK_POW[0] = np.arange(ROOT_COUNT, dtype=np.int16)
 for _t in range(1, tick.DAY):
@@ -478,23 +439,6 @@ REFL: NDArray[np.int16] = np.array(
 NEG: NDArray[np.int16] = np.array([e8.INDEX[tuple(int(-v) for v in r)] for r in R], dtype=np.int16)
 
 
-def _palette() -> NDArray[np.uint8]:
-    """A colour for each root; a root and its opposite share a hue (one chronon), the opposite is darker."""
-    line = np.minimum(np.arange(ROOT_COUNT, dtype=np.int16), NEG)
-    ids = {v: k for k, v in enumerate(sorted(set(int(x) for x in line.tolist())))}
-    pal = np.zeros((ROOT_COUNT, 3), dtype=np.uint8)
-    golden = alphabet.phi() - 1                 # the hue's golden step, 1/phi
-    for a in range(ROOT_COUNT):
-        k = ids[int(line[a])]
-        h = (k * golden) % 1.0
-        r_c, g_c, b_c = colorsys.hsv_to_rgb(h, 0.75, 1.0 if a == int(line[a]) else 0.55)
-        pal[a] = (int(255 * r_c), int(255 * g_c), int(255 * b_c))
-    return pal
-
-
-PALETTE: NDArray[np.uint8] = _palette()
-
-
 class Mirror:
     """One root a pixel.  Each tick the plate is cut into pairs along one direction (k = t mod 4: axis 0 even, axis 1
     even, axis 0 odd, axis 1 odd); in each pair the neighbour on the + side acts and stays, the other is reflected in it:
@@ -510,25 +454,12 @@ class Mirror:
         self.bits: bool = bits
         self.S: NDArray[np.int16] = np.zeros((L, L), dtype=np.int16)
         self.twin: NDArray[np.int16] | None = None
-        self.base: int = 0
-        self.marks: list[int] = []                    # the plate's own root and marked roots, as they were at tick 0
 
     def uniform(self, a: int = 0) -> None:
         self.S[:] = a
-        self.base = int(a)
-
-    def put(self, pixel: Sequence[int] | NDArray[Any], root: int, mark: bool = True) -> None:
-        self.S[int(pixel[1]), int(pixel[0])] = root
-        if mark and root not in self.marks:
-            self.marks.append(int(root))
 
     def random(self, seed: int = 1) -> None:
         self.S[:] = np.random.default_rng(seed).integers(0, ROOT_COUNT, (self.L, self.L)).astype(np.int16)
-
-    def seed(self, pixel: Sequence[int] | NDArray[Any], kind: int = -1) -> None:
-        """Put at one pixel a root whose product with the pixel's own root is `kind` (+-1 spreads, 0 does not)."""
-        a = int(self.S[int(pixel[1]), int(pixel[0])])
-        self.S[int(pixel[1]), int(pixel[0])] = int(np.nonzero(PROD[a] == kind)[0][0])
 
     def make_twin(self, pixel: Sequence[int] | NDArray[Any]) -> None:
         self.twin = self.S.copy()
@@ -573,26 +504,6 @@ class Mirror:
     def now(self, root: int) -> int:
         """Where the tick has carried a root of tick 0 by now (itself when the pixels do not tick)."""
         return int(TICK_POW[self.t % tick.DAY, root]) if self.bits else int(root)
-
-    def picture(self, mode: str = 'roots', base: int | None = None) -> NDArray[np.uint8]:
-        del base
-        if mode == 'change' and self.twin is not None:
-            rgb = (PALETTE[self.S] // 5).astype(np.uint8)
-            rgb[self.S != self.twin] = (255, 255, 255)
-        elif mode == 'seed':
-            rgb = PALETTE[self.S].copy()
-            b = self.now(self.base)
-            rgb[(self.S == b) | (self.S == NEG[b])] = (10, 12, 16)              # the plate's own chronon: dark
-            for m in self.marks:
-                k = self.now(m)
-                rgb[(self.S == k) | (self.S == NEG[k])] = (255, 255, 255)       # a marked chronon: white
-        else:
-            rgb = PALETTE[self.S]
-        out = np.empty((self.L, self.L, 4), dtype=np.uint8)
-        out[..., :3] = rgb
-        out[..., 3] = 255
-        return out
-
 
 THETA: int = int(e8.INDEX[tuple(e8.THETA)])
 BIT: NDArray[np.int32] = (R @ C @ R[THETA]).astype(np.int32)                 # <a, theta>: the bit a chronon has just hopped on
@@ -803,36 +714,6 @@ def space_distance(x: NDArray[Any], origin: NDArray[Any] | None = None) -> NDArr
     d = x if origin is None else x - origin
     xyz = d @ SPACE2.astype(object)
     return np.array([float(sum(int(v) ** 2 for v in row)) ** 0.5 / 2 for row in xyz], dtype=np.float64)
-
-
-def plot_picture(series: Sequence[tuple[tuple[int, int, int], Sequence[float] | NDArray[Any]]], size: int = 480, log: bool = False) -> tuple[NDArray[np.uint8], float]:
-    """Lines against tick.  series: (rgb, values); log: log10(1 + |value|).  Returns the picture and the top value."""
-    img = np.zeros((size, size, 4), dtype=np.uint8)
-    img[..., 3] = 255
-    ys: list[NDArray[np.float64]] = []
-    kept_rgb: list[tuple[int, int, int]] = []
-    for rgb, val in series:
-        if len(val) > 1:
-            arr = np.asarray(val, dtype=np.float64)
-            ys.append(np.log10(1.0 + np.abs(arr)) if log else arr)
-            kept_rgb.append(rgb)
-    if not ys:
-        return img, 0.0
-    n = max(len(y) for y in ys)
-    lo, hi = min(0.0, min(float(y.min()) for y in ys)), max(float(y.max()) for y in ys)
-    hi = hi if hi > lo else lo + 1.0
-    cols = np.arange(size, dtype=np.float64) * (n - 1) / (size - 1)
-    for rgb, y in zip(kept_rgb, ys):
-        v = np.interp(cols, np.arange(len(y), dtype=np.float64), y, right=np.nan)
-        v_clean = v.copy()
-        v_clean[np.isnan(v_clean)] = lo
-        r = _clip_i64(np.round((hi - v_clean) / (hi - lo) * (size - 1)).astype(np.int64), 0, size - 1)
-        for c in range(size):
-            if np.isnan(v[c]):
-                break
-            a, b = sorted((int(r[c - 1]) if c else int(r[c]), int(r[c])))
-            img[a:b + 1, c, :3] = rgb
-    return img, float(hi)
 
 
 def radar(u0: float, v: float, U: float, T: float) -> tuple[float, float]:

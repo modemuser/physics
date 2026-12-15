@@ -71,6 +71,15 @@ def test_scattering_lengths() -> None:
     assert F.scattering_length(0.64, 400) < 0 < F.scattering_length(0.66, 400)
 
 
+def test_the_deuteron_spreads_as_its_pull_weakens() -> None:
+    """run 2370 (few_body.rms_distance): the two nucleons' rms distance sqrt<|r_12|^2> in units of u, in a ball of
+    R2 = 98: 2.87 u at the deuteron's pull x = 0.88 (3.63 fm with u = 1.267 fm), larger toward the threshold (3.61 u
+    at x = 0.75), both well inside the ball."""
+    near, far = F.rms_distance(2, X_D_FROM_BINDING, 98), F.rms_distance(2, 0.75, 98)
+    assert abs(near - 2.868) < 0.002
+    assert near < far < np.sqrt(98) / 2
+
+
 def test_the_scale_without_the_deuterons_pin() -> None:
     """run 2371: kappa = m c^2/24 (u = 6 hbar/(m c), passed as per=24; the package now uses the day, m c^2/ℸ): at x_d = 0.875 with s = 1/4 the deuteron
     binds 2.196 MeV, the triton 8.334, helium-3 7.688 (measured 2.225, 8.482, 7.718)"""
@@ -97,7 +106,7 @@ def test_electrons_cannot_merge() -> None:
 def main() -> int:
     for t in (test_two_nucleons_bind_above_the_threshold, test_the_walk_is_the_free_spread,
               test_light_nuclei_with_the_day_and_w_layer, test_light_nuclei_with_su4_exact, test_light_nuclei_with_a_quarter_of_the_spin_split,
-              test_light_between_the_protons_of_helium_3, test_scattering_lengths,
+              test_light_between_the_protons_of_helium_3, test_scattering_lengths, test_the_deuteron_spreads_as_its_pull_weakens,
               test_the_scale_without_the_deuterons_pin,
               test_electrons_cannot_merge):
         t()

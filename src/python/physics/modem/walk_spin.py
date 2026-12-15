@@ -402,14 +402,6 @@ def root_walk_spin(a: Root, G) -> tuple[Fraction, ...]:
     return tuple(Fraction(-sign * _bilinear(a, g), BETH) for g in _whole(G))
 
 
-def spin_halves_by_name() -> dict[str, Counter]:
-    """{name: Counter of (sigma, sigma_L, sigma_R)} over the 240 roots."""
-    out: dict[str, Counter] = {}
-    for b in ROOTS:
-        out.setdefault(b.name, Counter())[(sigma_from_links(b),) + sigma_halves(b)] += 1
-    return out
-
-
 # ---- 4. E9's theta and the involutions of E8 ----------------------------------------------------------------------
 
 def theta_doublets() -> frozenset:

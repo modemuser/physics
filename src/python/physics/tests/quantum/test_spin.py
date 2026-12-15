@@ -63,10 +63,12 @@ def test_CRY_NEW_33_quarter_turn_sign_and_eigenvalues() -> None:
 
 
 def test_CRY_NEW_32_small_m_fine_structure_and_way_s() -> None:
-    """Fast smoke check: way V walk/Dirac drops toward 1 from m=pi/4 to m=0.2; way S flips sign."""
-    p_pi4 = spin.solve_walk_fine_structure(0.3, alphabet.turn() / 8, 74, n_max=10, way="V", all_sectors=False)     # m = pi/4, an eighth turn
-    p_020 = spin.solve_walk_fine_structure(0.3, 0.2, 362, n_max=10, way="V", all_sectors=False)
-    p_ways = spin.solve_walk_fine_structure(0.3, 0.3, 238, n_max=10, way="S", all_sectors=False)
+    """Target: Dirac's 2p_3/2 - 2p_1/2 split, reached by the walk as the mass angle closes (walk/Dirac follows sec^2 m
+    down to 1). The sweep of run 2265 on a small grid: way V walk/Dirac drops toward 1 from m = pi/4 to m = 0.2, each
+    box 22 Bohr radii wide; way S flips the sign."""
+    p_pi4, p_020 = spin.run_fine_structure_sweep((0.3,), (alphabet.turn() / 8, 0.2), n_max=10, box_mult=22.0)  # pi/4, an eighth turn
+    assert (p_pi4.L, p_020.L) == (74, 362)
+    (p_ways,) = spin.run_fine_structure_sweep((0.3,), (0.3,), n_max=10, box_mult=22.0, way="S")
 
     assert p_pi4.ratio_walk_dirac > 1.7
     assert 0.85 < p_020.ratio_walk_dirac < 1.20
@@ -76,6 +78,24 @@ def test_CRY_NEW_32_small_m_fine_structure_and_way_s() -> None:
 
     assert p_ways.ratio_walk_dirac < 0.0
     assert p_ways.j2_2p12 < 1.5 < p_ways.j2_2p32
+
+
+def test_diracs_2p_split_is_reached_by_the_dirac_control_in_the_walks_ball() -> None:
+    """Target: Dirac's 2p_3/2 - 2p_1/2 split. The 4-component Dirac control, in the same momentum ball and the same
+    spherical-cutoff kernel as the walk (run 2265's control B, CRY-NEW-32), reaches it to a few per cent, so the ball and
+    the kernel do not make the walk's sec^2 m."""
+    ctrl = spin.solve_control_fine_structure(0.3, 0.2, 362, n_max=10)
+    assert abs(ctrl["ratio_ctrl_dirac"] - 1.0) < 0.05, ctrl["ratio_ctrl_dirac"]
+    assert ctrl["e_1s"] < ctrl["e_2p12"] < ctrl["e_2p32"] < 0.0
+
+
+def test_every_mirror_sector_puts_the_2p_pair_in_diracs_order() -> None:
+    """Target: Dirac's order of the 2p pair, 2p_1/2 (J^2 = 3/4) below 2p_3/2 (J^2 = 15/4). Solved in all eight mirror
+    sectors (run 2265's sector check, CRY-NEW-32), the pair keeps Dirac's order and its J^2 in each."""
+    pt = spin.solve_walk_fine_structure(0.3, alphabet.turn() / 8, 74, n_max=10, way="V", all_sectors=True)
+    assert pt.e_2p12 < pt.e_2p32
+    assert pt.j2_2p12 < 1.5 < pt.j2_2p32
+    assert pt.e_1s < pt.e_2s
 
 
 def test_the_1s_alone_in_its_mirror_sector_is_the_full_solves_1s() -> None:

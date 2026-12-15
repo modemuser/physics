@@ -287,15 +287,3 @@ def candidate_wheels() -> list[tuple[str, str, Wheel]]:
             if w.r2 is not None and w.r2 != 0:
                 out.append((name, t.name, w))
     return out
-
-
-def hits_against_the_measured(rel: Fraction) -> list[tuple[str, str, str]]:
-    """(axis, kind, sector) whose two predicted ratios both lie within rel of the measured ones."""
-    meas = {s: measured_wheel(s).ratios for s in SECTORS}
-    out = []
-    for name, kind, w in candidate_wheels():
-        p = predicted_ratios(w)
-        for s, m in meas.items():
-            if all(abs(x / y - 1) < rel for x, y in zip(p, m)):
-                out.append((name, kind, s))
-    return out

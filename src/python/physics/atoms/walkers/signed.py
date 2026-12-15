@@ -21,9 +21,6 @@ from __future__ import annotations
 from collections.abc import Callable
 from functools import lru_cache
 import math
-from pathlib import Path
-import sys
-import time
 from typing import Any, cast
 
 import numpy as np
@@ -700,52 +697,23 @@ def helium_walkers_at_point(
     }
 
 
-def helium_exchange_splittings(verbose: bool = True) -> dict[str, Any]:
-    """Compute He I 1s2s and 1s2p splittings with signed walkers across alphas and boxes."""
+def helium_exchange_splittings(
+    points: tuple[tuple[int, float], ...],
+    n_walkers: int,
+    t_burn_ry: float,
+    t_meas_ry: float,
+    seed: int = 200,
+) -> dict[str, Any]:
+    """The alpha -> 0 sweep of run 2264 (CRY-NEW-30): He I's 1s2s and 1s2p singlet-triplet splits from two signed
+    walkers at each (box L, coupling alpha) of `points`, extrapolated to alpha -> 0 by weighted least squares and set
+    beside NIST He I. The run's own grid (L alpha about 24: (128, 0.20), (160, 0.15), (208, 0.12), (256, 0.10),
+    (320, 0.08), 1600 walkers) and its box check are in sims/run2264/lab_notes.md."""
     nist = nist_helium_splittings()
-
-    # 1. Small-box grid validation (L=12, alpha=0.25): compare CT-GFMC walkers vs exact grid
-    t0 = time.perf_counter()
-    exact12 = feynman_kac.helium_exact_grid(12, 0.25)
-    walk12_1s2 = run_ct_gfmc_walkers(12, 2, 0.25, "1s2", n_e=2, n_walkers=1200, t_burn_ry=2.0, t_meas_ry=4.0, seed=11)
-    walk12_3s = run_ct_gfmc_walkers(12, 2, 0.25, "1s2s_3S", n_e=2, n_walkers=1200, t_burn_ry=2.0, t_meas_ry=4.0, seed=12)
-    if verbose:
-        print(
-            f"[He L=12 a=0.25 check] ({time.perf_counter()-t0:.1f}s) "
-            f"1s2={walk12_1s2['E_raw']:.6f} vs {exact12['E_He_singlet']:.6f}",
-            file=sys.stderr,
-            flush=True,
-        )
-
-    def _run_he_logged(L_val: int, a_val: float, t_meas: float, seed: int) -> dict[str, Any]:
-        ts = time.perf_counter()
-        res = helium_walkers_at_point(
-            L_val, a_val, n_walkers=1600, t_burn_ry=2.0, t_meas_ry=t_meas, seed=seed
-        )
-        if verbose:
-            print(
-                f"[He L={L_val:3d} a={a_val:.2f}] ({time.perf_counter()-ts:.1f}s) "
-                f"d1s2s={res['d1s2s_Ry']:.5f}+/-{res['se_d1s2s_Ry']:.5f}, "
-                f"d1s2p={res['d1s2p_Ry']:.5f}+/-{res['se_d1s2p_Ry']:.5f}, ratio={res['ratio']:.2f}",
-                file=sys.stderr,
-                flush=True,
-            )
-        return res
-
-    # 2. Box-size check at alpha=0.15 across L = 96, 160, 224 (every box reported)
-    pt_160_015 = _run_he_logged(160, 0.15, 5.0, 100)
-    box_checks = [
-        _run_he_logged(96, 0.15, 5.0, 110),
-        pt_160_015,
-        _run_he_logged(224, 0.15, 5.0, 120),  # number: 120: a random seed of a helium run
+    sweep = [
+        helium_walkers_at_point(L_val, a_val, n_walkers=n_walkers, t_burn_ry=t_burn_ry, t_meas_ry=t_meas_ry,
+                                seed=seed + 10 * idx)
+        for idx, (L_val, a_val) in enumerate(points)
     ]
-
-    # 3. Continuum sweep at L * alpha ~ 24..25.6 (every alpha tried is included!)
-    pt_128_020 = _run_he_logged(128, 0.20, 5.0, 200)
-    pt_208_012 = _run_he_logged(208, 0.12, 5.0, 210)
-    pt_256_010 = _run_he_logged(256, 0.10, 5.0, 220)
-    pt_320_008 = _run_he_logged(320, 0.08, 4.5, 230)
-    sweep = [pt_128_020, pt_160_015, pt_208_012, pt_256_010, pt_320_008]
 
     alphas = [float(r["alpha"]) for r in sweep]
     d2s_vals = [float(r["d1s2s_Ry"]) for r in sweep]
@@ -774,17 +742,6 @@ def helium_exchange_splittings(verbose: bool = True) -> dict[str, Any]:
 
     return {
         "nist": nist,
-        "validation_L12": {
-            "exact_E_1s2_raw": float(exact12["E_He_singlet"]),
-            "walker_E_1s2_raw": float(walk12_1s2["E_raw"]),
-            "walker_E_1s2_se": float(walk12_1s2["se_raw"]),
-            "z_diff_1s2": (float(walk12_1s2["E_raw"]) - float(exact12["E_He_singlet"])) / float(walk12_1s2["se_raw"]),
-            "exact_E_3S_raw": float(exact12["E_He_triplet"]),
-            "walker_E_3S_raw": float(walk12_3s["E_raw"]),
-            "walker_E_3S_se": float(walk12_3s["se_raw"]),
-            "z_diff_3S": (float(walk12_3s["E_raw"]) - float(exact12["E_He_triplet"])) / float(walk12_3s["se_raw"]),
-        },
-        "box_checks_alpha_015": box_checks,
         "sweep": sweep,
         "extrapolations": {
             "d1s2s_Ry": ext_2s,
@@ -926,33 +883,23 @@ def lithium_walkers_at_point(
     }
 
 
-def lithium_three_walker(verbose: bool = True) -> dict[str, Any]:
-    """Run Lithium 3-walker sweep across alpha = 0.20..0.08 and swap-antisymmetry audit."""
+def lithium_three_walker(
+    points: tuple[tuple[int, float], ...],
+    n_walkers: int,
+    t_burn_ry: float,
+    t_meas_ry: float,
+    seed: int = 300,
+) -> dict[str, Any]:
+    """The alpha -> 0 sweep of run 2264 (CRY-NEW-31): three signed walkers for Li I (boson, 2S, 2P, 4S), two for Li II
+    and one for Li III at each (box L, coupling alpha) of `points`, the ionization energies and the 2P - 2S gap
+    extrapolated to alpha -> 0 beside NIST. The run's own grid ((96, 0.20), (128, 0.15), (192, 0.10), (256, 0.08),
+    900 walkers) is in sims/run2264/lab_notes.md; the swap-sign audit is `swap_sign_audit`."""
     nist = nist_lithium_reference()
-    audit = swap_sign_audit(L=12, alpha=0.25)
-
-    pts: tuple[tuple[int, float, float], ...] = (
-        (96, 0.20, 2.5),
-        (128, 0.15, 2.5),
-        (192, 0.10, 2.5),
-        (256, 0.08, 2.2),
-    )
-    sweep: list[dict[str, Any]] = []
-    for idx, (L_val, a_val, t_meas) in enumerate(pts):
-        ts = time.perf_counter()
-        res = lithium_walkers_at_point(
-            L_val, a_val, n_walkers=900, t_burn_ry=1.5, t_meas_ry=t_meas, seed=300 + 20 * idx
-        )
-        if verbose:
-            print(
-                f"[Li L={L_val:3d} a={a_val:.2f}] ({time.perf_counter()-ts:.1f}s) "
-                f"boson={res['E_boson_Ry']:.3f}, 2S={res['E_2S_Ry']:.3f}, "
-                f"2P={res['E_2P_Ry']:.3f}, 4S={res['E_4S_Ry']:.3f} Ry | "
-                f"IE1={res['IE_Li_I_eV']:.2f}+/-{res['se_IE_Li_I_eV']:.2f} eV",
-                file=sys.stderr,
-                flush=True,
-            )
-        sweep.append(res)
+    sweep = [
+        lithium_walkers_at_point(L_val, a_val, n_walkers=n_walkers, t_burn_ry=t_burn_ry, t_meas_ry=t_meas_ry,
+                                 seed=seed + 20 * idx)
+        for idx, (L_val, a_val) in enumerate(points)
+    ]
 
     alphas = [float(r["alpha"]) for r in sweep]
     ext_ie1 = _wls_extrapolate(alphas, [float(r["IE_Li_I_eV"]) for r in sweep], [float(r["se_IE_Li_I_eV"]) for r in sweep])
@@ -962,7 +909,6 @@ def lithium_three_walker(verbose: bool = True) -> dict[str, Any]:
 
     return {
         "nist": nist,
-        "swap_audit": audit,
         "sweep": sweep,
         "extrapolations": {
             "IE_Li_I_eV": ext_ie1,
@@ -975,231 +921,3 @@ def lithium_three_walker(verbose: bool = True) -> dict[str, Any]:
             "mc_z_gap_2P_2S": abs(float(ext_gap["even_a2"]) - float(nist["Li_I_2P_2S_eV"])) / float(ext_gap["even_a2_se"]),
         },
     }
-
-
-# ---------------------------------------------------------------------------
-# Claims table, report, and SVG output for Run 2264
-# ---------------------------------------------------------------------------
-
-
-def claims_table_2264() -> list[dict[str, str]]:
-    """Return the Run 2264 claims table (claim, kind, put-ins)."""
-    return [
-        {
-            "claim": "feynman_kac.py deterministic propagation unified onto thread.step; Feynman-Kac/Wick/Schroedinger merged into law_the_thread",
-            "status": "computed + refactor",
-            "put_ins": "law_the_thread (borrowed); numerics moved to kind='numerics' (cut_and_project_radius kept 'put in')",
-        },
-        {
-            "claim": "Atom Coulomb kernel shape is intrinsic (lattice Green's function = identity); strength alpha is put in",
-            "status": "found (identity clarified)",
-            "put_ins": "fk_alpha (put in)",
-        },
-        {
-            "claim": "Two signed BCC walkers give Helium 1s2s and 1s2p exchange splittings (singlet above triplet) converging toward NIST He I under alpha -> 0",
-            "status": "computed (CT-GFMC signed walkers -> alpha -> 0)",
-            "put_ins": "fk_alpha, Z=2, q_e q_p = -1, law_the_thread, law_pauli_antisymmetry (found, run 2323)",
-        },
-        {
-            "claim": "Three signed BCC walkers put Lithium's 3rd electron in 2s (1s^2 2s ^2S below ^2P and ^4S), avoiding bosonic 1s^3 collapse",
-            "status": "computed (CT-GFMC 3 walkers)",
-            "put_ins": "fk_alpha, Z=3, q_e q_p = -1, law_the_thread, law_pauli_antisymmetry (found, run 2323)",
-        },
-        {
-            "claim": "Multi-walker swap antisymmetry is imposed by hand (a reading / borrowed law), NOT derived from {a, -a}",
-            "status": "computed audit + reading",
-            "put_ins": "law_pauli_antisymmetry (found, run 2323); swap_sign_audit commutator proof",
-        },
-    ]
-
-
-def run_2264_experiments() -> dict[str, Any]:
-    """Run all Run 2264 walker computations (Helium exchange splittings + Lithium 3-walker)."""
-    he = helium_exchange_splittings()
-    li = lithium_three_walker()
-    return {
-        "helium": he,
-        "lithium": li,
-        "claims": claims_table_2264(),
-    }
-
-
-def format_report_2264(results: dict[str, Any]) -> str:
-    """Format Run 2264 report lines deterministically."""
-    he = results["helium"]
-    li = results["lithium"]
-    nist_he = he["nist"]
-    he_ext = he["extrapolations"]
-    he_val = he["validation_L12"]
-
-    lines: list[str] = []
-    lines.append("Run 2264: Signed BCC Walkers for Helium Exchange Splittings and Lithium")
-    lines.append("=" * 80)
-    lines.append("")
-    lines.append("1. Small-box grid validation (L=12, alpha=0.25; CT-GFMC walkers vs feynman_kac.helium_exact_grid):")
-    lines.append(
-        f"   He 1s2 exact={he_val['exact_E_1s2_raw']:.6f}, walkers={he_val['walker_E_1s2_raw']:.6f} "
-        f"+/- {he_val['walker_E_1s2_se']:.6f} ({he_val['z_diff_1s2']:+.2f} se)"
-    )
-    lines.append(
-        f"   He 3S  exact={he_val['exact_E_3S_raw']:.6f}, walkers={he_val['walker_E_3S_raw']:.6f} "
-        f"+/- {he_val['walker_E_3S_se']:.6f} ({he_val['z_diff_3S']:+.2f} se)"
-    )
-    lines.append("")
-    lines.append("2. Helium box-size check at alpha=0.15 (every box reported):")
-    for row in he["box_checks_alpha_015"]:
-        lines.append(
-            f"   L={row['L']:3d} (L*a={row['L_alpha']:4.1f}): "
-            f"d1s2s={row['d1s2s_Ry']:.5f}+/-{row['se_d1s2s_Ry']:.5f} Ry, "
-            f"d1s2p={row['d1s2p_Ry']:.5f}+/-{row['se_d1s2p_Ry']:.5f} Ry, "
-            f"ratio={row['ratio']:.2f}+/-{row['se_ratio']:.2f}"
-        )
-    lines.append("")
-    lines.append("3. Helium signed-walker sweep (every alpha tried, L*alpha ~ 24..25.6):")
-    lines.append("   Note: continuum limit is textbook QM; test is whether the lattice walk with carried sign reaches it.")
-    for row in he["sweep"]:
-        lines.append(
-            f"   L={row['L']:3d}, alpha={row['alpha']:.2f}: "
-            f"d1s2s={row['d1s2s_Ry']:.5f}+/-{row['se_d1s2s_Ry']:.5f} Ry, "
-            f"d1s2p={row['d1s2p_Ry']:.5f}+/-{row['se_d1s2p_Ry']:.5f} Ry, "
-            f"ratio={row['ratio']:.2f}+/-{row['se_ratio']:.2f}"
-        )
-    lines.append(
-        f"   NIST He I (H_I Ry={nist_he['R_H_cm']:.8f} cm^-1): "
-        f"d1s2s={nist_he['d1s2s_R_H']:.8f} +/- {nist_he['d1s2s_sigma_R_H']:.2e} Ry ({nist_he['d1s2s_cm']:.4f} cm^-1), "
-        f"d1s2p={nist_he['d1s2p_R_H']:.8f} +/- {nist_he['d1s2p_sigma_R_H']:.2e} Ry ({nist_he['d1s2p_cm']:.4f} cm^-1), "
-        f"ratio={nist_he['ratio']:.6f}"
-    )
-    e2s = he_ext["d1s2s_Ry"]
-    e2p = he_ext["d1s2p_Ry"]
-    lines.append(
-        f"   WLS Extrap (c0+c2*a^2): d1s2s={e2s['even_a2']:.5f}+/-{e2s['even_a2_se']:.5f} Ry "
-        f"(MC z={he_ext['mc_z_d1s2s_even']:.2f}, NIST {he_ext['nist_sigma_d1s2s']:.1e} sigma), "
-        f"d1s2p={e2p['even_a2']:.5f}+/-{e2p['even_a2_se']:.5f} Ry "
-        f"(MC z={he_ext['mc_z_d1s2p_even']:.2f}, NIST {he_ext['nist_sigma_d1s2p']:.1e} sigma), "
-        f"ratio={he_ext['ratio_even_a2']:.2f}+/-{he_ext['ratio_even_a2_se']:.2f}"
-    )
-    lines.append(
-        f"   WLS Extrap (c0+c2*a^2+c4*a^4 / linear-a): "
-        f"d1s2s={e2s['even_a2_quad']:.5f} / {e2s['linear_alpha']:.5f} Ry, "
-        f"d1s2p={e2p['even_a2_quad']:.5f} / {e2p['linear_alpha']:.5f} Ry, "
-        f"ratio_quad={he_ext['ratio_even_a2_quad']:.2f}+/-{he_ext['ratio_even_a2_quad_se']:.2f}"
-    )
-    lines.append("")
-    lines.append("4. Swap-antisymmetry origin audit (L=12, alpha=0.25):")
-    aud = li["swap_audit"]
-    lines.append(
-        f"   ||[P_1, G_12]|| / ||G_12|| = {aud['comm_single_inversion_G12_rel']:.6f} (NONZERO), "
-        f"||[P_1 P_2, G_12]|| = {aud['comm_both_inversion_G12']:.2e}, "
-        f"||[S_12, V_2e]|| = {aud['comm_swap_V2e']:.2e}"
-    )
-    lines.append(
-        f"   (P_1 P_2) on 1s^2 = {aud['both_inversion_on_1s2']:+.6f}, "
-        f"|(1 - S_12)(1s^2)| = {aud['antisymmetrized_1s2_norm']:.2e} -> {aud['verdict']}"
-    )
-    lines.append("")
-    lines.append("5. Lithium three signed walkers sweep (Z=3, every alpha tried):")
-    for row in li["sweep"]:
-        rb = [round(x, 2) for x in row["radii_boson_bohr"]]
-        r2s = [round(x, 2) for x in row["radii_2S_bohr"]]
-        lines.append(
-            f"   L={row['L']:3d}, alpha={row['alpha']:.2f}: boson={row['E_boson_Ry']:.3f}+/-{row['se_boson_Ry']:.3f}, "
-            f"2S={row['E_2S_Ry']:.3f}+/-{row['se_2S_Ry']:.3f}, 2P={row['E_2P_Ry']:.3f}+/-{row['se_2P_Ry']:.3f}, "
-            f"4S={row['E_4S_Ry']:.3f}+/-{row['se_4S_Ry']:.3f} Ry | "
-            f"IE1={row['IE_Li_I_eV']:.2f}+/-{row['se_IE_Li_I_eV']:.2f}, "
-            f"IE2={row['IE_Li_II_eV']:.2f}+/-{row['se_IE_Li_II_eV']:.2f}, "
-            f"IE3={row['IE_Li_III_eV']:.2f}+/-{row['se_IE_Li_III_eV']:.2f} eV, "
-            f"2P-2S={row['gap_2P_2S_eV']:.2f} eV | <r_a> boson={rb} vs 2S={r2s}"
-        )
-    nist_li = li["nist"]
-    li_ext = li["extrapolations"]
-    lines.append(
-        f"   NIST Li: IE1={nist_li['IE_Li_I_eV']:.9f} eV, IE2={nist_li['IE_Li_II_eV']:.7f} eV, "
-        f"IE3={nist_li['IE_Li_III_eV']:.7f} eV, 2P-2S={nist_li['Li_I_2P_2S_eV']:.6f} eV"
-    )
-    lines.append(
-        f"   WLS Extrap (c0+c2*a^2): IE1={li_ext['IE_Li_I_eV']['even_a2']:.2f}+/-{li_ext['IE_Li_I_eV']['even_a2_se']:.2f} eV "
-        f"(MC z={li_ext['mc_z_IE_Li_I']:.2f}), "
-        f"IE2={li_ext['IE_Li_II_eV']['even_a2']:.2f}+/-{li_ext['IE_Li_II_eV']['even_a2_se']:.2f} eV, "
-        f"IE3={li_ext['IE_Li_III_eV']['even_a2']:.2f}+/-{li_ext['IE_Li_III_eV']['even_a2_se']:.2f} eV, "
-        f"2P-2S={li_ext['gap_2P_2S_eV']['even_a2']:.2f}+/-{li_ext['gap_2P_2S_eV']['even_a2_se']:.2f} eV"
-    )
-    lines.append("")
-    lines.append("6. Claims table:")
-    for item in results["claims"]:
-        lines.append(f"   - [{item['status']}] {item['claim']} | put-ins: {item['put_ins']}")
-    return "\n".join(lines)
-
-
-def write_summary_svg_2264(results: dict[str, Any], path: Path) -> Path:
-    """Write a two-panel SVG summarizing Helium exchange splittings and Lithium walker energies."""
-    he_sweep = results["helium"]["sweep"]
-    nist_he = results["helium"]["nist"]
-    li_sweep = results["lithium"]["sweep"]
-    nist_li = results["lithium"]["nist"]
-
-    w, h = 840, 360
-    parts: list[str] = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">',
-        '<rect width="100%" height="100%" fill="#ffffff"/>',
-        '<style>text{font-family:monospace;font-size:11px;fill:#222} .title{font-size:13px;font-weight:bold}</style>',
-        '<text x="20" y="24" class="title">Run 2264: Signed BCC Walkers for Helium Splittings and Lithium</text>',
-    ]
-
-    x0, y0, pw, ph = 55, 50, 340, 250
-    parts.append(f'<rect x="{x0}" y="{y0}" width="{pw}" height="{ph}" fill="#fafafa" stroke="#ccc"/>')
-    parts.append(f'<text x="{x0+10}" y="{y0+18}" class="title">Helium 1s2s / 1s2p splittings (R_H)</text>')
-    max_a2 = 0.042
-    max_y = 0.16
-
-    def mx_l(a2: float) -> float:
-        return x0 + (a2 / max_a2) * pw
-
-    def my_l(val: float) -> float:
-        val_c = max(0.0, min(max_y, val))
-        return y0 + ph - (val_c / max_y) * ph
-
-    for key, col in (("d1s2s_Ry", "#1f77b4"), ("d1s2p_Ry", "#d62728")):
-        pts_str = " ".join(f"{mx_l(float(r['alpha'])**2):.1f},{my_l(float(r[key])):.1f}" for r in he_sweep)
-        parts.append(f'<polyline fill="none" stroke="{col}" stroke-width="2" points="{pts_str}"/>')
-        for r in he_sweep:
-            cx, cy = mx_l(float(r["alpha"]) ** 2), my_l(float(r[key]))
-            parts.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="3.5" fill="{col}"/>')
-    ny_2s = my_l(float(nist_he["d1s2s_R_H"]))
-    ny_2p = my_l(float(nist_he["d1s2p_R_H"]))
-    parts.append(f'<circle cx="{x0:.1f}" cy="{ny_2s:.1f}" r="4.5" fill="none" stroke="#1f77b4" stroke-width="2"/>')
-    parts.append(f'<circle cx="{x0:.1f}" cy="{ny_2p:.1f}" r="4.5" fill="none" stroke="#d62728" stroke-width="2"/>')
-    parts.append(f'<text x="{x0+10}" y="{ny_2s-6:.1f}" fill="#1f77b4">NIST 1s2s={nist_he["d1s2s_R_H"]:.4f}</text>')
-    parts.append(f'<text x="{x0+10}" y="{ny_2p-6:.1f}" fill="#d62728">NIST 1s2p={nist_he["d1s2p_R_H"]:.4f}</text>')
-    parts.append(f'<text x="{x0+110}" y="{y0+ph+22}">alpha^2 (0 -&gt; 0.04)</text>')
-
-    rx0 = 455
-    parts.append(f'<rect x="{rx0}" y="{y0}" width="{pw}" height="{ph}" fill="#fafafa" stroke="#ccc"/>')
-    parts.append(f'<text x="{rx0+10}" y="{y0+18}" class="title">Lithium IE(Li I) &amp; 2P-2S (eV)</text>')
-    max_ev = 9.0
-
-    def mx_r(a2: float) -> float:
-        return rx0 + (a2 / max_a2) * pw
-
-    def my_r(val: float) -> float:
-        val_c = max(0.0, min(max_ev, val))
-        return y0 + ph - (val_c / max_ev) * ph
-
-    for key, col in (("IE_Li_I_eV", "#2ca02c"), ("gap_2P_2S_eV", "#9467bd")):
-        pts_str = " ".join(f"{mx_r(float(r['alpha'])**2):.1f},{my_r(float(r[key])):.1f}" for r in li_sweep)
-        parts.append(f'<polyline fill="none" stroke="{col}" stroke-width="2" points="{pts_str}"/>')
-        for r in li_sweep:
-            cx, cy = mx_r(float(r["alpha"]) ** 2), my_r(float(r[key]))
-            parts.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="3.5" fill="{col}"/>')
-    ny_ie1 = my_r(float(nist_li["IE_Li_I_eV"]))
-    ny_gap = my_r(float(nist_li["Li_I_2P_2S_eV"]))
-    parts.append(f'<circle cx="{rx0:.1f}" cy="{ny_ie1:.1f}" r="4.5" fill="none" stroke="#2ca02c" stroke-width="2"/>')
-    parts.append(f'<circle cx="{rx0:.1f}" cy="{ny_gap:.1f}" r="4.5" fill="none" stroke="#9467bd" stroke-width="2"/>')
-    parts.append(f'<text x="{rx0+10}" y="{ny_ie1-6:.1f}" fill="#2ca02c">NIST IE1={nist_li["IE_Li_I_eV"]:.3f} eV</text>')
-    parts.append(f'<text x="{rx0+10}" y="{ny_gap-6:.1f}" fill="#9467bd">NIST 2P-2S={nist_li["Li_I_2P_2S_eV"]:.3f} eV</text>')
-    parts.append(f'<text x="{rx0+110}" y="{y0+ph+22}">alpha^2 (0 -&gt; 0.04)</text>')
-
-    parts.append("</svg>")
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("\n".join(parts) + "\n", encoding="utf-8")
-    return path

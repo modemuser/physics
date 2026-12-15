@@ -115,3 +115,5 @@ Note: Using the machine's spherical-cutoff lattice Green's kernel `K_sph(q) = -p
 - Before Run 2265: `given: 2, put in: 16, interpretation: 12, numerics: 5, borrowed: 9, found: 1, total: 45`.
 - After Run 2265: `given: 2, put in: 16, interpretation: 12, numerics: 5, borrowed: 9, found: 1, total: 45` (`law_coulomb_1_over_r`, `law_electric_charges`, and `law_the_thread` add `spin.run_fine_structure_sweep` to `used_by`; `law_pauli_antisymmetry` remains `borrowed`).
 
+
+- Driver removed from the package on 15 Dec, last in commit 1facc051: quantum.spin's run_2265_experiments, format_report_2265, write_summary_svg_2265 and save_run_2265_outputs; run_fine_structure_sweep now takes its grid (this run's: alpha 0.3, 0.2, 0.1; m pi/4, 0.5, 0.3, 0.2, 0.1; box 22 a_B; n_max 22), its checks (way S, L 384 and 512, all sectors, control B) are tests of their own.

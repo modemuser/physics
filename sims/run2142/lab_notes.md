@@ -220,3 +220,5 @@ and the wake is self-similar, but I did not check it against the binomials). B4 
   (reversible), spreads into one quadrant only for a same-side actor, not at all for the links' own directions; a change
   never travels as a compact thing; on a uniform plate the rule is x <- -(x + h) mod 3. All put in.
 - Nothing here is a result for the map: arm A is a re-reading of records on the plate (computed), arm B an exploration.
+
+- Driver removed from the package on 15 Dec, last in commit 1facc051: machine.plate.plot_picture, Mirror.picture, Mirror.put, Mirror.seed and _palette.

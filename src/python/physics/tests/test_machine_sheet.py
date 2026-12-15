@@ -225,3 +225,18 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+def test_the_sheets_reader_reads_every_form_it_accepts() -> None:
+    """A fact about the sheet's own reader: each LaTeX form it accepts (a braced group, a braced and a bare power,
+    spaces, \\cos, i) reads to its exact value, and the conductor of a rational is 1, of a quadratic its
+    discriminant's (sqrt 5 in Q(zeta_5), i sqrt 3 in Q(zeta_3)), of a number with i a multiple of 4."""
+    import sympy as sp
+    assert sp.simplify(M.value(r"{1+2}^{2}") - 9) == 0
+    assert sp.simplify(M.value(r"2^\frac{1}{2}") - sp.sqrt(2)) == 0
+    assert sp.simplify(M.value(r"\cos{\pi} + 1")) == 0
+    assert sp.simplify(M.value(r"i i") + 1) == 0
+    assert M.conductor(sp.Rational(1, 3)) == 1
+    assert M.conductor(sp.sqrt(5)) == 5
+    assert M.conductor(sp.I * sp.sqrt(3)) == 3
+    assert M.conductor(sp.sqrt(2) + sp.sqrt(3) + sp.I) % 4 == 0

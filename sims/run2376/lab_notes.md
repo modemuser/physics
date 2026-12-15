@@ -26,3 +26,5 @@ Reading (top down): the quarks screen as pairs of colour-counted charges, but fr
 masses: all five from a third of a nucleon (a constituent quark), or the light three from half a pion. The binding we
 miss is confinement, and its scale is the nucleon's third: m_N/3, a fraction of the unit we already have.
 The scalar form is the far form only (valid for m^2 << s).
+
+- Driver removed from the package on 15 Dec, last in commit 1facc051: modem.screening.scalar_pair_screening.

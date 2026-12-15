@@ -42,6 +42,12 @@ def test_a_nucleus_is_one_object_for_every_view() -> None:
     assert he4.pull_per_pair() == spin_isospin.pull_per_pair(4, 2)
     assert Nucleus(1, 1).spin_isospin()["spin"] == 1.0                  # the deuteron's spin one
     assert Nucleus(26, 30).measured() is not None and Nucleus(1, 1).measured() is None   # the table starts at Z, N = 2
+    assert abs(Nucleus(1, 1).few_body(0.88) - 0.0574) < 1e-4            # the deuteron walking, in units of kappa (few_body)
+    try:
+        Nucleus(3, 3).few_body(0.88)
+        raise RuntimeError("few_body walked lithium-6")
+    except ValueError:
+        pass
 
 
 def test_an_atom_is_one_object_for_every_view() -> None:
@@ -59,9 +65,29 @@ def test_a_molecule_is_one_object_for_every_view() -> None:
     assert Molecule.hydrogen((2, 2, 0)).electrons == 2 and Molecule.hydrogen((2, 2, 0)).angle is None
 
 
+def test_a_molecules_views_are_its_modules() -> None:
+    """Target: Heitler and London's bond, the H2 singlet below the triplet and H2+'s gerade below its ungerade, through
+    the object's views (Molecule.h2, Molecule.hartree_fock), which are the modules' own results on a small net; and an
+    odd number of electrons has no closed shell."""
+    from physics.molecules import Molecule, hydrogen, water
+    m = Molecule.hydrogen((2, 2, 0))
+    h = m.h2(L=16)
+    direct = hydrogen.h2((2, 2, 0), 16, None)
+    assert h.keys() == direct.keys() and all(abs(h[k] - direct[k]) < 1e-9 for k in h), (h, direct)
+    assert h["singlet"] < h["triplet"] and h["h2plus_g"] < h["h2plus_u"]
+    hf = m.hartree_fock(L=16)
+    assert abs(hf["energy"] - water.hartree_fock(m.nuclei, n_orb=1, L=16)["energy"]) < 1e-9
+    try:
+        Molecule(((1, (0, 0, 0)),)).hartree_fock(L=16)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("one electron has no closed shell")
+
+
 if __name__ == "__main__":
     for t in (test_a_root_adds_as_a_vector_and_reads_itself, test_the_seesaws_are_roots_with_their_opposites,
               test_a_nucleus_is_one_object_for_every_view, test_an_atom_is_one_object_for_every_view,
-              test_a_molecule_is_one_object_for_every_view):
+              test_a_molecule_is_one_object_for_every_view, test_a_molecules_views_are_its_modules):
         t()
         print("ok", t.__name__)

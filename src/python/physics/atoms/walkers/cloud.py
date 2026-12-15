@@ -14,9 +14,7 @@ Electrons are ranked by distance within each walker (rank 0 nearest), which is h
 from __future__ import annotations
 
 from dataclasses import dataclass
-import json
 import math
-from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -128,15 +126,6 @@ def export_points(c: Cloud, n_show: int = 40000, seed: int = 1) -> dict[str, Any
     out["radial_pure"] = radial_profile(c, pure=True)
     out["radial_mixed"] = radial_profile(c, pure=False)
     return out
-
-
-def write_json(clouds: list[dict[str, Any]], path: Path) -> Path:
-    """Write the clouds as JSON, and beside it as `<name>.js` (window.CLOUDS = ...) so a page opened from disk can load
-    them with a plain script tag."""
-    text = json.dumps(clouds, separators=(",", ":"))
-    path.write_text(text, encoding="utf-8")
-    path.with_suffix(".js").write_text("window.CLOUDS = " + text + ";\n", encoding="utf-8")
-    return path
 
 
 def peaks(profile: dict[str, list[float]]) -> list[float]:

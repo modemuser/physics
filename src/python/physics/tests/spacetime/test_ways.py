@@ -22,7 +22,12 @@ def test_with_the_modems_tick_every_place_is_in_phase() -> None:
     for i in range(0, 240, 40):
         v = Wy.ways(6, e8.ROOTS[i], "restricted")
         for _, row in Wy.clock():
-            assert abs(Wy.screen(v, row).coherence() - 1) < 1e-12
+            sc = Wy.screen(v, row)
+            assert abs(sc.coherence() - 1) < 1e-12
+            # in phase, every place shows I = |S|^2 / n = n, and the ratio sum |S|^2 / sum n is the mean ways a place
+            assert np.allclose(sc.visibility, sc.count)
+            m = sc.count >= 2
+            assert abs(sc.ratio() - (sc.count[m] ** 2).sum() / sc.count[m].sum()) < 1e-9
 
 
 def test_with_the_full_tick_ways_to_one_place_partly_decohere() -> None:

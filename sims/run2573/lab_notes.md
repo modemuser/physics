@@ -167,3 +167,5 @@ hands, T1, the free mass angle m).
 
 `PYTHONPATH=. python -m physics.tests.modem.test_walk_spin`: 12 ok (3 s). test_numbers, test_config: ok.
 test_sides: walk_spin clean; the suite fails on the composites read above.
+
+- Driver removed from the package on 15 Dec, last in commit 1facc051: modem.walk_spin.spin_halves_by_name.

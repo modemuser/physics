@@ -73,3 +73,5 @@ hbar stays grey in the holon: the package has no object for a root's phase in th
 - lambda_n are digits (roots of the exact polynomial); everything else exact.
 - "lives here" is filled only where a test places a thing or a layer: E1 (the chronon), E8 (one holon), E9 (the waves),
   E12 (screen and lens), E16 (eight links with a step). The views sit at no storey yet; E11, E13..E16 have no names.
+
+- Driver removed from the package on 15 Dec, last in commit 1facc051: e8.series.growth_rate, _poincare and triangle_number.

@@ -1,21 +1,15 @@
 """E_n's numbers continued through E9: the diagram T(2, 3, n-3), one formula for every storey.
 
-- the triangle number 12 (n - 3) / (9 - n): the rotation group of the solid (12, 24, 60), infinite at E9 (a flat
-  tiling), negative above (a hyperbolic tiling; E10 gives Hurwitz's 84);
 - the Coxeter element (the n reflections in diagram order): a rotation by 2 pi / h up to E8, a shear at E9, a boost
   of stretch lambda_n > 1 from E10;
-- the group's size: |W| up to E8 from the Poincare polynomial, and from E10 the growth rate gamma_n of the number
-  of elements of length L (radius of convergence of the Poincare series, Steinberg's formula over finite parabolics).
+- the group's size |W| up to E8, the product of the degrees over finite parabolics.
 Pure mathematics of the diagrams; no physics read in.
 """
 from __future__ import annotations
 
-import itertools
-from collections import Counter
 from fractions import Fraction
 
 import numpy as np
-from numpy.polynomial import polynomial as P  # type: ignore[import-untyped]
 from numpy.typing import NDArray
 
 from physics import alphabet
@@ -72,10 +66,6 @@ def _continuum_angle(z: complex) -> float:
     return float(abs(np.angle(z)) / alphabet.turn())
 
 
-def triangle_number(n: int) -> Fraction | None:
-    return None if n == 9 else Fraction(12 * (n - 3), 9 - n)
-
-
 def _degrees(nodes: tuple[int, ...], n: int) -> list[int] | None:
     """Degrees of the finite Coxeter group on a connected subset of the diagram, or None if infinite."""
     s = set(nodes)
@@ -122,13 +112,6 @@ def _components(T: tuple[int, ...], n: int) -> list[tuple[int, ...]]:
     return out
 
 
-def _poincare(degs: list[int]) -> FloatArray:
-    p: FloatArray = np.array([1.0], dtype=np.float64)
-    for d in degs:
-        p = np.asarray(P.polymul(p, np.ones(d, dtype=np.float64)), dtype=np.float64)
-    return p
-
-
 def parabolic_degrees(T: tuple[int, ...], n: int) -> list[int] | None:
     out: list[int] = []
     for comp in _components(T, n):
@@ -142,38 +125,6 @@ def parabolic_degrees(T: tuple[int, ...], n: int) -> list[int] | None:
 def group_order(n: int) -> int | None:
     d = parabolic_degrees(tuple(range(n)), n)
     return None if d is None else int(np.prod(d))
-
-
-def growth_rate(n: int) -> float:
-    """gamma_n: 1 / (smallest positive zero of 1/W(x)), with 1/W(1/t) = sum over finite parabolics (-1)^|T| / W_T(t)."""
-    terms: Counter[tuple[int, ...]] = Counter()
-    for k in range(n + 1):
-        for T in itertools.combinations(range(n), k):
-            d = parabolic_degrees(T, n)
-            if d is not None:
-                terms[tuple(sorted(d))] += (-1) ** k
-    polys: list[tuple[int, FloatArray]] = [(c, _poincare(list(d))) for d, c in terms.items() if c]
-
-    def inv_W(x: FloatArray) -> FloatArray:
-        t = 1.0 / x
-        acc = np.zeros_like(x, dtype=np.float64)
-        for c, p in polys:
-            acc = acc + float(c) / np.asarray(P.polyval(t, p), dtype=np.float64)
-        return acc
-
-    xs = np.linspace(0.5, 0.99999, 20001, dtype=np.float64)
-    v = inv_W(xs)
-    idx = [i for i, flag in enumerate(np.sign(v[:-1]) != np.sign(v[1:])) if bool(flag)]
-    if not idx:
-        return 1.0
-    lo, hi = float(xs[idx[0]]), float(xs[idx[0] + 1])
-    for _ in range(100):
-        mid = (lo + hi) / 2.0
-        if float(inv_W(np.array([lo], dtype=np.float64))[0]) * float(inv_W(np.array([mid], dtype=np.float64))[0]) <= 0.0:
-            hi = mid
-        else:
-            lo = mid
-    return 1.0 / ((lo + hi) / 2.0)
 
 
 # ---- the series as one table, E0..E16 (run 2521) -------------------------------------------------------------------

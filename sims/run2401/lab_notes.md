@@ -73,3 +73,5 @@ Diagnostic inspection of the `L = 64, 80` monomer (`93.0°`, `b1 = (3,3,1)`, `b2
 - **Root cause**: A bare-nucleus `Z = 8` on the BCC net requires `a_B / Z` of order a few lattice units (`a_B >= 24`, boxes `L >= 200+`) to resolve the `1s` radius without lattice-spike collapse, or else a frozen-core / pseudopotential representation of oxygen's `[He]` `1s^2` core so the valence `2s`/`2p` shells see the proper `Z_eff = +6` core and orthogonalization node.
 - **Kept out of the papers**: Per the brief, since the hydrogen bond did not form within the time box, this stays out of the papers and registry claims.
 
+
+- Driver removed from the package on 15 Dec, last in commit 1facc051: molecules.water.linear_shifts.

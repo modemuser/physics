@@ -12,6 +12,7 @@ from physics.modem import lens, modulation
 from physics import alphabet, codata, si, particles
 from physics.e8 import ROOTS
 from physics.machine.tick import day_sum, rings
+from physics.tests.targets import expected_failure
 
 SLOW: list[str] = []          # carrier days, observer and focus limits: 2 to 6 s, back in the default run (run 2445)
 
@@ -92,6 +93,32 @@ def test_focus_limits() -> None:
     assert np.allclose(lens.focused_day(days, 0.0, m), 30 * M)
     assert np.allclose(lens.focused_day(days, 40.0, m), days[1])
 
+
+
+def test_the_observers_masses_are_the_focused_days_singular_values() -> None:
+    """run 2300 (CRY-NEW-91): the masses an observer at depth y sees are the singular values of the focused day,
+    heaviest first; at the configured depth (observer_depth) by default, and deep in (y = 40) those of the day D_1."""
+    standing = [p.root for p in particles.all_particles() if p.name in ("L", "Lbar") and p.charge == 0]
+    M = feynman.standing_corners(standing)
+    perm = feynman.tick()
+    days = {d: modulation.carrier_day(M, perm, d) for d in modulation.DIVISORS_30}
+    seen = lens.observer_masses(days)
+    assert np.all(np.diff(seen) <= 1e-12) and seen[0] > 0
+    assert np.allclose(lens.observer_masses(days, 40.0), np.linalg.svd(days[1].astype(float), compute_uv=False))
+
+
+def test_the_light_state_is_read_off_the_days_zero_modes() -> None:
+    """run 2301 (CRY-NEW-92): light_state reads the day's right and left zero modes exactly (Fractions) and
+    c^2 = (w^T D_2 v)^2 / (|w|^2 |v|^2); on D_1 = [[1, 1], [1, 1]], D_2 = diag(2, 0) the zero modes are (1, -1) up to
+    scale and c^2 = 1. A day with no single zero mode is refused."""
+    v, w, c2 = lens.light_state(np.array([[1, 1], [1, 1]]), np.array([[2, 0], [0, 0]]))
+    assert v[0] == -v[1] != 0 and w[0] == -w[1] != 0
+    assert c2 == 1
+    try:
+        lens.light_state(np.eye(2, dtype=np.int64), np.eye(2, dtype=np.int64))
+        raise RuntimeError("a day with no zero mode passed")
+    except ValueError:
+        pass
 
 
 def test_observer_depth_is_a_given_setting() -> None:
@@ -207,6 +234,44 @@ def test_the_screening_of_the_charge_by_pairs() -> None:
     assert abs(S.coupling_seen(gev("S044"), a0, leptons, 0.0276) - 128.956) < 0.001
 
 
+def _where_the_machines_coupling_is_seen() -> tuple[float, float]:
+    """run 2374 (CRY-NEW-160): the energy at which the coupling seen is the machine's 1/128 (modem.projection at the
+    hinge u = -1/4), on-shell at one loop: the leptons and the top screened in full (the PDG table's masses), the
+    hadrons' 0.0276 at M_Z (data, passed in here) run on as free quarks u d s c b (sum N_c Q^2 = 11/3) with the PDG's
+    alpha_s(M_Z). Returns (the machine's 1/alpha, the energy in GeV, the 1/alpha seen there)."""
+    from physics.modem import projection as P, screening as S
+    from physics.particles import measured as M
+    gev = lambda i: si.convert(M.mass(i).value, "MeV", "GeV")
+    a0 = codata.value("fine-structure constant")[0]
+    mz, alpha_s = gev("S044"), float(M.review_row("alpha_s_mz")["value"])
+    pairs = [(gev("S003"), 1.0), (gev("S004"), 1.0), (gev("S035"), 1.0), (gev("Q007"), 4 / 3)]
+    had = lambda E: 0.0276 + S.free_quark_running(E, mz, 11 / 3, a0, alpha_s)
+    machine = float(1 / P.fine_structure(Fraction(-1, 4)))
+    E = S.energy_where(machine, a0, pairs, had, 50.0, 2000.0)
+    return machine, E, S.coupling_seen(E, a0, pairs, had(E))
+
+
+def test_the_coupling_seen_is_the_machines_at_one_energy() -> None:
+    """run 2374: the coupling seen falls from 1/137 as the energy grows and passes the machine's 1/128 once, between
+    50 GeV and 2 TeV; energy_where finds that energy (the coupling seen there is 1/128 to 1e-9)."""
+    machine, E, seen = _where_the_machines_coupling_is_seen()
+    assert machine == 128
+    assert 50.0 < E < 2000.0
+    assert abs(seen - machine) < 1e-9
+
+
+@expected_failure("run 2374 (CRY-NEW-160): on-shell the coupling seen is 1/128 at 180.2 GeV at one loop (178.7 with "
+                  "the leptons' higher loops), 3.5 and 2.6 per cent above v/sqrt2 = 174.1 GeV, and at 88 GeV in "
+                  "MS-bar: the scale is scheme-bound")
+def test_the_machines_coupling_is_seen_at_the_higgs_scale() -> None:
+    """Target: the Higgs field's scale v/sqrt2 = (2 sqrt2 G_F)^(-1/2) = 174.1 GeV (G_F from CODATA), where the
+    machine's coupling 1/128 is predicted to be the one seen, within one per cent."""
+    import math
+    _, E, _ = _where_the_machines_coupling_is_seen()
+    v_half = (2 * math.sqrt(2) * codata.value("Fermi coupling constant")[0]) ** -0.5
+    assert abs(E / v_half - 1) < 0.01, (E, v_half)
+
+
 def test_the_screenings_weights_and_the_leptons_places() -> None:
     """run 2375: every family of sixteen left-handed roots carries sum Q^2 = 16/3 (8/3 a Dirac family); Koide's form at
     delta = 2/9 puts the charged leptons at ln(m_mu/m_e) = 5.3316, ln(m_tau/m_mu) = 2.8225 (the PDG table's masses)"""
@@ -259,6 +324,7 @@ def test_the_proton_is_a_ball_over_the_ten_slots() -> None:
     from physics.particles import measured as M
     me, mmu, mpi = (M.mass(i).value for i in ("S003", "S004", "S008"))
     assert N.ball_hits(mmu / me, 2e-5) == [] and N.ball_hits(mpi / me, 2e-5) == []
+    assert N.ball_hits(r, 1e-9)[0][:3] == (720, 1, 10)          # 6 pi^5 = 6! V_10 is a hit of the ten-ball itself
 
 
 def test_the_strong_reads_a_third_of_a_day() -> None:

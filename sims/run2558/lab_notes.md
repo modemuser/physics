@@ -171,3 +171,5 @@ The fitted chart: 0.55 per cent, 95.7 per cent within 1 per cent.
 - B(He-4) and B(d) stay measured in the kappa row; their kappa ratios (0.904, 0.0711) were not set to fractions.
 - The B/A top of the row with B(He-4) = 0 is the least negative B/A and means nothing.
 - `test_chart_shake` is not yet in `tests/run_all.py` (not edited in this run); it runs in about 9 s.
+
+- Driver removed from the package on 15 Dec, last in commit 1facc051: nuclei.chart_shake._print_row and its __main__ printout.

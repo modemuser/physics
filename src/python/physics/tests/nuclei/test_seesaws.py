@@ -44,6 +44,18 @@ def test_the_day_product_in_slots() -> None:
     assert all(day_force.day_product(a, b) == day_force.day_product_in_slots(a, b) for a, b in itertools.combinations(nucleons, 2))
 
 
+def test_the_frames_day_product_averages_the_four_renderings() -> None:
+    """run 2369 (CRY-NEW-153): the force over a frame is the day product averaged over its four renderings C4^i
+    (one a link); the 0-th rendering is the pair itself. For a proton and the neutron on one slot the day product is 0
+    and the renderings give 0, 6, 0, 2: the frame's average is 2."""
+    k0 = S.all_slots()[0]
+    p, n = S.proton(k0), S.neutron(k0)
+    per = [day_force.rendering_day_product(p, n, i) for i in range(4)]
+    assert per[0] == day_force.day_product(p, n) == 0
+    assert per == [0, 6, 0, 2]
+    assert day_force.frame_day_product(p, n) == Fraction(sum(per), 4) == 2
+
+
 def test_channels_and_su4_in_the_mean() -> None:
     for b, (deuteron_channel, singlet) in {0: (54, 6), 1: (42, 18), 2: (30, 30)}.items():
         ch = day_force.channels(b)

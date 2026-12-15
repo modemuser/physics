@@ -287,6 +287,40 @@ def test_CRY_NEW_4_cut_and_project_and_inflation():
     assert _allclose(xy_sig, screen.PHI * xy_arr, atol=1e-11)
 
 
+def test_the_full_cut_holds_the_a4_cut_and_its_cosets_mirror():
+    """Cut and project of all of E8 (not only A4 = E8 cap V_5) on the 72-degree screen [CRY-NEW-4]: the points of glue
+    class 0 are the A4 cut, and inversion x -> -x sends class 1 onto class 4."""
+    full = screen.cut_and_project(window=1.0, radius=2.0)
+    a4 = screen.cut_and_project(window=1.0, radius=2.0, only_a4=True)
+    xy, cos = full["xy"], full["coset"]
+
+    def pts(a: NDArray[np.float64]) -> list[tuple[float, ...]]:
+        return sorted(tuple(x) for x in np.round(a, 9).tolist())
+    assert pts(xy[cos == 0]) == pts(a4["xy"])
+    assert (cos == 1).sum() > 0 and pts(xy[cos == 1]) == pts(-xy[cos == 4])
+    assert full["e8_coords"].shape == (len(xy), 8)
+    assert len(screen.cut_and_project(window=0.01, radius=2.0)["xy"]) == 1          # a tiny window keeps the origin
+
+
+def test_the_exact_maps_take_fractions_as_they_take_whole_numbers():
+    """Pi_5, round, the link form, the own time and the day's windows are linear (the form quadratic): on half a root
+    the exact Fraction paths give half (a quarter) of the integer paths. Edge cases: the period of Sigma mod 1 is 1, the
+    Smith form of no rows is empty, a float radius counts the coset ball as the exact one does [CRY-NEW-4, CRY-NEW-15]."""
+    for r in e8.ROOTS[:12]:
+        h = [Fraction(x, 2) for x in r]
+        assert screen.pi5(h) == tuple(Fraction(x, 2) for x in screen.pi5(r))
+        assert screen.round_map(h) == tuple(Fraction(x, 2) for x in screen.round_map(r))
+        m = screen.pi5(r)
+        hm = [Fraction(x, 2) for x in m]
+        assert screen.minkowski_norm(hm) == Fraction(screen.minkowski_norm(m), 4)
+        assert screen.own_time(hm) == Fraction(screen.own_time(m), 2)
+    r = e8.ROOTS[5]
+    half = screen.window_day([Fraction(x, 2) for x in r])
+    assert half == tuple(tuple(Fraction(b, 2) for b in row) for row in screen.window_day(r))
+    assert screen.pisano_period(1) == 1 and screen.smith_normal_form([]) == ()
+    assert screen.a4_coset_ball_count(1, 2.0) == screen.a4_coset_ball_count(1, 2) > 0
+
+
 def test_CRY_NEW_15_two_way_modem_bijection_and_glue():
     """split/lift is a bijection on E8 (240 roots and |x|^2 <= 8 ball) with m fixing the Z/5 glue class of s."""
     # All 240 roots

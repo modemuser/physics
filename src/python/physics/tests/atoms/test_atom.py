@@ -16,6 +16,7 @@ from physics.atoms import measured as atom
 from physics.atoms import on_the_net
 from physics.atoms import targets as atom_targets
 from physics import config
+from physics.tests.targets import expected_failure
 
 SLOW: list[str] = [
     'test_config_cascade_moves_net_atom_and_score',
@@ -144,6 +145,40 @@ def test_net_atom_ground_pins_the_put_ins() -> None:
     with config.override(mass_ratio_mp_me=1.01 * float(config.get("mass_ratio_mp_me"))):
         e_m = on_the_net.net_atom(L=32, a_B=4.0, k=3, potential="coulomb")[0][0]
     assert 1e-6 < abs(e_m - e_coul) < 1e-4
+
+
+@expected_failure("run 2260 (CRY-NEW-19): the net atom with the electric potential (box of 32 links) gives B_2/B_1 = 0.10, "
+                  "B_3/B_1 = -0.29 and B_1(He+)/B_1(H) = 8.7; in the box of 64, 0.177, 0.040 and 8.72: the lattice core")
+def test_target_bohrs_ratios_from_the_net_atom_with_the_electric_potential():
+    """Target: NIST's (and Bohr's) hydrogen ratios B_2/B_1 = 1/4, B_3/B_1 = 1/9 and helium's B_1(He+)/B_1(H) = 4, reached
+    by the net atom with the electric potential (targets.score) within a per cent."""
+    with config.override(net_box_L=32):
+        rows = {r[0]: r for r in atom_targets.score(potential="electric")}
+    for tid in ("A-01", "A-02", "A-05"):
+        _i, _nm, x, _s, p, _pull = rows[tid]
+        assert p is not None and abs(p / x - 1) < 0.01, (tid, p, x)
+
+
+def test_lithiums_cloud_has_two_shells_and_without_the_swap_sign_one() -> None:
+    """Target: lithium's ground state 1s^2 2s has two shells, the radial density D(r) = 4 pi r^2 rho peaked once inside
+    one Bohr radius and once outside two. Run 2270 (CRY-NEW-53): the atom's shape from the signed walkers, forward
+    walked for |psi|^2 (Atom.cloud, atoms.walkers.cloud), here on a small box and a short run: the third electron sits
+    several times further out than the second, D(r) has two peaks; the same three walkers without the swap sign
+    (bosons) have one shell."""
+    from physics.atoms.atom import Atom
+    from physics.atoms.walkers import cloud
+    kw = dict(n_walkers=300, t_burn_ry=0.5, t_meas_ry=1.5, n_blocks=8, substeps_per_block=8, forward_steps=8, seed=3)
+    li = Atom(3).cloud(48, 0.2, "2S", 3, **kw)
+    r = cloud.ranked_radii_bohr(li).mean(axis=0)
+    assert r[2] > 4 * r[1], r
+    pk = cloud.peaks(cloud.radial_profile(li))
+    assert len(pk) == 2 and pk[0] < 1.0 < 2.0 < pk[1], pk
+    assert cloud.effective_samples(li) > 0.1 * len(li.w_pure)
+    shown = cloud.export_points(li, n_show=600)
+    assert len(shown["pure"]) == len(shown["mixed"]) == 4 * 3 * (600 // 3)      # (x, y, z, rank) of three electrons
+    bos = Atom(3).cloud(48, 0.2, "boson", 3, **kw)
+    assert len(cloud.peaks(cloud.radial_profile(bos))) == 1
+    assert cloud.ranked_radii_bohr(bos).mean(axis=0)[2] < 1.0
 
 
 if __name__ == '__main__':

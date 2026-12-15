@@ -11,7 +11,7 @@ tick since run 2416).
     modem   -> machine    roots (machine.world.World.add); where they are is the modem's places (modem.places)
     modem   -> machine    a meeting: the chronons at one place after a tick (a MeetFrame, physics.bus; the only way back)
 
-Inside (`inside`, for us; an observer never calls it), the stages a window passes:
+Inside (for us; an observer never calls them: `name`, `demodulate`), the stages a window passes:
     demodulation   a chronon's bits -> its root: the rows theta^T G w^(s+1), one a tick, have rank 8 over any eight
                    ticks and tell all 240 roots apart over a day, so eight bits fix the root (between two meetings)
     dictionary     root -> its name (particles); a body's names are its labels
@@ -155,23 +155,6 @@ class Modem:
         if not ticks:
             return None
         return _solve(ticks, [c["bits"][s] for s in ticks])
-
-    def inside(self, t0: int, n: int) -> dict[str, Any]:
-        """Every stage of the window, for us: each chronon's bits, its demodulated root and name at the window's end;
-        each body's sum and that sum's steady part and carriers (modulation); and what `read` hands on."""
-        from physics.modem import modulation
-        end = t0 + n
-        hist = self.machine.bits(0, end)
-        chronons = {cid: {"tag": c["tag"], "bits": c["bits"][t0:], "root": self.demodulate(cid, end),
-                          "name": self.name(cid, end)} for cid, c in hist.items()}
-        sums: dict[str, list[int]] = {}
-        for cid, c in hist.items():
-            if (c["died"] is None or c["died"] >= end) and chronons[cid]["root"] is not None:
-                acc = sums.setdefault(c["tag"], [0] * RANK)
-                sums[c["tag"]] = [a + int(v) for a, v in zip(acc, chronons[cid]["root"])]
-        carriers = {tag: {d: modulation.piece(tuple(v), d) for d in (1, 2, 3, 5)} for tag, v in sums.items()}
-        return {"chronons": chronons, "sums": sums, "carriers": carriers, "read": self.read(t0, n),
-                "links": SCREEN_LINKS, "turn": SCREEN_TURN}
 
 
 def _row(s: int) -> np.ndarray:

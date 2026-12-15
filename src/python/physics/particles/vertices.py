@@ -143,18 +143,6 @@ def meets(boson: str) -> Counter[str]:
     return c
 
 
-def diagonal_rows() -> list[tuple[str, Fraction, Fraction]]:
-    """The diagonal corners per name: (name, photon charge Q, Z charge T3 - (3/8) Q)."""
-    seen: dict[str, tuple[set[Fraction], set[Fraction]]] = defaultdict(lambda: (set(), set()))
-    for r in ROOTS:
-        lab = particle(r)
-        name = f"{lab.name}(Q={lab.charge})"
-        seen[name][0].add(lab.charge)
-        seen[name][1].add(lab.T3 - Fraction(3, 8) * lab.charge)
-    return [(k, min(v[0]), min(v[1])) if len(v[0]) == 1 and len(v[1]) == 1 else (k, Fraction(999), Fraction(999))
-            for k, v in sorted(seen.items())]
-
-
 def yukawa_families() -> dict[str, Counter[str]]:
     """In each mass corner, do the two fermions (the root read as the Higgs left out) share a family?
 

@@ -149,3 +149,5 @@ From `.venv/bin/python -m physics.config --ledger`:
   - `given`: `2` | `put in`: `20` | `interpretation`: `12` | `borrowed`: `11` | `found`: `1` (`total`: `46`)
   - Promoted to `found`: `law_coulomb_1_over_r` (`found_by`: `test_fk.test_CRY_NEW_26_walk_green_function_matches_kernel`).
   - Remaining 11 `borrowed` laws: `law_electric_charges`, `law_schroedinger`, `law_maxent_boltzmann`, `law_feynman_kac`, `law_wick_rotation`, `law_pauli_antisymmetry`, `law_born_rule`, `law_landauer_heat`, `law_reduced_mass`, `law_geodesic_metric`, `law_nuclear_cluster_formula`.
+
+- Driver removed from the package on 15 Dec, last in commit 1facc051: atoms.walkers.feynman_kac's run_all_experiments, format_report, write_summary_svg and _json_clean; run_feynman_kac_1s now takes its dtau and box scans and helium_two_walker its couplings and boxes (this run's: dtau 1, 1/2, 1/4, 1/8, 1/20; boxes 16, 24, 32, 40; helium at fk_alpha and fk_alpha / 2, exact boxes 12 and 16, DMC box 32), the tests run small ones.

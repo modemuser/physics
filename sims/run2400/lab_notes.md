@@ -61,3 +61,5 @@ Reference in the same box (L = 64): `e_1s = -0.0469182` net units, `a = 2.4049` 
 - No pseudopotential: oxygen's 1s sits deep (`-2.54` net = `-27.1 Ha`), and the net softens the kernel at `a = 2.405` net units, so absolute energies (`-86.1 Ha` vs real `-76.0 Ha`) are not physical and only differences are read.
 - At `|b|^2 = 52` (`3.00 a`), the total energy (`-8.0839`) is lower than at `|b|^2 = 19` (`-8.0776`): because the BCC kernel softens at short distance and protons sit on discrete sites without core-valence separation, the O-H bond length itself prefers a larger site distance (`3.0 a` vs real `1.81 a`). For the dimer we fix O-H at `|b|^2 = 19` (`1.81 a`), using `93.0°` (the lowest-energy `|b|^2 = 19` geometry).
 - Closed-shell Hartree-Fock omits electron correlation, and BCC site discretization leaves an ~11° gap around the measured H-O-H angle (104.5°).
+
+- Driver removed from the package on 15 Dec, last in commit 1facc051: molecules.water.bent_pairs.

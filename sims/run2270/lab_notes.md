@@ -46,3 +46,5 @@ He 1s2p: the outer electron's |x|/r averages 0.71 (a pure p_x lobe gives 0.75, a
 - Swap sign put in (law_pauli_antisymmetry, borrowed), as in run 2264. All claims here are computed; "shell" is a
   reading of the radial density.
 - The page `cloud.html` spreads each dot by up to half a link for display ("smooth sites"); the data are on sites.
+
+- Driver removed from the package on 15 Dec, last in commit 1facc051: atoms.walkers.cloud.write_json.

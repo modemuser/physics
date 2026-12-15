@@ -70,6 +70,15 @@ def test_hydrogen_levels_and_lines_from_light_kernel() -> None:
     assert abs(float(ex["balmer_alpha_over_limit"]) - 5.0 / 9.0) < 0.002
 
 
+def test_bohrs_2p_3d_and_balmer_from_the_light_kernel_on_small_boxes() -> None:
+    """Target: Bohr's levels E_2p/E_1 = 1/4, E_3d/E_1 = 1/9 and the Balmer line (E_3 - E_2)/E_2 = 5/9, reached by the
+    walk with light's kernel and charges (run 2276), extrapolated in 1/a_B^2 from a_B = 2 and 3 (boxes 96, 128), within
+    one per cent. The fast form of the slow test above (a_B = 3, 4); the 1s and the Lyman line sit in the lattice core."""
+    ex = kernel.run_hydrogen_from_light(cases=((2.0, 96), (3.0, 128)))["extrapolated_1_over_aB2"]
+    for key, bohr in (("E_2p_over_E1", 1 / 4), ("E_3d_over_E1", 1 / 9), ("balmer_alpha_over_limit", 5 / 9)):
+        assert abs(float(ex[key]) / bohr - 1) < 0.01, (key, ex[key], bohr)
+
+
 def run() -> None:
     for name, fn in list(globals().items()):
         if name.startswith("test_") and callable(fn):

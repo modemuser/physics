@@ -174,3 +174,5 @@ centre (or a reason for the centre's reading to be sqrt2/3 along theta), and a p
   sqrt m = reading (Brannen's), no other tried.
 - Guards: test_sides (3), test_config (3), test_turn's guards (bare turn, pi, i/e/phi, the storey guard) and
   test_numbers' test_no_new_bare_numbers pass; family_wheel has no bare number. No Setting; no existing module edited.
+
+- Driver removed from the package on 15 Dec, last in commit 1facc051: modem.family_wheel.hits_against_the_measured.

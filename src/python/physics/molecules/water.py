@@ -14,7 +14,6 @@ a few sites and only differences of energy are read (angles, bond lengths).
 from __future__ import annotations
 
 import math
-from functools import lru_cache
 from typing import Any
 
 import numpy as np
@@ -232,51 +231,9 @@ def water(b1: tuple[int, int, int], b2: tuple[int, int, int], L: int | None = No
     return out
 
 
-@lru_cache(maxsize=1)
-def bent_pairs(r2: int = 52) -> list[tuple[float, tuple[int, int, int], tuple[int, int, int]]]:
-    """the available H-O-H angles at |b|^2 = r2 on the BCC net: (angle, b1, b2), one pair an angle, b1 = first site"""
-    m = int(math.isqrt(r2)) + 1
-    sites = [(x, y, z) for x in range(-m, m + 1) for y in range(-m, m + 1) for z in range(-m, m + 1)
-             if x % 2 == y % 2 == z % 2 and x * x + y * y + z * z == r2]
-    b1 = max(sites)
-    seen: dict[float, tuple] = {}
-    for b2 in sites:
-        if b2 == b1:
-            continue
-        a = round(math.degrees(math.acos(sum(p * q for p, q in zip(b1, b2)) / r2)), 1)
-        seen.setdefault(a, (a, b1, b2))
-    return sorted(seen.values())
-
-
 def _is_bcc(site: tuple[int, int, int]) -> bool:
     """True if site (x, y, z) lies on the BCC sublattice (all coordinates even or all odd)."""
     return site[0] % 2 == site[1] % 2 == site[2] % 2
-
-
-def linear_shifts(b1: tuple[int, int, int], r_min: float, r_max: float,
-                  min_angle: float = 165.0) -> list[tuple[float, float, tuple[int, int, int]]]:
-    """BCC sites for acceptor oxygen O_B near the O_A - H_A1 axis: (R_oo, oh_o_angle, shift), sorted by R_oo."""
-    m = int(math.ceil(r_max))
-    b1_len = math.sqrt(sum(x * x for x in b1))
-    out: list[tuple[float, float, tuple[int, int, int]]] = []
-    for x in range(-m, m + 1):
-        for y in range(-m, m + 1):
-            for z in range(-m, m + 1):
-                if not _is_bcc((x, y, z)):
-                    continue
-                r2 = x * x + y * y + z * z
-                if not (r_min * r_min <= r2 <= r_max * r_max):
-                    continue
-                vx, vy, vz = x - b1[0], y - b1[1], z - b1[2]
-                vr = math.sqrt(vx * vx + vy * vy + vz * vz)
-                if vr < 1e-9:
-                    continue
-                cos_ang = -(b1[0] * vx + b1[1] * vy + b1[2] * vz) / (b1_len * vr)
-                ang = math.degrees(math.acos(max(-1.0, min(1.0, cos_ang))))
-                if ang >= min_angle:
-                    out.append((math.sqrt(r2), ang, (x, y, z)))
-    out.sort()
-    return out
 
 
 def dimer(shift: tuple[int, int, int],

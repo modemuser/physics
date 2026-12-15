@@ -261,3 +261,18 @@ def test_CRY_NEW_18_two_sides_stream_temperature_exact():
     assert abs(sim["mean_spread_unbiased"] - 0.45 * 0.55) < 0.01
     assert abs(sim["empirical_window_var"] - (0.45 * 0.55) / 30.0) < 0.001
 
+
+
+def test_jaynes_maxent_at_and_above_the_uniform_mean() -> None:
+    """Target: Jaynes's maximum-entropy law at its edges. At the uniform mean the distribution is uniform and carries
+    log2 n bits (no temperature); with equal energies the same; above the uniform mean the weights 2^(-E/eps) need a
+    negative temperature eps < 0 (Purcell and Pound's population inversion), the upper level the more filled."""
+    levels = (0.0, 1.0, 2.0, 3.0)
+    flat = information.maxent_from_mean(levels, 1.5)
+    assert all(abs(p - 0.25) < 1e-12 for p in flat["probs"]) and abs(flat["H_bits"] - 2.0) < 1e-12
+    assert math.isinf(flat["eps_implied"])
+    same = information.maxent_from_mean((1.0, 1.0, 1.0), 1.0)
+    assert abs(same["H_bits"] - math.log2(3)) < 1e-12 and math.isinf(same["eps_implied"])
+    inverted = information.maxent_from_mean(levels, 2.5)
+    assert abs(inverted["mean_E"] - 2.5) < 1e-9 and inverted["eps_implied"] < 0.0
+    assert inverted["probs"][3] > inverted["probs"][0]

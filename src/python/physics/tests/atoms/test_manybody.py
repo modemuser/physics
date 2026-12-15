@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import functools
 import math
 
 from physics import config
 from physics.atoms.walkers import feynman_kac
 from physics.atoms.walkers import signed as manybody
+from physics.tests.targets import expected_failure
 
 
 
@@ -80,6 +82,68 @@ def test_CRY_NEW_31_lithium_three_walkers_2s_shell() -> None:
     assert float(r_bos["E_Ry"]) < float(r_2s["E_Ry"])
     assert float(r_2s["E_Ry"]) < float(r_2p["E_Ry"]) < float(r_4s["E_Ry"])
     assert float(r_2s["mean_sorted_radii"][2]) > 2.0 * float(r_bos["mean_sorted_radii"][2])
+
+
+# The alpha -> 0 sweeps of run 2264 on a small grid (the run's own grid is in sims/run2264/lab_notes.md): four helium
+# points and three lithium points in boxes of 24 links, few walkers, short times.
+_SMALL_HE = ((24, 0.25), (24, 0.2), (24, 0.15), (24, 0.125))
+_SMALL_LI = ((24, 0.25), (24, 0.2), (24, 0.15))
+
+
+@functools.lru_cache(maxsize=None)
+def _helium_sweep() -> dict:
+    return manybody.helium_exchange_splittings(_SMALL_HE, n_walkers=150, t_burn_ry=0.5, t_meas_ry=0.5)
+
+
+@functools.lru_cache(maxsize=None)
+def _lithium_sweep() -> dict:
+    return manybody.lithium_three_walker(_SMALL_LI, n_walkers=150, t_burn_ry=0.5, t_meas_ry=0.5)
+
+
+def test_the_helium_1s2s_singlet_lies_above_its_triplet_as_in_nist() -> None:
+    """Target: NIST He I's order, 1s2s 1S above 1s2s 3S (the exchange split is positive). The signed walkers' sweep
+    (run 2264, CRY-NEW-30) puts the singlet above the triplet at every point."""
+    he = _helium_sweep()
+    assert len(he["sweep"]) == len(_SMALL_HE)
+    for pt in he["sweep"]:
+        assert pt["d1s2s_Ry"] > 0.0, pt
+
+
+@expected_failure("run 2264 (CRY-NEW-30): on its full grid (L alpha about 24, alpha from 0.20 to 0.08) the walkers' "
+                  "alpha -> 0 extrapolation gives the 1s2s split 0.0689 +- 0.0026 Ry against NIST's 0.05855 Ry; the "
+                  "small grid here is further off")
+def test_the_helium_exchange_splits_reach_nist_he_i() -> None:
+    """Target: NIST He I's 1s2s and 1s2p singlet-triplet splits (6421.47 and 2047.99 cm^-1), reached by the signed
+    walkers extrapolated to alpha -> 0 within three of their standard errors."""
+    he = _helium_sweep()
+    nist = he["nist"]
+    for key, ref in (("d1s2s_Ry", "d1s2s_R_H"), ("d1s2p_Ry", "d1s2p_R_H")):
+        ext = he["extrapolations"][key]
+        assert abs(ext["even_a2"] - float(nist[ref])) < 3.0 * ext["even_a2_se"], (key, ext["even_a2"], nist[ref])
+
+
+def test_lithiums_third_electron_goes_to_2s_as_in_nist() -> None:
+    """Target: NIST Li I's ground configuration 1s^2 2s. With the swap sign the third walker leaves the 1s shell for
+    2s, 2S below 2P below 4S, at every point of the sweep (run 2264, CRY-NEW-31); without it the three collapse into
+    1s^3 below 2S."""
+    li = _lithium_sweep()
+    assert len(li["sweep"]) == len(_SMALL_LI)
+    for pt in li["sweep"]:
+        assert pt["third_electron_in_2s"], pt
+        assert pt["boson_collapsed_below_2S"], pt
+
+
+@expected_failure("run 2264 (CRY-NEW-31): on its full grid (alpha from 0.20 to 0.08) the walkers' alpha -> 0 "
+                  "extrapolation gives IE(Li I) = 6.05 +- 0.26 eV against NIST's 5.3917 eV, IE(Li II) 82.13 against "
+                  "75.64 eV; the small grid here is further off")
+def test_the_lithium_ionization_energies_reach_nist() -> None:
+    """Target: NIST's ionization energies of Li I, Li II and Li III (5.3917, 75.640, 122.454 eV), reached by the
+    signed walkers extrapolated to alpha -> 0 within three of their standard errors."""
+    li = _lithium_sweep()
+    nist = li["nist"]
+    for key in ("IE_Li_I_eV", "IE_Li_II_eV", "IE_Li_III_eV"):
+        ext = li["extrapolations"][key]
+        assert abs(ext["even_a2"] - float(nist[key])) < 3.0 * ext["even_a2_se"], (key, ext["even_a2"], nist[key])
 
 
 if __name__ == "__main__":

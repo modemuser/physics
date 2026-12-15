@@ -233,3 +233,25 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+def test_every_place_sits_in_one_block_at_every_level() -> None:
+    """The blocks (modem.places, run 2432): at every level k and every tick, under the tiling (offset 2^(k-1) on odd
+    half-periods, none at level 0) and under the overlap, the live places fall into blocks that hold each place once;
+    the nesting holds each place id once, and the bodies (tiling) do too."""
+    def ids(tree) -> list:
+        return [tree] if isinstance(tree, int) else [i for sub in tree for i in ids(sub)]
+    m = PL.Places(blocks="tiling", level=2)
+    m.add(QQQ, tag="p")
+    m.add([S.electron(SLOTS[1])], at=(1, 0, 0, 0), tag="e")
+    m.add([S.electron(SLOTS[7])], at=(5, 0, 0, 0), tag="e")
+    live = sorted(p.id for p in m.live)
+    for t in range(4):
+        assert m.offset(0) == 0 and m.offset(1) == (t & 1) and m.offset(2) == 2 * ((t >> 1) & 1)
+        for k in range(3):
+            for how in ("tiling", "overlap"):
+                assert sorted(p.id for g in m.blocks_at(k, how) for p in g) == live, (t, k, how)
+        assert sorted(ids(m.nesting())) == live
+        assert sorted(p.id for ps, _ in m.bodies() for p in ps) == live
+        m.step(1)
+        live = sorted(p.id for p in m.live)

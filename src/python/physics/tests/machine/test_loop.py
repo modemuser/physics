@@ -158,12 +158,46 @@ def test_meetings_on_the_holon_net_do_not_hold_the_mixed_triples() -> None:
     assert held == 0 and met > 0
 
 
+def test_the_lattices_own_window_is_a_regular_decagon_and_every_shown_holon_shows_two_of_each_pentagon() -> None:
+    """Run 2272 (CRY-NEW-56): the window A4's Voronoi cell casts on V(5,2) is a regular decagon of circumradius 1.0233
+    and area 3.0777 (no radius put in). Shown holons, uniform in it: every one shows at least two of the five
+    chronons' ends and two of their opposites', and (2, 2) is the commonest ring, about 0.237 of them."""
+    import math
+    from physics.machine import holons as H
+    W = H.window()
+    radii = [math.hypot(x, y) for x, y in W]
+    assert len(W) == 10 and max(radii) - min(radii) < 1e-9 and abs(radii[0] - 1.0233) < 1e-4
+    assert abs(H.area(W) - 3.0777) < 1e-4
+    rings = H.ring_shares(n=20_000)
+    assert min(a for a, _ in rings) == 2 and min(b for _, b in rings) == 2
+    assert max(rings, key=lambda k: rings[k]) == (2, 2) and abs(rings[(2, 2)] - 0.237) < 0.01
+
+
+def test_the_electrons_mass_loops_are_shown_on_a_share_of_order_one() -> None:
+    """Run 2272 (CRY-NEW-57): the electron's shortest mass loops (run 2271), x -> x + e_L -> ... -> x, 30 of one link
+    and 240 of two, are shown (every holon they pass shown) on 0.37 to 0.75 and 0.17 to 0.75 of the shown holons. Two
+    holons whose hidden parts lie further apart than the window is wide are never shown together."""
+    from physics.machine import holons as H
+    from physics.modem import screen
+    W = H.window()
+    shares: dict[int, list[float]] = {1: [], 2: []}
+    for lp in H.loops():
+        shares[lp["L"]].append(H.shown_share(lp["offsets"], W))
+    assert (len(shares[1]), len(shares[2])) == (30, 240)
+    assert 0.37 < min(shares[1]) and max(shares[1]) < 0.76
+    assert 0.17 < min(shares[2]) and max(shares[2]) < 0.76
+    far = tuple(4 * v for v in screen.five_chi()[0])
+    assert H.shown_share([far]) == 0.0
+
+
 def main() -> int:
     for t in (test_a_day_brings_every_root_back, test_the_readers_close_once_a_window,
               test_a_quark_shows_colour_by_the_hour_and_none_by_the_day, test_a_nucleon_is_colourless_at_every_tick,
               test_windows_are_whole_ticks, test_the_plate_runs_in_the_loop,
               test_meetings_on_one_pixel_do_not_hold_a_nucleon, test_on_the_holon_net_the_left_handed_proton_moves_as_one,
-              test_meetings_on_the_holon_net_do_not_hold_the_mixed_triples):
+              test_meetings_on_the_holon_net_do_not_hold_the_mixed_triples,
+              test_the_lattices_own_window_is_a_regular_decagon_and_every_shown_holon_shows_two_of_each_pentagon,
+              test_the_electrons_mass_loops_are_shown_on_a_share_of_order_one):
         t()
         print(f"ok {t.__name__}", flush=True)
     return 0

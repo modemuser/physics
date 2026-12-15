@@ -36,3 +36,5 @@ looks at the screen, the user prepares.
 made of the machine's chronons is not modelled. The package-wide rule (observer folders import only the modem and
 config) is not yet enforced: today `atoms`, `light`, `quantum`, `thermo`, `observer` and `pipeline` still import the
 machine directly. `demodulate` re-reads the whole history each call: slow for long runs.
+
+- Driver removed from the package on 15 Dec, last in commit 1facc051: modem.modem.Modem.inside.

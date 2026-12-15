@@ -21,7 +21,6 @@ from __future__ import annotations
 from functools import lru_cache
 import math
 from pathlib import Path
-import time
 from typing import Any, cast
 
 import numpy as np
@@ -555,8 +554,13 @@ def run_feynman_kac_1s(
     L: int | None = None,
     alpha: float | None = None,
     dtau: float | None = None,
+    *,
+    dtaus: tuple[float, ...],
+    boxes: tuple[int, ...],
 ) -> dict[str, Any]:
-    """Step 2: Feynman-Kac 1s convergence, net 1s overlap, dtau/L independence, and stochastic DMC."""
+    """Step 2 of run 2263 (CRY-NEW-26): Feynman-Kac 1s convergence, net 1s overlap, the scans over `dtaus` and over the
+    box sides `boxes`, and stochastic DMC. The run's own scans (dtau 1, 1/2, 1/4, 1/8, 1/20; boxes 16, 24, 32, 40) are
+    in sims/run2263/lab_notes.md."""
     L_val = int(config.get("fk_box_L")) if L is None else int(L)
     alpha_val = float(config.get("fk_alpha")) if alpha is None else float(alpha)
     dtau_val = float(config.get("fk_dtau")) if dtau is None else float(dtau)
@@ -590,7 +594,7 @@ def run_feynman_kac_1s(
 
     # dtau independence scan (both lazy single-link and Poisson continuous-time, tau = 400)
     dtau_scan: list[dict[str, float]] = []
-    for dt_t in (1.0, 0.5, 0.25, 0.125, 0.05):
+    for dt_t in dtaus:
         n_st = max(400, int(round(400.0 / dt_t)))
         r_lazy = fk_propagate_exact(L_val, v_pot, dtau=dt_t, n_steps=n_st, kinetic_mode="lazy_single_link", init="origin")
         r_pois = fk_propagate_exact(L_val, v_pot, dtau=dt_t, n_steps=n_st, kinetic_mode="poisson_links", init="origin")
@@ -606,9 +610,9 @@ def run_feynman_kac_1s(
             }
         )
 
-    # Box-size L independence scan (L in 16, 24, 32, 40)
+    # Box-size L independence scan
     box_scan: list[dict[str, float | int]] = []
-    for l_box in (16, 24, 32, 40):
+    for l_box in boxes:
         pot_l = coulomb_potential(l_box, Z=1, alpha=alpha_val)
         v_l: NDArray[np.float64] = pot_l["V"]
         r_l = fk_propagate_exact(l_box, v_l, dtau=dtau_val, n_steps=n_conv, kinetic_mode="lazy_single_link", init="uniform")
@@ -1339,13 +1343,13 @@ def helium_exact_grid(
 
 
 def stochastic_dmc_helium(
-    L: int = 32,
-    alpha: float = 0.125,
-    dtau: float = 0.25,
-    n_walkers: int = 3000,
-    n_burn: int = 250,
-    n_meas: int = 350,
-    seed: int = 7,
+    L: int,
+    alpha: float,
+    dtau: float,
+    n_walkers: int,
+    n_burn: int,
+    n_meas: int,
+    seed: int,
 ) -> dict[str, Any]:
     """Two signed walkers in Helium (singlet spatial symmetric) via stochastic branching DMC on box L."""
     lat = box(L)
@@ -1423,32 +1427,33 @@ def stochastic_dmc_helium(
 
 
 def helium_two_walker(
-    L_exact: tuple[int, ...] = (12, 16),
-    alpha: float | None = None,
+    alphas: tuple[float, ...],
+    L_exact: tuple[int, ...],
+    L_dmc: int,
+    n_walkers: int,
+    n_burn: int,
+    n_meas: int,
     dtau: float | None = None,
-    L_dmc: int = 32,
 ) -> dict[str, Any]:
-    """Step 5: Two signed walkers for Helium (singlet only for 1s^2) against NIST He I."""
-    alpha_val = float(config.get("fk_alpha")) if alpha is None else float(alpha)
+    """Step 5 of run 2263 (CRY-NEW-28): two signed walkers for helium (the singlet only for 1s^2) at each coupling of
+    `alphas`, on the exact grid in each box of `L_exact` and by branching DMC in a box of `L_dmc`, beside NIST He I.
+    The run's own settings (alpha = fk_alpha and fk_alpha / 2; exact boxes 12 and 16; DMC box 32 with 3000 walkers,
+    400 + 400 steps) are in sims/run2263/lab_notes.md."""
     dtau_val = float(config.get("fk_dtau")) if dtau is None else float(dtau)
-    nist = nist_helium_reference()
-
-    exact_runs = [helium_exact_grid(L=l_ex, alpha=alpha_val, dtau=dtau_val, n_steps=220) for l_ex in L_exact]
-    # Also test gentler coupling alpha = 0.125 (a_B = 8 for H, 4 for He+) on L = 16 and DMC L = 32
-    exact_weak = helium_exact_grid(L=L_exact[-1], alpha=0.125, dtau=dtau_val, n_steps=220)
-    dmc_default = stochastic_dmc_helium(L=L_dmc, alpha=alpha_val, dtau=dtau_val, n_walkers=3000, n_burn=400, n_meas=400, seed=7)
-    dmc_weak = stochastic_dmc_helium(L=L_dmc, alpha=0.125, dtau=dtau_val, n_walkers=3000, n_burn=400, n_meas=400, seed=13)
-
     return {
-        "nist": nist,
-        "exact_grid_runs": exact_runs,
-        "exact_weak_alpha0125": exact_weak,
-        "dmc_alpha_default": dmc_default,
-        "dmc_alpha0125": dmc_weak,
+        "nist": nist_helium_reference(),
+        "exact_grid_runs": [
+            helium_exact_grid(L=l_ex, alpha=a, dtau=dtau_val, n_steps=220) for a in alphas for l_ex in L_exact
+        ],
+        "dmc": [
+            stochastic_dmc_helium(L=L_dmc, alpha=a, dtau=dtau_val, n_walkers=n_walkers, n_burn=n_burn, n_meas=n_meas,
+                                  seed=7 + 6 * i)
+            for i, a in enumerate(alphas)
+        ],
     }
 
 
-# ---- 6. Claims table, runner, report formatter, and SVG summary --------------------------------
+# ---- 6. Claims table --------------------------------
 
 def claims_table() -> list[dict[str, Any]]:
     """Structured claims table for Run 2263 (claim, computed vs reading, put-ins used)."""
@@ -1494,307 +1499,3 @@ def claims_table() -> list[dict[str, Any]]:
             "put_ins": ["fk_sign_source", "electron_screen", "proton_screen"],
         },
     ]
-
-
-def _json_clean(obj: Any) -> Any:
-    if isinstance(obj, np.ndarray):
-        return obj.tolist()
-    if isinstance(obj, (np.bool_, np.integer, np.floating)):
-        scalar_val: Any = cast(Any, obj).item()
-        return scalar_val
-    if isinstance(obj, dict):
-        d_obj = cast(dict[Any, Any], obj)
-        return {str(k): _json_clean(v) for k, v in d_obj.items()}
-    if isinstance(obj, (list, tuple)):
-        seq_obj = cast(list[Any] | tuple[Any, ...], obj)
-        return [_json_clean(v) for v in seq_obj]
-    return obj
-
-
-def run_all_experiments() -> dict[str, Any]:
-    """Run all parts (1..6) of Run 2263 and return JSON-clean summary + wall times."""
-    t_start = time.time()
-    timings: dict[str, float] = {}
-
-    t0 = time.time()
-    step1 = analyze_potential_from_structure()
-    timings["step1_potential"] = time.time() - t0
-
-    t0 = time.time()
-    step2 = run_feynman_kac_1s()
-    timings["step2_feynman_kac_1s"] = time.time() - t0
-
-    t0 = time.time()
-    step3 = wick_rotation_check()
-    timings["step3_wick_rotation"] = time.time() - t0
-
-    t0 = time.time()
-    step4 = signed_2p_and_u2_test()
-    timings["step4_signed_2p_u2"] = time.time() - t0
-
-    t0 = time.time()
-    step5 = helium_two_walker()
-    timings["step5_helium"] = time.time() - t0
-
-    # Keep small radial slice for SVG plotting without bloating JSON with huge 16k vectors
-    lat40 = box(int(step2["L"]))
-    psi_fk_arr = np.asarray(step2["psi_fk_1s"], dtype=np.float64)
-    psi_net_arr = np.asarray(step2["psi_net_1s"], dtype=np.float64)
-    shell_r2: dict[int, tuple[float, float, float]] = {}
-    for idx in range(lat40.n):
-        r2i = int(lat40.sx[idx] ** 2 + lat40.sy[idx] ** 2 + lat40.sz[idx] ** 2)
-        if r2i not in shell_r2 and r2i <= 36:
-            shell_r2[r2i] = (float(lat40.r[idx]), float(psi_fk_arr[idx] ** 2), float(psi_net_arr[idx] ** 2))
-    radial_profile = [
-        {"r2": k_r2, "r": v[0], "p_fk": v[1], "p_net": v[2]}
-        for k_r2, v in sorted(shell_r2.items())[:12]
-    ]
-
-    step2_json = {k: v for k, v in step2.items() if k not in ("psi_fk_1s", "psi_net_1s")}
-    step2_json["radial_profile"] = radial_profile
-    step2_json["energy_trace_tail"] = step2["energy_trace"][::20] + [step2["energy_trace"][-1]]
-
-    timings["total"] = time.time() - t_start
-    return _json_clean(
-        {
-            "config_ledger_counts": config.counts_by_kind(),
-            "step1_potential": step1,
-            "step2_feynman_kac_1s": step2_json,
-            "step3_wick_rotation": step3,
-            "step4_signed_2p_u2": step4,
-            "step5_helium": step5,
-            "claims_table": claims_table(),
-            "timings": timings,
-        }
-    )
-
-
-def format_report(results: dict[str, Any]) -> str:
-    """Format Run 2263 results as a clean plain-text report for out.txt."""
-    s1 = results["step1_potential"]
-    s2 = results["step2_feynman_kac_1s"]
-    s3 = results["step3_wick_rotation"]
-    s4 = results["step4_signed_2p_u2"]
-    s5 = results["step5_helium"]
-    tm = results["timings"]
-
-    lines: list[str] = [
-        "=== RUN 2263: FEYNMAN-KAC ATOM ON THE FOUR LINKS ===",
-        f"alpha={s2['alpha']}, dtau={s2['dtau']}, L={s2['L']}, sign_source={s4['config_sign_source']}",
-        "",
-        f"--- 1. POTENTIAL FROM THE STRUCTURE [wall time: {tm['step1_potential']:.2f}s] ---",
-        f"BitStream charges: q_e={s1['charges']['q_e']:.1f}, q_p={s1['charges']['q_p']:.1f}, q_e*q_p={s1['charges']['q_e_q_p']:.1f}",
-        f"Real-space vs spectral walk sum diff (N=30): {s1['real_vs_spectral_diff_n30']:.3e}",
-        f"Converged walk G(0)={s1['G_origin']:.6f} vs pi*K(0)={s1['pi_K_origin']:.6f} (Watson pi/2={s1['watson_pi_over_2']:.6f})",
-        f"Max diff vs pi*K across L=40: abs={s1['max_abs_diff_vs_pi_K']:.3e}, rel={s1['max_rel_diff_vs_pi_K']:.3e}",
-        f"Symmetric 8-link inversion: G(1,1,1)={s1['sym_inversion_111']:.6f}, G(-1,-1,-1)={s1['sym_inversion_m111']:.6f}",
-        f"Forward 4-link inversion:   G(1,1,1)={s1['fwd_111']:.6f}, G(-1,-1,-1)={s1['fwd_m111']:.6f} (breaks={s1['fwd_breaks_inversion']})",
-        "  Walk sum convergence (anchored to 1/r on r in [8, 12]):",
-    ]
-    for row in s1["step_convergence"]:
-        lines.append(
-            f"    N={row['n_steps']:4d}: G(0)={row['G_origin']:.6f}, max_rel_diff={row['max_rel_diff_vs_kernel']:.4e}, mean(r*G)_far={row['mean_rG_far']:.6f}"
-        )
-    lines.append("  Far-field r * G(x):")
-    for row in s1["far_field_rG"]:
-        lines.append(f"    r~{row['r']:4.1f}: r*G={row['mean_rG']:.6f}, r*pi*K={row['mean_r_piK']:.6f}")
-
-    lines.extend(
-        [
-            "",
-            f"--- 2. FEYNMAN-KAC 1s ON THE FOUR LINKS [wall time: {tm['step2_feynman_kac_1s']:.2f}s] ---",
-            f"Exact H_FK E_0={s2['E_0_exact_H_FK']:.8f} ({s2['E_0_exact_over_E1c']:.4f} E1c) | net_atom 1s={s2['E_1s_net_atom']:.8f} ({s2['E_1s_net_over_E1c']:.4f} E1c)",
-            f"FK uniform: E={s2['E_fk_uniform']:.8f}, l1_diff={s2['l1_diff_uniform']:.3e}, ov(H_FK)={s2['overlap_fk_exact']:.6f}, ov(net_1s)={s2['overlap_fk_net_1s']:.6f}",
-            f"FK origin:  E={s2['E_fk_origin']:.8f}, l1_diff={s2['l1_diff_origin']:.3e}, ov(origin,unif)={s2['overlap_origin_vs_uniform']:.6f}",
-            f"FK Poisson: E={s2['E_fk_poisson']:.8f}, ov(H_FK)={s2['overlap_poisson_exact']:.6f}",
-            "  dtau independence:",
-        ]
-    )
-    for row in s2["dtau_scan"]:
-        lines.append(
-            f"    dtau={row['dtau']:5.3f}: E_lazy={row['E_lazy']:.7f} (err={row['err_lazy']:.2e}), E_pois={row['E_poisson']:.7f} (err={row['err_poisson']:.2e})"
-        )
-    lines.append("  Box-size L independence:")
-    for row in s2["box_scan"]:
-        lines.append(
-            f"    L={row['L']:2d} (N={row['n_sites']:5d}): E_fk={row['E_fk']:.7f} ({row['E_fk_over_E1c']:.4f} E1c), ov(net_1s)={row['overlap_net_1s']:.6f}"
-        )
-    dmc = s2["stochastic_dmc"]
-    lines.append(
-        f"  Stochastic DMC (L={dmc['L']}): E_dmc={dmc['E_dmc']:.6f} +- {dmc['E_dmc_se']:.6f} vs exact={dmc['E_exact_L']:.6f} (z={dmc['z_diff']:.2f}), ov(H_FK)={dmc['overlap_exact_fk']:.5f}, ov(net_1s)={dmc['overlap_net_1s']:.5f}"
-    )
-
-    lines.extend(
-        [
-            "",
-            f"--- 3. QUARTER TURN / WICK ROTATION CHECK [wall time: {tm['step3_wick_rotation']:.2f}s] ---",
-            f"1s stationary evolution (L={s3['L']}, dt={s3['dt']}, steps={s3['n_steps']}): max_norm_drift={s3['max_norm_drift']:.3e}, max_density_l1_drift={s3['max_density_l1_drift']:.3e}",
-            f"1s phase-rate E_rt={s3['E_1s_realtime_phase_rate']:.8f} vs FK E_0={s3['E_1s_fk']:.8f} (diff={s3['abs_diff_phase_vs_fk']:.3e})",
-            "  All 5 bound states (real-time U(dt) eigenphase vs imaginary-time H_FK):",
-        ]
-    )
-    for row in s3["state_checks"]:
-        lines.append(
-            f"    {row['label']:4s}: E_imag={row['E_imaginary_time']:.7f}, E_real={row['E_real_time']:.7f}, diff={row['abs_diff']:.2e}, eig_res={row['eigenstate_residual']:.2e}"
-        )
-    lines.append(
-        f"  Real-time packet spectroscopy: even_peaks={[round(x, 6) for x in s3['spectroscopy_even_peaks']]} vs exact={[round(x, 6) for x in s3['target_1s_2s']]}; odd_peak={[round(x, 6) for x in s3['spectroscopy_odd_peaks']]} vs exact={s3['target_2p']:.6f}"
-    )
-
-    c2p = s4["chronon_pair_2p"]
-    u2p = s4["u2_period2_flip"]
-    sdmc = s4["stochastic_signed_dmc"]
-    lines.extend(
-        [
-            "",
-            f"--- 4. SIGN FROM {{a, -a}} VS PERIOD-2 u2 FLIP [wall time: {tm['step4_signed_2p_u2']:.2f}s] ---",
-            f"Structural checks: -1 in W(E8)={s4['weyl_minus_one_in_E8']}, Pi5(-a)=-Pi5(a)={s4['Pi5_neg_is_minus_Pi5']}, w*u2=-u2={s4['w_u2_equals_minus_u2']}, BCC(-x)%2==x%2={s4['bcc_inversion_preserves_parity']}",
-            f"Chronon pair {{a, -a}} 2p: E_2p={c2p['E_2p_mean']:.7f} (split={c2p['threefold_splitting']:.2e}), orth_err={c2p['max_orthogonality_err']:.2e}",
-            f"  SVD overlaps with H_FK 2p={[round(x, 6) for x in c2p['svd_overlaps_H_FK_2p']]}, with net_atom 2p={[round(x, 6) for x in c2p['svd_overlaps_net_2p']]}",
-            f"  2s:2p ratio (no exact degeneracy at finite core): E_2s/E_2p={c2p['ratio_2s_to_2p_L40']:.4f} (L=40) -> {c2p['ratio_2s_to_2p_L64']:.4f} (L=64: 2s={c2p['E_2s_L64_over_E1c']:.4f} E1c, 2p={c2p['E_2p_L64_over_E1c']:.4f} E1c)",
-        ]
-    )
-    for ax in c2p["axes"]:
-        lines.append(
-            f"    axis {ax['axis']}: E={ax['energy']:.7f}, parity={ax['parity']:+.6f}, psi(0)={ax['origin_amp']:.2e}, <x^2/r^2>={ax['quad_cos2']:.4f}, ov(net_2p)={ax['overlap_net_2p']:.6f}"
-        )
-    lines.extend(
-        [
-            f"  Stochastic signed DMC (L={sdmc['L']}): paired E_2p={sdmc['paired_E_2p']:.6f} (exact={sdmc['exact_E_2p']:.6f}, ov_2p={sdmc['paired_overlap_2p']:.4f}) | uncoupled drift parity={sdmc['uncoupled_parity']:+.4f} (ov_1s={sdmc['uncoupled_overlap_1s']:.4f})",
-            f"Period-2 u2 global flip:  parity={u2p['global_tick']['parity']:+.6f}, psi(0)={u2p['global_tick']['origin_amp']:.5f}, ov_1s={u2p['global_tick']['overlap_1s']:.6f}, max_ov_2p={u2p['global_tick']['max_overlap_2p']:.2e} -> gives_2p={u2p['global_tick']['gives_2p']}",
-            f"Period-2 u2 per-hop flip: parity={u2p['per_hop']['parity']:+.6f}, psi(0)={u2p['per_hop']['origin_amp']:.5f}, ov_stag1s={u2p['per_hop']['overlap_staggered_1s']:.6f}, max_ov_2p={u2p['per_hop']['max_overlap_2p']:.2e} -> gives_2p={u2p['per_hop']['gives_2p']}",
-        ]
-    )
-
-    nist = s5["nist"]
-    lines.extend(
-        [
-            "",
-            f"--- 5. HELIUM (TWO SIGNED WALKERS) VS NIST He I [wall time: {tm['step5_helium']:.2f}s] ---",
-            f"NIST He I present (nist_levels_He_I.csv={nist['nist_levels_He_I_present']}; using nist_ionization_energies.csv):",
-            f"  IE(He I)={nist['IE_He_I_eV']:.9f} eV, IE(He II)={nist['IE_He_II_eV']:.10f} eV, B_tot={nist['B_tot_He_eV']:.9f} eV",
-            f"  NIST ratios: B_tot/B_1(H)={nist['ratio_Btot_to_H1']:.6f}, IE(He I)/IE(He II)={nist['ratio_HeI_to_HeII']:.6f}, IE(He I)/B_1(H)={nist['ratio_HeI_to_H1']:.6f}",
-        ]
-    )
-    for row in s5["exact_grid_runs"] + [s5["exact_weak_alpha0125"]]:
-        lines.append(
-            f"  Exact 2e (L={row['L']:2d}, alpha={row['alpha']:.3f}): E_sing={row['E_He_singlet']:.6f}, E_trip={row['E_He_triplet']:.6f}, antisym_1s2={row['antisym_1s2_norm']:.2e}, trip_diag={row['triplet_max_diagonal']:.2e}, hole={row['coulomb_hole_ratio']:.4f}, B_tot/B_H={row['ratio_Btot_to_H1']:.4f}, HeI/HeII={row['ratio_HeI_to_HeII']:.4f}"
-        )
-    for tag, row in (("DMC alpha=0.25", s5["dmc_alpha_default"]), ("DMC alpha=0.125", s5["dmc_alpha0125"])):
-        lines.append(
-            f"  {tag:16s} (L={row['L']}): E_He={row['E_He_dmc']:.6f} +- {row['E_He_dmc_se']:.6f} ({row['hartree_E_tot']:.4f} Ha), B_tot/B_H={row['ratio_Btot_to_H1']:.4f}, HeI/HeII={row['ratio_HeI_to_HeII']:.4f}, same_site={row['same_site_fraction']:.4f}"
-        )
-
-    lines.extend(["", "--- 6. CLAIMS TABLE & LEDGER ---"])
-    for row in results["claims_table"]:
-        lines.append(f"  [{row['status']:8s}] {row['claim']} (put-ins: {', '.join(row['put_ins'])})")
-    lines.append(f"Config ledger counts: {results['config_ledger_counts']}")
-    lines.append(f"Total wall time: {tm['total']:.2f}s")
-    return "\n".join(lines)
-
-
-def write_summary_svg(results: dict[str, Any], out_path: Path) -> None:
-    """Write a 4-panel SVG summary of Run 2263 (Green's function, FK 1s radial, Wick rotation, 2p/He)."""
-    s1 = results["step1_potential"]
-    s2 = results["step2_feynman_kac_1s"]
-    s3 = results["step3_wick_rotation"]
-    s4 = results["step4_signed_2p_u2"]
-    s5 = results["step5_helium"]
-
-    w, h = 1120, 760
-    parts: list[str] = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">',
-        '<rect width="100%" height="100%" fill="#0f1419"/>',
-        '<style>',
-        'text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", monospace; fill: #e6edf3; }',
-        '.title { font-size: 18px; font-weight: 700; }',
-        '.sub { font-size: 13px; font-weight: 600; fill: #9ecbff; }',
-        '.lbl { font-size: 11px; fill: #c9d1d9; }',
-        '.muted { font-size: 10px; fill: #8b949e; }',
-        '.axis { stroke: #444c56; stroke-width: 1; }',
-        '.grid { stroke: #22272e; stroke-width: 1; stroke-dasharray: 2,3; }',
-        '</style>',
-        f'<text x="24" y="30" class="title">Run 2263: Feynman-Kac Atom, Wick Rotation, Signed 2p, and Helium (alpha={s2["alpha"]}, L={s2["L"]})</text>',
-    ]
-
-    # Panel 1: Radial profile FK 1s vs net 1s
-    parts.append('<rect x="24" y="50" width="520" height="320" rx="8" fill="#161b22" stroke="#30363d"/>')
-    parts.append('<text x="40" y="72" class="sub">1. Feynman-Kac 1s vs net Coulomb 1s (log10 p per site)</text>')
-    p1x, p1y, p1w, p1h = 70, 90, 455, 240  # number: drawing: the panel's height in pixels
-    shells = s2["radial_profile"]
-    r_max = max(float(sh["r"]) for sh in shells)
-    lmin, lmax = -4.2, -0.5
-
-    def _px1(rv: float) -> float:
-        return p1x + (rv / max(r_max, 1e-6)) * p1w
-
-    def _py1(pv: float) -> float:
-        lv = max(lmin, min(lmax, math.log10(max(pv, 1e-12))))
-        return p1y + p1h - ((lv - lmin) / (lmax - lmin)) * p1h
-
-    for yv in (-4, -3, -2, -1):
-        yy = _py1(10.0 ** yv)
-        parts.append(f'<line x1="{p1x}" y1="{yy:.1f}" x2="{p1x+p1w}" y2="{yy:.1f}" class="grid"/>')
-        parts.append(f'<text x="{p1x-8}" y="{yy+4:.1f}" text-anchor="end" class="muted">1e{yv}</text>')
-    parts.append(f'<line x1="{p1x}" y1="{p1y}" x2="{p1x}" y2="{p1y+p1h}" class="axis"/>')
-    parts.append(f'<line x1="{p1x}" y1="{p1y+p1h}" x2="{p1x+p1w}" y2="{p1y+p1h}" class="axis"/>')
-    pts_fk = " ".join(f'{_px1(float(sh["r"])):.1f},{_py1(float(sh["p_fk"])):.1f}' for sh in shells)
-    pts_nt = " ".join(f'{_px1(float(sh["r"])):.1f},{_py1(float(sh["p_net"])):.1f}' for sh in shells)
-    parts.append(f'<polyline fill="none" stroke="#3fb950" stroke-width="2.5" points="{pts_fk}"/>')
-    parts.append(f'<polyline fill="none" stroke="#58a6ff" stroke-width="2.0" stroke-dasharray="5,3" points="{pts_nt}"/>')
-    parts.append(f'<text x="300" y="110" class="lbl">FK vs net 1s overlap = {s2["overlap_fk_net_1s"]:.5f}</text>')
-    parts.append(f'<text x="300" y="128" class="lbl">FK vs H_FK overlap   = {s2["overlap_fk_exact"]:.6f}</text>')
-
-    # Panel 2: Walk Green sum convergence & Wick rotation energy agreement
-    parts.append('<rect x="564" y="50" width="532" height="320" rx="8" fill="#161b22" stroke="#30363d"/>')
-    parts.append('<text x="580" y="72" class="sub">2. Quarter turn (Wick rotation) &amp; Walk G(x) convergence</text>')
-    for idx, row in enumerate(s3["state_checks"]):
-        yy = 104 + idx * 24
-        parts.append(f'<text x="585" y="{yy}" class="lbl">{row["label"]:4s}: E_imag={row["E_imaginary_time"]:+.6f} | E_real={row["E_real_time"]:+.6f} | diff={row["abs_diff"]:.1e}</text>')
-    parts.append('<line x1="585" y1="226" x2="1075" y2="226" class="grid"/>')
-    parts.append(f'<text x="585" y="248" class="lbl">Walk G(0)={s1["G_origin"]:.6f} vs pi*K(0)={s1["pi_K_origin"]:.6f} (rel diff={s1["max_rel_diff_vs_pi_K"]:.2e})</text>')
-    for idx, row in enumerate(s1["step_convergence"]):
-        yy = 270 + idx * 18
-        parts.append(f'<text x="585" y="{yy}" class="muted">N={row["n_steps"]:4d}: G(0)={row["G_origin"]:.5f}, rel_err={row["max_rel_diff_vs_kernel"]:.2e}, far r*G={row["mean_rG_far"]:.4f}</text>')
-
-    # Panel 3: Signed {a, -a} 2p vs u2 period-2 flip
-    parts.append('<rect x="24" y="390" width="520" height="340" rx="8" fill="#161b22" stroke="#30363d"/>')
-    parts.append('<text x="40" y="414" class="sub">3. Sign source: {a, -a} inversion gives 2p; u2 flip does not</text>')
-    c2p = s4["chronon_pair_2p"]
-    u2p = s4["u2_period2_flip"]
-    bars3: list[tuple[str, float, str]] = [
-        ("{a,-a} 2p_x vs net 2p", float(c2p["axes"][0]["overlap_net_2p"]), "#3fb950"),
-        ("{a,-a} 2p_y vs net 2p", float(c2p["axes"][1]["overlap_net_2p"]), "#3fb950"),
-        ("{a,-a} 2p_z vs net 2p", float(c2p["axes"][2]["overlap_net_2p"]), "#3fb950"),
-        ("u2 global flip vs 2p", float(u2p["global_tick"]["max_overlap_2p"]), "#f85149"),
-        ("u2 global flip vs 1s", float(u2p["global_tick"]["overlap_1s"]), "#58a6ff"),
-        ("u2 per-hop vs stag 1s", float(u2p["per_hop"]["overlap_staggered_1s"]), "#a371f7"),
-    ]
-    for idx, (lbl, val, col) in enumerate(bars3):
-        yy = 438 + idx * 36
-        parts.append(f'<text x="200" y="{yy+14}" text-anchor="end" class="lbl">{lbl}</text>')
-        parts.append(f'<rect x="210" y="{yy+2}" width="{260 * min(max(val, 0.0), 1.0):.1f}" height="16" rx="3" fill="{col}"/>')
-        parts.append(f'<text x="478" y="{yy+14}" class="lbl">{val:.4f}</text>')
-    parts.append(f'<text x="40" y="676" class="muted">2s:2p ratio = {c2p["ratio_2s_to_2p_L40"]:.3f} (L=40) -> {c2p["ratio_2s_to_2p_L64"]:.3f} (L=64); continuum = 1.000</text>')
-
-    # Panel 4: Helium singlet vs triplet & NIST comparison
-    parts.append('<rect x="564" y="390" width="532" height="340" rx="8" fill="#161b22" stroke="#30363d"/>')
-    parts.append('<text x="580" y="414" class="sub">4. Helium: two signed walkers vs NIST He I / He II</text>')
-    nist = s5["nist"]
-    ex16 = s5["exact_grid_runs"][-1]
-    dmc_w = s5["dmc_alpha0125"]
-    he_lines = [
-        f"NIST He I  = {nist['IE_He_I_eV']:.6f} eV | He II = {nist['IE_He_II_eV']:.6f} eV",
-        f"NIST ratios: B_tot/B_H = {nist['ratio_Btot_to_H1']:.4f} | IE(He I)/IE(He II) = {nist['ratio_HeI_to_HeII']:.4f}",
-        f"Exact L=16 (alpha=0.25): E_sing = {ex16['E_He_singlet']:.5f}, E_trip = {ex16['E_He_triplet']:.5f}",
-        f"  1s^2 antisym norm = {ex16['antisym_1s2_norm']:.1e}, triplet diag = {ex16['triplet_max_diagonal']:.1e}",
-        f"  Coulomb hole P(x1=x2)/uncorr = {ex16['coulomb_hole_ratio']:.4f}",
-        f"  B_tot/B_H = {ex16['ratio_Btot_to_H1']:.4f}, IE(He I)/IE(He II) = {ex16['ratio_HeI_to_HeII']:.4f}",
-        f"DMC L=32 (alpha=0.125): E_He = {dmc_w['E_He_dmc']:.5f} ({dmc_w['hartree_E_tot']:.3f} Ha)",
-        f"  B_tot/B_H = {dmc_w['ratio_Btot_to_H1']:.4f}, IE(He I)/IE(He II) = {dmc_w['ratio_HeI_to_HeII']:.4f}",
-    ]
-    for idx, txt in enumerate(he_lines):
-        parts.append(f'<text x="585" y="{446 + idx * 28}" class="lbl">{txt}</text>')
-
-    parts.append('</svg>')
-    out_path.write_text("\n".join(parts), encoding="utf-8")

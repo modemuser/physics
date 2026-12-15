@@ -194,33 +194,3 @@ def closure_drop(kind: str, a: int, **overrides: Any) -> tuple[float, float, int
 
 
 DROPS: tuple[tuple[str, int], ...] = (("p", 28), ("n", 28), ("p", 50), ("n", 50), ("n", 82), ("p", 82), ("n", 126))
-
-
-def _print_row(name: str, r: dict[str, Any]) -> None:
-    reg = "  ".join(f"{v:8.2f}" for v in r["region"].values())
-    one = "  ".join(f"{v:8.2f}" for v in r["single"].values())
-    print(f"{name:26s} {r['mean']:8.2f} {r['rms']:9.2f} {r['max']:9.2f} {str(r['max_at']):11s} {reg}  {one}  "
-          f"{r['rel_rms_16'] * 100:6.2f}% {r['within_1pc_16'] * 100:6.1f}%  {r['peak']}", flush=True)
-
-
-if __name__ == "__main__":
-    import time
-    t0 = time.time()
-    print(f"kappa = m_N c^2/{DAY} = {kappa():.4f} MeV; PAIR/kappa = {config.get('chart_pair') / kappa():.4f}, "
-          f"UNIT/kappa = {config.get('chart_count') / kappa():.4f}; raster neighbours {raster_neighbours()}", flush=True)
-    head = ("row", "mean", "rms", "max", "at", *REGIONS, *NAMED, "rel16", "<=1%", "B/A top")
-    print(" ".join(head), flush=True)
-    for name, r in take_out_table().items():
-        _print_row(name, r)
-    print(f"... {time.time() - t0:.1f} s", flush=True)
-    pk, uk = day_fractions()
-    for kind, a in DROPS:
-        m, f0, n = closure_drop(kind, a)
-        _, fk, _ = closure_drop(kind, a, chart_pair=pk, chart_count=uk)
-        _, fz, _ = closure_drop(kind, a, **take_outs()["all out"][1])
-        print(f"drop at {kind} {a:3d}: measured {m:5.2f}  shipped {f0:5.2f}  kappa {fk:5.2f}  all out {fz:5.2f}  ({n} lines)", flush=True)
-    res = day_fraction_result()
-    for name, r in res.items():
-        print(f"{name}: PAIR {r['pair']:.4f}  UNIT {r['unit']:.4f}" + (f"  s {r['s']:.5f}" if "s" in r else ""), flush=True)
-        _print_row(name, r)
-    print(f"... {time.time() - t0:.1f} s", flush=True)

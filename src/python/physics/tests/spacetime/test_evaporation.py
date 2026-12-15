@@ -148,6 +148,8 @@ def test_stefan_boltzmann_from_the_crowds_whole_counts() -> None:
     q, exact = ev.planck_integral(3, -1)
     assert abs(q / exact - 1) < 1e-12
     assert abs(exact - alphabet.half_turn() ** 4 / 15) < 1e-12
+    qf, exact_f = ev.planck_integral(3, +1)                                  # Fermi: 7/8 of Bose's, 7 pi^4/120
+    assert abs(qf / exact_f - 1) < 1e-12 and abs(exact_f - 7 * alphabet.half_turn() ** 4 / 120) < 1e-12
     assert ev.energy_density_over_turn_squared() == Fraction(1, 60)          # u = TURN^2 T^4/60 = pi^2 T^4/15
     assert ev.stefan_boltzmann_over_turn_squared() == Fraction(1, 240)       # sigma = TURN^2/240 = pi^2/60
     G, hbar, c, kB = _consts()

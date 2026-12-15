@@ -188,12 +188,17 @@ def test_meetings_on_an_empty_plate_are_reversible():
 
 def test_the_log_and_history_follow_the_plate_both_ways():
     p = E.Plate(64, 'ii')
+    g = E.Plate(64, 'ii')                                       # the ghost: the same start run without meetings
     p.meet = p.track = True
+    g.track = True
     e = E.roots_of('e', (0,))[0]
     x = int([i for i in np.nonzero(E.PROD[e] == -1)[0] if E.SIGMA[i] == -1][0])
-    for root, centre in ((e, (32, 32)), (x, (20, 20))):
-        k0 = len(p.root); p.add_disc(centre, 4, per_pixel=1); p.root[k0:] = root
+    for q in (p, g):
+        for root, centre in ((e, (32, 32)), (x, (20, 20))):
+            k0 = len(q.root); q.add_disc(centre, 4, per_pixel=1); q.root[k0:] = root
     p.step(120)
+    g.step(120)
+    assert E.history_picture(p, 200, ghost=g).shape == (200, 200, 4)
     v = E.vertices(p)
     assert len(p.hist) == 120 and v['turned'] == sum(int((m[4] == -1).sum()) for m in p.log) > 0
     r = v['rows'][0]
@@ -203,6 +208,7 @@ def test_the_log_and_history_follow_the_plate_both_ways():
     assert len(p.hist) == 70 and all(m[0] <= 70 for m in p.log)
     p.unstep(70)
     assert not p.hist and not p.log and set(p.root.tolist()) == {e, x}
+    assert not E.history_picture(p, 50)[..., :3].any()                 # no history: a dark picture
 
 
 def test_passing_the_bit_keeps_every_additive_count_and_is_reversible():

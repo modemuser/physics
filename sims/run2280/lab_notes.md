@@ -62,3 +62,5 @@ the generations, or a mass needs more than one E8 (run 2271: inside one copy the
 The roots, their sums and the labels are exact; that the meetings are the corners of diagrams is E8's bracket (standard);
 the names attached to rows are the tick's-frame labels (reading A) and the old labels (reading B); reading a matter root
 as the Higgs is a reading.
+
+- Driver removed from the package on 15 Dec, last in commit 1facc051: particles.vertices.diagonal_rows.

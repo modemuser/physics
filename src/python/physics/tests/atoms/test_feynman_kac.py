@@ -4,6 +4,7 @@ Run directly: .venv/bin/python -m physics.tests.atoms.test_feynman_kac
 """
 from __future__ import annotations
 
+import functools
 import math
 from typing import Any
 
@@ -12,6 +13,7 @@ import numpy as np
 from physics import config
 from physics.atoms import on_the_net
 from physics.atoms.walkers import feynman_kac
+from physics.tests.targets import expected_failure
 
 SLOW: list[str] = []
 
@@ -42,39 +44,46 @@ def test_CRY_NEW_26_walk_green_function_matches_kernel() -> None:
     assert abs(float(far[-1]["mean_rG"]) - 1.0) < 0.01
 
 
+@functools.lru_cache(maxsize=None)
+def _fk_1s() -> dict[str, Any]:
+    """Run 2263's step 2 (`run_feynman_kac_1s`) on a box of 16 links, with a small dtau scan and box scan."""
+    return feynman_kac.run_feynman_kac_1s(L=16, alpha=ALPHA, dtau=DTAU, dtaus=(1.0, 0.5), boxes=(12, 16))
+
+
 def test_CRY_NEW_26_feynman_kac_1s_and_dmc() -> None:
-    """Feynman-Kac on four links converges to 1s (independent of dtau -> 0 and init) and matches DMC."""
-    L_val = 24
-    alpha_val = ALPHA
-    pot = feynman_kac.coulomb_potential(L_val, Z=1, alpha=alpha_val)
-    v_pot = pot["V"]
-    evals, evecs = feynman_kac.solve_fk_hamiltonian(L_val, v_pot, k=4)
-    e0_exact = float(evals[0])
-    psi0_exact = evecs[:, 0]
+    """Feynman-Kac on four links converges to the walk's own 1s (independent of dtau -> 0, of the start and of the box)
+    and matches DMC."""
+    res = _fk_1s()
+    e0_exact = float(res["E_0_exact_H_FK"])
+    assert float(res["l1_diff_uniform"]) < 1e-5
+    assert float(res["overlap_fk_exact"]) > 0.995
+    assert float(res["overlap_poisson_exact"]) > 0.9999
+    assert float(res["overlap_origin_vs_uniform"]) > 0.9999
+    assert float(res["overlap_fk_net_1s"]) > 0.95
 
-    net_states = on_the_net.net_atom_states(L=L_val, a_B=1.0 / alpha_val, k=5, potential="coulomb", Z=1)
-    psi_net_1s = np.asarray(net_states["psi_1s"], dtype=np.float64)
+    # dtau -> 0 convergence check (1 -> 0.5 shrinks the lazy walk's error; the Poisson walk has none)
+    dt1, dt05 = res["dtau_scan"]
+    assert dt05["err_lazy"] < dt1["err_lazy"]
+    assert abs(float(dt05["E_poisson"]) - e0_exact) < 1e-9
 
-    r_lazy = feynman_kac.fk_propagate_exact(L_val, v_pot, dtau=DTAU, n_steps=1600, kinetic_mode="lazy_single_link", init="uniform")
-    r_orig = feynman_kac.fk_propagate_exact(L_val, v_pot, dtau=DTAU, n_steps=1600, kinetic_mode="lazy_single_link", init="origin")
-    r_pois = feynman_kac.fk_propagate_exact(L_val, v_pot, dtau=DTAU, n_steps=1600, kinetic_mode="poisson_links", init="uniform")
+    # the box scan: the 1s overlaps the net's 1s in every box
+    assert [row["L"] for row in res["box_scan"]] == [12, 16]
+    for row in res["box_scan"]:
+        assert float(row["overlap_net_1s"]) > 0.95
 
-    assert float(r_lazy["l1_stationarity_diff"]) < 1e-5
-    assert feynman_kac.amplitude_overlap(r_lazy["psi_fk"], psi0_exact) > 0.995
-    assert feynman_kac.amplitude_overlap(r_pois["psi_fk"], psi0_exact) > 0.9999
-    assert feynman_kac.amplitude_overlap(r_lazy["psi_fk"], r_orig["psi_fk"]) > 0.9999
-    assert feynman_kac.amplitude_overlap(r_lazy["psi_fk"], psi_net_1s) > 0.95
+    # Stochastic branching DMC agrees with the exact FK energy within Monte Carlo fluctuations
+    dmc = res["stochastic_dmc"]
+    assert float(dmc["z_diff"]) < 3.5, dmc
+    assert float(dmc["overlap_exact_fk"]) > 0.95
 
-    # dtau -> 0 convergence check (0.5 -> 0.125 shrinks error)
-    r_dt05 = feynman_kac.fk_propagate_exact(L_val, v_pot, dtau=0.5, n_steps=800, kinetic_mode="lazy_single_link", init="origin")
-    r_dt0125 = feynman_kac.fk_propagate_exact(L_val, v_pot, dtau=0.125, n_steps=3200, kinetic_mode="lazy_single_link", init="origin")
-    assert abs(float(r_dt0125["energy"]) - e0_exact) < abs(float(r_dt05["energy"]) - e0_exact)
 
-    # Stochastic branching DMC agrees with exact FK energy within Monte Carlo fluctuations
-    dmc = feynman_kac.stochastic_dmc_1s(L=24, alpha=ALPHA, dtau=DTAU, n_walkers=3000, n_burn=250, n_meas=300, seed=42)
-    z_diff = abs(float(dmc["E_dmc"]) - e0_exact) / max(float(dmc["E_dmc_se"]), 1e-6)
-    assert z_diff < 3.5, (dmc["E_dmc"], e0_exact, dmc["E_dmc_se"])
-    assert feynman_kac.amplitude_overlap(dmc["psi_dmc"], psi0_exact) > 0.95
+@expected_failure("run 2263 (CRY-NEW-26) at alpha = 0.25: E_1s / (-alpha^2 / 2) = 1.50, 1.23, 1.17, 1.165 in boxes of "
+                  "16, 24, 32, 40 links; the lattice core at this coupling deepens the 1s")
+def test_the_walks_1s_is_bohrs_ground_energy() -> None:
+    """Target: Bohr's ground energy E_1s = -alpha^2 / 2 (in units of the mass), reached by the Feynman-Kac 1s on the
+    four links within two per cent, in every box of the scan (here 12 and 16 links)."""
+    for row in _fk_1s()["box_scan"]:
+        assert abs(float(row["E_fk_over_E1c"]) - 1.0) < 0.02, row
 
 
 def test_CRY_NEW_26_wick_rotation_quarter_turn() -> None:
@@ -147,6 +156,33 @@ def test_CRY_NEW_28_helium_singlet_only_1s2() -> None:
         assert isinstance(claim_txt, str) and len(claim_txt) > 10
         assert len(put_ins_list) >= 1
     assert math.isfinite(float(he12["ratio_Btot_to_H1"]))
+
+
+def test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion() -> None:
+    """Run 2263's step 5 (`helium_two_walker`) on small boxes: at each coupling the two signed walkers (exact grid and
+    branching DMC) bind helium below He+ and the ion below hydrogen, as in NIST's He I, He II and H I."""
+    he = feynman_kac.helium_two_walker(alphas=(ALPHA, ALPHA / 2), L_exact=(8,), L_dmc=16, dtau=DTAU,
+                                       n_walkers=600, n_burn=100, n_meas=100)
+    assert len(he["exact_grid_runs"]) == 2 and len(he["dmc"]) == 2
+    for run in he["exact_grid_runs"]:
+        assert float(run["E_He_singlet"]) < float(run["E_He_plus_1s"]) < 0.0
+    for d in he["dmc"]:
+        assert float(d["IE_He_I"]) > 0.0
+        assert float(d["IE_He_II"]) > float(d["IE_He_I"])
+
+
+@expected_failure("run 2263 (CRY-NEW-28): branching DMC in a box of 32 links gives B_tot / B_1(H) = 8.25 and "
+                  "IE(He I) / IE(He II) = 0.084 at alpha = 0.25, and 5.41 and 0.558 at alpha = 0.125, against NIST's "
+                  "5.810 and 0.4518: the lattice core at Z = 2")
+def test_two_walkers_reach_nists_helium_ratios() -> None:
+    """Target: NIST's helium, B_tot / B_1(H) = 5.810 and IE(He I) / IE(He II) = 0.4518, reached by the two signed
+    walkers' DMC within five per cent at every coupling of the run."""
+    he = feynman_kac.helium_two_walker(alphas=(ALPHA, ALPHA / 2), L_exact=(), L_dmc=16, dtau=DTAU,
+                                       n_walkers=600, n_burn=100, n_meas=100)
+    nist = he["nist"]
+    for d in he["dmc"]:
+        for key in ("ratio_Btot_to_H1", "ratio_HeI_to_HeII"):
+            assert abs(float(d[key]) / float(nist[key]) - 1.0) < 0.05, (key, d[key], nist[key])
 
 
 if __name__ == "__main__":

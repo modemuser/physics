@@ -2096,10 +2096,12 @@
  {
   "id": "H-088",
   "name": "Radiation by an accelerated charge (Larmor)",
+  "kind": "root",
+  "module": "physics.light.larmor",
   "tier": 2,
   "source": "Larmor 1897 (from memory, not read) [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
   "statement": "An accelerated charge radiates with power P = (2/3) q^2 a^2 (Gaussian units, c = 1).",
-  "test": "Needs a dynamical field or an interaction between the walker and a field; free walkers in an external field cannot radiate.",
+  "test": "src/python/physics/tests/established/test_est_electromagnetism.py::test_target_H_088_larmor_radiation",
   "cost": "new structure",
   "source_status": "checked",
   "cites": [
@@ -4487,5 +4489,120 @@
   "records": [],
   "runs": [],
   "note": "Expected failure: atoms.walkers uses lattice Feynman-Kac imaginary time for hydrogen, not real-time continuum Feynman path integral."
+ },
+ {
+  "id": "H-193",
+  "name": "Dynamical 3+1 Maxwell equations",
+  "kind": "root",
+  "module": "physics.light.maxwell",
+  "test": "src/python/physics/tests/established/test_est_electromagnetism.py::test_target_H_193_maxwell_equations",
+  "tier": 1,
+  "source": "J. C. Maxwell, 'A Dynamical Theory of the Electromagnetic Field', Phil. Trans. R. Soc. Lond. 155, 459-512 (1865), doi:10.1098/rstl.1865.0008 (Crossref checked).",
+  "statement": "Dynamical U(1) gauge fields in 3+1 dimensions satisfy Gauss and Ampere-Maxwell laws div E = rho / eps0 and curl B - d_t E / c^2 = mu0 J.",
+  "cost": "months",
+  "source_status": "checked",
+  "cites": [
+   "maxwell1865"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": [],
+  "note": "Expected failure: free photon kinematics exist on light bands, but full dynamical coupled Maxwell field equations are not derived."
+ },
+ {
+  "id": "H-194",
+  "name": "Coulomb inverse-square law (static limit of Maxwell)",
+  "kind": "limit",
+  "limit_of": "H-193",
+  "module": "physics.light.maxwell",
+  "test": "src/python/physics/tests/established/test_est_electromagnetism.py::test_target_H_194_coulomb_static_limit",
+  "tier": 1,
+  "source": "C.-A. de Coulomb (1785); static point-charge limit of Maxwell 1865, doi:10.1098/rstl.1865.0008 (Crossref checked).",
+  "statement": "In the static point-charge limit of Maxwell's equations (H-193), the radial electric field falls off strictly as 1/r^2.",
+  "cost": "months",
+  "source_status": "checked",
+  "cites": [
+   "maxwell1865"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": [],
+  "note": "Expected failure: atoms.field puts in static 1/r Coulomb potentials on the net rather than deriving Coulomb from dynamical Maxwell equations (H-193)."
+ },
+ {
+  "id": "H-195",
+  "name": "Relativistic Lorentz force on a charged walker",
+  "kind": "root",
+  "module": "physics.light.lorentz_force",
+  "test": "src/python/physics/tests/established/test_est_electromagnetism.py::test_target_H_195_lorentz_force_law",
+  "tier": 1,
+  "source": "J. C. Maxwell (1865); H. A. Lorentz (1895); relativistic four-force dp/dt = q(E + v x B).",
+  "statement": "A charged walker in external E and B fields obeys dp/dt = q(E + v x B) dynamically.",
+  "cost": "months",
+  "source_status": "checked",
+  "cites": [
+   "maxwell1865"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": [],
+  "note": "Expected failure: no dynamical external gauge coupling giving dp/dt = q(E + v x B) exists."
+ },
+ {
+  "id": "H-196",
+  "name": "Compton scattering and Klein-Nishina cross section",
+  "kind": "root",
+  "module": "physics.light.compton",
+  "test": "src/python/physics/tests/established/test_est_electromagnetism.py::test_target_H_196_compton_klein_nishina",
+  "tier": 1,
+  "source": "A. H. Compton, Phys. Rev. 21, 483-502 (1923), doi:10.1103/PhysRev.21.483; O. Klein and Y. Nishina, Z. Phys. 52, 853-868 (1929), doi:10.1007/BF01366453; CODATA 2022 Compton wavelength (Crossref checked).",
+  "statement": "Relativistic photon-electron scattering shifts wavelength by h/(m_e c) (1 - cos theta) with Klein-Nishina cross section, matching CODATA Compton wavelength.",
+  "cost": "months",
+  "source_status": "checked",
+  "cites": [
+   "compton1923",
+   "klein1929"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": [],
+  "note": "Expected failure: no QED electron-photon scattering amplitude exists."
+ },
+ {
+  "id": "H-197",
+  "name": "Thomson scattering (low-energy limit of Klein-Nishina)",
+  "kind": "limit",
+  "limit_of": "H-196",
+  "module": "physics.light.compton",
+  "test": "src/python/physics/tests/established/test_est_electromagnetism.py::test_target_H_197_thomson_scattering_limit",
+  "tier": 2,
+  "source": "J. J. Thomson (1906); omega -> 0 limit of Klein-Nishina 1929, doi:10.1007/BF01366453; CODATA 2022 Thomson cross section (Crossref checked).",
+  "statement": "In the low-energy limit hbar omega << m_e c^2 of Compton scattering (H-196), total cross section matches CODATA Thomson cross section.",
+  "cost": "months",
+  "source_status": "checked",
+  "cites": [
+   "klein1929"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": [],
+  "note": "Expected failure: limit of Compton / Klein-Nishina scattering (H-196)."
+ },
+ {
+  "id": "H-198",
+  "name": "Casimir vacuum pressure between conducting plates",
+  "kind": "root",
+  "module": "physics.light.casimir",
+  "test": "src/python/physics/tests/established/test_est_electromagnetism.py::test_target_H_198_casimir_vacuum_force",
+  "tier": 2,
+  "source": "H. B. G. Casimir (1948); U. Mohideen and A. Roy, Phys. Rev. Lett. 81, 4549-4552 (1998), doi:10.1103/PhysRevLett.81.4549 (Crossref checked).",
+  "statement": "Renormalized vacuum mode pressure between parallel conducting plates obeys F/A = -pi^2 hbar c / (240 d^4).",
+  "cost": "months",
+  "source_status": "checked",
+  "cites": [],
+  "state": "hollow",
+  "records": [],
+  "runs": [],
+  "note": "Expected failure: no quantized dynamical EM vacuum stress-energy or conducting boundary condition exists."
  }
 ]

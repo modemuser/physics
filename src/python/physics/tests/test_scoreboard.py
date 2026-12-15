@@ -1,0 +1,271 @@
+"""The scoreboard (physics.scoreboard, 15 Dec): every entry of the five measured data sets, CODATA 2022, the PDG, NIST,
+the IAEA and Planck 2018, each in one class: within error, close, missed, input or not yet.
+
+The TARGETS come first (test-driven physics): each data set is reached whole, every entry from the package within its
+measured error. Not reached today, each stays an expected failure whose reason gives today's counts (read from the
+board itself, so the reason is never stale). The other tests are facts about the board: it covers each data set
+whole, its measured values are the data modules', a hit or a miss names the test that holds it and the call that
+reproduces it, an input is a put-in or a value the package reads and is never counted as a hit, and the counts add up.
+
+Run: cd src/python && PYTHONPATH=. python -m physics.tests.test_scoreboard
+"""
+from __future__ import annotations
+
+import ast
+import collections
+import importlib
+import math
+import os
+import sys
+
+from physics import codata, config
+from physics.atoms import measured as AM
+from physics.nuclei import measured as NM
+from physics.particles import measured as PM
+from physics.spacetime import measured as SM
+from physics.tests.targets import expected_failure, run_module
+
+DATASETS = ("CODATA", "PDG", "NIST", "IAEA", "Planck")
+HITS_AND_MISSES = ("within error", "close", "missed")
+
+
+def _board():
+    from physics import scoreboard
+    return scoreboard
+
+
+def _today(dataset: str) -> str:
+    """today's counts of one data set, for an expected failure's reason"""
+    try:
+        s = _board().summary()[dataset]
+    except ImportError:
+        return f"{dataset}: no scoreboard yet"
+    order = ("within error", "close", "missed", "input", "not yet")
+    return f"{dataset} today: " + ", ".join(f"{s[k]} {k}" for k in order) + f" of {s['total']}"
+
+
+def _symmetric(plus: float | None, minus: float | None) -> float | None:
+    es = [e for e in (plus, minus) if e is not None]
+    return sum(es) / len(es) if es else None
+
+
+def module_keys() -> dict[str, set[tuple]]:
+    """every entry of each data set, keyed as the board keys it, read from the data modules alone"""
+    with_value = [r["pdgid"] for r in PM.summaries() if r["value"] not in ("", "None")]
+    return {
+        "CODATA": {("constant", q) for q in codata.table()},
+        "PDG": {("summary", i) for i in with_value} | {("review", r["name"]) for r in PM.review_rows()},
+        "NIST": {("ionization", z) for z in AM.ionization_energies(0)}
+                | {("H I", r["config"], r["J"]) for r in AM.nist_levels("H I")},
+        "IAEA": {("binding", z, n) for z, n in NM.bindings()} | {("J-pi", z, n) for z, n in NM.ground_spins()},
+        "Planck": {("parameter", p) for p in SM.table2_parameters()},
+    }
+
+
+def from_the_data_module(key: tuple) -> tuple[float | None, float | None, str]:
+    """(value, uncertainty, text) of one entry, read from its data module; None where the module gives none"""
+    kind = key[0]
+    if kind == "constant":
+        v, u, _ = codata.value(key[1])
+        return v, u, ""
+    if kind in ("summary", "review"):
+        m = PM.value(key[1]) if kind == "summary" else PM.review(key[1])
+        return m.value, _symmetric(m.error_positive, m.error_negative), m.text
+    if kind == "ionization":
+        v = AM.ionization_energies(0)[key[1]][1]
+        return v.x, None if math.isnan(v.s) else v.s, ""
+    if kind == "H I":
+        (v,) = [r["level"] for r in AM.nist_levels("H I") if (r["config"], r["J"]) == key[1:]]
+        return v.x, None if math.isnan(v.s) else v.s, ""
+    if kind == "binding":
+        b, u = NM.bindings()[key[1:]]
+        return b, u, ""
+    if kind == "J-pi":
+        return None, None, NM.ground_spins()[key[1:]][0]
+    if kind == "parameter":
+        v, up, lo = SM.table2(key[1])
+        return v, _symmetric(up, lo), ""
+    raise KeyError(key)
+
+
+# ---------------------------------------------------------------------------------------------------- the targets
+
+@expected_failure(_today("CODATA"))
+def test_target_every_codata_constant_comes_from_the_package_within_its_error() -> None:
+    """Target (CODATA 2022): every recommended constant comes from the package within its standard uncertainty."""
+    s = _board().summary()["CODATA"]
+    assert s["within error"] == s["total"], s
+
+
+@expected_failure(_today("PDG"))
+def test_target_every_pdg_value_comes_from_the_package_within_its_error() -> None:
+    """Target (PDG summary tables and the 2024 Review): every mass and every other summary value comes from the
+    package within its error (above a lower limit, where the PDG gives one)."""
+    s = _board().summary()["PDG"]
+    assert s["within error"] == s["total"], s
+
+
+@expected_failure(_today("NIST"))
+def test_target_every_nist_ionization_energy_and_hydrogen_level_comes_from_the_package() -> None:
+    """Target (NIST ASD): every element's first ionization energy and every level of hydrogen come from the package
+    within NIST's uncertainty."""
+    s = _board().summary()["NIST"]
+    assert s["within error"] == s["total"], s
+
+
+@expected_failure(_today("IAEA"))
+def test_target_every_iaea_binding_and_ground_spin_parity_comes_from_the_package() -> None:
+    """Target (IAEA ground states): every measured binding and every ground state's spin and parity come from the
+    package within the evaluation's uncertainty."""
+    s = _board().summary()["IAEA"]
+    assert s["within error"] == s["total"], s
+
+
+@expected_failure(_today("Planck"))
+def test_target_every_planck_parameter_comes_from_the_package_within_its_error() -> None:
+    """Target (Planck 2018 VI, Table 2): every cosmological parameter comes from the package within its 68 per cent
+    limits."""
+    s = _board().summary()["Planck"]
+    assert s["within error"] == s["total"], s
+
+
+# ---------------------------------------------------------------------------------------------------- the board
+
+def test_each_data_set_is_covered_whole() -> None:
+    """The board's rows of each data set are the data set's entries, each once: the totals are the data modules' own
+    counts (the PDG's summary rows that carry a value, and the Review's rows)."""
+    rows = _board().table()
+    keys = module_keys()
+    for ds in DATASETS:
+        mine = [r.key for r in rows if r.dataset == ds]
+        assert len(mine) == len(set(mine)), ds
+        assert set(mine) == keys[ds], (ds, sorted(set(mine) ^ keys[ds])[:5])
+        assert len(mine) == len(keys[ds]), ds
+    assert {r.dataset for r in rows} == set(DATASETS)
+
+
+def test_each_measured_value_is_the_data_modules() -> None:
+    """Every row's measured value, uncertainty and text are read from its data module; the board's source types no
+    number beyond small counts and powers of ten."""
+    for r in _board().table():
+        v, u, text = from_the_data_module(r.key)
+        assert r.measured == v or (v is not None and math.isnan(v) and math.isnan(r.measured)), (r.key, r.measured, v)
+        assert r.uncertainty == u, (r.key, r.uncertainty, u)
+        assert r.text == text, (r.key, r.text, text)
+    src = open(_board().__file__).read()
+    floats = [n.value for n in ast.walk(ast.parse(src)) if isinstance(n, ast.Constant) and type(n.value) is float]
+    assert floats == [], floats
+
+
+def test_each_hit_or_miss_names_a_test_that_exists_and_its_call_reproduces_it() -> None:
+    """A row within error, close or missed names the test that compares it (module::function under physics.tests)
+    and the package function it calls; calling it again gives the row's value."""
+    board = _board()
+    seen: dict[str, object] = {}
+    for r in board.table():
+        if r.klass not in HITS_AND_MISSES:
+            assert r.test is None or r.klass != "input", r.key
+            continue
+        assert r.test and "::" in r.test and r.function, r.key
+        mod, fn = r.test.split("::")
+        if mod not in seen:
+            seen[mod] = importlib.import_module(mod)
+        assert callable(getattr(seen[mod], fn)), r.test
+        again = board.recall(r)
+        assert again == r.ours or math.isclose(again, r.ours, rel_tol=1e-12), (r.key, again, r.ours)
+        assert r.ours is not None and r.relative is not None or r.measured == 0, r.key
+
+
+def test_inputs_are_the_put_ins_and_the_values_the_package_reads_never_hits() -> None:
+    """Every measured real config puts in is an input row of the entry it reads (the cluster chart's two fitted
+    terms excepted: they are fitted to the whole IAEA table, not read from one entry); every input names where the
+    package takes it (a config setting or a module attribute) and carries no value of ours, no deviation and no test;
+    every CODATA constant the package reads by name is an input or compared."""
+    board = _board()
+    rows = {r.key: r for r in board.table()}
+    reads = {"alpha_em": [("constant", "fine-structure constant"), ("constant", "inverse fine-structure constant")],
+             "mass_ratio_mp_me": [("constant", "proton-electron mass ratio")],
+             "helium4_binding": [("binding", 2, 2)], "deuteron_binding": [("binding", 1, 1)]}
+    read_from = {"alpha_em": 1 / codata.value("inverse fine-structure constant")[0],      # what config reads
+                 "mass_ratio_mp_me": codata.value("proton-electron mass ratio")[0],
+                 "helium4_binding": NM.ground_states()[(2, 2)],                         # at the table's rounding
+                 "deuteron_binding": NM.binding(1, 1)}
+    assert set(config.measured_reals()) == set(reads) | {"chart_pair", "chart_count"}
+    for name, keys in reads.items():
+        assert float(config.get(name)) == read_from[name], name
+        for k in keys:
+            r = rows[k]
+            assert r.klass == "input" and r.where == name, (name, k, r.klass, r.where)
+    a = rows[("constant", "fine-structure constant")]
+    assert abs(a.measured - read_from["alpha_em"]) <= a.uncertainty                  # the two printed CODATA rows
+    assert abs(rows[("binding", 2, 2)].measured - read_from["helium4_binding"]) <= 4 * 1e-3 / 2     # half a keV a nucleon
+    for r in rows.values():
+        if r.klass != "input":
+            continue
+        assert r.ours is None and r.sigma is None and r.relative is None and r.test is None, r.key
+        assert r.where and r.why, r.key
+        if r.where in config.SETTINGS:
+            assert config.setting(r.where).kind in ("put in", "given", "borrowed"), r.key
+        else:
+            mod, attr = r.where.split(":")
+            assert hasattr(importlib.import_module(mod), attr), r.where
+    for q in codata_reads():
+        assert rows[("constant", q)].klass in ("input",) + HITS_AND_MISSES, q
+
+
+def codata_reads() -> set[str]:
+    """CODATA quantities the package reads by name: codata.value("...") and config's _codata("...") with a literal
+    (the tests and the board itself left out)"""
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    names = set(codata.table())
+    out: set[str] = set()
+    for d, _, files in os.walk(root):
+        if os.sep + "tests" in d:
+            continue
+        for f in files:
+            if not f.endswith(".py") or f == "scoreboard.py":
+                continue
+            for n in ast.walk(ast.parse(open(os.path.join(d, f)).read())):
+                if isinstance(n, ast.Call) and n.args and isinstance(n.args[0], ast.Constant):
+                    fn = n.func.attr if isinstance(n.func, ast.Attribute) else getattr(n.func, "id", "")
+                    if fn in ("value", "_codata") and n.args[0].value in names:
+                        out.add(n.args[0].value)
+    return out
+
+
+def test_the_summary_adds_to_the_totals() -> None:
+    """Per data set the counts per class add to the total, and they are the table's own counts."""
+    board = _board()
+    s = board.summary()
+    rows = board.table()
+    assert set(s) == set(DATASETS)
+    for ds in DATASETS:
+        counted = collections.Counter(r.klass for r in rows if r.dataset == ds)
+        assert {k: s[ds][k] for k in board.CLASSES} == {k: counted.get(k, 0) for k in board.CLASSES}, ds
+        assert sum(s[ds][k] for k in board.CLASSES) == s[ds]["total"] == len(module_keys()[ds]), ds
+
+
+def test_the_classes_and_the_close_setting() -> None:
+    """The five classes as the board defines them, on numbers of our own: within one standard uncertainty; outside
+    it but within the relative bound config calls scoreboard_close (an interpretation, priced); further off; an exact
+    value met to the float's rounding. The bound is read from config, never typed in the board."""
+    board = _board()
+    s = config.setting("scoreboard_close")
+    assert s.kind == "interpretation" and "scoreboard_close" in config.PRICES
+    close = float(config.get("scoreboard_close"))
+    assert board.classify(1.5, 1.0, 1.0) == ("within error", 0.5, 0.5)
+    k, sig, rel = board.classify(1 + close / 2, 1.0, close / 10)
+    assert k == "close" and math.isclose(sig, 5) and math.isclose(rel, close / 2)
+    assert board.classify(1 + 2 * close, 1.0, close / 10)[0] == "missed"
+    assert board.classify(2.0, 2.0, 0.0)[0] == "within error" and board.classify(2.0, 2.0, 0.0)[1] is None
+    assert board.classify(2 * (1 + close / 2), 2.0, None)[0] == "close"
+    with config.override(scoreboard_close=close / 10):
+        assert board.classify(1 + close / 2, 1.0, close / 10)[0] == "missed"
+
+
+def main() -> int:
+    return run_module(globals())
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -60,5 +60,10 @@ def table2(parameter: str, data: str = BEST) -> tuple[float, float, float]:
     return _table2()[(parameter, data)]
 
 
+def table2_parameters(data: str = BEST) -> list[str]:
+    """the parameters Table 2 gives for one data combination, in the file's order (27 for each)"""
+    return [p for p, d in _table2() if d == data]
+
+
 def table2_data() -> list[str]:
     return sorted({d for _, d in _table2()})

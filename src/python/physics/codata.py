@@ -26,3 +26,14 @@ def value(quantity: str) -> tuple[float, float, str]:
 
 def edition() -> str:
     return next(iter(table().values()))['edition']
+
+
+def cut_off(quantity: str) -> float:
+    """one unit of the last printed digit of an exact value CODATA prints cut off ('5.670 374 419... e-8'), within
+    which the printed value meets the exact one; 0 for a value printed whole"""
+    text = table()[quantity]['value_text'].replace(' ', '')
+    if '...' not in text:
+        return 0.0
+    mantissa, _, exponent = text.replace('...', '').partition('e')
+    decimals = len(mantissa.split('.')[1]) if '.' in mantissa else 0
+    return 10.0 ** (int(exponent or 0) - decimals)

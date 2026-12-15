@@ -4,6 +4,8 @@
                       measured bindings: the evaluators' estimates (column me_systematics) are left out, and so are Z or
                       N below 2.
     binding(Z, N)     the measured binding in MeV, unrounded, the light nuclides included.
+    bindings()        {(Z, N): (binding, its uncertainty)} in MeV for every measured nuclide of two nucleons or more.
+    ground_spins()    {(Z, N): (J-pi text, J, parity, firm)} of every ground state the file gives a J-pi for.
 
 The measured levels (IAEA adopted levels, `registry/data/iaea_levels.csv`; run 2572):
 
@@ -65,6 +67,39 @@ def binding(Z: int, N: int) -> float:
     if r is None or not r['binding'].strip() or r['me_systematics'].strip() == 'Y':
         raise KeyError((Z, N))
     return float(r['binding']) / 1000 * (Z + N)
+
+
+@lru_cache(maxsize=1)
+def bindings() -> dict[tuple[int, int], tuple[float, float]]:
+    """{(Z, N): (binding, its standard uncertainty) in MeV} for every nuclide of two nucleons or more that the IAEA
+    gives a measured binding: binding(Z, N) unrounded (the light ones with Z or N below 2 included), and the file's
+    unc_ba (keV a nucleon) times A. The evaluators' estimates (me_systematics) are left out, as in ground_states(),
+    which is the part with Z and N of two or more, rounded."""
+    out: dict[tuple[int, int], tuple[float, float]] = {}
+    for (z, n), r in _first_rows().items():
+        try:
+            Z, N = int(z), int(n)
+        except ValueError:
+            continue
+        if Z + N < 2 or not r['binding'].strip() or r['me_systematics'].strip() == 'Y':
+            continue
+        out[(Z, N)] = (binding(Z, N), float(r['unc_ba']) / 1000 * (Z + N))
+    return out
+
+
+@lru_cache(maxsize=1)
+def ground_spins() -> dict[tuple[int, int], tuple[str, Fraction | None, int | None, bool]]:
+    """{(Z, N): (the file's J-pi text, J, parity, firm)} of the ground state of every nuclide whose J-pi the IAEA's
+    ground-state file gives (column jp), read by parse_jp; nuclides with or without a measured binding."""
+    out: dict[tuple[int, int], tuple[str, Fraction | None, int | None, bool]] = {}
+    for (z, n), r in _first_rows().items():
+        try:
+            Z, N = int(z), int(n)
+        except ValueError:
+            continue
+        if r['jp'].strip():
+            out[(Z, N)] = (r['jp'].strip(), *parse_jp(r['jp']))
+    return out
 
 
 # ---------------------------------------------------------------- the measured levels

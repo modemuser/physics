@@ -271,6 +271,16 @@ def _make_defaults() -> dict[str, Setting]:
             used_by=("modem.screening.inverse_alpha_at_zero_read_by_the_modem",),
         ),
         Setting(
+            name="scoreboard_close",
+            value=1e-3,
+            meaning="The scoreboard's 'close' (physics.scoreboard, 15 Dec): a value of the package outside the measured "
+                    "error but within this relative deviation of the measured value. One part in a thousand, proposed: "
+                    "past the one-loop room of the couplings read at the hinge, short of the per cent a tree-level law "
+                    "leaves; a reading of 'nearly there', not physics. Every other class is set by the measurement alone",
+            kind="interpretation",
+            used_by=("scoreboard.classify",),
+        ),
+        Setting(
             name="spin_screening_law",
             value=(Fraction(1, 3), Fraction(1, 12)),
             meaning="One-loop screening of a U(1) generator G by a field of spin s: c(s) = -(-1)^(2s) ((2s)^2 - 1/3) Tr G^2 "
@@ -349,6 +359,15 @@ def _make_defaults() -> dict[str, Setting]:
                     "of two, an involution, at each pair of the cycle; CRY-664), equal to the triangle's centre-and-arm table "
                     "|x| 1 + |lambda| (u P + conj(u) P^-1) (run 2609). Of the triangle's tables only this one has Q = 2/3; "
                     "its Gram tables give 1/2 and 5/9. 'centre_and_arm' builds the same table from the lengths",
+            kind="interpretation",
+            used_by=("particles.koide_table.table",),
+        ),
+        Setting(
+            name="family_phase_unit",
+            value="radian",
+            meaning="The families' phase alpha omega (hand_pairing) is read as an angle in radians, not as a part of the "
+                    "turn: with it the leptons' table gives m_mu/m_e and m_tau/m_mu within 1e-4 (run 2609). 'turn' reads "
+                    "the same alpha omega as alpha omega turns",
             kind="interpretation",
             used_by=("particles.koide_table.table",),
         ),
@@ -987,6 +1006,7 @@ def _prices() -> dict[str, NumberClass]:
         "strong_per_day": NumberClass("whole", 3, "3"),
         "gravity_halvings": NumberClass("whole", 120, "120 = the body"),
         "universe_combinations": NumberClass("whole", 1920, "1920"),
+        "scoreboard_close": NumberClass("rational", Fr(1, 1000), "1/1000: one part in a thousand"),
         **{n: NumberClass("switch") for n in ("lens_plane", "link_order", "world_meeting", "modem_placement", "net_potential", "coulomb_attraction", "jaynes_1s_target", "place_order",
                                                "observer_directions_continuous", "walk_turn_in_clock",
                                                "turn_inside_each_possibility", "tick_element", "one_i",

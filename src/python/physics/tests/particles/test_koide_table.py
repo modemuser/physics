@@ -230,6 +230,16 @@ def test_the_phase_is_alpha_omega_in_radians() -> None:
 
 # ---- F4: CRY-664's object ----------------------------------------------------------------------------------------------
 
+def test_the_phase_unit_is_a_setting() -> None:
+    """Reading alpha omega in radians is an interpretation counted once in config (family_phase_unit); read as a part
+    of the turn instead, the same alpha omega gives another table."""
+    from physics import config
+    assert config.get("family_phase_unit") == "radian"
+    T = K.table("leptons")
+    with config.override(family_phase_unit="turn"):
+        assert not _mat_zero(K.table("leptons") - T)
+
+
 def test_an_event_of_two_is_a_hermitian_involution_at_half_share() -> None:
     """s [[1, conj(u)], [u, -1]], |u| = 1: Hermitian, done twice gives back what went in; H^2 = 1 with the diagonal and
     the off-diagonal of one size fixes s^2 = 1/2."""

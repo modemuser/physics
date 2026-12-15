@@ -344,13 +344,16 @@ def phase_of_the_turn(sector: str) -> sp.Expr:
 
 
 TABLE_LAWS = {"events": events_table, "centre_and_arm": centre_and_arm_table}
+PHASE_UNITS = {"radian": lambda d: d, "turn": lambda d: d * alphabet.turn_exact()}
 
 
 def table(sector: str) -> sp.Matrix:
     """The sector's table at the sector's phase, by the law config.get("family_root_table") names (an interpretation,
-    counted once: the three events of two round the family cycle, or the same table from the triangle's lengths)."""
+    counted once: the three events of two round the family cycle, or the same table from the triangle's lengths), the
+    phase read in the unit config.get("family_phase_unit") names (an interpretation: radians)."""
     d = phase(sector)
-    return TABLE_LAWS[config.get("family_root_table")](sp.Rational(d.numerator, d.denominator))
+    delta = PHASE_UNITS[config.get("family_phase_unit")](sp.Rational(d.numerator, d.denominator))
+    return TABLE_LAWS[config.get("family_root_table")](delta)
 
 
 def _numeric(T: sp.Matrix) -> NDArray[np.complex128]:

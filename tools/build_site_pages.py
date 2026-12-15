@@ -35,9 +35,9 @@ from site_common import (  # noqa: E402
     nav_section_for,
     redirect_stub_html,
     section_line,
+    site_head_scripts,
     site_nav,
     site_version,
-    theme_init_script,
     theme_toggle_script,
 )
 
@@ -295,7 +295,7 @@ def render_shell(title: str, active: str, body: str, prefix: str = "", narrow: b
         "<meta charset='utf-8'>\n"
         "<meta name='viewport' content='width=device-width, initial-scale=1'>\n"
         f"<title>{html.escape(title)}</title>\n"
-        f"{theme_init_script()}\n"
+        f"{site_head_scripts()}\n"
         f"<link rel='stylesheet' href='{prefix}site.css'>\n"
         f"{mj}"
         "</head>\n"

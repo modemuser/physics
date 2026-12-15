@@ -622,7 +622,7 @@ class Pages:
         return body[:k + 5] + line + body[k + 5:] if k >= 0 else line + body
 
     def page(self, title, here, body):
-        init_js = _SC.theme_init_script() if _SC is not None else (
+        init_js = _SC.site_head_scripts() if _SC is not None else (
             "<script>try{var t=localStorage.getItem('eu-theme');"
             "if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>"
         )

@@ -164,7 +164,7 @@ def build(tex_name, out_name, page, title):
     tpl = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
-{site_common.theme_init_script()}
+{site_common.site_head_scripts()}
 <link rel="stylesheet" href="site.css">
 $math$
 $for(header-includes)$$header-includes$$endfor$

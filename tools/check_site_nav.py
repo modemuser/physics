@@ -28,6 +28,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from site_common import (  # noqa: E402
+    ANALYTICS_HEAD,
     SITE_HOME,
     SITE_NAV_EXTERNAL,
     SITE_SECTIONS,
@@ -375,6 +376,14 @@ def check_page(
         probs.append(f"{rel}: stylesheet missing Rule 7 external link ↗ rule")
     if "id='wbtheme'" not in bars[0] or "localStorage.setItem('eu-theme'" not in text:
         probs.append(f"{rel}: the theme button or its script is missing")
+
+    m_head = re.search(r"<head\b[^>]*>(.*?)</head>", text, re.S | re.I)
+    head_html = m_head.group(1) if m_head else re.split(r"<body\b", text, maxsplit=1, flags=re.I)[0]
+    if head_html.count(ANALYTICS_HEAD) != 1 or text.count("static.cloudflareinsights.com/beacon.min.js") != 1:
+        probs.append(
+            f"{rel}: analytics beacon missing or duplicated in <head> "
+            f"(head={head_html.count(ANALYTICS_HEAD)}, total={text.count('static.cloudflareinsights.com/beacon.min.js')})"
+        )
 
     scanner = _RepeatedNavScanner(site_dir, rel, _nav_targets())
     scanner.feed(text)

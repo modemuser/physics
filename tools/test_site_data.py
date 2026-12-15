@@ -417,6 +417,9 @@ def check_nav(site_dir: str) -> None:
             "<p>Read <a href='note.html'>the note</a> or <a href='method.html'>the method</a> in full.</p>"
         ))
         assert check_page(td, "index.html", good_body, cache) == []
+        from site_common import ANALYTICS_HEAD
+        assert any("analytics beacon" in pr for pr in check_page(td, "index.html", good_body.replace(ANALYTICS_HEAD, ""), cache))
+        assert any("analytics beacon" in pr for pr in check_page(td, "index.html", good_body.replace(ANALYTICS_HEAD, ANALYTICS_HEAD + ANALYTICS_HEAD), cache))
 
 
 def check_method(site_dir: str) -> None:

@@ -17,6 +17,13 @@ MATHJAX_HEAD = (
     "<script>window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\\\(', '\\\\)']] } };</script>\n"
     "<script id='MathJax-script' async src='https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js'></script>\n"
 )
+ANALYTICS_BEACON_TOKEN = "dafdeb4866864bf490d131c04b0de113"
+ANALYTICS_HEAD = (
+    "<!-- Cloudflare Web Analytics --><script type='module' "
+    "src='https://static.cloudflareinsights.com/beacon.min.js' "
+    f"data-cf-beacon='{{\"token\": \"{ANALYTICS_BEACON_TOKEN}\"}}'></script>"
+    "<!-- End Cloudflare Web Analytics -->"
+)
 
 SITE_CSS_BODY = """\
 @font-face {
@@ -1027,6 +1034,11 @@ def theme_init_script() -> str:
     )
 
 
+def site_head_scripts() -> str:
+    """Shared <head> scripts for every generated page: theme init and cookieless analytics beacon."""
+    return theme_init_script() + "\n" + ANALYTICS_HEAD
+
+
 def theme_toggle_script() -> str:
     """The menu's light/dark toggle button: switches between 'light' and 'dark' in Theme B, persists in
     localStorage ('eu-theme'), and dispatches an 'eu-theme' event on document for custom-canvas pages."""
@@ -1143,7 +1155,7 @@ def insert_site_nav(raw: str, active: str, prefix: str, fixed: bool = False, ext
     """Put the site's menu into a page made elsewhere (self-contained, its own styles): the theme script and the menu's
     stylesheet into <head>, the menu right after <body>, the theme button's script before </body>. With fixed, the
     bar is fixed at the top (for full-window pages that do not scroll); extra_css moves the page's own fixed parts."""
-    head = theme_init_script() + "\n" + site_nav_style() + ("\n<style>" + extra_css + "</style>" if extra_css else "")
+    head = site_head_scripts() + "\n" + site_nav_style() + ("\n<style>" + extra_css + "</style>" if extra_css else "")
     if "</head>" in raw:
         raw = raw.replace("</head>", head + "\n</head>", 1)
     elif "<body" in raw:

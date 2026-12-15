@@ -28,9 +28,9 @@ from site_common import (  # noqa: E402
     SITE_TITLE,
     insert_site_nav,
     section_line,
+    site_head_scripts,
     site_nav,
     site_version,
-    theme_init_script,
     theme_toggle_script,
 )
 
@@ -79,7 +79,7 @@ def render_page(title: str, body: str, mathjax: bool = True) -> str:
         "<meta charset='utf-8'>\n"
         "<meta name='viewport' content='width=device-width, initial-scale=1'>\n"
         f"<title>{html.escape(title)}</title>\n"
-        f"{theme_init_script()}\n"
+        f"{site_head_scripts()}\n"
         "<link rel='stylesheet' href='../site.css'>\n"
         f"{mj}"
         "</head>\n"

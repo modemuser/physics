@@ -363,6 +363,26 @@ def _make_defaults() -> dict[str, Setting]:
             used_by=("particles.koide_table.table",),
         ),
         Setting(
+            name="body_reads_own_field",
+            value=False,
+            meaning="A body does not read its own excess: of two bodies each rides the other's (CRY-2069; at first "
+                    "post-Newtonian order GR's regularisation says the same, Infeld; Blanchet 2014). True: the excess at "
+                    "the body diverges and spacetime.two_bodies computes nothing",
+            kind="put in",
+            used_by=("spacetime.two_bodies.acceleration", "spacetime.two_bodies.family_coefficients"),
+        ),
+        Setting(
+            name="moving_source_reading",
+            value="boosted rest field",
+            meaning="How a moving source's excess is read (CRY-2069): 'boosted rest field', its rest excess seen boosted "
+                    "((k, lam, mu) = (4, 4, 1)); or 'doppler links', weights D^k of the Doppler factor on E12's eight null "
+                    "links, growing with the arrivals, read at the retarded place, k = 4 forced by a conserved momentum. "
+                    "Both give the EIH law with the source factor 1 - 2u",
+            kind="put in",
+            used_by=("spacetime.two_bodies.reading", "spacetime.two_bodies.acceleration",
+                     "spacetime.two_bodies.forced_source_factor"),
+        ),
+        Setting(
             name="family_phase_unit",
             value="radian",
             meaning="The families' phase alpha omega (hand_pairing) is read as an angle in radians, not as a part of the "
@@ -1007,7 +1027,7 @@ def _prices() -> dict[str, NumberClass]:
         "gravity_halvings": NumberClass("whole", 120, "120 = the body"),
         "universe_combinations": NumberClass("whole", 1920, "1920"),
         "scoreboard_close": NumberClass("rational", Fr(1, 1000), "1/1000: one part in a thousand"),
-        **{n: NumberClass("switch") for n in ("lens_plane", "link_order", "world_meeting", "modem_placement", "net_potential", "coulomb_attraction", "jaynes_1s_target", "place_order",
+        **{n: NumberClass("switch") for n in ("body_reads_own_field", "moving_source_reading", "lens_plane", "link_order", "world_meeting", "modem_placement", "net_potential", "coulomb_attraction", "jaynes_1s_target", "place_order",
                                                "observer_directions_continuous", "walk_turn_in_clock",
                                                "turn_inside_each_possibility", "tick_element", "one_i",
                                                "reading_direction_is_hopf_image")},

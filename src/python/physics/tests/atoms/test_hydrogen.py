@@ -12,8 +12,9 @@ import numpy as np
 from numpy.typing import NDArray
 
 from physics.atoms import on_the_net
-from physics import config
+from physics import codata, config
 from physics.atoms import hydrogen
+from physics.tests.targets import expected_failure, run_module
 
 
 SLOW: list[str] = []
@@ -142,20 +143,14 @@ def test_CRY_NEW_22_top_down_carry_down_breaks_and_roundtrip() -> None:
     assert float(q_rt["free_walk_overlap_1s"]) < 0.99
 
 
-def test_CRY_NEW_23_scale_ratio_audit_miss_and_triangle_scaling() -> None:
-    """Neither alpha^-1 nor m_p/m_e is hit within 1% by single-k Lambda/Sigma spectral ratios; exact triangle scaling."""
+def test_CRY_NEW_23_scale_ratio_audit_counts_and_triangle_scaling() -> None:
+    """The look-elsewhere count of the single-k Lambda/Sigma spectral ratios (how many whole numbers 1..10000 lie within
+    1 per cent of a candidate) and the exact triangle scaling over the lens steps (facts of the package; whether a
+    candidate is alpha^-1 or m_p/m_e is the target below)."""
     sa: dict[str, Any] = hydrogen.scale_ratio_audit()
     le = sa["look_elsewhere_1_to_10000_within_1pct"]
     assert le["lambda_only"]["hits"] == 878
     assert le["lambda_plus_sigma"]["hits"] == 1655
-
-    assert sa["alpha_inv_comparison"]["lambda_only_best"]["hit_1pct"] is False
-    assert sa["alpha_inv_comparison"]["lambda_plus_sigma_best"]["hit_1pct"] is False
-    assert sa["mp_me_comparison"]["lambda_only_best"]["hit_1pct"] is False
-    assert sa["mp_me_comparison"]["lambda_plus_sigma_best"]["hit_1pct"] is False
-    assert sa["shared_k_best"]["hit_1pct"] is False
-    assert float(sa["alpha_inv_comparison"]["lambda_plus_sigma_best"]["abs_rel_error"]) > 0.01
-    assert float(sa["mp_me_comparison"]["lambda_plus_sigma_best"]["abs_rel_error"]) > 0.01
 
     for row in sa["triangle_vs_electron_axis_by_k"]:
         k = float(row["lens_steps"])
@@ -163,18 +158,34 @@ def test_CRY_NEW_23_scale_ratio_audit_miss_and_triangle_scaling() -> None:
         assert abs(float(row["side_over_electron"]) - math.sqrt(5.0 / 3.0) * (2.0 ** k)) < 1e-12
 
 
-def test_scale_ratio_audit_pins_alpha_and_mass_ratio() -> None:
-    """The best single-k ratios miss alpha^-1 by 1.914093 per cent and m_p/m_e (measured 1836.15267, back in the ledger on 13 Dec, CRY-NEW-178) by 2.461141 per cent. Pinned to 1e-6 in
-    relative error; 1 per cent on either put-in moves its miss by about 0.01, so a changed put-in cannot pass unseen.
-    The values are what the code computes now (not a fit)."""
-    sa: dict[str, Any] = hydrogen.scale_ratio_audit()
-    assert abs(float(sa["alpha_inv_comparison"]["lambda_plus_sigma_best"]["abs_rel_error"]) - 0.01914093365444844) < 1e-6
-    assert abs(float(sa["mp_me_comparison"]["lambda_plus_sigma_best"]["abs_rel_error"]) - 0.024611405859643658) < 1e-6
+_CODATA = {"alpha_inv_comparison": "inverse fine-structure constant", "mp_me_comparison": "proton-electron mass ratio"}
+
+
+def _lens_step_today() -> str:
+    sa = hydrogen.scale_ratio_audit()
+    parts = []
+    for key, name in _CODATA.items():
+        best, want = sa[key]["lambda_plus_sigma_best"], codata.value(name)[0]
+        parts.append(f"{name} {want}: the closest single-k ratio {best['form']} at k = {best['k']}, {best['value']:.6g}, "
+                     f"{100 * (best['value'] / want - 1):+.4f} per cent")
+    shared = sa["shared_k_best"]
+    return "; ".join(parts) + f"; one k for both: {100 * shared['abs_rel_error']:.2f} per cent at best"
+
+
+@expected_failure(_lens_step_today())
+def test_target_alpha_inverse_and_the_mass_ratio_come_from_one_lens_step() -> None:
+    """Target (CODATA 2022, CRY-NEW-23): alpha^-1 and m_p/m_e each come from a single-k ratio of the Lambda and Sigma
+    spectra (one lens step, no rounded exponent) within CODATA's standard uncertainty."""
+    sa = hydrogen.scale_ratio_audit()
+    for key, name in _CODATA.items():
+        want, s, _ = codata.value(name)
+        assert abs(sa[key]["lambda_plus_sigma_best"]["value"] - want) <= s, name
+
+
+def main() -> int:
+    return run_module(globals())
 
 
 if __name__ == "__main__":
-    import time
-    for name, fn in sorted((n, f) for n, f in globals().items() if n.startswith("test_") and callable(f)):
-        t0 = time.time()
-        fn()
-        print(f"ok  {name}  ({time.time() - t0:.2f} s)")
+    import sys
+    sys.exit(main())

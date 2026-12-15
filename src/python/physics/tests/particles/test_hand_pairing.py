@@ -57,7 +57,9 @@ def test_lepton_rule_against_measured() -> None:
 
 
 def test_rules_tried_on_the_leptons() -> None:
-    """Seven earlier rules miss 2/9 on the leptons; the eighth, the day's joined pairs, is the only one that gives it."""
+    """Of eight rules tried on the leptons, only the eighth, the day's joined pairs, gives delta = 2/9; the seven earlier
+    give other values (facts of the package: 2/9 is the rule's own number; that it is the measured leptons' is
+    test_lepton_rule_against_measured)."""
     tried = H.lepton_rules_tried()
     hits = [k for k, v in tried.items() if v == frozenset({Fraction(2, 9)})]
     assert hits == ["joined by the day"], tried
@@ -92,18 +94,27 @@ def test_quark_rule_values() -> None:
     assert H.rule_r_squared("down", "shares") == frozenset({Fraction(13, 25)})
 
 
-def test_quark_rule_misses() -> None:
-    """Q3, Q4: no hit for delta or r in any branch (all-positive and the lightest root negative) at either scale, under
-    either amplitude law. At one scale (the rule's scale) the rule's delta is 4.06 times the up triple's and 2.38 times
-    the down triple's, 13.7 and 30.3 scheme spreads away; the hits chance gives over the 8 delta entries: 0.15."""
+def _quark_rule_today() -> str:
+    parts = []
     for law in H.R_LAWS:
         v = H.quark_verdict(law)
-        for sector in ("up", "down"):
-            assert v[sector]["delta_hits"] == 0 and v[sector]["r_hits"] == 0, (law, sector)
-            assert v[sector]["entries"] == 4
-        assert 4.05 < v["up"]["delta_ratio"] < 4.06 and 2.38 < v["down"]["delta_ratio"] < 2.39
-        assert 13 < v["up"]["delta_in_spreads"] < 14 and 30 < v["down"]["delta_in_spreads"] < 31
-        assert 0.14 < v["up"]["delta_chance"] + v["down"]["delta_chance"] < 0.16
+        hits = ", ".join(f"{s} {v[s]['delta_hits']} delta and {v[s]['r_hits']} r hits of {v[s]['entries']} entries"
+                         for s in ("up", "down"))
+        parts.append(f"{law}: {hits}")
+    v = H.quark_verdict()
+    return ("; ".join(parts) + f"; at one scale the rule's delta is {v['up']['delta_ratio']:.2f} times the up triple's "
+            f"and {v['down']['delta_ratio']:.2f} times the down triple's, {v['up']['delta_in_spreads']:.1f} and "
+            f"{v['down']['delta_in_spreads']:.1f} scheme spreads away; the hits chance gives over the 8 delta entries: "
+            f"{v['up']['delta_chance'] + v['down']['delta_chance']:.2f}")
+
+
+@expected_failure(_quark_rule_today())
+def test_target_the_rule_lands_in_each_quark_triples_window() -> None:
+    """Target (PDG, the quark masses at their quoted scales and run to one scale; predictions Q3, Q4): under one of the
+    two amplitude laws, the rule's (delta, r) lands in each quark sector's window, max(2 PDG errors, scheme spread),
+    on some branch (all positive, or the lightest root negative) at some scale."""
+    assert any(all(v[s]["delta_hits"] and v[s]["r_hits"] for s in ("up", "down"))
+               for v in (H.quark_verdict(law) for law in H.R_LAWS))
 
 
 def test_quark_mass_ratios_of_the_form() -> None:
@@ -171,15 +182,35 @@ def test_no_pair_of_roots_reaches_the_quark_angles() -> None:
         assert 0.57 < H.needed_u(QA.triple("minus_down", scale).delta) < 0.61
 
 
-def test_one_hop_a_colour_guide() -> None:
+def test_one_hop_a_colour_gives_these_deltas() -> None:
     """A guide, not fixed by the structure: delta = sigma_e sigma_o/3 for the quarks (one hop instead of one tick) gives
-    0.0824 (up) and 0.0833 (down). Up: inside the scheme spread at the quoted scales (both branches), 1.6 and 1.1
-    spreads off at one scale; down: 4.5 to 11.9 spreads off. A hit at the quoted scales only, where the scheme spread
-    is the window."""
+    0.0824 (up) and 0.0833 (down) (facts of the package; where they land against the PDG's triples is below)."""
+    v = H.hop_variant()
+    for sector, want in (("up", 0.0824), ("down", 0.0833)):
+        (u,) = H.rule_u(sector)
+        assert float(QA.side_product(u) / QA.HOPS_A_TICK) == v[sector, "common"]["delta"]
+        assert math.isclose(v[sector, "common"]["delta"], want, abs_tol=10 ** -4), (sector, v[sector, "common"])
+
+
+def test_one_hop_a_colour_lands_in_the_up_triples_window_at_the_quoted_scales() -> None:
+    """Agreement, at the quoted scales only, where the scheme spread is the window: the one-hop delta of the up sector
+    lies within max(2 PDG errors, scheme spread) of the up triple's, on both branches."""
     v = H.hop_variant()
     assert v["up", "quoted"]["hit"] and v["minus_up", "quoted"]["hit"]
-    assert not v["up", "common"]["hit"] and not v["minus_up", "common"]["hit"]
-    assert not any(v[b, s]["hit"] for b in ("down", "minus_down") for s in ("quoted", "common"))
+
+
+def _hop_today() -> str:
+    v = H.hop_variant()
+    return "the one-hop delta against each triple, in scheme spreads: " + ", ".join(
+        f"{b} {s} {x['in_spreads']:+.1f}" + (" (in the window)" if x["hit"] else "") for (b, s), x in sorted(v.items()))
+
+
+@expected_failure(_hop_today())
+def test_target_one_hop_a_colour_lands_in_every_quark_triples_window() -> None:
+    """Target (PDG, the quark masses at their quoted scales and run to one scale): the one-hop delta lands in every
+    quark triple's window, max(2 PDG errors, scheme spread), on both branches and at both scales."""
+    assert all(x["hit"] for x in H.hop_variant().values())
+
 
 def main() -> int:
     return run_module(globals())

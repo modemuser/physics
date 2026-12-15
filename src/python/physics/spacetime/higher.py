@@ -2,9 +2,14 @@
 
 Generalises the screen's null-link kinematics, d-dimensional sphere area and Green's function fall-off,
 Tangherlini black holes from the modem's shares (d >= 3), Coxeter-boost shares, and d = 3 uniqueness.
+
+The other link sets at E16, seen from ours (run 2245, CRY-2095): E16's eight null links with Gram 1 - J, a set of our
+kind the span of four of them (ours E12's four), what two sets share, where a link outside ours lands, and the overlap
+of whole sets (the product of their principal cosines), exactly.
 """
 from __future__ import annotations
 
+import itertools
 import math
 from fractions import Fraction
 from typing import Any, Sequence
@@ -15,7 +20,7 @@ from numpy.typing import NDArray
 from physics import spacetime
 from physics.alphabet import BETH, DALETH
 from physics.e8 import series as S
-from physics.counts import RANK, REFLECTIONS
+from physics.counts import LINKS, RANK, REFLECTIONS
 
 
 def space_dim(n: int) -> int:
@@ -194,3 +199,121 @@ def coxeter_boost_state(n: int, turns: int = 1) -> dict[str, Any]:
         "has_step": spacetime.has_step(k),
         "turns_available": spacetime.turns_available(k),
     }
+
+
+# -- the other link sets at E16, seen from ours (run 2245, CRY-2095) --------------------------------------------------
+# E16 = E8 and eight null links (n = RANK + RANK): their Gram is 1 - J (CRY-1609). A link set of our kind is the span of
+# LINKS of them (CRY-899); ours, A, is E12's LINKS links, the first of E16's. A vector is written by its coefficients on
+# the eight links; every product is taken with the Gram.
+
+E16 = RANK + RANK
+
+
+def _gram(links: Sequence[int], other: Sequence[int] | None = None) -> list[list[Fraction]]:
+    g = spacetime.link_gram(E16)
+    return [[g[i][j] for j in (links if other is None else other)] for i in links]
+
+
+def _ours() -> tuple[int, ...]:
+    return tuple(range(LINKS))
+
+
+def _solve(m: list[list[Fraction]], b: list[Fraction]) -> list[Fraction]:
+    """the exact solution of m x = b (m invertible), by Gauss-Jordan elimination in fractions"""
+    a = [row[:] + [v] for row, v in zip(m, b)]
+    n = len(a)
+    for c in range(n):
+        p = next(r for r in range(c, n) if a[r][c] != 0)
+        a[c], a[p] = a[p], a[c]
+        for r in range(n):
+            if r != c and a[r][c] != 0:
+                f = a[r][c] / a[c][c]
+                a[r] = [x - f * y for x, y in zip(a[r], a[c])]
+    return [a[i][n] / a[i][i] for i in range(n)]
+
+
+def project_on_links(v: Sequence[Fraction | int], links: Sequence[int]) -> tuple[Fraction, ...]:
+    """the orthogonal projection of v (coefficients on E16's eight links) onto the span of `links` (two or more, whose
+    Gram is invertible), as coefficients on the eight links"""
+    g = spacetime.link_gram(E16)
+    rhs = [sum((g[i][k] * Fraction(v[k]) for k in range(len(g))), Fraction(0)) for i in links]
+    c = _solve(_gram(links), rhs)
+    out = [Fraction(0)] * len(g)
+    for ci, i in zip(c, links):
+        out[i] += ci
+    return tuple(out)
+
+
+def _link(i: int) -> tuple[int, ...]:
+    return tuple(int(k == i) for k in range(E16 - RANK))
+
+
+def _sum_of(links: Sequence[int]) -> tuple[int, ...]:
+    return tuple(int(k in links) for k in range(E16 - RANK))
+
+
+def _multiple_of(v: Sequence[Fraction], w: Sequence[int]) -> Fraction:
+    """c with v = c w (w with a non-zero entry); raises when v is no multiple of w"""
+    i = next(k for k, x in enumerate(w) if x)
+    c = Fraction(v[i]) / w[i]
+    if any(Fraction(a) != c * b for a, b in zip(v, w)):
+        raise ValueError(f"{v} is not a multiple of {w}")
+    return c
+
+
+def shared_signature(k: int) -> tuple[int, int, int]:
+    """(positive, negative, zero) of the Gram on k of E16's links: the span two link sets share when they share k links
+    (CRY-2095): a (k - 1) + 1 spacetime for k >= 2, a ray of light for k = 1"""
+    ev = np.linalg.eigvalsh(np.array(_gram(tuple(range(k))), dtype=float))
+    tol = 10 ** -9
+    return int((ev > tol).sum()), int((ev < -tol).sum()), int((abs(ev) <= tol).sum())
+
+
+def outside_link_projections() -> dict[int, Fraction]:
+    """for every link j outside ours, c with P_A(n_j) = c T_A, T_A the sum of our links: where it lands in ours"""
+    A = _ours()
+    return {j: _multiple_of(project_on_links(_link(j), A), _sum_of(A)) for j in range(len(A), E16 - RANK)}
+
+
+def squared_length_of_the_outside_link() -> Fraction:
+    """<c T_A, c T_A> of an outside link's projection (one value for every outside link): negative, time-like"""
+    (c,) = set(outside_link_projections().values())
+    t = _sum_of(_ours())
+    g = spacetime.link_gram(E16)
+    return c * c * sum((g[i][j] * t[i] * t[j] for i in range(len(t)) for j in range(len(t))), Fraction(0))
+
+
+def all_links_on_every_set() -> Fraction:
+    """c with P_S(sum of the eight links) = c T_S, the same for every link set S of our kind: one rest frame for all"""
+    every = _sum_of(tuple(range(E16 - RANK)))
+    (c,) = {_multiple_of(project_on_links(every, S), _sum_of(S))
+            for S in itertools.combinations(range(E16 - RANK), LINKS)}
+    return c
+
+
+def set_overlap(B: Sequence[int], A: Sequence[int] | None = None) -> Fraction:
+    """the product of the principal cosines between link sets A (ours by default) and B: |det G_AB| /
+    sqrt|det G_AA det G_BB|, exact (the root is whole on E16's sets)"""
+    A = _ours() if A is None else tuple(A)
+    num = abs(spacetime.det(_gram(A, B)))
+    den2 = abs(spacetime.det(_gram(A)) * spacetime.det(_gram(tuple(B))))
+    root = math.isqrt(int(den2))
+    if Fraction(root * root) != den2:
+        raise ValueError(f"the overlap of {A} and {B} is not rational: det product {den2}")
+    return num / root
+
+
+def overlaps_by_shared_links() -> dict[int, list[Fraction]]:
+    """k -> the overlaps with ours of every link set of our kind sharing k links with ours"""
+    A = _ours()
+    out: dict[int, list[Fraction]] = {}
+    for B in itertools.combinations(range(E16 - RANK), LINKS):
+        out.setdefault(len(set(A) & set(B)), []).append(set_overlap(B))
+    return out
+
+
+def overlap_of_the_others() -> Fraction:
+    """the sum of the overlaps with ours of the other link sets of our kind: how much of them overlaps ours, in units
+    of ours (the lead CRY-2095 reads it as the weight of the others, dark matter; that reading is not in the package)"""
+    by_k = overlaps_by_shared_links()
+    return sum((sum(v, Fraction(0)) for k, v in by_k.items() if k != LINKS), Fraction(0))

@@ -4,7 +4,8 @@ The constructions were fixed here and in the run's lab notes before any comparis
 line a charged lepton root ticking with the lifted tick; an external field inserted at one tick, as the charge Q or as
 the turn J (the screen's turn, or E9's theta); g = g_Dirac x the loop's change of the turn's coupling over the charge's;
 the photon either as its Cartan element (keeps the root) or as its twelve roots (six chronon pairs) standing as corners.
-Exploring: a match is a guide; misses stay as tests."""
+Exploring: a match is a guide; a target the package does not reach is a test that states it, marked an expected
+failure (rule 14)."""
 from __future__ import annotations
 
 import math
@@ -138,7 +139,7 @@ def test_two_loops() -> None:
     assert _series("e", DAY, A.turn)[0][4] != _series("e", 2 * DAY, A.turn)[0][4]
 
 
-def test_against_schwinger_a_miss_by_ten() -> None:
+def test_the_one_loop_coefficient_on_the_discrete_day() -> None:
     """With alpha = g_c^2 the one-loop coefficient on the discrete day is 8/5 (theta's turn, e): in units of
     Schwinger's 1/(2 pi), 16 pi/5 = 10.05; with the screen's turn the mean over the five e is 13, 2 pi 13 = 81.7. The 8/5
     is rational: the sum over a finite day supplies no pi. (Facts of the package; Schwinger's coefficient and the

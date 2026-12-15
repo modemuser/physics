@@ -4,7 +4,8 @@
 gamma0 = 6 C_F, alpha_s = strong_per_day/day read at m_Z) and delta(mu), r(mu) read from 2 GeV to the Planck mass,
 all six at one scale and with each heavy quark held at its own mass below it; the crossings of the Dirac table's
 angles against the package's own scales. (2) Colour: SU(3)'s invariant ratios on the Dirac table's angle, counted,
-at three schemes. Misses are kept as tests that state the miss."""
+at three schemes. A target the package does not reach is a test that states it, marked an expected failure
+(rule 14)."""
 from __future__ import annotations
 
 import math
@@ -17,6 +18,7 @@ from physics.particles import hand_pairing as H
 from physics.particles import measured as M
 from physics.particles import quark_angle as K
 from physics.particles import quark_colour as C
+from physics.tests.targets import expected_failure, run_module
 
 QUARK_BRANCHES = ("up", "minus_up", "down", "minus_down")
 
@@ -72,21 +74,34 @@ def test_held_at_their_own_mass_the_angle_moves_below_the_top_only() -> None:
     assert abs(C.angle_at("up", K.LIGHT_SCALE, "decoupled")[1] - 0.07367) < 1e-4
 
 
-def test_the_running_never_reaches_the_dirac_tables_angle() -> None:
-    """The verdict on (1): in neither convention, at no scale from 2 GeV to the Planck mass, does a quark angle reach its
-    sector's Dirac-table angle (546/2209, 650/2601), the colour-summed angle, a quarter or the leptons' 2/9. At every
-    scale of the package above the top the angle is the one-scale angle: a factor 4.06 (up) and 2.38 (down) below."""
-    v = C.run_verdict()
-    for (branch, convention, target), hits in v.items():
-        if target != "floor":
-            assert hits == [], (branch, convention, target, hits)
-    for branch, sector in C.BRANCHES.items():
-        rule = float(next(iter(H.rule_delta(sector))))
+def test_above_the_top_the_running_angle_is_the_one_scale_angle() -> None:
+    """Held at their own masses, the six quarks above the top run together: at every scale of the package from m_t(m_t)
+    to the Planck mass each branch's angle is its one-scale angle (a fact of the running; whether the running reaches
+    the Dirac table's angle is the target below)."""
+    for branch in C.BRANCHES:
+        one_scale = K.triple(branch, "common").delta
         for name, mu in C.package_scales().items():
             if mu >= C.own_masses()["t"][0]:
-                assert C.angle_at(branch, mu, "decoupled")[1] < 0.7 * rule, (branch, name)
-    assert abs(float(next(iter(H.rule_delta("up")))) / K.triple("up", "common").delta - 4.06) < 0.01
-    assert abs(float(next(iter(H.rule_delta("down")))) / K.triple("down", "common").delta - 2.38) < 0.01
+                assert math.isclose(C.angle_at(branch, mu, "decoupled")[1], one_scale, rel_tol=10 ** -12), (branch, name)
+
+
+def _running_today() -> str:
+    v = C.run_verdict()
+    found = sum(len(h) for (_, _, t), h in v.items() if t != "floor")
+    ratios = ", ".join(f"{s} {float(next(iter(H.rule_delta(s)))) / K.triple(s, 'common').delta:.2f}" for s in ("up", "down"))
+    return (f"{found} crossings of the Dirac table's angle, the colour-summed angle, a quarter or the leptons' 2/9 in "
+            f"either convention from 2 GeV to the Planck mass; above the top the angle is the one-scale angle, the "
+            f"Dirac table's angle over it: {ratios}")
+
+
+@expected_failure(_running_today())
+def test_target_the_running_quark_angle_reaches_the_dirac_tables_angle() -> None:
+    """Target (PDG, the quark masses run with the package's one-loop QCD; prediction (1) of run 2579): at some scale
+    from 2 GeV to the Planck mass, in one of the two conventions, each quark branch's angle crosses its sector's
+    Dirac-table angle (546/2209 up, 650/2601 down), its colour-summed angle, a quarter or the leptons' 2/9."""
+    v = C.run_verdict()
+    assert all(any(v[branch, conv, t] for conv in C.CONVENTIONS for t in C.targets(sector) if t != "floor")
+               for branch, sector in C.BRANCHES.items())
 
 
 def test_the_minus_down_branch_crosses_the_floor_just_below_the_bottom() -> None:
@@ -173,8 +188,9 @@ def test_colour_verdict_and_the_count() -> None:
     assert C.shared_factor() == {"quoted": [], "common": [], "pole": []}
 
 
+def main() -> int:
+    return run_module(globals())
+
+
 if __name__ == "__main__":
-    for name in sorted(n for n in globals() if n.startswith("test_")):
-        globals()[name]()
-        print(f"ok  {name}")
-    sys.exit(0)
+    sys.exit(main())

@@ -558,8 +558,8 @@ CONSTANTS: dict[str, dict] = {
         "ties": ("mass",),
         "holon": (r"mirror roots of equal weight: both days $15$, ratio $1$", T + "nuclei/test_day_split.py::test_nucleon_and_lepton_days_split_15"),
         "holons": None, "waves": None, "projection": None, "screen": None,
-        "lens": (r"the net's single-step scale ratios: none reaches $m_p/m_e$ (a negative audit against CODATA)",
-                 T + "atoms/test_hydrogen.py::test_scale_ratio_audit_pins_alpha_and_mass_ratio"),
+        "lens": (r"the net's single-step scale ratios: none reaches $m_p/m_e$ (a target against CODATA, not reached)",
+                 T + "atoms/test_hydrogen.py::test_target_alpha_inverse_and_the_mass_ratio_come_from_one_lens_step"),
         "einstein": None, "quantum": None, "statistical": None, "newton": None,
     },
     r"$m_\mu/m_e$, $m_\tau/m_\mu$": {

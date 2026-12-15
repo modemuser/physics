@@ -13,6 +13,8 @@ from physics import alphabet, config, spacetime
 from physics.alphabet import BETH, DALETH
 from physics.e8 import series as S
 from physics.spacetime import higher as H
+from physics.spacetime import measured as PL
+from physics.tests.targets import expected_failure, run_module
 
 HIGHER = (10, 11, 13, 14, 15, 16)
 
@@ -185,12 +187,66 @@ def test_d_equals_3_uniqueness_cannot_be_above_e9() -> None:
     assert spacetime.stages_of_our_kind(8, 4) == 70
 
 
+# ---- the other link sets at E16, seen from ours (run 2245, CRY-2095) --------------------------------------------------
+
+def test_link_sets_at_e16_share_the_span_of_their_common_links() -> None:
+    """E16's eight null links have Gram 1 - J (CRY-1609); a link set of our kind is the span of four of them, 70 sets
+    (CRY-899). Two sets that share k links share exactly the span of those links: a (k - 1) + 1 spacetime for k >= 2,
+    a ray of light for k = 1 (signature (positive, negative, zero) of the Gram on k links)."""
+    assert H.shared_signature(1) == (0, 0, 1)
+    for k in (2, 3, 4):
+        assert H.shared_signature(k) == (k - 1, 1, 0), k
+
+
+def test_a_link_outside_ours_lands_at_rest() -> None:
+    """Every link outside our set projects onto our set as T/3, T the sum of our four links: time-like, along our own
+    time (at rest), squared length -4/3; the sum of all eight links lands on every set as (7/3) T_S."""
+    for j, proj in H.outside_link_projections().items():
+        assert proj == Fraction(1, 3), j
+    assert H.squared_length_of_the_outside_link() == Fraction(-4, 3)
+    assert H.all_links_on_every_set() == Fraction(7, 3)
+
+
+def test_the_overlap_of_whole_link_sets() -> None:
+    """The product of the principal cosines between our set A and another B, |det G_AB| / sqrt|det G_AA det G_BB|, is
+    1, 1/3, 0, 0, 0 for k = 4, 3, 2, 1, 0 shared links, on 1, 16, 36, 16, 1 sets; over all 70 it sums to 19/3, over the
+    other 69 to 16/3 (facts of the package; that 16/3 is the measured ratio of dark to ordinary matter is the target
+    below, a lead: CRY-2095)."""
+    by_k = H.overlaps_by_shared_links()
+    assert {k: len(v) for k, v in by_k.items()} == {4: 1, 3: 16, 2: 36, 1: 16, 0: 1}
+    assert {k: set(v) for k, v in by_k.items()} == {4: {1}, 3: {Fraction(1, 3)}, 2: {0}, 1: {0}, 0: {0}}
+    assert H.overlap_of_the_others() == Fraction(16, 3)
+
+
+def _planck_dark_to_ordinary() -> tuple[float, float]:
+    """Omega_c h^2 / Omega_b h^2 from Planck 2018 VI Table 2 (spacetime.measured's default data combination), with its
+    error from the two 68 per cent errors (their correlation left out)"""
+    c, cp, cm = PL.table2("omega_c")
+    b, bp, bm = PL.table2("omega_b")
+    r = c / b
+    return r, r * math.hypot(max(cp, cm) / c, max(bp, bm) / b)
+
+
+def _dark_today() -> str:
+    r, e = _planck_dark_to_ordinary()
+    others = H.overlap_of_the_others()
+    return (f"the package has no law for the weight with which another link set's content counts in ours; read as the "
+            f"overlap of whole sets (product of principal cosines, linear, equal content in every set: the lead "
+            f"CRY-2095, chosen after the five weights of CRY-1518) the other 69 weigh {others} = {float(others):.4f} "
+            f"of ours, {(float(others) - r) / e:+.2f} errors from Planck's {r:.4f} +- {e:.4f} ({PL.BEST})")
+
+
+@expected_failure(_dark_today())
+def test_target_the_dark_to_ordinary_ratio_is_plancks() -> None:
+    """Target (Planck 2018 VI, Table 2, spacetime.measured): the ratio of cold dark to ordinary matter,
+    Omega_c h^2 / Omega_b h^2, comes from the package within Planck's error: the weight of the other link sets in ours,
+    from a law of how another set's content is read here (H-147)."""
+    r, e = _planck_dark_to_ordinary()
+    assert abs(float(H.dark_to_ordinary()) - r) <= e
+
+
 def main() -> int:
-    for k, t in list(globals().items()):
-        if k.startswith("test_"):
-            t()
-            print("ok", k, flush=True)
-    return 0
+    return run_module(globals())
 
 
 if __name__ == "__main__":

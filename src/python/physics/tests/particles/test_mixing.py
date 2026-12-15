@@ -16,6 +16,7 @@ import sys
 import numpy as np
 
 from physics import alphabet
+from physics.particles import measured as PM
 from physics.particles import mixing as X
 from physics.tests.targets import expected_failure, run_module
 
@@ -203,22 +204,46 @@ def test_measured_pmns_matrix_is_unitary() -> None:
     assert all(math.isclose(a[k], m[k]) for k in a)
 
 
+def _type_one_splitting_ratios() -> set[float]:
+    return {X.pmns_result(fam, orbit)["splitting_ratio"] for fam in ((1, 2, 3), (1, 2, 4))
+            for orbit in range(X.ring_orbit_count())}
+
+
 def test_charged_leptons_and_neutrinos() -> None:
     """The charged leptons' own table is the quarks' shape (15 (0, sqrt3, sqrt3)); with every e as a partner
     15 (sqrt2 - 1, sqrt3, sqrt2 + 1). The light neutral table of type I (each of the four ring orbits standing) is not
     degenerate: its splitting ratio (m2^2 - m1^2)/(m3^2 - m2^2) takes the four values 0.308, 0.686, 1.119, 3.445 over
-    the orbits and the two triples, against 0.0311 measured."""
+    the orbits and the two triples (facts of the package; the measured ratio is the target below)."""
     assert np.allclose(X.singular_values(X.family_matrix("leptons")), X.ENTRY * np.array([0, ROOT3, ROOT3]))
     assert np.allclose(X.singular_values(X.family_matrix("leptons", partners="all")),
                        X.ENTRY * np.array([ROOT2 - 1, ROOT3, ROOT2 + 1]))
-    ratios = set()
     for fam in ((1, 2, 3), (1, 2, 4)):
         for orbit in range(X.ring_orbit_count()):
-            r = X.pmns_result(fam, orbit)
-            assert len(r["levels_nu"]) == 3
-            ratios.add(round(r["splitting_ratio"], 3))
-    assert ratios == {0.308, 0.686, 1.119, 3.445}
-    assert math.isclose(X.measured_pmns()["splitting_ratio"], 0.0311, abs_tol=10 ** -4)
+            assert len(X.pmns_result(fam, orbit)["levels_nu"]) == 3
+    assert {round(r, 3) for r in _type_one_splitting_ratios()} == {0.308, 0.686, 1.119, 3.445}
+
+
+def _measured_splitting_ratio() -> tuple[float, float]:
+    """Delta m^2_21 / Delta m^2_32 (normal ordering), read from particles.measured, with its error"""
+    pm = PM.pmns("normal")
+    a, b = pm["dm2_21"], pm["dm2_32"]
+    ea, eb = max(a.error_positive, a.error_negative), max(b.error_positive, b.error_negative)
+    r = a.value / b.value
+    return r, r * math.hypot(ea / a.value, eb / b.value)
+
+
+def _splitting_today() -> str:
+    r, e = _measured_splitting_ratio()
+    got = ", ".join(f"{x:.3f}" for x in sorted({round(x, 3) for x in _type_one_splitting_ratios()}))
+    return f"the type-I table's ratio takes {got} over the orbits and the two triples, against {r:.4f} +- {e:.4f}"
+
+
+@expected_failure(_splitting_today())
+def test_target_the_neutrino_splitting_ratio_is_the_measured() -> None:
+    """Target (PDG, particles.measured.pmns, normal ordering): the light neutral table of type I, on a triple and a ring
+    orbit, gives the ratio of the splittings Delta m^2_21 / Delta m^2_32 within its error."""
+    r, e = _measured_splitting_ratio()
+    assert any(abs(x - r) <= e for x in _type_one_splitting_ratios())
 
 
 def test_the_pmns_tries_give_these_angles() -> None:

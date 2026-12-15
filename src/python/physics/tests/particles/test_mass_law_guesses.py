@@ -12,6 +12,7 @@ from fractions import Fraction
 from physics.modem import unification
 from physics.particles import composites as C
 from physics.particles import mass_law_guesses as G
+from physics.particles import measured as PM
 from physics.particles import quark_angle as QA
 from physics.tests.targets import expected_failure, run_module
 
@@ -47,12 +48,18 @@ def test_the_higgs_pair_sits_at_the_hinges_u() -> None:
     assert abs(h["ratio_squared"] - 12 / 5) < 1e-12
 
 
-def test_higgs_from_the_pair_against_measured() -> None:
-    """m_H = sqrt(12/5) m_W: with the measured W 124.50 GeV, -0.51 per cent (-5.7 Higgs errors); with the package's
-    W (alpha_W = 1/30) 123.44 GeV, -1.35 per cent. A guide: within the one per cent window only on the measured W."""
+def _higgs_pair_today() -> str:
     h = G.higgs_from_pair()
-    assert -0.0052 < h["measured W rel"] < -0.0050 and -5.8 < h["measured W pull"] < -5.6
-    assert -0.0137 < h["package W rel"] < -0.0134
+    return "; ".join(f"with the {w} {h[w]:.2f} GeV, {100 * h[w + ' rel']:+.2f} per cent ({h[w + ' pull']:+.1f} Higgs errors)"
+                     for w in ("measured W", "package W"))
+
+
+@expected_failure(_higgs_pair_today())
+def test_target_the_higgs_pair_gives_the_measured_higgs_mass() -> None:
+    """Target (PDG, particles.measured): m_H = sqrt(12/5) m_W, the Higgs pair over the W root, gives the measured Higgs
+    mass within its error, with the measured W or the package's W (alpha_W = 1/30)."""
+    h = G.higgs_from_pair()
+    assert any(abs(h[w + " pull"]) <= 1 for w in ("measured W", "package W"))
 
 
 def test_the_four_higgs_families() -> None:
@@ -104,8 +111,13 @@ def _uniform_forms_today() -> str:
     rms = sorted(f["rms"] for f in forms.values())
     best = forms[G.best_form()]
     worst = max(abs(x) for x in best["residuals"].values())
+    res = G.uniform_form("mass", "measured")["residuals"]
+    sectors = ", ".join(f"{name} {res[G.FAMILY[name][0]]:+.2f}" for name in ("leptons", "up", "down"))
+    bosons = ", ".join(f"{k} {res[k]:+.2f}" for k in ("W", "Z", "H"))
     return (f"every rms of log10(m/m_measured) between {rms[0]:.2f} and {rms[-1]:.2f} decades; the best law-like form "
-            f"{G.best_form()} {best['rms']:.2f}, its worst particle {worst:.2f} decades off the PDG's mass")
+            f"{G.best_form()} {best['rms']:.2f}, its worst particle {worst:.2f} decades from the PDG's mass; with the "
+            f"measured (delta, r) a sector the residual is one number a sector ({sectors}; {bosons} decades): g on "
+            f"the sides does not carry the sector scales")
 
 
 @expected_failure(_uniform_forms_today())
@@ -117,27 +129,57 @@ def test_target_a_uniform_form_gives_the_measured_masses() -> None:
                for f in forms.values())
 
 
-def test_sector_scales_are_not_on_the_sides() -> None:
-    """With the measured (delta, r) a sector (h exact inside each sector), the residuals are one number a sector:
-    leptons +0.80, up -0.78, down +0.90, the bosons -1.23 decades: g on the sides does not carry the sector scales."""
+def test_with_the_measured_angles_the_residual_is_one_number_a_sector() -> None:
+    """With the measured (delta, r) a sector (h exact inside each sector), log10(m/m_measured) is one number on each
+    family sector: the leptons, the up quarks, the down quarks. Where those numbers lie is the reason of
+    test_target_a_uniform_form_gives_the_measured_masses above (the form ('mass', 'measured') is one of its twelve)."""
     res = G.uniform_form("mass", "measured")["residuals"]
-    for ids, lo, hi in ((G.FAMILY["leptons"], 0.79, 0.81), (G.FAMILY["up"], -0.79, -0.77),
-                        (G.FAMILY["down"], 0.89, 0.91), (("W", "Z", "H"), -1.24, -1.22)):
-        assert all(lo < res[k] < hi for k in ids), ids
+    for sector in ("leptons", "up", "down"):
+        vals = [res[k] for k in G.FAMILY[sector]]
+        assert max(vals) - min(vals) < 10 ** -9, (sector, vals)
 
 
 # ------------------------------------------------------------------------------------------------ 3. predictions
 
 def test_neutrino_prediction() -> None:
-    """The ring|L(0) Dirac pair fused: (21, 18), u = 1/13, delta = 42/169. On the best form the Dirac masses are
-    0.54 MeV to 17 GeV: broken by the beta-decay limit (0.45 eV). The ratio of the splittings 0.0046 against the
-    measured 0.030: broken. Scaled to the measured Delta m^2_31: 1.6e-6, 0.0034, 0.050 eV, sum 0.054 eV."""
+    """The ring|L(0) Dirac pair fused: (21, 18), u = 1/13, delta = 42/169. On the best form the ratio of the splittings
+    (m2^2 - m1^2)/(m3^2 - m1^2) is 0.0046; scaled to the measured Delta m^2_31 the masses are 1.6e-6, 0.0034,
+    0.050 eV, sum 0.054 eV (facts of the package; the measured splittings and the beta-decay limit are the target
+    below)."""
     n = G.neutrino_prediction()
     assert n["sides"] == (21, 18) and n["u"] == Fraction(1, 13)
     assert QA.side_product(n["u"]) == Fraction(42, 169)
-    assert min(n["dirac_masses_eV"]) > 10 ** 5 * n["beta_limit_eV"]
-    assert 0.0045 < n["split_ratio"] < 0.0046 and 0.029 < n["split_ratio_measured"] < 0.031
+    assert 0.0045 < n["split_ratio"] < 0.0046
     assert 0.053 < n["sum_from_dm31_eV"] < 0.054
+
+
+def _measured_split_ratio() -> tuple[float, float]:
+    """Delta m^2_21 / Delta m^2_31 (normal ordering) from particles.measured, with its error"""
+    pm = PM.pmns("normal")
+    a, b = pm["dm2_21"], pm["dm2_32"]
+    d31 = a.value + abs(b.value)
+    ea, eb = max(a.error_positive, a.error_negative), max(b.error_positive, b.error_negative)
+    r = a.value / d31
+    return r, r * math.hypot(ea / a.value, math.hypot(ea, eb) / d31)
+
+
+def _neutrino_today() -> str:
+    n = G.neutrino_prediction()
+    r, e = _measured_split_ratio()
+    lo, hi = min(n["dirac_masses_eV"]), max(n["dirac_masses_eV"])
+    return (f"on the best form the Dirac masses are {lo:.3g} to {hi:.3g} eV against the beta-decay limit "
+            f"{PM.value('S066MAE').value} eV; the ratio of the splittings {n['split_ratio']:.4f} against the measured "
+            f"{r:.4f} +- {e:.4f}")
+
+
+@expected_failure(_neutrino_today())
+def test_target_the_neutrinos_dirac_pair_gives_the_measured_masses() -> None:
+    """Target (PDG, particles.measured: the splittings in normal ordering and the beta-decay limit on the electron
+    antineutrino's mass): the neutrinos' fused Dirac pair on the best form gives masses below the limit and the ratio of
+    the splittings within its error."""
+    n = G.neutrino_prediction()
+    r, e = _measured_split_ratio()
+    assert max(n["dirac_masses_eV"]) < PM.value("S066MAE").value and abs(n["split_ratio"] - r) <= e
 
 
 def test_x_prediction() -> None:

@@ -293,7 +293,7 @@
    "off": true,
    "off_reason": "bare seesaw masses are of order one; the modem's spread is owed",
    "tests": [
-    "particles/test_kinematics.py::test_owed_quark_electron_mass_ratios_vs_pdg"
+    "particles/test_kinematics.py::test_CRY_NEW_287_bare_seesaw_mass_ratios"
    ],
    "covers": [
     "Q002M"
@@ -322,7 +322,7 @@
    "off": true,
    "off_reason": "bare seesaw masses are of order one; the modem's spread is owed",
    "tests": [
-    "particles/test_kinematics.py::test_owed_quark_electron_mass_ratios_vs_pdg"
+    "particles/test_kinematics.py::test_CRY_NEW_287_bare_seesaw_mass_ratios"
    ],
    "covers": [
     "Q001M"
@@ -351,7 +351,7 @@
    "off": true,
    "off_reason": "bare seesaw masses are of order one; the modem's spread is owed",
    "tests": [
-    "particles/test_kinematics.py::test_owed_quark_electron_mass_ratios_vs_pdg"
+    "particles/test_kinematics.py::test_CRY_NEW_287_bare_seesaw_mass_ratios"
    ],
    "covers": [
     "Q007TP"

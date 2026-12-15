@@ -7,6 +7,7 @@ from fractions import Fraction
 from physics import particles as P
 from physics.machine import tick as TK
 from physics.e8 import ROOTS
+from physics.tests.targets import expected_failure, run_module
 
 
 def test_every_root_has_a_name_and_the_counts_are_su5_x_su5() -> None:
@@ -190,12 +191,56 @@ def test_the_down_up_step_in_the_machine() -> None:
     assert abs(H.neutron_proton_step(1.0, 1.0) - (1 - 1 / (3 * math.sqrt(2)))) < 1e-12  # one quark changes (CRY-NEW-171)
 
 
+# ---- the number of light neutrinos (the Z's invisible width) ----------------------------------------------------------
+
+def _neutral_doublet_members(k0: int | None = 0) -> list[P.Particle]:
+    """the neutral roots of the lepton doublet L: on the families that leave ring place k0 out (convention C1), or all of
+    them (k0 None)"""
+    return [p for p in P.of("L") if p.charge == 0 and (k0 is None or P.in_family(p, k0))]
+
+
+def test_every_family_of_the_ring_holds_one_neutral_doublet_member() -> None:
+    """The ring of five holds ten neutral L roots, one on each pair of places; the four families that leave a place k0
+    out (convention C1) hold one each (facts of the package; the families' count is counts.FAMILIES, the clock of
+    three)."""
+    from physics import counts as C
+    assert len(_neutral_doublet_members(None)) == 10
+    for k0 in range(5):
+        members = _neutral_doublet_members(k0)
+        assert len(members) == 4 and all(k0 in p.places for p in members)
+        assert len({p.places for p in members}) == 4
+    assert C.FAMILIES == C.CLOCK_OF_THREE == 3
+
+
+def _light_neutrinos_today() -> str:
+    from physics import counts as C
+    from physics.particles import measured as PM
+    m = PM.value("S007NE")
+    err = max(m.error_positive, m.error_negative)
+    pull = lambda n: f"{(n - m.value) / err:+.1f}"
+    four, ten = len(_neutral_doublet_members()), len(_neutral_doublet_members(None))
+    return (f"no mass and no Z width of the package says which neutral doublet members are light; counted by the "
+            f"charges, the families that leave a place out hold {four} ({pull(four)} errors from {m.value} +- {err}) "
+            f"and the ring {ten} ({pull(ten)}); counts.FAMILIES, the clock of three, is {C.FAMILIES} ({pull(C.FAMILIES)}), "
+            f"a count of families, not of light neutrinos (CRY-1622, H-021)")
+
+
+@expected_failure(_light_neutrinos_today())
+def test_target_the_number_of_light_neutrinos_is_the_pdgs() -> None:
+    """Target (PDG, particles.measured S007NE: the number of light neutrino types from the Z's invisible width,
+    2.9963 +- 0.0074): the package counts the neutral doublet members of its families that are light (below half the
+    Z's mass), and the count is the PDG's within its error. Today no member carries a mass, so every family's member
+    counts as light."""
+    from physics.particles import measured as PM
+    m = PM.value("S007NE")
+    n_light = len(_neutral_doublet_members())
+    assert abs(n_light - m.value) <= max(m.error_positive, m.error_negative), n_light
+
+
+def main() -> int:
+    return run_module(globals())
+
+
 if __name__ == "__main__":
-    for n in ("test_every_root_has_a_name_and_the_counts_are_su5_x_su5", "test_charges_textbook_and_the_drift",
-              "test_one_family_of_the_ring", "test_hand_from_the_z5_grading",
-              "test_pauli_by_structure", "test_confinement_asserts_and_integer_charges",
-              "test_hydrogen_is_neutral_and_a_family_cancels",
-              "test_every_corner_keeps_charge_and_colour", "test_b_minus_l_is_a_cartan_charge",
-              "test_statistics_is_not_a_grading_of_the_bracket", "test_the_nucleons_own_light",
-              "test_the_down_up_step_in_the_machine"):
-        globals()[n](); print("ok", n)
+    import sys
+    sys.exit(main())

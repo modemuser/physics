@@ -44,17 +44,20 @@ def test_CRY_NEW_286_quark_electron_newtonian() -> None:
     assert {M.brightness(r)[3] for r in res["quark_roots"]} == {Fraction(2, 3)}
 
 
-def test_owed_quark_electron_mass_ratios_vs_pdg() -> None:
-    """Owed (CRY-NEW-287): bare holon seesaw masses give O(1) mass ratios (m_u/m_e = 2, m_d/m_e = 7/3,
-    m_Q/m_e = sqrt(10)) and unsplit electron ring modes (6, 6, 6), whereas PDG (particles.measured) spans
-    five orders of magnitude (m_mu/m_e > 100, m_t/m_e > 10^5)."""
+def test_CRY_NEW_287_bare_seesaw_mass_ratios() -> None:
+    """The bare holon seesaw's mass ratios are of order one: m_u/m_e = 2, m_d/m_e = 7/3, m_Q/m_e = sqrt(10), from the
+    rest masses m^2 = 4 E_e E_o of the matter roots (facts of the package). That they are the PDG's ratios is the target
+    row up_electron_bare, down_electron_bare, top_electron_bare of particles.pdg_views, stated by
+    particles/test_pdg_views.py::test_target_every_target_row_is_the_pdgs (an expected failure)."""
+    tbl = PK.matter_seesaw_table()
+    ratio = lambda k: math.sqrt(Fraction(tbl[k]["m2"], tbl["e"]["m2"]))
+    assert math.isclose(ratio("u"), 2) and math.isclose(ratio("d"), math.sqrt(Fraction(49, 9)))
+    assert math.isclose(ratio("Q"), math.sqrt(10))
     gaps = PK.pdg_matter_ratio_gaps()
-    assert abs(gaps["u/e"][0] - 2.0) < 1e-12
-    assert abs(gaps["d/e"][0] - 7.0 / 3.0) < 1e-12
-    assert abs(gaps["Q/e"][0] - math.sqrt(10.0)) < 1e-12
-    rows = [PV.row(k) for k in ("up_electron_bare", "down_electron_bare", "top_electron_bare")]   # against the PDG
-    assert all(r.off and r.status == "off" for r in rows)
-    assert PV.row("muon_electron_ratio").measured > 100.0 and rows[2].measured > 1e5
+    for key, k in (("u/e", "u"), ("d/e", "d"), ("Q/e", "Q")):
+        assert math.isclose(gaps[key][0], ratio(k)), key
+    for key, g in (("up_electron_bare", "u/e"), ("down_electron_bare", "d/e"), ("top_electron_bare", "Q/e")):
+        assert PV.row(key).predicted == gaps[g][0], key
 
 
 def main() -> int:

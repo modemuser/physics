@@ -19,7 +19,13 @@ pass when
   5. its name or docstring says a miss in so many words (SAID: miss, missed, misses, n errors off, off by, smaller,
      larger, below or above every measured) and it reads a measured value: a name from a data module (followed through
      the module's bindings and the test's own), a name from a package module that itself imports a data module
-     (particles.mixing's ckm_measured, pmns_pulls ...), or a call whose name says measured.
+     (particles.mixing's ckm_measured, pmns_pulls ...), or a call whose name says measured; or
+  6. its name or docstring says a miss (SAID) and it calls a function of the package that reads a measured value
+     itself or through the functions it calls, followed up to DEPTH calls deep across the package's modules
+     (hand_pairing.quark_verdict -> compare -> quark_angle.triple, which reads particles.measured; hydrogen's
+     scale_ratio_audit, which reads CODATA's alpha and m_p/m_e through config); physics.config is followed only into a
+     setting whose value reads a data module (config.get("alpha_em") reads CODATA, config.get("turn") reads nothing
+     measured).
 And no module of the package pins a band round a miss (a name or keyword of a miss bound to two typed numbers, as
 pdg_views' miss_tol was): a target the package does not reach is a target row, its agreement an expected failure.
 The second reading was added after the scoreboard audit (15 Dec) found five misses written as passes that the first
@@ -29,7 +35,12 @@ nuclear chart, the pdg_views rows 'off on purpose'); test_the_guard_sees_the_cei
 fifth reading was added the same day for four that the others let through (test_the_ckm_is_missed twice,
 test_the_pmns_is_missed, test_the_modems_family_splits_are_smaller_than_every_measured_step): their measured values
 came through a package module, not a data module's import, and their comparisons were no deviation bounded away from
-agreement; test_the_guard_sees_a_miss_said_in_words keeps them.
+agreement; test_the_guard_sees_a_miss_said_in_words keeps them. The sixth reading was added the same day for three that
+the fifth let through (hand_pairing's test_quark_rule_misses, test_hydrogen's scale-ratio audit twice): their test
+module binds a package module that does not import a data module itself, the measured value is read two or three calls
+down. Following the imports of whole modules two levels down instead would also trip facts whose words say miss and
+that read no measured value (hand_pairing's lepton_rules_tried, walk_spin's year_amplitude); following the calls does
+not. test_the_guard_follows_the_calls keeps them.
 Tests written before the rule are listed in OLDER with what they owe; the list only shrinks (an entry that no longer
 trips the guard must be removed)."""
 from __future__ import annotations
@@ -402,6 +413,126 @@ def _says_a_miss_and_reads_the_measured(fn: ast.FunctionDef, measured: set[str])
     return False
 
 
+# The sixth reading (15 Dec, after the fifth): a miss said in words on a test that reads a measured value through the
+# calls of the package. A function of the package reads a measured value when its body reads a name its module binds to
+# a data module (or to a name of one), or calls a function of the package that does, DEPTH calls deep at most.
+DEPTH = 3
+NOT_FOLLOWED = ("physics.config",)
+CONFIG = "physics.config"
+
+
+def _measured_settings() -> frozenset[str]:
+    """the names of config's settings whose value reads a data module (through config's own readers, _codata, _iaea
+    ...): config.get of one of them reads a measured value; config's other settings are put-ins and numerics"""
+    if "" not in _SETTINGS:
+        f = _module_file(CONFIG)
+        tree = ast.parse(f.read_text()) if f is not None else ast.Module(body=[], type_ignores=[])
+        data, _ = _imports(tree)
+        readers = {n.name for n in tree.body if isinstance(n, ast.FunctionDef) and _reads(n, data)}
+        names = set()
+        for c in ast.walk(tree):
+            if isinstance(c, ast.Call) and isinstance(c.func, ast.Name) and c.func.id == "Setting":
+                kw = {k.arg: k.value for k in c.keywords}
+                if isinstance(kw.get("name"), ast.Constant) and "value" in kw and _reads(kw["value"], readers | data):
+                    names.add(kw["name"].value)
+        _SETTINGS[""] = frozenset(names)
+    return _SETTINGS[""]
+
+
+_SETTINGS: dict[str, frozenset[str]] = {}
+
+
+def _reads_a_measured_setting(x: ast.AST, links: dict[str, tuple[str, str | None]]) -> bool:
+    """x is config.get("<name>") (or get imported from config) of a setting whose value reads a data module"""
+    if not (isinstance(x, ast.Call) and x.args and isinstance(x.args[0], ast.Constant)
+            and x.args[0].value in _measured_settings()):
+        return False
+    f = x.func
+    if isinstance(f, ast.Attribute) and isinstance(f.value, ast.Name) and f.attr == "get":
+        return links.get(f.value.id) == (CONFIG, None)
+    return isinstance(f, ast.Name) and links.get(f.id) == (CONFIG, "get")
+
+
+def _parsed(module: str) -> tuple[set[str], dict[str, tuple[str, str | None]], dict[str, ast.AST]] | None:
+    """(names bound to the data, names bound to the package as (module, name or None for the module itself), the
+    module's own functions) of a module of the package, or None for a data module, a test or what is not followed"""
+    if module in _PARSED:
+        return _PARSED[module]
+    f = _module_file(module)
+    out = None
+    if f is not None and module not in DATA_MODULES and module not in NOT_FOLLOWED:
+        tree = ast.parse(f.read_text())
+        data, _ = _imports(tree)
+        out = (_close(_top_bindings(tree), data), _package_links(tree, module),
+               {n.name: n for n in tree.body if isinstance(n, ast.FunctionDef)})
+    _PARSED[module] = out
+    return out
+
+
+_PARSED: dict[str, tuple[set[str], dict[str, tuple[str, str | None]], dict[str, ast.AST]] | None] = {}
+
+
+def _package_links(tree: ast.AST, here: str = "") -> dict[str, tuple[str, str | None]]:
+    """names a module binds to a module of the package (module, None) or to a name imported from one (module, name)"""
+    out: dict[str, tuple[str, str | None]] = {}
+    for n in ast.walk(tree):
+        if isinstance(n, ast.ImportFrom) and n.module and n.module.startswith("physics") \
+                and not n.module.startswith("physics.tests"):
+            for a in n.names:
+                full = f"{n.module}.{a.name}"
+                out[a.asname or a.name] = (full, None) if _module_file(full) is not None else (n.module, a.name)
+        elif isinstance(n, ast.Import):
+            for a in n.names:
+                if a.name.startswith("physics.") and a.asname:
+                    out[a.asname] = (a.name, None)
+    return out
+
+
+_READS_MEASURED: dict[tuple[str, str, int], bool] = {}
+
+
+def _function_reads_measured(module: str, name: str, depth: int = DEPTH) -> bool:
+    """the function `name` of a package module reads a measured value, itself or through the package functions it
+    calls, at most `depth` calls deep"""
+    key = (module, name, depth)
+    if key in _READS_MEASURED:
+        return _READS_MEASURED[key]
+    _READS_MEASURED[key] = False                       # a call back into itself reads nothing new
+    parsed = _parsed(module) if depth > 0 else None
+    found = False
+    if parsed is not None and name in parsed[2]:
+        data, links, own = parsed
+        fn = own[name]
+        found = _reads(fn, data) or any(_call_reads_measured(module, x, links, own, depth - 1) for x in ast.walk(fn))
+    _READS_MEASURED[key] = found
+    return found
+
+
+def _call_reads_measured(module: str, x: ast.AST, links: dict[str, tuple[str, str | None]], own: dict[str, ast.AST],
+                         depth: int) -> bool:
+    """x names a package function (its module's own, a name imported from another, or module.attr) that reads a
+    measured value within `depth` calls"""
+    if _reads_a_measured_setting(x, links):
+        return True
+    if isinstance(x, ast.Name):
+        if x.id in own:
+            return _function_reads_measured(module, x.id, depth)
+        target = links.get(x.id)
+        return target is not None and target[1] is not None and _function_reads_measured(target[0], target[1], depth)
+    if isinstance(x, ast.Attribute) and isinstance(x.value, ast.Name):
+        target = links.get(x.value.id)
+        return target is not None and target[1] is None and _function_reads_measured(target[0], x.attr, depth)
+    return False
+
+
+def _says_a_miss_and_calls_the_measured(fn: ast.FunctionDef, links: dict[str, tuple[str, str | None]]) -> bool:
+    """the sixth reading: fn's name or docstring says a miss (SAID) and fn calls a package function that reads a
+    measured value within DEPTH calls"""
+    if not SAID.search(" ".join((fn.name.replace("_", " "), ast.get_docstring(fn) or ""))):
+        return False
+    return any(_call_reads_measured("", x, links, {}, DEPTH) for x in ast.walk(fn))
+
+
 def misses_written_as_passes(source: str) -> list[str]:
     """names of test_ functions in `source`, carrying no expected-failure mark, that either speak of a target and a miss
     in their docstring (the first reading), or set the package against a measured value from one of rule 3's data
@@ -413,6 +544,7 @@ def misses_written_as_passes(source: str) -> list[str]:
     data, package = _close(top, data), _close(top, package)
     top_dev = _deviations(top, data, package)
     near = _close(top, _near_the_data(tree))
+    links = _package_links(tree)
     out = []
     for n in tree.body:
         if not (isinstance(n, ast.FunctionDef) and n.name.startswith("test_")):
@@ -433,7 +565,7 @@ def misses_written_as_passes(source: str) -> list[str]:
         if _ceiling_on_a_miss(source, n, local, d, p, dev):
             out.append(n.name)
             continue
-        if _says_a_miss_and_reads_the_measured(n, d | _close(local, near)):
+        if _says_a_miss_and_reads_the_measured(n, d | _close(local, near)) or _says_a_miss_and_calls_the_measured(n, links):
             out.append(n.name)
             continue
 
@@ -752,6 +884,59 @@ def test_the_guard_sees_a_miss_said_in_words() -> None:
     for name in ("particles/test_mixing_broken", "modem/test_families_from_the_side"):
         assert misses_written_as_passes(SAID_IN_WORDS[name]), name
     assert misses_written_as_passes(SAID_LEFT_ALONE) == []
+
+
+# The three the sixth reading was added for (15 Dec), cut down to their imports and the asserts that held the miss, as
+# they stood before their split; and facts whose words say miss and whose calls read no measured value.
+FOLLOWED_CALLS = {
+    "particles/test_hand_pairing": '''
+from physics.particles import hand_pairing as H
+def test_quark_rule_misses() -> None:
+    """Q3, Q4: no hit for delta or r in any branch at either scale, under either amplitude law."""
+    for law in H.R_LAWS:
+        v = H.quark_verdict(law)
+        assert 4.05 < v["up"]["delta_ratio"] < 4.06 and 2.38 < v["down"]["delta_ratio"] < 2.39
+''',
+    "atoms/test_hydrogen": '''
+from physics.atoms import hydrogen
+def test_CRY_NEW_23_scale_ratio_audit_miss_and_triangle_scaling() -> None:
+    """Neither alpha^-1 nor m_p/m_e is hit within 1% by single-k Lambda/Sigma spectral ratios."""
+    sa = hydrogen.scale_ratio_audit()
+    assert sa["alpha_inv_comparison"]["lambda_plus_sigma_best"]["hit_1pct"] is False
+def test_scale_ratio_audit_pins_alpha_and_mass_ratio() -> None:
+    """The best single-k ratios miss alpha^-1 by 1.914093 per cent and m_p/m_e by 2.461141 per cent."""
+    sa = hydrogen.scale_ratio_audit()
+    assert abs(float(sa["alpha_inv_comparison"]["lambda_plus_sigma_best"]["abs_rel_error"]) - 0.01914093365444844) < 1e-6
+''',
+}
+
+CALLS_LEFT_ALONE = '''
+import math
+from physics import alphabet
+from physics.modem import walk_spin as WS
+from physics.particles import hand_pairing as H
+def test_seven_earlier_rules_miss_two_ninths() -> None:
+    """Seven earlier rules miss 2/9 on the leptons (the package's own number; no call reads a measured value)."""
+    assert len(H.lepton_rules_tried()) == 8
+def test_the_years_link_amplitude_with_the_miss_of_the_12_x() -> None:
+    """Holds (P7), with the miss of the 12 X (the package's own roots)."""
+    assert WS.year_amplitude is not None
+def test_a_miss_by_ten_in_units_of_the_turn() -> None:
+    """A miss by ten in units of 1/(2 pi): the turn is config's given, not a measured value."""
+    assert math.isclose(alphabet.turn() * 8 / 5, 10.05, abs_tol=10 ** -2)
+'''
+
+
+def test_the_guard_follows_the_calls() -> None:
+    """The three misses the sixth reading was added for (15 Dec), as they were written, trip the guard: a name or
+    docstring that says the miss, on a test whose measured value is read by the package two or three calls down
+    (hand_pairing.quark_verdict -> compare -> quark_angle.triple; hydrogen.scale_ratio_audit). Facts whose words say
+    miss and whose calls read no measured value within DEPTH calls do not (lepton_rules_tried; walk_spin, whose
+    modules reach the data only further down; alphabet.turn, which reads config's turn, a given, not a measured value)."""
+    assert misses_written_as_passes(FOLLOWED_CALLS["particles/test_hand_pairing"]) == ["test_quark_rule_misses"]
+    assert misses_written_as_passes(FOLLOWED_CALLS["atoms/test_hydrogen"]) == [
+        "test_CRY_NEW_23_scale_ratio_audit_miss_and_triangle_scaling", "test_scale_ratio_audit_pins_alpha_and_mass_ratio"]
+    assert misses_written_as_passes(CALLS_LEFT_ALONE) == []
 
 
 def test_no_target_miss_is_written_as_a_pass() -> None:

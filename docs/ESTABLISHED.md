@@ -194,7 +194,7 @@ A published or measured result about objects the framework also has (a measured 
 | H-143 | Gravitational waves: speed (GW170817) and radiative loss (double pulsar) | 1 | `CRY-669`, `CRY-2073`, `CRY-2075`, `CRY-2076` | Abbott et al., 2017; Kramer et al., 2021 |
 | H-144 | Strong equivalence principle in the pulsar triple system | 2 | `CRY-087`, `CRY-2066`, `CRY-2069` | Archibald et al., 2018 |
 | H-145 | N_eff from the microwave background against extra light neutral states | 2 | `CRY-636`, `CRY-1576`, `CRY-1940` | Planck Collaboration et al., 2020 |
-| H-147 | Dark to ordinary matter: the measured ratio Omega_c / Omega_b | 2 | `CRY-2095`, `CRY-1518`, `CRY-930` | Planck Collaboration et al., 2020 |
+| H-147 | Dark to ordinary matter: the measured ratio Omega_c / Omega_b | 2 | `CRY-2095`, `CRY-1518`, `CRY-930`, `CRY-NEW-439` | Planck Collaboration et al., 2020 |
 
 ### Filled (33)
 
@@ -247,7 +247,7 @@ A published or measured result about objects the framework also has (a measured 
 | H-011 | Tsirelson bound and information causality | 1 | `CRY-740`, `CRY-735`, `CRY-650`, `CRY-642`, `CRY-724` | Cirel'son, 1980; Pawłowski et al., 2009 |
 | H-013 | Equivalence principle (MICROSCOPE) | 1 | `CRY-634`, `CRY-639`, `CRY-646`, `CRY-721`, `CRY-723`, `CRY-732`, `CRY-786`, `CRY-787`, `CRY-825`, `CRY-828`, `CRY-586` | Touboul et al., 2017; Touboul et al., 2022 |
 | H-020 | sin^2 theta_W = 3/8 and proton decay | 1 | `CRY-642`, `CRY-436`, `CRY-624`, `CRY-837`, `CRY-840`, `CRY-NEW-64` | Georgi and Glashow, 1974; Georgi et al., 1974; Georgi and Jarlskog, 1979 |
-| H-021 | Number of light neutrino types | 1 | `CRY-642`, `CRY-647`, `CRY-648`, `CRY-654`, `CRY-661`, `CRY-668`, `CRY-674`, `CRY-681`, `CRY-683`, `CRY-684`, `CRY-685`, `CRY-216`, `CRY-838`, `CRY-837` | ALEPH et al., 2006; Takahashi et al., 2026 |
+| H-021 | Number of light neutrino types | 1 | `CRY-642`, `CRY-647`, `CRY-648`, `CRY-654`, `CRY-661`, `CRY-668`, `CRY-674`, `CRY-681`, `CRY-683`, `CRY-684`, `CRY-685`, `CRY-216`, `CRY-838`, `CRY-837`, `CRY-NEW-438` | ALEPH et al., 2006; Takahashi et al., 2026 |
 | H-025 | Gleason and the Born rule on 120 lines | 1 | `CRY-642`, `CRY-627` | Gleason, 1957; Busch, 2003; Caves et al., 2004 |
 | H-028 | Hawking temperature and Bekenstein-Hawking entropy | 1 | `CRY-791`, `CRY-739`, `CRY-790`, `WAL-050`, `WAL-051`, `CRY-642`, `CRY-646` | Bekenstein, 1973; Hawking, 1975 |
 | H-040 | Landau levels and Hofstadter bands for a walk with link phases | 2 | `CRY-895` | Cedzich et al., 2019 |

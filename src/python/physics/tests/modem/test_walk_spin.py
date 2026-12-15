@@ -1,5 +1,6 @@
-"""The walk's spin and a root's map to the walk (modem.walk_spin, run 2573). Experiments: each test asserts what holds
-or, named 'miss', exactly how it misses today."""
+"""The walk's spin and a root's map to the walk (modem.walk_spin, run 2573). Experiments: each test asserts what holds,
+and where a guess of the run's lab notes (P3, P4, P7) does not hold, on which roots it holds and on which it does not
+(facts of the package; no measured value is read here)."""
 from __future__ import annotations
 
 import math
@@ -106,9 +107,9 @@ def test_sigma_is_the_mean_of_the_two_chronons_walk_spins() -> None:
         assert sl[1] + sr[1] == 0 and sl[2] + sr[2] == 0
 
 
-def test_miss_the_two_halves_are_equal_only_on_the_clocks_roots_and_four_up_quarks() -> None:
-    """Miss of the guess P3 (sigma_L = sigma_R = sigma/2 for every root). The two chronons carry equal spin along the
-    screen's axis and none across it on 32 roots: the 28 roots of the tick's clocks (gluons +1/2 each, W -1/2,
+def test_the_two_halves_are_equal_only_on_the_clocks_roots_and_four_up_quarks() -> None:
+    """The guess P3 (sigma_L = sigma_R = sigma/2 for every root) holds on 32 roots only. The two chronons carry equal
+    spin along the screen's axis and none across it on 32 roots: the 28 roots of the tick's clocks (gluons +1/2 each, W -1/2,
     ring -2/5 and -1/10) and 2 u + 2 u^c. On every other root the two chronons' spins differ and tilt off the axis."""
     equal = Counter()
     for b in ROOTS:
@@ -125,9 +126,9 @@ def test_miss_the_two_halves_are_equal_only_on_the_clocks_roots_and_four_up_quar
 # ---- 4. E9's theta and the families --------------------------------------------------------------------------------
 
 def test_the_theta_doublets_are_not_the_families() -> None:
-    """Miss (P4). theta is itself a family root (Qbar). The 112 roots with <b, theta> = +-1 (j = 1/2 under E9's node)
-    hold 92 family roots and 20 force and ring roots (ring 8, X 6, gluon 4, W 2); they miss the families' 200 by 128
-    roots (the best class misses by 88). The 56 doublets {b, b - theta} pair a family with a family 36 times and a
+    """The guess P4 does not hold. theta is itself a family root (Qbar). The 112 roots with <b, theta> = +-1 (j = 1/2 under E9's node)
+    hold 92 family roots and 20 force and ring roots (ring 8, X 6, gluon 4, W 2); they differ from the families' 200 in
+    128 roots (the best class in 88). The 56 doublets {b, b - theta} pair a family with a family 36 times and a
     family with a force or ring root 20 times (92 = 2 x 36 + 20)."""
     assert Root(THETA).name == "Qbar"
     d = WS.theta_doublets()
@@ -154,7 +155,7 @@ def test_no_involution_of_e8_has_the_families_as_its_minus_space() -> None:
 # ---- 5. E12's so(3) on the screen, and the chronon's half -------------------------------------------------------------
 
 def test_e12s_rotations_give_a_roots_loop_spin_one_or_zero_only() -> None:
-    """Miss (P6). The rotations of E12's three space axes, acting on the four links (they keep E12's link Gram and the
+    """The guess P6 does not hold. The rotations of E12's three space axes, acting on the four links (they keep E12's link Gram and the
     observer's time w = sum n_i), have Casimir {0, 2, 2, 2} on the link space: j = 0 (time) + 1 (space). A root's loop
     is a path in that space: it carries j = 0 and j = 1 only, family or force; no root carries j = 1/2."""
     gens = WS.space_rotations()
@@ -168,7 +169,7 @@ def test_e12s_rotations_give_a_roots_loop_spin_one_or_zero_only() -> None:
 
 
 def test_the_years_link_amplitude_is_a_chronon_on_exactly_the_movers() -> None:
-    """Holds (P7), with the miss of the 12 X. The year's link amplitude is the day sum on every link,
+    """Holds (P7) on the families, and the 12 X move too. The year's link amplitude is the day sum on every link,
     u(a) = sum_t g_t e_l(t) = f(a) (1, 1, 1, 1) = 2 f(a) w, w = (1 + e_x + e_y + e_z)/2 (f = -6 Y, the hypercharge).
     It is non-zero on the 212 roots with hypercharge (the 200 of the families and the 12 X) and zero on the 28 of the
     tick's clocks (W, gluons, ring); a non-zero u is pure time for the screen's so(3) (j = 0) and spin 1/2 under the

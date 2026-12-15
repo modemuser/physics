@@ -110,14 +110,28 @@ def test_whole_table_mean_miss():
         assert abs(nu.binding(*k) - b) < 1e-3, (k, nu.binding(*k))
 
 
+def _big() -> list[tuple[int, int]]:
+    """the measured nuclides of size 100 and up"""
+    return [k for k in M if k[0] + k[1] >= 100]
+
+
 def test_per_nucleon_above_100():
-    m = float(np.mean([abs(v) / (k[0] + k[1]) for k, v in MISS.items() if k[0] + k[1] >= 100]))
-    assert m < 0.011, m                                                    # one part in 800 of 8 MeV a nucleon
+    """The formula's binding per nucleon over the 1708 measured nuclides of size 100 and up averages 8.0341 MeV (a fact
+    of the package; that it is IAEA's, nuclide by nuclide, is the target at the end of this module)."""
+    assert len(_big()) == 1708
+    m = float(np.mean([nu.binding(*k) / (k[0] + k[1]) for k in _big()]))
+    assert abs(m - 8.0341) < 1e-4, m
+
+
+NAMED = (('calcium-40', 20, 20), ('lead-208', 82, 126), ('uranium-238', 92, 146), ('iron-56', 26, 30))
 
 
 def test_some_nuclei_by_name():
-    for name, Z, N, within in (('calcium-40', 20, 20, 1.5), ('lead-208', 82, 126, 1.0), ('uranium-238', 92, 146, 2.6), ('iron-56', 26, 30, 3.0)):
-        assert abs(MISS[(Z, N)]) < within, (name, MISS[(Z, N)])
+    """The formula's bindings of four named nuclides, in MeV (the package's own numbers; that they are IAEA's is the
+    target at the end of this module)."""
+    ours = {'calcium-40': 340.8994, 'lead-208': 1636.5325, 'uranium-238': 1804.0942, 'iron-56': 492.9591}
+    for name, Z, N in NAMED:
+        assert abs(nu.binding(Z, N) - ours[name]) < 1e-3, (name, nu.binding(Z, N))
 
 
 def test_most_stable_nuclide_of_each_size():
@@ -134,19 +148,36 @@ def test_most_stable_nuclide_of_each_size():
     assert hit >= VALLEY_FLOOR, (hit, tot)
 
 
+PARITIES = ((0, 0), (0, 1), (1, 0), (1, 1))
+
+
+def _parity(pz: int, pn: int) -> list[tuple[int, int]]:
+    """the measured nuclides of size 16 and up with the protons' and neutrons' parities pz, pn"""
+    return [k for k in M if k[0] % 2 == pz and k[1] % 2 == pn and k[0] + k[1] >= 16]
+
+
 def test_parity_needs_nothing_more():
-    for pz, pn in ((0, 0), (0, 1), (1, 0), (1, 1)):
-        m = float(np.mean([v for k, v in MISS.items() if k[0] % 2 == pz and k[1] % 2 == pn and k[0] + k[1] >= 16]))
-        assert abs(m) < 0.4, (pz, pn, m)
+    """Parity enters the formula once: an odd nucleon of a kind costs three counts a rim (nu.odd), nothing for an even
+    kind, so an odd-odd nucleus pays twice what an odd-even one of its size pays (a fact of the package; that each
+    parity class is IAEA's is the target at the end of this module)."""
+    for Z, N in M:
+        assert nu.odd(Z, N) == 3 * nu.rim(Z + N) * (Z % 2 + N % 2), (Z, N)
+    assert all(nu.odd(*k) == 0 for k in _parity(0, 0))
+
+
+LIGHT_NAMED = (('boron-21', 5, 16), ('helium-10', 2, 8), ('boron-19', 5, 14), ('carbon-22', 6, 16))
 
 
 def test_no_nucleon_held_at_a_loss():
-    """The rule closes what was the largest gap: the very neutron-rich light nuclei (boron-21 was -27.7, helium-10 -29.2)."""
-    for name, Z, N, within in (('boron-21', 5, 16, 2.0), ('helium-10', 2, 8, 2.0), ('boron-19', 5, 14, 3.0), ('carbon-22', 6, 16, 7.0)):
-        assert abs(MISS[(Z, N)]) < within, (name, MISS[(Z, N)])
-    assert mean_miss(lambda Z, N: Z + N < 16) < 1.7, mean_miss(lambda Z, N: Z + N < 16)      # 1.63; was 4.67
-    raw = float(np.mean([abs(nu.payout_less_cost(*k) - M[k]) for k in M]))
-    assert mean_miss() < raw - 0.1, (mean_miss(), raw)                                        # 1.84 against 1.99
+    """The rule holds no nucleon at a loss: binding is the most of payout_less_cost over the nuclei reached by taking
+    nucleons off. It lifts 170 of the measured nuclides above payout_less_cost, the very neutron-rich light ones most:
+    boron-21 by 28.289 MeV, helium-10 by 28.240, boron-19 by 14.483, carbon-22 by 13.036 (facts of the package; that
+    these and the light nuclides are IAEA's is the target at the end of this module)."""
+    lift = {'boron-21': 28.289, 'helium-10': 28.240, 'boron-19': 14.483, 'carbon-22': 13.036}
+    for name, Z, N in LIGHT_NAMED:
+        assert abs(nu.binding(Z, N) - nu.payout_less_cost(Z, N) - lift[name]) < 1e-3, (name, nu.binding(Z, N))
+    assert sum(1 for k in M if nu.binding(*k) > nu.payout_less_cost(*k)) == 170
+    assert all(nu.binding(*k) >= nu.payout_less_cost(*k) for k in M)
 
 
 def test_last_neutron_pays_or_not():
@@ -209,14 +240,14 @@ MODES = measured_ways()
 
 
 def test_every_way_out_yes_or_no():
-    """Does the way out release energy? Share of nuclides where formula and measurement agree, and the energy's mean miss."""
-    floors = {'neutron out': (0.988, 0.60), 'proton out': (0.984, 0.67), 'two neutrons out': (0.987, 0.90),
-              'two protons out': (0.991, 1.10), 'beta minus': (0.958, 0.80), 'beta plus or capture': (0.958, 0.80),   # 0.959 before the inner seats of 9 Dec
-             
-              'helium-4 out': (0.964, 1.00)}       # 98.9 %, 0.57 MeV | 98.5, 0.64 | 98.8, 0.86 | 99.2, 1.07 | 96.0, 0.77 | 96.0, 0.77 | 96.5, 0.95
-    for way, (share, mev) in floors.items():
+    """Does the way out release energy? The share of nuclides where formula and measurement say the same; how much it
+    releases is the target at the end of this module."""
+    floors = {'neutron out': 0.988, 'proton out': 0.984, 'two neutrons out': 0.987, 'two protons out': 0.991,
+              'beta minus': 0.958, 'beta plus or capture': 0.958,   # 0.959 before the inner seats of 9 Dec
+              'helium-4 out': 0.964}       # 98.9 % | 98.5 | 98.8 | 99.2 | 96.0 | 96.0 | 96.5
+    for way, share in floors.items():
         got = yes_no(way)
-        assert got[0] >= share and got[1] <= mev, (way, got)
+        assert got[0] >= share, (way, got)
 
 
 def test_the_measured_way_out_releases_energy():
@@ -298,7 +329,10 @@ def test_the_fitted_numbers_are_the_fit():
 
 # ------------------------------------------------------------------------------------------------ the targets
 # Each states the measured table reached (IAEA, nuclei.measured.bindings: the evaluation's value and uncertainty) on a
-# group of nuclides; the reason gives today's miss on that group, computed. Until 15 Dec the groups were 'known gaps'.
+# group of nuclides; the reason gives today's miss on that group, computed. Until 15 Dec the groups were 'known gaps';
+# the four targets after the whole table's were, until the guard's third reading (15 Dec), passing tests that held the
+# miss under a typed ceiling (per nucleon above 100, four nuclides by name, the light nuclides, the parity classes) and
+# the ways out's mean miss in MeV.
 
 def _off(keys) -> list[tuple[int, int]]:
     """the nuclides of `keys` whose formula binding lies outside the evaluation's uncertainty"""
@@ -323,6 +357,77 @@ def test_target_every_binding_of_the_chart_is_iaeas():
     """Target (IAEA ground states): the formula's binding of every measured nuclide is the evaluation's within its
     uncertainty."""
     assert _off(M) == []
+
+
+def _per_nucleon_today() -> str:
+    big = _big()
+    m = float(np.mean([abs(MISS[k]) / (k[0] + k[1]) for k in big]))
+    b = float(np.mean([M[k] / (k[0] + k[1]) for k in big]))
+    return (f"mean miss {m:.4f} MeV a nucleon over {len(big)} nuclides of size 100 and up (one part in {b / m:.0f} of "
+            f"the measured {b:.2f} MeV a nucleon), within the uncertainty on {len(big) - len(_off(big))}")
+
+
+@expected_failure(_per_nucleon_today())
+def test_target_per_nucleon_above_100_is_iaeas() -> None:
+    """Target (IAEA): for every measured nuclide of size 100 and up, the formula's binding per nucleon is the
+    evaluation's within its uncertainty."""
+    assert _off(_big()) == []
+
+
+@expected_failure("formula less IAEA, MeV: " + ", ".join(f"{name} {MISS[(Z, N)]:+.2f}" for name, Z, N in NAMED))
+def test_target_some_nuclei_by_name_are_iaeas() -> None:
+    """Target (IAEA): the bindings of calcium-40, lead-208, uranium-238 and iron-56 from the formula are the
+    evaluation's within its uncertainty."""
+    assert _off([(Z, N) for _, Z, N in NAMED]) == []
+
+
+def _light_today() -> str:
+    named = ", ".join(f"{name} {MISS[(Z, N)]:+.2f}" for name, Z, N in LIGHT_NAMED)
+    light = [k for k in M if k[0] + k[1] < 16]
+    raw = float(np.mean([abs(nu.payout_less_cost(*k) - M[k]) for k in M]))
+    return (f"formula less IAEA, MeV: {named}; mean miss below size 16 {mean_miss(lambda Z, N: Z + N < 16):.2f} over "
+            f"{len(light)} nuclides; over the table {mean_miss():.2f} with the rule, {raw:.2f} without")
+
+
+@expected_failure(_light_today())
+def test_target_the_light_nuclides_are_iaeas() -> None:
+    """Target (IAEA): with no nucleon held at a loss, the formula's bindings of boron-21, helium-10, boron-19,
+    carbon-22 and of every measured nuclide below size 16 are the evaluation's within its uncertainty."""
+    assert _off([(Z, N) for _, Z, N in LIGHT_NAMED] + [k for k in M if k[0] + k[1] < 16]) == []
+
+
+@expected_failure("mean of formula less IAEA by parity (protons, neutrons), MeV: " + ", ".join(
+    f"{'eo'[pz]}{'eo'[pn]} {float(np.mean([MISS[k] for k in _parity(pz, pn)])):+.3f}" for pz, pn in PARITIES))
+def test_target_every_parity_class_is_iaeas() -> None:
+    """Target (IAEA): in each parity class (even or odd protons, even or odd neutrons, size 16 and up) the formula's
+    binding is the evaluation's within its uncertainty: parity needs nothing more."""
+    assert _off([k for pz, pn in PARITIES for k in _parity(pz, pn)]) == []
+
+
+def _released_off(way: str) -> list[tuple[int, int]]:
+    """the nuclides whose energy released by `way`, from the formula, lies outside the evaluation's uncertainty of the
+    measured release (the two bindings' uncertainties in quadrature)"""
+    (dz, dn), _, _ = WAYS[way]
+    measured = _evaluated()
+    def _m(z: int, n: int) -> float:
+        return measured[(z, n)][0]
+    out = []
+    for k in M:
+        after = (k[0] + dz, k[1] + dn)
+        if after in M:
+            s = float(np.hypot(measured[k][1], measured[after][1]))
+            if abs(released(way, *k) - released(way, *k, B=_m)) > s:
+                out.append(k)
+    return out
+
+
+@expected_failure("the energy released, formula against IAEA, mean miss in MeV: " + ", ".join(
+    f"{way} {yes_no(way)[1]:.2f}" for way in WAYS))
+def test_target_every_ways_released_energy_is_iaeas() -> None:
+    """Target (IAEA): for every way out (a neutron, a proton, two of either, beta either way, helium-4) the energy the
+    formula releases is the measured release within the evaluation's uncertainty, nuclide by nuclide."""
+    for way in WAYS:
+        assert _released_off(way) == [], way
 
 
 def _valley() -> tuple[list[tuple[int, int]], list[tuple[int, int]]]:

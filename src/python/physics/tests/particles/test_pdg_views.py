@@ -15,21 +15,38 @@ from physics import alphabet, codata, observer, si
 from physics.modem import projection, unification
 from physics.particles import hadrons, kinematics, measured as PM, pdg_views as V
 from physics import quantum
+from physics.tests.targets import expected_failure, run_module
 
-OFF_ON_PURPOSE = ("sin2_theta_eff", "up_electron_bare", "down_electron_bare", "top_electron_bare",
-                  "neutron_proton_bare", "neutron_proton_step", "proton_electron_bare", "proton_lifetime_x12")
+TARGET_ROWS = ("sin2_theta_eff", "up_electron_bare", "down_electron_bare", "top_electron_bare",
+               "neutron_proton_bare", "neutron_proton_step", "proton_electron_bare", "proton_lifetime_x12")
 
 
 def test_every_row_holds_its_tolerance_or_is_off_on_purpose() -> None:
-    """A row passes its tolerance (n sigma, a relative bound, a limit), or it is off on purpose: listed here, marked
-    off with its reason, its status 'off', and its miss inside the band where its test pinned it."""
+    """A row passes its tolerance (n sigma, a relative bound, a limit), or it is a target row: listed here, declared a
+    target in the list with its reason, its number shown. Whether a target row meets the PDG is the expected failure
+    below, not asserted here."""
     for r in V.rows():
-        if r.key in OFF_ON_PURPOSE:
-            assert r.off and r.off_reason and r.status == "off" and not r.within, r
-            assert r.pinned is not False, r
+        if r.key in TARGET_ROWS:
+            assert r.off and r.off_reason and r.tolerance.startswith("a target"), r
         else:
             assert not r.off and r.within, r
-    assert {r.key for r in V.rows() if r.off} == set(OFF_ON_PURPOSE)
+    assert {r.key for r in V.rows() if r.off} == set(TARGET_ROWS)
+
+
+def _target_rows_today() -> str:
+    def today(r: V.Row) -> str:
+        if r.is_limit:
+            return f"{r.key} {r.miss:.1f} orders below the PDG's limit"
+        return f"{r.key} {100 * r.rel_err:+.3g} per cent" + (f" ({r.pull:+.3g} sigma)" if r.pull is not None else "")
+    return "; ".join(today(V.row(k)) for k in TARGET_ROWS)
+
+
+@expected_failure(_target_rows_today())
+def test_target_every_target_row_is_the_pdgs() -> None:
+    """Target (PDG): every target row of the list, the bare seesaw's quark to electron ratios, the nucleons' splitting
+    and the proton's mass, the hinge's weak angle at the Z and the proton's lifetime, is the PDG's within its error, or
+    above its lower limit."""
+    assert all(V.row(k).within for k in TARGET_ROWS), [k for k in TARGET_ROWS if not V.row(k).within]
 
 
 def test_the_keys_are_one_each_and_row_finds_them() -> None:
@@ -62,7 +79,8 @@ def test_each_prediction_is_the_package_functions_output() -> None:
 def test_the_neutron_step_is_the_machines_down_up_step_less_the_light() -> None:
     """m_n - m_p = (m_d - m_u) - alpha hbar c/(3 sqrt2 u): the down-up step of the standing doublets at ring mode 0 (the
     electron's mass, m_u = 0), the light from the quark roots, u = 3 sqrt5 hbar/(m_N c) the raster's unit
-    (tick_laws.walk_scale); one quark changes (CRY-NEW-171). Off, the miss pinned."""
+    (tick_laws.walk_scale); one quark changes (CRY-NEW-171). A target row: its agreement with the PDG is the expected
+    failure test_target_every_target_row_is_the_pdgs."""
     from physics.nuclei import few_body
     from physics.particles import masses as M
     dbl, tabs = M.standing_doublets(), M.mass_tables()
@@ -77,7 +95,7 @@ def test_the_neutron_step_is_the_machines_down_up_step_less_the_light() -> None:
     r = V.row("neutron_proton_step")
     assert abs(r.predicted - hadrons.neutron_proton_step(step * PM.mass("S003").value, light_unit)) < 1e-12
     assert r.measured == PM.mass("S017").value - PM.mass("S016").value
-    assert r.off and r.pinned and r.status == "off" and "S017M" in r.covers
+    assert r.off and "S017M" in r.covers
 
 
 def test_each_measured_value_is_read_from_particles_measured() -> None:
@@ -175,11 +193,7 @@ def test_the_json_is_in_step_with_the_rows() -> None:
 
 
 def main() -> int:
-    for k, t in list(globals().items()):
-        if k.startswith("test_"):
-            t()
-            print("ok", k, flush=True)
-    return 0
+    return run_module(globals())
 
 
 if __name__ == "__main__":

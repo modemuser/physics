@@ -1,18 +1,27 @@
 """Test-driven physics (procedure, rule 14, 15 Dec): a target the package does not reach is an expected failure that
 states the target (tests/targets.py), never a passing test that asserts the miss.
 
-The guard reads every test module, in two readings. A test_ function without @expected_failure is a miss written as a
+The guard reads every test module, in four readings. A test_ function without @expected_failure is a miss written as a
 pass when
   1. its docstring speaks of a published or measured target AND of a miss (MISS, TARGET); or
   2. it sets the package against a measured value from one of rule 3's data modules (physics.codata,
      particles.measured, atoms.measured, nuclei.measured, spacetime.measured: a difference or quotient with the package
-     on one side and only measured values on the other, followed through the module's names and the test's own) and
+     on one side and only measured values on the other, followed through the module's names and the test's own, or a
+     helper that sets the package's formula against the same formula fed the measured table) and
        - asserts a band on it that leaves out agreement: lo < x < hi leaving out both 0 and 1, x > k or x < -k with
          k > 1, or k M < x < M with M the measured value; or
        - says in its name, docstring or comments that the package is off (OFF: miss, per cent off, sigma low, below
-         NIST, too large, a gap ...) and bounds the deviation by a number typed in the test.
+         NIST, too large, a gap ...) and bounds the deviation by a number typed in the test; or
+  3. it reads the package and a measured value, says miss (in its words, or by reading a name called a miss:
+     MISS, mean_miss), and holds a deviation of the package from the measured value under a typed ceiling above
+     numerical exactness (EXACT): |MISS| < 1.5 MeV, a mean miss < 0.011 a nucleon; or
+  4. it asserts a band pinned round a miss (a row's `pinned`).
+And no module of the package pins a band round a miss (a name or keyword of a miss bound to two typed numbers, as
+pdg_views' miss_tol was): a target the package does not reach is a target row, its agreement an expected failure.
 The second reading was added after the scoreboard audit (15 Dec) found five misses written as passes that the first
-let through; test_the_guard_sees_the_five_of_the_audit keeps them, as they were written, as its fixtures.
+let through; test_the_guard_sees_the_five_of_the_audit keeps them, as they were written, as its fixtures. The third
+and fourth readings and the package's pins were added the same day for six that the second let through (five in the
+nuclear chart, the pdg_views rows 'off on purpose'); test_the_guard_sees_the_ceilings_and_the_pins keeps them.
 Tests written before the rule are listed in OLDER with what they owe; the list only shrinks (an entry that no longer
 trips the guard must be removed)."""
 from __future__ import annotations
@@ -144,6 +153,8 @@ def _deviations(pairs: list[tuple[set[str], ast.AST]], data: set[str], package: 
 def _is_deviation(x: ast.AST, data: set[str], package: set[str], deviations: set[str]) -> bool:
     """x holds a difference or quotient of the package's value and a measured one (one side reads the package, the other
     a measured value and nothing of the package), or a name bound to one"""
+    if isinstance(x, ast.FunctionDef) and _fed_the_measured(x, data, package):
+        return True
     for n in ast.walk(x):
         if isinstance(n, ast.Name) and n.id in deviations:
             return True
@@ -152,6 +163,24 @@ def _is_deviation(x: ast.AST, data: set[str], package: set[str], deviations: set
                                   _reads(n.right, data))
             if (l_p and r_d and not r_p) or (r_p and l_d and not l_p):
                 return True
+    return False
+
+
+def _fed_the_measured(fn: ast.FunctionDef, data: set[str], package: set[str]) -> bool:
+    """a helper that sets the package's formula against the same formula fed the measured table: inside fn, a function
+    of its own that reads only measured values (def _m(z, n): return M[(z, n)]) is passed to the package
+    (released(way, *k, B=_m)), and a difference or quotient sets what reads it against what reads the package alone"""
+    local = _local_bindings(fn)
+    table = {next(iter(b)) for b, node in local if isinstance(node, (ast.FunctionDef, ast.Lambda)) and len(b) == 1
+             and _reads(node, data) and not _reads(node, package)}
+    if not table:
+        return False
+    fed, package = _close(local, table), _close(local, package)
+    for n in ast.walk(fn):
+        if isinstance(n, ast.BinOp) and isinstance(n.op, (ast.Sub, ast.Div)):
+            for a, b in ((n.left, n.right), (n.right, n.left)):
+                if _reads(a, fed) and _reads(b, package) and not _reads(b, fed):
+                    return True
     return False
 
 
@@ -220,6 +249,80 @@ def _comments(source: str, fn: ast.FunctionDef) -> str:
     return " ".join(line.split("#", 1)[1] for line in lines if "#" in line)
 
 
+# The third reading (15 Dec, after the second): a miss written as a ceiling. A test that reads both the package and a
+# measured value, says it is a miss (OFF in its name, docstring or comments, or a name it reads that is called a miss:
+# MISS, mean_miss), and holds a deviation of the package from the measured value (or a name called a miss) under a
+# typed number above numerical exactness (|MISS| < 1.5 MeV, mean < 0.011, got[1] <= mev) asserts the size of a miss:
+# agreement is within the measured value's error, never under a typed ceiling. A ceiling at or below EXACT (abs(MISS[helium-4]) < 1e-9) is agreement to the digits and stays a pass.
+EXACT = 1e-6
+NAMED_MISS = re.compile(r"miss", re.I)
+
+
+def _typed_value(x: ast.AST, local: list[tuple[set[str], ast.AST]]) -> float | None:
+    """the value of a typed bound: a constant expression, or a name the test binds to one; None when typed but not
+    read here (a name bound by a loop over a typed table)"""
+    v = _number(x)
+    if v is None and isinstance(x, ast.Name):
+        for bound, node in local:
+            if bound == {x.id}:
+                v = _number(node)
+    return v
+
+
+def _ceiling_on_a_miss(source: str, fn: ast.FunctionDef, local: list[tuple[set[str], ast.AST]], d: set[str],
+                       p: set[str], dev: set[str]) -> bool:
+    """the third reading: fn reads the package and a measured value, says miss, and asserts a typed ceiling above
+    EXACT on what it reads"""
+    if not (_reads(fn, d) and _reads(fn, p)):
+        return False
+    named = _close(local, {x.id for x in ast.walk(fn) if isinstance(x, ast.Name) and NAMED_MISS.search(x.id)
+                           and x.id in d | p | dev})
+    words = " ".join((fn.name.replace("_", " "), ast.get_docstring(fn) or "", _comments(source, fn)))
+    if not (OFF.search(words) or named):
+        return False
+    missed = dev | named
+    for a in ast.walk(fn):
+        if not isinstance(a, ast.Assert):
+            continue
+        for c in ast.walk(a.test):
+            if not isinstance(c, ast.Compare):
+                continue
+            terms = [c.left, *c.comparators]
+            for i, op in enumerate(c.ops):
+                below, above = (terms[i], terms[i + 1]) if isinstance(op, (ast.Lt, ast.LtE)) else \
+                    (terms[i + 1], terms[i]) if isinstance(op, (ast.Gt, ast.GtE)) else (None, None)
+                if below is None or not _reads(below, missed) or _reads(above, d | p | dev):
+                    continue
+                v = _typed_value(above, local)
+                if v is None or v > EXACT:
+                    return True
+    return False
+
+
+# A miss pinned in the package itself (15 Dec): a band of two typed numbers given to a name that speaks of a miss
+# (pdg_views' off(..., miss_tol=(0.012, 0.013))), the package's verdict that the miss stays in it (a row's `pinned`),
+# and a test that asserts that verdict. Agreement is a tolerance round the measured value, never a band round a miss.
+PINNED = re.compile(r"^pinned$|miss_?(?:tol|band|range)", re.I)
+
+
+def _band(x: ast.AST) -> bool:
+    return isinstance(x, (ast.Tuple, ast.List)) and len(x.elts) == 2 and all(_number(e) is not None for e in x.elts)
+
+
+def misses_pinned_in_the_package(source: str) -> list[str]:
+    """the places in a package module (not a test) where a band of typed numbers is set round a miss: a keyword or a
+    name that speaks of a miss bound to two numbers, as 'line: name=(lo, hi)'"""
+    out = []
+    for n in ast.walk(ast.parse(source)):
+        if isinstance(n, ast.keyword) and n.arg and NAMED_MISS.search(n.arg) and _band(n.value):
+            out.append(f"{n.value.lineno}: {n.arg}={ast.unparse(n.value)}")
+        elif isinstance(n, (ast.Assign, ast.AnnAssign)) and n.value is not None and _band(n.value):
+            for t in (n.targets if isinstance(n, ast.Assign) else [n.target]):
+                if isinstance(t, ast.Name) and NAMED_MISS.search(t.id):
+                    out.append(f"{n.lineno}: {t.id}={ast.unparse(n.value)}")
+    return out
+
+
 def misses_written_as_passes(source: str) -> list[str]:
     """names of test_ functions in `source`, carrying no expected-failure mark, that either speak of a target and a miss
     in their docstring (the first reading), or set the package against a measured value from one of rule 3's data
@@ -240,9 +343,16 @@ def misses_written_as_passes(source: str) -> list[str]:
         if MISS.search(doc) and TARGET.search(doc):
             out.append(n.name)
             continue
+        if any(isinstance(x, ast.Attribute) and PINNED.search(x.attr) for a in ast.walk(n) if isinstance(a, ast.Assert)
+               for x in ast.walk(a.test)):
+            out.append(n.name)
+            continue
         local = _local_bindings(n)
         d, p = _close(local, data), _close(local, package)
         dev = _deviations(local, d, p, top_dev)
+        if _ceiling_on_a_miss(source, n, local, d, p, dev):
+            out.append(n.name)
+            continue
 
         def compared(x: ast.AST, d: set[str] = d, p: set[str] = p, dev: set[str] = dev) -> bool:
             return _is_deviation(x, d, p, dev)
@@ -364,6 +474,130 @@ def test_the_guard_sees_the_five_of_the_audit() -> None:
     assert misses_written_as_passes(AGREEMENTS) == []
 
 
+# The ones the guard's third reading and the pinned bands found (15 Dec, the second audit), cut down to what held the
+# miss, as they stood before their split; and agreements beside them the guard must leave alone.
+CEILINGS_AND_PINS = {
+    "nuclei/test_chart": '''
+import numpy as np
+from physics.nuclei import chart as nu
+from physics.nuclei.measured import ground_states
+M = dict(ground_states())
+MISS = {k: nu.binding(*k) - M[k] for k in M}
+def mean_miss(sel=lambda Z, N: True) -> float:
+    return float(np.mean([abs(v) for k, v in MISS.items() if sel(*k)]))
+def released(way, Z, N, B=None):
+    B_fn = B or nu.binding
+    return B_fn(Z - 1, N) - B_fn(Z, N)
+def yes_no(way):
+    ks = [k for k in M if (k[0] - 1, k[1]) in M]
+    def _m(z, n):
+        return M[(z, n)]
+    meas = np.array([released(way, *k, B=_m) for k in ks])
+    form = np.array([released(way, *k) for k in ks])
+    return float(((meas > 0) == (form > 0)).mean()), float(np.abs(form - meas).mean()), len(ks)
+def test_per_nucleon_above_100():
+    m = float(np.mean([abs(v) / (k[0] + k[1]) for k, v in MISS.items() if k[0] + k[1] >= 100]))
+    assert m < 0.011, m                                                    # one part in 800 of 8 MeV a nucleon
+def test_some_nuclei_by_name():
+    for name, Z, N, within in (('calcium-40', 20, 20, 1.5), ('lead-208', 82, 126, 1.0)):
+        assert abs(MISS[(Z, N)]) < within, (name, MISS[(Z, N)])
+def test_parity_needs_nothing_more():
+    for pz, pn in ((0, 0), (0, 1), (1, 0), (1, 1)):
+        m = float(np.mean([v for k, v in MISS.items() if k[0] % 2 == pz and k[1] % 2 == pn and k[0] + k[1] >= 16]))
+        assert abs(m) < 0.4, (pz, pn, m)
+def test_no_nucleon_held_at_a_loss():
+    """The rule closes what was the largest gap: the very neutron-rich light nuclei."""
+    for name, Z, N, within in (('boron-21', 5, 16, 2.0), ('helium-10', 2, 8, 2.0)):
+        assert abs(MISS[(Z, N)]) < within, (name, MISS[(Z, N)])
+    assert mean_miss(lambda Z, N: Z + N < 16) < 1.7, mean_miss(lambda Z, N: Z + N < 16)      # 1.63; was 4.67
+def test_every_way_out_yes_or_no():
+    """Does the way out release energy? Share of nuclides where formula and measurement agree, and the energy's mean miss."""
+    floors = {'neutron out': (0.988, 0.60), 'proton out': (0.984, 0.67)}
+    for way, (share, mev) in floors.items():
+        got = yes_no(way)
+        assert got[0] >= share and got[1] <= mev, (way, got)
+''',
+    "particles/test_pdg_views": '''
+from physics.particles import pdg_views as V
+def test_every_row_holds_its_tolerance_or_is_off_on_purpose() -> None:
+    for r in V.rows():
+        if r.off:
+            assert r.pinned is not False, r
+''',
+    "modem/test_unification": '''
+from physics.particles import pdg_views
+def test_owed_the_proton_outlives_the_measured_limit() -> None:
+    x12 = pdg_views.row("proton_lifetime_x12")
+    assert x12.off and x12.pinned, x12.miss
+''',
+}
+
+PINNED_IN_THE_PACKAGE = '''
+COMPARISONS = (
+    Comparison("sin2_theta_eff", unification.hinge_weak_angle, ("S044SEF",),
+               off("15/64 against the effective angle at the Z", miss_tol=(0.012, 0.013))),
+)
+MISS_BAND = (6, 8)
+'''
+
+LEFT_ALONE = '''
+import numpy as np
+from physics.nuclei import chart as nu
+from physics.nuclei.measured import ground_states
+from physics.particles import measured as PM, pdg_views as V
+M = dict(ground_states())
+MISS = {k: nu.binding(*k) - M[k] for k in M}
+def refit(build, sel=lambda Z, N: True):
+    ks = [k for k in M if sel(*k)]
+    rows = [build(*k) for k in ks]
+    fixed = np.array([r[0] for r in rows])
+    X = np.array([r[1:] for r in rows])
+    y = np.array([M[k] for k in ks])
+    c = np.linalg.lstsq(X, y - fixed, rcond=None)[0]
+    return float(np.mean(np.abs(fixed + X @ c - y))), c
+def test_helium_4_is_exact():
+    assert abs(MISS[(2, 2)]) < 1e-9
+def test_the_fitted_numbers_are_the_fit():
+    _miss, (pair, unit) = refit(nu.columns)
+    assert abs(pair - nu._chart("chart_pair")) < 0.002
+def test_the_package_bindings_of_named_nuclides():
+    """The formula's binding of lead-208 (a fact of the package)."""
+    assert abs(nu.binding(82, 126) - 1636.5325) < 1e-3
+def test_the_mass_ratio_within_its_error():
+    """The package's ratio meets the PDG's within its error."""
+    r = V.row("muon_electron_ratio")
+    assert abs(r.predicted - PM.mass("S004").value / PM.mass("S003").value) <= r.error
+def test_the_share_of_agreement_holds():
+    hit = sum(1 for k in M if (nu.binding(*k) > 0) == (M[k] > 0))
+    assert hit >= 2500
+'''
+
+AGREEMENT_IN_THE_PACKAGE = '''
+COMPARISONS = (
+    Comparison("koide_Q", lambda: 2 / 3, ("S003M",), rel(rel_tol=1e-5)),
+    Comparison("top_charge", lambda: 2 / 3, ("Q007TQ",), sigma(1)),
+)
+BAND = (0.999, 1.001)
+'''
+
+
+def test_the_guard_sees_the_ceilings_and_the_pins() -> None:
+    """The misses the guard's third reading and the pinned bands found (15 Dec), as they were written, trip the guard:
+    a typed ceiling on a miss (per nucleon, by name, by parity, the light nuclides, the ways out's MeV) and a band
+    pinned round a miss in the package and asserted by a test. Agreement to the digits, a fit's own numbers, the
+    package's numbers, a comparison within the measured error, a share of agreement, and tolerances round agreement in
+    the package do not."""
+    assert misses_written_as_passes(CEILINGS_AND_PINS["nuclei/test_chart"]) == [
+        "test_per_nucleon_above_100", "test_some_nuclei_by_name", "test_parity_needs_nothing_more",
+        "test_no_nucleon_held_at_a_loss", "test_every_way_out_yes_or_no"]
+    for name in ("particles/test_pdg_views", "modem/test_unification"):
+        assert misses_written_as_passes(CEILINGS_AND_PINS[name]), name
+    assert sorted(x.split(": ")[1] for x in misses_pinned_in_the_package(PINNED_IN_THE_PACKAGE)) == [
+        "MISS_BAND=(6, 8)", "miss_tol=(0.012, 0.013)"]
+    assert misses_written_as_passes(LEFT_ALONE) == []
+    assert misses_pinned_in_the_package(AGREEMENT_IN_THE_PACKAGE) == []
+
+
 def test_no_target_miss_is_written_as_a_pass() -> None:
     found = set()
     for f in sorted(HERE.rglob("test_*.py")):
@@ -374,6 +608,18 @@ def test_no_target_miss_is_written_as_a_pass() -> None:
     assert new == [], f"a target miss written as a passing test (rule 14: make it @expected_failure): {new}"
     stale = sorted(OLDER - found)
     assert stale == [], f"remove from OLDER, no longer a miss written as a pass: {stale}"
+
+
+def test_no_miss_is_pinned_in_the_package() -> None:
+    """No module of the package sets a band round a known miss (pdg_views' rows 'off on purpose' with a miss_tol, until
+    15 Dec): a row the package does not reach is a target row, shown with its number, and its agreement is a test marked
+    an expected failure."""
+    found = []
+    for f in sorted(HERE.parent.rglob("*.py")):
+        if HERE in f.parents:
+            continue
+        found += [f"{f.relative_to(HERE.parent)}:{x}" for x in misses_pinned_in_the_package(f.read_text())]
+    assert found == [], f"a miss pinned in the package (rule 14: a target row and an expected failure): {found}"
 
 
 def test_the_method_is_named_everywhere() -> None:

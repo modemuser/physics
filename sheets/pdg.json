@@ -35,7 +35,6 @@
    "within": true,
    "off": false,
    "off_reason": "",
-   "pinned": null,
    "tests": [
     "laws/test_established.py::test_H_096_koide_tau_prediction_2026"
    ],
@@ -66,7 +65,6 @@
    "within": true,
    "off": false,
    "off_reason": "",
-   "pinned": null,
    "tests": [
     "laws/test_established.py::test_H_089_koide_Q_two_thirds_alone"
    ],
@@ -94,7 +92,6 @@
    "within": true,
    "off": false,
    "off_reason": "",
-   "pinned": null,
    "tests": [
     "laws/test_established.py::test_H_082_three_different_lepton_masses_with_two_ninths",
     "modem/test_modem.py::test_the_screenings_weights_and_the_leptons_places"
@@ -125,7 +122,6 @@
    "within": true,
    "off": false,
    "off_reason": "",
-   "pinned": null,
    "tests": [
     "laws/test_established.py::test_H_082_three_different_lepton_masses_with_two_ninths",
     "modem/test_modem.py::test_the_screenings_weights_and_the_leptons_places"
@@ -151,11 +147,10 @@
    "rel_err": 0.012491419391315421,
    "miss": 0.012491419391315421,
    "status": "off",
-   "tolerance": "off on purpose, miss pinned in [0.012, 0.013]",
+   "tolerance": "a target: within the PDG's error or above its limit (an expected failure while not reached)",
    "within": false,
    "off": true,
-   "off_reason": "15/64 is read at the hinge; the PDG's effective angle at the Z lies 1.25 per cent below it (no running from the hinge to the Z in the package yet)",
-   "pinned": true,
+   "off_reason": "15/64 is read at the hinge; the PDG's effective angle at the Z is not (no running from the hinge to the Z in the package yet)",
    "tests": [
     "test_layers_sheet.py::test_target_the_effective_weak_angle_at_the_z_from_the_package_is_the_pdgs"
    ],
@@ -184,7 +179,6 @@
    "within": true,
    "off": false,
    "off_reason": "",
-   "pinned": null,
    "tests": [
     "particles/test_pdg_views.py::test_every_row_holds_its_tolerance_or_is_off_on_purpose"
    ],
@@ -213,7 +207,6 @@
    "within": true,
    "off": false,
    "off_reason": "",
-   "pinned": null,
    "tests": [
     "laws/test_views_of_the_basics.py::test_alpha_W_in_einstein_is_fermis_constant_over_the_w_mass"
    ],
@@ -242,7 +235,6 @@
    "within": true,
    "off": false,
    "off_reason": "",
-   "pinned": null,
    "tests": [
     "particles/test_pdg_views.py::test_every_row_holds_its_tolerance_or_is_off_on_purpose"
    ],
@@ -271,7 +263,6 @@
    "within": true,
    "off": false,
    "off_reason": "",
-   "pinned": null,
    "tests": [
     "particles/test_pdg_views.py::test_every_row_holds_its_tolerance_or_is_off_on_purpose"
    ],
@@ -297,11 +288,10 @@
    "rel_err": -0.5268528234351852,
    "miss": -0.5268528234351852,
    "status": "off",
-   "tolerance": "off on purpose",
+   "tolerance": "a target: within the PDG's error or above its limit (an expected failure while not reached)",
    "within": false,
    "off": true,
    "off_reason": "bare seesaw masses are of order one; the modem's spread is owed",
-   "pinned": null,
    "tests": [
     "particles/test_kinematics.py::test_owed_quark_electron_mass_ratios_vs_pdg"
    ],
@@ -327,11 +317,10 @@
    "rel_err": -0.7463125776716312,
    "miss": -0.7463125776716312,
    "status": "off",
-   "tolerance": "off on purpose",
+   "tolerance": "a target: within the PDG's error or above its limit (an expected failure while not reached)",
    "within": false,
    "off": true,
    "off_reason": "bare seesaw masses are of order one; the modem's spread is owed",
-   "pinned": null,
    "tests": [
     "particles/test_kinematics.py::test_owed_quark_electron_mass_ratios_vs_pdg"
    ],
@@ -357,11 +346,10 @@
    "rel_err": -0.9999906379649991,
    "miss": -0.9999906379649991,
    "status": "off",
-   "tolerance": "off on purpose",
+   "tolerance": "a target: within the PDG's error or above its limit (an expected failure while not reached)",
    "within": false,
    "off": true,
    "off_reason": "bare seesaw masses are of order one; the modem's spread is owed",
-   "pinned": null,
    "tests": [
     "particles/test_kinematics.py::test_owed_quark_electron_mass_ratios_vs_pdg"
    ],
@@ -387,11 +375,10 @@
    "rel_err": -1.0,
    "miss": -1.0,
    "status": "off",
-   "tolerance": "off on purpose",
+   "tolerance": "a target: within the PDG's error or above its limit (an expected failure while not reached)",
    "within": false,
    "off": true,
    "off_reason": "the bare holon does not split the nucleons; owed",
-   "pinned": null,
    "tests": [
     "nuclei/test_nucleon_views.py::test_owed_nucleon_mass_and_splitting_vs_pdg"
    ],
@@ -417,11 +404,10 @@
    "rel_err": -0.7910378657834447,
    "miss": -0.7910378657834447,
    "status": "off",
-   "tolerance": "off on purpose, miss pinned in [-0.8, -0.78]",
+   "tolerance": "a target: within the PDG's error or above its limit (an expected failure while not reached)",
    "within": false,
    "off": true,
-   "off_reason": "one electron mass of down-up step less a third of a like pair's light at one raster step gives a fifth of the measured splitting; the step and the light are not seen through the modem here",
-   "pinned": true,
+   "off_reason": "one electron mass of down-up step less a third of a like pair's light at one raster step; the step and the light are not seen through the modem here",
    "tests": [
     "particles/test_pdg_views.py::test_every_row_holds_its_tolerance_or_is_off_on_purpose",
     "particles/test_pdg_views.py::test_the_neutron_step_is_the_machines_down_up_step_less_the_light",
@@ -449,11 +435,10 @@
    "rel_err": -0.9994553829785128,
    "miss": -0.9994553829785128,
    "status": "off",
-   "tolerance": "off on purpose",
+   "tolerance": "a target: within the PDG's error or above its limit (an expected failure while not reached)",
    "within": false,
    "off": true,
    "off_reason": "in the bare holon every root weighs alike (6 pi^5 is a count match, kept off the list: CRY-NEW-164, CRY-NEW-165)",
-   "pinned": null,
    "tests": [
     "nuclei/test_nucleon_views.py::test_owed_nucleon_mass_and_splitting_vs_pdg"
    ],
@@ -478,11 +463,10 @@
    "rel_err": null,
    "miss": 7.139575389539094,
    "status": "off",
-   "tolerance": "off on purpose, miss pinned in [6, 8]",
+   "tolerance": "a target: within the PDG's error or above its limit (an expected failure while not reached)",
    "within": false,
    "off": true,
-   "off_reason": "the meeting of alpha_1 and alpha_2 puts the X roots too light: the proton decays seven orders below the measured limit; the X roots are excluded there",
-   "pinned": true,
+   "off_reason": "the meeting of alpha_1 and alpha_2 puts the X roots too light; the X roots are excluded there",
    "tests": [
     "modem/test_unification.py::test_owed_the_proton_outlives_the_measured_limit"
    ],
@@ -509,7 +493,6 @@
    "within": true,
    "off": false,
    "off_reason": "",
-   "pinned": null,
    "tests": [
     "modem/test_unification.py::test_owed_the_proton_outlives_the_measured_limit"
    ],

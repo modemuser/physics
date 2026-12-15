@@ -82,7 +82,7 @@ def test_owed_the_proton_outlives_the_measured_limit() -> None:
     x12, x23 = pdg_views.row("proton_lifetime_x12"), pdg_views.row("proton_lifetime_x23")    # against S016T
     assert x12.is_limit and x12.unit == "years" and x12.pdg == ("S016T",)
     assert 1e22 < x12.predicted < 1e24, x12.predicted
-    assert x12.off and x12.pinned, x12.miss                  # 6 < log10(limit/tau) < 8, pinned in the row
+    assert x12.off, x12                                      # a target row: its agreement is the expected failure in test_pdg_views
     assert x23.within and x23.status == "within limit"
 
 

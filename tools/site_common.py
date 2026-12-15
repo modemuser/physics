@@ -496,6 +496,59 @@ table.sheet td.open { background: color-mix(in srgb, var(--line) 42%, transparen
 table.sheet td.na { color: var(--muted); text-align: center; }
 table.sheet .consts { display: block; margin-top: 0.25rem; color: var(--link); font-size: 12px; }
 table.sheet .src { display: block; margin-top: 0.25rem; color: var(--muted); font: 11px/1.3 var(--font-ui); }
+.paper-sheets { margin: 1.2rem 0 2rem; }
+.paper-sheets h3 { margin: 1.4rem 0 0.45rem; }
+.paper-sheets-links {
+  margin: 0.4rem 0 0.9rem;
+  font: 13px/1.5 var(--font-ui);
+  color: var(--muted);
+}
+.big-sheet-pz { margin: 0.85rem 0 1.35rem; }
+.big-sheet-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.55rem;
+  margin-bottom: 0.45rem;
+  font: 12.5px/1.3 var(--font-ui);
+}
+.big-sheet-toolbar button {
+  padding: 0.26rem 0.6rem;
+  font: inherit;
+  color: var(--fg);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  cursor: pointer;
+}
+.big-sheet-toolbar button:hover { border-color: var(--acc); }
+.big-pz-zoom {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--fg);
+  min-width: 3.4rem;
+}
+.big-sheet-viewport {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  height: 70vh;
+  min-height: 340px;
+  max-height: 760px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--bg);
+  cursor: grab;
+  touch-action: none;
+}
+.big-sheet-viewport.is-dragging { cursor: grabbing; }
+.big-sheet-stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
 .anchor-alias { display: block; position: relative; top: -1rem; visibility: hidden; height: 0; }
 
 /* Homepage entries (numbered paper-like list, no card boxes) */

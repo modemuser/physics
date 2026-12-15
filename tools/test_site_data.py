@@ -801,6 +801,37 @@ def check_scoreboard_live() -> None:
     assert seen_st[:5] == ["pdg", "iaea", "nist", "codata", "planck"], seen_st
 
 
+def check_paper_sheets_on_web(site_dir: str) -> None:
+    """Item 4: article.html and letter.html render 'The sheets' from package tables, and Big Sheet pans & zooms."""
+    art_p = os.path.join(site_dir, "article.html")
+    let_p = os.path.join(site_dir, "letter.html")
+    big_p = os.path.join(site_dir, "sheets", "cheatsheet-big.html")
+    assert os.path.isfile(art_p), "site/article.html missing (run scripts/webbook.py)"
+    assert os.path.isfile(let_p), "site/letter.html missing (run scripts/webbook.py)"
+    assert os.path.isfile(big_p), "site/sheets/cheatsheet-big.html missing"
+
+    art = open(art_p, encoding="utf-8").read()
+    assert 'id="the-sheets"' in art and 'class="paper-sheets"' in art, "article.html missing .paper-sheets under #the-sheets"
+    assert art.index('id="the-sheets"') < art.index('class="paper-sheets"')
+    assert 'class="big-sheet-pz"' in art and "big-pz-in" in art and "big-pz-out" in art, (
+        "article.html missing pan-zoom Big Sheet"
+    )
+    assert 'href="sheets/cheatsheet.html"' in art and 'href="sheets/cheatsheet-big.html"' in art
+
+    let = open(let_p, encoding="utf-8").read()
+    assert 'id="the-sheets"' in let and 'class="paper-sheets"' in let, "letter.html missing .paper-sheets under #the-sheets"
+    assert let.index('id="the-sheets"') < let.index('class="paper-sheets"')
+    assert "cond-series" in let and "cond-star" in let, "letter.html missing condensed sheets tables"
+    assert 'href="sheets/cheatsheet-big.html"' in let
+
+    big = open(big_p, encoding="utf-8").read()
+    assert 'class="big-sheet-pz"' in big and "big-pz-in" in big and "big-sheet-viewport" in big, (
+        "sheets/cheatsheet-big.html must wrap Big Sheet in pan-and-zoom .big-sheet-pz"
+    )
+    from site_common import SITE_CSS
+    assert ".big-sheet-pz" in SITE_CSS and ".big-sheet-viewport" in SITE_CSS
+
+
 def main() -> int:
     site_dir = os.path.join(ROOT, "site")
     check_sheets(site_dir)
@@ -817,6 +848,7 @@ def main() -> int:
     check_cited(site_dir)
     check_scoreboard_contract(site_dir)
     check_scoreboard_live()
+    check_paper_sheets_on_web(site_dir)
     print("test_site_data: all site JSON data matches physics package and registry.")
     return 0
 

@@ -10,6 +10,7 @@ import json, os, re, subprocess, sys, tempfile, html
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(root, 'tools'))
+import build_sheets
 import site_common   # the site's one menu, its stylesheet and the theme button (tools/site_common.py)
 from site_words import sw, sw_html
 SITE = root + '/site'   # the pages are written here, as GitHub Pages serves them (not tracked; tools/build_site.sh)
@@ -113,6 +114,8 @@ def pre(tex):
     tex = tex.replace('\\href{mailto:' + CONTACT + '}{' + CONTACT + '}', ' WBMAILTOKEN')
     tex = re.sub(r'^\\input\{levels\}\s*$', '', tex, flags=re.M)
     tex = re.sub(r'\\levels\{(\w+)\}', levels_line, tex)
+    tex = re.sub(r'^[ \t]*\\input\{sheets/pages-full\}[ \t]*$', '\n\nWBPAGESSHEETSFULL\n\n', tex, flags=re.M)
+    tex = re.sub(r'^[ \t]*\\input\{sheets/pages-condensed\}[ \t]*$', '\n\nWBPAGESSHEETSCONDENSED\n\n', tex, flags=re.M)
     tex = inline_inputs(tex)
     title_macros: dict[str, str] = {}
     for macro in ('worktitle', 'worksubtitle'):
@@ -254,6 +257,12 @@ $body$
     )
     t = re.sub(r'(src=")(?:\./)?figures/([^"]+?)\.pdf"', lambda m: f'{m.group(1)}paper/figures/{m.group(2)}.svg"', t)
     t = re.sub(r'<table\b.*?</table>', lambda m: f'<div class="table-scroll">{m.group(0)}</div>', t, flags=re.S)
+    if 'WBPAGESSHEETSFULL' in t:
+        art_sheets = build_sheets.render_article_sheets_html(prefix='')
+        t = t.replace('<p>WBPAGESSHEETSFULL</p>', art_sheets).replace('WBPAGESSHEETSFULL', art_sheets)
+    if 'WBPAGESSHEETSCONDENSED' in t:
+        cond_sheets = build_sheets.render_condensed_sheets_html(prefix='')
+        t = t.replace('<p>WBPAGESSHEETSCONDENSED</p>', cond_sheets).replace('WBPAGESSHEETSCONDENSED', cond_sheets)
     if page == 'book':
         t = apply_chapter_keys(t)
     t = apply_anchor_aliases(t, page)

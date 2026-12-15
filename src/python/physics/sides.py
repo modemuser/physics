@@ -38,6 +38,7 @@ SIDES: dict[str, str] = {
     "physics.particles.pmns_guesses": "application",  # neutrino mixing patterns from the structure's turns, with their chance
     "physics.particles.mass_law_guesses": "application",  # one mass law and the Higgs guessed from the sides, with their chance
     "physics.particles.mixing_broken": "application",  # what breaks the even ticks and the ring's mirror: the odd ticks, carriers, thirds, three corners
+    "physics.particles.pmns_turn": "application",     # the PMNS guess as a construction: TBM's lepton half forced, the 1/30 turn put in
     "physics.modem": "modem",
     "physics.stack": "modem",                        # E9's stack of frames is the modem's level
     "physics.spacetime": "space-time",

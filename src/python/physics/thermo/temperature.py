@@ -13,7 +13,8 @@ from physics.modem.places import Places
 
 
 def seesaw_temp_ratio(root: Sequence[int]) -> Fraction:
-    """Boltzmann/stream ratio alpha/omega = E_o / E_e from the tick's two sides."""
+    """Boltzmann/stream ratio sigma_o/sigma_e = E_o / E_e from the tick's two sides (the side shares, not alpha/omega;
+    tick_count_ratio is alpha/omega)."""
     ev, od = F.sides(Root(root))
     return Fraction(od, ev)
 
@@ -24,7 +25,7 @@ def seesaw_inv_temperature(root: Sequence[int]) -> float:
 
 
 def tick_count_ratio(root: Sequence[int]) -> Fraction:
-    """Ratio E_0 / Q of empty ticks to bit-carrying ticks in a 30-tick day."""
+    """Ratio E_0 / Q = alpha/omega of empty ticks to bit-carrying ticks in a 30-tick day."""
     e0, q = tick.counts(Root(root))
     return Fraction(e0, q)
 

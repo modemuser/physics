@@ -462,7 +462,7 @@ follow. The quarks ask for more than the table gives; colour and the clock of tw
   `particles.test_koide_table::test_the_centre_and_arm_table_is_koides`, `test_paper::test_koide_two_thirds_for_every_phase_CRY_664`.
 - The phase: $\arg c = \alpha\omega = (1 - u^2)/4$ at the joined pairs' $|u|$, $2/9$ for the leptons ($|u| = 1/3$),
   taken in radians (the reading of a count as an arc, BOT-126). Computed exactly CRY-NEW-390, CRY-NEW-427.
-  `particles.test_koide_table::test_the_phase_is_alpha_omega_in_radians`, `test_paper::test_share_product_two_ninths_iff_u_is_one_third_CRY_1288_1508`.
+  `particles.test_koide_table::test_the_phase_is_the_side_share_product_in_radians`, `test_paper::test_share_product_two_ninths_iff_u_is_one_third_CRY_1288_1508`.
 - The package's Dirac table is this circulant without its diagonal ($d = 0$, $\arg c = $ a twelfth of the turn).
   Computed exactly. `particles.test_koide_table::test_the_dirac_table_is_the_circulant_without_diagonal`.
 - Target hit: Koide's $Q$ and Brannen's phase of the measured charged leptons, and $m_\mu/m_e$, $m_\tau/m_\mu$ within

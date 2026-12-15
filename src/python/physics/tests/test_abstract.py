@@ -69,7 +69,7 @@ CLAIMS = (
     "hydrogen's levels",
     "Koide's form forced by the family cycle",
     "the sum of the events of two",
-    "the phase alpha omega = 2/9",
+    "the phase sigma_e sigma_o = 2/9",
     "the lepton mass ratios",
     "what we put in is counted once",
 )

@@ -10,10 +10,11 @@ table can join a to b only when b - a is a standing root: the Yukawa vertex as a
 The rule (fixed on the leptons before the quark side was computed):
     which pair   every (a, b) the lifted day's Dirac block joins (a non-zero entry); no family convention enters;
     the angle    the pair fused into one vector (composites' whole rule): u = (E_e - E_o)/(E_e + E_o) of a + b, and
-                 Koide's delta = alpha omega = (1 - u^2)/4, one tick of the observer's angle;
+                 Koide's delta = sigma_e sigma_o = (1 - u^2)/4, the product of the fused pair's side shares
+                 (not the tick shares alpha omega, which give 6/25 on the leptons: tests/modem/test_two_pairs.py);
     amplitude    two laws carried, both r = 1 on the leptons:
                      triangle   r = 1 for every sector (three events of two round the triangle of families);
-                     shares     r^2 = omega/(2 alpha) with the fused pair's shares omega, alpha = (1 +- |u|)/2;
+                     shares     r^2 = sigma_+/(2 sigma_-) with the fused pair's side shares sigma_+- = (1 +- |u|)/2;
     the scale    one relation among three masses on one tick: compared first at one scale (quark_angle's running).
 On the leptons the joined pairs are the 30 on different ring places, all at |u| = 1/3: delta = 2/9, r = 1.
 
@@ -105,12 +106,13 @@ def rule_u(sector: str) -> frozenset:
 
 
 def rule_delta(sector: str) -> frozenset:
-    """Koide's delta = alpha omega at each |u| of the joined pairs"""
+    """Koide's delta = sigma_e sigma_o = (1 - u^2)/4 at each side |u| of the joined pairs"""
     return frozenset(QA.alpha_omega(u) for u in rule_u(sector))
 
 
 def shares(u: Fraction) -> tuple[Fraction, Fraction]:
-    """(alpha, omega) = ((1 - |u|)/2, (1 + |u|)/2): alpha the share of empty ticks, omega of ticks with a bit"""
+    """(sigma_-, sigma_+) = ((1 - |u|)/2, (1 + |u|)/2): the projection's two shares at |u|, the smaller first. At a
+    fused pair's side u (rule_u) they are the side shares sigma_e, sigma_o, not the tick shares alpha, omega."""
     return (1 - abs(u)) / 2, (1 + abs(u)) / 2
 
 
@@ -118,8 +120,8 @@ def r_squared(u: Fraction, law: str) -> Fraction:
     if law == "triangle":
         return Fraction(1)
     if law == "shares":
-        alpha, omega = shares(u)
-        return omega / (2 * alpha)
+        lo, hi = shares(u)
+        return hi / (2 * lo)
     raise ValueError(law)
 
 

@@ -53,7 +53,7 @@ def test_alphabet_through_the_six_layers() -> None:
     p_root = seesaws.proton(frozenset({0, 1}))
     e_root = seesaws.electron(frozenset({0, 1}))
     med = storeys.pair_mediant_shares(p_root, e_root)
-    assert med["alpha"] + med["omega"] == 1
+    assert med["sigma_o"] + med["sigma_e"] == 1
     # Any colourless 3-quark proton triple has total (mu, xi) = (0, 0)
     coloured = [x for x in particles.all_particles() if x.name != "gluon" and labels.hour_pair(x.root) != (0, 0)]
     up = [x.root for x in coloured if x.charge == Fraction(2, 3)]
@@ -96,8 +96,8 @@ def test_shares_through_the_six_layers() -> None:
     assert med["B"] == ea + oa + eb + ob
     assert med["u"] == Fraction((ea + eb) - (oa + ob), med["B"])
     assert med["N"] == Fraction(oa + ob, ea + eb)
-    assert med["four_alpha_omega"] == 4 * med["alpha"] * med["omega"]
-    assert med["psi"] == 2 * med["omega"]
+    assert med["four_alpha_omega"] == 4 * med["sigma_o"] * med["sigma_e"]
+    assert med["psi"] == 2 * med["sigma_e"]
 
     # waves shares on sample roots
     for a in ROOTS[::10]:

@@ -79,12 +79,12 @@ light & a chronon with one side empty: $u = \pm1$ & $1 - u^2 = 0$ & $m = 0$; ben
 %        projection modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth
 %        einstein   test_paper.py::test_dictionary_redshift_velocity_heat_walk_bell
 %        newton     modem/test_views.py::test_newton_is_the_slow_limit
-time & the tick $W$, $W^{\daleth} = 1$: a day & $N = \alpha/\omega = e^{-2\eta}$, $\psi^2 = (2\omega)^2$ & $d\tau = N\,dt$; $1 + z = N_2/N_1$ & $N = 1 - M/r + O(M^2)$:\newline the potential \\
+time & the tick $W$, $W^{\daleth} = 1$: a day & $N = \sigma_o/\sigma_e = e^{-2\eta}$, $\psi^2 = (2\sigma_e)^2$ & $d\tau = N\,dt$; $1 + z = N_2/N_1$ & $N = 1 - M/r + O(M^2)$:\newline the potential \\
 % velocity: holon      modem/test_seesaw.py::test_one_tick_turns_the_seesaw_over
 %           projection modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth
 %           einstein   modem/test_views.py::test_einstein_from_the_two_sides
 %           newton     modem/test_views.py::test_newton_is_the_slow_limit
-velocity & the sides' ratio $E_e : E_o$; one tick swaps them & $u = \omega - \alpha$\newline $\phantom{u} = \tanh\eta = \sin\theta$ & $v = \tanh\eta$; $v_1 \oplus v_2 = \tfrac{v_1 + v_2}{1 + v_1v_2}$ & $v_1 + v_2$ \\
+velocity & the sides' ratio $E_e : E_o$; one tick swaps them & $u_s = \sigma_e - \sigma_o$\newline $\phantom{u_s} = \tanh\eta = \sin\theta$ & $v = \tanh\eta$; $v_1 \oplus v_2 = \tfrac{v_1 + v_2}{1 + v_1v_2}$ & $v_1 + v_2$ \\
 % energy: holon      modem/test_seesaw.py::test_the_seesaw_is_the_particles_quantum_numbers
 %         projection modem/test_seesaw.py::test_energy_momentum_and_mass_in_one_place_the_modems_projection
 %         einstein   modem/test_views.py::test_einstein_from_the_two_sides
@@ -94,12 +94,12 @@ energy & $E = \sum_{\rm day} g_t^2$\newline $\phantom{E} = E_e + E_o$ & $B = E_e
 %           projection modem/test_seesaw.py::test_energy_momentum_and_mass_in_one_place_the_modems_projection
 %           einstein   modem/test_views.py::test_einstein_from_the_two_sides
 %           newton     modem/test_views.py::test_newton_is_the_slow_limit
-momentum & $p = E_e - E_o$\newline $\phantom{p} = -12\,Y\,T_3$ & $Bu = E_e - E_o$ & $p = m\sinh\eta$ & $p = mv + O(v^3)$ \\
+momentum & $p = E_e - E_o$\newline $\phantom{p} = -12\,Y\,T_3$ & $Bu_s = E_e - E_o$ & $p = m\sinh\eta$ & $p = mv + O(v^3)$ \\
 % mass: holon      modem/test_families_seesaw.py::test_the_families_split_by_the_golden_ratio
 %       projection modem/test_seesaw.py::test_energy_momentum_and_mass_in_one_place_the_modems_projection
 %       einstein   modem/test_views.py::test_einstein_from_the_two_sides
 %       newton     modem/test_seesaw.py::test_inertia_a_push_changes_the_lighter_ones_velocity_more
-mass & $m^2 = 4E_eE_o$ & $m^2 = B^2(1 - u^2)$\newline $\phantom{m^2} = 4B^2\alpha\omega$ & $m^2 = E^2 - p^2$ & $m$; inertia:\newline $E_a\Delta u_a = -E_b\Delta u_b$ \\
+mass & $m^2 = 4E_eE_o$ & $m^2 = B^2(1 - u_s^2)$\newline $\phantom{m^2} = 4B^2\sigma_e\sigma_o$ & $m^2 = E^2 - p^2$ & $m$; inertia:\newline $E_a\Delta u_a = -E_b\Delta u_b$ \\
 % gravity: holon      spacetime/test_gravity.py::test_CRY_NEW_280_gravity_in_the_holon
 %          projection the package function spacetime.gravity.clock (fn: in the cheat sheet), held by
 %                     test_paper.py::test_gravity_clock_ruler_and_schwarzschild_CRY_188
@@ -110,10 +110,10 @@ gravity & $E = E_e + E_o$ pulls every root; its source $M$ is open & $u = M/2r$:
 %              projection modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth
 %              einstein   laws/test_laws.py::test_CRY_111_tolmans_law
 %              newton     thermo/test_temperature.py::test_CRY_NEW_270_temperature_newtonian
-temperature & $1/T = \ln(E_o/E_e)$ & $1/T = \ln(\alpha/\omega) = -2\eta$ & Tolman: $T N = T_\infty$ & $1/T = -2u + O(u^3)$;\newline $T = T_\infty\big(1 + M/r\big)$ \\
+temperature & $1/T = \ln(E_o/E_e)$ & $1/T = \ln(\sigma_o/\sigma_e) = -2\eta$ & Tolman: $T N = T_\infty$ & $1/T = -2u + O(u^3)$;\newline $T = T_\infty\big(1 + M/r\big)$ \\
 \bottomrule
 \end{tabular}
-\caption{The four columns. A root of $E_8$ read on four layers: in the holon, through the modem's projection, in Einstein's view and in Newton's slow limit. $E_e$ and $E_o$ are a root's squared bits summed over the even and over the odd ticks of a day; the projection reads them as the shares, $\omega = E_e/B$ and $\alpha = E_o/B$ with $B = E_e + E_o$. From the holon to the modem is modulation; from the modem to Einstein the projection, exact both ways; from Einstein to Newton the slow limit, a series in $v$, one way. Every cell is a passing test of the package. Units $c = G = 1$.}
+\caption{The four columns. A root of $E_8$ read on four layers: in the holon, through the modem's projection, in Einstein's view and in Newton's slow limit. $E_e$ and $E_o$ are a root's squared bits summed over the even and over the odd ticks of a day; the projection reads them as the side shares $\sigma_e = E_e/B$ and $\sigma_o = E_o/B$, $B = E_e + E_o$, with $u_s = \sigma_e - \sigma_o$; these are not the tick shares $\alpha, \omega$ (empty and carrying ticks), a second pair of counts the projection reads the same way. From the holon to the modem is modulation; from the modem to Einstein the projection, exact both ways; from Einstein to Newton the slow limit, a series in $v$, one way. Every cell is a passing test of the package. Units $c = G = 1$.}
 \label{tab:four}
 \end{table}
 
@@ -135,7 +135,7 @@ Bell's correlation~\cite{bell1964} at Tsirelson's bound $2\sqrt2$ \mk{C CRY-NEW-
 \[
 T = d\,1 + c\,P + \bar c\,P^{-1}, \qquad \sqrt{m_k} = d + 2|c|\cos\!\Big(\delta + \frac{2\pi k}{3}\Big),
 \]
-Koide's form with Brannen's phase~\cite{koide1982,brannen2006}, here forced. The sum of the three events of two round the cycle has $|c|/d = 1/\sqrt2$, so Koide's $Q = \tfrac23$ for every phase \mk{L CRY-664, CRY-731; C CRY-NEW-427}; the phase is the observer's angle at the leptons' $|u| = \tfrac13$, $\delta = \alpha\omega = \tfrac29$ \mk{C CRY-NEW-390}, read in radians, with the events' table chosen \mk{P CRY-NEW-427}. Then $m_\mu/m_e = 206.770$ and $m_\tau/m_\mu = 16.818$, within $10^{-4}$ of the measured values~\cite{pdg2026} \mk{D CRY-NEW-427}. The quark masses are not reached: every table that keeps colour triplets has $|c|/d \le 1/\sqrt2$, while the quarks ask for more \mk{C CRY-NEW-428}. (Letter, section~5.)
+Koide's form with Brannen's phase~\cite{koide1982,brannen2006}, here forced. The sum of the three events of two round the cycle has $|c|/d = 1/\sqrt2$, so Koide's $Q = \tfrac23$ for every phase \mk{L CRY-664, CRY-731; C CRY-NEW-427}; the phase is the product of the shares of a joined lepton pair's even and odd ticks, $\delta = \sigma_e\sigma_o = \tfrac29$ at their $|u_s| = \tfrac13$ (not the tick shares' $\alpha\omega$) \mk{C CRY-NEW-390}, read in radians, with the events' table chosen \mk{P CRY-NEW-427}. Then $m_\mu/m_e = 206.770$ and $m_\tau/m_\mu = 16.818$, within $10^{-4}$ of the measured values~\cite{pdg2026} \mk{D CRY-NEW-427}. The quark masses are not reached: every table that keeps colour triplets has $|c|/d \le 1/\sqrt2$, while the quarks ask for more \mk{C CRY-NEW-428}. (Letter, section~5.)
 
 \paragraph{What is put in and what is not reached.} We work by test-driven physics: the published and measured targets are written first, each a test that states its target, and the physics goes into the package until they pass; a target not reached stays a failing test that states it, never a passing test that asserts the miss. Every number the structure does not give stands in one settings file, with its kind and its price; measured values are read only from CODATA, the PDG, NIST, the IAEA and Planck. Put in by name above: the shares as a clock and a ruler, Clausius's relation, the one $i$ and the Hopf direction, the mass table and its phase in radians; beside them Coulomb's strength with the measured $\alpha$, and the couplings as counts of a day. Not reached: the quark and neutrino masses, Cabibbo's angle, the order in which the couplings meet, the magnetic anomalies, gravity inside matter, the greybody factors, the Hubble constant, the nuclear bindings and parts of the atoms. The counting below the modem is proven in Lean~4~\cite{demoura2021}; the rest is computed and tested in code. (Letter, section~6.)
 

@@ -14,9 +14,10 @@ ROOTS = [Root(r) for r in ROOTS]
 
 def test_the_projection_reads_the_sides_as_clock_ruler_and_depth() -> None:
     """Holds for every root with two nonempty sides: through projection.from_counts(E_odd, E_even) the clock is
-    N = alpha/omega = E_odd/E_even = e^(-2 phi), the ruler psi^2 = (2 omega)^2, u = tanh phi = sin theta, and the
-    observer at those counts stands at depth y = phi (u = tanh y, N = e^(-2y)); its stream temperature is
-    1/T = ln(alpha/omega) = -2 phi."""
+    N = sigma_o/sigma_e = E_odd/E_even = e^(-2 phi), the ruler psi^2 = (2 sigma_e)^2, u_s = tanh phi = sin theta, and
+    the observer at those counts stands at depth y = phi (u_s = tanh y, N = e^(-2y)); its stream temperature is
+    1/T = ln(sigma_o/sigma_e) = -2 phi. The side shares sigma_e = E_e/B, sigma_o = E_o/B fill the projection's alpha,
+    omega slots here; alpha, omega proper are the tick shares (tests/modem/test_two_pairs.py)."""
     from physics import observer
     from physics.modem import dictionary as D, projection as J
     n = 0

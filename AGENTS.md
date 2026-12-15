@@ -9,6 +9,26 @@ built so that its claims can be checked mechanically, and its weak points are ke
 
 ---
 
+## The method: test-driven physics
+
+Whether reviewing or contributing, know the method first (`METHOD.md`):
+
+1. **The test list comes first, as the chapter.** Before any physics is written, the published and measured targets of
+   the subject are written as tests, each stating its target: the law as a textbook states it, the measured value read
+   from its source.
+2. **Run them and see them red.** Then the physics is written in the package until they turn green.
+3. **A target not reached stays an expected failure** (`physics/tests/targets.py`, `expected_failure(reason)`): the test
+   states the target, the mark states why it is not reached. A miss is never rewritten as a passing test that asserts
+   the miss. When the target is reached the mark itself fails and is removed. `test_targets` reads every test module and
+   refuses a miss written as a pass.
+4. **Where no textbook exists, the tests are the textbook:** the targets plus every earlier proof, each checked against
+   the package's present objects, never re-implemented to pass. A failing one is a result.
+
+A reviewer can check it mechanically: every expected failure is a target not yet reached, with its reason; `test_targets`
+fails on a miss written as a pass.
+
+---
+
 # Part A. If you were sent to analyse this repository
 
 ## What it claims, in five lines

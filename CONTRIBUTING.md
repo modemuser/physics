@@ -6,6 +6,24 @@ gives the vocabulary of the registry and a protocol for reviewing a claim.
 A question about a claim goes in an issue, a broader one in the Discussions. For what does not fit either, write to
 physics (at) misera (dot) org.
 
+## 0. Test-driven physics: the method
+
+Every contribution follows **test-driven physics** (`METHOD.md`), with no exception:
+
+1. **The test list comes first, as the chapter.** Before any physics is written, the published and measured targets of
+   the subject are written as tests, each stating its target: the law as a textbook states it, the measured value read
+   from its source.
+2. **Run them and see them red.** Then the physics is written in the package until they turn green.
+3. **A target not reached stays an expected failure** (`physics/tests/targets.py`, `expected_failure(reason)`): the test
+   states the target, the mark states why it is not reached. A miss is never rewritten as a passing test that asserts
+   the miss. When the target is reached the mark itself fails and is removed. `test_targets` reads every test module and
+   refuses a miss written as a pass.
+4. **Where no textbook exists, the tests are the textbook:** the targets plus every earlier proof, each checked against
+   the package's present objects, never re-implemented to pass. A failing one is a result.
+
+A pull request that adds physics without its target tests first, or that turns a missed target into a passing test, is
+not merged.
+
 ## 1. Search before you compute or prove
 
 Check whether the question has already been tested, proven or ruled out:

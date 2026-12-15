@@ -61,6 +61,15 @@ def test_no_target_miss_is_written_as_a_pass() -> None:
     assert stale == [], f"remove from OLDER, no longer a miss written as a pass: {stale}"
 
 
+def test_the_method_is_named_everywhere() -> None:
+    """The method's name stands in every document of the method: METHOD, CONTRIBUTING, README, AGENTS."""
+    root = HERE.parents[3]
+    for name in ("METHOD.md", "CONTRIBUTING.md", "README.md", "AGENTS.md"):
+        text = (root / name).read_text()
+        assert "test-driven physics" in text.lower(), name
+        assert "expected failure" in text.lower(), name
+
+
 @expected_failure("six tests written before rule 14 still owe their split into fact and target (OLDER)")
 def test_every_older_miss_is_split_into_a_fact_and_a_target() -> None:
     """Target: OLDER is empty."""

@@ -99,6 +99,24 @@ def test_observer_tuned_to_the_machines_rate_hears_1s():
     assert abs(np.vdot(_states()["psi_1s"], phi)) > 0.9999
 
 
+def test_the_observer_hears_the_window_from_its_second_half():
+    """Time reversal (H real, start real: psi(-s) = psi(s)^*): the Hann-windowed stream demodulated at E (here the start's own <H>) over 0..T is
+    e^{i E T/2} U(i T/2) times the half-window reading referred to its centre (thread.observer), for the walker and
+    the signed pair; by steps on a short window (T = 40, dt = 4), to 1e-10."""
+    import math
+    net = _net()
+    t_total, dt = 40.0, 4.0
+    for start in (th.delta(net), th.signed_pair(net)):
+        rate = th.energy(net, start)
+        centred = th.observer(net, start, tune_to=rate, t_total=t_total, dt=dt)
+        whole = th.observer_by_steps(net, start, tune_to=rate, t_total=t_total, dt=dt)
+        assert not centred.imag.any()
+        x = centred
+        for _ in range(int(round(t_total / (2 * dt)))):
+            x = th.step(net, 1j * dt, x)
+        assert np.abs(whole - th.turn(rate * t_total / 2) * x).max() < 1e-10
+
+
 def test_observer_tunes_the_signed_stream_to_2p():
     """The signed start's stream, tuned to the signed count's rate, returns 2p (SLOW: a longer recording)."""
     phi = th.observer(_net(), th.signed_pair(_net()), tune_to=_signed().decay_rate, t_total=1600.0, dt=4.0)

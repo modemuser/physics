@@ -4,10 +4,11 @@ from __future__ import annotations
 
 import sys
 from fractions import Fraction
+from functools import lru_cache
 
 import numpy as np
 
-from physics import e8
+from physics import e8, particles as P
 from physics.e8 import Root
 from physics.machine import reflect as F, tick
 from physics.machine.world import World
@@ -21,7 +22,12 @@ _ROW = np.array(e8.THETA, dtype=np.int64) @ np.array(e8.CARTAN, dtype=np.int64)
 
 
 def energy(a) -> int:
-    """E(a) = sum over a day of g_t^2, the squared bits."""
+    """E(a) = sum over a day of g_t^2, the squared bits (once a root: a pure function of its eight whole numbers)."""
+    return _energy(tuple(int(x) for x in a))
+
+
+@lru_cache(maxsize=None)
+def _energy(a: tuple[int, ...]) -> int:
     v, s = np.array(a, dtype=np.int64), 0
     for _ in range(30):
         v = _W @ v
@@ -79,10 +85,36 @@ def test_a_body_at_rest_and_a_free_light_carry_the_same_energy() -> None:
             assert e == [4 * E * x for x in d] and m2(e) == 0 and sum(e) / 4 == E
 
 
+def _orbit_symmetry_holds() -> bool:
+    """The tick W keeps every root's name and energy, E(W a) = E(a) (a day is W's period); the sign a -> -a conjugates
+    the name and keeps the energy. With both isometries, a pair's elastic reflections and their energies are carried
+    along its orbit (machine.reflect.pair_orbits)."""
+    for a in ROOTS:
+        wa = Root((_W @ np.array(a, dtype=np.int64)).tolist())
+        if P.particle(wa).name != P.particle(a).name or energy(wa) != energy(a) != energy(-a):
+            return False
+        if P.particle(-a).name != P.CONJUGATE.get(P.particle(a).name, P.particle(a).name):
+            return False
+    return True
+
+
 def test_a_reflection_keeps_each_chronons_energy() -> None:
     """In every elastic reflection with one hand-over (14 888 ordered pairs) the light's energy and the body's are
-    each kept: a perfect mirror; the light only turns. (Physics: a mirror of finite mass takes a recoil; owed.)"""
-    for a in ROOTS:
+    each kept: a perfect mirror; the light only turns. (Physics: a mirror of finite mass takes a recoil; owed.)
+    The pairs (a, b), b != +-a, fall into 1434 orbits of (a, b) -> (+-W^t a, +-W^t b) (sizes 6 to 60, summing to
+    240 x 238); one pair an orbit carries it, and 14 888 = sum over the orbits with one elastic hand-over of |orbit|.
+    By pairs, the old loop, for every eighth light against every body."""
+    assert _orbit_symmetry_holds()
+    orbits = F.pair_orbits()
+    assert len(orbits) == 1434 and sum(n for *_, n in orbits) == len(ROOTS) * (len(ROOTS) - 2)
+    count = 0
+    for a, b, n in orbits:
+        w = F.elastic(a, b)
+        if len(w) == 1:
+            count += n
+            assert energy(w[0][1]) == energy(a) and energy(w[0][2]) == energy(b)
+    assert count == 14888
+    for a in ROOTS[::8]:
         for b in ROOTS:
             if b in (a, -a):
                 continue

@@ -56,8 +56,10 @@ def turn(theta: float) -> complex:
 
 
 def apply_h(net: on_the_net.NetHamiltonian, psi: Vec) -> Vec:
-    """H psi for a complex vector (H is real symmetric)."""
+    """H psi for a complex vector (H is real symmetric, so a real psi has a real H psi: its imaginary part is not sent)."""
     re = net.matvec(np.ascontiguousarray(psi.real))
+    if not psi.imag.any():
+        return re.astype(np.complex128)
     im = net.matvec(np.ascontiguousarray(psi.imag))
     return (re + 1j * im).astype(np.complex128)
 
@@ -70,6 +72,7 @@ def step(net: on_the_net.NetHamiltonian, z: complex, psi: Vec, krylov: int | Non
     if beta0 == 0.0:
         return psi.copy()
     basis = np.zeros((krylov, n), dtype=np.complex128)
+    basis_conj = np.zeros((krylov, n), dtype=np.complex128)     # kept beside the basis, not conjugated anew each step
     alphas: list[float] = []
     betas: list[float] = []
     q = psi / beta0
@@ -77,10 +80,11 @@ def step(net: on_the_net.NetHamiltonian, z: complex, psi: Vec, krylov: int | Non
     b = 0.0
     for j in range(krylov):
         basis[j] = q
+        basis_conj[j] = q.conj()
         w = apply_h(net, q) - b * q_prev
         a = float(np.vdot(q, w).real)
         w = w - a * q
-        w = w - basis[: j + 1].T @ (basis[: j + 1].conj() @ w)
+        w = w - basis[: j + 1].T @ (basis_conj[: j + 1] @ w)
         alphas.append(a)
         b = norm(w)
         if b < 1e-12 or j == krylov - 1:
@@ -175,7 +179,35 @@ def machine(
 def observer(
     net: on_the_net.NetHamiltonian, start: Vec, tune_to: float, t_total: float = 400.0, dt: float = 2.0, krylov: int | None = None
 ) -> Vec:
-    """theta = pi/2: record the stream psi(t) = U(i t) start, demodulate it at frequency tune_to (Hann window); normalized."""
+    """theta = pi/2: the stream psi(s) = U(i s) start over a window of length t_total, demodulated at frequency tune_to
+    (Hann window), referred to the window's centre; normalized.
+
+    Time reversal: H is real, so a real start runs backwards as its conjugate runs forwards, psi(-s) = psi(s)^*. The
+    Hann window is even about its centre, so the recording over -T/2 <= s <= T/2 is
+
+        sum_s w(s) e^{i E s} psi(s) = w(0) psi(0) + sum_{s > 0} w(s) 2 Re(e^{i E s} psi(s)),
+
+    a real state heard from half the window. The recording from 0 to T (observer_by_steps) is e^{i E T/2} U(i T/2)
+    times it: the same on every energy shell. A complex start, or an odd number of steps, is recorded whole."""
+    n_steps = int(round(t_total / dt))
+    if n_steps % 2 or start.imag.any():
+        return observer_by_steps(net, start, tune_to, t_total, dt, krylov)
+    half = n_steps // 2
+    psi = start / norm(start)
+    acc = psi.real.astype(np.complex128)                       # w(0) = 1: the centre of the window
+    for k in range(1, half + 1):
+        psi = step(net, 1j * dt, psi, krylov)
+        s = k * dt
+        w = 0.5 + 0.5 * math.cos(2.0 * math.pi * k / n_steps)
+        acc += 2.0 * w * (complex(math.cos(tune_to * s), math.sin(tune_to * s)) * psi).real
+    return acc / norm(acc)
+
+
+def observer_by_steps(
+    net: on_the_net.NetHamiltonian, start: Vec, tune_to: float, t_total: float, dt: float, krylov: int | None = None
+) -> Vec:
+    """theta = pi/2, the whole recording: psi(t) = U(i t) start for 0 <= t <= t_total, demodulated at frequency tune_to
+    (Hann window), referred to the window's end; normalized."""
     n_steps = int(round(t_total / dt))
     psi = start / norm(start)
     acc = np.zeros_like(psi)

@@ -1619,9 +1619,9 @@ def build_view_time_e4() -> dict:
             "clocks": clocks,
         })
     births = [
-        {"key": "phi", "label": "φ = 2 cos(π/5)", "storey": FN.first_storey(5), "value": (1.0 + math.sqrt(5.0)) / 2.0},
-        {"key": "sqrt2", "label": "√2 = 2 cos(2π/8)", "storey": FN.first_storey(2), "value": math.sqrt(2.0)},
-        {"key": "sqrt3", "label": "√3 = i√(−3)", "storey": FN.first_storey(3), "value": math.sqrt(3.0)},
+        {"key": "phi", "label": "φ = 2 cos(π/5)", "storey": FN.birth(5), "value": (1.0 + math.sqrt(5.0)) / 2.0},
+        {"key": "sqrt2", "label": "√2 = 2 cos(2π/8)", "storey": FN.birth(2), "value": math.sqrt(2.0)},
+        {"key": "sqrt3", "label": "√3 = i√(−3)", "storey": FN.birth(3), "value": math.sqrt(3.0)},
         {"key": "pi", "label": "π = 2 arcsin 1", "storey": int(FN.NUMBERS["pi"][0][1:]), "value": alphabet.half_turn()},
         {"key": "ln2", "label": "ln 2 = 2 artanh(1/3)", "storey": int(FN.NUMBERS["ln2"][0][1:]), "value": math.log(2.0)},
         {"key": "e", "label": "e^(2φ) = (1+u)/(1−u)", "storey": int(FN.NUMBERS["e"][0][1:]), "value": math.e},

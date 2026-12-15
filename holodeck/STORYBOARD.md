@@ -77,7 +77,7 @@ The big cheat sheet has 44 subject rows and 24 columns from $E_0$ (the One) thro
 ### The numbers, where each is built
 - **$\varphi$ (`num-phi`)**: Born at $E_4$ from clock 5 as $2\cos\frac{\pi}{5}$ ($2\cos\frac{2\pi}{5} = \varphi - 1$). *Picture:* `storey-ladder`. *Motion:* the 5-fold clock entering at $E_4$.
 - **$\sqrt2$ (`num-sqrt2`)**: Born at $E_5$ from clock 8 as $2\cos\frac{2\pi}{8}$ and carried into $E_6$. *Picture:* `storey-ladder`. *Motion:* the 8-fold clock entering at $E_5$.
-- **$\sqrt3$ (`num-sqrt3`)**: Born at $E_5$ via $i\sqrt{-3}$ (using $E_3$'s $\sqrt{-3}$ and $E_5$'s $i = \zeta_8^2$) and directly at $E_6$ from clock 12. *Picture:* `storey-ladder`. *Motion:* the 12-fold clock entering at $E_6$.
+- **$\sqrt3$ (`num-sqrt3`)**: Born at $E_6$, each storey alone, from its clock of 12 (with sub-storeys it would come at $E_5$, via $i\sqrt{-3}$). *Picture:* `storey-ladder`. *Motion:* the 12-fold clock entering at $E_6$.
 - **$\pi$ (`num-pi`)**: Cannot exist below $E_9$; born at $E_9$ projection via $\theta = \arcsin 1 = \pi/2$. *Picture:* `storey-ladder`. *Motion:* the projection angle reaching $\pi/2$ at light.
 - **$\ln 2$ (`num-ln2`)**: Cannot exist below $E_9$; born at $E_9$ projection via $2\operatorname{artanh}\frac13$ from $E_8$'s $u = \frac13$. *Picture:* `storey-ladder`. *Motion:* the $u = 1/3$ holon mapped to rapidity.
 - **$e$ (`num-e`)**: Cannot exist below $E_9$; born at $E_9$ projection via $e^{2\varphi} = (1+u)/(1-u)$. *Picture:* `storey-ladder`. *Motion:* the exponential clock base at $E_9$.
@@ -748,7 +748,6 @@ Twelve reusable renderers in `holodeck.js` consume precomputed JSON from `holode
 | num-phi/E4 | storey-ladder | Storey E4 birth in the E0..E16 ladder |
 | num-sqrt2/E5 | storey-ladder | Storey E5 birth in the E0..E16 ladder |
 | num-sqrt2/E6 | storey-ladder | Storey E6 birth in the E0..E16 ladder |
-| num-sqrt3/E5 | storey-ladder | Storey E5 birth in the E0..E16 ladder |
 | num-sqrt3/E6 | storey-ladder | Storey E6 birth in the E0..E16 ladder |
 | num-pi/projection | storey-ladder | Transcendental birth at E9 projection in the E-series ladder |
 | num-ln2/projection | storey-ladder | Transcendental birth at E9 projection in the E-series ladder |

@@ -533,9 +533,9 @@ def test_f_all_picture_data_recomputation(site_dir: str) -> None:
         if n >= 10:
             assert abs(st["salem_lambda"] - float(ES.stretch_exact(n))) < 1e-6
     births_exp = {
-        "phi": FN.first_storey(5),
-        "sqrt2": FN.first_storey(2),
-        "sqrt3": FN.first_storey(3),
+        "phi": FN.birth(5),
+        "sqrt2": FN.birth(2),
+        "sqrt3": FN.birth(3),
         "pi": int(FN.NUMBERS["pi"][0][1:]),
         "ln2": int(FN.NUMBERS["ln2"][0][1:]),
         "e": int(FN.NUMBERS["e"][0][1:]),

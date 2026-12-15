@@ -21,11 +21,16 @@ I saw gravity in it. That gave me the question: gravity and whole numbers, the q
 so what exactly is the holdup with quantizing gravity? I thought I would find out what the holdup is. Not in a million
 years did I think I would end up with a framework that seems to fit what we observe rather well.
 
-My knowledge is broad and, in most places, fairly shallow. I know what a Lorentzian form is the way a reader of
+My general knowledge is broad and goes deeper than it may sound, but on any single subject it is shallow next
+to a specialist's: I am not a professor of anything, least of all quantum physics. I know what a Lorentzian form is the way a reader of
 popular science knows it, geometrically, not from having done the exercises. I did mathematics at school and at
 university, and I loved the ideas and struggled with the rote learning. Where I do have solid ground is in the basics
 of my own trade: discrete mathematics, Boolean algebra, knowledge engineering. What is hard, and what stopped me for
 years, is writing ideas down in the notation of mathematics and physics, at the depth where they either hold or break.
+What I did learn, and learned deeply, is the language of code. I can see a complicated shape far better in source code
+than in mathematical notation, or in words for that matter: written as code, it becomes something I can read, run and
+take apart. Code is the language I think in, and it is why the physics here ended up as a program whose tests are the
+laws.
 
 ## What the machines did, and what I did
 

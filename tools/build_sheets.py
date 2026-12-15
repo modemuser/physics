@@ -322,11 +322,15 @@ def publish_hypercube_html(raw: str) -> str:
     return insert_site_nav(_follow_site_theme(raw), active="sheets", prefix="../")
 
 
-# The NIST sheet is a light page (its colours are fixed in its SVG): it sits on the site's background as a light card,
-# under the site's menu; it belongs to Status and shows Status's section line under its title.
+# The NIST sheet is a light page (its colours are fixed in its SVG): it sits on the site's background under the site's
+# menu and Status section line, using the house typography and hairline rules with the wide SVG inside .sheet-scroll.
 NIST_FRAME_CSS = (
-    "body{margin:0;padding:0 19.2px;background:var(--sn-bg);font:15px/1.5 system-ui,sans-serif}"
-    ".nistwrap{margin:24px auto;max-width:1120px;padding:16px;color:#1b1b1b;background:#fbfbf8;border-radius:10px}"
+    "body{margin:0;padding:0 1.2rem 3rem;background:var(--sn-bg);color:var(--sn-fg);font:16px/1.55 var(--font-body,'Latin Modern Roman',Georgia,serif)}"
+    ".nistwrap{margin:1.5rem auto;max-width:72rem;padding:1rem 1.25rem;color:#1b1b1b;background:#fbfbf8;"
+    "border-top:1px solid var(--sn-line);border-bottom:1px solid var(--sn-line)}"
+    ".nistwrap h1{font-family:var(--font-head,'Latin Modern Roman',Georgia,serif);margin:.2rem 0 .35rem}"
+    ".nistwrap .sheet-scroll{overflow-x:auto;max-width:100%;border:1px solid #dcd8cf;background:#fbfbf8;margin-top:.75rem}"
+    ".nistwrap .sheet-scroll svg{display:block}"
 )
 
 
@@ -339,11 +343,12 @@ def publish_nist_html(raw: str) -> str:
             raw,
             count=1,
         )
-    # its own body rule becomes the card's
-    raw = re.sub(r"(?m)^body\{", ".nistwrap{", raw, count=1)
+    # its own body rule becomes the container's; drop its fixed font override
+    raw = re.sub(r"(?m)^body\{[^\n]*\}", ".nistwrap{}", raw, count=1)
     # remove its old custom link line and place Status's section line under the title
     raw = re.sub(r"<p style=\"font-size:13px\">.*?</p>\s*", "", raw, count=1, flags=re.S)
     raw = raw.replace("</h1>", "</h1>\n" + section_line("status", "nist-sheet", prefix="../"), 1)
+    raw = re.sub(r'(<svg width="1058".*?</svg>)', r"<div class='sheet-scroll'>\1</div>", raw, count=1, flags=re.S)
     if not re.search(r"<body[^>]*>", raw):
         k = raw.index("</style>") + len("</style>")
         raw = raw[:k] + "\n<body>\n<div class='nistwrap'>" + raw[k:] + "\n</div>\n</body>\n"

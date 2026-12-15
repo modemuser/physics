@@ -165,13 +165,16 @@ def check_pdg_open_history(site_dir: str) -> None:
     assert pdg == pdg_disk
     assert pdg["chart"] == "pdg" and pdg["status"] == "computed"
     pdg_html = open(os.path.join(site_dir, "status", "pdg.html"), encoding="utf-8").read()
-    assert f"<div class=\"label\">Rows</div><div class=\"val\">{pdg['row_count']}</div>" in pdg_html
-    assert f"<div class=\"label\">Within error</div><div class=\"val\">{pdg['within_error_count']}</div>" in pdg_html
-    assert f"<div class=\"label\">Within 1%</div><div class=\"val\">{pdg['within_1pct_count']}</div>" in pdg_html
-    assert f"<div class=\"label\">Within limit</div><div class=\"val\">{pdg['within_limit_count']}</div>" in pdg_html
-    assert f"<div class=\"label\">Off</div><div class=\"val\">{pdg['off_count']}</div>" in pdg_html
+    assert f"<td>Rows</td><td class=\"num\">{pdg['row_count']}</td>" in pdg_html
+    assert f"<td>Within error</td><td class=\"num\">{pdg['within_error_count']}</td>" in pdg_html
+    assert f"<td>Within 1%</td><td class=\"num\">{pdg['within_1pct_count']}</td>" in pdg_html
+    assert f"<td>Within limit</td><td class=\"num\">{pdg['within_limit_count']}</td>" in pdg_html
+    assert f"<td>Off</td><td class=\"num\">{pdg['off_count']}</td>" in pdg_html
     assert f"{pdg['covered_count']} / {pdg['measured_count']}" in pdg_html
     assert f"{pdg['covered_not_off_count']} / {pdg['measured_count']} not off" in pdg_html
+    assert "Figure 1." in pdg_html
+    assert "test_every_row_holds_its_tolerance_or_is_off_on_purpose" not in pdg_html
+    assert 'class="kpi"' not in pdg_html and "class='kpi'" not in pdg_html
     assert f"<h2>Not yet predicted ({len(pdg['missing'])})</h2>" in pdg_html
     assert f"<h2>Predicted, no PDG value ({len(pdg['no_pdg_value'])})</h2>" in pdg_html
     assert "(pending)" not in pdg_html
@@ -283,9 +286,12 @@ def check_front_page(site_dir: str) -> None:
     for sec_id in ("id=\"reaches\"", "id=\"misses\"", "id=\"method\"", "id=\"counts\""):
         assert sec_id in idx_txt, sec_id
     site_css = open(os.path.join(site_dir, "site.css"), encoding="utf-8").read()
-    assert ".cards" in site_css
+    assert ".result-list" in site_css and ".result-entry" in site_css
+    assert ".table-scroll" in site_css
     assert "grid-template-columns: minmax(0, 1fr)" in site_css
     assert "overflow-wrap: anywhere" in site_css
+    assert "test_every_row_holds_its_tolerance_or_is_off_on_purpose" not in idx_txt
+    assert 'class="kpi"' not in idx_txt and "class='kpi'" not in idx_txt
     s_idx = open(os.path.join(site_dir, "s", "index.html"), encoding="utf-8").read()
     assert "<th>Title</th><th>Says</th>" in s_idx
     assert "<th>Open</th>" not in s_idx

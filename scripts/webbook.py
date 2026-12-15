@@ -12,96 +12,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(root, 'tools'))
 import site_common   # the site's one menu, its stylesheet and the theme button (tools/site_common.py)
 SITE = root + '/site'   # the pages are written here, as GitHub Pages serves them (not tracked; tools/build_site.sh)
-# the base page style (colours of both themes, body type); taken over from the retired scripts/spine.py
-CSS = """
-.wrap { display:grid; grid-template-columns: 17rem minmax(0, 46rem); gap: 2.5rem; max-width: 68rem; margin: 0 auto; padding: 1.5rem 1rem 6rem; }
-.wrap > nav { position: sticky; top: 3.5rem; align-self: start; max-height: calc(100vh - 4rem); overflow:auto; font: 13px/1.4 var(--font-ui); }
-.wrap > nav h2 { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 1.1em 0 .3em; font-family: var(--font-ui); }
-.wrap > nav a { display:block; color: inherit; text-decoration:none; padding: 2px 0 2px 8px; border-left: 2px solid transparent; }
-.wrap > nav a:hover { border-left-color: var(--acc); } .wrap > nav a.empty { color: var(--muted); }
-.wrap > nav .ch { font-weight: 600; margin-top: .8em; padding-left: 0; }
-header h1 { font-size: 2rem; line-height: 1.2; margin: .2em 0 .2em; } header .sub { font-size: 1.15rem; margin: 0 0 .4em; } header .by { color: var(--muted); font-style: italic; }
-.abstract { border-left: 3px solid var(--line); padding-left: 1rem; color: var(--fg); }
-h1.part { font-size: 1.15rem; letter-spacing: .06em; text-transform: uppercase; margin: 4rem 0 0; padding: .6rem 0; border-top: 3px solid var(--line); border-bottom: 1px solid var(--line); }
-.navpart { font-size: .72rem; letter-spacing: .05em; text-transform: uppercase; margin: .9rem 0 .2rem; opacity: .7; }
-h2.chapter { font-size: 1.45rem; margin: 3.2rem 0 .4rem; padding-top: 1rem; border-top: 1px solid var(--line); }
-table.tab { border-collapse: collapse; margin: 1rem 0; font-size: .95em; } table.tab th, table.tab td { text-align: left; padding: .3rem .9rem .3rem 0; border-bottom: 1px solid var(--line); vertical-align: top; } table.tab th { font: 600 13px/1.4 var(--font-ui); color: var(--muted); }
-h3 { font-size: 1.15rem; line-height: 1.35; margin: 2.2rem 0 .5rem; } h4 { font-size: 1rem; margin: 1.4rem 0 .3rem; }
-.num { color: var(--muted); font-weight: 400; margin-right: .5em; font-variant-numeric: tabular-nums; }
-main a { color: var(--acc); } p { margin: .7em 0; } .lead { font-size: 1.02em; }
-.todo { color: var(--muted); font-style: italic; border: 1px dashed var(--line); padding: .5em .8em; font-size: .92em; }
-.box { background: transparent; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); border-left: 3px solid var(--line); padding: .7rem 0 .7rem 1rem; margin: 1rem 0; font: 14px/1.5 var(--font-ui); }
-.box h5 { margin: 0 0 .3em; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.box ul { margin: .2em 0; padding-left: 0; list-style: none; } .box li { margin: .35em 0; }
-.lev { font-size: 11px; padding: 0 6px; border: 1px solid var(--line); white-space: nowrap; margin-right: .4em; }
-.lev-lean { color: var(--lean); border-color: var(--lean); } .lev-reading { border-style: dashed; color: var(--muted); }
-.note { color: var(--muted); } .ptr, .recs { font-size: 12px; color: var(--muted); } .ptr a, .recs a { color: inherit; }
-dl.terms { margin: .2em 0; } dl.terms dt { font-weight: 600; float: left; clear: left; margin-right: .5em; } dl.terms dd { margin: 0 0 .3em 0; }
-.meter { display:flex; height: 8px; overflow:hidden; border: 1px solid var(--line); margin: .4em 0 .2em; }
-.meter i { display:block; } .m-lean { background: var(--lean); } .m-exact { background: var(--acc); } .m-numeric { background: var(--acc); opacity:.55; } .m-reading { background: var(--line); }
-.small { font: 13px/1.45 var(--font-ui); color: var(--muted); }
-.fig { margin: 1.4rem 0; } .fig svg { max-width: 100%; height: auto; } .fig h4 { margin: 0 0 .4em; } .moves a { color: var(--acc); } .fig figcaption { font: 13px/1.45 var(--font-ui); color: var(--muted); margin-top: .4em; }
-.cite { font-size: .85em; } .missing { color: var(--warn); font-size: .85em; } ol.refs { font: 14px/1.5 var(--font-ui); padding-left: 2em; } ol.refs li { margin: .4em 0; }
-.math.display { display:block; margin: .8em 0; overflow-x:auto; } code { font-size: .88em; }
-@media (max-width: 860px) { .wrap { grid-template-columns: minmax(0,1fr); } .wrap > nav { position: static; max-height: none; } }
-@media print { .wrap > nav { display:none; } .wrap { display:block; } .box { break-inside: avoid; } }
-"""
-EXTRA = """
-.wb a, .wb a:visited { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; text-decoration-color: color-mix(in srgb, var(--link) 35%, transparent); }
-.wb a:hover { text-decoration-color: var(--link); }
-.wb a[role="doc-biblioref"], .wb .citation a { text-decoration: none; }
-.wb div.center { text-align: center; font-size: 0.92em; margin: 0.6rem 0 1.2rem; }
-.wbpage { display: grid; grid-template-columns: minmax(0, 46rem); justify-content: center; gap: 0 3.5rem; max-width: 72rem; margin: 0 auto; padding: 0 1.2rem 6rem; }
-@media (min-width: 1100px) { .wbpage.hastoc { grid-template-columns: 15rem minmax(0, 46rem); } }
-.wb { min-width: 0; }
-details.wbtoc { font: 13px/1.45 var(--font-ui); margin: .4rem 0 1rem; }
-details.wbtoc > summary { cursor: pointer; color: var(--muted); font-size: 11px; letter-spacing: .07em; text-transform: uppercase; margin-bottom: .4rem; }
-@media (min-width: 1100px) { details.wbtoc { position: sticky; top: 3.5rem; max-height: calc(100vh - 4.5rem); overflow-y: auto; margin: 2.2rem 0 0; padding-right: .4rem; } }
-.wbtoc ul { list-style: none; margin: 0; padding: 0; }
-.wbtoc li a, .wbtoc li a:visited { display: block; color: var(--fg); opacity: .78; text-decoration: none; padding: 2px 0 2px 8px; border-left: 2px solid transparent; }
-.wbtoc li a:hover, .wbtoc li a.here { opacity: 1; border-left-color: var(--acc); }
-.wbtoc li.t1 a { font-weight: 600; opacity: .95; margin-top: .55rem; }
-.wbtoc li.k-part a { text-transform: uppercase; letter-spacing: .05em; font-size: 11.5px; margin-top: 1rem; }
-.wbtoc li.t2 a { padding-left: 16px; } .wbtoc li.k-chapter a { padding-left: 8px; font-weight: 600; margin-top: .35rem; }
-.wbtoc li.t3 a { padding-left: 20px; font-size: 12.5px; }
-.wbtoc .num { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: .25em; }
-.wbtoc details.wbch > summary { list-style: none; cursor: default; position: relative; }
-.wbtoc details.wbch > summary::-webkit-details-marker { display: none; }
-.wbtoc details.wbch > summary::before { content: '\\25B8'; position: absolute; left: -6px; top: 3px; font-size: 10px; color: var(--muted); cursor: pointer; transition: transform .15s; }
-.wbtoc details.wbch[open] > summary::before { transform: rotate(90deg); }
-.wbtoc details.wbch > ul { margin-bottom: .3rem; }
-h1.title { font-size: 2.05rem; line-height: 1.22; margin: 1.6rem 0 .7rem; letter-spacing: -.01em; font-family: var(--font-head); }
-p.subtitle { font-size: 1.28rem; line-height: 1.38; margin: -.2rem 0 1rem; color: var(--fg); opacity: .86; }
-p.author { color: var(--muted); font-style: italic; margin: 0 0 1.4rem; }
-.wb h2 { font-size: 1.5rem; line-height: 1.25; margin: 3.2rem 0 .8rem; padding-top: 1rem; border-top: 1px solid var(--line); }
-.wb h2.chapter { font-size: 1.75rem; margin-top: 3.6rem; }
-.wb h2.part { font-size: 1.05rem; letter-spacing: .09em; text-transform: uppercase; text-align: center; margin: 5rem 0 1.4rem; padding: 1.1rem 0; border-top: 3px double var(--line); border-bottom: 1px solid var(--line); }
-.wb h3 { font-size: 1.22rem; line-height: 1.3; margin: 2.4rem 0 .55rem; }
-.wb h4 { font-size: 1.05rem; margin: 1.7rem 0 .4rem; }
-.wb h2 .num, .wb h3 .num, .wb h4 .num { color: var(--muted); font-weight: 400; margin-right: .5em; font-variant-numeric: tabular-nums; }
-.wb h2.part .num { display: block; font-size: .8rem; margin: 0 0 .3rem; }
-.wb .runin strong { font-weight: 700; }
-.wb p { margin: .75em 0; hyphens: auto; -webkit-hyphens: auto; }
-.wb ul, .wb ol { padding-left: 1.4rem; } .wb li { margin: .25em 0; }
-.wb mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: .15em 0; }
-.wb table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; border-top: 1.5px solid var(--rule-heavy); border-bottom: 1.5px solid var(--rule-heavy); font: 14.5px/1.45 var(--font-ui); }
-.wb th { font: 600 12px/1.35 var(--font-caps); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); text-align: left; border-bottom: 1px solid var(--rule-mid); vertical-align: bottom; padding: .42rem .65rem; }
-.wb td { vertical-align: top; padding: .42rem .65rem; border-bottom: 1px solid var(--line); }
-.wb tbody tr:last-child td { border-bottom: none; }
-.wb tbody tr:hover { background: var(--surface-hover); }
-.wb figure { margin: 1.6rem 0; text-align: center; } .wb figcaption { text-align: left; margin-top: .5rem; }
-.wb #refs { font-size: 14px; } .wb hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
-
-.wbmk { font: 11px/1 var(--font-ui); color: var(--muted); white-space: nowrap; }
-.wbmk a { color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--muted); }
-.wbmk-L { color: var(--lean); } .wbmk-L a { color: var(--lean); border-color: var(--lean); }
-.wbblank { color: var(--blank); font: 12px var(--font-ui); } .wbline { display:inline-block; width:2.2em; border-bottom:1px solid var(--blank); }
-figure.wbfig { margin: 1.4rem 0; } figure.wbfig img { background:#fff; } figcaption { font-size: 14px; color: var(--muted); }
-.livecap { font: 12px var(--font-ui); color: var(--muted); margin-top:.3rem; }
-.csl-entry { display:flex; gap:.5rem; font-size:14px; margin:.25rem 0; } .csl-left-margin { min-width:2.8em; color: var(--muted); }
-.citation a { text-decoration:none; }
-h1.title { font-size: 1.8rem; } .quote, blockquote { border-left: 3px solid var(--line); margin-left:0; padding-left:1rem; color: var(--muted); }
-"""
+# All webbook styles live in SITE_CSS (tools/site_common.py) so every page uses the house style.
 
 # Citations: pandoc --citeproc on paper/refs.bib, numbered in order of first citation (as BibTeX's unsrt does in the PDFs).
 # No CSL file ships with pandoc offline, so the style is kept here and written next to the temporary input.
@@ -255,7 +166,6 @@ def build(tex_name, out_name, page, title):
 <title>{html.escape(title)}</title>
 {site_common.theme_init_script()}
 <link rel="stylesheet" href="site.css">
-<style>{CSS}{EXTRA}</style>
 $math$
 $for(header-includes)$$header-includes$$endfor$
 </head><body>
@@ -305,6 +215,7 @@ $body$
         t, count=1, flags=re.S,
     )
     t = re.sub(r'(src=")(?:\./)?figures/([^"]+?)\.pdf"', lambda m: f'{m.group(1)}paper/figures/{m.group(2)}.svg"', t)
+    t = re.sub(r'<table\b.*?</table>', lambda m: f'<div class="table-scroll">{m.group(0)}</div>', t, flags=re.S)
     if page == 'book':
         t = apply_chapter_keys(t)
     t = apply_anchor_aliases(t, page)

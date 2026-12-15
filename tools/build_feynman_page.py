@@ -248,32 +248,6 @@ def _code(rel: str, symbol: str | None = None, short: bool = False) -> str:
     return f"<a href='{html.escape(url)}'><code>{html.escape(label)}</code></a>"
 
 
-CSS = """
-<style>
-.fd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1rem 1.4rem; margin: 0.8rem 0 1.6rem; }
-.fd-grid figure { margin: 0; }
-.fd-grid figcaption { font-size: 13px; color: var(--muted); line-height: 1.4; margin-top: 0.2rem; }
-svg.fd { width: 100%; height: auto; display: block; font-family: var(--font-ui); }
-svg.fd .lv { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 3; }
-svg.fd .ax { fill: var(--muted); font-size: 11px; }
-svg.fd .tk { font-size: 12px; }
-svg.fd .tk.pz { fill: var(--muted); }
-svg.fd .ln { fill: none; stroke: var(--fg); stroke-width: 2; stroke-linejoin: round; }
-svg.fd .kd { fill: var(--fg); font-size: 13px; font-family: var(--font-body); font-style: italic; }
-svg.fd .st { stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 4 3; }
-svg.fd .sx { fill: var(--bg); stroke: var(--muted); stroke-width: 1.2; }
-svg.fd .sl { fill: var(--muted); font-size: 11px; font-family: var(--font-body); font-style: italic; }
-svg.fd .vx { fill: var(--fg); }
-svg.fd .sg { font-size: 13px; font-weight: 700; }
-svg.fd .tot { font-size: 13px; font-weight: 700; }
-svg.fd .pl { fill: var(--acc); }
-svg.fd .mi { fill: var(--warn); }
-.fd-key { font-size: 13.5px; color: var(--muted); }
-table.fd-table thead th { text-transform: none; }
-</style>
-"""
-
-
 def build(site_dir: str) -> str:
     t0 = time.time()
     start = _start()
@@ -328,20 +302,19 @@ def build(site_dir: str) -> str:
             "</tr>"
         )
     table = (
-        "<table class='data fd-table'><thead><tr>"
+        "<div class='table-scroll'><table class='data fd-table'><thead><tr>"
         "<th class='num'>order \\(k\\)</th>"
         f"<th class='num'>histories, one hour ({HOUR} ticks)</th>"
         f"<th class='num'>histories, one day ({DAY} ticks)</th>"
         "<th class='num'>of those, back at the start</th>"
         "<th class='num'>signed sum of those, \\(A_k\\)</th>"
         f"<th class='num'>matrix power: multiply-adds for orders 0 to \\(k\\) over a day</th>"
-        "</tr></thead><tbody>" + "".join(rows) + "</tbody></table>"
+        "</tr></thead><tbody>" + "".join(rows) + "</tbody></table></div>"
     )
     elapsed = time.time() - t0
 
     tests = "".join(f"<li>{_code(rel, fn)}</li>" for rel, fn in TESTS)
     body = f"""
-{CSS}
 <header class="hero">
   <h1>Feynman diagrams from the code</h1>
   {section_line('method', 'feynman', prefix='')}

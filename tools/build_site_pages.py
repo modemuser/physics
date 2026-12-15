@@ -484,27 +484,25 @@ def build_homepage_data(root: str, site_dir: str) -> dict:
     reaches_measured: list[dict] = []
     misses_pdg: list[dict] = []
 
+    import build_status as _bs  # noqa: E402
+    pdg_line_cache: dict[str, dict[str, int]] = {}
+
     # 1. PDG rows (within error / within 1% -> reaches; off -> misses)
     for r in pdg.get("rows") or []:
         unit = f" {r['unit']}" if r.get("unit") else ""
         pred_s = str(r["exact"]) if r.get("exact") else _fmt_num(float(r["predicted"]))
         meas_s = _fmt_num(float(r["measured"]))
-        spec = (r.get("tests") or [""])[0]
-        t_entry = tests_by_spec.get(spec)
-        if not t_entry and "::" in spec:
-            rel_t, fn_t = spec.split("::", 1)
-            rel_repo = f"src/python/physics/tests/{rel_t}"
-            t_entry = {
-                "rel_repo": rel_repo,
-                "name": fn_t,
-                "lineno": _find_symbol_line(root, rel_repo, rf"def\s+{re.escape(fn_t)}\s*\("),
-                "module": "src/python/physics/particles/pdg_views.py",
-                "doc": _module_docstring_sentence(root, "src/python/physics/particles/pdg_views.py"),
-            }
-        proof_url = f"{REPO_URL}/blob/main/{t_entry['rel_repo']}#L{t_entry['lineno']}"
-        code_mod = t_entry["module"] if t_entry["module"] != t_entry["rel_repo"] else "src/python/physics/particles/pdg_views.py"
-        code_url = f"{REPO_URL}/blob/main/{code_mod}"
-        code_doc = t_entry["doc"] or _module_docstring_sentence(root, code_mod)
+        proof = _bs.resolve_pdg_row_proof(root, r, pdg_line_cache)
+        proof_url = proof["primary_url"]
+        proof_label = proof["primary_label"]
+        code_mod = proof["law_file"]
+        code_url = proof["law_url"]
+        code_label = os.path.relpath(code_mod, "src/python") if code_mod.startswith("src/python/") else os.path.basename(code_mod)
+        if proof["specific_tests"]:
+            t_entry = tests_by_spec.get(proof["specific_tests"][0])
+            code_doc = (t_entry["doc"] if t_entry else "") or proof["law_doc"] or _module_docstring_sentence(root, code_mod)
+        else:
+            code_doc = proof["law_doc"] or _module_docstring_sentence(root, code_mod)
 
         if not r.get("off") and r.get("status") in ("within error", "within 1%"):
             if r.get("pull") is not None and abs(float(r["pull"])) <= 1.0:
@@ -523,11 +521,11 @@ def build_homepage_data(root: str, site_dir: str) -> dict:
                 badge=f"Compared with measurement · PDG ({r['status']})",
                 badge_cls="badge-ok",
                 proof_url=proof_url,
-                proof_label=t_entry["name"],
+                proof_label=proof_label,
                 words_href="status/pdg.html",
                 words_label="PDG status",
                 code_url=code_url,
-                code_label=os.path.relpath(code_mod, "src/python"),
+                code_label=code_label,
                 code_doc=code_doc,
                 is_miss=False,
             ))
@@ -546,11 +544,11 @@ def build_homepage_data(root: str, site_dir: str) -> dict:
                 badge="Off · PDG",
                 badge_cls="badge-warn",
                 proof_url=proof_url,
-                proof_label=t_entry["name"],
+                proof_label=proof_label,
                 words_href="status/pdg.html",
                 words_label="PDG status",
                 code_url=code_url,
-                code_label=os.path.relpath(code_mod, "src/python"),
+                code_label=code_label,
                 code_doc=code_doc,
                 is_miss=True,
             ))
@@ -824,23 +822,35 @@ def build_homepage_data(root: str, site_dir: str) -> dict:
     }
 
 
+def _is_long_formula(latex: str) -> bool:
+    return len(latex) > 36 or any(tok in latex for tok in ("\\frac", "\\sum", "\\sqrt", "\\quad", "\\Big", "\\prod"))
+
+
 def _render_card(card: dict) -> str:
-    cls = "card card-miss" if card["is_miss"] else "card"
-    formula_html = f"<div class='card-formula'>\\({html.escape(card['formula_latex'])}\\)</div>" if card["formula_latex"] else ""
-    metric_html = f"<p class='card-metric'>{html.escape(card['metric_text'])}</p>" if card["metric_text"] else ""
+    cls = "result-entry result-entry-miss" if card["is_miss"] else "result-entry"
+    latex = card["formula_latex"]
+    if latex:
+        if _is_long_formula(latex):
+            formula_html = f"<div class='entry-formula entry-formula-display'>\\[{html.escape(latex)}\\]</div>"
+        else:
+            formula_html = f"<div class='entry-formula'>\\({html.escape(latex)}\\)</div>"
+    else:
+        formula_html = ""
+    metric_html = f"<p class='entry-metric'>{html.escape(card['metric_text'])}</p>" if card["metric_text"] else ""
     return (
-        f"<article class='{cls}' id='card-{html.escape(card['id'])}'>"
-        f"<div class='card-head'><span class='badge {html.escape(card['badge_cls'])}'>{html.escape(card['badge'])}</span>"
-        f"<span class='card-id'>{html.escape(card['id'])}</span></div>"
-        f"<div class='card-claim'>{html.escape(card['claim'])}</div>"
+        f"<li class='{cls}' id='card-{html.escape(card['id'])}'>"
+        f"<div class='entry-head'><span class='entry-claim'>{html.escape(card['claim'])}</span>"
+        f"<span class='entry-id'>{html.escape(card['id'])}</span>"
+        f"<span class='badge {html.escape(card['badge_cls'])}'>{html.escape(card['badge'])}</span></div>"
         f"{formula_html}"
         f"{metric_html}"
-        f"<p class='card-doc'>{html.escape(card['code_doc'])}</p>"
-        f"<div class='card-links'>"
-        f"<a href='{html.escape(card['proof_url'])}'>Proof: <code>{html.escape(card['proof_label'])}</code></a>"
-        f"<a href='{html.escape(card['words_href'])}'>Words: {html.escape(card['words_label'])}</a>"
-        f"<a href='{html.escape(card['code_url'])}'>Code: <code>{html.escape(card['code_label'])}</code></a>"
-        f"</div></article>"
+        f"<p class='entry-links'>"
+        f"<a class='sc-link' href='{html.escape(card['proof_url'])}'>Proof</a> <span class='entry-ref'><code>{html.escape(card['proof_label'])}</code></span> · "
+        f"<a class='sc-link' href='{html.escape(card['words_href'])}'>Words</a> <span class='entry-ref'>{html.escape(card['words_label'])}</span> · "
+        f"<a class='sc-link' href='{html.escape(card['code_url'])}'>Code</a> <span class='entry-ref'><code>{html.escape(card['code_label'])}</code></span>"
+        f"</p>"
+        f"<p class='entry-doc'>{html.escape(card['code_doc'])}</p>"
+        f"</li>"
     )
 
 
@@ -907,7 +917,7 @@ def build_index(root: str, site_dir: str) -> None:
     misses_missing_html = "".join(_render_card(c) for c in data["misses_missing"])
 
     method_items_html = "".join(
-        f"<div class='method-item'><h3>{html.escape(h)}</h3><p>{html.escape(s)}</p></div>"
+        f"<li class='method-item'><h3>{html.escape(h)}</h3><p>{html.escape(s)}</p></li>"
         for h, s in data["method_lines"]
     )
 
@@ -925,37 +935,37 @@ def build_index(root: str, site_dir: str) -> None:
 </header>
 
 <section id="reaches">
-  <h2>What it reaches</h2>
-  <p class="sec-note">Every card below is built directly from the registry, the Lean proofs, the tests, and the measured comparison tables — each with a link to its proof, its text, and its code.</p>
+  <h2><span class="num">1</span> What it reaches</h2>
+  <p class="sec-note">Every entry below is built directly from the registry, the Lean proofs, the tests, and the measured comparison tables — each with a link to its proof, its text, and its code.</p>
 
-  <h3>Compared with measurement (PDG, NIST, IAEA)</h3>
-  <div class="cards">{reaches_measured_html}</div>
+  <h3><span class="num">1.1</span> Compared with measurement (PDG, NIST, IAEA)</h3>
+  <ol class="result-list">{reaches_measured_html}</ol>
 
-  <h3>Named laws proven whole in Lean ({len(data['reaches_lean'])})</h3>
-  <div class="cards">{reaches_lean_html}</div>
+  <h3><span class="num">1.2</span> Named laws proven whole in Lean ({len(data['reaches_lean'])})</h3>
+  <ol class="result-list">{reaches_lean_html}</ol>
 
-  <h3>Established targets reached ({len(data['reaches_established'])} filled)</h3>
-  <div class="cards">{reaches_est_html}</div>
+  <h3><span class="num">1.3</span> Established targets reached ({len(data['reaches_established'])} filled)</h3>
+  <ol class="result-list">{reaches_est_html}</ol>
 </section>
 
 <section id="misses">
-  <h2>What it misses</h2>
+  <h2><span class="num">2</span> What it misses</h2>
   <p class="sec-note">Nothing is dropped for missing: off rows on the PDG list, broken or different established targets, and headline quantities with no route yet.</p>
 
-  <h3>Off on the PDG list ({len(data['misses_pdg'])})</h3>
-  <div class="cards">{misses_pdg_html}</div>
+  <h3><span class="num">2.1</span> Off on the PDG list ({len(data['misses_pdg'])})</h3>
+  <ol class="result-list">{misses_pdg_html}</ol>
 
-  <h3>Broken and different established targets ({len(data['misses_established'])})</h3>
-  <div class="cards">{misses_est_html}</div>
+  <h3><span class="num">2.2</span> Broken and different established targets ({len(data['misses_established'])})</h3>
+  <ol class="result-list">{misses_est_html}</ol>
 
-  <h3>No route yet ({len(data['misses_missing'])})</h3>
-  <div class="cards">{misses_missing_html}</div>
+  <h3><span class="num">2.3</span> No route yet ({len(data['misses_missing'])})</h3>
+  <ol class="result-list">{misses_missing_html}</ol>
 </section>
 
 <section id="method">
-  <h2>How we work</h2>
-  <div class="method-strip">{method_items_html}</div>
-  <p class="meta-line"><a href="method.html">Read the full method</a> · <a href="method.html#code">The code: package, data, tests, proofs</a> · <a href="feynman.html">Feynman diagrams from the code</a> · <a href="paper/index.html">Download PDFs</a></p>
+  <h2><span class="num">3</span> How we work</h2>
+  <ol class="method-list">{method_items_html}</ol>
+  <p class="meta-line"><a href="method.html">Method</a> · <a href="method.html#code">Code</a> · <a href="feynman.html">Feynman diagrams</a> · <a href="paper/index.html">Download PDFs</a></p>
 </section>
 
 <section class="counts-foot" id="counts" aria-label="Registry counts">
@@ -1021,7 +1031,7 @@ def build_section_stubs(root: str, site_dir: str) -> int:
         f"<p>{count} immovable section addresses (<code>/s/&lt;key&gt;.html</code>), each forwarding to its place in <a href='../book.html'>the book</a>.</p>",
     ]
     for part, items in by_part.items():
-        parts_html.append(f"<h2>{html.escape(part)}</h2><table class='data'><thead><tr><th>Id</th><th>Key</th><th>Title</th><th>Says</th></tr></thead><tbody>")
+        parts_html.append(f"<h2>{html.escape(part)}</h2><div class='table-scroll'><table class='data'><thead><tr><th>Id</th><th>Key</th><th>Title</th><th>Says</th></tr></thead><tbody>")
         for h in items:
             key = h["key"]
             title = _public_text(h.get("title") or h.get("short") or key)
@@ -1032,7 +1042,7 @@ def build_section_stubs(root: str, site_dir: str) -> int:
                 f"<td><a href='../book.html#{html.escape(key)}'>{html.escape(title)}</a></td>"
                 f"<td class='meta-line'>{html.escape(says)}</td></tr>"
             )
-        parts_html.append("</tbody></table>")
+        parts_html.append("</tbody></table></div>")
     with open(os.path.join(s_dir, "index.html"), "w", encoding="utf-8") as f:
         f.write(render_shell(f"Book sections — {SITE_TITLE}", active="read", body="".join(parts_html), prefix="../"))
     return count

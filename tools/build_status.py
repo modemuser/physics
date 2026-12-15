@@ -7,11 +7,13 @@ Never modifies sheets/nist.html, tools/measured_charts.py, or registry/data/fetc
 from __future__ import annotations
 
 import argparse
+import ast
 import collections
 import csv
 import datetime
 import glob
 import html
+import inspect
 import io
 import json
 import math
@@ -821,38 +823,41 @@ def render_iaea_html(iaea: dict) -> str:
   <p class="meta-line">Data: <a href="iaea.json">iaea.json</a></p>
 </header>
 
-<section class="kpis">
-  <div class="kpi"><div class="label">Coverage</div><div class="val">{iaea['coverage'] * 100:.1f}%</div><div class="sub">{iaea['covered_count']} of {iaea['measured_count']} nuclides</div></div>
-  <div class="kpi"><div class="label">Median relative error</div><div class="val">{iaea['median_rel_err'] * 100:.3f}%</div><div class="sub">across all measured nuclides</div></div>
-  <div class="kpi"><div class="label">Mean |error|</div><div class="val">{iaea['mean_abs_err_MeV']:.3f} MeV</div><div class="sub">median |error|: {iaea['median_abs_err_MeV']:.3f} MeV</div></div>
-</section>
+<div class="table-scroll"><table class="data summary-table">
+  <thead><tr><th>Summary</th><th class="num">Value</th><th>Detail</th></tr></thead>
+  <tbody>
+    <tr><td>Coverage</td><td class="num">{iaea['coverage'] * 100:.1f}%</td><td>{iaea['covered_count']} of {iaea['measured_count']} nuclides</td></tr>
+    <tr><td>Median relative error</td><td class="num">{iaea['median_rel_err'] * 100:.3f}%</td><td>across all measured nuclides</td></tr>
+    <tr><td>Mean |error|</td><td class="num">{iaea['mean_abs_err_MeV']:.3f} MeV</td><td>median |error|: {iaea['median_abs_err_MeV']:.3f} MeV</td></tr>
+  </tbody>
+</table></div>
 
 <section class="panel">
-  <h2 style="margin-top:0">Settings from <code>physics.config</code></h2>
+  <h2>Settings from <code>physics.config</code></h2>
   <p>{iaea_note}</p>
-  <table class="data">
+  <div class="table-scroll"><table class="data">
     <thead><tr><th>Name</th><th>Kind</th><th class="num">Value</th><th>Source</th><th>Record</th></tr></thead>
     <tbody>{''.join(settings_rows)}</tbody>
-  </table>
+  </table></div>
 </section>
 
 <section class="chart-box">
-  <h2 style="margin-top:0">Nuclear chart (computed − measured, MeV)</h2>
+  <h2>Nuclear chart (computed − measured, MeV)</h2>
   <canvas id="iaeaCanvas" width="900" height="470" aria-label="Nuclear chart of binding residuals"></canvas>
   <div class="tooltip" id="iaeaTip">Hover over a nuclide to inspect Z, N, measured binding, computed binding, and residual.</div>
 </section>
 
 <h2>Residuals by nuclear mass number A</h2>
-<table class="data">
+<div class="table-scroll"><table class="data">
   <thead><tr><th>Size bin</th><th class="num">Nuclides</th><th class="num">Mean |error|</th><th class="num">Median rel. error</th></tr></thead>
   <tbody>{bins_rows}</tbody>
-</table>
+</table></div>
 
 <h2>Notable nuclides</h2>
-<table class="data">
+<div class="table-scroll"><table class="data">
   <thead><tr><th>Nuclide</th><th class="num">Z</th><th class="num">N</th><th class="num">IAEA (MeV)</th><th class="num">Package (MeV)</th><th class="num">Diff (MeV)</th><th class="num">Rel. error</th></tr></thead>
   <tbody>{notable_rows}</tbody>
-</table>
+</table></div>
 
 <script>
 (function () {{
@@ -937,30 +942,33 @@ def render_nist_html(nist: dict) -> str:
   <p class="meta-line">Data: <a href="nist.json">nist.json</a></p>
 </header>
 
-<section class="kpis">
-  <div class="kpi"><div class="label">Ionization coverage (HF)</div><div class="val">{nist['coverage'] * 100:.1f}%</div><div class="sub">{nist['hf_covered_count']} of {nist['measured_count']} elements (within 5%: {nist['hf_within_5pct']})</div></div>
-  <div class="kpi"><div class="label">Median relative error (HF)</div><div class="val">{med_str}</div><div class="sub">Hartree–Fock Z = 1..18</div></div>
-  <div class="kpi"><div class="label">Ground configurations</div><div class="val">{nist['config_match_rate'] * 100:.1f}%</div><div class="sub">{nist['config_exact_count']} of {nist['config_covered_count']} match NIST</div></div>
-  <div class="kpi"><div class="label">Shell closures</div><div class="val">{len(nist['closures_measured'])}</div><div class="sub">{', '.join(str(x) for x in nist['closures_measured'])}</div></div>
-</section>
+<div class="table-scroll"><table class="data summary-table">
+  <thead><tr><th>Summary</th><th class="num">Value</th><th>Detail</th></tr></thead>
+  <tbody>
+    <tr><td>Ionization coverage (HF)</td><td class="num">{nist['coverage'] * 100:.1f}%</td><td>{nist['hf_covered_count']} of {nist['measured_count']} elements (within 5%: {nist['hf_within_5pct']})</td></tr>
+    <tr><td>Median relative error (HF)</td><td class="num">{med_str}</td><td>Hartree–Fock Z = 1..18</td></tr>
+    <tr><td>Ground configurations</td><td class="num">{nist['config_match_rate'] * 100:.1f}%</td><td>{nist['config_exact_count']} of {nist['config_covered_count']} match NIST</td></tr>
+    <tr><td>Shell closures</td><td class="num">{len(nist['closures_measured'])}</td><td>{', '.join(str(x) for x in nist['closures_measured'])}</td></tr>
+  </tbody>
+</table></div>
 
 <section class="chart-box">
-  <h2 style="margin-top:0">First ionization energy across Z = 1..{nist['measured_count']} (eV)</h2>
+  <h2>First ionization energy across Z = 1..{nist['measured_count']} (eV)</h2>
   <canvas id="nistCanvas" width="900" height="320" aria-label="NIST first ionization energies by Z"></canvas>
   <div class="tooltip" id="nistTip">Hover over an element bar to inspect Z, NIST ionization energy, Hartree–Fock value, and configuration match.</div>
 </section>
 
 <h2>Hydrogen Dirac levels (NIST H I, j = 1/2 vs lens)</h2>
-<table class="data">
+<div class="table-scroll"><table class="data">
   <thead><tr><th class="num">n</th><th>Level (NIST)</th><th class="num">B<sub>n</sub> (cm<sup>−1</sup>)</th><th class="num">B<sub>n</sub>/B<sub>1</sub> (NIST, j = 1/2)</th><th class="num">Package (Dirac lens, j = 1/2)</th><th class="num">Rel. error</th></tr></thead>
   <tbody>{h_rows}</tbody>
-</table>
+</table></div>
 
 <h2>Configuration outliers ({len(nist['outliers'])} of {nist['config_covered_count']})</h2>
-<table class="data">
+<div class="table-scroll"><table class="data">
   <thead><tr><th class="num">Z</th><th>Symbol</th><th>Built (<code>atoms.valence</code>)</th><th>NIST ground configuration</th></tr></thead>
   <tbody>{out_rows}</tbody>
-</table>
+</table></div>
 
 <script>
 (function () {{
@@ -1015,6 +1023,134 @@ def _fmt_pdg_num(val: float, sig: int = 6) -> str:
     return f"{val:.{sig}g}"
 
 
+GENERIC_PDG_TEST = "particles/test_pdg_views.py::test_every_row_holds_its_tolerance_or_is_off_on_purpose"
+_PDG_LAW_CACHE: dict[str, dict] = {}
+
+
+def _clean_first_sentence(text: str | None) -> str:
+    if not text:
+        return ""
+    s = " ".join(str(text).split())
+    s = re.sub(r"\btower\b", "series", s, flags=re.I)
+    s = re.sub(r"\bspines?\b", "book", s, flags=re.I)
+    s = re.sub(r"\bropes?\b", "line of work", s, flags=re.I)
+    if _BANNED_TEXT_CI_RE.search(s) or _BANNED_TEXT_CS_RE.search(s):
+        return ""
+    sent = re.split(r"(?<=[.!?])\s+", s, maxsplit=1)[0].strip()
+    return sent[:216].rsplit(" ", 1)[0] + " ..." if len(sent) > 220 else sent
+
+
+def _module_doc_sentence(rel_path: str, root: str) -> str:
+    full = os.path.join(root, rel_path)
+    if not os.path.isfile(full):
+        return ""
+    try:
+        doc = ast.get_docstring(ast.parse(open(full, encoding="utf-8").read())) or ""
+    except (OSError, SyntaxError):
+        return ""
+    return _clean_first_sentence(doc)
+
+
+def _pdg_law_map(root: str) -> dict[str, dict]:
+    if _PDG_LAW_CACHE:
+        return _PDG_LAW_CACHE
+    from physics.particles import pdg_views as PV
+
+    pv_path = os.path.join(root, "src", "python", "physics", "particles", "pdg_views.py")
+    pv_tree = ast.parse(open(pv_path, encoding="utf-8").read())
+    lambda_calls: dict[str, ast.AST] = {}
+    comp_lines: dict[str, int] = {}
+    for node in ast.walk(pv_tree):
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "Comparison":
+            if node.args and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, str):
+                k = node.args[0].value
+                comp_lines[k] = node.lineno
+                if len(node.args) >= 4:
+                    lambda_calls[k] = node.args[3]
+
+    for c in PV.COMPARISONS:
+        fn = c.predict
+        target_obj = None
+        target_label = ""
+        if getattr(fn, "__name__", "") != "<lambda>":
+            target_obj = fn
+            target_label = fn.__name__
+        else:
+            expr = lambda_calls.get(c.key)
+            if isinstance(expr, ast.Lambda):
+                for sub in ast.walk(expr.body):
+                    if isinstance(sub, ast.Call):
+                        if isinstance(sub.func, ast.Attribute) and isinstance(sub.func.value, ast.Name):
+                            mod_obj = getattr(PV, sub.func.value.id, None)
+                            if mod_obj is not None and getattr(mod_obj, "__name__", "").startswith("physics."):
+                                cand = getattr(mod_obj, sub.func.attr, None)
+                                if cand is not None:
+                                    target_obj = cand
+                                    target_label = f"{sub.func.value.id}.{sub.func.attr}"
+                                    break
+                        elif isinstance(sub.func, ast.Name) and sub.func.id not in ("sorted", "max", "min"):
+                            cand = getattr(PV, sub.func.id, None)
+                            if cand is not None and callable(cand):
+                                target_obj = cand
+                                target_label = sub.func.id
+                                break
+        if target_obj is not None:
+            try:
+                src_file = inspect.getsourcefile(target_obj) or pv_path
+                rel_file = os.path.relpath(src_file, root).replace(os.sep, "/")
+                lineno = inspect.getsourcelines(target_obj)[1]
+                doc = _clean_first_sentence(inspect.getdoc(target_obj)) or _module_doc_sentence(rel_file, root)
+            except (OSError, TypeError):
+                rel_file = "src/python/physics/particles/pdg_views.py"
+                lineno = comp_lines.get(c.key, 1)
+                doc = _module_doc_sentence(rel_file, root)
+        else:
+            rel_file = "src/python/physics/particles/pdg_views.py"
+            lineno = comp_lines.get(c.key, 1)
+            target_label = c.key
+            doc = _module_doc_sentence(rel_file, root)
+
+        _PDG_LAW_CACHE[c.key] = {
+            "law_file": rel_file,
+            "law_line": lineno,
+            "law_label": target_label,
+            "law_url": f"{REPO_URL}/blob/main/{rel_file}#L{lineno}",
+            "law_doc": doc,
+        }
+    return _PDG_LAW_CACHE
+
+
+def resolve_pdg_row_proof(root: str, row: dict, line_cache: dict[str, dict[str, int]] | None = None) -> dict:
+    """Resolve a PDG row's specific tests (excluding the generic tolerance check) and its law function."""
+    if line_cache is None:
+        line_cache = {}
+    law_info = _pdg_law_map(root).get(row["key"], {
+        "law_file": "src/python/physics/particles/pdg_views.py",
+        "law_line": 1,
+        "law_label": row["key"],
+        "law_url": f"{REPO_URL}/blob/main/src/python/physics/particles/pdg_views.py#L1",
+        "law_doc": "",
+    })
+    specific = [t for t in (row.get("tests") or []) if t != GENERIC_PDG_TEST]
+    test_links = []
+    for spec in specific:
+        if "::" in spec:
+            rel_t, fn_t = spec.split("::", 1)
+            ln = _find_test_line(root, rel_t, fn_t, line_cache)
+            anchor = f"#L{ln}" if ln is not None else ""
+            url = f"{REPO_URL}/blob/main/src/python/physics/tests/{rel_t}{anchor}"
+            test_links.append({"spec": spec, "name": fn_t, "url": url})
+    primary_url = test_links[0]["url"] if test_links else law_info["law_url"]
+    primary_label = test_links[0]["name"] if test_links else law_info["law_label"]
+    return {
+        **law_info,
+        "specific_tests": specific,
+        "test_links": test_links,
+        "primary_url": primary_url,
+        "primary_label": primary_label,
+    }
+
+
 def _find_test_line(root: str, rel_path: str, fn_name: str, cache: dict[str, dict[str, int]]) -> int | None:
     if rel_path not in cache:
         lines_map: dict[str, int] = {}
@@ -1061,12 +1197,21 @@ def render_pdg_html(pdg: dict, root: str = ROOT) -> str:
         v = r.get("rel_err")
         return abs(float(v)) if v is not None else None
 
-    def _bar(dev: float | None) -> str:
+    def _dot_axis(dev: float | None, is_off: bool = False) -> str:
         if dev is None:
-            return "<span class='devbar devbar-none'></span>"
+            return "<span class='devaxis devaxis-none'></span>"
         lo, hi = -6.0, 0.0                                   # 1 ppm .. 100 per cent, log scale
         x = (min(max(math.log10(max(dev, 1e-9)), lo), hi) - lo) / (hi - lo)
-        return f"<span class='devbar'><span style='width:{max(x, 0.02) * 100:.1f}%'></span></span>"
+        cls = "devdot devdot-off" if is_off else "devdot"
+        return (
+            "<span class='devaxis' aria-hidden='true'>"
+            "<span class='devtick' style='left:0%'></span>"
+            "<span class='devtick' style='left:33.3%'></span>"
+            "<span class='devtick' style='left:66.7%'></span>"
+            "<span class='devtick' style='left:100%'></span>"
+            f"<span class='{cls}' style='left:{x * 100:.1f}%'></span>"
+            "</span>"
+        )
 
     def _pred(r) -> str:
         unit = f" {html.escape(r['unit'])}" if r.get("unit") else ""
@@ -1108,7 +1253,17 @@ def render_pdg_html(pdg: dict, root: str = ROOT) -> str:
         items = []
         for r in members:
             pdg_ids = ", ".join(html.escape(pid) for pid in (r.get("pdgid") or []))
-            tests_html = " ".join(_test_link_html(root, t, line_cache) for t in (r.get("tests") or []))
+            proof = resolve_pdg_row_proof(root, r, line_cache)
+            law_link = f"<a href='{html.escape(proof['law_url'])}'><code>{html.escape(proof['law_label'])}</code></a>"
+            test_parts = [
+                f"<a href='{html.escape(tl['url'])}' title='{html.escape(tl['spec'])}'><code>{html.escape(tl['name'])}</code></a>"
+                for tl in proof["test_links"]
+            ]
+            if test_parts:
+                proof_html = f"{law_link} · {' · '.join(test_parts)}"
+            else:
+                doc_note = f" — {html.escape(proof['law_doc'])}" if proof["law_doc"] else ""
+                proof_html = f"{law_link}{doc_note}"
             off = ""
             if r.get("off"):
                 off = f"<div class='pdg-off'><strong>Why off:</strong> {html.escape(r.get('off_reason') or 'off')}</div>"
@@ -1119,11 +1274,11 @@ def render_pdg_html(pdg: dict, root: str = ROOT) -> str:
                 f"<div class='pdg-nums'>"
                 f"<div><span class='lbl'>predicted</span>{_pred(r)}</div>"
                 f"<div><span class='lbl'>measured</span>{_meas(r)} <span class='meta-line'>{pdg_ids}</span></div>"
-                f"<div><span class='lbl'>deviation</span>{_bar(_dev(r))} {html.escape(_dev_text(r))}</div>"
+                f"<div><span class='lbl'>deviation</span>{_dot_axis(_dev(r), bool(r.get('off')))} {html.escape(_dev_text(r))}</div>"
                 f"</div>"
                 f"<div class='pdg-law'>\\({html.escape(r['law'])}\\)</div>"
                 f"{off}"
-                f"<div class='pdg-test'><span class='lbl'>test</span>{tests_html}</div>"
+                f"<div class='pdg-test'><span class='lbl'>proof</span>{proof_html}</div>"
                 f"</article>")
         row_blocks.append(f"<h3>{html.escape(heading)} ({len(members)})</h3><div class='pdg-rows'>{''.join(items)}</div>")
 
@@ -1131,7 +1286,7 @@ def render_pdg_html(pdg: dict, root: str = ROOT) -> str:
     for r in sorted((r for r in rows if _dev(r) is not None), key=lambda r: _dev(r)):
         overview.append(
             f"<a class='ov-row ov-{html.escape(r['status'].replace(' ', '-').replace('%', 'pc'))}' href='#pdg-{html.escape(r['key'])}'>"
-            f"<span class='ov-name'>{html.escape(r['name'])}</span>{_bar(_dev(r))}"
+            f"<span class='ov-name'>{html.escape(r['name'])}</span>{_dot_axis(_dev(r), bool(r.get('off')))}"
             f"<span class='ov-val'>{html.escape(_dev_text(r).split(' · ')[0])}</span></a>")
 
     missing_trs = "".join(
@@ -1163,34 +1318,44 @@ def render_pdg_html(pdg: dict, root: str = ROOT) -> str:
   <p class="meta-line">Data: <a href="pdg.json">pdg.json</a> · <a href="../sheets/pdg.json">sheets/pdg.json</a></p>
 </header>
 
-<section class="kpis">
-  <div class="kpi"><div class="label">Rows</div><div class="val">{pdg['row_count']}</div><div class="sub">comparisons against PDG</div></div>
-  <div class="kpi"><div class="label">Within error</div><div class="val">{pdg['within_error_count']}</div><div class="sub">|pull| ≤ 1</div></div>
-  <div class="kpi"><div class="label">Within 1%</div><div class="val">{pdg['within_1pct_count']}</div><div class="sub">|rel. error| ≤ 1%</div></div>
-  <div class="kpi"><div class="label">Within limit</div><div class="val">{pdg['within_limit_count']}</div><div class="sub">above lower limit</div></div>
-  <div class="kpi"><div class="label">Off</div><div class="val">{pdg['off_count']}</div><div class="sub">kept and marked</div></div>
-  <div class="kpi"><div class="label">Headline coverage</div><div class="val">{pdg['covered_count']} / {pdg['measured_count']}</div><div class="sub">{pdg['coverage'] * 100:.1f}% covered · {pdg['covered_not_off_count']} / {pdg['measured_count']} not off</div></div>
-  <div class="kpi"><div class="label">Median relative error</div><div class="val">{med_str}</div><div class="sub">over rows not off</div></div>
-</section>
+<div class="table-scroll"><table class="data summary-table">
+  <thead><tr><th>Summary</th><th class="num">Value</th><th>Detail</th></tr></thead>
+  <tbody>
+    <tr><td>Rows</td><td class="num">{pdg['row_count']}</td><td>comparisons against PDG</td></tr>
+    <tr><td>Within error</td><td class="num">{pdg['within_error_count']}</td><td>|pull| ≤ 1</td></tr>
+    <tr><td>Within 1%</td><td class="num">{pdg['within_1pct_count']}</td><td>|rel. error| ≤ 1%</td></tr>
+    <tr><td>Within limit</td><td class="num">{pdg['within_limit_count']}</td><td>above lower limit</td></tr>
+    <tr><td>Off</td><td class="num">{pdg['off_count']}</td><td>kept and marked</td></tr>
+    <tr><td>Headline coverage</td><td class="num">{pdg['covered_count']} / {pdg['measured_count']}</td><td>{pdg['coverage'] * 100:.1f}% covered · {pdg['covered_not_off_count']} / {pdg['measured_count']} not off</td></tr>
+    <tr><td>Median relative error</td><td class="num">{med_str}</td><td>over rows not off</td></tr>
+  </tbody>
+</table></div>
 
 <h2>At a glance</h2>
-<p class="meta-line">Every comparison with a relative deviation, smallest first; the bar is on a log scale from one part in a million to 100 per cent. Click a row for its law, values and test.</p>
-<div class="ov">{''.join(overview)}</div>
+<figure class="pdg-figure" id="pdg-glance">
+  <div class="ov-axis-head">
+    <span>Comparison</span>
+    <span class="ov-axis-ticks"><span>1 ppm</span><span>10<sup>−4</sup></span><span>1%</span><span>100%</span></span>
+    <span class="ov-val">Deviation</span>
+  </div>
+  <div class="ov">{''.join(overview)}</div>
+  <figcaption><strong>Figure 1.</strong> Every comparison with a relative deviation, smallest first, plotted on a logarithmic axis from one part in a million to 100 per cent. Click a row for its law, values, and proof.</figcaption>
+</figure>
 
 <h2>Comparisons</h2>
 <div id="pdg-rows">{''.join(row_blocks)}</div>
 
 <h2>Not yet predicted ({len(missing)})</h2>
-<table class="data" id="pdg-missing">
+<div class="table-scroll"><table class="data" id="pdg-missing">
   <thead><tr><th>PDG id</th><th>Quantity</th><th>Reason</th></tr></thead>
   <tbody>{missing_trs}</tbody>
-</table>
+</table></div>
 
 <h2>Predicted, no PDG value ({len(no_val)})</h2>
-<table class="data" id="pdg-no-value">
+<div class="table-scroll"><table class="data" id="pdg-no-value">
   <thead><tr><th>Quantity</th><th>Law</th><th class="num">Predicted</th><th>Note</th></tr></thead>
   <tbody>{''.join(no_val_trs)}</tbody>
-</table>
+</table></div>
 """
     return render_page(f"PDG status — {SITE_TITLE}", body, mathjax=True)
 
@@ -1267,17 +1432,20 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
 </section>
 
 <section class="chart-box">
-  <h2 style="margin-top:0">Coverage trend across releases</h2>
+  <h2>Coverage trend across releases</h2>
   {trend_svg}
   <p class="meta-line">Computed from git <code>v*</code> tags and the current tree ({len(history)} point(s)). <a href="history.json">history.json</a></p>
 </section>
 
 <h2>Open problems by book section</h2>
-<section class="kpis">
-  <div class="kpi"><div class="label">Open debts, new map</div><div class="val">{open_data['open_debts_count']}</div><div class="sub">new map and book sections ({open_data['open_debts_all']} across all sections)</div></div>
-  <div class="kpi"><div class="label">Established results not yet reached</div><div class="val">{open_data['established_unreached_count']}</div><div class="sub">of {open_data['established_total']} (hollow, undecided, not evaded, broken)</div></div>
-  <div class="kpi"><div class="label">Book sections</div><div class="val">{len(open_data['sections'])}</div><div class="sub">sections with open debts or unreached targets</div></div>
-</section>
+<div class="table-scroll"><table class="data summary-table">
+  <thead><tr><th>Summary</th><th class="num">Value</th><th>Detail</th></tr></thead>
+  <tbody>
+    <tr><td>Open debts, new map</td><td class="num">{open_data['open_debts_count']}</td><td>new map and book sections ({open_data['open_debts_all']} across all sections)</td></tr>
+    <tr><td>Established results not yet reached</td><td class="num">{open_data['established_unreached_count']}</td><td>of {open_data['established_total']} (hollow, undecided, not evaded, broken)</td></tr>
+    <tr><td>Book sections</td><td class="num">{len(open_data['sections'])}</td><td>sections with open debts or unreached targets</td></tr>
+  </tbody>
+</table></div>
 <p class="meta-line"><a href="open.json">open.json</a></p>
 {''.join(sec_blocks)}
 """

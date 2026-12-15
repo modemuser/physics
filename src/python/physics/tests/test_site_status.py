@@ -139,13 +139,16 @@ def test_pdg_and_open_problems_match_registry() -> None:
     assert not bad_re.search(status_html)
     assert "(pending)" not in pdg_html and "(pending)" not in status_html
     assert "MathJax" in pdg_html
-    assert f"<div class=\"label\">Rows</div><div class=\"val\">{pdg['row_count']}</div>" in pdg_html
-    assert f"<div class=\"label\">Within error</div><div class=\"val\">{pdg['within_error_count']}</div>" in pdg_html
-    assert f"<div class=\"label\">Within 1%</div><div class=\"val\">{pdg['within_1pct_count']}</div>" in pdg_html
-    assert f"<div class=\"label\">Within limit</div><div class=\"val\">{pdg['within_limit_count']}</div>" in pdg_html
-    assert f"<div class=\"label\">Off</div><div class=\"val\">{pdg['off_count']}</div>" in pdg_html
-    assert f"<div class=\"val\">{pdg['covered_count']} / {pdg['measured_count']}</div>" in pdg_html
+    assert f"<td>Rows</td><td class=\"num\">{pdg['row_count']}</td>" in pdg_html
+    assert f"<td>Within error</td><td class=\"num\">{pdg['within_error_count']}</td>" in pdg_html
+    assert f"<td>Within 1%</td><td class=\"num\">{pdg['within_1pct_count']}</td>" in pdg_html
+    assert f"<td>Within limit</td><td class=\"num\">{pdg['within_limit_count']}</td>" in pdg_html
+    assert f"<td>Off</td><td class=\"num\">{pdg['off_count']}</td>" in pdg_html
+    assert f"<td class=\"num\">{pdg['covered_count']} / {pdg['measured_count']}</td>" in pdg_html
     assert f"{pdg['covered_not_off_count']} / {pdg['measured_count']} not off" in pdg_html
+    assert "Figure 1." in pdg_html
+    assert "test_every_row_holds_its_tolerance_or_is_off_on_purpose" not in pdg_html
+    assert 'class="kpi"' not in pdg_html and 'class="kpi"' not in status_html
     assert f"<h2>Not yet predicted ({len(pdg['missing'])})</h2>" in pdg_html
     assert f"<h2>Predicted, no PDG value ({len(pdg['no_pdg_value'])})</h2>" in pdg_html
     rows_sec = pdg_html.split("id=\"pdg-rows\"", 1)[1].split("id=\"pdg-missing\"", 1)[0]

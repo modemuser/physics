@@ -116,9 +116,9 @@ def test_information_through_the_projection_keeps_the_sides_and_drops_the_rest()
     11 classes, H = 2.97 bits; of log2 240 = 7.91 bits, 4.94 stay behind (which root within its sides)."""
     for a in ROOTS[::7]:
         ev, od = F.sides(a)
-        omega, alpha = Fraction(ev, ev + od), Fraction(od, ev + od)
-        u = omega - alpha
-        assert P.omega_from_N(alpha / omega) == omega and (1 + u) / 2 == omega
+        se, so = Fraction(ev, ev + od), Fraction(od, ev + od)   # the side shares sigma_e, sigma_o
+        u = se - so
+        assert P.omega_from_N(so / se) == se and (1 + u) / 2 == se
         assert abs(math.sin(P.theta_of_u(float(u))) - float(u)) < 1e-15
         assert abs(math.tanh(P.phi_of_u(float(u))) - float(u)) < 1e-15
     assert MI.projection_classes("u") == 7 and MI.projection_classes("sides") == 11

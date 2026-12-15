@@ -202,6 +202,27 @@ def lifetime(M0: Fraction | float) -> float:
     return float(lifetime_over_turn(Fraction(M0))) * alphabet.turn()
 
 
+def stefan_boltzmann_pi_squared_denominator() -> int:
+    """The whole number in the textbook's sigma = pi^2/n (k_B = hbar = c = 1): sigma/TURN^2 = 1/240 and TURN = 2 pi."""
+    n = 1 / (stefan_boltzmann_over_turn_squared() / (_HALF * _HALF))
+    assert n.denominator == 1
+    return int(n)
+
+
+def luminosity_pi_denominator() -> int:
+    """The whole number beside pi in the textbook's P = 1/(n pi M^2): n = 1/(P pi M^2), with pi = TURN/2."""
+    n = 1 / (luminosity_times_turn(Fraction(1)) * _HALF)
+    assert n.denominator == 1
+    return int(n)
+
+
+def lifetime_pi_coefficient() -> int:
+    """The whole number beside pi in the textbook's t = n pi M0^3: n = t/(pi M0^3), with pi = TURN/2."""
+    n = lifetime_over_turn(Fraction(1)) / _HALF
+    assert n.denominator == 1
+    return int(n)
+
+
 def mass_at(M0: Fraction | float, t: float) -> float:
     """M(t) = (M0^3 - 3 C t/TURN)^(1/3), nought from t_evap on."""
     M0f = float(M0)

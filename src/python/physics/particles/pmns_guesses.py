@@ -43,7 +43,7 @@ from physics import e8
 from physics.alphabet import DALETH as DAY
 from physics.machine import reflect, tick
 from physics.particles import measured
-from physics.particles.hand_pairing import shares as side_shares   # (sigma_o, sigma_e) at a side |u|
+from physics.particles.hand_pairing import side_shares   # (sigma_o, sigma_e) at a side |u|
 
 PHI = alphabet.phi()          # the golden ratio, forced (no setting): 2 cos(turn/10)
 GOLDEN_POWERS = range(1, len(e8.THETA) + 1)     # n = 1 .. 8, the rank
@@ -172,21 +172,21 @@ def _golden() -> dict[str, float]:
 def _thirds() -> dict[str, float]:
     out = {}
     for u in ladder():
-        a, w = side_shares(u)
-        for name, v in (("sigma_o", a), ("sigma_e", w), ("sigma_e sigma_o", a * w), ("sigma_o^2", a * a),
-                        ("sigma_e^2", w * w), ("sigma_o/2", a / 2), ("sigma_e/2", w / 2)):
+        so, se = side_shares(u)
+        for name, v in (("sigma_o", so), ("sigma_e", se), ("sigma_e sigma_o", so * se), ("sigma_o^2", so * so),
+                        ("sigma_e^2", se * se), ("sigma_o/2", so / 2), ("sigma_e/2", se / 2)):
             out[f"{name} at u={u}"] = float(v)
     return out
 
 
 def _small_turn() -> dict[str, float]:
-    a, w = thirds()
+    so, se = thirds()
     lams = {"sin^2(2pi/DAY)": math.sin(alphabet.turn() * smallest_turn()) ** 2,
             "lambda_CKM^2": measured.review("lambda").value ** 2}
     out = {}
     for name, l2 in lams.items():
-        for fname, f in (("", 1), ("/2", Fraction(1, 2)), ("*2", 2), ("*sigma_o", a), ("*sigma_e", w),
-                         ("*sigma_e sigma_o", a * w)):
+        for fname, f in (("", 1), ("/2", Fraction(1, 2)), ("*2", 2), ("*sigma_o", so), ("*sigma_e", se),
+                         ("*sigma_e sigma_o", so * se)):
             out[f"{name}{fname}"] = l2 * float(f)
     return out
 

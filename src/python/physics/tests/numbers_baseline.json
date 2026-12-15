@@ -1,6 +1,6 @@
 {
  "rule": "firm rule 10: bare numbers per module; may only fall (tests/test_numbers.py)",
- "total": 700,
+ "total": 697,
  "modules": {
   "atoms/coulomb_from_the_net.py": 9,
   "atoms/element_views.py": 4,
@@ -17,7 +17,7 @@
   "atoms/walkers/cloud.py": 3,
   "atoms/walkers/feynman_kac.py": 47,
   "atoms/walkers/signed.py": 66,
-  "cheatsheet.py": 30,
+  "cheatsheet.py": 27,
   "cube.py": 4,
   "e8/__init__.py": 1,
   "e8/first_numbers.py": 1,

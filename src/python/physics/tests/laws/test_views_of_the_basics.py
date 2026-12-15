@@ -16,7 +16,7 @@ from fractions import Fraction
 import numpy as np
 
 from physics import codata
-from physics.alphabet import (ALEPH, BETH, DALETH, GIMEL, alpha_omega_from_u, clock, half_turn, inv_T, interval, psi, shares,
+from physics.alphabet import (ALEPH, BETH, DALETH, GIMEL, alpha_omega_from_u, clock, half_turn, inv_T, interval, psi, side_shares,
                               turn, u_from_shares)
 from physics.modem import tick_laws
 from physics.particles import pdg_views as pdg
@@ -118,16 +118,17 @@ def test_alphabet_cannot_be_in_newton():
 # the shares: einstein
 
 def test_einstein_u_is_v_over_c_and_4_alpha_omega_is_one_over_gamma_squared():
-    """A body of mass m, energy E = E_e + E_o, momentum p = E_e - E_o: u = omega - alpha = p/E = v/c and
-    4 alpha omega = 1 - u^2 = 1/gamma^2 = m^2/E^2 (m^2 = E^2 - p^2 = 4 E_e E_o)."""
+    """A body of mass m, energy E = E_e + E_o, momentum p = E_e - E_o: its side shares sigma_e = E_e/B,
+    sigma_o = E_o/B give u_s = sigma_e - sigma_o = p/E = v/c and 4 sigma_e sigma_o = 1 - u_s^2 = 1/gamma^2 = m^2/E^2
+    (m^2 = E^2 - p^2 = 4 E_e E_o)."""
     for Ee, Eo in CHRONONS:
-        a, w = shares(Ee, Eo)
+        se, so = side_shares(Ee, Eo)
         E, p, m = Ee + Eo, Ee - Eo, math.isqrt(4 * Ee * Eo)
         assert m * m == 4 * Ee * Eo == E * E - p * p
-        u = u_from_shares(a, w)
-        assert u == Fraction(p, E) and 4 * a * w == 1 - u * u == Fraction(m * m, E * E)
+        u = u_from_shares(so, se)
+        assert u == Fraction(p, E) and 4 * so * se == 1 - u * u == Fraction(m * m, E * E)
         gamma = Fraction(E, m)
-        assert 4 * a * w == 1 / gamma ** 2 and interval(u) == 4 * a * w
+        assert 4 * so * se == 1 / gamma ** 2 and interval(u) == 4 * so * se
 
 
 def test_einstein_N_is_the_lapse():
@@ -151,14 +152,14 @@ def test_einstein_psi_is_the_isotropic_schwarzschild_factor():
 
 def test_einstein_inverse_T_is_twice_the_log_of_the_doppler_factor():
     """A photon along the motion of an observer with u = v/c: nu'/nu = gamma (1 - u) = sqrt((1-u)/(1+u)) = sqrt(N), from the
-    Lorentz transform; so ln N = 2 ln(nu'/nu) = 1/T of the shares."""
+    Lorentz transform; so ln N = 2 ln(nu'/nu) = 1/T of the side shares, N = sigma_o/sigma_e."""
     for Ee, Eo in CHRONONS:
-        a, w = shares(Ee, Eo)
-        u = float(u_from_shares(a, w))
+        se, so = side_shares(Ee, Eo)
+        u = float(u_from_shares(so, se))
         gamma = 1 / math.sqrt(1 - u * u)
         nu, kx = 1.0, 1.0                                        # c = 1, a photon along +x
         nu_p = gamma * (nu - u * kx)
-        assert math.isclose(math.log(float(a / w)), 2 * math.log(nu_p / nu)) and math.isclose(inv_T(a, w), 2 * math.log(nu_p))
+        assert math.isclose(math.log(float(so / se)), 2 * math.log(nu_p / nu)) and math.isclose(inv_T(so, se), 2 * math.log(nu_p))
 
 
 def test_einstein_B_is_the_energy_and_the_difference_is_the_momentum():
@@ -221,8 +222,8 @@ def test_quantum_B_is_the_norm_of_the_counts():
         B = Ee + Eo
         v = np.array([math.sqrt(Ee / B), math.sqrt(Eo / B)])
         assert math.isclose(float(v @ v), 1.0)
-        a, w = shares(Ee, Eo)
-        assert (float(w), float(a)) == (v[0] ** 2, v[1] ** 2) or np.allclose([float(w), float(a)], v ** 2)
+        se, so = side_shares(Ee, Eo)
+        assert (float(se), float(so)) == (v[0] ** 2, v[1] ** 2) or np.allclose([float(se), float(so)], v ** 2)
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -276,13 +277,13 @@ def test_statistical_psi_is_twice_the_fermi_function():
 
 
 def test_statistical_B_is_the_number_of_trials_of_the_frequency():
-    """From E_e successes in B = E_e + E_o trials the maximum-likelihood probability is E_e/B = omega (binomial)."""
+    """From E_e successes in B = E_e + E_o trials the maximum-likelihood probability is E_e/B = sigma_e (binomial)."""
     for Ee, Eo in CHRONONS:
         B = Ee + Eo
         grid = np.linspace(1e-4, 1 - 1e-4, 100001)
         loglik = Ee * np.log(grid) + Eo * np.log(1 - grid)
         assert abs(grid[np.argmax(loglik)] - Ee / B) < 2e-5
-        assert Fraction(Ee, B) == shares(Ee, Eo)[1]
+        assert Fraction(Ee, B) == side_shares(Ee, Eo)[0]
 
 
 # ---------------------------------------------------------------------------------------------------------------

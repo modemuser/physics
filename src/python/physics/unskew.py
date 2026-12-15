@@ -424,10 +424,16 @@ def _stretch(n: int) -> float:
     return S.stretch_exact(n)
 
 
+def _unbrace(tex: str) -> str:
+    """a number the package wrote (cheatsheet.fill sets it in braces, {14}) read as the plain number; the braces of a
+    command's argument (\\frac{9}{40}, \\sqrt{2}, 2^{-120}) stay"""
+    return re.sub(r"(?<![\\A-Za-z0-9^_}])\{(-?\d+(?:\.\d+)?)\}", r"\1", tex)
+
+
 def cell_numbers(cell: tuple[str, str], text: str = "") -> tuple[list[Number], list[tuple[str, str]]]:
     """the blue constants of a cell (mathematics, constants) as numbers, and the pieces that cannot be read, each with
     why; text is the cell's whole LaTeX (a decimal the cell compares with data is measured)"""
-    constants = cell[1]
+    constants = _unbrace(cell[1])
     put_in = r"^\dagger" in constants
     cue = any(w in text for w in MEASURED_WORDS)
     nums: list[Number] = []
@@ -587,7 +593,7 @@ def _raw(row: str, key: str, n: int | None) -> str:
         out.append(C.UNITS[n][row][0])
     if (row, key) in C.EXTRA:
         out.append(C.EXTRA[row, key][0])
-    return " ".join(out)
+    return C.fill(" ".join(out))                                       # as drawn: the pointers filled
 
 
 def _storey_column(key: str) -> bool:

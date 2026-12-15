@@ -1008,6 +1008,7 @@ _MASKS = [re.compile(p) for p in (
     r"\\(?:node|draw|fill|path|coordinate|shade|filldraw)\b[^;{]*?(?=\{|;)",
     r"\[[^\[\]$]*=[^\[\]$]*\]",                                               # key=value options
     r"\(\s*-?[\d.]+\s*,\s*-?[\d.]+\s*\)",                                     # coordinates
+    r"\bcircle\s*\(\s*[\d.]+\s*\)",                                             # a circle's radius
     r"-?\d+(?:\.\d+)?\s*(?:pt|cm|mm|em|ex|bp|in|sp)\b",                       # lengths
     r"-?[\d.]+\s*\\(?:textwidth|linewidth|textheight|columnwidth|paperwidth)",
     r"![\d.]+",                                                               # colour mixes

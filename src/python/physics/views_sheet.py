@@ -51,6 +51,7 @@ from typing import NamedTuple
 
 from physics import cube
 from physics import unskew
+from physics.cheatsheet import fill
 from physics.spacetime import kinematics as K
 
 BORROWED_LAWS: tuple[str, ...] = ("textbook_law_groups",)     # NO_C and FORM_TEX read the textbook forms of cube.LAWS
@@ -69,7 +70,7 @@ NO_C: frozenset[str] = frozenset({
 
 # The textbook form of every law of cube.LAWS (as the comment beside each law in cube.py; Coulomb and Ampere through
 # alpha hbar c as cube.LAWS writes them; Planck's law with h = 2 pi hbar).
-FORM_TEX: dict[str, str] = {
+FORM_TEX: dict[str, str] = {name: fill(tex) for name, tex in {
     "Newton": r"$F = G m_1 m_2/r^2$",
     "Schwarzschild": r"$r_s = 2GM/c^2$",
     "Einstein": r"$G_{\mu\nu} = 8\pi G\, T_{\mu\nu}/c^4$",
@@ -98,11 +99,11 @@ FORM_TEX: dict[str, str] = {
     "Planck mass": r"$m_P^2 = \hbar c/G$",
     "Chandrasekhar": r"$M_{\mathrm{Ch}}\, m_p^2 \propto (\hbar c/G)^{3/2}$",
     "Jeans": r"$\lambda_J^2 = \pi k_B T/(G\rho m)$",
-    "Stefan-Boltzmann": r"$\sigma = \pi^2 k_B^4/(60\,\hbar^3 c^2)$",
-    "Hawking luminosity": r"$P = \hbar c^6/(15360\,\pi G^2 M^2)$",
-    "Hawking lifetime": r"$t = 5120\,\pi G^2 M^3/(\hbar c^4)$",
+    "Stefan-Boltzmann": r"$\sigma = \pi^2 k_B^4/(\fn{spacetime.evaporation.stefan_boltzmann_pi_squared_denominator}\,\hbar^3 c^2)$",
+    "Hawking luminosity": r"$P = \hbar c^6/(\fn{spacetime.evaporation.luminosity_pi_denominator}\,\pi G^2 M^2)$",
+    "Hawking lifetime": r"$t = \fn{spacetime.evaporation.lifetime_pi_coefficient}\,\pi G^2 M^3/(\hbar c^4)$",
     "thermal wavelength": r"$\lambda_{\mathrm{th}}^2 = 2\pi\hbar^2/(m k_B T)$",
-}
+}.items()}                                     # the whole numbers beside pi from the package (fill), not typed
 
 # name -> ("laws", the laws of cube.LAWS that put it) or ("algebra", the kinematical algebra on the 1/c axis)
 THEORIES: dict[str, tuple[str, object]] = {
@@ -405,7 +406,7 @@ def render() -> str:
 \noindent\begin{tikzpicture}[x=1mm,y=1mm]""")
     gw, gh = 4 * W, 4 * H
     a(rf"\node[anchor=south west,font=\Large\bfseries] at (-10,{gh + 12:.1f}) {{The views: Okun's cube of theories "
-      rf"with heat, a tesseract of $2^4$ cells}};")
+      rf"with heat, a tesseract of $2^{{{len(AXES)}}}$ cells}};")
     a(rf"\node[anchor=south east,font=\small,align=right] at ({gw + 4:.1f},{gh + 9:.1f}) {{each axis "
       rf"$x\in\{{1/c^2,\ \hbar,\ G,\ k_B\}}$ in the modem's $u=\tanh\varphi=\dfrac{{x-1}}{{x+1}}$, $x=e^{{2\varphi}}$:"
       rf"\\ $x=0$ ($u=-1$): the constant drops out; \ $x=1$ ($u=0$): the machine's unit}};")
@@ -495,7 +496,7 @@ def render() -> str:
         r"\textbf{Where a law stands.} On $\hbar$, $G$, $k_B$: at $u=0$ on each constant its form carries, at $u=-1$ on "
         r"each it does not (the limit where it drops out). On $1/c$: at $u=0$ (Poincar\'e) if its form carries $c$, at "
         r"$u=-1$ (Galilei, the slow limit) if not. In $u$ the three points $0,1,\infty$ stand at $-1,0,+1$, equal "
-        r"steps: drawn whole (run 2560), the half $u>0$ held no law. Shifted by $\tfrac12$ the 16 cells are "
+        r"steps: drawn whole (run 2560), the half $u>0$ held no law. Shifted by $\tfrac12$ the " + f"{len(corners())} cells are "
         r"$(\pm\tfrac12)^4$, the tesseract of the rotation sheet's corners; the eight with $k_B\to0$ are Okun's cube.",
         r"\textbf{In-between} (blue, on the edge between two cells): $u_i=|p_i|/\max_j|p_j|-1$, $p$ the primitive "
         r"exponents over $(\hbar,G,k_B)$; on every corner law this is its cell. "

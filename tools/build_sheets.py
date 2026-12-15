@@ -50,7 +50,8 @@ def _text_to_html(part: str) -> str:
 
 
 def cell_to_html(latex: str) -> str:
-    """Convert cell text with $...$ math to HTML while preserving math for MathJax."""
+    """Convert cell text with $...$ math to HTML while preserving math for MathJax (a pointer \\fn{...} filled)."""
+    latex = C.fill(latex)
     out: list[str] = []
     pos = 0
     for m in re.finditer(r"\$[^$]+\$", latex):
@@ -178,7 +179,7 @@ def _pop_html(col_key: str, consts: str) -> str:
     items = []
     for p in consts.split(", "):
         rendered = cell_to_html(p)
-        if (col_key, p) in C.POP:
+        if (col_key, p) in C.pops():
             items.append(f"<strong>{rendered}</strong>")
         else:
             items.append(rendered)

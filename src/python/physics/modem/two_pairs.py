@@ -18,6 +18,7 @@ from __future__ import annotations
 from fractions import Fraction
 from typing import Sequence
 
+from physics import alphabet
 from physics.machine import reflect, tick
 from physics.modem import projection
 
@@ -42,15 +43,13 @@ def sides(v: Sequence[int]) -> tuple[int, int]:
 
 
 def tick_shares(v: Sequence[int]) -> tuple[Fraction, Fraction]:
-    """(alpha, omega) = (E, Q)/DAY: the share of empty ticks and of ticks with a bit."""
-    E, Q = ticks(v)
-    return Fraction(E, E + Q), Fraction(Q, E + Q)
+    """(alpha, omega) = (E, Q)/DAY: the share of empty ticks and of ticks with a bit (alphabet.tick_shares)."""
+    return alphabet.tick_shares(*ticks(v))
 
 
 def side_shares(v: Sequence[int]) -> tuple[Fraction, Fraction]:
-    """(sigma_e, sigma_o) = (E_e, E_o)/B: the side shares."""
-    ev, od = sides(v)
-    return Fraction(ev, ev + od), Fraction(od, ev + od)
+    """(sigma_e, sigma_o) = (E_e, E_o)/B: the side shares (alphabet.side_shares)."""
+    return alphabet.side_shares(*sides(v))
 
 
 def tick_u(v: Sequence[int]) -> Fraction:

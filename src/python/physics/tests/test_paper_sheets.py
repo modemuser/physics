@@ -69,7 +69,7 @@ def _cheatsheet_strings() -> list[str]:
                 out.add(name)
             for cell in row.values():
                 if isinstance(cell, tuple) and cell and isinstance(cell[0], str):
-                    out.add(cell[0])
+                    out.add(C.fill(cell[0]))                     # as drawn: the pointers filled
     for col in C.COLUMNS + C.SERIES_COLUMNS:
         out.update(col)
     for title, _ in C.BIG_GROUPS:

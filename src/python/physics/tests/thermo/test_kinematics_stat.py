@@ -50,9 +50,9 @@ def test_CRY_NEW_268_mass_statistical() -> None:
     for a in ROOTS:
         ev, od = F.sides(a)
         B = ev + od
-        alpha, omega = Fraction(od, B), Fraction(ev, B)
-        m2_over_B2, _var_u = Kin.stream_mass_variance(B, alpha, omega)
-        assert m2_over_B2 == Fraction(4 * ev * od, B * B) == 4 * alpha * omega
+        so, se = Fraction(od, B), Fraction(ev, B)           # the side shares sigma_o, sigma_e
+        m2_over_B2, _var_u = Kin.stream_mass_variance(B, so, se)
+        assert m2_over_B2 == Fraction(4 * ev * od, B * B) == 4 * so * se
         if ev == od:
             assert m2_over_B2 == 1
             rest += 1
@@ -82,10 +82,10 @@ def test_CRY_NEW_269_velocity_statistical() -> None:
     for a in ROOTS:
         ev, od = F.sides(a)
         B = ev + od
-        alpha, omega = Fraction(od, B), Fraction(ev, B)
-        u = omega - alpha
-        _m2, var_u = Kin.stream_mass_variance(B, alpha, omega)
-        assert var_u == Fraction(1 - u * u, B) == 4 * alpha * omega / B
+        so, se = Fraction(od, B), Fraction(ev, B)           # the side shares sigma_o, sigma_e
+        u = se - so
+        _m2, var_u = Kin.stream_mass_variance(B, so, se)
+        assert var_u == Fraction(1 - u * u, B) == 4 * so * se / B
     sim = information.simulate_stream_window(alpha=0.4, omega=0.6, window_ticks=30, n_windows=10)
     assert abs(float(Kin.stream_mass_variance(30, Fraction(2, 5), Fraction(3, 5))[1]) - 4.0 * sim["exact_window_var"]) < 1e-15
     for m_val, T_val in ((2.5, 0.5), (1.8, 0.7)):
@@ -104,15 +104,15 @@ def test_CRY_NEW_333_distance_statistical() -> None:
     for a in ROOTS:
         ev, od = F.sides(a)
         B = ev + od
-        alpha, omega = Fraction(od, B), Fraction(ev, B)
+        so, se = Fraction(od, B), Fraction(ev, B)           # the side shares sigma_o, sigma_e
         n = 6
-        pmf = [comb(n, k) * omega ** k * alpha ** (n - k) for k in range(n + 1)]
-        psi = 2 * omega
+        pmf = [comb(n, k) * se ** k * so ** (n - k) for k in range(n + 1)]
+        psi = 2 * se
         mean = sum(p * 2 * Fraction(k, n) for k, p in enumerate(pmf))
         var = sum(p * (2 * Fraction(k, n) - mean) ** 2 for k, p in enumerate(pmf))
-        v, rel = Kin.ruler_variance(n, alpha, omega)
-        assert mean == psi and var == v == Fraction(1 - (omega - alpha) ** 2, n) and rel == var / psi ** 2 == alpha / (omega * n)
-        assert abs(math.sqrt(float(rel * n)) - math.exp(-0.5 * math.log(float(omega / alpha)))) < 1e-12
+        v, rel = Kin.ruler_variance(n, so, se)
+        assert mean == psi and var == v == Fraction(1 - (se - so) ** 2, n) and rel == var / psi ** 2 == so / (se * n)
+        assert abs(math.sqrt(float(rel * n)) - math.exp(-0.5 * math.log(float(se / so)))) < 1e-12
 
 
 def main() -> int:

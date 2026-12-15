@@ -280,6 +280,17 @@ def positive_real_roots(n: int, max_height: int) -> int:
     return len(seen)
 
 
+def root_count(n: int) -> int:
+    """E_n's roots for n <= 8: E8's roots on the first n simple roots (e8.storey_roots)"""
+    from physics import e8
+    return len(e8.storey_roots(n))
+
+
+def positive_roots(n: int) -> int:
+    """E_n's positive roots for n <= 8: half its roots, one for each line through a root and its opposite"""
+    return root_count(n) // 2
+
+
 def coxeter_exact(n: int):
     """The product of the n simple reflections s_1 .. s_n (first applied on the right), a sympy integer matrix on simple-
     root coordinates. On a tree all orders are conjugate, so its polynomial and order do not depend on the order."""
@@ -326,6 +337,11 @@ def clocks(n: int) -> dict[int, int]:
     return {d: m for d, f, m in _factors(n) if d is not None}
 
 
+def clock_orders(n: int) -> list[int]:
+    """the orders d > 1 of E_n's clocks Phi_d, each as often as it divides the Coxeter polynomial, in order"""
+    return sorted(d for d, m in clocks(n).items() if d > 1 for _ in range(m))
+
+
 def salem_factor(n: int):
     """The factor of the Coxeter polynomial that is not cyclotomic (from E10), or None."""
     rest = [f for d, f, m in _factors(n) if d is None]
@@ -347,6 +363,22 @@ def stretch_exact(n: int) -> float:
     f = salem_factor(n)
     assert f is not None
     return max(complex(r).real for r in f.nroots(n=30) if abs(complex(r).imag) < 1e-20)  # number: 30 digits for sympy's nroots
+
+
+def salem_degree(n: int) -> int:
+    """the degree of lambda_n: the degree of the Salem factor (n >= 10)"""
+    f = salem_factor(n)
+    assert f is not None
+    return int(f.degree())
+
+
+def stretch_limit() -> float:
+    """lim lambda_n: (x - 1) P_n(x) = x^(n-2) (x^3 - x - 1) + x^3 + x^2 - 1 (n >= 3), so past the unit circle the
+    stretches tend to the real root of x^3 = x + 1, the plastic number."""
+    import sympy as sp
+    x = sp.Symbol("x")
+    roots = sp.Poly(x ** 3 - x - 1, x).nroots(n=30)  # number: 30 digits for sympy's nroots
+    return max(complex(r).real for r in roots if abs(complex(r).imag) < 1e-20)
 
 
 def quadratic_subfields(h: int) -> set[int]:

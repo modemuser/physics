@@ -19,9 +19,12 @@ The shares' formulas, for any two shares of one whole, written in alpha and omeg
     4 alpha omega = N psi^2 = 1 - u^2,  1/T = ln(alpha/omega)
 
 A root has two pairs of whole counts over a day (modem.two_pairs, tests/modem/test_two_pairs.py), and alpha, omega
-name only the first: its ticks (E, Q), alpha = E/DAY the empty ticks, omega = Q/DAY the ticks with a bit. Its sides
-(E_e, E_o), B = E_e + E_o, have the side shares sigma_o = E_o/B, sigma_e = E_e/B (shares()), u_s = sigma_e - sigma_o;
-the formulas read them in the alpha, omega slots (N = sigma_o/sigma_e, psi = 2 sigma_e, 4 sigma_e sigma_o = 1 - u_s^2).
+name only the first (the owner's rule, 15 Dec, CRY-NEW-433): its ticks (E, Q), alpha = E/(E+Q) the empty ticks,
+omega = Q/(E+Q) the ticks with a bit (alpha(), omega(), tick_shares(); E + Q = DAY on a root), alpha omega the
+observer's angle per tick. Its sides (E_e, E_o), B = E_e + E_o, have the side shares sigma_e = E_e/B,
+sigma_o = E_o/B (sigma_e(), sigma_o(), side_shares(); side_shares_from_u() the way down), u_s = sigma_e - sigma_o;
+the formulas read them in the alpha, omega slots as (sigma_o, sigma_e) (N = sigma_o/sigma_e, psi = 2 sigma_e,
+4 sigma_e sigma_o = 1 - u_s^2).
 
 The full turn (15 Dec, run 2596): the 2 pi is one shared object, the full turn, together with i, e and 1:
 
@@ -206,11 +209,41 @@ def turn_atoms() -> frozenset:
     return frozenset(turn_exact().atoms(sp.NumberSymbol))
 
 
-def shares(E_e: int, E_o: int) -> tuple[Fraction, Fraction]:
-    """(sigma_o, sigma_e), the side shares of a chronon with sides E_e, E_o: sigma_o = E_o/B, sigma_e = E_e/B,
-    B = E_e + E_o, in the order the shares' formulas take (alpha, omega); not the tick shares alpha, omega."""
-    B = E_e + E_o
-    return Fraction(E_o, B), Fraction(E_e, B)
+def alpha(E: int, Q: int) -> Fraction:
+    """alpha = E/(E+Q): the share of empty ticks, of E empty ticks and Q ticks with a bit (E + Q = DAY on a root)."""
+    return Fraction(E, E + Q)
+
+
+def omega(E: int, Q: int) -> Fraction:
+    """omega = Q/(E+Q): the share of ticks that carry a bit."""
+    return Fraction(Q, E + Q)
+
+
+def tick_shares(E: int, Q: int) -> tuple[Fraction, Fraction]:
+    """(alpha, omega) = (E, Q)/(E+Q): the tick shares, the only alpha, omega; alpha omega the angle per tick."""
+    return alpha(E, Q), omega(E, Q)
+
+
+def sigma_e(E_e: int, E_o: int) -> Fraction:
+    """sigma_e = E_e/B, B = E_e + E_o: the side share of the squared bits on even ticks."""
+    return Fraction(E_e, E_e + E_o)
+
+
+def sigma_o(E_e: int, E_o: int) -> Fraction:
+    """sigma_o = E_o/B, B = E_e + E_o: the side share of the squared bits on odd ticks."""
+    return Fraction(E_o, E_e + E_o)
+
+
+def side_shares(E_e: int, E_o: int) -> tuple[Fraction, Fraction]:
+    """(sigma_e, sigma_o) = (E_e, E_o)/B: the side shares (as modem.two_pairs.side_shares), not the tick shares; the
+    shares' formulas read them in the alpha, omega slots as (sigma_o, sigma_e), so u_s = sigma_e - sigma_o."""
+    return sigma_e(E_e, E_o), sigma_o(E_e, E_o)
+
+
+def side_shares_from_u(u_s: Fraction) -> tuple[Fraction, Fraction]:
+    """Down on the sides: (sigma_e, sigma_o) = ((1 + u_s)/2, (1 - u_s)/2), u_s = sigma_e - sigma_o."""
+    so, se = alpha_omega_from_u(u_s)
+    return se, so
 
 
 def u_from_shares(alpha: Fraction, omega: Fraction) -> Fraction:

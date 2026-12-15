@@ -7,10 +7,11 @@ from __future__ import annotations
 
 import math
 from fractions import Fraction
+from functools import lru_cache
 from typing import Callable, Sequence, TypeVar
 
 from physics import config, e8, labels, particles
-from physics.alphabet import ALEPH, BETH, DALETH, GIMEL, clock, interval, psi, ruler, shares
+from physics.alphabet import ALEPH, BETH, DALETH, GIMEL, clock, interval, psi, ruler, side_shares
 from physics.e8 import Root, series as S
 from physics.machine import reflect, tick
 from physics.modem import lens, modulation, tick_laws
@@ -46,14 +47,16 @@ def _day_bit_counts(r: Root) -> tuple[int, int]:
     return DALETH - q, q
 
 
+@lru_cache(maxsize=1)
 def storey_shares_born() -> dict[str, dict[int, set]]:
     """Values of the chronon's sides, shares, and derived quantities born at each storey n = 1..8."""
     def sides(r: Root) -> tuple[int, int]:
         return reflect.sides(r)
 
     def sh(r: Root) -> tuple[Fraction, Fraction]:
-        ev, od = sides(r)
-        return shares(ev, od)
+        """(sigma_o, sigma_e): the side shares in the shares' formulas' slots (not the tick shares alpha, omega)"""
+        se, so = side_shares(*sides(r))
+        return so, se
 
     return {
         "sides": born_on_storeys(sides),
@@ -70,6 +73,37 @@ def storey_shares_born() -> dict[str, dict[int, set]]:
         "Q_day": born_on_storeys(lambda r: _day_bit_counts(r)[1]),
         "ways": born_on_storeys(lambda r: math.comb(DALETH, _day_bit_counts(r)[1])),
     }
+
+
+def born(quantity: str, n: int) -> list:
+    """the values of a quantity of storey_shares_born() first built at E_n, in order (the sheets point here)"""
+    return sorted(storey_shares_born()[quantity][n])
+
+
+def holon(quantity: str) -> list:
+    """the values of a quantity of storey_shares_born() over all of E8's roots, in order; alpha_omega is a quarter of
+    four_alpha_omega (the side shares' product)"""
+    if quantity == "alpha_omega":
+        return sorted(x / 4 for x in holon("four_alpha_omega"))
+    return sorted(set().union(*storey_shares_born()[quantity].values()))
+
+
+_SIDE_READ: dict[str, Callable[[int, int], object]] = {
+    "B": lambda e, o: e + o, "p": lambda e, o: e - o, "m2": lambda e, o: 4 * e * o,
+    "abs_u": lambda e, o: abs(Fraction(e - o, e + o)),
+}
+
+
+def holon_counts(quantity: str) -> list[int]:
+    """how many of E8's roots hold each value of holon(quantity), in the same order (quantity: B, p, m2, abs_u)"""
+    read = _SIDE_READ[quantity]
+    values = [read(*reflect.sides(r)) for r in e8.storey_roots(RANK)]
+    return [values.count(v) for v in holon(quantity)]
+
+
+def holon_count(quantity: str, value: object) -> int:
+    """how many of E8's roots hold the value"""
+    return holon_counts(quantity)[holon(quantity).index(value)]
 
 
 def storey_alphabet_born() -> dict[str, dict[int, object]]:
@@ -102,6 +136,7 @@ def _sm_families() -> list[set[tuple[int, ...]]]:
     return out
 
 
+@lru_cache(maxsize=1)
 def storey_couplings_summary() -> dict[int, dict[str, object]]:
     """Weak mixing trace Tr(T3^2)/Tr(Q^2), complete SM families, and born gauge/gravity couplings on E1..E8."""
     fams = _sm_families()
@@ -142,6 +177,12 @@ def storey_couplings_summary() -> dict[int, dict[str, object]]:
     return out
 
 
+def coupling(key: str, n: int) -> list:
+    """a coupling of storey_couplings_summary() at E_n as a list in order: a set's values, one value, or none"""
+    v = storey_couplings_summary()[n][key]
+    return sorted(v) if isinstance(v, set) else [] if v is None else [v]   # type: ignore[arg-type]
+
+
 def e1_to_e7_cannot_be_checks() -> dict[int, dict[str, object]]:
     """Exact invariants proving why light, gravity, area, and c cannot exist on E1..E7."""
     out: dict[int, dict[str, object]] = {}
@@ -167,7 +208,7 @@ def pair_mediant_shares(a: Root, b: Root) -> dict[str, object]:
     ea, oa = reflect.sides(a)
     eb, ob = reflect.sides(b)
     ee, eo = ea + eb, oa + ob
-    so, se = shares(ee, eo)
+    se, so = side_shares(ee, eo)
     u = se - so
     return {
         "E_e": ee,
@@ -177,7 +218,7 @@ def pair_mediant_shares(a: Root, b: Root) -> dict[str, object]:
         "sigma_e": se,
         "u": u,
         "N": clock(u),
-        "four_alpha_omega": interval(u),
+        "four_sigma_e_sigma_o": interval(u),
         "psi": psi(u),
         "ruler": ruler(u),
     }
@@ -212,13 +253,15 @@ def wave_shares(r: Root) -> dict[str, Fraction]:
         "sigma_o": so,
         "sigma_e": se,
         "N": clock(u),
-        "four_alpha_omega": interval(u),
+        "four_sigma_e_sigma_o": interval(u),
         "psi": psi(u),
     }
 
 
 def screen_shares(r: Root, order: str = "t mod 4", ticks: int = BETH) -> dict[str, object]:
-    """Shares read off the four-link screen sums c_0+c_2 and c_1+c_3 after `ticks` steps under `order`."""
+    """Side shares read off the four-link screen sums c_0+c_2 and c_1+c_3 after `ticks` steps under `order`: the odd
+    sum stands for E_e, the even for E_o (c_0+c_2 = 2 E_o, c_1+c_3 = 2 E_e under 't mod 4' over two days), so
+    sigma_e, sigma_o, u = sigma_e - sigma_o (the side shares, not the tick shares alpha, omega)."""
     m = Places()
     m.links = order
     m.add([r])
@@ -227,17 +270,17 @@ def screen_shares(r: Root, order: str = "t mod 4", ticks: int = BETH) -> dict[st
     c_even = c[0] + c[2]
     c_odd = c[1] + c[3]
     tot = c_even + c_odd
-    al, om = shares(c_odd, c_even)
-    u = om - al
+    se, so = side_shares(c_odd, c_even)
+    u = se - so
     return {
         "c": tuple(c),
         "c_even_sum": c_even,
         "c_odd_sum": c_odd,
-        "alpha": al,
-        "omega": om,
+        "sigma_o": so,
+        "sigma_e": se,
         "u": u,
         "N": clock(u),
-        "four_alpha_omega": interval(u),
+        "four_sigma_e_sigma_o": interval(u),
         "psi": psi(u),
         "inv_T": math.log(float(c_even / c_odd)),
     }

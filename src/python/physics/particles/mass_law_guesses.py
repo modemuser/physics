@@ -165,7 +165,7 @@ def vocabulary() -> dict[str, Fraction]:
     and its shares (alpha, omega at u = 1/4), the couplings alpha_W, alpha_s, alpha_em at the hinge"""
     out = {f"sigma_e sigma_o({u})": QA.side_product(u) for u in QA.holon_u_values()}
     hinge_u = HINGE_U
-    a, o = HP.shares(hinge_u)
+    a, o = projection.alpha_omega_from_u(abs(hinge_u))      # the hinge's typed u, read at |u| = 1/4
     out.update({"sin2 theta_W hinge": unification.hinge_weak_angle(), "alpha at the hinge": a,
                 "omega at the hinge": o, "alpha_W": projection.weak_coupling(),
                 "alpha_s": projection.strong_coupling(), "alpha_em": projection.fine_structure(hinge_u)})

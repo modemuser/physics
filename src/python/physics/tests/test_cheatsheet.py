@@ -3,6 +3,7 @@ the sheet itself holds no physics."""
 from __future__ import annotations
 
 import importlib
+from fractions import Fraction
 import pathlib
 import re
 import sys
@@ -102,7 +103,7 @@ def test_the_big_sheet_is_minimal() -> None:
     assert len(C.ALPHABET) == 4                                                          # aleph, gimel, daleth, beth
     rows = [r for _, rs in C.BIG_GROUPS for r in rs]
     shown = {(k, p) for r in rows for k, n, _ in C.BIG_COLUMNS for c in [C.big_cell(r, k, n)] if c for p in c[1].split(", ")}
-    assert C.POP <= shown, C.POP - shown                                                 # every bold constant is on the sheet
+    assert C.pops() <= shown, C.pops() - shown                                           # every bold constant is on the sheet
     assert r"\boldmath" in tex
     assert C.split_cell(r"clocks $5$, $\phi=2\cos\frac\pi5$; $|W|=120$") == ("", r"$5$, $\phi=2\cos\frac\pi5$, $|W|=120$")
 
@@ -205,16 +206,16 @@ def _all_cells():
         for row, cells in tab.items():
             for col, x in cells.items():
                 if col != "ties" and x is not None and x[0] != C.NA:
-                    yield (name, row, col), x[0], x[1]
+                    yield (name, row, col), C.fill(x[0]), x[1]
     for (row, col), x in C.EXTRA.items():
         if x[0] != C.NA:
-            yield ("delivered", row, col), x[0], x[1]
+            yield ("delivered", row, col), C.fill(x[0]), x[1]
     for corner, laws in C.CUBE.items():
         for name, x in laws.items():
             if x is not None:
-                yield ("cube", corner, name), x[0], x[1]
+                yield ("cube", corner, name), C.fill(x[0]), x[1]
     for label, (_, _, _, x) in C.CUBE_DIAGONALS.items():
-        yield ("diagonal", label, ""), x[0], x[1]
+        yield ("diagonal", label, ""), C.fill(x[0]), x[1]
 
 
 def _raw(row: str, col: str) -> tuple[str, str] | None:
@@ -229,7 +230,8 @@ def _raw(row: str, col: str) -> tuple[str, str] | None:
         own = C.UNITS[n].get(row) if row in C.UNITS_QUANTITIES else None
     else:
         own = (C.ROWS.get(row) or C.CONSTANTS.get(row) or {}).get(col)
-    return own if own is not None else C.EXTRA.get((row, col))
+    x = own if own is not None else C.EXTRA.get((row, col))
+    return (C.fill(x[0]), x[1]) if x is not None else None             # as drawn: the pointers filled
 
 
 _LEPTONS = r"$m_\mu/m_e$, $m_\tau/m_\mu$"
@@ -246,7 +248,7 @@ AUDIT_DISAGREE: dict[tuple[str, str], tuple[str, tuple[str, ...], tuple[str, ...
     (_LEPTONS, "statistical"): (_VB_ + "test_mass_ratio_in_statistical_is_the_squared_ratio_of_thermal_wavelengths",
                                 (r"m_\mu/m_e=(\lambda_e/\lambda_\mu)^2", r"m_\tau/m_\mu=(\lambda_\mu/\lambda_\tau)^2"), ()),
     (r"$\sin^2\theta_W$", "E5"): ("test_storeys_below.py::test_e1_to_e7_tick_laws_and_couplings",
-                                  (r"\mathrm{Tr}\,T_3^2", r"\frac9{40}"), (r"\frac29",)),
+                                  (r"\mathrm{Tr}\,T_3^2", r"\frac{9}{40}"), (r"\frac29",)),
     (r"mass $4\alpha\omega$", "E5"): ("test_storeys_below.py::test_e1_to_e7_shares_born_and_empty_storeys",
                                       (r"4\alpha\omega", r"\frac89"), ()),
     ("temperature", "waves"): ("thermo/test_temperature.py::test_CRY_NEW_260_temperature_in_the_holon_and_waves",
@@ -302,7 +304,7 @@ def test_audit_wrong_storey_a_law_stands_where_it_is_built_and_is_not_repeated()
                      (r"$G$", "holon"), (r"$G$", "holons")):
         cell = _raw(row, col)
         assert cell is None or ("127" not in cell[0] and "CODATA" not in cell[0]), (row, col, cell)
-    assert r"\frac{2^{-120}}{120}" in _raw(r"gravity $\alpha_G$", "holon")[0]
+    assert C.fill(C.ALPHA_G_REST) in _raw(r"gravity $\alpha_G$", "holon")[0]          # 2^-beth/beth at rest
     assert "CODATA" in _raw(r"$G$", "lens")[0]
     universe = r"universe $N\alpha_G^2$"
     for col in ("waves", "projection", "screen", "einstein"):
@@ -495,7 +497,143 @@ def test_the_condensed_sheets_are_two_a3_pages() -> None:
         assert q in tex
 
 
+# ---- rule 10 on the sheets: no sheet types a number (15 Dec, the sheets' numbers plan, step 1) ----------------------
+# A number on a sheet is the output of a tested law: the cell names the function (\fn{module.name(args):form}) and
+# the renderer calls it when the sheet is built. The census (tools/numwatch.py sheets) renders the sheets and runs the
+# tests they cite (minutes); this guard is its fast static path: every string of the sheet modules (not docstrings)
+# and every LaTeX cell of sheets/cells/*.tsv, with the pointers taken out, is cut into numbers by the census's own
+# tokenizer; a number that stands as a value (not inside a formula) beyond test_numbers' allow-list is typed. Numbers
+# typed as code (int and float literals) are test_numbers' ratchet. The count per source may only fall.
+
+ROOT = HERE.resolve().parents[3]
+SHEET_MODULES = ("cheatsheet.py", "machine_sheet.py", "views_sheet.py", "rotation_sheet.py")
+SHEET_BASELINE = HERE / "sheet_numbers_baseline.json"
+_NUMWATCH: list = []
+
+
+def _numwatch():
+    """tools/numwatch.py, loaded once: its tokenizer and allow-list are the census's"""
+    if not _NUMWATCH:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("numwatch", str(ROOT / "tools" / "numwatch.py"))
+        assert spec is not None and spec.loader is not None
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        _NUMWATCH.append(mod)
+    return _NUMWATCH[0]
+
+
+def typed_in(tex: str) -> list[str]:
+    """the numbers a piece of sheet LaTeX types: values beyond the allow-list, with the pointers taken out"""
+    nw = _numwatch()
+    bare = C.FN_POINTER.sub(" ", tex)
+    return [t["text"] for t in nw.tokens(bare) if t["role"] == "value" and not nw.allowed(t["value"])]
+
+
+def typed_on_sheets() -> dict[str, list[tuple[int, str, str]]]:
+    """source -> [(line, number, row)]: every number typed in a sheet module's strings or a delivered cell"""
+    import ast
+    out: dict[str, list[tuple[int, str, str]]] = {}
+    for name in SHEET_MODULES:
+        tree = ast.parse((HERE.parent / name).read_text(encoding="utf-8"))
+        docs = {id(b[0].value) for n in ast.walk(tree) for b in [getattr(n, "body", None)]
+                if isinstance(b, list) and b and isinstance(b[0], ast.Expr) and isinstance(b[0].value, ast.Constant)}
+        hits: list[tuple[int, str, str]] = []
+
+        def visit(node: ast.AST, row: str) -> None:
+            if isinstance(node, ast.Dict):
+                for k, v in zip(node.keys, node.values):
+                    if k is not None:
+                        visit(k, row)
+                    visit(v, k.value if isinstance(k, ast.Constant) and isinstance(k.value, str) else row)
+                return
+            if isinstance(node, ast.Constant) and isinstance(node.value, str) and id(node) not in docs:
+                hits.extend((node.lineno, t, row) for t in typed_in(node.value))
+            for child in ast.iter_child_nodes(node):
+                visit(child, row)
+
+        visit(tree, "")
+        out[name] = hits
+    for f in sorted((ROOT / "sheets" / "cells").glob("*.tsv")):
+        hits = []
+        for k, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+            parts = line.split("\t")
+            if len(parts) >= 4 and not line.startswith(("#", "row\t")):
+                hits.extend((k, t, f"{parts[0]} @ {parts[1]}") for t in typed_in(parts[2]))
+        out[f"cells/{f.name}"] = hits
+    return out
+
+
+def _sheet_baseline() -> dict[str, int]:
+    import json
+    return json.loads(SHEET_BASELINE.read_text(encoding="utf-8"))["sources"] if SHEET_BASELINE.exists() else {}
+
+
+def lower_sheet_baseline() -> int:
+    """Write the lower counts; refuse to raise any. With no baseline yet, write the first one."""
+    import json
+    now = {k: len(v) for k, v in typed_on_sheets().items()}
+    base = _sheet_baseline()
+    grew = sorted(k for k, n in now.items() if n > base.get(k, 0))
+    if base and grew:
+        print("refused: the baseline only falls; these grew:", ", ".join(grew))
+        return 1
+    body = {"rule": "firm rule 10 on the sheets: numbers typed in a sheet's strings or cells, per source; may only fall "
+                    "(tests/test_cheatsheet.py::test_no_sheet_types_a_number)",
+            "total": sum(now.values()), "sources": dict(sorted(now.items()))}
+    SHEET_BASELINE.write_text(json.dumps(body, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"sheet numbers baseline: {sum(base.values()) if base else '-'} -> {sum(now.values())}")
+    return 0
+
+
+def test_a_pointer_in_a_cell_is_filled_from_its_function() -> None:
+    """A cell's pointer \\fn{module.name(args):form} is the package's output, written when the sheet is built: a whole
+    number in braces, a fraction as \\frac (or \\tfrac), a float by its format, a list joined by commas; a constant of
+    the package (no call) the same. Every pointer of every cell resolves, and no rendered sheet keeps one."""
+    from physics import counts
+    from physics.e8 import series as S
+    assert C.fill(r"$|W|=\fn{e8.series.group_order(4)}$") == rf"$|W|={{{S.group_order(4)}}}$"
+    assert C.fill(r"$\beth=\fn{counts.YEAR}$") == rf"$\beth={{{counts.YEAR}}}$"
+    assert C.fill(r"$\lambda=\fn{e8.series.stretch_exact(16):.5f}$") == rf"$\lambda={{{S.stretch_exact(16):.5f}}}$"
+    assert C.number_tex(Fraction(-1, 4)) == r"-\frac{1}{4}" and C.number_tex(Fraction(1, 4), "tfrac") == r"\tfrac{1}{4}"
+    assert C.number_tex([Fraction(1, 5), 1]) == r"\frac{1}{5},{1}"
+    assert "no pointer here" == C.fill("no pointer here")
+    # an argument may name a constant of the package; the forms inv (1/v), pow2 (2^-k), sqrt (k sqrt r of an integer
+    # square), math (each value in its own formula, joined by commas, for a pointer that stands in text)
+    from physics.modem import tick_laws
+    from physics.thermo.modem_information import HINGE_U
+    a = tick_laws.fine_structure(HINGE_U)
+    assert C.fill(r"$1/\alpha=\fn{modem.tick_laws.fine_structure(thermo.modem_information.HINGE_U):inv}$") == \
+        rf"$1/\alpha={{{1 / a}}}$"
+    assert C.number_tex(Fraction(1, 2 ** 127), "pow2") == "2^{-127}" and C.number_tex(200, "sqrt") == r"{10}\sqrt{2}"
+    assert C.number_tex(36, "sqrt") == "{6}" and C.number_tex([2, 3], "math") == "${2}$, ${3}$"
+    for _, tex, _ in _all_cells():
+        assert r"\fn{" not in C.fill(tex), tex
+    for render in (C.render, C.render_big, C.render_condensed):
+        assert r"\fn{" not in render()
+
+
+def test_no_sheet_types_a_number() -> None:
+    """Rule 10 on the sheets (the ratchet): no source of a sheet gains a typed number, a new source has none, and a
+    fall is written into the baseline (python -m physics.tests.test_cheatsheet --lower). The pointer form is read as
+    a pointer, not a number: '$|W|=120$' types 120, '$|W|=\\fn{e8.series.group_order(4)}$' types nothing, and a number
+    inside a formula ('$15b_2$') is the formula's."""
+    assert typed_in(r"$|W|=120$") == ["120"] and typed_in(r"$|W|=\fn{e8.series.group_order(4)}$") == []
+    assert typed_in(r"$E=b_1+15b_2$") == [] and typed_in(r"$\frac{19}{30}$") == [r"\frac{19}{30}"]
+    now = typed_on_sheets()
+    base = _sheet_baseline()
+    grew = {k: v for k, v in now.items() if len(v) > base.get(k, 0)}
+    assert not grew, "numbers typed on a sheet (make each the output of its function, \\fn{...}):\n" + "\n".join(
+        f"  {k}: {len(v)} > {base.get(k, 0)}: " + "; ".join(f"{ln} [{row[:40]}] {t}" for ln, t, row in v)
+        for k, v in grew.items())
+    fell = {k: (n, len(now.get(k, ()))) for k, n in base.items() if len(now.get(k, ())) < n}
+    assert not fell, f"fewer typed numbers than the baseline (good): lower it with " \
+                     f"'python -m physics.tests.test_cheatsheet --lower': {fell}"
+
+
 def main() -> int:
+    if "--lower" in sys.argv[1:]:
+        return lower_sheet_baseline()
     for k, t in list(globals().items()):
         if k.startswith("test_"):
             t()

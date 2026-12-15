@@ -1,0 +1,16 @@
+{
+ "rule": "firm rule 10 on the sheets: numbers typed in a sheet's strings or cells, per source; may only fall (tests/test_cheatsheet.py::test_no_sheet_types_a_number)",
+ "total": 66,
+ "sources": {
+  "cells/run2533-action.tsv": 3,
+  "cells/run2534-area-information.tsv": 10,
+  "cells/run2535-views.tsv": 0,
+  "cells/run2536-coulomb.tsv": 0,
+  "cells/run2540-storeys.tsv": 14,
+  "cells/run2700-surface-bits.tsv": 0,
+  "cheatsheet.py": 39,
+  "machine_sheet.py": 0,
+  "rotation_sheet.py": 0,
+  "views_sheet.py": 0
+ }
+}

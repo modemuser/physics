@@ -29,6 +29,7 @@ from math import gcd
 import sympy as sp
 
 from physics import alphabet
+from physics.cheatsheet import fill
 from physics.e8 import first_numbers as F
 from physics.e8 import series as S
 
@@ -128,7 +129,7 @@ def entries() -> tuple[tuple[int, str, str, tuple[str, ...]], ...]:
     out: list[tuple[int, str, str, tuple[str, ...]]] = []
 
     def e(n: int, concept: str, tex: str, *src: str) -> None:
-        out.append((n, concept, tex, src))
+        out.append((n, concept, fill(tex), src))                 # a pointer \fn{...} written from the package
 
     # the one
     e(0, "the one", rf"no root: $\det=|W|=\aleph={V('1')}$, the tick; every quantity starts as one", ONE, ALPHA)
@@ -154,7 +155,7 @@ def entries() -> tuple[tuple[int, str, str, tuple[str, ...]], ...]:
     # the roots and their form
     e(1, "the roots and the form", rf"$A_1$: $(a,a)=\det={V('2')}$", FORM, WEYL)
     e(3, "the roots and the form", r"$\det=9-n$ from here: the diagram a T", DET9)
-    e(8, "the roots and the form", rf"$|\Phi|={V('240')}$, one orbit: every root a turned $\chi$; $\det=1$, even",
+    e(8, "the roots and the form", rf"$|\Phi|={V(r'\fn{counts.ROOT_COUNT}')}$, one orbit: every root a turned $\chi$; $\det=1$, even",
       WEYL, FORM)
     e(9, "the roots and the form", r"$\det=0$: the null root $\delta=\theta+a_9$, $\delta^2=0$", FORM, ROOTS)
     e(10, "the roots and the form", rf"$\det=-1$; $(2\delta+a_{{10}})^2={V('-2')}$", FORM, ROOTS)
@@ -179,12 +180,12 @@ def entries() -> tuple[tuple[int, str, str, tuple[str, ...]], ...]:
     e(5, PHI_ROW, rf"clock eight: $\zeta_8^2={V('i')}$, $2\cos\frac\pi4={V(r'\sqrt2')}$", SQRT, CLOCKS)
     e(7, PHI_ROW, rf"clock eighteen: $[\mathbb{{Q}}(2\cos\frac\pi9):\mathbb{{Q}}]={V('3')}$, the first cubic", CLOCKS)
     # the hour and the year, the day
-    e(4, "the hour and the year", rf"$\gimel=|\Phi^+(A_4)|={V('10')}$, $\beth=|W(A_4)|=5!={V('120')}$", ALPHA, BORN)
+    e(4, "the hour and the year", rf"$\gimel=|\Phi^+(A_4)|={V('10')}$, $\beth=|W(A_4)|=5!={V(r'\fn{e8.series.group_order(4)}')}$", ALPHA, BORN)
     e(8, "the hour and the year", r"$\beth=|\Phi^+(E_8)|=4\daleth$, $\gimel=\daleth/3$", ALPHA)
     e(9, "the hour and the year", r"the null root: $\sum\delta_i=\daleth$, $\sum\delta_i^2=\beth$, a frame of four days",
       ALPHA, FRAME)
-    e(8, "the day", rf"$\daleth=h(E_8)=2\cdot3\cdot5={V('30')}$, one clock $\Phi_\daleth$; the tick $W^\daleth=1$ in "
-                    r"all $2^8$ orders", ALPHA, BORN, TICK)
+    e(8, "the day", rf"$\daleth=h(E_8)=2\cdot3\cdot5={V(r'\fn{counts.DAY}')}$, one clock $\Phi_\daleth$; the tick $W^\daleth=1$ in "
+                    r"all $2^{\fn{counts.RANK}}$ orders", ALPHA, BORN, TICK)
     e(9, "the day", r"a window of $k$ ticks reads $E_k=m\daleth/k$: $E_\gimel=3E_\daleth$", LAWS)
     e(12, "the day", rf"the walk's scale $\kappa=m/\daleth$, its unit $\sqrt{{3\daleth/2}}/m={V(r'3\sqrt5')}/m$", LAWS)
     # what the holon counts with the day
@@ -192,9 +193,9 @@ def entries() -> tuple[tuple[int, str, str, tuple[str, ...]], ...]:
       BITS, DICTIONARY)
     e(9, "the bits", r"a horizon holds $S=A/4$: $\rho\to M^2/4\rho$ meets itself at $R=2M$", HORIZON)
     e(8, "charge", rf"a family: anomalies cancel, $\mathrm{{Tr}}\,T_3^2/\mathrm{{Tr}}\,Q^2={V(r'\frac38')}$", FAMILY)
-    e(9, "charge", rf"the weak angle $\sin^2\theta_W=\alpha\omega={V(r'\frac{15}{64}')}$ at the hinge", FINE)
+    e(9, "charge", rf"the weak angle $\sin^2\theta_W=\alpha\omega={V(r'\fn{modem.projection.weak_mixing(thermo.modem_information.HINGE_U)}')}$ at the hinge", FINE)
     e(8, "couplings", r"$\alpha_{em}=1/\beth$ at rest, $\alpha_W=1/\daleth$, $\alpha_s=1/\gimel$", LAWS)
-    e(9, "couplings", rf"$\alpha_{{em}}=(1-u^2)/\beth={V(r'\frac1{128}')}$ at the hinge $u=-{V(r'\frac14')}$; "
+    e(9, "couplings", rf"$\alpha_{{em}}=(1-u^2)/\beth={V(r'\fn{modem.tick_laws.fine_structure(thermo.modem_information.HINGE_U)}')}$ at the hinge $u=-{V(r'\frac14')}$; "
                       r"$\alpha_G=\alpha_{em}2^{-\beth}$, put in$^\dagger$", LAWS, FINE, HALVED)
     e(8, "two holons", r"one clock again after $\mathrm{lcm}(n_a,n_b)\mid\daleth$ ticks; a push "
                        r"$E_a\Delta u_a=-E_b\Delta u_b$; a pair $m^2=m_a^2+m_b^2+4(E_e^aE_o^b+E_o^aE_e^b)$",

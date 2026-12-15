@@ -167,6 +167,22 @@ def test_hawking_luminosity() -> None:
         assert abs(ev.luminosity(M) / P - 1) < 1e-12
 
 
+def test_the_textbooks_coefficients_of_pi_are_the_packages() -> None:
+    """Target: the textbook forms with pi written out, P = hbar c^6/(15360 pi G^2 M^2) and t = 5120 pi G^2 M^3/(hbar c^4)
+    (cube.LAWS, borrowed; photons only, geometric optics): the whole numbers beside pi are the package's, 1/(P pi M^2)
+    and t/(pi M^3), and Stefan-Boltzmann's sigma = pi^2/(60) in G = hbar = c = k_B = 1, so the views sheet writes them
+    from here."""
+    lum, _ = cube.LAWS["Hawking luminosity"][0][1]
+    life, _ = cube.LAWS["Hawking lifetime"][0][1]
+    assert Fraction(1, ev.luminosity_pi_denominator()) == lum
+    assert ev.lifetime_pi_coefficient() == life
+    sigma, power = cube.LAWS["Stefan-Boltzmann"][0][1]                   # sigma = pi^2 k_B^4/(60 hbar^3 c^2)
+    assert power == 2 and Fraction(1, ev.stefan_boltzmann_pi_squared_denominator()) == sigma
+    for M in MASSES:
+        assert ev.luminosity_times_turn(M) / 2 * M * M == Fraction(1, ev.luminosity_pi_denominator())   # pi = TURN/2
+        assert ev.lifetime_over_turn(M) * 2 == ev.lifetime_pi_coefficient() * M ** 3
+
+
 def test_hawking_lifetime_is_the_cube_of_the_mass() -> None:
     """Target: t = 5120 pi G^2 M0^3/(hbar c^4) (photons only, geometric optics; Page 1976 for the rates). Exactly:
     t/TURN = 2560 M0^3; doubling M0 multiplies t by eight; M(t)^3 = M0^3 - 3 C t with C = P M^2; RK4 of dM/dt = -P(M)

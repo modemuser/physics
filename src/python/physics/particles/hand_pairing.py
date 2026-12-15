@@ -110,7 +110,7 @@ def rule_delta(sector: str) -> frozenset:
     return frozenset(QA.side_product(u) for u in rule_u(sector))
 
 
-def shares(u: Fraction) -> tuple[Fraction, Fraction]:
+def side_shares(u: Fraction) -> tuple[Fraction, Fraction]:
     """(sigma_-, sigma_+) = ((1 - |u|)/2, (1 + |u|)/2): the projection's two shares at |u|, the smaller first. At a
     fused pair's side u (rule_u) they are the side shares sigma_e, sigma_o, not the tick shares alpha, omega."""
     return (1 - abs(u)) / 2, (1 + abs(u)) / 2
@@ -120,7 +120,7 @@ def r_squared(u: Fraction, law: str) -> Fraction:
     if law == "triangle":
         return Fraction(1)
     if law == "shares":
-        lo, hi = shares(u)
+        lo, hi = side_shares(u)
         return hi / (2 * lo)
     raise ValueError(law)
 

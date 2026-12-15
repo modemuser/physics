@@ -112,7 +112,7 @@ def test_out_of_order_numbers() -> None:
     ooo = {(o.row, o.column, o.text) for o in a.out_of_order}
     assert (r"speed $u$", "E2", r"-\frac15") in ooo
     assert ("temperature", "holon", r"\ln\frac{10}9") in ooo
-    assert ("mass", "E2", r"6\sqrt6") in ooo
+    assert ("mass", "E2", r"6\sqrt{6}") in ooo                         # storeys.born writes the root with braces
     assert ("area", "holons", r"2^{63.5}/\sqrt{4\pi}") in ooo
     assert not any(o.column in ("einstein", "newton", "quantum", "statistical") for o in a.out_of_order)
 

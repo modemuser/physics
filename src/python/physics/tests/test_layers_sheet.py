@@ -8,7 +8,7 @@ from fractions import Fraction
 import numpy as np
 
 from physics import alphabet, codata, config, e8, labels, observer, particles, storeys
-from physics.alphabet import ALEPH, BETH, DALETH, GIMEL, shares
+from physics.alphabet import ALEPH, BETH, DALETH, GIMEL, side_shares
 from physics.e8 import Root
 from physics.machine import reflect, tick
 from physics.modem import durations, lens, modulation, projection, screening, tick_laws
@@ -23,7 +23,7 @@ ROOTS = [Root(r) for r in e8.ROOTS]
 
 def test_alphabet_through_the_six_layers() -> None:
     """The four durations (aleph, gimel, daleth, beth) across the six layers:
-    - aleph (alpha, omega, chi): holon sides E_o/B, E_e/B; holons mediant kept by recoil; waves (1 +- fs_2/(15E))/2;
+    - aleph (alpha, omega, chi): holon side shares sigma_o = E_o/B, sigma_e = E_e/B (not the tick shares); holons mediant kept by recoil; waves (1 +- fs_2/(15E))/2;
       projection (1 +- tanh phi)/2; screen 't mod 4' vs default year 1/2; lens 1/(1 + e^{+-2y}).
     - gimel (mu, xi colour): holons sum (mu, xi) -> (0, 0) for colourless nucleon; waves b_3 = 2(mu^2 - mu*xi + xi^2);
       projection orthogonal to b, u_2 (independent of u); screen clock 3 cancels over beth; lens w_3 = sech^6 y.
@@ -35,14 +35,14 @@ def test_alphabet_through_the_six_layers() -> None:
     for a in ROOTS[::12]:
         ev, od = reflect.sides(a)
         B = ev + od
-        al, om = shares(ev, od)
+        se, so = side_shares(ev, od)
         f, s2 = tick.day_sum(a), tick.alternating_sum(a)
-        assert al == Fraction(15 * B - f * s2, 30 * B)
-        assert om == Fraction(15 * B + f * s2, 30 * B)
-        assert al + om == 1
-        phi = projection.phi_of_u(float(om - al))
-        obs = observer.Observer(phi)
-        assert abs(obs.alpha - float(al)) < 1e-13 and abs(obs.omega - float(om)) < 1e-13
+        assert so == Fraction(15 * B - f * s2, 30 * B)
+        assert se == Fraction(15 * B + f * s2, 30 * B)
+        assert so + se == 1
+        phi = projection.phi_of_u(float(se - so))
+        obs = observer.Observer(phi)                     # the observer read on the sides: its slots hold sigma_o, sigma_e
+        assert abs(obs.alpha - float(so)) < 1e-13 and abs(obs.omega - float(se)) < 1e-13
 
         # gimel colour identity: b_3 = 2(mu^2 - mu xi + xi^2) on all 240 roots
         mu, xi = labels.hour_pair(a)
@@ -82,7 +82,7 @@ def test_shares_through_the_six_layers() -> None:
       default order over beth (120 ticks) gives c_j = f, u = 0, N = 1, 4 alpha omega = 1, 1/T = 0, psi = 1.
     - lens: 4 alpha omega = sech^2 y = w_2(y), 1/T = -2y, psi = 1 + tanh y, B' = E' = m cosh(phi + y)."""
     # holon psi values
-    psis = {2 * shares(*reflect.sides(a))[1] for a in ROOTS}
+    psis = {2 * side_shares(*reflect.sides(a))[0] for a in ROOTS}             # psi = 2 sigma_e
     assert psis == {
         Fraction(2, 3), Fraction(4, 5), Fraction(18, 19), Fraction(1),
         Fraction(20, 19), Fraction(6, 5), Fraction(4, 3),
@@ -96,7 +96,7 @@ def test_shares_through_the_six_layers() -> None:
     assert med["B"] == ea + oa + eb + ob
     assert med["u"] == Fraction((ea + eb) - (oa + ob), med["B"])
     assert med["N"] == Fraction(oa + ob, ea + eb)
-    assert med["four_alpha_omega"] == 4 * med["sigma_o"] * med["sigma_e"]
+    assert med["four_sigma_e_sigma_o"] == 4 * med["sigma_o"] * med["sigma_e"]
     assert med["psi"] == 2 * med["sigma_e"]
 
     # waves shares on sample roots
@@ -106,7 +106,7 @@ def test_shares_through_the_six_layers() -> None:
         assert ws["B"] == ev + od
         assert ws["u"] == Fraction(ev - od, ev + od)
         assert ws["N"] == Fraction(od, ev)
-        assert ws["four_alpha_omega"] == 1 - ws["u"] ** 2
+        assert ws["four_sigma_e_sigma_o"] == 1 - ws["u"] ** 2
         assert ws["psi"] == 1 + ws["u"]
 
     # screen shares in 't mod 4' and default year order
@@ -116,12 +116,12 @@ def test_shares_through_the_six_layers() -> None:
         assert scr4["c_even_sum"] == 2 * od and scr4["c_odd_sum"] == 2 * ev
         assert scr4["N"] == Fraction(od, ev)
         assert scr4["u"] == Fraction(ev - od, ev + od)
-        assert scr4["four_alpha_omega"] == 1 - scr4["u"] ** 2
+        assert scr4["four_sigma_e_sigma_o"] == 1 - scr4["u"] ** 2
         assert scr4["psi"] == Fraction(2 * ev, ev + od)
         assert abs(scr4["inv_T"] - math.log(od / ev)) < 1e-13
 
         scr_yr = storeys.screen_shares(a, order="forward then mirror", ticks=BETH)
-        assert scr_yr["u"] == 0 and scr_yr["N"] == 1 and scr_yr["four_alpha_omega"] == 1
+        assert scr_yr["u"] == 0 and scr_yr["N"] == 1 and scr_yr["four_sigma_e_sigma_o"] == 1
         assert scr_yr["psi"] == 1 and scr_yr["inv_T"] == 0.0
 
     # lens shares
@@ -146,6 +146,7 @@ def test_tick_laws_through_the_six_layers() -> None:
         Fraction(1, 5), Fraction(2, 5), Fraction(7, 15), Fraction(1, 2),
         Fraction(19, 30), Fraction(2, 3), Fraction(1),
     }
+    assert tick_laws.holon_scales() == sorted(es_holon)                 # the package's, for the sheets
     assert tick_laws.window_energy(BETH, 1.0) == 0.25
     assert tick_laws.walk_scale(1.0)[0] == 1.0 / DALETH
 
@@ -193,7 +194,7 @@ def test_rates_and_couplings_through_the_six_layers() -> None:
     # Waves formula: sin^2 theta_W = (1 - (f s_2 / (15 E))^2) / 4 = alpha * omega
     for a in ROOTS[::12]:
         ws = storeys.wave_shares(a)
-        assert projection.weak_mixing(ws["u"]) == ws["four_alpha_omega"] / 4
+        assert projection.weak_mixing(ws["u"]) == ws["four_sigma_e_sigma_o"] / 4
 
     # Lens formula: sin^2 theta_W(y) = (1/4) sech^2 y
     yv = math.atanh(0.25)

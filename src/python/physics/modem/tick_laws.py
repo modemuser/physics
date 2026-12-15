@@ -4,6 +4,7 @@ The durations are physics.alphabet's: the tick ℵ = 1, the hour ℷ = 10, the d
 
     window_energy(k, mc^2)      E_k = m c^2 ℸ/k                       a window of k ticks, the day's at the rest energy
     walk_scale(mc^2)            kappa = m c^2/ℸ,  unit sqrt(3ℸ/2) hbar/(mc) = 3 sqrt5 hbar/(mc)
+    holon_scales()              kappa/(m c^2) = E/ℸ over E8's roots
     weak_coupling()             alpha_W = weak_per_day/ℸ = 1/ℸ
     strong_coupling()           alpha_s = strong_per_day/ℸ = 3/ℸ = 1/ℷ
     year()                      ℶ = 4ℸ
@@ -39,6 +40,14 @@ def walk_scale(rest_energy: float, per: int | None = None) -> tuple[float, float
     per: the divisor, ℸ unless given (run 2371 used 24, u = 6 hbar/(m c), as a count match; kept for its test)."""
     d = DALETH if per is None else per
     return rest_energy / d, math.sqrt(1.5 * d)
+
+
+def holon_scales() -> list[Fraction]:
+    """kappa = E/ℸ over E8's roots, E = E_e + E_o the day's two sides: each holon's walk scale in units of its rest
+    energy times c^2 (kappa = m c^2/ℸ at rest), in order."""
+    from physics import e8                                             # read when called: the import stays light
+    from physics.machine import reflect
+    return sorted({Fraction(sum(reflect.sides(e8.Root(r))), DALETH) for r in e8.ROOTS})
 
 
 def weak_coupling(day: int | None = None) -> Fraction:

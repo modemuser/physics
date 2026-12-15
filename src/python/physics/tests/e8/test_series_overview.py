@@ -76,9 +76,11 @@ def test_the_coxeter_element_turns_then_shears_then_stretches() -> None:
     lehmer = x ** 10 + x ** 9 - x ** 7 - x ** 6 - x ** 5 - x ** 4 - x ** 3 + x + 1      # Lehmer, 1933
     assert sp.expand(S.salem_factor(10).as_expr() - lehmer) == 0
     assert [S.salem_factor(n).degree() for n in range(10, 17)] == [10, 10, 10, 8, 10, 12, 16]
+    assert [S.salem_degree(n) for n in range(10, 17)] == [S.salem_factor(n).degree() for n in range(10, 17)]
     assert [round(a, 5) for a in lams] == [1.17628, 1.23039, 1.26123, 1.28064, 1.29349, 1.30227, 1.30841]
     assert all(abs(a - S.spectral(n)[0]) < 1e-9 for a, n in zip(lams, range(10, 17)))   # numpy, the other numbering
     assert round(float(PLASTIC), 5) == 1.32472
+    assert abs(S.stretch_limit() - float(PLASTIC)) < 1e-12 and lams[-1] < S.stretch_limit()  # the package's limit
     assert [S.clocks(n) for n in range(10, 17)] == [{}, {2: 1}, {3: 1}, {2: 1, 8: 1}, {5: 1}, {2: 1, 3: 1}, {}]
 
 
@@ -161,6 +163,8 @@ def test_the_constants_are_born_below_the_holon() -> None:
     assert S.clocks(8) == {30: 1} and lcm(2, 3, 5) == 30
     roots = [S.positive_real_roots(n, 40) for n in range(9)]
     assert roots == [0, 1, 2, 4, 10, 20, 36, 63, 120]
+    assert [S.positive_roots(n) for n in range(9)] == roots and [S.root_count(n) for n in range(9)] == [2 * r for r in roots]
+    assert [S.clock_orders(n) for n in range(1, 8)] == [[2], [2, 2], [2, 3], [5], [2, 8], [3, 12], [2, 18]]
     weyl = [S.group_order(n) for n in range(9)]
     assert weyl[:6] == [1, 2, 4, 12, 120, 1920] and weyl[4] == roots[8]
     from physics import config
@@ -206,10 +210,10 @@ def test_the_shares_build_up_to_the_chronon() -> None:
     for root in ROOTS:
         e, o = F.sides(root)
         B = e + o
-        al, om = Fraction(o, B), Fraction(e, B)
-        assert al + om == 1 and P.u_from_shares(al, om) == Fraction(e - o, e + o)
-        assert 4 * al * om * B * B == 4 * e * o and al / om == Fraction(o, e)
-        products.add(al * om)
+        so, se = Fraction(o, B), Fraction(e, B)             # the side shares sigma_o, sigma_e
+        assert so + se == 1 and P.u_from_shares(so, se) == Fraction(e - o, e + o)
+        assert 4 * so * se * B * B == 4 * e * o and so / se == Fraction(o, e)
+        products.add(so * se)
     assert products == {Fraction(1, 4), Fraction(6, 25), Fraction(90, 361), Fraction(2, 9)}
     assert P.alpha_omega_from_u(Fraction(-1, 3)) == (Fraction(2, 3), Fraction(1, 3))
     e1 = {tuple(F.sides(r)) for r in ROOTS if all(x == 0 for x in tuple(r)[1:])}
@@ -278,6 +282,9 @@ def test_the_sides_are_born_storey_by_storey() -> None:
     t = _born(lambda e, o: Fraction(o, e))                                                          # 1/T = ln(E_o/E_e)
     assert t == {1: {1}, 2: {Fraction(3, 2)}, 3: set(), 4: {Fraction(2, 3), Fraction(9, 10), Fraction(10, 9)},
                  5: {Fraction(2)}, 6: {Fraction(1, 2)}, 7: set(), 8: set()}
+    from physics import storeys                                    # the package gives the same, for the sheets
+    for q, born in (("B", E), ("abs_u", u), ("m2", m2), ("p", p), ("N", t)):
+        assert {n: set(storeys.born(q, n)) for n in range(1, 9)} == born, q
 
 
 def test_the_holon_gives_each_quantity_its_numbers() -> None:
@@ -301,6 +308,13 @@ def test_the_holon_gives_each_quantity_its_numbers() -> None:
     whole = {round(math.sqrt(x)) for x in m2 if math.isqrt(x) ** 2 == x}
     surds = {x for x in m2 if math.isqrt(x) ** 2 != x}
     assert whole == {6, 12, 14, 20, 30} and surds == {200, 216, 360}   # 10 sqrt2, 6 sqrt6, 6 sqrt10
+    from physics import storeys                                    # the package gives the same, for the sheets
+    assert storeys.holon("B") == sorted(E) and storeys.holon("abs_u") == sorted(u) and storeys.holon("m2") == sorted(m2)
+    assert storeys.holon("p") == sorted(p)
+    assert storeys.holon("alpha_omega") == sorted({Fraction(e * o, (e + o) ** 2) for e, o in sides})   # the side shares' product
+    from collections import Counter
+    at = Counter(abs(Fraction(e - o, e + o)) for e, o in (F.sides(a) for a in ROOTS))      # roots at each |u|
+    assert storeys.holon_counts("abs_u") == [at[x] for x in sorted(at)] and storeys.holon_count("abs_u", 0) == at[0]
 
 
 def main() -> int:

@@ -86,10 +86,10 @@ def test_information_of_holons_frame_bits_and_hole_crossing() -> None:
     for a in ROOTS:
         ev, od = F.sides(a)
         B = ev + od
-        w, al = Fraction(ev, B), Fraction(od, B)
-        bits = SB.frame_bits_from_shares(al, w, unit="bit")
-        nats = SB.frame_bits_from_shares(al, w, unit="nat")
-        assert abs(bits - DALETH * information.binary_entropy(float(w), "bit")) < 1e-12
+        se, so = Fraction(ev, B), Fraction(od, B)           # the side shares sigma_e, sigma_o
+        bits = SB.frame_bits_from_shares(so, se, unit="bit")
+        nats = SB.frame_bits_from_shares(so, se, unit="nat")
+        assert abs(bits - DALETH * information.binary_entropy(float(se), "bit")) < 1e-12
         assert abs(nats - math.log(2.0) * bits) < 1e-12
         if ev == od:
             assert abs(bits - DALETH) < 1e-12

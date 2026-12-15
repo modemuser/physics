@@ -48,7 +48,7 @@ from typing import NamedTuple
 
 from physics import alphabet, codata, si
 from physics import units as U
-from physics.counts import RANK
+from physics.counts import RANK, ROOT_COUNT
 
 Vec = tuple  # four Fractions over the axes (T, L, M, Theta)
 TURN = alphabet.turn                                          # the full turn, read at call time: TURN()
@@ -525,10 +525,15 @@ def _hinge_u() -> Fraction:
     return HINGE_U
 
 
+def _corners() -> int:
+    """the tesseract's corners (+-1/2)^4: the even and the odd class of D4's shortest dual vectors"""
+    return sum(len(v) for k, v in U.shortest_classes().items() if "corners" in k)
+
+
 def _rhyme() -> str:
     f = e8_forms()
-    return (r"The 16 corners $(\pm\frac12)^4$ are the vertices of a 4-cube, the tesseract, and $D_4$'s roots are "
-            r"$\pm e_i\pm e_j$. $E_8$'s 240 roots are built the same way one level up: "
+    return (f"The {_corners()} corners " + r"$(\pm\frac12)^4$ are the vertices of a 4-cube, the tesseract, and $D_4$'s "
+            r"roots are $\pm e_i\pm e_j$. $E_8$'s " + f"{ROOT_COUNT} roots are built the same way one level up: "
             rf"{f['whole']} of the form $\pm e_i\pm e_j$ and {f['half']} corners $(\pm\frac12)^8$ of the 8-cube "
             r"with an even number of minus signs, there as long as the roots. That is why the pictures rhyme.")
 
@@ -555,13 +560,13 @@ def render() -> str:
         figure(),
         r"\end{minipage}\hfill",
         r"\begin{minipage}[c]{0.42\textwidth}\small",
-        r"\textcolor{%s}{$\bullet$}~the 24 roots of $D_4$, the vertices of a 24-cell\\" % COLOUR["root"],
+        r"\textcolor{%s}{$\bullet$}~" % COLOUR["root"] + f"the {len(U.lattice_roots())} roots of " + r"$D_4$, the vertices of a 24-cell\\",
         r"\textcolor{%s}{$\bullet$}~the 8 axes $\pm T,\pm L,\pm M,\pm\Theta$\\" % COLOUR["axis"],
         r"\textcolor{%s}{$\bullet$}~8 corners $\frac12(\pm1,\pm1,\pm1,\pm1)$, an even number of minus signs\\"
         % COLOUR["even"],
         r"\textcolor{%s}{$\bullet$}~8 corners, an odd number of minus signs\par\medskip" % COLOUR["odd"],
-        r"The projection is on the Coxeter plane of $F_4$, whose roots are these 48: $D_4$'s roots the long ones, the "
-        r"axes and the tesseract's 16 corners (together the dual 24-cell) the short "
+        r"The projection is on the Coxeter plane of $F_4$, " + f"whose roots are these {len(points())}: " + r"$D_4$'s roots "
+        f"the long ones, the axes and the tesseract's {_corners()} corners " + r"(together the dual 24-cell) the short "
         r"ones. $F_4$'s Coxeter element, of order 12, turns the plane by a twelfth of a full turn and carries the axes "
         r"to the even corners, these to the odd and these back to the axes: on this plane triality is a turn of "
         r"the picture, and the three colours alternate round each ring. $D_4$'s own Coxeter plane would lay the three "

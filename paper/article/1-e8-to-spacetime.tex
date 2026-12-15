@@ -1,0 +1,248 @@
+% The article, section 1: From E8 to spacetime (paper/OUTLINE.md, section 1). Written 15 Dec from the letter's
+% section (paper/letter/1-e8-to-spacetime.tex), the records and the package's tests; it unfolds the letter with the
+% derivations and says nothing the letter contradicts. Every mark is the record's own status.
+% Tests behind the equations: physics.tests.test_paper (det, complement, null links, modem identities, dictionary),
+% physics.tests.e8.test_series_overview (inertia, roots, Coxeter polynomial, clocks), physics.tests.e8.test_first_numbers,
+% physics.tests.test_storeys_below, physics.tests.modem.test_e12_tick, physics.tests.spacetime.test_higher,
+% physics.tests.laws.test_laws (CRY-065, 075, 088, 089, 090, 130, 168).
+\section{From \texorpdfstring{$E_8$}{E8} to spacetime}
+
+\paragraph{The sky.} When we look up at the night sky, from wherever we stand, the largest thing we see is the whole sky, and it is also the oldest: looking out is looking back, and the farthest light in every direction, the microwave background, left earliest~\cite{davis2004,planck2020}. Taken seriously, the Big Bang makes the same thing the smallest. Our lines of sight open out towards the whole sky and close in towards one point, both at once~\cite{davis2004,hogg1999}. Turned over, they become parallel lines running from the beginning to now. That turning over is Mercator's projection~\cite{mercator1569,snyder1987,dlmf2026}: it takes the meridians, which meet at the pole, to parallel lines and puts the pole at infinity,
+\[
+u=\sin\theta=\tanh\eta .
+\]
+This work started from that picture; the projection is the heart of what we call the modem. This section builds the modem, and what stands on either side of it, from one diagram.
+
+\paragraph{One distinction.} We start from one distinction, a tick empty or carrying a bit, $0$ or $1$, and reason upward from it; this is motivation, not proof, and we do not derive the distinction. Below the modem only whole numbers are counted, and the modem turns their ratios into reals. Of $B$ ticks, $E$ are empty and $Q$ carry a bit,
+\[
+E + Q = B \quad\Longrightarrow\quad \alpha + \omega = 1, \qquad \alpha = \frac{E}{B}, \quad \omega = \frac{Q}{B} ,
+\]
+so $\alpha$ is the share of empty ticks and $\omega$ the share of ticks that carry a bit. What takes the counts beyond arrays of numbers is the reflection group of a root system, which brings its mathematics with it; the rest of this section is that mathematics, read in order.
+
+\subsection{One diagram, continued node by node}
+
+\paragraph{The storeys.} Number the nodes of the Dynkin diagram of $E_8$ so that node $4$ is the branch node, node $2$ the arm of one node, nodes $3$ and $1$ the arm of two, and nodes $5$ to $8$ the long arm, and continue the long arm with a chain $8 - 9 - 10 - \cdots$~\cite{kac1990}. The first $n$ nodes give a diagram we call the $n$-th storey, $E_n$: $E_1 = A_1$, $E_2 = A_1\times A_1$, $E_3 = A_2\times A_1$, $E_4 = A_4$, $E_5 = D_5$, then $E_6$, $E_7$ and $E_8$, then affine $E_8 = E_9$ and the Lorentzian $E_{10}, E_{11}, \dots$ Each storey has its Cartan matrix $C_n = C(E_n)$, with $2$ on the diagonal and $-1$ for each edge; the symmetric form $\langle x, y\rangle = x^T C_n\, y$ on vectors written in the simple roots $a_1, \dots, a_n$; a reflection for each node,
+\[
+s_i(x) = x - \langle x, a_i\rangle\, a_i ;
+\]
+and the product of all $n$ reflections, the Coxeter element $c_n = s_1 s_2 \cdots s_n$, with its characteristic polynomial $P_n(x) = \det(x - c_n)$. On a tree every order of the factors gives a conjugate element, so $P_n$ does not depend on the order~\cite{humphreys1990}. $E_0$, with no node, has the empty form and the trivial group.
+
+\paragraph{The determinant falls by one a node.} For $n \ge 5$ the last node is attached to node $n-1$ alone, so expanding $\det C_n$ along its row gives the recursion of a chain,
+\[
+D_n = 2D_{n-1} - D_{n-2}, \qquad D_n = \det C_n ,
+\]
+whose second difference vanishes: $D_n$ is linear in $n$. Its two seeds are read off the diagrams, $D_3 = \det A_2 \cdot \det A_1 = 3\cdot 2$ and $D_4 = \det A_4 = 5$, so
+\[
+\det C(E_n) = 9 - n \qquad (n \ge 3),
+\]
+while $E_0$, $E_1$ and $E_2$, before the diagram becomes a T, have $D = 1$, $2$ and $4$ \mk{L CRY-1346, CRY-1437; C CRY-NEW-351}. The statement is proven in Lean for $n = 6$ to $12$ and computed exactly from $3$ to $16$.
+
+The same number comes from the Coxeter polynomial. The characteristic polynomials obey the same three-term recursion, $P_n = (x + 1)P_{n-1} - x P_{n-2}$, and close to one formula,
+\[
+(x - 1)\,P_n(x) = x^{n-2}\,(x^3 - x - 1) + x^3 + x^2 - 1 \qquad (n \ge 3)
+\]
+\mk{L CRY-1211; C CRY-NEW-351}, proven in Lean for $n = 9$ to $16$ and computed exactly from $3$ to $16$. On a tree the Coxeter element and the Cartan matrix are tied by a standard identity: write $C_n = U + U^T$ with $U$ upper triangular and ones on its diagonal; then $c_n = -U^{-1}U^T$, so $1 - c_n = U^{-1}C_n$ and $P_n(1) = \det(1 - c_n) = \det C_n$~\cite{humphreys1990}. The right-hand side of the formula vanishes at $x = 1$, and its derivative there is $(n-2)(1 - 1 - 1) + (3 - 1) + (3 + 2) = 9 - n$. So $P_n(1) = 9 - n$: the determinant again, now as the value at one of the polynomial whose roots are the turn's eigenvalues.
+
+\paragraph{Three regimes, by congruence.} The sign of $9 - n$ sorts the storeys, and Sylvester's law of inertia says how. The leading principal minors of $C_n$ in our numbering are the determinants of the smaller storeys, $D_1, D_2, \dots, D_n$. For $n \le 8$ every one is positive, so the form is positive definite. At $n = 9$ the vector
+\[
+\delta = \vartheta + a_9 ,
+\]
+with $\vartheta$ the highest root of $E_8$, is null and perpendicular to everything: $\vartheta$ has squared length $2$, coefficient $2$ at node $8$, and product $0$ with every simple root of $E_8$ except $\langle\vartheta, a_8\rangle = 1$; so $\langle\delta, a_i\rangle = 0$ for $i \le 8$, $\langle \delta, a_9\rangle = -2 + 2 = 0$ and $\langle\delta,\delta\rangle = 2 - 4 + 2 = 0$. The form has one null direction, and its inertia is $(8, 0, 1)$. From $n = 10$ on, $E_8$ is unimodular, so every vector of $E_n$ is one vector of $E_8$ plus one of its orthogonal complement, and the complement carries the rest of the form. In the basis $\delta, a_{10}, \dots, a_n$ of that complement, put
+\[
+\delta' = a_{10} + \delta, \qquad e_1 = a_{11} - \delta .
+\]
+Then $\langle\delta',\delta'\rangle = 2 - 2 = 0$ and $\langle\delta,\delta'\rangle = \langle\delta, a_{10}\rangle = -1$; $e_1$ is perpendicular to both and has squared length $2$; and $e_1, a_{12}, \dots, a_n$ form the chain $A_{n-10}$. The change of basis has determinant one, and
+\[
+E_8^{\perp} \subset E_n \;=\; U \oplus A_{n-10}, \qquad U = \begin{pmatrix} 0 & -1 \\ -1 & 0\end{pmatrix},
+\]
+a light-cone plane and a positive definite root lattice: signature $(1,1) + (n-10, 0) = (n - 9, 1)$, and the whole form has inertia $(n-1, 1, 0)$, one time \mk{L CRY-1346, CRY-1598; C CRY-1511, CRY-NEW-351}. The determinants agree, $\det E_8\cdot\det U\cdot\det A_{n-10} = 1\cdot(-1)\cdot(n-9) = 9 - n$: the determinant of the previous paragraph, read through the split.
+
+\paragraph{What each regime does with its roots and its turn.} Up to $E_8$ the roots are finitely many, the Weyl group is finite, and the Coxeter element is a rotation of finite order: its polynomial is a product of cyclotomic factors, and every turn closes. At $E_9$ the formula gives
+\[
+P_9(x) = \frac{(x^2 - 1)(x^3 - 1)(x^5 - 1)}{x - 1} = (x - 1)^2\,\Phi_2(x)\,\Phi_3(x)\,\Phi_5(x),
+\]
+the classical polynomial of affine $E_8$~\cite{gross2009,steinberg1985}. On $E_8$ the turn's eigenvalues have orders dividing $2$, $3$ or $5$, so it closes after $\daleth = 2\cdot3\cdot5$ steps; the double root at one is a Jordan block along $\delta$. The turn is a shear: after $\daleth$ steps every vector is back in $E_8$ and has moved along the null direction, $x \mapsto x - \langle x, b\rangle\,\delta$, with $b$ a fixed vector of $E_8$ (section~2) \mk{L CRY-053; C CRY-552}. It never comes round and only counts along $\delta$. The roots are infinitely many, and $\delta$, in Kac's fundamental set with squared length $0$, is an imaginary root. From $E_{10}$ on, $2\delta + a_{10}$ is an imaginary root of squared length $-2$, and the polynomial has a Salem factor: one real root $\lambda_n > 1$, its inverse, and the rest on the unit circle~\cite{mcmullen2002} \mk{C CRY-NEW-351}. The turn is a boost that stretches by $\lambda_n$ each time. At $E_{10}$ the factor is Lehmer's polynomial~\cite{lehmer1933}; and since a root $x > 1$ of the formula has $x^3 - x - 1 = -(x^3 + x^2 - 1)/x^{n-2} \to 0$, the stretch rises with $n$ toward the real root of $x^3 = x + 1$ \mk{C CRY-NEW-351}. Circle, line, hyperbola:
+\begin{center}\small
+\begin{tabular}{llll}
+\toprule
+$E_8$ & $\det > 0$ & what there is & the holon $\rho$: nine reflections on 240 roots \\
+$E_9$ & $\det = 0$ & the modem & $u = \omega - \alpha = \sin\theta = \tanh\eta$: counts to a rapidity \\
+$E_{12}$ & $\det < 0$ & where it moves & $x^2 + y^2 + z^2 - t^2$ on four null links: Dirac's mass shell \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{One function through nine.} The three regimes are one family of roots of one polynomial. A root $x \ne 1$ of the formula has $x^{n-2} = R(x)$ with $R(x) = -(x^3 + x^2 - 1)/(x^3 - x - 1)$, and $R(1) = 1$. Put $x = e^s$ and solve for the storey:
+\[
+n = 2 + \frac{\ln R(e^s)}{s} = 9 + 30\,s^2 + \tfrac{455}{2}\,s^4 + O(s^6)
+\]
+\mk{C CRY-1508}. Below nine the root lies on the unit circle, $s = i\theta$, and $n < 9$; above nine it is real, $s = \ln\lambda_n$, and $n > 9$; at nine the two meet at $s = 0$. The continuation is a quarter turn, $\theta \to i\eta$: a sine below nine and a hyperbolic sine above.
+
+\paragraph{The numbers below the holon.} The storeys below $E_8$ build the numbers one at a time. $E_0$ has determinant $1$, a Weyl group of order $1$, no roots and no clock: the only number it holds is $1$ \mk{C CRY-NEW-400}. Each storey's clocks are the cyclotomic factors $\Phi_d$ of its Coxeter polynomial, and the real quadratic numbers they hold are read from the fields $\mathbb{Q}(\zeta_d)$. The golden ratio is first built at $E_4 = A_4$, whose turn has order five and whose diagram, with ones on its links, has the largest eigenvalue
+\[
+\varphi = 2\cos\frac{\pi}{5}, \qquad 2\cos\frac{2\pi}{5} = \varphi - 1 ;
+\]
+$\sqrt2$ is first built at $E_5$ \mk{C CRY-NEW-351, CRY-NEW-369}. No storey builds $\pi$, $e$ or $\ln 2$, which are not algebraic \mk{C CRY-NEW-369}; they enter at the projection, below. We do not claim that this is the description of our universe. We claim that it is a description of a thing that looks remarkably, and works remarkably, like our universe.
+
+\subsection{The chronon}
+
+The first storey, $E_1$, is one root and its opposite: the distinction as a root, which we call a chronon $\chi$. $E_8$ is simply laced, so its Weyl group acts transitively on its roots: every one of the 240 roots of $E_8$ is an image of that first one under $E_8$'s reflections~\cite{conway1999,humphreys1990}, and the roots are one orbit \mk{L CRY-036}. Everything $E_8$ holds is the chronon, turned. Section~2 turns it with the tick.
+
+\subsection{The modem at nine nodes}
+
+\paragraph{Two counts a root.} At nine nodes the continued product, the nine reflections of affine $E_8$ in turn, gives the three regimes above and, for every root, its two whole counts over a day: of the $\daleth$ ticks, $E$ in which the root leaves no bit and $Q$ in which it leaves one, the same on each ring of the tick \mk{C CRY-1508}. What stands here we call the modem, a mathematical device that takes counts to what is measured and back, in two parts, each read both ways.
+
+\paragraph{Modulation.} The three clocks of $P_9$, $\Phi_2$, $\Phi_3$ and $\Phi_5$, are the modem's carriers. A root's bits over the day obey the recurrence of the tick's polynomial and are a steady part plus one part of period $2$, one of period $3$ and one of period $5$, each of mean zero, with no mixed part and nothing else: the parts of period $6$, $10$, $15$ and $\daleth$ vanish \mk{L CRY-1649, CRY-1854}. Demodulation reads the four parts back into the bits. Section~2 carries this through.
+
+\paragraph{Projection: one step, three forms.} The two counts make one number, $u = (Q - E)/(Q + E) = \omega - \alpha$, with $-1 \le u \le 1$, and one step
+\[
+(1, u), \qquad 1 - u = 2\alpha, \qquad 1 + u = 2\omega ,
+\]
+one tick of time and $u$ across, whose two null components are twice the shares. These identities hold over any field in which $2 \ne 0$, so for rational shares with no real number needed \mk{L CRY-1583}. The series of storeys offers three forms on a plane $(t, x)$: the degenerate one of $E_9$, $Q_0 = t^2$; the positive one below it, $Q_+ = t^2 + x^2$; and the Lorentzian one above, $Q_- = t^2 - x^2$. Measured by each, the step reads:
+\begin{itemize}
+\item \emph{the line}: $Q_0(1, u) = 1$; the step has length one and $u$ is itself;
+\item \emph{the hyperbola}: $Q_-$ normalises the step to $(\cosh\eta, \sinh\eta)$, so $u = \tanh\eta$ is a slope and $\eta$ a rapidity, with $\cosh\eta = 1/\sqrt{1 - u^2}$;
+\item \emph{the circle}: keeping $u$ and dropping to the unit circle gives the point $(\sqrt{1-u^2},\ u) = (\cos\theta, \sin\theta)$, so $u = \sin\theta$ is a height and $\theta$ a latitude; normalising the step itself with $Q_+$ would give an angle whose tangent is $u$, not its sine
+\end{itemize}
+\mk{L CRY-1585}. On a plane each, the forms of $E_8$, $E_9$ and $E_{10}$ have the determinants $9 - n$. The three readings of one step meet in one relation:
+\[
+u = \frac{Q - E}{Q + E} = \omega - \alpha = \sin\theta = \tanh\eta, \qquad \cos\theta = \operatorname{sech}\eta = 2\sqrt{\alpha\omega}, \qquad \cos\theta\cosh\eta = 1 .
+\]
+This is the Gudermannian~\cite{snyder1987,dlmf2026}, $\theta = 2\arctan e^{\eta} - \tfrac\pi2$ with $d\theta/d\eta = \cos\theta$: $\eta$ is the height on Mercator's chart and $\theta$ the latitude, with the pole $\theta = \pi/2$ at $\eta = \infty$ \mk{L CRY-1281, CRY-1312}.
+
+\paragraph{The clock, the ruler and the interval.} On the same step stand three more quantities: the ratio of the two null components, the square of one of them, and their product,
+\begin{gather*}
+N = \frac{2\alpha}{2\omega} = \frac{\alpha}{\omega} = \frac{1-u}{1+u} = \frac{1 - \tanh\eta}{1 + \tanh\eta} = e^{-2\eta}, \qquad \psi^2 = (2\omega)^2 = (1+u)^2, \\
+N\psi^2 = (1 - u)(1 + u) = 1 - u^2 = 4\alpha\omega = \cos^2\theta
+\end{gather*}
+\mk{L CRY-1583; C CRY-1508}. In textbook words $N$ is the square of the Doppler factor of the velocity $u$~\cite{snyder1987}, and $N\psi^2$ is the step's interval. The clock and the ruler are not two rules laid side by side: both are read off one step, and neither changes without the other. Section~3 reads $N$ and $\psi^2$ as what a clock and a ruler measure, and names that reading there.
+
+\paragraph{Both ways.} A projection usually loses what it projects; this one does not. Each coordinate is a strictly monotone function of the shares,
+\[
+\omega = \frac{1 + u}{2} = \frac{1}{1 + N} = \frac{1 + \sin\theta}{2} = \frac{e^{\eta}}{e^{\eta} + e^{-\eta}}, \qquad \alpha = 1 - \omega ,
+\]
+so each of $u$, $\theta$, $\eta$ and $N$ is an order isomorphism of the pairs of shares: a larger $\omega$ is a larger $\theta$ and $\eta$ and a smaller $N$, and one measured number gives the counts' ratio back \mk{L CRY-1312, CRY-1584}. Up from two positive whole counts, $u = (Q - E)/(E + Q)$, $N = E/Q$, $\psi^2 = \big(2Q/(E + Q)\big)^2$, $\theta = \arcsin u$ and $\eta = \tfrac12\ln(Q/E)$ \mk{L CRY-1584}. The statements are for $0 < \alpha, \omega < 1$.
+
+\paragraph{The amplitude.} In the modem itself the shares are the squares of an amplitude that turns smoothly. Put $(\sqrt\alpha, \sqrt\omega) = (\cos\lambda, \sin\lambda)$; then
+\[
+\sqrt\alpha + i\sqrt\omega = e^{i\lambda}, \qquad \big(\sqrt\alpha + i\sqrt\omega\big)^2 = (\alpha - \omega) + 2i\sqrt{\alpha\omega} = -\sin\theta + i\cos\theta = i\,e^{i\theta},
+\]
+so $e^{2i\lambda} = e^{i(\theta + \pi/2)}$ and $\theta = 2\lambda - \tfrac\pi2$, with $\tan\lambda = e^{\eta}$: squaring the amplitude doubles its angle \mk{L CRY-1313}. One pair of shares has three coordinates: the half angle $\lambda$ of the amplitude, the latitude $\theta$ seen from inside, and the rapidity $\eta$ seen from outside.
+
+\paragraph{Seen from outside, rapidities add.} Two steps in sequence compose by adding rapidities. Since $\tanh(\eta_1 + \eta_2) = (\tanh\eta_1 + \tanh\eta_2)/(1 + \tanh\eta_1\tanh\eta_2)$ and $N = e^{-2\eta}$,
+\[
+u_{12} = \frac{u_1 + u_2}{1 + u_1 u_2}, \qquad N_{12} = N_1 N_2, \qquad \frac{N_1}{N_2} = e^{2(\eta_2 - \eta_1)} :
+\]
+velocities compose by Einstein's rule~\cite{einstein1905b}, clock rates multiply, and a ratio of clocks chains \mk{L CRY-1352, CRY-1356}.
+
+\paragraph{An example, and where the transcendentals enter.} The tick counts $(E, Q)$ of a day are whole, so $u$ is a fraction. The product of the shares is $\alpha\omega = \tfrac29$ exactly when $u = \pm\tfrac13$ \mk{L CRY-1288}, and six of the 240 roots have it: ten empty ticks and twenty with a bit, or the reverse \mk{C CRY-1508}. With $u = \tfrac13$, $N = \tfrac12$, and the rapidity is
+\[
+e^{2\eta} = \frac{1 + u}{1 - u} = 2, \qquad \eta = \tfrac12\ln 2 .
+\] In general $e^{2\eta} = (1 + u)/(1 - u)$ is a fraction for every fractional $u$, so $e$ is a base, never a value; light, $u = 1$, sits at $\theta = \pi/2$; and $\ln 2$ and $\pi$ appear here, at the projection, and on no storey below it \mk{C CRY-NEW-369}.
+
+\paragraph{The projection is not a reflection.} The storey function above continues the Coxeter polynomial through nine as an angle below and a rapidity above, a quarter turn $\theta \to i\eta$. That is a different pairing of circle and hyperbola from $\sin\theta = \tanh\eta$, and Mercator's functions of the shares do not come out of it \mk{C CRY-1508}: they are the observer's reading of the step. Nor are a root's two counts the two null coordinates of $E_{10}$: the reflection in node $10$ exchanges $\delta$ and $\delta'$, and so swaps the two null coordinates of any vector \mk{L CRY-1600}, but under the ten reflections a root's pair of null coordinates does not follow its counts \mk{C CRY-1510}. The step $(1, u)$ is a vector of a plane of its own, not of these lattices.
+
+\subsection{Past nine: four null links}
+
+\paragraph{One null direction a node.} Each node past nine adds one null direction to what stands perpendicular to $E_8$. Define the links
+\[
+n_1 = -\delta, \qquad n_j = n_{j-1} - a_{8+j} \quad (j = 2, \dots, n - 8) ,
+\]
+so that $n_2 = -\delta'$. They are perpendicular to $E_8$, since $\delta$ is and $a_{10}, a_{11}, \dots$ do not touch nodes $1$ to $8$. By induction on $j$ they are null with all mutual products $-1$: $n_{j-1}$ meets $a_{8+j}$ only through $a_{7+j}$ (through $\delta$'s $a_9$ for $j = 2$), so $\langle n_{j-1}, a_{8+j}\rangle = 1$, and
+\[
+\langle n_j, n_j\rangle = 0 - 2 + 2 = 0, \qquad \langle n_j, n_{j-1}\rangle = 0 - 1 = -1, \qquad \langle n_j, n_k\rangle = \langle n_{j-1}, n_k\rangle = -1 \quad (k < j - 1).
+\]
+The Gram matrix of the $k = n - 8$ links is $1 - J$, with $J$ the matrix of ones \mk{L CRY-1598, CRY-1599; C CRY-1511}. Its eigenvalues are $1$ on the vectors whose entries sum to zero, $k - 1$ times, and $1 - k$ on $(1, \dots, 1)$: the signature is $(k - 1, 1) = (n - 9, 1)$, and the determinant is $1 - k = 9 - n$, as it must be. In coordinates,
+\[
+\Big\langle \sum_j c_j n_j,\ \sum_j c_j n_j\Big\rangle = \sum_j c_j^2 - \Big(\sum_j c_j\Big)^2 ,
+\]
+negative on the sum of all the links, $\langle w, w\rangle = -k(k-1) = -(n-8)(n-9)$, and positive on every combination whose coefficients sum to zero \mk{L CRY-130, CRY-1599}.
+
+\paragraph{Four null links at twelve.} At $E_{12}$ there are four links, and the signature is $(3, 1)$ \mk{L CRY-130, CRY-531, CRY-1692}. With the signs $\epsilon = (1,1,-1,-1)$, $(1,-1,1,-1)$ and $(1,-1,-1,1)$ for the three ways to pair four,
+\begin{gather*}
+\langle n_i, n_j\rangle = -1\ (i \ne j), \qquad \langle n_i, n_i\rangle = 0, \\
+w = n_1 + n_2 + n_3 + n_4, \qquad x = n_1 + n_2 - n_3 - n_4, \\
+y = n_1 - n_2 + n_3 - n_4,\qquad z = n_1 - n_2 - n_3 + n_4, \\
+\langle w, w\rangle = -12, \qquad \langle x, x\rangle = \langle y, y\rangle = \langle z, z\rangle = 4, \qquad \text{all four perpendicular} .
+\end{gather*}
+Each follows from the formula above: a pairing has coefficients summing to zero and squares summing to $4$; for two pairings, or a pairing and $w$, the coefficients multiply to a sum of zero and at least one set sums to zero, so the product vanishes. Among all whole combinations of the links, $\pm x, \pm y, \pm z$ are the only ones of squared length $4$ perpendicular to $w$ \mk{L CRY-1692}. We read the sum of the four as time and the three ways to pair four as the three directions of space. The links span the whole complement of $E_8$ over the integers, of rank four and determinant $-3$ \mk{L CRY-871}; so every vector of $E_{12}$ is one vector of $E_8$ plus one whole combination of the four links, and the squared lengths add \mk{L CRY-1656}:
+\[
+v = a + \sum_j c_j n_j, \qquad \langle v, v\rangle = \langle a, a\rangle + \sum_j c_j^2 - \Big(\sum_j c_j\Big)^2 .
+\]
+Since $n_1 = \tfrac14(w + x + y + z)$, and likewise for the others with their signs, a combination of the links has the lattice time $T = \sum_j c_j$, the links taken forward less those taken back, and the place $\vec x = \sum_j c_j\vec s_j$, where the space parts of the links are $\vec s_j = \tfrac12(\pm1, \pm1, \pm1)$ with an even number of minus signs. With their opposites these are the eight nearest-neighbour steps of the body-centred cubic lattice, in units of a cube side \mk{C CRY-532}. Then $|\vec s_j|^2 = \tfrac34$, $\vec s_i\cdot\vec s_j = -\tfrac14$ for $i \ne j$, $|\vec x|^2 = \sum_j c_j^2 - \tfrac14(\sum_j c_j)^2$, and $E_{12}$'s form on the links is
+\[
+\langle v, v\rangle = |\vec x|^2 - \tfrac34\,T^2 ,
+\]
+for which a link is null \mk{L CRY-665}. One property is twelve's alone among $E_{10}$ to $E_{16}$: each link is a weight of the chain of nodes $7$ to $n$ plus one common vector $\kappa$, with $\langle\kappa, \kappa\rangle = (12 - n)/(n - 5)$, null only at twelve \mk{L CRY-1601}.
+
+\paragraph{The tick on $E_{12}$.} The tick $W$ of section~2, the nine reflections of affine $E_8$, extends to $E_{12} = E_8 \oplus L_4$, with $L_4$ the lattice of the links, as one isometry for each link. In the split basis, a vector of $E_8$ in root coordinates $A$ and its link coordinates $c$, with $e_j$ the $j$-th unit vector of the link coordinates and $\mathbf 1$ the vector of ones,
+\[
+T_j = \begin{pmatrix} W & \vartheta\,(\mathbf 1 - e_j)^T \\ e_j\,\vartheta^T C_8\, W & I + e_j\,(\mathbf 1 - e_j)^T \end{pmatrix},
+\qquad T_j\, n_j = n_j, \qquad T_j\, n_k = n_k + n_j + \vartheta \quad (k \ne j),
+\]
+and on $E_8$ it acts as $T_j A = WA + \langle WA, \vartheta\rangle\, n_j$ \mk{L CRY-1057; C CRY-NEW-235}. That it keeps $E_{12}$'s form is a short check, with $g = \langle WA, \vartheta\rangle$. On $E_8$, $\langle WA + g\,n_j,\ WA + g\,n_j\rangle = \langle A, A\rangle$, since $W$ keeps $E_8$'s form and $n_j$ is null and perpendicular to $E_8$. On the links, for $k, l \ne j$ distinct,
+\[
+\begin{gathered}
+\langle n_k + n_j + \vartheta,\ n_k + n_j + \vartheta\rangle = 0 + 0 + 2 - 2 = 0, \qquad \langle n_k + n_j + \vartheta,\ n_j\rangle = -1, \\
+\langle n_k + n_j + \vartheta,\ n_l + n_j + \vartheta\rangle = -3 + 2 = -1 .
+\end{gathered}
+\]
+Across, $\langle WA + g\,n_j,\ n_k + n_j + \vartheta\rangle = g - g = 0$ and $\langle WA + g\,n_j,\ n_j\rangle = 0$. At a place $c$ the tick moves the root to $WA + s\,\vartheta$ and the place by $g + s$ along link $j$, where $s$ is the sum of the other three coordinates: where a chronon is feeds back into what it is. On the same vectors one tick keeps three forms, each its own and not the next one's: $W$ keeps $E_8$'s; the restriction with $\vartheta$ and the shear removed, $(A, c) \mapsto (WA, c + g\,e_j)$, keeps $E_8$ with four mutually perpendicular null links, four stacks of $E_9$ side by side; and the full $T_j$ keeps $E_{12}$'s, where the links pair with each other. Neither corner alone keeps $E_{12}$'s form, and the full tick, laid on the links in turn, stretches by $E_{12}$'s Salem number $\lambda_{12}$ a tick: the restriction removes exactly this stretch \mk{C CRY-NEW-236, CRY-NEW-237}.
+
+\subsection{Why three and one}
+
+\paragraph{Chronons that all meet.} Take $k$ roots with every mutual product $-1$. Their Gram matrix is $3I - J$, and the squared length of their sum is
+\[
+\Big\langle \sum_i r_i, \sum_i r_i\Big\rangle = 2k - k(k - 1) = k(3 - k) :
+\]
+two add to a root, three to a vector of no length, four to a time-like vector in a span of signature $(3, 1)$ \mk{C CRY-1619}. Four such roots, each on a link of its own with pairwise perpendicular $E_8$ parts, exist if and only if $n \ge 12$ \mk{L CRY-1691}. At twelve, four perpendicular roots $e_i$ of $E_8$ give $r_i = e_i + n_i$, with $\langle r_i, r_j\rangle = 0 - 1$ and $\langle r_i, r_i\rangle = 2 + 0$. Below twelve they cannot exist: write $r_i = e_i + \ell_i$ with $\ell_i$ perpendicular to $E_8$; then $\langle \ell_i, \ell_j\rangle = -1$ for $i \ne j$, and $\langle\ell_i, \ell_i\rangle = 2 - \langle e_i, e_i\rangle$ is even, since $E_8$ is an even lattice. Modulo two the Gram matrix of the $\ell_i$ is $J - I$, whose determinant $-3$ is odd; so the $\ell_i$ are independent, and the complement needs rank four, $n - 8 \ge 4$.
+
+\paragraph{The step of Hurwitz and Radon.} A step that turns $k$ links into one another needs $k - 1$ real turns of $\mathbb{R}^k$ that square to $-1$ and anticommute. By the theorem of Hurwitz and Radon~\cite{hurwitz1922,radon1922} the largest number of such turns is $\rho(k) - 1$, with $\rho(2^{4a+b}\,m) = 8a + 2^b$ for odd $m$ and $0 \le b \le 3$; and $\rho(k) \ge k$ only for $k = 1, 2, 4, 8$, with the complex numbers, the quaternions and the octonions as witnesses. So the step exists for $1 + 1$ at $E_{10}$, $3 + 1$ at $E_{12}$ and $7 + 1$ at $E_{16}$, and at no other storey above nine \mk{L CRY-877, CRY-1608, CRY-908}.
+
+\paragraph{Above twelve.} From $E_{10}$ to $E_{16}$, on $k = n - 8$ links in $d = n - 9$ directions, the links carry Minkowski's kinematics~\cite{minkowski1909}: with $T^2 = \tfrac{k-1}{k}(\sum_j c_j)^2$ the form above is $-m^2$, with $m^2 = T^2 - |p|^2$; a single link is light, $m = 0$; and a scalar walk on the $k$ link directions, a tight frame in $d$ dimensions, has light speed $1/\sqrt{k}$, one half at $E_{12}$ \mk{C CRY-NEW-403}. But only $E_{12}$, with three directions of space, has both stable Kepler orbits under the force of Gauss's law in $d$ directions, which needs $2 < d < 4$~\cite{ehrenfest1917}, and gauge couplings without dimension, $[g^2] = L^{d-3}$ \mk{C CRY-NEW-405}.
+
+\subsection{The walk on four links and Dirac's mass shell}
+
+\paragraph{The step.} On the four links a step is a quantum walk, one link a step. The four amplitudes of a place form a quaternion $\Psi = \psi_0 + \psi_1 e_x + \psi_2 e_y + \psi_3 e_z$, and a place scatters what arrives on its eight links, four forward and four back, by the Grover coin $S_8 = J/4 - 1$. At momentum $\mathbf{k}$, in radians per cube side, the turns
+\[
+F_a = \cos\tfrac{k_a}{2} - \sin\tfrac{k_a}{2}\,L_a, \qquad A = F_z F_y F_x, \qquad B = F_x F_y F_z, \qquad V(\mathbf{k}) = \mathrm{Rev}\;\mathrm{diag}(A, B)\;S_8 ,
+\]
+with $L_a$ the left multiplication by $e_a$ and $\mathrm{Rev}$ the swap of the forward and backward blocks, make a real orthogonal step whose moving bands are
+\[
+\cos\Omega_0 = \cos\tfrac{k_x}{2}\cos\tfrac{k_y}{2}\cos\tfrac{k_z}{2}, \qquad \cos 2\Theta = \cos k_x\cos k_y\cos k_z .
+\]
+Its forward block is the Weyl walk of D'Ariano and Perinotti~\cite{dariano2014,bisio2015b}, and the step is that walk coupled to its mirror \mk{C CRY-636}. The mirror, the same step with right multiplications, is the left step run backwards, $T_1 V_L T_1^T = V_R^T$ for an explicit real orthogonal $T_1$ \mk{L CRY-623}.
+
+\paragraph{The mass shell.} A mass is a coupling of the two hands. With $U = \mathrm{diag}(V_L, V_R)$ and
+\[
+K = \begin{pmatrix} 0 & -T_1^T \\ T_1 & 0\end{pmatrix}, \qquad K^2 = -1, \qquad K^T = -K, \qquad K\,U = U^T K ,
+\]
+put $W_m = (\cos m - \sin m\,K)\,U$ for a mass angle $m$. Then $W_m W_m^T = (\cos m - \sin m\,K)(\cos m + \sin m\,K) = 1$, so $W_m$ is orthogonal, and
+\[
+W_m + W_m^T = \cos m\,(U + U^T) - \sin m\,(K U - U^T K) = \cos m\,(U + U^T) .
+\]
+On a common eigenvector, with $W_m v = e^{i\Omega}v$ and $(U + U^T)v = 2\cos\Omega_0\, v$, this is Dirac's mass shell on the walk,
+\[
+\cos\Omega = \cos m\,\cos\Omega_0(\mathbf k)
+\]
+\mk{L CRY-088, CRY-726}, and computed on all sixteen bands it holds on every one \mk{C CRY-617}. It is the law of the published Dirac walk~\cite{dariano2014,bisio2015b}, with $\cos m$ in the place of their $n$, $n^2 + m^2 = 1$. On the spin-one-half octet, with $\gamma^0 = iK$ and $\gamma^a = -K\Gamma_a$ for three real anticommuting $\Gamma_a$ built from the quaternion units and the coin, $\{\gamma^\mu, \gamma^\nu\} = 2\,\mathrm{diag}(1,-1,-1,-1)^{\mu\nu}$: the four turns generate the Clifford algebra $Cl(1,3)$ of Dirac's matrices~\cite{dirac1928} \mk{L CRY-088}. The angle $m$ is free here; where the package needs a value it is put in, as a Setting of appendix~A.
+
+\paragraph{Klein and Gordon's shell.} The law $\cos\Omega = \cos m\cos\Omega_0$ is spherical Pythagoras: for small angles $\Omega^2 = m^2 + \Omega_0^2$ up to fourth order, with an explicit bound \mk{L CRY-560}. On the moving bands $\cos\Omega_0 = 1 - \tfrac18|\mathbf k|^2 + O(k^4)$ and $\cos 2\Theta = 1 - \tfrac12|\mathbf k|^2 + O(k^4)$, so $\Omega_0^2 = \Theta^2 = \tfrac14|\mathbf k|^2 + O(k^4)$, and
+\[
+\Omega^2 = m^2 + \tfrac14|\mathbf k|^2 + O(\epsilon^4),
+\]
+with $\epsilon$ the largest link momentum. The scattering walk, the plain walk of the four links with the Grover coin, has the same shell with an explicit bound: written in the four link momenta $p_j$, its law $\cos\Omega = \tfrac14\sum_j\cos p_j$ obeys $|\Omega^2 - (\nu^2 + \tfrac14|\mathbf k|^2)| \le \tfrac25\epsilon^4$ for $\epsilon \le 1$, with $\nu$ read as its mass \mk{L CRY-089}. This is Klein and Gordon's shell~\cite{klein1926,gordon1926}, $E^2 = m^2 + p^2$, with light at half a cube side a step: the massless group speed is $d\Omega_0/d|\mathbf k| \to \tfrac12$. Nothing arrives from further than $t$ links after $t$ steps, a Lieb--Robinson cone~\cite{lieb1972} \mk{L CRY-065}, and no plane wave outruns it: the group velocity is at most half a cube side a step, strictly less for a body \mk{L CRY-744}.
+
+\paragraph{Spin, boosts and the slow limit.} The turn $F_a$ at $k_a = 2\pi$ is $\cos\pi - \sin\pi\,L_a = -1$: a full turn of the walker is $-1$ and two are $+1$, spin one half \mk{L CRY-171}. With $T$ the lattice's time, proper time along the body diagonal, boosts along an axis keep $E_{12}$'s form $|\vec x|^2 - \tfrac34T^2$: with $\gamma = 1/\sqrt{1 - v^2}$, clocks dilate, $T' = \gamma T$, rods contract to $L/\gamma$, a null link stays null, and velocities add as $(u + v)/(1 + uv)$, by adding rapidities \mk{L CRY-075}. That cone is the one of a body moving along one link; the walk's light, at half a cube side a step, has $T = 0$ \mk{C CRY-656}. That the step count is the observer's time and $T$ a body's proper time is put in \mk{P CRY-780}. Slow waves obey Schr\"odinger's free equation~\cite{schrodinger1926}: the envelope of a superposition of the walk's own waves obeys
+\[
+i\,\partial_t\psi = -\frac{1}{8\nu}\,\nabla^2\psi
+\]
+up to an explicit, proven remainder \mk{L CRY-090}.
+
+\paragraph{Where the walk departs from Lorentz.} The first departure from Lorentz's shell is at fourth order in the link momenta. With $\mathbf{k} = 2(a, b, c)$,
+\[
+\Omega^2 = \nu^2 + a^2 + b^2 + c^2 + \Delta_4 + O(\epsilon^6), \qquad \Delta_4 = 2abc\,\nu - \tfrac13\big(a^2b^2 + b^2c^2 + c^2a^2 + \nu^2(a^2 + b^2 + c^2)\big),
+\]
+with the remainder bounded by $\tfrac{55}{576}\epsilon^6$ \mk{L CRY-168}. The term $2abc\,\nu$ is odd under $a \to -a$: it has a hand, and two states of equal mass and equal $|\mathbf k|$ can differ in frequency; an axis and a diagonal of equal $|\mathbf k|$ differ too. Its doublers are not evaded, as the theorem of Nielsen and Ninomiya leads one to expect~\cite{nielsen1981a,nielsen1981b}: the published walk's Weyl points come two of each hand, and the net chirality is zero \mk{C CRY-636}.
+
+\paragraph{What this section rests on.} The determinant, the regimes, the complement, the links and their signature, the tick on $E_{12}$ as an isometry, the modem's identities both ways, the four roots that need twelve, the step of Hurwitz and Radon, and the walk's shells and cone are proven in Lean. The closed form of the polynomial beyond Lean's range, the storey function, the numbers below the holon, the kinematics above twelve and the doublers are computed exactly or on matrices. Three things are put in or read: the sum of the four links read as time and their pairings as space; the step count as the observer's time and the lattice's time as proper time \mk{P CRY-780}; and the mass angle, free in the shell. The reading of $N$ and $\psi^2$ as a clock and a ruler is named in section~3.

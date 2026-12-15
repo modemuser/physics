@@ -15,6 +15,7 @@ from physics.e8 import Root, series as S
 from physics.machine import reflect, tick
 from physics.modem import lens, modulation, tick_laws
 from physics.modem.places import Places
+from physics.counts import RANK
 
 T = TypeVar("T")
 
@@ -23,7 +24,7 @@ def born_on_storeys(read: Callable[[Root], T]) -> dict[int, set[T]]:
     """For each storey n = 1..8, the set of values of read(root) on E_n's roots not seen on any lower storey."""
     seen: set[T] = set()
     born: dict[int, set[T]] = {}
-    for n in range(1, 9):
+    for n in range(1, RANK + 1):
         vals = {read(r) for r in e8.storey_roots(n)}
         born[n] = vals - seen
         seen |= vals
@@ -75,7 +76,7 @@ def storey_alphabet_born() -> dict[str, dict[int, object]]:
     """Alphabet births on E1..E8: primes of daleth in clocks, hour_pair (mu, xi), colour norm b3, and Weyl orders."""
     seen_primes: set[int] = set()
     primes_born: dict[int, set[int]] = {}
-    for n in range(1, 9):
+    for n in range(1, RANK + 1):
         clks = S.clocks(n)
         ps = {p for p in (2, 3, 5) if any(d % p == 0 for d in clks)}
         primes_born[n] = ps - seen_primes
@@ -84,8 +85,8 @@ def storey_alphabet_born() -> dict[str, dict[int, object]]:
         "hour_pair": born_on_storeys(labels.hour_pair),
         "b3": born_on_storeys(lambda r: modulation.brightness_of(r, 3)),
         "daleth_primes_born": primes_born,
-        "weyl_orders": {n: S.group_order(n) for n in range(1, 9)},
-        "positive_roots": {n: S.positive_real_roots(n, DALETH + 10) for n in range(1, 9)},
+        "weyl_orders": {n: S.group_order(n) for n in range(1, RANK + 1)},
+        "positive_roots": {n: S.positive_real_roots(n, DALETH + 10) for n in range(1, RANK + 1)},
     }
 
 
@@ -111,7 +112,7 @@ def storey_couplings_summary() -> dict[int, dict[str, object]]:
     u_count = int(config.get("universe_combinations"))
     out: dict[int, dict[str, object]] = {}
     ao_seen: set[Fraction] = set()
-    for n in range(1, 9):
+    for n in range(1, RANK + 1):
         rs = e8.storey_roots(n)
         sub = {tuple(r) for r in rs}
         tr_t3 = sum((labels.reading(r).weak_isospin ** 2 for r in rs), Fraction(0))
@@ -144,7 +145,7 @@ def storey_couplings_summary() -> dict[int, dict[str, object]]:
 def e1_to_e7_cannot_be_checks() -> dict[int, dict[str, object]]:
     """Exact invariants proving why light, gravity, area, and c cannot exist on E1..E7."""
     out: dict[int, dict[str, object]] = {}
-    for n in range(1, 8):
+    for n in range(1, RANK):
         rs = e8.storey_roots(n)
         max_u = max(abs(Fraction(reflect.sides(r)[0] - reflect.sides(r)[1], sum(reflect.sides(r)))) for r in rs)
         inert = S.inertia(n)
@@ -160,18 +161,20 @@ def e1_to_e7_cannot_be_checks() -> dict[int, dict[str, object]]:
 
 
 def pair_mediant_shares(a: Root, b: Root) -> dict[str, object]:
-    """Mediant shares of a pair of roots on summed even and odd sides (E_e = E_e^a + E_e^b, E_o = E_o^a + E_o^b)."""
+    """Mediant side shares of a pair of roots on summed even and odd sides (E_e = E_e^a + E_e^b, E_o = E_o^a + E_o^b):
+    sigma_e = E_e/B, sigma_o = E_o/B, u = sigma_e - sigma_o (the side shares, not the tick shares alpha, omega;
+    tests/modem/test_two_pairs.py)."""
     ea, oa = reflect.sides(a)
     eb, ob = reflect.sides(b)
     ee, eo = ea + eb, oa + ob
-    al, om = shares(ee, eo)
-    u = om - al
+    so, se = shares(ee, eo)
+    u = se - so
     return {
         "E_e": ee,
         "E_o": eo,
         "B": ee + eo,
-        "alpha": al,
-        "omega": om,
+        "sigma_o": so,
+        "sigma_e": se,
         "u": u,
         "N": clock(u),
         "four_alpha_omega": interval(u),
@@ -192,21 +195,22 @@ def sum_hour_pair(roots: Sequence[Root]) -> tuple[Fraction, Fraction]:
 
 
 def wave_shares(r: Root) -> dict[str, Fraction]:
-    """Modem shares of a root expressed through the wave sums B = b_1 + 15 b_2 + 10 b_3 + 6 b_5, f, s_2."""
+    """Side shares of a root expressed through the wave sums B = b_1 + 15 b_2 + 10 b_3 + 6 b_5, f, s_2:
+    u = f s_2/(15 B) = sigma_e - sigma_o (the sides' u; not the tick shares alpha, omega: tests/modem/test_two_pairs.py)."""
     b = modulation.brightness(r)
     B = b[1] + (DALETH // 2) * b[2] + GIMEL * b[3] + (DALETH // 5) * b[5]
     f = Fraction(tick.day_sum(r))
     s2 = Fraction(tick.alternating_sum(r))
     u = f * s2 / ((DALETH // 2) * B)
-    al = (1 - u) / 2
-    om = (1 + u) / 2
+    so = (1 - u) / 2
+    se = (1 + u) / 2
     return {
         "B": B,
         "f": f,
         "s2": s2,
         "u": u,
-        "alpha": al,
-        "omega": om,
+        "sigma_o": so,
+        "sigma_e": se,
         "N": clock(u),
         "four_alpha_omega": interval(u),
         "psi": psi(u),

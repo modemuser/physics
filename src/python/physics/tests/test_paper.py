@@ -355,6 +355,124 @@ def test_blanks_are_all_functions_that_raise():
             raise AssertionError(k)
 
 
+# ---------------------------------------------------------------- the letter's count of what is not reached
+# The letter's section 6 gives the number of expected failures and, group by group, how many each subject holds. Every
+# test module with an expected failure sits in exactly one group (its module name, test_ left off); test_one_text's is
+# not a target of physics and is left out; the data sets are test_scoreboard's.
+LETTER_GROUPS: dict[str, tuple[str, ...]] = {
+    "The quark and family masses": ("colour_table", "koide_table", "family_ladder", "quark_angle",
+                                    "families_from_the_side", "family_wheel", "rolling_triangle", "pdg_views",
+                                    "neutrino_table"),
+    "The mixing": ("angular_momentum", "pmns_guesses"),
+    "The couplings": ("two_ticks", "layers_sheet", "seesaw"),
+    "The magnetic anomalies": ("anomalous_moment",),
+    "Gravity beyond the vacuum, and the greybody factors": ("jacobson", "evaporation"),
+    "The Hubble constant": ("cosmos",),
+    "The nuclei": ("force", "deformation", "chart"),
+    "The atoms": ("valence", "field", "binding"),
+    "The data sets": ("scoreboard",),
+}
+NOT_PHYSICS = ("one_text",)
+LETTER_SECTION = "paper/letter/6-put-in-and-not-reached.tex"
+WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
+
+
+def expected_failures_by_module() -> Counter:
+    """{module name without test_: its expected failures}, read by ast as tests/test_targets.py reads the tests: every
+    test_ function under physics/tests whose decorator is expected_failure"""
+    import ast
+    import pathlib
+    here = pathlib.Path(__file__).resolve().parent
+    out: Counter = Counter()
+    names: dict[str, pathlib.Path] = {}
+    for f in sorted(here.rglob("test_*.py")):
+        if f.name == "test_targets.py":
+            continue
+        n = sum(1 for x in ast.walk(ast.parse(f.read_text())) if isinstance(x, ast.FunctionDef)
+                and x.name.startswith("test_") and any("expected_failure" in ast.unparse(d) for d in x.decorator_list))
+        if n:
+            key = f.stem[len("test_"):]
+            assert key not in names, (key, names.get(key), f)          # one module a name
+            names[key] = f
+            out[key] = n
+    return out
+
+
+def test_the_letters_count_of_what_is_not_reached_is_the_packages():
+    """The letter (section 6) counts the package's expected failures, N in all, M single ones and five that ask a whole
+    data set, and gives each group its count in brackets. N is every expected failure but test_one_text's, the five
+    are test_scoreboard's, M the rest; each group's count is the sum over its modules, and every module with an
+    expected failure is in exactly one group."""
+    import pathlib
+    import re
+    root = pathlib.Path(__file__).resolve().parents[4]
+    text = (root / LETTER_SECTION).read_text()
+    by = expected_failures_by_module()
+    physics = {k: v for k, v in by.items() if k not in NOT_PHYSICS}
+    grouped = [m for ms in LETTER_GROUPS.values() for m in ms]
+    assert len(grouped) == len(set(grouped)), "a module in two groups"
+    assert set(grouped) == set(physics), (sorted(set(physics) - set(grouped)), sorted(set(grouped) - set(physics)))
+    m = re.search(r"The package's (\d+) targets of physics that are not reached are expected failures: (\d+) single "
+                  r"targets and (\w+) that ask a whole data set", text)
+    assert m, "the sentence of the count is not in the letter"
+    total, single, data = int(m.group(1)), int(m.group(2)), WORDS.get(m.group(3), -1)
+    sets = sum(physics[k] for k in LETTER_GROUPS["The data sets"])
+    assert (total, single, data) == (sum(physics.values()), sum(physics.values()) - sets, sets), \
+        ((total, single, data), (sum(physics.values()), sum(physics.values()) - sets, sets))
+    said = {g: int(k) for g, k in re.findall(r"\\item \\emph\{([^}]*)\} \((\d+)(?: tests?)?\)", text)}
+    assert set(said) == set(LETTER_GROUPS), (sorted(said), sorted(LETTER_GROUPS))
+    for group, modules in LETTER_GROUPS.items():
+        assert said[group] == sum(physics[k] for k in modules), (group, said[group], {k: physics[k] for k in modules})
+
+
+def test_the_letters_ledger_is_the_packages():
+    """The letter (section 6) counts the settings file by kind and the put-in numbers by price; the counts are the
+    package's (physics.config), so the letter cannot fall behind the ledger."""
+    import pathlib
+    import re
+    from physics import config
+    root = pathlib.Path(__file__).resolve().parents[4]
+    text = " ".join((root / LETTER_SECTION).read_text().split())
+    m = re.search(r"The settings file holds (\d+) entries: (\d+) put in, (\d+) interpretations of mathematical objects "
+                  r"as physics, (\d+) borrowed laws, (\d+) found laws, (\d+) numerical parameters and (\d+) given\. Of the "
+                  r"numbers put in or given, (\d+) are whole, (\d+) rational, (\w+) algebraic, (\d+) read at the modem, "
+                  r"(\d+) switches, and (\d+) are measured reals", text)
+    assert m, "the ledger sentence is not in the letter"
+    said = [0 if g == "none" else int(g) for g in m.groups()]
+    k = config.counts_by_kind()
+    price = {c: sum(1 for p in config.PRICES.values() if p.number == c) for c in config.NUMBER_CLASSES}
+    have = [sum(k.values()), k["put in"], k["interpretation"], k["borrowed"], k["found"], k["numerics"], k["given"],
+            price["whole"], price["rational"], price["algebraic"], price["modem"], price["switch"], price["measured"]]
+    assert said == have, (said, have)
+
+
+def test_the_articles_appendices_cover_the_package():
+    """Appendix A of the article lists every setting of the settings file, and appendix B every expected failure of
+    physics (all but test_one_text's), named by its test function: neither appendix can lose an entry or keep one the
+    package dropped."""
+    import ast
+    import pathlib
+    import re
+    from physics import config
+    root = pathlib.Path(__file__).resolve().parents[4]
+    plain = lambda f: re.sub(r"\\allowbreak\{\}|\\_", lambda m: "" if "allow" in m.group(0) else "_",
+                             (root / f).read_text())
+    a, b = plain("paper/article/A-the-ledger.tex"), plain("paper/article/B-not-reached.tex")
+    in_a = set(re.findall(r"^\\texttt\{([A-Za-z0-9_]+)\} &", a, re.M))
+    assert in_a == set(config.SETTINGS), (sorted(set(config.SETTINGS) - in_a), sorted(in_a - set(config.SETTINGS)))
+    here = pathlib.Path(__file__).resolve().parent
+    want = set()
+    for f in here.rglob("test_*.py"):
+        if f.name in ("test_targets.py", "test_one_text.py"):
+            continue
+        want |= {x.name for x in ast.walk(ast.parse(f.read_text())) if isinstance(x, ast.FunctionDef)
+                 and x.name.startswith("test_") and any("expected_failure" in ast.unparse(d) for d in x.decorator_list)}
+    modules = {f.stem for f in here.rglob("test_*.py")}
+    in_b = set(re.findall(r"\\texttt\{(test_[A-Za-z0-9_]+)\}", b)) - modules
+    assert want <= in_b, sorted(want - in_b)
+    assert in_b <= want, sorted(in_b - want)
+
+
 def main() -> int:
     tests = [(n, f) for n, f in sorted(globals().items()) if n.startswith("test_") and callable(f)]
     failed = 0

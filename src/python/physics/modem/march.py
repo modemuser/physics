@@ -5,6 +5,7 @@ place.
 from __future__ import annotations
 
 from physics.machine.tick import DAY  # a 30 is the day: thirty ticks
+from physics.counts import RANK
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -15,7 +16,7 @@ from physics.machine.tick import DAY  # a 30 is the day: thirty ticks
 def embed(root, n: int = 12):
     """An E8 root (simple-root coordinates) as a vector of E_n."""
     import numpy as np
-    return np.array(list(root) + [0] * (n - 8), dtype=float)
+    return np.array(list(root) + [0] * (n - RANK), dtype=float)
 
 
 def body_vector(roots, n: int = 12):

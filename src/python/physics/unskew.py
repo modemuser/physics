@@ -43,6 +43,7 @@ from physics import cube
 from physics import units as U
 from physics.e8 import first_numbers as F
 from physics.e8 import series as S
+from physics.counts import RANK, REFLECTIONS
 
 Vec = tuple  # four entries over the axes (T, L, M, Theta), whole or half-odd
 INF = float("inf")
@@ -485,7 +486,7 @@ def cell_numbers(cell: tuple[str, str], text: str = "") -> tuple[list[Number], l
 
 
 def _key(n: Number):
-    return (n.kind, None if n.value is None else round(float(sp.N(n.value, 30)), 12), n.text if n.value is None else "")
+    return (n.kind, None if n.value is None else round(float(sp.N(n.value, 30)), 12), n.text if n.value is None else "")  # number: 30 digits for sympy's N
 
 
 # ---- a storey's own numbers ---------------------------------------------------------------------------------------
@@ -512,9 +513,9 @@ def own_numbers(n: int) -> frozenset[float]:
     if n:
         det, inert = S.det_exact(n), S.inertia(n)
         vals |= {n, det, *inert}
-        if n >= 9:
-            vals.add(inert[0] - 8)                                   # the directions beside E8
-        if n <= 8:
+        if n >= REFLECTIONS:
+            vals.add(inert[0] - RANK)                                   # the directions beside E8
+        if n <= RANK:
             h = S.coxeter_order(n)
             vals |= {S.group_order(n), h, n * h // 2, F.largest_eigenvalue(n)}
         clocks = [d for d in S.clocks(n) if d > 1]
@@ -530,7 +531,7 @@ def own_numbers(n: int) -> frozenset[float]:
         vals |= {v for k, v in _born_values().items() if F.NUMBERS[k][0] == f"E{n}"}
         if n == FRACTION_AT:
             vals.add(sp.Rational(1, 2))
-    return frozenset(round(abs(float(sp.N(v, 30))), 12) for v in vals)
+    return frozenset(round(abs(float(sp.N(v, 30))), 12) for v in vals)  # number: 30 digits for sympy's N
 
 
 # ---- the audit ----------------------------------------------------------------------------------------------------
@@ -633,7 +634,7 @@ def audit() -> Audit:
         s = cp.storey
         if s is None:
             continue
-        holon = {round(abs(float(sp.N(x.value, 30))), 12) for kk in ("holon", "holons") for x in read.get((cp.row, kk), [])
+        holon = {round(abs(float(sp.N(x.value, 30))), 12) for kk in ("holon", "holons") for x in read.get((cp.row, kk), [])  # number: 30 digits for sympy's N
                  if x.value is not None}
         for x in cp.numbers:
             if x.kind in ("measured", "symbol only"):
@@ -645,7 +646,7 @@ def audit() -> Audit:
                 continue
             if x.kind == "algebraic" and x.birth == s:
                 continue
-            val = round(abs(float(sp.N(x.value, 30))), 12)
+            val = round(abs(float(sp.N(x.value, 30))), 12)  # number: 30 digits for sympy's N
             if val not in own_numbers(s):
                 noa.append(NoAnchor(cp.row, cp.column, x.text, x.kind, val in holon))
     counts = {"rows": len(rows), "columns": len(cols), "filled": filled, "cannot be": cannot, "open": open_,

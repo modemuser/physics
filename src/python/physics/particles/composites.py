@@ -81,7 +81,7 @@ def u_of(s: Sides) -> Fraction | None:
 
 
 def angle(s: Sides) -> Fraction | None:
-    """the angle per tick at u: alpha omega = (1 - u^2)/4"""
+    """the angle per tick at the sides' u: sigma_e sigma_o = (1 - u^2)/4 (the side shares, not alpha omega)"""
     u = u_of(s)
     return None if u is None else alpha_omega(u)
 

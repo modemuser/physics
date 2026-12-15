@@ -1,7 +1,7 @@
 """Which side of the modem each module stands on, and which sides it may read (run 2426).
 
-    math         physics.e8, physics.alphabet        the diagrams, roots and lattices; the durations and the shares;
-                                                     reads nothing of physics
+    math         physics.e8, physics.counts,         the diagrams, roots and lattices; the counts computed from them;
+                 physics.alphabet                    the durations and the shares; reads nothing of physics but math
     machine      physics.machine, physics.particles  E8 ticking, and the names of its roots
     modem        physics.modem, physics.stack        what stands at E9 between the counted and the measured
     space-time   physics.spacetime                   the complement at E12; takes the tick through the modem
@@ -24,6 +24,7 @@ import os
 SIDES: dict[str, str] = {
     "physics.e8": "math",
     "physics.alphabet": "math",
+    "physics.counts": "math",                        # the counts of the structure, computed from E8's objects
     "physics.units": "math",                         # the four axes, the constants as roots, exact definitions                       # the four durations and the shares: whole numbers and fractions
     "physics.machine": "machine",
     "physics.particles": "machine",
@@ -37,6 +38,7 @@ SIDES: dict[str, str] = {
     "physics.particles.family_ladder": "application",  # per-family invariants of place and hand; the mass law on them (run 2604)
     "physics.modem.rolling_triangle": "application",  # the rolling of colour and ring; reads the families' table (mixing, family_ladder) (run 2608)
     "physics.particles.koide_table": "application",   # the families' circulant with a diagonal: Koide's table (run 2609)
+    "physics.particles.neutrino_table": "application",  # Koide's table at the neutrinos' own pairs (ring|L0): the splitting ratio
     "physics.scoreboard": "application",   # the five data sets against the package: reads every side
     "physics.particles.colour_table": "application",  # Koide's table on family x colour, and the clock of two (run 2610)
     "physics.particles.angle_guesses": "application", # guesses for the quark angles from the sides, with their chance

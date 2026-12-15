@@ -429,6 +429,72 @@ def test_audit_missing_cell_every_computed_cell_is_filled() -> None:
         assert C.big_cell("light", f"E{n}", n) == ("---", ""), n
 
 
+# ---- the condensed sheets for the papers' appendix (paper/OUTLINE.md, "The sheets") ------------------------
+
+def test_the_condensed_sheet_has_e0_e1_to_e7_merged_e8_e9_e12_and_the_views() -> None:
+    """Sheet 1 condensed: the big sheet's rows against E0, E1 to E7 merged, E8, E9, E12 and the four views. A merged
+    column shows a row's first birth only: the first of its members, in order, that holds a value (E1 up to E7; at a
+    storey with two layers the anchor first: holon, projection, screen); "cannot be" where every member cannot be;
+    open where none has a cell. Every condensed cell is a big-sheet cell, taken whole."""
+    assert [k for k, _, _ in C.CONDENSED_COLUMNS] == ["E0", "E1-E7", "E8", "E9", "E12", *C.VIEWS]
+    members = {k: m for k, _, m in C.CONDENSED_COLUMNS}
+    assert members["E1-E7"] == tuple(f"E{n}" for n in range(1, 8))
+    assert members["E8"] == ("holon", "holons") and members["E9"] == ("projection", "waves")
+    assert members["E12"] == ("screen", "lens")
+    n_of = {k: n for k, n, _ in C.BIG_COLUMNS}
+    rows = [r for _, rs in C.BIG_GROUPS for r in rs]
+    for r in rows:
+        for key, ms in members.items():
+            cells = [(m, C.big_cell(r, m, n_of[m])) for m in ms]
+            values = [(m, c) for m, c in cells if c is not None and c != ("---", "")]
+            got, src = C.condensed_cell(r, key), C.condensed_source(r, key)
+            if values:
+                assert (src, got) == values[0], (r, key)
+            elif any(c is not None for _, c in cells):
+                assert got == ("---", "") and src is None, (r, key)
+            else:
+                assert got is None and src is None, (r, key)
+    assert C.condensed_source(r"$\varphi$", "E1-E7") == "E4"
+    assert C.condensed_source(r"$\sqrt3$", "E1-E7") == "E5"                 # its own clock at E6 is not a first birth
+
+
+def test_the_condensed_sheet_heads_its_columns_with_the_series() -> None:
+    """Above the rows, the series: det and signature (the form), the roots, the clocks (the Coxeter element), from
+    SERIES; a merged column shows its first and its last storey, a view none."""
+    assert [f for f, _ in C.CONDENSED_SERIES] == ["form", "roots", "Coxeter"]
+    assert C.condensed_series("E1-E7") == (1, 7) and C.condensed_series("E8") == (8,)
+    assert C.condensed_series("E0") == (0,) and C.condensed_series("E12") == (12,)
+    assert all(C.condensed_series(v) == () for v in C.VIEWS)
+
+
+def test_the_star_table_is_five_rows_by_four_columns_of_the_concept_sheet() -> None:
+    """Sheet 2, the four columns: energy, momentum, mass, velocity and inertia against the holon, the modem's
+    projection, Einstein and Newton. The star holds no cell of its own: every cell is a cell of the concept sheet
+    (ROWS), the inertia row the ones that point at the inertia test; open where the concept sheet has none."""
+    assert list(C.STAR) == ["energy", "momentum", "mass", "velocity", "inertia"]
+    assert [k for k, _ in C.STAR_COLUMNS] == ["holon", "projection", "einstein", "newton"]
+    every = [c for r in C.ROWS.values() for c in r.values() if c is not None]
+    for q, row in C.STAR.items():
+        assert list(row) == [k for k, _ in C.STAR_COLUMNS], q
+        for k, cell in row.items():
+            assert cell is None or cell in every, (q, k)
+            if q != "inertia":
+                assert cell == C.ROWS[q][k], (q, k)
+    inertia = [c for c in C.STAR["inertia"].values() if c is not None]
+    assert inertia and all(c[1].endswith("test_inertia_a_push_changes_the_lighter_ones_velocity_more") for c in inertia)
+
+
+def test_the_condensed_sheets_are_two_a3_pages() -> None:
+    """render_condensed: an A3 landscape document of two pages, sheet 1 condensed fitted to one page, then the star
+    table; no source printed (the cells point at their tests in the code, as on the big sheet)."""
+    tex = C.render_condensed()
+    assert r"a3paper,landscape" in tex and tex.count(r"\newpage") == 1
+    assert r"\src" not in tex and "test:" not in tex and "fn:" not in tex
+    assert tex.index("subjects by storeys") < tex.index("the four columns")
+    for q in C.STAR:
+        assert q in tex
+
+
 def main() -> int:
     for k, t in list(globals().items()):
         if k.startswith("test_"):

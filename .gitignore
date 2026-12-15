@@ -4,6 +4,8 @@ CLAUDE.local.md
 
 # The papers' PDFs: built by CI (job papers), attached to releases, served on the site
 /paper/*.pdf
+# The sheets compiled for the papers' appendix (tools/paper_sheets.py; CI's job papers compiles them first)
+/paper/sheets/*.pdf
 /paper/version.tex
 
 # The migration program (it holds the owner's address, private file names and the unscrubbed wording):
@@ -30,3 +32,6 @@ paper/*.toc
 
 # pip install -e leaves this beside the package
 *.egg-info/
+
+# the numbers census (tools/numwatch.py), local output
+.numwatch/

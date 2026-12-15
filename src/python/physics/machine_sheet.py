@@ -318,7 +318,7 @@ def value(t: str) -> sp.Expr:
     lambda_n as its digits from series.stretch_exact"""
     m = re.fullmatch(r"\\lambda_\{(\d+)\}", t)
     if m:
-        return sp.Float(S.stretch_exact(int(m.group(1))), 30)
+        return sp.Float(S.stretch_exact(int(m.group(1))), 30)  # number: 30 digits for sympy's Float
     return sp.sympify(_expr(t), locals={"I": alphabet.i_exact(), "E": alphabet.e_exact(), "PI": alphabet.half_turn_exact(),
                                         "PHI": alphabet.phi_exact()})
 
@@ -331,7 +331,7 @@ def key(t: str) -> tuple:
         return ("lambda", int(m.group(1)))
     try:
         v = value(t)
-        z = complex(sp.N(v, 30))
+        z = complex(sp.N(v, 30))  # number: 30 digits for sympy's N
     except (ValueError, TypeError, sp.SympifyError):
         return ("text", t)
     if v.is_Rational:

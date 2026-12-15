@@ -34,6 +34,7 @@ from physics.modem import screen
 from physics.machine import tick
 from physics.quantum import walk
 from physics.spacetime.net import box
+from physics.counts import RANK
 
 FloatArray = NDArray[np.float64]
 IntArray = NDArray[np.intp]
@@ -123,7 +124,7 @@ def light_charges_audit() -> dict[str, Any]:
         for n in neutron_like_roots:
             n_places = tuple(i for i, h in enumerate(chis) if e8.inner(n, h) == 1)
             if p_places == n_places:
-                diff = tuple(p[k] - n[k] for k in range(8))
+                diff = tuple(p[k] - n[k] for k in range(RANK))
                 if diff in e8.INDEX:
                     changers.add(diff)
 
@@ -245,7 +246,7 @@ def free_walk_kernel_audit(L: int = 64) -> dict[str, Any]:
 
     # Check large-r asymptotic pi * r * K_walk(r) -> 1
     r_test = np.sqrt(xi ** 2 + yi ** 2 + zi ** 2)
-    far_sel = sub & (r_test >= 30.0) & (r_test <= 50.0)
+    far_sel = sub & (r_test >= 30.0) & (r_test <= 50.0)  # number: the far window, r from 30 to 50 sites
     pi_r_k = (full_turn / 2) * r_test[far_sel] * kinf_walk[:n_chk, :n_chk, :n_chk][far_sel]
 
     return {

@@ -19,6 +19,7 @@ from numpy.typing import NDArray
 
 from physics.e8 import CARTAN, INDEX, ROOTS, Root, act, inner
 from physics.machine.tick import DAY, tick_matrix
+from physics.counts import RANK
 
 N_ROOTS = len(ROOTS)
 
@@ -26,9 +27,9 @@ N_ROOTS = len(ROOTS)
 @lru_cache(maxsize=None)
 def _e() -> tuple[tuple[int, ...], ...]:
     out: list[tuple[int, ...]] = []
-    for i in range(8):
+    for i in range(RANK):
         row: list[int] = []
-        for j in range(8):
+        for j in range(RANK):
             row.append(-1 if i == j or (i < j and int(CARTAN[i][j]) == -1) else 1)
         out.append(tuple(row))
     return tuple(out)
@@ -38,10 +39,10 @@ def eps(a: Root, b: Root) -> int:
     """The sign of [E_a, E_b] = eps(a, b) E_(a+b)."""
     e = _e()
     s = 0
-    for i in range(8):
+    for i in range(RANK):
         if a[i] % 2 == 0:
             continue
-        for j in range(8):
+        for j in range(RANK):
             if b[j] % 2 and e[i][j] == -1:
                 s += 1
     return -1 if s % 2 else 1
@@ -146,7 +147,7 @@ def tick_signs(order: int = DAY) -> tuple[int, ...]:
     W = tick_matrix()
     img = {r: act(W, r) for r in ROOTS}
     eta: dict[Root, int] = {}
-    simple = [tuple(1 if i == j else 0 for i in range(8)) for j in range(8)]
+    simple = [tuple(1 if i == j else 0 for i in range(RANK)) for j in range(RANK)]
     for i, s in enumerate(simple):
         eta[s] = -1 if (order == DAY and i == 0) else 1
     frontier = list(simple)

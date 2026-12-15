@@ -18,6 +18,7 @@ from fractions import Fraction
 
 from physics.e8 import ROOTS, Root, inner
 from physics.modem.screen import U2, five_chi
+from physics.counts import RANK
 
 CHRONON_WEIGHT = Fraction(1, 6)
 W_WEIGHT = Fraction(1, 2)
@@ -45,13 +46,13 @@ def light_charge(a: Root) -> Fraction:
 
 def photon_vector() -> tuple[Fraction, ...]:
     """The photon's direction in root coordinates: (1/6) sum_i chi_i + (1/2) u2."""
-    s = [sum(c[k] for c in five_chi()) for k in range(8)]
-    return tuple(CHRONON_WEIGHT * s[k] + W_WEIGHT * U2[k] for k in range(8))
+    s = [sum(c[k] for c in five_chi()) for k in range(RANK)]
+    return tuple(CHRONON_WEIGHT * s[k] + W_WEIGHT * U2[k] for k in range(RANK))
 
 
 def mixing_angle() -> Fraction:
     """sin^2 theta_W = |weak half|^2 / |photon|^2, lengths in E8's form."""
-    s = [sum(c[k] for c in five_chi()) for k in range(8)]
+    s = [sum(c[k] for c in five_chi()) for k in range(RANK)]
     y2 = CHRONON_WEIGHT ** 2 * inner(tuple(s), tuple(s))
     t2 = W_WEIGHT ** 2 * inner(U2, U2)
     return t2 / (t2 + y2)

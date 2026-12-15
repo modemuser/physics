@@ -26,14 +26,16 @@ import numpy as np
 from numpy.typing import NDArray
 
 from physics import alphabet, e8
+from physics.counts import ROOT_COUNT
 from physics.machine import tick
+from physics.counts import RANK
 
 R: NDArray[np.int64] = np.array(e8.ROOTS, dtype=np.int64)
 C: NDArray[np.int64] = np.array(e8.CARTAN, dtype=np.int64)
 _W: NDArray[np.int64] = np.array(tick.tick_matrix(), dtype=np.int64)
-WPERM: NDArray[np.int16] = np.array([e8.INDEX[tuple(int(v) for v in _W @ R[i])] for i in range(240)], dtype=np.int16)
-WINV: NDArray[np.int16] = np.empty(240, dtype=np.int16)
-WINV[WPERM] = np.arange(240, dtype=np.int16)
+WPERM: NDArray[np.int16] = np.array([e8.INDEX[tuple(int(v) for v in _W @ R[i])] for i in range(ROOT_COUNT)], dtype=np.int16)
+WINV: NDArray[np.int16] = np.empty(ROOT_COUNT, dtype=np.int16)
+WINV[WPERM] = np.arange(ROOT_COUNT, dtype=np.int16)
 _G0: NDArray[np.int64] = R @ (np.array(e8.THETA, dtype=np.int64) @ C)  # <alpha, theta>
 HOP: NDArray[np.int32] = _G0[WPERM].astype(np.int32)                    # g(alpha) = <W alpha, theta>
 U2: NDArray[np.int64] = np.array((1, 2, 2, 3, 2, 2, 1, 1), dtype=np.int64)       # W u2 = -u2 (CRY-1635)
@@ -45,7 +47,7 @@ LAYOUTS: dict[str, NDArray[np.int64]] = {
     'iii': np.array([[1, 0], [0, 1], [0, -1], [-1, 0]], dtype=np.int64),
 }
 RINGS = tick.rings()
-RING_OF: NDArray[np.int16] = np.zeros(240, dtype=np.int16)
+RING_OF: NDArray[np.int16] = np.zeros(ROOT_COUNT, dtype=np.int16)
 for _k, _ring in enumerate(RINGS):
     for _r in _ring:
         RING_OF[e8.INDEX[tuple(_r)]] = _k
@@ -113,13 +115,13 @@ def _clip_i64(arr: NDArray[np.int64], lo: int, hi: int) -> NDArray[np.int64]:
 
 def _period_tables() -> NDArray[np.int32]:
     """D60[p][a]: the move on the links of a chronon with root a over sixty ticks starting at a tick t = p mod 4."""
-    out = np.zeros((4, 240, 4), dtype=np.int32)
+    out = np.zeros((4, ROOT_COUNT, 4), dtype=np.int32)
     for p in range(4):
-        root = np.arange(240)
+        root = np.arange(ROOT_COUNT)
         for s in range(60):
-            out[p, np.arange(240), (p + s) % 4] += HOP[root]
+            out[p, np.arange(ROOT_COUNT), (p + s) % 4] += HOP[root]
             root = WPERM[root]
-        assert bool((root == np.arange(240)).all())
+        assert bool((root == np.arange(ROOT_COUNT)).all())
     return out
 
 
@@ -164,14 +166,14 @@ class Plate:
     def add_source(self, pixel: Sequence[int] | NDArray[Any]) -> None:
         """All 240 roots at one pixel."""
         p0 = np.asarray(pixel, dtype=np.int32).reshape(2)
-        pix_arr = np.empty((240, 2), dtype=np.int32)
+        pix_arr = np.empty((ROOT_COUNT, 2), dtype=np.int32)
         pix_arr[:, 0] = int(p0[0])
         pix_arr[:, 1] = int(p0[1])
-        self.add(pix_arr, np.arange(240, dtype=np.int16))
+        self.add(pix_arr, np.arange(ROOT_COUNT, dtype=np.int16))
 
     def add_gas(self, n: int, seed: int = 1) -> None:
         rng = np.random.default_rng(seed)
-        self.add(rng.integers(0, self.L, (n, 2)), rng.integers(0, 240, n))
+        self.add(rng.integers(0, self.L, (n, 2)), rng.integers(0, ROOT_COUNT, n))
 
     def add_disc(self, centre: Sequence[int] | NDArray[Any], radius: int, seed: int = 1, per_pixel: int = 4) -> None:
         rng = np.random.default_rng(seed)
@@ -183,7 +185,7 @@ class Plate:
         for off in range(per_pixel):
             pix[off::per_pixel, 0] = pts_x
             pix[off::per_pixel, 1] = pts_y
-        self.add(pix, rng.integers(0, 240, len(pix)))
+        self.add(pix, rng.integers(0, ROOT_COUNT, len(pix)))
 
     # -- the three resolutions ----------------------------------------------------------------------------------
     def step(self, n: int = 1) -> None:
@@ -455,8 +457,8 @@ def lifted_picture(plate: Plate, size: int, az: float, el: float, colour: str = 
     return picture(rho, gain)
 
 
-WPOW: NDArray[np.int16] = np.zeros((tick.DAY, 240), dtype=np.int16)
-WPOW[0] = np.arange(240, dtype=np.int16)
+WPOW: NDArray[np.int16] = np.zeros((tick.DAY, ROOT_COUNT), dtype=np.int16)
+WPOW[0] = np.arange(ROOT_COUNT, dtype=np.int16)
 for _t in range(1, tick.DAY):
     WPOW[_t] = WPERM[WPOW[_t - 1]]
 
@@ -470,7 +472,7 @@ def roots_of(name: str, places: tuple[int, ...] | None = None) -> list[int]:
 # -- pixels that act on each other: the one-way reflection (run 2142, arm B; a put-in, not from the records) -------
 PROD: NDArray[np.int32] = (R @ C @ R.T).astype(np.int32)                         # <a, b>
 REFL: NDArray[np.int16] = np.array(
-    [[e8.INDEX[tuple(int(v) for v in R[a] - PROD[a, b] * R[b])] for a in range(240)] for b in range(240)],
+    [[e8.INDEX[tuple(int(v) for v in R[a] - PROD[a, b] * R[b])] for a in range(ROOT_COUNT)] for b in range(ROOT_COUNT)],
     dtype=np.int16,
 )                               # REFL[b, a] = index of s_b(a)
 NEG: NDArray[np.int16] = np.array([e8.INDEX[tuple(int(-v) for v in r)] for r in R], dtype=np.int16)
@@ -478,11 +480,11 @@ NEG: NDArray[np.int16] = np.array([e8.INDEX[tuple(int(-v) for v in r)] for r in 
 
 def _palette() -> NDArray[np.uint8]:
     """A colour for each root; a root and its opposite share a hue (one chronon), the opposite is darker."""
-    line = np.minimum(np.arange(240, dtype=np.int16), NEG)
+    line = np.minimum(np.arange(ROOT_COUNT, dtype=np.int16), NEG)
     ids = {v: k for k, v in enumerate(sorted(set(int(x) for x in line.tolist())))}
-    pal = np.zeros((240, 3), dtype=np.uint8)
+    pal = np.zeros((ROOT_COUNT, 3), dtype=np.uint8)
     golden = alphabet.phi() - 1                 # the hue's golden step, 1/phi
-    for a in range(240):
+    for a in range(ROOT_COUNT):
         k = ids[int(line[a])]
         h = (k * golden) % 1.0
         r_c, g_c, b_c = colorsys.hsv_to_rgb(h, 0.75, 1.0 if a == int(line[a]) else 0.55)
@@ -521,7 +523,7 @@ class Mirror:
             self.marks.append(int(root))
 
     def random(self, seed: int = 1) -> None:
-        self.S[:] = np.random.default_rng(seed).integers(0, 240, (self.L, self.L)).astype(np.int16)
+        self.S[:] = np.random.default_rng(seed).integers(0, ROOT_COUNT, (self.L, self.L)).astype(np.int16)
 
     def seed(self, pixel: Sequence[int] | NDArray[Any], kind: int = -1) -> None:
         """Put at one pixel a root whose product with the pixel's own root is `kind` (+-1 spreads, 0 does not)."""
@@ -604,8 +606,8 @@ U2NEG: int = int(_u[SIGMA[_u] == -2][0])       # the two light-like roots, +-u2
 def _sign_table() -> NDArray[np.int8]:
     from physics import particles
     q = np.array([float(particles.particle(r).charge) for r in e8.ROOTS], dtype=np.float64)
-    neg_mask = np.arange(240, dtype=np.int16) < NEG
-    out = np.full(240, -1, dtype=np.int8)
+    neg_mask = np.arange(ROOT_COUNT, dtype=np.int16) < NEG
+    out = np.full(ROOT_COUNT, -1, dtype=np.int8)
     out[neg_mask] = 1
     nz = q != 0
     out[nz] = np.sign(q[nz]).astype(np.int8)
@@ -619,8 +621,8 @@ def _pure_table() -> NDArray[np.int8]:
     """PURE[a] = 2, 3 or 5 for a root whose thirty bits have that period and add to nought over the day: the roots of
     the A1, A2 and A4 the tick turns (CRY-973; 2, 6 and 20 roots), else 0."""
     g = np.array([BIT[WPOW[t]] for t in range(tick.DAY)], dtype=np.int32).T
-    out = np.zeros(240, dtype=np.int8)
-    for a in range(240):
+    out = np.zeros(ROOT_COUNT, dtype=np.int8)
+    for a in range(ROOT_COUNT):
         row = g[a]
         if int(row.sum()) == 0:
             for p in (2, 3, 5):
@@ -767,7 +769,7 @@ class FullHop:
     With x = 0 the first tick is the dots-only hop.  Back is by the kept past (few chronons)."""
 
     def __init__(self) -> None:
-        self.a: NDArray[Any] = np.zeros((0, 8), dtype=object)
+        self.a: NDArray[Any] = np.zeros((0, RANK), dtype=object)
         self.x: NDArray[Any] = np.zeros((0, 4), dtype=object)
         self.t: int = 0
         self.past: list[tuple[NDArray[Any], NDArray[Any]]] = []

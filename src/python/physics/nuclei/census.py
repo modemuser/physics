@@ -20,6 +20,7 @@ from physics import e8
 from physics import light
 from physics.modem import screen
 from physics.machine import tick
+from physics.counts import RANK
 
 
 def _eo_bits(r: e8.Root) -> tuple[int, int]:
@@ -53,7 +54,7 @@ def nucleus_objects() -> dict[str, Any]:
     places = list(screen.five_chi())
     neg_places = [e8.neg(h) for h in places]
     movers = [
-        tuple(places[i][k] - places[j][k] for k in range(8))
+        tuple(places[i][k] - places[j][k] for k in range(RANK))
         for i in range(5)
         for j in range(5)
         if i != j
@@ -86,7 +87,7 @@ def nucleus_objects() -> dict[str, Any]:
                 and e8.inner(p2, n2) == 0
             ):
                 closed_fours.append((p1, p2, n1, n2))
-    assert len(closed_fours) == 30
+    assert len(closed_fours) == 30  # number: 30 closed fours: a count of nucleon quadruples, built above
 
     return {
         "places": places,
@@ -134,8 +135,8 @@ def run_light_nucleus_audit() -> dict[str, Any]:
     for f4 in closed_fours:
         q_tot = sum((light.light_charge(r) for r in f4), Fraction(0, 1))
         f4_charges[str(q_tot)] += 1
-        s_vec = tuple(sum(r[k] for r in f4) for k in range(8))
-        place_hits = [i for i, h in enumerate(places) if s_vec == tuple(2 * h[k] for k in range(8))]
+        s_vec = tuple(sum(r[k] for r in f4) for k in range(RANK))
+        place_hits = [i for i, h in enumerate(places) if s_vec == tuple(2 * h[k] for k in range(RANK))]
         assert len(place_hits) == 1
         f4_place_indices[frozenset(f4)] = place_hits[0]
 
@@ -184,7 +185,7 @@ def run_light_nucleus_audit() -> dict[str, Any]:
         for r in f4:
             for a in single_ends:
                 if e8.inner(r, a) == -1:
-                    r_new = tuple(r[k] + a[k] for k in range(8))
+                    r_new = tuple(r[k] + a[k] for k in range(RANK))
                     if r_new in e8.INDEX:
                         single_end_root_hits += 1
                         single_end_target_profiles[f"{_classify(r)} + {_classify(a)} -> {_classify(r_new)}"] += 1
@@ -206,7 +207,7 @@ def run_light_nucleus_audit() -> dict[str, Any]:
         for r in fs:
             for m in movers:
                 if e8.inner(r, m) == -1:
-                    r_new = tuple(r[k] + m[k] for k in range(8))
+                    r_new = tuple(r[k] + m[k] for k in range(RANK))
                     cand = (fs - {r}) | {r_new}
                     if cand in f4_set and cand != fs:
                         mover_single_to_f4 += 1
@@ -226,8 +227,8 @@ def run_light_nucleus_audit() -> dict[str, Any]:
         for r1, r2 in itertools.combinations(members, 2):
             for m in movers:
                 if e8.inner(r1, m) == -1 and e8.inner(r2, m) == 1:
-                    r1_n = tuple(r1[k] + m[k] for k in range(8))
-                    r2_n = tuple(r2[k] - m[k] for k in range(8))
+                    r1_n = tuple(r1[k] + m[k] for k in range(RANK))
+                    r2_n = tuple(r2[k] - m[k] for k in range(RANK))
                     cand = (fs - {r1, r2}) | {r1_n, r2_n}
                     if cand in f4_set and cand != fs:
                         mover_pair_to_f4 += 1
@@ -237,7 +238,7 @@ def run_light_nucleus_audit() -> dict[str, Any]:
     for c in places:
         for s1 in (1, -1):
             for s2 in (1, -1):
-                v = tuple(s1 * c[k] + s2 * changer[k] for k in range(8))
+                v = tuple(s1 * c[k] + s2 * changer[k] for k in range(RANK))
                 if v in e8.INDEX:
                     chi_u2_roots.append(v)
 

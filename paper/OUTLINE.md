@@ -321,7 +321,7 @@ but no Lean theorem on the package's objects closes them. Do not call them Lean.
 
 **Key equations:**
 
-$$ds^2 = -N^2dt^2 + \psi^4\,(dx^2+dy^2+dz^2), \qquad N = \frac{1-u}{1+u},\ \ \psi = 1+u,\ \ u = \frac{M}{2\rho}; \qquad \Delta\phi = \frac{4M}{b},\quad \Delta\varpi = \frac{6\pi M}{p}$$
+$$ds^2 = -N^2dt^2 + \psi^4\,(dx^2+dy^2+dz^2), \qquad N = \frac{1-u}{1+u},\ \ \psi = 1+u,\ \ u = \frac{M}{2r}; \qquad \text{bending } \frac{4M}{b},\quad \Delta\varpi = \frac{6\pi M}{p}$$
 
 $$\delta Q = T\,dS,\ \ T = \frac{\kappa}{2\pi},\ \ S = \frac A4 \ \Longrightarrow\ G_{ab} + \Lambda g_{ab} = 8\pi G\,T_{ab}$$
 
@@ -462,7 +462,7 @@ follow. The quarks ask for more than the table gives; colour and the clock of tw
   `particles.test_koide_table::test_the_centre_and_arm_table_is_koides`, `test_paper::test_koide_two_thirds_for_every_phase_CRY_664`.
 - The phase: $\arg c = \alpha\omega = (1 - u^2)/4$ at the joined pairs' $|u|$, $2/9$ for the leptons ($|u| = 1/3$),
   taken in radians (the reading of a count as an arc, BOT-126). Computed exactly CRY-NEW-390, CRY-NEW-427.
-  `particles.test_koide_table::test_the_phase_is_alpha_omega_in_radians`, `test_paper::test_share_product_two_ninths_iff_u_is_one_third_CRY_1288_1508`.
+  `particles.test_koide_table::test_the_phase_is_the_side_share_product_in_radians`, `test_paper::test_share_product_two_ninths_iff_u_is_one_third_CRY_1288_1508`.
 - The package's Dirac table is this circulant without its diagonal ($d = 0$, $\arg c = $ a twelfth of the turn).
   Computed exactly. `particles.test_koide_table::test_the_dirac_table_is_the_circulant_without_diagonal`.
 - Target hit: Koide's $Q$ and Brannen's phase of the measured charged leptons, and $m_\mu/m_e$, $m_\tau/m_\mu$ within
@@ -568,7 +568,7 @@ Count: 5 claims.
 The text says the ledger in one sentence a level (abstract point 4: Coulomb and $\alpha$ in atoms, the nuclear well,
 which link order) and prints it in full in the sheets (below).
 
-**The expected failures** (37 on 15 Dec, each `@expected_failure(reason)` stating its target):
+**The expected failures** (66 on 15 Dec, in the nine groups of test_paper.LETTER_GROUPS, counted by the package; each `@expected_failure(reason)` stating its target):
 
 - A. The quark and family masses (21): `particles.test_colour_table::test_T1_the_down_quark_ratios`,
   `::test_T2_the_up_quark_ratios`, `::test_T3_the_quarks_koide_q`; `particles.test_koide_table::test_T4_the_order_with_the_states_on_the_families`,
@@ -631,7 +631,9 @@ paper when it fills a named law, an established result or a constant).
 Each level ends, after the references, with "The sheets": condensed cheat sheets generated from `physics.cheatsheet`
 and the package into `paper/sheets/*.tex` by one script, never typed, with a test that they are current. A cell is
 (LaTeX, source); the sheet holds no physics. Grey is open, white with a dash cannot be (its test says why). The note
-and the letter carry the condensed sheets, the article and the book the full ones.
+and the letter carry the condensed sheets, the article and the book the full ones; the note keeps its star table in the
+text and has no sheets of its own (it points to the letter's), so the table is not printed twice. Built by
+`tools/paper_sheets.py` into `paper/sheets/`, checked by `tests/test_paper_sheets.py`.
 
 **Sheet 1. The E series and the big sheet, condensed: subjects by storeys.**
 
@@ -655,7 +657,7 @@ and the letter carry the condensed sheets, the article and the book the full one
   `::test_inertia_a_push_changes_the_lighter_ones_velocity_more`, `modem.test_views::test_einstein_from_the_two_sides`,
   `::test_newton_is_the_slow_limit`, `modem.test_recoil::test_two_lights_back_to_back_weigh_four_e1_e2`.
 - Levels: the note's star table (five rows, four columns) in the text; the letter the same in the appendix; article
-  and book the full concept sheet (`cheatsheet.render` page 1).
+  and book the full concept sheet (`cheatsheet.render` page 3; page 1 is the E series, page 2 the cube).
 
 **Sheet 3. Computed against measured.**
 

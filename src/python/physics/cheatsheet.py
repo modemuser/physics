@@ -66,7 +66,7 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
         "holon": (r"the tick $W$, $W^{30}=1$: a day of 30 ticks", T + "laws/test_laws.py::test_CRY_080_recurrence_E8_returns_E9_does_not"),
         "holons": (r"shared clock: back after $\mathrm{lcm}(n_a,n_b)\mid30$ ticks; bonded $a+b$ divides it", T + "modem/test_modem.py::test_CRY_NEW_322_time_of_two_holons"),
         "waves": (r"clocks of 2, 3, 5; a root's period the lcm of those it lights", T + "modem/test_modem.py::test_period_is_ring_length"),
-        "projection": (r"$N=\alpha/\omega=e^{-2\eta}$, $\psi^2=(2\omega)^2$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
+        "projection": (r"$N=\sigma_o/\sigma_e=e^{-2\eta}$, $\psi^2=(2\sigma_e)^2$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
         "screen": (r"tick $t$ onto link $\ell(t)$", F + "modem.links.link"),
         "lens": (r"$N=e^{-2y}$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
         "einstein": (r"$d\tau=N\,dt$; $1+z=N_2/N_1$", T + "test_paper.py::test_dictionary_redshift_velocity_heat_walk_bell"),
@@ -79,7 +79,7 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
         "holons": (r"separation drifts as $a-b$: a year moves $(f_a-f_b)(1,1,1,1)$, along time", T + "modem/test_places.py::test_CRY_NEW_323_distance_of_two_holons"),
         "waves": (r"$\mathbf c=\sum_d\mathbf c_d$: the steady clock moves time only ($8\mid$ window); space is the clocks 2, 3, 5, none over the year",
                   T + "modem/test_momentum.py::test_CRY_NEW_332_distance_on_the_waves"),
-        "projection": (r"ruler $\psi^2=(2\omega)^2$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
+        "projection": (r"ruler $\psi^2=(2\sigma_e)^2$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
         "screen": (r"a place moves by its summed bit along the tick's link", T + "modem/test_places.py::test_a_proton_is_one_place_and_moves_as_its_root"),
         "lens": (r"$\psi=e^{y}\operatorname{sech}y=1+\tanh y$; $\Delta x'=\Delta x\cosh y+\Delta t\sinh y$, interval kept",
                  T + "modem/test_momentum_lens.py::test_CRY_NEW_331_distance_at_the_lens"),
@@ -94,7 +94,7 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
                   T + "modem/test_seesaw.py::test_one_tick_turns_the_seesaw_over"),
         "holons": (r"a push: $E_a\Delta u_a=-E_b\Delta u_b$", T + "modem/test_seesaw.py::test_inertia_a_push_changes_the_lighter_ones_velocity_more"),
         "waves": (r"$u=f s_2/15E$", T + "modem/test_seesaw.py::test_the_charges_are_the_day_sums_and_momentum_their_cross_term"),
-        "projection": (r"$u=\omega-\alpha=\tanh\eta=\sin\theta$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
+        "projection": (r"$u_s=\sigma_e-\sigma_o=\tanh\eta=\sin\theta$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
         "screen": (r"a boost rocks the seesaw, keeps $E_eE_o$",
                    T + "modem/test_seesaw.py::test_a_boost_rocks_the_seesaw_and_keeps_the_mass"),
         "lens": (r"depth $y=\tfrac12\ln(E_e/E_o)=\eta$, $u=\tanh y$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
@@ -140,14 +140,14 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
                   T + "modem/test_families_seesaw.py::test_the_families_split_by_the_golden_ratio"),
         "holons": (r"a pair: $m^2=m_a^2+m_b^2+4(E_e^aE_o^b+E_o^aE_e^b)$", T + "modem/test_seesaw.py::test_a_meeting_is_a_point_in_a_tetrahedron_of_four_corners"),
         "waves": (r"$m^2=E^2-p^2$ from $b_d$, $f$, $s_2$", T + "modem/test_seesaw.py::test_the_charges_are_the_day_sums_and_momentum_their_cross_term"),
-        "projection": (r"$m^2=B^2(1-u^2)=4B^2\alpha\omega$", T + "modem/test_seesaw.py::test_energy_momentum_and_mass_in_one_place_the_modems_projection"),
+        "projection": (r"$m^2=B^2(1-u_s^2)=4B^2\sigma_e\sigma_o$", T + "modem/test_seesaw.py::test_energy_momentum_and_mass_in_one_place_the_modems_projection"),
         "screen": (r"$m^2=(\sum c)^2-|c|^2$; a body two lights back to back: $3E_eE_o$",
                    T + "modem/test_seesaw.py::test_a_body_is_two_lights_back_to_back"),
         "lens": (r"carrier masses $D(y)=\sum_{d|30}\prod_{p|d}\mathrm{sech}^{2p}y\,D_d$: $y=0$ all, $y\to\infty$ steady",
                  T + "modem/test_modem.py::test_focus_limits"),
         "einstein": (r"$m^2=E^2-p^2$", T + "modem/test_views.py::test_einstein_from_the_two_sides"),
         "quantum": (r"Klein--Gordon shell; Dirac", T + "laws/test_laws.py::test_CRY_089_klein_gordon_mass_shell"),
-        "statistical": (r"$(m/B)^2=4\alpha\omega=\mathrm{Var}(\pm 1)$; slow $\langle E\rangle=m+\tfrac12 T$ ($e^{-E/T}$ put in)",
+        "statistical": (r"$(m/B)^2=4\sigma_e\sigma_o=\mathrm{Var}(\pm 1)$; slow $\langle E\rangle=m+\tfrac12 T$ ($e^{-E/T}$ put in)",
                         T + "thermo/test_kinematics_stat.py::test_CRY_NEW_268_mass_statistical"),
         "newton": (r"$m$; inertia $E_a\Delta u_a=-E_b\Delta u_b$",
                    T + "modem/test_seesaw.py::test_inertia_a_push_changes_the_lighter_ones_velocity_more"),
@@ -233,7 +233,7 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
         "holons": (r"summed sides: $1/T=\ln\frac{E_o^a+E_o^b}{E_e^a+E_e^b}$, the mediant; kept by recoil", T + "thermo/test_temperature.py::test_CRY_NEW_320_temperature_of_two_holons"),
         "waves": (r"$1/T=\ln\frac{15E-fs_2}{15E+fs_2}$ (the steady clock times the clock of two)",
                   T + "thermo/test_temperature.py::test_CRY_NEW_260_temperature_in_the_holon_and_waves"),
-        "projection": (r"$1/T=\ln(\alpha/\omega)=-2\eta$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
+        "projection": (r"$1/T=\ln(\sigma_o/\sigma_e)=-2\eta$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
         "screen": (r"'$t$ mod 4': $1/T=\ln\frac{c_0+c_2}{c_1+c_3}$; default order: 0 a year",
                    T + "thermo/test_temperature.py::test_CRY_NEW_261_temperature_on_the_screen_and_lens"),
         "lens": (r"$1/T=-2y$; Tolman $T_{\rm loc}=T_\infty e^{2y}$",
@@ -815,11 +815,11 @@ UNITS[8] = _storey(
 UNITS[9] = _storey(
     light=(r"$u=1$ at $\theta=\frac\pi2$", PROJ_NUMBERS),
     time=(r"$N=e^{-2\eta}$", _R("time", "projection")),
-    distance=(r"$\psi=2\omega$", _R("distance", "projection")),
+    distance=(r"$\psi=2\sigma_e$", _R("distance", "projection")),
     velocity=(r"$u=\sin\theta=\tanh\eta$", _R("velocity", "projection")),
     energy=(r"$B=E_e+E_o$", _R("energy", "projection")),
     momentum=(r"$Bu$", _R("momentum", "projection")),
-    mass=(r"$m^2=4B^2\alpha\omega$", _R("mass", "projection")),
+    mass=(r"$m^2=4B^2\sigma_e\sigma_o$", _R("mass", "projection")),
     charge=(r"$\alpha_{em}=\frac{1-u^2}{120}$; $\frac1{128}$ at $u=-\frac14$", FINE),
     gravity=(r"$\alpha_G=2^{-127}$ (put in)", CONSTANTS[r"$G$"]["holon"][1]),
     area=(r"$R=2M$, $A=16\pi M^2$", _R("area", "projection")),
@@ -1232,3 +1232,116 @@ def render() -> str:
              r"\noindent\scriptsize The column ties lists the concept rows of the first sheet that a constant links. Grey: nothing in the package yet. "
              r"Under each entry the test or function that holds it."]
     return "\n".join(head + page0 + page_cube + page1 + page2 + page3 + [r"\end{document}"]) + "\n"
+
+
+# ------------------------------------------------------------------------------------------- the condensed sheets
+# For the papers' appendix (paper/OUTLINE.md, "The sheets"): the note and the letter carry the big sheet condensed
+# (subjects by storeys: E0, E1 to E7 merged, E8, E9, E12, the views) and the star table (the four columns); the
+# article and the book the full sheets. A merged column shows a row's first birth only: the first of its members, in
+# order, that holds a value; at a storey with two layers the anchor comes first. Every cell is a big-sheet cell, whole.
+_N_OF = {k: n for k, n, _ in BIG_COLUMNS}
+CONDENSED_COLUMNS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
+    ("E0", r"$E_0$", ("E0",)),
+    ("E1-E7", r"$E_1$ to $E_7$", tuple(f"E{n}" for n in range(1, 8))),
+) + tuple((f"E{n}", rf"$E_{{{n}}}$", tuple(sorted(LAYERS_AT[n], key=lambda k, n=n: k != ANCHOR[n]))) for n in sorted(LAYERS_AT)) \
+  + tuple((k, _LABEL[k], (k,)) for k in VIEWS)
+_MEMBERS = {k: m for k, _, m in CONDENSED_COLUMNS}
+# the series above the rows: det and signature (the form), the roots, the clocks (the Coxeter element)
+CONDENSED_SERIES: tuple[tuple[str, str], ...] = (("form", "det, signature"), ("roots", "roots"), ("Coxeter", "clocks"))
+
+
+def condensed_source(row_name: str, key: str) -> str | None:
+    """the member column whose cell a condensed column shows for a row: its first that holds a value"""
+    for m in _MEMBERS[key]:
+        c = big_cell(row_name, m, _N_OF[m])
+        if c is not None and c != ("---", ""):
+            return m
+    return None
+
+
+def condensed_cell(row_name: str, key: str) -> tuple[str, str] | None:
+    """(mathematics, constants) of a row at a condensed column; ("---", "") where every member cannot be; None open"""
+    src = condensed_source(row_name, key)
+    if src is not None:
+        return big_cell(row_name, src, _N_OF[src])
+    return ("---", "") if any(big_cell(row_name, m, _N_OF[m]) is not None for m in _MEMBERS[key]) else None
+
+
+def condensed_series(key: str) -> tuple[int, ...]:
+    """the storeys whose series cells head a condensed column: its first and its last; none for a view"""
+    ns = sorted({_N_OF[m] for m in _MEMBERS[key] if _N_OF[m] is not None})
+    return (ns[0], ns[-1]) if len(ns) > 1 else tuple(ns)
+
+
+# The star table (Sheet 2, the four columns): holon | modem | Einstein | Newton, five rows, every cell a cell of ROWS.
+STAR_COLUMNS: tuple[tuple[str, str], ...] = (("holon", "holon"), ("projection", "modem"), ("einstein", "Einstein"),
+                                             ("newton", "Newton"))
+STAR: dict[str, dict] = {q: {k: ROWS[q][k] for k, _ in STAR_COLUMNS} for q in ("energy", "momentum", "mass", "velocity")}
+STAR["inertia"] = {"holon": ROWS["velocity"]["holons"], "projection": None, "einstein": None, "newton": ROWS["mass"]["newton"]}
+
+
+def _condensed_series_cell(key: str, field: str) -> str:
+    ns = condensed_series(key)
+    if not ns:
+        return ""
+    if any(SERIES[n].get(field) is None for n in ns):
+        return r"\cellcolor{open}"
+    if len(ns) == 1:
+        return SERIES[ns[0]][field][0]
+    return r"\newline ".join(rf"{{\itshape $E_{{{n}}}$:}} {SERIES[n][field][0]}" for n in ns)
+
+
+def _condensed_row_cell(row_name: str, key: str) -> str:
+    c = condensed_cell(row_name, key)
+    if c is None:
+        return r"\cellcolor{open}"
+    src = condensed_source(row_name, key)
+    maths, constants = c[0], _pop(src, c[1]) if src else c[1]
+    if key == "E1-E7" and src is not None:                       # the merged storeys: each cell names its storey
+        maths = rf"{{\itshape $E_{{{_N_OF[src]}}}$:}} " + maths
+    elif src is not None and src != _MEMBERS[key][0]:            # a storey's second layer: named
+        maths = rf"{{\itshape {_LABEL[src]}:}} " + maths
+    return rf"\cell{{{maths}}}{{{constants}}}"
+
+
+def render_condensed() -> str:
+    """the condensed sheets: an A3 landscape document of two pages, subjects by storeys and the four columns"""
+    head = [r"\documentclass{article}", r"\usepackage[a3paper,landscape,margin=1.2cm]{geometry}",
+            r"\usepackage{amsmath,amssymb,array,xcolor,colortbl,adjustbox}", r"\pagestyle{empty}",
+            r"\definecolor{open}{gray}{0.88}\definecolor{band}{rgb}{0.93,0.95,1}\definecolor{val}{rgb}{0.1,0.3,0.6}",
+            r"\newcommand{\cell}[2]{#1\par{\color{val}#2}}",
+            r"\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{3pt}", r"\begin{document}"]
+    width = {"E0": "1.6cm", "E1-E7": "7.0cm", "E8": "8.2cm", "E9": "8.2cm", "E12": "7.2cm"}     # wide and short: scaled to fit
+    keys = [k for k, _, _ in CONDENSED_COLUMNS]
+    spec = r">{\bfseries}p{2.8cm}|" + "|".join(
+        ("|" if k == VIEWS[0] else "") + rf">{{\raggedright\arraybackslash}}p{{{width.get(k, '7.4cm')}}}" for k in keys)
+    out = [r"\begin{center}{\LARGE\bfseries Holon theory: subjects by storeys}\\[4pt]",
+           r"{\small the big sheet condensed: $E_1$ to $E_7$ merged, each row at its first birth; the layers inside $E_8$, "
+           r"$E_9$ and $E_{12}$ merged, the anchor first}\end{center}",
+           r"\begin{adjustbox}{max width=\linewidth,max totalheight=\dimexpr\textheight-3cm\relax,center}\footnotesize",
+           r"\begin{tabular}{" + spec + "}",
+           " & " + " & ".join(rf"\textbf{{{lab}}}" for _, lab, _ in CONDENSED_COLUMNS) + r"\\ \hline\hline",
+           rf"\multicolumn{{{len(keys) + 1}}}{{l}}{{\cellcolor{{band}}\itshape the series}}\\ \hline"]
+    for field, label in CONDENSED_SERIES:
+        out.append(label + " & " + " & ".join(_condensed_series_cell(k, field) for k in keys) + r"\\ \hline")
+    for title, names in BIG_GROUPS:
+        out.append(rf"\multicolumn{{{len(keys) + 1}}}{{l}}{{\cellcolor{{band}}\itshape {title}}}\\ \hline")
+        for name in names:
+            out.append(BIG_LABEL.get(name, name) + " & " + " & ".join(_condensed_row_cell(name, k) for k in keys) + r"\\ \hline")
+    out.append(rf"\multicolumn{{{len(keys) + 1}}}{{l}}{{Black: the mathematics. {{\color{{val}}Blue: the constants}}, "
+               r"{\color{val}\bfseries bold} where one is born or storeys meet. In $E_1$ to $E_7$ each cell names its storey, "
+               r"in $E_8$, $E_9$ and $E_{12}$ the second layer is named. $^\dagger$ put in. Grey: open. --- cannot be.}\\")
+    out += [r"\end{tabular}", r"\end{adjustbox}", r"\newpage"]
+    spec2 = r">{\bfseries}p{2.2cm}|" + "|".join(r">{\raggedright\arraybackslash}p{5.4cm}" for _ in STAR_COLUMNS)
+    out += [r"\begin{center}{\LARGE\bfseries Holon theory: the four columns}\\[4pt]",
+            r"{\large holon $\to$ modem: the modulation; modem $\to$ Einstein: the projection, exact, both ways; "
+            r"Einstein $\to$ Newton: the slow limit, a series in $v$, one way}\end{center}", r"\vspace{8pt}",
+            r"\begin{adjustbox}{width=\linewidth,center}\renewcommand{\arraystretch}{1.6}", r"\begin{tabular}{" + spec2 + "}",
+            " & " + " & ".join(rf"\textbf{{{lab}}}" for _, lab in STAR_COLUMNS) + r"\\ \hline\hline"]
+    for q, row in STAR.items():
+        cells = [r"\cellcolor{open}" if row[k] is None else row[k][0] for k, _ in STAR_COLUMNS]
+        out.append(q + " & " + " & ".join(cells) + r"\\ \hline")
+    out += [r"\end{tabular}\end{adjustbox}", r"\par\vspace{10pt}",
+            r"\noindent\large Every cell is a cell of the concept sheet and points at the test that holds it. "
+            r"Grey: open, nothing in the package yet."]
+    return "\n".join(head + out + [r"\end{document}"]) + "\n"

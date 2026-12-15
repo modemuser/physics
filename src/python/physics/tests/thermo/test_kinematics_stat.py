@@ -38,7 +38,7 @@ def test_CRY_NEW_267_momentum_statistical() -> None:
 
 
 def test_CRY_NEW_268_mass_statistical() -> None:
-    """Holds: over all 240 roots, (m/B)^2 = 4 alpha omega = Var(+-1) exact; 1 on 128 rest roots, < 1 on 112 moving
+    """Holds: over all 240 roots, (m/B)^2 = 4 sigma_e sigma_o = Var(+-1) exact (the side shares); 1 on 128 rest roots, < 1 on 112 moving
     roots, 0 at u = +-1. In the slow Jaynes ensemble, <E> = m + T/2 and m = <p^2>/T."""
     import sympy as sp
 

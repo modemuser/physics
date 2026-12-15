@@ -15,6 +15,7 @@ from typing import Sequence
 import numpy as np
 
 from physics.modem import screen
+from physics.counts import ROOT_COUNT
 from physics.e8 import ROOTS, Root, act, inner
 from physics.machine.tick import DAY, bits, day_sum, tick_matrix, turn_of_four
 from physics.e8.series import spectral
@@ -119,11 +120,11 @@ LAMBDA12 = spectral(12)[0]
 
 
 def n_add(c: int) -> int:
-    return 240 - c
+    return ROOT_COUNT - c
 
 
 def n_mult(c: int, k: int) -> float:
-    return 240 - c - math.log(k) / math.log(LAMBDA12)
+    return ROOT_COUNT - c - math.log(k) / math.log(LAMBDA12)
 
 
 def summary(rows: Sequence[Sequence[int]]) -> dict[tuple[int, ...], int]:

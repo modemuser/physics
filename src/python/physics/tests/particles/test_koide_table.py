@@ -18,7 +18,8 @@ diagonal (d = 0); the missing piece is each family's own entry, d, of size sqrt2
   F1   the circulant law, exactly;
   F2   the family triangle x + lambda_j (run 2603) made into tables: the real Gram, the Hermitian Gram, the Gram with
        the tick's hand, and the centre-and-arm table |x| 1 + |lambda| (u P + conj(u) P^-1), each with its Q;
-  F3   the phase: arg c = alpha omega (hand_pairing, run 2576) in radians, not a rational part of the turn;
+  F3   the phase: arg c = sigma_e sigma_o, the fused pair's side product (hand_pairing, run 2576), in radians, not a
+       rational part of the turn (the side shares, not the tick shares alpha, omega: tests/modem/test_two_pairs.py);
   F4   CRY-664's object, the three events of two round the family cycle, built and compared;
   F5   the masses that follow, leptons and quarks, one round.
 
@@ -215,8 +216,10 @@ def test_the_centre_and_arm_table_is_koides() -> None:
 
 # ---- F3: the phase ---------------------------------------------------------------------------------------------------
 
-def test_the_phase_is_alpha_omega_in_radians() -> None:
-    """arg c = alpha omega = (1 - u^2)/4 at the joined pairs' |u| (hand_pairing): 2/9 for the leptons (|u| = 1/3);
+def test_the_phase_is_the_side_share_product_in_radians() -> None:
+    """arg c = sigma_e sigma_o = (1 - u^2)/4 at the joined pairs' side |u| (hand_pairing): 2/9 for the leptons
+    (|u| = 1/3). The name keeps 'alpha_omega' because paper/abstract.tex cites it; the product is of the side shares
+    (tests/modem/test_two_pairs.py::test_the_leptons_phase_reads_the_sides_of_the_fused_pair);
     entered as spiral(delta/turn), and delta/turn is not a ratio of whole numbers (the turn is transcendental)."""
     assert K.phase("leptons") == Fraction(2, 9)
     for s in ("leptons", "down", "up"):
@@ -231,8 +234,8 @@ def test_the_phase_is_alpha_omega_in_radians() -> None:
 # ---- F4: CRY-664's object ----------------------------------------------------------------------------------------------
 
 def test_the_phase_unit_is_a_setting() -> None:
-    """Reading alpha omega in radians is an interpretation counted once in config (family_phase_unit); read as a part
-    of the turn instead, the same alpha omega gives another table."""
+    """Reading sigma_e sigma_o in radians is an interpretation counted once in config (family_phase_unit); read as a
+    part of the turn instead, the same product gives another table."""
     from physics import config
     assert config.get("family_phase_unit") == "radian"
     T = K.table("leptons")
@@ -300,10 +303,10 @@ def test_T2_brannens_phase_for_the_charged_leptons() -> None:
 
 
 def test_T3_the_lepton_mass_ratios() -> None:
-    """Target (PDG): m_mu/m_e and m_tau/m_mu within 1e-3 (relative) of measured, from the same table."""
+    """Target (PDG): m_mu/m_e and m_tau/m_mu within 1e-4 (relative) of measured, from the same table."""
     e, mu, tau = K.masses("leptons")
     for p, m in zip((mu / e, tau / mu), _measured_lepton_ratios()):
-        assert abs(p / m - 1) < 1e-3
+        assert abs(p / m - 1) < 1e-4
 
 
 def test_T7_foots_angle_for_the_charged_leptons() -> None:
@@ -337,7 +340,7 @@ def _quark_target(sector: str) -> None:
 
 
 @expected_failure("the table's Q is 2/3 for every sector (r = 1), the down quarks' at one scale is about 0.74; the "
-                  "phase alpha omega at |u| = 1/51 is 650/2601 = 0.2499 against about 0.105")
+                  "phase sigma_e sigma_o at |u| = 1/51 is 650/2601 = 0.2499 against about 0.105")
 def test_T5_the_down_quarks() -> None:
     """Target (PDG, run to one scale): the down quarks' r and Brannen phase within two errors, from the same table at
     the sector's own |u| (hand_pairing's rule)."""
@@ -345,7 +348,7 @@ def test_T5_the_down_quarks() -> None:
 
 
 @expected_failure("the table's Q is 2/3 for every sector (r = 1), the up quarks' at one scale is about 0.87; the "
-                  "phase alpha omega at |u| = 5/47 is 546/2209 = 0.2472 against about 0.061")
+                  "phase sigma_e sigma_o at |u| = 5/47 is 546/2209 = 0.2472 against about 0.061")
 def test_T6_the_up_quarks() -> None:
     """Target (PDG, run to one scale): the up quarks' r and Brannen phase within two errors, from the same table at
     the sector's own |u| (hand_pairing's rule)."""

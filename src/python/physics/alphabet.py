@@ -12,11 +12,16 @@ The durations, each from the one before:
     BETH    ℶ  the year   120      four days, one frame on each of E12's four links (and the sum of E9's squared
                                    marks); its thing is the body delta
 
-The shares of a chronon with sides E_e, E_o (whole counts), B = E_e + E_o:
+The shares' formulas, for any two shares of one whole, written in alpha and omega:
 
-    alpha = E_o/B,  omega = E_e/B,  alpha + omega = 1
+    alpha + omega = 1
     u = omega - alpha,  N = alpha/omega = (1-u)/(1+u),  psi = 2 omega = 1 + u,  psi^2 = (1+u)^2,
     4 alpha omega = N psi^2 = 1 - u^2,  1/T = ln(alpha/omega)
+
+A root has two pairs of whole counts over a day (modem.two_pairs, tests/modem/test_two_pairs.py), and alpha, omega
+name only the first: its ticks (E, Q), alpha = E/DAY the empty ticks, omega = Q/DAY the ticks with a bit. Its sides
+(E_e, E_o), B = E_e + E_o, have the side shares sigma_o = E_o/B, sigma_e = E_e/B (shares()), u_s = sigma_e - sigma_o;
+the formulas read them in the alpha, omega slots (N = sigma_o/sigma_e, psi = 2 sigma_e, 4 sigma_e sigma_o = 1 - u_s^2).
 
 The full turn (15 Dec, run 2596): the 2 pi is one shared object, the full turn, together with i, e and 1:
 
@@ -48,7 +53,9 @@ element has c^15 = -1 (tests/test_turn.py). Every 2 pi of the package reads turn
 fraction of it (pi the half turn, pi/2 the quarter, pi/4 the eighth); tests/test_turn.py guards both.
 
 Exact Fractions wherever the value is rational; 1/T is a logarithm (a float). This module reads nothing of the
-package but the settings (config, read inside turn()): every side may read it (physics.sides puts it with the math).
+package but the counts (physics.counts, which reads E8 alone: the day, the hour and the year are computed there, never
+typed here) and the settings (config, read inside turn()): every side may read it (physics.sides puts it with the
+math).
 """
 from __future__ import annotations
 
@@ -58,10 +65,12 @@ import math
 from fractions import Fraction
 from typing import Any, Callable, Sequence
 
+from physics import counts
+
 ALEPH = 1                 # ℵ, the tick: one step of time
-DALETH = 30 * ALEPH       # ℸ, the day: thirty ticks, the order of the tick on E8
-GIMEL = DALETH // 3       # ℷ, the hour: a third of a day, ten ticks
-BETH = 4 * DALETH         # ℶ, the year: four days, one frame on each of the four links
+DALETH = counts.DAY       # ℸ, the day: thirty ticks, the order of the tick on E8 (physics.counts)
+GIMEL = counts.HOUR       # ℷ, the hour: a third of a day, ten ticks
+BETH = counts.YEAR        # ℶ, the year: four days, one frame on each of the four links (E9's squared marks)
 
 LETTERS: dict[str, int] = {"ℵ": ALEPH, "ℷ": GIMEL, "ℸ": DALETH, "ℶ": BETH}
 
@@ -198,7 +207,8 @@ def turn_atoms() -> frozenset:
 
 
 def shares(E_e: int, E_o: int) -> tuple[Fraction, Fraction]:
-    """(alpha, omega) of a chronon with sides E_e, E_o: alpha = E_o/B, omega = E_e/B, B = E_e + E_o."""
+    """(sigma_o, sigma_e), the side shares of a chronon with sides E_e, E_o: sigma_o = E_o/B, sigma_e = E_e/B,
+    B = E_e + E_o, in the order the shares' formulas take (alpha, omega); not the tick shares alpha, omega."""
     B = E_e + E_o
     return Fraction(E_o, B), Fraction(E_e, B)
 

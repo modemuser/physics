@@ -26,6 +26,7 @@ from numpy.typing import NDArray
 
 from physics import alphabet
 from physics.e8 import CARTAN, I8, ROOTS, word
+from physics.counts import RANK
 
 HUBLESS_ORDER: tuple[int, ...] = (2, 3, 5, 1, 6, 7, 8)
 PHI = alphabet.phi()          # the golden ratio, forced (no setting): 2 cos(turn/10)
@@ -127,25 +128,25 @@ def _nullspace(rows: list[list[Fraction]], n: int) -> list[list[Fraction]]:
 
 
 def _commuting_rows(gens: Sequence[Sequence[Sequence[Fraction]]]) -> list[list[Fraction]]:
-    """Rows of X g - g X = 0 in the 64 entries of X (row-major)."""
+    """Rows of X g - g X = 0 in the RANK^2 = 64 entries of X (row-major)."""
     rows = []
     for g in gens:
-        for i in range(8):
-            for j in range(8):
-                row = [Fraction(0)] * 64
-                for k in range(8):
-                    row[i * 8 + k] += Fraction(g[k][j])      # (X g)_ij = sum_k X_ik g_kj
-                    row[k * 8 + j] -= Fraction(g[i][k])      # (g X)_ij = sum_k g_ik X_kj
+        for i in range(RANK):
+            for j in range(RANK):
+                row = [Fraction(0)] * (RANK * RANK)
+                for k in range(RANK):
+                    row[i * RANK + k] += Fraction(g[k][j])      # (X g)_ij = sum_k X_ik g_kj
+                    row[k * RANK + j] -= Fraction(g[i][k])      # (g X)_ij = sum_k g_ik X_kj
                 rows.append(row)
     return rows
 
 
 def _as_mat(v: Sequence[Fraction]) -> QMat:
-    return [list(v[i * 8:(i + 1) * 8]) for i in range(8)]
+    return [list(v[i * RANK:(i + 1) * RANK]) for i in range(RANK)]
 
 
 def _mm(A: QMat, B: QMat) -> QMat:
-    return [[sum((A[i][k] * B[k][j] for k in range(8)), Fraction(0)) for j in range(8)] for i in range(8)]
+    return [[sum((A[i][k] * B[k][j] for k in range(RANK)), Fraction(0)) for j in range(RANK)] for i in range(RANK)]
 
 
 @lru_cache(maxsize=1)
@@ -154,27 +155,27 @@ def phi_matrix() -> Mat:
     solutions (Phi and 1 - Phi) the one acting as phi on the screen plane V(5,1)."""
     D = binary_icosahedral()
     gens = [g.tolist() for g in D[1:3]] + [g.tolist() for g in D[3:6]]
-    comm = _nullspace(_commuting_rows(gens), 64)
+    comm = _nullspace(_commuting_rows(gens), RANK * RANK)
     assert len(comm) == 8, len(comm)
     centre = _nullspace(_centre_rows(comm), len(comm))
     assert len(centre) == 2, len(centre)
-    Ys = [_as_mat([sum((c[m] * comm[m][k] for m in range(8)), Fraction(0)) for k in range(64)]) for c in centre]
-    one = [[Fraction(int(i == j)) for j in range(8)] for i in range(8)]
-    Y = next(y for y in Ys if any(y[i][j] != 0 for i in range(8) for j in range(8) if i != j) or
-             len({y[i][i] for i in range(8)}) > 1)
+    Ys = [_as_mat([sum((c[m] * comm[m][k] for m in range(8)), Fraction(0)) for k in range(RANK * RANK)]) for c in centre]
+    one = [[Fraction(int(i == j)) for j in range(RANK)] for i in range(RANK)]
+    Y = next(y for y in Ys if any(y[i][j] != 0 for i in range(RANK) for j in range(RANK) if i != j) or
+             len({y[i][i] for i in range(RANK)}) > 1)
     # Y^2 = p Y + q 1 in the two-dimensional centre
     Y2 = _mm(Y, Y)
-    i0, j0 = next((i, j) for i in range(8) for j in range(8) if i != j and Y[i][j] != 0)
+    i0, j0 = next((i, j) for i in range(RANK) for j in range(RANK) if i != j and Y[i][j] != 0)
     p = Y2[i0][j0] / Y[i0][j0]
     q = Y2[0][0] - p * Y[0][0]
-    assert all(Y2[i][j] == p * Y[i][j] + q * one[i][j] for i in range(8) for j in range(8))
+    assert all(Y2[i][j] == p * Y[i][j] + q * one[i][j] for i in range(RANK) for j in range(RANK))
     # Phi = s 1 + t Y with Phi^2 = Phi + 1: 2 s + t p = 1, t^2 (p^2 + 4 q) = 5
     disc = Fraction(5) / (p * p + 4 * q)
     t = _exact_sqrt(disc)
     cands = []
     for tt in (t, -t):
         s = (1 - tt * p) / 2
-        M = [[s * one[i][j] + tt * Y[i][j] for j in range(8)] for i in range(8)]
+        M = [[s * one[i][j] + tt * Y[i][j] for j in range(RANK)] for i in range(RANK)]
         assert all(x.denominator == 1 for row in M for x in row)
         cands.append(np.array([[int(x) for x in row] for row in M], dtype=np.int64))
     from physics.modem.screen import P5_plus
@@ -191,8 +192,8 @@ def _centre_rows(comm: list[list[Fraction]]) -> list[list[Fraction]]:
     prods = [[_mm(A, B) for B in mats] for A in mats]       # prods[m][n] = C_m C_n
     rows = []
     for n in range(8):
-        for i in range(8):
-            for j in range(8):
+        for i in range(RANK):
+            for j in range(RANK):
                 rows.append([prods[m][n][i][j] - prods[n][m][i][j] for m in range(8)])
     return rows
 
@@ -220,7 +221,7 @@ class Icosians:
             if np.linalg.matrix_rank(np.array(cols + [v])) > len(cols):
                 basis.append(g)
                 cols.append(v)
-            if len(basis) == 8:
+            if len(basis) == RANK:
                 break
         self.B = np.array(basis)                                  # (8, 8, 8)
         N = np.array(cols).T                                      # columns: B_k e
@@ -282,8 +283,8 @@ def galois_halves() -> tuple[NDArray[np.float64], NDArray[np.float64]]:
     """Orthogonal projectors onto Phi's phi and -1/phi eigenspaces (Phi is symmetric in the E8 form)."""
     Phi = phi_matrix().astype(np.float64)
     s5 = 2 * alphabet.phi() - 1                     # sqrt5 = 2 phi - 1
-    Pp = (Phi + (PHI - 1) * np.eye(8)) / s5
-    return Pp, np.eye(8) - Pp
+    Pp = (Phi + (PHI - 1) * np.eye(RANK)) / s5
+    return Pp, np.eye(RANK) - Pp
 
 
 def e8_form(x: Sequence[int], y: Sequence[int]) -> int:

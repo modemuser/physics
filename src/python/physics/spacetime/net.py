@@ -126,7 +126,7 @@ def box(L: int) -> Net:
 
 
 @alphabet.turn_cache(maxsize=4)
-def green_table(L_ref: int = 128, fit: tuple[float, float] = (10.0, 30.0)) -> tuple[NDArray[np.float64], int]:
+def green_table(L_ref: int = 128, fit: tuple[float, float] = (10.0, 30.0)) -> tuple[NDArray[np.float64], int]:  # number: the fit window of the far field, r from 10 to 30 sites
     """The infinite net's Green function G(dx, dy, dz), 0 <= d < L_ref/2: (pi/2) (1 - P)^-1 on a periodic box of side
     L_ref, with the constant and r^2 term of the periodic images removed by a least-squares fit to 1/r on `fit`, so that
     G -> 1/r far out. The atom's kernel K (atoms.on_the_net.kernel_table) is G / pi."""

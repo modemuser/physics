@@ -38,6 +38,7 @@ from physics.nuclei import census as light_nucleus
 from physics.machine.tick import bits
 from physics.nuclei.force import exchange as nf
 from physics.e8 import Root
+from physics.counts import RANK
 
 
 
@@ -50,7 +51,7 @@ def slot(root: Root) -> frozenset[int]:
     """The two places where the root's place-charge <a, h_k - s5/5> differs from the other three (-3/5 against 2/5
     for a nucleon root, +3/5 against -2/5 for a neutrino root)."""
     hs = places()
-    s5 = tuple(sum(h[i] for h in hs) for i in range(8))
+    s5 = tuple(sum(h[i] for h in hs) for i in range(RANK))
     q = [Fraction(e8.inner(root, h)) - Fraction(e8.inner(root, s5), 5) for h in hs]
     vals = sorted(set(q), key=q.count)
     out = frozenset(k for k in range(5) if q[k] == vals[0])
@@ -137,7 +138,7 @@ def eight_places() -> list[list[Root]]:
 def root_type(r: Root, eight: list[Root]) -> tuple[str, frozenset[Root]]:
     """A root's type and name on a set of eight places: place, six-filler (its two empty places), three-filler (its
     three filled places) or mover (its two places); an opposite takes its root's name."""
-    s = tuple(sum(h[i] for h in eight) for i in range(8))
+    s = tuple(sum(h[i] for h in eight) for i in range(RANK))
     g = e8.inner(r, s) // 3
     p = {h: e8.inner(r, h) for h in eight}
     if g < 0:
@@ -422,7 +423,7 @@ def higgs_relation_holds(p: Root, n: Root) -> bool:
     nu2 = next(v for v in neutrinos() if slot(v) == slot(e))
     rest = {0, 1, 2, 3, 4} - slot(nu) - slot(nu2)
     partner = tuple(x - y for x, y in zip(e, nu2)) in (W, -Root(W))
-    rel = tuple(x + y + z for x, y, z in zip(h, e, nu)) == (0,) * 8
+    rel = tuple(x + y + z for x, y, z in zip(h, e, nu)) == (0,) * RANK
     return bool(partner and rel and disjoint(slot(nu), slot(nu2)) and len(rest) == 1 and names[h][0] == "e^c")
 
 

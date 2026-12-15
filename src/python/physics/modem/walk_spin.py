@@ -56,7 +56,7 @@ from functools import lru_cache
 
 import numpy as np
 
-from physics import alphabet
+from physics import alphabet, counts
 from physics.alphabet import BETH
 from physics.e8 import CARTAN, ROOTS, THETA, Root, inner
 from physics.machine import tick
@@ -66,8 +66,8 @@ from physics.modem.modem import SCREEN_LINKS
 from physics import spacetime
 
 HANDS = 2
-LINKS = 4
-SPACE = 3
+LINKS = counts.LINKS
+SPACE = counts.SPACE
 CORNERS = ((1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1))   # the screen's tetrahedron (modem.modem)
 
 

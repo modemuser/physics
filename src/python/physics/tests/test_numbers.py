@@ -301,6 +301,82 @@ def test_top_modules() -> None:
         print(f"    {len(h):5d}  {rel}")
 
 
+# The counts that are named (physics.counts, 15 Dec): module code may no longer type them, nor the chronon's i.
+NAMED_COUNTS = {30: "counts.DAY", 120: "counts.YEAR", 240: "counts.ROOT_COUNT", 248: "counts.DIMENSION"}
+COUNT_HOMES = {"counts.py", "alphabet.py"}                    # where they are built; plus the ledger and the data
+
+
+def typed_counts_in_source(source: str) -> list[tuple[int, str]]:
+    """The literals of one module's source that type a named count (30, 120, 240, 248, as int or float, with either
+    sign) or the chronon's i (1j, written alphabet.i()), as (line, text). Numerics settings (by name, as in the rule
+    above) and lines with a `# number: <reason>` marker pass: a 30 of another meaning (thirty digits, iron-56's thirty
+    neutrons) says so on its line. 0j, numpy's complex zero, is no i."""
+    tree = ast.parse(source)
+    lines = source.splitlines()
+    skip = _skipped_values(tree)
+    hits: list[tuple[int, str]] = []
+
+    def marked(node: ast.AST) -> bool:
+        return any(MARKER in lines[i - 1] and lines[i - 1].split(MARKER, 1)[1].strip()
+                   for i in range(node.lineno, (node.end_lineno or node.lineno) + 1))
+
+    def visit(node: ast.AST) -> None:
+        if id(node) in skip:
+            return
+        if isinstance(node, ast.Constant) and type(node.value) in (int, float, complex):
+            v = node.value
+            typed = abs(v.imag) == 1 and v.real == 0 if isinstance(v, complex) else abs(v) in NAMED_COUNTS
+            if typed and not marked(node):
+                hits.append((node.lineno, ast.unparse(node)))
+            return
+        for child in ast.iter_child_nodes(node):
+            visit(child)
+
+    visit(tree)
+    return sorted(hits)
+
+
+def typed_counts() -> dict[str, tuple[tuple[int, str], ...]]:
+    """Every module (outside counts, alphabet, the ledger and the data) that types a named count or the i."""
+    out: dict[str, tuple[tuple[int, str], ...]] = {}
+    for d, dirs, files in os.walk(ROOT):
+        dirs[:] = sorted(x for x in dirs if x not in ("tests", "__pycache__"))
+        for f in sorted(files):
+            rel = os.path.relpath(os.path.join(d, f), ROOT).replace(os.sep, "/")
+            if not f.endswith(".py") or not _scanned(rel) or rel in COUNT_HOMES:
+                continue
+            with open(os.path.join(d, f), encoding="utf-8") as fh:
+                hits = typed_counts_in_source(fh.read())
+            if hits:
+                out[rel] = tuple(hits)
+    return out
+
+
+def test_typed_counts_rule_on_examples() -> None:
+    """The rule on hand-made lines: 30, 120, 240, 248 and 1j are typed counts; a numerics name or a marker passes."""
+    src = "\n".join([
+        "A = 30",                                   # the day, typed
+        "B = np.zeros(240)",                        # the roots, typed
+        "C = 248.0 - x",                            # the dimension, typed as a float
+        "D = -120",                                 # the year with a sign
+        "E = 2 * 1j",                               # the i, typed
+        "F = 0j + x",                               # numpy's complex zero: no i
+        "G = sp.N(v, 30)  # number: thirty digits for sympy",
+        "H = f(x, n_steps=240)",                    # numerics keyword
+        "K = 31",                                   # not a named count (test_no_new_bare_numbers sees it)
+    ])
+    assert [t for _, t in typed_counts_in_source(src)] == ["30", "240", "248.0", "120", "1j"]
+
+
+def test_module_code_types_no_named_count() -> None:
+    """Module code writes the day, the year, the roots and the dimension by name (physics.counts) and the chronon's i as
+    alphabet.i(): no 30, 120, 240, 248 or 1j outside counts.py, alphabet.py, config.py and the data modules."""
+    found = typed_counts()
+    msg = [f"{rel}:{line} {text}  (write {NAMED_COUNTS.get(abs(int(complex(text).real)) if 'j' not in text else 0, 'alphabet.i()')})"
+           for rel, hits in sorted(found.items()) for line, text in hits]
+    assert not msg, "\n".join(msg)
+
+
 def lower_baseline() -> int:
     """Write the lower counts; refuse to raise any. With no baseline yet, write the first one."""
     now = {rel: len(h) for rel, h in scan().items()}

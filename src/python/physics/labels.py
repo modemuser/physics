@@ -37,6 +37,7 @@ from physics.alphabet import ALEPH, BETH, DALETH, GIMEL
 from physics.nuclei import seesaws
 from physics.nuclei import spin_isospin
 from physics.e8 import Root
+from physics.counts import RANK
 
 Slot = frozenset
 
@@ -153,7 +154,7 @@ def _hour_pair(a: Root) -> tuple[Fraction, Fraction]:
     C = e8.CARTAN
 
     def ip(x: Root, y: Root) -> Fraction:
-        return sum((Fraction(x[i]) * int(C[i][j]) * Fraction(y[j]) for i in range(8) for j in range(8)), Fraction(0))
+        return sum((Fraction(x[i]) * int(C[i][j]) * Fraction(y[j]) for i in range(RANK) for j in range(RANK)), Fraction(0))
     gg, gw, ww = ip(g, g), ip(g, wg), ip(wg, wg)
     bg, bw = ip(v, g), ip(v, wg)
     det = gg * ww - gw * gw

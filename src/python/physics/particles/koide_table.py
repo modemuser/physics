@@ -37,8 +37,9 @@ cycle, H_(1,2) + H_(2,3) + H_(3,1) = 1 + s (u P + conj(u) P^-1): the identity is
 +-s on the diagonal cancel round the one sense of the cycle. It equals the centre-and-arm table divided by |x|: the
 event's s and the triangle's |lambda|/|x| are one number, 1/sqrt2, from two counts (two in a pair; three families).
 
-The phase. u = spiral(delta/turn) with delta = alpha omega = (1 - u_pair^2)/4 at the joined pairs' |u_pair|
-(particles.hand_pairing, run 2576): one tick of the observer's angle, in radians, 2/9 for the leptons. delta/turn is
+The phase. u = spiral(delta/turn) with delta = sigma_e sigma_o = (1 - u_pair^2)/4 at the joined pairs' side |u_pair|
+(particles.hand_pairing, run 2576): the product of the fused pair's side shares, in radians, 2/9 for the leptons. It
+reads the sides, not the ticks: the tick shares of the same pair give alpha omega = 6/25 (tests/modem/test_two_pairs.py). delta/turn is
 no ratio of whole numbers: the phase enters as the observer's angle, not as a part of the turn.
 
 The table of a sector (table) is the events of two at the sector's own phase: the table hand_pairing's "triangle" law
@@ -58,7 +59,7 @@ import numpy as np
 import sympy as sp
 from numpy.typing import NDArray
 
-from physics import alphabet, config
+from physics import alphabet, config, counts
 from physics.machine import trinification as TR
 from physics.modem import families_from_the_side as FS
 from physics.modem import family_wheel as FW
@@ -69,7 +70,7 @@ from physics.particles import mixing as X
 from physics.particles import quark_angle as QA
 
 FAMILIES = X.FAMILIES
-PAIR = 2                                 # an event of two joins two families
+PAIR = counts.PAIR                       # an event of two joins two families
 SECTORS = ("leptons", "down", "up")
 
 
@@ -332,7 +333,7 @@ def events_table(delta) -> sp.Matrix:
 # ---- the phase and the sector's table --------------------------------------------------------------------------------
 
 def phase(sector: str) -> Fraction:
-    """delta = alpha omega at the joined pairs' |u| (hand_pairing), in radians."""
+    """delta = sigma_e sigma_o, the side product at the joined pairs' |u| (hand_pairing), in radians."""
     (d,) = HP.rule_delta(sector)
     return d
 

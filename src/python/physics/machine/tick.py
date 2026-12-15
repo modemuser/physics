@@ -26,15 +26,14 @@ from typing import Sequence
 import numpy as np
 from numpy.typing import NDArray
 
-from physics.alphabet import BETH, DALETH, GIMEL
 from physics.e8 import CARTAN, I8, ROOTS, S, THETA, Root, act, inner, matrix_order, orbits, word
+from physics.counts import DAY, HOUR, RANK, REFLECTIONS, YEAR
 
 STANDARD_ORDER: tuple[int, ...] = (4, 2, 3, 5, 1, 6, 7, 8, 0)
 LITERAL_ORDER: tuple[int, ...] = (8, 7, 6, 5, 4, 3, 2, 1, 0)
-DAY = DALETH      # ℸ, the day: thirty ticks
-YEAR = BETH       # ℶ, the year: four days, a day in each of the four frames of the turn of four on E8, 120 ticks;
-                  # what lives a year is a body δ. It is the observer's period under the default link order (spacetime.durations)
-HOUR = GIMEL      # ℷ, the hour, ℸ/3: a third of a day, ten ticks
+# DAY (ℸ, the day: thirty ticks), YEAR (ℶ, the year: four days, a day in each of the four frames of the turn of four on
+# E8, 120 ticks; what lives a year is a body δ, the observer's period under the default link order, spacetime.durations)
+# and HOUR (ℷ, the hour, ℸ/3: ten ticks) are read from physics.counts, the alphabet's letters too.
 _THETA_ROW: NDArray[np.int64] = np.array(THETA, dtype=np.int64) @ CARTAN        # g = _THETA_ROW . (coordinates)
 
 
@@ -43,7 +42,7 @@ def applied(order: Sequence[int] = STANDARD_ORDER) -> tuple[int, ...]:
     (the tick W, E9's Coxeter element, the default), or with E9's node 0 taken back, 'eight reflections' (E8's own
     Coxeter element c' = s_theta W when node 0 is applied last; run 2597)."""
     from physics import config
-    assert sorted(order) == list(range(9))
+    assert sorted(order) == list(range(REFLECTIONS))
     element = config.get("tick_element")
     if element == "nine reflections":
         return tuple(order)
@@ -67,9 +66,9 @@ def all_orders() -> list[tuple[int, ...]]:
     """The 256 application orders of the nine reflections, one per orientation of E9's tree diagram."""
     edges = [(0, 8), (8, 7), (7, 6), (6, 5), (5, 4), (4, 3), (4, 2), (3, 1)]
     orders: set[tuple[int, ...]] = set()
-    for orient in itertools.product((0, 1), repeat=8):
-        succ: dict[int, list[int]] = {n: [] for n in range(9)}
-        indeg = {n: 0 for n in range(9)}
+    for orient in itertools.product((0, 1), repeat=len(edges)):
+        succ: dict[int, list[int]] = {n: [] for n in range(REFLECTIONS)}
+        indeg = {n: 0 for n in range(REFLECTIONS)}
         for (u, v), s in zip(edges, orient):
             a, b = (u, v) if s == 0 else (v, u)
             succ[a].append(b)
@@ -106,7 +105,7 @@ def day_vector(order: Sequence[int] = STANDARD_ORDER) -> tuple[int, ...]:
     """b = sum_{t<30} W^(-t) theta, so that f(alpha) = <alpha, b> [L CRY-056].
     Standard order: (3,6,8,15,10,6,3,1), <b,b> = 30, W b = b."""
     winv = word(tuple(reversed(applied(order))))
-    x, b = np.array(THETA, dtype=np.int64), np.zeros(8, dtype=np.int64)
+    x, b = np.array(THETA, dtype=np.int64), np.zeros(RANK, dtype=np.int64)
     for _ in range(DAY):
         b += x
         x = winv @ x

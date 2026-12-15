@@ -9,7 +9,8 @@ With F = sum_k sqrt(m_k) e^(-2 pi i k/3): A = (sum sqrt m)/3, r sqrt2 = 2|F|/(3A
 
 The holon's ladder. Each root a of E8 has two sides, the squared bits of its day on even and odd ticks (E_e, E_o)
 (machine.reflect.sides), and u = (E_e - E_o)/(E_e + E_o). Over the 240 roots |u| takes the values 0, 1/19, 1/5, 1/3,
-and the angle per tick at u is alpha omega = (1 - u^2)/4 (observer.Observer.angle_per_tick): 1/4, 90/361, 6/25, 2/9.
+and the angle per tick at u is the side product sigma_e sigma_o = (1 - u^2)/4 (observer.Observer.angle_per_tick):
+1/4, 90/361, 6/25, 2/9 (the side shares, not the tick shares alpha, omega: tests/modem/test_two_pairs.py).
 The leptons' delta is 2/9, at u = 1/3. A law of the package picks u by kind: every root of a kind has the same
 sides up to their exchange (u_by_kind): the quark doublet Q at 1/19, the lepton doublet L at 1/5, the leptoquark
 gauge roots X at 1/3, all singlets, gluons, W and ring roots at 0. So the lepton doublet's own u gives 6/25, and the
@@ -126,7 +127,8 @@ def heaviest_from_two(m1: float, m2: float, r: float, signs: tuple[int, int] = (
 # ------------------------------------------------------------------------------------------------ the holon's ladder
 
 def alpha_omega(u: Fraction) -> Fraction:
-    """the angle per tick at u: alpha omega = (1 - u^2)/4"""
+    """the angle per tick at u: (1 - u^2)/4, the product of the projection's two shares at u. Every caller in
+    particles passes a side u, so it is sigma_e sigma_o there; alpha omega only at a tick u (tests/modem/test_two_pairs)."""
     return (1 - u * u) / 4
 
 

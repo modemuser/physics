@@ -15,20 +15,21 @@ from numpy.typing import NDArray
 from physics import spacetime
 from physics.alphabet import BETH, DALETH
 from physics.e8 import series as S
+from physics.counts import RANK, REFLECTIONS
 
 
 def space_dim(n: int) -> int:
     """Number of spatial directions beside E8 in E_n (n >= 10): d = n - 9."""
     if n < 10:
         raise ValueError(f"Expected n >= 10, got {n}")
-    return n - 9
+    return n - REFLECTIONS
 
 
 def link_count(n: int) -> int:
     """Number of null links spanning the complement of E8 in E_n (n >= 9): k = n - 8."""
-    if n < 9:
+    if n < REFLECTIONS:
         raise ValueError(f"Expected n >= 9, got {n}")
-    return n - 8
+    return n - RANK
 
 
 def link_kinematics(counts: Sequence[int | Fraction], n: int) -> dict[str, Fraction]:

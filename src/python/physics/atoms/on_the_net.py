@@ -43,7 +43,7 @@ def watson_g0() -> float:
 
 
 @alphabet.turn_cache(maxsize=None)
-def kernel_table(L2: int = 128, fit: tuple[float, float] = (10.0, 30.0)) -> tuple[NDArray[np.float64], int]:
+def kernel_table(L2: int = 128, fit: tuple[float, float] = (10.0, 30.0)) -> tuple[NDArray[np.float64], int]:  # number: the fit window of the far field, r from 10 to 30 sites
     """The infinite net's K(dx, dy, dz), 0 <= d < L2/2, on the BCC sublattice: the Green function of 2(1 - cx cy cz) on a
     periodic box of side L2, with the constant and r^2 term of the periodic images removed by a fit to 1/(pi r) on `fit`
     (run 1933 did the same on a box of 256); pi the half turn."""

@@ -187,7 +187,7 @@ def walk_green_sum(L: int, n_steps: int, symmetric: bool = True) -> NDArray[np.f
     lat = box(L)
     T = alphabet.turn()
     inv_n = 1.0 / float(lat.n)
-    if n_steps <= 120:
+    if n_steps <= 120:  # number: 120 steps: where the walk sum turns from step-by-step to spectral
         steps = _SYM_STEPS if symmetric else _FWD_STEPS
         d = float(len(steps))
         cur = np.zeros(lat.n, dtype=np.float64)
@@ -235,7 +235,7 @@ def walk_green_sum(L: int, n_steps: int, symmetric: bool = True) -> NDArray[np.f
 @lru_cache(maxsize=4)
 def lattice_green_table(
     L_ref: int = 128,
-    fit: tuple[float, float] = (10.0, 30.0),
+    fit: tuple[float, float] = (10.0, 30.0),  # number: the fit window of the far field, r from 10 to 30 sites
 ) -> tuple[NDArray[np.float64], int]:
     """Infinite-lattice four-link walk Green's function G(dx, dy, dz) normalized so G ~ 1/r far out.
 
@@ -292,7 +292,7 @@ def analyze_potential_from_structure(L: int = 40, alpha: float | None = None) ->
     alpha_val = float(config.get("fk_alpha")) if alpha is None else float(alpha)
 
     # Verify literal real-space link-step walk sum equals spectral sum at N = 30 and N = 100
-    g_sym_30_real = walk_green_sum(L, 30, symmetric=True)
+    g_sym_30_real = walk_green_sum(L, 30, symmetric=True)  # number: a walk sum of 30 steps, checked against its spectral form
     g_sym_100_real = walk_green_sum(L, 100, symmetric=True)
     # Also verify exact spectral vs step-by-step at N = 30 directly
     T = alphabet.turn()                                  # pi/2 below is a quarter turn, pi a half turn
@@ -301,7 +301,7 @@ def analyze_potential_from_structure(L: int = 40, alpha: float | None = None) ->
     s30_k = np.zeros_like(lam_sym, dtype=np.float64)
     gen = (np.abs(lam_sym - 1.0) >= 1e-12) & (np.abs(lam_sym + 1.0) >= 1e-12)
     s30_k[np.abs(lam_sym + 1.0) < 1e-12] = 0.5
-    s30_k[gen] = (1.0 - lam_sym[gen] ** 30) / (1.0 - lam_sym[gen]) + 0.5 * (lam_sym[gen] ** 30)
+    s30_k[gen] = (1.0 - lam_sym[gen] ** 30) / (1.0 - lam_sym[gen]) + 0.5 * (lam_sym[gen] ** 30)  # number: the same 30-step sum in Fourier space
     g_sym_30_spec = (T / 4) * np.fft.ifftn(s30_k).real[lat.xs, lat.ys, lat.zs]
     real_vs_spectral_diff_30 = float(np.max(np.abs(g_sym_30_real - g_sym_30_spec)))
 
@@ -321,7 +321,7 @@ def analyze_potential_from_structure(L: int = 40, alpha: float | None = None) ->
     # Step-sum convergence on L = 40 (anchored at shell r in [8, 12] to 1/r, matching zero-mode constant)
     far_mask = (lat.r >= 8.0) & (lat.r <= 12.0)
     step_convergence: list[dict[str, float | int]] = []
-    for n_st in (30, 100, 300, 1000, 4000):
+    for n_st in (30, 100, 300, 1000, 4000):  # number: 30 steps: the first of the step counts in the convergence list
         g_raw = walk_green_sum(L, n_st, symmetric=True)
         shift = float(np.mean(1.0 / lat.r[far_mask] - g_raw[far_mask]))
         g_norm = g_raw + shift
@@ -867,7 +867,7 @@ def _run_signed_fk_from_seed(
             l1_diff = float(np.abs(cur_abs - prev_abs).sum())
             l1_diffs_t.append(l1_diff)
             prev_abs = cur_abs
-            if l1_diff < 1e-10 and step_idx >= 30:
+            if l1_diff < 1e-10 and step_idx >= 30:  # number: at least 30 steps before the imaginary-time walk may stop
                 break
         psi_net = _l2_normalize(psi_c.real.astype(np.float64))
         parity = float((psi_net * psi_net[lat.mirror]).sum())
@@ -1720,7 +1720,7 @@ def write_summary_svg(results: dict[str, Any], out_path: Path) -> None:
     # Panel 1: Radial profile FK 1s vs net 1s
     parts.append('<rect x="24" y="50" width="520" height="320" rx="8" fill="#161b22" stroke="#30363d"/>')
     parts.append('<text x="40" y="72" class="sub">1. Feynman-Kac 1s vs net Coulomb 1s (log10 p per site)</text>')
-    p1x, p1y, p1w, p1h = 70, 90, 455, 240
+    p1x, p1y, p1w, p1h = 70, 90, 455, 240  # number: drawing: the panel's height in pixels
     shells = s2["radial_profile"]
     r_max = max(float(sh["r"]) for sh in shells)
     lmin, lmax = -4.2, -0.5

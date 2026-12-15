@@ -55,13 +55,13 @@ Fock's sphere gives hydrogen's levels.
 
 The three families' table is forced by their cycle to Koide's form.
 % claim: Koide's form forced by the family cycle | physics.tests.particles.test_koide_table::test_a_hermitian_table_commuting_with_the_cycle_is_a_circulant
-Taking it as the sum of the events of two, with the observer's angle $\alpha\omega = 2/9$ as its phase, gives $m_\mu/m_e = 206.770$ and $m_\tau/m_\mu = 16.818$, within $10^{-4}$ of measured.
+Taking it as the sum of the events of two, with $2/9$ as its phase, the product of the shares of a joined lepton pair's even and odd ticks, gives $m_\mu/m_e = 206.770$ and $m_\tau/m_\mu = 16.818$, within $10^{-4}$ of measured.
 % number: 2/9 | physics.particles.koide_table:phase("leptons")
 % number: 206.770 | physics.particles.koide_table:lepton_ratios()[0]
 % number: 16.818 | physics.particles.koide_table:lepton_ratios()[1]
 % number: 10^{-4} | physics.particles.koide_table:lepton_ratio_deviation()
 % claim: the sum of the events of two | physics.tests.particles.test_koide_table::test_three_events_of_two_are_the_centre_and_arm_table
-% claim: the phase alpha omega = 2/9 | physics.tests.particles.test_koide_table::test_the_phase_is_alpha_omega_in_radians
+% claim: the phase sigma_e sigma_o = 2/9 | physics.tests.particles.test_koide_table::test_the_phase_is_the_side_share_product_in_radians
 % claim: the lepton mass ratios | physics.tests.particles.test_koide_table::test_T3_the_lepton_mass_ratios
 
 The counting below the modem is proven in Lean 4, and the rest is computed and tested in code.

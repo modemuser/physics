@@ -31,19 +31,21 @@ nuclear force is read in is open.
 """
 from __future__ import annotations
 
+import math
 from fractions import Fraction
 
 import numpy as np
 
 from physics.alphabet import DALETH
+from physics.counts import LINKS
 from physics.modem import durations as D
 from physics.nuclei import day_split
 from physics.nuclei.force import day_product as DP
 from physics.nuclei.seesaws import Root
 
 ORDER = "t mod 4"   # the order this force was found in (run 2423); see the docstring
-PERIOD = 60         # lcm(30, 4): its period
-MEAN = 900          # the SU(4) mean of the period product, 30^2 (the day product's is 30)
+PERIOD = math.lcm(DALETH, LINKS)   # lcm(30, 4): its period, the day and the order of four links
+MEAN = DALETH * DALETH             # the SU(4) mean of the period product, 30^2 (the day product's is 30)
 
 
 def frequency_parts(a: Root, b: Root) -> tuple[Fraction, Fraction, Fraction]:

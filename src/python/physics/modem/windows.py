@@ -27,11 +27,12 @@ from __future__ import annotations
 from dataclasses import dataclass
 from fractions import Fraction
 
+from physics import counts
 from physics.alphabet import ALEPH
 from physics.machine import tick
 from physics.modem import tick_laws
 
-DAY = tick.DAY
+DAY = counts.DAY
 
 
 @dataclass(frozen=True)

@@ -161,7 +161,7 @@ def coulomb_potential_and_force(
     q1: Fraction,
     q2: Fraction,
     alpha: float,
-    r_sites: tuple[int, ...] = (10, 20, 30, 40),
+    r_sites: tuple[int, ...] = (10, 20, 30, 40),  # number: 30 sites: one of the distances the Coulomb law is evaluated at
 ) -> dict[str, Any]:
     """Evaluate Coulomb V(r) = interaction(q1, q2, 1) * alpha * pi * K_walk(r), radial force -dV/dr, and Gauss check."""
     lat = net.box(32)

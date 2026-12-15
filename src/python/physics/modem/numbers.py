@@ -17,9 +17,9 @@ from itertools import product
 
 import numpy as np
 
-from physics import alphabet
+from physics import alphabet, counts
 
-INTEGERS = tuple(range(1, 13)) + (16, 24, 30, 60, 120, 240, 248)
+INTEGERS = tuple(range(1, 13)) + (16, 24, counts.DAY, 2 * counts.DAY, counts.YEAR, counts.ROOT_COUNT, counts.DIMENSION)
 IRRATIONAL_NAMES = ("pi", "phi", "e", "sqrt2", "sqrt3")
 
 

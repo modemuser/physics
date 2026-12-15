@@ -85,7 +85,9 @@ class Hinge:
 
 
 def from_counts(E: int, Q: int) -> Hinge:
-    """Up: u = (Q-E)/B, then N, psi^2, theta, phi [C CRY-1508].  Q = 0 has no clock (N undefined: None)."""
+    """Up: u = (Q-E)/B, then N, psi^2, theta, phi [C CRY-1508].  Q = 0 has no clock (N undefined: None).
+    Reads either pair of a root (modem.two_pairs): from_counts(E, Q), its ticks, gives the shares alpha, omega;
+    from_counts(E_o, E_e), its sides, gives the side shares sigma_o, sigma_e in the alpha, omega fields."""
     B = E + Q
     alpha, omega = Fraction(E, B), Fraction(Q, B)
     u = omega - alpha

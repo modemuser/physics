@@ -19,6 +19,7 @@ from numpy.typing import NDArray
 from physics.e8 import CARTAN, I8, THETA, Root, act, inner
 from physics.spacetime import cartan, form, null_links
 from physics.machine.tick import STANDARD_ORDER, day_sum, generation_day_sums, turn_of_four
+from physics.counts import RANK
 
 LINKS = null_links(12)
 
@@ -113,7 +114,7 @@ def _b_pieces(order: Sequence[int] = STANDARD_ORDER) -> tuple[NDArray[np.int64],
     from physics.machine.tick import day_vector
     b = np.array(day_vector(order), dtype=np.int64)
     c4i = np.rint(np.linalg.inv(turn_of_four())).astype(np.int64)
-    m_arr = sum((np.linalg.matrix_power(c4i, i) @ b for i in range(4)), np.zeros(8, dtype=np.int64))
+    m_arr = sum((np.linalg.matrix_power(c4i, i) @ b for i in range(4)), np.zeros(RANK, dtype=np.int64))
     m = [Fraction(int(x), 4) for x in m_arr]
     y = [Fraction(int(bi)) - mi for bi, mi in zip(b, m)]
     return b, c4i, m, y
@@ -132,9 +133,9 @@ def gram_for_cycles(order: Sequence[int] = STANDARD_ORDER) -> list[tuple[Fractio
     Rows are (30,24,22,24), (30,21,28,21), (30,25,20,25), each twice [C CRY-1470, CRY-1512]; their mean is the regular
     tetrahedron with c = 20/3 (every off-diagonal 70/3)."""
     _, _, m, y = _b_pieces(order)
-    m2 = sum((m[i] * int(CARTAN[i, j]) * m[j] for i in range(8) for j in range(8)), Fraction(0))
+    m2 = sum((m[i] * int(CARTAN[i, j]) * m[j] for i in range(RANK) for j in range(RANK)), Fraction(0))
     carriers = [I8[6], I8[7], -np.array(THETA, dtype=np.int64)]
-    d = [sum((y[i] * int(CARTAN[i, j]) * int(c[j]) for i in range(8) for j in range(8)), Fraction(0)) for c in carriers]
+    d = [sum((y[i] * int(CARTAN[i, j]) * int(c[j]) for i in range(RANK) for j in range(RANK)), Fraction(0)) for c in carriers]
     l1 = -sum(((3 - i) * d[i] for i in range(3)), Fraction(0)) / 4
     l_vec = [l1, l1 + d[0], l1 + d[0] + d[1], l1 + d[0] + d[1] + d[2]]
     rows: list[tuple[Fraction, ...]] = []

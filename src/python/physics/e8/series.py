@@ -19,6 +19,7 @@ from numpy.polynomial import polynomial as P  # type: ignore[import-untyped]
 from numpy.typing import NDArray
 
 from physics import alphabet
+from physics.counts import REFLECTIONS
 
 FloatArray = NDArray[np.float64]
 
@@ -92,7 +93,7 @@ def _degrees(nodes: tuple[int, ...], n: int) -> list[int] | None:
     table: dict[tuple[int, int, int], list[int]] = {
         (1, 2, 2): [2, 5, 6, 8, 9, 12],
         (1, 2, 3): [2, 6, 8, 10, 12, 14, 18],
-        (1, 2, 4): [2, 8, 12, 14, 18, 20, 24, 30],
+        (1, 2, 4): [2, 8, 12, 14, 18, 20, 24, 30],  # number: the degrees of E8's invariants listed by value, the last the Coxeter number (counts.COXETER_NUMBER)
     }
     return table.get((arms[0], arms[1], arms[2]))
 
@@ -239,7 +240,7 @@ def norm(n: int, v: tuple[int, ...]) -> int:
 def delta(n: int) -> tuple[int, ...]:
     """delta = theta + a_9, the null vector E9 adds (n >= 9)."""
     from physics.e8 import THETA
-    return tuple(THETA) + (1,) + (0,) * (n - 9)
+    return tuple(THETA) + (1,) + (0,) * (n - REFLECTIONS)
 
 
 def in_fundamental_set(n: int, v: tuple[int, ...]) -> bool:
@@ -335,7 +336,7 @@ def salem_factor(n: int):
 def is_salem(f) -> bool:
     """Reciprocal, irreducible, one root > 1, every other root on or inside the unit circle (digits of exact roots)."""
     c = f.all_coeffs()
-    roots = [complex(r) for r in f.nroots(n=30)]
+    roots = [complex(r) for r in f.nroots(n=30)]  # number: 30 digits for sympy's nroots
     outside = [r for r in roots if abs(r) > 1 + 1e-12]
     return (c == c[::-1] and f.is_irreducible and len(outside) == 1 and abs(outside[0].imag) < 1e-12
             and outside[0].real > 1)
@@ -345,7 +346,7 @@ def stretch_exact(n: int) -> float:
     """lambda_n: the largest root of the Salem factor (n >= 10), from the exact polynomial."""
     f = salem_factor(n)
     assert f is not None
-    return max(complex(r).real for r in f.nroots(n=30) if abs(complex(r).imag) < 1e-20)
+    return max(complex(r).real for r in f.nroots(n=30) if abs(complex(r).imag) < 1e-20)  # number: 30 digits for sympy's nroots
 
 
 def quadratic_subfields(h: int) -> set[int]:

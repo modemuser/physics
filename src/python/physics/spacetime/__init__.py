@@ -14,6 +14,7 @@ from typing import Any, Sequence
 
 from physics.e8 import THETA, hub_weight
 from physics.e8.en import cartan, coxeter   # the diagram's mathematics, in space-time's numbering
+from physics.counts import RANK, REFLECTIONS
 
 
 def det(M: Sequence[Sequence[int | Fraction]]) -> Fraction:
@@ -48,12 +49,12 @@ def form(n: int, u: Sequence[int | Fraction], v: Sequence[int | Fraction]) -> Fr
 
 def delta(n: int) -> tuple[int, ...]:
     """delta = a_9 + theta in E_n coordinates (null, orthogonal to E8)."""
-    return tuple(list(THETA) + [1] + [0] * (n - 9))
+    return tuple(list(THETA) + [1] + [0] * (n - REFLECTIONS))
 
 
 def complement_gram(n: int) -> list[list[int]]:
     """Gram of the complement in the basis (delta, a_10, ..., a_n): r = n - 8 vectors [C CRY-1511]."""
-    r = n - 8
+    r = n - RANK
     gram = [[0] * r for _ in range(r)]
     for i in range(1, r):
         gram[i][i] = 2
@@ -65,7 +66,7 @@ def complement_gram(n: int) -> list[list[int]]:
 def complement_gram_UA(n: int) -> list[list[int]]:
     """Gram in the basis (delta, delta' = a_10 + delta, e_1 = a_11 - delta, a_12, ...): U + A_(n-10),
     with <delta, delta'> = -1 and the A part the Cartan matrix of A_(n-10) [C CRY-1511]."""
-    r = n - 8
+    r = n - RANK
     b_mat = [[0] * r for _ in range(r)]
     b_mat[0][0] = 1
     b_mat[1][0] = b_mat[1][1] = 1
@@ -81,7 +82,7 @@ def complement_gram_UA(n: int) -> list[list[int]]:
 
 def is_U_plus_A(n: int) -> bool:
     """True if complement_gram_UA(n) is U (<delta,delta'> = -1, both null) orthogonal to the Cartan matrix of A_(n-10)."""
-    h_mat, r = complement_gram_UA(n), n - 8
+    h_mat, r = complement_gram_UA(n), n - RANK
     if h_mat[0][0] or h_mat[1][1] or h_mat[0][1] != -1:
         return False
     if any(h_mat[i][j] for i in range(2) for j in range(2, r)):
@@ -93,7 +94,7 @@ def is_U_plus_A(n: int) -> bool:
 def signature(n: int) -> tuple[int, int]:
     """(positive, negative) of the complement of E8 in E_n: (n-9, 1), exact.
     The A part is positive definite (leading minors), U adds (1,1)."""
-    h_mat, r = complement_gram_UA(n), n - 8
+    h_mat, r = complement_gram_UA(n), n - RANK
     a_mat = [row[2:] for row in h_mat[2:]]
     for k in range(1, len(a_mat) + 1):
         assert det([row[:k] for row in a_mat[:k]]) > 0
@@ -105,7 +106,7 @@ def null_links(n: int) -> list[tuple[int, ...]]:
     links: list[tuple[int, ...]] = [tuple(-x for x in delta(n))]
     for j in range(2, n - 7):
         prev = list(links[-1])
-        prev[8 + j - 1] -= 1
+        prev[RANK + j - 1] -= 1
         links.append(tuple(prev))
     return links
 
@@ -147,7 +148,7 @@ def two_ninths_vector(n: int = 12) -> tuple[tuple[Fraction, ...], Fraction]:
     """((w - omega_4)/(n - 3)) and its squared length (14 - n)/(n - 3); 2/9 at E12 [C CRY-1513].
     omega_4 is E8's hub weight (squared length 30), orthogonal to w."""
     w, _ = observer_time(n)
-    om = [Fraction(x) for x in hub_weight()] + [Fraction(0)] * (n - 8)
+    om = [Fraction(x) for x in hub_weight()] + [Fraction(0)] * (n - RANK)
     v = tuple((Fraction(w[i]) - om[i]) / (n - 3) for i in range(n))
     return v, form(n, v, v)
 
@@ -175,8 +176,8 @@ def has_step(k: int) -> bool:
 
 def stage_table(nmax: int = 17) -> list[dict[str, Any]]:
     """Rows for E9..E_nmax: links k = n - 8, space + time = (n - 9) + 1, whether the step is one step."""
-    return [dict(n=n, links=n - 8, space=n - 9, time=1, step=has_step(n - 8), turns=turns_available(n - 8))
-            for n in range(9, nmax + 1)]
+    return [dict(n=n, links=n - RANK, space=n - REFLECTIONS, time=1, step=has_step(n - RANK), turns=turns_available(n - RANK))
+            for n in range(REFLECTIONS, nmax + 1)]
 
 
 def stages_of_our_kind(k: int = 8, m: int = 4) -> int:
@@ -191,7 +192,7 @@ def link_stacks(n: int = 12) -> list[list[list[Fraction]]]:
     """Each null link carries its own stack over the one E8: with delta_j = -n_j (null, orthogonal to E8) and
     a_0 = delta_j - theta, the roots a_0, a_1..a_8 have the Cartan matrix of affine E8 (E9). Returns the n - 8 matrices."""
     theta = tuple(d - (1 if i == 8 else 0) for i, d in enumerate(delta(n)))
-    simple = [tuple(1 if k == i else 0 for k in range(n)) for i in range(8)]
+    simple = [tuple(1 if k == i else 0 for k in range(n)) for i in range(RANK)]
     out: list[list[list[Fraction]]] = []
     for link in null_links(n):
         a0 = tuple(-x - t for x, t in zip(link, theta))

@@ -28,12 +28,13 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics import e8
+from physics import counts, e8
 from physics.machine import tick
 from physics.modem import links as L
 from physics.spacetime import durations as ST
+from physics.counts import RANK
 
-DAY: int = tick.DAY                               # the machine's day, as the modem passes it on
+DAY: int = counts.DAY                             # the machine's day, as the modem passes it on
 LINKS, STEP, FOUR = ST.LINKS, ST.STEP, ST.FOUR    # space-time's own
 SHARED: int = ST.shared(DAY)                      # 2: what the day and the default order share
 PERIOD: int = ST.period(DAY)                      # 120, the machine's year
@@ -56,7 +57,7 @@ def link_map(window: int, start: int = 0, order: str = L.DEFAULT) -> np.ndarray:
     W = np.array(tick.tick_matrix(), dtype=np.int64)
     row = np.array(e8.THETA, dtype=np.int64) @ np.array(e8.CARTAN, dtype=np.int64)
     r = row @ np.linalg.matrix_power(W, (start + 1) % tick.DAY)
-    M = np.zeros((LINKS, 8), dtype=np.int64)
+    M = np.zeros((LINKS, RANK), dtype=np.int64)
     for t in range(start, start + window):
         M[L.link(t, order)] += r
         r = r @ W
@@ -68,7 +69,7 @@ def per_link(root: e8.Root | tuple, window: int, start: int = 0, order: str = L.
     window: c_j = sum of its bits <W^(t+1) a, theta> over the ticks t of the window on link j; c = link_map(...) a."""
     M = _link_map_cached(window, start, order)
     v = [Fraction(x) for x in root]
-    return tuple(sum((Fraction(int(M[j, i])) * v[i] for i in range(8)), Fraction(0)) for j in range(LINKS))
+    return tuple(sum((Fraction(int(M[j, i])) * v[i] for i in range(RANK)), Fraction(0)) for j in range(LINKS))
 
 
 @functools.lru_cache(maxsize=None)
@@ -115,7 +116,7 @@ def clock_moves(root: e8.Root | tuple, window: int, start: int = 0, order: str =
     out = {}
     for d in modulation.CARRIERS:
         P = modulation.projector(d)
-        piece = [sum((P[i][k] * a[k] for k in range(8)), Fraction(0)) for i in range(8)]
+        piece = [sum((P[i][k] * a[k] for k in range(RANK)), Fraction(0)) for i in range(RANK)]
         out[d] = per_link(tuple(piece), window, start, order)
     return out
 

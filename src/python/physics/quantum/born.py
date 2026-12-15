@@ -26,6 +26,7 @@ from numpy.typing import NDArray
 
 from physics import e8
 from physics.machine import tick as machine_tick
+from physics.counts import RANK
 
 BORROWED_LAWS: tuple[str, ...] = ("law_born_rule",)
 
@@ -77,7 +78,7 @@ def frames() -> tuple[tuple[int, ...], ...]:
     out: list[tuple[int, ...]] = []
 
     def grow(clique: list[int], cand: frozenset[int]) -> None:
-        if len(clique) == 8:
+        if len(clique) == RANK:
             out.append(tuple(clique))
             return
         for j in sorted(cand):
@@ -98,7 +99,7 @@ def frame_matrix() -> Mat:
     return a
 
 
-_IDX = [(i, j) for i in range(8) for j in range(i, 8)]
+_IDX = [(i, j) for i in range(RANK) for j in range(i, RANK)]
 
 
 def _quadratic_row(x: NDArray[np.float64]) -> NDArray[np.float64]:
@@ -143,7 +144,7 @@ def reading(state: Mat, line: NDArray[np.float64]) -> float:
 
 def _sym(m: NDArray[np.float64]) -> Mat:
     """The symmetric 8 x 8 matrix of the 36 entries M_ij (i <= j)."""
-    out = np.zeros((8, 8), dtype=np.float64)
+    out = np.zeros((RANK, RANK), dtype=np.float64)
     for k, (i, j) in enumerate(_IDX):
         out[i, j] = out[j, i] = m[k]
     return out

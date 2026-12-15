@@ -99,7 +99,8 @@ def from_u(u: float | Fraction) -> Observer:
 
 
 def from_counts(E: int, Q: int) -> Observer:
-    """E empty ticks, Q ticks with a bit (both > 0)."""
+    """E empty ticks, Q ticks with a bit (both > 0); or a root's sides (E_o, E_e), as the views call it
+    (modem.two_pairs: y = (1/2) ln(Q/E) then reads the side shares)."""
     return Observer(0.5 * math.log(Q / E))
 
 

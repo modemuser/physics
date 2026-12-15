@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from fractions import Fraction
 
 from physics.machine.tick import DAY  # a 30 is the day: thirty ticks
+from physics.counts import REFLECTIONS
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -45,7 +46,7 @@ def tick_order_in_En(n: int = 12, extra_first: bool = False) -> tuple[int, ...]:
     0-based indices, with the nodes 10..n appended (or put first)."""
     from physics.machine.tick import STANDARD_ORDER
     nine = tuple(8 if k == 0 else k - 1 for k in STANDARD_ORDER)
-    extra = tuple(range(9, n))
+    extra = tuple(range(REFLECTIONS, n))
     return extra + nine if extra_first else nine + extra
 
 

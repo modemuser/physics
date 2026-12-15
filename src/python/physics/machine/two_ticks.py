@@ -30,16 +30,16 @@ import numpy as np
 import sympy as sp
 from numpy.typing import NDArray
 
-from physics import config
+from physics import config, counts
 from physics import particles as P
 from physics.alphabet import DALETH as DAY, GIMEL as HOUR
 from physics.e8 import CARTAN, I8, INDEX, ROOT_ARRAY, ROOTS, Root, act, inner, reflection, word
 from physics.machine import tick as TK
 
-CLOCKS: tuple[int, ...] = (2, 3, 5)           # the primes of the day
+CLOCKS: tuple[int, ...] = counts.CLOCKS       # the primes of the day
 RANK = len(CARTAN)
-HALF = DAY // 2                               # the half day: W^HALF is the clock of two alone
-FIFTH = DAY // 5                              # W^FIFTH is the clock of five alone
+HALF = counts.HALF_DAY                        # the half day: W^HALF is the clock of two alone
+FIFTH = DAY // counts.CLOCK_OF_FIVE           # W^FIFTH is the clock of five alone
 X = sp.symbols("x")
 
 

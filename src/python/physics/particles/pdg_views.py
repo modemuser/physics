@@ -6,8 +6,10 @@ A comparison exists in one place, `COMPARISONS` below; the tests that compare wi
     key, name, law       a short key, a plain name, the law as a short LaTeX formula
     predict              a callable into the package that gives the prediction (never a typed value)
     pdg, measure         the PDG ids read from particles.measured, and how the measured side is made of them
-    tolerance            within n sigma, within a relative bound, above a lower limit, or off on purpose (with its
-                         reason, and the band its test pins the miss in)
+    tolerance            within n sigma, within a relative bound, above a lower limit, or a target row: a measured
+                         value the package does not reach yet, with its reason; the row still shows the number, and
+                         its agreement (within the PDG's error, or above its limit) is a test marked an expected
+                         failure (tests/particles/test_pdg_views.py), never a band pinned round the miss
     tests                the tests that assert through the row ('path/test_file.py::test_name' under physics.tests)
     covers               the headline PDG ids the row predicts (HEADLINE, the coverage)
 
@@ -18,7 +20,7 @@ A comparison exists in one place, `COMPARISONS` below; the tests that compare wi
     to_json()     the status data for the site, shaped like the NIST data (chart, title, counts, coverage, rows)
 
 Status of a row: 'within error' when |pull| <= 1, 'within 1%' when |rel| <= 1/100, 'within limit' when a prediction
-lies above a lower limit, else 'off'. Off rows are kept and shown.
+lies above a lower limit, else 'off'. Target rows are kept and shown (in the JSON as 'off', with their reason).
 """
 from __future__ import annotations
 
@@ -177,10 +179,9 @@ def _neutron_step() -> float:
 
 @dataclass(frozen=True)
 class Tolerance:
-    kind: str                                   # 'sigma', 'rel', 'limit', 'off'
+    kind: str                                   # 'sigma', 'rel', 'limit', 'target'
     bound: float | None = None                  # n sigma, or the relative bound
-    reason: str = ""                            # for 'off': why it is off
-    band: tuple[float, float] | None = None     # for 'off': the band the test pins the miss in
+    reason: str = ""                            # for 'target': why the package does not reach it yet
 
 
 def sigma(n: float) -> Tolerance:
@@ -195,8 +196,10 @@ def above_limit() -> Tolerance:
     return Tolerance("limit")
 
 
-def off(reason: str, miss_tol: tuple[float, float] | None = None) -> Tolerance:
-    return Tolerance("off", None, reason, miss_tol)
+def target(reason: str) -> Tolerance:
+    """A target row: the PDG's value within its error (or above its limit) is the target; the package does not reach it
+    yet, for `reason`. Its agreement is an expected failure in the tests; no band is set round the miss."""
+    return Tolerance("target", None, reason)
 
 
 @dataclass(frozen=True)
@@ -257,8 +260,8 @@ COMPARISONS: tuple[Comparison, ...] = (
     Comparison("sin2_theta_eff", "weak mixing angle at the hinge against the effective angle at the Z",
                r"\sin^2\theta_W=\alpha\omega=\frac{1-u^2}{4}=\frac{15}{64}\quad(u=-\tfrac14)",
                unification.hinge_weak_angle, ("S044SEF",), _first,
-               off("15/64 is read at the hinge; the PDG's effective angle at the Z lies 1.25 per cent below it "
-                   "(no running from the hinge to the Z in the package yet)", miss_tol=(0.012, 0.013)),
+               target("15/64 is read at the hinge; the PDG's effective angle at the Z is not (no running from the "
+                      "hinge to the Z in the package yet)"),
                ("test_layers_sheet.py::test_target_the_effective_weak_angle_at_the_z_from_the_package_is_the_pdgs",),
                ("S044SEF",)),
     Comparison("w_z_mass_ratio", "W to Z mass ratio from the hinge's weak angle, on shell",
@@ -278,42 +281,41 @@ COMPARISONS: tuple[Comparison, ...] = (
                (_SELF,), ("Q007TQ",), "e"),
     Comparison("up_electron_bare", "u-quark to electron mass ratio, bare holon seesaw",
                r"\frac{m_u}{m_e}=2\ \ \text{(bare seesaw)}", lambda: kinematics.pdg_matter_ratio_gaps()["u/e"][0],
-               ("Q002M", "S003M"), _ratio, off("bare seesaw masses are of order one; the modem's spread is owed"),
+               ("Q002M", "S003M"), _ratio, target("bare seesaw masses are of order one; the modem's spread is owed"),
                ("particles/test_kinematics.py::test_owed_quark_electron_mass_ratios_vs_pdg",), ("Q002M",)),
     Comparison("down_electron_bare", "d-quark to electron mass ratio, bare holon seesaw",
                r"\frac{m_d}{m_e}=\tfrac73\ \ \text{(bare seesaw)}",
                lambda: kinematics.pdg_matter_ratio_gaps()["d/e"][0],
-               ("Q001M", "S003M"), _ratio, off("bare seesaw masses are of order one; the modem's spread is owed"),
+               ("Q001M", "S003M"), _ratio, target("bare seesaw masses are of order one; the modem's spread is owed"),
                ("particles/test_kinematics.py::test_owed_quark_electron_mass_ratios_vs_pdg",), ("Q001M",)),
     Comparison("top_electron_bare", "t-quark to electron mass ratio, bare holon seesaw",
                r"\frac{m_t}{m_e}=\sqrt{10}\ \ \text{(bare seesaw)}",
                lambda: kinematics.pdg_matter_ratio_gaps()["Q/e"][0],
-               ("Q007TP", "S003M"), _ratio, off("bare seesaw masses are of order one; the modem's spread is owed"),
+               ("Q007TP", "S003M"), _ratio, target("bare seesaw masses are of order one; the modem's spread is owed"),
                ("particles/test_kinematics.py::test_owed_quark_electron_mass_ratios_vs_pdg",), ("Q007TP",)),
     Comparison("neutron_proton_bare", "neutron minus proton mass, bare holon",
                r"m_n-m_p=0\ \ \text{(both } m=6\sqrt6\text{)}",
                lambda: nucleon_views.nucleon_relativistic_vs_pdg()["holon_mn_minus_mp"],
-               ("S017M", "S016M"), _difference, off("the bare holon does not split the nucleons; owed"),
+               ("S017M", "S016M"), _difference, target("the bare holon does not split the nucleons; owed"),
                ("nuclei/test_nucleon_views.py::test_owed_nucleon_mass_and_splitting_vs_pdg",), ("S017M",), "MeV"),
     Comparison("neutron_proton_step", "neutron minus proton mass, the machine's down-up step less the quarks' light",
                r"m_n-m_p=(m_d-m_u)-\frac{\alpha\hbar c}{3\sqrt2\,u},\ m_d-m_u=m_e\ (k=0),\ u=\frac{3\sqrt5\,\hbar}{m_N c}",
                _neutron_step, ("S017M", "S016M"), _difference,
-               off("one electron mass of down-up step less a third of a like pair's light at one raster step gives a "
-                   "fifth of the measured splitting; the step and the light are not seen through the modem here",
-                   miss_tol=(-0.80, -0.78)),
+               target("one electron mass of down-up step less a third of a like pair's light at one raster step; the "
+                      "step and the light are not seen through the modem here"),
                (_SELF, "particles/test_pdg_views.py::test_the_neutron_step_is_the_machines_down_up_step_less_the_light",
                 "particles/test_particles.py::test_the_down_up_step_in_the_machine"), ("S017M",), "MeV"),
     Comparison("proton_electron_bare", "proton to electron mass ratio, bare holon",
                r"\frac{m_p}{m_e}=\frac{E_p}{E_e}=1\ \ \text{(bare holon)}",
                lambda: nucleon_views.nucleon_relativistic_vs_pdg()["holon_mp_over_meL"],
-               ("S016M", "S003M"), _ratio, off("in the bare holon every root weighs alike (6 pi^5 is a count match, "
-                                               "kept off the list: CRY-NEW-164, CRY-NEW-165)"),
+               ("S016M", "S003M"), _ratio, target("in the bare holon every root weighs alike (6 pi^5 is a count "
+                                                  "match, kept off the list: CRY-NEW-164, CRY-NEW-165)"),
                ("nuclei/test_nucleon_views.py::test_owed_nucleon_mass_and_splitting_vs_pdg",), ("S016M",)),
     Comparison("proton_lifetime_x12", "proton lifetime with the X roots where alpha_1 = alpha_2 meet",
                r"\tau_p\sim\frac{M_X^4}{\alpha_X^2\,m_p^5},\quad M_X:\ \alpha_1=\alpha_2",
                lambda: _proton_lifetime(1, 2), ("S016T",), _first,
-               off("the meeting of alpha_1 and alpha_2 puts the X roots too light: the proton decays seven orders "
-                   "below the measured limit; the X roots are excluded there", miss_tol=(6, 8)),
+               target("the meeting of alpha_1 and alpha_2 puts the X roots too light; the X roots are excluded "
+                      "there"),
                ("modem/test_unification.py::test_owed_the_proton_outlives_the_measured_limit",), (), "years"),
     Comparison("proton_lifetime_x23", "proton lifetime with the X roots where alpha_2 = alpha_3 meet",
                r"\tau_p\sim\frac{M_X^4}{\alpha_X^2\,m_p^5},\quad M_X:\ \alpha_2=\alpha_3",
@@ -337,10 +339,9 @@ class Row:
     rel_err: float | None
     miss: float | None              # rel_err, or for a lower limit the orders below it, log10(limit/predicted)
     status: str
-    within: bool                    # passes its tolerance (never for a row off on purpose)
-    off: bool
-    off_reason: str
-    pinned: bool | None             # for an off row with a band: its miss inside the band
+    within: bool                    # passes its tolerance; for a target row: within the PDG's error, or above its limit
+    off: bool                       # a target row (the JSON's 'off', which the site reads)
+    off_reason: str                 # why the package does not reach it yet
     tests: tuple[str, ...]
     covers: tuple[str, ...]
     unit: str
@@ -364,7 +365,7 @@ def _tolerance_text(t: Tolerance) -> str:
         return f"|rel| <= {t.bound:g}"
     if t.kind == "limit":
         return "above the lower limit"
-    return "off on purpose" + (f", miss pinned in [{t.band[0]:g}, {t.band[1]:g}]" if t.band else "")
+    return "a target: within the PDG's error or above its limit (an expected failure while not reached)"
 
 
 def evaluate(c: Comparison) -> Row:
@@ -387,13 +388,10 @@ def evaluate(c: Comparison) -> Row:
         within = pull is not None and t.bound is not None and abs(pull) <= t.bound
     elif t.kind == "rel":
         within = rel_err is not None and t.bound is not None and abs(rel_err) <= t.bound
-    elif t.kind == "limit":
-        within = predicted >= measured
-    else:
-        within = False
-    pinned = None if t.kind != "off" or t.band is None else (t.band[0] < miss < t.band[1])
+    else:                                       # 'limit', and a target row: the PDG's error or its limit
+        within = predicted >= measured if is_limit else pull is not None and abs(pull) <= 1
     return Row(c.key, c.name, c.law, predicted, exact, c.pdg, measured, error, is_limit, pull, rel_err, miss, status,
-               within, t.kind == "off", t.reason, pinned, c.tests, c.covers, c.unit, _tolerance_text(t))
+               within, t.kind == "target", t.reason, c.tests, c.covers, c.unit, _tolerance_text(t))
 
 
 @lru_cache(maxsize=1)
@@ -474,7 +472,7 @@ def to_json() -> dict[str, Any]:
             "key": r.key, "name": r.name, "law": r.law, "predicted": r.predicted, "exact": r.exact,
             "pdgid": list(r.pdg), "measured": r.measured, "error": r.error, "is_limit": r.is_limit, "unit": r.unit,
             "pull": r.pull, "rel_err": r.rel_err, "miss": r.miss, "status": r.status, "tolerance": r.tolerance,
-            "within": r.within, "off": r.off, "off_reason": r.off_reason, "pinned": r.pinned,
+            "within": r.within, "off": r.off, "off_reason": r.off_reason,
             "tests": list(r.tests), "covers": list(r.covers),
         } for r in rs],
         "headline": cov["headline"],

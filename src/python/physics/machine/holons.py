@@ -19,6 +19,7 @@ import numpy as np
 from physics.particles import chain
 from physics.modem import screen
 from physics.e8 import neg
+from physics.counts import RANK
 
 Poly = list[tuple[float, float]]
 
@@ -164,7 +165,7 @@ class HolonNet:
         self.theta = e8.THETA
         self.rule = rule
         self.roots = [tuple(int(v) for v in r) for r in roots]
-        self.x = [tuple(int(v) for v in p) for p in (places or [(0,) * 8] * len(self.roots))]
+        self.x = [tuple(int(v) for v in p) for p in (places or [(0,) * RANK] * len(self.roots))]
         self.t = 0
 
     def step(self, n: int = 1) -> None:

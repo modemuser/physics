@@ -30,6 +30,7 @@ from physics import e8
 from physics.machine import reflect as F, tick
 from physics.modem import modulation as Mod, projection as P
 from physics.thermo import information
+from physics.counts import RANK
 
 ROOTS: tuple[e8.Root, ...] = tuple(e8.Root(r) for r in e8.ROOTS)
 HINGE_U = Fraction(-1, 4)                  # the hinge, where alpha_G is read (modem.projection)
@@ -49,7 +50,7 @@ def carrier_lattice(d: int) -> tuple[tuple[int, ...], ...]:
     import sympy as sp
     Pd = sp.Matrix([[sp.Rational(x.numerator, x.denominator) for x in row] for row in Mod.projector(d)])
     out = []
-    for v in (sp.eye(8) - Pd).nullspace():
+    for v in (sp.eye(RANK) - Pd).nullspace():
         w = v * sp.ilcm(*[x.q for x in v])
         g = math.gcd(*[int(x) for x in w])
         out.append(tuple(int(x) // g for x in w))

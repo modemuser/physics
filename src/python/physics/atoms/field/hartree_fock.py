@@ -123,7 +123,7 @@ def solve(z: int, config: dict[str, tuple[float, float]], tol: float = 1e-9, dam
           max_iter: int = 300, basis: Basis | None = None, relativistic: bool = False) -> dict[str, Any]:
     """The Hartree-Fock field of the configuration (spherical ensemble, spin by spin); total energy and orbitals.
     relativistic: the one-electron part is Dirac's equation, spin-free (dirac_one_electron; run 2342)."""
-    b = basis or (Basis(z, n_basis=46, zeta_max_per_z=30.0, relativistic=True) if relativistic else Basis(z))
+    b = basis or (Basis(z, n_basis=46, zeta_max_per_z=30.0, relativistic=True) if relativistic else Basis(z))  # number: the basis's largest exponent per Z, a numerics setting of the Gaussian basis
     shells = parse(config)
     ls = sorted({sh[1] for sh in shells})
     channels = [(l, s) for l in ls for s in (0, 1) if any(sh[1] == l and sh[2 + s] > 0 for sh in shells)]
@@ -238,6 +238,6 @@ def first_ionization(z: int, relativistic: bool = False) -> float:
 def one_electron_1s(z: int) -> tuple[float, float]:
     """(the engine's 1s eigenvalue with Dirac's equation, Dirac's exact c^2 (sqrt(1 - (Z/c)^2) - 1)) in Hartree (run 2342)."""
     c = light_speed()
-    B = Basis(z, n_basis=46, zeta_max_per_z=30.0, relativistic=True).l(0)
+    B = Basis(z, n_basis=46, zeta_max_per_z=30.0, relativistic=True).l(0)  # number: the basis's largest exponent per Z, a numerics setting of the Gaussian basis
     e = float(np.linalg.eigvalsh(B["X"].T @ B["h"] @ B["X"])[0])
     return e, float(c * c * (math.sqrt(1 - (z / c) ** 2) - 1))

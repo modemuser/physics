@@ -1,0 +1,273 @@
+% 2-tick-and-standard-model: the article's section 2 (15 Dec). It unfolds paper/letter/2-tick-and-standard-model.tex
+% with the derivations, from paper/OUTLINE.md section 2 and the records and tests it lists. The counts are the ones
+% src/python/physics/counts.py computes from E8's own objects (tests/test_counts.py); every mark is the record's own
+% status; a bare \mk{C} is a computed fact held by a passing test with no record of its own. The highest root of E8 is
+% \vartheta here, as in section 1.
+\section{The tick and the standard model}\label{sec:tick}
+
+One element of $E_9$'s Weyl group sorts the roots of $E_8$ into the standard model: the multiplets by what a root carries in a day, the charges by counts of its bits, the forces by the clocks the element is made of. This section derives each step. We first build the whole numbers the rest uses from $E_8$'s own objects; then we take the tick apart into its clocks, set it beside $E_8$'s own Coxeter element, and read the standard model off the two. Throughout, $\vartheta$ is the highest root of $E_8$, $\langle\cdot,\cdot\rangle$ its form, with squared length $2$ on a root, and $\mathcal W(E_8)$ its Weyl group; the letter $W$ is kept for the tick.
+
+\subsection{The counts of \texorpdfstring{$E_8$}{E8}}\label{sec:counts}
+
+No whole number in what follows is chosen. Each is computed from the diagram of $E_8$ and the node that $E_9$ adds, and the code holds each in that form \mk{C}.
+
+\paragraph{Rank, reflections, roots.} The rank $r$ is the size of $E_8$'s Cartan matrix $C$, which is invertible, $\det C = 9 - 8$ (section~1) \mk{L CRY-1346}. The reflections are the $r$ simple ones, $s_1, \dots, s_8$, and the reflection $s_0$ of $E_9$'s node, which acts on $E_8$ as the reflection $s_\vartheta$ in the highest root: $r + 1$ in all. The roots $\Phi$ are the closure of the simple roots under the reflections; they are exactly the vectors of the root lattice of squared length two, one orbit, $240$ of them~\cite{conway1999} \mk{L CRY-1471, CRY-1656}. With one direction for each root and each simple root,
+\[
+r = |C|, \qquad \#\{s_0, \dots, s_8\} = r + 1, \qquad |\Phi| = 240, \qquad \dim E_8 = |\Phi| + r = 248 .
+\]
+
+\paragraph{The day and the Coxeter number.} The tick $W$ is the nine reflections, each once. Its order on $E_8$ is the day,
+\[
+\daleth = \operatorname{ord}\bigl(W|_{E_8}\bigr),
+\]
+the same for every one of the $2^{r}$ orders in which the nine can be applied, one for each orientation of the $r$ edges of $E_9$'s tree \mk{L CRY-053, CRY-1436; C CRY-246}; section~\ref{sec:clocks} derives its value. $E_8$'s own Coxeter element $c$, the eight simple reflections once each, has the classical order $h = |\Phi|/r$~\cite{humphreys1990,kostant1959}. The two orders are equal, $h = \daleth$, but $c$ and $W$ are different elements, not conjugate in any group (section~\ref{sec:fused}) \mk{C CRY-1863}.
+
+\paragraph{The marks and the year.} $E_9$ adds one null direction, $\delta = \alpha_0 + \vartheta$; its coefficients on the nine simple roots are the marks, $m_0 = 1$ and $m_1, \dots, m_8$ the coefficients of $\vartheta$, and $\langle\delta, \alpha_i\rangle = 0$ for all nine (section~1) \mk{L CRY-034}. The year is the sum of the squared marks, and it is four days \mk{L CRY-1475}:
+\[
+\beth = \sum_{i=0}^{8} m_i^2 = 4\,\daleth .
+\]
+The quotient $\beth/\daleth$ is the number of null links of section~1, $n - 8$ at the storey $E_n$; that the links are four, and space has $\beth/\daleth - 1$ directions, is the observation $n = 12$, a target met there and not derived here \mk{C}. The same marks give the day vector its length (section~\ref{sec:tickstack}).
+
+\paragraph{Clocks, the pair and the hour.} The clocks are the primes of the day, their product is the day, and $W^{\daleth/p}$ is the clock of $p$ alone (section~\ref{sec:clocks}) \mk{L CRY-1014}:
+\[
+\daleth = 2 \cdot 3 \cdot 5, \qquad \operatorname{ord} W^{\daleth/p} = p \quad (p = 2, 3, 5).
+\]
+The pair is the order of one reflection, $s_i^2 = 1$: an event of two done twice gives back what went in, and the pair is the clock of two. The half day $\daleth/2$ and the hour $\gimel = \daleth/3$ follow. The colours and the families are counted by the clock of three: each is the $n$ of an $SU(n)$ whose $n(n-1)$ roots the hour turns (section~\ref{sec:trin}), three colours and three families, targets of the standard model met \mk{C CRY-NEW-419}.
+
+\subsection{The tick, its bits and the stack}\label{sec:tickstack}
+
+\paragraph{The tick.} With $c'$ the eight reflections of $E_8$ in the tick's own order, $s_0$ applied last,
+\[
+W = s_0\,c', \qquad g_t(a) = \langle W^t a, \vartheta\rangle, \qquad t = 0, \dots, \daleth - 1 .
+\]
+$c'$ is a Coxeter element of $E_8$, conjugate to $c$ as all Coxeter elements of a tree are~\cite{humphreys1990}, and $W$ is $E_9$'s Coxeter element~\cite{kac1990}; $\det W = -1$, $\det c' = +1$ \mk{C CRY-NEW-416}. The bit $g_t(a)$ of a root $a$ on tick $t$ is its meeting with $\vartheta$. Both are roots, so by the inequality of Cauchy and Schwarz $|g_t| \le 2$, with equality only where $W^t a = \pm\vartheta$:
+\[
+g_t(a) \in \{0, \pm1, \pm2\} .
+\]
+Exactly $60$ roots have a bit of size two, on one tick of the day each \mk{L CRY-1587, CRY-1651}: the rings of $\pm\vartheta$. Stepping a root steps its bits, $g_t(Wa) = g_{t+1}(a)$, and the $240$ sequences of a day are pairwise different \mk{L CRY-1480}. A tick is empty for $a$ when $g_t(a) = 0$ and carries a bit otherwise; of the $\daleth$ ticks of a day $E$ are empty and $Q$ carry a bit, $E + Q = \daleth$. For the $180$ roots whose bits are at most one in size, $\sqrt{1 - g_t^2}$ is $1$ on an empty tick and $0$ on the others, so $\sum_t \sqrt{1 - g_t^2} = E$ \mk{L CRY-1651}.
+
+\paragraph{The stack.} On $E_9$ a vector is a root of $E_8$ and a level, $(a, n)$. The node's reflection moves the level, the others do not \mk{L CRY-034, CRY-1348}:
+\[
+s_0(a, n) = \bigl(s_\vartheta a,\; n + \langle a, \vartheta\rangle\bigr), \qquad s_i(a, n) = (s_i a, n) \quad (i = 1, \dots, 8).
+\]
+On tick $t$ the level moves by $\langle c' W^t a, \vartheta\rangle = -\langle s_\vartheta c' W^t a, \vartheta\rangle = -g_{t+1}(a)$, and over a day by minus the day sum \mk{L CRY-053, CRY-1436}:
+\[
+W^{\daleth}(a, n) = \bigl(a,\; n - f(a)\bigr), \qquad f(a) = \sum_{t=0}^{\daleth-1} g_t(a) .
+\]
+A root is back after a day, and its level has moved by $-f(a)$ frames. Counting the level as $n_{t+1} = n_t - g_t$ is one tick off the action inside a day and agrees with it on whole days \mk{C}.
+
+\paragraph{The day vector.} The day sum is a meeting with one vector,
+\[
+b = \sum_{t=0}^{\daleth-1} W^{-t}\vartheta, \qquad f(a) = \langle a, b\rangle, \qquad W b = b ,
+\]
+and every whole-number vector the tick fixes is a whole multiple of $b$ \mk{L CRY-1685}. Its length comes from the marks. In every order of the nine, $b$ is half a signed sum of $r$ vectors at right angles, one for each edge $ij$ of $E_9$'s tree, with squared lengths $m_i m_j$ \mk{C CRY-246}. Since $\delta$ is null, $0 = \langle\delta,\delta\rangle = 2\sum_i m_i^2 - 2\sum_{ij} m_i m_j$, so the edges' products add to the year, and
+\[
+\langle b, b\rangle = \frac14 \sum_{\text{edges } ij} m_i m_j = \frac{\beth}{4} = \daleth \qquad \text{\mk{L CRY-246, CRY-1475}}.
+\]
+With this length the powers of the tick over a day add to a table of rank one, $\sum_t W^t = b\,(Cb)^{\mathsf T}$, the projection onto $b$ times the day, so the meetings of any two vectors over a day multiply their day sums \mk{L CRY-1644}:
+\[
+\sum_{t=0}^{\daleth-1} \langle W^t a, \beta\rangle = f(a)\, f(\beta), \qquad f(\vartheta) = \langle\vartheta, b\rangle = 1 .
+\]
+
+\paragraph{All orders.} Each of the $2^r$ orders gives a tick conjugate to the standard one by an explicit element that fixes $\vartheta$, so the bits of a vector in any order are the standard bits of the carried vector \mk{L CRY-1643}. Every statement below that names no particle holds in all orders; the labels are named in the standard order, and which roots sit in which class moves with the order \mk{C CRY-1560}.
+
+\subsection{Three clocks}\label{sec:clocks}
+
+\paragraph{The polynomial and the day.} Over the rationals the tick's characteristic polynomial on $E_8$ is a product of four cyclotomic polynomials \mk{L CRY-1633}:
+\[
+\chi_W(x) = \Phi_1\Phi_2\Phi_3\Phi_5 = (x - 1)(x + 1)(x^2 + x + 1)(x^4 + x^3 + x^2 + x + 1),
+\]
+and $(x - 1)\,\chi_W = (x^2 - 1)(x^3 - 1)(x^5 - 1)/(x - 1)$ is the classical Coxeter polynomial of affine $E_8$~\cite{gross2009,steinberg1985} \mk{C CRY-1568}. On $E_8$, $s_0$ acts as $s_\vartheta$, so $W$ lies in the finite group $\mathcal W(E_8)$; it is therefore diagonalisable over $\mathbb C$, its eigenvalues roots of unity of the orders read off $\chi_W$, and its order is their least common multiple:
+\[
+\daleth = \operatorname{lcm}(1, 2, 3, 5) = 2\cdot 3\cdot 5 .
+\]
+This is why the day is the product of the clocks and the clocks are its primes. The bits obey the recurrence of the same polynomial, $\chi_W(S)\,g = 0$, with $S$ the shift by one tick \mk{L CRY-1649}.
+
+\paragraph{The three arms.} $E_8$'s diagram is a tree with three arms from the hub, node $4$: the arms $\{2\}$, $\{1, 3\}$ and $\{5, 6, 7, 8\}$, of one, two and four nodes, of types $A_1$, $A_2$ and $A_4$, whose Coxeter numbers are $2$, $3$ and $5$~\cite{kac1990}. The day vector's dominant image is the hub's fundamental weight $\varpi_4$; the element of $\mathcal W(E_8)$ that carries $b$ there conjugates $W$ into the stabiliser of $\varpi_4$, the parabolic subgroup of the three arms, where it turns each arm by that arm's Coxeter element: a transposition, a three-cycle and a five-cycle \mk{C CRY-NEW-416}. So the tick lies in Carter's class $A_4 + A_2 + A_1$~\cite{carter1972}, and in the standard order it is exactly the hub's reflection, then the three commuting arm turns, then $s_0$: $W = s_0\,(c_{A_4} c_{A_2} c_{A_1})\, s_4$ \mk{C CRY-1568}. The eight directions are the hub's weight and the three arms,
+\[
+r = 1 + 1 + 2 + 4 ,
+\]
+and the clocks of $2$, $3$ and $5$ are the arms' own.
+
+\paragraph{The projections.} For each prime $p$ of the day, $W^{\daleth/p}$ has eigenvalue $1$ on every eigenvector of $W$ except those of order $p$, where it is a primitive $p$-th root of unity. Averaging its powers therefore removes exactly the clock of $p$, and
+\[
+P_1 = \frac1\daleth \sum_{t=0}^{\daleth-1} W^t, \qquad P_p = 1 - \frac1p \sum_{j=0}^{p-1} W^{j\daleth/p} \quad (p = 2, 3, 5)
+\]
+are the projections onto the steady part and the three clocks. They add to one, are idempotent, annihilate one another, commute with $W$, are orthogonal for $E_8$'s form, and have ranks $1, 1, 2, 4$ \mk{L CRY-1633, CRY-1014}. They are the modem's carriers: $P_d = \daleth^{-1} \sum_t c_d(t)\,W^t$ with Ramanujan's sums $c_d$, for every divisor $d$ of the day, and for $W$ only $d = 1, 2, 3, 5$ survive \mk{C CRY-NEW-416}.
+
+\paragraph{The Chinese remainder theorem.} Since $\tfrac\daleth2 + \tfrac\daleth3 + \tfrac\daleth5 \equiv 1 \pmod\daleth$, the tick is the product of its three clocks, each a power of it \mk{L CRY-1014; C CRY-NEW-416}:
+\begin{gather*}
+W = W^{\daleth/2}\, W^{\daleth/3}\, W^{\daleth/5}, \qquad W^{\daleth/2} = 1 - 2P_2, \\
+\chi_{W^{\daleth/2}} = \Phi_1^7\Phi_2,\qquad \chi_{W^{\daleth/3}} = \Phi_1^6\Phi_3,\qquad \chi_{W^{\daleth/5}} = \Phi_1^4\Phi_5 :
+\end{gather*}
+three commuting factors of orders $2$, $3$ and $5$ on orthogonal parts, a reflection, a turn of a plane by thirds, and a turn of four directions by fifths. On each part $W$ is a whole-number block, $W_d$ on $\mathbb Z[W]\,u_d$ with $u_d = \prod_{e \ne d}\Phi_e(W)$ applied to a root \mk{C CRY-NEW-416}:
+\[
+W = 1 \oplus W_2 \oplus W_3 \oplus W_5 \qquad (r = 1 + 1 + 2 + 4).
+\]
+Its angles, in turns, are $0$; $\tfrac12$; $\tfrac13, \tfrac23$; $\tfrac15, \dots, \tfrac45$, and its rings on the roots have lengths $2, 3, 5, 6, 10, 15$ and $\daleth$, twenty-three rings in all \mk{C CRY-NEW-416}.
+
+\paragraph{The bits are four waves.} Split a root along the projections. The steady part gives $\langle P_1 a, \vartheta\rangle = f(a)\langle b, \vartheta\rangle/\langle b, b\rangle = f(a)/\daleth$. On the range of $P_d$, $W^d = 1$, so that part of the bits has period $d$; and for $d > 1$ the sum of $W^j$ over one period vanishes there ($1 + \lambda + \dots + \lambda^{d-1} = 0$ for $\lambda^d = 1 \ne \lambda$), so it has mean zero. Hence, for every vector of the lattice and every tick \mk{L CRY-1649},
+\[
+g_t(a) = \frac{f(a)}{\daleth} + R_2(t \bmod 2) + R_3(t \bmod 3) + R_5(t \bmod 5), \qquad \sum_{t \bmod d} R_d = 0 ,
+\]
+and the parts of period $6$, $10$, $15$ and $\daleth$ vanish. Written on the block $\mathbb Z/\daleth \cong \mathbb Z/2 \times \mathbb Z/3 \times \mathbb Z/5$, a tick is its three residues, and the bits are a steady part and one part for each residue, with no mixed part \mk{L CRY-1854}. Parseval's identity weighs the parts by their clocks \mk{L CRY-1650}:
+\[
+\sum_{t=0}^{\daleth-1} g_t(a)^2 = |P_1 a|^2 + \frac\daleth2\,|P_2 a|^2 + \frac\daleth3\,|P_3 a|^2 + \frac\daleth5\,|P_5 a|^2 .
+\]
+
+\subsection{The fused clock: \texorpdfstring{$E_8$}{E8}'s Coxeter element}\label{sec:fused}
+
+Take $E_9$'s node back out of the tick: $c' = s_\vartheta W$. Its polynomial is $\Phi_\daleth$, so its angles are the $k/\daleth$ with $k$ prime to the day, $E_8$'s exponents~\cite{kostant1959,humphreys1990}, and it moves the roots in eight rings of a day \mk{C CRY-NEW-416}. It is built from the same three clocks as the tick, multiplied instead of added \mk{C CRY-NEW-416}:
+\[
+c' \simeq_{\mathbb Z} W_2 \otimes W_3 \otimes W_5 \qquad (r = 1 \cdot 2 \cdot 4),
+\]
+$\simeq_{\mathbb Z}$ meaning conjugate by an explicit whole-number matrix of determinant $\pm1$, built from the Krylov bases of the lowest root $-\vartheta$ under $c'$ and of a root under the product. The tick's angles are the union of its clocks' angles; the fused clock's are their sums, one angle from each clock, and
+\[
+\tfrac12 + \tfrac13 + \tfrac15 = 1 + \tfrac1\daleth
+\]
+makes its smallest turn the day's \mk{C CRY-NEW-416}. The Chinese remainder theorem splits $c'$ too, $c' = c'^{\,\daleth/2} c'^{\,\daleth/3} c'^{\,\daleth/5}$, but now each factor acts on all eight directions at once: $c'^{\,\daleth/2} = -1$, $c'^{\,\daleth/3}$ has $\Phi_3^4$ and $c'^{\,\daleth/5}$ has $\Phi_5^2$, for $c'$, for $c$ and for all $2^{r-1}$ Coxeter elements of $E_8$ \mk{C CRY-NEW-416, CRY-NEW-417}. The modem reads the tick as a steady part and three carriers, and the fused clock as one carrier of the whole day: of the projections $P_d$ only $P_\daleth = 1$ survives for $c'$ \mk{C CRY-NEW-416}.
+
+\paragraph{What the node adds.} The tick keeps a direction and the fused clock keeps none: $\det(c' - 1) = \Phi_\daleth(1) = 1$. The tick keeps the day vector, and with it hypercharge's direction $h_Y = -5b$ (section~\ref{sec:forces}), $W h_Y = h_Y$; no power $c^k$, $0 < k < \daleth$, of any Coxeter element of $E_8$ keeps it \mk{C CRY-NEW-416, CRY-NEW-417}. The two differ in determinant, fixed space and rings, so no group conjugates one into the other, and the bits read with $c'$ in place of $W$ fall into five classes of counts, not seven \mk{C CRY-1863}. The tick is the clocks added, the fused clock the clocks multiplied, and the reflection of $E_9$'s node turns the one into the other, bringing the steady part with it.
+
+\paragraph{One reflection between.} Over the $120$ positive roots, $s_r c'$ falls into eight classes of fifteen reflections each, every one keeping exactly one direction: $E_7$, $D_7$, $A_7$, $E_6 + A_1$, $D_5 + A_2$, $A_4 + A_3$, $A_6 + A_1$ and the tick's $A_4 + A_2 + A_1$; only the tick's keeps the day, every eigenvalue of an order dividing $\daleth$. Conversely, thirty of the $s_r W$ fuse the tick into a Coxeter element \mk{C CRY-NEW-417}. No element of $\mathcal W(E_8)$ fuses two clocks with the third apart: there is no $\Phi_5\Phi_6$ and no $\Phi_3\Phi_{10}$, which is proved through the centraliser of $W^{\daleth/5}$ with one step taken from the classification of $A_4$ in $E_8$, and $\Phi_{15}$ already fills all eight directions \mk{C CRY-NEW-417}. The clocks part all at once.
+
+\subsection{The five and the chain of unification}\label{sec:five}
+
+\paragraph{Roots that meet pairwise.} Take $k$ roots $\chi_1, \dots, \chi_k$ with all mutual products $+1$. Their Gram matrix is $I + J$, positive definite, so they are independent and $k \le r$; their sum has squared length $2k + k(k - 1) = k(k + 1)$ \mk{L CRY-1684}. For every such set, whichever it is, the roots orthogonal to all $k$ go down the chain of grand unification one root at a time \mk{L CRY-1684}:
+
+\begin{center}\small
+\begin{tabular}{lcccccc}
+\toprule
+$k$ & 1 & 2 & 3 & 4 & 5 & 6 \\ \midrule
+roots meeting none & 126 & 72 & 40 & 20 & 8 & 2 \\
+their type & $E_7$ & $E_6$ & $D_5$ & $A_4$ & $A_2 \times A_1$ & $A_1$ \\
+as a group & $E_7$ & $E_6$ & $SO(10)$ & $SU(5)$ & $SU(3) \times SU(2)$ & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At five what is left is the six gluons and the two $W$ of the standard model's gauge group; at seven there are two kinds of set, one leaving nothing and one an $A_1$, and at eight nothing is left \mk{L CRY-1684}.
+
+\paragraph{The one five the tick keeps.} If the tick carries such a set into itself, it fixes the sum, so the sum is a whole multiple $m\,b$ of the day vector \mk{L CRY-1685}, and comparing lengths,
+\[
+k(k + 1) = \daleth\, m^2 .
+\]
+For $k \le r$ this holds only at $k = 5$, $m = \pm1$. Conversely the tick does carry such a five into itself, in every order of the nine, and the five is unique up to sign: any five with all products $+1$ and sum $\mp b$ is this five or its opposite \mk{L CRY-1676, CRY-1677, CRY-1683, CRY-1685}. The tick carries them round, $\chi_k \mapsto \chi_{k+1}$, and their twenty differences $\chi_j - \chi_k$ are twenty distinct roots with day sum $0$, the movers \mk{L CRY-1678}. So
+\[
+b = -(\chi_1 + \dots + \chi_5), \qquad f(a) = -\sum_{k=1}^{5}\langle a, \chi_k\rangle, \qquad \daleth = \langle b, b\rangle = 5\cdot 2 + 20\cdot 1 ,
+\]
+and one of the five reads a whole day in five ticks, $\sum_{t=0}^{4}\langle W^t a, \chi_1\rangle = -f(a)$ for every vector of the lattice \mk{L CRY-1680}. In the labels below the five are the right-handed electrons $e^c$, one on each place of a ring of five.
+
+\paragraph{A kind is how many of the five a root meets.} A root's five products with the five are all $0$ or $+1$, or all $0$ or $-1$, except for the five themselves, their opposites and the twenty movers, which meet one of the five with $+1$ and one with $-1$ \mk{L CRY-1679}. So the size of the day sum counts the five a root meets, and the meetings sort the roots \mk{L CRY-1676, CRY-1679}:
+
+\begin{center}\small
+\begin{tabular}{lcccccccc}
+\toprule
+meets & none & one & two & three & four & five & is one, $\pm$ & one each way \\ \midrule
+roots & 8 & 60 & 60 & 40 & 30 & 12 & 10 & 20 \\
+$|f|$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 0 \\
+who & gluons, $W^\pm$ & $Q$, $\bar Q$ & $d^c$, $d$ & $L$, $\bar L$ & $u^c$, $u$ & $X$ & $e^c$, $e$ & ring \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In textbook terms this is $E_8 \supset SU(5) \times SU(5)$~\cite{slansky1981},
+\[
+248 = (24, 1) + (1, 24) + (10, 5) + (\bar 5, 10) + (\overline{10}, \bar 5) + (5, \overline{10}) ,
+\]
+the first $SU(5)$ that of Georgi and Glashow~\cite{georgi1974}, whose roots are the gluons, the $W$ and the twelve leptoquarks $X$, the second acting on the five places, whose roots are the twenty movers; a $10$ ($Q$, $u^c$, $e^c$) sits at one place and a $\bar 5$ ($d^c$, $L$) on a pair of places \mk{C}.
+
+\subsection{The multiplets}\label{sec:multiplets}
+
+\paragraph{Seven classes.} The counts $(E, Q)$ of a day are a function of $|f|$ where $f \ne 0$, and the $28$ roots with $f = 0$ split into three classes, $2 + 6 + 20$ \mk{L CRY-1586}. With the labels of the tick's own frame each class is a union of whole multiplets of the standard model, with the twelve $X$ and the twenty ring roots beside them, and no root falls outside the table \mk{L CRY-1588; C CRY-1509}:
+
+\begin{center}\small
+\begin{tabular}{lllllll}
+\toprule
+$(0, \daleth)$ & $(10, 20)$ & $(14, 16)$ & $(15, 15)$ & $(16, 14)$ & $(18, 12)$ & $(24, 6)$ \\ \midrule
+2 & 6 & 60 & 52 & 60 & 50 & 10 \\
+$W^\pm$ & gluons & $Q$, $\bar Q$ & $L$, $\bar L$; $X$ & $d^c$, $d$ & $u^c$, $u$; ring & $e^c$, $e$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+What is by construction and what is not: the labels define hypercharge as $Y = -f/6$, so where $f \ne 0$ the theorem says which hypercharges share a class ($|Y| = \tfrac12$ and $\tfrac56$ share $(15, 15)$). Not by construction are the split of $f = 0$ into the $W$, the gluons and the singlets, and that no root is left over \mk{L CRY-1588}. No doublet shares its counts or its bits with a right-handed singlet, and a vector and its opposite have equal counts and opposite day sums \mk{L CRY-1690}; a root is a weak doublet exactly when its day sum is odd \mk{L CRY-1715}. Over all roots and ticks, $126$ ticks are empty for every $114$ that carry a bit \mk{C CRY-1106}. Section~\ref{sec:forces} derives the second count of every class from the charges.
+
+\paragraph{All of \texorpdfstring{$E_8$}{E8}.} The $248$ states are $99$ multiplets of colour, weak isospin and hypercharge: three gauge multiplets, eight copies of the sixteen in $48$, and $48$ others, with every charge sum zero \mk{L CRY-892}. That theorem is stated in the older labels, which a word of $33$ reflections carries onto these on all $240$ roots, hypercharge, weak isospin and colour class alike \mk{L CRY-1642}. The eight states of weight zero, $E_8$'s rank, are the particles that are their own antiparticles, the photon, the $Z$ and the two neutral gluons among them \mk{C}.
+
+\paragraph{The names are labels.} The machine reads a root's bits, the tick's carriers and $E_8$'s grading; it does not read names. The fourteen names, the standard model's five fields and their conjugates, its $W$ and gluons, and beyond it $SU(5)$'s $X$ and $E_8$'s ring, each agree with that reading on every root they name: hands, doublets and singlets, hypercharges as the textbook gives them, colour triplets and the octet. Swapping any two names on all their roots, or renaming a single root, breaks the agreement somewhere \mk{C}. Every particle's antiparticle is its opposite root: charge, hypercharge, weak isospin and colour flip, $Q$ pairs with $\bar Q$, $d$ with $d^c$, $W^+$ with $W^-$, and no root is its own opposite. The ten pairs of ring roots carry no label of the standard model, so an observer of the standard model cannot tell them from their antiparticles; the machine can \mk{C}.
+
+\subsection{The charges are counts of bits}\label{sec:charges}
+
+\paragraph{Hypercharge and weak isospin.} Let $S_e$ and $S_o$ be the bits on the even and on the odd ticks, $S_e + S_o = f$. There are $\daleth/2$ even ticks, and since $2$ is prime to $\daleth/2$ they meet every residue mod $3$ and every residue mod $5$ equally often; the carriers of three and five, of mean zero, drop out of $S_e$ and $S_o$, and only the steady part and the carrier of two remain:
+\[
+S_e = \frac f2 + \frac\daleth2\, R_2(0), \qquad S_o = \frac f2 - \frac\daleth2\, R_2(0), \qquad R_2(0) = \frac{S_e - S_o}{\daleth} .
+\]
+Hypercharge is the day sum, by the definition of the label set. Weak isospin, defined in the labels by the five, is proven to be the amplitude of the clock of two, and the charge follows, on every vector of the lattice \mk{L CRY-1637}:
+\[
+Y = -\frac{S_e + S_o}{6} = -\frac f6, \qquad T_3 = \frac{S_e - S_o}{\daleth} = R_2(0), \qquad q = T_3 + Y = -\frac{2S_e + 3S_o}{15} ,
+\]
+the relation of Gell-Mann and Nishijima~\cite{gellmann1956,nakano1953}. For every root but the five and their opposites, $6|Y| = |f|$ is the number of the five it meets (section~\ref{sec:five}).
+
+\paragraph{Colour.} The same argument runs with the residues mod $3$. The $\daleth/3$ ticks $t \equiv j \pmod 3$ meet every residue mod $2$ and mod $5$ equally often, so they see the steady part and the carrier of three alone, and the three piles of bits are $f/3 + \tfrac\daleth3 R_3(j)$. They add to the day sum and are fixed by the kind: equal for the colourless kinds, rotations of $(-7, 3, 3)$ for a quark doublet, of $(-4, -4, 6)$ for $d^c$, of $(-2, -2, 8)$ for $u^c$, the six orders of $(-10, 0, 10)$ for the gluons \mk{L CRY-1638}. A root is colourless exactly when its part on the carrier of three vanishes; $72$ roots are colourless and $168$ are not \mk{L CRY-1639}.
+
+\paragraph{One generation.} A family is a $10$ at one place and a $\bar 5$ on a pair of places: fifteen left-handed roots, which with a singlet make the spinor sixteen of $SO(10)$ \mk{L CRY-013}. For every choice of the place and the pair, their charges are $0, \pm\tfrac13, \pm\tfrac23, \pm1$, and the sums that must vanish for a gauge theory without anomalies do \mk{L CRY-012, CRY-109}:
+\[
+\sum q = \sum q^3 = 0, \qquad \sum Y = \sum Y^3 = 0 ;
+\]
+all twenty-four trace sums vanish on each of the four copies of the sixteen \mk{L CRY-109}. On every such family, too, $\sum T_3^2 / \sum q^2 = \tfrac38$ \mk{C}, the weak angle of a unified theory~\cite{georgi1974}, to which section~\ref{sec:trin} returns. The roots hold three generations alike and a fourth apart: in the older labels the turn $s_7 s_8$, of order three, carries three copies of the sixteen round and keeps the fourth root by root, keeping colour, weak isospin, hypercharge and charge \mk{L CRY-809}. Families have been found inside $E_8$ before~\cite{bars1980,truini2020}, against the obstruction of mirror families~\cite{distler2009}. A fourth sequential family is excluded by the Higgs data~\cite{eberhardt2012}: the fourth and the $X$ are open problems, not predictions.
+
+\subsection{The forces are the clocks}\label{sec:forces}
+
+\paragraph{Each charge on one clock.} A root's brightness on a carrier is $\beta_d = |P_d a|^2$, and the four add to $|a|^2 = 2$. On all $240$ roots each charge lives on one clock \mk{C CRY-NEW-197, CRY-NEW-252}:
+\begin{gather*}
+\beta_1 = \tfrac65\,Y^2, \qquad \beta_2 = 2\,T_3^2, \qquad \beta_5 = 2 - \beta_1 - \beta_2 - \beta_3, \\
+\beta_3 = \tfrac23,\ 2,\ 0 \quad \text{for a colour triplet, a gluon, the colourless} .
+\end{gather*}
+The first is the steady part: $P_1 a = (f/\daleth)\, b$, so $\beta_1 = f^2/\daleth = 36\,Y^2/\daleth$. Hypercharge is the direction $E_9$'s node brings, $h_Y = -5b$ with $W h_Y = h_Y$, while $c'$ keeps no direction \mk{C CRY-NEW-416}.
+
+\paragraph{Weak isospin is the clock of two.} The range of $P_2$ is the line through one root, $u_W$, which the tick sends to its opposite, and half a day is the reflection in it \mk{L CRY-1635}:
+\[
+W^{\daleth/2} = 1 - 2P_2 = s_{u_W}, \qquad \beta_2 = \tfrac12\langle a, u_W\rangle^2 = 2\,T_3^2 ,
+\]
+so $|T_3| = \tfrac12|\langle a, u_W\rangle|$. The root $u_W$ and its opposite are the $W$ bosons, with weak isospin $\mp1$, no hypercharge, no colour and charge $\mp1$; half a day sends only these two to their opposites, where the fused clock's half day $c'^{\,\daleth/2} = -1$ sends every root to its conjugate \mk{C CRY-NEW-417}.
+
+\paragraph{Colour is the clock of three; the families sit on the clock of five.} The tick's hour $W^\gimel$ turns the gluons' plane by a third and is the identity beside it: the hour turns colour alone, and the colour plane is the carrier of three \mk{C CRY-NEW-419, CRY-NEW-420}. The tick carries the five places round one cycle (section~\ref{sec:five}), and the plane of the family $A_2$, the ring roots on three of the places, lies wholly in the carrier of five \mk{C CRY-NEW-420}.
+
+\paragraph{The classes from the charges.} Parseval's identity of section~\ref{sec:clocks} with the brightnesses, using $\beta_5 = 2 - \beta_1 - \beta_2 - \beta_3$, gives on all $240$ roots \mk{L CRY-1650; C CRY-NEW-252}
+\[
+\sum_t g_t^2 = 12 - 5\beta_1 + 9\beta_2 + 4\beta_3 = 12 - 6\,Y^2 + 18\,T_3^2 + 4\beta_3 .
+\]
+The squared bits add to $Q$, except on the $60$ quark-doublet roots, whose one bit of size two adds $3$ \mk{L CRY-1587}. So the second count of each class is its charges read through the clocks. For the $W$, $12 + 18 = \daleth$; for a gluon, $12 + 4\cdot 2 = 20$; for $e^c$, $12 - 6 = 6$; for a ring root, $12$; and the charges of $L$, $X$, $d^c$ and $u^c$ give $15$, $15$, $14$ and $12$, those of $Q$ give $19 = 16 + 3$: every count of the table of section~\ref{sec:multiplets}. Hypercharge lowers the count of bits; weak isospin and colour raise it.
+
+\paragraph{The couplings.} Counted on the roots, hypercharge has the normalisation of a unified theory, $k = \sum T_3^2 / \sum Y^2 = \tfrac35$, so $G_1 = \sqrt{k}\,Y$ \mk{C CRY-NEW-360}. With the textbook one-loop weights $c(1) = -\tfrac{11}{3}$, $c(\tfrac12) = \tfrac23$ and $c(0) = \tfrac13$, a borrowed law, summed over the gluon and $W$ roots, three families of left-handed roots and one pair of roots as the Higgs doublet, the slopes $b_i = \sum c(s)\operatorname{Tr} G_i^2$ are the textbook's, for any three of the four families and any Higgs pair~\cite{georgi1974b} \mk{C CRY-NEW-360}:
+\[
+(b_1, b_2, b_3) = \bigl(\tfrac{41}{10},\, -\tfrac{19}{6},\, -7\bigr) .
+\]
+The clocks part all at once (section~\ref{sec:fused}), so they give no order in which the measured couplings meet; that order is a target of section~6, not reached \mk{C CRY-NEW-417}.
+
+\subsection{Trinification}\label{sec:trin}
+
+\paragraph{The fused hour.} For every Coxeter element the hour $c^\gimel$ has $\Phi_3^4$: four turns of three at once, on four orthogonal $A_2$, $E_8 \supset SU(3)^4$ \mk{C CRY-NEW-416, CRY-NEW-417}. Ask the hour to turn colour, the gluons' $A_2$, and the families, the $A_2$ of the ring roots on places $1, 2, 3$. The roots orthogonal to both are twelve and form two $A_2$: the weak one, the $W$ with the $L$ and $\bar L$ on places $0$ and $4$, and the right one, $e^c$ and $e$ on places $0$ and $4$ with the ring root between them. So the other two turns are forced to be $SU(3)_L$ and $SU(3)_R$, and a Coxeter element $c_*$ with that hour exists \mk{C CRY-NEW-417}. Its hour holds the tick's, with three more turns of three \mk{C CRY-NEW-419}:
+\[
+c_*^{\gimel} = W^{\gimel}\; t_{\rm family}\; t_R\; t_L, \qquad W^\gimel = t_{\rm colour} ,
+\]
+trinification with a family $SU(3)$~\cite{derujula1984,bars1980}; which $A_2$ is the family is a choice of the labels. No power of $c_*$ cycles colour, $SU(3)_L$ and $SU(3)_R$, but elements of order three that commute with the hour do, and $c_*$ keeps the four $A_2$ only at the powers $c_*^{5j}$ \mk{C CRY-NEW-419}.
+
+\paragraph{Three families.} The roots orthogonal to the family $A_2$ are $E_6$'s, and projected onto the family plane the roots split as $E_6$, the family's own six, and the weights of its $3$ and $\bar 3$ \mk{C CRY-NEW-419}:
+\[
+240 = 72 + 6 + 6 \times 27 .
+\]
+Each family is one weight of the family triplet and one $27$ of $E_6$: its fifteen left-handed roots lie on one weight, the three families on the three weights, and the $27$ is
+\[
+27 = (3, \bar 3, 1) + (\bar 3, 1, 3) + (1, 3, \bar 3) \quad \text{under } SU(3)_c \times SU(3)_L \times SU(3)_R :
+\]
+$Q$ and a $d$; $d^c$ and $u^c$; the leptons, two ring roots and $e^c$ \mk{C CRY-NEW-419}. The four $A_2$ are alike even for the hour: the isometries of $E_8$ that keep the four permute them in all $24$ ways, and for each permutation some of them commute with the hour, so the hour alone cannot tell three colours from three families \mk{C CRY-NEW-419}. The tick can: none of those exchanges commutes with $W$, since each carries the carrier of three onto the family plane; the modem tells colour from family where the fused clock cannot \mk{C CRY-NEW-420}.
+
+\paragraph{Why three eighths.} Hypercharge has no part on colour or on the family. In units of $|T_3|^2$ its part in $SU(3)_L$ is $\tfrac13$ and in $SU(3)_R$ $\tfrac43$, together $5/3 = 1/k$, and $T_3$ lies in $SU(3)_L$ alone \mk{C CRY-NEW-419}. With couplings $g_L$ and $g_R$ for the two, the weak angle is
+\[
+\sin^2\theta_W = \frac{|T_3|^2}{|T_3|^2 + |Y_L|^2 + |Y_R|^2\, g_L^2/g_R^2} \;\xrightarrow{\;g_L = g_R\;}\; \frac{1}{1 + \frac13 + \frac43} = \frac{k}{1 + k} = \frac38 ,
+\]
+the value at unification~\cite{georgi1974,georgi1974b} \mk{C CRY-NEW-419}; a right coupling stronger than the left raises it. The same $\tfrac38$ comes from the trace ratio on a family (section~\ref{sec:charges}) and from the hub at full symmetry, where blindness to the colour and weak nodes forces the direction of hypercharge \mk{L CRY-010}. The running from there to the measured value is not claimed.
+
+\paragraph{From the fused clock to the tick.} Of the $120$ reflections $s_r c_*$, exactly fifteen lie in the tick's class; with their opposites their roots are one ring of $c_*$, and $\vartheta$, $E_9$'s node, is among them. Each of their hours turns one $A_2$ alone, fifteen different ones, and none of them is one of the hour's four turns: $s_\vartheta c_*$'s hour turns an $A_2$ of two $Q$, two $\bar Q$, one $d$ and one $d^c$, and the steady direction each of the fifteen brings is not hypercharge's \mk{C CRY-NEW-419}. The same holds for every Coxeter element with that hour and for the tick's own pair, $W = s_\vartheta c'$: the gluons that $W^\gimel$ turns are not among the $A_2$ that $c'^{\,\gimel}$ keeps. One reflection does not take the four turns of the fused hour to colour alone \mk{C CRY-NEW-419}. What turns the fused clock into the tick is open.

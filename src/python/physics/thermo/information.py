@@ -27,6 +27,7 @@ from physics.modem import dictionary
 from physics import e8
 from physics import particles
 from physics.modem import screen
+from physics.counts import RANK
 
 BORROWED_LAWS: tuple[str, ...] = (
     "law_electric_charges",
@@ -176,7 +177,7 @@ def maxent_from_mean(energies: Sequence[float], mean_energy: float, tol: float =
             if lo < -1e8:
                 break
 
-    for _ in range(120):
+    for _ in range(120):  # number: 120 halvings of a bisection
         mid = 0.5 * (lo + hi)
         em, _ = eval_mean(mid)
         if em > target:
@@ -210,10 +211,10 @@ def _particle_data_cached(order: tuple[int, ...], reading: str, proton_shell: st
 
     def ip_f(a: Sequence[Fraction], b: Sequence[Fraction]) -> Fraction:
         tot = Fraction(0)
-        for i in range(8):
+        for i in range(RANK):
             ai = a[i]
             if ai != 0:
-                tot += ai * sum((int(C8[i, j]) * b[j] for j in range(8)), Fraction(0))
+                tot += ai * sum((int(C8[i, j]) * b[j] for j in range(RANK)), Fraction(0))
         return tot
 
     chi = screen.five_chi()
@@ -243,7 +244,7 @@ def _particle_data_cached(order: tuple[int, ...], reading: str, proton_shell: st
     _c_d = sorted(d_by_c.keys())
     for c1 in c_u:
         for c2 in c_u:
-            c3 = tuple(-(c1[i] + c2[i]) for i in range(8))
+            c3 = tuple(-(c1[i] + c2[i]) for i in range(RANK))
             if c3 not in d_by_c:
                 continue
             if c1 > c2:
@@ -251,7 +252,7 @@ def _particle_data_cached(order: tuple[int, ...], reading: str, proton_shell: st
             for r1 in u_by_c[c1]:
                 for r2 in u_by_c[c2]:
                     for r3 in d_by_c[c3]:
-                        xp = tuple(r1[i] + r2[i] + r3[i] for i in range(8))
+                        xp = tuple(r1[i] + r2[i] + r3[i] for i in range(RANK))
                         sp = screen.mat_vec(P5, [Fraction(v) for v in xp])
                         triples_sp.append((sp, ip_f(sp, sp)))
                         if p_v4 is None:

@@ -370,6 +370,27 @@ p.meta-line { margin: 0.5rem 0; }
   flex-wrap: wrap;
   gap: 0.35rem 0.75rem;
 }
+.start-card {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-left: 3px solid var(--acc);
+  background: var(--panel);
+  padding: 0.9rem 1.1rem;
+  margin: 0 0 1.8rem;
+}
+.start-card .start-kicker {
+  font: 600 11.5px/1.2 var(--font-caps);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--acc);
+  margin: 0 0 0.25rem;
+}
+.start-card h2 {
+  font: 700 1.2rem/1.3 var(--font-head);
+  margin: 0 0 0.3rem;
+}
+.start-card p { margin: 0 0 0.45rem; font-size: 0.96rem; max-width: 52rem; }
+.start-card .links { margin: 0; font: 13.5px/1.4 var(--font-ui); }
 .panel {
   background: transparent;
   border-top: 1px solid var(--line);

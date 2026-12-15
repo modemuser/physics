@@ -762,7 +762,7 @@
    "bekenstein1973",
    "hawking1975"
   ],
-  "state": "part",
+  "state": "filled",
   "records": [
    "CRY-791",
    "CRY-739",
@@ -770,13 +770,17 @@
    "WAL-050",
    "WAL-051",
    "CRY-642",
-   "CRY-646"
+   "CRY-646",
+   "CRY-NEW-424",
+   "CRY-NEW-503"
   ],
   "runs": [
    1669,
-   1672
+   1672,
+   2606,
+   2710
   ],
-  "note": "Reached: the surface gravity kappa = 1/(4M) as a limit (CRY-791, Lean); S = A/4 with the first law on the earlier layer, given two put-in weights (WAL-050, WAL-051). Missing: the temperature kappa/(2 pi) (the 2 pi enters through the weight at the sphere), any thermal spectrum, the entropy rebuilt on the new crystal; and at finite counts the lapse never vanishes (CRY-739)."
+  "note": "Reached (runs 2606, 2710; CRY-NEW-424, CRY-NEW-503; tests/spacetime/test_horizons.py, test_evaporation.py): read from outside the stop alone without continuing through it, an infaller's ticks run out as exp(-kappa t) at kappa = 1/(4M) and a count steady in its own ticks up to the freeze weighs -E and +E by exp(-TURN E/kappa), giving T_H = kappa/TURN = 1/(8 pi M) and S = A/4 with the first law on the shell counts. Assumption written on it: the arriving count stays steady in its own ticks up to the stop; Page 1976's per-species greybody rates remain an expected failure."
  },
  {
   "id": "H-029",
@@ -3669,5 +3673,233 @@
    2272,
    2341
   ]
+ },
+ {
+  "id": "H-153",
+  "name": "Chandrasekhar's limit for ideal white dwarfs",
+  "tier": 1,
+  "source": "S. Chandrasekhar, 'The maximum mass of ideal white dwarfs', Astrophys. J. 74, 81 (1931), doi:10.1086/143324 (listing checked); MNRAS 95, 207 (1935).",
+  "statement": "The maximum mass of an ideal cold electron-degenerate white dwarf is M_Ch = (sqrt(3 pi)/2) omega_3 (hbar c / G)^(3/2) / (mu_e m_u)^2 = 1.4563 solar masses at mu_e = 2.",
+  "test": "Build electron degeneracy pressure from the package's two fermionic modes on a periodic net and find the maximum Newtonian carbon-12 white-dwarf mass.",
+  "cost": "hours",
+  "source_status": "checked",
+  "cites": [
+   "chandrasekhar1931"
+  ],
+  "state": "filled",
+  "records": [
+   "CRY-NEW-507"
+  ],
+  "runs": [
+   2713
+  ],
+  "note": "Reached (run 2713; physics.nuclei.star; tests/nuclei/test_star.py::test_target_chandrasekhars_limit_is_the_largest_white_dwarf): with mu_e = A/Z = 2, the package's Newtonian maximum white-dwarf mass is 1.4562974 solar masses against Chandrasekhar's 1.4562975 (agreement to 1e-7); with the GR interior equation it falls by 2.7 per cent to 1.4166 solar masses."
+ },
+ {
+  "id": "H-154",
+  "name": "Tolman-Oppenheimer-Volkoff's equation of hydrostatic balance",
+  "tier": 1,
+  "source": "R. C. Tolman, Phys. Rev. 55, 364 (1939), doi:10.1103/PhysRev.55.364; J. R. Oppenheimer and G. M. Volkoff, Phys. Rev. 55, 374 (1939), doi:10.1103/PhysRev.55.374 (listings checked).",
+  "statement": "A static spherically symmetric perfect fluid obeys dm/dr = 4 pi r^2 eps and dp/dr = -(eps + p)(m + 4 pi r^3 p)/(r (r - 2m)), reducing to Newton's dp/dr = -rho G m/r^2 in the slow limit.",
+  "test": "Evaluate the package's Einstein tensor with coupling 8 pi on the static sphere metric with a perfect-fluid source and check conservation symbolically in sympy and against the constant-density interior solution.",
+  "cost": "hours",
+  "source_status": "checked",
+  "cites": [
+   "tolman1939",
+   "oppenheimer1939"
+  ],
+  "state": "filled",
+  "records": [
+   "CRY-NEW-507"
+  ],
+  "runs": [
+   2713
+  ],
+  "note": "Reached (run 2713; physics.nuclei.star; tests/nuclei/test_star.py): derived symbolically in sympy from spacetime.jacobson.einstein_tensor with coupling TURN/eta = 8 pi (run 2605) and a perfect-fluid stress-energy tensor T^a_b = diag(-eps, p, p, p); checked numerically against Schwarzschild's constant-density interior solution."
+ },
+ {
+  "id": "H-155",
+  "name": "Largest neutron-star mass at least PSR J0740+6620",
+  "tier": 2,
+  "source": "E. Fonseca et al., 'Refined mass and geometric measurements of the high-mass PSR J0740+6620', Astrophys. J. Lett. 915, L12 (2021), doi:10.3847/2041-8213/ac03b8 (abstract checked).",
+  "statement": "Any equation of state must support a maximum gravitational mass at least that of PSR J0740+6620, 2.08 +- 0.07 solar masses (NANOGrav/CHIME Shapiro delay).",
+  "test": "Integrate the TOV balance for the compact star of Maxium nuclei and compare the maximum mass against data.nanograv('PSR J0740+6620', 'mass').",
+  "cost": "hours",
+  "source_status": "checked",
+  "cites": [
+   "fonseca2021"
+  ],
+  "state": "filled",
+  "records": [
+   "CRY-NEW-507"
+  ],
+  "runs": [
+   2713
+  ],
+  "note": "Reached (run 2713; physics.nuclei.star; tests/nuclei/test_star.py): with the hard core past contact set by the root-count cap, the maximum mass is 8.94 solar masses at R = 30.1 km (electrons and lattice alone hold at most 0.664 solar masses). Nuclear beta stability in the electron sea remains open as a separate expected failure."
+ },
+ {
+  "id": "H-156",
+  "name": "NICER's radii of PSR J0030+0451 and PSR J0740+6620",
+  "tier": 2,
+  "source": "M. C. Miller et al., ApJL 887, L24 (2019); T. E. Riley et al., ApJL 887, L21 (2019); T. E. Riley et al., ApJL 918, L27 (2021); M. C. Miller et al., ApJL 918, L28 (2021) (abstracts checked).",
+  "statement": "X-ray pulse-profile modelling by NICER gives equatorial radii of 13.02 (+1.24 -1.06) km and 12.71 (+1.14 -1.19) km for PSR J0030+0451, and 12.39 (+1.30 -0.98) km and 13.7 (+2.6 -1.5) km for PSR J0740+6620.",
+  "test": "Compare the radius of the Maxium compact star at each NICER mass against physics.data.nicer.",
+  "cost": "hours",
+  "source_status": "checked",
+  "cites": [
+   "miller2019",
+   "riley2019",
+   "riley2021",
+   "miller2021"
+  ],
+  "state": "different",
+  "records": [
+   "CRY-NEW-506",
+   "CRY-NEW-507"
+  ],
+  "runs": [
+   2712,
+   2713
+  ],
+  "note": "Expected failure (runs 2712, 2713; tests/nuclei/test_end_of_table.py, test_star.py): the uniform Newtonian ball gives 16.1-18.6 km and the TOV solid-crust star gives 23.2-23.3 km at 1.34-2.08 solar masses, well outside NICER's 12.4-13.7 km intervals."
+ },
+ {
+  "id": "H-157",
+  "name": "GW170817's tidal deformability at 1.4 solar masses",
+  "tier": 2,
+  "source": "B. P. Abbott et al. (LIGO Scientific and Virgo), 'GW170817: measurements of neutron star radii and equation of state', Phys. Rev. Lett. 121, 161101 (2018), doi:10.1103/PhysRevLett.121.161101; T. Hinderer, ApJ 677, 1216 (2008) (section III checked).",
+  "statement": "With a common equation of state for both binary components, GW170817 constrains the dimensionless tidal deformability at 1.4 solar masses to Lambda_1.4 = 190 (+390 -120) at 90 per cent credibility.",
+  "test": "Compute Hinderer's l = 2 tidal Love number k2 and Lambda_1.4 for the 1.4 solar-mass Maxium star and compare against data.gw170817('Lambda_1.4').",
+  "cost": "hours",
+  "source_status": "checked",
+  "cites": [
+   "abbott2018",
+   "hinderer2008"
+  ],
+  "state": "different",
+  "records": [
+   "CRY-NEW-507"
+  ],
+  "runs": [
+   2713
+  ],
+  "note": "Expected failure (run 2713; tests/nuclei/test_star.py): the 23.2 km star has compactness C = 0.089 and Love number k2 = 0.060, giving Lambda_1.4 = 7175 against GW170817's 190 (+390 -120)."
+ },
+ {
+  "id": "H-158",
+  "name": "Sirius B's mass and radius (HST)",
+  "tier": 2,
+  "source": "H. E. Bond et al., 'The Sirius system and its astrophysical puzzles: Hubble Space Telescope and ground-based astrometry', Astrophys. J. 840, 70 (2017), doi:10.3847/1538-4357/aa6af8 (section 6 checked).",
+  "statement": "Sirius B has dynamical mass 1.018 +- 0.011 solar masses and STIS spectral radius 0.008098 +- 0.000046 solar radii.",
+  "test": "Evaluate the package's zero-temperature carbon-12 white-dwarf radius at 1.018 solar masses (electrons plus Coulomb lattice) against data.hst.",
+  "cost": "hours",
+  "source_status": "checked",
+  "cites": [
+   "bond2017"
+  ],
+  "state": "different",
+  "records": [
+   "CRY-NEW-507"
+  ],
+  "runs": [
+   2713
+  ],
+  "note": "Expected failure (run 2713; tests/nuclei/test_star.py): electrons and Coulomb lattice at zero temperature give 0.007569 solar radii (6.5 per cent small against HST's 0.008098 +- 0.000046); heat (25 369 K) and the hydrogen atmosphere layer are omitted."
+ },
+ {
+  "id": "H-159",
+  "name": "SGR 1806-20's lowest crust torsional oscillation",
+  "tier": 2,
+  "source": "G. L. Israel et al., ApJ 628, L53 (2005), doi:10.1086/432615; A. L. Watts and T. E. Strohmayer, ApJ 637, L117 (2006), doi:10.1086/500735 (abstracts checked).",
+  "statement": "The lowest quasi-periodic oscillation frequency observed in the 2004 giant flare tail of SGR 1806-20 is 18 Hz.",
+  "test": "Compute the redshifted fundamental torsional mode (l = 2, n = 0) of the solid Maxium star using Ewald shear modulus mu = 0.1195 n Z^2 e^2/a and compare against min(data.sgr1806.frequencies()).",
+  "cost": "hours",
+  "source_status": "checked",
+  "cites": [
+   "israel2005",
+   "watts2006"
+  ],
+  "state": "different",
+  "records": [
+   "CRY-NEW-507"
+  ],
+  "runs": [
+   2713
+  ],
+  "note": "Expected failure (run 2713; tests/nuclei/test_star.py): the whole-solid Maxium star rings at 213 Hz locally (193 Hz as seen from far) against SGR 1806-20's observed 18 Hz."
+ },
+ {
+  "id": "H-160",
+  "name": "Oganesson-294 inside the nuclide table's end",
+  "tier": 2,
+  "source": "IAEA Live Chart of Nuclides (2026); M. Wang et al., 'The AME 2020 atomic mass evaluation (II)', Chin. Phys. C 45, 030003 (2021).",
+  "statement": "The heaviest synthesized nuclide, oganesson-294 (Z = 118, N = 176), is held inside the limits of the nuclide table.",
+  "test": "Check Z <= Z_max, N <= N_max, and S_p, S_n, S_d > 0 for (Z, N) = (118, 176) in tests/nuclei/test_end_of_table.py.",
+  "cost": "hours",
+  "source_status": "checked",
+  "cites": [
+   "iaea2026",
+   "wang2021"
+  ],
+  "state": "filled",
+  "records": [
+   "CRY-NEW-506"
+  ],
+  "runs": [
+   2712
+  ],
+  "note": "Reached (run 2712; physics.nuclei.end_of_table; tests/nuclei/test_end_of_table.py::test_target_oganesson_294_is_inside_the_end): Og-294 lies inside Maxium (Z_max = 146, N_max = 240, A_max = 386) and is held on the chart with S_p = 1.89 MeV, S_n = 8.64 MeV, and S_d = 8.09 MeV."
+ },
+ {
+  "id": "H-161",
+  "name": "Temperature of a moving body and the CMB dipole (Landsberg; Planck)",
+  "tier": 1,
+  "source": "P. T. Landsberg, 'Does a moving body appear cool?', Nature 212, 571 (1966); D. J. Fixsen, ApJ 707, 916 (2009); Planck Collaboration, A&A 571, A27 (2014) and A&A 641, A1 (2020) (papers checked).",
+  "statement": "A moving observer sees an isotropic black body at rest temperature T0 as a directional Planck spectrum T(theta) = T0/(gamma (1 - beta cos theta)) with dipole T0 beta and matching aberration, while the body's temperature is invariant (Landsberg: T' = T).",
+  "test": "Verify directional Planck counts under observer.screen_boost, the CMB dipole amplitude and aberration beta against Planck 2018 I / 2013 XXVII and FIRAS T0, and invariance of sqrt(a^2 - b^2) = 1/T0 in tests/thermo/test_moving.py.",
+  "cost": "hours",
+  "source_status": "checked",
+  "cites": [
+   "landsberg1966",
+   "fixsen2009",
+   "planck2014",
+   "planck2020"
+  ],
+  "state": "filled",
+  "records": [
+   "CRY-NEW-505"
+  ],
+  "runs": [
+   2711
+  ],
+  "note": "Reached (run 2711; physics.thermo.moving; tests/thermo/test_moving.py, all 10 tests pass): mode counts stay invariant while energy passes through screen_boost, giving T(theta) = T0 D(theta), matching Planck's dipole and aberration beta and FIRAS's T0, and settling the 1907 temperature question with Landsberg's rest temperature."
+ },
+ {
+  "id": "H-162",
+  "name": "Hydrogen's measured transitions and their Birge ratio (CODATA 2022)",
+  "tier": 2,
+  "source": "P. J. Mohr, D. B. Newell, B. N. Taylor and E. Tiesinga, 'CODATA recommended values of the fundamental physical constants: 2022', Rev. Mod. Phys. 97, 025002 (2025); R. T. Birge, Phys. Rev. 40, 207 (1932) (paper checked).",
+  "statement": "Hydrogen's 21 and deuterium's 8 transition frequencies in CODATA 2022 Table XI against QED + recoil predictions, summarized by the Birge ratio R_B and compared with the data's own internal scatter (R_B = 1.705; CODATA expansion factor 1.7).",
+  "test": "Compare all 29 Table XI rows and compute line, shape, and NIST Birge ratios in tests/atoms/test_transitions.py.",
+  "cost": "days",
+  "source_status": "checked",
+  "cites": [
+   "mohr2025",
+   "birge1932",
+   "parthey2011",
+   "grinin2020",
+   "bezginov2019"
+  ],
+  "state": "part",
+  "records": [
+   "CRY-NEW-448",
+   "CRY-NEW-504"
+  ],
+  "runs": [
+   2708,
+   2709
+  ],
+  "note": "In part (runs 2708, 2709; physics.atoms.transitions; tests/atoms/test_transitions.py): 7 of 21 H rows and 2 of 8 D rows lie within uncertainty, hydrogen shape R_B = 1.724 against the data's own 1.705, and NIST level order holds with Spearman 0.999875 (3 of 2145 pairs inverted). Higher-order QED and nuclear terms (three loops, Friar radii, alpha^6 nuclear terms) are omitted, leaving 5 expected-failure targets (lines R_B = 296 for H, 42.33 for D)."
  }
 ]

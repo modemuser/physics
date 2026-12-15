@@ -120,6 +120,13 @@ BATCH17_CAPTURES: tuple[tuple[str, str, str], ...] = (
     ("holodeck-rolling", "holodeck/index.html#gimel-hour/waves", "Holodeck: rolling element R = w^hour w^(day/5) and tick w"),
 )
 
+BATCH18_CAPTURES: tuple[tuple[str, str, str], ...] = (
+    ("front-card", "index.html#start-here", "Front page: newcomer card to The theories on one map"),
+    ("book-map", "book.html#the-theories-on-one-map", "Book: The theories on one map"),
+    ("status", "status/index.html", "Status: overview and scoreboard glances"),
+    ("progress-est", "one-map.html#H-153", "Progress: established results (H-153 Chandrasekhar's limit)"),
+)
+
 _SCROLL_DRILLDOWN_JS = (
     "(function () {"
     "  var p = document.querySelector('.sb-entry-panel');"
@@ -187,6 +194,11 @@ BATCH16_ACTIONS: dict[str, str] = {
 BATCH17_ACTIONS: dict[str, str] = {
     "status": "(function(){var el=document.getElementById('where-it-stands');if(el)el.scrollIntoView({block:'start',behavior:'instant'});return true;})()",
     "status-nist": "(function(){var el=document.getElementById('scoreboard');if(el)el.scrollIntoView({block:'start',behavior:'instant'});return true;})()",
+}
+
+BATCH18_ACTIONS: dict[str, str] = {
+    "front-card": "(function(){var el=document.getElementById('start-here');if(el)el.scrollIntoView({block:'center',behavior:'instant'});return true;})()",
+    "book-map": "(function(){var el=document.getElementById('the-theories-on-one-map');if(el){el.scrollIntoView({block:'start',behavior:'instant'});window.scrollBy(0,-64);}return true;})()",
 }
 
 
@@ -661,9 +673,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--batch15", action="store_true", help="Capture Batch 15 (ladder, 5 glances, dataset pictures & drawers, Koide, paper sheets)")
     ap.add_argument("--batch16", action="store_true", help="Capture Batch 16 (6-section nav, right toggles, unskewed HTML, per-dataset status, Koide MathJax, PDG mu MASS)")
     ap.add_argument("--batch17", action="store_true", help="Capture Batch 17 (Progress, Proofs, NIST Lamb shift, tick w)")
+    ap.add_argument("--batch18", action="store_true", help="Capture Batch 18 (front newcomer card, The theories on one map, Status, Progress established)")
     a = ap.parse_args(argv)
     acts: dict[str, str] | None = None
-    if a.batch17:
+    if a.batch18:
+        caps, acts, title = BATCH18_CAPTURES, BATCH18_ACTIONS, "Batch 18 screenshots"
+    elif a.batch17:
         caps, acts, title = BATCH17_CAPTURES, BATCH17_ACTIONS, "Batch 17 screenshots"
     elif a.batch16:
         caps, acts, title = BATCH16_CAPTURES, BATCH16_ACTIONS, "Batch 16 screenshots"

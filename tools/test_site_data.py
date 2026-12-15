@@ -1069,6 +1069,19 @@ def check_progress_and_proofs(site_dir: str) -> None:
     assert not re.search(r"\b(?:new|old)[-\s]+map\b", claims_intro, re.I), "claims/index.html intro still says new/old map"
 
 
+def check_start_here_card(site_dir: str) -> None:
+    """Batch 18 (D.1): front page carries a newcomer card pointing to book.html#the-theories-on-one-map."""
+    idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
+    assert 'id="start-here"' in idx_txt, "index.html missing newcomer card id='start-here'"
+    start_sec = idx_txt.split('id="start-here"', 1)[1].split("</section>", 1)[0]
+    assert 'href="book.html#the-theories-on-one-map"' in start_sec, "newcomer card missing link to book.html#the-theories-on-one-map"
+    assert idx_txt.index('id="start-here"') < idx_txt.index('id="where-it-stands"'), (
+        "newcomer card should appear before Where it stands"
+    )
+    book_txt = open(os.path.join(site_dir, "book.html"), encoding="utf-8").read()
+    assert 'id="the-theories-on-one-map"' in book_txt, "book.html missing #the-theories-on-one-map anchor"
+
+
 def main() -> int:
     site_dir = os.path.join(ROOT, "site")
     check_sheets(site_dir)
@@ -1079,6 +1092,7 @@ def main() -> int:
     check_abstract_and_title_from_latex(site_dir)
     check_method(site_dir)
     check_front_page(site_dir)
+    check_start_here_card(site_dir)
     check_homepage_cards(site_dir)
     check_claims_theme(site_dir)
     check_nav(site_dir)

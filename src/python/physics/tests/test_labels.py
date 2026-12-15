@@ -80,10 +80,30 @@ def test_the_hours_pair_is_colour() -> None:
     assert L.hour_pair(g) == (1, 0)
 
 
+def test_every_element_by_name_and_maxium() -> None:
+    """Batch 18 (A.1): every Z from 1 to 118 has a lowercase IUPAC name, plus Maxium at (Z=146, N=240, A=386)."""
+    assert len(L.ELEMENTS) == 118, f"expected 118 elements, got {len(L.ELEMENTS)}"
+    assert len(set(L.ELEMENTS)) == 118
+    assert all(e.isascii() and e.isalpha() and e.islower() for e in L.ELEMENTS)
+    assert L.nucleus_name(56, 26) == "iron-56"
+    assert L.nucleus_name(294, 118) == "oganesson-294"
+    for z in range(1, 119):
+        a = 2 * z + 2
+        assert L.nucleus_name(a, z) == f"{L.ELEMENTS[z - 1]}-{a}"
+    assert L.element_z("polonium") == 84
+    assert L.element_z("iron") == 26
+    assert L.element_z("oganesson") == 118
+    assert L.element_z("Polonium") == 84
+    assert L.nucleus_name(386, 146) == "Maxium"
+    assert L.nucleus_name(300, 120) == "element-120-300"
+    assert L.nucleus_name(385, 146) == "element-146-385"
+
+
 def main() -> int:
     for t in (test_nucleus_labels_name_the_machines_outputs, test_the_deuteron_grain_is_a_body,
               test_readings_are_the_measured_reals, test_the_walks_scale_is_moved_by_no_setting,
-              test_the_units_and_their_letters, test_the_carriers_carry_the_charges, test_the_hours_pair_is_colour):
+              test_the_units_and_their_letters, test_the_carriers_carry_the_charges, test_the_hours_pair_is_colour,
+              test_every_element_by_name_and_maxium):
         t()
         print(f"ok {t.__name__}", flush=True)
     return 0

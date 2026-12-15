@@ -22,9 +22,9 @@ cosmos (spacetime.cosmos).
     read-out back         (u, B) -> (E, Q) = (B (1 - u)/2, B (1 + u)/2)
 
 What a reader at the horizon finds is what the horizon shows (old map WAL-049) is the step that ties the reader's
-weight to Hawking's T_H; it stays a put-in of the chain. The crowd's 1/T = ln(alpha/omega) does not give T_H (the
-chapter's expected failure): it depends on the shares alone, and at the clock's stop (alpha = 0) it sits at the
-crowd's heat-death end for every M.
+weight to Hawking's T_H; in the procedure's terms it is an interpretation held by the chapter's expected failure.
+The crowd's 1/T = ln(alpha/omega) does not give T_H (the chapter's expected failure): it depends on the shares alone,
+and at the clock's stop (alpha = 0) it sits at the crowd's heat-death end for every M.
 """
 from __future__ import annotations
 

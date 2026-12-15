@@ -8,6 +8,13 @@ The binding of every nuclide's ground state (`registry/data/iaea_ground_states.c
     binding(Z, N)     the measured binding in MeV, unrounded, the light nuclides included.
     bindings()        {(Z, N): (binding, its uncertainty)} in MeV for every measured nuclide of two nucleons or more.
     ground_spins()    {(Z, N): (J-pi text, J, parity, firm)} of every ground state the file gives a J-pi for.
+    alpha_energies()  {(Z, N): (Q_alpha, its uncertainty)} in MeV, the file's qa column, every nuclide it gives one for.
+    element_z(symbol) Z of the element with that symbol in the file ('Po' -> its Z).
+    charge_radii()    {(Z, N): (rms charge radius, its uncertainty)} in fm, the file's radius column.
+    observed()        {(Z, N): (first decay mode, year of discovery)} for every nuclide the file gives a discovery
+                      year: the nuclides seen. The first decay mode is the file's decay_1 ('STABLE' for a stable one);
+                      N, 2N, P, 2P mean the ground state is unbound and goes by emitting nucleons.
+    PARTICLE_EMISSION the decay modes of an unbound ground state.
 
 The measured levels (IAEA adopted levels, `registry/data/iaea_levels.csv`; run 2572):
 
@@ -101,6 +108,51 @@ def ground_spins() -> dict[tuple[int, int], tuple[str, Fraction | None, int | No
             continue
         if r['jp'].strip():
             out[(Z, N)] = (r['jp'].strip(), *parse_jp(r['jp']))
+    return out
+
+
+PARTICLE_EMISSION: frozenset[str] = frozenset({'N', '2N', 'P', '2P'})
+
+
+def _nuclides() -> list[tuple[int, int, dict[str, str]]]:
+    out = []
+    for (z, n), r in _first_rows().items():
+        try:
+            out.append((int(z), int(n), r))
+        except ValueError:
+            continue
+    return out
+
+
+@lru_cache(maxsize=1)
+def alpha_energies() -> dict[tuple[int, int], tuple[float, float]]:
+    """{(Z, N): (Q_alpha, its uncertainty)} in MeV: the file's qa and unc_qa (keV), every nuclide with a qa."""
+    return {(Z, N): (float(r['qa']) / 1000, float(r['unc_qa'] or 'nan') / 1000)
+            for Z, N, r in _nuclides() if r['qa'].strip()}
+
+
+def element_z(symbol: str) -> int:
+    """Z of the element whose symbol the file gives."""
+    return next(Z for Z, _N, r in _nuclides() if r['symbol'].strip() == symbol)
+
+
+@lru_cache(maxsize=1)
+def charge_radii() -> dict[tuple[int, int], tuple[float, float]]:
+    """{(Z, N): (rms charge radius, its uncertainty)} in fm: the file's radius and unc_r."""
+    return {(Z, N): (float(r['radius']), float(r['unc_r'] or 'nan')) for Z, N, r in _nuclides() if r['radius'].strip()}
+
+
+@lru_cache(maxsize=1)
+def observed() -> dict[tuple[int, int], tuple[str, int]]:
+    """{(Z, N): (first decay mode, year of discovery)} for every nuclide the file gives a discovery year; a stable
+    one has the mode 'STABLE', one whose mode the file leaves blank ''."""
+    out = {}
+    for Z, N, r in _nuclides():
+        year = r['discovery'].strip()
+        if not year.isdigit():
+            continue
+        mode = 'STABLE' if r['half_life'].strip().upper() == 'STABLE' else r['decay_1'].strip()
+        out[(Z, N)] = (mode, int(year))
     return out
 
 

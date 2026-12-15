@@ -62,12 +62,10 @@ CHART_SETTINGS: tuple[str, ...] = ("helium4_binding", "deuteron_binding", "chart
 # ---------------------------------------------------------------- the raster: how counts spread over pixels with twelve neighbours
 
 @alphabet.turn_cache(maxsize=2)
-def _spread_table(kmax: int = 520, L: int = 144, watson: float | None = None) -> list[float]:
-    """S(k): the mean of g(x - y) / g(0) over all pairs of the k pixels nearest a centre, g the raster's own spread of counts.
-
-    g is the lattice Green function of the raster with twelve neighbours (face-centred cubic), g(0) Watson's number.
-    The centre is tried on a pixel, on a link, and in the two kinds of hole; the smallest S is kept.
-    """
+def green(L: int = 144, watson: float | None = None) -> NDArray[np.float64]:
+    """g, the raster's own spread of counts: the lattice Green function of the raster with twelve neighbours
+    (face-centred cubic) on a periodic box of side L, indexed by the difference of two pixels mod L; g(0) is Watson's
+    number."""
     watson = DS.watson_fcc() if watson is None else watson
     kk = alphabet.turn() * np.arange(L) / L
     c = np.cos(kk)
@@ -79,7 +77,15 @@ def _spread_table(kmax: int = 520, L: int = 144, watson: float | None = None) ->
     mask = ~sing
     inv[mask] = 1.0 / d[mask]
     f_arr: NDArray[np.float64] = np.fft.ifftn(inv).real
-    g = watson - (float(f_arr[0, 0, 0]) - f_arr)
+    return watson - (float(f_arr[0, 0, 0]) - f_arr)
+
+
+@alphabet.turn_cache(maxsize=2)
+def _spread_table(kmax: int = 520, L: int = 144, watson: float | None = None) -> list[float]:
+    """S(k): the mean of g(x - y) / g(0) over all pairs of the k pixels nearest a centre, g the raster's own spread of
+    counts (green). The centre is tried on a pixel, on a link, and in the two kinds of hole; the smallest S is kept.
+    """
+    g = green(L, watson)
     pts: list[tuple[int, int, int]] = [
         (q0, q1, q2) for q0, q1, q2 in itertools.product(range(-9, 10), repeat=3) if (q0 + q1 + q2) % 2 == 0
     ]

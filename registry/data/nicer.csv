@@ -1,0 +1,5 @@
+pulsar,analysis,parameter,value,err_plus,err_minus,unit,reference
+PSR J0030+0451,Miller 2019,mass,1.44,0.15,0.14,M_sun,"Miller et al., ApJL 887, L24 (2019), abstract, 68 per cent credible interval; doi:10.3847/2041-8213/ab50c5; arXiv:1912.05705"
+PSR J0030+0451,Miller 2019,equatorial_radius,13.02,1.24,1.06,km,"Miller et al., ApJL 887, L24 (2019), abstract, 68 per cent credible interval; doi:10.3847/2041-8213/ab50c5; arXiv:1912.05705"
+PSR J0030+0451,Riley 2019,mass,1.34,0.15,0.16,M_sun,"Riley et al., ApJL 887, L21 (2019), abstract, 16 and 84 per cent quantiles; doi:10.3847/2041-8213/ab481c; arXiv:1912.05702"
+PSR J0030+0451,Riley 2019,equatorial_radius,12.71,1.14,1.19,km,"Riley et al., ApJL 887, L21 (2019), abstract, 16 and 84 per cent quantiles; doi:10.3847/2041-8213/ab481c; arXiv:1912.05702"

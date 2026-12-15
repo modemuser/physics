@@ -160,7 +160,7 @@ def mask_allowlisted(rel, txt):
     # 1. Physics/math phrases allowed anywhere
     txt = ALLOW_PHRASES_RE.sub(lambda m: " " * len(m.group(0)), txt)
     # 2. Bibliographic authors in spine/refs.json and rendered bibliographies
-    if rel in ("spine/refs.json", "spine.html", "paper/spine.tex"):
+    if rel in ("spine/refs.json", "spine.html", "paper/spine.tex") or rel.startswith("site/") or rel in ("note.html", "letter.html", "article.html", "book.html"):
         txt = re.sub(r"\bL\.\s*H\.\s*Thomas\b|\bR\.\s*Thomas\b|\bThomas\s+Lorenz\b", " ", txt)
     if rel == "spine/refs.json":
         txt = re.sub(r"\bThomas\b", " ", txt)

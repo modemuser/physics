@@ -1,0 +1,161 @@
+% Section 6 of the article: what is put in and what is not reached (15 Dec), from paper/OUTLINE.md section 6 and the
+% letter's section 6, which it unfolds. Short by design: the long lists are the two appendices, read as reference matter.
+% Every count below is the package's output when written, never typed from memory:
+%   the settings by kind and by price: python -m physics.config --ledger (config.counts_by_kind, config.PRICES);
+%   the expected failures: physics.tests.test_paper.expected_failures_by_module(), grouped by LETTER_GROUPS there; the
+%     letter's counts are checked by test_paper::test_the_letters_count_of_what_is_not_reached_is_the_packages, and the
+%     counts here are the letter's;
+%   the scoreboard: physics.scoreboard.summary().
+\section{What is put in and what is not reached}
+
+A construction that derives physics from a structure must say, as plainly as what it reaches, what it takes from
+outside and what it does not reach. This section says both in short. Appendix~\ref{app:ledger} lists every setting the
+code reads, with its kind, its price and the functions that use it; appendix~\ref{app:not-reached} lists every target
+not reached, with the package's present answer and the reason.
+
+\subsection{How the work is built}
+
+\paragraph{Targets first.} We work by \emph{test-driven physics}. For each subject the published and measured targets
+are written first, each as a test that states its target: the law as a textbook states it, the value as its source
+gives it. We run them and see them fail, and only then write the physics into the package until they pass. A target
+not reached stays a failing test that states the target, marked as an expected failure that carries the reason it is
+not reached. When the body of a marked test passes, the run stops with an error until the mark is removed, so a
+target reached cannot go unnoticed. A miss is never written as a passing test that asserts the miss: a guard reads
+every test module by its syntax tree and fails on any unmarked test that sets the package against a measured value
+and asserts a band that leaves out agreement, and the guard is itself tested on such a miss \mk{C}. Where no textbook
+law exists, the tests are the textbook.
+
+\paragraph{Borrowed and found.} A textbook law that the construction uses is \emph{borrowed} until a test shows it
+coming out of the structure, and then it is \emph{found}. Every module that uses a borrowed or found law lists it, and
+a test reads the modules for the listing \mk{C}. A borrowed law states what is to be found; a found law names the test
+that found it.
+
+\paragraph{One settings file.} Every number the code uses that the structure does not give stands in one settings
+file, as a setting with a name, a value, a meaning, a kind and the functions that read it. The kinds are six:
+\emph{given} (units and the full turn), \emph{put in}, \emph{interpretation} (a reading of a mathematical object as a
+thing of physics), \emph{numerics} (box sizes and steps), \emph{borrowed} and \emph{found}. A module that calls a
+number put in and does not read it from the settings fails a test \mk{C}. Every number put in or given carries a
+\emph{price}, the kind of number it is: whole, rational, algebraic, read at the modem, measured, or a switch between
+readings. A whole, rational, algebraic or modem price states its closed form, and the value is checked against it; a
+measured price names the record where the modem's gap is worked out and, where there is one, the machine number it is
+read as \mk{C}. A number chosen with a target in view counts as an input as much as a measured one.
+
+\paragraph{No typed measurements.} No measured number is typed in the package. Measured values are read only from the
+data modules: CODATA 2022~\cite{mohr2025}, the PDG~\cite{pdg2026}, NIST~\cite{kramida2024}, the
+IAEA~\cite{iaea2026,wang2021} and Planck~\cite{planck2020}; a test scans the package and its tests for typed CODATA
+values \mk{C}. Every comparison with the PDG is one list that the tests and the site both read, each prediction the
+output of the package's function, each status following its pull \mk{D CRY-NEW-380}. Names of physics are labels:
+they move no output.
+
+\paragraph{Lean and code.} Lean~\cite{demoura2021,mathlib2020} is kept for what must be exact and general: statements
+about every root, every net, every storey below the modem. Where a calculation is strong, computed is enough, and the
+marks say which is which.
+
+\subsection{What is put in}
+
+\paragraph{The ledger in numbers.} The settings file holds 90 settings:
+\begin{equation*}
+\underbrace{44}_{\text{put in}} + \underbrace{19}_{\text{interpretations}} + \underbrace{11}_{\text{borrowed}}
++ \underbrace{6}_{\text{found}} + \underbrace{6}_{\text{numerics}} + \underbrace{4}_{\text{given}} = 90 .
+\end{equation*}
+Fifty-one carry a price: the put-ins, the given and three of the interpretations. Of these, 19 are whole, 5 rational,
+none algebraic, 5 read at the modem, 16 switches, and 6 are measured reals \mk{C}. The six measured reals are the score
+to drive to zero: the fine-structure constant, the proton's mass over the electron's, the bindings of helium-4 and the
+deuteron, and the two fitted scales of the nuclear chart. Appendix~\ref{app:ledger} prints every setting.
+
+\paragraph{The few that carry the most.}
+\begin{itemize}
+\item \emph{Coulomb's strength.} In the atoms, Coulomb's attraction $-\alpha/r$~\cite{coulomb1785} is put in with the
+  measured $\alpha$. Its $1/r$ is the four links' own kernel, found \mk{C CRY-NEW-26, CRY-NEW-34}; its strength is not.
+  The holon's $1/128$, read at the $Z$'s mass and screened by the lighter charged pairs, comes back to $\alpha$ at zero
+  energy (section~2) \mk{D CRY-NEW-358}; the atoms still use the measured value. The proton's mass over the electron's
+  is put in as measured: in the machine the two are mirror roots of equal weight, ratio one, and no route yet gives
+  the measured ratio \mk{C CRY-NEW-178}.
+\item \emph{The clock and the ruler.} Gravity rests on reading the modem's shares as a clock and a ruler,
+  \begin{equation*}
+  ds^2 = -N^2\,dt^2 + \psi^4\,d\mathbf{x}^2,\qquad N = \frac{\alpha}{\omega},\quad \psi^2 = (2\omega)^2,
+  \end{equation*}
+  a borrowed form with two adopted rules \mk{P CRY-640}; given them, Schwarzschild's metric is forced
+  \mk{L CRY-188}. Einstein's equations borrow Clausius' $\delta Q = T\,dS$ on every local
+  horizon~\cite{clausius1865,jacobson1995}; the package supplies the temperature, the entropy per area and the focusing
+  \mk{C CRY-NEW-426}.
+\item \emph{The singlet.} The correlation $-a\cdot b$ rests on two put-ins: one $i$ shared by every chronon, and a
+  direction of space read as the Hopf image of the reading chronon, the same at both ends
+  \mk{P CRY-857; C CRY-NEW-429}.
+\item \emph{The families.} The families' mass table is read as the sum of the three events of two round the family
+  cycle, and its phase $\alpha\omega$ is taken in radians, a count read as an arc \mk{P CRY-NEW-427}.
+\item \emph{Couplings, nuclei, switches.} The couplings are counts of the day, put in: $\alpha_W = 1/\daleth$ and
+  $\alpha_s = 3/\daleth$; gravity's $\alpha_G = \alpha\,2^{-\beth}$ and the universe's $n_p\alpha_G^2 = 16\beth$ are
+  put in as count matches. The nuclear chart has ten settings, two of them fitted, beside the measured bindings of
+  helium-4 and the deuteron. The modem has its switches, such as the order in which a tick's bits are laid on the four
+  links.
+\end{itemize}
+The other borrowed laws are the one-loop running of couplings and of quark masses, the pole-mass step, Boltzmann's
+maximum entropy, Landauer's heat, the dimension-six proton lifetime, the spin screening law, the nuclear cluster
+formula and the textbooks' dimensionless groups. Found, each by its test: the $1/r$ of the kernel, the force between
+charges, the quarter turn of the thread, Pauli's antisymmetry, Born's rule and the reduced mass \mk{C}.
+
+\subsection{What is not reached}
+
+\paragraph{The expected failures.} The package's 66 targets of physics that are not reached are expected failures: 61
+single targets and five that ask a whole data set. Each states its target, and its reason is the package's present
+answer. By group, in the letter's order (appendix~\ref{app:not-reached} gives each):
+\begin{itemize}
+\item \emph{The quark and family masses} (23). Every table that keeps colour triplets has Koide's $Q = 2/3$, as the
+  leptons do, while the quarks ask for more moving than staying and a phase below $\alpha\omega$; the other routes
+  split the families two and one or keep two masses equal; at the neutrinos' own pairs the table gives normal ordering
+  and a ratio of the splittings about seven times below the PDG's.
+\item \emph{The mixing} (3). No law in the package sets Cabibbo's angle~\cite{cabibbo1963}, nor the neutrinos'
+  $\theta_{13}$.
+\item \emph{The couplings} (6). The clocks part all at once and give no order of meeting. The tick laws alone give the
+  weak angle 5.1 per cent above CODATA's on-shell value, $\alpha$ 7 per cent above and $\alpha_G$ 0.49 per cent below:
+  the running and the screening from the modem to the measured scales are not in them. Gravity over charge in the
+  counts is $10^{40.5}$ too strong.
+\item \emph{The magnetic anomalies} (4). The one-loop coefficient is not Schwinger's $1/2\pi$~\cite{schwinger1948},
+  and the anomalies come out eight and a half to ten times the measured.
+\item \emph{Gravity beyond the vacuum, and the greybody factors} (4). The net's links per area depend on the normal;
+  the clock tied to the ruler forces a stress in a uniform ball and between two bodies; Page's
+  rates~\cite{page1976} need greybody factors the package does not have.
+\item \emph{The Hubble constant} (1). From $n_p\alpha_G^2 = 16\beth$ it comes out 1.6 standard errors below
+  Planck's~\cite{planck2020}.
+\item \emph{The nuclei} (17). The chart misses the IAEA bindings by 1.7~MeV on average, within error on 21 nuclides,
+  with five shapes left; the swap of nucleons gives the light nuclei well below their bindings; the deformation misses
+  the first $2^+$ levels in five classes of nuclides.
+\item \emph{The atoms} (3). The filling in Madelung's order~\cite{madelung1936} misses seven ground multiplicities;
+  Hartree--Fock of the $p$ rows lies below NIST without correlation; hydrogen lies $1.4\times10^{-7}$~eV above
+  NIST's, the Lamb shift's next orders missing.
+\item \emph{The data sets} (5). Every entry of the five data sets from the package within its error.
+\end{itemize}
+The charged leptons, reached by the events table (section~5), are not among them.
+
+\paragraph{The scoreboard.} The five tests of the data sets read the scoreboard, which gives every entry of each data
+set exactly one class: \emph{within error} (inside the stated uncertainty, or above a stated lower limit),
+\emph{close} (outside it but within one part in a thousand, a priced interpretation), \emph{missed} (computed and
+further off), \emph{input} (the measured value taken as given, never counted as a hit) and \emph{not yet} (no law for
+it, or no test that compares it) \mk{C}. The whole data set is the denominator:
+% Generated from physics.scoreboard.summary() (15 Dec); regenerate with
+%   cd src/python && python -c "from physics import scoreboard; print(scoreboard.summary())"
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Data set & within error & close & missed & input & not yet & entries \\
+\midrule
+CODATA 2022~\cite{mohr2025} & 1 & 1 & 4 & 22 & 327 & 355 \\
+PDG~\cite{pdg2026} & 3 & 2 & 9 & 1 & 3060 & 3075 \\
+NIST~\cite{kramida2024} & 0 & 67 & 12 & 1 & 134 & 214 \\
+IAEA~\cite{iaea2026} & 21 & 1039 & 1481 & 2 & 2820 & 5363 \\
+Planck 2018~\cite{planck2020} & 0 & 0 & 1 & 0 & 26 & 27 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Most of every data set is not yet compared; what is compared is printed, within error, close or missed.
+
+\subsection{How to check}
+
+The repository, public, holds the package, the settings file, the data modules, the Lean proofs and the records each
+mark names. \texttt{lake build} checks every proof; \texttt{python -m physics.config -{}-ledger} prints the ledger of
+appendix~\ref{app:ledger}; \texttt{python -m physics.\allowbreak{}tests.\allowbreak{}run\_all} runs the experiments; each test module also runs
+alone, as \texttt{python -m physics.\allowbreak{}tests.\allowbreak{}particles.\allowbreak{}test\_pdg\_views}, and prints one line per test: \texttt{ok},
+\texttt{xfail} with its reason, or \texttt{FAIL}. The \texttt{xfail} lines are the rows of
+appendix~\ref{app:not-reached}: when a target is reached its test passes, its mark must go, and the appendix loses a
+row.

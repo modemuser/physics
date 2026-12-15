@@ -568,7 +568,7 @@ Count: 5 claims.
 The text says the ledger in one sentence a level (abstract point 4: Coulomb and $\alpha$ in atoms, the nuclear well,
 which link order) and prints it in full in the sheets (below).
 
-**The expected failures** (37 on 15 Dec, each `@expected_failure(reason)` stating its target):
+**The expected failures** (66 on 15 Dec, in the nine groups of test_paper.LETTER_GROUPS, counted by the package; each `@expected_failure(reason)` stating its target):
 
 - A. The quark and family masses (21): `particles.test_colour_table::test_T1_the_down_quark_ratios`,
   `::test_T2_the_up_quark_ratios`, `::test_T3_the_quarks_koide_q`; `particles.test_koide_table::test_T4_the_order_with_the_states_on_the_families`,

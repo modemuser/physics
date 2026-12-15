@@ -446,6 +446,33 @@ def test_the_letters_ledger_is_the_packages():
     assert said == have, (said, have)
 
 
+def test_the_articles_appendices_cover_the_package():
+    """Appendix A of the article lists every setting of the settings file, and appendix B every expected failure of
+    physics (all but test_one_text's), named by its test function: neither appendix can lose an entry or keep one the
+    package dropped."""
+    import ast
+    import pathlib
+    import re
+    from physics import config
+    root = pathlib.Path(__file__).resolve().parents[4]
+    plain = lambda f: re.sub(r"\\allowbreak\{\}|\\_", lambda m: "" if "allow" in m.group(0) else "_",
+                             (root / f).read_text())
+    a, b = plain("paper/article/A-the-ledger.tex"), plain("paper/article/B-not-reached.tex")
+    in_a = set(re.findall(r"^\\texttt\{([A-Za-z0-9_]+)\} &", a, re.M))
+    assert in_a == set(config.SETTINGS), (sorted(set(config.SETTINGS) - in_a), sorted(in_a - set(config.SETTINGS)))
+    here = pathlib.Path(__file__).resolve().parent
+    want = set()
+    for f in here.rglob("test_*.py"):
+        if f.name in ("test_targets.py", "test_one_text.py"):
+            continue
+        want |= {x.name for x in ast.walk(ast.parse(f.read_text())) if isinstance(x, ast.FunctionDef)
+                 and x.name.startswith("test_") and any("expected_failure" in ast.unparse(d) for d in x.decorator_list)}
+    modules = {f.stem for f in here.rglob("test_*.py")}
+    in_b = set(re.findall(r"\\texttt\{(test_[A-Za-z0-9_]+)\}", b)) - modules
+    assert want <= in_b, sorted(want - in_b)
+    assert in_b <= want, sorted(in_b - want)
+
+
 def main() -> int:
     tests = [(n, f) for n, f in sorted(globals().items()) if n.startswith("test_") and callable(f)]
     failed = 0

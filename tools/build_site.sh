@@ -73,6 +73,11 @@ cp -f sims/run1893/two_stars.html "$SITE/two_stars.html"
 shopt -s nullglob
 pdfs=(paper/note.pdf paper/letter.pdf paper/article.pdf paper/book.pdf paper/questions.pdf)
 for f in "${pdfs[@]}"; do [ -f "$f" ] && cp -f "$f" "$SITE/paper/"; done
+sheet_pdfs=(paper/sheets/sheet-*.pdf)
+if [ "${#sheet_pdfs[@]}" -gt 0 ]; then
+  mkdir -p "$SITE/sheets"
+  cp -f "${sheet_pdfs[@]}" "$SITE/sheets/"
+fi
 named=(paper/Exceptional-Universe-*.pdf)
 if [ "${#named[@]}" -gt 0 ]; then
   cp -f "${named[@]}" "$SITE/paper/"

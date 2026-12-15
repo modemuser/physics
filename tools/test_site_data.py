@@ -554,7 +554,7 @@ def check_cited(site_dir: str) -> None:
 def check_scoreboard_contract(site_dir: str) -> None:
     """Item 4 contract tests: five glances, categorical classes, editions from package, drill-down and anchors."""
     import build_scoreboard as bs
-    from site_common import SITE_CSS
+    from site_common import SITE_CSS, SITE_SECTIONS
 
     class _MockScoreboard:
         @staticmethod
@@ -623,14 +623,35 @@ def check_scoreboard_contract(site_dir: str) -> None:
     glances_html = bs.render_glances_section(sb_data)
     assert 'id="where-it-stands"' in glances_html
     assert glances_html.count('class="sb-legend"') == 1
-    leg_block = glances_html.split('class="sb-legend"', 1)[1].split("</div>", 1)[0]
-    leg_pos = [leg_block.index(c) for c in bs.CLASSES]
-    assert leg_pos == sorted(leg_pos), f"legend classes out of fixed order: {leg_pos}"
+    leg_block = glances_html.split('class="sb-legend"', 1)[1].split('<div class="sb-glances"', 1)[0]
+    for tok in ("sb-ramp", "below measured", "exact", "above measured", "within error", "input", "not yet"):
+        assert tok in leg_block, f"diverging legend missing {tok!r}"
+    for decade in ("−100%", "−10%", "−1%", "−0.1%", "0", "+0.1%", "+1%", "+10%", "+100%"):
+        assert decade in leg_block, f"diverging legend missing decade {decade!r}"
     for ds in bs.DATASETS:
         assert f'href="status/{ds}.html"' in glances_html
         panel_html = bs.render_dataset_scoreboard_panel(sb_data, ds)
         for ent in sb_data["datasets"][ds]["entries"]:
             assert f'id="{html.escape(ent["anchor"])}"' in panel_html
+
+    # Diverging log scale scale (1e-8 near neutral to 1+ full)
+    assert bs.diverging_t(None) is None
+    assert bs.diverging_t(0.0) == 0.0
+    assert bs.diverging_t(1.0) == 1.0 and bs.diverging_t(-1.0) == -1.0
+    assert bs.diverging_t(4.0) == 1.0 and bs.diverging_t(-4.0) == -1.0
+    assert 0.0 < bs.diverging_t(1e-8) < bs.diverging_t(1e-6) < bs.diverging_t(1e-4) < bs.diverging_t(1e-2) < bs.diverging_t(1.0)
+    assert bs.diverging_t(-1e-2) == -bs.diverging_t(1e-2)
+
+    # Item 1 scale order: PDG, IAEA, NIST, CODATA, Planck
+    assert bs.DATASETS == ("pdg", "iaea", "nist", "codata", "planck"), bs.DATASETS
+    status_nav = [k for k, _, _ in dict((s[0], s[3]) for s in SITE_SECTIONS)["status"]]
+    assert status_nav == ["status-index", "pdg", "iaea", "nist", "codata", "planck", "nist-sheet"], status_nav
+    assert 'id="sb-ladder"' in glances_html and 'id="sb-ladder-cv"' in glances_html
+    assert glances_html.index('id="sb-ladder"') < glances_html.index('class="sb-glances"'), (
+        "Ladder of scales must sit above the five glances"
+    )
+    glance_order = re.findall(r'data-sb-dataset="([a-z]+)"', glances_html.split('class="sb-glances"', 1)[1])
+    assert glance_order == ["pdg", "iaea", "nist", "codata", "planck"], glance_order
 
     from physics import codata
     from physics.particles import measured as PM
@@ -640,7 +661,8 @@ def check_scoreboard_contract(site_dir: str) -> None:
     assert "NIST" in glances_html and "IAEA" in glances_html and "Planck 2018" in glances_html
     assert "Paper VI, Table 2" in glances_html and "2023-10-18" in glances_html
 
-    assert "--sb-within:" in SITE_CSS and "--sb-notyet:" in SITE_CSS
+    for tok in ("--sb-neg-full:", "--sb-neg-mid:", "--sb-neutral:", "--sb-pos-mid:", "--sb-pos-full:", "--sb-ring:", "--sb-hatch:", "--sb-notyet:", "--sb-notyet-stroke:"):
+        assert tok in SITE_CSS, f"SITE_CSS missing {tok}"
     assert '@media (max-width: 640px)' in SITE_CSS and "grid-auto-flow: column" in SITE_CSS
     assert "view-transition-name" in glances_html
 
@@ -698,13 +720,24 @@ def check_scoreboard_live() -> None:
         assert f'href="status/{ds}.html"' in idx_txt or f"href='status/{ds}.html'" in idx_txt
         assert f'href="status/{ds}.html"' in sec11 or f"href='status/{ds}.html'" in sec11, f"section 1.1 missing link to status/{ds}.html"
 
-        # Glance card matches summary counts
+        # Glance card matches three-category counts summary
         m_card = re.search(rf'data-sb-dataset="{ds}".*?</article>', stands_sec, re.S)
         assert m_card, f"missing glance card for {ds}"
         card_html = m_card.group(0)
         assert f">{exp_sum['total']}<" in card_html, (ds, exp_sum["total"])
-        exp_parts = [f"{exp_sum[c]} {c}" for c in bs.CLASSES if exp_sum.get(c, 0) > 0]
-        assert html.escape(" · ".join(exp_parts)) in card_html, (ds, exp_parts)
+        within = exp_sum["within error"]
+        compared = within + exp_sum["close"] + exp_sum["missed"]
+        inp = exp_sum["input"]
+        not_yet = exp_sum["not yet"]
+        assert compared + inp + not_yet == exp_sum["total"]
+        exp_line = f"{compared} compared ({within} within error) · {inp} input · {not_yet} not yet"
+        assert html.escape(exp_line) in card_html, (ds, exp_line)
+        if compared > 0:
+            assert "sb-bar-compared" in card_html
+        if inp > 0:
+            assert "sb-bar-input" in card_html
+        if not_yet > 0:
+            assert "sb-bar-notyet" in card_html
 
         # Every normalized entry equals its physics.scoreboard.table() row, unique anchors in HTML
         entries = sb["datasets"][ds]["entries"]
@@ -728,6 +761,75 @@ def check_scoreboard_live() -> None:
             if ent["test"]:
                 assert "/blob/main/src/python/physics/tests/" in ent["test_url"] and "#L" in ent["test_url"], (ds, ent["test"], ent["test_url"])
             assert f'id="{html.escape(ent["anchor"])}"' in page_txt or f"id='{html.escape(ent["anchor"])}'" in page_txt
+            assert isinstance(ent.get("scale_m"), (int, float)) and math.isfinite(ent["scale_m"]) and ent["scale_m"] > 0, (
+                ds, ent["entry"], ent.get("scale_m")
+            )
+
+    # Item 1 dataset-specific picture structures on live scoreboard
+    pdg_panels = {e.get("pdg_panel") for e in sb["datasets"]["pdg"]["entries"]}
+    assert pdg_panels.issubset({"sm", "mesons-8", "baryons-8", "charm", "bottom", "other"}) and None not in pdg_panels, pdg_panels
+    assert {"sm", "mesons-8", "baryons-8", "charm", "bottom"}.issubset(pdg_panels), pdg_panels
+    assert all(e.get("pdg_particle") for e in sb["datasets"]["pdg"]["entries"]), "every PDG row needs pdg_particle for drawer"
+    assert "id='sb-pdg-drawer'" in open(os.path.join(site_dir, "status", "pdg.html"), encoding="utf-8").read()
+
+    nist_h = [e for e in sb["datasets"]["nist"]["entries"] if e.get("strip") == "hydrogen"]
+    assert len(nist_h) == 106, len(nist_h)
+    for h_ent in nist_h:
+        assert "h_n" in h_ent and h_ent["h_n"] is not None, h_ent
+        assert "h_l" in h_ent, h_ent
+    nist_txt = open(os.path.join(site_dir, "status", "nist.html"), encoding="utf-8").read()
+    assert "sb-nist-h-drawer" in nist_txt
+
+    cod_groups = sb["datasets"]["codata"]["groups"]
+    assert cod_groups == ["SI defining", "universal", "electromagnetic", "atomic and nuclear", "physico-chemical"], cod_groups
+    si_def = [e for e in sb["datasets"]["codata"]["entries"] if e["group"] == "SI defining"]
+    assert len(si_def) == 7, [e["entry"] for e in si_def]
+
+    planck_roles = {e.get("planck_role") for e in sb["datasets"]["planck"]["entries"]}
+    assert planck_roles == {"budget", "base", "derived"}, planck_roles
+    assert sb["datasets"]["planck"].get("budget"), "Planck payload must include universe budget"
+
+    # Homepage ladder above glances & status/index order matches logical scale order
+    assert 'id="sb-ladder"' in stands_sec and stands_sec.index('id="sb-ladder"') < stands_sec.index('class="sb-glances"')
+    st_idx_txt = open(os.path.join(site_dir, "status", "index.html"), encoding="utf-8").read()
+    st_card_order = re.findall(r'href="(pdg|iaea|nist|codata|planck)\.html"', st_idx_txt)
+    # Remove consecutive duplicates while keeping first appearance order
+    seen_st = []
+    for ds_nm in st_card_order:
+        if ds_nm not in seen_st:
+            seen_st.append(ds_nm)
+    assert seen_st[:5] == ["pdg", "iaea", "nist", "codata", "planck"], seen_st
+
+
+def check_paper_sheets_on_web(site_dir: str) -> None:
+    """Item 4: article.html and letter.html render 'The sheets' from package tables, and Big Sheet pans & zooms."""
+    art_p = os.path.join(site_dir, "article.html")
+    let_p = os.path.join(site_dir, "letter.html")
+    big_p = os.path.join(site_dir, "sheets", "cheatsheet-big.html")
+    assert os.path.isfile(art_p), "site/article.html missing (run scripts/webbook.py)"
+    assert os.path.isfile(let_p), "site/letter.html missing (run scripts/webbook.py)"
+    assert os.path.isfile(big_p), "site/sheets/cheatsheet-big.html missing"
+
+    art = open(art_p, encoding="utf-8").read()
+    assert 'id="the-sheets"' in art and 'class="paper-sheets"' in art, "article.html missing .paper-sheets under #the-sheets"
+    assert art.index('id="the-sheets"') < art.index('class="paper-sheets"')
+    assert 'class="big-sheet-pz"' in art and "big-pz-in" in art and "big-pz-out" in art, (
+        "article.html missing pan-zoom Big Sheet"
+    )
+    assert 'href="sheets/cheatsheet.html"' in art and 'href="sheets/cheatsheet-big.html"' in art
+
+    let = open(let_p, encoding="utf-8").read()
+    assert 'id="the-sheets"' in let and 'class="paper-sheets"' in let, "letter.html missing .paper-sheets under #the-sheets"
+    assert let.index('id="the-sheets"') < let.index('class="paper-sheets"')
+    assert "cond-series" in let and "cond-star" in let, "letter.html missing condensed sheets tables"
+    assert 'href="sheets/cheatsheet-big.html"' in let
+
+    big = open(big_p, encoding="utf-8").read()
+    assert 'class="big-sheet-pz"' in big and "big-pz-in" in big and "big-sheet-viewport" in big, (
+        "sheets/cheatsheet-big.html must wrap Big Sheet in pan-and-zoom .big-sheet-pz"
+    )
+    from site_common import SITE_CSS
+    assert ".big-sheet-pz" in SITE_CSS and ".big-sheet-viewport" in SITE_CSS
 
 
 def main() -> int:
@@ -746,6 +848,7 @@ def main() -> int:
     check_cited(site_dir)
     check_scoreboard_contract(site_dir)
     check_scoreboard_live()
+    check_paper_sheets_on_web(site_dir)
     print("test_site_data: all site JSON data matches physics package and registry.")
     return 0
 

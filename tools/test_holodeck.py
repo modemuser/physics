@@ -421,8 +421,15 @@ def test_f_all_picture_data_recomputation(site_dir: str) -> None:
     hd_js = open(os.path.join(ROOT, "holodeck", "holodeck.js"), encoding="utf-8").read()
     koide_fn = hd_js.split("function renderKoideWheel", 1)[1].split("function renderRollingTriangle", 1)[0]
     assert "isPaused = true" in koide_fn, "Koide view must open paused at leptons phase"
-    assert "Other phases" in koide_fn, "Koide view must label stepping mode as 'Other phases'"
+    assert "hd.koide_btn_other" in koide_fn, "Koide view must read 'Other phases' from HD_WORDS"
     assert "lepton_ratios" in koide_fn and "test_citation" in koide_fn
+    assert "σ_e σ_o" in koide_fn and "αω" not in koide_fn and "observer's angle" not in koide_fn, (
+        "Koide view must label the leptons' phase as σ_e σ_o, never αω or observer's angle"
+    )
+    sw_txt = open(os.path.join(ROOT, "paper", "site-words.tex"), encoding="utf-8").read()
+    assert r"\sideword{hd.koide_btn_other}{Other phases}" in sw_txt
+    assert "σ_e σ_o" in sw_txt and "observer's angle" not in sw_txt
+    assert "αω" not in open(os.path.join(ROOT, "holodeck", "build.py"), encoding="utf-8").read()
 
     # 4. Rolling triangle (gimel-hour/waves -> gimel-hour__waves.json)
     rt_d = _load_json(site_dir, "gimel-hour__waves.json")

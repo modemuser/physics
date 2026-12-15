@@ -1,0 +1,522 @@
+% The site's own side words (menu labels, captions, tooltips, legend texts, a page's one-line purpose, button texts).
+% One entry per line: \sideword{key}{text}
+% Rules: <= 25 words per entry; no typed digits outside {placeholders}; no retelling (>= 6 consecutive words) of paper/*.tex.
+
+% ---- Navigation & shared chrome ----
+\sideword{nav.home}{physics}
+\sideword{nav.home_aria}{Home}
+\sideword{nav.how_made}{How it was made}
+\sideword{nav.external_tag}{external}
+\sideword{nav.theme_aria}{switch between the light and the dark theme}
+\sideword{nav.pdf_action}{PDF of this page}
+\sideword{nav.sec_aria}{Section outline controls}
+\sideword{nav.collapse_all}{Collapse all}
+\sideword{nav.expand_all}{Expand all}
+\sideword{nav.sections_count}{{count} sections}
+\sideword{nav.footer_base}{Base address:}
+\sideword{nav.footer_gen}{Generated from the repository; never edit pages by hand.}
+\sideword{nav.footer_repo}{Source repository}
+\sideword{nav.redirect_moved}{Moved to}
+\sideword{nav.redirect_title}{Redirect to {target}}
+
+% ---- Homepage ----
+\sideword{home.meta_unreviewed}{Unreviewed work in progress}
+\sideword{home.reaches_title}{What it reaches}
+\sideword{home.reaches_note}{Built directly from the registry, Lean checks, tests, and measured comparisons, with links to proof, text, and code.}
+\sideword{home.reaches_measured_title}{Compared with measurement (PDG, IAEA, NIST, CODATA, Planck)}
+\sideword{home.reaches_measured_note_pre}{Counts from}
+\sideword{home.reaches_measured_note_post}{; open any data set for row-by-row measured and package values, deviations, and test links.}
+\sideword{home.reaches_lean_title}{Named laws proven whole in Lean ({count})}
+\sideword{home.reaches_est_title}{Established targets reached ({filled} filled)}
+\sideword{home.misses_title}{What it misses}
+\sideword{home.misses_note}{Nothing is omitted: off PDG rows, broken or differing targets, and headline quantities lacking a route.}
+\sideword{home.misses_pdg_title}{Off on the PDG list ({count})}
+\sideword{home.misses_est_title}{Broken and different established targets ({count})}
+\sideword{home.misses_noroute_title}{No route yet ({count})}
+\sideword{home.method_title}{How we work}
+\sideword{home.method_pdfs}{Download PDFs}
+\sideword{home.counts_label}{Registry counts:}
+\sideword{home.counts_records}{{total} records ({proven} proven in Lean, {computed} computed)}
+\sideword{home.counts_putin}{{putin} put in}
+\sideword{home.counts_open}{{open} open items (all sections: {open_sub})}
+\sideword{home.counts_open_sub}{debts {debts}, questions {questions}, leads {leads}}
+\sideword{home.counts_sections}{{sections} book sections}
+\sideword{home.counts_est}{{established} established targets ({filled} filled, {part} part).}
+\sideword{home.counts_links}{Full tables and trends:}
+\sideword{home.counts_status}{Status overview}
+\sideword{home.counts_book_secs}{Book sections}
+\sideword{home.card_off_pdg}{Off · PDG}
+\sideword{home.card_lean}{Lean proof · whole law}
+\sideword{home.card_comp_tested}{Computed and tested}
+\sideword{home.card_comp_run}{Computed (run)}
+\sideword{home.card_est_target}{{badge} · established target}
+\sideword{home.card_est_diff}{{state} · established target}
+\sideword{home.card_no_route}{No route yet · PDG}
+\sideword{home.card_dex_below}{{dex} dex below lower limit}
+\sideword{home.card_rel_err}{rel. err {pct}}
+\sideword{home.card_pred_vs}{Predicted {pred}{unit} vs PDG {meas}{unit} ({miss}) — {reason}}
+\sideword{home.card_pdg_status}{PDG status}
+\sideword{home.holo_title}{See: the holodeck}
+\sideword{home.holo_badge}{Placeholder}
+\sideword{home.holo_note}{Layered interactive scenes enter the repository in the next site step.}
+\sideword{home.holo_browse}{Meanwhile browse the papers under}
+\sideword{home.holo_sheets}{, the cheat sheets under}
+\sideword{home.holo_status}{, the data comparisons under}
+\sideword{home.holo_stars}{two-star simulation}
+\sideword{home.stars_title}{Two stars below the limit}
+\sideword{home.paper_title}{{title}: the papers}
+\sideword{home.paper_older}{Older versions are attached to}
+\sideword{home.paper_releases}{GitHub releases}
+\sideword{home.paper_web}{web page}
+\sideword{home.paper_latest}{PDF (latest release)}
+\sideword{home.sec_title}{Book sections}
+\sideword{home.sec_intro}{{count} immovable section addresses}
+\sideword{home.sec_fwd}{, each forwarding to its place in}
+\sideword{home.sec_book}{the book}
+\sideword{home.sec_stub_lbl}{book section: {title}}
+
+% ---- Scoreboard, Ladder of Scales, and Glances ----
+\sideword{sb.title}{Where it stands}
+\sideword{sb.editions}{Measured targets from {codata}, {pdg}, {nist}, {iaea}, and {planck}.}
+\sideword{sb.awaiting}{Awaiting physics.scoreboard}
+\sideword{sb.waiting_canvas}{— waiting for physics.scoreboard data}
+\sideword{sb.populate_note}{Scoreboard rows populate once physics.scoreboard is present.}
+\sideword{sb.counts_line}{{compared} compared ({within} within error) · {input} input · {not_yet} not yet}
+\sideword{sb.counts_empty}{no entries}
+\sideword{sb.leg_aria}{Scoreboard categories and relative deviation scale}
+\sideword{sb.leg_neg}{below measured}
+\sideword{sb.leg_zero}{exact}
+\sideword{sb.leg_pos}{above measured}
+\sideword{sb.leg_within}{ring: within error}
+\sideword{sb.leg_input}{hatch: input}
+\sideword{sb.leg_notyet}{empty: not yet}
+\sideword{sb.leg_decades}{log |relative deviation|}
+\sideword{sb.ladder_title}{Ladder of scales}
+\sideword{sb.ladder_note}{Every entry placed on a vertical logarithmic length axis from nuclear and particle scales up to the Hubble radius.}
+\sideword{sb.ladder_tip}{Hover over a mark on the ladder for its scale, measured value, and deviation; click to open its page.}
+\sideword{sb.ladder_planck_break}{Planck length}
+\sideword{sb.ladder_aria}{Ladder of scales across all five data sets}
+\sideword{sb.panel_meta}{{edition} · {total} entries}
+\sideword{sb.btn_all}{All}
+\sideword{sb.btn_active}{Compared and inputs ({count})}
+\sideword{sb.tip_default}{Hover over a cell for measured ± error, ours, deviation, and category. Click to inspect.}
+\sideword{sb.table_summary}{Table view ({count} entries, screen-reader accessible)}
+\sideword{sb.th_entry}{Entry}
+\sideword{sb.th_group}{Group}
+\sideword{sb.th_class}{Class}
+\sideword{sb.th_meas}{Measured ± error}
+\sideword{sb.th_ours}{Ours}
+\sideword{sb.th_sigma}{Sigma}
+\sideword{sb.th_rel}{Relative}
+\sideword{sb.th_test}{Test}
+\sideword{sb.th_section}{Section}
+\sideword{sb.panel_compared}{Compared:}
+\sideword{sb.panel_formula}{Formula:}
+\sideword{sb.panel_function}{Function:}
+\sideword{sb.panel_input_src}{Input source:}
+\sideword{sb.panel_test}{Test:}
+\sideword{sb.panel_book_sec}{Book section:}
+\sideword{sb.lbl_meas}{Measured}
+\sideword{sb.lbl_ours}{Ours}
+\sideword{sb.lbl_dev}{Deviation}
+\sideword{sb.lbl_class}{Class}
+\sideword{sb.ds_pdg_label}{PDG}
+\sideword{sb.ds_pdg_title}{PDG particles}
+\sideword{sb.ds_pdg_sub}{Standard Model and hadron multiplets}
+\sideword{sb.ds_iaea_label}{IAEA}
+\sideword{sb.ds_iaea_title}{IAEA nuclei}
+\sideword{sb.ds_iaea_sub}{Nuclide chart (N across, Z up)}
+\sideword{sb.ds_nist_label}{NIST}
+\sideword{sb.ds_nist_title}{NIST atoms}
+\sideword{sb.ds_nist_sub}{Periodic table and hydrogen levels}
+\sideword{sb.ds_codata_label}{CODATA}
+\sideword{sb.ds_codata_title}{CODATA constants}
+\sideword{sb.ds_codata_sub}{Constants in CODATA groups}
+\sideword{sb.ds_planck_label}{Planck}
+\sideword{sb.ds_planck_title}{Planck cosmology}
+\sideword{sb.ds_planck_sub}{Universe budget and cosmological parameters}
+\sideword{sb.pdg_sm_title}{Standard Model}
+\sideword{sb.pdg_m8_title}{Meson multiplets (I₃, S)}
+\sideword{sb.pdg_b8_title}{Baryon multiplets (I₃, S)}
+\sideword{sb.pdg_charm_title}{Charm hadrons}
+\sideword{sb.pdg_bottom_title}{Bottom hadrons}
+\sideword{sb.pdg_other_title}{Limits and searches}
+\sideword{sb.pdg_drawer_hint}{Click a particle to list its PDG rows, then choose a row to inspect.}
+\sideword{sb.pdg_drawer_head}{{particle} — {count} PDG rows}
+\sideword{sb.nist_h_btn}{Hydrogen level diagram ({count} levels)}
+\sideword{sb.nist_h_hint}{Click Hydrogen (H) or the button to open its n, l level diagram.}
+\sideword{sb.nist_h_title}{Hydrogen H I levels by (n, l)}
+\sideword{sb.planck_budget_title}{Universe budget}
+\sideword{sb.planck_base_title}{Six base parameters and derived scale}
+\sideword{sb.planck_baryons}{Baryons}
+\sideword{sb.planck_dm}{Dark matter}
+\sideword{sb.planck_de}{Dark energy}
+\sideword{sb.planck_derived_title}{Derived parameters}
+\sideword{sb.pdg_drawer_close}{Clear particle}
+\sideword{sb.nist_h_close}{Hide level diagram}
+\sideword{sb.nist_h_tip}{Click a Hydrogen level line to inspect measured energy against the Dirac lens.}
+\sideword{sb.ladder_hub}{Hubble radius}
+\sideword{sb.ladder_atom}{Atomic Bohr}
+\sideword{sb.ladder_nuc}{Nuclear}
+\sideword{sb.ladder_ew}{Electroweak}
+
+% ---- Status pages ----
+\sideword{st.index_title}{Status}
+\sideword{st.index_lead}{Quantitative comparisons against measured tables, per-release trends, and open problems by book section.}
+\sideword{st.footer_gen}{Generated from physics and registry by build_status.}
+\sideword{st.med_rel_err}{Median relative error}
+\sideword{st.iaea_title}{IAEA nuclear ground-state bindings}
+\sideword{st.iaea_lead}{Computed binding energy against IAEA measured ground states.}
+\sideword{st.iaea_card}{Ground-state binding energies across all {count} measured nuclides: coverage {cov}, median relative error {med}, mean |error| {mae} MeV {note}.}
+\sideword{st.iaea_cov_detail}{{cov} of {meas} nuclides}
+\sideword{st.iaea_across}{across all measured nuclides}
+\sideword{st.iaea_med_abs}{median |error|: {val} MeV}
+\sideword{st.iaea_med_rel_col}{Median rel. error}
+\sideword{st.iaea_open}{Open IAEA chart}
+\sideword{st.iaea_settings}{Settings from}
+\sideword{st.iaea_chart}{Nuclear chart (computed − measured, MeV)}
+\sideword{st.iaea_chart_aria}{Nuclear chart of binding residuals}
+\sideword{st.iaea_tip}{Hover over a nuclide to inspect Z, N, measured binding, computed binding, and residual.}
+\sideword{st.iaea_bins}{Residuals by nuclear mass number A}
+\sideword{st.iaea_notable}{Notable nuclides}
+\sideword{st.iaea_all_comp}{This page compares against all {count} IAEA measured ground states.}
+\sideword{st.iaea_short_note}{({n_meas} IAEA measured bindings, {n_fit} fitted terms in physics.config: {recs}; {count} nuclides compared here)}
+\sideword{st.nist_title}{NIST atomic shells and ionization energies}
+\sideword{st.nist_lead}{Ground configurations, shell closures, and Hartree–Fock first ionization energies against NIST data.}
+\sideword{st.nist_card}{Ground configurations: {exact} / {total} ({rate}). Hartree–Fock first ionization: coverage {cov}, median relative error {med}.}
+\sideword{st.nist_cov_detail}{{hf} of {meas} elements (within {pct}: {w5})}
+\sideword{st.nist_hf_range}{Hartree–Fock Z up to {zmax}}
+\sideword{st.nist_cfg_detail}{{exact} of {tot} match NIST}
+\sideword{st.nist_cfg_col}{NIST ground configuration}
+\sideword{st.nist_open}{Open NIST chart}
+\sideword{st.nist_chart}{First ionization energy across Z ({count} elements, eV)}
+\sideword{st.nist_chart_aria}{NIST first ionization energies by Z}
+\sideword{st.nist_tip}{Hover over an element bar to inspect Z, NIST ionization energy, Hartree–Fock value, and configuration match.}
+\sideword{st.nist_h_table}{Hydrogen Dirac levels (NIST H I, j = {j_half} vs lens)}
+\sideword{st.nist_h_pkg}{Package (Dirac lens, j = {j_half})}
+\sideword{st.nist_outliers}{Configuration outliers ({out} of {tot})}
+\sideword{st.nist_cfg_match}{config match:}
+\sideword{st.nist_cfg_diff}{config differs: ours}
+\sideword{st.pdg_title}{PDG particles, couplings, and masses}
+\sideword{st.pdg_lead}{Evaluated comparisons against PDG summary tables. Off rows stay on purpose.}
+\sideword{st.pdg_card}{Headline coverage: {cov_n} / {meas_n} ({cov_pct}; {not_off} not off). Rows: {within} within error, {w1} within one per cent, {wlim} within limit, {off} off.}
+\sideword{st.pdg_comp_detail}{comparisons against PDG}
+\sideword{st.pdg_above_lim}{above lower limit}
+\sideword{st.pdg_kept_marked}{kept and marked}
+\sideword{st.pdg_cov_detail}{{pct} covered · {not_off} / {meas} not off}
+\sideword{st.pdg_not_off_detail}{over rows not off}
+\sideword{st.pdg_open}{Open PDG page}
+\sideword{st.pdg_glance}{At a glance}
+\sideword{st.pdg_figcap}{Figure {fig_n}. Every comparison with a relative deviation, smallest first, on a logarithmic axis. Click a row for law and proof.}
+\sideword{st.pdg_comparisons}{Comparisons}
+\sideword{st.pdg_missing}{Not yet predicted ({count})}
+\sideword{st.pdg_no_val}{Predicted, no PDG value ({count})}
+\sideword{st.pdg_grp_within}{Within the measurement's error}
+\sideword{st.pdg_within_pct}{Within {pct}}
+\sideword{st.pdg_grp_limit}{Within a measured limit}
+\sideword{st.pdg_grp_off}{Off, kept on purpose}
+\sideword{st.pdg_dex_below}{{dex} dex below the limit}
+\sideword{st.pdg_dex_past}{{dex} dex past the limit}
+\sideword{st.pdg_why_off}{Why off:}
+\sideword{st.codata_title}{CODATA fundamental constants}
+\sideword{st.codata_lead}{Fundamental physical constants ({edition}) in CODATA groups against the scoreboard.}
+\sideword{st.codata_card}{Fundamental physical constants ({edition}) in CODATA groups: {total} entries.}
+\sideword{st.codata_open}{Open CODATA page}
+\sideword{st.planck_title}{Planck cosmological parameters}
+\sideword{st.planck_lead}{Cosmological parameters ({edition}) against the scoreboard.}
+\sideword{st.planck_card}{Measured cosmological parameters ({edition}): {total} entries.}
+\sideword{st.planck_open}{Open Planck page}
+\sideword{st.trend_title}{Coverage trend across releases}
+\sideword{st.trend_aria}{Coverage trend by release}
+\sideword{st.trend_note}{Computed from git release tags and the current tree ({count} point(s)).}
+\sideword{st.trend_iaea}{IAEA bindings}
+\sideword{st.trend_nist}{NIST ionization (HF)}
+\sideword{st.trend_est}{Established reached}
+\sideword{st.trend_pdg}{PDG particles}
+\sideword{st.open_title}{Open problems by book section}
+\sideword{st.open_debts}{Open debts, new map}
+\sideword{st.open_debts_detail}{new map and book sections ({all} across all sections)}
+\sideword{st.open_est}{Established results not yet reached}
+\sideword{st.open_est_detail}{of {total} (hollow, undecided, not evaded, broken)}
+\sideword{st.open_secs}{Book sections}
+\sideword{st.open_secs_detail}{sections with open debts or unreached targets}
+\sideword{st.no_section}{No section yet}
+
+% ---- Sheets & Pan-Zoom ----
+\sideword{sh.title}{Sheets}
+\sideword{sh.lead}{The unskewed cheat sheet drawn from the machine out, beside textbook-facing tables.}
+\sideword{sh.unskewed_title}{The unskewed cheat sheet}
+\sideword{sh.unskewed_desc}{The machine, the views, the rotation — drawn from the machine out: storeys without units, the cube, and rotation into SI.}
+\sideword{sh.a3_title}{A-three cheat sheets}
+\sideword{sh.a3_desc}{Four textbook-facing tables: E series ({s_filled} filled), concepts ({c_filled} filled, {c_open} open), things ({t_filled} filled, {t_open} open), constants ({k_filled} filled, {k_open} open).}
+\sideword{sh.big_title}{The big sheet}
+\sideword{sh.big_desc}{Storeys into standard physics: {filled} of {total} cells filled.}
+\sideword{sh.big_page_title}{The big sheet (storeys and standard physics)}
+\sideword{sh.big_legend}{Black: mathematics. Blue: constants (bold where born or storeys meet). Grey: open. Dash: cannot be. Dagger: put in.}
+\sideword{sh.a3_page_title}{Holon theory: the cheat sheets}
+\sideword{sh.a3_page_lead}{Four tables generated directly from physics.cheatsheet.}
+\sideword{sh.a3_s1}{The E series}
+\sideword{sh.a3_s2}{Concepts by layer}
+\sideword{sh.a3_s3}{Things by layer}
+\sideword{sh.a3_s4}{Constants and rates}
+\sideword{sh.cube_title}{The hypercube}
+\sideword{sh.cube_desc}{The units' four directions as a tesseract; turn it to see each law on its edge or face.}
+\sideword{sh.cube_open}{Open the hypercube}
+\sideword{sh.nist_title}{NIST elements sheet}
+\sideword{sh.nist_desc}{Periodic-table comparison of NIST ionization energies and ground configurations.}
+\sideword{sh.nist_slot}{Plugs in automatically when the NIST sheet HTML is present.}
+\sideword{sh.pdg_title}{PDG particles sheet}
+\sideword{sh.pdg_desc}{Particle Data Group summary table linked from the NIST sheet.}
+\sideword{sh.pdg_slot_lead}{Summary table slot for Particle Data Group comparisons, linked from the NIST sheet.}
+\sideword{sh.pdg_slot_body}{Live PDG comparisons and coverage live on the PDG status page.}
+\sideword{sh.view_html}{View HTML}
+\sideword{sh.download_pdf}{Download PDF}
+\sideword{sh.bound_pdf}{Bound PDF}
+\sideword{sh.machine_pdf}{Machine}
+\sideword{sh.views_pdf}{Views}
+\sideword{sh.rotation_pdf}{Rotation}
+\sideword{sh.pdfs_pending}{PDFs not yet built}
+\sideword{sh.footer}{Generated from physics.cheatsheet. Cells live once in the package.}
+\sideword{sh.pz_zoom_out}{Zoom out}
+\sideword{sh.pz_zoom_in}{Zoom in}
+\sideword{sh.pz_reset}{Reset}
+\sideword{sh.pz_fit}{Fit width}
+\sideword{sh.pz_hint}{Drag to pan; scroll or buttons to zoom the full sheet.}
+\sideword{sh.pz_aria}{Interactive pan and zoom big sheet}
+\sideword{sh.paper_article_lead}{Full cheat sheets generated from the package; pan and zoom the wide sheet below, or open the print PDFs.}
+\sideword{sh.paper_letter_lead}{Condensed cheat sheets generated from the package: subjects by storeys and the four columns.}
+\sideword{sh.paper_open_a3}{Open A-three sheets}
+\sideword{sh.paper_open_big}{Open full-page big sheet}
+\sideword{sh.paper_open_pdf}{Download sheet PDF}
+\sideword{sh.paper_open_big_pdf}{Download big sheet PDF}
+\sideword{sh.paper_open_cond_pdf}{Download condensed sheet PDF}
+\sideword{sh.paper_cond_series}{Subjects by storeys}
+\sideword{sh.paper_cond_star}{The four columns}
+
+% ---- Webbook ----
+\sideword{wb.footer_pre}{Generated by scripts/webbook.py from {src}; never edit by hand.}
+\sideword{wb.footer_marks}{Marks: L in Lean, C exact, D numeric; each links to its record.}
+\sideword{wb.illus_hint}{Article paired with holodeck figures: passages with a figure play beside the text; others leave the stage empty.}
+\sideword{wb.illus_same}{The same text as}
+\sideword{wb.illus_article}{the article}
+\sideword{wb.illus_aria}{figure for the passage being read}
+\sideword{wb.illus_open_full}{open the full scene}
+\sideword{wb.illus_open_eng}{open the engine}
+\sideword{wb.illus_eng_title}{The engine}
+\sideword{wb.illus_eng_desc}{Live playback across the day, the modem, and the four links on the holodeck front page.}
+\sideword{wb.title_illus}{{title}: the article, illustrated}
+\sideword{wb.title_questions}{Questions and answers — {title}}
+\sideword{wb.title_made}{How this was made — {title}}
+
+% ---- Feynman diagrams page ----
+\sideword{fd.title}{Feynman diagrams from the code}
+\sideword{fd.lead}{Histories walked along root paths and summed by a matrix power.}
+\sideword{fd.meta}{Drawn directly from walked histories and verified against the matrix power on every build.}
+\sideword{fd.sec_rules}{The rules}
+\sideword{fd.rule_line}{A root steps by the signed tick; thirty ticks form a day, ten an hour.}
+\sideword{fd.rule_corner}{After a tick, a line may meet a standing root and take the bracket sign.}
+\sideword{fd.rule_standing}{Standing set from the mass tests: {len_H} neutral lepton roots ({n_plus} plus, {n_minus} minus); coupling put in.}
+\sideword{fd.rule_sum}{A history weighs a product of tick and corner signs; one matrix power sums all histories.}
+\sideword{fd.rule_finite}{Finite root states and discrete ticks give exact integer sums with no loop integrals.}
+\sideword{fd.book_ref}{Full derivation in the book:}
+\sideword{fd.book_link}{Book section on lepton masses}
+\sideword{fd.sec_drawn}{Drawn histories of one charged lepton}
+\sideword{fd.drawn_intro}{Walked from charged lepton {name} (charge {charge}, places {places}) over one hour ({hour} ticks):}
+\sideword{fd.key_line}{Left to right in ticks; vertical height is hypercharge Y, labelled by root kind.}
+\sideword{fd.key_corner}{Dots mark corners with their sign; dashed stubs mark the standing root met.}
+\sideword{fd.key_sign}{Bottom row shows tick signs; the right end gives the history's total sign.}
+\sideword{fd.cancel_note}{At order two, {n_back} returning histories split equally ({n_plus} plus, {n_minus} minus) and cancel.}
+\sideword{fd.sec_count}{What the matrix power collapses}
+\sideword{fd.count_intro}{Exact counts, returning histories, signed sums, and matrix-power multiply-adds across orders ({nnz} nonzero corners).}
+\sideword{fd.walk_check}{Orders zero to {k_draw} walked one by one ({n_walked} histories) agree with the matrix power ({elapsed} s).}
+\sideword{fd.sec_code}{The code and its tests}
+\sideword{fd.code_pkg}{The package:}
+\sideword{fd.code_tests}{Its tests:}
+\sideword{fd.code_gen}{This page's generator:}
+\sideword{fd.th_order}{order k}
+\sideword{fd.th_hour}{histories, one hour ({hour} ticks)}
+\sideword{fd.th_day}{histories, one day ({day} ticks)}
+\sideword{fd.th_back}{of those, back at the start}
+\sideword{fd.th_sum}{signed sum of those}
+\sideword{fd.th_cost}{matrix power: multiply-adds through order k over a day}
+\sideword{fd.cap_back}{ (back at the start root)}
+\sideword{fd.cap_corner}{corner{plural} after tick{plural} {at}; }
+\sideword{fd.cap_free}{no corner, the free line; }
+\sideword{fd.cap_ends}{ends on {end}{back}. Sign {sign} from {ticks} tick and {corners} corner signs.}
+\sideword{fd.order_zero}{Order {k}: no corner}
+\sideword{fd.order_k}{Order {k}: {k} corner{plural}}
+\sideword{fd.order_sum}{All histories of order {k} in an hour: {total} (walked: {walked}); signed sum over end roots: {amp}.}
+
+% ---- Holodeck ----
+\sideword{hd.title}{See: the holodeck}
+\sideword{hd.lead}{The big sheet speaking in pictures: subjects down, storeys across into standard physics.}
+\sideword{hd.meta}{Figures load precomputed package outputs; JavaScript only draws. Step depth with ↑ / ↓ and subjects with ← / →.}
+\sideword{hd.mini_title}{Live tick at the holon}
+\sideword{hd.mini_meta}{{n_roots} roots · {n_rings} rings of {day}}
+\sideword{hd.mini_aria}{Animated preview of roots stepping by the tick}
+\sideword{hd.open_tick}{Open tick view}
+\sideword{hd.open_climb}{Open the climb →}
+\sideword{hd.views_heading}{{n_views} live pictures ({n_kinds} kinds)}
+\sideword{hd.filter_aria}{Sheet column filter}
+\sideword{hd.filter_all}{All storeys (full ladder + views)}
+\sideword{hd.filter_core}{Core ladder (holon to screen + views)}
+\sideword{hd.filter_views}{Columns with live scenes}
+\sideword{hd.leg_view}{Live picture}
+\sideword{hd.leg_formula}{Typeset formula}
+\sideword{hd.leg_na}{Cannot be}
+\sideword{hd.leg_open}{Open}
+\sideword{hd.place_aria}{Place in sheet}
+\sideword{hd.prev_subj}{← Previous subject}
+\sideword{hd.back_grid}{↑ Back to big sheet}
+\sideword{hd.next_subj}{Next subject →}
+\sideword{hd.footer_note}{Generated from physics.cheatsheet and the package modules.}
+\sideword{hd.loading}{Loading picture data…}
+\sideword{hd.err_view}{Error loading view:}
+\sideword{hd.err_sheet}{Failed to load sheet data:}
+\sideword{hd.tested_from}{Tested cell from}
+\sideword{hd.cannot_be}{— Cannot be at this storey}
+\sideword{hd.open_cell}{Open cell — nothing in the package at this storey yet.}
+\sideword{hd.aside_title}{Formula and test}
+\sideword{hd.koide_title}{The families' table, Koide's wheel}
+\sideword{hd.koide_sub}{Three-family circulant table: diagonal weight against cycle steps, with phase δ = σ_e σ_o = {phase}.}
+\sideword{hd.koide_guide}{Compare diagonal and cycle weights at Q = {q}, then step δ past the leptons' σ_e σ_o = {phase}.}
+\sideword{hd.koide_btn_lep}{Leptons (δ = σ_e σ_o = {phase})}
+\sideword{hd.koide_btn_other}{Other phases}
+\sideword{hd.koide_slider_lbl}{Other phases δ:}
+\sideword{hd.koide_note_lep}{δ = σ_e σ_o = {phase} = {val} (leptons)}
+\sideword{hd.koide_note_other}{Other phases: δ = {val} (illustrative)}
+\sideword{hd.koide_ratios_lep}{Lepton mass ratios vs PDG:}
+\sideword{hd.koide_ratios_other}{Other phase ratios vs PDG:}
+\sideword{hd.koide_modes_lbl}{Three mass modes vs PDG (MeV):}
+\sideword{hd.v_time_holon_title}{The tick at the holon}
+\sideword{hd.v_time_holon_sub}{All {n_roots} roots on {n_rings} rings of {day}, stepping one tick at a time}
+\sideword{hd.v_time_holon_guide}{Watch the highlighted chronon step round its ring and fill the bit strip.}
+\sideword{hd.v_time_waves_title}{The modulation at the modem}
+\sideword{hd.v_time_waves_sub}{Thirty-tick bit strip split into steady and periodic carriers}
+\sideword{hd.v_time_waves_guide}{Check how the four carriers sum back to the bit wave.}
+\sideword{hd.v_vel_proj_title}{The projection at the modem}
+\sideword{hd.v_vel_proj_sub}{Count imbalance matched to circular sine and hyperbolic tangent}
+\sideword{hd.v_vel_proj_guide}{Step across root classes to see sine and hyperbolic tangent lock onto one curve.}
+\sideword{hd.v_light_screen_title}{Spacetime at the screen}
+\sideword{hd.v_light_screen_sub}{Four null links and signature at twelve nodes}
+\sideword{hd.v_light_screen_guide}{Rotate the four links and test how link parity keeps time and flips space.}
+\sideword{hd.v_charge_lens_title}{Measured comparison: inverse fine-structure from the hinge}
+\sideword{hd.v_charge_lens_sub}{Hinge value read at the Z scale with PDG masses against CODATA}
+\sideword{hd.v_charge_lens_guide}{Sweep the reading scale between W and top to compare against CODATA.}
+\sideword{hd.v_climb_title}{The climb across storeys}
+\sideword{hd.v_climb_sub}{Continuous zoom from Coxeter rings through four carriers to four null links}
+\sideword{hd.v_climb_guide}{Watch one holon unfold into its clock waves and lock onto the four links.}
+\sideword{hd.v_day_title}{The day as a block of primes}
+\sideword{hd.v_day_sub}{Thirty ticks visiting each modular coordinate cell once}
+\sideword{hd.v_day_guide}{Choose a root kind to see which prime clocks light up as the block fills.}
+\sideword{hd.v_rolling_title}{Three colour corners on five places}
+\sideword{hd.v_rolling_sub}{Colour corners stepping over fifteen moves while the empty pair walks round}
+\sideword{hd.v_rolling_guide}{Follow the two empty places round the pentagon until every cell reaches three visits.}
+\sideword{hd.v_evap_title}{Hawking temperature, evaporation, and the Page curve}
+\sideword{hd.v_evap_sub}{Horizon temperature from count odds, shrinking mass, and Page curve turnover}
+\sideword{hd.v_evap_guide}{Compare crowd temperature and falling mass against the Page curve turnover.}
+\sideword{hd.v_jacobson_title}{Einstein's equations from local horizons}
+\sideword{hd.v_jacobson_sub}{Raychaudhuri focusing across a local horizon beside directional link flux per area}
+\sideword{hd.v_jacobson_guide}{Watch the ray bundle converge under energy flux and compare directional link counts.}
+\sideword{hd.v_grav_q_title}{Gravity entangling two bodies}
+\sideword{hd.v_grav_q_sub}{Joint possibilities of two bodies' places against summed counts}
+\sideword{hd.v_grav_q_guide}{Compare per-possibility concurrence against summed counts and causal onset.}
+\sideword{hd.v_seesaw_title}{The seesaw of all roots}
+\sideword{hd.v_seesaw_sub}{Even and odd day counts swap every tick at fixed squared mass}
+\sideword{hd.v_seesaw_guide}{Watch one tick reflect every root across the equal-count diagonal.}
+\sideword{hd.v_schw_title}{Schwarzschild clock, ruler, and mirror radius}
+\sideword{hd.v_schw_sub}{Radial clock, ruler, and mirror radius approaching the horizon}
+\sideword{hd.v_schw_guide}{Slide the radius toward the horizon where outer and mirror radii meet.}
+\sideword{hd.v_lens_depth_title}{The lens in depth: clocks fading, entropy, and Fisher}
+\sideword{hd.v_lens_depth_sub}{Higher carrier weights fade with observer depth beside entropy and Fisher information}
+\sideword{hd.v_lens_depth_guide}{Step observer depth upward to watch higher clocks fade toward the steady backlight.}
+\sideword{hd.v_ladder_title}{The E-series ladder and the birth of numbers}
+\sideword{hd.v_ladder_sub}{Cartan determinant crossing from positive definite through degenerate to Lorentzian}
+\sideword{hd.v_ladder_guide}{Step along the E-series to see the determinant cross zero and new constants enter.}
+\sideword{hd.v_bell_title}{Bell's pair correlation and CHSH}
+\sideword{hd.v_bell_sub}{Rebit pair correlation exceeding the classical bound}
+\sideword{hd.v_bell_guide}{Sweep the analyzer angle to reach the peak above the classical bound.}
+\sideword{hd.v_nist_title}{Hydrogen-like levels from the lens against NIST}
+\sideword{hd.v_nist_sub}{Lens binding compared to all NIST levels across hydrogen-like ions}
+\sideword{hd.v_nist_guide}{Choose an ion to inspect its lens levels and Lamb-shift residual against NIST.}
+\sideword{hd.lbl_radius}{Radius ρ/M:}
+\sideword{hd.lbl_depth}{Depth y:}
+\sideword{hd.lbl_mu}{Scale μ (GeV):}
+\sideword{hd.lbl_bell}{Angle θ:}
+\sideword{hd.lbl_ladder}{Storey:}
+\sideword{hd.lbl_gram}{Gram matrix at twelve nodes}
+\sideword{hd.lbl_sig_norm}{Signature and observer norm}
+\sideword{hd.lbl_visits}{Visits per (place, colour):}
+\sideword{hd.lbl_page}{Page curve (bits)}
+\sideword{hd.lbl_hole_bits}{Hole bits left}
+\sideword{hd.lbl_concurrence}{Concurrence vs ticks}
+\sideword{hd.lbl_each_vs_read}{blue: each · purple: one-link · red: as read}
+\sideword{hd.lbl_yardstick}{Yardstick Δ (each / Newton)}
+\sideword{hd.lbl_retarded}{Retarded Δ (one link a step)}
+\sideword{hd.lbl_ray_focus}{Ray bundle focusing:}
+\sideword{hd.lbl_net_flux}{Net link flux / area by normal:}
+\sideword{hd.lbl_mean_flux}{Mean flux / area}
+\sideword{hd.lbl_lamb_res}{NIST − lens (Lamb residual, inverse cm)}
+\sideword{hd.lbl_cartan_sig}{Cartan det and signature}
+\sideword{hd.lbl_climb_e8}{Holon (eight rings)}
+\sideword{hd.lbl_climb_e9}{Modem (four waves)}
+\sideword{hd.lbl_climb_e12}{Screen (four null links)}
+\sideword{hd.lbl_coxeter_rings}{Eight Coxeter rings ({n_roots} roots)}
+\sideword{hd.lbl_as_read}{As read (summed counts)}
+\sideword{hd.lbl_each_poss}{Each possibility}
+\sideword{hd.lbl_not_lepton}{(not the lepton result)}
+\sideword{hd.lbl_day_bits}{Day bit strip ({day} ticks):}
+\sideword{hd.lbl_kind_charges}{Kind and charges}
+\sideword{hd.lbl_rest_moving}{Rest vs moving}
+\sideword{hd.lbl_kept_tick}{Kept every tick}
+\sideword{hd.lbl_clock_ruler}{Clock N and ruler ψ²}
+\sideword{hd.lbl_angle_rap}{Angle θ and rapidity φ}
+\sideword{hd.lbl_climb_one}{as one object}
+\sideword{hd.stub_series}{Single-value storey stub at {col} (read in E-series context)}
+\sideword{hd.stub_higher}{Higher-dimension formula at {col} without dedicated canvas}
+\sideword{hd.stub_formula}{Symbolic identity or check at {col}}
+\sideword{hd.audit_mislead}{audited look-elsewhere miss as bare number}
+\sideword{hd.audit_owed}{audited source mass owed at the holon}
+\sideword{hd.audit_asymptote}{audited shell step mixed with Euclidean asymptote}
+\sideword{hd.audit_fit}{audited ratio without equation linking depth}
+\sideword{hd.audit_storey}{audited wrong storey: strong coupling needs full day}
+\sideword{hd.err_load}{Failed to load}
+\sideword{hd.btn_step_tick}{Step next tick}
+\sideword{hd.btn_swap_tick}{Swap tick}
+\sideword{hd.lbl_clock_e8}{Holon · eight rings}
+\sideword{hd.lbl_clock_e9}{Modem · four carriers}
+\sideword{hd.lbl_clock_e12}{Screen · four links}
+\sideword{hd.case_light}{One null link (light)}
+\sideword{hd.case_reflected}{Reflected light}
+\sideword{hd.case_body}{Body at rest (four equal links)}
+\sideword{hd.case_space}{Space step}
+\sideword{hd.pick_q}{Quark doublet Q (all four carriers)}
+\sideword{hd.pick_dc}{Down antiquark}
+\sideword{hd.pick_l}{Lepton doublet L}
+\sideword{hd.pick_ec}{Positron (steady + fifth clock)}
+\sideword{hd.pick_w}{Weak boson W (second clock)}
+\sideword{hd.pick_g}{Gluon (third clock)}
+\sideword{hd.pick_r}{Ring root (fifth clock)}
+\sideword{hd.pick_x}{Leptoquark X (steady + clocks two and three)}
+\sideword{hd.pick_l_mod}{Lepton doublet L (steady + clocks two and five)}
+\sideword{hd.pick_dc_mod}{Down antiquark (steady + clocks three and five)}
+\sideword{hd.lbl_hole_bits_sfx}{hole bits}
+\sideword{hd.lbl_other_phase}{Other phases:}
+\sideword{hd.lbl_number_births}{Number births:}
+\sideword{hd.lbl_empty_pair}{Empty pair:}
+\sideword{hd.lbl_one_link_step}{Retarded Δ (one link per step)}
+\sideword{hd.lbl_as_read_full}{As read (summed counts)}
+\sideword{hd.lbl_step_reading}{Step reading:}
+\sideword{hd.lbl_selected_step}{Selected step}
+\sideword{hd.lbl_obs_norm}{Signature and observer norm}
+\sideword{hd.th_pair_mz}{Pair or term at Z mass}
+\sideword{hd.th_mass_gev}{Mass (GeV)}
+\sideword{hd.lbl_tick_day}{ticks of a day (g_t):}
+\sideword{hd.lbl_lamb_short}{NIST − lens (Lamb residual, cm⁻¹)}
+\sideword{hd.lbl_model_vs_pdg}{model:}
+\sideword{hd.lbl_depth_sel}{Depth:}
+\sideword{hd.btn_next_storey}{Next storey}
+\sideword{hd.btn_step_storey}{Step storey}
+\sideword{hd.lbl_each_short}{Each possibility}
+\sideword{hd.lbl_ticks}{Ticks T}
+\sideword{hd.lbl_equipartition}{Equipartition (Q = {q}):}

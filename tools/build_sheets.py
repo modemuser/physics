@@ -33,6 +33,7 @@ from site_common import (  # noqa: E402
     site_version,
     theme_toggle_script,
 )
+from site_words import sw, sw_html  # noqa: E402
 
 MATHJAX_HEAD = (
     "<script>window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\\\(', '\\\\)']] } };</script>\n"
@@ -50,24 +51,25 @@ def _text_to_html(part: str) -> str:
 
 
 def cell_to_html(latex: str) -> str:
-    """Convert cell text with $...$ math to HTML while preserving math for MathJax (a pointer \\fn{...} filled)."""
+    """Convert cell text with $...$ math to HTML while preserving math for MathJax 3 & 4 (a pointer \fn{...} filled)."""
     latex = C.fill(latex)
     out: list[str] = []
     pos = 0
     for m in re.finditer(r"\$[^$]+\$", latex):
         if m.start() > pos:
             out.append(_text_to_html(latex[pos:m.start()]))
-        out.append(html.escape(m.group(0)))
+        inner = m.group(0)[1:-1]
+        out.append(f"<span class='math inline'>\\({html.escape(inner)}\\)</span>")
         pos = m.end()
     if pos < len(latex):
         out.append(_text_to_html(latex[pos:]))
     return "".join(out)
 
 
-def tag_html(src: str) -> str:
+def tag_html(src: str, claims_prefix: str = "../") -> str:
     tag = C._tag(src).replace(r"\_", "_")  # noqa: SLF001
     if RECORD_LINK_RE.fullmatch(tag):
-        return f"<a href='../claims/{tag}.html'>{tag}</a>"
+        return f"<a href='{claims_prefix}claims/{tag}.html'>{tag}</a>"
     return html.escape(tag)
 
 
@@ -88,8 +90,7 @@ def render_page(title: str, body: str, mathjax: bool = True) -> str:
         f"{site_nav(active='sheets', prefix='../')}\n"
         "<div class='site-wrap'>\n"
         f"{body}\n"
-        f"<footer class='site-foot'>Generated from <code>physics.cheatsheet</code> by <code>tools/build_sheets.py</code>. "
-        f"Cells live once in the package. · <a href='{REPO_URL}'>Source repository</a></footer>\n"
+        f"<footer class='site-foot'>{sw_html('sh.footer')} · <a href='{REPO_URL}'>{sw_html('nav.footer_repo')}</a></footer>\n"
         "</div>\n"
         f"{theme_toggle_script()}\n"
         "</body>\n"
@@ -97,7 +98,7 @@ def render_page(title: str, body: str, mathjax: bool = True) -> str:
     )
 
 
-def render_series_html() -> str:
+def render_series_html(claims_prefix: str = "../") -> str:
     cols = [c[0] for c in C.SERIES_COLUMNS]
     head_cells = "".join(
         f"<th>{html.escape(c[1])}<br><span class='meta-line'>{_text_to_html(c[2])}</span></th>"
@@ -113,16 +114,16 @@ def render_series_html() -> str:
                 if x is None:
                     tds.append("<td class='open'><span class='meta-line'>·</span></td>")
                 elif x[0] == C.NA:
-                    tds.append(f"<td class='na'>—<span class='src'>{tag_html(x[1])}</span></td>")
+                    tds.append(f"<td class='na'>—<span class='src'>{tag_html(x[1], claims_prefix)}</span></td>")
                 elif c == "name":
                     tds.append(f"<td><em>{_text_to_html(x[0])}</em></td>")
                 else:
-                    tds.append(f"<td>{cell_to_html(x[0])}<span class='src'>{tag_html(x[1])}</span></td>")
-            rows_html.append(f"<tr><th class='rowhead'>$E_{{{n}}}$</th>{''.join(tds)}</tr>")
+                    tds.append(f"<td>{cell_to_html(x[0])}<span class='src'>{tag_html(x[1], claims_prefix)}</span></td>")
+            rows_html.append(f"<tr><th class='rowhead'>{cell_to_html(f'$E_{{{n}}}$')}</th>{''.join(tds)}</tr>")
     return f"<div class='sheet-scroll'><table class='sheet'>{''.join(rows_html)}</table></div>"
 
 
-def render_layer_table_html(rows: dict, groups: tuple = (), ties: bool = False) -> str:
+def render_layer_table_html(rows: dict, groups: tuple = (), ties: bool = False, claims_prefix: str = "../") -> str:
     cols = C.COLUMNS
     group_hdr = "".join(f"<th colspan='{n}'>{_text_to_html(t)}</th>" for t, n in C.GROUPS)
     col_hdr = "".join(
@@ -146,9 +147,9 @@ def render_layer_table_html(rows: dict, groups: tuple = (), ties: bool = False) 
             if x is None:
                 tds.append("<td class='open'><span class='meta-line'>·</span></td>")
             elif x[0] == C.NA:
-                tds.append(f"<td class='na'>—<span class='src'>{tag_html(x[1])}</span></td>")
+                tds.append(f"<td class='na'>—<span class='src'>{tag_html(x[1], claims_prefix)}</span></td>")
             else:
-                tds.append(f"<td>{cell_to_html(x[0])}<span class='src'>{tag_html(x[1])}</span></td>")
+                tds.append(f"<td>{cell_to_html(x[0])}<span class='src'>{tag_html(x[1], claims_prefix)}</span></td>")
         if ties:
             tds.append(f"<td><span class='meta-line'>{html.escape(', '.join(row['ties']))}</span></td>")
         out.append(f"<tr><th class='rowhead'>{cell_to_html(name)}</th>{''.join(tds)}</tr>")
@@ -157,17 +158,17 @@ def render_layer_table_html(rows: dict, groups: tuple = (), ties: bool = False) 
 
 def build_cheatsheet_html() -> str:
     parts = [
-        "<div class='title-row'><h1>Holon theory: the A3 cheat sheets</h1>"
-        "<a class='page-action' href='cheatsheet.pdf'>PDF of this page</a></div>",
+        f"<div class='title-row'><h1>{sw_html('sh.a3_page_title')}</h1>"
+        f"<a class='page-action' href='cheatsheet.pdf'>{sw_html('nav.pdf_action')}</a></div>",
         section_line("sheets", "cheatsheet", prefix="../"),
-        "<p>Four tables generated directly from <code>physics.cheatsheet</code>.</p>",
-        "<h2>1. The E series (E0–E16)</h2>",
+        f"<p>{sw_html('sh.a3_page_lead')}</p>",
+        f"<h2>1. {sw_html('sh.a3_s1')}</h2>",
         render_series_html(),
-        "<h2>2. Concepts by layer</h2>",
+        f"<h2>2. {sw_html('sh.a3_s2')}</h2>",
         render_layer_table_html(C.ROWS, groups=C.ROW_GROUPS),
-        "<h2>3. Things by layer</h2>",
+        f"<h2>3. {sw_html('sh.a3_s3')}</h2>",
         render_layer_table_html(C.THINGS),
-        "<h2>4. Constants and rates</h2>",
+        f"<h2>4. {sw_html('sh.a3_s4')}</h2>",
         render_layer_table_html(C.CONSTANTS, groups=C.CONSTANT_GROUPS, ties=True),
     ]
     return render_page(f"Cheat sheets — {SITE_TITLE}", "\n".join(parts))
@@ -186,11 +187,11 @@ def _pop_html(col_key: str, consts: str) -> str:
     return ", ".join(items)
 
 
-def build_big_html() -> str:
+def render_big_sheet_table_html() -> str:
     top_headers = []
     for n in range(17):
         k = len(C.LAYERS_AT.get(n, (0,)))
-        top_headers.append(f"<th colspan='{k}'>$E_{{{n}}}$</th>")
+        top_headers.append(f"<th colspan='{k}'>{cell_to_html(f'$E_{{{n}}}$')}</th>")
     top_headers.append(f"<th colspan='{len(C.VIEWS)}'>standard physics</th>")
 
     sub_headers = [f"<th><em>{html.escape(lab)}</em></th>" for _, _, lab in C.BIG_COLUMNS]
@@ -215,16 +216,161 @@ def build_big_html() -> str:
                     tds.append(f"<td>{math_h}{const_h}</td>")
             label = C.BIG_LABEL.get(name, name)
             rows_html.append(f"<tr><th class='rowhead'>{cell_to_html(label)}</th>{''.join(tds)}</tr>")
+    return f"<table class='sheet'>{''.join(rows_html)}</table>"
 
-    body = (
-        "<div class='title-row'><h1>The big sheet: E<sub>0</sub> to E<sub>16</sub> and standard physics</h1>"
-        "<a class='page-action' href='cheatsheet-big.pdf'>PDF of this page</a></div>"
-        + section_line("sheets", "cheatsheet-big", prefix="../")
-        + "<p>Black: the mathematics. Blue: the constants (bold where one is born or storeys meet). "
-        "Grey: open. — cannot be. <sup>†</sup> put in.</p>"
-        f"<div class='sheet-scroll'><table class='sheet'>{''.join(rows_html)}</table></div>"
+
+def render_big_sheet_panzoom_html() -> str:
+    """Wrap the wide Big Sheet in an interactive pan-and-zoom viewport with buttons, wheel zoom, and drag."""
+    return (
+        '<div class="big-sheet-pz">'
+        '<div class="big-sheet-toolbar">'
+        f'<button type="button" class="big-pz-out">{sw_html("sh.pz_zoom_out")}</button>'
+        f'<button type="button" class="big-pz-in">{sw_html("sh.pz_zoom_in")}</button>'
+        f'<button type="button" class="big-pz-reset">{sw_html("sh.pz_reset")}</button>'
+        f'<button type="button" class="big-pz-fit">{sw_html("sh.pz_fit")}</button>'
+        '<span class="big-pz-zoom">100%</span>'
+        f'<span class="meta-line">{sw_html("sh.pz_hint")}</span>'
+        '</div>'
+        f'<div class="big-sheet-viewport" tabindex="0" aria-label="{sw_html("sh.pz_aria")}">'
+        f'<div class="big-sheet-stage">{render_big_sheet_table_html()}</div>'
+        '</div>'
+        "<script>(function(){"
+        "if(window.__euBigSheetPzInit)return;window.__euBigSheetPzInit=1;"
+        "document.querySelectorAll('.big-sheet-pz').forEach(function(root){"
+        "var vp=root.querySelector('.big-sheet-viewport'),st=root.querySelector('.big-sheet-stage'),zLbl=root.querySelector('.big-pz-zoom');"
+        "if(!vp||!st)return;"
+        "var s=1,tx=0,ty=0,drag=false,sx=0,sy=0,stx=0,sty=0;"
+        "function clamp(){s=Math.max(0.18,Math.min(2.5,s));}"
+        "function apply(){clamp();st.style.transform='translate('+tx+'px,'+ty+'px) scale('+s+')';if(zLbl)zLbl.textContent=Math.round(s*100)+'%';}"
+        "function zoomAt(f,cx,cy){var ns=Math.max(0.18,Math.min(2.5,s*f));var r=ns/s;tx=cx-(cx-tx)*r;ty=cy-(cy-ty)*r;s=ns;apply();}"
+        "function fitW(){var tw=st.scrollWidth||st.offsetWidth||1;var vw=vp.clientWidth||tw;s=Math.max(0.18,Math.min(1,vw/tw));tx=0;ty=0;apply();}"
+        "root.querySelector('.big-pz-in').addEventListener('click',function(){zoomAt(1.25,vp.clientWidth*0.5,vp.clientHeight*0.5);});"
+        "root.querySelector('.big-pz-out').addEventListener('click',function(){zoomAt(0.8,vp.clientWidth*0.5,vp.clientHeight*0.5);});"
+        "root.querySelector('.big-pz-reset').addEventListener('click',function(){s=1;tx=0;ty=0;apply();});"
+        "root.querySelector('.big-pz-fit').addEventListener('click',fitW);"
+        "vp.addEventListener('pointerdown',function(ev){if(ev.target.closest('a,button'))return;drag=true;sx=ev.clientX;sy=ev.clientY;stx=tx;sty=ty;vp.classList.add('is-dragging');try{vp.setPointerCapture(ev.pointerId);}catch(e){}});"
+        "vp.addEventListener('pointermove',function(ev){if(!drag)return;tx=stx+(ev.clientX-sx);ty=sty+(ev.clientY-sy);apply();});"
+        "function endDrag(){drag=false;vp.classList.remove('is-dragging');}"
+        "vp.addEventListener('pointerup',endDrag);vp.addEventListener('pointercancel',endDrag);"
+        "vp.addEventListener('wheel',function(ev){if(!ev.ctrlKey&&!ev.metaKey)return;ev.preventDefault();var rc=vp.getBoundingClientRect();zoomAt(ev.deltaY<0?1.12:0.89,ev.clientX-rc.left,ev.clientY-rc.top);},{passive:false});"
+        "vp.addEventListener('keydown',function(ev){if(ev.key==='+'||ev.key==='='){ev.preventDefault();zoomAt(1.2,vp.clientWidth*0.5,vp.clientHeight*0.5);}else if(ev.key==='-'){ev.preventDefault();zoomAt(0.83,vp.clientWidth*0.5,vp.clientHeight*0.5);}else if(ev.key==='0'){ev.preventDefault();s=1;tx=0;ty=0;apply();}else if(ev.key==='ArrowLeft'){tx+=40;apply();}else if(ev.key==='ArrowRight'){tx-=40;apply();}else if(ev.key==='ArrowUp'){ty+=40;apply();}else if(ev.key==='ArrowDown'){ty-=40;apply();}});"
+        'apply();'
+        "});})();</script>"
+        "</div>"
     )
-    return render_page(f"The big sheet (E0–E16) — {SITE_TITLE}", body)
+
+
+def render_article_sheets_html(prefix: str = "") -> str:
+    """Render 'The sheets' body for article.html: pan-zoom Big Sheet, A3 tables, and sheet links."""
+    links = (
+        '<p class="paper-sheets-links">'
+        f'<a href="{prefix}sheets/cheatsheet.html">{sw_html("sh.paper_open_a3")}</a> · '
+        f'<a href="{prefix}sheets/cheatsheet-big.html">{sw_html("sh.paper_open_big")}</a> · '
+        f'<a href="{prefix}sheets/cheatsheet-big.pdf">{sw_html("sh.paper_open_big_pdf")}</a></p>'
+    )
+    parts = [
+        '<section class="paper-sheets">',
+        f"<p>{sw_html('sh.paper_article_lead')}</p>",
+        links,
+        f"<h3>{sw_html('sh.big_title')}</h3>",
+        render_big_sheet_panzoom_html(),
+        f"<h3>{sw_html('sh.a3_s1')}</h3>",
+        render_series_html(claims_prefix=prefix),
+        f"<h3>{sw_html('sh.a3_s2')}</h3>",
+        render_layer_table_html(C.ROWS, groups=C.ROW_GROUPS, claims_prefix=prefix),
+        f"<h3>{sw_html('sh.a3_s3')}</h3>",
+        render_layer_table_html(C.THINGS, claims_prefix=prefix),
+        f"<h3>{sw_html('sh.a3_s4')}</h3>",
+        render_layer_table_html(C.CONSTANTS, groups=C.CONSTANT_GROUPS, ties=True, claims_prefix=prefix),
+        "</section>",
+    ]
+    return "\n".join(parts)
+
+
+def render_condensed_sheets_html(prefix: str = "") -> str:
+    """Render 'The sheets' body for letter.html from physics.cheatsheet condensed definitions."""
+    # Sheet 1: Subjects by storeys
+    head_cols = "".join(f"<th>{cell_to_html(lab)}</th>" for _, lab, _ in C.CONDENSED_COLUMNS)
+    rows1 = [f"<tr><th class='rowhead'>Storey</th>{head_cols}</tr>"]
+    for field, label in C.CONDENSED_SERIES:
+        tds = []
+        for ck, _, _ in C.CONDENSED_COLUMNS:
+            ns = C.condensed_series(ck)
+            if not ns:
+                tds.append("<td></td>")
+            elif any(C.SERIES[n].get(field) is None for n in ns):
+                tds.append("<td class='open'></td>")
+            elif len(ns) == 1:
+                tds.append(f"<td>{cell_to_html(C.SERIES[ns[0]][field][0])}</td>")
+            else:
+                txt = "<br>".join(f"<em>{cell_to_html(f'$E_{{{n}}}$')}:</em> {cell_to_html(C.SERIES[n][field][0])}" for n in ns)
+                tds.append(f"<td>{txt}</td>")
+        rows1.append(f"<tr><th class='rowhead'>{_text_to_html(label)}</th>{''.join(tds)}</tr>")
+
+    ncols1 = len(C.CONDENSED_COLUMNS) + 1
+    for title, names in C.BIG_GROUPS:
+        rows1.append(f"<tr class='band'><th colspan='{ncols1}'>{_text_to_html(title)}</th></tr>")
+        for rname in names:
+            tds = []
+            for ck, _, _ in C.CONDENSED_COLUMNS:
+                c = C.condensed_cell(rname, ck)
+                if c is None:
+                    tds.append("<td class='open'></td>")
+                elif c == ("---", ""):
+                    tds.append("<td class='na'>—</td>")
+                else:
+                    src = C.condensed_source(rname, ck)
+                    maths = c[0]
+                    if ck == "E1-E7" and src is not None:
+                        maths = rf"$E_{{{C._N_OF[src]}}}$: " + maths  # noqa: SLF001
+                    elif src is not None and src != C._MEMBERS[ck][0]:  # noqa: SLF001
+                        maths = rf"{C._LABEL[src]}: " + maths  # noqa: SLF001
+                    mh = cell_to_html(maths) if maths else ""
+                    ch = f"<span class='consts'>{_pop_html(src or ck, c[1])}</span>" if c[1] else ""
+                    tds.append(f"<td>{mh}{ch}</td>")
+            lbl = C.BIG_LABEL.get(rname, rname)
+            rows1.append(f"<tr><th class='rowhead'>{cell_to_html(lbl)}</th>{''.join(tds)}</tr>")
+
+    # Sheet 2: The four columns
+    star_hdr = "".join(f"<th>{_text_to_html(lab)}</th>" for _, lab in C.STAR_COLUMNS)
+    rows2 = [f"<tr><th class='rowhead'></th>{star_hdr}</tr>"]
+    for q, row in C.STAR.items():
+        tds = []
+        for sk, _ in C.STAR_COLUMNS:
+            v = row[sk]
+            if v is None:
+                tds.append("<td class='open'></td>")
+            else:
+                tds.append(f"<td>{cell_to_html(v[0])}<span class='src'>{tag_html(v[1], prefix)}</span></td>")
+        rows2.append(f"<tr><th class='rowhead'>{cell_to_html(q)}</th>{''.join(tds)}</tr>")
+
+    links = (
+        '<p class="paper-sheets-links">'
+        f'<a href="{prefix}sheets/cheatsheet-big.html">{sw_html("sh.paper_open_big")}</a> · '
+        f'<a href="{prefix}sheets/sheet-condensed.pdf">{sw_html("sh.paper_open_cond_pdf")}</a></p>'
+    )
+    parts = [
+        '<section class="paper-sheets">',
+        f"<p>{sw_html('sh.paper_letter_lead')}</p>",
+        links,
+        f"<h3>{sw_html('sh.paper_cond_series')}</h3>",
+        f'<div class="sheet-scroll" id="cond-series"><table class="sheet">{"".join(rows1)}</table></div>',
+        f"<h3>{sw_html('sh.paper_cond_star')}</h3>",
+        f'<div class="sheet-scroll" id="cond-star"><table class="sheet">{"".join(rows2)}</table></div>',
+        "</section>",
+    ]
+    return "\n".join(parts)
+
+
+def build_big_html() -> str:
+    body = (
+        f"<div class='title-row'><h1>{sw_html('sh.big_page_title')}</h1>"
+        f"<a class='page-action' href='cheatsheet-big.pdf'>{sw_html('nav.pdf_action')}</a></div>"
+        + section_line("sheets", "cheatsheet-big", prefix="../")
+        + f"<p>{sw_html('sh.big_legend')}</p>"
+        + render_big_sheet_panzoom_html()
+    )
+    return render_page(f"{sw('sh.big_title')} — {SITE_TITLE}", body)
 
 
 def collect_sheet_stats() -> dict:
@@ -250,31 +396,36 @@ def copy_or_compile_pdfs(root: str, out_dir: str) -> dict[str, bool]:
     avail = {}
     need_compile = []
     for name in ("cheatsheet.pdf", "cheatsheet-big.pdf", "cheatsheet-unskewed.pdf",
-                 "machine.pdf", "views.pdf", "rotation.pdf"):
+                 "machine.pdf", "views.pdf", "rotation.pdf", "sheet-condensed.pdf"):
         src = os.path.join(src_dir, name)
+        if not os.path.isfile(src):
+            src = os.path.join(root, "paper", "sheets", name)
         dst = os.path.join(out_dir, name)
         if os.path.isfile(src):
             shutil.copy2(src, dst)
             avail[name] = True
         else:
-            if name in ("cheatsheet.pdf", "cheatsheet-big.pdf"):
+            if name in ("cheatsheet.pdf", "cheatsheet-big.pdf", "sheet-condensed.pdf"):
                 need_compile.append(name)
             avail[name] = False
 
     if need_compile and shutil.which("tectonic"):
         with tempfile.TemporaryDirectory() as td:
-            if "cheatsheet.pdf" in need_compile:
-                tex = os.path.join(td, "cheatsheet.tex")
-                open(tex, "w", encoding="utf-8").write(C.render())
-                subprocess.run(["tectonic", "-X", "compile", "cheatsheet.tex"], cwd=td, check=True, capture_output=True)
-                shutil.copy2(os.path.join(td, "cheatsheet.pdf"), os.path.join(out_dir, "cheatsheet.pdf"))
-                avail["cheatsheet.pdf"] = True
-            if "cheatsheet-big.pdf" in need_compile:
-                tex = os.path.join(td, "cheatsheet-big.tex")
-                open(tex, "w", encoding="utf-8").write(C.render_big())
-                subprocess.run(["tectonic", "-X", "compile", "cheatsheet-big.tex"], cwd=td, check=True, capture_output=True)
-                shutil.copy2(os.path.join(td, "cheatsheet-big.pdf"), os.path.join(out_dir, "cheatsheet-big.pdf"))
-                avail["cheatsheet-big.pdf"] = True
+            for nm, gen_fn in (
+                ("cheatsheet.pdf", C.render),
+                ("cheatsheet-big.pdf", C.render_big),
+                ("sheet-condensed.pdf", C.render_condensed),
+            ):
+                if nm not in need_compile:
+                    continue
+                tex = os.path.join(td, nm.replace(".pdf", ".tex"))
+                open(tex, "w", encoding="utf-8").write(gen_fn())
+                try:
+                    subprocess.run(["tectonic", "-X", "compile", os.path.basename(tex)], cwd=td, check=True, capture_output=True)
+                    shutil.copy2(os.path.join(td, nm), os.path.join(out_dir, nm))
+                    avail[nm] = True
+                except subprocess.CalledProcessError:
+                    pass
     return avail
 
 
@@ -282,21 +433,20 @@ def build_pdg_placeholder_html(has_pdg_json: bool = False) -> str:
     data_note = " (<a href='pdg.json'>pdg.json</a>)" if has_pdg_json else ""
     body = (
         "<header class='hero'>"
-        "<h1>PDG particles sheet</h1>"
+        f"<h1>{sw_html('sh.pdg_title')}</h1>"
         f"{section_line('sheets', 'pdg-sheet', prefix='../')}"
-        "<p class='lead'>Summary table slot for Particle Data Group comparisons, linked from the <a href='nist.html'>Periodic sheet</a>.</p>"
+        f"<p class='lead'>{sw_html('sh.pdg_slot_lead')}</p>"
         "</header>"
         "<section class='panel'>"
-        "<p>Live PDG comparisons and coverage live on the <a href='../status/pdg.html'>PDG status page</a>"
-        f"{data_note}. Also see the <a href='nist.html'>Periodic sheet</a>, "
-        "the <a href='cheatsheet.html'>A3 sheets</a>, and <a href='index.html'>Overview</a>.</p>"
+        f"<p>{sw_html('sh.pdg_slot_body')}{data_note} · "
+        "<a href='../status/pdg.html'>PDG</a> · <a href='nist.html'>NIST</a> · "
+        "<a href='cheatsheet.html'>A3 sheets</a> · <a href='index.html'>Overview</a>.</p>"
         "</section>"
     )
     return render_page(f"PDG sheet — {SITE_TITLE}", body, mathjax=False)
 
 
-HYPERCUBE_BLURB = ("The cube of physics: the units' four directions as a tesseract; "
-                   "turn it to see each law on its edge or face.")
+HYPERCUBE_BLURB = sw("sh.cube_desc")
 def _follow_site_theme(raw: str) -> str:
     """A page whose palette follows only the system theme (@media (prefers-color-scheme: dark) { :root { ... } }) made
     to follow the site's theme button as well: data-theme on <html> wins over the system."""
@@ -364,39 +514,35 @@ def build_index(stats: dict, pdfs: dict[str, bool], has_nist: bool, has_pdg: boo
     t = stats["tables"]
     big = stats["big"]
     nist_card = (
-        "<article class='door'><h2>NIST elements sheet</h2>"
-        "<p>Periodic-table comparison of NIST ionization energies and ground configurations against <code>atoms.valence</code> and Hartree–Fock.</p>"
-        "<div class='links'><a href='nist.html'>Open NIST sheet</a> · <a href='../status/nist.html'>NIST status chart</a></div></article>"
+        f"<article class='door'><h2>{sw_html('sh.nist_title')}</h2>"
+        f"<p>{sw_html('sh.nist_desc')}</p>"
+        f"<div class='links'><a href='nist.html'>NIST</a> · <a href='../status/nist.html'>{sw_html('st.nist_open')}</a></div></article>"
         if has_nist
-        else "<article class='door'><h2>NIST elements sheet</h2>"
-        "<p><span class='badge'>Slot</span> Plugs in automatically when <code>sheets/nist.html</code> is present in the tree.</p>"
-        "<div class='links'><a href='../status/nist.html'>NIST status chart</a></div></article>"
+        else f"<article class='door'><h2>{sw_html('sh.nist_title')}</h2>"
+        f"<p><span class='badge'>Slot</span> {sw_html('sh.nist_slot')}</p>"
+        f"<div class='links'><a href='../status/nist.html'>{sw_html('st.nist_open')}</a></div></article>"
     )
     pdg_json_link = " · <a href='pdg.json'>pdg.json</a>" if has_pdg_json else ""
     pdg_card = (
-        "<article class='door'><h2>PDG particles sheet</h2>"
-        "<p>Particle Data Group summary table linked from the NIST sheet.</p>"
-        f"<div class='links'><a href='pdg.html'>Open PDG sheet</a> · <a href='../status/pdg.html'>PDG status page</a>{pdg_json_link}</div></article>"
-        if has_pdg
-        else "<article class='door'><h2>PDG particles sheet</h2>"
-        "<p>Particle Data Group comparisons against <code>physics.particles.pdg_views</code>, linked from the NIST sheet.</p>"
-        f"<div class='links'><a href='../status/pdg.html'>PDG status page</a> · <a href='pdg.html'>PDG sheet</a>{pdg_json_link}</div></article>"
+        f"<article class='door'><h2>{sw_html('sh.pdg_title')}</h2>"
+        f"<p>{sw_html('sh.pdg_desc')}</p>"
+        f"<div class='links'><a href='pdg.html'>PDG</a> · <a href='../status/pdg.html'>{sw_html('st.pdg_open')}</a>{pdg_json_link}</div></article>"
     )
     hypercube_card = (
-        "<article class='door'><h2>The hypercube</h2>"
+        f"<article class='door'><h2>{sw_html('sh.cube_title')}</h2>"
         f"<p>{html.escape(HYPERCUBE_BLURB)}</p>"
-        "<div class='links'><a href='hypercube.html'>Open the hypercube</a></div></article>"
+        f"<div class='links'><a href='hypercube.html'>{sw_html('sh.cube_open')}</a></div></article>"
         if has_hypercube else ""
     )
     unskew_links = []
     if pdfs.get("cheatsheet-unskewed.pdf"):
-        unskew_links.append("<a href='cheatsheet-unskewed.pdf'>Bound PDF</a>")
-    for part_pdf, part_label in (("machine.pdf", "Machine (2 pp.)"), ("views.pdf", "Views"), ("rotation.pdf", "Rotation")):
+        unskew_links.append(f"<a href='cheatsheet-unskewed.pdf'>{sw_html('sh.bound_pdf')}</a>")
+    for part_pdf, part_key in (("machine.pdf", "sh.machine_pdf"), ("views.pdf", "sh.views_pdf"), ("rotation.pdf", "sh.rotation_pdf")):
         if pdfs.get(part_pdf):
-            unskew_links.append(f"<a href='{part_pdf}'>{part_label}</a>")
-    unskew_links_html = " · ".join(unskew_links) if unskew_links else "<span class='meta-line'>PDFs not yet built</span>"
-    p1 = " · <a href='cheatsheet.pdf'>Download PDF</a>" if pdfs.get("cheatsheet.pdf") else ""
-    p2 = " · <a href='cheatsheet-big.pdf'>Download PDF</a>" if pdfs.get("cheatsheet-big.pdf") else ""
+            unskew_links.append(f"<a href='{part_pdf}'>{sw_html(part_key)}</a>")
+    unskew_links_html = " · ".join(unskew_links) if unskew_links else f"<span class='meta-line'>{sw_html('sh.pdfs_pending')}</span>"
+    p1 = f" · <a href='cheatsheet.pdf'>{sw_html('sh.download_pdf')}</a>" if pdfs.get("cheatsheet.pdf") else ""
+    p2 = f" · <a href='cheatsheet-big.pdf'>{sw_html('sh.download_pdf')}</a>" if pdfs.get("cheatsheet-big.pdf") else ""
     data_links = ["<a href='sheets.json'>sheets.json</a>"]
     if has_nist_json:
         data_links.append("<a href='nist.json'>nist.json</a>")
@@ -404,30 +550,29 @@ def build_index(stats: dict, pdfs: dict[str, bool], has_nist: bool, has_pdg: boo
         data_links.append("<a href='pdg.json'>pdg.json</a>")
     body = f"""
 <header class="hero">
-  <h1>Sheets</h1>
+  <h1>{sw_html('sh.title')}</h1>
   {section_line("sheets", "sheets-index", prefix="../")}
-  <p class="lead">The unskewed cheat sheet drawn from the machine out, beside the textbook-facing tables from <code>physics.cheatsheet</code>.</p>
+  <p class="lead">{sw_html('sh.lead')}</p>
   <p class="meta-line">Version <code>{html.escape(ver)}</code> · <a href="{SITE_BASE_URL}/sheets/"><code>{SITE_BASE_URL}/sheets/</code></a> · Data: {' · '.join(data_links)}</p>
 </header>
 
 <section class="doors">
   <article class="door">
-    <h2>The unskewed cheat sheet</h2>
-    <p>The machine, the views, the rotation — drawn from the machine out: the storeys E<sub>0</sub>–E<sub>16</sub> without units (2 pages), the cube of theories, and the rotation into SI.</p>
+    <h2>{sw_html('sh.unskewed_title')}</h2>
+    <p>{sw_html('sh.unskewed_desc')}</p>
     <div class="links">{unskew_links_html}</div>
   </article>
 
   <article class="door">
-    <h2>A3 cheat sheets</h2>
-    <p>The textbook-facing view — four tables: the E series ({t['series']['filled']} filled), concepts ({t['concepts']['filled']} filled, {t['concepts']['open']} open),
-      things ({t['things']['filled']} filled, {t['things']['open']} open), and constants ({t['constants']['filled']} filled, {t['constants']['open']} open).</p>
-    <div class="links"><a href="cheatsheet.html">View HTML</a>{p1}</div>
+    <h2>{sw_html('sh.a3_title')}</h2>
+    <p>{sw_html('sh.a3_desc', s_filled=t['series']['filled'], c_filled=t['concepts']['filled'], c_open=t['concepts']['open'], t_filled=t['things']['filled'], t_open=t['things']['open'], k_filled=t['constants']['filled'], k_open=t['constants']['open'])}</p>
+    <div class="links"><a href="cheatsheet.html">{sw_html('sh.view_html')}</a>{p1}</div>
   </article>
 
   <article class="door">
-    <h2>The big sheet (E<sub>0</sub>–E<sub>16</sub>)</h2>
-    <p>The textbook-facing view from E<sub>0</sub> through E<sub>16</sub> into standard physics: {big['filled']} of {big['total']} cells filled.</p>
-    <div class="links"><a href="cheatsheet-big.html">View HTML</a>{p2}</div>
+    <h2>{sw_html('sh.big_title')}</h2>
+    <p>{sw_html('sh.big_desc', filled=big['filled'], total=big['total'])}</p>
+    <div class="links"><a href="cheatsheet-big.html">{sw_html('sh.view_html')}</a>{p2}</div>
   </article>
 
   {hypercube_card}

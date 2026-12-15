@@ -8,6 +8,8 @@ import os
 import re
 import subprocess
 
+from site_words import sw, sw_html
+
 SITE_BASE_URL = "https://physics.misera.org"
 LEGACY_BASE_URL = "https://modemuser.github.io/physics"
 REPO_URL = "https://github.com/modemuser/physics"
@@ -133,9 +135,17 @@ SITE_CSS_BODY = """\
   --sb-within: #166534;
   --sb-close: #1e4b82;
   --sb-missed: #b91c1c;
+  --sb-compared: #1e4b82;
   --sb-input: #6b21a8;
-  --sb-notyet: #d9d6ce;
-  --sb-notyet-stroke: #b5b1a8;
+  --sb-neg-full: #0a4b84;
+  --sb-neg-mid: #4a90c2;
+  --sb-neutral: #ebe8df;
+  --sb-pos-mid: #dd772c;
+  --sb-pos-full: #9c2f06;
+  --sb-ring: #18181b;
+  --sb-hatch: #52525b;
+  --sb-notyet: #fdfcfa;
+  --sb-notyet-stroke: #a19e96;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -171,9 +181,17 @@ SITE_CSS_BODY = """\
     --sb-within: #34d399;
     --sb-close: #60a5fa;
     --sb-missed: #f87171;
+    --sb-compared: #7db0f2;
     --sb-input: #c084fc;
-    --sb-notyet: #353842;
-    --sb-notyet-stroke: #4c505e;
+    --sb-neg-full: #38bdf8;
+    --sb-neg-mid: #2773a5;
+    --sb-neutral: #434752;
+    --sb-pos-mid: #c8641e;
+    --sb-pos-full: #fb923c;
+    --sb-ring: #f8fafc;
+    --sb-hatch: #cbd5e1;
+    --sb-notyet: #141518;
+    --sb-notyet-stroke: #565b69;
   }
 }
 :root[data-theme="dark"] {
@@ -214,9 +232,17 @@ SITE_CSS_BODY = """\
   --sb-within: #34d399;
   --sb-close: #60a5fa;
   --sb-missed: #f87171;
+  --sb-compared: #7db0f2;
   --sb-input: #c084fc;
-  --sb-notyet: #353842;
-  --sb-notyet-stroke: #4c505e;
+  --sb-neg-full: #38bdf8;
+  --sb-neg-mid: #2773a5;
+  --sb-neutral: #434752;
+  --sb-pos-mid: #c8641e;
+  --sb-pos-full: #fb923c;
+  --sb-ring: #f8fafc;
+  --sb-hatch: #cbd5e1;
+  --sb-notyet: #141518;
+  --sb-notyet-stroke: #565b69;
 }
 
 * { box-sizing: border-box; }
@@ -451,6 +477,16 @@ table.sheet th, table.sheet td {
   padding: 0.35rem 0.48rem;
   vertical-align: top;
   min-width: 8.5rem;
+  text-transform: none;
+}
+.wb table.sheet th {
+  text-transform: none;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--fg);
+  border-bottom: 1px solid var(--line);
+  padding: 0.35rem 0.48rem;
+  vertical-align: top;
 }
 table.sheet th.rowhead, table.sheet td.rowhead {
   font-weight: 600;
@@ -470,6 +506,59 @@ table.sheet td.open { background: color-mix(in srgb, var(--line) 42%, transparen
 table.sheet td.na { color: var(--muted); text-align: center; }
 table.sheet .consts { display: block; margin-top: 0.25rem; color: var(--link); font-size: 12px; }
 table.sheet .src { display: block; margin-top: 0.25rem; color: var(--muted); font: 11px/1.3 var(--font-ui); }
+.paper-sheets { margin: 1.2rem 0 2rem; }
+.paper-sheets h3 { margin: 1.4rem 0 0.45rem; }
+.paper-sheets-links {
+  margin: 0.4rem 0 0.9rem;
+  font: 13px/1.5 var(--font-ui);
+  color: var(--muted);
+}
+.big-sheet-pz { margin: 0.85rem 0 1.35rem; }
+.big-sheet-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.55rem;
+  margin-bottom: 0.45rem;
+  font: 12.5px/1.3 var(--font-ui);
+}
+.big-sheet-toolbar button {
+  padding: 0.26rem 0.6rem;
+  font: inherit;
+  color: var(--fg);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  cursor: pointer;
+}
+.big-sheet-toolbar button:hover { border-color: var(--acc); }
+.big-pz-zoom {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--fg);
+  min-width: 3.4rem;
+}
+.big-sheet-viewport {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  height: 70vh;
+  min-height: 340px;
+  max-height: 760px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--bg);
+  cursor: grab;
+  touch-action: none;
+}
+.big-sheet-viewport.is-dragging { cursor: grabbing; }
+.big-sheet-stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
 .anchor-alias { display: block; position: relative; top: -1rem; visibility: hidden; height: 0; }
 
 /* Homepage entries (numbered paper-like list, no card boxes) */
@@ -807,26 +896,64 @@ header.sitebar.fixed { position: fixed; }
 .stands-section { margin: 0 0 2.2rem; }
 .sb-legend {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1rem;
-  align-items: center;
+  flex-direction: column;
+  gap: 0.45rem;
   margin: 0.5rem 0 0.9rem;
   font: 12.5px/1.4 var(--font-ui);
   color: var(--fg);
 }
-.sb-leg-item { display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
+.sb-leg-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  align-items: center;
+}
+.sb-ramp-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  min-width: 240px;
+  max-width: 440px;
+  flex: 1 1 280px;
+}
+.sb-ramp-top {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.sb-ramp {
+  display: block;
+  flex: 1 1 auto;
+  height: 11px;
+  border-radius: 2px;
+  border: 1px solid var(--sb-notyet-stroke);
+  background: linear-gradient(90deg, var(--sb-neg-full) 0%, var(--sb-neg-mid) 25%, var(--sb-neutral) 50%, var(--sb-pos-mid) 75%, var(--sb-pos-full) 100%);
+}
+.sb-decades {
+  display: flex;
+  justify-content: space-between;
+  font: 10.5px/1.15 var(--font-mono);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.sb-leg-item { display: inline-flex; align-items: center; gap: 0.38rem; white-space: nowrap; }
 .sb-swatch {
   display: inline-block;
-  width: 11px;
-  height: 11px;
+  width: 12px;
+  height: 12px;
   border-radius: 2px;
   border: 1px solid var(--sb-notyet-stroke);
   flex: none;
 }
-.sb-sw-within { background: var(--sb-within); border-color: var(--sb-within); }
-.sb-sw-close { background: var(--sb-close); border-color: var(--sb-close); }
-.sb-sw-missed { background: var(--sb-missed); border-color: var(--sb-missed); }
-.sb-sw-input { background: var(--sb-input); border-color: var(--sb-input); }
+.sb-sw-ring {
+  background: var(--sb-pos-mid);
+  border: 2px solid var(--sb-ring);
+  box-shadow: inset 0 0 0 1px var(--bg);
+}
+.sb-sw-hatch {
+  background: repeating-linear-gradient(-45deg, var(--sb-hatch) 0 2px, var(--sb-neutral) 2px 5px);
+  border-color: var(--sb-hatch);
+}
 .sb-sw-notyet { background: var(--sb-notyet); border-color: var(--sb-notyet-stroke); }
 
 .sb-glances {
@@ -879,10 +1006,10 @@ header.sitebar.fixed { position: fixed; }
   margin: 0.48rem 0 0.35rem;
 }
 .sb-bar span { display: block; height: 100%; }
-.sb-bar-within { background: var(--sb-within); }
-.sb-bar-close { background: var(--sb-close); }
-.sb-bar-missed { background: var(--sb-missed); }
-.sb-bar-input { background: var(--sb-input); }
+.sb-bar-compared { background: var(--sb-compared); }
+.sb-bar-input {
+  background: repeating-linear-gradient(-45deg, var(--sb-hatch) 0 2px, var(--sb-neutral) 2px 4px);
+}
 .sb-bar-notyet { background: var(--sb-notyet); }
 .sb-counts {
   margin: 0;
@@ -891,6 +1018,81 @@ header.sitebar.fixed { position: fixed; }
   font-variant-numeric: tabular-nums;
 }
 .sb-editions { font: 13.5px/1.5 var(--font-body); color: var(--muted); margin: 0.4rem 0 0; }
+
+.sb-ladder-wrap {
+  margin: 0.55rem 0 0.9rem;
+  padding: 0.65rem 0.75rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--panel);
+}
+.sb-ladder-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.3rem 0.8rem;
+  margin-bottom: 0.35rem;
+}
+.sb-ladder-head h3 { margin: 0; font: 700 1rem/1.2 var(--font-head); }
+.sb-ladder-cv {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--bg);
+  cursor: pointer;
+}
+.sb-drawer {
+  margin: 0.75rem 0;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--panel);
+}
+.sb-drawer-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem 0.8rem;
+  margin-bottom: 0.45rem;
+}
+.sb-drawer-head h3 { margin: 0; font: 700 1rem/1.25 var(--font-head); }
+.sb-drawer-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.35rem 0.55rem;
+  max-height: 260px;
+  overflow-y: auto;
+}
+.sb-drawer-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.28rem 0.5rem;
+  font: 12px/1.3 var(--font-ui);
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  cursor: pointer;
+}
+.sb-drawer-btn:hover { border-color: var(--acc); }
+.sb-nist-h-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0.45rem 0; }
+.sb-nist-h-cv {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--bg);
+  cursor: pointer;
+}
 
 .sb-dataset-panel {
   border-top: 1.5px solid var(--rule-heavy);
@@ -1252,7 +1454,7 @@ SITE_SECTIONS = (
         ("method", "Method", "method.html"),
         ("code", "Code", "method.html#code"),
         ("feynman", "Feynman diagrams", "feynman.html"),
-        ("made", "How it was made", "how-it-was-made.html"),
+        ("made", sw("nav.how_made"), "how-it-was-made.html"),
     )),
     ("see", "See", "holodeck/index.html", (
         ("holodeck", "Holodeck", "holodeck/index.html"),
@@ -1268,8 +1470,8 @@ SITE_SECTIONS = (
     ("status", "Status", "status/index.html", (
         ("status-index", "Overview", "status/index.html"),
         ("pdg", "PDG", "status/pdg.html"),
-        ("nist", "NIST", "status/nist.html"),
         ("iaea", "IAEA", "status/iaea.html"),
+        ("nist", "NIST", "status/nist.html"),
         ("codata", "CODATA", "status/codata.html"),
         ("planck", "Planck", "status/planck.html"),
         ("nist-sheet", "Periodic sheet", "sheets/nist.html"),
@@ -1369,8 +1571,14 @@ def section_collapse_script() -> str:
     """Shared client-side outline toggle for numbered headings (and numbered run-ins on note.html).
     All sections default open without JS; print CSS reveals every section; state persists per page in localStorage;
     navigating to any #anchor opens every enclosing collapsed section."""
+    sec_words = json.dumps({
+        "aria": sw("nav.sec_aria"),
+        "col": sw("nav.collapse_all"),
+        "exp": sw("nav.expand_all"),
+        "cnt": sw("nav.sections_count", count="__N__"),
+    }, separators=(",", ":"))
     return (
-        "<script>(function () {\n"
+        f"<script>(function () {{\n  var W = {sec_words};\n"
         "  var root = document.querySelector('article.wb') || document.querySelector('.site-wrap') || document.querySelector('main');\n"
         "  if (!root || document.querySelector('.hd-sheet') || document.getElementById('om-app')) return;\n"
         "  var STORE_KEY = 'eu-sections:' + location.pathname;\n"
@@ -1526,13 +1734,13 @@ def section_collapse_script() -> str:
         "  var ctl = document.createElement('div');\n"
         "  ctl.className = 'sec-controls';\n"
         "  ctl.setAttribute('role', 'group');\n"
-        "  ctl.setAttribute('aria-label', 'Section outline controls');\n"
+        "  ctl.setAttribute('aria-label', W.aria);\n"
         "  var btnCol = document.createElement('button');\n"
-        "  btnCol.type = 'button'; btnCol.className = 'sec-ctl'; btnCol.dataset.secAction = 'collapse'; btnCol.textContent = 'Collapse all';\n"
+        "  btnCol.type = 'button'; btnCol.className = 'sec-ctl'; btnCol.dataset.secAction = 'collapse'; btnCol.textContent = W.col;\n"
         "  var btnExp = document.createElement('button');\n"
-        "  btnExp.type = 'button'; btnExp.className = 'sec-ctl'; btnExp.dataset.secAction = 'expand'; btnExp.textContent = 'Expand all';\n"
+        "  btnExp.type = 'button'; btnExp.className = 'sec-ctl'; btnExp.dataset.secAction = 'expand'; btnExp.textContent = W.exp;\n"
         "  var cnt = document.createElement('span');\n"
-        "  cnt.className = 'sec-count'; cnt.textContent = entries.length + ' sections';\n"
+        "  cnt.className = 'sec-count'; cnt.textContent = W.cnt.replace('__N__', String(entries.length));\n"
         "  ctl.appendChild(btnCol); ctl.appendChild(btnExp); ctl.appendChild(cnt);\n"
         "  firstEl.parentNode.insertBefore(ctl, firstEl);\n"
         "  btnCol.addEventListener('click', function () { entries.forEach(function (r) { setExpanded(r, false, false); }); saveState(); });\n"
@@ -1634,10 +1842,11 @@ def site_nav(active: str = "", prefix: str = "") -> str:
             f"{GH_ICON_SVG}<span class='gh-lbl'>{html.escape(label)}</span>"
             f"<span class='ext-mark' aria-hidden='true'> &#8599;</span></a>"
         )
+    theme_aria = sw_html("nav.theme_aria")
     parts.append(
         "<button class='wbtheme' id='wbtheme' type='button' "
-        "aria-label='switch between the light and the dark theme' "
-        "title='switch between the light and the dark theme'></button>"
+        f"aria-label='{theme_aria}' "
+        f"title='{theme_aria}'></button>"
     )
     return ("<header class='sitebar'><nav class='sitenav' aria-label='Site'>" + "".join(parts) + "</nav></header>")
 
@@ -1738,7 +1947,7 @@ def redirect_stub_html(target_rel: str, canonical_url: str, title: str, label: s
         f"<script>location.replace({js_target});</script>\n"
         "</head>\n"
         "<body>\n"
-        f"<p>Moved to <a href='{t_esc}'>{html.escape(label)}</a>.</p>\n"
+        f"<p>{sw_html('nav.redirect_moved')} <a href='{t_esc}'>{html.escape(label)}</a>.</p>\n"
         "</body>\n"
         "</html>\n"
     )

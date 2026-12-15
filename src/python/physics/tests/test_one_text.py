@@ -2,23 +2,34 @@
 
 The title, the subtitle and the abstract are written once, in paper/title.tex and paper/abstract.tex; the four levels
 (note, letter, article, book) \\input them, and the site, the tools and the package read them. Nobody holds a copy: a
-wording decision is made by editing the .tex, nowhere else.
+wording decision is made by editing the .tex, nowhere else. Side words (menu labels, captions, tooltips, legend texts,
+a page's one-line purpose, button texts) live once in paper/site-words.tex, short, with no typed numbers and no
+retelling of the papers.
 
     test_title_file_defines_title_and_subtitle      paper/title.tex defines \\worktitle and \\worksubtitle
     test_every_level_takes_its_title_from_it        each level \\input{title} and sets \\title from the two macros
     test_no_copy_of_the_abstract_outside_latex      the abstract's sentences appear in no source outside paper/
     test_no_copy_of_the_title_outside_latex         the site and tools read paper/title.tex, no typed copy outside paper/
+    test_site_words_file_exists_and_parses          paper/site-words.tex parses as \\sideword{key}{text}; unknown placeholder fails
+    test_side_words_are_short                       each \\sideword entry has at most 25 words
+    test_side_words_have_no_typed_numbers           no digit outside {placeholder} tokens in paper/site-words.tex
+    test_side_words_do_not_retell_papers            no 6+ consecutive word overlap with any sentence in paper/*.tex
+    test_no_free_prose_in_site_templates_and_builders  no free prose (>= 3 words) in site templates, tools/build_*.py, or holodeck/
 """
 from __future__ import annotations
 
+import ast
+import importlib.util
 import re
 import sys
+from html.parser import HTMLParser
 from pathlib import Path
 
 from physics.tests.targets import run_module
 
 ROOT = Path(__file__).resolve().parents[4]          # the repository (this file is src/python/physics/tests/)
 PAPER = ROOT / "paper"
+SITE_WORDS_PATH = PAPER / "site-words.tex"
 LEVELS = ("note", "letter", "article", "book")
 # Sources that may never hold a copy of the text (generated output such as site/ and docs/MAP*.md is not a source).
 SOURCE_DIRS = ("tools", "scripts", "holodeck", "src")
@@ -26,6 +37,97 @@ SOURCE_FILES = ("README.md", "METHOD.md", "CONTRIBUTING.md", "AGENTS.md")
 SUFFIXES = {".py", ".html", ".js", ".css", ".md", ".json", ".txt", ".tex"}
 
 _ACCENTS = {r'\"o': "ö", r'\"a': "ä", r'\"u': "ü", r"\'e": "é"}
+
+# Short, commented allow-list for non-prose strings of 3+ alphabetic words in site templates/builders:
+# CSS declarations, ARIA/HTML attributes, code/file labels, and labels read from the physics package.
+PROSE_ALLOWLIST: tuple[str, ...] = (
+    # Package / dataset labels produced by physics.* (not site prose)
+    "within error",
+    "not yet",
+    "gauge and Higgs bosons",
+    "Base LCDM",
+    "Hydrogen levels",
+    "Binding energy",
+    "Ground-state J-pi",
+    "review tables",
+    "standard physics",
+    "atomic and nuclear",
+    "SI defining",
+    # HTML / CSS / SVG / Font / MathJax / UI structural tokens
+    "Latin Modern Roman",
+    "Latin Modern Roman Caps",
+    "Latin Modern Mono",
+    "Times New Roman",
+    "Helvetica Neue",
+    "Apple Color Emoji",
+    "End Cloudflare Web Analytics",
+    "Cloudflare Web Analytics",
+    "sans serif",
+    "prefers color scheme",
+    "cubic bezier",
+    "text align",
+    "font family",
+    "font size",
+    "line height",
+    "view box",
+    "aria expanded",
+    "aria pressed",
+    "aria label",
+    "aria hidden",
+    "aria current",
+    "data theme",
+    "Content Type",
+    "UTF-8",
+    # Registry forbidden-word normalization ("lines of work" / "line of work")
+    "lines of work",
+    "line of work",
+    # Classifier keywords & code tokens
+    "speed of light",
+    "fine-structure constant",
+    "devdot",
+    "def test_",
+    "class='hd-canvas'",
+    # Retired / legacy map & crystal templates (outside site-words refactor scope)
+    "the framework: the Lean crystal",
+    "the framework: the map through time",
+    "the framework: the climb",
+    "the framework: the map by the spine",
+    "The one map",
+    "a day a second",
+    "Unpacking the map",
+    "the day before",
+)
+
+# Variable names in Python builders whose multiline strings hold CSS, SVG, or BibTeX/CSL templates (not prose)
+_IGNORED_ASSIGN_NAMES = {
+    "SITE_CSS_BODY",
+    "SITE_NAV_CSS",
+    "SITE_CSS",
+    "MATHJAX_HEAD",
+    "ANALYTICS_HEAD",
+    "GH_ICON_SVG",
+    "CSL",
+    "ICSS",
+    "NIST_FRAME_CSS",
+    "ANCHOR_ALIASES",
+    "CITED_ADDRESSES",
+    "METHOD_CHECK_LINKS",
+    "METHOD_CODE_LINKS",
+    "TESTS",
+    "DEFAULT_HOLODECK_CAPTURES",
+    "BATCH12_HOLODECK_CAPTURES",
+    "BATCH13_CAPTURES",
+    "BATCH14_CAPTURES",
+    "BATCH15_CAPTURES",
+    "BATCH14_ACTIONS",
+    "BATCH15_ACTIONS",
+    "CODATA_INPUT_DESCRIPTIONS",
+    "ROW_SLUG",
+    "SI_DEFINING_NAMES",
+}
+_JS_ASSIGN_NAMES = {
+    "_SHARED_CELL_JS",
+}
 
 
 def _plain(tex: str) -> str:
@@ -95,6 +197,353 @@ def test_no_copy_of_the_title_outside_latex() -> None:
     for name in ("worktitle", "worksubtitle"):
         held = _holders(_macro(name))
         assert not held, f"\\{name} copied in {held}"
+
+
+def _load_site_words_mod():
+    p = ROOT / "tools" / "site_words.py"
+    assert p.is_file(), "tools/site_words.py is missing"
+    spec = importlib.util.spec_from_file_location("site_words", str(p))
+    assert spec is not None and spec.loader is not None
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _parse_site_words_tex() -> dict[str, str]:
+    assert SITE_WORDS_PATH.is_file(), "paper/site-words.tex is missing"
+    raw = SITE_WORDS_PATH.read_text(encoding="utf-8")
+    entries: dict[str, str] = {}
+    for lineno, line in enumerate(raw.splitlines(), 1):
+        s = line.strip()
+        if not s or s.startswith("%"):
+            continue
+        assert s.startswith(r"\sideword{"), f"paper/site-words.tex:{lineno}: expected \\sideword{{key}}{{text}}, got {s!r}"
+        k_end = s.find("}", len(r"\sideword{"))
+        assert k_end > len(r"\sideword{"), f"paper/site-words.tex:{lineno}: missing key closing brace"
+        key = s[len(r"\sideword{"):k_end].strip()
+        assert key, f"paper/site-words.tex:{lineno}: empty key"
+        assert key not in entries, f"paper/site-words.tex:{lineno}: duplicate key {key!r}"
+        rest = s[k_end + 1:].lstrip()
+        assert rest.startswith("{"), f"paper/site-words.tex:{lineno}: missing value opening brace"
+        depth = 0
+        val_end = -1
+        i = 0
+        while i < len(rest):
+            ch = rest[i]
+            if ch == "\\" and i + 1 < len(rest):
+                i += 2
+                continue
+            if ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
+                if depth == 0:
+                    val_end = i
+                    break
+            i += 1
+        assert val_end > 0 and rest[val_end + 1:].strip() == "", (
+            f"paper/site-words.tex:{lineno}: unbalanced braces or trailing text in {key!r}"
+        )
+        val = rest[1:val_end].strip()
+        assert val, f"paper/site-words.tex:{lineno}: empty value for {key!r}"
+        entries[key] = val
+    assert entries, "paper/site-words.tex defines no entries"
+    return entries
+
+
+def test_site_words_file_exists_and_parses() -> None:
+    entries = _parse_site_words_tex()
+    mod = _load_site_words_mod()
+    loaded = mod.load_raw()
+    assert loaded == entries, "tools/site_words.py parse differs from paper/site-words.tex"
+    try:
+        mod.render_template("missing {does.not.exist}", {})
+    except KeyError:
+        pass
+    else:
+        raise AssertionError("tools/site_words.render_template did not fail on unknown placeholder")
+
+
+def test_side_words_are_short() -> None:
+    entries = _parse_site_words_tex()
+    too_long = {k: len(v.split()) for k, v in entries.items() if len(v.split()) > 25}
+    assert not too_long, f"side-word entries exceed 25 words: {too_long}"
+
+
+def test_side_words_have_no_typed_numbers() -> None:
+    entries = _parse_site_words_tex()
+    bad: dict[str, str] = {}
+    for k, v in entries.items():
+        stripped = re.sub(r"\{[^{}]+\}", " ", v)
+        if re.search(r"\d", stripped):
+            bad[k] = v
+    assert not bad, f"side-word entries contain typed digits outside placeholders: {bad}"
+
+
+def _clean_latex_for_overlap(tex: str) -> str:
+    lines = [ln for ln in tex.splitlines() if not ln.lstrip().startswith("%")]
+    text = "\n".join(lines)
+    text = _plain(text)
+    text = re.sub(r"\$\$.*?\$\$", " ", text, flags=re.S)
+    text = re.sub(r"\\\[.*?\\\]", " ", text, flags=re.S)
+    text = re.sub(r"\$[^$\n]+\$", " ", text)
+    text = re.sub(r"\\(?:cite|ref|label|mk|eqref|url|href)\{[^{}]*\}", " ", text)
+    text = re.sub(r"\\[a-zA-Z]+\*?", " ", text)
+    text = re.sub(r"[{}\[\]~]", " ", text)
+    return text
+
+
+def _word_tokens(text: str) -> list[str]:
+    return re.findall(r"[a-zA-ZäöüéÄÖÜÉ0-9]+(?:'[a-zA-Z]+)?", text.lower())
+
+
+def test_side_words_do_not_retell_papers() -> None:
+    entries = _parse_site_words_tex()
+    paper_ngrams: dict[tuple[str, ...], str] = {}
+    for p in sorted(PAPER.rglob("*.tex")):
+        rel = p.relative_to(PAPER).as_posix()
+        if rel == "site-words.tex" or rel.startswith("sheets/"):
+            continue
+        cleaned = _clean_latex_for_overlap(p.read_text(encoding="utf-8"))
+        for sent in re.split(r"(?<=[.!?])\s+|\n{2,}", cleaned):
+            toks = _word_tokens(sent)
+            if len(toks) < 6:
+                continue
+            for i in range(len(toks) - 5):
+                ng = tuple(toks[i:i + 6])
+                paper_ngrams.setdefault(ng, rel)
+
+    overlaps: list[str] = []
+    for k, v in entries.items():
+        v_clean = re.sub(r"\{[^{}]+\}", " ", v)
+        v_clean = re.sub(r"\$[^$]+\$", " ", v_clean)
+        toks = _word_tokens(v_clean)
+        for i in range(len(toks) - 5):
+            ng = tuple(toks[i:i + 6])
+            if ng in paper_ngrams:
+                overlaps.append(f"{k}: {' '.join(ng)!r} (in paper/{paper_ngrams[ng]})")
+                break
+    assert not overlaps, "read this from the .tex instead: " + "; ".join(overlaps[:10])
+
+
+def _is_prose_chunk(txt: str) -> bool:
+    s = " ".join(txt.split())
+    if not s or " " not in s:
+        return False
+    # Skip LaTeX math environments & inline formulas (formulas are math, not site prose)
+    s = re.sub(r"\\\[.*?\\\]", " ", s, flags=re.S)
+    s = re.sub(r"\$\$.*?\$\$", " ", s, flags=re.S)
+    s = re.sub(r"\$[^$\n]+\$", " ", s)
+    # Skip CSS selectors, media queries, inline IIFE snippets, and kebab-case CSS class lists
+    if s.startswith((".", "#", "(min-width:", "(max-width:", "(prefers-color-scheme:", "(function(){", "details.")):
+        return False
+    if ">" in s and all(re.fullmatch(r"[a-z0-9_.*#>-]+", p.strip()) for p in s.split() if p.strip() != ">"):
+        return False
+    if re.fullmatch(r"[a-z0-6]+(?:\s*,\s*[a-z0-6]+)+", s):
+        return False
+    if re.fullmatch(r"(?:[a-z]+(?:-[a-z0-9]+)*\s*)+", s) and any("-" in tok for tok in s.split()):
+        return False
+    low_s = s.lower()
+    for allowed in PROSE_ALLOWLIST:
+        idx = low_s.find(allowed.lower())
+        while idx != -1:
+            s = s[:idx] + " " + s[idx + len(allowed):]
+            low_s = s.lower()
+            idx = low_s.find(allowed.lower())
+    # Strip URLs, code paths, format tokens, JS/HTML syntax fragments
+    s = re.sub(r"https?://\S+", " ", s)
+    s = re.sub(r"\{[^{}]*\}", " ", s)
+    s = re.sub(r"\\(?:n|t|u[0-9a-fA-F]{4})", " ", s)
+    s = re.sub(r"\b[a-z]+(?:_[a-z0-9]+)+\b", " ", s)
+    s = re.sub(r"\b[A-Za-z0-9_.-]+\.(?:html|json|py|tex|pdf|svg|css|js|md|csv)\b", " ", s)
+    s = re.sub(r"\b[A-Z_]{2,}\b", " ", s)
+    s = " ".join(s.split())
+    if " " not in s:
+        return False
+    words = re.findall(r"[A-Za-z]{2,}", s)
+    # Require >= 3 words and at least one lower-case word
+    if len(words) < 3:
+        return False
+    return any(w.islower() and len(w) >= 2 for w in words)
+
+
+def _strip_html_for_prose(fragment: str) -> list[str]:
+    frag = re.sub(r"<(script|style)\b[^>]*>.*?</\1>", " ", fragment, flags=re.S | re.I)
+    frag = re.sub(r"<!--.*?-->", " ", frag, flags=re.S)
+    # Extract alt/title/aria-label/placeholder attribute text as well as text nodes
+    attr_texts = re.findall(r"""\b(?:title|aria-label|placeholder)\s*=\s*(['"])(.*?)\1""", frag, flags=re.I)
+    frag_no_tags = re.sub(r"<[^>]+>", "\n", frag)
+    parts = [p.strip() for p in frag_no_tags.splitlines() if p.strip()]
+    for _, aval in attr_texts:
+        if aval.strip():
+            parts.append(aval.strip())
+    return parts
+
+
+def _scan_inline_scripts(text: str, rel_path: Path, base_line: int) -> list[str]:
+    hits: list[str] = []
+    for m in re.finditer(r"<script\b[^>]*>(.*?)</script>", text, flags=re.S | re.I):
+        body = m.group(1)
+        for off, line in enumerate(body.splitlines()):
+            s = line.strip()
+            if s.startswith("//") or s.startswith("/*"):
+                continue
+            for qm in re.finditer(r"""(['"])((?:\\.|(?!\1).)*)\1""", line):
+                val = qm.group(2)
+                if any(x in val for x in ("px ", "sans-serif", "monospace", "serif", "http", "data-", "aria-", "viewBox", "SELECT", "localStorage")):
+                    continue
+                if re.match(r"^[.#]?[a-z0-9_-]+(?:\s+[.#]?[a-z0-9_-]+)*$", val):
+                    continue
+                for chunk in _strip_html_for_prose(val):
+                    if _is_prose_chunk(chunk):
+                        hits.append(f"{rel_path}:{base_line + off}: {chunk[:80]!r}")
+    return hits
+
+
+def _scan_python_builder(path: Path) -> list[str]:
+    src = path.read_text(encoding="utf-8")
+    tree = ast.parse(src, filename=str(path))
+    rel_path = path.relative_to(ROOT)
+    ignored_ids: set[int] = set()
+    hits_extra_js: list[str] = []
+
+    def _mark_tree(node: ast.AST) -> None:
+        for sub in ast.walk(node):
+            ignored_ids.add(id(sub))
+
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
+            if node.body and isinstance(node.body[0], ast.Expr) and isinstance(node.body[0].value, ast.Constant):
+                ignored_ids.add(id(node.body[0].value))
+        elif isinstance(node, (ast.Raise, ast.Assert)):
+            _mark_tree(node)
+        elif isinstance(node, ast.Assign):
+            for t in node.targets:
+                if isinstance(t, ast.Name) and t.id in _IGNORED_ASSIGN_NAMES:
+                    _mark_tree(node.value)
+                elif isinstance(t, ast.Name) and t.id in _JS_ASSIGN_NAMES:
+                    _mark_tree(node.value)
+                    if isinstance(node.value, ast.Constant) and isinstance(node.value.value, str):
+                        hits_extra_js.extend(_scan_inline_scripts(f"<script>{node.value.value}</script>", rel_path, node.value.lineno))
+        elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name) and node.target.id in _IGNORED_ASSIGN_NAMES:
+            if node.value is not None:
+                _mark_tree(node.value)
+        elif isinstance(node, ast.Dict):
+            for k_node, v_node in zip(node.keys, node.values):
+                if isinstance(k_node, ast.Constant) and k_node.value == "formula_tex":
+                    _mark_tree(v_node)
+        elif isinstance(node, ast.Call):
+            fn = node.func
+            name = fn.id if isinstance(fn, ast.Name) else (fn.attr if isinstance(fn, ast.Attribute) else "")
+            if name in ("print", "compile", "add_argument", "ArgumentParser", "sub", "search", "match", "findall", "fullmatch", "finditer", "error", "warning", "write", "exit", "sw", "sw_html"):
+                _mark_tree(node)
+            elif name == "value" and isinstance(fn, ast.Attribute) and isinstance(fn.value, ast.Name) and fn.value.id == "codata":
+                _mark_tree(node)
+            elif name == "append" and isinstance(fn, ast.Attribute) and isinstance(fn.value, ast.Name) and fn.value.id == "errs":
+                _mark_tree(node)
+
+    hits: list[str] = list(hits_extra_js)
+
+    def _check_text(txt: str, lineno: int) -> None:
+        if "<script" in txt:
+            hits.extend(_scan_inline_scripts(txt, rel_path, lineno))
+        for chunk in _strip_html_for_prose(txt):
+            if _is_prose_chunk(chunk):
+                hits.append(f"{rel_path}:{lineno}: {chunk[:80]!r}")
+
+    for node in ast.walk(tree):
+        if id(node) in ignored_ids:
+            continue
+        if isinstance(node, ast.JoinedStr):
+            _mark_tree(node)
+            joined = "".join(
+                v.value if isinstance(v, ast.Constant) and isinstance(v.value, str) else "{X}"
+                for v in node.values
+            )
+            _check_text(joined, node.lineno)
+        elif isinstance(node, ast.Constant) and isinstance(node.value, str):
+            s = node.value
+            if any(tok in s for tok in ("margin:", "padding:", "font:", "display:", "border:", "@media", ":root", "rgba(", "cubic-bezier", "box-sizing")):
+                continue
+            _check_text(s, node.lineno)
+    return hits
+
+
+def _scan_js_strings(path: Path) -> list[str]:
+    src = path.read_text(encoding="utf-8")
+    hits: list[str] = []
+    # Scan quoted string literals assigned or passed into DOM/canvas rendering calls
+    for lineno, line in enumerate(src.splitlines(), 1):
+        stripped = line.strip()
+        if stripped.startswith("//") or stripped.startswith("/*") or stripped.startswith("*"):
+            continue
+        for m in re.finditer(r"""(['"])((?:\\.|(?!\1).)*)\1""", line):
+            val = m.group(2)
+            # Skip CSS selectors, font specs, URLs, event names, attribute names
+            if any(x in val for x in ("px ", "sans-serif", "monospace", "serif", "http", "data-", "aria-", "viewBox")) or val.lstrip().startswith("<input "):
+                continue
+            if re.match(r"^[.#]?[a-z0-9_-]+(?:\s+[.#]?[a-z0-9_-]+)*$", val):
+                continue
+            for chunk in _strip_html_for_prose(val):
+                if _is_prose_chunk(chunk):
+                    hits.append(f"{path.relative_to(ROOT)}:{lineno}: {chunk[:80]!r}")
+    return hits
+
+
+class _HtmlTextCollector(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.skip = False
+        self.texts: list[tuple[int, str]] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag.lower() in ("script", "style"):
+            self.skip = True
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag.lower() in ("script", "style"):
+            self.skip = False
+
+    def handle_data(self, data: str) -> None:
+        if not self.skip and data.strip():
+            self.texts.append((self.getpos()[0], data))
+
+
+def _scan_html_template(path: Path) -> list[str]:
+    p = _HtmlTextCollector()
+    p.feed(path.read_text(encoding="utf-8"))
+    hits: list[str] = []
+    for lineno, txt in p.texts:
+        if _is_prose_chunk(txt):
+            hits.append(f"{path.relative_to(ROOT)}:{lineno}: {' '.join(txt.split())[:80]!r}")
+    return hits
+
+
+def test_no_free_prose_in_site_templates_and_builders() -> None:
+    targets = [
+        ROOT / "tools" / "site_common.py",
+        ROOT / "tools" / "build_site_pages.py",
+        ROOT / "tools" / "build_scoreboard.py",
+        ROOT / "tools" / "build_status.py",
+        ROOT / "tools" / "build_sheets.py",
+        ROOT / "tools" / "build_feynman_page.py",
+        ROOT / "scripts" / "webbook.py",
+        ROOT / "holodeck" / "build.py",
+    ]
+    hits: list[str] = []
+    for p in targets:
+        if p.is_file():
+            hits.extend(_scan_python_builder(p))
+    js_p = ROOT / "holodeck" / "holodeck.js"
+    if js_p.is_file():
+        hits.extend(_scan_js_strings(js_p))
+    # Retired legacy map/crystal HTML templates (outside site-words refactor scope)
+    _retired = {"crystal_template.html", "map_history_template.html", "map_template.html"}
+    for tpl in sorted((ROOT / "scripts").glob("*_template.html")):
+        if tpl.name in _retired:
+            continue
+        hits.extend(_scan_html_template(tpl))
+    assert not hits, f"free prose ({len(hits)} hits) outside paper/site-words.tex; sample: " + "; ".join(hits[:12])
 
 
 def main() -> int:

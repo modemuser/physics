@@ -44,6 +44,7 @@ from site_common import (  # noqa: E402
     site_version,
     theme_toggle_script,
 )
+from site_words import sw, sw_html  # noqa: E402
 
 UNREACHED_STATES = ("hollow", "undecided", "not_evaded", "broken")
 _BANNED_TEXT_CI_RE = re.compile(
@@ -119,8 +120,8 @@ def render_page(title: str, body: str, mathjax: bool = False) -> str:
         f"{site_nav(active='status', prefix='../')}\n"
         "<div class='site-wrap'>\n"
         f"{body}\n"
-        f"<footer class='site-foot'>Generated from <code>physics</code> and <code>registry/</code> by <code>tools/build_status.py</code>. "
-        f"· <a href='{REPO_URL}'>Source repository</a></footer>\n"
+        f"<footer class='site-foot'>{sw_html('st.footer_gen')} "
+        f"· <a href='{REPO_URL}'>{sw_html('nav.footer_repo')}</a></footer>\n"
         "</div>\n"
         f"{theme_toggle_script()}\n"
         "</body>\n"
@@ -211,7 +212,7 @@ def build_iaea_data() -> dict:
 
     return {
         "chart": "iaea",
-        "title": "IAEA nuclear ground-state bindings",
+        "title": sw("st.iaea_title"),
         "measured_count": len(gs),
         "covered_count": len(points),
         "coverage": len(points) / len(gs) if gs else 0.0,
@@ -331,7 +332,7 @@ def build_nist_data(root: str, include_hf: bool = True) -> dict:
     hf_covered = len(hf_rels)
     return {
         "chart": "nist",
-        "title": "NIST atomic shells and ionization energies",
+        "title": sw("st.nist_title"),
         "measured_count": measured_count,
         "covered_count": hf_covered,
         "coverage": hf_covered / measured_count if measured_count else 0.0,
@@ -451,7 +452,7 @@ def build_open_problems_data(root: str) -> dict:
         h = hl_by_key.get(key) or {}
         sections.append({
             "key": key,
-            "short": h.get("short") or ("No section yet" if key == "no-section" else key),
+            "short": h.get("short") or (sw("st.no_section") if key == "no-section" else key),
             "part": h.get("part") or "",
             "open_debts": debts,
             "established_unreached": ests,
@@ -716,7 +717,7 @@ def render_trend_svg(history: list[dict]) -> str:
         return pad_t + ph * (1.0 - max(0.0, min(1.0, cov)))
 
     lines = [
-        f"<svg viewBox='0 0 {w} {h}' width='{w}' height='{h}' role='img' aria-label='Coverage trend by release'>",
+        f"<svg viewBox='0 0 {w} {h}' width='{w}' height='{h}' role='img' aria-label='{sw_html('st.trend_aria')}'>",
         f"<rect x='{pad_l}' y='{pad_t}' width='{pw}' height='{ph}' fill='none' stroke='var(--line)'/>",
     ]
     for frac in (0.0, 0.25, 0.5, 0.75, 1.0):
@@ -730,10 +731,10 @@ def render_trend_svg(history: list[dict]) -> str:
         lines.append(f"<text x='{x:.1f}' y='{h - 12}' text-anchor='middle' font-size='11' fill='var(--muted)'>{lbl}</text>")
 
     series = (
-        ("iaea", "IAEA bindings", "#1f7a4d"),
-        ("nist", "NIST ionization (HF)", "#2a6fdb"),
-        ("established", "Established reached", "#7a4b1f"),
-        ("pdg", "PDG particles", "#9a3412"),
+        ("iaea", sw("st.trend_iaea"), "#1f7a4d"),
+        ("nist", sw("st.trend_nist"), "#2a6fdb"),
+        ("established", sw("st.trend_est"), "#7a4b1f"),
+        ("pdg", sw("st.trend_pdg"), "#9a3412"),
     )
     for idx, (key, label, color) in enumerate(series):
         pts = []
@@ -780,12 +781,9 @@ def _iaea_prices_note(iaea: dict) -> tuple[str, str]:
     n_shown = int(iaea.get("measured_count") or 0)
     full_note = (
         f"{fitted_names}: {fitted_recs}; {meas_parts}. "
-        f"This page compares against all {n_shown} IAEA measured ground states."
+        f"{sw_html('st.iaea_all_comp', count=n_shown)}"
     )
-    short_note = (
-        f"({len(meas)} IAEA measured bindings, {len(fitted)} fitted terms in <code>physics.config</code>: "
-        f"{fitted_recs}; {n_shown} nuclides compared here)"
-    )
+    short_note = sw("st.iaea_short_note", n_meas=len(meas), n_fit=len(fitted), recs=fitted_recs, count=n_shown)
     return full_note, short_note
 
 
@@ -816,11 +814,12 @@ def render_iaea_html(iaea: dict, sb_data: dict | None = None) -> str:
         )
     iaea_note, _ = _iaea_prices_note(iaea)
     pts_json = json.dumps(iaea["points"], separators=(",", ":"))
+    iaea_tip = sw("st.iaea_tip")
     body = f"""
 <header class="hero">
-  <h1>IAEA nuclear ground-state bindings</h1>
+  <h1>{sw_html('st.iaea_title')}</h1>
   {status_subnav("iaea")}
-  <p class="lead">Computed binding energy from <code>physics.nuclei.chart</code> against IAEA measured ground states (<code>physics.nuclei.measured</code>).</p>
+  <p class="lead">{sw_html('st.iaea_lead')} (<code>physics.nuclei.chart</code>, <code>physics.nuclei.measured</code>)</p>
   <p class="meta-line">Data: <a href="iaea.json">iaea.json</a></p>
 </header>
 {build_scoreboard.render_dataset_scoreboard_panel(sb_data, "iaea") if sb_data else ""}
@@ -828,14 +827,14 @@ def render_iaea_html(iaea: dict, sb_data: dict | None = None) -> str:
 <div class="table-scroll"><table class="data summary-table">
   <thead><tr><th>Summary</th><th class="num">Value</th><th>Detail</th></tr></thead>
   <tbody>
-    <tr><td>Coverage</td><td class="num">{iaea['coverage'] * 100:.1f}%</td><td>{iaea['covered_count']} of {iaea['measured_count']} nuclides</td></tr>
-    <tr><td>Median relative error</td><td class="num">{iaea['median_rel_err'] * 100:.3f}%</td><td>across all measured nuclides</td></tr>
-    <tr><td>Mean |error|</td><td class="num">{iaea['mean_abs_err_MeV']:.3f} MeV</td><td>median |error|: {iaea['median_abs_err_MeV']:.3f} MeV</td></tr>
+    <tr><td>Coverage</td><td class="num">{iaea['coverage'] * 100:.1f}%</td><td>{sw_html('st.iaea_cov_detail', cov=iaea['covered_count'], meas=iaea['measured_count'])}</td></tr>
+    <tr><td>{sw_html('st.med_rel_err')}</td><td class="num">{iaea['median_rel_err'] * 100:.3f}%</td><td>{sw_html('st.iaea_across')}</td></tr>
+    <tr><td>Mean |error|</td><td class="num">{iaea['mean_abs_err_MeV']:.3f} MeV</td><td>{sw_html('st.iaea_med_abs', val=f"{iaea['median_abs_err_MeV']:.3f}")}</td></tr>
   </tbody>
 </table></div>
 
 <section class="panel">
-  <h2><span class="num">2</span> Settings from <code>physics.config</code></h2>
+  <h2><span class="num">2</span> {sw_html('st.iaea_settings')} <code>physics.config</code></h2>
   <p>{iaea_note}</p>
   <div class="table-scroll"><table class="data">
     <thead><tr><th>Name</th><th>Kind</th><th class="num">Value</th><th>Source</th><th>Record</th></tr></thead>
@@ -844,18 +843,18 @@ def render_iaea_html(iaea: dict, sb_data: dict | None = None) -> str:
 </section>
 
 <section class="chart-box">
-  <h2><span class="num">3</span> Nuclear chart (computed − measured, MeV)</h2>
-  <canvas id="iaeaCanvas" width="900" height="470" aria-label="Nuclear chart of binding residuals"></canvas>
-  <div class="tooltip" id="iaeaTip">Hover over a nuclide to inspect Z, N, measured binding, computed binding, and residual.</div>
+  <h2><span class="num">3</span> {sw_html('st.iaea_chart')}</h2>
+  <canvas id="iaeaCanvas" width="900" height="470" aria-label="{sw_html('st.iaea_chart_aria')}"></canvas>
+  <div class="tooltip" id="iaeaTip">{html.escape(iaea_tip)}</div>
 </section>
 
-<h2><span class="num">4</span> Residuals by nuclear mass number A</h2>
+<h2><span class="num">4</span> {sw_html('st.iaea_bins')}</h2>
 <div class="table-scroll"><table class="data">
-  <thead><tr><th>Size bin</th><th class="num">Nuclides</th><th class="num">Mean |error|</th><th class="num">Median rel. error</th></tr></thead>
+  <thead><tr><th>Size bin</th><th class="num">Nuclides</th><th class="num">Mean |error|</th><th class="num">{sw_html('st.iaea_med_rel_col')}</th></tr></thead>
   <tbody>{bins_rows}</tbody>
 </table></div>
 
-<h2><span class="num">5</span> Notable nuclides</h2>
+<h2><span class="num">5</span> {sw_html('st.iaea_notable')}</h2>
 <div class="table-scroll"><table class="data">
   <thead><tr><th>Nuclide</th><th class="num">Z</th><th class="num">N</th><th class="num">IAEA (MeV)</th><th class="num">Package (MeV)</th><th class="num">Diff (MeV)</th><th class="num">Rel. error</th></tr></thead>
   <tbody>{notable_rows}</tbody>
@@ -864,6 +863,7 @@ def render_iaea_html(iaea: dict, sb_data: dict | None = None) -> str:
 <script>
 (function () {{
   var pts = {pts_json};
+  var TIP_DEF = {json.dumps(iaea_tip)};
   var cv = document.getElementById('iaeaCanvas'), tip = document.getElementById('iaeaTip');
   var ctx = cv.getContext('2d');
   var padL = 42, padB = 30, padT = 12, padR = 16;
@@ -902,7 +902,7 @@ def render_iaea_html(iaea: dict, sb_data: dict | None = None) -> str:
     var n = Math.floor((sx - padL) / cellW);
     var z = Math.floor((cv.height - padB - sy) / cellH);
     var p = lookup[z + ':' + n];
-    if (!p) {{ tip.textContent = 'Hover over a nuclide to inspect Z, N, measured binding, computed binding, and residual.'; return; }}
+    if (!p) {{ tip.textContent = TIP_DEF; return; }}
     tip.textContent = 'Z=' + p[0] + ', N=' + p[1] + ' (A=' + (p[0] + p[1]) + '): IAEA ' + p[2].toFixed(3) +
       ' MeV, package ' + p[3].toFixed(3) + ' MeV, diff ' + (p[4] >= 0 ? '+' : '') + p[4].toFixed(3) +
       ' MeV (' + (p[5] * 100).toFixed(3) + '%)';
@@ -936,11 +936,15 @@ def render_nist_html(nist: dict, sb_data: dict | None = None) -> str:
           e["conf_built"], e["conf_nist"]] for e in nist["elements"]],
         separators=(",", ":"),
     )
+    nist_words = json.dumps({
+        "match": sw("st.nist_cfg_match"),
+        "diff": sw("st.nist_cfg_diff"),
+    }, separators=(",", ":"))
     body = f"""
 <header class="hero">
-  <h1>NIST atomic shells and ionization energies</h1>
+  <h1>{sw_html('st.nist_title')}</h1>
   {status_subnav("nist")}
-  <p class="lead">Ground configurations (<code>physics.atoms.valence</code>), shell closures, and Hartree–Fock first ionization energies (<code>Z ≤ 18</code>, Coulomb and α put in) against NIST data.</p>
+  <p class="lead">{sw_html('st.nist_lead')} (<code>physics.atoms.valence</code>)</p>
   <p class="meta-line">Data: <a href="nist.json">nist.json</a></p>
 </header>
 {build_scoreboard.render_dataset_scoreboard_panel(sb_data, "nist") if sb_data else ""}
@@ -948,33 +952,34 @@ def render_nist_html(nist: dict, sb_data: dict | None = None) -> str:
 <div class="table-scroll"><table class="data summary-table">
   <thead><tr><th>Summary</th><th class="num">Value</th><th>Detail</th></tr></thead>
   <tbody>
-    <tr><td>Ionization coverage (HF)</td><td class="num">{nist['coverage'] * 100:.1f}%</td><td>{nist['hf_covered_count']} of {nist['measured_count']} elements (within 5%: {nist['hf_within_5pct']})</td></tr>
-    <tr><td>Median relative error (HF)</td><td class="num">{med_str}</td><td>Hartree–Fock Z = 1..18</td></tr>
-    <tr><td>Ground configurations</td><td class="num">{nist['config_match_rate'] * 100:.1f}%</td><td>{nist['config_exact_count']} of {nist['config_covered_count']} match NIST</td></tr>
+    <tr><td>Coverage (HF)</td><td class="num">{nist['coverage'] * 100:.1f}%</td><td>{sw_html('st.nist_cov_detail', hf=nist['hf_covered_count'], meas=nist['measured_count'], pct='5%', w5=nist['hf_within_5pct'])}</td></tr>
+    <tr><td>{sw_html('st.med_rel_err')}</td><td class="num">{med_str}</td><td>{sw_html('st.nist_hf_range', zmax=18)}</td></tr>
+    <tr><td>Ground configurations</td><td class="num">{nist['config_match_rate'] * 100:.1f}%</td><td>{sw_html('st.nist_cfg_detail', exact=nist['config_exact_count'], tot=nist['config_covered_count'])}</td></tr>
     <tr><td>Shell closures</td><td class="num">{len(nist['closures_measured'])}</td><td>{', '.join(str(x) for x in nist['closures_measured'])}</td></tr>
   </tbody>
 </table></div>
 
 <section class="chart-box">
-  <h2><span class="num">2</span> First ionization energy across Z = 1..{nist['measured_count']} (eV)</h2>
-  <canvas id="nistCanvas" width="900" height="320" aria-label="NIST first ionization energies by Z"></canvas>
-  <div class="tooltip" id="nistTip">Hover over an element bar to inspect Z, NIST ionization energy, Hartree–Fock value, and configuration match.</div>
+  <h2><span class="num">2</span> {sw_html('st.nist_chart', count=nist['measured_count'])}</h2>
+  <canvas id="nistCanvas" width="900" height="320" aria-label="{sw_html('st.nist_chart_aria')}"></canvas>
+  <div class="tooltip" id="nistTip">{sw_html('st.nist_tip')}</div>
 </section>
 
-<h2><span class="num">3</span> Hydrogen Dirac levels (NIST H I, j = 1/2 vs lens)</h2>
+<h2><span class="num">3</span> {sw_html('st.nist_h_table', j_half='1/2')}</h2>
 <div class="table-scroll"><table class="data">
-  <thead><tr><th class="num">n</th><th>Level (NIST)</th><th class="num">B<sub>n</sub> (cm<sup>−1</sup>)</th><th class="num">B<sub>n</sub>/B<sub>1</sub> (NIST, j = 1/2)</th><th class="num">Package (Dirac lens, j = 1/2)</th><th class="num">Rel. error</th></tr></thead>
+  <thead><tr><th class="num">n</th><th>Level (NIST)</th><th class="num">B<sub>n</sub> (cm<sup>−1</sup>)</th><th class="num">B<sub>n</sub>/B<sub>1</sub> (NIST, j = 1/2)</th><th class="num">{sw_html('st.nist_h_pkg', j_half='1/2')}</th><th class="num">Rel. error</th></tr></thead>
   <tbody>{h_rows}</tbody>
 </table></div>
 
-<h2><span class="num">4</span> Configuration outliers ({len(nist['outliers'])} of {nist['config_covered_count']})</h2>
+<h2><span class="num">4</span> {sw_html('st.nist_outliers', out=len(nist['outliers']), tot=nist['config_covered_count'])}</h2>
 <div class="table-scroll"><table class="data">
-  <thead><tr><th class="num">Z</th><th>Symbol</th><th>Built (<code>atoms.valence</code>)</th><th>NIST ground configuration</th></tr></thead>
+  <thead><tr><th class="num">Z</th><th>Symbol</th><th>Built (<code>atoms.valence</code>)</th><th>{sw_html('st.nist_cfg_col')}</th></tr></thead>
   <tbody>{out_rows}</tbody>
 </table></div>
 
 <script>
 (function () {{
+  var NW = {nist_words};
   var els = {el_json};
   var cv = document.getElementById('nistCanvas'), tip = document.getElementById('nistTip');
   var ctx = cv.getContext('2d');
@@ -1011,7 +1016,7 @@ def render_nist_html(nist: dict, sb_data: dict | None = None) -> str:
     if (idx < 0 || idx >= els.length) {{ return; }}
     var e = els[idx];
     var hf = e[4] !== null ? (' · HF ' + e[4].toFixed(2) + ' eV (' + (e[5] >= 0 ? '+' : '') + e[5].toFixed(1) + '%)') : '';
-    var cfg = e[3] ? ('config match: ' + e[6]) : ('config differs: ours ' + e[6] + ' vs NIST ' + e[7]);
+    var cfg = e[3] ? (NW.match + ' ' + e[6]) : (NW.diff + ' ' + e[6] + ' vs NIST ' + e[7]);
     tip.textContent = e[1] + ' (Z=' + e[0] + '): NIST ' + e[2].toFixed(3) + ' eV' + hf + ' · ' + cfg;
   }});
 }})();
@@ -1235,7 +1240,7 @@ def render_pdg_html(pdg: dict, root: str = ROOT, sb_data: dict | None = None) ->
     def _dev_text(r) -> str:
         if r.get("is_limit"):
             miss = float(r.get("miss") or 0.0)
-            return f"{miss:.2f} dex below the limit" if miss > 0 else f"{-miss:.2f} dex past the limit"
+            return sw("st.pdg_dex_below", dex=f"{miss:.2f}") if miss > 0 else sw("st.pdg_dex_past", dex=f"{-miss:.2f}")
         parts = []
         if r.get("rel_err") is not None:
             pct = float(r["rel_err"]) * 100.0
@@ -1245,8 +1250,8 @@ def render_pdg_html(pdg: dict, root: str = ROOT, sb_data: dict | None = None) ->
             parts.append(f"{pv:+.2f} σ" if abs(pv) < 1000 else f"{pv:+.1e} σ")
         return " · ".join(parts) or "—"
 
-    groups = (("within error", "Within the measurement's error"), ("within 1%", "Within one per cent"),
-              ("within limit", "Within a measured limit"), ("off", "Off, kept on purpose"))
+    groups = (("within error", sw("st.pdg_grp_within")), ("within 1%", sw("st.pdg_within_pct", pct="one per cent")),
+              ("within limit", sw("st.pdg_grp_limit")), ("off", sw("st.pdg_grp_off")))
     row_blocks = []
     for status, heading in groups:
         members = [r for r in rows if r.get("status") == status]
@@ -1269,7 +1274,7 @@ def render_pdg_html(pdg: dict, root: str = ROOT, sb_data: dict | None = None) ->
                 proof_html = f"{law_link}{doc_note}"
             off = ""
             if r.get("off"):
-                off = f"<div class='pdg-off'><strong>Why off:</strong> {html.escape(r.get('off_reason') or 'off')}</div>"
+                off = f"<div class='pdg-off'><strong>{sw_html('st.pdg_why_off')}</strong> {html.escape(r.get('off_reason') or 'off')}</div>"
             items.append(
                 f"<article class='pdg-row{' pdg-row-off' if r.get('off') else ''}' id='pdg-{html.escape(r['key'])}'>"
                 f"<div class='pdg-head'><span class='pdg-name'>{html.escape(r['name'])}</span>"
@@ -1316,9 +1321,9 @@ def render_pdg_html(pdg: dict, root: str = ROOT, sb_data: dict | None = None) ->
 
     body = f"""
 <header class="hero">
-  <h1>{html.escape(pdg.get('title') or 'PDG particles, couplings, and masses')}</h1>
+  <h1>{html.escape(pdg.get('title') or sw('st.pdg_title'))}</h1>
   {status_subnav("pdg")}
-  <p class="lead">Comparisons evaluated by <code>physics.particles.pdg_views</code> against PDG 2026 summary tables (<code>physics.particles.measured</code>). Off rows stay on purpose.</p>
+  <p class="lead">{sw_html('st.pdg_lead')} (<code>physics.particles.pdg_views</code>, <code>physics.particles.measured</code>)</p>
   <p class="meta-line">Data: <a href="pdg.json">pdg.json</a> · <a href="../sheets/pdg.json">sheets/pdg.json</a></p>
 </header>
 {build_scoreboard.render_dataset_scoreboard_panel(sb_data, "pdg") if sb_data else ""}
@@ -1326,17 +1331,17 @@ def render_pdg_html(pdg: dict, root: str = ROOT, sb_data: dict | None = None) ->
 <div class="table-scroll"><table class="data summary-table">
   <thead><tr><th>Summary</th><th class="num">Value</th><th>Detail</th></tr></thead>
   <tbody>
-    <tr><td>Rows</td><td class="num">{pdg['row_count']}</td><td>comparisons against PDG</td></tr>
+    <tr><td>Rows</td><td class="num">{pdg['row_count']}</td><td>{sw_html('st.pdg_comp_detail')}</td></tr>
     <tr><td>Within error</td><td class="num">{pdg['within_error_count']}</td><td>|pull| ≤ 1</td></tr>
-    <tr><td>Within 1%</td><td class="num">{pdg['within_1pct_count']}</td><td>|rel. error| ≤ 1%</td></tr>
-    <tr><td>Within limit</td><td class="num">{pdg['within_limit_count']}</td><td>above lower limit</td></tr>
-    <tr><td>Off</td><td class="num">{pdg['off_count']}</td><td>kept and marked</td></tr>
-    <tr><td>Headline coverage</td><td class="num">{pdg['covered_count']} / {pdg['measured_count']}</td><td>{pdg['coverage'] * 100:.1f}% covered · {pdg['covered_not_off_count']} / {pdg['measured_count']} not off</td></tr>
-    <tr><td>Median relative error</td><td class="num">{med_str}</td><td>over rows not off</td></tr>
+    <tr><td>{sw_html('st.pdg_within_pct', pct='1%')}</td><td class="num">{pdg['within_1pct_count']}</td><td>|rel. error| ≤ 1%</td></tr>
+    <tr><td>Within limit</td><td class="num">{pdg['within_limit_count']}</td><td>{sw_html('st.pdg_above_lim')}</td></tr>
+    <tr><td>Off</td><td class="num">{pdg['off_count']}</td><td>{sw_html('st.pdg_kept_marked')}</td></tr>
+    <tr><td>Headline coverage</td><td class="num">{pdg['covered_count']} / {pdg['measured_count']}</td><td>{sw_html('st.pdg_cov_detail', pct=f"{pdg['coverage'] * 100:.1f}%", not_off=pdg['covered_not_off_count'], meas=pdg['measured_count'])}</td></tr>
+    <tr><td>{sw_html('st.med_rel_err')}</td><td class="num">{med_str}</td><td>{sw_html('st.pdg_not_off_detail')}</td></tr>
   </tbody>
 </table></div>
 
-<h2><span class="num">2</span> At a glance</h2>
+<h2><span class="num">2</span> {sw_html('st.pdg_glance')}</h2>
 <figure class="pdg-figure" id="pdg-glance">
   <div class="ov-axis-head">
     <span>Comparison</span>
@@ -1344,19 +1349,19 @@ def render_pdg_html(pdg: dict, root: str = ROOT, sb_data: dict | None = None) ->
     <span class="ov-val">Deviation</span>
   </div>
   <div class="ov">{''.join(overview)}</div>
-  <figcaption><strong>Figure 1.</strong> Every comparison with a relative deviation, smallest first, plotted on a logarithmic axis from one part in a million to 100 per cent. Click a row for its law, values, and proof.</figcaption>
+  <figcaption>{sw_html('st.pdg_figcap', fig_n=1)}</figcaption>
 </figure>
 
-<h2><span class="num">3</span> Comparisons</h2>
+<h2><span class="num">3</span> {sw_html('st.pdg_comparisons')}</h2>
 <div id="pdg-rows">{''.join(row_blocks)}</div>
 
-<h2><span class="num">4</span> Not yet predicted ({len(missing)})</h2>
+<h2><span class="num">4</span> {sw_html('st.pdg_missing', count=len(missing))}</h2>
 <div class="table-scroll"><table class="data" id="pdg-missing">
   <thead><tr><th>PDG id</th><th>Quantity</th><th>Reason</th></tr></thead>
   <tbody>{missing_trs}</tbody>
 </table></div>
 
-<h2><span class="num">5</span> Predicted, no PDG value ({len(no_val)})</h2>
+<h2><span class="num">5</span> {sw_html('st.pdg_no_val', count=len(no_val))}</h2>
 <div class="table-scroll"><table class="data" id="pdg-no-value">
   <thead><tr><th>Quantity</th><th>Law</th><th class="num">Predicted</th><th>Note</th></tr></thead>
   <tbody>{''.join(no_val_trs)}</tbody>
@@ -1370,9 +1375,9 @@ def render_codata_html(sb_data: dict) -> str:
     s = ds["summary"]
     body = f"""
 <header class="hero">
-  <h1>CODATA fundamental constants</h1>
+  <h1>{sw_html('st.codata_title')}</h1>
   {status_subnav("codata")}
-  <p class="lead">Fundamental physical constants from <code>physics.codata</code> ({html.escape(ds['edition'])}), grouped by kind against <code>physics.scoreboard</code>.</p>
+  <p class="lead">{sw_html('st.codata_lead', edition=ds['edition'])} (<code>physics.codata</code>)</p>
   <p class="meta-line">Data: <a href="scoreboard.json">scoreboard.json</a> · Entries: {s['total']}</p>
 </header>
 {build_scoreboard.render_dataset_scoreboard_panel(sb_data, "codata")}
@@ -1385,9 +1390,9 @@ def render_planck_html(sb_data: dict) -> str:
     s = ds["summary"]
     body = f"""
 <header class="hero">
-  <h1>Planck cosmological parameters</h1>
+  <h1>{sw_html('st.planck_title')}</h1>
   {status_subnav("planck")}
-  <p class="lead">Cosmological parameters from <code>physics.spacetime.measured</code> ({html.escape(ds['edition'])}) against <code>physics.scoreboard</code>.</p>
+  <p class="lead">{sw_html('st.planck_lead', edition=ds['edition'])} (<code>physics.spacetime.measured</code>)</p>
   <p class="meta-line">Data: <a href="scoreboard.json">scoreboard.json</a> · Entries: {s['total']}</p>
 </header>
 {build_scoreboard.render_dataset_scoreboard_panel(sb_data, "planck")}
@@ -1434,64 +1439,57 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
 
     body = f"""
 <header class="hero">
-  <h1>Status</h1>
+  <h1>{sw_html('st.index_title')}</h1>
   {status_subnav("status-index")}
-  <p class="lead">Quantitative comparisons against measured tables (IAEA, NIST, PDG), per-release trends, and open problems by book section.</p>
+  <p class="lead">{sw_html('st.index_lead')}</p>
   <p class="meta-line">Version <code>{html.escape(ver)}</code> · <a href="{SITE_BASE_URL}/status/"><code>{SITE_BASE_URL}/status/</code></a></p>
 </header>
 
 <section class="doors">
   <article class="door">
-    <h2>IAEA nuclei</h2>
-    <p>Ground-state binding energies across all <strong>{iaea['measured_count']}</strong> measured nuclides: coverage
-      <strong>{iaea['coverage'] * 100:.1f}%</strong>, median relative error <strong>{iaea['median_rel_err'] * 100:.3f}%</strong>,
-      mean |error| <strong>{iaea['mean_abs_err_MeV']:.3f} MeV</strong> {iaea_short_note}.</p>
-    <div class="links"><a href="iaea.html">Open IAEA chart</a> · <a href="iaea.json">iaea.json</a></div>
+    <h2>{sw_html('sb.ds_pdg_title')}</h2>
+    <p>{sw_html('st.pdg_card', cov_n=pdg['covered_count'], meas_n=pdg['measured_count'], cov_pct=f"{pdg['coverage'] * 100:.1f}%", not_off=pdg['covered_not_off_count'], within=pdg['within_error_count'], w1=pdg['within_1pct_count'], wlim=pdg['within_limit_count'], off=pdg['off_count'])} · {sw_html('st.med_rel_err')}: {pdg_med}.</p>
+    <div class="links"><a href="pdg.html">{sw_html('st.pdg_open')}</a> · <a href="pdg.json">pdg.json</a></div>
   </article>
 
   <article class="door">
-    <h2>NIST atoms</h2>
-    <p>Ground configurations: <strong>{nist['config_exact_count']} / {nist['config_covered_count']}</strong> ({nist['config_match_rate'] * 100:.1f}%).
-      Hartree–Fock first ionization (Z ≤ 18): coverage <strong>{nist['coverage'] * 100:.1f}%</strong>, median relative error <strong>{nist_med}</strong>.</p>
-    <div class="links"><a href="nist.html">Open NIST chart</a> · <a href="nist.json">nist.json</a></div>
+    <h2>{sw_html('sb.ds_iaea_title')}</h2>
+    <p>{sw_html('st.iaea_card', count=iaea['measured_count'], cov=f"{iaea['coverage'] * 100:.1f}%", med=f"{iaea['median_rel_err'] * 100:.3f}%", mae=f"{iaea['mean_abs_err_MeV']:.3f}", note=iaea_short_note)}</p>
+    <div class="links"><a href="iaea.html">{sw_html('st.iaea_open')}</a> · <a href="iaea.json">iaea.json</a></div>
   </article>
 
   <article class="door">
-    <h2>PDG particles</h2>
-    <p>Headline coverage: <strong>{pdg['covered_count']} / {pdg['measured_count']}</strong> ({pdg['coverage'] * 100:.1f}%;
-      <strong>{pdg['covered_not_off_count']}</strong> not off). Across <strong>{pdg['row_count']}</strong> rows:
-      <strong>{pdg['within_error_count']}</strong> within error, <strong>{pdg['within_1pct_count']}</strong> within 1%,
-      <strong>{pdg['within_limit_count']}</strong> within limit, <strong>{pdg['off_count']}</strong> off;
-      median relative error (not off) <strong>{pdg_med}</strong>.</p>
-    <div class="links"><a href="pdg.html">Open PDG page</a> · <a href="pdg.json">pdg.json</a></div>
+    <h2>{sw_html('sb.ds_nist_title')}</h2>
+    <p>{sw_html('st.nist_card', exact=nist['config_exact_count'], total=nist['config_covered_count'], rate=f"{nist['config_match_rate'] * 100:.1f}%", cov=f"{nist['coverage'] * 100:.1f}%", med=nist_med)}</p>
+    <div class="links"><a href="nist.html">{sw_html('st.nist_open')}</a> · <a href="nist.json">nist.json</a></div>
   </article>
 
   <article class="door">
-    <h2>CODATA constants</h2>
-    <p>Fundamental physical constants ({html.escape((sb_data or {}).get('editions', {}).get('codata', 'CODATA 2022'))}) grouped by kind (universal, electromagnetic, atomic, physico-chemical): <strong>{((sb_data or {}).get('datasets', {}).get('codata', {}).get('summary', {}).get('total', 0))}</strong> entries.</p>
-    <div class="links"><a href="codata.html">Open CODATA page</a> · <a href="scoreboard.json">scoreboard.json</a></div>
+    <h2>{sw_html('sb.ds_codata_title')}</h2>
+    <p>{sw_html('st.codata_card', edition=(sb_data or {}).get('editions', {}).get('codata', 'CODATA 2022'), total=((sb_data or {}).get('datasets', {}).get('codata', {}).get('summary', {}).get('total', 0)))}</p>
+    <div class="links"><a href="codata.html">{sw_html('st.codata_open')}</a> · <a href="scoreboard.json">scoreboard.json</a></div>
   </article>
 
   <article class="door">
-    <h2>Planck cosmology</h2>
-    <p>Measured cosmological parameters ({html.escape((sb_data or {}).get('editions', {}).get('planck', 'Planck 2018'))}): <strong>{((sb_data or {}).get('datasets', {}).get('planck', {}).get('summary', {}).get('total', 0))}</strong> entries.</p>
-    <div class="links"><a href="planck.html">Open Planck page</a> · <a href="scoreboard.json">scoreboard.json</a></div>
+    <h2>{sw_html('sb.ds_planck_title')}</h2>
+    <p>{sw_html('st.planck_card', edition=(sb_data or {}).get('editions', {}).get('planck', 'Planck 2018'), total=((sb_data or {}).get('datasets', {}).get('planck', {}).get('summary', {}).get('total', 0)))}</p>
+    <div class="links"><a href="planck.html">{sw_html('st.planck_open')}</a> · <a href="scoreboard.json">scoreboard.json</a></div>
   </article>
 </section>
 
 <section class="chart-box">
-  <h2><span class="num">1</span> Coverage trend across releases</h2>
+  <h2><span class="num">1</span> {sw_html('st.trend_title')}</h2>
   {trend_svg}
-  <p class="meta-line">Computed from git <code>v*</code> tags and the current tree ({len(history)} point(s)). <a href="history.json">history.json</a></p>
+  <p class="meta-line">{sw_html('st.trend_note', count=len(history))} <a href="history.json">history.json</a></p>
 </section>
 
-<h2><span class="num">2</span> Open problems by book section</h2>
+<h2><span class="num">2</span> {sw_html('st.open_title')}</h2>
 <div class="table-scroll"><table class="data summary-table">
   <thead><tr><th>Summary</th><th class="num">Value</th><th>Detail</th></tr></thead>
   <tbody>
-    <tr><td>Open debts, new map</td><td class="num">{open_data['open_debts_count']}</td><td>new map and book sections ({open_data['open_debts_all']} across all sections)</td></tr>
-    <tr><td>Established results not yet reached</td><td class="num">{open_data['established_unreached_count']}</td><td>of {open_data['established_total']} (hollow, undecided, not evaded, broken)</td></tr>
-    <tr><td>Book sections</td><td class="num">{len(open_data['sections'])}</td><td>sections with open debts or unreached targets</td></tr>
+    <tr><td>{sw_html('st.open_debts')}</td><td class="num">{open_data['open_debts_count']}</td><td>{sw_html('st.open_debts_detail', all=open_data['open_debts_all'])}</td></tr>
+    <tr><td>{sw_html('st.open_est')}</td><td class="num">{open_data['established_unreached_count']}</td><td>{sw_html('st.open_est_detail', total=open_data['established_total'])}</td></tr>
+    <tr><td>{sw_html('st.open_secs')}</td><td class="num">{len(open_data['sections'])}</td><td>{sw_html('st.open_secs_detail')}</td></tr>
   </tbody>
 </table></div>
 <p class="meta-line"><a href="open.json">open.json</a></p>

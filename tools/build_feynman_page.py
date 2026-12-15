@@ -29,6 +29,7 @@ import numpy as np  # noqa: E402
 
 from build_site_pages import render_shell  # noqa: E402
 from site_common import REPO_URL, nav_section_for, section_line  # noqa: E402
+from site_words import sw, sw_html  # noqa: E402
 
 from physics import particles as P  # noqa: E402
 from physics.e8 import INDEX, ROOTS, Root, inner  # noqa: E402
@@ -189,12 +190,11 @@ def caption(start: Root, k: int, sign: int, steps: tuple) -> str:
     end = P.particle(ROOTS[steps[-1][0]])
     ticks = sum(1 for s in steps if s[1] < 0)
     corners = sum(1 for s in steps if s[2] is not None and s[3] < 0)
-    back = " (back at the start root)" if ROOTS[steps[-1][0]] == start else ""
-    where = (f"corner{'s' if len(at) > 1 else ''} after tick{'s' if len(at) > 1 else ''} {', '.join(at)}; "
-             if at else "no corner, the free line; ")
-    return (f"{where}ends on {_plain(end.name)}{back}. "
-            f"Sign {('+1' if sign > 0 else '&minus;1')} = (&minus;1)<sup>{ticks}</sup> from the ticks "
-            f"&times; (&minus;1)<sup>{corners}</sup> from the corners.")
+    back = sw("fd.cap_back") if ROOTS[steps[-1][0]] == start else ""
+    where = (sw("fd.cap_corner", plural="s" if len(at) > 1 else "", at=", ".join(at))
+             if at else sw("fd.cap_free"))
+    sign_s = "+1" if sign > 0 else "&minus;1"
+    return where + sw("fd.cap_ends", end=_plain(end.name), back=back, sign=sign_s, ticks=ticks, corners=corners)
 
 
 def _int(v: int) -> str:
@@ -280,12 +280,11 @@ def build(site_dir: str) -> str:
             for (_k, sign, steps) in ex
         )
         total = int(C_hour[k].sum())
+        hdr = sw_html("fd.order_zero", k=k) if k == 0 else sw_html("fd.order_k", k=k, plural="s" if k > 1 else "")
         figs.append(
-            f"<h3 id='order-{k}'>Order {k}: {'no corner' if k == 0 else f'{k} corner' + ('s' if k > 1 else '')}</h3>\n"
+            f"<h3 id='order-{k}'>{hdr}</h3>\n"
             f"<div class='fd-grid'>{cells}</div>\n"
-            f"<p class='fd-key'>All histories of order {k} in an hour: <strong>{total:,}</strong> "
-            f"(walked one by one: {walked[k]:,}); their signed sum over every end root: "
-            f"<strong>{_int(A_hour[k].sum())}</strong>.</p>"
+            f"<p class='fd-key'>{sw_html('fd.order_sum', k=k, total=f'{total:,}', walked=f'{walked[k]:,}', amp=_int(A_hour[k].sum()))}</p>"
         )
 
     rows = []
@@ -303,12 +302,12 @@ def build(site_dir: str) -> str:
         )
     table = (
         "<div class='table-scroll'><table class='data fd-table'><thead><tr>"
-        "<th class='num'>order \\(k\\)</th>"
-        f"<th class='num'>histories, one hour ({HOUR} ticks)</th>"
-        f"<th class='num'>histories, one day ({DAY} ticks)</th>"
-        "<th class='num'>of those, back at the start</th>"
-        "<th class='num'>signed sum of those, \\(A_k\\)</th>"
-        f"<th class='num'>matrix power: multiply-adds for orders 0 to \\(k\\) over a day</th>"
+        f"<th class='num'>{sw_html('fd.th_order')}</th>"
+        f"<th class='num'>{sw_html('fd.th_hour', hour=HOUR)}</th>"
+        f"<th class='num'>{sw_html('fd.th_day', day=DAY)}</th>"
+        f"<th class='num'>{sw_html('fd.th_back')}</th>"
+        f"<th class='num'>{sw_html('fd.th_sum')} \\(A_k\\)</th>"
+        f"<th class='num'>{sw_html('fd.th_cost')}</th>"
         "</tr></thead><tbody>" + "".join(rows) + "</tbody></table></div>"
     )
     elapsed = time.time() - t0
@@ -316,109 +315,53 @@ def build(site_dir: str) -> str:
     tests = "".join(f"<li>{_code(rel, fn)}</li>" for rel, fn in TESTS)
     body = f"""
 <header class="hero">
-  <h1>Feynman diagrams from the code</h1>
+  <h1>{sw_html('fd.title')}</h1>
   {section_line('method', 'feynman', prefix='')}
-  <p class="lead">A line is a root of E8 that ticks. A corner is where it meets a standing root. A diagram is a path
-  through the 240 roots, and the sum over all of them is one power of a 240 &times; 240 integer matrix.</p>
-  <p class="meta-line">Every picture below is drawn from a history the generator walks through the package
-  {_code(FEYNMAN_REL)}; the walk is checked against the package's matrix power on every order and every end root
-  each time the page is built.</p>
+  <p class="lead">{sw_html('fd.lead')}</p>
+  <p class="meta-line">{sw_html('fd.meta')} ({_code(FEYNMAN_REL)})</p>
 </header>
 
 <section id="rules">
-<h2>The rules</h2>
-<p><strong>A line.</strong> A line is one of the 240 roots \\(a\\) of E8, and the tick moves it:
+<h2>{sw_html('fd.sec_rules')}</h2>
+<p>{sw_html('fd.rule_line')} {_code(FEYNMAN_REL, 'tick_signs')}</p>
 \\[ E_a \\;\\mapsto\\; \\eta(a)\\, E_{{Wa}}, \\qquad W = s_0 s_1 \\cdots s_8,\\quad W^{{{DAY}}} = 1 . \\]
-\\(W\\), one turn of the nine reflections of affine E8, is the tick; thirty ticks are a day, ten an hour.
-\\(\\eta(a) = \\pm 1\\) is the tick's lift to the signs of the algebra (it makes the tick keep every bracket; of the
-two classes of lifts, the one of order {DAY} is the one that carries amplitudes on the standing roots,
-{_code(FEYNMAN_REL, 'tick_signs')}). The tick keeps a root's name and turns the ring
-of five by one place.</p>
-
-<p><strong>A corner.</strong> After a tick the line may meet a standing root \\(h\\) with \\(\\langle a, h\\rangle = -1\\).
-Then \\(a + h\\) is a root, the line becomes it, and the corner carries the sign of E8's bracket:
-\\[ [E_a, E_h] = \\varepsilon(a, h)\\, E_{{a+h}}, \\qquad
-   \\varepsilon(a, b) = \\prod_{{i,j}} e_{{ij}}^{{\\,a_i b_j}}, \\quad
-   e_{{ii}} = -1,\\; e_{{ij}} = -1 \\text{{ for }} i \\lt j \\text{{ joined in the diagram}},\\; e_{{ij}} = +1 \\text{{ otherwise}} \\]
-(the standard sign of Frenkel and Kac, on simple-root coordinates; {_code(FEYNMAN_REL, 'eps')}). Each standing root
-carries an amplitude \\(c_h = \\pm 1\\), the one the tick carries along its orbit ({_code(FEYNMAN_REL, 'standing_amplitudes')}),
-so a corner weighs \\(g\\, c_h\\, \\varepsilon(a, h)\\). One tick allows at most one corner. Every corner keeps electric
-charge and colour; the package checks each one when it builds the corners ({_code(FEYNMAN_REL, 'corner_matrix')}).</p>
-
-<p><strong>The standing roots.</strong> The set used here is the one the package's mass tests use,
-{_code(MASSES_REL, 'standing_higgs')}: the {len(H)} roots named L and \\(\\bar{{\\mathrm L}}\\) with charge 0 (the neutral members of the
-lepton doublet and its conjugate), with amplitudes {len(H) - n_minus} times \\(+1\\) and {n_minus} times \\(-1\\). In a
-textbook diagram this is the part the Higgs field's constant value plays: a two-point insertion that turns one kind
-of line into another. Put in: which roots stand, one corner per tick at most, and the coupling \\(g\\).</p>
-
-<p><strong>A history and its sign.</strong> A history of \\(N\\) ticks is a path \\(\\gamma = (a_0, a_1, \\dots, a_N)\\)
-through the roots; it has \\(k\\) corners and weighs
-\\[ w(\\gamma) = g^k \\prod_{{n=1}}^{{N}} \\eta(a_{{n-1}}) \\prod_{{\\text{{corners}}}} c_h\\, \\varepsilon(W a_{{n-1}}, h) . \\]
-Every weight is \\(\\pm g^k\\): the amplitudes are whole numbers.</p>
-
-<p><strong>The sum over histories is one matrix power.</strong> Let \\(S\\) be the signed tick on the 240 root vectors and
-\\(C = \\sum_h c_h M_h\\) the corners, \\((M_h)_{{b a}} = \\varepsilon(a, h)\\) when \\(b = a + h\\). Then
-\\[ \\sum_{{\\gamma:\\, a \\to b}} w(\\gamma) \\;=\\; \\langle b \\,|\\, \\big((1 + gC)\\,S\\big)^{{N}} \\,|\\, a\\rangle
-   \\;=\\; \\sum_{{k \\ge 0}} g^k A_k(a \\to b;\\, N), \\]
-and the order-\\(k\\) part is a recursion over ticks, one vector of 240 integers per order:
-\\[ v^{{(k)}}_n = S\\, v^{{(k)}}_{{n-1}} + C\\, S\\, v^{{(k-1)}}_{{n-1}}, \\qquad v^{{(0)}}_0 = |a\\rangle,
-   \\qquad A_k(a \\to b; N) = \\langle b | v^{{(k)}}_N \\rangle \\]
-({_code(FEYNMAN_REL, 'histories')}). Every history is counted once, with its sign, and the matrix never lists them.</p>
-
-<p><strong>Why no loop integrals, and nothing that diverges.</strong> In a textbook diagram each internal line carries
-a momentum, and a closed loop integrates it over all values; the integrals over very large momenta diverge and must
-be regularised. Here a line is one of 240 roots and time comes in whole ticks, with nothing below one tick. A sum over
-histories is a finite sum of \\(\\pm 1\\)'s: at most \\(240\\) states, \\(N\\) ticks, \\(k \\le N\\) corners. There is no
-integral, so there is none to diverge; the amplitudes below are exact integers.</p>
+<p>{sw_html('fd.rule_corner')} {_code(FEYNMAN_REL, 'eps')}, {_code(FEYNMAN_REL, 'standing_amplitudes')}, {_code(FEYNMAN_REL, 'corner_matrix')}</p>
+\\[ [E_a, E_h] = \\varepsilon(a, h)\\, E_{{a+h}}, \\qquad w(\\gamma) = g^k \\prod_{{n=1}}^{{N}} \\eta(a_{{n-1}}) \\prod_{{\\text{{corners}}}} c_h\\, \\varepsilon(W a_{{n-1}}, h) . \\]
+<p>{sw_html('fd.rule_standing', len_H=len(H), n_plus=len(H) - n_minus, n_minus=n_minus)} {_code(MASSES_REL, 'standing_higgs')}</p>
+<p>{sw_html('fd.rule_sum')} {_code(FEYNMAN_REL, 'histories')}</p>
+\\[ \\sum_{{\\gamma:\\, a \\to b}} w(\\gamma) \\;=\\; \\langle b \\,|\\, \\big((1 + gC)\\,S\\big)^{{N}} \\,|\\, a\\rangle \\;=\\; \\sum_{{k \\ge 0}} g^k A_k(a \\to b;\\, N) \\]
+<p>{sw_html('fd.rule_finite')} {sw_html('fd.book_ref')} <a href="book.html#signed-histories-and-the-days-matrix">{sw_html('fd.book_link')}</a>.</p>
 </section>
 
 <section id="diagrams">
-<h2>Drawn histories of one charged lepton</h2>
-<p>The line starts on the left-handed charged lepton: the root named {p0.name} with charge
-{_frac(p0.charge)} on ring places {{{', '.join(str(i) for i in p0.places)}}}, simple-root coordinates
-<code>{tuple(p0.root)}</code> ({_code('src/python/physics/particles/__init__.py', 'particle')} names every root). After
-each tick it can meet {meets} of the {len(H)} standing roots. Its free line comes back to itself after an hour.
-Each picture is one history over an hour ({HOUR} ticks):</p>
+<h2>{sw_html('fd.sec_drawn')}</h2>
+<p>{sw_html('fd.drawn_intro', name=p0.name, charge=_frac(p0.charge), places=', '.join(str(i) for i in p0.places), hour=HOUR)} <code>{tuple(p0.root)}</code> ({_code('src/python/physics/particles/__init__.py', 'particle')}; {meets} / {len(H)})</p>
 <ul class="fd-key">
-  <li>time runs left to right in ticks; the line sits at the height of its hypercharge \\(Y\\) and is labelled with the
-  kind of root it is on (L, e, e<sup>c</sup>, W, ring, as the package names them);</li>
-  <li>a dot is a corner, with its sign \\(c_h\\,\\varepsilon(a, h)\\); the dashed stub ending in &otimes; is the standing
-  root met there (L<sup>0</sup> or \\(\\bar{{\\mathrm L}}\\)<sup>0</sup>); each corner moves \\(Y\\) by \\(\\pm\\tfrac12\\);</li>
-  <li>the row \\(\\eta\\) under the tick numbers gives each tick's own sign; the number at the right
-  end is the sign of the whole history.</li>
+  <li>{sw_html('fd.key_line')}</li>
+  <li>{sw_html('fd.key_corner')}</li>
+  <li>{sw_html('fd.key_sign')}</li>
 </ul>
-<p>At order 2, of the {len(back2)} histories that come back to the start root after an hour, {back2_plus} count \\(+1\\)
-and {len(back2) - back2_plus} count \\(-1\\): they cancel exactly. The first two pictures of order 2 are one of each.</p>
+<p>{sw_html('fd.cancel_note', n_back=len(back2), n_plus=back2_plus, n_minus=len(back2) - back2_plus)}</p>
 {''.join(figs)}
 </section>
 
 <section id="count">
-<h2>What the matrix power collapses</h2>
-<p>For each order \\(k\\): the number of individual histories (computed exactly, by the same recursion with every sign
-set to \\(+1\\)), the number that come back to the start root after a day, their signed sum \\(A_k\\) (the order-\\(k\\)
-amplitude for the line to be itself after a day), and what the matrix power costs. One tick of the recursion is one
-signed permutation of 240 entries and one product with \\(C\\), which has {nnz:,} nonzero entries; orders
-0 to \\(k\\) over \\(N\\) ticks take \\(N (k+1) (240 + {nnz})\\) multiply-adds. Odd orders never come back (each corner
-moves \\(Y\\) by \\(\\pm\\tfrac12\\)).</p>
+<h2>{sw_html('fd.sec_count')}</h2>
+<p>{sw_html('fd.count_intro', nnz=nnz)}</p>
 {table}
-<p class="fd-key">For orders 0 to {K_DRAW} over an hour the generator also walked all {len(hist):,} histories one by one;
-the counts and every signed amplitude, end root by end root, agree with the matrix power. The page took
-{elapsed:.1f} s to compute.</p>
+<p class="fd-key">{sw_html('fd.walk_check', k_draw=K_DRAW, n_walked=f'{len(hist):,}', elapsed=f'{elapsed:.1f}')}</p>
 </section>
 
 <section id="code">
-<h2>The code and its tests</h2>
+<h2>{sw_html('fd.sec_code')}</h2>
 <ul>
-  <li>The package: {_code(FEYNMAN_REL)}: {_code(FEYNMAN_REL, 'eps', True)} (the bracket's sign),
-  {_code(FEYNMAN_REL, 'tick_signs', True)} (the tick's lift), {_code(FEYNMAN_REL, 'corner_matrix', True)} and
-  {_code(FEYNMAN_REL, 'standing_corners', True)} (the corners), {_code(FEYNMAN_REL, 'histories', True)} (the sum over
-  histories); the standing set {_code(MASSES_REL, 'standing_higgs')}.</li>
-  <li>Its tests: <ul>{tests}</ul></li>
-  <li>This page's generator: {_code('tools/build_feynman_page.py')}.</li>
+  <li>{sw_html('fd.code_pkg')} {_code(FEYNMAN_REL)}: {_code(FEYNMAN_REL, 'eps', True)}, {_code(FEYNMAN_REL, 'tick_signs', True)}, {_code(FEYNMAN_REL, 'corner_matrix', True)}, {_code(FEYNMAN_REL, 'standing_corners', True)}, {_code(FEYNMAN_REL, 'histories', True)}, {_code(MASSES_REL, 'standing_higgs')}.</li>
+  <li>{sw_html('fd.code_tests')} <ul>{tests}</ul></li>
+  <li>{sw_html('fd.code_gen')} {_code('tools/build_feynman_page.py')}.</li>
 </ul>
 </section>
 """
-    page = render_shell("Feynman diagrams from the code", active=nav_section_for("feynman.html"), body=body, narrow=False, mathjax=True)
+    page = render_shell(sw("fd.title"), active=nav_section_for("feynman.html"), body=body, narrow=False, mathjax=True)
     os.makedirs(site_dir, exist_ok=True)
     path = os.path.join(site_dir, "feynman.html")
     with open(path, "w", encoding="utf-8") as f:

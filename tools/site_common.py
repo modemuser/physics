@@ -135,9 +135,17 @@ SITE_CSS_BODY = """\
   --sb-within: #166534;
   --sb-close: #1e4b82;
   --sb-missed: #b91c1c;
+  --sb-compared: #1e4b82;
   --sb-input: #6b21a8;
-  --sb-notyet: #d9d6ce;
-  --sb-notyet-stroke: #b5b1a8;
+  --sb-neg-full: #0a4b84;
+  --sb-neg-mid: #4a90c2;
+  --sb-neutral: #ebe8df;
+  --sb-pos-mid: #dd772c;
+  --sb-pos-full: #9c2f06;
+  --sb-ring: #18181b;
+  --sb-hatch: #52525b;
+  --sb-notyet: #fdfcfa;
+  --sb-notyet-stroke: #a19e96;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -173,9 +181,17 @@ SITE_CSS_BODY = """\
     --sb-within: #34d399;
     --sb-close: #60a5fa;
     --sb-missed: #f87171;
+    --sb-compared: #7db0f2;
     --sb-input: #c084fc;
-    --sb-notyet: #353842;
-    --sb-notyet-stroke: #4c505e;
+    --sb-neg-full: #38bdf8;
+    --sb-neg-mid: #2773a5;
+    --sb-neutral: #434752;
+    --sb-pos-mid: #c8641e;
+    --sb-pos-full: #fb923c;
+    --sb-ring: #f8fafc;
+    --sb-hatch: #cbd5e1;
+    --sb-notyet: #141518;
+    --sb-notyet-stroke: #565b69;
   }
 }
 :root[data-theme="dark"] {
@@ -216,9 +232,17 @@ SITE_CSS_BODY = """\
   --sb-within: #34d399;
   --sb-close: #60a5fa;
   --sb-missed: #f87171;
+  --sb-compared: #7db0f2;
   --sb-input: #c084fc;
-  --sb-notyet: #353842;
-  --sb-notyet-stroke: #4c505e;
+  --sb-neg-full: #38bdf8;
+  --sb-neg-mid: #2773a5;
+  --sb-neutral: #434752;
+  --sb-pos-mid: #c8641e;
+  --sb-pos-full: #fb923c;
+  --sb-ring: #f8fafc;
+  --sb-hatch: #cbd5e1;
+  --sb-notyet: #141518;
+  --sb-notyet-stroke: #565b69;
 }
 
 * { box-sizing: border-box; }
@@ -809,26 +833,64 @@ header.sitebar.fixed { position: fixed; }
 .stands-section { margin: 0 0 2.2rem; }
 .sb-legend {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1rem;
-  align-items: center;
+  flex-direction: column;
+  gap: 0.45rem;
   margin: 0.5rem 0 0.9rem;
   font: 12.5px/1.4 var(--font-ui);
   color: var(--fg);
 }
-.sb-leg-item { display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
+.sb-leg-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  align-items: center;
+}
+.sb-ramp-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  min-width: 240px;
+  max-width: 440px;
+  flex: 1 1 280px;
+}
+.sb-ramp-top {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.sb-ramp {
+  display: block;
+  flex: 1 1 auto;
+  height: 11px;
+  border-radius: 2px;
+  border: 1px solid var(--sb-notyet-stroke);
+  background: linear-gradient(90deg, var(--sb-neg-full) 0%, var(--sb-neg-mid) 25%, var(--sb-neutral) 50%, var(--sb-pos-mid) 75%, var(--sb-pos-full) 100%);
+}
+.sb-decades {
+  display: flex;
+  justify-content: space-between;
+  font: 10.5px/1.15 var(--font-mono);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.sb-leg-item { display: inline-flex; align-items: center; gap: 0.38rem; white-space: nowrap; }
 .sb-swatch {
   display: inline-block;
-  width: 11px;
-  height: 11px;
+  width: 12px;
+  height: 12px;
   border-radius: 2px;
   border: 1px solid var(--sb-notyet-stroke);
   flex: none;
 }
-.sb-sw-within { background: var(--sb-within); border-color: var(--sb-within); }
-.sb-sw-close { background: var(--sb-close); border-color: var(--sb-close); }
-.sb-sw-missed { background: var(--sb-missed); border-color: var(--sb-missed); }
-.sb-sw-input { background: var(--sb-input); border-color: var(--sb-input); }
+.sb-sw-ring {
+  background: var(--sb-pos-mid);
+  border: 2px solid var(--sb-ring);
+  box-shadow: inset 0 0 0 1px var(--bg);
+}
+.sb-sw-hatch {
+  background: repeating-linear-gradient(-45deg, var(--sb-hatch) 0 2px, var(--sb-neutral) 2px 5px);
+  border-color: var(--sb-hatch);
+}
 .sb-sw-notyet { background: var(--sb-notyet); border-color: var(--sb-notyet-stroke); }
 
 .sb-glances {
@@ -881,10 +943,10 @@ header.sitebar.fixed { position: fixed; }
   margin: 0.48rem 0 0.35rem;
 }
 .sb-bar span { display: block; height: 100%; }
-.sb-bar-within { background: var(--sb-within); }
-.sb-bar-close { background: var(--sb-close); }
-.sb-bar-missed { background: var(--sb-missed); }
-.sb-bar-input { background: var(--sb-input); }
+.sb-bar-compared { background: var(--sb-compared); }
+.sb-bar-input {
+  background: repeating-linear-gradient(-45deg, var(--sb-hatch) 0 2px, var(--sb-neutral) 2px 4px);
+}
 .sb-bar-notyet { background: var(--sb-notyet); }
 .sb-counts {
   margin: 0;

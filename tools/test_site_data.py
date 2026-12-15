@@ -623,14 +623,24 @@ def check_scoreboard_contract(site_dir: str) -> None:
     glances_html = bs.render_glances_section(sb_data)
     assert 'id="where-it-stands"' in glances_html
     assert glances_html.count('class="sb-legend"') == 1
-    leg_block = glances_html.split('class="sb-legend"', 1)[1].split("</div>", 1)[0]
-    leg_pos = [leg_block.index(c) for c in bs.CLASSES]
-    assert leg_pos == sorted(leg_pos), f"legend classes out of fixed order: {leg_pos}"
+    leg_block = glances_html.split('class="sb-legend"', 1)[1].split('<div class="sb-glances"', 1)[0]
+    for tok in ("sb-ramp", "below measured", "exact", "above measured", "within error", "input", "not yet"):
+        assert tok in leg_block, f"diverging legend missing {tok!r}"
+    for decade in ("−100%", "−10%", "−1%", "−0.1%", "0", "+0.1%", "+1%", "+10%", "+100%"):
+        assert decade in leg_block, f"diverging legend missing decade {decade!r}"
     for ds in bs.DATASETS:
         assert f'href="status/{ds}.html"' in glances_html
         panel_html = bs.render_dataset_scoreboard_panel(sb_data, ds)
         for ent in sb_data["datasets"][ds]["entries"]:
             assert f'id="{html.escape(ent["anchor"])}"' in panel_html
+
+    # Diverging log scale helper: signed, 0 at 0, clamps smoothly to [-1, 1] at ±100%+
+    assert bs.diverging_t(None) is None
+    assert bs.diverging_t(0.0) == 0.0
+    assert bs.diverging_t(1.0) == 1.0 and bs.diverging_t(-1.0) == -1.0
+    assert bs.diverging_t(4.0) == 1.0 and bs.diverging_t(-4.0) == -1.0
+    assert 0.0 < bs.diverging_t(1e-4) < bs.diverging_t(1e-3) < bs.diverging_t(1e-2) < bs.diverging_t(1e-1) < bs.diverging_t(1.0)
+    assert bs.diverging_t(-1e-2) == -bs.diverging_t(1e-2)
 
     from physics import codata
     from physics.particles import measured as PM
@@ -640,7 +650,8 @@ def check_scoreboard_contract(site_dir: str) -> None:
     assert "NIST" in glances_html and "IAEA" in glances_html and "Planck 2018" in glances_html
     assert "Paper VI, Table 2" in glances_html and "2023-10-18" in glances_html
 
-    assert "--sb-within:" in SITE_CSS and "--sb-notyet:" in SITE_CSS
+    for tok in ("--sb-neg-full:", "--sb-neg-mid:", "--sb-neutral:", "--sb-pos-mid:", "--sb-pos-full:", "--sb-ring:", "--sb-hatch:", "--sb-notyet:", "--sb-notyet-stroke:"):
+        assert tok in SITE_CSS, f"SITE_CSS missing {tok}"
     assert '@media (max-width: 640px)' in SITE_CSS and "grid-auto-flow: column" in SITE_CSS
     assert "view-transition-name" in glances_html
 
@@ -698,13 +709,24 @@ def check_scoreboard_live() -> None:
         assert f'href="status/{ds}.html"' in idx_txt or f"href='status/{ds}.html'" in idx_txt
         assert f'href="status/{ds}.html"' in sec11 or f"href='status/{ds}.html'" in sec11, f"section 1.1 missing link to status/{ds}.html"
 
-        # Glance card matches summary counts
+        # Glance card matches three-category counts summary
         m_card = re.search(rf'data-sb-dataset="{ds}".*?</article>', stands_sec, re.S)
         assert m_card, f"missing glance card for {ds}"
         card_html = m_card.group(0)
         assert f">{exp_sum['total']}<" in card_html, (ds, exp_sum["total"])
-        exp_parts = [f"{exp_sum[c]} {c}" for c in bs.CLASSES if exp_sum.get(c, 0) > 0]
-        assert html.escape(" · ".join(exp_parts)) in card_html, (ds, exp_parts)
+        within = exp_sum["within error"]
+        compared = within + exp_sum["close"] + exp_sum["missed"]
+        inp = exp_sum["input"]
+        not_yet = exp_sum["not yet"]
+        assert compared + inp + not_yet == exp_sum["total"]
+        exp_line = f"{compared} compared ({within} within error) · {inp} input · {not_yet} not yet"
+        assert html.escape(exp_line) in card_html, (ds, exp_line)
+        if compared > 0:
+            assert "sb-bar-compared" in card_html
+        if inp > 0:
+            assert "sb-bar-input" in card_html
+        if not_yet > 0:
+            assert "sb-bar-notyet" in card_html
 
         # Every normalized entry equals its physics.scoreboard.table() row, unique anchors in HTML
         entries = sb["datasets"][ds]["entries"]

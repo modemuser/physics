@@ -39,6 +39,26 @@ CLASS_CSS: dict[str, str] = {
     "input": "input",
     "not yet": "notyet",
 }
+
+
+def diverging_t(relative: float | None) -> float | None:
+    """Map signed relative deviation (ours - measured)/measured to [-1, 1] on a log-decade scale."""
+    if relative is None:
+        return None
+    r = float(relative)
+    if not math.isfinite(r):
+        return None
+    if r == 0.0:
+        return 0.0
+    ar = abs(r)
+    sgn = 1.0 if r > 0.0 else -1.0
+    if ar <= 1e-5:
+        mag = 0.05 * (ar / 1e-5)
+    else:
+        mag = 0.05 + 0.95 * min(1.0, (math.log10(ar) + 5.0) / 5.0)
+    return sgn * mag
+
+
 DATASETS: tuple[str, ...] = ("iaea", "nist", "pdg", "codata", "planck")
 
 DATASET_META: dict[str, dict[str, str]] = {
@@ -512,32 +532,57 @@ def build_scoreboard_data(root: str, scoreboard_mod: Any = None) -> dict[str, An
 def _counts_line(summary: dict[str, int], available: bool) -> str:
     if not available or summary.get("total", 0) == 0:
         return sw("sb.awaiting")
-    parts = [f"{summary[c]} {c}" for c in CLASSES if summary.get(c, 0) > 0]
-    return " · ".join(parts) if parts else sw("sb.counts_empty")
+    within = summary.get("within error", 0)
+    compared = within + summary.get("close", 0) + summary.get("missed", 0)
+    inp = summary.get("input", 0)
+    not_yet = summary.get("not yet", 0)
+    return sw("sb.counts_line", compared=compared, within=within, input=inp, not_yet=not_yet)
 
 
 def _bar_html(summary: dict[str, int]) -> str:
     tot = summary.get("total", 0)
     if tot <= 0:
         return "<div class='sb-bar' aria-hidden='true'><span class='sb-bar-notyet' style='width:100%'></span></div>"
+    within = summary.get("within error", 0)
+    compared = within + summary.get("close", 0) + summary.get("missed", 0)
+    inp = summary.get("input", 0)
+    not_yet = summary.get("not yet", 0)
     segs = []
-    for c in CLASSES:
-        cnt = summary.get(c, 0)
+    for cls_name, cnt in (("compared", compared), ("input", inp), ("notyet", not_yet)):
         if cnt > 0:
             pct = (cnt / tot) * 100.0
-            segs.append(f"<span class='sb-bar-{CLASS_CSS[c]}' style='width:{pct:.3f}%'></span>")
+            segs.append(f"<span class='sb-bar-{cls_name}' style='width:{pct:.3f}%'></span>")
     return f"<div class='sb-bar' aria-hidden='true'>{''.join(segs)}</div>"
+
+
+def _diverging_legend_html(summary: dict[str, int] | None = None) -> str:
+    decades = ("−100%", "−10%", "−1%", "−0.1%", f"0 ({sw_html('sb.leg_zero')})", "+0.1%", "+1%", "+10%", "+100%")
+    dec_spans = "".join(f"<span>{d}</span>" for d in decades)
+    w_sfx = f" ({summary.get('within error', 0)})" if summary is not None else ""
+    i_sfx = f" ({summary.get('input', 0)})" if summary is not None else ""
+    n_sfx = f" ({summary.get('not yet', 0)})" if summary is not None else ""
+    return (
+        f'<div class="sb-legend" role="list" aria-label="{sw_html("sb.leg_aria")}">'
+        f'<span class="sb-leg-row">'
+        f'<span class="sb-ramp-wrap">'
+        f'<span class="sb-ramp-top">'
+        f'<span>{sw_html("sb.leg_neg")}</span>'
+        f'<span class="sb-ramp" aria-hidden="true"></span>'
+        f'<span>{sw_html("sb.leg_pos")}</span>'
+        f'</span>'
+        f'<span class="sb-decades">{dec_spans}</span>'
+        f'</span>'
+        f'<span class="sb-leg-item" role="listitem"><span class="sb-swatch sb-sw-ring" aria-hidden="true"></span><span>{sw_html("sb.leg_within")}{w_sfx}</span></span>'
+        f'<span class="sb-leg-item" role="listitem"><span class="sb-swatch sb-sw-hatch" aria-hidden="true"></span><span>{sw_html("sb.leg_input")}{i_sfx}</span></span>'
+        f'<span class="sb-leg-item" role="listitem"><span class="sb-swatch sb-sw-notyet" aria-hidden="true"></span><span>{sw_html("sb.leg_notyet")}{n_sfx}</span></span>'
+        f'</span>'
+        f'</div>'
+    )
 
 
 def render_glances_section(sb_data: dict[str, Any]) -> str:
     """Render the homepage 'Where it stands' section with five glances, one legend, and editions sentence."""
     avail = bool(sb_data.get("available"))
-    legend_items = "".join(
-        f"<span class='sb-leg-item' role='listitem'>"
-        f"<span class='sb-swatch sb-sw-{CLASS_CSS[c]}' aria-hidden='true'></span>"
-        f"<span>{html.escape(CLASS_SHORT[c])}</span></span>"
-        for c in CLASSES
-    )
 
     cards = []
     for ds_key in DATASETS:
@@ -568,7 +613,7 @@ def render_glances_section(sb_data: dict[str, Any]) -> str:
                 "entries": [
                     {
                         k2: e[k2]
-                        for k2 in ("entry", "class", "group", "Z", "N", "col", "row", "strip")
+                        for k2 in ("entry", "class", "relative", "group", "Z", "N", "col", "row", "strip")
                         if k2 in e
                     }
                     for e in sb_data["datasets"][k]["entries"]
@@ -582,26 +627,94 @@ def render_glances_section(sb_data: dict[str, Any]) -> str:
     return f"""
 <section id="where-it-stands" class="stands-section">
   <h2>{sw_html('sb.title')}</h2>
-  <div class="sb-legend" role="list" aria-label="Scoreboard classes">{legend_items}</div>
+  {_diverging_legend_html()}
   <div class="sb-glances">{''.join(cards)}</div>
   <p class="sec-note sb-editions">{html.escape(sb_data['editions_sentence'])}</p>
 </section>
 <script>
 (function () {{
   var DATA = {compact_json};
+  function hexRgb(h) {{
+    var s = String(h || "").trim().replace(/^#/, "");
+    if (s.length === 3) s = s[0]+s[0]+s[1]+s[1]+s[2]+s[2];
+    if (s.length !== 6) return [128, 128, 128];
+    return [parseInt(s.slice(0,2), 16), parseInt(s.slice(2,4), 16), parseInt(s.slice(4,6), 16)];
+  }}
+  function lerpRgb(a, b, f) {{
+    var t = Math.max(0, Math.min(1, f));
+    return "rgb(" + Math.round(a[0] + (b[0] - a[0]) * t) + "," + Math.round(a[1] + (b[1] - a[1]) * t) + "," + Math.round(a[2] + (b[2] - a[2]) * t) + ")";
+  }}
   function palette() {{
     var cs = getComputedStyle(document.documentElement);
     function v(name, fb) {{ var x = cs.getPropertyValue(name); return x ? x.trim() : fb; }}
     return {{
-      "within error": v("--sb-within", "#166534"),
-      "close": v("--sb-close", "#1e4b82"),
-      "missed": v("--sb-missed", "#b91c1c"),
-      "input": v("--sb-input", "#6b21a8"),
-      "not yet": v("--sb-notyet", "#d9d6ce"),
-      "line": v("--line", "#e4e2dc"),
-      "bg": v("--bg", "#fdfcfa"),
-      "muted": v("--muted", "#5c5e66")
+      negFull: hexRgb(v("--sb-neg-full", "#0a4b84")),
+      negMid: hexRgb(v("--sb-neg-mid", "#4a90c2")),
+      neutralRgb: hexRgb(v("--sb-neutral", "#ebe8df")),
+      neutral: v("--sb-neutral", "#ebe8df"),
+      posMid: hexRgb(v("--sb-pos-mid", "#dd772c")),
+      posFull: hexRgb(v("--sb-pos-full", "#9c2f06")),
+      ring: v("--sb-ring", "#18181b"),
+      hatch: v("--sb-hatch", "#52525b"),
+      notyet: v("--sb-notyet", "#fdfcfa"),
+      notyetStroke: v("--sb-notyet-stroke", "#a19e96"),
+      line: v("--line", "#e4e2dc"),
+      bg: v("--bg", "#fdfcfa"),
+      muted: v("--muted", "#5c5e66")
     }};
+  }}
+  function divergingT(rel) {{
+    if (rel === null || rel === undefined || !isFinite(rel)) return null;
+    if (rel === 0) return 0;
+    var ar = Math.abs(rel);
+    var sgn = rel > 0 ? 1 : -1;
+    var mag = ar <= 1e-5 ? 0.05 * (ar / 1e-5) : 0.05 + 0.95 * Math.min(1, (Math.log(ar) / Math.LN10 + 5) / 5);
+    return sgn * mag;
+  }}
+  function divergingColor(t, pal) {{
+    if (t === null) return pal.neutral;
+    if (t >= 0) return t <= 0.5 ? lerpRgb(pal.neutralRgb, pal.posMid, t * 2) : lerpRgb(pal.posMid, pal.posFull, (t - 0.5) * 2);
+    var a = -t;
+    return a <= 0.5 ? lerpRgb(pal.neutralRgb, pal.negMid, a * 2) : lerpRgb(pal.negMid, pal.negFull, (a - 0.5) * 2);
+  }}
+  function drawCell(ctx, x, y, w, h, e, pal) {{
+    if (e.class === "not yet") {{
+      ctx.fillStyle = pal.notyet;
+      ctx.fillRect(x, y, w, h);
+      if (w >= 2.5 && h >= 2.5) {{
+        ctx.strokeStyle = pal.notyetStroke;
+        ctx.lineWidth = 0.8;
+        ctx.strokeRect(x + 0.4, y + 0.4, w - 0.8, h - 0.8);
+      }}
+      return;
+    }}
+    if (e.class === "input") {{
+      ctx.fillStyle = pal.neutral;
+      ctx.fillRect(x, y, w, h);
+      ctx.save();
+      ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+      ctx.strokeStyle = pal.hatch;
+      ctx.lineWidth = Math.max(0.9, Math.min(1.6, w * 0.16));
+      var step = Math.max(3, Math.min(6, w * 0.45));
+      for (var d = -h; d < w + h; d += step) {{
+        ctx.beginPath(); ctx.moveTo(x + d, y + h); ctx.lineTo(x + d + h, y); ctx.stroke();
+      }}
+      ctx.restore();
+      return;
+    }}
+    ctx.fillStyle = divergingColor(divergingT(e.relative), pal);
+    ctx.fillRect(x, y, w, h);
+    if (e.class === "within error") {{
+      var lw = Math.max(1.2, Math.min(2.2, Math.min(w, h) * 0.25));
+      if (w >= 6 && h >= 6) {{
+        ctx.strokeStyle = pal.bg;
+        ctx.lineWidth = lw + 1.2;
+        ctx.strokeRect(x + lw * 0.5, y + lw * 0.5, w - lw, h - lw);
+      }}
+      ctx.strokeStyle = pal.ring;
+      ctx.lineWidth = lw;
+      ctx.strokeRect(x + lw * 0.5, y + lw * 0.5, Math.max(1, w - lw), Math.max(1, h - lw));
+    }}
   }}
   function drawAll() {{
     var pal = palette();
@@ -671,8 +784,7 @@ def render_glances_section(sb_data: dict[str, Any]) -> str:
     }});
     sorted.forEach(function (e) {{
       if (e.Z == null || e.N == null) return;
-      ctx.fillStyle = pal[e.class] || pal["not yet"];
-      ctx.fillRect(pad + (e.N / 176) * pw, h - pad - ((e.Z + 1) / 120) * ph, cw, ch);
+      drawCell(ctx, pad + (e.N / 176) * pw, h - pad - ((e.Z + 1) / 120) * ph, cw, ch, e, pal);
     }});
   }}
   function drawNistGlance(ctx, w, h, ents, pal) {{
@@ -683,8 +795,7 @@ def render_glances_section(sb_data: dict[str, Any]) -> str:
     ents.forEach(function (e) {{
       if (e.strip === "hydrogen") {{ hStrip.push(e); return; }}
       if (e.col == null || e.row == null) return;
-      ctx.fillStyle = pal[e.class] || pal["not yet"];
-      ctx.fillRect(pad + e.col * cw, pad + e.row * ch, Math.max(2, cw - 1.5), Math.max(2, ch - 1.5));
+      drawCell(ctx, pad + e.col * cw, pad + e.row * ch, Math.max(2, cw - 1.5), Math.max(2, ch - 1.5), e, pal);
     }});
     var nH = Math.max(1, hStrip.length);
     var hCols = nH > 12 ? 4 : 1;
@@ -695,8 +806,7 @@ def render_glances_section(sb_data: dict[str, Any]) -> str:
     }});
     hStrip.forEach(function (e, i) {{
       var c = i % hCols, r = Math.floor(i / hCols);
-      ctx.fillStyle = pal[e.class] || pal["not yet"];
-      ctx.fillRect(w - pad - stripW + c * sw, pad + r * sh, Math.max(2, sw - 1.5), Math.max(2, sh - 1.5));
+      drawCell(ctx, w - pad - stripW + c * sw, pad + r * sh, Math.max(2, sw - 1.5), Math.max(2, sh - 1.5), e, pal);
     }});
   }}
   function drawGroupedBlocks(ctx, w, h, groups, ents, pal) {{
@@ -716,8 +826,7 @@ def render_glances_section(sb_data: dict[str, Any]) -> str:
         var c = idx % cols, r = Math.floor(idx / cols);
         var x = x0 + c * cw, y = pad + r * ch;
         if (y + ch > h - pad + 1) return;
-        ctx.fillStyle = pal[e.class] || pal["not yet"];
-        ctx.fillRect(x, y, Math.max(1.5, cw - 1), Math.max(1.5, ch - 1));
+        drawCell(ctx, x, y, Math.max(1.5, cw - 1), Math.max(1.5, ch - 1), e, pal);
       }});
     }});
   }}
@@ -730,8 +839,7 @@ def render_glances_section(sb_data: dict[str, Any]) -> str:
     var y0 = (h - (rows * ch + (rows - 1) * gap)) / 2;
     ents.forEach(function (e, i) {{
       var c = i % cols, r = Math.floor(i / cols);
-      ctx.fillStyle = pal[e.class] || pal["not yet"];
-      ctx.fillRect(pad + c * (cw + gap), y0 + r * (ch + gap), Math.max(4, cw), Math.max(4, ch));
+      drawCell(ctx, pad + c * (cw + gap), y0 + r * (ch + gap), Math.max(4, cw), Math.max(4, ch), e, pal);
     }});
   }}
   document.querySelectorAll(".sb-glance-link").forEach(function (a) {{
@@ -761,13 +869,6 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
     s = ds["summary"]
     groups = ds["groups"]
     entries = ds["entries"]
-
-    legend_items = "".join(
-        f"<span class='sb-leg-item' role='listitem'>"
-        f"<span class='sb-swatch sb-sw-{CLASS_CSS[c]}' aria-hidden='true'></span>"
-        f"<span>{html.escape(CLASS_SHORT[c])} ({s.get(c, 0)})</span></span>"
-        for c in CLASSES
-    )
 
     active_cnt = sum(1 for e in entries if e["class"] != "not yet")
     group_btns = [f"<button type='button' class='sb-group-btn' data-group='__all__' aria-pressed='true'>{sw_html('sb.btn_all')}</button>"]
@@ -854,8 +955,9 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
     <h2>{num_span}{html.escape(ds['subtitle'])}</h2>
     <span class="meta-line">{sw_html('sb.panel_meta', edition=ds['edition'], total=s['total'])}</span>
   </div>
-  <div class="sb-legend" role="list" aria-label="Scoreboard classes">{legend_items}</div>
+  {_diverging_legend_html(s)}
   {_bar_html(s)}
+  <p class="sb-counts">{html.escape(_counts_line(s, avail))}</p>
   {status_note}
   <div class="sb-groups" id="sb-groups-{ds_key}">{''.join(group_btns)}</div>
   <div class="sb-stage" style="view-transition-name: sb-glance-{ds_key}">
@@ -885,22 +987,89 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
     }}
   }} catch (e) {{}}
 
+  function hexRgb(h) {{
+    var s = String(h || "").trim().replace(/^#/, "");
+    if (s.length === 3) s = s[0]+s[0]+s[1]+s[1]+s[2]+s[2];
+    if (s.length !== 6) return [128, 128, 128];
+    return [parseInt(s.slice(0,2), 16), parseInt(s.slice(2,4), 16), parseInt(s.slice(4,6), 16)];
+  }}
+  function lerpRgb(a, b, f) {{
+    var t = Math.max(0, Math.min(1, f));
+    return "rgb(" + Math.round(a[0] + (b[0] - a[0]) * t) + "," + Math.round(a[1] + (b[1] - a[1]) * t) + "," + Math.round(a[2] + (b[2] - a[2]) * t) + ")";
+  }}
   function palette() {{
     var cs = getComputedStyle(document.documentElement);
     function v(name, fb) {{ var x = cs.getPropertyValue(name); return x ? x.trim() : fb; }}
     return {{
-      "within error": v("--sb-within", "#166534"),
-      "close": v("--sb-close", "#1e4b82"),
-      "missed": v("--sb-missed", "#b91c1c"),
-      "input": v("--sb-input", "#6b21a8"),
-      "not yet": v("--sb-notyet", "#d9d6ce"),
-      "stroke": v("--sb-notyet-stroke", "#b5b1a8"),
-      "line": v("--line", "#e4e2dc"),
-      "bg": v("--bg", "#fdfcfa"),
-      "fg": v("--fg", "#18181b"),
-      "muted": v("--muted", "#5c5e66"),
-      "acc": v("--acc", "#1e4b82")
+      negFull: hexRgb(v("--sb-neg-full", "#0a4b84")),
+      negMid: hexRgb(v("--sb-neg-mid", "#4a90c2")),
+      neutralRgb: hexRgb(v("--sb-neutral", "#ebe8df")),
+      neutral: v("--sb-neutral", "#ebe8df"),
+      posMid: hexRgb(v("--sb-pos-mid", "#dd772c")),
+      posFull: hexRgb(v("--sb-pos-full", "#9c2f06")),
+      ring: v("--sb-ring", "#18181b"),
+      hatch: v("--sb-hatch", "#52525b"),
+      notyet: v("--sb-notyet", "#fdfcfa"),
+      stroke: v("--sb-notyet-stroke", "#a19e96"),
+      line: v("--line", "#e4e2dc"),
+      bg: v("--bg", "#fdfcfa"),
+      fg: v("--fg", "#18181b"),
+      muted: v("--muted", "#5c5e66"),
+      acc: v("--acc", "#1e4b82")
     }};
+  }}
+  function divergingT(rel) {{
+    if (rel === null || rel === undefined || !isFinite(rel)) return null;
+    if (rel === 0) return 0;
+    var ar = Math.abs(rel);
+    var sgn = rel > 0 ? 1 : -1;
+    var mag = ar <= 1e-5 ? 0.05 * (ar / 1e-5) : 0.05 + 0.95 * Math.min(1, (Math.log(ar) / Math.LN10 + 5) / 5);
+    return sgn * mag;
+  }}
+  function divergingColor(t, pal) {{
+    if (t === null) return pal.neutral;
+    if (t >= 0) return t <= 0.5 ? lerpRgb(pal.neutralRgb, pal.posMid, t * 2) : lerpRgb(pal.posMid, pal.posFull, (t - 0.5) * 2);
+    var a = -t;
+    return a <= 0.5 ? lerpRgb(pal.neutralRgb, pal.negMid, a * 2) : lerpRgb(pal.negMid, pal.negFull, (a - 0.5) * 2);
+  }}
+  function drawCell(ctx, x, y, w, h, e, pal) {{
+    if (e.class === "not yet") {{
+      ctx.fillStyle = pal.notyet;
+      ctx.fillRect(x, y, w, h);
+      if (w >= 3 && h >= 3) {{
+        ctx.strokeStyle = pal.stroke;
+        ctx.lineWidth = 0.9;
+        ctx.strokeRect(x + 0.45, y + 0.45, w - 0.9, h - 0.9);
+      }}
+      return;
+    }}
+    if (e.class === "input") {{
+      ctx.fillStyle = pal.neutral;
+      ctx.fillRect(x, y, w, h);
+      ctx.save();
+      ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+      ctx.strokeStyle = pal.hatch;
+      ctx.lineWidth = Math.max(1.0, Math.min(2.0, w * 0.16));
+      var step = Math.max(3.5, Math.min(7, w * 0.38));
+      for (var d = -h; d < w + h; d += step) {{
+        ctx.beginPath(); ctx.moveTo(x + d, y + h); ctx.lineTo(x + d + h, y); ctx.stroke();
+      }}
+      ctx.restore();
+      return;
+    }}
+    ctx.fillStyle = divergingColor(divergingT(e.relative), pal);
+    ctx.fillRect(x, y, w, h);
+    if (e.class === "within error") {{
+      var lw = Math.max(1.4, Math.min(2.6, Math.min(w, h) * 0.22));
+      if (w >= 7 && h >= 7) {{
+        ctx.strokeStyle = pal.bg;
+        ctx.lineWidth = lw + 1.4;
+        ctx.strokeRect(x + lw * 0.5, y + lw * 0.5, w - lw, h - lw);
+      }}
+      ctx.strokeStyle = pal.ring;
+      ctx.lineWidth = lw;
+      ctx.strokeRect(x + lw * 0.5, y + lw * 0.5, Math.max(1, w - lw), Math.max(1, h - lw));
+    }}
   }}
 
   function fmt(v) {{
@@ -990,8 +1159,7 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
         if (e.Z == null || e.N == null) return;
         var x = padL + e.N * cw, y = h - padB - (e.Z + 1) * ch;
         var bw = Math.max(3, cw), bh = Math.max(3, ch);
-        ctx.fillStyle = pal[e.class] || pal["not yet"];
-        ctx.fillRect(x, y, bw, bh);
+        drawCell(ctx, x, y, bw, bh, e, pal);
         hitBoxes.push({{ x: x, y: y, w: bw, h: bh, entry: e }});
       }});
       ctx.fillStyle = pal.muted;
@@ -1007,10 +1175,7 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
         if (e.strip === "hydrogen") {{ hStrip.push(e); return; }}
         if (e.col == null || e.row == null) return;
         var x = pad + e.col * cw, y = pad + e.row * ch;
-        ctx.fillStyle = pal[e.class] || pal["not yet"];
-        ctx.fillRect(x, y, cw - 3, ch - 3);
-        ctx.strokeStyle = pal.stroke;
-        ctx.strokeRect(x, y, cw - 3, ch - 3);
+        drawCell(ctx, x, y, cw - 3, ch - 3, e, pal);
         hitBoxes.push({{ x: x, y: y, w: cw - 3, h: ch - 3, entry: e }});
       }});
       var sx = w - pad - stripW;
@@ -1027,8 +1192,7 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
         var c = i % hCols, r = Math.floor(i / hCols);
         var x = sx + c * sw, y = pad + 18 + r * sh;
         var rw = Math.max(4, sw - 3), rh = Math.max(4, sh - 2);
-        ctx.fillStyle = pal[e.class] || pal["not yet"];
-        ctx.fillRect(x, y, rw, rh);
+        drawCell(ctx, x, y, rw, rh, e, pal);
         hitBoxes.push({{ x: x, y: y, w: rw, h: rh, entry: e }});
       }});
     }} else {{
@@ -1065,8 +1229,7 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
           if (y + ch > gy + bh - 4) return;
           var rw = Math.max(2, cw - (cw > 6 ? 3 : 1));
           var rh = Math.max(2, ch - (ch > 6 ? 3 : 1));
-          ctx.fillStyle = pal[e.class] || pal["not yet"];
-          ctx.fillRect(x, y, rw, rh);
+          drawCell(ctx, x, y, rw, rh, e, pal);
           hitBoxes.push({{ x: x, y: y, w: rw, h: rh, entry: e }});
         }});
       }});

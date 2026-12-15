@@ -1,0 +1,27 @@
+sheet	row	column	latex	pointer
+ROWS	area	holon	---	test:thermo/test_surface_bits.py::test_area_cannot_be_in_one_holon
+ROWS	area	waves	carrier cells $\det L_d$: $30$, $2$, $3$, $5$, $[E_8:\oplus_dL_d]=\daleth$; $\psi^2=(1+u)^2$, $u=\frac{fs_2}{15E}$	test:thermo/test_surface_bits.py::test_area_in_the_waves_carrier_cells_and_ruler_squared
+ROWS	area	screen	$r$-step shell: $6r^2+2$ places, $24r^2+24r+8$ links; sphere $L/A\to\frac{\sqrt3}{2}$, $A_d=\Omega_{d-1}r^{d-1}$ ($d=n-9$)	test:thermo/test_surface_bits.py::test_area_on_the_screen_links_crossing_shells_and_spheres
+ROWS	area	lens	$R=\frac{2M}{1-N^2}$, $A=\frac{16\pi M^2}{(1-e^{-4y})^2}$; ruler $\psi^2=e^{2y}\mathrm{sech}^2y$	test:thermo/test_modem_information.py::test_area_at_the_lens_is_the_horizon_area_over_1_minus_e_minus_4y_squared
+ROWS	area	quantum	$A/\ell_P^2=16\pi(m/m_P)^2$, $\ell_P^2=\hbar G/c^3$	test:laws/test_views_of_the_basics.py::test_area_in_quantum_is_the_number_of_planck_areas
+ROWS	area	newton	$gA=4\pi GM$, $A=4\pi R^2$	test:laws/test_views_of_the_basics.py::test_area_in_newton_is_the_sphere_the_field_spreads_over
+ROWS	information	holons	$\daleth H_2(\omega)$ bits a frame; $N\log_2 240$ bits, hole $4\pi N^2\alpha_G$ overtakes past $N^*=\frac{\ln240}{4\pi\alpha_G}$ (put in)	test:thermo/test_surface_bits.py::test_information_of_holons_frame_bits_and_hole_crossing
+ROWS	information	waves	$\sum_dP_d=1$: no bit lost; clocks $2,3,5$ tell all $240$ apart, $\log_2 240$ bits	test:thermo/test_modem_information.py::test_information_in_the_waves_three_clocks_tell_all_240_apart
+ROWS	information	projection	$u,N,\psi,\theta,\varphi$ bijective in $\omega$; a root keeps sides: $H=2.97$ of $\log_2 240=7.91$ bits ($u$: $2.10$)	test:thermo/test_modem_information.py::test_information_through_the_projection_keeps_the_sides_and_drops_the_rest
+ROWS	information	screen	shell places/links $\to\frac14$ ($\frac{\ln2}{4}$ nat/link); sphere $1$ bit/link gives $\frac{3\sqrt3}{2}\ln2$ nat/$\ell^2\ne\frac14$; fibre $\log_2 n$	test:thermo/test_surface_bits.py::test_information_on_the_screen_surface_bits_against_area_over_four
+ROWS	information	lens	Fisher $I(y)=\mathrm{sech}^2y=4\alpha\omega$ a tick; $dh/dy=-y\,I(y)$; $\delta y\ge\cosh y/\sqrt n$	test:thermo/test_modem_information.py::test_information_at_the_lens_is_fishers_sech_squared
+ROWS	information	einstein	$S\le2\pi k_BRE/\hbar c$; horizon saturates $S/k_B=4\pi\alpha_GN^2$	test:laws/test_views_of_the_basics.py::test_information_in_einstein_is_the_bekenstein_bound
+ROWS	information	quantum	$S_{\mathrm{vN}}(\rho_A)=-\mathrm{Tr}(\rho_A\log_2\rho_A)=H_2(\frac{1+|\cos(\Delta/2)|}{2})\le1$ bit	test:thermo/test_surface_bits.py::test_information_in_quantum_von_neumann_entropy_of_reduced_state
+ROWS	information	newton	$H=\log_2 W$ bits; slow $H_2(\frac{1+u}{2})=1-\frac{u^2}{2\ln2}+O(u^4)$; $2\pi RE/\hbar c\to\infty$	test:thermo/test_surface_bits.py::test_information_in_newton_classical_shannon_and_slow_limit
+CONSTANTS	$c$	holons	$c=1$: opposites $a,-a$ radiate two null lights, $E=mc^2$	test:modem/test_light.py::test_e_equals_m_c_squared_opposites_radiate_two_lights_back_to_back
+CONSTANTS	$c$	waves	$c=1$: $|u|\le\tfrac13<1$ on clocks; a heading moves at $|dx|=dt$	test:modem/test_light.py::test_CRY_NEW_334_light_on_the_waves
+CONSTANTS	$c$	lens	$c=1$: boost keeps $dt^2-|dx|^2=0$; proper $d\ell/d\tau=1$, coord $N/\psi^2=e^{-4y}\cosh^2y$	test:thermo/test_surface_bits.py::test_c_at_the_lens_keeps_null_cone_and_local_speed_one
+CONSTANTS	$c$	quantum	$c=h/(m\lambda_C)$	test:laws/test_views_of_the_basics.py::test_c_in_quantum_is_h_over_mass_times_compton_wavelength
+CONSTANTS	$c$	statistical	$\sigma=2\pi^5k_B^4/(15h^3c^2)$	test:laws/test_views_of_the_basics.py::test_c_in_statistical_is_in_the_stefan_boltzmann_constant
+CONSTANTS	$k_B$	holons	$k_B=1$: $1/T=\ln\frac{E_o^a+E_o^b}{E_e^a+E_e^b}$; $S=k_B\ln2\cdot E H_2(E_e/E)$	test:thermo/test_surface_bits.py::test_k_B_in_holons_is_one_with_ln2_per_bit
+CONSTANTS	$k_B$	waves	$k_B=1$: $1/T=\ln\frac{15E-fs_2}{15E+fs_2}$; $h=k_B\ln2\cdot H_2(\frac{1+u}{2})$	test:thermo/test_surface_bits.py::test_k_B_in_waves_is_one_with_ln2_per_bit
+CONSTANTS	$k_B$	projection	$k_B=1$: $1/T=dh/d\omega=\ln(\alpha/\omega)=-2\varphi$, $h=k_B\ln2\cdot H_2(\omega)$	test:thermo/test_surface_bits.py::test_k_B_at_the_projection_converts_bits_to_nats
+CONSTANTS	$k_B$	screen	$k_B=1$: $\varepsilon=k_BT\ln2$ (Landauer borrowed); $1/T=\ln\frac{c_0+c_2}{c_1+c_3}$	test:thermo/test_surface_bits.py::test_k_B_on_the_screen_landauer_and_link_temperature
+CONSTANTS	$k_B$	lens	$k_B=1$: $1/T=dh/d\omega=-2y$; Tolman $k_BT_{\rm loc}=k_BT_\infty e^{2y}$	test:thermo/test_surface_bits.py::test_k_B_at_the_lens_is_one_with_tolman_scaling
+CONSTANTS	$k_B$	einstein	$\langle E\rangle=3k_BT$ ($E=pc$)	test:laws/test_views_of_the_basics.py::test_k_B_in_einstein_turns_temperature_into_energy_of_a_light_gas
+CONSTANTS	$k_B$	quantum	$h\nu_\mathrm{max}=xk_BT$, $3(1-e^{-x})=x$	test:laws/test_views_of_the_basics.py::test_k_B_in_quantum_is_in_the_wien_frequency_constant

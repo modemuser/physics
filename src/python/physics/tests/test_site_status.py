@@ -75,8 +75,16 @@ def test_pdg_and_open_problems_match_registry() -> None:
     import json
     import re
     bs: Any = _load_status_builder()
+    pdg_disk = cast(dict[str, Any], json.loads((ROOT / "sheets" / "pdg.json").read_text(encoding="utf-8")))
     pdg: dict[str, Any] = bs.build_pdg_data(str(ROOT))
-    assert pdg["chart"] == "pdg" and pdg["status"] == "pending" and pdg["coverage"] == 0.0
+    assert pdg == pdg_disk
+    assert pdg["chart"] == "pdg" and pdg["status"] == "computed"
+    assert int(pdg["row_count"]) == len(pdg["rows"]) > 0
+    assert (
+        int(pdg["within_error_count"]) + int(pdg["within_1pct_count"])
+        + int(pdg["within_limit_count"]) + int(pdg["off_count"])
+        == int(pdg["row_count"])
+    )
     op: dict[str, Any] = bs.build_open_problems_data(str(ROOT))
     assert int(op["open_debts_count"]) > 0
     assert len(op["sections"]) > 0
@@ -112,3 +120,42 @@ def test_pdg_and_open_problems_match_registry() -> None:
             assert e["state"] in allowed
             assert not bad_re.search(e["name"]), e
     assert "CRY-025" not in seen_debt_ids
+    iaea: dict[str, Any] = bs.build_iaea_data()
+    nist: dict[str, Any] = bs.build_nist_data(str(ROOT), include_hf=False)
+    pdg_d: dict[str, Any] = bs.build_pdg_data(str(ROOT))
+    snap = bs.make_snapshot("current", iaea, nist, pdg_d, op)
+    hist = bs.build_history(str(ROOT), snap)
+    assert len(hist) >= 2 and hist[0]["version"] == "v0.1"
+    assert not any("(seed)" in str(e.get("version", "")) for e in hist)
+    assert abs(float(hist[0]["charts"]["iaea"]["coverage"]) - 1.0) < 1e-12
+    assert float(hist[0]["charts"]["nist"]["coverage"]) == 0.0
+    assert hist[0]["registry"]["records_total"] > 0
+    assert hist[-1]["version"] == "current"
+    assert abs(float(hist[-1]["charts"]["pdg"]["coverage"]) - float(pdg["coverage"])) < 1e-12
+
+    pdg_html: str = bs.render_pdg_html(pdg, root=str(ROOT))
+    status_html: str = bs.render_status_index(iaea, nist, pdg, op, hist, "current")
+    assert not bad_re.search(pdg_html)
+    assert not bad_re.search(status_html)
+    assert "(pending)" not in pdg_html and "(pending)" not in status_html
+    assert "MathJax" in pdg_html
+    assert f"<td>Rows</td><td class=\"num\">{pdg['row_count']}</td>" in pdg_html
+    assert f"<td>Within error</td><td class=\"num\">{pdg['within_error_count']}</td>" in pdg_html
+    assert f"<td>Within 1%</td><td class=\"num\">{pdg['within_1pct_count']}</td>" in pdg_html
+    assert f"<td>Within limit</td><td class=\"num\">{pdg['within_limit_count']}</td>" in pdg_html
+    assert f"<td>Off</td><td class=\"num\">{pdg['off_count']}</td>" in pdg_html
+    assert f"<td class=\"num\">{pdg['covered_count']} / {pdg['measured_count']}</td>" in pdg_html
+    assert f"{pdg['covered_not_off_count']} / {pdg['measured_count']} not off" in pdg_html
+    assert "Figure 1." in pdg_html
+    assert "test_every_row_holds_its_tolerance_or_is_off_on_purpose" not in pdg_html
+    assert 'class="kpi"' not in pdg_html and 'class="kpi"' not in status_html
+    assert f"<h2>Not yet predicted ({len(pdg['missing'])})</h2>" in pdg_html
+    assert f"<h2>Predicted, no PDG value ({len(pdg['no_pdg_value'])})</h2>" in pdg_html
+    rows_sec = pdg_html.split("id=\"pdg-rows\"", 1)[1].split("id=\"pdg-missing\"", 1)[0]
+    missing_tbody = pdg_html.split("id=\"pdg-missing\"", 1)[1].split("<tbody>", 1)[1].split("</tbody>", 1)[0]
+    no_val_tbody = pdg_html.split("id=\"pdg-no-value\"", 1)[1].split("<tbody>", 1)[1].split("</tbody>", 1)[0]
+    assert rows_sec.count("<article class='pdg-row") == len(pdg["rows"])
+    assert rows_sec.count("pdg-row-off") == int(pdg["off_count"])
+    assert missing_tbody.count("<tr>") == len(pdg["missing"])
+    assert no_val_tbody.count("<tr>") == len(pdg["no_pdg_value"])
+    assert "https://github.com/modemuser/physics/blob/main/src/python/physics/tests/" in pdg_html

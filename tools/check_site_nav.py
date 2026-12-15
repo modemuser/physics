@@ -1,0 +1,400 @@
+#!/usr/bin/env python3
+"""Check that every page of the built site obeys docs/SITE-NAV.md.
+
+Enforces Rules 1-9 against SITE_HOME, SITE_SECTIONS and SITE_NAV_EXTERNAL in tools/site_common.py:
+  1. Exactly one <nav> (<nav class='sitenav'> inside <header class='sitebar'> right after <body>), no older bars.
+  2. Top bar matches SITE_HOME + SITE_SECTIONS + SITE_NAV_EXTERNAL, right section marked aria-current.
+  3. Section pages carry an identical <p class='subnav'> matching SITE_SECTIONS, right page marked aria-current.
+  4. Item pages carry <p class='breadcrumb'> (Section > ... > This page), every part but the last a link.
+  5. BFS from index.html reaches every non-redirect page within 2 clicks (section/index) or 3 clicks (item).
+  7. Only GitHub leaves the site in bar/lines (class 'external', rel='noopener', mark); CSS marks external body links.
+  9. At most 7 sections in the bar and 9 pages in a section line.
+
+    python3 tools/check_site_nav.py [--site site]      exit 1 and a list of problems if any check fails
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import html
+import os
+import posixpath
+import re
+import sys
+
+sys.dont_write_bytecode = True
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from site_common import (  # noqa: E402
+    SITE_HOME,
+    SITE_NAV_EXTERNAL,
+    SITE_SECTIONS,
+    nav_prefix_for,
+    nav_section_for,
+    section_by_key,
+    section_page_for,
+)
+
+# embedded parts of other pages (the holodeck's scenes and their libraries), not pages one browses to
+EXEMPT_PREFIXES = ("holodeck/scenes/", "holodeck/lib/", "holodeck/data/")
+REDIRECT_RE = re.compile(r"http-equiv=['\"]refresh['\"]", re.I)
+META_REFRESH_URL_RE = re.compile(
+    r"<meta[^>]+http-equiv=['\"]?refresh['\"]?[^>]+content=['\"][^'\"]*url=([^'\">\s]+)",
+    re.I,
+)
+BAR_RE = re.compile(
+    r"<header class=['\"]sitebar(?: fixed)?['\"]><nav class=['\"]sitenav['\"] aria-label=['\"]Site['\"]>(.*?)</nav></header>",
+    re.S,
+)
+NAV_TAG_RE = re.compile(r"<nav\b", re.I)
+SUBNAV_RE = re.compile(r"<p\b[^>]*class=['\"][^'\"]*\bsubnav\b[^'\"]*['\"][^>]*>(.*?)</p>", re.S)
+BREADCRUMB_RE = re.compile(r"<p\b[^>]*class=['\"][^'\"]*\bbreadcrumb\b[^'\"]*['\"][^>]*>(.*?)</p>", re.S)
+A_RE = re.compile(r"<a\b([^>]*)>(.*?)</a>", re.S)
+HREF_RE = re.compile(r"<a\b[^>]*\bhref\s*=\s*(?:\"([^\"]*)\"|'([^']*)')", re.S | re.I)
+OLD_BARS = ('class="wbnav"', "<nav class='top'>", 'class="pages"')
+
+
+def _attr(attrs: str, name: str) -> str | None:
+    m = re.search(name + r"\s*=\s*(['\"])(.*?)\1", attrs)
+    return html.unescape(m.group(2)) if m else None
+
+
+def _clean_text(fragment: str) -> str:
+    txt = html.unescape(re.sub(r"<[^>]+>", "", fragment))
+    return " ".join(txt.split())
+
+
+def expected_bar_items(rel: str) -> list[tuple[str, str]]:
+    prefix = nav_prefix_for(rel)
+    out = [("⌂ " + SITE_HOME[1], prefix + SITE_HOME[2])]
+    out += [(label, prefix + idx_href) for _key, label, idx_href, _pages in SITE_SECTIONS]
+    out += [(label + " ↗", href) for _k, label, href in SITE_NAV_EXTERNAL]
+    return out
+
+
+def expected_section(rel: str) -> str:
+    sp = section_page_for(rel)
+    if sp is not None:
+        return sp[0]
+    return nav_section_for(rel)
+
+
+def _is_external_href(href: str) -> bool:
+    return bool(re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:", href))
+
+
+def _resolve_internal(site_dir: str, from_rel: str, href: str) -> str | None:
+    """Resolve an internal href from from_rel to a site-relative POSIX path, or None if missing."""
+    base = href.split("#", 1)[0].split("?", 1)[0]
+    if not base:
+        return from_rel
+    from_dir = posixpath.dirname(from_rel)
+    target_rel = posixpath.normpath(posixpath.join(from_dir, base) if from_dir else base).lstrip("/")
+    full = os.path.normpath(os.path.join(site_dir, target_rel))
+    if not (full == site_dir or full.startswith(site_dir + os.sep)):
+        return None
+    if os.path.isdir(full):
+        idx = os.path.join(full, "index.html")
+        if os.path.isfile(idx):
+            return posixpath.normpath(posixpath.join(target_rel, "index.html"))
+        return None
+    if os.path.isfile(full):
+        return target_rel
+    return None
+
+
+def check_rules_config() -> list[str]:
+    probs: list[str] = []
+    if len(SITE_SECTIONS) > 7:
+        probs.append(f"SITE_SECTIONS has {len(SITE_SECTIONS)} sections (max 7)")
+    for sec_key, _label, _idx, pages in SITE_SECTIONS:
+        if len(pages) > 9:
+            probs.append(f"section {sec_key!r} has {len(pages)} pages (max 9)")
+    return probs
+
+
+def check_page(
+    site_dir: str,
+    rel: str,
+    text: str,
+    css_cache: dict[str, str],
+) -> list[str]:
+    probs: list[str] = []
+    bars = BAR_RE.findall(text)
+    if len(bars) != 1:
+        return [f"{rel}: {len(bars)} site menus (want exactly 1)"]
+    m_body = re.search(r"<body[^>]*>\s*", text)
+    if not m_body or not text[m_body.end():].startswith("<header class='sitebar"):
+        probs.append(f"{rel}: the menu is not the first thing after <body>")
+    if text.count("class='sitenav'") + text.count('class="sitenav"') != 1:
+        probs.append(f"{rel}: more than one element of class sitenav")
+    nav_count = len(NAV_TAG_RE.findall(text))
+    if nav_count != 1:
+        probs.append(f"{rel}: {nav_count} <nav> elements (rule 1 allows only the site bar)")
+    for old in OLD_BARS:
+        if old in text:
+            probs.append(f"{rel}: an older menu is still there ({old})")
+
+    # Rule 2 & 7: top bar items, active mark, external mark on GitHub only
+    got: list[tuple[str, str]] = []
+    current: list[str] = []
+    ext_labels = {label + " ↗" for _k, label, _h in SITE_NAV_EXTERNAL}
+    for attrs, inner in A_RE.findall(bars[0]):
+        label = _clean_text(inner)
+        href = _attr(attrs, "href") or ""
+        got.append((label, href))
+        if _attr(attrs, "aria-current") is not None:
+            current.append(label)
+        if _is_external_href(href):
+            if label not in ext_labels:
+                probs.append(f"{rel}: unexpected external link in top bar: {label!r} -> {href}")
+            cls = (_attr(attrs, "class") or "").split()
+            rel_attr = (_attr(attrs, "rel") or "").split()
+            if "external" not in cls:
+                probs.append(f"{rel}: external bar link {label!r} missing class 'external'")
+            if "noopener" not in rel_attr:
+                probs.append(f"{rel}: external bar link {label!r} missing rel='noopener'")
+            if "↗" not in label:
+                probs.append(f"{rel}: external bar link {label!r} missing ↗ mark")
+            if "gh-ico" not in inner:
+                probs.append(f"{rel}: GitHub bar link missing icon")
+        else:
+            if label in ext_labels:
+                probs.append(f"{rel}: GitHub link should be external, got {href}")
+            elif _resolve_internal(site_dir, rel, href) is None:
+                probs.append(f"{rel}: menu link {label!r} -> {href} does not resolve to a file in site/")
+
+    want = expected_bar_items(rel)
+    if got != want:
+        probs.append(f"{rel}: menu items {got} differ from {want}")
+
+    section = expected_section(rel)
+    want_cur: list[str] = []
+    if section == SITE_HOME[0]:
+        want_cur = ["⌂ " + SITE_HOME[1]]
+    else:
+        sec_row = section_by_key(section)
+        if sec_row is not None:
+            want_cur = [sec_row[1]]
+    if current != want_cur:
+        probs.append(f"{rel}: marked {current}, want {want_cur} (section {section or 'none'})")
+
+    # Rule 3 & 4: level 2 section line vs breadcrumb
+    subnavs = SUBNAV_RE.findall(text)
+    crumbs = BREADCRUMB_RE.findall(text)
+    if subnavs and crumbs:
+        probs.append(f"{rel}: has both subnav and breadcrumb")
+
+    sp = section_page_for(rel)
+    sec_row = section_by_key(section) if section else None
+    is_home = rel == SITE_HOME[2]
+    is_empty_section_index = sec_row is not None and len(sec_row[3]) == 0 and rel == sec_row[2]
+
+    if is_home or is_empty_section_index:
+        if subnavs:
+            probs.append(f"{rel}: should not have a section line (found {len(subnavs)})")
+        if crumbs:
+            probs.append(f"{rel}: should not have a breadcrumb (found {len(crumbs)})")
+    elif sp is not None:
+        sec_key, page_key = sp
+        sec_row = section_by_key(sec_key)
+        assert sec_row is not None
+        if crumbs:
+            probs.append(f"{rel}: section page should not have a breadcrumb")
+        if len(subnavs) != 1:
+            probs.append(f"{rel}: section page needs exactly 1 subnav (found {len(subnavs)})")
+        else:
+            prefix = nav_prefix_for(rel)
+            sub_got: list[tuple[str, str]] = []
+            sub_cur: list[str] = []
+            for attrs, inner in A_RE.findall(subnavs[0]):
+                lab = _clean_text(inner)
+                href = _attr(attrs, "href") or ""
+                sub_got.append((lab, href))
+                if _attr(attrs, "aria-current") is not None:
+                    sub_cur.append(lab)
+                if _is_external_href(href):
+                    probs.append(f"{rel}: external link not allowed in section line: {lab!r} -> {href}")
+                elif _resolve_internal(site_dir, rel, href) is None:
+                    probs.append(f"{rel}: section line link {lab!r} -> {href} does not resolve in site/")
+            sub_want = [(lab, prefix + href) for _pk, lab, href in sec_row[3]]
+            if sub_got != sub_want:
+                probs.append(f"{rel}: section line {sub_got} differs from {sub_want}")
+            want_sub_cur = [lab for pk, lab, _h in sec_row[3] if pk == page_key]
+            if sub_cur != want_sub_cur:
+                probs.append(f"{rel}: section line marked {sub_cur}, want {want_sub_cur}")
+    else:
+        # Item page: must belong to a section and carry a breadcrumb
+        if subnavs:
+            probs.append(f"{rel}: item page should have a breadcrumb, not a section line")
+        if not sec_row:
+            probs.append(f"{rel}: item page has no section in site_common")
+        if len(crumbs) != 1:
+            probs.append(f"{rel}: item page needs exactly 1 breadcrumb (found {len(crumbs)})")
+        else:
+            parts = [p.strip() for p in re.split(r"(?:&#8250;|&rsaquo;|›)", crumbs[0]) if p.strip()]
+            if len(parts) < 2:
+                probs.append(f"{rel}: breadcrumb needs at least 2 parts, got {parts!r}")
+            else:
+                for idx, part in enumerate(parts[:-1]):
+                    links = A_RE.findall(part)
+                    if len(links) != 1:
+                        probs.append(f"{rel}: breadcrumb part {idx + 1} must be a single link, got {part!r}")
+                        continue
+                    attrs, inner = links[0]
+                    lab = _clean_text(inner)
+                    href = _attr(attrs, "href") or ""
+                    if _is_external_href(href):
+                        probs.append(f"{rel}: external link in breadcrumb: {href}")
+                    else:
+                        resolved = _resolve_internal(site_dir, rel, href)
+                        if resolved is None:
+                            probs.append(f"{rel}: breadcrumb link {lab!r} -> {href} does not resolve in site/")
+                        elif idx == 0 and sec_row is not None:
+                            if lab != sec_row[1] or resolved != sec_row[2]:
+                                probs.append(
+                                    f"{rel}: breadcrumb first link ({lab!r} -> {resolved}) "
+                                    f"should be ({sec_row[1]!r} -> {sec_row[2]})"
+                                )
+                if A_RE.search(parts[-1]):
+                    probs.append(f"{rel}: breadcrumb last part must not be a link: {parts[-1]!r}")
+
+    # Stylesheet & theme toggle checks (Rule 7 external CSS rule + menu CSS)
+    page_dir = os.path.dirname(os.path.join(site_dir, rel))
+    css_texts: list[str] = []
+    m_inline = re.search(r"<style id=['\"]sitenav-css['\"]>(.*?)</style>", text, re.S)
+    if m_inline:
+        css_texts.append(m_inline.group(1))
+    for href in re.findall(r"<link rel='stylesheet' href='([^']+)'", text) + re.findall(
+        r'<link rel="stylesheet" href="([^"]+)"', text
+    ):
+        path = os.path.normpath(os.path.join(page_dir, href))
+        if path not in css_cache:
+            css_cache[path] = open(path, encoding="utf-8").read() if os.path.isfile(path) else ""
+        if css_cache[path]:
+            css_texts.append(css_cache[path])
+    combined_css = "\n".join(css_texts)
+    if "header.sitebar" not in combined_css:
+        probs.append(f"{rel}: the menu's stylesheet is missing")
+    elif 'a[href^="http"]' not in combined_css or ("\\2197" not in combined_css and "↗" not in combined_css):
+        probs.append(f"{rel}: stylesheet missing Rule 7 external link ↗ rule")
+    if "id='wbtheme'" not in bars[0] or "localStorage.setItem('eu-theme'" not in text:
+        probs.append(f"{rel}: the theme button or its script is missing")
+    return probs
+
+
+def check_reachability(
+    site_dir: str,
+    pages: dict[str, str],
+    redirects: dict[str, str],
+) -> list[str]:
+    """Rule 5: BFS from index.html reaches every non-redirect page within 2 (section) or 3 (item) clicks."""
+    probs: list[str] = []
+    home = SITE_HOME[2]
+    if home not in pages:
+        return [f"missing homepage {home}"]
+
+    def follow_target(from_rel: str, href: str) -> str | None:
+        if not href or href.startswith("#") or _is_external_href(href):
+            return None
+        res = _resolve_internal(site_dir, from_rel, href)
+        if res is None or not res.endswith(".html"):
+            return None
+        seen: set[str] = set()
+        cur = res
+        while cur in redirects:
+            if cur in seen:
+                return None
+            seen.add(cur)
+            nxt = _resolve_internal(site_dir, cur, redirects[cur])
+            if nxt is None or not nxt.endswith(".html"):
+                return None
+            cur = nxt
+        return cur if cur in pages else None
+
+    adj: dict[str, set[str]] = {}
+    for rel, text in pages.items():
+        targets: set[str] = set()
+        for m in HREF_RE.finditer(text):
+            href = html.unescape(m.group(1) if m.group(1) is not None else m.group(2))
+            tgt = follow_target(rel, href)
+            if tgt and tgt != rel:
+                targets.add(tgt)
+        adj[rel] = targets
+
+    dist: dict[str, int] = {home: 0}
+    q: collections.deque[str] = collections.deque([home])
+    while q:
+        u = q.popleft()
+        d = dist[u]
+        for v in adj.get(u, ()):
+            if v not in dist:
+                dist[v] = d + 1
+                q.append(v)
+
+    section_idx_pages = {idx_href for _k, _l, idx_href, _p in SITE_SECTIONS}
+    for rel in sorted(pages):
+        if rel not in dist:
+            probs.append(f"{rel}: unreachable from {home} (orphan page)")
+            continue
+        is_sec = rel == home or rel in section_idx_pages or section_page_for(rel) is not None
+        limit = 2 if is_sec else 3
+        if dist[rel] > limit:
+            probs.append(f"{rel}: {dist[rel]} clicks from {home} (max {limit})")
+    return probs
+
+
+def check_site_nav(site_dir: str) -> tuple[int, list[str]]:
+    """(pages checked, problems)."""
+    probs: list[str] = check_rules_config()
+    css_cache: dict[str, str] = {}
+    pages: dict[str, str] = {}
+    redirects: dict[str, str] = {}
+
+    for dp, dns, fns in os.walk(site_dir):
+        dns.sort()
+        for fn in sorted(fns):
+            if not fn.endswith(".html"):
+                continue
+            rel = os.path.relpath(os.path.join(dp, fn), site_dir).replace(os.sep, "/")
+            if rel.startswith(EXEMPT_PREFIXES):
+                continue
+            text = open(os.path.join(dp, fn), encoding="utf-8", errors="replace").read()
+            if REDIRECT_RE.search(text[:2000]):
+                m = META_REFRESH_URL_RE.search(text[:2048])
+                if m:
+                    redirects[rel] = html.unescape(m.group(1))
+                continue
+            pages[rel] = text
+            probs += check_page(site_dir, rel, text, css_cache)
+
+    if pages:
+        probs += check_reachability(site_dir, pages, redirects)
+    return len(pages), probs
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--site", default=os.path.join(ROOT, "site"))
+    a = ap.parse_args(argv)
+    n, probs = check_site_nav(a.site)
+    if n == 0:
+        print("check_site_nav: no pages found; build the site first (tools/build_site.sh)")
+        return 1
+    if probs:
+        print(f"check_site_nav: {len(probs)} problem(s) in {n} pages:")
+        for p in probs[:80]:
+            print("  " + p)
+        if len(probs) > 80:
+            print(f"  ... and {len(probs) - 80} more")
+        return 1
+    print(
+        f"check_site_nav: {n} pages pass Rules 1-9 "
+        "(one bar, uniform section lines, breadcrumbs on items, external marks, reachable from index)."
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -8,110 +8,11 @@ name -> holodeck scene). Run from anywhere: python3 scripts/webbook.py"""
 import json, os, re, subprocess, sys, tempfile, html
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.join(root, 'tools'))
+import site_common   # the site's one menu, its stylesheet and the theme button (tools/site_common.py)
 SITE = root + '/site'   # the pages are written here, as GitHub Pages serves them (not tracked; tools/build_site.sh)
-# the base page style (colours of both themes, body type); taken over from the retired scripts/spine.py
-CSS = """
-:root { --bg:#fbfaf7; --fg:#1c1b19; --muted:#6b675f; --line:#dcd8cf; --panel:#f3f0e9; --lean:#1f7a4d; --acc:#7a4b1f; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#16161a; --fg:#e8e6e1; --muted:#9a968d; --line:#33333b; --panel:#1e1e24; --lean:#5fd39a; --acc:#e0a66b; } }
-:root[data-theme="dark"] { --bg:#16161a; --fg:#e8e6e1; --muted:#9a968d; --line:#33333b; --panel:#1e1e24; --lean:#5fd39a; --acc:#e0a66b; }
-* { box-sizing: border-box; } html { scroll-behavior: smooth; }
-body { margin:0; background:var(--bg); color:var(--fg); font: 17px/1.6 Georgia, 'Iowan Old Style', 'Times New Roman', serif; }
-.wrap { display:grid; grid-template-columns: 17rem minmax(0, 46rem); gap: 2.5rem; max-width: 68rem; margin: 0 auto; padding: 1.5rem 1rem 6rem; }
-nav { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow:auto; font: 13px/1.4 -apple-system, 'Helvetica Neue', Arial, sans-serif; }
-nav h2 { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 1.1em 0 .3em; }
-nav a { display:block; color: inherit; text-decoration:none; padding: 2px 0 2px 8px; border-left: 2px solid transparent; }
-nav a:hover { border-left-color: var(--acc); } nav a.empty { color: var(--muted); }
-nav .ch { font-weight: 600; margin-top: .8em; padding-left: 0; }
-header h1 { font-size: 2rem; line-height: 1.2; margin: .2em 0 .2em; } header .sub { font-size: 1.15rem; margin: 0 0 .4em; } header .by { color: var(--muted); font-style: italic; }
-.abstract { border-left: 3px solid var(--line); padding-left: 1rem; color: var(--fg); }
-h1.part { font-size: 1.15rem; letter-spacing: .06em; text-transform: uppercase; margin: 4rem 0 0; padding: .6rem 0; border-top: 3px solid var(--line); border-bottom: 1px solid var(--line); }
-.navpart { font-size: .72rem; letter-spacing: .05em; text-transform: uppercase; margin: .9rem 0 .2rem; opacity: .7; }
-h2.chapter { font-size: 1.45rem; margin: 3.2rem 0 .4rem; padding-top: 1rem; border-top: 1px solid var(--line); }
-table.tab { border-collapse: collapse; margin: 1rem 0; font-size: .95em; } table.tab th, table.tab td { text-align: left; padding: .3rem .9rem .3rem 0; border-bottom: 1px solid var(--line); vertical-align: top; } table.tab th { font: 600 13px/1.4 -apple-system, 'Helvetica Neue', Arial, sans-serif; color: var(--muted); }
-h3 { font-size: 1.15rem; line-height: 1.35; margin: 2.2rem 0 .5rem; } h4 { font-size: 1rem; margin: 1.4rem 0 .3rem; }
-.num { color: var(--muted); font-weight: 400; margin-right: .5em; font-variant-numeric: tabular-nums; }
-main a { color: var(--acc); } p { margin: .7em 0; } .lead { font-size: 1.02em; }
-.todo { color: var(--muted); font-style: italic; border: 1px dashed var(--line); border-radius: 6px; padding: .5em .8em; font-size: .92em; }
-.box { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: .7rem 1rem; margin: 1rem 0; font: 14px/1.5 -apple-system, 'Helvetica Neue', Arial, sans-serif; }
-.box h5 { margin: 0 0 .3em; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.box ul { margin: .2em 0; padding-left: 0; list-style: none; } .box li { margin: .35em 0; }
-.lev { font-size: 11px; padding: 0 6px; border-radius: 8px; border: 1px solid var(--line); white-space: nowrap; margin-right: .4em; }
-.lev-lean { color: var(--lean); border-color: var(--lean); } .lev-reading { border-style: dashed; color: var(--muted); }
-.note { color: var(--muted); } .ptr, .recs { font-size: 12px; color: var(--muted); } .ptr a, .recs a { color: inherit; }
-dl.terms { margin: .2em 0; } dl.terms dt { font-weight: 600; float: left; clear: left; margin-right: .5em; } dl.terms dd { margin: 0 0 .3em 0; }
-.meter { display:flex; height: 8px; border-radius: 4px; overflow:hidden; border: 1px solid var(--line); margin: .4em 0 .2em; }
-.meter i { display:block; } .m-lean { background: var(--lean); } .m-exact { background: var(--acc); } .m-numeric { background: var(--acc); opacity:.55; } .m-reading { background: var(--line); }
-.small { font: 13px/1.45 -apple-system, 'Helvetica Neue', Arial, sans-serif; color: var(--muted); }
-.fig { margin: 1.4rem 0; } .fig svg { max-width: 100%; height: auto; } .fig h4 { margin: 0 0 .4em; } .moves a { color: var(--acc); } .fig figcaption { font: 13px/1.45 -apple-system, 'Helvetica Neue', Arial, sans-serif; color: var(--muted); margin-top: .4em; }
-.cite { font-size: .85em; } .missing { color: #c0392b; font-size: .85em; } ol.refs { font: 14px/1.5 -apple-system, 'Helvetica Neue', Arial, sans-serif; padding-left: 2em; } ol.refs li { margin: .4em 0; }
-.math.display { display:block; margin: .8em 0; overflow-x:auto; } code { font-size: .88em; }
-@media (max-width: 860px) { .wrap { grid-template-columns: minmax(0,1fr); } nav { position: static; max-height: none; } }
-@media print { nav { display:none; } .wrap { display:block; } .box { break-inside: avoid; } }
-"""
-EXTRA = """
-:root { --link:#8f4f12; --blank:#a03c14; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --link:#e6ad72; --blank:#e3876a; } }
-:root[data-theme="dark"] { --link:#e6ad72; --blank:#e3876a; }
-.wb a, .wb a:visited { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; text-decoration-color: color-mix(in srgb, var(--link) 35%, transparent); }
-.wb a:hover { text-decoration-color: var(--link); }
-.wb a[role="doc-biblioref"], .wb .citation a { text-decoration: none; }
-.wbtheme { margin-left: auto; font: 12px/1 -apple-system, 'Helvetica Neue', Arial, sans-serif; color: var(--muted); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; cursor: pointer; }
-.wbtheme:hover { color: var(--fg); border-color: var(--muted); }
-.wb div.center { text-align: center; font-size: 0.92em; margin: 0.6rem 0 1.2rem; }
-.wbtop { max-width: 72rem; margin: 0 auto; padding: 0 1.2rem; }
-.wbpage { display: grid; grid-template-columns: minmax(0, 46rem); justify-content: center; gap: 0 3.5rem; max-width: 72rem; margin: 0 auto; padding: 0 1.2rem 6rem; }
-@media (min-width: 1100px) { .wbpage.hastoc { grid-template-columns: 15rem minmax(0, 46rem); } }
-.wb { min-width: 0; }
-details.wbtoc { font: 13px/1.45 -apple-system, 'Helvetica Neue', Arial, sans-serif; margin: .4rem 0 1rem; }
-details.wbtoc > summary { cursor: pointer; color: var(--muted); font-size: 11px; letter-spacing: .07em; text-transform: uppercase; margin-bottom: .4rem; }
-@media (min-width: 1100px) { details.wbtoc { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; margin: 2.2rem 0 0; padding-right: .4rem; } }
-.wbtoc ul { list-style: none; margin: 0; padding: 0; }
-.wbtoc li a, .wbtoc li a:visited { display: block; color: var(--fg); opacity: .78; text-decoration: none; padding: 2px 0 2px 8px; border-left: 2px solid transparent; }
-.wbtoc li a:hover, .wbtoc li a.here { opacity: 1; border-left-color: var(--acc); }
-.wbtoc li.t1 a { font-weight: 600; opacity: .95; margin-top: .55rem; }
-.wbtoc li.k-part a { text-transform: uppercase; letter-spacing: .05em; font-size: 11.5px; margin-top: 1rem; }
-.wbtoc li.t2 a { padding-left: 16px; } .wbtoc li.k-chapter a { padding-left: 8px; font-weight: 600; margin-top: .35rem; }
-.wbtoc li.t3 a { padding-left: 20px; font-size: 12.5px; }
-.wbtoc .num { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: .25em; }
-.wbtoc details.wbch > summary { list-style: none; cursor: default; position: relative; }
-.wbtoc details.wbch > summary::-webkit-details-marker { display: none; }
-.wbtoc details.wbch > summary::before { content: '\\25B8'; position: absolute; left: -6px; top: 3px; font-size: 10px; color: var(--muted); cursor: pointer; transition: transform .15s; }
-.wbtoc details.wbch[open] > summary::before { transform: rotate(90deg); }
-.wbtoc details.wbch > ul { margin-bottom: .3rem; }
-h1.title { font-size: 2.05rem; line-height: 1.22; margin: 1.6rem 0 .7rem; letter-spacing: -.01em; }
-p.subtitle { font-size: 1.28rem; line-height: 1.38; margin: -.2rem 0 1rem; color: var(--fg); opacity: .86; }
-p.author { color: var(--muted); font-style: italic; margin: 0 0 1.4rem; }
-.wb h2 { font-size: 1.5rem; line-height: 1.25; margin: 3.2rem 0 .8rem; padding-top: 1rem; border-top: 1px solid var(--line); }
-.wb h2.chapter { font-size: 1.75rem; margin-top: 3.6rem; }
-.wb h2.part { font-size: 1.05rem; letter-spacing: .09em; text-transform: uppercase; text-align: center; margin: 5rem 0 1.4rem; padding: 1.1rem 0; border-top: 3px double var(--line); border-bottom: 1px solid var(--line); }
-.wb h3 { font-size: 1.22rem; line-height: 1.3; margin: 2.4rem 0 .55rem; }
-.wb h4 { font-size: 1.05rem; margin: 1.7rem 0 .4rem; }
-.wb h2 .num, .wb h3 .num, .wb h4 .num { color: var(--muted); font-weight: 400; margin-right: .5em; font-variant-numeric: tabular-nums; }
-.wb h2.part .num { display: block; font-size: .8rem; margin: 0 0 .3rem; }
-.wb .runin strong { font-weight: 700; }
-.wb p { margin: .75em 0; hyphens: auto; -webkit-hyphens: auto; }
-.wb ul, .wb ol { padding-left: 1.4rem; } .wb li { margin: .25em 0; }
-.wb mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: .15em 0; }
-.wb table { margin: 1.2rem 0; } .wb th { font: 600 12.5px/1.4 -apple-system, 'Helvetica Neue', Arial, sans-serif; color: var(--muted); text-align: left; border-bottom: 1.5px solid var(--muted); vertical-align: bottom; }
-.wb td { vertical-align: top; } .wb tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--panel) 70%, transparent); }
-.wb figure { margin: 1.6rem 0; text-align: center; } .wb figcaption { text-align: left; margin-top: .5rem; }
-.wb #refs { font-size: 14px; } .wb hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
-
-.wbnav { font: 13px/1.4 -apple-system, 'Helvetica Neue', Arial, sans-serif; display:flex; flex-wrap:wrap; gap:.4rem .9rem; padding:.7rem 0; border-bottom:1px solid var(--line); margin-bottom:1rem; }
-.wbnav a, .wbnav a:visited { color: var(--acc); text-decoration:none; } .wbnav b { color: var(--fg); }
-.wbnav .pdf { color: var(--muted); font-size: 12px; }
-.wbnav a.home, .wbnav a.home:visited { color: var(--fg); font-weight: 600; margin-right: .6rem; }
-.wbmk { font: 11px/1 -apple-system, Arial, sans-serif; color: var(--muted); white-space: nowrap; }
-.wbmk a { color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--muted); }
-.wbmk-L { color: var(--lean); } .wbmk-L a { color: var(--lean); border-color: var(--lean); }
-.wbblank { color: var(--blank); font: 12px -apple-system, Arial, sans-serif; } .wbline { display:inline-block; width:2.2em; border-bottom:1px solid var(--blank); }
-figure.wbfig { margin: 1.4rem 0; } figure.wbfig img { background:#fff; } figcaption { font-size: 14px; color: var(--muted); }
-.livecap { font: 12px -apple-system, Arial, sans-serif; color: var(--muted); margin-top:.3rem; }
-table { border-collapse: collapse; font-size: 14px; display:block; overflow-x:auto; } th, td { padding: .2rem .5rem; border-bottom: 1px solid var(--line); }
-.csl-entry { display:flex; gap:.5rem; font-size:14px; margin:.25rem 0; } .csl-left-margin { min-width:2.8em; color: var(--muted); }
-.citation a { text-decoration:none; }
-h1.title { font-size: 1.8rem; } .quote, blockquote { border-left: 3px solid var(--line); margin-left:0; padding-left:1rem; color: var(--muted); }
-"""
+# All webbook styles live in SITE_CSS (tools/site_common.py) so every page uses the house style.
 
 # Citations: pandoc --citeproc on paper/refs.bib, numbered in order of first citation (as BibTeX's unsrt does in the PDFs).
 # No CSL file ships with pandoc offline, so the style is kept here and written next to the temporary input.
@@ -144,33 +45,25 @@ CSL = """<?xml version="1.0" encoding="utf-8"?>
 
 REPO_URL = 'https://github.com/modemuser/physics'   # home: the repository, where the README is the front door
 
-def nav(page):
-    items = [('physics', 'index.html', None, 'home'), ('the note', 'note.html', 'paper/note.pdf', 'note'), ('the letter', 'letter.html', 'paper/letter.pdf', 'letter'),
-             ('the article', 'article.html', 'paper/article.pdf', 'article'), ('the book', 'book.html', 'paper/book.pdf', 'book')]
-    if os.path.exists(root + '/paper/questions.tex'): items.append(('questions', 'questions.html', 'paper/questions.pdf', 'questions'))
-    if os.path.exists(root + '/HOW-IT-WAS-MADE.md'): items.append(('how it was made', 'how-it-was-made.html', None, 'made'))
-    if HOLO: items += [('the illustrated article', 'article-illustrated.html', None, 'article-illustrated'), ('the holodeck', 'holodeck/index.html', None, '')]
-    else: items += [('see', 'holodeck/index.html', None, '')]
-    items += [('sheets', 'sheets/index.html', None, ''), ('status', 'status/index.html', None, ''),
-              ('the map', 'one-map.html', None, ''), ('claims', 'claims/index.html', None, ''),
-              ('GitHub', REPO_URL, None, 'repo')]
-    out = ''
-    # with a version (CI writes paper/version.tex) the PDFs carry their download names (10 Dec):
-    # paper/Exceptional-Universe-<Level>-<version>.pdf; without one, the local build's paper/<level>.pdf
+def nav(page, out_name):
+    """The site's one menu (tools/site_common.site_nav) and the section line from SITE_SECTIONS, plus any page-specific PDF action."""
+    sec = site_common.nav_section_for(out_name)
     vf = os.path.join(root, 'paper', 'version.tex')
     ver = re.search(r'\\paperversion\}\{([^}]*)\}', open(vf).read()).group(1) if os.path.exists(vf) else None
-    for name, href, pdf, key in items:
-        if key == 'home':
-            out += f'<a class="home" href="{href}" title="front page">&#8962; {name}</a>'; continue
-        if key == 'repo':
-            out += f'<a href="{href}" title="the repository: code, proofs, records and the README">{name}</a>'; continue
-        out += f'<b>{name}</b>' if key == page else f'<a href="{href}">{name}</a>'
-        if pdf and ver:
-            stem = pdf[len('paper/'):-len('.pdf')]
-            pdf = f'paper/Exceptional-Universe-{stem[:1].upper()}{stem[1:]}-{ver}.pdf'
-        if pdf: out += f' <a class="pdf" href="{pdf}">(PDF)</a>'
-    out += '<button class="wbtheme" id="wbtheme" type="button" title="switch between the light and the dark theme"></button>'
-    return f'<div class="wbnav">{out}</div>'
+    pdf_action = ''
+    if page in ('note', 'letter', 'article', 'book', 'questions'):
+        label = page[:1].upper() + page[1:]
+        plain_pdf = f'paper/{page}.pdf'
+        named_pdf = f'paper/Exceptional-Universe-{label}-{ver}.pdf' if ver else None
+        if named_pdf and os.path.exists(os.path.join(root, named_pdf)):
+            href = named_pdf
+        elif os.path.exists(os.path.join(root, plain_pdf)):
+            href = plain_pdf
+        else:
+            href = f'{REPO_URL}/releases/latest/download/Exceptional-Universe-{label}.pdf'
+        pdf_action = f"<a class='page-action' href='{html.escape(href)}'>PDF of this page</a>"
+    cur_key = 'article' if page == 'article-illustrated' else page
+    return site_common.site_nav(active=sec, prefix=''), site_common.section_line(sec, current_key=cur_key, prefix=''), pdf_action
 
 def balanced(s, i):
     """s[i] == '{'; return index after the matching '}'."""
@@ -232,34 +125,56 @@ def pre(tex):
             out += '\\href{#wbblank-' + a + '}{' + (b if b.strip() != '\\relax' else '') + '}'; i = e2
     return out
 
+def _prep_markdown(raw_md: str) -> tuple[str, str]:
+    """Extract leading '# Title' and promote '##' -> '#', '###' -> '##' outside fenced code blocks."""
+    lines = raw_md.splitlines(keepends=True)
+    md_title = ''
+    out = []
+    in_fence = False
+    for idx, ln in enumerate(lines):
+        if idx == 0 and ln.startswith('# '):
+            md_title = ln[2:].strip()
+            continue
+        if ln.lstrip().startswith('```'):
+            in_fence = not in_fence
+            out.append(ln)
+            continue
+        if not in_fence and ln.startswith('##'):
+            ln = ln[1:]
+        out.append(ln)
+    return md_title, ''.join(out)
+
+
 def build(tex_name, out_name, page, title):
     md = tex_name.endswith('.md')   # a Markdown page at the repository's root (HOW-IT-WAS-MADE.md), else a paper in paper/
     src = f'{root}/{tex_name}' if md else f'{root}/paper/{tex_name}'
-    tex = open(src).read() if md else pre(open(src).read())
+    raw_src = open(src).read()
+    md_title = ''
+    if md:
+        md_title, tex = _prep_markdown(raw_src)
+    else:
+        tex = pre(raw_src)
     d = tempfile.mkdtemp()
     inp = d + ('/in.md' if md else '/in.tex')
     open(inp, 'w').write(tex)
     live = {k: v for k, v in json.load(open(root + '/scripts/webbook_live.json')).items() if os.path.exists(root + '/' + v)}   # a live figure only where its page is here
     meta = {'wblive': live}; json.dump(meta, open(d + '/meta.json', 'w'))
+    menu, sublinks, pdf_action = nav(page, out_name)
+    h1_id = ' id="method"' if page == 'method' else (' id="how-this-was-made"' if page == 'made' else '')
     tpl = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
-<script>try {{ var t = localStorage.getItem('eu-theme'); if (t) document.documentElement.setAttribute('data-theme', t); }} catch (e) {{}}</script>
-<style>{CSS}{EXTRA}</style>
+{site_common.theme_init_script()}
+<link rel="stylesheet" href="site.css">
 $math$
 $for(header-includes)$$header-includes$$endfor$
-</head><body><div class="wbtop">
-{nav(page)}
-<script>(function () {{ var b = document.getElementById('wbtheme'), r = document.documentElement;
-  function now() {{ return r.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }}
-  function say() {{ b.textContent = now() === 'dark' ? '\u2600 light' : '\u263E dark'; }}
-  b.onclick = function () {{ var t = now() === 'dark' ? 'light' : 'dark'; r.setAttribute('data-theme', t); try {{ localStorage.setItem('eu-theme', t); }} catch (e) {{}} say(); }};
-  say(); }})();</script>
-</div>
+</head><body>
+{menu}
 <div class="wbpage$if(wbtoc)$ hastoc$endif$">
 $if(wbtoc)$<details class="wbtoc" id="wbtoc"><summary>Contents</summary>$wbtoc$</details>$endif$
 <article class="wb">
-$if(title)$<h1 class="title">$title$</h1>$endif$
+$if(title)$<div class="title-row"><h1 class="title"{h1_id}>$title$</h1>{pdf_action}</div>$endif$
+{sublinks}
 $if(author)$<p class="author">$for(author)$$author$$endfor$</p>$endif$
 $body$
 <p class="livecap">Generated by scripts/webbook.py from {tex_name if md else 'paper/' + tex_name}; never edit by hand.{'' if md else ' Marks: L proven in Lean, C computed exactly, D computed in digits; each links to the index of records.'}</p>
@@ -274,16 +189,19 @@ $body$
     if (best === cur) return; if (cur !== null && links[cur]) links[cur].classList.remove('here'); cur = best;
     if (best >= 0) {{ links[best].classList.add('here'); var ch = links[best].closest('details.wbch'); if (ch !== auto) {{ if (auto && !auto.dataset.kept) auto.open = false; if (ch && !ch.open) {{ ch.open = true; auto = ch; }} else auto = null; }} if (wide.matches) {{ var lr = links[best].getBoundingClientRect(), tr = t.getBoundingClientRect(); if (lr.top < tr.top + 30 || lr.bottom > tr.bottom - 30) t.scrollTop += lr.top - tr.top - tr.height / 3; }} }} }}
   addEventListener('scroll', spy, {{ passive: true }}); spy(); }})();</script>
+{site_common.theme_toggle_script()}
 </body></html>'''
     open(d + '/tpl.html', 'w').write(tpl)
     open(d + '/numeric.csl', 'w').write(CSL)
     # metadata for the Lua filter
     open(d + '/meta.yaml', 'w').write('---\nwblive:\n' + ''.join(f'  {k}: "{v}"\n' for k, v in live.items()) + '---\n')
     cmd = ['pandoc', '-f', 'markdown' if md else 'latex+raw_tex', '-t', 'html5', '--math-method=mathjax', '--template', d + '/tpl.html', '--metadata-file', d + '/meta.yaml',
-           '-M', 'wbkind=' + ('essay' if md else 'book' if page == 'book' else 'paper'),
+           '-M', 'wbkind=' + ('essay' if md else 'book' if page == 'book' else 'questions' if page == 'questions' else 'paper'),
            '--lua-filter', root + '/scripts/webbook.lua',
            '--citeproc', '--bibliography', root + '/paper/refs.bib', '--csl', d + '/numeric.csl',
            '-M', 'reference-section-title=References', '-M', 'link-citations=true', '--wrap=none', '-o', f'{SITE}/{out_name}', inp]
+    if md and md_title:
+        cmd.extend(['-M', f'title={md_title}'])
     r = subprocess.run(cmd, capture_output=True, text=True, cwd=root)
     if r.stderr.strip(): print(r.stderr.strip(), file=sys.stderr)
     if r.returncode: sys.exit(r.returncode)
@@ -291,12 +209,116 @@ $body$
     # the contact address: plain in the PDFs, put together in the browser here so that harvesters do not read it in the source
     t = t.replace('WBMAILTOKEN', f'<a class="wbmail" href="#" data-m="{CONTACT[::-1]}">e-mail</a>'
                   '<script>document.querySelectorAll("a.wbmail").forEach(function (a) { var m = a.dataset.m.split("").reverse().join(""); a.href = "mai" + "lto:" + m; a.textContent = m; });</script>')
-    t = re.sub(r'<h1 class="title">(.*?)<br />\s*(.*?)</h1>', r'<h1 class="title">\1</h1>\n<p class="subtitle">\2</p>', t, count=1, flags=re.S)
+    t = re.sub(
+        r'<div class="title-row"><h1 class="title"([^>]*)>(.*?)<br />\s*(.*?)</h1>(.*?)</div>',
+        r'<div class="title-row"><h1 class="title"\1>\2</h1>\4</div>\n<p class="subtitle">\3</p>',
+        t, count=1, flags=re.S,
+    )
     t = re.sub(r'(src=")(?:\./)?figures/([^"]+?)\.pdf"', lambda m: f'{m.group(1)}paper/figures/{m.group(2)}.svg"', t)
+    t = re.sub(r'<table\b.*?</table>', lambda m: f'<div class="table-scroll">{m.group(0)}</div>', t, flags=re.S)
     if page == 'book':
         t = apply_chapter_keys(t)
     t = apply_anchor_aliases(t, page)
+    if page == 'method':
+        t = link_method_checks(t)
     open(f'{SITE}/{out_name}', 'w').write(t)
+
+
+METHOD_CHECK_LINKS = (
+    ('<code>test_config</code>', f'{REPO_URL}/blob/main/src/python/physics/tests/test_config.py'),
+    ('<code>test_numbers</code>', f'{REPO_URL}/blob/main/src/python/physics/tests/test_numbers.py'),
+    ('<code>test_sides</code>', f'{REPO_URL}/blob/main/src/python/physics/tests/test_sides.py'),
+    ('<code>lake build</code>', f'{REPO_URL}/blob/main/lakefile.toml'),
+    ('the axiom check', f'{REPO_URL}/blob/main/tools/check_axioms.py'),
+    ('<code>physics/config.py</code>', f'{REPO_URL}/blob/main/src/python/physics/config.py'),
+    ('<code>physics.codata</code>', f'{REPO_URL}/blob/main/src/python/physics/codata.py'),
+    ('<code>particles.measured</code>', f'{REPO_URL}/blob/main/src/python/physics/particles/measured.py'),
+    ('<code>atoms.measured</code>', f'{REPO_URL}/blob/main/src/python/physics/atoms/measured.py'),
+    ('<code>nuclei.measured</code>', f'{REPO_URL}/blob/main/src/python/physics/nuclei/measured.py'),
+    ('<code>spacetime.measured</code>', f'{REPO_URL}/blob/main/src/python/physics/spacetime/measured.py'),
+    ('<code>particles/pdg_views.py</code>', f'{REPO_URL}/blob/main/src/python/physics/particles/pdg_views.py'),
+    ('the atoms against NIST', f'{REPO_URL}/blob/main/src/python/physics/atoms/valence.py'),
+    ('the nuclear chart against the IAEA', f'{REPO_URL}/blob/main/src/python/physics/nuclei/chart.py'),
+    ('<code>sims/runNNNN/lab_notes.md</code>', f'{REPO_URL}/tree/main/sims'),
+    ('<code>/claims/&lt;ID&gt;.html</code>', 'claims/index.html'),
+)
+
+METHOD_CODE_LINKS = (
+    ('<code>src/python/physics</code>', f'{REPO_URL}/tree/main/src/python/physics'),
+    ('<code>physics/sides.py</code>', f'{REPO_URL}/blob/main/src/python/physics/sides.py'),
+    ('<code>e8</code>', f'{REPO_URL}/tree/main/src/python/physics/e8'),
+    ('<code>alphabet</code>', f'{REPO_URL}/blob/main/src/python/physics/alphabet.py'),
+    ('<code>units</code>', f'{REPO_URL}/blob/main/src/python/physics/units.py'),
+    ('<code>machine</code>', f'{REPO_URL}/tree/main/src/python/physics/machine'),
+    ('<code>particles</code>', f'{REPO_URL}/tree/main/src/python/physics/particles'),
+    ('<code>modem</code>', f'{REPO_URL}/tree/main/src/python/physics/modem'),
+    ('<code>stack</code>', f'{REPO_URL}/tree/main/src/python/physics/stack'),
+    ('<code>spacetime</code>', f'{REPO_URL}/tree/main/src/python/physics/spacetime'),
+    ('<code>observer</code>', f'{REPO_URL}/blob/main/src/python/physics/observer.py'),
+    ('<code>universe</code>', f'{REPO_URL}/blob/main/src/python/physics/universe.py'),
+    ('<code>atoms</code>', f'{REPO_URL}/tree/main/src/python/physics/atoms'),
+    ('<code>nuclei</code>', f'{REPO_URL}/tree/main/src/python/physics/nuclei'),
+    ('<code>molecules</code>', f'{REPO_URL}/tree/main/src/python/physics/molecules'),
+    ('<code>light</code>', f'{REPO_URL}/tree/main/src/python/physics/light'),
+    ('<code>quantum</code>', f'{REPO_URL}/tree/main/src/python/physics/quantum'),
+    ('<code>thermo</code>', f'{REPO_URL}/tree/main/src/python/physics/thermo'),
+    ('<code>config</code>', f'{REPO_URL}/blob/main/src/python/physics/config.py'),
+    ('<code>bus</code>', f'{REPO_URL}/blob/main/src/python/physics/bus.py'),
+    ('<code>codata.py</code>', f'{REPO_URL}/blob/main/src/python/physics/codata.py'),
+    ('<code>registry/data/</code>', f'{REPO_URL}/tree/main/registry/data'),
+    ('<code>physics/tests/</code>', f'{REPO_URL}/tree/main/src/python/physics/tests'),
+    ('<code>tests/laws/</code>', f'{REPO_URL}/tree/main/src/python/physics/tests/laws'),
+    ('<code>tests/NOT_TESTED.md</code>', f'{REPO_URL}/blob/main/src/python/physics/tests/NOT_TESTED.md'),
+    ('<code>src/lean/</code>', f'{REPO_URL}/tree/main/src/lean'),
+    ('<code>Physics</code>', f'{REPO_URL}/tree/main/src/lean/Physics'),
+    ('<code>Reached</code>', f'{REPO_URL}/tree/main/src/lean/Reached'),
+    ('<code>Laws</code>', f'{REPO_URL}/tree/main/src/lean/Laws'),
+    ('<code>Mixed</code>', f'{REPO_URL}/tree/main/src/lean/Mixed'),
+    ('<code>Contrib</code>', f'{REPO_URL}/tree/main/src/lean/Contrib'),
+    ('<code>registry/</code>', f'{REPO_URL}/tree/main/registry'),
+    ('<code>results/*.jsonl</code>', f'{REPO_URL}/tree/main/registry/results'),
+    ('<code>established.json</code>', f'{REPO_URL}/blob/main/registry/established.json'),
+    ('<code>headlines.json</code>', f'{REPO_URL}/blob/main/registry/headlines.json'),
+    ('<code>sheets/</code>', f'{REPO_URL}/tree/main/sheets'),
+    ('<code>tools/</code>', f'{REPO_URL}/tree/main/tools'),
+    ('<code>physics/machine_sheet.py</code>', f'{REPO_URL}/blob/main/src/python/physics/machine_sheet.py'),
+    ('<code>physics/universe.py</code>', f'{REPO_URL}/blob/main/src/python/physics/universe.py'),
+    ('<code>physics/tests/laws/test_established.py</code>', f'{REPO_URL}/blob/main/src/python/physics/tests/laws/test_established.py'),
+)
+
+
+def _replace_outside_links(html_text: str, repls: tuple[tuple[str, str], ...]) -> str:
+    parts = re.split(r'(<a\b[^>]*>.*?</a>|<pre\b[^>]*>.*?</pre>)', html_text, flags=re.S)
+    for i in range(0, len(parts), 2):
+        seg = parts[i]
+        for target, url in repls:
+            if target in seg:
+                seg = seg.replace(target, f'<a href="{html.escape(url)}">{target}</a>')
+        parts[i] = seg
+    return ''.join(parts)
+
+
+def link_method_checks(html_text: str) -> str:
+    """Wrap the code section in <section id='code'> and link checks and code paths to their GitHub sources."""
+    code_hdr = '<h2 class="section" id="the-code-a-generator-with-the-world-as-its-test-suite">'
+    next_hdr = '<h2 class="section" id="four-lengths-of-text">'
+    c_start = html_text.find(code_hdr)
+    if c_start >= 0:
+        c_end = html_text.find(next_hdr, c_start)
+        if c_end < 0:
+            c_end = html_text.find('<p class="livecap">', c_start)
+        if c_end > c_start:
+            code_sec = html_text[c_start:c_end]
+            code_sec = _replace_outside_links(code_sec, METHOD_CODE_LINKS)
+            html_text = html_text[:c_start] + '<section id="code" class="code-section">\n' + code_sec + '</section>\n' + html_text[c_end:]
+            html_text = html_text.replace('href="#the-code-a-generator-with-the-world-as-its-test-suite"', 'href="#code"')
+    a = html_text.find('<article class="wb">')
+    end = html_text.find('</article>', a) if a >= 0 else -1
+    if a < 0 or end < 0:
+        return html_text
+    head, body, tail = html_text[:a], html_text[a:end], html_text[end:]
+    body = _replace_outside_links(body, METHOD_CHECK_LINKS)
+    return head + body + tail
 
 
 ANCHOR_ALIASES = {
@@ -493,6 +515,11 @@ def illustrate(src='article.html', out='article-illustrated.html', strict=True):
             + 'as you read. Passages with no figure leave the stage empty. The same text as <a href="article.html">the article</a>.</p>')
     t = t.replace('<article class="wb">', '<article class="wb">' + hint, 1)
     t = t.replace('</article></div>', '</article>\n<aside class="istage off" id="istage" aria-label="figure for the passage being read"><div class="icap" id="icap"></div><div id="ibox"></div></aside></div>', 1)
+    t = t.replace(
+        site_common.section_line('read', current_key='article', prefix=''),
+        site_common.breadcrumb([('Read', 'note.html'), ('Article', 'article.html')], 'Illustrated article'),
+        1,
+    )
     t = t.replace('Generated by scripts/webbook.py from paper/article.tex;', 'Generated by scripts/webbook.py from paper/article.tex and holodeck/article_beats.json;', 1)
     t = t.replace('</style>', ICSS + '</style>', 1)
     js = {bid: {'n': bid, 's': b.get('scene') if b['status'] in ('EXISTS', 'ADAPT') else None} for bid, b in beats.items()}
@@ -522,6 +549,8 @@ if __name__ == '__main__':
         n_ill, n_all = illustrate('article-illustrated.html', 'article-illustrated.html')
     if os.path.exists(root + '/paper/book.tex'): build('book.tex', 'book.html', 'book', 'The Exceptional Universe: the book')
     if os.path.exists(root + '/paper/questions.tex'): build('questions.tex', 'questions.html', 'questions', 'The Exceptional Universe: questions and answers')
+    if os.path.exists(root + '/METHOD.md'): build('METHOD.md', 'method.html', 'method', f'Method — {site_common.SITE_TITLE}')
     if os.path.exists(root + '/HOW-IT-WAS-MADE.md'): build('HOW-IT-WAS-MADE.md', 'how-it-was-made.html', 'made', 'The Exceptional Universe: how this was made')
     print('wrote site/: note.html, letter.html, article.html' + (f', article-illustrated.html ({n_ill} of {n_all} beats on the stage)' if HOLO else '') + (', book.html' if os.path.exists(root + '/paper/book.tex') else '')
-          + (', questions.html' if os.path.exists(root + '/paper/questions.tex') else ''))
+          + (', questions.html' if os.path.exists(root + '/paper/questions.tex') else '')
+          + (', method.html' if os.path.exists(root + '/METHOD.md') else ''))

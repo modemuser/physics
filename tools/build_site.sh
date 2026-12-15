@@ -15,6 +15,7 @@
 #   tools/claim_pages.py     site/claims/<ID>.html, one page a record
 #   tools/build_sheets.py    site/sheets/ (cheat sheets and NIST sheet when present)
 #   tools/build_status.py    site/status/ (IAEA, NIST, PDG slot, open problems, trends)
+#   tools/build_feynman_page.py site/feynman.html (Feynman diagrams drawn from physics.particles.feynman's histories)
 #   tools/build_site_pages.py site/site.css, index.html, s/<key>.html, redirects, placeholders
 #   tools/check_urls.py      verifies every address and #anchor in registry/urls.json
 # This script then copies what the pages link to: the figures, the holodeck if present, the README,
@@ -52,10 +53,15 @@ if [ "$ASSEMBLE_ONLY" -eq 0 ]; then
   [ -d holodeck ] && "$PYTHON" holodeck/build_index.py   # the holodeck, when it is in the tree (private until v0.2)
   "$PYTHON" tools/build_sheets.py
   "$PYTHON" tools/build_status.py
+  "$PYTHON" tools/build_feynman_page.py
 fi
 
 echo "== the assets"
 mkdir -p "$SITE/paper/figures" "$SITE/sims/run1893"
+if [ -d tools/fonts ]; then
+  mkdir -p "$SITE/fonts"
+  cp -f tools/fonts/*.woff2 "$SITE/fonts/"
+fi
 cp -f README.md "$SITE/"
 cp -f paper/figures/*.svg "$SITE/paper/figures/"
 if [ -d holodeck ]; then   # the holodeck, when it is in the tree (private until v0.2)
@@ -71,7 +77,6 @@ if [ -d holodeck ]; then   # the holodeck, when it is in the tree (private until
     cp -R "$d" "$SITE/holodeck/scenes/$name"
   done
 fi
-cp -f sims/run1893/two_stars.html "$SITE/sims/run1893/two_stars.html"
 cp -f sims/run1893/two_stars.html "$SITE/two_stars.html"
 
 # The PDFs, if built: tectonic's paper/<level>.pdf (the pages link these), and the download names and their

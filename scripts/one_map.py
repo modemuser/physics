@@ -369,7 +369,11 @@ def main():
     a = next(n for n, l in enumerate(sm) if l.startswith('.m {')); b = next(n for n, l in enumerate(sm) if l.startswith('.m.k-must::after'))
     tpl = tpl.replace('/*GLYPHCSS*/', '\n'.join(sm[a:b + 1]))
     out = os.path.join(R.SITE, 'one-map.html'); os.makedirs(R.SITE, exist_ok=True)
-    open(out, 'w', encoding='utf-8').write(tpl.replace('/*DATA*/', b64))
+    # the site's one menu on top (tools/site_common.py); the record panel opens below it
+    sys.path.insert(0, os.path.join(root, 'tools')); import site_common
+    tpl = tpl.replace('<h1>The one map</h1>', '<h1>The one map</h1>\n  ' + site_common.section_line('map', 'map', prefix=''), 1)
+    page = site_common.insert_site_nav(tpl, active='map', prefix='', extra_css='aside{top:var(--sn-h)}.row1 .subnav{margin:0;font-size:12px;white-space:nowrap}')
+    open(out, 'w', encoding='utf-8').write(page.replace('/*DATA*/', b64))
     # ---- checks ----
     state, tile = {}, {}
     for f in frames:

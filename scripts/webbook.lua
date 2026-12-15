@@ -120,7 +120,7 @@ end
 
 function Pandoc(doc)
   local book = pandoc.utils.stringify(doc.meta.wbkind or '') == 'book'
-  local essay = pandoc.utils.stringify(doc.meta.wbkind or '') == 'essay'   -- a Markdown page: no numbers
+  local questions = pandoc.utils.stringify(doc.meta.wbkind or '') == 'questions'
   local plevel = book and 5 or 4
   doc:walk({ Header = function(h) if h.level < plevel and h.identifier ~= '' then SECIDS[h.identifier] = true end end })
   doc.blocks = runin(doc.blocks, plevel)
@@ -129,7 +129,7 @@ function Pandoc(doc)
   local tocitems = {}
   for _, b in ipairs(doc.blocks) do
     if b.t == 'Header' then
-      local un = b.classes:includes('unnumbered') or essay
+      local un = (not questions) and b.classes:includes('unnumbered')
       local kind, num
       if book then
         if b.level == 1 then kind = 'part'; if not un then c.part = c.part + 1; num = 'Part ' .. (ROMAN[c.part] or c.part) end
@@ -175,12 +175,17 @@ function Pandoc(doc)
   -- a paper with (almost) no sections, such as the note: its run-in paragraph heads are the contents
   if not book and #toc < 3 then
     toc = {}
-    doc:walk({ Span = function(sp)
+    local n = 0
+    doc = doc:walk({ Span = function(sp)
       if sp.classes:includes('runin') and sp.identifier ~= '' then
+        n = n + 1
         local c = sp.content
         if #c == 1 and c[1].t == 'Strong' then c = c[1].content end
         local inner = pandoc.write(pandoc.Pandoc({ pandoc.Plain(c) }), 'html', { html_math_method = 'mathjax' }):gsub('%s+$', ''):gsub('%.$', '')
-        toc[#toc + 1] = '<li class="t1 k-section"><a href="#' .. sp.identifier .. '">' .. inner .. '</a></li>'
+        local numspan = pandoc.Span({ pandoc.Str(tostring(n)) }, { class = 'num' })
+        toc[#toc + 1] = '<li class="t1 k-section"><a href="#' .. sp.identifier .. '"><span class="num">' .. n .. '</span> ' .. inner .. '</a></li>'
+        sp.content = pandoc.List({ numspan, pandoc.Space() }) .. sp.content
+        return sp
       end
     end })
   end

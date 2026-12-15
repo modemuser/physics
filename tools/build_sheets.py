@@ -26,6 +26,8 @@ from site_common import (  # noqa: E402
     REPO_URL,
     SITE_BASE_URL,
     SITE_TITLE,
+    insert_site_nav,
+    section_line,
     site_nav,
     site_version,
     theme_init_script,
@@ -82,8 +84,8 @@ def render_page(title: str, body: str, mathjax: bool = True) -> str:
         f"{mj}"
         "</head>\n"
         "<body>\n"
-        "<div class='site-wrap'>\n"
         f"{site_nav(active='sheets', prefix='../')}\n"
+        "<div class='site-wrap'>\n"
         f"{body}\n"
         f"<footer class='site-foot'>Generated from <code>physics.cheatsheet</code> by <code>tools/build_sheets.py</code>. "
         f"Cells live once in the package. · <a href='{REPO_URL}'>Source repository</a></footer>\n"
@@ -154,10 +156,10 @@ def render_layer_table_html(rows: dict, groups: tuple = (), ties: bool = False) 
 
 def build_cheatsheet_html() -> str:
     parts = [
-        "<h1>Holon theory: the A3 cheat sheets</h1>",
-        "<p>Four tables generated directly from <code>physics.cheatsheet</code>. "
-        "<a href='cheatsheet.pdf'>Download printable PDF</a> · <a href='cheatsheet-big.html'>Big sheet (E0–E16)</a> · "
-        "<a href='index.html'>All sheets</a></p>",
+        "<div class='title-row'><h1>Holon theory: the A3 cheat sheets</h1>"
+        "<a class='page-action' href='cheatsheet.pdf'>PDF of this page</a></div>",
+        section_line("sheets", "cheatsheet", prefix="../"),
+        "<p>Four tables generated directly from <code>physics.cheatsheet</code>.</p>",
         "<h2>1. The E series (E0–E16)</h2>",
         render_series_html(),
         "<h2>2. Concepts by layer</h2>",
@@ -214,11 +216,11 @@ def build_big_html() -> str:
             rows_html.append(f"<tr><th class='rowhead'>{cell_to_html(label)}</th>{''.join(tds)}</tr>")
 
     body = (
-        "<h1>The big sheet: E<sub>0</sub> to E<sub>16</sub> and standard physics</h1>"
-        "<p>Black: the mathematics. Blue: the constants (bold where one is born or storeys meet). "
-        "Grey: open. — cannot be. <sup>†</sup> put in. "
-        "<a href='cheatsheet-big.pdf'>Download printable PDF</a> · "
-        "<a href='cheatsheet.html'>A3 sheets</a> · <a href='index.html'>All sheets</a></p>"
+        "<div class='title-row'><h1>The big sheet: E<sub>0</sub> to E<sub>16</sub> and standard physics</h1>"
+        "<a class='page-action' href='cheatsheet-big.pdf'>PDF of this page</a></div>"
+        + section_line("sheets", "cheatsheet-big", prefix="../")
+        + "<p>Black: the mathematics. Blue: the constants (bold where one is born or storeys meet). "
+        "Grey: open. — cannot be. <sup>†</sup> put in.</p>"
         f"<div class='sheet-scroll'><table class='sheet'>{''.join(rows_html)}</table></div>"
     )
     return render_page(f"The big sheet (E0–E16) — {SITE_TITLE}", body)
@@ -246,14 +248,16 @@ def copy_or_compile_pdfs(root: str, out_dir: str) -> dict[str, bool]:
     src_dir = os.path.join(root, "sheets")
     avail = {}
     need_compile = []
-    for name in ("cheatsheet.pdf", "cheatsheet-big.pdf"):
+    for name in ("cheatsheet.pdf", "cheatsheet-big.pdf", "cheatsheet-unskewed.pdf",
+                 "machine.pdf", "views.pdf", "rotation.pdf"):
         src = os.path.join(src_dir, name)
         dst = os.path.join(out_dir, name)
         if os.path.isfile(src):
             shutil.copy2(src, dst)
             avail[name] = True
         else:
-            need_compile.append(name)
+            if name in ("cheatsheet.pdf", "cheatsheet-big.pdf"):
+                need_compile.append(name)
             avail[name] = False
 
     if need_compile and shutil.which("tectonic"):
@@ -273,16 +277,18 @@ def copy_or_compile_pdfs(root: str, out_dir: str) -> dict[str, bool]:
     return avail
 
 
-def build_pdg_placeholder_html() -> str:
+def build_pdg_placeholder_html(has_pdg_json: bool = False) -> str:
+    data_note = " (<a href='pdg.json'>pdg.json</a>)" if has_pdg_json else ""
     body = (
         "<header class='hero'>"
         "<h1>PDG particles sheet</h1>"
-        "<p class='lead'><span class='badge'>Placeholder</span> Slot for the Particle Data Group summary sheet, linked from the <a href='nist.html'>NIST elements sheet</a>.</p>"
+        f"{section_line('sheets', 'pdg-sheet', prefix='../')}"
+        "<p class='lead'>Summary table slot for Particle Data Group comparisons, linked from the <a href='nist.html'>Periodic sheet</a>.</p>"
         "</header>"
         "<section class='panel'>"
-        "<p>The PDG sheet plugs in here once the PDG comparison table is generated from <code>registry/data/fetch_pdg.py</code>. "
-        "See the <a href='../status/pdg.html'>PDG status page</a>, the <a href='nist.html'>NIST elements sheet</a>, "
-        "the <a href='cheatsheet.html'>A3 cheat sheets</a>, and <a href='index.html'>All sheets</a>.</p>"
+        "<p>Live PDG comparisons and coverage live on the <a href='../status/pdg.html'>PDG status page</a>"
+        f"{data_note}. Also see the <a href='nist.html'>Periodic sheet</a>, "
+        "the <a href='cheatsheet.html'>A3 sheets</a>, and <a href='index.html'>Overview</a>.</p>"
         "</section>"
     )
     return render_page(f"PDG sheet — {SITE_TITLE}", body, mathjax=False)
@@ -290,20 +296,21 @@ def build_pdg_placeholder_html() -> str:
 
 HYPERCUBE_BLURB = ("The cube of physics: the units' four directions as a tesseract; "
                    "turn it to see each law on its edge or face.")
-# the site's nav on the hypercube page, styled with the page's own colours (its palette follows the system theme, so the
-# nav carries no theme button)
-HYPERCUBE_NAV_CSS = (
-    "<style>.sitenav{font:13px/1.4 -apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;display:flex;"
-    "flex-wrap:wrap;align-items:center;gap:.45rem 1rem;padding:.6rem 12px;border-bottom:1px solid var(--faint)}"
-    ".sitenav a,.sitenav a:visited{color:var(--even);text-decoration:none}.sitenav a:hover{text-decoration:underline}"
-    ".sitenav a.home,.sitenav a.home:visited{color:var(--fg);font-weight:600;margin-right:.35rem}"
-    ".sitenav b{color:var(--fg)}.sitenav .sep{color:var(--faint)}</style>"
-)
+def _follow_site_theme(raw: str) -> str:
+    """A page whose palette follows only the system theme (@media (prefers-color-scheme: dark) { :root { ... } }) made
+    to follow the site's theme button as well: data-theme on <html> wins over the system."""
+    m = re.search(r"@media \(prefers-color-scheme: dark\) \{\s*:root \{(.*?)\}\s*\}", raw, re.S)
+    if not m:
+        return raw
+    dark = m.group(1)
+    rule = ("@media (prefers-color-scheme: dark) {\n  :root:not([data-theme=\"light\"]) {" + dark + "}\n}\n"
+            ":root[data-theme=\"dark\"] {" + dark + "}")
+    return raw[:m.start()] + rule + raw[m.end():]
 
 
 def publish_hypercube_html(raw: str) -> str:
-    """sheets/hypercube.html (written by tools/hypercube.py, self-contained) with the site's title and nav put in; the
-    page's own content is not touched."""
+    """sheets/hypercube.html (written by tools/hypercube.py, self-contained) with the site's title and menu put in, and
+    its palette following the menu's theme button; the page's own content is not touched."""
     if SITE_TITLE not in raw:
         raw = re.sub(
             r"<title>(.*?)</title>",
@@ -311,13 +318,48 @@ def publish_hypercube_html(raw: str) -> str:
             raw,
             count=1,
         )
-    nav = re.sub(r"<button class='wbtheme'.*?</button>", "", site_nav(active="sheets", prefix="../"))
-    raw = raw.replace("</head>", HYPERCUBE_NAV_CSS + "\n</head>", 1)
-    return re.sub(r"<body[^>]*>", lambda m: m.group(0) + "\n" + nav, raw, count=1)
+    raw = raw.replace("</h1>", "</h1>\n" + section_line("sheets", "hypercube", prefix="../"), 1)
+    return insert_site_nav(_follow_site_theme(raw), active="sheets", prefix="../")
+
+
+# The NIST sheet is a light page (its colours are fixed in its SVG): it sits on the site's background under the site's
+# menu and Status section line, using the house typography and hairline rules with the wide SVG inside .sheet-scroll.
+NIST_FRAME_CSS = (
+    "body{margin:0;padding:0 1.2rem 3rem;background:var(--sn-bg);color:var(--sn-fg);font:16px/1.55 var(--font-body,'Latin Modern Roman',Georgia,serif)}"
+    ".nistwrap{margin:1.5rem auto;max-width:72rem;padding:1rem 1.25rem;color:#1b1b1b;background:#fbfbf8;"
+    "border-top:1px solid var(--sn-line);border-bottom:1px solid var(--sn-line)}"
+    ".nistwrap h1{font-family:var(--font-head,'Latin Modern Roman',Georgia,serif);margin:.2rem 0 .35rem}"
+    ".nistwrap .sheet-scroll{overflow-x:auto;max-width:100%;border:1px solid #dcd8cf;background:#fbfbf8;margin-top:.75rem}"
+    ".nistwrap .sheet-scroll svg{display:block}"
+)
+
+
+def publish_nist_html(raw: str) -> str:
+    """sheets/nist.html with the site's title, menu, and Status section line put in."""
+    if SITE_TITLE not in raw:
+        raw = re.sub(
+            r"<title>(.*?)</title>",
+            lambda m: f"<title>{m.group(1)} — {html.escape(SITE_TITLE)}</title>",
+            raw,
+            count=1,
+        )
+    # its own body rule becomes the container's; drop its fixed font override
+    raw = re.sub(r"(?m)^body\{[^\n]*\}", ".nistwrap{}", raw, count=1)
+    # remove its old custom link line and place Status's section line under the title
+    raw = re.sub(r"<p style=\"font-size:13px\">.*?</p>\s*", "", raw, count=1, flags=re.S)
+    raw = raw.replace("</h1>", "</h1>\n" + section_line("status", "nist-sheet", prefix="../"), 1)
+    raw = re.sub(r'(<svg width="1058".*?</svg>)', r"<div class='sheet-scroll'>\1</div>", raw, count=1, flags=re.S)
+    if not re.search(r"<body[^>]*>", raw):
+        k = raw.index("</style>") + len("</style>")
+        raw = raw[:k] + "\n<body>\n<div class='nistwrap'>" + raw[k:] + "\n</div>\n</body>\n"
+    else:
+        raw = re.sub(r"<body[^>]*>", lambda mm: mm.group(0) + "\n<div class='nistwrap'>", raw, count=1)
+        raw = raw.replace("</body>", "</div>\n</body>", 1)
+    return insert_site_nav(raw, active="status", prefix="../", extra_css=NIST_FRAME_CSS)
 
 
 def build_index(stats: dict, pdfs: dict[str, bool], has_nist: bool, has_pdg: bool, ver: str,
-                has_hypercube: bool = False) -> str:
+                has_hypercube: bool = False, has_pdg_json: bool = False, has_nist_json: bool = False) -> str:
     t = stats["tables"]
     big = stats["big"]
     nist_card = (
@@ -329,14 +371,15 @@ def build_index(stats: dict, pdfs: dict[str, bool], has_nist: bool, has_pdg: boo
         "<p><span class='badge'>Slot</span> Plugs in automatically when <code>sheets/nist.html</code> is present in the tree.</p>"
         "<div class='links'><a href='../status/nist.html'>NIST status chart</a></div></article>"
     )
+    pdg_json_link = " · <a href='pdg.json'>pdg.json</a>" if has_pdg_json else ""
     pdg_card = (
         "<article class='door'><h2>PDG particles sheet</h2>"
         "<p>Particle Data Group summary table linked from the NIST sheet.</p>"
-        "<div class='links'><a href='pdg.html'>Open PDG sheet</a> · <a href='../status/pdg.html'>PDG status page</a></div></article>"
+        f"<div class='links'><a href='pdg.html'>Open PDG sheet</a> · <a href='../status/pdg.html'>PDG status page</a>{pdg_json_link}</div></article>"
         if has_pdg
         else "<article class='door'><h2>PDG particles sheet</h2>"
-        "<p><span class='badge'>Placeholder</span> Placeholder page linked from the NIST sheet while full PDG comparisons are pending.</p>"
-        "<div class='links'><a href='pdg.html'>Open placeholder</a> · <a href='../status/pdg.html'>PDG status page</a></div></article>"
+        "<p>Particle Data Group comparisons against <code>physics.particles.pdg_views</code>, linked from the NIST sheet.</p>"
+        f"<div class='links'><a href='../status/pdg.html'>PDG status page</a> · <a href='pdg.html'>PDG sheet</a>{pdg_json_link}</div></article>"
     )
     hypercube_card = (
         "<article class='door'><h2>The hypercube</h2>"
@@ -344,26 +387,45 @@ def build_index(stats: dict, pdfs: dict[str, bool], has_nist: bool, has_pdg: boo
         "<div class='links'><a href='hypercube.html'>Open the hypercube</a></div></article>"
         if has_hypercube else ""
     )
+    unskew_links = []
+    if pdfs.get("cheatsheet-unskewed.pdf"):
+        unskew_links.append("<a href='cheatsheet-unskewed.pdf'>Bound PDF</a>")
+    for part_pdf, part_label in (("machine.pdf", "Machine (2 pp.)"), ("views.pdf", "Views"), ("rotation.pdf", "Rotation")):
+        if pdfs.get(part_pdf):
+            unskew_links.append(f"<a href='{part_pdf}'>{part_label}</a>")
+    unskew_links_html = " · ".join(unskew_links) if unskew_links else "<span class='meta-line'>PDFs not yet built</span>"
     p1 = " · <a href='cheatsheet.pdf'>Download PDF</a>" if pdfs.get("cheatsheet.pdf") else ""
     p2 = " · <a href='cheatsheet-big.pdf'>Download PDF</a>" if pdfs.get("cheatsheet-big.pdf") else ""
+    data_links = ["<a href='sheets.json'>sheets.json</a>"]
+    if has_nist_json:
+        data_links.append("<a href='nist.json'>nist.json</a>")
+    if has_pdg_json:
+        data_links.append("<a href='pdg.json'>pdg.json</a>")
     body = f"""
 <header class="hero">
   <h1>Sheets</h1>
-  <p class="lead">Overview tables generated directly from <code>physics.cheatsheet</code> without rewriting a single cell.</p>
-  <p class="meta-line">Version <code>{html.escape(ver)}</code> · <a href="{SITE_BASE_URL}/sheets/"><code>{SITE_BASE_URL}/sheets/</code></a></p>
+  {section_line("sheets", "sheets-index", prefix="../")}
+  <p class="lead">The unskewed cheat sheet drawn from the machine out, beside the textbook-facing tables from <code>physics.cheatsheet</code>.</p>
+  <p class="meta-line">Version <code>{html.escape(ver)}</code> · <a href="{SITE_BASE_URL}/sheets/"><code>{SITE_BASE_URL}/sheets/</code></a> · Data: {' · '.join(data_links)}</p>
 </header>
 
 <section class="doors">
   <article class="door">
+    <h2>The unskewed cheat sheet</h2>
+    <p>The machine, the views, the rotation — drawn from the machine out: the storeys E<sub>0</sub>–E<sub>16</sub> without units (2 pages), the cube of theories, and the rotation into SI.</p>
+    <div class="links">{unskew_links_html}</div>
+  </article>
+
+  <article class="door">
     <h2>A3 cheat sheets</h2>
-    <p>Four tables: the E series ({t['series']['filled']} filled), concepts ({t['concepts']['filled']} filled, {t['concepts']['open']} open),
+    <p>The textbook-facing view — four tables: the E series ({t['series']['filled']} filled), concepts ({t['concepts']['filled']} filled, {t['concepts']['open']} open),
       things ({t['things']['filled']} filled, {t['things']['open']} open), and constants ({t['constants']['filled']} filled, {t['constants']['open']} open).</p>
     <div class="links"><a href="cheatsheet.html">View HTML</a>{p1}</div>
   </article>
 
   <article class="door">
     <h2>The big sheet (E<sub>0</sub>–E<sub>16</sub>)</h2>
-    <p>Every concept and constant from E<sub>0</sub> through E<sub>16</sub> into standard physics: {big['filled']} of {big['total']} cells filled.</p>
+    <p>The textbook-facing view from E<sub>0</sub> through E<sub>16</sub> into standard physics: {big['filled']} of {big['total']} cells filled.</p>
     <div class="links"><a href="cheatsheet-big.html">View HTML</a>{p2}</div>
   </article>
 
@@ -393,15 +455,8 @@ def main(argv: list[str] | None = None) -> int:
     has_nist = os.path.isfile(nist_html)
     if has_nist:
         raw_nist = open(nist_html, encoding="utf-8").read()
-        if SITE_TITLE not in raw_nist:
-            raw_nist = re.sub(
-                r"<title>(.*?)</title>",
-                lambda m: f"<title>{m.group(1)} — {html.escape(SITE_TITLE)}</title>",
-                raw_nist,
-                count=1,
-            )
         with open(os.path.join(out_dir, "nist.html"), "w", encoding="utf-8") as f:
-            f.write(raw_nist)
+            f.write(publish_nist_html(raw_nist))
         for extra in ("nist.json", "nist.pdf"):
             ep = os.path.join(root, "sheets", extra)
             if os.path.isfile(ep):
@@ -415,30 +470,39 @@ def main(argv: list[str] | None = None) -> int:
         with open(os.path.join(out_dir, "hypercube.html"), "w", encoding="utf-8") as f:
             f.write(publish_hypercube_html(raw_hc))
 
+    pdg_json = os.path.join(root, "sheets", "pdg.json")
+    has_pdg_json = os.path.isfile(pdg_json)
+    if has_pdg_json:
+        shutil.copy2(pdg_json, os.path.join(out_dir, "pdg.json"))
+
     pdg_html = os.path.join(root, "sheets", "pdg.html")
     has_pdg = os.path.isfile(pdg_html)
     if has_pdg:
         shutil.copy2(pdg_html, os.path.join(out_dir, "pdg.html"))
     else:
         with open(os.path.join(out_dir, "pdg.html"), "w", encoding="utf-8") as f:
-            f.write(build_pdg_placeholder_html())
+            f.write(build_pdg_placeholder_html(has_pdg_json=has_pdg_json))
 
     with open(os.path.join(out_dir, "cheatsheet.html"), "w", encoding="utf-8") as f:
         f.write(build_cheatsheet_html())
     with open(os.path.join(out_dir, "cheatsheet-big.html"), "w", encoding="utf-8") as f:
         f.write(build_big_html())
 
+    has_nist_json = os.path.isfile(os.path.join(out_dir, "nist.json"))
     stats = collect_sheet_stats()
     stats["pdfs"] = pdfs
     stats["has_nist"] = has_nist
+    stats["has_nist_json"] = has_nist_json
     stats["has_pdg"] = has_pdg
+    stats["has_pdg_json"] = has_pdg_json
     stats["has_hypercube"] = has_hypercube
     with open(os.path.join(out_dir, "sheets.json"), "w", encoding="utf-8") as f:
         json.dump(stats, f, indent=2, sort_keys=True)
         f.write("\n")
 
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
-        f.write(build_index(stats, pdfs, has_nist, has_pdg, site_version(root), has_hypercube))
+        f.write(build_index(stats, pdfs, has_nist, has_pdg, site_version(root), has_hypercube,
+                            has_pdg_json=has_pdg_json, has_nist_json=has_nist_json))
 
     print(
         f"build_sheets: wrote {out_dir} "

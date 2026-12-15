@@ -110,16 +110,17 @@ THANKS_SENTENCE_RE = re.compile(
 MEASURED_RE = re.compile(r"\b(?:CODATA|PDG|GeV|MeV|keV|eV_measured|sin2thetaW_exp)\b")
 
 # Site-only scan: generated site pages under site/ must not carry old-map words or the four banned phrases.
-# Verbatim historical archives (frozen papers, README, maps, and raw record pages under claims/) are skipped here.
+# Papers (edited by hand in paper/ elsewhere), README, and crystal/crystal-old stay skipped here; claims/ is scanned.
 SITE_FORB_CI_RE = re.compile(
     r"\b(?:tower|gates?|a\s+reading,\s*not\s+proven|not\s+shown|looks\s+like|not\s+derived)\b",
     re.I,
 )
 SITE_FORB_CS_RE = re.compile(r"\bNOR\b")
+SITE_ROPE_RE = re.compile(r"\b(?:ropes?|spines?)\b", re.I)   # internal words: only the map and its history (one-map.html) may say them
 SITE_ARCHIVE_FILES = {
     "note.html", "letter.html", "article.html", "article-illustrated.html",
     "book.html", "questions.html", "how-it-was-made.html", "README.md",
-    "one-map.html", "crystal.html", "crystal-old.html",
+    "crystal.html", "crystal-old.html",
 }
 
 
@@ -259,14 +260,20 @@ def site_key(rel):
     return rel[len(SITE) + 1:] if rel.startswith(SITE + "/") else rel
 
 
-def one_map_data(raw):
-    """The JSON embedded in one-map.html (gzip, base64), decoded, so the scan reads it."""
+def one_map_split(raw):
+    """Return (raw without gzip+base64 payload, decoded JSON) for one-map.html."""
     for m in re.finditer(r"[A-Za-z0-9+/=]{4000,}", raw):
         try:
-            return gzip.decompress(base64.b64decode(m.group(0))).decode("utf-8", errors="replace")
+            decoded = gzip.decompress(base64.b64decode(m.group(0))).decode("utf-8", errors="replace")
+            return raw[:m.start()] + raw[m.end():], decoded
         except Exception:
             continue
-    return ""
+    return raw, ""
+
+
+def one_map_data(raw):
+    """The JSON embedded in one-map.html (gzip, base64), decoded, so the scan reads it."""
+    return one_map_split(raw)[1]
 
 
 # A cache of files found clean, kept outside the repository (never published): the key is the file's content hash
@@ -329,7 +336,8 @@ def main():
         fresh += 1
         raw = data.decode("utf-8", errors="replace")
         if site_key(rel) == "one-map.html":
-            raw = raw + "\n" + one_map_data(raw)
+            shell, decoded = one_map_split(raw)
+            raw = shell + "\n" + decoded
         n_before = len(hits) + len(measured_hits)
         if FORB_CI_RE.search(raw) or FORB_CS_RE.search(raw):        # the masks only matter where a word is there
             txt = mask_allowlisted(rel, raw)
@@ -354,12 +362,12 @@ def main():
             continue
         srel = site_key(rel)
         fp = os.path.join(ROOT, rel)
-        if srel in SITE_ARCHIVE_FILES or srel.startswith("claims/"):
+        if srel in SITE_ARCHIVE_FILES:
             # skipped, but counted and named, so what the exemption hides stays in plain sight
             raw = open(fp, encoding="utf-8", errors="replace").read()
             n = len(SITE_FORB_CI_RE.findall(raw)) + len(SITE_FORB_CS_RE.findall(raw))
             if n:
-                site_skipped_hits[srel.split("/", 1)[0] + "/" if srel.startswith("claims/") else srel] += n
+                site_skipped_hits[srel] += n
             continue
         site_scanned += 1
         data = open(fp, "rb").read()
@@ -369,11 +377,16 @@ def main():
             continue
         fresh += 1
         raw = data.decode("utf-8", errors="replace")
+        if srel == "one-map.html":
+            raw, _ = one_map_split(raw)
         n_before = len(site_hits)
         for m in SITE_FORB_CI_RE.finditer(raw):
             site_hits.append((rel, m.group(0)))
         for m in SITE_FORB_CS_RE.finditer(raw):
             site_hits.append((rel, m.group(0)))
+        if srel != "one-map.html":
+            for m in SITE_ROPE_RE.finditer(raw):
+                site_hits.append((rel, m.group(0)))
         if len(site_hits) == n_before:
             now_clean.add(key)
 
@@ -386,6 +399,8 @@ def main():
     if site_skipped_hits:
         print("  WARNING site files exempted from the site-only scan still hold banned words (not failing): "
               + ", ".join(f"{k} {v}" for k, v in site_skipped_hits.most_common()))
+        for k, v in site_skipped_hits.most_common():
+            print(f"    SKIPPED {k}: {v}")
     for p in problems[:20]:
         print(f"  PRIVATE {p}")
     by_file = {}

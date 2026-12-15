@@ -13,252 +13,369 @@ LEGACY_BASE_URL = "https://modemuser.github.io/physics"
 REPO_URL = "https://github.com/modemuser/physics"
 SITE_TITLE = "Generating the Effective Theories of Physics from Counts and Reflections"
 SITE_SUBTITLE = "From quarks to water: Einstein, Dirac, Schrödinger and Bell on one ladder"
+MATHJAX_HEAD = (
+    "<script>window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\\\(', '\\\\)']] } };</script>\n"
+    "<script id='MathJax-script' async src='https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js'></script>\n"
+)
 
-SITE_CSS = """\
-:root {
-  --bg: #fbfaf7;
-  --fg: #1c1b19;
-  --muted: #6b675f;
-  --line: #dcd8cf;
-  --panel: #f3f0e9;
-  --lean: #1f7a4d;
-  --acc: #7a4b1f;
-  --link: #8f4f12;
+SITE_CSS_BODY = """\
+@font-face {
+  font-family: 'Latin Modern Roman';
+  src: url('__FONT_PREFIX__lmroman10-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Latin Modern Roman';
+  src: url('__FONT_PREFIX__lmroman10-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Latin Modern Roman';
+  src: url('__FONT_PREFIX__lmroman10-bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Latin Modern Roman';
+  src: url('__FONT_PREFIX__lmroman10-bolditalic.woff2') format('woff2');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Latin Modern Roman Caps';
+  src: url('__FONT_PREFIX__lmromancaps10-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Latin Modern Mono';
+  src: url('__FONT_PREFIX__lmmono10-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Theme B ("journal"): Latin Modern prose & headings, quiet sans UI, light and dark */
+:root,
+:root[data-theme="light"] {
+  --bg: #fdfcfa;
+  --fg: #18181b;
+  --muted: #5c5e66;
+  --line: #e4e2dc;
+  --rule-heavy: #2c2d33;
+  --rule-mid: #71737c;
+  --panel: #f7f5f0;
+  --lean: #166534;
+  --acc: #1e4b82;
+  --link: #1e4b82;
   --warn: #9a3412;
-  --warnbg: #fff4ec;
+  --warnbg: transparent;
   --ok: #166534;
-  --okbg: #dcfce7;
-  --code: #f0ede5;
+  --okbg: transparent;
+  --comp: #1e4b82;
+  --compbg: transparent;
+  --put: #6b21a8;
+  --putbg: transparent;
+  --code: #f3f1eb;
+  --statbg: transparent;
+  --blank: #9a3412;
+  --surface-hover: rgba(30, 75, 130, 0.045);
+  --font-body: 'Latin Modern Roman', Georgia, "Times New Roman", serif;
+  --font-head: 'Latin Modern Roman', Georgia, "Times New Roman", serif;
+  --font-ui: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-caps: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: 'Latin Modern Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sn-bg: #fdfcfa;
+  --sn-fg: #18181b;
+  --sn-muted: #5c5e66;
+  --sn-line: #e4e2dc;
+  --sn-panel: #f7f5f0;
+  --sn-acc: #1e4b82;
+  --sn-link: #1e4b82;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #16161a;
-    --fg: #e8e6e1;
-    --muted: #9a968d;
-    --line: #33333b;
-    --panel: #1e1e24;
+    --bg: #141518;
+    --fg: #e7e7e4;
+    --muted: #989ba3;
+    --line: #2b2d34;
+    --rule-heavy: #d2d4da;
+    --rule-mid: #7d818b;
+    --panel: #1b1d22;
     --lean: #5fd39a;
-    --acc: #e0a66b;
-    --link: #e6ad72;
+    --acc: #7db0f2;
+    --link: #7db0f2;
     --warn: #f0946d;
-    --warnbg: #2a1d17;
+    --warnbg: transparent;
     --ok: #6ee7b7;
-    --okbg: #142a1f;
-    --code: #23232b;
+    --okbg: transparent;
+    --comp: #93c5fd;
+    --compbg: transparent;
+    --put: #d8b4fe;
+    --putbg: transparent;
+    --code: #1f2127;
+    --statbg: transparent;
+    --blank: #f0946d;
+    --surface-hover: rgba(125, 176, 242, 0.08);
+    --sn-bg: #141518;
+    --sn-fg: #e7e7e4;
+    --sn-muted: #989ba3;
+    --sn-line: #2b2d34;
+    --sn-panel: #1b1d22;
+    --sn-acc: #7db0f2;
+    --sn-link: #7db0f2;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #16161a;
-  --fg: #e8e6e1;
-  --muted: #9a968d;
-  --line: #33333b;
-  --panel: #1e1e24;
+  --bg: #141518;
+  --fg: #e7e7e4;
+  --muted: #989ba3;
+  --line: #2b2d34;
+  --rule-heavy: #d2d4da;
+  --rule-mid: #7d818b;
+  --panel: #1b1d22;
   --lean: #5fd39a;
-  --acc: #e0a66b;
-  --link: #e6ad72;
+  --acc: #7db0f2;
+  --link: #7db0f2;
   --warn: #f0946d;
-  --warnbg: #2a1d17;
+  --warnbg: transparent;
   --ok: #6ee7b7;
-  --okbg: #142a1f;
-  --code: #23232b;
+  --okbg: transparent;
+  --comp: #93c5fd;
+  --compbg: transparent;
+  --put: #d8b4fe;
+  --putbg: transparent;
+  --code: #1f2127;
+  --statbg: transparent;
+  --blank: #f0946d;
+  --surface-hover: rgba(125, 176, 242, 0.08);
+  --font-body: 'Latin Modern Roman', Georgia, "Times New Roman", serif;
+  --font-head: 'Latin Modern Roman', Georgia, "Times New Roman", serif;
+  --font-ui: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-caps: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: 'Latin Modern Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sn-bg: #141518;
+  --sn-fg: #e7e7e4;
+  --sn-muted: #989ba3;
+  --sn-line: #2b2d34;
+  --sn-panel: #1b1d22;
+  --sn-acc: #7db0f2;
+  --sn-link: #7db0f2;
 }
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font: 17px/1.6 Georgia, "Iowan Old Style", "Times New Roman", serif;
+  font: 17px/1.62 var(--font-body);
+  -webkit-font-smoothing: antialiased;
 }
+h1, h2, h3, h4 { font-family: var(--font-head); }
 a, a:visited { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
 code, pre {
-  font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font: 13.5px/1.45 var(--font-mono);
 }
 code {
   background: var(--code);
   padding: 0.08rem 0.28rem;
-  border-radius: 4px;
+  border-radius: 3px;
 }
 pre {
   background: var(--code);
-  padding: 0.75rem 0.95rem;
-  border-radius: 6px;
+  padding: 0.8rem 1rem;
+  border-radius: 4px;
+  border: 1px solid var(--line);
   overflow-x: auto;
 }
-.site-wrap {
-  max-width: 72rem;
-  margin: 0 auto;
-  padding: 0 1.2rem 5rem;
+pre code {
+  background: transparent;
+  padding: 0;
 }
-.site-narrow {
+.site-wrap, main {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 0 1.35rem 5rem;
+}
+.site-narrow, main {
   max-width: 54rem;
 }
-.sitenav {
-  font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.45rem 1rem;
-  padding: 0.75rem 0;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 1.4rem;
-}
-.sitenav a, .sitenav a:visited { color: var(--acc); text-decoration: none; }
-.sitenav a:hover { text-decoration: underline; }
-.sitenav a.home, .sitenav a.home:visited { color: var(--fg); font-weight: 600; margin-right: 0.35rem; }
-.sitenav b { color: var(--fg); }
-.sitenav .sep { color: var(--line); }
-.sitenav .wbtheme {
-  margin-left: auto;
-  font: 12px/1 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-  color: var(--muted);
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 4px 9px;
-  cursor: pointer;
-}
-.sitenav .wbtheme:hover { color: var(--fg); border-color: var(--muted); }
 .hero {
-  padding: 0.4rem 0 1.4rem;
+  padding: 0.9rem 0 1.4rem;
   border-bottom: 1px solid var(--line);
   margin-bottom: 1.8rem;
 }
 .hero h1 {
   font-size: 2.15rem;
   line-height: 1.18;
-  margin: 0.2rem 0 0.5rem;
+  margin: 0.2rem 0 0.55rem;
   letter-spacing: -0.01em;
+  font-weight: 700;
 }
 .hero .lead {
   font-size: 1.12rem;
-  margin: 0.4rem 0 0.7rem;
+  margin: 0.45rem 0 0.7rem;
   max-width: 52rem;
 }
 .meta-line {
-  font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font: 13.5px/1.5 var(--font-ui);
   color: var(--muted);
 }
+p.meta-line { margin: 0.5rem 0; }
+.home-lead {
+  font-size: 1.03rem;
+  line-height: 1.62;
+  max-width: 56rem;
+  margin: 0.7rem 0 0.9rem;
+}
+.quick-links {
+  font: 13.5px/1.55 var(--font-ui);
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.65rem;
+  margin-top: 0.55rem;
+}
+.sec-note {
+  font: 14.5px/1.55 var(--font-body);
+  color: var(--muted);
+  margin: 0.25rem 0 1rem;
+}
+
+/* Doors and panels: hairline separated, no heavy tinted card fills */
 .doors {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr));
-  gap: 1rem;
+  gap: 1.25rem 1.8rem;
   margin: 1.2rem 0 2rem;
 }
-.doors-five {
-  grid-template-columns: 1fr;
-}
+.doors-five { grid-template-columns: 1fr; }
 @media (min-width: 46rem) {
-  .doors-five {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-  .doors-five > .door:nth-child(-n+3) {
-    grid-column: span 2;
-  }
-  .doors-five > .door:nth-child(n+4) {
-    grid-column: span 3;
-  }
+  .doors-five { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .doors-five > .door:nth-child(-n+3) { grid-column: span 2; }
+  .doors-five > .door:nth-child(n+4) { grid-column: span 3; }
 }
 .door {
   display: flex;
   flex-direction: column;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 1rem 1.1rem;
+  background: transparent;
+  border-top: 1px solid var(--line);
+  border-left: 3px solid var(--line);
+  padding: 0.75rem 0 0.6rem 0.95rem;
 }
 .door h2 {
-  font: 600 1.05rem/1.3 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font: 700 1.08rem/1.3 var(--font-head);
   margin: 0 0 0.35rem;
 }
-.door p { margin: 0 0 0.7rem; font-size: 0.95rem; }
+.door p { margin: 0 0 0.65rem; font-size: 0.95rem; }
 .door .links {
   margin-top: auto;
-  font: 13px/1.5 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font: 13px/1.5 var(--font-ui);
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem 0.75rem;
 }
 .panel {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 0.95rem 1.1rem;
+  background: transparent;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 0.85rem 0;
   margin: 1rem 0;
 }
-.kpis {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-  gap: 0.85rem;
-  margin: 1rem 0 1.4rem;
+.panel > h2:first-child, .chart-box > h2:first-child { margin-top: 0; }
+.table-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+  margin: 0.9rem 0 1.5rem;
 }
-.kpi {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 0.8rem 1rem;
-}
-.kpi .label {
-  font: 600 11px/1.3 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+.table-scroll > table.data, .table-scroll > table { margin: 0; }
+table.summary-table { max-width: 44rem; }
+
+/* Badges and statuses: meaning colour without pill fills */
+.badge, .status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font: 600 12px/1.25 var(--font-ui);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   color: var(--muted);
+  white-space: nowrap;
 }
-.kpi .val {
-  font: 700 1.55rem/1.25 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-  margin: 0.25rem 0 0.15rem;
+.badge::before, .status::before {
+  content: '';
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
 }
-.kpi .sub {
-  font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-  color: var(--muted);
-}
-.badge {
-  display: inline-block;
-  font: 600 12px/1.2 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-  padding: 0.15rem 0.5rem;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--panel);
-  color: var(--muted);
-}
-.badge-ok { background: var(--okbg); color: var(--ok); border-color: transparent; }
-.badge-warn { background: var(--warnbg); color: var(--warn); border-color: transparent; }
-.badge-lean { color: var(--lean); border-color: var(--lean); }
-table.data {
+.badge-ok, .s-proven { color: var(--ok); }
+.badge-warn, .s-open, .s-failed, .s-withdrawn { color: var(--warn); }
+.badge-lean { color: var(--lean); }
+.s-computed { color: var(--comp); }
+.s-put-in, .s-adopted { color: var(--put); }
+
+/* Booktabs-inspired data tables */
+table.data, table.idx {
   width: 100%;
   border-collapse: collapse;
-  margin: 0.9rem 0 1.4rem;
-  font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  margin: 0.9rem 0 1.5rem;
+  border-top: 1.5px solid var(--rule-heavy);
+  border-bottom: 1.5px solid var(--rule-heavy);
+  font: 14.5px/1.45 var(--font-ui);
 }
-table.data th, table.data td {
+table.data th, table.data td, table.idx td {
   text-align: left;
-  padding: 0.42rem 0.65rem;
+  padding: 0.44rem 0.65rem;
   border-bottom: 1px solid var(--line);
   vertical-align: top;
 }
-table.data th {
-  font-size: 12px;
+table.data tbody tr:last-child td, table.idx tr:last-child td { border-bottom: none; }
+table.data tbody tr:hover, table.idx tbody tr:hover { background: var(--surface-hover); }
+table.data thead th {
+  font: 600 12px/1.35 var(--font-caps);
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--muted);
-  border-bottom: 1.5px solid var(--muted);
+  border-bottom: 1px solid var(--rule-mid);
 }
 table.data td.num, table.data th.num {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
+table.idx td.id { white-space: nowrap; width: 6.5rem; font-variant-numeric: tabular-nums; }
+table.idx td.st { white-space: nowrap; width: 8.5rem; }
+
+/* Charts and sheets */
 .chart-box {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 0.9rem 1rem;
-  margin: 1rem 0 1.4rem;
+  background: transparent;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 0.9rem 0;
+  margin: 1.1rem 0 1.5rem;
   overflow-x: auto;
 }
 .chart-box svg, .chart-box canvas { max-width: 100%; display: block; }
 .tooltip {
-  font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font: 13px/1.45 var(--font-ui);
   margin-top: 0.5rem;
   min-height: 1.4em;
   color: var(--muted);
@@ -266,7 +383,6 @@ table.data td.num, table.data th.num {
 .sheet-scroll {
   overflow-x: auto;
   border: 1px solid var(--line);
-  border-radius: 8px;
   background: var(--bg);
 }
 table.sheet {
@@ -292,38 +408,599 @@ table.sheet th.rowhead, table.sheet td.rowhead {
 table.sheet tr.band th {
   background: var(--panel);
   color: var(--muted);
-  font: italic 600 12px/1.3 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font: italic 600 12px/1.3 var(--font-ui);
   text-align: left;
 }
 table.sheet td.open { background: color-mix(in srgb, var(--line) 42%, transparent); }
 table.sheet td.na { color: var(--muted); text-align: center; }
-table.sheet .consts {
-  display: block;
-  margin-top: 0.25rem;
-  color: var(--link);
-  font-size: 12px;
+table.sheet .consts { display: block; margin-top: 0.25rem; color: var(--link); font-size: 12px; }
+table.sheet .src { display: block; margin-top: 0.25rem; color: var(--muted); font: 11px/1.3 var(--font-ui); }
+.anchor-alias { display: block; position: relative; top: -1rem; visibility: hidden; height: 0; }
+
+/* Homepage entries (numbered paper-like list, no card boxes) */
+#reaches h2, #misses h2, #method h2 {
+  margin: 2.2rem 0 0.5rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--line);
 }
-table.sheet .src {
-  display: block;
-  margin-top: 0.25rem;
+#reaches h3, #misses h3 {
+  margin: 1.5rem 0 0.45rem;
+  font-size: 1.08rem;
+}
+h2 .num, h3 .num, h4 .num {
   color: var(--muted);
-  font: 11px/1.3 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 400;
+  margin-right: 0.45em;
+  font-variant-numeric: tabular-nums;
 }
-.anchor-alias {
-  display: block;
+ol.result-list, ol.method-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.4rem 0 1.8rem;
+  border-top: 1px solid var(--line);
+}
+.result-entry, .method-item {
+  border-bottom: 1px solid var(--line);
+  padding: 0.78rem 0 0.72rem;
+  min-width: 0;
+  max-width: 100%;
+}
+.result-entry-miss {
+  border-left: 3px solid var(--warn);
+  padding-left: 0.85rem;
+}
+.entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.65rem;
+  margin-bottom: 0.2rem;
+}
+.entry-claim {
+  font: 700 1.04rem/1.36 var(--font-head);
+  margin: 0;
+}
+.entry-id {
+  font: 600 12px/1.2 var(--font-ui);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.entry-formula {
+  font-size: 0.96rem;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.15rem 0;
+}
+.entry-formula-display { margin: 0.25rem 0; }
+.entry-formula mjx-container, .pdg-law mjx-container {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  vertical-align: middle;
+}
+.entry-metric {
+  font: 600 13.5px/1.45 var(--font-ui);
+  color: var(--fg);
+  margin: 0.18rem 0;
+  font-variant-numeric: tabular-nums;
+}
+.entry-links {
+  margin: 0.22rem 0;
+  font: 13px/1.5 var(--font-ui);
+  color: var(--muted);
+}
+.sc-link {
+  font-variant-caps: small-caps;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+}
+.entry-ref {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.entry-doc {
+  font: 14.5px/1.55 var(--font-body);
+  color: var(--fg);
+  margin: 0.2rem 0 0;
+}
+.method-item h3 {
+  font: 700 1rem/1.35 var(--font-head);
+  margin: 0 0 0.2rem;
+}
+.method-item p { margin: 0; color: var(--muted); font: 14.5px/1.55 var(--font-body); }
+.counts-foot {
+  margin-top: 2.2rem;
+  padding: 0.8rem 0 0.8rem 1rem;
+  background: transparent;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-left: 3px solid var(--line);
+  font: 13.5px/1.55 var(--font-ui);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.counts-foot strong { color: var(--fg); }
+.entry-claim, .entry-metric, .entry-doc, .entry-links, .entry-links a, .entry-links code, .home-lead {
+  overflow-wrap: anywhere;
+}
+
+/* PDG status page */
+.pdg-figure {
+  margin: 0.8rem 0 1.8rem;
+  border-top: 1.5px solid var(--rule-heavy);
+  border-bottom: 1.5px solid var(--rule-heavy);
+  padding: 0.55rem 0 0.65rem;
+}
+.pdg-figure figcaption {
+  font: 13.5px/1.5 var(--font-body);
+  color: var(--muted);
+  margin-top: 0.6rem;
+}
+.ov-axis-head {
+  display: grid;
+  grid-template-columns: minmax(9rem, 1fr) 10rem 5.5rem;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.2rem 0.45rem 0.35rem;
+  border-bottom: 1px solid var(--rule-mid);
+  font: 600 11.5px/1.3 var(--font-caps);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.ov-axis-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.devaxis {
   position: relative;
-  top: -1rem;
-  visibility: hidden;
-  height: 0;
+  display: inline-block;
+  width: 10rem;
+  height: 12px;
+  vertical-align: middle;
+  margin-right: 0.45rem;
 }
-footer.site-foot {
+.devaxis::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--rule-mid);
+}
+.devtick {
+  position: absolute;
+  top: 3px;
+  width: 1px;
+  height: 6px;
+  background: var(--line);
+}
+.devdot {
+  position: absolute;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--acc);
+  transform: translate(-50%, -50%);
+}
+.devdot-off { background: var(--warn); }
+.devaxis-none { opacity: 0.35; }
+.ov { display: grid; gap: 0; margin: 0; }
+.ov-row {
+  display: grid;
+  grid-template-columns: minmax(9rem, 1fr) 10rem 5.5rem;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.28rem 0.45rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+  text-decoration: none;
+  color: inherit;
+  font: 14.5px/1.4 var(--font-body);
+}
+.ov-row:last-child { border-bottom: none; }
+.ov-row:hover { background: var(--surface-hover); text-decoration: none; }
+.ov-name { min-width: 0; overflow-wrap: anywhere; }
+.ov-val { font-variant-numeric: tabular-nums; text-align: right; font-family: var(--font-ui); font-size: 13.5px; white-space: nowrap; }
+.pdg-rows { display: grid; gap: 0.9rem; margin-bottom: 1.8rem; }
+.pdg-row {
+  border-top: 1px solid var(--line);
+  border-left: 3px solid var(--ok);
+  padding: 0.8rem 0 0.4rem 1rem;
+  min-width: 0;
+}
+.pdg-row-off { border-left-color: var(--warn); }
+.pdg-head { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; flex-wrap: wrap; }
+.pdg-name { font: 700 1.05rem/1.35 var(--font-head); }
+.pdg-nums {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.45rem 1.2rem;
+  margin: 0.5rem 0;
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-ui);
+  font-size: 14px;
+}
+.pdg-row .lbl {
+  display: block;
+  font: 600 11px/1.3 var(--font-caps);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+.pdg-law { overflow-x: auto; overflow-y: hidden; padding: 0.2rem 0; max-width: 100%; }
+.pdg-off { font: 14px/1.5 var(--font-body); margin: 0.35rem 0; color: var(--warn); }
+.pdg-test { font: 13px/1.5 var(--font-ui); color: var(--muted); overflow-wrap: anywhere; }
+.pdg-test .lbl { display: inline; margin-right: 0.5rem; }
+
+/* Feynman diagrams page */
+.fd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1rem 1.4rem; margin: 0.8rem 0 1.6rem; }
+.fd-grid figure { margin: 0; min-width: 0; }
+.fd-grid figcaption { font-size: 13px; color: var(--muted); line-height: 1.4; margin-top: 0.2rem; }
+svg.fd { width: 100%; height: auto; display: block; font-family: var(--font-ui); }
+svg.fd .lv { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 3; }
+svg.fd .ax { fill: var(--muted); font-size: 11px; }
+svg.fd .tk { font-size: 12px; }
+svg.fd .tk.pz { fill: var(--muted); }
+svg.fd .ln { fill: none; stroke: var(--fg); stroke-width: 2; stroke-linejoin: round; }
+svg.fd .kd { fill: var(--fg); font-size: 13px; font-family: var(--font-body); font-style: italic; }
+svg.fd .st { stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 4 3; }
+svg.fd .sx { fill: var(--bg); stroke: var(--muted); stroke-width: 1.2; }
+svg.fd .sl { fill: var(--muted); font-size: 11px; font-family: var(--font-body); font-style: italic; }
+svg.fd .vx { fill: var(--fg); }
+svg.fd .sg { font-size: 13px; font-weight: 700; }
+svg.fd .tot { font-size: 13px; font-weight: 700; }
+svg.fd .pl { fill: var(--acc); }
+svg.fd .mi { fill: var(--warn); }
+.fd-key { font-size: 13.5px; color: var(--muted); }
+table.fd-table thead th { text-transform: none; }
+
+/* Web papers and long pages */
+.wb a, .wb a:visited { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; text-decoration-color: color-mix(in srgb, var(--link) 35%, transparent); }
+.wb a:hover { text-decoration-color: var(--link); }
+.wb a[role="doc-biblioref"], .wb .citation a { text-decoration: none; }
+.wb div.center { text-align: center; font-size: 0.92em; margin: 0.6rem 0 1.2rem; }
+.wbpage { display: grid; grid-template-columns: minmax(0, 46rem); justify-content: center; gap: 0 3.5rem; max-width: 72rem; margin: 0 auto; padding: 0 1.2rem 6rem; }
+@media (min-width: 1100px) { .wbpage.hastoc { grid-template-columns: 15rem minmax(0, 46rem); } }
+.wb { min-width: 0; }
+details.wbtoc { font: 13px/1.45 var(--font-ui); margin: .4rem 0 1rem; }
+details.wbtoc > summary { cursor: pointer; color: var(--muted); font-size: 11px; letter-spacing: .07em; text-transform: uppercase; margin-bottom: .4rem; }
+@media (min-width: 1100px) { details.wbtoc { position: sticky; top: 3.5rem; max-height: calc(100vh - 4.5rem); overflow-y: auto; margin: 2.2rem 0 0; padding-right: .4rem; } }
+.wbtoc ul { list-style: none; margin: 0; padding: 0; }
+.wbtoc li a, .wbtoc li a:visited { display: block; color: var(--fg); opacity: .78; text-decoration: none; padding: 2px 0 2px 8px; border-left: 2px solid transparent; }
+.wbtoc li a:hover, .wbtoc li a.here { opacity: 1; border-left-color: var(--acc); }
+.wbtoc li.t1 a { font-weight: 600; opacity: .95; margin-top: .55rem; }
+.wbtoc li.k-part a { text-transform: uppercase; letter-spacing: .05em; font-size: 11.5px; margin-top: 1rem; }
+.wbtoc li.t2 a { padding-left: 16px; }
+.wbtoc li.k-chapter a { padding-left: 8px; font-weight: 600; margin-top: .35rem; }
+.wbtoc li.t3 a { padding-left: 20px; font-size: 12.5px; }
+.wbtoc .num { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: .25em; }
+.wbtoc details.wbch > summary { list-style: none; cursor: default; position: relative; }
+.wbtoc details.wbch > summary::-webkit-details-marker { display: none; }
+.wbtoc details.wbch > summary::before { content: '\\25B8'; position: absolute; left: -6px; top: 3px; font-size: 10px; color: var(--muted); cursor: pointer; transition: transform .15s; }
+.wbtoc details.wbch[open] > summary::before { transform: rotate(90deg); }
+.wbtoc details.wbch > ul { margin-bottom: .3rem; }
+h1.title { font-size: 1.85rem; line-height: 1.22; margin: 1.4rem 0 .45rem; letter-spacing: -.01em; font-family: var(--font-head); }
+p.subtitle { font-size: 1.22rem; line-height: 1.38; margin: -.1rem 0 .7rem; color: var(--fg); opacity: .86; }
+p.author { color: var(--muted); font-style: italic; margin: 0 0 1.4rem; }
+.wb h2 { font-size: 1.5rem; line-height: 1.25; margin: 3.2rem 0 .8rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.wb h2.chapter { font-size: 1.75rem; margin-top: 3.6rem; }
+.wb h2.part { font-size: 1.05rem; letter-spacing: .09em; text-transform: uppercase; text-align: center; margin: 5rem 0 1.4rem; padding: 1.1rem 0; border-top: 3px double var(--line); border-bottom: 1px solid var(--line); }
+.wb h3 { font-size: 1.22rem; line-height: 1.3; margin: 2.4rem 0 .55rem; }
+.wb h4 { font-size: 1.05rem; margin: 1.7rem 0 .4rem; }
+.wb h2 .num, .wb h3 .num, .wb h4 .num { color: var(--muted); font-weight: 400; margin-right: .5em; font-variant-numeric: tabular-nums; }
+.wb h2.part .num { display: block; font-size: .8rem; margin: 0 0 .3rem; }
+.wb .runin strong { font-weight: 700; }
+.wb p { margin: .75em 0; hyphens: auto; -webkit-hyphens: auto; }
+.wb ul, .wb ol { padding-left: 1.4rem; }
+.wb li { margin: .25em 0; }
+.wb .math.display { display: block; margin: .8em 0; overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+mjx-container[display="true"] { display: block; overflow-x: auto; overflow-y: hidden; padding: .15em 0; max-width: 100%; }
+mjx-container { max-width: 100%; }
+.wb table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; border-top: 1.5px solid var(--rule-heavy); border-bottom: 1.5px solid var(--rule-heavy); font: 14.5px/1.45 var(--font-ui); }
+.wb th { font: 600 12px/1.35 var(--font-caps); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); text-align: left; border-bottom: 1px solid var(--rule-mid); vertical-align: bottom; padding: .42rem .65rem; }
+.wb td { vertical-align: top; padding: .42rem .65rem; border-bottom: 1px solid var(--line); }
+.wb tbody tr:last-child td { border-bottom: none; }
+.wb tbody tr:hover { background: var(--surface-hover); }
+.wb figure { margin: 1.6rem 0; text-align: center; }
+.wb figcaption { text-align: left; margin-top: .5rem; }
+.wb #refs { font-size: 14px; }
+.wb hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
+.wbmk { font: 11px/1 var(--font-ui); color: var(--muted); white-space: nowrap; }
+.wbmk a { color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--muted); }
+.wbmk-L { color: var(--lean); }
+.wbmk-L a { color: var(--lean); border-color: var(--lean); }
+.wbblank { color: var(--blank); font: 12px var(--font-ui); }
+.wbline { display: inline-block; width: 2.2em; border-bottom: 1px solid var(--blank); }
+figure.wbfig { margin: 1.4rem 0; }
+figure.wbfig img { background: #fff; max-width: 100%; height: auto; }
+figcaption { font-size: 14px; color: var(--muted); }
+.livecap { font: 12px var(--font-ui); color: var(--muted); margin-top: .3rem; }
+.csl-entry { display: flex; gap: .5rem; font-size: 14px; margin: .25rem 0; }
+.csl-left-margin { min-width: 2.8em; color: var(--muted); }
+.citation a { text-decoration: none; }
+blockquote, .quote { border-left: 3px solid var(--line); margin-left: 0; padding-left: 1rem; color: var(--muted); }
+
+/* Claim pages */
+main h1 { font-size: 1.55rem; line-height: 1.3; margin: 1.4rem 0 0.6rem; font-weight: 700; }
+main h1 .id { font: 600 0.95rem var(--font-ui); display: block; color: var(--muted); margin-bottom: 0.2rem; letter-spacing: 0.03em; }
+main h2 { font: 700 1.15rem/1.3 var(--font-head); margin: 2rem 0 0.55rem; padding-bottom: 0.25rem; border-bottom: 1px solid var(--line); }
+main h3 { font: 700 1rem/1.3 var(--font-head); margin: 1.5rem 0 0.4rem; color: var(--muted); }
+dl.facts { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.3rem 1rem; margin: 1rem 0; font: 14px/1.5 var(--font-ui); }
+dl.facts dt { color: var(--muted); font-family: var(--font-caps); }
+dl.facts dd { margin: 0; }
+p.notshown { border-left: 3px solid var(--line); padding-left: 0.85rem; color: var(--fg); }
+.warn { background: var(--warnbg); border-left: 3px solid var(--warn); padding: 0.45rem 0.85rem; margin: 1rem 0; }
+.cite-box { background: transparent; border-left: 3px solid var(--link); padding: 0.45rem 0.85rem; margin: 1rem 0; }
+ul.plain { padding-left: 1.15rem; }
+ul.plain li { margin: 0.28rem 0; }
+.mute { color: var(--muted); }
+.flag { color: var(--warn); font: 600 13px var(--font-ui); }
+
+/* Sticky navigation bar */
+header.sitebar { position: sticky; top: 0; backdrop-filter: blur(8px); }
+header.sitebar.fixed { position: fixed; }
+
+@media (max-width: 640px) {
+  .site-wrap, main { padding: 0 0.85rem 3.5rem; }
+  .wbpage { padding: 0 0.85rem 3.5rem; }
+  .hero h1, h1.title { font-size: 1.55rem; }
+  .fd-grid { grid-template-columns: minmax(0, 1fr); }
+  .pdg-nums { grid-template-columns: minmax(0, 1fr); }
+  .badge { white-space: normal; }
+  dl.facts { grid-template-columns: 1fr; gap: 0.15rem; }
+  dl.facts dd { overflow-wrap: anywhere; }
+  .ov-axis-head, .ov-row {
+    grid-template-columns: minmax(0, 1fr) 6.5rem 4.6rem;
+    gap: 0.4rem;
+    padding-left: 0.2rem;
+    padding-right: 0.2rem;
+  }
+  .devaxis { width: 6.5rem; }
+  .ov-val { font-size: 12px; }
+  main a, main code, main .mute,
+  .site-wrap a, .site-wrap code, .site-wrap .mute,
+  .wb a, .wb code, .wb .csl-entry { overflow-wrap: anywhere; }
+  .wbmk { white-space: normal; }
+}
+footer.site-foot, main footer {
   margin-top: 2.5rem;
   padding-top: 0.9rem;
   border-top: 1px solid var(--line);
-  font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font: 13px/1.45 var(--font-ui);
   color: var(--muted);
 }
 """
+
+
+# The one site menu (14 Dec: "the menu kind of jumps all over the place"): every page of the site carries this bar,
+# made by site_nav(), with the same items in the same order, at the top of the page, full width, one fixed height
+# (it never wraps: on a narrow screen it scrolls sideways). Its colours are its own (--sn-*), following the site's
+# theme (data-theme on <html>, else the system's), so it looks the same on pages whose own palettes differ.
+# A page's own sub-links go in a line of class "subnav" under the page's title, never in a second bar.
+SITE_NAV_HEIGHT_PX = 44
+SITE_NAV_CSS = """\
+:root {
+  --sn-bg: #fdfcfa; --sn-fg: #18181b; --sn-muted: #5c5e66; --sn-line: #e4e2dc; --sn-panel: #f7f5f0; --sn-acc: #1e4b82;
+  --sn-link: #1e4b82; --sn-h: %(h)dpx;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --sn-bg: #141518; --sn-fg: #e7e7e4; --sn-muted: #989ba3; --sn-line: #2b2d34; --sn-panel: #1b1d22; --sn-acc: #7db0f2;
+    --sn-link: #7db0f2;
+  }
+}
+:root[data-theme="dark"] {
+  --sn-bg: #141518; --sn-fg: #e7e7e4; --sn-muted: #989ba3; --sn-line: #2b2d34; --sn-panel: #1b1d22; --sn-acc: #7db0f2;
+  --sn-link: #7db0f2;
+}
+header.sitebar {
+  box-sizing: border-box;
+  display: block;
+  position: relative;
+  z-index: 40;
+  margin: 0;
+  padding: 0;
+  height: var(--sn-h);
+  background: var(--sn-bg);
+  border-bottom: 1px solid var(--sn-line);
+}
+header.sitebar.fixed { position: fixed; top: 0; left: 0; right: 0; }
+.sitenav {
+  box-sizing: border-box;
+  max-width: 1152px;   /* px, not rem: some pages set their own root size; = 72rem of the site pages */
+  height: calc(var(--sn-h) - 1px);
+  margin: 0 auto;
+  padding: 0 19.2px;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  scrollbar-width: none;
+  font: 13px/1.4 var(--font-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif);
+  letter-spacing: normal;
+  text-transform: none;
+}
+.sitenav::-webkit-scrollbar { display: none; }
+.sitenav a, .sitenav a:visited {
+  display: inline;
+  flex: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--sn-acc);
+  background: none;
+  text-decoration: none;
+  font: inherit;
+}
+.sitenav a:hover { text-decoration: underline; }
+.sitenav a.home, .sitenav a.home:visited { color: var(--sn-fg); font-weight: 600; margin-right: 5px; }
+.sitenav a[aria-current] {
+  color: var(--sn-fg);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  text-decoration-color: var(--sn-acc);
+}
+.sitenav a.home[aria-current] { text-decoration: none; }
+.sitenav .sep { flex: none; color: var(--sn-line); }
+.sitenav a.repo { display: inline-flex; align-items: center; gap: 4px; }
+.sitenav a.repo .gh-ico { display: inline-block; width: 14px; height: 14px; flex: none; }
+.sitenav a.repo .ext-mark { font-size: 0.9em; line-height: 1; }
+.sitenav .wbtheme {
+  flex: none;
+  margin: 0 0 0 auto;
+  min-width: 5.2em;
+  font: 12px/1 var(--font-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif);
+  color: var(--sn-muted);
+  background: var(--sn-panel);
+  border: 1px solid var(--sn-line);
+  border-radius: 6px;
+  padding: 4px 9px;
+  cursor: pointer;
+}
+.sitenav .wbtheme:hover { color: var(--sn-fg); border-color: var(--sn-muted); }
+@media (max-width: 640px) {
+  .sitenav { gap: 0 10px; padding: 0 12px; }
+  .sitenav a.home { margin-right: 0; }
+  .sitenav a.home .home-lbl { display: none; }
+  .sitenav .sep { display: none; }
+  .sitenav a.repo { display: inline-flex; align-items: center; }
+  .sitenav a.repo .gh-ico { display: inline-block; }
+  .sitenav a.repo .gh-lbl { display: none; }
+  .sitenav .wbtheme { min-width: 0; padding: 4px 7px; }
+  .sitenav .wbtheme .wbt { display: none; }
+}
+@media (max-width: 480px) {
+  .sitenav { font-size: 12px; gap: 0 6px; padding: 0 8px; }
+  .sitenav .wbtheme { padding: 3px 6px; }
+}
+@media print { header.sitebar { display: none; } }
+.subnav, .breadcrumb {
+  font: 13px/1.5 var(--font-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif);
+  color: var(--sn-muted);
+  margin: 0.3rem 0 1.2rem;
+}
+.subnav a, .subnav a:visited, .breadcrumb a, .breadcrumb a:visited { color: var(--sn-link); text-decoration: none; }
+.subnav a:hover, .breadcrumb a:hover { text-decoration: underline; }
+.subnav a[aria-current] { color: var(--sn-fg); font-weight: 600; }
+.breadcrumb span { color: var(--sn-fg); font-weight: 600; }
+.title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.45rem 1.2rem;
+  flex-wrap: wrap;
+}
+.title-row h1 { margin-bottom: 0.15rem; }
+.page-action {
+  margin-left: auto;
+  font: 13px/1.4 var(--font-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif);
+  color: var(--sn-link);
+  white-space: nowrap;
+}
+a[href^="http"]:not([href^="https://physics.misera.org"]):not([href^="https://modemuser.github.io/physics"]):not(.external)::after {
+  content: "\\00a0\\2197";
+  font-size: 0.78em;
+  opacity: 0.75;
+}
+""" % {"h": SITE_NAV_HEIGHT_PX}
+
+
+def site_css(font_prefix: str = "fonts/") -> str:
+    return SITE_NAV_CSS + "\n" + SITE_CSS_BODY.replace("__FONT_PREFIX__", font_prefix)
+
+
+SITE_CSS = site_css("fonts/")
+
+# The one table of sections and pages (docs/SITE-NAV.md): bar and section lines are generated from it.
+SITE_HOME = ("home", "physics", "index.html")
+SITE_SECTIONS = (
+    ("read", "Read", "note.html", (
+        ("note", "Note", "note.html"),
+        ("letter", "Letter", "letter.html"),
+        ("article", "Article", "article.html"),
+        ("book", "Book", "book.html"),
+        ("questions", "Questions", "questions.html"),
+    )),
+    ("method", "Method", "method.html", (
+        ("method", "Method", "method.html"),
+        ("code", "Code", "method.html#code"),
+        ("feynman", "Feynman diagrams", "feynman.html"),
+        ("made", "How it was made", "how-it-was-made.html"),
+    )),
+    ("see", "See", "holodeck/index.html", (
+        ("holodeck", "Holodeck", "holodeck/index.html"),
+        ("two-stars", "Two stars", "two_stars.html"),
+    )),
+    ("sheets", "Sheets", "sheets/index.html", (
+        ("sheets-index", "Overview", "sheets/index.html"),
+        ("cheatsheet", "A3 sheets", "sheets/cheatsheet.html"),
+        ("cheatsheet-big", "Big sheet", "sheets/cheatsheet-big.html"),
+        ("hypercube", "Hypercube", "sheets/hypercube.html"),
+        ("pdg-sheet", "PDG sheet", "sheets/pdg.html"),
+    )),
+    ("status", "Status", "status/index.html", (
+        ("status-index", "Overview", "status/index.html"),
+        ("pdg", "PDG", "status/pdg.html"),
+        ("nist", "NIST", "status/nist.html"),
+        ("iaea", "IAEA", "status/iaea.html"),
+        ("nist-sheet", "Periodic sheet", "sheets/nist.html"),
+    )),
+    ("map", "Map", "one-map.html", (
+        ("map", "Map", "one-map.html"),
+        ("crystal", "Crystal", "crystal.html"),
+        ("crystal-old", "Old crystal", "crystal-old.html"),
+    )),
+    ("claims", "Claims", "claims/index.html", ()),
+)
+
+# The menu's items, in order: (key, label, address from the site's root). Derived from SITE_HOME and SITE_SECTIONS.
+SITE_NAV_ITEMS = (SITE_HOME,) + tuple((k, lab, href) for k, lab, href, _pages in SITE_SECTIONS)
+SITE_NAV_EXTERNAL = (("repo", "GitHub", REPO_URL),)
+
+# Which menu item a page belongs to, by its address in site/ (first match wins).
+_SECTION_RULES = (
+    ("claims/", "claims"), ("sheets/nist.html", "status"), ("sheets/", "sheets"), ("status/", "status"),
+    ("holodeck/", "see"), ("sims/", "see"),
+    ("paper/", "read"), ("s/", "read"),
+    ("index.html", "home"),
+    ("note.html", "read"), ("letter.html", "read"), ("article.html", "read"), ("article-illustrated.html", "read"),
+    ("book.html", "read"), ("questions.html", "read"),
+    ("method.html", "method"), ("how-it-was-made.html", "method"), ("feynman.html", "method"),
+    ("two_stars.html", "see"),
+    ("one-map.html", "map"), ("crystal.html", "map"), ("crystal-old.html", "map"),
+)
+
+
+def nav_section_for(rel_path: str) -> str:
+    """The menu item a page marks as its own, from its address relative to site/ ('' when none)."""
+    rel = rel_path.replace(os.sep, "/").lstrip("./")
+    for pat, key in _SECTION_RULES:
+        if pat.endswith("/") and rel.startswith(pat):
+            return key
+        if rel == pat:
+            return key
+    return ""
+
+
+def nav_prefix_for(rel_path: str) -> str:
+    """'../' once per folder between the page and site/'s root."""
+    return "../" * rel_path.replace(os.sep, "/").strip("/").count("/")
+
+
+def site_nav_style() -> str:
+    """The menu's stylesheet, for a page that does not link site.css."""
+    return "<style id='sitenav-css'>\n" + SITE_NAV_CSS + "</style>"
 
 
 def site_version(root: str) -> str:
@@ -350,51 +1027,151 @@ def site_version(root: str) -> str:
 
 def theme_init_script() -> str:
     return (
-        "<script>try { var t = localStorage.getItem('eu-theme'); "
-        "if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>"
+        "<script>try { var q = new URLSearchParams(location.search).get('theme'), "
+        "raw = q || localStorage.getItem('eu-theme'), low = raw ? raw.toLowerCase() : '', t = null;\n"
+        "  if (low.slice(-4) === 'dark') t = 'dark'; else if (low.slice(-5) === 'light') t = 'light';\n"
+        "  if (t) { document.documentElement.setAttribute('data-theme', t); "
+        "if (!q && raw !== t) localStorage.setItem('eu-theme', t); } } catch (e) {}</script>"
     )
 
 
 def theme_toggle_script() -> str:
+    """The menu's light/dark toggle button: switches between 'light' and 'dark' in Theme B, persists in
+    localStorage ('eu-theme'), and dispatches an 'eu-theme' event on document for custom-canvas pages."""
     return (
         "<script>(function () { var b = document.getElementById('wbtheme'), r = document.documentElement;\n"
         "  if (!b) return;\n"
-        "  function now() { return r.getAttribute('data-theme') || "
-        "(matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }\n"
-        "  function say() { b.textContent = now() === 'dark' ? '\\u2600 light' : '\\u263E dark'; }\n"
-        "  b.onclick = function () { var t = now() === 'dark' ? 'light' : 'dark'; "
-        "r.setAttribute('data-theme', t); try { localStorage.setItem('eu-theme', t); } catch (e) {} say(); };\n"
+        "  function now() {\n"
+        "    var t = (r.getAttribute('data-theme') || '').toLowerCase();\n"
+        "    if (t.slice(-4) === 'dark') return 'dark';\n"
+        "    if (t.slice(-5) === 'light') return 'light';\n"
+        "    return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';\n"
+        "  }\n"
+        "  function say() {\n"
+        "    var isDark = now() === 'dark';\n"
+        "    b.innerHTML = (isDark ? '\\u263E' : '\\u2600') + '<span class=\"wbt\"> ' + (isDark ? 'Dark' : 'Light') + '</span>';\n"
+        "  }\n"
+        "  b.onclick = function () {\n"
+        "    var t = now() === 'dark' ? 'light' : 'dark';\n"
+        "    r.setAttribute('data-theme', t); try { localStorage.setItem('eu-theme', t); } catch (e) {} say();\n"
+        "    try { document.dispatchEvent(new CustomEvent('eu-theme', { detail: t })); } catch (e) {} };\n"
         "  say(); })();</script>"
     )
 
 
+GH_ICON_SVG = (
+    "<svg class='gh-ico' viewBox='0 0 16 16' width='14' height='14' aria-hidden='true' fill='currentColor'>"
+    "<path d='M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 "
+    "0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53"
+    ".63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 "
+    "0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 "
+    "1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 "
+    "3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 "
+    "16 8c0-4.42-3.58-8-8-8Z'/></svg>"
+)
+
+
 def site_nav(active: str = "", prefix: str = "") -> str:
-    links = [
-        ("home", "physics", f"{prefix}index.html"),
-        ("read", "Read", f"{prefix}note.html"),
-        ("see", "See", f"{prefix}holodeck/index.html"),
-        ("sheets", "Sheets", f"{prefix}sheets/index.html"),
-        ("status", "Status", f"{prefix}status/index.html"),
-        ("map", "Map", f"{prefix}one-map.html"),
-        ("claims", "Claims", f"{prefix}claims/index.html"),
-    ]
+    """The one site menu: a full-width bar with SITE_NAV_ITEMS in their order, the item of the page's section marked
+    with aria-current (still a link), GitHub, and the theme button. prefix is '../' once per folder below site/."""
     parts = []
-    for key, label, href in links:
+    for key, label, href in SITE_NAV_ITEMS:
+        cls = " class='home'" if key == "home" else ""
+        cur = " aria-current='page'" if key == active else ""
         if key == "home":
-            if active == "home":
-                parts.append(f"<b class='home'>&#8962; {html.escape(label)}</b>")
-            else:
-                parts.append(f"<a class='home' href='{html.escape(href)}'>&#8962; {html.escape(label)}</a>")
-        elif key == active:
-            parts.append(f"<b>{html.escape(label)}</b>")
+            text = f"&#8962;<span class='home-lbl'> {html.escape(label)}</span>"
         else:
-            parts.append(f"<a href='{html.escape(href)}'>{html.escape(label)}</a>")
-    parts.append(f"<span class='sep'>·</span><a href='{REPO_URL}'>GitHub</a>")
+            text = html.escape(label)
+        aria = " aria-label='Home'" if key == "home" else ""
+        parts.append(f"<a{cls} href='{html.escape(prefix + href)}'{cur}{aria}>{text}</a>")
+    for _key, label, href in SITE_NAV_EXTERNAL:
+        parts.append(
+            f"<span class='sep'>·</span><a class='repo external' rel='noopener' href='{html.escape(href)}' "
+            f"aria-label='{html.escape(label)} (external)' title='{html.escape(label)} (external)'>"
+            f"{GH_ICON_SVG}<span class='gh-lbl'>{html.escape(label)}</span>"
+            f"<span class='ext-mark' aria-hidden='true'> &#8599;</span></a>"
+        )
     parts.append(
         "<button class='wbtheme' id='wbtheme' type='button' "
+        "aria-label='switch between the light and the dark theme' "
         "title='switch between the light and the dark theme'></button>"
     )
-    return "<nav class='sitenav' aria-label='Site'>" + "".join(parts) + "</nav>"
+    return ("<header class='sitebar'><nav class='sitenav' aria-label='Site'>" + "".join(parts) + "</nav></header>")
+
+
+def section_by_key(key: str):
+    """Return the SITE_SECTIONS row for key, or None."""
+    for sec in SITE_SECTIONS:
+        if sec[0] == key:
+            return sec
+    return None
+
+
+def section_page_for(rel_path: str) -> tuple[str, str] | None:
+    """Return (section_key, page_key) if rel_path is listed in SITE_SECTIONS, else None."""
+    rel = rel_path.replace(os.sep, "/").lstrip("./")
+    for sec_key, _sec_label, _idx_href, pages in SITE_SECTIONS:
+        for page_key, _page_label, href in pages:
+            if "#" in href:
+                continue
+            if rel == href:
+                return sec_key, page_key
+    return None
+
+
+def section_line(section_key: str, current_key: str = "", prefix: str = "") -> str:
+    """Level 2 navigation: identical section line on every page of a section, from SITE_SECTIONS."""
+    sec = section_by_key(section_key)
+    if not sec or not sec[3]:
+        return ""
+    links = []
+    for page_key, label, href in sec[3]:
+        cur = " aria-current='page'" if page_key == current_key else ""
+        links.append(f"<a href='{html.escape(prefix + href)}'{cur}>{html.escape(label)}</a>")
+    return "<p class='subnav'>" + " · ".join(links) + "</p>"
+
+
+def breadcrumb(trail: list[tuple[str, str]], current: str) -> str:
+    """Breadcrumb for item pages: Section › [Index ›] This page, every part except the last a link."""
+    parts = [f"<a href='{html.escape(href)}'>{html.escape(label)}</a>" for label, href in trail]
+    parts.append(f"<span>{html.escape(current)}</span>")
+    return "<p class='breadcrumb' aria-label='Breadcrumb'>" + " &#8250; ".join(parts) + "</p>"
+
+
+def subnav(links: list[tuple[str, str]], current: str = "") -> str:
+    """A page's own sub-links, as one secondary line (under the page's title): [(label, href)], the current one marked."""
+    out = []
+    for label, href in links:
+        cur = " aria-current='page'" if label == current else ""
+        out.append(f"<a href='{html.escape(href)}'{cur}>{html.escape(label)}</a>")
+    return "<p class='subnav'>" + " · ".join(out) + "</p>"
+
+
+def insert_site_nav(raw: str, active: str, prefix: str, fixed: bool = False, extra_css: str = "") -> str:
+    """Put the site's menu into a page made elsewhere (self-contained, its own styles): the theme script and the menu's
+    stylesheet into <head>, the menu right after <body>, the theme button's script before </body>. With fixed, the
+    bar is fixed at the top (for full-window pages that do not scroll); extra_css moves the page's own fixed parts."""
+    head = theme_init_script() + "\n" + site_nav_style() + ("\n<style>" + extra_css + "</style>" if extra_css else "")
+    if "</head>" in raw:
+        raw = raw.replace("</head>", head + "\n</head>", 1)
+    elif "<body" in raw:
+        k = raw.index("<body")
+        raw = raw[:k] + head + "\n" + raw[k:]
+    else:
+        raw = head + "\n" + raw
+    nav = site_nav(active=active, prefix=prefix)
+    if fixed:
+        nav = nav.replace("<header class='sitebar'>", "<header class='sitebar fixed'>", 1)
+    m = re.search(r"<body[^>]*>", raw)
+    if m:
+        raw = raw[:m.end()] + "\n" + nav + raw[m.end():]
+    else:
+        raw = raw.replace("</style>", "</style>\n<body>\n" + nav, 1) if "</style>" in raw else nav + raw
+    if "</body>" in raw:
+        raw = raw.replace("</body>", theme_toggle_script() + "\n</body>", 1)
+    else:
+        raw = raw + "\n" + theme_toggle_script() + "\n"
+    return raw
 
 
 def redirect_stub_html(target_rel: str, canonical_url: str, title: str, label: str) -> str:

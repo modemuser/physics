@@ -10,10 +10,13 @@
   --display:'Space Grotesk','Inter',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
   --lum:62%; --bar:36px; color-scheme:dark;
 }
+/* the light palette: the system's, unless the site's theme button (data-theme on <html>) says otherwise */
 @media (prefers-color-scheme: light) {
-  :root { --bg:#f6f7f9; --panel:#ffffff; --pan-a:rgba(255,255,255,.93); --ink:#1b2029; --muted:#5b6575; --line:#d5d9e0; --named:#12994a; --focus:#c28a00;
+  :root:not([data-theme="dark"]) { --bg:#f6f7f9; --panel:#ffffff; --pan-a:rgba(255,255,255,.93); --ink:#1b2029; --muted:#5b6575; --line:#d5d9e0; --named:#12994a; --focus:#c28a00;
     --down:#d9730d; --up:#0a84c6; --edge:rgba(60,70,90,.10); --edge2:rgba(40,50,70,.5); --lum:42%; color-scheme:light; }
 }
+:root[data-theme="light"] { --bg:#f6f7f9; --panel:#ffffff; --pan-a:rgba(255,255,255,.93); --ink:#1b2029; --muted:#5b6575; --line:#d5d9e0; --named:#12994a; --focus:#c28a00;
+    --down:#d9730d; --up:#0a84c6; --edge:rgba(60,70,90,.10); --edge2:rgba(40,50,70,.5); --lum:42%; color-scheme:light; }
 * { box-sizing:border-box; }
 html,body { margin:0; height:100%; overflow:hidden; }
 body { background:var(--bg); color:var(--ink); font-family:var(--body); font-size:14px; line-height:1.45; }
@@ -64,7 +67,6 @@ aside .rec { font-family:var(--body); } aside .rec b { font-family:var(--mono); 
 .st { font-size:11px; color:var(--muted); }
 
 /* the crystal's history (registry/crystal-history.json): the two crystallisations growing towards each other */
-nav.pages { font-size:12px; color:var(--muted); flex:none; white-space:nowrap; } nav.pages b { color:var(--ink); font-weight:600; } nav.pages a { color:var(--up); text-decoration:none; } nav.pages a:hover { text-decoration:underline; }
 #hist { position:fixed; left:0; right:0; top:var(--bar); bottom:0; background:var(--bg); z-index:15; display:none; flex-direction:column; }
 body.hist #hist { display:flex; } body.clean #hist { top:0; }
 #hhead { flex:none; padding:5px 12px 3px; border-bottom:1px solid var(--line); display:flex; flex-direction:column; gap:2px; }
@@ -94,7 +96,6 @@ body.hist #hist { display:flex; } body.clean #hist { top:0; }
 <canvas id="cv"></canvas><div id="tip"></div>
 <div id="topbar">
 <h1>the framework: the Lean crystal</h1>
-<nav class="pages" aria-label="Pages"><a href="one-map.html" title="The map of the results, through time">the map</a> · <b>the Lean crystal</b></nav>
 <button id="histbtn" title="the crystal day by day: the bottom-up and the top-down crystallisation growing towards each other (h)">history</button>
 <input type="search" id="q" placeholder="file, theorem or record id">
 <label>base: <select id="basemode"><option value="files" selected>files</option><option value="premises">premises</option></select></label>
@@ -162,7 +163,7 @@ let C = {};
 function theme(){ C = {bg:css('--bg'), ink:css('--ink'), edge:css('--edge'), edge2:css('--edge2'), named:css('--named'), focus:css('--focus'), down:css('--down'), up:css('--up'), lum:css('--lum')}; folderCol(); }
 let fcol = [];
 function folderCol(){ fcol = F.map((f,i)=>'hsl('+((i*137.508+20)%360).toFixed(0)+',65%,'+C.lum+')'); document.querySelectorAll('.folders i').forEach((e,i)=>e.style.background=fcol[i]); }
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change', ()=>{theme();});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', ()=>{theme();}); document.addEventListener('eu-theme', ()=>{theme();});   // the site's theme button
 const $ = id => document.getElementById(id);
 const follow=$('follow'), spin=$('spin'), showall=$('showall'), names=$('names'), spreadEl=$('spread'), gapEl=$('gap');
 
@@ -305,7 +306,7 @@ F.forEach((f,i)=>{ const l=document.createElement('label'); l.innerHTML='<input 
 theme();
 let W=0,H=0,dpr=1;
 let TOP = 36;
-function topH(){ return document.body.classList.contains('clean') ? 0 : $('topbar').offsetHeight; }
+function topH(){ const m = document.querySelector('header.sitebar'); return (m ? m.offsetHeight : 0) + (document.body.classList.contains('clean') ? 0 : $('topbar').offsetHeight); }   // the site's menu above the bar
 function resize(){ dpr=devicePixelRatio||1; W=innerWidth; H=(window.visualViewport?visualViewport.height:innerHeight); const r=cv.getBoundingClientRect(); if (r.height>0) H=r.height; W=r.width||W;
   cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); TOP=topH(); }
 // fit: the tree's vertical extent uses most of the height below the bar (side view); top view fits the horizontal extent

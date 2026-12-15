@@ -7,15 +7,20 @@ Never modifies sheets/nist.html, tools/measured_charts.py, or registry/data/fetc
 from __future__ import annotations
 
 import argparse
+import ast
 import collections
+import csv
 import datetime
 import glob
 import html
+import inspect
+import io
 import json
 import math
 import os
 import re
 import statistics
+import subprocess
 import sys
 
 sys.dont_write_bytecode = True
@@ -32,6 +37,7 @@ from site_common import (  # noqa: E402
     REPO_URL,
     SITE_BASE_URL,
     SITE_TITLE,
+    section_line,
     site_nav,
     site_version,
     theme_init_script,
@@ -46,6 +52,30 @@ _BANNED_TEXT_CI_RE = re.compile(
 _BANNED_TEXT_CS_RE = re.compile(r"\bNOR\b")
 
 
+_SPINE_RE = re.compile(r"\bspines?\b", re.I)
+_ROPE_RE = re.compile(r"\bropes?\b", re.I)
+
+
+def _public_text(text: str) -> str:
+    def _spine(m: re.Match[str]) -> str:
+        w = m.group(0)
+        pl = "s" if w.lower().endswith("s") else ""
+        if w.isupper():
+            return "BOOK" + ("S" if pl else "")
+        return ("Book" if w[0].isupper() else "book") + pl
+
+    def _rope(m: re.Match[str]) -> str:
+        w = m.group(0)
+        pl = w.lower().endswith("s")
+        if w.isupper():
+            return "LINES OF WORK" if pl else "LINE OF WORK"
+        if w[0].isupper():
+            return "Lines of work" if pl else "Line of work"
+        return "lines of work" if pl else "line of work"
+
+    return _ROPE_RE.sub(_rope, _SPINE_RE.sub(_spine, text))
+
+
 def _has_banned_text(text: str) -> bool:
     return bool(_BANNED_TEXT_CI_RE.search(text) or _BANNED_TEXT_CS_RE.search(text))
 
@@ -53,15 +83,26 @@ def _has_banned_text(text: str) -> bool:
 def _safe_debt_title(r: dict) -> str:
     title = r.get("title") or ""
     if not _has_banned_text(title):
-        return title
+        return _public_text(title)
     for key in ("short", "rung"):
         cand = str(r.get(key) or "").strip()
         if cand and not _has_banned_text(cand):
-            return cand
+            return _public_text(cand)
     return ""
 
 
-def render_page(title: str, body: str) -> str:
+MATHJAX_HEAD = (
+    "<script>window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\\\(', '\\\\)']] } };</script>\n"
+    "<script id='MathJax-script' async src='https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js'></script>\n"
+)
+
+
+def status_subnav(current_key: str) -> str:
+    return section_line("status", current_key=current_key, prefix="../")
+
+
+def render_page(title: str, body: str, mathjax: bool = False) -> str:
+    mj = MATHJAX_HEAD if mathjax else ""
     return (
         "<!DOCTYPE html>\n"
         "<html lang='en'>\n"
@@ -71,10 +112,11 @@ def render_page(title: str, body: str) -> str:
         f"<title>{html.escape(title)}</title>\n"
         f"{theme_init_script()}\n"
         "<link rel='stylesheet' href='../site.css'>\n"
+        f"{mj}"
         "</head>\n"
         "<body>\n"
-        "<div class='site-wrap'>\n"
         f"{site_nav(active='status', prefix='../')}\n"
+        "<div class='site-wrap'>\n"
         f"{body}\n"
         f"<footer class='site-foot'>Generated from <code>physics</code> and <code>registry/</code> by <code>tools/build_status.py</code>. "
         f"· <a href='{REPO_URL}'>Source repository</a></footer>\n"
@@ -163,6 +205,9 @@ def build_iaea_data() -> dict:
                 "record": pr.record if (pr is not None and pr.record) else "",
             })
 
+    rms_mev = math.sqrt(sum(d * d for d in abs_diffs) / len(abs_diffs)) if abs_diffs else 0.0
+    within_1pct = sum(1 for r in rel_errs if r <= 0.01)
+
     return {
         "chart": "iaea",
         "title": "IAEA nuclear ground-state bindings",
@@ -172,6 +217,9 @@ def build_iaea_data() -> dict:
         "median_rel_err": statistics.median(rel_errs) if rel_errs else 0.0,
         "mean_abs_err_MeV": statistics.mean(abs_diffs) if abs_diffs else 0.0,
         "median_abs_err_MeV": statistics.median(abs_diffs) if abs_diffs else 0.0,
+        "rms_MeV": rms_mev,
+        "within_1pct_count": within_1pct,
+        "within_1pct_frac": within_1pct / len(rel_errs) if rel_errs else 0.0,
         "settings": chart_settings,
         "bins": bins_out,
         "notable": notable,
@@ -304,17 +352,12 @@ def build_nist_data(root: str, include_hf: bool = True) -> dict:
 
 
 def build_pdg_data(root: str) -> dict:
-    return {
-        "chart": "pdg",
-        "title": "PDG particles, couplings, and masses",
-        "status": "pending",
-        "measured_count": None,
-        "covered_count": 0,
-        "coverage": 0.0,
-        "median_rel_err": None,
-        "has_fetch_pdg": os.path.isfile(os.path.join(root, "registry", "data", "fetch_pdg.py")),
-        "has_pdg_csv": os.path.isfile(os.path.join(root, "registry", "data", "pdg_summaries.csv")),
-    }
+    json_path = os.path.join(root, "sheets", "pdg.json")
+    if os.path.isfile(json_path):
+        with open(json_path, encoding="utf-8") as f:
+            return json.load(f)
+    from physics.particles import pdg_views
+    return pdg_views.to_json()
 
 
 def build_open_problems_data(root: str) -> dict:
@@ -353,7 +396,7 @@ def build_open_problems_data(root: str) -> dict:
     sec_open_debts: dict[str, list[dict]] = collections.defaultdict(list)
     sec_est: dict[str, list[dict]] = collections.defaultdict(list)
 
-    open_debts_all_ropes = sum(
+    open_debts_all = sum(
         1 for r in latest.values() if r.get("status") == "open" and r.get("kind") == "debt"
     )
     open_debts_count = 0
@@ -392,7 +435,7 @@ def build_open_problems_data(root: str) -> dict:
                 sec = "no-section"
             sec_est[sec].append({
                 "id": d["id"],
-                "name": d.get("name") or "",
+                "name": _public_text(d.get("name") or ""),
                 "state": st,
                 "tier": d.get("tier"),
             })
@@ -414,19 +457,213 @@ def build_open_problems_data(root: str) -> dict:
         })
 
     return {
+        "records_total": len(latest),
+        "proven": sum(1 for r in latest.values() if r.get("status") == "proven"),
+        "computed": sum(1 for r in latest.values() if r.get("status") == "computed"),
         "open_debts_count": open_debts_count,
-        "open_debts_all_ropes": open_debts_all_ropes,
+        "open_debts_all": open_debts_all,
         "established_total": len(est),
+        "established_filled": est_by_state["filled"],
+        "established_part": est_by_state["part"],
         "established_unreached_count": est_unreached_count,
         "established_by_state": dict(sorted(est_by_state.items())),
         "sections": sections,
     }
 
 
-def make_snapshot(version: str, iaea: dict, nist: dict, pdg: dict) -> dict:
+def _git_v_tags(root: str) -> list[str]:
+    try:
+        out = subprocess.run(
+            ["git", "-C", root, "tag", "-l", "v*", "--sort=version:refname"],
+            capture_output=True, text=True, check=True,
+        ).stdout
+        return [line.strip() for line in out.splitlines() if line.strip()]
+    except Exception:
+        return []
+
+
+def _git_show(root: str, ref: str, path: str) -> str | None:
+    r = subprocess.run(
+        ["git", "-C", root, "show", f"{ref}:{path}"],
+        capture_output=True, text=True,
+    )
+    return r.stdout if r.returncode == 0 else None
+
+
+def _git_ls_tree(root: str, ref: str, path: str) -> list[str]:
+    r = subprocess.run(
+        ["git", "-C", root, "ls-tree", "--name-only", ref, path],
+        capture_output=True, text=True,
+    )
+    if r.returncode != 0:
+        return []
+    return [line.strip() for line in r.stdout.splitlines() if line.strip()]
+
+
+def _git_commit_date(root: str, ref: str) -> str:
+    r = subprocess.run(
+        ["git", "-C", root, "log", "-1", "--format=%cs", ref],
+        capture_output=True, text=True,
+    )
+    return r.stdout.strip() if r.returncode == 0 else ""
+
+
+def _tag_snapshot(root: str, tag: str) -> dict:
+    """Compute a release snapshot directly from a v* git tag's registry and data."""
+    latest: dict[str, dict] = {}
+    source_file: dict[str, str] = {}
+    for fp in sorted(_git_ls_tree(root, tag, "registry/results/")):
+        if not fp.endswith(".jsonl"):
+            continue
+        raw = _git_show(root, tag, fp) or ""
+        bn = os.path.basename(fp)
+        for line in raw.splitlines():
+            if not line.strip():
+                continue
+            try:
+                r = json.loads(line)
+            except ValueError:
+                continue
+            latest[r["id"]] = r
+            source_file[r["id"]] = bn
+
+    headlines = json.loads(_git_show(root, tag, "registry/headlines.json") or "[]")
+    est = json.loads(_git_show(root, tag, "registry/established.json") or "[]")
+
+    cited_in_spine: set[str] = set()
+    for h in headlines:
+        for k in ("records", "putins", "names"):
+            cited_in_spine.update(h.get(k) or [])
+        for p in h.get("parts") or []:
+            cited_in_spine.update(p.get("records") or [])
+
+    open_debts_all = sum(
+        1 for r in latest.values() if r.get("status") == "open" and r.get("kind") == "debt"
+    )
+    open_debts_count = sum(
+        1 for rid, r in latest.items()
+        if r.get("status") == "open" and r.get("kind") == "debt"
+        and (source_file.get(rid) == "crystal.jsonl" or rid in cited_in_spine)
+    )
+    est_filled = sum(1 for d in est if d.get("state") == "filled")
+    est_part = sum(1 for d in est if d.get("state") == "part")
+    est_unreached = sum(1 for d in est if (d.get("state") or "hollow") in UNREACHED_STATES)
+    est_total = len(est)
+
+    iaea_csv = _git_show(root, tag, "registry/data/iaea_ground_states.csv")
+    iaea_measured: int | None = None
+    iaea_covered = 0
+    iaea_cov = 0.0
+    if iaea_csv is not None:
+        gs_keys: set[tuple[int, int]] = set()
+        for row in csv.DictReader(io.StringIO(iaea_csv)):
+            try:
+                z, n = int(row["z"]), int(row["n"])
+            except (ValueError, KeyError):
+                continue
+            if z < 2 or n < 2 or not (row.get("binding") or "").strip() or (row.get("me_systematics") or "").strip() == "Y":
+                continue
+            gs_keys.add((z, n))
+        iaea_measured = len(gs_keys)
+        has_nuc = (
+            _git_show(root, tag, "src/python/physics/nuclei/chart.py") is not None
+            or _git_show(root, tag, "src/python/physics/nucleus.py") is not None
+        )
+        if has_nuc and iaea_measured > 0:
+            iaea_covered = iaea_measured
+            iaea_cov = 1.0
+
+    nist_csv = _git_show(root, tag, "registry/data/nist_ionization_energies.csv")
+    nist_measured: int | None = None
+    nist_covered = 0
+    nist_cov = 0.0
+    if nist_csv is not None:
+        zs: set[int] = set()
+        for row in csv.DictReader(io.StringIO(nist_csv)):
+            sp = row.get("Sp. Name") or ""
+            at = row.get("At. num") or ""
+            chg = (row.get("Ion Charge") or "").replace("+", "") or "0"
+            if not sp or not at.isdigit() or int(chg) != 0:
+                continue
+            zs.add(int(at))
+        nist_measured = len(zs)
+        if _git_show(root, tag, "src/python/physics/atoms/field/hartree_fock.py") is not None and nist_measured > 0:
+            nist_covered = min(18, nist_measured)
+            nist_cov = nist_covered / nist_measured
+
+    pdg_cov = 0.0
+    pdg_covered = 0
+    pdg_measured: int | None = None
+    pdg_med: float | None = None
+    pdg_raw = _git_show(root, tag, "sheets/pdg.json")
+    if pdg_raw:
+        try:
+            pdg_obj = json.loads(pdg_raw)
+            pdg_cov = float(pdg_obj.get("coverage") or 0.0)
+            pdg_covered = int(pdg_obj.get("covered_count") or 0)
+            pdg_measured = pdg_obj.get("measured_count")
+            pdg_med = pdg_obj.get("median_rel_err_not_off")
+        except ValueError:
+            pass
+
+    return {
+        "version": tag,
+        "date": _git_commit_date(root, tag),
+        "registry": {
+            "records_total": len(latest),
+            "proven": sum(1 for r in latest.values() if r.get("status") == "proven"),
+            "computed": sum(1 for r in latest.values() if r.get("status") == "computed"),
+            "open_debts_count": open_debts_count,
+            "open_debts_all": open_debts_all,
+            "established_total": est_total,
+            "established_filled": est_filled,
+            "established_part": est_part,
+            "established_unreached_count": est_unreached,
+            "established_reached_frac": (est_filled + est_part) / est_total if est_total else 0.0,
+        },
+        "charts": {
+            "iaea": {
+                "coverage": iaea_cov,
+                "covered_count": iaea_covered,
+                "measured_count": iaea_measured,
+                "median_rel_err": None,
+            },
+            "nist": {
+                "coverage": nist_cov,
+                "covered_count": nist_covered,
+                "measured_count": nist_measured,
+                "median_rel_err": None,
+                "config_match_rate": None,
+            },
+            "pdg": {
+                "coverage": pdg_cov,
+                "covered_count": pdg_covered,
+                "measured_count": pdg_measured,
+                "median_rel_err": pdg_med,
+            },
+        },
+    }
+
+
+def make_snapshot(version: str, iaea: dict, nist: dict, pdg: dict, open_data: dict) -> dict:
+    est_total = open_data["established_total"]
+    est_filled = open_data["established_filled"]
+    est_part = open_data["established_part"]
     return {
         "version": version,
         "date": datetime.date.today().isoformat(),
+        "registry": {
+            "records_total": open_data["records_total"],
+            "proven": open_data["proven"],
+            "computed": open_data["computed"],
+            "open_debts_count": open_data["open_debts_count"],
+            "open_debts_all": open_data["open_debts_all"],
+            "established_total": est_total,
+            "established_filled": est_filled,
+            "established_part": est_part,
+            "established_unreached_count": open_data["established_unreached_count"],
+            "established_reached_frac": (est_filled + est_part) / est_total if est_total else 0.0,
+        },
         "charts": {
             "iaea": {
                 "coverage": iaea["coverage"],
@@ -444,40 +681,24 @@ def make_snapshot(version: str, iaea: dict, nist: dict, pdg: dict) -> dict:
             "pdg": {
                 "coverage": pdg["coverage"],
                 "covered_count": pdg["covered_count"],
+                "covered_not_off_count": pdg.get("covered_not_off_count"),
                 "measured_count": pdg["measured_count"],
-                "median_rel_err": pdg["median_rel_err"],
+                "median_rel_err": pdg.get("median_rel_err_not_off", pdg["median_rel_err"]),
             },
         },
     }
 
 
-def build_history(root: str, current_snap: dict, record_release: bool = False) -> list[dict]:
-    hp = os.path.join(root, "registry", "status-history.json")
+def build_history(root: str, current_snap: dict) -> list[dict]:
     history: list[dict] = []
-    if os.path.isfile(hp):
-        try:
-            loaded = json.load(open(hp, encoding="utf-8"))
-            if isinstance(loaded, list):
-                history = loaded
-        except (OSError, ValueError):
-            history = []
-
-    if record_release:
-        updated = [e for e in history if e.get("version") != current_snap["version"]]
-        updated.append(current_snap)
-        with open(hp, "w", encoding="utf-8") as f:
-            json.dump(updated, f, indent=2)
-            f.write("\n")
-        return updated
-
-    if not history:
-        return [current_snap]
-    out = list(history)
-    if out[-1].get("version") == current_snap["version"]:
-        out[-1] = current_snap
-    else:
-        out.append(current_snap)
-    return out
+    for tag in _git_v_tags(root):
+        if tag == current_snap["version"]:
+            history.append(current_snap)
+        else:
+            history.append(_tag_snapshot(root, tag))
+    if not history or history[-1].get("version") != current_snap["version"]:
+        history.append(current_snap)
+    return history
 
 
 def render_trend_svg(history: list[dict]) -> str:
@@ -510,12 +731,16 @@ def render_trend_svg(history: list[dict]) -> str:
     series = (
         ("iaea", "IAEA bindings", "#1f7a4d"),
         ("nist", "NIST ionization (HF)", "#2a6fdb"),
-        ("pdg", "PDG (pending)", "#9a3412"),
+        ("established", "Established reached", "#7a4b1f"),
+        ("pdg", "PDG particles", "#9a3412"),
     )
     for idx, (key, label, color) in enumerate(series):
         pts = []
         for i, snap in enumerate(history):
-            cov = ((snap.get("charts") or {}).get(key) or {}).get("coverage") or 0.0
+            if key == "established":
+                cov = ((snap.get("registry") or {}).get("established_reached_frac")) or 0.0
+            else:
+                cov = ((snap.get("charts") or {}).get(key) or {}).get("coverage") or 0.0
             pts.append((xpos(i), ypos(float(cov)), float(cov)))
         if len(pts) > 1:
             d = " ".join(("M" if j == 0 else "L") + f"{px:.1f},{py:.1f}" for j, (px, py, _) in enumerate(pts))
@@ -543,8 +768,12 @@ def _iaea_prices_note(iaea: dict) -> tuple[str, str]:
     ]
     fitted_names = ", ".join(f"<code>{html.escape(str(st['name']))}</code>" for st in fitted)
     fitted_recs = "; ".join(dict.fromkeys(html.escape(str(st.get("record") or "")) for st in fitted if st.get("record")))
+
+    def _fmt_val(v: object) -> str:
+        return f"{v:g}" if isinstance(v, float) else str(v)
+
     meas_parts = ", ".join(
-        f"<code>{html.escape(str(st['name']))}</code> ({html.escape(str(st.get('source') or ''))})"
+        f"<code>{html.escape(str(st['name']))}</code> = <code>{html.escape(_fmt_val(st.get('value')))}</code> MeV ({html.escape(str(st.get('source') or ''))})"
         for st in meas
     )
     n_shown = int(iaea.get("measured_count") or 0)
@@ -589,42 +818,46 @@ def render_iaea_html(iaea: dict) -> str:
     body = f"""
 <header class="hero">
   <h1>IAEA nuclear ground-state bindings</h1>
+  {status_subnav("iaea")}
   <p class="lead">Computed binding energy from <code>physics.nuclei.chart</code> against IAEA measured ground states (<code>physics.nuclei.measured</code>).</p>
-  <p class="meta-line"><a href="index.html">Status overview</a> · <a href="nist.html">NIST atoms</a> · <a href="pdg.html">PDG</a> · <a href="iaea.json">iaea.json</a></p>
+  <p class="meta-line">Data: <a href="iaea.json">iaea.json</a></p>
 </header>
 
-<section class="kpis">
-  <div class="kpi"><div class="label">Coverage</div><div class="val">{iaea['coverage'] * 100:.1f}%</div><div class="sub">{iaea['covered_count']} of {iaea['measured_count']} nuclides</div></div>
-  <div class="kpi"><div class="label">Median relative error</div><div class="val">{iaea['median_rel_err'] * 100:.3f}%</div><div class="sub">across all measured nuclides</div></div>
-  <div class="kpi"><div class="label">Mean |error|</div><div class="val">{iaea['mean_abs_err_MeV']:.3f} MeV</div><div class="sub">median |error|: {iaea['median_abs_err_MeV']:.3f} MeV</div></div>
-</section>
+<div class="table-scroll"><table class="data summary-table">
+  <thead><tr><th>Summary</th><th class="num">Value</th><th>Detail</th></tr></thead>
+  <tbody>
+    <tr><td>Coverage</td><td class="num">{iaea['coverage'] * 100:.1f}%</td><td>{iaea['covered_count']} of {iaea['measured_count']} nuclides</td></tr>
+    <tr><td>Median relative error</td><td class="num">{iaea['median_rel_err'] * 100:.3f}%</td><td>across all measured nuclides</td></tr>
+    <tr><td>Mean |error|</td><td class="num">{iaea['mean_abs_err_MeV']:.3f} MeV</td><td>median |error|: {iaea['median_abs_err_MeV']:.3f} MeV</td></tr>
+  </tbody>
+</table></div>
 
 <section class="panel">
-  <h2 style="margin-top:0">Settings from <code>physics.config</code></h2>
+  <h2>Settings from <code>physics.config</code></h2>
   <p>{iaea_note}</p>
-  <table class="data">
+  <div class="table-scroll"><table class="data">
     <thead><tr><th>Name</th><th>Kind</th><th class="num">Value</th><th>Source</th><th>Record</th></tr></thead>
     <tbody>{''.join(settings_rows)}</tbody>
-  </table>
+  </table></div>
 </section>
 
 <section class="chart-box">
-  <h2 style="margin-top:0">Nuclear chart (computed − measured, MeV)</h2>
+  <h2>Nuclear chart (computed − measured, MeV)</h2>
   <canvas id="iaeaCanvas" width="900" height="470" aria-label="Nuclear chart of binding residuals"></canvas>
   <div class="tooltip" id="iaeaTip">Hover over a nuclide to inspect Z, N, measured binding, computed binding, and residual.</div>
 </section>
 
 <h2>Residuals by nuclear mass number A</h2>
-<table class="data">
+<div class="table-scroll"><table class="data">
   <thead><tr><th>Size bin</th><th class="num">Nuclides</th><th class="num">Mean |error|</th><th class="num">Median rel. error</th></tr></thead>
   <tbody>{bins_rows}</tbody>
-</table>
+</table></div>
 
 <h2>Notable nuclides</h2>
-<table class="data">
+<div class="table-scroll"><table class="data">
   <thead><tr><th>Nuclide</th><th class="num">Z</th><th class="num">N</th><th class="num">IAEA (MeV)</th><th class="num">Package (MeV)</th><th class="num">Diff (MeV)</th><th class="num">Rel. error</th></tr></thead>
   <tbody>{notable_rows}</tbody>
-</table>
+</table></div>
 
 <script>
 (function () {{
@@ -680,7 +913,6 @@ def render_iaea_html(iaea: dict) -> str:
 
 def render_nist_html(nist: dict) -> str:
     med_str = f"{nist['median_rel_err'] * 100:.1f}%" if nist["median_rel_err"] is not None else "n/a"
-    sheet_link = " · <a href='../sheets/nist.html'>Periodic sheet</a>" if nist["has_nist_sheet"] else ""
 
     h_rows = "".join(
         f"<tr><td class='num'>{r['n']}</td>"
@@ -705,34 +937,38 @@ def render_nist_html(nist: dict) -> str:
     body = f"""
 <header class="hero">
   <h1>NIST atomic shells and ionization energies</h1>
+  {status_subnav("nist")}
   <p class="lead">Ground configurations (<code>physics.atoms.valence</code>), shell closures, and Hartree–Fock first ionization energies (<code>Z ≤ 18</code>, Coulomb and α put in) against NIST data.</p>
-  <p class="meta-line"><a href="index.html">Status overview</a> · <a href="iaea.html">IAEA nuclei</a> · <a href="pdg.html">PDG</a>{sheet_link} · <a href="nist.json">nist.json</a></p>
+  <p class="meta-line">Data: <a href="nist.json">nist.json</a></p>
 </header>
 
-<section class="kpis">
-  <div class="kpi"><div class="label">Ionization coverage (HF)</div><div class="val">{nist['coverage'] * 100:.1f}%</div><div class="sub">{nist['hf_covered_count']} of {nist['measured_count']} elements (within 5%: {nist['hf_within_5pct']})</div></div>
-  <div class="kpi"><div class="label">Median relative error (HF)</div><div class="val">{med_str}</div><div class="sub">Hartree–Fock Z = 1..18</div></div>
-  <div class="kpi"><div class="label">Ground configurations</div><div class="val">{nist['config_match_rate'] * 100:.1f}%</div><div class="sub">{nist['config_exact_count']} of {nist['config_covered_count']} match NIST</div></div>
-  <div class="kpi"><div class="label">Shell closures</div><div class="val">{len(nist['closures_measured'])}</div><div class="sub">{', '.join(str(x) for x in nist['closures_measured'])}</div></div>
-</section>
+<div class="table-scroll"><table class="data summary-table">
+  <thead><tr><th>Summary</th><th class="num">Value</th><th>Detail</th></tr></thead>
+  <tbody>
+    <tr><td>Ionization coverage (HF)</td><td class="num">{nist['coverage'] * 100:.1f}%</td><td>{nist['hf_covered_count']} of {nist['measured_count']} elements (within 5%: {nist['hf_within_5pct']})</td></tr>
+    <tr><td>Median relative error (HF)</td><td class="num">{med_str}</td><td>Hartree–Fock Z = 1..18</td></tr>
+    <tr><td>Ground configurations</td><td class="num">{nist['config_match_rate'] * 100:.1f}%</td><td>{nist['config_exact_count']} of {nist['config_covered_count']} match NIST</td></tr>
+    <tr><td>Shell closures</td><td class="num">{len(nist['closures_measured'])}</td><td>{', '.join(str(x) for x in nist['closures_measured'])}</td></tr>
+  </tbody>
+</table></div>
 
 <section class="chart-box">
-  <h2 style="margin-top:0">First ionization energy across Z = 1..{nist['measured_count']} (eV)</h2>
+  <h2>First ionization energy across Z = 1..{nist['measured_count']} (eV)</h2>
   <canvas id="nistCanvas" width="900" height="320" aria-label="NIST first ionization energies by Z"></canvas>
   <div class="tooltip" id="nistTip">Hover over an element bar to inspect Z, NIST ionization energy, Hartree–Fock value, and configuration match.</div>
 </section>
 
 <h2>Hydrogen Dirac levels (NIST H I, j = 1/2 vs lens)</h2>
-<table class="data">
+<div class="table-scroll"><table class="data">
   <thead><tr><th class="num">n</th><th>Level (NIST)</th><th class="num">B<sub>n</sub> (cm<sup>−1</sup>)</th><th class="num">B<sub>n</sub>/B<sub>1</sub> (NIST, j = 1/2)</th><th class="num">Package (Dirac lens, j = 1/2)</th><th class="num">Rel. error</th></tr></thead>
   <tbody>{h_rows}</tbody>
-</table>
+</table></div>
 
 <h2>Configuration outliers ({len(nist['outliers'])} of {nist['config_covered_count']})</h2>
-<table class="data">
+<div class="table-scroll"><table class="data">
   <thead><tr><th class="num">Z</th><th>Symbol</th><th>Built (<code>atoms.valence</code>)</th><th>NIST ground configuration</th></tr></thead>
   <tbody>{out_rows}</tbody>
-</table>
+</table></div>
 
 <script>
 (function () {{
@@ -781,29 +1017,352 @@ def render_nist_html(nist: dict) -> str:
     return render_page(f"NIST status — {SITE_TITLE}", body)
 
 
-def render_pdg_html(pdg: dict) -> str:
+def _fmt_pdg_num(val: float, sig: int = 6) -> str:
+    if val == 0:
+        return "0"
+    return f"{val:.{sig}g}"
+
+
+GENERIC_PDG_TEST = "particles/test_pdg_views.py::test_every_row_holds_its_tolerance_or_is_off_on_purpose"
+_PDG_LAW_CACHE: dict[str, dict] = {}
+
+
+def _clean_first_sentence(text: str | None) -> str:
+    if not text:
+        return ""
+    s = " ".join(str(text).split())
+    s = re.sub(r"\btower\b", "series", s, flags=re.I)
+    s = re.sub(r"\bspines?\b", "book", s, flags=re.I)
+    s = re.sub(r"\bropes?\b", "line of work", s, flags=re.I)
+    if _BANNED_TEXT_CI_RE.search(s) or _BANNED_TEXT_CS_RE.search(s):
+        return ""
+    sent = re.split(r"(?<=[.!?])\s+", s, maxsplit=1)[0].strip()
+    return sent[:216].rsplit(" ", 1)[0] + " ..." if len(sent) > 220 else sent
+
+
+def _module_doc_sentence(rel_path: str, root: str) -> str:
+    full = os.path.join(root, rel_path)
+    if not os.path.isfile(full):
+        return ""
+    try:
+        doc = ast.get_docstring(ast.parse(open(full, encoding="utf-8").read())) or ""
+    except (OSError, SyntaxError):
+        return ""
+    return _clean_first_sentence(doc)
+
+
+def _pdg_law_map(root: str) -> dict[str, dict]:
+    if _PDG_LAW_CACHE:
+        return _PDG_LAW_CACHE
+    from physics.particles import pdg_views as PV
+
+    pv_path = os.path.join(root, "src", "python", "physics", "particles", "pdg_views.py")
+    pv_tree = ast.parse(open(pv_path, encoding="utf-8").read())
+    lambda_calls: dict[str, ast.AST] = {}
+    comp_lines: dict[str, int] = {}
+    for node in ast.walk(pv_tree):
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "Comparison":
+            if node.args and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, str):
+                k = node.args[0].value
+                comp_lines[k] = node.lineno
+                if len(node.args) >= 4:
+                    lambda_calls[k] = node.args[3]
+
+    for c in PV.COMPARISONS:
+        fn = c.predict
+        target_obj = None
+        target_label = ""
+        if getattr(fn, "__name__", "") != "<lambda>":
+            target_obj = fn
+            target_label = fn.__name__
+        else:
+            expr = lambda_calls.get(c.key)
+            if isinstance(expr, ast.Lambda):
+                for sub in ast.walk(expr.body):
+                    if isinstance(sub, ast.Call):
+                        if isinstance(sub.func, ast.Attribute) and isinstance(sub.func.value, ast.Name):
+                            mod_obj = getattr(PV, sub.func.value.id, None)
+                            if mod_obj is not None and getattr(mod_obj, "__name__", "").startswith("physics."):
+                                cand = getattr(mod_obj, sub.func.attr, None)
+                                if cand is not None:
+                                    target_obj = cand
+                                    target_label = f"{sub.func.value.id}.{sub.func.attr}"
+                                    break
+                        elif isinstance(sub.func, ast.Name) and sub.func.id not in ("sorted", "max", "min"):
+                            cand = getattr(PV, sub.func.id, None)
+                            if cand is not None and callable(cand):
+                                target_obj = cand
+                                target_label = sub.func.id
+                                break
+        if target_obj is not None:
+            try:
+                src_file = inspect.getsourcefile(target_obj) or pv_path
+                rel_file = os.path.relpath(src_file, root).replace(os.sep, "/")
+                lineno = inspect.getsourcelines(target_obj)[1]
+                doc = _clean_first_sentence(inspect.getdoc(target_obj)) or _module_doc_sentence(rel_file, root)
+            except (OSError, TypeError):
+                rel_file = "src/python/physics/particles/pdg_views.py"
+                lineno = comp_lines.get(c.key, 1)
+                doc = _module_doc_sentence(rel_file, root)
+        else:
+            rel_file = "src/python/physics/particles/pdg_views.py"
+            lineno = comp_lines.get(c.key, 1)
+            target_label = c.key
+            doc = _module_doc_sentence(rel_file, root)
+
+        _PDG_LAW_CACHE[c.key] = {
+            "law_file": rel_file,
+            "law_line": lineno,
+            "law_label": target_label,
+            "law_url": f"{REPO_URL}/blob/main/{rel_file}#L{lineno}",
+            "law_doc": doc,
+        }
+    return _PDG_LAW_CACHE
+
+
+def resolve_pdg_row_proof(root: str, row: dict, line_cache: dict[str, dict[str, int]] | None = None) -> dict:
+    """Resolve a PDG row's specific tests (excluding the generic tolerance check) and its law function."""
+    if line_cache is None:
+        line_cache = {}
+    law_info = _pdg_law_map(root).get(row["key"], {
+        "law_file": "src/python/physics/particles/pdg_views.py",
+        "law_line": 1,
+        "law_label": row["key"],
+        "law_url": f"{REPO_URL}/blob/main/src/python/physics/particles/pdg_views.py#L1",
+        "law_doc": "",
+    })
+    specific = [t for t in (row.get("tests") or []) if t != GENERIC_PDG_TEST]
+    test_links = []
+    for spec in specific:
+        if "::" in spec:
+            rel_t, fn_t = spec.split("::", 1)
+            ln = _find_test_line(root, rel_t, fn_t, line_cache)
+            anchor = f"#L{ln}" if ln is not None else ""
+            url = f"{REPO_URL}/blob/main/src/python/physics/tests/{rel_t}{anchor}"
+            test_links.append({"spec": spec, "name": fn_t, "url": url})
+    primary_url = test_links[0]["url"] if test_links else law_info["law_url"]
+    primary_label = test_links[0]["name"] if test_links else law_info["law_label"]
+    return {
+        **law_info,
+        "specific_tests": specific,
+        "test_links": test_links,
+        "primary_url": primary_url,
+        "primary_label": primary_label,
+    }
+
+
+def _find_test_line(root: str, rel_path: str, fn_name: str, cache: dict[str, dict[str, int]]) -> int | None:
+    if rel_path not in cache:
+        lines_map: dict[str, int] = {}
+        full = os.path.join(root, "src", "python", "physics", "tests", rel_path)
+        if os.path.isfile(full):
+            with open(full, encoding="utf-8") as f:
+                for idx, line in enumerate(f, 1):
+                    m = re.match(r"def\s+([A-Za-z0-9_]+)\s*\(", line)
+                    if m:
+                        lines_map[m.group(1)] = idx
+        cache[rel_path] = lines_map
+    return cache[rel_path].get(fn_name)
+
+
+def _test_link_html(root: str, spec: str, cache: dict[str, dict[str, int]]) -> str:
+    if "::" not in spec:
+        return f"<code>{html.escape(spec)}</code>"
+    rel_path, fn_name = spec.split("::", 1)
+    line = _find_test_line(root, rel_path, fn_name, cache)
+    anchor = f"#L{line}" if line is not None else ""
+    url = f"{REPO_URL}/blob/main/src/python/physics/tests/{rel_path}{anchor}"
+    return f"<a href='{html.escape(url)}' title='{html.escape(spec)}'><code>{html.escape(fn_name)}</code></a>"
+
+
+def _pdg_status_badge(status: str) -> str:
+    cls = "badge-warn" if status == "off" else "badge-ok"
+    return f"<span class='badge {cls}'>{html.escape(status)}</span>"
+
+
+def render_pdg_html(pdg: dict, root: str = ROOT) -> str:
+    rows = pdg.get("rows") or []
+    missing = pdg.get("missing") or []
+    no_val = pdg.get("no_pdg_value") or []
+    med = pdg.get("median_rel_err_not_off")
+    med_str = f"{med * 100:.3f}%" if med is not None else "—"
+    line_cache: dict[str, dict[str, int]] = {}
+
+    import math
+
+    def _dev(r) -> float | None:
+        """the deviation that orders and draws a row: |relative error|, or the dex past a limit"""
+        if r.get("is_limit"):
+            return None
+        v = r.get("rel_err")
+        return abs(float(v)) if v is not None else None
+
+    def _dot_axis(dev: float | None, is_off: bool = False) -> str:
+        if dev is None:
+            return "<span class='devaxis devaxis-none'></span>"
+        lo, hi = -6.0, 0.0                                   # 1 ppm .. 100 per cent, log scale
+        x = (min(max(math.log10(max(dev, 1e-9)), lo), hi) - lo) / (hi - lo)
+        cls = "devdot devdot-off" if is_off else "devdot"
+        return (
+            "<span class='devaxis' aria-hidden='true'>"
+            "<span class='devtick' style='left:0%'></span>"
+            "<span class='devtick' style='left:33.3%'></span>"
+            "<span class='devtick' style='left:66.7%'></span>"
+            "<span class='devtick' style='left:100%'></span>"
+            f"<span class='{cls}' style='left:{x * 100:.1f}%'></span>"
+            "</span>"
+        )
+
+    def _pred(r) -> str:
+        unit = f" {html.escape(r['unit'])}" if r.get("unit") else ""
+        pred_num = _fmt_pdg_num(float(r["predicted"]))
+        if r.get("exact") and r["exact"] != pred_num:
+            return f"<code>{html.escape(str(r['exact']))}</code> = {html.escape(pred_num)}{unit}"
+        return f"{html.escape(pred_num)}{unit}"
+
+    def _meas(r) -> str:
+        unit = f" {html.escape(r['unit'])}" if r.get("unit") else ""
+        meas_str = _fmt_pdg_num(float(r["measured"]))
+        if r.get("is_limit"):
+            return f"&gt; {html.escape(meas_str)}{unit}"
+        if r.get("error") is not None:
+            return f"{html.escape(meas_str)} ± {html.escape(_fmt_pdg_num(float(r['error']), sig=3))}{unit}"
+        return f"{html.escape(meas_str)}{unit}"
+
+    def _dev_text(r) -> str:
+        if r.get("is_limit"):
+            miss = float(r.get("miss") or 0.0)
+            return f"{miss:.2f} dex below the limit" if miss > 0 else f"{-miss:.2f} dex past the limit"
+        parts = []
+        if r.get("rel_err") is not None:
+            pct = float(r["rel_err"]) * 100.0
+            parts.append(f"{pct:+.4f} %" if abs(pct) < 0.1 else f"{pct:+.2f} %")
+        if r.get("pull") is not None:
+            pv = float(r["pull"])
+            parts.append(f"{pv:+.2f} σ" if abs(pv) < 1000 else f"{pv:+.1e} σ")
+        return " · ".join(parts) or "—"
+
+    groups = (("within error", "Within the measurement's error"), ("within 1%", "Within one per cent"),
+              ("within limit", "Within a measured limit"), ("off", "Off, kept on purpose"))
+    row_blocks = []
+    for status, heading in groups:
+        members = [r for r in rows if r.get("status") == status]
+        if not members:
+            continue
+        members.sort(key=lambda r: (_dev(r) is None, _dev(r) or 0.0))
+        items = []
+        for r in members:
+            pdg_ids = ", ".join(html.escape(pid) for pid in (r.get("pdgid") or []))
+            proof = resolve_pdg_row_proof(root, r, line_cache)
+            law_link = f"<a href='{html.escape(proof['law_url'])}'><code>{html.escape(proof['law_label'])}</code></a>"
+            test_parts = [
+                f"<a href='{html.escape(tl['url'])}' title='{html.escape(tl['spec'])}'><code>{html.escape(tl['name'])}</code></a>"
+                for tl in proof["test_links"]
+            ]
+            if test_parts:
+                proof_html = f"{law_link} · {' · '.join(test_parts)}"
+            else:
+                doc_note = f" — {html.escape(proof['law_doc'])}" if proof["law_doc"] else ""
+                proof_html = f"{law_link}{doc_note}"
+            off = ""
+            if r.get("off"):
+                off = f"<div class='pdg-off'><strong>Why off:</strong> {html.escape(r.get('off_reason') or 'off')}</div>"
+            items.append(
+                f"<article class='pdg-row{' pdg-row-off' if r.get('off') else ''}' id='pdg-{html.escape(r['key'])}'>"
+                f"<div class='pdg-head'><span class='pdg-name'>{html.escape(r['name'])}</span>"
+                f"{_pdg_status_badge(r['status'])}</div>"
+                f"<div class='pdg-nums'>"
+                f"<div><span class='lbl'>predicted</span>{_pred(r)}</div>"
+                f"<div><span class='lbl'>measured</span>{_meas(r)} <span class='meta-line'>{pdg_ids}</span></div>"
+                f"<div><span class='lbl'>deviation</span>{_dot_axis(_dev(r), bool(r.get('off')))} {html.escape(_dev_text(r))}</div>"
+                f"</div>"
+                f"<div class='pdg-law'>\\({html.escape(r['law'])}\\)</div>"
+                f"{off}"
+                f"<div class='pdg-test'><span class='lbl'>proof</span>{proof_html}</div>"
+                f"</article>")
+        row_blocks.append(f"<h3>{html.escape(heading)} ({len(members)})</h3><div class='pdg-rows'>{''.join(items)}</div>")
+
+    overview = []
+    for r in sorted((r for r in rows if _dev(r) is not None), key=lambda r: _dev(r)):
+        overview.append(
+            f"<a class='ov-row ov-{html.escape(r['status'].replace(' ', '-').replace('%', 'pc'))}' href='#pdg-{html.escape(r['key'])}'>"
+            f"<span class='ov-name'>{html.escape(r['name'])}</span>{_dot_axis(_dev(r), bool(r.get('off')))}"
+            f"<span class='ov-val'>{html.escape(_dev_text(r).split(' · ')[0])}</span></a>")
+
+    missing_trs = "".join(
+        f"<tr><td><code>{html.escape(m['pdgid'])}</code></td>"
+        f"<td>{html.escape(m['name'])}</td>"
+        f"<td>{html.escape(m.get('missing_reason') or '')}</td></tr>"
+        for m in missing
+    )
+
+    no_val_trs = []
+    for nv in no_val:
+        pred_num = _fmt_pdg_num(float(nv["predicted"]))
+        if nv.get("exact") and nv["exact"] != pred_num:
+            pred_html = f"<code>{html.escape(str(nv['exact']))}</code> ({html.escape(pred_num)})"
+        else:
+            pred_html = html.escape(pred_num)
+        no_val_trs.append(
+            f"<tr><td>{html.escape(nv['name'])}</td>"
+            f"<td>\\({html.escape(nv['law'])}\\)</td>"
+            f"<td class='num'>{pred_html}</td>"
+            f"<td>{html.escape(nv.get('why') or '')}</td></tr>"
+        )
+
     body = f"""
 <header class="hero">
-  <h1>PDG particles, couplings, and masses</h1>
-  <p class="lead">Extension slot for particle physics comparisons against PDG summaries.</p>
-  <p class="meta-line"><a href="index.html">Status overview</a> · <a href="iaea.html">IAEA nuclei</a> · <a href="nist.html">NIST atoms</a> · <a href="pdg.json">pdg.json</a></p>
+  <h1>{html.escape(pdg.get('title') or 'PDG particles, couplings, and masses')}</h1>
+  {status_subnav("pdg")}
+  <p class="lead">Comparisons evaluated by <code>physics.particles.pdg_views</code> against PDG 2026 summary tables (<code>physics.particles.measured</code>). Off rows stay on purpose.</p>
+  <p class="meta-line">Data: <a href="pdg.json">pdg.json</a> · <a href="../sheets/pdg.json">sheets/pdg.json</a></p>
 </header>
 
-<section class="kpis">
-  <div class="kpi"><div class="label">Coverage</div><div class="val">0.0%</div><div class="sub">slot awaiting full PDG comparison</div></div>
-  <div class="kpi"><div class="label">Median relative error</div><div class="val">—</div><div class="sub">not yet scored</div></div>
-  <div class="kpi"><div class="label">Data source</div><div class="val">{'present' if pdg['has_pdg_csv'] else 'pending'}</div><div class="sub"><code>registry/data/fetch_pdg.py</code></div></div>
-</section>
+<div class="table-scroll"><table class="data summary-table">
+  <thead><tr><th>Summary</th><th class="num">Value</th><th>Detail</th></tr></thead>
+  <tbody>
+    <tr><td>Rows</td><td class="num">{pdg['row_count']}</td><td>comparisons against PDG</td></tr>
+    <tr><td>Within error</td><td class="num">{pdg['within_error_count']}</td><td>|pull| ≤ 1</td></tr>
+    <tr><td>Within 1%</td><td class="num">{pdg['within_1pct_count']}</td><td>|rel. error| ≤ 1%</td></tr>
+    <tr><td>Within limit</td><td class="num">{pdg['within_limit_count']}</td><td>above lower limit</td></tr>
+    <tr><td>Off</td><td class="num">{pdg['off_count']}</td><td>kept and marked</td></tr>
+    <tr><td>Headline coverage</td><td class="num">{pdg['covered_count']} / {pdg['measured_count']}</td><td>{pdg['coverage'] * 100:.1f}% covered · {pdg['covered_not_off_count']} / {pdg['measured_count']} not off</td></tr>
+    <tr><td>Median relative error</td><td class="num">{med_str}</td><td>over rows not off</td></tr>
+  </tbody>
+</table></div>
 
-<section class="panel">
-  <p><span class="badge">Slot</span> The PDG comparison chart plugs in here once the PDG comparison module is integrated.</p>
-</section>
+<h2>At a glance</h2>
+<figure class="pdg-figure" id="pdg-glance">
+  <div class="ov-axis-head">
+    <span>Comparison</span>
+    <span class="ov-axis-ticks"><span>1 ppm</span><span>10<sup>−4</sup></span><span>1%</span><span>100%</span></span>
+    <span class="ov-val">Deviation</span>
+  </div>
+  <div class="ov">{''.join(overview)}</div>
+  <figcaption><strong>Figure 1.</strong> Every comparison with a relative deviation, smallest first, plotted on a logarithmic axis from one part in a million to 100 per cent. Click a row for its law, values, and proof.</figcaption>
+</figure>
+
+<h2>Comparisons</h2>
+<div id="pdg-rows">{''.join(row_blocks)}</div>
+
+<h2>Not yet predicted ({len(missing)})</h2>
+<div class="table-scroll"><table class="data" id="pdg-missing">
+  <thead><tr><th>PDG id</th><th>Quantity</th><th>Reason</th></tr></thead>
+  <tbody>{missing_trs}</tbody>
+</table></div>
+
+<h2>Predicted, no PDG value ({len(no_val)})</h2>
+<div class="table-scroll"><table class="data" id="pdg-no-value">
+  <thead><tr><th>Quantity</th><th>Law</th><th class="num">Predicted</th><th>Note</th></tr></thead>
+  <tbody>{''.join(no_val_trs)}</tbody>
+</table></div>
 """
-    return render_page(f"PDG status — {SITE_TITLE}", body)
+    return render_page(f"PDG status — {SITE_TITLE}", body, mathjax=True)
 
 
 def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, history: list[dict], ver: str) -> str:
     nist_med = f"{nist['median_rel_err'] * 100:.1f}%" if nist["median_rel_err"] is not None else "n/a"
+    pdg_med = f"{pdg['median_rel_err_not_off'] * 100:.3f}%" if pdg.get("median_rel_err_not_off") is not None else "n/a"
     _, iaea_short_note = _iaea_prices_note(iaea)
     trend_svg = render_trend_svg(history)
 
@@ -840,7 +1399,8 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
     body = f"""
 <header class="hero">
   <h1>Status</h1>
-  <p class="lead">Quantitative comparisons against measured tables (IAEA, NIST, PDG), per-release trends, and open problems by spine section.</p>
+  {status_subnav("status-index")}
+  <p class="lead">Quantitative comparisons against measured tables (IAEA, NIST, PDG), per-release trends, and open problems by book section.</p>
   <p class="meta-line">Version <code>{html.escape(ver)}</code> · <a href="{SITE_BASE_URL}/status/"><code>{SITE_BASE_URL}/status/</code></a></p>
 </header>
 
@@ -862,23 +1422,30 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
 
   <article class="door">
     <h2>PDG particles</h2>
-    <p><span class="badge">Slot</span> Coverage <strong>0.0%</strong> — awaiting full PDG comparison wiring.</p>
+    <p>Headline coverage: <strong>{pdg['covered_count']} / {pdg['measured_count']}</strong> ({pdg['coverage'] * 100:.1f}%;
+      <strong>{pdg['covered_not_off_count']}</strong> not off). Across <strong>{pdg['row_count']}</strong> rows:
+      <strong>{pdg['within_error_count']}</strong> within error, <strong>{pdg['within_1pct_count']}</strong> within 1%,
+      <strong>{pdg['within_limit_count']}</strong> within limit, <strong>{pdg['off_count']}</strong> off;
+      median relative error (not off) <strong>{pdg_med}</strong>.</p>
     <div class="links"><a href="pdg.html">Open PDG page</a> · <a href="pdg.json">pdg.json</a></div>
   </article>
 </section>
 
 <section class="chart-box">
-  <h2 style="margin-top:0">Coverage trend across releases</h2>
+  <h2>Coverage trend across releases</h2>
   {trend_svg}
-  <p class="meta-line">Stored in <code>registry/status-history.json</code> ({len(history)} release point(s)). <a href="history.json">history.json</a></p>
+  <p class="meta-line">Computed from git <code>v*</code> tags and the current tree ({len(history)} point(s)). <a href="history.json">history.json</a></p>
 </section>
 
-<h2>Open problems by spine section</h2>
-<section class="kpis">
-  <div class="kpi"><div class="label">Open debts, new map</div><div class="val">{open_data['open_debts_count']}</div><div class="sub">new map and spine ({open_data['open_debts_all_ropes']} across all ropes)</div></div>
-  <div class="kpi"><div class="label">Established results not yet reached</div><div class="val">{open_data['established_unreached_count']}</div><div class="sub">of {open_data['established_total']} (hollow, undecided, not evaded, broken)</div></div>
-  <div class="kpi"><div class="label">Spine sections</div><div class="val">{len(open_data['sections'])}</div><div class="sub">sections with open debts or unreached targets</div></div>
-</section>
+<h2>Open problems by book section</h2>
+<div class="table-scroll"><table class="data summary-table">
+  <thead><tr><th>Summary</th><th class="num">Value</th><th>Detail</th></tr></thead>
+  <tbody>
+    <tr><td>Open debts, new map</td><td class="num">{open_data['open_debts_count']}</td><td>new map and book sections ({open_data['open_debts_all']} across all sections)</td></tr>
+    <tr><td>Established results not yet reached</td><td class="num">{open_data['established_unreached_count']}</td><td>of {open_data['established_total']} (hollow, undecided, not evaded, broken)</td></tr>
+    <tr><td>Book sections</td><td class="num">{len(open_data['sections'])}</td><td>sections with open debts or unreached targets</td></tr>
+  </tbody>
+</table></div>
 <p class="meta-line"><a href="open.json">open.json</a></p>
 {''.join(sec_blocks)}
 """
@@ -889,8 +1456,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--root", default=ROOT)
     ap.add_argument("--out", default=None)
-    ap.add_argument("--version", default=None, help="Version label for the status page and release snapshot")
-    ap.add_argument("--record-release", action="store_true", help="Record current snapshot into registry/status-history.json")
+    ap.add_argument("--version", default=None, help="Version label for the status page and current snapshot")
     ap.add_argument("--no-hf", action="store_true", help="Skip Hartree-Fock Z=1..18 solve")
     a = ap.parse_args(argv)
 
@@ -903,8 +1469,8 @@ def main(argv: list[str] | None = None) -> int:
     nist = build_nist_data(root, include_hf=not a.no_hf)
     pdg = build_pdg_data(root)
     open_data = build_open_problems_data(root)
-    snap = make_snapshot(ver, iaea, nist, pdg)
-    history = build_history(root, snap, record_release=a.record_release)
+    snap = make_snapshot(ver, iaea, nist, pdg, open_data)
+    history = build_history(root, snap)
 
     for name, data in (
         ("iaea.json", iaea),
@@ -922,7 +1488,7 @@ def main(argv: list[str] | None = None) -> int:
     with open(os.path.join(out_dir, "nist.html"), "w", encoding="utf-8") as f:
         f.write(render_nist_html(nist))
     with open(os.path.join(out_dir, "pdg.html"), "w", encoding="utf-8") as f:
-        f.write(render_pdg_html(pdg))
+        f.write(render_pdg_html(pdg, root=root))
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
         f.write(render_status_index(iaea, nist, pdg, open_data, history, ver))
 
@@ -930,6 +1496,7 @@ def main(argv: list[str] | None = None) -> int:
         f"build_status: wrote {out_dir} "
         f"(IAEA {iaea['covered_count']}/{iaea['measured_count']} med={iaea['median_rel_err']*100:.3f}%, "
         f"NIST cfg {nist['config_exact_count']}/{nist['config_covered_count']}, "
+        f"PDG {pdg['covered_count']}/{pdg['measured_count']} [{pdg['covered_not_off_count']} not off], "
         f"open debts {open_data['open_debts_count']}, established results not yet reached {open_data['established_unreached_count']})"
     )
     return 0

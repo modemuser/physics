@@ -38,9 +38,29 @@ def check_sheets(site_dir: str) -> None:
     assert os.path.isfile(os.path.join(site_dir, "sheets", "pdg.html"))
     pdg_html = open(os.path.join(site_dir, "sheets", "pdg.html"), encoding="utf-8").read()
     assert "<h1>PDG particles sheet</h1>" in pdg_html
+    sheets_idx = open(os.path.join(site_dir, "sheets", "index.html"), encoding="utf-8").read()
+    for name in ("cheatsheet-unskewed.pdf", "machine.pdf", "views.pdf", "rotation.pdf"):
+        if os.path.isfile(os.path.join(ROOT, "sheets", name)):
+            assert os.path.isfile(os.path.join(site_dir, "sheets", name)), name
+            assert f"href='{name}'" in sheets_idx, name
+    assert "the machine, the views, the rotation" in sheets_idx.lower()
+    assert "textbook-facing" in sheets_idx
+    if os.path.isfile(os.path.join(ROOT, "sheets", "cheatsheet-unskewed.pdf")):
+        doors_html = sheets_idx.split('<section class="doors">', 1)[1]
+        assert doors_html.index("cheatsheet-unskewed.pdf") < doors_html.index("cheatsheet.html")
+    if os.path.isfile(os.path.join(ROOT, "sheets", "pdg.json")):
+        assert os.path.isfile(os.path.join(site_dir, "sheets", "pdg.json"))
+        assert json.load(open(os.path.join(site_dir, "sheets", "pdg.json"), encoding="utf-8")) == json.load(
+            open(os.path.join(ROOT, "sheets", "pdg.json"), encoding="utf-8")
+        )
+        assert "href='pdg.json'" in sheets_idx
     nist_html_path = os.path.join(site_dir, "sheets", "nist.html")
     if os.path.isfile(nist_html_path):
-        assert 'href="pdg.html"' in open(nist_html_path, encoding="utf-8").read()
+        nist_sheet = open(nist_html_path, encoding="utf-8").read()
+        assert "href='../status/pdg.html'" in nist_sheet
+        assert "aria-current='page'>Periodic sheet</a>" in nist_sheet
+        assert SITE_TITLE in nist_sheet.split("</title>", 1)[0]
+        assert "<nav class='sitenav'" in nist_sheet and "href='../index.html'" in nist_sheet
     if os.path.isfile(os.path.join(ROOT, "sheets", "hypercube.html")):
         # the hypercube page: published with the site's title and nav, linked from the sheets index and the front page
         assert data["has_hypercube"] is True
@@ -67,6 +87,11 @@ def check_iaea(site_dir: str) -> None:
         rels.append(ad / meas)
     assert abs(data["median_rel_err"] - statistics.median(rels)) < 1e-12
     assert abs(data["mean_abs_err_MeV"] - statistics.mean(abs_diffs)) < 1e-12
+    rms_expected = math.sqrt(sum(d * d for d in abs_diffs) / len(abs_diffs))
+    w1_expected = sum(1 for r in rels if r <= 0.01)
+    assert abs(data["rms_MeV"] - rms_expected) < 1e-12
+    assert data["within_1pct_count"] == w1_expected
+    assert abs(data["within_1pct_frac"] - w1_expected / len(rels)) < 1e-12
 
     by_zn = {(p[0], p[1]): p for p in data["points"]}
     for z, n in ((2, 2), (26, 30), (82, 126), (92, 146)):
@@ -90,8 +115,11 @@ def check_iaea(site_dir: str) -> None:
     status_html = open(os.path.join(site_dir, "status", "index.html"), encoding="utf-8").read()
     for name in ("helium4_binding", "deuteron_binding", "chart_pair", "chart_count"):
         assert name in iaea_html, name
-    assert "28.2960" not in iaea_html
-    assert "<code>28.296</code>" in iaea_html
+    for name in ("helium4_binding", "deuteron_binding"):
+        val_str = f"{float(config.get(name)):g}"
+        expected_note = f"<code>{name}</code> = <code>{val_str}</code> MeV ({config.PRICES[name].form})"
+        assert expected_note in iaea_html, expected_note
+        assert f"<code>{val_str}</code>" in iaea_html
     fit_rec = config.PRICES["chart_pair"].record
     assert fit_rec in iaea_html and "2457" in iaea_html and "2540" in iaea_html
     assert fit_rec in status_html and "2457" in status_html and "2540" in status_html
@@ -132,8 +160,24 @@ def check_nist(site_dir: str) -> None:
 
 
 def check_pdg_open_history(site_dir: str) -> None:
+    pdg_disk = json.load(open(os.path.join(ROOT, "sheets", "pdg.json"), encoding="utf-8"))
     pdg = json.load(open(os.path.join(site_dir, "status", "pdg.json"), encoding="utf-8"))
-    assert pdg["chart"] == "pdg" and pdg["status"] == "pending" and pdg["coverage"] == 0.0
+    assert pdg == pdg_disk
+    assert pdg["chart"] == "pdg" and pdg["status"] == "computed"
+    pdg_html = open(os.path.join(site_dir, "status", "pdg.html"), encoding="utf-8").read()
+    assert f"<td>Rows</td><td class=\"num\">{pdg['row_count']}</td>" in pdg_html
+    assert f"<td>Within error</td><td class=\"num\">{pdg['within_error_count']}</td>" in pdg_html
+    assert f"<td>Within 1%</td><td class=\"num\">{pdg['within_1pct_count']}</td>" in pdg_html
+    assert f"<td>Within limit</td><td class=\"num\">{pdg['within_limit_count']}</td>" in pdg_html
+    assert f"<td>Off</td><td class=\"num\">{pdg['off_count']}</td>" in pdg_html
+    assert f"{pdg['covered_count']} / {pdg['measured_count']}" in pdg_html
+    assert f"{pdg['covered_not_off_count']} / {pdg['measured_count']} not off" in pdg_html
+    assert "Figure 1." in pdg_html
+    assert "test_every_row_holds_its_tolerance_or_is_off_on_purpose" not in pdg_html
+    assert 'class="kpi"' not in pdg_html and "class='kpi'" not in pdg_html
+    assert f"<h2>Not yet predicted ({len(pdg['missing'])})</h2>" in pdg_html
+    assert f"<h2>Predicted, no PDG value ({len(pdg['no_pdg_value'])})</h2>" in pdg_html
+    assert "(pending)" not in pdg_html
 
     op = json.load(open(os.path.join(site_dir, "status", "open.json"), encoding="utf-8"))
     est = json.load(open(os.path.join(ROOT, "registry", "established.json"), encoding="utf-8"))
@@ -146,7 +190,7 @@ def check_pdg_open_history(site_dir: str) -> None:
             cited_in_spine.update(p.get("records") or [])
     assert op["established_total"] == len(est)
     assert op["open_debts_count"] > 0
-    assert op["open_debts_all_ropes"] >= op["open_debts_count"]
+    assert op["open_debts_all"] >= op["open_debts_count"]
     crystal_ids = {
         json.loads(line)["id"]
         for line in open(os.path.join(ROOT, "registry", "results", "crystal.jsonl"), encoding="utf-8")
@@ -172,19 +216,27 @@ def check_pdg_open_history(site_dir: str) -> None:
     )
     assert not bad_words_re.search(status_html), "status/index.html contains forbidden words"
     assert not bad_words_re.search(open_json_raw), "status/open.json contains forbidden words"
+    assert not bad_words_re.search(pdg_html), "status/pdg.html contains forbidden words"
+    assert "(pending)" not in status_html
     assert "Diamonds" not in status_html
     assert "not_evaded" not in status_html
     assert "(CRY or spine-cited)" not in status_html
     assert "Established results not yet reached" in status_html
     assert "Open debts, new map" in status_html
-    assert "across all ropes" in status_html
+    assert "across all sections" in status_html
     assert "not evaded" in status_html
 
     hist = json.load(open(os.path.join(site_dir, "status", "history.json"), encoding="utf-8"))
     iaea = json.load(open(os.path.join(site_dir, "status", "iaea.json"), encoding="utf-8"))
-    assert len(hist) >= 1
-    assert hist[0]["version"] == "2026-12-14 (seed)", hist[0]
+    assert len(hist) >= 2
+    assert not any("(seed)" in str(e.get("version", "")) for e in hist), hist
+    assert hist[0]["version"] == "v0.1", hist[0]
+    assert hist[0]["registry"]["records_total"] > 0
+    assert abs(hist[0]["charts"]["iaea"]["coverage"] - 1.0) < 1e-12
+    assert hist[0]["charts"]["nist"]["coverage"] == 0.0
     assert abs(hist[-1]["charts"]["iaea"]["coverage"] - iaea["coverage"]) < 1e-12
+    assert abs(hist[-1]["charts"]["pdg"]["coverage"] - pdg["coverage"]) < 1e-12
+    assert not os.path.exists(os.path.join(ROOT, "registry", "status-history.json"))
 
 
 def check_titles(site_dir: str) -> None:
@@ -192,6 +244,7 @@ def check_titles(site_dir: str) -> None:
         "index.html",
         os.path.join("s", "index.html"),
         os.path.join("s", "bell.html"),
+        "method.html",
         os.path.join("status", "index.html"),
         os.path.join("status", "iaea.html"),
         os.path.join("status", "nist.html"),
@@ -216,7 +269,7 @@ def check_titles(site_dir: str) -> None:
 def check_front_page(site_dir: str) -> None:
     idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
     putin_count = sum(1 for s in config.SETTINGS.values() if s.kind == "put in")
-    assert f"<div class=\"label\">Put in</div><div class=\"val\">{putin_count}</div>" in idx_txt, putin_count
+    assert f"{putin_count} put in" in idx_txt, putin_count
     assert "Put in / adopted" not in idx_txt
 
     latest: dict[str, dict] = {}
@@ -227,15 +280,74 @@ def check_front_page(site_dir: str) -> None:
                     r = json.loads(line)
                     latest[r["id"]] = r
     open_by_kind = collections.Counter(r.get("kind") for r in latest.values() if r.get("status") == "open")
-    expected_sub = f"all ropes: debts {open_by_kind['debt']}, questions {open_by_kind['question']}, leads {open_by_kind['lead']}"
-    assert "Open items (all ropes)" in idx_txt
+    expected_sub = f"all sections: debts {open_by_kind['debt']}, questions {open_by_kind['question']}, leads {open_by_kind['lead']}"
+    assert "open items" in idx_txt
     assert expected_sub in idx_txt, expected_sub
-    assert "doors-five" in idx_txt
+    for sec_id in ("id=\"reaches\"", "id=\"misses\"", "id=\"method\"", "id=\"counts\""):
+        assert sec_id in idx_txt, sec_id
     site_css = open(os.path.join(site_dir, "site.css"), encoding="utf-8").read()
-    assert ".doors-five" in site_css
+    assert ".result-list" in site_css and ".result-entry" in site_css
+    assert ".table-scroll" in site_css
+    assert "grid-template-columns: minmax(0, 1fr)" in site_css
+    assert "overflow-wrap: anywhere" in site_css
+    assert "test_every_row_holds_its_tolerance_or_is_off_on_purpose" not in idx_txt
+    assert 'class="kpi"' not in idx_txt and "class='kpi'" not in idx_txt
     s_idx = open(os.path.join(site_dir, "s", "index.html"), encoding="utf-8").read()
     assert "<th>Title</th><th>Says</th>" in s_idx
     assert "<th>Open</th>" not in s_idx
+
+
+def check_homepage_cards(site_dir: str) -> None:
+    import build_site_pages as bsp
+    idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
+    data = bsp.build_homepage_data(ROOT, site_dir)
+    all_cards = (
+        data["reaches_measured"]
+        + data["reaches_lean"]
+        + data["reaches_established"]
+        + data["misses_pdg"]
+        + data["misses_established"]
+        + data["misses_missing"]
+    )
+    assert len(data["reaches_lean"]) >= 30
+    assert len(data["reaches_established"]) >= 30
+    assert len(data["misses_pdg"]) > 0 and len(data["misses_established"]) > 0 and len(data["misses_missing"]) > 0
+
+    pdg = json.load(open(os.path.join(ROOT, "sheets", "pdg.json"), encoding="utf-8"))
+    nist = json.load(open(os.path.join(site_dir, "status", "nist.json"), encoding="utf-8"))
+    iaea = json.load(open(os.path.join(site_dir, "status", "iaea.json"), encoding="utf-8"))
+    by_id = {c["id"]: c for c in all_cards}
+    for r in pdg["rows"]:
+        if (r["status"] in ("within error", "within 1%") and not r["off"]) or r["off"]:
+            c = by_id[f"PDG:{r['key']}"]
+            assert c["formula_latex"] == r["law"]
+    nist_c = by_id["NIST"]
+    assert f"{nist['median_rel_err'] * 100:.1f}%" in nist_c["metric_text"]
+    assert f"{nist['hf_within_5pct']} of {nist['hf_covered_count']}" in nist_c["metric_text"]
+    iaea_c = by_id["IAEA"]
+    assert f"{iaea['rms_MeV']:.3f} MeV" in iaea_c["metric_text"]
+    assert f"{iaea['within_1pct_count']} of {iaea['measured_count']}" in iaea_c["metric_text"]
+
+    line_counts: dict[str, int] = {}
+    for c in all_cards:
+        assert f"id='card-{c['id']}'" in idx_txt, c["id"]
+        assert c["code_doc"], c["id"]
+        assert c["proof_url"] and c["words_href"] and c["code_url"], c["id"]
+        m = re.fullmatch(r"https://github\.com/modemuser/physics/blob/main/([^#]+)#L(\d+)", c["proof_url"])
+        assert m, f"proof link missing file#Lline: {c['proof_url']}"
+        rel_p, ln = m.group(1), int(m.group(2))
+        full_p = os.path.join(ROOT, rel_p)
+        assert os.path.isfile(full_p), f"missing proof file: {rel_p}"
+        if full_p not in line_counts:
+            line_counts[full_p] = sum(1 for _ in open(full_p, encoding="utf-8", errors="replace"))
+        assert 1 <= ln <= line_counts[full_p], f"bad line {ln} in {rel_p}"
+
+        m_code = re.fullmatch(r"https://github\.com/modemuser/physics/(?:blob|tree)/main/([^#]+)(?:#L(\d+))?", c["code_url"])
+        assert m_code, f"bad code link: {c['code_url']}"
+        assert os.path.exists(os.path.join(ROOT, m_code.group(1))), f"missing code target: {m_code.group(1)}"
+
+        w_base = c["words_href"].split("#", 1)[0]
+        assert os.path.isfile(os.path.join(site_dir, w_base)), f"missing words target: {c['words_href']}"
 
 
 def check_claims_theme(site_dir: str) -> None:
@@ -255,6 +367,54 @@ def check_claims_theme(site_dir: str) -> None:
         assert "cite-box" not in stub and len(stub) < 1000, old_id
 
 
+def check_nav(site_dir: str) -> None:
+    """Every page carries the one site menu: same items, same order, its section marked, every link resolving
+    (tools/check_site_nav.py)."""
+    from check_site_nav import check_site_nav
+    n, probs = check_site_nav(site_dir)
+    assert n > 0, "no pages in site/"
+    assert not probs, f"{len(probs)} menu problem(s), e.g. " + "; ".join(probs[:5])
+    # the status pages' own sub-links are one secondary line under the title, not a second menu
+    for name in ("index", "iaea", "nist", "pdg"):
+        page = open(os.path.join(site_dir, "status", f"{name}.html"), encoding="utf-8").read()
+        assert page.count("<p class='subnav'>") == 1, name
+        assert page.index("<h1>") < page.index("<p class='subnav'>"), name
+    site_css = open(os.path.join(site_dir, "site.css"), encoding="utf-8").read()
+    for token in ("max-width: 480px", ".gh-ico", ".gh-lbl", ".wbtheme .wbt"):
+        assert token in site_css, token
+    idx = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
+    assert "class='gh-ico'" in idx and "class='gh-lbl'" in idx
+
+
+def check_method(site_dir: str) -> None:
+    if not os.path.isfile(os.path.join(ROOT, "METHOD.md")):
+        return
+    txt = open(os.path.join(site_dir, "method.html"), encoding="utf-8").read()
+    note_txt = open(os.path.join(site_dir, "note.html"), encoding="utf-8").read()
+    idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
+    assert "href='method.html'" in note_txt
+    assert "<a href='method.html' aria-current='page'>Method</a> · <a href='method.html#code'>Code</a>" in txt
+    assert "href='method.html#code'" in txt
+    assert "<section id=\"code\"" in txt
+    method_sec = idx_txt.split('id="method"', 1)[1].split("</section>", 1)[0]
+    assert 'href="method.html"' in method_sec and 'href="method.html#code"' in method_sec
+    for token in (
+        "test_config", "test_numbers", "test_sides", "lake build", "pdg_views.py", "nuclei/chart.py",
+        "src/python/physics", "physics/sides.py", "physics/machine_sheet.py", "physics/universe.py",
+        "test_established.py", "registry/data/", "src/lean/",
+    ):
+        assert token in txt, token
+    code_sec = txt.split('<section id="code"', 1)[1].split("</section>", 1)[0]
+    assert "https://github.com/modemuser/physics/tree/main/src/python/physics" in code_sec
+    assert "https://github.com/modemuser/physics/blob/main/src/python/physics/sides.py" in code_sec
+    for kind, rel in re.findall(r"https://github\.com/modemuser/physics/(blob|tree)/main/([^'\"#?]+)", txt):
+        target = os.path.join(ROOT, rel)
+        if kind == "blob":
+            assert os.path.isfile(target), f"method.html broken GitHub blob link: {rel}"
+        else:
+            assert os.path.isdir(target), f"method.html broken GitHub tree link: {rel}"
+
+
 def main() -> int:
     site_dir = os.path.join(ROOT, "site")
     check_sheets(site_dir)
@@ -262,8 +422,11 @@ def main() -> int:
     check_nist(site_dir)
     check_pdg_open_history(site_dir)
     check_titles(site_dir)
+    check_method(site_dir)
     check_front_page(site_dir)
+    check_homepage_cards(site_dir)
     check_claims_theme(site_dir)
+    check_nav(site_dir)
     print("test_site_data: all site JSON data matches physics package and registry.")
     return 0
 

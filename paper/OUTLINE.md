@@ -631,7 +631,9 @@ paper when it fills a named law, an established result or a constant).
 Each level ends, after the references, with "The sheets": condensed cheat sheets generated from `physics.cheatsheet`
 and the package into `paper/sheets/*.tex` by one script, never typed, with a test that they are current. A cell is
 (LaTeX, source); the sheet holds no physics. Grey is open, white with a dash cannot be (its test says why). The note
-and the letter carry the condensed sheets, the article and the book the full ones.
+and the letter carry the condensed sheets, the article and the book the full ones; the note keeps its star table in the
+text and has no sheets of its own (it points to the letter's), so the table is not printed twice. Built by
+`tools/paper_sheets.py` into `paper/sheets/`, checked by `tests/test_paper_sheets.py`.
 
 **Sheet 1. The E series and the big sheet, condensed: subjects by storeys.**
 
@@ -655,7 +657,7 @@ and the letter carry the condensed sheets, the article and the book the full one
   `::test_inertia_a_push_changes_the_lighter_ones_velocity_more`, `modem.test_views::test_einstein_from_the_two_sides`,
   `::test_newton_is_the_slow_limit`, `modem.test_recoil::test_two_lights_back_to_back_weigh_four_e1_e2`.
 - Levels: the note's star table (five rows, four columns) in the text; the letter the same in the appendix; article
-  and book the full concept sheet (`cheatsheet.render` page 1).
+  and book the full concept sheet (`cheatsheet.render` page 3; page 1 is the E series, page 2 the cube).
 
 **Sheet 3. Computed against measured.**
 

@@ -1232,3 +1232,116 @@ def render() -> str:
              r"\noindent\scriptsize The column ties lists the concept rows of the first sheet that a constant links. Grey: nothing in the package yet. "
              r"Under each entry the test or function that holds it."]
     return "\n".join(head + page0 + page_cube + page1 + page2 + page3 + [r"\end{document}"]) + "\n"
+
+
+# ------------------------------------------------------------------------------------------- the condensed sheets
+# For the papers' appendix (paper/OUTLINE.md, "The sheets"): the note and the letter carry the big sheet condensed
+# (subjects by storeys: E0, E1 to E7 merged, E8, E9, E12, the views) and the star table (the four columns); the
+# article and the book the full sheets. A merged column shows a row's first birth only: the first of its members, in
+# order, that holds a value; at a storey with two layers the anchor comes first. Every cell is a big-sheet cell, whole.
+_N_OF = {k: n for k, n, _ in BIG_COLUMNS}
+CONDENSED_COLUMNS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
+    ("E0", r"$E_0$", ("E0",)),
+    ("E1-E7", r"$E_1$ to $E_7$", tuple(f"E{n}" for n in range(1, 8))),
+) + tuple((f"E{n}", rf"$E_{{{n}}}$", tuple(sorted(LAYERS_AT[n], key=lambda k, n=n: k != ANCHOR[n]))) for n in sorted(LAYERS_AT)) \
+  + tuple((k, _LABEL[k], (k,)) for k in VIEWS)
+_MEMBERS = {k: m for k, _, m in CONDENSED_COLUMNS}
+# the series above the rows: det and signature (the form), the roots, the clocks (the Coxeter element)
+CONDENSED_SERIES: tuple[tuple[str, str], ...] = (("form", "det, signature"), ("roots", "roots"), ("Coxeter", "clocks"))
+
+
+def condensed_source(row_name: str, key: str) -> str | None:
+    """the member column whose cell a condensed column shows for a row: its first that holds a value"""
+    for m in _MEMBERS[key]:
+        c = big_cell(row_name, m, _N_OF[m])
+        if c is not None and c != ("---", ""):
+            return m
+    return None
+
+
+def condensed_cell(row_name: str, key: str) -> tuple[str, str] | None:
+    """(mathematics, constants) of a row at a condensed column; ("---", "") where every member cannot be; None open"""
+    src = condensed_source(row_name, key)
+    if src is not None:
+        return big_cell(row_name, src, _N_OF[src])
+    return ("---", "") if any(big_cell(row_name, m, _N_OF[m]) is not None for m in _MEMBERS[key]) else None
+
+
+def condensed_series(key: str) -> tuple[int, ...]:
+    """the storeys whose series cells head a condensed column: its first and its last; none for a view"""
+    ns = sorted({_N_OF[m] for m in _MEMBERS[key] if _N_OF[m] is not None})
+    return (ns[0], ns[-1]) if len(ns) > 1 else tuple(ns)
+
+
+# The star table (Sheet 2, the four columns): holon | modem | Einstein | Newton, five rows, every cell a cell of ROWS.
+STAR_COLUMNS: tuple[tuple[str, str], ...] = (("holon", "holon"), ("projection", "modem"), ("einstein", "Einstein"),
+                                             ("newton", "Newton"))
+STAR: dict[str, dict] = {q: {k: ROWS[q][k] for k, _ in STAR_COLUMNS} for q in ("energy", "momentum", "mass", "velocity")}
+STAR["inertia"] = {"holon": ROWS["velocity"]["holons"], "projection": None, "einstein": None, "newton": ROWS["mass"]["newton"]}
+
+
+def _condensed_series_cell(key: str, field: str) -> str:
+    ns = condensed_series(key)
+    if not ns:
+        return ""
+    if any(SERIES[n].get(field) is None for n in ns):
+        return r"\cellcolor{open}"
+    if len(ns) == 1:
+        return SERIES[ns[0]][field][0]
+    return r"\newline ".join(rf"{{\itshape $E_{{{n}}}$:}} {SERIES[n][field][0]}" for n in ns)
+
+
+def _condensed_row_cell(row_name: str, key: str) -> str:
+    c = condensed_cell(row_name, key)
+    if c is None:
+        return r"\cellcolor{open}"
+    src = condensed_source(row_name, key)
+    maths, constants = c[0], _pop(src, c[1]) if src else c[1]
+    if key == "E1-E7" and src is not None:                       # the merged storeys: each cell names its storey
+        maths = rf"{{\itshape $E_{{{_N_OF[src]}}}$:}} " + maths
+    elif src is not None and src != _MEMBERS[key][0]:            # a storey's second layer: named
+        maths = rf"{{\itshape {_LABEL[src]}:}} " + maths
+    return rf"\cell{{{maths}}}{{{constants}}}"
+
+
+def render_condensed() -> str:
+    """the condensed sheets: an A3 landscape document of two pages, subjects by storeys and the four columns"""
+    head = [r"\documentclass{article}", r"\usepackage[a3paper,landscape,margin=1.2cm]{geometry}",
+            r"\usepackage{amsmath,amssymb,array,xcolor,colortbl,adjustbox}", r"\pagestyle{empty}",
+            r"\definecolor{open}{gray}{0.88}\definecolor{band}{rgb}{0.93,0.95,1}\definecolor{val}{rgb}{0.1,0.3,0.6}",
+            r"\newcommand{\cell}[2]{#1\par{\color{val}#2}}",
+            r"\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{3pt}", r"\begin{document}"]
+    width = {"E0": "1.6cm", "E1-E7": "7.0cm", "E8": "8.2cm", "E9": "8.2cm", "E12": "7.2cm"}     # wide and short: scaled to fit
+    keys = [k for k, _, _ in CONDENSED_COLUMNS]
+    spec = r">{\bfseries}p{2.8cm}|" + "|".join(
+        ("|" if k == VIEWS[0] else "") + rf">{{\raggedright\arraybackslash}}p{{{width.get(k, '7.4cm')}}}" for k in keys)
+    out = [r"\begin{center}{\LARGE\bfseries Holon theory: subjects by storeys}\\[4pt]",
+           r"{\small the big sheet condensed: $E_1$ to $E_7$ merged, each row at its first birth; the layers inside $E_8$, "
+           r"$E_9$ and $E_{12}$ merged, the anchor first}\end{center}",
+           r"\begin{adjustbox}{max width=\linewidth,max totalheight=\dimexpr\textheight-3cm\relax,center}\footnotesize",
+           r"\begin{tabular}{" + spec + "}",
+           " & " + " & ".join(rf"\textbf{{{lab}}}" for _, lab, _ in CONDENSED_COLUMNS) + r"\\ \hline\hline",
+           rf"\multicolumn{{{len(keys) + 1}}}{{l}}{{\cellcolor{{band}}\itshape the series}}\\ \hline"]
+    for field, label in CONDENSED_SERIES:
+        out.append(label + " & " + " & ".join(_condensed_series_cell(k, field) for k in keys) + r"\\ \hline")
+    for title, names in BIG_GROUPS:
+        out.append(rf"\multicolumn{{{len(keys) + 1}}}{{l}}{{\cellcolor{{band}}\itshape {title}}}\\ \hline")
+        for name in names:
+            out.append(BIG_LABEL.get(name, name) + " & " + " & ".join(_condensed_row_cell(name, k) for k in keys) + r"\\ \hline")
+    out.append(rf"\multicolumn{{{len(keys) + 1}}}{{l}}{{Black: the mathematics. {{\color{{val}}Blue: the constants}}, "
+               r"{\color{val}\bfseries bold} where one is born or storeys meet. In $E_1$ to $E_7$ each cell names its storey, "
+               r"in $E_8$, $E_9$ and $E_{12}$ the second layer is named. $^\dagger$ put in. Grey: open. --- cannot be.}\\")
+    out += [r"\end{tabular}", r"\end{adjustbox}", r"\newpage"]
+    spec2 = r">{\bfseries}p{2.2cm}|" + "|".join(r">{\raggedright\arraybackslash}p{5.4cm}" for _ in STAR_COLUMNS)
+    out += [r"\begin{center}{\LARGE\bfseries Holon theory: the four columns}\\[4pt]",
+            r"{\large holon $\to$ modem: the modulation; modem $\to$ Einstein: the projection, exact, both ways; "
+            r"Einstein $\to$ Newton: the slow limit, a series in $v$, one way}\end{center}", r"\vspace{8pt}",
+            r"\begin{adjustbox}{width=\linewidth,center}\renewcommand{\arraystretch}{1.6}", r"\begin{tabular}{" + spec2 + "}",
+            " & " + " & ".join(rf"\textbf{{{lab}}}" for _, lab in STAR_COLUMNS) + r"\\ \hline\hline"]
+    for q, row in STAR.items():
+        cells = [r"\cellcolor{open}" if row[k] is None else row[k][0] for k, _ in STAR_COLUMNS]
+        out.append(q + " & " + " & ".join(cells) + r"\\ \hline")
+    out += [r"\end{tabular}\end{adjustbox}", r"\par\vspace{10pt}",
+            r"\noindent\large Every cell is a cell of the concept sheet and points at the test that holds it. "
+            r"Grey: open, nothing in the package yet."]
+    return "\n".join(head + out + [r"\end{document}"]) + "\n"

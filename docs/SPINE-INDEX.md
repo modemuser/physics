@@ -4,7 +4,7 @@
 
 The new map by subject: the spine's chapters and sections (`registry/headlines.json`), the claims each cites, and the records filed under it (rung = the section's short title, or a line in `registry/sections/crystal.json`). Old-map records are indexed only, from `registry/sections/old-map.json`.
 
-2486 records on the new map; 2486 filed under a section, 0 under no section yet; 0 unfiled. Marks as in MAP.md.
+2487 records on the new map; 2487 filed under a section, 0 under no section yet; 0 unfiled. Marks as in MAP.md.
 
 # Part: I. What is counted: E8
 
@@ -2655,7 +2655,7 @@ Old map: 12 records; cited by the spine: `STA-066`, `WAL-058`.
 
 ### Two bodies at first post-Newtonian order, radiation, frame dragging (`einstein-beyond-rest`, HL-71; rung: Beyond rest)
 
-Claims cite: `EIN-059`, `EIN-060`, `EIN-086`, `EIN-079`, `EIN-077`, `CRY-1303`, `CRY-2066`, `CRY-2067`, `CRY-2068`, `CRY-2069`, `CRY-2073`, `CRY-2074`, `CRY-2075`, `CRY-2080`, `CRY-2081`, `CRY-2082`, `CRY-2083`, `CRY-2084`.
+Claims cite: `EIN-059`, `EIN-060`, `EIN-086`, `EIN-079`, `EIN-077`, `CRY-1303`, `CRY-2066`, `CRY-2067`, `CRY-2068`, `CRY-2069`, `CRY-2073`, `CRY-2074`, `CRY-2075`, `CRY-2080`, `CRY-2081`, `CRY-2082`, `CRY-2083`, `CRY-2084`, `CRY-NEW-431`.
 
 **Lean** (4)
 
@@ -2664,7 +2664,7 @@ Claims cite: `EIN-059`, `EIN-060`, `EIN-086`, `EIN-079`, `EIN-077`, `CRY-1303`, 
 - ■ `CRY-1355` 2026-12-06 In Lean: on four tetrahedral null links V^T eta V = J - I; the 6-axis, 8-diagonal average of 2 Tr(eta dPsi eta dPsi) - (Tr(eta dPsi))^2 for  (not cited by the section)
 - ■ `CRY-1386` 2026-12-07 In Lean: for two four-vectors a, b the symmetric product h = (a b + b a)/2 has det 0 and Tr(eta h) = a.b, and 2 Tr(eta h eta h) - c (Tr eta  (not cited by the section)
 
-**Computed** (39)
+**Computed** (40)
 
 - ▣ `CRY-653` 2026-12-01 Tensor waves from the six pair counts of a place: the two TT modes lie inside the six (the metric is the Laplacian form of six conductances, (not cited by the section)
 - ▣ `CRY-659` 2026-12-01 What moves the tensor on E12's four links: a gravitational wave of the metric NOT FOUND in the one-tick walk; the third rule stays put in; t (not cited by the section)
@@ -2705,6 +2705,7 @@ Claims cite: `EIN-059`, `EIN-060`, `EIN-086`, `EIN-079`, `EIN-077`, `CRY-1303`, 
 - ▣ `CRY-2081` 2026-12-10 A moving steady source's accumulated field is its rest field seen boosted, by an exact identity, plus a contact record on the places it pass
 - ▣ `CRY-2082` 2026-12-10 The modem's shares are linear in the accumulated amount on the vacuum's carrier, a mark is the direction that moves them, and dropping the p
 - ▣ `CRY-2083` 2026-12-10 The ten on E12's four links: the source m u u is products of a body's four link weights, and ten fields each spreading by the walk's rule gi
+- ▣ `CRY-NEW-431` 2026-12-15 Two bodies at first post-Newtonian order in the package: each body on the geodesic of the other's field (the clock and ruler, the moving sou
 
 **By hand and readings** (2)
 

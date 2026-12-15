@@ -974,6 +974,12 @@ header.sitebar.fixed { position: fixed; }
   font: 13px/1.4 var(--font-ui);
   color: var(--link);
 }
+.sb-sr-table th:first-child, .sb-sr-table td:first-child {
+  min-width: 12rem;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+.sb-sr-table td.num, .sb-sr-table th.num { white-space: nowrap; }
 .sb-grow-enter {
   animation: sbGrowIn 0.32s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
@@ -1024,6 +1030,67 @@ footer.site-foot, main footer {
   border-top: 1px solid var(--line);
   font: 13px/1.45 var(--font-ui);
   color: var(--muted);
+}
+
+/* Collapsible numbered sections (shared across long pages, papers, and status pages) */
+.sec-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.75rem 0 1.1rem;
+  font: 12.5px/1.3 var(--font-ui);
+  color: var(--muted);
+}
+.sec-ctl {
+  font: inherit;
+  color: var(--fg);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.24rem 0.62rem;
+  cursor: pointer;
+}
+.sec-ctl:hover { border-color: var(--acc); color: var(--acc); }
+.sec-count { margin-left: 0.25rem; font-variant-numeric: tabular-nums; }
+button.sec-toggle {
+  appearance: none;
+  -webkit-appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  line-height: inherit;
+  text-align: left;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.32em;
+  width: 100%;
+  cursor: pointer;
+}
+button.sec-toggle:hover .sec-chev { color: var(--acc); }
+h2.part button.sec-toggle { justify-content: center; text-align: center; width: auto; }
+button.sec-toggle-runin { width: auto; display: inline-flex; font-weight: 700; }
+.sec-chev {
+  display: inline-block;
+  width: 0.85em;
+  flex: none;
+  font-family: var(--font-ui);
+  font-size: 0.72em;
+  color: var(--muted);
+  transition: transform 0.14s ease;
+}
+button.sec-toggle[aria-expanded="false"] .sec-chev { transform: rotate(-90deg); }
+h2.sec-collapsed, h3.sec-collapsed, h4.sec-collapsed { margin-bottom: 0.35rem; }
+.sec-body[hidden], .sec-body-inline[hidden] { display: none; }
+@media print {
+  .sec-controls, .sec-chev { display: none !important; }
+  .sec-body[hidden] { display: block !important; }
+  .sec-body-inline[hidden] { display: inline !important; }
 }
 """
 
@@ -1298,9 +1365,221 @@ def site_head_scripts() -> str:
     return theme_init_script() + "\n" + ANALYTICS_HEAD
 
 
+def section_collapse_script() -> str:
+    """Shared client-side outline toggle for numbered headings (and numbered run-ins on note.html).
+    All sections default open without JS; print CSS reveals every section; state persists per page in localStorage;
+    navigating to any #anchor opens every enclosing collapsed section."""
+    return (
+        "<script>(function () {\n"
+        "  var root = document.querySelector('article.wb') || document.querySelector('.site-wrap') || document.querySelector('main');\n"
+        "  if (!root || document.querySelector('.hd-sheet') || document.getElementById('om-app')) return;\n"
+        "  var STORE_KEY = 'eu-sections:' + location.pathname;\n"
+        "  function numChild(el) {\n"
+        "    for (var i = 0; i < el.children.length; i++) {\n"
+        "      if (el.children[i].classList && el.children[i].classList.contains('num')) return el.children[i];\n"
+        "    }\n"
+        "    return null;\n"
+        "  }\n"
+        "  function headingLevel(el) {\n"
+        "    if (!el || el.nodeType !== 1) return 99;\n"
+        "    var tag = el.tagName;\n"
+        "    if (tag === 'H1') return 0;\n"
+        "    if (tag === 'H2') return el.classList.contains('part') ? 1 : 2;\n"
+        "    if (tag === 'H3') return 3;\n"
+        "    if (tag === 'H4') return 4;\n"
+        "    return 99;\n"
+        "  }\n"
+        "  function isStop(el, lvl) {\n"
+        "    if (!el || el.nodeType !== 1) return false;\n"
+        "    if (el.tagName === 'FOOTER' || el.tagName === 'SCRIPT') return true;\n"
+        "    if (el.classList.contains('livecap') || el.classList.contains('counts-foot')) return true;\n"
+        "    return headingLevel(el) <= lvl;\n"
+        "  }\n"
+        "  function isAliasSpan(n) {\n"
+        "    return n && n.nodeType === 1 && n.tagName === 'SPAN' && n.getAttribute('aria-hidden') === 'true' && n.id && !n.textContent.trim();\n"
+        "  }\n"
+        "  var heads = Array.prototype.slice.call(root.querySelectorAll('h2, h3, h4')).filter(function (h) {\n"
+        "    if (h.closest('.wbtoc, .sb-entry-panel, .door, header.sitebar')) return false;\n"
+        "    return !!numChild(h);\n"
+        "  });\n"
+        "  var entries = [];\n"
+        "  var seq = 0;\n"
+        "  function attachToggle(host, bodies, isRunin, keyHint) {\n"
+        "    seq += 1;\n"
+        "    var bid = 'sec-body-' + seq;\n"
+        "    if (bodies[0] && !bodies[0].id) bodies[0].id = bid;\n"
+        "    var btn = document.createElement('button');\n"
+        "    btn.type = 'button';\n"
+        "    btn.className = isRunin ? 'sec-toggle sec-toggle-runin' : 'sec-toggle';\n"
+        "    btn.setAttribute('aria-expanded', 'true');\n"
+        "    btn.setAttribute('aria-controls', bodies.map(function (b) { return b.id; }).join(' '));\n"
+        "    var chev = document.createElement('span');\n"
+        "    chev.className = 'sec-chev';\n"
+        "    chev.setAttribute('aria-hidden', 'true');\n"
+        "    chev.innerHTML = '&#9662;';\n"
+        "    btn.appendChild(chev);\n"
+        "    while (host.firstChild) btn.appendChild(host.firstChild);\n"
+        "    host.appendChild(btn);\n"
+        "    var key = keyHint || host.id || ('sec-' + seq);\n"
+        "    var rec = { key: key, host: host, btn: btn, bodies: bodies };\n"
+        "    bodies.forEach(function (b) { b.__secRec = rec; });\n"
+        "    host.__secRec = rec;\n"
+        "    entries.push(rec);\n"
+        "    btn.addEventListener('click', function () {\n"
+        "      setExpanded(rec, btn.getAttribute('aria-expanded') !== 'true', true);\n"
+        "    });\n"
+        "  }\n"
+        "  if (heads.length > 0) {\n"
+        "    var byLvl = heads.slice().sort(function (a, b) { return headingLevel(b) - headingLevel(a); });\n"
+        "    byLvl.forEach(function (h) {\n"
+        "      var lvl = headingLevel(h);\n"
+        "      var anchorEl = h.parentNode && h.parentNode.classList && h.parentNode.classList.contains('sb-panel-head') ? h.parentNode : h;\n"
+        "      var nodes = [];\n"
+        "      var cur = anchorEl.nextSibling;\n"
+        "      while (cur) {\n"
+        "        if (isStop(cur, lvl)) break;\n"
+        "        nodes.push(cur);\n"
+        "        cur = cur.nextSibling;\n"
+        "      }\n"
+        "      while (nodes.length > 0) {\n"
+        "        var last = nodes[nodes.length - 1];\n"
+        "        if ((last.nodeType === 3 && !last.textContent.trim()) || isAliasSpan(last)) nodes.pop();\n"
+        "        else break;\n"
+        "      }\n"
+        "      var hasContent = nodes.some(function (n) { return n.nodeType === 1 || (n.nodeType === 3 && n.textContent.trim()); });\n"
+        "      if (!hasContent) return;\n"
+        "      var bodyDiv = document.createElement('div');\n"
+        "      bodyDiv.className = 'sec-body';\n"
+        "      anchorEl.parentNode.insertBefore(bodyDiv, anchorEl.nextSibling);\n"
+        "      nodes.forEach(function (n) { bodyDiv.appendChild(n); });\n"
+        "      attachToggle(h, [bodyDiv], false, h.id || (anchorEl !== h && anchorEl.parentNode ? anchorEl.parentNode.id : ''));\n"
+        "    });\n"
+        "  } else {\n"
+        "    var runins = Array.prototype.slice.call(root.querySelectorAll('p > span.runin')).filter(function (sp) {\n"
+        "      return !!numChild(sp);\n"
+        "    });\n"
+        "    if (runins.length === 0) return;\n"
+        "    runins.forEach(function (sp) {\n"
+        "      var p = sp.parentNode;\n"
+        "      var inlineNodes = [];\n"
+        "      var n = sp.nextSibling;\n"
+        "      while (n) { inlineNodes.push(n); n = n.nextSibling; }\n"
+        "      var bodies = [];\n"
+        "      if (inlineNodes.length > 0) {\n"
+        "        var spanBody = document.createElement('span');\n"
+        "        spanBody.className = 'sec-body-inline';\n"
+        "        spanBody.id = 'sec-body-in-' + (seq + 1);\n"
+        "        inlineNodes.forEach(function (x) { spanBody.appendChild(x); });\n"
+        "        p.appendChild(spanBody);\n"
+        "        bodies.push(spanBody);\n"
+        "      }\n"
+        "      var blockNodes = [];\n"
+        "      var cur = p.nextSibling;\n"
+        "      while (cur) {\n"
+        "        if (cur.nodeType === 1) {\n"
+        "          if (cur.tagName === 'H1' || cur.tagName === 'FOOTER' || cur.tagName === 'SCRIPT' || cur.classList.contains('livecap')) break;\n"
+        "          if (cur.tagName === 'P' && cur.querySelector('span.runin')) break;\n"
+        "        }\n"
+        "        blockNodes.push(cur);\n"
+        "        cur = cur.nextSibling;\n"
+        "      }\n"
+        "      if (blockNodes.some(function (x) { return x.nodeType === 1 || (x.nodeType === 3 && x.textContent.trim()); })) {\n"
+        "        var blk = document.createElement('div');\n"
+        "        blk.className = 'sec-body';\n"
+        "        blk.id = 'sec-body-blk-' + (seq + 1);\n"
+        "        p.parentNode.insertBefore(blk, p.nextSibling);\n"
+        "        blockNodes.forEach(function (x) { blk.appendChild(x); });\n"
+        "        bodies.push(blk);\n"
+        "      }\n"
+        "      if (bodies.length > 0) attachToggle(sp, bodies, true, sp.id);\n"
+        "    });\n"
+        "  }\n"
+        "  if (entries.length === 0) return;\n"
+        "  function setExpanded(rec, open, save) {\n"
+        "    rec.btn.setAttribute('aria-expanded', open ? 'true' : 'false');\n"
+        "    rec.host.classList.toggle('sec-collapsed', !open);\n"
+        "    rec.bodies.forEach(function (b) { b.hidden = !open; });\n"
+        "    if (save) saveState();\n"
+        "  }\n"
+        "  function saveState() {\n"
+        "    try {\n"
+        "      var closed = entries.filter(function (r) { return r.btn.getAttribute('aria-expanded') === 'false'; }).map(function (r) { return r.key; });\n"
+        "      if (closed.length) localStorage.setItem(STORE_KEY, JSON.stringify(closed));\n"
+        "      else localStorage.removeItem(STORE_KEY);\n"
+        "    } catch (e) {}\n"
+        "  }\n"
+        "  function loadState() {\n"
+        "    try {\n"
+        "      var raw = localStorage.getItem(STORE_KEY);\n"
+        "      if (!raw) return;\n"
+        "      var closed = JSON.parse(raw);\n"
+        "      if (!Array.isArray(closed)) return;\n"
+        "      var set = Object.create(null);\n"
+        "      closed.forEach(function (k) { set[k] = true; });\n"
+        "      entries.forEach(function (r) { if (set[r.key]) setExpanded(r, false, false); });\n"
+        "    } catch (e) {}\n"
+        "  }\n"
+        "  var firstEl = heads.length > 0\n"
+        "    ? (entries[0].host.parentNode && entries[0].host.parentNode.classList && entries[0].host.parentNode.classList.contains('sb-panel-head')\n"
+        "       ? entries[0].host.parentNode.parentNode : (entries[0].host.parentNode && entries[0].host.parentNode.tagName === 'SECTION' ? entries[0].host.parentNode : entries[0].host))\n"
+        "    : entries[0].host.parentNode;\n"
+        "  var ctl = document.createElement('div');\n"
+        "  ctl.className = 'sec-controls';\n"
+        "  ctl.setAttribute('role', 'group');\n"
+        "  ctl.setAttribute('aria-label', 'Section outline controls');\n"
+        "  var btnCol = document.createElement('button');\n"
+        "  btnCol.type = 'button'; btnCol.className = 'sec-ctl'; btnCol.dataset.secAction = 'collapse'; btnCol.textContent = 'Collapse all';\n"
+        "  var btnExp = document.createElement('button');\n"
+        "  btnExp.type = 'button'; btnExp.className = 'sec-ctl'; btnExp.dataset.secAction = 'expand'; btnExp.textContent = 'Expand all';\n"
+        "  var cnt = document.createElement('span');\n"
+        "  cnt.className = 'sec-count'; cnt.textContent = entries.length + ' sections';\n"
+        "  ctl.appendChild(btnCol); ctl.appendChild(btnExp); ctl.appendChild(cnt);\n"
+        "  firstEl.parentNode.insertBefore(ctl, firstEl);\n"
+        "  btnCol.addEventListener('click', function () { entries.forEach(function (r) { setExpanded(r, false, false); }); saveState(); });\n"
+        "  btnExp.addEventListener('click', function () { entries.forEach(function (r) { setExpanded(r, true, false); }); saveState(); });\n"
+        "  function openForTarget(el) {\n"
+        "    if (!el) return false;\n"
+        "    var changed = false;\n"
+        "    if (el.__secRec) { setExpanded(el.__secRec, true, false); changed = true; }\n"
+        "    if (isAliasSpan(el) && el.nextElementSibling && el.nextElementSibling.__secRec) {\n"
+        "      setExpanded(el.nextElementSibling.__secRec, true, false); changed = true;\n"
+        "    }\n"
+        "    var cur = el;\n"
+        "    while (cur && cur !== root) {\n"
+        "      if (cur.__secRec && cur.__secRec.btn.getAttribute('aria-expanded') === 'false') {\n"
+        "        setExpanded(cur.__secRec, true, false);\n"
+        "        changed = true;\n"
+        "      }\n"
+        "      cur = cur.parentElement;\n"
+        "    }\n"
+        "    if (changed) saveState();\n"
+        "    return changed;\n"
+        "  }\n"
+        "  function openForHash(raw) {\n"
+        "    if (!raw) return;\n"
+        "    var id = raw.charAt(0) === '#' ? raw.slice(1) : raw;\n"
+        "    if (!id) return;\n"
+        "    var el = document.getElementById(id);\n"
+        "    if (!el) { try { el = document.getElementById(decodeURIComponent(id)); } catch (e) {} }\n"
+        "    if (el && openForTarget(el)) {\n"
+        "      try { el.scrollIntoView(); } catch (e) {}\n"
+        "    }\n"
+        "  }\n"
+        "  loadState();\n"
+        "  openForHash(location.hash);\n"
+        "  window.addEventListener('hashchange', function () { openForHash(location.hash); });\n"
+        "  document.addEventListener('click', function (ev) {\n"
+        "    var a = ev.target.closest('a[href^=\"#\"]');\n"
+        "    if (a) openForHash(a.getAttribute('href'));\n"
+        "  });\n"
+        "})();</script>"
+    )
+
+
 def theme_toggle_script() -> str:
     """The menu's light/dark toggle button: switches between 'light' and 'dark' in Theme B, persists in
-    localStorage ('eu-theme'), and dispatches an 'eu-theme' event on document for custom-canvas pages."""
+    localStorage ('eu-theme'), and dispatches an 'eu-theme' event on document for custom-canvas pages.
+    Also appends the shared section-collapse script so every generated page shares one implementation."""
     return (
         "<script>(function () { var b = document.getElementById('wbtheme'), r = document.documentElement;\n"
         "  if (!b) return;\n"
@@ -1318,7 +1597,8 @@ def theme_toggle_script() -> str:
         "    var t = now() === 'dark' ? 'light' : 'dark';\n"
         "    r.setAttribute('data-theme', t); try { localStorage.setItem('eu-theme', t); } catch (e) {} say();\n"
         "    try { document.dispatchEvent(new CustomEvent('eu-theme', { detail: t })); } catch (e) {} };\n"
-        "  say(); })();</script>"
+        "  say(); })();</script>\n"
+        + section_collapse_script()
     )
 
 

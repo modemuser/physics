@@ -488,8 +488,10 @@ def build_homepage_data(root: str, site_dir: str) -> dict:
     import build_status as _bs  # noqa: E402
     pdg_line_cache: dict[str, dict[str, int]] = {}
 
-    # 1. PDG rows (within error / within 1% -> reaches; off -> misses)
+    # 1. PDG off rows for section 2.1 (section 1.1 links to the five scoreboard status pages)
     for r in pdg.get("rows") or []:
+        if not r.get("off"):
+            continue
         unit = f" {r['unit']}" if r.get("unit") else ""
         pred_s = str(r["exact"]) if r.get("exact") else _fmt_num(float(r["predicted"]))
         meas_s = _fmt_num(float(r["measured"]))
@@ -504,110 +506,28 @@ def build_homepage_data(root: str, site_dir: str) -> dict:
             code_doc = (t_entry["doc"] if t_entry else "") or proof["law_doc"] or _module_docstring_sentence(root, code_mod)
         else:
             code_doc = proof["law_doc"] or _module_docstring_sentence(root, code_mod)
-
-        if not r.get("off") and r.get("status") in ("within error", "within 1%"):
-            if r.get("pull") is not None and abs(float(r["pull"])) <= 1.0:
-                err_txt = f"pull {float(r['pull']):+.2f}σ"
-            elif r.get("rel_err") is not None:
-                err_txt = f"rel. err {float(r['rel_err']) * 100:+.3f}%"
-            else:
-                err_txt = r["status"]
-            metric = f"Predicted {pred_s}{unit} vs PDG {meas_s}{unit} ({err_txt})"
-            reaches_measured.append(_make_card(
-                cid=f"PDG:{r['key']}",
-                group="measured",
-                claim_text=r["name"],
-                formula_latex=r.get("law") or "",
-                metric_text=metric,
-                badge=f"Compared with measurement · PDG ({r['status']})",
-                badge_cls="badge-ok",
-                proof_url=proof_url,
-                proof_label=proof_label,
-                words_href="status/pdg.html",
-                words_label="PDG status",
-                code_url=code_url,
-                code_label=code_label,
-                code_doc=code_doc,
-                is_miss=False,
-            ))
-        elif r.get("off"):
-            if r.get("is_limit"):
-                miss_s = f"{float(r['miss']):.2f} dex below lower limit"
-            else:
-                miss_s = f"rel. err {float(r['rel_err']) * 100:+.1f}%"
-            metric = f"Predicted {pred_s}{unit} vs PDG {meas_s}{unit} ({miss_s}) — {r.get('off_reason', '')}"
-            misses_pdg.append(_make_card(
-                cid=f"PDG:{r['key']}",
-                group="pdg_off",
-                claim_text=r["name"],
-                formula_latex=r.get("law") or "",
-                metric_text=metric,
-                badge="Off · PDG",
-                badge_cls="badge-warn",
-                proof_url=proof_url,
-                proof_label=proof_label,
-                words_href="status/pdg.html",
-                words_label="PDG status",
-                code_url=code_url,
-                code_label=code_label,
-                code_doc=code_doc,
-                is_miss=True,
-            ))
-
-    # 2. NIST atoms headline card
-    nist_test = tests_by_spec.get("test_site_status.py::test_nist_status_matches_package")
-    nist_proof_line = nist_test["lineno"] if nist_test else _find_symbol_line(root, "src/python/physics/tests/test_site_status.py", r"def\s+test_nist_status_matches_package")
-    nist_med = f"{nist['median_rel_err'] * 100:.1f}%" if nist.get("median_rel_err") is not None else "n/a"
-    nist_metric = (
-        f"Hartree–Fock Z ≤ 18: median error {nist_med}, "
-        f"{nist['hf_within_5pct']} of {nist['hf_covered_count']} within 5%; "
-        f"ground configurations {nist['config_exact_count']} of {nist['config_covered_count']}"
-    )
-    hf_mod = "src/python/physics/atoms/field/hartree_fock.py"
-    nist_eq = _extract_docstring_equation(root, hf_mod, "h =")
-    reaches_measured.append(_make_card(
-        cid="NIST",
-        group="measured",
-        claim_text=f"Atomic shells and first ionization energies: {nist_eq}" if nist_eq else "Atomic shells and first ionization energies",
-        formula_latex="",
-        metric_text=nist_metric,
-        badge="Compared with measurement · NIST ASD",
-        badge_cls="badge-ok",
-        proof_url=f"{REPO_URL}/blob/main/src/python/physics/tests/test_site_status.py#L{nist_proof_line}",
-        proof_label="test_nist_status_matches_package",
-        words_href="status/nist.html",
-        words_label="NIST status",
-        code_url=f"{REPO_URL}/blob/main/{hf_mod}",
-        code_label="physics/atoms/field/hartree_fock.py",
-        code_doc=_module_docstring_sentence(root, hf_mod),
-    ))
-
-    # 3. IAEA nuclear chart headline card
-    iaea_test_rel = "src/python/physics/tests/nuclei/test_chart.py"
-    iaea_test_line = _find_symbol_line(root, iaea_test_rel, r"^def\s+test_")
-    iaea_mod = "src/python/physics/nuclei/chart.py"
-    iaea_eq = _extract_docstring_equation(root, iaea_mod, "B(Z, N) =")
-    iaea_metric = (
-        f"RMS {iaea['rms_MeV']:.3f} MeV across {iaea['measured_count']} measured nuclides; "
-        f"{iaea['within_1pct_count']} of {iaea['measured_count']} ({iaea['within_1pct_frac'] * 100:.1f}%) within 1% "
-        f"(median rel. error {iaea['median_rel_err'] * 100:.3f}%)"
-    )
-    reaches_measured.append(_make_card(
-        cid="IAEA",
-        group="measured",
-        claim_text=f"Nuclear ground-state binding chart: {iaea_eq}" if iaea_eq else "Nuclear ground-state binding chart",
-        formula_latex="",
-        metric_text=iaea_metric,
-        badge="Compared with measurement · IAEA LiveChart",
-        badge_cls="badge-ok",
-        proof_url=f"{REPO_URL}/blob/main/{iaea_test_rel}#L{iaea_test_line}",
-        proof_label="test_chart.py",
-        words_href="status/iaea.html",
-        words_label="IAEA status",
-        code_url=f"{REPO_URL}/blob/main/{iaea_mod}",
-        code_label="physics/nuclei/chart.py",
-        code_doc=_module_docstring_sentence(root, iaea_mod),
-    ))
+        if r.get("is_limit"):
+            miss_s = f"{float(r['miss']):.2f} dex below lower limit"
+        else:
+            miss_s = f"rel. err {float(r['rel_err']) * 100:+.1f}%"
+        metric = f"Predicted {pred_s}{unit} vs PDG {meas_s}{unit} ({miss_s}) — {r.get('off_reason', '')}"
+        misses_pdg.append(_make_card(
+            cid=f"PDG:{r['key']}",
+            group="pdg_off",
+            claim_text=r["name"],
+            formula_latex=r.get("law") or "",
+            metric_text=metric,
+            badge="Off · PDG",
+            badge_cls="badge-warn",
+            proof_url=proof_url,
+            proof_label=proof_label,
+            words_href="status/pdg.html",
+            words_label="PDG status",
+            code_url=code_url,
+            code_label=code_label,
+            code_doc=code_doc,
+            is_miss=True,
+        ))
 
     # 4. Whole named laws proven in Lean (crystal.jsonl)
     reaches_lean: list[dict] = []
@@ -882,7 +802,30 @@ def build_index(root: str, site_dir: str) -> None:
         else ""
     )
 
-    reaches_measured_html = "".join(_render_card(c) for c in data["reaches_measured"])
+    sb_datasets = data["scoreboard"]["datasets"]
+    sb_table_rows = []
+    for ds_key in build_scoreboard.DATASETS:
+        ds = sb_datasets[ds_key]
+        s = ds["summary"]
+        sb_table_rows.append(
+            f"<tr>"
+            f"<td><a href='status/{ds_key}.html'>{html.escape(ds['title'])}</a></td>"
+            f"<td class='num'>{s['within error']}</td>"
+            f"<td class='num'>{s['close']}</td>"
+            f"<td class='num'>{s['missed']}</td>"
+            f"<td class='num'>{s['input']}</td>"
+            f"<td class='num'>{s['not yet']}</td>"
+            f"<td class='num'>{s['total']}</td>"
+            f"<td>{html.escape(ds['edition'])}</td>"
+            f"</tr>"
+        )
+    reaches_measured_html = (
+        "<div class='table-scroll'><table class='data'>"
+        "<thead><tr><th>Data set</th><th class='num'>Within error</th><th class='num'>Close</th>"
+        "<th class='num'>Missed</th><th class='num'>Input</th><th class='num'>Not yet</th>"
+        "<th class='num'>Total</th><th>Edition</th></tr></thead>"
+        f"<tbody>{''.join(sb_table_rows)}</tbody></table></div>"
+    )
     reaches_lean_html = "".join(_render_card(c) for c in data["reaches_lean"])
     reaches_est_html = "".join(_render_card(c) for c in data["reaches_established"])
 
@@ -913,8 +856,9 @@ def build_index(root: str, site_dir: str) -> None:
   <h2><span class="num">1</span> What it reaches</h2>
   <p class="sec-note">Every entry below is built directly from the registry, the Lean proofs, the tests, and the measured comparison tables — each with a link to its proof, its text, and its code.</p>
 
-  <h3><span class="num">1.1</span> Compared with measurement (PDG, NIST, IAEA)</h3>
-  <ol class="result-list">{reaches_measured_html}</ol>
+  <h3><span class="num">1.1</span> Compared with measurement (IAEA, NIST, PDG, CODATA, Planck)</h3>
+  {reaches_measured_html}
+  <p class="sec-note">Counts above come from <a href="status/index.html"><code>physics.scoreboard</code></a>; open any data set above for row-by-row measured vs package values, deviations, and test links.</p>
 
   <h3><span class="num">1.2</span> Named laws proven whole in Lean ({len(data['reaches_lean'])})</h3>
   <ol class="result-list">{reaches_lean_html}</ol>

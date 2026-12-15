@@ -835,7 +835,7 @@ def render_iaea_html(iaea: dict, sb_data: dict | None = None) -> str:
 </table></div>
 
 <section class="panel">
-  <h2>Settings from <code>physics.config</code></h2>
+  <h2><span class="num">2</span> Settings from <code>physics.config</code></h2>
   <p>{iaea_note}</p>
   <div class="table-scroll"><table class="data">
     <thead><tr><th>Name</th><th>Kind</th><th class="num">Value</th><th>Source</th><th>Record</th></tr></thead>
@@ -844,18 +844,18 @@ def render_iaea_html(iaea: dict, sb_data: dict | None = None) -> str:
 </section>
 
 <section class="chart-box">
-  <h2>Nuclear chart (computed − measured, MeV)</h2>
+  <h2><span class="num">3</span> Nuclear chart (computed − measured, MeV)</h2>
   <canvas id="iaeaCanvas" width="900" height="470" aria-label="Nuclear chart of binding residuals"></canvas>
   <div class="tooltip" id="iaeaTip">Hover over a nuclide to inspect Z, N, measured binding, computed binding, and residual.</div>
 </section>
 
-<h2>Residuals by nuclear mass number A</h2>
+<h2><span class="num">4</span> Residuals by nuclear mass number A</h2>
 <div class="table-scroll"><table class="data">
   <thead><tr><th>Size bin</th><th class="num">Nuclides</th><th class="num">Mean |error|</th><th class="num">Median rel. error</th></tr></thead>
   <tbody>{bins_rows}</tbody>
 </table></div>
 
-<h2>Notable nuclides</h2>
+<h2><span class="num">5</span> Notable nuclides</h2>
 <div class="table-scroll"><table class="data">
   <thead><tr><th>Nuclide</th><th class="num">Z</th><th class="num">N</th><th class="num">IAEA (MeV)</th><th class="num">Package (MeV)</th><th class="num">Diff (MeV)</th><th class="num">Rel. error</th></tr></thead>
   <tbody>{notable_rows}</tbody>
@@ -956,18 +956,18 @@ def render_nist_html(nist: dict, sb_data: dict | None = None) -> str:
 </table></div>
 
 <section class="chart-box">
-  <h2>First ionization energy across Z = 1..{nist['measured_count']} (eV)</h2>
+  <h2><span class="num">2</span> First ionization energy across Z = 1..{nist['measured_count']} (eV)</h2>
   <canvas id="nistCanvas" width="900" height="320" aria-label="NIST first ionization energies by Z"></canvas>
   <div class="tooltip" id="nistTip">Hover over an element bar to inspect Z, NIST ionization energy, Hartree–Fock value, and configuration match.</div>
 </section>
 
-<h2>Hydrogen Dirac levels (NIST H I, j = 1/2 vs lens)</h2>
+<h2><span class="num">3</span> Hydrogen Dirac levels (NIST H I, j = 1/2 vs lens)</h2>
 <div class="table-scroll"><table class="data">
   <thead><tr><th class="num">n</th><th>Level (NIST)</th><th class="num">B<sub>n</sub> (cm<sup>−1</sup>)</th><th class="num">B<sub>n</sub>/B<sub>1</sub> (NIST, j = 1/2)</th><th class="num">Package (Dirac lens, j = 1/2)</th><th class="num">Rel. error</th></tr></thead>
   <tbody>{h_rows}</tbody>
 </table></div>
 
-<h2>Configuration outliers ({len(nist['outliers'])} of {nist['config_covered_count']})</h2>
+<h2><span class="num">4</span> Configuration outliers ({len(nist['outliers'])} of {nist['config_covered_count']})</h2>
 <div class="table-scroll"><table class="data">
   <thead><tr><th class="num">Z</th><th>Symbol</th><th>Built (<code>atoms.valence</code>)</th><th>NIST ground configuration</th></tr></thead>
   <tbody>{out_rows}</tbody>
@@ -1283,7 +1283,8 @@ def render_pdg_html(pdg: dict, root: str = ROOT, sb_data: dict | None = None) ->
                 f"{off}"
                 f"<div class='pdg-test'><span class='lbl'>proof</span>{proof_html}</div>"
                 f"</article>")
-        row_blocks.append(f"<h3>{html.escape(heading)} ({len(members)})</h3><div class='pdg-rows'>{''.join(items)}</div>")
+        sub_idx = len(row_blocks) + 1
+        row_blocks.append(f"<h3><span class='num'>3.{sub_idx}</span> {html.escape(heading)} ({len(members)})</h3><div class='pdg-rows'>{''.join(items)}</div>")
 
     overview = []
     for r in sorted((r for r in rows if _dev(r) is not None), key=lambda r: _dev(r)):
@@ -1335,7 +1336,7 @@ def render_pdg_html(pdg: dict, root: str = ROOT, sb_data: dict | None = None) ->
   </tbody>
 </table></div>
 
-<h2>At a glance</h2>
+<h2><span class="num">2</span> At a glance</h2>
 <figure class="pdg-figure" id="pdg-glance">
   <div class="ov-axis-head">
     <span>Comparison</span>
@@ -1346,16 +1347,16 @@ def render_pdg_html(pdg: dict, root: str = ROOT, sb_data: dict | None = None) ->
   <figcaption><strong>Figure 1.</strong> Every comparison with a relative deviation, smallest first, plotted on a logarithmic axis from one part in a million to 100 per cent. Click a row for its law, values, and proof.</figcaption>
 </figure>
 
-<h2>Comparisons</h2>
+<h2><span class="num">3</span> Comparisons</h2>
 <div id="pdg-rows">{''.join(row_blocks)}</div>
 
-<h2>Not yet predicted ({len(missing)})</h2>
+<h2><span class="num">4</span> Not yet predicted ({len(missing)})</h2>
 <div class="table-scroll"><table class="data" id="pdg-missing">
   <thead><tr><th>PDG id</th><th>Quantity</th><th>Reason</th></tr></thead>
   <tbody>{missing_trs}</tbody>
 </table></div>
 
-<h2>Predicted, no PDG value ({len(no_val)})</h2>
+<h2><span class="num">5</span> Predicted, no PDG value ({len(no_val)})</h2>
 <div class="table-scroll"><table class="data" id="pdg-no-value">
   <thead><tr><th>Quantity</th><th>Law</th><th class="num">Predicted</th><th>Note</th></tr></thead>
   <tbody>{''.join(no_val_trs)}</tbody>
@@ -1428,7 +1429,8 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
                 f"<li><span class='badge badge-warn'>established: {state_label}</span> "
                 f"<a href='../claims/{eid}.html'>{eid}</a> {html.escape(e['name'])}</li>"
             )
-        sec_blocks.append(f"<h3>{sec_link}</h3><ul>{''.join(rows)}</ul>")
+        sec_idx = len(sec_blocks) + 1
+        sec_blocks.append(f"<h3><span class='num'>2.{sec_idx}</span> {sec_link}</h3><ul>{''.join(rows)}</ul>")
 
     body = f"""
 <header class="hero">
@@ -1478,12 +1480,12 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
 </section>
 
 <section class="chart-box">
-  <h2>Coverage trend across releases</h2>
+  <h2><span class="num">1</span> Coverage trend across releases</h2>
   {trend_svg}
   <p class="meta-line">Computed from git <code>v*</code> tags and the current tree ({len(history)} point(s)). <a href="history.json">history.json</a></p>
 </section>
 
-<h2>Open problems by book section</h2>
+<h2><span class="num">2</span> Open problems by book section</h2>
 <div class="table-scroll"><table class="data summary-table">
   <thead><tr><th>Summary</th><th class="num">Value</th><th>Detail</th></tr></thead>
   <tbody>

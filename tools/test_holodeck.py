@@ -47,6 +47,7 @@ from physics.modem import (  # noqa: E402
 )
 from physics.nuclei import measured as NM  # noqa: E402
 from physics.particles import koide_table as KT, measured as PM  # noqa: E402
+from physics.quantum import gravity_entangles as GE  # noqa: E402
 from physics.spacetime import evaporation as EV, gravity as G, jacobson as JB  # noqa: E402
 from physics.thermo import entropy as TE, modem_information as MI  # noqa: E402
 
@@ -73,7 +74,11 @@ NEW_TWELVE_VIEWS: tuple[tuple[str, str, str], ...] = (
     ("const-hbar", "lens", "const-hbar__lens.json"),
 )
 
-ALL_PRIMARY_VIEWS = FIVE_VIEWS + NEW_TWELVE_VIEWS
+BATCH14_VIEWS: tuple[tuple[str, str, str], ...] = (
+    ("gravity", "quantum", "gravity__quantum.json"),
+)
+
+ALL_PRIMARY_VIEWS = FIVE_VIEWS + NEW_TWELVE_VIEWS + BATCH14_VIEWS
 
 
 def _load_json(site_dir: str, rel: str) -> dict:
@@ -227,9 +232,13 @@ def test_b_addresses_and_cheatsheet_coverage(site_dir: str) -> None:
 
     sheet = _load_json(site_dir, "sheet.json")
     big_rows = [r for _, rs in C.BIG_GROUPS for r in rs]
-    assert len(sheet["rows"]) == len(big_rows) == 44
-    assert len(sheet["columns"]) == len(C.BIG_COLUMNS) == 24
-    assert len(sheet["cells"]) == len(big_rows) * len(C.BIG_COLUMNS) == 1056
+    assert len(sheet["rows"]) == len(big_rows)
+    assert len(sheet["columns"]) == len(C.BIG_COLUMNS)
+    assert len(sheet["cells"]) == len(big_rows) * len(C.BIG_COLUMNS)
+    counts = sheet.get("counts") or {}
+    assert counts.get("rows") == len(big_rows)
+    assert counts.get("columns") == len(C.BIG_COLUMNS)
+    assert counts.get("filled") == sum(1 for c in sheet["cells"].values() if c["kind"] in ("view", "formula"))
 
     index_html = open(os.path.join(site_dir, "holodeck", "index.html"), encoding="utf-8").read()
     for row, col, fname in ALL_PRIMARY_VIEWS:
@@ -543,6 +552,39 @@ def test_f_all_picture_data_recomputation(site_dir: str) -> None:
             assert abs(lv["lens_cm1"] - exp_lens) < 1e-6
     assert total_levels == 386
 
+    # 12b. Centre-and-arm & events table quantities in Koide view
+    x2_exp, l2_exp = KT.triangle_lengths()
+    assert abs(kw["centre_and_arm"]["x2"] - float(x2_exp)) < 1e-12
+    assert abs(kw["centre_and_arm"]["lambda2"] - float(l2_exp)) < 1e-12
+    assert abs(kw["events_s2"] - float(KT.half_share().evalf()) ** 2) < 1e-12
+
+    # 13. Gravity entangling two bodies (gravity/quantum -> gravity__quantum.json)
+    gq = _load_json(site_dir, "gravity__quantum.json")
+    pa = tuple(Fraction(x) for x in gq["places_a"])
+    pb = tuple(Fraction(x) for x in gq["places_b"])
+    ma, mb, lam = Fraction(gq["m_a"]), Fraction(gq["m_b"]), Fraction(gq["lam"])
+    dists = GE.distances(pa, pb)
+    for k, dv in dists.items():
+        key = f"{k[0]}{k[1]}"
+        assert gq["distances"][key] == float(dv)
+    assert gq["d_min"] == float(min(dists.values()))
+    for pt in gq["curve"]:
+        tk = int(pt["ticks"])
+        phi_each = GE.turns_at_rest(ma, mb, lam, tk, pa, pb, rule="each possibility")
+        phi_read = GE.turns_at_rest(ma, mb, lam, tk, pa, pb, rule="as read")
+        d_each = float(GE.yardstick(phi_each))
+        d_read = float(GE.yardstick(phi_read))
+        d_newt = float(GE.newton_yardstick(ma * mb * lam, tk, dists))
+        d_ret = float(GE.retarded_yardstick(tk, ma * mb * lam, pa, pb))
+        assert abs(pt["delta_each"] - d_each) < 1e-12
+        assert abs(pt["delta_read"] - d_read) < 1e-12
+        assert pt["delta_read"] == 0.0
+        assert abs(pt["delta_newton"] - d_newt) < 1e-12
+        assert abs(pt["delta_retarded"] - d_ret) < 1e-12
+        m_tbl = np.exp(1j * np.array([[0.0, 0.0], [0.0, d_each]])) / 2.0
+        assert abs(pt["concurrence_each"] - GE.concurrence_of_table(m_tbl)) < 1e-12
+        assert pt["concurrence_read"] == 0.0
+
 
 def _parse_storyboard_cell_map() -> dict[str, tuple[str, str]]:
     sb_path = os.path.join(ROOT, "holodeck", "STORYBOARD.md")
@@ -568,7 +610,7 @@ def test_g_storyboard_and_cell_map(site_dir: str) -> None:
     sb_map = _parse_storyboard_cell_map()
     sheet = _load_json(site_dir, "sheet.json")
     filled = {addr for addr, cell in sheet["cells"].items() if cell["kind"] in ("view", "formula")}
-    assert len(filled) == 659
+    assert len(filled) == sheet["counts"]["filled"]
     assert set(sb_map) == filled, (
         f"STORYBOARD.md cell map mismatch: missing={sorted(filled - set(sb_map))[:5]}, "
         f"extra={sorted(set(sb_map) - filled)[:5]}"
@@ -577,6 +619,18 @@ def test_g_storyboard_and_cell_map(site_dir: str) -> None:
         f"build.py CELL_MAP mismatch: missing={sorted(filled - set(hb.CELL_MAP))[:5]}, "
         f"extra={sorted(set(hb.CELL_MAP) - filled)[:5]}"
     )
+    for addr, want_kind in (
+        ("gravity/einstein", "horizon-focus"),
+        ("gravity/statistical", "curve-over-time"),
+        ("area/statistical", "curve-over-time"),
+        ("information/statistical", "curve-over-time"),
+        ("gimel-hour/waves", "rolling-triangle"),
+        ("const-lepton-ratios/holon", "koide-wheel"),
+        ("const-lepton-ratios/holons", "koide-wheel"),
+        ("const-lepton-ratios/waves", "koide-wheel"),
+        ("gravity/quantum", "curve-over-time"),
+    ):
+        assert hb.CELL_MAP[addr]["kind"] == want_kind, (addr, hb.CELL_MAP[addr])
 
     data_dir = os.path.join(site_dir, "holodeck", "data")
     for addr in sorted(filled):

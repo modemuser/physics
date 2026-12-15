@@ -11,6 +11,7 @@ import ast
 import csv
 import html
 import json
+import math
 import os
 import re
 from typing import Any
@@ -161,6 +162,71 @@ def _norm_class(cls_val: Any) -> str:
     return "not yet"
 
 
+def _clean_num(val: Any) -> float | int | None:
+    if val is None or isinstance(val, bool):
+        return None
+    if isinstance(val, (int, float)) or hasattr(val, "__float__"):
+        try:
+            f = float(val)
+        except (TypeError, ValueError):
+            return None
+        if not math.isfinite(f):
+            return None
+        if isinstance(val, int) or (type(val).__name__.startswith(("int", "uint")) and not isinstance(val, float)):
+            return int(val)
+        return f
+    return None
+
+
+def _pdg_group(pid: str, desc: str) -> str:
+    if pid.startswith("Q"):
+        return "quarks"
+    if pid.startswith("M"):
+        return "mesons"
+    if pid.startswith("B"):
+        return "baryons"
+    if pid.startswith("S"):
+        p4 = pid[:4]
+        if p4 in ("S001", "S002", "S003", "S004", "S005", "S006", "S007", "S025", "S035", "S066", "S067"):
+            return "leptons"
+        if p4 in ("S043", "S044", "S054", "S055", "S056", "S064", "S126"):
+            return "gauge and Higgs bosons"
+        if p4 in ("S008", "S009", "S010", "S011", "S012", "S013", "S014", "S031", "S032", "S034",
+                  "S041", "S042", "S049", "S051", "S052", "S074", "S085", "S086", "S087", "S091"):
+            return "mesons"
+        if p4 in ("S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S026",
+                  "S033", "S040", "S045", "S047", "S048", "S053", "S058", "S059", "S062", "S063",
+                  "S065", "S068", "S069", "S070"):
+            return "baryons"
+    low = desc.lower()
+    if any(w in low for w in ("quark",)):
+        return "quarks"
+    if any(w in low for w in ("lepton", "neutrino", "muon", "tau ")):
+        return "leptons"
+    return "other"
+
+
+def _codata_group(name: str) -> str:
+    low = name.lower()
+    if any(k in low for k in ("faraday", "avogadro", "boltzmann", "molar", "gas constant",
+                              "loschmidt", "sackur", "wien", "standard acceleration",
+                              "standard atmosphere", "standard-state", "kelvin", "celsius")):
+        return "physico-chemical"
+    if any(k in low for k in ("speed of light", "planck constant", "reduced planck",
+                              "newtonian constant", "fine-structure", "weak mixing",
+                              "stefan-boltzmann", "characteristic impedance",
+                              "vacuum electric", "vacuum magnetic", "first radiation",
+                              "second radiation", "planck mass", "planck length",
+                              "planck time", "planck temperature")):
+        return "universal"
+    if any(k in low for k in ("elementary charge", "bohr magneton", "nuclear magneton",
+                              "conductance quantum", "josephson", "von klitzing",
+                              "magnetic flux", "mag. mom.", "gyromagnetic", "shielded",
+                              "magnetic moment", "g-factor")):
+        return "electromagnetic"
+    return "atomic"
+
+
 def _find_test_url(root: str, test_spec: str | None) -> tuple[str, str]:
     if not test_spec:
         return "", ""
@@ -169,7 +235,13 @@ def _find_test_url(root: str, test_spec: str | None) -> tuple[str, str]:
         file_part, fn_name = spec.split("::", 1)
     else:
         file_part, fn_name = spec, ""
-    rel = file_part if file_part.startswith("src/") else f"src/python/physics/tests/{file_part.lstrip('/')}"
+    if file_part.startswith("physics.tests."):
+        sub = file_part[len("physics.tests."):].replace(".", "/") + ".py"
+        rel = f"src/python/physics/tests/{sub}"
+    elif file_part.startswith("src/"):
+        rel = file_part
+    else:
+        rel = f"src/python/physics/tests/{file_part.lstrip('/')}"
     full = os.path.join(root, rel)
     if not os.path.isfile(full):
         return f"{REPO_URL}/tree/main/src/python/physics/tests", spec
@@ -230,28 +302,54 @@ def editions_sentence(editions: dict[str, str]) -> str:
     )
 
 
-def _normalize_row(root: str, row: Any, ds_key: str, idx: int) -> dict[str, Any]:
+def _normalize_row(root: str, row: Any, ds_key: str, idx: int, used_anchors: set[str] | None = None) -> dict[str, Any]:
     entry = str(_val(row, "entry", "name", "id", default=f"{ds_key}-{idx}"))
-    cls_val = _norm_class(_val(row, "class", "cls", "status", default="not yet"))
+    cls_val = _norm_class(_val(row, "klass", "class", "cls", "status", default="not yet"))
     test_spec = _val(row, "test", "test_spec", default="")
     test_url, test_label = _find_test_url(root, test_spec)
     section = str(_val(row, "section", "book_section", default="") or "").strip()
     group = str(_val(row, "group", "family", "kind", "chain", default="") or "").strip()
+    key_val = _val(row, "key")
 
     z_val = _val(row, "Z", "z")
     n_val = _val(row, "N", "n")
+    is_hydrogen_level = False
+
+    if isinstance(key_val, (tuple, list)) and len(key_val) >= 2:
+        k0 = str(key_val[0])
+        if ds_key == "iaea" and len(key_val) >= 3 and k0 in ("binding", "J-pi"):
+            z_val, n_val = int(key_val[1]), int(key_val[2])
+            if not group:
+                group = "Binding energy" if k0 == "binding" else "Ground-state J-pi"
+        elif ds_key == "nist":
+            if k0 == "ionization":
+                z_val = int(key_val[1])
+                is_hydrogen_level = False
+                if not group:
+                    group = "Elements"
+            elif k0 == "H I":
+                is_hydrogen_level = True
+                if not group:
+                    group = "Hydrogen levels"
+        elif ds_key == "pdg" and not group:
+            if k0 == "summary":
+                group = _pdg_group(str(key_val[1]), entry)
+            elif k0 == "review":
+                group = "review tables"
+        elif ds_key == "codata" and not group:
+            group = _codata_group(entry)
+
     if ds_key == "iaea" and (z_val is None or n_val is None):
         m_zn = re.search(r"Z\s*=\s*(\d+)\s*[, ]+N\s*=\s*(\d+)", entry, re.I)
         if m_zn:
             z_val, n_val = int(m_zn.group(1)), int(m_zn.group(2))
-    if ds_key == "nist" and z_val is None:
+    if ds_key == "nist" and z_val is None and not is_hydrogen_level:
         m_z = re.search(r"Z\s*=\s*(\d+)", entry, re.I)
         if m_z:
             z_val = int(m_z.group(1))
+        else:
+            is_hydrogen_level = "hydrogen" in group.lower() or entry.startswith("H I ") or entry.startswith("hydrogen ")
 
-    is_hydrogen_level = ds_key == "nist" and (
-        "hydrogen" in group.lower() or entry.startswith("H I ") or z_val is None
-    )
     if not group:
         if ds_key == "iaea" and z_val is not None:
             group = f"Z = {int(z_val)}"
@@ -260,23 +358,45 @@ def _normalize_row(root: str, row: Any, ds_key: str, idx: int) -> dict[str, Any]
         elif ds_key == "pdg":
             group = "other"
         elif ds_key == "codata":
-            group = "universal"
+            group = _codata_group(entry)
         elif ds_key == "planck":
             group = "Base LCDM"
+
+    base_anchor = entry_anchor(entry)
+    anchor = base_anchor
+    if used_anchors is not None:
+        if anchor in used_anchors:
+            key_slug = ""
+            if isinstance(key_val, (tuple, list)):
+                key_slug = entry_anchor("-".join(str(x) for x in key_val))
+            elif key_val is not None:
+                key_slug = entry_anchor(str(key_val))
+            cand = f"{base_anchor}-{key_slug}" if key_slug else f"{base_anchor}-{idx}"
+            if cand in used_anchors:
+                cand = f"{base_anchor}-{idx}"
+            anchor = cand
+        used_anchors.add(anchor)
 
     out: dict[str, Any] = {
         "data_set": ds_key,
         "entry": entry,
-        "anchor": entry_anchor(entry),
+        "anchor": anchor,
         "group": group,
-        "measured": _val(row, "measured"),
-        "uncertainty": _val(row, "uncertainty", "error"),
-        "ours": _val(row, "ours", "predicted"),
+        "measured": _clean_num(_val(row, "measured")),
+        "uncertainty": _clean_num(_val(row, "uncertainty", "error")),
+        "ours": _clean_num(_val(row, "ours", "predicted")),
         "class": cls_val,
-        "sigma": _val(row, "sigma", "pull"),
-        "relative": _val(row, "relative", "rel_err"),
+        "sigma": _clean_num(_val(row, "sigma", "pull")),
+        "relative": _clean_num(_val(row, "relative", "rel_err")),
         "unit": str(_val(row, "unit", default="") or ""),
         "formula": str(_val(row, "formula", "law", default="") or ""),
+        "quantity": str(_val(row, "quantity", default="") or ""),
+        "compared": _clean_num(_val(row, "compared")),
+        "text": str(_val(row, "text", default="") or ""),
+        "is_limit": bool(_val(row, "is_limit", default=False)),
+        "function": str(_val(row, "function", default="") or ""),
+        "where": str(_val(row, "where", default="") or ""),
+        "why": str(_val(row, "why", default="") or ""),
         "test": test_label,
         "test_url": test_url,
         "section": section,
@@ -337,13 +457,15 @@ def build_scoreboard_data(root: str, scoreboard_mod: Any = None) -> dict[str, An
         }
 
     raw_rows = list(scoreboard_mod.table())
-    raw_summary = dict(scoreboard_mod.summary())
+    raw_summary_in = dict(scoreboard_mod.summary())
+    raw_summary = {_norm_dataset(k): v for k, v in raw_summary_in.items()}
 
+    used_anchors: dict[str, set[str]] = {k: set() for k in DATASETS}
     by_ds: dict[str, list[dict[str, Any]]] = {k: [] for k in DATASETS}
     for idx, row in enumerate(raw_rows):
         ds_key = _norm_dataset(_val(row, "data set", "dataset", "data_set", default=""))
         if ds_key in by_ds:
-            by_ds[ds_key].append(_normalize_row(root, row, ds_key, idx))
+            by_ds[ds_key].append(_normalize_row(root, row, ds_key, idx, used_anchors[ds_key]))
 
     datasets_out: dict[str, dict[str, Any]] = {}
     for k in DATASETS:
@@ -423,7 +545,7 @@ def render_glances_section(sb_data: dict[str, Any]) -> str:
     for ds_key in DATASETS:
         ds = sb_data["datasets"][ds_key]
         s = ds["summary"]
-        total_lbl = f"{s['total']}" if avail else "slot"
+        total_lbl = f"{s['total']}" if avail else ""
         cards.append(
             f'<article class="sb-glance">'
             f'<a class="sb-glance-link" href="status/{ds_key}.html" data-sb-dataset="{ds_key}">'
@@ -542,17 +664,21 @@ def render_glances_section(sb_data: dict[str, Any]) -> str:
       }}
     }}
   }}
+  var CLASS_ORDER = {{ "not yet": 0, "input": 1, "missed": 2, "close": 3, "within error": 4 }};
   function drawIaeaGlance(ctx, w, h, ents, pal) {{
     var pad = 8, pw = w - 2 * pad, ph = h - 2 * pad;
     var cw = Math.max(1.5, pw / 176), ch = Math.max(1.5, ph / 120);
-    ents.forEach(function (e) {{
+    var sorted = ents.slice().sort(function (a, b) {{
+      return (CLASS_ORDER[a.class] || 0) - (CLASS_ORDER[b.class] || 0);
+    }});
+    sorted.forEach(function (e) {{
       if (e.Z == null || e.N == null) return;
       ctx.fillStyle = pal[e.class] || pal["not yet"];
       ctx.fillRect(pad + (e.N / 176) * pw, h - pad - ((e.Z + 1) / 120) * ph, cw, ch);
     }});
   }}
   function drawNistGlance(ctx, w, h, ents, pal) {{
-    var pad = 8, stripW = 24;
+    var pad = 8, stripW = 34;
     var gw = w - 2 * pad - stripW - 8, gh = h - 2 * pad;
     var cw = gw / 18, ch = gh / 9;
     var hStrip = [];
@@ -563,10 +689,16 @@ def render_glances_section(sb_data: dict[str, Any]) -> str:
       ctx.fillRect(pad + e.col * cw, pad + e.row * ch, Math.max(2, cw - 1.5), Math.max(2, ch - 1.5));
     }});
     var nH = Math.max(1, hStrip.length);
-    var sh = Math.min(18, gh / nH);
+    var hCols = nH > 12 ? 4 : 1;
+    var hRows = Math.ceil(nH / hCols);
+    var sw = stripW / hCols, sh = Math.min(18, gh / hRows);
+    hStrip.sort(function (a, b) {{
+      return (CLASS_ORDER[b.class] || 0) - (CLASS_ORDER[a.class] || 0);
+    }});
     hStrip.forEach(function (e, i) {{
+      var c = i % hCols, r = Math.floor(i / hCols);
       ctx.fillStyle = pal[e.class] || pal["not yet"];
-      ctx.fillRect(w - pad - stripW, pad + i * sh, stripW, Math.max(2, sh - 2));
+      ctx.fillRect(w - pad - stripW + c * sw, pad + r * sh, Math.max(2, sw - 1.5), Math.max(2, sh - 1.5));
     }});
   }}
   function drawGroupedBlocks(ctx, w, h, groups, ents, pal) {{
@@ -575,14 +707,19 @@ def render_glances_section(sb_data: dict[str, Any]) -> str:
     var bw = (w - 2 * pad - (gs.length - 1) * gap) / gs.length;
     gs.forEach(function (g, gi) {{
       var sub = ents.filter(function (e) {{ return e.group === g || gs.length === 1; }});
+      sub.sort(function (a, b) {{
+        return (CLASS_ORDER[b.class] || 0) - (CLASS_ORDER[a.class] || 0);
+      }});
       var x0 = pad + gi * (bw + gap);
       var cols = Math.max(1, Math.ceil(Math.sqrt(Math.max(1, sub.length) * (bw / (h - 2 * pad)))));
       var rows = Math.max(1, Math.ceil(sub.length / cols));
-      var cw = Math.max(3, (bw - 2) / cols), ch = Math.max(3, Math.min(cw, (h - 2 * pad) / rows));
+      var cw = Math.max(2, (bw - 2) / cols), ch = Math.max(2, Math.min(cw, (h - 2 * pad) / rows));
       sub.forEach(function (e, idx) {{
         var c = idx % cols, r = Math.floor(idx / cols);
+        var x = x0 + c * cw, y = pad + r * ch;
+        if (y + ch > h - pad + 1) return;
         ctx.fillStyle = pal[e.class] || pal["not yet"];
-        ctx.fillRect(x0 + c * cw, pad + r * ch, Math.max(2, cw - 1.5), Math.max(2, ch - 1.5));
+        ctx.fillRect(x, y, Math.max(1.5, cw - 1), Math.max(1.5, ch - 1));
       }});
     }});
   }}
@@ -619,7 +756,7 @@ def _fmt_opt(val: Any) -> str:
     return str(val)
 
 
-def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str) -> str:
+def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, section_num: str = "1") -> str:
     """Render the interactive full-page scoreboard visual, group drill-down, entry panel, and table view."""
     ds = sb_data["datasets"][ds_key]
     avail = bool(sb_data.get("available"))
@@ -634,7 +771,12 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str) -> str
         for c in CLASSES
     )
 
+    active_cnt = sum(1 for e in entries if e["class"] != "not yet")
     group_btns = ["<button type='button' class='sb-group-btn' data-group='__all__' aria-pressed='true'>All</button>"]
+    if active_cnt > 0 and active_cnt < len(entries):
+        group_btns.append(
+            f"<button type='button' class='sb-group-btn' data-group='__active__' aria-pressed='false'>Compared &amp; inputs ({active_cnt})</button>"
+        )
     for g in groups[:24]:
         group_btns.append(
             f"<button type='button' class='sb-group-btn' data-group='{html.escape(g)}' aria-pressed='false'>{html.escape(g)}</button>"
@@ -643,7 +785,13 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str) -> str
     table_rows = []
     for e in entries:
         unit = f" {e['unit']}" if e.get("unit") else ""
-        meas_s = _fmt_opt(e.get("measured")) + (f" ± {_fmt_opt(e.get('uncertainty'))}" if e.get("uncertainty") is not None else "") + unit
+        if e.get("measured") is not None:
+            lim_prefix = "> " if e.get("is_limit") else ""
+            meas_s = lim_prefix + _fmt_opt(e.get("measured")) + (f" ± {_fmt_opt(e.get('uncertainty'))}" if e.get("uncertainty") is not None else "") + unit
+        elif e.get("text"):
+            meas_s = str(e["text"])
+        else:
+            meas_s = "—"
         ours_s = (_fmt_opt(e.get("ours")) + unit) if e.get("ours") is not None else "—"
         sig_s = f"{e['sigma']:.2f}σ" if isinstance(e.get("sigma"), (int, float)) else "—"
         rel_s = f"{e['relative'] * 100:.3g}%" if isinstance(e.get("relative"), (int, float)) else "—"
@@ -687,11 +835,12 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str) -> str
         if avail
         else "<p class='sec-note'>Scoreboard rows will populate once <code>physics.scoreboard</code> is merged on this branch.</p>"
     )
+    num_span = f"<span class='num'>{html.escape(section_num)}</span> " if section_num else ""
 
     return f"""
 <section class="sb-dataset-panel" id="scoreboard" data-sb-dataset="{ds_key}">
   <div class="sb-panel-head">
-    <h2>{html.escape(ds['subtitle'])}</h2>
+    <h2>{num_span}{html.escape(ds['subtitle'])}</h2>
     <span class="meta-line">{html.escape(ds['edition'])} · {s['total']} entries</span>
   </div>
   <div class="sb-legend" role="list" aria-label="Scoreboard classes">{legend_items}</div>
@@ -715,6 +864,7 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str) -> str
   var groupsEl = document.getElementById("sb-groups-" + dsKey);
   var activeGroup = "__all__";
   var hitBoxes = [];
+  var CLASS_ORDER = {{ "not yet": 0, "input": 1, "missed": 2, "close": 3, "within error": 4 }};
 
   try {{
     if (sessionStorage.getItem("sb-expand-ds") === dsKey) {{
@@ -751,15 +901,28 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str) -> str
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }}
 
+  function fmtMeas(ent) {{
+    var unit = ent.unit ? (" " + ent.unit) : "";
+    if (ent.measured != null) {{
+      var p = ent.is_limit ? "> " : "";
+      return p + fmt(ent.measured) + (ent.uncertainty != null ? (" ± " + fmt(ent.uncertainty)) : "") + unit;
+    }}
+    return ent.text ? String(ent.text) : "—";
+  }}
+
   function selectEntry(ent, updateHash) {{
     if (!ent) return;
     panel.hidden = false;
     var unit = ent.unit ? (" " + ent.unit) : "";
-    var meas = fmt(ent.measured) + (ent.uncertainty != null ? (" ± " + fmt(ent.uncertainty)) : "") + unit;
+    var meas = fmtMeas(ent);
     var ours = ent.ours != null ? (fmt(ent.ours) + unit) : "—";
     var sig = typeof ent.sigma === "number" ? (ent.sigma.toFixed(2) + "σ") : "—";
     var rel = typeof ent.relative === "number" ? ((ent.relative * 100).toPrecision(4) + "%") : "—";
+    var cmpHtml = ent.quantity ? ("<p class='meta-line'>Compared: <code>" + esc(ent.quantity) + "</code>" + (ent.compared != null ? (" (measured " + esc(fmt(ent.compared)) + ")") : "") + "</p>") : "";
     var formulaHtml = ent.formula ? ("<p class='meta-line'>Formula: <code>" + esc(ent.formula) + "</code></p>") : "";
+    var fnHtml = ent.function ? (" · Function: <code>" + esc(ent.function) + "</code>") : "";
+    var whereHtml = ent.where ? ("<p class='meta-line'>Input source: <code>" + esc(ent.where) + "</code></p>") : "";
+    var whyHtml = ent.why ? ("<p class='meta-line'>" + esc(ent.why) + "</p>") : "";
     var testHtml = ent.test && ent.test_url ? ("<a href='" + esc(ent.test_url) + "'><code>" + esc(ent.test) + "</code></a>") : "—";
     var secHtml = ent.section ? (" · Book section: <a href='../book.html#" + esc(ent.section) + "'>" + esc(ent.section) + "</a>") : "";
     panel.innerHTML =
@@ -770,8 +933,11 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str) -> str
       "<div><span class='lbl'>Deviation</span>" + esc(sig) + " · " + esc(rel) + "</div>" +
       "<div><span class='lbl'>Class</span>" + esc(ent.class) + "</div>" +
       "</div>" +
+      cmpHtml +
       formulaHtml +
-      "<p class='meta-line'>Test: " + testHtml + secHtml + "</p>";
+      whereHtml +
+      whyHtml +
+      "<p class='meta-line'>Test: " + testHtml + fnHtml + secHtml + "</p>";
     if (updateHash) {{
       try {{ history.replaceState(null, "", "#" + ent.anchor); }} catch (e) {{}}
     }}
@@ -787,7 +953,11 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str) -> str
     hitBoxes = [];
 
     var allEnts = PAYLOAD.dataset.entries || [];
-    var ents = activeGroup === "__all__" ? allEnts : allEnts.filter(function (e) {{ return e.group === activeGroup; }});
+    var ents = activeGroup === "__all__" ? allEnts : (
+      activeGroup === "__active__"
+        ? allEnts.filter(function (e) {{ return e.class !== "not yet"; }})
+        : allEnts.filter(function (e) {{ return e.group === activeGroup; }})
+    );
     if (!PAYLOAD.available || allEnts.length === 0) {{
       ctx.fillStyle = pal.muted;
       ctx.font = "14px sans-serif";
@@ -801,7 +971,10 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str) -> str
       var cw = pw / 176, ch = ph / 120;
       ctx.strokeStyle = pal.line;
       ctx.strokeRect(padL, padT, pw, ph);
-      ents.forEach(function (e) {{
+      var sortedIaea = ents.slice().sort(function (a, b) {{
+        return (CLASS_ORDER[a.class] || 0) - (CLASS_ORDER[b.class] || 0);
+      }});
+      sortedIaea.forEach(function (e) {{
         if (e.Z == null || e.N == null) return;
         var x = padL + e.N * cw, y = h - padB - (e.Z + 1) * ch;
         var bw = Math.max(3, cw), bh = Math.max(3, ch);
@@ -814,7 +987,7 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str) -> str
       [0, 50, 100, 150].forEach(function (n) {{ ctx.fillText("N=" + n, padL + n * cw, h - 8); }});
       [20, 50, 82].forEach(function (z) {{ ctx.fillText("Z=" + z, 6, h - padB - z * ch); }});
     }} else if (dsKey === "nist") {{
-      var pad = 18, stripW = 130;
+      var pad = 18, stripW = 200;
       var gw = w - 2 * pad - stripW - 18, gh = h - 2 * pad;
       var cw = gw / 18, ch = gh / 9;
       var hStrip = [];
@@ -831,40 +1004,58 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str) -> str
       var sx = w - pad - stripW;
       ctx.fillStyle = pal.muted;
       ctx.font = "11px sans-serif";
-      ctx.fillText("Hydrogen levels", sx, pad + 10);
-      var sh = Math.min(26, (gh - 20) / Math.max(1, hStrip.length));
+      ctx.fillText("Hydrogen levels (" + hStrip.length + ")", sx, pad + 10);
+      var hCols = hStrip.length > 24 ? 4 : 1;
+      var hRows = Math.max(1, Math.ceil(hStrip.length / hCols));
+      var sw = stripW / hCols, sh = Math.min(26, (gh - 20) / hRows);
+      hStrip.sort(function (a, b) {{
+        return (CLASS_ORDER[b.class] || 0) - (CLASS_ORDER[a.class] || 0);
+      }});
       hStrip.forEach(function (e, i) {{
-        var y = pad + 18 + i * sh;
+        var c = i % hCols, r = Math.floor(i / hCols);
+        var x = sx + c * sw, y = pad + 18 + r * sh;
+        var rw = Math.max(4, sw - 3), rh = Math.max(4, sh - 2);
         ctx.fillStyle = pal[e.class] || pal["not yet"];
-        ctx.fillRect(sx, y, stripW, Math.max(10, sh - 3));
-        hitBoxes.push({{ x: sx, y: y, w: stripW, h: Math.max(10, sh - 3), entry: e }});
+        ctx.fillRect(x, y, rw, rh);
+        hitBoxes.push({{ x: x, y: y, w: rw, h: rh, entry: e }});
       }});
     }} else {{
-      var gs = activeGroup === "__all__" ? (PAYLOAD.dataset.groups || ["All"]) : [activeGroup];
+      var gs = (activeGroup === "__all__" || activeGroup === "__active__") ? (PAYLOAD.dataset.groups || ["All"]) : [activeGroup];
+      gs = gs.filter(function (g) {{
+        return activeGroup !== "__active__" || ents.some(function (e) {{ return e.group === g; }});
+      }});
+      if (!gs.length) gs = ["All"];
       var pad = 18, gap = 14;
       var colsG = gs.length <= 2 ? gs.length : (gs.length <= 4 ? gs.length : 3);
-      var rowsG = Math.ceil(gs.length / colsG);
+      var rowsG = Math.max(1, Math.ceil(gs.length / colsG));
       var bw = (w - 2 * pad - (colsG - 1) * gap) / colsG;
       var bh = (h - 2 * pad - (rowsG - 1) * gap) / rowsG;
       gs.forEach(function (g, gi) {{
         var gx = pad + (gi % colsG) * (bw + gap);
         var gy = pad + Math.floor(gi / colsG) * (bh + gap);
         var sub = ents.filter(function (e) {{ return e.group === g || gs.length === 1; }});
+        sub.sort(function (a, b) {{
+          return (CLASS_ORDER[b.class] || 0) - (CLASS_ORDER[a.class] || 0);
+        }});
         ctx.strokeStyle = pal.line;
         ctx.strokeRect(gx, gy, bw, bh);
         ctx.fillStyle = pal.fg;
         ctx.font = "600 12px sans-serif";
         ctx.fillText(g + " (" + sub.length + ")", gx + 8, gy + 18);
-        var innerY = gy + 28, innerH = bh - 36, innerW = bw - 16;
-        var ncols = Math.max(1, Math.ceil(Math.sqrt(Math.max(1, sub.length) * (innerW / Math.max(1, innerH)))));
+        var innerY = gy + 28, innerH = Math.max(12, bh - 36), innerW = Math.max(12, bw - 16);
+        var ncols = Math.max(1, Math.ceil(Math.sqrt(Math.max(1, sub.length) * (innerW / innerH))));
         var nrows = Math.max(1, Math.ceil(sub.length / ncols));
-        var cw = Math.max(10, Math.min(36, innerW / ncols)), ch = Math.max(10, Math.min(28, innerH / nrows));
+        var cw = Math.max(3, Math.min(36, innerW / ncols));
+        var ch = Math.max(3, Math.min(28, innerH / nrows));
         sub.forEach(function (e, idx) {{
           var x = gx + 8 + (idx % ncols) * cw;
           var y = innerY + Math.floor(idx / ncols) * ch;
+          if (y + ch > gy + bh - 4) return;
+          var rw = Math.max(2, cw - (cw > 6 ? 3 : 1));
+          var rh = Math.max(2, ch - (ch > 6 ? 3 : 1));
           ctx.fillStyle = pal[e.class] || pal["not yet"];
-          ctx.fillRect(x, y, cw - 3, ch - 3);
-          hitBoxes.push({{ x: x, y: y, w: cw - 3, h: ch - 3, entry: e }});
+          ctx.fillRect(x, y, rw, rh);
+          hitBoxes.push({{ x: x, y: y, w: rw, h: rh, entry: e }});
         }});
       }});
     }}
@@ -887,8 +1078,7 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str) -> str
     var unit = e.unit ? (" " + e.unit) : "";
     var sig = typeof e.sigma === "number" ? (e.sigma.toFixed(2) + "σ") : "—";
     var rel = typeof e.relative === "number" ? ((e.relative * 100).toPrecision(4) + "%") : "—";
-    tip.textContent = e.entry + " [" + e.class + "]: measured " + fmt(e.measured) +
-      (e.uncertainty != null ? (" ± " + fmt(e.uncertainty)) : "") + unit +
+    tip.textContent = e.entry + " [" + e.class + "]: measured " + fmtMeas(e) +
       ", ours " + fmt(e.ours) + unit + ", deviation " + sig + " (" + rel + ")";
   }});
   cv.addEventListener("click", function (ev) {{
@@ -913,7 +1103,10 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str) -> str
     var match = (PAYLOAD.dataset.entries || []).find(function (e) {{
       return e.anchor === raw || e.anchor === dec || e.entry === raw || e.entry === dec;
     }});
-    if (match) selectEntry(match, false);
+    if (match) {{
+      selectEntry(match, false);
+      setTimeout(function () {{ if (!panel.hidden) panel.scrollIntoView({{block: "center"}}); }}, 0);
+    }}
   }}
 
   draw();

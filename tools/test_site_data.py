@@ -176,10 +176,11 @@ def check_pdg_open_history(site_dir: str) -> None:
     assert f"{pdg['covered_count']} / {pdg['measured_count']}" in pdg_html
     assert f"{pdg['covered_not_off_count']} / {pdg['measured_count']} not off" in pdg_html
     assert "Figure 1." in pdg_html
-    assert "test_every_row_holds_its_tolerance_or_is_off_on_purpose" not in pdg_html
+    pdg_rows_section = pdg_html.split('<div id="pdg-rows">', 1)[1].split("<h2>", 1)[0]
+    assert "test_every_row_holds_its_tolerance_or_is_off_on_purpose" not in pdg_rows_section
     assert 'class="kpi"' not in pdg_html and "class='kpi'" not in pdg_html
-    assert f"<h2>Not yet predicted ({len(pdg['missing'])})</h2>" in pdg_html
-    assert f"<h2>Predicted, no PDG value ({len(pdg['no_pdg_value'])})</h2>" in pdg_html
+    assert f'<h2><span class="num">4</span> Not yet predicted ({len(pdg["missing"])})</h2>' in pdg_html
+    assert f'<h2><span class="num">5</span> Predicted, no PDG value ({len(pdg["no_pdg_value"])})</h2>' in pdg_html
     assert "(pending)" not in pdg_html
 
     op = json.load(open(os.path.join(site_dir, "status", "open.json"), encoding="utf-8"))
@@ -377,8 +378,7 @@ def check_homepage_cards(site_dir: str) -> None:
     idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
     data = bsp.build_homepage_data(ROOT, site_dir)
     all_cards = (
-        data["reaches_measured"]
-        + data["reaches_lean"]
+        data["reaches_lean"]
         + data["reaches_established"]
         + data["misses_pdg"]
         + data["misses_established"]
@@ -389,19 +389,11 @@ def check_homepage_cards(site_dir: str) -> None:
     assert len(data["misses_pdg"]) > 0 and len(data["misses_established"]) > 0 and len(data["misses_missing"]) > 0
 
     pdg = json.load(open(os.path.join(ROOT, "sheets", "pdg.json"), encoding="utf-8"))
-    nist = json.load(open(os.path.join(site_dir, "status", "nist.json"), encoding="utf-8"))
-    iaea = json.load(open(os.path.join(site_dir, "status", "iaea.json"), encoding="utf-8"))
     by_id = {c["id"]: c for c in all_cards}
     for r in pdg["rows"]:
-        if (r["status"] in ("within error", "within 1%") and not r["off"]) or r["off"]:
+        if r["off"]:
             c = by_id[f"PDG:{r['key']}"]
             assert c["formula_latex"] == r["law"]
-    nist_c = by_id["NIST"]
-    assert f"{nist['median_rel_err'] * 100:.1f}%" in nist_c["metric_text"]
-    assert f"{nist['hf_within_5pct']} of {nist['hf_covered_count']}" in nist_c["metric_text"]
-    iaea_c = by_id["IAEA"]
-    assert f"{iaea['rms_MeV']:.3f} MeV" in iaea_c["metric_text"]
-    assert f"{iaea['within_1pct_count']} of {iaea['measured_count']}" in iaea_c["metric_text"]
 
     line_counts: dict[str, int] = {}
     for c in all_cards:
@@ -660,28 +652,82 @@ def check_scoreboard_contract(site_dir: str) -> None:
         assert os.path.isfile(os.path.join(site_dir, "status", f"{ds}.html"))
 
 
-@expected_failure("physics.scoreboard is not on site0 yet (being added on cloud)")
+def _eq_num(a: object, b: object) -> bool:
+    if a is None and b is None:
+        return True
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+        af, bf = float(a), float(b)
+        if math.isnan(af) and math.isnan(bf):
+            return True
+        return abs(af - bf) <= 1e-12 * max(1.0, abs(af), abs(bf))
+    return a == b
+
+
 def check_scoreboard_live() -> None:
-    """Target (Item 4): live site/status/scoreboard.json and glances match physics.scoreboard directly."""
+    """Item 1: live site/status/scoreboard.json, five glances, section 1.1, and status pages match physics.scoreboard."""
     import build_scoreboard as bs
     from physics import scoreboard
 
     site_dir = os.path.join(ROOT, "site")
     sb = json.load(open(os.path.join(site_dir, "status", "scoreboard.json"), encoding="utf-8"))
-    assert sb["available"] is True
+    assert sb["available"] is True, "scoreboard.json available must be True"
     live_summary = scoreboard.summary()
     live_rows = list(scoreboard.table())
     idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
+    assert "Awaiting physics.scoreboard" not in idx_txt, "homepage still says Awaiting physics.scoreboard"
+    stands_sec = idx_txt.split('id="where-it-stands"', 1)[1].split("</section>", 1)[0]
+    assert ">slot<" not in stands_sec and "slot" not in re.findall(r"<span class=['\"]sb-glance-total['\"]>([^<]*)<", stands_sec), "stray slot label in glances"
+
+    # Section 1.1 links into the five status pages and agrees with scoreboard.summary()
+    reaches_sec = idx_txt.split('id="reaches"', 1)[1].split("</section>", 1)[0]
+    sec11 = reaches_sec.split("1.1", 1)[1].split("<h3>", 1)[0]
+    assert "within 1%" not in sec11, "section 1.1 still uses old within 1% badge"
+
+    by_ds_live: dict[str, list] = {ds: [] for ds in bs.DATASETS}
+    for r in live_rows:
+        ds = str(r.dataset).strip().lower()
+        assert ds in by_ds_live, ds
+        by_ds_live[ds].append(r)
+
     for ds in bs.DATASETS:
-        assert sb["datasets"][ds]["summary"]["total"] == live_summary[ds]["total"]
-        assert len(sb["datasets"][ds]["entries"]) == live_summary[ds]["total"]
-        assert f'href="status/{ds}.html"' in idx_txt
+        ds_upper = {"iaea": "IAEA", "nist": "NIST", "pdg": "PDG", "codata": "CODATA", "planck": "Planck"}[ds]
+        exp_sum = live_summary[ds_upper]
+        got_sum = sb["datasets"][ds]["summary"]
+        for k in bs.CLASSES + ("total",):
+            assert got_sum[k] == exp_sum[k], (ds, k, got_sum[k], exp_sum[k])
+        assert f'href="status/{ds}.html"' in idx_txt or f"href='status/{ds}.html'" in idx_txt
+        assert f'href="status/{ds}.html"' in sec11 or f"href='status/{ds}.html'" in sec11, f"section 1.1 missing link to status/{ds}.html"
+
+        # Glance card matches summary counts
+        m_card = re.search(rf'data-sb-dataset="{ds}".*?</article>', stands_sec, re.S)
+        assert m_card, f"missing glance card for {ds}"
+        card_html = m_card.group(0)
+        assert f">{exp_sum['total']}<" in card_html, (ds, exp_sum["total"])
+        exp_parts = [f"{exp_sum[c]} {c}" for c in bs.CLASSES if exp_sum.get(c, 0) > 0]
+        assert html.escape(" · ".join(exp_parts)) in card_html, (ds, exp_parts)
+
+        # Every normalized entry equals its physics.scoreboard.table() row, unique anchors in HTML
+        entries = sb["datasets"][ds]["entries"]
+        raw_ds = by_ds_live[ds]
+        assert len(entries) == len(raw_ds) == exp_sum["total"]
+        anchors = [e["anchor"] for e in entries]
+        assert len(anchors) == len(set(anchors)), f"duplicate anchors in {ds}"
         page_txt = open(os.path.join(site_dir, "status", f"{ds}.html"), encoding="utf-8").read()
-        for r in live_rows:
-            rds = r.get("data set") or r.get("dataset") or r.get("data_set")
-            if rds == ds:
-                anchor = bs.entry_anchor(r["entry"])
-                assert f'id="{html.escape(anchor)}"' in page_txt or f"id='{html.escape(anchor)}'" in page_txt
+        for ent, raw in zip(entries, raw_ds):
+            assert ent["entry"] == raw.name
+            assert ent["class"] == raw.klass, (ds, raw.name, ent["class"], raw.klass)
+            assert _eq_num(ent["measured"], raw.measured), (ds, raw.name, ent["measured"], raw.measured)
+            assert _eq_num(ent["uncertainty"], raw.uncertainty), (ds, raw.name, ent["uncertainty"], raw.uncertainty)
+            assert _eq_num(ent["ours"], raw.ours), (ds, raw.name, ent["ours"], raw.ours)
+            assert _eq_num(ent["sigma"], raw.sigma), (ds, raw.name, ent["sigma"], raw.sigma)
+            assert _eq_num(ent["relative"], raw.relative), (ds, raw.name, ent["relative"], raw.relative)
+            assert (ent["test"] or None) == (raw.test or None), (ds, raw.name, ent["test"], raw.test)
+            assert ent["unit"] == raw.unit
+            assert ent["quantity"] == raw.quantity
+            assert _eq_num(ent["compared"], raw.compared)
+            if ent["test"]:
+                assert "/blob/main/src/python/physics/tests/" in ent["test_url"] and "#L" in ent["test_url"], (ds, ent["test"], ent["test_url"])
+            assert f'id="{html.escape(ent["anchor"])}"' in page_txt or f"id='{html.escape(ent["anchor"])}'" in page_txt
 
 
 def main() -> int:
@@ -699,9 +745,7 @@ def main() -> int:
     check_nav(site_dir)
     check_cited(site_dir)
     check_scoreboard_contract(site_dir)
-    out = check_scoreboard_live()
-    if isinstance(out, str) and out.startswith("expected failure"):
-        print("xfail check_scoreboard_live --", out[len("expected failure: "):])
+    check_scoreboard_live()
     print("test_site_data: all site JSON data matches physics package and registry.")
     return 0
 

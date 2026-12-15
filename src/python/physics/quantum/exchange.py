@@ -19,6 +19,7 @@ from typing import Any
 import numpy as np
 from numpy.typing import NDArray
 
+from physics import alphabet
 from physics.quantum import walk
 
 ComplexArray = NDArray[np.complex128]
@@ -276,10 +277,11 @@ def momentum_berry_holonomy(r_q: float = 0.2, n_steps: int = 128) -> dict[str, A
         return np.asarray(vecs[:, sel], dtype=np.complex128)
 
     def _holonomy(step_fn: Any, band_tag: str) -> dict[str, Any]:
+        full_turn = alphabet.turn()
         bases: list[ComplexArray] = []
         dims: list[int] = []
         for t in range(n_steps):
-            th = 2.0 * math.pi * float(t) / float(n_steps)
+            th = full_turn * float(t) / float(n_steps)
             qv = np.array([r_q * math.cos(th), 0.0, r_q * math.sin(th)], dtype=np.float64)
             step = step_fn(qv)
             if band_tag == "pos_freq":

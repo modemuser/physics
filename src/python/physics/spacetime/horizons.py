@@ -30,19 +30,15 @@ from __future__ import annotations
 import math
 from fractions import Fraction
 
-from physics import config
+from physics import alphabet
 from physics.e8 import Root
 from physics.modem import dictionary, modulation
 from physics.spacetime import cosmos, gravity
 
 
 def turn() -> float:
-    """TURN, the full turn: one shared object for every horizon law, read at call time."""
-    try:
-        return float(config.get("turn"))
-    except KeyError:
-        # TEMPORARY: waits for config Setting "turn" (kind "given", the modem's unit); remove this fallback then.
-        return 2 * math.pi
+    """TURN, the full turn: one shared object for every horizon law, read at call time (physics.alphabet.turn)."""
+    return alphabet.turn()
 
 
 _turn = turn
@@ -97,10 +93,13 @@ def proper_acceleration(M: Fraction, rho: Fraction) -> Fraction:
 def _read(nu: float, g: float, eps: float = 1e-30) -> complex:
     """F(nu) = int dt e^(i nu t) exp(i e^(-g t)): a steady outside turn read by a reader whose pitch falls as e^(-g t).
     With x = e^(-g t): F = (1/g) int_0^inf x^(-i nu/g - 1) e^(i x) dx = (1/g) Gamma(a) r^(-a), a = eps - i nu/g,
-    r = eps - i (the damped power integral with complex rate, principal branch)."""
+    r = eps - i (the damped power integral with complex rate, principal branch). The i is the shared quarter turn,
+    i = e^(i TURN/4) (alphabet.quarter_turn): the phase of r is -TURN/4, so the weight's exponent is four quarter
+    turns, the turn itself."""
     import mpmath
+    i = alphabet.quarter_turn()
     a = mpmath.mpc(eps, -nu / g)
-    r = mpmath.mpc(eps, -1)
+    r = mpmath.mpc(eps + i.real, -i.imag)
     return complex(mpmath.gamma(a) * mpmath.power(r, -a) / g)
 
 

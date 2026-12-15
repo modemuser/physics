@@ -20,6 +20,8 @@ import math
 from functools import lru_cache
 from typing import Iterable
 
+from physics import alphabet
+
 BORROWED_LAWS: tuple[str, ...] = ("spin_screening_law",)
 
 
@@ -157,6 +159,7 @@ def strong_inverse_coupling(energy: float, from_energy: float, inverse_alpha0: f
     the scale (one step at each) plus the light quarks always on (light: u, d, s by default). On the modem ln mu is the Mercator distance, so 1/alpha_s is a straight line on it,
     bent at each quark's place. Masses are arguments: nothing measured is held here.
     """
+    full_turn = alphabet.turn()
     assert colours == 3, "E8's colour roots are SU(3)'s"
     marks = sorted(set(thresholds))
     lo, hi = sorted((from_energy, energy))
@@ -165,7 +168,7 @@ def strong_inverse_coupling(energy: float, from_energy: float, inverse_alpha0: f
     for a, b in zip(points, points[1:]):
         nf = light + sum(1 for m in marks if m <= a)
         b0 = float(strong_b0_from_roots(nf))
-        inv += b0 / (2 * math.pi) * math.log(b / a)
+        inv += b0 / full_turn * math.log(b / a)
     return inverse_alpha0 + (inv if energy > from_energy else -inv)
 
 

@@ -16,6 +16,7 @@ from fractions import Fraction
 import numpy as np
 from numpy.typing import NDArray
 
+from physics import alphabet
 from physics.modem.modulation import lowest_harmonic, primes_of
 from physics.modem.projection import alpha_omega_from_u, clock as _clock, ruler as _ruler
 from physics.spacetime import net
@@ -183,6 +184,7 @@ def perihelion_shift(M: float, p: float, e: float = 0.3, h: float = 2e-3) -> flo
     """NUMERIC CHECK.  Advance of the perihelion per orbit beyond 2 pi, in areal radius R = rho psi^2 where N^2 = 1 - 2M/R:
     u = 1/R obeys u'' + u = M/L^2 + 3 M u^2 with L^2 = M p.  RK4 from a maximum of u (perihelion), u = (1+e)/p, to the next one.
     Compare 6 pi M/p."""
+    full_turn = alphabet.turn()
     L2 = M * p
 
     def acc(u_val: float) -> float:
@@ -199,5 +201,5 @@ def perihelion_shift(M: float, p: float, e: float = 0.3, h: float = 2e-3) -> flo
         prev_phi, phi = phi, phi + h
         # v = du/dphi falls from + to - at the next maximum of u: interpolate the zero
         if phi > math.pi and prev_v > 0 >= v:
-            return prev_phi + h * prev_v / (prev_v - v) - 2 * math.pi
+            return prev_phi + h * prev_v / (prev_v - v) - full_turn
         prev_v = v

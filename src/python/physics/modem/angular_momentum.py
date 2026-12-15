@@ -43,6 +43,7 @@ from typing import NamedTuple
 
 import numpy as np
 
+from physics import alphabet
 from physics import e8
 from physics.alphabet import BETH, DALETH
 from physics.e8 import CARTAN, I8, INDEX, ROOTS, THETA, Root, exact_inverse, inner
@@ -234,9 +235,10 @@ def pair_turn(a: Root, b: Root) -> Fraction:
 
 def _angles(M, unit: int) -> list[int]:
     """Eigen-angles of M in units of a turn/unit, each in (-unit/2, unit/2]."""
+    full_turn = alphabet.turn()
     out = []
     for z in np.linalg.eigvals(np.asarray(M, dtype=float)):
-        k = int(round(np.angle(z) * unit / (2 * math.pi)))
+        k = int(round(np.angle(z) * unit / full_turn))
         out.append(k if 2 * k > -unit else k + unit)
     return sorted(out)
 
@@ -252,7 +254,7 @@ def tick_angles() -> list[int]:
 
 
 def smallest_coxeter_turn() -> float:
-    return 2 * math.pi * min(k for k in coxeter_angles() if k > 0) / DALETH
+    return alphabet.turn() * min(k for k in coxeter_angles() if k > 0) / DALETH
 
 
 def family_turn_angles() -> list[Fraction]:
@@ -316,9 +318,10 @@ _CLOCK_NAMES = {0: "steady", DALETH // 2: "two", DALETH // 3: "three", DALETH //
                 2 * DALETH // 5: "five (2/5 turn)"}
 
 
-@lru_cache(maxsize=1)
+@alphabet.turn_cache(maxsize=1)
 def screen_spin_weights() -> dict:
     """{clock: kappa_c}, exact (sympy): the eigenvalues of G^-1 Q / (2 x 2 x YEAR) on the tick's invariant planes."""
+    full_turn = alphabet.turn()
     import sympy as sp
     G = sp.Matrix(np.asarray(CARTAN).tolist())
     M = G.inv() * sp.Matrix(_screen_form().tolist())
@@ -330,7 +333,7 @@ def screen_spin_weights() -> dict:
             vn = np.array([complex(sp.N(x)) for x in v])
             wv = np.asarray(tick.tick_matrix(), dtype=float) @ vn
             cos = float(np.real(np.vdot(vn, np.asarray(CARTAN) @ wv) / np.vdot(vn, np.asarray(CARTAN) @ vn)))
-            k = int(round(math.acos(max(-1.0, min(1.0, cos))) * DALETH / (2 * math.pi)))
+            k = int(round(math.acos(max(-1.0, min(1.0, cos))) * DALETH / full_turn))
             out[_CLOCK_NAMES[k]] = sp.nsimplify(sp.simplify(lam / (2 * 2 * BETH)), [sp.sqrt(5)])
     return out
 

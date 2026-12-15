@@ -27,6 +27,7 @@ from typing import Callable
 import numpy as np
 from numpy.typing import NDArray
 
+from physics import alphabet
 from physics.light import exchange
 from physics.nuclei import day_split as DS
 
@@ -66,7 +67,7 @@ def _spread_table(kmax: int = 520, L: int = 144, watson: float = DS.WATSON_FCC) 
     g is the lattice Green function of the raster with twelve neighbours (face-centred cubic), g(0) Watson's number.
     The centre is tried on a pixel, on a link, and in the two kinds of hole; the smallest S is kept.
     """
-    kk = 2 * np.pi * np.arange(L) / L
+    kk = alphabet.turn() * np.arange(L) / L
     c = np.cos(kk)
     cx, cy, cz = c[:, None, None], c[None, :, None], c[None, None, :]
     lam = (cx * cy + cy * cz + cz * cx) / 3

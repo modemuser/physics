@@ -39,6 +39,7 @@ from functools import lru_cache
 import numpy as np
 from numpy.typing import NDArray
 
+from physics import alphabet
 from physics import particles as P
 from physics.e8 import INDEX
 from physics.machine.tick import DAY
@@ -268,6 +269,7 @@ def modes_commute(colour: int = 0) -> float:
 
 def try_matrices(name: str, families: tuple[int, ...] = FAMILIES, colour: int = 0) -> tuple[NDArray, NDArray]:
     """(M_u, M_d) of a try (see the module's docstring); 'bare' is the construction of (1)."""
+    full_turn = alphabet.turn()
     if name == "bare":
         return family_matrix("up", families, colour), family_matrix("down", families, colour)
     if name == "partners":
@@ -281,7 +283,7 @@ def try_matrices(name: str, families: tuple[int, ...] = FAMILIES, colour: int = 
         out = []
         for sector in ("up", "down"):
             (f,) = {x[2] for x in HP.chronon_numerator(sector)}
-            D = day(2 * math.pi * f / DAY)
+            D = day(full_turn * f / DAY)
             out.append(family_matrix(sector, families, colour, D))
         return out[0], out[1]
     if name in ("X", "gluon", "X ordered"):

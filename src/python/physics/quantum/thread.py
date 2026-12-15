@@ -34,6 +34,7 @@ from fractions import Fraction
 import numpy as np
 from numpy.typing import NDArray
 
+from physics import alphabet
 from physics import config
 from physics.atoms import on_the_net
 from physics import e8
@@ -189,6 +190,7 @@ def observer(
 
     a real state heard from half the window. The recording from 0 to T (observer_by_steps) is e^{i E T/2} U(i T/2)
     times it: the same on every energy shell. A complex start, or an odd number of steps, is recorded whole."""
+    full_turn = alphabet.turn()
     n_steps = int(round(t_total / dt))
     if n_steps % 2 or start.imag.any():
         return observer_by_steps(net, start, tune_to, t_total, dt, krylov)
@@ -198,7 +200,7 @@ def observer(
     for k in range(1, half + 1):
         psi = step(net, 1j * dt, psi, krylov)
         s = k * dt
-        w = 0.5 + 0.5 * math.cos(2.0 * math.pi * k / n_steps)
+        w = 0.5 + 0.5 * math.cos(full_turn * k / n_steps)
         acc += 2.0 * w * (complex(math.cos(tune_to * s), math.sin(tune_to * s)) * psi).real
     return acc / norm(acc)
 
@@ -208,12 +210,13 @@ def observer_by_steps(
 ) -> Vec:
     """theta = pi/2, the whole recording: psi(t) = U(i t) start for 0 <= t <= t_total, demodulated at frequency tune_to
     (Hann window), referred to the window's end; normalized."""
+    full_turn = alphabet.turn()
     n_steps = int(round(t_total / dt))
     psi = start / norm(start)
     acc = np.zeros_like(psi)
     for k in range(n_steps + 1):
         t = k * dt
-        w = 0.5 - 0.5 * math.cos(2.0 * math.pi * k / n_steps)
+        w = 0.5 - 0.5 * math.cos(full_turn * k / n_steps)
         acc += w * complex(math.cos(tune_to * t), math.sin(tune_to * t)) * psi
         if k < n_steps:
             psi = step(net, 1j * dt, psi, krylov)
@@ -237,10 +240,11 @@ def links_close_under_the_sign() -> tuple[int, int]:
 
 def tick_turns() -> dict[Fraction, int]:
     """The tick's eigen-angles as fractions of a turn (in (-1/2, 1/2]) with multiplicities: the machine's synchronization."""
+    full_turn = alphabet.turn()
     w = np.asarray(tick.tick_matrix(), dtype=np.float64)
     out: dict[Fraction, int] = {}
     for lam in np.linalg.eigvals(w):
-        f = Fraction(round(math.atan2(float(lam.imag), float(lam.real)) / (2.0 * math.pi) * tick.DAY), tick.DAY)
+        f = Fraction(round(math.atan2(float(lam.imag), float(lam.real)) / full_turn * tick.DAY), tick.DAY)
         if f == Fraction(-1, 2):
             f = Fraction(1, 2)
         out[f] = out.get(f, 0) + 1
@@ -258,12 +262,13 @@ def angles_that_keep_the_total(net: on_the_net.NetHamiltonian, n_angles: int = 2
                                seed: int = 0) -> list[float]:
     """The angles theta (on a grid of n_angles) at which U(tau e^{i theta}) keeps the total of a random state: the
     quarter turns pi/2 and 3 pi/2 only."""
+    full_turn = alphabet.turn()
     rng = np.random.default_rng(seed)
     n = int(net.coords.shape[0])
     psi = (rng.normal(size=n) + 1j * rng.normal(size=n)).astype(np.complex128)
     keep: list[float] = []
     for k in range(n_angles):
-        theta = 2.0 * math.pi * k / n_angles
+        theta = full_turn * k / n_angles
         if abs(norm(step(net, tau * turn(theta), psi)) / norm(psi) - 1.0) < 1e-9:
             keep.append(theta)
     return keep

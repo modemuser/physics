@@ -22,6 +22,7 @@ import math
 from dataclasses import dataclass
 from fractions import Fraction
 
+from physics import alphabet
 from physics import particles
 from physics.units import JULIAN_YEAR_S     # the year as a unit of time (365.25 days of 86 400 s), a definition
 from physics.modem import screening as SC, tick_laws
@@ -120,7 +121,7 @@ def weak_angle_from_three_meeting(families: tuple[int, ...] = (1, 2, 3),
 
 def mass_at(m: Meeting, m_z: float) -> float:
     """the meeting's scale: M = M_Z e^(2 pi t), in M_Z's unit"""
-    return m_z * math.exp(2 * math.pi * float(m.turns))
+    return m_z * math.exp(alphabet.turn() * float(m.turns))
 
 
 def proton_lifetime_years(m_x_gev: float, inverse_alpha_x: float, m_p_gev: float, hbar_gev_s: float) -> float:

@@ -27,13 +27,13 @@ from __future__ import annotations
 
 import cmath
 import itertools
-import math
 from fractions import Fraction
 from functools import lru_cache
 
 import numpy as np
 from numpy.typing import NDArray
 
+from physics import alphabet
 from physics import particles as P
 from physics.alphabet import DALETH as DAY
 from physics.e8 import INDEX
@@ -339,8 +339,9 @@ def ring_orbit_cycle() -> tuple[int, ...]:
 
 def offset_one_turns(kind: str) -> list[Fraction]:
     """the eigen-angles, in turns in [0, 1), of U(0)^dagger U(1) = U_nu(0)^dagger U_nu(1)"""
+    full_turn = alphabet.turn()
     R = pmns(kind, 0).conj().T @ pmns(kind, 1)
-    return [Fraction(cmath.phase(z) / (2 * math.pi) % 1).limit_denominator(PHASE_DENOMINATOR) % 1
+    return [Fraction(cmath.phase(z) / full_turn % 1).limit_denominator(PHASE_DENOMINATOR) % 1
             for z in np.linalg.eigvals(R)]
 
 

@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import math
 
+from physics import alphabet
 from physics import codata
 from physics.atoms import lamb, on_the_net
 
@@ -124,7 +125,8 @@ def spin_walk_1s(alpha: float, m: float, n_max: int, box: float = BOX_1S) -> flo
 
 def cutoff_limit(alpha: float, m: float, n_maxs: tuple[int, int] = (19, 22)) -> float:
     """delta_1s with the momentum cutoff removed: linear in x = 1/(q_c a_B)^2, q_c a_B = 2 pi n_max / BOX_1S, to x = 0"""
-    x = [(BOX_1S / (2 * math.pi * n)) ** 2 for n in n_maxs]
+    full_turn = alphabet.turn()
+    x = [(BOX_1S / (full_turn * n)) ** 2 for n in n_maxs]
     y = [spin_walk_1s(alpha, m, n) for n in n_maxs]
     slope = (y[1] - y[0]) / (x[1] - x[0])
     return y[1] - slope * x[1]

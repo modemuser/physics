@@ -15,6 +15,7 @@ from typing import Any, Callable
 import numpy as np
 from numpy.typing import NDArray
 
+from physics import alphabet
 from physics import config
 from physics.thermo import information
 from physics import particles
@@ -193,7 +194,7 @@ def net_orbit_count(L: int) -> tuple[int, int]:
     return int(rx.shape[0]), int((w[0] * w[1] * w[2] * orders).sum())
 
 
-@lru_cache(maxsize=32)
+@alphabet.turn_cache(maxsize=32)
 def net_ground(L: int, a_B: float, m: float) -> float:
     """The 1s of net_atom (kernel potential, Z = 1) as E_1s/E1c, solved once per orbit of the cube's group (run 2587).
 
@@ -221,7 +222,7 @@ def net_ground(L: int, a_B: float, m: float) -> float:
     kv[inside] = kinf[rx[inside], ry[inside], rz[inside]]
     g_val = math.pi / (math.tan(m) * a_B)
     v_pot = -g_val * kv
-    c = np.cos(2 * np.pi * np.arange(L // 2 + 1) / L)
+    c = np.cos(alphabet.turn() * np.arange(L // 2 + 1) / L)
     t_kin = np.arccos(_np_clip(math.cos(m) * c[:, None, None] * c[None, :, None] * c[None, None, :], -1.0, 1.0)) - m
 
     def mv(u: NDArray[np.float64]) -> NDArray[np.float64]:

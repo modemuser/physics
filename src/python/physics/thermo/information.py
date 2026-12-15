@@ -19,6 +19,7 @@ from typing import Any, Sequence
 import numpy as np
 from numpy.typing import NDArray
 
+from physics import alphabet
 from physics.light import exchange
 from physics import config
 from physics.alphabet import DALETH
@@ -449,7 +450,7 @@ def consistency_table(
     n_f = float(N)
     m_h = float(M_horizon)
     k_h = float(dictionary.surface_gravity(Fraction(M_horizon)))  # 1/(4M)
-    eps_hawking = (k_h / (2.0 * math.pi)) * math.log(2.0)  # ln(2) / (8 pi M)
+    eps_hawking = (k_h / alphabet.turn()) * math.log(2.0)  # ln(2) kappa/TURN = ln(2) / (8 pi M)
     eps_tick = (math.log(2.0) / math.log(n_f)) if n_f != 1.0 else math.inf
     e_mark = rate if E_in_mark is None else float(E_in_mark)
 
@@ -497,7 +498,7 @@ def consistency_table(
             "eps_formula": "ln(2) / (8 pi M)",
             "eps_value": eps_hawking,
             "serves_single_eps": abs(eps_hawking - rate) < 1e-12,
-            "note": f"Needs its own eps = ln(2)/(8 pi M) fixed by mass M (at M={m_h}, gives {eps_hawking:.6f}; matches eps={rate} only at M={math.log(2)/(8*math.pi*rate):.6f}).",
+            "note": f"Needs its own eps = ln(2)/(8 pi M) fixed by mass M (at M={m_h}, gives {eps_hawking:.6f}; matches eps={rate} only at M={math.log(2)/(4*alphabet.turn()*rate):.6f}).",
         },
         {
             "id": "WAL-015/CRY-870",

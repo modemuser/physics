@@ -18,13 +18,27 @@ The shares of a chronon with sides E_e, E_o (whole counts), B = E_e + E_o:
     u = omega - alpha,  N = alpha/omega = (1-u)/(1+u),  psi = 2 omega = 1 + u,  psi^2 = (1+u)^2,
     4 alpha omega = N psi^2 = 1 - u^2,  1/T = ln(alpha/omega)
 
+The full turn (15 Dec, run 2596): the 2 pi is one shared object, the full turn, together with i, e and 1:
+
+    turn()          TURN = config "turn" (the given, the modem's unit), read at call time and never captured
+    quarter_turn()  i = e^(i TURN/4):  i^2 = -1, four quarter turns are the turn
+    Euler           e^(i TURN) = 1: the counted day S^DAY = 1 read through the modem, each tick an angle TURN/DAY,
+                    S^u = sum_j P_j e^(i TURN j u/DAY) (particles.anomalous_moment.continuous_power)
+    turn_exact()    the same turn as an exact sympy number, (TURN/pi) pi = 2 pi
+
+Only the full turn is counted: the tick's half day S^15 is not -1 (it negates 2 of the 240 roots), while E8's Coxeter
+element has c^15 = -1 (tests/test_turn.py). Every 2 pi of the package reads turn(); tests/test_turn.py guards it.
+
 Exact Fractions wherever the value is rational; 1/T is a logarithm (a float). This module reads nothing of the
-package: every side may read it (physics.sides puts it with the math).
+package but the settings (config, read inside turn()): every side may read it (physics.sides puts it with the math).
 """
 from __future__ import annotations
 
+import cmath
+import functools
 import math
 from fractions import Fraction
+from typing import Any, Callable
 
 ALEPH = 1                 # ℵ, the tick: one step of time
 DALETH = 30 * ALEPH       # ℸ, the day: thirty ticks, the order of the tick on E8
@@ -32,6 +46,42 @@ GIMEL = DALETH // 3       # ℷ, the hour: a third of a day, ten ticks
 BETH = 4 * DALETH         # ℶ, the year: four days, one frame on each of the four links
 
 LETTERS: dict[str, int] = {"ℵ": ALEPH, "ℷ": GIMEL, "ℸ": DALETH, "ℶ": BETH}
+
+
+def turn() -> float:
+    """TURN, the full turn: config "turn" (the given, the modem's unit), read at call time. Euler: e^(i TURN) = 1, the
+    counted day S^DAY = 1 read through the modem with each tick an angle TURN/DAY. Read it once per call of a
+    function, never at import."""
+    from physics import config
+    return float(config.get("turn"))
+
+
+def quarter_turn() -> complex:
+    """i = e^(i TURN/4): the quarter turn of the shared turn; i^2 = -1 and four quarter turns are the turn."""
+    return cmath.exp(1j * turn() / 4)
+
+
+def turn_cache(maxsize: int | None = None) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
+    """lru_cache keyed on the turn as well: a cached law that reads turn() is recomputed when the turn is turned
+    (config.override), so no cache captures it."""
+    def deco(f: Callable[..., Any]) -> Callable[..., Any]:
+        @functools.lru_cache(maxsize=maxsize)
+        def at(_turn: float, *args: Any, **kwargs: Any) -> Any:
+            return f(*args, **kwargs)
+
+        @functools.wraps(f)
+        def read(*args: Any, **kwargs: Any) -> Any:
+            return at(turn(), *args, **kwargs)
+        read.cache_clear = at.cache_clear          # type: ignore[attr-defined]
+        read.cache_info = at.cache_info            # type: ignore[attr-defined]
+        return read
+    return deco
+
+
+def turn_exact():
+    """The full turn as an exact sympy number: (TURN/pi) pi, TURN/pi read as a ratio of whole numbers (2 at the given)."""
+    import sympy as sp
+    return sp.nsimplify(turn() / math.pi, rational=True) * sp.pi
 
 
 def shares(E_e: int, E_o: int) -> tuple[Fraction, Fraction]:

@@ -39,6 +39,7 @@ from functools import lru_cache
 import numpy as np
 from numpy.typing import NDArray
 
+from physics import alphabet
 from physics import e8
 from physics import particles as P
 from physics.alphabet import DALETH as DAY
@@ -103,7 +104,7 @@ def exchange() -> NDArray[np.float64]:
 
 def fourier_basis() -> NDArray[np.complex128]:
     """columns D f_k, f_k(j) = w^(jk)/sqrt N, w = e^(2 pi i/N): the cycle's eigenvectors, k = 0 the electron"""
-    w = cmath.exp(2j * math.pi / N)
+    w = cmath.exp(1j * alphabet.turn() / N)
     F = np.array([[w ** (j * k) for k in range(N)] for j in range(N)]) / math.sqrt(N)
     return alignment() @ F
 
@@ -158,12 +159,13 @@ def permutations_of_three() -> tuple[tuple[int, ...], ...]:
 
 def signed_permutation_turns() -> set[Fraction]:
     """the eigen-angles, in turns in [0, 1), of the 3 x 3 signed permutations (exact: read with a small denominator)"""
+    full_turn = alphabet.turn()
     out = set()
     for perm in permutations_of_three():
         for signs in itertools.product((1, -1), repeat=N):
             Q = np.diag(signs) @ np.eye(N)[list(perm)]
             for z in np.linalg.eigvals(Q):
-                out.add(Fraction(cmath.phase(z) / (2 * math.pi) % 1).limit_denominator(PHASE_DENOMINATOR) % 1)
+                out.add(Fraction(cmath.phase(z) / full_turn % 1).limit_denominator(PHASE_DENOMINATOR) % 1)
     return out
 
 
@@ -235,18 +237,19 @@ def coxeter_elements() -> tuple[NDArray[np.int64], ...]:
 def coxeter_plane(c: NDArray[np.int64]) -> NDArray[np.complex128]:
     """the eigenvector u of c for e^(2 pi i/DAY); a root r projects to z(r) = u^dagger G r, and z(c r) = e^(2 pi i/DAY) z(r)"""
     vals, vecs = np.linalg.eig(np.array(c, dtype=float))
-    i = int(np.argmin(np.abs(vals - cmath.exp(2j * math.pi / DAY))))
+    i = int(np.argmin(np.abs(vals - cmath.exp(1j * alphabet.turn() / DAY))))
     return vecs[:, i]
 
 
 def coxeter_steps(c: NDArray[np.int64], roots: list[tuple[int, ...]]) -> tuple[Fraction, ...]:
     """the angles between the roots' projections on c's plane, pairwise, in turns in [0, 1/2], sorted"""
+    full_turn = alphabet.turn()
     u = coxeter_plane(c)
     Gm = np.array(e8.CARTAN, dtype=float)
     z = [u.conj() @ Gm @ np.array(r, dtype=float) for r in roots]
     out = []
     for a, b in itertools.combinations(z, 2):
-        t = Fraction(cmath.phase(b / a) / (2 * math.pi) % 1).limit_denominator(PHASE_DENOMINATOR)
+        t = Fraction(cmath.phase(b / a) / full_turn % 1).limit_denominator(PHASE_DENOMINATOR)
         out.append(min(t, 1 - t))
     return tuple(sorted(out))
 
@@ -286,14 +289,14 @@ def guess_matrix(psi: Fraction | None = None, swap: bool = True, flip_mu: bool =
     return G.SWAP @ U if swap else U
 
 
-@lru_cache(maxsize=1)
+@alphabet.turn_cache(maxsize=1)
 def rephasing_offset() -> Fraction:
     """the phase, in turns, of the cycle's k = -1 row of F^dagger K relative to the real TBM's mu row (the column
     phases fixed by the electron's row): the two are one matrix up to rephasing, and a turn's phase moves by it"""
     U0, Ut = structural_tbm(), G.left_matrices()["TBM"]
     j = int(np.argmax(np.abs(Ut[0])))
     col = U0[0, j] / Ut[0, j]
-    ph = cmath.phase(U0[N - 1, j] / (Ut[1, j] * col)) / (2 * math.pi) % 1
+    ph = cmath.phase(U0[N - 1, j] / (Ut[1, j] * col)) / alphabet.turn() % 1
     return Fraction(ph).limit_denominator(PHASE_DENOMINATOR)
 
 
@@ -356,7 +359,7 @@ def quark_turn(psi: Fraction) -> NDArray[np.complex128]:
 def complementarity() -> tuple[float, float]:
     """(theta_12 of the guess + 2 pi turn, measured theta_12 + arcsin |V_us| of the fit), radians"""
     s12 = G.angles(guess_matrix())["s12"]
-    c = math.asin(math.sqrt(s12)) + 2 * math.pi * float(turn())
+    c = math.asin(math.sqrt(s12)) + alphabet.turn() * float(turn())
     m12 = measured.pmns("normal")["sin2_theta12"].value
     vus = measured.ckm_review("fit")[0][1].value
     return c, math.asin(math.sqrt(m12)) + math.asin(vus)

@@ -46,6 +46,7 @@ from typing import Callable, Mapping, Sequence
 import numpy as np
 from numpy.typing import NDArray
 
+from physics import alphabet
 from physics import particles as P
 from physics.e8 import INDEX, ROOTS, THETA, Root, inner
 from physics.light import CHRONON_WEIGHT, W_WEIGHT, light_charge
@@ -334,7 +335,8 @@ def cyclo_is_zero(a: Cyclo) -> bool:
 
 
 def cyclo_value(a: Cyclo) -> complex:
-    return complex(sum(float(x) * np.exp(2j * np.pi * k / ORDER) for k, x in enumerate(a)))
+    full_turn = alphabet.turn()
+    return complex(sum(float(x) * np.exp(1j * full_turn * k / ORDER) for k, x in enumerate(a)))
 
 
 # -- the turning part -------------------------------------------------------------------------------------------------
@@ -375,6 +377,25 @@ def _tick_powers() -> tuple[NDArray[np.int64], ...]:
     for _ in range(DAY):
         out.append(out[-1] @ S)
     return tuple(out)
+
+
+def tick_projectors() -> list[NDArray[np.complex128]]:
+    """P_j = (1/DAY) sum_(s < DAY) e^(-i TURN j s/DAY) S^s, j = 0 .. DAY - 1: the lifted tick's spectral projectors
+    (S^DAY = 1, counted), S P_j = e^(i TURN j/DAY) P_j, sum_j P_j = 1. TURN = alphabet.turn(), read now."""
+    full_turn = alphabet.turn()
+    Sp = np.array(_tick_powers()[:DAY], dtype=float)
+    s = np.arange(DAY)
+    phases = np.exp(-1j * full_turn * np.outer(np.arange(DAY), s) / DAY) / DAY
+    return list(np.tensordot(phases, Sp, axes=([1], [0])))
+
+
+def continuous_power(u: float, nyquist: int = 1) -> NDArray[np.complex128]:
+    """S^u = sum_j P_j e^(i TURN j' u/DAY), j' the principal angle of j (the eigenvalue -1 read as +15 or -15 by
+    nyquist): the modem reads the tick's power continuously, each tick an angle TURN/DAY. At whole u it is the
+    counted power; at u = DAY it is e^(i TURN j') = 1 on every j, the counted day S^DAY = 1."""
+    full_turn = alphabet.turn()
+    P = tick_projectors()
+    return sum(P[j] * np.exp(1j * full_turn * _principal(j, nyquist) * u / DAY) for j in range(DAY))
 
 
 def insertion_modem(start: Root, M: NDArray[np.int64], n_ticks: int, k_max: int,
@@ -427,6 +448,6 @@ def one_loop_modem(start: Root, n_ticks: int, turn_of: Callable[[Root], Fraction
 
 def one_loop_modem_value(start: Root, n_ticks: int, turn_of: Callable[[Root], Fraction] = theta_turn,
                          nyquist: int = 1) -> complex:
-    """a_2 = r + (30/(2 pi)) y as a number."""
+    """a_2 = r + (DAY/TURN) y as a number, TURN = alphabet.turn() the shared full turn (y's zeta_60 = e^(i TURN/60))."""
     r, y = one_loop_modem(start, n_ticks, turn_of, nyquist)
-    return float(r) + DAY / (2 * math.pi) * cyclo_value(y)
+    return float(r) + DAY / alphabet.turn() * cyclo_value(y)

@@ -38,6 +38,7 @@ from functools import lru_cache
 import numpy as np
 from numpy.typing import NDArray
 
+from physics import alphabet
 from physics import e8
 from physics.alphabet import DALETH as DAY
 from physics.alphabet import alpha_omega_from_u
@@ -93,8 +94,9 @@ def pull(q: str, x: float, ordering: str = "normal") -> float:
 # -- the vocabulary -----------------------------------------------------------------------------------------------------
 
 def _thirtieths(M: NDArray) -> tuple[int, ...]:
+    full_turn = alphabet.turn()
     ev = np.linalg.eigvals(np.array(M, dtype=float))
-    ks = {int(round(abs(cmath.phase(z)) / (2 * math.pi) * DAY)) for z in ev}
+    ks = {int(round(abs(cmath.phase(z)) / full_turn * DAY)) for z in ev}
     return tuple(sorted(k for k in ks if k > 0))
 
 
@@ -148,9 +150,10 @@ def _rationals() -> dict[str, float]:
 
 
 def _clock() -> dict[str, float]:
+    full_turn = alphabet.turn()
     out = {}
     for a in structural_angles():
-        s = math.sin(2 * math.pi * a) ** 2
+        s = math.sin(full_turn * a) ** 2
         out[f"sin^2({a} turn)"] = s
         out[f"cos^2({a} turn)"] = 1 - s
     return out
@@ -178,7 +181,7 @@ def _thirds() -> dict[str, float]:
 
 def _small_turn() -> dict[str, float]:
     a, w = thirds()
-    lams = {"sin^2(2pi/DAY)": math.sin(2 * math.pi * smallest_turn()) ** 2,
+    lams = {"sin^2(2pi/DAY)": math.sin(alphabet.turn() * smallest_turn()) ** 2,
             "lambda_CKM^2": measured.review("lambda").value ** 2}
     out = {}
     for name, l2 in lams.items():
@@ -322,21 +325,22 @@ def angles(U: NDArray) -> dict[str, float]:
 
 def rotation(i: int, j: int, theta: float, psi: float) -> NDArray[np.complex128]:
     """R_ij(theta, psi), theta and psi in turns: cos on (i, i), (j, j); sin e^-i psi on (i, j), -sin e^i psi on (j, i)"""
+    full_turn = alphabet.turn()
     R = np.eye(3, dtype=complex)
-    c, s = math.cos(2 * math.pi * theta), math.sin(2 * math.pi * theta)
-    e = cmath.exp(2j * math.pi * psi)
+    c, s = math.cos(full_turn * theta), math.sin(full_turn * theta)
+    e = cmath.exp(1j * full_turn * psi)
     R[i, i] = R[j, j] = c
     R[i, j], R[j, i] = s / e, -s * e
     return R
 
 
-@lru_cache(maxsize=1)
+@alphabet.turn_cache(maxsize=1)
 def left_matrices() -> dict[str, NDArray[np.complex128]]:
     """TBM from the thirds (|U_e|^2 = omega, alpha, 0), bimaximal, golden 1 (tan theta12 = 1/phi), golden 2
     (cos theta12 = phi/2), and the family cycle's Fourier matrix F3 (the cycle a third of a turn)"""
     a, _w = thirds()
     half = Fraction(1, 2)
-    w3 = cmath.exp(2j * math.pi * a)
+    w3 = cmath.exp(1j * alphabet.turn() * a)
     F3 = np.array([[w3 ** (j * k) for k in range(3)] for j in range(3)], dtype=complex) / math.sqrt(3)
     return {"TBM": pdg_matrix(float(a), float(half), 0.0, 0.0),
             "BM": pdg_matrix(float(half), float(half), 0.0, 0.0),

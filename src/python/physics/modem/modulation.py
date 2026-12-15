@@ -27,6 +27,7 @@ from math import gcd
 import numpy as np
 from numpy.typing import NDArray
 
+from physics import alphabet
 from physics.e8 import CARTAN, ROOTS, Root
 from physics.machine.tick import DAY, tick_matrix
 
@@ -171,9 +172,10 @@ def carrier_day_float(M: NDArray[np.float64], perm: NDArray[np.int64], d: int) -
 # ---- the focus (run 2299) -----------------------------------------------------------------------------------
 def _plane_projectors(d: int) -> list[NDArray[np.float64]]:
     """The real planes (or line) of carrier d: for 5 the two planes of e^(+-2 pi i/5) and e^(+-4 pi i/5)."""
+    full_turn = alphabet.turn()
     Ws = [Wt.astype(float) for Wt in _powers()]
     if d == 5:
-        return [sum(2 * np.cos(2 * np.pi * k * t / 5) * Wt for t, Wt in enumerate(Ws)) / DAY for k in (1, 2)]
+        return [sum(2 * np.cos(full_turn * k * t / 5) * Wt for t, Wt in enumerate(Ws)) / DAY for k in (1, 2)]
     return [np.array([[float(x) for x in row] for row in projector(d)])]
 
 

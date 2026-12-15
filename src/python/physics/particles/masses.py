@@ -28,6 +28,7 @@ from typing import Callable, Iterable, Sequence
 import numpy as np
 from numpy.typing import NDArray
 
+from physics import alphabet
 from physics import particles as P
 from physics.e8 import INDEX, ROOTS, Root
 from physics.machine.tick import DAY
@@ -78,12 +79,13 @@ def ring_modes(ps: Sequence[P.Particle], tick: NDArray[np.int64] | None = None) 
     """An orthonormal eigenbasis of W^6 on particles closed under the tick (columns), with each vector's ring mode k:
     W^6 v = e^(2 pi i k/5) v, k in {0, +-1, +-2}. W^6 moves the ring by one place (6 = 1 mod 5) and fixes the force
     weight (W acts there with order 6), so k is the ring's own mode."""
+    full_turn = alphabet.turn()
     idx = [INDEX[p.root] for p in ps]
     W6 = np.linalg.matrix_power(_w(tick), 6)[np.ix_(idx, idx)]       # one tick also turns the forces (order 6 there):
     if not np.allclose(W6 @ W6.T, np.eye(len(idx))):              # W^6 is what keeps a set of names and charges
         raise ValueError("the particles are not closed under W^6")
     vals, vecs = np.linalg.eig(W6)
-    ks = [int(round(cmath.phase(v) / (2 * np.pi / RING))) % RING for v in vals]
+    ks = [int(round(cmath.phase(v) / (full_turn / RING))) % RING for v in vals]
     ks = [k - RING if k > 2 else k for k in ks]
     out = np.zeros_like(vecs)
     for k in set(ks):                                     # orthonormalise inside each eigenspace

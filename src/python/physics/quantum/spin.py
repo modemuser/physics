@@ -34,6 +34,7 @@ from numpy.typing import NDArray
 import scipy.fft as sfft  # type: ignore[import-untyped]
 from scipy.sparse.linalg import LinearOperator, eigsh, lobpcg  # type: ignore[import-untyped]
 
+from physics import alphabet
 from physics import config
 from physics.quantum import walk
 
@@ -390,11 +391,12 @@ def _j2_for_odd_modes(
     q_cut: float,
 ) -> list[float]:
     """Reconstruct odd modes onto the full ball briefly to compute <J^2> for 2p_1/2 vs 2p_3/2 labeling."""
+    full_turn = alphabet.turn()
     no = len(o3)
     k_modes = vecs_o.shape[1]
     n1 = np.arange(-n_max, n_max + 1)
     n3 = np.stack(np.meshgrid(n1, n1, n1, indexing="ij"), axis=-1).reshape(-1, 3)
-    q_full = cast(FloatArray, 2.0 * math.pi * n3 / float(L))
+    q_full = cast(FloatArray, full_turn * n3 / float(L))
     keep = np.sum(q_full * q_full, axis=1) < q_cut * q_cut
     n3 = n3[keep]
     q_full = q_full[keep]
@@ -423,7 +425,7 @@ def _j2_for_odd_modes(
         nbr[i, 1, 1] = idx_map.get((x, y + 1, z), -1)
         nbr[i, 2, 0] = idx_map.get((x, y, z - 1), -1)
         nbr[i, 2, 1] = idx_map.get((x, y, z + 1), -1)
-    dq = 2.0 * math.pi / float(L)
+    dq = full_turn / float(L)
 
     def _d_dq(chi: ComplexArray, ax: int) -> ComplexArray:
         lo = nbr[:, ax, 0]
@@ -482,16 +484,17 @@ class _Ball:
 
 def _ball(alpha: float, m: float, L: int, n_max: int, kernel: str) -> _Ball:
     """Bands of the walk on the octant (positive-energy spin-1/2 bands 9..12 in the mirror basis) and the kernel."""
+    full_turn = alphabet.turn()
     ctx = _get_mirror_context()
     g = math.pi * alpha
     mass_tan = math.tan(m)
     a_b = 1.0 / (alpha * mass_tan)
     r_cut = 0.5 * float(L)
-    q_cut = min(1.1, 2.0 * math.pi * float(n_max) / float(L) + 1e-9)
+    q_cut = min(1.1, full_turn * float(n_max) / float(L) + 1e-9)
 
     n1 = np.arange(0, n_max + 1, dtype=np.int64)
     o3 = np.stack(np.meshgrid(n1, n1, n1, indexing="ij"), axis=-1).reshape(-1, 3)
-    q_oct = cast(FloatArray, 2.0 * math.pi * o3 / float(L))
+    q_oct = cast(FloatArray, full_turn * o3 / float(L))
     keep = np.sum(q_oct * q_oct, axis=1) < q_cut * q_cut
     o3 = o3[keep]
     q_oct = q_oct[keep]
@@ -521,7 +524,7 @@ def _ball(alpha: float, m: float, L: int, n_max: int, kernel: str) -> _Ball:
     dmax = int(np.max(o3))
     n_dct = _next_smooth_235(2 * dmax + 1)
     k1 = np.arange(0, n_dct + 1, dtype=np.int64)
-    dq1 = 2.0 * math.pi * k1 / float(L)
+    dq1 = full_turn * k1 / float(L)
     qx, qy, qz = np.meshgrid(dq1, dq1, dq1, indexing="ij")
     q2 = qx * qx + qy * qy + qz * qz
     lam = 1.0 - np.cos(qx) * np.cos(qy) * np.cos(qz)
@@ -870,16 +873,17 @@ def solve_control_fine_structure(
     way: str = "V",
 ) -> dict[str, float]:
     """Solve the 4-component Dirac control (`model_B`) in the same momentum ball and `K_sph` kernel."""
+    full_turn = alphabet.turn()
     t0 = time.perf_counter()
     g = math.pi * alpha
     mass_tan = math.tan(m)
     a_b = 1.0 / (alpha * mass_tan)
     r_cut = 0.5 * float(L)
-    q_cut = min(1.1, 2.0 * math.pi * float(n_max) / float(L) + 1e-9)
+    q_cut = min(1.1, full_turn * float(n_max) / float(L) + 1e-9)
 
     n1 = np.arange(-n_max, n_max + 1, dtype=np.int64)
     n3 = np.stack(np.meshgrid(n1, n1, n1, indexing="ij"), axis=-1).reshape(-1, 3)
-    q_full = cast(FloatArray, 2.0 * math.pi * n3 / float(L))
+    q_full = cast(FloatArray, full_turn * n3 / float(L))
     keep = np.sum(q_full * q_full, axis=1) < q_cut * q_cut
     n3 = n3[keep]
     q_full = q_full[keep]
@@ -899,7 +903,7 @@ def solve_control_fine_structure(
     dmax = int(np.max(np.abs(n3)))
     n_pad = _next_smooth_235(4 * dmax + 1)
     k1 = np.arange(-2 * dmax, 2 * dmax + 1, dtype=np.int64)
-    dq1 = 2.0 * math.pi * k1 / float(L)
+    dq1 = full_turn * k1 / float(L)
     qx, qy, qz = np.meshgrid(dq1, dq1, dq1, indexing="ij")
     q2 = qx * qx + qy * qy + qz * qz
     lam = 1.0 - np.cos(qx) * np.cos(qy) * np.cos(qz)

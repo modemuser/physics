@@ -14,18 +14,20 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from physics import alphabet
 from physics.modem import e12_tick as F
 from physics.modem import links as L
 
 
 def clock(order: str = L.DEFAULT, period: int = 8) -> list[tuple[float, np.ndarray]]:
     """The observer's phases: (angle in turns, left eigenvector) for each circle eigenvalue of P with angle in (0, 1/2]."""
+    full_turn = alphabet.turn()
     P = np.array(F.product(order, period), dtype=float)
     w, V = np.linalg.eig(P)
     left = np.linalg.inv(V)
     out = []
     for k, mu in enumerate(w):
-        ang = float(np.angle(mu)) / (2 * np.pi)
+        ang = float(np.angle(mu)) / full_turn
         if abs(abs(mu) - 1) < 1e-9 and 1e-9 < ang <= 0.5 + 1e-12:
             out.append((ang, left[k]))
     return sorted(out, key=lambda x: x[0])

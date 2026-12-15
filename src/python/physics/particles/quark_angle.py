@@ -43,6 +43,7 @@ from fractions import Fraction
 from functools import lru_cache
 from typing import Callable
 
+from physics import alphabet
 from physics import config
 from physics.alphabet import DALETH
 from physics.machine import reflect
@@ -82,16 +83,18 @@ SINGLET = {"leptons": "e^c", "up": "u^c", "down": "d^c"}         # and its singl
 
 def koide_sqrt(A: float, r: float, delta: float) -> tuple[float, float, float]:
     """A (1 + r sqrt2 cos(delta + 2 pi k/3)), k = 0, 1, 2"""
-    return tuple(A * (1 + r * math.sqrt(2) * math.cos(delta + 2 * math.pi * k / 3)) for k in range(3))
+    full_turn = alphabet.turn()
+    return tuple(A * (1 + r * math.sqrt(2) * math.cos(delta + full_turn * k / 3)) for k in range(3))
 
 
 def koide_parameters(sqrt_masses) -> tuple[float, float, float]:
     """(A, r, delta) of three (signed) square roots of masses, delta folded into [0, pi/3]"""
+    full_turn = alphabet.turn()
     s = list(sqrt_masses)
-    F = sum(x * cmath.exp(-2j * math.pi * k / 3) for k, x in enumerate(s))
+    F = sum(x * cmath.exp(-1j * full_turn * k / 3) for k, x in enumerate(s))
     A = sum(s) / 3
     r = 2 * abs(F) / (3 * abs(A) * math.sqrt(2))
-    third = 2 * math.pi / 3
+    third = full_turn / 3
     d = (cmath.phase(F) + third / 2) % third - third / 2
     return A, r, abs(d)
 
@@ -238,9 +241,10 @@ def _segments(lo: float, hi: float, thresholds) -> list[tuple[float, float, int]
 
 def inverse_alpha_s(mu: float, thresholds, anchor: tuple[float, float] | None = None) -> float:
     """1/alpha_s at mu (MeV), one loop from the anchor, b0 stepping at each threshold"""
+    full_turn = alphabet.turn()
     mu0, inv0 = anchor or inverse_alpha_s_anchor()
     lo, hi = sorted((mu0, mu))
-    inv = sum(float(strong_b0(nf)) / (2 * math.pi) * math.log(b / a) for a, b, nf in _segments(lo, hi, thresholds))
+    inv = sum(float(strong_b0(nf)) / full_turn * math.log(b / a) for a, b, nf in _segments(lo, hi, thresholds))
     return float(inv0) + (inv if mu > mu0 else -inv)
 
 

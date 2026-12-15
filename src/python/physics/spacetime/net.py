@@ -26,6 +26,8 @@ import numpy as np
 import scipy.sparse as sp_sparse
 from numpy.typing import NDArray
 
+from physics import alphabet
+
 FORWARD: tuple[tuple[int, int, int], ...] = ((1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1))
 LINKS: tuple[tuple[int, int, int], ...] = FORWARD + tuple((-a, -b, -c) for a, b, c in FORWARD)
 
@@ -96,8 +98,9 @@ class Net:
     def symbol(self) -> NDArray[np.float64]:
         """cos qx cos qy cos qz on the real-FFT grid (L, L, L // 2 + 1): the hop in momentum space"""
         if self._symbol is None:
-            q = 2 * np.pi * np.fft.fftfreq(self.L)
-            qh = 2 * np.pi * np.fft.rfftfreq(self.L)
+            full_turn = alphabet.turn()
+            q = full_turn * np.fft.fftfreq(self.L)
+            qh = full_turn * np.fft.rfftfreq(self.L)
             self._symbol = np.cos(q)[:, None, None] * np.cos(q)[None, :, None] * np.cos(qh)[None, None, :]
         return self._symbol
 
@@ -122,13 +125,14 @@ def box(L: int) -> Net:
     return Net(L)
 
 
-@lru_cache(maxsize=4)
+@alphabet.turn_cache(maxsize=4)
 def green_table(L_ref: int = 128, fit: tuple[float, float] = (10.0, 30.0)) -> tuple[NDArray[np.float64], int]:
     """The infinite net's Green function G(dx, dy, dz), 0 <= d < L_ref/2: (pi/2) (1 - P)^-1 on a periodic box of side
     L_ref, with the constant and r^2 term of the periodic images removed by a least-squares fit to 1/r on `fit`, so that
     G -> 1/r far out. The atom's kernel K (atoms.on_the_net.kernel_table) is G / pi."""
-    q = 2.0 * math.pi * np.fft.fftfreq(L_ref)
-    qh = 2.0 * math.pi * np.fft.rfftfreq(L_ref)
+    full_turn = alphabet.turn()
+    q = full_turn * np.fft.fftfreq(L_ref)
+    qh = full_turn * np.fft.rfftfreq(L_ref)
     lam = 1.0 - np.cos(q)[:, None, None] * np.cos(q)[None, :, None] * np.cos(qh)[None, None, :]
     inv = np.zeros_like(lam, dtype=np.float64)
     nz = lam > 1e-12

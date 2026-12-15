@@ -28,6 +28,7 @@ import numpy as np
 from numpy.typing import NDArray
 import scipy.sparse.linalg as spla
 
+from physics import alphabet
 from physics.atoms import measured as atom
 from physics.atoms import on_the_net
 from physics import config
@@ -202,7 +203,7 @@ def walk_green_sum(L: int, n_steps: int, symmetric: bool = True) -> NDArray[np.f
         acc += 0.5 * (cur - inv_n)
         return (math.pi / 2.0) * acc
 
-    q = 2.0 * math.pi * np.fft.fftfreq(lat.L)
+    q = alphabet.turn() * np.fft.fftfreq(lat.L)
     if symmetric:
         lam = np.cos(q)[:, None, None] * np.cos(q)[None, :, None] * np.cos(q)[None, None, :]
         lam_c = lam.astype(np.complex128)
@@ -292,7 +293,7 @@ def analyze_potential_from_structure(L: int = 40, alpha: float | None = None) ->
     g_sym_30_real = walk_green_sum(L, 30, symmetric=True)
     g_sym_100_real = walk_green_sum(L, 100, symmetric=True)
     # Also verify exact spectral vs step-by-step at N = 30 directly
-    q = 2.0 * math.pi * np.fft.fftfreq(lat.L)
+    q = alphabet.turn() * np.fft.fftfreq(lat.L)
     lam_sym = np.cos(q)[:, None, None] * np.cos(q)[None, :, None] * np.cos(q)[None, None, :]
     s30_k = np.zeros_like(lam_sym, dtype=np.float64)
     gen = (np.abs(lam_sym - 1.0) >= 1e-12) & (np.abs(lam_sym + 1.0) >= 1e-12)
@@ -752,7 +753,7 @@ def wick_rotation_check(
             st = _unitary_step(net, st, dt_spec, krylov)
         win = np.hanning(n_spec)
         spec = np.abs(np.fft.fft(ac * win))
-        freqs = 2.0 * math.pi * np.fft.fftfreq(n_spec, d=dt_spec)
+        freqs = alphabet.turn() * np.fft.fftfreq(n_spec, d=dt_spec)
         # Note ac(t) ~ sum |c_k|^2 exp(-i E_k t) -> peak at negative frequency omega = -E_k -> E = -omega
         energies_grid = -freqs
         order_idx: NDArray[np.intp] = np.asarray(_np_argsort(energies_grid), dtype=np.intp)

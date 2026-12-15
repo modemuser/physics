@@ -56,6 +56,7 @@ from functools import lru_cache
 
 import numpy as np
 
+from physics import alphabet
 from physics.alphabet import BETH
 from physics.e8 import CARTAN, ROOTS, THETA, Root, inner
 from physics.machine import tick
@@ -129,7 +130,7 @@ def pair_step(q, m: float) -> np.ndarray:
 
 
 def _qgrid(n: int) -> np.ndarray:
-    q1 = 2 * np.pi * np.fft.fftfreq(n)
+    q1 = alphabet.turn() * np.fft.fftfreq(n)
     return np.stack(np.meshgrid(q1, q1, q1, indexing="ij"), -1)
 
 

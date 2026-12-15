@@ -18,7 +18,6 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from fractions import Fraction
-from functools import lru_cache
 import math
 from typing import Any, Callable
 
@@ -27,6 +26,7 @@ from numpy.typing import NDArray
 import scipy.fft as sfft  # type: ignore[import-untyped]
 import scipy.sparse.linalg as spla  # type: ignore[import-untyped]
 
+from physics import alphabet
 from physics.atoms import on_the_net
 from physics import e8
 from physics import light
@@ -149,7 +149,8 @@ def light_charges_audit() -> dict[str, Any]:
 
 def free_walk_kernel_audit(L: int = 64) -> dict[str, Any]:
     """Compare zero-frequency diffusive walk sum, unitary walk |(1 - U)^-1|^2, and on_the_net.kernel_table."""
-    q = 2.0 * math.pi * np.fft.fftfreq(L)
+    full_turn = alphabet.turn()
+    q = full_turn * np.fft.fftfreq(L)
     qx, qy, qz = _np_meshgrid(q, q, q, indexing="ij")
     cphi = np.asarray(np.cos(qx) * np.cos(qy) * np.cos(qz), dtype=np.float64)
     lam = np.asarray(1.0 - cphi, dtype=np.float64)
@@ -192,7 +193,7 @@ def free_walk_kernel_audit(L: int = 64) -> dict[str, Any]:
         cur = nxt / 8.0
     acc += 0.5 * (cur - inv_ns)
 
-    qs_small = 2.0 * math.pi * np.fft.fftfreq(L_small)
+    qs_small = full_turn * np.fft.fftfreq(L_small)
     qx_s, qy_s, qz_s = _np_meshgrid(qs_small, qs_small, qs_small, indexing="ij")
     lam_s = 1.0 - np.cos(qx_s) * np.cos(qy_s) * np.cos(qz_s)
     s_exact_k = np.zeros_like(lam_s)
@@ -271,11 +272,12 @@ def free_walk_kernel_audit(L: int = 64) -> dict[str, Any]:
     }
 
 
-@lru_cache(maxsize=2)
+@alphabet.turn_cache(maxsize=2)
 def walk_green_table(L_ref: int = 256) -> tuple[FloatArray, int]:
     """Infinite-net zero-frequency walk kernel K_walk(dx, dy, dz) from 1/(2 lambda(q)) on L_ref=256."""
-    q = 2.0 * math.pi * np.fft.fftfreq(L_ref)
-    qh = 2.0 * math.pi * np.fft.rfftfreq(L_ref)
+    full_turn = alphabet.turn()
+    q = full_turn * np.fft.fftfreq(L_ref)
+    qh = full_turn * np.fft.rfftfreq(L_ref)
     lam = 1.0 - np.cos(q)[:, None, None] * np.cos(q)[None, :, None] * np.cos(qh)[None, None, :]
     inv = np.zeros_like(lam, dtype=np.float64)
     nz = lam > 1e-12
@@ -387,6 +389,7 @@ class ParitySector:
 
 
 def build_sector(L: int, alpha: float, m: float, par: str, q_product: int) -> ParitySector:
+    full_turn = alphabet.turn()
     if L % 4 != 0:
         raise ValueError(f"L must be divisible by 4, got {L}")
     half = L // 2
@@ -400,7 +403,7 @@ def build_sector(L: int, alpha: float, m: float, par: str, q_product: int) -> Pa
             x = np.arange(1, half, dtype=np.float64)
             w = np.full(half - 1, 2.0, dtype=np.float64)
             k = np.arange(1, half, dtype=np.float64)
-        axes.append((x, w, 2.0 * math.pi * k / float(L)))
+        axes.append((x, w, full_turn * k / float(L)))
 
     shp = (len(axes[0][0]), len(axes[1][0]), len(axes[2][0]))
     gx = axes[0][0][:, None, None].astype(np.int64)

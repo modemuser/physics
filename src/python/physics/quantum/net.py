@@ -14,6 +14,8 @@ from typing import Any, Sequence
 import numpy as np
 from numpy.typing import NDArray
 
+from physics import alphabet
+
 BORROWED_LAWS: tuple[str, ...] = ("law_born_rule",)
 
 
@@ -133,12 +135,13 @@ def trapping_probability(N: int, component: int | None = None) -> float:
     """Time-averaged probability at the origin of the Grover walk on the N x N torus (coin J/2 - 1 on R, L, U, D, then the shift),
     started on |R> at the origin: exactly 1/8 + 5/(4 N^2) - 2/N^3 + 5/(4 N^4) for odd N [Inui, Konishi, Konno 2004].
     Computed from the eigen-decomposition of the 4 x 4 blocks U(k), grouping equal eigenvalues across k."""
+    full_turn = alphabet.turn()
     c_mat = np.ones((4, 4), dtype=np.float64) / 2.0 - np.eye(4, dtype=np.float64)
     psi0 = np.array([1, 0, 0, 0], dtype=np.complex128)
     groups: dict[tuple[float, float], NDArray[np.complex128]] = {}
     for a in range(N):
         for b in range(N):
-            kx, ky = 2 * np.pi * a / N, 2 * np.pi * b / N
+            kx, ky = full_turn * a / N, full_turn * b / N
             s_diag = np.exp(1j * np.array([kx, -kx, ky, -ky], dtype=np.float64))
             s_mat = np.eye(4, dtype=np.complex128) * s_diag[:, None]
             w, v_mat = np.linalg.eig(s_mat @ c_mat)
@@ -161,12 +164,13 @@ def trapping_infinite(N: int = 80) -> float:
     """The same average on the infinite lattice: only the flat bands +1 and -1 keep amplitude at the origin, each with its own
     phase, so the sum of the two squared integrals of the projectors applied to |R>.  By Riemann sum over N x N midpoints.
     Exactly 1/2 + 3/pi^2 - 2/pi = 0.16734... in the limit [Inui, Konishi, Konno]."""
+    full_turn = alphabet.turn()
     c_mat = np.ones((4, 4), dtype=np.float64) / 2.0 - np.eye(4, dtype=np.float64)
     p0 = np.array([1, 0, 0, 0], dtype=np.complex128)
     vp, vm = np.zeros(4, dtype=np.complex128), np.zeros(4, dtype=np.complex128)
     for a in range(N):
         for b in range(N):
-            kx, ky = 2 * np.pi * (a + 0.5) / N, 2 * np.pi * (b + 0.5) / N
+            kx, ky = full_turn * (a + 0.5) / N, full_turn * (b + 0.5) / N
             s_diag = np.exp(1j * np.array([kx, -kx, ky, -ky], dtype=np.float64))
             s_mat = np.eye(4, dtype=np.complex128) * s_diag[:, None]
             w, v_mat = np.linalg.eig(s_mat @ c_mat)

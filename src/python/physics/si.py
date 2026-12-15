@@ -2,7 +2,7 @@
 
 The pure part, the four axes, the constants as D4's roots, triality, the derived units and the exact definitions,
 is physics.units (the math side, which every side may read); everything of it is importable from here too. What is
-here reads CODATA: the constants' values (hbar = h / 2 pi from the exact h), the axes in SI (the Planck units), and
+here reads CODATA: the constants' values (hbar = h / TURN from the exact h, TURN = 2 pi the shared full turn), the axes in SI (the Planck units), and
 the named units the textbooks use (eV to TeV, Hartree, Rydberg, cm^-1, fm, angstrom, Bohr radius, u, m_e, the Julian
 year, the astronomical unit, the parsec), each a value in SI and a vector over the axes. Every unit of the package
 enters through here; the tests rotate machine quantities into SI here.
@@ -10,19 +10,19 @@ enters through here; the tests rotate machine quantities into SI here.
 from __future__ import annotations
 
 from functools import lru_cache
-from math import pi, prod
+from math import prod
 
-from physics import codata
+from physics import alphabet, codata
 from physics.units import *  # noqa: F401,F403  (the pure part, importable from here)
 from physics.units import (_JOULE, _LENGTH, _MASS, _TIME, _apply, _det, _in_span, _inverse, _mul, _rows,  # noqa: F401
                            AU_M, CODATA_NAME, JULIAN_YEAR_S, MPC_M, PARSEC_M, PREFIX, to_standard)
 
 
 def value(name: str) -> float:
-    """a constant's SI value from CODATA; hbar as h / 2 pi from the exact h (CODATA prints hbar cut off at ten
+    """a constant's SI value from CODATA; hbar as h / TURN (alphabet.turn) from the exact h (CODATA prints hbar cut off at ten
     digits, 6e-10 short)"""
     if name == "hbar":
-        return codata.value("Planck constant")[0] / (2 * pi)
+        return codata.value("Planck constant")[0] / alphabet.turn()
     return codata.value(CODATA_NAME[name])[0]
 
 

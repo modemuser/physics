@@ -10,6 +10,7 @@ from typing import Any
 import numpy as np
 from numpy.typing import NDArray
 
+from physics import alphabet
 from physics.alphabet import DALETH
 from physics.e8 import CARTAN, ROOTS, ROOT_ARRAY, Root, labels_p, word
 
@@ -134,7 +135,7 @@ def coxeter_orbit_radii() -> list[float]:
     The plane's functional is the left eigenvector of c for exp(2 pi i / 30); |f(r)| is constant along an orbit."""
     c = coxeter_element()
     w, v = np.linalg.eig(c.T.astype(float))
-    target = np.exp(2j * np.pi / DALETH)
+    target = np.exp(1j * alphabet.turn() / DALETH)
     k = min(range(len(w)), key=lambda idx: abs(complex(w[idx]) - target))
     u = v[:, k]
     radii: dict[Root, float] = {}

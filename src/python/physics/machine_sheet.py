@@ -28,6 +28,7 @@ from math import gcd
 
 import sympy as sp
 
+from physics import alphabet
 from physics.e8 import first_numbers as F
 from physics.e8 import series as S
 
@@ -357,8 +358,9 @@ def conductor(v: sp.Expr) -> int:
         if a.exp == sp.Rational(1, 2) and a.base.is_Rational:
             q = _squarefree(int(a.base.p * a.base.q))
             out = out * F.conductor(q) // gcd(out, F.conductor(q))
+    turn = alphabet.turn_exact()
     for a in v.atoms(sp.cos):
-        d = sp.Rational(a.args[0] / (2 * sp.pi)).q
+        d = sp.Rational(a.args[0] / turn).q
         out = out * d // gcd(out, d)
     if v.has(sp.I):
         out = out * 4 // gcd(out, 4)

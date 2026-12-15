@@ -16,6 +16,7 @@ import math
 from dataclasses import dataclass
 from fractions import Fraction
 
+from physics import alphabet
 from physics.alphabet import alpha_omega_from_u, clock, interval, ruler, u_from_shares  # the shares' formulas
 from physics.modem import tick_laws
 
@@ -159,7 +160,8 @@ def n_of_s(s: complex) -> complex:
 
 def koide_sqrt_masses(delta: float) -> tuple[float, float, float]:
     """sqrt(m_k) proportional to 1 + sqrt(2) cos(delta + 2 pi k/3), k = 0,1,2 [L CRY-664]."""
-    k0, k1, k2 = (1 + math.sqrt(2) * math.cos(delta + 2 * math.pi * k / 3) for k in range(3))
+    full_turn = alphabet.turn()
+    k0, k1, k2 = (1 + math.sqrt(2) * math.cos(delta + full_turn * k / 3) for k in range(3))
     return (k0, k1, k2)
 
 

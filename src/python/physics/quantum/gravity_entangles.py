@@ -45,6 +45,7 @@ from typing import Any, Sequence
 import numpy as np
 from numpy.typing import NDArray
 
+from physics import alphabet
 from physics import config
 from physics.spacetime import gravity, net
 
@@ -279,7 +280,7 @@ def packet_motion_factor(psi: NDArray[np.complex128], theta: float) -> float:
     """<sin theta cos k / sin w> over the packet's momenta."""
     amp = np.fft.fft(psi, axis=-1)
     weight = np.sum(np.abs(amp) ** 2, axis=0)
-    k = 2 * math.pi * np.fft.fftfreq(psi.shape[-1])
+    k = alphabet.turn() * np.fft.fftfreq(psi.shape[-1])
     return float(np.sum(weight * motion_factor(theta, k)) / np.sum(weight))
 
 
@@ -346,6 +347,7 @@ def walk_pair(m_a: float, m_b: float, lam: float, places_a: Places, places_b: Pl
               l_box: int, rule: str | None = None, pair_part: str = "once", arrival: str = "at once") -> PairRun:
     """Two walkers, two possibilities for each one's place, each read in the other's clock, for `ticks` ticks on a line of l_box places. rule
     defaults to config turn_inside_each_possibility (INTERPRETATION, QUA-038 old map)."""
+    full_turn = alphabet.turn()
     rule = rule or config.get("turn_inside_each_possibility")
     if pair_part not in ("once", "twice"):
         raise ValueError(f"pair_part: unknown {pair_part!r}")
@@ -367,7 +369,7 @@ def walk_pair(m_a: float, m_b: float, lam: float, places_a: Places, places_b: Pl
                "ra": np.array([np.angle(ga[4 + i, rows[i, j]]) for (i, j) in rows]),
                "rb": np.array([np.angle(gb[4 + j, rows[i, j]]) for (i, j) in rows])}
         for key, val in now.items():
-            jump = (val - prev[key] + math.pi) % (2 * math.pi) - math.pi
+            jump = (val - prev[key] + math.pi) % full_turn - math.pi
             acc[key] = acc[key] + jump if t else val
             prev[key] = val
         out["ya"][t], out["yb"][t] = float(np.sum(acc["ya"])), float(np.sum(acc["yb"]))

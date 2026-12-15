@@ -18,6 +18,8 @@ import numpy as np
 from numpy.polynomial import polynomial as P  # type: ignore[import-untyped]
 from numpy.typing import NDArray
 
+from physics import alphabet
+
 FloatArray = NDArray[np.float64]
 
 
@@ -49,9 +51,10 @@ def coxeter_element(n: int) -> FloatArray:
 
 def spectral(n: int) -> tuple[float, float]:
     """(largest |eigenvalue|, smallest nonzero angle / 2pi of the unit-circle eigenvalues) of the Coxeter element."""
+    full_turn = alphabet.turn()
     ev = np.linalg.eigvals(coxeter_element(n))
     rho = float(max(abs(ev)))
-    angs = [abs(np.angle(z)) / (2 * np.pi) for z in ev if abs(abs(z) - 1) < 1e-6 and abs(np.angle(z)) > 1e-6]
+    angs = [abs(np.angle(z)) / full_turn for z in ev if abs(abs(z) - 1) < 1e-6 and abs(np.angle(z)) > 1e-6]
     return rho, (min(angs) if angs else 0.0)
 
 

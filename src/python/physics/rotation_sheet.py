@@ -46,11 +46,11 @@ from functools import lru_cache
 from itertools import product
 from typing import NamedTuple
 
-from physics import codata, si
+from physics import alphabet, codata, si
 from physics import units as U
 
 Vec = tuple  # four Fractions over the axes (T, L, M, Theta)
-TURN = 2 * math.pi
+TURN = alphabet.turn                                          # the full turn, read at call time: TURN()
 TWELVE = 12                                                   # F4's Coxeter number
 
 AXIS_NAME = {"T": "time", "L": "length", "M": "mass", "Theta": "temperature"}
@@ -102,15 +102,16 @@ def coxeter_element() -> list[list[Fraction]]:
     return [list(r) for r in _coxeter()]
 
 
-@lru_cache(maxsize=1)
+@alphabet.turn_cache(maxsize=1)
 def _plane() -> tuple[tuple[float, ...], tuple[float, ...]]:
     """an orthonormal basis (a, b) of F4's Coxeter plane in which the Coxeter element turns by +1/12 of a full turn,
     with the axis L drawn straight up: a + i b = sum_k e^(i k theta) c^k e_L picks c's eigenvalue e^(-i theta)."""
     c = [[float(x) for x in r] for r in _coxeter()]
     u = [float(x == "L") for x in U.AXES]
     a, b, p = [0.0] * 4, [0.0] * 4, u[:]
+    turn = TURN()
     for k in range(TWELVE):
-        th = TURN * k / TWELVE
+        th = turn * k / TWELVE
         a = [x + math.cos(th) * y for x, y in zip(a, p)]
         b = [x + math.sin(th) * y for x, y in zip(b, p)]
         p = [sum(c[i][j] * p[j] for j in range(4)) for i in range(4)]

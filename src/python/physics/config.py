@@ -91,7 +91,7 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="The full turn, the modem's unit (15 Dec): the counted day S^DAY = 1 read through the modem as e^(i turn) = 1, "
                     "each tick an angle turn/DAY; i is a quarter turn. One shared object: every 2 pi of the package is to read it",
             kind="given",
-            used_by=("spacetime.horizons.turn",),
+            used_by=("alphabet.turn",),
         ),
         Setting(
             name="mass_angle",

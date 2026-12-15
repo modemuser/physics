@@ -19,6 +19,7 @@ from typing import Any
 import numpy as np
 from numpy.typing import NDArray
 
+from physics import alphabet
 from physics.atoms import on_the_net
 from physics import config
 from physics import e8
@@ -371,11 +372,12 @@ def _solve_walk_linear_ground(
     k_eigs: int = 10,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64], NDArray[np.float64]]:
     """Lowest k_eigs eigenstates of H_lin = T_walk + lam_lin * r on the L^3 BCC net."""
+    full_turn = alphabet.turn()
     import scipy.sparse.linalg as spla
 
     xs, ys, zs, _sx, _sy, _sz, r = _bcc_grid(L)
-    q = 2.0 * np.pi * np.fft.fftfreq(L)
-    qh = 2.0 * np.pi * np.fft.rfftfreq(L)
+    q = full_turn * np.fft.fftfreq(L)
+    qh = full_turn * np.fft.rfftfreq(L)
     cphi = np.cos(q)[:, None, None] * np.cos(q)[None, :, None] * np.cos(qh)[None, None, :]
     eq_arr = np.arccos(np.minimum(np.maximum(math.cos(m_angle) * cphi, -1.0), 1.0)) - m_angle
     v_lin = lam_lin * r

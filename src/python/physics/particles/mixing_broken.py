@@ -23,12 +23,12 @@ each fixed before the comparison with the CKM:
 from __future__ import annotations
 
 import cmath
-import math
 from functools import lru_cache
 
 import numpy as np
 from numpy.typing import NDArray
 
+from physics import alphabet
 from physics.e8 import INDEX, ROOTS
 from physics.machine.tick import DAY
 from physics.modem.modulation import CARRIERS, ramanujan
@@ -119,7 +119,7 @@ def doublet_object_tables(d: int, families: tuple[int, ...] = X.FAMILIES, colour
 
 def _phase(k: int, root) -> complex:
     """e^(2 pi i <a, w_k>/3): <a, w_k> is the k-th simple-root coordinate of a (E8 is simply laced)."""
-    return cmath.exp(2j * math.pi * root[k] / THIRDS)
+    return cmath.exp(1j * alphabet.turn() * root[k] / THIRDS)
 
 
 def character_relative_phases(k: int, families: tuple[int, ...] = X.FAMILIES, colour: int = 0) -> NDArray:
@@ -145,10 +145,11 @@ def hand_keys() -> list[tuple[int, tuple[int, ...]]]:
 def hand_tables(sign: int, families: tuple[int, ...] = X.FAMILIES, colour: int = 0) -> tuple[NDArray, NDArray]:
     """(guess) the partners' tables with the doublet column of family j turned by omega^(sign j) for up and
     omega^(-sign j) for down, omega = e^(2 pi i/3)."""
+    full_turn = alphabet.turn()
     out = []
     for sector, s in zip(SECTORS, (sign, -sign)):
         M = X.family_matrix(sector, families, colour, partners="all").astype(complex)
-        ph = np.array([cmath.exp(2j * math.pi * s * j / THIRDS) for j in families])
+        ph = np.array([cmath.exp(1j * full_turn * s * j / THIRDS) for j in families])
         out.append(M * ph[None, :])
     return out[0], out[1]
 

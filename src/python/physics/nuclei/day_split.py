@@ -30,12 +30,12 @@ What is put in here: the raster with twelve neighbours; which kernel each part u
 that carry physics: mu_nu = 1/2 was a floated idea of 8 Dec, not a premise). Nothing measured.
 """
 from __future__ import annotations
+from physics import alphabet
 from physics.machine.tick import DAY  # a 30 is the day: thirty ticks
 
 import itertools
 import math
 from fractions import Fraction
-from functools import lru_cache
 from typing import Sequence
 
 import numpy as np
@@ -79,10 +79,10 @@ def pair_parts(r: Root, s: Root) -> tuple[float, float, float]:
     return cr * cs, ar * as_, vv - cr * cs - ar * as_
 
 
-@lru_cache(maxsize=16)
+@alphabet.turn_cache(maxsize=16)
 def _kernel_table(mu: float, L: int = 64) -> np.ndarray:
     """K(x)/K(0) on an L-periodic box (x, y, z mod L); mu = 0: the free spread, origin set by Watson's integral."""
-    kk = 2 * np.pi * np.arange(L) / L
+    kk = alphabet.turn() * np.arange(L) / L
     c = np.cos(kk)
     cx, cy, cz = c[:, None, None], c[None, :, None], c[None, None, :]
     lam = (cx * cy + cy * cz + cz * cx) / 3
@@ -149,17 +149,18 @@ def frequency_overlaps(roots: Sequence[Root]) -> dict[int, np.ndarray]:
     return {k: sum(np.real(np.outer(Fv[:, q], Fv[:, q].conj())) for q in {k, (DAY - k) % DAY}) / DAY for k in ks}
 
 
-@lru_cache(maxsize=16)
+@alphabet.turn_cache(maxsize=16)
 def kernel_at_frequency(k: int, L: int = 144) -> np.ndarray:
     """K_k(x)/K_k(0) on an L-periodic box: the raster's spread (twelve neighbours) when a count is turned by
     e^{i w} per step, w = 2 pi k / 30: Re of the inverse transform of 1/(1 - e^{i w} lambda); k = 0 is the free spread."""
+    full_turn = alphabet.turn()
     if k == 0:
         return _kernel_table(0.0, L)
-    kk = 2 * np.pi * np.arange(L) / L
+    kk = full_turn * np.arange(L) / L
     c = np.cos(kk)
     lam = (c[:, None, None] * c[None, :, None] + c[None, :, None] * c[None, None, :]
            + c[None, None, :] * c[:, None, None]) / 3
-    Kc = np.fft.ifftn(1 / (1 - np.exp(2j * np.pi * k / DAY) * lam)).real
+    Kc = np.fft.ifftn(1 / (1 - np.exp(1j * full_turn * k / DAY) * lam)).real
     return Kc / Kc[0, 0, 0]
 
 

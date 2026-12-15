@@ -17,6 +17,7 @@ from typing import Any
 import numpy as np
 from numpy.typing import NDArray
 
+from physics import alphabet
 from physics.atoms import on_the_net
 from physics import config
 from physics import e8
@@ -684,7 +685,7 @@ def tick_one_day_roundtrip(mva: MinimalAtom) -> dict[str, Any]:
     ov_coul_2p = abs(complex(np.exp(-1j * 30.0 * e2p)))
 
     # Free BCC walk (without put-in Coulomb attraction): exact complex unitary propagator in momentum space
-    q = 2.0 * np.pi * np.fft.fftfreq(L)
+    q = alphabet.turn() * np.fft.fftfreq(L)
     cphi_full = np.cos(q)[:, None, None] * np.cos(q)[None, :, None] * np.cos(q)[None, None, :]
     eq_full = np.arccos(np.minimum(np.maximum(math.cos(m_val) * cphi_full, -1.0), 1.0)) - m_val
     u_free_k = np.exp(-1j * 30.0 * eq_full)

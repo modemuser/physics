@@ -37,6 +37,7 @@ from typing import NamedTuple
 
 import sympy as sp
 
+from physics import alphabet
 from physics import cheatsheet as C
 from physics import cube
 from physics import units as U
@@ -501,7 +502,7 @@ _BORN_VALUES = {"1/2": sp.Rational(1, 2), "phi": GOLDEN, "sqrt5": sp.sqrt(5), "s
                 "sqrt3": sp.sqrt(3), "sqrt6": sp.sqrt(6), "sqrt15": sp.sqrt(15)}
 
 
-@lru_cache(maxsize=None)
+@alphabet.turn_cache(maxsize=None)
 def own_numbers(n: int) -> frozenset[float]:
     """the numbers the package computes for E_n itself (absolute values, rounded to 12 places)"""
     vals: set = {0, 1}
@@ -514,13 +515,14 @@ def own_numbers(n: int) -> frozenset[float]:
             h = S.coxeter_order(n)
             vals |= {S.group_order(n), h, n * h // 2, F.largest_eigenvalue(n)}
         clocks = [d for d in S.clocks(n) if d > 1]
+        turn = alphabet.turn_exact()
         if clocks:
             L = _lcm(clocks)
             vals.add(L)
             for d in clocks:
                 for k in range(1, d):
                     if gcd(k, d) == 1:
-                        vals |= {k * L // d, sp.cos(2 * sp.pi * k / d), 2 * sp.cos(2 * sp.pi * k / d)}
+                        vals |= {k * L // d, sp.cos(turn * k / d), 2 * sp.cos(turn * k / d)}
         vals |= {sp.sqrt(q) for q in S.real_quadratics(n)}
         vals |= {sp.sqrt(q) for q in range(2, 400) if _squarefree(q) == q and first_storey(q) == n}
         vals |= {v for k, v in _BORN_VALUES.items() if F.NUMBERS[k][0] == f"E{n}"}

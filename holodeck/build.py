@@ -1558,7 +1558,8 @@ def build_view_mass_holon() -> dict:
 
 def build_view_gravity_projection() -> dict:
     """Picture 8 (#gravity/projection): Schwarzschild clock N, ruler psi^2, and inversion at rho = M/2."""
-    rhos = [round(0.18 + i * 0.02, 4) for i in range(13)] + [round(0.54 + i * 0.06, 4) for i in range(67)]
+    # outside the clock's stop only (rho >= M/2): nothing is evaluated beyond it (spacetime.freeze, run 2710)
+    rhos = [round(0.5 + i * 0.02, 4) for i in range(2)] + [round(0.54 + i * 0.06, 4) for i in range(67)]
     curve = []
     for rv in rhos:
         rf = Fraction(rv).limit_denominator(10 ** 6)

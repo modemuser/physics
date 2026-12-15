@@ -122,7 +122,7 @@
   "/article.html#all-discrete-nine-lattices-at-every-storey.": "/book.html#the-links-at-every-storey",
   "/article.html#alpha-and-omega-e0": "/book.html",
   "/article.html#also.": "/book.html",
-  "/article.html#an-example-all-the-way-through.": "/article.html#through-the-stop.",
+  "/article.html#an-example-all-the-way-through.": "/article.html#from-the-outside-alone.",
   "/article.html#atoms-and-nuclei-one-lattice-of-squares.": "/book.html#ch:atoms-nuclei",
   "/article.html#bits-in-a-wave-out-modulation": "/book.html#ch:modulation-bits-in-a-wave-out",
   "/article.html#blanks": "/book.html#app:not-reached",
@@ -731,5 +731,8 @@
   "/book.html#the-rule-all-five-places-once": "/book.html#the-rule-all-five-seats-once",
   "/book.html#the-ten-slots-and-shells-by-places": "/book.html#the-ten-slots-and-shells-by-seats",
   "/book.html#two-places-as-one-crossed-against-what-is-measured-and-nothing-picks-the-sector": "/book.html#two-seats-as-one-crossed-against-what-is-measured-and-nothing-picks-the-sector",
-  "/book.html#where-the-flip-acts-along-a-ring": "/book.html#where-the-flip-acts-along-an-orbit"
+  "/book.html#where-the-flip-acts-along-a-ring": "/book.html#where-the-flip-acts-along-an-orbit",
+  "/article.html#through-the-stop.": "/article.html#from-the-outside-alone.",
+  "/book.html#through-the-stop": "/book.html#from-the-outside-alone",
+  "/book.html#the-one-step": "/book.html#what-it-rests-on"
 }

@@ -40,7 +40,7 @@ The big cheat sheet has 44 subject rows and 24 columns from $E_0$ (the One) thro
 - **light (`light`)**: Forbidden below $E_8$ and $|u| \le 1/3$ for single holons, arises when opposites $a, -a$ radiate back to back, sits at $1 - u^2 = 0$ on projection, steps along one link with parity $P(d)$ on $E_{12}$, bends by $4M/b$ (twice $2M/b$), and gives CHSH $2\sqrt2$ in quantum. *Picture:* `links-cone` / `measured-compare`. *Motion:* light stepping along a single link and Bell analyzers rotating.
 
 ### Where and when
-- **time (`time`)**: Clocks $2, 3, 5$ enter below $E_8$, lock into $W^{30} = 1$ at $E_8$, decompose into steady + 3 carriers at $E_9$, map to $N = e^{-2\varphi}$ and link $\ell(t)$, stretch by Salem $\lambda_n$ above $E_9$, and drive $d\tau = N\,dt$ and unitarity in the views. *Picture:* `roots-rings` / `bit-strip` / `storey-ladder`. *Motion:* the 30-tick cycle advancing one reflection at a time.
+- **time (`time`)**: Clocks $2, 3, 5$ enter below $E_8$, lock into $w^{30} = 1$ at $E_8$, decompose into steady + 3 carriers at $E_9$, map to $N = e^{-2\varphi}$ and link $\ell(t)$, stretch by Salem $\lambda_n$ above $E_9$, and drive $d\tau = N\,dt$ and unitarity in the views. *Picture:* `roots-rings` / `bit-strip` / `storey-ladder`. *Motion:* the 30-tick cycle advancing one reflection at a time.
 - **distance (`distance`)**: Discrete swings $0, \frac1{19}, \frac15, \frac13$ per tick at $E_8$ drift as $(f_a - f_b)(1,1,1,1)$ for pairs, oscillate on clocks $2, 3, 5$ in waves, rescale via $\psi^2$ at projection and $e^y\operatorname{sech} y$ at lens, and yield $R = \rho\psi^2$ and $M/\rho^2$ in the views. *Picture:* `mercator-curve` / `links-cone`. *Motion:* a place stepping along summed bits on the four links.
 - **velocity (`velocity`)**: Born as $E_e : E_o$ swapped by one tick at $E_8$, obeys $E_a\Delta u_a = -E_b\Delta u_b$ in recoil, maps to $u = fs_2/(15E)$ in waves and $u = \sin\theta = \tanh\varphi$ at projection, preserves $E_eE_o$ under screen boosts, and gives $v_1 \oplus v_2$, $d\omega/dk = 1/2$, and $v_1 + v_2$. *Picture:* `mercator-curve`. *Motion:* the seesaw rocking under boosts while keeping $m^2$.
 
@@ -88,7 +88,7 @@ The big cheat sheet has 44 subject rows and 24 columns from $E_0$ (the One) thro
 
 Twelve reusable renderers in `holodeck.js` consume precomputed JSON from `holodeck/build.py`:
 
-1. `roots-rings` — 240 $E_8$ roots on 8 Coxeter rings or seesaw $(E_e, E_o)$ coordinates stepping by tick $W$.
+1. `roots-rings` — 240 $E_8$ roots on 8 Coxeter rings or seesaw $(E_e, E_o)$ coordinates stepping by tick $w$.
 2. `bit-strip` — 30-tick bit strip $g_t$ split into steady + clocks 2, 3, 5 with carrier brightness bars.
 3. `block-235` — $2 \times 3 \times 5$ thirty-tick day block lighting $(t \bmod 2, t \bmod 3, t \bmod 5)$ cell by cell.
 4. `mercator-curve` — Modem, Schwarzschild projection, horizon inversion, and depth-$y$ lens curves.
@@ -130,7 +130,7 @@ Twelve reusable renderers in `holodeck.js` consume precomputed JSON from `holode
 | gimel-hour/E7 | storey-ladder | Storey E7 birth in the E0..E16 ladder |
 | gimel-hour/holon | rolling-triangle | Shares the clock-3 hour action on colour slots |
 | gimel-hour/holons | formula-only | Symbolic identity or textbook check at holons with no dedicated diagram needed |
-| gimel-hour/waves | rolling-triangle | Primary view: rolling triangle R = W^HOUR W^(DAY/5) in the pentagon over 15 steps |
+| gimel-hour/waves | rolling-triangle | Primary view: rolling triangle R = w^HOUR w^(DAY/5) in the pentagon over 15 steps |
 | gimel-hour/projection | formula-only | Symbolic identity or textbook check at projection with no dedicated diagram needed |
 | gimel-hour/screen | formula-only | Symbolic identity or textbook check at screen with no dedicated diagram needed |
 | gimel-hour/lens | mercator-curve | Shares the gravity projection / depth-y lens curves |
@@ -760,9 +760,9 @@ Twelve reusable renderers in `holodeck.js` consume precomputed JSON from `holode
 The five existing views (`time/holon`, `time/waves`, `velocity/projection`, `light/screen`, `charge/lens`) remain live and upgraded. The twelve new pictures are ranked by explanatory reach and novelty (the six newest results first, followed by the six highest-value views across the sheet):
 
 1. **The climb** (`share-chi/holon`, `climb-zoom`) — The signature transition of the whole model: zooming smoothly from $E_8$'s 8 rings through $E_9$'s 4 waves into $E_{12}$'s 4 null links as one continuous object, plus depth transitions when walking storeys.
-2. **The day as a block of $2 \times 3 \times 5$** (`daleth-day/waves`, `block-235`) — Makes the Chinese remainder decomposition $1 \oplus W_2 \oplus W_3 \oplus W_5$ concrete: 30 ticks lighting $(t \bmod 2, t \bmod 3, t \bmod 5)$ one cell at a time with particle chooser ($W$ clock 2, gluon clock 3, ring clock 5, $e^c$ $1+5$, $X$ $1+2+3$, $L$ $1+2+5$, $d^c$ $1+3+5$, $Q$ all four).
+2. **The day as a block of $2 \times 3 \times 5$** (`daleth-day/waves`, `block-235`) — Makes the Chinese remainder decomposition $1 \oplus w_2 \oplus w_3 \oplus w_5$ concrete: 30 ticks lighting $(t \bmod 2, t \bmod 3, t \bmod 5)$ one cell at a time with particle chooser ($W$ clock 2, gluon clock 3, ring clock 5, $e^c$ $1+5$, $X$ $1+2+3$, $L$ $1+2+5$, $d^c$ $1+3+5$, $Q$ all four).
 3. **The families' table, Koide's wheel** (`const-lepton-ratios/waves`, `koide-wheel`) — Run 2609's circulant $T = d\cdot 1 + cP + \bar c P^{-1}$: stay loops vs forward/back arrows, equal staying ($3d^2$) and moving ($6|c|^2$) bars beside $Q = 2/3$, 3 modes vs PDG lepton masses, and precomputed $\delta$ slider.
-4. **The triangle rolling in the pentagon** (`gimel-hour/waves`, `rolling-triangle`) — Run 2608's $R = W^{\rm HOUR} W^6$: three corners clicking onto five places over 15 steps while the empty pair walks round and each colour visits every family place three times.
+4. **The triangle rolling in the pentagon** (`gimel-hour/waves`, `rolling-triangle`) — Run 2608's $R = w^{\rm HOUR} w^6$: three corners clicking onto five places over 15 steps while the empty pair walks round and each colour visits every family place three times.
 5. **Hawking evaporation and the Page curve** (`gravity/statistical`, `curve-over-time`) — Run 2606: $M(t) = (M_0^3 - 3Ct)^{1/3}$ falling alongside the pure-state Page curve turning at half the bits ($t_{\rm Page}/t_{\rm evap} = 1 - 2^{-3/2}$).
 6. **Einstein's equations from local horizons** (`gravity/einstein`, `horizon-focus`) — Run 2605: Raychaudhuri focusing across a small horizon giving $8\pi$, beside the four-link net's anisotropic flux per area $(1, \sqrt2/2, \sqrt3/2)$ across a flat patch.
 7. **The seesaw of all 240 roots** (`mass/holon`, `roots-rings`) — Plots every root in $(E_e, E_o)$ / $(u, m)$ coordinates showing $p = -12YT_3$, $m^2 = 4E_eE_o$, and one tick swapping $E_e \leftrightarrow E_o$.

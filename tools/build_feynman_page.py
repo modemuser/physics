@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write site/feynman.html: Feynman diagrams drawn from the package's own histories (physics.particles.feynman).
 
-A line is an E8 root that ticks (E_a -> eta(a) E_(Wa)); after a tick it may meet a standing root h with <a, h> = -1
+A line is an E8 root that ticks (E_a -> eta(a) E_(wa)); after a tick it may meet a standing root h with <a, h> = -1
 and become a + h, with weight c_h eps(a, h). The page explains this with its formulas, draws real histories of one
 charged lepton's root (orders 0 to 3 over an hour of ten ticks) as SVG made here from the histories the generator
 walks one by one, and tabulates per order the number of histories against the cost of the matrix power that sums
@@ -324,9 +324,9 @@ def build(site_dir: str) -> str:
 <section id="rules">
 <h2>{sw_html('fd.sec_rules')}</h2>
 <p>{sw_html('fd.rule_line')} {_code(FEYNMAN_REL, 'tick_signs')}</p>
-\\[ E_a \\;\\mapsto\\; \\eta(a)\\, E_{{Wa}}, \\qquad W = s_0 s_1 \\cdots s_8,\\quad W^{{{DAY}}} = 1 . \\]
+\\[ E_a \\;\\mapsto\\; \\eta(a)\\, E_{{wa}}, \\qquad w = s_0 s_1 \\cdots s_8,\\quad w^{{{DAY}}} = 1 . \\]
 <p>{sw_html('fd.rule_corner')} {_code(FEYNMAN_REL, 'eps')}, {_code(FEYNMAN_REL, 'standing_amplitudes')}, {_code(FEYNMAN_REL, 'corner_matrix')}</p>
-\\[ [E_a, E_h] = \\varepsilon(a, h)\\, E_{{a+h}}, \\qquad w(\\gamma) = g^k \\prod_{{n=1}}^{{N}} \\eta(a_{{n-1}}) \\prod_{{\\text{{corners}}}} c_h\\, \\varepsilon(W a_{{n-1}}, h) . \\]
+\\[ [E_a, E_h] = \\varepsilon(a, h)\\, E_{{a+h}}, \\qquad w(\\gamma) = g^k \\prod_{{n=1}}^{{N}} \\eta(a_{{n-1}}) \\prod_{{\\text{{corners}}}} c_h\\, \\varepsilon(w a_{{n-1}}, h) . \\]
 <p>{sw_html('fd.rule_standing', len_H=len(H), n_plus=len(H) - n_minus, n_minus=n_minus)} {_code(MASSES_REL, 'standing_higgs')}</p>
 <p>{sw_html('fd.rule_sum')} {_code(FEYNMAN_REL, 'histories')}</p>
 \\[ \\sum_{{\\gamma:\\, a \\to b}} w(\\gamma) \\;=\\; \\langle b \\,|\\, \\big((1 + gC)\\,S\\big)^{{N}} \\,|\\, a\\rangle \\;=\\; \\sum_{{k \\ge 0}} g^k A_k(a \\to b;\\, N) \\]

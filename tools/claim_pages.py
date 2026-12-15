@@ -889,11 +889,11 @@ class Pages:
         target = f"../one-map.html#{rid}"
         canon = f"{self.pages_url}/one-map.html#{rid}"
         if _SC is not None:
-            body = _SC.redirect_stub_html(target, canon, rid, f"{rid} on the map")
+            body = _SC.redirect_stub_html(target, canon, rid, f"{rid} on Progress")
         else:
             body = (f"<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>{html.escape(rid)}</title>"
                     f"<meta http-equiv='refresh' content='0; url={html.escape(target)}'></head>"
-                    f"<body><p>Moved to <a href='{html.escape(target)}'>{html.escape(rid)} on the map</a>.</p></body></html>\n")
+                    f"<body><p>Moved to <a href='{html.escape(target)}'>{html.escape(rid)} on Progress</a>.</p></body></html>\n")
         with open(os.path.join(self.out, f"{rid}.html"), "w", encoding="utf-8") as f:
             f.write(body)
         self.stats["old_map_stubs"] += 1
@@ -1168,11 +1168,11 @@ class Pages:
             sec, also, cluster = reg.sections_of(r)
             by_sec[sec].append(r)
             status[r.get("status")] += 1
-        b = ["<h1><span class='id'>Claims</span>New-map records and established results</h1>",
-             f"<p>{len(new_recs)} new-map records (<code>crystal.jsonl</code>): "
+        b = ["<h1><span class='id'>Claims</span>Records and established results</h1>",
+             f"<p>{len(new_recs)} current records (<code>crystal.jsonl</code>): "
              + ", ".join(f"{n} {html.escape(STATUS_LABEL.get(s, str(s)))}" for s, n in status.most_common())
-             + f"; plus {len(self.established)} established results. Older records remain listed on "
-             "<a href='../one-map.html'>One map</a>.</p>"]
+             + f"; plus {len(self.established)} established results. Earlier records remain listed on "
+             "<a href='../one-map.html'>Progress</a>.</p>"]
         jump, body, part = [], [], None
         part_idx = 0
         part_counts = collections.Counter()

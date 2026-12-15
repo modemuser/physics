@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build site/crystal.html (and site/crystal-old.html with the argument old): the 5-library Lean crystal (local only). Run: .venv/bin/python scripts/crystal.py"""
-import ast, collections, datetime, glob, json, math, os, re, sys
+import html, ast, collections, datetime, glob, json, math, os, re, sys
 
 WHICH = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] in ('new', 'old') else 'new'
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -253,15 +253,16 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 tpl = open('scripts/crystal_template.html', encoding='utf-8').read()
 OUT = os.path.join('site', 'crystal.html' if WHICH == 'new' else 'crystal-old.html')   # the pages, as GitHub Pages serves them
 os.makedirs('site', exist_ok=True)
-TITLE = 'Physics: the Lean crystal' if WHICH == 'new' else 'Physics: the top-down Lean crystal'
+TITLE = f'Proofs — {site_common.SITE_TITLE}' if WHICH == 'new' else f'Top-down proofs — {site_common.SITE_TITLE}'
+HEADING = 'Proofs' if WHICH == 'new' else 'Top-down proofs'
 NAV_LINE = (
-    site_common.section_line('method', 'crystal', prefix='')
+    site_common.section_line('method', 'proofs', prefix='')
     if WHICH == 'new'
-    else site_common.breadcrumb([('Method', 'method.html'), ('Crystal', 'crystal.html')], 'Old crystal')
+    else site_common.breadcrumb([('Method', 'method.html'), ('Proofs', 'crystal.html')], 'Top-down proofs')
 )
 tpl = (
-    tpl.replace('<title>the framework: the Lean crystal</title>', '<title>' + TITLE + '</title>')
-       .replace('<h1>the framework: the Lean crystal</h1>', '<h1>' + TITLE + '</h1>\n' + NAV_LINE)
+    tpl.replace('<title>the framework: the Lean crystal</title>', '<title>' + html.escape(TITLE) + '</title>')
+       .replace('<h1>the framework: the Lean crystal</h1>', '<h1>' + HEADING + '</h1>\n' + NAV_LINE)
 )
 # The crystal's history (since 10 Dec 2026): registry/crystal-history.json, frozen from the private archive's git by
 # tools/migrate/freeze_crystal_history.py: the files and imports of each day, the bottom-up and the top-down

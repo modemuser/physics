@@ -128,14 +128,14 @@ def place_step(files, recs, dias, last_keys):
             tiles.append((k, f'tier {t}: {say}' if t else 'no tier', f'Established results, tier {t}: {say}'))
         return {'k': 'dia', 'name': name, 'kind': 'dia', 'part': 'Established results', 'tiles': tiles}
     if era == 2:
-        bands += old_by_layout(old, lay, 'The map')
+        bands += old_by_layout(old, lay, 'Early layout')
         return era, bands, where
     if era == 3:
         cols, col = resolver(lay)
         for r in new: where[r['id']] = 'n:' + col(r)
-        bands += layout_bands(lay, 'n', 'new', 'The new map: the clean crystal')
+        bands += layout_bands(lay, 'n', 'new', 'Current records')
         if dias: bands.append(dia_band([d['id'] for d in dias], 'Established results: published results to reach'))
-        bands += old_by_layout(old, lold, 'The old map (archived)')
+        bands += old_by_layout(old, lold, 'Earlier records (archived)')
         return era, bands, where
     # era 4: the spine
     keyed = [h for h in hl if isinstance(h, dict)]
@@ -195,7 +195,7 @@ def place_step(files, recs, dias, last_keys):
         rs = [x for x in order if x in set(beside[w])]
         if rs: bands.append({'k': 'bs-' + w, 'name': name, 'kind': 'beside', 'part': 'Not yet in a section', 'tiles': [('bs:' + x, x[7:] if x.startswith('names: ') else x, x) for x in rs]})
     # the old map stays archived under its own line, in its own layout: registry/sections/old-map.json is an index, never a move
-    bands += old_by_layout(old, lold, 'The old map (archived)')
+    bands += old_by_layout(old, lold, 'Earlier records (archived)')
     return era, bands, where
 
 def codes_of(recs, dias):
@@ -316,13 +316,13 @@ def main():
     # era 1: before the map, from the first registry commit's records, each on its own date
     first = steps[0]; fc = codes_of(first['recs'], first['dias'])
     ropes = list(dict.fromkeys(r['_file'] for r in first['recs']))
-    pre_bands = [{'k': 'pre', 'name': 'Before the map: the records as they were later filed, by registry file', 'kind': 'pre', 'part': 'Before the map',
+    pre_bands = [{'k': 'pre', 'name': 'Early records: the records as they were later filed, by registry file', 'kind': 'pre', 'part': 'Early records',
                   'tiles': [('pre:' + f, ROPE_TITLE.get(f, f), f'registry/results/{f}.jsonl at the first registry commit (25 Nov)') for f in ropes]}]
     d = START; fday = datetime.date.fromisoformat(first['when'][:10])
     while d < fday and not fz:
         ds = d.isoformat()
         cs = {r['id']: fc[r['id']] for r in first['recs'] if (r.get('date') or '9999')[:10] <= ds}
-        emit(ds + ' 23:59', f'Before the map: {sum(1 for r in first["recs"] if (r.get("date") or "")[:10] == ds)} records dated this day', '', 1, pre_bands, {r['id']: 'pre:' + r['_file'] for r in first['recs']}, cs)
+        emit(ds + ' 23:59', f'Early records: {sum(1 for r in first["recs"] if (r.get("date") or "")[:10] == ds)} records dated this day', '', 1, pre_bands, {r['id']: 'pre:' + r['_file'] for r in first['recs']}, cs)
         d += datetime.timedelta(days=1)
     for s in steps:
         for r in s['recs']: last_rec[r['id']] = r; last_map[r['id']] = 'old' if r['_file'] in OLD_ROPES else 'new'
@@ -371,7 +371,7 @@ def main():
     out = os.path.join(R.SITE, 'one-map.html'); os.makedirs(R.SITE, exist_ok=True)
     # the site's one menu on top (tools/site_common.py); the record panel opens below it
     sys.path.insert(0, os.path.join(root, 'tools')); import site_common
-    tpl = tpl.replace('<h1>The one map</h1>', '<h1>The one map</h1>\n  ' + site_common.section_line('method', 'map', prefix=''), 1)
+    tpl = tpl.replace('<h1>Progress</h1>', '<h1>Progress</h1>\n  ' + site_common.section_line('method', 'progress', prefix=''), 1)
     tpl = tpl.replace('/*TITLE*/', html.escape(site_common.SITE_TITLE), 1)
     page = site_common.insert_site_nav(tpl, active='method', prefix='', extra_css='aside{top:var(--sn-h)}.row1 .subnav{margin:0;font-size:12px;white-space:nowrap}')
     open(out, 'w', encoding='utf-8').write(page.replace('/*DATA*/', b64))

@@ -1444,8 +1444,8 @@ SITE_SECTIONS = (
         ("method", "Method", "method.html"),
         ("feynman", "Feynman diagrams", "feynman.html"),
         ("made", sw("nav.how_made"), "how-it-was-made.html"),
-        ("map", "Map", "one-map.html"),
-        ("crystal", "Crystal", "crystal.html"),
+        ("progress", "Progress", "one-map.html"),
+        ("proofs", "Proofs", "crystal.html"),
     )),
     ("see", "See", "holodeck/index.html", (
         ("holodeck", "Holodeck", "holodeck/index.html"),

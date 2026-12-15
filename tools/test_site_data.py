@@ -247,7 +247,7 @@ def check_pdg_open_history(site_dir: str) -> None:
     assert "not_evaded" not in status_html
     assert "(CRY or spine-cited)" not in status_html
     assert "Established results not yet reached" in status_html
-    assert "Open debts, new map" in status_html
+    assert "Open debts, progress" in status_html
     assert "across all sections" in status_html
     assert "not evaded" in status_html
 
@@ -469,7 +469,7 @@ def check_nav(site_dir: str) -> None:
     sec_keys = [s[0] for s in SITE_SECTIONS]
     assert sec_keys == ["read", "method", "see", "sheets", "status", "claims"], sec_keys
     sec_pages = {s[0]: [k for k, _, _ in s[3]] for s in SITE_SECTIONS}
-    assert sec_pages["method"] == ["method", "feynman", "made", "map", "crystal"], sec_pages["method"]
+    assert sec_pages["method"] == ["method", "feynman", "made", "progress", "proofs"], sec_pages["method"]
     assert sec_pages["sheets"] == ["sheets-index", "cheatsheet-unskewed", "cheatsheet", "cheatsheet-big"], sec_pages["sheets"]
     assert sec_pages["status"] == ["status-index", "pdg", "iaea", "nist", "codata", "planck"], sec_pages["status"]
     for old_map_red in (os.path.join(site_dir, "map", "index.html"), os.path.join(site_dir, "map.html")):
@@ -543,7 +543,7 @@ def check_method(site_dir: str) -> None:
     idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
     assert "href='method.html'" in note_txt
     assert "<a href='method.html' aria-current='page'>Method</a> · <a href='feynman.html'>Feynman diagrams</a>" in txt
-    assert "href='one-map.html'>Map</a> · <a href='crystal.html'>Crystal</a>" in txt
+    assert "href='one-map.html'>Progress</a> · <a href='crystal.html'>Proofs</a>" in txt
     assert "method.html#code" not in txt.split("</p>", 1)[0]
     assert "<section id=\"code\"" in txt
     method_sec = idx_txt.split('id="method"', 1)[1].split("</section>", 1)[0]
@@ -759,7 +759,14 @@ def check_scoreboard_live() -> None:
 
     for ds in bs.DATASETS:
         ds_upper = {"iaea": "IAEA", "nist": "NIST", "pdg": "PDG", "codata": "CODATA", "planck": "Planck"}[ds]
-        exp_sum = live_summary[ds_upper]
+        raw_ds = by_ds_live[ds]
+        if ds == "nist":
+            qed_by_key = {r.key: r for r in scoreboard.nist_hydrogen_rows(with_lamb=True)}
+            raw_ds = [qed_by_key.get(r.key, r) for r in raw_ds]
+            exp_sum = {k: sum(1 for r in raw_ds if r.klass == k) for k in bs.CLASSES}
+            exp_sum["total"] = len(raw_ds)
+        else:
+            exp_sum = live_summary[ds_upper]
         got_sum = sb["datasets"][ds]["summary"]
         for k in bs.CLASSES + ("total",):
             assert got_sum[k] == exp_sum[k], (ds, k, got_sum[k], exp_sum[k])
@@ -777,7 +784,6 @@ def check_scoreboard_live() -> None:
         not_yet = exp_sum["not yet"]
         assert compared + inp + not_yet == exp_sum["total"]
 
-        raw_ds = by_ds_live[ds]
         comp_rels = sorted(
             abs(float(r.relative))
             for r in raw_ds
@@ -803,13 +809,26 @@ def check_scoreboard_live() -> None:
         exp_p95 = bs._percentile(p95_src, 0.95) if p95_src else 1.0
         assert _eq_num(got_sp["p95"], exp_p95), (ds, got_sp["p95"], exp_p95)
 
-        if compared > 0 and exp_med is not None:
-            exp_main = f"{compared} compared · median {bs._fmt_pct(exp_med)} · {got_sp['within_1pct']} within 1% · {got_sp['within_01pct']} within 0.1%"
-        else:
-            exp_main = f"{compared} compared"
         exp_sub = f"{within} within error · {inp} input · {not_yet} not yet"
-        assert html.escape(exp_main) in card_html, (ds, exp_main, card_html)
         assert html.escape(exp_sub) in card_html, (ds, exp_sub, card_html)
+        page_txt = open(os.path.join(site_dir, "status", f"{ds}.html"), encoding="utf-8").read()
+        assert html.escape(exp_sub) in page_txt, (ds, "dataset panel sub counts line")
+        if ds == "nist":
+            hp = sb["datasets"]["nist"]["nist_parts"]["hydrogen"]
+            hfp = sb["datasets"]["nist"]["nist_parts"]["hf_ionization"]
+            exp_h_line = f"Hydrogen (Lamb shift): {hp['count']} · median {bs._fmt_rel(hp['median'])} rel. · {hp['within_error']}/{hp['count']} within error"
+            exp_hf_line = f"Hartree–Fock ionization: {hfp['count']} · median {bs._fmt_pct(hfp['median'])}"
+            assert html.escape(exp_h_line) in card_html, (exp_h_line, card_html)
+            assert html.escape(exp_hf_line) in card_html, (exp_hf_line, card_html)
+            assert html.escape(exp_h_line) in page_txt, (exp_h_line, page_txt)
+            assert html.escape(exp_hf_line) in page_txt, (exp_hf_line, page_txt)
+        else:
+            if compared > 0 and exp_med is not None:
+                exp_main = f"{compared} compared · median {bs._fmt_pct(exp_med)} · {got_sp['within_1pct']} within 1% · {got_sp['within_01pct']} within 0.1%"
+            else:
+                exp_main = f"{compared} compared"
+            assert html.escape(exp_main) in card_html, (ds, exp_main, card_html)
+            assert html.escape(exp_main) in page_txt, (ds, "dataset panel counts lines")
 
         if compared > 0:
             assert "sb-bar-compared" in card_html
@@ -823,8 +842,6 @@ def check_scoreboard_live() -> None:
         assert len(entries) == len(raw_ds) == exp_sum["total"]
         anchors = [e["anchor"] for e in entries]
         assert len(anchors) == len(set(anchors)), f"duplicate anchors in {ds}"
-        page_txt = open(os.path.join(site_dir, "status", f"{ds}.html"), encoding="utf-8").read()
-        assert html.escape(exp_main) in page_txt and html.escape(exp_sub) in page_txt, (ds, "dataset panel counts lines")
         p95_s = bs._fmt_pct(got_sp["scale_max"])
         page_leg = page_txt.split('class="sb-legend"', 1)[1].split('class="sb-bar"', 1)[0]
         assert f"−{p95_s}" in page_leg and f"+{p95_s}" in page_leg, (ds, p95_s, page_leg)
@@ -946,6 +963,50 @@ def check_scoreboard_live() -> None:
     assert seen_st[:5] == ["pdg", "iaea", "nist", "codata", "planck"], seen_st
 
 
+def check_nist_lamb_shift_card(site_dir: str) -> None:
+    """Item B: NIST card & chart show hydrogen with the Lamb shift (deviation_summary) apart from Hartree-Fock."""
+    import build_scoreboard as bs
+    from physics import scoreboard
+
+    sb = json.load(open(os.path.join(site_dir, "status", "scoreboard.json"), encoding="utf-8"))
+    nist_obj = sb["datasets"]["nist"]
+    assert "nist_parts" in nist_obj, "scoreboard.json nist missing nist_parts"
+    parts = nist_obj["nist_parts"]
+
+    h_qed = list(scoreboard.nist_hydrogen_rows(with_lamb=True))
+    h_dev = scoreboard.deviation_summary("NIST", scoreboard.HYDROGEN_QED_LAWS, kinds=("H I",))
+    h_within = sum(1 for r in h_qed if r.klass == "within error")
+    hf_dev = scoreboard.deviation_summary("NIST", (bs.HF_IONIZATION_LAW,), kinds=("ionization",))
+
+    hp = parts["hydrogen"]
+    assert hp["count"] == h_dev["count"] == 66, hp
+    assert _eq_num(hp["median"], h_dev["median"]), (hp["median"], h_dev["median"])
+    assert hp["within_error"] == h_within, (hp["within_error"], h_within)
+
+    hfp = parts["hf_ionization"]
+    assert hfp["count"] == hf_dev["count"] == 12, hfp
+    assert _eq_num(hfp["median"], hf_dev["median"]), (hfp["median"], hf_dev["median"])
+
+    # Chart entries for hydrogen carry the Lamb-shifted values & classes
+    h_entries = {e["entry"]: e for e in nist_obj["entries"] if e.get("strip") == "hydrogen"}
+    for r in h_qed:
+        ent = h_entries[r.name]
+        assert ent["class"] == r.klass, (r.name, ent["class"], r.klass)
+        assert _eq_num(ent["ours"], r.ours), (r.name, ent["ours"], r.ours)
+        assert ent["function"] == r.function, (r.name, ent["function"], r.function)
+
+    # Both status/index.html and status/nist.html show hydrogen (Lamb shift) and HF ionization separately
+    h_med_s = bs._fmt_rel(h_dev["median"])
+    hf_med_s = bs._fmt_pct(hf_dev["median"])
+    st_idx = open(os.path.join(site_dir, "status", "index.html"), encoding="utf-8").read()
+    st_nist = open(os.path.join(site_dir, "status", "nist.html"), encoding="utf-8").read()
+    for rel, txt in (("status/index.html", st_idx), ("status/nist.html", st_nist)):
+        assert h_med_s in txt, f"{rel} missing hydrogen Lamb-shift median {h_med_s}"
+        assert f"{h_within}" in txt and f"{h_dev['count']}" in txt, f"{rel} missing hydrogen within-error count"
+        assert hf_med_s in txt, f"{rel} missing HF median {hf_med_s}"
+        assert "79 compared" not in txt, f"{rel} still mixes 66 hydrogen + 12 HF (+1) into 79 compared"
+
+
 def check_paper_sheets_on_web(site_dir: str) -> None:
     """Item 4: article.html and letter.html render 'The sheets' from package tables, and Big Sheet pans & zooms."""
     art_p = os.path.join(site_dir, "article.html")
@@ -980,6 +1041,34 @@ def check_paper_sheets_on_web(site_dir: str) -> None:
     assert ".big-sheet-pz" in SITE_CSS and ".big-sheet-viewport" in SITE_CSS
 
 
+def check_progress_and_proofs(site_dir: str) -> None:
+    """Item A: Method sub-menu has Progress and Proofs (no Map or Crystal), and no 'new map'/'old map' in site words."""
+    from site_common import SITE_SECTIONS
+
+    method_sec = dict((s[0], s[3]) for s in SITE_SECTIONS)["method"]
+    assert ("progress", "Progress", "one-map.html") in method_sec, method_sec
+    assert ("proofs", "Proofs", "crystal.html") in method_sec, method_sec
+    assert not any(k in ("map", "crystal") or lab in ("Map", "Crystal") for k, lab, _ in method_sec), method_sec
+
+    method_html = open(os.path.join(site_dir, "method.html"), encoding="utf-8").read()
+    subnav = method_html.split("<p class='subnav'>", 1)[1].split("</p>", 1)[0]
+    assert ">Progress</a>" in subnav and ">Proofs</a>" in subnav, subnav
+    assert ">Map<" not in subnav and ">Crystal<" not in subnav, subnav
+
+    prog_html = open(os.path.join(site_dir, "one-map.html"), encoding="utf-8").read()
+    prog_head = prog_html.split("</title>", 1)[0]
+    assert "Progress" in prog_head and "<h1>Progress</h1>" in prog_html, "one-map.html must be titled Progress"
+
+    proofs_html = open(os.path.join(site_dir, "crystal.html"), encoding="utf-8").read()
+    proofs_head = proofs_html.split("</title>", 1)[0]
+    assert "Proofs" in proofs_head and "<h1>Proofs</h1>" in proofs_html, "crystal.html must be titled Proofs"
+
+    st_idx_txt = open(os.path.join(site_dir, "status", "index.html"), encoding="utf-8").read()
+    assert not re.search(r"\b(?:new|old)[-\s]+map\b", st_idx_txt, re.I), "status/index.html still says new/old map"
+    claims_intro = open(os.path.join(site_dir, "claims", "index.html"), encoding="utf-8").read().split("<h2", 1)[0]
+    assert not re.search(r"\b(?:new|old)[-\s]+map\b", claims_intro, re.I), "claims/index.html intro still says new/old map"
+
+
 def main() -> int:
     site_dir = os.path.join(ROOT, "site")
     check_sheets(site_dir)
@@ -993,9 +1082,11 @@ def main() -> int:
     check_homepage_cards(site_dir)
     check_claims_theme(site_dir)
     check_nav(site_dir)
+    check_progress_and_proofs(site_dir)
     check_cited(site_dir)
     check_scoreboard_contract(site_dir)
     check_scoreboard_live()
+    check_nist_lamb_shift_card(site_dir)
     check_paper_sheets_on_web(site_dir)
     print("test_site_data: all site JSON data matches physics package and registry.")
     return 0

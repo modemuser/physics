@@ -30,3 +30,6 @@ paper/*.toc
 
 # pip install -e leaves this beside the package
 *.egg-info/
+
+# the numbers census (tools/numwatch.py), local output
+.numwatch/

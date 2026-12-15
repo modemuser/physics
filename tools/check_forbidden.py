@@ -20,6 +20,10 @@ Implements the explicit allow-list from REVIEW-1.md Point 2 & Addendum:
   4. The private companion's root file name (`CLAUDE.local.md`) inside the CI guard that refuses to
      track it (`.github/workflows/ci.yml`, `tools/check.sh`).
 
+What the lists are for (15 Dec): privacy and attribution, and the move from the old framing to the clean new one
+(the site-only list adds the old map's words: tower, gates, NOR, rope, spine, and four banned phrases). A framing word
+leaves its list once its rename is done everywhere and it collides with ordinary usage.
+
 Exit 0 if clean, exit 1 if any hit is found.
 """
 import base64
@@ -40,18 +44,22 @@ BINARY_EXTS = {
 }
 
 _CI_TOKENS = [
+    # Privacy and attribution: the owner's name and addresses, private documents, AI tools (credited only in the one
+    # thanks sentence and the README's disclosure).
     "the" + "one",
     "the-" + "one",
     "cla" + "ude",
     "gem" + "ini",
-    r"night\s*\d+",
     r"strange\s+coils",
     r"deep\s+questions",
     "to" + "m",
     "tho" + "mas",
     "mis" + "era",
     "co-auth" + "ored",
-    "ho" + "ok",          # the note's old name (until 10 Dec); git hooks and the hook formula are allowed below
+    # The old framing (the move to the clean new one): the old run diary, the old name of the article. A word leaves
+    # this list once the rename is done everywhere and the word collides with ordinary usage ("hook", the note's name
+    # until 10 Dec, left on 15 Dec: an import hook is a hook).
+    r"night\s*\d+",
     "core\\s+pa" + "per",   # the article's old name (until 10 Dec)
 ]
 _CS_TOKENS = [
@@ -76,7 +84,6 @@ ALLOW_PHRASES_RE = re.compile(
     r"\bphysics\.misera\.org\b|"                                          # the site's address (since 14 Dec), on purpose
     r"\bThomas\s+precession\b|\bThomas\s*(?:-|‐|‑|–|—|--|---|\\textendash\s*|&ndash;|&#8211;)\s*(?:Wigner|Fermi)\b"
     r"|\bThomas(?:'s|’s)\s+rule\b"
-    r"|\bhook[\s-]+(?:formula|length)\b|\bpre-push\s+hook\b|\b(?:git|pre-push)\s+hooks?\b|\bhooks/|\binstall_hooks\b|\.git/hooks\b"
     ,
     re.I,
 )

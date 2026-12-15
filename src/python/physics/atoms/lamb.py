@@ -183,11 +183,13 @@ def lamb_shift(n: int, l: int, j: float, Z: int, alpha: float, m: float, mu: flo
 
     the logarithm, the form factor's slope and the screening pairs (-3c = -1/5) on s levels only (they need the
     electron at the proton); Bethe's logarithm on every level; the anomalous moment as the spin-orbit term it turns
-    (+3/8 on s, where kappa = -1). Recoil in the logarithm's argument (m/mu) is left out (a part in 10^4 of the shift)."""
+    (+3/8 on s, where kappa = -1). The reduced mass as CODATA 2010 carries it (Sapirstein and Yennie 1990; run 2704):
+    the logarithm's argument (m/mu)(Z alpha)^-2, +0.59 MHz at 1s; the moment's term on l > 0 with (mu/m)^2."""
     za = Z * alpha
     pre = 4 * alpha * za**4 * mu**3 / (3 * alphabet.half_turn() * n**3 * m * m)     # pi, the half turn
-    s_only = math.log(1 / za**2) + _form_factor() + screening_share(alpha) if l == 0 else 0.0
-    return pre * (s_only - bethe_log(n, l) - _moment() / (kappa(l, j) * (2 * l + 1)))
+    s_only = math.log(m / mu / za**2) + _form_factor() + screening_share(alpha) if l == 0 else 0.0
+    moment = -_moment() / (kappa(l, j) * (2 * l + 1)) * (1 if l == 0 else m / mu)
+    return pre * (s_only - bethe_log(n, l) + moment)
 
 
 def finite_size(n: int, l: int, Z: int, alpha: float, mu: float) -> float:
@@ -219,7 +221,26 @@ def recoil(n: int, j: float, alpha: float, total: float, mu: float) -> float:
 
 def level_shift(n: int, l: int, j: float, Z: int, alpha: float, m: float, mu: float) -> float:
     """what the lens mu (sech y - 1) leaves out of hydrogen's level (n, l, j), eV: the two-body recoil, the Lamb
-    shift at leading order and its next order on s levels, the proton's size. Z = 1 (the recoil is hydrogen's)."""
+    shift at leading order and its next order on s levels, the proton's size, and the orders beyond (run 2704,
+    atoms.lamb_orders.beyond: two loops, alpha (Z alpha)^6, the muon's pairs, Salpeter's recoil, the radiative
+    recoil). Z = 1 (the recoil is hydrogen's)."""
+    from physics.atoms import lamb_orders
     total = m * m / (m - mu)                                    # m + M from m and mu = m M/(m + M)
     return (recoil(n, j, Z * alpha, total, mu) + lamb_shift(n, l, j, Z, alpha, m, mu)
-            + next_order(n, l, Z, alpha, m, mu) + finite_size(n, l, Z, alpha, mu))
+            + next_order(n, l, Z, alpha, m, mu) + finite_size(n, l, Z, alpha, mu)
+            + lamb_orders.beyond(n, l, j, Z, alpha, m, mu))
+
+
+def rydberg_scale(alpha: float, m: float) -> float:
+    """the factor on hydrogen's levels from the scale (config hydrogen_scale): 1 for 'alpha and m_e' (alpha^2 m_e/2
+    from the measured alpha and the PDG's m_e, m in eV); for 'Rydberg constant', CODATA's R_inf over alpha^2 m/(2 h c),
+    so every level, all of them proportional to m at fixed m/M, rides on R_inf (partly circular against NIST's
+    hydrogen table: CODATA fits R_inf chiefly from hydrogen and deuterium spectroscopy)"""
+    from physics import codata, si
+    scale = config.get("hydrogen_scale")
+    if scale == "alpha and m_e":
+        return 1.0
+    if scale != "Rydberg constant":
+        raise ValueError(f"hydrogen_scale: {scale!r}")
+    per_m = si.convert(1, "eV", "cm^-1") * 100                   # eV to m^-1 (a cm is a hundredth of a metre)
+    return codata.value("Rydberg constant")[0] / (alpha * alpha * m / 2 * per_m)

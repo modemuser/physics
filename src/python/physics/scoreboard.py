@@ -166,6 +166,9 @@ CODATA_INPUTS: dict[str, tuple[str, str]] = {
     "reduced Compton wavelength": ("physics.atoms.coulomb_from_the_net:largest_step_m", "the net's step in metres"),
     "proton rms charge radius": ("physics.atoms.lamb:finite_size", "the proton's size on hydrogen's s levels "
                                                                   "(run 2703)"),
+    "Rydberg constant": ("physics.atoms.lamb:rydberg_scale", "hydrogen's scale when config hydrogen_scale reads "
+                                                            "'Rydberg constant' (run 2704; the default forms it from "
+                                                            "alpha and m_e)"),
     "Fermi coupling constant": ("physics.particles.pdg_views:_w_mass_from_fermi", "G_F sets the W mass's scale"),
     "reduced Planck constant in eV s": ("physics.particles.pdg_views:_proton_lifetime",
                                         "turns the proton's lifetime into years"),
@@ -383,27 +386,38 @@ def _hydrogen_level_cm(n: int, j: float) -> float:
 
 
 def _hydrogen_shift_cm(n: int, l: int, j: float) -> float:
-    """what the lens leaves out of a hydrogen level, cm^-1: the leading Lamb shift and the proton's size
-    (atoms.lamb.level_shift; alpha put in, the PDG's electron and reduced mass, CODATA's proton radius)"""
+    """what the lens leaves out of a hydrogen level, cm^-1: the recoil, the Lamb shift to two loops and
+    alpha (Z alpha)^6, Salpeter's recoil, the proton's size (atoms.lamb.level_shift; alpha put in, the PDG's electron
+    and reduced mass, CODATA's proton radius)"""
     from physics.atoms import lamb
     from physics.particles import measured as PM
     m_e = si.convert(PM.mass("S003").value, "MeV", "eV")
     return lamb.level_shift(n, l, j, 1, float(config.get("alpha_em")), m_e, _hydrogen_mu_ev()) * si.convert(1, "eV", "cm^-1")
 
 
+def _hydrogen_scale() -> float:
+    """the factor of the scale (config hydrogen_scale; atoms.lamb.rydberg_scale): 1 for alpha^2 m_e/2 from alpha and
+    the PDG's m_e, CODATA's R_inf over it for 'Rydberg constant'"""
+    from physics.atoms import lamb
+    from physics.particles import measured as PM
+    return lamb.rydberg_scale(float(config.get("alpha_em")), si.convert(PM.mass("S003").value, "MeV", "eV"))
+
+
 def _hydrogen_level_qed_cm(n: int, l: int, j: float) -> float:
-    """a level above the ground, cm^-1: the lens plus what it leaves out, on the level and on the ground"""
-    return _hydrogen_level_cm(n, j) + _hydrogen_shift_cm(n, l, j) - _hydrogen_shift_cm(1, 0, 1 / 2)
+    """a level above the ground, cm^-1: the lens plus what it leaves out, on the level and on the ground, on the scale"""
+    return (_hydrogen_level_cm(n, j) + _hydrogen_shift_cm(n, l, j) - _hydrogen_shift_cm(1, 0, 1 / 2)) * _hydrogen_scale()
 
 
 def _hydrogen_ionization_qed_cm() -> float:
-    """the ionization limit, cm^-1: the lens's ground binding less the ground's Lamb shift and the proton's size"""
-    return _hydrogen_ionization_ev() * si.convert(1, "eV", "cm^-1") - _hydrogen_shift_cm(1, 0, 1 / 2)
+    """the ionization limit, cm^-1: the lens's ground binding less what the lens leaves out of the ground, on the
+    scale"""
+    return (_hydrogen_ionization_ev() * si.convert(1, "eV", "cm^-1") - _hydrogen_shift_cm(1, 0, 1 / 2)) * _hydrogen_scale()
 
 
 _LENS = "Dirac's level through the lens; alpha and the Coulomb law put in, the reduced mass from the PDG; no Lamb shift"
-_QED = ("Dirac's level through the lens with the leading Lamb shift of every level (Bethe's logarithm from hydrogen's "
-        "own levels; the form factor's slope and the anomalous moment put in) and the proton's size (CODATA's r_p)")
+_QED = ("Dirac's level through the lens with the Lamb shift of every level (Bethe's logarithm from hydrogen's own "
+        "levels; the form factor's slope and the anomalous moment put in; two loops, alpha (Z alpha)^6 and Salpeter's "
+        "recoil put in or borrowed from CODATA 2010), the two-body recoil and the proton's size (CODATA's r_p)")
 _HF = "Hartree-Fock from NIST's ground configuration (configurations averaged, no correlation); Coulomb and alpha put in"
 
 
@@ -633,7 +647,7 @@ CHART_LAW = "physics.nuclei.chart.binding"                                   # t
 HYDROGEN_LAWS = ("physics.modem.lens.level_speed", "physics.modem.lens.seen_binding")   # Dirac's levels through the lens
 QED_LAW = "physics.atoms.lamb.level_shift"
 QED_TEST = "physics.tests.test_scoreboard::test_the_lamb_shift_brings_nists_hydrogen_levels_to_parts_in_ten_billion"
-HYDROGEN_QED_LAWS = (QED_LAW,)   # beside the lens: the lens with the Lamb shift of every level and the proton's size
+HYDROGEN_QED_LAWS = (QED_LAW,)   # beside the lens: the lens with everything it leaves out (atoms.lamb.level_shift, the full sum)
 BANDS = (10 ** -2, 10 ** -3)            # the relative deviations a summary counts within: one per cent, one per mille
 
 

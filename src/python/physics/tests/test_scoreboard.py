@@ -301,19 +301,20 @@ def test_the_lens_gives_nists_hydrogen_levels_to_parts_in_a_million() -> None:
 
 
 def test_the_lamb_shift_brings_nists_hydrogen_levels_to_parts_in_ten_billion() -> None:
-    """Run 2703. Beside the lens: the lens with what it leaves out at the next orders (atoms.lamb.level_shift;
-    HYDROGEN_QED_LAWS): the two-body recoil, the Lamb shift of every level at leading order and its next order on the
-    s levels, the proton's size. Against the same 66 rows the rms falls from the ground's Lamb shift (0.27 cm^-1) to
-    2e-5 cm^-1 (0.6 MHz), the median from 2.5e-6 to about 1e-10, and 27 of 66 come within NIST's error (the rows NIST
-    gives to 2e-5 cm^-1 and wider); the target, every row, stays in test_binding."""
+    """Runs 2703, 2704. Beside the lens: the lens with what it leaves out (atoms.lamb.level_shift; HYDROGEN_QED_LAWS):
+    the two-body recoil, the Lamb shift of every level with the reduced mass as CODATA carries it, its next order on
+    s levels, two loops, alpha (Z alpha)^6, the muon's pairs, Salpeter's recoil and the radiative recoil, the proton's
+    size; the scale alpha^2 m_e/2 from alpha and m_e (config hydrogen_scale). Against the same 66 rows the rms falls
+    from the ground's Lamb shift (0.27 cm^-1) to 1.3e-5 cm^-1, the median from 2.5e-6 to 1.4e-11 (the largest 4.9e-10,
+    5d), and 31 of 66 come within NIST's error (run 2703: 27); the target, every row, stays in test_binding."""
     board = _board()
     s = board.deviation_summary("NIST", board.HYDROGEN_QED_LAWS, kinds=("H I",))
     lens = board.deviation_summary("NIST", board.HYDROGEN_LAWS, kinds=("H I",))
     assert s["count"] == lens["count"] == 66 and s["unit"] == "cm^-1"
-    assert s["rms"] < 3e-5 < 0.2 < lens["rms"], (s, lens)
-    assert s["median"] < 2e-10 and s["largest"] < 1e-9, s
+    assert s["rms"] < 2e-5 < 0.2 < lens["rms"], (s, lens)
+    assert s["median"] < 3e-11 and s["largest"] < 6e-10, s
     rows = [r for r in board.nist_hydrogen_rows(with_lamb=True) if r.sigma is not None]
-    assert sum(abs(r.sigma) <= 1 for r in rows) >= 25
+    assert sum(abs(r.sigma) <= 1 for r in rows) >= 31
 
 
 def main() -> int:

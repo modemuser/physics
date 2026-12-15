@@ -487,6 +487,95 @@ def test_the_lamb_shifts_next_order_on_the_s_levels() -> None:
     assert lamb.next_order(2, 1, 1, alpha, m_e, mu) == 0
 
 
+def _mhz(x_ev: float) -> float:
+    return x_ev / codata.value("Planck constant in eV/Hz")[0] / 1e6
+
+
+def test_the_leading_order_carries_the_reduced_mass_in_its_logarithm() -> None:
+    """Run 2704. CODATA 2010 (Mohr, Taylor and Newell, Rev. Mod. Phys. 84, 1527, 2012, sec. IV.A.1.d): the leading
+    Lamb shift's logarithm reads (m/mu)(Z alpha)^-2, not (Z alpha)^-2, and the anomalous moment's term on l > 0
+    carries (mu/m)^2, not (mu/m)^3 (Sapirstein and Yennie 1990). At 1s the logarithm's argument adds
+    (4/3) alpha (Z alpha)^4 (mu^3/m^2)/pi ln(m/mu) = +0.59 MHz; at 2p_1/2 the moment's factor lifts by about 9 kHz."""
+    from physics.atoms import lamb
+    alpha, m_e, mu, per_cm = _lamb_cm()
+    d1 = _mhz(lamb.lamb_shift(1, 0, 0.5, 1, alpha, m_e, mu)
+              - lamb.lamb_shift_s(1, 1, alpha, m_e, mu, ln_k0=lamb.bethe_log(1, 0)))
+    assert 0.585 < d1 < 0.595, d1
+
+
+def test_the_two_loop_lamb_shift_from_kallen_sabry_the_slope_and_the_moment() -> None:
+    """Run 2704. Two loops, (alpha/pi)^2 (Z alpha)^4 (mu^3/m^2)/n^3 B40 (Appelquist and Brodsky 1970; CODATA 2010
+    eq. 54): on s levels B40 = 4 S2 + a2 - 82/81 = 0.538 941, the two-loop slope of the charge form factor
+    S2 = -4819/5184 - (49/72) zeta(2) + 3 zeta(2) ln2 - (3/4) zeta(3) (Barbieri, Mignaco and Remiddi 1972), the two-loop
+    anomalous moment a2 = 197/144 + zeta(2)/2 - 3 zeta(2) ln2 + (3/4) zeta(3) = -0.328 479 (Petermann, Sommerfield
+    1957), the screening pairs at two loops -82/81 (Kallen and Sabry 1955); on l > 0 the moment alone,
+    -a2/(kappa (2l + 1)) (with (mu/m)^2). The next order B50 = -21.554 47 on s levels (Pachucki 1994; Eides and
+    Shelyuto 1995). At 1s: B40 +1.02 MHz, B50 -0.30 MHz."""
+    from physics.atoms import lamb_orders as Q
+    alpha, m_e, mu, per_cm = _lamb_cm()
+    assert abs(Q.b40(0, 0.5) - 0.538941) < 1e-6, Q.b40(0, 0.5)
+    assert abs(Q.b40(1, 0.5) - 0.328479 / 3) < 1e-6 and abs(Q.b40(1, 1.5) + 0.328479 / 6) < 1e-6
+    lead = _mhz(Q.two_loop(1, 0, 0.5, 1, alpha, m_e, mu, orders=(4,)))
+    assert 1.015 < lead < 1.025, lead
+    b50 = _mhz(Q.two_loop(1, 0, 0.5, 1, alpha, m_e, mu, orders=(5,)))
+    assert -0.300 < b50 < -0.296, b50
+    assert abs(Q.two_loop(2, 0, 0.5, 1, alpha, m_e, mu, orders=(4, 5)) * 8
+               / Q.two_loop(1, 0, 0.5, 1, alpha, m_e, mu, orders=(4, 5)) - 1) < 1e-12
+
+
+def test_the_one_loop_lamb_shift_at_alpha_z_alpha_six() -> None:
+    """Run 2704. The order alpha (Z alpha)^6 (CODATA 2010 eqs. 37, 38, 46-49): the electron's own light
+    (alpha/pi)(Z alpha)^6 (mu^3/m^2)/n^3 [A62 L^2 + A61 L + G_SE], L = ln (m/mu)(Z alpha)^-2, A62 = -1 on s levels,
+    A61 = 4(1 + ... + 1/n) + (28/3) ln2 - 4 ln n - 601/180 - 77/(45 n^2) on s levels (5.4194 at 1s, 5.9301 at 2s),
+    G_SE from Table VI (-30.290 240 at 1s; Jentschura, Mohr and Soff 1999); the screening pairs V61 L + G_VP with
+    V61 = -2/15 and G_VP from Table VIII, and Wichmann and Kroll's 19/45 - pi^2/27. At 1s: -3.20 MHz from the electron's
+    own light, -0.08 MHz from the pairs; on d levels A61 alone. The muon's pairs, -(4/15)(m/m_mu)^2 at (Z alpha)^4: -5 kHz at 1s."""
+    from physics.atoms import lamb_orders as Q
+    alpha, m_e, mu, per_cm = _lamb_cm()
+    assert abs(Q.a61(1, 0, 0.5) - 5.419373) < 1e-5 and abs(Q.a61(2, 0, 0.5) - 5.930118) < 1e-5
+    se = _mhz(Q.one_loop_six(1, 0, 0.5, 1, alpha, m_e, mu, parts=("self",)))
+    assert -3.22 < se < -3.18, se
+    vp = _mhz(Q.one_loop_six(1, 0, 0.5, 1, alpha, m_e, mu, parts=("pairs",)))
+    assert -0.085 < vp < -0.078, vp
+    mu_pairs = _mhz(Q.muon_pairs(1, 0, 1, alpha, m_e, mu)) * 1e3
+    assert -5.2 < mu_pairs < -4.9, mu_pairs
+    assert 0 < _mhz(Q.one_loop_six(3, 2, 2.5, 1, alpha, m_e, mu)) * 1e3 < 0.2      # A61 alone on 3d: 0.16 kHz
+
+
+def test_salpeters_recoil() -> None:
+    """Run 2704. The recoil beyond Barker and Glover at (Z alpha)^5 m^2/M (Salpeter 1952; CODATA 2010 eq. 28):
+    (mu^3/(m^2 M)) (Z alpha)^5/(pi n^3) [(1/3) d_l0 ln (Z alpha)^-2 - (8/3) ln k0 - (1/9) d_l0 - (7/3) a_n
+    - 2 d_l0 (M^2 ln(m/mu) - m^2 ln(M/mu))/(M^2 - m^2)], a_n of eq. 29; at 1s +2.41 MHz, at 2s +0.34 MHz. The next
+    order (Z alpha)^6 m^2/M with D60 = 4 ln2 - 7/2 on s (Pachucki and Grotch 1995): -7 kHz at 1s; the radiative recoil
+    alpha (Z alpha)^5 m^2/M [6 zeta(3) - 2 pi^2 ln2 + 35 pi^2/36 - 448/27 + (2/3) pi Z alpha ln^2 (Z alpha)^-2]
+    (eq. 79): -12.3 kHz at 1s."""
+    from physics.atoms import lamb_orders as Q
+    alpha, m_e, mu, per_cm = _lamb_cm()
+    big = m_e * mu / (m_e - mu)
+    s1 = _mhz(Q.salpeter(1, 0, 1, alpha, m_e, mu, big))
+    assert 2.40 < s1 < 2.42, s1
+    s2 = _mhz(Q.salpeter(2, 0, 1, alpha, m_e, mu, big))
+    assert 0.33 < s2 < 0.35, s2
+    d60 = _mhz(Q.recoil_six(1, 0, 0.5, 1, alpha, m_e, mu, big)) * 1e3
+    assert -7.6 < d60 < -7.2, d60
+    rr = _mhz(Q.radiative_recoil(1, 0, 1, alpha, m_e, mu, big)) * 1e3
+    assert -12.6 < rr < -12.1, rr
+
+
+def test_the_scale_two_ways() -> None:
+    """Run 2704. Hydrogen's scale is alpha^2 m_e/2: (A, the default) formed from the measured alpha and m_e, or (B)
+    CODATA's Rydberg constant read as one measured input (config hydrogen_scale). CODATA 2022's R_inf is fitted
+    chiefly from hydrogen and deuterium spectroscopy, so (B) is partly circular against NIST's hydrogen table. The two
+    differ by 5.6e-12: the digits of alpha and m_e (their uncertainties 1.6e-10 and 3.1e-10 are wider still)."""
+    from physics import config
+    from physics.atoms import lamb
+    alpha, m_e, mu, per_cm = _lamb_cm()
+    assert lamb.rydberg_scale(alpha, m_e) == 1
+    with config.override(hydrogen_scale="Rydberg constant"):
+        s = lamb.rydberg_scale(alpha, m_e)
+    assert 4e-12 < s - 1 < 7e-12, s - 1
+
+
 def _hydrogen_levels_against_nist() -> str:
     """today's count: the package's hydrogen levels (atoms.lamb.level_shift on the lens) within NIST's error"""
     try:
@@ -497,15 +586,19 @@ def _hydrogen_levels_against_nist() -> str:
     worst = max(rows, key=lambda r: abs(r.sigma))
     within = sum(abs(r.sigma) <= 1 for r in rows)
     limit = next(r for r in rows if r.key[1] == "Limit")
-    return (f"{within} of {len(rows)} within NIST's error; largest pull {worst.sigma:.3g} ({worst.name}); the ground "
-            f"lies {limit.ours - limit.measured:.2g} cm^-1 off: alpha (Z alpha)^6 with its logarithms, two loops "
-            f"alpha^2 (Z alpha)^4 and the recoil (Z alpha)^5 m^2/M are not in (run 2703)")
+    return (f"{within} of {len(rows)} within NIST's error; largest pull {worst.sigma:.3g} ({worst.name}); the limit "
+            f"lies {limit.ours - limit.measured:.2g} cm^-1 off. Run 2704: with two loops, alpha (Z alpha)^6 and "
+            f"Salpeter's recoil in, what stops it is the inputs and the table, not a term: NIST's 2s (1e-9 cm^-1, the "
+            f"measured 1S-2S) is 90 times finer than R_inf's own uncertainty on it (9e-8 cm^-1); NIST's finest rows "
+            f"(5f to 6h, the limit) imply R_inf 2.7e-11 above CODATA 2022's and r_p = 0.867 fm (an older adjustment); "
+            f"the n = 3 and n = 6 rows and 5d sit off together, s, p and d alike (+2.1e-5, +5.5e-6, +5e-5 cm^-1)")
 
 
 @expected_failure(_hydrogen_levels_against_nist())
 def test_target_every_hydrogen_level_is_nists_within_its_error() -> None:
     """Target (NIST ASD, H I): every hydrogen level NIST names by n, l and j, and the ionization limit (66 rows), from
-    the package (the lens, the recoil, the Lamb shift, the proton's size) within NIST's stated uncertainty."""
+    the package (the lens, the recoil, the Lamb shift to two loops and alpha (Z alpha)^6, Salpeter's recoil, the
+    proton's size) within NIST's stated uncertainty."""
     from physics import scoreboard as board
     rows = [r for r in board.nist_hydrogen_rows(with_lamb=True) if r.sigma is not None]
     assert len(rows) == 66
@@ -516,7 +609,8 @@ def test_target_every_hydrogen_level_is_nists_within_its_error() -> None:
 
 def _hydrogen() -> tuple[float, float, float, float]:
     """(the lens's 1s binding, what the lens leaves out of 1s (atoms.lamb.level_shift: the recoil, the Lamb shift to
-    its next order, the proton's size), NIST's ionization energy, its uncertainty) in eV"""
+    two loops and alpha (Z alpha)^6, Salpeter's recoil, the proton's size), NIST's ionization energy, its uncertainty)
+    in eV"""
     import math
     from physics import config
     from physics.atoms import lamb
@@ -533,8 +627,9 @@ def _hydrogen() -> tuple[float, float, float, float]:
 def _hydrogen_today() -> str:
     B, L, nist, s = _hydrogen()
     return (f"the lens lies {B - nist:.4e} eV above NIST's {nist} +- {s:.1g} (the Lamb shift); with the recoil, the "
-            f"Lamb shift to alpha (Z alpha)^5 and the proton's size ({L:.4e} eV) the package lies {B - L - nist:.2e} eV "
-            f"off, {abs(B - L - nist) / s:.0f} of NIST's errors: alpha (Z alpha)^6 and two loops are not in (run 2703)")
+            f"Lamb shift to two loops and alpha (Z alpha)^6, Salpeter's recoil and the proton's size ({L:.4e} eV) the "
+            f"package lies {B - L - nist:.2e} eV off, {abs(B - L - nist) / s:.0f} of NIST's errors: the scale (alpha "
+            f"and m_e give R_inf 5.6e-12 low) and NIST's table resting on an older R_inf and r_p (runs 2703, 2704)")
 
 
 @expected_failure(_hydrogen_today())

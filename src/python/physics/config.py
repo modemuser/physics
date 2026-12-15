@@ -79,6 +79,24 @@ def _iaea_table(Z: int, N: int) -> float:
     return measured.ground_states()[(Z, N)]
 
 
+def _zeta(k: int) -> float:
+    """Riemann's zeta(k), k >= 2 (scipy)"""
+    from scipy.special import zeta
+    return float(zeta(k))
+
+
+def _two_loop_slope() -> float:
+    """m^2 F1'(0) at two loops, units (alpha/pi)^2 (Barbieri, Mignaco and Remiddi 1972)"""
+    z2, z3, ln2 = _zeta(2), _zeta(3), math.log(2)
+    return -4819 / 5184 - 49 / 72 * z2 + 3 * z2 * ln2 - 3 / 4 * z3
+
+
+def _two_loop_moment() -> float:
+    """the anomalous moment at two loops, units (alpha/pi)^2 (Petermann 1957, Sommerfield 1957)"""
+    z2, z3, ln2 = _zeta(2), _zeta(3), math.log(2)
+    return 197 / 144 + z2 / 2 - 3 * z2 * ln2 + 3 / 4 * z3
+
+
 def _make_defaults() -> dict[str, Setting]:
     entries = [
         Setting(
@@ -307,6 +325,96 @@ def _make_defaults() -> dict[str, Setting]:
             used_by=("atoms.lamb.recoil",),
             to_find="the recoil from the two-body walk (atoms.recoil finds the reduced mass; the next term is the "
                     "same walk's relativistic part)",
+        ),
+        Setting(
+            name="lamb_two_loop_kallen_sabry",
+            value=Fraction(-82, 81),
+            meaning="Put in (run 2704): the screening pairs at two loops on an s level, -82/81 of the two-loop bracket "
+                    "B40 (Kallen and Sabry 1955; CODATA 2010 eq. 54)",
+            kind="put in",
+            used_by=("atoms.lamb_orders.b40",),
+        ),
+        Setting(
+            name="lamb_two_loop_slope",
+            value=_two_loop_slope(),
+            meaning="Put in (run 2704): the slope of the electron's charge form factor at two loops, m^2 F1'(0) in units "
+                    "of (alpha/pi)^2: -4819/5184 - (49/72) zeta(2) + 3 zeta(2) ln2 - (3/4) zeta(3) (Barbieri, Mignaco "
+                    "and Remiddi 1972); 4 times it in B40 on s levels",
+            kind="put in",
+            used_by=("atoms.lamb_orders.b40",),
+        ),
+        Setting(
+            name="lamb_two_loop_moment",
+            value=_two_loop_moment(),
+            meaning="Put in (run 2704): the electron's anomalous moment at two loops in units of (alpha/pi)^2: "
+                    "197/144 + zeta(2)/2 - 3 zeta(2) ln2 + (3/4) zeta(3) (Petermann 1957, Sommerfield 1957); "
+                    "-a2/(kappa (2l + 1)) of B40 on every level",
+            kind="put in",
+            used_by=("atoms.lamb_orders.b40",),
+        ),
+        Setting(
+            name="hydrogen_scale",
+            value="alpha and m_e",
+            meaning="Put in (run 2704): the scale of hydrogen's levels in the Lamb-shifted rows. 'alpha and m_e' (the "
+                    "default): alpha^2 m_e/2 from the measured alpha and the PDG's m_e. 'Rydberg constant': CODATA's "
+                    "R_inf read as one measured input for the overall scale (alpha still enters the corrections); "
+                    "partly circular against NIST's hydrogen table, since CODATA fits R_inf chiefly from hydrogen and "
+                    "deuterium spectroscopy",
+            kind="put in",
+            used_by=("atoms.lamb.rydberg_scale",),
+        ),
+        Setting(
+            name="law_one_loop_binding",
+            value={
+                "A62_s": -1,
+                "A61_s": (Fraction(28, 3), Fraction(-601, 180), Fraction(-77, 45)),   # x ln2, constant, x 1/n^2
+                "A61_p": (Fraction(2, 15), Fraction(1, 3)),                            # (1 - 1/n^2)(2/15 + d_j1/2 /3)
+                "A61_l": (96, -32),                                                    # (96 n^2 - 32 l(l + 1))/(...)
+                "G_SE": {(0, 1): {1: -30.290240, 2: -31.185150, 3: -31.04770, 4: -30.9120, 6: -30.711, 8: -30.606},
+                         (1, 1): {2: -0.97350, 4: -1.1640}, (1, 3): {2: -0.48650, 4: -0.6090}},
+                "V61_s": Fraction(-2, 15),
+                "G_VP": {(0, 1): {1: -0.618724, 2: -0.808872, 3: -0.814530, 4: -0.806579, 6: -0.791450,
+                                  8: -0.781197},
+                         (1, 1): {2: -0.064006, 4: -0.080007}, (1, 3): {2: -0.014132, 4: -0.017666}},
+                "wichmann_kroll_s": (Fraction(19, 45), Fraction(-1, 27)),               # 19/45 - pi^2/27
+            },
+            meaning="Borrowed (run 2704; CODATA 2010, Mohr, Taylor and Newell, Rev. Mod. Phys. 84, 1527, eqs. 37-49, "
+                    "Tables VI and VIII): the one-loop Lamb shift at alpha (Z alpha)^6, the electron's own light "
+                    "A62 L^2 + A61 L + G_SE and the screening pairs V61 L + G_VP + Wichmann-Kroll; keys (l, 2j), n",
+            kind="borrowed",
+            used_by=("atoms.lamb_orders.one_loop_six", "atoms.lamb_orders.a61"),
+            to_find="the electron meeting its own light beyond the leading order, from the walk with its light "
+                    "(Bethe's logarithm is computed already; G_SE is the all-order remainder)",
+        ),
+        Setting(
+            name="law_two_loop_binding",
+            value={
+                "B50_s": -21.55447,
+                "B63_s": Fraction(-8, 27),
+                "B62_s": (Fraction(16, 9), Fraction(71, 60)),   # (16/9)[71/60 - ln2 + H_(n-1) - ln n - 1/n + 1/(4n^2)]
+                "B61_s": {1: 48.95859024, 2: 41.06216431, 3: 38.904222, 4: 37.909514, 6: 36.963391, 8: 36.504940},
+                "B60_s": {1: -81.3, 2: -66.2, 3: -63.0, 4: -61.3, 6: -59.3, 8: -58.3},
+            },
+            meaning="Borrowed (run 2704; CODATA 2010 eqs. 52-63, Tables IX and X): the two-loop Lamb shift beyond B40 on "
+                    "s levels, B50 (Z alpha) + (Z alpha)^2 (B63 L^3 + B62 L^2 + B61 L + B60); 0.30 MHz at 1s from B50",
+            kind="borrowed",
+            used_by=("atoms.lamb_orders.two_loop",),
+            to_find="the electron's two meetings with its own light, bound (the two-loop binding corrections)",
+        ),
+        Setting(
+            name="law_salpeter_recoil",
+            value={
+                "bracket": (Fraction(1, 3), Fraction(-8, 3), Fraction(-1, 9), Fraction(-7, 3)),  # log, ln k0, 1, a_n
+                "D60_s": Fraction(-7, 2),                                                        # 4 ln2 - 7/2
+                "radiative": (Fraction(35, 36), Fraction(-448, 27), Fraction(2, 3)),
+            },
+            meaning="Borrowed (run 2704; Salpeter 1952, CODATA 2010 eqs. 28-33 and 79): the recoil at (Z alpha)^5 m^2/M "
+                    "[(1/3) d_l0 ln (Z alpha)^-2 - (8/3) ln k0 - (1/9) d_l0 - (7/3) a_n - ...], its next order D60 "
+                    "(Z alpha)^6 m^2/M, and the radiative recoil alpha (Z alpha)^5 m^2/M [6 zeta(3) - 2 pi^2 ln2 + "
+                    "35 pi^2/36 - 448/27 + (2/3) pi Z alpha L^2]; 2.41 MHz at hydrogen's 1s",
+            kind="borrowed",
+            used_by=("atoms.lamb_orders.salpeter", "atoms.lamb_orders.recoil_six", "atoms.lamb_orders.radiative_recoil"),
+            to_find="the two-body walk's recoil beyond Barker and Glover (the proton's own walk exchanging light)",
         ),
         Setting(
             name="scoreboard_close",
@@ -985,6 +1093,40 @@ def _make_defaults() -> dict[str, Setting]:
             kind="interpretation",
             used_by=("machine.tick.tick_matrix", "machine.tick.stack_level_after"),
         ),
+        Setting(
+            name="echo_surface",
+            value="none",
+            meaning="Is there a reflecting last place outside the dark sphere's clock stop? 'none': modes continue through "
+                    "the stop (CRY-NEW-424), no echoes; 'one link': a last place echo_surface_links links (a link the "
+                    "Planck length) outside the stop sends a share R back (run 2705)",
+            kind="interpretation",
+            used_by=("spacetime.echoes.echo_amplitudes", "spacetime.echoes.echo_delay_seconds"),
+        ),
+        Setting(
+            name="echo_surface_links",
+            value=1,
+            meaning="the proper distance of the last place from the clock's stop, in links (a link the Planck length; "
+                    "old map STA-065 has a cell at 1.311 Planck lengths); used when echo_surface = 'one link' (run 2705)",
+            kind="put in",
+            used_by=("spacetime.echoes.echo_delay_seconds",),
+        ),
+        Setting(
+            name="spinning_exterior",
+            value="kerr",
+            meaning="the spinning dark sphere's outside at all strengths: 'kerr', Kerr's form in Boyer-Lindquist "
+                    "coordinates, put in; the package derives only its far part, g_t phi = -2J sin^2(theta)/r, from "
+                    "the boosted rest field of a turning ring (run 2706)",
+            kind="put in",
+            used_by=("spacetime.spinning.kerr_ringdown", "spacetime.spinning.clock_stop"),
+        ),
+        Setting(
+            name="echo_reflectivity",
+            value="thermal",
+            meaning="the surface's amplitude reflectivity: 'thermal', R = exp(-TURN omega/(2 kappa)), the square root of "
+                    "the weight between a mode's two possibilities (CRY-NEW-424); or 'full', R = 1 (run 2705)",
+            kind="interpretation",
+            used_by=("spacetime.echoes.echo_amplitudes",),
+        ),
     ]
     for e in entries:
         assert e.kind in _VALID_KINDS, e
@@ -1079,13 +1221,22 @@ def _prices() -> dict[str, NumberClass]:
         "gravity_halvings": NumberClass("whole", 120, "120 = the body"),
         "universe_combinations": NumberClass("whole", 1920, "1920"),
         "scoreboard_close": NumberClass("rational", Fr(1, 1000), "1/1000: one part in a thousand"),
+        "echo_surface_links": NumberClass("whole", 1, "1 link"),
         "lamb_form_factor_slope": NumberClass("rational", Fr(11, 24), "11/24"),
         "lamb_anomalous_moment": NumberClass("rational", Fr(3, 8), "3/8"),
         "lamb_next_order": NumberClass("modem", 4 * (1 + 11 / 128 - math.log(2) / 2) + 5 / 48,
                                        "4(1 + 11/128 - ln2/2) + 5/48"),
+        "lamb_two_loop_kallen_sabry": NumberClass("rational", Fr(-82, 81), "-82/81"),
+        "lamb_two_loop_slope": NumberClass("modem", -4819 / 5184 - 49 / 72 * _zeta(2) + 3 * _zeta(2) * math.log(2)
+                                           - 3 / 4 * _zeta(3),
+                                           "-4819/5184 - (49/72) zeta(2) + 3 zeta(2) ln2 - (3/4) zeta(3)"),
+        "lamb_two_loop_moment": NumberClass("modem", 197 / 144 + _zeta(2) / 2 - 3 * _zeta(2) * math.log(2)
+                                            + 3 / 4 * _zeta(3),
+                                            "197/144 + zeta(2)/2 - 3 zeta(2) ln2 + (3/4) zeta(3)"),
+        "hydrogen_scale": NumberClass("switch"),
         **{n: NumberClass("switch") for n in ("body_reads_own_field", "moving_source_reading", "lens_plane", "link_order", "world_meeting", "modem_placement", "net_potential", "coulomb_attraction", "jaynes_1s_target", "place_order",
                                                "observer_directions_continuous", "walk_turn_in_clock",
-                                               "turn_inside_each_possibility", "tick_element", "one_i",
+                                               "turn_inside_each_possibility", "tick_element", "one_i", "echo_surface", "echo_reflectivity", "spinning_exterior",
                                                "reading_direction_is_hopf_image")},
     }
 

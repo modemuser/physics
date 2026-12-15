@@ -13,6 +13,8 @@ diagonal (d = 0); the missing piece is each family's own entry, d, of size sqrt2
 
   F0a  the form is forced by the family cycle; the Dirac table is the circulant with d = 0, arg c = turn/12;
   F0b  Q = (1 + 2|c|^2/d^2)/3: Koide's 2/3 is equipartition of the staying part d 1 and the moving part;
+  F0c  Foot's angle (1994): cos^2 of the angle between the root masses and (1, 1, 1) is 1/(3Q), so Q = 2/3 is that
+       angle at the event of two's own, arccos s, a quarter of the half turn;
   F1   the circulant law, exactly;
   F2   the family triangle x + lambda_j (run 2603) made into tables: the real Gram, the Hermitian Gram, the Gram with
        the tick's hand, and the centre-and-arm table |x| 1 + |lambda| (u P + conj(u) P^-1), each with its Q;
@@ -21,7 +23,7 @@ diagonal (d = 0); the missing piece is each family's own entry, d, of size sqrt2
   F5   the masses that follow, leptons and quarks, one round.
 
 The targets (particles.measured through quark_angle): T1 Koide's Q, T2 Brannen's phase, T3 the lepton ratios, T4 the
-order with the states on the families, T5 the down quarks, T6 the up quarks.
+order with the states on the families, T5 the down quarks, T6 the up quarks, T7 Foot's angle.
 
 Run: python -m physics.tests.particles.test_koide_table
 """
@@ -140,6 +142,19 @@ def test_koide_is_equipartition_of_staying_and_moving() -> None:
     assert _zero(K.staying_weight(E) - 3) and _zero(K.moving_weight(E) - 6 * s ** 2)
     E2 = K.event_of_two(1)
     assert _zero(K.staying_weight(E2) - K.moving_weight(E2))
+
+
+def test_foots_angle_is_the_event_of_twos_angle() -> None:
+    """Foot (hep-ph/9402242): the angle theta between (sqrt m_k) and the symmetric vector (1, 1, 1) has
+    cos^2 theta = (sum sqrt m)^2 / (3 sum m) = 1/(3Q), for every circulant. At Q = 2/3, cos theta = s, the event of
+    two's weight, so theta is the event of two's angle, a quarter of the half turn; the leptons' table sits there."""
+    d, a, g = sp.symbols("d a g", positive=True)
+    T = K.circulant(d, a * K.spiral_exact(g / alphabet.turn_exact()))
+    roots = [K.circulant_eigenvalue(d, a * K.spiral_exact(g / alphabet.turn_exact()), k) for k in range(3)]
+    assert _zero(K.foot_cos_squared(roots) - 1 / (3 * K.koide_q(T)))
+    assert _zero(K.foot_cos_squared(roots).subs(a, d / sp.sqrt(2)) - K.half_share() ** 2)
+    assert _zero(K.event_angle() - alphabet.half_turn_exact() / 4)
+    assert abs(K.foot_angle(K.root_masses("leptons")) - float(K.event_angle())) < 1e-12
 
 
 # ---- F2: the family triangle as tables -----------------------------------------------------------------------------
@@ -279,6 +294,17 @@ def test_T3_the_lepton_mass_ratios() -> None:
     e, mu, tau = K.masses("leptons")
     for p, m in zip((mu / e, tau / mu), _measured_lepton_ratios()):
         assert abs(p / m - 1) < 1e-3
+
+
+def test_T7_foots_angle_for_the_charged_leptons() -> None:
+    """Target (PDG, Foot 1994): the angle between the measured (sqrt m_e, sqrt m_mu, sqrt m_tau) and (1, 1, 1) is the
+    event of two's angle, within two errors (the error carried from Koide's Q)."""
+    t = QA.triple("leptons")
+    q_err = 2 * t.r * t.r_err / 3
+    measured = K.foot_angle([math.sqrt(PM.mass(pid).value) for pid in QA.TRIPLES["leptons"]])
+    theta = lambda q: math.acos(math.sqrt(1 / (3 * q)))
+    err = abs(theta(t.Q + q_err) - theta(t.Q))
+    assert abs(measured - float(K.event_angle())) <= N_SIGMA * err
 
 
 @expected_failure("every mass state of a circulant is a mode of the family cycle, share 1/3 on each family: no state "

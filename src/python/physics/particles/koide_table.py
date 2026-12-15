@@ -292,6 +292,23 @@ def half_share() -> sp.Expr:
     return root
 
 
+def event_angle() -> sp.Expr:
+    """The event of two's own angle: its weight s on staying and on swapping is cos of it, arccos s."""
+    return sp.acos(half_share())
+
+
+def foot_cos_squared(roots: Sequence) -> sp.Expr:
+    """Foot's reading (hep-ph/9402242): cos^2 of the angle between the root masses and the symmetric vector
+    (1, ..., 1), (sum r)^2 / (n sum r^2); it is 1/(n Q)."""
+    return sp.simplify(sp.expand_complex(sum(roots) ** 2) / (len(roots) * sp.expand_complex(sum(r ** 2 for r in roots))))
+
+
+def foot_angle(roots: Sequence[float]) -> float:
+    """Foot's angle in radians, numerically."""
+    v = np.asarray(roots, dtype=float)
+    return float(np.arccos(v.sum() / (math.sqrt(len(v)) * np.linalg.norm(v))))
+
+
 def event_of_two(u) -> sp.Matrix:
     """s [[1, conj(u)], [u, -1]]."""
     return half_share() * sp.Matrix([[1, sp.conjugate(u)], [u, -1]])

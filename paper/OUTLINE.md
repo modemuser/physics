@@ -20,6 +20,9 @@ subtitle *Einstein, Dirac, Schrödinger and Bell on one ladder, from quarks to w
 - A test is written `<module under physics.tests>::<function>`, e.g. `laws.test_laws::test_CRY_088_dirac`. Every test
   named here was run on 15 Dec and passes (or, in section 6, returns its expected failure).
 - Records are ids of `registry/results/crystal.jsonl` (`CRY-nnn`, `CRY-NEW-nnn`).
+- Symbols, one meaning each in all four levels (15 Dec, from the letter's writers): $\theta$ the modem's latitude,
+  $\vartheta$ E8's highest root, $\eta$ the rapidity ($u = \tanh\eta$), $\varphi$ the golden ratio, $r$ the isotropic
+  radius, $R = r\psi^2$ the areal one, $b$ the day vector, $\beta_d$ a brightness, $w$ for $1/R$ in the orbit equation.
 - "Not yet tied" lists what a section wants to say but cannot yet: no passing test and no Lean record. Writers leave
   it out of the text or say it as open.
 
@@ -51,7 +54,7 @@ $E_9$, where counts become a rapidity; signature $(3,1)$ at $E_{12}$ on four nul
   `e8.test_series_overview::test_the_one_gives_every_quantity_one`.
 - Every root of $E_8$ is an image of the chronon (one root and its opposite) under the reflections. Lean CRY-036.
 - The modem's identities: $u = \omega - \alpha = \sin\theta = \tanh\varphi$, $N = \alpha/\omega = e^{-2\varphi}$,
-  $\psi^2 = (2\omega)^2$, $N\psi^2 = 4\alpha\omega = \cos^2\theta$, over any field. Lean CRY-1583; computed CRY-1508.
+  $\psi^2 = (2\omega)^2$, $N\psi^2 = 4\alpha\omega = \cos^2\theta$. The algebraic ones hold over any field. Lean CRY-1583; computed CRY-1508.
   `test_paper::test_hinge_identities_CRY_1508`, `test_paper::test_coxeter_polynomial_and_the_one_function_through_nine_CRY_1508`.
 - The amplitude $\sqrt\alpha + i\sqrt\omega = e^{i\lambda}$, its square $i e^{i\theta}$. Lean CRY-1313.
 - Velocities add as rapidities add, clock rates multiply. Lean CRY-1352, CRY-1356.
@@ -256,7 +259,7 @@ its radiation follows Page's curve.
 
 **Claims:**
 
-- With $u = M/2\rho$ harmonic outside a source, clock and ruler give Schwarzschild's metric in isotropic coordinates.
+- With $u = M/2r$ harmonic outside a source, clock and ruler give Schwarzschild's metric in isotropic coordinates.
   Lean CRY-188, CRY-1668, CRY-1700. `laws.test_laws::test_CRY_188_schwarzschild_from_the_shares`,
   `test_paper::test_gravity_clock_ruler_and_schwarzschild_CRY_188`.
 - Newton's gravity for a slow body, and Newton's force between two bodies of any masses. Lean CRY-083, CRY-833.
@@ -429,16 +432,8 @@ $$\sin^2\Omega = \sin^2 m + \cos^2 m\,\frac{1 - \cos k_x\cos k_y\cos k_z}{2} \to
 **Notes for the book:** "The cube of physics": the quantum corner $\hbar$ and the empty corner $G\,\hbar$, now partly
 reached by the two-body phase.
 
-**Not yet tied:**
-
-- The singlet's correlation written as $-\,a\cdot b$: the package tests $\cos 2(a - b)$ on the real pair
-  (`quantum.correlation`); no test states $-\,a\cdot b$ for directions on the sphere. Wanted: a test of the Hopf image's
-  correlation (CRY-2041, computed, no test).
-- Fock's sphere: the chronon squared as $(p_0; \mathbf p)$ is Fock's point, and the net's 1s, 2s, 2p are Fock's
-  harmonics with Pauli's Runge–Lenz vector turning 2s into 2p. Records CRY-1995 (computed), CRY-2077, CRY-2078
-  (computed in digits); no test and no Lean.
-- Real against complex quantum theory at $6\sqrt2$ with one shared $i$: CRY-854, CRY-857 (computed); no test
-  (`NOT_TESTED.md`, H-012).
+**Not yet tied:** none of the abstract's sentences here: $-\,a\cdot b$ is CRY-NEW-429 (`quantum.singlet`), Fock's
+sphere CRY-NEW-430 (`light.fock`), both tested since 15 Dec.
 
 ---
 
@@ -554,7 +549,7 @@ The ledger of put-ins, the expected failures grouped, and how to check every cla
 
 Count: 5 claims.
 
-**The ledger** (`python -m physics.config --ledger`; 15 Dec): 84 Settings: 40 put in, 17 interpretation, 11 borrowed,
+**The ledger** (`python -m physics.config --ledger`; 15 Dec): 86 Settings: 42 put in, 17 interpretation, 11 borrowed,
 6 found, 6 numerics, 4 given. The put-ins, grouped for the text:
 
 - The walk and the atom: `mass_angle` ($\pi/4$, a turn/8), `a_B` (4), `g` ($\pi/4$), `fk_alpha` (1/4),
@@ -597,8 +592,7 @@ which link order) and prints it in full in the sheets (below).
   `::test_c_gives_the_nuclides_beside_a_closure_their_two_plus`, `::test_c_gives_the_actinides_their_two_plus`,
   `::test_c_gives_the_doubly_closed_and_the_lightest_their_two_plus`, `::test_c_gives_zirconium_96_and_98_their_two_plus`.
 - F. The atoms (1): `atoms.test_valence::test_every_ground_multiplicity_comes_from_the_package`.
-- G. The abstract's own guard (1): `test_abstract::test_every_claim_has_a_passing_test` (fails while a claim of the
-  abstract says TODO: today $-a\cdot b$ and Fock's sphere, section 4).
+- G. (gone, 15 Dec: the abstract's guard passes since the singlet and Fock's sphere were tied.)
 
 The abstract names A (the quark masses), B (Cabibbo's angle) and E (the light nuclei) as not yet reached.
 

@@ -1,0 +1,52 @@
+% 4-quantum: the letter's section 4, from paper/OUTLINE.md (15 Dec). Tests: quantum/test_born.py, quantum/test_singlet.py,
+% light/test_fock.py, laws/test_laws.py (CRY-064, 088, 090, 096, 097, 098, 100, 102, 161, 171), light/test_kernel.py,
+% atoms/test_binding.py.
+\section{Quantum}
+
+Read at a meeting, the modem gives Born's rule and the singlet's correlation $-\,a\cdot b$; Fock's projection of momentum space gives hydrogen's levels; and the walk on the four links of section~1 has Dirac's and Schr\"odinger's equations as its limits.
+
+\paragraph{Born's rule.} Written in orthonormal coordinates, the tick is an orthogonal map of the eight dimensions of $E_8$: of all the sums $\sum_i |x_i|^p$ it keeps only the one with $p = 2$ \mk{C CRY-NEW-111}. What is read is therefore a function of squares, and $E_8$ says which. Its 240 roots lie on 120 lines, and these hold 2025 frames of eight mutually orthogonal lines; the frame sums have rank 85, and the readings $f$ that add to one on every frame form a space of dimension 36, exactly the quadratic forms,
+\[
+f(L) = e_L^{T} M\, e_L, \qquad \sum_{L \in \text{frame}} f(L) = \operatorname{tr} M = 1,
+\]
+which is Gleason's theorem~\cite{gleason1957} on $E_8$'s own lines \mk{L CRY-096; C CRY-NEW-111}. Certainty does not yet follow: a reading that is certain on a state $\psi$ and never below nothing on the lattice's lines may still depart from $\psi\psi^{T}$, by $\tfrac12$ in the operator norm on the roots, and the departure narrows with each further shell of the lattice without closing. Only every direction forces $M = \psi\psi^{T}$, and with it Born's rule~\cite{born1926}, $p(\psi \to \phi) = |\langle \phi | \psi \rangle|^2$ \mk{C CRY-NEW-111}. That the observer's directions are continuous is put in \mk{P CRY-2030}. With squares of amplitudes the third-order interference term of Sorkin's three-slit test~\cite{sorkin1994} is nought, and with fourth powers it is not \mk{L CRY-161}.
+
+\paragraph{The singlet's correlation.} A chronon is a quaternion $q = q_0 + q_1 e_x + q_2 e_y + q_3 e_z$; its left and right products, $L(p)\,q = pq$ and $R(p)\,q = qp$, are tables of whole numbers. Hopf's square~\cite{hopf1931} takes a chronon to a direction, and its $e_x$ part is the modem's $u$:
+\[
+h(q) = \operatorname{Im}\big(\bar q\, e_x\, q\big), \qquad |h| = |q|^2, \qquad h_x = (q_0^2 + q_1^2) - (q_2^2 + q_3^2) = \omega - \alpha = u .
+\]
+The reading along a unit direction $n$ is a symmetric involution of the chronon's four numbers whose mean is that direction's part of the Hopf square,
+\[
+A_n = -\,L(e_x)\,R(n), \qquad A_n^{T} = A_n, \qquad A_n^2 = 1, \qquad \langle q, A_n q\rangle = h(q)\cdot n ,
+\]
+and a turn $q \mapsto q\bar g$ turns $h$ by $g\,\cdot\,g^{-1}$, two to one: a turn of the sphere by an angle is a turn of the chronon by half of it \mk{C CRY-NEW-429}. The pair at a meeting is the event of two's difference channel on the chronons $q_1 = 1$ and $q_2 = e_y$,
+\[
+D = \tfrac{1}{\sqrt2}\,\big(q_1 \otimes q_2 - q_2 \otimes q_1\big), \qquad \big(L(e_x)\otimes 1\big) D = \big(1 \otimes L(e_x)\big) D ,
+\]
+kept by the one $i$ (the second equation). Turning both chronons by one $g$ leaves it as it is, so what is read depends on $a\cdot b$ alone. Read along $a$ and $b$ by Born's rule as a quadratic form, with $\Pi_n^{x} = (1 + x A_n)/2$ for the outcomes $x = \pm1$,
+\[
+P(x, y \,|\, a, b) = \big\langle D,\ (\Pi_a^{x} \otimes \Pi_b^{y})\, D \big\rangle = \frac{1 - xy\, a\cdot b}{4}, \qquad E(a, b) = \sum_{x,y} xy\, P = -\,a\cdot b ,
+\]
+for every pair of directions, each outcome alone at $\tfrac12$, and the CHSH sum reaches $2\sqrt2$ \mk{C CRY-NEW-429}. This is Bell's correlation~\cite{bell1964} at Tsirelson's bound~\cite{clauser1969,tsirelson1980}, which no four symmetric involutions on a pair exceed \mk{L CRY-097}, above Bell's local bound $2$ \mk{L CRY-740}. The rebit pair, with its correlation $\cos 2(a - b)$ \mk{L CRY-100}, is the same law on the chronons $1$ and $e_y$ alone: its reading at a polarisation angle $a$ is the reading along $\cos 2a\, e_x + \sin 2a\, e_z$, so a polarisation angle $a$ is a spin direction at $2a$, the Hopf square doubling the angle, and $\cos 2(a-b)$ is $-\,a\cdot b$ with the first direction turned half round $e_y$ \mk{C CRY-NEW-429}. Two things are put in, each counted once. The first is one $i$ for all walkers \mk{P CRY-857}: without it the pair is real and $E = -a_x b_x - a_z b_z$, the direction $e_y$ reads nothing. The second is that a direction of space at $E_{12}$ is the Hopf image of the reading chronon, by the same turn of axes at both ends \mk{P CRY-2037}: a mirror at the far end gives $-a_x b_x + a_y b_y - a_z b_z$. That both outcomes are read where the two meet, while the far ends only turn what passes, is adopted, not derived \mk{P QUA-089}.
+
+\paragraph{No signalling, no cloning.} Nothing done to one half of a pair changes what is read at the other: for every real $\psi$ on two copies of the links, every reading $A$ and every orthogonal $U$ on one copy, $\langle (1\otimes U)\psi, (A \otimes 1)(1 \otimes U)\psi \rangle = \langle \psi, (A\otimes 1)\psi \rangle$ \mk{L CRY-098}~\cite{ghirardi1980}, and the tick is such a $U$, orthogonal \mk{L CRY-064}; on the singlet each outcome alone is $\tfrac12$ whatever the far direction \mk{C CRY-NEW-429}. And no orthogonal map on two copies of the links with a spare register copies every state: two unit states with overlap $c$, $0 < c < 1$, would need spare states with overlap $1/c > 1$ \mk{L CRY-102}~\cite{wootters1982,dieks1982}.
+
+\paragraph{The walk's limits.} The walk of section~1 holds Dirac's equation: its turns generate the Clifford algebra $Cl(1,3)$ of Dirac's matrices~\cite{dirac1928} and its mass shell holds exactly \mk{L CRY-088}, a full turn of the walker is $-1$, spin one half \mk{L CRY-171}, and its slow limit is Schr\"odinger's free equation~\cite{schrodinger1926}, with a proven remainder \mk{L CRY-090}.
+
+\paragraph{Fock's sphere and hydrogen's levels.} A body of mass $\mu$ bound by $-k/r$ obeys, in momentum space,
+\[
+\Big(\frac{p^2}{2\mu} - E\Big)\,\phi(\mathbf p) = \frac{k}{2\pi^2} \int \frac{\phi(\mathbf p')}{|\mathbf p - \mathbf p'|^2}\, d^3p' .
+\]
+With $p_0^2 = -2\mu E$, Fock~\cite{fock1935} projects momentum space stereographically onto the sphere $S^3$, $\xi = \big(2p_0\,\mathbf p,\ p_0^2 - p^2\big)/(p_0^2 + p^2)$, and the projection is conformal: $|\mathbf p - \mathbf p'|^2 = (p_0^2 + p^2)(p_0^2 + p'^2)\,|\xi - \xi'|^2/4p_0^2$ and $d^3p = \big((p_0^2 + p^2)/2p_0\big)^3 d\Omega$, exactly. With $\Phi(\xi) = (p_0^2 + p^2)^2 \phi(\mathbf p)$ the equation becomes one on the sphere,
+\[
+\Phi = \frac{k\mu}{p_0}\, K\Phi, \qquad K\Phi(\xi) = \frac{1}{2\pi^2} \int \frac{\Phi(\xi')}{|\xi - \xi'|^2}\, d\Omega' .
+\]
+$K$ depends on $\xi\cdot\xi'$ alone, so it commutes with the turns $SO(4)$ of the sphere; on the harmonics of degree $n - 1$, where the sphere's Laplacian is $-(n^2 - 1)$, it is $1/n$, so $K = (1 - \Delta_{S^3})^{-1/2}$ and the Coulomb equation is the sphere's Laplacian. Hence $k\mu/p_0 = n$ and
+\[
+E_n = -\frac{p_0^2}{2\mu} = \frac{E_1}{n^2}, \qquad E_1 = -\frac{\mu k^2}{2},
+\]
+each level holding the $n^2$ harmonics of degree $n - 1$, which the turns of space split into $l = 0, 1, \dots, n - 1$, as Pauli~\cite{pauli1926} and Bargmann~\cite{bargmann1936} found. Fock's forms solve the momentum equation at these levels (checked to $n = 3$) and not between them, and a quarter turn of the sphere in the plane of $\xi_z$ and $\xi_4$ carries the 2s into the 2p, one $SO(4)$ multiplet \mk{C CRY-NEW-430}. The sphere's fourth coordinate is the modem's: with $p/p_0 = e^{-\eta}$,
+\[
+\xi_4 = \tanh\eta = \sin\theta = u, \qquad |\vec\xi\,| = \cos\theta = \operatorname{sech}\eta ,
+\]
+so the levels are shifts by $\ln n$ along Mercator's cylinder; and Fock's point is the square of the chronon $\chi_p = (p_0 + \mathbf p)/|p_0 + \mathbf p|$, whose shares $\omega = \chi_0^2$ and $\alpha = |\vec\chi|^2$ give $\omega - \alpha = \xi_4$ and $4\alpha\omega = |\vec\xi\,|^2$ \mk{C CRY-NEW-430}. That an atom's momentum is read as such a chronon is a reading. The derivation takes the Coulomb equation above as given: its $1/r$ is found, the shape of the walk's own kernel, while its strength, the coupling, and the mass are put in; what the sphere gives from it is the levels and their $n^2$. On the net itself, the walk's own kernel binds a light walker to a fixed heavy one with levels $\tfrac14$ and $\tfrac19$ of the ground level in the limit of a large atom, the coupling put in \mk{D CRY-2071}. Dirac's Coulomb levels are the electron's mass read through the projection, $E = m\cos\theta$, at a speed $u = \sin\theta$ that on the circular levels is Bohr's, $Z\alpha_{\rm em}/n$; measured from the ground state, every hydrogen-like level that NIST lists lies below them by a difference of Lamb shifts, which Dirac's levels do not have, with $\alpha_{\rm em}$ and the reduced mass put in \mk{D CRY-NEW-258}.

@@ -1,0 +1,47 @@
+% 5-masses: the letter's section 5 (15 Dec), from paper/OUTLINE.md section 5. Records CRY-NEW-427 (koide_table),
+% CRY-NEW-428 (colour_table), CRY-NEW-425 (rolling triangle), CRY-NEW-422 (family triangle), CRY-NEW-390 (the phase),
+% CRY-664, CRY-731 (Lean), CRY-843. Numbers: physics.particles.koide_table.lepton_ratios(), measured_lepton_ratios(),
+% lepton_ratio_deviation(), phase(); the quarks' asks from colour_table.asks() and quark_angle.triple(..., "common").
+\section{The masses}\label{sec:masses}
+
+\paragraph{The form is forced.} The fused hour of section~2 carries the three family weights round, $1 \to 2 \to 3 \to 1$: on the families it is a turn of three, $P$, with $P^3 = 1$ \mk{C CRY-NEW-427}. A table of the three families that this cycle leaves alone has no freedom of form: every Hermitian $3\times3$ table with $TP = PT$ is a circulant,
+\[
+T = d\,1 + c\,P + \bar c\,P^{-1}, \qquad \sqrt{m_k} = d + 2|c|\cos\!\Big(\delta + \frac{2\pi k}{3}\Big), \qquad \delta = \arg c,\quad k = 0, 1, 2,
+\]
+its eigenvalues taken on the cycle's three modes $v_k = (e^{-2\pi i jk/3})_j$ \mk{C CRY-NEW-427}. With a mass the square of an eigenvalue, as in Koide's relation, this is Koide's form with Brannen's phase~\cite{koide1982,koide1983,foot1994,brannen2006}; here it follows from the cycle. Since $\operatorname{tr}T = 3d$ and $\operatorname{tr}T^2 = 3d^2 + 6|c|^2$,
+\[
+Q = \frac{\sum_k m_k}{\big(\sum_k \sqrt{m_k}\big)^2} = \frac{\operatorname{tr}T^2}{(\operatorname{tr}T)^2} = \frac{1 + 2|c|^2/d^2}{3} = \frac{1 + \text{moving}/\text{staying}}{3},
+\]
+where the staying part $d\,1$ weighs $3d^2$ and the moving part $cP + \bar cP^{-1}$ weighs $6|c|^2$ (squared Frobenius norms). Koide's $Q = 2/3$ is $|c|/d = 1/\sqrt2$: staying weighs as much as moving \mk{C CRY-NEW-427}. This is Foot's geometric reading~\cite{foot1994}: with $\theta$ the angle between $(\sqrt{m_e}, \sqrt{m_\mu}, \sqrt{m_\tau})$ and $(1, 1, 1)$, $\cos^2\theta = (\sum_k\sqrt{m_k})^2/(3\sum_k m_k) = 1/(3Q)$, so Koide's relation is $\theta = \pi/4$. The part along $(1,1,1)$ is the staying part, of squared length $3d^2$, the part across it the moving part, $6|c|^2$, and equal parts make the angle $\pi/4$ \mk{C CRY-NEW-427}.
+
+\paragraph{The table: three events of two.} An event of two on a pair of families is the Hermitian involution $H = s\begin{pmatrix} 1 & \bar u \\ u & -1\end{pmatrix}$, $|u| = 1$; done twice it gives back what went in, $H^2 = 1$, and that fixes $s^2 = 1/2$, the half share. Summed round the cycle, with the idle family carrying the identity,
+\[
+H_{12} + H_{23} + H_{31} = 1 + s\,\big(uP + \bar u P^{-1}\big), \qquad s^2 = \tfrac12 \ \Longrightarrow\ Q = \tfrac23 \quad\text{for every phase}
+\]
+\mk{L CRY-664, CRY-731; C CRY-NEW-427}. The same table is the family triangle's. Each left-handed kind is a triangle $x + \lambda_j$ whose centre $x$ stands off the family plane, with $|x|^2 = 2|\lambda|^2 = 4/3$ \mk{C CRY-NEW-422}; the centre on the diagonal and the arm on each hand, $|x|\,1 + |\lambda|\,(uP + \bar uP^{-1})$, is the events' table times $|x|$ \mk{C CRY-NEW-427}. The event's half share and the triangle's $|\lambda|/|x|$ are one number, $1/\sqrt2$, from two counts: two families in a pair, three in the cycle. The staying part is the centre the three families share. This is the reason behind Foot's angle: each event weighs staying and swapping by the same $s = 1/\sqrt2 = \cos(\pi/4)$, so his $\pi/4$ is the event of two's own angle, and the same $s$ caps the quarks below.
+
+\paragraph{The phase, and the lepton ratios.} A Dirac mass joins a doublet root $a$ to a singlet root $b$ of the same charge exactly when $b - a$ is a standing root. Every joined lepton pair, fused into one vector, has $|u| = 1/3$, and the phase is the observer's angle there,
+\[
+\delta = \alpha\omega = \frac{1 - u^2}{4} = \frac29 \qquad \big(|u| = \tfrac13\big)
+\]
+\mk{C CRY-NEW-390, CRY-NEW-427}. Two choices enter, and we name both. The phase is read in radians, a count read as an arc, so that $\delta/2\pi$ is no ratio of whole numbers: an interpretation. And the ratio of staying to moving is chosen with the table: of the triangle's tables only the events' table has $Q = 2/3$, its Gram tables giving $1/2$ and $5/9$; this choice is an interpretation counted once \mk{P CRY-NEW-427}. With them, and no amplitude put in, the table at $\delta = 2/9$ gives
+\[
+\frac{m_\mu}{m_e} = 206.770, \qquad \frac{m_\tau}{m_\mu} = 16.818,
+\]
+against the measured $206.768$ and $16.8177$~\cite{pdg2026}, the larger relative deviation $2.0\times10^{-5}$, within $10^{-4}$ \mk{D CRY-NEW-427}. Koide's $Q$ of the measured charged leptons is met within two standard errors, and Brannen's phase within $10^{-4}$ \mk{D CRY-NEW-427}. Koide's $2/3$ with the electron and the muon gives the $\tau$ mass within one standard error of its measured value \mk{D CRY-843}.
+
+\paragraph{Mass states are the cycle's modes.} Every eigenvector of a circulant is a mode $v_k$ of the cycle, with an equal share, $1/3$, on each family; at $\delta = 2/9$ the heaviest, the $\tau$, is the symmetric mode $(1, 1, 1)$ \mk{C CRY-NEW-427}. The table gives the three masses but sets no state on a family; the order with each charged lepton on its own family stays a target, a failing test \mk{CRY-NEW-427}.
+
+\paragraph{Phases alone cannot split the families.} The package's Dirac table is the circulant without its diagonal: $d = 0$, entries of one size $a$, cycle invariant $-1$, $\arg c = 2\pi/12$ \mk{C CRY-NEW-427}. For any table with zero diagonal, entries of one size and cycle invariant $e^{2\pi i\psi}$,
+\[
+m_k = 2a\,\Big|\cos\frac{2\pi(\psi + k)}{6}\Big|, \qquad Q \le \tfrac12, \qquad \frac{m_\text{heaviest}}{m_\text{middle}} \le 2 \quad\text{for every } \psi
+\]
+\mk{C CRY-NEW-425}. The triangle rolling in the pentagon, the tick with its clock of two silenced ($R = W^{16}$, of order 15), gives the families three phases of one size; but its loop of families is one whole roll, the cycle invariant stays $-1$, and the masses stay $(0, r, r)$ \mk{C CRY-NEW-425}. Koide's $2/3$ and the measured steps need the staying part, the diagonal, and that is what the events of two supply.
+
+\paragraph{The quarks.} The rule fixed on the leptons, applied unchanged, gives the down quarks $|u| = 1/51$ and the up quarks $|u| = 5/47$, so $\delta = 650/2601$ and $546/2209$, both near $1/4$ \mk{C CRY-NEW-390}, and the table keeps $|c|/d = 1/\sqrt2$, $Q = 2/3$, in every sector \mk{C CRY-NEW-427}. Measured and run to one scale, the quark triples ask for more motion and a smaller phase: $|c|/d \approx 0.78$ and $\delta \approx 0.105$ for the down quarks, $0.90$ and $0.061$ for the up quarks, $Q \approx 0.74$ and $0.87$ \mk{D CRY-NEW-427}, a guide that no table reads. Colour was tried as the extra motion. A quark of one charge has nine cells, family and colour; the hour turns colour alone, $C$, and the tables commuting with $P$ and $C$ are spanned by $P^aC^b$. On the colour singlet, the view the mass law reads, every table that keeps colour triplets is again a circulant with $|c|/d = 1/\sqrt2$: a mean over the family-moving steps $PC^b$ at phases $u_b$ has $d = 1$ and $c = s\,(u_0 + u_1 + u_2)/3$, so
+\[
+\frac{|c|}{d} \le s = \frac{1}{\sqrt2},
+\]
+with equality only when the three phases agree, and a step of colour alone adds to the staying part and nothing to the moving part \mk{C CRY-NEW-428}. The half share caps the motion; without colour, every construction gives the lepton table back \mk{C CRY-NEW-428}. The clock of two was tried to tell up from down. It is the reflection in the $W$ root: it fixes every right-handed root and exchanges the two members of each quark doublet, and lifted it has sign $+1$ on every $u$, $u^c$ and $-1$ on every $d$, $d^c$, $e$, $e^c$, so up and down are its two modes \mk{C CRY-NEW-428}. But the hand $\langle a, (W - W^{-1})\,b\rangle$ on every Dirac entry lies wholly on the clock of five, and the Dirac tables' cycle invariant is $-1$ in all three sectors whatever the sign: up and down sit at one phase and one $|c|/d$ \mk{C CRY-NEW-428}.
+
+The quark masses are not reached: no table the package builds gives $m_s/m_d$, $m_b/m_s$, $m_c/m_u$, $m_t/m_c$ or the quarks' $Q$ within two errors at one scale; each is a failing test that states its target (section~6) \mk{CRY-NEW-427, CRY-NEW-428}. What raises moving over staying beyond the half share, and what separates up from down, are open.

@@ -1,0 +1,88 @@
+% Section 6 of the letter: what is put in and what is not reached (15 Dec), from paper/OUTLINE.md section 6.
+% The counts below were computed from the package when written, not typed from memory:
+%   the settings by kind and by price: python -m physics.config --ledger (config.counts_by_kind, config.PRICES);
+%   the expected failures: every test_ function under physics/tests whose decorator is expected_failure, read by ast
+%   as tests/test_targets.py reads the tests, grouped by test module.
+\section{What is put in and what is not reached}
+
+\paragraph{How it is built.} We work by \emph{test-driven physics}. For each subject the published and measured targets
+are written first, each as a test that states its target: the law as a textbook states it, the value as its source
+gives it. We run them and see them fail, and only then write the physics into the package until they pass. A target
+not reached stays a failing test that states the target, marked as an expected failure with the reason it is not
+reached; a miss is never written as a passing test that asserts the miss, and a guard reads every test module to keep
+it so \mk{C}. Where no textbook law exists, the tests are the textbook. A textbook law the construction uses is
+\emph{borrowed} until a test shows it coming out of the structure, and then it is \emph{found}; every module that uses
+a borrowed law lists it \mk{C}. Every number the code uses that the structure does not give stands in one settings
+file, with its kind and its price (whole, rational, algebraic, read at the modem, measured, or a switch between
+readings); a number chosen with a target in view counts as an input as much as a measured one. No measured number is
+typed: measured values are read only from CODATA 2022~\cite{mohr2025}, the PDG~\cite{pdg2026}, NIST~\cite{kramida2024}, the IAEA~\cite{iaea2026,wang2021}
+and Planck~\cite{planck2020} \mk{C}. Names of physics are labels and move no output. Lean~\cite{demoura2021,mathlib2020}
+is kept for what must be exact and general, statements about every root, every net, every storey; where a calculation
+is strong, computed is enough.
+
+\paragraph{The ledger.} The settings file holds 86 entries: 42 put in, 17 readings of mathematical objects as physics,
+11 borrowed laws, 6 found laws, 6 numerical parameters and 4 given. Of the numbers put in or given, 19 are whole, 4
+rational, none algebraic, 5 read at the modem, 14 switches, and 6 are measured reals \mk{C}. The few that carry the
+most:
+\begin{itemize}
+\item In the atoms, Coulomb's attraction $-\alpha/r$~\cite{coulomb1785} is put in with the measured $\alpha$: the $1/r$
+  is the four links' own kernel, found \mk{C CRY-NEW-26, CRY-NEW-34}, but its strength is not. The modem's $1/128$, read
+  at the $Z$'s mass and screened by the lighter pairs, comes back to $\alpha$ at zero energy (section~2)
+  \mk{D CRY-NEW-358}; the atoms still use the measured value. The proton's mass over the electron's is put in as
+  measured: in the machine the two are mirror roots of equal weight, ratio one, and no route yet gives the measured
+  ratio \mk{C CRY-NEW-178}.
+\item Gravity rests on reading the modem's shares as a clock and a ruler,
+  \begin{equation*}
+  ds^2 = -N^2\,dt^2 + \psi^4\,d\mathbf{x}^2,\qquad N = \frac{\alpha}{\omega},\quad \psi^2 = (2\omega)^2,
+  \end{equation*}
+  a borrowed form with two adopted rules \mk{P CRY-640}; given them, Schwarzschild's metric is forced \mk{L CRY-188}.
+  Einstein's equations borrow Clausius' $\delta Q = T\,dS$ on every local horizon~\cite{clausius1865,jacobson1995}; the
+  package supplies the temperature, the entropy per area and the focusing \mk{C CRY-NEW-426}.
+\item The singlet's $-a\cdot b$ rests on two put-ins: one $i$ shared by every chronon, and a direction of space read
+  as the Hopf image of the reading chronon, the same at both ends \mk{P CRY-857; C CRY-NEW-429}.
+\item The families' mass table is read as the sum of the three events of two round the family cycle, and its phase
+  $\alpha\omega$ is taken in radians, a count read as an arc \mk{R CRY-NEW-427}.
+\item The couplings are counts of the day, put in: $\alpha_W = 1/\daleth$ and $\alpha_s = 3/\daleth$. The nuclear
+  chart has ten settings, two of them fitted, beside the measured bindings of helium-4 and the deuteron. The modem has
+  its switches, such as the order in which a tick's bits are laid on the four links.
+\end{itemize}
+The other borrowed laws are the one-loop running of couplings and of quark masses, the pole-mass step, Boltzmann's
+maximum entropy, Landauer's heat, the dimension-six proton lifetime, the spin screening law, the nuclear cluster
+formula and the textbooks' dimensionless groups. Found, each by its test: the $1/r$ of the kernel, the force between
+charges, the quarter turn of the thread, Pauli's antisymmetry, Born's rule and the reduced mass \mk{C}.
+
+\paragraph{What is not reached.} The package's 36 targets of physics that are not reached are expected failures. Each states its target, and its reason is the package's present answer.
+\begin{itemize}
+\item \emph{The quark and family masses} (21 tests). Target: the quarks' mass ratios, run to one scale, and the three
+  families' masses from the package. Every table that keeps colour triplets has Koide's $Q = 2/3$, as the leptons do,
+  while the quarks ask for more moving than staying and a phase below $\alpha\omega$. The other routes, the family
+  ladder, the wheel and the rolling triangle, split the families two and one or keep two masses equal, and give no
+  hierarchy.
+\item \emph{The mixing} (3). Target: Cabibbo's $|V_{us}|$~\cite{cabibbo1963} within the global fit's errors, and the
+  neutrinos' $\theta_{13}$. No law in the package sets the angle: the smallest turn's sine, $\sin(2\pi/\daleth)$, lies
+  7.6 per cent below $|V_{us}|$; neither the literature's $\lambda^2/2$ with the measured $\lambda$ nor a rational of
+  the counts reaches $\theta_{13}$.
+\item \emph{The couplings} (1). Target: the order in which the measured couplings meet going up is the order in which
+  the tick's clocks part. The clocks of 2, 3 and 5 part all at once and give no order.
+\item \emph{Gravity beyond the vacuum, and the greybody factors} (4). Target: Jacobson's entropy per area is one number
+  for every local horizon, and matter obeys $R_{kk} = 8\pi T_{kk}$ inside a uniform ball and between two bodies at
+  rest. The net's links across a flat patch depend on its normal; the clock tied to the ruler, $N\psi^2 = 1 - u^2$,
+  forces an anisotropic stress in the ball and a stress between the bodies. Page's rates~\cite{page1976} need greybody
+  factors, and the package has no wave scattering off the barrier round the light circle.
+\item \emph{The nuclei} (6). Target: the bindings of the triton, helium-3 and helium-4 against the deuteron's, from the
+  swap of nucleons; and the first $2^+$ levels across the chart~\cite{iaea2026}. The swap's ratios fall well below the
+  measured; the chart's deformation misses the light nuclides with a kind at six, those beside a closure, the doubly
+  closed, the actinides and the subshell at forty.
+\item \emph{The atoms} (1). Target: every element's ground-level multiplicity as NIST gives it. The filling in
+  Madelung's order~\cite{madelung1936} misses the elements that move an $s$ electron into $d$ or an $f$ into $d$,
+  chromium the first.
+\end{itemize}
+The charged leptons, reached by the events table (section~5), are not among them.
+
+\paragraph{How to check.} The repository, public, holds the package, the settings file, the data modules, the Lean
+proofs and the records each mark names. \texttt{lake build} checks every proof; \texttt{python -m physics.config
+-{}-ledger} prints the ledger; each test module runs alone, as \texttt{python -m physics.tests.particles.test\_pdg\_views},
+and prints one line per test: \texttt{ok}, \texttt{xfail} with its reason, or \texttt{FAIL}. Every comparison with the
+PDG is one list that the tests and the site both read, each prediction the output of the package's function
+\mk{D CRY-NEW-380}. The article gives the derivations; the appendix, The sheets, prints the ledger with each put-in's
+price and every expected failure with its reason.

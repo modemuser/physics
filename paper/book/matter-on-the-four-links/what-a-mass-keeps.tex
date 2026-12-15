@@ -12,11 +12,11 @@ A member of the 16 is a vector of five signs, $v = \tfrac12(s_0, s_1, s_2, s_3, 
 
 \[\pi(v) = \tfrac12(-s_0, -s_1, -s_2, -s_3, s_4).\]
 
-A linear charge is a weight $w$ read as $q_w(v) = \tfrac12 \sum_a w_a s_a(v)$. Then, for every member,
+A linear charge is a weight $y$ read as $q_y(v) = \tfrac12 \sum_a y_a s_a(v)$. Then, for every member,
 
-\[q_w(v) + q_w(\pi v) = w_4\, s_4(v),\]
+\[q_y(v) + q_y(\pi v) = y_4\, s_4(v),\]
 
-so the charges of a pair add to nought on all sixteen members if and only if $w_4 = 0$ \mk{L CRY-827}. With the charge assignment of chapter~\ref{ch:the-day-thirty-ticks-kinds-and-charges} this keeps the two colour weights, the electric charge $Q$, and $B - L = (-\tfrac23, -\tfrac23, -\tfrac23, 0, 0)$. Hypercharge and the weak isospin are not kept: their sums are $s_4/2$ and $-s_4/2$ on every member. All of this is a theorem \mk{L CRY-827}.
+so the charges of a pair add to nought on all sixteen members if and only if $y_4 = 0$ \mk{L CRY-827}. With the charge assignment of chapter~\ref{ch:the-day-thirty-ticks-kinds-and-charges} this keeps the two colour weights, the electric charge $Q$, and $B - L = (-\tfrac23, -\tfrac23, -\tfrac23, 0, 0)$. Hypercharge and the weak isospin are not kept: their sums are $s_4/2$ and $-s_4/2$ on every member. All of this is a theorem \mk{L CRY-827}.
 
 'Kept' here means 'the two charges add to nought'. That is the right sense because the 16 is written with every member left-handed and the right-handed fields as conjugates, a convention given by hand \mk{L CRY-013; P CRY-205}. Which weights are colour, charge and hypercharge is also given by hand, through the assignment of the forces to nodes \mk{P CRY-027}.
 
@@ -33,7 +33,7 @@ a weight with no colour, no electric charge, and weak isospin $+\tfrac12$ for $u
 \paragraph{Joined to the walk}
 Let the coupling act on the label of the 16 through $\pi$:
 
-\[W = \big(\cos m - \sin m\, K \otimes \pi\big)\,\big(U \otimes 1\big).\]
+\[U_m = \big(\cos m - \sin m\, K \otimes \pi\big)\,\big(U \otimes 1\big).\]
 
 A charge $D$ on the label is kept by this step exactly when $D\pi = -\pi D$. Computed, with the zeros exact and the rest in floating point, the step splits into eight instances of the coupled step of section~\ref{mass-shell}, one each for the three colours of $u$, the three of $d$, and $e$ and $\nu$. At every mass angle tried it keeps $Q$, $B - L$, colour, and a diagonal SU(2) built from the left and right weak rotations (a custodial SU(2)); it does not keep $Y$ or either weak $T_3$ \mk{C CRY-824}. One mass angle is used for all eight; it is put in, the Setting \texttt{mass\_angle} of appendix~\ref{app:ledger}.
 
@@ -55,6 +55,6 @@ Under the identification of generation $k$ with link $k$ \mk{L CRY-985}, which i
 
 Three full turns match as well. On the walk's wires $\exp(\pi L_a) = \exp(\pi R_a) = -1$, the spin one half of chapter~\ref{ch:quantum-mechanics-the-walk} \mk{L CRY-171}; under generation $=$ link this equals $\exp(\pi X)$ for a Higgs direction $X$ on one hand's four wires. The day's sign $n_\gamma^2$ is $-1$ on two of the four generations and the sign of $\gamma$'s partner Higgs root on the other two; their product is the full $-1$ \mk{C CRY-1053}.
 
-The sorting of the $SU(2)$s that comes with it: no two of the named ones are equal. After it the independent $SU(2)$s are a left-type one ($a_2$, and $\gamma$, which the conjugating word $g$ of the turn with the hub left out takes to $-a_2$), a right-type one ($a_5$, which is $\vartheta$ turned by four ticks, $W^4\vartheta = -a_5$) and the orbit of the closing roots and steps of $E_{12}$. The right-handed partner of the old weak $SU(2)$ inside a sixteen's $SO(10)$ is $\pm a_5$, with $Y = T_{3R} + (B-L)/2$ on all $64$ matter roots; it lies in $\vartheta$'s orbit under the tick, not in the clock of two's \mk{C CRY-1053}. All of this is computed exactly, in the older labels. That $\gamma$ is a Higgs root and that $W^4\vartheta = -a_5$ were not predicted; the guess that the walk's units rotate space was wrong. Whether $\vartheta$ and $\gamma$ join the orbit of the four turns in $E_{12}$ is open, and the custodial $SU(2)$ is taken from \mk{C CRY-824}, not recomputed.
+The sorting of the $SU(2)$s that comes with it: no two of the named ones are equal. After it the independent $SU(2)$s are a left-type one ($a_2$, and $\gamma$, which the conjugating word $g$ of the turn with the hub left out takes to $-a_2$), a right-type one ($a_5$, which is $\vartheta$ turned by four ticks, $w^4\vartheta = -a_5$) and the orbit of the closing roots and steps of $E_{12}$. The right-handed partner of the old weak $SU(2)$ inside a sixteen's $SO(10)$ is $\pm a_5$, with $Y = T_{3R} + (B-L)/2$ on all $64$ matter roots; it lies in $\vartheta$'s orbit under the tick, not in the clock of two's \mk{C CRY-1053}. All of this is computed exactly, in the older labels. That $\gamma$ is a Higgs root and that $w^4\vartheta = -a_5$ were not predicted; the guess that the walk's units rotate space was wrong. Whether $\vartheta$ and $\gamma$ join the orbit of the four turns in $E_{12}$ is open, and the custodial $SU(2)$ is taken from \mk{C CRY-824}, not recomputed.
 
 We read $\nu$ as the mass, the tick count as the observer\textquoteright s time and the lattice\textquoteright s own time as proper time \mk{P CRY-780}. Open: a Higgs field and its value; different mass angles for the eight; where the walk's chirality sits in the 16, which we read from $s_3 s_4$ and do not locate in the model.

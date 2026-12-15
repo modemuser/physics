@@ -2,7 +2,7 @@
 
 This section shows that the thirty bits a root leaves in a day are, exactly, four waves. It matters because it is the first half of the modem: whole numbers on one side and a wave on the other, with the identity holding both ways, so that nothing is lost in passing from the bits to the wave and back. We first state the decomposition and its proof, then the exact amplitudes and the roots that are pure tones, then what the level does as the bits land, and last what follows if the level is taken as a height on the modem's map.
 
-We use four words. The \emph{bit} of a root $a$ at tick $t$ is $g_t(a) = \langle W^t a, \vartheta\rangle$, the product of the root, turned $t$ ticks, with the highest root; it is a whole number from $-2$ to $2$. The \emph{day sum} is $f = \sum_t g_t = \langle a, b\rangle$. The \emph{level} is the running count on the stack, each bit moving it as it lands, $\text{level}_{t+1} = \text{level}_t - g_{t+1}$. A \emph{ring} is one of the tick's three parts of period 2, 3 and 5.
+We use four words. The \emph{bit} of a root $a$ at tick $t$ is $g_t(a) = \langle w^t a, \vartheta\rangle$, the product of the root, turned $t$ ticks, with the highest root; it is a whole number from $-2$ to $2$. The \emph{day sum} is $f = \sum_t g_t = \langle a, b\rangle$. The \emph{level} is the running count on the stack, each bit moving it as it lands, $\text{level}_{t+1} = \text{level}_t - g_{t+1}$. A \emph{ring} is one of the tick's three parts of period 2, 3 and 5.
 
 \textbf{Four waves.} A root of $E_8$ leaves thirty whole bits in a day. We find that these thirty numbers are, exactly, four waves: a steady part and three ripples of period 2, 3 and 5, and nothing else.
 
@@ -25,13 +25,13 @@ and the parts of period 6, 10, 15 and $\daleth$ vanish on every tick.
 \textbf{The second equation.} The second equation, the modem's map (section~\ref{the-hinge}), can be applied to the level. If the level is taken as a height, the steady part and the three ripples compose as velocities do, and the clock rate is a product of four Doppler factors (computed \mk{C CRY-1556}). That step needs a constant which nothing fixes; the bit taken as a velocity, in section~\ref{ticks-and-events}, needs none.
 
 \paragraph{The four projections}
-Let $W$ be the tick on $E_8$'s eight directions, in the standard order of the nine reflections. Its characteristic polynomial over the rationals is
+Let $w$ be the tick on $E_8$'s eight directions, in the standard order of the nine reflections. Its characteristic polynomial over the rationals is
 
 \[(x - 1)(x + 1)(x^2 + x + 1)(x^4 + x^3 + x^2 + x + 1) .\]
 
 There are four rational projections $P_1, P_2, P_3, P_5$, one for each factor, with
 
-\[P_1 + P_2 + P_3 + P_5 = 1, \qquad P_j P_k = 0 \ (j \ne k), \qquad W P_k = P_k W ,\]
+\[P_1 + P_2 + P_3 + P_5 = 1, \qquad P_j P_k = 0 \ (j \ne k), \qquad w P_k = P_k w ,\]
 
 each killed by its own factor, with ranges of dimension 1, 1, 2 and 4. This is a theorem in Lean \mk{L CRY-1633}. The range of $P_1$ is the one direction the tick leaves fixed, along $b$; the other three are the rings of two, three and five.
 
@@ -43,7 +43,7 @@ On every one of the $240$ roots the brightness on each carrier is a charge squar
 with $c$ the colour weight: the steady carrier is hypercharge, the carrier of two weak isospin, the carrier of three colour and the carrier of five the ring of five. The ranks $1 + 1 + 2$ are those of $U(1)$, $SU(2)$ and $SU(3)$. Colour's part is nought for the $72$ colourless roots, one tick turns it by a third of a turn, and a root's share of its length on it is $1$ for a gluon, $\tfrac13$ for a quark and nought for a lepton (computed exactly, \texttt{modem.windows.colour\_share}). Section~\ref{forces-are-the-clocks} derives this and reads the forces off it; the two coordinates of the carrier of three are the hour's pair, $\mu$ and $\xi$, as $\alpha$ and $\omega$ are the tick's. Which window shows which charge follows: a window of $k$ ticks averages away the carriers whose period divides $k$ (section~\ref{windows-of-resolution}).
 
 \paragraph{The decomposition}
-Write $g_1 = f/\daleth$ and $g_p(t) = \langle W^t P_pa, \vartheta\rangle$ for $p = 2, 3, 5$. Then for every integer vector and every tick (Lean \mk{L CRY-1649}):
+Write $g_1 = f/\daleth$ and $g_p(t) = \langle w^t P_pa, \vartheta\rangle$ for $p = 2, 3, 5$. Then for every integer vector and every tick (Lean \mk{L CRY-1649}):
 
 \begin{itemize}
 \item $g_t = g_1 + g_2(t) + g_3(t) + g_5(t)$;
@@ -53,7 +53,7 @@ Write $g_1 = f/\daleth$ and $g_p(t) = \langle W^t P_pa, \vartheta\rangle$ for $p
 \item filtering the thirty bits for the periods 6, 10, 15 and $\daleth$ gives nought on every tick;
 \item the bits obey the recurrence of the tick's polynomial, $g_{t+8} + 2g_{t+7} + 2g_{t+6} + g_{t+5} - g_{t+3} - 2g_{t+2} - 2g_{t+1} - g_t = 0$.
 \end{itemize}
-So each ripple has mean nought over its period, and the steady part alone carries the day sum. The proof is a matrix identity for $W$ and a finite check on a basis, extended by linearity; the absence of the periods 6, 10, 15 and $\daleth$ is checked, not deduced from the polynomial \mk{L CRY-1649}.
+So each ripple has mean nought over its period, and the steady part alone carries the day sum. The proof is a matrix identity for $w$ and a finite check on a basis, extended by linearity; the absence of the periods 6, 10, 15 and $\daleth$ is checked, not deduced from the polynomial \mk{L CRY-1649}.
 
 The squares add ring by ring. For every integer vector (Lean \mk{L CRY-1650}),
 
@@ -70,7 +70,7 @@ On the ring of three $a_3^2$ is rational. On the ring of five the two squared am
 
 The first is the larger when the root's two places are neighbours on the ring of five; for day sums of size 6, 4 and 1 both are $\tfrac25$ (computed \mk{C CRY-1717}; corrects \mk{C CRY-1556}).
 
-Among the 240 roots exactly 2 lie wholly in the ring of two, 6 in the ring of three and 20 in the ring of five, and no root with a day sum other than nought is steady only (Lean \mk{L CRY-1650}). In the package's labels the 2 are the $W$, the 6 the gluons and the 20 the singlets (computed \mk{C CRY-1556}). They are the 28 roots with day sum nought.
+Among the 240 roots exactly 2 lie wholly in the ring of two, 6 in the ring of three and 20 in the ring of five, and no root with a day sum other than nought is steady only (Lean \mk{L CRY-1650}). In the package's labels the 2 are the $W^\pm$, the 6 the gluons and the 20 the singlets (computed \mk{C CRY-1556}). They are the 28 roots with day sum nought.
 
 \begin{center}\begin{tabular}{lllp{0.5\linewidth}}\hline
 ring & period & pure tones & who, in the package's labels \\ \hline
@@ -84,7 +84,7 @@ The bits do not wait for the end of the day: each moves the level as it lands. A
 
 \[\text{level}_t = -\frac{f}{\daleth}\,t + \pi_t, \qquad \pi_{t+\daleth} = \pi_t ,\]
 
-a steady climb with a part of period thirty, for every integer vector and every $t$; and for the 28 roots with day sum nought the level is $-1$, $0$ or $1$ at every tick (Lean \mk{L CRY-1653}). The periodic part is three ripples, one for each ring of frequency $w_j$, of amplitude $a_j/(2\sin(w_j/2))$ (computed exactly \mk{C CRY-1556}). Each of the 28 takes only two of the three values (by script \mk{L CRY-1653}).
+a steady climb with a part of period thirty, for every integer vector and every $t$; and for the 28 roots with day sum nought the level is $-1$, $0$ or $1$ at every tick (Lean \mk{L CRY-1653}). The periodic part is three ripples, one for each ring of frequency $\Omega_j$, of amplitude $a_j/(2\sin(\Omega_j/2))$ (computed exactly \mk{C CRY-1556}). Each of the 28 takes only two of the three values (by script \mk{L CRY-1653}).
 
 \paragraph{Through the map}
 So far the structure. Now take the level $n(t)$ as a height on the modem's map,

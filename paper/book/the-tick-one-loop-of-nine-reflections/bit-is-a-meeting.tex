@@ -4,13 +4,13 @@ The last section gave each root a clock. This one looks at what the clock reads:
 
 \textbf{The bit.} On each tick a root of $E_8$ leaves a whole number, its inner product with the highest root $\vartheta$ after $t$ ticks:
 
-\[g_t(a) = \langle W^t a,\ \vartheta\rangle \in \{0, \pm1, \pm2\}, \qquad W^{\daleth} = 1 .\]
+\[g_t(a) = \langle w^t a,\ \vartheta\rangle \in \{0, \pm1, \pm2\}, \qquad w^{\daleth} = 1 .\]
 
-\textbf{The bit is a meeting.} The root $\vartheta$ that reads the bit is itself one of the 240 roots, so the bit is one case of a product of two roots, the meeting $M_t(a, c) = \langle W^t a, c\rangle$. For all $240 \times 240$ pairs and all thirty ticks it lies between $-2$ and $2$.
+\textbf{The bit is a meeting.} The root $\vartheta$ that reads the bit is itself one of the 240 roots, so the bit is one case of a product of two roots, the meeting $M_t(a, c) = \langle w^t a, c\rangle$. For all $240 \times 240$ pairs and all thirty ticks it lies between $-2$ and $2$.
 
 \textbf{A day of meetings.} The thirty powers of the tick add to a table of rank one, and so the meetings of a day add to a product:
 
-\[\sum_{t=0}^{29} W^t = b\,(G b)^{\mathsf T}, \qquad \sum_{t=0}^{29} M_t(a, c) = f(a)\,f(c),\]
+\[\sum_{t=0}^{29} w^t = b\,(G b)^{\mathsf T}, \qquad \sum_{t=0}^{29} M_t(a, c) = f(a)\,f(c),\]
 
 with $G$ the Gram matrix of the simple roots and $b$ the day vector. The second equation holds for every pair of vectors of the lattice, not only for roots. Both are theorems in Lean \mk{L CRY-1644}.
 
@@ -19,22 +19,22 @@ with $G$ the Gram matrix of the simple roots and $b$ the day vector. The second 
 \textbf{A meeting of two chronons.} Each root is a chronon with its opposite (section~\ref{chi-and-its-opposite}), so a bit is a meeting of two chronons, of which the reading root is one.
 
 \paragraph{The structure: a bit and a meeting}
-The tick on $E_8$ is the linear part $W$ of the product of the nine simple reflections of affine $E_8$ (section~\ref{day-of-thirty}). A day is thirty ticks, and $W^{\daleth} = 1$ \mk{L CRY-053}. The bit is defined above; on the stack of frames a tick moves a root's level by minus its bit (section~\ref{classes-of-counts}). The Lean files index the bit one tick later than the formula above; the statements are the same \mk{L CRY-1586}.
+The tick on $E_8$ is the linear part $w$ of the product of the nine simple reflections of affine $E_8$ (section~\ref{day-of-thirty}). A day is thirty ticks, and $w^{\daleth} = 1$ \mk{L CRY-053}. The bit is defined above; on the stack of frames a tick moves a root's level by minus its bit (section~\ref{classes-of-counts}). The Lean files index the bit one tick later than the formula above; the statements are the same \mk{L CRY-1586}.
 
-Stepping a vector by the tick shifts its sequence of bits by one, $g_t(Wa) = g_{t+1}(a)$, and the 240 sequences of thirty bits are pairwise different. Both are theorems \mk{L CRY-1480}.
+Stepping a vector by the tick shifts its sequence of bits by one, $g_t(wa) = g_{t+1}(a)$, and the 240 sequences of thirty bits are pairwise different. Both are theorems \mk{L CRY-1480}.
 
 For two roots $a$ and $c$ the meeting $M_t(a, c)$ takes the values $-2, \dots, 2$ on all $1{,}728{,}000$ triples (a theorem); a recount gives 7,200 triples at each of $\pm2$, 403,200 at each of $\pm1$ and 907,200 at $0$ \mk{L CRY-1644}.
 
 \paragraph{Over a day}
-The tick has one fixed line, that of $b$, and thirty times the projection on it is $\sum_t W^t$. Hence for any two lattice vectors
+The tick has one fixed line, that of $b$, and thirty times the projection on it is $\sum_t w^t$. Hence for any two lattice vectors
 
-\[\sum_{t=0}^{29} \langle W^t a, c\rangle = \langle a, b\rangle\,\langle b, c\rangle = f(a)\,f(c) \qquad \text{\mk{L CRY-1644}} .\]
+\[\sum_{t=0}^{29} \langle w^t a, c\rangle = \langle a, b\rangle\,\langle b, c\rangle = f(a)\,f(c) \qquad \text{\mk{L CRY-1644}} .\]
 
 With $c = \vartheta$ this is the day sum of the bits, since $f(\vartheta) = 1$. With $c = a$ it says a root's meetings with itself add to $f(a)^2$. Computed exactly, and not in Lean: the squares of the meetings of a day add to a sum of four terms, one for the steady part and one for each of the rings of two, three and five, so the phases of two roots on the rings fix when in the day they meet, not how often \mk{C CRY-1562}.
 
 That nothing else is steady is a theorem too. The day vector is perpendicular to the images of the three ring projections, so for every vector $r$ and every $v$
 
-\[\sum_{t=0}^{29} \langle W^t r,\ P_p v\rangle = 0 \qquad (p = 2, 3, 5),\]
+\[\sum_{t=0}^{29} \langle w^t r,\ P_p v\rangle = 0 \qquad (p = 2, 3, 5),\]
 
 and in the package's labels the day's sums of weak isospin and of each colour weight vanish. Only the day sum, hypercharge ($Y = -f/6$), stays \mk{L CRY-1646}.
 
@@ -53,18 +53,18 @@ With the package's names (section~\ref{classes-of-counts}), computed exactly on 
 
 \begin{itemize}
 \item a quark meets the six gluon roots on two ticks in three; a lepton never meets a gluon;
-\item a doublet meets the two $W$ roots on every tick; a right-handed singlet never;
-\item a root returns to itself after 2 ticks (the $W$), 3 (the gluons), 5 (the right-handed electrons and the twenty neutral roots), 6 (the X), 10 (the lepton doublets), 15 (the right-handed quarks) or $\daleth$ (the quark doublets);
-\item only the two $W$ roots are carried to their own opposites, after one tick.
+\item a doublet meets the two $W^\pm$ roots on every tick; a right-handed singlet never;
+\item a root returns to itself after 2 ticks (the $W^\pm$), 3 (the gluons), 5 (the right-handed electrons and the twenty neutral roots), 6 (the X), 10 (the lepton doublets), 15 (the right-handed quarks) or $\daleth$ (the quark doublets);
+\item only the two $W^\pm$ roots are carried to their own opposites, after one tick.
 \end{itemize}
 These shares are counts of ticks. Nothing here turns one into the strength of a coupling.
 
 \paragraph{The 256 orders}
 The nine reflections can be multiplied in different orders. Two orders that agree at every join of the diagram, on which of the two neighbours comes first, give the same element (a theorem by induction) \mk{L CRY-258}, which leaves $2^8 = 256$ orders, one for each orientation of the eight joins. In each of them the linear part has order $\daleth$ (computed exactly) \mk{L CRY-246}.
 
-For each of the 256 an explicit product $G$ of at most 23 letters, taken from the reflections of nodes 1 to 7 and minus the reflection in $\vartheta$, keeps the form, fixes $\vartheta$ and carries that order's tick $W_o$ to the standard one:
+For each of the 256 an explicit product $G$ of at most 23 letters, taken from the reflections of nodes 1 to 7 and minus the reflection in $\vartheta$, keeps the form, fixes $\vartheta$ and carries that order's tick $w_o$ to the standard one:
 
-\[G^{-1} W_o\, G = W, \qquad \langle W_o^{\,t}\, r,\ \vartheta\rangle = \langle W^t\, G^{-1} r,\ \vartheta\rangle \quad \text{for every } r \text{ and } t \qquad \text{\mk{L CRY-1643}} .\]
+\[G^{-1} w_o\, G = w, \qquad \langle w_o^{\,t}\, r,\ \vartheta\rangle = \langle w^t\, G^{-1} r,\ \vartheta\rangle \quad \text{for every } r \text{ and } t \qquad \text{\mk{L CRY-1643}} .\]
 
 So the 240 sequences of bits are the same collection in every order. Every fact that names no root holds in all 256 orders: the characteristic polynomial, the lengths of the rings, the seven classes of counts with their sizes, the four waves. Which roots sit in which class is carried by $G$; 128 different partitions occur, an order and its reverse sharing one (computed exactly) \mk{C CRY-1560}. The names of the kinds are defined in the standard order.
 

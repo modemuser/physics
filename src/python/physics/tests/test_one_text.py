@@ -549,7 +549,7 @@ def test_no_free_prose_in_site_templates_and_builders() -> None:
     assert not hits, f"free prose ({len(hits)} hits) outside paper/site-words.tex; sample: " + "; ".join(hits[:12])
 
 
-# The tick is lowercase w (Tom, 15 Dec): the tick is one element w of E_9's Weyl group W, so the papers write w = s_0 c',
+# The tick is lowercase w (15 Dec): the tick is one element w of E_9's Weyl group W, so the papers write w = s_0 c',
 # w^\daleth = 1, g_t(a) = <w^t a, \vartheta>, \chi_w and the clocks w_2, w_3, w_5. Capital W keeps two meanings only:
 # the Weyl group itself (|W|, W(E_8)) and the W boson (W^\pm, m_W). These patterns are the tick written as capital W.
 TICK_AS_CAPITAL_W = re.compile(
@@ -578,7 +578,7 @@ def _strings_and_comments(path: Path):
 
 
 def test_the_tick_is_lowercase_w_in_the_package() -> None:
-    """The package writes the tick as w, the literature's letter for one element of the Weyl group W (Tom, 15 Dec):
+    """The package writes the tick as w, the literature's letter for one element of the Weyl group W (15 Dec):
     no string or comment of the package writes the tick, its powers, its polynomial or its clocks with capital W."""
     pkg = Path(__file__).resolve().parents[1]
     me = Path(__file__).resolve()

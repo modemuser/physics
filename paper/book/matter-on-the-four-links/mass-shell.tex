@@ -15,15 +15,15 @@ Let $U$ be an invertible step and $K$ an operator with
 
 \[K^2 = -1, \qquad K\,U = U^{-1} K .\]
 
-For an angle $m$ put $W = (\cos m - \sin m\,K)\,U$. Then $W$ is invertible, with inverse $U^{-1}(\cos m + \sin m\,K)$, and
+For an angle $m$ put $U_m = (\cos m - \sin m\,K)\,U$. Then $U_m$ is invertible, with inverse $U^{-1}(\cos m + \sin m\,K)$, and
 
-\[W + W^{-1} = \cos m\,\big(U + U^{-1}\big).\]
+\[U_m + U_m^{-1} = \cos m\,\big(U + U^{-1}\big).\]
 
-This is a theorem; for real matrices with $U$ orthogonal and $K$ skew, $W$ is again orthogonal \mk{L CRY-726}. If $W v = e^{i\Omega} v$ and $(U + U^{-1})\,v = 2\cos\Omega_0\,v$, then
+This is a theorem; for real matrices with $U$ orthogonal and $K$ skew, $U_m$ is again orthogonal \mk{L CRY-726}. If $U_m v = e^{i\Omega} v$ and $(U + U^{-1})\,v = 2\cos\Omega_0\,v$, then
 
 \[\cos\Omega = \cos m\,\cos\Omega_0 .\]
 
-This is the forward reading, and it is the one proven in Lean \mk{L CRY-726}. The converse needs one line, which the record does not contain: if $W v = \lambda v$ then $W^{-1} v = \lambda^{-1} v$, so $\cos m\,(U + U^{-1})\,v = (\lambda + \lambda^{-1})\,v$, and for $\cos m \ne 0$ every eigenvector of $W$ is an eigenvector of $U + U^{-1}$, with $\cos\Omega = \cos m\,\cos\Omega_0$ for $\lambda = e^{i\Omega}$. It is by hand, not in Lean, and it does not hold at $m = \pi/2$.
+This is the forward reading, and it is the one proven in Lean \mk{L CRY-726}. The converse needs one line, which the record does not contain: if $U_m v = \lambda v$ then $U_m^{-1} v = \lambda^{-1} v$, so $\cos m\,(U + U^{-1})\,v = (\lambda + \lambda^{-1})\,v$, and for $\cos m \ne 0$ every eigenvector of $U_m$ is an eigenvector of $U + U^{-1}$, with $\cos\Omega = \cos m\,\cos\Omega_0$ for $\lambda = e^{i\Omega}$. It is by hand, not in Lean, and it does not hold at $m = \pi/2$.
 
 \paragraph{The coupling on the two hands}
 For the walk, $U = \mathrm{diag}(V_L, V_R)$, with $V_L = V^*$ the walk and $V_R$ its mirror. There is a real orthogonal matrix $T_1$, with entries $3/4$ and $\pm 1/4$ only, that carries the left step into the inverse of the right one, $T_1 V_L T_1^{T} = V_R^{-1}$: the right hand is the left hand run backwards \mk{L CRY-623}. Then
@@ -39,7 +39,7 @@ On the sixteen components there are three real matrices $\Gamma_a$, built from t
 
 \[\{\gamma^\mu, \gamma^\nu\} = 2\,\eta^{\mu\nu}, \qquad \eta = \mathrm{diag}(1, -1, -1, -1),\]
 
-on that octet: the Clifford algebra $\mathrm{Cl}(1,3)$ of Dirac's equation, with the mass angle put in \mk{L CRY-734, CRY-088}. The generator $G = -mK + \sum_a (k_a/2)\,\Gamma_a$ squares there to $-(m^2 + |k|^2/4)$, Dirac's first order operator with light speed one half. On an eigenvector of $W$ that is an eigenvector of $U + U^{T}$ on the band with $\cos 2\Omega_0 = \cos k_x \cos k_y \cos k_z$, the shell is exact in the sine form,
+on that octet: the Clifford algebra $\mathrm{Cl}(1,3)$ of Dirac's equation, with the mass angle put in \mk{L CRY-734, CRY-088}. The generator $G = -mK + \sum_a (k_a/2)\,\Gamma_a$ squares there to $-(m^2 + |k|^2/4)$, Dirac's first order operator with light speed one half. On an eigenvector of $U_m$ that is an eigenvector of $U + U^{T}$ on the band with $\cos 2\Omega_0 = \cos k_x \cos k_y \cos k_z$, the shell is exact in the sine form,
 
 \[\sin^2\Omega = \sin^2 m + \cos^2 m\;\frac{1 - \cos k_x \cos k_y \cos k_z}{2},\]
 

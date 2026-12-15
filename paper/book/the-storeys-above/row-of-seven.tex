@@ -3,9 +3,9 @@
 % CRY-1546 and others.
 \section{Three generations and three of space: one row of seven in \texorpdfstring{$E_{12}$}{E12}}\label{row-of-seven}
 
-The three generations and the three directions of space turn out to sit at the two ends of one row of seven orthonormal vectors in $E_{12}$. This section builds the row from the generations of the sixteen and the four null links of spacetime, and reads off what it says. The six reflections of nodes 7 to 12 act on it as all permutations of the seven, so the diagram's own symmetry moves generations into links. The root lattice of $E_{12}$ is the orthogonal sum of $E_8$'s and the links', and any four of the seven seats give four null links with an $E_8$ of their own: 35 decompositions of one lattice, with the three seats left over permuted as the generations are. One property of the row holds at twelve alone among $E_{10}$ to $E_{16}$: each link is a weight of the chain of nodes 7 to $n$ plus a common vector $\kappa$, of squared length
+The three generations and the three directions of space turn out to sit at the two ends of one row of seven orthonormal vectors in $E_{12}$. This section builds the row from the generations of the sixteen and the four null links of spacetime, and reads off what it says. The six reflections of nodes 7 to 12 act on it as all permutations of the seven, so the diagram's own symmetry moves generations into links. The root lattice of $E_{12}$ is the orthogonal sum of $E_8$'s and the links', and any four of the seven seats give four null links with an $E_8$ of their own: 35 decompositions of one lattice, with the three seats left over permuted as the generations are. One property of the row holds at twelve alone among $E_{10}$ to $E_{16}$: each link is a weight of the chain of nodes 7 to $n$ plus a common vector $\kappa_c$, of squared length
 
-\[\langle\kappa, \kappa\rangle = \frac{12 - n}{n - 5} ,\]
+\[\langle\kappa_c, \kappa_c\rangle = \frac{12 - n}{n - 5} ,\]
 
 null at $E_{12}$ and only there \mk{L CRY-1601}. The generations in this section are those of the older labels. Most statements are theorems in Lean; the rest are computed exactly, and what is a reading is said where it comes.
 
@@ -29,7 +29,7 @@ The row, its extension and the action of the six reflections on it are theorems 
 
 \subsection*{One tetrahedron}
 
-Each generation splits as $\tau_j = \tfrac12 u + t_j$ with $u$ a unit vector common to the four, and each link as $n_j = \tfrac14 w + s_j$ with $\langle w, w\rangle = -12$. The parts of their own have the same Gram matrix,
+Each generation splits as $\tau_j = \tfrac12 u + t_j$ with $u$ a unit vector common to the four, and each link as $n_j = \tfrac14 n_\Sigma + s_j$ with $\langle n_\Sigma, n_\Sigma\rangle = -12$. The parts of their own have the same Gram matrix,
 
 \[\langle t_i, t_i\rangle = \langle s_i, s_i\rangle = \tfrac34, \qquad \langle t_i, t_j\rangle = \langle s_i, s_j\rangle = -\tfrac14 \quad (i \ne j):\]
 
@@ -61,7 +61,7 @@ Two readings of $x$ follow, stated as readings. If $x$ is a point of spacetime, 
 
 \subsection*{Thirty-five decompositions}
 
-The seven orthonormal vectors of the row, together with $\zeta = w - 3\tau_4$, span a lattice of signature $(7,1)$ \mk{C CRY-951}; the vector $\zeta$ has norm $-3$ and is orthogonal to every place of the row, so that $\tau_4 = E_4 + E_5 + E_6 + E_7 + \zeta$, and we put $2u = \sum_{a=1}^7 E_a + \zeta$. For any four places $S$ the vectors $n_{S,a} = \sum_{b \in S} E_b + \zeta - E_a$ have Gram matrix $\delta_{ab} - 1$ and are orthogonal to $2u$; $\zeta = w_S - 3\tau^S_4$ holds in each \mk{L CRY-983}. Each such set is the image of the links under a permutation of the row that fixes $\zeta$ and $u$, given by a word in the reflections of nodes 7 to 12 \mk{L CRY-984}, so each has an $E_8$ of its own, its orthogonal complement in the root lattice: there are $\binom74 = 35$ decompositions of one lattice into an $E_8$ and a lattice of signature $(3,1)$, and the three places not used are permuted as the three generations of section~\ref{three-and-a-fourth} are. The stabiliser of our $E_8$ among the 5040 permutations is $S_3 \times S_4$, of order 144, so $5040 = 35 \cdot 144$ and the 35 $E_8$'s are distinct. Of the six reflections, that of node 9 alone does not preserve our $E_8$: it exchanges place 3 with the first of the links' places \mk{L CRY-984}.
+The seven orthonormal vectors of the row, together with $\zeta = n_\Sigma - 3\tau_4$, span a lattice of signature $(7,1)$ \mk{C CRY-951}; the vector $\zeta$ has norm $-3$ and is orthogonal to every place of the row, so that $\tau_4 = E_4 + E_5 + E_6 + E_7 + \zeta$, and we put $2u = \sum_{a=1}^7 E_a + \zeta$. For any four places $S$ the vectors $n_{S,a} = \sum_{b \in S} E_b + \zeta - E_a$ have Gram matrix $\delta_{ab} - 1$ and are orthogonal to $2u$; $\zeta = n_\Sigma^S - 3\tau^S_4$ holds in each \mk{L CRY-983}. Each such set is the image of the links under a permutation of the row that fixes $\zeta$ and $u$, given by a word in the reflections of nodes 7 to 12 \mk{L CRY-984}, so each has an $E_8$ of its own, its orthogonal complement in the root lattice: there are $\binom74 = 35$ decompositions of one lattice into an $E_8$ and a lattice of signature $(3,1)$, and the three places not used are permuted as the three generations of section~\ref{three-and-a-fourth} are. The stabiliser of our $E_8$ among the 5040 permutations is $S_3 \times S_4$, of order 144, so $5040 = 35 \cdot 144$ and the 35 $E_8$'s are distinct. Of the six reflections, that of node 9 alone does not preserve our $E_8$: it exchanges place 3 with the first of the links' places \mk{L CRY-984}.
 
 The day's vector reads the seven as
 
@@ -69,13 +69,13 @@ The day's vector reads the seven as
 
 so it is constant on the four links of exactly one of the 35; the permutations that fix it are the $S_4$ on the link seats \mk{L CRY-986}. Exactly, the $E_8$'s of two decompositions sharing $4, 3, 2, 1$ places share $240, 126, 72, 40$ roots; the 24 roots orthogonal to all $\tau_j$ lie in all 35, with $\zeta$ and $u$; all 140 links are orthogonal to $u$ and span a lattice of rank 7 and signature $(6,1)$; and only our $E_8$ is generated by eight simple roots of $E_{12}$ \mk{C CRY-951, CRY-952}. Two real roots meet when their sum is a real root, equivalently when their pairing is $-1$. A root meets 56 others within one decomposition, and 56.5, 57.9, 56.0 on average across decompositions sharing 3, 2, 1 places, counted in a box (our roots or nought as label, places $|m| \le 2$): meetings across decompositions are as frequent as within one \mk{C CRY-952}.
 
-The time directions of two decompositions are $w_S = 4\zeta + 3\sum_{b \in S}E_b$, with
+The time directions of two decompositions are $n_\Sigma^S = 4\zeta + 3\sum_{b \in S}E_b$, with
 
-\[\langle w_S, w_{S'}\rangle = -48 + 9\,|S \cap S'| .\]
+\[\langle n_\Sigma^S, n_\Sigma^{S'}\rangle = -48 + 9\,|S \cap S'| .\]
 
-What is at rest in one decomposition moves in ours, with a label that changes: one round of the four links of a decomposition sharing 3, 2, 1 places with ours is $a\,w + s + \lambda$ with $a = 7/4,\ 5/2,\ 13/4$, a speed in our space of $3/7,\ \sqrt3/5,\ 3/13$, and the label norm of a particle at its point satisfies $\langle\text{label},\text{label}\rangle = 2 - \langle x, x\rangle$ in our terms (60 checks, in boxes $m \le 4$) \mk{C CRY-957}. We read these numbers as at rest in one, moving in ours. For a root of $E_{12}$ the norm identity is the norm 2 split along the orthogonal sum of $E_8$ and the four links, so the checks confirm the arithmetic and carry no further fact.
+What is at rest in one decomposition moves in ours, with a label that changes: one round of the four links of a decomposition sharing 3, 2, 1 places with ours is $a\,n_\Sigma + s + \lambda$ with $a = 7/4,\ 5/2,\ 13/4$, a speed in our space of $3/7,\ \sqrt3/5,\ 3/13$, and the label norm of a particle at its point satisfies $\langle\text{label},\text{label}\rangle = 2 - \langle x, x\rangle$ in our terms (60 checks, in boxes $m \le 4$) \mk{C CRY-957}. We read these numbers as at rest in one, moving in ours. For a root of $E_{12}$ the norm identity is the norm 2 split along the orthogonal sum of $E_8$ and the four links, so the checks confirm the arithmetic and carry no further fact.
 
-The construction holds at every storey. At $E_{9+d}$ the row has $d + 4$ places, $\zeta = w - d\tau_4$ with $\langle\zeta,\zeta\rangle = -d$, and the decompositions are the $\binom{d+4}{3}$ choices of three places left out: 4, 10, 35, 165 at $E_9$, $E_{10}$, $E_{12}$, $E_{16}$ \mk{C CRY-955}. The general-$d$ algebra ($\zeta$, the Gram matrix $1 - J$) is in Lean \mk{L CRY-983}; explicit Cartan matrices for $d \ne 3$ are not, and the counts at $n = 9$ to $14$ and $16$ are computed. At $E_9$ the four are the four choices of which generation is displaced along $\delta$. The 70 four-link lattices of the eight links at $E_{16}$, in section~\ref{eight-links}, are the members of the same family in which the three generations are held fixed; all $165 \cdot 70 = 11550$ pairs of an $E_8$ and a four-link lattice are distinct \mk{C CRY-955}.
+The construction holds at every storey. At $E_{9+d}$ the row has $d + 4$ places, $\zeta = n_\Sigma - d\tau_4$ with $\langle\zeta,\zeta\rangle = -d$, and the decompositions are the $\binom{d+4}{3}$ choices of three places left out: 4, 10, 35, 165 at $E_9$, $E_{10}$, $E_{12}$, $E_{16}$ \mk{C CRY-955}. The general-$d$ algebra ($\zeta$, the Gram matrix $1 - J$) is in Lean \mk{L CRY-983}; explicit Cartan matrices for $d \ne 3$ are not, and the counts at $n = 9$ to $14$ and $16$ are computed. At $E_9$ the four are the four choices of which generation is displaced along $\delta$. The 70 four-link lattices of the eight links at $E_{16}$, in section~\ref{eight-links}, are the members of the same family in which the three generations are held fixed; all $165 \cdot 70 = 11550$ pairs of an $E_8$ and a four-link lattice are distinct \mk{C CRY-955}.
 
 \subsection*{The tick on the row}
 
@@ -95,7 +95,7 @@ The row continues by one place. The vector $E_0 = \tau_1 - a_6$ is a unit vector
 
 with $Q$ the electric charge and $B - L$ baryon minus lepton number \mk{C CRY-977, CRY-852}. With $E_{-1} = E_0 - a_5$, the five vectors $E_{-1}, \dots, E_3$ are, after a common shift, orthonormal, and $H$, the product of the reflections of nodes $1, 2, 3, 5, 6, 7, 8$ (the product with the hub left out, of section~\ref{turn-three-clocks}), sends each $E_a$ to $E_{\pi(a)}$ plus one common shift, with $\pi$ a five-cycle, $E_{-1}\to E_3\to E_2\to E_1\to E_0$ for our order \mk{C CRY-981}. The five-cycle of the tick itself on the second $A_4$ is another record \mk{C CRY-975}. This uses the older labels \mk{C CRY-213}.
 
-\subsection*{One chain, and the vector $\kappa$}
+\subsection*{One chain, and the vector $\kappa_c$}
 
 The row can be said without the $\tau_j$. For $n = 10$ to $16$ let $e_a$ be the weights of the chain of nodes 7 to $n$; they have
 
@@ -103,9 +103,9 @@ The row can be said without the $\tau_j$. For $n = 10$ to $16$ let $e_a$ be the 
 
 and successive weights differ by the simple roots. Each link, with the sign of this section ($n_1 = -\delta$), is a weight of that chain plus one common vector,
 
-\[n_j = e_{3+j} + \kappa, \qquad \langle\kappa, \kappa\rangle = \frac{12 - n}{n - 5} ,\]
+\[n_j = e_{3+j} + \kappa_c, \qquad \langle\kappa_c, \kappa_c\rangle = \frac{12 - n}{n - 5} ,\]
 
-so $\kappa$ is null at $E_{12}$ and only there; at $E_{12}$ the links are those of the row above and the row of seven is orthonormal. This is a theorem in Lean for the seven storeys \mk{L CRY-1601}. The first four weights carry the four generations and the links are the weights from the fourth on, each shifted by the same $\kappa$: the fourth weight belongs to both sets. It is the fourth generation's, the one the family cycle $s_7 s_8$ fixes, and, shifted by $\kappa$, the link along the level $\delta$ (computed exactly) \mk{C CRY-1512}. The names of the first four weights as generations are a reading \mk{R CRY-1601}. The property is a lead, not a derivation of twelve, and what $\kappa$ is in the model is open.
+so $\kappa_c$ is null at $E_{12}$ and only there; at $E_{12}$ the links are those of the row above and the row of seven is orthonormal. This is a theorem in Lean for the seven storeys \mk{L CRY-1601}. The first four weights carry the four generations and the links are the weights from the fourth on, each shifted by the same $\kappa_c$: the fourth weight belongs to both sets. It is the fourth generation's, the one the family cycle $s_7 s_8$ fixes, and, shifted by $\kappa_c$, the link along the level $\delta$ (computed exactly) \mk{C CRY-1512}. The names of the first four weights as generations are a reading \mk{R CRY-1601}. The property is a lead, not a derivation of twelve, and what $\kappa_c$ is in the model is open.
 
 \subsection*{Turning the generations turns the links}
 
@@ -125,4 +125,4 @@ The turn of four of the generations lives in the $A_3$ on nodes 7, 8 and the aff
 
 Put in: $n = 12$, spacetime read from $E_{12}$, the storey whose perpendicular to $E_8$ has three directions of space \mk{P CRY-540}. The generations here sit on the places of the row, in the older labels; the tick's own labels, in which the generations are places on the ring of five, are not used in this section.
 
-Open: any physical meaning of the 34 other decompositions; what, beyond the day's vector and the diagram's node order, distinguishes ours; a relation between $u$ and the time direction, which no map found carries to each other ($g$ does not carry one to the other) \mk{C CRY-948}; what $\kappa$ is; whether $x$ is a point of spacetime or a momentum; any dynamics on the decompositions.
+Open: any physical meaning of the 34 other decompositions; what, beyond the day's vector and the diagram's node order, distinguishes ours; a relation between $u$ and the time direction, which no map found carries to each other ($g$ does not carry one to the other) \mk{C CRY-948}; what $\kappa_c$ is; whether $x$ is a point of spacetime or a momentum; any dynamics on the decompositions.

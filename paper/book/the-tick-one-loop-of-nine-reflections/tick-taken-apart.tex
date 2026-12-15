@@ -4,7 +4,7 @@ The tick was defined as one product of nine reflections. Here we take that produ
 
 \textbf{The order in every order.} The nine reflections can be multiplied in $2^8$ orders, one for each orientation of the eight edges of $E_9$'s tree. In every one the tick has order exactly $\daleth$ on $E_8$: every root is back after its ring and after a day, and a day shifts its level on the stack by minus its day sum $f$ \mk{L CRY-053, CRY-1436; C CRY-246},
 
-\[W^{\daleth} = 1 \ \text{on } E_8, \qquad W^{\daleth}(a, n) = \bigl(a,\; n - f(a)\bigr) .\]
+\[w^{\daleth} = 1 \ \text{on } E_8, \qquad w^{\daleth}(a, n) = \bigl(a,\; n - f(a)\bigr) .\]
 
 \textbf{One node left out.} The tick is the product of the nine simple reflections of affine $E_8$. Leave one node out and the product splits in two: the eight reflections of what is left, and the flip of the node left out. For node 2, the node that hangs on the trivalent node, what is left is a chain of eight nodes, and
 
@@ -56,15 +56,15 @@ node left out & what is left & order of its product \\ \hline
 Node 2 is the only one that leaves a single connected chain \mk{C CRY-1507}. Node 6 leaves the $A_3$ of nodes 7, 8 and 0, whose product is the turn of four of section~\ref{turn-of-four}, and a $D_5$. The split is an instance of a general fact about diagrams that are trees; here it is checked node by node. The diagram can also be cut at a join: at the join of nodes 6 and 7 the tick is the turn of four times a Coxeter element of $E_6$ (section~\ref{turn-of-four}), and at the trivalent node it is that node's flip, the three arms and the affine node's flip (section~\ref{day-of-thirty}).
 
 \paragraph{The tick followed by one more reflection}
-Leaving a node out is one case of adding a reflection. For a root $\beta$ let $s_\beta$ be its reflection. The product $W s_\beta$ keeps the form and permutes the 240 roots, so every sum over the roots is unchanged by it. Its exact order, for all 240 roots, goes with the size of the day sum $f(\beta)$ (Lean) \mk{L CRY-1647}:
+Leaving a node out is one case of adding a reflection. For a root $\beta$ let $s_\beta$ be its reflection. The product $w s_\beta$ keeps the form and permutes the 240 roots, so every sum over the roots is unchanged by it. Its exact order, for all 240 roots, goes with the size of the day sum $f(\beta)$ (Lean) \mk{L CRY-1647}:
 
 \begin{center}\begin{tabular}{p{0.5\linewidth}lllllll}\hline
 size of $f(\beta)$ & 1 & 2 & 3 & 4 & 5 & 6 & 0 \\ \hline
-order of $W s_\beta$ & 30 & 14 or 18 & 9 or 12 & 8 & 5 & 6 & 6, 10, 12 or 15 \\
+order of $w s_\beta$ & 30 & 14 or 18 & 9 or 12 & 8 & 5 & 6 & 6, 10, 12 or 15 \\
 roots & 60 & 30 + 30 & 20 + 20 & 30 & 12 & 10 & 10, 6, 10, 2 \\
 \hline\end{tabular}\end{center}
 
-The marks of the affine diagram are 2, 3, 4, 6, 5, 4, 3, 2 on nodes 1 to 8 and 1 on the affine node. For a day sum that is not zero the orders in the table are those of the cuts at the nodes whose mark is the size of the day sum: 14 or 18 at mark 2, 9 or 12 at mark 3, 8 at mark 4, 5 at mark 5, 6 at mark 6, 30 at mark 1. This is a match of orders. That $W s_\beta$ is conjugate to the cut is not proved, and for day sum zero no cut is named \mk{L CRY-1647}.
+The marks of the affine diagram are 2, 3, 4, 6, 5, 4, 3, 2 on nodes 1 to 8 and 1 on the affine node. For a day sum that is not zero the orders in the table are those of the cuts at the nodes whose mark is the size of the day sum: 14 or 18 at mark 2, 9 or 12 at mark 3, 8 at mark 4, 5 at mark 5, 6 at mark 6, 30 at mark 1. This is a match of orders. That $w s_\beta$ is conjugate to the cut is not proved, and for day sum zero no cut is named \mk{L CRY-1647}.
 
 \paragraph{The share two ninths along the rings}
 'A ring of nine and one flip' is a way of saying the split at node 2. It was asked whether the share $2/9$ along the rings is the phase $2/9$ of the charged leptons, which the package reads as the product $\sigma_e\sigma_o$ of the side shares of a joined lepton pair (section~\ref{lepton-masses}) \mk{C CRY-NEW-433}. Tested in the older labels, computed exactly \mk{C CRY-1507}:
@@ -80,6 +80,6 @@ So in the older labels the share along the rings of nine is not tied to the char
 \begin{itemize}
 \item Why node 2 and not another: every node gives a split, and nothing singles one out.
 \item Whether the share $2/9$ on six rings is tied to the lepton phase. Tried: the older labels. Not tried: the package's labels.
-\item A mechanism for the orders of $W s_\beta$, and what splits the 60 roots of day sum $\pm2$ into $30 + 30$ and the 40 of $\pm3$ into $20 + 20$.
+\item A mechanism for the orders of $w s_\beta$, and what splits the 60 roots of day sum $\pm2$ into $30 + 30$ and the 40 of $\pm3$ into $20 + 20$.
 \item The tables of the last two sub-sections are for the standard order.
 \end{itemize}

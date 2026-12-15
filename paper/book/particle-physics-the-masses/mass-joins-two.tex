@@ -4,7 +4,7 @@ We now ask what a mass is in the model, and what the counts can say about it. A 
 
 \[a_L + b_R + h = 0, \qquad m = (\text{the amount on } h)\times(\text{how often left meets right}).\]
 
-The amount on $h$ is a number carried by $h$, the coefficient of its root vector in a mass term; nothing in this chapter fixes it. How often left meets right is counted from the meeting $M_t = \langle W^t a, b\rangle$ of the two roots at tick $t$ of the day, $W$ being the tick.
+The amount on $h$ is a number carried by $h$, the coefficient of its root vector in a mass term; nothing in this chapter fixes it. How often left meets right is counted from the meeting $M_t = \langle w^t a, b\rangle$ of the two roots at tick $t$ of the day, $w$ being the tick.
 
 The first statement is structure: the disjoint counts are a theorem in Lean, and the root $h$ is computed exactly. The second is a reading. Of its two factors the counts give only the second, and it is the same for every generation: over a day each charged kind has one histogram of meetings, whatever its places and colours (Lean). So a ladder of the families made of amounts on roots would have to sit in the first factor, the amount on the joining root, and that is not obtained. Whole bits counted over one day do not make the masses, and four amounts counted over many days give no ladder either. The charged leptons' ladder comes another way: from the family table of section~\ref{lepton-masses}, whose phase is read on the same joined pairs, not from an amount. This section says what is fixed; the four that follow say what amounts on roots can and cannot give.
 
@@ -25,7 +25,7 @@ A left root and a right root never have the same pair $(E, Q)$, nor the same lis
 It follows that every candidate that reads a mass from one root's own count gives the left and the right partner of one particle different values, and none of those tried depends on the generation (computed exactly) \mk{CRY-1575}.
 
 \paragraph{How often left meets right}
-For a left root $a$ and its right partner $b$ let $M_t = \langle W^t a, b\rangle$, $t = 0, \dots, 29$. Every value is $-1$, $0$ or $+1$, and the number of ticks at each value is
+For a left root $a$ and its right partner $b$ let $M_t = \langle w^t a, b\rangle$, $t = 0, \dots, 29$. Every value is $-1$, $0$ or $+1$, and the number of ticks at each value is
 
 \begin{center}\begin{tabular}{p{0.5\linewidth}llll}\hline
 pair & ticks at $-1$ & at $0$ & at $+1$ & pairs of roots \\ \hline
@@ -65,7 +65,7 @@ Over many days, four named amounts on a joining root were computed for the joins
 \end{itemize}
 So: blind, or bounded, or an exponential whose two largest values stay close (the counts exact, the singular values in digits). All predictions written before the run were of failure, and held \mk{CRY-1673}.
 
-No number of one root that the tick keeps can tell three places apart: the tick carries $Q$, $u^c$ and $e^c$ round all five places in one orbit, and $d^c$ and $L$ in two (neighbouring pairs and the others). With one joining root, undirected numbers of a mass term see two of its three generations; the tick's direction sees three: $\langle a, Wb\rangle - \langle b, Wa\rangle = -1, 0, +1$, and the phase on the ring of five $\pm 3\pi/5$, $0$, for each of the ten pairs (computed \mk{CRY-1716}). A label with an order and no sizes.
+No number of one root that the tick keeps can tell three places apart: the tick carries $Q$, $u^c$ and $e^c$ round all five places in one orbit, and $d^c$ and $L$ in two (neighbouring pairs and the others). With one joining root, undirected numbers of a mass term see two of its three generations; the tick's direction sees three: $\langle a, wb\rangle - \langle b, wa\rangle = -1, 0, +1$, and the phase on the ring of five $\pm 3\pi/5$, $0$, for each of the ten pairs (computed \mk{CRY-1716}). A label with an order and no sizes.
 
 On the links the frames of left, right and joining root add to nought: the body of left and right is minus the joining root's frame (computed \mk{CRY-1722}).
 

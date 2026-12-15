@@ -15,36 +15,36 @@ O = L^{T}\,T\,L^{-T}, \qquad O^{T}O = L^{-1}\,T^{T}CT\,L^{-T} = L^{-1}C\,L^{-T} 
 \]
 an orthogonal map of the eight dimensions. It keeps $\sum_i x_i^2$, and since it is not a signed permutation of the axes it keeps no other sum $\sum_i |x_i|^p$: the package checks $p = 1, \tfrac32, 3, 4$ on a random state, and one tick changes each \mk{C CRY-NEW-111}. Whatever the stage keeps from tick to tick is therefore a function of squares. Which function, $E_8$ says.
 
-\paragraph{The frames of $E_8$.} The 240 roots lie on 120 lines, a root and its opposite on one line. A complete set of outcomes on these lines is a \emph{frame}: eight lines at right angles to one another. There are 2025 frames \mk{C CRY-NEW-111}. A reading assigns to each line $L$ a share $f(L)$, and the first premise, that shares add to one, read on a frame, is
+\paragraph{The frames of $E_8$.} The 240 roots lie on 120 lines, a root and its opposite on one line. A complete set of outcomes on these lines is a \emph{basis}: eight lines at right angles to one another. There are 2025 bases \mk{C CRY-NEW-111}. A reading assigns to each line $L$ a share $f(L)$, and the first premise of section~1, that shares add to one, read on a basis, is
 \[
-\sum_{L \in F} f(L) = 1 \qquad \text{for every frame } F .
+\sum_{L \in F} f(L) = 1 \qquad \text{for every basis } F .
 \]
 
-\paragraph{Gleason on 120 lines.} Every quadratic form gives such a reading. With $e_L$ the unit vector of $L$ and $M$ symmetric, put $f(L) = e_L^{T}Me_L$; since a frame is an orthonormal basis,
+\paragraph{Gleason on 120 lines.} Every quadratic form gives such a reading. With $e_L$ the unit vector of $L$ and $M$ symmetric, put $f(L) = e_L^{T}Me_L$; since a basis is an orthonormal basis,
 \[
 \sum_{L \in F} e_L^{T}Me_L = \operatorname{tr} M .
 \]
-So the 36 symmetric $8 \times 8$ matrices give readings with the same sum over every frame, and 36 independent ones: the map from $M$ to its values on the 120 lines has rank 36. The converse is a count. Let $A$ be the $2025 \times 120$ incidence matrix of frames and lines. The readings $f$ with $Af = c\,\mathbf 1$ for some total $c$ form a space of dimension $121 - \operatorname{rank}[A, -\mathbf 1]$; the frame sums have rank 85, and that space has dimension 36 \mk{L CRY-096; C CRY-NEW-111}. The quadratic forms already fill it. Every reading of $E_8$'s lines whose frame sums agree is therefore
+So the 36 symmetric $8 \times 8$ matrices give readings with the same sum over every basis, and 36 independent ones: the map from $M$ to its values on the 120 lines has rank 36. The converse is a count. Let $A$ be the $2025 \times 120$ incidence matrix of bases and lines. The readings $f$ with $Af = c\,\mathbf 1$ for some total $c$ form a space of dimension $121 - \operatorname{rank}[A, -\mathbf 1]$; the sums over a basis have rank 85, and that space has dimension 36 \mk{L CRY-096; C CRY-NEW-111}. The quadratic forms already fill it. Every reading of $E_8$'s lines whose frame sums agree is therefore
 \[
 f(L) = e_L^{T}Me_L, \qquad \sum_{L \in F} f(L) = \operatorname{tr} M = 1 ,
 \]
-which is Gleason's theorem~\cite{gleason1957} on $E_8$'s own lines. The directions along which a reading can move with every frame sum held form a space of dimension $120 - 85 = 35$, the traceless symmetric matrices \mk{L CRY-096}.
+which is Gleason's theorem~\cite{gleason1957} on $E_8$'s own lines. The directions along which a reading can move with every sum over a basis held form a space of dimension $120 - 85 = 35$, the traceless symmetric matrices \mk{L CRY-096}.
 
-\paragraph{The certainty gap.} A state $\psi$, a unit vector, should be read as itself: certain on its own line, $\psi^{T}M\psi = 1$, and never below nothing. Is that enough to force $M = \psi\psi^{T}$? On the lattice's lines it is not. For a set $S$ of lines let
+\paragraph{The certainty gap.} A state $\Psi$, a unit vector, should be read as itself: certain on its own line, $\Psi^{T}M\Psi = 1$, and never below nothing. Is that enough to force $M = \Psi\Psi^{T}$? On the lattice's lines it is not. For a set $S$ of lines let
 \[
-g(S) = \max\Big\{\, \|M - \psi\psi^{T}\| \ :\ M = M^{T},\ \operatorname{tr} M = 1,\ \psi^{T}M\psi = 1,\ r^{T}Mr \ge 0 \text{ for all } r \in S \,\Big\},
+g(S) = \max\Big\{\, \|M - \Psi\Psi^{T}\| \ :\ M = M^{T},\ \operatorname{tr} M = 1,\ \Psi^{T}M\Psi = 1,\ r^{T}Mr \ge 0 \text{ for all } r \in S \,\Big\},
 \]
-the largest departure, in the operator norm, from the reading $(r\cdot\psi)^2$ over all of the observer's directions $r$. The norm does not depend on the basis; $g$ is the same for every root line taken as $\psi$, and unchanged when the lines and $\psi$ are turned together. On the shells of the $E_8$ lattice \mk{C CRY-NEW-111},
+the largest departure, in the operator norm, from the reading $(r\cdot\Psi)^2$ over all of the observer's directions $r$. The norm does not depend on the coordinates; $g$ is the same for every root line taken as $\Psi$, and unchanged when the lines and $\Psi$ are turned together. On the shells of the $E_8$ lattice \mk{C CRY-NEW-111},
 \[
 g(\text{roots}) = \tfrac12, \qquad g(\text{roots} \cup \text{shell } 2) = \tfrac{1}{2\sqrt3}, \qquad g(\text{roots} \cup \text{shells } 2, 3) = \tfrac{1}{2\sqrt7},
 \]
 shell 2 being the lines of the lattice vectors of norm 4 and shell 3 those of norm 6. The gap narrows, and on these shells it does not close. In every direction it does. If $r^{T}Mr \ge 0$ for all $r$, then $M$ has eigenvalues $\lambda_i \ge 0$ with $\sum_i\lambda_i = 1$, and with $v_i$ its eigenvectors
 \[
-1 = \psi^{T}M\psi = \sum_i \lambda_i\,(v_i\cdot\psi)^2 \le \max_i \lambda_i \le 1 ,
+1 = \Psi^{T}M\Psi = \sum_i \lambda_i\,(v_i\cdot\Psi)^2 \le \max_i \lambda_i \le 1 ,
 \]
-so one eigenvalue is $1$, its eigenvector is $\psi$, and $M = \psi\psi^{T}$. That is Born's rule~\cite{born1926},
+so one eigenvalue is $1$, its eigenvector is $\Psi$, and $M = \Psi\Psi^{T}$. That is Born's rule~\cite{born1926},
 \[
-p(\psi \to \phi) = (\phi\cdot\psi)^2 = |\langle \phi | \psi \rangle|^2 \qquad \mk{C CRY-NEW-111}.
+p(\Psi \to \Psi') = (\Psi'\cdot\Psi)^2 = |\langle \Psi' | \Psi \rangle|^2 \qquad \mk{C CRY-NEW-111}.
 \]
 The counted stage forces the square; the observer's continuum of directions forces the state to be read as itself. That the observer's directions are continuous is put in \mk{P CRY-2030}.
 
@@ -60,7 +60,7 @@ whose cross term is negative at some links and positive at others \mk{L CRY-169}
 
 \subsection{The singlet's correlation}
 
-\paragraph{The chronon's tables.} A chronon is a quaternion $q = q_0 + q_1e_x + q_2e_y + q_3e_z$ with Hamilton's product. Its left and right products,
+\paragraph{The chronon's tables.} Read as amplitudes, the chronon of section~1 is a quaternion $q = q_0 + q_1e_x + q_2e_y + q_3e_z$ with Hamilton's product. Its left and right products,
 \[
 L(p)\,q = pq, \qquad R(p)\,q = qp ,
 \]
@@ -136,9 +136,9 @@ the direction $e_y$, the one off the real circle of $1$ and $e_y$, reads nothing
 
 \subsection{No signalling, no cloning, and what the tick keeps}
 
-\paragraph{No signalling.} Nothing done to one half of a pair changes what is read at the other. Let $\psi$ be any real state on two copies of the links, $A$ any reading on the first copy and $U$ any orthogonal map on the second. Then
+\paragraph{No signalling.} Nothing done to one half of a pair changes what is read at the other. Let $\Psi$ be any real state on two copies of the links, $A$ any reading on the first copy and $U$ any orthogonal map on the second. Then
 \[
-\big\langle (1\otimes U)\psi,\ (A\otimes 1)(1\otimes U)\psi\big\rangle = \big\langle \psi,\ (A\otimes U^{T}U)\,\psi\big\rangle = \langle \psi, (A\otimes 1)\psi\rangle
+\big\langle (1\otimes U)\Psi,\ (A\otimes 1)(1\otimes U)\Psi\big\rangle = \big\langle \Psi,\ (A\otimes U^{T}U)\,\Psi\big\rangle = \langle \Psi, (A\otimes 1)\Psi\rangle
 \]
 \mk{L CRY-098}~\cite{ghirardi1980}. The tick is such a $U$: it is orthogonal for every momentum and every mass angle \mk{L CRY-064}. A reading at the far end, summed over its outcomes, changes nothing either: since $\Pi_b^{+} + \Pi_b^{-} = 1$, the share of $x$ at the near end is $\sum_y P(x, y\,|\,a, b) = \tfrac12$ whatever $b$ is \mk{C CRY-NEW-429}.
 
@@ -148,11 +148,11 @@ c = c^2\,\langle g(x), g(y)\rangle, \qquad \langle g(x), g(y)\rangle = \frac1c >
 \]
 which no two unit vectors have \mk{L CRY-102}.
 
-\paragraph{Noether on the tick.} The tick $W$ commutes with every shift $T_a$ of the net and keeps the sum of squares, $W^{T}W = 1$. So for every state $f$ and every $t$,
+\paragraph{Noether on the step.} The scattering walk's step $U_{\rm s}$ commutes with every shift $T_a$ of the net and keeps the sum of squares, $U_{\rm s}^{T}U_{\rm s} = 1$. So for every state $f$ and every $t$,
 \[
-\big\langle W^tf,\ T_a\,W^tf\big\rangle = \big\langle f,\ (W^{T})^tT_aW^t f\big\rangle = \langle f, T_a f\rangle ,
+\big\langle U_{\rm s}^tf,\ T_a\,U_{\rm s}^tf\big\rangle = \big\langle f,\ (U_{\rm s}^{T})^tT_aU_{\rm s}^t f\big\rangle = \langle f, T_a f\rangle ,
 \]
-and the same for every $Q$ that commutes with the tick: what commutes with the step is kept, Noether's theorem~\cite{noether1918} on the tick \mk{L CRY-093}.
+and the same for every operator $O$ that commutes with the step: what commutes with the step is kept, Noether's theorem~\cite{noether1918} on the walk \mk{L CRY-093}.
 
 \subsection{The walk's limits}
 
@@ -160,11 +160,11 @@ and the same for every $Q$ that commutes with the tick: what commutes with the s
 \[
 K^2 = -1, \qquad K^{T} = -K, \qquad KU = U^{T}K ,
 \]
-and the massive tick is $W = (\cos m - \sin m\,K)\,U$. It is orthogonal, and since $U^{T}K = KU$,
+and the massive step is $U_m = (\cos m - \sin m\,K)\,U$. It is orthogonal, and since $U^{T}K = KU$,
 \[
-W + W^{T} = \cos m\,(U + U^{T}) - \sin m\,(KU - U^{T}K) = \cos m\,(U + U^{T}),
+U_m + U_m^{T} = \cos m\,(U + U^{T}) - \sin m\,(KU - U^{T}K) = \cos m\,(U + U^{T}),
 \]
-so every phase $\phi$ of $U$ becomes a phase $\Omega$ of $W$ with $\cos\Omega = \cos m\cos\phi$. On the band with $\cos 2\phi = \cos k_x\cos k_y\cos k_z$,
+so every phase $\phi$ of $U$ becomes a phase $\Omega$ of $U_m$ with $\cos\Omega = \cos m\cos\phi$. On the band with $\cos 2\phi = \cos k_x\cos k_y\cos k_z$,
 \[
 \sin^2\Omega = \sin^2 m + \cos^2 m\,\frac{1 - \cos k_x\cos k_y\cos k_z}{2} \ \longrightarrow\ \Omega^2 = m^2 + \tfrac14|\mathbf k|^2 ,
 \]
@@ -180,23 +180,23 @@ a full turn of the walker is $-1$, spin one half. The projections give Stern and
 \[
 (p_1, p_2, p_3, p_4) = (a + b + c - \nu,\ a - b - c - \nu,\ -a + b - c - \nu,\ -a - b + c - \nu),
 \]
-with $\mathbf k = 2(a, b, c)$ and $\nu$ the momentum along time, and the walk's law is
+with $\mathbf k = 2(a, b, c)$ and $\nu$ the momentum along time, and the walk's law for its frequency $\Omega$ is
 \[
-\cos\omega = \tfrac14\sum_i\cos p_i = \cos a\cos b\cos c\cos\nu - \sin a\sin b\sin c\sin\nu .
+\cos\Omega = \tfrac14\sum_i\cos p_i = \cos a\cos b\cos c\cos\nu - \sin a\sin b\sin c\sin\nu .
 \]
 Expanded, the right side is $1 - \tfrac12(a^2 + b^2 + c^2 + \nu^2)$ plus terms of fourth order, so with $\epsilon \le 1$ the largest link momentum,
 \[
-\big|\,\omega^2 - (\nu^2 + a^2 + b^2 + c^2)\,\big| \le \tfrac25\,\epsilon^4 ,
+\big|\,\Omega^2 - (\nu^2 + a^2 + b^2 + c^2)\,\big| \le \tfrac25\,\epsilon^4 ,
 \]
 Klein and Gordon's shell~\cite{klein1926,gordon1926} with $\nu$ as the mass \mk{L CRY-089}.
 
-\paragraph{Schr\"odinger.} Slow waves obey Schr\"odinger's free equation~\cite{schrodinger1926}. Remove the carrier $e^{-i\nu t}$ from a wave $e^{2i\mathbf p\cdot\mathbf x - i\omega t}$, $|\mathbf p|^2 = a^2 + b^2 + c^2$. One step multiplies the envelope by $e^{-i(\omega - \nu)}$, and $\omega - \nu \approx |\mathbf p|^2/2\nu$, so the envelope obeys
+\paragraph{Schr\"odinger.} Slow waves obey Schr\"odinger's free equation~\cite{schrodinger1926}. Remove the carrier $e^{-i\nu t}$ from a wave $e^{2i\mathbf p\cdot\mathbf x - i\Omega t}$, $|\mathbf p|^2 = a^2 + b^2 + c^2$. One step multiplies the envelope by $e^{-i(\Omega - \nu)}$, and $\Omega - \nu \approx |\mathbf p|^2/2\nu$, so the envelope obeys
 \[
-i\,\partial_t\psi = -\frac{\Delta\psi}{8\nu}, \qquad \text{mass } 4\nu ,
+i\,\partial_t\Psi = -\frac{\Delta\Psi}{8\nu}, \qquad \text{mass } 4\nu ,
 \]
 with the remainder bounded,
 \[
-\Big|\,i\big(e^{-i(\omega - \nu)} - 1\big) - \frac{|\mathbf p|^2}{2\nu}\Big| \le \frac{|\mathbf p|^4}{8\nu^3} + \frac{\epsilon^4}{5\nu} + \frac{\epsilon^6}{20\nu^3} + \frac{(\omega - \nu)^2}{2}
+\Big|\,i\big(e^{-i(\Omega - \nu)} - 1\big) - \frac{|\mathbf p|^2}{2\nu}\Big| \le \frac{|\mathbf p|^4}{8\nu^3} + \frac{\epsilon^4}{5\nu} + \frac{\epsilon^6}{20\nu^3} + \frac{(\Omega - \nu)^2}{2}
 \]
 \mk{L CRY-090}.
 
@@ -281,11 +281,11 @@ since $\mathbf p^2 = -p^2$ for a pure quaternion, and with its shares $\omega = 
 \]
 within $2\times10^{-3}$, $10^{-3}$, $2\times10^{-2}$ and $2\times10^{-3}$ \mk{D CRY-2071}.
 
-\paragraph{Dirac's levels through the projection, against NIST.} Dirac's Coulomb levels~\cite{dirac1928} are the mass read through the projection. With $\kappa = j + \tfrac12$, $\gamma = \sqrt{\kappa^2 - (Z\alpha_{\rm em})^2}$ and $n_r = n - \kappa$, Dirac's level is $E = m\,(n_r + \gamma)/\sqrt{(n_r + \gamma)^2 + (Z\alpha_{\rm em})^2}$, and since $(n_r + \gamma)^2 + (Z\alpha_{\rm em})^2 = n_r^2 + 2n_r\gamma + \kappa^2$,
+\paragraph{Dirac's levels through the projection, against NIST.} Dirac's Coulomb levels~\cite{dirac1928} are the mass read through the projection. With $\kappa_D = j + \tfrac12$, $\gamma = \sqrt{\kappa_D^2 - (Z\alpha_{\rm em})^2}$ and $n_r = n - \kappa_D$, Dirac's level is $E = m\,(n_r + \gamma)/\sqrt{(n_r + \gamma)^2 + (Z\alpha_{\rm em})^2}$, and since $(n_r + \gamma)^2 + (Z\alpha_{\rm em})^2 = n_r^2 + 2n_r\gamma + \kappa_D^2$,
 \[
-E_{n\kappa} = m\sqrt{1 - u^2} = m\cos\theta = m\operatorname{sech}\eta, \qquad u = \sin\theta = \tanh\eta = \frac{Z\alpha_{\rm em}}{\sqrt{n_r^2 + 2n_r\gamma + \kappa^2}} .
+E_{n\kappa_D} = m\sqrt{1 - u^2} = m\cos\theta = m\operatorname{sech}\eta, \qquad u = \sin\theta = \tanh\eta = \frac{Z\alpha_{\rm em}}{\sqrt{n_r^2 + 2n_r\gamma + \kappa_D^2}} .
 \]
-On the circular levels, $n_r = 0$ and $\kappa = n$, the speed is $u = Z\alpha_{\rm em}/n$, Bohr's~\cite{bohr1913}, and the ground binding is $\mu(1 - \operatorname{sech}\eta)$ with $\tanh\eta = Z\alpha_{\rm em}$, whose slow limit is Bohr's $\tfrac12\mu(Z\alpha_{\rm em})^2$ \mk{D CRY-NEW-258}. Against every level that NIST's atomic spectra database~\cite{kramida2024} lists for H\,I, D\,I, He\,II and Li\,III, measured from the ground, every level lies below the projection by $L(nl) - L(1s)$, a difference of Lamb shifts, which Dirac's levels do not have; the $s$ levels follow $L(1s)\,(n^{-3} - 1)$ to half a per cent for $n = 2$ to $6$; the largest gap grows with $Z$ as the Lamb shift does; and hydrogen's is its 1s Lamb shift, found from the ionization energy, to a per cent. The fine-structure constant and the reduced mass are put in \mk{D CRY-NEW-258}.
+On the circular levels, $n_r = 0$ and $\kappa_D = n$, the speed is $u = Z\alpha_{\rm em}/n$, Bohr's~\cite{bohr1913}, and the ground binding is $\mu(1 - \operatorname{sech}\eta)$ with $\tanh\eta = Z\alpha_{\rm em}$, whose slow limit is Bohr's $\tfrac12\mu(Z\alpha_{\rm em})^2$ \mk{D CRY-NEW-258}. Against every level that NIST's atomic spectra database~\cite{kramida2024} lists for H\,I, D\,I, He\,II and Li\,III, measured from the ground, every level lies below the projection by $L(nl) - L(1s)$, a difference of Lamb shifts, which Dirac's levels do not have; the $s$ levels follow $L(1s)\,(n^{-3} - 1)$ to half a per cent for $n = 2$ to $6$; the largest gap grows with $Z$ as the Lamb shift does; and hydrogen's is its 1s Lamb shift, found from the ionization energy, to a per cent. The fine-structure constant and the reduced mass are put in \mk{D CRY-NEW-258}.
 
 \subsection{Two bodies, each with two possibilities of place}
 
@@ -299,4 +299,4 @@ is whole turns; the sharing between them goes as $|\sin(\Delta/2)|$. Each body t
 \]
 the phase of Bose et al.~\cite{bose2017}; the exact clock lowers it by $1/(1 + M/2d)$, and counting the pair twice doubles it \mk{C CRY-NEW-413}. Walked on the line, one link a step, with the coin turned by $mN$ in each possibility's clock, the two bodies reach this phase within five per cent ($2.9$ per cent at the run's settings), the rest of second order in the source, and share nothing before the first counts arrive \mk{D CRY-NEW-413}. That each possibility carries its own counts is an interpretation, counted once; the turn $mN$ is put in.
 
-\paragraph{What this section puts in.} The observer's continuum of directions \mk{P CRY-2030}; one $i$ for all walkers \mk{P CRY-857}; the reading direction as the Hopf image, the same at both ends \mk{P CRY-2037}; the reading at the meeting \mk{P QUA-089}; for hydrogen the coupling and the mass, with the Bohr radius in links on the net; for two bodies, that each possibility carries its own counts, and the coin's turn in a clock. Found on the way: the square (the tick), the quadratic form (the frames), the correlation $-\,a\cdot b$ (the pair and the Hopf square), the shape $1/r$ (the walk's kernel), and the levels $E_1/n^2$ with their $n^2$ (Fock's sphere).
+\paragraph{What this section puts in.} The observer's continuum of directions \mk{P CRY-2030}; one $i$ for all walkers \mk{P CRY-857}; the reading direction as the Hopf image, the same at both ends \mk{P CRY-2037}; the reading at the meeting \mk{P QUA-089}; for hydrogen the coupling and the mass, with the Bohr radius in links on the net; for two bodies, that each possibility carries its own counts, and the coin's turn in a clock. Found on the way: the square (the tick), the quadratic form (the bases), the correlation $-\,a\cdot b$ (the pair and the Hopf square), the shape $1/r$ (the walk's kernel), and the levels $E_1/n^2$ with their $n^2$ (Fock's sphere).

@@ -42,7 +42,7 @@ INTRODUCTIONS: dict[str, tuple[str, ...]] = {
     r"\blinks?\b": (r"null|direction",),
     r"\blink sets?\b": (r"four|links",),
     # the counting: the tick and its four letters
-    r"\$W\$|(?<![A-Za-z\\_{])W\^": (r"tick",),
+    r"\$w\$|(?<![A-Za-z\\_{])w\^": (r"tick",),
     r"\\aleph\b": (r"tick",),
     r"\\gimel\b": (r"hour", r"10|\\daleth\s*/\s*3|ten"),
     r"\bhours?\b": (r"10|\\gimel|ten",),

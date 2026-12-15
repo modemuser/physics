@@ -4,7 +4,7 @@ The tick leaves one vector of the lattice fixed, the day vector. This section sh
 
 \textbf{The day vector.} The tick leaves one vector of $E_8$'s lattice fixed, the day vector $b$. It is minus a sum of five roots that all have the product $+1$ with one another:
 
-\[b = -(\chi_1 + \chi_2 + \chi_3 + \chi_4 + \chi_X), \qquad W b = b, \qquad \langle b, b\rangle = \daleth = 5\cdot 2 + 20\cdot 1 ,\]
+\[b = -(\chi_1 + \chi_2 + \chi_3 + \chi_4 + \chi_X), \qquad w b = b, \qquad \langle b, b\rangle = \daleth = 5\cdot 2 + 20\cdot 1 ,\]
 
 \[f(a) = \sum_{t=0}^{29} g_t(a) = \langle a, b\rangle = -\sum_{k}\langle a, \chi_k\rangle .\]
 
@@ -18,7 +18,7 @@ and their twenty differences are twenty roots with day sum zero, the movers. All
 
 \textbf{One of the five.} One of the five alone reads a day in five ticks,
 
-\[\sum_{t=0}^{4}\langle W^t a, \chi_1\rangle = -f(a),\]
+\[\sum_{t=0}^{4}\langle w^t a, \chi_1\rangle = -f(a),\]
 
 for every vector of the lattice (Lean) \mk{L CRY-1680}. Tick by tick a bit is a meeting with one of the five only in part; the exact formula is computed, and for the twenty movers each bit is the meeting with one of the five in turn \mk{C CRY-1696}.
 
@@ -29,7 +29,7 @@ for every vector of the lattice (Lean) \mk{L CRY-1680}. Tick by tick a bit is a 
 which for $k \le 8$ holds only at $k = 5$, $m = \pm1$. The roots that meet none of the five are the eight of $SU(3) \times SU(2)$, the last step of the chain of unification walked one root at a time \mk{L CRY-1684}.
 
 \paragraph{The day vector as a sum of five}
-In simple-root coordinates the day vector is $b = (3, 6, 8, 15, 10, 6, 3, 1)$, the one line of vectors with $Wb = b$ \mk{L CRY-1676, CRY-1685}. The five roots have the Gram matrix $I + J$:
+In simple-root coordinates the day vector is $b = (3, 6, 8, 15, 10, 6, 3, 1)$, the one line of vectors with $wb = b$ \mk{L CRY-1676, CRY-1685}. The five roots have the Gram matrix $I + J$:
 
 \[\langle\chi_j, \chi_k\rangle = 1 \ \ (j \ne k), \qquad \langle\chi_k, \chi_k\rangle = 2 ,\]
 
@@ -51,7 +51,7 @@ The uniqueness is among fives that sum to $\pm b$. The day vector is given first
 \paragraph{The ring of five and the twenty movers}
 For the five indexed by the whole numbers mod 5,
 
-\[W\chi_k = \chi_{k+1} ,\]
+\[w\chi_k = \chi_{k+1} ,\]
 
 so the places are carried round a ring of five \mk{L CRY-1678}. The tick here is the product of the nine reflections of affine $E_8$ acting on $E_8$, of order thirty; $E_8$'s own Coxeter element keeps no vector and so no such five (section~\ref{fused-clock}).
 
@@ -68,14 +68,14 @@ The five also close triangles with the leptons. In the one label set the five pa
 \paragraph{A day in five ticks}
 The highest root $\vartheta$ reads a root's day sum in thirty ticks. One of the five reads it in five:
 
-\[\sum_{t=0}^{4}\langle W^t a, \chi_1\rangle = -f(a) \qquad\text{for every vector } a \text{ of the lattice}\]
+\[\sum_{t=0}^{4}\langle w^t a, \chi_1\rangle = -f(a) \qquad\text{for every vector } a \text{ of the lattice}\]
 
-(Lean) \mk{L CRY-1680}. The reason is the ring: $W^t$ keeps the form and carries $\chi_{1-t}$ to $\chi_1$, so the five terms are the products of $a$ with the five, once each.
+(Lean) \mk{L CRY-1680}. The reason is the ring: $w^t$ keeps the form and carries $\chi_{1-t}$ to $\chi_1$, so the five terms are the products of $a$ with the five, once each.
 
 \paragraph{A single bit}
 Is each single bit a meeting with one of the five? Only in part. Let $\vartheta$ meet $\chi_k$ alone among the five, with product $-1$. Then
 
-\[W^{-t}\vartheta = -\chi_{k-t} - \tfrac16\,b + \vartheta'_t, \qquad g_t(a) = -\langle a, \chi_{k-t}\rangle - \tfrac16 f(a) + \langle a, \vartheta'_t\rangle ,\]
+\[w^{-t}\vartheta = -\chi_{k-t} - \tfrac16\,b + \vartheta'_t, \qquad g_t(a) = -\langle a, \chi_{k-t}\rangle - \tfrac16 f(a) + \langle a, \vartheta'_t\rangle ,\]
 
 for all 240 roots and all thirty ticks. The first two terms together have squared length $\tfrac56$ and period five. The third, $\vartheta'_t$, is perpendicular to the five: it lies in the plane of the gluons and the W, has squared length $\tfrac76 = \tfrac23 + \tfrac12$ and period exactly six, a part of period three in the gluons' plane and a part of period two along the W's root, and it adds to nought over six ticks. So the three terms are $\vartheta$'s parts on the rings of five (with the steady part), three and two (computed exactly) \mk{C CRY-1696}.
 

@@ -9,7 +9,7 @@ A quantum walk on a graph moves amplitudes along the edges and mixes them where 
 
 For the Euclidean form on $\mathbb{R}^q$ this is minus the reflection in the vector of ones:
 
-\[G_q = -s_w, \qquad w = (1, \dots, 1), \qquad s_w(x) = x - 2\,\frac{\langle x, w\rangle}{\langle w, w\rangle}\,w .\]
+\[G_q = -s_{n_\Sigma}, \qquad n_\Sigma = (1, \dots, 1), \qquad s_{n_\Sigma}(x) = x - 2\,\frac{\langle x, n_\Sigma\rangle}{\langle n_\Sigma, n_\Sigma\rangle}\,n_\Sigma .\]
 
 \paragraph{Eight directions: an element of E8's Weyl group}
 Write the 240 roots of E8 in Bourbaki's even coordinates: the 112 vectors $\pm e_i \pm e_j$ with $i < j$, and the 128 vectors $\tfrac12(\pm 1, \dots, \pm 1)$ with an even number of minus signs. The vector $\varepsilon = \tfrac12(1, 1, \dots, 1)$ is one of them, and at $q = 8$ the vector of ones is $2\varepsilon$. So
@@ -35,9 +35,9 @@ Now take $q$ vectors $n_1, \dots, n_q$ of square nought with $\langle n_i, n_j\r
 
 \[\langle a, a\rangle = \sum_i a_i^2 - \Big(\sum_i a_i\Big)^2, \qquad \det N = 1 - q .\]
 
-The sum $w = n_1 + \dots + n_q$ has $\langle w, w\rangle = q - q^2 < 0$ for $q \ge 2$: it is time-like. The same matrix $G_q$ is again minus the reflection in $w$, now for this form, and it keeps the form:
+The sum $n_\Sigma = n_1 + \dots + n_q$ has $\langle n_\Sigma, n_\Sigma\rangle = q - q^2 < 0$ for $q \ge 2$: it is time-like. The same matrix $G_q$ is again minus the reflection in $n_\Sigma$, now for this form, and it keeps the form:
 
-\[G_q = -\,s_w, \qquad G_q^2 = 1, \qquad G_q^{\mathsf T} N\, G_q = N .\]
+\[G_q = -\,s_{n_\Sigma}, \qquad G_q^2 = 1, \qquad G_q^{\mathsf T} N\, G_q = N .\]
 
 These are theorems for every $q$ \mk{CRY-541}. At $q = 4$ the coin is $G_4 = \tfrac12 J - 1$, and the chapter on spacetime finds four such null vectors at right angles to E8 inside E12, where the same identities are proven on E12's Cartan matrix \mk{CRY-531}; that such vectors exist in the lattice orthogonal to E8 in $E_{9+d}$, $d + 1$ of them with Gram matrix $1 - J$, is proven for every $d$ \mk{L CRY-879}, and was first computed for $d = 1, \dots, 8$ \mk{C CRY-532}. So one matrix plays two parts: on eight directions with a positive form it is an element of E8's Weyl group, and on $q$ null directions it is minus the reflection in their time-like sum.
 

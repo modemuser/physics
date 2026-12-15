@@ -3123,10 +3123,12 @@
  {
   "id": "H-130",
   "name": "Two photons on one beam splitter leave together: the Hong-Ou-Mandel dip",
+  "kind": "root",
+  "module": "physics.quantum.hom",
   "tier": 1,
   "source": "C. K. Hong, Z. Y. Ou, L. Mandel, Phys. Rev. Lett. 59 (1987) 2044 (memory; not read) [10 Dec 2026: the works in cites checked at Crossref, arXiv, zbMATH, INSPIRE or a library catalogue (paper/refs.bib); their content not read unless said.]",
   "statement": "Two identical photons entering the two ports of a 50:50 beam splitter at once never leave by different ports: the coincidence count falls to zero (P_c = (1 - |<1|2>|^2)/2 for bosons); dips of visibility above 0.9 are routine.",
-  "test": "Two light quanta into P3's event of two; with the exchange sign the machine gives them (CRY-772, CRY-785; light as a pair of chronons or a lonely chronon), compute the coincidence and the visibility; a photon made of two chronons is a composite boson, so a visibility below one is a risk (H-017, Pryce).",
+  "test": "src/python/physics/tests/established/test_est_quantum.py::test_target_H_130_hong_ou_mandel_dip",
   "cost": "small",
   "source_status": "checked",
   "cites": [
@@ -4388,5 +4390,102 @@
   "records": [],
   "runs": [],
   "note": "Expected failure: no dynamical early-universe weak freeze-out or nuclear reaction network exists."
+ },
+ {
+  "id": "H-188",
+  "name": "Non-relativistic Schrodinger equation as slow Dirac-walk limit",
+  "kind": "limit",
+  "limit_of": "H-065",
+  "module": "physics.quantum.schrodinger",
+  "test": "src/python/physics/tests/established/test_est_quantum.py::test_target_H_188_schrodinger_slow_limit",
+  "tier": 1,
+  "source": "E. Schrodinger, 'Quantisierung als Eigenwertproblem', Ann. Phys. 384, 361-376 (1926), doi:10.1002/andp.19263840404 (Crossref checked).",
+  "statement": "In the slow long-wavelength limit k << m, the coupled Dirac walk (H-065) reduces to i hbar d_t psi = (-hbar^2 nabla^2 / (2 m) + V) psi with dynamical potentials.",
+  "cost": "days",
+  "source_status": "checked",
+  "cites": [
+   "schrodinger1926"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": [],
+  "note": "Expected failure: free Dirac walk spectrum exists (H-065) and static hydrogen is solved in atoms.hydrogen, but no general time-dependent Schrodinger limit with dynamical potentials is proven."
+ },
+ {
+  "id": "H-189",
+  "name": "Canonical commutation [x, p] = i hbar and Robertson-Heisenberg uncertainty",
+  "kind": "root",
+  "module": "physics.quantum.commutation",
+  "test": "src/python/physics/tests/established/test_est_quantum.py::test_target_H_189_commutation_uncertainty",
+  "tier": 1,
+  "source": "M. Born and P. Jordan, Z. Phys. 34, 858-888 (1925), doi:10.1007/BF01328531; W. Heisenberg, Z. Phys. 43, 172-198 (1927), doi:10.1007/BF01397280; H. P. Robertson, Phys. Rev. 34, 163-164 (1929), doi:10.1103/PhysRev.34.163 (Crossref checked).",
+  "statement": "Conjugate position and momentum operators satisfy [x, p] = i hbar and Delta x Delta p >= hbar / 2 on walk states.",
+  "cost": "days",
+  "source_status": "checked",
+  "cites": [
+   "heisenberg1927"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": [],
+  "note": "Expected failure: no continuum canonical position-momentum algebra on discrete walk operators."
+ },
+ {
+  "id": "H-190",
+  "name": "Ehrenfest expectation-value limit",
+  "kind": "limit",
+  "limit_of": "H-188",
+  "module": "physics.quantum.schrodinger",
+  "test": "src/python/physics/tests/established/test_est_quantum.py::test_target_H_190_ehrenfest_theorem_limit",
+  "tier": 2,
+  "source": "P. Ehrenfest, 'Bemerkung ueber die angenaeherte Gueltigkeit der klassischen Mechanik innerhalb der Quantenmechanik', Z. Phys. 45, 455-457 (1927), doi:10.1007/BF01329203 (Crossref checked).",
+  "statement": "Wavepacket expectation values obey d<p>/dt = -<grad V> as the classical limit of Schrodinger dynamics (H-188).",
+  "cost": "days",
+  "source_status": "checked",
+  "cites": [
+   "ehrenfest1927"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": [],
+  "note": "Expected failure: limit of Schrodinger dynamics (H-188)."
+ },
+ {
+  "id": "H-191",
+  "name": "Aharonov-Bohm topological vector-potential phase",
+  "kind": "root",
+  "module": "physics.quantum.aharonov_bohm",
+  "test": "src/python/physics/tests/established/test_est_quantum.py::test_target_H_191_aharonov_bohm_phase",
+  "tier": 1,
+  "source": "Y. Aharonov and D. Bohm, 'Significance of Electromagnetic Potentials in the Quantum Theory', Phys. Rev. 115, 485-491 (1959), doi:10.1103/PhysRev.115.485 (Crossref checked).",
+  "statement": "Closed-loop quantum interference around an enclosed magnetic flux Phi_B acquires gauge-invariant phase Delta phi = q Phi_B / hbar even in field-free regions.",
+  "cost": "days",
+  "source_status": "checked",
+  "cites": [
+   "aharonov1959"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": [],
+  "note": "Expected failure: no U(1) gauge-coupled walk interference test proving Aharonov-Bohm phase around a solenoid."
+ },
+ {
+  "id": "H-192",
+  "name": "Feynman path integral sum-over-histories limit",
+  "kind": "root",
+  "module": "physics.quantum.path_integral",
+  "test": "src/python/physics/tests/established/test_est_quantum.py::test_target_H_192_feynman_path_integral",
+  "tier": 1,
+  "source": "R. P. Feynman, 'Space-Time Approach to Non-Relativistic Quantum Mechanics', Rev. Mod. Phys. 20, 367-387 (1948), doi:10.1103/RevModPhys.20.367 (Crossref checked).",
+  "statement": "Continuum quantum transition amplitudes converge from discrete walk sums over histories weighted by exp(i S / hbar) without putting in continuum action.",
+  "cost": "days",
+  "source_status": "checked",
+  "cites": [
+   "feynman1948"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": [],
+  "note": "Expected failure: atoms.walkers uses lattice Feynman-Kac imaginary time for hydrogen, not real-time continuum Feynman path integral."
  }
 ]

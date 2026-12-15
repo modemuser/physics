@@ -22,6 +22,7 @@ from physics.nuclei import measured as NM
 from physics.particles import measured as PM
 from physics.spacetime import measured as SM
 from site_common import REPO_URL
+from site_words import sw, sw_html
 
 CLASSES: tuple[str, ...] = ("within error", "close", "missed", "input", "not yet")
 CLASS_SHORT: dict[str, str] = {
@@ -42,34 +43,34 @@ DATASETS: tuple[str, ...] = ("iaea", "nist", "pdg", "codata", "planck")
 
 DATASET_META: dict[str, dict[str, str]] = {
     "iaea": {
-        "label": "IAEA",
-        "title": "IAEA nuclei",
+        "label": sw("sb.ds_iaea_label"),
+        "title": sw("sb.ds_iaea_title"),
         "layout": "nuclide-chart",
-        "subtitle": "Nuclide chart (N across, Z up)",
+        "subtitle": sw("sb.ds_iaea_sub"),
     },
     "nist": {
-        "label": "NIST",
-        "title": "NIST atoms",
+        "label": sw("sb.ds_nist_label"),
+        "title": sw("sb.ds_nist_title"),
         "layout": "periodic-table",
-        "subtitle": "Periodic table and hydrogen levels strip",
+        "subtitle": sw("sb.ds_nist_sub"),
     },
     "pdg": {
-        "label": "PDG",
-        "title": "PDG particles",
+        "label": sw("sb.ds_pdg_label"),
+        "title": sw("sb.ds_pdg_title"),
         "layout": "particle-families",
-        "subtitle": "Particles by family",
+        "subtitle": sw("sb.ds_pdg_sub"),
     },
     "codata": {
-        "label": "CODATA",
-        "title": "CODATA constants",
+        "label": sw("sb.ds_codata_label"),
+        "title": sw("sb.ds_codata_title"),
         "layout": "constant-grid",
-        "subtitle": "Constants by kind",
+        "subtitle": sw("sb.ds_codata_sub"),
     },
     "planck": {
-        "label": "Planck",
-        "title": "Planck cosmology",
+        "label": sw("sb.ds_planck_label"),
+        "title": sw("sb.ds_planck_title"),
         "layout": "parameter-row",
-        "subtitle": "Cosmological parameters",
+        "subtitle": sw("sb.ds_planck_sub"),
     },
 }
 
@@ -296,10 +297,7 @@ def load_editions(root: str) -> dict[str, str]:
 
 
 def editions_sentence(editions: dict[str, str]) -> str:
-    return (
-        f"Measured targets from {editions['codata']}, {editions['pdg']}, "
-        f"{editions['nist']}, {editions['iaea']}, and {editions['planck']}."
-    )
+    return sw("sb.editions", **editions)
 
 
 def _normalize_row(root: str, row: Any, ds_key: str, idx: int, used_anchors: set[str] | None = None) -> dict[str, Any]:
@@ -513,9 +511,9 @@ def build_scoreboard_data(root: str, scoreboard_mod: Any = None) -> dict[str, An
 
 def _counts_line(summary: dict[str, int], available: bool) -> str:
     if not available or summary.get("total", 0) == 0:
-        return "Awaiting physics.scoreboard"
+        return sw("sb.awaiting")
     parts = [f"{summary[c]} {c}" for c in CLASSES if summary.get(c, 0) > 0]
-    return " · ".join(parts) if parts else "0 entries"
+    return " · ".join(parts) if parts else sw("sb.counts_empty")
 
 
 def _bar_html(summary: dict[str, int]) -> str:
@@ -583,7 +581,7 @@ def render_glances_section(sb_data: dict[str, Any]) -> str:
 
     return f"""
 <section id="where-it-stands" class="stands-section">
-  <h2>Where it stands</h2>
+  <h2>{sw_html('sb.title')}</h2>
   <div class="sb-legend" role="list" aria-label="Scoreboard classes">{legend_items}</div>
   <div class="sb-glances">{''.join(cards)}</div>
   <p class="sec-note sb-editions">{html.escape(sb_data['editions_sentence'])}</p>
@@ -772,10 +770,10 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
     )
 
     active_cnt = sum(1 for e in entries if e["class"] != "not yet")
-    group_btns = ["<button type='button' class='sb-group-btn' data-group='__all__' aria-pressed='true'>All</button>"]
+    group_btns = [f"<button type='button' class='sb-group-btn' data-group='__all__' aria-pressed='true'>{sw_html('sb.btn_all')}</button>"]
     if active_cnt > 0 and active_cnt < len(entries):
         group_btns.append(
-            f"<button type='button' class='sb-group-btn' data-group='__active__' aria-pressed='false'>Compared &amp; inputs ({active_cnt})</button>"
+            f"<button type='button' class='sb-group-btn' data-group='__active__' aria-pressed='false'>{sw_html('sb.btn_active', count=active_cnt)}</button>"
         )
     for g in groups[:24]:
         group_btns.append(
@@ -821,19 +819,32 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
 
     sr_table = (
         f"<details class='sb-table-wrap'>"
-        f"<summary>Table view ({len(entries)} entries, screen-reader accessible)</summary>"
+        f"<summary>{sw_html('sb.table_summary', count=len(entries))}</summary>"
         f"<div class='table-scroll'><table class='data sb-sr-table'>"
-        f"<thead><tr><th>Entry</th><th>Group</th><th>Class</th><th class='num'>Measured ± error</th>"
-        f"<th class='num'>Ours</th><th class='num'>Sigma</th><th class='num'>Relative</th>"
-        f"<th>Test</th><th>Section</th></tr></thead>"
+        f"<thead><tr><th>{sw_html('sb.th_entry')}</th><th>{sw_html('sb.th_group')}</th><th>{sw_html('sb.th_class')}</th><th class='num'>{sw_html('sb.th_meas')}</th>"
+        f"<th class='num'>{sw_html('sb.th_ours')}</th><th class='num'>{sw_html('sb.th_sigma')}</th><th class='num'>{sw_html('sb.th_rel')}</th>"
+        f"<th>{sw_html('sb.th_test')}</th><th>{sw_html('sb.th_section')}</th></tr></thead>"
         f"<tbody>{''.join(table_rows)}</tbody></table></div></details>"
     )
 
     payload_json = json.dumps({"available": avail, "dataset": ds}, separators=(",", ":"))
+    sb_words_json = json.dumps({
+        "waiting": sw("sb.waiting_canvas"),
+        "compared": sw("sb.panel_compared"),
+        "formula": sw("sb.panel_formula"),
+        "fn": sw("sb.panel_function"),
+        "inpsrc": sw("sb.panel_input_src"),
+        "test": sw("sb.panel_test"),
+        "booksec": sw("sb.panel_book_sec"),
+        "lbl_meas": sw("sb.lbl_meas"),
+        "lbl_ours": sw("sb.lbl_ours"),
+        "lbl_dev": sw("sb.lbl_dev"),
+        "lbl_cls": sw("sb.lbl_class"),
+    }, separators=(",", ":"))
     status_note = (
         ""
         if avail
-        else "<p class='sec-note'>Scoreboard rows will populate once <code>physics.scoreboard</code> is merged on this branch.</p>"
+        else f"<p class='sec-note'>{sw_html('sb.populate_note')}</p>"
     )
     num_span = f"<span class='num'>{html.escape(section_num)}</span> " if section_num else ""
 
@@ -841,7 +852,7 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
 <section class="sb-dataset-panel" id="scoreboard" data-sb-dataset="{ds_key}">
   <div class="sb-panel-head">
     <h2>{num_span}{html.escape(ds['subtitle'])}</h2>
-    <span class="meta-line">{html.escape(ds['edition'])} · {s['total']} entries</span>
+    <span class="meta-line">{sw_html('sb.panel_meta', edition=ds['edition'], total=s['total'])}</span>
   </div>
   <div class="sb-legend" role="list" aria-label="Scoreboard classes">{legend_items}</div>
   {_bar_html(s)}
@@ -849,7 +860,7 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
   <div class="sb-groups" id="sb-groups-{ds_key}">{''.join(group_btns)}</div>
   <div class="sb-stage" style="view-transition-name: sb-glance-{ds_key}">
     <canvas class="sb-full-cv" id="sb-full-{ds_key}" width="920" height="420" aria-label="{html.escape(ds['title'])} scoreboard"></canvas>
-    <div class="sb-tip" id="sb-tip-{ds_key}">Hover over a cell for measured ± error, ours, deviation in σ and relative, and class. Click to inspect.</div>
+    <div class="sb-tip" id="sb-tip-{ds_key}">{sw_html('sb.tip_default')}</div>
   </div>
   <div class="sb-entry-panel" id="sb-panel-{ds_key}" hidden></div>
   {sr_table}
@@ -857,6 +868,7 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
 <script>
 (function () {{
   var PAYLOAD = {payload_json};
+  var SBW = {sb_words_json};
   var dsKey = PAYLOAD.dataset.key;
   var cv = document.getElementById("sb-full-" + dsKey);
   var tip = document.getElementById("sb-tip-" + dsKey);
@@ -918,26 +930,26 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
     var ours = ent.ours != null ? (fmt(ent.ours) + unit) : "—";
     var sig = typeof ent.sigma === "number" ? (ent.sigma.toFixed(2) + "σ") : "—";
     var rel = typeof ent.relative === "number" ? ((ent.relative * 100).toPrecision(4) + "%") : "—";
-    var cmpHtml = ent.quantity ? ("<p class='meta-line'>Compared: <code>" + esc(ent.quantity) + "</code>" + (ent.compared != null ? (" (measured " + esc(fmt(ent.compared)) + ")") : "") + "</p>") : "";
-    var formulaHtml = ent.formula ? ("<p class='meta-line'>Formula: <code>" + esc(ent.formula) + "</code></p>") : "";
-    var fnHtml = ent.function ? (" · Function: <code>" + esc(ent.function) + "</code>") : "";
-    var whereHtml = ent.where ? ("<p class='meta-line'>Input source: <code>" + esc(ent.where) + "</code></p>") : "";
+    var cmpHtml = ent.quantity ? ("<p class='meta-line'>" + esc(SBW.compared) + " <code>" + esc(ent.quantity) + "</code>" + (ent.compared != null ? (" (" + esc(SBW.lbl_meas.toLowerCase()) + " " + esc(fmt(ent.compared)) + ")") : "") + "</p>") : "";
+    var formulaHtml = ent.formula ? ("<p class='meta-line'>" + esc(SBW.formula) + " <code>" + esc(ent.formula) + "</code></p>") : "";
+    var fnHtml = ent.function ? (" · " + esc(SBW.fn) + " <code>" + esc(ent.function) + "</code>") : "";
+    var whereHtml = ent.where ? ("<p class='meta-line'>" + esc(SBW.inpsrc) + " <code>" + esc(ent.where) + "</code></p>") : "";
     var whyHtml = ent.why ? ("<p class='meta-line'>" + esc(ent.why) + "</p>") : "";
     var testHtml = ent.test && ent.test_url ? ("<a href='" + esc(ent.test_url) + "'><code>" + esc(ent.test) + "</code></a>") : "—";
-    var secHtml = ent.section ? (" · Book section: <a href='../book.html#" + esc(ent.section) + "'>" + esc(ent.section) + "</a>") : "";
+    var secHtml = ent.section ? (" · " + esc(SBW.booksec) + " <a href='../book.html#" + esc(ent.section) + "'>" + esc(ent.section) + "</a>") : "";
     panel.innerHTML =
       "<h3>" + esc(ent.entry) + " <span class='meta-line'>(" + esc(ent.group) + " · " + esc(ent.class) + ")</span></h3>" +
       "<div class='sb-entry-meta'>" +
-      "<div><span class='lbl'>Measured</span>" + esc(meas) + "</div>" +
-      "<div><span class='lbl'>Ours</span>" + esc(ours) + "</div>" +
-      "<div><span class='lbl'>Deviation</span>" + esc(sig) + " · " + esc(rel) + "</div>" +
-      "<div><span class='lbl'>Class</span>" + esc(ent.class) + "</div>" +
+      "<div><span class='lbl'>" + esc(SBW.lbl_meas) + "</span>" + esc(meas) + "</div>" +
+      "<div><span class='lbl'>" + esc(SBW.lbl_ours) + "</span>" + esc(ours) + "</div>" +
+      "<div><span class='lbl'>" + esc(SBW.lbl_dev) + "</span>" + esc(sig) + " · " + esc(rel) + "</div>" +
+      "<div><span class='lbl'>" + esc(SBW.lbl_class) + "</span>" + esc(ent.class) + "</div>" +
       "</div>" +
       cmpHtml +
       formulaHtml +
       whereHtml +
       whyHtml +
-      "<p class='meta-line'>Test: " + testHtml + fnHtml + secHtml + "</p>";
+      "<p class='meta-line'>" + esc(SBW.test) + " " + testHtml + fnHtml + secHtml + "</p>";
     if (updateHash) {{
       try {{ history.replaceState(null, "", "#" + ent.anchor); }} catch (e) {{}}
     }}
@@ -961,7 +973,7 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
     if (!PAYLOAD.available || allEnts.length === 0) {{
       ctx.fillStyle = pal.muted;
       ctx.font = "14px sans-serif";
-      ctx.fillText(PAYLOAD.dataset.title + " — waiting for physics.scoreboard data", 24, h / 2);
+      ctx.fillText(PAYLOAD.dataset.title + " " + SBW.waiting, 24, h / 2);
       return;
     }}
 
@@ -1078,8 +1090,8 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
     var unit = e.unit ? (" " + e.unit) : "";
     var sig = typeof e.sigma === "number" ? (e.sigma.toFixed(2) + "σ") : "—";
     var rel = typeof e.relative === "number" ? ((e.relative * 100).toPrecision(4) + "%") : "—";
-    tip.textContent = e.entry + " [" + e.class + "]: measured " + fmtMeas(e) +
-      ", ours " + fmt(e.ours) + unit + ", deviation " + sig + " (" + rel + ")";
+    tip.textContent = e.entry + " [" + e.class + "]: " + SBW.lbl_meas + " " + fmtMeas(e) +
+      ", " + SBW.lbl_ours + " " + fmt(e.ours) + unit + ", " + SBW.lbl_dev + " " + sig + " (" + rel + ")";
   }});
   cv.addEventListener("click", function (ev) {{
     var e = findHit(ev);

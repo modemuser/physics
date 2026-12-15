@@ -8,6 +8,8 @@ import os
 import re
 import subprocess
 
+from site_words import sw, sw_html
+
 SITE_BASE_URL = "https://physics.misera.org"
 LEGACY_BASE_URL = "https://modemuser.github.io/physics"
 REPO_URL = "https://github.com/modemuser/physics"
@@ -1252,7 +1254,7 @@ SITE_SECTIONS = (
         ("method", "Method", "method.html"),
         ("code", "Code", "method.html#code"),
         ("feynman", "Feynman diagrams", "feynman.html"),
-        ("made", "How it was made", "how-it-was-made.html"),
+        ("made", sw("nav.how_made"), "how-it-was-made.html"),
     )),
     ("see", "See", "holodeck/index.html", (
         ("holodeck", "Holodeck", "holodeck/index.html"),
@@ -1369,8 +1371,14 @@ def section_collapse_script() -> str:
     """Shared client-side outline toggle for numbered headings (and numbered run-ins on note.html).
     All sections default open without JS; print CSS reveals every section; state persists per page in localStorage;
     navigating to any #anchor opens every enclosing collapsed section."""
+    sec_words = json.dumps({
+        "aria": sw("nav.sec_aria"),
+        "col": sw("nav.collapse_all"),
+        "exp": sw("nav.expand_all"),
+        "cnt": sw("nav.sections_count", count="__N__"),
+    }, separators=(",", ":"))
     return (
-        "<script>(function () {\n"
+        f"<script>(function () {{\n  var W = {sec_words};\n"
         "  var root = document.querySelector('article.wb') || document.querySelector('.site-wrap') || document.querySelector('main');\n"
         "  if (!root || document.querySelector('.hd-sheet') || document.getElementById('om-app')) return;\n"
         "  var STORE_KEY = 'eu-sections:' + location.pathname;\n"
@@ -1526,13 +1534,13 @@ def section_collapse_script() -> str:
         "  var ctl = document.createElement('div');\n"
         "  ctl.className = 'sec-controls';\n"
         "  ctl.setAttribute('role', 'group');\n"
-        "  ctl.setAttribute('aria-label', 'Section outline controls');\n"
+        "  ctl.setAttribute('aria-label', W.aria);\n"
         "  var btnCol = document.createElement('button');\n"
-        "  btnCol.type = 'button'; btnCol.className = 'sec-ctl'; btnCol.dataset.secAction = 'collapse'; btnCol.textContent = 'Collapse all';\n"
+        "  btnCol.type = 'button'; btnCol.className = 'sec-ctl'; btnCol.dataset.secAction = 'collapse'; btnCol.textContent = W.col;\n"
         "  var btnExp = document.createElement('button');\n"
-        "  btnExp.type = 'button'; btnExp.className = 'sec-ctl'; btnExp.dataset.secAction = 'expand'; btnExp.textContent = 'Expand all';\n"
+        "  btnExp.type = 'button'; btnExp.className = 'sec-ctl'; btnExp.dataset.secAction = 'expand'; btnExp.textContent = W.exp;\n"
         "  var cnt = document.createElement('span');\n"
-        "  cnt.className = 'sec-count'; cnt.textContent = entries.length + ' sections';\n"
+        "  cnt.className = 'sec-count'; cnt.textContent = W.cnt.replace('__N__', String(entries.length));\n"
         "  ctl.appendChild(btnCol); ctl.appendChild(btnExp); ctl.appendChild(cnt);\n"
         "  firstEl.parentNode.insertBefore(ctl, firstEl);\n"
         "  btnCol.addEventListener('click', function () { entries.forEach(function (r) { setExpanded(r, false, false); }); saveState(); });\n"
@@ -1634,10 +1642,11 @@ def site_nav(active: str = "", prefix: str = "") -> str:
             f"{GH_ICON_SVG}<span class='gh-lbl'>{html.escape(label)}</span>"
             f"<span class='ext-mark' aria-hidden='true'> &#8599;</span></a>"
         )
+    theme_aria = sw_html("nav.theme_aria")
     parts.append(
         "<button class='wbtheme' id='wbtheme' type='button' "
-        "aria-label='switch between the light and the dark theme' "
-        "title='switch between the light and the dark theme'></button>"
+        f"aria-label='{theme_aria}' "
+        f"title='{theme_aria}'></button>"
     )
     return ("<header class='sitebar'><nav class='sitenav' aria-label='Site'>" + "".join(parts) + "</nav></header>")
 
@@ -1738,7 +1747,7 @@ def redirect_stub_html(target_rel: str, canonical_url: str, title: str, label: s
         f"<script>location.replace({js_target});</script>\n"
         "</head>\n"
         "<body>\n"
-        f"<p>Moved to <a href='{t_esc}'>{html.escape(label)}</a>.</p>\n"
+        f"<p>{sw_html('nav.redirect_moved')} <a href='{t_esc}'>{html.escape(label)}</a>.</p>\n"
         "</body>\n"
         "</html>\n"
     )

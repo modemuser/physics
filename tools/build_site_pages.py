@@ -23,6 +23,7 @@ sys.path.insert(0, os.path.join(ROOT, "src", "python"))
 
 import build_scoreboard  # noqa: E402
 from physics import config  # noqa: E402
+from site_words import sw, sw_html  # noqa: E402
 from site_common import (  # noqa: E402
     MATHJAX_HEAD,
     REPO_URL,
@@ -304,9 +305,9 @@ def render_shell(title: str, active: str, body: str, prefix: str = "", narrow: b
         f"{site_nav(active=active, prefix=prefix)}\n"
         f"<div class='{cls}'>\n"
         f"{body}\n"
-        f"<footer class='site-foot'>Base address: <code>{SITE_BASE_URL}/</code> · "
-        f"Generated from the repository; never edit pages by hand. · "
-        f"<a href='{REPO_URL}'>Source repository</a></footer>\n"
+        f"<footer class='site-foot'>{sw_html('nav.footer_base')} <code>{SITE_BASE_URL}/</code> · "
+        f"{sw_html('nav.footer_gen')} · "
+        f"<a href='{REPO_URL}'>{sw_html('nav.footer_repo')}</a></footer>\n"
         "</div>\n"
         f"{theme_toggle_script()}\n"
         "</body>\n"
@@ -507,22 +508,22 @@ def build_homepage_data(root: str, site_dir: str) -> dict:
         else:
             code_doc = proof["law_doc"] or _module_docstring_sentence(root, code_mod)
         if r.get("is_limit"):
-            miss_s = f"{float(r['miss']):.2f} dex below lower limit"
+            miss_s = sw("home.card_dex_below", dex=f"{float(r['miss']):.2f}")
         else:
-            miss_s = f"rel. err {float(r['rel_err']) * 100:+.1f}%"
-        metric = f"Predicted {pred_s}{unit} vs PDG {meas_s}{unit} ({miss_s}) — {r.get('off_reason', '')}"
+            miss_s = sw("home.card_rel_err", pct=f"{float(r['rel_err']) * 100:+.1f}%")
+        metric = sw("home.card_pred_vs", pred=pred_s, unit=unit, meas=meas_s, miss=miss_s, reason=r.get("off_reason", ""))
         misses_pdg.append(_make_card(
             cid=f"PDG:{r['key']}",
             group="pdg_off",
             claim_text=r["name"],
             formula_latex=r.get("law") or "",
             metric_text=metric,
-            badge="Off · PDG",
+            badge=sw("home.card_off_pdg"),
             badge_cls="badge-warn",
             proof_url=proof_url,
             proof_label=proof_label,
             words_href="status/pdg.html",
-            words_label="PDG status",
+            words_label=sw("home.card_pdg_status"),
             code_url=code_url,
             code_label=code_label,
             code_doc=code_doc,
@@ -566,7 +567,7 @@ def build_homepage_data(root: str, site_dir: str) -> dict:
             claim_text=str(r["name"]),
             formula_latex=formula,
             metric_text=_first_sentence(r.get("title") or "", max_len=160),
-            badge="Lean proof · whole law",
+            badge=sw("home.card_lean"),
             badge_cls="badge-lean",
             proof_url=proof_url,
             proof_label=proof_label,
@@ -604,7 +605,7 @@ def build_homepage_data(root: str, site_dir: str) -> dict:
         elif t_entry:
             proof_url = f"{REPO_URL}/blob/main/{t_entry['rel_repo']}#L{t_entry['lineno']}"
             proof_label = t_entry["name"]
-            badge, badge_cls = "Computed and tested", "badge-ok"
+            badge, badge_cls = sw("home.card_comp_tested"), "badge-ok"
         else:
             run_file = None
             if run_hit:
@@ -622,7 +623,7 @@ def build_homepage_data(root: str, site_dir: str) -> dict:
             run_file = run_file or "registry/established.json"
             proof_url = f"{REPO_URL}/blob/main/{run_file}#L1"
             proof_label = os.path.basename(run_file)
-            badge, badge_cls = "Computed (run)", "badge"
+            badge, badge_cls = sw("home.card_comp_run"), "badge"
 
         if t_entry:
             code_mod = t_entry["module"]
@@ -675,7 +676,7 @@ def build_homepage_data(root: str, site_dir: str) -> dict:
                 claim_text=str(d["name"]),
                 formula_latex=_extract_formula_from_text(d.get("statement") or ""),
                 metric_text=_first_sentence(d.get("statement") or "", max_len=160),
-                badge=f"{badge} · established target",
+                badge=sw("home.card_est_target", badge=badge),
                 badge_cls=badge_cls,
                 proof_url=proof_url,
                 proof_label=proof_label,
@@ -693,7 +694,7 @@ def build_homepage_data(root: str, site_dir: str) -> dict:
                 claim_text=str(d["name"]),
                 formula_latex=_extract_formula_from_text(d.get("statement") or ""),
                 metric_text=reason,
-                badge=f"{st.capitalize()} · established target",
+                badge=sw("home.card_est_diff", state=st.capitalize()),
                 badge_cls="badge-warn",
                 proof_url=proof_url,
                 proof_label=proof_label,
@@ -718,12 +719,12 @@ def build_homepage_data(root: str, site_dir: str) -> dict:
             claim_text=m["name"],
             formula_latex="",
             metric_text=m.get("missing_reason") or "",
-            badge="No route yet · PDG",
+            badge=sw("home.card_no_route"),
             badge_cls="badge-warn",
             proof_url=f"{REPO_URL}/blob/main/src/python/physics/tests/particles/test_pdg_views.py#L{miss_line}",
             proof_label="test_what_stays_missing_says_why",
             words_href="status/pdg.html",
-            words_label="PDG status",
+            words_label=sw("home.card_pdg_status"),
             code_url=f"{REPO_URL}/blob/main/src/python/physics/particles/pdg_views.py#L{mr_line}",
             code_label="physics/particles/pdg_views.py",
             code_doc=miss_doc,
@@ -838,7 +839,7 @@ def build_index(root: str, site_dir: str) -> None:
         for h, s in data["method_lines"]
     )
 
-    open_sub = f"debts {counts['open_debts']}, questions {counts['open_questions']}, leads {counts['open_leads']}"
+    open_sub = sw("home.counts_open_sub", debts=counts["open_debts"], questions=counts["open_questions"], leads=counts["open_leads"])
     if counts["open_other"] > 0:
         open_sub += f", other {counts['open_other']}"
 
@@ -847,54 +848,54 @@ def build_index(root: str, site_dir: str) -> None:
   <h1>{html.escape(SITE_TITLE)}</h1>
   <p class="hero-subtitle">{html.escape(SITE_SUBTITLE)}</p>
   <div class="home-lead">{data['note_opening_html']}</div>
-  <p class="meta-line">Version <code>{html.escape(ver)}</code> · Unreviewed work in progress · <a href="{SITE_BASE_URL}/"><code>{SITE_BASE_URL}/</code></a></p>
+  <p class="meta-line">Version <code>{html.escape(ver)}</code> · {sw_html('home.meta_unreviewed')} · <a href="{SITE_BASE_URL}/"><code>{SITE_BASE_URL}/</code></a></p>
 </header>
 
 {build_scoreboard.render_glances_section(data['scoreboard'])}
 
 <section id="reaches">
-  <h2><span class="num">1</span> What it reaches</h2>
-  <p class="sec-note">Every entry below is built directly from the registry, the Lean proofs, the tests, and the measured comparison tables — each with a link to its proof, its text, and its code.</p>
+  <h2><span class="num">1</span> {sw_html('home.reaches_title')}</h2>
+  <p class="sec-note">{sw_html('home.reaches_note')}</p>
 
-  <h3><span class="num">1.1</span> Compared with measurement (IAEA, NIST, PDG, CODATA, Planck)</h3>
+  <h3><span class="num">1.1</span> {sw_html('home.reaches_measured_title')}</h3>
   {reaches_measured_html}
-  <p class="sec-note">Counts above come from <a href="status/index.html"><code>physics.scoreboard</code></a>; open any data set above for row-by-row measured vs package values, deviations, and test links.</p>
+  <p class="sec-note">{sw_html('home.reaches_measured_note_pre')} <a href="status/index.html"><code>physics.scoreboard</code></a>{sw_html('home.reaches_measured_note_post')}</p>
 
-  <h3><span class="num">1.2</span> Named laws proven whole in Lean ({len(data['reaches_lean'])})</h3>
+  <h3><span class="num">1.2</span> {sw_html('home.reaches_lean_title', count=len(data['reaches_lean']))}</h3>
   <ol class="result-list">{reaches_lean_html}</ol>
 
-  <h3><span class="num">1.3</span> Established targets reached ({len(data['reaches_established'])} filled)</h3>
+  <h3><span class="num">1.3</span> {sw_html('home.reaches_est_title', filled=len(data['reaches_established']))}</h3>
   <ol class="result-list">{reaches_est_html}</ol>
 </section>
 
 <section id="misses">
-  <h2><span class="num">2</span> What it misses</h2>
-  <p class="sec-note">Nothing is dropped for missing: off rows on the PDG list, broken or different established targets, and headline quantities with no route yet.</p>
+  <h2><span class="num">2</span> {sw_html('home.misses_title')}</h2>
+  <p class="sec-note">{sw_html('home.misses_note')}</p>
 
-  <h3><span class="num">2.1</span> Off on the PDG list ({len(data['misses_pdg'])})</h3>
+  <h3><span class="num">2.1</span> {sw_html('home.misses_pdg_title', count=len(data['misses_pdg']))}</h3>
   <ol class="result-list">{misses_pdg_html}</ol>
 
-  <h3><span class="num">2.2</span> Broken and different established targets ({len(data['misses_established'])})</h3>
+  <h3><span class="num">2.2</span> {sw_html('home.misses_est_title', count=len(data['misses_established']))}</h3>
   <ol class="result-list">{misses_est_html}</ol>
 
-  <h3><span class="num">2.3</span> No route yet ({len(data['misses_missing'])})</h3>
+  <h3><span class="num">2.3</span> {sw_html('home.misses_noroute_title', count=len(data['misses_missing']))}</h3>
   <ol class="result-list">{misses_missing_html}</ol>
 </section>
 
 <section id="method">
-  <h2><span class="num">3</span> How we work</h2>
+  <h2><span class="num">3</span> {sw_html('home.method_title')}</h2>
   <ol class="method-list">{method_items_html}</ol>
-  <p class="meta-line"><a href="method.html">Method</a> · <a href="method.html#code">Code</a> · <a href="feynman.html">Feynman diagrams</a> · <a href="paper/index.html">Download PDFs</a></p>
+  <p class="meta-line"><a href="method.html">Method</a> · <a href="method.html#code">Code</a> · <a href="feynman.html">Feynman diagrams</a> · <a href="paper/index.html">{sw_html('home.method_pdfs')}</a></p>
 </section>
 
 <section class="counts-foot" id="counts" aria-label="Registry counts">
-  <strong>Registry counts:</strong> {counts['total']} records ({counts['proven']} proven in Lean, {counts['computed']} computed) ·
-  {counts['putin']} put in (<code>physics.config</code>) ·
-  {counts['open']} open items (all sections: {open_sub}) ·
-  {counts['sections']} book sections ·
-  {counts['established']} established targets ({counts['est_filled']} filled, {counts['est_part']} part).
-  Full tables and trends: <a href="status/index.html">Status overview</a> · <a href="status/iaea.html">IAEA nuclei</a> ·
-  <a href="status/nist.html">NIST atoms</a> · <a href="status/pdg.html">PDG</a> · <a href="s/index.html">Book sections</a>.
+  <strong>{sw_html('home.counts_label')}</strong> {sw_html('home.counts_records', total=counts['total'], proven=counts['proven'], computed=counts['computed'])} ·
+  {sw_html('home.counts_putin', putin=counts['putin'])} (<code>physics.config</code>) ·
+  {sw_html('home.counts_open', open=counts['open'], open_sub=open_sub)} ·
+  {sw_html('home.counts_sections', sections=counts['sections'])} ·
+  {sw_html('home.counts_est', established=counts['established'], filled=counts['est_filled'], part=counts['est_part'])}
+  {sw_html('home.counts_links')} <a href="status/index.html">{sw_html('home.counts_status')}</a> · <a href="status/iaea.html">IAEA nuclei</a> ·
+  <a href="status/nist.html">NIST atoms</a> · <a href="status/pdg.html">PDG</a> · <a href="s/index.html">{sw_html('home.counts_book_secs')}</a>.
 </section>
 {hash_script}
 """
@@ -939,15 +940,15 @@ def build_section_stubs(root: str, site_dir: str) -> int:
         by_part.setdefault(part, []).append(h)
         target_rel = f"../book.html#{key}"
         canon = f"{SITE_BASE_URL}/book.html#{key}"
-        stub = redirect_stub_html(target_rel, canon, f"{title} — {SITE_TITLE}", f"book section: {title}")
+        stub = redirect_stub_html(target_rel, canon, f"{title} — {SITE_TITLE}", sw("home.sec_stub_lbl", title=title))
         with open(os.path.join(s_dir, f"{key}.html"), "w", encoding="utf-8") as f:
             f.write(stub)
         count += 1
 
     parts_html = [
-        "<h1>Book sections</h1>",
-        breadcrumb([("Read", "../note.html"), ("Book", "../book.html")], "Book sections"),
-        f"<p>{count} immovable section addresses (<code>/s/&lt;key&gt;.html</code>), each forwarding to its place in <a href='../book.html'>the book</a>.</p>",
+        f"<h1>{sw_html('home.sec_title')}</h1>",
+        breadcrumb([("Read", "../note.html"), ("Book", "../book.html")], sw("home.sec_title")),
+        f"<p>{sw_html('home.sec_intro', count=count)} (<code>/s/&lt;key&gt;.html</code>){sw_html('home.sec_fwd')} <a href='../book.html'>{sw_html('home.sec_book')}</a>.</p>",
     ]
     for part, items in by_part.items():
         parts_html.append(f"<h2>{html.escape(part)}</h2><div class='table-scroll'><table class='data'><thead><tr><th>Id</th><th>Key</th><th>Title</th><th>Says</th></tr></thead><tbody>")
@@ -998,16 +999,15 @@ def build_holodeck_placeholder(root: str, site_dir: str) -> None:
     hdir = os.path.join(site_dir, "holodeck")
     os.makedirs(hdir, exist_ok=True)
     body = f"""
-<h1>See: the holodeck</h1>
+<h1>{sw_html('home.holo_title')}</h1>
 {section_line("see", "holodeck", prefix="../")}
 <div class="panel">
-  <p><span class="badge">Placeholder</span> The layered interactive scenes (<code>holodeck/</code>) enter the repository in the next step of the site plan.</p>
-  <p>Meanwhile you can browse the papers under <a href="../note.html">Read</a>, the cheat sheets under <a href="../sheets/index.html">Sheets</a>,
-  the data comparisons under <a href="../status/index.html">Status</a>, and the <a href="../two_stars.html">two-star simulation</a>.</p>
+  <p><span class="badge">{sw_html('home.holo_badge')}</span> {sw_html('home.holo_note')} (<code>holodeck/</code>)</p>
+  <p>{sw_html('home.holo_browse')} <a href="../note.html">Read</a>{sw_html('home.holo_sheets')} <a href="../sheets/index.html">Sheets</a>{sw_html('home.holo_status')} <a href="../status/index.html">Status</a>, · <a href="../two_stars.html">{sw_html('home.holo_stars')}</a>.</p>
 </div>
 """
     with open(os.path.join(hdir, "index.html"), "w", encoding="utf-8") as f:
-        f.write(render_shell(f"See: the holodeck — {SITE_TITLE}", active="see", body=body, prefix="../", narrow=True))
+        f.write(render_shell(f"{sw('home.holo_title')} — {SITE_TITLE}", active="see", body=body, prefix="../", narrow=True))
 
 
 def build_paper_index_fallback(root: str, site_dir: str) -> None:
@@ -1029,16 +1029,16 @@ def build_paper_index_fallback(root: str, site_dir: str) -> None:
         elif os.path.isfile(os.path.join(pdir, pdf_plain)):
             pdf_link = f"<a href='{pdf_plain}'>PDF</a>"
         else:
-            pdf_link = f"<a href='{REPO_URL}/releases/latest/download/Exceptional-Universe-{label}.pdf'>PDF (latest release)</a>"
-        rows.append(f"<li><a href='../{slug}.html'><b>{label}</b> (web page)</a> · {pdf_link}</li>")
+            pdf_link = f"<a href='{REPO_URL}/releases/latest/download/Exceptional-Universe-{label}.pdf'>{sw_html('home.paper_latest')}</a>"
+        rows.append(f"<li><a href='../{slug}.html'><b>{label}</b> ({sw_html('home.paper_web')})</a> · {pdf_link}</li>")
     body = (
-        f"<h1>{html.escape(SITE_TITLE)}: the papers</h1>"
+        f"<h1>{sw_html('home.paper_title', title=SITE_TITLE)}</h1>"
         f"{breadcrumb([('Read', '../note.html')], 'PDFs')}"
-        f"<p>Version <code>{html.escape(ver)}</code>. Older versions are attached to <a href='{REPO_URL}/releases'>GitHub releases</a>.</p>"
+        f"<p>Version <code>{html.escape(ver)}</code>. {sw_html('home.paper_older')} <a href='{REPO_URL}/releases'>{sw_html('home.paper_releases')}</a>.</p>"
         f"<ul>{''.join(rows)}</ul>"
     )
     with open(idx, "w", encoding="utf-8") as f:
-        f.write(render_shell(f"{SITE_TITLE}: the papers", active="read", body=body, prefix="../", narrow=True))
+        f.write(render_shell(sw("home.paper_title", title=SITE_TITLE), active="read", body=body, prefix="../", narrow=True))
 
 
 # Pages copied in whole by tools/build_site.sh (made elsewhere, self-contained): the menu is put in here.
@@ -1070,7 +1070,7 @@ def frame_copied_pages(site_dir: str) -> int:
     sim_dir = os.path.join(site_dir, "sims", "run1893")
     os.makedirs(sim_dir, exist_ok=True)
     with open(os.path.join(sim_dir, "two_stars.html"), "w", encoding="utf-8") as f:
-        f.write(redirect_stub_html("../../two_stars.html", f"{SITE_BASE_URL}/two_stars.html", "Two stars below the limit", "Two stars"))
+        f.write(redirect_stub_html("../../two_stars.html", f"{SITE_BASE_URL}/two_stars.html", sw("home.stars_title"), "Two stars"))
     return n
 
 

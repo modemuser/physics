@@ -7,6 +7,16 @@
   "use strict";
 
   var sheetData = null;
+  var HW = window.HD_WORDS || {};
+  function hw(key, vars) {
+    var s = Object.prototype.hasOwnProperty.call(HW, key) ? HW[key] : key;
+    if (vars) {
+      Object.keys(vars).forEach(function (k) {
+        s = s.split("{" + k + "}").join(String(vars[k]));
+      });
+    }
+    return s;
+  }
   var viewCache = {};
   var activeTimer = null;
   var activeRaf = null;
@@ -90,7 +100,7 @@
     if (viewCache[url]) return Promise.resolve(viewCache[url]);
     return fetch(url)
       .then(function (r) {
-        if (!r.ok) throw new Error("Failed to load " + url + " (" + r.status + ")");
+        if (!r.ok) throw new Error(hw("hd.err_load") + " " + url + " (" + r.status + ")");
         return r.json();
       })
       .then(function (data) {
@@ -142,7 +152,7 @@
   function formulaAsideHtml(cell) {
     return (
       "<aside class='hd-formula-aside'>" +
-      "<div class='hd-formula-aside-title'>Formula &amp; test</div>" +
+      "<div class='hd-formula-aside-title'>" + escapeHtml(hw("hd.aside_title")) + "</div>" +
       "<div class='hd-aside-eq'>" + formulaSummaryTex(cell) + "</div>" +
       "<div class='hd-aside-src'>" + sourceLinkHtml(cell) + "</div>" +
       "</aside>"
@@ -289,11 +299,11 @@
       .join("");
 
     stageEl.innerHTML = pictureShellHtml(
-      "The tick at E<sub>8</sub>: 240 roots on eight rings of thirty",
-      "Each step turns the whole holon by one reflection cycle W (order " + data.tick_order + "). Watch the chosen chronon trace its day of thirty ticks.",
+      cell.title || hw("hd.v_time_holon_title"),
+      cell.subtitle || hw("hd.v_time_holon_sub"),
       cell,
       "<button type='button' id='hd-play-btn' class='hd-btn'>Pause</button>" +
-      "<button type='button' id='hd-step-btn' class='hd-btn'>Step +1 tick</button>" +
+      "<button type='button' id='hd-step-btn' class='hd-btn'>" + escapeHtml(hw("hd.btn_step_tick")) + "</button>" +
       "<label>Root: <select id='hd-root-sel'>" + optionsHtml + "</select></label>",
       "hd-holon-cv",
       660,
@@ -379,7 +389,7 @@
       var stripY = h - 60;
       ctx.fillStyle = c.muted;
       ctx.font = "13px " + c.fontUi;
-      ctx.fillText("30 ticks of a day (g_t):", padX, stripY - 10);
+      ctx.fillText(hw("hd.lbl_day_bits"), padX, stripY - 10);
 
       for (var t = 0; t < 30; t++) {
         var g = baseRoot.bits[t];
@@ -399,7 +409,7 @@
       }
 
       readout.innerHTML =
-        "<div class='hd-kv'><span>Kind &amp; charges</span><strong>" + escapeHtml(baseRoot.name) + " · Q=" + escapeHtml(baseRoot.charge) + " · Y=" + escapeHtml(baseRoot.Y) + "</strong></div>" +
+        "<div class='hd-kv'><span>" + escapeHtml(hw("hd.lbl_kind_charges")) + "</span><strong>" + escapeHtml(baseRoot.name) + " · Q=" + escapeHtml(baseRoot.charge) + " · Y=" + escapeHtml(baseRoot.Y) + "</strong></div>" +
         "<div class='hd-kv'><span>Day counts (E, Q)</span><strong>E = " + baseRoot.E + ", Q = " + baseRoot.Q + " (B = 30)</strong></div>" +
         "<div class='hd-kv'><span>Day sum f = ⟨α, b⟩</span><strong>" + baseRoot.f + "</strong></div>" +
         "<div class='hd-kv'><span>Current bit g_" + step + "</span><strong>" + baseRoot.bits[step] + "</strong></div>";
@@ -474,11 +484,11 @@
       }).join("");
 
     stageEl.innerHTML = pictureShellHtml(
-      "The seesaw of all 240 roots",
-      "Even and odd squared-bit counts (E_e, E_o) swap every tick across the rest line E_e = E_o, keeping E = E_e + E_o and m² = 4 E_e E_o.",
+      cell.title || hw("hd.v_seesaw_title"),
+      cell.subtitle || hw("hd.v_seesaw_sub"),
       cell,
       "<button type='button' id='hd-play-btn' class='hd-btn'>Pause</button>" +
-      "<button type='button' id='hd-step-btn' class='hd-btn'>Swap tick</button>" +
+      "<button type='button' id='hd-step-btn' class='hd-btn'>" + escapeHtml(hw("hd.btn_swap_tick")) + "</button>" +
       "<label>Multiplet: <select id='hd-mult-sel'>" + opts + "</select></label>",
       "hd-seesaw-cv",
       660,
@@ -582,9 +592,9 @@
 
       readout.innerHTML =
         "<div class='hd-kv'><span>Selection</span><strong>" + escapeHtml(filterName) + " (" + shown + " roots)</strong></div>" +
-        "<div class='hd-kv'><span>Rest vs moving</span><strong>" + (shown - moving) + " rest · " + moving + " moving</strong></div>" +
+        "<div class='hd-kv'><span>" + escapeHtml(hw("hd.lbl_rest_moving")) + "</span><strong>" + (shown - moving) + " rest · " + moving + " moving</strong></div>" +
         "<div class='hd-kv'><span>Tick action</span><strong>" + (phase % 2 === 0 ? "E_e, E_o" : "E_o, E_e (swapped)") + "</strong></div>" +
-        "<div class='hd-kv'><span>Mass m² = 4 E_e E_o</span><strong>Kept every tick</strong></div>";
+        "<div class='hd-kv'><span>Mass m² = 4 E_e E_o</span><strong>" + escapeHtml(hw("hd.lbl_kept_tick")) + "</strong></div>";
     }
 
     multSel.addEventListener("change", function () { filterName = multSel.value; draw(); });
@@ -612,11 +622,11 @@
       .join("");
 
     stageEl.innerHTML = pictureShellHtml(
-      "The modulation at E<sub>9</sub>: steady part and clocks 2, 3, 5",
-      "Every root's 30-tick bit strip splits uniquely into four carriers P_1 + P_2 + P_3 + P_5 = g_t.",
+      cell.title || hw("hd.v_time_waves_title"),
+      cell.subtitle || hw("hd.v_time_waves_sub"),
       cell,
       "<button type='button' id='hd-play-btn' class='hd-btn'>Pause</button>" +
-      "<button type='button' id='hd-step-btn' class='hd-btn'>Step +1 tick</button>" +
+      "<button type='button' id='hd-step-btn' class='hd-btn'>" + escapeHtml(hw("hd.btn_step_tick")) + "</button>" +
       "<label>Root: <select id='hd-wave-sel'>" + optionsHtml + "</select></label>",
       "hd-waves-cv",
       660,
@@ -732,11 +742,11 @@
     }).join("");
 
     stageEl.innerHTML = pictureShellHtml(
-      "The day as a block of 2 × 3 × 5",
-      "The tick is 1 ⊕ W₂ ⊕ W₃ ⊕ W₅: thirty ticks visit every cell (t mod 2, t mod 3, t mod 5) once.",
+      cell.title || hw("hd.v_day_title"),
+      cell.subtitle || hw("hd.v_day_sub"),
       cell,
       "<button type='button' id='hd-play-btn' class='hd-btn'>Pause</button>" +
-      "<button type='button' id='hd-step-btn' class='hd-btn'>Step +1 tick</button>" +
+      "<button type='button' id='hd-step-btn' class='hd-btn'>" + escapeHtml(hw("hd.btn_step_tick")) + "</button>" +
       "<label>Root: <select id='hd-blk-sel'>" + opts + "</select></label>",
       "hd-block-cv",
       660,
@@ -880,8 +890,8 @@
       .join("");
 
     stageEl.innerHTML = pictureShellHtml(
-      "The projection at E<sub>9</sub>: u = ω − α = sin θ = tanh φ",
-      "Two counts (E_e, E_o) become one rapidity φ and one angle θ. Every E8 count class sits on the same curve.",
+      cell.title || hw("hd.v_vel_proj_title"),
+      cell.subtitle || hw("hd.v_vel_proj_sub"),
       cell,
       "<button type='button' id='hd-play-btn' class='hd-btn'>Pause</button>" +
       "<button type='button' id='hd-step-btn' class='hd-btn'>Next class</button>" +
@@ -959,8 +969,8 @@
       readout.innerHTML =
         "<div class='hd-kv'><span>Sides (E_e, E_o)</span><strong>(" + cur.E_e + ", " + cur.E_o + ") · " + cur.count + " roots</strong></div>" +
         "<div class='hd-kv'><span>u = ω − α</span><strong>" + cur.u_num + "/" + cur.u_den + " = " + cur.u.toFixed(4) + "</strong></div>" +
-        "<div class='hd-kv'><span>Clock N &amp; ruler ψ²</span><strong>N = " + cur.N.toFixed(4) + ", ψ² = " + cur.psi2.toFixed(4) + "</strong></div>" +
-        "<div class='hd-kv'><span>Angle θ &amp; rapidity φ</span><strong>θ = " + cur.theta.toFixed(4) + ", φ = " + cur.phi.toFixed(4) + "</strong></div>";
+        "<div class='hd-kv'><span>" + escapeHtml(hw("hd.lbl_clock_ruler")) + "</span><strong>N = " + cur.N.toFixed(4) + ", ψ² = " + cur.psi2.toFixed(4) + "</strong></div>" +
+        "<div class='hd-kv'><span>" + escapeHtml(hw("hd.lbl_angle_rap")) + "</span><strong>θ = " + cur.theta.toFixed(4) + ", φ = " + cur.phi.toFixed(4) + "</strong></div>";
     }
 
     projSel.addEventListener("change", function () { curClassIdx = parseInt(projSel.value, 10); draw(); });
@@ -982,12 +992,12 @@
     isPaused = false;
 
     stageEl.innerHTML = pictureShellHtml(
-      "Schwarzschild clock, ruler, and horizon inversion",
-      "With u = M/2ρ, the clock N = (1−u)/(1+u) vanishes at ρ = M/2 while ρ → M²/(4ρ) exchanges inside and outside keeping R = ρψ².",
+      cell.title || hw("hd.v_schw_title"),
+      cell.subtitle || hw("hd.v_schw_sub"),
       cell,
       "<button type='button' id='hd-play-btn' class='hd-btn'>Pause</button>" +
       "<button type='button' id='hd-step-btn' class='hd-btn'>Step ρ/M</button>" +
-      "<label>Radius ρ/M: <input type='range' id='hd-schw-slider' min='0' max='" + (outerPts.length - 1) + "' value='" + idx + "'></label>",
+      "<label>" + escapeHtml(hw("hd.lbl_radius")) + " <input type='range' id='hd-schw-slider' min='0' max='" + (outerPts.length - 1) + "' value='" + idx + "'></label>",
       "hd-schw-cv",
       660,
       400
@@ -1099,12 +1109,12 @@
     isPaused = false;
 
     stageEl.innerHTML = pictureShellHtml(
-      "The lens in depth: clocks fading, entropy, and Fisher",
-      "As observer depth y grows, higher clocks w₂ = sech⁴ y, w₃ = sech⁶ y, w₅ = sech¹⁰ y fade out, leaving only the steady backlight w₁ = 1.",
+      cell.title || hw("hd.v_lens_depth_title"),
+      cell.subtitle || hw("hd.v_lens_depth_sub"),
       cell,
       "<button type='button' id='hd-play-btn' class='hd-btn'>Pause</button>" +
-      "<button type='button' id='hd-step-btn' class='hd-btn'>Step depth y</button>" +
-      "<label>Depth y: <input type='range' id='hd-lensd-slider' min='0' max='" + (data.curve.length - 1) + "' value='" + idx + "'></label>",
+      "<button type='button' id='hd-step-btn' class='hd-btn'>Step y</button>" +
+      "<label>" + escapeHtml(hw("hd.lbl_depth")) + " <input type='range' id='hd-lensd-slider' min='0' max='" + (data.curve.length - 1) + "' value='" + idx + "'></label>",
       "hd-lensd-cv",
       660,
       400
@@ -1207,12 +1217,12 @@
       .join("");
 
     stageEl.innerHTML = pictureShellHtml(
-      "Spacetime at E<sub>12</sub>: four null links and signature (3, 1)",
-      "The complement of E8 in E12 has signature (3, 1), spanned by four null links with Gram matrix 1 − J.",
+      cell.title || hw("hd.v_light_screen_title"),
+      cell.subtitle || hw("hd.v_light_screen_sub"),
       cell,
       "<button type='button' id='hd-play-btn' class='hd-btn'>Pause</button>" +
       "<button type='button' id='hd-step-btn' class='hd-btn'>Rotate +45°</button>" +
-      "<label>Step reading: <select id='hd-link-sel'>" + optionsHtml + "</select></label>",
+      "<label>" + escapeHtml(hw("hd.lbl_step_reading")) + " <select id='hd-link-sel'>" + optionsHtml + "</select></label>",
       "hd-screen-cv",
       660,
       400
@@ -1276,7 +1286,7 @@
 
       var gx = w * 0.64, gy = 56;
       ctx.fillStyle = c.fg; ctx.font = "600 13.5px " + c.fontUi;
-      ctx.fillText("Gram matrix (1 − J) at E₁₂", gx, gy);
+      ctx.fillText(hw("hd.lbl_gram"), gx, gy);
       ctx.font = "13px " + c.fontMono;
       data.gram.forEach(function (row, ri) {
         ctx.fillStyle = c.fg;
@@ -1288,8 +1298,8 @@
       ctx.fillText("Reading: " + rd.kind + " (q = " + rd.q.toFixed(3) + ")", gx, gy + 184);
 
       readout.innerHTML =
-        "<div class='hd-kv'><span>Signature &amp; observer norm</span><strong>(" + data.signature.join(", ") + ") · ⟨w,w⟩ = " + data.observer_time_norm + "</strong></div>" +
-        "<div class='hd-kv'><span>Selected step</span><strong>" + escapeHtml(rd.label) + " → " + rd.kind + "</strong></div>" +
+        "<div class='hd-kv'><span>" + escapeHtml(hw("hd.lbl_obs_norm")) + "</span><strong>(" + data.signature.join(", ") + ") · ⟨w,w⟩ = " + data.observer_time_norm + "</strong></div>" +
+        "<div class='hd-kv'><span>" + escapeHtml(hw("hd.lbl_selected_step")) + "</span><strong>" + escapeHtml(rd.label) + " → " + rd.kind + "</strong></div>" +
         "<div class='hd-kv'><span>Point (t, x, y, z)</span><strong>(" + rd.point.map(function (v) { return v.toFixed(2); }).join(", ") + ")</strong></div>" +
         "<div class='hd-kv'><span>|x| vs |t|</span><strong>" + rd.r_norm.toFixed(2) + " vs " + Math.abs(rd.point[0]).toFixed(2) + "</strong></div>";
     }
@@ -1313,15 +1323,15 @@
     isPaused = true;
 
     stageEl.innerHTML = pictureShellHtml(
-      "The families' table, Koide's wheel",
-      "Circulant T = d·1 + cP + c̄P⁻¹ on three families: staying (3d²) equals moving (6|c|²), giving Q = 2/3; at the leptons' phase δ = αω = " + escapeHtml(data.phase_exact) + " the mass ratios match PDG within 10⁻⁴.",
+      cell.title || hw("hd.koide_title"),
+      cell.subtitle || hw("hd.koide_sub", { phase: data.phase_exact }),
       cell,
-      "<button type='button' id='hd-koide-lep' class='hd-btn is-active'>Leptons (δ = αω = " + escapeHtml(data.phase_exact) + ")</button>" +
-      "<button type='button' id='hd-koide-other' class='hd-btn'>Other phases</button>" +
+      "<button type='button' id='hd-koide-lep' class='hd-btn is-active'>" + escapeHtml(hw("hd.koide_btn_lep", { phase: data.phase_exact })) + "</button>" +
+      "<button type='button' id='hd-koide-other' class='hd-btn'>" + escapeHtml(hw("hd.koide_btn_other")) + "</button>" +
       "<span id='hd-koide-other-ctl' class='hd-koide-other-ctl'>" +
       "<button type='button' id='hd-play-btn' class='hd-btn'>Play</button>" +
       "<button type='button' id='hd-step-btn' class='hd-btn'>Step δ</button>" +
-      "<label>Other phases δ: <input type='range' id='hd-koide-slider' min='0' max='" + (data.delta_steps.length - 1) + "' value='" + stepIdx + "'></label>" +
+      "<label>" + escapeHtml(hw("hd.koide_slider_lbl")) + " <input type='range' id='hd-koide-slider' min='0' max='" + (data.delta_steps.length - 1) + "' value='" + stepIdx + "'></label>" +
       "</span>",
       "hd-koide-cv",
       660,
@@ -1396,8 +1406,8 @@
       ctx.fillStyle = atLeptons ? c.ok : c.warn;
       ctx.fillText(
         atLeptons
-          ? "δ = αω = " + data.phase_exact + " = " + st.delta.toFixed(4) + " (leptons)"
-          : "Other phases: δ = " + st.delta.toFixed(4) + " (not the lepton result)",
+          ? "δ = σ_e σ_o = " + data.phase_exact + " = " + st.delta.toFixed(4) + " (leptons)"
+          : hw("hd.lbl_other_phase") + " δ = " + st.delta.toFixed(4) + " " + hw("hd.lbl_not_lepton"),
         16,
         h - 18
       );
@@ -1428,7 +1438,7 @@
       ctx.fillStyle = c.fg;
       ctx.font = "600 13px " + c.fontUi;
       ctx.fillText(
-        atLeptons ? "Lepton mass ratios vs PDG:" : "Other phases ratios vs PDG:",
+        atLeptons ? hw("hd.koide_ratios_lep") : hw("hd.koide_ratios_other"),
         rx0,
         98
       );
@@ -1447,7 +1457,7 @@
 
       ctx.fillStyle = c.fg;
       ctx.font = "600 13px " + c.fontUi;
-      ctx.fillText("Three modes √m_k vs PDG (MeV):", rx0, 178);
+      ctx.fillText(hw("hd.koide_modes_lbl"), rx0, 178);
 
       data.lepton_names.forEach(function (nm, k) {
         var yy = 192 + k * 70;
@@ -1468,7 +1478,7 @@
         : "";
       readout.innerHTML =
         "<div class='hd-kv'><span>Mode / Phase δ</span><strong>" +
-        (atLeptons ? "Leptons: δ = αω = " + escapeHtml(data.phase_exact) + " (" + st.delta.toFixed(5) + ")" : "Other phases: δ = " + st.delta.toFixed(5) + " (illustrative)") +
+        (atLeptons ? hw("hd.koide_note_lep", { phase: escapeHtml(data.phase_exact), val: st.delta.toFixed(5) }) : hw("hd.koide_note_other", { val: st.delta.toFixed(5) })) +
         "</strong></div>" +
         "<div class='hd-kv'><span>m_μ / m_e (ours vs PDG)</span><strong>" + rMuE.toFixed(3) + " vs " + mMuE.toFixed(3) + " (" + fmtPct(devMuE) + ")</strong></div>" +
         "<div class='hd-kv'><span>m_τ / m_μ (ours vs PDG)</span><strong>" + rTauMu.toFixed(3) + " vs " + mTauMu.toFixed(3) + " (" + fmtPct(devTauMu) + ")</strong></div>" +
@@ -1540,8 +1550,8 @@
     isPaused = false;
 
     stageEl.innerHTML = pictureShellHtml(
-      "The triangle rolling in the pentagon",
-      "Three colour corners click onto five places along R = W^HOUR W^6; the two empty places walk round, and each colour visits every family place 3 times in 15 steps.",
+      cell.title || hw("hd.v_rolling_title"),
+      cell.subtitle || hw("hd.v_rolling_sub"),
       cell,
       "<button type='button' id='hd-play-btn' class='hd-btn'>Pause</button>" +
       "<button type='button' id='hd-step-btn' class='hd-btn'>Step +1 roll</button>",
@@ -1628,7 +1638,7 @@
       var mx0 = w * 0.56, my0 = 46;
       ctx.fillStyle = c.fg;
       ctx.font = "600 13.5px " + c.fontUi;
-      ctx.fillText("Visits per (place, colour) → 3:", mx0, my0);
+      ctx.fillText(hw("hd.lbl_visits") + " 3", mx0, my0);
 
       var cellW = Math.min(54, (w - mx0 - 52) / 3);
       var cellH = 44;
@@ -1687,15 +1697,15 @@
     isPaused = false;
 
     var opts = data.bit_choices.map(function (b) {
-      return "<option value='" + b + "'" + (String(b) === nBits ? " selected" : "") + ">" + b + " hole bits</option>";
+      return "<option value='" + b + "'" + (String(b) === nBits ? " selected" : "") + ">" + b + " " + escapeHtml(hw("hd.lbl_hole_bits_sfx")) + "</option>";
     }).join("");
 
     stageEl.innerHTML = pictureShellHtml(
-      "Hawking evaporation and the Page curve",
-      "The hole's mass falls as (M₀³ − 3Ct)^(1/3); radiation entropy rises and turns at half the bits, with Page time at 1 − 2^(−3/2) ≈ 0.6464.",
+      cell.title || hw("hd.v_evap_title"),
+      cell.subtitle || hw("hd.v_evap_sub"),
       cell,
       "<button type='button' id='hd-play-btn' class='hd-btn'>Pause</button>" +
-      "<button type='button' id='hd-step-btn' class='hd-btn'>Step time</button>" +
+      "<button type='button' id='hd-step-btn' class='hd-btn'>Step t</button>" +
       "<label>Total bits: <select id='hd-evap-sel'>" + opts + "</select></label>",
       "hd-evap-cv",
       660,
@@ -1758,7 +1768,7 @@
       ctx.strokeRect(rx0, py0, pW, pH);
       ctx.fillStyle = c.fg;
       ctx.font = "600 13.5px " + c.fontUi;
-      ctx.fillText("Page curve S_rad(t) (bits)", rx0, 22);
+      ctx.fillText(hw("hd.lbl_page"), rx0, 22);
 
       var pxPageR = rx0 + data.page_time_share * pW;
       ctx.strokeStyle = c.ok;
@@ -1801,7 +1811,7 @@
         "<div class='hd-kv'><span>Time t / t_evap</span><strong>" + tCur.toFixed(3) + " (Page " + data.page_time_share.toFixed(4) + ")</strong></div>" +
         "<div class='hd-kv'><span>Mass M(t) / M₀</span><strong>" + curM.m_norm.toFixed(4) + "</strong></div>" +
         "<div class='hd-kv'><span>Radiation entropy</span><strong>" + nearPage.S_bits.toFixed(2) + " bits</strong></div>" +
-        "<div class='hd-kv'><span>Hole bits left</span><strong>" + nearPage.hole_bits + " / " + nBits + "</strong></div>" +
+        "<div class='hd-kv'><span>" + escapeHtml(hw("hd.lbl_hole_bits")) + "</span><strong>" + nearPage.hole_bits + " / " + nBits + "</strong></div>" +
         hawkingKv;
     }
 
@@ -1823,13 +1833,13 @@
     isPaused = false;
 
     stageEl.innerHTML = pictureShellHtml(
-      "Gravity entangling two bodies",
-      "Observer's grid of four joint possibilities (aᵢ, bⱼ) for two bodies' places: 'each possibility' acquires yardstick Δ ≠ 0 and concurrence |sin(Δ/2)|, while 'as read' (summed counts) keeps Δ = 0.",
+      cell.title || hw("hd.v_grav_q_title"),
+      cell.subtitle || hw("hd.v_grav_q_sub"),
       cell,
-      "<button type='button' id='hd-ge-each' class='hd-btn is-active'>Each possibility</button>" +
-      "<button type='button' id='hd-ge-read' class='hd-btn'>As read (summed counts)</button>" +
+      "<button type='button' id='hd-ge-each' class='hd-btn is-active'>" + escapeHtml(hw("hd.lbl_each_short")) + "</button>" +
+      "<button type='button' id='hd-ge-read' class='hd-btn'>" + escapeHtml(hw("hd.lbl_as_read_full")) + "</button>" +
       "<button type='button' id='hd-play-btn' class='hd-btn'>Pause</button>" +
-      "<button type='button' id='hd-step-btn' class='hd-btn'>Step ticks</button>",
+      "<button type='button' id='hd-step-btn' class='hd-btn'>Step T</button>",
       "hd-ge-cv",
       660,
       400
@@ -1899,7 +1909,7 @@
       ctx.strokeRect(rx0, ly0, rw, rh);
       ctx.fillStyle = c.fg;
       ctx.font = "600 13.5px " + c.fontUi;
-      ctx.fillText("Concurrence |sin(Δ/2)| vs ticks T", rx0, 22);
+      ctx.fillText(hw("hd.lbl_concurrence"), rx0, 22);
 
       // Causal onset line T = d_min
       var xMin = rx0 + (data.d_min / maxT) * rw;
@@ -1952,12 +1962,12 @@
 
       ctx.fillStyle = c.muted;
       ctx.font = "12px " + c.fontMono;
-      ctx.fillText("blue: each · purple: one-link-a-step · red: as read (0)", rx0, h - 14);
+      ctx.fillText(hw("hd.lbl_each_vs_read"), rx0, h - 14);
 
       readout.innerHTML =
         "<div class='hd-kv'><span>Ticks T</span><strong>" + pt.ticks + " (d_min = " + data.d_min + ")</strong></div>" +
-        "<div class='hd-kv'><span>Yardstick Δ (each / Newton)</span><strong>" + pt.delta_each.toFixed(4) + " / " + pt.delta_newton.toFixed(4) + "</strong></div>" +
-        "<div class='hd-kv'><span>Retarded Δ (one link a step)</span><strong>" + pt.delta_retarded.toFixed(4) + "</strong></div>" +
+        "<div class='hd-kv'><span>" + escapeHtml(hw("hd.lbl_yardstick")) + "</span><strong>" + pt.delta_each.toFixed(4) + " / " + pt.delta_newton.toFixed(4) + "</strong></div>" +
+        "<div class='hd-kv'><span>" + escapeHtml(hw("hd.lbl_one_link_step")) + "</span><strong>" + pt.delta_retarded.toFixed(4) + "</strong></div>" +
         "<div class='hd-kv'><span>Concurrence |sin(Δ/2)|</span><strong>" + (rule === "each" ? pt.concurrence_each : pt.concurrence_read).toFixed(4) + "</strong></div>";
     }
 
@@ -1986,12 +1996,12 @@
     }).join("");
 
     stageEl.innerHTML = pictureShellHtml(
-      "Einstein's equations from local horizons",
-      "Energy crossing a small horizon focuses the light bundle (Raychaudhuri), giving 8π; the four-link net's flux per area varies by normal (1, √2/2, √3/2).",
+      cell.title || hw("hd.v_jacobson_title"),
+      cell.subtitle || hw("hd.v_jacobson_sub"),
       cell,
       "<button type='button' id='hd-play-btn' class='hd-btn'>Pause</button>" +
       "<button type='button' id='hd-step-btn' class='hd-btn'>Step focus</button>" +
-      "<label>Energy flux: <select id='hd-jac-sel'>" + opts + "</select></label>",
+      "<label>Flux: <select id='hd-jac-sel'>" + opts + "</select></label>",
       "hd-jac-cv",
       660,
       400
@@ -2020,7 +2030,7 @@
       ctx.strokeRect(lx0, py0, lw, pH);
       ctx.fillStyle = c.fg;
       ctx.font = "600 13.5px " + c.fontUi;
-      ctx.fillText("Ray bundle focusing → 8π = " + data.einstein_coeff.toFixed(4), lx0, 24);
+      ctx.fillText(hw("hd.lbl_ray_focus") + " 8π = " + data.einstein_coeff.toFixed(4), lx0, 24);
 
       var horizonX = lx0 + lw * 0.85;
       ctx.strokeStyle = c.warn;
@@ -2055,7 +2065,7 @@
       var rx0 = w * 0.58, rw = w * 0.39;
       ctx.fillStyle = c.fg;
       ctx.font = "600 13.5px " + c.fontUi;
-      ctx.fillText("Net link flux / area by normal:", rx0, 24);
+      ctx.fillText(hw("hd.lbl_net_flux"), rx0, 24);
 
       var pcx = rx0 + rw * 0.48, pcy = py0 + pH * 0.42, pScale = Math.min(rw, pH) * 0.36;
       ctx.strokeStyle = c.line;
@@ -2081,7 +2091,7 @@
         "<div class='hd-kv'><span>Clausius ratio</span><strong>R_kk/T_kk = " + data.einstein_coeff.toFixed(5) + " (8π = " + data.eight_pi.toFixed(5) + ")</strong></div>" +
         "<div class='hd-kv'><span>Horizon (T, η)</span><strong>T = " + data.temperature.toFixed(4) + ", η = " + data.eta + "</strong></div>" +
         "<div class='hd-kv'><span>Patch depth λ₀</span><strong>" + bSel.lam0.toFixed(2) + " (δA = " + bSel.delta_A.toFixed(5) + ")</strong></div>" +
-        "<div class='hd-kv'><span>Mean flux / area</span><strong>" + data.mean_flux.toFixed(4) + " (√3/2)</strong></div>";
+        "<div class='hd-kv'><span>" + escapeHtml(hw("hd.lbl_mean_flux")) + "</span><strong>" + data.mean_flux.toFixed(4) + " (√3/2)</strong></div>";
     }
 
     sel.addEventListener("change", function () { tIdx = parseInt(sel.value, 10); draw(); });
@@ -2122,15 +2132,15 @@
       .join("");
 
     stageEl.innerHTML = pictureShellHtml(
-      "Measured comparison: 1/α(0) from u = −1/4 against CODATA 2022",
-      "Starting from 1/α = 128 at u = −1/4, screening by PDG charged pairs read at M_Z gives 137.058 against CODATA's 137.036.",
+      cell.title || hw("hd.v_charge_lens_title"),
+      cell.subtitle || hw("hd.v_charge_lens_sub"),
       cell,
       "<button type='button' id='hd-play-btn' class='hd-btn'>Pause</button>" +
-      "<label>Scale μ (GeV): <input type='range' id='hd-mu-slider' min='0' max='" + (data.curve.length - 1) + "' value='" + cursorIdx + "'></label>",
+      "<label>" + escapeHtml(hw("hd.lbl_mu")) + " <input type='range' id='hd-mu-slider' min='0' max='" + (data.curve.length - 1) + "' value='" + cursorIdx + "'></label>",
       "hd-lens-cv",
       660,
       360,
-      "<div class='hd-table-wrap'><table class='hd-data-table'><thead><tr><th>Pair / term at M<sub>Z</sub></th><th class='num'>Mass (GeV)</th><th class='num'>Weight</th><th class='num'>Δ(1/α)</th></tr></thead><tbody>" + termRows + "</tbody></table></div>"
+      "<div class='hd-table-wrap'><table class='hd-data-table'><thead><tr><th>" + escapeHtml(hw("hd.th_pair_mz")) + "</th><th class='num'>" + escapeHtml(hw("hd.th_mass_gev")) + "</th><th class='num'>Weight</th><th class='num'>Δ(1/α)</th></tr></thead><tbody>" + termRows + "</tbody></table></div>"
     );
 
     var cv = document.getElementById("hd-lens-cv");
@@ -2217,12 +2227,12 @@
     isPaused = false;
 
     stageEl.innerHTML = pictureShellHtml(
-      "Bell's pair correlation and CHSH 2√2",
-      "A pair of rebits obeys E(a, b) = cos 2(a − b) and reaches CHSH = 2√2 ≈ 2.828 above the classical bound 2.",
+      cell.title || hw("hd.v_bell_title"),
+      cell.subtitle || hw("hd.v_bell_sub"),
       cell,
       "<button type='button' id='hd-play-btn' class='hd-btn'>Pause</button>" +
-      "<button type='button' id='hd-step-btn' class='hd-btn'>Step angle</button>" +
-      "<label>Angle θ: <input type='range' id='hd-bell-slider' min='0' max='" + (data.curve.length - 1) + "' value='" + idx + "'></label>",
+      "<button type='button' id='hd-step-btn' class='hd-btn'>Step θ</button>" +
+      "<label>" + escapeHtml(hw("hd.lbl_bell")) + " <input type='range' id='hd-bell-slider' min='0' max='" + (data.curve.length - 1) + "' value='" + idx + "'></label>",
       "hd-bell-cv",
       660,
       380
@@ -2308,12 +2318,12 @@
     isPaused = false;
 
     var opts = data.ions.map(function (ion, idx) {
-      return "<option value='" + idx + "'>" + escapeHtml(ion.spectrum) + " (Z=" + ion.Z + ", " + ion.total_count + " NIST levels)</option>";
+      return "<option value='" + idx + "'>" + escapeHtml(ion.spectrum) + " (Z=" + ion.Z + ", n=" + ion.total_count + ")</option>";
     }).join("");
 
     stageEl.innerHTML = pictureShellHtml(
-      "Hydrogen-like levels from the lens against NIST",
-      "The lens binding μ(1 − sech y) with tanh y = u_{n,j}(Zα) matches NIST across H I, D I, He II, and Li III up to the 1s Lamb shift.",
+      cell.title || hw("hd.v_nist_title"),
+      cell.subtitle || hw("hd.v_nist_sub"),
       cell,
       "<button type='button' id='hd-play-btn' class='hd-btn'>Pause</button>" +
       "<button type='button' id='hd-step-btn' class='hd-btn'>Step level</button>" +
@@ -2349,7 +2359,7 @@
       ctx.fillStyle = c.fg;
       ctx.font = "600 13.5px " + c.fontUi;
       ctx.fillText(ion.spectrum + " levels (cm⁻¹)", lx0, 22);
-      ctx.fillText("NIST − lens (Lamb residual, cm⁻¹)", rx0, 22);
+      ctx.fillText(hw("hd.lbl_lamb_short"), rx0, 22);
 
       var maxE = ion.max_nist_cm1 || 1;
       lvs.forEach(function (lv, i) {
@@ -2408,12 +2418,12 @@
     isPaused = false;
 
     stageEl.innerHTML = pictureShellHtml(
-      "The E-series ladder (E₀–E₁₆) and the birth of numbers",
-      "Cartan determinant det(E_n) = 9 − n drops from positive definite (E₀–E₈) through degenerate E₉ to Lorentzian (E₁₀–E₁₆).",
+      cell.title || hw("hd.v_ladder_title"),
+      cell.subtitle || hw("hd.v_ladder_sub"),
       cell,
       "<button type='button' id='hd-play-btn' class='hd-btn'>Pause</button>" +
-      "<button type='button' id='hd-step-btn' class='hd-btn'>Step +1 storey</button>" +
-      "<label>Storey: <input type='range' id='hd-ladder-slider' min='0' max='16' value='" + storeyNum + "'></label>",
+      "<button type='button' id='hd-step-btn' class='hd-btn'>" + escapeHtml(hw("hd.btn_step_storey")) + "</button>" +
+      "<label>" + escapeHtml(hw("hd.lbl_ladder")) + " <input type='range' id='hd-ladder-slider' min='0' max='16' value='" + storeyNum + "'></label>",
       "hd-ladder-cv",
       660,
       400
@@ -2459,7 +2469,7 @@
       // Birth badges along bottom
       ctx.fillStyle = c.fg;
       ctx.font = "600 13px " + c.fontUi;
-      ctx.fillText("Number births:", padL, h - 42);
+      ctx.fillText(hw("hd.lbl_number_births"), padL, h - 42);
       data.births.forEach(function (b, bi) {
         var bx = padL + bi * (pw / 6);
         var active = b.storey <= storeyNum;
@@ -2475,7 +2485,7 @@
 
       readout.innerHTML =
         "<div class='hd-kv'><span>Storey</span><strong>E_" + cur.n + " — " + escapeHtml(cur.name) + "</strong></div>" +
-        "<div class='hd-kv'><span>Cartan det &amp; sig</span><strong>det = " + cur.det + " · (" + cur.signature.join(", ") + ")</strong></div>" +
+        "<div class='hd-kv'><span>" + escapeHtml(hw("hd.lbl_cartan_sig")) + "</span><strong>det = " + cur.det + " · (" + cur.signature.join(", ") + ")</strong></div>" +
         "<div class='hd-kv'><span>Roots / stretch</span><strong>" + (cur.pos_roots !== null ? (2 * cur.pos_roots) + " roots" : cur.salem_lambda !== null ? "λ = " + cur.salem_lambda.toFixed(5) : "infinite null") + "</strong></div>" +
         "<div class='hd-kv'><span>Clocks / Weyl</span><strong>" + (cur.coxeter_order ? "h = " + cur.coxeter_order + " (|W|=" + cur.weyl_order + ")" : Object.keys(cur.clocks).join(", ") || "shear / stretch") + "</strong></div>";
     }
@@ -2498,15 +2508,15 @@
     isPaused = false;
 
     stageEl.innerHTML = pictureShellHtml(
-      "The climb: E<sub>8</sub> → E<sub>9</sub> → E<sub>12</sub> as one object",
-      "Watch one chronon's eight rings at E₈ unfold into its four clock waves at E₉ and lock onto the four null links at E₁₂.",
+      cell.title || hw("hd.v_climb_title"),
+      cell.subtitle || hw("hd.v_climb_sub"),
       cell,
       "<button type='button' id='hd-play-btn' class='hd-btn'>Pause</button>" +
-      "<button type='button' id='hd-step-btn' class='hd-btn'>Next storey</button>" +
-      "<label>Depth: <select id='hd-climb-sel'>" +
-      "<option value='0.3'>E8 · The holon (8 rings)</option>" +
-      "<option value='1.3'>E9 · The modem (4 waves)</option>" +
-      "<option value='2.3'>E12 · The screen (4 null links)</option>" +
+      "<button type='button' id='hd-step-btn' class='hd-btn'>" + escapeHtml(hw("hd.btn_next_storey")) + "</button>" +
+      "<label>" + escapeHtml(hw("hd.lbl_depth_sel")) + " <select id='hd-climb-sel'>" +
+      "<option value='0.3'>" + escapeHtml(hw("hd.lbl_clock_e8")) + "</option>" +
+      "<option value='1.3'>" + escapeHtml(hw("hd.lbl_clock_e9")) + "</option>" +
+      "<option value='2.3'>" + escapeHtml(hw("hd.lbl_clock_e12")) + "</option>" +
       "</select></label>",
       "hd-climb-cv",
       660,
@@ -2531,7 +2541,7 @@
       var cx = w * 0.5, cy = h * 0.52;
 
       // Top progress ribbon E8 -> E9 -> E12
-      var labels = ["E₈: 8 Coxeter rings (240 roots)", "E₉: 4 carriers (1 ⊕ W₂ ⊕ W₃ ⊕ W₅)", "E₁₂: 4 null links (3, 1)"];
+      var labels = [hw("hd.lbl_climb_e8"), hw("hd.lbl_climb_e9"), hw("hd.lbl_climb_e12")];
       labels.forEach(function (lb, li) {
         var bx = 18 + li * ((w - 36) / 3);
         ctx.fillStyle = li === stageIdx ? c.acc : c.muted;
@@ -2749,20 +2759,20 @@
 
     var pkind = cell.picture_kind;
     if (pkind && pkind !== "formula-only" && KIND_RENDERERS[pkind] && cell.data_file) {
-      stageEl.innerHTML = "<p class='meta-line'>Loading picture data…</p>";
+      stageEl.innerHTML = "<p class='meta-line'>" + escapeHtml(hw("hd.loading")) + "</p>";
       loadJson("data/" + cell.data_file)
         .then(function (payload) {
           if (currentAddr === addr) KIND_RENDERERS[pkind](cell, payload);
         })
         .catch(function (err) {
-          stageEl.innerHTML = "<p class='meta-line'>Error loading view: " + escapeHtml(err.message) + "</p>";
+          stageEl.innerHTML = "<p class='meta-line'>" + escapeHtml(hw("hd.err_view")) + " " + escapeHtml(err.message) + "</p>";
         });
     } else if (cell.kind === "formula" || cell.kind === "view") {
       var reasonLine = cell.reason ? "<p class='meta-line'>" + escapeHtml(cell.reason) + "</p>" : "";
       stageEl.innerHTML =
         "<div class='hd-stage-header'>" +
         "<h2>" + escapeHtml(rowMeta.latex || "") + " · " + escapeHtml(colPlace) + "</h2>" +
-        "<p class='hd-stage-sub'>Tested cell from <code>physics.cheatsheet</code>.</p>" +
+        "<p class='hd-stage-sub'>" + escapeHtml(hw("hd.tested_from")) + " <code>physics.cheatsheet</code>.</p>" +
         "</div>" +
         "<div class='hd-formula-box'>" +
         (cell.math_tex ? "<div>" + escapeHtml(cell.math_tex) + "</div>" : (cell.math_html ? "<div>" + cell.math_html + "</div>" : "")) +
@@ -2776,14 +2786,14 @@
         "<div class='hd-stage-header'>" +
         "<h2>" + rowMeta.label_html + " · " + escapeHtml(colPlace) + "</h2>" +
         "</div>" +
-        "<div class='hd-formula-box'><strong>— Cannot be at this storey</strong></div>" +
+        "<div class='hd-formula-box'><strong>" + escapeHtml(hw("hd.cannot_be")) + "</strong></div>" +
         "<p class='meta-line'>" + sourceLinkHtml(cell) + "</p>";
     } else {
       stageEl.innerHTML =
         "<div class='hd-stage-header'>" +
         "<h2>" + rowMeta.label_html + " · " + escapeHtml(colPlace) + "</h2>" +
         "</div>" +
-        "<div class='hd-formula-box'><span class='meta-line'>Open cell — nothing in the package at this storey yet.</span></div>";
+        "<div class='hd-formula-box'><span class='meta-line'>" + escapeHtml(hw("hd.open_cell")) + "</span></div>";
     }
   }
 
@@ -2847,6 +2857,6 @@
       routeFromHash();
     })
     .catch(function (err) {
-      if (stageEl) stageEl.innerHTML = "<p class='meta-line'>Failed to load sheet data: " + escapeHtml(err.message) + "</p>";
+      if (stageEl) stageEl.innerHTML = "<p class='meta-line'>" + escapeHtml(hw("hd.err_sheet")) + " " + escapeHtml(err.message) + "</p>";
     });
 })();

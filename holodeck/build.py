@@ -75,6 +75,7 @@ from site_common import (  # noqa: E402
     site_nav,
     theme_toggle_script,
 )
+from site_words import export_words, sw, sw_html  # noqa: E402
 
 ROW_SLUG: dict[str, str] = {
     r"$\aleph$ tick $\alpha,\omega,\chi$": "aleph-tick",
@@ -138,164 +139,172 @@ PICTURE_KINDS: tuple[str, ...] = (
     "climb-zoom",
 )
 
+_HD_CTX = {
+    "n_roots": len(e8.ROOTS),
+    "n_rings": 8,
+    "day": tick.DAY,
+    "phase": str(KT.phase("leptons")),
+    "q": "2/3",
+}
+
 VIEWS_META: dict[tuple[str, str], dict[str, str]] = {
     ("time", "holon"): {
-        "title": "The tick at E8",
-        "subtitle": "240 roots on eight rings of thirty, stepping one tick at a time",
-        "guide": "Watch the highlighted chronon step round its 30-tick ring and fill the bit strip below.",
+        "title": sw("hd.v_time_holon_title"),
+        "subtitle": sw("hd.v_time_holon_sub", **_HD_CTX),
+        "guide": sw("hd.v_time_holon_guide"),
         "formula_tex": r"$W^{30}=1$, $B=E_e+E_o=30$",
         "kind": "roots-rings",
         "mode": "coxeter",
         "data_file": "time__holon.json",
     },
     ("time", "waves"): {
-        "title": "The modulation at E9",
-        "subtitle": "A root's thirty bits as a steady part and three carriers of period 2, 3, and 5",
-        "guide": "Check how the four carriers sum back exactly to the 30-tick bit wave g_t.",
+        "title": sw("hd.v_time_waves_title"),
+        "subtitle": sw("hd.v_time_waves_sub"),
+        "guide": sw("hd.v_time_waves_guide"),
         "formula_tex": r"$g_t = P_1 + P_2 + P_3 + P_5$, $\sum b_d = 2$",
         "kind": "bit-strip",
         "mode": "waves",
         "data_file": "time__waves.json",
     },
     ("velocity", "projection"): {
-        "title": "The projection at E9",
-        "subtitle": "Two counts become a rapidity: u = ω − α = sin θ = tanh φ",
-        "guide": "Step across E8 count classes to see sin θ and tanh φ lock together on one curve.",
+        "title": sw("hd.v_vel_proj_title"),
+        "subtitle": sw("hd.v_vel_proj_sub"),
+        "guide": sw("hd.v_vel_proj_guide"),
         "formula_tex": r"$u=\omega-\alpha=\sin\theta=\tanh\varphi$",
         "kind": "mercator-curve",
         "mode": "projection",
         "data_file": "velocity__projection.json",
     },
     ("light", "screen"): {
-        "title": "Spacetime at E12",
-        "subtitle": "Four null links with Gram matrix 1 − J and signature (3, 1)",
-        "guide": "Rotate the four null links and test how parity P(d) keeps time and flips space.",
+        "title": sw("hd.v_light_screen_title"),
+        "subtitle": sw("hd.v_light_screen_sub"),
+        "guide": sw("hd.v_light_screen_guide"),
         "formula_tex": r"$\mathrm{Gram}=1-J$, signature $(3,1)$",
         "kind": "links-cone",
         "mode": "screen",
         "data_file": "light__screen.json",
     },
     ("charge", "lens"): {
-        "title": "Measured comparison: 1/α(0) from u = −1/4",
-        "subtitle": "1/128 at u = −1/4 read at M_Z with PDG masses against CODATA 2022",
-        "guide": "Sweep the reading scale μ between M_W and m_t and compare M_Z (137.058) to CODATA (137.036).",
+        "title": sw("hd.v_charge_lens_title"),
+        "subtitle": sw("hd.v_charge_lens_sub"),
+        "guide": sw("hd.v_charge_lens_guide"),
         "formula_tex": r"$\frac{1}{\alpha(0)}=\frac{1}{\alpha(-1/4)}+\sum_f\frac{N_c Q_f^2}{3\pi}\ln\frac{M_Z^2}{m_f^2}-\frac{1}{6\pi}$",
         "kind": "measured-compare",
         "mode": "alpha",
         "data_file": "charge__lens.json",
     },
     ("share-chi", "holon"): {
-        "title": "The climb: E8 → E9 → E12",
-        "subtitle": "One continuous zoom from eight Coxeter rings through four carriers to four null links",
-        "guide": "Watch the 240-root holon unfold into its four clock waves and lock onto E12's four null links.",
+        "title": sw("hd.v_climb_title"),
+        "subtitle": sw("hd.v_climb_sub"),
+        "guide": sw("hd.v_climb_guide"),
         "formula_tex": r"$E_8\ (W^{30}=1) \to E_9\ (1\oplus W_2\oplus W_3\oplus W_5)$ $\to E_{12}\ (3,1)$",
         "kind": "climb-zoom",
         "mode": "climb",
         "data_file": "climb__zoom.json",
     },
     ("daleth-day", "waves"): {
-        "title": "The day as a block of 2 × 3 × 5",
-        "subtitle": "Thirty ticks visit each cell (t mod 2, t mod 3, t mod 5) once",
-        "guide": "Choose a root (W is pure clock 2, gluon is pure clock 3, ring is pure clock 5, Q lights all four) as the 2×3×5 block fills.",
+        "title": sw("hd.v_day_title"),
+        "subtitle": sw("hd.v_day_sub"),
+        "guide": sw("hd.v_day_guide"),
         "formula_tex": r"$\daleth=\mathrm{lcm}(2,3,5)=30$, $1\oplus W_2\oplus W_3\oplus W_5$",
         "kind": "block-235",
         "mode": "block",
         "data_file": "daleth-day__waves.json",
     },
     ("const-lepton-ratios", "waves"): {
-        "title": "The families' table, Koide's wheel",
-        "subtitle": "T = d·1 + cP + c̄P⁻¹ on three families: staying weighs as much as moving, Q = 2/3",
-        "guide": "Check that staying (3d²) equals moving (6|c|²) at Q = 2/3, and step δ past the leptons' δ = 2/9.",
+        "title": sw("hd.koide_title"),
+        "subtitle": sw("hd.koide_sub", **_HD_CTX),
+        "guide": sw("hd.koide_guide", **_HD_CTX),
         "formula_tex": r"$T=d\cdot 1+cP+\bar cP^{-1}$, $3d^2=6|c|^2$, $Q=\frac23$",
         "kind": "koide-wheel",
         "mode": "koide",
         "data_file": "const-lepton-ratios__waves.json",
     },
     ("gimel-hour", "waves"): {
-        "title": "The triangle rolling in the pentagon",
-        "subtitle": "Three colour corners click onto five places over 15 steps; the empty pair walks round",
-        "guide": "Follow the two empty places round the pentagon and watch every (place, colour) cell reach 3 visits in 15 steps.",
+        "title": sw("hd.v_rolling_title"),
+        "subtitle": sw("hd.v_rolling_sub"),
+        "guide": sw("hd.v_rolling_guide"),
         "formula_tex": r"$R=W^{\gimel}W^{\daleth/5}$, $R^{15}=1$",
         "kind": "rolling-triangle",
         "mode": "rolling",
         "data_file": "gimel-hour__waves.json",
     },
     ("gravity", "statistical"): {
-        "title": "Hawking temperature, evaporation, and the Page curve",
-        "subtitle": "Horizon temperature T_H = κ/(2π) = 1/(8πM) from the crowd's count 1/T = ln(α/ω); mass falls as (M₀³ − 3Ct)^(1/3) and Page curve turns at t_Page/t_evap = 1 − 2^(−3/2)",
-        "guide": "Compare the crowd's T_H = 1/(8πM) and falling mass M(t) on the left with the Page curve peaking at t_Page/t_evap ≈ 0.6464 on the right.",
+        "title": sw("hd.v_evap_title"),
+        "subtitle": sw("hd.v_evap_sub"),
+        "guide": sw("hd.v_evap_guide"),
         "formula_tex": r"$T_H=\kappa/2\pi=1/8\pi M$, $1/T=\ln(\alpha/\omega)=2\pi E/\kappa$, $t_{\mathrm{Page}}/t_{\mathrm{evap}}=1-2^{-3/2}$",
         "kind": "curve-over-time",
         "mode": "evaporation",
         "data_file": "gravity__statistical.json",
     },
     ("gravity", "einstein"): {
-        "title": "Einstein's equations from local horizons",
-        "subtitle": "Raychaudhuri focusing across a small horizon gives 8π; net links per area vary as (1, √2/2, √3/2)",
-        "guide": "Watch the ray bundle converge under energy flux on the left (yielding 8π) and compare directional link flux on the right.",
+        "title": sw("hd.v_jacobson_title"),
+        "subtitle": sw("hd.v_jacobson_sub"),
+        "guide": sw("hd.v_jacobson_guide"),
         "formula_tex": r"$G_{ab}+\Lambda g_{ab}=8\pi G\,T_{ab}$, $\delta Q=T\,dS$",
         "kind": "horizon-focus",
         "mode": "jacobson",
         "data_file": "gravity__einstein.json",
     },
     ("gravity", "quantum"): {
-        "title": "Gravity entangling two bodies",
-        "subtitle": "Four joint possibilities (a_i, b_j) for two bodies' places; each possibility entangles (Δ ≠ 0), while summed counts stay a product (Δ = 0)",
-        "guide": "Compare 'each possibility' (concurrence |sin(Δ/2)| rising to 1) against 'as read' (Δ = 0) and one-link-a-step onset at T > d_min.",
+        "title": sw("hd.v_grav_q_title"),
+        "subtitle": sw("hd.v_grav_q_sub"),
+        "guide": sw("hd.v_grav_q_guide"),
         "formula_tex": r"$\Delta=\frac{Gm_am_bT}{\hbar}\sum_\pm\frac1{d_{ij}}$, $|\sin(\Delta/2)|$",
         "kind": "curve-over-time",
         "mode": "gravity-entangles",
         "data_file": "gravity__quantum.json",
     },
     ("mass", "holon"): {
-        "title": "The seesaw of all 240 roots",
-        "subtitle": "Even and odd day counts (E_e, E_o) swap every tick while keeping m² = 4 E_e E_o",
-        "guide": "Watch one tick reflect every root across E_e = E_o while m² = 4 E_e E_o stays fixed.",
+        "title": sw("hd.v_seesaw_title"),
+        "subtitle": sw("hd.v_seesaw_sub"),
+        "guide": sw("hd.v_seesaw_guide"),
         "formula_tex": r"$m^2=4E_eE_o$, $p=E_e-E_o=-12YT_3$",
         "kind": "roots-rings",
         "mode": "seesaw",
         "data_file": "mass__holon.json",
     },
     ("gravity", "projection"): {
-        "title": "Schwarzschild clock, ruler, and horizon inversion",
-        "subtitle": "u = M/2ρ sets N = (1−u)/(1+u), ψ² = (1+u)², and mirror ρ → M²/(4ρ) meeting at ρ = M/2",
-        "guide": "Slide ρ/M toward the horizon ρ = M/2 where the outer radius and its mirror ρ' = M²/(4ρ) meet.",
+        "title": sw("hd.v_schw_title"),
+        "subtitle": sw("hd.v_schw_sub"),
+        "guide": sw("hd.v_schw_guide"),
         "formula_tex": r"$N=\frac{1-u}{1+u}$, $\psi^2=(1+u)^2$, $\rho\leftrightarrow\frac{M^2}{4\rho}$",
         "kind": "mercator-curve",
         "mode": "schwarzschild",
         "data_file": "gravity__projection.json",
     },
     ("mass", "lens"): {
-        "title": "The lens in depth: clocks fading, entropy, and Fisher",
-        "subtitle": "Carrier weights w₂ = sech⁴ y, w₃ = sech⁶ y, w₅ = sech¹⁰ y fade with depth y beside h(y) and I(y)",
-        "guide": "Step depth y from 0 upward to see clocks 2, 3, 5 fade out leaving only the steady backlight w₁ = 1.",
+        "title": sw("hd.v_lens_depth_title"),
+        "subtitle": sw("hd.v_lens_depth_sub"),
+        "guide": sw("hd.v_lens_depth_guide"),
         "formula_tex": r"$w_d(y)=\operatorname{sech}^{2p}y$, $I(y)=\operatorname{sech}^2 y$",
         "kind": "mercator-curve",
         "mode": "lens-depth",
         "data_file": "mass__lens.json",
     },
     ("time", "E4"): {
-        "title": "The E-series ladder (E₀–E₁₆) and the birth of numbers",
-        "subtitle": "Positive definite below E₈, degenerate at E₉, Lorentzian above E₉ with Salem stretches λₙ",
-        "guide": "Step from E₀ to E₁₆ to see the Cartan determinant cross zero and φ, √2, √3, π, ln 2, e enter.",
+        "title": sw("hd.v_ladder_title"),
+        "subtitle": sw("hd.v_ladder_sub"),
+        "guide": sw("hd.v_ladder_guide"),
         "formula_tex": r"$\det E_n = 9 - n\ (n\ge3)$, $\varphi\in E_4,\ \sqrt2\in E_5,\ \pi,\ln 2,e\in E_9$",
         "kind": "storey-ladder",
         "mode": "ladder",
         "data_file": "time__E4.json",
     },
     ("light", "quantum"): {
-        "title": "Bell's pair correlation and CHSH 2√2",
-        "subtitle": "Rebit pair correlation cos 2(a − b) reaches 2√2 above the classical bound 2",
-        "guide": "Watch the analyzer pair sweep relative angle θ and reach the CHSH peak 2√2 at (0, π/4, π/8, −π/8).",
+        "title": sw("hd.v_bell_title"),
+        "subtitle": sw("hd.v_bell_sub"),
+        "guide": sw("hd.v_bell_guide"),
         "formula_tex": r"$E(a,b)=\cos 2(a-b)$, $\mathrm{CHSH}_{\max}=2\sqrt2>2$",
         "kind": "measured-compare",
         "mode": "bell",
         "data_file": "light__quantum.json",
     },
     ("const-hbar", "lens"): {
-        "title": "Hydrogen-like levels from the lens against NIST",
-        "subtitle": "μ(1 − sech y) with tanh y = Zα/n compared to all 386 NIST levels of H I, D I, He II, Li III",
-        "guide": "Choose an ion to inspect its lens levels against NIST and the 1s Lamb-shift gap.",
+        "title": sw("hd.v_nist_title"),
+        "subtitle": sw("hd.v_nist_sub"),
+        "guide": sw("hd.v_nist_guide"),
         "formula_tex": r"$E_{n,j}=\mu\,(1-\operatorname{sech} y)$, $\tanh y = u_{n,j}(Z\alpha)$",
         "kind": "measured-compare",
         "mode": "nist-levels",
@@ -304,12 +313,12 @@ VIEWS_META: dict[tuple[str, str], dict[str, str]] = {
 }
 
 _DOUBTFUL_CELLS: dict[str, str] = {
-    "const-mp-me/lens": "audited misleading-picture: 2.5% look-elsewhere miss shown as bare number",
-    "gravity/holon": "audited misleading-picture: source M is owed at E8",
-    "area/screen": "audited misleading-picture: mixes shell step r and Euclidean 1/norm(x) asymptote",
-    "beth-year/lens": "audited number-or-fit: alpha_G/alpha_em ratio without equation linking y",
-    "law-weak-strong/E4": "audited wrong-storey: alpha_s = 1/10 relies on day 30 not built at E4",
-    "const-alphas/E4": "audited wrong-storey: alpha_s = 1/10 relies on day 30 not built at E4",
+    "const-mp-me/lens": sw("hd.audit_mislead"),
+    "gravity/holon": sw("hd.audit_owed"),
+    "area/screen": sw("hd.audit_asymptote"),
+    "beth-year/lens": sw("hd.audit_fit"),
+    "law-weak-strong/E4": sw("hd.audit_storey"),
+    "const-alphas/E4": sw("hd.audit_storey"),
 }
 
 
@@ -348,14 +357,14 @@ def _classify_cell(rs: str, col: str) -> dict:
                   "information", "entropy", "temperature", "const-hbar",
                   "num-phi", "num-sqrt2", "num-sqrt3"):
             return _alias("time/E4")
-        return {"kind": "formula-only", "reason": f"Single-value storey stub at {col} (read in context of E-series)"}
+        return {"kind": "formula-only", "reason": sw("hd.stub_series", col=col)}
 
     if col in ("E10", "E11", "E13", "E14", "E15", "E16"):
         if rs in ("time", "aleph-tick", "gimel-hour", "daleth-day",
                   "share-u", "share-n", "share-mass", "share-temp", "share-psi", "share-chi",
                   "information", "entropy", "temperature", "const-kb", "distance", "velocity", "const-c"):
             return _alias("time/E4")
-        return {"kind": "formula-only", "reason": f"Higher-dimension formula at {col} without dedicated multi-d canvas"}
+        return {"kind": "formula-only", "reason": sw("hd.stub_higher", col=col)}
 
     if rs in ("num-pi", "num-ln2", "num-e") and col == "projection":
         return _alias("time/E4")
@@ -425,7 +434,7 @@ def _classify_cell(rs: str, col: str) -> dict:
     if addr in ("charge/projection", "const-alpha/projection", "const-alpha/lens", "law-alpha-em/projection"):
         return _alias("charge/lens")
 
-    return {"kind": "formula-only", "reason": f"Symbolic identity or textbook check at {col} with no dedicated diagram needed"}
+    return {"kind": "formula-only", "reason": sw("hd.stub_formula", col=col)}
 
 
 def _build_cell_map() -> dict[str, dict]:
@@ -933,13 +942,13 @@ def build_view_time_holon() -> dict:
 def build_view_time_waves() -> dict:
     """View 2 (#time/waves): 30 bits = steady part + clocks of period 2, 3, 5."""
     picks = [
-        ("Q", particles.of("Q")[0].root, "Quark doublet Q (all four carriers, period 30)"),
-        ("d^c", particles.of("d^c")[0].root, "Down antiquark d^c"),
-        ("L", particles.of("L")[0].root, "Lepton doublet L"),
-        ("e^c", particles.of("e^c")[0].root, "Positron e^c (steady + clock 5, period 5)"),
-        ("W", particles.of("W")[0].root, "Weak boson W (pure clock 2, period 2)"),
-        ("gluon", particles.of("gluon")[0].root, "Gluon (pure clock 3, period 3)"),
-        ("ring", particles.of("ring")[0].root, "Ring root (pure clock 5, period 5)"),
+        ("Q", particles.of("Q")[0].root, sw("hd.pick_q")),
+        ("d^c", particles.of("d^c")[0].root, sw("hd.pick_dc")),
+        ("L", particles.of("L")[0].root, sw("hd.pick_l")),
+        ("e^c", particles.of("e^c")[0].root, sw("hd.pick_ec")),
+        ("W", particles.of("W")[0].root, sw("hd.pick_w")),
+        ("gluon", particles.of("gluon")[0].root, sw("hd.pick_g")),
+        ("ring", particles.of("ring")[0].root, sw("hd.pick_r")),
     ]
     w_mat = tick.tick_matrix().astype(float)
     theta_row = np.array(e8.THETA, dtype=float) @ e8.CARTAN.astype(float)
@@ -1087,10 +1096,10 @@ def build_view_light_screen() -> dict:
         })
 
     sample_cases = [
-        ("light", "One null link (light)", (1, 0, 0, 0)),
-        ("reflected", "Reflected light P(e_0)", (-0.5, 0.5, 0.5, 0.5)),
-        ("body", "Body at rest (four equal links)", (1, 1, 1, 1)),
-        ("space", "Space step (n_0 − n_1)", (1, -1, 0, 0)),
+        ("light", sw("hd.case_light"), (1, 0, 0, 0)),
+        ("reflected", sw("hd.case_reflected"), (-0.5, 0.5, 0.5, 0.5)),
+        ("body", sw("hd.case_body"), (1, 1, 1, 1)),
+        ("space", sw("hd.case_space"), (1, -1, 0, 0)),
     ]
     readings = []
     for key, label, cnts in sample_cases:
@@ -1237,14 +1246,14 @@ def build_view_block_235() -> dict:
     """Picture 2 (#daleth-day/waves): the day of 30 ticks as a 2 x 3 x 5 block."""
     cells = [{"t": t, "m2": t % 2, "m3": t % 3, "m5": t % 5} for t in range(tick.DAY)]
     picks = [
-        ("W", particles.of("W")[0].root, "W boson — pure clock 2 (period 2)"),
-        ("gluon", particles.of("gluon")[0].root, "Gluon — pure clock 3 (period 3)"),
-        ("ring", particles.of("ring")[0].root, "Ring root — pure clock 5 (period 5)"),
-        ("e^c", particles.of("e^c")[0].root, "Positron e^c — steady + clock 5 (period 5)"),
-        ("X", particles.of("X")[0].root, "Leptoquark X — steady + clocks 2 + 3 (period 6)"),
-        ("L", particles.of("L")[0].root, "Lepton doublet L — steady + clocks 2 + 5 (period 10)"),
-        ("d^c", particles.of("d^c")[0].root, "Down antiquark d^c — steady + clocks 3 + 5 (period 15)"),
-        ("Q", particles.of("Q")[0].root, "Quark doublet Q — all four clocks (period 30)"),
+        ("W", particles.of("W")[0].root, sw("hd.pick_w")),
+        ("gluon", particles.of("gluon")[0].root, sw("hd.pick_g")),
+        ("ring", particles.of("ring")[0].root, sw("hd.pick_r")),
+        ("e^c", particles.of("e^c")[0].root, sw("hd.pick_ec")),
+        ("X", particles.of("X")[0].root, sw("hd.pick_x")),
+        ("L", particles.of("L")[0].root, sw("hd.pick_l_mod")),
+        ("d^c", particles.of("d^c")[0].root, sw("hd.pick_dc_mod")),
+        ("Q", particles.of("Q")[0].root, sw("hd.pick_q")),
     ]
     roots_out = []
     for key, rt, label in picks:
@@ -1842,6 +1851,11 @@ def render_index_html(sheet: dict) -> str:
 
     grid_table = _build_grid_html(sheet)
     title = f"Holodeck — {SITE_TITLE}"
+    hd_words = export_words(
+        prefix="hd.",
+        values={**_HD_CTX, "n_views": len(sheet["views"]), "n_kinds": len(PICTURE_KINDS), "col": "{col}", "val": "{val}"},
+    )
+    hd_words_json = json.dumps(hd_words, separators=(",", ":"))
     return f"""<!DOCTYPE html>
 <html lang='en'>
 <head>
@@ -1856,39 +1870,39 @@ def render_index_html(sheet: dict) -> str:
 {site_nav(active='see', prefix='../')}
 <div class='site-wrap'>
   <header class='hero hd-hero'>
-    <h1>See: the holodeck</h1>
+    <h1>{sw_html('hd.title')}</h1>
     {section_line('see', 'holodeck', prefix='../')}
-    <p class='lead'>The big cheat sheet speaking in pictures: subjects down, storeys across from E<sub>0</sub> through E<sub>8</sub> (one holon), E<sub>9</sub> (the modem), E<sub>12</sub> (the screen), and standard physics.</p>
-    <p class='meta-line'>Every figure comes directly from the tested Python package in <code>site/holodeck/data/</code>; JavaScript only draws. Choose any cell, or step in depth with ↑ / ↓ and across subjects with ← / →.</p>
+    <p class='lead'>{sw_html('hd.lead')}</p>
+    <p class='meta-line'>{sw_html('hd.meta')} (<code>site/holodeck/data/</code>)</p>
   </header>
 
   <section id='hd-grid-view'>
     <div class='hd-landing-top'>
       <div class='hd-mini-stage'>
         <div class='hd-mini-head'>
-          <strong>Live tick at E<sub>8</sub></strong>
-          <span class='meta-line'>240 roots · 8 rings of 30</span>
+          <strong>{sw_html('hd.mini_title')}</strong>
+          <span class='meta-line'>{sw_html('hd.mini_meta', **_HD_CTX)}</span>
         </div>
-        <canvas id='hd-mini-canvas' width='320' height='220' aria-label='Animated preview of the 240 E8 roots stepping by the tick'></canvas>
-        <p class='meta-line'><a href='#time/holon'>Open tick view</a> · <a href='#share-chi/holon'>Open the climb →</a></p>
+        <canvas id='hd-mini-canvas' width='320' height='220' aria-label='{sw_html("hd.mini_aria")}'></canvas>
+        <p class='meta-line'><a href='#time/holon'>{sw_html('hd.open_tick')}</a> · <a href='#share-chi/holon'>{sw_html('hd.open_climb')}</a></p>
       </div>
       <div class='hd-views-panel'>
-        <h2>{len(sheet['views'])} live pictures ({len(PICTURE_KINDS)} kinds)</h2>
+        <h2>{sw_html('hd.views_heading', n_views=len(sheet['views']), n_kinds=len(PICTURE_KINDS))}</h2>
         <div class='hd-view-cards'>{''.join(view_cards)}</div>
       </div>
     </div>
 
     <div class='hd-toolbar'>
-      <div class='hd-filters' role='group' aria-label='Sheet column filter'>
-        <button type='button' class='hd-btn is-active' data-filter='all'><span>All storeys (E<sub>0</sub>–E<sub>16</sub> + views)</span></button>
-        <button type='button' class='hd-btn' data-filter='core'><span>Core ladder (E<sub>8</sub>–E<sub>12</sub> + views)</span></button>
-        <button type='button' class='hd-btn' data-filter='views'><span>Columns with live scenes</span></button>
+      <div class='hd-filters' role='group' aria-label='{sw_html("hd.filter_aria")}'>
+        <button type='button' class='hd-btn is-active' data-filter='all'><span>{sw_html('hd.filter_all')}</span></button>
+        <button type='button' class='hd-btn' data-filter='core'><span>{sw_html('hd.filter_core')}</span></button>
+        <button type='button' class='hd-btn' data-filter='views'><span>{sw_html('hd.filter_views')}</span></button>
       </div>
       <div class='hd-legend'>
-        <span><i class='hd-dot hd-dot-view'></i> Live picture</span>
-        <span><i class='hd-dot hd-dot-formula'></i> Typeset formula</span>
-        <span><i class='hd-dot hd-dot-na'></i> — Cannot be</span>
-        <span><i class='hd-dot hd-dot-empty'></i> · Open</span>
+        <span><i class='hd-dot hd-dot-view'></i> {sw_html('hd.leg_view')}</span>
+        <span><i class='hd-dot hd-dot-formula'></i> {sw_html('hd.leg_formula')}</span>
+        <span><i class='hd-dot hd-dot-na'></i> — {sw_html('hd.leg_na')}</span>
+        <span><i class='hd-dot hd-dot-empty'></i> · {sw_html('hd.leg_open')}</span>
       </div>
     </div>
 
@@ -1896,13 +1910,13 @@ def render_index_html(sheet: dict) -> str:
   </section>
 
   <section id='hd-cell-view' hidden>
-    <div id='hd-crumb' class='hd-crumb' aria-label='Place in sheet'></div>
+    <div id='hd-crumb' class='hd-crumb' aria-label='{sw_html("hd.place_aria")}'></div>
     <div id='hd-edge-prev' class='hd-edge hd-edge-prev'></div>
     <div class='hd-stage-wrap'>
       <div class='hd-stage-nav'>
-        <button type='button' id='hd-subj-prev' class='hd-btn'>← Previous subject</button>
-        <a href='#' id='hd-back-grid' class='hd-btn'>↑ Back to big sheet</a>
-        <button type='button' id='hd-subj-next' class='hd-btn'>Next subject →</button>
+        <button type='button' id='hd-subj-prev' class='hd-btn'>{sw_html('hd.prev_subj')}</button>
+        <a href='#' id='hd-back-grid' class='hd-btn'>{sw_html('hd.back_grid')}</a>
+        <button type='button' id='hd-subj-next' class='hd-btn'>{sw_html('hd.next_subj')}</button>
       </div>
       <article id='hd-stage' class='hd-stage'></article>
     </div>
@@ -1910,8 +1924,9 @@ def render_index_html(sheet: dict) -> str:
     <div id='hd-edge-next' class='hd-edge hd-edge-next'></div>
   </section>
 
-  <footer class='site-foot'>Base address: <code>{SITE_BASE_URL}/holodeck/</code> · Generated from <code>physics.cheatsheet</code> and the package modules. · <a href='{REPO_URL}'>Source repository</a></footer>
+  <footer class='site-foot'>{sw_html('nav.footer_base')} <code>{SITE_BASE_URL}/holodeck/</code> · {sw_html('hd.footer_note')} · <a href='{REPO_URL}'>{sw_html('nav.footer_repo')}</a></footer>
 </div>
+<script>window.HD_WORDS = {hd_words_json};</script>
 <script src='holodeck.js'></script>
 {theme_toggle_script()}
 </body>

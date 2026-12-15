@@ -33,6 +33,7 @@ from site_common import (  # noqa: E402
     site_version,
     theme_toggle_script,
 )
+from site_words import sw, sw_html  # noqa: E402
 
 MATHJAX_HEAD = (
     "<script>window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\\\(', '\\\\)']] } };</script>\n"
@@ -87,8 +88,7 @@ def render_page(title: str, body: str, mathjax: bool = True) -> str:
         f"{site_nav(active='sheets', prefix='../')}\n"
         "<div class='site-wrap'>\n"
         f"{body}\n"
-        f"<footer class='site-foot'>Generated from <code>physics.cheatsheet</code> by <code>tools/build_sheets.py</code>. "
-        f"Cells live once in the package. · <a href='{REPO_URL}'>Source repository</a></footer>\n"
+        f"<footer class='site-foot'>{sw_html('sh.footer')} · <a href='{REPO_URL}'>{sw_html('nav.footer_repo')}</a></footer>\n"
         "</div>\n"
         f"{theme_toggle_script()}\n"
         "</body>\n"
@@ -156,17 +156,17 @@ def render_layer_table_html(rows: dict, groups: tuple = (), ties: bool = False) 
 
 def build_cheatsheet_html() -> str:
     parts = [
-        "<div class='title-row'><h1>Holon theory: the A3 cheat sheets</h1>"
-        "<a class='page-action' href='cheatsheet.pdf'>PDF of this page</a></div>",
+        f"<div class='title-row'><h1>{sw_html('sh.a3_page_title')}</h1>"
+        f"<a class='page-action' href='cheatsheet.pdf'>{sw_html('nav.pdf_action')}</a></div>",
         section_line("sheets", "cheatsheet", prefix="../"),
-        "<p>Four tables generated directly from <code>physics.cheatsheet</code>.</p>",
-        "<h2>1. The E series (E0–E16)</h2>",
+        f"<p>{sw_html('sh.a3_page_lead')}</p>",
+        f"<h2>1. {sw_html('sh.a3_s1')}</h2>",
         render_series_html(),
-        "<h2>2. Concepts by layer</h2>",
+        f"<h2>2. {sw_html('sh.a3_s2')}</h2>",
         render_layer_table_html(C.ROWS, groups=C.ROW_GROUPS),
-        "<h2>3. Things by layer</h2>",
+        f"<h2>3. {sw_html('sh.a3_s3')}</h2>",
         render_layer_table_html(C.THINGS),
-        "<h2>4. Constants and rates</h2>",
+        f"<h2>4. {sw_html('sh.a3_s4')}</h2>",
         render_layer_table_html(C.CONSTANTS, groups=C.CONSTANT_GROUPS, ties=True),
     ]
     return render_page(f"Cheat sheets — {SITE_TITLE}", "\n".join(parts))
@@ -216,14 +216,13 @@ def build_big_html() -> str:
             rows_html.append(f"<tr><th class='rowhead'>{cell_to_html(label)}</th>{''.join(tds)}</tr>")
 
     body = (
-        "<div class='title-row'><h1>The big sheet: E<sub>0</sub> to E<sub>16</sub> and standard physics</h1>"
-        "<a class='page-action' href='cheatsheet-big.pdf'>PDF of this page</a></div>"
+        f"<div class='title-row'><h1>{sw_html('sh.big_page_title')}</h1>"
+        f"<a class='page-action' href='cheatsheet-big.pdf'>{sw_html('nav.pdf_action')}</a></div>"
         + section_line("sheets", "cheatsheet-big", prefix="../")
-        + "<p>Black: the mathematics. Blue: the constants (bold where one is born or storeys meet). "
-        "Grey: open. — cannot be. <sup>†</sup> put in.</p>"
+        + f"<p>{sw_html('sh.big_legend')}</p>"
         f"<div class='sheet-scroll'><table class='sheet'>{''.join(rows_html)}</table></div>"
     )
-    return render_page(f"The big sheet (E0–E16) — {SITE_TITLE}", body)
+    return render_page(f"{sw('sh.big_title')} — {SITE_TITLE}", body)
 
 
 def collect_sheet_stats() -> dict:
@@ -281,21 +280,20 @@ def build_pdg_placeholder_html(has_pdg_json: bool = False) -> str:
     data_note = " (<a href='pdg.json'>pdg.json</a>)" if has_pdg_json else ""
     body = (
         "<header class='hero'>"
-        "<h1>PDG particles sheet</h1>"
+        f"<h1>{sw_html('sh.pdg_title')}</h1>"
         f"{section_line('sheets', 'pdg-sheet', prefix='../')}"
-        "<p class='lead'>Summary table slot for Particle Data Group comparisons, linked from the <a href='nist.html'>Periodic sheet</a>.</p>"
+        f"<p class='lead'>{sw_html('sh.pdg_slot_lead')}</p>"
         "</header>"
         "<section class='panel'>"
-        "<p>Live PDG comparisons and coverage live on the <a href='../status/pdg.html'>PDG status page</a>"
-        f"{data_note}. Also see the <a href='nist.html'>Periodic sheet</a>, "
-        "the <a href='cheatsheet.html'>A3 sheets</a>, and <a href='index.html'>Overview</a>.</p>"
+        f"<p>{sw_html('sh.pdg_slot_body')}{data_note} · "
+        "<a href='../status/pdg.html'>PDG</a> · <a href='nist.html'>NIST</a> · "
+        "<a href='cheatsheet.html'>A3 sheets</a> · <a href='index.html'>Overview</a>.</p>"
         "</section>"
     )
     return render_page(f"PDG sheet — {SITE_TITLE}", body, mathjax=False)
 
 
-HYPERCUBE_BLURB = ("The cube of physics: the units' four directions as a tesseract; "
-                   "turn it to see each law on its edge or face.")
+HYPERCUBE_BLURB = sw("sh.cube_desc")
 def _follow_site_theme(raw: str) -> str:
     """A page whose palette follows only the system theme (@media (prefers-color-scheme: dark) { :root { ... } }) made
     to follow the site's theme button as well: data-theme on <html> wins over the system."""
@@ -363,39 +361,35 @@ def build_index(stats: dict, pdfs: dict[str, bool], has_nist: bool, has_pdg: boo
     t = stats["tables"]
     big = stats["big"]
     nist_card = (
-        "<article class='door'><h2>NIST elements sheet</h2>"
-        "<p>Periodic-table comparison of NIST ionization energies and ground configurations against <code>atoms.valence</code> and Hartree–Fock.</p>"
-        "<div class='links'><a href='nist.html'>Open NIST sheet</a> · <a href='../status/nist.html'>NIST status chart</a></div></article>"
+        f"<article class='door'><h2>{sw_html('sh.nist_title')}</h2>"
+        f"<p>{sw_html('sh.nist_desc')}</p>"
+        f"<div class='links'><a href='nist.html'>NIST</a> · <a href='../status/nist.html'>{sw_html('st.nist_open')}</a></div></article>"
         if has_nist
-        else "<article class='door'><h2>NIST elements sheet</h2>"
-        "<p><span class='badge'>Slot</span> Plugs in automatically when <code>sheets/nist.html</code> is present in the tree.</p>"
-        "<div class='links'><a href='../status/nist.html'>NIST status chart</a></div></article>"
+        else f"<article class='door'><h2>{sw_html('sh.nist_title')}</h2>"
+        f"<p><span class='badge'>Slot</span> {sw_html('sh.nist_slot')}</p>"
+        f"<div class='links'><a href='../status/nist.html'>{sw_html('st.nist_open')}</a></div></article>"
     )
     pdg_json_link = " · <a href='pdg.json'>pdg.json</a>" if has_pdg_json else ""
     pdg_card = (
-        "<article class='door'><h2>PDG particles sheet</h2>"
-        "<p>Particle Data Group summary table linked from the NIST sheet.</p>"
-        f"<div class='links'><a href='pdg.html'>Open PDG sheet</a> · <a href='../status/pdg.html'>PDG status page</a>{pdg_json_link}</div></article>"
-        if has_pdg
-        else "<article class='door'><h2>PDG particles sheet</h2>"
-        "<p>Particle Data Group comparisons against <code>physics.particles.pdg_views</code>, linked from the NIST sheet.</p>"
-        f"<div class='links'><a href='../status/pdg.html'>PDG status page</a> · <a href='pdg.html'>PDG sheet</a>{pdg_json_link}</div></article>"
+        f"<article class='door'><h2>{sw_html('sh.pdg_title')}</h2>"
+        f"<p>{sw_html('sh.pdg_desc')}</p>"
+        f"<div class='links'><a href='pdg.html'>PDG</a> · <a href='../status/pdg.html'>{sw_html('st.pdg_open')}</a>{pdg_json_link}</div></article>"
     )
     hypercube_card = (
-        "<article class='door'><h2>The hypercube</h2>"
+        f"<article class='door'><h2>{sw_html('sh.cube_title')}</h2>"
         f"<p>{html.escape(HYPERCUBE_BLURB)}</p>"
-        "<div class='links'><a href='hypercube.html'>Open the hypercube</a></div></article>"
+        f"<div class='links'><a href='hypercube.html'>{sw_html('sh.cube_open')}</a></div></article>"
         if has_hypercube else ""
     )
     unskew_links = []
     if pdfs.get("cheatsheet-unskewed.pdf"):
-        unskew_links.append("<a href='cheatsheet-unskewed.pdf'>Bound PDF</a>")
-    for part_pdf, part_label in (("machine.pdf", "Machine (2 pp.)"), ("views.pdf", "Views"), ("rotation.pdf", "Rotation")):
+        unskew_links.append(f"<a href='cheatsheet-unskewed.pdf'>{sw_html('sh.bound_pdf')}</a>")
+    for part_pdf, part_key in (("machine.pdf", "sh.machine_pdf"), ("views.pdf", "sh.views_pdf"), ("rotation.pdf", "sh.rotation_pdf")):
         if pdfs.get(part_pdf):
-            unskew_links.append(f"<a href='{part_pdf}'>{part_label}</a>")
-    unskew_links_html = " · ".join(unskew_links) if unskew_links else "<span class='meta-line'>PDFs not yet built</span>"
-    p1 = " · <a href='cheatsheet.pdf'>Download PDF</a>" if pdfs.get("cheatsheet.pdf") else ""
-    p2 = " · <a href='cheatsheet-big.pdf'>Download PDF</a>" if pdfs.get("cheatsheet-big.pdf") else ""
+            unskew_links.append(f"<a href='{part_pdf}'>{sw_html(part_key)}</a>")
+    unskew_links_html = " · ".join(unskew_links) if unskew_links else f"<span class='meta-line'>{sw_html('sh.pdfs_pending')}</span>"
+    p1 = f" · <a href='cheatsheet.pdf'>{sw_html('sh.download_pdf')}</a>" if pdfs.get("cheatsheet.pdf") else ""
+    p2 = f" · <a href='cheatsheet-big.pdf'>{sw_html('sh.download_pdf')}</a>" if pdfs.get("cheatsheet-big.pdf") else ""
     data_links = ["<a href='sheets.json'>sheets.json</a>"]
     if has_nist_json:
         data_links.append("<a href='nist.json'>nist.json</a>")
@@ -403,30 +397,29 @@ def build_index(stats: dict, pdfs: dict[str, bool], has_nist: bool, has_pdg: boo
         data_links.append("<a href='pdg.json'>pdg.json</a>")
     body = f"""
 <header class="hero">
-  <h1>Sheets</h1>
+  <h1>{sw_html('sh.title')}</h1>
   {section_line("sheets", "sheets-index", prefix="../")}
-  <p class="lead">The unskewed cheat sheet drawn from the machine out, beside the textbook-facing tables from <code>physics.cheatsheet</code>.</p>
+  <p class="lead">{sw_html('sh.lead')}</p>
   <p class="meta-line">Version <code>{html.escape(ver)}</code> · <a href="{SITE_BASE_URL}/sheets/"><code>{SITE_BASE_URL}/sheets/</code></a> · Data: {' · '.join(data_links)}</p>
 </header>
 
 <section class="doors">
   <article class="door">
-    <h2>The unskewed cheat sheet</h2>
-    <p>The machine, the views, the rotation — drawn from the machine out: the storeys E<sub>0</sub>–E<sub>16</sub> without units (2 pages), the cube of theories, and the rotation into SI.</p>
+    <h2>{sw_html('sh.unskewed_title')}</h2>
+    <p>{sw_html('sh.unskewed_desc')}</p>
     <div class="links">{unskew_links_html}</div>
   </article>
 
   <article class="door">
-    <h2>A3 cheat sheets</h2>
-    <p>The textbook-facing view — four tables: the E series ({t['series']['filled']} filled), concepts ({t['concepts']['filled']} filled, {t['concepts']['open']} open),
-      things ({t['things']['filled']} filled, {t['things']['open']} open), and constants ({t['constants']['filled']} filled, {t['constants']['open']} open).</p>
-    <div class="links"><a href="cheatsheet.html">View HTML</a>{p1}</div>
+    <h2>{sw_html('sh.a3_title')}</h2>
+    <p>{sw_html('sh.a3_desc', s_filled=t['series']['filled'], c_filled=t['concepts']['filled'], c_open=t['concepts']['open'], t_filled=t['things']['filled'], t_open=t['things']['open'], k_filled=t['constants']['filled'], k_open=t['constants']['open'])}</p>
+    <div class="links"><a href="cheatsheet.html">{sw_html('sh.view_html')}</a>{p1}</div>
   </article>
 
   <article class="door">
-    <h2>The big sheet (E<sub>0</sub>–E<sub>16</sub>)</h2>
-    <p>The textbook-facing view from E<sub>0</sub> through E<sub>16</sub> into standard physics: {big['filled']} of {big['total']} cells filled.</p>
-    <div class="links"><a href="cheatsheet-big.html">View HTML</a>{p2}</div>
+    <h2>{sw_html('sh.big_title')}</h2>
+    <p>{sw_html('sh.big_desc', filled=big['filled'], total=big['total'])}</p>
+    <div class="links"><a href="cheatsheet-big.html">{sw_html('sh.view_html')}</a>{p2}</div>
   </article>
 
   {hypercube_card}

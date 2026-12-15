@@ -4604,5 +4604,96 @@
   "records": [],
   "runs": [],
   "note": "Expected failure: no quantized dynamical EM vacuum stress-energy or conducting boundary condition exists."
+ },
+ {
+  "id": "H-199",
+  "name": "Hydrogen 21 cm ground-state hyperfine splitting",
+  "kind": "root",
+  "module": "physics.atoms.hyperfine",
+  "test": "src/python/physics/tests/established/test_est_atomic_nuclear.py::test_target_H_199_hydrogen_hyperfine_21cm",
+  "tier": 1,
+  "source": "E. Fermi, 'Ueber die magnetischen Momente der Atomkerne', Z. Phys. 60, 320-333 (1930), doi:10.1007/BF01339933; L. Essen et al., Nature 229, 110-111 (1971), doi:10.1038/229110a0; CODATA 2022 constants (Crossref checked).",
+  "statement": "Magnetic dipole Fermi-contact interaction between electron and proton spins splits the hydrogen 1s ground state by the 21 cm hyperfine interval.",
+  "cost": "days",
+  "source_status": "checked",
+  "cites": [],
+  "state": "hollow",
+  "records": [],
+  "runs": [],
+  "note": "Expected failure: fine structure and Lamb shift are evaluated against NIST, but proton-electron spin-spin hyperfine contact coupling is absent."
+ },
+ {
+  "id": "H-200",
+  "name": "Anomalous Zeeman g_J splitting and linear hydrogen Stark effect",
+  "kind": "root",
+  "module": "physics.atoms.external_fields",
+  "test": "src/python/physics/tests/established/test_est_atomic_nuclear.py::test_target_H_200_anomalous_zeeman_and_stark",
+  "tier": 2,
+  "source": "A. Lande, Z. Phys. 15, 189-205 (1923), doi:10.1007/BF01330473; P. S. Epstein, Ann. Phys. 355, 489-520 (1916), doi:10.1002/andp.19163551302 (Crossref checked).",
+  "statement": "External static magnetic and electric fields split atomic multiplets according to the Lande g_J factor and linear Stark parabolic shifts.",
+  "cost": "days",
+  "source_status": "checked",
+  "cites": [],
+  "state": "hollow",
+  "records": [],
+  "runs": [],
+  "note": "Expected failure: field-free hydrogen and many-electron screening exist, but no external B or E perturbation Hamiltonian."
+ },
+ {
+  "id": "H-201",
+  "name": "Fermi weak beta decay and free neutron lifetime",
+  "kind": "root",
+  "module": "physics.nuclei.beta_decay",
+  "test": "src/python/physics/tests/established/test_est_atomic_nuclear.py::test_target_H_201_fermi_beta_decay_neutron_lifetime",
+  "tier": 1,
+  "source": "E. Fermi, 'Versuch einer Theorie der beta-Strahlen. I', Z. Phys. 88, 161-177 (1934), doi:10.1007/BF01351864; PDG RPP 2024 S017T neutron mean life 878.3 +- 0.4 s (Crossref checked).",
+  "statement": "Four-fermion weak decay rate gives free neutron mean life tau_n matching PDG 2024 within 3 sigma.",
+  "cost": "months",
+  "source_status": "checked",
+  "cites": [
+   "fermi1934"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": [],
+  "note": "Expected failure: weak charges sit on E8 seesaws, but no dynamical weak beta-decay amplitude or neutron lifetime is computed."
+ },
+ {
+  "id": "H-202",
+  "name": "Gamow Coulomb-barrier alpha decay and Geiger-Nuttall law",
+  "kind": "root",
+  "module": "physics.nuclei.alpha_decay",
+  "test": "src/python/physics/tests/established/test_est_atomic_nuclear.py::test_target_H_202_gamow_alpha_decay",
+  "tier": 2,
+  "source": "G. Gamow, 'Zur Quantentheorie des Atomkernes', Z. Phys. 51, 204-212 (1928), doi:10.1007/BF01343196 (Crossref checked).",
+  "statement": "Quantum tunneling of an alpha cluster through the nuclear Coulomb barrier reproduces the Geiger-Nuttall Gamow exponent relation.",
+  "cost": "days",
+  "source_status": "checked",
+  "cites": [
+   "gamow1928"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": [],
+  "note": "Expected failure: no dynamical cluster tunneling rate across the Coulomb barrier."
+ },
+ {
+  "id": "H-203",
+  "name": "Nuclear charge-radius saturation R ~ r0 A^(1/3)",
+  "kind": "root",
+  "module": "physics.nuclei.saturation",
+  "test": "src/python/physics/tests/established/test_est_atomic_nuclear.py::test_target_H_203_nuclear_saturation_radius",
+  "tier": 1,
+  "source": "H. A. Bethe and R. F. Bacher, Rev. Mod. Phys. 8, 82-229 (1936), doi:10.1103/RevModPhys.8.82; R. Hofstadter, Rev. Mod. Phys. 28, 214-254 (1956), doi:10.1103/RevModPhys.28.214 (Crossref checked).",
+  "statement": "Short-range nucleon attraction plus core repulsion saturates nuclear matter at constant interior density with charge radius scaling as A^(1/3).",
+  "cost": "months",
+  "source_status": "checked",
+  "cites": [
+   "bethe1936"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": [],
+  "note": "Expected failure: nuclei.weizsaecker borrows empirical saturation fits; nuclear saturation does not emerge dynamically from nucleon forces."
  }
 ]

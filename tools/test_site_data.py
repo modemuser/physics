@@ -68,7 +68,7 @@ def check_sheets(site_dir: str) -> None:
         assert SITE_TITLE in hc.split("</title>", 1)[0]
         assert "<nav class='sitenav'" in hc and "href='../index.html'" in hc
         assert "href='hypercube.html'" in open(os.path.join(site_dir, "sheets", "index.html"), encoding="utf-8").read()
-        assert "href='hypercube.html' aria-current='page'>Hypercube</a>" in hc
+        assert "href='../sheets/hypercube.html' aria-current='page'>Hypercube</a>" in hc
         assert 'class="quick-links"' not in open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
 
 

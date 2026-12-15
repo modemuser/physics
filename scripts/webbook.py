@@ -241,6 +241,20 @@ $body$
     t = apply_anchor_aliases(t, page)
     if page == 'method':
         t = link_method_checks(t)
+    rp = os.path.join(root, 'registry', 'redirects.json')
+    if os.path.isfile(rp):
+        hmap = {}
+        pref = '/' + out_name + '#'
+        for old_u, tgt in json.load(open(rp, encoding='utf-8')).items():
+            if old_u.startswith(pref):
+                hmap[old_u.split('#', 1)[1]] = tgt.lstrip('/')
+        if hmap:
+            hjs = (
+                "<script>(function(){function r(){var h=location.hash.replace(/^#/,'');"
+                "if(!h)return;var m=" + json.dumps(hmap, separators=(',', ':')) + ";"
+                "if(m[h])location.replace(m[h]);}r();addEventListener('hashchange',r);})();</script>"
+            )
+            t = t.replace('</body>', hjs + '\n</body>', 1)
     open(f'{SITE}/{out_name}', 'w').write(t)
 
 
@@ -358,6 +372,39 @@ ANCHOR_ALIASES = {
     ],
     'letter': [
         ('ref-maxwell1854', 'refs'),
+        ('a-black-sphere.', 'the-dark-sphere.'),
+        ('a-constant-through-the-modem-from-1128-to-1137.036.', 'the-charges-are-counts.'),
+        ('an-electron-and-light.', 'the-walk-and-diracs-mass-shell.'),
+        ('an-electron-in-spacetime', 'quantum'),
+        ('charge-symmetry-and-the-first-body-through-the-screen.', 'the-charges-are-counts.'),
+        ('e_8-what-is-counted-particles-and-forces', 'sec:tick'),
+        ('e_9-the-modem-from-counting-to-measuring', 'the-modem.'),
+        ('e_12-what-is-measured-spacetime', 'four-null-links.'),
+        ('four-whole-numbers.', 'the-tick-and-the-day.'),
+        ('gravity-the-shares-read-as-a-clock-and-a-ruler.', 'a-clock-and-a-ruler.'),
+        ('its-limits.', 'the-walks-limits.'),
+        ('modulation-and-demodulation.', 'three-clocks-added-and-multiplied.'),
+        ('numbers-and-what-is-put-in.', 'what-is-put-in-and-what-is-not-reached'),
+        ('one-e_8-holds-the-building-blocks.', 'the-multiplets.'),
+        ('one-root-followed-all-the-way.', 'the-chronon.'),
+        ('the-atom-the-chronon-read-as-time-and-space.', 'the-modem.'),
+        ('the-atom.', 'focks-sphere-and-hydrogens-levels.'),
+        ('the-chain.', 'one-diagram-three-regimes.'),
+        ('the-charges.', 'the-charges-are-counts.'),
+        ('the-five.', 'the-five-and-the-day-vector.'),
+        ('the-ladder-of-numbers.', 'one-diagram-three-regimes.'),
+        ('the-observers-angle-and-depth.', 'the-modem.'),
+        ('the-projection-both-ways.', 'the-modem.'),
+        ('the-quantum-the-chronon-read-as-a-direction.', 'quantum'),
+        ('the-standard-model-input-by-input.', 'the-multiplets.'),
+        ('the-storey-as-a-function.', 'one-diagram-three-regimes.'),
+        ('the-triangle-and-the-bracket.', 'trinification.'),
+        ('the-view-from-inside.', 'the-modem.'),
+        ('the-walk.', 'the-walk-and-diracs-mass-shell.'),
+        ('two-bodies-and-the-field-through-the-modem.', 'two-bodies.'),
+        ('what-is-read-and-what-is-not-there', 'what-is-put-in-and-what-is-not-reached'),
+        ('where-the-picture-stops.', 'what-is-not-reached.'),
+        ('windows-of-resolution.', 'the-tick-and-the-day.'),
     ],
 }
 

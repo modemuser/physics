@@ -65,6 +65,60 @@ BATCH13_CAPTURES: tuple[tuple[str, str, str], ...] = (
     ("koide-view", "holodeck/index.html#const-lepton-ratios/waves", "Koide view opened at leptons phase (2/9)"),
 )
 
+BATCH14_CAPTURES: tuple[tuple[str, str, str], ...] = (
+    ("home-glances", "index.html#where-it-stands", "Homepage: five live glances and section 1.1 table"),
+    ("status-codata", "status/codata.html#Rydberg-constant-times-hc-in-eV", "Status CODATA with Rydberg drill-down open"),
+    ("status-pdg", "status/pdg.html#mu-MASS", "Status PDG with muon mass drill-down open"),
+    ("status-nist", "status/nist.html#H-first-ionization-energy", "Status NIST with H I ionization drill-down open"),
+    ("status-iaea", "status/iaea.html#binding-of-Z-10-N-11", "Status IAEA with Ne-21 binding drill-down open"),
+    ("status-planck", "status/planck.html#H0", "Status Planck with H0 drill-down open"),
+    ("hd-einstein", "holodeck/index.html#gravity/einstein", "Holodeck: gravity/einstein (Jacobson)"),
+    ("hd-statistical", "holodeck/index.html#gravity/statistical", "Holodeck: gravity/statistical (Hawking + Page)"),
+    ("hd-rolling", "holodeck/index.html#gimel-hour/waves", "Holodeck: gimel-hour/waves (rolling triangle)"),
+    ("hd-lepton-holons", "holodeck/index.html#const-lepton-ratios/holons", "Holodeck: const-lepton-ratios/holons (Koide)"),
+    ("hd-gravity-quantum", "holodeck/index.html#gravity/quantum", "Holodeck: gravity/quantum (gravity entangles)"),
+    ("letter-top", "letter.html", "Rewritten letter: first page"),
+    ("letter-masses", "letter.html#sec:masses", "Rewritten letter: masses section"),
+    ("letter-collapsed", "letter.html", "Numbered sections collapse: letter all collapsed"),
+    ("letter-one-open", "letter.html", "Numbered sections collapse: letter with one section open"),
+)
+
+_SCROLL_DRILLDOWN_JS = (
+    "(function () {"
+    "  var p = document.querySelector('.sb-entry-panel');"
+    "  if (p && !p.hidden) p.scrollIntoView({block: 'center', behavior: 'instant'});"
+    "  return true;"
+    "})()"
+)
+
+BATCH14_ACTIONS: dict[str, str] = {
+    "status-codata": _SCROLL_DRILLDOWN_JS,
+    "status-pdg": _SCROLL_DRILLDOWN_JS,
+    "status-nist": _SCROLL_DRILLDOWN_JS,
+    "status-iaea": _SCROLL_DRILLDOWN_JS,
+    "status-planck": _SCROLL_DRILLDOWN_JS,
+    "letter-collapsed": (
+        "(function () {"
+        "  var b = document.querySelector('[data-sec-action=\"collapse\"]');"
+        "  if (b) b.click();"
+        "  var c = document.querySelector('.sec-controls');"
+        "  if (c) c.scrollIntoView({block: 'start', behavior: 'instant'});"
+        "  return true;"
+        "})()"
+    ),
+    "letter-one-open": (
+        "(function () {"
+        "  var b = document.querySelector('[data-sec-action=\"collapse\"]');"
+        "  if (b) b.click();"
+        "  var t = document.querySelector('button.sec-toggle');"
+        "  if (t) t.click();"
+        "  var c = document.querySelector('.sec-controls');"
+        "  if (c) c.scrollIntoView({block: 'start', behavior: 'instant'});"
+        "  return true;"
+        "})()"
+    ),
+}
+
 
 def build_device_metrics(width: int, height: int, dpr: int = 2) -> dict:
     """Return CDP Emulation.setDeviceMetricsOverride kwargs; mobile=True below 500px bypasses macOS min window width."""
@@ -385,6 +439,7 @@ def run_captures(
     capture_strips: bool = False,
     title: str = "Holodeck screenshots",
     chrome_bin: str = CHROME_BIN,
+    actions: dict[str, str] | None = None,
 ) -> list[dict]:
     os.makedirs(out_dir, exist_ok=True)
     srv, http_port = _start_server(site_dir)
@@ -421,6 +476,13 @@ def run_captures(
                         cdp.call("Page.navigate", {"url": target_url})
                         _wait_ready(cdp, wait_ms)
 
+                        if actions and slug in actions:
+                            cdp.call(
+                                "Runtime.evaluate",
+                                {"expression": actions[slug], "returnByValue": True},
+                            )
+                            time.sleep(0.15)
+
                         metrics = cdp.call(
                             "Runtime.evaluate",
                             {
@@ -440,6 +502,18 @@ def run_captures(
                         fname = f"{slug}-{w}-{theme}.png"
                         with open(os.path.join(out_dir, fname), "wb") as f:
                             f.write(base64.b64decode(shot["data"]))
+                        if actions and slug in actions:
+                            cdp.call(
+                                "Runtime.evaluate",
+                                {
+                                    "expression": (
+                                        "try { Object.keys(localStorage).forEach(function (k) {"
+                                        "  if (k.indexOf('eu-sections:') === 0) localStorage.removeItem(k);"
+                                        "}); } catch (e) {} true;"
+                                    ),
+                                    "returnByValue": True,
+                                },
+                            )
 
                         if capture_strips and "#" in path and w == 1280 and theme == "light":
                             b64_frames = []
@@ -513,8 +587,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--check-width", action="store_true", help="Fail if innerWidth != target or scrollWidth > target")
     ap.add_argument("--batch12", action="store_true", help="Capture Batch 12 (12 new pictures + grid + 4-frame strips)")
     ap.add_argument("--batch13", action="store_true", help="Capture Batch 13 (front page, glances, 5 status pages, drilldown, Koide view)")
+    ap.add_argument("--batch14", action="store_true", help="Capture Batch 14 (glances, 5 status drilldowns, 5 holodeck views, rewritten letter, collapse states)")
     a = ap.parse_args(argv)
-    if a.batch13:
+    acts: dict[str, str] | None = None
+    if a.batch14:
+        caps, acts, title = BATCH14_CAPTURES, BATCH14_ACTIONS, "Batch 14 screenshots"
+    elif a.batch13:
         caps, title = BATCH13_CAPTURES, "Batch 13 screenshots"
     elif a.batch12:
         caps, title = BATCH12_HOLODECK_CAPTURES, "Batch 12 screenshots"
@@ -528,6 +606,7 @@ def main(argv: list[str] | None = None) -> int:
         check_width=a.check_width,
         capture_strips=a.batch12,
         title=title,
+        actions=acts,
     )
     return 0
 

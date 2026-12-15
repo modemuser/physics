@@ -130,7 +130,7 @@ Twelve reusable renderers in `holodeck.js` consume precomputed JSON from `holode
 | gimel-hour/E7 | storey-ladder | Storey E7 birth in the E0..E16 ladder |
 | gimel-hour/holon | rolling-triangle | Shares the clock-3 hour action on colour slots |
 | gimel-hour/holons | formula-only | Symbolic identity or textbook check at holons with no dedicated diagram needed |
-| gimel-hour/waves | rolling-triangle | Primary view: triangle rolling inside pentagon over 15 steps |
+| gimel-hour/waves | rolling-triangle | Primary view: rolling triangle R = W^HOUR W^(DAY/5) in the pentagon over 15 steps |
 | gimel-hour/projection | formula-only | Symbolic identity or textbook check at projection with no dedicated diagram needed |
 | gimel-hour/screen | formula-only | Symbolic identity or textbook check at screen with no dedicated diagram needed |
 | gimel-hour/lens | mercator-curve | Shares the gravity projection / depth-y lens curves |
@@ -156,8 +156,8 @@ Twelve reusable renderers in `holodeck.js` consume precomputed JSON from `holode
 | beth-year/waves | formula-only | Symbolic identity or textbook check at waves with no dedicated diagram needed |
 | beth-year/projection | formula-only | Symbolic identity or textbook check at projection with no dedicated diagram needed |
 | beth-year/screen | formula-only | Symbolic identity or textbook check at screen with no dedicated diagram needed |
-| beth-year/lens | formula-only | audited number-or-fit: bare 2^-beth without equation |
-| beth-year/E16 | formula-only | audited number-or-fit: bare 70 without C(8,4) |
+| beth-year/lens | formula-only | audited number-or-fit: alpha_G/alpha_em ratio without equation linking y |
+| beth-year/E16 | formula-only | Higher-dimension formula at E16 without dedicated multi-d canvas |
 | share-u/E1 | storey-ladder | Storey E1 birth in the E0..E16 ladder |
 | share-u/E2 | storey-ladder | Storey E2 birth in the E0..E16 ladder |
 | share-u/E4 | storey-ladder | Storey E4 birth in the E0..E16 ladder |
@@ -203,7 +203,7 @@ Twelve reusable renderers in `holodeck.js` consume precomputed JSON from `holode
 | share-mass/E1 | storey-ladder | Storey E1 birth in the E0..E16 ladder |
 | share-mass/E2 | storey-ladder | Storey E2 birth in the E0..E16 ladder |
 | share-mass/E4 | storey-ladder | Storey E4 birth in the E0..E16 ladder |
-| share-mass/E5 | formula-only | audited disagree: shows alpha*omega = 2/9 instead of 4*alpha*omega = 8/9 |
+| share-mass/E5 | storey-ladder | The E-series ladder (E₀–E₁₆) and the birth of numbers |
 | share-mass/holon | roots-rings | Shares the 240-root E8 seesaw / Coxeter ring structure |
 | share-mass/holons | formula-only | Symbolic identity or textbook check at holons with no dedicated diagram needed |
 | share-mass/waves | bit-strip | Shares the 30-tick wave decomposition into steady + clocks 2, 3, 5 |
@@ -296,7 +296,7 @@ Twelve reusable renderers in `holodeck.js` consume precomputed JSON from `holode
 | law-energy/E14 | formula-only | Higher-dimension formula at E14 without dedicated multi-d canvas |
 | law-energy/E15 | formula-only | Higher-dimension formula at E15 without dedicated multi-d canvas |
 | law-energy/E16 | formula-only | Higher-dimension formula at E16 without dedicated multi-d canvas |
-| law-energy/einstein | formula-only | audited disagree: cites light bending test CRY-086 rather than E = mc^2 |
+| law-energy/einstein | formula-only | Symbolic identity or textbook check at einstein with no dedicated diagram needed |
 | law-energy/quantum | formula-only | Symbolic identity or textbook check at quantum with no dedicated diagram needed |
 | law-kappa/holon | formula-only | Symbolic identity or textbook check at holon with no dedicated diagram needed |
 | law-kappa/holons | formula-only | Symbolic identity or textbook check at holons with no dedicated diagram needed |
@@ -311,26 +311,23 @@ Twelve reusable renderers in `holodeck.js` consume precomputed JSON from `holode
 | law-kappa/E15 | formula-only | Higher-dimension formula at E15 without dedicated multi-d canvas |
 | law-kappa/E16 | formula-only | Higher-dimension formula at E16 without dedicated multi-d canvas |
 | law-kappa/quantum | formula-only | Symbolic identity or textbook check at quantum with no dedicated diagram needed |
-| law-alpha-em/E4 | formula-only | audited wrong-storey: clock 30 not built at E4 |
+| law-alpha-em/E4 | formula-only | Single-value storey stub at E4 (read in context of E-series) |
 | law-alpha-em/E5 | formula-only | Single-value storey stub at E5 (read in context of E-series) |
 | law-alpha-em/holon | formula-only | Symbolic identity or textbook check at holon with no dedicated diagram needed |
 | law-alpha-em/holons | formula-only | Symbolic identity or textbook check at holons with no dedicated diagram needed |
 | law-alpha-em/waves | formula-only | Symbolic identity or textbook check at waves with no dedicated diagram needed |
 | law-alpha-em/projection | measured-compare | Shares alpha(0) running from u = -1/4 against CODATA 2022 |
-| law-alpha-em/screen | formula-only | audited wrong-storey: projection formula repeated |
 | law-alpha-em/lens | formula-only | Symbolic identity or textbook check at lens with no dedicated diagram needed |
 | law-alpha-em/einstein | formula-only | Symbolic identity or textbook check at einstein with no dedicated diagram needed |
 | law-alpha-em/newton | formula-only | Symbolic identity or textbook check at newton with no dedicated diagram needed |
 | law-alpha-em/quantum | formula-only | Symbolic identity or textbook check at quantum with no dedicated diagram needed |
 | law-alpha-em/statistical | formula-only | Symbolic identity or textbook check at statistical with no dedicated diagram needed |
 | law-weak-strong/E3 | formula-only | Single-value storey stub at E3 (read in context of E-series) |
-| law-weak-strong/E4 | formula-only | audited wrong-storey: day 30 not built at E4 |
+| law-weak-strong/E4 | formula-only | audited wrong-storey: alpha_s = 1/10 relies on day 30 not built at E4 |
 | law-weak-strong/E7 | formula-only | Single-value storey stub at E7 (read in context of E-series) |
 | law-weak-strong/holon | formula-only | Symbolic identity or textbook check at holon with no dedicated diagram needed |
-| law-weak-strong/holons | formula-only | audited number-or-fit: put-in constant repeated |
 | law-weak-strong/waves | formula-only | Symbolic identity or textbook check at waves with no dedicated diagram needed |
 | law-weak-strong/projection | formula-only | Symbolic identity or textbook check at projection with no dedicated diagram needed |
-| law-weak-strong/screen | formula-only | audited wrong-storey: holon constant repeated |
 | law-weak-strong/lens | formula-only | Symbolic identity or textbook check at lens with no dedicated diagram needed |
 | law-weak-strong/einstein | formula-only | Symbolic identity or textbook check at einstein with no dedicated diagram needed |
 | law-weak-strong/newton | formula-only | Symbolic identity or textbook check at newton with no dedicated diagram needed |
@@ -338,11 +335,9 @@ Twelve reusable renderers in `holodeck.js` consume precomputed JSON from `holode
 | law-weak-strong/statistical | formula-only | Symbolic identity or textbook check at statistical with no dedicated diagram needed |
 | law-alpha-g/E4 | formula-only | Single-value storey stub at E4 (read in context of E-series) |
 | law-alpha-g/E5 | formula-only | Single-value storey stub at E5 (read in context of E-series) |
-| law-alpha-g/holon | formula-only | audited wrong-storey: lists u = -1/4 value 2^-127 at u = 0 holon |
-| law-alpha-g/holons | formula-only | audited wrong-storey: repeats holon with u = -1/4 value |
+| law-alpha-g/holon | formula-only | Symbolic identity or textbook check at holon with no dedicated diagram needed |
 | law-alpha-g/waves | formula-only | Symbolic identity or textbook check at waves with no dedicated diagram needed |
 | law-alpha-g/projection | formula-only | Symbolic identity or textbook check at projection with no dedicated diagram needed |
-| law-alpha-g/screen | formula-only | Symbolic identity or textbook check at screen with no dedicated diagram needed |
 | law-alpha-g/lens | formula-only | Symbolic identity or textbook check at lens with no dedicated diagram needed |
 | law-alpha-g/einstein | formula-only | Symbolic identity or textbook check at einstein with no dedicated diagram needed |
 | law-alpha-g/newton | formula-only | Symbolic identity or textbook check at newton with no dedicated diagram needed |
@@ -350,12 +345,8 @@ Twelve reusable renderers in `holodeck.js` consume precomputed JSON from `holode
 | law-alpha-g/statistical | formula-only | Symbolic identity or textbook check at statistical with no dedicated diagram needed |
 | law-universe/E5 | formula-only | Single-value storey stub at E5 (read in context of E-series) |
 | law-universe/holon | formula-only | Symbolic identity or textbook check at holon with no dedicated diagram needed |
-| law-universe/holons | formula-only | audited wrong-storey/misleading: repeats bare 1920 put-in across six layers |
-| law-universe/waves | formula-only | audited wrong-storey/misleading: repeats bare 1920 put-in across six layers |
-| law-universe/projection | formula-only | audited wrong-storey/misleading: repeats bare 1920 put-in across six layers |
-| law-universe/screen | formula-only | audited wrong-storey/misleading: repeats bare 1920 put-in across six layers |
-| law-universe/lens | formula-only | audited wrong-storey/misleading: repeats bare 1920 put-in across six layers |
-| law-universe/einstein | formula-only | audited wrong-storey/misleading: repeats bare 1920 put-in across six layers |
+| law-universe/holons | formula-only | Symbolic identity or textbook check at holons with no dedicated diagram needed |
+| law-universe/lens | formula-only | Symbolic identity or textbook check at lens with no dedicated diagram needed |
 | law-universe/newton | formula-only | Symbolic identity or textbook check at newton with no dedicated diagram needed |
 | light/E0 | formula-only | Single-value storey stub at E0 (read in context of E-series) |
 | light/holon | formula-only | Symbolic identity or textbook check at holon with no dedicated diagram needed |
@@ -473,14 +464,14 @@ Twelve reusable renderers in `holodeck.js` consume precomputed JSON from `holode
 | momentum/holons | formula-only | Symbolic identity or textbook check at holons with no dedicated diagram needed |
 | momentum/waves | bit-strip | Shares the 30-tick wave decomposition into steady + clocks 2, 3, 5 |
 | momentum/projection | mercator-curve | Shares the E9 projection curve u = omega - alpha = sin theta = tanh phi |
-| momentum/E10 | formula-only | audited wrong-storey: repeats generic p^2 sum across six storeys |
-| momentum/E11 | formula-only | audited wrong-storey: repeats generic p^2 sum across six storeys |
+| momentum/E10 | formula-only | Higher-dimension formula at E10 without dedicated multi-d canvas |
+| momentum/E11 | formula-only | Higher-dimension formula at E11 without dedicated multi-d canvas |
 | momentum/screen | links-cone | Shares the E12 four-null-link screen and parity geometry |
 | momentum/lens | mercator-curve | Shares the gravity projection / depth-y lens curves |
-| momentum/E13 | formula-only | audited wrong-storey: repeats generic p^2 sum across six storeys |
-| momentum/E14 | formula-only | audited wrong-storey: repeats generic p^2 sum across six storeys |
-| momentum/E15 | formula-only | audited wrong-storey: repeats generic p^2 sum across six storeys |
-| momentum/E16 | formula-only | audited wrong-storey: repeats generic p^2 sum across six storeys |
+| momentum/E13 | formula-only | Higher-dimension formula at E13 without dedicated multi-d canvas |
+| momentum/E14 | formula-only | Higher-dimension formula at E14 without dedicated multi-d canvas |
+| momentum/E15 | formula-only | Higher-dimension formula at E15 without dedicated multi-d canvas |
+| momentum/E16 | formula-only | Higher-dimension formula at E16 without dedicated multi-d canvas |
 | momentum/einstein | mercator-curve | Shares the E9 projection curve u = omega - alpha = sin theta = tanh phi |
 | momentum/newton | formula-only | Symbolic identity or textbook check at newton with no dedicated diagram needed |
 | momentum/quantum | formula-only | Symbolic identity or textbook check at quantum with no dedicated diagram needed |
@@ -534,7 +525,7 @@ Twelve reusable renderers in `holodeck.js` consume precomputed JSON from `holode
 | charge/statistical | formula-only | Symbolic identity or textbook check at statistical with no dedicated diagram needed |
 | gravity/E0 | formula-only | Single-value storey stub at E0 (read in context of E-series) |
 | gravity/holon | formula-only | audited misleading-picture: source M is owed at E8 |
-| gravity/holons | formula-only | audited wrong-storey: 2^-127 requires u = -1/4 |
+| gravity/holons | formula-only | Symbolic identity or textbook check at holons with no dedicated diagram needed |
 | gravity/waves | formula-only | Symbolic identity or textbook check at waves with no dedicated diagram needed |
 | gravity/projection | mercator-curve | Primary view: Schwarzschild clock N, ruler psi^2, horizon inversion at rho = M/2 |
 | gravity/screen | links-cone | Shares the E12 four-null-link screen and parity geometry |
@@ -543,10 +534,10 @@ Twelve reusable renderers in `holodeck.js` consume precomputed JSON from `holode
 | gravity/E14 | formula-only | Higher-dimension formula at E14 without dedicated multi-d canvas |
 | gravity/E15 | formula-only | Higher-dimension formula at E15 without dedicated multi-d canvas |
 | gravity/E16 | formula-only | Higher-dimension formula at E16 without dedicated multi-d canvas |
-| gravity/einstein | horizon-focus | Primary view: Jacobson Raychaudhuri horizon focusing (8 pi) and net link flux |
+| gravity/einstein | horizon-focus | Primary view: Jacobson local horizons (G_ab + Lambda g_ab = 8 pi G T_ab, link flux) |
 | gravity/newton | horizon-focus | Shares isotropic Schwarzschild / local horizon geometry |
-| gravity/quantum | formula-only | Symbolic identity or textbook check at quantum with no dedicated diagram needed |
-| gravity/statistical | curve-over-time | Primary view: Hawking evaporation M(t) and Page curve turning at 1 - 2^(-3/2) |
+| gravity/quantum | curve-over-time | Primary view: gravity entangling two bodies across four joint possibilities (a_i, b_j) |
+| gravity/statistical | curve-over-time | Primary view: Hawking temperature T_H = kappa/2pi = 1/8piM, evaporation, and Page curve |
 | area/E0 | formula-only | Single-value storey stub at E0 (read in context of E-series) |
 | area/holon | formula-only | Symbolic identity or textbook check at holon with no dedicated diagram needed |
 | area/holons | formula-only | Symbolic identity or textbook check at holons with no dedicated diagram needed |
@@ -554,7 +545,7 @@ Twelve reusable renderers in `holodeck.js` consume precomputed JSON from `holode
 | area/projection | mercator-curve | Shares the gravity projection / depth-y lens curves |
 | area/E10 | formula-only | Higher-dimension formula at E10 without dedicated multi-d canvas |
 | area/E11 | formula-only | Higher-dimension formula at E11 without dedicated multi-d canvas |
-| area/screen | formula-only | audited misleading-picture: mixes shell step r and Euclidean 1/r |
+| area/screen | formula-only | audited misleading-picture: mixes shell step r and Euclidean 1/norm(x) asymptote |
 | area/lens | mercator-curve | Shares the gravity projection / depth-y lens curves |
 | area/E13 | formula-only | Higher-dimension formula at E13 without dedicated multi-d canvas |
 | area/E14 | formula-only | Higher-dimension formula at E14 without dedicated multi-d canvas |
@@ -587,7 +578,7 @@ Twelve reusable renderers in `holodeck.js` consume precomputed JSON from `holode
 | information/einstein | formula-only | Symbolic identity or textbook check at einstein with no dedicated diagram needed |
 | information/newton | formula-only | Symbolic identity or textbook check at newton with no dedicated diagram needed |
 | information/quantum | formula-only | Symbolic identity or textbook check at quantum with no dedicated diagram needed |
-| information/statistical | formula-only | Symbolic identity or textbook check at statistical with no dedicated diagram needed |
+| information/statistical | curve-over-time | Shares the Hawking evaporation and Page curve (turns at half the bits k = n/2) |
 | entropy/E0 | storey-ladder | Storey E0 birth in the E0..E16 ladder |
 | entropy/E1 | storey-ladder | Storey E1 birth in the E0..E16 ladder |
 | entropy/E2 | storey-ladder | Storey E2 birth in the E0..E16 ladder |
@@ -599,14 +590,14 @@ Twelve reusable renderers in `holodeck.js` consume precomputed JSON from `holode
 | entropy/holons | formula-only | Symbolic identity or textbook check at holons with no dedicated diagram needed |
 | entropy/waves | formula-only | Symbolic identity or textbook check at waves with no dedicated diagram needed |
 | entropy/projection | mercator-curve | Shares the E9 projection curve u = omega - alpha = sin theta = tanh phi |
-| entropy/E10 | formula-only | audited wrong-storey: repeats generic h(y) across higher storeys |
-| entropy/E11 | formula-only | audited wrong-storey: repeats generic h(y) across higher storeys |
+| entropy/E10 | storey-ladder | Higher-storey horizon / boost entropy at E10 in the E0..E16 ladder |
+| entropy/E11 | storey-ladder | Higher-storey horizon / boost entropy at E11 in the E0..E16 ladder |
 | entropy/screen | formula-only | Symbolic identity or textbook check at screen with no dedicated diagram needed |
 | entropy/lens | mercator-curve | Shares the gravity projection / depth-y lens curves |
-| entropy/E13 | formula-only | audited wrong-storey: repeats generic h(y) across higher storeys |
-| entropy/E14 | formula-only | audited wrong-storey: repeats generic h(y) across higher storeys |
-| entropy/E15 | formula-only | audited wrong-storey: repeats generic h(y) across higher storeys |
-| entropy/E16 | formula-only | audited wrong-storey: repeats generic h(y) across higher storeys |
+| entropy/E13 | storey-ladder | Higher-storey horizon / boost entropy at E13 in the E0..E16 ladder |
+| entropy/E14 | storey-ladder | Higher-storey horizon / boost entropy at E14 in the E0..E16 ladder |
+| entropy/E15 | storey-ladder | Higher-storey horizon / boost entropy at E15 in the E0..E16 ladder |
+| entropy/E16 | storey-ladder | Higher-storey horizon / boost entropy at E16 in the E0..E16 ladder |
 | entropy/einstein | formula-only | Symbolic identity or textbook check at einstein with no dedicated diagram needed |
 | entropy/newton | formula-only | Symbolic identity or textbook check at newton with no dedicated diagram needed |
 | entropy/quantum | formula-only | Symbolic identity or textbook check at quantum with no dedicated diagram needed |
@@ -619,7 +610,7 @@ Twelve reusable renderers in `holodeck.js` consume precomputed JSON from `holode
 | temperature/E6 | storey-ladder | Storey E6 birth in the E0..E16 ladder |
 | temperature/holon | roots-rings | Shares the 240-root E8 seesaw / Coxeter ring structure |
 | temperature/holons | formula-only | Symbolic identity or textbook check at holons with no dedicated diagram needed |
-| temperature/waves | formula-only | audited split_cell bug: isolates bare multiplication sign |
+| temperature/waves | formula-only | Symbolic identity or textbook check at waves with no dedicated diagram needed |
 | temperature/projection | mercator-curve | Shares the E9 projection curve u = omega - alpha = sin theta = tanh phi |
 | temperature/E10 | storey-ladder | Higher-storey Salem stretch / signature at E10 |
 | temperature/E11 | storey-ladder | Higher-storey Salem stretch / signature at E11 |
@@ -629,7 +620,7 @@ Twelve reusable renderers in `holodeck.js` consume precomputed JSON from `holode
 | temperature/E14 | storey-ladder | Higher-storey Salem stretch / signature at E14 |
 | temperature/E15 | storey-ladder | Higher-storey Salem stretch / signature at E15 |
 | temperature/E16 | storey-ladder | Higher-storey Salem stretch / signature at E16 |
-| temperature/einstein | formula-only | audited disagree: cites Tolman CRY-111 without testing T = 1/(8 pi M) |
+| temperature/einstein | formula-only | Symbolic identity or textbook check at einstein with no dedicated diagram needed |
 | temperature/newton | formula-only | Symbolic identity or textbook check at newton with no dedicated diagram needed |
 | temperature/quantum | formula-only | Symbolic identity or textbook check at quantum with no dedicated diagram needed |
 | temperature/statistical | curve-over-time | Shares horizon entropy and evaporation curve over time |
@@ -641,7 +632,7 @@ Twelve reusable renderers in `holodeck.js` consume precomputed JSON from `holode
 | const-c/E10 | storey-ladder | Higher-storey Salem stretch / signature at E10 |
 | const-c/E11 | storey-ladder | Higher-storey Salem stretch / signature at E11 |
 | const-c/screen | links-cone | Shares the E12 four-null-link screen and parity geometry |
-| const-c/lens | formula-only | audited misleading-picture: c collides with speed of light |
+| const-c/lens | formula-only | Symbolic identity or textbook check at lens with no dedicated diagram needed |
 | const-c/E13 | storey-ladder | Higher-storey Salem stretch / signature at E13 |
 | const-c/E14 | storey-ladder | Higher-storey Salem stretch / signature at E14 |
 | const-c/E15 | storey-ladder | Higher-storey Salem stretch / signature at E15 |
@@ -668,7 +659,7 @@ Twelve reusable renderers in `holodeck.js` consume precomputed JSON from `holode
 | const-hbar/E13 | formula-only | Higher-dimension formula at E13 without dedicated multi-d canvas |
 | const-hbar/E14 | formula-only | Higher-dimension formula at E14 without dedicated multi-d canvas |
 | const-hbar/E15 | formula-only | Higher-dimension formula at E15 without dedicated multi-d canvas |
-| const-hbar/einstein | formula-only | audited split_cell pulls bare symbols hbar, E, p |
+| const-hbar/einstein | formula-only | Symbolic identity or textbook check at einstein with no dedicated diagram needed |
 | const-hbar/newton | formula-only | Symbolic identity or textbook check at newton with no dedicated diagram needed |
 | const-hbar/quantum | formula-only | Symbolic identity or textbook check at quantum with no dedicated diagram needed |
 | const-kb/E0 | formula-only | Single-value storey stub at E0 (read in context of E-series) |
@@ -691,8 +682,7 @@ Twelve reusable renderers in `holodeck.js` consume precomputed JSON from `holode
 | const-kb/statistical | formula-only | Symbolic identity or textbook check at statistical with no dedicated diagram needed |
 | const-g/E0 | formula-only | Single-value storey stub at E0 (read in context of E-series) |
 | const-g/E4 | formula-only | Single-value storey stub at E4 (read in context of E-series) |
-| const-g/holon | formula-only | audited wrong-storey: 2^-127 and CODATA ratio belong to projection/lens |
-| const-g/holons | formula-only | Symbolic identity or textbook check at holons with no dedicated diagram needed |
+| const-g/holon | formula-only | Symbolic identity or textbook check at holon with no dedicated diagram needed |
 | const-g/waves | formula-only | Symbolic identity or textbook check at waves with no dedicated diagram needed |
 | const-g/projection | mercator-curve | Shares the gravity projection / depth-y lens curves |
 | const-g/screen | links-cone | Shares the E12 four-null-link screen and parity geometry |
@@ -708,7 +698,6 @@ Twelve reusable renderers in `holodeck.js` consume precomputed JSON from `holode
 | const-alpha/holons | formula-only | Symbolic identity or textbook check at holons with no dedicated diagram needed |
 | const-alpha/waves | formula-only | Symbolic identity or textbook check at waves with no dedicated diagram needed |
 | const-alpha/projection | measured-compare | Shares alpha(0) running from u = -1/4 against CODATA 2022 |
-| const-alpha/screen | formula-only | audited wrong-storey: projection constant repeated |
 | const-alpha/lens | measured-compare | Shares alpha(0) running from u = -1/4 against CODATA 2022 |
 | const-alpha/einstein | formula-only | Symbolic identity or textbook check at einstein with no dedicated diagram needed |
 | const-alpha/newton | formula-only | Symbolic identity or textbook check at newton with no dedicated diagram needed |
@@ -718,26 +707,24 @@ Twelve reusable renderers in `holodeck.js` consume precomputed JSON from `holode
 | const-sin2tw/E2 | formula-only | Single-value storey stub at E2 (read in context of E-series) |
 | const-sin2tw/E3 | formula-only | Single-value storey stub at E3 (read in context of E-series) |
 | const-sin2tw/E4 | formula-only | Single-value storey stub at E4 (read in context of E-series) |
-| const-sin2tw/E5 | formula-only | audited disagree: merges 9/40 trace and 2/9 share product |
+| const-sin2tw/E5 | formula-only | Single-value storey stub at E5 (read in context of E-series) |
 | const-sin2tw/E6 | formula-only | Single-value storey stub at E6 (read in context of E-series) |
 | const-sin2tw/E7 | formula-only | Single-value storey stub at E7 (read in context of E-series) |
 | const-sin2tw/holon | formula-only | Symbolic identity or textbook check at holon with no dedicated diagram needed |
 | const-sin2tw/holons | formula-only | Symbolic identity or textbook check at holons with no dedicated diagram needed |
 | const-sin2tw/waves | formula-only | Symbolic identity or textbook check at waves with no dedicated diagram needed |
 | const-sin2tw/projection | formula-only | Symbolic identity or textbook check at projection with no dedicated diagram needed |
-| const-sin2tw/screen | formula-only | audited wrong-storey: projection constant repeated |
 | const-sin2tw/lens | formula-only | Symbolic identity or textbook check at lens with no dedicated diagram needed |
 | const-sin2tw/quantum | formula-only | Symbolic identity or textbook check at quantum with no dedicated diagram needed |
 | const-sin2tw/statistical | formula-only | Symbolic identity or textbook check at statistical with no dedicated diagram needed |
 | const-alphas/E0 | formula-only | Single-value storey stub at E0 (read in context of E-series) |
 | const-alphas/E3 | formula-only | Single-value storey stub at E3 (read in context of E-series) |
-| const-alphas/E4 | formula-only | audited wrong-storey: day 30 not built at E4 |
+| const-alphas/E4 | formula-only | audited wrong-storey: alpha_s = 1/10 relies on day 30 not built at E4 |
 | const-alphas/E7 | formula-only | Single-value storey stub at E7 (read in context of E-series) |
 | const-alphas/holon | formula-only | Symbolic identity or textbook check at holon with no dedicated diagram needed |
 | const-alphas/holons | formula-only | Symbolic identity or textbook check at holons with no dedicated diagram needed |
 | const-alphas/waves | formula-only | Symbolic identity or textbook check at waves with no dedicated diagram needed |
 | const-alphas/projection | formula-only | Symbolic identity or textbook check at projection with no dedicated diagram needed |
-| const-alphas/screen | formula-only | audited wrong-storey: holon constant repeated |
 | const-alphas/lens | formula-only | Symbolic identity or textbook check at lens with no dedicated diagram needed |
 | const-alphas/newton | formula-only | Symbolic identity or textbook check at newton with no dedicated diagram needed |
 | const-alphas/statistical | formula-only | Symbolic identity or textbook check at statistical with no dedicated diagram needed |
@@ -749,13 +736,15 @@ Twelve reusable renderers in `holodeck.js` consume precomputed JSON from `holode
 | const-mp-me/quantum | formula-only | Symbolic identity or textbook check at quantum with no dedicated diagram needed |
 | const-mp-me/statistical | formula-only | Symbolic identity or textbook check at statistical with no dedicated diagram needed |
 | const-lepton-ratios/E0 | formula-only | Single-value storey stub at E0 (read in context of E-series) |
+| const-lepton-ratios/holon | koide-wheel | Shares the Koide wheel (centre-and-arm table norm(x) 1 + norm(lambda)(uP + conj(u) P^-1)) |
+| const-lepton-ratios/holons | koide-wheel | Shares the Koide wheel (sum of three events of two round the family cycle, s^2 = 1/2) |
 | const-lepton-ratios/waves | koide-wheel | Primary view: Koide circulant T = d 1 + c P + conj(c) P^-1, Q = 2/3, leptons vs PDG |
 | const-lepton-ratios/projection | koide-wheel | Shares the Koide wheel eigenvalues and PDG lepton ratio comparison |
 | const-lepton-ratios/lens | koide-wheel | Shares the Koide wheel eigenvalues and PDG lepton ratio comparison |
-| const-lepton-ratios/einstein | formula-only | audited disagree: LHS omits E_tau/E_mu |
-| const-lepton-ratios/newton | formula-only | audited disagree: copy-paste v_e/v_p typo in formula |
+| const-lepton-ratios/einstein | formula-only | Symbolic identity or textbook check at einstein with no dedicated diagram needed |
+| const-lepton-ratios/newton | formula-only | Symbolic identity or textbook check at newton with no dedicated diagram needed |
 | const-lepton-ratios/quantum | formula-only | Symbolic identity or textbook check at quantum with no dedicated diagram needed |
-| const-lepton-ratios/statistical | formula-only | audited disagree: RHS omits (lambda_mu/lambda_tau)^2 |
+| const-lepton-ratios/statistical | formula-only | Symbolic identity or textbook check at statistical with no dedicated diagram needed |
 | num-phi/E4 | storey-ladder | Storey E4 birth in the E0..E16 ladder |
 | num-sqrt2/E5 | storey-ladder | Storey E5 birth in the E0..E16 ladder |
 | num-sqrt2/E6 | storey-ladder | Storey E6 birth in the E0..E16 ladder |

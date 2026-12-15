@@ -1463,13 +1463,17 @@
         ctx.fillText("PDG: " + pdg.toFixed(2) + " MeV", rx0, yy + 50);
       });
 
+      var extraMeta = data.centre_and_arm
+        ? "<div class='hd-kv'><span>Events / Triangle</span><strong>s² = " + data.events_s2.toFixed(1) + " · |x|² = " + data.centre_and_arm.x2.toFixed(4) + ", |λ|² = " + data.centre_and_arm.lambda2.toFixed(4) + "</strong></div>"
+        : "";
       readout.innerHTML =
         "<div class='hd-kv'><span>Mode / Phase δ</span><strong>" +
         (atLeptons ? "Leptons: δ = αω = " + escapeHtml(data.phase_exact) + " (" + st.delta.toFixed(5) + ")" : "Other phases: δ = " + st.delta.toFixed(5) + " (illustrative)") +
         "</strong></div>" +
         "<div class='hd-kv'><span>m_μ / m_e (ours vs PDG)</span><strong>" + rMuE.toFixed(3) + " vs " + mMuE.toFixed(3) + " (" + fmtPct(devMuE) + ")</strong></div>" +
         "<div class='hd-kv'><span>m_τ / m_μ (ours vs PDG)</span><strong>" + rTauMu.toFixed(3) + " vs " + mTauMu.toFixed(3) + " (" + fmtPct(devTauMu) + ")</strong></div>" +
-        "<div class='hd-kv'><span>Koide Q / Test</span><strong>" + st.Q.toFixed(6) + " (2/3) · <code>" + escapeHtml(data.test_citation) + "</code></strong></div>";
+        "<div class='hd-kv'><span>Koide Q / Test</span><strong>" + st.Q.toFixed(6) + " (2/3) · <code>" + escapeHtml(data.test_citation) + "</code></strong></div>" +
+        extraMeta;
     }
 
     lepBtn.addEventListener("click", function () {
@@ -1672,8 +1676,12 @@
     }, 450);
   }
 
-  // ---- Kind 8: curve-over-time (Hawking evaporation & Page curve, run 2606) ----
+  // ---- Kind 8: curve-over-time (Hawking evaporation & Page curve; gravity entangling two bodies) ----
   function renderCurveOverTime(cell, data) {
+    if (cell.mode === "gravity-entangles" || data.view === "gravity/quantum") {
+      renderGravityEntangles(cell, data);
+      return;
+    }
     var nBits = "8";
     var progIdx = 12;
     isPaused = false;
@@ -1786,11 +1794,15 @@
         return Math.abs(p.t_norm - tCur) < Math.abs(best.t_norm - tCur) ? p : best;
       }, pPts[0]);
 
+      var hawkingKv = typeof data.hawking_temperature === "number"
+        ? "<div class='hd-kv'><span>T_H = κ / (2π) = 1 / (8πM)</span><strong>" + data.hawking_temperature.toFixed(5) + " (κ = " + data.kappa.toFixed(2) + ")</strong></div>"
+        : "";
       readout.innerHTML =
         "<div class='hd-kv'><span>Time t / t_evap</span><strong>" + tCur.toFixed(3) + " (Page " + data.page_time_share.toFixed(4) + ")</strong></div>" +
         "<div class='hd-kv'><span>Mass M(t) / M₀</span><strong>" + curM.m_norm.toFixed(4) + "</strong></div>" +
         "<div class='hd-kv'><span>Radiation entropy</span><strong>" + nearPage.S_bits.toFixed(2) + " bits</strong></div>" +
-        "<div class='hd-kv'><span>Hole bits left</span><strong>" + nearPage.hole_bits + " / " + nBits + "</strong></div>";
+        "<div class='hd-kv'><span>Hole bits left</span><strong>" + nearPage.hole_bits + " / " + nBits + "</strong></div>" +
+        hawkingKv;
     }
 
     sel.addEventListener("change", function () { nBits = sel.value; draw(); });
@@ -1803,6 +1815,163 @@
     activeTimer = setInterval(function () {
       if (!isPaused) { progIdx = (progIdx + 1) % data.mass_curve.length; draw(); }
     }, 110);
+  }
+
+  function renderGravityEntangles(cell, data) {
+    var rule = "each";
+    var idx = Math.min(20, data.curve.length - 1);
+    isPaused = false;
+
+    stageEl.innerHTML = pictureShellHtml(
+      "Gravity entangling two bodies",
+      "Observer's grid of four joint possibilities (aᵢ, bⱼ) for two bodies' places: 'each possibility' acquires yardstick Δ ≠ 0 and concurrence |sin(Δ/2)|, while 'as read' (summed counts) keeps Δ = 0.",
+      cell,
+      "<button type='button' id='hd-ge-each' class='hd-btn is-active'>Each possibility</button>" +
+      "<button type='button' id='hd-ge-read' class='hd-btn'>As read (summed counts)</button>" +
+      "<button type='button' id='hd-play-btn' class='hd-btn'>Pause</button>" +
+      "<button type='button' id='hd-step-btn' class='hd-btn'>Step ticks</button>",
+      "hd-ge-cv",
+      660,
+      400
+    );
+
+    var cv = document.getElementById("hd-ge-cv");
+    var eachBtn = document.getElementById("hd-ge-each");
+    var readBtn = document.getElementById("hd-ge-read");
+    var playBtn = document.getElementById("hd-play-btn");
+    var stepBtn = document.getElementById("hd-step-btn");
+    var readout = document.getElementById("hd-stage-readout");
+
+    function syncBtns() {
+      eachBtn.classList.toggle("is-active", rule === "each");
+      readBtn.classList.toggle("is-active", rule !== "each");
+    }
+
+    function draw() {
+      syncBtns();
+      var info = prepCanvas(cv, 660, 400, 380);
+      var ctx = info.ctx, w = info.w, h = info.h, c = info.colors;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = c.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      var pt = data.curve[idx];
+      var maxT = data.curve[data.curve.length - 1].ticks;
+
+      // Left panel: 2x2 joint possibilities grid (a0, a1) x (b0, b1)
+      var lx0 = 24, ly0 = 42, gw = w * 0.36, gh = h - 90;
+      ctx.fillStyle = c.fg;
+      ctx.font = "600 13.5px " + c.fontUi;
+      ctx.fillText("Joint possibilities (aᵢ, bⱼ)", lx0, 22);
+      ctx.strokeStyle = c.line;
+      ctx.strokeRect(lx0, ly0, gw, gh);
+
+      var cw = (gw - 24) / 2, ch = (gh - 24) / 2;
+      var pairs = [
+        { i: 0, j: 0, sg: "+", k: "00" },
+        { i: 0, j: 1, sg: "−", k: "01" },
+        { i: 1, j: 0, sg: "−", k: "10" },
+        { i: 1, j: 1, sg: "+", k: "11" },
+      ];
+      pairs.forEach(function (pr) {
+        var bx = lx0 + 8 + pr.j * (cw + 8);
+        var by = ly0 + 8 + pr.i * (ch + 8);
+        var arrived = pt.ticks >= data.distances[pr.k];
+        ctx.fillStyle = rule === "each" ? (arrived ? c.surface || c.panel : c.bg) : c.panel;
+        ctx.fillRect(bx, by, cw, ch);
+        ctx.strokeStyle = rule === "each" ? (pr.sg === "+" ? c.acc : c.warn) : c.muted;
+        ctx.lineWidth = arrived ? 2 : 1;
+        ctx.strokeRect(bx, by, cw, ch);
+        ctx.fillStyle = c.fg;
+        ctx.font = "600 13px " + c.fontMono;
+        ctx.fillText("(a" + pr.i + ", b" + pr.j + ") " + pr.sg, bx + 10, by + 24);
+        ctx.fillStyle = c.muted;
+        ctx.font = "12px " + c.fontMono;
+        ctx.fillText("d=" + data.distances[pr.k], bx + 10, by + 44);
+        ctx.fillStyle = arrived ? c.ok : c.muted;
+        ctx.fillText(arrived ? "arrived" : "waiting", bx + 10, by + 64);
+      });
+
+      // Right panel: Concurrence |sin(Delta/2)| over ticks T
+      var rx0 = lx0 + gw + 44, rw = w - rx0 - 22, rh = gh;
+      ctx.strokeStyle = c.line;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(rx0, ly0, rw, rh);
+      ctx.fillStyle = c.fg;
+      ctx.font = "600 13.5px " + c.fontUi;
+      ctx.fillText("Concurrence |sin(Δ/2)| vs ticks T", rx0, 22);
+
+      // Causal onset line T = d_min
+      var xMin = rx0 + (data.d_min / maxT) * rw;
+      ctx.strokeStyle = c.ok;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(xMin, ly0); ctx.lineTo(xMin, ly0 + rh); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = c.ok;
+      ctx.font = "12px " + c.fontMono;
+      ctx.fillText("T=d_min", xMin + 4, ly0 + 16);
+
+      // Curve: instantaneous each possibility
+      ctx.strokeStyle = c.acc;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      data.curve.forEach(function (p, i) {
+        var px = rx0 + (p.ticks / maxT) * rw;
+        var py = ly0 + (1 - p.concurrence_each) * rh;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+
+      // Curve: retarded (one link a step)
+      ctx.strokeStyle = c.put;
+      ctx.lineWidth = 2;
+      ctx.setLineDash([5, 3]);
+      ctx.beginPath();
+      data.curve.forEach(function (p, i) {
+        var px = rx0 + (p.ticks / maxT) * rw;
+        var py = ly0 + (1 - p.concurrence_retarded) * rh;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Curve: as read (flat 0)
+      ctx.strokeStyle = c.warn;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(rx0, ly0 + rh - 2);
+      ctx.lineTo(rx0 + rw, ly0 + rh - 2);
+      ctx.stroke();
+
+      // Current marker
+      var curX = rx0 + (pt.ticks / maxT) * rw;
+      var curVal = rule === "each" ? pt.concurrence_each : pt.concurrence_read;
+      var curY = ly0 + (1 - curVal) * rh;
+      ctx.fillStyle = rule === "each" ? c.acc : c.warn;
+      ctx.beginPath(); ctx.arc(curX, curY, 5.5, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = c.muted;
+      ctx.font = "12px " + c.fontMono;
+      ctx.fillText("blue: each · purple: one-link-a-step · red: as read (0)", rx0, h - 14);
+
+      readout.innerHTML =
+        "<div class='hd-kv'><span>Ticks T</span><strong>" + pt.ticks + " (d_min = " + data.d_min + ")</strong></div>" +
+        "<div class='hd-kv'><span>Yardstick Δ (each / Newton)</span><strong>" + pt.delta_each.toFixed(4) + " / " + pt.delta_newton.toFixed(4) + "</strong></div>" +
+        "<div class='hd-kv'><span>Retarded Δ (one link a step)</span><strong>" + pt.delta_retarded.toFixed(4) + "</strong></div>" +
+        "<div class='hd-kv'><span>Concurrence |sin(Δ/2)|</span><strong>" + (rule === "each" ? pt.concurrence_each : pt.concurrence_read).toFixed(4) + "</strong></div>";
+    }
+
+    eachBtn.addEventListener("click", function () { rule = "each"; draw(); });
+    readBtn.addEventListener("click", function () { rule = "read"; draw(); });
+    stepBtn.addEventListener("click", function () { isPaused = true; playBtn.textContent = "Play"; idx = (idx + 4) % data.curve.length; draw(); });
+    playBtn.addEventListener("click", function () { isPaused = !isPaused; playBtn.textContent = isPaused ? "Play" : "Pause"; });
+    currentStepFn = function (k) { isPaused = true; playBtn.textContent = "Play"; idx = (k * 12 + 8) % data.curve.length; draw(); };
+
+    draw();
+    typesetMath(stageEl);
+    activeTimer = setInterval(function () {
+      if (!isPaused) { idx = (idx + 1) % data.curve.length; draw(); }
+    }, 150);
   }
 
   // ---- Kind 9: horizon-focus (Jacobson local horizons, run 2605) ----

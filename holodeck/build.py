@@ -62,6 +62,7 @@ from physics.modem import (  # noqa: E402
 )
 from physics.nuclei import measured as NM  # noqa: E402
 from physics.particles import koide_table as KT, measured as PM  # noqa: E402
+from physics.quantum import gravity_entangles as GE  # noqa: E402
 from physics.spacetime import evaporation as EV, gravity as G, jacobson as JB  # noqa: E402
 from physics.thermo import entropy as TE, modem_information as MI  # noqa: E402
 from site_common import (  # noqa: E402
@@ -214,16 +215,16 @@ VIEWS_META: dict[tuple[str, str], dict[str, str]] = {
         "title": "The triangle rolling in the pentagon",
         "subtitle": "Three colour corners click onto five places over 15 steps; the empty pair walks round",
         "guide": "Follow the two empty places round the pentagon and watch every (place, colour) cell reach 3 visits in 15 steps.",
-        "formula_tex": r"$R=W^{\mathrm{HOUR}}W^6=W^{16}$, $R^{15}=1$",
+        "formula_tex": r"$R=W^{\gimel}W^{\daleth/5}$, $R^{15}=1$",
         "kind": "rolling-triangle",
         "mode": "rolling",
         "data_file": "gimel-hour__waves.json",
     },
     ("gravity", "statistical"): {
-        "title": "Hawking evaporation and the Page curve",
-        "subtitle": "Mass falls as (M₀³ − 3Ct)^(1/3); radiation entropy turns at half the bits (t_Page/t_evap = 1 − 2^(−3/2))",
-        "guide": "Compare the falling mass curve on the left with the Page curve peaking at t_Page/t_evap ≈ 0.6464 on the right.",
-        "formula_tex": r"$M(t)=(M_0^3-3Ct)^{1/3}$, $t_{\mathrm{Page}}/t_{\mathrm{evap}}=1-2^{-3/2}$",
+        "title": "Hawking temperature, evaporation, and the Page curve",
+        "subtitle": "Horizon temperature T_H = κ/(2π) = 1/(8πM) from the crowd's count 1/T = ln(α/ω); mass falls as (M₀³ − 3Ct)^(1/3) and Page curve turns at t_Page/t_evap = 1 − 2^(−3/2)",
+        "guide": "Compare the crowd's T_H = 1/(8πM) and falling mass M(t) on the left with the Page curve peaking at t_Page/t_evap ≈ 0.6464 on the right.",
+        "formula_tex": r"$T_H=\kappa/2\pi=1/8\pi M$, $1/T=\ln(\alpha/\omega)=2\pi E/\kappa$, $t_{\mathrm{Page}}/t_{\mathrm{evap}}=1-2^{-3/2}$",
         "kind": "curve-over-time",
         "mode": "evaporation",
         "data_file": "gravity__statistical.json",
@@ -232,10 +233,19 @@ VIEWS_META: dict[tuple[str, str], dict[str, str]] = {
         "title": "Einstein's equations from local horizons",
         "subtitle": "Raychaudhuri focusing across a small horizon gives 8π; net links per area vary as (1, √2/2, √3/2)",
         "guide": "Watch the ray bundle converge under energy flux on the left (yielding 8π) and compare directional link flux on the right.",
-        "formula_tex": r"$\delta Q=T\,\eta\,\delta A \Rightarrow R_{kk}=8\pi G\,T_{kk}$",
+        "formula_tex": r"$G_{ab}+\Lambda g_{ab}=8\pi G\,T_{ab}$, $\delta Q=T\,dS$",
         "kind": "horizon-focus",
         "mode": "jacobson",
         "data_file": "gravity__einstein.json",
+    },
+    ("gravity", "quantum"): {
+        "title": "Gravity entangling two bodies",
+        "subtitle": "Four joint possibilities (a_i, b_j) for two bodies' places; each possibility entangles (Δ ≠ 0), while summed counts stay a product (Δ = 0)",
+        "guide": "Compare 'each possibility' (concurrence |sin(Δ/2)| rising to 1) against 'as read' (Δ = 0) and one-link-a-step onset at T > d_min.",
+        "formula_tex": r"$\Delta=\frac{Gm_am_bT}{\hbar}\sum_\pm\frac1{d_{ij}}$, $|\sin(\Delta/2)|$",
+        "kind": "curve-over-time",
+        "mode": "gravity-entangles",
+        "data_file": "gravity__quantum.json",
     },
     ("mass", "holon"): {
         "title": "The seesaw of all 240 roots",
@@ -294,40 +304,13 @@ VIEWS_META: dict[tuple[str, str], dict[str, str]] = {
 }
 
 _DOUBTFUL_CELLS: dict[str, str] = {
-    "law-energy/einstein": "audited disagree: cites light bending test CRY-086 rather than E = mc^2",
-    "temperature/einstein": "audited disagree: cites Tolman CRY-111 without testing T = 1/(8 pi M)",
-    "const-lepton-ratios/newton": "audited disagree: copy-paste v_e/v_p typo in formula",
-    "const-lepton-ratios/einstein": "audited disagree: LHS omits E_tau/E_mu",
-    "const-lepton-ratios/statistical": "audited disagree: RHS omits (lambda_mu/lambda_tau)^2",
-    "const-sin2tw/E5": "audited disagree: merges 9/40 trace and 2/9 share product",
-    "share-mass/E5": "audited disagree: shows alpha*omega = 2/9 instead of 4*alpha*omega = 8/9",
-    "temperature/waves": "audited split_cell bug: isolates bare multiplication sign",
-    "const-hbar/einstein": "audited split_cell pulls bare symbols hbar, E, p",
     "const-mp-me/lens": "audited misleading-picture: 2.5% look-elsewhere miss shown as bare number",
-    "const-c/lens": "audited misleading-picture: c collides with speed of light",
     "gravity/holon": "audited misleading-picture: source M is owed at E8",
-    "area/screen": "audited misleading-picture: mixes shell step r and Euclidean 1/r",
-    "beth-year/E16": "audited number-or-fit: bare 70 without C(8,4)",
-    "beth-year/lens": "audited number-or-fit: bare 2^-beth without equation",
-    "law-weak-strong/E4": "audited wrong-storey: day 30 not built at E4",
-    "law-weak-strong/holons": "audited number-or-fit: put-in constant repeated",
-    "law-weak-strong/screen": "audited wrong-storey: holon constant repeated",
-    "const-alphas/E4": "audited wrong-storey: day 30 not built at E4",
-    "const-alphas/screen": "audited wrong-storey: holon constant repeated",
-    "const-sin2tw/screen": "audited wrong-storey: projection constant repeated",
-    "law-alpha-em/E4": "audited wrong-storey: clock 30 not built at E4",
-    "law-alpha-em/screen": "audited wrong-storey: projection formula repeated",
-    "const-alpha/screen": "audited wrong-storey: projection constant repeated",
-    "law-alpha-g/holon": "audited wrong-storey: lists u = -1/4 value 2^-127 at u = 0 holon",
-    "law-alpha-g/holons": "audited wrong-storey: repeats holon with u = -1/4 value",
-    "gravity/holons": "audited wrong-storey: 2^-127 requires u = -1/4",
-    "const-g/holon": "audited wrong-storey: 2^-127 and CODATA ratio belong to projection/lens",
+    "area/screen": "audited misleading-picture: mixes shell step r and Euclidean 1/norm(x) asymptote",
+    "beth-year/lens": "audited number-or-fit: alpha_G/alpha_em ratio without equation linking y",
+    "law-weak-strong/E4": "audited wrong-storey: alpha_s = 1/10 relies on day 30 not built at E4",
+    "const-alphas/E4": "audited wrong-storey: alpha_s = 1/10 relies on day 30 not built at E4",
 }
-for _c in ("holons", "waves", "projection", "screen", "lens", "einstein"):
-    _DOUBTFUL_CELLS[f"law-universe/{_c}"] = "audited wrong-storey/misleading: repeats bare 1920 put-in across six layers"
-for _c in ("E10", "E11", "E13", "E14", "E15", "E16"):
-    _DOUBTFUL_CELLS[f"entropy/{_c}"] = "audited wrong-storey: repeats generic h(y) across higher storeys"
-    _DOUBTFUL_CELLS[f"momentum/{_c}"] = "audited wrong-storey: repeats generic p^2 sum across six storeys"
 
 
 def _classify_cell(rs: str, col: str) -> dict:
@@ -370,7 +353,7 @@ def _classify_cell(rs: str, col: str) -> dict:
     if col in ("E10", "E11", "E13", "E14", "E15", "E16"):
         if rs in ("time", "aleph-tick", "gimel-hour", "daleth-day",
                   "share-u", "share-n", "share-mass", "share-temp", "share-psi", "share-chi",
-                  "information", "temperature", "const-kb", "distance", "velocity", "const-c"):
+                  "information", "entropy", "temperature", "const-kb", "distance", "velocity", "const-c"):
             return _alias("time/E4")
         return {"kind": "formula-only", "reason": f"Higher-dimension formula at {col} without dedicated multi-d canvas"}
 
@@ -394,7 +377,8 @@ def _classify_cell(rs: str, col: str) -> dict:
     if addr in ("daleth-day/holon", "daleth-day/projection"):
         return _alias("daleth-day/waves")
 
-    if addr in ("const-lepton-ratios/projection", "const-lepton-ratios/lens"):
+    if addr in ("const-lepton-ratios/holon", "const-lepton-ratios/holons",
+                "const-lepton-ratios/projection", "const-lepton-ratios/lens"):
         return _alias("const-lepton-ratios/waves")
 
     if addr == "gimel-hour/holon":
@@ -430,7 +414,7 @@ def _classify_cell(rs: str, col: str) -> dict:
                 "aleph-tick/screen"):
         return _alias("light/screen")
 
-    if addr in ("area/statistical", "temperature/statistical", "entropy/statistical", "area/einstein"):
+    if addr in ("area/statistical", "information/statistical", "temperature/statistical", "entropy/statistical", "area/einstein"):
         return _alias("gravity/statistical")
 
     if addr in ("light/einstein", "distance/einstein", "share-n/einstein",
@@ -846,10 +830,20 @@ def build_sheet_data() -> dict:
                     "data_file": cmap.get("data_file"),
                 }
 
+    counts_out = {
+        "rows": len(rows_out),
+        "columns": len(cols_out),
+        "total": len(cells_out),
+        "filled": sum(1 for c in cells_out.values() if c["kind"] in ("view", "formula")),
+        "na": sum(1 for c in cells_out.values() if c["kind"] == "na"),
+        "empty": sum(1 for c in cells_out.values() if c["kind"] == "empty"),
+        "views": len(views_out),
+    }
     return {
         "groups": groups_out,
         "rows": rows_out,
         "columns": cols_out,
+        "counts": counts_out,
         "views": views_out,
         "cells": cells_out,
     }
@@ -1354,12 +1348,17 @@ def build_view_koide_wheel() -> dict:
             "Q": q_d,
         })
 
+    x2_val, l2_val = KT.triangle_lengths()
+    events_s2_val = float(KT.half_share().evalf()) ** 2
+
     return {
         "view": "const-lepton-ratios/waves",
         "d": d_val,
         "c_re": c_complex.real,
         "c_im": c_complex.imag,
         "c_abs": abs(c_complex),
+        "centre_and_arm": {"x2": float(x2_val), "lambda2": float(l2_val)},
+        "events_s2": events_s2_val,
         "staying_weight": stay,
         "moving_weight": move,
         "Q": q_val,
@@ -1445,6 +1444,8 @@ def build_view_evaporation() -> dict:
 
     return {
         "view": "gravity/statistical",
+        "hawking_temperature": EV.crowd_hawking_temperature(Fraction(1)),
+        "kappa": float(EV.kappa_of(Fraction(1))),
         "page_time_share": EV.page_time_share(),
         "lifetime_over_turn": float(EV.lifetime_over_turn(Fraction(1))),
         "luminosity_times_turn": float(EV.luminosity_times_turn(Fraction(1))),
@@ -1694,8 +1695,51 @@ def build_view_const_hbar_lens() -> dict:
     }
 
 
+def build_view_gravity_quantum() -> dict:
+    """Batch 14 (#gravity/quantum): gravity entangling two bodies across four joint possibilities."""
+    ma, mb, lam = Fraction(1), Fraction(1), Fraction(1)
+    pa = (Fraction(-15), Fraction(-5))
+    pb = (Fraction(5), Fraction(15))
+    dists = GE.distances(pa, pb)
+    d_min = min(dists.values())
+    curve = []
+    for ticks in range(0, 102, 2):
+        phi_each = GE.turns_at_rest(ma, mb, lam, ticks, pa, pb, rule="each possibility")
+        phi_read = GE.turns_at_rest(ma, mb, lam, ticks, pa, pb, rule="as read")
+        d_each = float(GE.yardstick(phi_each))
+        d_read = float(GE.yardstick(phi_read))
+        d_newt = float(GE.newton_yardstick(ma * mb * lam, ticks, dists))
+        d_ret = float(GE.retarded_yardstick(ticks, ma * mb * lam, pa, pb))
+        m_tbl = np.exp(1j * np.array([[0.0, 0.0], [0.0, d_each]])) / 2.0
+        conc_each = GE.concurrence_of_table(m_tbl)
+        m_ret = np.exp(1j * np.array([[0.0, 0.0], [0.0, d_ret]])) / 2.0
+        conc_ret = GE.concurrence_of_table(m_ret)
+        curve.append({
+            "ticks": ticks,
+            "delta_each": d_each,
+            "delta_read": d_read,
+            "delta_newton": d_newt,
+            "delta_retarded": d_ret,
+            "concurrence_each": conc_each,
+            "concurrence_retarded": conc_ret,
+            "concurrence_read": 0.0,
+        })
+    return {
+        "view": "gravity/quantum",
+        "m_a": int(ma),
+        "m_b": int(mb),
+        "lam": int(lam),
+        "places_a": [int(x) for x in pa],
+        "places_b": [int(x) for x in pb],
+        "distances": {f"{k[0]}{k[1]}": float(v) for k, v in dists.items()},
+        "d_min": float(d_min),
+        "retardation_offset": float(GE.retardation_offset(ma * mb * lam, pa, pb)),
+        "curve": curve,
+    }
+
+
 def compute_all_data() -> tuple[dict, dict[str, dict]]:
-    """Compute sheet.json and all 17 primary view JSON payloads from the physics package."""
+    """Compute sheet.json and all primary view JSON payloads from the physics package."""
     sheet = build_sheet_data()
     views = {
         "time/holon": build_view_time_holon(),
@@ -1709,6 +1753,7 @@ def compute_all_data() -> tuple[dict, dict[str, dict]]:
         "gimel-hour/waves": build_view_rolling_triangle(),
         "gravity/statistical": build_view_evaporation(),
         "gravity/einstein": build_view_jacobson(),
+        "gravity/quantum": build_view_gravity_quantum(),
         "mass/holon": build_view_mass_holon(),
         "gravity/projection": build_view_gravity_projection(),
         "mass/lens": build_view_mass_lens(),
@@ -1828,7 +1873,7 @@ def render_index_html(sheet: dict) -> str:
         <p class='meta-line'><a href='#time/holon'>Open tick view</a> · <a href='#share-chi/holon'>Open the climb →</a></p>
       </div>
       <div class='hd-views-panel'>
-        <h2>Seventeen live pictures ({len(PICTURE_KINDS)} kinds)</h2>
+        <h2>{len(sheet['views'])} live pictures ({len(PICTURE_KINDS)} kinds)</h2>
         <div class='hd-view-cards'>{''.join(view_cards)}</div>
       </div>
     </div>

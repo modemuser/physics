@@ -1,0 +1,74 @@
+% The one abstract of the note, the letter, the article and the book (15 Dec): each opens with it by \input{abstract}
+% inside its own quote, so the four levels cannot say it differently. It shows no marks: the paper underneath carries
+% them. The comment lines tie each claim to its test, each number to the package's output, and each target not yet
+% reached to its expected failure; neither the PDF nor the web page shows them. Checked by
+% src/python/physics/tests/test_abstract.py.
+We continue the Dynkin diagram of $E_8$ node by node.
+Below nine nodes every turn closes and what is kept is a whole count; at nine the form is degenerate, and there the modem turns a ratio of counts into a rapidity, $u=\omega-\alpha=\sin\theta=\tanh\eta$.
+% claim: the form is degenerate at nine | physics.tests.test_paper::test_det_of_En_is_9_minus_n_CRY_1346_1437
+% claim: the modem's rapidity | physics.tests.test_paper::test_hinge_identities_CRY_1508
+At twelve, what stands perpendicular to $E_8$ has signature $(3,1)$: spacetime, spanned by four null links on which a quantum walk has Dirac's mass shell.
+% claim: signature (3,1) at twelve | physics.tests.test_paper::test_complement_is_U_plus_A_signature_n_minus_9_1_CRY_1511
+% claim: signature (3,1) at twelve | physics.tests.laws.test_laws::test_CRY_130_three_directions_one_time
+% claim: four null links | physics.tests.test_paper::test_n_minus_8_null_links_with_mutual_product_minus_1_CRY_1512
+% claim: Dirac's mass shell | physics.tests.laws.test_laws::test_CRY_088_dirac
+
+One turn of the nine reflections of affine $E_8$, the tick, sorts the 240 roots into the multiplets and charges of the standard model.
+% number: 240 | physics.e8:len(ROOTS)
+% claim: the tick sorts the 240 roots into multiplets | physics.tests.test_paper::test_who_sits_in_each_class_particles_CRY_1509
+% claim: the tick sorts the 240 roots into multiplets | physics.tests.test_textbook_labels::test_every_root_has_a_textbook_name
+% claim: the standard model's charges | physics.tests.test_paper::test_charges_anomalies_and_weak_mixing_on_a_family_CRY_012_109_010
+Its clocks of 2, 3 and 5, fused, give trinification with $\sin^2\theta_W = 3/8$ at unification.
+% number: 2 | physics.machine.two_ticks:sorted(d for d, _ in clock_parts(tick()) if d > 1)[0]
+% number: 3 | physics.machine.two_ticks:sorted(d for d, _ in clock_parts(tick()) if d > 1)[1]
+% number: 5 | physics.machine.two_ticks:sorted(d for d, _ in clock_parts(tick()) if d > 1)[2]
+% number: 3/8 | physics.machine.trinification:weak_angle(Fraction(1))
+% claim: the clocks of 2, 3 and 5 fused | physics.tests.machine.test_two_coxeter_elements::test_e_c_is_the_tensor_product_of_the_ticks_three_clocks
+% claim: trinification | physics.tests.machine.test_trinification::test_the_fused_hour_is_the_ticks_hour_times_three_turns
+% claim: trinification | physics.tests.machine.test_trinification::test_each_family_is_one_weight_and_one_twenty_seven
+% claim: sin^2 theta_W = 3/8 at unification | physics.tests.machine.test_trinification::test_the_weak_angle_where_the_couplings_are_equal_is_three_eighths
+
+Read through the modem as a clock and a ruler, the counts give Schwarzschild's metric, light bending, the perihelion and Tolman's law.
+% claim: Schwarzschild's metric | physics.tests.laws.test_laws::test_CRY_188_schwarzschild_from_the_shares
+% claim: light bending | physics.tests.laws.test_laws::test_CRY_086_light_bending
+% claim: the perihelion | physics.tests.laws.test_laws::test_CRY_144_perihelion_advance
+% claim: Tolman's law | physics.tests.laws.test_laws::test_CRY_111_tolmans_law
+Imposing $\delta Q = T\,dS$ on every local horizon gives Einstein's equations with $8\pi G$.
+% number: 8\pi | physics.spacetime.jacobson:einstein_coefficient()
+% claim: Einstein's equations from delta Q = T dS | physics.tests.spacetime.test_jacobson::test_einstein_from_horizons
+% claim: 8 pi G | physics.tests.spacetime.test_jacobson::test_clausius_on_a_local_horizon_gives_eight_pi_G
+The count's own temperature at a horizon is Hawking's, $1/(8\pi M)$; the dark sphere evaporates in $5120\pi M^3$ and its radiation follows Page's curve.
+% number: 1/(8\pi M) | physics.spacetime.evaporation:crowd_hawking_temperature(1)
+% number: 5120\pi M^3 | physics.spacetime.evaporation:lifetime(1)
+% claim: Hawking's temperature | physics.tests.spacetime.test_evaporation::test_hawking_temperature_from_the_crowds_count
+% claim: Hawking's temperature | physics.tests.spacetime.test_horizons::test_hawking_from_the_crowds_temperature
+% claim: the lifetime 5120 pi M^3 | physics.tests.spacetime.test_evaporation::test_hawking_lifetime_is_the_cube_of_the_mass
+% claim: Page's curve | physics.tests.spacetime.test_evaporation::test_page_curve_over_the_evaporation
+% claim: Page's curve | physics.tests.spacetime.test_horizons::test_page_curve_from_the_spheres_bits
+
+Read at a meeting, the modem gives Born's rule and the correlation $-a\cdot b$.
+% claim: Born's rule | physics.tests.quantum.test_born::test_every_frame_reading_is_a_quadratic_form
+% claim: the correlation -a.b | TODO
+Fock's sphere gives hydrogen's levels.
+% claim: Fock's sphere | TODO
+% claim: hydrogen's levels | physics.tests.light.test_kernel::test_hydrogen_levels_and_lines_from_light_kernel
+
+The three families' table is forced by their cycle to Koide's form.
+% claim: Koide's form forced by the family cycle | physics.tests.particles.test_koide_table::test_a_hermitian_table_commuting_with_the_cycle_is_a_circulant
+Taking it as the sum of the events of two, with the observer's angle $\alpha\omega = 2/9$ as its phase, gives $m_\mu/m_e = 206.770$ and $m_\tau/m_\mu = 16.818$, within $10^{-4}$ of measured.
+% number: 2/9 | physics.particles.koide_table:phase("leptons")
+% number: 206.770 | physics.particles.koide_table:lepton_ratios()[0]
+% number: 16.818 | physics.particles.koide_table:lepton_ratios()[1]
+% number: 10^{-4} | physics.particles.koide_table:lepton_ratio_deviation()
+% claim: the sum of the events of two | physics.tests.particles.test_koide_table::test_three_events_of_two_are_the_centre_and_arm_table
+% claim: the phase alpha omega = 2/9 | physics.tests.particles.test_koide_table::test_the_phase_is_alpha_omega_in_radians
+% claim: the lepton mass ratios | physics.tests.particles.test_koide_table::test_T3_the_lepton_mass_ratios
+
+The counting below the modem is proven in Lean 4, and the rest is computed and tested in code.
+What we put in is counted once.
+% claim: what we put in is counted once | physics.tests.test_config::test_put_ins_and_constants_live_in_config
+Not yet reached, each a failing test that states its target: the quark masses, Cabibbo's angle, the binding energies of the light nuclei, and others listed below.
+% not yet: the quark masses | physics.tests.particles.test_colour_table::test_T1_the_down_quark_ratios
+% not yet: the quark masses | physics.tests.particles.test_colour_table::test_T2_the_up_quark_ratios
+% not yet: Cabibbo's angle | physics.tests.modem.test_angular_momentum::test_the_cabibbo_angle_comes_from_the_package
+% not yet: the binding energies of the light nuclei | physics.tests.nuclei.test_force::test_the_swap_gives_the_light_nuclei_bindings

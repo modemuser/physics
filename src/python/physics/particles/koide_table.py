@@ -64,6 +64,7 @@ from physics.modem import families_from_the_side as FS
 from physics.modem import family_wheel as FW
 from physics.particles import family_ladder as FL
 from physics.particles import hand_pairing as HP
+from physics.particles import measured as PM
 from physics.particles import mixing as X
 from physics.particles import quark_angle as QA
 
@@ -384,3 +385,20 @@ def measured_demand(branch: str, scale: str = "quoted") -> tuple[float, float]:
     """(|c|/d, delta) of a measured triple (quark_angle.triple: |c|/d = r/sqrt2). A guide; no table reads it."""
     t = QA.triple(branch, scale)
     return t.r / math.sqrt(PAIR), t.delta
+
+
+def lepton_ratios() -> tuple[float, float]:
+    """m_mu/m_e and m_tau/m_mu of the table at the leptons' phase (the abstract's two ratios)."""
+    e, mu, tau = masses("leptons")
+    return float(mu / e), float(tau / mu)
+
+
+def measured_lepton_ratios() -> tuple[float, float]:
+    """m_mu/m_e and m_tau/m_mu of the measured charged leptons (particles.measured, PDG)."""
+    e, mu, tau = (PM.mass(i).value for i in QA.TRIPLES["leptons"])
+    return mu / e, tau / mu
+
+
+def lepton_ratio_deviation() -> float:
+    """The largest relative deviation of lepton_ratios() from measured_lepton_ratios()."""
+    return max(abs(p / m - 1) for p, m in zip(lepton_ratios(), measured_lepton_ratios()))

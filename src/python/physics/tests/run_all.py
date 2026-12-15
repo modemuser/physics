@@ -19,7 +19,7 @@ from collections import Counter
 from types import ModuleType
 from typing import Callable, cast
 
-from . import registry, test_alphabet, test_turn, test_targets, test_cube, test_depth, test_hypercube_page, test_si, test_views_sheet, test_rotation_sheet, test_machine_sheet, test_numbers, test_markov, test_cheatsheet, test_config, test_labels, test_layers_sheet, test_objects, test_observer, test_paper, test_pipeline, test_sides, test_site_status, test_storeys_below, test_textbook_labels, test_universe, test_unskew
+from . import registry, test_alphabet, test_turn, test_targets, test_cube, test_depth, test_hypercube_page, test_si, test_views_sheet, test_rotation_sheet, test_machine_sheet, test_numbers, test_markov, test_cheatsheet, test_config, test_labels, test_layers_sheet, test_objects, test_observer, test_paper, test_abstract, test_pipeline, test_sides, test_site_status, test_storeys_below, test_textbook_labels, test_universe, test_unskew
 from .atoms import (test_alpha_from_the_hinge, test_atom, test_binding, test_coulomb_from_the_net, test_element_views, test_feynman_kac, test_field, test_hydrogen, test_manybody, test_outliers, test_recoil,
                     test_valence)
 from .e8 import test_first_numbers, test_icosian, test_series_overview
@@ -38,7 +38,7 @@ from .thermo import test_boltzmann, test_entropy, test_modem_information, test_i
 # the run order: the textbook view first (its labels are read by main), then the package's ladder, folder by folder
 MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("paper", test_paper), ("cheat sheet", test_cheatsheet), ("site status", test_site_status), ("established", test_established), ("laws", test_laws), ("edge cases", test_edge_cases), ("views of the basics", test_views_of_the_basics),
-    ("config", test_config), ("alphabet", test_alphabet), ("turn", test_turn), ("targets", test_targets), ("labels", test_labels), ("textbook labels", test_textbook_labels), ("objects", test_objects),
+    ("config", test_config), ("alphabet", test_alphabet), ("turn", test_turn), ("targets", test_targets), ("abstract", test_abstract), ("labels", test_labels), ("textbook labels", test_textbook_labels), ("objects", test_objects),
     ("e8/icosian", test_icosian), ("e8/series overview", test_series_overview), ("e8/first numbers", test_first_numbers), ("storeys below", test_storeys_below), ("layers sheet", test_layers_sheet),
     ("machine/plate", test_plate), ("machine/loop", test_loop), ("machine/world", test_world), ("machine/reflect", test_reflect), ("machine/conservation", test_conservation), ("machine/two coxeter elements", test_two_coxeter_elements), ("machine/two ticks", test_two_ticks), ("machine/trinification", test_trinification), ("universe", test_universe),
     ("modem", test_modem), ("modem/screen", test_screen), ("modem/four-frame window", test_four_frame_window), ("modem/places", test_places), ("modem/e12 tick", test_e12_tick), ("modem/light", test_light), ("modem/momentum", test_momentum), ("modem/momentum lens", test_momentum_lens), ("modem/recoil", test_recoil), ("modem/seesaw", test_seesaw), ("modem/families seesaw", test_families_seesaw), ("modem/views", test_views), ("modem/forces", test_forces), ("pipeline", test_pipeline), ("observer", test_observer), ("sides", test_sides), ("modem/action", test_action), ("modem/angular momentum", test_angular_momentum), ("modem/walk spin", test_walk_spin), ("modem/x spin", test_x_spin),

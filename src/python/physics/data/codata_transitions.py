@@ -14,6 +14,7 @@ is the centroid of 4P1/2 and 4P3/2 weighted by 2j + 1.
     rows()          every row, in the table's order, as Transition
     row(label)      one row by CODATA's label ('A7')
     edition()       the source, as one line
+    expansion_factor()  CODATA's expansion factor on these rows' uncertainties (Sec. XV)
 """
 from __future__ import annotations
 
@@ -75,3 +76,12 @@ def row(label: str) -> Transition:
 
 def edition() -> str:
     return _table()[0]['edition']
+
+
+def expansion_factor() -> float:
+    """CODATA 2022's expansion factor on the uncertainties of all 29 rows A1-A29 (and of the 25 additive corrections to
+    theory, Table XII, and the six muonic Lamb shifts, Table XIV): 1.7, chosen to bring every normalized residual of
+    its whole adjustment (R_inf, r_p, r_d and the rest fitted) to 2 or less; the initial adjustment had
+    chi^2 = 109.6 for 54 degrees of freedom (R_B = 1.42), the final 44.2 (R_B = 0.90). Read in Sec. XV of the paper
+    (arXiv:2409.03787v1), not recalled (run 2709)."""
+    return 1.7

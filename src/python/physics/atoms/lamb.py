@@ -192,16 +192,17 @@ def lamb_shift(n: int, l: int, j: float, Z: int, alpha: float, m: float, mu: flo
     return pre * (s_only - bethe_log(n, l) + moment)
 
 
-def finite_size(n: int, l: int, Z: int, alpha: float, mu: float) -> float:
-    """The proton's size on a level (eV, mu in eV): its charge spread over the rms radius r_p (CODATA) lifts an s level
-    by (2/3)(Z alpha)^4 mu^3 r_p^2/n^3 (hbar = c = 1), the field inside the charge read at |psi(0)|^2; other levels
-    not at this order."""
+def finite_size(n: int, l: int, Z: int, alpha: float, mu: float, nucleus: str = "proton") -> float:
+    """The nucleus's size on a level (eV, mu in eV): its charge spread over its own rms radius r_N (CODATA 2022: the
+    proton's for hydrogen, the deuteron's for deuterium; run 2709) lifts an s level by
+    (2/3)(Z alpha)^4 mu^3 r_N^2/n^3 (hbar = c = 1), the field inside the charge read at |psi(0)|^2; other levels not at
+    this order."""
     from physics import si
     from physics.data import codata
     if l:
         return 0.0
-    r_p = codata.value("proton rms charge radius")[0] / si.hbar_c("eV", "m")              # in 1/eV
-    return (2 / 3) * (Z * alpha)**4 * mu**3 * r_p**2 / n**3  # number: 2/3 = (2 pi/3)/pi, the charge's second moment over |psi(0)|^2's pi
+    r_n = codata.value(f"{nucleus} rms charge radius")[0] / si.hbar_c("eV", "m")            # in 1/eV
+    return (2 / 3) * (Z * alpha)**4 * mu**3 * r_n**2 / n**3  # number: 2/3 = (2 pi/3)/pi, the charge's second moment over |psi(0)|^2's pi
 
 
 def next_order(n: int, l: int, Z: int, alpha: float, m: float, mu: float) -> float:
@@ -220,16 +221,17 @@ def recoil(n: int, j: float, alpha: float, total: float, mu: float) -> float:
     return -mu * mu * (f - 1)**2 / (2 * total)
 
 
-def level_shift(n: int, l: int, j: float, Z: int, alpha: float, m: float, mu: float) -> float:
-    """what the lens mu (sech y - 1) leaves out of hydrogen's level (n, l, j), eV: the two-body recoil, the Lamb
-    shift at leading order and its next order on s levels, the proton's size, and the orders beyond (run 2704,
-    atoms.lamb_orders.beyond: two loops, alpha (Z alpha)^6, the muon's pairs, Salpeter's recoil, the radiative
-    recoil). Z = 1 (the recoil is hydrogen's)."""
+def level_shift(n: int, l: int, j: float, Z: int, alpha: float, m: float, mu: float, nucleus: str = "proton") -> float:
+    """what the lens mu (sech y - 1) leaves out of the level (n, l, j) of hydrogen (nucleus 'proton') or deuterium
+    ('deuteron'), eV: the two-body recoil, the Lamb shift at leading order and its next order on s levels, the
+    nucleus's own size, and the orders beyond (runs 2704, 2709, atoms.lamb_orders.beyond: two loops,
+    alpha (Z alpha)^6, the muon's pairs, Salpeter's recoil, the radiative recoil, CODATA 2022's eq. (30)/(31) recoil,
+    the deuteron's polarizability). Z = 1 (the recoil is the atom's of one electron)."""
     from physics.atoms import lamb_orders
     total = m * m / (m - mu)                                    # m + M from m and mu = m M/(m + M)
     return (recoil(n, j, Z * alpha, total, mu) + lamb_shift(n, l, j, Z, alpha, m, mu)
-            + next_order(n, l, Z, alpha, m, mu) + finite_size(n, l, Z, alpha, mu)
-            + lamb_orders.beyond(n, l, j, Z, alpha, m, mu))
+            + next_order(n, l, Z, alpha, m, mu) + finite_size(n, l, Z, alpha, mu, nucleus)
+            + lamb_orders.beyond(n, l, j, Z, alpha, m, mu, nucleus))
 
 
 def rydberg_scale(alpha: float, m: float) -> float:

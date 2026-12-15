@@ -167,6 +167,10 @@ CODATA_INPUTS: dict[str, tuple[str, str]] = {
     "reduced Compton wavelength": ("physics.atoms.coulomb_from_the_net:largest_step_m", "the net's step in metres"),
     "proton rms charge radius": ("physics.atoms.lamb:finite_size", "the proton's size on hydrogen's s levels "
                                                                   "(run 2703)"),
+    "deuteron rms charge radius": ("physics.atoms.lamb:finite_size", "the deuteron's size on deuterium's s levels "
+                                                                    "(run 2709)"),
+    "deuteron mass energy equivalent in MeV": ("physics.atoms.transitions:nucleus_mass", "deuterium's nucleus, its "
+                                                                                        "reduced mass (run 2708)"),
     "Rydberg constant": ("physics.atoms.lamb:rydberg_scale", "hydrogen's scale when config hydrogen_scale reads "
                                                             "'Rydberg constant' (run 2704; the default forms it from "
                                                             "alpha and m_e)"),
@@ -367,23 +371,25 @@ def _hydrogen_mu_ev() -> float:
     return m_e * m_p / (m_e + m_p)
 
 
-def _sech_at(n: int, j: float) -> float:
-    """sech y of a hydrogen level through the lens, tanh y = u its speed (modem.lens.level_speed; alpha put in)"""
+def _hydrogen_binding_ev(n: int, j: float) -> float:
+    """the lens's binding of a hydrogen level, mu (1 - sech y) at tanh y = u its speed (modem.lens.level_speed; alpha
+    put in), written mu u^2/(1 + sqrt(1 - u^2)) (atoms.transitions.lens_binding) so that differences of levels keep
+    their digits (run 2709: mu (sech y_n - sech y_1) lost 10 to 19 kHz)"""
+    from physics.atoms.transitions import lens_binding
     from physics.modem import lens
-    return 1 / math.cosh(math.atanh(lens.level_speed(n, j, float(config.get("alpha_em")))))
+    return lens_binding(_hydrogen_mu_ev(), lens.level_speed(n, j, float(config.get("alpha_em"))))
 
 
 def _hydrogen_ionization_ev() -> float:
-    """the ground's binding mu (1 - sech y), tanh y = alpha: Dirac's level through the lens (modem.lens.seen_binding)"""
-    from physics.modem import lens
-    alpha = float(config.get("alpha_em"))
-    return lens.seen_binding(_hydrogen_mu_ev(), math.atanh(lens.level_speed(1, 1 / 2, alpha)))
+    """the ground's binding mu (1 - sech y), tanh y = alpha: Dirac's level through the lens (modem.lens.seen_binding),
+    in the form that keeps its digits"""
+    return _hydrogen_binding_ev(1, 1 / 2)
 
 
 def _hydrogen_level_cm(n: int, j: float) -> float:
-    """a level of hydrogen above the ground, cm^-1: mu (sech y_nj - sech y_1s) (the lens, as test_binding's
-    lens_levels reads it)"""
-    return _hydrogen_mu_ev() * (_sech_at(n, j) - _sech_at(1, 1 / 2)) * si.convert(1, "eV", "cm^-1")
+    """a level of hydrogen above the ground, cm^-1: mu (sech y_nj - sech y_1s) (the lens), as the difference of the
+    two bindings"""
+    return (_hydrogen_binding_ev(1, 1 / 2) - _hydrogen_binding_ev(n, j)) * si.convert(1, "eV", "cm^-1")
 
 
 def _hydrogen_shift_cm(n: int, l: int, j: float) -> float:

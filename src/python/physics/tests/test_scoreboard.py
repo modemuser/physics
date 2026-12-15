@@ -301,13 +301,35 @@ def test_the_lens_gives_nists_hydrogen_levels_to_parts_in_a_million() -> None:
     assert s["within"][1] == s["count"]
 
 
+def test_the_scoreboards_hydrogen_levels_keep_their_digits_to_a_hertz() -> None:
+    """Run 2709. The scoreboard's hydrogen levels above the ground (the lens's mu (sech y_1 - sech y_n)) and its
+    ionization energy (mu (1 - sech y_1)) agree with the same law evaluated to 50 digits (mpmath) at the same speeds u
+    to better than 1 Hz; read as mu (sech y_n - sech y_1) they lost 10 to 19 kHz (run 2708)."""
+    import mpmath
+    from physics import config, si
+    from physics.data import codata
+    from physics.modem import lens
+    board = _board()
+    hz_ev = codata.value("Planck constant in eV/Hz")[0]
+    hz_cm = hz_ev * si.convert(1, "eV", "cm^-1")
+    mu, alpha = board._hydrogen_mu_ev(), float(config.get("alpha_em"))
+    with mpmath.workdps(50):
+        e = lambda n, j: mpmath.mpf(mu) * mpmath.sqrt(1 - mpmath.mpf(lens.level_speed(n, j, alpha)) ** 2)
+        assert abs(float(board._hydrogen_ionization_ev() - (mu - e(1, 0.5)))) < hz_ev
+        for n, j in ((2, 0.5), (2, 1.5), (3, 0.5), (8, 2.5), (12, 5.5)):
+            exact = (e(n, j) - e(1, 0.5)) * mpmath.mpf(si.convert(1, "eV", "cm^-1"))
+            assert abs(float(board._hydrogen_level_cm(n, j) - exact)) < hz_cm, (n, j, float(
+                board._hydrogen_level_cm(n, j) - exact) / hz_cm)
+
+
 def test_the_lamb_shift_brings_nists_hydrogen_levels_to_parts_in_ten_billion() -> None:
     """Runs 2703, 2704. Beside the lens: the lens with what it leaves out (atoms.lamb.level_shift; HYDROGEN_QED_LAWS):
     the two-body recoil, the Lamb shift of every level with the reduced mass as CODATA carries it, its next order on
     s levels, two loops, alpha (Z alpha)^6, the muon's pairs, Salpeter's recoil and the radiative recoil, the proton's
     size; the scale alpha^2 m_e/2 from alpha and m_e (config hydrogen_scale). Against the same 66 rows the rms falls
-    from the ground's Lamb shift (0.27 cm^-1) to 1.3e-5 cm^-1, the median from 2.5e-6 to 1.4e-11 (the largest 4.9e-10,
-    5d), and 31 of 66 come within NIST's error (run 2703: 27); the target, every row, stays in test_binding."""
+    from the ground's Lamb shift (0.27 cm^-1) to 1.3e-5 cm^-1, the median from 2.5e-6 to 1.28e-11 (the largest
+    4.9e-10, 5d), and 33 of 66 come within NIST's error (run 2703: 27; run 2704: 31, before the levels kept their
+    digits, run 2709); the target, every row, stays in test_binding."""
     board = _board()
     s = board.deviation_summary("NIST", board.HYDROGEN_QED_LAWS, kinds=("H I",))
     lens = board.deviation_summary("NIST", board.HYDROGEN_LAWS, kinds=("H I",))
@@ -315,7 +337,7 @@ def test_the_lamb_shift_brings_nists_hydrogen_levels_to_parts_in_ten_billion() -
     assert s["rms"] < 2e-5 < 0.2 < lens["rms"], (s, lens)
     assert s["median"] < 3e-11 and s["largest"] < 6e-10, s
     rows = [r for r in board.nist_hydrogen_rows(with_lamb=True) if r.sigma is not None]
-    assert sum(abs(r.sigma) <= 1 for r in rows) >= 31
+    assert sum(abs(r.sigma) <= 1 for r in rows) >= 33
 
 
 def main() -> int:

@@ -306,14 +306,15 @@ def lens_levels(spectrum: str, Z: int, N: int) -> list[tuple[str, str, float, fl
     mu = si.convert(m_e * nucleus / (m_e + nucleus), "MeV", "eV")
     per_cm = si.convert(1, "eV", "cm^-1")                                     # eV -> cm^-1, exact SI
     za = Z * config.get("alpha_em")
-    ground = 1 / math.cosh(math.atanh(lens.level_speed(1, 0.5, za)))
+    from physics.atoms.transitions import lens_binding                       # mu (1 - sech y), digits kept (run 2709)
+    ground = lens_binding(mu, lens.level_speed(1, 0.5, za))
     out = []
     for r in A.nist_levels(spectrum):
         m = re.fullmatch(r"(\d+)[spdfghik]", r["config"])
         if not m or not r["J"] or math.isnan(r["level"].x):
             continue
         n, j = int(m.group(1)), float(sum(__import__("fractions").Fraction(x) for x in [r["J"]]))
-        lev = mu * (1 / math.cosh(math.atanh(lens.level_speed(n, j, za))) - ground) * per_cm
+        lev = (ground - lens_binding(mu, lens.level_speed(n, j, za))) * per_cm
         out.append((r["config"], r["J"], r["level"].x, lev))
     return out
 
@@ -464,6 +465,65 @@ def test_the_protons_size_lifts_the_s_levels() -> None:
     assert lamb.finite_size(2, 1, 1, alpha, mu) == 0
 
 
+def test_each_nucleus_brings_its_own_size() -> None:
+    """Run 2709. The size term reads the nucleus's own rms charge radius (CODATA 2022): the proton's for hydrogen,
+    the deuteron's for deuterium, (2/3)(Z alpha)^4 mu^3 r_N^2/n^3; the default is the proton. At deuterium's 1S the
+    deuteron's 2.128 fm lifts by 6.4 times the proton's 1.1 MHz ((r_d/r_p)^2 with the reduced masses)."""
+    from physics.atoms import lamb, transitions as X
+    alpha, m_e, mu, per_cm = _lamb_cm()
+    r = {x: codata.value(f"{x} rms charge radius")[0] / si.hbar_c("eV", "m") for x in ("proton", "deuteron")}
+    mu_d = X.reduced_mass("D")
+    for nucleus, m_r in (("proton", mu), ("deuteron", mu_d)):
+        for n in (1, 2, 3):
+            want = (2 / 3) * alpha ** 4 * m_r ** 3 * r[nucleus] ** 2 / n ** 3
+            assert abs(lamb.finite_size(n, 0, 1, alpha, m_r, nucleus=nucleus) / want - 1) < 1e-12, (nucleus, n)
+        assert lamb.finite_size(2, 1, 1, alpha, m_r, nucleus=nucleus) == 0
+    assert lamb.finite_size(1, 0, 1, alpha, mu) == lamb.finite_size(1, 0, 1, alpha, mu, nucleus="proton")
+    assert 6.3 < lamb.finite_size(1, 0, 1, alpha, mu_d, nucleus="deuteron") / lamb.finite_size(1, 0, 1, alpha, mu) < 6.5
+    # the transitions read the deuteron's for deuterium
+    size = lambda iso: X.level_energy("1S1/2", iso, lambda n, l, j, i: lamb.finite_size(
+        n, l, 1, X.alpha(), X.reduced_mass(i), nucleus=X.NUCLEUS[i]))
+    assert X.NUCLEUS == {"H": "proton", "D": "deuteron"}
+    assert 6.3 < size("D") / size("H") < 6.5
+
+
+def _khz(x_ev: float) -> float:
+    return x_ev / codata.value("Planck constant in eV/Hz")[0] / 1e3
+
+
+def test_the_nucleus_recoil_on_p_levels_codata_2022_eq_30() -> None:
+    """Run 2709. CODATA 2022 (Mohr, Newell, Taylor, Tiesinga, Rev. Mod. Phys. 97, 025002, 2025) eq. (30): beyond
+    Barker and Glover the level of hydrogen carries (1 - d_l0)/(kappa (2l + 1)) (Z alpha)^4 m_r^3/(2 n^3 m_N^2);
+    eq. (31), deuterium (a spin-one nucleus), the same on every l, 1/(kappa (2l + 1)). Borrowed
+    (atoms.lamb_orders.nucleus_recoil). Hydrogen: 2P1/2 +2.16 kHz, 2P3/2 -1.08 kHz, 0 on s; deuterium: 1S -13.0 kHz,
+    2S an eighth of it."""
+    from physics.atoms import lamb_orders as Q, transitions as X
+    alpha, m_e, mu, per_cm = _lamb_cm()
+    big = m_e * mu / (m_e - mu)
+    p12 = _khz(Q.nucleus_recoil(2, 1, 0.5, 1, alpha, m_e, mu, big, "proton"))
+    p32 = _khz(Q.nucleus_recoil(2, 1, 1.5, 1, alpha, m_e, mu, big, "proton"))
+    assert 2.15 < p12 < 2.17, p12
+    assert abs(p32 / p12 + 0.5) < 1e-12
+    assert Q.nucleus_recoil(1, 0, 0.5, 1, alpha, m_e, mu, big, "proton") == 0
+    mu_d = X.reduced_mass("D")
+    m_d = X.nucleus_mass("D")
+    d1 = _khz(Q.nucleus_recoil(1, 0, 0.5, 1, alpha, m_e, mu_d, m_d, "deuteron"))
+    assert -13.1 < d1 < -12.9, d1
+    assert abs(_khz(Q.nucleus_recoil(2, 0, 0.5, 1, alpha, m_e, mu_d, m_d, "deuteron")) * 8 / d1 - 1) < 1e-12
+
+
+def test_the_deuterons_polarizability_codata_2022_eq_55() -> None:
+    """Run 2709. CODATA 2022 eqs. (53), (55) (in the parametrization of Yerokhin et al. 2019, as CODATA cites it):
+    the deuteron's two-photon polarizability lowers an s level by E_pol/h = -21.78(22) d_l0/n^3 kHz; borrowed
+    (atoms.lamb_orders.polarizability). Nothing on l > 0, and nothing for the proton (its alpha^5 nuclear term,
+    eq. (51), the Friar radius, is about 0.1 kHz at 1S and not in the package)."""
+    from physics.atoms import lamb_orders as Q
+    d1 = _khz(Q.polarizability(1, 0, "deuteron"))
+    assert abs(d1 + 21.78) < 1e-6, d1                     # h in eV/Hz as CODATA prints it, 2e-10
+    assert abs(_khz(Q.polarizability(2, 0, "deuteron")) * 8 / d1 - 1) < 1e-12
+    assert Q.polarizability(2, 1, "deuteron") == 0 and Q.polarizability(1, 0, "proton") == 0
+
+
 def test_the_two_body_recoil_beyond_the_reduced_mass() -> None:
     """Run 2703. The reduced mass in the lens is not the whole recoil: two bodies of masses m and M bound by Dirac's
     levels f = sech y carry, at order (Z alpha)^4 m^2/M, E = mu (f - 1) - mu^2 (f - 1)^2/(2(m + M)) (Barker and Glover
@@ -612,9 +672,9 @@ def _hydrogen() -> tuple[float, float, float, float]:
     """(the lens's 1s binding, what the lens leaves out of 1s (atoms.lamb.level_shift: the recoil, the Lamb shift to
     two loops and alpha (Z alpha)^6, Salpeter's recoil, the proton's size), NIST's ionization energy, its uncertainty)
     in eV"""
-    import math
     from physics import config
     from physics.atoms import lamb
+    from physics.atoms.transitions import lens_binding                       # mu (1 - sech y), digits kept (run 2709)
     from physics.data import nist as A
     from physics.modem import lens
     from physics.data import pdg as M
@@ -622,7 +682,8 @@ def _hydrogen() -> tuple[float, float, float, float]:
     m_e, m_p = (si.convert(M.mass(i).value, "MeV", "eV") for i in ("S003", "S016"))
     mu = m_e * m_p / (m_e + m_p)
     nist = A.ionization_energies(0)[1][1]
-    return lens.seen_binding(mu, math.atanh(alpha)), lamb.level_shift(1, 0, 0.5, 1, alpha, m_e, mu), nist.x, nist.s
+    return (lens_binding(mu, lens.level_speed(1, 0.5, alpha)), lamb.level_shift(1, 0, 0.5, 1, alpha, m_e, mu), nist.x,
+            nist.s)
 
 
 def _hydrogen_today() -> str:

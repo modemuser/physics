@@ -327,6 +327,26 @@ def _make_defaults() -> dict[str, Setting]:
                     "same walk's relativistic part)",
         ),
         Setting(
+            name="law_nucleus_recoil",
+            value={"factor": Fraction(1, 2), "on_s": {"proton": 0, "deuteron": 1}},
+            meaning="Borrowed (run 2709; CODATA 2022, Mohr, Newell, Taylor, Tiesinga, Rev. Mod. Phys. 97, 025002 (2025), eqs. "
+                    "(30), (31)): beyond Barker and Glover a level carries c/(kappa (2l + 1)) (Z alpha)^4 m_r^3/(2 n^3 m_N^2), "
+                    "c = 1 - d_l0 for the proton (spin one half), c = 1 on every l for the deuteron (spin one); "
+                    "hydrogen's 2P1/2 +2.16 kHz, 2P3/2 -1.08 kHz; deuterium's 1S -13.0 kHz",
+            kind="borrowed",
+            used_by=("atoms.lamb_orders.nucleus_recoil",),
+            to_find="the two-body walk's recoil at (Z alpha)^4 m^2/M beyond Barker and Glover, with the nucleus's spin",
+        ),
+        Setting(
+            name="law_deuteron_polarizability",
+            value={"kHz": Fraction(-2178, 100)},
+            meaning="Borrowed (run 2709; CODATA 2022 eqs. (53), (55), in the parametrization of Yerokhin et al. 2019): the "
+                    "deuteron's two-photon polarizability on deuterium's s levels, E_pol/h = -21.78(22) d_l0/n^3 kHz",
+            kind="borrowed",
+            used_by=("atoms.lamb_orders.polarizability",),
+            to_find="the deuteron's polarizability from the package's deuteron (nuclei), read at the electron's s levels",
+        ),
+        Setting(
             name="lamb_two_loop_kallen_sabry",
             value=Fraction(-82, 81),
             meaning="Put in (run 2704): the screening pairs at two loops on an s level, -82/81 of the two-loop bracket "

@@ -12,8 +12,11 @@ reduced-mass factor (mu/m)^3 (the moment's terms on l > 0 with (mu/m)^2) and the
   linearly in 1/n, beyond the last held; nothing for l >= 2 but A61 (G_SE of d levels is below 0.04, 25 Hz at 3d);
 - the muon's screening pairs: the package's own screening share (atoms.lamb.screening_share) at the muon's mass;
 - the recoil beyond Barker and Glover: Salpeter's (Z alpha)^5 m^2/M, D60 (Z alpha)^6 m^2/M, and the radiative recoil
-  alpha (Z alpha)^5 m^2/M.
-Every coefficient is in config (law_one_loop_binding, law_two_loop_binding, law_salpeter_recoil; lamb_two_loop_*).
+  alpha (Z alpha)^5 m^2/M; and CODATA 2022's eq. (30) term (Z alpha)^4 m_r^3/(2 n^3 M^2)/(kappa (2l + 1)) on l > 0
+  for the proton, on every l for the deuteron (eq. 31; run 2709);
+- the deuteron's two-photon polarizability, CODATA 2022 eq. (55), on deuterium's s levels (run 2709).
+Every coefficient is in config (law_one_loop_binding, law_two_loop_binding, law_salpeter_recoil, law_nucleus_recoil,
+law_deuteron_polarizability; lamb_two_loop_*).
 Energies in the units of m, mu, M; Z = 1 is hydrogen.
 """
 from __future__ import annotations
@@ -22,7 +25,8 @@ import math
 
 from physics import alphabet, config
 
-BORROWED_LAWS: tuple[str, ...] = ("law_one_loop_binding", "law_two_loop_binding", "law_salpeter_recoil")
+BORROWED_LAWS: tuple[str, ...] = ("law_one_loop_binding", "law_two_loop_binding", "law_salpeter_recoil",
+                                  "law_nucleus_recoil", "law_deuteron_polarizability")
 
 
 def _harmonic(n: int) -> float:
@@ -178,10 +182,34 @@ def radiative_recoil(n: int, l: int, Z: int, alpha: float, m: float, mu: float, 
     return mu ** 3 / (m * M) * alpha * za ** 5 / (half ** 2 * n ** 3) * br
 
 
-def beyond(n: int, l: int, j: float, Z: int, alpha: float, m: float, mu: float) -> float:
+def nucleus_recoil(n: int, l: int, j: float, Z: int, alpha: float, m: float, mu: float, M: float,
+                   nucleus: str = "proton") -> float:
+    """CODATA 2022 eqs. (30), (31) (Mohr, Newell, Taylor, Tiesinga, Rev. Mod. Phys. 97, 025002, 2025), the term after
+    Barker and Glover's: c/(kappa (2l + 1)) (Z alpha)^4 mu^3/(2 n^3 M^2), c = 1 - d_l0 for a spin-one-half nucleus
+    (the proton), c = 1 on every l for a spin-one nucleus (the deuteron); same units as m, mu, M"""
+    law = config.get("law_nucleus_recoil")
+    on = float(law["on_s"][nucleus]) if l == 0 else 1.0
+    return on * float(law["factor"]) * (Z * alpha) ** 4 * mu ** 3 / (n ** 3 * M * M) / (_kappa(l, j) * (2 * l + 1))
+
+
+def polarizability(n: int, l: int, nucleus: str = "proton") -> float:
+    """the nucleus's two-photon polarizability on an s level, eV: CODATA 2022 eq. (55) for the deuteron,
+    E_pol/h = c d_l0/n^3 kHz (c = -21.78, config law_deuteron_polarizability); for the proton none at this order
+    in the package (its alpha^5 nuclear term, eq. (51), is about 0.1 kHz at 1S)"""
+    if l or nucleus != "deuteron":
+        return 0.0
+    from physics import si
+    from physics.data import codata
+    khz = float(config.get("law_deuteron_polarizability")["kHz"])
+    return si.convert(khz * 1e3 * codata.value("Planck constant")[0], "J", "eV") / n ** 3        # E = h nu
+
+
+def beyond(n: int, l: int, j: float, Z: int, alpha: float, m: float, mu: float, nucleus: str = "proton") -> float:
     """everything here on the level (n, l, j): two loops, one loop at (Z alpha)^6, the muon's pairs, Salpeter's recoil
-    with its next order and the radiative recoil. Z = 1 (the recoil is hydrogen's)."""
+    with its next order, the radiative recoil, CODATA 2022's eq. (30)/(31) recoil and the nucleus's polarizability.
+    Z = 1 (the recoil is the atom's of one electron); nucleus 'proton' or 'deuteron'."""
     big = m * mu / (m - mu)                                                  # M from m and mu = m M/(m + M)
     return (two_loop(n, l, j, Z, alpha, m, mu) + one_loop_six(n, l, j, Z, alpha, m, mu)
             + muon_pairs(n, l, Z, alpha, m, mu) + salpeter(n, l, Z, alpha, m, mu, big)
-            + recoil_six(n, l, j, Z, alpha, m, mu, big) + radiative_recoil(n, l, Z, alpha, m, mu, big))
+            + recoil_six(n, l, j, Z, alpha, m, mu, big) + radiative_recoil(n, l, Z, alpha, m, mu, big)
+            + nucleus_recoil(n, l, j, Z, alpha, m, mu, big, nucleus) + polarizability(n, l, nucleus))

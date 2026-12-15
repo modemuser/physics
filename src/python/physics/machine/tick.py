@@ -38,10 +38,24 @@ HOUR = GIMEL      # ℷ, the hour, ℸ/3: a third of a day, ten ticks
 _THETA_ROW: NDArray[np.int64] = np.array(THETA, dtype=np.int64) @ CARTAN        # g = _THETA_ROW . (coordinates)
 
 
-def tick_matrix(order: Sequence[int] = STANDARD_ORDER) -> NDArray[np.int64]:
-    """W: the nine reflections once each, in the given application order (CRY-246)."""
+def applied(order: Sequence[int] = STANDARD_ORDER) -> tuple[int, ...]:
+    """The reflections the tick applies, read from config 'tick_element' at call time: the nine in the given order
+    (the tick W, E9's Coxeter element, the default), or with E9's node 0 taken back, 'eight reflections' (E8's own
+    Coxeter element c' = s_theta W when node 0 is applied last; run 2597)."""
+    from physics import config
     assert sorted(order) == list(range(9))
-    return word(order)
+    element = config.get("tick_element")
+    if element == "nine reflections":
+        return tuple(order)
+    if element == "eight reflections":
+        return tuple(k for k in order if k != 0)
+    raise ValueError(f"tick_element is 'nine reflections' or 'eight reflections', not {element!r}")
+
+
+def tick_matrix(order: Sequence[int] = STANDARD_ORDER) -> NDArray[np.int64]:
+    """W: the nine reflections once each, in the given application order (CRY-246); E8's Coxeter element under
+    config tick_element = 'eight reflections' (applied)."""
+    return word(applied(order))
 
 
 def tick_order(order: Sequence[int] = STANDARD_ORDER) -> int:
@@ -74,9 +88,14 @@ def all_orders() -> list[tuple[int, ...]]:
     return sorted(orders)
 
 
-@lru_cache(maxsize=None)
 def _powers(order: tuple[int, ...]) -> tuple[NDArray[np.int64], ...]:
-    w_mat = tick_matrix(order)
+    return _powers_of(applied(order))
+
+
+@lru_cache(maxsize=None)
+def _powers_of(reflections: tuple[int, ...]) -> tuple[NDArray[np.int64], ...]:
+    """W^0 .. W^DAY, cached on the reflections actually applied (so a change of tick_element is never stale)."""
+    w_mat = word(reflections)
     p_list: list[NDArray[np.int64]] = [I8]
     for _ in range(DAY):
         p_list.append(w_mat @ p_list[-1])
@@ -86,8 +105,7 @@ def _powers(order: tuple[int, ...]) -> tuple[NDArray[np.int64], ...]:
 def day_vector(order: Sequence[int] = STANDARD_ORDER) -> tuple[int, ...]:
     """b = sum_{t<30} W^(-t) theta, so that f(alpha) = <alpha, b> [L CRY-056].
     Standard order: (3,6,8,15,10,6,3,1), <b,b> = 30, W b = b."""
-    order = tuple(order)
-    winv = word(tuple(reversed(order)))
+    winv = word(tuple(reversed(applied(order))))
     x, b = np.array(THETA, dtype=np.int64), np.zeros(8, dtype=np.int64)
     for _ in range(DAY):
         b += x
@@ -136,10 +154,12 @@ def stack_level_after(root: Root, ticks: int, order: Sequence[int] = STANDARD_OR
     """The level by the actual action on the stack (alpha, n) of E9: s_0 sends (alpha, n) to
     (s_theta alpha, n + <alpha, theta>), the other s_k act on alpha only [L CRY-034, CRY-1348].
     Agrees with level_after on whole days; inside a day it carries the bit one tick later
-    (increment at tick t is -g_(t+1)), so the two differ by g_0 - g_t."""
+    (increment at tick t is -g_(t+1)), so the two differ by g_0 - g_t. Under tick_element = 'eight reflections' node 0
+    is not applied and the level never moves."""
     a, n = np.array(root, dtype=np.int64), 0
+    reflections = applied(order)
     for _ in range(ticks):
-        for k in order:
+        for k in reflections:
             if k == 0:
                 n += int(_THETA_ROW @ a)
             a = S[k] @ a

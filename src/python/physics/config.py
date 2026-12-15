@@ -10,6 +10,9 @@ Each entry is a `Setting(name, value, meaning, kind, used_by, to_find="", found_
 
 Modules read from `config.get(name)` rather than duplicating constants. Use `config.override(**kwargs)`
 or `config.set(name, value)` to vary any entry and watch downstream calculations move.
+A whole process can start under other string settings: PHYSICS_SET="name=value;name2=value2" in the environment,
+read once at import (e.g. PHYSICS_SET="tick_element=eight reflections" runs a test module with E8's Coxeter element
+as the tick); DEFAULTS stay as written.
 Run `python -m physics.config --ledger` for counts by kind and the borrowed-law ledger.
 """
 from __future__ import annotations
@@ -822,6 +825,16 @@ def _make_defaults() -> dict[str, Setting]:
             kind="interpretation",
             used_by=("quantum.gravity_entangles.walk_pair", "quantum.gravity_entangles.turns_at_rest"),
         ),
+        Setting(
+            name="tick_element",
+            value="nine reflections",
+            meaning="Which element of order thirty is the tick: 'nine reflections', W = s_0 s_1 ... s_8, E9's Coxeter "
+                    "element (the steady part and the clocks of 2, 3, 5 side by side); or 'eight reflections', E9's node "
+                    "taken back, c' = s_theta W, E8's own Coxeter element (the same three clocks multiplied, no steady "
+                    "part; run 2597, tests/machine/test_two_coxeter_elements)",
+            kind="interpretation",
+            used_by=("machine.tick.tick_matrix", "machine.tick.stack_level_after"),
+        ),
     ]
     for e in entries:
         assert e.kind in _VALID_KINDS, e
@@ -836,6 +849,19 @@ def _make_defaults() -> dict[str, Setting]:
 DEFAULTS: dict[str, Setting] = _make_defaults()
 SETTINGS: dict[str, Setting] = copy.deepcopy(DEFAULTS)
 _ALIASES: dict[str, str] = {"base_field": "gravity_base_field"}
+
+
+def _set_from_environment() -> None:
+    """PHYSICS_SET="name=value;name2=value2" sets string-valued settings at import (run 2597: a whole test module run
+    under another switch, e.g. PHYSICS_SET="tick_element=eight reflections"). DEFAULTS are untouched, so reset()
+    returns to them."""
+    import os
+    for item in filter(None, (s.strip() for s in os.environ.get("PHYSICS_SET", "").split(";"))):
+        name, _, value = item.partition("=")
+        SETTINGS[_ALIASES.get(name.strip(), name.strip())].value = value.strip()
+
+
+_set_from_environment()
 
 
 # ---- the price list of numbers by storey (13 Dec) -------------------------------------------------------------------
@@ -904,7 +930,7 @@ def _prices() -> dict[str, NumberClass]:
         "universe_combinations": NumberClass("whole", 1920, "1920"),
         **{n: NumberClass("switch") for n in ("lens_plane", "link_order", "world_meeting", "modem_placement", "net_potential", "coulomb_attraction", "jaynes_1s_target", "place_order",
                                                "observer_directions_continuous", "walk_turn_in_clock",
-                                               "turn_inside_each_possibility")},
+                                               "turn_inside_each_possibility", "tick_element")},
     }
 
 

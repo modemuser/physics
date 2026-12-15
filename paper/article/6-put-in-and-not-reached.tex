@@ -53,13 +53,13 @@ marks say which is which.
 
 \subsection{What is put in}
 
-\paragraph{The ledger in numbers.} The settings file holds 95 settings:
+\paragraph{The ledger in numbers.} The settings file holds 108 settings:
 \begin{equation*}
-\underbrace{47}_{\text{put in}} + \underbrace{19}_{\text{interpretations}} + \underbrace{13}_{\text{borrowed}}
-+ \underbrace{6}_{\text{found}} + \underbrace{6}_{\text{numerics}} + \underbrace{4}_{\text{given}} = 95 .
+\underbrace{53}_{\text{put in}} + \underbrace{21}_{\text{interpretations}} + \underbrace{18}_{\text{borrowed}}
++ \underbrace{6}_{\text{found}} + \underbrace{6}_{\text{numerics}} + \underbrace{4}_{\text{given}} = 108 .
 \end{equation*}
-Fifty-four carry a price: the put-ins, the given and three of the interpretations. Of these, 19 are whole, 7 rational,
-none algebraic, 6 read at the modem, 16 switches, and 6 are measured reals \mk{C}. The six measured reals are the score
+Sixty-two carry a price: the put-ins, the given and five of the interpretations. Of these, 20 are whole, 8 rational,
+none algebraic, 8 read at the modem, 20 switches, and 6 are measured reals \mk{C}. The six measured reals are the score
 to drive to zero: the fine-structure constant, the proton's mass over the electron's, the bindings of helium-4 and the
 deuteron, and the two fitted scales of the nuclear chart. Appendix~\ref{app:ledger} prints every setting.
 
@@ -71,8 +71,12 @@ deuteron, and the two fitted scales of the nuclear chart. Appendix~\ref{app:ledg
   energy (appendix~\ref{app:not-reached}) \mk{D CRY-NEW-358}; the atoms still use the measured value. The proton's mass over the electron's
   is put in as measured: in the machine the two are mirror roots of equal weight, ratio one, and no route yet gives
   the measured ratio \mk{C CRY-NEW-178}. Beyond the lens, the Lamb shift puts in the form factor's slope $11/24$, the
-  anomalous moment's $3/8$ and its next order's coefficient, and borrows the two-body recoil~\cite{barker1955}
-  (section~\ref{sec:masses-how-close}) \mk{D CRY-NEW-443}.
+  anomalous moment's $3/8$, its next order's coefficient and three two-loop coefficients, and borrows the two-body
+  recoil~\cite{barker1955}, the one- and two-loop binding coefficients and Salpeter's recoil~\cite{salpeter1952} from
+  CODATA 2010's tables~\cite{mohr2012}, and the nucleus's recoil and the deuteron's polarizability from CODATA
+  2022's~\cite{mohr2025} (section~\ref{sec:masses-how-close}) \mk{D CRY-NEW-443, CRY-NEW-444, CRY-NEW-448}. The scale of
+  hydrogen's levels, $\alpha_{\rm em}^2m_e/2$ from the measured $\alpha_{\rm em}$ and $m_e$, is a switch beside CODATA's
+  Rydberg constant, which CODATA fits chiefly from hydrogen itself.
 \item \emph{The clock and the ruler.} Gravity rests on reading the modem's shares as a clock and a ruler,
   \begin{equation*}
   ds^2 = -N^2\,dt^2 + \psi^4\,d\mathbf{x}^2,\qquad N = \frac{\alpha}{\omega},\quad \psi^2 = (2\omega)^2,
@@ -94,54 +98,62 @@ deuteron, and the two fitted scales of the nuclear chart. Appendix~\ref{app:ledg
 \end{itemize}
 The other borrowed laws are the one-loop running of couplings and of quark masses, the pole-mass step, Boltzmann's
 maximum entropy, Landauer's heat, the dimension-six proton lifetime, the spin screening law, the nuclear cluster
-formula, the two-body recoil, the textbooks' dimensionless groups and the published bound on real quantum theory~\cite{renou2021}. Found, each by its test: the $1/r$ of the kernel, the force between
+formula, the six recoil, binding and polarizability laws of hydrogen above, the textbooks' dimensionless groups and the published bound on real quantum theory~\cite{renou2021}. Found, each by its test: the $1/r$ of the kernel, the force between
 charges, the quarter turn of the thread, Pauli's antisymmetry, Born's rule and the reduced mass \mk{C}.
 
 \subsection{What is not reached}
 
-\paragraph{The expected failures.} The package's 91 targets of physics that are not reached are expected failures: 86
+\paragraph{The expected failures.} The package's 113 targets of physics that are not reached are expected failures: 108
 single targets and five that ask a whole data set. Each states its target, and its reason is the package's present
 answer. By group, in the letter's order (appendix~\ref{app:not-reached} gives each):
 \begin{itemize}
-\item \emph{The quark and family masses} (36). Every table that keeps colour triplets has Koide's $Q_K = 2/3$, as the
+\item \emph{The quark and family masses} (38). Every table that keeps colour triplets has Koide's $Q_K = 2/3$, as the
   leptons do, while the quarks ask for more moving than staying and a phase below $\sigma_e\sigma_o$; the other routes
   split the families two and one or keep two masses equal; at the neutrinos' own pairs the table gives normal ordering
   and a ratio of the splittings about seven times below the PDG's. The pairing of a family's two hands does not give
   the quarks' ratios, with one hop for colour or run to any scale; the hadrons as composites of quark roots do not give
   their masses; no uniform law gives every mass; the fused pairs give the Higgs $0.5$ per cent low and Dirac neutrinos
   far above the beta-decay limit; and no mass of the package says which neutral doublet members are light, so the
-  count of light neutrinos, four by the charges, is not the $Z$ width's three.
+  count of light neutrinos, four by the charges, is not the $Z$ width's three. The lepton mass gaps do not come from meetings over frames, and the rows within one per cent of the PDG are not within its error.
 \item \emph{The mixing} (9). No law in the package sets Cabibbo's angle~\cite{cabibbo1963}, nor the neutrinos'
   $\theta_{13}$; neither the package's own Dirac tables nor the constructions that break their reflection give a full
   quark or neutrino mixing matrix near the measured, and neither a shape of the structure nor the light neutral table of type
   one gives the ratio of the neutrino splittings.
-\item \emph{The couplings} (7). The clocks part all at once and give no order of meeting. The tick laws alone give the
+\item \emph{The couplings} (8). The clocks part all at once and give no order of meeting. The tick laws alone give the
   weak angle 5.1 per cent above CODATA's on-shell value, $\alpha_{\rm em}$ 7 per cent above and $\alpha_G$ 0.49 per cent below:
   the running and the screening from the modem to the measured scales are not in them. Gravity over charge in the
   counts is $10^{40.5}$ too strong. Single lens steps of the net come within $1.9$ and $2.5$ per cent of $\alpha_{\rm em}^{-1}$
-  and $m_p/m_e$, and no closer.
+  and $m_p/m_e$, and no closer. The machine's $1/128$ is seen at a scale 2.6 to 3.5 per cent above the Higgs field's $v/\sqrt2$.
 \item \emph{The magnetic anomalies} (4). The one-loop coefficient is not Schwinger's $1/2\pi$~\cite{schwinger1948},
   and the anomalies come out eight and a half to ten times the measured.
-\item \emph{Gravity beyond the vacuum, and the greybody factors} (4). The net's links per area depend on the normal;
-  the clock tied to the ruler forces a stress in a uniform ball and between two bodies; Page's
-  rates~\cite{page1976} need greybody factors the package does not have.
+\item \emph{Gravity beyond the vacuum, the greybody factors and the echoes} (6). The net's links per area depend on
+  the normal; the clock tied to the ruler forces a stress in a uniform ball and between two bodies; Page's
+  rates~\cite{page1976} need greybody factors the package does not have; and Abedi, Dykaar and Afshordi's
+  echoes~\cite{abedi2017}, with the remnant's spin and without, are not reached, since nothing returns from the
+  stop.
 \item \emph{The Hubble constant} (1). From $n_p\alpha_G^2 = 16\beth$ it comes out 1.6 standard errors below
   Planck's~\cite{planck2020}.
 \item \emph{Dark matter} (1). At $E_{16}$ stand eight null links, and a link set of our kind is four of them, as ours is $E_{12}$'s four. The overlap of the other link sets with ours is $16/3$, $0.2$ standard
   errors from Planck's ratio of cold dark to ordinary matter; no law of the package makes the overlap a weight, so the
   ratio is not reached and the overlap stays a lead.
-\item \emph{The nuclei} (20). Every binding of the chart within the IAEA's error stays the target. With its two fitted
+\item \emph{The nuclei} (25). Every binding of the chart within the IAEA's error stays the target. With its two fitted
   terms the chart reaches the IAEA's 2539 bindings to a median of $0.13\%$, 2387 of them within $1\%$, against
   $0.18\%$ for Weizs\"acker's five terms on the same nuclides (section~\ref{sec:masses-how-close}) \mk{D CRY-NEW-442};
   within error, which is keV and less, it lies on 21 nuclides, a mean miss of 1.7~MeV, with five shapes left: the
   valley too steep, the closures, the cusp at $N = Z$, a slow wave with size, and the count across the valley; the swap of nucleons gives the light nuclei well below their bindings; the deformation misses
   the first $2^+$ levels in five classes of nuclides and keeps the actinides' $E(4^+)/E(2^+)$ below the rigid rotor's;
-  the chart's gaps at the closures and its border against the drip line are not the measured ones.
-\item \emph{The atoms} (4). The filling in Madelung's order~\cite{madelung1936} misses seven ground multiplicities;
-  Hartree--Fock of the $p$ rows lies below NIST without correlation; hydrogen's ionization energy, with the Lamb shift
-  to its next order, lies $1.6\times10^{-9}$~eV above NIST's, against NIST's error of $10^{-11}$~eV; and 27 of
-  hydrogen's 66 levels are within NIST's error, the target being all of them: $\alpha_{\rm em}(Z\alpha_{\rm em})^6$, two
-  loops and Salpeter's recoil are not in (section~\ref{sec:masses-how-close}).
+  the chart's gaps at the closures and its border against the drip line are not the measured ones; its alpha energies of the
+  heaviest chains miss by $0.37$~MeV on average and polonium's jump across $N = 126$ by $0.4$; and a ball of the last
+  nuclei of a pulsar's mass has a radius of $16$~km, against NICER's $13$~\cite{miller2019,riley2019}.
+\item \emph{The atoms} (16). The filling in Madelung's order~\cite{madelung1936} misses seven ground multiplicities;
+  Hartree--Fock of the $p$ rows lies below NIST without correlation; the walkers on the net feel the lattice's core
+  and miss Bohr's and helium's ratios and lithium's ionization energies. Hydrogen's ionization energy, with the Lamb
+  shift to its higher orders, lies $1.2\times10^{-10}$~eV off NIST's, against NIST's error of $10^{-11}$~eV; 33 of
+  hydrogen's 66 levels are within NIST's error, the target being all of them, and what stops the rest is the scale and
+  the table, not a missing term. Of the measured transitions CODATA 2022 takes as input~\cite{mohr2025}, 7 of
+  hydrogen's 21 and 2 of deuterium's 8 lie within their errors; the Birge ratio of hydrogen's shape is $1.72$, against
+  the data's own $1.71$, and NIST's levels are in NIST's order but for three pairs that Dirac's form leaves degenerate
+  (section~\ref{sec:masses-how-close}).
 \item \emph{The data sets} (5). Every entry of the five data sets from the package within its error.
 \end{itemize}
 The charged leptons, reached by the events table (section~5), are not among them.
@@ -158,7 +170,7 @@ it, or no test that compares it) \mk{C}. The whole data set is the denominator:
 \toprule
 Data set & within error & close & missed & input & not yet & entries \\
 \midrule
-CODATA 2022~\cite{mohr2025} & 1 & 1 & 4 & 22 & 327 & 355 \\
+CODATA 2022~\cite{mohr2025} & 1 & 1 & 4 & 26 & 323 & 355 \\
 PDG~\cite{pdg2026} & 3 & 2 & 9 & 1 & 3060 & 3075 \\
 NIST~\cite{kramida2024} & 0 & 67 & 12 & 1 & 134 & 214 \\
 IAEA~\cite{iaea2026} & 21 & 1039 & 1481 & 2 & 2820 & 5363 \\

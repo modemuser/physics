@@ -430,11 +430,11 @@ LETTER_GROUPS: dict[str, tuple[str, ...]] = {
     "The mixing": ("angular_momentum", "pmns_guesses", "mixing", "mixing_broken", "pmns_tick"),
     "The couplings": ("two_ticks", "layers_sheet", "seesaw", "hydrogen", "modem"),
     "The magnetic anomalies": ("anomalous_moment",),
-    "Gravity beyond the vacuum, and the greybody factors": ("jacobson", "evaporation"),
+    "Gravity beyond the vacuum, the greybody factors and the echoes": ("jacobson", "evaporation", "echoes", "spinning"),
     "The Hubble constant": ("cosmos",),
     "Dark matter": ("higher",),
-    "The nuclei": ("force", "deformation", "chart", "established_nuclei", "rotor"),
-    "The atoms": ("valence", "field", "binding", "atom", "manybody", "feynman_kac"),
+    "The nuclei": ("force", "deformation", "chart", "established_nuclei", "rotor", "end_of_table"),
+    "The atoms": ("valence", "field", "binding", "atom", "manybody", "feynman_kac", "transitions"),
     "The data sets": ("scoreboard",),
 }
 NOT_PHYSICS = ("one_text",)

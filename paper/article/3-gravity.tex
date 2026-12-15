@@ -5,7 +5,7 @@
 % orbit equation, vartheta the orbital angle (phi is the golden ratio, chi the chronon), eta the rapidity.
 \section{Gravity}
 
-This section reads the modem's two shares as a clock and a ruler and follows that reading to its end: Schwarzschild's metric, the classical tests, the motion of two bodies at first post-Newtonian order, the limit where the clock stops, Einstein's equations from local horizons, Hawking's temperature, the evaporation of the dark sphere and Page's curve. We say at each step what is proven in Lean, what is computed and what is put in or borrowed. Three things are taken for the metric and all its tests, and what would give them is open: the reading of the shares as a clock and a ruler \mk{P CRY-640}; a harmonic excess outside a source \mk{P CRY-775}; and the metric form with geodesic motion, a borrowed law \mk{P CRY-776}. The later steps each add one more, named where it enters: two switches for two bodies, Jacobson's principle for Einstein's equations, the state regular at the stop for Hawking's temperature, and Page's typical state for his curve. Units are $G = c = \hbar = k_B = 1$.
+This section reads the modem's two shares as a clock and a ruler and follows that reading to its end: Schwarzschild's metric, the classical tests, the motion of two bodies at first post-Newtonian order, the limit where the clock stops, Einstein's equations from local horizons, Hawking's temperature, the evaporation of the dark sphere and Page's curve, and the stop itself: what arrives there freezes, no echo returns, and a spinning body drags space by its total angular momentum. We say at each step what is proven in Lean, what is computed and what is put in or borrowed. Three things are taken for the metric and all its tests, and what would give them is open: the reading of the shares as a clock and a ruler \mk{P CRY-640}; a harmonic excess outside a source \mk{P CRY-775}; and the metric form with geodesic motion, a borrowed law \mk{P CRY-776}. The later steps each add one more, named where it enters: two switches for two bodies, Jacobson's principle for Einstein's equations, a count steady in its own ticks up to the stop for Hawking's temperature, Page's typical state for his curve, and Kerr's exterior for the spinning dark sphere. Units are $G = c = \hbar = k_B = 1$.
 
 \subsection{The clock and the ruler}
 
@@ -126,6 +126,8 @@ a revolution, at every eccentricity, for $p > (6 + 2e)M$: Einstein's advance~\ci
 T(x)\,N(x) = T_\infty ,
 \]
 so $T(r) = T_\infty(2r+M)/(2r-M)$ and $T^2(1 - 2M/R) = T_\infty^2$: a static field is in thermal equilibrium at every frequency exactly when $TN$ is the same everywhere, Tolman's law~\cite{tolman1930} \mk{L CRY-111}.
+
+\paragraph{A moving body.} The count's temperature is the logarithm of a ratio of counts per unit of energy, and a count does not depend on its reader; only the energy it is read against is boosted, by the Doppler factor $D = \sqrt{1 - v^2}/(1 - v\cos\vartheta)$ for a speed $v$ and an angle $\vartheta$ from the direction of motion. A moving reader therefore sees a black body in every direction, at $T(\vartheta) = T_0D(\vartheta)$, and the inverse temperatures form the four-vector $U/T_0$, $U$ the body's four-velocity, whose invariant is $1/T_0$: a moving body keeps its rest temperature, Landsberg's answer~\cite{landsberg1966}, while Planck and Einstein's $T_0\sqrt{1 - v^2}$ and Ott's $T_0/\sqrt{1 - v^2}$~\cite{ott1963} are time components that change with the reader \mk{C CRY-NEW-505}. On the microwave sky, with FIRAS's $T_0$~\cite{fixsen2009} and the Sun's speed, the dipole is $3362.12~\mu$K against Planck's $3362.08 \pm 0.99$~\cite{planck2020}, not independent, since Planck took the speed from it; the aberration measures the speed independently, $384 \pm 140$~km/s against $370$~\cite{planck2014}. The kinematic quadrupole, $\tfrac23T_0v^2 = 2.77~\mu$K, has not been measured. Uniform motion makes no temperature; acceleration $g$ gives Unruh's $g/2\pi$ \mk{C CRY-NEW-505}.
 
 \subsection{Two bodies}
 
@@ -280,15 +282,19 @@ Near the stop $t \approx 4M\ln(x-1) = \kappa^{-1}\ln(x-1)$ and $\alpha/\omega \a
 e^{-iEt} = \Big(\frac\alpha\omega\Big)^{-iE/\kappa} .
 \]
 
-\paragraph{Through the stop.} Continued through the stop, the count has $\alpha < 0 < \omega$, as a step of the calculation and never a place a body reaches; its ratio is negative and $\ln(\alpha/\omega) = \ln|\alpha/\omega| + s\,i\pi$, a half turn one way round or the other, $s = \pm1$. The mode's two possibilities, outside and inside, at mirror ratios $x$ and $-x$, weigh
+\paragraph{From the outside alone.} Nothing is continued through the stop: no function of the package evaluates a clock, a count or a wave beyond it, and $N \ge 0$ wherever $N$ enters \mk{C CRY-NEW-503}. The rate is the clock's slope per ruler length there, $\kappa = dN/d\ell = N'/\psi^2 = 1/4M$ exactly, with $\ell$ the ruler's length. Along ingoing light the ticks an infaller has left before the stop, $\ell$, run down at $d\ell/dt = -N$, and $N/\ell \to \kappa$, so
 \[
-\mathcal P_s = \frac{\big|e^{-i(E/\kappa)(\ln x + s\,i\pi)}\big|^2}{\big|e^{-i(E/\kappa)\ln x}\big|^2} = e^{2\pi s E/\kappa} .
+\frac{d}{dt}\ln\ell \;\longrightarrow\; -\kappa, \qquad \ell \propto e^{-\kappa t}:
 \]
-With $s = +1$ the share $\mathcal P/(1+\mathcal P)$ of the leaving possibility runs to one at high $E$, and the radiated energy $\int E\,\mathcal P/(1+\mathcal P)\,dE$ grows without end. Only $s = -1$, $\mathcal P = e^{-2\pi E/\kappa}$, keeps the count finite, and its total is the Fermi integral $\pi^2T^2/12$ \mk{C CRY-NEW-424}. Taken as the mode's $\omega/\alpha$, this weight gives $1/T = \ln(\alpha/\omega) = 2\pi E/\kappa$ per unit energy, so for every $E$
+the infaller's own ticks run out as $e^{-\kappa t}$ in the outside's ticks, a finite total never used up \mk{C CRY-NEW-503}. A count steady in its own ticks, $e^{i\ell}$, is then read from outside, over all the outside's ticks, the stop approached and never passed, exactly as the reader of step~2 reads a steady turn, with $g = \kappa$:
+\[
+F(\nu) = \int dt\; e^{i\nu t}\,\exp\!\big(i\,e^{-\kappa t}\big) = \frac1\kappa\,\Gamma\Big(-\frac{i\nu}{\kappa}\Big)\,e^{\pi\nu/2\kappa}, \qquad \frac{|F(-E)|^2}{|F(E)|^2} = e^{-2\pi E/\kappa}
+\]
+\mk{C CRY-NEW-424, CRY-NEW-503}. Taken as the mode's $\omega/\alpha$, this weight gives $1/T = \ln(\alpha/\omega) = 2\pi E/\kappa$ per unit energy, so for every $E$
 \[
 T_H = \frac{\kappa}{2\pi} = \frac{1}{8\pi M}, \qquad \frac{dT_H}{dM} = -\frac{1}{8\pi M^2} < 0
 \]
-\mk{C CRY-NEW-424}: the dark sphere warms as it loses mass. The spectrum is thermal, the Fermi share $1/(e^{E/T_H} + 1)$, and the count's weight equals the reader's weight of step~2 at $g = \kappa$ for every $E$: two routes, one weight \mk{C CRY-NEW-424}. The one step this rests on is that the count passes the stop unmarked, the state regular at the horizon, Unruh's~\cite{unruh1976}. With the first law, any temperature $T = c\,\kappa$ gives $S = 2M^2/c$ and $TS = M/2$, and $S = A/4$ exactly when $c = 1/2\pi$ \mk{C CRY-NEW-424}.
+\mk{C CRY-NEW-424}: the dark sphere warms as it loses mass. The spectrum is thermal, the Fermi share $1/(e^{E/T_H} + 1)$, and the count's weight is the reader's weight of step~2 at $g = \kappa$ for every $E$: one weight, read from outside \mk{C CRY-NEW-424}. It rests on one statement: the arriving count is steady in its own ticks up to the stop, which the freeze below gives, since its own ticks converge; in standard words, Unruh's state~\cite{unruh1976}, read from the outside only. With the first law, any temperature $T = c\,\kappa$ gives $S = 2M^2/c$ and $TS = M/2$, and $S = A/4$ exactly when $c = 1/2\pi$ \mk{C CRY-NEW-424}.
 
 \subsection{Evaporation and Page's curve}
 
@@ -324,13 +330,36 @@ t_{\rm Page} = \big(1 - 2^{-3/2}\big)\,t_{\rm ev},
 \]
 and the curve over the bits' leaving times rises to $t_{\rm Page}$ and falls to nought at $t_{\rm ev}$ \mk{C CRY-NEW-424}. At the modem nothing is lost either way: modulation splits a root into its pieces on the four carriers and demodulation adds them back, exactly, for every root; the projection keeps the shares and forgets the count $B$, and with $B$, which the observer keeps, it is one to one \mk{C CRY-NEW-414}.
 
+\subsection{The stop: no echoes, and spin}
+
+\paragraph{Nothing passes the stop.} We step a wave on the package's clock: each tick a share $N/\psi^2$ of it advances and the rest waits. As $N \to 0$ it slows, about $29$ ticks for every tenfold step nearer the stop; however long it is stepped, nothing has crossed the stop and nothing has come back: all of it is held \mk{C CRY-NEW-446}. What arrives freezes, neither passing nor returning; that nothing comes back is built into the count rule, since no share turns round. The infaller's own ticks converge to a finite total never reached, while the outside's diverge, which is the statement Hawking's temperature above rests on \mk{C CRY-NEW-446, CRY-NEW-503}. A body with mass is turned back by the walk's bounded band before the stop, at $N = N_0\,m/(\pi - m) > 0$; light, $m \to 0$, is not turned back and freezes \mk{L CRY-1264; C CRY-NEW-503}.
+
+\paragraph{The ringdown, and no echoes.} Light's time on the package's clock and ruler, $t = \int\psi^2N^{-1}\,dr$, is the tortoise coordinate $r_*$; it is infinite at the stop and is not evaluated inside it. The $l = 2$ ringdown on that profile is
+\[
+M\omega = 0.37316 - 0.08922\,i
+\]
+against Leaver's $0.37367 - 0.08896\,i$~\cite{leaver1985}, to $10^{-3}$ \mk{C CRY-NEW-445}. Since the stop returns nothing, the ringdown has no echoes, as the searches of LIGO and Virgo find~\cite{westerweck2018,abbott2021} \mk{C CRY-NEW-445}. Abedi, Dykaar and Afshordi's tentative echoes after GW150914, at a delay of $0.2925 \pm 0.0092$~s~\cite{abedi2017}, are not reached: the package gives none. A reflecting surface put in one link outside the stop would give $0.25$~s without spin and $0.30$~s with the remnant's spin, its reflectivity the square root of the outside reader's weight, $e^{-\pi\omega/\kappa}$, as Oshita, Wang and Afshordi take it~\cite{oshita2020} \mk{C CRY-NEW-445}; nothing in the package places one.
+
+\paragraph{The spinning dark sphere.} A ring of the package's moving sources, each the rest field seen boosted, has the far field
+\[
+g_{t\varphi} = -\frac{2J\sin^2\vartheta}{r},
+\]
+with $J$ the ring's angular momentum and $\vartheta$ the angle from its axis: Lense and Thirring's~\cite{lense1918}, derived. For the Earth it gives Gravity Probe B's frame dragging, $39.17$~mas/yr, against general relativity's $39.2$ and the measured $37.2 \pm 7.2$~\cite{everitt2011} \mk{C CRY-NEW-446}. Close to a spinning body we put in Kerr's exterior~\cite{kerr1963}: on it the clock stops at the outer horizon $r_+$, and never when $a > M$; the $l = m = 2$ mode at GW150914's remnant spin, $a = 0.69$, is $M\omega = 0.5282 - 0.0812\,i$, within a per cent of Berti, Cardoso and Will's fit~\cite{berti2006}; and every mode decays, so the spinning dark sphere is stable \mk{C CRY-NEW-446}.
+
+\paragraph{Spin gravitates once.} The walk's step, to first order in the momentum $q$, keeps one rotation generator per axis, $\mathbf G$, with $[G_x, G_y] = iG_z$ and $\langle G_z\rangle = \langle S_z\rangle = \tfrac12$ on the walker at rest, $\mathbf S$ the walker's spin; neither the orbital $\mathbf L = \mathbf x\times\mathbf p$ alone nor $\mathbf L + 2\mathbf S$ is kept. So the conserved angular momentum is
+\[
+\mathbf J = \mathbf L + \mathbf S ,
+\]
+the spin counted once \mk{C CRY-NEW-503}. The momentum density whose first moment is that $\mathbf J$, Belinfante's $\boldsymbol\pi + \tfrac12\nabla\times\mathbf s$~\cite{belinfante1940}, sources $g_{t\varphi}$, so spin drags space one unit per unit of $\mathbf S$ as orbit does per unit of $\mathbf L$, at every mass angle: no anomalous gravitomagnetic moment, as Kobzarev and Okun found~\cite{kobzarev1962} \mk{C CRY-NEW-447, CRY-NEW-503}. The same walk's link current gives a spinning charge the magnetic moment $\mu = Qa$, $g = 2$, Kerr--Newman's as Carter found it~\cite{carter1968} \mk{C CRY-NEW-447}. With CODATA's electron, $a/M \approx 2.85\times10^{44}$ and $Q/M \approx 2.04\times10^{21}$ in these units: its clock never stops, and the electron is no dark sphere \mk{C CRY-NEW-447}. Kerr--Newman's exterior and Coulomb's $Q/r^2$ stay put in.
+
 \subsection{Not yet reached}
 
-Four targets of this section stay failing tests that state them \mk{CRY-NEW-426, CRY-NEW-424}.
+Six targets of this section stay failing tests that state them \mk{CRY-NEW-426, CRY-NEW-424, CRY-NEW-445, CRY-NEW-446}.
 \begin{itemize}
 \item \emph{One entropy per area for every local horizon.} Jacobson's $\eta$ must be one number for every local horizon. On the net the links across a flat patch per unit coordinate area are $\tfrac14\sum|v\cdot n|$ over the four pairs of links: $1$, $\sqrt2/2$ and $\sqrt3/2$ on an axis, a face diagonal and a body diagonal. Only their average over all normals, $\sqrt3/2$, the sphere's, is one number, and a local patch is flat.
 \item \emph{Two bodies held at rest.} Between two bodies there is no matter, so the equation of state asks $R_{ab}k^ak^b = 0$ there. With the summed excess $U = M_1/r_1 + M_2/r_2$ the clock part is vacuum, $R_{00} = R_{0i} = 0$ \mk{C CRY-NEW-426}; but in \eqref{eq:art-Gij} each body's own terms vanish as above and the cross terms $U_1\partial_i\partial_jU_2 + U_2\partial_i\partial_jU_1 - 3(\partial_iU_1\partial_jU_2 + \partial_iU_2\partial_jU_1) + 2\delta_{ij}\nabla U_1\!\cdot\!\nabla U_2$ are left: $R_{ij} \ne 0$, bilinear in $M_1M_2$. The bodies need a stress between them, the stress whose flux through a plane between them is Newton's force above \mk{L CRY-833}.
 \item \emph{Page's rates.} The rates of each species~\cite{page1976} need greybody factors $\Gamma_{s,l}(E)$ for spins $\tfrac12$, $1$ and $2$, the scattering off the barrier round the light circle. The package has no such scattering; its photon rate is the bound above.
+\item \emph{Echoes, with and without spin.} Abedi, Dykaar and Afshordi's delay after GW150914, $0.2925 \pm 0.0092$~s~\cite{abedi2017}, from the package within its error, for the remnant without spin and with it. What arrives at the stop freezes and nothing returns, so the package gives no echo and no delay; only a surface put in outside the stop would give one.
 \item \emph{A ball of uniform density.} Schwarzschild's interior, a uniform ball with isotropic pressure, must obey $R_{ab}k^ak^b = 8\pi(\rho + p)$ alike in every null direction. With the tied clock, $N\psi^2 = 1 - u^2$, solved for uniform density about the centre, the radial and the tangential $R_{ab}k^ak^b$ differ by $c\,r^2 + O(r^4)$ with $c \ne 0$: an anisotropic stress, so no perfect fluid of uniform density obeys the equation of state.
 \end{itemize}
 The first and the last say one thing from two sides: what is owed is the net's own focusing, not the continuum form's.

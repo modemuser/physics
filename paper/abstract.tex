@@ -38,7 +38,7 @@ Imposing $\delta Q = T\,dS$ on every local horizon gives Einstein's equations wi
 % number: 8\pi | physics.spacetime.jacobson:einstein_coefficient()
 % claim: Einstein's equations from delta Q = T dS | physics.tests.spacetime.test_jacobson::test_einstein_from_horizons
 % claim: 8 pi G | physics.tests.spacetime.test_jacobson::test_clausius_on_a_local_horizon_gives_eight_pi_G
-The count's own temperature at a horizon is Hawking's, $1/(8\pi M)$; the dark sphere, where the clock stops because no tick is empty, evaporates in $5120\pi M^3$ and its radiation follows Page's curve.
+The count's own temperature at a horizon is Hawking's, $1/(8\pi M)$; the echo-less dark sphere, where the clock stops because no tick is empty, evaporates in $5120\pi M^3$ and its radiation follows Page's curve.
 % number: 1/(8\pi M) | physics.spacetime.evaporation:crowd_hawking_temperature(1)
 % number: 5120\pi M^3 | physics.spacetime.evaporation:lifetime(1)
 % claim: Hawking's temperature | physics.tests.spacetime.test_evaporation::test_hawking_temperature_from_the_crowds_count
@@ -64,14 +64,16 @@ Taking it as the sum of the events of two, with $2/9$ as its phase, the product 
 % claim: the sum of the events of two | physics.tests.particles.test_koide_table::test_three_events_of_two_are_the_centre_and_arm_table
 % claim: the phase sigma_e sigma_o = 2/9 | physics.tests.particles.test_koide_table::test_the_phase_is_the_side_share_product_in_radians
 % claim: the lepton mass ratios | physics.tests.particles.test_koide_table::test_T3_the_lepton_mass_ratios
-Built on the measured alpha particle and deuteron with two fitted numbers, a cluster chart gives the IAEA's 2539 measured nuclear bindings to a median of 0.13\%, 2387 of them within 1\%; Dirac's levels read through the projection, with the measured fine-structure constant put in, give all 66 levels of hydrogen in NIST's table within $10^{-5}$, and to a median of $1.3\times10^{-10}$ with the Lamb shift added.
+Built on the measured alpha particle and deuteron with two fitted numbers, a cluster chart gives the IAEA's 2539 measured nuclear bindings to a median of 0.13\%, 2387 of them within 1\%; Dirac's levels read through the projection, with the measured fine-structure constant put in, give all 66 levels of hydrogen in NIST's table within $10^{-5}$, to a median of $1.3\times10^{-11}$ with the Lamb shift and its higher orders added, and, with the scale divided out, a Birge ratio of 1.72, the measurements' own being 1.71, against the hydrogen transitions CODATA takes as input.
 % number: 2539 | physics.scoreboard:deviation_summary("IAEA", (CHART_LAW,))["count"]
 % number: 0.13 | physics.scoreboard:deviation_summary("IAEA", (CHART_LAW,))["median_percent"]
 % number: 2387 | physics.scoreboard:deviation_summary("IAEA", (CHART_LAW,))["within"][0]
 % number: 1 | physics.scoreboard:deviation_summary("IAEA", (CHART_LAW,))["bands_percent"][0]
 % number: 66 | physics.scoreboard:deviation_summary("NIST", HYDROGEN_LAWS, kinds=("H I",))["count"]
 % number: 10^{-5} | physics.scoreboard:deviation_summary("NIST", HYDROGEN_LAWS, kinds=("H I",))["largest"]
-% number: 1.3\times10^{-10} | physics.scoreboard:deviation_summary("NIST", HYDROGEN_QED_LAWS, kinds=("H I",))["median"]
+% number: 1.3\times10^{-11} | physics.scoreboard:deviation_summary("NIST", HYDROGEN_QED_LAWS, kinds=("H I",))["median"]
+% number: 1.72 | physics.atoms.transitions:birge_shape("H")
+% number: 1.71 | physics.atoms.transitions:birge_data()
 % claim: the chart's bindings | physics.tests.test_scoreboard::test_the_chart_gives_iaeas_bindings_to_a_median_deviation_under_a_fifth_of_a_per_cent
 % claim: the chart's two fitted numbers | physics.tests.nuclei.test_chart::test_the_chart_beside_weizsaecker_on_the_same_nuclides
 % claim: hydrogen's levels in NIST's table | physics.tests.test_scoreboard::test_the_lens_gives_nists_hydrogen_levels_to_parts_in_a_million

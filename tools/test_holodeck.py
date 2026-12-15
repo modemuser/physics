@@ -1,13 +1,19 @@
 #!/usr/bin/env python3
-"""Tests for the rebuilt holodeck (tests first: run red before building holodeck/).
+"""Tests for the holodeck (tests first: run red before building holodeck/).
 
 Checks:
-  (a) Every data file in site/holodeck/data/ equals the physics package's output on this commit, recomputed here.
+  (a) Every Batch 11 view data file in site/holodeck/data/ equals the physics package's output on this commit.
   (b) Every view's address resolves, and every cell of physics.cheatsheet that names a test has a view or its formula
       and source (and empty cells stay empty).
-  (c) No external URL in the holodeck's files apart from the shared site chrome (ANALYTICS_HEAD, SITE_BASE_URL, REPO_URL).
+  (c) No external URL in the holodeck's files apart from the shared site chrome (MATHJAX_HEAD, ANALYTICS_HEAD,
+      SITE_BASE_URL, REPO_URL).
   (d) check_site_nav passes on holodeck/index.html, and SITE_SECTIONS['see'] keeps its two entries.
   (e) True-width 390px phone screenshot helpers behave as specified.
+  (f) Every picture's data file (all 17 live views) equals the package's output on this commit, recomputed here.
+  (g) Every filled cell is mapped to a picture kind or to formula-only, matching STORYBOARD.md and CELL_MAP in build.py.
+  (h) No physics in holodeck.js: Math.cos/Math.sin/Math.sqrt may only draw (rotate a view or draw a circle), each
+      listed with its reason in a comment and checked against the allowlist.
+  (i) Every formula is typeset (MathJax head present; no raw sum, sqrt, ^, \\ outside math, and clean rendered HTML).
 """
 from __future__ import annotations
 
@@ -26,11 +32,23 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 sys.path.insert(0, os.path.join(ROOT, "src", "python"))
 
-from physics import cheatsheet as C, codata, e8, particles, si, spacetime  # noqa: E402
-from physics.e8 import lattice  # noqa: E402
+from physics import alphabet, cheatsheet as C, codata, config, e8, particles, quantum, si, spacetime, storeys  # noqa: E402
+from physics.atoms import measured as AM  # noqa: E402
+from physics.e8 import first_numbers as FN, lattice, series as ES  # noqa: E402
 from physics.machine import reflect, tick  # noqa: E402
-from physics.modem import links as L, modem as MM, modulation as Mo, projection as P, screening as SC  # noqa: E402
-from physics.particles import measured as PM  # noqa: E402
+from physics.modem import (  # noqa: E402
+    lens,
+    links as L,
+    modem as MM,
+    modulation as Mo,
+    projection as P,
+    rolling_triangle as RT,
+    screening as SC,
+)
+from physics.nuclei import measured as NM  # noqa: E402
+from physics.particles import koide_table as KT, measured as PM  # noqa: E402
+from physics.spacetime import evaporation as EV, gravity as G, jacobson as JB  # noqa: E402
+from physics.thermo import entropy as TE, modem_information as MI  # noqa: E402
 
 FIVE_VIEWS: tuple[tuple[str, str, str], ...] = (
     ("time", "holon", "time__holon.json"),
@@ -39,6 +57,23 @@ FIVE_VIEWS: tuple[tuple[str, str, str], ...] = (
     ("light", "screen", "light__screen.json"),
     ("charge", "lens", "charge__lens.json"),
 )
+
+NEW_TWELVE_VIEWS: tuple[tuple[str, str, str], ...] = (
+    ("share-chi", "holon", "climb__zoom.json"),
+    ("daleth-day", "waves", "daleth-day__waves.json"),
+    ("const-lepton-ratios", "waves", "const-lepton-ratios__waves.json"),
+    ("gimel-hour", "waves", "gimel-hour__waves.json"),
+    ("gravity", "statistical", "gravity__statistical.json"),
+    ("gravity", "einstein", "gravity__einstein.json"),
+    ("mass", "holon", "mass__holon.json"),
+    ("gravity", "projection", "gravity__projection.json"),
+    ("mass", "lens", "mass__lens.json"),
+    ("time", "E4", "time__E4.json"),
+    ("light", "quantum", "light__quantum.json"),
+    ("const-hbar", "lens", "const-hbar__lens.json"),
+)
+
+ALL_PRIMARY_VIEWS = FIVE_VIEWS + NEW_TWELVE_VIEWS
 
 
 def _load_json(site_dir: str, rel: str) -> dict:
@@ -197,13 +232,12 @@ def test_b_addresses_and_cheatsheet_coverage(site_dir: str) -> None:
     assert len(sheet["cells"]) == len(big_rows) * len(C.BIG_COLUMNS) == 1056
 
     index_html = open(os.path.join(site_dir, "holodeck", "index.html"), encoding="utf-8").read()
-    assert len(sheet["views"]) == len(FIVE_VIEWS)
-    for row, col, fname in FIVE_VIEWS:
+    for row, col, fname in ALL_PRIMARY_VIEWS:
         addr = f"{row}/{col}"
         assert addr in sheet["views"], f"missing view {addr}"
         assert sheet["views"][addr]["data_file"] == fname
         cell = sheet["cells"][addr]
-        assert cell["kind"] == "view", (addr, cell)
+        assert cell["picture_kind"] in hb.PICTURE_KINDS, (addr, cell)
         assert cell["data_file"] == fname
         assert os.path.isfile(os.path.join(site_dir, "holodeck", "data", fname))
         assert f'href="#{addr}"' in index_html or f"href='#{addr}'" in index_html, f"missing link #{addr} in index.html"
@@ -229,7 +263,7 @@ def test_b_addresses_and_cheatsheet_coverage(site_dir: str) -> None:
 
 
 def test_c_no_external_urls(site_dir: str) -> None:
-    from site_common import ANALYTICS_HEAD, REPO_URL, SITE_BASE_URL  # noqa: E402
+    from site_common import ANALYTICS_HEAD, MATHJAX_HEAD, REPO_URL, SITE_BASE_URL  # noqa: E402
 
     hdir = os.path.join(site_dir, "holodeck")
     for fn in ("holodeck.js", "holodeck.css"):
@@ -245,7 +279,7 @@ def test_c_no_external_urls(site_dir: str) -> None:
             assert not re.search(r"https?://", txt, re.I), f"external URL in data/{fn}"
 
     idx = open(os.path.join(hdir, "index.html"), encoding="utf-8").read()
-    stripped = idx.replace(ANALYTICS_HEAD, "").replace(SITE_BASE_URL, "").replace(REPO_URL, "")
+    stripped = idx.replace(MATHJAX_HEAD, "").replace(ANALYTICS_HEAD, "").replace(SITE_BASE_URL, "").replace(REPO_URL, "")
     m = re.search(r"https?://\S+", stripped, re.I)
     assert m is None, f"unexpected external URL in holodeck/index.html: {m.group(0)}"
 
@@ -280,6 +314,317 @@ def test_e_screenshot_tool_helpers() -> None:
     assert site_shots.add_theme_param("index.html", "light") == "index.html?theme=light"
 
 
+def test_f_all_picture_data_recomputation(site_dir: str) -> None:
+    import holodeck.build as hb  # noqa: E402
+
+    _, fresh_views = hb.compute_all_data()
+    for row, col, fname in ALL_PRIMARY_VIEWS:
+        addr = f"{row}/{col}"
+        assert addr in fresh_views, f"missing {addr} in compute_all_data()"
+        disk = _load_json(site_dir, fname)
+        assert disk == fresh_views[addr], f"{fname} differs from fresh build"
+
+    # 1. Climb (share-chi/holon -> climb__zoom.json)
+    cz = _load_json(site_dir, "climb__zoom.json")
+    assert [round(r, 9) for r in cz["e8"]["radii"]] == [round(r, 9) for r in lattice.coxeter_orbit_radii()]
+    assert len(cz["e8"]["roots"]) == 240
+    assert cz["e9"]["carrier_ids"] == list(Mo.CARRIERS)
+    assert cz["e12"]["links_e12"] == [list(v) for v in spacetime.null_links(12)]
+    for j, row in enumerate(cz["e12"]["screen_links"]):
+        exp_col = [float(x) for x in MM.SCREEN_LINKS[:, j]]
+        assert max(abs(a - b) for a, b in zip(row, exp_col)) < 1e-12
+
+    # 2. Block 2x3x5 (daleth-day/waves -> daleth-day__waves.json)
+    bk = _load_json(site_dir, "daleth-day__waves.json")
+    assert bk["dims"] == [2, 3, 5] and bk["day"] == 30
+    assert len(bk["cells"]) == 30
+    coords = {(c["m2"], c["m3"], c["m5"]) for c in bk["cells"]}
+    assert len(coords) == 30
+    for c in bk["cells"]:
+        t = c["t"]
+        assert (c["m2"], c["m3"], c["m5"]) == (t % 2, t % 3, t % 5)
+    for item in bk["roots"]:
+        rt = tuple(item["root"])
+        assert tuple(item["bits"]) == tick.bits(rt)
+        br_exp = Mo.brightness(rt)
+        for d in Mo.CARRIERS:
+            got_b = item["brightness"][str(d)]
+            assert Fraction(got_b["num"], got_b["den"]) == br_exp[d]
+        if item["key"] == "W":
+            assert set(item["active_clocks"]) == {2}
+        elif item["key"] == "gluon":
+            assert set(item["active_clocks"]) == {3}
+        elif item["key"] == "ring":
+            assert set(item["active_clocks"]) == {5}
+        elif item["key"] == "e^c":
+            assert set(item["active_clocks"]) == {1, 5}
+        elif item["key"] == "X":
+            assert set(item["active_clocks"]) == {1, 2, 3}
+        elif item["key"] == "L":
+            assert set(item["active_clocks"]) == {1, 2, 5}
+        elif item["key"] == "d^c":
+            assert set(item["active_clocks"]) == {1, 3, 5}
+        elif item["key"] == "Q":
+            assert set(item["active_clocks"]) == {1, 2, 3, 5}
+
+    # 3. Koide wheel (const-lepton-ratios/waves -> const-lepton-ratios__waves.json)
+    kw = _load_json(site_dir, "const-lepton-ratios__waves.json")
+    T_lep = KT.table("leptons")
+    stay_exp = float(KT.staying_weight(T_lep).evalf())
+    move_exp = float(KT.moving_weight(T_lep).evalf())
+    assert abs(kw["staying_weight"] - stay_exp) < 1e-12
+    assert abs(kw["moving_weight"] - move_exp) < 1e-12
+    assert abs(stay_exp - move_exp) < 1e-12
+    assert abs(kw["Q"] - float(KT.koide_q(T_lep).evalf())) < 1e-12
+    assert abs(kw["Q"] - 2.0 / 3.0) < 1e-12
+    assert kw["heaviest_mode"] == KT.heaviest_mode("leptons")
+    shares_exp = KT.mass_state_shares("leptons")
+    assert np.max(np.abs(np.array(kw["state_shares"]) - shares_exp)) < 1e-12
+    assert abs(kw["delta_leptons"] - float(KT.phase("leptons"))) < 1e-12
+    m_pdg = [PM.mass(k).value for k in ("S003", "S004", "S035")]
+    assert max(abs(a - b) for a, b in zip(kw["measured_masses_MeV"], m_pdg)) < 1e-9
+    assert len(kw["delta_steps"]) >= 25
+    for st in kw["delta_steps"]:
+        T_d = KT.events_table(st["delta"])
+        ev = sorted(np.linalg.eigvalsh(np.array(T_d.evalf().tolist(), dtype=complex)) ** 2)
+        assert max(abs(a - b) for a, b in zip(st["masses"], ev)) < 1e-9
+        assert abs(st["Q"] - 2.0 / 3.0) < 1e-12
+
+    # 4. Rolling triangle (gimel-hour/waves -> gimel-hour__waves.json)
+    rt_d = _load_json(site_dir, "gimel-hour__waves.json")
+    assert rt_d["rolling_power"] == RT.rolling_power() == 16
+    assert rt_d["period"] == len(RT.cell_orbit()) == 15
+    assert rt_d["cycle"] == list(RT.cycle())
+    assert len(rt_d["steps"]) == 15
+    for s, st in enumerate(rt_d["steps"]):
+        assert st["step"] == s
+        assert [tuple(c) for c in st["corners"]] == list(RT.corners(s))
+        assert sorted(st["occupied"]) == sorted(RT.occupied(s))
+        assert sorted(st["empty"]) == sorted(RT.empty(s))
+    final_counts = rt_d["steps"][-1]["visit_counts"]
+    for p_str, col_map in final_counts.items():
+        for c_str, cnt in col_map.items():
+            assert cnt == 3, (p_str, c_str, cnt)
+
+    # 5. Hawking evaporation and Page curve (gravity/statistical -> gravity__statistical.json)
+    ev_d = _load_json(site_dir, "gravity__statistical.json")
+    assert abs(ev_d["page_time_share"] - EV.page_time_share()) < 1e-12
+    assert abs(ev_d["page_time_share"] - (1.0 - 2.0 ** (-1.5))) < 1e-12
+    assert abs(ev_d["lifetime_over_turn"] - float(EV.lifetime_over_turn(Fraction(1)))) < 1e-12
+    t_evap_1 = EV.lifetime(Fraction(1))
+    for pt in ev_d["mass_curve"]:
+        exp_m = EV.mass_at(Fraction(1), pt["t_norm"] * t_evap_1)
+        assert abs(pt["m_norm"] - exp_m) < 1e-9
+    for n_str, p_pts in ev_d["page_curves"].items():
+        n_bits = int(n_str)
+        M0, bt = EV.bit_times(n_bits)
+        t_tot = EV.lifetime(M0)
+        assert len(p_pts) == len(bt) == n_bits + 1
+        for got, (tk, sk) in zip(p_pts, bt):
+            assert abs(got["t_norm"] - tk / t_tot) < 1e-9
+            assert abs(got["S_bits"] - float(sk) / math.log(2.0)) < 1e-9
+
+    # 6. Jacobson local horizons (gravity/einstein -> gravity__einstein.json)
+    jb_d = _load_json(site_dir, "gravity__einstein.json")
+    assert abs(jb_d["einstein_coeff"] - JB.einstein_coefficient()) < 1e-12
+    assert abs(jb_d["eight_pi"] - 4.0 * alphabet.turn()) < 1e-12
+    assert abs(jb_d["eta"] - JB.local_horizon(1.0).eta) < 1e-12
+    assert abs(jb_d["mean_flux"] - JB.mean_link_flux_per_area()) < 1e-12
+    by_lbl = {d["label"]: d for d in jb_d["directions"]}
+    assert abs(by_lbl["axis (1,0,0)"]["flux"] - JB.link_flux_per_area((1, 0, 0))) < 1e-12
+    assert abs(by_lbl["face (1,1,0)"]["flux"] - JB.link_flux_per_area((1, 1, 0))) < 1e-12
+    assert abs(by_lbl["body (1,1,1)"]["flux"] - JB.link_flux_per_area((1, 1, 1))) < 1e-12
+    for tr in jb_d["ray_bundles"]:
+        exp_da = JB.focusing(tr["R_kk"], tr["lam0"])
+        assert abs(tr["delta_A"] - exp_da) < 1e-12
+        exp_dq = JB.flux_across(tr["T_kk"], 1.0, tr["lam0"])
+        assert abs(tr["delta_Q"] - exp_dq) < 1e-12
+
+    # 7. Seesaw of 240 roots (mass/holon -> mass__holon.json)
+    mh = _load_json(site_dir, "mass__holon.json")
+    assert len(mh["roots"]) == 240
+    for item in mh["roots"]:
+        rt = tuple(item["root"])
+        ev, od = reflect.sides(rt)
+        assert item["E_e"] == ev and item["E_o"] == od
+        assert item["E"] == ev + od and item["p"] == ev - od
+        assert item["m2"] == 4 * ev * od
+        assert abs(item["u"] - (ev - od) / (ev + od)) < 1e-12
+
+    # 8. Schwarzschild clock, ruler, and inversion (gravity/projection -> gravity__projection.json)
+    gp = _load_json(site_dir, "gravity__projection.json")
+    assert gp["horizon_rho_over_M"] == 0.5
+    for pt in gp["curve"]:
+        rho = Fraction(pt["rho_over_M"]).limit_denominator(10 ** 6)
+        assert abs(pt["N"] - float(G.clock(Fraction(1), rho))) < 1e-6
+        assert abs(pt["psi2"] - float(G.ruler(Fraction(1), rho))) < 1e-6
+        assert abs(pt["R_over_M"] - float(G.areal_radius(Fraction(1), rho))) < 1e-5
+        assert abs(pt["mirror_rho_over_M"] - 1.0 / (4.0 * float(rho))) < 1e-6
+
+    # 9. Lens in depth (mass/lens -> mass__lens.json)
+    ml = _load_json(site_dir, "mass__lens.json")
+    for pt in ml["curve"]:
+        y = pt["y"]
+        for d in (1, 2, 3, 5):
+            assert abs(pt["weights"][str(d)] - lens.focus_weight(d, y)) < 1e-12
+        assert abs(pt["entropy"] - TE.lens_entropy(y)) < 1e-12
+        assert abs(pt["fisher"] - MI.depth_fisher(y)) < 1e-12
+
+    # 10. E-series ladder (time/E4 -> time__E4.json)
+    te4 = _load_json(site_dir, "time__E4.json")
+    assert len(te4["storeys"]) == 17
+    for st in te4["storeys"]:
+        n = st["n"]
+        assert st["det"] == int(ES.det_exact(n))
+        if n <= 8:
+            assert st["pos_roots"] == int(ES.positive_real_roots(n, 40))
+        if n >= 10:
+            assert abs(st["salem_lambda"] - float(ES.stretch_exact(n))) < 1e-6
+    births_exp = {
+        "phi": FN.first_storey(5),
+        "sqrt2": FN.first_storey(2),
+        "sqrt3": FN.first_storey(3),
+        "pi": int(FN.NUMBERS["pi"][0][1:]),
+        "ln2": int(FN.NUMBERS["ln2"][0][1:]),
+        "e": int(FN.NUMBERS["e"][0][1:]),
+    }
+    for b in te4["births"]:
+        assert b["storey"] == births_exp[b["key"]]
+
+    # 11. Bell pair correlation & CHSH (light/quantum -> light__quantum.json)
+    lq = _load_json(site_dir, "light__quantum.json")
+    eighth = alphabet.turn() / 8.0
+    assert abs(lq["chsh_optimal"] - quantum.chsh(0.0, eighth, eighth / 2.0, -eighth / 2.0)) < 1e-12
+    assert abs(lq["chsh_optimal"] - 2.0 * math.sqrt(2.0)) < 1e-12
+    assert lq["local_bound"] == quantum.local_bound()
+    for pt in lq["curve"]:
+        assert abs(pt["corr"] - quantum.correlation(0.0, pt["angle_rad"])) < 1e-12
+
+    # 12. Hydrogen-like levels vs NIST (const-hbar/lens -> const-hbar__lens.json)
+    hl = _load_json(site_dir, "const-hbar__lens.json")
+    m_e, m_p, m_n = (PM.mass(i).value for i in ("S003", "S016", "S017"))
+    per_cm = si.convert(1, "eV", "cm^-1")
+    alpha_val = config.get("alpha_em")
+    total_levels = 0
+    for ion in hl["ions"]:
+        Z, N = ion["Z"], ion["N"]
+        nucleus = m_p if N == 0 else Z * m_p + N * m_n - NM.binding(Z, N)
+        mu = si.convert(m_e * nucleus / (m_e + nucleus), "MeV", "eV")
+        za = Z * alpha_val
+        ground = 1.0 / math.cosh(math.atanh(lens.level_speed(1, 0.5, za)))
+        total_levels += ion["total_count"]
+        for lv in ion["levels"]:
+            exp_lens = mu * (1.0 / math.cosh(math.atanh(lens.level_speed(lv["n"], lv["j"], za))) - ground) * per_cm
+            assert abs(lv["lens_cm1"] - exp_lens) < 1e-6
+    assert total_levels == 386
+
+
+def _parse_storyboard_cell_map() -> dict[str, tuple[str, str]]:
+    sb_path = os.path.join(ROOT, "holodeck", "STORYBOARD.md")
+    assert os.path.isfile(sb_path), "missing holodeck/STORYBOARD.md"
+    txt = open(sb_path, encoding="utf-8").read()
+    m = re.search(r"### Cell map\s*\n+\|\s*address\s*\|\s*kind\s*\|\s*detail\s*\|\s*\n\|[-| ]+\|\s*\n(.*?)(?:\n---|\Z)", txt, re.S)
+    assert m is not None, "STORYBOARD.md missing '### Cell map' markdown table"
+    out: dict[str, tuple[str, str]] = {}
+    for line in m.group(1).strip().splitlines():
+        line = line.strip()
+        if not line.startswith("|"):
+            continue
+        parts = [p.strip() for p in line.strip("|").split("|")]
+        assert len(parts) == 3, f"malformed cell map row: {line}"
+        addr, kind, detail = parts
+        out[addr] = (kind, detail)
+    return out
+
+
+def test_g_storyboard_and_cell_map(site_dir: str) -> None:
+    import holodeck.build as hb  # noqa: E402
+
+    sb_map = _parse_storyboard_cell_map()
+    sheet = _load_json(site_dir, "sheet.json")
+    filled = {addr for addr, cell in sheet["cells"].items() if cell["kind"] in ("view", "formula")}
+    assert len(filled) == 659
+    assert set(sb_map) == filled, (
+        f"STORYBOARD.md cell map mismatch: missing={sorted(filled - set(sb_map))[:5]}, "
+        f"extra={sorted(set(sb_map) - filled)[:5]}"
+    )
+    assert set(hb.CELL_MAP) == filled, (
+        f"build.py CELL_MAP mismatch: missing={sorted(filled - set(hb.CELL_MAP))[:5]}, "
+        f"extra={sorted(set(hb.CELL_MAP) - filled)[:5]}"
+    )
+
+    data_dir = os.path.join(site_dir, "holodeck", "data")
+    for addr in sorted(filled):
+        sb_kind, sb_detail = sb_map[addr]
+        bm = hb.CELL_MAP[addr]
+        assert sb_kind == bm["kind"], f"kind mismatch at {addr}: STORYBOARD={sb_kind}, build.py={bm['kind']}"
+        if bm["kind"] == "formula-only":
+            assert bm.get("reason") and sb_detail, f"missing formula-only reason at {addr}"
+        else:
+            assert bm["kind"] in hb.PICTURE_KINDS, f"unknown picture kind at {addr}: {bm['kind']}"
+            assert bm.get("data_file"), f"missing data_file at {addr}"
+            assert os.path.isfile(os.path.join(data_dir, bm["data_file"])), f"missing {bm['data_file']} for {addr}"
+        cell = sheet["cells"][addr]
+        assert cell["picture_kind"] == bm["kind"]
+
+
+def test_h_no_physics_in_js(site_dir: str) -> None:
+    """Any Math.cos / Math.sin / Math.sqrt in holodeck.js may only draw (rotate a view or draw a circle/pixel)."""
+    for fp in (
+        os.path.join(ROOT, "holodeck", "holodeck.js"),
+        os.path.join(site_dir, "holodeck", "holodeck.js"),
+    ):
+        assert os.path.isfile(fp), f"missing {fp}"
+        txt = open(fp, encoding="utf-8").read()
+        allow_block = re.search(r"JS_DRAW_MATH_ALLOWLIST:(.*?)\*/", txt, re.S)
+        assert allow_block is not None, f"missing JS_DRAW_MATH_ALLOWLIST header comment in {fp}"
+        listed_reasons = [ln.strip(" *-\t") for ln in allow_block.group(1).splitlines() if ":" in ln]
+        assert listed_reasons, f"empty JS_DRAW_MATH_ALLOWLIST in {fp}"
+
+        banned_math = re.compile(r"\bMath\.(?:exp|tan|tanh|sinh|cosh|asin|acos|atan|atan2|pow|log)\b")
+        draw_math = re.compile(r"\bMath\.(?:cos|sin|sqrt)\b")
+        for lineno, line in enumerate(txt.splitlines(), 1):
+            stripped = line.strip()
+            if stripped.startswith(("/*", "*", "//")):
+                continue
+            mb = banned_math.search(line)
+            assert mb is None, f"{fp}:{lineno}: physics Math call {mb.group(0)} not allowed in JS: {line.strip()}"
+            if draw_math.search(line):
+                md = re.search(r"//\s*DRAW-ONLY:\s*(.+)$", line)
+                assert md is not None, f"{fp}:{lineno}: Math.cos/sin/sqrt must carry '// DRAW-ONLY: <reason>': {line.strip()}"
+                reason = md.group(1).strip()
+                assert any(reason in lr or lr.split(":", 1)[-1].strip() in reason for lr in listed_reasons), (
+                    f"{fp}:{lineno}: DRAW-ONLY reason {reason!r} not listed in JS_DRAW_MATH_ALLOWLIST"
+                )
+
+
+def test_i_every_formula_typeset(site_dir: str) -> None:
+    from site_common import MATHJAX_HEAD  # noqa: E402
+
+    idx = open(os.path.join(site_dir, "holodeck", "index.html"), encoding="utf-8").read()
+    assert MATHJAX_HEAD.strip() in idx, "holodeck/index.html missing site MATHJAX_HEAD"
+
+    sheet = _load_json(site_dir, "sheet.json")
+    raw_html_re = re.compile(
+        r"\b(?:sum|sqrt|binom|frac|tfrac|dfrac|prod|int|oint|mathrm|operatorname|text|mathbb|mathbf|boldsymbol|rm|perp|langle|rangle|uparrow|downarrow|dagger)\b|\^|\\"
+    )
+    raw_outside_math_re = re.compile(r"\b(?:sum|sqrt)\b|\^|\\")
+    for addr, cell in sheet["cells"].items():
+        if cell["kind"] not in ("view", "formula"):
+            continue
+        for field in ("math_html", "const_html"):
+            plain = re.sub(r"<[^>]+>", "", cell.get(field) or "")
+            m = raw_html_re.search(plain)
+            assert m is None, f"{addr} {field} has untypeset token {m.group(0)!r}: {plain}"
+        for field in ("math_tex", "const_tex"):
+            assert field in cell, f"{addr} missing {field}"
+            tex = cell[field] or ""
+            assert tex.count("$") % 2 == 0, f"{addr} {field} has unbalanced $ delimiters: {tex}"
+            outside = re.sub(r"\$[^$]*\$", " ", tex)
+            m2 = raw_outside_math_re.search(outside)
+            assert m2 is None, f"{addr} {field} has raw token {m2.group(0)!r} outside math: {tex}"
+
+
 def main() -> int:
     site_dir = os.path.join(ROOT, "site")
     tests = [
@@ -288,6 +633,10 @@ def main() -> int:
         ("test_c_no_external_urls", lambda: test_c_no_external_urls(site_dir)),
         ("test_d_site_nav_compliance", lambda: test_d_site_nav_compliance(site_dir)),
         ("test_e_screenshot_tool_helpers", test_e_screenshot_tool_helpers),
+        ("test_f_all_picture_data_recomputation", lambda: test_f_all_picture_data_recomputation(site_dir)),
+        ("test_g_storyboard_and_cell_map", lambda: test_g_storyboard_and_cell_map(site_dir)),
+        ("test_h_no_physics_in_js", lambda: test_h_no_physics_in_js(site_dir)),
+        ("test_i_every_formula_typeset", lambda: test_i_every_formula_typeset(site_dir)),
     ]
     failed = 0
     for name, fn in tests:

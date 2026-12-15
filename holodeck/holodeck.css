@@ -70,7 +70,7 @@ body.hd-in-cell .hd-depth-rail {
 
 .hd-view-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
   gap: 0.65rem;
 }
 
@@ -252,6 +252,10 @@ body.hd-in-cell .hd-depth-rail {
   font-weight: 600;
 }
 
+.hd-kind-pic a {
+  color: var(--fg);
+}
+
 .hd-kind-na {
   background: var(--bg);
   color: var(--muted);
@@ -270,15 +274,24 @@ body.hd-in-cell .hd-depth-rail {
   text-align: center;
 }
 
-.hd-badge-view {
+.hd-badge-view,
+.hd-badge-pic {
   display: inline-block;
   font: 13px/1.1 var(--font-ui);
   font-weight: 700;
   padding: 0.08rem 0.28rem;
   border-radius: 2px;
+  margin-right: 0.25rem;
+}
+
+.hd-badge-view {
   background: var(--acc);
   color: var(--bg);
-  margin-right: 0.25rem;
+}
+
+.hd-badge-pic {
+  border: 1px solid var(--acc);
+  color: var(--acc);
 }
 
 .hd-is-hidden {
@@ -392,6 +405,15 @@ body.hd-in-cell .hd-depth-rail {
   margin: 0 0 0.45rem;
 }
 
+.hd-guide-line {
+  font: 14px/1.5 var(--font-ui);
+  color: var(--fg);
+  background: var(--bg);
+  border-left: 3px solid var(--acc);
+  padding: 0.4rem 0.7rem;
+  margin: 0.45rem 0 0.5rem;
+}
+
 .hd-stage-meta {
   display: flex;
   flex-wrap: wrap;
@@ -412,19 +434,32 @@ body.hd-in-cell .hd-depth-rail {
 .hd-controls label {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.4rem;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .hd-controls select,
 .hd-controls input[type="range"] {
   font: 13.5px/1.3 var(--font-ui);
   max-width: 100%;
+  min-width: 0;
+}
+
+/* Canvas + formula-beside-it responsive layout */
+.hd-pic-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 285px);
+  gap: 0.9rem;
+  align-items: start;
+  margin-bottom: 0.8rem;
 }
 
 .hd-canvas-wrap {
   width: 100%;
   max-width: 100%;
-  margin-bottom: 0.8rem;
+  min-width: 0;
 }
 
 .hd-canvas {
@@ -434,6 +469,45 @@ body.hd-in-cell .hd-depth-rail {
   border: 1px solid var(--line);
   border-radius: 3px;
   background: var(--bg);
+}
+
+.hd-formula-aside {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 0.75rem 0.85rem;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.hd-formula-aside-title {
+  font: 600 13px/1.3 var(--font-ui);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.4rem;
+}
+
+.hd-formula-aside .hd-aside-eq {
+  font-size: 15px;
+  margin-bottom: 0.5rem;
+}
+
+.hd-formula-aside mjx-container,
+.hd-formula-box mjx-container {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.hd-formula-aside .hd-aside-src {
+  font: 13px/1.45 var(--font-ui);
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-top: 0.45rem;
+  margin-top: 0.45rem;
 }
 
 .hd-readout {
@@ -511,6 +585,31 @@ body.hd-in-cell .hd-depth-rail {
   font-size: 15px;
 }
 
+/* Smooth depth climb transitions when stepping up/down storeys */
+@keyframes hdZoomDeeper {
+  from { opacity: 0.55; transform: scale(0.965); }
+  to   { opacity: 1;    transform: scale(1); }
+}
+
+@keyframes hdZoomShallower {
+  from { opacity: 0.55; transform: scale(1.035); }
+  to   { opacity: 1;    transform: scale(1); }
+}
+
+.hd-stage.hd-zoom-deeper {
+  animation: hdZoomDeeper 240ms ease-out;
+}
+
+.hd-stage.hd-zoom-shallower {
+  animation: hdZoomShallower 240ms ease-out;
+}
+
+@media (max-width: 900px) {
+  .hd-pic-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 720px) {
   .hd-landing-top {
     grid-template-columns: minmax(0, 1fr);
@@ -523,5 +622,11 @@ body.hd-in-cell .hd-depth-rail {
   .hd-sheet th.hd-corner,
   .hd-sheet th.hd-rowhead {
     position: static;
+  }
+  .hd-controls label {
+    width: 100%;
+  }
+  .hd-controls select {
+    width: 100%;
   }
 }

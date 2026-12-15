@@ -33,8 +33,24 @@ DEFAULT_HOLODECK_CAPTURES: tuple[tuple[str, str, str], ...] = (
     ("view2-modulation", "holodeck/index.html#time/waves", "View 2: Modulation at E9 (steady + clocks 2, 3, 5)"),
     ("view3-projection", "holodeck/index.html#velocity/projection", "View 3: Projection at E9 (u = omega - alpha = sin theta = tanh phi)"),
     ("view4-spacetime", "holodeck/index.html#light/screen", "View 4: Spacetime at E12 (4 null links, signature (3, 1))"),
-    ("view5-measured", "holodeck/index.html#charge/lens", "View 5: Measured comparison (1/alpha(0) from the hinge)"),
+    ("view5-measured", "holodeck/index.html#charge/lens", "View 5: Measured comparison (1/alpha(0) from u = -1/4)"),
     ("home", "index.html", "Homepage (true-width check)"),
+)
+
+BATCH12_HOLODECK_CAPTURES: tuple[tuple[str, str, str], ...] = (
+    ("grid", "holodeck/index.html", "Holodeck grid (walkable big sheet)"),
+    ("pic01-climb", "holodeck/index.html#share-chi/holon", "Picture 1: The climb (E8 -> E9 -> E12)"),
+    ("pic02-block235", "holodeck/index.html#daleth-day/waves", "Picture 2: The day as a 2 x 3 x 5 block"),
+    ("pic03-koide", "holodeck/index.html#const-lepton-ratios/waves", "Picture 3: Koide wheel (Q = 2/3, leptons vs PDG)"),
+    ("pic04-rolling", "holodeck/index.html#gimel-hour/waves", "Picture 4: Triangle rolling in pentagon (15 steps)"),
+    ("pic05-evaporation", "holodeck/index.html#gravity/statistical", "Picture 5: Hawking evaporation and the Page curve"),
+    ("pic06-jacobson", "holodeck/index.html#gravity/einstein", "Picture 6: Einstein's equations from local horizons (8 pi)"),
+    ("pic07-seesaw", "holodeck/index.html#mass/holon", "Picture 7: Seesaw (E_e, E_o) of 240 roots"),
+    ("pic08-schwarzschild", "holodeck/index.html#gravity/projection", "Picture 8: Schwarzschild clock, ruler, and inversion"),
+    ("pic09-lensdepth", "holodeck/index.html#mass/lens", "Picture 9: Lens in depth (clocks fading, entropy, Fisher)"),
+    ("pic10-ladder", "holodeck/index.html#time/E4", "Picture 10: E-series ladder (E0..E16) and number births"),
+    ("pic11-bell", "holodeck/index.html#light/quantum", "Picture 11: Bell pair correlation and CHSH 2 sqrt 2"),
+    ("pic12-nist", "holodeck/index.html#const-hbar/lens", "Picture 12: Hydrogen-like lens levels vs NIST"),
 )
 
 
@@ -247,10 +263,69 @@ def _wait_ready(cdp: _CDPClient, wait_ms: int) -> None:
             "returnByValue": True,
         },
     )
+    cdp.call(
+        "Runtime.evaluate",
+        {
+            "expression": (
+                "Promise.race(["
+                "(window.MathJax && window.MathJax.startup && window.MathJax.startup.promise) "
+                "? window.MathJax.startup.promise : Promise.resolve(), "
+                "new Promise(r => setTimeout(r, 3500))"
+                "]).then(() => true)"
+            ),
+            "awaitPromise": True,
+            "returnByValue": True,
+        },
+    )
     time.sleep(wait_ms / 1000.0)
 
 
-def write_index(out_dir: str, rows: list[dict]) -> None:
+def _stitch_four_frames(cdp: _CDPClient, b64_frames: list[str]) -> bytes:
+    """Stitch 4 PNG base64 frames into a single horizontal contact-sheet PNG via Chrome canvas."""
+    js_arr = json.dumps(b64_frames)
+    expr = (
+        "(async () => {"
+        f"  const frames = {js_arr};"
+        "  const imgs = await Promise.all(frames.map(b => new Promise((res, rej) => {"
+        "    const im = new Image();"
+        "    im.onload = () => res(im);"
+        "    im.onerror = rej;"
+        "    im.src = 'data:image/png;base64,' + b;"
+        "  })));"
+        "  const fw = 640;"
+        "  const fh = Math.round(imgs[0].height * (fw / imgs[0].width));"
+        "  const pad = 12;"
+        "  const cv = document.createElement('canvas');"
+        "  cv.width = imgs.length * fw + (imgs.length + 1) * pad;"
+        "  cv.height = fh + 2 * pad;"
+        "  const ctx = cv.getContext('2d');"
+        "  ctx.fillStyle = '#f3f1eb';"
+        "  ctx.fillRect(0, 0, cv.width, cv.height);"
+        "  imgs.forEach((im, idx) => {"
+        "    const x = pad + idx * (fw + pad);"
+        "    ctx.drawImage(im, x, pad, fw, fh);"
+        "    ctx.fillStyle = 'rgba(24,24,27,0.82)';"
+        "    ctx.fillRect(x + 8, pad + 8, 74, 24);"
+        "    ctx.fillStyle = '#fdfcfa';"
+        "    ctx.font = '600 13px sans-serif';"
+        "    ctx.fillText('Frame ' + (idx + 1), x + 16, pad + 24);"
+        "  });"
+        "  return cv.toDataURL('image/png').split(',')[1];"
+        "})()"
+    )
+    res = cdp.call("Runtime.evaluate", {"expression": expr, "awaitPromise": True, "returnByValue": True})
+    return base64.b64decode(res["result"]["value"])
+
+
+def write_index(out_dir: str, rows: list[dict], strips: list[dict] | None = None, title: str = "Holodeck screenshots") -> None:
+    strip_cards = []
+    for s in (strips or []):
+        fname = html.escape(s["file"])
+        label = html.escape(s["label"])
+        strip_cards.append(
+            f"<figure class='strip'><img src='{fname}' alt='{label} 4-frame strip' loading='lazy'>"
+            f"<figcaption><strong>{label}</strong> · 4-frame strip (<code>{fname}</code>)</figcaption></figure>"
+        )
     cards = []
     for r in rows:
         fname = html.escape(r["file"])
@@ -263,20 +338,25 @@ def write_index(out_dir: str, rows: list[dict]) -> None:
             f"<figcaption><strong>{label}</strong> · {r['width']}px · {html.escape(r['theme'])} · "
             f"<code>{badge}</code> (<code>{fname}</code>)</figcaption></figure>"
         )
+    strips_section = (
+        f"<h2>4-frame animation strips ({len(strip_cards)})</h2><div class='strip-grid'>{''.join(strip_cards)}</div>"
+        if strip_cards else ""
+    )
     page = (
         "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'>"
-        "<title>Batch 11 screenshots</title>"
+        f"<title>{html.escape(title)}</title>"
         "<style>"
         "body{font-family:ui-sans-serif,-apple-system,sans-serif;margin:24px auto;max-width:1440px;padding:0 16px;background:#f7f5f0;color:#18181b}"
-        "h1{font-size:20px;margin:0 0 8px}p.meta{font-size:13px;color:#5c5e66;margin:0 0 18px}"
+        "h1{font-size:20px;margin:0 0 8px}h2{font-size:17px;margin:24px 0 12px}p.meta{font-size:13px;color:#5c5e66;margin:0 0 18px}"
         ".grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(390px,1fr));gap:18px}"
+        ".strip-grid{display:grid;grid-template-columns:1fr;gap:18px;margin-bottom:24px}"
         "figure{margin:0;background:#fff;border:1px solid #e4e2dc;padding:10px}"
         "img{max-width:100%;height:auto;display:block;border:1px solid #eceae4}"
         "figcaption{font-size:13px;color:#5c5e66;margin-top:8px;line-height:1.4}"
         "</style></head><body>"
-        f"<h1>Batch 11 screenshots ({len(rows)} captures)</h1>"
+        f"<h1>{html.escape(title)} ({len(rows)} captures)</h1>"
         "<p class='meta'>Desktop 1280px and true-width phone 390px (CDP mobile emulation), light and dark themes.</p>"
-        f"<div class='grid'>{''.join(cards)}</div></body></html>"
+        f"{strips_section}<h2>Desktop &amp; phone captures</h2><div class='grid'>{''.join(cards)}</div></body></html>"
     )
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
         f.write(page)
@@ -290,11 +370,14 @@ def run_captures(
     themes: tuple[str, ...] = ("light", "dark"),
     wait_ms: int = 1200,
     check_width: bool = False,
+    capture_strips: bool = False,
+    title: str = "Holodeck screenshots",
     chrome_bin: str = CHROME_BIN,
 ) -> list[dict]:
     os.makedirs(out_dir, exist_ok=True)
     srv, http_port = _start_server(site_dir)
     results: list[dict] = []
+    strips: list[dict] = []
     errors: list[str] = []
     with tempfile.TemporaryDirectory() as profile_dir:
         proc, dbg_port = _start_chrome(chrome_bin, profile_dir)
@@ -346,6 +429,23 @@ def run_captures(
                         with open(os.path.join(out_dir, fname), "wb") as f:
                             f.write(base64.b64decode(shot["data"]))
 
+                        if capture_strips and "#" in path and w == 1280 and theme == "light":
+                            b64_frames = []
+                            for fk in range(4):
+                                cdp.call(
+                                    "Runtime.evaluate",
+                                    {"expression": f"window.__hdStep && window.__hdStep({fk}); true", "returnByValue": True},
+                                )
+                                time.sleep(0.08)
+                                fshot = cdp.call("Page.captureScreenshot", {"format": "png", "fromSurface": True})
+                                b64_frames.append(fshot["data"])
+                            strip_bytes = _stitch_four_frames(cdp, b64_frames)
+                            sname = f"{slug}-strip.png"
+                            with open(os.path.join(out_dir, sname), "wb") as f:
+                                f.write(strip_bytes)
+                            strips.append({"slug": slug, "label": label, "file": sname})
+                            print(f"captured {sname} (4 frames)", flush=True)
+
                         for ev in cdp.events:
                             mname = ev.get("method", "")
                             p = ev.get("params", {})
@@ -354,7 +454,9 @@ def run_captures(
                             elif mname == "Runtime.exceptionThrown":
                                 errors.append(f"{fname}: JS exception: {p.get('exceptionDetails', {}).get('text', '')}")
                             elif mname == "Network.loadingFailed":
-                                errors.append(f"{fname}: Network failed: {p.get('errorText', '')}")
+                                req_url = p.get("blockedReason") or p.get("errorText", "")
+                                if "net::ERR_NAME_NOT_RESOLVED" not in req_url and "net::ERR_INTERNET_DISCONNECTED" not in req_url:
+                                    errors.append(f"{fname}: Network failed: {p.get('errorText', '')}")
 
                         if check_width and (iw != w or sw > w):
                             errors.append(f"{fname}: width check failed (innerWidth={iw}, scrollWidth={sw}, want <={w})")
@@ -383,7 +485,7 @@ def run_captures(
             srv.shutdown()
             srv.server_close()
 
-    write_index(out_dir, results)
+    write_index(out_dir, results, strips=strips, title=title)
     if errors:
         for e in errors:
             print("ERROR:", e, file=sys.stderr)
@@ -397,12 +499,16 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", required=True, help="Output directory for PNG screenshots and index.html")
     ap.add_argument("--wait-ms", type=int, default=1200, help="Wait ms after page load before capture")
     ap.add_argument("--check-width", action="store_true", help="Fail if innerWidth != target or scrollWidth > target")
+    ap.add_argument("--batch12", action="store_true", help="Capture Batch 12 (12 new pictures + grid + 4-frame strips)")
     a = ap.parse_args(argv)
     run_captures(
         site_dir=os.path.abspath(a.site),
         out_dir=os.path.abspath(a.out),
+        captures=BATCH12_HOLODECK_CAPTURES if a.batch12 else DEFAULT_HOLODECK_CAPTURES,
         wait_ms=a.wait_ms,
         check_width=a.check_width,
+        capture_strips=a.batch12,
+        title="Batch 12 screenshots" if a.batch12 else "Batch 11 screenshots",
     )
     return 0
 

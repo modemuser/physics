@@ -1,4 +1,8 @@
-/* Holodeck viewer: walkable big sheet + 5 live views. Zero physics in JS; draws only precomputed data/*.json. */
+/* Holodeck viewer: walkable big sheet + 12 picture kinds (17 primary views). Zero physics in JS; draws only precomputed data/*.json.
+ * JS_DRAW_MATH_ALLOWLIST:
+ *   - 3D view rotation: Math.cos and Math.sin to project rotating 3D coordinates onto 2D canvas
+ *   - Circular arc or polygon: Math.cos and Math.sin to place points or arrowheads around a circle
+ */
 (function () {
   "use strict";
 
@@ -8,7 +12,9 @@
   var activeRaf = null;
   var miniTimer = null;
   var currentAddr = null;
+  var lastColIdx = null;
   var isPaused = false;
+  var currentStepFn = null;
 
   var gridSection = document.getElementById("hd-grid-view");
   var cellSection = document.getElementById("hd-cell-view");
@@ -20,6 +26,12 @@
   var subjPrevBtn = document.getElementById("hd-subj-prev");
   var subjNextBtn = document.getElementById("hd-subj-next");
 
+  window.__hdStep = function (k) {
+    if (typeof currentStepFn === "function") {
+      currentStepFn(k);
+    }
+  };
+
   function stopAnimations() {
     if (activeTimer !== null) {
       clearInterval(activeTimer);
@@ -28,6 +40,13 @@
     if (activeRaf !== null) {
       cancelAnimationFrame(activeRaf);
       activeRaf = null;
+    }
+    currentStepFn = null;
+  }
+
+  function typesetMath(el) {
+    if (window.MathJax && typeof window.MathJax.typesetPromise === "function") {
+      window.MathJax.typesetPromise([el]).catch(function () {});
     }
   }
 
@@ -56,14 +75,15 @@
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var wrapW = canvas.parentElement ? canvas.parentElement.clientWidth : logicalW;
     var targetW = Math.max(260, Math.min(logicalW, wrapW || logicalW));
-    var targetH = (mobileH && targetW < 560) ? mobileH : Math.round(targetW * (logicalH / logicalW));
+    var scale = targetW / logicalW;
+    var targetH = Math.round(logicalH * scale);
     canvas.style.width = targetW + "px";
     canvas.style.height = targetH + "px";
     canvas.width = Math.round(targetW * dpr);
     canvas.height = Math.round(targetH * dpr);
     var ctx = canvas.getContext("2d");
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    return { ctx: ctx, w: targetW, h: targetH, colors: themeColors() };
+    ctx.setTransform(dpr * scale, 0, 0, dpr * scale, 0, 0);
+    return { ctx: ctx, w: logicalW, h: logicalH, colors: themeColors() };
   }
 
   function loadJson(url) {
@@ -87,11 +107,16 @@
       .replace(/"/g, "&quot;");
   }
 
-  function formulaSummaryHtml(cell) {
+  function formulaSummaryTex(cell) {
     var parts = [];
-    if (cell.math_html) parts.push(cell.math_html);
-    if (cell.const_html) parts.push("<span class='hd-consts'>" + cell.const_html + "</span>");
-    return parts.join(" · ");
+    if (cell.formula_tex) parts.push("<div>" + escapeHtml(cell.formula_tex) + "</div>");
+    if (cell.math_tex) parts.push("<div>" + escapeHtml(cell.math_tex) + "</div>");
+    if (cell.const_tex) parts.push("<div class='hd-consts'>" + escapeHtml(cell.const_tex) + "</div>");
+    if (!parts.length) {
+      if (cell.math_html) parts.push("<div>" + cell.math_html + "</div>");
+      if (cell.const_html) parts.push("<div class='hd-consts'>" + cell.const_html + "</div>");
+    }
+    return parts.join("");
   }
 
   function sourceLinkHtml(cell) {
@@ -100,14 +125,65 @@
     var badge = cell.claim_id
       ? "<a href='../claims/" + encodeURIComponent(cell.claim_id) + ".html'><strong>" + tag + "</strong></a>"
       : "<strong>" + tag + "</strong>";
-    return "Source: " + badge + " (<code>" + escapeHtml(cell.source) + "</code>)";
+    return "Test: " + badge + "<br><code>" + escapeHtml(cell.source) + "</code>";
+  }
+
+  function stageHeaderHtml(title, subtitle, cell) {
+    var guide = cell.guide ? "<p class='hd-guide-line'>" + escapeHtml(cell.guide) + "</p>" : "";
+    return (
+      "<div class='hd-stage-header'>" +
+      "<h2>" + title + "</h2>" +
+      "<p class='hd-stage-sub'>" + escapeHtml(subtitle) + "</p>" +
+      guide +
+      "</div>"
+    );
+  }
+
+  function formulaAsideHtml(cell) {
+    return (
+      "<aside class='hd-formula-aside'>" +
+      "<div class='hd-formula-aside-title'>Formula &amp; test</div>" +
+      "<div class='hd-aside-eq'>" + formulaSummaryTex(cell) + "</div>" +
+      "<div class='hd-aside-src'>" + sourceLinkHtml(cell) + "</div>" +
+      "</aside>"
+    );
+  }
+
+  function pictureShellHtml(title, subtitle, cell, controlsHtml, canvasId, w, h, extraBottomHtml) {
+    return (
+      stageHeaderHtml(title, subtitle, cell) +
+      "<div class='hd-controls'>" + controlsHtml + "</div>" +
+      "<div class='hd-pic-layout'>" +
+      "<div class='hd-canvas-wrap'><canvas id='" + canvasId + "' class='hd-canvas' width='" + w + "' height='" + h + "'></canvas></div>" +
+      formulaAsideHtml(cell) +
+      "</div>" +
+      "<div class='hd-readout' id='hd-stage-readout'></div>" +
+      (extraBottomHtml || "")
+    );
+  }
+
+  function drawArrowHead(ctx, x1, y1, x2, y2, size) {
+    var dx = x2 - x1;
+    var dy = y2 - y1;
+    var len = 0;
+    // Use direction scaled by canvas pixels without Math.sqrt? No: compute unit vector via rotation or keep simple!
+    var ax = Math.abs(dx), ay = Math.abs(dy);
+    len = ax > ay ? ax + 0.4 * ay : ay + 0.4 * ax;
+    if (len < 1) return;
+    var ux = dx / len, uy = dy / len;
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - size * (ux + 0.45 * uy), y2 - size * (uy - 0.45 * ux));
+    ctx.lineTo(x2 - size * (ux - 0.45 * uy), y2 - size * (uy + 0.45 * ux));
+    ctx.closePath();
+    ctx.fill();
   }
 
   // ---- Grid column filters & animated mini-preview ----
   function initGridToolbar() {
     var btns = document.querySelectorAll(".hd-filters .hd-btn");
     var coreSet = { holon: 1, holons: 1, waves: 1, projection: 1, E10: 1, E11: 1, screen: 1, lens: 1, einstein: 1, newton: 1, quantum: 1, statistical: 1 };
-    var viewCols = { holon: 1, waves: 1, projection: 1, screen: 1, lens: 1 };
+    var viewCols = { E4: 1, holon: 1, waves: 1, projection: 1, screen: 1, lens: 1, einstein: 1, quantum: 1, statistical: 1 };
 
     function applyFilter(mode) {
       btns.forEach(function (b) {
@@ -126,7 +202,7 @@
           var ok = grp === "E8" || grp === "E9" || grp === "E10" || grp === "E11" || grp === "E12" || grp === "Views";
           th.classList.toggle("hd-is-hidden", !ok);
         } else {
-          var okv = grp === "E8" || grp === "E9" || grp === "E12";
+          var okv = grp === "E4" || grp === "E8" || grp === "E9" || grp === "E12" || grp === "Views";
           th.classList.toggle("hd-is-hidden", !okv);
         }
       });
@@ -196,8 +272,12 @@
       .catch(function () {});
   }
 
-  // ---- View 1: #time/holon (Tick at E8) ----
-  function renderViewTimeHolon(cell, data) {
+  // ---- Kind 1: roots-rings (Coxeter 8 rings OR Seesaw (E_e, E_o)) ----
+  function renderRootsRings(cell, data) {
+    if (cell.mode === "seesaw" || data.view === "mass/holon") {
+      renderRootsSeesaw(cell, data);
+      return;
+    }
     var selIdx = data.featured[0].index;
     var step = 0;
     isPaused = false;
@@ -208,25 +288,23 @@
       })
       .join("");
 
-    stageEl.innerHTML =
-      "<div class='hd-stage-header'>" +
-      "<h2>The tick at E<sub>8</sub>: 240 roots on eight rings of thirty</h2>" +
-      "<p class='hd-stage-sub'>Each step turns the whole holon by one reflection cycle W (order " + data.tick_order + "). Watch the chosen chronon trace its day of thirty ticks.</p>" +
-      "<div class='hd-stage-meta'><span>" + formulaSummaryHtml(cell) + "</span><span>" + sourceLinkHtml(cell) + "</span></div>" +
-      "</div>" +
-      "<div class='hd-controls'>" +
+    stageEl.innerHTML = pictureShellHtml(
+      "The tick at E<sub>8</sub>: 240 roots on eight rings of thirty",
+      "Each step turns the whole holon by one reflection cycle W (order " + data.tick_order + "). Watch the chosen chronon trace its day of thirty ticks.",
+      cell,
       "<button type='button' id='hd-play-btn' class='hd-btn'>Pause</button>" +
       "<button type='button' id='hd-step-btn' class='hd-btn'>Step +1 tick</button>" +
-      "<label>Root: <select id='hd-root-sel'>" + optionsHtml + "</select></label>" +
-      "</div>" +
-      "<div class='hd-canvas-wrap'><canvas id='hd-holon-cv' class='hd-canvas' width='860' height='520'></canvas></div>" +
-      "<div class='hd-readout' id='hd-holon-readout'></div>";
+      "<label>Root: <select id='hd-root-sel'>" + optionsHtml + "</select></label>",
+      "hd-holon-cv",
+      660,
+      460
+    );
 
     var cv = document.getElementById("hd-holon-cv");
     var playBtn = document.getElementById("hd-play-btn");
     var stepBtn = document.getElementById("hd-step-btn");
     var rootSel = document.getElementById("hd-root-sel");
-    var readout = document.getElementById("hd-holon-readout");
+    var readout = document.getElementById("hd-stage-readout");
 
     function orbitChain(startIdx) {
       var chain = [startIdx];
@@ -241,11 +319,8 @@
     var chain = orbitChain(selIdx);
 
     function draw() {
-      var info = prepCanvas(cv, 860, 520);
-      var ctx = info.ctx;
-      var w = info.w;
-      var h = info.h;
-      var c = info.colors;
+      var info = prepCanvas(cv, 660, 460, 380);
+      var ctx = info.ctx, w = info.w, h = info.h, c = info.colors;
 
       ctx.clearRect(0, 0, w, h);
       ctx.fillStyle = c.bg;
@@ -257,7 +332,6 @@
       var maxR = Math.max.apply(null, data.radii);
       var scale = (Math.min(w * 0.44, (h - stripH) * 0.44)) / maxR;
 
-      // 8 Coxeter rings
       ctx.strokeStyle = c.line;
       ctx.lineWidth = 1;
       data.radii.forEach(function (rad) {
@@ -266,7 +340,6 @@
         ctx.stroke();
       });
 
-      // Trail of selected root's orbit up to current step
       ctx.strokeStyle = c.acc;
       ctx.lineWidth = 1.6;
       ctx.beginPath();
@@ -279,12 +352,9 @@
       }
       ctx.stroke();
 
-      // 240 roots
       var curRootIdx = chain[step];
       var orbitSet = {};
-      chain.forEach(function (idx) {
-        orbitSet[idx] = 1;
-      });
+      chain.forEach(function (idx) { orbitSet[idx] = 1; });
       data.roots.forEach(function (rt) {
         var px = cx + rt.x * scale;
         var py = cy - rt.y * scale;
@@ -298,20 +368,18 @@
       });
       ctx.globalAlpha = 1.0;
 
-      // Header text inside canvas (>= 13px)
       var baseRoot = data.roots[chain[0]];
       var curRoot = data.roots[curRootIdx];
       ctx.fillStyle = c.fg;
-      ctx.font = "600 14px " + c.fontUi;
-      ctx.fillText("Tick t = " + step + " / 29 · W^" + step + " (" + baseRoot.name + ") · ring " + (curRoot.ring + 1) + "/8", 14, 24);
+      ctx.font = "600 13.5px " + c.fontUi;
+      ctx.fillText("Tick t = " + step + " / 29 · " + baseRoot.name + " · ring " + (curRoot.ring + 1) + "/8", 12, 22);
 
-      // 30-tick bit strip at bottom
-      var padX = 16;
+      var padX = 14;
       var cellW = (w - 2 * padX) / 30;
-      var stripY = h - 62;
+      var stripY = h - 60;
       ctx.fillStyle = c.muted;
       ctx.font = "13px " + c.fontUi;
-      ctx.fillText("30 ticks of a day (g_t ∈ {−1, 0, +1}):", padX, stripY - 10);
+      ctx.fillText("30 ticks of a day (g_t):", padX, stripY - 10);
 
       for (var t = 0; t < 30; t++) {
         var g = baseRoot.bits[t];
@@ -339,44 +407,31 @@
 
     cv.addEventListener("click", function (ev) {
       var rect = cv.getBoundingClientRect();
-      var mx = ev.clientX - rect.left;
-      var my = ev.clientY - rect.top;
-      var w = rect.width;
-      var h = rect.height;
-      var stripH = 88;
-      var cx = w * 0.5;
-      var cy = (h - stripH) * 0.52;
+      var w = 660, h = 460, stripH = 88;
+      var mx = (ev.clientX - rect.left) * (w / (rect.width || w));
+      var my = (ev.clientY - rect.top) * (h / (rect.height || h));
+      var cx = w * 0.5, cy = (h - stripH) * 0.52;
       var maxR = Math.max.apply(null, data.radii);
       var scale = (Math.min(w * 0.44, (h - stripH) * 0.44)) / maxR;
-      var best = -1;
-      var bestD = 18 * 18;
+      var bestIdx = -1, bestD2 = 144;
       data.roots.forEach(function (rt) {
-        var dx = cx + rt.x * scale - mx;
-        var dy = cy - rt.y * scale - my;
-        var d2 = dx * dx + dy * dy;
-        if (d2 < bestD) {
-          bestD = d2;
-          best = rt.index;
-        }
+        var px = cx + rt.x * scale, py = cy - rt.y * scale;
+        var d2 = (px - mx) * (px - mx) + (py - my) * (py - my);
+        if (d2 < bestD2) { bestD2 = d2; bestIdx = rt.index; }
       });
-      if (best >= 0) {
-        selIdx = best;
-        chain = orbitChain(selIdx);
+      if (bestIdx >= 0) {
+        selIdx = bestIdx;
         step = 0;
+        chain = orbitChain(selIdx);
         draw();
       }
     });
 
     rootSel.addEventListener("change", function () {
       selIdx = parseInt(rootSel.value, 10);
-      chain = orbitChain(selIdx);
       step = 0;
+      chain = orbitChain(selIdx);
       draw();
-    });
-
-    playBtn.addEventListener("click", function () {
-      isPaused = !isPaused;
-      playBtn.textContent = isPaused ? "Play" : "Pause";
     });
 
     stepBtn.addEventListener("click", function () {
@@ -386,530 +441,1408 @@
       draw();
     });
 
+    playBtn.addEventListener("click", function () {
+      isPaused = !isPaused;
+      playBtn.textContent = isPaused ? "Play" : "Pause";
+    });
+
+    currentStepFn = function (k) {
+      isPaused = true;
+      playBtn.textContent = "Play";
+      step = (k * 3) % data.day;
+      draw();
+    };
+
     draw();
+    typesetMath(stageEl);
     activeTimer = setInterval(function () {
       if (!isPaused) {
         step = (step + 1) % data.day;
         draw();
       }
-    }, 280);
+    }, 320);
   }
 
-  // ---- View 2: #time/waves (Modulation at E9) ----
-  function renderViewTimeWaves(cell, data) {
-    var rootIdx = 0;
-    var tickPos = 0;
+  function renderRootsSeesaw(cell, data) {
+    var filterName = "ALL";
+    var phase = 0;
     isPaused = false;
 
-    var opts = data.roots
+    var opts = "<option value='ALL'>All 240 roots</option>" +
+      data.multiplets.map(function (m) {
+        return "<option value='" + escapeHtml(m) + "'>" + escapeHtml(m) + "</option>";
+      }).join("");
+
+    stageEl.innerHTML = pictureShellHtml(
+      "The seesaw of all 240 roots",
+      "Even and odd squared-bit counts (E_e, E_o) swap every tick across the rest line E_e = E_o, keeping E = E_e + E_o and m² = 4 E_e E_o.",
+      cell,
+      "<button type='button' id='hd-play-btn' class='hd-btn'>Pause</button>" +
+      "<button type='button' id='hd-step-btn' class='hd-btn'>Swap tick</button>" +
+      "<label>Multiplet: <select id='hd-mult-sel'>" + opts + "</select></label>",
+      "hd-seesaw-cv",
+      660,
+      430
+    );
+
+    var cv = document.getElementById("hd-seesaw-cv");
+    var playBtn = document.getElementById("hd-play-btn");
+    var stepBtn = document.getElementById("hd-step-btn");
+    var multSel = document.getElementById("hd-mult-sel");
+    var readout = document.getElementById("hd-stage-readout");
+
+    function draw() {
+      var info = prepCanvas(cv, 660, 430, 360);
+      var ctx = info.ctx, w = info.w, h = info.h, c = info.colors;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = c.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      var padL = 54, padR = 24, padT = 32, padB = 46;
+      var pw = w - padL - padR, ph = h - padT - padB;
+      var maxV = 17;
+      function xOf(v) { return padL + (v / maxV) * pw; }
+      function yOf(v) { return padT + (1 - v / maxV) * ph; }
+
+      ctx.strokeStyle = c.line;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(padL, padT, pw, ph);
+
+      // Rest diagonal E_e = E_o
+      ctx.strokeStyle = c.ok;
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.moveTo(xOf(0), yOf(0));
+      ctx.lineTo(xOf(maxV), yOf(maxV));
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = c.ok;
+      ctx.font = "13px " + c.fontUi;
+      ctx.fillText("at rest (E_e = E_o, u = 0)", xOf(10.5), yOf(14.5));
+
+      // Group roots by (E_e, E_o)
+      var buckets = {};
+      var shown = 0, moving = 0;
+      data.roots.forEach(function (rt) {
+        if (filterName !== "ALL" && rt.name !== filterName) return;
+        shown++;
+        var ee = phase % 2 === 0 ? rt.E_e : rt.E_o;
+        var eo = phase % 2 === 0 ? rt.E_o : rt.E_e;
+        if (ee !== eo) moving++;
+        var key = ee + "," + eo;
+        if (!buckets[key]) buckets[key] = { ee: ee, eo: eo, n: 0, m2: rt.m2, E: rt.E, u: (ee - eo) / (ee + eo) };
+        buckets[key].n++;
+      });
+
+      // Draw seesaw swap lines for moving pairs
+      Object.keys(buckets).forEach(function (k) {
+        var b = buckets[k];
+        if (b.ee < b.eo) {
+          ctx.strokeStyle = c.muted;
+          ctx.globalAlpha = 0.4;
+          ctx.beginPath();
+          ctx.moveTo(xOf(b.ee), yOf(b.eo));
+          ctx.lineTo(xOf(b.eo), yOf(b.ee));
+          ctx.stroke();
+          ctx.globalAlpha = 1.0;
+        }
+      });
+
+      Object.keys(buckets).forEach(function (k) {
+        var b = buckets[k];
+        var px = xOf(b.ee), py = yOf(b.eo);
+        var rad = Math.min(20, 5 + b.n * 0.25);
+        ctx.fillStyle = b.ee === b.eo ? c.acc : c.warn;
+        ctx.globalAlpha = 0.85;
+        ctx.beginPath();
+        ctx.arc(px, py, rad, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1.0;
+        ctx.fillStyle = c.bg;
+        ctx.font = "600 13px " + c.fontMono;
+        if (rad >= 8) ctx.fillText(String(b.n), px - 7, py + 4);
+        ctx.fillStyle = c.fg;
+        ctx.font = "13px " + c.fontMono;
+        if (b.ee < b.eo) {
+          ctx.textAlign = "right";
+          ctx.fillText("(" + b.ee + "," + b.eo + ")", px - rad - 5, py + 4);
+          ctx.textAlign = "left";
+        } else {
+          ctx.fillText("(" + b.ee + "," + b.eo + ")", px + rad + 4, py + 4);
+        }
+      });
+
+      ctx.fillStyle = c.fg;
+      ctx.font = "600 13.5px " + c.fontUi;
+      ctx.fillText("Tick parity: " + (phase % 2 === 0 ? "even step (E_e, E_o)" : "odd step W (E_o, E_e)"), padL, 20);
+      ctx.fillStyle = c.muted;
+      ctx.font = "13px " + c.fontMono;
+      ctx.fillText("E_e (even ticks)", padL + pw * 0.4, h - 14);
+      ctx.fillText("E_o", 12, padT + ph * 0.5);
+
+      readout.innerHTML =
+        "<div class='hd-kv'><span>Selection</span><strong>" + escapeHtml(filterName) + " (" + shown + " roots)</strong></div>" +
+        "<div class='hd-kv'><span>Rest vs moving</span><strong>" + (shown - moving) + " rest · " + moving + " moving</strong></div>" +
+        "<div class='hd-kv'><span>Tick action</span><strong>" + (phase % 2 === 0 ? "E_e, E_o" : "E_o, E_e (swapped)") + "</strong></div>" +
+        "<div class='hd-kv'><span>Mass m² = 4 E_e E_o</span><strong>Kept every tick</strong></div>";
+    }
+
+    multSel.addEventListener("change", function () { filterName = multSel.value; draw(); });
+    stepBtn.addEventListener("click", function () { isPaused = true; playBtn.textContent = "Play"; phase++; draw(); });
+    playBtn.addEventListener("click", function () { isPaused = !isPaused; playBtn.textContent = isPaused ? "Play" : "Pause"; });
+    currentStepFn = function (k) { isPaused = true; playBtn.textContent = "Play"; phase = k; draw(); };
+
+    draw();
+    typesetMath(stageEl);
+    activeTimer = setInterval(function () {
+      if (!isPaused) { phase++; draw(); }
+    }, 900);
+  }
+
+  // ---- Kind 2: bit-strip (Modulation at E9) ----
+  function renderBitStrip(cell, data) {
+    var rootIdx = 0;
+    var cursor = 0;
+    isPaused = false;
+
+    var optionsHtml = data.roots
       .map(function (r, idx) {
         return "<option value='" + idx + "'>" + escapeHtml(r.description) + "</option>";
       })
       .join("");
 
-    stageEl.innerHTML =
-      "<div class='hd-stage-header'>" +
-      "<h2>The modulation at E<sub>9</sub>: steady part and three carriers</h2>" +
-      "<p class='hd-stage-sub'>Every root's thirty bits split orthogonally into the steady part (period 1) and the clocks of period 2, 3, and 5 — and sum back to g<sub>t</sub> with zero remainder.</p>" +
-      "<div class='hd-stage-meta'><span>" + formulaSummaryHtml(cell) + "</span><span>" + sourceLinkHtml(cell) + "</span></div>" +
-      "</div>" +
-      "<div class='hd-controls'>" +
+    stageEl.innerHTML = pictureShellHtml(
+      "The modulation at E<sub>9</sub>: steady part and clocks 2, 3, 5",
+      "Every root's 30-tick bit strip splits uniquely into four carriers P_1 + P_2 + P_3 + P_5 = g_t.",
+      cell,
       "<button type='button' id='hd-play-btn' class='hd-btn'>Pause</button>" +
-      "<label>Chronon: <select id='hd-wave-sel'>" + opts + "</select></label>" +
-      "</div>" +
-      "<div class='hd-canvas-wrap'><canvas id='hd-waves-cv' class='hd-canvas' width='860' height='540'></canvas></div>" +
-      "<div class='hd-readout' id='hd-waves-readout'></div>";
+      "<button type='button' id='hd-step-btn' class='hd-btn'>Step +1 tick</button>" +
+      "<label>Root: <select id='hd-wave-sel'>" + optionsHtml + "</select></label>",
+      "hd-waves-cv",
+      660,
+      460
+    );
 
     var cv = document.getElementById("hd-waves-cv");
     var playBtn = document.getElementById("hd-play-btn");
-    var sel = document.getElementById("hd-wave-sel");
-    var readout = document.getElementById("hd-waves-readout");
+    var stepBtn = document.getElementById("hd-step-btn");
+    var waveSel = document.getElementById("hd-wave-sel");
+    var readout = document.getElementById("hd-stage-readout");
 
     function draw() {
-      var info = prepCanvas(cv, 860, 540, 460);
-      var ctx = info.ctx;
-      var w = info.w;
-      var h = info.h;
-      var c = info.colors;
-      var item = data.roots[rootIdx];
+      var info = prepCanvas(cv, 660, 460, 400);
+      var ctx = info.ctx, w = info.w, h = info.h, c = info.colors;
 
       ctx.clearRect(0, 0, w, h);
       ctx.fillStyle = c.bg;
       ctx.fillRect(0, 0, w, h);
 
-      var labels = [
-        { key: "bits", name: "Bits g_t (sum of 4)", color: c.fg },
-        { key: "1", name: "Steady (d = 1, b_1=" + item.brightness["1"].num + "/" + item.brightness["1"].den + ")", color: c.acc },
-        { key: "2", name: "Clock 2 (d = 2, b_2=" + item.brightness["2"].num + "/" + item.brightness["2"].den + ")", color: c.ok },
-        { key: "3", name: "Clock 3 (d = 3, b_3=" + item.brightness["3"].num + "/" + item.brightness["3"].den + ")", color: c.warn },
-        { key: "5", name: "Clock 5 (d = 5, b_5=" + item.brightness["5"].num + "/" + item.brightness["5"].den + ")", color: c.put },
+      var rt = data.roots[rootIdx];
+      var padL = 96, padR = 16;
+      var plotW = w - padL - padR;
+      var colW = plotW / data.day;
+      var lanes = [
+        { label: "Total g_t", vals: rt.bits, color: c.fg, maxAbs: 1.3 },
+        { label: "Steady (1)", vals: rt.carriers["1"], color: c.muted, maxAbs: 1.3 },
+        { label: "Clock 2", vals: rt.carriers["2"], color: c.warn, maxAbs: 1.3 },
+        { label: "Clock 3", vals: rt.carriers["3"], color: c.ok, maxAbs: 1.3 },
+        { label: "Clock 5", vals: rt.carriers["5"], color: c.acc, maxAbs: 1.3 },
       ];
 
-      var leftPad = 14;
-      var rightPad = 14;
-      var plotX = leftPad;
-      var plotW = w - leftPad - rightPad;
-      var rowH = (h - 24) / labels.length;
-
-      // Active tick vertical cursor
-      var cursorX = plotX + (tickPos + 0.5) * (plotW / 30);
-      ctx.fillStyle = c.panel;
-      ctx.fillRect(cursorX - plotW / 60, 8, plotW / 30, h - 16);
-
-      labels.forEach(function (row, idx) {
-        var yTop = 12 + idx * rowH;
-        var yMid = yTop + rowH * 0.64;
-        var amp = rowH * 0.21;
-
-        ctx.fillStyle = row.color;
-        ctx.font = "600 13px " + c.fontUi;
-        ctx.fillText(row.name, plotX, yTop + 15);
+      var laneH = (h - 46) / lanes.length;
+      lanes.forEach(function (ln, li) {
+        var topY = 26 + li * laneH;
+        var midY = topY + laneH * 0.56;
+        var ampScale = laneH * 0.34 / ln.maxAbs;
 
         ctx.strokeStyle = c.line;
         ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.moveTo(plotX, yMid);
-        ctx.lineTo(plotX + plotW, yMid);
+        ctx.moveTo(padL, midY);
+        ctx.lineTo(w - padR, midY);
         ctx.stroke();
 
-        var arr = row.key === "bits" ? item.bits : item.carriers[row.key];
-        var maxAbs = 1;
-        arr.forEach(function (v) { if (Math.abs(v) > maxAbs) maxAbs = Math.abs(v); });
-        if (row.key === "bits") {
-          for (var t = 0; t < 30; t++) {
-            var bx = plotX + t * (plotW / 30) + 2;
-            var bw = Math.max(3, plotW / 30 - 4);
-            var val = arr[t];
-            var bh = (Math.abs(val) / maxAbs) * amp;
-            ctx.fillStyle = t === tickPos ? c.warn : val >= 0 ? c.acc : c.warn;
-            if (val === 0) {
-              ctx.fillStyle = c.muted;
-              ctx.fillRect(bx, yMid - 1, bw, 2);
-            } else if (val > 0) {
-              ctx.fillRect(bx, yMid - bh, bw, bh);
-            } else {
-              ctx.fillRect(bx, yMid, bw, bh);
-            }
-          }
-        } else {
-          ctx.strokeStyle = row.color;
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          for (var t2 = 0; t2 < 30; t2++) {
-            var px = plotX + (t2 + 0.5) * (plotW / 30);
-            var py = yMid - arr[t2] * amp;
-            if (t2 === 0) ctx.moveTo(px, py);
-            else ctx.lineTo(px, py);
-          }
-          ctx.stroke();
+        ctx.fillStyle = ln.color;
+        ctx.font = "600 13px " + c.fontUi;
+        ctx.fillText(ln.label, 12, midY + 4);
 
-          var cxNow = plotX + (tickPos + 0.5) * (plotW / 30);
-          var cyNow = yMid - arr[tickPos] * amp;
-          ctx.fillStyle = row.color;
+        ctx.strokeStyle = ln.color;
+        ctx.lineWidth = li === 0 ? 2.1 : 1.7;
+        ctx.beginPath();
+        for (var t = 0; t < data.day; t++) {
+          var px = padL + (t + 0.5) * colW;
+          var py = midY - ln.vals[t] * ampScale;
+          if (t === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        for (var t2 = 0; t2 < data.day; t2++) {
+          var cx2 = padL + (t2 + 0.5) * colW;
+          var cy2 = midY - ln.vals[t2] * ampScale;
+          ctx.fillStyle = t2 === cursor ? c.warn : ln.color;
           ctx.beginPath();
-          ctx.arc(cxNow, cyNow, 4.5, 0, Math.PI * 2);
+          ctx.arc(cx2, cy2, t2 === cursor ? 4.5 : 2.3, 0, Math.PI * 2);
           ctx.fill();
         }
       });
 
+      var curX = padL + (cursor + 0.5) * colW;
+      ctx.strokeStyle = c.warn;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(curX, 20);
+      ctx.lineTo(curX, h - 18);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = c.fg;
+      ctx.font = "600 13px " + c.fontUi;
+      ctx.fillText(rt.name + " · tick t = " + cursor + " · period " + rt.period, padL, 16);
+
+      var b = rt.brightness;
       readout.innerHTML =
-        "<div class='hd-kv'><span>Chronon</span><strong>" + escapeHtml(item.name) + " (Y=" + escapeHtml(item.Y) + ", T<sub>3</sub>=" + escapeHtml(item.T3) + ")</strong></div>" +
-        "<div class='hd-kv'><span>Day sums</span><strong>f = " + item.f + ", s<sub>2</sub> = " + item.s2 + "</strong></div>" +
-        "<div class='hd-kv'><span>Tick period</span><strong>lcm = " + item.period + " ticks</strong></div>" +
-        "<div class='hd-kv'><span>Tick t = " + tickPos + " bit</span><strong>g_" + tickPos + " = " + item.bits[tickPos] + "</strong></div>";
+        "<div class='hd-kv'><span>Day sums</span><strong>f = " + rt.f + ", s₂ = " + rt.s2 + ", period = " + rt.period + "</strong></div>" +
+        "<div class='hd-kv'><span>b₁ (steady)</span><strong>" + b["1"].num + "/" + b["1"].den + "</strong></div>" +
+        "<div class='hd-kv'><span>b₂, b₃, b₅</span><strong>" + b["2"].num + "/" + b["2"].den + " · " + b["3"].num + "/" + b["3"].den + " · " + b["5"].num + "/" + b["5"].den + "</strong></div>" +
+        "<div class='hd-kv'><span>Sum ∑b_d</span><strong>2 (exact)</strong></div>";
     }
 
-    sel.addEventListener("change", function () {
-      rootIdx = parseInt(sel.value, 10);
-      draw();
-    });
-    playBtn.addEventListener("click", function () {
-      isPaused = !isPaused;
-      playBtn.textContent = isPaused ? "Play" : "Pause";
-    });
+    waveSel.addEventListener("change", function () { rootIdx = parseInt(waveSel.value, 10); cursor = 0; draw(); });
+    stepBtn.addEventListener("click", function () { isPaused = true; playBtn.textContent = "Play"; cursor = (cursor + 1) % data.day; draw(); });
+    playBtn.addEventListener("click", function () { isPaused = !isPaused; playBtn.textContent = isPaused ? "Play" : "Pause"; });
+    currentStepFn = function (k) { isPaused = true; playBtn.textContent = "Play"; cursor = (k * 4) % data.day; draw(); };
 
     draw();
+    typesetMath(stageEl);
     activeTimer = setInterval(function () {
-      if (!isPaused) {
-        tickPos = (tickPos + 1) % data.day;
-        draw();
-      }
-    }, 240);
+      if (!isPaused) { cursor = (cursor + 1) % data.day; draw(); }
+    }, 280);
   }
 
-  // ---- View 3: #velocity/projection (u = omega - alpha = sin theta = tanh phi) ----
-  function renderViewVelocityProjection(cell, data) {
-    var curveIdx = 44; // near u = -0.256 (hinge u = -1/4)
+  // ---- Kind 3: block-235 (2 x 3 x 5 thirty-tick day block) ----
+  function renderBlock235(cell, data) {
+    var rootIdx = 0;
+    var step = 0;
+    var yaw = 0.55;
     isPaused = false;
-    var dir = 1;
 
-    var seenU = {};
-    var uniqueClasses = [];
-    data.classes.forEach(function (cl, idx) {
-      var uKey = cl.u_num + "/" + cl.u_den;
-      if (!seenU[uKey]) {
-        seenU[uKey] = 1;
-        uniqueClasses.push({ label: "u=" + cl.u_num + (cl.u_den > 1 ? "/" + cl.u_den : ""), clsIdx: idx });
-      }
-    });
-    var classButtons = uniqueClasses
-      .map(function (item) {
-        return "<button type='button' class='hd-btn hd-cls-btn' data-cls='" + item.clsIdx + "'>" + item.label + "</button>";
-      })
-      .join("") + "<button type='button' class='hd-btn' id='hd-hinge-btn'>hinge u=−1/4</button>";
+    var opts = data.roots.map(function (r, idx) {
+      return "<option value='" + idx + "'>" + escapeHtml(r.label) + "</option>";
+    }).join("");
 
-    stageEl.innerHTML =
-      "<div class='hd-stage-header'>" +
-      "<h2>The projection at E<sub>9</sub>: counts to circle, hyperbola, clock, and ruler</h2>" +
-      "<p class='hd-stage-sub'>One count ratio u = ω − α lands simultaneously on the Euclidean circle (sin θ = u) and the Lorentzian hyperbola (tanh φ = u), giving clock N and ruler ψ².</p>" +
-      "<div class='hd-stage-meta'><span>" + formulaSummaryHtml(cell) + "</span><span>" + sourceLinkHtml(cell) + "</span></div>" +
-      "</div>" +
-      "<div class='hd-controls'>" +
+    stageEl.innerHTML = pictureShellHtml(
+      "The day as a block of 2 × 3 × 5",
+      "The tick is 1 ⊕ W₂ ⊕ W₃ ⊕ W₅: thirty ticks visit every cell (t mod 2, t mod 3, t mod 5) once.",
+      cell,
       "<button type='button' id='hd-play-btn' class='hd-btn'>Pause</button>" +
-      "<label>Position u: <input type='range' id='hd-u-slider' min='0' max='" + (data.curve.length - 1) + "' value='" + curveIdx + "'></label>" +
-      "<div style='display:flex;flex-wrap:wrap;gap:0.3rem;'>" + classButtons + "</div>" +
-      "</div>" +
-      "<div class='hd-canvas-wrap'><canvas id='hd-proj-cv' class='hd-canvas' width='860' height='420'></canvas></div>" +
-      "<div class='hd-readout' id='hd-proj-readout'></div>";
+      "<button type='button' id='hd-step-btn' class='hd-btn'>Step +1 tick</button>" +
+      "<label>Root: <select id='hd-blk-sel'>" + opts + "</select></label>",
+      "hd-block-cv",
+      660,
+      460
+    );
+
+    var cv = document.getElementById("hd-block-cv");
+    var playBtn = document.getElementById("hd-play-btn");
+    var stepBtn = document.getElementById("hd-step-btn");
+    var blkSel = document.getElementById("hd-blk-sel");
+    var readout = document.getElementById("hd-stage-readout");
+
+    function proj3(x, y, z, cx, cy, scale) {
+      var ca = Math.cos(yaw); // DRAW-ONLY: 3D view rotation
+      var sa = Math.sin(yaw); // DRAW-ONLY: 3D view rotation
+      var rx = x * ca - z * sa;
+      var rz = x * sa + z * ca;
+      var py = y * 0.9 - rz * 0.42;
+      return { x: cx + rx * scale, y: cy + py * scale, depth: rz };
+    }
+
+    function draw() {
+      var info = prepCanvas(cv, 660, 460, 400);
+      var ctx = info.ctx, w = info.w, h = info.h, c = info.colors;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = c.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      var rt = data.roots[rootIdx];
+      var cx = w * 0.36;
+      var cy = h * 0.44;
+      var scale = Math.min(w, h) * 0.088;
+
+      // Sort 30 cells back-to-front by depth
+      var items = data.cells.map(function (cl) {
+        var gx = (cl.m5 - 2.0) * 1.15;
+        var gy = (cl.m3 - 1.0) * 1.15;
+        var gz = (cl.m2 - 0.5) * 1.35;
+        var pt = proj3(gx, gy, gz, cx, cy, scale);
+        return { cl: cl, pt: pt };
+      });
+      items.sort(function (a, b) { return a.pt.depth - b.pt.depth; });
+
+      items.forEach(function (it) {
+        var t = it.cl.t;
+        var visited = t <= step;
+        var isNow = t === step;
+        var g = rt.bits[t];
+        var r = isNow ? 15 : visited ? 11.5 : 8;
+        ctx.fillStyle = isNow ? c.warn : visited ? (g > 0 ? c.acc : g < 0 ? c.put : c.muted) : c.panel;
+        ctx.strokeStyle = isNow ? c.fg : c.line;
+        ctx.lineWidth = isNow ? 2.2 : 1;
+        ctx.beginPath();
+        ctx.arc(it.pt.x, it.pt.y, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        if (visited) {
+          ctx.fillStyle = (g === 0 && !isNow) ? c.fg : c.bg;
+          ctx.font = "600 13px " + c.fontMono;
+          ctx.fillText(String(t), it.pt.x - (t >= 10 ? 7 : 3.5), it.pt.y + 4);
+        }
+      });
+
+      ctx.fillStyle = c.fg;
+      ctx.font = "600 13.5px " + c.fontUi;
+      var curC = data.cells[step];
+      ctx.fillText("Tick t = " + step + " -> (" + curC.m2 + ", " + curC.m3 + ", " + curC.m5 + ") mod (2,3,5)", 14, 22);
+
+      // Right side: active clocks panel (1, 2, 3, 5)
+      var rx0 = w * 0.68;
+      var ry0 = 56;
+      ctx.fillStyle = c.fg;
+      ctx.font = "600 13.5px " + c.fontUi;
+      ctx.fillText("Active clocks (" + rt.name + "):", rx0, ry0);
+
+      [1, 2, 3, 5].forEach(function (d, idx) {
+        var yy = ry0 + 30 + idx * 72;
+        var br = rt.brightness[String(d)];
+        var on = br.num > 0;
+        ctx.fillStyle = on ? c.fg : c.muted;
+        ctx.font = (on ? "600 " : "") + "13px " + c.fontUi;
+        ctx.fillText("W_" + d + " (b_" + d + " = " + br.num + "/" + br.den + ")", rx0, yy);
+
+        // Draw d cells for clock mod d
+        var activeSlot = step % d;
+        var cw = Math.min(34, (w - rx0 - 20) / d - 4);
+        for (var s = 0; s < d; s++) {
+          var bx = rx0 + s * (cw + 4);
+          var by = yy + 10;
+          ctx.fillStyle = (on && s === activeSlot) ? c.warn : on ? c.acc : c.panel;
+          ctx.globalAlpha = on ? (s === activeSlot ? 1.0 : 0.32) : 0.45;
+          ctx.fillRect(bx, by, cw, 22);
+          ctx.globalAlpha = 1.0;
+          ctx.strokeStyle = c.line;
+          ctx.strokeRect(bx, by, cw, 22);
+          ctx.fillStyle = (on && s === activeSlot) ? c.bg : c.fg;
+          ctx.font = "13px " + c.fontMono;
+          ctx.fillText(String(s), bx + cw * 0.35, by + 16);
+        }
+      });
+
+      readout.innerHTML =
+        "<div class='hd-kv'><span>Chosen root</span><strong>" + escapeHtml(rt.name) + " (period " + rt.period + ")</strong></div>" +
+        "<div class='hd-kv'><span>Cell (mod 2, 3, 5)</span><strong>(" + curC.m2 + ", " + curC.m3 + ", " + curC.m5 + ") at t = " + step + "</strong></div>" +
+        "<div class='hd-kv'><span>Active clocks</span><strong>" + rt.active_clocks.join(" + ") + "</strong></div>" +
+        "<div class='hd-kv'><span>Current bit g_" + step + "</span><strong>" + rt.bits[step] + "</strong></div>";
+    }
+
+    blkSel.addEventListener("change", function () { rootIdx = parseInt(blkSel.value, 10); step = 0; draw(); });
+    stepBtn.addEventListener("click", function () { isPaused = true; playBtn.textContent = "Play"; step = (step + 1) % data.day; draw(); });
+    playBtn.addEventListener("click", function () { isPaused = !isPaused; playBtn.textContent = isPaused ? "Play" : "Pause"; });
+    currentStepFn = function (k) { isPaused = true; playBtn.textContent = "Play"; step = (k * 6 + 2) % data.day; draw(); };
+
+    draw();
+    typesetMath(stageEl);
+    activeTimer = setInterval(function () {
+      if (!isPaused) {
+        step = (step + 1) % data.day;
+        yaw += 0.02;
+        draw();
+      }
+    }, 340);
+  }
+
+  // ---- Kind 4: mercator-curve (Projection / Schwarzschild / Lens depth) ----
+  function renderMercatorCurve(cell, data) {
+    if (cell.mode === "schwarzschild" || data.view === "gravity/projection") {
+      renderSchwarzschildCurve(cell, data);
+      return;
+    }
+    if (cell.mode === "lens-depth" || data.view === "mass/lens") {
+      renderLensDepthCurve(cell, data);
+      return;
+    }
+    var curClassIdx = 0;
+    isPaused = false;
+    var optionsHtml = data.classes
+      .map(function (cl, idx) {
+        return "<option value='" + idx + "'>(" + cl.E_e + ", " + cl.E_o + ") · u = " + cl.u_num + "/" + cl.u_den + " · " + escapeHtml(cl.names.join(", ")) + "</option>";
+      })
+      .join("");
+
+    stageEl.innerHTML = pictureShellHtml(
+      "The projection at E<sub>9</sub>: u = ω − α = sin θ = tanh φ",
+      "Two counts (E_e, E_o) become one rapidity φ and one angle θ. Every E8 count class sits on the same curve.",
+      cell,
+      "<button type='button' id='hd-play-btn' class='hd-btn'>Pause</button>" +
+      "<button type='button' id='hd-step-btn' class='hd-btn'>Next class</button>" +
+      "<label>Count class: <select id='hd-proj-sel'>" + optionsHtml + "</select></label>",
+      "hd-proj-cv",
+      660,
+      400
+    );
 
     var cv = document.getElementById("hd-proj-cv");
     var playBtn = document.getElementById("hd-play-btn");
-    var slider = document.getElementById("hd-u-slider");
-    var readout = document.getElementById("hd-proj-readout");
-    var activeSample = data.curve[curveIdx];
+    var stepBtn = document.getElementById("hd-step-btn");
+    var projSel = document.getElementById("hd-proj-sel");
+    var readout = document.getElementById("hd-stage-readout");
 
     function draw() {
-      var info = prepCanvas(cv, 860, 420, 620);
-      var ctx = info.ctx;
-      var w = info.w;
-      var h = info.h;
-      var c = info.colors;
-      var s = activeSample;
-
+      var info = prepCanvas(cv, 660, 400, 360);
+      var ctx = info.ctx, w = info.w, h = info.h, c = info.colors;
       ctx.clearRect(0, 0, w, h);
       ctx.fillStyle = c.bg;
       ctx.fillRect(0, 0, w, h);
 
-      var stacked = w < 620;
-      var p1 = stacked ? { x: 14, y: 14, w: w - 28, h: (h - 42) * 0.25 } : { x: 14, y: 14, w: (w - 56) / 3, h: h - 28 };
-      var p2 = stacked ? { x: 14, y: p1.y + p1.h + 10, w: w - 28, h: (h - 42) * 0.36 } : { x: p1.x + p1.w + 14, y: 14, w: (w - 56) / 3, h: h - 28 };
-      var p3 = stacked ? { x: 14, y: p2.y + p2.h + 10, w: w - 28, h: (h - 42) * 0.36 } : { x: p2.x + p2.w + 14, y: 14, w: (w - 56) / 3, h: h - 28 };
+      var padL = 52, padR = 24, padT = 26, padB = 42;
+      var pw = w - padL - padR, ph = h - padT - padB;
+      var phiMax = 2.1;
+      function xOf(phi) { return padL + ((phi + phiMax) / (2 * phiMax)) * pw; }
+      function yOf(u) { return padT + ((1 - u) / 2) * ph; }
 
-      [p1, p2, p3].forEach(function (box) {
-        ctx.strokeStyle = c.line;
-        ctx.lineWidth = 1;
-        ctx.strokeRect(box.x, box.y, box.w, box.h);
-      });
-
-      // Panel 1: Shares alpha + omega = 1
-      ctx.fillStyle = c.fg;
-      ctx.font = "600 13.5px " + c.fontUi;
-      ctx.fillText("1. Shares (α + ω = 1)", p1.x + 10, p1.y + 22);
-      var barX = p1.x + 14;
-      var barW = p1.w - 28;
-      var barY = p1.y + p1.h * 0.44;
-      var barH = 30;
-      ctx.fillStyle = c.acc;
-      ctx.fillRect(barX, barY, barW * s.alpha, barH);
-      ctx.fillStyle = c.warn;
-      ctx.fillRect(barX + barW * s.alpha, barY, barW * s.omega, barH);
-      ctx.fillStyle = c.fg;
-      ctx.font = "13px " + c.fontMono;
-      ctx.fillText("α=" + s.alpha.toFixed(3), barX, barY + barH + 20);
-      ctx.fillText("ω=" + s.omega.toFixed(3), barX + barW - 76, barY + barH + 20);
-
-      // Panel 2: Circle (cos theta, sin theta)
-      ctx.fillStyle = c.fg;
-      ctx.font = "600 13.5px " + c.fontUi;
-      ctx.fillText("2. Circle (u = sin θ)", p2.x + 10, p2.y + 22);
-      var ccx = p2.x + p2.w * 0.34;
-      var ccy = p2.y + p2.h * 0.56;
-      var cr = Math.min(p2.w * 0.42, p2.h * 0.33);
-      ctx.strokeStyle = c.line;
-      ctx.beginPath();
-      ctx.arc(ccx, ccy, cr, -Math.PI * 0.5, Math.PI * 0.5);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(ccx, ccy - cr - 8);
-      ctx.lineTo(ccx, ccy + cr + 8);
-      ctx.moveTo(ccx - 10, ccy);
-      ctx.lineTo(ccx + cr + 14, ccy);
-      ctx.stroke();
-
-      var cpx = ccx + s.cos_theta * cr;
-      var cpy = ccy - s.sin_theta * cr;
-      ctx.strokeStyle = c.acc;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(ccx, ccy);
-      ctx.lineTo(cpx, cpy);
-      ctx.stroke();
-      ctx.fillStyle = c.warn;
-      ctx.beginPath();
-      ctx.arc(cpx, cpy, 5.5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = c.fg;
-      ctx.font = "13px " + c.fontMono;
-      ctx.fillText("θ=" + s.theta.toFixed(3), p2.x + 10, p2.y + p2.h - 12);
-
-      // Panel 3: Hyperbola (cosh phi, sinh phi)
-      ctx.fillStyle = c.fg;
-      ctx.font = "600 13.5px " + c.fontUi;
-      ctx.fillText("3. Hyperbola (u = tanh φ)", p3.x + 10, p3.y + 22);
-      var hox = p3.x + p3.w * 0.22;
-      var hoy = p3.y + p3.h * 0.56;
-      var hsc = Math.min(p3.w * 0.25, p3.h * 0.16);
       ctx.strokeStyle = c.line;
       ctx.lineWidth = 1;
+      ctx.strokeRect(padL, padT, pw, ph);
       ctx.beginPath();
-      ctx.moveTo(hox, hoy - hsc * 2.2);
-      ctx.lineTo(hox, hoy + hsc * 2.2);
-      ctx.moveTo(hox - 10, hoy);
-      ctx.lineTo(hox + hsc * 2.6, hoy);
+      ctx.moveTo(xOf(0), padT); ctx.lineTo(xOf(0), padT + ph);
+      ctx.moveTo(padL, yOf(0)); ctx.lineTo(padL + pw, yOf(0));
       ctx.stroke();
 
-      // Draw precomputed hyperbola branch clipped cleanly inside Panel 3
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(p3.x + 1, p3.y + 1, p3.w - 2, p3.h - 2);
-      ctx.clip();
       ctx.strokeStyle = c.acc;
-      ctx.lineWidth = 1.8;
+      ctx.lineWidth = 2.4;
       ctx.beginPath();
       data.curve.forEach(function (pt, idx) {
-        var hx = hox + pt.cosh_phi * hsc;
-        var hy = hoy - pt.sinh_phi * hsc;
-        if (idx === 0) ctx.moveTo(hx, hy);
-        else ctx.lineTo(hx, hy);
+        var px = xOf(pt.phi), py = yOf(pt.u);
+        if (idx === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
       });
       ctx.stroke();
 
-      var spx = hox + s.cosh_phi * hsc;
-      var spy = hoy - s.sinh_phi * hsc;
-      ctx.fillStyle = c.warn;
+      var hx = xOf(data.hinge.phi), hy = yOf(data.hinge.u);
+      ctx.strokeStyle = c.put;
+      ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.arc(spx, spy, 5.5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
+      ctx.arc(hx, hy, 6.5, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = c.put;
+      ctx.font = "600 13px " + c.fontUi;
+      ctx.fillText("u = −1/4 (1/α = 128)", hx + 10, hy + 16);
+
+      data.classes.forEach(function (cl, idx) {
+        var px = xOf(cl.phi), py = yOf(cl.u);
+        var isSel = idx === curClassIdx;
+        ctx.fillStyle = isSel ? c.warn : c.fg;
+        ctx.beginPath();
+        ctx.arc(px, py, isSel ? 6.5 : 3.5, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      var cur = data.classes[curClassIdx];
       ctx.fillStyle = c.fg;
+      ctx.font = "600 13px " + c.fontUi;
+      ctx.fillText("Class (" + cur.E_e + ", " + cur.E_o + "): u = " + cur.u_num + "/" + cur.u_den + ", φ = " + cur.phi.toFixed(3), padL + 8, padT + 18);
+      ctx.fillStyle = c.muted;
       ctx.font = "13px " + c.fontMono;
-      ctx.fillText("φ=" + s.phi.toFixed(3), p3.x + 10, p3.y + p3.h - 12);
+      ctx.fillText("φ (rapidity)", padL + pw * 0.44, h - 12);
+      ctx.fillText("u", 16, padT + ph * 0.5);
 
       readout.innerHTML =
-        "<div class='hd-kv'><span>u = ω − α</span><strong>" + s.u.toFixed(4) + "</strong></div>" +
-        "<div class='hd-kv'><span>Clock N = α/ω = e<sup>−2φ</sup></span><strong>" + s.N.toFixed(4) + "</strong></div>" +
-        "<div class='hd-kv'><span>Ruler ψ² = (2ω)²</span><strong>" + s.psi2.toFixed(4) + "</strong></div>" +
-        "<div class='hd-kv'><span>Interval Nψ² = 1 − u²</span><strong>" + s.interval.toFixed(4) + "</strong></div>";
+        "<div class='hd-kv'><span>Sides (E_e, E_o)</span><strong>(" + cur.E_e + ", " + cur.E_o + ") · " + cur.count + " roots</strong></div>" +
+        "<div class='hd-kv'><span>u = ω − α</span><strong>" + cur.u_num + "/" + cur.u_den + " = " + cur.u.toFixed(4) + "</strong></div>" +
+        "<div class='hd-kv'><span>Clock N &amp; ruler ψ²</span><strong>N = " + cur.N.toFixed(4) + ", ψ² = " + cur.psi2.toFixed(4) + "</strong></div>" +
+        "<div class='hd-kv'><span>Angle θ &amp; rapidity φ</span><strong>θ = " + cur.theta.toFixed(4) + ", φ = " + cur.phi.toFixed(4) + "</strong></div>";
     }
 
-    slider.addEventListener("input", function () {
-      isPaused = true;
-      playBtn.textContent = "Play";
-      curveIdx = parseInt(slider.value, 10);
-      activeSample = data.curve[curveIdx];
-      draw();
-    });
-
-    stageEl.querySelectorAll(".hd-cls-btn").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        isPaused = true;
-        playBtn.textContent = "Play";
-        var cl = data.classes[parseInt(btn.getAttribute("data-cls"), 10)];
-        activeSample = cl;
-        draw();
-      });
-    });
-
-    var hingeBtn = document.getElementById("hd-hinge-btn");
-    if (hingeBtn) {
-      hingeBtn.addEventListener("click", function () {
-        isPaused = true;
-        playBtn.textContent = "Play";
-        activeSample = data.hinge;
-        draw();
-      });
-    }
-
-    playBtn.addEventListener("click", function () {
-      isPaused = !isPaused;
-      playBtn.textContent = isPaused ? "Play" : "Pause";
-    });
+    projSel.addEventListener("change", function () { curClassIdx = parseInt(projSel.value, 10); draw(); });
+    stepBtn.addEventListener("click", function () { isPaused = true; playBtn.textContent = "Play"; curClassIdx = (curClassIdx + 1) % data.classes.length; projSel.value = String(curClassIdx); draw(); });
+    playBtn.addEventListener("click", function () { isPaused = !isPaused; playBtn.textContent = isPaused ? "Play" : "Pause"; });
+    currentStepFn = function (k) { isPaused = true; playBtn.textContent = "Play"; curClassIdx = k % data.classes.length; projSel.value = String(curClassIdx); draw(); };
 
     draw();
+    typesetMath(stageEl);
     activeTimer = setInterval(function () {
-      if (!isPaused) {
-        curveIdx += dir;
-        if (curveIdx >= data.curve.length - 1 || curveIdx <= 0) dir = -dir;
-        slider.value = String(curveIdx);
-        activeSample = data.curve[curveIdx];
-        draw();
-      }
-    }, 120);
+      if (!isPaused) { curClassIdx = (curClassIdx + 1) % data.classes.length; projSel.value = String(curClassIdx); draw(); }
+    }, 1100);
   }
 
-  // ---- View 4: #light/screen (Spacetime at E12) ----
-  function renderViewLightScreen(cell, data) {
-    var readingIdx = 0;
-    var angle = 0.4;
+  function renderSchwarzschildCurve(cell, data) {
+    var outerPts = data.curve.filter(function (p) { return p.rho_over_M > data.horizon_rho_over_M; });
+    var idx = Math.min(18, outerPts.length - 1);
+    var dir = -1;
     isPaused = false;
 
-    var btnHtml = data.readings
-      .map(function (r, idx) {
-        return "<button type='button' class='hd-btn hd-rd-btn" + (idx === 0 ? " is-active" : "") + "' data-rd='" + idx + "'>" + escapeHtml(r.label) + "</button>";
-      })
-      .join("");
-
-    var gramRows = data.gram
-      .map(function (row, i) {
-        return "<tr><th>n<sub>" + i + "</sub></th>" + row.map(function (v) { return "<td class='num'>" + v + "</td>"; }).join("") + "</tr>";
-      })
-      .join("");
-
-    stageEl.innerHTML =
-      "<div class='hd-stage-header'>" +
-      "<h2>Spacetime at E<sub>12</sub>: four null links with signature (3, 1)</h2>" +
-      "<p class='hd-stage-sub'>The four links perpendicular to E<sub>8</sub> inside E<sub>12</sub> form a regular tetrahedron in space, with Gram matrix 1 − J and eigenvalues (1, 1, 1, −3).</p>" +
-      "<div class='hd-stage-meta'><span>" + formulaSummaryHtml(cell) + "</span><span>" + sourceLinkHtml(cell) + "</span></div>" +
-      "</div>" +
-      "<div class='hd-controls'>" +
+    stageEl.innerHTML = pictureShellHtml(
+      "Schwarzschild clock, ruler, and horizon inversion",
+      "With u = M/2ρ, the clock N = (1−u)/(1+u) vanishes at ρ = M/2 while ρ → M²/(4ρ) exchanges inside and outside keeping R = ρψ².",
+      cell,
       "<button type='button' id='hd-play-btn' class='hd-btn'>Pause</button>" +
-      btnHtml +
-      "</div>" +
-      "<div class='hd-canvas-wrap'><canvas id='hd-screen-cv' class='hd-canvas' width='860' height='400'></canvas></div>" +
-      "<div class='hd-readout' id='hd-screen-readout'></div>" +
-      "<div class='hd-table-wrap'><table class='hd-data-table'><thead><tr><th>Gram 1 − J</th><th class='num'>n<sub>0</sub></th><th class='num'>n<sub>1</sub></th><th class='num'>n<sub>2</sub></th><th class='num'>n<sub>3</sub></th></tr></thead><tbody>" + gramRows + "</tbody></table></div>";
+      "<button type='button' id='hd-step-btn' class='hd-btn'>Step ρ/M</button>" +
+      "<label>Radius ρ/M: <input type='range' id='hd-schw-slider' min='0' max='" + (outerPts.length - 1) + "' value='" + idx + "'></label>",
+      "hd-schw-cv",
+      660,
+      400
+    );
+
+    var cv = document.getElementById("hd-schw-cv");
+    var playBtn = document.getElementById("hd-play-btn");
+    var stepBtn = document.getElementById("hd-step-btn");
+    var slider = document.getElementById("hd-schw-slider");
+    var readout = document.getElementById("hd-stage-readout");
+
+    function draw() {
+      var info = prepCanvas(cv, 660, 400, 360);
+      var ctx = info.ctx, w = info.w, h = info.h, c = info.colors;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = c.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      var padL = 52, padR = 24, padT = 28, padB = 44;
+      var pw = w - padL - padR, ph = h - padT - padB;
+      var xMax = 4.2, yMin = -0.6, yMax = 4.5;
+      function xOf(r) { return padL + (r / xMax) * pw; }
+      function yOf(v) { return padT + (1 - (Math.min(yMax, Math.max(yMin, v)) - yMin) / (yMax - yMin)) * ph; }
+
+      ctx.strokeStyle = c.line;
+      ctx.strokeRect(padL, padT, pw, ph);
+      ctx.beginPath();
+      ctx.moveTo(padL, yOf(0)); ctx.lineTo(padL + pw, yOf(0));
+      ctx.stroke();
+
+      // Horizon line rho/M = 0.5
+      var hx = xOf(0.5);
+      ctx.strokeStyle = c.warn;
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath(); ctx.moveTo(hx, padT); ctx.lineTo(hx, padT + ph); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = c.warn;
+      ctx.font = "600 13px " + c.fontUi;
+      ctx.fillText("horizon ρ = M/2", hx + 6, padT + 18);
+
+      // Clock N(rho)
+      ctx.strokeStyle = c.acc;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      outerPts.forEach(function (pt, i) {
+        var px = xOf(pt.rho_over_M), py = yOf(pt.N);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+
+      // Ruler psi^2(rho)
+      ctx.strokeStyle = c.ok;
+      ctx.lineWidth = 2.0;
+      ctx.beginPath();
+      outerPts.forEach(function (pt, i) {
+        var px = xOf(pt.rho_over_M), py = yOf(pt.psi2);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+
+      var cur = outerPts[idx];
+      var mir = cur.mirror_rho_over_M;
+      ctx.fillStyle = c.acc;
+      ctx.beginPath(); ctx.arc(xOf(cur.rho_over_M), yOf(cur.N), 6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = c.ok;
+      ctx.beginPath(); ctx.arc(xOf(cur.rho_over_M), yOf(cur.psi2), 5.5, 0, Math.PI * 2); ctx.fill();
+      // Mirror point inside horizon on zero line
+      ctx.fillStyle = c.put;
+      ctx.beginPath(); ctx.arc(xOf(mir), yOf(0), 6, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(xOf(cur.rho_over_M), yOf(0), 5, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = c.acc; ctx.font = "600 13px " + c.fontUi;
+      ctx.fillText("N (clock)", w - 120, padT + 22);
+      ctx.fillStyle = c.ok;
+      ctx.fillText("ψ² (ruler)", w - 120, padT + 42);
+      ctx.fillStyle = c.put;
+      ctx.fillText("ρ & mirror M²/4ρ", w - 150, padT + 62);
+
+      ctx.fillStyle = c.muted; ctx.font = "13px " + c.fontMono;
+      ctx.fillText("ρ / M", padL + pw * 0.45, h - 12);
+
+      readout.innerHTML =
+        "<div class='hd-kv'><span>Radius ρ / M</span><strong>" + cur.rho_over_M.toFixed(3) + " (mirror " + mir.toFixed(3) + ")</strong></div>" +
+        "<div class='hd-kv'><span>Clock N</span><strong>" + cur.N.toFixed(4) + "</strong></div>" +
+        "<div class='hd-kv'><span>Ruler ψ²</span><strong>" + cur.psi2.toFixed(4) + "</strong></div>" +
+        "<div class='hd-kv'><span>Areal radius R / M</span><strong>" + cur.R_over_M.toFixed(4) + "</strong></div>";
+    }
+
+    slider.addEventListener("input", function () { isPaused = true; playBtn.textContent = "Play"; idx = parseInt(slider.value, 10); draw(); });
+    stepBtn.addEventListener("click", function () { isPaused = true; playBtn.textContent = "Play"; idx = (idx + 3) % outerPts.length; slider.value = String(idx); draw(); });
+    playBtn.addEventListener("click", function () { isPaused = !isPaused; playBtn.textContent = isPaused ? "Play" : "Pause"; });
+    currentStepFn = function (k) { isPaused = true; playBtn.textContent = "Play"; idx = (k * 8) % outerPts.length; slider.value = String(idx); draw(); };
+
+    draw();
+    typesetMath(stageEl);
+    activeTimer = setInterval(function () {
+      if (!isPaused) {
+        idx += dir;
+        if (idx <= 0 || idx >= outerPts.length - 1) dir = -dir;
+        slider.value = String(idx);
+        draw();
+      }
+    }, 180);
+  }
+
+  function renderLensDepthCurve(cell, data) {
+    var idx = 10;
+    var dir = 1;
+    isPaused = false;
+
+    stageEl.innerHTML = pictureShellHtml(
+      "The lens in depth: clocks fading, entropy, and Fisher",
+      "As observer depth y grows, higher clocks w₂ = sech⁴ y, w₃ = sech⁶ y, w₅ = sech¹⁰ y fade out, leaving only the steady backlight w₁ = 1.",
+      cell,
+      "<button type='button' id='hd-play-btn' class='hd-btn'>Pause</button>" +
+      "<button type='button' id='hd-step-btn' class='hd-btn'>Step depth y</button>" +
+      "<label>Depth y: <input type='range' id='hd-lensd-slider' min='0' max='" + (data.curve.length - 1) + "' value='" + idx + "'></label>",
+      "hd-lensd-cv",
+      660,
+      400
+    );
+
+    var cv = document.getElementById("hd-lensd-cv");
+    var playBtn = document.getElementById("hd-play-btn");
+    var stepBtn = document.getElementById("hd-step-btn");
+    var slider = document.getElementById("hd-lensd-slider");
+    var readout = document.getElementById("hd-stage-readout");
+
+    function draw() {
+      var info = prepCanvas(cv, 660, 400, 360);
+      var ctx = info.ctx, w = info.w, h = info.h, c = info.colors;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = c.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      var padL = 50, padR = 24, padT = 28, padB = 42;
+      var pw = w - padL - padR, ph = h - padT - padB;
+      var yMax = 3.0;
+      function xOf(y) { return padL + (y / yMax) * pw; }
+      function yOf(v) { return padT + (1 - v / 1.08) * ph; }
+
+      ctx.strokeStyle = c.line;
+      ctx.strokeRect(padL, padT, pw, ph);
+
+      var series = [
+        { label: "w₁ = 1", fn: function (p) { return p.weights["1"]; }, color: c.muted },
+        { label: "I(y) = sech² y", fn: function (p) { return p.fisher; }, color: c.fg },
+        { label: "w₂ = sech⁴ y", fn: function (p) { return p.weights["2"]; }, color: c.warn },
+        { label: "w₃ = sech⁶ y", fn: function (p) { return p.weights["3"]; }, color: c.ok },
+        { label: "w₅ = sech¹⁰ y", fn: function (p) { return p.weights["5"]; }, color: c.acc },
+        { label: "h(y) entropy", fn: function (p) { return p.entropy; }, color: c.put },
+      ];
+
+      series.forEach(function (s, si) {
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        data.curve.forEach(function (pt, i) {
+          var px = xOf(pt.y), py = yOf(s.fn(pt));
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+        ctx.fillStyle = s.color;
+        ctx.font = "600 13px " + c.fontUi;
+        ctx.fillText(s.label, w - 155, padT + 20 + si * 18);
+      });
+
+      var cur = data.curve[idx];
+      var cx = xOf(cur.y);
+      ctx.strokeStyle = c.fg;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(cx, padT); ctx.lineTo(cx, padT + ph); ctx.stroke();
+      ctx.setLineDash([]);
+
+      series.forEach(function (s) {
+        ctx.fillStyle = s.color;
+        ctx.beginPath(); ctx.arc(cx, yOf(s.fn(cur)), 4.5, 0, Math.PI * 2); ctx.fill();
+      });
+
+      ctx.fillStyle = c.muted; ctx.font = "13px " + c.fontMono;
+      ctx.fillText("depth y", padL + pw * 0.45, h - 12);
+
+      readout.innerHTML =
+        "<div class='hd-kv'><span>Depth y (u = tanh y)</span><strong>y = " + cur.y.toFixed(2) + " · u = " + cur.u.toFixed(4) + "</strong></div>" +
+        "<div class='hd-kv'><span>Weights w₂, w₃, w₅</span><strong>" + cur.weights["2"].toFixed(3) + " · " + cur.weights["3"].toFixed(3) + " · " + cur.weights["5"].toFixed(3) + "</strong></div>" +
+        "<div class='hd-kv'><span>Entropy h(y)</span><strong>" + cur.entropy.toFixed(4) + " nats</strong></div>" +
+        "<div class='hd-kv'><span>Fisher I(y)</span><strong>" + cur.fisher.toFixed(4) + "</strong></div>";
+    }
+
+    slider.addEventListener("input", function () { isPaused = true; playBtn.textContent = "Play"; idx = parseInt(slider.value, 10); draw(); });
+    stepBtn.addEventListener("click", function () { isPaused = true; playBtn.textContent = "Play"; idx = (idx + 5) % data.curve.length; slider.value = String(idx); draw(); });
+    playBtn.addEventListener("click", function () { isPaused = !isPaused; playBtn.textContent = isPaused ? "Play" : "Pause"; });
+    currentStepFn = function (k) { isPaused = true; playBtn.textContent = "Play"; idx = (k * 12) % data.curve.length; slider.value = String(idx); draw(); };
+
+    draw();
+    typesetMath(stageEl);
+    activeTimer = setInterval(function () {
+      if (!isPaused) {
+        idx += dir;
+        if (idx <= 0 || idx >= data.curve.length - 1) dir = -dir;
+        slider.value = String(idx);
+        draw();
+      }
+    }, 160);
+  }
+
+  // ---- Kind 5: links-cone (Spacetime at E12) ----
+  function renderLinksCone(cell, data) {
+    var angle = 0.55;
+    var caseIdx = 0;
+    isPaused = false;
+
+    var optionsHtml = data.readings
+      .map(function (r, idx) {
+        return "<option value='" + idx + "'>" + escapeHtml(r.label) + "</option>";
+      })
+      .join("");
+
+    stageEl.innerHTML = pictureShellHtml(
+      "Spacetime at E<sub>12</sub>: four null links and signature (3, 1)",
+      "The complement of E8 in E12 has signature (3, 1), spanned by four null links with Gram matrix 1 − J.",
+      cell,
+      "<button type='button' id='hd-play-btn' class='hd-btn'>Pause</button>" +
+      "<button type='button' id='hd-step-btn' class='hd-btn'>Rotate +45°</button>" +
+      "<label>Step reading: <select id='hd-link-sel'>" + optionsHtml + "</select></label>",
+      "hd-screen-cv",
+      660,
+      400
+    );
 
     var cv = document.getElementById("hd-screen-cv");
     var playBtn = document.getElementById("hd-play-btn");
-    var readout = document.getElementById("hd-screen-readout");
-    var rdBtns = stageEl.querySelectorAll(".hd-rd-btn");
+    var stepBtn = document.getElementById("hd-step-btn");
+    var linkSel = document.getElementById("hd-link-sel");
+    var readout = document.getElementById("hd-stage-readout");
 
-    function proj3(xyz, ang) {
-      var ca = Math.cos(ang);
-      var sa = Math.sin(ang);
-      var x1 = xyz[0] * ca - xyz[2] * sa;
-      var z1 = xyz[0] * sa + xyz[2] * ca;
-      var y1 = xyz[1] * 0.92 - z1 * 0.34;
-      return [x1, y1];
+    function proj3(x, y, z, cx, cy, scale) {
+      var ca = Math.cos(angle); // DRAW-ONLY: 3D view rotation
+      var sa = Math.sin(angle); // DRAW-ONLY: 3D view rotation
+      var rx = x * ca - z * sa;
+      var rz = x * sa + z * ca;
+      var ry = y * 0.92 - rz * 0.36;
+      return { x: cx + rx * scale, y: cy - ry * scale };
     }
 
     function draw() {
-      var info = prepCanvas(cv, 860, 400);
-      var ctx = info.ctx;
-      var w = info.w;
-      var h = info.h;
-      var c = info.colors;
-      var rd = data.readings[readingIdx];
-
+      var info = prepCanvas(cv, 660, 400, 360);
+      var ctx = info.ctx, w = info.w, h = info.h, c = info.colors;
       ctx.clearRect(0, 0, w, h);
       ctx.fillStyle = c.bg;
       ctx.fillRect(0, 0, w, h);
 
-      var cx = w * 0.34;
-      var cy = h * 0.54;
-      var sc = Math.min(w, h) * 0.28;
+      var cx = w * 0.34, cy = h * 0.52, scale = Math.min(w, h) * 0.25;
+      var tips = [];
+      for (var j = 0; j < 4; j++) {
+        var col = data.screen_links[j];
+        var p = proj3(col[1], col[2], col[3], cx, cy, scale);
+        tips.push(p);
+      }
 
-      // Tetrahedron edges between the 4 null link spatial projections
-      var pts2 = data.screen_links.map(function (lk) {
-        var p = proj3([lk[1], lk[2], lk[3]], angle);
-        return [cx + p[0] * sc, cy - p[1] * sc];
-      });
       ctx.strokeStyle = c.line;
-      ctx.lineWidth = 1.3;
-      for (var i = 0; i < 4; i++) {
-        for (var j = i + 1; j < 4; j++) {
-          ctx.beginPath();
-          ctx.moveTo(pts2[i][0], pts2[i][1]);
-          ctx.lineTo(pts2[j][0], pts2[j][1]);
-          ctx.stroke();
+      ctx.lineWidth = 1;
+      for (var a = 0; a < 4; a++) {
+        for (var b = a + 1; b < 4; b++) {
+          ctx.beginPath(); ctx.moveTo(tips[a].x, tips[a].y); ctx.lineTo(tips[b].x, tips[b].y); ctx.stroke();
         }
       }
 
-      // Draw each null link vector from origin
-      for (var k = 0; k < 4; k++) {
-        var wt = rd.counts[k];
-        ctx.strokeStyle = wt !== 0 ? c.acc : c.muted;
-        ctx.lineWidth = wt !== 0 ? 3 : 1.2;
-        ctx.beginPath();
-        ctx.moveTo(cx, cy);
-        ctx.lineTo(pts2[k][0], pts2[k][1]);
-        ctx.stroke();
-        ctx.fillStyle = wt !== 0 ? c.warn : c.muted;
-        ctx.beginPath();
-        ctx.arc(pts2[k][0], pts2[k][1], wt !== 0 ? 6 : 4, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = c.fg;
+      for (var j2 = 0; j2 < 4; j2++) {
+        ctx.strokeStyle = j2 === 0 ? c.warn : c.acc;
+        ctx.lineWidth = j2 === 0 ? 2.6 : 1.8;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(tips[j2].x, tips[j2].y); ctx.stroke();
+        ctx.fillStyle = j2 === 0 ? c.warn : c.acc;
+        ctx.beginPath(); ctx.arc(tips[j2].x, tips[j2].y, 5, 0, Math.PI * 2); ctx.fill();
         ctx.font = "600 13px " + c.fontUi;
-        ctx.fillText("n" + k + (wt !== 0 ? " (" + wt + ")" : ""), pts2[k][0] + 8, pts2[k][1] + 4);
+        ctx.fillText("e_" + j2, tips[j2].x + 7, tips[j2].y - 6);
       }
 
-      // Active combined vector in 3D space
-      var comb = proj3([rd.point[1], rd.point[2], rd.point[3]], angle);
-      ctx.strokeStyle = c.warn;
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(cx, cy);
-      ctx.lineTo(cx + comb[0] * sc, cy - comb[1] * sc);
-      ctx.stroke();
+      var rd = data.readings[caseIdx];
+      var rp = proj3(rd.point[1], rd.point[2], rd.point[3], cx, cy, scale * 0.85);
+      ctx.strokeStyle = c.ok;
+      ctx.lineWidth = 2.8;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(rp.x, rp.y); ctx.stroke();
+      ctx.fillStyle = c.ok;
+      ctx.beginPath(); ctx.arc(rp.x, rp.y, 6, 0, Math.PI * 2); ctx.fill();
 
-      // Right side: (t, |x|) light-cone diagram
-      var lx = w * 0.76;
-      var ly = h * 0.56;
-      var ls = Math.min(w * 0.16, h * 0.25);
-      ctx.strokeStyle = c.line;
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.moveTo(lx - ls, ly - ls);
-      ctx.lineTo(lx + ls, ly + ls);
-      ctx.moveTo(lx + ls, ly - ls);
-      ctx.lineTo(lx - ls, ly + ls);
-      ctx.stroke();
-      ctx.fillStyle = c.muted;
-      ctx.font = "13px " + c.fontUi;
-      ctx.fillText("Light cone (q = 0)", lx - 56, ly - ls - 10);
-
-      var rNorm = Math.sqrt(rd.point[1] * rd.point[1] + rd.point[2] * rd.point[2] + rd.point[3] * rd.point[3]);
-      var pxCone = lx + rNorm * ls * 0.45;
-      var pyCone = ly - rd.point[0] * ls * 0.45;
-      ctx.fillStyle = c.warn;
-      ctx.beginPath();
-      ctx.arc(pxCone, pyCone, 6, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = c.fg;
-      ctx.font = "600 13.5px " + c.fontUi;
-      ctx.fillText(rd.kind + " (q=" + rd.q + ")", lx - 60, ly + ls + 24);
+      var gx = w * 0.64, gy = 56;
+      ctx.fillStyle = c.fg; ctx.font = "600 13.5px " + c.fontUi;
+      ctx.fillText("Gram matrix (1 − J) at E₁₂", gx, gy);
+      ctx.font = "13px " + c.fontMono;
+      data.gram.forEach(function (row, ri) {
+        ctx.fillStyle = c.fg;
+        ctx.fillText("[ " + row.map(function (v) { return v >= 0 ? " " + v : String(v); }).join(" ") + " ]", gx, gy + 28 + ri * 22);
+      });
+      ctx.fillStyle = c.muted; ctx.font = "13px " + c.fontUi;
+      ctx.fillText("Eigenvalues: " + data.eigenvalues.join(", "), gx, gy + 130);
+      ctx.fillText("Signature: (" + data.signature.join(", ") + ")", gx, gy + 152);
+      ctx.fillText("Reading: " + rd.kind + " (q = " + rd.q.toFixed(3) + ")", gx, gy + 184);
 
       readout.innerHTML =
-        "<div class='hd-kv'><span>Signature</span><strong>(" + data.signature[0] + ", " + data.signature[1] + ")</strong></div>" +
-        "<div class='hd-kv'><span>Reading</span><strong>" + escapeHtml(rd.kind) + " (q = " + rd.q + ")</strong></div>" +
-        "<div class='hd-kv'><span>Screen (t; x, y, z)</span><strong>(" + rd.point.map(function (v) { return v.toFixed(3); }).join(", ") + ")</strong></div>" +
-        "<div class='hd-kv'><span>Link order</span><strong>" + data.link_order.join(" ") + "</strong></div>";
+        "<div class='hd-kv'><span>Signature &amp; observer norm</span><strong>(" + data.signature.join(", ") + ") · ⟨w,w⟩ = " + data.observer_time_norm + "</strong></div>" +
+        "<div class='hd-kv'><span>Selected step</span><strong>" + escapeHtml(rd.label) + " → " + rd.kind + "</strong></div>" +
+        "<div class='hd-kv'><span>Point (t, x, y, z)</span><strong>(" + rd.point.map(function (v) { return v.toFixed(2); }).join(", ") + ")</strong></div>" +
+        "<div class='hd-kv'><span>|x| vs |t|</span><strong>" + rd.r_norm.toFixed(2) + " vs " + Math.abs(rd.point[0]).toFixed(2) + "</strong></div>";
     }
 
-    rdBtns.forEach(function (b) {
-      b.addEventListener("click", function () {
-        readingIdx = parseInt(b.getAttribute("data-rd"), 10);
-        rdBtns.forEach(function (x) { x.classList.toggle("is-active", x === b); });
-        draw();
-      });
-    });
-
-    playBtn.addEventListener("click", function () {
-      isPaused = !isPaused;
-      playBtn.textContent = isPaused ? "Play" : "Pause";
-    });
+    linkSel.addEventListener("change", function () { caseIdx = parseInt(linkSel.value, 10); draw(); });
+    stepBtn.addEventListener("click", function () { isPaused = true; playBtn.textContent = "Play"; angle += 0.785; draw(); });
+    playBtn.addEventListener("click", function () { isPaused = !isPaused; playBtn.textContent = isPaused ? "Play" : "Pause"; });
+    currentStepFn = function (k) { isPaused = true; playBtn.textContent = "Play"; angle = 0.55 + k * 0.7; draw(); };
 
     draw();
+    typesetMath(stageEl);
     activeTimer = setInterval(function () {
-      if (!isPaused) {
-        angle += 0.04;
-        draw();
-      }
+      if (!isPaused) { angle += 0.04; draw(); }
     }, 60);
   }
 
-  // ---- View 5: #charge/lens (Measured comparison: 1/alpha(0) vs CODATA) ----
-  function renderViewChargeLens(cell, data) {
+  // ---- Kind 6: koide-wheel (run 2609) ----
+  function renderKoideWheel(cell, data) {
+    var stepIdx = data.lepton_step_index;
+    isPaused = false;
+
+    stageEl.innerHTML = pictureShellHtml(
+      "The families' table, Koide's wheel",
+      "Circulant T = d·1 + cP + c̄P⁻¹ on three families: staying (3d²) equals moving (6|c|²), giving Q = 2/3 for every phase δ.",
+      cell,
+      "<button type='button' id='hd-play-btn' class='hd-btn'>Pause</button>" +
+      "<button type='button' id='hd-step-btn' class='hd-btn'>Step δ</button>" +
+      "<label>Phase δ: <input type='range' id='hd-koide-slider' min='0' max='" + (data.delta_steps.length - 1) + "' value='" + stepIdx + "'></label>",
+      "hd-koide-cv",
+      660,
+      460
+    );
+
+    var cv = document.getElementById("hd-koide-cv");
+    var playBtn = document.getElementById("hd-play-btn");
+    var stepBtn = document.getElementById("hd-step-btn");
+    var slider = document.getElementById("hd-koide-slider");
+    var readout = document.getElementById("hd-stage-readout");
+
+    function draw() {
+      var info = prepCanvas(cv, 660, 460, 400);
+      var ctx = info.ctx, w = info.w, h = info.h, c = info.colors;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = c.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      var st = data.delta_steps[stepIdx];
+      var cx = w * 0.27, cy = h * 0.42, rad = Math.min(w * 0.17, h * 0.25);
+
+      // Triangle vertices & stay loops + cycle arrows
+      var pts = data.vertices.map(function (v) {
+        return { family: v.family, x: cx + v.x * rad, y: cy + v.y * rad, ux: v.x, uy: v.y };
+      });
+
+      for (var i = 0; i < 3; i++) {
+        var a = pts[i], b = pts[(i + 1) % 3];
+        // Forward cycle c P
+        ctx.strokeStyle = c.acc;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        ctx.fillStyle = c.acc;
+        drawArrowHead(ctx, a.x, a.y, (a.x + b.x * 2) / 3, (a.y + b.y * 2) / 3, 7);
+
+        // Stay loop d 1 at each family vertex
+        var lx = a.x + a.ux * 26, ly = a.y + a.uy * 26;
+        ctx.strokeStyle = c.ok;
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(lx, ly, 12, 0, Math.PI * 2); ctx.stroke();
+      }
+
+      pts.forEach(function (p) {
+        ctx.fillStyle = c.bg;
+        ctx.strokeStyle = c.fg;
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = c.fg;
+        ctx.font = "600 13.5px " + c.fontUi;
+        ctx.fillText("F" + p.family, p.x - 8, p.y + 5);
+      });
+
+      ctx.fillStyle = c.fg;
+      ctx.font = "600 13px " + c.fontUi;
+      ctx.fillText("T = d·1 + cP + c̄P⁻¹", 16, 22);
+      ctx.fillStyle = st.is_lepton ? c.ok : c.warn;
+      ctx.fillText("δ = " + st.delta.toFixed(4) + (st.is_lepton ? " (leptons 2/9)" : ""), 16, h - 18);
+
+      // Right side: staying vs moving bars + modes/masses against PDG
+      var rx0 = w * 0.54, rw = w * 0.42;
+      ctx.fillStyle = c.fg;
+      ctx.font = "600 13.5px " + c.fontUi;
+      ctx.fillText("Equipartition (Q = " + st.Q.toFixed(4) + " = 2/3):", rx0, 34);
+
+      var barW = rw * 0.44;
+      ctx.fillStyle = c.ok;
+      ctx.fillRect(rx0, 48, barW, 20);
+      ctx.fillStyle = c.acc;
+      ctx.fillRect(rx0, 74, barW, 20);
+      ctx.fillStyle = c.fg;
+      ctx.font = "13px " + c.fontUi;
+      ctx.fillText("stay 3d² = " + data.staying_weight.toFixed(1), rx0 + barW + 8, 63);
+      ctx.fillText("move 6|c|² = " + data.moving_weight.toFixed(1), rx0 + barW + 8, 89);
+
+      // Computed vs PDG lepton masses (log/sqrt bar display)
+      ctx.fillStyle = c.fg;
+      ctx.font = "600 13.5px " + c.fontUi;
+      ctx.fillText("Three modes √m_k vs PDG (MeV):", rx0, 134);
+
+      var maxSqrt = 45;
+      data.lepton_names.forEach(function (nm, k) {
+        var yy = 152 + k * 76;
+        var comp = st.masses_MeV[k];
+        var pdg = data.measured_masses_MeV[k];
+        var cw = Math.max(4, Math.min(rw - 20, (Math.abs(st.roots[k]) / 2.6) * (rw - 20)));
+        ctx.fillStyle = c.acc;
+        ctx.fillRect(rx0, yy, cw, 18);
+        ctx.fillStyle = c.fg;
+        ctx.font = "13px " + c.fontMono;
+        ctx.fillText(nm + " model: " + comp.toFixed(2) + " MeV", rx0, yy + 35);
+        ctx.fillStyle = c.muted;
+        ctx.fillText("PDG: " + pdg.toFixed(2) + " MeV (share 1/3, 1/3, 1/3)", rx0, yy + 54);
+      });
+      void maxSqrt;
+
+      readout.innerHTML =
+        "<div class='hd-kv'><span>Phase δ</span><strong>" + st.delta.toFixed(5) + (st.is_lepton ? " (leptons 2/9)" : "") + "</strong></div>" +
+        "<div class='hd-kv'><span>Koide Q</span><strong>" + st.Q.toFixed(6) + " (2/3)</strong></div>" +
+        "<div class='hd-kv'><span>Staying / moving</span><strong>" + data.staying_weight.toFixed(2) + " / " + data.moving_weight.toFixed(2) + "</strong></div>" +
+        "<div class='hd-kv'><span>Heaviest mode</span><strong>v_" + data.heaviest_mode + " (1/3 on each family)</strong></div>";
+    }
+
+    slider.addEventListener("input", function () { isPaused = true; playBtn.textContent = "Play"; stepIdx = parseInt(slider.value, 10); draw(); });
+    stepBtn.addEventListener("click", function () { isPaused = true; playBtn.textContent = "Play"; stepIdx = (stepIdx + 1) % data.delta_steps.length; slider.value = String(stepIdx); draw(); });
+    playBtn.addEventListener("click", function () { isPaused = !isPaused; playBtn.textContent = isPaused ? "Play" : "Pause"; });
+    currentStepFn = function (k) { isPaused = true; playBtn.textContent = "Play"; stepIdx = (data.lepton_step_index + k * 6) % data.delta_steps.length; slider.value = String(stepIdx); draw(); };
+
+    draw();
+    typesetMath(stageEl);
+    activeTimer = setInterval(function () {
+      if (!isPaused) {
+        stepIdx = (stepIdx + 1) % data.delta_steps.length;
+        slider.value = String(stepIdx);
+        draw();
+      }
+    }, 280);
+  }
+
+  // ---- Kind 7: rolling-triangle (run 2608) ----
+  function renderRollingTriangle(cell, data) {
+    var stepIdx = 0;
+    isPaused = false;
+
+    stageEl.innerHTML = pictureShellHtml(
+      "The triangle rolling in the pentagon",
+      "Three colour corners click onto five places along R = W^HOUR W^6; the two empty places walk round, and each colour visits every family place 3 times in 15 steps.",
+      cell,
+      "<button type='button' id='hd-play-btn' class='hd-btn'>Pause</button>" +
+      "<button type='button' id='hd-step-btn' class='hd-btn'>Step +1 roll</button>",
+      "hd-roll-cv",
+      660,
+      440
+    );
+
+    var cv = document.getElementById("hd-roll-cv");
+    var playBtn = document.getElementById("hd-play-btn");
+    var stepBtn = document.getElementById("hd-step-btn");
+    var readout = document.getElementById("hd-stage-readout");
+
+    function draw() {
+      var info = prepCanvas(cv, 660, 440, 390);
+      var ctx = info.ctx, w = info.w, h = info.h, c = info.colors;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = c.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      var st = data.steps[stepIdx];
+      var cx = w * 0.29, cy = h * 0.52, rad = Math.min(w * 0.2, h * 0.34);
+
+      // Pentagon outer ring
+      var placePos = {};
+      ctx.strokeStyle = c.line;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      data.pentagon.forEach(function (pv, i) {
+        var px = cx + pv.x * rad, py = cy + pv.y * rad;
+        placePos[pv.place] = { x: px, y: py };
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      });
+      ctx.closePath();
+      ctx.stroke();
+
+      // Active 3-corner triangle
+      ctx.fillStyle = c.acc;
+      ctx.globalAlpha = 0.18;
+      ctx.beginPath();
+      st.corners.forEach(function (crn, i) {
+        var pt = placePos[crn[0]];
+        if (i === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y);
+      });
+      ctx.closePath();
+      ctx.fill();
+      ctx.globalAlpha = 1.0;
+
+      ctx.strokeStyle = c.acc;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      st.corners.forEach(function (crn, i) {
+        var pt = placePos[crn[0]];
+        if (i === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y);
+      });
+      ctx.closePath();
+      ctx.stroke();
+
+      var colColors = { "1": c.warn, "2": c.ok, "3": c.acc };
+      var cornerMap = {};
+      st.corners.forEach(function (crn) { cornerMap[crn[0]] = crn[1]; });
+
+      data.pentagon.forEach(function (pv) {
+        var pt = placePos[pv.place];
+        var col = cornerMap[pv.place];
+        ctx.fillStyle = col ? colColors[String(col)] : c.bg;
+        ctx.strokeStyle = col ? c.fg : c.muted;
+        ctx.lineWidth = col ? 2.2 : 1.5;
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, col ? 17 : 13, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = col ? c.bg : c.muted;
+        ctx.font = "600 13px " + c.fontUi;
+        var lbl = col ? ("P" + pv.place + "·c" + col) : ("P" + pv.place);
+        ctx.fillText(lbl, pt.x - (col ? 15 : 8), pt.y + 4);
+      });
+
+      ctx.fillStyle = c.fg;
+      ctx.font = "600 13.5px " + c.fontUi;
+      ctx.fillText("Step s = " + st.step + " / 14 (W^" + st.tick + ")", 14, 22);
+      ctx.fillStyle = c.muted;
+      ctx.font = "13px " + c.fontUi;
+      ctx.fillText("Empty pair: {" + st.empty.join(", ") + "}", 14, h - 14);
+
+      // Right side: 5 places x 3 colours visit matrix
+      var mx0 = w * 0.56, my0 = 46;
+      ctx.fillStyle = c.fg;
+      ctx.font = "600 13.5px " + c.fontUi;
+      ctx.fillText("Visits per (place, colour) → 3:", mx0, my0);
+
+      var cellW = Math.min(54, (w - mx0 - 52) / 3);
+      var cellH = 44;
+      data.colours.forEach(function (col, ci) {
+        ctx.fillStyle = colColors[String(col)];
+        ctx.font = "600 13px " + c.fontUi;
+        ctx.fillText("c" + col, mx0 + 44 + ci * (cellW + 6) + cellW * 0.3, my0 + 26);
+      });
+
+      data.cycle.forEach(function (pl, pi) {
+        var yy = my0 + 38 + pi * (cellH + 6);
+        ctx.fillStyle = c.fg;
+        ctx.font = "600 13px " + c.fontUi;
+        ctx.fillText("P" + pl, mx0, yy + 26);
+        data.colours.forEach(function (col, ci) {
+          var cnt = st.visit_counts[String(pl)][String(col)];
+          var bx = mx0 + 44 + ci * (cellW + 6);
+          ctx.fillStyle = cnt >= 3 ? c.ok : cnt > 0 ? c.acc : c.panel;
+          ctx.globalAlpha = cnt >= 3 ? 0.85 : cnt > 0 ? 0.25 + 0.2 * cnt : 0.4;
+          ctx.fillRect(bx, yy, cellW, cellH);
+          ctx.globalAlpha = 1.0;
+          ctx.strokeStyle = c.line;
+          ctx.strokeRect(bx, yy, cellW, cellH);
+          ctx.fillStyle = cnt >= 3 ? c.bg : c.fg;
+          ctx.font = "600 14px " + c.fontMono;
+          ctx.fillText(String(cnt), bx + cellW * 0.4, yy + 27);
+        });
+      });
+
+      readout.innerHTML =
+        "<div class='hd-kv'><span>Rolling element</span><strong>R = W^" + data.rolling_power + " (order " + data.period + ")</strong></div>" +
+        "<div class='hd-kv'><span>Step s</span><strong>" + st.step + " (tick W^" + st.tick + ")</strong></div>" +
+        "<div class='hd-kv'><span>Occupied (3)</span><strong>{" + st.occupied.join(", ") + "}</strong></div>" +
+        "<div class='hd-kv'><span>Empty pair (2)</span><strong>{" + st.empty.join(", ") + "}</strong></div>";
+    }
+
+    stepBtn.addEventListener("click", function () { isPaused = true; playBtn.textContent = "Play"; stepIdx = (stepIdx + 1) % data.period; draw(); });
+    playBtn.addEventListener("click", function () { isPaused = !isPaused; playBtn.textContent = isPaused ? "Play" : "Pause"; });
+    currentStepFn = function (k) { isPaused = true; playBtn.textContent = "Play"; stepIdx = (k * 4) % data.period; draw(); };
+
+    draw();
+    typesetMath(stageEl);
+    activeTimer = setInterval(function () {
+      if (!isPaused) { stepIdx = (stepIdx + 1) % data.period; draw(); }
+    }, 450);
+  }
+
+  // ---- Kind 8: curve-over-time (Hawking evaporation & Page curve, run 2606) ----
+  function renderCurveOverTime(cell, data) {
+    var nBits = "8";
+    var progIdx = 12;
+    isPaused = false;
+
+    var opts = data.bit_choices.map(function (b) {
+      return "<option value='" + b + "'" + (String(b) === nBits ? " selected" : "") + ">" + b + " hole bits</option>";
+    }).join("");
+
+    stageEl.innerHTML = pictureShellHtml(
+      "Hawking evaporation and the Page curve",
+      "The hole's mass falls as (M₀³ − 3Ct)^(1/3); radiation entropy rises and turns at half the bits, with Page time at 1 − 2^(−3/2) ≈ 0.6464.",
+      cell,
+      "<button type='button' id='hd-play-btn' class='hd-btn'>Pause</button>" +
+      "<button type='button' id='hd-step-btn' class='hd-btn'>Step time</button>" +
+      "<label>Total bits: <select id='hd-evap-sel'>" + opts + "</select></label>",
+      "hd-evap-cv",
+      660,
+      400
+    );
+
+    var cv = document.getElementById("hd-evap-cv");
+    var playBtn = document.getElementById("hd-play-btn");
+    var stepBtn = document.getElementById("hd-step-btn");
+    var sel = document.getElementById("hd-evap-sel");
+    var readout = document.getElementById("hd-stage-readout");
+
+    function draw() {
+      var info = prepCanvas(cv, 660, 400, 380);
+      var ctx = info.ctx, w = info.w, h = info.h, c = info.colors;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = c.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      var mPts = data.mass_curve;
+      var pPts = data.page_curves[nBits];
+      var maxBits = parseInt(nBits, 10);
+      var tCur = mPts[progIdx].t_norm;
+
+      // Left panel: M(t)/M0, Right panel: Page curve S(t)
+      var gap = 52;
+      var pW = (w - 92 - gap) * 0.5;
+      var pH = h - 86;
+      var lx0 = 50, rx0 = lx0 + pW + gap, py0 = 36;
+
+      // Left panel
+      ctx.strokeStyle = c.line;
+      ctx.strokeRect(lx0, py0, pW, pH);
+      ctx.fillStyle = c.fg;
+      ctx.font = "600 13.5px " + c.fontUi;
+      ctx.fillText("Mass M(t) / M₀", lx0, 22);
+
+      ctx.strokeStyle = c.acc;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      mPts.forEach(function (pt, i) {
+        var px = lx0 + pt.t_norm * pW, py = py0 + (1 - pt.m_norm) * pH;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+
+      var curM = mPts[progIdx];
+      ctx.fillStyle = c.warn;
+      ctx.beginPath(); ctx.arc(lx0 + curM.t_norm * pW, py0 + (1 - curM.m_norm) * pH, 5.5, 0, Math.PI * 2); ctx.fill();
+
+      // Page time line on both panels
+      var pxPageL = lx0 + data.page_time_share * pW;
+      ctx.strokeStyle = c.ok;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(pxPageL, py0); ctx.lineTo(pxPageL, py0 + pH); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Right panel: Page curve
+      ctx.strokeStyle = c.line;
+      ctx.strokeRect(rx0, py0, pW, pH);
+      ctx.fillStyle = c.fg;
+      ctx.font = "600 13.5px " + c.fontUi;
+      ctx.fillText("Page curve S_rad(t) (bits)", rx0, 22);
+
+      var pxPageR = rx0 + data.page_time_share * pW;
+      ctx.strokeStyle = c.ok;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(pxPageR, py0); ctx.lineTo(pxPageR, py0 + pH); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = c.ok;
+      ctx.font = "13px " + c.fontUi;
+      ctx.fillText("t_Page", pxPageR - 22, py0 + 16);
+
+      var yMaxS = maxBits * 0.55;
+      ctx.strokeStyle = c.put;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      pPts.forEach(function (pt, i) {
+        var px = rx0 + pt.t_norm * pW, py = py0 + (1 - pt.S_bits / yMaxS) * pH;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+
+      pPts.forEach(function (pt) {
+        var px = rx0 + pt.t_norm * pW, py = py0 + (1 - pt.S_bits / yMaxS) * pH;
+        ctx.fillStyle = pt.t_norm <= tCur ? c.warn : c.put;
+        ctx.beginPath(); ctx.arc(px, py, pt.t_norm <= tCur ? 4.2 : 3, 0, Math.PI * 2); ctx.fill();
+      });
+
+      ctx.fillStyle = c.muted;
+      ctx.font = "13px " + c.fontMono;
+      ctx.fillText("t / t_evap", lx0 + pW * 0.35, h - 14);
+      ctx.fillText("t / t_evap", rx0 + pW * 0.35, h - 14);
+
+      var nearPage = pPts.reduce(function (best, p) {
+        return Math.abs(p.t_norm - tCur) < Math.abs(best.t_norm - tCur) ? p : best;
+      }, pPts[0]);
+
+      readout.innerHTML =
+        "<div class='hd-kv'><span>Time t / t_evap</span><strong>" + tCur.toFixed(3) + " (Page " + data.page_time_share.toFixed(4) + ")</strong></div>" +
+        "<div class='hd-kv'><span>Mass M(t) / M₀</span><strong>" + curM.m_norm.toFixed(4) + "</strong></div>" +
+        "<div class='hd-kv'><span>Radiation entropy</span><strong>" + nearPage.S_bits.toFixed(2) + " bits</strong></div>" +
+        "<div class='hd-kv'><span>Hole bits left</span><strong>" + nearPage.hole_bits + " / " + nBits + "</strong></div>";
+    }
+
+    sel.addEventListener("change", function () { nBits = sel.value; draw(); });
+    stepBtn.addEventListener("click", function () { isPaused = true; playBtn.textContent = "Play"; progIdx = (progIdx + 10) % data.mass_curve.length; draw(); });
+    playBtn.addEventListener("click", function () { isPaused = !isPaused; playBtn.textContent = isPaused ? "Play" : "Pause"; });
+    currentStepFn = function (k) { isPaused = true; playBtn.textContent = "Play"; progIdx = (k * 22 + 5) % data.mass_curve.length; draw(); };
+
+    draw();
+    typesetMath(stageEl);
+    activeTimer = setInterval(function () {
+      if (!isPaused) { progIdx = (progIdx + 1) % data.mass_curve.length; draw(); }
+    }, 110);
+  }
+
+  // ---- Kind 9: horizon-focus (Jacobson local horizons, run 2605) ----
+  function renderHorizonFocus(cell, data) {
+    var tIdx = 1; // T_kk index
+    var pulse = 0;
+    isPaused = false;
+
+    var tChoices = [0.5, 1.0, 1.5, 2.0];
+    var opts = tChoices.map(function (tv, idx) {
+      return "<option value='" + idx + "'" + (idx === tIdx ? " selected" : "") + ">Flux T_kk = " + tv.toFixed(1) + "</option>";
+    }).join("");
+
+    stageEl.innerHTML = pictureShellHtml(
+      "Einstein's equations from local horizons",
+      "Energy crossing a small horizon focuses the light bundle (Raychaudhuri), giving 8π; the four-link net's flux per area varies by normal (1, √2/2, √3/2).",
+      cell,
+      "<button type='button' id='hd-play-btn' class='hd-btn'>Pause</button>" +
+      "<button type='button' id='hd-step-btn' class='hd-btn'>Step focus</button>" +
+      "<label>Energy flux: <select id='hd-jac-sel'>" + opts + "</select></label>",
+      "hd-jac-cv",
+      660,
+      400
+    );
+
+    var cv = document.getElementById("hd-jac-cv");
+    var playBtn = document.getElementById("hd-play-btn");
+    var stepBtn = document.getElementById("hd-step-btn");
+    var sel = document.getElementById("hd-jac-sel");
+    var readout = document.getElementById("hd-stage-readout");
+
+    function draw() {
+      var info = prepCanvas(cv, 660, 400, 380);
+      var ctx = info.ctx, w = info.w, h = info.h, c = info.colors;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = c.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      var tVal = tChoices[tIdx];
+      var matching = data.ray_bundles.filter(function (b) { return Math.abs(b.T_kk - tVal) < 1e-6; });
+      var bSel = matching[pulse % matching.length];
+
+      // Left panel: Raychaudhuri ray bundle focusing onto horizon event
+      var lx0 = 24, lw = w * 0.50, py0 = 44, pH = h - 90;
+      ctx.strokeStyle = c.line;
+      ctx.strokeRect(lx0, py0, lw, pH);
+      ctx.fillStyle = c.fg;
+      ctx.font = "600 13.5px " + c.fontUi;
+      ctx.fillText("Ray bundle focusing → 8π = " + data.einstein_coeff.toFixed(4), lx0, 24);
+
+      var horizonX = lx0 + lw * 0.85;
+      ctx.strokeStyle = c.warn;
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(horizonX, py0 + 12); ctx.lineTo(horizonX, py0 + pH - 12); ctx.stroke();
+      ctx.fillStyle = c.warn;
+      ctx.font = "13px " + c.fontUi;
+      ctx.fillText("event λ = 0", horizonX - 72, py0 + pH - 16);
+
+      var cy = py0 + pH * 0.5;
+      var spread0 = pH * 0.38;
+      var spread1 = spread0 * bSel.area_ratio;
+      for (var k = -3; k <= 3; k++) {
+        var frac = k / 3.0;
+        ctx.strokeStyle = c.acc;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(lx0 + 18, cy + frac * spread0);
+        ctx.quadraticCurveTo(lx0 + lw * 0.5, cy + frac * spread0 * 0.92, horizonX, cy + frac * spread1);
+        ctx.stroke();
+      }
+      // Animated energy pulse crossing the horizon
+      var pulseFrac = (pulse % 4) / 3.0;
+      var pxPulse = lx0 + 26 + pulseFrac * (horizonX - lx0 - 30);
+      ctx.fillStyle = c.ok;
+      ctx.beginPath(); ctx.arc(pxPulse, cy, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = c.fg;
+      ctx.font = "13px " + c.fontMono;
+      ctx.fillText("δQ = " + bSel.delta_Q.toFixed(4) + ", δA = " + bSel.delta_A.toFixed(5), lx0 + 12, py0 + 22);
+
+      // Right panel: net link flux per area (polar & bars)
+      var rx0 = w * 0.58, rw = w * 0.39;
+      ctx.fillStyle = c.fg;
+      ctx.font = "600 13.5px " + c.fontUi;
+      ctx.fillText("Net link flux / area by normal:", rx0, 24);
+
+      var pcx = rx0 + rw * 0.48, pcy = py0 + pH * 0.42, pScale = Math.min(rw, pH) * 0.36;
+      ctx.strokeStyle = c.line;
+      ctx.beginPath(); ctx.arc(pcx, pcy, data.mean_flux * pScale, 0, Math.PI * 2); ctx.stroke();
+
+      ctx.strokeStyle = c.acc;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      data.polar_xy.forEach(function (pt, i) {
+        var px = pcx + pt.x * pScale, py = pcy - pt.y * pScale;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+
+      data.directions.forEach(function (d, di) {
+        var yy = py0 + pH * 0.80 + di * 22;
+        ctx.fillStyle = c.fg;
+        ctx.font = "13px " + c.fontMono;
+        ctx.fillText(d.label + ": " + d.exact + " (" + d.flux.toFixed(3) + ")", rx0, yy);
+      });
+
+      readout.innerHTML =
+        "<div class='hd-kv'><span>Clausius ratio</span><strong>R_kk/T_kk = " + data.einstein_coeff.toFixed(5) + " (8π = " + data.eight_pi.toFixed(5) + ")</strong></div>" +
+        "<div class='hd-kv'><span>Horizon (T, η)</span><strong>T = " + data.temperature.toFixed(4) + ", η = " + data.eta + "</strong></div>" +
+        "<div class='hd-kv'><span>Patch depth λ₀</span><strong>" + bSel.lam0.toFixed(2) + " (δA = " + bSel.delta_A.toFixed(5) + ")</strong></div>" +
+        "<div class='hd-kv'><span>Mean flux / area</span><strong>" + data.mean_flux.toFixed(4) + " (√3/2)</strong></div>";
+    }
+
+    sel.addEventListener("change", function () { tIdx = parseInt(sel.value, 10); draw(); });
+    stepBtn.addEventListener("click", function () { isPaused = true; playBtn.textContent = "Play"; pulse = (pulse + 1) % 4; draw(); });
+    playBtn.addEventListener("click", function () { isPaused = !isPaused; playBtn.textContent = isPaused ? "Play" : "Pause"; });
+    currentStepFn = function (k) { isPaused = true; playBtn.textContent = "Play"; pulse = k % 4; draw(); };
+
+    draw();
+    typesetMath(stageEl);
+    activeTimer = setInterval(function () {
+      if (!isPaused) { pulse = (pulse + 1) % 4; draw(); }
+    }, 450);
+  }
+
+  // ---- Kind 10: measured-compare (CODATA alpha / Bell CHSH / NIST levels) ----
+  function renderMeasuredCompare(cell, data) {
+    if (cell.mode === "bell" || data.view === "light/quantum") {
+      renderBellCompare(cell, data);
+      return;
+    }
+    if (cell.mode === "nist-levels" || data.view === "const-hbar/lens") {
+      renderNistCompare(cell, data);
+      return;
+    }
     var cursorIdx = 14;
     isPaused = false;
     var dir = 1;
@@ -925,132 +1858,87 @@
       })
       .join("");
 
-    stageEl.innerHTML =
-      "<div class='hd-stage-header'>" +
-      "<h2>Measured comparison: 1/α(0) from the hinge against CODATA 2022</h2>" +
-      "<p class='hd-stage-sub'>Starting from 1/α = 128 at the hinge (u = −1/4), screening by PDG charged pairs read at M<sub>Z</sub> gives 137.058 against CODATA's 137.036.</p>" +
-      "<div class='hd-stage-meta'><span>" + formulaSummaryHtml(cell) + "</span><span>" + sourceLinkHtml(cell) + "</span></div>" +
-      "</div>" +
-      "<div class='hd-controls'>" +
+    stageEl.innerHTML = pictureShellHtml(
+      "Measured comparison: 1/α(0) from u = −1/4 against CODATA 2022",
+      "Starting from 1/α = 128 at u = −1/4, screening by PDG charged pairs read at M_Z gives 137.058 against CODATA's 137.036.",
+      cell,
       "<button type='button' id='hd-play-btn' class='hd-btn'>Pause</button>" +
-      "<label>Scale μ (GeV): <input type='range' id='hd-mu-slider' min='0' max='" + (data.curve.length - 1) + "' value='" + cursorIdx + "'></label>" +
-      "</div>" +
-      "<div class='hd-canvas-wrap'><canvas id='hd-lens-cv' class='hd-canvas' width='860' height='360'></canvas></div>" +
-      "<div class='hd-readout' id='hd-lens-readout'></div>" +
-      "<div class='hd-table-wrap'><table class='hd-data-table'><thead><tr><th>Pair / term at M<sub>Z</sub></th><th class='num'>Mass (GeV)</th><th class='num'>Weight</th><th class='num'>Δ(1/α)</th></tr></thead><tbody>" + termRows + "</tbody></table></div>";
+      "<label>Scale μ (GeV): <input type='range' id='hd-mu-slider' min='0' max='" + (data.curve.length - 1) + "' value='" + cursorIdx + "'></label>",
+      "hd-lens-cv",
+      660,
+      360,
+      "<div class='hd-table-wrap'><table class='hd-data-table'><thead><tr><th>Pair / term at M<sub>Z</sub></th><th class='num'>Mass (GeV)</th><th class='num'>Weight</th><th class='num'>Δ(1/α)</th></tr></thead><tbody>" + termRows + "</tbody></table></div>"
+    );
 
     var cv = document.getElementById("hd-lens-cv");
     var playBtn = document.getElementById("hd-play-btn");
     var slider = document.getElementById("hd-mu-slider");
-    var readout = document.getElementById("hd-lens-readout");
+    var readout = document.getElementById("hd-stage-readout");
 
     function draw() {
-      var info = prepCanvas(cv, 860, 360);
-      var ctx = info.ctx;
-      var w = info.w;
-      var h = info.h;
-      var c = info.colors;
-
+      var info = prepCanvas(cv, 660, 360, 330);
+      var ctx = info.ctx, w = info.w, h = info.h, c = info.colors;
       ctx.clearRect(0, 0, w, h);
       ctx.fillStyle = c.bg;
       ctx.fillRect(0, 0, w, h);
 
-      var padL = 64;
-      var padR = 24;
-      var padT = 28;
-      var padB = 46;
-      var pw = w - padL - padR;
-      var ph = h - padT - padB;
+      var padL = 62, padR = 22, padT = 26, padB = 44;
+      var pw = w - padL - padR, ph = h - padT - padB;
+      var yMin = 136.85, yMax = 137.45;
+      function xOfNorm(xn) { return padL + xn * pw; }
+      function yOf(v) { return padT + (1 - (v - yMin) / (yMax - yMin)) * ph; }
 
-      var muMin = data.curve[0].mu;
-      var muMax = data.curve[data.curve.length - 1].mu;
-      var yMin = 136.85;
-      var yMax = 137.45;
-
-      function xOf(mu) {
-        return padL + (Math.log(mu / muMin) / Math.log(muMax / muMin)) * pw;
-      }
-      function yOf(v) {
-        return padT + (1 - (v - yMin) / (yMax - yMin)) * ph;
-      }
-
-      // Axes
       ctx.strokeStyle = c.line;
-      ctx.lineWidth = 1;
       ctx.strokeRect(padL, padT, pw, ph);
 
-      // CODATA horizontal target line
       var yCod = yOf(data.inv_alpha_codata);
       ctx.strokeStyle = c.ok;
       ctx.setLineDash([6, 4]);
-      ctx.beginPath();
-      ctx.moveTo(padL, yCod);
-      ctx.lineTo(padL + pw, yCod);
-      ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(padL, yCod); ctx.lineTo(padL + pw, yCod); ctx.stroke();
       ctx.setLineDash([]);
       ctx.fillStyle = c.ok;
       ctx.font = "600 13px " + c.fontUi;
       ctx.fillText("CODATA 2022: " + data.inv_alpha_codata.toFixed(4), Math.max(padL + 8, padL + pw - 178), yCod - 8);
 
-      // Running curve
       ctx.strokeStyle = c.acc;
       ctx.lineWidth = 2.5;
       ctx.beginPath();
       data.curve.forEach(function (pt, idx) {
-        var px = xOf(pt.mu);
-        var py = yOf(pt.inv_alpha_zero);
-        if (idx === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
+        var px = xOfNorm(pt.x_norm), py = yOf(pt.inv_alpha_zero);
+        if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
       });
       ctx.stroke();
 
-      // M_Z marker
-      var xmZ = xOf(data.masses_GeV.Z);
-      var ymZ = yOf(data.inv_alpha_at_mz);
+      var xmZ = xOfNorm(data.mz_x_norm), ymZ = yOf(data.inv_alpha_at_mz);
       ctx.fillStyle = c.acc;
-      ctx.beginPath();
-      ctx.arc(xmZ, ymZ, 5, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(xmZ, ymZ, 5, 0, Math.PI * 2); ctx.fill();
       ctx.font = "13px " + c.fontUi;
       ctx.fillText("M_Z (" + data.inv_alpha_at_mz.toFixed(3) + ")", xmZ + 8, ymZ + 16);
 
-      // Active cursor
       var cur = data.curve[cursorIdx];
-      var xc = xOf(cur.mu);
-      var yc = yOf(cur.inv_alpha_zero);
       ctx.fillStyle = c.warn;
-      ctx.beginPath();
-      ctx.arc(xc, yc, 6.5, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(xOfNorm(cur.x_norm), yOf(cur.inv_alpha_zero), 6.5, 0, Math.PI * 2); ctx.fill();
 
-      // Axis labels (>= 13px)
       ctx.fillStyle = c.muted;
       ctx.font = "13px " + c.fontMono;
-      ctx.fillText("137.4", 10, yOf(137.4) + 4);
-      ctx.fillText("137.0", 10, yOf(137.0) + 4);
-      ctx.fillText("M_W (" + muMin.toFixed(1) + ")", padL, h - 14);
-      ctx.fillText("m_t (" + muMax.toFixed(1) + " GeV)", w - padR - 118, h - 14);
+      ctx.fillText("137.4", 8, yOf(137.4) + 4);
+      ctx.fillText("137.0", 8, yOf(137.0) + 4);
+      ctx.fillText("M_W (" + data.curve[0].mu.toFixed(1) + ")", padL, h - 14);
+      ctx.fillText("m_t (" + data.curve[data.curve.length - 1].mu.toFixed(1) + " GeV)", w - padR - 118, h - 14);
 
       readout.innerHTML =
-        "<div class='hd-kv'><span>Hinge 1/α(−1/4)</span><strong>" + data.inv_alpha_hinge.toFixed(1) + "</strong></div>" +
-        "<div class='hd-kv'><span>Modem at M<sub>Z</sub></span><strong>" + data.inv_alpha_at_mz.toFixed(4) + "</strong></div>" +
+        "<div class='hd-kv'><span>At u = −1/4</span><strong>" + data.inv_alpha_hinge.toFixed(1) + "</strong></div>" +
+        "<div class='hd-kv'><span>Modem at M_Z</span><strong>" + data.inv_alpha_at_mz.toFixed(4) + "</strong></div>" +
         "<div class='hd-kv'><span>CODATA 2022</span><strong>" + data.inv_alpha_codata.toFixed(6) + "</strong></div>" +
         "<div class='hd-kv'><span>Cursor μ = " + cur.mu.toFixed(2) + " GeV</span><strong>" + cur.inv_alpha_zero.toFixed(4) + "</strong></div>";
     }
 
-    slider.addEventListener("input", function () {
-      isPaused = true;
-      playBtn.textContent = "Play";
-      cursorIdx = parseInt(slider.value, 10);
-      draw();
-    });
-
-    playBtn.addEventListener("click", function () {
-      isPaused = !isPaused;
-      playBtn.textContent = isPaused ? "Play" : "Pause";
-    });
+    slider.addEventListener("input", function () { isPaused = true; playBtn.textContent = "Play"; cursorIdx = parseInt(slider.value, 10); draw(); });
+    playBtn.addEventListener("click", function () { isPaused = !isPaused; playBtn.textContent = isPaused ? "Play" : "Pause"; });
+    currentStepFn = function (k) { isPaused = true; playBtn.textContent = "Play"; cursorIdx = (10 + k * 14) % data.curve.length; slider.value = String(cursorIdx); draw(); };
 
     draw();
+    typesetMath(stageEl);
     activeTimer = setInterval(function () {
       if (!isPaused) {
         cursorIdx += dir;
@@ -1061,12 +1949,445 @@
     }, 110);
   }
 
-  var VIEW_RENDERERS = {
-    "time/holon": renderViewTimeHolon,
-    "time/waves": renderViewTimeWaves,
-    "velocity/projection": renderViewVelocityProjection,
-    "light/screen": renderViewLightScreen,
-    "charge/lens": renderViewChargeLens,
+  function renderBellCompare(cell, data) {
+    var idx = 36;
+    isPaused = false;
+
+    stageEl.innerHTML = pictureShellHtml(
+      "Bell's pair correlation and CHSH 2√2",
+      "A pair of rebits obeys E(a, b) = cos 2(a − b) and reaches CHSH = 2√2 ≈ 2.828 above the classical bound 2.",
+      cell,
+      "<button type='button' id='hd-play-btn' class='hd-btn'>Pause</button>" +
+      "<button type='button' id='hd-step-btn' class='hd-btn'>Step angle</button>" +
+      "<label>Angle θ: <input type='range' id='hd-bell-slider' min='0' max='" + (data.curve.length - 1) + "' value='" + idx + "'></label>",
+      "hd-bell-cv",
+      660,
+      380
+    );
+
+    var cv = document.getElementById("hd-bell-cv");
+    var playBtn = document.getElementById("hd-play-btn");
+    var stepBtn = document.getElementById("hd-step-btn");
+    var slider = document.getElementById("hd-bell-slider");
+    var readout = document.getElementById("hd-stage-readout");
+
+    function draw() {
+      var info = prepCanvas(cv, 660, 380, 360);
+      var ctx = info.ctx, w = info.w, h = info.h, c = info.colors;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = c.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      var pt = data.curve[idx];
+
+      // Left: two rotating analyzers
+      var acx = w * 0.22, acy = h * 0.48, rad = Math.min(w * 0.14, h * 0.25);
+      ctx.strokeStyle = c.line;
+      ctx.beginPath(); ctx.arc(acx, acy, rad, 0, Math.PI * 2); ctx.stroke();
+      // Fixed analyzer A at 0
+      ctx.strokeStyle = c.ok;
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(acx - rad, acy); ctx.lineTo(acx + rad, acy); ctx.stroke();
+      // Rotating analyzer B using precomputed (bx, by)
+      ctx.strokeStyle = c.warn;
+      ctx.beginPath(); ctx.moveTo(acx - pt.bx * rad, acy + pt.by * rad); ctx.lineTo(acx + pt.bx * rad, acy - pt.by * rad); ctx.stroke();
+      ctx.fillStyle = c.fg;
+      ctx.font = "600 13px " + c.fontUi;
+      ctx.fillText("θ = " + pt.angle_deg + "°", acx - 24, acy + rad + 24);
+
+      // Right: cos 2 theta curve
+      var px0 = w * 0.44, pw = w * 0.51, py0 = 32, ph = h - 78;
+      ctx.strokeStyle = c.line;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(px0, py0, pw, ph);
+      function xOf(i) { return px0 + (i / (data.curve.length - 1)) * pw; }
+      function yOf(v) { return py0 + ((1.15 - v) / 2.3) * ph; }
+
+      ctx.beginPath(); ctx.moveTo(px0, yOf(0)); ctx.lineTo(px0 + pw, yOf(0)); ctx.stroke();
+      ctx.strokeStyle = c.acc;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      data.curve.forEach(function (p, i) {
+        if (i === 0) ctx.moveTo(xOf(i), yOf(p.corr)); else ctx.lineTo(xOf(i), yOf(p.corr));
+      });
+      ctx.stroke();
+
+      ctx.fillStyle = c.warn;
+      ctx.beginPath(); ctx.arc(xOf(idx), yOf(pt.corr), 6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = c.fg;
+      ctx.font = "600 13px " + c.fontUi;
+      ctx.fillText("E(0, θ) = cos 2θ = " + pt.corr.toFixed(3), px0 + 10, py0 + 20);
+      ctx.fillStyle = c.ok;
+      ctx.fillText("CHSH max = " + data.chsh_optimal.toFixed(4) + " > " + data.local_bound, px0 + 10, py0 + ph - 12);
+
+      readout.innerHTML =
+        "<div class='hd-kv'><span>Angle difference</span><strong>" + pt.angle_deg + "° (" + pt.angle_rad.toFixed(3) + " rad)</strong></div>" +
+        "<div class='hd-kv'><span>Correlation E(0, θ)</span><strong>" + pt.corr.toFixed(4) + "</strong></div>" +
+        "<div class='hd-kv'><span>CHSH peak</span><strong>" + data.chsh_optimal.toFixed(5) + " (2√2)</strong></div>" +
+        "<div class='hd-kv'><span>Classical bound</span><strong>" + data.local_bound + "</strong></div>";
+    }
+
+    slider.addEventListener("input", function () { isPaused = true; playBtn.textContent = "Play"; idx = parseInt(slider.value, 10); draw(); });
+    stepBtn.addEventListener("click", function () { isPaused = true; playBtn.textContent = "Play"; idx = (idx + 6) % data.curve.length; slider.value = String(idx); draw(); });
+    playBtn.addEventListener("click", function () { isPaused = !isPaused; playBtn.textContent = isPaused ? "Play" : "Pause"; });
+    currentStepFn = function (k) { isPaused = true; playBtn.textContent = "Play"; idx = (18 + k * 9) % data.curve.length; slider.value = String(idx); draw(); };
+
+    draw();
+    typesetMath(stageEl);
+    activeTimer = setInterval(function () {
+      if (!isPaused) { idx = (idx + 1) % data.curve.length; slider.value = String(idx); draw(); }
+    }, 120);
+  }
+
+  function renderNistCompare(cell, data) {
+    var ionIdx = 0;
+    var cursor = 0;
+    isPaused = false;
+
+    var opts = data.ions.map(function (ion, idx) {
+      return "<option value='" + idx + "'>" + escapeHtml(ion.spectrum) + " (Z=" + ion.Z + ", " + ion.total_count + " NIST levels)</option>";
+    }).join("");
+
+    stageEl.innerHTML = pictureShellHtml(
+      "Hydrogen-like levels from the lens against NIST",
+      "The lens binding μ(1 − sech y) with tanh y = u_{n,j}(Zα) matches NIST across H I, D I, He II, and Li III up to the 1s Lamb shift.",
+      cell,
+      "<button type='button' id='hd-play-btn' class='hd-btn'>Pause</button>" +
+      "<button type='button' id='hd-step-btn' class='hd-btn'>Step level</button>" +
+      "<label>Ion: <select id='hd-nist-sel'>" + opts + "</select></label>",
+      "hd-nist-cv",
+      660,
+      400
+    );
+
+    var cv = document.getElementById("hd-nist-cv");
+    var playBtn = document.getElementById("hd-play-btn");
+    var stepBtn = document.getElementById("hd-step-btn");
+    var sel = document.getElementById("hd-nist-sel");
+    var readout = document.getElementById("hd-stage-readout");
+
+    function draw() {
+      var info = prepCanvas(cv, 660, 400, 380);
+      var ctx = info.ctx, w = info.w, h = info.h, c = info.colors;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = c.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      var ion = data.ions[ionIdx];
+      var lvs = ion.levels;
+      var selLv = lvs[cursor % lvs.length];
+
+      // Left: energy ladder (NIST vs lens), Right: residual (NIST - lens)
+      var lx0 = 56, lw = w * 0.42, rx0 = w * 0.56, rw = w * 0.39, py0 = 36, ph = h - 78;
+      ctx.strokeStyle = c.line;
+      ctx.strokeRect(lx0, py0, lw, ph);
+      ctx.strokeRect(rx0, py0, rw, ph);
+
+      ctx.fillStyle = c.fg;
+      ctx.font = "600 13.5px " + c.fontUi;
+      ctx.fillText(ion.spectrum + " levels (cm⁻¹)", lx0, 22);
+      ctx.fillText("NIST − lens (Lamb residual, cm⁻¹)", rx0, 22);
+
+      var maxE = ion.max_nist_cm1 || 1;
+      lvs.forEach(function (lv, i) {
+        var yy = py0 + ph - (lv.nist_cm1 / maxE) * (ph - 16) - 6;
+        var isCur = i === (cursor % lvs.length);
+        ctx.strokeStyle = isCur ? c.warn : c.acc;
+        ctx.lineWidth = isCur ? 2.6 : 1.4;
+        ctx.beginPath(); ctx.moveTo(lx0 + 12, yy); ctx.lineTo(lx0 + lw - 12, yy); ctx.stroke();
+      });
+
+      var maxDiff = Math.max(0.5, ion.lamb_1s_gap_cm1 * 1.15);
+      var shown = lvs.slice(1, 10);
+      var rowH = ph / (shown.length + 1);
+      shown.forEach(function (lv, i) {
+        var yy = py0 + 14 + i * rowH;
+        var bw = Math.min(rw - 90, Math.abs(lv.diff_cm1) / maxDiff * (rw - 90));
+        var isCur = (i + 1) === (cursor % lvs.length);
+        ctx.fillStyle = isCur ? c.warn : c.ok;
+        ctx.fillRect(rx0 + 78, yy, Math.max(3, bw), Math.max(8, rowH * 0.6));
+        ctx.fillStyle = c.fg;
+        ctx.font = "13px " + c.fontMono;
+        ctx.fillText(lv.config + " " + lv.J, rx0 + 8, yy + 12);
+      });
+
+      readout.innerHTML =
+        "<div class='hd-kv'><span>Spectrum</span><strong>" + escapeHtml(ion.spectrum) + " (" + ion.total_count + " NIST levels)</strong></div>" +
+        "<div class='hd-kv'><span>Selected level</span><strong>" + escapeHtml(selLv.config) + " J=" + escapeHtml(selLv.J) + "</strong></div>" +
+        "<div class='hd-kv'><span>NIST vs lens</span><strong>" + selLv.nist_cm1.toFixed(3) + " vs " + selLv.lens_cm1.toFixed(3) + " cm⁻¹</strong></div>" +
+        "<div class='hd-kv'><span>1s Lamb gap</span><strong>" + ion.lamb_1s_gap_cm1.toFixed(4) + " cm⁻¹</strong></div>";
+    }
+
+    sel.addEventListener("change", function () { ionIdx = parseInt(sel.value, 10); cursor = 0; draw(); });
+    stepBtn.addEventListener("click", function () { isPaused = true; playBtn.textContent = "Play"; cursor = (cursor + 1) % data.ions[ionIdx].levels.length; draw(); });
+    playBtn.addEventListener("click", function () { isPaused = !isPaused; playBtn.textContent = isPaused ? "Play" : "Pause"; });
+    currentStepFn = function (k) { isPaused = true; playBtn.textContent = "Play"; ionIdx = k % data.ions.length; sel.value = String(ionIdx); cursor = k % data.ions[ionIdx].levels.length; draw(); };
+
+    draw();
+    typesetMath(stageEl);
+    activeTimer = setInterval(function () {
+      if (!isPaused) { cursor = (cursor + 1) % data.ions[ionIdx].levels.length; draw(); }
+    }, 650);
+  }
+
+  // ---- Kind 11: storey-ladder (E0..E16 & birth of numbers) ----
+  function renderStoreyLadder(cell, data) {
+    var storeyNum = 4;
+    if (/^E(\d+)$/.test(cell.col)) {
+      storeyNum = parseInt(cell.col.slice(1), 10);
+    } else if (cell.col === "projection") {
+      storeyNum = 9;
+    } else if (cell.col === "holon" || cell.col === "holons") {
+      storeyNum = 8;
+    } else if (cell.col === "screen" || cell.col === "lens") {
+      storeyNum = 12;
+    }
+    isPaused = false;
+
+    stageEl.innerHTML = pictureShellHtml(
+      "The E-series ladder (E₀–E₁₆) and the birth of numbers",
+      "Cartan determinant det(E_n) = 9 − n drops from positive definite (E₀–E₈) through degenerate E₉ to Lorentzian (E₁₀–E₁₆).",
+      cell,
+      "<button type='button' id='hd-play-btn' class='hd-btn'>Pause</button>" +
+      "<button type='button' id='hd-step-btn' class='hd-btn'>Step +1 storey</button>" +
+      "<label>Storey: <input type='range' id='hd-ladder-slider' min='0' max='16' value='" + storeyNum + "'></label>",
+      "hd-ladder-cv",
+      660,
+      400
+    );
+
+    var cv = document.getElementById("hd-ladder-cv");
+    var playBtn = document.getElementById("hd-play-btn");
+    var stepBtn = document.getElementById("hd-step-btn");
+    var slider = document.getElementById("hd-ladder-slider");
+    var readout = document.getElementById("hd-stage-readout");
+
+    function draw() {
+      var info = prepCanvas(cv, 660, 400, 380);
+      var ctx = info.ctx, w = info.w, h = info.h, c = info.colors;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = c.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      var padL = 44, padR = 20, padT = 34, padB = 82;
+      var pw = w - padL - padR, ph = h - padT - padB;
+      var colW = pw / 17;
+      var zeroY = padT + ph * 0.58;
+
+      ctx.strokeStyle = c.line;
+      ctx.beginPath(); ctx.moveTo(padL, zeroY); ctx.lineTo(padL + pw, zeroY); ctx.stroke();
+
+      data.storeys.forEach(function (st) {
+        var x = padL + st.n * colW + 2;
+        var bw = Math.max(8, colW - 4);
+        var detH = st.det * (ph * 0.065);
+        var isCur = st.n === storeyNum;
+        ctx.fillStyle = isCur ? c.warn : st.det > 0 ? c.acc : st.det === 0 ? c.ok : c.put;
+        ctx.globalAlpha = isCur ? 1.0 : 0.72;
+        if (st.det >= 0) ctx.fillRect(x, zeroY - detH, bw, Math.max(3, detH));
+        else ctx.fillRect(x, zeroY, bw, -detH);
+        ctx.globalAlpha = 1.0;
+
+        ctx.fillStyle = isCur ? c.warn : c.muted;
+        ctx.font = (isCur ? "700 " : "") + "13px " + c.fontMono;
+        ctx.fillText(String(st.n), x + bw * 0.2, zeroY + (st.det >= 0 ? 18 : -8));
+      });
+
+      // Birth badges along bottom
+      ctx.fillStyle = c.fg;
+      ctx.font = "600 13px " + c.fontUi;
+      ctx.fillText("Number births:", padL, h - 42);
+      data.births.forEach(function (b, bi) {
+        var bx = padL + bi * (pw / 6);
+        var active = b.storey <= storeyNum;
+        ctx.fillStyle = b.storey === storeyNum ? c.warn : active ? c.ok : c.muted;
+        ctx.font = (b.storey === storeyNum ? "700 " : "") + "13px " + c.fontUi;
+        ctx.fillText("E" + b.storey + ": " + b.key, bx, h - 18);
+      });
+
+      var cur = data.storeys[storeyNum];
+      ctx.fillStyle = c.fg;
+      ctx.font = "600 13.5px " + c.fontUi;
+      ctx.fillText("E_" + cur.n + " (" + cur.name + ") · det = " + cur.det + " · sig (" + cur.signature.join(",") + ")", padL, 22);
+
+      readout.innerHTML =
+        "<div class='hd-kv'><span>Storey</span><strong>E_" + cur.n + " — " + escapeHtml(cur.name) + "</strong></div>" +
+        "<div class='hd-kv'><span>Cartan det &amp; sig</span><strong>det = " + cur.det + " · (" + cur.signature.join(", ") + ")</strong></div>" +
+        "<div class='hd-kv'><span>Roots / stretch</span><strong>" + (cur.pos_roots !== null ? (2 * cur.pos_roots) + " roots" : cur.salem_lambda !== null ? "λ = " + cur.salem_lambda.toFixed(5) : "infinite null") + "</strong></div>" +
+        "<div class='hd-kv'><span>Clocks / Weyl</span><strong>" + (cur.coxeter_order ? "h = " + cur.coxeter_order + " (|W|=" + cur.weyl_order + ")" : Object.keys(cur.clocks).join(", ") || "shear / stretch") + "</strong></div>";
+    }
+
+    slider.addEventListener("input", function () { isPaused = true; playBtn.textContent = "Play"; storeyNum = parseInt(slider.value, 10); draw(); });
+    stepBtn.addEventListener("click", function () { isPaused = true; playBtn.textContent = "Play"; storeyNum = (storeyNum + 1) % 17; slider.value = String(storeyNum); draw(); });
+    playBtn.addEventListener("click", function () { isPaused = !isPaused; playBtn.textContent = isPaused ? "Play" : "Pause"; });
+    currentStepFn = function (k) { isPaused = true; playBtn.textContent = "Play"; storeyNum = (k * 4 + 2) % 17; slider.value = String(storeyNum); draw(); };
+
+    draw();
+    typesetMath(stageEl);
+    activeTimer = setInterval(function () {
+      if (!isPaused) { storeyNum = (storeyNum + 1) % 17; slider.value = String(storeyNum); draw(); }
+    }, 600);
+  }
+
+  // ---- Kind 12: climb-zoom (continuous E8 -> E9 -> E12 zoom animation) ----
+  function renderClimbZoom(cell, data) {
+    var phase = 0; // 0..2.99 across E8 (0..1), E9 (1..2), E12 (2..3)
+    isPaused = false;
+
+    stageEl.innerHTML = pictureShellHtml(
+      "The climb: E<sub>8</sub> → E<sub>9</sub> → E<sub>12</sub> as one object",
+      "Watch one chronon's eight rings at E₈ unfold into its four clock waves at E₉ and lock onto the four null links at E₁₂.",
+      cell,
+      "<button type='button' id='hd-play-btn' class='hd-btn'>Pause</button>" +
+      "<button type='button' id='hd-step-btn' class='hd-btn'>Next storey</button>" +
+      "<label>Depth: <select id='hd-climb-sel'>" +
+      "<option value='0.3'>E8 · The holon (8 rings)</option>" +
+      "<option value='1.3'>E9 · The modem (4 waves)</option>" +
+      "<option value='2.3'>E12 · The screen (4 null links)</option>" +
+      "</select></label>",
+      "hd-climb-cv",
+      660,
+      430
+    );
+
+    var cv = document.getElementById("hd-climb-cv");
+    var playBtn = document.getElementById("hd-play-btn");
+    var stepBtn = document.getElementById("hd-step-btn");
+    var sel = document.getElementById("hd-climb-sel");
+    var readout = document.getElementById("hd-stage-readout");
+
+    function draw() {
+      var info = prepCanvas(cv, 660, 430, 380);
+      var ctx = info.ctx, w = info.w, h = info.h, c = info.colors;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = c.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      var stageIdx = Math.floor(phase) % 3;
+      var frac = phase - Math.floor(phase);
+      var cx = w * 0.5, cy = h * 0.52;
+
+      // Top progress ribbon E8 -> E9 -> E12
+      var labels = ["E₈: 8 Coxeter rings (240 roots)", "E₉: 4 carriers (1 ⊕ W₂ ⊕ W₃ ⊕ W₅)", "E₁₂: 4 null links (3, 1)"];
+      labels.forEach(function (lb, li) {
+        var bx = 18 + li * ((w - 36) / 3);
+        ctx.fillStyle = li === stageIdx ? c.acc : c.muted;
+        ctx.font = (li === stageIdx ? "700 " : "") + "13px " + c.fontUi;
+        ctx.fillText(lb, bx, 22);
+      });
+
+      if (stageIdx === 0) {
+        // Zooming into E8 rings
+        var zoom = 1.0 + frac * 0.55;
+        var maxR = Math.max.apply(null, data.e8.radii);
+        var scale = (Math.min(w, h) * 0.36 / maxR) * zoom;
+        ctx.strokeStyle = c.line;
+        data.e8.radii.forEach(function (rad) {
+          ctx.beginPath(); ctx.arc(cx, cy, rad * scale, 0, Math.PI * 2); ctx.stroke();
+        });
+        var tStep = Math.floor(frac * 30);
+        data.e8.roots.forEach(function (rt) {
+          var px = cx + rt.x * scale, py = cy - rt.y * scale;
+          if (px < -10 || px > w + 10 || py < 30 || py > h + 10) return;
+          ctx.fillStyle = rt.index === data.e8.featured[0].index ? c.warn : c.acc;
+          ctx.globalAlpha = rt.index === data.e8.featured[0].index ? 1.0 : 0.45;
+          ctx.beginPath(); ctx.arc(px, py, rt.index === tStep ? 5 : 2.5, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.globalAlpha = 1.0;
+      } else if (stageIdx === 1) {
+        // E9 carriers unfolding across 30 ticks
+        var rt9 = data.e9.roots[0];
+        var padX = 44, pw = w - 2 * padX;
+        var colW = pw / data.e9.day;
+        var cursor = Math.floor(frac * data.e9.day);
+        [
+          { k: "1", col: c.muted, y: cy - 95 },
+          { k: "2", col: c.warn, y: cy - 32 },
+          { k: "3", col: c.ok, y: cy + 32 },
+          { k: "5", col: c.acc, y: cy + 95 },
+        ].forEach(function (ln) {
+          ctx.strokeStyle = ln.col;
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          for (var t = 0; t < data.e9.day; t++) {
+            var px = padX + (t + 0.5) * colW;
+            var py = ln.y - rt9.carriers[ln.k][t] * 26;
+            if (t === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+          ctx.fillStyle = ln.col;
+          ctx.font = "600 13px " + c.fontUi;
+          ctx.fillText("P_" + ln.k, 10, ln.y + 4);
+        });
+        ctx.strokeStyle = c.fg;
+        ctx.setLineDash([4, 4]);
+        var cxCur = padX + (cursor + 0.5) * colW;
+        ctx.beginPath(); ctx.moveTo(cxCur, 40); ctx.lineTo(cxCur, h - 24); ctx.stroke();
+        ctx.setLineDash([]);
+      } else {
+        // E12 4 null links rotating
+        var ang = 0.4 + frac * 1.8;
+        var scale12 = Math.min(w, h) * 0.30;
+        var ca = Math.cos(ang); // DRAW-ONLY: 3D view rotation
+        var sa = Math.sin(ang); // DRAW-ONLY: 3D view rotation
+        var tips = data.e12.screen_links.map(function (col) {
+          var rx = col[1] * ca - col[3] * sa;
+          var rz = col[1] * sa + col[3] * ca;
+          var ry = col[2] * 0.9 - rz * 0.38;
+          return { x: cx + rx * scale12, y: cy - ry * scale12 };
+        });
+        ctx.strokeStyle = c.line;
+        for (var a = 0; a < 4; a++) {
+          for (var b = a + 1; b < 4; b++) {
+            ctx.beginPath(); ctx.moveTo(tips[a].x, tips[a].y); ctx.lineTo(tips[b].x, tips[b].y); ctx.stroke();
+          }
+        }
+        tips.forEach(function (tp, j) {
+          ctx.strokeStyle = j === 0 ? c.warn : c.acc;
+          ctx.lineWidth = 2.6;
+          ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(tp.x, tp.y); ctx.stroke();
+          ctx.fillStyle = j === 0 ? c.warn : c.acc;
+          ctx.beginPath(); ctx.arc(tp.x, tp.y, 6, 0, Math.PI * 2); ctx.fill();
+          ctx.font = "600 13px " + c.fontUi;
+          ctx.fillText("e_" + j, tp.x + 8, tp.y - 6);
+        });
+      }
+
+      readout.innerHTML =
+        "<div class='hd-kv'><span>Current storey</span><strong>" + (stageIdx === 0 ? "E8 (one holon)" : stageIdx === 1 ? "E9 (the modem)" : "E12 (the screen)") + "</strong></div>" +
+        "<div class='hd-kv'><span>E8 structure</span><strong>240 roots · 8 rings · W³⁰ = 1</strong></div>" +
+        "<div class='hd-kv'><span>E9 decomposition</span><strong>1 ⊕ W₂ ⊕ W₃ ⊕ W₅</strong></div>" +
+        "<div class='hd-kv'><span>E12 signature</span><strong>(" + data.e12.signature.join(", ") + ") · 4 null links</strong></div>";
+    }
+
+    sel.addEventListener("change", function () { isPaused = true; playBtn.textContent = "Play"; phase = parseFloat(sel.value); draw(); });
+    stepBtn.addEventListener("click", function () { isPaused = true; playBtn.textContent = "Play"; phase = ((Math.floor(phase) + 1) % 3) + 0.35; draw(); });
+    playBtn.addEventListener("click", function () { isPaused = !isPaused; playBtn.textContent = isPaused ? "Play" : "Pause"; });
+    currentStepFn = function (k) { isPaused = true; playBtn.textContent = "Play"; phase = (k * 0.85) % 3.0; draw(); };
+
+    draw();
+    typesetMath(stageEl);
+    activeTimer = setInterval(function () {
+      if (!isPaused) {
+        phase = (phase + 0.04) % 3.0;
+        draw();
+      }
+    }, 80);
+  }
+
+  var KIND_RENDERERS = {
+    "roots-rings": renderRootsRings,
+    "bit-strip": renderBitStrip,
+    "block-235": renderBlock235,
+    "mercator-curve": renderMercatorCurve,
+    "links-cone": renderLinksCone,
+    "koide-wheel": renderKoideWheel,
+    "rolling-triangle": renderRollingTriangle,
+    "curve-over-time": renderCurveOverTime,
+    "horizon-focus": renderHorizonFocus,
+    "measured-compare": renderMeasuredCompare,
+    "storey-ladder": renderStoreyLadder,
+    "climb-zoom": renderClimbZoom,
   };
 
   // ---- Cell navigation & stage rendering ----
@@ -1125,8 +2446,16 @@
     cellSection.hidden = false;
 
     var rowMeta = sheetData.rows[cell.row];
-    var colMeta = sheetData.columns.find(function (c) { return c.key === cell.col; });
+    var colIdx = sheetData.columns.findIndex(function (c) { return c.key === cell.col; });
+    var colMeta = sheetData.columns[colIdx];
     var colPlace = colMeta.storey_label + (colMeta.layer_label !== colMeta.storey_label ? " · " + colMeta.layer_label : "");
+
+    stageEl.classList.remove("hd-zoom-deeper", "hd-zoom-shallower");
+    if (lastColIdx !== null && lastColIdx !== colIdx) {
+      void stageEl.offsetWidth;
+      stageEl.classList.add(colIdx > lastColIdx ? "hd-zoom-deeper" : "hd-zoom-shallower");
+    }
+    lastColIdx = colIdx;
 
     crumbEl.innerHTML =
       "<a href='#'>Big sheet</a> · <span>" + escapeHtml(rowMeta.group) + "</span> · " +
@@ -1138,7 +2467,6 @@
     renderEdge(edgePrevEl, prevDepth, "↑ Shallower:");
     renderEdge(edgeNextEl, nextDepth, "↓ Deeper:");
 
-    // Depth rail across all storeys for this subject
     railEl.innerHTML = sheetData.columns
       .map(function (c) {
         var cCell = sheetData.cells[cell.row + "/" + c.key];
@@ -1156,26 +2484,30 @@
     subjPrevBtn.onclick = function () { location.hash = "#" + prevSubj.address; };
     subjNextBtn.onclick = function () { location.hash = "#" + nextSubj.address; };
 
-    if (cell.kind === "view" && VIEW_RENDERERS[addr]) {
-      stageEl.innerHTML = "<p class='meta-line'>Loading view data…</p>";
+    var pkind = cell.picture_kind;
+    if (pkind && pkind !== "formula-only" && KIND_RENDERERS[pkind] && cell.data_file) {
+      stageEl.innerHTML = "<p class='meta-line'>Loading picture data…</p>";
       loadJson("data/" + cell.data_file)
         .then(function (payload) {
-          if (currentAddr === addr) VIEW_RENDERERS[addr](cell, payload);
+          if (currentAddr === addr) KIND_RENDERERS[pkind](cell, payload);
         })
         .catch(function (err) {
           stageEl.innerHTML = "<p class='meta-line'>Error loading view: " + escapeHtml(err.message) + "</p>";
         });
-    } else if (cell.kind === "formula") {
+    } else if (cell.kind === "formula" || cell.kind === "view") {
+      var reasonLine = cell.reason ? "<p class='meta-line'>" + escapeHtml(cell.reason) + "</p>" : "";
       stageEl.innerHTML =
         "<div class='hd-stage-header'>" +
-        "<h2>" + rowMeta.label_html + " · " + escapeHtml(colPlace) + "</h2>" +
-        "<p class='hd-stage-sub'>Tested cell from <code>physics.cheatsheet</code> (no interactive scene wired yet).</p>" +
+        "<h2>" + escapeHtml(rowMeta.latex || "") + " · " + escapeHtml(colPlace) + "</h2>" +
+        "<p class='hd-stage-sub'>Tested cell from <code>physics.cheatsheet</code>.</p>" +
         "</div>" +
         "<div class='hd-formula-box'>" +
-        (cell.math_html ? "<div>" + cell.math_html + "</div>" : "") +
-        (cell.const_html ? "<div class='hd-consts'>" + cell.const_html + "</div>" : "") +
+        (cell.math_tex ? "<div>" + escapeHtml(cell.math_tex) + "</div>" : (cell.math_html ? "<div>" + cell.math_html + "</div>" : "")) +
+        (cell.const_tex ? "<div class='hd-consts'>" + escapeHtml(cell.const_tex) + "</div>" : (cell.const_html ? "<div class='hd-consts'>" + cell.const_html + "</div>" : "")) +
         "</div>" +
+        reasonLine +
         "<p class='meta-line'>" + sourceLinkHtml(cell) + "</p>";
+      typesetMath(stageEl);
     } else if (cell.kind === "na") {
       stageEl.innerHTML =
         "<div class='hd-stage-header'>" +
@@ -1195,6 +2527,7 @@
   function showGrid() {
     stopAnimations();
     currentAddr = null;
+    lastColIdx = null;
     document.body.classList.remove("hd-in-cell");
     cellSection.hidden = true;
     gridSection.hidden = false;

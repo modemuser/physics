@@ -4092,5 +4092,108 @@
   "records": [],
   "runs": [],
   "note": "Expected failure: related to H-097 (quark mixing); no derived CKM phase or Jarlskog invariant J exists."
+ },
+ {
+  "id": "H-173",
+  "name": "Full nonlinear Einstein field equations",
+  "kind": "root",
+  "module": "physics.spacetime.einstein",
+  "test": "src/python/physics/tests/established/test_est_gravitation.py::test_target_H_173_einstein_field_equations",
+  "tier": 1,
+  "source": "A. Einstein, 'Die Grundlage der allgemeinen Relativitaetstheorie', Ann. Phys. 354, 769-822 (1916), doi:10.1002/andp.19163540702 (Crossref checked).",
+  "statement": "Full nonlinear Einstein field equations G_{mu nu} = 8 pi G T_{mu nu} determine spacetime curvature from conserved stress-energy.",
+  "cost": "months",
+  "source_status": "checked",
+  "cites": [
+   "einstein1916"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": [],
+  "note": "Expected failure: static spherical Schwarzschild lapse and ruler follow from the two put-in working rules (clock and ruler), but full dynamical nonlinear Einstein equations are not derived."
+ },
+ {
+  "id": "H-174",
+  "name": "Newton inverse-square gravitation (weak-field slow limit)",
+  "kind": "limit",
+  "limit_of": "H-173",
+  "module": "physics.spacetime.gravity",
+  "test": "src/python/physics/tests/established/test_est_gravitation.py::test_target_H_174_newton_inverse_square_limit",
+  "tier": 1,
+  "source": "I. Newton, Philosophiae Naturalis Principia Mathematica (1687); weak-field static limit of Einstein 1916.",
+  "statement": "In the slow, weak-field limit rho >> M, the clock-gradient acceleration dN/d rho = 4 M / (2 rho + M)^2 reduces to Newton's inverse-square law M / rho^2.",
+  "cost": "done",
+  "source_status": "checked",
+  "cites": [
+   "newton1687"
+  ],
+  "state": "filled",
+  "records": [
+   "CRY-083",
+   "CRY-736"
+  ],
+  "runs": [],
+  "note": "Reached (given clock rule and static harmonic potential): gravity.static_acceleration(M, rho) * rho^2 / M -> 1 as rho/M -> infinity."
+ },
+ {
+  "id": "H-175",
+  "name": "Kepler's third law from circular orbital angular momentum",
+  "kind": "limit",
+  "limit_of": "H-174",
+  "module": "physics.spacetime.gravity",
+  "test": "src/python/physics/tests/established/test_est_gravitation.py::test_target_H_175_kepler_third_law_limit",
+  "tier": 2,
+  "source": "J. Kepler, Harmonices Mundi (1619); two-body circular-orbit limit of Newton 1687 (cites: newton1687).",
+  "statement": "For circular orbits of areal radius R >> M, the orbital specific angular momentum satisfies L^2 = M R^2 / (R - 3M) -> M R (omega^2 R^3 = M).",
+  "cost": "done",
+  "source_status": "checked",
+  "cites": [
+   "newton1687"
+  ],
+  "state": "filled",
+  "records": [
+   "CRY-083",
+   "CRY-736"
+  ],
+  "runs": [],
+  "note": "Reached: gravity.circular_angular_momentum_sq(M, R) / (M * R) -> 1 at large R/M."
+ },
+ {
+  "id": "H-176",
+  "name": "Kerr rotating black hole metric and spin-dependent ISCO",
+  "kind": "root",
+  "module": "physics.spacetime.kerr",
+  "test": "src/python/physics/tests/established/test_est_gravitation.py::test_target_H_176_kerr_rotating_black_hole",
+  "tier": 1,
+  "source": "R. P. Kerr, 'Gravitational Field of a Spinning Mass as an Example of Algebraically Special Metrics', Phys. Rev. Lett. 11, 237-238 (1963), doi:10.1103/PhysRevLett.11.237; J. M. Bardeen, W. H. Press, S. A. Teukolsky, ApJ 178, 347-370 (1972), doi:10.1086/151796 (Crossref checked).",
+  "statement": "Rotating axisymmetric vacuum solution (Kerr metric) and spin-dependent innermost stable circular orbit r_ISCO(a) derived from counts without putting the Kerr metric in.",
+  "cost": "months",
+  "source_status": "checked",
+  "cites": [
+   "kerr1963"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": [],
+  "note": "Expected failure: kerr_newman checks properties of an explicitly put-in Kerr metric template; no rotating metric emerges from E8/E12 counts."
+ },
+ {
+  "id": "H-177",
+  "name": "GWTC-1 compact binary merger remnant masses and spins",
+  "kind": "table",
+  "module": "physics.spacetime.gw_remnants",
+  "test": "src/python/physics/tests/established/test_est_gravitation.py::test_target_H_177_gwtc1_remnants_table",
+  "tier": 2,
+  "source": "LIGO Scientific Collaboration and Virgo Collaboration (B. P. Abbott et al.), 'GWTC-1: A Gravitational-Wave Transient Catalog...', Phys. Rev. X 9, 031040 (2019), doi:10.1103/PhysRevX.9.031040, Table III (Crossref checked).",
+  "statement": "Predicted merger remnant source-frame mass, dimensionless spin, and redshift match GWTC-1 Table III intervals (GW150914) within 2 sigma.",
+  "cost": "months",
+  "source_status": "checked",
+  "cites": [
+   "abbott2019"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": [],
+  "note": "Expected failure: no dynamical strong-field binary merger waveform or remnant predictor exists."
  }
 ]

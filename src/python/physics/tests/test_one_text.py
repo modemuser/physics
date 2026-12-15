@@ -123,6 +123,10 @@ _IGNORED_ASSIGN_NAMES = {
     "BATCH15_ACTIONS",
     "CODATA_INPUT_DESCRIPTIONS",
     "ROW_SLUG",
+    "SI_DEFINING_NAMES",
+}
+_JS_ASSIGN_NAMES = {
+    "_SHARED_CELL_JS",
 }
 
 
@@ -401,6 +405,7 @@ def _scan_python_builder(path: Path) -> list[str]:
     tree = ast.parse(src, filename=str(path))
     rel_path = path.relative_to(ROOT)
     ignored_ids: set[int] = set()
+    hits_extra_js: list[str] = []
 
     def _mark_tree(node: ast.AST) -> None:
         for sub in ast.walk(node):
@@ -416,6 +421,10 @@ def _scan_python_builder(path: Path) -> list[str]:
             for t in node.targets:
                 if isinstance(t, ast.Name) and t.id in _IGNORED_ASSIGN_NAMES:
                     _mark_tree(node.value)
+                elif isinstance(t, ast.Name) and t.id in _JS_ASSIGN_NAMES:
+                    _mark_tree(node.value)
+                    if isinstance(node.value, ast.Constant) and isinstance(node.value.value, str):
+                        hits_extra_js.extend(_scan_inline_scripts(f"<script>{node.value.value}</script>", rel_path, node.value.lineno))
         elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name) and node.target.id in _IGNORED_ASSIGN_NAMES:
             if node.value is not None:
                 _mark_tree(node.value)
@@ -428,10 +437,12 @@ def _scan_python_builder(path: Path) -> list[str]:
             name = fn.id if isinstance(fn, ast.Name) else (fn.attr if isinstance(fn, ast.Attribute) else "")
             if name in ("print", "compile", "add_argument", "ArgumentParser", "sub", "search", "match", "findall", "fullmatch", "finditer", "error", "warning", "write", "exit", "sw", "sw_html"):
                 _mark_tree(node)
+            elif name == "value" and isinstance(fn, ast.Attribute) and isinstance(fn.value, ast.Name) and fn.value.id == "codata":
+                _mark_tree(node)
             elif name == "append" and isinstance(fn, ast.Attribute) and isinstance(fn.value, ast.Name) and fn.value.id == "errs":
                 _mark_tree(node)
 
-    hits: list[str] = []
+    hits: list[str] = list(hits_extra_js)
 
     def _check_text(txt: str, lineno: int) -> None:
         if "<script" in txt:

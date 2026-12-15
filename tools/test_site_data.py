@@ -554,7 +554,7 @@ def check_cited(site_dir: str) -> None:
 def check_scoreboard_contract(site_dir: str) -> None:
     """Item 4 contract tests: five glances, categorical classes, editions from package, drill-down and anchors."""
     import build_scoreboard as bs
-    from site_common import SITE_CSS
+    from site_common import SITE_CSS, SITE_SECTIONS
 
     class _MockScoreboard:
         @staticmethod
@@ -634,13 +634,24 @@ def check_scoreboard_contract(site_dir: str) -> None:
         for ent in sb_data["datasets"][ds]["entries"]:
             assert f'id="{html.escape(ent["anchor"])}"' in panel_html
 
-    # Diverging log scale helper: signed, 0 at 0, clamps smoothly to [-1, 1] at ±100%+
+    # Diverging log scale scale (1e-8 near neutral to 1+ full)
     assert bs.diverging_t(None) is None
     assert bs.diverging_t(0.0) == 0.0
     assert bs.diverging_t(1.0) == 1.0 and bs.diverging_t(-1.0) == -1.0
     assert bs.diverging_t(4.0) == 1.0 and bs.diverging_t(-4.0) == -1.0
-    assert 0.0 < bs.diverging_t(1e-4) < bs.diverging_t(1e-3) < bs.diverging_t(1e-2) < bs.diverging_t(1e-1) < bs.diverging_t(1.0)
+    assert 0.0 < bs.diverging_t(1e-8) < bs.diverging_t(1e-6) < bs.diverging_t(1e-4) < bs.diverging_t(1e-2) < bs.diverging_t(1.0)
     assert bs.diverging_t(-1e-2) == -bs.diverging_t(1e-2)
+
+    # Item 1 scale order: PDG, IAEA, NIST, CODATA, Planck
+    assert bs.DATASETS == ("pdg", "iaea", "nist", "codata", "planck"), bs.DATASETS
+    status_nav = [k for k, _, _ in dict((s[0], s[3]) for s in SITE_SECTIONS)["status"]]
+    assert status_nav == ["status-index", "pdg", "iaea", "nist", "codata", "planck", "nist-sheet"], status_nav
+    assert 'id="sb-ladder"' in glances_html and 'id="sb-ladder-cv"' in glances_html
+    assert glances_html.index('id="sb-ladder"') < glances_html.index('class="sb-glances"'), (
+        "Ladder of scales must sit above the five glances"
+    )
+    glance_order = re.findall(r'data-sb-dataset="([a-z]+)"', glances_html.split('class="sb-glances"', 1)[1])
+    assert glance_order == ["pdg", "iaea", "nist", "codata", "planck"], glance_order
 
     from physics import codata
     from physics.particles import measured as PM
@@ -750,6 +761,44 @@ def check_scoreboard_live() -> None:
             if ent["test"]:
                 assert "/blob/main/src/python/physics/tests/" in ent["test_url"] and "#L" in ent["test_url"], (ds, ent["test"], ent["test_url"])
             assert f'id="{html.escape(ent["anchor"])}"' in page_txt or f"id='{html.escape(ent["anchor"])}'" in page_txt
+            assert isinstance(ent.get("scale_m"), (int, float)) and math.isfinite(ent["scale_m"]) and ent["scale_m"] > 0, (
+                ds, ent["entry"], ent.get("scale_m")
+            )
+
+    # Item 1 dataset-specific picture structures on live scoreboard
+    pdg_panels = {e.get("pdg_panel") for e in sb["datasets"]["pdg"]["entries"]}
+    assert pdg_panels.issubset({"sm", "mesons-8", "baryons-8", "charm", "bottom", "other"}) and None not in pdg_panels, pdg_panels
+    assert {"sm", "mesons-8", "baryons-8", "charm", "bottom"}.issubset(pdg_panels), pdg_panels
+    assert all(e.get("pdg_particle") for e in sb["datasets"]["pdg"]["entries"]), "every PDG row needs pdg_particle for drawer"
+    assert "id='sb-pdg-drawer'" in open(os.path.join(site_dir, "status", "pdg.html"), encoding="utf-8").read()
+
+    nist_h = [e for e in sb["datasets"]["nist"]["entries"] if e.get("strip") == "hydrogen"]
+    assert len(nist_h) == 106, len(nist_h)
+    for h_ent in nist_h:
+        assert "h_n" in h_ent and h_ent["h_n"] is not None, h_ent
+        assert "h_l" in h_ent, h_ent
+    nist_txt = open(os.path.join(site_dir, "status", "nist.html"), encoding="utf-8").read()
+    assert "sb-nist-h-drawer" in nist_txt
+
+    cod_groups = sb["datasets"]["codata"]["groups"]
+    assert cod_groups == ["SI defining", "universal", "electromagnetic", "atomic and nuclear", "physico-chemical"], cod_groups
+    si_def = [e for e in sb["datasets"]["codata"]["entries"] if e["group"] == "SI defining"]
+    assert len(si_def) == 7, [e["entry"] for e in si_def]
+
+    planck_roles = {e.get("planck_role") for e in sb["datasets"]["planck"]["entries"]}
+    assert planck_roles == {"budget", "base", "derived"}, planck_roles
+    assert sb["datasets"]["planck"].get("budget"), "Planck payload must include universe budget"
+
+    # Homepage ladder above glances & status/index order matches logical scale order
+    assert 'id="sb-ladder"' in stands_sec and stands_sec.index('id="sb-ladder"') < stands_sec.index('class="sb-glances"')
+    st_idx_txt = open(os.path.join(site_dir, "status", "index.html"), encoding="utf-8").read()
+    st_card_order = re.findall(r'href="(pdg|iaea|nist|codata|planck)\.html"', st_idx_txt)
+    # Remove consecutive duplicates while keeping first appearance order
+    seen_st = []
+    for ds_nm in st_card_order:
+        if ds_nm not in seen_st:
+            seen_st.append(ds_nm)
+    assert seen_st[:5] == ["pdg", "iaea", "nist", "codata", "planck"], seen_st
 
 
 def main() -> int:

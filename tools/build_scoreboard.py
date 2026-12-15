@@ -3,11 +3,10 @@
 
 Reads exclusively from `physics.scoreboard` (`table()` and `summary()`) plus package metadata
 for data editions (`physics.codata`, `physics.particles.measured`, `physics.atoms.measured`,
-`physics.nuclei.measured`, `physics.spacetime.measured`). Never computes or fabricates physics.
+`physics.nuclei.measured`, `physics.spacetime.measured`, `physics.si`). Never computes or fabricates physics.
 """
 from __future__ import annotations
 
-import ast
 import csv
 import html
 import json
@@ -16,7 +15,7 @@ import os
 import re
 from typing import Any
 
-from physics import codata
+from physics import codata, si
 from physics.atoms import measured as AM
 from physics.nuclei import measured as NM
 from physics.particles import measured as PM
@@ -42,7 +41,7 @@ CLASS_CSS: dict[str, str] = {
 
 
 def diverging_t(relative: float | None) -> float | None:
-    """Map signed relative deviation (ours - measured)/measured to [-1, 1] on a log-decade scale."""
+    """Map signed relative deviation (ours - measured)/measured to [-1, 1] on log10 scale from 1e-8 to 1."""
     if relative is None:
         return None
     r = float(relative)
@@ -52,16 +51,22 @@ def diverging_t(relative: float | None) -> float | None:
         return 0.0
     ar = abs(r)
     sgn = 1.0 if r > 0.0 else -1.0
-    if ar <= 1e-5:
-        mag = 0.05 * (ar / 1e-5)
+    if ar <= 1e-8:
+        mag = 0.02 * (ar / 1e-8)
     else:
-        mag = 0.05 + 0.95 * min(1.0, (math.log10(ar) + 5.0) / 5.0)
+        mag = 0.02 + 0.98 * min(1.0, (math.log10(ar) + 8.0) / 8.0)
     return sgn * mag
 
 
-DATASETS: tuple[str, ...] = ("iaea", "nist", "pdg", "codata", "planck")
+DATASETS: tuple[str, ...] = ("pdg", "iaea", "nist", "codata", "planck")
 
 DATASET_META: dict[str, dict[str, str]] = {
+    "pdg": {
+        "label": sw("sb.ds_pdg_label"),
+        "title": sw("sb.ds_pdg_title"),
+        "layout": "particle-families",
+        "subtitle": sw("sb.ds_pdg_sub"),
+    },
     "iaea": {
         "label": sw("sb.ds_iaea_label"),
         "title": sw("sb.ds_iaea_title"),
@@ -73,12 +78,6 @@ DATASET_META: dict[str, dict[str, str]] = {
         "title": sw("sb.ds_nist_title"),
         "layout": "periodic-table",
         "subtitle": sw("sb.ds_nist_sub"),
-    },
-    "pdg": {
-        "label": sw("sb.ds_pdg_label"),
-        "title": sw("sb.ds_pdg_title"),
-        "layout": "particle-families",
-        "subtitle": sw("sb.ds_pdg_sub"),
     },
     "codata": {
         "label": sw("sb.ds_codata_label"),
@@ -102,11 +101,84 @@ PDG_FAMILY_ORDER: tuple[str, ...] = (
     "baryons",
 )
 CODATA_KIND_ORDER: tuple[str, ...] = (
+    "SI defining",
     "universal",
     "electromagnetic",
-    "atomic",
+    "atomic and nuclear",
     "physico-chemical",
 )
+
+SI_DEFINING_NAMES: frozenset[str] = frozenset({
+    "hyperfine transition frequency of Cs-133",
+    "speed of light in vacuum",
+    "Planck constant",
+    "elementary charge",
+    "Boltzmann constant",
+    "Avogadro constant",
+    "luminous efficacy",
+})
+
+_CODATA_PHYSCHEM_KEYS: tuple[str, ...] = (
+    "faraday", "avogadro", "boltzmann", "molar", "gas constant",
+    "loschmidt", "sackur", "wien", "standard acceleration",
+    "standard atmosphere", "standard-state", "kelvin", "celsius", "luminous",
+)
+_CODATA_UNIV_KEYS: tuple[str, ...] = (
+    "speed of light", "planck constant", "reduced planck",
+    "newtonian constant", "fine-structure", "weak mixing",
+    "stefan-boltzmann", "characteristic impedance",
+    "vacuum electric", "vacuum magnetic", "first radiation",
+    "second radiation", "planck mass", "planck length",
+    "planck time", "planck temperature", "planck charge",
+)
+_CODATA_EM_KEYS: tuple[str, ...] = (
+    "elementary charge", "bohr magneton", "nuclear magneton",
+    "conductance quantum", "josephson", "von klitzing",
+    "magnetic flux", "mag. mom.", "gyromagnetic", "shielded",
+    "magnetic moment", "g-factor",
+)
+
+PLANCK_BASE_KEYS: frozenset[str] = frozenset({
+    "omega_b", "omega_c", "100theta_MC", "tau", "ln10^10A_s", "n_s",
+})
+PLANCK_BUDGET_KEYS: frozenset[str] = frozenset({
+    "Omega_b", "Omega_c", "Omega_Lambda", "Omega_m", "omega_m",
+})
+
+# Standard Model particle grid (col 0..4, row 0..3) and charm/bottom/other PDG sets
+_PDG_SM_QUARKS: dict[str, tuple[str, int, int]] = {
+    "Q002": ("u", 0, 0),
+    "Q123": ("u", 0, 0),
+    "Q001": ("d", 0, 1),
+    "Q004": ("c", 1, 0),
+    "Q003": ("s", 1, 1),
+    "Q007": ("t", 2, 0),
+    "Q005": ("b", 2, 1),
+}
+_PDG_SM_LEPTONS: dict[str, tuple[str, int, int]] = {
+    "S003": ("e", 0, 3),
+    "S004": ("μ", 1, 3),
+    "S035": ("τ", 2, 3),
+    "S007": ("ν", 0, 2),
+    "S066": ("ν_e", 0, 2),
+}
+_PDG_SM_BOSONS: dict[str, tuple[str, int, int]] = {
+    "S043": ("W", 3, 1),
+    "S044": ("Z", 3, 2),
+    "S126": ("H", 4, 0),
+    "S055": ("H", 4, 0),
+}
+_PDG_OTHER_IDS: frozenset[str] = frozenset({
+    "S015", "S025", "S029", "S046", "S054", "S056", "S064", "S067", "S071", "Q008", "Q009",
+})
+_PDG_BOTTOM_IDS: frozenset[str] = frozenset({
+    "S026", "S040", "S041", "S042", "S049", "S051", "S052",
+    "S062", "S063", "S069", "S070", "S085", "S086", "S087", "S091",
+})
+_PDG_CHARM_IDS: frozenset[str] = frozenset({
+    "S031", "S032", "S033", "S034", "S045", "S047", "S048",
+    "S053", "S058", "S059", "S065", "S068", "S074",
+})
 
 
 def _periodic_pos(z: int) -> tuple[int, int]:
@@ -208,19 +280,21 @@ def _pdg_group(pid: str, desc: str) -> str:
         return "baryons"
     if pid.startswith("S"):
         p4 = pid[:4]
-        if p4 in ("S001", "S002", "S003", "S004", "S005", "S006", "S007", "S025", "S035", "S066", "S067"):
+        if p4 in ("S003", "S004", "S007", "S025", "S035", "S066"):
             return "leptons"
-        if p4 in ("S043", "S044", "S054", "S055", "S056", "S064", "S126"):
+        if p4 in ("S043", "S044", "S055", "S056", "S064", "S126"):
             return "gauge and Higgs bosons"
-        if p4 in ("S008", "S009", "S010", "S011", "S012", "S013", "S014", "S031", "S032", "S034",
-                  "S041", "S042", "S049", "S051", "S052", "S074", "S085", "S086", "S087", "S091"):
+        if p4 in ("S008", "S009", "S010", "S011", "S012", "S013", "S014",
+                  "S031", "S032", "S034", "S041", "S042", "S049", "S051",
+                  "S052", "S074", "S085", "S086", "S087", "S091"):
             return "mesons"
-        if p4 in ("S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S026",
-                  "S033", "S040", "S045", "S047", "S048", "S053", "S058", "S059", "S062", "S063",
-                  "S065", "S068", "S069", "S070"):
+        if p4 in ("S016", "S017", "S018", "S019", "S020", "S021", "S022",
+                  "S023", "S024", "S026", "S033", "S040", "S045", "S047",
+                  "S048", "S053", "S058", "S059", "S062", "S063", "S065",
+                  "S068", "S069", "S070"):
             return "baryons"
     low = desc.lower()
-    if any(w in low for w in ("quark",)):
+    if "quark" in low:
         return "quarks"
     if any(w in low for w in ("lepton", "neutrino", "muon", "tau ")):
         return "leptons"
@@ -228,24 +302,266 @@ def _pdg_group(pid: str, desc: str) -> str:
 
 
 def _codata_group(name: str) -> str:
+    if name in SI_DEFINING_NAMES:
+        return "SI defining"
     low = name.lower()
-    if any(k in low for k in ("faraday", "avogadro", "boltzmann", "molar", "gas constant",
-                              "loschmidt", "sackur", "wien", "standard acceleration",
-                              "standard atmosphere", "standard-state", "kelvin", "celsius")):
+    if any(k in low for k in _CODATA_PHYSCHEM_KEYS):
         return "physico-chemical"
-    if any(k in low for k in ("speed of light", "planck constant", "reduced planck",
-                              "newtonian constant", "fine-structure", "weak mixing",
-                              "stefan-boltzmann", "characteristic impedance",
-                              "vacuum electric", "vacuum magnetic", "first radiation",
-                              "second radiation", "planck mass", "planck length",
-                              "planck time", "planck temperature")):
+    if any(k in low for k in _CODATA_UNIV_KEYS):
         return "universal"
-    if any(k in low for k in ("elementary charge", "bohr magneton", "nuclear magneton",
-                              "conductance quantum", "josephson", "von klitzing",
-                              "magnetic flux", "mag. mom.", "gyromagnetic", "shielded",
-                              "magnetic moment", "g-factor")):
+    if any(k in low for k in _CODATA_EM_KEYS):
         return "electromagnetic"
-    return "atomic"
+    return "atomic and nuclear"
+
+
+class _ScaleRef:
+    """Lazy package reference constants for computing physical length scales (in meters) and PDG lookups."""
+
+    def __init__(self) -> None:
+        self.c = codata.value("speed of light in vacuum")[0]
+        self.h = codata.value("Planck constant")[0]
+        self.hbar = codata.value("reduced Planck constant")[0]
+        self.e_chg = codata.value("elementary charge")[0]
+        self.l_planck = codata.value("Planck length")[0]
+        self.l_bohr = codata.value("Bohr radius")[0]
+        self.l_compton_e = codata.value("Compton wavelength")[0]
+        self.l_compton_p = codata.value("proton Compton wavelength")[0]
+        self.hbar_c_mev_m = si.hbar_c() * 1e-15
+        m_pi = PM.mass("S008").value
+        self.r0_m = self.hbar_c_mev_m / m_pi
+        self.m_z_mev = PM.mass("S044").value
+        self.mpc_m = si.mpc_m()
+        self.l_hubble = self.c / SM.hubble()
+        v_m = codata.value("molar volume of ideal gas (273.15 K, 100 kPa)")[0]
+        n_a = codata.value("Avogadro constant")[0]
+        self.l_mol = (v_m / n_a) ** (1.0 / 3.0)
+
+        self.pdg_by_id: dict[str, dict[str, Any]] = {}
+        self.pid_mass_mev: dict[str, float] = {}
+        for r in PM.summaries():
+            self.pdg_by_id[r["pdgid"]] = r
+            pid = r.get("particle_id") or r["pdgid"][:4]
+            if r.get("type") == "mass" and r.get("value") and r.get("unit") in ("MeV", "GeV", "eV", "keV", "TeV", "GeV/c**2"):
+                u = "GeV" if r["unit"] == "GeV/c**2" else r["unit"]
+                try:
+                    mev = si.convert(float(r["value"]), u, "MeV")
+                    if mev > 0 and pid not in self.pid_mass_mev:
+                        self.pid_mass_mev[pid] = mev
+                except (KeyError, TypeError, ValueError):
+                    pass
+
+
+_REF_SINGLETON: _ScaleRef | None = None
+
+
+def _get_ref() -> _ScaleRef:
+    global _REF_SINGLETON
+    if _REF_SINGLETON is None:
+        _REF_SINGLETON = _ScaleRef()
+    return _REF_SINGLETON
+
+
+def _parse_h_level(key_val: Any, entry: str) -> tuple[int | str | None, int | None, str]:
+    """Parse NIST H I level quantum numbers (n, l, j) without inventing states."""
+    l_map = {"s": 0, "p": 1, "d": 2, "f": 3, "g": 4, "h": 5, "i": 6, "k": 7, "l": 8, "m": 9}
+    lvl_s = ""
+    j_s = ""
+    if isinstance(key_val, (tuple, list)) and len(key_val) >= 2 and str(key_val[0]) == "H I":
+        lvl_s = str(key_val[1]).strip()
+        j_s = str(key_val[2]).strip() if len(key_val) >= 3 else ""
+    else:
+        m = re.search(r"\b(\d+[spdfg]?|Limit)\b", entry)
+        if m:
+            lvl_s = m.group(1)
+        mj = re.search(r"(\d+/\d+|---)", entry)
+        if mj:
+            j_s = mj.group(1)
+    if lvl_s == "Limit":
+        return "Limit", None, j_s
+    m = re.fullmatch(r"(\d+)([spdfghiklm])?", lvl_s)
+    if m:
+        n_val = int(m.group(1))
+        l_val = l_map.get(m.group(2)) if m.group(2) else None
+        return n_val, l_val, j_s
+    return None, None, j_s
+
+
+def _pdg_eightfold_coords(pname: str, p4: str, panel: str) -> tuple[float | None, int | None]:
+    """Return (I3, S) coordinates on the meson or baryon eightfold-way lattice when well-defined."""
+    if panel == "mesons-8":
+        if p4 == "S008" or pname.startswith(("pi+", "pi(", "rho(", "a_0(", "a_1(", "a_2(", "a_4(", "b_1(", "pi_")):
+            return 1.0 if "+" in pname or p4 == "S008" else 0.0, 0
+        if p4 == "S009" or pname.startswith(("pi0",)):
+            return 0.0, 0
+        if p4 == "S010" or pname.startswith(("K+", "K*(", "K_0*(", "K_1(", "K_2(", "K_3(", "K_4")):
+            return 0.5, 1
+        if p4 in ("S011", "S012", "S013") or pname.startswith(("K0", "K_S", "K_L", "Kbar")):
+            return -0.5, 1
+        if p4 == "S014" or pname.startswith(("eta", "omega", "phi", "f_0", "f_1", "f_2", "h_1")):
+            return 0.0, 0
+        return 0.0, 0
+    if panel == "baryons-8":
+        if p4 == "S016":
+            return 0.5, 0
+        if p4 == "S017":
+            return -0.5, 0
+        if pname.startswith("N("):
+            return 0.5, 0
+        if pname.startswith("Delta("):
+            return 1.5 if "++" in pname else (-1.5 if "-" in pname else 0.5), 0
+        if p4 == "S018" or pname.startswith("Lambda("):
+            return 0.0, -1
+        if p4 == "S019" or ("Sigma+" in pname or pname.startswith("Sigma(")):
+            return 1.0, -1
+        if p4 == "S020":
+            return -1.0, -1
+        if p4 == "S021":
+            return 0.0, -1
+        if p4 == "S023" or pname.startswith("Xi0"):
+            return 0.5, -2
+        if p4 == "S022" or pname.startswith("Xi("):
+            return -0.5, -2
+        if p4 == "S024" or pname.startswith("Omega"):
+            return 0.0, -3
+        return 0.0, 0
+    return None, None
+
+
+def _classify_pdg_row(key_val: Any, entry: str, ref: _ScaleRef) -> dict[str, Any]:
+    """Assign every PDG row to SM, light multiplets, charm, bottom, or other, plus particle identity."""
+    if isinstance(key_val, (tuple, list)) and len(key_val) >= 2 and str(key_val[0]) == "review":
+        rk = str(key_val[1])
+        if any(tok in rk for tok in ("V_", "lambda", "rho_bar", "eta_bar", "first_row", "second_row", "first_col", "second_col", "J", "A", "delta")):
+            return {"pdg_panel": "sm", "pdg_particle": "CKM", "sm_col": 3, "sm_row": 0, "pid": "SM_CKM"}
+        return {"pdg_panel": "sm", "pdg_particle": "EW", "sm_col": 4, "sm_row": 1, "pid": "SM_EW"}
+
+    pdgid = str(key_val[1]) if isinstance(key_val, (tuple, list)) and len(key_val) >= 2 else ""
+    pm = ref.pdg_by_id.get(pdgid, {})
+    pid = str(pm.get("particle_id") or pdgid[:4] or "").strip()
+    pname = str(pm.get("particle") or "").strip()
+
+    if not pid:
+        # Fallback for concise synthetic/mock test entries like "Z MASS", "W MASS"
+        tok0 = entry.split()[0] if entry else "PDG"
+        low = entry.lower()
+        if "z mass" in low or tok0 == "Z":
+            return {"pdg_panel": "sm", "pdg_particle": "Z", "sm_col": 3, "sm_row": 2, "pid": "S044"}
+        if "w mass" in low or tok0 == "W":
+            return {"pdg_panel": "sm", "pdg_particle": "W", "sm_col": 3, "sm_row": 1, "pid": "S043"}
+        return {"pdg_panel": "other", "pdg_particle": tok0, "pid": tok0}
+
+    if pid in _PDG_SM_QUARKS:
+        sym, c, r = _PDG_SM_QUARKS[pid]
+        return {"pdg_panel": "sm", "pdg_particle": sym, "sm_col": c, "sm_row": r, "pid": pid}
+    if pid in _PDG_SM_LEPTONS:
+        sym, c, r = _PDG_SM_LEPTONS[pid]
+        return {"pdg_panel": "sm", "pdg_particle": sym, "sm_col": c, "sm_row": r, "pid": pid}
+    if pid in _PDG_SM_BOSONS:
+        sym, c, r = _PDG_SM_BOSONS[pid]
+        return {"pdg_panel": "sm", "pdg_particle": sym, "sm_col": c, "sm_row": r, "pid": pid}
+    if pid in _PDG_OTHER_IDS:
+        return {"pdg_panel": "other", "pdg_particle": pname or pid, "pid": pid}
+
+    if pid in _PDG_BOTTOM_IDS or "_b" in pname or any(tok in pname for tok in ("Upsilon", "chi_b", "eta_b", "h_b", "Z_b")) or pname.startswith(("B(", "B*", "B+", "B0", "B_s", "B_c", "b-")):
+        return {"pdg_panel": "bottom", "pdg_particle": pname or pid, "pid": pid}
+    if pid in _PDG_CHARM_IDS or "_c" in pname or any(tok in pname for tok in ("psi", "chi_c", "eta_c", "h_c", "T_c", "Z_c", "X(3", "X(4")) or pname.startswith(("D(", "D*", "D+", "D0", "D_s")):
+        return {"pdg_panel": "charm", "pdg_particle": pname or pid, "pid": pid}
+
+    if pid.startswith("B") or pid in ("S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024"):
+        i3, s_q = _pdg_eightfold_coords(pname, pid, "baryons-8")
+        return {"pdg_panel": "baryons-8", "pdg_particle": pname or pid, "pid": pid, "i3": i3, "strangeness": s_q}
+    if pid.startswith("M") or pid in ("S008", "S009", "S010", "S011", "S012", "S013", "S014"):
+        i3, s_q = _pdg_eightfold_coords(pname, pid, "mesons-8")
+        return {"pdg_panel": "mesons-8", "pdg_particle": pname or pid, "pid": pid, "i3": i3, "strangeness": s_q}
+
+    return {"pdg_panel": "other", "pdg_particle": pname or pid, "pid": pid}
+
+
+def _entry_scale_m(
+    ds_key: str,
+    entry: str,
+    unit: str,
+    measured: float | int | None,
+    z_val: int | None,
+    n_val: int | None,
+    h_n: int | str | None,
+    pdg_pid: str,
+    key_val: Any,
+    ref: _ScaleRef,
+) -> float:
+    """Compute a physically grounded length scale in meters strictly from physics.* constants."""
+    low = entry.lower()
+    m_val = float(measured) if isinstance(measured, (int, float)) and math.isfinite(float(measured)) and measured != 0 else None
+
+    if ds_key == "iaea":
+        a_num = max(1, (z_val or 1) + (n_val or 0))
+        return float(ref.r0_m * (a_num ** (1.0 / 3.0)))
+
+    if ds_key == "nist":
+        if h_n is not None:
+            n_num = 45 if h_n == "Limit" else max(1, int(h_n))
+            return float(ref.l_bohr * (n_num ** 2))
+        if m_val is not None and m_val > 0:
+            return float((ref.h * ref.c) / (m_val * ref.e_chg))
+        return float(ref.l_bohr)
+
+    if ds_key == "pdg":
+        if pdg_pid and pdg_pid in ref.pid_mass_mev and ref.pid_mass_mev[pdg_pid] > 0:
+            return float(ref.hbar_c_mev_m / ref.pid_mass_mev[pdg_pid])
+        if m_val is not None and m_val > 0:
+            if unit in ("eV", "keV", "MeV", "GeV", "TeV", "GeV/c**2"):
+                u = "GeV" if unit == "GeV/c**2" else unit
+                return float(ref.hbar_c_mev_m / si.convert(abs(m_val), u, "MeV"))
+            if unit == "fm":
+                return float(abs(m_val) * 1e-15)
+            if unit in ("fm**2", "cm**2", "nb", "pb", "fb"):
+                mult = {"fm**2": 1e-30, "cm**2": 1e-4, "nb": 1e-37, "pb": 1e-40, "fb": 1e-43}[unit]
+                return float(math.sqrt(abs(m_val) * mult))
+        if pdg_pid in ("S007", "S066"):
+            return float(ref.hbar_c_mev_m / ref.m_z_mev)
+        return float(ref.hbar_c_mev_m / ref.m_z_mev)
+
+    if ds_key == "codata":
+        if any(k in low for k in ("planck length", "planck mass", "planck time", "planck temperature", "planck charge", "newtonian constant")):
+            return float(ref.l_planck)
+        if m_val is not None and m_val > 0:
+            if unit == "m":
+                return float(abs(m_val))
+            if unit == "m^-1":
+                return float(1.0 / abs(m_val))
+            if unit == "m^2":
+                return float(math.sqrt(abs(m_val)))
+            if unit == "m^3":
+                return float(abs(m_val) ** (1.0 / 3.0))
+            if unit in ("J", "eV", "MeV", "GeV"):
+                e_j = abs(m_val) if unit == "J" else si.convert(abs(m_val), unit, "eV") * ref.e_chg
+                return float((ref.hbar * ref.c) / e_j)
+            if unit == "kg":
+                return float(ref.hbar / (abs(m_val) * ref.c))
+            if unit == "Hz":
+                return float(ref.c / abs(m_val))
+        if any(k in low for k in ("bohr", "rydberg", "hartree", "fine-structure", "atomic")):
+            return float(ref.l_bohr)
+        if any(k in low for k in ("electron", "muon", "tau", "compton")):
+            return float(ref.l_compton_e)
+        if any(k in low for k in ("proton", "neutron", "deuteron", "triton", "helion", "alpha", "nuclear", "shielded")):
+            return float(ref.l_compton_p)
+        return float(ref.l_mol)
+
+    if ds_key == "planck":
+        k_nm = str(key_val[1]) if isinstance(key_val, (tuple, list)) and len(key_val) >= 2 else entry
+        if m_val is not None:
+            if k_nm in ("r_star_Mpc", "r_drag_Mpc"):
+                return float(abs(m_val) * ref.mpc_m)
+            if k_nm in ("k_D_per_Mpc", "k_eq_per_Mpc"):
+                return float(ref.mpc_m / abs(m_val))
+            if k_nm == "age_Gyr":
+                return float(abs(m_val) * 1e9 * si.JULIAN_YEAR_S * ref.c)
+            if k_nm in ("z_star", "z_drag", "z_eq", "z_re"):
+                return float(ref.l_hubble / (1.0 + abs(m_val)))
+        return float(ref.l_hubble)
+
+    return float(ref.l_mol)
 
 
 def _find_test_url(root: str, test_spec: str | None) -> tuple[str, str]:
@@ -308,9 +624,9 @@ def load_editions(root: str) -> dict[str, str]:
         planck_ed = planck_ref
 
     return {
+        "pdg": pdg_ed,
         "iaea": iaea_ed,
         "nist": nist_ed,
-        "pdg": pdg_ed,
         "codata": codata_ed,
         "planck": planck_ed,
     }
@@ -320,7 +636,14 @@ def editions_sentence(editions: dict[str, str]) -> str:
     return sw("sb.editions", **editions)
 
 
-def _normalize_row(root: str, row: Any, ds_key: str, idx: int, used_anchors: set[str] | None = None) -> dict[str, Any]:
+def _normalize_row(
+    root: str,
+    row: Any,
+    ds_key: str,
+    idx: int,
+    ref: _ScaleRef,
+    used_anchors: set[str] | None = None,
+) -> dict[str, Any]:
     entry = str(_val(row, "entry", "name", "id", default=f"{ds_key}-{idx}"))
     cls_val = _norm_class(_val(row, "klass", "class", "cls", "status", default="not yet"))
     test_spec = _val(row, "test", "test_spec", default="")
@@ -328,6 +651,8 @@ def _normalize_row(root: str, row: Any, ds_key: str, idx: int, used_anchors: set
     section = str(_val(row, "section", "book_section", default="") or "").strip()
     group = str(_val(row, "group", "family", "kind", "chain", default="") or "").strip()
     key_val = _val(row, "key")
+    unit = str(_val(row, "unit", default="") or "")
+    measured = _clean_num(_val(row, "measured"))
 
     z_val = _val(row, "Z", "z")
     n_val = _val(row, "N", "n")
@@ -368,6 +693,25 @@ def _normalize_row(root: str, row: Any, ds_key: str, idx: int, used_anchors: set
         else:
             is_hydrogen_level = "hydrogen" in group.lower() or entry.startswith("H I ") or entry.startswith("hydrogen ")
 
+    h_n: int | str | None = None
+    h_l: int | None = None
+    h_j: str = ""
+    if ds_key == "nist" and is_hydrogen_level:
+        h_n, h_l, h_j = _parse_h_level(key_val, entry)
+
+    planck_role = ""
+    if ds_key == "planck":
+        k_nm = str(key_val[1]) if isinstance(key_val, (tuple, list)) and len(key_val) >= 2 else entry
+        if k_nm in PLANCK_BUDGET_KEYS:
+            planck_role = "budget"
+            group = group or "Universe budget"
+        elif k_nm in PLANCK_BASE_KEYS:
+            planck_role = "base"
+            group = group or "Base LCDM"
+        else:
+            planck_role = "derived"
+            group = "Derived" if not group or group == "Base LCDM" else group
+
     if not group:
         if ds_key == "iaea" and z_val is not None:
             group = f"Z = {int(z_val)}"
@@ -377,8 +721,20 @@ def _normalize_row(root: str, row: Any, ds_key: str, idx: int, used_anchors: set
             group = "other"
         elif ds_key == "codata":
             group = _codata_group(entry)
-        elif ds_key == "planck":
-            group = "Base LCDM"
+
+    pdg_info = _classify_pdg_row(key_val, entry, ref) if ds_key == "pdg" else {}
+    scale_m = _entry_scale_m(
+        ds_key=ds_key,
+        entry=entry,
+        unit=unit,
+        measured=measured,
+        z_val=int(z_val) if z_val is not None else None,
+        n_val=int(n_val) if n_val is not None else None,
+        h_n=h_n,
+        pdg_pid=str(pdg_info.get("pid") or ""),
+        key_val=key_val,
+        ref=ref,
+    )
 
     base_anchor = entry_anchor(entry)
     anchor = base_anchor
@@ -400,13 +756,13 @@ def _normalize_row(root: str, row: Any, ds_key: str, idx: int, used_anchors: set
         "entry": entry,
         "anchor": anchor,
         "group": group,
-        "measured": _clean_num(_val(row, "measured")),
+        "measured": measured,
         "uncertainty": _clean_num(_val(row, "uncertainty", "error")),
         "ours": _clean_num(_val(row, "ours", "predicted")),
         "class": cls_val,
         "sigma": _clean_num(_val(row, "sigma", "pull")),
         "relative": _clean_num(_val(row, "relative", "rel_err")),
-        "unit": str(_val(row, "unit", default="") or ""),
+        "unit": unit,
         "formula": str(_val(row, "formula", "law", default="") or ""),
         "quantity": str(_val(row, "quantity", default="") or ""),
         "compared": _clean_num(_val(row, "compared")),
@@ -418,6 +774,7 @@ def _normalize_row(root: str, row: Any, ds_key: str, idx: int, used_anchors: set
         "test": test_label,
         "test_url": test_url,
         "section": section,
+        "scale_m": scale_m,
     }
     if z_val is not None:
         out["Z"] = int(z_val)
@@ -426,10 +783,26 @@ def _normalize_row(root: str, row: Any, ds_key: str, idx: int, used_anchors: set
     if ds_key == "nist":
         if is_hydrogen_level:
             out["strip"] = "hydrogen"
+            out["h_n"] = h_n
+            out["h_l"] = h_l
+            if h_j:
+                out["h_j"] = h_j
         elif z_val is not None:
             col, r_pos = _periodic_pos(int(z_val))
             out["col"] = col
             out["row"] = r_pos
+    if ds_key == "pdg":
+        out["pdg_panel"] = pdg_info["pdg_panel"]
+        out["pdg_particle"] = pdg_info["pdg_particle"]
+        if "sm_col" in pdg_info:
+            out["sm_col"] = pdg_info["sm_col"]
+            out["sm_row"] = pdg_info["sm_row"]
+        if pdg_info.get("i3") is not None:
+            out["i3"] = pdg_info["i3"]
+        if pdg_info.get("strangeness") is not None:
+            out["strangeness"] = pdg_info["strangeness"]
+    if ds_key == "planck":
+        out["planck_role"] = planck_role
     return out
 
 
@@ -439,10 +812,31 @@ def _empty_summary() -> dict[str, int]:
     return s
 
 
+def _compute_planck_budget(entries: list[dict[str, Any]]) -> dict[str, float]:
+    by_name = {e["entry"]: e.get("measured") for e in entries}
+    ol = by_name.get("Omega_Lambda")
+    om = by_name.get("Omega_m")
+    ob = by_name.get("omega_b")
+    oc = by_name.get("omega_c")
+    omm = by_name.get("omega_m")
+    if all(isinstance(v, (int, float)) and v > 0 for v in (ol, om, ob, oc, omm)):
+        baryons = float(om) * float(ob) / float(omm)
+        dark_matter = float(om) * float(oc) / float(omm)
+        dark_energy = float(ol)
+        tot = baryons + dark_matter + dark_energy
+        return {
+            "baryons": round(baryons / tot, 6),
+            "dark_matter": round(dark_matter / tot, 6),
+            "dark_energy": round(dark_energy / tot, 6),
+        }
+    return {}
+
+
 def build_scoreboard_data(root: str, scoreboard_mod: Any = None) -> dict[str, Any]:
     """Build JSON-serializable scoreboard payload from `physics.scoreboard` (or mark unavailable)."""
     editions = load_editions(root)
     ed_sentence = editions_sentence(editions)
+    ref = _get_ref()
 
     if scoreboard_mod is None:
         try:
@@ -471,6 +865,8 @@ def build_scoreboard_data(root: str, scoreboard_mod: Any = None) -> dict[str, An
             "order": list(DATASETS),
             "editions": editions,
             "editions_sentence": ed_sentence,
+            "l_planck": ref.l_planck,
+            "l_hubble": ref.l_hubble,
             "datasets": datasets,
         }
 
@@ -483,7 +879,7 @@ def build_scoreboard_data(root: str, scoreboard_mod: Any = None) -> dict[str, An
     for idx, row in enumerate(raw_rows):
         ds_key = _norm_dataset(_val(row, "data set", "dataset", "data_set", default=""))
         if ds_key in by_ds:
-            by_ds[ds_key].append(_normalize_row(root, row, ds_key, idx, used_anchors[ds_key]))
+            by_ds[ds_key].append(_normalize_row(root, row, ds_key, idx, ref, used_anchors[ds_key]))
 
     datasets_out: dict[str, dict[str, Any]] = {}
     for k in DATASETS:
@@ -507,7 +903,7 @@ def build_scoreboard_data(root: str, scoreboard_mod: Any = None) -> dict[str, An
             if e["group"] not in seen_groups:
                 seen_groups.append(e["group"])
 
-        datasets_out[k] = {
+        ds_obj: dict[str, Any] = {
             "key": k,
             "label": meta["label"],
             "title": meta["title"],
@@ -518,6 +914,11 @@ def build_scoreboard_data(root: str, scoreboard_mod: Any = None) -> dict[str, An
             "groups": seen_groups,
             "entries": entries,
         }
+        if k == "planck":
+            budget = _compute_planck_budget(entries)
+            if budget:
+                ds_obj["budget"] = budget
+        datasets_out[k] = ds_obj
 
     return {
         "available": True,
@@ -525,6 +926,8 @@ def build_scoreboard_data(root: str, scoreboard_mod: Any = None) -> dict[str, An
         "order": list(DATASETS),
         "editions": editions,
         "editions_sentence": ed_sentence,
+        "l_planck": ref.l_planck,
+        "l_hubble": ref.l_hubble,
         "datasets": datasets_out,
     }
 
@@ -556,7 +959,7 @@ def _bar_html(summary: dict[str, int]) -> str:
 
 
 def _diverging_legend_html(summary: dict[str, int] | None = None) -> str:
-    decades = ("−100%", "−10%", "−1%", "−0.1%", f"0 ({sw_html('sb.leg_zero')})", "+0.1%", "+1%", "+10%", "+100%")
+    decades = ("−100%", "−10%", "−1%", "−0.1%", "−1e−8", f"0 ({sw_html('sb.leg_zero')})", "+1e−8", "+0.1%", "+1%", "+10%", "+100%")
     dec_spans = "".join(f"<span>{d}</span>" for d in decades)
     w_sfx = f" ({summary.get('within error', 0)})" if summary is not None else ""
     i_sfx = f" ({summary.get('input', 0)})" if summary is not None else ""
@@ -580,60 +983,46 @@ def _diverging_legend_html(summary: dict[str, int] | None = None) -> str:
     )
 
 
-def render_glances_section(sb_data: dict[str, Any]) -> str:
-    """Render the homepage 'Where it stands' section with five glances, one legend, and editions sentence."""
-    avail = bool(sb_data.get("available"))
-
-    cards = []
-    for ds_key in DATASETS:
-        ds = sb_data["datasets"][ds_key]
-        s = ds["summary"]
-        total_lbl = f"{s['total']}" if avail else ""
-        cards.append(
-            f'<article class="sb-glance">'
-            f'<a class="sb-glance-link" href="status/{ds_key}.html" data-sb-dataset="{ds_key}">'
-            f"<div class='sb-glance-head'>"
-            f"<span class='sb-glance-name'>{html.escape(ds['label'])}</span>"
-            f"<span class='sb-glance-total'>{html.escape(total_lbl)}</span>"
-            f"</div>"
-            f"<canvas class='sb-glance-cv' id='sb-cv-{ds_key}' width='320' height='160' "
-            f"style='view-transition-name: sb-glance-{ds_key}' "
-            f"aria-label='{html.escape(ds['title'])} glance'></canvas>"
-            f"{_bar_html(s)}"
-            f"<p class='sb-counts'>{html.escape(_counts_line(s, avail))}</p>"
-            f"</a></article>"
-        )
-
-    compact = {
-        "available": avail,
-        "datasets": {
-            k: {
-                "layout": sb_data["datasets"][k]["layout"],
-                "groups": sb_data["datasets"][k]["groups"],
-                "entries": [
-                    {
-                        k2: e[k2]
-                        for k2 in ("entry", "class", "relative", "group", "Z", "N", "col", "row", "strip")
-                        if k2 in e
-                    }
-                    for e in sb_data["datasets"][k]["entries"]
-                ],
-            }
-            for k in DATASETS
-        },
+def _sb_words_dict() -> dict[str, str]:
+    return {
+        "waiting": sw("sb.waiting_canvas"),
+        "compared": sw("sb.panel_compared"),
+        "formula": sw("sb.panel_formula"),
+        "fn": sw("sb.panel_function"),
+        "inpsrc": sw("sb.panel_input_src"),
+        "test": sw("sb.panel_test"),
+        "booksec": sw("sb.panel_book_sec"),
+        "lbl_meas": sw("sb.lbl_meas"),
+        "lbl_ours": sw("sb.lbl_ours"),
+        "lbl_dev": sw("sb.lbl_dev"),
+        "lbl_cls": sw("sb.lbl_class"),
+        "ladder_planck": sw("sb.ladder_planck_break"),
+        "ladder_hub": sw("sb.ladder_hub"),
+        "ladder_atom": sw("sb.ladder_atom"),
+        "ladder_nuc": sw("sb.ladder_nuc"),
+        "ladder_ew": sw("sb.ladder_ew"),
+        "pdg_sm": sw("sb.pdg_sm_title"),
+        "pdg_m8": sw("sb.pdg_m8_title"),
+        "pdg_b8": sw("sb.pdg_b8_title"),
+        "pdg_charm": sw("sb.pdg_charm_title"),
+        "pdg_bottom": sw("sb.pdg_bottom_title"),
+        "pdg_other": sw("sb.pdg_other_title"),
+        "pdg_hint": sw("sb.pdg_drawer_hint"),
+        "pdg_close": sw("sb.pdg_drawer_close"),
+        "nist_h_title": sw("sb.nist_h_title"),
+        "nist_h_hint": sw("sb.nist_h_hint"),
+        "nist_h_tip": sw("sb.nist_h_tip"),
+        "nist_h_close": sw("sb.nist_h_close"),
+        "pl_budget": sw("sb.planck_budget_title"),
+        "pl_base": sw("sb.planck_base_title"),
+        "pl_derived": sw("sb.planck_derived_title"),
+        "pl_bar": sw("sb.planck_baryons"),
+        "pl_dm": sw("sb.planck_dm"),
+        "pl_de": sw("sb.planck_de"),
     }
-    compact_json = json.dumps(compact, separators=(",", ":"))
 
-    return f"""
-<section id="where-it-stands" class="stands-section">
-  <h2>{sw_html('sb.title')}</h2>
-  {_diverging_legend_html()}
-  <div class="sb-glances">{''.join(cards)}</div>
-  <p class="sec-note sb-editions">{html.escape(sb_data['editions_sentence'])}</p>
-</section>
-<script>
-(function () {{
-  var DATA = {compact_json};
+
+_SHARED_CELL_JS = """\
   function hexRgb(h) {{
     var s = String(h || "").trim().replace(/^#/, "");
     if (s.length === 3) s = s[0]+s[0]+s[1]+s[1]+s[2]+s[2];
@@ -657,10 +1046,12 @@ def render_glances_section(sb_data: dict[str, Any]) -> str:
       ring: v("--sb-ring", "#18181b"),
       hatch: v("--sb-hatch", "#52525b"),
       notyet: v("--sb-notyet", "#fdfcfa"),
-      notyetStroke: v("--sb-notyet-stroke", "#a19e96"),
+      stroke: v("--sb-notyet-stroke", "#a19e96"),
       line: v("--line", "#e4e2dc"),
       bg: v("--bg", "#fdfcfa"),
-      muted: v("--muted", "#5c5e66")
+      fg: v("--fg", "#18181b"),
+      muted: v("--muted", "#5c5e66"),
+      acc: v("--acc", "#1e4b82")
     }};
   }}
   function divergingT(rel) {{
@@ -668,7 +1059,7 @@ def render_glances_section(sb_data: dict[str, Any]) -> str:
     if (rel === 0) return 0;
     var ar = Math.abs(rel);
     var sgn = rel > 0 ? 1 : -1;
-    var mag = ar <= 1e-5 ? 0.05 * (ar / 1e-5) : 0.05 + 0.95 * Math.min(1, (Math.log(ar) / Math.LN10 + 5) / 5);
+    var mag = ar <= 1e-8 ? 0.02 * (ar / 1e-8) : 0.02 + 0.98 * Math.min(1, (Math.log(ar) / Math.LN10 + 8) / 8);
     return sgn * mag;
   }}
   function divergingColor(t, pal) {{
@@ -682,8 +1073,8 @@ def render_glances_section(sb_data: dict[str, Any]) -> str:
       ctx.fillStyle = pal.notyet;
       ctx.fillRect(x, y, w, h);
       if (w >= 2.5 && h >= 2.5) {{
-        ctx.strokeStyle = pal.notyetStroke;
-        ctx.lineWidth = 0.8;
+        ctx.strokeStyle = pal.stroke;
+        ctx.lineWidth = 0.85;
         ctx.strokeRect(x + 0.4, y + 0.4, w - 0.8, h - 0.8);
       }}
       return;
@@ -694,8 +1085,8 @@ def render_glances_section(sb_data: dict[str, Any]) -> str:
       ctx.save();
       ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
       ctx.strokeStyle = pal.hatch;
-      ctx.lineWidth = Math.max(0.9, Math.min(1.6, w * 0.16));
-      var step = Math.max(3, Math.min(6, w * 0.45));
+      ctx.lineWidth = Math.max(0.9, Math.min(1.8, w * 0.16));
+      var step = Math.max(3, Math.min(6.5, w * 0.4));
       for (var d = -h; d < w + h; d += step) {{
         ctx.beginPath(); ctx.moveTo(x + d, y + h); ctx.lineTo(x + d + h, y); ctx.stroke();
       }}
@@ -705,7 +1096,7 @@ def render_glances_section(sb_data: dict[str, Any]) -> str:
     ctx.fillStyle = divergingColor(divergingT(e.relative), pal);
     ctx.fillRect(x, y, w, h);
     if (e.class === "within error") {{
-      var lw = Math.max(1.2, Math.min(2.2, Math.min(w, h) * 0.25));
+      var lw = Math.max(1.2, Math.min(2.4, Math.min(w, h) * 0.24));
       if (w >= 6 && h >= 6) {{
         ctx.strokeStyle = pal.bg;
         ctx.lineWidth = lw + 1.2;
@@ -715,10 +1106,170 @@ def render_glances_section(sb_data: dict[str, Any]) -> str:
       ctx.lineWidth = lw;
       ctx.strokeRect(x + lw * 0.5, y + lw * 0.5, Math.max(1, w - lw), Math.max(1, h - lw));
     }}
+  }}"""
+
+
+def render_glances_section(sb_data: dict[str, Any]) -> str:
+    """Render 'Where it stands': Ladder of Scales above the five glances, diverging legend, and editions."""
+    avail = bool(sb_data.get("available"))
+    cards = []
+    for ds_key in DATASETS:
+        ds = sb_data["datasets"][ds_key]
+        s = ds["summary"]
+        total_lbl = f"{s['total']}" if avail else ""
+        cards.append(
+            f'<article class="sb-glance">'
+            f'<a class="sb-glance-link" href="status/{ds_key}.html" data-sb-dataset="{ds_key}">'
+            f"<div class='sb-glance-head'>"
+            f"<span class='sb-glance-name'>{html.escape(ds['label'])}</span>"
+            f"<span class='sb-glance-total'>{html.escape(total_lbl)}</span>"
+            f"</div>"
+            f"<canvas class='sb-glance-cv' id='sb-cv-{ds_key}' width='320' height='160' "
+            f"style='view-transition-name: sb-glance-{ds_key}' "
+            f"aria-label='{html.escape(ds['title'])} glance'></canvas>"
+            f"{_bar_html(s)}"
+            f"<p class='sb-counts'>{html.escape(_counts_line(s, avail))}</p>"
+            f"</a></article>"
+        )
+
+    compact_fields = (
+        "entry", "anchor", "class", "relative", "group", "scale_m",
+        "Z", "N", "col", "row", "strip", "pdg_panel", "sm_col", "sm_row",
+        "i3", "strangeness", "planck_role",
+    )
+    compact = {
+        "available": avail,
+        "l_planck": sb_data.get("l_planck"),
+        "l_hubble": sb_data.get("l_hubble"),
+        "datasets": {
+            k: {
+                "label": sb_data["datasets"][k]["label"],
+                "layout": sb_data["datasets"][k]["layout"],
+                "groups": sb_data["datasets"][k]["groups"],
+                "budget": sb_data["datasets"][k].get("budget", {}),
+                "entries": [
+                    {k2: e[k2] for k2 in compact_fields if k2 in e}
+                    for e in sb_data["datasets"][k]["entries"]
+                ],
+            }
+            for k in DATASETS
+        },
+    }
+    compact_json = json.dumps(compact, separators=(",", ":"))
+    sb_words_json = json.dumps(_sb_words_dict(), separators=(",", ":"))
+    order_json = json.dumps(list(DATASETS), separators=(",", ":"))
+
+    return f"""
+<section id="where-it-stands" class="stands-section">
+  <h2>{sw_html('sb.title')}</h2>
+  {_diverging_legend_html()}
+  <div class="sb-ladder-wrap" id="sb-ladder">
+    <div class="sb-ladder-head">
+      <h3>{sw_html('sb.ladder_title')}</h3>
+      <span class="meta-line">{sw_html('sb.ladder_note')}</span>
+    </div>
+    <canvas class="sb-ladder-cv" id="sb-ladder-cv" width="920" height="236" aria-label="{sw_html('sb.ladder_aria')}"></canvas>
+    <div class="sb-tip" id="sb-ladder-tip">{sw_html('sb.ladder_tip')}</div>
+  </div>
+  <div class="sb-glances">{''.join(cards)}</div>
+  <p class="sec-note sb-editions">{html.escape(sb_data['editions_sentence'])}</p>
+</section>
+<script>
+(function () {{
+  var DATA = {compact_json};
+  var SBW = {sb_words_json};
+  var ORDER = {order_json};
+  var CLASS_ORDER = {{ "not yet": 0, "input": 1, "missed": 2, "close": 3, "within error": 4 }};
+  var ladderHits = [];
+{_SHARED_CELL_JS}
+
+  function scaleToY(scaleM, padT, mainH, breakY, planckY) {{
+    if (!scaleM || scaleM <= 0) return padT + mainH * 0.5;
+    var lp = Math.log(scaleM) / Math.LN10;
+    if (lp <= -24) return planckY;
+    var maxL = 27.0, minL = -19.0;
+    var clamped = Math.max(minL, Math.min(maxL, lp));
+    return padT + ((maxL - clamped) / (maxL - minL)) * mainH;
   }}
+
+  function drawLadder(pal) {{
+    var cv = document.getElementById("sb-ladder-cv");
+    if (!cv) return;
+    var ctx = cv.getContext("2d");
+    var w = cv.width, h = cv.height;
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = pal.bg;
+    ctx.fillRect(0, 0, w, h);
+    ladderHits = [];
+    if (!DATA.available) return;
+
+    var padL = 74, padR = 14, padT = 18, padB = 34;
+    var plotW = w - padL - padR;
+    var breakY = h - padB - 14;
+    var planckY = h - padB + 4;
+    var mainH = breakY - padT;
+
+    // Reference length gridlines
+    var refs = [
+      [1e26, SBW.ladder_hub + " (10^26 m)"],
+      [1e-10, SBW.ladder_atom + " (10^-10 m)"],
+      [1e-15, SBW.ladder_nuc + " (10^-15 m)"],
+      [2e-18, SBW.ladder_ew + " (10^-18 m)"]
+    ];
+    ctx.font = "10.5px sans-serif";
+    refs.forEach(function (rf) {{
+      var ry = scaleToY(rf[0], padT, mainH, breakY, planckY);
+      ctx.strokeStyle = pal.line;
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(padL, ry); ctx.lineTo(w - padR, ry); ctx.stroke();
+      ctx.fillStyle = pal.muted;
+      ctx.fillText(rf[1], 6, ry + 3);
+    }});
+
+    // Dashed Planck break
+    ctx.save();
+    ctx.strokeStyle = pal.stroke;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.moveTo(padL, breakY + 6); ctx.lineTo(w - padR, breakY + 6); ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = pal.muted;
+    ctx.fillText(SBW.ladder_planck, 6, planckY + 3);
+
+    var laneW = plotW / ORDER.length;
+    ORDER.forEach(function (dsKey, li) {{
+      var ds = DATA.datasets[dsKey];
+      if (!ds) return;
+      var x0 = padL + li * laneW;
+      ctx.fillStyle = pal.fg;
+      ctx.font = "600 11.5px sans-serif";
+      ctx.fillText(ds.label, x0 + 6, h - 8);
+      if (li > 0) {{
+        ctx.strokeStyle = pal.line;
+        ctx.beginPath(); ctx.moveTo(x0, padT); ctx.lineTo(x0, planckY + 6); ctx.stroke();
+      }}
+      var ents = (ds.entries || []).slice().sort(function (a, b) {{
+        return (CLASS_ORDER[a.class] || 0) - (CLASS_ORDER[b.class] || 0);
+      }});
+      var n = Math.max(1, ents.length);
+      var cols = Math.max(1, Math.min(28, Math.ceil(Math.sqrt(n))));
+      var dotW = ents.length > 500 ? 3 : (ents.length > 100 ? 4.5 : 6.5);
+      var dotH = ents.length > 500 ? 2.5 : (ents.length > 100 ? 3.5 : 5);
+      ents.forEach(function (e, idx) {{
+        var y = scaleToY(e.scale_m, padT, mainH, breakY, planckY);
+        var jx = ((idx * 37) % cols) / cols;
+        var x = x0 + 6 + jx * Math.max(8, laneW - 14);
+        drawCell(ctx, x, y - dotH * 0.5, dotW, dotH, e, pal);
+        if (e.class !== "not yet" || ents.length <= 400) {{
+          ladderHits.push({{ x: x, y: y - dotH * 0.5, w: dotW + 2, h: dotH + 2, ds: dsKey, entry: e }});
+        }}
+      }});
+    }});
+  }}
+
   function drawAll() {{
     var pal = palette();
-    ["iaea", "nist", "pdg", "codata", "planck"].forEach(function (key) {{
+    drawLadder(pal);
+    ORDER.forEach(function (key) {{
       var cv = document.getElementById("sb-cv-" + key);
       if (!cv) return;
       var ctx = cv.getContext("2d");
@@ -728,54 +1279,38 @@ def render_glances_section(sb_data: dict[str, Any]) -> str:
       ctx.fillRect(0, 0, w, h);
       var ds = DATA.datasets[key];
       var ents = (ds && ds.entries) || [];
-      if (!DATA.available || ents.length === 0) {{
-        drawSilhouette(ctx, w, h, key, pal);
-        return;
-      }}
-      if (key === "iaea") drawIaeaGlance(ctx, w, h, ents, pal);
+      if (!DATA.available || ents.length === 0) return;
+      if (key === "pdg") drawPdgGlance(ctx, w, h, ents, pal);
+      else if (key === "iaea") drawIaeaGlance(ctx, w, h, ents, pal);
       else if (key === "nist") drawNistGlance(ctx, w, h, ents, pal);
-      else if (key === "planck") drawPlanckGlance(ctx, w, h, ents, pal);
-      else drawGroupedBlocks(ctx, w, h, ds.groups, ents, pal);
+      else if (key === "codata") drawCodataGlance(ctx, w, h, ds.groups, ents, pal);
+      else drawPlanckGlance(ctx, w, h, ds.budget || {{}}, ents, pal);
     }});
   }}
-  function drawSilhouette(ctx, w, h, key, pal) {{
-    ctx.fillStyle = pal["not yet"];
-    ctx.strokeStyle = pal.line;
-    if (key === "iaea") {{
-      for (var n = 2; n < 156; n += 4) {{
-        var z = Math.round(n * 0.68);
-        for (var dz = -4; dz <= 4; dz += 2) {{
-          if (z + dz > 0 && z + dz < 116) {{
-            ctx.fillRect(10 + (n / 170) * (w - 20), h - 12 - ((z + dz) / 118) * (h - 24), 3, 2);
-          }}
-        }}
-      }}
-    }} else if (key === "nist") {{
-      var cw = (w - 38) / 18, ch = (h - 20) / 9;
-      for (var r = 0; r < 7; r++) {{
-        for (var c = 0; c < 18; c++) {{
-          if (r === 0 && c > 0 && c < 17) continue;
-          if ((r === 1 || r === 2) && c > 1 && c < 12) continue;
-          ctx.fillRect(8 + c * cw, 10 + r * ch, Math.max(2, cw - 1.5), Math.max(2, ch - 1.5));
-        }}
-      }}
-      for (var k = 0; k < 6; k++) {{
-        ctx.fillRect(w - 22, 16 + k * 18, 12, 10);
-      }}
-    }} else if (key === "pdg" || key === "codata") {{
-      var cols = key === "pdg" ? 5 : 4;
-      var bw = (w - 16 - (cols - 1) * 6) / cols;
-      for (var i = 0; i < cols; i++) {{
-        ctx.fillRect(8 + i * (bw + 6), 24, bw, h - 48);
-      }}
-    }} else {{
-      var n = 6, cw = (w - 24 - (n - 1) * 6) / n;
-      for (var i = 0; i < n; i++) {{
-        ctx.fillRect(12 + i * (cw + 6), h / 2 - 14, cw, 28);
+
+  function drawPdgGlance(ctx, w, h, ents, pal) {{
+    // SM miniature (left half) + Meson/Baryon multiplet hexagons (right half)
+    var pad = 6;
+    var smEnts = ents.filter(function (e) {{ return e.pdg_panel === "sm" && e.sm_col != null; }});
+    var cw = 18, ch = 16, gap = 2;
+    for (var c = 0; c < 5; c++) {{
+      for (var r = 0; r < 4; r++) {{
+        var sub = smEnts.filter(function (e) {{ return e.sm_col === c && e.sm_row === r; }});
+        sub.sort(function (a, b) {{ return (CLASS_ORDER[b.class] || 0) - (CLASS_ORDER[a.class] || 0); }});
+        if (sub.length) drawCell(ctx, pad + c * (cw + gap), pad + 4 + r * (ch + gap), cw, ch, sub[0], pal);
       }}
     }}
+    var hadrons = ents.filter(function (e) {{ return e.pdg_panel !== "sm"; }});
+    hadrons.sort(function (a, b) {{ return (CLASS_ORDER[b.class] || 0) - (CLASS_ORDER[a.class] || 0); }});
+    var hx0 = w * 0.38, hw = w - hx0 - pad;
+    var cols = 40, rw = Math.max(1.5, hw / cols);
+    hadrons.forEach(function (e, i) {{
+      var x = hx0 + (i % cols) * rw, y = pad + Math.floor(i / cols) * rw;
+      if (y + rw > h - pad) return;
+      drawCell(ctx, x, y, Math.max(1.5, rw - 0.5), Math.max(1.5, rw - 0.5), e, pal);
+    }});
   }}
-  var CLASS_ORDER = {{ "not yet": 0, "input": 1, "missed": 2, "close": 3, "within error": 4 }};
+
   function drawIaeaGlance(ctx, w, h, ents, pal) {{
     var pad = 8, pw = w - 2 * pad, ph = h - 2 * pad;
     var cw = Math.max(1.5, pw / 176), ch = Math.max(1.5, ph / 120);
@@ -787,6 +1322,7 @@ def render_glances_section(sb_data: dict[str, Any]) -> str:
       drawCell(ctx, pad + (e.N / 176) * pw, h - pad - ((e.Z + 1) / 120) * ph, cw, ch, e, pal);
     }});
   }}
+
   function drawNistGlance(ctx, w, h, ents, pal) {{
     var pad = 8, stripW = 34;
     var gw = w - 2 * pad - stripW - 8, gh = h - 2 * pad;
@@ -797,51 +1333,78 @@ def render_glances_section(sb_data: dict[str, Any]) -> str:
       if (e.col == null || e.row == null) return;
       drawCell(ctx, pad + e.col * cw, pad + e.row * ch, Math.max(2, cw - 1.5), Math.max(2, ch - 1.5), e, pal);
     }});
-    var nH = Math.max(1, hStrip.length);
-    var hCols = nH > 12 ? 4 : 1;
-    var hRows = Math.ceil(nH / hCols);
+    var nH = Math.max(1, hStrip.length), hCols = nH > 12 ? 4 : 1, hRows = Math.ceil(nH / hCols);
     var sw = stripW / hCols, sh = Math.min(18, gh / hRows);
-    hStrip.sort(function (a, b) {{
-      return (CLASS_ORDER[b.class] || 0) - (CLASS_ORDER[a.class] || 0);
-    }});
+    hStrip.sort(function (a, b) {{ return (CLASS_ORDER[b.class] || 0) - (CLASS_ORDER[a.class] || 0); }});
     hStrip.forEach(function (e, i) {{
-      var c = i % hCols, r = Math.floor(i / hCols);
-      drawCell(ctx, w - pad - stripW + c * sw, pad + r * sh, Math.max(2, sw - 1.5), Math.max(2, sh - 1.5), e, pal);
+      drawCell(ctx, w - pad - stripW + (i % hCols) * sw, pad + Math.floor(i / hCols) * sh, Math.max(2, sw - 1.5), Math.max(2, sh - 1.5), e, pal);
     }});
   }}
-  function drawGroupedBlocks(ctx, w, h, groups, ents, pal) {{
+
+  function drawCodataGlance(ctx, w, h, groups, ents, pal) {{
     var gs = groups && groups.length ? groups : ["All"];
-    var pad = 8, gap = 6;
-    var bw = (w - 2 * pad - (gs.length - 1) * gap) / gs.length;
+    var pad = 8, gap = 3;
+    var rowH = (h - 2 * pad - (gs.length - 1) * gap) / gs.length;
     gs.forEach(function (g, gi) {{
       var sub = ents.filter(function (e) {{ return e.group === g || gs.length === 1; }});
-      sub.sort(function (a, b) {{
-        return (CLASS_ORDER[b.class] || 0) - (CLASS_ORDER[a.class] || 0);
-      }});
-      var x0 = pad + gi * (bw + gap);
-      var cols = Math.max(1, Math.ceil(Math.sqrt(Math.max(1, sub.length) * (bw / (h - 2 * pad)))));
+      sub.sort(function (a, b) {{ return (CLASS_ORDER[b.class] || 0) - (CLASS_ORDER[a.class] || 0); }});
+      var y0 = pad + gi * (rowH + gap);
+      var cols = Math.max(sub.length <= 10 ? sub.length : 1, Math.ceil((w - 2 * pad) / Math.max(5, Math.sqrt(((w - 2 * pad) * rowH) / Math.max(1, sub.length)))));
       var rows = Math.max(1, Math.ceil(sub.length / cols));
-      var cw = Math.max(2, (bw - 2) / cols), ch = Math.max(2, Math.min(cw, (h - 2 * pad) / rows));
+      var cw = Math.max(2, (w - 2 * pad) / cols), ch = Math.max(2, rowH / rows);
       sub.forEach(function (e, idx) {{
-        var c = idx % cols, r = Math.floor(idx / cols);
-        var x = x0 + c * cw, y = pad + r * ch;
-        if (y + ch > h - pad + 1) return;
-        drawCell(ctx, x, y, Math.max(1.5, cw - 1), Math.max(1.5, ch - 1), e, pal);
+        var x = pad + (idx % cols) * cw, y = y0 + Math.floor(idx / cols) * ch;
+        if (y + ch > y0 + rowH + 1) return;
+        drawCell(ctx, x, y, Math.max(2, cw - 1), Math.max(2, ch - 1), e, pal);
       }});
     }});
   }}
-  function drawPlanckGlance(ctx, w, h, ents, pal) {{
-    var pad = 12, n = Math.max(1, ents.length);
-    var gap = 5;
-    var cols = Math.min(n, 9), rows = Math.ceil(n / cols);
-    var cw = (w - 2 * pad - (cols - 1) * gap) / cols;
-    var ch = Math.min(28, (h - 2 * pad - (rows - 1) * gap) / rows);
-    var y0 = (h - (rows * ch + (rows - 1) * gap)) / 2;
+
+  function drawPlanckGlance(ctx, w, h, budget, ents, pal) {{
+    var pad = 10, bw = w - 2 * pad;
+    if (budget && budget.dark_energy) {{
+      var bx = pad, by = 10, bh = 16;
+      var wB = bw * budget.baryons, wDm = bw * budget.dark_matter, wDe = bw * budget.dark_energy;
+      ctx.fillStyle = divergingColor(-0.4, pal); ctx.fillRect(bx, by, Math.max(3, wB), bh);
+      ctx.fillStyle = divergingColor(0.35, pal); ctx.fillRect(bx + wB, by, Math.max(3, wDm), bh);
+      ctx.fillStyle = pal.neutral; ctx.fillRect(bx + wB + wDm, by, Math.max(3, wDe), bh);
+      ctx.strokeStyle = pal.stroke; ctx.strokeRect(bx, by, bw, bh);
+    }}
+    var y0 = 36, availH = h - y0 - 8;
+    var n = Math.max(1, ents.length), cols = Math.min(n, 9), rows = Math.ceil(n / cols);
+    var gap = 5, cw = (bw - (cols - 1) * gap) / cols, ch = Math.min(24, (availH - (rows - 1) * gap) / rows);
     ents.forEach(function (e, i) {{
-      var c = i % cols, r = Math.floor(i / cols);
-      drawCell(ctx, pad + c * (cw + gap), y0 + r * (ch + gap), Math.max(4, cw), Math.max(4, ch), e, pal);
+      drawCell(ctx, pad + (i % cols) * (cw + gap), y0 + Math.floor(i / cols) * (ch + gap), Math.max(4, cw), Math.max(4, ch), e, pal);
     }});
   }}
+
+  var lCv = document.getElementById("sb-ladder-cv");
+  var lTip = document.getElementById("sb-ladder-tip");
+  if (lCv && lTip) {{
+    function hitL(ev) {{
+      var rect = lCv.getBoundingClientRect();
+      var sx = (ev.clientX - rect.left) * (lCv.width / rect.width);
+      var sy = (ev.clientY - rect.top) * (lCv.height / rect.height);
+      for (var i = ladderHits.length - 1; i >= 0; i--) {{
+        var b = ladderHits[i];
+        if (sx >= b.x && sx <= b.x + b.w && sy >= b.y && sy <= b.y + b.h) return b;
+      }}
+      return null;
+    }}
+    lCv.addEventListener("mousemove", function (ev) {{
+      var b = hitL(ev);
+      if (!b) return;
+      var e = b.entry;
+      var sc = e.scale_m ? Number(e.scale_m).toExponential(2) + " m" : "—";
+      var rel = typeof e.relative === "number" ? ((e.relative * 100).toPrecision(3) + "%") : "—";
+      lTip.textContent = b.ds.toUpperCase() + " · " + e.entry + " [" + e.class + "] · " + sc + " (" + rel + ")";
+    }});
+    lCv.addEventListener("click", function (ev) {{
+      var b = hitL(ev);
+      if (b) location.href = "status/" + b.ds + ".html#" + encodeURIComponent(b.entry.anchor);
+    }});
+  }}
+
   document.querySelectorAll(".sb-glance-link").forEach(function (a) {{
     a.addEventListener("click", function () {{
       try {{ sessionStorage.setItem("sb-expand-ds", a.dataset.sbDataset || ""); }} catch (e) {{}}
@@ -863,7 +1426,7 @@ def _fmt_opt(val: Any) -> str:
 
 
 def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, section_num: str = "1") -> str:
-    """Render the interactive full-page scoreboard visual, group drill-down, entry panel, and table view."""
+    """Render the interactive full-page scoreboard visual, drawers, group filters, and table."""
     ds = sb_data["datasets"][ds_key]
     avail = bool(sb_data.get("available"))
     s = ds["summary"]
@@ -879,6 +1442,37 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
     for g in groups[:24]:
         group_btns.append(
             f"<button type='button' class='sb-group-btn' data-group='{html.escape(g)}' aria-pressed='false'>{html.escape(g)}</button>"
+        )
+
+    extra_controls = ""
+    extra_drawers = ""
+    if ds_key == "pdg":
+        extra_drawers = (
+            f"<div class='sb-drawer' id='sb-pdg-drawer'>"
+            f"<div class='sb-drawer-head'>"
+            f"<h3 id='sb-pdg-drawer-title'>{sw_html('sb.pdg_drawer_hint')}</h3>"
+            f"<button type='button' class='sb-group-btn' id='sb-pdg-drawer-clear' hidden>{sw_html('sb.pdg_drawer_close')}</button>"
+            f"</div>"
+            f"<div class='sb-drawer-list' id='sb-pdg-drawer-list'></div>"
+            f"</div>"
+        )
+    elif ds_key == "nist":
+        h_cnt = sum(1 for e in entries if e.get("strip") == "hydrogen")
+        extra_controls = (
+            f"<div class='sb-nist-h-actions'>"
+            f"<button type='button' class='sb-group-btn' id='sb-nist-h-btn' aria-expanded='false'>{sw_html('sb.nist_h_btn', count=h_cnt)}</button>"
+            f"<span class='meta-line'>{sw_html('sb.nist_h_hint')}</span>"
+            f"</div>"
+        )
+        extra_drawers = (
+            f"<div class='sb-drawer' id='sb-nist-h-drawer' hidden>"
+            f"<div class='sb-drawer-head'>"
+            f"<h3>{sw_html('sb.nist_h_title')}</h3>"
+            f"<button type='button' class='sb-group-btn' id='sb-nist-h-close'>{sw_html('sb.nist_h_close')}</button>"
+            f"</div>"
+            f"<canvas class='sb-nist-h-cv' id='sb-nist-h-cv' width='920' height='320' aria-label='{sw_html('sb.nist_h_title')}'></canvas>"
+            f"<div class='sb-tip' id='sb-nist-h-tip'>{sw_html('sb.nist_h_tip')}</div>"
+            f"</div>"
         )
 
     table_rows = []
@@ -929,25 +1523,10 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
     )
 
     payload_json = json.dumps({"available": avail, "dataset": ds}, separators=(",", ":"))
-    sb_words_json = json.dumps({
-        "waiting": sw("sb.waiting_canvas"),
-        "compared": sw("sb.panel_compared"),
-        "formula": sw("sb.panel_formula"),
-        "fn": sw("sb.panel_function"),
-        "inpsrc": sw("sb.panel_input_src"),
-        "test": sw("sb.panel_test"),
-        "booksec": sw("sb.panel_book_sec"),
-        "lbl_meas": sw("sb.lbl_meas"),
-        "lbl_ours": sw("sb.lbl_ours"),
-        "lbl_dev": sw("sb.lbl_dev"),
-        "lbl_cls": sw("sb.lbl_class"),
-    }, separators=(",", ":"))
-    status_note = (
-        ""
-        if avail
-        else f"<p class='sec-note'>{sw_html('sb.populate_note')}</p>"
-    )
+    sb_words_json = json.dumps(_sb_words_dict(), separators=(",", ":"))
+    status_note = "" if avail else f"<p class='sec-note'>{sw_html('sb.populate_note')}</p>"
     num_span = f"<span class='num'>{html.escape(section_num)}</span> " if section_num else ""
+    cv_h = 480 if ds_key in ("pdg", "nist", "planck") else 420
 
     return f"""
 <section class="sb-dataset-panel" id="scoreboard" data-sb-dataset="{ds_key}">
@@ -960,10 +1539,12 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
   <p class="sb-counts">{html.escape(_counts_line(s, avail))}</p>
   {status_note}
   <div class="sb-groups" id="sb-groups-{ds_key}">{''.join(group_btns)}</div>
+  {extra_controls}
   <div class="sb-stage" style="view-transition-name: sb-glance-{ds_key}">
-    <canvas class="sb-full-cv" id="sb-full-{ds_key}" width="920" height="420" aria-label="{html.escape(ds['title'])} scoreboard"></canvas>
+    <canvas class="sb-full-cv" id="sb-full-{ds_key}" width="920" height="{cv_h}" aria-label="{html.escape(ds['title'])} scoreboard"></canvas>
     <div class="sb-tip" id="sb-tip-{ds_key}">{sw_html('sb.tip_default')}</div>
   </div>
+  {extra_drawers}
   <div class="sb-entry-panel" id="sb-panel-{ds_key}" hidden></div>
   {sr_table}
 </section>
@@ -978,6 +1559,7 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
   var groupsEl = document.getElementById("sb-groups-" + dsKey);
   var activeGroup = "__all__";
   var hitBoxes = [];
+  var hHitBoxes = [];
   var CLASS_ORDER = {{ "not yet": 0, "input": 1, "missed": 2, "close": 3, "within error": 4 }};
 
   try {{
@@ -987,90 +1569,7 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
     }}
   }} catch (e) {{}}
 
-  function hexRgb(h) {{
-    var s = String(h || "").trim().replace(/^#/, "");
-    if (s.length === 3) s = s[0]+s[0]+s[1]+s[1]+s[2]+s[2];
-    if (s.length !== 6) return [128, 128, 128];
-    return [parseInt(s.slice(0,2), 16), parseInt(s.slice(2,4), 16), parseInt(s.slice(4,6), 16)];
-  }}
-  function lerpRgb(a, b, f) {{
-    var t = Math.max(0, Math.min(1, f));
-    return "rgb(" + Math.round(a[0] + (b[0] - a[0]) * t) + "," + Math.round(a[1] + (b[1] - a[1]) * t) + "," + Math.round(a[2] + (b[2] - a[2]) * t) + ")";
-  }}
-  function palette() {{
-    var cs = getComputedStyle(document.documentElement);
-    function v(name, fb) {{ var x = cs.getPropertyValue(name); return x ? x.trim() : fb; }}
-    return {{
-      negFull: hexRgb(v("--sb-neg-full", "#0a4b84")),
-      negMid: hexRgb(v("--sb-neg-mid", "#4a90c2")),
-      neutralRgb: hexRgb(v("--sb-neutral", "#ebe8df")),
-      neutral: v("--sb-neutral", "#ebe8df"),
-      posMid: hexRgb(v("--sb-pos-mid", "#dd772c")),
-      posFull: hexRgb(v("--sb-pos-full", "#9c2f06")),
-      ring: v("--sb-ring", "#18181b"),
-      hatch: v("--sb-hatch", "#52525b"),
-      notyet: v("--sb-notyet", "#fdfcfa"),
-      stroke: v("--sb-notyet-stroke", "#a19e96"),
-      line: v("--line", "#e4e2dc"),
-      bg: v("--bg", "#fdfcfa"),
-      fg: v("--fg", "#18181b"),
-      muted: v("--muted", "#5c5e66"),
-      acc: v("--acc", "#1e4b82")
-    }};
-  }}
-  function divergingT(rel) {{
-    if (rel === null || rel === undefined || !isFinite(rel)) return null;
-    if (rel === 0) return 0;
-    var ar = Math.abs(rel);
-    var sgn = rel > 0 ? 1 : -1;
-    var mag = ar <= 1e-5 ? 0.05 * (ar / 1e-5) : 0.05 + 0.95 * Math.min(1, (Math.log(ar) / Math.LN10 + 5) / 5);
-    return sgn * mag;
-  }}
-  function divergingColor(t, pal) {{
-    if (t === null) return pal.neutral;
-    if (t >= 0) return t <= 0.5 ? lerpRgb(pal.neutralRgb, pal.posMid, t * 2) : lerpRgb(pal.posMid, pal.posFull, (t - 0.5) * 2);
-    var a = -t;
-    return a <= 0.5 ? lerpRgb(pal.neutralRgb, pal.negMid, a * 2) : lerpRgb(pal.negMid, pal.negFull, (a - 0.5) * 2);
-  }}
-  function drawCell(ctx, x, y, w, h, e, pal) {{
-    if (e.class === "not yet") {{
-      ctx.fillStyle = pal.notyet;
-      ctx.fillRect(x, y, w, h);
-      if (w >= 3 && h >= 3) {{
-        ctx.strokeStyle = pal.stroke;
-        ctx.lineWidth = 0.9;
-        ctx.strokeRect(x + 0.45, y + 0.45, w - 0.9, h - 0.9);
-      }}
-      return;
-    }}
-    if (e.class === "input") {{
-      ctx.fillStyle = pal.neutral;
-      ctx.fillRect(x, y, w, h);
-      ctx.save();
-      ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
-      ctx.strokeStyle = pal.hatch;
-      ctx.lineWidth = Math.max(1.0, Math.min(2.0, w * 0.16));
-      var step = Math.max(3.5, Math.min(7, w * 0.38));
-      for (var d = -h; d < w + h; d += step) {{
-        ctx.beginPath(); ctx.moveTo(x + d, y + h); ctx.lineTo(x + d + h, y); ctx.stroke();
-      }}
-      ctx.restore();
-      return;
-    }}
-    ctx.fillStyle = divergingColor(divergingT(e.relative), pal);
-    ctx.fillRect(x, y, w, h);
-    if (e.class === "within error") {{
-      var lw = Math.max(1.4, Math.min(2.6, Math.min(w, h) * 0.22));
-      if (w >= 7 && h >= 7) {{
-        ctx.strokeStyle = pal.bg;
-        ctx.lineWidth = lw + 1.4;
-        ctx.strokeRect(x + lw * 0.5, y + lw * 0.5, w - lw, h - lw);
-      }}
-      ctx.strokeStyle = pal.ring;
-      ctx.lineWidth = lw;
-      ctx.strokeRect(x + lw * 0.5, y + lw * 0.5, Math.max(1, w - lw), Math.max(1, h - lw));
-    }}
-  }}
+{_SHARED_CELL_JS}
 
   function fmt(v) {{
     if (v === null || v === undefined || v === "") return "—";
@@ -1112,7 +1611,7 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
       "<div><span class='lbl'>" + esc(SBW.lbl_meas) + "</span>" + esc(meas) + "</div>" +
       "<div><span class='lbl'>" + esc(SBW.lbl_ours) + "</span>" + esc(ours) + "</div>" +
       "<div><span class='lbl'>" + esc(SBW.lbl_dev) + "</span>" + esc(sig) + " · " + esc(rel) + "</div>" +
-      "<div><span class='lbl'>" + esc(SBW.lbl_class) + "</span>" + esc(ent.class) + "</div>" +
+      "<div><span class='lbl'>" + esc(SBW.lbl_cls) + "</span>" + esc(ent.class) + "</div>" +
       "</div>" +
       cmpHtml +
       formulaHtml +
@@ -1122,6 +1621,97 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
     if (updateHash) {{
       try {{ history.replaceState(null, "", "#" + ent.anchor); }} catch (e) {{}}
     }}
+  }}
+
+  function openPdgParticleDrawer(pname) {{
+    var titleEl = document.getElementById("sb-pdg-drawer-title");
+    var listEl = document.getElementById("sb-pdg-drawer-list");
+    var clrBtn = document.getElementById("sb-pdg-drawer-clear");
+    if (!titleEl || !listEl) return;
+    if (!pname) {{
+      titleEl.textContent = SBW.pdg_hint;
+      listEl.innerHTML = "";
+      if (clrBtn) clrBtn.hidden = true;
+      return;
+    }}
+    var rows = (PAYLOAD.dataset.entries || []).filter(function (e) {{ return e.pdg_particle === pname; }});
+    rows.sort(function (a, b) {{ return (CLASS_ORDER[b.class] || 0) - (CLASS_ORDER[a.class] || 0); }});
+    titleEl.textContent = pname + " (" + rows.length + ")";
+    if (clrBtn) clrBtn.hidden = false;
+    listEl.innerHTML = "";
+    rows.forEach(function (r) {{
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "sb-drawer-btn";
+      b.innerHTML = "<span>" + esc(r.entry) + "</span><span class='meta-line'>" + esc(r.class) + "</span>";
+      b.addEventListener("click", function () {{ selectEntry(r, true); }});
+      listEl.appendChild(b);
+    }});
+  }}
+
+  function drawHydrogenDrawer(highlightEnt) {{
+    var cvH = document.getElementById("sb-nist-h-cv");
+    if (!cvH) return;
+    var pal = palette();
+    var ctx = cvH.getContext("2d");
+    var w = cvH.width, h = cvH.height;
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = pal.bg;
+    ctx.fillRect(0, 0, w, h);
+    hHitBoxes = [];
+
+    var hEnts = (PAYLOAD.dataset.entries || []).filter(function (e) {{ return e.strip === "hydrogen"; }});
+    var padL = 56, padR = 20, padT = 28, padB = 30;
+    var pw = w - padL - padR, ph = h - padT - padB;
+    var colLabels = ["s", "p", "d", "f", "g+", "n / Limit"];
+    var colW = pw / colLabels.length;
+
+    ctx.font = "600 12px sans-serif";
+    ctx.fillStyle = pal.fg;
+    colLabels.forEach(function (lbl, ci) {{
+      ctx.fillText(lbl, padL + ci * colW + colW * 0.4, 18);
+      if (ci > 0) {{
+        ctx.strokeStyle = pal.line;
+        ctx.beginPath(); ctx.moveTo(padL + ci * colW, padT); ctx.lineTo(padL + ci * colW, h - padB); ctx.stroke();
+      }}
+    }});
+
+    var maxE = 110000;
+    hEnts.forEach(function (e) {{
+      if (typeof e.measured === "number" && e.measured > maxE) maxE = e.measured;
+    }});
+    [1, 2, 3, 4, 5, 10, 40].forEach(function (nRef) {{
+      var yRef = h - padB - (1 - 1 / (nRef * nRef)) * (ph - 12) - 4;
+      ctx.fillStyle = pal.muted;
+      ctx.font = "10.5px sans-serif";
+      ctx.fillText("n=" + nRef, 8, yRef + 3);
+    }});
+
+    hEnts.forEach(function (e) {{
+      var ci = typeof e.h_l === "number" ? Math.min(4, e.h_l) : 5;
+      var nVal = e.h_n === "Limit" ? 50 : Math.max(1, Number(e.h_n || 1));
+      var frac = e.h_n === "Limit" ? 1.0 : (typeof e.measured === "number" && maxE > 0 ? Math.min(1.0, e.measured / maxE) : (1 - 1 / (nVal * nVal)));
+      var x = padL + ci * colW + 10;
+      var bw = Math.max(20, colW - 20);
+      var y = h - padB - frac * (ph - 14) - 6;
+      var bh = e.h_j && e.h_j.indexOf("/") > -1 ? 4 : 5;
+      drawCell(ctx, x, y - bh * 0.5, bw, bh, e, pal);
+      if (highlightEnt && highlightEnt.anchor === e.anchor) {{
+        ctx.strokeStyle = pal.acc;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x - 2, y - bh * 0.5 - 2, bw + 4, bh + 4);
+      }}
+      hHitBoxes.push({{ x: x, y: y - bh * 0.5 - 2, w: bw, h: bh + 4, entry: e }});
+    }});
+  }}
+
+  function setHydrogenDrawerOpen(open, highlightEnt) {{
+    var dr = document.getElementById("sb-nist-h-drawer");
+    var btn = document.getElementById("sb-nist-h-btn");
+    if (!dr) return;
+    dr.hidden = !open;
+    if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) drawHydrogenDrawer(highlightEnt);
   }}
 
   function draw() {{
@@ -1146,12 +1736,97 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
       return;
     }}
 
-    if (dsKey === "iaea") {{
+    if (dsKey === "pdg") {{
+      var pad = 12;
+      // Top-left: Standard Model table; Top-right: Meson & Baryon (I3, S); Bottom: Charm, Bottom, Other
+      var smW = 360, topH = 228;
+      ctx.strokeStyle = pal.line;
+      ctx.strokeRect(pad, pad, smW, topH);
+      ctx.fillStyle = pal.fg; ctx.font = "600 12px sans-serif";
+      ctx.fillText(SBW.pdg_sm, pad + 8, pad + 18);
+
+      var smMap = {{}};
+      ents.filter(function (e) {{ return e.pdg_panel === "sm" && e.sm_col != null; }}).forEach(function (e) {{
+        var key = e.sm_col + "," + e.sm_row;
+        if (!smMap[key]) smMap[key] = {{ particle: e.pdg_particle, rows: [] }};
+        smMap[key].rows.push(e);
+      }});
+      var cellW = (smW - 24) / 5, cellH = (topH - 36) / 4;
+      Object.keys(smMap).forEach(function (k) {{
+        var parts = k.split(",").map(Number);
+        var info = smMap[k];
+        var best = info.rows.slice().sort(function (a, b) {{ return (CLASS_ORDER[b.class] || 0) - (CLASS_ORDER[a.class] || 0); }})[0];
+        var x = pad + 12 + parts[0] * cellW, y = pad + 26 + parts[1] * cellH;
+        drawCell(ctx, x, y, cellW - 5, cellH - 5, best, pal);
+        ctx.fillStyle = (best.class === "within error" || best.class === "not yet") ? pal.fg : pal.bg;
+        ctx.font = "600 11px sans-serif";
+        ctx.fillText(info.particle.slice(0, 6), x + 5, y + cellH * 0.55);
+        hitBoxes.push({{ x: x, y: y, w: cellW - 5, h: cellH - 5, entry: best, pdgParticle: info.particle }});
+      }});
+
+      // Meson & Baryon eightfold-way panels on top-right
+      var rX = pad + smW + 12, rW = (w - rX - pad - 10) * 0.5;
+      [["mesons-8", SBW.pdg_m8, rX], ["baryons-8", SBW.pdg_b8, rX + rW + 10]].forEach(function (cfg) {{
+        var pName = cfg[0], title = cfg[1], px = cfg[2];
+        ctx.strokeStyle = pal.line; ctx.strokeRect(px, pad, rW, topH);
+        ctx.fillStyle = pal.fg; ctx.font = "600 11.5px sans-serif";
+        ctx.fillText(title, px + 8, pad + 18);
+        var sub = ents.filter(function (e) {{ return e.pdg_panel === pName; }});
+        var bySite = {{}};
+        sub.forEach(function (e) {{
+          var key = (e.i3 != null ? e.i3 : 0) + "," + (e.strangeness != null ? e.strangeness : 0);
+          if (!bySite[key]) bySite[key] = [];
+          bySite[key].push(e);
+        }});
+        var plotX = px + 24, plotY = pad + 32, plotW2 = rW - 34, plotH2 = topH - 46;
+        Object.keys(bySite).forEach(function (sk) {{
+          var sp = sk.split(",").map(Number);
+          var list = bySite[sk];
+          var cols = Math.min(8, Math.max(1, Math.ceil(Math.sqrt(list.length))));
+          var sx = plotX + ((sp[0] + 1.5) / 3.0) * (plotW2 - 36);
+          var sy = plotY + ((-sp[1]) / 3.0) * (plotH2 - 32);
+          list.sort(function (a, b) {{ return (CLASS_ORDER[b.class] || 0) - (CLASS_ORDER[a.class] || 0); }});
+          list.forEach(function (e, idx) {{
+            var bx = sx + (idx % cols) * 4.5, by = sy + Math.floor(idx / cols) * 4.5;
+            if (by > pad + topH - 6 || bx > px + rW - 6) return;
+            drawCell(ctx, bx, by, 3.8, 3.8, e, pal);
+            hitBoxes.push({{ x: bx, y: by, w: 4.5, h: 4.5, entry: e, pdgParticle: e.pdg_particle }});
+          }});
+        }});
+      }});
+
+      // Bottom three bands: charm, bottom, other
+      var bY = pad + topH + 12, bH = h - bY - pad;
+      var bandW = (w - 2 * pad - 20) / 3;
+      [["charm", SBW.pdg_charm], ["bottom", SBW.pdg_bottom], ["other", SBW.pdg_other]].forEach(function (cfg, bi) {{
+        var pName = cfg[0], title = cfg[1], bx = pad + bi * (bandW + 10);
+        ctx.strokeStyle = pal.line; ctx.strokeRect(bx, bY, bandW, bH);
+        var sub = ents.filter(function (e) {{ return e.pdg_panel === pName; }});
+        ctx.fillStyle = pal.fg; ctx.font = "600 11.5px sans-serif";
+        ctx.fillText(title + " (" + sub.length + ")", bx + 8, bY + 18);
+        sub.sort(function (a, b) {{ return (CLASS_ORDER[b.class] || 0) - (CLASS_ORDER[a.class] || 0); }});
+        var inW = bandW - 16, inH = bH - 28;
+        var cols = Math.max(1, Math.ceil(Math.sqrt(Math.max(1, sub.length) * (inW / Math.max(1, inH)))));
+        var cw = Math.max(2.5, Math.min(20, inW / cols)), ch = Math.max(2.5, Math.min(14, inH / Math.max(1, Math.ceil(sub.length / cols))));
+        sub.forEach(function (e, idx) {{
+          var x = bx + 8 + (idx % cols) * cw, y = bY + 24 + Math.floor(idx / cols) * ch;
+          if (y + ch > bY + bH - 4) return;
+          drawCell(ctx, x, y, Math.max(2, cw - 1), Math.max(2, ch - 1), e, pal);
+          hitBoxes.push({{ x: x, y: y, w: cw, h: ch, entry: e, pdgParticle: e.pdg_particle }});
+        }});
+      }});
+    }} else if (dsKey === "iaea") {{
       var padL = 42, padB = 28, padT = 16, padR = 16;
       var pw = w - padL - padR, ph = h - padT - padB;
       var cw = pw / 176, ch = ph / 120;
       ctx.strokeStyle = pal.line;
       ctx.strokeRect(padL, padT, pw, ph);
+      [2, 8, 20, 28, 50, 82, 126].forEach(function (m) {{
+        ctx.save(); ctx.strokeStyle = pal.line; ctx.setLineDash([2, 3]);
+        ctx.beginPath(); ctx.moveTo(padL + m * cw, padT); ctx.lineTo(padL + m * cw, h - padB); ctx.stroke();
+        if (m <= 118) {{ ctx.beginPath(); ctx.moveTo(padL, h - padB - m * ch); ctx.lineTo(padL + pw, h - padB - m * ch); ctx.stroke(); }}
+        ctx.restore();
+      }});
       var sortedIaea = ents.slice().sort(function (a, b) {{
         return (CLASS_ORDER[a.class] || 0) - (CLASS_ORDER[b.class] || 0);
       }});
@@ -1162,8 +1837,7 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
         drawCell(ctx, x, y, bw, bh, e, pal);
         hitBoxes.push({{ x: x, y: y, w: bw, h: bh, entry: e }});
       }});
-      ctx.fillStyle = pal.muted;
-      ctx.font = "11px sans-serif";
+      ctx.fillStyle = pal.muted; ctx.font = "11px sans-serif";
       [0, 50, 100, 150].forEach(function (n) {{ ctx.fillText("N=" + n, padL + n * cw, h - 8); }});
       [20, 50, 82].forEach(function (z) {{ ctx.fillText("Z=" + z, 6, h - padB - z * ch); }});
     }} else if (dsKey === "nist") {{
@@ -1179,77 +1853,105 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
         hitBoxes.push({{ x: x, y: y, w: cw - 3, h: ch - 3, entry: e }});
       }});
       var sx = w - pad - stripW;
-      ctx.fillStyle = pal.muted;
-      ctx.font = "11px sans-serif";
-      ctx.fillText("Hydrogen levels (" + hStrip.length + ")", sx, pad + 10);
-      var hCols = hStrip.length > 24 ? 4 : 1;
-      var hRows = Math.max(1, Math.ceil(hStrip.length / hCols));
+      ctx.fillStyle = pal.muted; ctx.font = "11px sans-serif";
+      ctx.fillText(SBW.nist_h_title + " (" + hStrip.length + ")", sx, pad + 10);
+      var hCols = hStrip.length > 24 ? 4 : 1, hRows = Math.max(1, Math.ceil(hStrip.length / hCols));
       var sw = stripW / hCols, sh = Math.min(26, (gh - 20) / hRows);
-      hStrip.sort(function (a, b) {{
-        return (CLASS_ORDER[b.class] || 0) - (CLASS_ORDER[a.class] || 0);
-      }});
+      hStrip.sort(function (a, b) {{ return (CLASS_ORDER[b.class] || 0) - (CLASS_ORDER[a.class] || 0); }});
       hStrip.forEach(function (e, i) {{
-        var c = i % hCols, r = Math.floor(i / hCols);
-        var x = sx + c * sw, y = pad + 18 + r * sh;
+        var x = sx + (i % hCols) * sw, y = pad + 18 + Math.floor(i / hCols) * sh;
         var rw = Math.max(4, sw - 3), rh = Math.max(4, sh - 2);
         drawCell(ctx, x, y, rw, rh, e, pal);
         hitBoxes.push({{ x: x, y: y, w: rw, h: rh, entry: e }});
       }});
-    }} else {{
+    }} else if (dsKey === "codata") {{
       var gs = (activeGroup === "__all__" || activeGroup === "__active__") ? (PAYLOAD.dataset.groups || ["All"]) : [activeGroup];
-      gs = gs.filter(function (g) {{
-        return activeGroup !== "__active__" || ents.some(function (e) {{ return e.group === g; }});
-      }});
+      gs = gs.filter(function (g) {{ return activeGroup !== "__active__" || ents.some(function (e) {{ return e.group === g; }}); }});
       if (!gs.length) gs = ["All"];
-      var pad = 18, gap = 14;
-      var colsG = gs.length <= 2 ? gs.length : (gs.length <= 4 ? gs.length : 3);
-      var rowsG = Math.max(1, Math.ceil(gs.length / colsG));
-      var bw = (w - 2 * pad - (colsG - 1) * gap) / colsG;
-      var bh = (h - 2 * pad - (rowsG - 1) * gap) / rowsG;
+      var pad = 16, gap = 8;
+      var bandH = (h - 2 * pad - (gs.length - 1) * gap) / gs.length;
       gs.forEach(function (g, gi) {{
-        var gx = pad + (gi % colsG) * (bw + gap);
-        var gy = pad + Math.floor(gi / colsG) * (bh + gap);
+        var gy = pad + gi * (bandH + gap);
         var sub = ents.filter(function (e) {{ return e.group === g || gs.length === 1; }});
-        sub.sort(function (a, b) {{
-          return (CLASS_ORDER[b.class] || 0) - (CLASS_ORDER[a.class] || 0);
-        }});
-        ctx.strokeStyle = pal.line;
-        ctx.strokeRect(gx, gy, bw, bh);
-        ctx.fillStyle = pal.fg;
-        ctx.font = "600 12px sans-serif";
-        ctx.fillText(g + " (" + sub.length + ")", gx + 8, gy + 18);
-        var innerY = gy + 28, innerH = Math.max(12, bh - 36), innerW = Math.max(12, bw - 16);
-        var ncols = Math.max(1, Math.ceil(Math.sqrt(Math.max(1, sub.length) * (innerW / innerH))));
-        var nrows = Math.max(1, Math.ceil(sub.length / ncols));
-        var cw = Math.max(3, Math.min(36, innerW / ncols));
-        var ch = Math.max(3, Math.min(28, innerH / nrows));
+        sub.sort(function (a, b) {{ return (CLASS_ORDER[b.class] || 0) - (CLASS_ORDER[a.class] || 0); }});
+        ctx.strokeStyle = pal.line; ctx.strokeRect(pad, gy, w - 2 * pad, bandH);
+        ctx.fillStyle = pal.fg; ctx.font = "600 11.5px sans-serif";
+        ctx.fillText(g + " (" + sub.length + ")", pad + 8, gy + 15);
+        var innerY = gy + 20, innerH = Math.max(10, bandH - 24), innerW = w - 2 * pad - 16;
+        var cols = Math.max(sub.length <= 12 ? sub.length : 1, Math.ceil(Math.sqrt(Math.max(1, sub.length) * (innerW / innerH))));
+        var rows = Math.max(1, Math.ceil(sub.length / cols));
+        var cw = Math.max(4, Math.min(34, innerW / cols)), ch = Math.max(4, Math.min(26, innerH / rows));
         sub.forEach(function (e, idx) {{
-          var x = gx + 8 + (idx % ncols) * cw;
-          var y = innerY + Math.floor(idx / ncols) * ch;
-          if (y + ch > gy + bh - 4) return;
-          var rw = Math.max(2, cw - (cw > 6 ? 3 : 1));
-          var rh = Math.max(2, ch - (ch > 6 ? 3 : 1));
+          var x = pad + 8 + (idx % cols) * cw, y = innerY + Math.floor(idx / cols) * ch;
+          if (y + ch > gy + bandH - 3) return;
+          var rw = Math.max(3, cw - 3), rh = Math.max(3, ch - 3);
           drawCell(ctx, x, y, rw, rh, e, pal);
           hitBoxes.push({{ x: x, y: y, w: rw, h: rh, entry: e }});
         }});
       }});
+    }} else if (dsKey === "planck") {{
+      var pad = 16, bw = w - 2 * pad, budget = PAYLOAD.dataset.budget || {{}};
+      var yCur = pad;
+      ctx.fillStyle = pal.fg; ctx.font = "600 12px sans-serif";
+      ctx.fillText(SBW.pl_budget, pad, yCur + 12);
+      yCur += 18;
+      if (budget.dark_energy) {{
+        var wB = bw * budget.baryons, wDm = bw * budget.dark_matter, wDe = bw * budget.dark_energy;
+        ctx.fillStyle = divergingColor(-0.4, pal); ctx.fillRect(pad, yCur, wB, 28);
+        ctx.fillStyle = divergingColor(0.35, pal); ctx.fillRect(pad + wB, yCur, wDm, 28);
+        ctx.fillStyle = pal.neutral; ctx.fillRect(pad + wB + wDm, yCur, wDe, 28);
+        ctx.strokeStyle = pal.stroke; ctx.strokeRect(pad, yCur, bw, 28);
+        ctx.fillStyle = pal.fg; ctx.font = "11px sans-serif";
+        ctx.fillText(SBW.pl_bar + " " + (budget.baryons * 100).toFixed(1) + "%", pad + 2, yCur + 42);
+        ctx.fillText(SBW.pl_dm + " " + (budget.dark_matter * 100).toFixed(1) + "%", pad + Math.max(96, wB + 8), yCur + 42);
+        ctx.fillText(SBW.pl_de + " " + (budget.dark_energy * 100).toFixed(1) + "%", pad + wB + wDm + 8, yCur + 42);
+        yCur += 56;
+      }}
+      var baseEnts = ents.filter(function (e) {{ return e.planck_role === "base"; }});
+      var restEnts = ents.filter(function (e) {{ return e.planck_role !== "base"; }});
+      ctx.fillStyle = pal.fg; ctx.font = "600 12px sans-serif";
+      ctx.fillText(SBW.pl_base + " · " + SBW.pl_derived, pad, yCur + 12);
+      yCur += 20;
+      var combined = baseEnts.concat(restEnts);
+      var rowsN = Math.ceil(combined.length / 2), colW = (bw - 20) / 2, rowH = Math.min(26, (h - yCur - 12) / Math.max(1, rowsN));
+      combined.forEach(function (e, i) {{
+        var ci = i % 2, ri = Math.floor(i / 2);
+        var rx = pad + ci * (colW + 20), ry = yCur + ri * rowH;
+        drawCell(ctx, rx, ry + 3, 18, Math.max(10, rowH - 8), e, pal);
+        ctx.fillStyle = pal.fg; ctx.font = "11px monospace";
+        ctx.fillText(e.entry, rx + 24, ry + rowH * 0.62);
+        // Error bar centered in right portion of cell row with ours mark when present
+        var ex = rx + colW * 0.56, ew = colW * 0.38, em = ex + ew * 0.5, ey = ry + rowH * 0.5;
+        ctx.strokeStyle = pal.line; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(em - ew * 0.14, ey); ctx.lineTo(em + ew * 0.14, ey); ctx.stroke();
+        ctx.fillStyle = pal.fg; ctx.beginPath(); ctx.arc(em, ey, 2.5, 0, Math.PI * 2); ctx.fill();
+        if (e.ours != null && e.measured != null && e.uncertainty) {{
+          var sigOff = Math.max(-1.8, Math.min(1.8, (e.ours - e.measured) / e.uncertainty));
+          var ox = em + sigOff * (ew * 0.14);
+          ctx.fillStyle = divergingColor(divergingT(e.relative), pal);
+          ctx.strokeStyle = pal.ring; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.arc(ox, ey, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        }}
+        hitBoxes.push({{ x: rx, y: ry, w: colW, h: rowH - 2, entry: e }});
+      }});
     }}
   }}
 
-  function findHit(ev) {{
-    var rect = cv.getBoundingClientRect();
-    var sx = (ev.clientX - rect.left) * (cv.width / rect.width);
-    var sy = (ev.clientY - rect.top) * (cv.height / rect.height);
-    for (var i = hitBoxes.length - 1; i >= 0; i--) {{
-      var b = hitBoxes[i];
-      if (sx >= b.x && sx <= b.x + b.w && sy >= b.y && sy <= b.y + b.h) return b.entry;
+  function findHit(ev, boxes, canvasEl) {{
+    var rect = canvasEl.getBoundingClientRect();
+    var sx = (ev.clientX - rect.left) * (canvasEl.width / rect.width);
+    var sy = (ev.clientY - rect.top) * (canvasEl.height / rect.height);
+    for (var i = boxes.length - 1; i >= 0; i--) {{
+      var b = boxes[i];
+      if (sx >= b.x && sx <= b.x + b.w && sy >= b.y && sy <= b.y + b.h) return b;
     }}
     return null;
   }}
 
   cv.addEventListener("mousemove", function (ev) {{
-    var e = findHit(ev);
-    if (!e) return;
+    var b = findHit(ev, hitBoxes, cv);
+    if (!b) return;
+    var e = b.entry;
     var unit = e.unit ? (" " + e.unit) : "";
     var sig = typeof e.sigma === "number" ? (e.sigma.toFixed(2) + "σ") : "—";
     var rel = typeof e.relative === "number" ? ((e.relative * 100).toPrecision(4) + "%") : "—";
@@ -1257,8 +1959,12 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
       ", " + SBW.lbl_ours + " " + fmt(e.ours) + unit + ", " + SBW.lbl_dev + " " + sig + " (" + rel + ")";
   }});
   cv.addEventListener("click", function (ev) {{
-    var e = findHit(ev);
-    if (e) selectEntry(e, true);
+    var b = findHit(ev, hitBoxes, cv);
+    if (!b) return;
+    var e = b.entry;
+    selectEntry(e, true);
+    if (dsKey === "pdg" && b.pdgParticle) openPdgParticleDrawer(b.pdgParticle);
+    if (dsKey === "nist" && (e.Z === 1 || e.strip === "hydrogen")) setHydrogenDrawerOpen(true, e);
   }});
   groupsEl.addEventListener("click", function (ev) {{
     var btn = ev.target.closest(".sb-group-btn");
@@ -1270,6 +1976,35 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
     draw();
   }});
 
+  if (dsKey === "pdg") {{
+    var clrBtn = document.getElementById("sb-pdg-drawer-clear");
+    if (clrBtn) clrBtn.addEventListener("click", function () {{ openPdgParticleDrawer(null); }});
+  }}
+  if (dsKey === "nist") {{
+    var hBtn = document.getElementById("sb-nist-h-btn");
+    var hCls = document.getElementById("sb-nist-h-close");
+    var hCv = document.getElementById("sb-nist-h-cv");
+    var hTip = document.getElementById("sb-nist-h-tip");
+    if (hBtn) hBtn.addEventListener("click", function () {{
+      var dr = document.getElementById("sb-nist-h-drawer");
+      setHydrogenDrawerOpen(dr ? dr.hidden : true, null);
+    }});
+    if (hCls) hCls.addEventListener("click", function () {{ setHydrogenDrawerOpen(false, null); }});
+    if (hCv) {{
+      hCv.addEventListener("mousemove", function (ev) {{
+        var b = findHit(ev, hHitBoxes, hCv);
+        if (!b || !hTip) return;
+        var e = b.entry;
+        var rel = typeof e.relative === "number" ? ((e.relative * 100).toPrecision(4) + "%") : "—";
+        hTip.textContent = e.entry + " [" + e.class + "]: " + SBW.lbl_meas + " " + fmtMeas(e) + ", " + SBW.lbl_ours + " " + fmt(e.ours) + " (" + rel + ")";
+      }});
+      hCv.addEventListener("click", function (ev) {{
+        var b = findHit(ev, hHitBoxes, hCv);
+        if (b) {{ selectEntry(b.entry, true); drawHydrogenDrawer(b.entry); }}
+      }});
+    }}
+  }}
+
   function checkHash() {{
     var raw = location.hash ? location.hash.slice(1) : "";
     if (!raw) return;
@@ -1280,6 +2015,8 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
     }});
     if (match) {{
       selectEntry(match, false);
+      if (dsKey === "pdg" && match.pdg_particle) openPdgParticleDrawer(match.pdg_particle);
+      if (dsKey === "nist" && (match.strip === "hydrogen" || match.Z === 1)) setHydrogenDrawerOpen(true, match);
       setTimeout(function () {{ if (!panel.hidden) panel.scrollIntoView({{block: "center"}}); }}, 0);
     }}
   }}
@@ -1287,7 +2024,11 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
   draw();
   checkHash();
   window.addEventListener("hashchange", checkHash);
-  document.addEventListener("eu-theme", draw);
+  document.addEventListener("eu-theme", function () {{
+    draw();
+    var dr = document.getElementById("sb-nist-h-drawer");
+    if (dr && !dr.hidden) drawHydrogenDrawer(null);
+  }});
 }})();
 </script>
 """

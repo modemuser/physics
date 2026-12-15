@@ -1447,6 +1447,12 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
 
 <section class="doors">
   <article class="door">
+    <h2>{sw_html('sb.ds_pdg_title')}</h2>
+    <p>{sw_html('st.pdg_card', cov_n=pdg['covered_count'], meas_n=pdg['measured_count'], cov_pct=f"{pdg['coverage'] * 100:.1f}%", not_off=pdg['covered_not_off_count'], within=pdg['within_error_count'], w1=pdg['within_1pct_count'], wlim=pdg['within_limit_count'], off=pdg['off_count'])} · {sw_html('st.med_rel_err')}: {pdg_med}.</p>
+    <div class="links"><a href="pdg.html">{sw_html('st.pdg_open')}</a> · <a href="pdg.json">pdg.json</a></div>
+  </article>
+
+  <article class="door">
     <h2>{sw_html('sb.ds_iaea_title')}</h2>
     <p>{sw_html('st.iaea_card', count=iaea['measured_count'], cov=f"{iaea['coverage'] * 100:.1f}%", med=f"{iaea['median_rel_err'] * 100:.3f}%", mae=f"{iaea['mean_abs_err_MeV']:.3f}", note=iaea_short_note)}</p>
     <div class="links"><a href="iaea.html">{sw_html('st.iaea_open')}</a> · <a href="iaea.json">iaea.json</a></div>
@@ -1456,12 +1462,6 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
     <h2>{sw_html('sb.ds_nist_title')}</h2>
     <p>{sw_html('st.nist_card', exact=nist['config_exact_count'], total=nist['config_covered_count'], rate=f"{nist['config_match_rate'] * 100:.1f}%", cov=f"{nist['coverage'] * 100:.1f}%", med=nist_med)}</p>
     <div class="links"><a href="nist.html">{sw_html('st.nist_open')}</a> · <a href="nist.json">nist.json</a></div>
-  </article>
-
-  <article class="door">
-    <h2>{sw_html('sb.ds_pdg_title')}</h2>
-    <p>{sw_html('st.pdg_card', cov_n=pdg['covered_count'], meas_n=pdg['measured_count'], cov_pct=f"{pdg['coverage'] * 100:.1f}%", not_off=pdg['covered_not_off_count'], within=pdg['within_error_count'], w1=pdg['within_1pct_count'], wlim=pdg['within_limit_count'], off=pdg['off_count'])} · {sw_html('st.med_rel_err')}: {pdg_med}.</p>
-    <div class="links"><a href="pdg.html">{sw_html('st.pdg_open')}</a> · <a href="pdg.json">pdg.json</a></div>
   </article>
 
   <article class="door">

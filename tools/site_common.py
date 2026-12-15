@@ -956,6 +956,81 @@ header.sitebar.fixed { position: fixed; }
 }
 .sb-editions { font: 13.5px/1.5 var(--font-body); color: var(--muted); margin: 0.4rem 0 0; }
 
+.sb-ladder-wrap {
+  margin: 0.55rem 0 0.9rem;
+  padding: 0.65rem 0.75rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--panel);
+}
+.sb-ladder-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.3rem 0.8rem;
+  margin-bottom: 0.35rem;
+}
+.sb-ladder-head h3 { margin: 0; font: 700 1rem/1.2 var(--font-head); }
+.sb-ladder-cv {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--bg);
+  cursor: pointer;
+}
+.sb-drawer {
+  margin: 0.75rem 0;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--panel);
+}
+.sb-drawer-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem 0.8rem;
+  margin-bottom: 0.45rem;
+}
+.sb-drawer-head h3 { margin: 0; font: 700 1rem/1.25 var(--font-head); }
+.sb-drawer-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.35rem 0.55rem;
+  max-height: 260px;
+  overflow-y: auto;
+}
+.sb-drawer-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.28rem 0.5rem;
+  font: 12px/1.3 var(--font-ui);
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  cursor: pointer;
+}
+.sb-drawer-btn:hover { border-color: var(--acc); }
+.sb-nist-h-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0.45rem 0; }
+.sb-nist-h-cv {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--bg);
+  cursor: pointer;
+}
+
 .sb-dataset-panel {
   border-top: 1.5px solid var(--rule-heavy);
   border-bottom: 1px solid var(--line);
@@ -1332,8 +1407,8 @@ SITE_SECTIONS = (
     ("status", "Status", "status/index.html", (
         ("status-index", "Overview", "status/index.html"),
         ("pdg", "PDG", "status/pdg.html"),
-        ("nist", "NIST", "status/nist.html"),
         ("iaea", "IAEA", "status/iaea.html"),
+        ("nist", "NIST", "status/nist.html"),
         ("codata", "CODATA", "status/codata.html"),
         ("planck", "Planck", "status/planck.html"),
         ("nist-sheet", "Periodic sheet", "sheets/nist.html"),

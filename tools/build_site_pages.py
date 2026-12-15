@@ -894,8 +894,8 @@ def build_index(root: str, site_dir: str) -> None:
   {sw_html('home.counts_open', open=counts['open'], open_sub=open_sub)} ·
   {sw_html('home.counts_sections', sections=counts['sections'])} ·
   {sw_html('home.counts_est', established=counts['established'], filled=counts['est_filled'], part=counts['est_part'])}
-  {sw_html('home.counts_links')} <a href="status/index.html">{sw_html('home.counts_status')}</a> · <a href="status/iaea.html">IAEA nuclei</a> ·
-  <a href="status/nist.html">NIST atoms</a> · <a href="status/pdg.html">PDG</a> · <a href="s/index.html">{sw_html('home.counts_book_secs')}</a>.
+  {sw_html('home.counts_links')} <a href="status/index.html">{sw_html('home.counts_status')}</a> · <a href="status/pdg.html">PDG</a> ·
+  <a href="status/iaea.html">IAEA nuclei</a> · <a href="status/nist.html">NIST atoms</a> · <a href="s/index.html">{sw_html('home.counts_book_secs')}</a>.
 </section>
 {hash_script}
 """

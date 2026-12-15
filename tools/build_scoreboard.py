@@ -18,7 +18,7 @@ from typing import Any
 from physics import codata, si
 from physics.atoms import measured as AM
 from physics.nuclei import measured as NM
-from physics.particles import measured as PM
+from physics.particles import measured as PM, pdg_views as PV
 from physics.spacetime import measured as SM
 from site_common import REPO_URL
 from site_words import sw, sw_html
@@ -40,8 +40,8 @@ CLASS_CSS: dict[str, str] = {
 }
 
 
-def diverging_t(relative: float | None) -> float | None:
-    """Map signed relative deviation (ours - measured)/measured to [-1, 1] on log10 scale from 1e-8 to 1."""
+def diverging_t(relative: float | None, scale_max: float = 1.0) -> float | None:
+    """Map signed relative deviation to [-1, 1] using symmetric signed-log scaled to dataset p95."""
     if relative is None:
         return None
     r = float(relative)
@@ -49,13 +49,83 @@ def diverging_t(relative: float | None) -> float | None:
         return None
     if r == 0.0:
         return 0.0
-    ar = abs(r)
+    smax = max(float(scale_max), 1e-6)
+    knee = smax / 10.0
     sgn = 1.0 if r > 0.0 else -1.0
-    if ar <= 1e-8:
-        mag = 0.02 * (ar / 1e-8)
-    else:
-        mag = 0.02 + 0.98 * min(1.0, (math.log10(ar) + 8.0) / 8.0)
+    mag = min(1.0, math.log1p(abs(r) / knee) / math.log1p(10.0))
     return sgn * mag
+
+
+def _fmt_pct(val: float | None) -> str:
+    if val is None or not math.isfinite(float(val)):
+        return "—"
+    pct = abs(float(val)) * 100.0
+    if pct == 0.0:
+        return "0%"
+    if pct >= 99.5:
+        return f"{pct:.0f}%"
+    if pct >= 10.0:
+        return f"{pct:.1f}%"
+    if pct >= 0.1:
+        return f"{pct:.2f}%"
+    if pct >= 0.01:
+        return f"{pct:.3f}%"
+    if pct >= 1e-4:
+        return f"{pct:.2g}%"
+    return f"{pct:.2e}%"
+
+
+def _percentile(sorted_vals: list[float], q: float) -> float:
+    if not sorted_vals:
+        return 1.0
+    if len(sorted_vals) == 1:
+        return float(sorted_vals[0])
+    pos = max(0.0, min(1.0, float(q))) * (len(sorted_vals) - 1)
+    lo = int(math.floor(pos))
+    hi = min(len(sorted_vals) - 1, lo + 1)
+    frac = pos - lo
+    return float(sorted_vals[lo]) * (1.0 - frac) + float(sorted_vals[hi]) * frac
+
+
+def _empty_spread() -> dict[str, Any]:
+    smax = 1.0
+    return {
+        "compared": 0,
+        "median": None,
+        "within_1pct": 0,
+        "within_01pct": 0,
+        "p95": smax,
+        "scale_max": smax,
+        "scale_mid": (smax / 10.0) * (math.sqrt(11.0) - 1.0),
+    }
+
+
+def _compute_spread(entries: list[dict[str, Any]], summary: dict[str, int]) -> dict[str, Any]:
+    comp_rows = [
+        e for e in entries
+        if e.get("class") in ("within error", "close", "missed")
+        and isinstance(e.get("relative"), (int, float))
+        and math.isfinite(float(e["relative"]))
+    ]
+    abs_all = sorted(abs(float(e["relative"])) for e in comp_rows)
+    abs_nonlim = sorted(abs(float(e["relative"])) for e in comp_rows if not e.get("is_limit"))
+    compared = int(summary.get("within error", 0)) + int(summary.get("close", 0)) + int(summary.get("missed", 0))
+    med = _percentile(abs_all, 0.5) if abs_all else None
+    w1 = sum(1 for v in abs_all if v <= 0.01)
+    w01 = sum(1 for v in abs_all if v <= 0.001)
+    p95_src = abs_nonlim if abs_nonlim else abs_all
+    p95 = _percentile(p95_src, 0.95) if p95_src else 1.0
+    scale_max = max(float(p95), 1e-6)
+    scale_mid = (scale_max / 10.0) * (math.sqrt(11.0) - 1.0)
+    return {
+        "compared": compared,
+        "median": med,
+        "within_1pct": w1,
+        "within_01pct": w01,
+        "p95": p95,
+        "scale_max": scale_max,
+        "scale_mid": scale_mid,
+    }
 
 
 DATASETS: tuple[str, ...] = ("pdg", "iaea", "nist", "codata", "planck")
@@ -336,6 +406,7 @@ class _ScaleRef:
         n_a = codata.value("Avogadro constant")[0]
         self.l_mol = (v_m / n_a) ** (1.0 / 3.0)
 
+        self.pdg_view_units: dict[str, str] = {c.key: str(c.unit or "") for c in PV.COMPARISONS}
         self.pdg_by_id: dict[str, dict[str, Any]] = {}
         self.pid_mass_mev: dict[str, float] = {}
         for r in PM.summaries():
@@ -751,6 +822,12 @@ def _normalize_row(
             anchor = cand
         used_anchors.add(anchor)
 
+    fn_str = str(_val(row, "function", default="") or "")
+    if fn_str.startswith("physics.particles.pdg_views:"):
+        ours_unit = ref.pdg_view_units.get(fn_str.split(":", 1)[1], unit)
+    else:
+        ours_unit = unit
+
     out: dict[str, Any] = {
         "data_set": ds_key,
         "entry": entry,
@@ -763,12 +840,13 @@ def _normalize_row(
         "sigma": _clean_num(_val(row, "sigma", "pull")),
         "relative": _clean_num(_val(row, "relative", "rel_err")),
         "unit": unit,
+        "ours_unit": ours_unit,
         "formula": str(_val(row, "formula", "law", default="") or ""),
         "quantity": str(_val(row, "quantity", default="") or ""),
         "compared": _clean_num(_val(row, "compared")),
         "text": str(_val(row, "text", default="") or ""),
         "is_limit": bool(_val(row, "is_limit", default=False)),
-        "function": str(_val(row, "function", default="") or ""),
+        "function": fn_str,
         "where": str(_val(row, "where", default="") or ""),
         "why": str(_val(row, "why", default="") or ""),
         "test": test_label,
@@ -856,6 +934,7 @@ def build_scoreboard_data(root: str, scoreboard_mod: Any = None) -> dict[str, An
                 "subtitle": meta["subtitle"],
                 "edition": editions[k],
                 "summary": _empty_summary(),
+                "spread": _empty_spread(),
                 "groups": [],
                 "entries": [],
             }
@@ -911,6 +990,7 @@ def build_scoreboard_data(root: str, scoreboard_mod: Any = None) -> dict[str, An
             "subtitle": meta["subtitle"],
             "edition": editions[k],
             "summary": sum_obj,
+            "spread": _compute_spread(entries, sum_obj),
             "groups": seen_groups,
             "entries": entries,
         }
@@ -932,14 +1012,37 @@ def build_scoreboard_data(root: str, scoreboard_mod: Any = None) -> dict[str, An
     }
 
 
-def _counts_line(summary: dict[str, int], available: bool) -> str:
-    if not available or summary.get("total", 0) == 0:
-        return sw("sb.awaiting")
-    within = summary.get("within error", 0)
-    compared = within + summary.get("close", 0) + summary.get("missed", 0)
-    inp = summary.get("input", 0)
-    not_yet = summary.get("not yet", 0)
-    return sw("sb.counts_line", compared=compared, within=within, input=inp, not_yet=not_yet)
+def _counts_html(ds: dict[str, Any], available: bool) -> str:
+    s = ds["summary"]
+    sp = ds.get("spread") or _empty_spread()
+    if not available or s.get("total", 0) == 0:
+        return f"<p class='sb-counts'>{sw_html('sb.awaiting')}</p>"
+    compared = int(sp.get("compared", 0))
+    med = sp.get("median")
+    if compared > 0 and med is not None:
+        main_txt = sw(
+            "sb.counts_main",
+            compared=compared,
+            med=_fmt_pct(med),
+            w1=int(sp.get("within_1pct", 0)),
+            p1="1%",
+            w01=int(sp.get("within_01pct", 0)),
+            p01="0.1%",
+        )
+    else:
+        main_txt = sw("sb.counts_main_none", compared=compared)
+    sub_txt = sw(
+        "sb.counts_sub",
+        within=int(s.get("within error", 0)),
+        input=int(s.get("input", 0)),
+        not_yet=int(s.get("not yet", 0)),
+    )
+    return (
+        "<p class='sb-counts'>"
+        f"<span class='sb-counts-main'>{html.escape(main_txt)}</span>"
+        f"<span class='sb-counts-sub'>{html.escape(sub_txt)}</span>"
+        "</p>"
+    )
 
 
 def _bar_html(summary: dict[str, int]) -> str:
@@ -958,9 +1061,16 @@ def _bar_html(summary: dict[str, int]) -> str:
     return f"<div class='sb-bar' aria-hidden='true'>{''.join(segs)}</div>"
 
 
-def _diverging_legend_html(summary: dict[str, int] | None = None) -> str:
-    decades = ("−100%", "−10%", "−1%", "−0.1%", "−1e−8", f"0 ({sw_html('sb.leg_zero')})", "+1e−8", "+0.1%", "+1%", "+10%", "+100%")
-    dec_spans = "".join(f"<span>{d}</span>" for d in decades)
+def _diverging_legend_html(summary: dict[str, int] | None = None, spread: dict[str, Any] | None = None) -> str:
+    if spread is not None:
+        p95_s = _fmt_pct(spread.get("scale_max", 1.0))
+        mid_s = _fmt_pct(spread.get("scale_mid", 0.23166))
+        decades = (f"−{p95_s}", f"−{mid_s}", f"0 ({sw_html('sb.leg_zero')})", f"+{mid_s}", f"+{p95_s}")
+        note_html = ""
+    else:
+        decades = ("−p95", "−mid", f"0 ({sw_html('sb.leg_zero')})", "+mid", "+p95")
+        note_html = f'<span class="sb-leg-note">{sw_html("sb.leg_p95_note")}</span>'
+    dec_spans = "".join(f"<span>{html.escape(d)}</span>" for d in decades)
     w_sfx = f" ({summary.get('within error', 0)})" if summary is not None else ""
     i_sfx = f" ({summary.get('input', 0)})" if summary is not None else ""
     n_sfx = f" ({summary.get('not yet', 0)})" if summary is not None else ""
@@ -978,6 +1088,7 @@ def _diverging_legend_html(summary: dict[str, int] | None = None) -> str:
         f'<span class="sb-leg-item" role="listitem"><span class="sb-swatch sb-sw-ring" aria-hidden="true"></span><span>{sw_html("sb.leg_within")}{w_sfx}</span></span>'
         f'<span class="sb-leg-item" role="listitem"><span class="sb-swatch sb-sw-hatch" aria-hidden="true"></span><span>{sw_html("sb.leg_input")}{i_sfx}</span></span>'
         f'<span class="sb-leg-item" role="listitem"><span class="sb-swatch sb-sw-notyet" aria-hidden="true"></span><span>{sw_html("sb.leg_notyet")}{n_sfx}</span></span>'
+        f'{note_html}'
         f'</span>'
         f'</div>'
     )
@@ -987,6 +1098,7 @@ def _sb_words_dict() -> dict[str, str]:
     return {
         "waiting": sw("sb.waiting_canvas"),
         "compared": sw("sb.panel_compared"),
+        "entry_lbl": sw("sb.panel_entry"),
         "formula": sw("sb.panel_formula"),
         "fn": sw("sb.panel_function"),
         "inpsrc": sw("sb.panel_input_src"),
@@ -1054,12 +1166,13 @@ _SHARED_CELL_JS = """\
       acc: v("--acc", "#1e4b82")
     };
   }
-  function divergingT(rel) {
+  function divergingT(rel, scaleMax) {
     if (rel === null || rel === undefined || !isFinite(rel)) return null;
     if (rel === 0) return 0;
-    var ar = Math.abs(rel);
+    var smax = Math.max(Number(scaleMax) || 1, 1e-6);
+    var knee = smax / 10;
     var sgn = rel > 0 ? 1 : -1;
-    var mag = ar <= 1e-8 ? 0.02 * (ar / 1e-8) : 0.02 + 0.98 * Math.min(1, (Math.log(ar) / Math.LN10 + 8) / 8);
+    var mag = Math.min(1, Math.log(1 + Math.abs(rel) / knee) / Math.log(11));
     return sgn * mag;
   }
   function divergingColor(t, pal) {
@@ -1068,7 +1181,7 @@ _SHARED_CELL_JS = """\
     var a = -t;
     return a <= 0.5 ? lerpRgb(pal.neutralRgb, pal.negMid, a * 2) : lerpRgb(pal.negMid, pal.negFull, (a - 0.5) * 2);
   }
-  function drawCell(ctx, x, y, w, h, e, pal) {
+  function drawCell(ctx, x, y, w, h, e, pal, scaleMax) {
     if (e.class === "not yet") {
       ctx.fillStyle = pal.notyet;
       ctx.fillRect(x, y, w, h);
@@ -1093,7 +1206,8 @@ _SHARED_CELL_JS = """\
       ctx.restore();
       return;
     }
-    ctx.fillStyle = divergingColor(divergingT(e.relative), pal);
+    var cellT = (e.is_limit && e.class === "within error") ? 0 : divergingT(e.relative, scaleMax);
+    ctx.fillStyle = divergingColor(cellT, pal);
     ctx.fillRect(x, y, w, h);
     if (e.class === "within error") {
       var lw = Math.max(1.2, Math.min(2.4, Math.min(w, h) * 0.24));
@@ -1109,43 +1223,49 @@ _SHARED_CELL_JS = """\
   }"""
 
 
-def render_glances_section(sb_data: dict[str, Any]) -> str:
-    """Render 'Where it stands': Ladder of Scales above the five glances, diverging legend, and editions."""
+def render_glances_section(sb_data: dict[str, Any], href_prefix: str = "status/") -> str:
+    """Render 'Where it stands': five dataset glances in scale order, per-dataset diverging legend, and editions."""
     avail = bool(sb_data.get("available"))
     cards = []
     for ds_key in DATASETS:
         ds = sb_data["datasets"][ds_key]
         s = ds["summary"]
+        sp = ds.get("spread") or _empty_spread()
         total_lbl = f"{s['total']}" if avail else ""
+        scale_line = (
+            f"<div class='sb-glance-scale'>{sw_html('sb.glance_scale', p95=_fmt_pct(sp.get('scale_max')))}</div>"
+            if avail
+            else ""
+        )
         cards.append(
             f'<article class="sb-glance">'
-            f'<a class="sb-glance-link" href="status/{ds_key}.html" data-sb-dataset="{ds_key}">'
+            f'<a class="sb-glance-link" href="{html.escape(href_prefix)}{ds_key}.html" data-sb-dataset="{ds_key}">'
             f"<div class='sb-glance-head'>"
             f"<span class='sb-glance-name'>{html.escape(ds['label'])}</span>"
             f"<span class='sb-glance-total'>{html.escape(total_lbl)}</span>"
             f"</div>"
+            f"{scale_line}"
             f"<canvas class='sb-glance-cv' id='sb-cv-{ds_key}' width='320' height='160' "
             f"style='view-transition-name: sb-glance-{ds_key}' "
             f"aria-label='{html.escape(ds['title'])} glance'></canvas>"
             f"{_bar_html(s)}"
-            f"<p class='sb-counts'>{html.escape(_counts_line(s, avail))}</p>"
+            f"{_counts_html(ds, avail)}"
             f"</a></article>"
         )
 
     compact_fields = (
-        "entry", "anchor", "class", "relative", "group", "scale_m",
+        "entry", "anchor", "class", "relative", "is_limit", "group", "scale_m",
         "Z", "N", "col", "row", "strip", "pdg_panel", "sm_col", "sm_row",
         "i3", "strangeness", "planck_role",
     )
     compact = {
         "available": avail,
-        "l_planck": sb_data.get("l_planck"),
-        "l_hubble": sb_data.get("l_hubble"),
         "datasets": {
             k: {
                 "label": sb_data["datasets"][k]["label"],
                 "layout": sb_data["datasets"][k]["layout"],
                 "groups": sb_data["datasets"][k]["groups"],
+                "spread": sb_data["datasets"][k].get("spread") or _empty_spread(),
                 "budget": sb_data["datasets"][k].get("budget", {}),
                 "entries": [
                     {k2: e[k2] for k2 in compact_fields if k2 in e}
@@ -1156,119 +1276,24 @@ def render_glances_section(sb_data: dict[str, Any]) -> str:
         },
     }
     compact_json = json.dumps(compact, separators=(",", ":"))
-    sb_words_json = json.dumps(_sb_words_dict(), separators=(",", ":"))
     order_json = json.dumps(list(DATASETS), separators=(",", ":"))
 
     return f"""
 <section id="where-it-stands" class="stands-section">
   <h2>{sw_html('sb.title')}</h2>
   {_diverging_legend_html()}
-  <div class="sb-ladder-wrap" id="sb-ladder">
-    <div class="sb-ladder-head">
-      <h3>{sw_html('sb.ladder_title')}</h3>
-      <span class="meta-line">{sw_html('sb.ladder_note')}</span>
-    </div>
-    <canvas class="sb-ladder-cv" id="sb-ladder-cv" width="920" height="236" aria-label="{sw_html('sb.ladder_aria')}"></canvas>
-    <div class="sb-tip" id="sb-ladder-tip">{sw_html('sb.ladder_tip')}</div>
-  </div>
   <div class="sb-glances">{''.join(cards)}</div>
   <p class="sec-note sb-editions">{html.escape(sb_data['editions_sentence'])}</p>
 </section>
 <script>
 (function () {{
   var DATA = {compact_json};
-  var SBW = {sb_words_json};
   var ORDER = {order_json};
   var CLASS_ORDER = {{ "not yet": 0, "input": 1, "missed": 2, "close": 3, "within error": 4 }};
-  var ladderHits = [];
 {_SHARED_CELL_JS}
-
-  function scaleToY(scaleM, padT, mainH, breakY, planckY) {{
-    if (!scaleM || scaleM <= 0) return padT + mainH * 0.5;
-    var lp = Math.log(scaleM) / Math.LN10;
-    if (lp <= -24) return planckY;
-    var maxL = 27.0, minL = -19.0;
-    var clamped = Math.max(minL, Math.min(maxL, lp));
-    return padT + ((maxL - clamped) / (maxL - minL)) * mainH;
-  }}
-
-  function drawLadder(pal) {{
-    var cv = document.getElementById("sb-ladder-cv");
-    if (!cv) return;
-    var ctx = cv.getContext("2d");
-    var w = cv.width, h = cv.height;
-    ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = pal.bg;
-    ctx.fillRect(0, 0, w, h);
-    ladderHits = [];
-    if (!DATA.available) return;
-
-    var padL = 136, padR = 14, padT = 18, padB = 34;
-    var plotW = w - padL - padR;
-    var breakY = h - padB - 14;
-    var planckY = h - padB + 4;
-    var mainH = breakY - padT;
-
-    // Reference length gridlines
-    var refs = [
-      [1e26, SBW.ladder_hub + " (10^26 m)"],
-      [1e-10, SBW.ladder_atom + " (10^-10 m)"],
-      [1e-15, SBW.ladder_nuc + " (10^-15 m)"],
-      [2e-18, SBW.ladder_ew + " (10^-18 m)"]
-    ];
-    ctx.font = "10.5px sans-serif";
-    refs.forEach(function (rf) {{
-      var ry = scaleToY(rf[0], padT, mainH, breakY, planckY);
-      ctx.strokeStyle = pal.line;
-      ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(padL, ry); ctx.lineTo(w - padR, ry); ctx.stroke();
-      ctx.fillStyle = pal.muted;
-      ctx.fillText(rf[1], 6, ry + 3);
-    }});
-
-    // Dashed Planck break
-    ctx.save();
-    ctx.strokeStyle = pal.stroke;
-    ctx.setLineDash([4, 4]);
-    ctx.beginPath(); ctx.moveTo(padL, breakY + 6); ctx.lineTo(w - padR, breakY + 6); ctx.stroke();
-    ctx.restore();
-    ctx.fillStyle = pal.muted;
-    ctx.fillText(SBW.ladder_planck, 6, planckY + 3);
-
-    var laneW = plotW / ORDER.length;
-    ORDER.forEach(function (dsKey, li) {{
-      var ds = DATA.datasets[dsKey];
-      if (!ds) return;
-      var x0 = padL + li * laneW;
-      ctx.fillStyle = pal.fg;
-      ctx.font = "600 11.5px sans-serif";
-      ctx.fillText(ds.label, x0 + 6, h - 8);
-      if (li > 0) {{
-        ctx.strokeStyle = pal.line;
-        ctx.beginPath(); ctx.moveTo(x0, padT); ctx.lineTo(x0, planckY + 6); ctx.stroke();
-      }}
-      var ents = (ds.entries || []).slice().sort(function (a, b) {{
-        return (CLASS_ORDER[a.class] || 0) - (CLASS_ORDER[b.class] || 0);
-      }});
-      var n = Math.max(1, ents.length);
-      var cols = Math.max(1, Math.min(28, Math.ceil(Math.sqrt(n))));
-      var dotW = ents.length > 500 ? 3 : (ents.length > 100 ? 4.5 : 6.5);
-      var dotH = ents.length > 500 ? 2.5 : (ents.length > 100 ? 3.5 : 5);
-      ents.forEach(function (e, idx) {{
-        var y = scaleToY(e.scale_m, padT, mainH, breakY, planckY);
-        var jx = ((idx * 37) % cols) / cols;
-        var x = x0 + 6 + jx * Math.max(8, laneW - 14);
-        drawCell(ctx, x, y - dotH * 0.5, dotW, dotH, e, pal);
-        if (e.class !== "not yet" || ents.length <= 400) {{
-          ladderHits.push({{ x: x, y: y - dotH * 0.5, w: dotW + 2, h: dotH + 2, ds: dsKey, entry: e }});
-        }}
-      }});
-    }});
-  }}
 
   function drawAll() {{
     var pal = palette();
-    drawLadder(pal);
     ORDER.forEach(function (key) {{
       var cv = document.getElementById("sb-cv-" + key);
       if (!cv) return;
@@ -1279,16 +1304,17 @@ def render_glances_section(sb_data: dict[str, Any]) -> str:
       ctx.fillRect(0, 0, w, h);
       var ds = DATA.datasets[key];
       var ents = (ds && ds.entries) || [];
+      var scaleMax = (ds && ds.spread && ds.spread.scale_max) || 1.0;
       if (!DATA.available || ents.length === 0) return;
-      if (key === "pdg") drawPdgGlance(ctx, w, h, ents, pal);
-      else if (key === "iaea") drawIaeaGlance(ctx, w, h, ents, pal);
-      else if (key === "nist") drawNistGlance(ctx, w, h, ents, pal);
-      else if (key === "codata") drawCodataGlance(ctx, w, h, ds.groups, ents, pal);
-      else drawPlanckGlance(ctx, w, h, ds.budget || {{}}, ents, pal);
+      if (key === "pdg") drawPdgGlance(ctx, w, h, ents, pal, scaleMax);
+      else if (key === "iaea") drawIaeaGlance(ctx, w, h, ents, pal, scaleMax);
+      else if (key === "nist") drawNistGlance(ctx, w, h, ents, pal, scaleMax);
+      else if (key === "codata") drawCodataGlance(ctx, w, h, ds.groups, ents, pal, scaleMax);
+      else drawPlanckGlance(ctx, w, h, ds.budget || {{}}, ents, pal, scaleMax);
     }});
   }}
 
-  function drawPdgGlance(ctx, w, h, ents, pal) {{
+  function drawPdgGlance(ctx, w, h, ents, pal, scaleMax) {{
     // SM miniature (left half) + Meson/Baryon multiplet hexagons (right half)
     var pad = 6;
     var smEnts = ents.filter(function (e) {{ return e.pdg_panel === "sm" && e.sm_col != null; }});
@@ -1297,7 +1323,7 @@ def render_glances_section(sb_data: dict[str, Any]) -> str:
       for (var r = 0; r < 4; r++) {{
         var sub = smEnts.filter(function (e) {{ return e.sm_col === c && e.sm_row === r; }});
         sub.sort(function (a, b) {{ return (CLASS_ORDER[b.class] || 0) - (CLASS_ORDER[a.class] || 0); }});
-        if (sub.length) drawCell(ctx, pad + c * (cw + gap), pad + 4 + r * (ch + gap), cw, ch, sub[0], pal);
+        if (sub.length) drawCell(ctx, pad + c * (cw + gap), pad + 4 + r * (ch + gap), cw, ch, sub[0], pal, scaleMax);
       }}
     }}
     var hadrons = ents.filter(function (e) {{ return e.pdg_panel !== "sm"; }});
@@ -1307,11 +1333,11 @@ def render_glances_section(sb_data: dict[str, Any]) -> str:
     hadrons.forEach(function (e, i) {{
       var x = hx0 + (i % cols) * rw, y = pad + Math.floor(i / cols) * rw;
       if (y + rw > h - pad) return;
-      drawCell(ctx, x, y, Math.max(1.5, rw - 0.5), Math.max(1.5, rw - 0.5), e, pal);
+      drawCell(ctx, x, y, Math.max(1.5, rw - 0.5), Math.max(1.5, rw - 0.5), e, pal, scaleMax);
     }});
   }}
 
-  function drawIaeaGlance(ctx, w, h, ents, pal) {{
+  function drawIaeaGlance(ctx, w, h, ents, pal, scaleMax) {{
     var pad = 8, pw = w - 2 * pad, ph = h - 2 * pad;
     var cw = Math.max(1.5, pw / 176), ch = Math.max(1.5, ph / 120);
     var sorted = ents.slice().sort(function (a, b) {{
@@ -1319,11 +1345,11 @@ def render_glances_section(sb_data: dict[str, Any]) -> str:
     }});
     sorted.forEach(function (e) {{
       if (e.Z == null || e.N == null) return;
-      drawCell(ctx, pad + (e.N / 176) * pw, h - pad - ((e.Z + 1) / 120) * ph, cw, ch, e, pal);
+      drawCell(ctx, pad + (e.N / 176) * pw, h - pad - ((e.Z + 1) / 120) * ph, cw, ch, e, pal, scaleMax);
     }});
   }}
 
-  function drawNistGlance(ctx, w, h, ents, pal) {{
+  function drawNistGlance(ctx, w, h, ents, pal, scaleMax) {{
     var pad = 8, stripW = 34;
     var gw = w - 2 * pad - stripW - 8, gh = h - 2 * pad;
     var cw = gw / 18, ch = gh / 9;
@@ -1331,17 +1357,17 @@ def render_glances_section(sb_data: dict[str, Any]) -> str:
     ents.forEach(function (e) {{
       if (e.strip === "hydrogen") {{ hStrip.push(e); return; }}
       if (e.col == null || e.row == null) return;
-      drawCell(ctx, pad + e.col * cw, pad + e.row * ch, Math.max(2, cw - 1.5), Math.max(2, ch - 1.5), e, pal);
+      drawCell(ctx, pad + e.col * cw, pad + e.row * ch, Math.max(2, cw - 1.5), Math.max(2, ch - 1.5), e, pal, scaleMax);
     }});
     var nH = Math.max(1, hStrip.length), hCols = nH > 12 ? 4 : 1, hRows = Math.ceil(nH / hCols);
     var sw = stripW / hCols, sh = Math.min(18, gh / hRows);
     hStrip.sort(function (a, b) {{ return (CLASS_ORDER[b.class] || 0) - (CLASS_ORDER[a.class] || 0); }});
     hStrip.forEach(function (e, i) {{
-      drawCell(ctx, w - pad - stripW + (i % hCols) * sw, pad + Math.floor(i / hCols) * sh, Math.max(2, sw - 1.5), Math.max(2, sh - 1.5), e, pal);
+      drawCell(ctx, w - pad - stripW + (i % hCols) * sw, pad + Math.floor(i / hCols) * sh, Math.max(2, sw - 1.5), Math.max(2, sh - 1.5), e, pal, scaleMax);
     }});
   }}
 
-  function drawCodataGlance(ctx, w, h, groups, ents, pal) {{
+  function drawCodataGlance(ctx, w, h, groups, ents, pal, scaleMax) {{
     var gs = groups && groups.length ? groups : ["All"];
     var pad = 8, gap = 3;
     var rowH = (h - 2 * pad - (gs.length - 1) * gap) / gs.length;
@@ -1355,12 +1381,12 @@ def render_glances_section(sb_data: dict[str, Any]) -> str:
       sub.forEach(function (e, idx) {{
         var x = pad + (idx % cols) * cw, y = y0 + Math.floor(idx / cols) * ch;
         if (y + ch > y0 + rowH + 1) return;
-        drawCell(ctx, x, y, Math.max(2, cw - 1), Math.max(2, ch - 1), e, pal);
+        drawCell(ctx, x, y, Math.max(2, cw - 1), Math.max(2, ch - 1), e, pal, scaleMax);
       }});
     }});
   }}
 
-  function drawPlanckGlance(ctx, w, h, budget, ents, pal) {{
+  function drawPlanckGlance(ctx, w, h, budget, ents, pal, scaleMax) {{
     var pad = 10, bw = w - 2 * pad;
     if (budget && budget.dark_energy) {{
       var bx = pad, by = 10, bh = 16;
@@ -1374,34 +1400,7 @@ def render_glances_section(sb_data: dict[str, Any]) -> str:
     var n = Math.max(1, ents.length), cols = Math.min(n, 9), rows = Math.ceil(n / cols);
     var gap = 5, cw = (bw - (cols - 1) * gap) / cols, ch = Math.min(24, (availH - (rows - 1) * gap) / rows);
     ents.forEach(function (e, i) {{
-      drawCell(ctx, pad + (i % cols) * (cw + gap), y0 + Math.floor(i / cols) * (ch + gap), Math.max(4, cw), Math.max(4, ch), e, pal);
-    }});
-  }}
-
-  var lCv = document.getElementById("sb-ladder-cv");
-  var lTip = document.getElementById("sb-ladder-tip");
-  if (lCv && lTip) {{
-    function hitL(ev) {{
-      var rect = lCv.getBoundingClientRect();
-      var sx = (ev.clientX - rect.left) * (lCv.width / rect.width);
-      var sy = (ev.clientY - rect.top) * (lCv.height / rect.height);
-      for (var i = ladderHits.length - 1; i >= 0; i--) {{
-        var b = ladderHits[i];
-        if (sx >= b.x && sx <= b.x + b.w && sy >= b.y && sy <= b.y + b.h) return b;
-      }}
-      return null;
-    }}
-    lCv.addEventListener("mousemove", function (ev) {{
-      var b = hitL(ev);
-      if (!b) return;
-      var e = b.entry;
-      var sc = e.scale_m ? Number(e.scale_m).toExponential(2) + " m" : "—";
-      var rel = typeof e.relative === "number" ? ((e.relative * 100).toPrecision(3) + "%") : "—";
-      lTip.textContent = b.ds.toUpperCase() + " · " + e.entry + " [" + e.class + "] · " + sc + " (" + rel + ")";
-    }});
-    lCv.addEventListener("click", function (ev) {{
-      var b = hitL(ev);
-      if (b) location.href = "status/" + b.ds + ".html#" + encodeURIComponent(b.entry.anchor);
+      drawCell(ctx, pad + (i % cols) * (cw + gap), y0 + Math.floor(i / cols) * (ch + gap), Math.max(4, cw), Math.max(4, ch), e, pal, scaleMax);
     }});
   }}
 
@@ -1423,6 +1422,18 @@ def _fmt_opt(val: Any) -> str:
     if isinstance(val, float):
         return "0" if val == 0 else f"{val:.6g}"
     return str(val)
+
+
+def _is_derived_cmp(e: dict[str, Any]) -> bool:
+    if e.get("ours") is None or e.get("compared") is None:
+        return False
+    ou = e.get("ours_unit", e.get("unit", ""))
+    if ou != e.get("unit", ""):
+        return True
+    meas = e.get("measured")
+    if isinstance(meas, (int, float)) and math.isfinite(float(meas)):
+        return abs(float(e["compared"]) - float(meas)) > 1e-9 * max(1.0, abs(float(meas)))
+    return False
 
 
 def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, section_num: str = "1") -> str:
@@ -1478,14 +1489,19 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
     table_rows = []
     for e in entries:
         unit = f" {e['unit']}" if e.get("unit") else ""
+        ours_u = f" {e['ours_unit']}" if e.get("ours_unit") else ""
         if e.get("measured") is not None:
             lim_prefix = "> " if e.get("is_limit") else ""
-            meas_s = lim_prefix + _fmt_opt(e.get("measured")) + (f" ± {_fmt_opt(e.get('uncertainty'))}" if e.get("uncertainty") is not None else "") + unit
+            meas_entry_s = lim_prefix + _fmt_opt(e.get("measured")) + (f" ± {_fmt_opt(e.get('uncertainty'))}" if e.get("uncertainty") is not None else "") + unit
         elif e.get("text"):
-            meas_s = str(e["text"])
+            meas_entry_s = str(e["text"])
         else:
-            meas_s = "—"
-        ours_s = (_fmt_opt(e.get("ours")) + unit) if e.get("ours") is not None else "—"
+            meas_entry_s = "—"
+        if _is_derived_cmp(e):
+            meas_s = _fmt_opt(e.get("compared")) + ours_u + (f" ({meas_entry_s})" if meas_entry_s != "—" else "")
+        else:
+            meas_s = meas_entry_s
+        ours_s = (_fmt_opt(e.get("ours")) + ours_u) if e.get("ours") is not None else "—"
         sig_s = f"{e['sigma']:.2f}σ" if isinstance(e.get("sigma"), (int, float)) else "—"
         rel_s = f"{e['relative'] * 100:.3g}%" if isinstance(e.get("relative"), (int, float)) else "—"
         test_html = (
@@ -1534,9 +1550,9 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
     <h2>{num_span}{html.escape(ds['subtitle'])}</h2>
     <span class="meta-line">{sw_html('sb.panel_meta', edition=ds['edition'], total=s['total'])}</span>
   </div>
-  {_diverging_legend_html(s)}
+  {_diverging_legend_html(s, spread=ds.get("spread"))}
   {_bar_html(s)}
-  <p class="sb-counts">{html.escape(_counts_line(s, avail))}</p>
+  {_counts_html(ds, avail)}
   {status_note}
   <div class="sb-groups" id="sb-groups-{ds_key}">{''.join(group_btns)}</div>
   {extra_controls}
@@ -1553,6 +1569,7 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
   var PAYLOAD = {payload_json};
   var SBW = {sb_words_json};
   var dsKey = PAYLOAD.dataset.key;
+  var scaleMax = (PAYLOAD.dataset.spread && PAYLOAD.dataset.spread.scale_max) || 1.0;
   var cv = document.getElementById("sb-full-" + dsKey);
   var tip = document.getElementById("sb-tip-" + dsKey);
   var panel = document.getElementById("sb-panel-" + dsKey);
@@ -1590,15 +1607,40 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
     return ent.text ? String(ent.text) : "—";
   }}
 
+  function isDerivedCmp(ent) {{
+    if (ent.ours == null || ent.compared == null) return false;
+    var ou = ent.ours_unit !== undefined ? ent.ours_unit : (ent.unit || "");
+    if (ou !== (ent.unit || "")) return true;
+    if (typeof ent.measured === "number") {{
+      return Math.abs(ent.compared - ent.measured) > 1e-9 * Math.max(1, Math.abs(ent.measured));
+    }}
+    return false;
+  }}
+
+  function fmtOurs(ent) {{
+    if (ent.ours == null) return "—";
+    var ou = ent.ours_unit !== undefined ? ent.ours_unit : (ent.unit || "");
+    return fmt(ent.ours) + (ou ? (" " + ou) : "");
+  }}
+
+  function fmtComparedMeas(ent) {{
+    if (!isDerivedCmp(ent)) return fmtMeas(ent);
+    var ou = ent.ours_unit !== undefined ? ent.ours_unit : (ent.unit || "");
+    return fmt(ent.compared) + (ou ? (" " + ou) : "");
+  }}
+
   function selectEntry(ent, updateHash) {{
     if (!ent) return;
     panel.hidden = false;
-    var unit = ent.unit ? (" " + ent.unit) : "";
-    var meas = fmtMeas(ent);
-    var ours = ent.ours != null ? (fmt(ent.ours) + unit) : "—";
+    var derived = isDerivedCmp(ent);
+    var meas = fmtComparedMeas(ent);
+    var ours = fmtOurs(ent);
     var sig = typeof ent.sigma === "number" ? (ent.sigma.toFixed(2) + "σ") : "—";
     var rel = typeof ent.relative === "number" ? ((ent.relative * 100).toPrecision(4) + "%") : "—";
-    var cmpHtml = ent.quantity ? ("<p class='meta-line'>" + esc(SBW.compared) + " <code>" + esc(ent.quantity) + "</code>" + (ent.compared != null ? (" (" + esc(SBW.lbl_meas.toLowerCase()) + " " + esc(fmt(ent.compared)) + ")") : "") + "</p>") : "";
+    var cmpExtra = derived
+      ? (" · " + esc(SBW.entry_lbl) + " " + esc(fmtMeas(ent)))
+      : (ent.compared != null ? (" (" + esc(SBW.lbl_meas.toLowerCase()) + " " + esc(fmt(ent.compared)) + ")") : "");
+    var cmpHtml = ent.quantity ? ("<p class='meta-line'>" + esc(SBW.compared) + " <code>" + esc(ent.quantity) + "</code>" + cmpExtra + "</p>") : "";
     var formulaHtml = ent.formula ? ("<p class='meta-line'>" + esc(SBW.formula) + " <code>" + esc(ent.formula) + "</code></p>") : "";
     var fnHtml = ent.function ? (" · " + esc(SBW.fn) + " <code>" + esc(ent.function) + "</code>") : "";
     var whereHtml = ent.where ? ("<p class='meta-line'>" + esc(SBW.inpsrc) + " <code>" + esc(ent.where) + "</code></p>") : "";
@@ -1698,7 +1740,7 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
       var bw = Math.max(20, colW - 20);
       var y = h - padB - frac * (ph - 14) - 6;
       var bh = e.h_j && e.h_j.indexOf("/") > -1 ? 4 : 5;
-      drawCell(ctx, x, y - bh * 0.5, bw, bh, e, pal);
+      drawCell(ctx, x, y - bh * 0.5, bw, bh, e, pal, scaleMax);
       if (highlightEnt && highlightEnt.anchor === e.anchor) {{
         ctx.strokeStyle = pal.acc;
         ctx.lineWidth = 2;
@@ -1760,7 +1802,7 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
         var info = smMap[k];
         var best = info.rows.slice().sort(function (a, b) {{ return (CLASS_ORDER[b.class] || 0) - (CLASS_ORDER[a.class] || 0); }})[0];
         var x = pad + 12 + parts[0] * cellW, y = pad + 26 + parts[1] * cellH;
-        drawCell(ctx, x, y, cellW - 5, cellH - 5, best, pal);
+        drawCell(ctx, x, y, cellW - 5, cellH - 5, best, pal, scaleMax);
         ctx.fillStyle = (best.class === "within error" || best.class === "not yet") ? pal.fg : pal.bg;
         ctx.font = "600 11px sans-serif";
         ctx.fillText(info.particle.slice(0, 6), x + 5, y + cellH * 0.55);
@@ -1792,7 +1834,7 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
           list.forEach(function (e, idx) {{
             var bx = sx + (idx % cols) * 4.5, by = sy + Math.floor(idx / cols) * 4.5;
             if (by > pad + topH - 6 || bx > px + rW - 6) return;
-            drawCell(ctx, bx, by, 3.8, 3.8, e, pal);
+            drawCell(ctx, bx, by, 3.8, 3.8, e, pal, scaleMax);
             hitBoxes.push({{ x: bx, y: by, w: 4.5, h: 4.5, entry: e, pdgParticle: e.pdg_particle }});
           }});
         }});
@@ -1814,7 +1856,7 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
         sub.forEach(function (e, idx) {{
           var x = bx + 8 + (idx % cols) * cw, y = bY + 24 + Math.floor(idx / cols) * ch;
           if (y + ch > bY + bH - 4) return;
-          drawCell(ctx, x, y, Math.max(2, cw - 1), Math.max(2, ch - 1), e, pal);
+          drawCell(ctx, x, y, Math.max(2, cw - 1), Math.max(2, ch - 1), e, pal, scaleMax);
           hitBoxes.push({{ x: x, y: y, w: cw, h: ch, entry: e, pdgParticle: e.pdg_particle }});
         }});
       }});
@@ -1837,7 +1879,7 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
         if (e.Z == null || e.N == null) return;
         var x = padL + e.N * cw, y = h - padB - (e.Z + 1) * ch;
         var bw = Math.max(3, cw), bh = Math.max(3, ch);
-        drawCell(ctx, x, y, bw, bh, e, pal);
+        drawCell(ctx, x, y, bw, bh, e, pal, scaleMax);
         hitBoxes.push({{ x: x, y: y, w: bw, h: bh, entry: e }});
       }});
       ctx.fillStyle = pal.muted; ctx.font = "11px sans-serif";
@@ -1852,7 +1894,7 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
         if (e.strip === "hydrogen") {{ hStrip.push(e); return; }}
         if (e.col == null || e.row == null) return;
         var x = pad + e.col * cw, y = pad + e.row * ch;
-        drawCell(ctx, x, y, cw - 3, ch - 3, e, pal);
+        drawCell(ctx, x, y, cw - 3, ch - 3, e, pal, scaleMax);
         hitBoxes.push({{ x: x, y: y, w: cw - 3, h: ch - 3, entry: e }});
       }});
       var sx = w - pad - stripW;
@@ -1864,7 +1906,7 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
       hStrip.forEach(function (e, i) {{
         var x = sx + (i % hCols) * sw, y = pad + 18 + Math.floor(i / hCols) * sh;
         var rw = Math.max(4, sw - 3), rh = Math.max(4, sh - 2);
-        drawCell(ctx, x, y, rw, rh, e, pal);
+        drawCell(ctx, x, y, rw, rh, e, pal, scaleMax);
         hitBoxes.push({{ x: x, y: y, w: rw, h: rh, entry: e }});
       }});
     }} else if (dsKey === "codata") {{
@@ -1888,7 +1930,7 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
           var x = pad + 8 + (idx % cols) * cw, y = innerY + Math.floor(idx / cols) * ch;
           if (y + ch > gy + bandH - 3) return;
           var rw = Math.max(3, cw - 3), rh = Math.max(3, ch - 3);
-          drawCell(ctx, x, y, rw, rh, e, pal);
+          drawCell(ctx, x, y, rw, rh, e, pal, scaleMax);
           hitBoxes.push({{ x: x, y: y, w: rw, h: rh, entry: e }});
         }});
       }});
@@ -1920,7 +1962,7 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
       combined.forEach(function (e, i) {{
         var ci = i % 2, ri = Math.floor(i / 2);
         var rx = pad + ci * (colW + 20), ry = yCur + ri * rowH;
-        drawCell(ctx, rx, ry + 3, 18, Math.max(10, rowH - 8), e, pal);
+        drawCell(ctx, rx, ry + 3, 18, Math.max(10, rowH - 8), e, pal, scaleMax);
         ctx.fillStyle = pal.fg; ctx.font = "11px monospace";
         ctx.fillText(e.entry, rx + 24, ry + rowH * 0.62);
         // Error bar centered in right portion of cell row with ours mark when present
@@ -1931,7 +1973,7 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
         if (e.ours != null && e.measured != null && e.uncertainty) {{
           var sigOff = Math.max(-1.8, Math.min(1.8, (e.ours - e.measured) / e.uncertainty));
           var ox = em + sigOff * (ew * 0.14);
-          ctx.fillStyle = divergingColor(divergingT(e.relative), pal);
+          ctx.fillStyle = divergingColor(divergingT(e.relative, scaleMax), pal);
           ctx.strokeStyle = pal.ring; ctx.lineWidth = 1.5;
           ctx.beginPath(); ctx.arc(ox, ey, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         }}
@@ -1955,11 +1997,10 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
     var b = findHit(ev, hitBoxes, cv);
     if (!b) return;
     var e = b.entry;
-    var unit = e.unit ? (" " + e.unit) : "";
     var sig = typeof e.sigma === "number" ? (e.sigma.toFixed(2) + "σ") : "—";
     var rel = typeof e.relative === "number" ? ((e.relative * 100).toPrecision(4) + "%") : "—";
-    tip.textContent = e.entry + " [" + e.class + "]: " + SBW.lbl_meas + " " + fmtMeas(e) +
-      ", " + SBW.lbl_ours + " " + fmt(e.ours) + unit + ", " + SBW.lbl_dev + " " + sig + " (" + rel + ")";
+    tip.textContent = e.entry + " [" + e.class + "]: " + SBW.lbl_meas + " " + fmtComparedMeas(e) +
+      ", " + SBW.lbl_ours + " " + fmtOurs(e) + ", " + SBW.lbl_dev + " " + sig + " (" + rel + ")";
   }});
   cv.addEventListener("click", function (ev) {{
     var b = findHit(ev, hitBoxes, cv);

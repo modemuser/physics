@@ -82,6 +82,9 @@
 \sideword{sb.waiting_canvas}{— waiting for physics.scoreboard data}
 \sideword{sb.populate_note}{Scoreboard rows populate once physics.scoreboard is present.}
 \sideword{sb.counts_line}{{compared} compared ({within} within error) · {input} input · {not_yet} not yet}
+\sideword{sb.counts_main}{{compared} compared · median {med} · {w1} within {p1} · {w01} within {p01}}
+\sideword{sb.counts_main_none}{{compared} compared}
+\sideword{sb.counts_sub}{{within} within error · {input} input · {not_yet} not yet}
 \sideword{sb.counts_empty}{no entries}
 \sideword{sb.leg_aria}{Scoreboard categories and relative deviation scale}
 \sideword{sb.leg_neg}{below measured}
@@ -91,6 +94,9 @@
 \sideword{sb.leg_input}{hatch: input}
 \sideword{sb.leg_notyet}{empty: not yet}
 \sideword{sb.leg_decades}{log |relative deviation|}
+\sideword{sb.leg_p95_note}{Each data set scaled symmetrically to its ninety-fifth percentile of relative deviation.}
+\sideword{sb.glance_scale}{scale ±{p95}}
+\sideword{sb.panel_entry}{Entry:}
 \sideword{sb.ladder_title}{Ladder of scales}
 \sideword{sb.ladder_note}{Every entry placed on a vertical logarithmic length axis from nuclear and particle scales up to the Hubble radius.}
 \sideword{sb.ladder_tip}{Hover over a mark on the ladder for its scale, measured value, and deviation; click to open its page.}
@@ -194,12 +200,13 @@
 \sideword{st.nist_tip}{Hover over an element bar to inspect Z, NIST ionization energy, Hartree–Fock value, and configuration match.}
 \sideword{st.nist_h_table}{Hydrogen Dirac levels (NIST H I, j = {j_half} vs lens)}
 \sideword{st.nist_h_pkg}{Package (Dirac lens, j = {j_half})}
+\sideword{st.nist_periodic_link}{Periodic sheet}
 \sideword{st.nist_outliers}{Configuration outliers ({out} of {tot})}
 \sideword{st.nist_cfg_match}{config match:}
 \sideword{st.nist_cfg_diff}{config differs: ours}
 \sideword{st.pdg_title}{PDG particles, couplings, and masses}
 \sideword{st.pdg_lead}{Evaluated comparisons against PDG summary tables. Off rows stay on purpose.}
-\sideword{st.pdg_card}{Headline coverage: {cov_n} / {meas_n} ({cov_pct}; {not_off} not off). Rows: {within} within error, {w1} within one per cent, {wlim} within limit, {off} off.}
+\sideword{st.pdg_card}{Headline coverage: {cov_n} / {meas_n} ({cov_pct}; {not_off} not off). Rows: {within} within error, {w1} at most one per cent, {wlim} within limit, {off} off.}
 \sideword{st.pdg_comp_detail}{comparisons against PDG}
 \sideword{st.pdg_above_lim}{above lower limit}
 \sideword{st.pdg_kept_marked}{kept and marked}
@@ -247,6 +254,18 @@
 \sideword{sh.lead}{The unskewed cheat sheet drawn from the machine out, beside textbook-facing tables.}
 \sideword{sh.unskewed_title}{The unskewed cheat sheet}
 \sideword{sh.unskewed_desc}{The machine, the views, the rotation — drawn from the machine out: storeys without units, the cube, and rotation into SI.}
+\sideword{sh.unskewed_page_title}{The unskewed cheat sheet (machine, views, rotation)}
+\sideword{sh.unskewed_page_lead}{Three A-three sheets generated directly from the package without fitting to textbook axes.}
+\sideword{sh.unskewed_s1}{The machine (storeys without units)}
+\sideword{sh.unskewed_s2}{The views (cube of theories)}
+\sideword{sh.unskewed_s3}{The rotation (axes into SI)}
+\sideword{sh.unskewed_core}{Core storeys}
+\sideword{sh.unskewed_ext}{Extended storeys}
+\sideword{sh.unskewed_inbetween}{In-between laws}
+\sideword{sh.unskewed_world}{The world in Planck units}
+\sideword{sh.unskewed_parts}{Separate sheet PDFs:}
+\sideword{sh.related_lbl}{Related:}
+\sideword{sh.claims_jump_lbl}{Jump to part:}
 \sideword{sh.a3_title}{A-three cheat sheets}
 \sideword{sh.a3_desc}{Four textbook-facing tables: E series ({s_filled} filled), concepts ({c_filled} filled, {c_open} open), things ({t_filled} filled, {t_open} open), constants ({k_filled} filled, {k_open} open).}
 \sideword{sh.big_title}{The big sheet}
@@ -378,13 +397,13 @@
 \sideword{hd.open_cell}{Open cell — nothing in the package at this storey yet.}
 \sideword{hd.aside_title}{Formula and test}
 \sideword{hd.koide_title}{The families' table, Koide's wheel}
-\sideword{hd.koide_sub}{Three-family circulant table: diagonal weight against cycle steps, with phase δ = σ_e σ_o = {phase}.}
-\sideword{hd.koide_guide}{Compare diagonal and cycle weights at Q = {q}, then step δ past the leptons' σ_e σ_o = {phase}.}
-\sideword{hd.koide_btn_lep}{Leptons (δ = σ_e σ_o = {phase})}
+\sideword{hd.koide_sub}{Three-family circulant table: diagonal weight against cycle steps, with phase $\delta = \sigma_e \sigma_o = {phase}$.}
+\sideword{hd.koide_guide}{Compare diagonal and cycle weights at $Q = {q}$, then step $\delta$ past the leptons' $\sigma_e \sigma_o = {phase}$.}
+\sideword{hd.koide_btn_lep}{Leptons ($\delta = \sigma_e \sigma_o = {phase}$)}
 \sideword{hd.koide_btn_other}{Other phases}
-\sideword{hd.koide_slider_lbl}{Other phases δ:}
-\sideword{hd.koide_note_lep}{δ = σ_e σ_o = {phase} = {val} (leptons)}
-\sideword{hd.koide_note_other}{Other phases: δ = {val} (illustrative)}
+\sideword{hd.koide_slider_lbl}{Other phases $\delta$:}
+\sideword{hd.koide_note_lep}{$\delta = \sigma_e \sigma_o = {phase} = {val}$ (leptons)}
+\sideword{hd.koide_note_other}{Other phases: $\delta = {val}$ (illustrative)}
 \sideword{hd.koide_ratios_lep}{Lepton mass ratios vs PDG:}
 \sideword{hd.koide_ratios_other}{Other phase ratios vs PDG:}
 \sideword{hd.koide_modes_lbl}{Three mass modes vs PDG (MeV):}

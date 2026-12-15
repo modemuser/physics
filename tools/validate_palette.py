@@ -12,9 +12,11 @@ Checks:
 """
 from __future__ import annotations
 
+import json
 import math
 import os
 import re
+import statistics
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -197,14 +199,100 @@ def validate_themes() -> list[str]:
             f"CR(pos/bg)={contrast_ratio(pos_full, bg):.2f}, {', '.join(cvd_summary)}"
         )
 
-    # 4. Non-colour encodings must exist in build_scoreboard.py & site-words.tex
+    # 4. Per-dataset colour-pair and spread validation (light & dark themes)
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    sys.path.insert(0, os.path.join(ROOT, "src", "python"))
+    import build_scoreboard as bs
+
+    sb_json_path = os.path.join(ROOT, "site", "status", "scoreboard.json")
+    if os.path.isfile(sb_json_path):
+        sb_data = json.load(open(sb_json_path, encoding="utf-8"))
+    else:
+        sb_data = bs.build_scoreboard_data(ROOT)
+
+    def _lerp_rgb(a: tuple[float, float, float], b: tuple[float, float, float], f: float) -> tuple[float, float, float]:
+        t = max(0.0, min(1.0, f))
+        return (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t)
+
+    def _div_rgb(t: float, tv_map: dict[str, str]) -> tuple[float, float, float]:
+        neu = _hex_to_rgb01(tv_map["--sb-neutral"])
+        if t >= 0.0:
+            pm = _hex_to_rgb01(tv_map["--sb-pos-mid"])
+            pf = _hex_to_rgb01(tv_map["--sb-pos-full"])
+            return _lerp_rgb(neu, pm, t * 2.0) if t <= 0.5 else _lerp_rgb(pm, pf, (t - 0.5) * 2.0)
+        a = -t
+        nm = _hex_to_rgb01(tv_map["--sb-neg-mid"])
+        nf = _hex_to_rgb01(tv_map["--sb-neg-full"])
+        return _lerp_rgb(neu, nm, a * 2.0) if a <= 0.5 else _lerp_rgb(nm, nf, (a - 0.5) * 2.0)
+
+    for ds_key in bs.DATASETS:
+        ds_obj = sb_data.get("datasets", {}).get(ds_key, {})
+        sp = ds_obj.get("spread")
+        if not sp or "scale_max" not in sp or "scale_mid" not in sp:
+            errors.append(f"dataset {ds_key}: missing spread metadata in scoreboard data")
+            continue
+        smax = float(sp["scale_max"])
+        smid = float(sp["scale_mid"])
+        if not (math.isfinite(smax) and smax > 0 and math.isfinite(smid) and smid > 0):
+            errors.append(f"dataset {ds_key}: invalid spread scale_max={smax}, scale_mid={smid}")
+            continue
+        t_pos_max = bs.diverging_t(smax, smax)
+        t_neg_max = bs.diverging_t(-smax, smax)
+        t_pos_mid = bs.diverging_t(smid, smax)
+        t_neg_mid = bs.diverging_t(-smid, smax)
+        assert t_pos_max is not None and t_neg_max is not None and t_pos_mid is not None and t_neg_mid is not None
+        extra = ""
+        if ds_key == "iaea":
+            comp_ts = sorted(
+                bs.diverging_t(e["relative"], smax)
+                for e in ds_obj.get("entries", [])
+                if e.get("class") in ("within error", "close", "missed")
+                and isinstance(e.get("relative"), (int, float))
+                and not e.get("is_limit")
+            )
+            if len(comp_ts) < 100:
+                errors.append(f"iaea: expected >= 100 compared rows, got {len(comp_ts)}")
+            else:
+                med_abs_t = statistics.median(abs(v) for v in comp_ts)
+                iqr_t = comp_ts[int(0.75 * len(comp_ts))] - comp_ts[int(0.25 * len(comp_ts))]
+                if not (0.15 <= med_abs_t <= 0.55):
+                    errors.append(f"iaea: median |t|={med_abs_t:.3f} outside [0.15, 0.55]")
+                if iqr_t < 0.25:
+                    errors.append(f"iaea: IQR(t)={iqr_t:.3f} < 0.25")
+                extra = f", med|t|={med_abs_t:.2f}, IQR={iqr_t:.2f}"
+        for theme_name, tv_map in (("light", light), ("dark", dark)):
+            bg = _hex_to_rgb01(tv_map["--bg"])
+            c_neg = _div_rgb(t_neg_max, tv_map)
+            c_pos = _div_rgb(t_pos_max, tv_map)
+            c_nmid = _div_rgb(t_neg_mid, tv_map)
+            c_pmid = _div_rgb(t_pos_mid, tv_map)
+            c_neu = _hex_to_rgb01(tv_map["--sb-neutral"])
+            de_ds = delta_e(c_neg, c_pos)
+            if de_ds < 35.0:
+                errors.append(f"{theme_name}/{ds_key}: ΔE(−p95, +p95)={de_ds:.1f} < 35")
+            if min(contrast_ratio(c_neg, bg), contrast_ratio(c_pos, bg)) < 3.0:
+                errors.append(f"{theme_name}/{ds_key}: endpoint contrast < 3.0")
+            if min(delta_e(c_nmid, c_neu), delta_e(c_pmid, c_neu)) < 10.0:
+                errors.append(f"{theme_name}/{ds_key}: midpoint ΔE to neutral < 10.0")
+            cvd_parts = []
+            for cvd_kind in ("deuteranopia", "protanopia", "tritanopia"):
+                de_cv = delta_e(simulate_cvd(c_neg, cvd_kind), simulate_cvd(c_pos, cvd_kind))
+                if de_cv < 22.0:
+                    errors.append(f"{theme_name}/{ds_key} {cvd_kind}: ΔE={de_cv:.1f} < 22")
+                cvd_parts.append(f"{cvd_kind[:4]}={de_cv:.1f}")
+            report.append(
+                f"{theme_name}/{ds_key}: scale=±{bs._fmt_pct(smax)}, mid=±{bs._fmt_pct(smid)}, "
+                f"ΔE={de_ds:.1f}, {', '.join(cvd_parts)}{extra}"
+            )
+
+    # 5. Non-colour encodings must exist in build_scoreboard.py & site-words.tex
     sb_src = open(os.path.join(ROOT, "tools", "build_scoreboard.py"), encoding="utf-8").read()
     for needle in ("drawCell", "--sb-neg-full", "--sb-ring", "--sb-hatch"):
         if needle not in sb_src:
             errors.append(f"tools/build_scoreboard.py missing non-colour / diverging marker {needle!r}")
 
     sw_src = open(os.path.join(ROOT, "paper", "site-words.tex"), encoding="utf-8").read()
-    for needle in ("sb.leg_within", "sb.leg_input", "sb.leg_notyet", "sb.counts_line"):
+    for needle in ("sb.leg_within", "sb.leg_input", "sb.leg_notyet", "sb.counts_main", "sb.counts_sub"):
         if needle not in sw_src:
             errors.append(f"paper/site-words.tex missing {needle!r}")
 

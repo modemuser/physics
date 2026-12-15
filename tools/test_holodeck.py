@@ -423,13 +423,24 @@ def test_f_all_picture_data_recomputation(site_dir: str) -> None:
     assert "isPaused = true" in koide_fn, "Koide view must open paused at leptons phase"
     assert "hd.koide_btn_other" in koide_fn, "Koide view must read 'Other phases' from HD_WORDS"
     assert "lepton_ratios" in koide_fn and "test_citation" in koide_fn
-    assert "σ_e σ_o" in koide_fn and "αω" not in koide_fn and "observer's angle" not in koide_fn, (
+    assert r"\sigma_e \sigma_o" not in koide_fn and "σ_e σ_o" not in koide_fn, (
+        "Koide canvas must draw lowered subscripts cleanly, never raw underscore 'σ_e σ_o'"
+    )
+    assert "drawSubText" in koide_fn and "typesetMath(readout)" in koide_fn
+    assert "αω" not in koide_fn and "observer's angle" not in koide_fn, (
         "Koide view must label the leptons' phase as σ_e σ_o, never αω or observer's angle"
     )
     sw_txt = open(os.path.join(ROOT, "paper", "site-words.tex"), encoding="utf-8").read()
     assert r"\sideword{hd.koide_btn_other}{Other phases}" in sw_txt
-    assert "σ_e σ_o" in sw_txt and "observer's angle" not in sw_txt
+    assert r"\sigma_e \sigma_o" in sw_txt and "σ_e σ_o" not in sw_txt and "observer's angle" not in sw_txt
     assert "αω" not in open(os.path.join(ROOT, "holodeck", "build.py"), encoding="utf-8").read()
+    sb_md = open(os.path.join(ROOT, "holodeck", "STORYBOARD.md"), encoding="utf-8").read()
+    assert r"mass $4\sigma_e\sigma_o$" in sb_md and r"4\alpha\omega" not in sb_md, (
+        "holodeck/STORYBOARD.md must use 4\\sigma_e\\sigma_o instead of 4\\alpha\\omega"
+    )
+    hd_idx_html = open(os.path.join(site_dir, "holodeck", "index.html"), encoding="utf-8").read()
+    assert "4σ<sub>e</sub>σ<sub>o</sub>" in hd_idx_html and "mass <span class='hd-math'>4αω" not in hd_idx_html
+    assert "delta = alpha omega" not in hd_idx_html
 
     # 4. Rolling triangle (gimel-hour/waves -> gimel-hour__waves.json)
     rt_d = _load_json(site_dir, "gimel-hour__waves.json")

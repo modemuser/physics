@@ -18,10 +18,9 @@ One structure for the whole site, so menus never shift between pages.
 |---|---|
 | `⌂ physics` | homepage (no section line) |
 | `Read` | `Note · Letter · Article · Book · Questions` |
-| `Method` | `Method · Code · Feynman diagrams · How it was made` |
+| `Method` | `Method · Feynman diagrams · How it was made · Map · Crystal` |
 | `See` | `Holodeck · Two stars` |
-| `Sheets` | `Overview · A3 sheets · Big sheet · Hypercube · PDG sheet` |
-| `Status` | `Overview · PDG · IAEA · NIST · CODATA · Planck · Periodic sheet` |
-| `Map` | `Map · Crystal · Old crystal` |
+| `Sheets` | `Overview · Unskewed · A3 sheets · Big sheet` |
+| `Status` | `Overview · PDG · IAEA · NIST · CODATA · Planck` |
 | `Claims` | index page (claim pages carry `Claims › <ID>`) |
 | `GitHub ↗` | external link to the repository |

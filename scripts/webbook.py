@@ -115,12 +115,11 @@ def _levels_emph_from_tex() -> tuple[str, str]:
 
 
 def levels_line(m):
-    """paper/levels.tex's line under each title, for the web: the present level in bold, the others linked."""
+    """paper/levels.tex's note under each title, without duplicating Read's subnav."""
     now = m.group(1)
-    items = [f'\\textbf{{{n}}}' if k == now else f'\\href{{{u}}}{{{n}}}' for k, n, u in LEVELS]
     q_note, main_note = _levels_emph_from_tex()
     note = q_note if now == 'questions' else main_note
-    return '\\begin{center}' + ' · '.join(items) + '\\\\ \\emph{' + note + '}\\end{center}'
+    return '\\begin{center}\\emph{' + note + '}\\end{center}'
 
 CONTACT = 'physics@misera.org'   # the public contact address (plain in the PDFs; put together in the browser on the pages)
 

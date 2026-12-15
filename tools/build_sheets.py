@@ -26,6 +26,7 @@ from site_common import (  # noqa: E402
     REPO_URL,
     SITE_BASE_URL,
     SITE_TITLE,
+    breadcrumb,
     insert_site_nav,
     section_line,
     site_head_scripts,
@@ -162,13 +163,13 @@ def build_cheatsheet_html() -> str:
         f"<a class='page-action' href='cheatsheet.pdf'>{sw_html('nav.pdf_action')}</a></div>",
         section_line("sheets", "cheatsheet", prefix="../"),
         f"<p>{sw_html('sh.a3_page_lead')}</p>",
-        f"<h2>1. {sw_html('sh.a3_s1')}</h2>",
+        f"<h2><span class='num'>1</span> {sw_html('sh.a3_s1')}</h2>",
         render_series_html(),
-        f"<h2>2. {sw_html('sh.a3_s2')}</h2>",
+        f"<h2><span class='num'>2</span> {sw_html('sh.a3_s2')}</h2>",
         render_layer_table_html(C.ROWS, groups=C.ROW_GROUPS),
-        f"<h2>3. {sw_html('sh.a3_s3')}</h2>",
+        f"<h2><span class='num'>3</span> {sw_html('sh.a3_s3')}</h2>",
         render_layer_table_html(C.THINGS),
-        f"<h2>4. {sw_html('sh.a3_s4')}</h2>",
+        f"<h2><span class='num'>4</span> {sw_html('sh.a3_s4')}</h2>",
         render_layer_table_html(C.CONSTANTS, groups=C.CONSTANT_GROUPS, ties=True),
     ]
     return render_page(f"Cheat sheets — {SITE_TITLE}", "\n".join(parts))
@@ -362,6 +363,194 @@ def render_condensed_sheets_html(prefix: str = "") -> str:
     return "\n".join(parts)
 
 
+def _replace_val_macro(latex: str) -> str:
+    """Replace balanced \\val{...} macros from machine_sheet with \\mathbf{...} for MathJax."""
+    out: list[str] = []
+    i = 0
+    tok = r"\val{"
+    while True:
+        j = latex.find(tok, i)
+        if j < 0:
+            out.append(latex[i:])
+            break
+        out.append(latex[i:j])
+        k = j + len(tok)
+        depth = 1
+        while k < len(latex) and depth > 0:
+            if latex[k] == "{":
+                depth += 1
+            elif latex[k] == "}":
+                depth -= 1
+            k += 1
+        inner = latex[j + len(tok) : k - 1]
+        out.append(r"\mathbf{" + inner + "}")
+        i = k
+    return "".join(out)
+
+
+def _render_machine_table_html(storeys: tuple[int, ...], entries_by_key: dict[tuple[int, str], list[tuple[str, tuple[str, ...]]]]) -> str:
+    from physics import machine_sheet as M  # noqa: E402
+    hdr = "".join(
+        f"<th>{cell_to_html(f'$E_{{{n}}}$')}"
+        + (f"<br><span class='meta-line'>{html.escape(M.NAMES[n])}</span>" if n in M.NAMES else "")
+        + "</th>"
+        for n in storeys
+    )
+    rows_html = [f"<tr><th class='rowhead'>Concept</th>{hdr}</tr>"]
+    for concept, birth in M.CONCEPTS:
+        tds = []
+        for n in storeys:
+            items = entries_by_key.get((n, concept), [])
+            if not items:
+                cls = " class='open'" if n >= birth else ""
+                tds.append(f"<td{cls}></td>")
+                continue
+            parts = []
+            for txt, ptrs in items:
+                rendered = cell_to_html(_replace_val_macro(txt))
+                tags = " · ".join(tag_html(p) for p in ptrs[:2])
+                parts.append(f"{rendered}<span class='src'>{tags}</span>")
+            tds.append(f"<td>{'<br>'.join(parts)}</td>")
+        rows_html.append(f"<tr><th class='rowhead'>{cell_to_html(concept)}</th>{''.join(tds)}</tr>")
+    return f"<div class='sheet-scroll'><table class='sheet'>{''.join(rows_html)}</table></div>"
+
+
+def _render_f4_svg() -> str:
+    from physics import rotation_sheet as R  # noqa: E402
+    pts = R.points()
+    w, h = 420, 420
+    cx, cy = w / 2.0, h / 2.0
+    max_r = max((max(abs(p.xy[0]), abs(p.xy[1])) for p in pts), default=1.0) or 1.0
+    sc = 165.0 / max_r
+    col_map = {
+        "root": "var(--muted)",
+        "axis": "var(--acc)",
+        "even": "var(--ok)",
+        "odd": "var(--warn)",
+    }
+    elems = [
+        f"<svg viewBox='0 0 {w} {h}' width='{w}' height='{h}' role='img' aria-label='F4' style='max-width:100%;height:auto;display:block;margin:0.6rem 0'>",
+        f"<line x1='16' y1='{cy}' x2='{w - 16}' y2='{cy}' stroke='var(--line)'/>",
+        f"<line x1='{cx}' y1='16' x2='{cx}' y2='{h - 16}' stroke='var(--line)'/>",
+    ]
+    for p in pts:
+        px = cx + p.xy[0] * sc
+        py = cy - p.xy[1] * sc
+        col = col_map.get(p.kind, "var(--fg)")
+        r = 4.2 if p.kind == "axis" else 3.2
+        elems.append(f"<circle cx='{px:.1f}' cy='{py:.1f}' r='{r}' fill='{col}'/>")
+        if p.label:
+            elems.append(f"<text x='{px + 6:.1f}' y='{py - 4:.1f}' font-size='11' fill='var(--fg)'>{html.escape(p.label)}</text>")
+    elems.append("</svg>")
+    return "".join(elems)
+
+
+def build_unskewed_html(pdfs: dict[str, bool]) -> str:
+    from physics import machine_sheet as M, rotation_sheet as R, views_sheet as V  # noqa: E402
+
+    entries_by_key: dict[tuple[int, str], list[tuple[str, tuple[str, ...]]]] = {}
+    for st, concept, txt, ptrs in M.entries():
+        entries_by_key.setdefault((st, concept), []).append((txt, ptrs))
+
+    # Section 2: 4x4 views cube (outer 1/c, hbar vs inner G, k_B)
+    corners_map = {c.u: c for c in V.corners()}
+    outer_vals = ((-1, -1), (0, -1), (-1, 0), (0, 0))
+    inner_vals = ((-1, -1), (-1, 0), (0, -1), (0, 0))
+
+    def _axis_tag(pair: tuple[int, int], names: tuple[str, str]) -> str:
+        a = f"{names[0]}=0" if pair[0] == -1 else f"{names[0]}=1"
+        b = f"{names[1]}=0" if pair[1] == -1 else f"{names[1]}=1"
+        return f"{a}, {b}"
+
+    view_rows = ["<tr><th class='rowhead'>(1/c, hbar) \\ (G, k_B)</th>" + "".join(f"<th>{_axis_tag(inn, ('G', 'k_B'))}</th>" for inn in inner_vals) + "</tr>"]
+    for out_p in outer_vals:
+        tds = []
+        for inn_p in inner_vals:
+            u = (out_p[0], out_p[1], inn_p[0], inn_p[1])
+            c = corners_map[u]
+            bits = []
+            if c.names:
+                bits.append(f"<strong>{html.escape(', '.join(c.names))}</strong>")
+            for lw in c.laws:
+                ftex = V.FORM_TEX.get(lw, "")
+                bits.append(f"{html.escape(lw)}: {cell_to_html(ftex)}" if ftex else html.escape(lw))
+            lit = V.LITERATURE.get(u)
+            if lit and not c.laws:
+                bits.append(f"<span class='meta-line'>{html.escape(lit.name)}</span>")
+            tds.append(f"<td>{'<br>'.join(bits) if bits else '·'}</td>")
+        view_rows.append(f"<tr><th class='rowhead'>{_axis_tag(out_p, ('1/c', 'hbar'))}</th>{''.join(tds)}</tr>")
+    views_table = f"<div class='sheet-scroll'><table class='sheet'>{''.join(view_rows)}</table></div>"
+
+    inb_rows = "".join(
+        f"<tr><td>{html.escape(b.law)}</td><td>{cell_to_html(V.FORM_TEX.get(b.law, ''))}</td>"
+        f"<td><code>{html.escape(str(b.u))}</code></td><td>{html.escape(b.axis)}</td></tr>"
+        for b in V.in_between()
+    )
+    inb_table = (
+        "<div class='table-scroll'><table class='data'>"
+        "<thead><tr><th>Law</th><th>Formula</th><th>u</th><th>Edge</th></tr></thead>"
+        f"<tbody>{inb_rows}</tbody></table></div>"
+    )
+
+    # Section 3: rotation quantities and world in Planck units
+    q_rows = "".join(
+        f"<tr><td>{html.escape(q.name)}</td><td>{html.escape(q.group)}</td>"
+        f"<td><code>{html.escape(str(q.si_exp))}</code></td><td>{html.escape(q.unit or '1')}</td>"
+        f"<td class='meta-line'>{html.escape(q.note)}</td></tr>"
+        for q in R.quantities()
+    )
+    q_table = (
+        "<div class='table-scroll'><table class='data'>"
+        "<thead><tr><th>Quantity</th><th>Group</th><th>SI</th><th>Unit</th><th>Note</th></tr></thead>"
+        f"<tbody>{q_rows}</tbody></table></div>"
+    )
+    w_rows = "".join(
+        f"<tr><td>{html.escape(w.name)}</td><td>{cell_to_html(w.formula)}</td>"
+        f"<td class='num'><code>{w.value:.4g}</code></td>"
+        f"<td>{cell_to_html(w.machine) if w.machine else '—'}</td></tr>"
+        for w in R.world()
+    )
+    w_table = (
+        "<div class='table-scroll'><table class='data'>"
+        "<thead><tr><th>Quantity</th><th>Formula</th><th class='num'>Measured</th><th>Package</th></tr></thead>"
+        f"<tbody>{w_rows}</tbody></table></div>"
+    )
+
+    part_links = [
+        f"<a href='{fn}'>{sw_html(key)}</a>"
+        for fn, key in (("machine.pdf", "sh.machine_pdf"), ("views.pdf", "sh.views_pdf"), ("rotation.pdf", "sh.rotation_pdf"))
+        if pdfs.get(fn)
+    ]
+    parts_meta = (
+        f"<p class='meta-line'>{sw_html('sh.unskewed_parts')} {' · '.join(part_links)} · "
+        f"<a href='hypercube.html'>{sw_html('sh.cube_title')}</a></p>"
+        if part_links else f"<p class='meta-line'><a href='hypercube.html'>{sw_html('sh.cube_title')}</a></p>"
+    )
+    pdf_act = f"<a class='page-action' href='cheatsheet-unskewed.pdf'>{sw_html('nav.pdf_action')}</a>" if pdfs.get("cheatsheet-unskewed.pdf") else ""
+
+    body = "\n".join([
+        f"<div class='title-row'><h1>{sw_html('sh.unskewed_page_title')}</h1>{pdf_act}</div>",
+        section_line("sheets", "cheatsheet-unskewed", prefix="../"),
+        f"<p>{sw_html('sh.unskewed_page_lead')}</p>",
+        parts_meta,
+        f"<h2><span class='num'>1</span> {sw_html('sh.unskewed_s1')}</h2>",
+        f"<h3><span class='num'>1.1</span> {sw_html('sh.unskewed_core')}</h3>",
+        _render_machine_table_html(M.CORE, entries_by_key),
+        f"<h3><span class='num'>1.2</span> {sw_html('sh.unskewed_ext')}</h3>",
+        _render_machine_table_html(M.EXTENDED, entries_by_key),
+        f"<h2><span class='num'>2</span> {sw_html('sh.unskewed_s2')}</h2>",
+        views_table,
+        f"<h3><span class='num'>2.1</span> {sw_html('sh.unskewed_inbetween')}</h3>",
+        inb_table,
+        f"<h2><span class='num'>3</span> {sw_html('sh.unskewed_s3')}</h2>",
+        _render_f4_svg(),
+        q_table,
+        f"<h3><span class='num'>3.1</span> {sw_html('sh.unskewed_world')}</h3>",
+        w_table,
+    ])
+    return render_page(f"{sw('sh.unskewed_title')} — {SITE_TITLE}", body)
+
+
 def build_big_html() -> str:
     body = (
         f"<div class='title-row'><h1>{sw_html('sh.big_page_title')}</h1>"
@@ -434,7 +623,7 @@ def build_pdg_placeholder_html(has_pdg_json: bool = False) -> str:
     body = (
         "<header class='hero'>"
         f"<h1>{sw_html('sh.pdg_title')}</h1>"
-        f"{section_line('sheets', 'pdg-sheet', prefix='../')}"
+        f"{breadcrumb([('Sheets', 'index.html')], 'PDG sheet')}"
         f"<p class='lead'>{sw_html('sh.pdg_slot_lead')}</p>"
         "</header>"
         "<section class='panel'>"
@@ -469,24 +658,27 @@ def publish_hypercube_html(raw: str) -> str:
             raw,
             count=1,
         )
-    raw = raw.replace("</h1>", "</h1>\n" + section_line("sheets", "hypercube", prefix="../"), 1)
+    raw = raw.replace("</h1>", "</h1>\n" + breadcrumb([("Sheets", "index.html")], "Hypercube"), 1)
     return insert_site_nav(_follow_site_theme(raw), active="sheets", prefix="../")
 
 
 # The NIST sheet is a light page (its colours are fixed in its SVG): it sits on the site's background under the site's
-# menu and Status section line, using the house typography and hairline rules with the wide SVG inside .sheet-scroll.
+# menu and Status breadcrumb, using the house typography and hairline rules with the wide SVG inside .sheet-scroll.
 NIST_FRAME_CSS = (
     "body{margin:0;padding:0 1.2rem 3rem;background:var(--sn-bg);color:var(--sn-fg);font:16px/1.55 var(--font-body,'Latin Modern Roman',Georgia,serif)}"
     ".nistwrap{margin:1.5rem auto;max-width:72rem;padding:1rem 1.25rem;color:#1b1b1b;background:#fbfbf8;"
     "border-top:1px solid var(--sn-line);border-bottom:1px solid var(--sn-line)}"
     ".nistwrap h1{font-family:var(--font-head,'Latin Modern Roman',Georgia,serif);margin:.2rem 0 .35rem}"
+    ".nistwrap .breadcrumb{margin:.3rem 0 1rem;color:#5c5e66}"
+    ".nistwrap .breadcrumb a,.nistwrap .breadcrumb a:visited{color:#1e4b82}"
+    ".nistwrap .breadcrumb span{color:#1b1b1b}"
     ".nistwrap .sheet-scroll{overflow-x:auto;max-width:100%;border:1px solid #dcd8cf;background:#fbfbf8;margin-top:.75rem}"
     ".nistwrap .sheet-scroll svg{display:block}"
 )
 
 
 def publish_nist_html(raw: str) -> str:
-    """sheets/nist.html with the site's title, menu, and Status section line put in."""
+    """sheets/nist.html with the site's title, menu, and Status breadcrumb put in."""
     if SITE_TITLE not in raw:
         raw = re.sub(
             r"<title>(.*?)</title>",
@@ -496,9 +688,9 @@ def publish_nist_html(raw: str) -> str:
         )
     # its own body rule becomes the container's; drop its fixed font override
     raw = re.sub(r"(?m)^body\{[^\n]*\}", ".nistwrap{}", raw, count=1)
-    # remove its old custom link line and place Status's section line under the title
+    # remove its old custom link line and place Status breadcrumb under the title
     raw = re.sub(r"<p style=\"font-size:13px\">.*?</p>\s*", "", raw, count=1, flags=re.S)
-    raw = raw.replace("</h1>", "</h1>\n" + section_line("status", "nist-sheet", prefix="../"), 1)
+    raw = raw.replace("</h1>", "</h1>\n" + breadcrumb([("Status", "../status/index.html"), ("NIST", "../status/nist.html")], "Periodic sheet"), 1)
     raw = re.sub(r'(<svg width="1058".*?</svg>)', r"<div class='sheet-scroll'>\1</div>", raw, count=1, flags=re.S)
     if not re.search(r"<body[^>]*>", raw):
         k = raw.index("</style>") + len("</style>")
@@ -513,34 +705,13 @@ def build_index(stats: dict, pdfs: dict[str, bool], has_nist: bool, has_pdg: boo
                 has_hypercube: bool = False, has_pdg_json: bool = False, has_nist_json: bool = False) -> str:
     t = stats["tables"]
     big = stats["big"]
-    nist_card = (
-        f"<article class='door'><h2>{sw_html('sh.nist_title')}</h2>"
-        f"<p>{sw_html('sh.nist_desc')}</p>"
-        f"<div class='links'><a href='nist.html'>NIST</a> · <a href='../status/nist.html'>{sw_html('st.nist_open')}</a></div></article>"
-        if has_nist
-        else f"<article class='door'><h2>{sw_html('sh.nist_title')}</h2>"
-        f"<p><span class='badge'>Slot</span> {sw_html('sh.nist_slot')}</p>"
-        f"<div class='links'><a href='../status/nist.html'>{sw_html('st.nist_open')}</a></div></article>"
-    )
-    pdg_json_link = " · <a href='pdg.json'>pdg.json</a>" if has_pdg_json else ""
-    pdg_card = (
-        f"<article class='door'><h2>{sw_html('sh.pdg_title')}</h2>"
-        f"<p>{sw_html('sh.pdg_desc')}</p>"
-        f"<div class='links'><a href='pdg.html'>PDG</a> · <a href='../status/pdg.html'>{sw_html('st.pdg_open')}</a>{pdg_json_link}</div></article>"
-    )
-    hypercube_card = (
-        f"<article class='door'><h2>{sw_html('sh.cube_title')}</h2>"
-        f"<p>{html.escape(HYPERCUBE_BLURB)}</p>"
-        f"<div class='links'><a href='hypercube.html'>{sw_html('sh.cube_open')}</a></div></article>"
-        if has_hypercube else ""
-    )
-    unskew_links = []
+    unskew_pdfs = []
     if pdfs.get("cheatsheet-unskewed.pdf"):
-        unskew_links.append(f"<a href='cheatsheet-unskewed.pdf'>{sw_html('sh.bound_pdf')}</a>")
+        unskew_pdfs.append(f"<a href='cheatsheet-unskewed.pdf'>{sw_html('sh.bound_pdf')}</a>")
     for part_pdf, part_key in (("machine.pdf", "sh.machine_pdf"), ("views.pdf", "sh.views_pdf"), ("rotation.pdf", "sh.rotation_pdf")):
         if pdfs.get(part_pdf):
-            unskew_links.append(f"<a href='{part_pdf}'>{sw_html(part_key)}</a>")
-    unskew_links_html = " · ".join(unskew_links) if unskew_links else f"<span class='meta-line'>{sw_html('sh.pdfs_pending')}</span>"
+            unskew_pdfs.append(f"<a href='{part_pdf}'>{sw_html(part_key)}</a>")
+    unskew_tail = (" · " + " · ".join(unskew_pdfs)) if unskew_pdfs else ""
     p1 = f" · <a href='cheatsheet.pdf'>{sw_html('sh.download_pdf')}</a>" if pdfs.get("cheatsheet.pdf") else ""
     p2 = f" · <a href='cheatsheet-big.pdf'>{sw_html('sh.download_pdf')}</a>" if pdfs.get("cheatsheet-big.pdf") else ""
     data_links = ["<a href='sheets.json'>sheets.json</a>"]
@@ -548,6 +719,13 @@ def build_index(stats: dict, pdfs: dict[str, bool], has_nist: bool, has_pdg: boo
         data_links.append("<a href='nist.json'>nist.json</a>")
     if has_pdg_json:
         data_links.append("<a href='pdg.json'>pdg.json</a>")
+    related = []
+    if has_hypercube:
+        related.append(f"<a href='hypercube.html'>{sw_html('sh.cube_title')}</a> ({sw_html('sh.cube_desc')})")
+    related.append(f"<a href='pdg.html'>{sw_html('sh.pdg_title')}</a>")
+    if has_nist:
+        related.append(f"<a href='nist.html'>{sw_html('sh.nist_title')}</a>")
+    related_html = f"<p class='sec-note'>{sw_html('sh.related_lbl')} " + " · ".join(related) + ".</p>"
     body = f"""
 <header class="hero">
   <h1>{sw_html('sh.title')}</h1>
@@ -560,7 +738,7 @@ def build_index(stats: dict, pdfs: dict[str, bool], has_nist: bool, has_pdg: boo
   <article class="door">
     <h2>{sw_html('sh.unskewed_title')}</h2>
     <p>{sw_html('sh.unskewed_desc')}</p>
-    <div class="links">{unskew_links_html}</div>
+    <div class="links"><a href="cheatsheet-unskewed.html">{sw_html('sh.view_html')}</a>{unskew_tail}</div>
   </article>
 
   <article class="door">
@@ -574,13 +752,8 @@ def build_index(stats: dict, pdfs: dict[str, bool], has_nist: bool, has_pdg: boo
     <p>{sw_html('sh.big_desc', filled=big['filled'], total=big['total'])}</p>
     <div class="links"><a href="cheatsheet-big.html">{sw_html('sh.view_html')}</a>{p2}</div>
   </article>
-
-  {hypercube_card}
-
-  {nist_card}
-
-  {pdg_card}
 </section>
+{related_html}
 """
     return render_page(f"Sheets — {SITE_TITLE}", body, mathjax=False)
 
@@ -629,6 +802,8 @@ def main(argv: list[str] | None = None) -> int:
         with open(os.path.join(out_dir, "pdg.html"), "w", encoding="utf-8") as f:
             f.write(build_pdg_placeholder_html(has_pdg_json=has_pdg_json))
 
+    with open(os.path.join(out_dir, "cheatsheet-unskewed.html"), "w", encoding="utf-8") as f:
+        f.write(build_unskewed_html(pdfs))
     with open(os.path.join(out_dir, "cheatsheet.html"), "w", encoding="utf-8") as f:
         f.write(build_cheatsheet_html())
     with open(os.path.join(out_dir, "cheatsheet-big.html"), "w", encoding="utf-8") as f:

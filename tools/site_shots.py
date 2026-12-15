@@ -96,6 +96,20 @@ BATCH15_CAPTURES: tuple[tuple[str, str, str], ...] = (
     ("big-sheet", "sheets/cheatsheet-big.html", "Sheets: pan-zoom Big Sheet"),
 )
 
+BATCH16_CAPTURES: tuple[tuple[str, str, str], ...] = (
+    ("front-page", "index.html", "Front page: 6 top sections, Where it stands glances without ladder"),
+    ("status-glances", "status/index.html", "Status: five glances with typical deviation and per-dataset scale"),
+    ("status-iaea", "status/iaea.html", "Status IAEA: scaled to +/-1.23% showing shell closures"),
+    ("status-nist", "status/nist.html", "Status NIST: scaled to +/-8.25% periodic table"),
+    ("folded-sections", "letter.html", "Folding toggles on right of numbered section titles"),
+    ("sheets-index", "sheets/index.html", "Sheets: 3 matching sheets and related links once"),
+    ("sheets-unskewed", "sheets/cheatsheet-unskewed.html", "Sheets: unskewed HTML view beside PDF"),
+    ("method-map", "method.html", "Method: sub-menu carrying Map and Crystal"),
+    ("one-map", "one-map.html", "Map: moved under Method"),
+    ("koide-view", "holodeck/index.html#const-lepton-ratios/waves", "Koide view: MathJax delta = sigma_e sigma_o = 2/9 and subscripts"),
+    ("pdg-mu-mass", "status/pdg.html#mu-MASS", "PDG mu MASS drill-down: matching dimensionless ratio and entry reference"),
+)
+
 _SCROLL_DRILLDOWN_JS = (
     "(function () {"
     "  var p = document.querySelector('.sb-entry-panel');"
@@ -141,6 +155,23 @@ BATCH15_ACTIONS: dict[str, str] = {
     "status-planck": _SCROLL_DRILLDOWN_JS,
     "article-sheets": "(function(){var el=document.getElementById('the-sheets');if(el)el.scrollIntoView({block:'start',behavior:'instant'});return true;})()",
     "letter-sheets": "(function(){var el=document.getElementById('the-sheets');if(el)el.scrollIntoView({block:'start',behavior:'instant'});return true;})()",
+}
+
+BATCH16_ACTIONS: dict[str, str] = {
+    "folded-sections": (
+        "(function () {"
+        "  var b = document.querySelector('[data-sec-action=\"collapse\"]');"
+        "  if (b) b.click();"
+        "  var t = document.querySelector('button.sec-toggle');"
+        "  if (t) t.click();"
+        "  var c = document.querySelector('.sec-controls');"
+        "  if (c) c.scrollIntoView({block: 'start', behavior: 'instant'});"
+        "  return true;"
+        "})()"
+    ),
+    "pdg-mu-mass": _SCROLL_DRILLDOWN_JS,
+    "status-iaea": "(function(){var el=document.getElementById('scoreboard');if(el)el.scrollIntoView({block:'start',behavior:'instant'});return true;})()",
+    "status-nist": "(function(){var el=document.getElementById('scoreboard');if(el)el.scrollIntoView({block:'start',behavior:'instant'});return true;})()",
 }
 
 
@@ -613,9 +644,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--batch13", action="store_true", help="Capture Batch 13 (front page, glances, 5 status pages, drilldown, Koide view)")
     ap.add_argument("--batch14", action="store_true", help="Capture Batch 14 (glances, 5 status drilldowns, 5 holodeck views, rewritten letter, collapse states)")
     ap.add_argument("--batch15", action="store_true", help="Capture Batch 15 (ladder, 5 glances, dataset pictures & drawers, Koide, paper sheets)")
+    ap.add_argument("--batch16", action="store_true", help="Capture Batch 16 (6-section nav, right toggles, unskewed HTML, per-dataset status, Koide MathJax, PDG mu MASS)")
     a = ap.parse_args(argv)
     acts: dict[str, str] | None = None
-    if a.batch15:
+    if a.batch16:
+        caps, acts, title = BATCH16_CAPTURES, BATCH16_ACTIONS, "Batch 16 screenshots"
+    elif a.batch15:
         caps, acts, title = BATCH15_CAPTURES, BATCH15_ACTIONS, "Batch 15 screenshots"
     elif a.batch14:
         caps, acts, title = BATCH14_CAPTURES, BATCH14_ACTIONS, "Batch 14 screenshots"

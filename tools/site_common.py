@@ -984,10 +984,16 @@ header.sitebar.fixed { position: fixed; }
   justify-content: space-between;
   align-items: baseline;
   gap: 0.35rem;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.12rem;
 }
 .sb-glance-name { font: 700 0.96rem/1.2 var(--font-head); color: var(--fg); }
 .sb-glance-total { font: 12px/1.2 var(--font-ui); color: var(--muted); font-variant-numeric: tabular-nums; }
+.sb-glance-scale {
+  font: 11px/1.2 var(--font-ui);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 0.28rem;
+}
 .sb-glance-cv {
   display: block;
   width: 100%;
@@ -1017,33 +1023,10 @@ header.sitebar.fixed { position: fixed; }
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
+.sb-counts-main { display: block; color: var(--fg); font-weight: 500; }
+.sb-counts-sub { display: block; color: var(--muted); margin-top: 0.12rem; }
+.sb-leg-note { font: 11.5px/1.35 var(--font-ui); color: var(--muted); flex-basis: 100%; }
 .sb-editions { font: 13.5px/1.5 var(--font-body); color: var(--muted); margin: 0.4rem 0 0; }
-
-.sb-ladder-wrap {
-  margin: 0.55rem 0 0.9rem;
-  padding: 0.65rem 0.75rem 0.55rem;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background: var(--panel);
-}
-.sb-ladder-head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 0.3rem 0.8rem;
-  margin-bottom: 0.35rem;
-}
-.sb-ladder-head h3 { margin: 0; font: 700 1rem/1.2 var(--font-head); }
-.sb-ladder-cv {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--line);
-  border-radius: 2px;
-  background: var(--bg);
-  cursor: pointer;
-}
 .sb-drawer {
   margin: 0.75rem 0;
   padding: 0.75rem 0.85rem;
@@ -1268,25 +1251,32 @@ button.sec-toggle {
   text-transform: inherit;
   line-height: inherit;
   text-align: left;
-  display: inline-flex;
+  display: flex;
   align-items: baseline;
-  gap: 0.32em;
+  justify-content: space-between;
+  gap: 0.5em;
   width: 100%;
   cursor: pointer;
 }
+.sec-label { flex: 1 1 auto; min-width: 0; }
 button.sec-toggle:hover .sec-chev { color: var(--acc); }
-h2.part button.sec-toggle { justify-content: center; text-align: center; width: auto; }
-button.sec-toggle-runin { width: auto; display: inline-flex; font-weight: 700; }
+h2.part button.sec-toggle { justify-content: space-between; text-align: center; width: 100%; }
+h2.part .sec-label { text-align: center; padding-left: 0.9em; }
+button.sec-toggle-runin { width: auto; display: inline-flex; align-items: baseline; gap: 0.28em; font-weight: 700; }
+button.sec-toggle-runin .sec-label { flex: 0 1 auto; }
 .sec-chev {
   display: inline-block;
-  width: 0.85em;
+  width: 0.9em;
   flex: none;
+  margin-left: auto;
+  text-align: right;
   font-family: var(--font-ui);
   font-size: 0.72em;
   color: var(--muted);
   transition: transform 0.14s ease;
 }
-button.sec-toggle[aria-expanded="false"] .sec-chev { transform: rotate(-90deg); }
+button.sec-toggle-runin .sec-chev { margin-left: 0.15em; text-align: center; }
+button.sec-toggle[aria-expanded="false"] .sec-chev { transform: rotate(90deg); }
 h2.sec-collapsed, h3.sec-collapsed, h4.sec-collapsed { margin-bottom: 0.35rem; }
 .sec-body[hidden], .sec-body-inline[hidden] { display: none; }
 @media print {
@@ -1452,9 +1442,10 @@ SITE_SECTIONS = (
     )),
     ("method", "Method", "method.html", (
         ("method", "Method", "method.html"),
-        ("code", "Code", "method.html#code"),
         ("feynman", "Feynman diagrams", "feynman.html"),
         ("made", sw("nav.how_made"), "how-it-was-made.html"),
+        ("map", "Map", "one-map.html"),
+        ("crystal", "Crystal", "crystal.html"),
     )),
     ("see", "See", "holodeck/index.html", (
         ("holodeck", "Holodeck", "holodeck/index.html"),
@@ -1462,10 +1453,9 @@ SITE_SECTIONS = (
     )),
     ("sheets", "Sheets", "sheets/index.html", (
         ("sheets-index", "Overview", "sheets/index.html"),
+        ("cheatsheet-unskewed", "Unskewed", "sheets/cheatsheet-unskewed.html"),
         ("cheatsheet", "A3 sheets", "sheets/cheatsheet.html"),
         ("cheatsheet-big", "Big sheet", "sheets/cheatsheet-big.html"),
-        ("hypercube", "Hypercube", "sheets/hypercube.html"),
-        ("pdg-sheet", "PDG sheet", "sheets/pdg.html"),
     )),
     ("status", "Status", "status/index.html", (
         ("status-index", "Overview", "status/index.html"),
@@ -1474,12 +1464,6 @@ SITE_SECTIONS = (
         ("nist", "NIST", "status/nist.html"),
         ("codata", "CODATA", "status/codata.html"),
         ("planck", "Planck", "status/planck.html"),
-        ("nist-sheet", "Periodic sheet", "sheets/nist.html"),
-    )),
-    ("map", "Map", "one-map.html", (
-        ("map", "Map", "one-map.html"),
-        ("crystal", "Crystal", "crystal.html"),
-        ("crystal-old", "Old crystal", "crystal-old.html"),
     )),
     ("claims", "Claims", "claims/index.html", ()),
 )
@@ -1505,7 +1489,7 @@ _SECTION_RULES = (
     ("book.html", "read"), ("questions.html", "read"),
     ("method.html", "method"), ("how-it-was-made.html", "method"), ("feynman.html", "method"),
     ("two_stars.html", "see"),
-    ("one-map.html", "map"), ("crystal.html", "map"), ("crystal-old.html", "map"),
+    ("one-map.html", "method"), ("crystal.html", "method"), ("crystal-old.html", "method"),
 )
 
 
@@ -1625,8 +1609,11 @@ def section_collapse_script() -> str:
         "    chev.className = 'sec-chev';\n"
         "    chev.setAttribute('aria-hidden', 'true');\n"
         "    chev.innerHTML = '&#9662;';\n"
+        "    var lbl = document.createElement('span');\n"
+        "    lbl.className = 'sec-label';\n"
+        "    while (host.firstChild) lbl.appendChild(host.firstChild);\n"
+        "    btn.appendChild(lbl);\n"
         "    btn.appendChild(chev);\n"
-        "    while (host.firstChild) btn.appendChild(host.firstChild);\n"
         "    host.appendChild(btn);\n"
         "    var key = keyHint || host.id || ('sec-' + seq);\n"
         "    var rec = { key: key, host: host, btn: btn, bodies: bodies };\n"

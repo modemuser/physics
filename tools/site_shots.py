@@ -110,6 +110,16 @@ BATCH16_CAPTURES: tuple[tuple[str, str, str], ...] = (
     ("pdg-mu-mass", "status/pdg.html#mu-MASS", "PDG mu MASS drill-down: matching dimensionless ratio and entry reference"),
 )
 
+BATCH17_CAPTURES: tuple[tuple[str, str, str], ...] = (
+    ("method-subnav", "method.html", "Method: sub-menu with Progress and Proofs"),
+    ("progress", "one-map.html", "Progress: records through time"),
+    ("proofs", "crystal.html", "Proofs: Lean theorem graph"),
+    ("status", "status/index.html", "Status: NIST glance and card with Lamb shift"),
+    ("status-nist", "status/nist.html", "NIST: hydrogen Lamb shift, Hartree-Fock, and chart colours"),
+    ("holodeck-tick", "holodeck/index.html#time/holon", "Holodeck: tick w at the holon"),
+    ("holodeck-rolling", "holodeck/index.html#gimel-hour/waves", "Holodeck: rolling element R = w^hour w^(day/5) and tick w"),
+)
+
 _SCROLL_DRILLDOWN_JS = (
     "(function () {"
     "  var p = document.querySelector('.sb-entry-panel');"
@@ -171,6 +181,11 @@ BATCH16_ACTIONS: dict[str, str] = {
     ),
     "pdg-mu-mass": _SCROLL_DRILLDOWN_JS,
     "status-iaea": "(function(){var el=document.getElementById('scoreboard');if(el)el.scrollIntoView({block:'start',behavior:'instant'});return true;})()",
+    "status-nist": "(function(){var el=document.getElementById('scoreboard');if(el)el.scrollIntoView({block:'start',behavior:'instant'});return true;})()",
+}
+
+BATCH17_ACTIONS: dict[str, str] = {
+    "status": "(function(){var el=document.getElementById('where-it-stands');if(el)el.scrollIntoView({block:'start',behavior:'instant'});return true;})()",
     "status-nist": "(function(){var el=document.getElementById('scoreboard');if(el)el.scrollIntoView({block:'start',behavior:'instant'});return true;})()",
 }
 
@@ -645,9 +660,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--batch14", action="store_true", help="Capture Batch 14 (glances, 5 status drilldowns, 5 holodeck views, rewritten letter, collapse states)")
     ap.add_argument("--batch15", action="store_true", help="Capture Batch 15 (ladder, 5 glances, dataset pictures & drawers, Koide, paper sheets)")
     ap.add_argument("--batch16", action="store_true", help="Capture Batch 16 (6-section nav, right toggles, unskewed HTML, per-dataset status, Koide MathJax, PDG mu MASS)")
+    ap.add_argument("--batch17", action="store_true", help="Capture Batch 17 (Progress, Proofs, NIST Lamb shift, tick w)")
     a = ap.parse_args(argv)
     acts: dict[str, str] | None = None
-    if a.batch16:
+    if a.batch17:
+        caps, acts, title = BATCH17_CAPTURES, BATCH17_ACTIONS, "Batch 17 screenshots"
+    elif a.batch16:
         caps, acts, title = BATCH16_CAPTURES, BATCH16_ACTIONS, "Batch 16 screenshots"
     elif a.batch15:
         caps, acts, title = BATCH15_CAPTURES, BATCH15_ACTIONS, "Batch 15 screenshots"

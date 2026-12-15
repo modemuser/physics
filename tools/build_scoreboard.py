@@ -56,6 +56,15 @@ def diverging_t(relative: float | None, scale_max: float = 1.0) -> float | None:
     return sgn * mag
 
 
+def _fmt_rel(val: float | None) -> str:
+    if val is None or not math.isfinite(float(val)):
+        return "—"
+    v = abs(float(val))
+    if v == 0.0:
+        return "0"
+    return f"{v:.2g}"
+
+
 def _fmt_pct(val: float | None) -> str:
     if val is None or not math.isfinite(float(val)):
         return "—"
@@ -129,6 +138,7 @@ def _compute_spread(entries: list[dict[str, Any]], summary: dict[str, int]) -> d
 
 
 DATASETS: tuple[str, ...] = ("pdg", "iaea", "nist", "codata", "planck")
+HF_IONIZATION_LAW: str = "physics.atoms.field.hartree_fock.first_ionization"
 
 DATASET_META: dict[str, dict[str, str]] = {
     "pdg": {
@@ -953,6 +963,19 @@ def build_scoreboard_data(root: str, scoreboard_mod: Any = None) -> dict[str, An
     raw_summary_in = dict(scoreboard_mod.summary())
     raw_summary = {_norm_dataset(k): v for k, v in raw_summary_in.items()}
 
+    has_lamb_api = hasattr(scoreboard_mod, "nist_hydrogen_rows") and hasattr(scoreboard_mod, "deviation_summary")
+    h_qed_rows: list[Any] = []
+    if has_lamb_api:
+        h_qed_rows = list(scoreboard_mod.nist_hydrogen_rows(with_lamb=True))
+        qed_by_key = {_val(r, "key"): r for r in h_qed_rows}
+        raw_rows = [
+            qed_by_key[_val(r, "key")]
+            if _norm_dataset(_val(r, "data set", "dataset", "data_set", default="")) == "nist"
+            and _val(r, "key") in qed_by_key
+            else r
+            for r in raw_rows
+        ]
+
     used_anchors: dict[str, set[str]] = {k: set() for k in DATASETS}
     by_ds: dict[str, list[dict[str, Any]]] = {k: [] for k in DATASETS}
     for idx, row in enumerate(raw_rows):
@@ -964,9 +987,13 @@ def build_scoreboard_data(root: str, scoreboard_mod: Any = None) -> dict[str, An
     for k in DATASETS:
         meta = DATASET_META[k]
         entries = by_ds[k]
-        raw_s = raw_summary.get(k) or {}
-        sum_obj = {c: int(raw_s.get(c, 0)) for c in CLASSES}
-        sum_obj["total"] = int(raw_s.get("total", sum(sum_obj[c] for c in CLASSES)))
+        if k == "nist" and has_lamb_api:
+            sum_obj = {c: sum(1 for e in entries if e["class"] == c) for c in CLASSES}
+            sum_obj["total"] = len(entries)
+        else:
+            raw_s = raw_summary.get(k) or {}
+            sum_obj = {c: int(raw_s.get(c, 0)) for c in CLASSES}
+            sum_obj["total"] = int(raw_s.get("total", sum(sum_obj[c] for c in CLASSES)))
 
         seen_groups: list[str] = []
         if k == "pdg":
@@ -998,6 +1025,32 @@ def build_scoreboard_data(root: str, scoreboard_mod: Any = None) -> dict[str, An
             budget = _compute_planck_budget(entries)
             if budget:
                 ds_obj["budget"] = budget
+        if k == "nist" and has_lamb_api:
+            h_dev = scoreboard_mod.deviation_summary("NIST", scoreboard_mod.HYDROGEN_QED_LAWS, kinds=("H I",))
+            h_within = sum(1 for r in h_qed_rows if _norm_class(_val(r, "klass", "class")) == "within error")
+            hf_dev = scoreboard_mod.deviation_summary("NIST", (HF_IONIZATION_LAW,), kinds=("ionization",))
+            hf_within = sum(
+                1 for e in entries if e.get("function") == HF_IONIZATION_LAW and e.get("class") == "within error"
+            )
+            ds_obj["nist_parts"] = {
+                "hydrogen": {
+                    "count": int(h_dev["count"]),
+                    "median": float(h_dev["median"]),
+                    "within_error": int(h_within),
+                    "within_1pct": int(h_dev["within"][0]),
+                    "within_01pct": int(h_dev["within"][1]),
+                    "rms": float(h_dev["rms"]) if h_dev.get("rms") is not None else None,
+                    "unit": str(h_dev.get("unit") or ""),
+                },
+                "hf_ionization": {
+                    "count": int(hf_dev["count"]),
+                    "median": float(hf_dev["median"]),
+                    "within_error": int(hf_within),
+                    "within_1pct": int(hf_dev["within"][0]),
+                    "within_01pct": int(hf_dev["within"][1]),
+                    "unit": str(hf_dev.get("unit") or ""),
+                },
+            }
         datasets_out[k] = ds_obj
 
     return {
@@ -1017,6 +1070,25 @@ def _counts_html(ds: dict[str, Any], available: bool) -> str:
     sp = ds.get("spread") or _empty_spread()
     if not available or s.get("total", 0) == 0:
         return f"<p class='sb-counts'>{sw_html('sb.awaiting')}</p>"
+    sub_txt = sw(
+        "sb.counts_sub",
+        within=int(s.get("within error", 0)),
+        input=int(s.get("input", 0)),
+        not_yet=int(s.get("not yet", 0)),
+    )
+    parts = ds.get("nist_parts")
+    if ds.get("key") == "nist" and parts:
+        hp = parts["hydrogen"]
+        hfp = parts["hf_ionization"]
+        h_txt = sw("sb.nist_h_line", count=int(hp["count"]), med=_fmt_rel(hp["median"]), within=int(hp["within_error"]))
+        hf_txt = sw("sb.nist_hf_line", count=int(hfp["count"]), med=_fmt_pct(hfp["median"]))
+        return (
+            "<p class='sb-counts'>"
+            f"<span class='sb-counts-main'>{html.escape(h_txt)}</span>"
+            f"<span class='sb-counts-main'>{html.escape(hf_txt)}</span>"
+            f"<span class='sb-counts-sub'>{html.escape(sub_txt)}</span>"
+            "</p>"
+        )
     compared = int(sp.get("compared", 0))
     med = sp.get("median")
     if compared > 0 and med is not None:
@@ -1031,12 +1103,6 @@ def _counts_html(ds: dict[str, Any], available: bool) -> str:
         )
     else:
         main_txt = sw("sb.counts_main_none", compared=compared)
-    sub_txt = sw(
-        "sb.counts_sub",
-        within=int(s.get("within error", 0)),
-        input=int(s.get("input", 0)),
-        not_yet=int(s.get("not yet", 0)),
-    )
     return (
         "<p class='sb-counts'>"
         f"<span class='sb-counts-main'>{html.escape(main_txt)}</span>"
@@ -1108,11 +1174,6 @@ def _sb_words_dict() -> dict[str, str]:
         "lbl_ours": sw("sb.lbl_ours"),
         "lbl_dev": sw("sb.lbl_dev"),
         "lbl_cls": sw("sb.lbl_class"),
-        "ladder_planck": sw("sb.ladder_planck_break"),
-        "ladder_hub": sw("sb.ladder_hub"),
-        "ladder_atom": sw("sb.ladder_atom"),
-        "ladder_nuc": sw("sb.ladder_nuc"),
-        "ladder_ew": sw("sb.ladder_ew"),
         "pdg_sm": sw("sb.pdg_sm_title"),
         "pdg_m8": sw("sb.pdg_m8_title"),
         "pdg_b8": sw("sb.pdg_b8_title"),

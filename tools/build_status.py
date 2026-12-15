@@ -941,6 +941,25 @@ def render_nist_html(nist: dict, sb_data: dict | None = None) -> str:
         "diff": sw("st.nist_cfg_diff"),
     }, separators=(",", ":"))
     nist_sheet_link = " · <a href='../sheets/nist.html'>" + sw_html("st.nist_periodic_link") + "</a>" if nist.get("has_nist_sheet") else ""
+    nist_parts = ((sb_data or {}).get("datasets", {}).get("nist", {}) or {}).get("nist_parts")
+    cov_pct = f"{nist['coverage'] * 100:.1f}%"
+    if nist_parts:
+        hp = nist_parts["hydrogen"]
+        hfp = nist_parts["hf_ionization"]
+        nist_summary_rows = (
+            f"<tr><td>{sw_html('st.nist_h_row')}</td>"
+            f"<td class='num'>{html.escape(build_scoreboard._fmt_rel(hp['median']))} rel.</td>"
+            f"<td>{sw_html('st.nist_h_detail', within=hp['within_error'], count=hp['count'])}</td></tr>\n"
+            f"    <tr><td>{sw_html('st.nist_hf_row')}</td>"
+            f"<td class='num'>{html.escape(build_scoreboard._fmt_pct(hfp['median']))}</td>"
+            f"<td>{sw_html('st.nist_hf_detail', hf_count=hfp['count'], zmax=18, cov=cov_pct, pct='5%', w5=nist['hf_within_5pct'])}</td></tr>"
+        )
+    else:
+        nist_summary_rows = (
+            f"<tr><td>Coverage (HF)</td><td class='num'>{cov_pct}</td>"
+            f"<td>{sw_html('st.nist_cov_detail', hf=nist['hf_covered_count'], meas=nist['measured_count'], pct='5%', w5=nist['hf_within_5pct'])}</td></tr>\n"
+            f"    <tr><td>{sw_html('st.med_rel_err')}</td><td class='num'>{med_str}</td><td>{sw_html('st.nist_hf_range', zmax=18)}</td></tr>"
+        )
     body = f"""
 <header class="hero">
   <h1>{sw_html('st.nist_title')}</h1>
@@ -953,8 +972,7 @@ def render_nist_html(nist: dict, sb_data: dict | None = None) -> str:
 <div class="table-scroll"><table class="data summary-table">
   <thead><tr><th>Summary</th><th class="num">Value</th><th>Detail</th></tr></thead>
   <tbody>
-    <tr><td>Coverage (HF)</td><td class="num">{nist['coverage'] * 100:.1f}%</td><td>{sw_html('st.nist_cov_detail', hf=nist['hf_covered_count'], meas=nist['measured_count'], pct='5%', w5=nist['hf_within_5pct'])}</td></tr>
-    <tr><td>{sw_html('st.med_rel_err')}</td><td class="num">{med_str}</td><td>{sw_html('st.nist_hf_range', zmax=18)}</td></tr>
+    {nist_summary_rows}
     <tr><td>Ground configurations</td><td class="num">{nist['config_match_rate'] * 100:.1f}%</td><td>{sw_html('st.nist_cfg_detail', exact=nist['config_exact_count'], tot=nist['config_covered_count'])}</td></tr>
     <tr><td>Shell closures</td><td class="num">{len(nist['closures_measured'])}</td><td>{', '.join(str(x) for x in nist['closures_measured'])}</td></tr>
   </tbody>
@@ -1439,6 +1457,20 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
         sec_blocks.append(f"<h3><span class='num'>2.{sec_idx}</span> {sec_link}</h3><ul>{''.join(rows)}</ul>")
 
     glances_html = build_scoreboard.render_glances_section(sb_data, href_prefix="") if sb_data else ""
+    nist_parts_idx = ((sb_data or {}).get("datasets", {}).get("nist", {}) or {}).get("nist_parts")
+    nist_cfg_rate = f"{nist['config_match_rate'] * 100:.1f}%"
+    if nist_parts_idx:
+        hp_idx = nist_parts_idx["hydrogen"]
+        hfp_idx = nist_parts_idx["hf_ionization"]
+        nist_door_ps = (
+            f"<p>{sw_html('st.nist_h_card', count=hp_idx['count'], med=build_scoreboard._fmt_rel(hp_idx['median']), within=hp_idx['within_error'])}</p>\n"
+            f"    <p>{sw_html('st.nist_hf_card', hf_count=hfp_idx['count'], hf_med=build_scoreboard._fmt_pct(hfp_idx['median']), exact=nist['config_exact_count'], total=nist['config_covered_count'], rate=nist_cfg_rate)}</p>"
+        )
+    else:
+        nist_cov_pct = f"{nist['coverage'] * 100:.1f}%"
+        nist_door_ps = (
+            f"<p>{sw_html('st.nist_card', exact=nist['config_exact_count'], total=nist['config_covered_count'], rate=nist_cfg_rate, cov=nist_cov_pct, med=nist_med)}</p>"
+        )
     body = f"""
 <header class="hero">
   <h1>{sw_html('st.index_title')}</h1>
@@ -1462,7 +1494,7 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
 
   <article class="door">
     <h2>{sw_html('sb.ds_nist_title')}</h2>
-    <p>{sw_html('st.nist_card', exact=nist['config_exact_count'], total=nist['config_covered_count'], rate=f"{nist['config_match_rate'] * 100:.1f}%", cov=f"{nist['coverage'] * 100:.1f}%", med=nist_med)}</p>
+    {nist_door_ps}
     <div class="links"><a href="nist.html">{sw_html('st.nist_open')}</a> · <a href="nist.json">nist.json</a></div>
   </article>
 

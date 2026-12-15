@@ -18,7 +18,7 @@ One structure for the whole site, so menus never shift between pages.
 |---|---|
 | `⌂ physics` | homepage (no section line) |
 | `Read` | `Note · Letter · Article · Book · Questions` |
-| `Method` | `Method · Feynman diagrams · How it was made · Map · Crystal` |
+| `Method` | `Method · Feynman diagrams · How it was made · Progress · Proofs` |
 | `See` | `Holodeck · Two stars` |
 | `Sheets` | `Overview · Unskewed · A3 sheets · Big sheet` |
 | `Status` | `Overview · PDG · IAEA · NIST · CODATA · Planck` |

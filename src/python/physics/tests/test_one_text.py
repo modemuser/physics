@@ -121,9 +121,11 @@ _IGNORED_ASSIGN_NAMES = {
     "BATCH14_CAPTURES",
     "BATCH15_CAPTURES",
     "BATCH16_CAPTURES",
+    "BATCH17_CAPTURES",
     "BATCH14_ACTIONS",
     "BATCH15_ACTIONS",
     "BATCH16_ACTIONS",
+    "BATCH17_ACTIONS",
     "CODATA_INPUT_DESCRIPTIONS",
     "ROW_SLUG",
     "SI_DEFINING_NAMES",
@@ -591,6 +593,118 @@ def test_the_tick_is_lowercase_w_in_the_package() -> None:
             for m in TICK_AS_CAPITAL_W.finditer(text):
                 hits.append(f"{rel}:{line}: ...{text[max(0, m.start() - 20):m.end() + 20]!r}...")
     assert not hits, f"the tick written as capital W ({len(hits)}):\n" + "\n".join(hits[:40])
+
+
+def test_no_new_map_or_old_map_in_site_words() -> None:
+    """Site's own words (paper/site-words.tex and site builders/templates) never say 'new map' or 'old map'."""
+    pat = re.compile(r"\b(?:new|old)[-\s]+map\b", re.I)
+
+    def _clean_for_scan(s: str) -> str:
+        s = re.sub(r"\bnew\s+Map\b", " ", s)  # JavaScript Map() constructor
+        s = re.sub(r"\b[\w./-]+\.(?:json|html|py|md)\b", " ", s)
+        return s
+
+    hits: list[str] = []
+    entries = _parse_site_words_tex()
+    for k, v in entries.items():
+        if pat.search(v):
+            hits.append(f"paper/site-words.tex:{k}: {v!r}")
+
+    py_targets = [
+        ROOT / "tools" / "site_common.py",
+        ROOT / "tools" / "build_site_pages.py",
+        ROOT / "tools" / "build_scoreboard.py",
+        ROOT / "tools" / "build_status.py",
+        ROOT / "tools" / "build_sheets.py",
+        ROOT / "tools" / "build_feynman_page.py",
+        ROOT / "tools" / "claim_pages.py",
+        ROOT / "scripts" / "one_map.py",
+        ROOT / "scripts" / "crystal.py",
+    ]
+    for p in py_targets:
+        tree = ast.parse(p.read_text(encoding="utf-8"), filename=str(p))
+        doc_ids: set[int] = set()
+        for node in ast.walk(tree):
+            if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
+                if node.body and isinstance(node.body[0], ast.Expr) and isinstance(node.body[0].value, ast.Constant):
+                    doc_ids.add(id(node.body[0].value))
+        for node in ast.walk(tree):
+            if id(node) in doc_ids:
+                continue
+            if isinstance(node, ast.Constant) and isinstance(node.value, str):
+                cleaned = _clean_for_scan(node.value)
+                if pat.search(cleaned):
+                    hits.append(f"{p.relative_to(ROOT)}:{node.lineno}: {node.value[:80]!r}")
+
+    for rel in ("scripts/one_map_template.html", "scripts/crystal_template.html"):
+        p = ROOT / rel
+        for lineno, ln in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+            s = ln.strip()
+            if s.startswith(("//", "/*")):
+                continue
+            cleaned = _clean_for_scan(ln)
+            if pat.search(cleaned):
+                hits.append(f"{rel}:{lineno}: {s[:80]!r}")
+
+    assert not hits, f"'new map' / 'old map' in site words ({len(hits)}): " + "; ".join(hits[:10])
+
+
+SITE_TICK_AS_CAPITAL_W = re.compile(
+    TICK_AS_CAPITAL_W.pattern
+    + r"""|E_\{?Wa\b|\\varepsilon\(W\s+a|\bstep\s+W\b|(?<![A-Za-z\\_])W\^["']|["']W_["']"""
+)
+
+
+def test_the_tick_is_lowercase_w_in_the_site() -> None:
+    """The site's words, holodeck and builders write the tick w, never W (leaving W boson and Weyl group W alone)."""
+    py_targets = [
+        ROOT / "holodeck" / "build.py",
+        ROOT / "tools" / "site_common.py",
+        ROOT / "tools" / "build_site_pages.py",
+        ROOT / "tools" / "build_scoreboard.py",
+        ROOT / "tools" / "build_status.py",
+        ROOT / "tools" / "build_sheets.py",
+        ROOT / "tools" / "build_feynman_page.py",
+        ROOT / "tools" / "claim_pages.py",
+        ROOT / "tools" / "hypercube.py",
+        ROOT / "tools" / "paper_sheets.py",
+        ROOT / "scripts" / "webbook.py",
+        ROOT / "scripts" / "one_map.py",
+        ROOT / "scripts" / "crystal.py",
+    ]
+    text_targets = [
+        ROOT / "paper" / "site-words.tex",
+        ROOT / "holodeck" / "holodeck.js",
+        ROOT / "holodeck" / "STORYBOARD.md",
+        ROOT / "scripts" / "one_map_template.html",
+        ROOT / "scripts" / "crystal_template.html",
+    ]
+    hits: list[str] = []
+    for p in py_targets:
+        if not p.is_file():
+            continue
+        rel = p.relative_to(ROOT).as_posix()
+        for line, text in _strings_and_comments(p):
+            for m in SITE_TICK_AS_CAPITAL_W.finditer(text):
+                hits.append(f"{rel}:{line}: ...{text[max(0, m.start() - 20):m.end() + 20]!r}...")
+    for p in text_targets:
+        if not p.is_file():
+            continue
+        rel = p.relative_to(ROOT).as_posix()
+        for line, text in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+            for m in SITE_TICK_AS_CAPITAL_W.finditer(text):
+                hits.append(f"{rel}:{line}: ...{text[max(0, m.start() - 20):m.end() + 20]!r}...")
+    assert not hits, f"the tick written as capital W in site files ({len(hits)}):\n" + "\n".join(hits[:40])
+
+
+def test_no_ladder_of_scales_leftovers() -> None:
+    """The ladder of scales is gone: no sb.ladder_* side words or ladder_* builder keys remain."""
+    entries = _parse_site_words_tex()
+    bad_sw = [k for k in entries if k.startswith("sb.ladder_")]
+    assert not bad_sw, f"leftover sb.ladder_* side words: {bad_sw}"
+    bs_src = (ROOT / "tools" / "build_scoreboard.py").read_text(encoding="utf-8")
+    bad_keys = re.findall(r'["\']ladder_[a-z_]+["\']', bs_src)
+    assert not bad_keys, f"leftover ladder keys in build_scoreboard.py: {bad_keys}"
 
 
 def main() -> int:

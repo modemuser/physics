@@ -623,7 +623,7 @@
 
       ctx.fillStyle = c.fg;
       ctx.font = "600 13.5px " + c.fontUi;
-      ctx.fillText("Tick parity: " + (phase % 2 === 0 ? "even step (E_e, E_o)" : "odd step W (E_o, E_e)"), padL, 20);
+      ctx.fillText("Tick parity: " + (phase % 2 === 0 ? "even step (E_e, E_o)" : "odd step w (E_o, E_e)"), padL, 20);
       ctx.fillStyle = c.muted;
       ctx.font = "13px " + c.fontMono;
       ctx.fillText("E_e (even ticks)", padL + pw * 0.4, h - 14);
@@ -867,7 +867,7 @@
         var on = br.num > 0;
         ctx.fillStyle = on ? c.fg : c.muted;
         ctx.font = (on ? "600 " : "") + "13px " + c.fontUi;
-        ctx.fillText("W_" + d + " (b_" + d + " = " + br.num + "/" + br.den + ")", rx0, yy);
+        ctx.fillText("w_" + d + " (b_" + d + " = " + br.num + "/" + br.den + ")", rx0, yy);
 
         // Draw d cells for clock mod d
         var activeSlot = step % d;
@@ -1686,7 +1686,7 @@
 
       ctx.fillStyle = c.fg;
       ctx.font = "600 13.5px " + c.fontUi;
-      ctx.fillText("Step s = " + st.step + " / 14 (W^" + st.tick + ")", 14, 22);
+      ctx.fillText("Step s = " + st.step + " / 14 (w^" + st.tick + ")", 14, 22);
       ctx.fillStyle = c.muted;
       ctx.font = "13px " + c.fontUi;
       ctx.fillText("Empty pair: {" + st.empty.join(", ") + "}", 14, h - 14);
@@ -1726,8 +1726,8 @@
       });
 
       readout.innerHTML =
-        "<div class='hd-kv'><span>Rolling element</span><strong>R = W^" + data.rolling_power + " (order " + data.period + ")</strong></div>" +
-        "<div class='hd-kv'><span>Step s</span><strong>" + st.step + " (tick W^" + st.tick + ")</strong></div>" +
+        "<div class='hd-kv'><span>Rolling element</span><strong>R = w^" + data.rolling_power + " (order " + data.period + ")</strong></div>" +
+        "<div class='hd-kv'><span>Step s</span><strong>" + st.step + " (tick w^" + st.tick + ")</strong></div>" +
         "<div class='hd-kv'><span>Occupied (3)</span><strong>{" + st.occupied.join(", ") + "}</strong></div>" +
         "<div class='hd-kv'><span>Empty pair (2)</span><strong>{" + st.empty.join(", ") + "}</strong></div>";
     }

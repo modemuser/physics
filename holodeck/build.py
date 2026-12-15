@@ -152,7 +152,7 @@ VIEWS_META: dict[tuple[str, str], dict[str, str]] = {
         "title": sw("hd.v_time_holon_title"),
         "subtitle": sw("hd.v_time_holon_sub", **_HD_CTX),
         "guide": sw("hd.v_time_holon_guide"),
-        "formula_tex": r"$W^{30}=1$, $B=E_e+E_o=30$",
+        "formula_tex": r"$w^{30}=1$, $B=E_e+E_o=30$",
         "kind": "roots-rings",
         "mode": "coxeter",
         "data_file": "time__holon.json",
@@ -197,7 +197,7 @@ VIEWS_META: dict[tuple[str, str], dict[str, str]] = {
         "title": sw("hd.v_climb_title"),
         "subtitle": sw("hd.v_climb_sub"),
         "guide": sw("hd.v_climb_guide"),
-        "formula_tex": r"$E_8\ (W^{30}=1) \to E_9\ (1\oplus W_2\oplus W_3\oplus W_5)$ $\to E_{12}\ (3,1)$",
+        "formula_tex": r"$E_8\ (w^{30}=1) \to E_9\ (1\oplus w_2\oplus w_3\oplus w_5)$ $\to E_{12}\ (3,1)$",
         "kind": "climb-zoom",
         "mode": "climb",
         "data_file": "climb__zoom.json",
@@ -206,7 +206,7 @@ VIEWS_META: dict[tuple[str, str], dict[str, str]] = {
         "title": sw("hd.v_day_title"),
         "subtitle": sw("hd.v_day_sub"),
         "guide": sw("hd.v_day_guide"),
-        "formula_tex": r"$\daleth=\mathrm{lcm}(2,3,5)=30$, $1\oplus W_2\oplus W_3\oplus W_5$",
+        "formula_tex": r"$\daleth=\mathrm{lcm}(2,3,5)=30$, $1\oplus w_2\oplus w_3\oplus w_5$",
         "kind": "block-235",
         "mode": "block",
         "data_file": "daleth-day__waves.json",
@@ -224,7 +224,7 @@ VIEWS_META: dict[tuple[str, str], dict[str, str]] = {
         "title": sw("hd.v_rolling_title"),
         "subtitle": sw("hd.v_rolling_sub"),
         "guide": sw("hd.v_rolling_guide"),
-        "formula_tex": r"$R=W^{\gimel}W^{\daleth/5}$, $R^{15}=1$",
+        "formula_tex": r"$R=w^{\gimel}w^{\daleth/5}$, $R^{15}=1$",
         "kind": "rolling-triangle",
         "mode": "rolling",
         "data_file": "gimel-hour__waves.json",
@@ -861,7 +861,7 @@ def build_sheet_data() -> dict:
 # ---- Existing 5 views (Batch 11, preserved & enriched) ---------------------------------------------------------------
 
 def build_view_time_holon() -> dict:
-    """View 1 (#time/holon): 240 roots on 8 rings of 30 in the Coxeter plane, stepped by the tick W."""
+    """View 1 (#time/holon): 240 roots on 8 rings of 30 in the Coxeter plane, stepped by the tick w."""
     c_mat = lattice.coxeter_element()
     w_eig, v_eig = np.linalg.eig(c_mat.T.astype(float))
     k_eig = lattice.first_root_of_the_day(w_eig)

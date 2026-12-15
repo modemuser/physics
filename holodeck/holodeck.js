@@ -52,11 +52,11 @@
     };
   }
 
-  function prepCanvas(canvas, logicalW, logicalH) {
+  function prepCanvas(canvas, logicalW, logicalH, mobileH) {
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var wrapW = canvas.parentElement ? canvas.parentElement.clientWidth : logicalW;
     var targetW = Math.max(260, Math.min(logicalW, wrapW || logicalW));
-    var targetH = Math.round(targetW * (logicalH / logicalW));
+    var targetH = (mobileH && targetW < 560) ? mobileH : Math.round(targetW * (logicalH / logicalW));
     canvas.style.width = targetW + "px";
     canvas.style.height = targetH + "px";
     canvas.width = Math.round(targetW * dpr);
@@ -426,7 +426,7 @@
     var readout = document.getElementById("hd-waves-readout");
 
     function draw() {
-      var info = prepCanvas(cv, 860, 540);
+      var info = prepCanvas(cv, 860, 540, 460);
       var ctx = info.ctx;
       var w = info.w;
       var h = info.h;
@@ -473,12 +473,14 @@
         ctx.stroke();
 
         var arr = row.key === "bits" ? item.bits : item.carriers[row.key];
+        var maxAbs = 1;
+        arr.forEach(function (v) { if (Math.abs(v) > maxAbs) maxAbs = Math.abs(v); });
         if (row.key === "bits") {
           for (var t = 0; t < 30; t++) {
             var bx = plotX + t * (plotW / 30) + 2;
             var bw = Math.max(3, plotW / 30 - 4);
             var val = arr[t];
-            var bh = Math.abs(val) * amp;
+            var bh = (Math.abs(val) / maxAbs) * amp;
             ctx.fillStyle = t === tickPos ? c.warn : val >= 0 ? c.acc : c.warn;
             if (val === 0) {
               ctx.fillStyle = c.muted;
@@ -577,7 +579,7 @@
     var activeSample = data.curve[curveIdx];
 
     function draw() {
-      var info = prepCanvas(cv, 860, 420);
+      var info = prepCanvas(cv, 860, 420, 620);
       var ctx = info.ctx;
       var w = info.w;
       var h = info.h;
@@ -988,7 +990,7 @@
       ctx.setLineDash([]);
       ctx.fillStyle = c.ok;
       ctx.font = "600 13px " + c.fontUi;
-      ctx.fillText("CODATA 2022: " + data.inv_alpha_codata.toFixed(4), padL + 8, yCod - 7);
+      ctx.fillText("CODATA 2022: " + data.inv_alpha_codata.toFixed(4), Math.max(padL + 8, padL + pw - 178), yCod - 8);
 
       // Running curve
       ctx.strokeStyle = c.acc;

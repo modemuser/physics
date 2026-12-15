@@ -1,30 +1,34 @@
 \section{What erasing a bit costs}\label{erasing-a-bit}
+% Book part III b (15 Dec). The counting half is Lean (CRY-921, CRY-870); the heat half is the borrowed law
+% law_landauer_heat of physics.config (used by thermo.information.heat and .first_law; tests/thermo/test_surface_bits.py,
+% test_k_B_on_the_screen_landauer_and_link_temperature; tests/thermo/test_entropy.py, the first law).
 
-Landauer's principle, a textbook result stated here from memory, says that erasing one bit of memory gives at least $T\ln 2$ of heat to the surroundings. Here we count what erasing one bit costs, exactly, with the size of the crowd kept finite. What is ours is the exact ratios of arrangements for $B$ ticks of which $Q$ carry a bit, proved in Lean at the share $\omega = 1/3$, and the finite-size statement that one whole bit never doubles the arrangements and that two whole bits do so only from fifteen ticks. We state the arithmetic of Landauer's principle in counts and not the principle itself, and the reading that joins the two is marked as a reading.
+Landauer's principle says that erasing one bit of a memory gives at least $T\ln 2$ of heat to the surroundings~\cite{landauer1961}; it has been measured on a single colloidal particle~\cite{berut2012}. The principle has two halves. One is counting: erasing a bit halves the arrangements of the memory, and the surroundings must make up the factor two. The other joins counting to heat, $dE = k_BT\ln 2\,dH$ for $dH$ bits. Here we do the first half exactly, at finite size, on the crowd of ticks of section~\ref{crowd-temperature}, and take the second as a borrowed law, named as one.
 
 \paragraph{The ratio of arrangements}
-Take the crowd of the first section: $B$ ticks of which $Q$ carry a bit, $W(Q) = \binom{B}{Q}$ arrangements, the conserved total $E := Q$ (the one naming of this chapter, a choice), shares $\omega = Q/B$ and $\alpha = 1 - \omega$. Adding one bit multiplies the arrangements by
-
-\[\frac{\binom{B}{Q+1}}{\binom{B}{Q}} = \frac{B - Q}{Q + 1} \;\longrightarrow\; \frac{\alpha}{\omega} = e^{1/T},\]
-
-the ratio of consecutive binomial coefficients, and removing one multiplies them by about $\omega/\alpha = e^{-1/T}$; for $k$ bits the ratio lies between $(\omega/\alpha)^k\big[1 - \tfrac{k(k-1)}{2Q} - \tfrac{k(k+1)}{2(B-Q)}\big]$ and $(\omega/\alpha)^k$ \mk{CRY-858, CRY-870}. At $\omega = 1/3$ one has $e^{-1/T} = 1/2$: with $B = 3m$ and $Q = m$,
-
-\[\frac{\binom{3m}{m+1}}{\binom{3m}{m}} = \frac{2m}{m+1} < 2 \quad\text{for every } m,\]
-
-so one whole bit never doubles the number of arrangements, at any size; it does so only in the limit, where the ratio tends to $2$ \mk{CRY-921}.
+Take $B$ ticks of which $Q$ carry a bit, $W(Q) = \binom{B}{Q}$ arrangements, the conserved total $E := Q$, the number of carrying ticks, and the tick shares $\omega = Q/B$, $\alpha = 1 - \omega$. Adding one bit multiplies the arrangements by
+\[
+\frac{\binom{B}{Q+1}}{\binom{B}{Q}} = \frac{B - Q}{Q + 1} \;\longrightarrow\; \frac{\alpha}{\omega} = e^{1/T},
+\]
+and removing $k$ bits multiplies them by a factor between $(\omega/\alpha)^k\big[1 - \tfrac{k(k-1)}{2Q} - \tfrac{k(k+1)}{2(B-Q)}\big]$ and $(\omega/\alpha)^k$ \mk{L CRY-870; C CRY-858}. At $\omega = 1/3$ one has $e^{-1/T} = 1/2$, and with $B = 3m$, $Q = m$,
+\[
+\frac{\binom{3m}{m+1}}{\binom{3m}{m}} = \frac{2m}{m+1} < 2 \quad\text{for every } m,
+\]
+so one whole bit never doubles the number of arrangements, at any size; it does so only in the limit, where the ratio tends to two \mk{L CRY-921}.
 
 \paragraph{Two bits, and the fifteen ticks}
-For two added bits the ratio is $\dfrac{2m(2m-1)}{(m+1)(m+2)}$, which is at least $2$ exactly when $m \ge 5$, that is $B \ge 15$ (at $B = 15$ it is $15/7$). For $B = 3, 6, 9, 12$ no number of added bits whatever doubles the arrangements: the largest ratio of $\binom{B}{k}$ to $\binom{B}{m}$ over all $k$ is $1, \tfrac43, \tfrac32, \tfrac{28}{15}$. In the limit of many ticks the two-bit ratio tends to $4$. All of this is a theorem \mk{CRY-921}.
-
-It was first said that two whole bits double the arrangements at every finite size. The second read found that false at $B = 3, 6, 9, 12$ and corrected it to the statement above; the identity of the ratios was checked independently for all triples $(B, Q, k)$ up to $B = 40$ with every residual zero \mk{CRY-864}.
+For two added bits the ratio is
+\[
+\frac{2m(2m-1)}{(m+1)(m+2)} \;\ge\; 2 \iff m \ge 5,
+\]
+that is $B \ge 15$; at $B = 15$ it is $15/7$. For $B = 3, 6, 9, 12$ no number of added bits whatever doubles the arrangements: the largest ratio of $\binom{B}{k}$ to $\binom{B}{m}$ over all $k$ is $1, \tfrac43, \tfrac32, \tfrac{28}{15}$. In the limit of many ticks the two-bit ratio tends to four. All of this is a theorem \mk{L CRY-921}. The road had one slip: it was first said that two whole bits double the arrangements at every finite size, which is false at $B = 3, 6, 9, 12$; the identities were then checked independently for all 11440 triples $(B, Q, k)$ up to $B = 40$, with every residual nought \mk{C CRY-864}.
 
 \paragraph{What this says about erasing}
-If a count of arrangements may not fall, then erasing one bit of a memory, which halves the arrangements of the memory, must raise the arrangements of the surroundings by at least a factor $2$. That condition is the second law, which is not derived here (the section on what never returns says what the model has in its place). Given it, the counts above say the following about a bath of ticks at $\omega = 1/3$. One bit-carrying tick given to the bath raises its arrangements by $2 - 2/(m+1)$, never by $2$ at a finite size and by $2$ in the limit. Two ticks suffice only from fifteen ticks. And with $E := Q$ and $1/T = \ln 2$ at this share, the energy of one bit-carrying tick is $1 = T\ln 2$: Landauer's bound is met by one bit-carrying tick in the limit of many ticks; at a finite size one tick falls short, and two suffice only from fifteen ticks \mk{CRY-858, CRY-921, CRY-864}. This is a reading of the counts; the records state the theorems and not the principle. Where this share sits in the metric of the chapter on gravity is a separate matter: $\omega = 1/3$ is $N = \alpha/\omega = 2$, that is $u = -1/3$ in $N = (1-u)/(1+u)$, a place with a clock rate of $2$, not the flat place $N = 1$ where $1/T = \ln N = 0$ \mk{CRY-858}. The table is therefore the table of a crowd at a place of that potential, and not a statement about empty space.
+Suppose a count of arrangements may not fall; that is the second law, open in the package (section~\ref{no-return}). Then erasing one bit of a memory, which halves its arrangements, must at least double the arrangements of the surroundings. For a bath of ticks at $\omega = 1/3$ the counts above say exactly what that takes. One carrying tick given to the bath raises its arrangements by $2 - 2/(m+1)$: never by two at a finite size, by two in the limit. Two carrying ticks suffice from fifteen ticks up \mk{L CRY-921}. With $E := Q$ and $1/T = \ln 2$ at this share, one carrying tick is the energy $1 = T\ln 2$: Landauer's bound is met by one carrying tick in the limit of many ticks, and at a finite size one tick falls short \mk{L CRY-921; C CRY-858, CRY-864}.
 
-\paragraph{What is not shown}
-Only counts are treated. No dynamics that erases a bit is given, and the principle of Landauer is not derived; the record says that the count of arrangements being an entropy with a temperature is the crowd reading and no more \mk{CRY-921}. The exact table is for the share $1/3$ only; the bounds of the first section hold for every share. That $E$ is the number of bit-carrying ticks is a choice of what is conserved, and a different conserved total would give a different temperature.
+The heat half is borrowed: the package's setting \texttt{law\_landauer\_heat}, $dE = k_BT\ln 2\,dH$, counted once in our ledger (appendix~\ref{app:ledger}), with $k_B = 1$ the unit. The observer's price of a bit, $\epsilon = k_BT\ln 2$, a given of the package, fixes the implied temperature $T = \epsilon/(k_B\ln 2)$, and the first law $dE = T\,dS$ holds with it \mk{C CRY-NEW-271, CRY-NEW-501}. What the ledger asks for, so that the law is no longer borrowed, is an energy per bit from $E_8$ itself.
 
-\paragraph{What is shown, and what is not}
-Proved in Lean: adding one whole bit to $B = 3m$ ticks with $Q = m$ multiplies the arrangements by $2m/(m+1) < 2$ for every $m$, two bits by $2m(2m-1)/((m+1)(m+2))$, which is at least $2$ only for $B \ge 15$, and no number of added bits doubles them for $B = 3, 6, 9, 12$; these ratios tend to $2$ and to $4$ as $m$ grows. Counting only: Landauer's interpretation, a dynamics of erasure and the second law are not shown in the Lean file \mk{L CRY-921}. The bound on the ratio on removing $k$ bits holds for every $B$, $Q$ and $k$ \mk{L CRY-870, CRY-858}. The identities, the bound and the corrected statement were reproduced by an independent script for all 11440 triples up to $B = 40$ with every residual zero; the earlier statement that two whole bits double the arrangements at every finite size was wrong at $B = 3, 6, 9, 12$ and is corrected \mk{C CRY-864, CRY-858}. The reading that the energy of one bit-carrying tick is $T\ln 2$ rests on the second law as its condition and on the choice $E := Q$ \mk{R CRY-858, CRY-921, CRY-864}.
+Where the share $1/3$ sits in the clock of the chapter on gravity is a separate matter: $\omega = 1/3$ is $N = \alpha/\omega = 2$, $u = -1/3$, a place whose clock runs at twice the far rate, not the flat place $N = 1$ where $1/T = \ln N = 0$ \mk{C CRY-858}. The table is the table of a crowd at a place of that potential.
 
-What stays open: Landauer's principle itself and any dynamics that erases; the exact table at shares other than $1/3$; and the second law that the reading takes as its condition.
+\paragraph{What is open}
+A dynamics that erases a bit: only counts are treated here. The exact table at shares other than one third; the bounds of section~\ref{crowd-temperature} hold at every share. The energy of a carrying tick: that the conserved total is the number of carrying ticks is the choice $E := Q$, and another conserved total would give another temperature. And the second law that the counting half takes as its condition.

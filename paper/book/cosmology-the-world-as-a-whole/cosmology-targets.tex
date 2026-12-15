@@ -1,14 +1,41 @@
-\section{The standard cosmology as named targets: Friedmann's equations, Hubble's law, the Jeans length, the hot early universe and dark energy, stated and checked as textbook forms, not yet reached from the construction}\label{cosmology-targets}
+\section{The standard cosmology as named targets}\label{cosmology-targets}
+% Book part III b (15 Dec). Each target with its test or its state. Expected failures: tests/spacetime/test_cosmos.py::
+% test_target_the_hubble_constant_from_the_package_is_plancks; tests/test_scoreboard.py::
+% test_target_every_planck_parameter_comes_from_the_package_within_its_error (appendix B, groups "The Hubble constant"
+% and "The data sets"). Reached: tests/spacetime/test_jacobson.py::test_lambda_is_de_sitters_horizon,
+% tests/spacetime/test_horizons.py::test_gibbons_hawking_de_sitter_against_the_count.
 
-The standard cosmology is on the map as named targets, not as results. Twelve named boxes state its laws: the two Friedmann equations with continuity; the redshift and Hubble's law; a conditional bound on a beginning; dust with a cosmological constant tending to de Sitter; decoupling; acceleration; an axion as cold dust; the sphaleron ratio $28/79$; the Jeans split; the Chandrasekhar threshold; a plateau of inflation \mk{CRY-079, CRY-081, CRY-131, CRY-132, CRY-133, CRY-134, CRY-135, CRY-136, CRY-138, CRY-139, CRY-140, CRY-141}.
+The standard cosmology is on our map as named targets. Its laws were stated on the old map as Lean specifications, on the continuum's templates or on a net of 864 places put in, and were later set aside as statements of the targets, since none is reached from the storeys; their archives are parked \mk{CRY-482, CRY-491, CRY-506, CRY-512}. What is missing is the source of the expansion: no scale factor $a(t)$ comes out of the construction. The stretch above $E_9$ is an isometry, not an expansion, and an even background of counts is no cosmological constant (section~\ref{what-the-stretch-is-not}). Two of the targets are now failing tests of the package, and two horizon laws of de Sitter's space are reached. We list each target with its state.
 
-The redshift law and the criterion for acceleration are typical of them:
+\paragraph{Reached}
+\begin{itemize}
+\item \emph{De Sitter's horizon.} Einstein's equations from local horizons leave $\Lambda$ as a constant of integration, read off de Sitter's horizon as $\Lambda = 3H^2 = 3(2\pi T_{\rm GH})^2$; Gibbons and Hawking's temperature $T_{\rm GH} = H/2\pi$~\cite{gibbons1977} and their entropy, the horizon's area over four, are reached on the package's reader and count (section~\ref{local-horizons}) \mk{C CRY-NEW-426, CRY-NEW-414}. The value of $\Lambda$ is not.
+\item \emph{The Hubble sphere of a flat universe is a dark sphere}, $r_s = c/H$, exactly (section~\ref{universe-count}) \mk{C CRY-NEW-348}.
+\end{itemize}
 
-\[1 + z = \frac{a_o}{a_e}, \qquad \ddot a > 0 \iff w < -\tfrac13 .\]
+\paragraph{Failing tests that state the target}
+\begin{itemize}
+\item \emph{The Hubble constant}, Planck~2018~\cite{planck2020}, Table~2: from the package's $N\alpha_G^2 = 16\beth$ and the machine's $\alpha_G = 2^{-127}$ it comes out $1.6$ standard errors low (section~\ref{universe-count}, appendix~\ref{app:not-reached}) \mk{P CRY-NEW-352}.
+\item \emph{Every parameter of Planck~2018's Table~2} from the package within its 68 per cent limits: of the table's parameters only $H_0$ is compared, and missed (appendix~\ref{app:not-reached}).
+\end{itemize}
 
-Each is proven in Lean as a specification of its target, on the continuum's templates or a lattice of 864 sites that is put in. Each was later demoted to open, because none is derived from the construction. The archives of their put-ins are parked \mk{CRY-482, CRY-491, CRY-506, CRY-512}.
+\paragraph{Named targets with no content yet}
+Each was stated on the old map and set aside; none has a test in the package.
+\begin{itemize}
+\item \emph{Friedmann's equations} with continuity~\cite{friedmann1922,lemaitre1927} \mk{CRY-079}.
+\item \emph{The redshift and Hubble's law}~\cite{hubble1929,lemaitre1927}, $v = H_0 d$, and with them the criterion for acceleration of the item below,
+\[
+1 + z = \frac{a_o}{a_e}, \qquad \ddot a > 0 \iff w < -\tfrac13 ,
+\]
+\mk{CRY-081, CRY-136}. The cold start gives the redshift as a ratio of rulers and the temperature of radiation as $T = T_0(1 + z)$ (section~\ref{cold-start}) \mk{H CRY-1398; C CRY-1570}, with no scale factor of its own.
+\item \emph{A beginning}, as a conditional bound on the past \mk{CRY-131}; the start in the machine is one event, and the horizon problem does not arise there (section~\ref{cold-start}) \mk{C CRY-2047}.
+\item \emph{Dust with a cosmological constant tending to de Sitter} \mk{CRY-132}, and \emph{acceleration}~\cite{riess1998,perlmutter1999} \mk{CRY-134}. No history of the shares tried decelerates and then accelerates (section~\ref{cold-start}) \mk{C CRY-1570}.
+\item \emph{Decoupling and the microwave sky}~\cite{penzias1965,smoot1992} \mk{CRY-133}.
+\item \emph{The baryon asymmetry}, with the sphaleron ratio $28/79$ \mk{CRY-138}.
+\item \emph{The Jeans length}~\cite{jeans1902} \mk{CRY-139} and \emph{Chandrasekhar's threshold}~\cite{chandrasekhar1931} \mk{CRY-140}.
+\item \emph{An axion as cold dust} \mk{CRY-135} and \emph{a plateau of inflation}~\cite{starobinsky1980,guth1981} \mk{CRY-141}.
+\item \emph{Two pure numbers}: the cosmological constant in Planck units, $\Lambda\,\ell_{\rm Pl}^2$, and the ratios $\eta_B$ and $\Omega_{\rm DM}/\Omega_b$ \mk{CRY-356, CRY-357}.
+\end{itemize}
 
-What is missing is the source of the expansion. The construction does not yet supply a scale factor $a(t)$. The stretch above E9 is an isometry, not an expansion, and an even background of counts is no cosmological constant (the section on what the stretch is not). Two pure numbers of cosmology wait with the constants: $\Lambda\,\ell_{\rm Pl}^2$, and the ratios $\eta_B$ and $\Omega_{\rm DM}/\Omega_b$ \mk{CRY-356, CRY-357}.
-
-
-\paragraph{What stays open.} A source of expansion from the construction; until one is found these stay named targets (see the section on what the stretch is not).
+\paragraph{What is open}
+A source of expansion from the construction. Until one is found, these stay named targets, and each, when it is taken up, becomes a test that states it before any physics is written for it.

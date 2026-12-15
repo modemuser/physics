@@ -37,6 +37,7 @@ SIDES: dict[str, str] = {
     "physics.particles.family_ladder": "application",  # per-family invariants of place and hand; the mass law on them (run 2604)
     "physics.modem.rolling_triangle": "application",  # the rolling of colour and ring; reads the families' table (mixing, family_ladder) (run 2608)
     "physics.particles.koide_table": "application",   # the families' circulant with a diagonal: Koide's table (run 2609)
+    "physics.particles.neutrino_table": "application",  # Koide's table at the neutrinos' own pairs (ring|L0): the splitting ratio
     "physics.scoreboard": "application",   # the five data sets against the package: reads every side
     "physics.particles.colour_table": "application",  # Koide's table on family x colour, and the clock of two (run 2610)
     "physics.particles.angle_guesses": "application", # guesses for the quark angles from the sides, with their chance

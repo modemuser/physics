@@ -4056,5 +4056,41 @@
   "records": [],
   "runs": [],
   "note": "Expected failure: SU(3) colour triplets appear in the E8 root decomposition, but no QCD beta function or running strong coupling alpha_s(M_Z) is derived."
+ },
+ {
+  "id": "H-171",
+  "name": "GIM mechanism and absence of tree-level FCNC",
+  "kind": "root",
+  "module": "physics.gauge.flavor",
+  "test": "src/python/physics/tests/established/test_est_generations.py::test_target_H_171_gim_mechanism",
+  "tier": 2,
+  "source": "S. L. Glashow, J. Iliopoulos, and L. Maiani, 'Weak Interactions with Lepton-Hadron Symmetry', Phys. Rev. D 2, 1285-1292 (1970), doi:10.1103/PhysRevD.2.1285 (Crossref checked).",
+  "statement": "Unitarity of the weak quark mixing matrix forces tree-level flavour-changing neutral currents to vanish and suppresses loop FCNCs by quark mass-squared differences.",
+  "cost": "months",
+  "source_status": "checked",
+  "cites": [],
+  "state": "hollow",
+  "records": [],
+  "runs": [],
+  "note": "Expected failure: three generations appear in the E8/E9 decomposition, but no unitary CKM weak-current matrix or neutral-current suppression is derived."
+ },
+ {
+  "id": "H-172",
+  "name": "Kobayashi-Maskawa CP violation and the Jarlskog invariant",
+  "kind": "root",
+  "module": "physics.gauge.flavor",
+  "test": "src/python/physics/tests/established/test_est_generations.py::test_target_H_172_kobayashi_maskawa_jarlskog",
+  "tier": 1,
+  "source": "M. Kobayashi and T. Maskawa, 'CP-Violation in the Renormalizable Theory of Weak Interaction', Prog. Theor. Phys. 49, 652-657 (1973), doi:10.1143/PTP.49.652; C. Jarlskog, Phys. Rev. Lett. 55, 1039-1042 (1985), doi:10.1103/PhysRevLett.55.1039; J = 3.12 +0.13 -0.12 e-5 (PDG RPP 2024, p. 275) (Crossref checked).",
+  "statement": "Three quark generations allow one irreducible weak CP-violating phase measured by the Jarlskog invariant J = Im(V_us V_cb V_ub* V_cs*), matching PDG 2024 within uncertainty.",
+  "cost": "months",
+  "source_status": "checked",
+  "cites": [
+   "kobayashi1973"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": [],
+  "note": "Expected failure: related to H-097 (quark mixing); no derived CKM phase or Jarlskog invariant J exists."
  }
 ]

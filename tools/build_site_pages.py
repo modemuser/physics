@@ -21,6 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src", "python"))
 
+import build_scoreboard  # noqa: E402
 from physics import config  # noqa: E402
 from site_common import (  # noqa: E402
     MATHJAX_HEAD,
@@ -323,7 +324,7 @@ def _tex_prose_to_html(tex: str) -> str:
         if m.start() > pos:
             seg = txt[pos:m.start()].replace("---", "—").replace("--", "–").replace(r"\,", " ")
             out.append(html.escape(seg))
-        inner = m.group(1).replace(r"\,", " ")
+        inner = m.group(1)
         out.append(f"\\({html.escape(inner)}\\)")
         pos = m.end()
     if pos < len(txt):
@@ -333,14 +334,14 @@ def _tex_prose_to_html(tex: str) -> str:
 
 
 def _note_opening_html(root: str) -> str:
-    note_path = os.path.join(root, "paper", "note.tex")
-    if not os.path.isfile(note_path):
+    """Read paper/abstract.tex (the one abstract), drop % comment lines, and render paragraphs to HTML."""
+    abs_path = os.path.join(root, "paper", "abstract.tex")
+    if not os.path.isfile(abs_path):
         return ""
-    raw = open(note_path, encoding="utf-8").read()
-    m = re.search(r"\\begin\{quote\}(?:\\small)?(.*?)\\end\{quote\}", raw, re.S)
-    if not m:
-        return ""
-    return _tex_prose_to_html(m.group(1))
+    raw = open(abs_path, encoding="utf-8").read()
+    lines = [ln for ln in raw.splitlines() if not ln.lstrip().startswith("%")]
+    paras = [p.strip() for p in re.split(r"\n\s*\n", "\n".join(lines).strip()) if p.strip()]
+    return "".join(f"<p>{_tex_prose_to_html(p)}</p>" for p in paras)
 
 
 def _method_summary_lines(root: str, limit: int = 4) -> list[tuple[str, str]]:
@@ -809,8 +810,15 @@ def build_homepage_data(root: str, site_dir: str) -> dict:
             is_miss=True,
         ))
 
+    sb_path = os.path.join(site_dir, "status", "scoreboard.json")
+    if os.path.isfile(sb_path):
+        sb_data = json.load(open(sb_path, encoding="utf-8"))
+    else:
+        sb_data = build_scoreboard.build_scoreboard_data(root)
+
     return {
         "note_opening_html": _note_opening_html(root),
+        "scoreboard": sb_data,
         "method_lines": _method_summary_lines(root, limit=4),
         "reaches_measured": reaches_measured,
         "reaches_lean": reaches_lean,
@@ -894,10 +902,12 @@ def build_index(root: str, site_dir: str) -> None:
     body = f"""
 <header class="hero">
   <h1>{html.escape(SITE_TITLE)}</h1>
-  <p class="lead">{html.escape(SITE_SUBTITLE)}</p>
-  <p class="home-lead">{data['note_opening_html']}</p>
+  <p class="hero-subtitle">{html.escape(SITE_SUBTITLE)}</p>
+  <div class="home-lead">{data['note_opening_html']}</div>
   <p class="meta-line">Version <code>{html.escape(ver)}</code> · Unreviewed work in progress · <a href="{SITE_BASE_URL}/"><code>{SITE_BASE_URL}/</code></a></p>
 </header>
+
+{build_scoreboard.render_glances_section(data['scoreboard'])}
 
 <section id="reaches">
   <h2><span class="num">1</span> What it reaches</h2>

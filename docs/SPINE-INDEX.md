@@ -4,7 +4,7 @@
 
 The new map by subject: the spine's chapters and sections (`registry/headlines.json`), the claims each cites, and the records filed under it (rung = the section's short title, or a line in `registry/sections/crystal.json`). Old-map records are indexed only, from `registry/sections/old-map.json`.
 
-2475 records on the new map; 2475 filed under a section, 0 under no section yet; 0 unfiled. Marks as in MAP.md.
+2486 records on the new map; 2486 filed under a section, 0 under no section yet; 0 unfiled. Marks as in MAP.md.
 
 # Part: I. What is counted: E8
 
@@ -814,7 +814,7 @@ Old map: 18 records; none cited by the spine.
 
 ### Generations on the ring of five: anomalies single out three places; the turn itself keeps five, E7's turn three (`generations-on-a-ring`, HL-29; rung: Generations on a ring)
 
-Claims cite: `CRY-1108`, `CRY-1109`, `CRY-1110`, `CRY-1111`, `CRY-1142`, `CRY-1143`, `CRY-1144`, `CRY-1153`, `CRY-1154`, `CRY-1167`, `CRY-1181`, `CRY-1548`, `CRY-1567`, `CRY-1642`, `CRY-1580`, `CRY-1534`, `CRY-1682`, `CRY-1040`, `CRY-NEW-75`, `CRY-NEW-83`, `CRY-NEW-84`, `CRY-NEW-102`.
+Claims cite: `CRY-1108`, `CRY-1109`, `CRY-1110`, `CRY-1111`, `CRY-1142`, `CRY-1143`, `CRY-1144`, `CRY-1153`, `CRY-1154`, `CRY-1167`, `CRY-1181`, `CRY-1548`, `CRY-1567`, `CRY-1642`, `CRY-1580`, `CRY-1534`, `CRY-1682`, `CRY-1040`, `CRY-NEW-75`, `CRY-NEW-83`, `CRY-NEW-84`, `CRY-NEW-102`, `CRY-NEW-420`, `CRY-NEW-422`, `CRY-NEW-423`, `CRY-NEW-425`.
 
 **Lean** (11)
 
@@ -830,7 +830,7 @@ Claims cite: `CRY-1108`, `CRY-1109`, `CRY-1110`, `CRY-1111`, `CRY-1142`, `CRY-11
 - ■ `CRY-1580` 2026-12-07 In Lean: the element of E8's Weyl group that carries the tick W onto the turn with the hub left out sends the day vector to the hub's weight
 - ■ `CRY-1642` 2026-12-06 In Lean: CRY-1567's element, a word of 33 simple reflections, keeps E8's form, maps the 240 roots into themselves and carries the tick's-fra
 
-**Computed** (13)
+**Computed** (17)
 
 - ▣ `CRY-696` 2026-12-01 The cycle of the three alike copies is the family cycle of the helix, the same element; every island's copy matrix is a circulant in it plus (not cited by the section)
 - ▣ `CRY-1108` 2026-12-04 Generations and the storeys' turns: in the tick's frame the ring of five is acted on by the three storeys' clocks as a swap (E6's clock of t
@@ -845,6 +845,10 @@ Claims cite: `CRY-1108`, `CRY-1109`, `CRY-1110`, `CRY-1111`, `CRY-1142`, `CRY-11
 - ▣ `CRY-1567` 2026-12-07 One table, two dictionaries: an element of E8's Weyl group carries the tick's-frame labels onto the older labels with colour, weak isospin, 
 - ▣ `CRY-1729` 2026-12-06 Six other places a three could sit, each with what was tried and what was not: the hub's triality (960 lattice maps, none keeps the five), t (not cited by the section)
 - ▣ `CRY-NEW-84` 2026-12-12 s0, s7, s8 generate S4 = W(A3) acting as all 24 permutations of the four copies
+- ▣ `CRY-NEW-420` 2026-12-15 The two triangles from the side: through the tick's carriers colour lies wholly on the carrier of three (share 2) and the family A2 wholly o
+- ▣ `CRY-NEW-422` 2026-12-15 The family triangle seen from the side is Koide's wheel in form, exactly: each left kind is a triangle x + lambda_j with its centre x off th
+- ▣ `CRY-NEW-423` 2026-12-15 Place and hand on the families: through shares the set-aside place and the hand label the three families (the pair (screen share of lambda_j
+- ▣ `CRY-NEW-425` 2026-12-15 The triangle rolling in the pentagon: the colour turn times the ring step is R = W^10 W^6 = W^16 = W^15 W, the tick with its clock of two si
 
 **Open questions and leads** (1)
 
@@ -1158,7 +1162,7 @@ Old map: 20 records; none cited by the spine.
 
 ### The observer's angle: a count read as an arc (`observer-angle`, HL-36; rung: The observer's angle)
 
-Claims cite: `BOT-126`, `BOT-343`, `BOT-273`, `BOT-133`, `CRY-708`, `CRY-674`, `CRY-843`, `CRY-784`, `CRY-1018`, `CRY-974`, `CRY-1281`, `CRY-1288`, `CRY-1301`, `CRY-NEW-40`, `CRY-NEW-76`, `CRY-NEW-77`, `CRY-NEW-78`, `CRY-NEW-79`, `CRY-NEW-80`, `CRY-NEW-81`, `CRY-NEW-82`, `CRY-NEW-89`, `CRY-NEW-90`, `CRY-NEW-91`, `CRY-NEW-92`, `CRY-NEW-93`, `CRY-NEW-94`, `CRY-NEW-95`, `CRY-NEW-96`, `CRY-NEW-97`, `CRY-NEW-98`, `CRY-NEW-99`, `CRY-NEW-103`, `CRY-NEW-415`, `CRY-NEW-418`.
+Claims cite: `BOT-126`, `BOT-343`, `BOT-273`, `BOT-133`, `CRY-708`, `CRY-674`, `CRY-843`, `CRY-784`, `CRY-1018`, `CRY-974`, `CRY-1281`, `CRY-1288`, `CRY-1301`, `CRY-NEW-40`, `CRY-NEW-76`, `CRY-NEW-77`, `CRY-NEW-78`, `CRY-NEW-79`, `CRY-NEW-80`, `CRY-NEW-81`, `CRY-NEW-82`, `CRY-NEW-89`, `CRY-NEW-90`, `CRY-NEW-91`, `CRY-NEW-92`, `CRY-NEW-93`, `CRY-NEW-94`, `CRY-NEW-95`, `CRY-NEW-96`, `CRY-NEW-97`, `CRY-NEW-98`, `CRY-NEW-99`, `CRY-NEW-103`, `CRY-NEW-415`, `CRY-NEW-418`, `CRY-NEW-421`.
 
 **Lean** (3)
 
@@ -1166,7 +1170,7 @@ Claims cite: `BOT-126`, `BOT-343`, `BOT-273`, `BOT-133`, `CRY-708`, `CRY-674`, `
 - ■ `CRY-1018` 2026-12-04 In Lean: the 2/9 of the hub is a number of the diagram. For E8 the hub's fundamental coweight omega_4 = (10, 15, 20, 30, 24, 18, 12, 6) has 
 - ■ `CRY-1288` 2026-12-06 In Lean: ln N = -2 phi, the crowd's entropy H(omega) = ln 2 - ln cos theta - phi sin theta, N = k/(B - k) at phi_k, alpha omega = 2/9 iff u 
 
-**Computed** (17)
+**Computed** (18)
 
 - ▣ `CRY-245` 2026-11-28 Where the 2/9 sits among composites: the share product is 2/9 exactly for a proton-shaped or neutron-shaped triple spread over three differe (not cited by the section)
 - ▣ `CRY-674` 2026-12-01 Exploration: the signed count per family step exists as exact structure: the helix of the three families P~ = t_theta P = s_theta s_9 P with
@@ -1185,6 +1189,7 @@ Claims cite: `BOT-126`, `BOT-343`, `BOT-273`, `BOT-133`, `CRY-708`, `CRY-674`, `
 - ▣ `CRY-NEW-98` 2026-12-12 The march in the boost plane: E9's march saturates at a frame's depth; E_n's day deepens by 30 ln lambda
 - ▣ `CRY-NEW-415` 2026-12-15 One shared turn: every 2 pi of the package reads one given, the full turn (config 'turn', alphabet.turn), with i its quarter turn e^(i turn/
 - ▣ `CRY-NEW-418` 2026-12-15 Every pi is a fraction of the one turn: no math/numpy/sympy/mpmath/scipy pi and no typed 3.14159 in the package (an AST guard, each spelling
+- ▣ `CRY-NEW-421` 2026-12-15 One shared i, e and phi, each at its storey: the i is the chronon's quaternion unit (alphabet.i, from Hamilton's product in whole numbers, e
 
 **By hand and readings** (1)
 
@@ -2143,7 +2148,7 @@ Old map: 0 records; none cited by the spine.
 
 ### CHSH at Tsirelson's bound on the eight links, and the chain from the event of two through the modem to E12's directions (`bell`, HL-58; rung: Bell)
 
-Claims cite: `CRY-735`, `CRY-100`, `CRY-097`, `CRY-650`, `QUA-122`, `CRY-857`, `CRY-860`, `CRY-874`, `CRY-875`, `CRY-866`, `CRY-1056`, `CRY-1095`, `CRY-2037`, `CRY-2038`, `CRY-2058`, `CRY-2059`.
+Claims cite: `CRY-735`, `CRY-100`, `CRY-097`, `CRY-650`, `QUA-122`, `CRY-857`, `CRY-860`, `CRY-874`, `CRY-875`, `CRY-866`, `CRY-1056`, `CRY-1095`, `CRY-2037`, `CRY-2038`, `CRY-2058`, `CRY-2059`, `CRY-NEW-429`.
 
 **Lean** (8)
 
@@ -2156,7 +2161,7 @@ Claims cite: `CRY-735`, `CRY-100`, `CRY-097`, `CRY-650`, `QUA-122`, `CRY-857`, `
 - ■ `CRY-874` 2026-12-02 In Lean: every real orthogonal step V has a quarter turn J = A(-A^2)^{-1/2}, A = (V - V^T)/2, on the part where V is not +-1: J^2 = -1, J^T 
 - ■ `CRY-875` 2026-12-02 In Lean: Bell on the light band with the one i. On a cube axis the light band of the walk is the image of (1 - Rev)/2; on it the quarter tur
 
-**Computed** (16)
+**Computed** (17)
 
 - ▣ `CRY-296` 2026-11-28 Signed Tits-walk interference and 16D Weil-Clifford CHSH test: Tits signs give 92.25% L_1 cancellation at k=10 (zero exact cancellations up  (not cited by the section)
 - ▣ `CRY-650` 2026-12-01 Bell's inequality on the framework's own light: the helicity state (|-,-> +- |+,+>)/sqrt2 is forced by J_z = 0 and definite source parity, n
@@ -2174,6 +2179,7 @@ Claims cite: `CRY-735`, `CRY-100`, `CRY-097`, `CRY-650`, `QUA-122`, `CRY-857`, `
 - ▣ `CRY-2050` 2026-12-10 The observer's settings are free of the pair's hidden ripples exactly until their meeting histories touch; after contact a small closed plat (not cited by the section)
 - ▣ `CRY-2092` 2026-12-10 Bell's theorem on the amplitude machine, narrowed not evaded: with one i the difference output of the event of two is the singlet for any tw (not cited by the section)
 - ▣ `CRY-2094` 2026-12-10 Taking out the one i: with one i per pair or one per chronon, independent sources combine over the reals and Renou's test is capped at 7.660 (not cited by the section)
+- ▣ `CRY-NEW-429` 2026-12-15 The singlet's correlation -a.b on the package's own objects: the reading along n is A_n = -L(e_x) R(n) on whole-number chronon tables, with 
 
 **Put in or adopted** (2)
 
@@ -2760,7 +2766,7 @@ Old map: 22 records; none cited by the spine.
 
 ### The black sphere: the limit in which the lapse vanishes, the clock a ratio of whole counts, the far time diverging for the smooth profile, a massive body turning back outside it, and whether a place fills open (`dark-holes`, HL-73; rung: The limit u to 1)
 
-Claims cite: `CRY-739`, `CRY-1175`, `CRY-1259`, `CRY-1262`, `CRY-791`, `CRY-1264`, `CRY-1269`, `CRY-1261`, `CRY-1302`, `CRY-1306`, `CRY-1232`, `CRY-1263`, `CRY-1266`, `CRY-1272`, `CRY-1279`, `CRY-1307`, `WAL-051`, `WAL-050`, `CRY-1593`, `CRY-1670`, `CRY-NEW-414`.
+Claims cite: `CRY-739`, `CRY-1175`, `CRY-1259`, `CRY-1262`, `CRY-791`, `CRY-1264`, `CRY-1269`, `CRY-1261`, `CRY-1302`, `CRY-1306`, `CRY-1232`, `CRY-1263`, `CRY-1266`, `CRY-1272`, `CRY-1279`, `CRY-1307`, `WAL-051`, `WAL-050`, `CRY-1593`, `CRY-1670`, `CRY-NEW-414`, `CRY-NEW-424`, `CRY-NEW-426`.
 
 **Lean** (13)
 
@@ -2778,7 +2784,7 @@ Claims cite: `CRY-739`, `CRY-1175`, `CRY-1259`, `CRY-1262`, `CRY-791`, `CRY-1264
 - ■ `CRY-1593` 2026-12-07 In Lean: whole counts E >= 0 and Q > 0 give u = (Q - E)/(Q + E) <= 1, and u > 1 would need a negative share; the areal radius R = rho psi^2 
 - ■ `CRY-1670` 2026-12-06 In Lean, batch 26's two statements as one, in the paper's u: whole counts give u <= 1 and u > 1 needs a negative share; at u = 1 the share a
 
-**Computed** (40)
+**Computed** (42)
 
 - ▣ `CRY-610` 2026-12-01 Negative: the one-place horizon's entropy, temperature and first law do not pin T/W (not cited by the section)
 - ▣ `CRY-1232` 2026-12-05 Two uniform bodies below the limit, brought together: the summed excess first reaches 1 near each centre for compact bodies, along the whole
@@ -2820,6 +2826,8 @@ Claims cite: `CRY-739`, `CRY-1175`, `CRY-1259`, `CRY-1262`, `CRY-791`, `CRY-1264
 - ▣ `CRY-1444` 2026-12-07 With a whole-number budget B = 100 the last active place sits at x = 8.50, just outside M/2 = 8; a falling detector reads vacuum (2e-4) down (not cited by the section)
 - ▣ `CRY-1453` 2026-12-07 On the static ruler chain light slows only to 1/4 and a pair's meeting rate to 0.266 at u = 1, so nothing stops there; two chi closing at tw (not cited by the section)
 - ▣ `CRY-NEW-414` 2026-12-15 Horizons as published targets, a chapter of tests on the package's own clock and ruler: S = A/4 from dM = T d(eta A) at R = 2M (Bekenstein, 
+- ▣ `CRY-NEW-424` 2026-12-15 Hawking from the crowd, evaporation and the Page curve: along outgoing light the crowd's ln(alpha/omega) runs at kappa = 1/(4M); continued t
+- ▣ `CRY-NEW-426` 2026-12-15 Einstein's equations from local horizons (Jacobson 1995) on the package's objects: S = A/4 from shell counts; Unruh's temperature from the r
 
 **By hand and readings** (3)
 
@@ -2857,9 +2865,9 @@ Old map: 151 records; cited by the spine: `WAL-050`, `WAL-051`.
 
 ### A light walker bound to a fixed heavy one has hydrogen's shells and the dipole rule (`first-atom`, HL-74; rung: The first atom)
 
-Claims cite: `CRY-1569`, `CRY-1631`, `CRY-2071`, `CRY-2070`, `CRY-2077`, `CRY-2078`, `CRY-2079`, `CRY-2072`, `CRY-NEW-6`, `CRY-NEW-7`, `CRY-NEW-8`, `CRY-NEW-34`, `CRY-NEW-53`, `CRY-NEW-108`, `CRY-NEW-106`, `CRY-NEW-110`, `CRY-NEW-111`, `CRY-NEW-116`, `CRY-NEW-117`, `CRY-NEW-118`, `CRY-NEW-119`, `CRY-NEW-120`, `CRY-NEW-121`, `CRY-NEW-122`, `CRY-NEW-123`, `CRY-NEW-124`, `CRY-NEW-126`, `CRY-NEW-128`, `CRY-NEW-22`, `CRY-NEW-23`, `CRY-NEW-24`, `CRY-NEW-25`, `CRY-NEW-26`, `CRY-NEW-27`, `CRY-NEW-28`, `CRY-NEW-29`, `CRY-NEW-30`, `CRY-NEW-31`, `CRY-NEW-32`.
+Claims cite: `CRY-1569`, `CRY-1631`, `CRY-2071`, `CRY-2070`, `CRY-2077`, `CRY-2078`, `CRY-2079`, `CRY-2072`, `CRY-NEW-6`, `CRY-NEW-7`, `CRY-NEW-8`, `CRY-NEW-34`, `CRY-NEW-53`, `CRY-NEW-108`, `CRY-NEW-106`, `CRY-NEW-110`, `CRY-NEW-111`, `CRY-NEW-116`, `CRY-NEW-117`, `CRY-NEW-118`, `CRY-NEW-119`, `CRY-NEW-120`, `CRY-NEW-121`, `CRY-NEW-122`, `CRY-NEW-123`, `CRY-NEW-124`, `CRY-NEW-126`, `CRY-NEW-128`, `CRY-NEW-22`, `CRY-NEW-23`, `CRY-NEW-24`, `CRY-NEW-25`, `CRY-NEW-26`, `CRY-NEW-27`, `CRY-NEW-28`, `CRY-NEW-29`, `CRY-NEW-30`, `CRY-NEW-31`, `CRY-NEW-32`, `CRY-NEW-430`.
 
-**Computed** (41)
+**Computed** (42)
 
 - ▣ `CRY-1569` 2026-12-07 The first atom on the net: a light walker bound to a fixed heavy one by the net's own kernel has hydrogen's shells: the states with angular 
 - ▣ `CRY-1706` 2026-12-06 The first atom's states sorted by the net's three mirrors: shells of 1, 1 + 3 and 9 with the signs of s, p and d states; <2p_z|z|1s> = 0.41  (not cited by the section)
@@ -2902,6 +2910,7 @@ Claims cite: `CRY-1569`, `CRY-1631`, `CRY-2071`, `CRY-2070`, `CRY-2077`, `CRY-20
 - ▣ `CRY-NEW-34` 2026-12-12 Free-walk zero-frequency Green kernel K = 1/(2 lambda) with physics.light charges reproduces hydrogen 1, 1/4, 1/9 and Lyman/Balmer ratios [also: body-and-light, interactions]
 - ▣ `CRY-NEW-53` 2026-12-12 Atom shapes from forward-walked densities: lithium and helium clouds
 - ▣ `CRY-NEW-108` 2026-12-12 The recoil from a coupled two-body walk: the reduced mass exact on the net
+- ▣ `CRY-NEW-430` 2026-12-15 Fock's sphere in the package: stereographic projection of momentum space sends hydrogen's momentum-space Coulomb equation to the sphere's La
 
 **By hand and readings** (2)
 
@@ -3330,7 +3339,7 @@ Old map: 1 records; none cited by the spine.
 
 ### Koide's relation from three balanced mixings round a triangle (`lepton-masses`, HL-76; rung: The charged-lepton masses)
 
-Claims cite: `CRY-664`, `CRY-725`, `CRY-708`, `CRY-703`, `CRY-732`, `CRY-731`, `CRY-709`, `CRY-843`, `CRY-841`, `CRY-846`, `CRY-853`, `CRY-1513`, `CRY-1514`, `CRY-1517`, `CRY-1519`, `CRY-1555`, `CRY-1571`, `CRY-1574`, `CRY-1603`, `CRY-1604`, `CRY-1589`, `CRY-NEW-38`, `CRY-NEW-39`, `CRY-NEW-42`, `CRY-NEW-43`, `CRY-NEW-54`, `CRY-NEW-55`, `CRY-NEW-68`, `CRY-NEW-69`, `CRY-NEW-71`, `CRY-NEW-72`, `CRY-NEW-101`, `CRY-NEW-161`.
+Claims cite: `CRY-664`, `CRY-725`, `CRY-708`, `CRY-703`, `CRY-732`, `CRY-731`, `CRY-709`, `CRY-843`, `CRY-841`, `CRY-846`, `CRY-853`, `CRY-1513`, `CRY-1514`, `CRY-1517`, `CRY-1519`, `CRY-1555`, `CRY-1571`, `CRY-1574`, `CRY-1603`, `CRY-1604`, `CRY-1589`, `CRY-NEW-38`, `CRY-NEW-39`, `CRY-NEW-42`, `CRY-NEW-43`, `CRY-NEW-54`, `CRY-NEW-55`, `CRY-NEW-68`, `CRY-NEW-69`, `CRY-NEW-71`, `CRY-NEW-72`, `CRY-NEW-101`, `CRY-NEW-161`, `CRY-NEW-427`, `CRY-NEW-428`.
 
 **Lean** (6)
 
@@ -3341,7 +3350,7 @@ Claims cite: `CRY-664`, `CRY-725`, `CRY-708`, `CRY-703`, `CRY-732`, `CRY-731`, `
 - ■ `CRY-909` 2026-12-03 In Lean: counted against a body's own steps the mass ratios and Koide's relation are the same at every potential and speed; counted against  (not cited by the section)
 - ■ `CRY-1604` 2026-12-07 In Lean: a vector with rational coordinates in the plane of a triangle lattice has a rational squared tangent of its angle, (p_1 + 2 p_2)^2/
 
-**Computed** (41)
+**Computed** (43)
 
 - ▣ `CRY-648` 2026-12-01 Exploration: Koide's circulant against the tower's own objects: with a P-invariant vacuum E8's coupling is exactly the circulant at (a, delt (not cited by the section)
 - ▣ `CRY-654` 2026-12-01 Exploration: a phase for the family coupling and how copies and links are joined: the affine node of E12 is the one mixer, the family A3 and (not cited by the section)
@@ -3384,6 +3393,8 @@ Claims cite: `CRY-664`, `CRY-725`, `CRY-708`, `CRY-703`, `CRY-732`, `CRY-731`, `
 - ▣ `CRY-NEW-42` 2026-12-12 Electron masses in closed form under the lifted tick
 - ▣ `CRY-NEW-43` 2026-12-12 Down quark equals electron, per colour (m_d = m_e)
 - ▣ `CRY-NEW-72` 2026-12-12 How much of each Higgs-shaped root the screen can hold: one sequence shifted by two golden layers
+- ▣ `CRY-NEW-427` 2026-12-15 Koide's wheel is the families' table with a diagonal, and the package builds it: every Hermitian table commuting with the family cycle P is 
+- ▣ `CRY-NEW-428` 2026-12-15 Colour and the clock of two on the quarks' table: the tables commuting with the family cycle P and the colour cycle C on the nine cells (fam
 
 **Put in or adopted** (1)
 

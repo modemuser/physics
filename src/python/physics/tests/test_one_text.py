@@ -7,7 +7,7 @@ wording decision is made by editing the .tex, nowhere else.
     test_title_file_defines_title_and_subtitle      paper/title.tex defines \\worktitle and \\worksubtitle
     test_every_level_takes_its_title_from_it        each level \\input{title} and sets \\title from the two macros
     test_no_copy_of_the_abstract_outside_latex      the abstract's sentences appear in no source outside paper/
-    test_no_copy_of_the_title_outside_latex         TARGET: the site reads the title from paper/title.tex (next site batch)
+    test_no_copy_of_the_title_outside_latex         the site and tools read paper/title.tex, no typed copy outside paper/
 """
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ import re
 import sys
 from pathlib import Path
 
-from physics.tests.targets import expected_failure, run_module
+from physics.tests.targets import run_module
 
 ROOT = Path(__file__).resolve().parents[4]          # the repository (this file is src/python/physics/tests/)
 PAPER = ROOT / "paper"
@@ -91,8 +91,6 @@ def test_no_copy_of_the_abstract_outside_latex() -> None:
     assert not bad, f"copies of the abstract outside paper/: {bad}"
 
 
-@expected_failure("tools/site_common.py and scripts/one_map_template.html still type the title and subtitle; "
-                  "the site reading paper/title.tex is the next site batch")
 def test_no_copy_of_the_title_outside_latex() -> None:
     for name in ("worktitle", "worksubtitle"):
         held = _holders(_macro(name))

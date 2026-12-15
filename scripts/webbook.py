@@ -75,9 +75,16 @@ def balanced(s, i):
         if d == 0: return i
     raise ValueError('unbalanced')
 
+def _read_input_tex(name: str) -> str:
+    txt = open(f'{root}/paper/{name}.tex', encoding='utf-8').read()
+    if name == 'abstract':
+        txt = '\n'.join(ln for ln in txt.splitlines() if not ln.lstrip().startswith('%')) + '\n'
+    return txt
+
+
 def inline_inputs(tex):
-    """The book inputs one file per section (paper/book/...): pandoc gets them inlined."""
-    return re.sub(r'^\\input\{([^}]+)\}', lambda m: inline_inputs(open(f'{root}/paper/{m.group(1)}.tex').read()), tex, flags=re.M)
+    """The book inputs one file per section (paper/book/...), plus title and abstract: pandoc gets them inlined."""
+    return re.sub(r'^[ \t]*\\input\{([^}]+)\}', lambda m: inline_inputs(_read_input_tex(m.group(1))), tex, flags=re.M)
 
 LEVELS = [('note', 'Note', 'note.html'), ('letter', 'Letter', 'letter.html'), ('article', 'Article', 'article.html'), ('book', 'Book', 'book.html')]
 
@@ -97,6 +104,19 @@ def pre(tex):
     tex = re.sub(r'^\\input\{levels\}\s*$', '', tex, flags=re.M)
     tex = re.sub(r'\\levels\{(\w+)\}', levels_line, tex)
     tex = inline_inputs(tex)
+    title_macros: dict[str, str] = {}
+    for macro in ('worktitle', 'worksubtitle'):
+        m_macro = re.search(rf'^\\newcommand\{{\\{macro}\}}\{{(.*)\}}[ \t]*$', tex, flags=re.M)
+        if m_macro:
+            title_macros[macro] = m_macro.group(1).strip()
+        else:
+            t_raw = open(f'{root}/paper/title.tex', encoding='utf-8').read()
+            m_fb = re.search(rf'^\\newcommand\{{\\{macro}\}}\{{(.*)\}}[ \t]*$', t_raw, flags=re.M)
+            if m_fb:
+                title_macros[macro] = m_fb.group(1).strip()
+    tex = re.sub(r'^\\newcommand\{\\(?:worktitle|worksubtitle)\}.*$', '', tex, flags=re.M)
+    for macro, val in title_macros.items():
+        tex = re.sub(rf'\\{macro}(?![a-zA-Z])', lambda _m, v=val: v, tex)
     tex = re.sub(r'^\\newcommand\{\\(mk|blank)\}.*$', '', tex, flags=re.M)
     # the PDF's restyled headings (\renewcommand\section{\@startsection...}) hide the headings from pandoc: drop them
     tex = re.sub(r'\\renewcommand\\(?:sub)*(?:section|paragraph)(?=\{)', lambda m: '\\WBDROPDEF', tex)
@@ -541,16 +561,16 @@ def beat_heads():
 if __name__ == '__main__':
     if '--beat-heads' in sys.argv: beat_heads(); sys.exit(0)
     ensure_svgs()
-    build('note.tex', 'note.html', 'note', 'Gravity, the quantum and the atom from one ratio of counts: the note')
-    build('letter.tex', 'letter.html', 'letter', 'The Exceptional Universe: the letter')
-    build('article.tex', 'article.html', 'article', 'The Exceptional Universe: the article')
+    build('note.tex', 'note.html', 'note', f'{site_common.SITE_TITLE}: the note')
+    build('letter.tex', 'letter.html', 'letter', f'{site_common.SITE_TITLE}: the letter')
+    build('article.tex', 'article.html', 'article', f'{site_common.SITE_TITLE}: the article')
     if HOLO:
-        build('article.tex', 'article-illustrated.html', 'article-illustrated', 'The Exceptional Universe: the article, illustrated')
+        build('article.tex', 'article-illustrated.html', 'article-illustrated', f'{site_common.SITE_TITLE}: the article, illustrated')
         n_ill, n_all = illustrate('article-illustrated.html', 'article-illustrated.html')
-    if os.path.exists(root + '/paper/book.tex'): build('book.tex', 'book.html', 'book', 'The Exceptional Universe: the book')
-    if os.path.exists(root + '/paper/questions.tex'): build('questions.tex', 'questions.html', 'questions', 'The Exceptional Universe: questions and answers')
+    if os.path.exists(root + '/paper/book.tex'): build('book.tex', 'book.html', 'book', f'{site_common.SITE_TITLE}: the book')
+    if os.path.exists(root + '/paper/questions.tex'): build('questions.tex', 'questions.html', 'questions', f'Questions and answers — {site_common.SITE_TITLE}')
     if os.path.exists(root + '/METHOD.md'): build('METHOD.md', 'method.html', 'method', f'Method — {site_common.SITE_TITLE}')
-    if os.path.exists(root + '/HOW-IT-WAS-MADE.md'): build('HOW-IT-WAS-MADE.md', 'how-it-was-made.html', 'made', 'The Exceptional Universe: how this was made')
+    if os.path.exists(root + '/HOW-IT-WAS-MADE.md'): build('HOW-IT-WAS-MADE.md', 'how-it-was-made.html', 'made', f'How this was made — {site_common.SITE_TITLE}')
     print('wrote site/: note.html, letter.html, article.html' + (f', article-illustrated.html ({n_ill} of {n_all} beats on the stage)' if HOLO else '') + (', book.html' if os.path.exists(root + '/paper/book.tex') else '')
           + (', questions.html' if os.path.exists(root + '/paper/questions.tex') else '')
           + (', method.html' if os.path.exists(root + '/METHOD.md') else ''))

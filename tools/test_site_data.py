@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import collections
 import glob
+import html
 import json
 import math
 import os
@@ -21,6 +22,7 @@ from physics.atoms import measured as AM, valence as AV  # noqa: E402
 from physics.atoms.field import hartree_fock as HF  # noqa: E402
 from physics.modem import lens  # noqa: E402
 from physics.nuclei import chart as NC, measured as NM  # noqa: E402
+from physics.tests.targets import expected_failure  # noqa: E402
 from site_common import SITE_SUBTITLE, SITE_TITLE  # noqa: E402
 
 
@@ -250,6 +252,8 @@ def check_titles(site_dir: str) -> None:
         os.path.join("status", "iaea.html"),
         os.path.join("status", "nist.html"),
         os.path.join("status", "pdg.html"),
+        os.path.join("status", "codata.html"),
+        os.path.join("status", "planck.html"),
         os.path.join("sheets", "index.html"),
         os.path.join("sheets", "cheatsheet.html"),
         os.path.join("sheets", "cheatsheet-big.html"),
@@ -267,8 +271,73 @@ def check_titles(site_dir: str) -> None:
     assert SITE_SUBTITLE in idx_txt, "index.html missing SITE_SUBTITLE"
 
 
+def _parse_title_tex_macros() -> tuple[str, str]:
+    raw = open(os.path.join(ROOT, "paper", "title.tex"), encoding="utf-8").read()
+    accents = {r'\"o': "ö", r'\"{o}': "ö", r'\"a': "ä", r'\"u': "ü", r"\'e": "é"}
+
+    def _clean(val: str) -> str:
+        for k, v in accents.items():
+            val = val.replace(k, v)
+        return re.sub(r"\s+", " ", val).strip()
+
+    m_t = re.search(r"\\newcommand\{\\worktitle\}\{(.*?)\}\s*$", raw, re.M)
+    m_s = re.search(r"\\newcommand\{\\worksubtitle\}\{(.*?)\}\s*$", raw, re.M)
+    assert m_t and m_s, "paper/title.tex missing \\worktitle or \\worksubtitle"
+    return _clean(m_t.group(1)), _clean(m_s.group(1))
+
+
+def check_abstract_and_title_from_latex(site_dir: str) -> None:
+    """Items 1 & 2: title, subtitle and abstract come from paper/title.tex and paper/abstract.tex only."""
+    import build_site_pages as bsp
+
+    tex_title, tex_subtitle = _parse_title_tex_macros()
+    assert SITE_TITLE == tex_title, (SITE_TITLE, tex_title)
+    assert SITE_SUBTITLE == tex_subtitle, (SITE_SUBTITLE, tex_subtitle)
+
+    sc_src = re.sub(r"\s+", " ", open(os.path.join(ROOT, "tools", "site_common.py"), encoding="utf-8").read())
+    om_tpl = re.sub(r"\s+", " ", open(os.path.join(ROOT, "scripts", "one_map_template.html"), encoding="utf-8").read())
+    assert tex_title not in sc_src and tex_subtitle not in sc_src, "tools/site_common.py still types title/subtitle"
+    assert tex_title not in om_tpl and tex_subtitle not in om_tpl, "scripts/one_map_template.html still types title/subtitle"
+
+    abs_raw = open(os.path.join(ROOT, "paper", "abstract.tex"), encoding="utf-8").read()
+    abs_lines = [ln for ln in abs_raw.splitlines() if not ln.lstrip().startswith("%")]
+    abs_paras = [p.strip() for p in re.split(r"\n\s*\n", "\n".join(abs_lines).strip()) if p.strip()]
+    assert len(abs_paras) >= 5, f"expected multiple paragraphs in paper/abstract.tex, got {len(abs_paras)}"
+
+    rendered_abs = bsp._note_opening_html(ROOT)
+    assert rendered_abs.strip(), "homepage abstract rendered empty"
+    assert "% claim:" not in rendered_abs and "% number:" not in rendered_abs and "% not yet:" not in rendered_abs
+    assert "\\input{abstract}" not in rendered_abs
+    for p_tex in abs_paras:
+        p_html = bsp._tex_prose_to_html(p_tex)
+        assert p_html in rendered_abs, f"missing abstract paragraph in rendered HTML: {p_html[:60]}"
+
+    idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
+    m_lead = re.search(r"<div class=[\"']home-lead[\"']>(.*?)</div>", idx_txt, re.S)
+    assert m_lead, "index.html missing <div class='home-lead'>...</div> for rendered abstract"
+    assert m_lead.group(1).strip() == rendered_abs.strip(), "index.html intro does not equal rendered paper/abstract.tex"
+
+    for lvl in ("note", "letter", "article", "book"):
+        fp = os.path.join(site_dir, f"{lvl}.html")
+        txt = open(fp, encoding="utf-8").read()
+        head_title = txt.split("</title>", 1)[0]
+        assert tex_title in head_title, f"{lvl}.html <title> missing worktitle"
+        assert "The Exceptional Universe" not in head_title, f"{lvl}.html <title> still has old title"
+        assert "\\worktitle" not in txt and "\\worksubtitle" not in txt, f"{lvl}.html has unexpanded title macros"
+        assert f'<h1 class="title">{html.escape(tex_title)}</h1>' in txt or tex_title in txt.split("</article>", 1)[0], f"{lvl}.html missing worktitle h1"
+        assert tex_subtitle in txt.split("</article>", 1)[0], f"{lvl}.html missing worksubtitle"
+        m_q = re.search(r"<blockquote>(.*?)</blockquote>", txt, re.S)
+        assert m_q, f"{lvl}.html missing blockquote abstract"
+        q_body = m_q.group(1)
+        assert "\\input{abstract}" not in q_body, f"{lvl}.html has unresolved \\input{{abstract}}"
+        assert "% claim:" not in q_body and "% number:" not in q_body and "% not yet:" not in q_body
+        plain_q = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", q_body))
+        assert "We continue the Dynkin diagram" in plain_q and "What we put in is counted once." in plain_q, f"{lvl}.html abstract incomplete"
+
+
 def check_front_page(site_dir: str) -> None:
     idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
+    assert f'<p class="hero-subtitle">{html.escape(SITE_SUBTITLE)}</p>' in idx_txt, "index.html missing .hero-subtitle"
     putin_count = sum(1 for s in config.SETTINGS.values() if s.kind == "put in")
     assert f"{putin_count} put in" in idx_txt, putin_count
     assert "Put in / adopted" not in idx_txt
@@ -287,6 +356,11 @@ def check_front_page(site_dir: str) -> None:
     for sec_id in ("id=\"reaches\"", "id=\"misses\"", "id=\"method\"", "id=\"counts\""):
         assert sec_id in idx_txt, sec_id
     site_css = open(os.path.join(site_dir, "site.css"), encoding="utf-8").read()
+    assert ".hero .hero-subtitle" in site_css
+    m_sub = re.search(r"\.hero \.hero-subtitle\s*\{([^}]*)\}", site_css)
+    assert m_sub, "site.css missing .hero .hero-subtitle rule"
+    sub_rule = m_sub.group(1)
+    assert "font-style: italic" in sub_rule and "var(--muted)" in sub_rule, sub_rule
     assert ".result-list" in site_css and ".result-entry" in site_css
     assert ".table-scroll" in site_css
     assert "grid-template-columns: minmax(0, 1fr)" in site_css
@@ -378,7 +452,7 @@ def check_nav(site_dir: str) -> None:
     assert n > 0, "no pages in site/"
     assert not probs, f"{len(probs)} menu problem(s), e.g. " + "; ".join(probs[:5])
     # the status pages' own sub-links are one secondary line under the title, not a second menu
-    for name in ("index", "iaea", "nist", "pdg"):
+    for name in ("index", "iaea", "nist", "pdg", "codata", "planck"):
         page = open(os.path.join(site_dir, "status", f"{name}.html"), encoding="utf-8").read()
         assert page.count("<p class='subnav'>") == 1, name
         assert page.index("<h1>") < page.index("<p class='subnav'>"), name
@@ -396,7 +470,8 @@ def check_nav(site_dir: str) -> None:
                     "crystal.html", "crystal-old.html", "holodeck/index.html", "sheets/index.html",
                     "sheets/cheatsheet.html", "sheets/cheatsheet-big.html", "sheets/hypercube.html",
                     "sheets/pdg.html", "sheets/nist.html", "status/index.html", "status/pdg.html",
-                    "status/nist.html", "status/iaea.html", "claims/index.html"):
+                    "status/nist.html", "status/iaea.html", "status/codata.html", "status/planck.html",
+                    "claims/index.html"):
             p = os.path.join(td, rel)
             os.makedirs(os.path.dirname(p), exist_ok=True)
             open(p, "w", encoding="utf-8").write("<html></html>")
@@ -484,6 +559,131 @@ def check_cited(site_dir: str) -> None:
         assert any("book.html#bell" in p for p in check_cited_addresses(td))
 
 
+def check_scoreboard_contract(site_dir: str) -> None:
+    """Item 4 contract tests: five glances, categorical classes, editions from package, drill-down and anchors."""
+    import build_scoreboard as bs
+    from site_common import SITE_CSS
+
+    class _MockScoreboard:
+        @staticmethod
+        def table():
+            return [
+                {"data set": "iaea", "entry": "He-4", "Z": 2, "N": 2, "group": "Z=2 (He)",
+                 "measured": 28.2957, "uncertainty": 0.0001, "ours": 28.2957, "class": "input",
+                 "sigma": 0.0, "relative": 0.0, "test": "nuclei/test_chart.py::test_helium4", "unit": "MeV", "section": "nuclei"},
+                {"data set": "iaea", "entry": "Fe-56", "Z": 26, "N": 30, "group": "Z=26 (Fe)",
+                 "measured": 492.2595, "uncertainty": 0.002, "ours": 492.41, "class": "close",
+                 "sigma": 75.0, "relative": 0.0003, "test": "nuclei/test_chart.py::test_chart", "unit": "MeV", "section": "nuclei"},
+                {"data set": "nist", "entry": "H (Z=1)", "Z": 1, "group": "Elements",
+                 "measured": 13.5984, "uncertainty": 1e-11, "ours": 13.598, "class": "within error",
+                 "sigma": 0.5, "relative": 3e-5, "test": "test_site_status.py::test_nist_status_matches_package", "unit": "eV", "section": "atom"},
+                {"data set": "nist", "entry": "H I n=2 (2p 1/2)", "group": "Hydrogen levels",
+                 "measured": 0.25, "uncertainty": 1e-7, "ours": 0.250003, "class": "close",
+                 "sigma": 30.0, "relative": 1.2e-5, "test": "light/test_kernel.py::test_hydrogen_levels_and_lines_from_light_kernel", "unit": "B1", "section": "atom"},
+                {"data set": "pdg", "entry": "m_mu/m_e", "group": "leptons",
+                 "measured": 206.76828, "uncertainty": 5e-6, "ours": 206.76926, "class": "close",
+                 "sigma": 196.0, "relative": 4.7e-6, "test": "particles/test_koide_table.py::test_T3_the_lepton_mass_ratios", "unit": "", "section": "masses"},
+                {"data set": "pdg", "entry": "m_u", "group": "quarks",
+                 "measured": 2.16, "uncertainty": 0.07, "ours": None, "class": "not yet",
+                 "sigma": None, "relative": None, "test": "particles/test_colour_table.py::test_T2_the_up_quark_ratios", "unit": "MeV", "section": "masses"},
+                {"data set": "codata", "entry": "fine-structure constant", "group": "universal",
+                 "measured": 0.0072973525643, "uncertainty": 1.1e-12, "ours": 0.00729735256, "class": "input",
+                 "sigma": 0.0, "relative": 0.0, "test": "test_config.py::test_put_ins_and_constants_live_in_config", "unit": "", "section": "alpha"},
+                {"data set": "codata", "entry": "proton-electron mass ratio", "group": "atomic",
+                 "measured": 1836.152673426, "uncertainty": 3.2e-8, "ours": 1840.0, "class": "missed",
+                 "sigma": 1.2e8, "relative": 0.0021, "test": "test_one_text.py::test_title_file_defines_title_and_subtitle", "unit": "", "section": "nuclei"},
+                {"data set": "planck", "entry": "H0", "group": "Base LCDM",
+                 "measured": 67.66, "uncertainty": 0.42, "ours": None, "class": "not yet",
+                 "sigma": None, "relative": None, "test": "spacetime/test_jacobson.py::test_einstein_from_horizons", "unit": "km/(Mpc s)", "section": "gravity"},
+            ]
+
+        @staticmethod
+        def summary():
+            return {
+                "iaea": {"within error": 0, "close": 1, "missed": 0, "input": 1, "not yet": 0, "total": 2},
+                "nist": {"within error": 1, "close": 1, "missed": 0, "input": 0, "not yet": 0, "total": 2},
+                "pdg": {"within error": 0, "close": 1, "missed": 0, "input": 0, "not yet": 1, "total": 2},
+                "codata": {"within error": 0, "close": 0, "missed": 1, "input": 1, "not yet": 0, "total": 2},
+                "planck": {"within error": 0, "close": 0, "missed": 0, "input": 0, "not yet": 1, "total": 1},
+            }
+
+    sb_data = bs.build_scoreboard_data(ROOT, scoreboard_mod=_MockScoreboard)
+    assert sb_data["available"] is True
+    assert tuple(sb_data["classes"]) == bs.CLASSES
+    assert tuple(sb_data["order"]) == bs.DATASETS
+    mock_rows = _MockScoreboard.table()
+    mock_sum = _MockScoreboard.summary()
+    for ds in bs.DATASETS:
+        ds_obj = sb_data["datasets"][ds]
+        assert len(ds_obj["entries"]) == mock_sum[ds]["total"]
+        assert ds_obj["summary"] == mock_sum[ds]
+        raw_ds = [r for r in mock_rows if r["data set"] == ds]
+        for ent, raw in zip(ds_obj["entries"], raw_ds):
+            assert ent["entry"] == raw["entry"]
+            assert ent["class"] == raw["class"]
+            assert ent["measured"] == raw["measured"]
+            assert ent["uncertainty"] == raw["uncertainty"]
+            assert ent["ours"] == raw["ours"]
+            assert ent["sigma"] == raw["sigma"]
+            assert ent["relative"] == raw["relative"]
+            assert ent["test"] == raw["test"]
+
+    glances_html = bs.render_glances_section(sb_data)
+    assert 'id="where-it-stands"' in glances_html
+    assert glances_html.count('class="sb-legend"') == 1
+    leg_block = glances_html.split('class="sb-legend"', 1)[1].split("</div>", 1)[0]
+    leg_pos = [leg_block.index(c) for c in bs.CLASSES]
+    assert leg_pos == sorted(leg_pos), f"legend classes out of fixed order: {leg_pos}"
+    for ds in bs.DATASETS:
+        assert f'href="status/{ds}.html"' in glances_html
+        panel_html = bs.render_dataset_scoreboard_panel(sb_data, ds)
+        for ent in sb_data["datasets"][ds]["entries"]:
+            assert f'id="{html.escape(ent["anchor"])}"' in panel_html
+
+    from physics import codata
+    from physics.particles import measured as PM
+    from physics.spacetime import measured as SM
+    assert codata.edition() in glances_html
+    assert str(PM.summaries()[0]["edition"]) in glances_html
+    assert "NIST" in glances_html and "IAEA" in glances_html and "Planck 2018" in glances_html
+    assert "Paper VI, Table 2" in glances_html and "2023-10-18" in glances_html
+
+    assert "--sb-within:" in SITE_CSS and "--sb-notyet:" in SITE_CSS
+    assert '@media (max-width: 640px)' in SITE_CSS and "grid-auto-flow: column" in SITE_CSS
+    assert "view-transition-name" in glances_html
+
+    idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
+    assert 'id="where-it-stands"' in idx_txt
+    assert idx_txt.index('id="where-it-stands"') < idx_txt.index('id="reaches"')
+    for ds in bs.DATASETS:
+        assert f'href="status/{ds}.html"' in idx_txt
+        assert os.path.isfile(os.path.join(site_dir, "status", f"{ds}.html"))
+
+
+@expected_failure("physics.scoreboard is not on site0 yet (being added on cloud)")
+def check_scoreboard_live() -> None:
+    """Target (Item 4): live site/status/scoreboard.json and glances match physics.scoreboard directly."""
+    import build_scoreboard as bs
+    from physics import scoreboard
+
+    site_dir = os.path.join(ROOT, "site")
+    sb = json.load(open(os.path.join(site_dir, "status", "scoreboard.json"), encoding="utf-8"))
+    assert sb["available"] is True
+    live_summary = scoreboard.summary()
+    live_rows = list(scoreboard.table())
+    idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
+    for ds in bs.DATASETS:
+        assert sb["datasets"][ds]["summary"]["total"] == live_summary[ds]["total"]
+        assert len(sb["datasets"][ds]["entries"]) == live_summary[ds]["total"]
+        assert f'href="status/{ds}.html"' in idx_txt
+        page_txt = open(os.path.join(site_dir, "status", f"{ds}.html"), encoding="utf-8").read()
+        for r in live_rows:
+            rds = r.get("data set") or r.get("dataset") or r.get("data_set")
+            if rds == ds:
+                anchor = bs.entry_anchor(r["entry"])
+                assert f'id="{html.escape(anchor)}"' in page_txt or f"id='{html.escape(anchor)}'" in page_txt
+
+
 def main() -> int:
     site_dir = os.path.join(ROOT, "site")
     check_sheets(site_dir)
@@ -491,12 +691,17 @@ def main() -> int:
     check_nist(site_dir)
     check_pdg_open_history(site_dir)
     check_titles(site_dir)
+    check_abstract_and_title_from_latex(site_dir)
     check_method(site_dir)
     check_front_page(site_dir)
     check_homepage_cards(site_dir)
     check_claims_theme(site_dir)
     check_nav(site_dir)
     check_cited(site_dir)
+    check_scoreboard_contract(site_dir)
+    out = check_scoreboard_live()
+    if isinstance(out, str) and out.startswith("expected failure"):
+        print("xfail check_scoreboard_live --", out[len("expected failure: "):])
     print("test_site_data: all site JSON data matches physics package and registry.")
     return 0
 

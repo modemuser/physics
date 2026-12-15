@@ -585,6 +585,15 @@ body.hd-in-cell .hd-depth-rail {
   font-size: 15px;
 }
 
+.hd-koide-other-ctl {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  padding-left: 0.55rem;
+  border-left: 1px solid var(--line);
+}
+
 /* Smooth depth climb transitions when stepping up/down storeys */
 @keyframes hdZoomDeeper {
   from { opacity: 0.55; transform: scale(0.965); }

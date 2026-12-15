@@ -28,6 +28,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src", "python"))
 
+import build_scoreboard  # noqa: E402
 from physics import config  # noqa: E402
 from physics.atoms import measured as AM, valence as AV  # noqa: E402
 from physics.atoms.field import hartree_fock as HF  # noqa: E402
@@ -788,7 +789,7 @@ def _iaea_prices_note(iaea: dict) -> tuple[str, str]:
     return full_note, short_note
 
 
-def render_iaea_html(iaea: dict) -> str:
+def render_iaea_html(iaea: dict, sb_data: dict | None = None) -> str:
     bins_rows = "".join(
         f"<tr><td>{html.escape(b['label'])}</td>"
         f"<td class='num'>{b['count']}</td>"
@@ -822,6 +823,7 @@ def render_iaea_html(iaea: dict) -> str:
   <p class="lead">Computed binding energy from <code>physics.nuclei.chart</code> against IAEA measured ground states (<code>physics.nuclei.measured</code>).</p>
   <p class="meta-line">Data: <a href="iaea.json">iaea.json</a></p>
 </header>
+{build_scoreboard.render_dataset_scoreboard_panel(sb_data, "iaea") if sb_data else ""}
 
 <div class="table-scroll"><table class="data summary-table">
   <thead><tr><th>Summary</th><th class="num">Value</th><th>Detail</th></tr></thead>
@@ -911,7 +913,7 @@ def render_iaea_html(iaea: dict) -> str:
     return render_page(f"IAEA status — {SITE_TITLE}", body)
 
 
-def render_nist_html(nist: dict) -> str:
+def render_nist_html(nist: dict, sb_data: dict | None = None) -> str:
     med_str = f"{nist['median_rel_err'] * 100:.1f}%" if nist["median_rel_err"] is not None else "n/a"
 
     h_rows = "".join(
@@ -941,6 +943,7 @@ def render_nist_html(nist: dict) -> str:
   <p class="lead">Ground configurations (<code>physics.atoms.valence</code>), shell closures, and Hartree–Fock first ionization energies (<code>Z ≤ 18</code>, Coulomb and α put in) against NIST data.</p>
   <p class="meta-line">Data: <a href="nist.json">nist.json</a></p>
 </header>
+{build_scoreboard.render_dataset_scoreboard_panel(sb_data, "nist") if sb_data else ""}
 
 <div class="table-scroll"><table class="data summary-table">
   <thead><tr><th>Summary</th><th class="num">Value</th><th>Detail</th></tr></thead>
@@ -1180,7 +1183,7 @@ def _pdg_status_badge(status: str) -> str:
     return f"<span class='badge {cls}'>{html.escape(status)}</span>"
 
 
-def render_pdg_html(pdg: dict, root: str = ROOT) -> str:
+def render_pdg_html(pdg: dict, root: str = ROOT, sb_data: dict | None = None) -> str:
     rows = pdg.get("rows") or []
     missing = pdg.get("missing") or []
     no_val = pdg.get("no_pdg_value") or []
@@ -1317,6 +1320,7 @@ def render_pdg_html(pdg: dict, root: str = ROOT) -> str:
   <p class="lead">Comparisons evaluated by <code>physics.particles.pdg_views</code> against PDG 2026 summary tables (<code>physics.particles.measured</code>). Off rows stay on purpose.</p>
   <p class="meta-line">Data: <a href="pdg.json">pdg.json</a> · <a href="../sheets/pdg.json">sheets/pdg.json</a></p>
 </header>
+{build_scoreboard.render_dataset_scoreboard_panel(sb_data, "pdg") if sb_data else ""}
 
 <div class="table-scroll"><table class="data summary-table">
   <thead><tr><th>Summary</th><th class="num">Value</th><th>Detail</th></tr></thead>
@@ -1360,7 +1364,37 @@ def render_pdg_html(pdg: dict, root: str = ROOT) -> str:
     return render_page(f"PDG status — {SITE_TITLE}", body, mathjax=True)
 
 
-def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, history: list[dict], ver: str) -> str:
+def render_codata_html(sb_data: dict) -> str:
+    ds = sb_data["datasets"]["codata"]
+    s = ds["summary"]
+    body = f"""
+<header class="hero">
+  <h1>CODATA fundamental constants</h1>
+  {status_subnav("codata")}
+  <p class="lead">Fundamental physical constants from <code>physics.codata</code> ({html.escape(ds['edition'])}), grouped by kind against <code>physics.scoreboard</code>.</p>
+  <p class="meta-line">Data: <a href="scoreboard.json">scoreboard.json</a> · Entries: {s['total']}</p>
+</header>
+{build_scoreboard.render_dataset_scoreboard_panel(sb_data, "codata")}
+"""
+    return render_page(f"CODATA status — {SITE_TITLE}", body, mathjax=False)
+
+
+def render_planck_html(sb_data: dict) -> str:
+    ds = sb_data["datasets"]["planck"]
+    s = ds["summary"]
+    body = f"""
+<header class="hero">
+  <h1>Planck cosmological parameters</h1>
+  {status_subnav("planck")}
+  <p class="lead">Cosmological parameters from <code>physics.spacetime.measured</code> ({html.escape(ds['edition'])}) against <code>physics.scoreboard</code>.</p>
+  <p class="meta-line">Data: <a href="scoreboard.json">scoreboard.json</a> · Entries: {s['total']}</p>
+</header>
+{build_scoreboard.render_dataset_scoreboard_panel(sb_data, "planck")}
+"""
+    return render_page(f"Planck status — {SITE_TITLE}", body, mathjax=False)
+
+
+def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, history: list[dict], ver: str, sb_data: dict | None = None) -> str:
     nist_med = f"{nist['median_rel_err'] * 100:.1f}%" if nist["median_rel_err"] is not None else "n/a"
     pdg_med = f"{pdg['median_rel_err_not_off'] * 100:.3f}%" if pdg.get("median_rel_err_not_off") is not None else "n/a"
     _, iaea_short_note = _iaea_prices_note(iaea)
@@ -1429,6 +1463,18 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
       median relative error (not off) <strong>{pdg_med}</strong>.</p>
     <div class="links"><a href="pdg.html">Open PDG page</a> · <a href="pdg.json">pdg.json</a></div>
   </article>
+
+  <article class="door">
+    <h2>CODATA constants</h2>
+    <p>Fundamental physical constants ({html.escape((sb_data or {}).get('editions', {}).get('codata', 'CODATA 2022'))}) grouped by kind (universal, electromagnetic, atomic, physico-chemical): <strong>{((sb_data or {}).get('datasets', {}).get('codata', {}).get('summary', {}).get('total', 0))}</strong> entries.</p>
+    <div class="links"><a href="codata.html">Open CODATA page</a> · <a href="scoreboard.json">scoreboard.json</a></div>
+  </article>
+
+  <article class="door">
+    <h2>Planck cosmology</h2>
+    <p>Measured cosmological parameters ({html.escape((sb_data or {}).get('editions', {}).get('planck', 'Planck 2018'))}): <strong>{((sb_data or {}).get('datasets', {}).get('planck', {}).get('summary', {}).get('total', 0))}</strong> entries.</p>
+    <div class="links"><a href="planck.html">Open Planck page</a> · <a href="scoreboard.json">scoreboard.json</a></div>
+  </article>
 </section>
 
 <section class="chart-box">
@@ -1468,6 +1514,7 @@ def main(argv: list[str] | None = None) -> int:
     iaea = build_iaea_data()
     nist = build_nist_data(root, include_hf=not a.no_hf)
     pdg = build_pdg_data(root)
+    sb_data = build_scoreboard.build_scoreboard_data(root)
     open_data = build_open_problems_data(root)
     snap = make_snapshot(ver, iaea, nist, pdg, open_data)
     history = build_history(root, snap)
@@ -1476,6 +1523,7 @@ def main(argv: list[str] | None = None) -> int:
         ("iaea.json", iaea),
         ("nist.json", nist),
         ("pdg.json", pdg),
+        ("scoreboard.json", sb_data),
         ("open.json", open_data),
         ("history.json", history),
     ):
@@ -1484,13 +1532,17 @@ def main(argv: list[str] | None = None) -> int:
             f.write("\n")
 
     with open(os.path.join(out_dir, "iaea.html"), "w", encoding="utf-8") as f:
-        f.write(render_iaea_html(iaea))
+        f.write(render_iaea_html(iaea, sb_data=sb_data))
     with open(os.path.join(out_dir, "nist.html"), "w", encoding="utf-8") as f:
-        f.write(render_nist_html(nist))
+        f.write(render_nist_html(nist, sb_data=sb_data))
     with open(os.path.join(out_dir, "pdg.html"), "w", encoding="utf-8") as f:
-        f.write(render_pdg_html(pdg, root=root))
+        f.write(render_pdg_html(pdg, root=root, sb_data=sb_data))
+    with open(os.path.join(out_dir, "codata.html"), "w", encoding="utf-8") as f:
+        f.write(render_codata_html(sb_data))
+    with open(os.path.join(out_dir, "planck.html"), "w", encoding="utf-8") as f:
+        f.write(render_planck_html(sb_data))
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
-        f.write(render_status_index(iaea, nist, pdg, open_data, history, ver))
+        f.write(render_status_index(iaea, nist, pdg, open_data, history, ver, sb_data=sb_data))
 
     print(
         f"build_status: wrote {out_dir} "

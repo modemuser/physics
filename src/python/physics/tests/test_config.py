@@ -145,7 +145,8 @@ def test_put_ins_and_constants_live_in_config() -> None:
     A literal of seven or more significant digits is caught within 1e-8 of any CODATA value at any decimal prefix
     (eV, keV, MeV, GeV; m^-1 and cm^-1; m and fm), so CODATA's rows in eV, MeV and m^-1 also catch their values in
     the other prefixes (the Hartree's 219474.63 cm^-1 is its 2.19474631e7 m^-1). A model's number that falls near a
-    constant goes on TYPED_ALLOWED with its reason."""
+    constant goes on TYPED_ALLOWED with its reason. The measured transitions of physics.data.codata_transitions
+    (CODATA 2022's Table XI) are scanned the same way."""
     import ast, math, os, re
     from physics import codata
     for name in ("gravity_halvings", "universe_combinations", "strong_per_day", "weak_per_day"):
@@ -155,7 +156,8 @@ def test_put_ins_and_constants_live_in_config() -> None:
     flagged = [f for f in files if "PUT IN" in open(f).read() and f != config.__file__
                and "config.get(" not in open(f).read()]
     assert flagged == [], [os.path.relpath(f, root) for f in flagged]
-    known = {abs(v) for v, _, _ in (codata.value(q) for q in codata.table())
+    from physics.data import codata_transitions        # the measured transitions (run 2708): typed copies caught too
+    known = {abs(v) for v in [codata.value(q)[0] for q in codata.table()] + [t.value for t in codata_transitions.rows()]
              if v and len(re.sub(r"[^0-9]", "", f"{v:.12g}").strip("0")) >= 7}
     digits = lambda x: len(re.sub(r"[^0-9]", "", repr(x).split("e")[0]).strip("0"))
     near = lambda x: any(abs(x / (k * 10.0 ** round(math.log10(x / k))) - 1) < 1e-8 for k in known)

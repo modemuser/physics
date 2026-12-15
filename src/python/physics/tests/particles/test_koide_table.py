@@ -300,10 +300,10 @@ def test_T2_brannens_phase_for_the_charged_leptons() -> None:
 
 
 def test_T3_the_lepton_mass_ratios() -> None:
-    """Target (PDG): m_mu/m_e and m_tau/m_mu within 1e-3 (relative) of measured, from the same table."""
+    """Target (PDG): m_mu/m_e and m_tau/m_mu within 1e-4 (relative) of measured, from the same table."""
     e, mu, tau = K.masses("leptons")
     for p, m in zip((mu / e, tau / mu), _measured_lepton_ratios()):
-        assert abs(p / m - 1) < 1e-3
+        assert abs(p / m - 1) < 1e-4
 
 
 def test_T7_foots_angle_for_the_charged_leptons() -> None:

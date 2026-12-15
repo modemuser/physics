@@ -425,6 +425,27 @@ def test_the_letters_count_of_what_is_not_reached_is_the_packages():
         assert said[group] == sum(physics[k] for k in modules), (group, said[group], {k: physics[k] for k in modules})
 
 
+def test_the_letters_ledger_is_the_packages():
+    """The letter (section 6) counts the settings file by kind and the put-in numbers by price; the counts are the
+    package's (physics.config), so the letter cannot fall behind the ledger."""
+    import pathlib
+    import re
+    from physics import config
+    root = pathlib.Path(__file__).resolve().parents[4]
+    text = " ".join((root / LETTER_SECTION).read_text().split())
+    m = re.search(r"The settings file holds (\d+) entries: (\d+) put in, (\d+) interpretations of mathematical objects "
+                  r"as physics, (\d+) borrowed laws, (\d+) found laws, (\d+) numerical parameters and (\d+) given\. Of the "
+                  r"numbers put in or given, (\d+) are whole, (\d+) rational, (\w+) algebraic, (\d+) read at the modem, "
+                  r"(\d+) switches, and (\d+) are measured reals", text)
+    assert m, "the ledger sentence is not in the letter"
+    said = [0 if g == "none" else int(g) for g in m.groups()]
+    k = config.counts_by_kind()
+    price = {c: sum(1 for p in config.PRICES.values() if p.number == c) for c in config.NUMBER_CLASSES}
+    have = [sum(k.values()), k["put in"], k["interpretation"], k["borrowed"], k["found"], k["numerics"], k["given"],
+            price["whole"], price["rational"], price["algebraic"], price["modem"], price["switch"], price["measured"]]
+    assert said == have, (said, have)
+
+
 def main() -> int:
     tests = [(n, f) for n, f in sorted(globals().items()) if n.startswith("test_") and callable(f)]
     failed = 0

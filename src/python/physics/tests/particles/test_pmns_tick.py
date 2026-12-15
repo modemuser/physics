@@ -17,6 +17,7 @@ from physics.particles import mixing as X
 from physics.particles import pmns_guesses as G
 from physics.particles import pmns_tick as K
 from physics.particles import pmns_turn as T
+from physics.tests.targets import expected_failure, run_module
 
 N = len(X.FAMILIES)
 TURN = Fraction(1, DAY)
@@ -123,13 +124,33 @@ def test_the_ring_at_one_tick_does_not_move_the_mixing() -> None:
         assert K.offset_period(kind) == 1
 
 
-def test_no_offset_gives_the_three_angles() -> None:
-    """No construction and no offset puts all three angles within 2 sigma; theta13 misses at every offset."""
+def test_the_offsets_give_these_theta13() -> None:
+    """At every offset, in both row orders and both mass orderings (120 readings a table), sin^2 theta13 is 1/6 for the
+    Dirac table and takes only two values, 0.0377 and 0.3925, for the other three (a fact of the package; that an
+    offset gives the three measured angles is the target below)."""
     for kind in K.KINDS:
         rows = K.scan(kind)
         SEEN[f"best {kind}"] = min((r["chi2"], r["s"]) for r in rows)
-        assert K.forced_offsets(kind, TWO_SIGMA) == []
-        assert all(abs(r["pulls"]["s13"]) > TWO_SIGMA for r in rows)
+        assert len(rows) == 4 * DAY
+        s13 = sorted({round(r["s13"], 4) for r in rows})
+        assert s13 == ([round(1 / 6, 4)] if kind == "dirac" else [0.0377, 0.3925]), (kind, s13)
+
+
+def _offsets_today() -> str:
+    parts = []
+    for kind in K.KINDS:
+        rows = K.scan(kind)
+        chi2, s = min((r["chi2"], r["s"]) for r in rows)
+        parts.append(f"{kind}: best chi^2 {chi2:.0f} (offset {s}), theta13 at least "
+                     f"{min(abs(r['pulls']['s13']) for r in rows):.0f} sigma off")
+    return "no offset puts the three angles within 2 sigma of the PDG's; " + "; ".join(parts)
+
+
+@expected_failure(_offsets_today())
+def test_target_an_offset_gives_the_three_measured_angles() -> None:
+    """Target (PDG, particles.measured.pmns): at some offset s one of the four neutrino tables gives sin^2 of the three
+    mixing angles within 2 sigma of the measured."""
+    assert any(K.forced_offsets(kind, TWO_SIGMA) for kind in K.KINDS)
 
 
 def test_real_neutrino_tables_give_a_maximal_theta23_and_a_quarter_turn_phase() -> None:
@@ -176,13 +197,10 @@ def test_no_offset_keeps_the_exchange() -> None:
 
 
 def main() -> int:
-    for k, t in list(globals().items()):
-        if k.startswith("test_"):
-            t()
-            print("ok", k, flush=True)
+    rc = run_module(globals())
     for k, v in SEEN.items():
         print(k, ":", v)
-    return 0
+    return rc
 
 
 if __name__ == "__main__":

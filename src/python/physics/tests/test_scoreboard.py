@@ -157,8 +157,8 @@ def test_each_measured_value_is_the_data_modules() -> None:
     assert floats == [], floats
 
 
-def test_each_hit_or_miss_names_a_test_that_exists_and_its_call_reproduces_it() -> None:
-    """A row within error, close or missed names the test that compares it (module::function under physics.tests)
+def test_each_compared_row_names_a_test_that_exists_and_its_call_reproduces_it() -> None:
+    """A row of a compared class (HITS_AND_MISSES) names the test that compares it (module::function under physics.tests)
     and the package function it calls; calling it again gives the row's value."""
     board = _board()
     seen: dict[str, object] = {}

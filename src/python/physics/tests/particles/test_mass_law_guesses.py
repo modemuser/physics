@@ -1,9 +1,11 @@
 """Guessing the universal mass law, and the Higgs from it (run 2583; physics.particles.mass_law_guesses).
 
 Guessing mode: every candidate is a guide, every family of candidates is counted with its chance. The tests state
-what each family gives, hit or miss; a miss stays a test that states the miss."""
+what each family gives; a target the package does not reach is a test that states it, marked an expected failure
+(rule 14)."""
 from __future__ import annotations
 
+import math
 import sys
 from fractions import Fraction
 
@@ -11,6 +13,7 @@ from physics.modem import unification
 from physics.particles import composites as C
 from physics.particles import mass_law_guesses as G
 from physics.particles import quark_angle as QA
+from physics.tests.targets import expected_failure, run_module
 
 
 def test_scale_and_package_bosons() -> None:
@@ -85,16 +88,33 @@ def test_measured_lambda() -> None:
 
 # ------------------------------------------------------------------------------------------------ 2. one law for all
 
-def test_uniform_forms_miss_by_about_a_decade() -> None:
-    """Twelve forms m = M g h: every rms of log10 m is between 0.85 and 1.09 decades; none below one half. The best
-    law-like form leaving nothing massless is g = 2 sqrt(E_e E_o), h at delta = sigma_e sigma_o (0.94 decades); |D| makes
-    the W and Z massless."""
+def test_the_uniform_forms() -> None:
+    """Twelve forms m = M g h (a fact of the package; that one gives the measured masses is the target below). The best
+    law-like form leaving nothing massless is g = 2 sqrt(E_e E_o), h at delta = sigma_e sigma_o; |D| makes the W and Z
+    massless under every rule for h."""
     forms = G.all_forms()
     assert len(forms) == 12
-    assert all(0.85 < f["rms"] < 1.09 for f in forms.values())
     assert G.best_form() == ("mass", "tick")
-    assert 0.93 < forms["mass", "tick"]["rms"] < 0.945
     assert all(forms["D", r]["massless"] == ["W", "Z"] for r in G.H_RULES)
+    assert all(not forms[g, r]["massless"] for g, r in forms if g != "D")
+
+
+def _uniform_forms_today() -> str:
+    forms = G.all_forms()
+    rms = sorted(f["rms"] for f in forms.values())
+    best = forms[G.best_form()]
+    worst = max(abs(x) for x in best["residuals"].values())
+    return (f"every rms of log10(m/m_measured) between {rms[0]:.2f} and {rms[-1]:.2f} decades; the best law-like form "
+            f"{G.best_form()} {best['rms']:.2f}, its worst particle {worst:.2f} decades off the PDG's mass")
+
+
+@expected_failure(_uniform_forms_today())
+def test_target_a_uniform_form_gives_the_measured_masses() -> None:
+    """Target (PDG, particles.measured): a law-like form m = M g h leaving nothing massless gives every measured mass of
+    the table to one per cent."""
+    forms = G.all_forms()
+    assert any(not f["massless"] and all(abs(x) <= math.log10(1.01) for x in f["residuals"].values())
+               for f in forms.values())
 
 
 def test_sector_scales_are_not_on_the_sides() -> None:
@@ -135,11 +155,7 @@ def test_count() -> None:
 
 
 def main() -> int:
-    for k, t in list(globals().items()):
-        if k.startswith("test_"):
-            t()
-            print("ok", k, flush=True)
-    return 0
+    return run_module(globals())
 
 
 if __name__ == "__main__":

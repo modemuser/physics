@@ -153,13 +153,17 @@ def test_the_earlier_down_fit_is_the_negative_branch() -> None:
 
 
 def test_no_law_picks_the_x_for_the_leptons() -> None:
-    """The leptons' delta = 2/9 sits at u = 1/3, the X roots. Neither the lepton doublet's own u (6/25) nor the Dirac
-    pair's (doublet plus singlet on summed sides: u = 1/7, 12/49) gives it, and the quark doublets' pairs (1/31, 1/33)
-    give angles within 0.001 of 1/4: all miss the measured deltas by thousands of their errors."""
+    """The leptons' delta = 2/9 sits at u = 1/3, the X roots. Neither the lepton doublet's own law (delta 6/25) nor the
+    Dirac pair's (doublet plus singlet on summed sides: u = 1/7, delta 12/49) gives it, and the quark doublets' pairs
+    (1/31, 1/33) give angles within 0.001 of 1/4: a fact of the package's laws. The measured leptons sit on 2/9 within
+    one PDG error by the day's joined pairs (hand_pairing's test_lepton_rule_against_measured, reached)."""
     assert K.yukawa_pair_u() == {"leptons": Fraction(1, 7), "up": Fraction(1, 31), "down": Fraction(1, 33)}
-    lep = K.triple("leptons")
-    for delta in (K.kind_law_delta()["leptons"], K.side_product(K.yukawa_pair_u()["leptons"])):
-        assert abs(float(delta) - lep.delta) > 1000 * lep.delta_err
+    x = K.side_product(Fraction(1, 3))
+    assert x == Fraction(2, 9)
+    laws = (K.kind_law_delta()["leptons"], K.side_product(K.yukawa_pair_u()["leptons"]))
+    assert laws == (Fraction(6, 25), Fraction(12, 49)) and x not in laws
+    for q in ("up", "down"):
+        assert abs(K.side_product(K.yukawa_pair_u()[q]) - Fraction(1, 4)) < Fraction(1, 1000)
 
 
 def test_chance_is_counted() -> None:

@@ -106,18 +106,30 @@ def test_theta13_from_a_rational_or_a_clock_of_the_counts() -> None:
     assert any(G.census()[(shape, "s13")]["hits_2"] > 0 for shape in ("rationals", "clock", "thirds"))
 
 
-def test_single_angles_theta12_theta23_and_the_ratio() -> None:
-    """s12: 3/10 (rationals, thirds' sigma_e/2 at u = 1/5) and phi^-1/2 (golden) within 1 sigma; the clock shape misses
-    (sin^2 of a tenth of a turn, 0.345, beyond 3 sigma). s23: 8/15 on the value; 1/2 within 2 sigma; the clock and
-    golden shapes miss. The rationals' chance for s12 and s23 is near one: those hits weigh nothing. The splitting
-    ratio: no shape hits at 2 sigma (nearest 1/30, 1/(1 + phi^7) and sigma_e sin^2(2 pi/DAY), each about 3 sigma)."""
+def test_single_angles_theta12_and_theta23() -> None:
+    """s12: 3/10 (rationals, thirds' sigma_e/2 at u = 1/5) and phi^-1/2 (golden) within 1 sigma; the clock's nearest
+    candidate is sin^2 of a tenth of a turn, 0.345. s23: 8/15 on the value; 1/2 within 2 sigma. The rationals' chance
+    for s12 and s23 is near one: those hits weigh nothing. The splitting ratio is the target below."""
     c = G.census()
     assert c[("rationals", "s12")]["best"][0] == "3/10" and abs(c[("golden", "s12")]["best"][2]) < 1
-    assert c[("clock", "s12")]["hits_2"] == 0 and c[("clock", "s23")]["hits_2"] == c[("golden", "s23")]["hits_2"] == 0
+    assert math.isclose(G.candidates("clock", "s12")["sin^2(1/10 turn)"], math.sin(alphabet.turn() / 10) ** 2)
     assert c[("rationals", "s23")]["best"][0] == "8/15" and abs(G.pull("s23", 1 / 2)) < 2
     assert c[("rationals", "s12")]["chance_2"] > 0.9 and c[("rationals", "s23")]["chance_2"] > 0.9
-    assert all(c[(s, "ratio")]["hits_2"] == 0 for s in G.SHAPES if (s, "ratio") in c)
-    assert 2 < abs(G.pull("ratio", 1 / DAY)) < 4
+
+
+def _ratio_today() -> str:
+    c = G.census()
+    near = sorted((abs(c[(s, "ratio")]["best"][2]), c[(s, "ratio")]["best"][0]) for s in G.SHAPES if (s, "ratio") in c)
+    return ("no shape has a candidate within 2 sigma of the measured dm2_21/dm2_32 "
+            f"({G.targets()['ratio'].value:.4f}); nearest " + ", ".join(f"{n} at {x:.1f} sigma" for x, n in near[:3]))
+
+
+@expected_failure(_ratio_today())
+def test_target_a_shape_gives_the_splitting_ratio() -> None:
+    """Target (PDG, particles.measured.pmns, normal ordering): a candidate of the structure's shapes gives the measured
+    ratio of the neutrino splittings dm2_21/dm2_32 within 2 sigma."""
+    c = G.census()
+    assert any(c[(s, "ratio")]["hits_2"] > 0 for s in G.SHAPES if (s, "ratio") in c)
 
 
 def test_the_phase_alone_says_nothing() -> None:
@@ -126,10 +138,15 @@ def test_the_phase_alone_says_nothing() -> None:
     assert row["hits_2"] > 0 and row["chance_2"] == 1
 
 
-def test_the_bare_patterns_miss() -> None:
-    """Guess W1: TBM, BM, GR1, GR2 and the trimaximal F3 have theta13 = 0 (or 1/3): chi^2 above a hundred."""
+def test_the_bare_patterns_have_no_theta13() -> None:
+    """Guess W1: TBM, BM, GR1 and GR2 have sin^2 theta13 = 0 and s23 = 1/2; the trimaximal F3 has s13 = 1/3. The
+    measured angles are reached only with the charged leptons' correction by the smallest turn
+    (test_whole_patterns_ranked)."""
     for name, U in G.left_matrices().items():
-        assert G.chi2(G.angles(U)) > 100, name
+        a = G.angles(U)
+        assert math.isclose(a["s13"], Fraction(1, 3) if name == "F3" else 0, abs_tol=1e-12), name
+        if name != "F3":
+            assert math.isclose(a["s23"], 1 / 2, abs_tol=1e-12), name
 
 
 def test_whole_patterns_ranked() -> None:

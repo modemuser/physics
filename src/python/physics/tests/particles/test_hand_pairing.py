@@ -4,8 +4,8 @@ The rule is fixed on the leptons first: a sector's mass pair is the doublet root
 day's Dirac block joins (the Yukawa vertex as a root sum, singlet = doublet + a standing root); the pair fused into one
 vector is read by its sides, u = (E_e - E_o)/(E_e + E_o), and Koide's delta = sigma_e sigma_o = (1 - u^2)/4. Two laws for
 the amplitude r are carried (the triangle, r = 1; the shares, r^2 = sigma_+/(2 sigma_-)); on the leptons both give r = 1.
-The lepton tests were written and seen red before the quark side was computed. Exploring: a match is a guide; misses
-stay as tests that state the miss."""
+The lepton tests were written and seen red before the quark side was computed. Exploring: a match is a guide; a target
+the package does not reach is a test that states it, marked an expected failure (rule 14)."""
 from __future__ import annotations
 
 import math
@@ -14,6 +14,7 @@ from fractions import Fraction
 
 from physics.particles import hand_pairing as H
 from physics.particles import quark_angle as QA
+from physics.tests.targets import expected_failure, run_module
 
 THIRD = Fraction(1, 3)
 
@@ -105,15 +106,30 @@ def test_quark_rule_misses() -> None:
         assert 0.14 < v["up"]["delta_chance"] + v["down"]["delta_chance"] < 0.16
 
 
-def test_quark_mass_ratios_miss() -> None:
-    """Q5: the form at the rule's (delta, r = 1) gives m_2/m_3 = 0.067 (up) and 0.068 (down): 13 times the measured
-    m_c/m_t and 3.3 times m_s/m_b at one scale; m_1/m_3 = 3.9e-5 and 2.5e-5 against 9.0e-6 and 1.0e-3."""
-    for sector, branch in (("up", "up"), ("down", "down")):
+def test_quark_mass_ratios_of_the_form() -> None:
+    """Q5: the form at the rule's (delta, r = 1) gives m_2/m_3 = 0.0671 (up) and 0.0679 (down), m_1/m_3 = 3.86e-5 and
+    2.55e-5 (a fact of the package; that they are the measured ratios is the target below)."""
+    want = {"up": (3.8616e-5, 0.067055), "down": (2.5486e-5, 0.067925)}
+    for sector, (r13, r23) in want.items():
         got = H.prediction(sector, "triangle")["ratios"]
-        want = H.measured_ratios(branch, "common")
-        assert 0.06 < got[1] < 0.07, got
-        assert got[1] / want[1] > 3, (got, want)
-    assert H.prediction("up", "triangle")["ratios"][1] / H.measured_ratios("up", "common")[1] > 13
+        assert math.isclose(got[0], r13, rel_tol=10 ** -4) and math.isclose(got[1], r23, rel_tol=10 ** -4), (sector, got)
+
+
+def _quark_ratios_today() -> str:
+    parts = []
+    for sector in ("up", "down"):
+        got, want = H.prediction(sector, "triangle")["ratios"], H.measured_ratios(sector, "common")
+        parts.append(f"{sector}: m_1/m_3 {got[0]:.3g}, m_2/m_3 {got[1]:.4f} against {want[0]:.3g}, {want[1]:.4g}")
+    return "the form at the rule's (delta, r = 1), against the PDG masses at one scale: " + "; ".join(parts)
+
+
+@expected_failure(_quark_ratios_today())
+def test_target_the_quark_mass_ratios_come_from_the_rule() -> None:
+    """Target (PDG, the quark masses run to one scale): the form at the rule's (delta, r = 1) gives each quark triple's
+    mass ratios, i.e. its (delta, r) within three of their PDG errors, as the leptons' within one."""
+    for sector in ("up", "down"):
+        t, p = QA.triple(sector, "common"), H.prediction(sector, "triangle")
+        assert abs(t.delta - p["delta"]) <= 3 * t.delta_err and abs(t.r - p["r"]) <= 3 * t.r_err, sector
 
 
 # ------------------------------------------------------------------------------------------------ after the quarks
@@ -166,11 +182,7 @@ def test_one_hop_a_colour_guide() -> None:
     assert not any(v[b, s]["hit"] for b in ("down", "minus_down") for s in ("quoted", "common"))
 
 def main() -> int:
-    for k, t in list(globals().items()):
-        if k.startswith("test_"):
-            t()
-            print("ok", k, flush=True)
-    return 0
+    return run_module(globals())
 
 
 if __name__ == "__main__":

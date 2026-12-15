@@ -6,7 +6,8 @@ the package's convention C1 (k0 = 0 set aside, generations j = 1, 2, 3: Q(j), u(
 a ring mode (masses.masses_by_mode); M = U_R Sigma U_L^dagger with rows the right-handed roots, V = U_L,u^dagger
 U_L,d with the masses ascending; the doublet's two charges aligned by the weak lowering root. Where a sector's masses
 are degenerate V is fixed only blockwise; the block weights sum_(i in a, j in b) |V_ij|^2 are what is compared.
-Exploring: a match is a guide; misses stay as tests that state the miss."""
+Exploring: a match is a guide; a target the package does not reach is a test that states it, marked an expected
+failure (rule 14)."""
 from __future__ import annotations
 
 import math
@@ -16,6 +17,7 @@ import numpy as np
 
 from physics import alphabet
 from physics.particles import mixing as X
+from physics.tests.targets import expected_failure, run_module
 
 ROOT3 = math.sqrt(3)
 ROOT2 = math.sqrt(2)
@@ -148,16 +150,14 @@ def test_every_triple_keeps_a_reflection_so_v_is_one_plus_two() -> None:
 
 # ------------------------------------------------------------------------------------------------ against the CKM
 
-def test_the_ckm_is_missed() -> None:
-    """Every try against the 2024 fit. Full V only for the partners: 0 of 9 magnitudes within 3 errors on either
-    triple; lambda = |V_us| = 0.940 on (1, 2, 3) and 0 on (1, 2, 4) against 0.22501; J = 0 against 3.12e-5. The
-    degenerate tries (bare, turn, X, gluon, X ordered) fix only |V_ud|^2 against the heavy pairs: 1/9 on (1, 2, 3),
-    1 on (1, 2, 4), against 0.94936; the chronon's try has no masses."""
-    meas = X.measured_wolfenstein()
-    assert math.isclose(meas["lambda"], 0.22501) and math.isclose(meas["J"], 3.12e-5)
+def test_the_ckm_tries_give_these_numbers() -> None:
+    """Every try's V on the two triples (a fact of the package; that it is the CKM is the target below). Full V only for
+    the partners: lambda = |V_us| = 0.940 on (1, 2, 3) and 0 on (1, 2, 4), J = 0. The degenerate tries (bare, turn, X,
+    gluon, X ordered) fix only the weight |V_ud|^2 of the massless pair: 1/9 on (1, 2, 3), 1 on (1, 2, 4); the
+    chronon's try has no masses."""
     for fam, lam in (((1, 2, 3), 0.93980), ((1, 2, 4), 0.0)):
         r = X.try_result("partners", fam)
-        assert X.hits(r["V"]) == 0
+        assert r["defined"]
         assert math.isclose(X.wolfenstein(r["V"])["lambda"], lam, abs_tol=10 ** -4)
         assert abs(X.wolfenstein(r["V"])["J"]) < 10 ** -12
     for fam, vud2 in (((1, 2, 3), 1 / 9), ((1, 2, 4), 1.0)):
@@ -165,12 +165,32 @@ def test_the_ckm_is_missed() -> None:
             r = X.try_result(t, fam)
             assert not r["defined"] and math.isclose(r["weights"][0, 0], vud2, abs_tol=10 ** -9)
             assert r["levels_up"] == r["levels_down"] == [[0], [1, 2]]
-        m = X.measured_block_weights([[0], [1, 2]], [[0], [1, 2]])
-        assert math.isclose(m[0, 0], 0.94936, abs_tol=10 ** -5)
-        val, err = X.ckm_measured()
-        assert abs(math.sqrt(vud2) - val[0, 0]) / err[0, 0] > 150
     r = X.try_result("chronon")
     assert np.allclose(r["masses_up"], 0) and np.allclose(r["masses_down"], 0)
+
+
+CKM_TRIPLES = ((1, 2, 3), (1, 2, 4))
+
+
+def _ckm_today() -> str:
+    meas = X.measured_wolfenstein()
+    val, _err = X.ckm_measured()
+    full = []
+    for fam in CKM_TRIPLES:
+        V = X.try_result("partners", fam)["V"]
+        w = X.wolfenstein(V)
+        full.append(f"{fam}: {X.hits(V)} of 9 magnitudes within 3 errors, lambda {w['lambda']:.4f}, J {w['J']:.0f}")
+    vud2 = ", ".join(f"{X.try_result('bare', fam)['weights'][0, 0]:.4f} on {fam}" for fam in CKM_TRIPLES)
+    return (f"the partners' V, the only full one: {'; '.join(full)}; against the PDG fit's lambda {meas['lambda']} and "
+            f"J {meas['J']:.3g}; the degenerate tries fix only |V_ud|^2 = {vud2} against {val[0, 0] ** 2:.5f}")
+
+
+@expected_failure(_ckm_today())
+def test_target_the_ckm_matrix_is_the_pdgs() -> None:
+    """Target (PDG 2024 fit, particles.measured.ckm_review): a try of the package on a triple of families gives a full V
+    whose nine magnitudes lie within three errors of the fit's."""
+    assert any(X.try_result(t, fam)["defined"] and X.hits(X.try_result(t, fam)["V"]) == 9
+               for t in X.TRIES for fam in CKM_TRIPLES)
 
 
 # ------------------------------------------------------------------------------------------------ (3) the leptons
@@ -201,32 +221,45 @@ def test_charged_leptons_and_neutrinos() -> None:
     assert math.isclose(X.measured_pmns()["splitting_ratio"], 0.0311, abs_tol=10 ** -4)
 
 
-def test_the_pmns_is_missed() -> None:
+def test_the_pmns_tries_give_these_angles() -> None:
     """The full PMNS needs the partners' charged leptons (the families' own are degenerate): over the two triples and
-    the four ring orbits (8 constructions, 24 angles) no sin^2 lies within 3 errors of the measured; the closest is
-    sin^2 theta_23 = 0.418 at 5.9 errors (triple (1, 2, 3), orbit 3). The families' own e (degenerate) fixes only the
-    weight of the massless e on each neutrino: orbit 0, (1, 2, 3): 0.038, 0.570, 0.392 against 0.678, 0.300, 0.022."""
-    best = math.inf
-    for fam in ((1, 2, 3), (1, 2, 4)):
+    the four ring orbits, 8 constructions, each defined, with their sin^2 (a fact of the package; that one is the
+    measured is the target below); on (1, 2, 3), orbit 3: sin^2 theta_13 = 2.4e-5, theta_12 0.847, theta_23 0.418. The
+    families' own e (degenerate) fixes only the weight of the massless e on each neutrino: orbit 0, (1, 2, 3): 0.038,
+    0.570, 0.392."""
+    for fam in CKM_TRIPLES:
         for orbit in range(X.ring_orbit_count()):
-            r = X.pmns_result(fam, orbit, partners="all")
-            assert r["defined"]
-            p = X.pmns_pulls(r["U"])
-            assert all(abs(v) > 3 for v in p.values())
-            best = min(best, min(abs(v) for v in p.values()))
-    assert math.isclose(best, 5.9, abs_tol=0.1)
+            assert X.pmns_result(fam, orbit, partners="all")["defined"]
+    a = X.pmns_angles(X.pmns_result((1, 2, 3), 3, partners="all")["U"])
+    assert math.isclose(a["sin2_theta13"], 2.3995e-5, rel_tol=10 ** -3)
+    assert math.isclose(a["sin2_theta12"], 0.8465, abs_tol=10 ** -4)
+    assert math.isclose(a["sin2_theta23"], 0.4179, abs_tol=10 ** -4)
     r = X.pmns_result()
     assert np.allclose(r["weights"][0], [0.0377, 0.5698, 0.3925], atol=10 ** -4)
-    assert np.allclose(X.measured_pmns_block_weights(r["levels_e"], r["levels_nu"])[0], [0.6780, 0.3003, 0.0217],
-                       atol=10 ** -4)
+
+
+def _pmns_today() -> str:
+    m = X.measured_pmns()
+    best = min(((abs(v), k, fam, orbit) for fam in CKM_TRIPLES for orbit in range(X.ring_orbit_count())
+                for k, v in X.pmns_pulls(X.pmns_result(fam, orbit, partners="all")["U"]).items()))
+    w = X.pmns_result()
+    mw = X.measured_pmns_block_weights(w["levels_e"], w["levels_nu"])[0]
+    return (f"8 constructions, 24 angles, none within 3 errors; the closest {best[1]} at {best[0]:.1f} errors "
+            f"({best[2]}, orbit {best[3]}); measured sin^2 theta_12 {m['sin2_theta12']}, theta_23 "
+            f"{m['sin2_theta23']:.4f}, theta_13 {m['sin2_theta13']:.4f}; the massless e's weights "
+            f"{', '.join(f'{x:.3f}' for x in w['weights'][0])} against {', '.join(f'{x:.3f}' for x in mw)}")
+
+
+@expected_failure(_pmns_today())
+def test_target_the_pmns_matrix_is_the_measured_one() -> None:
+    """Target (PDG, particles.measured.pmns, normal ordering): a construction of the package (a triple, a ring orbit,
+    every e as a partner) gives the three sin^2 of the mixing angles within three errors of the measured."""
+    assert any(all(abs(v) <= 3 for v in X.pmns_pulls(X.pmns_result(fam, orbit, partners="all")["U"]).values())
+               for fam in CKM_TRIPLES for orbit in range(X.ring_orbit_count()))
 
 
 def main() -> int:
-    for k, t in list(globals().items()):
-        if k.startswith("test_"):
-            t()
-            print("ok", k, flush=True)
-    return 0
+    return run_module(globals())
 
 
 if __name__ == "__main__":

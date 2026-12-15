@@ -1,6 +1,6 @@
 """The measured levels (nuclei.measured.levels, first_level) and E(4+)/E(2+) of the even-even nuclides against the three
-textbook laws and the chart's closures (nuclei.rotor, run 2572). Experiments: each test asserts what holds or, named
-'owed', exactly how it misses today.
+textbook laws and the chart's closures (nuclei.rotor, run 2572). Experiments: each test asserts what holds; a measured
+target the package does not reach is an expected failure (rule 14), its reason giving today's distance.
 
 Run:  cd src/python && python -m physics.tests.nuclei.test_rotor
 """
@@ -12,6 +12,7 @@ from fractions import Fraction
 from physics import config
 from physics.nuclei import measured
 from physics.nuclei import rotor as R
+from physics.tests.targets import expected_failure, run_module
 
 
 # ---------------------------------------------------------------- the readers
@@ -112,11 +113,31 @@ def test_r42_over_the_even_even_nuclides() -> None:
     assert per_tenth(2.2, 2.4) > 2 * per_tenth(2.7, 2.9) and per_tenth(3.2, 3.4) > 2 * per_tenth(2.7, 2.9)
 
 
-def test_owed_the_rotor_is_passed_by_a_few_actinides() -> None:
-    """Owed (a miss of my prediction, kept). A rigid rotor's 10/3 is the edge only to within two per cent: U-240,
-    Pu-244 (firm), Pu-246 and Rf-256 lie above it; a J(J+1) law with no stretching term cannot give that."""
+ABOVE_THE_ROTOR = [(92, 148), (94, 150), (94, 152), (104, 152)]
+
+
+def test_four_actinides_lie_above_the_rotors_ten_thirds() -> None:
+    """A fact of the measured table (it was a slip of run 2572's prediction): a rigid rotor's 10/3 is the edge only to
+    within two per cent: U-240, Pu-244 (firm), Pu-246 and Rf-256 lie above it, and a J(J+1) law with no stretching
+    term cannot give that. The package's R42 there is the target below."""
     heavy = [k for k, v in R.r42_summary()["above_rotor"] if sum(k) > 200]
-    assert heavy == [(92, 148), (94, 150), (94, 152), (104, 152)]
+    assert heavy == ABOVE_THE_ROTOR
+
+
+def _above_the_rotor_today() -> str:
+    from physics.nuclei import deformation as D
+    rows = D.table("c")
+    return ("the package's R42 = 2 + (4/3) X (deformation (c)) never exceeds 10/3: "
+            + ", ".join(f"{k} {rows[k].r_pred:.3f} against {rows[k].r_meas:.3f}" for k in ABOVE_THE_ROTOR))
+
+
+@expected_failure(_above_the_rotor_today())
+def test_target_the_package_gives_the_actinides_above_the_rotor_their_r42() -> None:
+    """Target (nuclei.measured levels): at U-240, Pu-244, Pu-246 and Rf-256 the package's E(4+)/E(2+) (deformation (c))
+    is the measured, above the rigid rotor's 10/3, to one per cent."""
+    from physics.nuclei import deformation as D
+    rows = D.table("c")
+    assert all(abs(rows[k].r_pred / rows[k].r_meas - 1) < 0.01 for k in ABOVE_THE_ROTOR)
 
 
 def test_closure_chains_the_textbook_closures_hold_and_6_and_14_do_not() -> None:
@@ -182,11 +203,7 @@ def test_the_deformation_is_in_the_package() -> None:
 
 
 def main() -> int:
-    for name, fn in list(globals().items()):
-        if name.startswith("test_") and callable(fn):
-            fn()
-            print("ok", name, flush=True)
-    return 0
+    return run_module(globals())
 
 
 if __name__ == "__main__":

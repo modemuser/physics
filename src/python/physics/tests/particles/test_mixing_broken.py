@@ -4,7 +4,8 @@ The constructions were fixed here and in the run's lab notes before any comparis
 down on their own carriers, and the doublet read as one object; (c) the odd ticks' crossed tables; (b) phases of the
 thirds on the doublet (a character of the roots; the hand's phase by family, a guess); (d) the day's histories with
 three corners in time order, the corners of a standing set (H, H + X, H + gluon, H + X + gluon) at their own amplitude,
-each turned by e^(i delta t), delta 0 or the thirds' 2/9. Exploring: a match is a guide; misses stay as tests."""
+each turned by e^(i delta t), delta 0 or the thirds' 2/9. Exploring: a match is a guide; a target the package does not reach is a test that states it, marked an expected
+failure (rule 14)."""
 from __future__ import annotations
 
 import math
@@ -16,6 +17,7 @@ from physics.particles import feynman
 from physics.particles import masses as Ms
 from physics.particles import mixing as X
 from physics.particles import mixing_broken as B
+from physics.tests.targets import expected_failure, run_module
 
 TRIPLES = ((1, 2, 3), (1, 2, 4))
 SIGMA = {"up": 1, "down": -1}
@@ -175,35 +177,40 @@ def test_a_cp_phase_from_the_day_with_the_x() -> None:
     assert not found
 
 
-def test_the_ckm_is_missed() -> None:
-    """Against the 2024 fit: 100 constructions of (d) and (b2), 60 with a full V. No lambda within 2 errors or within
-    one per cent (by chance 0.16 and 0.27 expected); the closest |V_us| = 0.2376 (the whole day with H + X at the turn
-    0, (1, 2, 3)), 18 errors off. One magnitude of 540 within 3 errors (|V_ub| of a V near 1; 1.3 expected by chance).
-    J: 0 or of size 0.004 to 0.055 against 3.1e-5."""
+def test_the_constructions_give_these_numbers() -> None:
+    """The 100 constructions of (d) and (b2), 60 with a full V (a fact of the package; that one is the CKM is the target
+    below): the whole day with H + X at the turn 0 on (1, 2, 3) has |V_us| = 0.2376; every J is 0 or of size 0.004 to
+    0.055."""
     res = B.all_results()
     full = [x for x in res if x[2]["defined"]]
     assert (len(res), len(full)) == (100, 60)
-    assert B.lambda_hits(full, 2) == 0 and B.lambda_hits(full, which="per cent") == 0
-    assert math.isclose(B.chance_of_lambda(len(full), 2), 0.1632, abs_tol=10 ** -3)
-    assert math.isclose(B.chance_of_lambda(len(full), which="per cent"), 0.2700, abs_tol=10 ** -3)
+    r = B.history_result(("H", "X"), "day", 0.0, (1, 2, 3), "families")
+    assert r["defined"] and math.isclose(abs(r["V"][0, 1]), 0.2376, abs_tol=10 ** -4)
+    assert all(abs(r["J"]) < X.ZERO_TOL ** (1 / 2) or 0.004 < abs(r["J"]) < 0.056 for _, _, r in full)
+
+
+def _ckm_today() -> str:
+    full = [x for x in B.all_results() if x[2]["defined"]]
     c, w = B.lambda_window(1)
     best = min(full, key=lambda x: abs(abs(x[2]["V"][0, 1]) - c))
-    assert best[1] == (("H", "X"), "day", 0.0, (1, 2, 3), "families")
-    assert math.isclose(abs(best[2]["V"][0, 1]), 0.2376, abs_tol=10 ** -4)
-    assert abs(abs(best[2]["V"][0, 1]) - c) / w > 18
-    assert sum(X.hits(r["V"]) for _, _, r in full) == 1
-    _, err = X.ckm_measured()
-    assert math.isclose(len(full) * float(np.sum(6 * err)), 1.28, abs_tol=10 ** -2)
+    vus = abs(best[2]["V"][0, 1])
     J = X.measured_wolfenstein()["J"]
-    assert all(abs(r["J"]) < J / 10 ** 6 or abs(r["J"]) > 10 ** 2 * J for _, _, r in full)
+    big = [abs(r["J"]) for _, _, r in full if abs(r["J"]) > X.ZERO_TOL ** (1 / 2)]
+    return (f"{len(full)} constructions with a full V: {B.lambda_hits(full, 2)} lambda within 2 errors (by chance "
+            f"{B.chance_of_lambda(len(full), 2):.2f}); the closest |V_us| {vus:.4f} ({best[1]}), {abs(vus - c) / w:.0f} "
+            f"errors from the fit's {c}; {sum(X.hits(r['V']) for _, _, r in full)} of {9 * len(full)} magnitudes within "
+            f"3 errors; |J| 0 or {min(big):.3f} to {max(big):.3f} against {J:.3g}")
+
+
+@expected_failure(_ckm_today())
+def test_target_a_construction_that_breaks_the_reflection_gives_the_pdgs_ckm() -> None:
+    """Target (PDG 2024 fit, particles.measured.ckm_review): one of the constructions of (d) and (b2) gives a full V
+    whose nine magnitudes lie within three errors of the fit's."""
+    assert any(r["defined"] and X.hits(r["V"]) == 9 for _, _, r in B.all_results())
 
 
 def main() -> int:
-    for k, t in list(globals().items()):
-        if k.startswith("test_"):
-            t()
-            print("ok", k, flush=True)
-    return 0
+    return run_module(globals())
 
 
 if __name__ == "__main__":

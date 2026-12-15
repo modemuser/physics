@@ -362,13 +362,13 @@ def test_blanks_are_all_functions_that_raise():
 LETTER_GROUPS: dict[str, tuple[str, ...]] = {
     "The quark and family masses": ("colour_table", "koide_table", "family_ladder", "quark_angle",
                                     "families_from_the_side", "family_wheel", "rolling_triangle", "pdg_views",
-                                    "neutrino_table"),
-    "The mixing": ("angular_momentum", "pmns_guesses"),
+                                    "neutrino_table", "hand_pairing", "composites", "mass_law_guesses"),
+    "The mixing": ("angular_momentum", "pmns_guesses", "mixing", "mixing_broken", "pmns_tick"),
     "The couplings": ("two_ticks", "layers_sheet", "seesaw"),
     "The magnetic anomalies": ("anomalous_moment",),
     "Gravity beyond the vacuum, and the greybody factors": ("jacobson", "evaporation"),
     "The Hubble constant": ("cosmos",),
-    "The nuclei": ("force", "deformation", "chart"),
+    "The nuclei": ("force", "deformation", "chart", "established_nuclei", "rotor"),
     "The atoms": ("valence", "field", "binding"),
     "The data sets": ("scoreboard",),
 }

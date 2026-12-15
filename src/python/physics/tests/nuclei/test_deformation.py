@@ -97,27 +97,28 @@ def _close(v: float, seen: float, band: float) -> bool:
     return abs(v - seen) <= band
 
 
-def test_a_rigid_the_repacked_pile_turns_too_easily_at_the_closures() -> None:
-    """Holds as a miss (candidate a, rigid). The re-packed pile's rigid rotor is the pile's E_rig to within its small
-    deformation everywhere: right for the actinides (84 per cent within a factor 1.5), too low at the closures by a
-    median factor e^2.19 = 9 (Pb-208: 0.056 MeV against 4.09), and too low between by e^1.19 = 3.3. Over all 675:
-    rms of ln(E_pred/E_meas) 1.39, 37 per cent within a factor 2. A rigid pile has no closures."""
-    s = by_region("a_rigid")
-    assert s["all"]["n"] == 675 and s["all"]["infinite"] == 0
-    assert _close(s["all"]["rms_log"], 1.394, 0.02) and _close(s["all"]["within"][2.0], 0.367, 0.01)
-    assert _close(s["closure"]["median_log"], -2.19, 0.03) and _close(s["between"]["median_log"], -1.19, 0.03)
-    assert s["actinides"]["within"][1.5] > 0.8
+def test_a_rigid_the_repacked_pile_turns_at_the_piles_rigid_rotor() -> None:
+    """Candidate a, rigid (a fact of the package). The re-packed pile's rigid rotor is the pile's E_rig to within its
+    small deformation everywhere: finite on all 675 even-even nuclides, E(2+) = 0.056 MeV at Pb-208, 0.075 at Er-166,
+    0.041 at U-238, R42 = 10/3 throughout. A rigid pile has no closures. The measured E(2+) are the targets of
+    candidate (c) below (test_c_gives_...)."""
+    rows = D.table("a_rigid")
+    assert len(rows) == 675 and all(math.isfinite(r.e_pred) for r in rows.values())
+    for k, e in (((82, 126), 0.0560), ((68, 98), 0.0751), ((92, 146), 0.0410)):
+        assert _close(rows[k].e_pred, e, 0.0005), (k, rows[k].e_pred)
+    assert all(r.r_pred == Fraction(10, 3) or math.isclose(r.r_pred, 10 / 3) for r in rows.values())
 
 
-def test_a_irrotational_flow_is_seventeen_times_too_stiff() -> None:
-    """Holds as a miss (candidate a, irrotational). The re-packed pile's delta is about 0.15 at mid-shell (Er-166
-    0.151, U-238 0.141; beta 0.168 and 0.157), so delta^2 I_perp is about a fortieth of the rigid moment: E(2+) too
-    high by a median e^2.84 = 17 over all, e^3.6 = 37 for the rare earths and the actinides; infinite where both
-    kinds close (59)."""
-    s = by_region("a_irrotational")
-    assert s["all"]["infinite"] == 59
-    assert _close(s["all"]["median_log"], 2.84, 0.03) and _close(s["rare earths"]["median_log"], 3.61, 0.03)
-    assert s["all"]["within"][2.0] < 0.06
+def test_a_irrotational_flow_from_the_piles_delta() -> None:
+    """Candidate a, irrotational (a fact of the package). The re-packed pile's delta is about 0.15 at mid-shell (Er-166
+    0.151, U-238 0.141; beta 0.168 and 0.157), so delta^2 I_perp is about a fortieth of the rigid moment: E(2+) = 3.31
+    MeV at Er-166 and 2.06 at U-238, forty to fifty times the rigid rotor's; infinite where both kinds close (59). The
+    measured E(2+) are the targets of candidate (c) below (test_c_gives_...)."""
+    rows, rigid = D.table("a_irrotational"), D.table("a_rigid")
+    assert sum(1 for r in rows.values() if not math.isfinite(r.e_pred)) == 59
+    for k, e in (((68, 98), 3.312), ((92, 146), 2.055)):
+        assert _close(rows[k].e_pred, e, 0.002), (k, rows[k].e_pred)
+        assert 40 < rows[k].e_pred / rigid[k].e_pred < 51, k
     er, u = D.shape(68, 98), D.shape(92, 146)
     assert _close(er["delta"], 0.151, 0.002) and _close(u["delta"], 0.141, 0.002)
     assert _close(er["beta"], 0.168, 0.002) and _close(u["beta"], 0.157, 0.002)

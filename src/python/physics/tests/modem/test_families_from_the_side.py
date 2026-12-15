@@ -265,23 +265,18 @@ TRIPLES = {"charged leptons": ("S003", "S004", "S035"), "up type": ("Q002", "Q00
            "down type": ("Q001", "Q003", "Q005")}
 
 
-def test_the_modems_family_splits_are_smaller_than_every_measured_step() -> None:
-    """Target, one round, no tuning; each reading as it stands (no power chosen to relate it to a mass). The modem's
-    splits are two equal and one apart: the family weights on the screen (9 phi + 8)/5, the pair roots on the screen
-    phi^4, the right and the weak A2 taken as the family 5/2 on the day. Every measured triple (charged leptons, up type,
-    down type) has three different masses, and each of its two steps ln(m_2/m_1), ln(m_3/m_2) is larger than every
-    modem split (a fact about the package's splits; the target is the expected failure below)."""
-    splits = {"family weights, screen": float((9 * PHI + 8) / 5), "pair roots, screen": float(PHI ** 4),
-              "right, day": float(Fraction(10, 3) / Fraction(4, 3)), "weak, day": float(Fraction(25, 3) / Fraction(10, 3))}
+def test_the_modems_family_splits() -> None:
+    """One round, no tuning; each reading as it stands (no power chosen to relate it to a mass). The modem's splits are
+    two equal and one apart: the family weights on the screen (9 phi + 8)/5, the pair roots on the screen phi^4 (their
+    squared pieces (2/5) phi^2 at neighbours and (2/5) phi^-2 two apart), the right and the weak A2 taken as the family
+    5/2 on the day (a fact of the package; that the measured triples' steps are among them is the target below)."""
     n = {j: FS.piece_norms(v)[FS.SCREEN] for j, v in FS.family_weights().items()}
-    assert math.isclose(float(n[1] / n[2]), splits["family weights, screen"], rel_tol=1e-12)
-    top = max(math.log(x) for x in splits.values())
-    steps = {}
-    for name, ids in TRIPLES.items():
-        m = [PM.mass(i).value for i in ids]
-        assert len(set(m)) == 3
-        steps[name] = [math.log(m[1] / m[0]), math.log(m[2] / m[1])]
-    assert all(x > top for v in steps.values() for x in v), (top, steps)
+    assert FS.in_phi(n[1] / n[2]) == (Fraction(8, 5), Fraction(9, 5))
+    near, far = (FS.piece_norms(FS.family_roots(j, ("L",))[0].root)[FS.SCREEN] for j in (1, 2))
+    assert sp.simplify(near / far - PHI ** 4) == 0
+    for name in ("right", "weak"):
+        e = sorted(set(FS.triangle_energies(name)[0]))
+        assert len(e) == 2 and e[1] / e[0] == Fraction(5, 2), (name, e)
 
 
 @expected_failure("the modem splits the families two and one only, and below every measured step (run 2602)")

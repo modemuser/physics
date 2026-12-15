@@ -382,7 +382,7 @@ def test_owed_the_holon_sets_the_energy_at_which_hydrogens_alpha_is_read() -> No
     assert 0.0013 < B_top / lens.seen_binding(mu, math.atanh(config.get("alpha_em"))) - 1 < 0.0015
 
 
-def test_the_lens_misses_the_electrons_two_meetings_the_lamb_shift() -> None:
+def test_the_lamb_shift_beyond_the_lens_at_leading_order() -> None:
     """Run 2467. The lens is Dirac's levels, whole for one electron and a point charge (a series in alpha^2); NIST's 1s
     lies above it by the Lamb shift, which carries ln alpha and so is no term of that series. Leading order,
     dE = 4 alpha (Z alpha)^4 mu^3/(3 pi n^3 m^2) [ln (Z alpha)^-2 - ln k0 + 5/6 - 1/5]: the electron meeting its own

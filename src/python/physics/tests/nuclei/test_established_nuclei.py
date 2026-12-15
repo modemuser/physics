@@ -1,6 +1,6 @@
 """The hollow nuclear established results (registry/established.json H-105, H-106, H-110, H-117, H-118) against the
-package as it is, with no new setting and no refit (run 2567). A pass where the package reaches the result; a miss is
-kept as a test that states the miss and its size. H-119 (first 2+ energies and B(E2)) and H-123 (no single photon
+package as it is, with no new setting and no refit (run 2567). A pass where the package reaches the result; a result
+not reached is a target marked an expected failure (rule 14), its reason giving today's distance. H-119 (first 2+ energies and B(E2)) and H-123 (no single photon
 between two 0+ states) have no route in the package: sims/run2567/lab_notes.md says what would be needed.
 
 Every measured value comes from nuclei.measured (IAEA) inside the module; the tests pin differences and outputs, written
@@ -14,6 +14,7 @@ import math
 import sys
 
 from physics.nuclei import established as EST
+from physics.tests.targets import expected_failure, run_module
 
 
 # ------------------------------------------------------------------------------------------------ H-105: 184
@@ -47,42 +48,63 @@ def test_H106_the_gaps_sit_at_the_closures() -> None:
         assert measured_peak and chart_peak, (key, measured_peak, chart_peak)
 
 
-def test_H106_gap_sizes_miss_by_up_to_four_MeV() -> None:
-    """Missed in size: chart less measured, MeV, at each closure (both from closure_drop, nothing refitted). Too large at
-    14 and 20 (both kinds) by 3.1 to 3.8; too small at 50 (both) and 82 neutrons by 1.9 to 2.1; within 0.6 at
-    126 neutrons and 6, 8, 28, 82 protons; 1.0 to 1.4 at 6, 8 and 28 neutrons. rms over the fifteen closures 2.04 MeV,
-    mean of the size 1.66."""
+def test_H106_the_charts_gap_sizes() -> None:
+    """The chart's own gap at each closure, MeV (closure_drop, nothing refitted; a fact of the package, the measured
+    sizes are the target below): neutrons 8.63, 9.68, 8.55, 7.43, 6.25, 2.64, 2.45, 3.38 at 6, 8, 14, 20, 28, 50, 82,
+    126; protons 12.52, 11.83, 11.68, 9.55, 6.21, 3.87, 3.17 at 6, 8, 14, 20, 28, 50, 82."""
     gaps = EST.closure_gaps()
-    miss = {k: chart - meas for k, (meas, chart, _lines) in gaps.items()}
-    seen = {("n", 6): -0.96, ("n", 8): 1.42, ("n", 14): 3.10, ("n", 20): 3.11, ("n", 28): 1.14, ("n", 50): -1.89,
-            ("n", 82): -2.05, ("n", 126): -0.21,
-            ("p", 6): -0.20, ("p", 8): -0.41, ("p", 14): 3.80, ("p", 20): 3.35, ("p", 28): -0.57, ("p", 50): -2.14,
-            ("p", 82): -0.55}
-    for k, v in seen.items():
-        assert abs(miss[k] - v) < 0.05, (k, miss[k], v)
-    rms = math.sqrt(sum(v * v for v in miss.values()) / len(miss))
-    assert len(miss) == 15 and abs(rms - 2.04) < 0.02, (len(miss), rms)
+    chart = {("n", 6): 8.627, ("n", 8): 9.681, ("n", 14): 8.546, ("n", 20): 7.433, ("n", 28): 6.245, ("n", 50): 2.637,
+             ("n", 82): 2.454, ("n", 126): 3.384, ("p", 6): 12.524, ("p", 8): 11.833, ("p", 14): 11.68, ("p", 20): 9.547,
+             ("p", 28): 6.211, ("p", 50): 3.869, ("p", 82): 3.167}
+    assert set(gaps) == set(chart)
+    for k, v in chart.items():
+        assert abs(gaps[k][1] - v) < 0.002, (k, gaps[k][1], v)
 
 
-# ------------------------------------------------------------------------------------------------ H-110: the drip line
+def _gap_sizes_today() -> str:
+    d = {k: chart - meas for k, (meas, chart, _lines) in EST.closure_gaps().items()}
+    rms = math.sqrt(sum(v * v for v in d.values()) / len(d))
+    big = sorted(d, key=lambda k: -abs(d[k]))[:4]
+    return (f"chart less IAEA at the {len(d)} closures: rms {rms:.2f} MeV; largest "
+            + ", ".join(f"{kind} {c} {d[(kind, c)]:+.2f}" for kind, c in big))
 
-def test_H110_the_drip_line_misses_the_light_edge() -> None:
-    """Missed on the light edge. The chart holds a nuclide when it pays more than its lighter neighbour,
-    payout_less_cost(Z, N) > binding(Z, N - 1); its border is the heaviest held. The masses show the drip where an
-    unbound measured isotope lies beyond the heaviest bound one: helium, lithium, beryllium, boron, oxygen. There the
-    chart is short by 2, 2, 2, 4 and right at oxygen. From helium to magnesium every element but oxygen has a measured
-    bound nuclide beyond the chart's border (1 to 6 neutrons); from aluminium on the border lies beyond the measured
-    edge for every element (a prediction there: the masses give only a lower bound)."""
+
+@expected_failure(_gap_sizes_today())
+def test_target_H106_the_gap_sizes_are_iaeas() -> None:
+    """Target (IAEA, nuclei.measured): at every closure the chart's gap equals the measured one within 0.1 MeV."""
+    assert all(abs(chart - meas) < 0.1 for meas, chart, _lines in EST.closure_gaps().values())
+
+
+def test_H110_the_charts_border() -> None:
+    """The chart holds a nuclide when it pays more than its lighter neighbour, payout_less_cost(Z, N) > binding(Z, N - 1);
+    its border is the heaviest held (a fact of the package): N = 4, 6, 8, 10, 10, 14, 16, 16, 20, 20, 22 from helium to
+    magnesium. From aluminium on the border lies at or beyond the heaviest measured isotope of every element (a
+    prediction there: the masses give only a lower bound). Where the border stands against the measured drip is the
+    target below."""
     table = EST.drip_table()
-    shown = {Z: chart - meas for Z, (chart, meas, edge, s) in table.items() if s}
-    assert shown == {2: -2, 3: -2, 4: -2, 5: -4, 8: 0}, shown
-    short = {Z: chart - meas for Z, (chart, meas, edge, s) in table.items() if chart < meas}
-    assert short == {2: -2, 3: -2, 4: -2, 5: -4, 6: -6, 7: -2, 9: -4, 10: -1, 11: -3, 12: -3}, short
+    border = {Z: chart for Z, (chart, meas, edge, s) in table.items() if Z <= 12}
+    assert border == {2: 4, 3: 6, 4: 8, 5: 10, 6: 10, 7: 14, 8: 16, 9: 16, 10: 20, 11: 20, 12: 22}, border
     assert all(chart >= edge for Z, (chart, meas, edge, s) in table.items() if Z >= 13), \
         [Z for Z, (chart, meas, edge, s) in table.items() if Z >= 13 and chart < edge]
 
 
-# ------------------------------------------------------------------------------------------------ H-117: hypernuclei
+def _drip_today() -> str:
+    table = EST.drip_table()
+    shown = {Z: chart - meas for Z, (chart, meas, edge, s) in table.items() if s}
+    short = {Z: chart - meas for Z, (chart, meas, edge, s) in table.items() if chart < meas}
+    return (f"chart border less the heaviest measured bound nuclide where the masses show the drip: {shown}; elements "
+            f"with a measured bound nuclide beyond the border: {short}")
+
+
+@expected_failure(_drip_today())
+def test_target_H110_the_drip_line_is_the_measured_one() -> None:
+    """Target (IAEA, nuclei.measured): where the masses show the drip (an unbound measured isotope beyond the heaviest
+    bound one) the chart's border is the heaviest bound nuclide, and no element has a measured bound nuclide beyond the
+    chart's border."""
+    table = EST.drip_table()
+    assert all(chart == meas for chart, meas, edge, s in table.values() if s)
+    assert all(chart >= meas for chart, meas, edge, s in table.values())
+
 
 def test_H117_the_lambda_is_a_baryon_of_its_own() -> None:
     """In part: the Lambda (u, d and the d of another ring place) is built as a colourless baryon of charge 0 with one
@@ -105,14 +127,9 @@ def test_H118_even_even_ground_spin_is_zero_on_touching_slots() -> None:
         assert S == 0 and degeneracy == 1, (k, S, degeneracy)
 
 
+def main() -> int:
+    return run_module(globals())
+
+
 if __name__ == "__main__":
-    tests = [(n, f) for n, f in sorted(globals().items()) if n.startswith("test_") and callable(f)]
-    bad = 0
-    for n, f in tests:
-        try:
-            f()
-            print("ok   ", n, flush=True)
-        except AssertionError as e:
-            bad += 1
-            print("FAIL ", n, e, flush=True)
-    sys.exit(1 if bad else 0)
+    sys.exit(main())

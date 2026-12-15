@@ -3,7 +3,8 @@
 First the rule of composition: the sides (E_e, E_o) of a root are a quadratic form of the root, so on a root sum
 alpha + beta = gamma they add only up to a cross term, and that cross term is a binding on every root triple. Then the
 brackets that build X, W and the gluon. Then the hadrons as sets of quark roots under five compositions, compared
-with the PDG (particles.measured). Exploring: a match is a guide; misses stay as tests that state the miss."""
+with the PDG (particles.measured). Exploring: a match is a guide; a target the package does not reach is a test that
+states it, marked an expected failure (rule 14)."""
 from __future__ import annotations
 
 import math
@@ -11,7 +12,7 @@ import sys
 from fractions import Fraction
 
 from physics.particles import composites as C
-from physics.particles import measured as M
+from physics.tests.targets import expected_failure, run_module
 
 
 # ------------------------------------------------------------------------------------------------ the rule
@@ -151,38 +152,54 @@ def test_no_composite_lands_on_x_or_the_lepton_doublet() -> None:
 
 
 def test_spin_and_strangeness_are_not_on_the_sides() -> None:
-    """A miss stated: Delta+ (uud) has the proton's content and omega the pi0's, so every rule on roots gives them the
-    proton's and the pi0's mass (measured 1.31 and 5.8 times). Spin is not in E8's roots (CRY-NEW-385). Under the
-    parts rule the families carry one set of sides, so the strange quark weighs as the down."""
+    """Delta+ (uud) has the proton's content and omega the pi0's, so every rule on roots gives them the proton's and the
+    pi0's mass (a fact of the package; their measured masses are in the target below). Spin is not in E8's roots
+    (CRY-NEW-385). Under the parts rule the families carry one set of sides, so the strange quark weighs as the down:
+    Lambda, Sigma+ and Xi0 weigh as the proton under the left-handed parts."""
     for rule, content in C.COMPOSITIONS:
         t = C.table(rule, content)
         assert t["omega"]["mass"] == t["pi0"]["mass"]
-    assert M.mass("B033").value / M.mass("S016").value > 1.3
+    cmp = C.compare("parts", "left")
+    assert all(cmp[f"{h}/p"]["model"] == 1 for h in ("Lambda", "Sigma+", "Xi0"))
 
 
-def test_comparison_with_the_pdg() -> None:
-    """Five compositions x (9 mass ratios to the proton + 3 signs of a splitting) = 60 comparisons. A ratio matches
-    within 5 per cent; a sign matches when the model splits the pair the measured way (a tie is a miss). Ratios: 0 of
-    45 match (closest: K+/p at -5.8 per cent with the owner's three gluons). Signs: 9 of 15 (n - p right only with
-    right-handed quarks, as m_d > m_u; pi+ - pi0 right in all five; K0 - K+ right only with right-handed quarks)."""
+def test_the_compositions_give_these_ratios() -> None:
+    """Five compositions x (9 mass ratios to the proton + 3 signs of a splitting) = 60 numbers of the package (that they
+    are the PDG's is the target below). Under the left-handed parts the pion and the kaon weigh two thirds of the
+    proton (0.66677), the Delta++ and the Omega- as the proton to a part in a thousand (0.99877), the neutron as the
+    proton; with the owner's three gluons the pion and the kaon fall to 0.49574; with right-handed quarks the neutron is
+    heavier than the proton by 1/19 and the K0 than the K+ by 1/13."""
     c = C.count()
     assert c["compositions"] == 5 and c["ratios tried"] == 45 and c["signs tried"] == 15, c
-    assert c["ratios matched"] == 0 and c["signs matched"] == 9, c
+    left, gluons, right = C.compare("parts", "left"), C.compare("parts", "left+gluons"), C.compare("parts", "right")
+    assert math.isclose(left["pi+/p"]["model"], 0.66677, abs_tol=10 ** -5) and left["K+/p"]["model"] == left["pi+/p"]["model"]
+    assert math.isclose(left["Delta++/p"]["model"], 0.99877, abs_tol=10 ** -5) and left["n - p"]["model"] == 0
+    assert math.isclose(gluons["K+/p"]["model"], 0.49574, abs_tol=10 ** -5)
+    assert math.isclose(right["n - p"]["model"], 1 / 19, abs_tol=10 ** -9)
+    assert math.isclose(right["K0 - K+"]["model"], 1 / 13, abs_tol=10 ** -9)
+
+
+def _hadrons_today() -> str:
+    c = C.count()
     best = C.closest_ratio()
-    assert best[:2] == (("parts", "left+gluons"), "K+") and -0.06 < best[2] < -0.05, best
-    cmp = C.compare("parts", "right")
-    assert cmp["n - p"]["match"] and cmp["K0 - K+"]["match"]
-    assert cmp["n - p"]["model"] > 30 * cmp["n - p"]["measured"]              # m_n/m_p - 1: right sign, 38 times too large
     pion = min(abs(C.compare(r, c2)["pi+/p"]["rel"]) for r, c2 in C.COMPOSITIONS)
-    assert pion > 1                                                          # the pion's lightness: no rule within 100 per cent
+    np_ = C.compare("parts", "right")["n - p"]
+    return (f"{c['ratios matched']} of {c['ratios tried']} mass ratios to the proton within 5 per cent of the PDG's "
+            f"(closest {best[1]}/p at {100 * best[2]:+.1f} per cent, {best[0]}), {c['signs matched']} of "
+            f"{c['signs tried']} signs of a splitting; the pion at best {100 * pion:.0f} per cent off; m_n/m_p - 1 "
+            f"{np_['model']:.4f} against {np_['measured']:.6f}; Delta and omega at the proton's and the pi0's mass")
+
+
+@expected_failure(_hadrons_today())
+def test_target_the_hadron_masses_are_the_pdgs() -> None:
+    """Target (PDG, particles.measured): under one composition every hadron's mass ratio to the proton (Delta++, Lambda,
+    Sigma+, Xi0, Omega-, pi+, K+, omega, phi) lies within 5 per cent of the measured, and the n - p, pi+ - pi0 and
+    K0 - K+ splittings have the measured sign."""
+    assert any(all(v["match"] for v in C.compare(r, c).values()) for r, c in C.COMPOSITIONS)
 
 
 def main() -> int:
-    for k, t in list(globals().items()):
-        if k.startswith("test_"):
-            t()
-            print("ok", k, flush=True)
-    return 0
+    return run_module(globals())
 
 
 if __name__ == "__main__":

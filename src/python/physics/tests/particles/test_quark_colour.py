@@ -105,9 +105,10 @@ def test_the_minus_down_branch_crosses_the_floor_just_below_the_bottom() -> None
         assert v[branch, "decoupled", "floor"] == [] and v[branch, "common", "floor"] == [], branch
 
 
-def test_the_one_loop_spread_is_small_against_the_miss() -> None:
+def test_the_one_loop_spread_is_under_two_thousandths() -> None:
     """The one-scale angle moves by under 0.002 when every conversion to one scale is scaled by (1 +- alpha_s(2 GeV)/pi)
-    (the size of the next loop): far below the miss (0.19 up, 0.15 down)."""
+    (the size of the next loop), a fact of the package's running: far below the distance from the one-scale angle to
+    the Dirac table's (0.19 up, 0.15 down)."""
     for branch in QUARK_BRANCHES:
         s = C.one_loop_spread(branch)
         assert 0 < s < 0.002, (branch, s)

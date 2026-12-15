@@ -1,7 +1,7 @@
 """Test-driven physics (procedure, rule 14, 15 Dec): a target the package does not reach is an expected failure that
 states the target (tests/targets.py), never a passing test that asserts the miss.
 
-The guard reads every test module, in four readings. A test_ function without @expected_failure is a miss written as a
+The guard reads every test module, in five readings. A test_ function without @expected_failure is a miss written as a
 pass when
   1. its docstring speaks of a published or measured target AND of a miss (MISS, TARGET); or
   2. it sets the package against a measured value from one of rule 3's data modules (physics.codata,
@@ -15,13 +15,21 @@ pass when
   3. it reads the package and a measured value, says miss (in its words, or by reading a name called a miss:
      MISS, mean_miss), and holds a deviation of the package from the measured value under a typed ceiling above
      numerical exactness (EXACT): |MISS| < 1.5 MeV, a mean miss < 0.011 a nucleon; or
-  4. it asserts a band pinned round a miss (a row's `pinned`).
+  4. it asserts a band pinned round a miss (a row's `pinned`); or
+  5. its name or docstring says a miss in so many words (SAID: miss, missed, misses, n errors off, off by, smaller,
+     larger, below or above every measured) and it reads a measured value: a name from a data module (followed through
+     the module's bindings and the test's own), a name from a package module that itself imports a data module
+     (particles.mixing's ckm_measured, pmns_pulls ...), or a call whose name says measured.
 And no module of the package pins a band round a miss (a name or keyword of a miss bound to two typed numbers, as
 pdg_views' miss_tol was): a target the package does not reach is a target row, its agreement an expected failure.
 The second reading was added after the scoreboard audit (15 Dec) found five misses written as passes that the first
 let through; test_the_guard_sees_the_five_of_the_audit keeps them, as they were written, as its fixtures. The third
 and fourth readings and the package's pins were added the same day for six that the second let through (five in the
-nuclear chart, the pdg_views rows 'off on purpose'); test_the_guard_sees_the_ceilings_and_the_pins keeps them.
+nuclear chart, the pdg_views rows 'off on purpose'); test_the_guard_sees_the_ceilings_and_the_pins keeps them. The
+fifth reading was added the same day for four that the others let through (test_the_ckm_is_missed twice,
+test_the_pmns_is_missed, test_the_modems_family_splits_are_smaller_than_every_measured_step): their measured values
+came through a package module, not a data module's import, and their comparisons were no deviation bounded away from
+agreement; test_the_guard_sees_a_miss_said_in_words keeps them.
 Tests written before the rule are listed in OLDER with what they owe; the list only shrinks (an entry that no longer
 trips the guard must be removed)."""
 from __future__ import annotations
@@ -323,6 +331,77 @@ def misses_pinned_in_the_package(source: str) -> list[str]:
     return out
 
 
+# The fifth reading (15 Dec, after the fourth): a miss said in so many words. The four readings above let through
+# test_mixing's test_the_ckm_is_missed and test_the_pmns_is_missed and test_mixing_broken's test_the_ckm_is_missed,
+# whose measured values come through the package (mixing.ckm_measured, measured_wolfenstein, pmns_pulls), so no data
+# module is imported in the test and no deviation is seen; and test_families_from_the_side's
+# test_the_modems_family_splits_are_smaller_than_every_measured_step, which imports particles.measured but sets the
+# measured steps against the package's largest split by a plain comparison (x > top), no difference or quotient, and
+# whose words ('smaller than every measured') OFF did not know. A test whose name or docstring says a miss and that
+# reads a measured value by any road asserts the miss.
+SAID = re.compile(r"\bmiss(?:es|ed)?\b|\b(?:errors?|sigmas?|σ|per ?cent|%)\s+off\b"
+                  r"|\boff (?:by|the measured|CODATA|PDG|NIST|IAEA|Planck)\b"
+                  r"|\b(?:smaller|larger|less|more) than every measured\b|\b(?:below|above) every measured\b", re.I)
+MEASURED_NAME = re.compile(r"measured", re.I)
+PACKAGE = HERE.parent
+
+
+def _module_file(module: str) -> pathlib.Path | None:
+    """the file of a dotted module of the package (physics.particles.mixing), or None"""
+    if not module.startswith("physics.") or module.startswith("physics.tests"):
+        return None
+    base = PACKAGE.joinpath(*module.split(".")[1:])
+    for f in (base.with_suffix(".py"), base / "__init__.py"):
+        if f.exists():
+            return f
+    return None
+
+
+_IMPORTS_DATA: dict[str, bool] = {}
+
+
+def _imports_data(module: str) -> bool:
+    """a module of the package (not a data module itself) that imports one of the data modules"""
+    if module not in _IMPORTS_DATA:
+        f = _module_file(module)
+        _IMPORTS_DATA[module] = f is not None and module not in DATA_MODULES and bool(_imports(ast.parse(f.read_text()))[0])
+    return _IMPORTS_DATA[module]
+
+
+def _near_the_data(tree: ast.AST) -> set[str]:
+    """names a test module binds to a package module that imports a data module, or imports from one"""
+    out = set()
+    for n in ast.walk(tree):
+        if isinstance(n, ast.ImportFrom) and n.module and n.module.startswith("physics"):
+            if n.module in DATA_MODULES:
+                continue
+            for a in n.names:
+                full = f"{n.module}.{a.name}"
+                if full not in DATA_MODULES and (_imports_data(full) or _imports_data(n.module)):
+                    out.add(a.asname or a.name)
+        elif isinstance(n, ast.Import):
+            for a in n.names:
+                if _imports_data(a.name):
+                    out.add(a.asname or a.name.split(".")[0])
+    return out
+
+
+def _says_a_miss_and_reads_the_measured(fn: ast.FunctionDef, measured: set[str]) -> bool:
+    """the fifth reading: fn's name or docstring says a miss (SAID) and fn reads a measured value (a name of `measured`,
+    or a call whose name says measured)"""
+    if not SAID.search(" ".join((fn.name.replace("_", " "), ast.get_docstring(fn) or ""))):
+        return False
+    for x in ast.walk(fn):
+        if isinstance(x, ast.Name) and x.id in measured:
+            return True
+        if isinstance(x, ast.Call):
+            f = x.func
+            name = f.attr if isinstance(f, ast.Attribute) else f.id if isinstance(f, ast.Name) else ""
+            if MEASURED_NAME.search(name):
+                return True
+    return False
+
+
 def misses_written_as_passes(source: str) -> list[str]:
     """names of test_ functions in `source`, carrying no expected-failure mark, that either speak of a target and a miss
     in their docstring (the first reading), or set the package against a measured value from one of rule 3's data
@@ -333,6 +412,7 @@ def misses_written_as_passes(source: str) -> list[str]:
     top = _top_bindings(tree)
     data, package = _close(top, data), _close(top, package)
     top_dev = _deviations(top, data, package)
+    near = _close(top, _near_the_data(tree))
     out = []
     for n in tree.body:
         if not (isinstance(n, ast.FunctionDef) and n.name.startswith("test_")):
@@ -351,6 +431,9 @@ def misses_written_as_passes(source: str) -> list[str]:
         d, p = _close(local, data), _close(local, package)
         dev = _deviations(local, d, p, top_dev)
         if _ceiling_on_a_miss(source, n, local, d, p, dev):
+            out.append(n.name)
+            continue
+        if _says_a_miss_and_reads_the_measured(n, d | _close(local, near)):
             out.append(n.name)
             continue
 
@@ -596,6 +679,79 @@ def test_the_guard_sees_the_ceilings_and_the_pins() -> None:
         "MISS_BAND=(6, 8)", "miss_tol=(0.012, 0.013)"]
     assert misses_written_as_passes(LEFT_ALONE) == []
     assert misses_pinned_in_the_package(AGREEMENT_IN_THE_PACKAGE) == []
+
+
+# The four the fifth reading was added for (15 Dec), cut down to their imports and what held the miss, as they stood
+# before their split; and tests beside them the guard must leave alone.
+SAID_IN_WORDS = {
+    "particles/test_mixing": '''
+import math
+from physics.particles import mixing as X
+def test_the_ckm_is_missed() -> None:
+    """Every try against the 2024 fit: 0 of 9 magnitudes within 3 errors; lambda = 0.940 against 0.22501."""
+    meas = X.measured_wolfenstein()
+    assert math.isclose(meas["lambda"], 0.22501)
+    r = X.try_result("partners", (1, 2, 3))
+    assert X.hits(r["V"]) == 0
+def test_the_pmns_is_missed() -> None:
+    """No sin^2 lies within 3 errors of the measured; the closest is at 5.9 errors."""
+    for fam in ((1, 2, 3), (1, 2, 4)):
+        p = X.pmns_pulls(X.pmns_result(fam, 0, partners="all")["U"])
+        assert all(abs(v) > 3 for v in p.values())
+''',
+    "particles/test_mixing_broken": '''
+from physics.particles import mixing as X
+from physics.particles import mixing_broken as B
+def test_the_ckm_is_missed() -> None:
+    """Against the 2024 fit: no lambda within 2 errors; the closest |V_us| = 0.2376, 18 errors off."""
+    full = [x for x in B.all_results() if x[2]["defined"]]
+    assert B.lambda_hits(full, 2) == 0
+    J = X.measured_wolfenstein()["J"]
+    assert all(abs(r["J"]) < J / 10 ** 6 or abs(r["J"]) > 10 ** 2 * J for _, _, r in full)
+''',
+    "modem/test_families_from_the_side": '''
+import math
+from physics.modem import families_from_the_side as FS
+from physics.particles import measured as PM
+TRIPLES = {"charged leptons": ("S003", "S004", "S035")}
+def test_the_modems_family_splits_are_smaller_than_every_measured_step() -> None:
+    """Each of the measured triple's two steps is larger than every modem split."""
+    top = math.log(float(FS.golden() ** 4))
+    for name, ids in TRIPLES.items():
+        m = [PM.mass(i).value for i in ids]
+        assert all(math.log(b / a) > top for a, b in zip(m, m[1:]))
+''',
+}
+
+SAID_LEFT_ALONE = '''
+import math
+from physics.particles import mixing as X
+from physics.particles import hand_pairing as H
+from physics.particles import measured as PM
+def test_the_partners_v_has_an_exact_one() -> None:
+    """The partners' V: an exact 1 and a rotation, J = 0 (a fact of the package; that it is the CKM is a target)."""
+    r = X.try_result("partners", (1, 2, 3))
+    assert abs(r["J"]) < 1e-12
+def test_seven_earlier_rules_miss_two_ninths() -> None:
+    """Seven earlier rules miss 2/9 on the leptons (the package's own number, no measured value read)."""
+    assert len(H.lepton_rules_tried()) == 8
+def test_the_measured_triple_has_three_masses() -> None:
+    """A fact of the PDG's table: three different masses."""
+    assert len({PM.mass(i).value for i in ("S003", "S004", "S035")}) == 3
+'''
+
+
+def test_the_guard_sees_a_miss_said_in_words() -> None:
+    """The four misses the fifth reading was added for (15 Dec), as they were written, trip the guard: a name or
+    docstring that says the miss (missed, n errors off, smaller than every measured) on a test that reads a measured
+    value, through a package module that imports the data (mixing.measured_wolfenstein, pmns_pulls) or from the data
+    module itself. A fact of the package that reads no measured value though its words say miss, and a fact of the
+    measured table alone, do not."""
+    assert misses_written_as_passes(SAID_IN_WORDS["particles/test_mixing"]) == [
+        "test_the_ckm_is_missed", "test_the_pmns_is_missed"]
+    for name in ("particles/test_mixing_broken", "modem/test_families_from_the_side"):
+        assert misses_written_as_passes(SAID_IN_WORDS[name]), name
+    assert misses_written_as_passes(SAID_LEFT_ALONE) == []
 
 
 def test_no_target_miss_is_written_as_a_pass() -> None:

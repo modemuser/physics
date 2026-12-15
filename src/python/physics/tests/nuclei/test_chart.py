@@ -99,7 +99,7 @@ def test_helium_4_is_exact():
     assert abs(MISS[(2, 2)]) < 1e-9
 
 
-def test_whole_table_mean_miss():
+def test_the_bindings_of_six_named_nuclides():
     """The formula is set against 2540 measured nuclides; its bindings of six named ones, in MeV, are the package's own
     numbers below (a fact: a change of the formula shows here). That they are IAEA's, over the whole table and by size,
     is the target at the end of this module."""
@@ -278,7 +278,9 @@ def test_stable_nuclides_have_no_beta_way_out():
 def test_helium_4_does_not_belong_in_the_binding_rule():
     """A helium-4 that would gain by leaving is still held for a while (it has the push to cross): the nucleus keeps its binding.
 
-    Put into the rule beside the nucleons, the mean miss goes from 1.84 to 10.8 MeV.
+    Put into the rule beside the nucleons, helium-4 moves the mean distance from IAEA's bindings from 1.84 to 10.8 MeV
+    (a fact comparing two rules of the package; that the bindings are IAEA's is
+    test_target_every_binding_of_the_chart_is_iaeas).
     """
     E: dict[tuple[int, int], float] = {}
 

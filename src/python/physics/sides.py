@@ -40,6 +40,7 @@ SIDES: dict[str, str] = {
     "physics.particles.mixing_broken": "application",  # what breaks the even ticks and the ring's mirror: the odd ticks, carriers, thirds, three corners
     "physics.particles.pmns_turn": "application",     # the PMNS guess as a construction: TBM's lepton half forced, the 1/30 turn put in
     "physics.particles.pmns_tick": "application",     # the 1/30 as a tick of the day: no; the cycle basis gives theta23 = pi/4, delta = +-pi/2
+    "physics.particles.anomalous_moment": "application",  # g = 2 at no corners; the one-loop moment from the photon's roots
     "physics.modem": "modem",
     "physics.stack": "modem",                        # E9's stack of frames is the modem's level
     "physics.spacetime": "space-time",

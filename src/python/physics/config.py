@@ -707,7 +707,7 @@ def _make_defaults() -> dict[str, Setting]:
             value=True,
             meaning="One i for all walkers (CRY-857, adopted 2 Dec): two chronons share the chronon's i, so the pair at a meeting is kept on (L(e_x) x 1) D = (1 x L(e_x)) D. With it the event of two's difference channel gives the singlet's -a.b on every direction (CRY-2037); without it E = -a_x b_x - a_z b_z, the direction e_y dead (CRY-2037 H)",
             kind="put in",
-            used_by=("quantum.singlet.pair",),
+            used_by=("quantum.singlet.pair", "quantum.real_vs_complex.combined"),
         ),
         Setting(
             name="reading_direction_is_hopf_image",
@@ -715,6 +715,19 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="A direction of E12's space is the Hopf image h(q) = Im(conj(q) e_x q) of the reading chronon, by the same turn of axes at both ends (CRY-2037 put-in 1); 'a mirror at the far end' gives -a_x b_x + a_y b_y - a_z b_z",
             kind="put in",
             used_by=("quantum.singlet.joint",),
+        ),
+        Setting(
+            name="renou_real_bound",
+            value=7.6605,
+            meaning="The published numerical upper bound on Renou's network score T for any real quantum model (Renou et al., "
+                    "'Quantum theory based on real numbers can be experimentally falsified', Nature 600, 625 (2021), "
+                    "arXiv:2101.10873, Theorem 3: T <= 7.6605, from a hierarchy of real moment matrices; tightness open); "
+                    "complex quantum theory reaches 6 sqrt2. A published bound of the other theory, not a measurement",
+            kind="borrowed",
+            used_by=("quantum.real_vs_complex.real_bound",),
+            to_find="nothing in the package: the bound is real quantum theory's ceiling, which the package's score "
+                    "(6 sqrt2 with one i for all walkers) is tested against; the package's own real ceiling would need "
+                    "the hierarchy run on real moment matrices",
         ),
         # ---- Borrowed & Found Law Ledger ----
         Setting(
@@ -828,6 +841,7 @@ def _make_defaults() -> dict[str, Setting]:
                 "atoms.walkers.feynman_kac.wick_rotation_check",
                 "quantum.born.reading",
                 "quantum.singlet.joint",
+                "quantum.real_vs_complex.correlators",
             ),
             found_by="quantum.test_born.test_every_frame_reading_is_a_quadratic_form",
         ),

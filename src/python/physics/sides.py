@@ -51,6 +51,7 @@ SIDES: dict[str, str] = {
     "physics.particles.anomalous_moment": "application",  # g = 2 at no corners; the one-loop moment from the photon's roots
     "physics.thermo.surface_bits": "application",         # area, surface bits vs A/4, quantum reduced entropy, c and k_B across layers
     "physics.quantum.singlet": "application",        # the singlet's -a.b: the event of two at a meeting, read by the Hopf square (run 2220)
+    "physics.quantum.real_vs_complex": "application",  # Renou's real-vs-complex network: 6 sqrt2 with one i for all walkers (CRY-854, CRY-857)
     "physics.light.fock": "application",              # hydrogen on Fock's sphere: the projection, n^2 and E_1/n^2 (runs 2195, 2197, 2238)
     "physics.modem": "modem",
     "physics.stack": "modem",                        # E9's stack of frames is the modem's level

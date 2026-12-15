@@ -25,9 +25,19 @@ one (photon_corners); the set is closed under the tick.
 
 Choices of this construction, for the ledger: the photon's twelve roots at amplitude one, the screen's turn as the
 spin, the corner's amplitude squared read as the fine-structure constant (alpha = g_c^2), the day as the loop's window.
+
+Run 2592 (below the line in the code): the window is no choice (a_2 is the same at every whole period of the line, 5
+ticks on e); alpha = g_c^2 is one of three conventions the package does not decide between (coupling_readings); the
+modem's read-out, the insertion at a continuous phase of the tick (insertion_modem), gives on every e with theta's turn
+
+    a_2 = (1/(2 pi)) (2/3)(11 phi - 7) sqrt(3 - phi) = 8.4628/(2 pi),     phi = 2 cos(pi/5),
+
+the 1/(2 pi) from the read-out and the steady part of the turn contributing nothing. Its choices: the principal angle
+of the tick's eigenvalues and, on the L lines only, the reading of the eigenvalue -1.
 """
 from __future__ import annotations
 
+import math
 from fractions import Fraction
 from functools import lru_cache
 from math import lcm
@@ -187,3 +197,236 @@ def history_counts(start: Root, n_ticks: int, k_max: int) -> tuple[list[int], li
 def matrix_products(n_ticks: int, k_max: int) -> int:
     """Products of a 240-vector with the step's two tables, forward and back, for every order up to k_max."""
     return 2 * n_ticks * (k_max + 1)
+
+
+# ---- run 2592: the window, the coupling's normalisation, the modem's read-out ------------------------------------
+#
+# (1) The window. A line comes back to itself after its own period p (5 ticks on e, sign -1; 10 on L(-1), sign +1);
+#     the tree is non-zero only on whole periods, and there a_2 does not move with the window: a_2(N)/N -> 0.
+# (2) The coupling. Nothing in the package joins a corner of the photon's roots to the Coulomb law, so g_c^2/alpha is
+#     not fixed: coupling_readings() lists the three conventions on offer and one_loop_per_alpha() prices each.
+# (3) The read-out. The tick S has order 30, S = sum_j P_j zeta^j (zeta = e^(2 pi i/30), P_j its projectors), and the
+#     modem reads a tick as the angle 2 pi j/30 with j the principal angle, -15 < j < 15 (the eigenvalue -1, j = +-15,
+#     has two readings: nyquist = +1 or -1). A phase u of a tick is S^u = sum_j P_j e^(2 pi i j u/30); the insertion read
+#     over one tick at a continuous phase is
+#
+#         X_bar = int_0^1 S^-u X S^u du = D + (30/(2 pi)) Y,
+#         D = sum_j P_j X P_j                  (X averaged over the tick's orbit: the steady part),
+#         Y = sum_(j != j') P_j X P_j' (zeta^(j'-j) - 1)/(i (j' - j))      (the turning part, in Q(zeta_60)),
+#
+#     and A_modem = sum_(t<N) row_(N-t-1) (1 + C) S X_bar col_t replaces sum_t row_(N-t) X col_t. Linear in X_bar:
+#     A_modem^(k) = A_D^(k) + (30/(2 pi)) A_Y^(k), A_D the discrete insertion of the steady part, A_Y exact in
+#     Q(zeta_60) (cyclo_*: tuples of rationals in the power basis of zeta_60 = e^(2 pi i/60) modulo its cyclotomic
+#     polynomial). The choices: the principal angle and the reading of the eigenvalue -1.
+
+ORDER = 2 * DAY           # zeta_60: the tick's 30th roots of one and i = zeta_60^(ORDER/4)
+
+
+def return_period(a: Root) -> tuple[int, int]:
+    """(p, s): the least p with W^p a = a, and the sign s with S^p E_a = s E_a."""
+    perm, eta = feynman.tick_perm(), feynman.tick_signs(DAY)
+    i = INDEX[tuple(a)]
+    k, p, sign = i, 0, 1
+    while True:
+        sign *= eta[k]
+        k = int(perm[k])
+        p += 1
+        if k == i:
+            return p, sign
+
+
+def window_sweep(start: Root, windows: Sequence[int] | range, turn_of: Callable[[Root], Fraction] = theta_turn
+                 ) -> dict[int, Fraction | None]:
+    """a_2 for each window N (ticks), None where the line does not come back (no tree)."""
+    M = photon_corners()
+    out: dict[int, Fraction | None] = {}
+    for n in windows:
+        s = anomaly_series(start, M, n, 2, turn_of)
+        out[n] = None if s is None else s[2]
+    return out
+
+
+def coupling_readings() -> dict[str, tuple[Fraction, int]]:
+    """g_c^2/alpha = q pi^k, (q, k), for the three readings of the corner amplitude:
+    gaussian           e^2 = alpha: the charge squared is alpha, as light.kernel writes Coulomb's V -> alpha/r;
+    walk kernel        g_c^2 = pi alpha: light.kernel's V = q q (pi alpha) K_walk with K_walk -> 1/(pi r), the vertex of
+                       the walk's own Green function summed over its four poles;
+    heaviside-lorentz  e^2 = 4 pi alpha: the vertex of 1/q^2 at one pole, QED's convention.
+    None is forced: no computation passes a corner of the photon's roots (root space, E8) into K_walk (space, E12)."""
+    return {"gaussian": (Fraction(1), 0), "walk kernel": (Fraction(1), 1), "heaviside-lorentz": (Fraction(4), 1)}
+
+
+def one_loop_per_alpha(a2: Fraction | float, reading: str) -> float:
+    """The coefficient of alpha in a = a_2 g_c^2 under one convention for g_c^2/alpha."""
+    q, k = coupling_readings()[reading]
+    return float(a2) * float(q) * math.pi ** k
+
+
+def _orbit(i: int) -> list[int]:
+    perm = feynman.tick_perm()
+    orb, k = [i], int(perm[i])
+    while k != i:
+        orb.append(k)
+        k = int(perm[k])
+    return orb
+
+
+def steady_part(X: Mapping[Root, Fraction] | Callable[[Root], Fraction]) -> dict[Root, Fraction]:
+    """D = sum_j P_j X P_j for a diagonal X: X averaged over the tick's orbit of each root."""
+    f = X if callable(X) else (lambda r: X[r])
+    out: dict[Root, Fraction] = {}
+    for i, r in enumerate(ROOTS):
+        orb = _orbit(i)
+        out[r] = sum((Fraction(f(ROOTS[k])) for k in orb), Fraction(0)) / len(orb)
+    return out
+
+
+# -- Q(zeta_60), exactly ---------------------------------------------------------------------------------------------
+
+Cyclo = tuple[Fraction, ...]
+
+
+@lru_cache(maxsize=None)
+def _cyclotomic() -> tuple[int, ...]:
+    """The coefficients of the cyclotomic polynomial of zeta_60, lowest first (monic, degree phi(60) = 16)."""
+    import sympy
+    x = sympy.Symbol("x")
+    return tuple(int(c) for c in reversed(sympy.Poly(sympy.cyclotomic_poly(ORDER, x), x).all_coeffs()))
+
+
+def cyclo_reduce(coeffs: Sequence[Fraction | int]) -> Cyclo:
+    phi = _cyclotomic()
+    deg = len(phi) - 1
+    c = [Fraction(v) for v in coeffs] + [Fraction(0)] * max(0, deg - len(coeffs))
+    for d in range(len(c) - 1, deg - 1, -1):
+        lead = c[d]
+        if lead:
+            for i, p in enumerate(phi):
+                c[d - deg + i] -= lead * p
+    return tuple(c[:deg])
+
+
+def cyclo_zeta_power(e: int) -> Cyclo:
+    v = [Fraction(0)] * ORDER
+    v[e % ORDER] = Fraction(1)
+    return cyclo_reduce(v)
+
+
+def cyclo_add(a: Cyclo, b: Cyclo) -> Cyclo:
+    return tuple(x + y for x, y in zip(a, b))
+
+
+def cyclo_scale(a: Cyclo, q: Fraction | int) -> Cyclo:
+    return tuple(x * q for x in a)
+
+
+def cyclo_mul(a: Cyclo, b: Cyclo) -> Cyclo:
+    prod = [Fraction(0)] * (len(a) + len(b) - 1)
+    for i, x in enumerate(a):
+        if x:
+            for j, y in enumerate(b):
+                prod[i + j] += x * y
+    return cyclo_reduce(prod)
+
+
+def cyclo_is_zero(a: Cyclo) -> bool:
+    return all(x == 0 for x in a)
+
+
+def cyclo_value(a: Cyclo) -> complex:
+    return complex(sum(float(x) * np.exp(2j * np.pi * k / ORDER) for k, x in enumerate(a)))
+
+
+# -- the turning part -------------------------------------------------------------------------------------------------
+
+def _principal(j: int, nyquist: int) -> int:
+    half = DAY // 2
+    return j if j < half else (j - DAY if j > half else nyquist * half)
+
+
+@lru_cache(maxsize=None)
+def _phase_weights(nyquist: int) -> tuple[NDArray[np.int64], int]:
+    """(W, den): Y = (1/(30^2 den)) sum_(s, s') W[s, s'] . zeta_60^e  S^s X S^s', with
+    W(s, s') = sum_(j != j') zeta_30^(-j s - j' s') (zeta_30^m - 1)/(i m), m = j' - j in principal angles;
+    (zeta_30^m - 1)/i = zeta_60^(2m + 45) - zeta_60^45 (1/i = zeta_60^(3 ORDER/4))."""
+    if nyquist not in (1, -1):
+        raise ValueError("the eigenvalue -1 is read as +15 or -15")
+    den = lcm(*range(1, DAY))
+    minus_i = 3 * ORDER // 4
+    s = np.arange(DAY)
+    W = np.zeros((DAY, DAY, ORDER), dtype=np.int64)
+    ss, ss2 = np.meshgrid(s, s, indexing="ij")
+    for j in range(DAY):
+        for jj in range(DAY):
+            if j == jj:
+                continue
+            m = _principal(jj, nyquist) - _principal(j, nyquist)
+            q = den // abs(m) * (1 if m > 0 else -1)
+            base = -2 * (j * ss + jj * ss2)
+            np.add.at(W, (ss, ss2, (base + 2 * m + minus_i) % ORDER), q)
+            np.add.at(W, (ss, ss2, (base + minus_i) % ORDER), -q)
+    return W, den
+
+
+@lru_cache(maxsize=None)
+def _tick_powers() -> tuple[NDArray[np.int64], ...]:
+    S = feynman.signed_tick(DAY)
+    out = [np.eye(N_ROOTS, dtype=np.int64)]
+    for _ in range(DAY):
+        out.append(out[-1] @ S)
+    return tuple(out)
+
+
+def insertion_modem(start: Root, M: NDArray[np.int64], n_ticks: int, k_max: int,
+                    X: Mapping[Root, Fraction] | Callable[[Root], Fraction], nyquist: int = 1
+                    ) -> tuple[list[Fraction], list[Cyclo]]:
+    """(steady, turning): the insertion read at the modem's continuous phase, order by order,
+    A_modem^(k) = steady[k] + (30/(2 pi)) turning[k], steady the discrete insertion of the steady part D, turning the
+    insertion of Y, exact in Q(zeta_60)."""
+    steady = insertion(start, M, n_ticks, k_max, steady_part(X))
+    f = X if callable(X) else (lambda r: X[r])
+    vals = [Fraction(f(r)) for r in ROOTS]
+    d = lcm(*(v.denominator for v in vals))
+    x = np.array([int(v * d) for v in vals], dtype=np.int64)
+    Sp = _tick_powers()
+    cols, rows = _graded_powers(start, M, n_ticks, k_max)
+    B = np.zeros((k_max + 1, DAY, DAY), dtype=object)
+    for t in range(n_ticks):
+        r0 = rows[n_ticks - t - 1]
+        r = r0.copy()
+        r[1:] += r0[:-1] @ M                         # the corner on the insertion's own tick
+        for k1 in range(k_max + 1):
+            V = np.stack([x * (Sp[s] @ cols[t][k1]) for s in range(DAY)])
+            for k2 in range(k_max + 1 - k1):
+                U = np.stack([r[k2] @ Sp[s + 1] for s in range(DAY)])
+                B[k1 + k2] += (U @ V.T).astype(object)
+    W, den = _phase_weights(nyquist)
+    Wo = W.astype(object)
+    turning = []
+    for k in range(k_max + 1):
+        tot = np.tensordot(B[k], Wo, axes=([0, 1], [0, 1]))
+        turning.append(cyclo_reduce([Fraction(int(c), DAY * DAY * den * d) for c in tot]))
+    return steady, turning
+
+
+def one_loop_modem(start: Root, n_ticks: int, turn_of: Callable[[Root], Fraction] = theta_turn, nyquist: int = 1
+                   ) -> tuple[Fraction, Cyclo]:
+    """(r, y) with a_2 = r + (30/(2 pi)) y through the modem's read-out, the photon's twelve roots as corners:
+    a_2 = A_J^(2)/A_J^(0) - A_Q^(2)/A_Q^(0) (the order g_c and the tree's turning part checked zero)."""
+    M = photon_corners()
+    sJ, yJ = insertion_modem(start, M, n_ticks, 2, turn_of, nyquist)
+    sQ, yQ = insertion_modem(start, M, n_ticks, 2, charge, nyquist)
+    if sJ[0] == 0 or sQ[0] == 0:
+        raise ValueError("no tree: the window is not a whole period of the line")
+    if sJ[1] or sQ[1] or not all(cyclo_is_zero(c) for c in (yJ[0], yQ[0], yJ[1], yQ[1])):
+        raise ValueError("the order g_c or the tree's turning part is not zero")
+    r = sJ[2] / sJ[0] - sQ[2] / sQ[0]
+    y = cyclo_add(cyclo_scale(yJ[2], 1 / sJ[0]), cyclo_scale(yQ[2], -1 / sQ[0]))
+    return r, y
+
+
+def one_loop_modem_value(start: Root, n_ticks: int, turn_of: Callable[[Root], Fraction] = theta_turn,
+                         nyquist: int = 1) -> complex:
+    """a_2 = r + (30/(2 pi)) y as a number."""
+    r, y = one_loop_modem(start, n_ticks, turn_of, nyquist)
+    return float(r) + DAY / (2 * math.pi) * cyclo_value(y)

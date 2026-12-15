@@ -180,6 +180,123 @@ def test_what_the_matrix_power_collapses() -> None:
     assert A.matrix_products(DAY, 4) == 300
 
 
+# ------------------------------------------- run 2592: the window, the coupling's normalisation, the modem's read-out
+
+def test_each_line_comes_back_after_its_own_period() -> None:
+    """The tick carries an e root round an orbit of five roots and back with the sign -1 (S^5 E_a = -E_a); an L(-1)
+    root round ten, sign +1. The tree of the insertion is non-zero only on whole periods of the line."""
+    for name, period in (("e", (5, -1)), ("L", (10, 1))):
+        for a in A.lines()[name]:
+            assert A.return_period(a) == period
+
+
+def test_one_loop_belongs_to_the_lines_period_not_to_the_day() -> None:
+    """(Q1) a_2(N) exists only where the line comes back (N a multiple of 5 on e, of 10 on L) and there it does not
+    move: 8/5 on e and -18/5 on L with theta's turn at every such N up to ten days, so a_2(N)/N -> 0: a constant of the
+    loop, set by the line's own period (5 ticks on e, a sixth of the day), not by the day. The screen's turn on e is
+    not a constant of the window: 17 at even multiples of five, -4 at odd ones (the return's sign -1)."""
+    e, L = A.lines()["e"][0], A.lines()["L"][0]
+    sweep = A.window_sweep(e, range(1, 2 * DAY + 1), A.theta_turn)
+    assert {n for n, v in sweep.items() if v is not None} == set(range(5, 2 * DAY + 1, 5))
+    assert {v for v in sweep.values() if v is not None} == {Fraction(8, 5)}
+    assert A.window_sweep(e, [10 * DAY], A.theta_turn) == {10 * DAY: Fraction(8, 5)}
+    sweep_L = A.window_sweep(L, range(1, 2 * DAY + 1), A.theta_turn)
+    assert {n for n, v in sweep_L.items() if v is not None} == set(range(10, 2 * DAY + 1, 10))
+    assert {v for v in sweep_L.values() if v is not None} == {Fraction(-18, 5)}
+    screen = A.window_sweep(e, range(5, 2 * DAY + 1, 5), A.turn)
+    assert {(n // 5) % 2: v for n, v in screen.items()} == {0: 17, 1: -4}
+
+
+def test_the_coupling_is_not_fixed_by_the_structure() -> None:
+    """(Q2) Three readings of the corner amplitude g_c against alpha, none forced (no computation joins a corner of
+    the photon's roots to the Coulomb law): Gaussian e^2 = alpha (as light.kernel writes V -> alpha/r); the walk's own
+    kernel, V = q q (pi alpha) K_walk with K_walk -> 1/(pi r) over four poles (g_c^2 = pi alpha); Heaviside-Lorentz
+    e^2 = 4 pi alpha at one pole. Every reading with a pi moves the one-loop coefficient AWAY from Schwinger's:
+    8/5 alpha is 16 pi/5 = 10.05 times 1/(2 pi); 8 pi/5 alpha is 16 pi^2/5 = 31.6 times; 32 pi/5 alpha 64 pi^2/5 = 126."""
+    readings = A.coupling_readings()
+    assert readings == {"gaussian": (Fraction(1), 0), "walk kernel": (Fraction(1), 1),
+                        "heaviside-lorentz": (Fraction(4), 1)}
+    a2 = Fraction(8, 5)
+    times = {k: A.one_loop_per_alpha(a2, k) * 2 * math.pi for k in readings}
+    assert math.isclose(times["gaussian"], 16 * math.pi / 5)
+    assert math.isclose(times["walk kernel"], 16 * math.pi ** 2 / 5)
+    assert math.isclose(times["heaviside-lorentz"], 64 * math.pi ** 2 / 5)
+    assert min(times.values()) == times["gaussian"]
+
+
+def test_the_steady_part_of_a_turn_is_a_multiple_of_the_charge() -> None:
+    """Averaged over the tick's orbit, theta's turn is -1/10 of the averaged charge on all 240 roots (the tick fixes one
+    direction of the Cartan); the screen's turn is already steady. So the steady part of the insertion gives no anomaly:
+    the moment comes from the part of the turn that turns with the tick."""
+    J, Q = A.steady_part(A.theta_turn), A.steady_part(A.charge)
+    assert all(J[r] == Fraction(-1, 10) * Q[r] for r in ROOTS)
+    assert A.steady_part(A.turn) == {r: A.turn(r) for r in ROOTS}
+
+
+def test_the_modems_read_out_keeps_the_tree_and_the_odd_orders() -> None:
+    """(Q3) The insertion read at a continuous phase: S^u = sum_j P_j e^(2 pi i j u/30), j the principal angle, and
+    over one tick X_bar = int_0^1 S^-u X S^u du = D + (30/(2 pi)) Y. At every return window the tree is the discrete
+    one (a full period integrates a trigonometric polynomial exactly) and the order g_c is zero."""
+    for name, n in (("e", 5), ("e", DAY), ("L", 10)):
+        a = A.lines()[name][0]
+        for X in (A.theta_turn, A.charge):
+            steady, turning = A.insertion_modem(a, A.photon_corners(), n, 2, X, nyquist=1)
+            assert steady[0] == A.insertion(a, A.photon_corners(), n, 0, X)[0]
+            assert A.cyclo_is_zero(turning[0]) and A.cyclo_is_zero(turning[1]) and steady[1] == 0
+
+
+def test_the_modems_read_out_gives_schwingers_one_over_two_pi() -> None:
+    """(Q3) With theta's turn, on all five e and for either reading of the tick's eigenvalue -1 (Nyquist j = +-15):
+    a_2 = (1/(2 pi)) (2/3)(11 phi - 7) sqrt(3 - phi), exactly: the steady part gives 0 and the turning part y is the
+    number of Q(zeta_60) y = (2/3)(11 phi - 7) sqrt(3 - phi)/30 with phi = 2 cos(pi/5), sqrt(3 - phi) = 2 sin(pi/5).
+    The 1/(2 pi) of Schwinger's term is the read-out's own; its coefficient is 8.4628 where Schwinger has 1 (the discrete
+    day gave 10.05): a_2 = 1.3469 against 8/5. The same at windows of 5, 10 and 30 ticks."""
+    z = A.cyclo_zeta_power
+    phi = A.cyclo_add(z(6), z(-6))                                         # 2 cos(pi/5)
+    root = A.cyclo_mul(z(DAY + DAY // 2), A.cyclo_add(z(6), A.cyclo_scale(z(-6), -1)))   # -i (z^6 - z^-6) = 2 sin(pi/5)
+    closed = A.cyclo_scale(A.cyclo_mul(A.cyclo_add(A.cyclo_scale(phi, 11), A.cyclo_scale(z(0), -7)), root),
+                           Fraction(2, 3 * DAY))
+    for a in A.lines()["e"]:
+        for nyq in (1, -1):
+            r, y = A.one_loop_modem(a, DAY, A.theta_turn, nyquist=nyq)
+            assert r == 0 and A.cyclo_is_zero(A.cyclo_add(y, A.cyclo_scale(closed, -1)))
+    for n in (5, 10):
+        r, y = A.one_loop_modem(A.lines()["e"][0], n, A.theta_turn)
+        assert r == 0 and A.cyclo_is_zero(A.cyclo_add(y, A.cyclo_scale(closed, -1)))
+    coefficient = DAY * A.cyclo_value(closed)                             # a_2 = coefficient/(2 pi)
+    g = (1 + math.sqrt(5)) / 2
+    assert math.isclose(coefficient.real, 2 / 3 * (11 * g - 7) * math.sqrt(3 - g)) and abs(coefficient.imag) < 10 ** -12
+    assert math.isclose(coefficient.real, 8.4628, abs_tol=10 ** -4)
+    assert math.isclose(A.one_loop_modem_value(A.lines()["e"][0], DAY, A.theta_turn).real, 1.3469, abs_tol=10 ** -4)
+
+
+def test_the_modems_read_out_on_the_left_lines_and_the_screens_turn() -> None:
+    """(Q3) On the ten L(-1) the read-out is not settled: the tick's eigenvalue -1 has no principal angle, and the two
+    readings (+15, -15) give complex conjugate a_2 (imaginary parts up to 0.27); the real part, the same in both, takes
+    four values 1.94, 2.02, 2.27, 2.93 (not family-blind). The screen's turn is steady on every orbit, so Y = 0 and the
+    read-out changes nothing: 17, 9, 17, 11, 11 on the five e as in the discrete day."""
+    reals = set()
+    for a in A.lines()["L"]:
+        v1 = A.one_loop_modem_value(a, 10, A.theta_turn, nyquist=1)
+        v2 = A.one_loop_modem_value(a, 10, A.theta_turn, nyquist=-1)
+        assert math.isclose(v1.real, v2.real) and math.isclose(v1.imag, -v2.imag, abs_tol=10 ** -12)
+        assert abs(v1.imag) < 0.28
+        reals.add(round(v1.real, 2))
+    assert reals == {1.94, 2.02, 2.27, 2.93}
+    for a, s in zip(A.lines()["e"], (17, 9, 17, 11, 11)):
+        r, y = A.one_loop_modem(a, DAY, A.turn)
+        assert r == s and A.cyclo_is_zero(y)
+
+
+def test_the_modems_read_out_against_the_measured_moment() -> None:
+    """(Q3, Gaussian reading) One loop through the modem, a = a_2 alpha with the measured alpha (CODATA 2022): 8.48
+    times the measured electron anomaly (the discrete day: 10.07 at one loop). Still a miss by eight and a half."""
+    alpha = codata.value("fine-structure constant")[0]
+    a_e = codata.value("electron mag. mom. anomaly")[0]
+    a2 = A.one_loop_modem_value(A.lines()["e"][0], DAY, A.theta_turn).real
+    assert 8.47 < a2 * alpha / a_e < 8.48
+
+
 def main() -> int:
     for k, t in list(globals().items()):
         if k.startswith("test_"):

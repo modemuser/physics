@@ -1,0 +1,336 @@
+% 3-gravity: the article's section 3 (15 Dec), from paper/OUTLINE.md, the letter's section 3, the records and the tests.
+% The derivations on this page are the ones the package runs: physics.spacetime.gravity, .two_bodies, .jacobson,
+% .horizons, .evaporation, .higher; their chapters are tests/laws/test_laws.py and tests/spacetime/test_{two_bodies,
+% jacobson,horizons,evaporation,higher}.py. Symbols: r the isotropic radius, R = r psi^2 the areal radius, w = 1/R in the
+% orbit equation, vartheta the orbital angle (phi is the golden ratio, chi the chronon), eta the rapidity.
+\section{Gravity}
+
+This section reads the modem's two shares as a clock and a ruler and follows that reading to its end: Schwarzschild's metric, the classical tests, the motion of two bodies at first post-Newtonian order, the limit where the clock stops, Einstein's equations from local horizons, Hawking's temperature, the evaporation of the dark sphere and Page's curve. We say at each step what is proven in Lean, what is computed and what is put in or borrowed. Three things are taken for the metric and all its tests, and not derived: the reading of the shares as a clock and a ruler \mk{P CRY-640}; a harmonic excess outside a source \mk{P CRY-775}; and the metric form with geodesic motion, a borrowed law \mk{P CRY-776}. The later steps each add one more, named where it enters: two switches for two bodies, Jacobson's principle for Einstein's equations, the state regular at the stop for Hawking's temperature, and Page's typical state for his curve. Units are $G = c = \hbar = k_B = 1$.
+
+\subsection{The clock and the ruler}
+
+\paragraph{The shares at a place.} At the modem a place carries two shares, $\alpha$ of empty ticks and $\omega$ of ticks that carry a bit, with $\alpha + \omega = 1$. Their difference is the modem's coordinate,
+\[
+u = \omega - \alpha = \sin\theta = \tanh\eta, \qquad 1 - u = 2\alpha, \qquad 1 + u = 2\omega .
+\]
+From these follow, over any field in which $2 \ne 0$ and on the modem's own reals \mk{L CRY-1583},
+\begin{equation}\label{eq:art-clock-ruler}
+N = \frac{\alpha}{\omega} = \frac{1-u}{1+u} = e^{-2\eta}, \qquad \psi^2 = (2\omega)^2 = (1+u)^2, \qquad N\psi^2 = 4\alpha\omega = 1 - u^2 = \cos^2\theta .
+\end{equation}
+
+\paragraph{The reading.} We read $N$ as a clock and $\psi^2$ as a ruler. In the counts this is two working rules: a link holds $\psi^2 = (2\omega)^2$ places, pairs of bits counted in shares, and a visit to a place takes $\omega/\alpha = 1/N$ ticks, for light too. A link is then crossed in
+\[
+\tau_{\rm link} = \psi^2\,\frac{\omega}{\alpha} = \frac{4\omega^3}{\alpha}, \qquad C = \frac{1}{\tau_{\rm link}} = \frac{N}{\psi^2} = \frac{\alpha}{4\omega^3},
+\]
+which is light's coordinate speed in the static metric
+\begin{equation}\label{eq:art-iso-metric}
+ds^2 = -N^2\,dt^2 + \psi^4\,\big(dr^2 + r^2\,d\Omega^2\big)
+\end{equation}
+\mk{L CRY-188}. That the clock and the ruler are what a measured clock and a measured rod read is the reading, adopted and put in, not derived from the counts \mk{P CRY-640}. That bodies follow the geodesics of \eqref{eq:art-iso-metric}, and light its null rays, is the motion law, borrowed with the metric form \mk{P CRY-776}.
+
+\subsection{From a harmonic excess to Schwarzschild}
+
+\paragraph{The excess.} Let $u$ vary from place to place. We put in that outside a source of mass $M$ it is harmonic, $\nabla^2 u = 0$, vanishes far away, and has its flux fixed by the mass \mk{P CRY-775}. Radially, $u'' + 2u'/r = 0$ with $u \to 0$ gives
+\[
+u = \frac{M}{2r}, \qquad U \equiv 2u = \frac{M}{r},
+\]
+$U$ being Newton's potential. The join is proven for shares rather than for a given $u$: shares with $\alpha > 0$ at every place beyond a radius $r_1$, whose excess is radial and harmonic there, vanishes far away and has flux $2\pi M$, have $u = M/2r$ and $r_1 \ge M/2$, and the metric built from them has vanishing Ricci and Einstein tensors beyond $r_1$; the shares $\alpha = (1 - M/2r)/2$ reach $r_1 = M/2$ \mk{L CRY-1700}.
+
+\paragraph{The areal radius.} With $u = M/2r$ the clock and the ruler are
+\[
+N = \frac{2r - M}{2r + M}, \qquad \psi^2 = \Big(1 + \frac{M}{2r}\Big)^2, \qquad R \equiv r\,\psi^2 = \frac{(2r+M)^2}{4r} .
+\]
+Since $2M/r = 4u$,
+\[
+1 - \frac{2M}{R} = \frac{(1+u)^2 - 4u}{(1+u)^2} = \frac{(1-u)^2}{(1+u)^2} = N^2
+\]
+exactly \mk{L CRY-188}. The areal radius also changes the chart. Its derivative is $dR/dr = (1+u)(1-u) = N\psi^2$, the last identity of \eqref{eq:art-clock-ruler}, so $\psi^4 dr^2 = dR^2/N^2$ and $\psi^4 r^2 = R^2$:
+\[
+ds^2 = -\Big(1 - \frac{2M}{R}\Big)dt^2 + \frac{dR^2}{1 - 2M/R} + R^2\,d\Omega^2 ,
+\]
+Schwarzschild's metric~\cite{schwarzschild1916}; \eqref{eq:art-iso-metric} is its isotropic form~\cite{misner1973}.
+
+\paragraph{Vacuum.} For any excess $U = 2u$ with $|U| < 2$ the curvature of \eqref{eq:art-iso-metric} is, in Cartesian coordinates \mk{L CRY-069},
+\begin{gather}
+G_{00}\,\psi^5 = -2N^2\,\nabla^2 U, \qquad G_{0i} = 0, \nonumber\\
+G_{ij} = \frac{2\big[U\,(\partial_i\partial_j U - \delta_{ij}\nabla^2 U) - 3\,\partial_i U\,\partial_j U + \delta_{ij}\,|\nabla U|^2\big]}{4 - U^2} . \label{eq:art-Gij}
+\end{gather}
+So $G_{00} = 8\pi\rho N^2$ exactly when $\nabla^2 U = -4\pi\rho\,\psi^5$: the constraint is Poisson's equation, and in vacuum the excess is harmonic. The stress $G_{ij}$ is second order in $U$ and not zero for a general harmonic $U$. For one body it is: with $U = M/r$, $\partial_i U = -Mx_i/r^3$ and $\partial_i\partial_j U = M(3x_ix_j - r^2\delta_{ij})/r^5$, the bracket is
+\[
+\frac{M^2}{r^6}\big(3x_ix_j - r^2\delta_{ij}\big) - \frac{3M^2x_ix_j}{r^6} + \frac{M^2\delta_{ij}}{r^4} = 0 .
+\]
+All sixteen components vanish: a radial harmonic $U$, vanishing far away, gives in one theorem vanishing Ricci and Einstein tensors wherever $r > M/2$ \mk{L CRY-1668}. On the package's forms the Ricci tensor is zero identically, and $R_{ab}k^ak^b = 0$ for null $k$ in every direction of a spanning set \mk{C CRY-NEW-426}. Given the reading, Schwarzschild is forced; it is not a result of the counts alone.
+
+\paragraph{Other dimensions.} With $d \ge 3$ directions of space the same shares, with $u = \mu/(4r^{d-2})$ and $R^{d-2} = r^{d-2}\psi^2$, give $N^2 = 1 - \mu/R^{d-2}$, Tangherlini's metric~\cite{tangherlini1963}, and the first law gives $S = A/4$ in every $d$; for $d = 1, 2$ no excess decays to a flat far field \mk{C CRY-NEW-403}.
+
+\subsection{The classical tests}
+
+\paragraph{Newton.} The clock's logarithmic slope is
+\[
+(\ln N)' = \frac{4M}{4r^2 - M^2} = \frac{M}{r^2} + \frac{M^3}{r^2(4r^2 - M^2)}, \qquad 0 < \frac{M^3}{r^2(4r^2 - M^2)} \le \frac{M^3}{3r^4} \quad (r \ge M),
+\]
+and $M/r$ is harmonic \mk{L CRY-083}. The geodesic's coordinate acceleration of a body at rest is $N^2/\psi^4$ times this slope, $M/r^2$ at leading order. Two bodies of any masses at rest pull each other with Newton's force: with the summed excess $U = M_1/r_1 + M_2/r_2$, the flux of $N\psi^2 G_{zz}/8\pi$ through every plane between them on which the excess stays below two is $M_1M_2/d^2$ at separation $d$ \mk{L CRY-833}.
+
+\paragraph{Motion, weight and inertia.} The Hamiltonian of a body of mass $m$,
+\[
+H_m = N\sqrt{m^2 + |p|^2/\psi^4} ,
+\]
+has Hamilton's equations equal to the geodesic equation of \eqref{eq:art-iso-metric} in both directions, with Christoffel symbols $\Gamma^t_{tr} = N'/N$, $\Gamma^r_{tt} = NN'/\psi^4$, $\Gamma^r_{rr} = 2\psi'/\psi$, and keeps the energy $N^2\,dt/d\tau$ and the norm \mk{L CRY-076}. At $p = 0$ the force is $-\nabla H_m = m(-\nabla N)$ and the inertia $\partial_p^2 H_m = N/(m\psi^4)$, so a body falls from rest at $-NN'/\psi^4$, free of $m$: weight equals inertia \mk{L CRY-160}. And $H_m(x,p) = m\,H_1(x, p/m)$: a body of any mass follows the mass-one equations on the same path, the equivalence principle \mk{L CRY-174}.
+
+\paragraph{Clocks.} Two clocks at rest at $r_1 \le r_2$ run in the ratio
+\[
+\frac{N(r_1)}{N(r_2)} = \frac{(2r_1 - M)(2r_2 + M)}{(2r_1 + M)(2r_2 - M)} \le 1,
+\]
+within $(M/r_1)^2$ of $1 - M(1/r_1 - 1/r_2)$, the gravitational redshift \mk{L CRY-084}. Expanded in $U$,
+\[
+\big|N^2 - (1 - 2U + 2U^2)\big| \le 2U^3, \qquad \big|\psi^4 - (1 + 2U)\big| \le 3U^2 \qquad (0 < U \le 1),
+\]
+and $\gamma = \beta = 1$ are the only post-Newtonian parameters~\cite{will2014} with bounds of that form \mk{L CRY-087}. This restates the clock and the ruler; it is not a separate test of them.
+
+\paragraph{Light.} A null ray of \eqref{eq:art-iso-metric} has coordinate speed $N/\psi^2$, so light is a ray in the index
+\[
+n = \frac{\psi^2}{N} = \frac{(1+u)^3}{1-u} = \frac{(2r+M)^3}{4r^2(2r-M)} .
+\]
+Each factor gives one unit at first order: $|N - (1-U)| \le U^2/2$ and $|\psi^{-2} - (1-U)| \le U^2$, so $n = 1 + 2U + O(U^2)$. Integrating the transverse gradient of $2M/\sqrt{x^2 + b^2}$ along the line of impact parameter $b$,
+\[
+\Delta\vartheta = \int_{-\infty}^{\infty} \frac{2Mb\,dx}{(x^2 + b^2)^{3/2}} = \frac{4M}{b},
+\]
+twice the clock's share alone, $2M/b$ \mk{L CRY-086}. On an actual ray, not a straight line: every ray of $n$ keeps $n\,r\sin\gamma_{\rm ray} = b$, with $\gamma_{\rm ray}$ its angle to the radius, and obeys $(dw/d\vartheta)^2 = 2Mw^3 - w^2 + 1/b^2$ in $w = 1/R$; for each $b > 3\sqrt3\,M$ a ray comes in from far away and turns by $\pi + \Delta\vartheta$ with $0 \le \Delta\vartheta - 4M/b \le 130\,(M/b)^2$ \mk{L CRY-815}. Light's time along a straight path from $x_1$ to $x_2$ past the mass, with $|1/C - (1 + 2U)| \le 4U^2$, exceeds the flat time by Shapiro's delay~\cite{shapiro1964} \mk{L CRY-085},
+\[
+\Delta t = 2M\ln\frac{x_2 + r_2}{x_1 + r_1}, \qquad r_i = \sqrt{x_i^2 + b^2} .
+\]
+
+\paragraph{Orbits.} Along a geodesic in a plane, $E = N^2\,dt/d\tau$ and $L = R^2\,d\vartheta/d\tau$ are kept, and the norm is $-1$. In the areal chart above this is
+\[
+\Big(\frac{dR}{d\tau}\Big)^2 = E^2 - \Big(1 - \frac{2M}{R}\Big)\Big(1 + \frac{L^2}{R^2}\Big).
+\]
+With $w = 1/R$ and $dR/d\tau = -L\,dw/d\vartheta$,
+\[
+\Big(\frac{dw}{d\vartheta}\Big)^2 = 2Mw^3 - w^2 + \frac{2M}{L^2}\,w + \frac{E^2 - 1}{L^2}, \qquad \frac{d^2w}{d\vartheta^2} + w = \frac{M}{L^2} + 3Mw^2 .
+\]
+Every solution of the geodesic equations of \eqref{eq:art-iso-metric} that stays in a plane, has unit norm and stays outside $r = M/2$ obeys these three first integrals with its own $E$ and $L$ \mk{L CRY-1592}. Circles: light circles only at $R = 3M$; a body moves on a circle exactly for $R > 3M$, with $L^2 = MR^2/(R - 3M)$, and the circle is stable exactly for $R > 6M$, where $dL^2/dR = MR(R - 6M)/(R - 3M)^2$ changes sign \mk{L CRY-789, CRY-823}: in textbook words the photon sphere and the innermost stable circular orbit~\cite{misner1973}.
+
+\paragraph{The perihelion.} Write a bound orbit as $w = (1 - e\cos\xi)/p$ in an angle $\xi$ along it, with semi-latus rectum $p$ and eccentricity $0 \le e < 1$. Put into the first integral, the angle turned from $R = p/(1-e)$ to $p/(1+e)$ is half of
+\[
+\vartheta_{\rm turn} = 2\int_0^{\pi}\Big(1 - \frac{2M}{p}\,(3 - e\cos\xi)\Big)^{-1/2} d\xi
+= 2\pi + \frac{6\pi M}{p} + O\Big(\Big(\frac{M}{p}\Big)^2\Big),
+\]
+since the first-order term $(M/p)(3 - e\cos\xi)$ integrates to $3\pi M/p$. So the perihelion advances by
+\[
+\Delta\varpi = \vartheta_{\rm turn} - 2\pi, \qquad 0 \le \Delta\varpi - \frac{6\pi M}{p} \le \frac{128\pi\,(M/p)^2}{\sqrt{1 - 2(3+e)M/p}}
+\]
+a revolution, at every eccentricity, for $p > (6 + 2e)M$: Einstein's advance~\cite{einstein1915,will2014} \mk{L CRY-144}. Such an orbit exists: for every $M > 0$, $0 \le e < 1$ and $p > (6+2e)M$ a bound orbit solves the four second-order geodesic equations for all proper time, in closed form, and meets the hypotheses above \mk{L CRY-1669}. Integrating $w'' + w = M/L^2 + 3Mw^2$ with $L^2 = Mp$ step by step gives an advance within the proven bound.
+
+\paragraph{Tolman.} A mode of far frequency $\nu_\infty$ is seen at a place at $f = \nu_\infty/N$. On any set of places, Boltzmann's weight $e^{-f/T(x)}$, and Planck's $1/(e^{f/T} - 1)$ with it, is one function of $\nu_\infty$ for every $\nu_\infty$ exactly when
+\[
+T(x)\,N(x) = T_\infty ,
+\]
+so $T(r) = T_\infty(2r+M)/(2r-M)$ and $T^2(1 - 2M/R) = T_\infty^2$: a static field is in thermal equilibrium at every frequency exactly when $TN$ is the same everywhere, Tolman's law~\cite{tolman1930} \mk{L CRY-111}.
+
+\subsection{Two bodies}
+
+Two moving bodies each ride the other's excess. Body~1 reads body~2, which moves with velocity $V$ and accelerates as Newton's, through the clock and the ruler to the order the first post-Newtonian motion needs, $-N^2 = -1 + 2U - 2U^2$ and $\psi^4 = 1 + 2U$, with the moving source read as
+\begin{gather*}
+g_{00} = -1 + 2U - 2U^2 + \lambda\,U V^2, \qquad g_{0i} = -k\,U V_i, \qquad g_{ij} = (1 + 2U)\,\delta_{ij}, \\
+U = \frac{m_2\,(1 - c\,u_1)}{\tilde r}, \qquad \frac{1}{\tilde r} = \frac1r\Big(1 - \frac{\mu}{2}(n\cdot V)^2\Big), \qquad u_1 = \frac{m_1}{2r},
+\end{gather*}
+$n = (x_1 - x_2)/r$. Two things are put in, two switches of the configuration \mk{P CRY-2069}: a body does not read its own excess (read the other way, the excess at the body diverges and nothing is computed); and a moving source's excess is its rest excess seen boosted, the relativity principle for the source.
+
+\paragraph{The boosted rest field.} At rest the linear part of the field is $h = 2U\,(dt^2 + dx^2)$. Boosted with velocity $v$ along $x$, $t' = \gamma(t - vx)$, $x' = \gamma(x - vt)$,
+\[
+dt'^2 + dx'^2 = \gamma^2\big[(1 + v^2)\,dt^2 - 4v\,dt\,dx + (1 + v^2)\,dx^2\big],
+\]
+so to order $v^2$, $h_{00} = 2U + 4Uv^2$ and $h_{0x} = -4Uv$; and the rest-frame distance of a separation $rn$ taken at one lab time is $r\sqrt{1 + (\gamma^2 - 1)(n\cdot\hat v)^2}$, whose inverse is $(1/r)(1 - (n\cdot V)^2/2)$ to that order. Hence
+\[
+(k, \lambda, \mu) = (4, 4, 1)
+\]
+\mk{C CRY-NEW-431}. A second route gives the same: weights $D^k$ of the exact Doppler factor $D = 1/\gamma(1 - V\cdot s)$ on the eight null links $s$ of $E_{12}$, calibrated on the static field, give $h_{0i} = -kUV_i$ and $\lambda = k(k-2)/2$, which is the boosted field only at $k = 4$; read at the retarded place they give $\mu = 1$ \mk{C CRY-NEW-431}.
+
+\paragraph{The geodesic.} Body~1's coordinate acceleration is the plain geodesic of this metric, $\ddot x_1^{\,i} = -\Gamma^i_{ab}w^aw^b + v_1^i\,\Gamma^0_{ab}w^aw^b$ with $w^a = (1, v_1)$, expanded to first post-Newtonian order with nothing added; the source's acceleration enters only through $\partial_t g_{0i}$. In the twelve-term basis
+\begin{multline*}
+\ddot x_1 = -\frac{m_2}{r^2}\,n + \frac{m_2}{r^2}\Big\{n\Big[a_1v_1^2 + a_2\,v_1\!\cdot\!v_2 + a_3v_2^2 + a_4(n\!\cdot\!v_1)^2 + a_5(n\!\cdot\!v_1)(n\!\cdot\!v_2) + a_6(n\!\cdot\!v_2)^2 + a_7\frac{m_1}{r} + a_8\frac{m_2}{r}\Big] \\
++ v_1\big[b_1\,n\!\cdot\!v_1 + b_2\,n\!\cdot\!v_2\big] + v_2\big[b_3\,n\!\cdot\!v_1 + b_4\,n\!\cdot\!v_2\big]\Big\}
+\end{multline*}
+the coefficients come out, exactly and for any $(k, \lambda, \mu, c)$, as
+\[
+(a_1,\dots,a_8) = \big(-1,\ k,\ -\tfrac{\lambda}{2},\ 0,\ 0,\ \tfrac{3\mu}{2},\ \tfrac{c}{2} + k,\ 4\big), \qquad (b_1,\dots,b_4) = (4,\ -3,\ -k,\ k - \mu)
+\]
+\mk{C CRY-NEW-431}.
+
+\paragraph{A conserved momentum forces the source factor.} We ask for a momentum conserved at first post-Newtonian order, $P = m_1v_1 + m_2v_2 + \delta P$, with $\delta P$ the most general sum of the fifty-six terms of that order built from the two masses, $n$, $v_1$, $v_2$ and $r$. Setting $dP/dt = 0$ under the two accelerations, body~2's the image of body~1's, gives equations linear in the ansatz's unknowns; their left null space puts exactly two conditions on any twelve coefficients,
+\[
+a_1 - a_3 = \tfrac12\,(b_1 + b_2 - b_3 - b_4), \qquad a_7 - a_8 = b_2 - b_3 .
+\]
+With the geodesic's coefficients the first reads $\lambda = 3 + \mu$, met by $(4, 1)$, and the second reads $c/2 + k - 4 = k - 3$, so for every $k$
+\[
+c = 2, \qquad U = \frac{m_2\,(1 - 2u_1)}{\tilde r}:
+\]
+the source factor $1 - 2u$ is forced \mk{C CRY-NEW-431}. On the link route the same conditions with $\mu = 1$ give $k(k-2)/2 = 4$, so $k = 4$ or $k = -2$, and a weight that grows with the arrivals leaves $k = 4$ \mk{C CRY-NEW-431}.
+
+\paragraph{Einstein, Infeld and Hoffmann.} At $(k, \lambda, \mu, c) = (4, 4, 1, 2)$ the coefficients are
+\[
+(a_1, \dots, a_8) = \big(-1, 4, -2, 0, 0, \tfrac32, 5, 4\big), \qquad (b_1, \dots, b_4) = (4, -3, -4, 3),
+\]
+which is
+\begin{multline*}
+\ddot x_1 = -\frac{m_2}{r^2}\,n\Big[1 + v_1^2 + 2v_2^2 - 4\,v_1\!\cdot\!v_2 - \tfrac32(n\!\cdot\!v_2)^2 - \frac{5m_1}{r} - \frac{4m_2}{r}\Big] \\
++ \frac{m_2}{r^2}\,(v_1 - v_2)\big(4\,n\!\cdot\!v_1 - 3\,n\!\cdot\!v_2\big),
+\end{multline*}
+the law of Einstein, Infeld and Hoffmann~\cite{einstein1938}, term by term, with masses, distance and velocities as symbols and in a direction off every axis \mk{C CRY-NEW-431}. The conserved momentum is
+\[
+P = m_1v_1\Big[1 + \frac{v_1^2}{2} - \frac{m_2}{2r}\Big] - \frac{m_1m_2}{2r}\,(n\!\cdot\!v_1)\,n + (1 \leftrightarrow 2),
+\]
+the published first post-Newtonian momentum in harmonic coordinates, as Blanchet's review gives it~\cite{blanchet2014}. It is unique among the momenta that come apart into each body's own when the bodies are far apart; the general ansatz leaves one more, the Newtonian momentum times the relative Newtonian energy per reduced mass, conserved at this order and not separable \mk{C CRY-NEW-431}. Not reached here: second post-Newtonian order, where a source factor $\psi^{-2}$ and one of $N$, which agree at first order, part \mk{CRY-1799}; more than two bodies; and gravitational waves.
+
+\subsection{The dark sphere}
+
+\paragraph{Where the clock stops.} By \eqref{eq:art-clock-ruler},
+\[
+N = 0 \iff \alpha = 0 \iff u = 1 \iff r = \frac M2, \qquad R\big(\tfrac M2\big) = 2M:
+\]
+the clock stops exactly where every tick of the place carries a bit \mk{L CRY-739}. Shares are counts: a place with $k$ empty ticks of $B$ has $\alpha = k/B$, so $u = 1 - 2k/B$ and
+\[
+r_k = \frac{M}{2}\,\frac{B}{B - 2k}, \qquad r_1 - \frac M2 = \frac{M}{B - 2}, \qquad r_{k} - r_{k+1} = \frac{MB}{(B - 2k)(B - 2k - 2)};
+\]
+the shells crowd towards the stop, and the limit sphere has proper area $4\pi R^2 = 16\pi M^2$ \mk{L CRY-1259}. At the stop the count's own inverse temperature $1/T = \ln(\alpha/\omega)$, of the Fermi form $\omega = 1/(e^{1/T} + 1)$ \mk{L CRY-870}, runs to $-\infty$: the end the modem's dictionary calls heat death, for every $M$; the mirror $\alpha \leftrightarrow \omega$, $N \to 1/N$, sends it to the cold start \mk{C CRY-NEW-424}.
+
+\paragraph{No inside.} Counts are never negative. Whole counts $E \ge 0$ of empty ticks and $Q > 0$ of bits give $u = (Q - E)/(Q + E) \le 1$, and $u > 1$ would need $\alpha < 0$. The areal radius $R = r\psi^2$ is at least $2M$, with equality only at $r = M/2$, and the inversion
+\[
+r \to \frac{M^2}{4r}, \qquad u \to \frac1u, \qquad R \to \frac{M^2}{4r}\,\frac{(1+u)^2}{u^2} = r(1+u)^2 = R
+\]
+keeps $R$ and exchanges the two sides of the stop: the chart's inside is the outside again \mk{L CRY-1593}. Whole counts approach the stop shell by shell; that no place of the net reaches $k = 0$ is by hand \mk{H CRY-739}. We call the limit, which no whole count reaches, the dark sphere.
+
+\paragraph{Surface gravity.} A body held at rest at $r > M/2$ has proper acceleration $a = N'/(N\psi^2)$, read from the Christoffel symbols along a worldline at rest with $dt/d\tau = 1/N$. Seen from far away the pull is
+\[
+N a = \frac{N'}{\psi^2} = \frac{16Mr^2}{(2r + M)^4} = \frac{M}{R^2} \;\longrightarrow\; \kappa = \frac{1}{4M} \quad (r \to M/2),
+\]
+while $a$ itself grows without bound \mk{L CRY-791}. Nowhere is the clock's slope per ruler length greater than at the stop: held at $r$, a reader's share of $\kappa$ is $64M^2r^2/(2r + M)^4 \le 1$, one only at the stop \mk{C CRY-NEW-424}. Outgoing light leaves the stop at the same rate: $(N/\psi^2)/(r - M/2) \to \kappa$ \mk{C CRY-NEW-414}.
+
+\subsection{Einstein's equations from local horizons}
+
+Following Jacobson~\cite{jacobson1995}, we impose Clausius's relation
+\[
+\delta Q = T\,dS
+\]
+on every local horizon. This principle is borrowed, and so is the metric form \eqref{eq:art-iso-metric} on which it is applied \mk{C CRY-NEW-426}. A local horizon through an event is the boundary of the past of a small spacelike patch, generated by null geodesics $k^a = dx^a/d\lambda$ with $\lambda = 0$ at the event, where their expansion and shear vanish and which have no twist; its reader is accelerated at $\kappa$, and $\zeta^a = -\kappa\lambda\,k^a$ is the boost that keeps the horizon. Each of the four steps is computed on the package's objects.
+
+\paragraph{1. The entropy is a quarter of the area.} Two routes give $S = \eta A$ with $\eta = 1/4$. The first law of the dark sphere, $dM = T\,d(\eta A)$ with $T = \kappa/2\pi$, $\kappa = 1/4M$ and $A = 16\pi M^2$ from the areal radius at the stop, gives
+\[
+\eta = \frac{1}{T\,dA/dM} = \frac{8\pi M}{32\pi M} = \frac14
+\]
+\mk{C CRY-NEW-414}. The net's shells give the same number~\cite{bekenstein1973}: the Chebyshev shell of $r$ steps has $6r^2 + 2$ places and $24r^2 + 24r + 8$ crossing links, and its six faces have coordinate area $6(2r)^2$, so at one nat a place it holds a quarter of a nat per crossing link and per unit area as $r$ grows \mk{C CRY-NEW-426}.
+
+\paragraph{2. The temperature is Unruh's.} A reader whose pitch falls as $e^{-gt}$ reads a steady outside turn $e^{i\nu t}$ as
+\[
+F(\nu) = \int dt\; e^{i\nu t}\,\exp\!\big(i\,e^{-gt}\big) = \frac1g\int_0^\infty x^{-i\nu/g - 1}\,e^{ix}\,dx = \frac1g\,\Gamma(a)\,r_0^{-a}, \qquad a = -\frac{i\nu}{g},\quad r_0 = -i ,
+\]
+the damped power integral with a complex rate. The phase of $r_0$ is a quarter turn, so $r_0^{-a} = e^{\pi\nu/2g}$, and $|\Gamma(iy)| = |\Gamma(-iy)|$; hence
+\[
+\frac{|F(-\nu)|^2}{|F(\nu)|^2} = e^{-2\pi\nu/g}, \qquad T = \frac{g}{2\pi},
+\]
+Unruh's temperature~\cite{unruh1976}, for every $\nu$; the $2\pi$ is four quarter turns, the phase of $i$, computed and not typed \mk{C CRY-NEW-414}. The weight makes the Fermi share $1/(e^{\nu/T} + 1)$ of the count. A static reader near the stop is such a reader, and Tolman's factor carries its temperature to the far one: $N a/2\pi \to \kappa/2\pi$ \mk{C CRY-NEW-414}.
+
+\paragraph{3. Focusing.} A bundle of light without twist focuses by Raychaudhuri's equation~\cite{raychaudhuri1955,jacobson1995,misner1973},
+\[
+\frac{d\theta}{d\lambda} = -\frac12\,\theta^2 - \sigma^2 - R_{ab}k^ak^b ,
+\]
+with $\theta$ the expansion (here, and only here, $\theta$ is not the modem's angle) and $\sigma$ the shear of $\nabla_b k_a$. On the package's clock and ruler with any spherical excess $u(r)$, the expansion, shear and twist of the outgoing radial bundle computed from $\nabla_b k_a$ obey this identically, with $R_{ab}k^ak^b \ne 0$ in general; in vacuum the bundle has no shear and no twist, $d\theta/d\lambda = -\theta^2/2$, and $\theta = 2(dR/dr)(dr/d\lambda)/R$ with the package's areal radius \mk{C CRY-NEW-426}. To first order about the event, $\theta = -\lambda R_{ab}k^ak^b$, and the area changes by
+\[
+\delta A = -\int \lambda\, R_{ab}k^ak^b\,d\lambda\,dA .
+\]
+
+\paragraph{4. Clausius.} The heat that crosses is the boost's energy,
+\[
+\delta Q = \int T_{ab}\zeta^a\,d\Sigma^b = \kappa\int(-\lambda)\,T_{ab}k^ak^b\,d\lambda\,dA .
+\]
+With $T = \kappa/2\pi$ and $dS = \eta\,\delta A$, $\delta Q = T\,dS$ for every patch is
+\[
+\kappa\int(-\lambda)\,T_{ab}k^ak^b = \frac{\kappa}{2\pi}\,\eta\int(-\lambda)\,R_{ab}k^ak^b
+\quad\Longrightarrow\quad
+R_{ab}k^ak^b = \frac{2\pi}{\eta}\,T_{ab}k^ak^b = 8\pi G\,T_{ab}k^ak^b .
+\]
+In the package this is done without the first-order shortcut: Raychaudhuri's equation is integrated across a patch $[\lambda_0, 0]$, the flux by quadrature, and the ratio $R_{ab}k^ak^b/T_{ab}k^ak^b$ that makes $\delta Q = T\eta\,\delta A$ tends, as the patch shrinks, to $2\pi/\eta = 4\cdot 2\pi = 8\pi$ for every $\kappa$; $\kappa$ cancels \mk{C CRY-NEW-426}.
+
+\paragraph{From null directions to the tensor.} If $X_{ab}k^ak^b = 0$ for every null $k$, then $X_{ab} = f\,g_{ab}$: the symmetric tensors that vanish on the null directions of a spanning set form a space of dimension one, spanned by the metric \mk{C CRY-NEW-426}. So $R_{ab} - 8\pi T_{ab} = f\,g_{ab}$. The contracted Bianchi identity $\nabla^a R_{ab} = \tfrac12\partial_b R$, which holds identically on the package's form with any excess $u(r)$ \mk{C CRY-NEW-426}, and $\nabla^aT_{ab} = 0$ give $\partial_b(R/2 - f) = 0$, so $f = R/2 - \Lambda$ with $\Lambda$ constant:
+\[
+G_{ab} + \Lambda\,g_{ab} = 8\pi G\,T_{ab} .
+\]
+$\Lambda$ enters only as that constant of integration. Read off de Sitter's horizon, the metric $-(1 - H^2r^2)\,dt^2 + dr^2/(1 - H^2r^2) + r^2d\Omega^2$ has $G_{ab} + 3H^2 g_{ab} = 0$ and surface gravity $\kappa = H$ at $r = 1/H$, so with Gibbons and Hawking's temperature $T_{\rm GH} = H/2\pi$~\cite{gibbons1977}
+\[
+\Lambda = 3H^2 = 3\,(2\pi T_{\rm GH})^2 ,
+\]
+read off and not fixed \mk{C CRY-NEW-426}.
+
+\paragraph{Checks.} Schwarzschild's vacuum obeys the equation of state exactly: $R_{ab}k^ak^b = 0$ at every sample place and direction for every $M$. A ball of dust of density $\rho_0$, with Newton's excess $u = M(3 - r^2)/4$ inside in units of its radius, continued from $u = M/2r$ outside, obeys $R_{ab}k^ak^b = 8\pi\rho_0$ (with $u^a k_a = -1$ for the dust's velocity $u^a$) with no term of first order in $M$ left over \mk{C CRY-NEW-426}. Every $2\pi$ in these laws, Unruh's, Hawking's, Gibbons and Hawking's and the $8\pi = 4 \cdot 2\pi$, is the one full turn: under a change of the turn every horizon temperature moves exactly as its inverse, and no law keeps a private $2\pi$ \mk{C CRY-NEW-415}.
+
+\subsection{Hawking's temperature from the count}
+
+The count's own temperature gives Hawking's~\cite{hawking1974,hawking1975}, with no reader at the horizon. A mode of energy $E$ is a count whose shares obey $\omega/\alpha = e^{-E/T}$; we find its shares at the stop.
+
+\paragraph{The count along outgoing light.} Outgoing light moves at $dr/dt = N/\psi^2$. Along it the count's ratio $\alpha/\omega = N$ changes at
+\[
+\frac{d}{dt}\ln\frac{\alpha}{\omega} = \frac{N'}{N}\,\frac{N}{\psi^2} = \frac{N'}{\psi^2} \;\longrightarrow\; \kappa = \frac{1}{4M}
+\]
+at the stop: the clock cancels and the rate stays finite. Far time along the ray is $t = \int \psi^2 N^{-1}\,dr$; with $x = 2r/M$ the integrand is $(M/2)(x+1)^3/(x^2(x-1))$, whose partial fractions give
+\[
+t(r) = \frac M2\Big[x + 8\ln(x - 1) - 4\ln x + \frac1x\Big] .
+\]
+Near the stop $t \approx 4M\ln(x-1) = \kappa^{-1}\ln(x-1)$ and $\alpha/\omega \approx (x-1)/2$, so $\ln(\alpha/\omega) - \kappa t$ settles to a constant: there the count's ratio is $e^{\kappa t}$ along outgoing light \mk{C CRY-NEW-424}. A far turn of energy $E$ is then
+\[
+e^{-iEt} = \Big(\frac\alpha\omega\Big)^{-iE/\kappa} .
+\]
+
+\paragraph{Through the stop.} Continued through the stop, the count has $\alpha < 0 < \omega$, as a step of the calculation and never a place a body reaches; its ratio is negative and $\ln(\alpha/\omega) = \ln|\alpha/\omega| + s\,i\pi$, a half turn one way round or the other, $s = \pm1$. The mode's two possibilities, outside and inside, at mirror ratios $x$ and $-x$, weigh
+\[
+w_s = \frac{\big|e^{-i(E/\kappa)(\ln x + s\,i\pi)}\big|^2}{\big|e^{-i(E/\kappa)\ln x}\big|^2} = e^{2\pi s E/\kappa} .
+\]
+With $s = +1$ the share $w/(1+w)$ of the leaving possibility runs to one at high $E$, and the radiated energy $\int E\,w/(1+w)\,dE$ grows without end. Only $s = -1$, $w = e^{-2\pi E/\kappa}$, keeps the count finite, and its total is the Fermi integral $\pi^2T^2/12$ \mk{C CRY-NEW-424}. Taken as the mode's $\omega/\alpha$, this weight gives $1/T = \ln(\alpha/\omega) = 2\pi E/\kappa$ per unit energy, so for every $E$
+\[
+T_H = \frac{\kappa}{2\pi} = \frac{1}{8\pi M}, \qquad \frac{dT_H}{dM} = -\frac{1}{8\pi M^2} < 0
+\]
+\mk{C CRY-NEW-424}: the dark sphere warms as it loses mass. The spectrum is thermal, the Fermi share $1/(e^{E/T_H} + 1)$, and the count's weight equals the reader's weight of step~2 at $g = \kappa$ for every $E$: two routes, one weight \mk{C CRY-NEW-424}. The one step this rests on is that the count passes the stop unmarked, the state regular at the horizon, Unruh's~\cite{unruh1976}. With the first law, any temperature $T = c\,\kappa$ gives $S = 2M^2/c$ and $TS = M/2$, and $S = A/4$ exactly when $c = 1/2\pi$ \mk{C CRY-NEW-424}.
+
+\subsection{Evaporation and Page's curve}
+
+\paragraph{Whole counts on the modes.} A mode with whole counts, one arrangement a count, holds Planck's $1/(e^{k/T} - 1)$. Over modes $d^3k/(2\pi)^3$, two helicities, the outgoing half of the directions at mean cosine one half,
+\[
+\int_0^\infty \frac{x^3\,dx}{e^x - 1} = \Gamma(4)\,\zeta(4) = \frac{\pi^4}{15}, \qquad u_{\rm rad} = \frac{\pi^2}{15}\,T^4, \qquad \sigma = \frac{u_{\rm rad}}{4} = \frac{(2\pi)^2}{240},
+\]
+with $\zeta(4)/(2\pi)^4 = |B_4|/(2\cdot 4!)$ from Bernoulli's number; in SI units with CODATA's constants this is CODATA's Stefan--Boltzmann constant \mk{C CRY-NEW-424}.
+
+\paragraph{The lifetime.} Over the sphere's area $16\pi M^2$ at $T_H$, for photons alone and with no greybody factors, the dark sphere radiates
+\[
+P = \sigma A\,T_H^4 = \frac{\pi^2}{60}\cdot 16\pi M^2\cdot\frac{1}{(8\pi M)^4} = \frac{1}{15360\,\pi M^2} .
+\]
+Then $M^2\,dM = -dt/15360\pi$, and
+\[
+M(t)^3 = M_0^3 - \frac{t}{5120\,\pi}, \qquad t_{\rm ev} = 5120\,\pi M_0^3 ,
+\]
+exactly cubic in the mass; a step-by-step integration of $dM/dt = -P(M)$ lands on $M(t)$ \mk{C CRY-NEW-424}. In geometric optics the sphere takes in light over the capture cross-section of the light circle, $\pi b_c^2 = \pi R^2/N^2|_{R = 3M} = 27\pi M^2$, which raises $P$ by $27/16$ \mk{C CRY-NEW-424}. The radiated whole counts carry entropy $\tfrac43$ of what the sphere loses, $dS_{\rm rad} = \tfrac43\,dM/T_H$, Zurek's ratio~\cite{zurek1982} \mk{C CRY-NEW-424}.
+
+\paragraph{The sphere's bits.} By the first law with $T_H$ and $S(0) = 0$,
+\[
+S_{\rm BH} = \int_0^M \frac{dM'}{T_H(M')} = 4\pi M^2 = \frac A4 ,
+\]
+so the dark sphere's possibilities are $n = S_{\rm BH}/\ln 2$ bits, and it radiates them one by one: the $k$-th leaves when $S_{\rm BH}(M) = (n - k)\ln 2$ \mk{C CRY-NEW-424}.
+
+\paragraph{Page's curve.} We take, with Page~\cite{page1993}, the sphere and its radiation in a typical pure state on $2^n$ possibilities. The radiation of $k$ bits then has the average entropy of a part of dimension $m = 2^{\min(k, n-k)}$ in a pure state on $m n'$ possibilities, $n' = 2^{\max(k,n-k)}$,
+\[
+S_{m,n'} = \sum_{j = n'+1}^{m n'} \frac1j - \frac{m - 1}{2n'} ,
+\]
+checked exactly on small counts, against the density of the reduced state's eigenvalue, and against sampled pure states built with the chronon's $i$ \mk{C CRY-NEW-424}. For a pure total the two sides' entropies are equal, so the curve is symmetric, $S(k) = S(n-k)$; it rises, is greatest at $k = n/2$, stays within half a nat of $\min(k, n-k)\ln 2$, and falls to nought at $k = n$ \mk{C CRY-NEW-424}. Half the bits have left when $M^2$ has halved, at $M = M_0/\sqrt2$, so on the evaporation's clock
+\[
+t_{\rm Page} = \big(1 - 2^{-3/2}\big)\,t_{\rm ev},
+\]
+and the curve over the bits' leaving times rises to $t_{\rm Page}$ and falls to nought at $t_{\rm ev}$ \mk{C CRY-NEW-424}. At the modem nothing is lost either way: modulation splits a root into its pieces on the four carriers and demodulation adds them back, exactly, for every root; the projection keeps the shares and forgets the count $B$, and with $B$, which the observer keeps, it is one to one \mk{C CRY-NEW-414}.
+
+\subsection{Not yet reached}
+
+Four targets of this section stay failing tests that state them \mk{CRY-NEW-426, CRY-NEW-424}.
+\begin{itemize}
+\item \emph{One entropy per area for every local horizon.} Jacobson's $\eta$ must be one number for every local horizon. On the net the links across a flat patch per unit coordinate area are $\tfrac14\sum|v\cdot n|$ over the four pairs of links: $1$, $\sqrt2/2$ and $\sqrt3/2$ on an axis, a face diagonal and a body diagonal. Only their average over all normals, $\sqrt3/2$, the sphere's, is one number, and a local patch is flat.
+\item \emph{Two bodies held at rest.} Between two bodies there is no matter, so the equation of state asks $R_{ab}k^ak^b = 0$ there. With the summed excess $U = M_1/r_1 + M_2/r_2$ the clock part is vacuum, $R_{00} = R_{0i} = 0$ \mk{C CRY-NEW-426}; but in \eqref{eq:art-Gij} each body's own terms vanish as above and the cross terms $U_1\partial_i\partial_jU_2 + U_2\partial_i\partial_jU_1 - 3(\partial_iU_1\partial_jU_2 + \partial_iU_2\partial_jU_1) + 2\delta_{ij}\nabla U_1\!\cdot\!\nabla U_2$ are left: $R_{ij} \ne 0$, bilinear in $M_1M_2$. The bodies need a stress between them, the stress whose flux through a plane between them is Newton's force above \mk{L CRY-833}.
+\item \emph{Page's rates.} The rates of each species~\cite{page1976} need greybody factors $\Gamma_{s,l}(E)$ for spins $\tfrac12$, $1$ and $2$, the scattering off the barrier round the light circle. The package has no such scattering; its photon rate is the bound above.
+\item \emph{A ball of uniform density.} Schwarzschild's interior, a uniform ball with isotropic pressure, must obey $R_{ab}k^ak^b = 8\pi(\rho + p)$ alike in every null direction. With the tied clock, $N\psi^2 = 1 - u^2$, solved for uniform density about the centre, the radial and the tangential $R_{ab}k^ak^b$ differ by $c\,r^2 + O(r^4)$ with $c \ne 0$: an anisotropic stress, so no perfect fluid of uniform density obeys the equation of state.
+\end{itemize}
+The first and the last say one thing from two sides: what is owed is the net's own focusing, not the continuum form's.

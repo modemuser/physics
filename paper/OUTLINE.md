@@ -321,7 +321,7 @@ but no Lean theorem on the package's objects closes them. Do not call them Lean.
 
 **Key equations:**
 
-$$ds^2 = -N^2dt^2 + \psi^4\,(dx^2+dy^2+dz^2), \qquad N = \frac{1-u}{1+u},\ \ \psi = 1+u,\ \ u = \frac{M}{2\rho}; \qquad \Delta\phi = \frac{4M}{b},\quad \Delta\varpi = \frac{6\pi M}{p}$$
+$$ds^2 = -N^2dt^2 + \psi^4\,(dx^2+dy^2+dz^2), \qquad N = \frac{1-u}{1+u},\ \ \psi = 1+u,\ \ u = \frac{M}{2r}; \qquad \text{bending } \frac{4M}{b},\quad \Delta\varpi = \frac{6\pi M}{p}$$
 
 $$\delta Q = T\,dS,\ \ T = \frac{\kappa}{2\pi},\ \ S = \frac A4 \ \Longrightarrow\ G_{ab} + \Lambda g_{ab} = 8\pi G\,T_{ab}$$
 

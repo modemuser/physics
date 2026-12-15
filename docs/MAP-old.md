@@ -484,7 +484,7 @@ Worked cases in all: 88 of 693 results.
 - *computed, in digits:* Over many days only an exponential of the summed level spreads the four neutrinos, by 10^11, and then two are heavy and two light. `CRY-1674`
 - *Established results:* Number of light neutrino types `H-021` (in part); N_eff from the microwave background against extra light neutral states `H-145` (not decided)
 - *Ahead:* The tension with three light neutrinos stands and is sharper in the tick's own labels; the fourth's mass (blank 46); the amount on the mover from 4 to X (blank 71); no width and no mass is computed.
-- Records: `CRY-1576`, `CRY-1674`, `CRY-1695`, `CRY-1667`, `CRY-1622`, `CRY-1627`, `CRY-809`, `CRY-NEW-438`.
+- Records: `CRY-1576`, `CRY-1674`, `CRY-1695`, `CRY-1667`, `CRY-1622`, `CRY-1627`, `CRY-809`, `CRY-NEW-438`, `CRY-NEW-440`.
 
 ### Modulation: bits in, a wave out
 

@@ -212,28 +212,79 @@ def test_every_family_of_the_ring_holds_one_neutral_doublet_member() -> None:
     assert C.FAMILIES == C.CLOCK_OF_THREE == 3
 
 
-def _light_neutrinos_today() -> str:
+def test_the_z_couples_to_every_neutral_doublet_member_alike_and_not_to_the_ring() -> None:
+    """Run 2701. g_Z = T3 - Q sin^2 theta_W (the hinge's angle): every neutral L root has Y = -1/2, T3 = +1/2 and
+    g_Z = 1/2, the four of the families leaving a place out as the ten of the ring; the twenty ring roots have
+    Y = T3 = 0 and g_Z = 0 (they are not seen by the Z)."""
+    from fractions import Fraction as F
+    from physics.particles import masses as M, neutrino_table as N
+    assert {(p.Y, p.T3, N.z_coupling(p)) for p in N.neutral_members(None)} == {(F(-1, 2), F(1, 2), F(1, 2))}
+    assert len(N.neutral_members(None)) == 10 and len(N.neutral_members()) == 4
+    ring = M.select(lambda p: p.name == "ring")
+    assert len(ring) == 20 and {(p.Y, p.T3, N.z_coupling(p)) for p in ring} == {(0, 0, 0)}
+
+
+def test_under_the_modems_projection_every_neutral_member_is_light() -> None:
+    """Run 2701. The modem's mass m^2 = E^2 - p^2 = 4 E_e E_o depends on the name only: every neutral L root has
+    E = 15, p = 3, m^2 = 216; the W root m^2 = 900 and m_Z^2 = m_W^2/cos^2 theta_W = 900 * 64/49. A pair fits under the
+    Z, 4 * 216 = 864 < 57600/49 = 1175.5, so every Z-coupled member is light: the families hold 4, the ring 10, and the
+    invisible width over one neutrino's is 4 (resp. 10)."""
+    from fractions import Fraction as F
+    from physics.particles import neutrino_table as N
+    assert {N.modem_mass_squared(p.root) for p in N.neutral_members(None)} == {216}
+    assert N.modem_z_mass_squared() == F(900 * 64, 49)
+    assert len(N.light_by_the_modem()) == 4 and len(N.light_by_the_modem(None)) == 10
+    assert N.invisible_count(N.light_by_the_modem()) == 4 and N.invisible_count(N.light_by_the_modem(None)) == 10
+
+
+def test_the_seesaws_light_states_come_in_pairs_and_ring_mode_zero_keeps_its_dirac_masses() -> None:
+    """Run 2701. The ring seesaw (standing doublet + ring orbits at weight G, hand rule), the Z-weighted count
+    N(mu) = |V_l^T P_L V_l|^2 of the states below mu. Ring mode k = 0 gets no Majorana mass from any orbit: its two
+    neutral members keep the Dirac masses HALF_DAY (2 -+ sqrt2) of the neutrinos' table, whatever G. The modes +-1, +-2
+    are conjugate and their masses come in pairs. So at large G (here 10^6), for every set of standing orbits, N steps
+    by 2 below HALF_DAY (2 - sqrt2) (to 4 with one orbit, 8 with two or more), then by 1 at each k = 0 mass, to 10."""
+    import itertools
+    import math
     from physics import counts as C
-    from physics.particles import measured as PM
+    from physics.particles import neutrino_table as N
+    k0 = N.ring_mode_zero_masses()
+    want = [C.HALF_DAY * (2 - math.sqrt(2)), C.HALF_DAY * (2 + math.sqrt(2))]
+    assert len(k0) == 2 and all(abs(a - b) < 1e-9 for a, b in zip(k0, want))
+    for r in range(1, len(N.Ms.ring_orbits()) + 1):
+        for orbits in itertools.combinations(range(len(N.Ms.ring_orbits())), r):
+            levels = N.seesaw_levels(1e6, orbits)
+            below = [round(n, 6) for x, n in levels if x < want[0] * (1 - 1e-6)]
+            assert all(n % 2 == 0 for n in below), (orbits, below)
+            assert max(below) == (4 if r == 1 else 8), (orbits, below)
+            at = {round(x, 6): round(n, 6) for x, n in levels}
+            assert at[round(want[0], 6)] == max(below) + 1 and at[round(want[1], 6)] == 10, (orbits, at)
+            assert round(levels[-1][1], 6) == 10
+
+
+def _light_neutrinos_today() -> str:
+    from physics.particles import measured as PM, neutrino_table as N
     m = PM.value("S007NE")
     err = max(m.error_positive, m.error_negative)
     pull = lambda n: f"{(n - m.value) / err:+.1f}"
-    four, ten = len(_neutral_doublet_members()), len(_neutral_doublet_members(None))
-    return (f"no mass and no Z width of the package says which neutral doublet members are light; counted by the "
-            f"charges, the families that leave a place out hold {four} ({pull(four)} errors from {m.value} +- {err}) "
-            f"and the ring {ten} ({pull(ten)}); counts.FAMILIES, the clock of three, is {C.FAMILIES} ({pull(C.FAMILIES)}), "
-            f"a count of families, not of light neutrinos (CRY-1622, H-021)")
+    four, ten = N.invisible_count(N.light_by_the_modem()), N.invisible_count(N.light_by_the_modem(None))
+    return (f"the Z sees every neutral L root alike (g_Z = T3 = 1/2) and no ring root; under the modem's mass "
+            f"m^2 = 4 E_e E_o every one is light (4 * 216 < m_Z^2 = 900 * 64/49), so the families count {four} "
+            f"({pull(four)} errors from {m.value} +- {err}) and the ring {ten} ({pull(ten)}); the ring seesaw (G, unit put "
+            f"in) gives 4 or 8 light in conjugate pairs plus the two ring-mode-0 members at 15(2 -+ sqrt2), so its plateaus "
+            f"are 2, 4, (6, 8), then 5 or 9, 10 at large G: never 3; at finite G the count is not whole (G = 1, four "
+            f"orbits: 3.02 between the masses 4.22 and 8.79), so a tuned G with a tuned unit would land on the target: "
+            f"two put-ins, a fit (run 2701; CRY-1576, CRY-1695)")
 
 
 @expected_failure(_light_neutrinos_today())
 def test_target_the_number_of_light_neutrinos_is_the_pdgs() -> None:
     """Target (PDG, particles.measured S007NE: the number of light neutrino types from the Z's invisible width,
-    2.9963 +- 0.0074): the package counts the neutral doublet members of its families that are light (below half the
-    Z's mass), and the count is the PDG's within its error. Today no member carries a mass, so every family's member
-    counts as light."""
-    from physics.particles import measured as PM
+    2.9963 +- 0.0074): Gamma_inv/Gamma_nu, the sum of (g_Z/g_nu)^2 over the Z-coupled neutral members of the families
+    whose mass lets a pair fit under the Z (PAIR m < m_Z), is the PDG's within its error. The mass law with no free
+    number is the modem's projection (neutrino_table.light_by_the_modem)."""
+    from physics.particles import measured as PM, neutrino_table as N
     m = PM.value("S007NE")
-    n_light = len(_neutral_doublet_members())
+    n_light = N.invisible_count(N.light_by_the_modem())
     assert abs(n_light - m.value) <= max(m.error_positive, m.error_negative), n_light
 
 

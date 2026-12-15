@@ -225,3 +225,102 @@ def brannen_phase() -> float:
     """Brannen (2006): the neutrinos' phase is the leptons' plus pi/12, here the package's lepton phase plus
     half_turn/12. A published relative, not used by the table."""
     return float(K.phase("leptons")) + alphabet.half_turn() / 12
+
+
+# ---- the Z's invisible width: which neutral doublet members are light (run 2701) -------------------------------------
+# The Z couples to g_Z = T3 - Q sin^2 theta_W (the hinge's angle, modem.unification); a neutral member couples with
+# g_Z = T3, so the ring roots (Y = T3 = 0) do not couple and the neutral L roots do, all alike. A member is light when a
+# pair of it fits under the Z: PAIR m < m_Z. The invisible width over one neutrino's is
+#     Gamma_inv/Gamma_nu = sum over light members of (g_Z/g_nu)^2,     g_nu = g_Z of one neutral L root.
+# Two of the package's mass laws decide "light":
+#   the modem's projection, m^2 = E^2 - p^2 = 4 E_e E_o of the root's two sides (machine.reflect.sides), with the Z as
+#     the W root's m over cos theta_W at the hinge: no free number; it depends on the name only, so every neutral L
+#     root has one mass;
+#   the ring seesaw (masses.seesaw_day: the standing doublet plus ring orbits at the weight G, read by the hand rule
+#     masses.split): light states counted with their Z weight, N(mu) = |C|_F^2, C = V^T P_L V over the states below mu.
+#     G and the unit mu (the table's mass at m_Z/2) are put in; the masses below are in the table's units.
+
+def neutral_members(k0: int | None = 0) -> list[P.Particle]:
+    """The neutral roots of the lepton doublet L on the families that leave ring place k0 out (convention C1), or all
+    ten on the ring (k0 None)."""
+    return [p for p in P.of("L") if p.charge == 0 and (k0 is None or P.in_family(p, k0))]
+
+
+def z_coupling(p: P.Particle) -> Fraction:
+    """g_Z = T3 - Q sin^2 theta_W, the angle at the hinge (modem.unification.hinge_weak_angle)."""
+    from physics.modem import unification
+    return p.T3 - p.charge * unification.hinge_weak_angle()
+
+
+def modem_mass_squared(root) -> int:
+    """m^2 = E^2 - p^2 = 4 E_e E_o, E = E_e + E_o, p = E_e - E_o: the modem's projection of one root."""
+    from physics.machine import reflect
+    ev, od = reflect.sides(root)
+    return (ev + od) ** 2 - (ev - od) ** 2
+
+
+def modem_z_mass_squared() -> Fraction:
+    """m_Z^2 = m_W^2/cos^2 theta_W: the W root's modem mass and the hinge's angle."""
+    from physics.modem import unification
+    (w, *_) = P.of("W")
+    return modem_mass_squared(w.root) / (1 - unification.hinge_weak_angle())
+
+
+def light_by_the_modem(k0: int | None = 0) -> list[P.Particle]:
+    """The Z-coupled neutral members with PAIR m < m_Z under the modem's projection."""
+    from physics import counts
+    mz2 = modem_z_mass_squared()
+    return [p for p in neutral_members(k0) if z_coupling(p) and counts.PAIR ** 2 * modem_mass_squared(p.root) < mz2]
+
+
+def invisible_count(light: Sequence[P.Particle]) -> Fraction:
+    """Gamma_inv/Gamma_nu = sum (g_Z/g_nu)^2 over the light members, g_nu the coupling of one neutral L root."""
+    (g_nu,) = {z_coupling(p) for p in neutral_members(None)}
+    return sum((z_coupling(p) / g_nu) ** 2 for p in light) if light else Fraction(0)
+
+
+@lru_cache(maxsize=1)
+def _standing_days() -> tuple[NDArray[np.float64], tuple[NDArray[np.float64], ...]]:
+    """The standing doublet's day and each ring orbit's day (masses.standing_day), computed once."""
+    return Ms.standing_day(Ms.standing_higgs()), tuple(Ms.standing_day(o) for o in Ms.ring_orbits())
+
+
+def seesaw_states(G: float, orbits: Sequence[int]) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
+    """(masses ascending, right singular vectors as columns) of the neutral table's masses (hand rule) with the
+    standing doublet and the given ring orbits at weight G. The columns are the left-handed inputs."""
+    DH, DR = _standing_days()
+    mass, _ = Ms.split(DH + G * sum(DR[o] for o in orbits), Ms.seesaw_table())
+    _, s, Vt = np.linalg.svd(np.asarray(mass).real)
+    order = np.argsort(s)
+    return s[order], Vt[order].T
+
+
+def _z_weighted(s: NDArray[np.float64], V: NDArray[np.float64], mu: float) -> float:
+    PL = np.diag([1.0 if p.name == "L" else 0.0 for p in Ms.seesaw_table()])
+    Vl = V[:, s < mu]
+    C = Vl.T @ PL @ Vl
+    return float((C ** 2).sum())
+
+
+def z_weighted_light_count(G: float, orbits: Sequence[int], mu: float) -> float:
+    """N(mu) = |V_l^T P_L V_l|_F^2 over the seesaw states with mass below mu (P_L the neutral L roots, all coupled
+    alike): the invisible width over one neutrino's when mu is the table's mass at m_Z/2."""
+    return _z_weighted(*seesaw_states(G, orbits), mu)
+
+
+def seesaw_levels(G: float, orbits: Sequence[int], tol: float = 1e-6) -> list[tuple[float, float]]:
+    """(mass level, N just above it): the plateaus of z_weighted_light_count, one per distinct mass."""
+    s, V = seesaw_states(G, orbits)
+    levels: list[float] = []
+    for x in s:
+        if not levels or x - levels[-1] > tol * max(1.0, x):
+            levels.append(float(x))
+    return [(x, _z_weighted(s, V, x + tol * max(1.0, x))) for x in levels]
+
+
+def ring_mode_zero_masses() -> NDArray[np.float64]:
+    """The Dirac masses of the neutrinos' table (ring|L0) in ring mode k = 0, where the ring orbits give no Majorana
+    mass: they stay whatever G is (masses.masses_by_mode on the standing doublet's day)."""
+    rows, cols = dirac_table()
+    D = Ms.day(Ms.standing_higgs_corners()).real
+    return np.sort([m.m for m in Ms.masses_by_mode(D, rows, cols) if m.k_left == 0 and m.k_right == 0 and m.m > HP.ENTRY_TOL])

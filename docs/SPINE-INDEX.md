@@ -4,7 +4,7 @@
 
 The new map by subject: the spine's chapters and sections (`registry/headlines.json`), the claims each cites, and the records filed under it (rung = the section's short title, or a line in `registry/sections/crystal.json`). Old-map records are indexed only, from `registry/sections/old-map.json`.
 
-2489 records on the new map; 2489 filed under a section, 0 under no section yet; 0 unfiled. Marks as in MAP.md.
+2495 records on the new map; 2495 filed under a section, 0 under no section yet; 0 unfiled. Marks as in MAP.md.
 
 # Part: I. What is counted: E8
 
@@ -865,17 +865,18 @@ Old map: 5 records; none cited by the spine.
 
 ### The fourth generation against the number of light neutrinos (`fourth-and-the-z`, HL-30; rung: The fourth and the Z)
 
-Claims cite: `CRY-1576`, `CRY-1674`, `CRY-1695`, `CRY-1667`, `CRY-1622`, `CRY-1627`, `CRY-809`.
+Claims cite: `CRY-1576`, `CRY-1674`, `CRY-1695`, `CRY-1667`, `CRY-1622`, `CRY-1627`, `CRY-809`, `CRY-NEW-438`.
 
 **Lean** (1)
 
 - ■ `CRY-1667` 2026-12-06 In Lean: a neutral lepton-doublet root's level is -n times its day sum (±3) after n days; summed over a day it is -(30 + 6(gL + gR)) or 66 -
 
-**Computed** (3)
+**Computed** (4)
 
 - ▣ `CRY-1576` 2026-12-07 The fourth generation against the count of light neutrinos, and the rows for equal shares: every generation's neutrino pairs with the Z's di
 - ▣ `CRY-1674` 2026-12-06 The fourth generation over many days: the four neutrinos pair alike with the Z's direction; the turn of three fixes the fourth and the pair 
 - ▣ `CRY-1695` 2026-12-06 Light neutrinos counted five ways against the measured 2.9963 +- 0.0074: by charges 4 (older labels) or 10 (tick's frame); with a joining ro
+- ▣ `CRY-NEW-438` 2026-12-15 The number of light neutrinos as a target of the package: not reached; by the charges its families hold four neutral doublet members, the ri
 
 Old map: 0 records; none cited by the spine.
 
@@ -1105,7 +1106,7 @@ Old map: 1 records; none cited by the spine.
 
 ### The map at the modem: two counts as a latitude, a rapidity, a clock rate and a ruler (`the-hinge`, HL-35; rung: The map at the modem)
 
-Claims cite: `CRY-1281`, `CRY-1282`, `CRY-1283`, `CRY-1284`, `CRY-1285`, `CRY-1286`, `CRY-1287`, `CRY-1289`, `CRY-1307`, `CRY-1258`, `CRY-1298`, `CRY-004`, `CRY-020`, `CRY-835`, `CRY-035`, `CRY-341`, `CRY-552`, `CRY-781`, `CRY-1206`, `CRY-1277`, `CRY-1322`, `CRY-252`, `CRY-1211`, `CRY-080`, `CRY-1583`, `CRY-1584`, `CRY-1585`, `CRY-1312`, `CRY-1313`, `CRY-1314`, `CRY-1323`, `CRY-1508`, `CRY-1510`, `CRY-660`, `CRY-662`, `CRY-1346`, `CRY-1436`, `CRY-1553`, `CRY-2064`, `CRY-2065`, `CRY-NEW-114`, `CRY-NEW-115`, `CRY-NEW-157`, `CRY-NEW-158`, `CRY-NEW-159`, `CRY-NEW-160`, `CRY-NEW-161`, `CRY-NEW-162`, `CRY-NEW-163`, `CRY-NEW-171`, `CRY-NEW-188`, `CRY-NEW-208`, `CRY-NEW-209`, `CRY-NEW-210`, `CRY-NEW-211`, `CRY-NEW-433`.
+Claims cite: `CRY-1281`, `CRY-1282`, `CRY-1283`, `CRY-1284`, `CRY-1285`, `CRY-1286`, `CRY-1287`, `CRY-1289`, `CRY-1307`, `CRY-1258`, `CRY-1298`, `CRY-004`, `CRY-020`, `CRY-835`, `CRY-035`, `CRY-341`, `CRY-552`, `CRY-781`, `CRY-1206`, `CRY-1277`, `CRY-1322`, `CRY-252`, `CRY-1211`, `CRY-080`, `CRY-1583`, `CRY-1584`, `CRY-1585`, `CRY-1312`, `CRY-1313`, `CRY-1314`, `CRY-1323`, `CRY-1508`, `CRY-1510`, `CRY-660`, `CRY-662`, `CRY-1346`, `CRY-1436`, `CRY-1553`, `CRY-2064`, `CRY-2065`, `CRY-NEW-114`, `CRY-NEW-115`, `CRY-NEW-157`, `CRY-NEW-158`, `CRY-NEW-159`, `CRY-NEW-160`, `CRY-NEW-161`, `CRY-NEW-162`, `CRY-NEW-163`, `CRY-NEW-171`, `CRY-NEW-188`, `CRY-NEW-208`, `CRY-NEW-209`, `CRY-NEW-210`, `CRY-NEW-211`, `CRY-NEW-433`, `CRY-NEW-434`, `CRY-NEW-436`, `CRY-NEW-437`.
 
 **Lean** (19)
 
@@ -1129,7 +1130,7 @@ Claims cite: `CRY-1281`, `CRY-1282`, `CRY-1283`, `CRY-1284`, `CRY-1285`, `CRY-12
 - ■ `CRY-1584` 2026-12-07 In Lean: from two positive whole counts E and Q to the Hinge and back: u = (Q - E)/(E + Q), N = E/Q, psi^2 = (2Q/(E + Q))^2, theta = arcsin 
 - ■ `CRY-1585` 2026-12-07 In Lean: the step (1, u) under the three forms: the degenerate form gives 1, the Lorentzian one (cosh phi, sinh phi) with tanh phi = u, the 
 
-**Computed** (13)
+**Computed** (17)
 
 - ▣ `CRY-1311` 2026-12-06 Turning time and reading a temperature on the 1D walk near a limit: the vacuum of the flat chart over both sides is near-thermal at kappa/(2 (not cited by the section)
 - ▣ `CRY-1326` 2026-12-06 Tolman's law makes E_loc/T_loc = 8 pi M E_inf the same at every radius for one mode of fixed far energy, while the shares of the two rules h (not cited by the section)
@@ -1144,6 +1145,10 @@ Claims cite: `CRY-1281`, `CRY-1282`, `CRY-1283`, `CRY-1284`, `CRY-1285`, `CRY-12
 - ▣ `CRY-NEW-210` 2026-12-13 Time on the screen is the four the turn fixes, carried into view by the tick: the modem turns, then ticks, then reads; in the other order (o
 - ▣ `CRY-NEW-211` 2026-12-13 The day's beat on the screen: every chronon is pure space at ticks 28, 29 and 0 of every day and at no other; run back the beat falls at 0, 
 - ▣ `CRY-NEW-433` 2026-12-15 Two pairs of counts a root: the ticks (alpha, omega) and the sides (sigma_e, sigma_o); the leptons' phase 2/9 reads the sides
+- ▣ `CRY-NEW-434` 2026-12-15 The families' phase rule read in the ticks instead of the sides moves no target
+- ▣ `CRY-NEW-435` 2026-12-15 Renou's real-vs-complex network game: the package's pairs with one shared i score 6 sqrt2, over the reals 4 sqrt2 (not cited by the section)
+- ▣ `CRY-NEW-436` 2026-12-15 Why the families' phase reads the sides: the sides are the modulation's power and the hypercharge-isospin beat; a joined pair's phase is an 
+- ▣ `CRY-NEW-437` 2026-12-15 The leptons' third is forced by their charges and the Yukawa vertex: the carriers are the labels, and the side power is a charge-and-colour 
 
 **By hand and readings** (7)
 
@@ -1466,13 +1471,13 @@ Old map: 1 records; none cited by the spine.
 
 ### Other sets of four links and the seven plus one space: what a walker of one set cannot do to another, and what stays a reading (`other-link-sets`, HL-43; rung: Other four-link sets)
 
-Claims cite: `CRY-905`, `CRY-906`, `CRY-918`, `CRY-919`, `CRY-920`, `CRY-937`, `CRY-938`, `CRY-903`, `CRY-934`, `CRY-939`, `CRY-940`, `CRY-930`, `CRY-935`, `CRY-936`, `CRY-931`, `CRY-941`, `CRY-929`, `CRY-932`, `CRY-933`, `CRY-904`, `CRY-583`, `CRY-2095`.
+Claims cite: `CRY-905`, `CRY-906`, `CRY-918`, `CRY-919`, `CRY-920`, `CRY-937`, `CRY-938`, `CRY-903`, `CRY-934`, `CRY-939`, `CRY-940`, `CRY-930`, `CRY-935`, `CRY-936`, `CRY-931`, `CRY-941`, `CRY-929`, `CRY-932`, `CRY-933`, `CRY-904`, `CRY-583`, `CRY-2095`, `CRY-NEW-439`.
 
 **Lean** (1)
 
 - ■ `CRY-920` 2026-12-03 In Lean: the shadow that stands still. Among the 70 four-link kinds at most 15 besides ours can hold an object at rest with us; for each of 
 
-**Computed** (19)
+**Computed** (20)
 
 - ▣ `CRY-583` 2026-11-30 Growth from one place: no tower rule gives a long exponential phase followed by a power law; reflections are a logarithmic clock (N about 2.
 - ▣ `CRY-903` 2026-12-03 The leak with all 70 kinds: the dark-matter reading of seven plus one fails as sketched. With every kind present the 1/n^3 leak does not sur
@@ -1493,6 +1498,7 @@ Claims cite: `CRY-905`, `CRY-906`, `CRY-918`, `CRY-919`, `CRY-920`, `CRY-937`, `
 - ▣ `CRY-940` 2026-12-03 What differs between coupled worlds: in a small N-body test (120 bodies a world) worlds that read each other stay centred on each other (0.0
 - ▣ `CRY-941` 2026-12-03 Colliding clusters with the other worlds' clusters displaced one by one (run 1798): the lensing peak stays on the stopped gas in all 96 case
 - ▣ `CRY-2095` 2026-12-11 Lead: the other stages at E16 as dark matter. Two stages share exactly the span of their common links; a link outside our stage lands in it 
+- ▣ `CRY-NEW-439` 2026-12-15 The overlaps of the other link sets at E16 in the package (spacetime.higher): 1, 1/3, 0, 0, 0 by shared links, 16/3 over the other 69; Planc
 
 **Failed, withdrawn, superseded or corrected** (2)
 
@@ -2149,7 +2155,7 @@ Old map: 0 records; none cited by the spine.
 
 ### CHSH at Tsirelson's bound on the eight links, and the chain from the event of two through the modem to E12's directions (`bell`, HL-58; rung: Bell)
 
-Claims cite: `CRY-735`, `CRY-100`, `CRY-097`, `CRY-650`, `QUA-122`, `CRY-857`, `CRY-860`, `CRY-874`, `CRY-875`, `CRY-866`, `CRY-1056`, `CRY-1095`, `CRY-2037`, `CRY-2038`, `CRY-2058`, `CRY-2059`, `CRY-NEW-429`.
+Claims cite: `CRY-735`, `CRY-100`, `CRY-097`, `CRY-650`, `QUA-122`, `CRY-857`, `CRY-860`, `CRY-874`, `CRY-875`, `CRY-866`, `CRY-1056`, `CRY-1095`, `CRY-2037`, `CRY-2038`, `CRY-2058`, `CRY-2059`, `CRY-NEW-429`, `CRY-NEW-435`.
 
 **Lean** (8)
 

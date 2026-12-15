@@ -45,6 +45,7 @@ if [ "$ASSEMBLE_ONLY" -eq 0 ]; then
   "$PYTHON" scripts/spine_index.py
   "$PYTHON" scripts/registry.py map
   if command -v pandoc >/dev/null 2>&1; then
+    "$PYTHON" tools/test_webbook_ids.py   # a heading's id depends only on its own section (cited links never move)
     "$PYTHON" scripts/webbook.py
   else
     echo "WARNING: pandoc not found: the web papers (note.html, letter.html, ...) are not built" >&2

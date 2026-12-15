@@ -47,6 +47,21 @@ CSL = """<?xml version="1.0" encoding="utf-8"?>
 
 REPO_URL = 'https://github.com/modemuser/physics'   # home: the repository, where the README is the front door
 
+# pandoc reads the papers' LaTeX with this format. A heading's id is made by scripts/webbook.lua, not by pandoc's own
+# numbering through the whole page: a heading with a \label keeps it; an unlabelled one gets its words' slug scoped by
+# its enclosing section (<section>--<slug>, -2, -3 within that section only), so an edit in an earlier section never
+# moves a later id. Checked by tools/test_webbook_ids.py.
+READ_LATEX = 'latex+raw_tex-auto_identifiers'
+
+
+def heading_ids(tex: str, kind: str = 'book', aliases: bool = False) -> list[str]:
+    """The ids the web pages give the headings of a piece of LaTeX, in order (headings and run-in heads; with
+    aliases=True the plain-slug aliases instead); the same reader and filter as build(). For tools/test_webbook_ids.py."""
+    r = subprocess.run(['pandoc', '-f', READ_LATEX, '-t', 'html5', '--lua-filter', root + '/scripts/webbook.lua',
+                        '-M', 'wbkind=' + kind, '--wrap=none'], input=tex, capture_output=True, text=True, check=True)
+    tags = re.findall(r'<(?:h[2-6]|span)\b[^>]*>', r.stdout)
+    return [m.group(1) for t in tags if ('aria-hidden' in t) == aliases and (m := re.search(r'\bid="([^"]+)"', t))]
+
 def nav(page, out_name):
     """The site's one menu (tools/site_common.site_nav) and the section line from SITE_SECTIONS, plus any page-specific PDF action."""
     sec = site_common.nav_section_for(out_name)
@@ -236,7 +251,7 @@ $body$
     open(d + '/numeric.csl', 'w').write(CSL)
     # metadata for the Lua filter
     open(d + '/meta.yaml', 'w').write('---\nwblive:\n' + ''.join(f'  {k}: "{v}"\n' for k, v in live.items()) + '---\n')
-    cmd = ['pandoc', '-f', 'markdown' if md else 'latex+raw_tex', '-t', 'html5', '--math-method=mathjax', '--template', d + '/tpl.html', '--metadata-file', d + '/meta.yaml',
+    cmd = ['pandoc', '-f', 'markdown' if md else READ_LATEX, '-t', 'html5', '--math-method=mathjax', '--template', d + '/tpl.html', '--metadata-file', d + '/meta.yaml',
            '-M', 'wbkind=' + ('essay' if md else 'book' if page == 'book' else 'questions' if page == 'questions' else 'paper'),
            '--lua-filter', root + '/scripts/webbook.lua',
            '--citeproc', '--bibliography', root + '/paper/refs.bib', '--csl', d + '/numeric.csl',

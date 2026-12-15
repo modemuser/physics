@@ -4,7 +4,7 @@
 
 The new map by subject: the spine's chapters and sections (`registry/headlines.json`), the claims each cites, and the records filed under it (rung = the section's short title, or a line in `registry/sections/crystal.json`). Old-map records are indexed only, from `registry/sections/old-map.json`.
 
-2496 records on the new map; 2496 filed under a section, 0 under no section yet; 0 unfiled. Marks as in MAP.md.
+2497 records on the new map; 2497 filed under a section, 0 under no section yet; 0 unfiled. Marks as in MAP.md.
 
 # Part: I. What is counted: E8
 
@@ -1472,13 +1472,13 @@ Old map: 1 records; none cited by the spine.
 
 ### Other sets of four links and the seven plus one space: what a walker of one set cannot do to another, and what stays a reading (`other-link-sets`, HL-43; rung: Other four-link sets)
 
-Claims cite: `CRY-905`, `CRY-906`, `CRY-918`, `CRY-919`, `CRY-920`, `CRY-937`, `CRY-938`, `CRY-903`, `CRY-934`, `CRY-939`, `CRY-940`, `CRY-930`, `CRY-935`, `CRY-936`, `CRY-931`, `CRY-941`, `CRY-929`, `CRY-932`, `CRY-933`, `CRY-904`, `CRY-583`, `CRY-2095`, `CRY-NEW-439`.
+Claims cite: `CRY-905`, `CRY-906`, `CRY-918`, `CRY-919`, `CRY-920`, `CRY-937`, `CRY-938`, `CRY-903`, `CRY-934`, `CRY-939`, `CRY-940`, `CRY-930`, `CRY-935`, `CRY-936`, `CRY-931`, `CRY-941`, `CRY-929`, `CRY-932`, `CRY-933`, `CRY-904`, `CRY-583`, `CRY-2095`, `CRY-NEW-439`, `CRY-NEW-441`.
 
 **Lean** (1)
 
 - ■ `CRY-920` 2026-12-03 In Lean: the shadow that stands still. Among the 70 four-link kinds at most 15 besides ours can hold an object at rest with us; for each of 
 
-**Computed** (20)
+**Computed** (21)
 
 - ▣ `CRY-583` 2026-11-30 Growth from one place: no tower rule gives a long exponential phase followed by a power law; reflections are a logarithmic clock (N about 2.
 - ▣ `CRY-903` 2026-12-03 The leak with all 70 kinds: the dark-matter reading of seven plus one fails as sketched. With every kind present the 1/n^3 leak does not sur
@@ -1500,6 +1500,7 @@ Claims cite: `CRY-905`, `CRY-906`, `CRY-918`, `CRY-919`, `CRY-920`, `CRY-937`, `
 - ▣ `CRY-941` 2026-12-03 Colliding clusters with the other worlds' clusters displaced one by one (run 1798): the lensing peak stays on the stopped gas in all 96 case
 - ▣ `CRY-2095` 2026-12-11 Lead: the other stages at E16 as dark matter. Two stages share exactly the span of their common links; a link outside our stage lands in it 
 - ▣ `CRY-NEW-439` 2026-12-15 The overlaps of the other link sets at E16 in the package (spacetime.higher): 1, 1/3, 0, 0, 0 by shared links, 16/3 over the other 69; Planc
+- ▣ `CRY-NEW-441` 2026-12-15 No law of the package makes an overlap a weight: the mass law read on whole other sets gives 78.5, on whole sets as four-volumes 16/3; the t
 
 **Failed, withdrawn, superseded or corrected** (2)
 

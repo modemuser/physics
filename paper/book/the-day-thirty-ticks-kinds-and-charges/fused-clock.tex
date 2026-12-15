@@ -1,9 +1,82 @@
-% STUB (15 Dec, the book's structure): prints nothing until written. Owner: the writer of part 2b.
-% Replace these comment lines with one \section{...}\label{...} and its text (a part opening: plain paragraphs, no \section).
-% What goes here: Section 'The fused clock: E8's Coxeter element': the tick W = 1 + W_2 + W_3 + W_5 is the clocks
-% added, E8's Coxeter element c' their tensor product W_2 x W_3 x W_5 (the clocks multiplied); no power of any Coxeter
-% element of E8 keeps hypercharge's direction; the two are not conjugate; five classes of counts against seven.
-% Records: computed CRY-NEW-416, CRY-NEW-417, CRY-1863; Lean CRY-1633. Tests:
-% machine.test_two_coxeter_elements::test_e_c_is_the_tensor_product_of_the_ticks_three_clocks,
-% ::test_e_angles_sum_against_union, ::test_e_both_split_by_the_chinese_remainder_theorem. Article: section 2, 'The
-% fused clock'.
+% fused-clock (15 Dec): the tick against E8's own Coxeter element. It unfolds the article's section 2, 'The fused clock'.
+% Records: C CRY-NEW-416, CRY-NEW-417, CRY-1863; L CRY-1633. Tests: machine/test_two_coxeter_elements.py (a to e, the
+% switch), machine/test_two_ticks.py (no power keeps hypercharge, the eight classes one reflection below, no fusion of
+% two clocks beside the third, the fused rings); the order of the couplings' meetings is the expected failure
+% machine.test_two_ticks::test_the_clocks_order_the_couplings_meetings.
+\section{The fused clock: \texorpdfstring{$E_8$}{E8}'s Coxeter element is the three clocks multiplied}\label{fused-clock}
+
+The tick and $E_8$'s own Coxeter element have the same order, the day, and it is natural to ask whether they are one element seen two ways. They are not: no group conjugates one into the other. But they are built from the same three clocks. The tick is the clocks side by side, with a steady direction beside them; $E_8$'s Coxeter element is the clocks multiplied, a tensor product with no steady direction at all. The reflection of $E_9$'s node turns the one into the other, and with the steady direction it brings hypercharge. This section derives each of these statements and says what the fused clock can and cannot do as a clock of the standard model.
+
+\paragraph{Two elements of order thirty}
+Write $c'$ for the eight reflections of $E_8$ taken in the tick's own order, with the node's reflection $s_0$ applied last, so that
+\[
+W = s_0\,c' = s_\vartheta\,c', \qquad c' = s_\vartheta\,W ,
+\]
+since $s_0$ acts on $E_8$ as the reflection $s_\vartheta$ in the highest root \mk{C CRY-NEW-416}. The element $c'$ is a Coxeter element of $E_8$, the eight simple reflections once each; all Coxeter elements of a tree diagram are conjugate~\cite{humphreys1990,bourbaki2002}, so $c'$ is conjugate to $c = s_1 s_2 \cdots s_8$. Its characteristic polynomial is the thirtieth cyclotomic polynomial, its eigenvalues the primitive roots of unity of order $\daleth$, and the $k$ prime to the day are $E_8$'s exponents~\cite{kostant1959}:
+\[
+\chi_{c'} = \Phi_\daleth, \qquad \text{angles } \tfrac{k}{\daleth},\ \gcd(k, \daleth) = 1 \qquad \text{\mk{C CRY-NEW-416}}.
+\]
+It moves the $240$ roots in eight rings of a day. The tick's polynomial is $\Phi_1\Phi_2\Phi_3\Phi_5$ \mk{L CRY-1633}, its angles $0$, $\tfrac12$, $\tfrac13, \tfrac23$ and the fifths, its rings on the roots of lengths $2, 3, 5, 6, 10, 15$ and $\daleth$, twenty-three rings in all \mk{C CRY-NEW-416}. The two share the order and nothing else: the tick has determinant $-1$, keeps the day vector and has twenty-three rings; $c'$ has determinant $+1$, keeps no vector, and $c'^{\,\daleth/2} = -1$ sends every root to its opposite, where the tick's half day sends only the two $W$ roots to theirs. Determinant, trace and fixed space differ, so no group conjugates the one into the other \mk{C CRY-1863}. The prediction made before the computation, that the two are conjugate, failed five times and is recorded as failed \mk{C CRY-1863}.
+
+\paragraph{The clocks multiplied}
+Section~\ref{turn-three-clocks} split the tick on its clocks into whole-number blocks,
+\[
+W = 1 \oplus W_2 \oplus W_3 \oplus W_5 \qquad (r = 1 + 1 + 2 + 4),
+\]
+with $W_d$ the tick on $\mathbb Z[W]\,u_d$, where $u_d = \prod_{e \ne d}\Phi_e(W)$ is applied to a root. Take the three blocks of the clocks and multiply them as tables, the Kronecker product $K = W_2 \otimes W_3 \otimes W_5$, an integer matrix of size $1 \cdot 2 \cdot 4$. Its polynomial is $\Phi_\daleth$, and an explicit whole-number matrix $P$ of determinant $\pm1$ carries $c'$ onto it, $P c' = K P$ \mk{C CRY-NEW-416}:
+\[
+c' \simeq_{\mathbb Z} W_2 \otimes W_3 \otimes W_5 \qquad (r = 1 \cdot 2 \cdot 4).
+\]
+The construction is plain linear algebra. The lowest root $-\vartheta$ is a cyclic vector of $c'$: its eight images under $c'^{\,0}, \dots, c'^{\,7}$ are a basis of $E_8$'s lattice. A root is a cyclic vector of $K$ in the same sense. Both matrices are the companion matrix of $\Phi_\daleth$ in their Krylov bases, and $P$ is the change from one basis to the other; that its determinant is $\pm1$ makes the conjugacy one over the whole numbers and not only over the rationals \mk{C CRY-NEW-416}. The test is \texttt{machine.\allowbreak{}test\_\allowbreak{}two\_\allowbreak{}coxeter\_\allowbreak{}elements::\allowbreak{}test\_e\_\allowbreak{}c\_\allowbreak{}is\_\allowbreak{}the\_\allowbreak{}tensor\_\allowbreak{}product\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}ticks\_\allowbreak{}three\_\allowbreak{}clocks}.
+
+\paragraph{Union against sum}
+The eigenvalues of a direct sum are the union of the parts' eigenvalues, those of a tensor product the products of one eigenvalue from each part; in turns, the angles add. So the tick's angles are the union of a steady $0$ and its three clocks' angles, and the fused clock's are the sums, one angle from each clock \mk{C CRY-NEW-416}:
+\[
+\operatorname{spec} W = \{0\} \cup \{\tfrac12\} \cup \{\tfrac13, \tfrac23\} \cup \{\tfrac15, \dots, \tfrac45\}, \qquad \operatorname{spec} c' = \tfrac12 + \{\tfrac13, \tfrac23\} + \{\tfrac15, \dots, \tfrac45\} \pmod 1 .
+\]
+The eight sums are the eight units modulo the day, because
+\[
+\tfrac12 + \tfrac13 + \tfrac15 = 1 + \tfrac1\daleth :
+\]
+the fused clock's smallest turn, $1/\daleth$ of a turn, is the tick's three clocks added. The same three primes give both: the union has $1 + 1 + 2 + 4 = 8$ angles, the product $1 \cdot 2 \cdot 4 = 8$.
+
+\paragraph{The Chinese remainder theorem, read twice}
+Since $\tfrac\daleth2 + \tfrac\daleth3 + \tfrac\daleth5 \equiv 1 \pmod\daleth$, every element $g$ whose order divides the day is the product of three commuting powers of itself, of orders dividing $2$, $3$ and $5$:
+\[
+g = g^{\daleth/2}\, g^{\daleth/3}\, g^{\daleth/5} .
+\]
+For the tick the three factors act on orthogonal parts, with polynomials $\Phi_1^7\Phi_2$, $\Phi_1^6\Phi_3$ and $\Phi_1^4\Phi_5$: a reflection, a turn of one plane by thirds and a turn of four directions by fifths, each the identity beside its own clock. For the fused clock each factor acts on all eight directions at once, with polynomials $\Phi_2^8$, $\Phi_3^4$ and $\Phi_5^2$: $c'^{\,\daleth/2} = -1$, the hour $c'^{\,\gimel}$ four turns of three, and $c'^{\,\daleth/5}$ two turns of five \mk{C CRY-NEW-416}. The same holds for $c$ and for every one of the $2^{r-1}$ Coxeter elements of $E_8$ \mk{C CRY-NEW-417}. The tick keeps its clocks apart; the fused clock runs them on the same directions.
+
+\paragraph{What the modem sees}
+The modem reads an element through its carriers, the projections $P_d = \daleth^{-1}\sum_t c_d(t)\,g^t$ with Ramanujan's sums $c_d$, one for each divisor $d$ of the day (section~\ref{turn-three-clocks}). For the tick the projections that do not vanish are those of $d = 1, 2, 3, 5$, of ranks $1, 1, 2, 4$: a steady part and three carriers. For the fused clock only $d = \daleth$ survives, and $P_\daleth = 1$: one carrier of a whole day \mk{C CRY-NEW-416}. The bits of a root read with $c'$ in place of the tick are therefore no longer a steady part and three waves (chapter~\ref{ch:modulation-bits-in-a-wave-out}), and they sort the roots into five classes of counts, not seven \mk{C CRY-1863}:
+\[
+(E, Q) = (8, 22),\ (10, 20),\ (14, 16),\ (18, 12),\ (22, 8) \quad \text{on } 30,\ 30,\ 60,\ 60,\ 60 \text{ roots}.
+\]
+The tick's seven classes are each a union of whole multiplets (section~\ref{classes-of-counts}); the fused clock keeps none of them, each of its eight rings meeting four to six classes \mk{C CRY-1863}.
+
+\paragraph{What the node adds}
+The tick keeps a direction and the fused clock keeps none: $\det(c' - 1) = \Phi_\daleth(1) = 1$, so $c' - 1$ is invertible over the whole numbers. The tick keeps the day vector $b$, and with it hypercharge's direction: in the force frame of the package's labels the direction $(2, 2, 2, -3, -3)$ is
+\[
+h_Y = -5\,b, \qquad W h_Y = h_Y
+\]
+\mk{C CRY-NEW-416}. No power of any Coxeter element keeps it: for all $128$ Coxeter elements of $E_8$ and every $0 < k < \daleth$, $c^k h_Y \ne h_Y$, so the fused clock keeps no label set, not even up to the standard model's Weyl group \mk{C CRY-NEW-417}. The reflection of $E_9$'s node is what turns the clocks multiplied into the clocks added, and it brings the steady part with it.
+
+The package can be run through the fused clock: a Setting, \texttt{tick\_element}, replaces the nine reflections by the eight. In the record's run, everything in the package that needs only an element of order $\daleth$ held (a day returns every root, the mean square bit, Koide's $2/3$, gravity's entanglement, the horizons), and what broke broke for one of four reasons: the steady part is gone, so every day sum vanishes and with it hypercharge, the five chronons and the stack; the separate clocks are gone, and with them the carriers as forces and colour by the hour; the ring lengths change; and the seven classes become five \mk{C CRY-NEW-416}. The test is \texttt{machine.\allowbreak{}test\_\allowbreak{}two\_\allowbreak{}coxeter\_\allowbreak{}elements::\allowbreak{}test\_\allowbreak{}the\_\allowbreak{}switch\_\allowbreak{}pipes\_\allowbreak{}the\_\allowbreak{}tick\_\allowbreak{}through\_\allowbreak{}c}.
+
+\paragraph{One reflection between}
+Over the $120$ positive roots $r$, the elements $s_r c'$ fall into eight classes of fifteen each, and every one keeps exactly one direction. Their Carter classes are $E_7$, $D_7$, $A_7$, $E_6 + A_1$, $D_5 + A_2$, $A_4 + A_3$, $A_6 + A_1$ and the tick's own, $A_4 + A_2 + A_1$~\cite{carter1972}; only the tick's class keeps the day, every eigenvalue of an order dividing $\daleth$ \mk{C CRY-NEW-417}. Conversely, thirty of the elements $s_r W$ fuse the tick into a Coxeter element \mk{C CRY-NEW-417}. One reflection lies between the two clocks, in both directions.
+
+Between them there is no half-way element. An element of $E_8$'s Weyl group that fused two of the clocks and left the third apart would have polynomial $\Phi_5\Phi_6$ (two and three fused, five apart) or $\Phi_3\Phi_{10}$ (two and five fused, three apart); the third pairing, $\Phi_{15}$, already fills all eight directions and leaves no room for the clock of two. Neither of the first two occurs. The proof goes through the centraliser of the clock of five, $W^{\daleth/5}$, a group of $1200$ elements, with one step taken from the classification: all $A_4$ in $E_8$ are one class \mk{C CRY-NEW-417}. The clocks part all at once.
+
+\paragraph{The couplings' meetings: a target not reached}
+The measured gauge couplings~\cite{pdg2026}, run upward at one loop (a borrowed law), meet pairwise at three different scales: hypercharge with weak isospin first, then hypercharge with colour, then weak isospin with colour \mk{C CRY-NEW-417}. A chain of partial fusions between the fused clock and the tick, one pair of clocks joined at a time, would order the meetings. The clocks part all at once, so they give no order. The target, that the order of the meetings is the order in which the clocks part, is an expected failure, \texttt{machine.\allowbreak{}test\_\allowbreak{}two\_\allowbreak{}ticks::\allowbreak{}test\_\allowbreak{}the\_\allowbreak{}clocks\_\allowbreak{}order\_\allowbreak{}the\_\allowbreak{}couplings\_\allowbreak{}meetings}, listed with the other couplings in appendix~\ref{app:not-reached}.
+
+\paragraph{The fused clock's rings}
+The fused clock's eight rings sit in its Coxeter plane at radii in the ratios of $E_8$'s eight masses of Zamolodchikov (section~\ref{eight-masses}). Laid against them, three of the tick's rings lie whole inside one ring of $c'$: the $W$ pair in the fourth, and the right-handed electron and its opposite, rings of five, in the eighth and heaviest. The others spread, and the tick's rings of five sit in the first, third, fifth, seventh and eighth, so the tick's ring lengths give no order of the fused clock's radii. The row of the $W$ pair holds for every Coxeter element, a root and its opposite always sharing a ring; the rows of the electron hold for the tick's own order only \mk{C CRY-NEW-417}. Zamolodchikov's masses are not the particle masses (part~\ref{part:masses}).
+
+\paragraph{What is open}
+\begin{itemize}
+\item Whether the fused clock is the observer's view of the tick through the modem, the product form being what is seen of the sum form \mk{C CRY-NEW-416}.
+\item What turns the fused clock into the tick beyond one reflection: the trinification hour of section~\ref{trinification} is not broken to colour alone by any one reflection \mk{C CRY-NEW-419}.
+\item Whether any published construction uses an element with the tick's polynomial, an affine Coxeter element projected to the finite group, as a grading of $E_8$ \mk{C CRY-1863}.
+\end{itemize}

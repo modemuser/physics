@@ -17,7 +17,7 @@ import numpy as np
 
 from physics import codata
 from physics.alphabet import (ALEPH, BETH, DALETH, GIMEL, alpha_omega_from_u, clock, half_turn, inv_T, interval, psi, side_shares,
-                              turn, u_from_shares)
+                              side_shares_from_u, turn, u_from_shares)
 from physics.modem import tick_laws
 from physics.particles import pdg_views as pdg
 from physics.spacetime import gravity, measured as cosmic
@@ -117,7 +117,7 @@ def test_alphabet_cannot_be_in_newton():
 # ---------------------------------------------------------------------------------------------------------------
 # the shares: einstein
 
-def test_einstein_u_is_v_over_c_and_4_alpha_omega_is_one_over_gamma_squared():
+def test_einstein_u_is_v_over_c_and_4_sigma_e_sigma_o_is_one_over_gamma_squared():
     """A body of mass m, energy E = E_e + E_o, momentum p = E_e - E_o: its side shares sigma_e = E_e/B,
     sigma_o = E_o/B give u_s = sigma_e - sigma_o = p/E = v/c and 4 sigma_e sigma_o = 1 - u_s^2 = 1/gamma^2 = m^2/E^2
     (m^2 = E^2 - p^2 = 4 E_e E_o)."""
@@ -193,8 +193,9 @@ def test_quantum_N_is_the_ratio_of_born_weights():
         assert math.isclose(s[1] ** 2 / s[0] ** 2, math.tan(th / 2) ** 2)
 
 
-def test_quantum_4_alpha_omega_is_the_transverse_polarisation_squared():
-    """4 alpha omega = 1 - <sigma_z>^2 = sin^2 theta = <sigma_x>^2 + <sigma_y>^2 for a pure state (<sigma_y> = 0 here)."""
+def test_quantum_4_sigma_e_sigma_o_is_the_transverse_polarisation_squared():
+    """The side product read as Born weights sigma_e = P(up), sigma_o = P(down): 4 sigma_e sigma_o = 1 - <sigma_z>^2 =
+    sin^2 theta = <sigma_x>^2 + <sigma_y>^2 for a pure state (<sigma_y> = 0 here)."""
     for th in (0.4, 1.1, 2.3):
         s, Z, X = _qubit(th)
         assert math.isclose(4 * s[0] ** 2 * s[1] ** 2, 1 - float(s @ Z @ s) ** 2) and math.isclose(4 * s[0] ** 2 * s[1] ** 2, float(s @ X @ s) ** 2)
@@ -251,8 +252,9 @@ def test_statistical_N_is_the_odds_of_the_fermi_function():
         assert math.isclose(a / w, math.exp(x)) and math.isclose(f, 1 / (1 + a / w))
 
 
-def test_statistical_4_alpha_omega_is_the_variance():
-    """For sigma = +-1 with weights omega, alpha: Var(sigma) = <sigma^2> - <sigma>^2 = 1 - u^2 = 4 alpha omega."""
+def test_statistical_4_sigma_e_sigma_o_is_the_variance():
+    """For sigma = +-1 with weights sigma_e, sigma_o (the side shares): Var(sigma) = <sigma^2> - <sigma>^2 = 1 - u^2 =
+    4 sigma_e sigma_o."""
     for x in (0.1, 0.8, 2.0):
         a, w = _gibbs(x)
         mean = w - a
@@ -289,14 +291,15 @@ def test_statistical_B_is_the_number_of_trials_of_the_frequency():
 # ---------------------------------------------------------------------------------------------------------------
 # the shares: newton (the slow limit)
 
-def test_newton_u_and_4_alpha_omega_in_the_slow_limit():
-    """v << c: 4 alpha omega = 1 - u^2 with u = v/c, 1/gamma = 1 - v^2/2c^2, and the kinetic energy (gamma - 1) m c^2 = m v^2/2."""
+def test_newton_u_and_4_sigma_e_sigma_o_in_the_slow_limit():
+    """v << c: 4 sigma_e sigma_o = 1 - u^2 with u = v/c the side shares' u_s, 1/gamma = 1 - v^2/2c^2, and the kinetic
+    energy (gamma - 1) m c^2 = m v^2/2."""
     for u in (Fraction(1, 100), Fraction(1, 1000)):
-        a, w = alpha_omega_from_u(u)
-        assert 4 * a * w == 1 - u * u
-        gamma = 1 / math.sqrt(float(4 * a * w))
+        se, so = side_shares_from_u(u)
+        assert 4 * se * so == 1 - u * u
+        gamma = 1 / math.sqrt(float(4 * se * so))
         assert abs((gamma - 1) - float(u) ** 2 / 2) < float(u) ** 4
-        assert abs(math.sqrt(float(4 * a * w)) - (1 - float(u) ** 2 / 2)) < float(u) ** 4
+        assert abs(math.sqrt(float(4 * se * so)) - (1 - float(u) ** 2 / 2)) < float(u) ** 4
 
 
 def test_newton_N_is_one_plus_the_potential_over_c_squared():

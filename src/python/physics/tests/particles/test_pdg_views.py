@@ -123,21 +123,51 @@ def test_each_row_names_existing_tests() -> None:
             assert callable(getattr(mod, fn)), t
 
 
-def test_status_follows_the_pull_and_the_relative_error() -> None:
-    """within error: |pull| <= 1; within 1%: |rel| <= 1/100; a lower limit: the prediction above it; else off."""
+def test_status_is_the_label_of_the_pull_and_the_relative_error() -> None:
+    """A fact of the list's labels: within error is |pull| <= 1; within 1% is |rel| <= 1/100 where the pull is above
+    one; a lower limit is within it when the prediction is above it; the fourth label is "off". Checked on the label
+    rule with numbers of its own, and on every row: its pull and relative error are its prediction's and its measured
+    value's, and its status is the rule's for them. Which rows reach the PDG is stated as targets below."""
+    rule = V._status
+    assert rule(2.0, 1.0, None, None, True) == "within limit"
+    assert rule(0.5, 1.0, None, None, True) == "off"
+    assert rule(1.0, 1.0, 0.5, 0.0, False) == "within error"
+    assert rule(1.005, 1.0, 5.0, 0.005, False) == "within 1%"
+    assert rule(1.5, 1.0, 5.0, 0.5, False) == "off"
+    assert rule(1.005, 1.0, None, 0.005, False) == "within 1%"
     for r in V.rows():
         if r.is_limit:
-            assert r.pull is None and r.status == ("within limit" if r.predicted >= r.measured else "off")
-            continue
-        assert r.rel_err is not None and r.rel_err == (r.predicted - r.measured) / r.measured
-        if r.error:
-            assert r.pull == (r.predicted - r.measured) / r.error
-        if r.pull is not None and abs(r.pull) <= 1:
-            assert r.status == "within error"
-        elif abs(r.rel_err) <= 1 / 100:
-            assert r.status == "within 1%"
+            assert r.pull is None and r.rel_err is None
         else:
-            assert r.status == "off"
+            assert r.rel_err is not None and r.rel_err == (r.predicted - r.measured) / r.measured
+            if r.error:
+                assert r.pull == (r.predicted - r.measured) / r.error
+        assert r.status == rule(r.predicted, r.measured, r.pull, r.rel_err, r.is_limit), r.key
+
+
+ONE_PER_CENT_ROWS = ("muon_electron_ratio", "w_z_mass_ratio", "w_mass_from_fermi", "z_mass_from_fermi")
+
+
+def _one_per_cent_rows_today() -> str:
+    return "; ".join(f"{k} {V.row(k).pull:+.3g} sigma" for k in ONE_PER_CENT_ROWS)
+
+
+@expected_failure("within 1 per cent, not within the PDG's error: " + _one_per_cent_rows_today())
+def test_target_every_row_within_one_per_cent_is_within_the_pdgs_error() -> None:
+    """Target (PDG): the rows that pass their tolerance within one per cent, the muon to electron mass ratio, the W to Z
+    mass ratio and the W and Z masses from Fermi's constant, are the PDG's values within the PDG's error, |pull| <= 1.
+    (The target rows' agreement is the target test_target_every_target_row_is_the_pdgs above.)"""
+    assert all(abs(V.row(k).pull) <= 1 for k in ONE_PER_CENT_ROWS), [k for k in ONE_PER_CENT_ROWS if abs(V.row(k).pull) > 1]
+
+
+def test_the_rows_within_one_per_cent_are_compared_with_the_pdgs_error() -> None:
+    """A fact of the list: the four rows of the target above are rows of it, each with a measured error, so its pull is
+    read; they and the target rows are all the rows outside the PDG's error."""
+    for k in ONE_PER_CENT_ROWS:
+        r = V.row(k)
+        assert r.error and r.pull is not None and not r.off, k
+    outside = {r.key for r in V.rows() if r.is_limit and not r.within or not r.is_limit and r.pull is not None and abs(r.pull) > 1}
+    assert outside <= set(ONE_PER_CENT_ROWS) | set(TARGET_ROWS), outside - set(ONE_PER_CENT_ROWS) - set(TARGET_ROWS)
 
 
 def test_coverage_is_counted_on_the_headline_list() -> None:

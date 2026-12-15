@@ -9,7 +9,11 @@ an alias, so the addresses cited before stay where they were.
 
 Two small books are built with the pages' own reader and filter: the second adds a repeated heading in an earlier
 section, and a new section before the later ones; every id from the later sections must be unchanged.
-Needs pandoc. Run: python3 tools/test_webbook_ids.py
+Every retired anchor in webbook.ANCHOR_ALIASES points at an id that the built page (site/<page>.html) still has, and
+the built page carries the alias (test_alias_targets_exist). tools/build_site.sh runs this file before the pages are
+built (the alias check then skips the pages not built) and again with --aliases after scripts/webbook.py (every page
+of ANCHOR_ALIASES that the build makes must then pass).
+Needs pandoc. Run: python3 tools/test_webbook_ids.py [--aliases]
 """
 from __future__ import annotations
 
@@ -103,8 +107,30 @@ def test_paper_sections_scope() -> None:
         assert want in a, f'{want} missing from {a}'
 
 
+def test_alias_targets_exist(require: bool = False) -> None:
+    """an alias whose target id is gone inserts nothing (apply_anchor_aliases finds no match): the retired address then
+    dies silently. Each target must be an id of the built page, and the alias must stand there."""
+    built = 0
+    for page, pairs in webbook.ANCHOR_ALIASES.items():
+        path = os.path.join(ROOT, 'site', page + '.html')
+        if not os.path.isfile(path):
+            print(f'test_webbook_ids: site/{page}.html not built, its {len(pairs)} aliases not checked')
+            continue
+        built += 1
+        t = open(path, encoding='utf-8').read()
+        for old_id, target_id in pairs:
+            assert f'id="{target_id}"' in t, f'{page}: alias {old_id!r} points at {target_id!r}, which the page does not have'
+            assert f'id="{old_id}"' in t, f'{page}: alias {old_id!r} missing from the built page'
+    assert built or not require, 'no page of ANCHOR_ALIASES is built (run tools/build_site.sh)'
+
+
 if __name__ == '__main__':
+    if '--aliases' in sys.argv:
+        test_alias_targets_exist(require=True)
+        print('test_webbook_ids: every anchor alias stands at its target.')
+        sys.exit(0)
     test_later_ids_do_not_move()
     test_scheme()
     test_paper_sections_scope()
+    test_alias_targets_exist()
     print('test_webbook_ids: all checks passed.')

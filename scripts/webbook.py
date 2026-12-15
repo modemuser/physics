@@ -404,12 +404,12 @@ ANCHOR_ALIASES = {
         ('why-no-sizes', 'why-counts-give-no-sizes'),
     ],
     'article': [
-        ('bits-in-a-wave-out-modulation', 'sec:modulation'),
-        ('a-body-as-120-dots.', 'a-body-as-beth-dots.'),
+        ('bits-in-a-wave-out-modulation', 'from-e_8-to-spacetime--modulation.'),
+        ('a-body-as-120-dots.', 'sec:tick--the-marks-and-the-year.'),   # the year beth = 4 days, one day on each link
     ],
     'article-illustrated': [
-        ('bits-in-a-wave-out-modulation', 'sec:modulation'),
-        ('a-body-as-120-dots.', 'a-body-as-beth-dots.'),
+        ('bits-in-a-wave-out-modulation', 'from-e_8-to-spacetime--modulation.'),
+        ('a-body-as-120-dots.', 'sec:tick--the-marks-and-the-year.'),   # the year beth = 4 days, one day on each link
     ],
     'letter': [
         ('ref-maxwell1854', 'refs'),

@@ -47,6 +47,7 @@ if [ "$ASSEMBLE_ONLY" -eq 0 ]; then
   if command -v pandoc >/dev/null 2>&1; then
     "$PYTHON" tools/test_webbook_ids.py   # a heading's id depends only on its own section (cited links never move)
     "$PYTHON" scripts/webbook.py
+    "$PYTHON" tools/test_webbook_ids.py --aliases   # every retired anchor stands at a target the built page has
   else
     echo "WARNING: pandoc not found: the web papers (note.html, letter.html, ...) are not built" >&2
   fi

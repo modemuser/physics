@@ -28,7 +28,7 @@ Marks: ■ proven, ▣ computed, ▤ by-hand, ◆ adopted, ◇ put-in, ○ open,
 | [Matter, charge, the tower](#matter) | 37 | 15 |  | 7 | 9 | 64 | 14 | 5 | 2 | 13 | 166 | 4 |
 | [Cosmology: the world as a whole (no comparison with measurements yet)](#cosmology) | 12 | 3 |  | 1 | 2 | 46 | 8 | 1 |  | 3 | 76 | 1 |
 | **5. Back to the bits at a horizon: the angle stops moving, the bare bits and ticks show** | | | | | | | | | | | | |
-| [The horizon: one body's horizon and what is behind it, its weight, its entropy, area over four, the smallest horizon](#horizon) | 24 | 6 |  | 3 | 3 | 16 |  | 1 | 2 | 3 | 58 | 1 |
+| [The horizon: one body's horizon and what is behind it, its weight, its entropy, area over four, the smallest horizon](#horizon) | 24 | 6 |  | 3 | 2 | 16 |  | 1 | 2 | 4 | 58 | 1 |
 | [The beginning and the end: no tick marked, every tick marked](#ends) |  |  |  |  |  | 1 | 1 |  |  |  | 2 |  |
 | **Outside the spine** | | | | | | | | | | | | |
 | [Papers, cleanup, tooling (outside the spine)](#project) | 2 |  |  | 8 |  | 3 |  |  |  | 5 | 18 |  |
@@ -1782,7 +1782,7 @@ The big names the climb aims at, each on the one record that states the law on t
 
 ## What the model takes on trust beyond P1 to P4
 
-**Ours: 14 questions** (31 records). **From established science: 13 questions** (20 records). **Only named: 6 questions** (17 records). Put in and adopted are both inputs; the difference is only who decided (put in: nobody chose it on purpose; adopted: we said yes). Ours has to stand against established science. What is forced is not here at all: it is proven from the rest and sits in the rope sections below. Folded away: 36 housekeeping records (older wordings of P1 to P4, duplicates, project decisions, the net's own numbers).
+**Ours: 14 questions** (31 records). **From established science: 12 questions** (19 records). **Only named: 6 questions** (17 records). Put in and adopted are both inputs; the difference is only who decided (put in: nobody chose it on purpose; adopted: we said yes). Ours has to stand against established science. What is forced is not here at all: it is proven from the rest and sits in the rope sections below. Folded away: 36 housekeeping records (older wordings of P1 to P4, duplicates, project decisions, the net's own numbers).
 
 ### Ours: the framework's own inputs
 
@@ -1861,8 +1861,6 @@ The big names the climb aims at, each on the one record that states the law on t
   - `MAT-033` (put in, borrowed) A charged body's law of motion. The textbook's Euler-Lagrange law of motion for a charged body.
 - *the swelling world*
   - `WAL-117` (put in, borrowed) The energy and clock equations of a swelling world, taken from the top. Einstein's equations written for the counts, taken from the top.
-- *the horizon's weight*
-  - `WAL-115` (put in, borrowed) Light's length to a horizon grows at κℓ; the signal there is the textbook's. The continuum picture of a signal near a horizon (Unruh-type), which the record calls the textbook's.
 - *the horizon's temperature*
   - `WAL-114` (put in, borrowed) The first law of a horizon, taken from the textbook. The first law of a horizon, dM = T dS, which the record calls the textbook's law.
 - *the dictionary of the wall*
@@ -3795,7 +3793,7 @@ Open, with nothing resting on them yet.
 - ✗ `WAL-046` **Predictions on the weight.** Run 1202: failure was expected once the traced pitch passed half a turn a tick; the ratio did not change with how far back the signal was traced. Run 1204: the error was to shrink as the cube of the pull; not shown. Run 1205: the leftover was blamed on the window and a 1.5 power was predicted; both wrong, the floor is real. — runs 1202, 1204, 1205
 - ■ `WAL-047` **The signal's share exp(-πΩ/κ).** exp(-πΩ/κ) behaves as a share: between nothing and one, one only for a signal that does not turn, falling in Ω and in the mass, multiplying when signals add. A real ratio of places changes only the phase, by Ω times light's far time between them; only the ratio -1, across the horizon, lowers the size. — `TopDown/Horizon/HorizonShare.kSig_le_one`, `TopDown/Horizon/HorizonShare.kSig_eq_one_iff`, `TopDown/Horizon/HorizonShare.kSig_add`, `TopDown/Horizon/HorizonShare.share_is_ratio_power`
 - ○ `WAL-048` **Is the signal's share the horizon's k?.** Calling exp(-πΩ/κ) the horizon's share k is a reading. No identity with the static k of share_is_scale is proven: there the ratio that sets k < 1 is a real ratio of heats, here a real ratio gives size one. That shares of horizons in a row multiply is a named premise. — `TopDown/Horizon/HorizonShare.b_needed`, `TopDown/Horizon/HorizonShare.inv_sub_one_ge`, `TopDown/Horizon/HorizonShare.walls_in_row_premise`
-- ◇ `WAL-115` **Light's length to a horizon grows at κℓ; the signal there is the textbook's.** Near a horizon light's length to it grows by κℓ a tick (the premise hspeed), and a steady signal read along that ray is ℓ^(iΩ/κ), carried round the horizon as in the textbook's continuum picture. *Open: Neither the growth nor the signal's form is built from ticks and bits.*
+- ✓ `WAL-115` **Light's length to a horizon grows at κℓ; the signal there is the textbook's.** Near a horizon light's length to it grows by κℓ a tick (the premise hspeed), and a steady signal read along that ray is ℓ^(iΩ/κ), carried round the horizon as in the textbook's continuum picture. *Open: Settled 15 Dec 2026: the package derives both from its clock and ruler (CRY-NEW-424; physics.spacetime.evaporation, tests/spacetime/test_evaporation.py::test_old_map_WAL_115_lights_length_grows_at_kappa): along outgoing light dℓ/dt = N, with ℓ = ∫ψ² dρ the proper distance from the clock's stop, N/ℓ → κ at the stop, and the far time and ln ℓ/κ differ by a settling amount, so a steady far turn reads ℓ^(iΩ/κ) there. Before: put in; neither the growth nor the signal's form was built from ticks and bits.*
 
 ### The horizon's entropy
 

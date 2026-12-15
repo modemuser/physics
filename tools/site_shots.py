@@ -83,6 +83,19 @@ BATCH14_CAPTURES: tuple[tuple[str, str, str], ...] = (
     ("letter-one-open", "letter.html", "Numbered sections collapse: letter with one section open"),
 )
 
+BATCH15_CAPTURES: tuple[tuple[str, str, str], ...] = (
+    ("home-ladder-glances", "index.html#where-it-stands", "Where it stands: Ladder of scales and five glances"),
+    ("status-pdg", "status/pdg.html#mu-MASS", "Status PDG: Standard Model, multiplets, and particle drawer"),
+    ("status-iaea", "status/iaea.html#binding-of-Z-10-N-11", "Status IAEA: nuclide chart with diverging deviation"),
+    ("status-nist", "status/nist.html#hydrogen-1s-2S-J-1-2", "Status NIST: periodic table and Hydrogen (n, l) diagram"),
+    ("status-codata", "status/codata.html#Rydberg-constant-times-hc-in-eV", "Status CODATA: 5-band mosaic with SI defining at top"),
+    ("status-planck", "status/planck.html#H0", "Status Planck: universe budget bar and parameter error bars"),
+    ("koide-view", "holodeck/index.html#const-lepton-ratios/waves", "Koide view: leptons phase sigma_e sigma_o = 2/9"),
+    ("article-sheets", "article.html#the-sheets", "Article: The sheets with pan-zoom Big Sheet"),
+    ("letter-sheets", "letter.html#the-sheets", "Letter: The sheets with condensed tables"),
+    ("big-sheet", "sheets/cheatsheet-big.html", "Sheets: pan-zoom Big Sheet"),
+)
+
 _SCROLL_DRILLDOWN_JS = (
     "(function () {"
     "  var p = document.querySelector('.sb-entry-panel');"
@@ -117,6 +130,17 @@ BATCH14_ACTIONS: dict[str, str] = {
         "  return true;"
         "})()"
     ),
+}
+
+BATCH15_ACTIONS: dict[str, str] = {
+    "home-ladder-glances": "(function(){var el=document.getElementById('where-it-stands');if(el)el.scrollIntoView({block:'start',behavior:'instant'});return true;})()",
+    "status-pdg": "(function(){var dr=document.getElementById('sb-pdg-drawer');if(dr)dr.scrollIntoView({block:'start',behavior:'instant'});return true;})()",
+    "status-iaea": _SCROLL_DRILLDOWN_JS,
+    "status-nist": "(function(){var dr=document.getElementById('sb-nist-h-drawer');if(dr&&!dr.hidden)dr.scrollIntoView({block:'start',behavior:'instant'});return true;})()",
+    "status-codata": _SCROLL_DRILLDOWN_JS,
+    "status-planck": _SCROLL_DRILLDOWN_JS,
+    "article-sheets": "(function(){var el=document.getElementById('the-sheets');if(el)el.scrollIntoView({block:'start',behavior:'instant'});return true;})()",
+    "letter-sheets": "(function(){var el=document.getElementById('the-sheets');if(el)el.scrollIntoView({block:'start',behavior:'instant'});return true;})()",
 }
 
 
@@ -588,9 +612,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--batch12", action="store_true", help="Capture Batch 12 (12 new pictures + grid + 4-frame strips)")
     ap.add_argument("--batch13", action="store_true", help="Capture Batch 13 (front page, glances, 5 status pages, drilldown, Koide view)")
     ap.add_argument("--batch14", action="store_true", help="Capture Batch 14 (glances, 5 status drilldowns, 5 holodeck views, rewritten letter, collapse states)")
+    ap.add_argument("--batch15", action="store_true", help="Capture Batch 15 (ladder, 5 glances, dataset pictures & drawers, Koide, paper sheets)")
     a = ap.parse_args(argv)
     acts: dict[str, str] | None = None
-    if a.batch14:
+    if a.batch15:
+        caps, acts, title = BATCH15_CAPTURES, BATCH15_ACTIONS, "Batch 15 screenshots"
+    elif a.batch14:
         caps, acts, title = BATCH14_CAPTURES, BATCH14_ACTIONS, "Batch 14 screenshots"
     elif a.batch13:
         caps, title = BATCH13_CAPTURES, "Batch 13 screenshots"

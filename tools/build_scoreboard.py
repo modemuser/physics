@@ -1023,20 +1023,20 @@ def _sb_words_dict() -> dict[str, str]:
 
 
 _SHARED_CELL_JS = """\
-  function hexRgb(h) {{
+  function hexRgb(h) {
     var s = String(h || "").trim().replace(/^#/, "");
     if (s.length === 3) s = s[0]+s[0]+s[1]+s[1]+s[2]+s[2];
     if (s.length !== 6) return [128, 128, 128];
     return [parseInt(s.slice(0,2), 16), parseInt(s.slice(2,4), 16), parseInt(s.slice(4,6), 16)];
-  }}
-  function lerpRgb(a, b, f) {{
+  }
+  function lerpRgb(a, b, f) {
     var t = Math.max(0, Math.min(1, f));
     return "rgb(" + Math.round(a[0] + (b[0] - a[0]) * t) + "," + Math.round(a[1] + (b[1] - a[1]) * t) + "," + Math.round(a[2] + (b[2] - a[2]) * t) + ")";
-  }}
-  function palette() {{
+  }
+  function palette() {
     var cs = getComputedStyle(document.documentElement);
-    function v(name, fb) {{ var x = cs.getPropertyValue(name); return x ? x.trim() : fb; }}
-    return {{
+    function v(name, fb) { var x = cs.getPropertyValue(name); return x ? x.trim() : fb; }
+    return {
       negFull: hexRgb(v("--sb-neg-full", "#0a4b84")),
       negMid: hexRgb(v("--sb-neg-mid", "#4a90c2")),
       neutralRgb: hexRgb(v("--sb-neutral", "#ebe8df")),
@@ -1052,34 +1052,34 @@ _SHARED_CELL_JS = """\
       fg: v("--fg", "#18181b"),
       muted: v("--muted", "#5c5e66"),
       acc: v("--acc", "#1e4b82")
-    }};
-  }}
-  function divergingT(rel) {{
+    };
+  }
+  function divergingT(rel) {
     if (rel === null || rel === undefined || !isFinite(rel)) return null;
     if (rel === 0) return 0;
     var ar = Math.abs(rel);
     var sgn = rel > 0 ? 1 : -1;
     var mag = ar <= 1e-8 ? 0.02 * (ar / 1e-8) : 0.02 + 0.98 * Math.min(1, (Math.log(ar) / Math.LN10 + 8) / 8);
     return sgn * mag;
-  }}
-  function divergingColor(t, pal) {{
+  }
+  function divergingColor(t, pal) {
     if (t === null) return pal.neutral;
     if (t >= 0) return t <= 0.5 ? lerpRgb(pal.neutralRgb, pal.posMid, t * 2) : lerpRgb(pal.posMid, pal.posFull, (t - 0.5) * 2);
     var a = -t;
     return a <= 0.5 ? lerpRgb(pal.neutralRgb, pal.negMid, a * 2) : lerpRgb(pal.negMid, pal.negFull, (a - 0.5) * 2);
-  }}
-  function drawCell(ctx, x, y, w, h, e, pal) {{
-    if (e.class === "not yet") {{
+  }
+  function drawCell(ctx, x, y, w, h, e, pal) {
+    if (e.class === "not yet") {
       ctx.fillStyle = pal.notyet;
       ctx.fillRect(x, y, w, h);
-      if (w >= 2.5 && h >= 2.5) {{
+      if (w >= 2.5 && h >= 2.5) {
         ctx.strokeStyle = pal.stroke;
         ctx.lineWidth = 0.85;
         ctx.strokeRect(x + 0.4, y + 0.4, w - 0.8, h - 0.8);
-      }}
+      }
       return;
-    }}
-    if (e.class === "input") {{
+    }
+    if (e.class === "input") {
       ctx.fillStyle = pal.neutral;
       ctx.fillRect(x, y, w, h);
       ctx.save();
@@ -1087,26 +1087,26 @@ _SHARED_CELL_JS = """\
       ctx.strokeStyle = pal.hatch;
       ctx.lineWidth = Math.max(0.9, Math.min(1.8, w * 0.16));
       var step = Math.max(3, Math.min(6.5, w * 0.4));
-      for (var d = -h; d < w + h; d += step) {{
+      for (var d = -h; d < w + h; d += step) {
         ctx.beginPath(); ctx.moveTo(x + d, y + h); ctx.lineTo(x + d + h, y); ctx.stroke();
-      }}
+      }
       ctx.restore();
       return;
-    }}
+    }
     ctx.fillStyle = divergingColor(divergingT(e.relative), pal);
     ctx.fillRect(x, y, w, h);
-    if (e.class === "within error") {{
+    if (e.class === "within error") {
       var lw = Math.max(1.2, Math.min(2.4, Math.min(w, h) * 0.24));
-      if (w >= 6 && h >= 6) {{
+      if (w >= 6 && h >= 6) {
         ctx.strokeStyle = pal.bg;
         ctx.lineWidth = lw + 1.2;
         ctx.strokeRect(x + lw * 0.5, y + lw * 0.5, w - lw, h - lw);
-      }}
+      }
       ctx.strokeStyle = pal.ring;
       ctx.lineWidth = lw;
       ctx.strokeRect(x + lw * 0.5, y + lw * 0.5, Math.max(1, w - lw), Math.max(1, h - lw));
-    }}
-  }}"""
+    }
+  }"""
 
 
 def render_glances_section(sb_data: dict[str, Any]) -> str:
@@ -1203,7 +1203,7 @@ def render_glances_section(sb_data: dict[str, Any]) -> str:
     ladderHits = [];
     if (!DATA.available) return;
 
-    var padL = 74, padR = 14, padT = 18, padB = 34;
+    var padL = 136, padR = 14, padT = 18, padB = 34;
     var plotW = w - padL - padR;
     var breakY = h - padB - 14;
     var planckY = h - padB + 4;
@@ -1680,8 +1680,11 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
     hEnts.forEach(function (e) {{
       if (typeof e.measured === "number" && e.measured > maxE) maxE = e.measured;
     }});
-    [1, 2, 3, 4, 5, 10, 40].forEach(function (nRef) {{
+    var lastLblY = 9999;
+    [1, 2, 3, 4, 10, 40].forEach(function (nRef) {{
       var yRef = h - padB - (1 - 1 / (nRef * nRef)) * (ph - 12) - 4;
+      if (Math.abs(lastLblY - yRef) < 14) return;
+      lastLblY = yRef;
       ctx.fillStyle = pal.muted;
       ctx.font = "10.5px sans-serif";
       ctx.fillText("n=" + nRef, 8, yRef + 3);

@@ -51,13 +51,14 @@ def _text_to_html(part: str) -> str:
 
 
 def cell_to_html(latex: str) -> str:
-    """Convert cell text with $...$ math to HTML while preserving math for MathJax."""
+    """Convert cell text with $...$ math to HTML while preserving math for MathJax 3 & 4."""
     out: list[str] = []
     pos = 0
     for m in re.finditer(r"\$[^$]+\$", latex):
         if m.start() > pos:
             out.append(_text_to_html(latex[pos:m.start()]))
-        out.append(html.escape(m.group(0)))
+        inner = m.group(0)[1:-1]
+        out.append(f"<span class='math inline'>\\({html.escape(inner)}\\)</span>")
         pos = m.end()
     if pos < len(latex):
         out.append(_text_to_html(latex[pos:]))
@@ -117,7 +118,7 @@ def render_series_html(claims_prefix: str = "../") -> str:
                     tds.append(f"<td><em>{_text_to_html(x[0])}</em></td>")
                 else:
                     tds.append(f"<td>{cell_to_html(x[0])}<span class='src'>{tag_html(x[1], claims_prefix)}</span></td>")
-            rows_html.append(f"<tr><th class='rowhead'>$E_{{{n}}}$</th>{''.join(tds)}</tr>")
+            rows_html.append(f"<tr><th class='rowhead'>{cell_to_html(f'$E_{{{n}}}$')}</th>{''.join(tds)}</tr>")
     return f"<div class='sheet-scroll'><table class='sheet'>{''.join(rows_html)}</table></div>"
 
 
@@ -189,7 +190,7 @@ def render_big_sheet_table_html() -> str:
     top_headers = []
     for n in range(17):
         k = len(C.LAYERS_AT.get(n, (0,)))
-        top_headers.append(f"<th colspan='{k}'>$E_{{{n}}}$</th>")
+        top_headers.append(f"<th colspan='{k}'>{cell_to_html(f'$E_{{{n}}}$')}</th>")
     top_headers.append(f"<th colspan='{len(C.VIEWS)}'>standard physics</th>")
 
     sub_headers = [f"<th><em>{html.escape(lab)}</em></th>" for _, _, lab in C.BIG_COLUMNS]
@@ -301,7 +302,7 @@ def render_condensed_sheets_html(prefix: str = "") -> str:
             elif len(ns) == 1:
                 tds.append(f"<td>{cell_to_html(C.SERIES[ns[0]][field][0])}</td>")
             else:
-                txt = "<br>".join(f"<em>$E_{{{n}}}$:</em> {cell_to_html(C.SERIES[n][field][0])}" for n in ns)
+                txt = "<br>".join(f"<em>{cell_to_html(f'$E_{{{n}}}$')}:</em> {cell_to_html(C.SERIES[n][field][0])}" for n in ns)
                 tds.append(f"<td>{txt}</td>")
         rows1.append(f"<tr><th class='rowhead'>{_text_to_html(label)}</th>{''.join(tds)}</tr>")
 

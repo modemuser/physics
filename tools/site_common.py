@@ -477,6 +477,16 @@ table.sheet th, table.sheet td {
   padding: 0.35rem 0.48rem;
   vertical-align: top;
   min-width: 8.5rem;
+  text-transform: none;
+}
+.wb table.sheet th {
+  text-transform: none;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--fg);
+  border-bottom: 1px solid var(--line);
+  padding: 0.35rem 0.48rem;
+  vertical-align: top;
 }
 table.sheet th.rowhead, table.sheet td.rowhead {
   font-weight: 600;

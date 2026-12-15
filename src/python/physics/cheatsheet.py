@@ -543,7 +543,8 @@ CUBE: dict[str, dict[str, tuple[str, str] | None]] = {
         "Fermi": (r"Fermi $\omega=1/(e^{1/T}+1)$", ROWS["temperature"]["quantum"][1]),
         "Fermi sign": (r"Fermi's sign: modes anticommute", THINGS["quark, electron"]["statistical"][1]),
         r"Planck $u_\nu\propto\nu^3/(e^{h\nu/k_BT}-1)$ (CRY-167: no test)": None,
-        r"Unruh $k_BT=\frac{\hbar a}{2\pi c}$ (CRY-113: no test)": None,
+        "Unruh": (r"Unruh $k_BT=\frac{\hbar a}{2\pi c}$: the reader's weight $e^{-2\pi W/a}$, the turn from four quarter turns",
+                  T + "spacetime/test_horizons.py::test_unruh_reader_weight"),
     },
     "G k_B": {
         "Tolman": (r"Tolman $T\sqrt{g_{00}}$ constant", _LW + "test_CRY_111_tolmans_law"),
@@ -554,7 +555,9 @@ CUBE: dict[str, dict[str, tuple[str, str] | None]] = {
         "surface gravity": (r"$\kappa=1/4M$, $T=\kappa/2\pi$: $T\,dS=dM$", _LE + "test_H_028_kappa_one_over_four_M_and_first_law"),
         "horizon modes": (r"horizon modes $\omega=1/(e^{2\pi E/\kappa}+1)$", ROWS["light"]["statistical"][1]),
         "a hole of protons": (r"a hole of $N$ protons: $S=4\pi N^2\,2^{-127}$ (put in)", ROWS["area"]["holons"][1]),
-        r"Hawking's thermal spectrum and evaporation (CRY-082, CRY-176: no test)": None,
+        "Hawking spectrum": (r"Hawking's thermal spectrum: the reader at the peel rate $\kappa$ reads $e^{-2\pi W/\kappa}$, the crowd's share",
+                             T + "spacetime/test_horizons.py::test_hawking_thermal_spectrum_is_the_crowds_share"),
+        r"Hawking's evaporation (CRY-176: no test)": None,
     },
 }
 CUBE_DIAGONALS: dict[str, tuple[str, str, str, tuple[str, str]]] = {

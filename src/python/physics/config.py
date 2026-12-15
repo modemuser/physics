@@ -86,6 +86,14 @@ def _make_defaults() -> dict[str, Setting]:
             used_by=("thermo.information.implied_temperature", "thermo.information.heat"),
         ),
         Setting(
+            name="turn",
+            value=2 * math.pi,
+            meaning="The full turn, the modem's unit (15 Dec): the counted day S^DAY = 1 read through the modem as e^(i turn) = 1, "
+                    "each tick an angle turn/DAY; i is a quarter turn. One shared object: every 2 pi of the package is to read it",
+            kind="given",
+            used_by=("spacetime.horizons.turn",),
+        ),
+        Setting(
             name="mass_angle",
             value=math.pi / 4,
             meaning="Walker mass angle m in cos(omega) = cos(m) cos(phi) on the BCC net",
@@ -859,6 +867,7 @@ def _prices() -> dict[str, NumberClass]:
     return {
         "eps": NumberClass("whole", 1, "1 (the unit)"),
         "k_B": NumberClass("whole", 1, "1 (the unit)"),
+        "turn": NumberClass("modem", 2 * math.pi, "2 pi (one full turn)"),
         "mass_angle": NumberClass("modem", math.pi / 4, "pi/4"),
         "a_B": NumberClass("whole", 4, "4"),
         "g": NumberClass("modem", math.pi / 4, "pi/4"),

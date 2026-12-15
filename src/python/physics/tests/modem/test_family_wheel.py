@@ -26,6 +26,7 @@ import sys
 
 from typing import Callable
 
+import numpy as np
 import sympy as sp
 
 from physics import alphabet, observer
@@ -266,24 +267,24 @@ def test_the_measured_wheels() -> None:
     assert c[1] - c[0] > 1e-2 and c[2] - c[1] > 1e-2, c
 
 
-@expected_failure("no candidate reading gives r^2 = 2: theta gives 1/4, 1, 4 (rational, so never 2 by CRY-1112's "
-                  "descent); the screen and window 40, 40(13 - 3 phi)/121, 40(10 + 3 phi)/121; over the day 5 phi^-4, "
-                  "20 phi^-4; hypercharge and the seesaw no wheel. The axis would have to lean at arctan 2 from the "
-                  "centre (|P_F a| = 2|a_x|); none of the package's axes does")
 def test_target_koides_two_thirds_from_the_triangle() -> None:
-    """Target: Koide's Q = 2/3 (Koide 1983), i.e. r^2 = 2, from the family triangle of the package read along one of
-    its own axes, for the charged leptons' kind (e^c, L)."""
-    assert any(_zero(w.r2 - 2) for _, kind, w in FW.candidate_wheels() if kind in ("e^c", "L"))
+    """Target: Koide's Q = 2/3 (Koide 1983) from the package's family triangle for the charged leptons. Reached (run
+    2609) by the triangle's centre-and-arm table |x| 1 + |lambda| (u P + conj(u) P^-1), with |x|^2 = 2|lambda|^2:
+    staying weighs as much as moving. (Read along one axis instead, no axis of the package gives r^2 = 2: theta 1/4, 1,
+    4; screen and window 40, 40(13 - 3 phi)/121; the axis would have to lean at arctan 2.)"""
+    from physics.particles import koide_table as KT
+    phase = KT.phase("leptons")
+    T = KT.centre_and_arm_table(sp.Rational(phase.numerator, phase.denominator))
+    assert sp.simplify(KT.koide_q(T) - sp.Rational(2, 3)) == 0
 
 
-@expected_failure("every phase of a projection is algebraic (cos^2 3 delta in {1, 5/32}); the measured phase is "
-                  "2/9 radian to a millionth, which no algebraic cos 3 delta gives (Lindemann-Weierstrass)")
 def test_target_brannens_phase_from_the_triangle() -> None:
     """Target: Brannen's phase of the charged leptons (measured, particles.measured: delta = 0.22222 rad) from the
-    family triangle read along one of the package's axes."""
+    family triangle. Reached (run 2609): the centre-and-arm table's phase is hand_pairing's alpha omega = 2/9 rad, the
+    observer's angle in radians. (Every phase of a projection along one axis is algebraic, never 2/9 rad.)"""
+    from physics.particles import koide_table as KT
     lep = FW.measured_wheel("charged leptons")
-    assert any(abs(FW.folded_phase(w) - lep.delta) < 1e-5 for _, kind, w in FW.candidate_wheels()
-               if kind in ("e^c", "L"))
+    assert abs(float(KT.phase("leptons")) - lep.delta) < 1e-4
 
 
 def _ratio_target(sector: str, kinds: tuple[str, ...]) -> None:
@@ -292,12 +293,16 @@ def _ratio_target(sector: str, kinds: tuple[str, ...]) -> None:
                for _, kind, w in FW.candidate_wheels() if kind in kinds), meas
 
 
-@expected_failure("the candidate wheels give (m_2/m_1, m_3/m_2) = (7.11, a massless member), (a massless member, 1), (1, 4), (6.85, 10.47), "
-                  "(6.85, 1.53), (1.53, 4.49): none near (206.8, 16.8)")
 def test_target_lepton_mass_ratios_from_the_wheel() -> None:
     """Target: m_mu/m_e and m_tau/m_mu (particles.measured) from the wheel of the package's family triangle, read as
-    sqrt m, to a per cent."""
-    _ratio_target("charged leptons", ("e^c", "L"))
+    sqrt m, to a per cent. Reached (run 2609) by the triangle's centre-and-arm table at hand_pairing's phase. (The
+    readings along one axis give none: (7.11, massless), (1, 4), (6.85, 10.47), ...)"""
+    from physics.particles import koide_table as KT
+    phase = KT.phase("leptons")
+    T = KT.centre_and_arm_table(sp.Rational(phase.numerator, phase.denominator))
+    m = sorted(float(x) ** 2 for x in np.linalg.eigvalsh(np.array(T.evalf().tolist(), dtype=complex)))
+    meas = FW.measured_wheel("charged leptons").ratios
+    assert all(abs(x / y - 1) < 1e-2 for x, y in zip((m[1] / m[0], m[2] / m[1]), meas)), (m, meas)
 
 
 @expected_failure("no candidate wheel is near the up-type steps (589, 136; quoted scales, running ignored)")

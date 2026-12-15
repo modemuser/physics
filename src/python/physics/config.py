@@ -343,6 +343,16 @@ def _make_defaults() -> dict[str, Setting]:
             to_find="each law's groups from the package's own derivation of the law",
         ),
         Setting(
+            name="family_root_table",
+            value="events",
+            meaning="The families' sqrt-mass table is the sum of the three events of two round the family cycle (the event "
+                    "of two, an involution, at each pair of the cycle; CRY-664), equal to the triangle's centre-and-arm table "
+                    "|x| 1 + |lambda| (u P + conj(u) P^-1) (run 2609). Of the triangle's tables only this one has Q = 2/3; "
+                    "its Gram tables give 1/2 and 5/9. 'centre_and_arm' builds the same table from the lengths",
+            kind="interpretation",
+            used_by=("particles.koide_table.table",),
+        ),
+        Setting(
             name="label_reading",
             value="A",
             meaning="Root labelling reading: 'A' only (physics.particles, the tick's frame); the old labels' 'B' is removed",

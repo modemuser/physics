@@ -36,6 +36,7 @@ SIDES: dict[str, str] = {
     "physics.particles.mixing": "application",        # the Dirac tables diagonalised: CKM and PMNS from the package
     "physics.particles.family_ladder": "application",  # per-family invariants of place and hand; the mass law on them (run 2604)
     "physics.modem.rolling_triangle": "application",  # the rolling of colour and ring; reads the families' table (mixing, family_ladder) (run 2608)
+    "physics.particles.koide_table": "application",   # the families' circulant with a diagonal: Koide's table (run 2609)
     "physics.particles.angle_guesses": "application", # guesses for the quark angles from the sides, with their chance
     "physics.particles.pmns_guesses": "application",  # neutrino mixing patterns from the structure's turns, with their chance
     "physics.particles.mass_law_guesses": "application",  # one mass law and the Higgs guessed from the sides, with their chance

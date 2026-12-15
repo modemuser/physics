@@ -65,6 +65,19 @@ def test_closed_units_barely_pull_on_each_other() -> None:
     assert best < spin_isospin.ground_pull(4, 2)[0] / 40
 
 
+def test_one_solve_a_shape_of_the_slots() -> None:
+    """Run 2588. A slots are a graph of A edges on the five places; the choices fall into the graphs on five vertices
+    with A edges, and one solve a shape gives what the loop over every choice gives, with the isospin mirror
+    Z -> A - Z on top (touching_by_choices solves each Z itself)."""
+    import math
+    counts = [len({spin_isospin.shape(c) for c in itertools.combinations(S.all_slots(), A)}) for A in range(11)]
+    assert counts == [1, 1, 2, 4, 6, 6, 6, 4, 2, 1, 1], counts
+    assert all(counts[A] < math.comb(10, A) for A in range(2, 9))
+    for A, Z in ((2, 1), (3, 1), (3, 2), (4, 1), (4, 2), (4, 3)):
+        assert spin_isospin.touching(A, Z) == spin_isospin.touching_by_choices(A, Z), (A, Z)
+        assert spin_isospin.ground_pull(A, Z) == spin_isospin.ground_pull_by_choices(A, Z), (A, Z)
+
+
 def test_the_deuteron_crystal_alternates_in_spin() -> None:
     """k deuterons on touching pixels: ground spin 1, 0, 1 for k = 1, 2, 3, the gains alternate (run 2398, CRY-NEW-186)"""
     c = [spin_isospin.crystal(k) for k in (1, 2, 3)]
@@ -143,7 +156,7 @@ def test_the_light_view_and_the_body_view() -> None:
 def main() -> int:
     for t in (test_the_seesaws_carry_the_package_labels, test_one_w_trades_every_proton_for_its_neutron,
               test_the_tower_closes_into_su4, test_the_day_product_in_slots, test_channels_and_su4_in_the_mean,
-              test_ground_pulls, test_closed_units_barely_pull_on_each_other,
+              test_ground_pulls, test_closed_units_barely_pull_on_each_other, test_one_solve_a_shape_of_the_slots,
               test_the_deuteron_crystal_alternates_in_spin,
               test_lithium7_and_the_gap_at_five):
         t()

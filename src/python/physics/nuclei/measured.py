@@ -46,17 +46,25 @@ def ground_states() -> dict[tuple[int, int], float]:
     return out
 
 
+@lru_cache(maxsize=1)
+def _first_rows() -> dict[tuple[str, str], dict[str, str]]:
+    """the file read once: the first row for each (z, n) as the file writes them (a miss in binding used to read the
+    whole file again, since lru_cache keeps no KeyError)"""
+    out: dict[tuple[str, str], dict[str, str]] = {}
+    with open(os.path.join(DATA, 'iaea_ground_states.csv')) as f_in:
+        for r in csv.DictReader(f_in):
+            out.setdefault((r['z'], r['n']), r)
+    return out
+
+
 @lru_cache(maxsize=None)
 def binding(Z: int, N: int) -> float:
     """The measured binding of nuclide (Z, N) in MeV, unrounded, for every nuclide the IAEA gives a measured value
     (the deuteron and the light ones included; ground_states() leaves Z or N below 2 out and rounds)."""
-    with open(os.path.join(DATA, 'iaea_ground_states.csv')) as f_in:
-        for r in csv.DictReader(f_in):
-            if r['z'] == str(Z) and r['n'] == str(N):
-                if not r['binding'].strip() or r['me_systematics'].strip() == 'Y':
-                    break
-                return float(r['binding']) / 1000 * (Z + N)
-    raise KeyError((Z, N))
+    r = _first_rows().get((str(Z), str(N)))
+    if r is None or not r['binding'].strip() or r['me_systematics'].strip() == 'Y':
+        raise KeyError((Z, N))
+    return float(r['binding']) / 1000 * (Z + N)
 
 
 # ---------------------------------------------------------------- the measured levels

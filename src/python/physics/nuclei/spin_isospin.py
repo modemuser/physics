@@ -8,6 +8,9 @@ product with spin through the event of two (nuclei.force.day_product.pair_energy
                         the share of the day's spin split a pair feels around the SU(4) mean
     cross_pull(A, Z)    between two closed units: the scalar part only, 3/4 w per touching pair at best (run 2397)
     touching(A, Z)      the same, with the ground state's total spin and degeneracy (A <= 8)
+    shape(chosen)       a choice of slots up to a relabelling of the five places: one solve a shape, g(A) of them for
+                        the C(10, A) choices (the graphs on five vertices with A edges); touching(A, Z) = touching(A, A - Z)
+                        by the isospin mirror. The loops over every choice stay as checks (*_by_choices, run 2588)
     SpinIsospin(A, Z)   the spin-isospin states of A nucleons with Z protons and the pair operators on them, built once:
                         both ground_pull and touching diagonalise its hamiltonian(relations)
     crystal(k)          k deuterons on mutually touching pixels: spins 1, 0, 1, 0 (run 2398, CRY-NEW-186)
@@ -88,18 +91,50 @@ def states(A: int, Z: int) -> SpinIsospin:
 
 # ---------------------------------------------------------------- the ground state on every choice of slots
 
+@lru_cache(maxsize=1)
+def _relabellings() -> tuple[dict[int, int], ...]:
+    """every relabelling of the five places the slots are pairs of (the symmetric group on five letters)"""
+    places = sorted(set().union(*all_slots()))
+    return tuple(dict(zip(places, image)) for image in itertools.permutations(places))
+
+
 @lru_cache(maxsize=None)
-def ground_pull(A: int, Z: int) -> tuple[float, tuple[int, ...]]:
-    """(pull per pair in units of w, the slot relations of the pairs) of the most-bound spin-isospin state of A nucleons,
-    Z of them protons, each on its own slot, every pair neighbours (H of SpinIsospin, dense eigenvalues)."""
+def shape(chosen: tuple) -> tuple:
+    """A choice of slots up to a relabelling of the five places. A slot is a pair of places, so A slots are a graph of A
+    edges on the five places; the places each pair of nucleons shares, b_ij = |k_i & k_j|, are the same for every
+    relabelling, and two choices of one shape have Hamiltonians conjugate by a permutation of the nucleons (the same
+    spectrum, the same ground spin). The C(10, A) choices fall into g(A) shapes, the graphs on five vertices with A
+    edges: 1, 1, 2, 4, 6, 6, 6, 4, 2, 1, 1 for A = 0 to 10."""
+    return min(tuple(sorted(tuple(sorted(s[x] for x in k)) for k in chosen)) for s in _relabellings())
+
+
+def _ground_pull(A: int, Z: int, by_shape: bool) -> tuple[float, tuple[int, ...]]:
     sec = states(A, Z)
     best = (-np.inf, ())
+    solved: dict = {}
     for chosen in itertools.combinations(all_slots(), A):
         bs = sec.relations(chosen)
-        pull = -np.linalg.eigvalsh(sec.hamiltonian(bs).toarray())[0].real / len(sec.pairs)
+        key = shape(chosen) if by_shape else chosen
+        if key not in solved:
+            solved[key] = -np.linalg.eigvalsh(sec.hamiltonian(bs).toarray())[0].real / len(sec.pairs)
+        pull = solved[key]
         if pull > best[0] + 1e-9:
             best = (round(float(pull), 9), bs)
     return best
+
+
+@lru_cache(maxsize=None)
+def ground_pull(A: int, Z: int) -> tuple[float, tuple[int, ...]]:
+    """(pull per pair in units of w, the slot relations of the pairs) of the most-bound spin-isospin state of A nucleons,
+    Z of them protons, each on its own slot, every pair neighbours (H of SpinIsospin, dense eigenvalues). One solve a
+    shape of the slots (shape); the relations are those of the first choice, in the order of the choices, that holds
+    the most-bound state, as when every choice is solved (ground_pull_by_choices, the check)."""
+    return _ground_pull(A, Z, True)
+
+
+def ground_pull_by_choices(A: int, Z: int) -> tuple[float, tuple[int, ...]]:
+    """ground_pull with one solve for every choice of A slots (the C(10, A) loop), the check on small A"""
+    return _ground_pull(A, Z, False)
 
 
 def pull_per_pair(A: int, Z: int) -> float:
@@ -131,25 +166,45 @@ def crystal(k: int) -> dict:
     return touching(2 * k, k)
 
 
-@lru_cache(maxsize=None)
-def touching(A: int, Z: int) -> dict:
-    """A nucleons, Z protons, every pair neighbours, on distinct slots (as ground_pull): grains of at most a deuteron on up
-    to four mutually touching pixels (A <= 8). Returns pull per pair and total (units of w), the slot relations, and the
-    ground state's total spin S (from S(S+1)) and its degeneracy."""
+def _touching(A: int, Z: int, by_shape: bool) -> dict:
     sec = states(A, Z)
     best = None
+    solved: dict = {}
     for chosen in itertools.combinations(all_slots(), A):
         bs = sec.relations(chosen)
-        H = sec.hamiltonian(bs)
-        n = H.shape[0]
-        vals, vecs = (np.linalg.eigh(H.toarray()) if n <= 600 else sla.eigsh(H, k=6, which="SA", tol=1e-10))
-        order = np.argsort(vals.real)
-        e0 = vals.real[order[0]]
-        if best is None or -e0 > best[0] + 1e-9:
+        key = shape(chosen) if by_shape else chosen
+        if key not in solved:
+            H = sec.hamiltonian(bs)
+            n = H.shape[0]
+            vals, vecs = (np.linalg.eigh(H.toarray()) if n <= 600 else sla.eigsh(H, k=6, which="SA", tol=1e-10))
+            order = np.argsort(vals.real)
+            e0 = vals.real[order[0]]
             deg = int(np.sum(np.abs(vals.real - e0) < 1e-6))
             v = vecs[:, order[0]]
-            s2 = float(np.real(np.conj(v) @ (sec.spin_squared @ v)))
+            solved[key] = (e0, deg, float(np.real(np.conj(v) @ (sec.spin_squared @ v))))
+        e0, deg, s2 = solved[key]
+        if best is None or -e0 > best[0] + 1e-9:
             best = (-e0, bs, deg, s2)
     total, bs, deg, s2 = best
     return {"pull_per_pair": round(total / len(sec.pairs), 9), "total": round(float(total), 6), "relations": bs,
             "spin": round((-1 + np.sqrt(1 + 4 * s2)) / 2, 6), "degeneracy": deg}
+
+
+@lru_cache(maxsize=None)
+def touching(A: int, Z: int) -> dict:
+    """A nucleons, Z protons, every pair neighbours, on distinct slots (as ground_pull): grains of at most a deuteron on up
+    to four mutually touching pixels (A <= 8). Returns pull per pair and total (units of w), the slot relations, and the
+    ground state's total spin S (from S(S+1)) and its degeneracy.
+
+    One solve a shape of the slots (shape): g(A) solves for the C(10, A) choices (A = 8: 2 for 45). The mirror
+    Z -> A - Z (every proton a neutron) is the same nucleus: the pull t.t' = t3 t3' + (t+ t-' + t- t+')/2 and the spin
+    exchange do not change when the two isospin states trade places, so touching(A, Z) = touching(A, A - Z).
+    touching_by_choices is the loop over every choice and both Z, the check."""
+    if 2 * Z > A:
+        return touching(A, A - Z)
+    return _touching(A, Z, True)
+
+
+def touching_by_choices(A: int, Z: int) -> dict:
+    """touching with one solve for every choice of A slots, at Z itself (no mirror), the check on small A"""
+    return _touching(A, Z, False)

@@ -23,6 +23,11 @@ from typing import Callable
 MARK = "_expected_failure_reason"
 
 
+class TargetReached(AssertionError):
+    """Raised by a marked test whose body passes: the target is reached and its mark must go (tools/targets_watch.py
+    reports it as REACHED)."""
+
+
 def expected_failure(reason: str) -> Callable[[Callable[[], None]], Callable[[], str]]:
     """Mark a target the package does not reach. The wrapped test returns 'expected failure: <reason>' when its body
     fails; a body that passes raises, so a target that is reached is seen and its mark removed."""
@@ -32,7 +37,7 @@ def expected_failure(reason: str) -> Callable[[Callable[[], None]], Callable[[],
                 fn()
             except (AssertionError, AttributeError, ImportError, ValueError, NotImplementedError):
                 return "expected failure: " + reason
-            raise AssertionError(f"{fn.__name__} passes: the target is reached, remove its expected-failure mark ({reason})")
+            raise TargetReached(f"{fn.__name__} passes: the target is reached, remove its expected-failure mark ({reason})")
         run.__name__, run.__doc__ = fn.__name__, fn.__doc__
         setattr(run, MARK, reason)
         return run

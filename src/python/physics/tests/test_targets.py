@@ -631,6 +631,44 @@ def test_the_method_is_named_everywhere() -> None:
         assert "expected failure" in text.lower(), name
 
 
+def test_every_target_is_watched() -> None:
+    """A target can be reached by a change in a module its tests do not import, and rule 1 runs only the touched tests;
+    so tools/targets_watch.py runs every expected failure of the package on its own, and must list exactly the set the
+    papers count: test_paper's expected_failures_by_module (by module, test_one_text's included) and appendix B's
+    reading (by test function, test_one_text's added). A target added, dropped or renamed is watched at once."""
+    import importlib.util
+    from collections import Counter
+    from physics.tests import test_paper
+    path = HERE.parents[3] / "tools" / "targets_watch.py"
+    assert path.exists(), "no watch on the targets: tools/targets_watch.py"
+    spec = importlib.util.spec_from_file_location("targets_watch", path)
+    assert spec is not None and spec.loader is not None
+    watch = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(watch)
+    listed = watch.targets()                                   # [(dotted module, test function)], read without import
+    assert len(listed) == len(set(listed)), "a target listed twice"
+    assert set(watch.SLOW) <= set(listed), sorted(set(watch.SLOW) - set(listed))       # --fast skips targets only
+    by_module = Counter(m.rsplit(".", 1)[1][len("test_"):] for m, _ in listed)
+    assert by_module == test_paper.expected_failures_by_module(), (by_module, test_paper.expected_failures_by_module())
+    appendix_b = set()                                         # the reading of test_the_articles_appendices_cover_the_package
+    for f in HERE.rglob("test_*.py"):
+        if f.name == "test_targets.py":
+            continue
+        appendix_b |= {(f, x.name) for x in ast.walk(ast.parse(f.read_text())) if isinstance(x, ast.FunctionDef)
+                       and x.name.startswith("test_") and any("expected_failure" in ast.unparse(d) for d in x.decorator_list)}
+    dotted = {("physics.tests." + ".".join(f.relative_to(HERE).with_suffix("").parts), n) for f, n in appendix_b}
+    assert set(listed) == dotted, (sorted(set(listed) - dotted), sorted(dotted - set(listed)))
+
+
+def test_one_mark_for_every_target() -> None:
+    """Every expected failure carries the one mark of tests/targets.py, so a reached target raises TargetReached and the
+    watch tells it from an error: no test module defines an expected_failure of its own."""
+    own = sorted(str(f.relative_to(HERE)) for f in HERE.rglob("test_*.py") if f.name != "test_targets.py"
+                 and any(isinstance(x, ast.FunctionDef) and x.name == "expected_failure"
+                         for x in ast.walk(ast.parse(f.read_text()))))
+    assert own == [], f"an expected_failure of its own (import it from physics.tests.targets): {own}"
+
+
 def main() -> int:
     return run_module(globals())
 

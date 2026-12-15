@@ -82,3 +82,4 @@ fi
 "$PYRIGHT" --pythonpath "$PYTHON" -p pyrightconfig.json
 
 echo "All selected gates completed."
+echo "After a commit that changes the package, run: $PYTHON tools/targets_watch.py (procedure rule 18: a REACHED target is seen at once)."

@@ -24,8 +24,6 @@ from __future__ import annotations
 
 import sys
 
-from typing import Callable
-
 import numpy as np
 import sympy as sp
 
@@ -35,27 +33,10 @@ from physics.modem import family_wheel as FW
 from physics.modem import families_from_the_side as FS
 from physics.modem import projection as PR
 from physics.particles import quark_angle as QA
+from physics.tests.targets import expected_failure
 
 PHI = FS.golden()
 LEFT_KINDS = ("Q", "u^c", "e^c", "d^c", "L")
-EXPECTED_FAILURES: dict[str, str] = {}
-
-
-def expected_failure(reason: str) -> Callable[[Callable[[], None]], Callable[[], str]]:
-    """Mark a target the package does not reach: the body states the target and must fail; the mark carries the reason.
-    A body that passes raises, so an expected failure that turns into a pass is seen (as tests/spacetime/test_horizons)."""
-    def wrap(fn: Callable[[], None]) -> Callable[[], str]:
-        EXPECTED_FAILURES[fn.__name__] = reason
-
-        def run() -> str:
-            try:
-                fn()
-            except (AssertionError, AttributeError, ImportError, ValueError):
-                return "expected failure: " + reason
-            raise AssertionError(f"{fn.__name__} passes: remove its expected-failure mark ({reason})")
-        run.__name__, run.__doc__ = fn.__name__, fn.__doc__
-        return run
-    return wrap
 
 
 def _zero(x) -> bool:

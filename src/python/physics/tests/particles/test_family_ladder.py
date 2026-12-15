@@ -27,29 +27,11 @@ import math
 import sys
 import traceback
 from fractions import Fraction
-from typing import Callable
 
 import sympy as sp
 
 from physics.particles import family_ladder as FL
-
-EXPECTED_FAILURES: dict[str, str] = {}
-
-
-def expected_failure(reason: str) -> Callable[[Callable[[], None]], Callable[[], str]]:
-    """Mark a target the package does not reach: the body states the target and must fail; a body that passes raises."""
-    def wrap(fn: Callable[[], None]) -> Callable[[], str]:
-        EXPECTED_FAILURES[fn.__name__] = reason
-
-        def run() -> str:
-            try:
-                fn()
-            except (AssertionError, AttributeError, ImportError, ValueError, ZeroDivisionError):
-                return "expected failure: " + reason
-            raise AssertionError(f"{fn.__name__} passes: remove its expected-failure mark ({reason})")
-        run.__name__, run.__doc__ = fn.__name__, fn.__doc__
-        return run
-    return wrap
+from physics.tests.targets import expected_failure
 
 
 # ---------------------------------------------------------------- 1. what a mass couples

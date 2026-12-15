@@ -330,7 +330,7 @@ def build(site_dir: str) -> str:
 <p>{sw_html('fd.rule_standing', len_H=len(H), n_plus=len(H) - n_minus, n_minus=n_minus)} {_code(MASSES_REL, 'standing_higgs')}</p>
 <p>{sw_html('fd.rule_sum')} {_code(FEYNMAN_REL, 'histories')}</p>
 \\[ \\sum_{{\\gamma:\\, a \\to b}} w(\\gamma) \\;=\\; \\langle b \\,|\\, \\big((1 + gC)\\,S\\big)^{{N}} \\,|\\, a\\rangle \\;=\\; \\sum_{{k \\ge 0}} g^k A_k(a \\to b;\\, N) \\]
-<p>{sw_html('fd.rule_finite')} {sw_html('fd.book_ref')} <a href="book.html#signed-histories-and-the-days-matrix">{sw_html('fd.book_link')}</a>.</p>
+<p>{sw_html('fd.rule_finite')} {sw_html('fd.book_ref')} <a href="book.html#the-road-to-the-phase">{sw_html('fd.book_link')}</a>.</p>
 </section>
 
 <section id="diagrams">

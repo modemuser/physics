@@ -731,10 +731,12 @@
  {
   "id": "H-027",
   "name": "Landauer bound",
+  "kind": "root",
+  "module": "physics.thermo.landauer",
   "tier": 1,
   "source": "Landauer (erasing one bit costs at least kT ln 2); Berut et al., Nature 483, 187 (2012): colloidal particle, dissipated heat saturates at the bound for long cycles (page); later feedback-trap, single-electron and superconducting tests (memory).",
   "statement": "Erasure of one bit dissipates at least kT ln 2.",
-  "test": "A bit erased in the framework must cost at least kT ln 2 in the heat written to the wall.",
+  "test": "src/python/physics/tests/established/test_est_thermodynamics.py::test_target_H_027_landauer_bound",
   "cost": "minutes (est.)",
   "source_status": "checked",
   "cites": [
@@ -4195,5 +4197,97 @@
   "records": [],
   "runs": [],
   "note": "Expected failure: no dynamical strong-field binary merger waveform or remnant predictor exists."
+ },
+ {
+  "id": "H-178",
+  "name": "Laws of thermodynamics and Clausius entropy production",
+  "kind": "root",
+  "module": "physics.thermo.laws",
+  "test": "src/python/physics/tests/established/test_est_thermodynamics.py::test_target_H_178_thermodynamic_laws",
+  "tier": 1,
+  "source": "R. Clausius, 'Ueber verschiedene fuer die Anwendung bequeme Formen der Hauptgleichungen der mechanischen Waermetheorie', Ann. Phys. 201, 353-400 (1865), doi:10.1002/andp.18652010702 (Crossref checked).",
+  "statement": "Energy conservation, non-negative entropy production dS >= dQ/T, and the fundamental identity dE = T dS - P dV derived for equilibrium and relaxation of walk ensembles.",
+  "cost": "months",
+  "source_status": "checked",
+  "cites": [
+   "clausius1865"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": [],
+  "note": "Expected failure: no dynamical equilibration or macroscopic work-heat split derived from walk counting."
+ },
+ {
+  "id": "H-179",
+  "name": "Planck blackbody spectral radiance law",
+  "kind": "root",
+  "module": "physics.thermo.blackbody",
+  "test": "src/python/physics/tests/established/test_est_thermodynamics.py::test_target_H_179_planck_blackbody_spectrum",
+  "tier": 1,
+  "source": "M. Planck, 'Ueber das Gesetz der Energieverteilung im Normalspectrum', Ann. Phys. 309, 553-563 (1901), doi:10.1002/andp.19013090310 (Crossref checked).",
+  "statement": "Equilibrium radiation in a cavity obeys Planck's law B_nu(T) = (2 h nu^3 / c^2) / (exp(h nu / k_B T) - 1) without putting in the thermal Boltzmann factor.",
+  "cost": "days",
+  "source_status": "checked",
+  "cites": [
+   "planck1901"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": [],
+  "note": "Expected failure: temperature enters currently via put-in Boltzmann weights (thermo.boltzmann) rather than cavity equilibration on the walk."
+ },
+ {
+  "id": "H-180",
+  "name": "Stefan-Boltzmann radiation law and Wien displacement limit",
+  "kind": "limit",
+  "limit_of": "H-179",
+  "module": "physics.thermo.blackbody",
+  "test": "src/python/physics/tests/established/test_est_thermodynamics.py::test_target_H_180_stefan_boltzmann_wien_limits",
+  "tier": 2,
+  "source": "L. Boltzmann, Ann. Phys. 258, 291-294 (1884), doi:10.1002/andp.18842580616; CODATA 2022 Stefan-Boltzmann constant and Wien frequency constant (Crossref checked).",
+  "statement": "Integrating Planck's distribution yields total radiance M = sigma T^4 and spectral peak nu_max / T matching CODATA 2022 constants.",
+  "cost": "days",
+  "source_status": "checked",
+  "cites": [],
+  "state": "hollow",
+  "records": [],
+  "runs": [],
+  "note": "Expected failure: limit of Planck spectrum (H-179)."
+ },
+ {
+  "id": "H-181",
+  "name": "Bose-Einstein and Fermi-Dirac quantum statistical distributions",
+  "kind": "root",
+  "module": "physics.thermo.statistics",
+  "test": "src/python/physics/tests/established/test_est_thermodynamics.py::test_target_H_181_quantum_statistics_distributions",
+  "tier": 1,
+  "source": "S. N. Bose, Z. Phys. 26, 178-181 (1924), doi:10.1007/BF01327326; E. Fermi, Z. Phys. 36, 902-912 (1926), doi:10.1007/BF01400221 (Crossref checked).",
+  "statement": "Indistinguishable symmetric and antisymmetric chronon states yield equilibrium mode occupations 1 / (exp((E - mu)/(k_B T)) -/+ 1).",
+  "cost": "days",
+  "source_status": "checked",
+  "cites": [
+   "fermi1926"
+  ],
+  "state": "hollow",
+  "records": [],
+  "runs": [],
+  "note": "Expected failure: no derived grand-canonical occupation distribution tied to spin-statistics (H-167)."
+ },
+ {
+  "id": "H-182",
+  "name": "Callen-Welton fluctuation-dissipation theorem",
+  "kind": "root",
+  "module": "physics.thermo.response",
+  "test": "src/python/physics/tests/established/test_est_thermodynamics.py::test_target_H_182_fluctuation_dissipation_theorem",
+  "tier": 2,
+  "source": "H. B. Callen and T. A. Welton, 'Irreversibility and Generalized Noise', Phys. Rev. 83, 34-40 (1951), doi:10.1103/PhysRev.83.34 (Crossref checked).",
+  "statement": "In linear response of an equilibrium ensemble, the dissipative susceptibility Im chi(omega) is strictly proportional to the noise spectral density divided by coth(hbar omega / 2 k_B T).",
+  "cost": "months",
+  "source_status": "checked",
+  "cites": [],
+  "state": "hollow",
+  "records": [],
+  "runs": [],
+  "note": "Expected failure: no linear-response susceptibility or bath dissipation kernel on the walk."
  }
 ]

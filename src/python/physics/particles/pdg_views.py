@@ -136,6 +136,17 @@ def _lepton_phase() -> float:
     return float(koide_table.phase("leptons"))
 
 
+def _tex_fraction(x: Fraction) -> str:
+    """a fraction as LaTeX's \\tfrac{n}{d}"""
+    return rf"\tfrac{{{x.numerator}}}{{{x.denominator}}}"
+
+
+def _koide_law(ratio: str) -> str:
+    """Koide's form at the leptons' side product, the value read from koide_table.phase (never typed)"""
+    return (r"\sqrt{m_k}\propto 1+\sqrt2\cos\!\left(\delta+\tfrac{2\pi k}{3}\right),\ "
+            rf"\delta=\sigma_e\sigma_o={_tex_fraction(koide_table.phase('leptons'))}:\ " + ratio)
+
+
 def _lepton_masses() -> list[float]:
     """Koide's form at the leptons' side product sigma_e sigma_o (2/9), lightest first."""
     return sorted(x * x for x in projection.koide_sqrt_masses(_lepton_phase()))
@@ -211,7 +222,7 @@ def target(reason: str) -> Tolerance:
 class Comparison:
     key: str
     name: str
-    law: str
+    law: str | Callable[[], str]                # the LaTeX, or a callable that writes it with the package's values
     predict: Callable[[], float | Fraction]
     pdg: tuple[str, ...]
     measure: Callable[..., float]
@@ -250,15 +261,13 @@ COMPARISONS: tuple[Comparison, ...] = (
                lambda: projection.koide_ratio(_lepton_phase()),
                ("S003M", "S004M", "S035M"), quantum.koide_Q, rel(rel_tol=1e-5),
                (_ESTABLISHED + "test_H_089_koide_Q_two_thirds_alone",), ()),
-    Comparison("muon_electron_ratio", "muon to electron mass ratio, Koide's form at delta = alpha omega",
-               r"\sqrt{m_k}\propto 1+\sqrt2\cos\!\left(\delta+\tfrac{2\pi k}{3}\right),\ \delta=\alpha\omega=\tfrac29:\ "
-               r"\frac{m_\mu}{m_e}",
+    Comparison("muon_electron_ratio", "muon to electron mass ratio, Koide's form at delta = sigma_e sigma_o",
+               lambda: _koide_law(r"\frac{m_\mu}{m_e}"),
                lambda: _lepton_masses()[1] / _lepton_masses()[0], ("S004M", "S003M"), _ratio, rel(rel_tol=3e-5),
                (_ESTABLISHED + "test_H_082_three_different_lepton_masses_with_two_ninths",
                 _MODEM + "test_the_screenings_weights_and_the_leptons_places"), ("S004M",)),
-    Comparison("tau_muon_ratio", "tau to muon mass ratio, Koide's form at delta = alpha omega",
-               r"\sqrt{m_k}\propto 1+\sqrt2\cos\!\left(\delta+\tfrac{2\pi k}{3}\right),\ \delta=\tfrac29:\ "
-               r"\frac{m_\tau}{m_\mu}",
+    Comparison("tau_muon_ratio", "tau to muon mass ratio, Koide's form at delta = sigma_e sigma_o",
+               lambda: _koide_law(r"\frac{m_\tau}{m_\mu}"),
                lambda: _lepton_masses()[2] / _lepton_masses()[1], ("S035M", "S004M"), _ratio, rel(rel_tol=2e-4),
                (_ESTABLISHED + "test_H_082_three_different_lepton_masses_with_two_ninths",
                 _MODEM + "test_the_screenings_weights_and_the_leptons_places"), ("S035M",)),
@@ -321,11 +330,14 @@ COMPARISONS: tuple[Comparison, ...] = (
                lambda: _proton_lifetime(1, 2), ("S016T",), _first,
                target("the meeting of alpha_1 and alpha_2 puts the X roots too light; the X roots are excluded "
                       "there"),
-               ("modem/test_unification.py::test_owed_the_proton_outlives_the_measured_limit",), (), "years"),
+               ("modem/test_unification.py::"
+                "test_where_alpha_1_and_alpha_2_meet_the_x_roots_give_the_proton_about_ten_to_the_23_years",
+                "particles/test_pdg_views.py::test_target_every_target_row_is_the_pdgs"), (), "years"),
     Comparison("proton_lifetime_x23", "proton lifetime with the X roots where alpha_2 = alpha_3 meet",
                r"\tau_p\sim\frac{M_X^4}{\alpha_X^2\,m_p^5},\quad M_X:\ \alpha_2=\alpha_3",
                lambda: _proton_lifetime(2, 3), ("S016T",), _first, above_limit(),
-               ("modem/test_unification.py::test_owed_the_proton_outlives_the_measured_limit",), (), "years"),
+               ("modem/test_unification.py::test_the_proton_outlives_the_pdgs_limit_where_alpha_2_and_alpha_3_meet",),
+               (), "years"),
 )
 
 
@@ -395,7 +407,8 @@ def evaluate(c: Comparison) -> Row:
         within = rel_err is not None and t.bound is not None and abs(rel_err) <= t.bound
     else:                                       # 'limit', and a target row: the PDG's error or its limit
         within = predicted >= measured if is_limit else pull is not None and abs(pull) <= 1
-    return Row(c.key, c.name, c.law, predicted, exact, c.pdg, measured, error, is_limit, pull, rel_err, miss, status,
+    law = c.law if isinstance(c.law, str) else c.law()
+    return Row(c.key, c.name, law, predicted, exact, c.pdg, measured, error, is_limit, pull, rel_err, miss, status,
                within, t.kind == "target", t.reason, c.tests, c.covers, c.unit, _tolerance_text(t))
 
 

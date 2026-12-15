@@ -72,8 +72,8 @@
   },
   {
    "key": "muon_electron_ratio",
-   "name": "muon to electron mass ratio, Koide's form at delta = alpha omega",
-   "law": "\\sqrt{m_k}\\propto 1+\\sqrt2\\cos\\!\\left(\\delta+\\tfrac{2\\pi k}{3}\\right),\\ \\delta=\\alpha\\omega=\\tfrac29:\\ \\frac{m_\\mu}{m_e}",
+   "name": "muon to electron mass ratio, Koide's form at delta = sigma_e sigma_o",
+   "law": "\\sqrt{m_k}\\propto 1+\\sqrt2\\cos\\!\\left(\\delta+\\tfrac{2\\pi k}{3}\\right),\\ \\delta=\\sigma_e\\sigma_o=\\tfrac{2}{9}:\\ \\frac{m_\\mu}{m_e}",
    "predicted": 206.77031597272907,
    "exact": null,
    "pdgid": [
@@ -102,8 +102,8 @@
   },
   {
    "key": "tau_muon_ratio",
-   "name": "tau to muon mass ratio, Koide's form at delta = alpha omega",
-   "law": "\\sqrt{m_k}\\propto 1+\\sqrt2\\cos\\!\\left(\\delta+\\tfrac{2\\pi k}{3}\\right),\\ \\delta=\\tfrac29:\\ \\frac{m_\\tau}{m_\\mu}",
+   "name": "tau to muon mass ratio, Koide's form at delta = sigma_e sigma_o",
+   "law": "\\sqrt{m_k}\\propto 1+\\sqrt2\\cos\\!\\left(\\delta+\\tfrac{2\\pi k}{3}\\right),\\ \\delta=\\sigma_e\\sigma_o=\\tfrac{2}{9}:\\ \\frac{m_\\tau}{m_\\mu}",
    "predicted": 16.81804673337755,
    "exact": null,
    "pdgid": [
@@ -468,7 +468,8 @@
    "off": true,
    "off_reason": "the meeting of alpha_1 and alpha_2 puts the X roots too light; the X roots are excluded there",
    "tests": [
-    "modem/test_unification.py::test_owed_the_proton_outlives_the_measured_limit"
+    "modem/test_unification.py::test_where_alpha_1_and_alpha_2_meet_the_x_roots_give_the_proton_about_ten_to_the_23_years",
+    "particles/test_pdg_views.py::test_target_every_target_row_is_the_pdgs"
    ],
    "covers": []
   },
@@ -494,7 +495,7 @@
    "off": false,
    "off_reason": "",
    "tests": [
-    "modem/test_unification.py::test_owed_the_proton_outlives_the_measured_limit"
+    "modem/test_unification.py::test_the_proton_outlives_the_pdgs_limit_where_alpha_2_and_alpha_3_meet"
    ],
    "covers": []
   }

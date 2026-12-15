@@ -63,11 +63,11 @@ def storey_shares_born() -> dict[str, dict[int, set]]:
         "B": born_on_storeys(lambda r: sum(sides(r))),
         "p": born_on_storeys(lambda r: sides(r)[0] - sides(r)[1]),
         "m2": born_on_storeys(lambda r: 4 * sides(r)[0] * sides(r)[1]),
-        "shares": born_on_storeys(sh),
+        "side_shares": born_on_storeys(sh),
         "u": born_on_storeys(lambda r: Fraction(sides(r)[0] - sides(r)[1], sum(sides(r)))),
         "abs_u": born_on_storeys(lambda r: abs(Fraction(sides(r)[0] - sides(r)[1], sum(sides(r))))),
         "N": born_on_storeys(lambda r: Fraction(sides(r)[1], sides(r)[0])),
-        "four_alpha_omega": born_on_storeys(lambda r: 4 * sh(r)[0] * sh(r)[1]),
+        "four_sigma_e_sigma_o": born_on_storeys(lambda r: 4 * sh(r)[0] * sh(r)[1]),
         "psi": born_on_storeys(lambda r: 2 * sh(r)[1]),
         "min_share": born_on_storeys(lambda r: min(sh(r))),
         "Q_day": born_on_storeys(lambda r: _day_bit_counts(r)[1]),
@@ -81,10 +81,10 @@ def born(quantity: str, n: int) -> list:
 
 
 def holon(quantity: str) -> list:
-    """the values of a quantity of storey_shares_born() over all of E8's roots, in order; alpha_omega is a quarter of
-    four_alpha_omega (the side shares' product)"""
-    if quantity == "alpha_omega":
-        return sorted(x / 4 for x in holon("four_alpha_omega"))
+    """the values of a quantity of storey_shares_born() over all of E8's roots, in order; sigma_e_sigma_o is a quarter of
+    four_sigma_e_sigma_o (the side shares' product)"""
+    if quantity == "sigma_e_sigma_o":
+        return sorted(x / 4 for x in holon("four_sigma_e_sigma_o"))
     return sorted(set().union(*storey_shares_born()[quantity].values()))
 
 
@@ -140,22 +140,22 @@ def _sm_families() -> list[set[tuple[int, ...]]]:
 def storey_couplings_summary() -> dict[int, dict[str, object]]:
     """Weak mixing trace Tr(T3^2)/Tr(Q^2), complete SM families, and born gauge/gravity couplings on E1..E8."""
     fams = _sm_families()
-    sh = storey_shares_born()["four_alpha_omega"]
+    sh = storey_shares_born()["four_sigma_e_sigma_o"]
     seen_em: set[Fraction] = set()
     seen_g: set[Fraction] = set()
     halvings = int(config.get("gravity_halvings"))
     u_count = int(config.get("universe_combinations"))
     out: dict[int, dict[str, object]] = {}
-    ao_seen: set[Fraction] = set()
+    side_seen: set[Fraction] = set()
     for n in range(1, RANK + 1):
         rs = e8.storey_roots(n)
         sub = {tuple(r) for r in rs}
         tr_t3 = sum((labels.reading(r).weak_isospin ** 2 for r in rs), Fraction(0))
         tr_q = sum((labels.reading(r).charge ** 2 for r in rs), Fraction(0))
-        ao_seen |= {val / 4 for val in sh[n]}
+        side_seen |= {val / 4 for val in sh[n]}
         has_beth = (S.group_order(n) or 0) >= BETH
         if has_beth:
-            em_vals = {tick_laws.weak_coupling() * ao for ao in ao_seen}
+            em_vals = {tick_laws.weak_coupling() * ss for ss in side_seen}
             em_born = em_vals - seen_em
             seen_em |= em_vals
             g_vals = {em / (2 ** halvings) for em in em_vals}

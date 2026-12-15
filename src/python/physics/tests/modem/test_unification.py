@@ -74,16 +74,25 @@ def test_sin2_from_the_hinges_alpha_em_and_alpha_s_differs_from_the_hinges() -> 
     assert (t, s2) == (Fraction(304, 67), Fraction(2753, 12864))
 
 
-def test_owed_the_proton_outlives_the_measured_limit() -> None:
-    """H-140: tau ~ M_X^4/(alpha_X^2 m_p^5) with the X roots at the alpha_1 = alpha_2 meeting: about 7e22 years,
-    below the PDG's mode-independent limit (S016T, > 9e29 years) by about seven orders. The X roots there are
-    excluded; at the alpha_2 = alpha_3 meeting (about 1.6e16 GeV) the estimate clears it."""
+def test_the_proton_outlives_the_pdgs_limit_where_alpha_2_and_alpha_3_meet() -> None:
+    """Target (PDG, S016T, mode-independent lower limit > 9e29 years), reached: tau ~ M_X^4/(alpha_X^2 m_p^5) with the
+    X roots at the alpha_2 = alpha_3 meeting (about 1.6e16 GeV) lies above the limit (row proton_lifetime_x23)."""
     from physics.particles import pdg_views
-    x12, x23 = pdg_views.row("proton_lifetime_x12"), pdg_views.row("proton_lifetime_x23")    # against S016T
+    x23 = pdg_views.row("proton_lifetime_x23")
+    assert x23.is_limit and x23.unit == "years" and x23.pdg == ("S016T",)
+    assert x23.within and x23.status == "within limit"
+
+
+def test_where_alpha_1_and_alpha_2_meet_the_x_roots_give_the_proton_about_ten_to_the_23_years() -> None:
+    """H-140, a fact of the package's number: tau ~ M_X^4/(alpha_X^2 m_p^5) with the X roots at the alpha_1 = alpha_2
+    meeting (about 6e12 GeV) is about 7e22 years. Its comparison with S016T is the target row proton_lifetime_x12,
+    declared a target in the list; its agreement is the expected failure
+    particles/test_pdg_views.py::test_target_every_target_row_is_the_pdgs."""
+    from physics.particles import pdg_views
+    x12 = pdg_views.row("proton_lifetime_x12")
     assert x12.is_limit and x12.unit == "years" and x12.pdg == ("S016T",)
     assert 1e22 < x12.predicted < 1e24, x12.predicted
-    assert x12.off, x12                                      # a target row: its agreement is the expected failure in test_pdg_views
-    assert x23.within and x23.status == "within limit"
+    assert x12.tolerance.startswith("a target"), x12.tolerance
 
 
 def main() -> int:

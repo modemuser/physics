@@ -311,7 +311,7 @@ def test_the_holon_gives_each_quantity_its_numbers() -> None:
     from physics import storeys                                    # the package gives the same, for the sheets
     assert storeys.holon("B") == sorted(E) and storeys.holon("abs_u") == sorted(u) and storeys.holon("m2") == sorted(m2)
     assert storeys.holon("p") == sorted(p)
-    assert storeys.holon("alpha_omega") == sorted({Fraction(e * o, (e + o) ** 2) for e, o in sides})   # the side shares' product
+    assert storeys.holon("sigma_e_sigma_o") == sorted({Fraction(e * o, (e + o) ** 2) for e, o in sides})   # the side shares' product
     from collections import Counter
     at = Counter(abs(Fraction(e - o, e + o)) for e, o in (F.sides(a) for a in ROOTS))      # roots at each |u|
     assert storeys.holon_counts("abs_u") == [at[x] for x in sorted(at)] and storeys.holon_count("abs_u", 0) == at[0]

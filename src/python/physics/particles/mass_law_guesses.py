@@ -162,12 +162,14 @@ def higgs_pair_kinds() -> set[tuple]:
 
 def vocabulary() -> dict[str, Fraction]:
     """the structure's numbers: the side product sigma_e sigma_o at the holon's four side u, the hinge's weak angle
-    and its shares (alpha, omega at u = 1/4), the couplings alpha_W, alpha_s, alpha_em at the hinge"""
+    and its two shares, the couplings alpha_W, alpha_s, alpha_em at the hinge. The shares are read at |u| = 1/4, the
+    hinge's own reading at u = -1/4 mirrored: the smaller, (1 - |u|)/2, is omega at the hinge, the larger, (1 + |u|)/2,
+    is alpha at the hinge (at u = -1/4 alpha = 5/8, omega = 3/8)."""
     out = {f"sigma_e sigma_o({u})": QA.side_product(u) for u in QA.holon_u_values()}
     hinge_u = HINGE_U
-    a, o = projection.alpha_omega_from_u(abs(hinge_u))      # the hinge's typed u, read at |u| = 1/4
-    out.update({"sin2 theta_W hinge": unification.hinge_weak_angle(), "alpha at the hinge": a,
-                "omega at the hinge": o, "alpha_W": projection.weak_coupling(),
+    small, large = projection.alpha_omega_from_u(abs(hinge_u))      # the hinge's typed u, read at |u| = 1/4
+    out.update({"sin2 theta_W hinge": unification.hinge_weak_angle(), "omega at the hinge": small,
+                "alpha at the hinge": large, "alpha_W": projection.weak_coupling(),
                 "alpha_s": projection.strong_coupling(), "alpha_em": projection.fine_structure(hinge_u)})
     return out
 

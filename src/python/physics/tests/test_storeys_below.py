@@ -31,7 +31,7 @@ def test_e1_to_e7_alphabet_born_and_cannot_be() -> None:
     - daleth (primes of 30): 2 born at E1, 3 at E3, 5 at E4; E2, E5, E6, E7 add no prime of 30.
     - beth (120): |W(E4)| = 120 born at E4; E1..E3 have |W| < 120; E5..E7 add no new 120."""
     ab = storeys.storey_alphabet_born()
-    sh = storeys.storey_shares_born()["shares"]
+    sh = storeys.storey_shares_born()["side_shares"]
     assert sh[2] == {(Fraction(3, 5), Fraction(2, 5))}
     assert sh[3] == set()
     assert sh[4] == {(Fraction(2, 5), Fraction(3, 5)), (Fraction(9, 19), Fraction(10, 19)), (Fraction(10, 19), Fraction(9, 19))}
@@ -61,7 +61,7 @@ def test_e1_to_e7_shares_born_and_empty_storeys() -> None:
     """Signed shares born on E1..E7 (empty sets where nothing new enters):
     - u: E2 {-1/5}, E4 {-1/19, 1/19, 1/5}, E5 {-1/3}, E6 {1/3}; E3, E7 empty.
     - N = E_o/E_e: E2 {3/2}, E4 {2/3, 9/10, 10/9}, E5 {2}, E6 {1/2}; E3, E7 empty.
-    - 4 alpha omega: E2 {24/25}, E4 {360/361}; E3, E6, E7 empty.
+    - 4 sigma_e sigma_o (the side shares' product): E2 {24/25}, E4 {360/361}; E3, E6, E7 empty.
     - 1/T ratio E_o/E_e: E2 {3/2}, E4 {2/3, 9/10, 10/9}, E5 {2}, E6 {1/2}; E3, E7 empty.
     - psi = 2 omega: E2 {4/5}, E4 {18/19, 20/19, 6/5}, E5 {2/3}, E6 {4/3}; E3, E7 empty.
     - chi sides (E_e, E_o): E2 {(6,9)}, E3 {(6,6)}, E4 {(3,3),(9,6),(9,10),(10,9)}, E5 {(5,10)}, E6 {(10,5)}, E7 {(10,10)}."""
@@ -76,7 +76,7 @@ def test_e1_to_e7_shares_born_and_empty_storeys() -> None:
         4: {Fraction(2, 3), Fraction(9, 10), Fraction(10, 9)},
         5: {Fraction(2)}, 6: {Fraction(1, 2)}, 7: set(), 8: set(),
     }
-    assert sh["four_alpha_omega"] == {
+    assert sh["four_sigma_e_sigma_o"] == {
         1: {Fraction(1)}, 2: {Fraction(24, 25)}, 3: set(),
         4: {Fraction(360, 361)}, 5: {Fraction(8, 9)}, 6: set(), 7: set(), 8: set(),
     }

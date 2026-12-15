@@ -98,9 +98,9 @@ $N=\alpha/\omega$	E13	$N=\lambda_{13}^{-2}$	test:spacetime/test_higher.py::test_
 $N=\alpha/\omega$	E14	$N=\lambda_{14}^{-2}$	test:spacetime/test_higher.py::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9
 $N=\alpha/\omega$	E15	$N=\lambda_{15}^{-2}$	test:spacetime/test_higher.py::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9
 $N=\alpha/\omega$	E16	$N=\lambda_{16}^{-2}$	test:spacetime/test_higher.py::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9
-$4\alpha\omega=1-u^2$	E2	$4\alpha\omega=1-u^2$ $\fn{storeys.born('four_alpha_omega', 2)}$	test:test_storeys_below.py::test_e1_to_e7_shares_born_and_empty_storeys
+$4\alpha\omega=1-u^2$	E2	$4\sigma_e\sigma_o=1-u^2$ $\fn{storeys.born('four_sigma_e_sigma_o', 2)}$	test:test_storeys_below.py::test_e1_to_e7_shares_born_and_empty_storeys
 $4\alpha\omega=1-u^2$	E3	---	test:test_storeys_below.py::test_e1_to_e7_shares_born_and_empty_storeys
-$4\alpha\omega=1-u^2$	E4	$4\alpha\omega=1-u^2$ $\fn{storeys.born('four_alpha_omega', 4)}$	test:test_storeys_below.py::test_e1_to_e7_shares_born_and_empty_storeys
+$4\alpha\omega=1-u^2$	E4	$4\sigma_e\sigma_o=1-u^2$ $\fn{storeys.born('four_sigma_e_sigma_o', 4)}$	test:test_storeys_below.py::test_e1_to_e7_shares_born_and_empty_storeys
 $4\alpha\omega=1-u^2$	E6	---	test:test_storeys_below.py::test_e1_to_e7_shares_born_and_empty_storeys
 $4\alpha\omega=1-u^2$	E7	---	test:test_storeys_below.py::test_e1_to_e7_shares_born_and_empty_storeys
 $4\alpha\omega=1-u^2$	holons	$4\alpha\omega=m^2/B^2$	test:test_layers_sheet.py::test_shares_through_the_six_layers

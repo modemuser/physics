@@ -83,7 +83,7 @@ ROW_SLUG: dict[str, str] = {
     r"$\beth$ year $\delta$": "beth-year",
     r"speed $u$": "share-u",
     r"clock $N$": "share-n",
-    r"mass $4\alpha\omega$": "share-mass",
+    r"mass $4\sigma_e\sigma_o$": "share-mass",
     r"temperature $1/T$": "share-temp",
     r"ruler $\psi$": "share-psi",
     r"chronon $\chi$": "share-chi",

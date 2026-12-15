@@ -1041,12 +1041,12 @@ SHARES: dict[str, dict] = {
         "holon": (r"$N=E_o/E_e$", SH),
         "projection": (r"$N=e^{-2\eta}$", _R("time", "projection")),
         "lens": (r"$N=e^{-2y}$", _R("time", "lens"))},
-    r"mass $4\alpha\omega$": {
+    r"mass $4\sigma_e\sigma_o$": {
         "E0": (NA, ONE),
-        "E1": (r"$4\alpha\omega=1-u^2$; $4\alpha\omega=1$", SH),
-        "E5": (r"$4\alpha\omega$: $\frac89$; $\alpha\omega$: $\frac29$", T + "test_storeys_below.py::test_e1_to_e7_shares_born_and_empty_storeys"),
-        "holon": (r"$m^2=4\alpha\omega B^2=4E_eE_o$; $\alpha\omega$: \fn{storeys.holon('alpha_omega'):math}", SH),
-        "projection": (r"$m^2=4B^2\alpha\omega$", _R("mass", "projection"))},
+        "E1": (r"$4\sigma_e\sigma_o=1-u^2$; $4\sigma_e\sigma_o=1$", SH),
+        "E5": (r"$4\sigma_e\sigma_o$: $\frac89$; $\sigma_e\sigma_o$: $\frac29$", T + "test_storeys_below.py::test_e1_to_e7_shares_born_and_empty_storeys"),
+        "holon": (r"$m^2=4\sigma_e\sigma_o B^2=4E_eE_o$; $\sigma_e\sigma_o$: \fn{storeys.holon('sigma_e_sigma_o'):math}", SH),
+        "projection": (r"$m^2=4B^2\sigma_e\sigma_o$", _R("mass", "projection"))},
     r"temperature $1/T$": {
         "E0": (NA, ONE),
         "E1": (r"$1/T=\ln(\alpha/\omega)$; $1/T=0$", SH),
@@ -1149,7 +1149,7 @@ def _load_cells() -> dict[tuple[str, str], tuple[str, str]]:
 
 
 # rows renamed on 14 Dec (the quantity's name, not its formula); tables written before keep landing
-RENAMED = {r"$u=\omega-\alpha$": r"speed $u$", r"$N=\alpha/\omega$": r"clock $N$", r"$4\alpha\omega=1-u^2$": r"mass $4\alpha\omega$", r"$1/T=\ln(\alpha/\omega)$": r"temperature $1/T$", r"$\psi=2\omega$": r"ruler $\psi$", r"$\chi$: $B=E_e+E_o$": r"chronon $\chi$", r"$E_k=mc^2\daleth/k$": r"energy $E_k$", r"$\kappa=mc^2/\daleth$": r"scale $\kappa$", r"$\alpha_{em}=(1-u^2)/\beth$": r"charge $\alpha_{em}$", r"$\alpha_W=1/\daleth$, $\alpha_s=1/\gimel$": r"weak, strong $\alpha_W$, $\alpha_s$", r"$\alpha_G=\alpha_{em}2^{-\beth}$": r"gravity $\alpha_G$", r"$N\alpha_G^2=16\beth$": r"universe $N\alpha_G^2$"}
+RENAMED = {r"$u=\omega-\alpha$": r"speed $u$", r"$N=\alpha/\omega$": r"clock $N$", r"$4\alpha\omega=1-u^2$": r"mass $4\sigma_e\sigma_o$", r"$1/T=\ln(\alpha/\omega)$": r"temperature $1/T$", r"$\psi=2\omega$": r"ruler $\psi$", r"$\chi$: $B=E_e+E_o$": r"chronon $\chi$", r"$E_k=mc^2\daleth/k$": r"energy $E_k$", r"$\kappa=mc^2/\daleth$": r"scale $\kappa$", r"$\alpha_{em}=(1-u^2)/\beth$": r"charge $\alpha_{em}$", r"$\alpha_W=1/\daleth$, $\alpha_s=1/\gimel$": r"weak, strong $\alpha_W$, $\alpha_s$", r"$\alpha_G=\alpha_{em}2^{-\beth}$": r"gravity $\alpha_G$", r"$N\alpha_G^2=16\beth$": r"universe $N\alpha_G^2$"}
 EXTRA: dict[tuple[str, str], tuple[str, str]] = {(RENAMED.get(r, r), c): v for (r, c), v in _load_cells().items()}
 
 

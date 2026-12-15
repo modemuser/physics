@@ -20,6 +20,7 @@ from typing import Any
 import numpy as np
 import scipy.sparse.linalg as spla
 
+from physics import alphabet
 from physics.light import exchange
 from physics.atoms import on_the_net
 from physics.atoms.walkers import signed as manybody
@@ -50,7 +51,7 @@ class Net:
         L = self.L
         a = [np.minimum(np.abs(d) % L, L - np.abs(d) % L) for d in (dx, dy, dz)]
         r = np.sqrt(a[0] ** 2.0 + a[1] ** 2 + a[2] ** 2)
-        out = 1.0 / (np.pi * np.maximum(r, 1.0))
+        out = 1.0 / (alphabet.half_turn() * np.maximum(r, 1.0))     # 1/(pi r), pi the half turn
         inside = (a[0] < self.n) & (a[1] < self.n) & (a[2] < self.n)
         out = np.asarray(out, dtype=float)
         if np.ndim(out) == 0:

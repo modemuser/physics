@@ -10,7 +10,7 @@ from numpy.typing import NDArray
 
 from physics.atoms import measured as atom
 from physics.atoms import targets
-from physics import config
+from physics import alphabet, config
 from physics.spacetime import gravity
 from physics.modem import projection
 from physics.thermo import information
@@ -110,7 +110,7 @@ def test_CRY_NEW_16_screen_particles_and_entropic_1_over_r():
     assert nu_data["m"] == (0, 0, 0, 0) and len(nu_data["phases"]) == 20
 
     rs = np.array([6.0, 8.0, 10.0, 14.0, 20.0, 28.0])
-    ks = 1.0 / (math.pi * rs)
+    ks = 1.0 / (alphabet.half_turn() * rs)              # 1/(pi r), pi the half turn
 
     r_e8 = information.joint_phase_entropy(ks, Z=1, constraint="e8_inner_K", eps=1.0)
     slope_e8 = _slope(rs, -np.asarray(r_e8["V_eff"], dtype=np.float64))
@@ -170,7 +170,7 @@ def test_CRY_NEW_17_base_layer_field_and_gradient():
     assert bool((v_free_c < 0.0).all()) and bool((v_write_c > 0.0).all())
     assert bool((np.abs(v_free_c) / h_bits_c > np.abs(v_grav_c)).all())
 
-    ks = 1.0 / (math.pi * rs)
+    ks = 1.0 / (alphabet.half_turn() * rs)              # 1/(pi r), pi the half turn
     pot_bcc = information.base_layer_potential(K_val=ks, particle="electron", eps=1.0, profile="harmonic_bcc", source_strength=0.2)
     slope_v_b = _slope(rs, -np.asarray(pot_bcc["V_free"], dtype=np.float64))
     assert -1.02 < slope_v_b < -0.98

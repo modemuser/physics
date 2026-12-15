@@ -413,7 +413,7 @@ def measured_pmns_matrix(ordering: str = "normal") -> NDArray[np.complex128]:
     m = measured.pmns(ordering)
     s12, s23, s13 = (math.sqrt(m[k].value) for k in ("sin2_theta12", "sin2_theta23", "sin2_theta13"))
     c12, c23, c13 = (math.sqrt(1 - x * x) for x in (s12, s23, s13))
-    e = cmath.exp(1j * math.pi * m["delta_cp"].value)                 # the PDG gives delta in units of pi
+    e = cmath.exp(1j * alphabet.half_turn() * m["delta_cp"].value)     # the PDG gives delta in units of pi, the half turn
     return np.array([[c12 * c13, s12 * c13, s13 / e],
                      [-s12 * c23 - c12 * s23 * s13 * e, c12 * c23 - s12 * s23 * s13 * e, s23 * c13],
                      [s12 * s23 - c12 * c23 * s13 * e, -c12 * s23 - s12 * c23 * s13 * e, c23 * c13]])

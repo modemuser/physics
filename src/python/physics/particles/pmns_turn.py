@@ -328,7 +328,8 @@ def sum_rule_delta(ordering: str = "normal") -> tuple[float, float]:
     pm = measured.pmns(ordering)
     keys = ("sin2_theta12", "sin2_theta23", "sin2_theta13")
     x = [pm[k].value for k in keys]
-    d = lambda v: 2 - math.acos(max(-1.0, min(1.0, sum_rule_cos_delta(*v)))) / math.pi
+    half = alphabet.half_turn()                          # delta in half turns
+    d = lambda v: 2 - math.acos(max(-1.0, min(1.0, sum_rule_cos_delta(*v)))) / half
     d0 = d(x)
     var = 0.0
     for i, k in enumerate(keys):

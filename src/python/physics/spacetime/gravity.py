@@ -81,12 +81,12 @@ def last_stable_radius(M: Fraction) -> Fraction:
 
 
 def net_green_box(L: int) -> NDArray[np.float64]:
-    """Periodic BCC Green function G_box solving (1 - P) G_box = (pi/2)(delta_0 - 1/n) on net.box(L)."""
+    """Periodic BCC Green function G_box solving (1 - P) G_box = (pi/2)(delta_0 - 1/n) on net.box(L); pi/2 the quarter turn."""
     lat = net.box(L)
     lam = 1.0 - lat.symbol()
     inv = np.zeros_like(lam, dtype=np.float64)
     nz = lam > 1e-12
-    inv[nz] = (math.pi / 2.0) / lam[nz]
+    inv[nz] = (alphabet.turn() / 4) / lam[nz]
     src = np.full(lat.n, -1.0 / lat.n, dtype=np.float64)
     src[lat.origin] += 1.0
     return lat.apply(inv, src)
@@ -125,13 +125,15 @@ def walk_fall_speed_sq(m: float, n0: float, n: float) -> float:
 
 
 def walk_turn_back_clock(m: float, n0: float = 1.0) -> float:
-    """Clock rate N_turn = N_0 m / (pi - m) where the falling walk body reaches the band edge and turns back."""
-    return n0 * m / (math.pi - m)
+    """Clock rate N_turn = N_0 m / (pi - m) where the falling walk body reaches the band edge and turns back; the band
+    edge is the half turn pi."""
+    return n0 * m / (alphabet.half_turn() - m)
 
 
 def walk_turn_back_u(m: float) -> float:
-    """Excess u_turn = 1 - 2m/pi at turn-back from N_0 = 1, strictly inside (0, 1) (outside the horizon) for 0 < m < pi/2."""
-    return 1.0 - 2.0 * m / math.pi
+    """Excess u_turn = 1 - 2m/pi at turn-back from N_0 = 1, strictly inside (0, 1) (outside the horizon) for 0 < m < pi/2:
+    one less the mass angle over a quarter turn."""
+    return 1.0 - m / (alphabet.turn() / 4)
 
 
 def horizon_entropy_over_pi(M: Fraction) -> Fraction:
@@ -141,7 +143,8 @@ def horizon_entropy_over_pi(M: Fraction) -> Fraction:
 
 # ---- numeric checks -----------------------------------------------------------------------------
 def _eikonal_deflection(n_scalar, n_arr, b: float, nodes: int = 600) -> float:
-    """Gauss-Legendre quadrature of 2 int_0^x0 b dx/sqrt(n(x)^2 - b^2 x^2) - pi, x = 1/rho."""
+    """Gauss-Legendre quadrature of 2 int_0^x0 b dx/sqrt(n(x)^2 - b^2 x^2) - pi, x = 1/rho: the bend is what the ray
+    sweeps beyond a half turn (a straight line sweeps exactly pi)."""
     lo, hi = 0.0, 1.0 / b * 2
     for _ in range(200):
         mid = (lo + hi) / 2
@@ -156,7 +159,7 @@ def _eikonal_deflection(n_scalar, n_arr, b: float, nodes: int = 600) -> float:
     x_arr = x0 * (1.0 - s_arr ** 2)
     denom = np.sqrt(np.maximum(n_arr(x_arr) ** 2 - (b ** 2) * (x_arr ** 2), 1e-300))
     integrand: NDArray[np.float64] = (b / denom) * (2.0 * x0 * s_arr)
-    return float(2.0 * float((w_arr * integrand).sum()) - math.pi)
+    return float(2.0 * float((w_arr * integrand).sum()) - alphabet.half_turn())
 
 
 def bending_isotropic(M: float, b: float, nodes: int = 600) -> float:
@@ -190,6 +193,7 @@ def perihelion_shift(M: float, p: float, e: float = 0.3, h: float = 2e-3) -> flo
     def acc(u_val: float) -> float:
         return -u_val + M / L2 + 3 * M * u_val * u_val
 
+    half = full_turn / 2                        # the next maximum lies beyond a half turn
     u, v, phi = (1 + e) / p, 0.0, 0.0           # start at a maximum of u (perihelion)
     prev_v, prev_phi = v, phi
     while True:
@@ -200,6 +204,6 @@ def perihelion_shift(M: float, p: float, e: float = 0.3, h: float = 2e-3) -> flo
         u, v = u + h / 6 * (k1u + 2 * k2u + 2 * k3u + k4u), v + h / 6 * (k1v + 2 * k2v + 2 * k3v + k4v)
         prev_phi, phi = phi, phi + h
         # v = du/dphi falls from + to - at the next maximum of u: interpolate the zero
-        if phi > math.pi and prev_v > 0 >= v:
+        if phi > half and prev_v > 0 >= v:
             return prev_phi + h * prev_v / (prev_v - v) - full_turn
         prev_v = v

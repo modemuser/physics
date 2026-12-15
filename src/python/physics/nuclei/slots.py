@@ -31,6 +31,7 @@ from typing import Callable
 
 import numpy as np
 
+from physics import alphabet
 from physics import e8
 from physics import particles as P
 from physics.nuclei import census as light_nucleus
@@ -303,6 +304,7 @@ def swap_gain(a: Root, b: Root, contents: set[Root] | None = None) -> float:
     when None). One function for a shell's contents (run 2353) and for all roots (run 2355)."""
     pool = contents if contents is not None else set(e8.ROOTS)
     tot = 0.0
+    half = alphabet.half_turn()                          # 2 cos(pi/(L+1)): the path's top eigenvalue, pi the half turn
     for r in e8.ROOTS:
         L = 1
         for sgn in (1, -1):
@@ -315,11 +317,11 @@ def swap_gain(a: Root, b: Root, contents: set[Root] | None = None) -> float:
                     x, y = x2, y2
                 else:
                     break
-        tot += 2 * math.cos(math.pi / (L + 1))
+        tot += 2 * math.cos(half / (L + 1))
     return tot
 
 
-@lru_cache(maxsize=1)
+@alphabet.turn_cache(maxsize=1)
 def gain_by_pairing() -> dict[int, float]:
     """swap_gain over all roots as a function of <a, b>: {-2: 112, -1: 54, 0: 24, 1: 2, 2: 0}. Read off one root
     against all (the Weyl group is transitive on pairs of roots of equal product); each class has one value."""

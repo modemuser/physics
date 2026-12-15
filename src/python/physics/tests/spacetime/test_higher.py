@@ -9,7 +9,7 @@ from fractions import Fraction
 import numpy as np
 import sympy as sp
 
-from physics import config, spacetime
+from physics import alphabet, config, spacetime
 from physics.alphabet import BETH, DALETH
 from physics.e8 import series as S
 from physics.spacetime import higher as H
@@ -82,12 +82,13 @@ def test_sphere_area_and_green_falloff_in_d_dimensions() -> None:
         7: (Fraction(16, 15), 3),
     }
     r = sp.Symbol("r", positive=True)
+    h = alphabet.half_turn_exact()                       # pi, the half turn (Gamma's sqrt(pi) is the library's)
     for d in range(1, 8):
         coeff, p_pow = H.sphere_area_coeff(d)
         assert (coeff, p_pow) == expected_omega[d]
-        omega_sym = sp.Rational(coeff.numerator, coeff.denominator) * sp.pi ** p_pow
+        omega_sym = sp.Rational(coeff.numerator, coeff.denominator) * h ** p_pow
         gamma_exact = sp.gamma(sp.Rational(d, 2))
-        assert sp.simplify(omega_sym - 2 * sp.pi ** sp.Rational(d, 2) / gamma_exact) == 0
+        assert sp.simplify(omega_sym - 2 * h ** sp.Rational(d, 2) / gamma_exact) == 0
 
         gf = H.green_falloff(d)
         if d == 1:
@@ -116,6 +117,7 @@ def test_tangherlini_schwarzschild_from_modem_shares_for_d_ge_3() -> None:
             raise AssertionError(f"Expected ValueError for d={d}")
 
     mu_s, r_h = sp.symbols("mu R_H", positive=True)
+    h = alphabet.half_turn_exact()                       # pi, the half turn
     for d in range(3, 8):
         for mu in (Fraction(1), Fraction(3, 2)):
             for rho in (Fraction(2), Fraction(5)):
@@ -127,9 +129,9 @@ def test_tangherlini_schwarzschild_from_modem_shares_for_d_ge_3() -> None:
         # M(R_H) = (d - 1) Omega_{d-1} R_H^{d-2} / (16 pi), T_H = (d - 2) / (4 pi R_H),
         # so dM / T_H = ((d-1)/4) Omega_{d-1} R_H^{d-2} dR_H = d(A_H / 4).
         coeff, p_pow = H.sphere_area_coeff(d)
-        omega = sp.Rational(coeff.numerator, coeff.denominator) * sp.pi ** p_pow
-        mass_h = (d - 1) * omega * r_h ** (d - 2) / (16 * sp.pi)
-        t_h = sp.Rational(d - 2, 4) / (sp.pi * r_h)
+        omega = sp.Rational(coeff.numerator, coeff.denominator) * h ** p_pow
+        mass_h = (d - 1) * omega * r_h ** (d - 2) / (16 * h)
+        t_h = sp.Rational(d - 2, 4) / (h * r_h)
         area_h = omega * r_h ** (d - 1)
         assert sp.simplify(sp.diff(mass_h, r_h) / t_h - sp.diff(area_h / 4, r_h)) == 0
 

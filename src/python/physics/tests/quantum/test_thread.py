@@ -13,6 +13,7 @@ from typing import Any
 
 import numpy as np
 
+from physics import alphabet
 from physics.atoms import on_the_net
 from physics.quantum import thread as th
 
@@ -128,7 +129,8 @@ def test_only_a_quarter_turn_keeps_the_total():
     theta = pi/2 and 3 pi/2 keep the total (on a grid of 24 angles, on the atom's own net); theta = 0 settles."""
     import math
     net = _net()
-    assert [round(a / math.pi, 9) for a in th.angles_that_keep_the_total(net)] == [0.5, 1.5]
+    half = alphabet.half_turn()                          # in half turns: a quarter turn and three quarters
+    assert [round(a / half, 9) for a in th.angles_that_keep_the_total(net)] == [0.5, 1.5]
 
 
 def test_total_rate_is_the_derivative_of_the_total():
@@ -142,12 +144,13 @@ def test_total_rate_is_the_derivative_of_the_total():
     psi = (rng.normal(size=n) + 1j * rng.normal(size=n)).astype(np.complex128)
     psi = psi / th.norm(psi)
     h = 1e-5
-    for theta in (0.0, 0.7, 2.0, math.pi):
+    T = alphabet.turn()
+    for theta in (0.0, 0.7, 2.0, T / 2):
         up = th.norm(th.step(net, h * th.turn(theta), psi)) ** 2
         dn = th.norm(th.step(net, -h * th.turn(theta), psi)) ** 2
         fd = (up - dn) / (2.0 * h)
         assert abs(th.total_rate(net, theta, psi) - fd) < 1e-6
-    assert abs(th.total_rate(net, math.pi / 2, psi)) < 1e-12
+    assert abs(th.total_rate(net, T / 4, psi)) < 1e-12
     e = float(np.vdot(psi, th.apply_h(net, psi)).real)
     assert abs(th.total_rate(net, 0.0, psi) + 2.0 * e) < 1e-12
 
@@ -162,7 +165,7 @@ def test_the_machines_step_is_read_at_the_quarter_turn():
     s = np.asarray(feynman.tick(), dtype=np.float64)
     h = th.tick_generator()
     assert np.allclose(s @ s.T, np.eye(240)) and np.allclose(sla.expm(-1j * h), s, atol=1e-12)
-    k = np.linalg.eigvalsh(h) / (2 * math.pi / 30)
+    k = np.linalg.eigvalsh(h) / (alphabet.turn() / alphabet.DALETH)
     assert np.allclose(k, np.round(k), atol=1e-9)
     assert np.allclose(sla.expm(1j * h), s.T, atol=1e-12)
 

@@ -68,9 +68,9 @@ def surface_gravity(M: Fraction) -> Fraction:
 
 
 def temperature(M: Fraction) -> Fraction:
-    """kappa/TURN = 1/(8 pi M), returned as the coefficient of 1/pi: kappa pi/TURN, with pi/TURN = 1/2 exactly at the
-    given (TURN = alphabet.turn(), the half turns in a turn read as a Fraction): 1/(8M)."""
-    return surface_gravity(M) * Fraction(math.pi / alphabet.turn())
+    """kappa/TURN = 1/(8 pi M), returned as the coefficient of 1/pi with pi the half turn: kappa/TURN = (kappa/2)/(TURN/2),
+    so the coefficient is kappa/2 = 1/(8M) at any turn (two half turns in a turn, a count)."""
+    return surface_gravity(M) / 2
 
 
 def limit_sphere_area_over_pi(M: Fraction) -> Fraction:

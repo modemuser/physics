@@ -371,9 +371,9 @@ TRANSCENDENTAL_AT = int(F.NUMBERS["pi"][0][1:])
 
 
 def transcendental(v: sp.Expr) -> bool:
-    """pi outside a cosine (a cosine of a rational turn is algebraic), a logarithm or e"""
+    """a turn (pi, the half turn) outside a cosine (a cosine of a rational turn is algebraic), a logarithm or e"""
     bare = v.subs({a: sp.Dummy() for a in v.atoms(sp.cos)})
-    return bare.has(sp.pi) or v.has(sp.log) or v.has(sp.E)
+    return bare.has(*alphabet.turn_atoms()) or v.has(sp.log) or v.has(sp.E)
 
 
 def birth(t: str) -> int:

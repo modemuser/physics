@@ -7,7 +7,7 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics import codata, config, e8, labels, observer, particles, storeys
+from physics import alphabet, codata, config, e8, labels, observer, particles, storeys
 from physics.alphabet import ALEPH, BETH, DALETH, GIMEL, shares
 from physics.e8 import Root
 from physics.machine import reflect, tick
@@ -168,7 +168,7 @@ def test_tick_laws_through_the_six_layers() -> None:
     # N alpha_G^2 = 16 beth = 1920 = 8 * 240 vs Planck H0
     assert config.get("universe_combinations") == 16 * BETH == 8 * len(ROOTS)
     n_u = tick_laws.universe_count(alpha_G_codata)
-    h0_from_1920 = cosmos.hubble(alpha_G_codata, G_cod, mp_cod, c_cod) / (1000.0 / SM.MPC)
+    h0_from_1920 = cosmos.hubble(alpha_G_codata, G_cod, mp_cod, c_cod) / (1000.0 / SM.mpc())
     assert abs(n_u * alpha_G_codata ** 2 - 16 * BETH) < 1e-9
     assert abs((h0_from_1920 - H0_planck) / H0_sig) < 0.05
 
@@ -180,7 +180,7 @@ def test_tick_laws_through_the_six_layers() -> None:
         assert abs(ls["alpha_em"] / ls["sin2_theta_W"] - float(ls["alpha_W"])) < 1e-14
         assert abs(ls["alpha_G"] - ls["alpha_em"] * (2.0 ** -BETH)) < 1e-50
     assert abs(screening.strong_inverse_coupling(math.e, 1.0, float(GIMEL), [], light=0)
-               - (GIMEL + 11.0 / (2.0 * math.pi))) < 1e-12
+               - (GIMEL + 11.0 / alphabet.turn())) < 1e-12
 
 
 def test_rates_and_couplings_through_the_six_layers() -> None:

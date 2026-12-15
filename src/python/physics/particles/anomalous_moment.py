@@ -260,7 +260,7 @@ def coupling_readings() -> dict[str, tuple[Fraction, int]]:
 def one_loop_per_alpha(a2: Fraction | float, reading: str) -> float:
     """The coefficient of alpha in a = a_2 g_c^2 under one convention for g_c^2/alpha."""
     q, k = coupling_readings()[reading]
-    return float(a2) * float(q) * math.pi ** k
+    return float(a2) * float(q) * alphabet.half_turn() ** k     # pi, the half turn
 
 
 def _orbit(i: int) -> list[int]:

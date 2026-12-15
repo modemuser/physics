@@ -4,11 +4,11 @@ from __future__ import annotations
 import math
 import os
 
-from physics import codata
+from physics import alphabet, codata
 from physics.atoms import coulomb_from_the_net as CN
 
 ALPHA = codata.value("fine-structure constant")[0]
-QUARTER, EIGHTH = math.pi / 4, math.pi / 8
+QUARTER, EIGHTH = alphabet.turn() / 8, alphabet.turn() / 8 / 2     # the mass angles pi/4 and pi/8: an eighth, a sixteenth of the turn
 SLOW: list[str] = ["test_with_two_chiralities_the_1s_is_brown_and_ravenhalls_not_klein_gordons"]
 
 

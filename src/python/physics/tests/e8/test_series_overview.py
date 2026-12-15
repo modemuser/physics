@@ -8,7 +8,7 @@ from fractions import Fraction
 
 import sympy as sp
 
-from physics import e8
+from physics import alphabet, e8
 from physics.e8 import series as S
 
 PLASTIC = max(r for r in sp.Poly(sp.Symbol("x") ** 3 - sp.Symbol("x") - 1).nroots() if r.is_real)
@@ -123,7 +123,7 @@ def test_the_projection_brings_pi_and_logarithms() -> None:
     """The projection reads u as an angle and a rapidity: light (u = 1) at theta = pi/2, the first number that is not
     algebraic; the proton's u = 1/5 at phi = ln(3/2)/2, a logarithm (not algebraic); u = 0 at 0."""
     from physics.modem import projection as P
-    assert P.theta_exact(Fraction(1)) == sp.pi / 2 and sp.pi.is_algebraic is False
+    assert P.theta_exact(Fraction(1)) == alphabet.turn_exact() / 4 and alphabet.half_turn_exact().is_algebraic is False
     phi = P.phi_exact(Fraction(1, 5))
     assert sp.simplify(phi - sp.log(sp.Rational(3, 2)) / 2) == 0 and phi.is_algebraic is False
     assert P.theta_exact(Fraction(0)) == 0 and P.phi_exact(Fraction(0)) == 0

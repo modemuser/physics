@@ -4,7 +4,7 @@ from __future__ import annotations
 import math
 import sys
 
-from physics import codata, si
+from physics import alphabet, codata, si
 from physics.spacetime import measured as C
 
 
@@ -25,7 +25,8 @@ def test_a_flat_universes_hubble_sphere_is_a_hole() -> None:
     above it, the baryons 2^6.55 above."""
     import sympy as sp
     H, G, c = sp.symbols("H G c", positive=True)
-    M = 3 * H**2 / (8 * sp.pi * G) * sp.Rational(4, 3) * sp.pi * (c / H) ** 3
+    h = alphabet.half_turn_exact()                       # pi, the half turn
+    M = 3 * H**2 / (8 * h * G) * sp.Rational(4, 3) * h * (c / H) ** 3
     assert sp.simplify(2 * G * M / c**2 - c / H) == 0
     G_, c_, mp = (codata.value(q)[0] for q in ("Newtonian constant of gravitation", "speed of light in vacuum",
                                                   "proton mass"))
@@ -34,12 +35,13 @@ def test_a_flat_universes_hubble_sphere_is_a_hole() -> None:
     Nb = C.value("Ob0")[0] * N
     lP = codata.value("Planck length")[0]
     R = c_ / H0
-    S_nats = 4 * math.pi * R * R / (4 * lP * lP)
+    T = alphabet.turn()                                  # 4 pi, two turns
+    S_nats = 2 * T * R * R / (4 * lP * lP)
     alpha_G = (codata.value("Newtonian constant of gravitation over h-bar c")[0]
                * si.convert(codata.value("proton mass energy equivalent in MeV")[0], "MeV", "GeV") ** 2)
     assert abs(math.log2(N) - 264.893) < 0.001 and abs(math.log2(Nb) - 260.541) < 0.001
     assert abs(math.log2(S_nats / math.log(2)) - 406.973) < 0.001
-    assert abs(S_nats / (4 * math.pi * N * N * alpha_G) - 1) < 1e-4
+    assert abs(S_nats / (2 * T * N * N * alpha_G) - 1) < 1e-4
     dirac = 2 * math.log2(1 / alpha_G)
     assert abs(math.log2(N) - dirac - 10.907) < 0.001 and abs(math.log2(Nb) - dirac - 6.555) < 0.001
 

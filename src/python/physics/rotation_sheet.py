@@ -434,7 +434,7 @@ def world() -> list[WorldRow]:
         WorldRow("charge", r"$e/\sqrt{\varepsilon_0\hbar c}=\sqrt{4\pi\alpha}$", e / Row.of("charge").size,
                  "test_charge_in_planck_units",
                  rf"$\sqrt{{4\pi\alpha_{{em}}}}$, $\alpha_{{em}}=(1-u^2)/\beth={_two_to(a_em)}$",
-                 math.sqrt(4 * math.pi * a_em)),
+                 math.sqrt(2 * alphabet.turn() * a_em)),     # 4 pi alpha: the sphere, two turns
         WorldRow("CMB temperature", r"$T_{CMB}/T_P=T_{CMB}\,k_B\sqrt{G/\hbar c^5}$", M.value("Tcmb0")[0] / TP,
                  "test_cosmos_in_planck_units"),
         WorldRow("Hubble time", r"$1/H_0t_P$", 1 / (H0 * tP), "test_cosmos_in_planck_units",

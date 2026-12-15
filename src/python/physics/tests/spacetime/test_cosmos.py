@@ -9,7 +9,7 @@ from physics import codata
 from physics.modem import projection as P
 from physics.spacetime import cosmos, measured as C
 
-KMS_MPC = 1000 / C.MPC          # 1 km/s/Mpc in 1/s
+KMS_MPC = 1000 / C.mpc()        # 1 km/s/Mpc in 1/s
 
 
 def _consts():

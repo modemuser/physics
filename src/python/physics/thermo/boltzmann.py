@@ -483,7 +483,7 @@ def _tune_linear_coupling(
     return best_lam, best_ev, best_vecs
 
 
-@lru_cache(maxsize=4)
+@alphabet.turn_cache(maxsize=4)
 def _cached_jaynes_1s(
     L: int,
     a_B_val: float,
@@ -500,7 +500,8 @@ def _cached_jaynes_1s(
     _xs, _ys, _zs, sx, sy, sz, _ = _bcc_grid(L)
     ax, ay, az = np.abs(sx), np.abs(sy), np.abs(sz)
     inside = (ax < n_tbl) & (ay < n_tbl) & (az < n_tbl)
-    k_arr: NDArray[np.float64] = 1.0 / (np.pi * np.maximum(r, 1.0))
+    half = alphabet.half_turn()                          # 1/(pi r), pi the half turn
+    k_arr: NDArray[np.float64] = 1.0 / (half * np.maximum(r, 1.0))
     k_arr[inside] = ks_tbl[ax[inside], ay[inside], az[inside]]
 
     r_mean_1s = float((p_1s * r).sum())
@@ -548,7 +549,7 @@ def _cached_jaynes_1s(
         _xsb, _ysb, _zsb, sxb, syb, szb, rb = _bcc_grid(L_box)
         axb, ayb, azb = np.abs(sxb), np.abs(syb), np.abs(szb)
         ins_b = (axb < n_tbl) & (ayb < n_tbl) & (azb < n_tbl)
-        kb: NDArray[np.float64] = 1.0 / (np.pi * np.maximum(rb, 1.0))
+        kb: NDArray[np.float64] = 1.0 / (half * np.maximum(rb, 1.0))
         kb[ins_b] = ks_tbl[axb[ins_b], ayb[ins_b], azb[ins_b]]
         inv_rb = np.ones_like(rb, dtype=np.float64)
         nz_b = rb > 0.0

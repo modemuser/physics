@@ -47,9 +47,10 @@ from physics.e8 import Root
 
 Site = tuple[int, int, int]
 
-# g(0) of the face-centred cubic raster, (1/pi^3) int_[0,pi]^3 d^3k / (1 - lambda) = 3 x Watson's integral
-# W_fcc = 3 Gamma(1/3)^6 / (2^(14/3) pi^4) (Watson 1939; mathematics, checked numerically 13 Dec):
-WATSON_FCC = 9 * math.gamma(1 / 3) ** 6 / (2 ** (14 / 3) * math.pi ** 4)
+def watson_fcc() -> float:
+    """g(0) of the face-centred cubic raster, (1/pi^3) int_[0,pi]^3 d^3k / (1 - lambda) = 3 x Watson's integral
+    W_fcc = 3 Gamma(1/3)^6 / (2^(14/3) pi^4) (Watson 1939; mathematics, checked numerically 13 Dec); pi the half turn."""
+    return 9 * math.gamma(1 / 3) ** 6 / (2 ** (14 / 3) * alphabet.half_turn() ** 4)
 
 
 def day(r: Root) -> tuple[int, ...]:
@@ -93,8 +94,9 @@ def _kernel_table(mu: float, L: int = 64) -> np.ndarray:
     sing = d < 1e-12
     inv = np.where(sing, 0.0, 1.0 / np.where(sing, 1.0, d))
     F = np.fft.ifftn(inv).real
-    g = WATSON_FCC - (F[0, 0, 0] - F)
-    return g / WATSON_FCC
+    w = watson_fcc()
+    g = w - (F[0, 0, 0] - F)
+    return g / w
 
 
 def spread(mu: float, x: Site, L: int = 64) -> float:

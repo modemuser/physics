@@ -9,7 +9,7 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics import si
+from physics import alphabet, si
 from physics.machine import reflect as F
 from physics.machine.world import World
 from physics.modem import momentum as Mm
@@ -359,7 +359,8 @@ def test_G_looking_down_the_pi_free_coupling_is_a_power_of_two() -> None:
     alpha_G = (codata.value("Newtonian constant of gravitation over h-bar c")[0]
                * si.convert(codata.value("proton mass energy equivalent in MeV")[0], "MeV", "GeV") ** 2)
     off = lambda x: abs(math.log2(1 / x) - round(math.log2(1 / x)))
-    forms = {"1": 1.0, "pi": math.pi, "2pi": 2 * math.pi, "4pi": 4 * math.pi, "8pi": 8 * math.pi, "1/pi": 1 / math.pi}
+    T = alphabet.turn()                                  # pi a half turn, 2 pi one turn, 4 pi two, 8 pi four
+    forms = {"1": 1.0, "pi": T / 2, "2pi": T, "4pi": 2 * T, "8pi": 4 * T, "1/pi": 2 / T}
     gaps = {k: off(f * alpha_G) for k, f in forms.items()}
     assert gaps["1"] < 0.01 and all(g > 0.33 for k, g in gaps.items() if k != "1"), gaps
     assert round(math.log2(1 / alpha_G)) == 127

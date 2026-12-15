@@ -38,7 +38,7 @@ from fractions import Fraction as Fr
 import numpy as np
 import sympy as sp
 
-from physics import config
+from physics import alphabet, config
 from physics.quantum import gravity_entangles as G
 from physics.quantum import walk
 from physics.spacetime import gravity, net
@@ -191,7 +191,7 @@ def _net_solve(lat: net.Net, s: np.ndarray) -> np.ndarray:
     lam = 1.0 - lat.symbol()
     inv = np.zeros_like(lam)
     nz = lam > 1e-12
-    inv[nz] = (math.pi / 2) / lam[nz]
+    inv[nz] = (alphabet.turn() / 4) / lam[nz]            # pi/2, the quarter turn
     return lat.apply(inv, s)
 
 
@@ -206,7 +206,7 @@ def test_08_GridInTime_the_one_count_on_the_package_net() -> None:
     src = np.full(lat.n, -1.0 / lat.n)
     src[lat.origin] += 1.0
     g_box = gravity.net_green_box(L)
-    assert np.allclose(g_box - G.net_average(lat, g_box), (math.pi / 2) * src, atol=1e-10)
+    assert np.allclose(g_box - G.net_average(lat, g_box), (alphabet.turn() / 4) * src, atol=1e-10)
     rng = np.random.default_rng(8)
     sa, sb = rng.normal(size=lat.n), rng.normal(size=lat.n)
     sa -= sa.mean()
@@ -311,7 +311,8 @@ def test_12_the_line_walk_is_the_package_walk() -> None:
     n = 12
     theta = 0.7
     ph = np.sort(np.abs(np.angle(np.linalg.eigvals(G.step_matrix(np.full(n, theta))))))
-    want = np.sort([walk.dirac1d_omega(2 * math.pi * q / n, math.sin(theta)) for q in range(n)] * 2)
+    T = alphabet.turn()
+    want = np.sort([walk.dirac1d_omega(T * q / n, math.sin(theta)) for q in range(n)] * 2)
     assert np.allclose(ph, want, atol=1e-12)
     psi0 = np.ones((2, n), dtype=np.complex128) / math.sqrt(2 * n)
     for n_flat in (1.0, 0.9):

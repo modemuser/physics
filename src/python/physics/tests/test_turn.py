@@ -205,6 +205,145 @@ def test_no_bare_turn_in_the_package() -> None:
     assert found == [], "\n".join(found)
 
 
+# ---------------------------------------------------------------- the guard against any pi (run 2598)
+#
+# The owner, 15 Dec: "Shouldn't we guard against any pi?" Every pi is a fraction of the one turn: pi the half turn,
+# pi/2 the quarter, pi/4 the eighth (the mass angle), 4 pi two turns. So no pi of a library anywhere in the package or
+# its tests: not math.pi, np.pi, cmath.pi, sp.pi (or sp.S.Pi), mp.pi, scipy.constants.pi, not `from x import pi`, not a
+# typed 3.14159..., and no np.unwrap without period=turn() (its default period is a library's 2 pi). Library functions
+# that use pi inside (math.degrees, special functions) are not pi in our text.
+
+PI_NOT_SCANNED = {os.path.join(ROOT, "alphabet.py"): "the turn's own accessors",
+                  os.path.join(ROOT, "config.py"): "the given's own value",
+                  os.path.join(ROOT, "tests", "test_turn.py"): "the guard names what it guards"}
+PI_LIBRARIES = MODULE_NAMES | {"constants"}
+PI_IMPORT_ROOTS = {"math", "cmath", "numpy", "sympy", "mpmath", "scipy", "torch"}
+PAPERS_PI_MARK = "# the paper's pi"
+# "tests/<path>: <the stripped line>" -> why the test keeps the paper's pi: an outside formula compared as written.
+PAPERS_PI: dict[str, str] = {
+    "tests/laws/test_established.py: assert abs(net.trapping_infinite(60) - (0.5 + 3 / math.pi ** 2 - 2 / math.pi)) < 1e-4     # the paper's pi":
+        'Inui, Konishi, Konno (2004): the trapping limit 1/2 + 3/pi^2 - 2/pi as published; the package integrates the zone',
+    "tests/laws/test_established.py: want = [1, 2 * c(math.pi / 5), 2 * c(math.pi / 30), 4 * c(math.pi / 5) * c(7 * math.pi / 30), 4 * c(math.pi / 5) * c(2 * math.pi / 15),     # the paper's pi":
+        "Zamolodchikov (1989): the E8 masses as published cosines of pi/5, pi/30; the package's eigenvector carries no turn",
+    "tests/laws/test_established.py: 4 * c(math.pi / 5) * c(math.pi / 30), 8 * c(math.pi / 5) ** 2 * c(7 * math.pi / 30), 8 * c(math.pi / 5) ** 2 * c(2 * math.pi / 15)]     # the paper's pi":
+        "Zamolodchikov (1989): the E8 masses as published cosines of pi/5, pi/30; the package's eigenvector carries no turn",
+    "tests/laws/test_views_of_the_basics.py: assert math.isclose(HBAR * 2 * math.pi, H, rel_tol=1e-8)     # the paper's pi":
+        "CODATA: hbar 2 pi = h, the measured world's pi",
+    'tests/laws/test_views_of_the_basics.py: assert within_uncertainty(E_CH ** 2 / (4 * math.pi * EPS0 * HBAR * C), "fine-structure constant", k=5)     # the paper\'s pi':
+        'CODATA: alpha = e^2/(4 pi eps0 hbar c) from measured e, eps0, hbar, c',
+    "tests/laws/test_views_of_the_basics.py: lB = E_CH ** 2 / (4 * math.pi * EPS0 * KB * T)     # the paper's pi":
+        'CODATA: the Bjerrum length e^2/(4 pi eps0 kT) from measured constants',
+    "tests/laws/test_views_of_the_basics.py: assert close(E_CH ** 2 / (4 * math.pi * EPS0 * r * r), ALPHA_EM * HBAR * C / (r * r), 1e-8)     # the paper's pi":
+        "CODATA: Coulomb's e^2/(4 pi eps0 r^2) against measured alpha",
+    'tests/laws/test_views_of_the_basics.py: assert abs(math.pi * ALPHA_EM / cv("weak mixing angle") / (math.sqrt(2) * mW ** 2) / GF - 1) < 0.05     # the paper\'s pi':
+        'PDG and CODATA: m_W^2 = pi alpha/(sqrt2 G_F sin^2 theta_W) from measured values',
+    'tests/laws/test_views_of_the_basics.py: assert close(2 * math.pi ** 5 * KB ** 4 / (15 * H ** 3 * C ** 2), cv("Stefan-Boltzmann constant"), 1e-8)     # the paper\'s pi':
+        'CODATA: Stefan-Boltzmann sigma = 2 pi^5 k^4/(15 h^3 c^2) from measured k, h, c',
+    "tests/modem/test_action.py: assert math.isclose(h / hbar, 2 * math.pi, rel_tol=1e-9)     # the paper's pi":
+        "CODATA: h/hbar = 2 pi, the measured world's pi",
+    "tests/particles/test_anomalous_moment.py: c2 = (Fraction(197, 144) + math.pi ** 2 / 12 - math.pi ** 2 / 2 * math.log(2) + 0.75 * zeta3) / math.pi ** 2     # the paper's pi":
+        'Petermann, Sommerfield (1957): the two-loop closed form as published',
+    "tests/test_rotation_sheet.py: assert math.isclose(e / q.size, math.sqrt(4 * math.pi * alpha), rel_tol=1e-9)     # the paper's pi":
+        'CODATA: e = sqrt(4 pi alpha) Planck charges from measured e, alpha',
+    "tests/test_rotation_sheet.py: assert math.isclose(q.value, math.sqrt(4 * math.pi * alpha), rel_tol=1e-9)     # the paper's pi":
+        'CODATA: e = sqrt(4 pi alpha) Planck charges from measured e, alpha',
+    "tests/test_si.py: assert abs(e ** 2 / (4 * math.pi * eps0 * hbar * c) - a) < 3 * da     # the paper's pi":
+        'CODATA: alpha = e^2/(4 pi eps0 hbar c) from measured e, eps0, hbar, c',
+}
+
+
+def _chain_root(n: ast.AST) -> str | None:
+    while isinstance(n, ast.Attribute):
+        n = n.value
+    return n.id if isinstance(n, ast.Name) else None
+
+
+def pi_spelling(n: ast.AST) -> str | None:
+    """The spelling of a library pi at this node, or None."""
+    if isinstance(n, ast.Attribute) and n.attr in ("pi", "Pi") and _chain_root(n.value) in PI_LIBRARIES:
+        return "attribute"
+    if (isinstance(n, ast.ImportFrom) and n.module and n.module.split(".")[0] in PI_IMPORT_ROOTS
+            and any(a.name in ("pi", "Pi") for a in n.names)):
+        return "import"
+    if isinstance(n, ast.Constant) and isinstance(n.value, float) and abs(n.value - math.pi) < 1e-3:
+        return "literal"
+    if (isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "unwrap"
+            and _chain_root(n.func.value) in PI_LIBRARIES and not any(k.arg == "period" for k in n.keywords)):
+        return "unwrap"
+    return None
+
+
+def library_pis() -> tuple[list[str], list[str]]:
+    """(the package's hits, the tests' hits) as 'path:line: text'; a test's line keeps its text for the allowlist."""
+    pkg, tst = [], []
+    for d, dns, fs in os.walk(ROOT):
+        dns[:] = [x for x in dns if x != "__pycache__"]
+        for f in sorted(fs):
+            p = os.path.join(d, f)
+            if not f.endswith(".py") or p in PI_NOT_SCANNED:
+                continue
+            src = open(p).read()
+            lines = src.split("\n")
+            rel = os.path.relpath(p, ROOT)
+            for n in ast.walk(ast.parse(src)):
+                if pi_spelling(n):
+                    (tst if rel.startswith("tests" + os.sep) else pkg).append(f"{rel}:{n.lineno}: {lines[n.lineno - 1].strip()}")
+    return sorted(set(pkg)), sorted(set(tst))
+
+
+def test_the_pi_guard_sees_every_spelling() -> None:
+    """The scanner's own check: every spelling of a library pi is caught; the turn's fractions, a pi that is a local
+    name or an attribute of our own objects, a library function and np.unwrap with the turn's period are not."""
+    caught = ["math.pi", "np.pi / 2", "numpy.pi", "cmath.pi", "sp.pi", "sympy.pi", "sp.S.Pi", "mp.pi", "mpmath.mp.pi",
+              "scipy.constants.pi", "constants.pi", "x * math.pi ** 3", "from math import pi",
+              "from numpy import pi as PI", "from scipy.constants import pi", "from mpmath import pi",
+              "from sympy import pi, sqrt", "3.14159", "3.141592653589793", "np.unwrap(x)", "numpy.unwrap(x, axis=0)"]
+    missed = ["turn() / 2", "A.half_turn()", "A.turn_exact() / 2", "self.pi", "pts.pi", "pi = pts[i]",
+              "math.degrees(x)", "np.unwrap(x, period=A.turn())", "3.0", "0.25", "from physics.alphabet import turn"]
+
+    def hits(src: str) -> bool:
+        return any(pi_spelling(n) for n in ast.walk(ast.parse(src)))
+    assert all(hits(e) for e in caught), [e for e in caught if not hits(e)]
+    assert not any(hits(e) for e in missed), [e for e in missed if hits(e)]
+
+
+def test_no_pi_in_the_package() -> None:
+    """Every pi of the package is a fraction of the one turn (alphabet.turn, half_turn, turn_exact): none is a
+    library's."""
+    pkg, _ = library_pis()
+    assert pkg == [], "\n".join(pkg)
+
+
+def test_every_pi_in_the_tests_is_a_papers() -> None:
+    """A test keeps a library pi only where it compares with an outside formula as written in a paper: its line carries
+    the mark and stands in PAPERS_PI with its reason; no entry is stale."""
+    _, tst = library_pis()
+    keys = {h.split(":", 1)[0] + ": " + h.split(": ", 1)[1] for h in tst}
+    unmarked = [h for h in tst if PAPERS_PI_MARK not in h]
+    unlisted = sorted(k for k in keys if k not in PAPERS_PI)
+    stale = sorted(k for k in PAPERS_PI if k not in keys)
+    assert unmarked == [] and unlisted == [] and stale == [], "\n".join(
+        ["unmarked:"] + unmarked + ["not in PAPERS_PI:"] + unlisted + ["stale:"] + stale)
+    assert all(r.strip() for r in PAPERS_PI.values())
+
+
+def test_each_fraction_of_the_turn_is_exact() -> None:
+    """The refactor is exact: at the given each fraction of the turn the package uses is the library's pi times the
+    same fraction to the last bit (turn = 2 pi exactly, and halving is exact in floating point)."""
+    T, h = A.turn(), A.half_turn()
+    assert h == math.pi and T / 2 == math.pi
+    for k in (2, 3, 4, 6, 8, 12):
+        assert T / k == 2 * math.pi / k and T / (2 * k) == math.pi / k, k
+        assert h / k == math.pi / k, k
+    for k in (2, 3, 4, 8, 16):
+        assert k * T == 2 * k * math.pi and k * h == k * math.pi, k
+    for p in (2, 3, 4, 5):
+        assert h ** p == math.pi ** p, p
+    import sympy as sp
+    assert A.turn_exact() / 2 == sp.pi and A.half_turn_exact() == sp.pi
+    assert A.turn_atoms() == {sp.pi}
+
+
 # ---------------------------------------------------------------- the cascade
 
 def _power_laws() -> dict[str, tuple[Callable[[], float], int]]:
@@ -240,7 +379,7 @@ def _power_laws() -> dict[str, tuple[Callable[[], float], int]]:
         "horizons.thermal_share": (lambda: from_share(horizons.thermal_share(E, kappa)), -1),
         "horizons.reader_temperature": (lambda: horizons.reader_temperature(kappa), -1),
         "dictionary.horizon_mode_share": (lambda: from_share(dictionary.horizon_mode_share(E, kappa)), -1),
-        "dictionary.temperature": (lambda: float(dictionary.temperature(M)) / math.pi, -1),
+        "dictionary.temperature": (lambda: float(dictionary.temperature(M)) / A.half_turn(), -1),
         "information.consistency_table H-028 (ln 2 kappa/turn)": (hawking_bit, -1),
         "screening.strong_inverse_coupling (b0 ln/turn)":
             (lambda: screening.strong_inverse_coupling(91.0, 10.0, 0.0, thresholds=(), light=3), -1),
@@ -277,6 +416,57 @@ def test_the_cascade_every_full_turn_follows_the_one_turn() -> None:
         private.append("anomalous_moment.one_loop_modem_value")
     assert private == [], f"a private turn in: {private}"
     assert A.turn() == T0
+
+
+def _fraction_laws() -> dict[str, tuple[Callable[[], float], int]]:
+    """law -> (its value, the power of the turn it carries) for the laws whose pi is a half, a quarter or an eighth of
+    the turn (run 2598), and for one law in which the turns cancel (power 0)."""
+    import cmath as cm
+    from physics import pipeline, units
+    from physics.atoms import on_the_net
+    from physics.modem import numbers, projection, screening
+    from physics.nuclei import day_split
+    from physics.particles import pmns_guesses as G
+    from physics.spacetime import gravity, horizons, net
+    from physics.thermo import modem_information as MI
+    m = 0.4
+
+    def green_at_origin() -> float:
+        return float(gravity.net_green_box(8)[net.box(8).origin])
+    return {
+        "config mass_angle = turn/8": (lambda: config.get("mass_angle"), +1),
+        "config g = turn/8": (lambda: config.get("g"), +1),
+        "config electric_coupling = turn/8": (lambda: config.get("electric_coupling"), +1),
+        "pipeline.Viewpoint().angle_b = turn/16": (lambda: pipeline.Viewpoint().angle_b, +1),
+        "projection.lam_from_theta(0) = turn/8": (lambda: projection.lam_from_theta(0.0), +1),
+        "gravity.net_green_box: (1 - P) G = (turn/4) delta": (green_at_origin, +1),
+        "gravity.walk_turn_back_clock: the band edge m (1 + 1/N) = turn/2":
+            (lambda: m * (1 + 1 / gravity.walk_turn_back_clock(m)), +1),
+        "pmns_guesses.pdg_matrix: delta in half turns": (lambda: -cm.phase(G.pdg_matrix(0.3, 0.5, 0.02, 0.3)[0, 2]), +1),
+        "screening.pair_screening: alpha/(3 pi)": (lambda: screening.pair_screening(1e4, 1.0, 1.0, 0.01), -1),
+        "units.parsec_m: (648000/pi) au": (units.parsec_m, -1),
+        "numbers.proton_electron_ratio: 6 pi^5": (numbers.proton_electron_ratio, +5),
+        "day_split.watson_fcc: pi^-4": (day_split.watson_fcc, -4),
+        "on_the_net.watson_g0: pi^-3": (on_the_net.watson_g0, -3),
+        "horizons.area_coefficient: eta = 1/4 at any turn": (lambda: horizons.area_coefficient(Fraction(1)), 0),
+        "modem_information.hole_nats: 4 pi N^2 alpha_G": (lambda: MI.hole_nats(1e3), +1),
+    }
+
+
+def test_the_cascade_half_quarter_and_eighth_turns_follow_the_one_turn() -> None:
+    """Under config.override(turn=other) each law whose pi is a fraction of the turn moves as turn^p: the mass angle and
+    the couplings given in config as an eighth of the turn move with it (kind unchanged); the half turns of the QED
+    running, the band edge, the PMNS phase, the parsec, the Watson integrals and 6 pi^5 move as their powers; the
+    horizon's eta = 1/4 does not move (its turns cancel: T = kappa/turn against dA = pi d(A/pi))."""
+    laws = _fraction_laws()
+    T0 = A.turn()
+    other = T0 * 3 / 2
+    base = {k: f() for k, (f, _) in laws.items()}
+    with config.override(turn=other):
+        moved = {k: f() for k, (f, _) in laws.items()}
+    private = [k for k, (_, p) in laws.items() if abs(moved[k] / base[k] / (other / T0) ** p - 1) > 1e-12]
+    assert private == [], f"a private turn in: {private}"
+    assert A.turn() == T0 and config.get("mass_angle") == math.pi / 4
 
 
 def main() -> int:

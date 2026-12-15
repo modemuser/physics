@@ -25,6 +25,7 @@ from typing import Any, Iterable
 import numpy as np
 from numpy.typing import NDArray
 
+from physics import alphabet
 from physics import e8
 from physics.machine import reflect as F, tick
 from physics.modem import modulation as Mod, projection as P
@@ -113,8 +114,8 @@ def areal_radius_from_clock(M: Fraction, N: Fraction) -> Fraction:
 
 
 def sphere_area_at_depth(M: float, y: float) -> float:
-    """A = 4 pi R^2 = 16 pi M^2/(1 - e^{-4y})^2 at the lens depth y (N = e^{-2y})."""
-    return 16 * math.pi * M * M / math.expm1(-4 * y) ** 2
+    """A = 4 pi R^2 = 16 pi M^2/(1 - e^{-4y})^2 at the lens depth y (N = e^{-2y}); 16 pi is eight turns."""
+    return 8 * alphabet.turn() * M * M / math.expm1(-4 * y) ** 2
 
 
 # ---- information -----------------------------------------------------------------------------------------------------
@@ -168,10 +169,10 @@ def holons_nats(N: float) -> float:
 
 
 def hole_nats(N: float) -> float:
-    """A hole of N protons' mass: S = 4 pi N^2 alpha_G nats (alpha_G read at the hinge)."""
-    return 4 * math.pi * N * N * float(P.gravitational_coupling(HINGE_U))
+    """A hole of N protons' mass: S = 4 pi N^2 alpha_G nats (alpha_G read at the hinge); 4 pi is two turns."""
+    return 2 * alphabet.turn() * N * N * float(P.gravitational_coupling(HINGE_U))
 
 
 def holons_hole_crossing() -> float:
     """N* = ln 240/(4 pi alpha_G): where the hole of N holons' mass holds as much as the holons."""
-    return math.log(len(ROOTS)) / (4 * math.pi * float(P.gravitational_coupling(HINGE_U)))
+    return math.log(len(ROOTS)) / (2 * alphabet.turn() * float(P.gravitational_coupling(HINGE_U)))

@@ -23,6 +23,7 @@ from math import gcd
 
 import sympy as sp
 
+from physics import alphabet
 from physics.e8 import series as S
 
 
@@ -88,7 +89,8 @@ def adjacency(n: int) -> sp.Matrix:
 
 
 def largest_eigenvalue(n: int) -> sp.Expr:
-    """the largest eigenvalue of E_n's diagram, exact: 2 cos(pi/h) of its largest component (h its Coxeter number)"""
+    """the largest eigenvalue of E_n's diagram, exact: 2 cos(pi/h) of its largest component (h its Coxeter number);
+    pi/h is the turn over 2h, the half turn of the Coxeter element's angle turn/h"""
     x = sp.symbols("x")
     p = sp.Poly(adjacency(n).charpoly(x).as_expr(), x)
     best = None
@@ -97,10 +99,11 @@ def largest_eigenvalue(n: int) -> sp.Expr:
         if best is None or sp.re(r) > sp.re(best[0]):
             best = (r, f)
     r, f = best
+    half = alphabet.half_turn_exact()
     for h in range(2, 61):
-        cand = 2 * sp.cos(sp.pi / h)
+        cand = 2 * sp.cos(half / h)
         if abs(float(cand) - float(sp.re(r))) < 1e-12 and sp.rem(f, sp.minimal_polynomial(cand, x), x) == 0:
-            return sp.nsimplify(sp.radsimp(sp.cos(sp.pi / h).rewrite(sp.sqrt)) * 2) if h in (3, 4, 5, 6, 8, 10, 12) else cand
+            return sp.nsimplify(sp.radsimp(sp.cos(half / h).rewrite(sp.sqrt)) * 2) if h in (3, 4, 5, 6, 8, 10, 12) else cand
     return sp.re(r)
 
 

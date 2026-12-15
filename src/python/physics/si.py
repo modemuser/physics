@@ -15,7 +15,7 @@ from math import prod
 from physics import alphabet, codata
 from physics.units import *  # noqa: F401,F403  (the pure part, importable from here)
 from physics.units import (_JOULE, _LENGTH, _MASS, _TIME, _apply, _det, _in_span, _inverse, _mul, _rows,  # noqa: F401
-                           AU_M, CODATA_NAME, JULIAN_YEAR_S, MPC_M, PARSEC_M, PREFIX, to_standard)
+                           AU_M, CODATA_NAME, JULIAN_YEAR_S, PREFIX, mpc_m, parsec_m, to_standard)
 
 
 def value(name: str) -> float:
@@ -63,7 +63,7 @@ def _named() -> tuple:
         ("a_0", (q("Bohr radius"), _LENGTH)),
         ("kg", (1.0, _MASS)), ("u", (q("atomic mass constant"), _MASS)), ("m_e", (q("electron mass"), _MASS)),
         ("s", (1.0, _TIME)), ("julian_year", (JULIAN_YEAR_S, _TIME)),
-        ("AU", (AU_M, _LENGTH)), ("pc", (PARSEC_M, _LENGTH)), ("Mpc", (MPC_M, _LENGTH)),
+        ("AU", (AU_M, _LENGTH)), ("pc", (parsec_m(), _LENGTH)), ("Mpc", (mpc_m(), _LENGTH)),
     )
 
 

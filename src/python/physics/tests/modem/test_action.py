@@ -15,7 +15,7 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics import codata, e8
+from physics import alphabet, codata, e8
 from physics.alphabet import BETH, DALETH, GIMEL
 from physics.e8 import series as S
 from physics.machine import reflect, tick
@@ -40,8 +40,9 @@ def test_each_storey_clock_turns_whole_turns_a_period() -> None:
         assert S.inertia(n) == (n, 0, 0)                     # positive definite: no space beside
         # the eigenvalues really are exp(2 pi i m/h): the characteristic polynomial is prod (x - zeta^m)
         C = np.array(S.coxeter_exact(n).tolist(), dtype=float)
-        ev = sorted(np.angle(np.linalg.eigvals(C)) % (2 * math.pi))
-        want = sorted((2 * math.pi * m / h) % (2 * math.pi) for m in ms)
+        T = alphabet.turn()
+        ev = sorted(np.angle(np.linalg.eigvals(C)) % T)
+        want = sorted((T * m / h) % T for m in ms)
         assert max(abs(a - b) for a, b in zip(ev, want)) < 1e-9, n
     assert A.storey_turns(8)[0] == DALETH                    # the day is E8's period
 
@@ -124,19 +125,20 @@ def test_on_the_screen_a_step_and_a_link_are_phases_of_period_one_turn() -> None
     and the momentum a link are angles, defined up to one full turn: E = hbar omega, p = hbar k with hbar = 1 and
     h = 2 pi hbar the period. CODATA: h/hbar = 2 pi."""
     rng = np.random.default_rng(2533)
+    T = alphabet.turn()
     for _ in range(200):
-        a, b, c, nu = rng.uniform(-math.pi, math.pi, 4)
+        a, b, c, nu = rng.uniform(-T / 2, T / 2, 4)
         F0 = walk.law_F(a, b, c, nu)
-        for shift in ((2 * math.pi, 0, 0, 0), (0, 2 * math.pi, 0, 0), (0, 0, 2 * math.pi, 0), (0, 0, 0, 2 * math.pi)):
+        for shift in ((T, 0, 0, 0), (0, T, 0, 0), (0, 0, T, 0), (0, 0, 0, T)):
             assert math.isclose(walk.law_F(a + shift[0], b + shift[1], c + shift[2], nu + shift[3]), F0, abs_tol=1e-12)
         k = np.array([2 * a, 2 * b, 2 * c])
         V = walk.tick(k)
         assert np.allclose(V @ V.T, np.eye(V.shape[0]), atol=1e-12)
         assert np.allclose(np.abs(np.linalg.eigvals(V)), 1, atol=1e-9)
-        assert np.allclose(walk.tick(k + np.array([4 * math.pi, 0, 0])), V, atol=1e-12)
-        assert np.allclose(walk.tick(k + np.array([2 * math.pi, 0, 0])), -V, atol=1e-12)
+        assert np.allclose(walk.tick(k + np.array([2 * T, 0, 0])), V, atol=1e-12)
+        assert np.allclose(walk.tick(k + np.array([T, 0, 0])), -V, atol=1e-12)
     h, hbar = codata.value("Planck constant")[0], codata.value("reduced Planck constant")[0]
-    assert math.isclose(h / hbar, 2 * math.pi, rel_tol=1e-9)
+    assert math.isclose(h / hbar, 2 * math.pi, rel_tol=1e-9)     # the paper's pi
 
 
 # ---- the lens: the circular levels hold n quanta -------------------------------------------------------------------------

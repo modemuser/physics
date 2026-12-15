@@ -25,6 +25,8 @@ from functools import lru_cache
 import numpy as np
 from scipy.linalg import solve_banded
 
+from physics import alphabet
+
 
 def _grid(r_min: float = 1e-9, r_max: float = 80.0, n: int = 40000):
     x = np.linspace(math.log(r_min), math.log(r_max), n)
@@ -66,7 +68,8 @@ def screening_slope(alpha: float) -> float:
     """c in Delta alpha(-q^2) = c alpha q^2/(pi m^2) for a static field (space-like q^2 = -s), from the package's
     one-loop screening at small time-like s (a Richardson step at s = 1e-3; smaller s loses digits to cancellation)"""
     from physics.modem.screening import pair_screening
-    g = lambda s: pair_screening(s, 1.0, 1.0, alpha) / (alpha / math.pi * s)
+    half = alphabet.half_turn()                          # pi, the half turn
+    g = lambda s: pair_screening(s, 1.0, 1.0, alpha) / (alpha / half * s)
     return -(2 * g(1e-3) - g(2e-3))
 
 
@@ -82,5 +85,5 @@ def lamb_shift_s(n: int, Z: int, alpha: float, m: float, mu: float, ln_k0: float
         assert n == 1, "Bethe's logarithm is computed for 1s only so far"
         ln_k0 = bethe_log_1s()
     za = Z * alpha
-    pre = 4 * alpha * za**4 * mu**3 / (3 * math.pi * n**3 * m * m)
+    pre = 4 * alpha * za**4 * mu**3 / (3 * alphabet.half_turn() * n**3 * m * m)     # pi, the half turn
     return pre * (math.log(1 / za**2) - ln_k0 + 5.0 / 6 + screening_share(alpha))

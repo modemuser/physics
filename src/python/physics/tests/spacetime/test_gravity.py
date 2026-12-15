@@ -8,7 +8,7 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics import e8, observer, particles as P
+from physics import alphabet, e8, observer, particles as P
 from physics.machine import reflect as F, tick
 from physics.modem import lens, modulation as M, momentum as Mm
 from physics.modem.places import Places
@@ -93,8 +93,9 @@ def test_CRY_NEW_263_gravity_on_the_four_link_screen() -> None:
     lat = net.box(32)
     g_box = gravity.net_green_box(32)
     residual = g_box - lat.hop @ g_box
-    expected = (math.pi / 2.0) * (-1.0 / lat.n) * np.ones(lat.n)
-    expected[lat.origin] += math.pi / 2.0
+    quarter = alphabet.turn() / 4                        # pi/2, the quarter turn
+    expected = quarter * (-1.0 / lat.n) * np.ones(lat.n)
+    expected[lat.origin] += quarter
     assert np.max(np.abs(residual - expected)) < 1e-12
 
     M_val = 0.2
@@ -212,12 +213,13 @@ def test_CRY_NEW_273_gravity_quantum_walk_fall() -> None:
         v_fd = 2.0 * (D.walk_omega(m_val, kx + h, 0.0, 0.0) - D.walk_omega(m_val, kx - h, 0.0, 0.0)) / (2.0 * h)
         assert abs(v_fd ** 2 - gravity.walk_fall_speed_sq(m_val, n0, n_val)) < 1e-9
 
+    half = alphabet.half_turn()                          # the band edge, a half turn
     for m_val in (0.1, 0.4, 1.0):
         n_turn = gravity.walk_turn_back_clock(m_val, 1.0)
-        assert abs(n_turn - m_val / (math.pi - m_val)) < 1e-15
+        assert abs(n_turn - m_val / (half - m_val)) < 1e-15
         assert abs(gravity.walk_fall_speed_sq(m_val, 1.0, n_turn)) < 1e-14
         u_turn = gravity.walk_turn_back_u(m_val)
-        assert abs(u_turn - (1.0 - 2.0 * m_val / math.pi)) < 1e-15
+        assert abs(u_turn - (1.0 - 2.0 * m_val / half)) < 1e-15
         assert 0.0 < u_turn < 1.0
 
 
@@ -245,12 +247,13 @@ def test_CRY_NEW_274_gravity_statistical_horizon() -> None:
     M_s, R_s = sp.symbols("M R", positive=True)
     n2 = 1 - 2 * M_s / R_s
     kappa_s = sp.diff(n2, R_s).subs(R_s, 2 * M_s) / 2
-    area_s = 4 * sp.pi * (2 * M_s) ** 2
-    t_h = kappa_s / (2 * sp.pi)
+    h = alphabet.half_turn_exact()                       # pi, the half turn
+    area_s = 4 * h * (2 * M_s) ** 2
+    t_h = kappa_s / (2 * h)
     s_s = sp.integrate(1 / t_h, (M_s, 0, M_s))
     assert sp.simplify(kappa_s - 1 / (4 * M_s)) == 0
-    assert sp.simplify(area_s - 16 * sp.pi * M_s ** 2) == 0
-    assert sp.simplify(t_h - 1 / (8 * sp.pi * M_s)) == 0
+    assert sp.simplify(area_s - 16 * h * M_s ** 2) == 0
+    assert sp.simplify(t_h - 1 / (8 * h * M_s)) == 0
     assert sp.simplify(s_s - area_s / 4) == 0
 
     for M_f in (Fraction(1), Fraction(3), Fraction(5, 2)):
@@ -294,8 +297,9 @@ def test_the_horizon_is_where_the_inversion_meets_itself() -> None:
         assert gravity.clock(M, M / 2) == 0
         assert gravity.horizon_entropy_over_pi(M) == (2 * M) ** 2          # S/pi = R^2 = A/(4 pi)
     aG = P.gravitational_coupling(Fraction(-1, 4))
-    S = lambda N: 4 * math.pi * N * N * float(aG)
-    assert abs(S(2 ** 63.5 / math.sqrt(4 * math.pi)) - 1) < 1e-12
+    T = alphabet.turn()                                  # 4 pi, two turns
+    S = lambda N: 2 * T * N * N * float(aG)
+    assert abs(S(2 ** 63.5 / math.sqrt(2 * T)) - 1) < 1e-12
 
 
 def main() -> int:

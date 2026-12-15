@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import math
 
+from physics import alphabet
 from physics.quantum import spin
 
 SLOW: list[str] = []
@@ -63,7 +64,7 @@ def test_CRY_NEW_33_quarter_turn_sign_and_eigenvalues() -> None:
 
 def test_CRY_NEW_32_small_m_fine_structure_and_way_s() -> None:
     """Fast smoke check: way V walk/Dirac drops toward 1 from m=pi/4 to m=0.2; way S flips sign."""
-    p_pi4 = spin.solve_walk_fine_structure(0.3, math.pi / 4.0, 74, n_max=10, way="V", all_sectors=False)
+    p_pi4 = spin.solve_walk_fine_structure(0.3, alphabet.turn() / 8, 74, n_max=10, way="V", all_sectors=False)     # m = pi/4, an eighth turn
     p_020 = spin.solve_walk_fine_structure(0.3, 0.2, 362, n_max=10, way="V", all_sectors=False)
     p_ways = spin.solve_walk_fine_structure(0.3, 0.3, 238, n_max=10, way="S", all_sectors=False)
 
@@ -81,7 +82,7 @@ def test_the_1s_alone_in_its_mirror_sector_is_the_full_solves_1s() -> None:
     """Run 2593. The three mirrors commute with the walk and the kernel, and their product is inversion,
     s_x s_y s_z = (-1)^l: the sector (+,+,+) holds one copy of the 1s as its lowest root. Solved there alone, with the
     free walk's resolvent (T + E_b)^-1 as LOBPCG's preconditioner, E_1s is the full two-sector solve's, in way V and way S."""
-    for alpha, m, L, way in ((0.3, math.pi / 4.0, 74, "V"), (0.3, 0.3, 238, "S")):
+    for alpha, m, L, way in ((0.3, alphabet.turn() / 8, 74, "V"), (0.3, 0.3, 238, "S")):
         fast = spin.solve_walk_1s(alpha, m, L, n_max=8, way=way)
         full = spin.solve_walk_fine_structure(alpha, m, L, n_max=8, way=way, all_sectors=False).e_1s
         assert abs(fast / full - 1.0) < 1e-9, (way, fast, full)

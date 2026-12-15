@@ -124,20 +124,21 @@ def area_coefficient(M: Fraction) -> float:
     """eta from the first law dM = T d(eta A), T = hawking_temperature(M): eta = 1/(T dA/dM). A/pi is quadratic in M,
     so the central difference of the exact A/pi is exact."""
     h = Fraction(1, 10 ** 3)
-    dA = math.pi * float((area_over_pi(M + h) - area_over_pi(M - h)) / (2 * h))
+    dA = alphabet.half_turn() * float((area_over_pi(M + h) - area_over_pi(M - h)) / (2 * h))     # pi, the half turn
     return 1 / (hawking_temperature(M) * dA)
 
 
 def de_sitter_entropy(H: float, G: float, hbar: float, c: float) -> float:
-    """S/k_B = eta A/l_P^2 at the cosmological horizon R = c/H, A = 4 pi R^2, l_P^2 = hbar G/c^3."""
+    """S/k_B = eta A/l_P^2 at the cosmological horizon R = c/H, A = 4 pi R^2 (two turns R^2), l_P^2 = hbar G/c^3."""
     R = c / H
-    return area_coefficient(Fraction(1)) * 4 * math.pi * R * R / (hbar * G / c ** 3)
+    return area_coefficient(Fraction(1)) * 2 * alphabet.turn() * R * R / (hbar * G / c ** 3)
 
 
 def hole_entropy_of_count(alpha_G: float | Fraction) -> float:
-    """S/k_B of a hole of N = cosmos.count(alpha_G) proton masses: eta A/l_P^2 = 16 pi eta N^2 alpha_G."""
+    """S/k_B of a hole of N = cosmos.count(alpha_G) proton masses: eta A/l_P^2 = 16 pi eta N^2 alpha_G (16 pi: eight
+    turns, the sphere's two turns times A = 4 R^2 at R = 2M)."""
     N = cosmos.count(alpha_G)
-    return 4 * 4 * math.pi * area_coefficient(Fraction(1)) * N * N * float(alpha_G)
+    return 4 * 2 * alphabet.turn() * area_coefficient(Fraction(1)) * N * N * float(alpha_G)
 
 
 # ---------------------------------------------------------------- the modem both ways

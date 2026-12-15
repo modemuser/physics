@@ -181,9 +181,10 @@ def walk_green_sum(L: int, n_steps: int, symmetric: bool = True) -> NDArray[np.f
     For n_steps <= 120, propagates literally step by step in real space on the BCC links
     (using 0.5 weight on the final step n_steps so bipartite (-1)^n oscillations cancel cleanly).
     For larger n_steps, evaluates the exact spectral geometric sum of the same series in Fourier space.
-    Normalized by (pi / 2) so the infinite-volume limit behaves as 1 / r far out.
+    Normalized by (pi / 2), a quarter turn, so the infinite-volume limit behaves as 1 / r far out.
     """
     lat = box(L)
+    T = alphabet.turn()
     inv_n = 1.0 / float(lat.n)
     if n_steps <= 120:
         steps = _SYM_STEPS if symmetric else _FWD_STEPS
@@ -201,9 +202,9 @@ def walk_green_sum(L: int, n_steps: int, symmetric: bool = True) -> NDArray[np.f
                 nxt += cur[lat.place_at[nx, ny, nz]]
             cur = nxt / d
         acc += 0.5 * (cur - inv_n)
-        return (math.pi / 2.0) * acc
+        return (T / 4) * acc
 
-    q = alphabet.turn() * np.fft.fftfreq(lat.L)
+    q = T * np.fft.fftfreq(lat.L)
     if symmetric:
         lam = np.cos(q)[:, None, None] * np.cos(q)[None, :, None] * np.cos(q)[None, None, :]
         lam_c = lam.astype(np.complex128)
@@ -227,7 +228,7 @@ def walk_green_sum(L: int, n_steps: int, symmetric: bool = True) -> NDArray[np.f
     s_k[anti_mode] = 0.5 if (n_steps % 2 == 0) else -0.5
     s_k[gen_mode] = (1.0 - lam_c[gen_mode] ** n_steps) / (1.0 - lam_c[gen_mode]) + 0.5 * (lam_c[gen_mode] ** n_steps)
     grid_real = np.fft.ifftn(s_k).real
-    return (math.pi / 2.0) * grid_real[lat.xs, lat.ys, lat.zs].copy()
+    return (T / 4) * grid_real[lat.xs, lat.ys, lat.zs].copy()
 
 
 @lru_cache(maxsize=4)
@@ -293,13 +294,14 @@ def analyze_potential_from_structure(L: int = 40, alpha: float | None = None) ->
     g_sym_30_real = walk_green_sum(L, 30, symmetric=True)
     g_sym_100_real = walk_green_sum(L, 100, symmetric=True)
     # Also verify exact spectral vs step-by-step at N = 30 directly
-    q = alphabet.turn() * np.fft.fftfreq(lat.L)
+    T = alphabet.turn()                                  # pi/2 below is a quarter turn, pi a half turn
+    q = T * np.fft.fftfreq(lat.L)
     lam_sym = np.cos(q)[:, None, None] * np.cos(q)[None, :, None] * np.cos(q)[None, None, :]
     s30_k = np.zeros_like(lam_sym, dtype=np.float64)
     gen = (np.abs(lam_sym - 1.0) >= 1e-12) & (np.abs(lam_sym + 1.0) >= 1e-12)
     s30_k[np.abs(lam_sym + 1.0) < 1e-12] = 0.5
     s30_k[gen] = (1.0 - lam_sym[gen] ** 30) / (1.0 - lam_sym[gen]) + 0.5 * (lam_sym[gen] ** 30)
-    g_sym_30_spec = (math.pi / 2.0) * np.fft.ifftn(s30_k).real[lat.xs, lat.ys, lat.zs]
+    g_sym_30_spec = (T / 4) * np.fft.ifftn(s30_k).real[lat.xs, lat.ys, lat.zs]
     real_vs_spectral_diff_30 = float(np.max(np.abs(g_sym_30_real - g_sym_30_spec)))
 
     # Converged infinite-box walk Green function G(x) vs pi * on_the_net.kernel_table K(r)
@@ -309,8 +311,8 @@ def analyze_potential_from_structure(L: int = 40, alpha: float | None = None) ->
     dy = np.abs(lat.sy)
     dz = np.abs(lat.sz)
     inside = (dx < n_atom) & (dy < n_atom) & (dz < n_atom)
-    k_pi = math.pi / np.maximum(lat.r, 1.0)
-    k_pi[inside] = math.pi * kinf_atom[dx[inside], dy[inside], dz[inside]]
+    k_pi = (T / 2) / np.maximum(lat.r, 1.0)
+    k_pi[inside] = (T / 2) * kinf_atom[dx[inside], dy[inside], dz[inside]]
 
     max_abs_diff_vs_kernel = float(np.max(np.abs(g_inf - k_pi)))
     max_rel_diff_vs_kernel = float(np.max(np.abs(g_inf - k_pi) / np.maximum(k_pi, 1e-12)))
@@ -359,7 +361,7 @@ def analyze_potential_from_structure(L: int = 40, alpha: float | None = None) ->
         "g_sym_100_origin_raw": float(g_sym_100_real[lat.origin]),
         "G_origin": float(g_inf[lat.origin]),
         "pi_K_origin": float(k_pi[lat.origin]),
-        "watson_pi_over_2": float(on_the_net.G0 * math.pi / 2.0),
+        "watson_pi_over_2": float(on_the_net.watson_g0() * (T / 2) / 2.0),
         "max_abs_diff_vs_pi_K": max_abs_diff_vs_kernel,
         "max_rel_diff_vs_pi_K": max_rel_diff_vs_kernel,
         "V_origin": float(v_pot[lat.origin]),
@@ -711,7 +713,7 @@ def wick_rotation_check(
         ov = complex(np.vdot(psi_fk_1s, psi))
         phase_angles.append(float(np.angle(ov)))
 
-    unwrapped = np.unwrap(np.asarray(phase_angles, dtype=np.float64))
+    unwrapped = np.unwrap(np.asarray(phase_angles, dtype=np.float64), period=alphabet.turn())
     times = np.arange(1, int(n_steps) + 1, dtype=np.float64) * dt
     slope, _intercept = np.polyfit(times, unwrapped, 1)
     e_phase_rate = -float(slope)

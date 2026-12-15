@@ -31,7 +31,7 @@ from fractions import Fraction
 from functools import lru_cache
 from typing import Any, Callable
 
-from physics import codata, observer, quantum, si
+from physics import alphabet, codata, observer, quantum, si
 from physics.modem import projection, unification
 from physics.nuclei import few_body, nucleon_views
 from physics.particles import hadrons, kinematics, masses, measured as PM
@@ -144,7 +144,7 @@ def _proton_lifetime(i: int, j: int) -> float:
 def _w_mass_from_fermi() -> float:
     """m_W = sqrt(pi alpha_W/(sqrt2 G_F)), tree level, alpha_W = 1/day, G_F from CODATA, in GeV."""
     g_f = codata.value("Fermi coupling constant")[0]
-    return math.sqrt(math.pi * float(projection.weak_coupling()) / (math.sqrt(2) * g_f))
+    return math.sqrt(alphabet.half_turn() * float(projection.weak_coupling()) / (math.sqrt(2) * g_f))     # pi, the half turn
 
 
 def _z_mass_from_fermi() -> float:

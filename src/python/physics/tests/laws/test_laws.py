@@ -16,6 +16,7 @@ from typing import Any, Sequence
 import numpy as np
 from numpy.typing import NDArray
 
+from physics import alphabet
 from physics.modem import dictionary
 from physics import e8
 from physics.spacetime import gravity
@@ -413,7 +414,8 @@ def test_CRY_097_bells_value_two_sqrt_two():
 proved in Lean: Reached/CheapRebases.tower_tsirelson, Reached/CheapRebases.tsirelson_vec, Physics/SpaceTime/BellOnThePair.bell_on_the_pair, Physics/SpaceTime/BellOnThePair.chsh_two_sqrt_two
 Tested: For psi = (e0 x e0 + e1 x e1)/sqrt 2 on the rebit pair: |<psi, (AB + AB' + A'B - A'B') psi>| <= 2 sqrt 2 for all symmetric involutions (random draws on R^2 and R^4), with equality at (0, pi/4, pi/8, -pi/8).
     """
-    assert abs(quantum.chsh(0, math.pi / 4, math.pi / 8, -math.pi / 8) - 2 * math.sqrt(2)) < 1e-12
+    eighth = alphabet.turn() / 8                         # Tsirelson's settings: an eighth of the turn, and half of it
+    assert abs(quantum.chsh(0, eighth, eighth / 2, -eighth / 2) - 2 * math.sqrt(2)) < 1e-12
     for d in (2, 4):
         assert quantum.max_chsh_random(d, trials=500, seed=40 + d) <= 2 * math.sqrt(2) + 1e-9
 
@@ -443,7 +445,8 @@ Tested: A(a) = cos 2a Z + sin 2a J Z has A(a)^2 = 1 and A(a) = R(a) Z R(-a), R(a
         assert abs(quantum.correlation(a, b) - math.cos(2 * (a - b))) < 1e-12
     assert _allclose((np.kron(J, np.eye(2)) + np.kron(np.eye(2), J)) @ quantum.PSI, 0)
     assert quantum.local_bound() == 2
-    assert abs(quantum.chsh(0, math.pi / 4, math.pi / 8, -math.pi / 8) - 2 * math.sqrt(2)) < 1e-12
+    eighth = alphabet.turn() / 8                         # Tsirelson's settings: an eighth of the turn, and half of it
+    assert abs(quantum.chsh(0, eighth, eighth / 2, -eighth / 2) - 2 * math.sqrt(2)) < 1e-12
 
 
 def test_CRY_102_no_cloning():
@@ -514,8 +517,9 @@ Tested: The advance per revolution of the shares' geodesics obeys 0 <= Delta phi
     M = 1.0
     for p, e in ((1000.0, 0.1), (500.0, 0.3), (200.0, 0.7)):
         d = gravity.perihelion_shift(M, p, e=e, h=2e-3)
-        ex = 6 * math.pi * M / p
-        assert 0 <= d - ex <= 128 * math.pi * (M / p) ** 2 / math.sqrt(1 - 2 * (3 + e) * M / p)
+        T = alphabet.turn()
+        ex = 3 * T * M / p                               # 6 pi M/p: three turns M/p
+        assert 0 <= d - ex <= 64 * T * (M / p) ** 2 / math.sqrt(1 - 2 * (3 + e) * M / p)
 
 
 def test_CRY_145_energy_rest_and_mass_shell():
@@ -679,7 +683,8 @@ Tested: The turns L_x, L_y, L_z of the links square to -1 and anticommute; the h
     assert _allclose(Lx @ Ly + Ly @ Lx, 0) and _allclose(Lx @ Ly, Lz)
     def Fx(al: float) -> NDArray[np.float64]:
         return math.cos(al) * np.eye(4) - math.sin(al) * Lx
-    assert _allclose(Fx(math.pi), -np.eye(4)) and _allclose(Fx(2 * math.pi), np.eye(4))
+    T = alphabet.turn()                                  # the hop's half turn is -1, its full turn 1: spin 1/2
+    assert _allclose(Fx(T / 2), -np.eye(4)) and _allclose(Fx(T), np.eye(4))
     for a_, b_ in ((0.3, 1.1), (2.0, -0.7)):
         assert _allclose(Fx(a_) @ Fx(b_), Fx(a_ + b_))
     for al in (0.3, 1.0):
@@ -691,7 +696,7 @@ Tested: The turns L_x, L_y, L_z of the links square to -1 and anticommute; the h
         return (np.eye(2) + math.cos(th) * Mz + math.sin(th) * Mx) / 2
     for th in (0.4, 1.3, 2.5):
         assert _allclose(P(th) @ P(0) @ P(th), math.cos(th / 2) ** 2 * P(th))
-    Pz, Px = P(0), P(math.pi / 2)
+    Pz, Px = P(0), P(T / 4)
     assert _allclose(Pz @ Px @ Pz @ Px @ Pz, Pz / 4)
 
 

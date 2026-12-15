@@ -9,6 +9,7 @@ import math
 import sys
 from fractions import Fraction
 
+from physics import alphabet
 from physics.particles import measured as M
 from physics.particles import quark_angle as K
 
@@ -59,7 +60,7 @@ def test_measured_triples() -> None:
     assert abs(t.delta - 2 / 9) < t.delta_err, t
     for name in K.TRIPLES:
         t = K.triple(name)
-        assert 0 <= t.delta <= math.pi / 3 and t.delta_err > 0 and t.r_err > 0, t
+        assert 0 <= t.delta <= alphabet.turn() / 6 and t.delta_err > 0 and t.r_err > 0, t
         assert math.isclose(t.Q, (1 + t.r ** 2) / 3, rel_tol=1e-12)
 
 

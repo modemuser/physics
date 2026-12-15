@@ -14,6 +14,7 @@ from fractions import Fraction
 
 import numpy as np
 
+from physics import alphabet
 from physics.alphabet import DALETH as DAY
 from physics.particles import masses as Ms
 from physics.particles import measured as M
@@ -56,7 +57,7 @@ def test_the_family_cycle_and_the_ring_reflection_are_symmetries_of_it() -> None
     assert np.allclose(np.linalg.matrix_power(C, N), np.eye(N))
     F = T.fourier_basis()
     assert np.allclose(F.conj().T @ F, np.eye(N))
-    w = np.exp(-2j * np.pi / N)
+    w = np.exp(-1j * alphabet.turn() / N)
     for k in range(N):
         assert np.allclose(C @ F[:, k], w ** k * F[:, k])
 
@@ -76,7 +77,7 @@ def test_tribimaximal_is_the_cycle_against_the_klein_split_with_the_zero_on_the_
     assert np.allclose(np.abs(G.left_matrices()["TBM"]) ** 2, tbm, atol=1e-12)
     # the other splits of the even plane: the split along the symmetric mode gives theta12 = 0 (no mixing of the e)
     assert math.isclose(T.even_split_s12(0), 1 / N, abs_tol=1e-12)
-    assert math.isclose(min(T.even_split_s12(a) for a in np.linspace(0, math.pi, 181)), 0, abs_tol=1e-3)
+    assert math.isclose(min(T.even_split_s12(a) for a in np.linspace(0, alphabet.half_turn(), 181)), 0, abs_tol=1e-3)
 
 
 def test_the_package_own_type_one_neutrino_table_is_not_tribimaximal() -> None:
@@ -154,7 +155,7 @@ def test_the_angles_phase_and_jarlskog() -> None:
     """sin^2 theta13 = sin^2(2 pi/DAY)/2, sin^2 theta23 = 1/(2 cos^2 theta13), sin^2 theta12 = 0.2979,
     delta = 1.563 pi, J = -0.0322; pulls against the normal and the inverted ordering."""
     a = G.angles(T.guess_matrix())
-    t = math.sin(2 * math.pi / DAY) ** 2
+    t = math.sin(alphabet.turn() / DAY) ** 2
     assert math.isclose(a["s13"], t / 2, rel_tol=1e-12)
     assert math.isclose(a["s23"], 1 / (2 * (1 - a["s13"])), rel_tol=1e-12)
     assert abs(a["s12"] - 0.2979) < 1e-4 and abs(a["delta"] - 1.5632) < 1e-4
@@ -172,7 +173,7 @@ def test_the_row_the_turn_leaves_is_one_sixth_one_third_one_half() -> None:
     U = T.guess_matrix()
     assert np.allclose(np.abs(U[1]) ** 2, [1 / (2 * N), 1 / N, 1 / 2], atol=1e-12)
     a = G.angles(U)
-    assert math.isclose(math.cos(math.pi * a["delta"]), T.sum_rule_cos_delta(a["s12"], a["s23"], a["s13"]),
+    assert math.isclose(math.cos(alphabet.half_turn() * a["delta"]), T.sum_rule_cos_delta(a["s12"], a["s23"], a["s13"]),
                         abs_tol=1e-9)
     d, err = T.sum_rule_delta("normal")
     assert 1.4 < d < 1.7 and err < 0.3
@@ -197,7 +198,7 @@ def test_the_same_turn_on_the_down_quarks() -> None:
     -25 sigma from the fit; |V_ub| = |V_cb| = 0; J = 0 for every psi (one turn's phase is rephased away)."""
     for psi in (Fraction(0), Fraction(1, Ms.RING), -Fraction(1, Ms.RING)):
         V = T.quark_turn(psi)
-        assert math.isclose(abs(V[0, 1]), math.sin(2 * math.pi / DAY), rel_tol=1e-12)
+        assert math.isclose(abs(V[0, 1]), math.sin(alphabet.turn() / DAY), rel_tol=1e-12)
         assert abs(X.jarlskog(V)) < 1e-15
     p = X.pulls(T.quark_turn(Fraction(0)))
     assert -30 < p[0, 1] < -20
@@ -208,8 +209,9 @@ def test_theta12_plus_the_turn_against_a_quarter_turn() -> None:
     """theta_12 of the construction plus the turn 2 pi/DAY lies within a tenth of a degree of pi/4; the measured
     theta_12 + theta_C (theta_C = arcsin |V_us| of the fit) is 1.6 degrees above it."""
     c, m = T.complementarity()
-    assert abs(c - math.pi / 4) < math.radians(0.1)
-    assert math.radians(1) < m - math.pi / 4 < math.radians(2.5)
+    eighth = alphabet.turn() / 8                         # pi/4, an eighth of the turn
+    assert abs(c - eighth) < math.radians(0.1)
+    assert math.radians(1) < m - eighth < math.radians(2.5)
     PULLS_SEEN["complementarity"] = {"construction": math.degrees(c), "measured": math.degrees(m)}
 
 

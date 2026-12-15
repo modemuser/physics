@@ -17,6 +17,7 @@ from typing import Any
 
 import numpy as np
 
+from physics import alphabet
 from physics.modem import dictionary
 from physics import e8
 from physics.spacetime import gravity
@@ -83,7 +84,8 @@ Statement: CHSH for local variables with factorisable P(a,b|x,y,lambda) = P(a|x,
 Tested: Only the part reached: CHSH on the pair state of the rebit equals 2 sqrt 2 at (0, pi/4; pi/8, -pi/8) and the deterministic local value is at most 2. NOT tested: loopholes, settings from independent processes.
     """
     assert quantum.local_bound() == 2
-    assert abs(quantum.chsh(0, math.pi / 4, math.pi / 8, -math.pi / 8) - 2 * math.sqrt(2)) < 1e-12
+    eighth = alphabet.turn() / 8                         # Tsirelson's settings: an eighth of the turn, and half of it
+    assert abs(quantum.chsh(0, eighth, eighth / 2, -eighth / 2) - 2 * math.sqrt(2)) < 1e-12
 
 
 def test_H_011_tsirelson_bound():
@@ -246,9 +248,10 @@ Source: Margolus, Levitin, Physica D 120, 188 (1998), arXiv:quant-ph/9710043 (sn
 Statement: Orthogonalisation time tau_perp >= pi hbar/(2E), E measured above the ground state (E - E_0): at most 2E/(pi hbar) orthogonal transitions per second. N4 writes this as "(4/pi)(E/h)"; by my arithmetic 2E/(pi hbar) = 4E/h (see the end).
 Tested: Orthogonalisation time tau >= pi/(2E) (hbar = 1), E above the ground state: the two-level equal superposition of -m and +m has E = m above the ground state, its overlap vanishes first at t = pi/(2m) = the bound exactly, and never before.
     """
-    for m in (0.05, 0.3, 1.0, math.pi / 2):
+    quarter = alphabet.turn() / 4                        # pi/2, the quarter turn
+    for m in (0.05, 0.3, 1.0, quarter):
         E_above = m
-        t_bound = math.pi / (2 * E_above)
+        t_bound = quarter / E_above
         assert quantum.margolus_levitin_overlap(m, t_bound) < 1e-12
         for t in np.linspace(0.01, 0.99, 25) * t_bound:
             assert quantum.margolus_levitin_overlap(m, t) > 1e-3
@@ -268,10 +271,10 @@ Tested: Only the part reached: the surface gravity at the isotropic horizon rho 
         assert gravity.clock(M, rho) == 0
         assert dictionary.limit_sphere_area_over_pi(M) == 16 * M ** 2
         def s_fn(mm: F) -> float:
-            return math.pi * float(dictionary.limit_sphere_area_over_pi(mm)) / 4
+            return alphabet.half_turn() * float(dictionary.limit_sphere_area_over_pi(mm)) / 4
         h = F(1, 10 ** 6)
         dSdM = (s_fn(M + h) - s_fn(M - h)) / (2 * float(h))
-        T = float(kappa) / (2 * math.pi)
+        T = float(kappa) / alphabet.turn()
         assert abs(T * dSdM - 1) < 1e-6
 
 
@@ -326,7 +329,7 @@ Source: Inui, Konishi, Konno, "Localization of two-dimensional quantum walks", P
 Statement: For the Grover coin with entries +/- 1/2 on Z^2 started in |R> at the origin, the time-averaged origin probability for odd lattice size N is 1/8 + 5/(4N^2) - 2/N^3 + 5/(4N^4); as N -> infinity it is 1/2 + 3/pi^2 - 2/pi, about 0.167, for the initial state |R>; component limits R: 1/8, L: 1/8 + 2/pi^2 - 1/pi, U and D: 1/8 + 1/(2 pi^2) - 1/(2 pi) each. Initial states with no localisation: (1,1,-1,-1)/2 times a phase.
 Tested: Grover walk on Z^2 from |R> at the origin: the infinite-lattice time-averaged origin probability (from the flat bands +1 and -1) is 1/2 + 3/pi^2 - 2/pi = 0.16734; on the odd N x N torus the R component alone is 1/8 + 5/(4N^2) - 2/N^3 + 5/(4N^4) (N = 3, 5, 7; computed from the exact spectrum). Note: the registry's statement attaches the finite-N polynomial to the whole origin probability; it is the R component (limit 1/8, as the registry's own component list says).
     """
-    assert abs(net.trapping_infinite(60) - (0.5 + 3 / math.pi ** 2 - 2 / math.pi)) < 1e-4
+    assert abs(net.trapping_infinite(60) - (0.5 + 3 / math.pi ** 2 - 2 / math.pi)) < 1e-4     # the paper's pi
     for N in (3, 5, 7):
         assert abs(net.trapping_probability(N, component=0) - net.trapping_formula(N)) < 1e-9
 
@@ -382,8 +385,8 @@ Statement: Critical Ising in a magnetic field has 8 particles with masses propor
 Tested: The Perron-Frobenius eigenvector of E8's Cartan matrix, over its smallest component, equals 1, 2cos(pi/5), 2cos(pi/30), 4cos(pi/5)cos(7pi/30), 4cos(pi/5)cos(2pi/15), 4cos(pi/5)cos(pi/30), 8cos^2(pi/5)cos(7pi/30), 8cos^2(pi/5)cos(2pi/15) (to 1e-12). The m3 to m8 closed forms are the published ones for critical Ising in a field (Zamolodchikov 1989); the registry's statement is cut after m8.
     """
     c = math.cos
-    want = [1, 2 * c(math.pi / 5), 2 * c(math.pi / 30), 4 * c(math.pi / 5) * c(7 * math.pi / 30), 4 * c(math.pi / 5) * c(2 * math.pi / 15),
-            4 * c(math.pi / 5) * c(math.pi / 30), 8 * c(math.pi / 5) ** 2 * c(7 * math.pi / 30), 8 * c(math.pi / 5) ** 2 * c(2 * math.pi / 15)]
+    want = [1, 2 * c(math.pi / 5), 2 * c(math.pi / 30), 4 * c(math.pi / 5) * c(7 * math.pi / 30), 4 * c(math.pi / 5) * c(2 * math.pi / 15),     # the paper's pi
+            4 * c(math.pi / 5) * c(math.pi / 30), 8 * c(math.pi / 5) ** 2 * c(7 * math.pi / 30), 8 * c(math.pi / 5) ** 2 * c(2 * math.pi / 15)]     # the paper's pi
     got = e8.e8_mass_ratios()
     assert len(got) == 8 and all(abs(a - b) < 1e-12 for a, b in zip(got, want))
 
@@ -536,7 +539,8 @@ Statement: Quantum correlations reach CHSH 2 sqrt 2 (Tsirelson); local variables
 Tested: Quantum correlations reach CHSH 2 sqrt 2 where local variables give at most 2: on the rebit pair state of the tower's light pair, CHSH = 2 sqrt 2 at the optimal settings and 16 deterministic assignments give at most 2.
     """
     assert quantum.local_bound() == 2
-    assert abs(quantum.chsh(0, math.pi / 4, math.pi / 8, -math.pi / 8) - 2 * math.sqrt(2)) < 1e-12
+    eighth = alphabet.turn() / 8                         # Tsirelson's settings: an eighth of the turn, and half of it
+    assert abs(quantum.chsh(0, eighth, eighth / 2, -eighth / 2) - 2 * math.sqrt(2)) < 1e-12
     assert abs(quantum.correlation(0.3, 0.9) - math.cos(2 * (0.3 - 0.9))) < 1e-12
 
 
@@ -549,7 +553,7 @@ Tested: GR has PPN beta = 1: the perihelion advance per orbit of the shares' geo
     M, p = 1.0, 1000.0
     for e in (0.1, 0.3, 0.6):
         d = gravity.perihelion_shift(M, p, e=e, h=4e-3)
-        r = d / (6 * math.pi * M / p)
+        r = d / (3 * alphabet.turn() * M / p)            # 6 pi M/p: three turns M/p
         assert 1.0 <= r < 1.01 and abs(r - 7 / 6) > 0.1
 
 

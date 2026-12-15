@@ -8,7 +8,7 @@ from typing import Any
 import numpy as np
 from numpy.typing import NDArray
 
-from physics import e8, light
+from physics import alphabet, e8, light
 from physics.light import exchange, kernel
 from physics.machine import reflect
 from physics.modem.modulation import CARRIERS, brightness
@@ -148,10 +148,10 @@ def debye_continuum_ode() -> dict[str, Any]:
 
 
 def debye_screened_green_box(L: int, kappa_d: float) -> NDArray[np.float64]:
-    """Solve (1 - P + kappa_d^2/2) G_D = (pi/2) delta_0 on net.box(L) by FFT."""
+    """Solve (1 - P + kappa_d^2/2) G_D = (pi/2) delta_0 on net.box(L) by FFT; pi/2 is the quarter turn."""
     lat = net.box(L)
     lam = 1.0 - lat.symbol()
-    inv = (math.pi / 2.0) / (lam + 0.5 * float(kappa_d) ** 2)
+    inv = (alphabet.turn() / 4) / (lam + 0.5 * float(kappa_d) ** 2)
     src = np.zeros(lat.n, dtype=np.float64)
     src[lat.origin] = 1.0
     return lat.apply(inv, src)
@@ -174,7 +174,7 @@ def coulomb_potential_and_force(
     k_box = lat.apply(inv, src)
     gauss_res = float(np.max(np.abs(2.0 * (k_box - lat.hop @ k_box) - src)))
 
-    coeff = exchange.interaction(float(q1), float(q2), k=1) * float(alpha) * math.pi
+    coeff = exchange.interaction(float(q1), float(q2), k=1) * float(alpha) * alphabet.half_turn()       # pi, the half turn
     k_inf, _n_tab = kernel.walk_green_table()
     vs: list[float] = []
     fs: list[float] = []

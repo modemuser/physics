@@ -41,7 +41,8 @@ def test_the_walks_kinetic_energy_only_crosses_between_the_sublattices() -> None
     of a sector's orbits under the axis orders it keeps are its lowest levels (L = 64, a_B = 3)."""
     import math
     import numpy as np
-    m = math.pi / 4.0
+    from physics import alphabet
+    m = alphabet.turn() / 8                              # the mass angle pi/4, an eighth of the turn
     for L in (32, 48):
         for par in ("eee", "eeo", "eoe", "oee", "eoo", "oeo", "ooe", "ooo"):
             sec = kernel.build_sector(L, 0.3, m, par, -1)

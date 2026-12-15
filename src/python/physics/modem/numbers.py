@@ -13,13 +13,19 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from functools import lru_cache
 from itertools import product
 
 import numpy as np
 
+from physics import alphabet
+
 INTEGERS = tuple(range(1, 13)) + (16, 24, 30, 60, 120, 240, 248)
-IRRATIONALS = (("pi", math.pi), ("phi", (1 + math.sqrt(5)) / 2), ("e", math.e), ("sqrt2", math.sqrt(2)), ("sqrt3", math.sqrt(3)))
+IRRATIONAL_NAMES = ("pi", "phi", "e", "sqrt2", "sqrt3")
+
+
+def irrationals() -> tuple[tuple[str, float], ...]:
+    """the alphabet's irrationals (name, value), pi the half turn read once"""
+    return tuple(zip(IRRATIONAL_NAMES, (alphabet.half_turn(), (1 + math.sqrt(5)) / 2, math.e, math.sqrt(2), math.sqrt(3))))
 MAX_POWER = 5
 
 
@@ -27,13 +33,13 @@ MAX_POWER = 5
 class Expression:
     a: int
     b: int
-    powers: tuple[int, ...]       # exponents of IRRATIONALS in order
+    powers: tuple[int, ...]       # exponents of IRRATIONAL_NAMES in order
     value: float
     size: int
 
     def __str__(self) -> str:
         parts = [f"{self.a}" + (f"/{self.b}" if self.b != 1 else "")]
-        parts += [f"{n}^{p}" if p != 1 else n for (n, _), p in zip(IRRATIONALS, self.powers) if p]
+        parts += [f"{n}^{p}" if p != 1 else n for n, p in zip(IRRATIONAL_NAMES, self.powers) if p]
         return " ".join(parts)
 
 
@@ -41,13 +47,13 @@ def _size(a: int, b: int, powers: tuple[int, ...]) -> int:
     return sum(abs(p) for p in powers) + (a > 12) + (b > 12) + (b > 1)
 
 
-@lru_cache(maxsize=None)
+@alphabet.turn_cache(maxsize=None)
 def table(max_size: int = 8) -> tuple[np.ndarray, np.ndarray, tuple]:
     """(log values, sizes, keys) of every expression of size <= max_size, sorted by log value"""
-    logs = [math.log(v) for _, v in IRRATIONALS]
+    logs = [math.log(v) for _, v in irrationals()]
     vals, sizes, keys = [], [], []
     rng = range(-MAX_POWER, MAX_POWER + 1)
-    for powers in product(rng, repeat=len(IRRATIONALS)):
+    for powers in product(rng, repeat=len(IRRATIONAL_NAMES)):
         ps = sum(abs(p) for p in powers)
         if ps > max_size:
             continue
@@ -91,11 +97,11 @@ MAX_BALL_DIMENSION = 24
 
 
 def ball_volume(d: int) -> float:
-    """the unit d-ball: V_d = pi^(d/2) / Gamma(d/2 + 1); V_10 = pi^5/120"""
-    return math.pi ** (d / 2) / math.gamma(d / 2 + 1)
+    """the unit d-ball: V_d = pi^(d/2) / Gamma(d/2 + 1); V_10 = pi^5/120; pi the half turn"""
+    return alphabet.half_turn() ** (d / 2) / math.gamma(d / 2 + 1)
 
 
-@lru_cache(maxsize=None)
+@alphabet.turn_cache(maxsize=None)
 def ball_table() -> tuple[np.ndarray, np.ndarray, tuple]:
     """(log values, sizes, keys (a, b, d)) of (a/b) V_d, sorted; size = (a > 12) + (b > 12) + (b > 1)"""
     vals, sizes, keys = [], [], []
@@ -132,4 +138,4 @@ def proton_electron_ratio(places: int = 5) -> float:
     ball over the C(5, 2) = 10 slots where nucleons sit, times 6!. = 6 pi^5 = 1836.118. A count match (measured
     1836.15267, -1.9e-5; chance 1.7 per cent in the full alphabet, run 2378), not derived; the ball is the proton's
     alone (no other mass ratio is a ball, run 2379)."""
-    return (places + 1) * math.pi ** places
+    return (places + 1) * alphabet.half_turn() ** places     # pi, the half turn

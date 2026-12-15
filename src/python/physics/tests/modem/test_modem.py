@@ -9,7 +9,7 @@ import numpy as np
 
 from physics.particles import feynman
 from physics.modem import lens, modulation
-from physics import codata, si, particles
+from physics import alphabet, codata, si, particles
 from physics.e8 import ROOTS
 from physics.machine.tick import day_sum, rings
 
@@ -201,7 +201,7 @@ def test_the_screening_of_the_charge_by_pairs() -> None:
     assert abs(S.pair_screening(1e-12, 1.0, 1.0, a0)) < 1e-12
     assert abs(S.pair_screening(4 * (1 - 1e-9), 1.0, 1.0, a0) - S.pair_screening(4 * (1 + 1e-9), 1.0, 1.0, a0)) < 1e-6      # a square-root cusp
     E, m = 1e4, 1.0
-    far = a0 / (3 * math.pi) * (2 * S.mercator_distance(E, m) - 5 / 3)
+    far = a0 / (3 * alphabet.half_turn()) * (2 * S.mercator_distance(E, m) - 5 / 3)
     assert abs(S.pair_screening(E * E, m, 1.0, a0) - far) < 1e-9
     leptons = [(gev("S003"), 1.0), (gev("S004"), 1.0), (gev("S035"), 1.0), (gev("Q007"), 4 / 3)]
     assert abs(S.coupling_seen(gev("S044"), a0, leptons, 0.0276) - 128.956) < 0.001
@@ -242,7 +242,7 @@ def test_the_modems_numbers_and_their_chance() -> None:
     from physics.modem import numbers as N
     mp_me = codata.value("proton-electron mass ratio")[0]
     h = N.hits(mp_me, 2e-5)[0]
-    assert (h.a, h.b, h.powers, h.size) == (6, 1, (5, 0, 0, 0, 0), 5) and abs(h.value - 6 * math.pi ** 5) < 1e-9
+    assert (h.a, h.b, h.powers, h.size) == (6, 1, (5, 0, 0, 0, 0), 5) and abs(h.value - 6 * alphabet.half_turn() ** 5) < 1e-9
     assert abs(N.chance(mp_me, 2e-5, 5) - 0.0168) < 0.003
     assert N.hits(1 / codata.value("fine-structure constant")[0], 1e-6) == []
 
@@ -255,7 +255,7 @@ def test_the_proton_is_a_ball_over_the_ten_slots() -> None:
     from physics.nuclei import seesaws
     assert len(seesaws.all_slots()) == math.comb(5, 2) == 10
     r = N.proton_electron_ratio(5)
-    assert abs(r - 6 * math.pi ** 5) < 1e-9 and abs(r - math.factorial(6) * N.ball_volume(10)) < 1e-9
+    assert abs(r - 6 * alphabet.half_turn() ** 5) < 1e-9 and abs(r - math.factorial(6) * N.ball_volume(10)) < 1e-9
     from physics.particles import measured as M
     me, mmu, mpi = (M.mass(i).value for i in ("S003", "S004", "S008"))
     assert N.ball_hits(mmu / me, 2e-5) == [] and N.ball_hits(mpi / me, 2e-5) == []
@@ -275,9 +275,10 @@ def test_the_strong_running_is_straight_on_the_mercator() -> None:
     bends the line by 2/(3 2 pi) per e-fold (run 2392)"""
     import math
     from physics.modem import screening as Sc
-    assert abs(Sc.strong_inverse_coupling(math.e, 1.0, 5.0, [], light=0) - (5 + 11 / (2 * math.pi))) < 1e-12
-    assert abs(Sc.strong_inverse_coupling(math.e, 1.0, 5.0, []) - (5 + 9 / (2 * math.pi))) < 1e-12   # u, d, s on
-    assert abs(Sc.strong_inverse_coupling(math.e, 1.0, 5.0, [0.5, 0.7]) - (5 + (9 - 4 / 3) / (2 * math.pi))) < 1e-12
+    T = alphabet.turn()
+    assert abs(Sc.strong_inverse_coupling(math.e, 1.0, 5.0, [], light=0) - (5 + 11 / T)) < 1e-12
+    assert abs(Sc.strong_inverse_coupling(math.e, 1.0, 5.0, []) - (5 + 9 / T)) < 1e-12   # u, d, s on
+    assert abs(Sc.strong_inverse_coupling(math.e, 1.0, 5.0, [0.5, 0.7]) - (5 + (9 - 4 / 3) / T)) < 1e-12
     up = Sc.strong_inverse_coupling(100.0, 0.3, 2.0, [1.27, 4.18])
     assert abs(Sc.strong_inverse_coupling(0.3, 100.0, up, [1.27, 4.18]) - 2.0) < 1e-12
 

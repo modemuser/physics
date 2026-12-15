@@ -3,7 +3,8 @@ as D4's roots; triality; Coulomb and Avogadro on the cube."""
 from __future__ import annotations
 
 from fractions import Fraction as F
-from math import pi, sqrt
+import math
+from math import sqrt
 
 from physics import codata
 from physics import si as K
@@ -49,7 +50,7 @@ def test_coulomb_alpha_is_the_one_pure_number_charge_brings() -> None:
     assert K.pure_numbers(("c", "hbar", "G", "k_B", "e", "eps_0")) == [{"c": -1, "hbar": -1, "e": 2, "eps_0": -1}]
     e, eps0 = codata.value("elementary charge")[0], codata.value("vacuum electric permittivity")[0]
     (a, da, _), hbar, c = codata.value("fine-structure constant"), K.value("hbar"), K.value("c")
-    assert abs(e ** 2 / (4 * pi * eps0 * hbar * c) - a) < 3 * da
+    assert abs(e ** 2 / (4 * math.pi * eps0 * hbar * c) - a) < 3 * da     # the paper's pi
     assert K.charge_squared_root() == K.root("hbar")
     assert not any(K.in_dual(K.charge_times_c(F(j, 2))) for j in range(-12, 13))
 
@@ -167,7 +168,7 @@ def test_the_pure_part_is_on_the_math_side_and_the_definitions_are_exact() -> No
     from physics.spacetime import measured as planck
     assert sides.side("physics.units") == "math" and sides.side("physics.si") == "application"
     assert pdg.TO_MEV == {"eV": 1e-6, "keV": 1e-3, "MeV": 1.0, "GeV": 1e3, "TeV": 1e6}
-    assert planck.AU == units.AU_M == 149597870700.0 and planck.MPC == units.MPC_M
+    assert planck.AU == units.AU_M == 149597870700.0 and planck.mpc() == units.mpc_m()
     assert K.convert(1, "Mpc", "pc") == 1e6 and K.convert(1, "julian_year", "s") == 365.25 * 86400
     assert K.root("hbar") == units.root("hbar")
 

@@ -127,9 +127,9 @@ def net_average(lat: net.Net, p: NDArray[np.float64]) -> NDArray[np.float64]:
 
 
 def net_count(lat: net.Net, s: NDArray[np.float64], u: NDArray[np.float64]) -> float:
-    """The one count s.U + U.K.U/2 with K = -(1 - avg)/g_net, g_net = pi/2: K U = -s is the rule whose rest is
-    gravity.net_green_box."""
-    ku = -(u - net_average(lat, u)) / (math.pi / 2)
+    """The one count s.U + U.K.U/2 with K = -(1 - avg)/g_net, g_net = pi/2, a quarter turn: K U = -s is the rule whose
+    rest is gravity.net_green_box."""
+    ku = -(u - net_average(lat, u)) / (alphabet.turn() / 4)
     return float(s @ u + u @ ku / 2)
 
 
@@ -263,9 +263,9 @@ def sigma_x_basis(n: int) -> NDArray[np.complex128]:
 
 def packet(x: NDArray[np.float64], centre: float, half_width: float) -> NDArray[np.complex128]:
     """A body at rest at `centre`: (1, 1)/sqrt2 times cos^2 of pi (x - centre)/(2 half_width) on |x - centre| <
-    half_width, nothing outside (compact: the light cone is exact)."""
+    half_width, nothing outside (compact: the light cone is exact); pi z/2 is z quarter turns."""
     z = (x - centre) / half_width
-    env = np.where(np.abs(z) < 1, np.cos(math.pi * z / 2) ** 2, 0.0)
+    env = np.where(np.abs(z) < 1, np.cos(alphabet.turn() / 4 * z) ** 2, 0.0)
     psi = np.stack([env, env]).astype(np.complex128)
     return psi / math.sqrt(float(np.sum(np.abs(psi) ** 2)))
 
@@ -348,6 +348,7 @@ def walk_pair(m_a: float, m_b: float, lam: float, places_a: Places, places_b: Pl
     """Two walkers, two possibilities for each one's place, each read in the other's clock, for `ticks` ticks on a line of l_box places. rule
     defaults to config turn_inside_each_possibility (INTERPRETATION, QUA-038 old map)."""
     full_turn = alphabet.turn()
+    half = full_turn / 2                                 # unwrap into (-half turn, half turn]
     rule = rule or config.get("turn_inside_each_possibility")
     if pair_part not in ("once", "twice"):
         raise ValueError(f"pair_part: unknown {pair_part!r}")
@@ -369,7 +370,7 @@ def walk_pair(m_a: float, m_b: float, lam: float, places_a: Places, places_b: Pl
                "ra": np.array([np.angle(ga[4 + i, rows[i, j]]) for (i, j) in rows]),
                "rb": np.array([np.angle(gb[4 + j, rows[i, j]]) for (i, j) in rows])}
         for key, val in now.items():
-            jump = (val - prev[key] + math.pi) % full_turn - math.pi
+            jump = (val - prev[key] + half) % full_turn - half
             acc[key] = acc[key] + jump if t else val
             prev[key] = val
         out["ya"][t], out["yb"][t] = float(np.sum(acc["ya"])), float(np.sum(acc["yb"]))

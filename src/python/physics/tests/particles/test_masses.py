@@ -6,7 +6,7 @@ from collections import Counter
 
 import numpy as np
 
-from physics import particles as P
+from physics import alphabet, particles as P
 from physics.e8 import INDEX, ROOTS
 from physics.particles import feynman as F, masses as MS
 
@@ -84,7 +84,8 @@ def test_lifted_masses_closed_form_and_su5_relation() -> None:
     D = MS.day(MS.standing_higgs_corners())
     e = MS.select(lambda p: p.name == "e")
     L = MS.select(lambda p: p.name == "L" and p.charge == -1)
-    want = {0: 15 * math.sqrt(10), 1: 15 * math.tan(math.pi / 5), 2: 15 * math.tan(2 * math.pi / 5)}
+    T = alphabet.turn()                                  # pi/5 a tenth of the turn, 2 pi/5 a fifth
+    want = {0: 15 * math.sqrt(10), 1: 15 * math.tan(T / 10), 2: 15 * math.tan(T / 5)}
     ms = [m for m in MS.masses_by_mode(D, e, L, tick=S) if m.m > 1e-9]
     assert sorted(m.k_left for m in ms) == [-2, -1, 0, 1, 2]
     assert all(abs(m.m - want[abs(m.k_left)]) < 1e-9 for m in ms)
@@ -142,7 +143,8 @@ def test_one_doublet_gives_every_mass() -> None:
     sv = lambda D, R, C: np.sort(np.linalg.svd(MS.block(D, R, C), compute_uv=False))
     Dd, Du = MS.day(F.standing_corners(L)).real, MS.day(F.standing_corners(Lb)).real
     up = sv(Dd, Qu, u)
-    want = np.sort([15 * math.tan(2 * math.pi / 5)] * 6 + [15 * math.tan(math.pi / 5)] * 6 + [0.0] * 3)
+    T = alphabet.turn()
+    want = np.sort([15 * math.tan(T / 5)] * 6 + [15 * math.tan(T / 10)] * 6 + [0.0] * 3)
     assert np.allclose(up, want) and np.allclose(sv(Du, u, Qu), want)
     assert np.allclose(sv(Dd, u, Qu), 0) and np.allclose(sv(Du, Qu, u), 0)
     assert np.allclose(sv(Dd, e, Lm), sv(Du, Lm, e))

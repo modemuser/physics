@@ -14,6 +14,7 @@ import sys
 
 import numpy as np
 
+from physics import alphabet
 from physics.particles import mixing as X
 
 ROOT3 = math.sqrt(3)
@@ -93,9 +94,10 @@ def test_the_observers_turn_only_scales() -> None:
 def test_the_chronons_turn_empties_every_table() -> None:
     """T3: at delta = 2 pi f / DAY with the joined pairs' chronon f (up -5, down +1, leptons +9) the even ticks' phases
     sum to zero (15 does not divide f): every Dirac table vanishes."""
+    T = alphabet.turn()
     for sector, f in (("up", -5), ("down", 1), ("leptons", 9)):
         assert {x[2] for x in X.HP.chronon_numerator(sector)} == {f}
-        assert abs(X.turn_factor(2 * math.pi * f / X.DAY)) < 10 ** -12
+        assert abs(X.turn_factor(T * f / X.DAY)) < 10 ** -12
     Mu, Md = X.try_matrices("chronon")
     assert np.allclose(Mu, 0) and np.allclose(Md, 0)
 

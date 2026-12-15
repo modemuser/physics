@@ -29,6 +29,7 @@ from functools import lru_cache
 
 import numpy as np
 
+from physics import alphabet
 from physics import particles as P
 from physics.e8 import inner
 from physics.particles import composites as C
@@ -164,7 +165,8 @@ def _cover(centre: float, half: float, lo: float, hi: float) -> float:
 def compare(sector: str, law: str, n_sigma: float = 2) -> dict[tuple[str, str, Fraction], dict]:
     """each branch, scale and |u| of the sector: the rule's (delta, r) against the measured, with the pulls in PDG
     errors, the miss in units of the scheme spread, the mass ratios, and the chance that a fixed delta lands within
-    the window max(n_sigma errors, scheme spread) of the measured value (delta uniform on [0, pi/3])"""
+    the window max(n_sigma errors, scheme spread) of the measured value (delta uniform on [0, pi/3], a sixth of the turn)"""
+    sixth = alphabet.turn() / 6
     out = {}
     for branch in BRANCHES[sector]:
         sd, sr = scheme_spread(branch)
@@ -178,7 +180,7 @@ def compare(sector: str, law: str, n_sigma: float = 2) -> dict[tuple[str, str, F
                     "delta_pull": (p["delta"] - t.delta) / t.delta_err,
                     "delta_in_spreads": (p["delta"] - t.delta) / sd if sd else math.inf,
                     "delta_hit": abs(p["delta"] - t.delta) <= wd,
-                    "delta_chance": _cover(t.delta, wd, 0, math.pi / 3),
+                    "delta_chance": _cover(t.delta, wd, 0, sixth),
                     "r": p["r"], "r_measured": t.r, "r_pull": (p["r"] - t.r) / t.r_err,
                     "r_hit": abs(p["r"] - t.r) <= wr, "r_chance": _cover(t.r, wr, 0, math.sqrt(2)),
                     "ratios": p["ratios"], "ratios_measured": measured_ratios(branch, scale),
@@ -279,7 +281,8 @@ def needed_u(delta: float) -> float:
 
 def hop_variant(law: str = "triangle") -> dict[tuple[str, str], dict]:
     """delta = alpha omega/3 for the quarks only (a colour factor of one hop a colour, not fixed by the structure):
-    against each branch at both scales, hit within max(2 errors, scheme spread)"""
+    against each branch at both scales, hit within max(2 errors, scheme spread); delta uniform on a sixth of the turn"""
+    sixth = alphabet.turn() / 6
     out = {}
     for sector in ("up", "down"):
         (u,) = rule_u(sector)
@@ -290,5 +293,5 @@ def hop_variant(law: str = "triangle") -> dict[tuple[str, str], dict]:
                 t = QA.triple(branch, scale)
                 w = max(2 * t.delta_err, sd)
                 out[branch, scale] = {"delta": d, "measured": t.delta, "in_spreads": (d - t.delta) / sd,
-                                      "hit": abs(d - t.delta) <= w, "chance": _cover(t.delta, w, 0, math.pi / 3)}
+                                      "hit": abs(d - t.delta) <= w, "chance": _cover(t.delta, w, 0, sixth)}
     return out

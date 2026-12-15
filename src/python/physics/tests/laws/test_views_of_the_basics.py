@@ -16,7 +16,8 @@ from fractions import Fraction
 import numpy as np
 
 from physics import codata
-from physics.alphabet import ALEPH, BETH, DALETH, GIMEL, alpha_omega_from_u, clock, inv_T, interval, psi, shares, u_from_shares
+from physics.alphabet import (ALEPH, BETH, DALETH, GIMEL, alpha_omega_from_u, clock, half_turn, inv_T, interval, psi, shares,
+                              turn, u_from_shares)
 from physics.modem import tick_laws
 from physics.particles import pdg_views as pdg
 from physics.spacetime import gravity, measured as cosmic
@@ -60,7 +61,7 @@ def _letters_are_whole() -> None:
     assert (ALEPH, GIMEL, DALETH, BETH) == (1, 10, 30 * ALEPH, 4 * DALETH)
     assert all(isinstance(x, int) for x in (ALEPH, GIMEL, DALETH, BETH))
     assert (GIMEL * 3, BETH // DALETH) == (DALETH, 4)
-    for lam in (0.5, math.pi, 1 / 3):                   # a rescaled tick is not a whole number of ticks
+    for lam in (0.5, half_turn(), 1 / 3):               # a rescaled tick is not a whole number of ticks
         assert float(lam * ALEPH) != int(lam * ALEPH) or lam >= 1 and lam == int(lam)
 
 
@@ -68,7 +69,7 @@ def test_alphabet_cannot_be_in_einstein():
     """Relativity is unchanged under t -> lam t, x -> lam x for any real lam: gamma = 1/sqrt(1-v^2/c^2) and the interval keep
     their values, so no whole tick is picked out."""
     _letters_are_whole()
-    for lam in (0.5, math.pi, 7.25):
+    for lam in (0.5, half_turn(), 7.25):
         v, c, t, x = 0.6, 1.0, 2.0, 1.2
         gamma = 1 / math.sqrt(1 - (v / c) ** 2)
         gamma2 = 1 / math.sqrt(1 - ((v * lam) / (c * lam)) ** 2)
@@ -87,7 +88,7 @@ def test_alphabet_cannot_be_in_quantum():
     def evolve(Hx, t):
         wx, Vx = np.linalg.eigh(Hx)
         return Vx @ (np.exp(-1j * wx * t) * (Vx.T @ psi0))
-    for lam in (0.5, math.pi, 7.25):
+    for lam in (0.5, half_turn(), 7.25):
         assert np.allclose(evolve(Hm, 2.0), evolve(Hm / lam, 2.0 * lam))
 
 
@@ -101,14 +102,14 @@ def test_alphabet_cannot_be_in_statistical():
         w, V = np.linalg.eig(M)
         v = np.real(V[:, np.argmin(abs(w))])
         return v / v.sum()
-    for lam in (0.5, math.pi, 7.25):
+    for lam in (0.5, half_turn(), 7.25):
         assert np.allclose(stationary(R), stationary(lam * R))
 
 
 def test_alphabet_cannot_be_in_newton():
     """Free fall x = g t^2/2 is the same orbit under t -> lam t, g -> g/lam^2 for any real lam: F = ma has no preferred tick."""
     _letters_are_whole()
-    for lam in (0.5, math.pi, 7.25):
+    for lam in (0.5, half_turn(), 7.25):
         g, t = 9.0, 1.7
         assert math.isclose(0.5 * g * t ** 2, 0.5 * (g / lam ** 2) * (t * lam) ** 2)
 
@@ -335,7 +336,7 @@ def test_newton_inverse_T_is_the_barometric_formula():
 def _continuum(rest: float) -> None:
     """a real energy gives a window k = day m c^2/E that is not a whole number; the machine's windows are whole"""
     assert tick_laws.window_energy(DALETH, rest) == rest and tick_laws.walk_scale(rest)[0] == rest / DALETH
-    for x in (math.pi / 7, math.sqrt(2) / 3, 0.37):
+    for x in (half_turn() / 7, math.sqrt(2) / 3, 0.37):
         k = DALETH * rest / (x * rest)
         assert abs(k - round(k)) > 1e-3
 
@@ -346,7 +347,7 @@ def test_E_k_in_quantum_is_planck_for_a_window_of_k_ticks():
     tau = H / (rest * DALETH)
     for k in (1, GIMEL, DALETH, BETH):
         assert math.isclose(H / (k * tau), tick_laws.window_energy(k, rest), rel_tol=1e-12)
-    assert math.isclose(HBAR * 2 * math.pi, H, rel_tol=1e-8)
+    assert math.isclose(HBAR * 2 * math.pi, H, rel_tol=1e-8)     # the paper's pi
 
 
 def test_E_k_cannot_be_in_statistical():
@@ -395,7 +396,7 @@ def _measured_alpha_against_the_machine() -> None:
 
 def test_alpha_em_in_quantum_is_e_squared_over_4_pi_eps0_hbar_c():
     """alpha = e^2/(4 pi eps0 hbar c) from CODATA's e, eps0, hbar, c equals CODATA's alpha."""
-    assert within_uncertainty(E_CH ** 2 / (4 * math.pi * EPS0 * HBAR * C), "fine-structure constant", k=5)
+    assert within_uncertainty(E_CH ** 2 / (4 * math.pi * EPS0 * HBAR * C), "fine-structure constant", k=5)     # the paper's pi
     _measured_alpha_against_the_machine()
 
 
@@ -410,7 +411,7 @@ def test_alpha_em_in_einstein_is_the_speed_of_the_first_bohr_orbit():
 def test_alpha_em_in_statistical_is_the_bjerrum_length_times_kT_over_hbar_c():
     """Bjerrum length l_B = e^2/(4 pi eps0 kT), where the Coulomb energy equals kT: alpha = l_B kT/(hbar c), any T."""
     for T in (1.0, 77.0, 300.0):
-        lB = E_CH ** 2 / (4 * math.pi * EPS0 * KB * T)
+        lB = E_CH ** 2 / (4 * math.pi * EPS0 * KB * T)     # the paper's pi
         assert close(lB * KB * T / (HBAR * C), ALPHA_EM, 1e-8)
     _measured_alpha_against_the_machine()
 
@@ -418,7 +419,7 @@ def test_alpha_em_in_statistical_is_the_bjerrum_length_times_kT_over_hbar_c():
 def test_alpha_em_in_newton_is_the_coulomb_force_in_units_of_hbar_c_over_r_squared():
     """F = e^2/(4 pi eps0 r^2) = alpha hbar c/r^2, the same inverse square as Newton's."""
     for r in (1e-10, 1e-6, 1.0):
-        assert close(E_CH ** 2 / (4 * math.pi * EPS0 * r * r), ALPHA_EM * HBAR * C / (r * r), 1e-8)
+        assert close(E_CH ** 2 / (4 * math.pi * EPS0 * r * r), ALPHA_EM * HBAR * C / (r * r), 1e-8)     # the paper's pi
     _measured_alpha_against_the_machine()
 
 
@@ -450,7 +451,7 @@ def test_alpha_W_in_einstein_is_fermis_constant_over_the_w_mass():
     w = pdg.row("w_mass_from_fermi")            # m_W = sqrt(pi alpha_W/(sqrt2 G_F)) against the PDG (pdg_views)
     assert w.within and w.unit == "GeV"
     mW = w.measured
-    assert abs(math.pi * ALPHA_EM / cv("weak mixing angle") / (math.sqrt(2) * mW ** 2) / GF - 1) < 0.05
+    assert abs(math.pi * ALPHA_EM / cv("weak mixing angle") / (math.sqrt(2) * mW ** 2) / GF - 1) < 0.05     # the paper's pi
 
 
 def test_alpha_s_in_statistical_is_the_colour_average_of_the_casimir():
@@ -488,8 +489,9 @@ def test_alpha_G_in_statistical_is_the_entropy_per_squared_proton_count():
     """Bekenstein-Hawking: S/k = A c^3/(4 G hbar) with A = 16 pi (G M/c^2)^2 gives S/k = 4 pi alpha_G N^2 for N protons."""
     N = 1e20
     M = N * M_P
-    A = 16 * math.pi * (G_N * M / C ** 2) ** 2
-    assert close(A * C ** 3 / (4 * G_N * HBAR), 4 * math.pi * alpha_g_measured() * N * N, 1e-12)
+    T = turn()                                           # 16 pi is eight turns, 4 pi two
+    A = 8 * T * (G_N * M / C ** 2) ** 2
+    assert close(A * C ** 3 / (4 * G_N * HBAR), 2 * T * alpha_g_measured() * N * N, 1e-12)
     assert abs(alpha_g_machine() / alpha_g_measured() - 1) < 0.01
 
 
@@ -517,9 +519,10 @@ def test_area_in_quantum_is_the_number_of_planck_areas():
     lp = cv("Planck length")
     assert close(lp ** 2, HBAR * G_N / C ** 3, 1e-4)
     m = 1000 * cv("Planck mass")
-    A = 16 * math.pi * (G_N * m / C ** 2) ** 2
-    assert close(A / lp ** 2, 16 * math.pi * (m / cv("Planck mass")) ** 2, 1e-4)
-    assert 4 * math.pi * gravity.areal_radius(Fraction(1), Fraction(1, 2)) ** 2 == 16 * math.pi
+    T = turn()                                           # 16 pi is eight turns, 4 pi two
+    A = 8 * T * (G_N * m / C ** 2) ** 2
+    assert close(A / lp ** 2, 8 * T * (m / cv("Planck mass")) ** 2, 1e-4)
+    assert 2 * T * gravity.areal_radius(Fraction(1), Fraction(1, 2)) ** 2 == 8 * T
 
 
 def test_area_in_newton_is_the_sphere_the_field_spreads_over():
@@ -529,7 +532,7 @@ def test_area_in_newton_is_the_sphere_the_field_spreads_over():
     for rho in (Fraction(10 ** 3), Fraction(10 ** 5)):
         R = gravity.areal_radius(M, rho)
         assert abs(float(R / rho) - 1) < 3 * float(M / rho)
-        assert math.isclose(float(M) / float(R) ** 2 * 4 * math.pi * float(R) ** 2, 4 * math.pi * float(M))
+        assert math.isclose(float(M) / float(R) ** 2 * 2 * turn() * float(R) ** 2, 2 * turn() * float(M))     # 4 pi: two turns
 
 
 def test_information_in_einstein_is_the_bekenstein_bound():
@@ -537,16 +540,17 @@ def test_information_in_einstein_is_the_bekenstein_bound():
     nats for N protons, 4 pi N^2 2^-127 for the machine's alpha_G."""
     N = 1e12
     M = N * M_P
-    bound = 2 * math.pi * (2 * G_N * M / C ** 2) * M * C ** 2 / (HBAR * C)
-    assert close(bound, 4 * math.pi * alpha_g_measured() * N * N, 1e-12)
-    assert abs(4 * math.pi * alpha_g_machine() * N * N / bound - 1) < 0.01
+    T = turn()                                           # 2 pi one turn, 4 pi two
+    bound = T * (2 * G_N * M / C ** 2) * M * C ** 2 / (HBAR * C)
+    assert close(bound, 2 * T * alpha_g_measured() * N * N, 1e-12)
+    assert abs(2 * T * alpha_g_machine() * N * N / bound - 1) < 0.01
 
 
 def test_information_in_quantum_is_at_most_one_bit_a_qubit():
     """The information of a qubit's Born outcome H(omega, alpha) <= 1 bit (Holevo), equal to 1 at alpha = omega only; the
     machine counts one bit a tick."""
     best = 0.0
-    for th in np.linspace(0.01, math.pi - 0.01, 200):
+    for th in np.linspace(0.01, half_turn() - 0.01, 200):
         s, _, _ = _qubit(float(th))
         h = information.shannon_entropy([s[0] ** 2, s[1] ** 2])
         assert h <= 1 + 1e-12
@@ -564,7 +568,7 @@ def test_c_in_quantum_is_h_over_mass_times_compton_wavelength():
 
 def test_c_in_statistical_is_in_the_stefan_boltzmann_constant():
     """sigma = 2 pi^5 k^4/(15 h^3 c^2) (photon gas): CODATA's sigma follows from k, h, c."""
-    assert close(2 * math.pi ** 5 * KB ** 4 / (15 * H ** 3 * C ** 2), cv("Stefan-Boltzmann constant"), 1e-8)
+    assert close(2 * math.pi ** 5 * KB ** 4 / (15 * H ** 3 * C ** 2), cv("Stefan-Boltzmann constant"), 1e-8)     # the paper's pi
 
 
 def test_k_B_in_einstein_turns_temperature_into_energy_of_a_light_gas():
@@ -595,8 +599,9 @@ def test_G_in_quantum_is_in_the_planck_mass():
 def test_G_in_statistical_makes_the_horizons_first_law():
     """T_H = hbar c^3/(8 pi G M k), S = 4 pi k G M^2/(hbar c): dE = T dS with E = M c^2 (central difference)."""
     M, dM = 1e30, 1e22
-    S = lambda m: 4 * math.pi * KB * G_N * m * m / (HBAR * C)
-    TH = HBAR * C ** 3 / (8 * math.pi * G_N * M * KB)
+    T = turn()                                           # 4 pi two turns, 8 pi four
+    S = lambda m: 2 * T * KB * G_N * m * m / (HBAR * C)
+    TH = HBAR * C ** 3 / (4 * T * G_N * M * KB)
     assert close(C ** 2 / ((S(M + dM) - S(M - dM)) / (2 * dM)), TH, 1e-6)
 
 
@@ -647,7 +652,8 @@ def test_mass_ratio_in_statistical_is_the_squared_ratio_of_thermal_wavelengths()
     """lambda_th = h/sqrt(2 pi m k T): lambda_1/lambda_2 = sqrt(m_2/m_1), at any T; CODATA's masses against its ratios."""
     m = _masses()
     T = 300.0
-    lam = lambda mass: H / math.sqrt(2 * math.pi * mass * KB * T)
+    T_ = turn()
+    lam = lambda mass: H / math.sqrt(T_ * mass * KB * T)
     assert close((lam(m["e"]) / lam(m["p"])) ** 2, cv("proton-electron mass ratio"), 1e-6)
     assert close((lam(m["e"]) / lam(m["mu"])) ** 2, cv("muon-electron mass ratio"), 1e-6)
     assert close((lam(m["mu"]) / lam(m["tau"])) ** 2, cv("tau-muon mass ratio"), 1e-3)

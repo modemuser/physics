@@ -33,7 +33,7 @@ import math
 from fractions import Fraction
 from functools import lru_cache
 
-from physics import codata, config
+from physics import alphabet, codata, config
 from physics.alphabet import DALETH
 from physics.modem import unification as U
 from physics.particles import COLOUR, of
@@ -74,13 +74,13 @@ def _alpha_s(mu: float) -> float:
     return 1 / K.inverse_alpha_s(mu, thresholds(), strong_anchor())
 
 
-@lru_cache(maxsize=1)
+@alphabet.turn_cache(maxsize=1)
 def own_masses() -> dict[str, tuple[float, float]]:
     """q -> (MS-bar mass, the scale it is quoted at), MeV: u, d, s at 2 GeV; c and b at themselves; the top's direct
     mass taken as its pole mass M and stepped to m_t(m_t) = M/(1 + C_F alpha_s(M)/pi)"""
     q = _pdg()
     cf = float(K.casimir_fundamental())
-    mt = q["t"] / (1 + cf * _alpha_s(q["t"]) / math.pi)
+    mt = q["t"] / (1 + cf * _alpha_s(q["t"]) / alphabet.half_turn())     # pi, the half turn
     out = {x: (q[x], K.LIGHT_SCALE) for x in LIGHT}
     out.update({x: (q[x], q[x]) for x in ("c", "b")})
     out["t"] = (mt, mt)
@@ -182,7 +182,7 @@ def one_loop_spread(branch: str) -> float:
     q = _pdg()
     run = masses_at(M.mass("S044").value, "common")
     d0 = branch_angle(branch, run)[1]
-    a = _alpha_s(K.LIGHT_SCALE) / math.pi
+    a = _alpha_s(K.LIGHT_SCALE) / alphabet.half_turn()
     moves = []
     for sign in (1, -1):
         ms = {x: q[x] * (run[x] / q[x]) ** (1 + sign * a) for x in q}
@@ -219,7 +219,8 @@ def pole_masses() -> dict[str, float]:
     """c and b at their one-loop pole masses M = m(m)(1 + C_F alpha_s(m)/pi); the top's direct mass; u, d, s at 2 GeV"""
     q = _pdg()
     cf = float(K.casimir_fundamental())
-    return dict(q, **{x: q[x] * (1 + cf * _alpha_s(q[x]) / math.pi) for x in ("c", "b")})
+    half = alphabet.half_turn()                          # pi, the half turn
+    return dict(q, **{x: q[x] * (1 + cf * _alpha_s(q[x]) / half) for x in ("c", "b")})
 
 
 def pole_spread(branch: str) -> float:
@@ -228,9 +229,10 @@ def pole_spread(branch: str) -> float:
     q = _pdg()
     cf = float(K.casimir_fundamental())
     d0 = scheme_angle(branch, "pole")[1]
+    half = alphabet.half_turn()                          # pi, the half turn
     moves = []
     for sign in (1, -1):
-        ms = dict(q, **{x: q[x] * (1 + cf * _alpha_s(q[x]) / math.pi * (1 + sign * _alpha_s(q[x]) / math.pi))
+        ms = dict(q, **{x: q[x] * (1 + cf * _alpha_s(q[x]) / half * (1 + sign * _alpha_s(q[x]) / half))
                         for x in ("c", "b")})
         moves.append(abs(branch_angle(branch, ms)[1] - d0))
     return max(moves)
@@ -274,11 +276,12 @@ def colour_candidates(sector: str) -> dict[str, Fraction]:
     return {f"{f} x {base}": t[base] * v for base in ("Dirac table", "colour sum") for f, v in colour_factors().items()}
 
 
-@lru_cache(maxsize=None)
+@alphabet.turn_cache(maxsize=None)
 def colour_verdict(n_sigma: float = 2) -> dict[tuple[str, str], dict]:
     """(branch, scheme) -> delta, its window, the candidates inside it, the nearest, and the chance (the share of
     [0, pi/3] the candidates' windows cover); the same in the narrow window, the larger of n_sigma PDG errors and the
     next loop's size in that scheme"""
+    sixth = alphabet.turn() / 6                          # [0, pi/3], a sixth of the turn
     out = {}
     for branch, sector in BRANCHES.items():
         cand = {k: float(v) for k, v in colour_candidates(sector).items()}
@@ -293,8 +296,8 @@ def colour_verdict(n_sigma: float = 2) -> dict[tuple[str, str], dict]:
                 "hits": sorted(k for k, v in cand.items() if abs(v - d) <= window),
                 "narrow_hits": sorted(k for k, v in cand.items() if abs(v - d) <= narrow),
                 "nearest": (near, (d - cand[near]) / window, (d - cand[near]) / err),
-                "chance": K._cover(cand.values(), window, 0, math.pi / 3),
-                "narrow_chance": K._cover(cand.values(), narrow, 0, math.pi / 3),
+                "chance": K._cover(cand.values(), window, 0, sixth),
+                "narrow_chance": K._cover(cand.values(), narrow, 0, sixth),
             }
     return out
 

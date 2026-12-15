@@ -36,6 +36,7 @@ import math
 from fractions import Fraction
 from functools import lru_cache
 
+from physics import alphabet
 from physics import particles as P
 from physics.alphabet import ALEPH, BETH, DALETH
 from physics.particles import composites as C
@@ -50,7 +51,6 @@ NUMERATORS = (1, 2, 3)
 DELTA_FAMILIES = ("n/X", "lepton scaled", "alpha omega")
 R_FAMILIES = ("shares", "1+u", "1-u", "X/Y")
 FREE_SHAPES = ("p/q", "alpha omega(a/b)", "r shares", "r 1+-u", "r p/q")
-DOMAIN = {"delta": math.pi / 3, "r": math.sqrt(2)}
 BAND = Fraction(1, 2)                                           # the local band [t (1 - BAND), t (1 + BAND)]
 
 
@@ -185,9 +185,14 @@ def _as_measured(family: str, v: Fraction) -> float:
     return float(v) if _quantity(family) == "delta" else math.sqrt(v)
 
 
+def domain() -> dict[str, float]:
+    """the free shapes' domains: delta on [0, pi/3], a sixth of the turn; r on [0, sqrt 2]"""
+    return {"delta": alphabet.turn() / 6, "r": math.sqrt(2)}
+
+
 def _p(sector: str, quantity: str, which: int) -> float:
     """the share of the domain the sector's windows cover (narrow 0, wide 1), its branches together"""
-    return min(1.0, sum(2 * windows(b, quantity)[which] for b in QUARK_SECTORS[sector]) / DOMAIN[quantity])
+    return min(1.0, sum(2 * windows(b, quantity)[which] for b in QUARK_SECTORS[sector]) / domain()[quantity])
 
 
 @lru_cache(maxsize=1)
@@ -233,15 +238,16 @@ def uniform_count() -> dict[str, dict]:
 
 # ------------------------------------------------------------------------------------------------ free forms
 
-@lru_cache(maxsize=None)
+@alphabet.turn_cache(maxsize=None)
 def free_candidates(shape: str) -> dict[Fraction, str]:
     """distinct values of a free shape in its domain (delta; r^2 for the r shapes), each with its first label"""
     V = sorted(vocabulary())
+    dom = domain()
     out: dict[Fraction, str] = {}
 
     def put(v: Fraction, label: str, quantity: str) -> None:
         x = float(v) if quantity == "delta" else math.sqrt(v) if v > 0 else -1.0
-        if 0 < x <= DOMAIN[quantity] and v not in out:
+        if 0 < x <= dom[quantity] and v not in out:
             out[v] = label
 
     for a in V:
@@ -266,10 +272,11 @@ def _shape_quantity(shape: str) -> str:
     return "r" if shape.startswith("r ") else "delta"
 
 
-@lru_cache(maxsize=1)
+@alphabet.turn_cache(maxsize=1)
 def free_verdict() -> dict[tuple[str, str, str], dict]:
     """(shape, branch, quantity) -> nearest candidate, its pull, the candidates in the narrow and wide windows, the
     global chance (the share of the domain the windows cover) and the local chance (the share of the band)"""
+    dom = domain()
     out = {}
     for shape in FREE_SHAPES:
         q = _shape_quantity(shape)
@@ -283,8 +290,8 @@ def free_verdict() -> dict[tuple[str, str, str], dict]:
                 "target": t, "nearest": near, "nearest_value": cand[near], "pull": (cand[near] - t) / err,
                 "narrow_hits": sorted(k for k, v in cand.items() if abs(v - t) <= narrow),
                 "wide_hits": sorted(k for k, v in cand.items() if abs(v - t) <= wide),
-                "global_narrow": QA._cover(cand.values(), narrow, 0, DOMAIN[q]),
-                "global_wide": QA._cover(cand.values(), wide, 0, DOMAIN[q]),
+                "global_narrow": QA._cover(cand.values(), narrow, 0, dom[q]),
+                "global_wide": QA._cover(cand.values(), wide, 0, dom[q]),
                 "local_narrow": QA._cover(cand.values(), narrow, lo, hi),
                 "local_wide": QA._cover(cand.values(), wide, lo, hi),
                 "in_band": sum(1 for v in cand.values() if lo <= v <= hi),

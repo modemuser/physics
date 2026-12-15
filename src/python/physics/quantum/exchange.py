@@ -88,7 +88,7 @@ def _unitary_eigenmodes(mat: FloatArray) -> tuple[FloatArray, ComplexArray]:
     evals = _np_diag(vecs.conj().T @ mat @ vecs)
     angles = np.angle(evals)
     order = _np_argsort(angles)
-    return np.asarray(angles[order] / math.pi, dtype=np.float64), np.asarray(vecs[:, order], dtype=np.complex128)
+    return np.asarray(angles[order] / alphabet.half_turn(), dtype=np.float64), np.asarray(vecs[:, order], dtype=np.complex128)
 
 
 def half_turn_exchange_audit() -> dict[str, Any]:
@@ -197,8 +197,9 @@ def link_matrices_bcc() -> dict[tuple[int, int, int], tuple[ComplexArray, Comple
 
 
 def real_space_loop_audit() -> dict[str, Any]:
-    """Check Fourier reconstruction and closed/semicircle BCC link-product operators."""
+    """Check Fourier reconstruction and closed/semicircle BCC link-product operators; phases in half turns."""
     links = link_matrices_bcc()
+    half = alphabet.half_turn()
     q_test = np.array([0.31, -0.17, 0.44], dtype=np.float64)
     rec_hop = np.zeros((8, 8), dtype=np.complex128)
     rec_vl = np.zeros((8, 8), dtype=np.complex128)
@@ -232,10 +233,10 @@ def real_space_loop_audit() -> dict[str, Any]:
         return {
             "norm": norm,
             "trace_abs": abs(tr),
-            "trace_phase_over_pi": float(np.angle(tr) / math.pi) if abs(tr) > 1e-12 else None,
+            "trace_phase_over_pi": float(np.angle(tr) / half) if abs(tr) > 1e-12 else None,
             "nonzero_eig_count": len(nz_evs),
             "nonzero_eig_mags": [round(float(abs(z)), 8) for z in nz_evs],
-            "nonzero_eig_phases_over_pi": [round(float(np.angle(z) / math.pi), 6) for z in nz_evs],
+            "nonzero_eig_phases_over_pi": [round(float(np.angle(z) / half), 6) for z in nz_evs],
         }
 
     # Also test two-walker semicircle exchange on links:
@@ -267,7 +268,10 @@ def _polar_unitary(mat: ComplexArray) -> ComplexArray:
 def momentum_berry_holonomy(r_q: float = 0.2, n_steps: int = 128) -> dict[str, Any]:
     """Compute Wilczek-Zee holonomy of positive-frequency bands around q_y = 0 circle in (q_x, q_z)."""
 
-    def _band_basis(mat: FloatArray, min_ang: float = 1e-4, max_ang: float = math.pi - 1e-4) -> ComplexArray:
+    full_turn = alphabet.turn()
+    half = full_turn / 2                                 # phases in half turns
+
+    def _band_basis(mat: FloatArray, min_ang: float = 1e-4, max_ang: float = half - 1e-4) -> ComplexArray:
         h1 = 0.5 * (mat + mat.T)
         h2 = 0.5 * (mat - mat.T) / 1j
         _, vecs = np.linalg.eigh(h1 + 0.37 * h2)
@@ -277,7 +281,6 @@ def momentum_berry_holonomy(r_q: float = 0.2, n_steps: int = 128) -> dict[str, A
         return np.asarray(vecs[:, sel], dtype=np.complex128)
 
     def _holonomy(step_fn: Any, band_tag: str) -> dict[str, Any]:
-        full_turn = alphabet.turn()
         bases: list[ComplexArray] = []
         dims: list[int] = []
         for t in range(n_steps):
@@ -309,11 +312,11 @@ def momentum_berry_holonomy(r_q: float = 0.2, n_steps: int = 128) -> dict[str, A
             b1 = bases[(t + 1) % n_steps]
             hol = _polar_unitary(b1.conj().T @ b0) @ hol
         evs = np.linalg.eigvals(hol)
-        phases = sorted(round(float(np.angle(z) / math.pi), 6) for z in evs)
+        phases = sorted(round(float(np.angle(z) / half), 6) for z in evs)
         return {
             "band_dim": dim_b,
             "holonomy_eigenphases_over_pi": phases,
-            "det_phase_over_pi": round(float(np.angle(np.linalg.det(hol)) / math.pi), 6),
+            "det_phase_over_pi": round(float(np.angle(np.linalg.det(hol)) / half), 6),
         }
 
     return {

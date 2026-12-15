@@ -11,7 +11,7 @@ import json
 import math
 import sys
 
-from physics import codata, observer, si
+from physics import alphabet, codata, observer, si
 from physics.modem import projection, unification
 from physics.particles import hadrons, kinematics, measured as PM, pdg_views as V
 from physics import quantum
@@ -54,7 +54,7 @@ def test_each_prediction_is_the_package_functions_output() -> None:
     for key, g in (("up_electron_bare", "u/e"), ("down_electron_bare", "d/e"), ("top_electron_bare", "Q/e")):
         assert V.row(key).predicted == gaps[g][0]
     g_f = codata.value("Fermi coupling constant")[0]
-    m_w = math.sqrt(math.pi * float(projection.weak_coupling()) / (math.sqrt(2) * g_f))
+    m_w = math.sqrt(alphabet.half_turn() * float(projection.weak_coupling()) / (math.sqrt(2) * g_f))
     assert V.row("w_mass_from_fermi").predicted == m_w
     assert V.row("z_mass_from_fermi").predicted == m_w / math.sqrt(1 - unification.hinge_weak_angle())
 

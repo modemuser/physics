@@ -119,7 +119,8 @@ def brown_ravenhall_levels(
     w_lande = p[:, None] / p[None, :]
     q0 = _legendre_q(0, z)
     np.fill_diagonal(q0, 0.0)
-    exact_int = (math.pi**2 / 2.0) * p
+    half = alphabet.half_turn()                          # pi, the half turn
+    exact_int = (half**2 / 2.0) * p
     sum_off = np.sum(w_lande * q0 * dp[None, :], axis=1)
     d_diag = {0: 0.0, 1: -1.0, 2: -1.5}
 
@@ -132,8 +133,8 @@ def brown_ravenhall_levels(
             + s_p[:, None] * s_p[None, :] * _legendre_q(ell_p, z)
         )
         np.fill_diagonal(kernel, 0.0)
-        mat = -(alpha / math.pi) * (kernel * (sqw[:, None] * sqw[None, :]))
-        diag_corr = -(alpha / math.pi) * (
+        mat = -(alpha / half) * (kernel * (sqw[:, None] * sqw[None, :]))
+        diag_corr = -(alpha / half) * (
             (exact_int - sum_off) + (c_p * c_p * d_diag[ell] + s_p * s_p * d_diag[ell_p]) * dp
         )
         ham = np.diag(energy - mass) + mat + np.diag(diag_corr)
@@ -486,7 +487,7 @@ def _ball(alpha: float, m: float, L: int, n_max: int, kernel: str) -> _Ball:
     """Bands of the walk on the octant (positive-energy spin-1/2 bands 9..12 in the mirror basis) and the kernel."""
     full_turn = alphabet.turn()
     ctx = _get_mirror_context()
-    g = math.pi * alpha
+    g = (full_turn / 2) * alpha                          # pi alpha, pi the half turn
     mass_tan = math.tan(m)
     a_b = 1.0 / (alpha * mass_tan)
     r_cut = 0.5 * float(L)
@@ -875,7 +876,7 @@ def solve_control_fine_structure(
     """Solve the 4-component Dirac control (`model_B`) in the same momentum ball and `K_sph` kernel."""
     full_turn = alphabet.turn()
     t0 = time.perf_counter()
-    g = math.pi * alpha
+    g = (full_turn / 2) * alpha                          # pi alpha, pi the half turn
     mass_tan = math.tan(m)
     a_b = 1.0 / (alpha * mass_tan)
     r_cut = 0.5 * float(L)
@@ -999,8 +1000,9 @@ def _choose_box(alpha: float, m: float, box_mult: float = 22.0) -> int:
 def run_fine_structure_sweep(verbose: bool = True) -> dict[str, Any]:
     """Run the small-m fine-structure sweep across m and alpha, plus way-S and convergence controls."""
     t_start = time.perf_counter()
+    eighth = alphabet.turn() / 8                         # the mass angle pi/4, an eighth of the turn
     pts: list[FineStructurePoint] = []
-    masses = (math.pi / 4.0, 0.5, 0.3, 0.2, 0.1)
+    masses = (eighth, 0.5, 0.3, 0.2, 0.1)
 
     for alpha in (0.3, 0.2):
         for m in masses:
@@ -1015,7 +1017,7 @@ def run_fine_structure_sweep(verbose: bool = True) -> dict[str, Any]:
                     flush=True,
                 )
 
-    for m in (math.pi / 4.0, 0.5, 0.3, 0.2, 0.1):
+    for m in (eighth, 0.5, 0.3, 0.2, 0.1):
         l_box = _choose_box(0.1, m, 22.0)
         pt = solve_walk_fine_structure(0.1, m, l_box, n_max=22, way="V", all_sectors=False)
         pts.append(pt)
@@ -1036,10 +1038,10 @@ def run_fine_structure_sweep(verbose: bool = True) -> dict[str, Any]:
             flush=True,
         )
 
-    cry2072_v = solve_walk_fine_structure(1.0 / 3.0, math.pi / 4.0, 128, n_max=22, way="V", all_sectors=False)
+    cry2072_v = solve_walk_fine_structure(1.0 / 3.0, eighth, 128, n_max=22, way="V", all_sectors=False)
     conv_nm18_384 = solve_walk_fine_structure(0.3, 0.2, 384, n_max=18, way="V", all_sectors=False)
     conv_nm22_512 = solve_walk_fine_structure(0.3, 0.2, 512, n_max=22, way="V", all_sectors=False)
-    sector_check = solve_walk_fine_structure(0.3, math.pi / 4.0, _choose_box(0.3, math.pi / 4.0, 22.0), n_max=18, way="V", all_sectors=True)
+    sector_check = solve_walk_fine_structure(0.3, eighth, _choose_box(0.3, eighth, 22.0), n_max=18, way="V", all_sectors=True)
     ctrl_b = solve_control_fine_structure(0.3, 0.2, 384, n_max=16, way="V")
     if verbose:
         print(
@@ -1070,7 +1072,7 @@ def run_fine_structure_sweep(verbose: bool = True) -> dict[str, Any]:
 
 
 def _eigenphases_pi(mat: ComplexArray) -> list[float]:
-    phases = np.angle(np.linalg.eigvals(mat)) / math.pi
+    phases = np.angle(np.linalg.eigvals(mat)) / alphabet.half_turn()     # in half turns
     return sorted(round(float(x), 6) for x in phases)
 
 
@@ -1137,7 +1139,8 @@ def quarter_turn_audit() -> dict[str, Any]:
     )
     sz = np.array([[1.0, 0.0], [0.0, -1.0]], dtype=np.complex128)
     j_z = 0.5 * np.block([[sz, np.zeros((2, 2))], [np.zeros((2, 2)), sz]])
-    r_ctrl_z = math.cos(math.pi / 4.0) * np.eye(4, dtype=np.complex128) - 1j * math.sin(math.pi / 4.0) * (2.0 * j_z)
+    spinor = alphabet.turn() / 8                         # C4z turns by a quarter turn; the spinor by half of it, an eighth
+    r_ctrl_z = math.cos(spinor) * np.eye(4, dtype=np.complex128) - 1j * math.sin(spinor) * (2.0 * j_z)
     err_ctrl_z_exact = float(
         np.max(np.abs(r_ctrl_z @ _control_u_batch(qs, 0.5) @ r_ctrl_z.conj().T - _control_u_batch(qs @ c4_axes["C4z"].T, 0.5)))
     )

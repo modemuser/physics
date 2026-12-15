@@ -36,6 +36,7 @@ from collections import Counter
 from fractions import Fraction
 from functools import lru_cache
 
+from physics import alphabet
 from physics import codata
 from physics import particles as P
 from physics.alphabet import DALETH
@@ -80,7 +81,7 @@ def cos_hinge() -> float:
 
 def package_w() -> float:
     """m_W^2 = g^2 v^2/4 = pi alpha_W v^2, alpha_W = 1/day (GeV)"""
-    return vev() * math.sqrt(math.pi * float(projection.weak_coupling()))
+    return vev() * math.sqrt(alphabet.half_turn() * float(projection.weak_coupling()))     # pi, the half turn
 
 
 def package_z() -> float:

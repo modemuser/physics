@@ -65,7 +65,7 @@ def amplitudes(u: float) -> tuple[float, float, float]:
 
 
 def lam_from_theta(theta: float) -> float:
-    return (theta + math.pi / 2) / 2
+    return (theta + alphabet.turn() / 4) / 2          # theta plus a quarter turn, halved
 
 
 @dataclass(frozen=True)

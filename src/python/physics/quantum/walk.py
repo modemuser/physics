@@ -21,6 +21,8 @@ from typing import Sequence
 import numpy as np
 from numpy.typing import NDArray
 
+from physics import alphabet
+
 I4: NDArray[np.float64] = np.eye(4, dtype=np.float64)
 Z4: NDArray[np.float64] = np.zeros((4, 4), dtype=np.float64)
 
@@ -104,7 +106,8 @@ def theta_of(k: Sequence[float] | NDArray[np.float64]) -> float:
 
 def expected_phases(k: Sequence[float] | NDArray[np.float64]) -> NDArray[np.float64]:
     w, th = math.acos(cos_omega(k)), theta_of(k)
-    vals = sorted([0.0, math.pi, w, -w, th, -th, math.pi - th, th - math.pi])
+    half = alphabet.half_turn()                          # pi, the half turn
+    vals = sorted([0.0, half, w, -w, th, -th, half - th, th - half])
     return np.array(vals, dtype=np.float64)
 
 
@@ -173,10 +176,11 @@ def weyl_nodes() -> list[tuple[float, float, float]]:
     """Nodes (E = 0) of the Weyl step on the 4 pi torus, among q_a = (pi/2) * n_a, n_a in 0..7 (half angles at multiples of pi/2):
     16 of them [C CRY-636]."""
     out: list[tuple[float, float, float]] = []
+    quarter = alphabet.turn() / 4                        # pi/2, the quarter turn
     for n0 in range(8):
         for n1 in range(8):
             for n2 in range(8):
-                q = (n0 * math.pi / 2, n1 * math.pi / 2, n2 * math.pi / 2)
+                q = (n0 * quarter, n1 * quarter, n2 * quarter)
                 if abs(weyl_cos_E(q) - 1) < 1e-12:
                     out.append(q)
     return out
@@ -205,8 +209,9 @@ def klein_plateau_width(m: float, k: float, steps: int = 20001) -> float:
     solution k' on the band +-omega: scanned on a fine grid.  Published: 2 arccos(n)."""
     n = math.sqrt(1 - m * m)
     w0 = dirac1d_omega(k, m)
-    lo, hi = math.acos(n), math.pi - math.acos(n)            # |E| of the bands runs from arccos n to pi - arccos n
-    phis = np.linspace(w0 - math.pi, w0 + math.pi, steps)
+    half = alphabet.half_turn()                                   # pi, the half turn
+    lo, hi = math.acos(n), half - math.acos(n)               # |E| of the bands runs from arccos n to pi - arccos n
+    phis = np.linspace(w0 - half, w0 + half, steps)
     e_vals = w0 - phis                                            # the energy to be matched on the right
     blocked = ~(((np.abs(e_vals) >= lo - 1e-15) & (np.abs(e_vals) <= hi + 1e-15)))
     # the plateau is the connected blocked set around E = 0 (phi = w0)

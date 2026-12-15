@@ -9,7 +9,7 @@ import sys
 
 import numpy as np
 
-from physics import e8, particles as P
+from physics import alphabet, e8, particles as P
 from physics.e8 import Root
 from physics.machine import tick
 
@@ -35,7 +35,7 @@ def modes(name: str) -> list[tuple[float, float]]:
     for _ in range(4):
         orb.append(W6 @ orb[-1])
     assert len({tuple(np.round(v).astype(int)) for v in orb}) == 5
-    w = cmath.exp(2j * cmath.pi / 5)
+    w = cmath.exp(1j * alphabet.turn() / 5)
     out = []
     for k in range(5):
         psi = sum(w ** (j * k) * orb[j] for j in range(5)) / math.sqrt(5)

@@ -14,7 +14,7 @@ import tempfile
 from fractions import Fraction
 from fractions import Fraction as F
 
-from physics import codata, si
+from physics import alphabet, codata, si
 from physics import rotation_sheet as R
 from physics import units as U
 
@@ -55,7 +55,7 @@ def test_the_coxeter_element_turns_the_plane_and_cycles_the_classes() -> None:
     assert U.carry(c, cls["even corners"]) == cls["odd corners"]
     assert U.carry(c, cls["odd corners"]) == cls["axes"]
     pts = {p.v: p.xy for p in R.points()}
-    turn = 2 * math.pi / 12
+    turn = alphabet.turn() / 12
     for v, (x, y) in pts.items():
         w = U._apply(c, v)
         xw, yw = pts[w]
@@ -136,7 +136,7 @@ def test_charge_is_a_half_vector_carrying_alpha_to_the_half() -> None:
     assert R.over_constants(q.vector) == {"hbar": F(1, 2), "c": F(1, 2)}
     e = codata.value("elementary charge")[0]
     alpha = codata.value("fine-structure constant")[0]
-    assert math.isclose(e / q.size, math.sqrt(4 * math.pi * alpha), rel_tol=1e-9)
+    assert math.isclose(e / q.size, math.sqrt(4 * math.pi * alpha), rel_tol=1e-9)     # the paper's pi
     assert r"\alpha" in q.tex_alpha() and r"\varepsilon_0" in R.constants_tex(q)
 
 
@@ -241,8 +241,8 @@ def test_charge_in_planck_units() -> None:
     e = codata.value("elementary charge")[0]
     alpha = codata.value("fine-structure constant")[0]
     assert math.isclose(q.value, e / R.Row.of("charge").size, rel_tol=1e-12)
-    assert math.isclose(q.value, math.sqrt(4 * math.pi * alpha), rel_tol=1e-9)
-    assert math.isclose(q.machine_value, math.sqrt(4 * math.pi * float(P.fine_structure(HINGE_U))), rel_tol=1e-15)
+    assert math.isclose(q.value, math.sqrt(4 * math.pi * alpha), rel_tol=1e-9)     # the paper's pi
+    assert math.isclose(q.machine_value, math.sqrt(2 * alphabet.turn() * float(P.fine_structure(HINGE_U))), rel_tol=1e-15)     # 4 pi: two turns
 
 
 def test_cosmos_in_planck_units() -> None:

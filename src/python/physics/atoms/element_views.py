@@ -54,7 +54,7 @@ def element_waves_and_projection(Z: int, N: int) -> dict[str, Any]:
 
 def thomas_fermi_energy(Z: int) -> float:
     """Total statistical Thomas-Fermi binding energy E_TF(Z) = (3/(7 B0)) chi'(0) Z^(7/3) in Hartrees."""
-    return (3.0 / (7.0 * screened.B0)) * screened.chi_slope_at_zero() * (float(Z) ** (7.0 / 3.0))
+    return (3.0 / (7.0 * screened.b0())) * screened.chi_slope_at_zero() * (float(Z) ** (7.0 / 3.0))
 
 
 def compare_tf_with_hf() -> dict[str, Any]:

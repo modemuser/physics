@@ -136,7 +136,7 @@ def green_table(L_ref: int = 128, fit: tuple[float, float] = (10.0, 30.0)) -> tu
     lam = 1.0 - np.cos(q)[:, None, None] * np.cos(q)[None, :, None] * np.cos(qh)[None, None, :]
     inv = np.zeros_like(lam, dtype=np.float64)
     nz = lam > 1e-12
-    inv[nz] = (math.pi / 2.0) / lam[nz]
+    inv[nz] = (full_turn / 4) / lam[nz]                  # pi/2, the quarter turn
     g_grid: NDArray[np.float64] = np.fft.irfftn(inv, s=(L_ref, L_ref, L_ref), axes=(0, 1, 2))
     n = L_ref // 2
     gs = g_grid[:n, :n, :n].copy()

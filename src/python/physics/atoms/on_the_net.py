@@ -37,18 +37,18 @@ BORROWED_LAWS: tuple[str, ...] = (
 
 # ---------------------------------------------------------------------------------------------------- 2. the atom on the net
 
-G0 = math.gamma(0.25) ** 4 / (4 * math.pi ** 3)     # the BCC net's Green function at the origin is G0/2 (Watson)
-_K: dict[int, tuple[NDArray[np.float64], int]] = {}
+def watson_g0() -> float:
+    """G0 = Gamma(1/4)^4/(4 pi^3), pi the half turn: the BCC net's Green function at the origin is G0/2 (Watson)."""
+    return math.gamma(0.25) ** 4 / (4 * alphabet.half_turn() ** 3)
 
 
+@alphabet.turn_cache(maxsize=None)
 def kernel_table(L2: int = 128, fit: tuple[float, float] = (10.0, 30.0)) -> tuple[NDArray[np.float64], int]:
     """The infinite net's K(dx, dy, dz), 0 <= d < L2/2, on the BCC sublattice: the Green function of 2(1 - cx cy cz) on a
     periodic box of side L2, with the constant and r^2 term of the periodic images removed by a fit to 1/(pi r) on `fit`
-    (run 1933 did the same on a box of 256)."""
-    if L2 not in _K:
-        g, n = green_table(L2, fit)
-        _K[L2] = (g / np.pi, n)
-    return _K[L2]
+    (run 1933 did the same on a box of 256); pi the half turn."""
+    g, n = green_table(L2, fit)
+    return g / alphabet.half_turn(), n
 
 
 def _build_net_operator(
@@ -78,7 +78,7 @@ def _build_net_operator(
     dx, dy, dz = np.abs(sx), np.abs(sy), np.abs(sz)
     r = np.sqrt(dx ** 2.0 + dy ** 2 + dz ** 2)
     inside = (dx < n) & (dy < n) & (dz < n)
-    kv_arr: NDArray[np.float64] = 1.0 / (np.pi * np.maximum(r, 1.0))
+    kv_arr: NDArray[np.float64] = 1.0 / (alphabet.half_turn() * np.maximum(r, 1.0))     # 1/(pi r), pi the half turn
     kv_arr[inside] = kinf[dx[inside], dy[inside], dz[inside]]
     if potential in ("kernel", "coulomb"):
         v_pot: NDArray[np.float64] = -float(Z) * g_val * kv_arr
@@ -218,11 +218,13 @@ def net_ground(L: int, a_B: float, m: float) -> float:
     kinf, n = kernel_table()
     r = np.sqrt(rx ** 2.0 + ry ** 2 + rz ** 2)
     inside = (rx < n) & (ry < n) & (rz < n)
-    kv = 1.0 / (np.pi * np.maximum(r, 1.0))
+    T = alphabet.turn()
+    half = T / 2                                                     # pi, the half turn
+    kv = 1.0 / (half * np.maximum(r, 1.0))
     kv[inside] = kinf[rx[inside], ry[inside], rz[inside]]
-    g_val = math.pi / (math.tan(m) * a_B)
+    g_val = half / (math.tan(m) * a_B)
     v_pot = -g_val * kv
-    c = np.cos(alphabet.turn() * np.arange(L // 2 + 1) / L)
+    c = np.cos(T * np.arange(L // 2 + 1) / L)
     t_kin = np.arccos(_np_clip(math.cos(m) * c[:, None, None] * c[None, :, None] * c[None, None, :], -1.0, 1.0)) - m
 
     def mv(u: NDArray[np.float64]) -> NDArray[np.float64]:
@@ -234,7 +236,7 @@ def net_ground(L: int, a_B: float, m: float) -> float:
     lin_op: Any = getattr(spla, "LinearOperator")((n_orbits, n_orbits), matvec=mv, dtype=np.float64)
     ev = getattr(spla, "eigsh")(lin_op, k=1, which="SA", tol=1e-10, v0=np.random.default_rng(1).normal(size=n_orbits),
                                 return_eigenvectors=False)
-    return float(ev[0]) / (-math.tan(m) * (g_val / math.pi) ** 2 / 2.0)
+    return float(ev[0]) / (-math.tan(m) * (g_val / half) ** 2 / 2.0)
 
 
 def _resolve_net_params(
@@ -252,6 +254,7 @@ def _resolve_net_params(
     eps = float(config.get("eps"))
     constraint = str(config.get("entropic_constraint"))
     src_strength = float(config.get("gravity_base_field").get("source_strength", 0.2))
+    half = alphabet.half_turn()                                      # pi, the half turn
     if g is not None:
         g_val = float(g)
     elif pot == "electric":
@@ -264,13 +267,13 @@ def _resolve_net_params(
             from physics.atoms import recoil as twobody  # the recoil from the two-body walk (run 2325)
 
             ab_val = ab_val * twobody.recoil_factor(mp_me)
-        g_val = math.pi / (math.tan(m_val) * ab_val)
+        g_val = half / (math.tan(m_val) * ab_val)
     elif a_B is not None:
-        g_val = math.pi / (math.tan(m_val) * float(a_B))
-    elif abs(float(config.get("g")) - float(config.DEFAULTS["g"].value)) > 1e-15:
+        g_val = half / (math.tan(m_val) * float(a_B))
+    elif abs(float(config.setting("g").value) - float(config.DEFAULTS["g"].value)) > 1e-15:     # g itself set, not the turn
         g_val = float(config.get("g"))
     else:
-        g_val = math.pi / (math.tan(m_val) * float(config.get("a_B")))
+        g_val = half / (math.tan(m_val) * float(config.get("a_B")))
     return L_val, m_val, k_val, pot, g_val, eps, constraint, src_strength
 
 
@@ -307,7 +310,7 @@ def net_atom(
     """
     L_val, m_val, k_val, pot, g_val, eps, constraint, src_strength = _resolve_net_params(L, a_B, m, k, g, potential)
     levels, g_eff = _solve_net_atom(L_val, m_val, k_val, pot, g_val, eps, constraint, int(Z), src_strength)
-    E1c = -math.tan(m_val) * (g_eff / math.pi) ** 2 / 2.0 if g_eff > 0.0 else -1.0
+    E1c = -math.tan(m_val) * (g_eff / alphabet.half_turn()) ** 2 / 2.0 if g_eff > 0.0 else -1.0
     return [(float(e / E1c), c) for e, c in levels]
 
 
@@ -366,7 +369,7 @@ def net_atom_states(
         psi_2s = -psi_2s
     psi_2p = evecs[:, 2:5].T.copy()
 
-    E1c = -math.tan(m_val) * (g_eff / math.pi) ** 2 / 2.0 if g_eff > 0.0 else -1.0
+    E1c = -math.tan(m_val) * (g_eff / alphabet.half_turn()) ** 2 / 2.0 if g_eff > 0.0 else -1.0
     ab_eff = float(config.get("a_B")) if a_B is None else float(a_B)
     return {
         "L": L_val,

@@ -1,11 +1,11 @@
 """The depth of the numbers (run 2555): continued fractions of phi, sqrt2, e, ln 2, pi, and Hurwitz's ladder."""
 from __future__ import annotations
 
-from math import e, log, pi, sqrt
+from math import e, log, sqrt
 
 import sympy as sp
 
-from physics import depth as D
+from physics import alphabet, depth as D
 
 
 def test_phi_and_sqrt2_are_the_first_two_steps_of_the_markov_ladder() -> None:
@@ -29,9 +29,9 @@ def test_pi_and_ln2_are_irregular_plain_and_regular_with_squares() -> None:
     """pi = [3; 7, 15, 1, 292, ...] and ln 2 = [0; 1, 2, 3, 1, 6, ...] show no pattern; with whole-number squares as
     numerators both are regular: pi = 3 + 1^2/(6 + 3^2/(6 + 5^2/(6 + ...))), ln 2 = 1/(1 + 1^2/(1 + 2^2/(1 + ...)));
     and fast as ln 2 = 2 artanh(1/3), the Mercator at u = 1/3, by Gauss's continued fraction with squares."""
-    assert D.plain(sp.pi, 5) == [3, 7, 15, 1, 292]
+    assert D.plain(alphabet.half_turn_exact(), 5) == [3, 7, 15, 1, 292]           # pi, the half turn
     assert D.plain(sp.log(2), 10) == [0, 1, 2, 3, 1, 6, 3, 1, 1, 2]
-    assert abs(D.pi_odd_squares(3000) - pi) < 1e-9
+    assert abs(D.pi_odd_squares(3000) - alphabet.half_turn()) < 1e-9
     n = 3000
     assert abs((D.ln2_squares(n) - log(2)) * 2 * n - 1) < 0.01      # as slow as the series: error 1/2n
     assert abs(2 * D.artanh_squares(1 / 3, 20) - log(2)) < 1e-15     # ln 2 = 2 artanh(1/3): the Mercator at the thirds

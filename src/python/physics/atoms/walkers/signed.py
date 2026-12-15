@@ -29,6 +29,7 @@ from typing import Any, cast
 import numpy as np
 from numpy.typing import NDArray
 
+from physics import alphabet
 from physics import config
 from physics.atoms import measured as atom
 from physics.atoms.walkers import feynman_kac
@@ -269,7 +270,7 @@ def _eval_green(disp: NDArray[np.int64], L: int) -> NDArray[np.float64]:
     return out
 
 
-@lru_cache(maxsize=32)
+@alphabet.turn_cache(maxsize=32)
 def core_cusp_table(
     Z: int, alpha: float, L_core: int = 32, r2_max: int = 64
 ) -> tuple[float, NDArray[np.float64]]:
@@ -280,6 +281,7 @@ def core_cusp_table(
     psi: thread.Vec = np.exp(-float(Z) * alpha * lat.r).astype(np.complex128)
     psi = psi / thread.norm(psi)
     ry_1e = 0.5 * (float(Z) * alpha) ** 2
+    half = alphabet.half_turn()                          # the taper's half turn
     dt = 2.0 / max(ry_1e, 1e-4)
     for _ in range(10):
         psi = thread.step(net, complex(dt, 0.0), psi, krylov=int(config.get("thread_krylov")))
@@ -299,7 +301,7 @@ def core_cusp_table(
             ratio = val / (amp * math.exp(-z_eff * math.sqrt(float(k))))
             if k > taper_start and r2_max > taper_start:
                 t = float(k - taper_start) / float(r2_max - taper_start)
-                w_tap = 0.5 * (1.0 + math.cos(math.pi * t))
+                w_tap = 0.5 * (1.0 + math.cos(half * t))
                 ratio = 1.0 + w_tap * (ratio - 1.0)
             tbl[k] = ratio
     return z_eff, tbl

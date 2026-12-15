@@ -266,7 +266,7 @@ def common_scale_masses(scale: float | None = None, masses: dict[str, float] | N
     scale = scale or M.mass("S044").value
     thresholds = (mq["c"], mq["b"], mq["t"])
     cf = float(casimir_fundamental())
-    mt_bar = mq["t"] / (1 + cf / (math.pi * inverse_alpha_s(mq["t"], thresholds, anchor)))
+    mt_bar = mq["t"] / (1 + cf / (alphabet.half_turn() * inverse_alpha_s(mq["t"], thresholds, anchor)))     # pi, the half turn
     start = {"u": LIGHT_SCALE, "d": LIGHT_SCALE, "s": LIGHT_SCALE, "c": mq["c"], "b": mq["b"], "t": mt_bar}
     value = dict(mq, t=mt_bar)
     return {q: run_mass(value[q], start[q], scale, thresholds, anchor) for q in mq}
@@ -348,6 +348,7 @@ def verdicts(n_sigma: float = 2) -> dict[tuple[str, str], dict]:
     """for each triple and scale: the candidates within n_sigma errors, the nearest of each, and the chance"""
     dc = {k: float(v) for k, v in delta_candidates().items()}
     rc = {k: math.sqrt(v) for k, v in r_squared_candidates().items()}
+    sixth = alphabet.turn() / 6                          # delta uniform on [0, pi/3], a sixth of the turn
     out = {}
     for name in TRIPLES:
         for scale in scales_of(name):
@@ -359,7 +360,7 @@ def verdicts(n_sigma: float = 2) -> dict[tuple[str, str], dict]:
                 "delta": [k for k, v in dc.items() if abs(v - t.delta) <= n_sigma * t.delta_err],
                 "nearest_delta": (near_d, (t.delta - dc[near_d]) / t.delta_err),
                 "nearest_r": (near_r, (t.r - rc[near_r]) / t.r_err),
-                "delta_chance": _cover(dc.values(), n_sigma * t.delta_err, 0, math.pi / 3),
+                "delta_chance": _cover(dc.values(), n_sigma * t.delta_err, 0, sixth),
                 "r_chance": _cover(rc.values(), n_sigma * t.r_err, 0, math.sqrt(2)),
                 "triple": t,
             }

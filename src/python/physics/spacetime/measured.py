@@ -14,7 +14,6 @@ from physics import units
 
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'registry', 'data', 'planck2018.csv')
 AU = units.AU_M                              # m, exact (IAU 2012; physics.units)
-MPC = units.MPC_M                            # m, from the parsec's definition
 
 
 @lru_cache(maxsize=None)
@@ -28,6 +27,11 @@ def value(name: str) -> tuple[float, str]:
     return float(v), unit
 
 
+def mpc() -> float:
+    """the megaparsec in m, from the parsec's definition (physics.units; its pi the half turn)"""
+    return units.mpc_m()
+
+
 def reference() -> str:
     return next(iter(table().values()))[2]
 
@@ -36,7 +40,7 @@ def hubble() -> float:
     """H0 in 1/s"""
     h, unit = value('H0')
     assert unit == 'km / (Mpc s)'
-    return h * 1000 / MPC
+    return h * 1000 / mpc()
 
 
 TABLE2 = os.path.join(os.path.dirname(DATA), 'planck2018_table2.csv')

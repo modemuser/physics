@@ -14,7 +14,7 @@ from functools import lru_cache
 
 import numpy as np
 
-from physics import codata
+from physics import alphabet, codata
 from physics.e8 import INDEX, ROOTS
 from physics.light import light_charge
 from physics.machine.tick import DAY
@@ -142,8 +142,9 @@ def test_against_schwinger_a_miss_by_ten() -> None:
     10.05 times too large; the screen's turn (mean 13 over the five e) 82 times. The 8/5 is rational: the sum over a
     finite day supplies no pi. Through two loops, with the measured alpha (CODATA 2022), a_e comes out 9.52 to 10.05
     times the measured anomaly (9.47 to 10.00 times the muon's); with the hinge's alpha = 1/128, 10.16 to 10.76 times."""
-    assert math.isclose(float(Fraction(8, 5)) * 2 * math.pi, 10.05, abs_tol=10 ** -2)
-    assert math.isclose(np.mean([float(s[2]) for s in _series("e", DAY, A.turn)]) * 2 * math.pi, 81.7, abs_tol=10 ** -1)
+    T = alphabet.turn()                                  # Schwinger's 1/(2 pi): one over the turn
+    assert math.isclose(float(Fraction(8, 5)) * T, 10.05, abs_tol=10 ** -2)
+    assert math.isclose(np.mean([float(s[2]) for s in _series("e", DAY, A.turn)]) * T, 81.7, abs_tol=10 ** -1)
     alpha = codata.value("fine-structure constant")[0]
     a_e = codata.value("electron mag. mom. anomaly")[0]
     from physics.modem.tick_laws import fine_structure
@@ -161,7 +162,7 @@ def test_against_petermann_the_sign_holds() -> None:
     197/144 + pi^2/12 - (pi^2/2) ln 2 + (3/4) zeta(3)); the machine's a_4 with theta's turn on e is negative on all five
     families (the sign holds) and 10 to 356 times larger."""
     zeta3 = sum(1 / n ** 3 for n in range(1, 10 ** 5))
-    c2 = (Fraction(197, 144) + math.pi ** 2 / 12 - math.pi ** 2 / 2 * math.log(2) + 0.75 * zeta3) / math.pi ** 2
+    c2 = (Fraction(197, 144) + math.pi ** 2 / 12 - math.pi ** 2 / 2 * math.log(2) + 0.75 * zeta3) / math.pi ** 2     # the paper's pi
     assert math.isclose(c2, -0.033282, abs_tol=10 ** -6)
     r = [float(s[4]) / c2 for s in _series("e", DAY, A.theta_turn)]
     assert all(x > 0 for x in r) and 10 < min(r) < 11 and 355 < max(r) < 357
@@ -217,10 +218,12 @@ def test_the_coupling_is_not_fixed_by_the_structure() -> None:
     assert readings == {"gaussian": (Fraction(1), 0), "walk kernel": (Fraction(1), 1),
                         "heaviside-lorentz": (Fraction(4), 1)}
     a2 = Fraction(8, 5)
-    times = {k: A.one_loop_per_alpha(a2, k) * 2 * math.pi for k in readings}
-    assert math.isclose(times["gaussian"], 16 * math.pi / 5)
-    assert math.isclose(times["walk kernel"], 16 * math.pi ** 2 / 5)
-    assert math.isclose(times["heaviside-lorentz"], 64 * math.pi ** 2 / 5)
+    T = alphabet.turn()
+    h = T / 2                                            # pi, the half turn
+    times = {k: A.one_loop_per_alpha(a2, k) * T for k in readings}
+    assert math.isclose(times["gaussian"], 16 * h / 5)
+    assert math.isclose(times["walk kernel"], 16 * h ** 2 / 5)
+    assert math.isclose(times["heaviside-lorentz"], 64 * h ** 2 / 5)
     assert min(times.values()) == times["gaussian"]
 
 

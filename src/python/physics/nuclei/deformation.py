@@ -39,9 +39,9 @@ from __future__ import annotations
 import math
 import statistics
 from fractions import Fraction
-from functools import lru_cache
 from typing import Iterable, NamedTuple
 
+from physics import alphabet
 from physics import config
 from physics.nuclei import measured
 from physics.nuclei import rotor as R
@@ -89,7 +89,7 @@ def _moments(pts) -> tuple[float, float, float]:
     return tuple(sum((p[i] - c[i]) ** 2 for p in pts) for i in range(3))
 
 
-@lru_cache(maxsize=None)
+@alphabet.turn_cache(maxsize=None)
 def shape(Z: int, N: int, half: bool = False) -> dict:
     """The re-packed pile of (Z, N): valence, shell, D, S, delta, beta, I_perp (nucleon sum, u^2)."""
     (lz, hz), (ln, hn) = open_layer(Z), open_layer(N)
@@ -111,7 +111,7 @@ def shape(Z: int, N: int, half: bool = False) -> dict:
     D = (q_rep - q_compact) / (EVEN * n)
     S = (mx + my + mz) / n
     delta = 3 * D / (EVEN * S + D)
-    beta = EVEN * math.sqrt(5 * math.pi) / 5 * D / S
+    beta = EVEN * math.sqrt(5 * alphabet.half_turn()) / 5 * D / S     # sqrt(5 pi), pi the half turn
     I_perp = EVEN * (mz + (mx + my) / EVEN)
     return dict(valence=valence, shell=shell, D=D, S=S, delta=delta, beta=beta, I_perp=I_perp)
 
@@ -156,7 +156,7 @@ class Row(NamedTuple):
     r_meas: float | None
 
 
-@lru_cache(maxsize=None)
+@alphabet.turn_cache(maxsize=None)
 def table(candidate: str) -> dict[tuple[int, int], Row]:
     """Every even-even nuclide with a 0+ ground state and a measured 2+ (tentative J-pi counted, as run 2572)."""
     t42 = R.r42_table()

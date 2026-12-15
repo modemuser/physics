@@ -21,6 +21,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from physics.light import exchange
+from physics import alphabet
 from physics import config
 from physics import e8
 from physics.thermo import information
@@ -210,7 +211,7 @@ class Viewpoint:
     """Observer measurement configuration passed into Modem.read / Modem.read_bell."""
 
     angle_a: float = 0.0
-    angle_b: float = math.pi / 8.0
+    angle_b: float = field(default_factory=lambda: alphabet.turn() / 8 / 2)     # pi/8, half an eighth of the turn
     eps: float | None = None
 
 
@@ -714,12 +715,17 @@ def run_through_loop(roots: Sequence[e8.Root], days: int = 1, order: Sequence[in
 
 def pipeline_bell_chsh(
     angle_a: float = 0.0,
-    angle_a2: float = math.pi / 4.0,
-    angle_b: float = math.pi / 8.0,
-    angle_b2: float = -math.pi / 8.0,
+    angle_a2: float | None = None,
+    angle_b: float | None = None,
+    angle_b2: float | None = None,
     local_factor: bool = False,
 ) -> dict[str, Any]:
-    """Run Bell H-010 CHSH through Machine -> BitStream -> Modem -> View."""
+    """Run Bell H-010 CHSH through Machine -> BitStream -> Modem -> View. The angles default to Tsirelson's: a2 = pi/4,
+    an eighth of the turn; b = pi/8 and b2 = -pi/8, half an eighth."""
+    eighth = alphabet.turn() / 8
+    angle_a2 = eighth if angle_a2 is None else angle_a2
+    angle_b = eighth / 2 if angle_b is None else angle_b
+    angle_b2 = -eighth / 2 if angle_b2 is None else angle_b2
     gluons = [r for r in e8.ROOTS if particles.particle(r).name == "gluon"]
     r_a, r_b = gluons[0], e8.neg(gluons[1])
     m = Machine()

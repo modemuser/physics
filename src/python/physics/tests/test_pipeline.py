@@ -10,7 +10,7 @@ from typing import Any
 
 from physics.atoms import on_the_net
 from physics.atoms import targets
-from physics import config
+from physics import alphabet, config
 from physics import e8
 from physics.thermo import information
 from physics import pipeline
@@ -151,7 +151,7 @@ def test_CRY_NEW_19_gravity_base_layer_and_electric_bitstream_force() -> None:
     # pinned to the ledger's electric_coupling: 1 per cent on it moves this level by 4e-3 and V_em(-1, 1, 1) by 8e-3; tolerance 1e-6
     assert abs(lv_att[0][0] - 1.717667160071139) < 1e-6
     v_em = information.electric_potential(1.0, -1.0, 1.0)["V_em"]
-    assert abs(v_em + math.pi / 4.0) < 1e-9
+    assert abs(v_em + alphabet.turn() / 8) < 1e-9                  # the electric coupling, an eighth of the turn
     assert lv_rep[0][0] <= 0.0
 
 

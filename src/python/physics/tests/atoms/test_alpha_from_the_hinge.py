@@ -4,7 +4,7 @@ from __future__ import annotations
 import math
 from fractions import Fraction
 
-from physics import codata, config, si
+from physics import alphabet, codata, config, si
 from physics.modem import projection, screening as SC
 from physics.particles import measured as M
 
@@ -36,7 +36,7 @@ def test_the_modem_reading_is_the_standard_conversion_from_on_shell() -> None:
     inv128 = 128.0
     modem = SC.inverse_alpha_at_zero_read_by_the_modem(inv128, m["Z"], pairs, m["W"])
     on_shell = 1 / SC.alpha_at_zero(inv128, m["Z"], pairs)
-    conversion = (100 / 27 - 1 / 6 - 1.75 * math.log(m["Z"] ** 2 / m["W"] ** 2)) / math.pi
+    conversion = (100 / 27 - 1 / 6 - 1.75 * math.log(m["Z"] ** 2 / m["W"] ** 2)) / alphabet.half_turn()
     assert abs(modem - on_shell - conversion) < 0.01, (modem - on_shell, conversion)
 
 
@@ -45,7 +45,7 @@ def test_with_the_w_the_reading_barely_depends_on_the_scale() -> None:
     without the W: a factor 2 in the scale moves 1/alpha(0) by 0.2. The scale that gives 137.036 lies between M_W and M_Z."""
     pairs, m = _pairs_and_scales()
     s = SC.modem_reading_slope(120.0, pairs, m["W"])
-    assert abs(s - 17 / (18 * math.pi)) < 1e-12, s
+    assert abs(s - 17 / (18 * alphabet.half_turn())) < 1e-12, s
     target = 1 / codata.value("fine-structure constant")[0]
     mu = SC.scale_for_inverse_alpha_at_zero(target, 128.0, pairs, m["W"], m["W"], m["t"])
     assert m["W"] < mu < m["Z"], mu

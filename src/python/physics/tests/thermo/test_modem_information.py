@@ -7,7 +7,7 @@ import sys
 from collections import Counter
 from fractions import Fraction
 
-from physics import e8
+from physics import alphabet, e8
 from physics.alphabet import DALETH, clock
 from physics.machine import reflect as F
 from physics.modem import lens, modulation as Mod, projection as P
@@ -66,14 +66,15 @@ def test_area_on_the_screen_a_shell_of_r_steps_holds_6r2_plus_2_places() -> None
     g = gravity.net_green_box(32)
     for r in range(8):
         flux = MI.ball_outflux(lat, g, dist, r)
-        assert abs(flux - (math.pi / 2) * (1 - MI.ball_places(r) / lat.n)) < 1e-12
+        assert abs(flux - (alphabet.turn() / 4) * (1 - MI.ball_places(r) / lat.n)) < 1e-12     # pi/2, the quarter turn
 
 
 def test_area_at_the_lens_is_the_horizon_area_over_1_minus_e_minus_4y_squared() -> None:
     """At depth y (u = tanh y = M/(2 rho), N = e^{-2y}) the areal radius R = rho psi^2 is 2M/(1 - N^2), exactly in
     Fractions for rational u; so the sphere's area is A = 16 pi M^2/(1 - e^{-4y})^2, falling to the horizon's 16 pi M^2 as
     y -> infinity and to pi M^2/y^2 for small y. It does not scale as e^{2y} (A e^{-2y} varies); the e^{2y} is the
-    ruler's, psi^2 = e^{2y} sech^2 y (lens.ruler_at_depth)."""
+    ruler's, psi^2 = e^{2y} sech^2 y (lens.ruler_at_depth). 4 pi is two turns, 16 pi eight, pi a half."""
+    T = alphabet.turn()
     for M in (Fraction(1), Fraction(5, 2)):
         for u in (Fraction(1, 7), Fraction(1, 3), Fraction(9, 10), Fraction(99, 100)):
             rho = M / (2 * u)
@@ -83,11 +84,11 @@ def test_area_at_the_lens_is_the_horizon_area_over_1_minus_e_minus_4y_squared() 
             u = math.tanh(y)
             rho = float(M) / (2 * u)
             R = rho * (1 + u) ** 2
-            assert abs(4 * math.pi * R * R / MI.sphere_area_at_depth(float(M), y) - 1) < 1e-12
+            assert abs(2 * T * R * R / MI.sphere_area_at_depth(float(M), y) - 1) < 1e-12
             assert abs(lens.ruler_at_depth(y) - math.exp(2 * y) / math.cosh(y) ** 2) < 1e-12
-        A_H = 16 * math.pi * float(M) ** 2
+        A_H = 8 * T * float(M) ** 2
         assert abs(MI.sphere_area_at_depth(float(M), 20.0) / A_H - 1) < 1e-15
-        assert abs(MI.sphere_area_at_depth(float(M), 1e-4) * 1e-8 / (math.pi * float(M) ** 2) - 1) < 1e-3
+        assert abs(MI.sphere_area_at_depth(float(M), 1e-4) * 1e-8 / (T / 2 * float(M) ** 2) - 1) < 1e-3
         ratios = [MI.sphere_area_at_depth(float(M), y) * math.exp(-2 * y) for y in (0.5, 1.0, 2.0)]
         assert max(ratios) / min(ratios) > 2
 
@@ -155,7 +156,7 @@ def test_information_of_holons_adds_and_a_hole_of_their_mass_overtakes_past_n_st
     aG = P.gravitational_coupling(Fraction(-1, 4))
     assert aG == Fraction(1, 2 ** 127)
     n_star = MI.holons_hole_crossing()
-    assert abs(n_star / (2 ** 127 * math.log(240) / (4 * math.pi)) - 1) < 1e-12
+    assert abs(n_star / (2 ** 127 * math.log(240) / (2 * alphabet.turn())) - 1) < 1e-12
     assert abs(MI.hole_nats(n_star) / MI.holons_nats(n_star) - 1) < 1e-12
     assert MI.hole_nats(n_star / 2) < MI.holons_nats(n_star / 2) and MI.hole_nats(2 * n_star) > MI.holons_nats(2 * n_star)
 

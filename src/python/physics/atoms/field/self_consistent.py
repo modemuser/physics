@@ -22,6 +22,7 @@ import numpy as np
 from physics.atoms.field.grid import RadialGrid
 
 from physics import si
+from physics import alphabet
 
 HARTREE_EV = si.convert(1, "E_h", "eV")                                    # the Hartree energy in eV (CODATA 2022)
 HARTREE_CM = si.convert(1, "E_h", "cm^-1")                                 # the Hartree energy per cm (h c)
@@ -68,9 +69,10 @@ _ABS_TOL = 1e-13
 
 
 def _hartree(g: RadialGrid, n: np.ndarray) -> np.ndarray:
-    dq = 4 * np.pi * g.r ** 3 * n * g.h
+    T = alphabet.turn()                                  # the sphere's 4 pi is two turns
+    dq = 2 * T * g.r ** 3 * n * g.h
     q = np.cumsum(dq) - 0.5 * dq
-    outer = 4 * np.pi * g.r ** 2 * n * g.h
+    outer = 2 * T * g.r ** 2 * n * g.h
     tail = np.cumsum(outer[::-1])[::-1] - 0.5 * outer
     return q / g.r + tail
 
@@ -80,6 +82,7 @@ def solve(z: int, config: dict[str, tuple[float, float]], tol: float = 1e-8, mix
     """The self-consistent field of the configuration; returns the total energy and the subshell energies by spin."""
     g = grid or RadialGrid(z)
     shells = parse(config)
+    T = alphabet.turn()                                  # the sphere's 4 pi is two turns, pi the half turn
     v_nuc = -float(z) / g.r
     n_s = [np.zeros_like(g.r), np.zeros_like(g.r)]
     v_s = [v_nuc.copy(), v_nuc.copy()]
@@ -99,16 +102,16 @@ def solve(z: int, config: dict[str, tuple[float, float]], tol: float = 1e-8, mix
                 for n, _, up, down in here:
                     occ = (up, down)[spin]
                     i = n - l - 1
-                    new[spin] += occ * w[:, i] ** 2 / g.r / (4 * np.pi)
+                    new[spin] += occ * w[:, i] ** 2 / g.r / (2 * T)
                     eps[(f"{n}{'spdf'[l]}", spin)] = float(e[i])
                     band += occ * float(e[i])
         n_s = new if it == 0 else [mix * a + (1 - mix) * b for a, b in zip(new, n_s)]
         n_tot = n_s[0] + n_s[1]
         v_h = _hartree(g, n_tot)
-        v_x = [-(6 * np.maximum(n, 0) / np.pi) ** (1 / 3) for n in n_s]
-        dv = 4 * np.pi * g.r ** 2
+        v_x = [-(12 * np.maximum(n, 0) / T) ** (1 / 3) for n in n_s]
+        dv = 2 * T * g.r ** 2
         e_h = 0.5 * g.integral(dv * v_h * n_tot)
-        e_x = -0.75 * (6 / np.pi) ** (1 / 3) * sum(g.integral(dv * np.maximum(n, 0) ** (4 / 3)) for n in n_s)
+        e_x = -0.75 * (12 / T) ** (1 / 3) * sum(g.integral(dv * np.maximum(n, 0) ** (4 / 3)) for n in n_s)
         vxn = sum(g.integral(dv * vx * n) for vx, n in zip(v_x, n_s))
         # energy from the input density (n_s) and the band from the field of the previous step: evaluate consistently
         v_s = [v_nuc + v_h + vx for vx in v_x]

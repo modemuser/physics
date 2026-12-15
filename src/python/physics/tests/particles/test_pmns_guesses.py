@@ -12,6 +12,7 @@ from fractions import Fraction
 
 import numpy as np
 
+from physics import alphabet
 from physics.alphabet import DALETH as DAY
 from physics.particles import measured as M
 from physics.particles import pmns_guesses as G
@@ -27,7 +28,7 @@ def test_the_standard_form_round_trips() -> None:
         for k, v in (("s12", s12), ("s23", s23), ("s13", s13), ("delta", d)):
             assert math.isclose(a[k], v, abs_tol=1e-10), (k, a[k], v)
         c = lambda s: math.sqrt(1 - s)
-        J = math.sqrt(s12 * s23 * s13) * c(s12) * c(s23) * c(s13) ** 2 * math.sin(math.pi * d)
+        J = math.sqrt(s12 * s23 * s13) * c(s12) * c(s23) * c(s13) ** 2 * math.sin(alphabet.half_turn() * d)
         assert math.isclose(G.jarlskog(U), J, abs_tol=1e-12)
     # rephasing rows and columns leaves the angles, the phase and J unchanged
     U = G.pdg_matrix(0.3, 0.55, 0.02, 1.3)
@@ -78,7 +79,7 @@ def test_theta13_from_the_smallest_turn() -> None:
     reaches theta13 (the smallest is 1/DAY); phi^-8 hits."""
     small = G.candidates("small turn", "s13")
     x = small["sin^2(2pi/DAY)/2"]
-    assert math.isclose(x, math.sin(2 * math.pi / DAY) ** 2 / 2)
+    assert math.isclose(x, math.sin(alphabet.turn() / DAY) ** 2 / 2)
     assert abs(G.pull("s13", x)) < 1
     assert abs(G.pull("s13", small["lambda_CKM^2/2"])) > 2
     assert G.census()[("rationals", "s13")]["hits_2"] == 0
@@ -126,7 +127,7 @@ def test_whole_patterns_ranked() -> None:
     # every held triple is a charged leptons' correction (R^dagger on the left) by the smallest turn, 1/DAY
     for r in held:
         assert r["side"] == "left" and r["theta"] == Fraction(1, DAY), r
-        assert math.isclose(r["angles"]["s13"], math.sin(2 * math.pi / DAY) ** 2 / 2, rel_tol=1e-12)
+        assert math.isclose(r["angles"]["s13"], math.sin(alphabet.turn() / DAY) ** 2 / 2, rel_tol=1e-12)
     best = res[0]
     assert best["left"] == "GR2" and best["plane"] == "12" and best["psi"] == Fraction(1, 5) and best["swap"]
     tbm = [r for r in held if r["left"] == "TBM"]

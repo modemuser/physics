@@ -6,7 +6,7 @@ import sys
 import numpy as np
 import sympy as sp
 
-from physics import e8
+from physics import alphabet, e8
 from physics.e8.en import coxeter
 from physics.machine import world
 from physics.modem import e12_tick as F
@@ -122,7 +122,8 @@ def test_the_observer_never_sees_a_tick_whole_the_machine_always_does() -> None:
     x = sp.symbols("x")
     salem = sp.Poly(x ** 6 - 6 * x ** 5 - x ** 4 - 4 * x ** 3 - x ** 2 - 6 * x + 1, x)
     assert salem.is_irreducible
-    angles = sorted(abs(float(sp.arg(r))) / (2 * np.pi) for r in salem.nroots(n=20) if abs(abs(complex(r)) - 1) < 1e-12)
+    T = alphabet.turn()
+    angles = sorted(abs(float(sp.arg(r))) / T for r in salem.nroots(n=20) if abs(abs(complex(r)) - 1) < 1e-12)
     assert len(angles) == 4 and abs(angles[0] - 0.1737793) < 1e-6 and abs(angles[2] - 0.3679564) < 1e-6
 
 

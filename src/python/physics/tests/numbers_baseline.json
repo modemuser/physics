@@ -1,6 +1,6 @@
 {
  "rule": "firm rule 10: bare numbers per module; may only fall (tests/test_numbers.py)",
- "total": 814,
+ "total": 812,
  "modules": {
   "alphabet.py": 1,
   "atoms/coulomb_from_the_net.py": 9,
@@ -29,7 +29,7 @@
   "light/__init__.py": 1,
   "light/coupling.py": 4,
   "light/exchange.py": 2,
-  "light/kernel.py": 13,
+  "light/kernel.py": 12,
   "light/views.py": 6,
   "machine/holons.py": 1,
   "machine/plate.py": 50,
@@ -86,7 +86,7 @@
   "thermo/boltzmann.py": 16,
   "thermo/entropy.py": 2,
   "thermo/information.py": 6,
-  "thermo/modem_information.py": 2,
+  "thermo/modem_information.py": 1,
   "thermo/temperature.py": 3,
   "units.py": 5,
   "universe.py": 1,

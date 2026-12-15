@@ -33,9 +33,9 @@ def test_nucleon_and_lepton_days_split_15() -> None:
 
 
 def test_spreads() -> None:
-    assert abs(DS.WATSON_FCC - 1.3446611832) < 1e-9
+    assert abs(DS.watson_fcc() - 1.3446611832) < 1e-9
     # free spread: g(0) - g(neighbour) = 1 (in units of g(0): 1/W)
-    assert abs((1 - DS.spread(0.0, (1, 1, 0))) * DS.WATSON_FCC - 1) < 2e-3
+    assert abs((1 - DS.spread(0.0, (1, 1, 0))) * DS.watson_fcc() - 1) < 2e-3
     # taken in at every second pixel: neighbour weight 0.0523 (8 Dec)
     assert abs(DS.spread(0.5, (1, 1, 0)) - 0.0523) < 5e-4
 

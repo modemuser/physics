@@ -53,8 +53,6 @@ _sfft_idct: Any = getattr(sfft, "idct")
 _sfft_dst: Any = getattr(sfft, "dst")
 _sfft_idst: Any = getattr(sfft, "idst")
 
-G0: float = math.gamma(0.25) ** 4 / (4.0 * math.pi ** 3)
-
 
 def _eo_bits(r: e8.Root) -> tuple[int, int]:
     """Even- and odd-tick bit sums over one 30-tick day (as in CRY-1873)."""
@@ -151,6 +149,7 @@ def free_walk_kernel_audit(L: int = 64) -> dict[str, Any]:
     """Compare zero-frequency diffusive walk sum, unitary walk |(1 - U)^-1|^2, and on_the_net.kernel_table."""
     full_turn = alphabet.turn()
     q = full_turn * np.fft.fftfreq(L)
+    G0 = on_the_net.watson_g0()                          # Gamma(1/4)^4/(4 pi^3), pi the half turn
     qx, qy, qz = _np_meshgrid(q, q, q, indexing="ij")
     cphi = np.asarray(np.cos(qx) * np.cos(qy) * np.cos(qz), dtype=np.float64)
     lam = np.asarray(1.0 - cphi, dtype=np.float64)
@@ -246,7 +245,7 @@ def free_walk_kernel_audit(L: int = 64) -> dict[str, Any]:
     # Check large-r asymptotic pi * r * K_walk(r) -> 1
     r_test = np.sqrt(xi ** 2 + yi ** 2 + zi ** 2)
     far_sel = sub & (r_test >= 30.0) & (r_test <= 50.0)
-    pi_r_k = math.pi * r_test[far_sel] * kinf_walk[:n_chk, :n_chk, :n_chk][far_sel]
+    pi_r_k = (full_turn / 2) * r_test[far_sel] * kinf_walk[:n_chk, :n_chk, :n_chk][far_sel]
 
     return {
         "L": L,
@@ -291,7 +290,7 @@ def walk_green_table(L_ref: int = 256) -> tuple[FloatArray, int]:
     c4 = xi ** 4 + yi ** 4 + zi ** 4 - 0.6 * (r_grid ** 4)
     fit = sub & (r_grid >= 12.0) & (r_grid <= 52.0)
     a_mat = np.asarray(_np_stack([r_grid[fit] ** 2, np.ones(int(fit.sum())), c4[fit]], axis=1), dtype=np.float64)
-    y_tgt = 1.0 / (math.pi * r_grid[fit]) - ks[fit]
+    y_tgt = 1.0 / ((full_turn / 2) * r_grid[fit]) - ks[fit]
     coef_raw = _np_lstsq(a_mat, y_tgt, rcond=None)[0]
     coef = np.asarray(coef_raw, dtype=np.float64)
     k_inf = ks + float(coef[1]) + float(coef[0]) * (r_grid ** 2) + float(coef[2]) * c4
@@ -306,7 +305,7 @@ def walk_kernel_at(dx: FloatArray, dy: FloatArray, dz: FloatArray) -> FloatArray
     iz = dz.astype(np.intp)
     r = np.sqrt(dx * dx + dy * dy + dz * dz)
     inside = (ix < n_tab) & (iy < n_tab) & (iz < n_tab) & (r < float(n_tab - 1))
-    out = 1.0 / (math.pi * np.maximum(r, 1e-9))
+    out = 1.0 / (alphabet.half_turn() * np.maximum(r, 1e-9))     # 1/(pi r), pi the half turn
     out[inside] = k_inf[ix[inside], iy[inside], iz[inside]]
     return out
 
@@ -342,6 +341,7 @@ class ParitySector:
     of_orbit: IntArray
     n_orbits: int
     m: float
+    quarter: float              # pi/2, the quarter turn, read once at build_sector
 
     def _transform(self, arr: FloatArray, inverse: bool = False) -> FloatArray:
         out = arr
@@ -381,7 +381,7 @@ class ParitySector:
         f = vec * self.inv_sw
         f_e = f[: self.n_even].reshape(self.shape_even)
         f_o = f[self.n_even :].reshape(self.shape_odd)
-        c0 = math.pi / 2.0 - self.m
+        c0 = self.quarter - self.m
         out = np.empty(self.n, dtype=np.float64)
         out[: self.n_even] = (c0 * f_e - self._b_even(self._hop(f_o, to_odd=False))).ravel()
         out[self.n_even :] = (c0 * f_o - self._hop(self._b_even(f_e), to_odd=True)).ravel()
@@ -424,7 +424,7 @@ def build_sector(L: int, alpha: float, m: float, par: str, q_product: int) -> Pa
     w_arr = axes[0][1][ix] * axes[1][1][iy] * axes[2][1][iz]
     sw = np.sqrt(w_arr)
     r = np.sqrt(vx * vx + vy * vy + vz * vz)
-    v_pot = float(q_product) * (math.pi * alpha) * walk_kernel_at(vx, vy, vz)
+    v_pot = float(q_product) * ((full_turn / 2) * alpha) * walk_kernel_at(vx, vy, vz)
     c0, c1, c2 = np.cos(axes[0][2]), np.cos(axes[1][2]), np.cos(axes[2][2])
     cphi = c0[:, None, None] * c1[None, :, None] * c2[None, None, :]
     t_kin = np.asarray(np.arccos(_np_clip(math.cos(m) * cphi, -1.0, 1.0)) - m, dtype=np.float64)
@@ -433,7 +433,7 @@ def build_sector(L: int, alpha: float, m: float, par: str, q_product: int) -> Pa
     for a, p in enumerate(par):
         n_e = shape_even[a]
         j = np.arange(n_e, dtype=np.float64) if p == "e" else np.arange(1, n_e + 1, dtype=np.float64)
-        c2_axes.append(np.asarray((1.0 + np.cos(math.pi * j / float(half // 2))) / 2.0, dtype=np.float64))
+        c2_axes.append(np.asarray((1.0 + np.cos((full_turn / 2) * j / float(half // 2))) / 2.0, dtype=np.float64))
     s_hop = np.sqrt(c2_axes[0][:, None, None] * c2_axes[1][None, :, None] * c2_axes[2][None, None, :])
     mu = math.cos(m)
     b_hop = np.full(s_hop.shape, mu)
@@ -463,6 +463,7 @@ def build_sector(L: int, alpha: float, m: float, par: str, q_product: int) -> Pa
         of_orbit=of_orbit,
         n_orbits=int(of_orbit.max()) + 1,
         m=float(m),
+        quarter=full_turn / 4,
     )
 
 
@@ -489,9 +490,11 @@ def solve_sector(sec: ParitySector, k_eigs: int, by_orbits: bool = True) -> list
 
 def run_hydrogen_from_light(
     cases: tuple[tuple[float, int], ...] = ((3.0, 192), (4.0, 256), (5.0, 320)),
-    m: float = math.pi / 4.0,
+    m: float | None = None,
 ) -> dict[str, Any]:
-    """Solve hydrogen using derived K_walk and physics.light charges (coupling alpha = 1/(M a_B) put in)."""
+    """Solve hydrogen using derived K_walk and physics.light charges (coupling alpha = 1/(M a_B) put in); m defaults to
+    pi/4, an eighth of the turn."""
+    m = alphabet.turn() / 8 if m is None else m
     charge_info = light_charges_audit()
     q_prod = int(charge_info["q_e_times_q_p"])
     m_mass = math.tan(m)

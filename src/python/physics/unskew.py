@@ -323,7 +323,7 @@ class _Parser:
         if x == r"\sqrt":
             return sp.sqrt(self.arg())
         if x == r"\pi":
-            return sp.pi
+            return alphabet.half_turn_exact()          # pi, the half turn
         if x in (r"\varphi", r"\phi"):
             return GOLDEN
         if x == r"\ln":
@@ -389,7 +389,7 @@ def _kind(v: sp.Expr) -> tuple[str, int | None, str]:
     v = sp.expand(sp.radsimp(v))
     if v.has(sp.cos) or v.has(sp.sin):
         raise _Unread("a cosine that does not reduce")
-    if v.has(sp.pi) or v.has(sp.log) or v.has(sp.exp) or v.has(sp.E):
+    if v.has(*alphabet.turn_atoms()) or v.has(sp.log) or v.has(sp.exp) or v.has(sp.E):
         return "transcendental", TRANSCENDENTAL_AT, ""
     if v.is_Integer:
         return "whole", 0 if v in (0, 1) else 1, ""
@@ -591,7 +591,7 @@ def _storey_column(key: str) -> bool:
     return re.fullmatch(r"E\d+", key) is not None
 
 
-@lru_cache(maxsize=1)
+@alphabet.turn_cache(maxsize=1)
 def audit() -> Audit:
     rows, cols = big_rows(), C.BIG_COLUMNS
     cells, ooo, noa, unread_all = [], [], [], []

@@ -8,7 +8,7 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics import e8
+from physics import alphabet, e8
 from physics.e8 import ROOTS, THETA, Root
 from physics.modem import angular_momentum as AM
 
@@ -172,11 +172,11 @@ def test_the_family_turn_is_a_third_of_a_turn_and_the_smallest_turn_guides_to_ca
     run 2580) by between a twentieth and a tenth of it (7.6 per cent), many of the fit's errors away: a guide to where
     the Cabibbo angle sits, not a match, and no law in the package sets the angle."""
     assert AM.family_turn_angles() == [Fraction(-1, 3), 0, 0, 0, 0, 0, 0, Fraction(1, 3)]
-    assert math.isclose(AM.smallest_coxeter_turn(), 2 * math.pi / 30)
+    assert math.isclose(AM.smallest_coxeter_turn(), alphabet.turn() / alphabet.DALETH)
     from physics.particles import measured
     v_us = measured.ckm_review("fit")[0][1]
     assert v_us.pdgid == "V_us_fit"
-    assert math.sin(2 * math.pi / 3) > 3 * v_us.value
+    assert math.sin(alphabet.turn() / 3) > 3 * v_us.value
     smallest = math.sin(AM.smallest_coxeter_turn())
     miss = 1 - smallest / v_us.value
     assert Fraction(1, 20) < miss < Fraction(1, 10)                                   # a guide: 7.6 per cent below

@@ -292,10 +292,10 @@ def census() -> dict[tuple[str, str], dict]:
 # -- matrices -----------------------------------------------------------------------------------------------------------
 
 def pdg_matrix(s12: float, s23: float, s13: float, delta: float) -> NDArray[np.complex128]:
-    """the standard form R_23 U_13(delta) R_12 from sin^2 of the three angles and delta in units of pi"""
+    """the standard form R_23 U_13(delta) R_12 from sin^2 of the three angles and delta in units of pi, half turns"""
     c = lambda s: math.sqrt(1 - s)
     r = math.sqrt
-    e = cmath.exp(1j * math.pi * delta)
+    e = cmath.exp(1j * alphabet.half_turn() * delta)
     R23 = np.array([[1, 0, 0], [0, c(s23), r(s23)], [0, -r(s23), c(s23)]], dtype=complex)
     U13 = np.array([[c(s13), 0, r(s13) / e], [0, 1, 0], [-r(s13) * e, 0, c(s13)]], dtype=complex)
     R12 = np.array([[c(s12), r(s12), 0], [-r(s12), c(s12), 0], [0, 0, 1]], dtype=complex)
@@ -308,7 +308,7 @@ def jarlskog(U: NDArray) -> float:
 
 
 def angles(U: NDArray) -> dict[str, float]:
-    """sin^2 of the three angles and delta (units of pi, in [0, 2)) of a unitary 3 x 3, rephasing-invariant"""
+    """sin^2 of the three angles and delta (units of pi, half turns, in [0, 2)) of a unitary 3 x 3, rephasing-invariant"""
     A = np.abs(U) ** 2
     s13 = float(A[0, 2])
     c13 = 1 - s13
@@ -319,7 +319,7 @@ def angles(U: NDArray) -> dict[str, float]:
         return {"s12": s12, "s23": s23, "s13": s13, "delta": 0.0}
     cos_d = (s12 * s23 + (1 - s12) * (1 - s23) * s13 - float(A[2, 0])) / (2 * k)
     sin_d = jarlskog(U) / (k * c13)
-    d = math.atan2(sin_d, cos_d) / math.pi
+    d = math.atan2(sin_d, cos_d) / alphabet.half_turn()
     return {"s12": s12, "s23": s23, "s13": s13, "delta": d % 2}
 
 

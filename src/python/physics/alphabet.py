@@ -21,13 +21,15 @@ The shares of a chronon with sides E_e, E_o (whole counts), B = E_e + E_o:
 The full turn (15 Dec, run 2596): the 2 pi is one shared object, the full turn, together with i, e and 1:
 
     turn()          TURN = config "turn" (the given, the modem's unit), read at call time and never captured
+    half_turn()     pi = TURN/2, the half turn (half_turn_exact() for sympy; turn_atoms() the symbols the turn is made of)
     quarter_turn()  i = e^(i TURN/4):  i^2 = -1, four quarter turns are the turn
     Euler           e^(i TURN) = 1: the counted day S^DAY = 1 read through the modem, each tick an angle TURN/DAY,
                     S^u = sum_j P_j e^(i TURN j u/DAY) (particles.anomalous_moment.continuous_power)
     turn_exact()    the same turn as an exact sympy number, (TURN/pi) pi = 2 pi
 
 Only the full turn is counted: the tick's half day S^15 is not -1 (it negates 2 of the 240 roots), while E8's Coxeter
-element has c^15 = -1 (tests/test_turn.py). Every 2 pi of the package reads turn(); tests/test_turn.py guards it.
+element has c^15 = -1 (tests/test_turn.py). Every 2 pi of the package reads turn(), and since run 2598 every pi is a
+fraction of it (pi the half turn, pi/2 the quarter, pi/4 the eighth); tests/test_turn.py guards both.
 
 Exact Fractions wherever the value is rational; 1/T is a logarithm (a float). This module reads nothing of the
 package but the settings (config, read inside turn()): every side may read it (physics.sides puts it with the math).
@@ -56,6 +58,12 @@ def turn() -> float:
     return float(config.get("turn"))
 
 
+def half_turn() -> float:
+    """pi, the half turn: TURN/2 (exactly math.pi at the given; halving is exact in floating point). The tick does not
+    count a half turn (S^15 negates 2 of the 240 roots); E8's Coxeter element does (c^15 = -1)."""
+    return turn() / 2
+
+
 def quarter_turn() -> complex:
     """i = e^(i TURN/4): the quarter turn of the shared turn; i^2 = -1 and four quarter turns are the turn."""
     return cmath.exp(1j * turn() / 4)
@@ -78,10 +86,23 @@ def turn_cache(maxsize: int | None = None) -> Callable[[Callable[..., Any]], Cal
     return deco
 
 
+@turn_cache(maxsize=4)
 def turn_exact():
     """The full turn as an exact sympy number: (TURN/pi) pi, TURN/pi read as a ratio of whole numbers (2 at the given)."""
     import sympy as sp
     return sp.nsimplify(turn() / math.pi, rational=True) * sp.pi
+
+
+def half_turn_exact():
+    """The half turn as an exact sympy number, turn_exact()/2 (sympy's pi at the given)."""
+    return turn_exact() / 2
+
+
+def turn_atoms() -> frozenset:
+    """The transcendental number symbols the exact turn is made of ({pi}): what an exact expression carries when it
+    carries a turn, read off the turn and not typed."""
+    import sympy as sp
+    return frozenset(turn_exact().atoms(sp.NumberSymbol))
 
 
 def shares(E_e: int, E_o: int) -> tuple[Fraction, Fraction]:

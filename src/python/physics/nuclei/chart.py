@@ -61,12 +61,14 @@ CHART_SETTINGS: tuple[str, ...] = ("helium4_binding", "deuteron_binding", "chart
 
 # ---------------------------------------------------------------- the raster: how counts spread over pixels with twelve neighbours
 
-def _spread_table(kmax: int = 520, L: int = 144, watson: float = DS.WATSON_FCC) -> list[float]:
+@alphabet.turn_cache(maxsize=2)
+def _spread_table(kmax: int = 520, L: int = 144, watson: float | None = None) -> list[float]:
     """S(k): the mean of g(x - y) / g(0) over all pairs of the k pixels nearest a centre, g the raster's own spread of counts.
 
     g is the lattice Green function of the raster with twelve neighbours (face-centred cubic), g(0) Watson's number.
     The centre is tried on a pixel, on a link, and in the two kinds of hole; the smallest S is kept.
     """
+    watson = DS.watson_fcc() if watson is None else watson
     kk = alphabet.turn() * np.arange(L) / L
     c = np.cos(kk)
     cx, cy, cz = c[:, None, None], c[None, :, None], c[None, None, :]
@@ -93,16 +95,14 @@ def _spread_table(kmax: int = 520, L: int = 144, watson: float = DS.WATSON_FCC) 
     return [round(float(x), 6) for x in best]
 
 
-_S: list[float] = _spread_table()
-
-
 def spread(k: float) -> float:
     """S at k pixels, read linearly between whole numbers. A pixel holds at most a deuteron, so A nucleons span k = A/2 pixels."""
     if k <= 1:
         return 1.0
     i = int(k)
     f = k - i
-    return _S[i - 1] * (1 - f) + _S[min(i, len(_S) - 1)] * f
+    S = _spread_table()                                  # the raster's spread, cached on the turn (not read at import)
+    return S[i - 1] * (1 - f) + S[min(i, len(S) - 1)] * f
 
 
 # ---------------------------------------------------------------- the pile of helium-4 units

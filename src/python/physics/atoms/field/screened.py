@@ -22,9 +22,15 @@ from functools import lru_cache
 import numpy as np
 from scipy.integrate import solve_bvp
 
-B0 = 0.5 * (3 * np.pi / 4) ** (2.0 / 3.0)
+from physics import alphabet
+
 LETTERS = "spdfghik"
 _X0, _X1 = 1e-8, 1e5
+
+
+def b0() -> float:
+    """B0 = (1/2)(3 pi/4)^(2/3), Thomas-Fermi's constant, with pi the half turn: (1/2)(3 TURN/8)^(2/3)."""
+    return 0.5 * (3 * alphabet.turn() / 8) ** (2.0 / 3.0)
 
 
 @lru_cache(maxsize=1)
@@ -82,7 +88,7 @@ def _neg_count(base: np.ndarray, wgt: np.ndarray, lam: np.ndarray, h: float) -> 
     return cnt
 
 
-@lru_cache(maxsize=4)
+@alphabet.turn_cache(maxsize=4)
 def thresholds(l_max: int = 3, per_l: int = 8, h: float = 0.004) -> tuple[tuple[float, int, int], ...]:
     """(Z_c, n, l) for each subshell, sorted by Z_c: the Z past which (n, l) is bound in the neutral atom's field."""
     t = np.arange(-14.0, 18.0, h)[1:]
@@ -96,7 +102,8 @@ def thresholds(l_max: int = 3, per_l: int = 8, h: float = 0.004) -> tuple[tuple[
         up = _neg_count(base, wgt, mid, h) > kk
         hi, lo = np.where(up, mid, hi), np.where(up, lo, mid)
     g = 0.5 * (lo + hi)
-    out = [(float((g[l, k] / (2 * B0)) ** 1.5), k + l + 1, l) for l in ls for k in range(per_l) if g[l, k] < 399]
+    b = b0()
+    out = [(float((g[l, k] / (2 * b)) ** 1.5), k + l + 1, l) for l in ls for k in range(per_l) if g[l, k] < 399]
     return tuple(sorted(out))
 
 

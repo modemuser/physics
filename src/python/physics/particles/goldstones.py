@@ -41,6 +41,7 @@ from dataclasses import dataclass
 from typing import Callable
 from fractions import Fraction
 
+from physics import alphabet
 from physics.e8 import inner
 from physics.particles import Particle, all_particles, in_family, of, particle
 
@@ -159,12 +160,12 @@ def alpha_zero_room(inverse_alpha0: float, target: float, budget: float) -> floa
 
 def lightest_allowed(mu: float, weight: float, room: float) -> float:
     """The lightest common mass for charged states of total weight `weight` read at mu: mu exp(-3 pi room / (2 weight))."""
-    return mu * math.exp(-3 * math.pi * room / (2 * weight))
+    return mu * math.exp(-3 * alphabet.half_turn() * room / (2 * weight))     # pi, the half turn
 
 
 def most_allowed_at(mass: float, mu: float, weight: float, room: float) -> int | None:
     """How many charged states of weight `weight` at `mass` the room allows; None at or above mu (decoupled)."""
     if mass >= mu:
         return None
-    each = weight / (3 * math.pi) * 2 * math.log(mu / mass)
+    each = weight / (3 * alphabet.half_turn()) * 2 * math.log(mu / mass)
     return math.floor(room / each)

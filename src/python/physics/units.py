@@ -23,7 +23,9 @@ from __future__ import annotations
 
 from fractions import Fraction
 from itertools import product
-from math import gcd, pi, prod
+from math import gcd, prod
+
+from physics import alphabet
 
 
 AXES = ("T", "L", "M", "Theta")
@@ -137,12 +139,21 @@ def to_standard(axis: str) -> dict[str, Fraction]:
 
 
 # Exact definitions, not measurements: the decimal prefixes, the day of 86 400 s and the Julian year of 365.25 days,
-# the astronomical unit (IAU 2012) and the parsec (648 000 / pi astronomical units).
+# the astronomical unit (IAU 2012) and the parsec (648 000 / pi astronomical units: 648 000 arcseconds in a half turn).
 PREFIX = {"T": 1e12, "G": 1e9, "M": 1e6, "k": 1e3, "": 1.0, "m": 1e-3, "u": 1e-6, "n": 1e-9, "p": 1e-12, "f": 1e-15}
 JULIAN_YEAR_S = 365.25 * 86400
 AU_M = 149597870700.0
-PARSEC_M = 648000 / pi * AU_M
-MPC_M = 1e6 * PARSEC_M
+
+
+def parsec_m() -> float:
+    """the parsec in metres: AU/(one arcsecond in radians) = (648 000/pi) AU, pi the half turn (648 000 arcseconds)"""
+    return 648000 / alphabet.half_turn() * AU_M
+
+
+def mpc_m() -> float:
+    """the megaparsec in metres"""
+    return 1e6 * parsec_m()
+
 
 def in_dual(v) -> bool:
     """v in D4's dual: all coordinates whole or all half-odd, with v . root whole for every constant"""

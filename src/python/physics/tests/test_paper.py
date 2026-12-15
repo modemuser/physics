@@ -10,6 +10,7 @@ from typing import Any
 
 import numpy as np
 
+from physics import alphabet
 from physics.modem import dictionary
 from physics import e8
 from physics.stack import frame
@@ -202,7 +203,7 @@ def test_hinge_identities_CRY_1508():
         assert abs(projection.omega_from_theta(h.theta) - float(h.omega)) < 1e-12
         a, _w, lam = projection.amplitudes(float(h.u))
         assert abs(a ** 2 - float(h.alpha)) < 1e-12 and abs(math.tan(lam) - math.exp(h.phi)) < 1e-9
-        assert abs(h.theta - (2 * lam - math.pi / 2)) < 1e-12                         # theta = 2 lam - pi/2
+        assert abs(h.theta - (2 * lam - alphabet.turn() / 4)) < 1e-12                 # theta = 2 lam - pi/2, a quarter turn
 
 
 def test_class_24_6_has_u_minus_3_5_and_clock_4_CRY_1508():
@@ -305,7 +306,7 @@ def test_numeric_check_light_bending_4M_over_b_CRY_086_815():
 
 def test_numeric_check_perihelion_6_pi_M_over_p_CRY_144():
     p = 1e4
-    assert abs(gravity.perihelion_shift(1.0, p) / (6 * math.pi / p) - 1) < 0.01
+    assert abs(gravity.perihelion_shift(1.0, p) / (3 * alphabet.turn() / p) - 1) < 0.01     # 6 pi/p: three turns over p
 
 
 def test_dictionary_redshift_velocity_heat_walk_bell():
@@ -328,7 +329,8 @@ def test_dictionary_redshift_velocity_heat_walk_bell():
     k = 1e-3
     assert abs(dictionary.walk_omega(0.0, k, 0, 0) / k - 0.5) < 1e-5
     # Bell: CHSH reaches 2 sqrt 2 [L CRY-097]
-    assert abs(dictionary.chsh(0, math.pi / 4, math.pi / 8, 3 * math.pi / 8) - 2 * math.sqrt(2)) < 1e-12
+    eighth = alphabet.turn() / 8                         # Tsirelson's settings in eighths of the turn
+    assert abs(dictionary.chsh(0, eighth, eighth / 2, 3 * eighth / 2) - 2 * math.sqrt(2)) < 1e-12
 
 
 def test_paper_level_is_one_tick_off_the_stack_action_inside_a_day():

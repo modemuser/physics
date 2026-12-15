@@ -35,7 +35,7 @@ import traceback
 from fractions import Fraction
 from typing import Callable
 
-from physics import codata, config
+from physics import alphabet, codata, config
 from physics.e8 import ROOTS
 from physics.modem import dictionary, projection
 from physics.spacetime import cosmos, gravity, horizons, measured
@@ -90,7 +90,7 @@ def test_hawking_surface_gravity_from_the_clock() -> None:
     for M in MASSES:
         rho = horizons.clock_stop(M)
         assert gravity.static_acceleration(M, rho) / gravity.ruler(M, rho) == dictionary.surface_gravity(M)
-        assert abs(horizons.hawking_temperature(M) * 8 * math.pi * float(M) - 1) < 1e-12
+        assert abs(horizons.hawking_temperature(M) * 4 * alphabet.turn() * float(M) - 1) < 1e-12     # 8 pi M: four turns M
 
 
 def test_hawking_outgoing_light_peels_at_kappa() -> None:
@@ -112,7 +112,7 @@ def test_hawking_reader_weight_gives_the_turn() -> None:
         kappa = float(dictionary.surface_gravity(M))
         for W in (kappa / 3, kappa, 4 * kappa):
             w = horizons.reader_weight(W, kappa)
-            assert abs(math.log(w) + 2 * math.pi * W / kappa) < 1e-12, (M, W, w)
+            assert abs(math.log(w) + alphabet.turn() * W / kappa) < 1e-12, (M, W, w)
         assert abs(horizons.reader_temperature(kappa) / horizons.hawking_temperature(M) - 1) < 1e-12
 
 
@@ -207,14 +207,14 @@ def test_gibbons_hawking_de_sitter_against_the_count() -> None:
     assert 79 < math.log10(N) < 80
     S_count = horizons.hole_entropy_of_count(aG)
     assert abs(horizons.de_sitter_entropy(cosmos.hubble(aG, G, mp, c), G, hbar, c) / S_count - 1) < 1e-12
-    assert abs(S_count / N ** 1.5 / (4 * math.pi * math.sqrt(config.get("universe_combinations"))) - 1) < 1e-12
+    assert abs(S_count / N ** 1.5 / (2 * alphabet.turn() * math.sqrt(config.get("universe_combinations"))) - 1) < 1e-12     # 4 pi: two turns
     assert abs(S / S_count - 1) < 1e-3                       # the 1920 fit to Planck's H0, read back
     assert 42 < math.log10(S / N) < 43                       # nats per proton mass of the count: not one
     # the machine's alpha_G = 2^-127: S = 4 pi 1920^2 2^381 nats
     aG_m = projection.gravitational_coupling(Fraction(-1, 4))
     assert aG_m == Fraction(1, 2 ** 127)
     bits_m = horizons.hole_entropy_of_count(aG_m) / math.log(2)
-    assert abs(math.log2(bits_m) - (math.log2(4 * math.pi * 1920 ** 2 / math.log(2)) + 381)) < 1e-9
+    assert abs(math.log2(bits_m) - (math.log2(2 * alphabet.turn() * 1920 ** 2 / math.log(2)) + 381)) < 1e-9
     assert 406 < math.log2(bits_m) < 408 and 264 < math.log2(cosmos.count(aG_m)) < 266
 
 
@@ -228,7 +228,8 @@ def test_jacobson_first_law_with_the_readers_temperature() -> None:
         kappa = float(horizons.peel_rate(M, Fraction(1, 10 ** 12)))
         T = horizons.reader_temperature(kappa)
         h = 1e-6
-        S = lambda m: horizons.area_coefficient(Fraction(1)) * math.pi * float(horizons.area_over_pi(Fraction(m)))
+        half = alphabet.half_turn()
+        S = lambda m: horizons.area_coefficient(Fraction(1)) * half * float(horizons.area_over_pi(Fraction(m)))
         dS = (S(float(M) + h) - S(float(M) - h)) / (2 * h)
         assert abs(T * dS - 1) < 1e-6, (M, T * dS)
 
@@ -301,7 +302,7 @@ def test_the_turn_is_one_shared_object_in_every_horizon_law() -> None:
         "horizons.thermal_share": lambda: from_share(horizons.thermal_share(E, kappa)),
         "horizons.reader_temperature": lambda: horizons.reader_temperature(kappa),
         "dictionary.horizon_mode_share": lambda: from_share(dictionary.horizon_mode_share(E, kappa)),
-        "dictionary.temperature": lambda: float(dictionary.temperature(M)) / math.pi,
+        "dictionary.temperature": lambda: float(dictionary.temperature(M)) / alphabet.half_turn(),     # the coefficient of 1/pi, pi the half turn
     }
     t0 = horizons.turn()
     base = {k: f() for k, f in laws.items()}

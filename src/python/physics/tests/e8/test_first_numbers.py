@@ -5,6 +5,7 @@ from fractions import Fraction
 
 import sympy as sp
 
+from physics import alphabet
 from physics.e8 import first_numbers as F
 
 
@@ -34,7 +35,7 @@ def test_the_diagram_with_ones_on_its_links() -> None:
     assert sp.simplify(lam[3] - (1 + sp.sqrt(5)) / 2) == 0
     assert sp.simplify(lam[5] - (sp.sqrt(2) + sp.sqrt(6)) / 2) == 0
     for n, h in ((5, 8), (7, 18), (8, 30)):
-        assert abs(float(lam[n - 1]) - float(2 * sp.cos(sp.pi / h))) < 1e-12
+        assert abs(float(lam[n - 1]) - float(2 * sp.cos(alphabet.half_turn_exact() / h))) < 1e-12
 
 
 def test_the_transcendentals_enter_at_the_projection() -> None:
@@ -45,12 +46,12 @@ def test_the_transcendentals_enter_at_the_projection() -> None:
     from physics.modem import projection as P
     us = {P.from_counts(*reflect.sides(a)).u for a in e8.ROOTS}
     assert Fraction(1, 3) in us
-    assert P.theta_exact(Fraction(1)) == sp.pi / 2
+    assert P.theta_exact(Fraction(1)) == alphabet.turn_exact() / 4
     assert sp.simplify(2 * P.phi_exact(Fraction(1, 3)) - sp.log(2)) == 0
     for u in us:
         if abs(u) < 1:
             assert sp.simplify(sp.exp(2 * P.phi_exact(u))).is_rational
-    assert sp.pi.is_algebraic is False and sp.E.is_algebraic is False
+    assert alphabet.half_turn_exact().is_algebraic is False and sp.E.is_algebraic is False
 
 
 def main() -> int:

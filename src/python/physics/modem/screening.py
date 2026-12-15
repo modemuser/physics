@@ -38,7 +38,7 @@ def pair_screening(s: float, mass: float, colours_charge2: float, alpha0: float)
     else:
         b = math.sqrt(4 * r - 1)
         L = 2 * b * math.atan(1 / b)
-    return alpha0 / (3 * math.pi) * colours_charge2 * (-5.0 / 3 - 4 * r + (1 + 2 * r) * L)
+    return alpha0 / (3 * alphabet.half_turn()) * colours_charge2 * (-5.0 / 3 - 4 * r + (1 + 2 * r) * L)     # pi, the half turn
 
 
 def mercator_distance(energy: float, mass: float) -> float:
@@ -48,7 +48,8 @@ def mercator_distance(energy: float, mass: float) -> float:
 
 def free_quark_running(energy: float, from_energy: float, colours_charge2: float, alpha0: float, alpha_s: float) -> float:
     """Delta alpha added by free quarks between two energies far above their masses: (alpha/3pi) N_c Q^2 2 ln(E/E0)(1 + alpha_s/pi)"""
-    return alpha0 / (3 * math.pi) * colours_charge2 * 2 * math.log(energy / from_energy) * (1 + alpha_s / math.pi)
+    half = alphabet.half_turn()                          # pi, the half turn
+    return alpha0 / (3 * half) * colours_charge2 * 2 * math.log(energy / from_energy) * (1 + alpha_s / half)
 
 
 def coupling_seen(energy: float, alpha0: float, pairs: Iterable[tuple[float, float]], hadrons: float = 0.0) -> float:
@@ -147,7 +148,7 @@ def scalar_pair_screening(s: float, mass: float, charge2: float, alpha0: float) 
     (alpha/12pi) Q^2 [ -8/3 + 4 r ... ] approximated here by its far form (valid for m^2 << s)"""
     if s <= 4 * mass * mass:
         return 0.0
-    return alpha0 / (3 * math.pi) * charge2 * 0.25 * (math.log(s / (mass * mass)) - 8.0 / 3)
+    return alpha0 / (3 * alphabet.half_turn()) * charge2 * 0.25 * (math.log(s / (mass * mass)) - 8.0 / 3)     # pi, the half turn
 
 
 def strong_inverse_coupling(energy: float, from_energy: float, inverse_alpha0: float,
@@ -185,18 +186,20 @@ def _with_the_w(pairs, w_mass: float):
 
 def modem_screening(mu: float, pairs) -> float:
     """sum over pairs lighter than mu of (w/3 pi) ln(mu^2/m^2): what the pairs add to 1/alpha between 0 and mu"""
-    return sum(w / (3 * math.pi) * 2 * math.log(mu / m) for m, w in pairs if m < mu)
+    half = alphabet.half_turn()                          # pi, the half turn
+    return sum(w / (3 * half) * 2 * math.log(mu / m) for m, w in pairs if m < mu)
 
 
 def inverse_alpha_at_zero_read_by_the_modem(inverse_coupling: float, mu: float, pairs, w_mass: float) -> float:
     """1/alpha(0) when 1/inverse_coupling is the modem's coupling at the scale mu (mu >= w_mass: the W counted)"""
     assert mu >= w_mass
-    return inverse_coupling + modem_screening(mu, _with_the_w(pairs, w_mass)) - float(w_matching()) / math.pi
+    return inverse_coupling + modem_screening(mu, _with_the_w(pairs, w_mass)) - float(w_matching()) / alphabet.half_turn()
 
 
 def modem_reading_slope(mu: float, pairs, w_mass: float) -> float:
     """d(1/alpha(0))/d ln mu at fixed 1/alpha(mu): (2/3 pi) times the weights of the pairs lighter than mu"""
-    return sum(2 * w / (3 * math.pi) for m, w in _with_the_w(pairs, w_mass) if m < mu)
+    half = alphabet.half_turn()                          # pi, the half turn
+    return sum(2 * w / (3 * half) for m, w in _with_the_w(pairs, w_mass) if m < mu)
 
 
 def scale_for_inverse_alpha_at_zero(target: float, inverse_coupling: float, pairs, w_mass: float,

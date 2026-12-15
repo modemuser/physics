@@ -26,6 +26,27 @@ from fractions import Fraction
 from typing import Any
 
 
+class OfTurn(float):
+    """A setting given as a fraction of the full turn (run 2598): the float is its value at the given turn, 2 pi, and
+    get() reads it at the current turn, so config.override(turn=...) moves it with the turn. pi/4 is OfTurn(1/8)."""
+
+    def __new__(cls, part: Fraction | int | str) -> "OfTurn":
+        part = Fraction(part)
+        self = super().__new__(cls, float(part) * (2 * math.pi))
+        self.part = part
+        return self
+
+    def __getnewargs__(self) -> tuple[Fraction]:
+        return (self.part,)
+
+    def __repr__(self) -> str:
+        return f"OfTurn({self.part})"
+
+    def at(self, turn: float) -> float:
+        """the value at the turn `turn`"""
+        return float(self.part) * float(turn)
+
+
 @dataclass
 class Setting:
     name: str
@@ -98,8 +119,8 @@ def _make_defaults() -> dict[str, Setting]:
         ),
         Setting(
             name="mass_angle",
-            value=math.pi / 4,
-            meaning="Walker mass angle m in cos(omega) = cos(m) cos(phi) on the BCC net",
+            value=OfTurn(Fraction(1, 8)),
+            meaning="Walker mass angle m in cos(omega) = cos(m) cos(phi) on the BCC net: pi/4, an eighth of the turn (moves with it)",
             kind="put in",
             used_by=("atoms.on_the_net.net_atom", "atoms.on_the_net.net_atom_raw", "atoms.targets.score"),
         ),
@@ -112,8 +133,8 @@ def _make_defaults() -> dict[str, Setting]:
         ),
         Setting(
             name="g",
-            value=math.pi / 4,
-            meaning="Put-in attraction strength g (stands for alpha; equals pi / (tan(m) a_B) at defaults)",
+            value=OfTurn(Fraction(1, 8)),
+            meaning="Put-in attraction strength g (stands for alpha; equals pi / (tan(m) a_B) at defaults): pi/4, an eighth of the turn",
             kind="put in",
             used_by=("atoms.on_the_net.net_atom", "atoms.on_the_net.net_atom_raw"),
         ),
@@ -194,7 +215,7 @@ def _make_defaults() -> dict[str, Setting]:
         ),
         Setting(
             name="electric_coupling",
-            value=math.pi / 4,
+            value=OfTurn(Fraction(1, 8)),
             meaning="Put-in electromagnetic coupling g_em for signed BitStream electric potential V_em(r) = g_em * Q1 * Q2 * K(r) (charge sign Q1*Q2 comes from BitStream signs; strength is put in)",
             kind="put in",
             used_by=("thermo.information.electric_potential", "atoms.on_the_net.net_atom", "atoms.on_the_net.net_atom_raw", "atoms.targets.score"),
@@ -894,9 +915,9 @@ def _prices() -> dict[str, NumberClass]:
         "eps": NumberClass("whole", 1, "1 (the unit)"),
         "k_B": NumberClass("whole", 1, "1 (the unit)"),
         "turn": NumberClass("modem", 2 * math.pi, "2 pi (one full turn)"),
-        "mass_angle": NumberClass("modem", math.pi / 4, "pi/4"),
+        "mass_angle": NumberClass("modem", math.pi / 4, "pi/4 = turn/8"),
         "a_B": NumberClass("whole", 4, "4"),
-        "g": NumberClass("modem", math.pi / 4, "pi/4"),
+        "g": NumberClass("modem", math.pi / 4, "pi/4 = turn/8"),
         "alpha_em": NumberClass("measured", machine=Fr(1, 128), form="the fine-structure constant (CODATA 2022)",
                                 record="CRY-NEW-158, CRY-NEW-159 (1/128 = alpha*omega/30 at the hinge; the modem's 9.036)"),
         "helium4_binding": NumberClass("measured", form="the He-4 binding energy (IAEA)", record="CRY-NEW-176 (the light nuclei: He-4 28.38 at kappa = m c^2/ℸ)"),
@@ -914,7 +935,7 @@ def _prices() -> dict[str, NumberClass]:
         "chart_bit_positions": NumberClass("whole", 20, "20 = two rings of ten"),
         "mass_ratio_mp_me": NumberClass("measured", machine=1, form="1836.152673426 (CODATA 2022); machine: mirror roots of equal weight",
                                         record="CRY-NEW-178"),
-        "electric_coupling": NumberClass("modem", math.pi / 4, "pi/4"),
+        "electric_coupling": NumberClass("modem", math.pi / 4, "pi/4 = turn/8"),
         "shell_drop": NumberClass("rational", Fr(1, 2), "1/2"),
         "reflection_order": NumberClass("whole", (4, 2, 3, 5, 1, 6, 7, 8, 0), "the nine reflections' order"),
         "phase_window_radius_sq": NumberClass("whole", 2, "2"),
@@ -960,8 +981,11 @@ def setting(name: str) -> Setting:
 
 
 def get(name: str) -> Any:
-    """Return the current value of setting `name`."""
-    return setting(name).value
+    """Return the current value of setting `name`; a fraction of the turn (OfTurn) is read at the current turn."""
+    v = setting(name).value
+    if isinstance(v, OfTurn):
+        return v.at(setting("turn").value)
+    return v
 
 
 def set(name: str, value: Any) -> Any:

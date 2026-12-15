@@ -9,6 +9,7 @@ from fractions import Fraction
 
 import numpy as np
 
+from physics import alphabet
 from physics.alphabet import DALETH
 from physics.e8 import ROOTS, THETA, Root
 from physics.modem import angular_momentum as AM
@@ -22,7 +23,8 @@ def test_the_two_hands_are_tied_by_t1() -> None:
     W = M(m) U is unitary."""
     rng = np.random.default_rng(2573)
     t1 = WS.t1()
-    for q in rng.uniform(-math.pi, math.pi, (6, 3)):
+    half = alphabet.half_turn()
+    for q in rng.uniform(-half, half, (6, 3)):
         assert np.allclose(t1 @ WS.hand(q, WS.LEFT) @ t1.T, WS.hand(q, WS.RIGHT).T, atol=1e-12)
         w = WS.pair_step(q, 0.4)
         assert np.allclose(w @ w.conj().T, np.eye(16), atol=1e-12)

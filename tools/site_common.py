@@ -62,10 +62,9 @@ SITE_CSS_BODY = """\
   font-display: swap;
 }
 
-/* Default / Theme B ("journal-light"): middle path — Latin Modern prose & headings, quiet sans UI */
+/* Theme B ("journal"): Latin Modern prose & headings, quiet sans UI, light and dark */
 :root,
-:root[data-theme="light"],
-:root[data-theme="journal-light"] {
+:root[data-theme="light"] {
   --bg: #fdfcfa;
   --fg: #18181b;
   --muted: #5c5e66;
@@ -102,7 +101,7 @@ SITE_CSS_BODY = """\
   --sn-link: #1e4b82;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
+  :root:not([data-theme="light"]) {
     --bg: #141518;
     --fg: #e7e7e4;
     --muted: #989ba3;
@@ -134,8 +133,7 @@ SITE_CSS_BODY = """\
     --sn-link: #7db0f2;
   }
 }
-:root[data-theme="dark"],
-:root[data-theme="journal-dark"] {
+:root[data-theme="dark"] {
   --bg: #141518;
   --fg: #e7e7e4;
   --muted: #989ba3;
@@ -172,154 +170,6 @@ SITE_CSS_BODY = """\
   --sn-link: #7db0f2;
 }
 
-/* Theme A ("paper"): LaTeX article look — white page, Latin Modern throughout, booktabs, small caps */
-:root[data-theme="paper-light"] {
-  --bg: #ffffff;
-  --fg: #111111;
-  --muted: #555555;
-  --line: #d4d4d4;
-  --rule-heavy: #111111;
-  --rule-mid: #555555;
-  --panel: transparent;
-  --lean: #166534;
-  --acc: #1a3b7a;
-  --link: #1a3b7a;
-  --warn: #9a3412;
-  --warnbg: transparent;
-  --ok: #166534;
-  --okbg: transparent;
-  --comp: #1a3b7a;
-  --compbg: transparent;
-  --put: #6b21a8;
-  --putbg: transparent;
-  --code: transparent;
-  --statbg: transparent;
-  --blank: #9a3412;
-  --surface-hover: #f7f7f7;
-  --font-body: 'Latin Modern Roman', Georgia, "Times New Roman", serif;
-  --font-head: 'Latin Modern Roman', Georgia, "Times New Roman", serif;
-  --font-ui: 'Latin Modern Roman', Georgia, "Times New Roman", serif;
-  --font-caps: 'Latin Modern Roman Caps', 'Latin Modern Roman', Georgia, serif;
-  --font-mono: 'Latin Modern Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --sn-bg: #ffffff;
-  --sn-fg: #111111;
-  --sn-muted: #555555;
-  --sn-line: #d4d4d4;
-  --sn-panel: transparent;
-  --sn-acc: #1a3b7a;
-  --sn-link: #1a3b7a;
-}
-:root[data-theme="paper-dark"] {
-  --bg: #121316;
-  --fg: #e6e6e3;
-  --muted: #9b9b96;
-  --line: #34363c;
-  --rule-heavy: #d6d6d2;
-  --rule-mid: #808288;
-  --panel: transparent;
-  --lean: #6ee7b7;
-  --acc: #8bb4f8;
-  --link: #8bb4f8;
-  --warn: #f0946d;
-  --warnbg: transparent;
-  --ok: #6ee7b7;
-  --okbg: transparent;
-  --comp: #93c5fd;
-  --compbg: transparent;
-  --put: #d8b4fe;
-  --putbg: transparent;
-  --code: transparent;
-  --statbg: transparent;
-  --blank: #f0946d;
-  --surface-hover: #1b1d22;
-  --font-body: 'Latin Modern Roman', Georgia, "Times New Roman", serif;
-  --font-head: 'Latin Modern Roman', Georgia, "Times New Roman", serif;
-  --font-ui: 'Latin Modern Roman', Georgia, "Times New Roman", serif;
-  --font-caps: 'Latin Modern Roman Caps', 'Latin Modern Roman', Georgia, serif;
-  --font-mono: 'Latin Modern Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --sn-bg: #121316;
-  --sn-fg: #e6e6e3;
-  --sn-muted: #9b9b96;
-  --sn-line: #34363c;
-  --sn-panel: transparent;
-  --sn-acc: #8bb4f8;
-  --sn-link: #8bb4f8;
-}
-
-/* Theme C ("refined"): current warm parchment look minus tiles and pills, with Latin Modern headings */
-:root[data-theme="refined-light"] {
-  --bg: #fbfaf7;
-  --fg: #1c1b19;
-  --muted: #6b675f;
-  --line: #dcd8cf;
-  --rule-heavy: #6b675f;
-  --rule-mid: #9a9488;
-  --panel: #f5f2eb;
-  --lean: #1f7a4d;
-  --acc: #7a4b1f;
-  --link: #8f4f12;
-  --warn: #9a3412;
-  --warnbg: transparent;
-  --ok: #166534;
-  --okbg: transparent;
-  --comp: #1e3a8a;
-  --compbg: transparent;
-  --put: #6b21a8;
-  --putbg: transparent;
-  --code: #f0ede5;
-  --statbg: transparent;
-  --blank: #a03c14;
-  --surface-hover: rgba(143, 79, 18, 0.06);
-  --font-body: Georgia, "Iowan Old Style", "Times New Roman", serif;
-  --font-head: 'Latin Modern Roman', Georgia, "Times New Roman", serif;
-  --font-ui: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-  --font-caps: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --sn-bg: #fbfaf7;
-  --sn-fg: #1c1b19;
-  --sn-muted: #6b675f;
-  --sn-line: #dcd8cf;
-  --sn-panel: #f3f0e9;
-  --sn-acc: #7a4b1f;
-  --sn-link: #8f4f12;
-}
-:root[data-theme="refined-dark"] {
-  --bg: #16161a;
-  --fg: #e8e6e1;
-  --muted: #9a968d;
-  --line: #33333b;
-  --rule-heavy: #9a968d;
-  --rule-mid: #63636e;
-  --panel: #1e1e24;
-  --lean: #5fd39a;
-  --acc: #e0a66b;
-  --link: #e6ad72;
-  --warn: #f0946d;
-  --warnbg: transparent;
-  --ok: #6ee7b7;
-  --okbg: transparent;
-  --comp: #93c5fd;
-  --compbg: transparent;
-  --put: #d8b4fe;
-  --putbg: transparent;
-  --code: #23232b;
-  --statbg: transparent;
-  --blank: #e3876a;
-  --surface-hover: rgba(230, 173, 114, 0.09);
-  --font-body: Georgia, "Iowan Old Style", "Times New Roman", serif;
-  --font-head: 'Latin Modern Roman', Georgia, "Times New Roman", serif;
-  --font-ui: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-  --font-caps: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --sn-bg: #16161a;
-  --sn-fg: #e8e6e1;
-  --sn-muted: #9a968d;
-  --sn-line: #33333b;
-  --sn-panel: #1e1e24;
-  --sn-acc: #e0a66b;
-  --sn-link: #e6ad72;
-}
-
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
@@ -332,25 +182,29 @@ body {
 h1, h2, h3, h4 { font-family: var(--font-head); }
 a, a:visited { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; }
-a:focus-visible, button:focus-visible, summary:focus-visible {
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible {
   outline: 2px solid var(--link);
   outline-offset: 2px;
+  border-radius: 2px;
 }
 code, pre {
   font: 13.5px/1.45 var(--font-mono);
 }
 code {
   background: var(--code);
-  padding: 0.06rem 0.25rem;
+  padding: 0.08rem 0.28rem;
   border-radius: 3px;
 }
 pre {
   background: var(--code);
-  padding: 0.75rem 0.95rem;
+  padding: 0.8rem 1rem;
   border-radius: 4px;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  border: 1px solid var(--line);
   overflow-x: auto;
+}
+pre code {
+  background: transparent;
+  padding: 0;
 }
 .site-wrap, main {
   max-width: 68rem;
@@ -518,6 +372,7 @@ table.data th, table.data td, table.idx td {
   vertical-align: top;
 }
 table.data tbody tr:last-child td, table.idx tr:last-child td { border-bottom: none; }
+table.data tbody tr:hover, table.idx tbody tr:hover { background: var(--surface-hover); }
 table.data thead th {
   font: 600 12px/1.35 var(--font-caps);
   text-transform: uppercase;
@@ -766,164 +621,9 @@ ul.plain li { margin: 0.28rem 0; }
 .mute { color: var(--muted); }
 .flag { color: var(--warn); font: 600 13px var(--font-ui); }
 
-/* Theme B sticky navigation */
+/* Sticky navigation bar */
 header.sitebar { position: sticky; top: 0; backdrop-filter: blur(8px); }
 header.sitebar.fixed { position: fixed; }
-
-/* Theme A ("paper") overrides */
-:root[data-theme^="paper-"] .site-wrap,
-:root[data-theme^="paper-"] main {
-  max-width: 52rem;
-}
-:root[data-theme^="paper-"] header.sitebar {
-  position: relative;
-  backdrop-filter: none;
-}
-:root[data-theme^="paper-"] .site-wrap,
-:root[data-theme^="paper-"] main,
-:root[data-theme^="paper-"] article.wb {
-  counter-reset: sec;
-}
-:root[data-theme^="paper-"] .site-wrap h2:not(.part):not(.chapter):not(:has(> .num)),
-:root[data-theme^="paper-"] main h2:not(:has(> .num)),
-:root[data-theme^="paper-"] article.wb h2:not(.part):not(.chapter):not(:has(> .num)) {
-  counter-increment: sec;
-  counter-reset: subsec;
-}
-:root[data-theme^="paper-"] .site-wrap > section > h2:not(:has(> .num))::before,
-:root[data-theme^="paper-"] .site-wrap > h2:not(:has(> .num))::before,
-:root[data-theme^="paper-"] main > h2:not(:has(> .num))::before,
-:root[data-theme^="paper-"] article.wb h2:not(.part):not(.chapter):not(:has(> .num))::before {
-  content: counter(sec) ".\\00a0\\00a0";
-  color: var(--muted);
-  font-weight: 400;
-}
-:root[data-theme^="paper-"] .site-wrap > section > h3:not(:has(> .num)),
-:root[data-theme^="paper-"] .site-wrap > h3:not(:has(> .num)),
-:root[data-theme^="paper-"] main > h3:not(:has(> .num)),
-:root[data-theme^="paper-"] article.wb h3:not(:has(> .num)) {
-  counter-increment: subsec;
-}
-:root[data-theme^="paper-"] .site-wrap > section > h3:not(:has(> .num))::before,
-:root[data-theme^="paper-"] .site-wrap > h3:not(:has(> .num))::before,
-:root[data-theme^="paper-"] main > h3:not(:has(> .num))::before,
-:root[data-theme^="paper-"] article.wb h3:not(:has(> .num))::before {
-  content: counter(sec) "." counter(subsec) "\\00a0\\00a0";
-  color: var(--muted);
-  font-weight: 400;
-}
-:root[data-theme^="paper-"] .door,
-:root[data-theme^="paper-"] .method-item,
-:root[data-theme^="paper-"] .counts-foot,
-:root[data-theme^="paper-"] .card,
-:root[data-theme^="paper-"] .pdg-row,
-:root[data-theme^="paper-"] pre,
-:root[data-theme^="paper-"] code {
-  border-radius: 0;
-  background: transparent;
-}
-:root[data-theme^="paper-"] code { padding: 0; }
-:root[data-theme^="paper-"] .cards {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  border-top: 1px solid var(--line);
-}
-:root[data-theme^="paper-"] .card {
-  border-top: 0;
-  border-left: 0;
-  border-bottom: 1px solid var(--line);
-  padding: 0.75rem 0;
-}
-:root[data-theme^="paper-"] .card-miss,
-:root[data-theme^="paper-"] .pdg-row-off {
-  border-left: 2px solid var(--warn);
-  padding-left: 0.85rem;
-}
-:root[data-theme^="paper-"] .pdg-row {
-  border-left: 0;
-  border-top: 0;
-  border-bottom: 1px solid var(--line);
-  padding: 0.75rem 0;
-}
-:root[data-theme^="paper-"] .pdg-row.pdg-row-off {
-  border-left: 2px solid var(--warn);
-  padding-left: 0.85rem;
-}
-:root[data-theme^="paper-"] .door {
-  border-left: 0;
-  border-top: 1px solid var(--rule-mid);
-  padding: 0.75rem 0;
-}
-:root[data-theme^="paper-"] .badge,
-:root[data-theme^="paper-"] .status {
-  font-family: var(--font-caps);
-  font-variant-caps: small-caps;
-  font-weight: 400;
-  letter-spacing: 0.04em;
-  border-bottom: 1px solid currentColor;
-  padding-bottom: 1px;
-}
-:root[data-theme^="paper-"] .badge::before,
-:root[data-theme^="paper-"] .status::before {
-  display: none;
-}
-:root[data-theme^="paper-"] .kpi .label,
-:root[data-theme^="paper-"] .pdg-row .lbl,
-:root[data-theme^="paper-"] dl.facts dt,
-:root[data-theme^="paper-"] table.data thead th,
-:root[data-theme^="paper-"] .card-id {
-  font-family: var(--font-caps);
-  font-variant-caps: small-caps;
-  text-transform: none;
-  font-weight: 400;
-  font-size: 13px;
-  letter-spacing: 0.03em;
-}
-:root[data-theme^="paper-"] .kpis {
-  border-top: 1.5px solid var(--rule-heavy);
-  border-bottom: 1.5px solid var(--rule-heavy);
-}
-:root[data-theme^="paper-"] .devbar { height: 1.5px; border-radius: 0; }
-:root[data-theme^="paper-"] .devbar > span { background: var(--fg); }
-:root[data-theme^="paper-"] .ov-off .devbar > span { background: var(--warn); }
-:root[data-theme^="paper-"] .sitenav .wbtheme {
-  border-radius: 0;
-  background: transparent;
-  font-family: var(--font-caps);
-  font-variant-caps: small-caps;
-}
-
-/* Theme C ("refined") overrides: warm parchment minus tiles and pills */
-:root[data-theme^="refined-"] header.sitebar {
-  position: relative;
-  backdrop-filter: none;
-}
-:root[data-theme^="refined-"] .badge,
-:root[data-theme^="refined-"] .status {
-  border-bottom: 1.5px solid currentColor;
-  padding-bottom: 1px;
-}
-:root[data-theme^="refined-"] .badge::before,
-:root[data-theme^="refined-"] .status::before {
-  display: none;
-}
-:root[data-theme^="refined-"] .card {
-  border-left: 0;
-  padding: 0.75rem 0;
-}
-:root[data-theme^="refined-"] .card-miss {
-  border-left: 3px solid var(--warn);
-  padding-left: 0.85rem;
-}
-:root[data-theme^="refined-"] .pdg-row {
-  border-left: 0;
-  padding: 0.75rem 0;
-}
-:root[data-theme^="refined-"] .pdg-row-off {
-  border-left: 3px solid var(--warn);
-  padding-left: 0.85rem;
-}
 
 @media (max-width: 640px) {
   .site-wrap, main { padding: 0 0.85rem 3.5rem; }
@@ -958,30 +658,14 @@ SITE_NAV_CSS = """\
   --sn-link: #1e4b82; --sn-h: %(h)dpx;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
+  :root:not([data-theme="light"]) {
     --sn-bg: #141518; --sn-fg: #e7e7e4; --sn-muted: #989ba3; --sn-line: #2b2d34; --sn-panel: #1b1d22; --sn-acc: #7db0f2;
     --sn-link: #7db0f2;
   }
 }
-:root[data-theme="dark"], :root[data-theme="journal-dark"] {
+:root[data-theme="dark"] {
   --sn-bg: #141518; --sn-fg: #e7e7e4; --sn-muted: #989ba3; --sn-line: #2b2d34; --sn-panel: #1b1d22; --sn-acc: #7db0f2;
   --sn-link: #7db0f2;
-}
-:root[data-theme="paper-light"] {
-  --sn-bg: #ffffff; --sn-fg: #111111; --sn-muted: #555555; --sn-line: #d4d4d4; --sn-panel: transparent; --sn-acc: #1a3b7a;
-  --sn-link: #1a3b7a;
-}
-:root[data-theme="paper-dark"] {
-  --sn-bg: #121316; --sn-fg: #e6e6e3; --sn-muted: #9b9b96; --sn-line: #34363c; --sn-panel: transparent; --sn-acc: #8bb4f8;
-  --sn-link: #8bb4f8;
-}
-:root[data-theme="refined-light"] {
-  --sn-bg: #fbfaf7; --sn-fg: #1c1b19; --sn-muted: #6b675f; --sn-line: #dcd8cf; --sn-panel: #f3f0e9; --sn-acc: #7a4b1f;
-  --sn-link: #8f4f12;
-}
-:root[data-theme="refined-dark"] {
-  --sn-bg: #16161a; --sn-fg: #e8e6e1; --sn-muted: #9a968d; --sn-line: #33333b; --sn-panel: #1e1e24; --sn-acc: #e0a66b;
-  --sn-link: #e6ad72;
 }
 header.sitebar {
   box-sizing: border-box;
@@ -1042,7 +726,7 @@ header.sitebar.fixed { position: fixed; top: 0; left: 0; right: 0; }
 .sitenav .wbtheme {
   flex: none;
   margin: 0 0 0 auto;
-  min-width: 7.2em;
+  min-width: 5.2em;
   font: 12px/1 var(--font-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif);
   color: var(--sn-muted);
   background: var(--sn-panel);
@@ -1211,39 +895,33 @@ def site_version(root: str) -> str:
 def theme_init_script() -> str:
     return (
         "<script>try { var q = new URLSearchParams(location.search).get('theme'), "
-        "v = ['paper-light','paper-dark','journal-light','journal-dark','refined-light','refined-dark','light','dark']; "
-        "var t = v.indexOf(q) >= 0 ? q : localStorage.getItem('eu-theme'); "
-        "if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>"
+        "raw = q || localStorage.getItem('eu-theme'), low = raw ? raw.toLowerCase() : '', t = null;\n"
+        "  if (low.slice(-4) === 'dark') t = 'dark'; else if (low.slice(-5) === 'light') t = 'light';\n"
+        "  if (t) { document.documentElement.setAttribute('data-theme', t); "
+        "if (!q && raw !== t) localStorage.setItem('eu-theme', t); } } catch (e) {}</script>"
     )
 
 
 def theme_toggle_script() -> str:
-    """The menu's theme button: cycles through the 3 themes (journal, paper, refined) in light and dark, sets
-    data-theme on <html>, keeps it in localStorage ('eu-theme') and tells the page by an 'eu-theme' event on
-    document (pages with their own colours, the map and the crystal, listen for 'light'/'dark')."""
+    """The menu's light/dark toggle button: switches between 'light' and 'dark' in Theme B, persists in
+    localStorage ('eu-theme'), and dispatches an 'eu-theme' event on document for custom-canvas pages."""
     return (
         "<script>(function () { var b = document.getElementById('wbtheme'), r = document.documentElement;\n"
         "  if (!b) return;\n"
-        "  var order = ['journal-light', 'journal-dark', 'paper-light', 'paper-dark', 'refined-light', 'refined-dark'];\n"
-        "  var labels = { 'journal-light': 'B \\u00b7 journal', 'journal-dark': 'B \\u00b7 journal', "
-        "'paper-light': 'A \\u00b7 paper', 'paper-dark': 'A \\u00b7 paper', "
-        "'refined-light': 'C \\u00b7 refined', 'refined-dark': 'C \\u00b7 refined' };\n"
         "  function now() {\n"
-        "    var t = r.getAttribute('data-theme');\n"
-        "    if (t === 'light') return 'journal-light';\n"
-        "    if (t === 'dark') return 'journal-dark';\n"
-        "    if (order.indexOf(t) >= 0) return t;\n"
-        "    return matchMedia('(prefers-color-scheme: dark)').matches ? 'journal-dark' : 'journal-light';\n"
+        "    var t = (r.getAttribute('data-theme') || '').toLowerCase();\n"
+        "    if (t.slice(-4) === 'dark') return 'dark';\n"
+        "    if (t.slice(-5) === 'light') return 'light';\n"
+        "    return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';\n"
         "  }\n"
         "  function say() {\n"
-        "    var cur = now(), isDark = cur.indexOf('dark') >= 0;\n"
-        "    b.innerHTML = (isDark ? '\\u263E' : '\\u2600') + '<span class=\"wbt\"> ' + labels[cur] + '</span>';\n"
+        "    var isDark = now() === 'dark';\n"
+        "    b.innerHTML = (isDark ? '\\u263E' : '\\u2600') + '<span class=\"wbt\"> ' + (isDark ? 'Dark' : 'Light') + '</span>';\n"
         "  }\n"
         "  b.onclick = function () {\n"
-        "    var cur = now(), idx = order.indexOf(cur);\n"
-        "    var t = order[(idx + 1) % order.length];\n"
+        "    var t = now() === 'dark' ? 'light' : 'dark';\n"
         "    r.setAttribute('data-theme', t); try { localStorage.setItem('eu-theme', t); } catch (e) {} say();\n"
-        "    try { document.dispatchEvent(new CustomEvent('eu-theme', { detail: t.indexOf('dark') >= 0 ? 'dark' : 'light' })); } catch (e) {} };\n"
+        "    try { document.dispatchEvent(new CustomEvent('eu-theme', { detail: t })); } catch (e) {} };\n"
         "  say(); })();</script>"
     )
 

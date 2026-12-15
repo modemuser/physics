@@ -88,6 +88,7 @@ p.author { color: var(--muted); font-style: italic; margin: 0 0 1.4rem; }
 .wb th { font: 600 12px/1.35 var(--font-caps); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); text-align: left; border-bottom: 1px solid var(--rule-mid); vertical-align: bottom; padding: .42rem .65rem; }
 .wb td { vertical-align: top; padding: .42rem .65rem; border-bottom: 1px solid var(--line); }
 .wb tbody tr:last-child td { border-bottom: none; }
+.wb tbody tr:hover { background: var(--surface-hover); }
 .wb figure { margin: 1.6rem 0; text-align: center; } .wb figcaption { text-align: left; margin-top: .5rem; }
 .wb #refs { font-size: 14px; } .wb hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
 
@@ -285,7 +286,7 @@ $body$
     # metadata for the Lua filter
     open(d + '/meta.yaml', 'w').write('---\nwblive:\n' + ''.join(f'  {k}: "{v}"\n' for k, v in live.items()) + '---\n')
     cmd = ['pandoc', '-f', 'markdown' if md else 'latex+raw_tex', '-t', 'html5', '--math-method=mathjax', '--template', d + '/tpl.html', '--metadata-file', d + '/meta.yaml',
-           '-M', 'wbkind=' + ('essay' if md else 'book' if page == 'book' else 'paper'),
+           '-M', 'wbkind=' + ('essay' if md else 'book' if page == 'book' else 'questions' if page == 'questions' else 'paper'),
            '--lua-filter', root + '/scripts/webbook.lua',
            '--citeproc', '--bibliography', root + '/paper/refs.bib', '--csl', d + '/numeric.csl',
            '-M', 'reference-section-title=References', '-M', 'link-citations=true', '--wrap=none', '-o', f'{SITE}/{out_name}', inp]

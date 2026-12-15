@@ -32,7 +32,7 @@ from .nuclei import test_census, test_chart, test_chart_shake, test_established_
 from . import test_codata
 from .particles import test_goldstones, test_family_ladder, test_higgs, test_kinematics as test_particle_kinematics, test_masses, test_measured, test_particles, test_pdg_views, test_quark_angle, test_composites, test_hand_pairing, test_quark_colour, test_mixing, test_angle_guesses, test_pmns_guesses, test_mass_law_guesses, test_mixing_broken, test_pmns_turn, test_pmns_tick, test_anomalous_moment, test_vertices
 from .quantum import test_born, test_exchange, test_fermions, test_gravity_entangles, test_spin, test_thread
-from .spacetime import test_cosmology, test_cosmos, test_dictionary, test_durations, test_gravity, test_higher, test_horizons, test_kinematics, test_stretch, test_ways
+from .spacetime import test_cosmology, test_evaporation, test_cosmos, test_dictionary, test_durations, test_gravity, test_higher, test_horizons, test_kinematics, test_stretch, test_ways
 from .thermo import test_boltzmann, test_entropy, test_modem_information, test_information, test_kinematics_stat, test_surface_bits, test_temperature
 
 # the run order: the textbook view first (its labels are read by main), then the package's ladder, folder by folder
@@ -45,7 +45,7 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("spacetime/cosmology", test_cosmology), ("spacetime/cosmos", test_cosmos), ("spacetime/dictionary", test_dictionary), ("spacetime/durations", test_durations), ("spacetime/gravity", test_gravity), ("spacetime/higher", test_higher), ("spacetime/kinematics", test_kinematics), ("spacetime/stretch", test_stretch), ("spacetime/ways", test_ways),
     ("particles", test_particles), ("particles/kinematics", test_particle_kinematics), ("particles/masses", test_masses), ("particles/vertices", test_vertices),
     ("particles/higgs", test_higgs), ("particles/goldstones", test_goldstones), ("particles/family ladder", test_family_ladder), ("particles/measured", test_measured), ("particles/pdg views", test_pdg_views), ("particles/quark angle", test_quark_angle), ("particles/composites", test_composites), ("particles/hand pairing", test_hand_pairing), ("particles/quark colour", test_quark_colour), ("particles/mixing", test_mixing), ("particles/angle guesses", test_angle_guesses), ("particles/pmns guesses", test_pmns_guesses), ("particles/mass law guesses", test_mass_law_guesses), ("particles/mixing broken", test_mixing_broken), ("particles/pmns turn", test_pmns_turn), ("particles/pmns tick", test_pmns_tick), ("particles/anomalous moment", test_anomalous_moment), ("codata", test_codata),
-    ("quantum/born", test_born), ("quantum/spin", test_spin), ("quantum/gravity_entangles", test_gravity_entangles), ("spacetime/horizons", test_horizons), ("quantum/exchange", test_exchange),
+    ("quantum/born", test_born), ("quantum/spin", test_spin), ("quantum/gravity_entangles", test_gravity_entangles), ("spacetime/horizons", test_horizons), ("spacetime/evaporation", test_evaporation), ("quantum/exchange", test_exchange),
     ("quantum/fermions", test_fermions), ("quantum/thread", test_thread),
     ("light", test_light), ("light/kernel", test_kernel), ("light/coupling", test_coupling), ("light/views", test_light_views),
     ("nuclei/seesaws", test_seesaws), ("nuclei/nucleon views", test_nucleon_views), ("nuclei/nucleus views", test_nucleus_views), ("nuclei/slots", test_slots), ("nuclei/day_split", test_day_split),

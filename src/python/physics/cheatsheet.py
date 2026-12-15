@@ -557,7 +557,8 @@ CUBE: dict[str, dict[str, tuple[str, str] | None]] = {
         "a hole of protons": (r"a hole of $N$ protons: $S=4\pi N^2\,2^{-127}$ (put in)", ROWS["area"]["holons"][1]),
         "Hawking spectrum": (r"Hawking's thermal spectrum: the reader at the peel rate $\kappa$ reads $e^{-2\pi W/\kappa}$, the crowd's share",
                              T + "spacetime/test_horizons.py::test_hawking_thermal_spectrum_is_the_crowds_share"),
-        r"Hawking's evaporation (CRY-176: no test)": None,
+        "evaporation": (r"Hawking's evaporation: $P=\sigma AT_H^4=\frac{1}{15360\pi M^2}$, $t=5120\pi M_0^3$ (photons, no greybody factors)",
+                        T + "spacetime/test_evaporation.py::test_hawking_lifetime_is_the_cube_of_the_mass"),
     },
 }
 CUBE_DIAGONALS: dict[str, tuple[str, str, str, tuple[str, str]]] = {

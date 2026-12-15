@@ -16,7 +16,7 @@ The chapter:
                                                                               test_hawking_reader_weight_gives_the_turn
                                                                               test_hawking_thermal_spectrum_is_the_crowds_share
                                                                               test_the_clocks_stop_is_the_crowds_heat_death
-                                                                              test_hawking_from_the_crowds_temperature  (expected failure)
+                                                                              test_hawking_from_the_crowds_temperature
     3. Unruh 1976: T = a/(2 pi)                                               test_unruh_reader_weight
                                                                               test_unruh_tolman_at_the_clocks_stop
     4. Gibbons and Hawking 1977: T = H/(2 pi), S = pi/(G H^2)                  test_gibbons_hawking_de_sitter_against_the_count
@@ -24,7 +24,7 @@ The chapter:
                                                                               test_jacobson_einsteins_equations  (expected failure)
     6. Page 1993: what goes in comes out                                      test_page_demodulation_is_lossless_on_the_roots
                                                                               test_page_projection_keeps_the_shares_and_needs_the_count
-                                                                              test_page_curve_from_the_crowds_ways  (expected failure)
+                                                                              test_page_curve_from_the_holes_bits
     the shared turn (the owner, 15 Dec)                                       test_the_turn_is_one_shared_object_in_every_horizon_law
 """
 from __future__ import annotations
@@ -147,19 +147,20 @@ def test_the_clocks_stop_is_the_crowds_heat_death() -> None:
         assert all(abs(x + y) < 1e-9 for x, y in zip(near, mirror))
 
 
-@expected_failure("the crowd's 1/T = ln(alpha/omega) is a function of the shares alone; at the clock's stop alpha -> 0 and "
-                  "T -> 0 from below for every M (raw or with Tolman's N), while T_H = kappa/TURN carries the scale 1/M "
-                  "through the clock's slope; no function of N alone gives 1/(8 pi M)")
 def test_hawking_from_the_crowds_temperature() -> None:
-    """Target: T_H = kappa/(2 pi) = 1/(8 pi M) (Hawking 1975) read off the crowd's temperature (CRY-858, CRY-870) near
-    the clock's stop, raw (T) or as seen from far away (Tolman: T N). This would take T_H off the put-in list."""
+    """Target: T_H = kappa/TURN = 1/(8 pi M) (Hawking 1975) from the crowd's count. Reached (run 2606) through the crowd
+    of a horizon mode: along outgoing light the crowd's ln(alpha/omega) runs at kappa, continued through the clock's stop
+    (alpha < 0 inside) the mode's two possibilities weigh exp(-TURN E/kappa), and the crowd takes that as its omega/alpha,
+    so 1/T = TURN E/kappa for every E. One step stays counted (WAL-049 reworded): the count passes the stop unmarked
+    (Unruh's state, regular at the horizon). The static shares alone give T -> 0 at the stop (CRY-858): a fact, not
+    this route."""
+    from physics.spacetime import evaporation
     for M in MASSES:
         T_H = horizons.hawking_temperature(M)
-        rho = horizons.clock_stop(M) + Fraction(1, 10 ** 6)
-        T = 1 / dictionary.inverse_temperature(*gravity.shares(M, rho))
-        N = float(gravity.clock(M, rho))
-        assert abs(T / T_H - 1) < 1e-3 or abs(T * N / T_H - 1) < 1e-3, (M, T, T * N, T_H)
-
+        assert abs(evaporation.crowd_hawking_temperature(M) / T_H - 1) < 1e-12
+        kappa = float(dictionary.surface_gravity(M))
+        for E in (kappa / 3, 4 * kappa):
+            assert abs(evaporation.crowd_temperature_of_mode(E, M) / T_H - 1) < 1e-12
 
 # ---------------------------------------------------------------- 3. Unruh 1976
 
@@ -268,22 +269,22 @@ def test_page_projection_keeps_the_shares_and_needs_the_count() -> None:
             assert horizons.counts_from_read_out(h.u, B) == (B - Q, Q)
 
 
-@expected_failure("the package holds no pure state split into a hole and its radiation; the crowd's ways ln C(n, k) rise "
-                  "and fall with the turn at half, but as n H(k/n), not Page's entropy of a part of a pure state "
-                  "(min(k, n - k) ln 2 less Page's correction): at half it is about twice Page's")
-def test_page_curve_from_the_crowds_ways() -> None:
+def test_page_curve_from_the_holes_bits() -> None:
     """Target: the Page curve (D. N. Page, Phys. Rev. Lett. 71, 1291 and 3743 (1993)): the radiation's entropy after k
     of n bits have left rises and falls, turning at half; Page's average for a part of dimension m of a pure state on
-    m n' is sum_{j = n'+1}^{m n'} 1/j - (m - 1)/(2 n'). Tested against the package's only rising-and-falling count, the
-    crowd's ways ln C(n, k) (dictionary.ways)."""
+    m n' is sum_{j = n'+1}^{m n'} 1/j - (m - 1)/(2 n'). Reached (run 2606) over the hole's own bits S_BH/ln 2 and the
+    evaporation's times; Page's typical pure state is the assumption named there. (The crowd's ways ln C(n, k) rise
+    and fall too, as n H(k/n), about twice Page's at half: a different count.)"""
+    from physics.spacetime import evaporation
     n = 10
     def page(k: int) -> float:
         m, n2 = 2 ** min(k, n - k), 2 ** max(k, n - k)
         return sum(1 / j for j in range(n2 + 1, m * n2 + 1)) - (m - 1) / (2 * n2)
-    ways = [math.log(dictionary.ways(n, k)) for k in range(n + 1)]
-    assert max(range(n + 1), key=lambda k: ways[k]) == n // 2       # the turn at half: holds
-    assert all(abs(ways[k] - page(k)) < 0.1 for k in range(n + 1)), [(k, ways[k], page(k)) for k in range(n + 1)]
-
+    S = evaporation.page_curve(n)
+    assert all(abs(float(S[k]) - page(k)) < 1e-12 for k in range(n + 1))
+    assert max(range(n + 1), key=lambda k: S[k]) == n // 2
+    M0, steps = evaporation.bit_times(n)
+    assert abs(evaporation.hole_bits(M0) - n) < 1e-9 and steps[0][1] == 0 and steps[-1][1] == 0
 
 # ---------------------------------------------------------------- the shared turn
 

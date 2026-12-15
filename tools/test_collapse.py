@@ -62,8 +62,11 @@ def test_shared_script_and_sample_pages(site_dir: str) -> None:
 
     assert hasattr(sc, "section_collapse_script"), "site_common missing section_collapse_script()"
     js = sc.section_collapse_script()
-    for tok in ("sec-controls", "sec-toggle", "aria-expanded", "aria-controls", "localStorage", "hashchange", "Collapse all", "Expand all"):
+    for tok in ("sec-controls", "sec-toggle", "sec-label", "aria-expanded", "aria-controls", "localStorage", "hashchange", "Collapse all", "Expand all"):
         assert tok in js, f"section_collapse_script missing {tok}"
+    assert js.index("btn.appendChild(lbl)") < js.index("btn.appendChild(chev)"), (
+        "toggle chevron must be appended after section label/number, never before"
+    )
     assert js in sc.theme_toggle_script(), "theme_toggle_script must include section_collapse_script"
 
     # Single implementation: other tools/scripts must not duplicate sec-controls / sec-toggle markup
@@ -129,12 +132,23 @@ def test_browser_collapse(site_dir: str) -> None:
                   var btns = Array.prototype.slice.call(document.querySelectorAll('button.sec-toggle'));
                   var ctl = document.querySelector('.sec-controls');
                   var allExpanded = btns.every(function (b) { return b.getAttribute('aria-expanded') === 'true'; });
-                  return { count: btns.length, hasCtl: !!ctl, allExpanded: allExpanded };
+                  var orderOk = btns.every(function (b) {
+                    var num = b.querySelector('.num');
+                    var chev = b.querySelector('.sec-chev');
+                    if (!num || !chev) return false;
+                    if (!(num.compareDocumentPosition(chev) & Node.DOCUMENT_POSITION_FOLLOWING)) return false;
+                    var nr = num.getBoundingClientRect(), cr = chev.getBoundingClientRect(), br = b.getBoundingClientRect();
+                    if (cr.left < nr.right - 1) return false;
+                    if (!b.classList.contains('sec-toggle-runin') && Math.abs(br.right - cr.right) > 4) return false;
+                    return true;
+                  });
+                  return { count: btns.length, hasCtl: !!ctl, allExpanded: allExpanded, orderOk: orderOk };
                 })()
                 """)
                 assert info and info["hasCtl"], (rel, info)
                 assert info["count"] >= 3, (rel, info)
                 assert info["allExpanded"] is True, (rel, info)
+                assert info["orderOk"] is True, f"{rel}: toggle precedes section number or is not on the right edge: {info}"
 
                 # Collapse all -> persisted in localStorage -> reload stays collapsed
                 after_col = eval_js("""

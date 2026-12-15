@@ -1173,28 +1173,40 @@ class Pages:
              + ", ".join(f"{n} {html.escape(STATUS_LABEL.get(s, str(s)))}" for s, n in status.most_common())
              + f"; plus {len(self.established)} established results. Older records remain listed on "
              "<a href='../one-map.html'>One map</a>.</p>"]
-        toc, body, part = [], [], None
+        jump, body, part = [], [], None
+        part_idx = 0
+        part_counts = collections.Counter()
+        sec_parts = []
         for h in reg.headlines:
             rs = by_sec.pop(h.get("key"), [])
             part_clean = self.public_words(h.get("part") or "", track=False)
+            sec_parts.append((h, rs, part_clean))
+            part_counts[part_clean] += len(rs)
+        for h, rs, part_clean in sec_parts:
             if part_clean != part:
                 part = part_clean
-                body.append(f"<h2>{html.escape(part)}</h2>")
-                toc.append(f"</ul><h3>{html.escape(part)}</h3><ul class='plain'>")
+                part_idx += 1
+                pid = f"part-{part_idx}"
+                short_part = part.split(":", 1)[0].strip() if ":" in part else part
+                jump.append(f"<a href='#{pid}'>{html.escape(short_part)}</a> <span class='mute'>({part_counts[part]})</span>")
+                body.append(f"<h2 id='{pid}'><span class='num'>{part_idx}</span> {html.escape(part)}</h2>")
             anchor = html.escape(h.get("key") or "")
             short_clean = self.public_words(h.get("short") or "", track=False)
-            toc.append(f"<li><a href='#{anchor}'>{html.escape(short_clean)}</a> <span class='mute'>({len(rs)})</span></li>")
-            body.append(f"<h3 id='{anchor}'>{html.escape(h.get('id') or '')} <a href='../book.html#{anchor}'>"
+            hid = html.escape(h.get("id") or "")
+            num_h = f"<span class='num'>{hid}</span> " if hid else ""
+            body.append(f"<h3 id='{anchor}'>{num_h}<a href='../book.html#{anchor}'>"
                         f"{html.escape(short_clean)}</a> <span class='mute'>({len(rs)})</span></h3>")
             body.append(self.rows(rs))
         rest = [r for k, rs in by_sec.items() for r in rs]
         if rest:
-            body.append("<h2 id='no-section'>No section yet</h2>")
-            toc.append(f"</ul><h3><a href='#no-section'>No section yet</a> <span class='mute'>({len(rest)})</span></h3><ul>")
+            part_idx += 1
+            body.append(f"<h2 id='no-section'><span class='num'>{part_idx}</span> No section yet</h2>")
+            jump.append(f"<a href='#no-section'>No section yet</a> <span class='mute'>({len(rest)})</span>")
             body.append(self.rows(rest))
         if self.established:
-            body.append("<h2 id='established'>Established results</h2>")
-            toc.append(f"</ul><h3><a href='#established'>Established results</a> <span class='mute'>({len(self.established)})</span></h3><ul>")
+            part_idx += 1
+            body.append(f"<h2 id='established'><span class='num'>{part_idx}</span> Established results</h2>")
+            jump.append(f"<a href='#established'>Established results</a> <span class='mute'>({len(self.established)})</span>")
             est_rows = ["<table class='idx'>"]
             for d in sorted(self.established, key=lambda x: id_key(x["id"])):
                 eid = html.escape(d["id"])
@@ -1208,7 +1220,8 @@ class Pages:
                 )
             est_rows.append("</table>")
             body.append("".join(est_rows))
-        b.append("<ul class='plain'>" + "".join(toc) + "</ul>")
+        jump_lbl = _SC.sw_html("sh.claims_jump_lbl") if _SC is not None else "Jump to part:"
+        b.append(f"<p class='claims-jump meta-line'>{jump_lbl} " + " · ".join(jump) + "</p>")
         b.extend(body)
         resolver = (
             "<script>(function(){var m=" + json.dumps(self.placeholders, separators=(",", ":")) + ";"

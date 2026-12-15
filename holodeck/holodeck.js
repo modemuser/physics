@@ -54,10 +54,49 @@
     currentStepFn = null;
   }
 
+  var pendingTypeset = [];
+  var mathJaxHooked = false;
+
+  function flushTypeset() {
+    if (!window.MathJax || typeof window.MathJax.typesetPromise !== "function") return false;
+    var els = pendingTypeset.splice(0, pendingTypeset.length);
+    if (!els.length) return true;
+    var ready = (window.MathJax.startup && window.MathJax.startup.promise) ? window.MathJax.startup.promise : Promise.resolve();
+    ready.then(function () {
+      if (typeof window.MathJax.typesetClear === "function") window.MathJax.typesetClear(els);
+      return window.MathJax.typesetPromise(els);
+    }).catch(function () {});
+    return true;
+  }
+
   function typesetMath(el) {
-    if (window.MathJax && typeof window.MathJax.typesetPromise === "function") {
-      window.MathJax.typesetPromise([el]).catch(function () {});
+    if (!el) return;
+    if (pendingTypeset.indexOf(el) === -1) pendingTypeset.push(el);
+    if (flushTypeset()) return;
+    if (!mathJaxHooked) {
+      mathJaxHooked = true;
+      var s = document.getElementById("MathJax-script");
+      if (s) s.addEventListener("load", function () { setTimeout(flushTypeset, 30); });
+      var tries = 0;
+      var poll = setInterval(function () {
+        tries += 1;
+        if (flushTypeset() || tries > 80) clearInterval(poll);
+      }, 100);
     }
+  }
+
+  function drawSubText(ctx, runs, x, y, px, family, weight) {
+    var wPref = weight ? (weight + " ") : "";
+    var baseFont = wPref + px + "px " + family;
+    var subFont = wPref + Math.max(9, Math.round(px * 0.72)) + "px " + family;
+    var subShift = Math.round(px * 0.28);
+    var curX = x;
+    runs.forEach(function (r) {
+      var txt = String(r[0]), isSub = !!r[1];
+      ctx.font = isSub ? subFont : baseFont;
+      ctx.fillText(txt, curX, y + (isSub ? subShift : 0));
+      curX += ctx.measureText(txt).width;
+    });
   }
 
   function themeColors() {
@@ -1404,13 +1443,23 @@
       ctx.font = "600 13px " + c.fontUi;
       ctx.fillText("T = d·1 + cP + c̄P⁻¹", 16, 22);
       ctx.fillStyle = atLeptons ? c.ok : c.warn;
-      ctx.fillText(
-        atLeptons
-          ? "δ = σ_e σ_o = " + data.phase_exact + " = " + st.delta.toFixed(4) + " (leptons)"
-          : hw("hd.lbl_other_phase") + " δ = " + st.delta.toFixed(4) + " " + hw("hd.lbl_not_lepton"),
-        16,
-        h - 18
-      );
+      if (atLeptons) {
+        drawSubText(
+          ctx,
+          [["δ = σ", false], ["e", true], [" σ", false], ["o", true], [" = " + data.phase_exact + " = " + st.delta.toFixed(4) + " (leptons)", false]],
+          16,
+          h - 18,
+          13,
+          c.fontUi,
+          "600"
+        );
+      } else {
+        ctx.fillText(
+          hw("hd.lbl_other_phase") + " δ = " + st.delta.toFixed(4) + " " + hw("hd.lbl_not_lepton"),
+          16,
+          h - 18
+        );
+      }
 
       // Right side: equipartition + lepton mass ratios vs PDG + three modes
       var rx0 = w * 0.50, rw = w * 0.46;
@@ -1442,17 +1491,24 @@
         rx0,
         98
       );
-      ctx.font = "13px " + c.fontMono;
       ctx.fillStyle = atLeptons ? c.ok : c.fg;
-      ctx.fillText(
-        "m_μ/m_e: " + rMuE.toFixed(3) + " vs " + mMuE.toFixed(3) + " (" + fmtPct(devMuE) + ")",
+      drawSubText(
+        ctx,
+        [["m", false], ["μ", true], ["/m", false], ["e", true], [": " + rMuE.toFixed(3) + " vs " + mMuE.toFixed(3) + " (" + fmtPct(devMuE) + ")", false]],
         rx0,
-        120
+        120,
+        13,
+        c.fontMono,
+        ""
       );
-      ctx.fillText(
-        "m_τ/m_μ: " + rTauMu.toFixed(3) + " vs " + mTauMu.toFixed(3) + " (" + fmtPct(devTauMu) + ")",
+      drawSubText(
+        ctx,
+        [["m", false], ["τ", true], ["/m", false], ["μ", true], [": " + rTauMu.toFixed(3) + " vs " + mTauMu.toFixed(3) + " (" + fmtPct(devTauMu) + ")", false]],
         rx0,
-        142
+        142,
+        13,
+        c.fontMono,
+        ""
       );
 
       ctx.fillStyle = c.fg;
@@ -1477,13 +1533,14 @@
         ? "<div class='hd-kv'><span>Events / Triangle</span><strong>s² = " + data.events_s2.toFixed(1) + " · |x|² = " + data.centre_and_arm.x2.toFixed(4) + ", |λ|² = " + data.centre_and_arm.lambda2.toFixed(4) + "</strong></div>"
         : "";
       readout.innerHTML =
-        "<div class='hd-kv'><span>Mode / Phase δ</span><strong>" +
+        "<div class='hd-kv'><span>Mode / Phase $\\delta$</span><strong>" +
         (atLeptons ? hw("hd.koide_note_lep", { phase: escapeHtml(data.phase_exact), val: st.delta.toFixed(5) }) : hw("hd.koide_note_other", { val: st.delta.toFixed(5) })) +
         "</strong></div>" +
-        "<div class='hd-kv'><span>m_μ / m_e (ours vs PDG)</span><strong>" + rMuE.toFixed(3) + " vs " + mMuE.toFixed(3) + " (" + fmtPct(devMuE) + ")</strong></div>" +
-        "<div class='hd-kv'><span>m_τ / m_μ (ours vs PDG)</span><strong>" + rTauMu.toFixed(3) + " vs " + mTauMu.toFixed(3) + " (" + fmtPct(devTauMu) + ")</strong></div>" +
-        "<div class='hd-kv'><span>Koide Q / Test</span><strong>" + st.Q.toFixed(6) + " (2/3) · <code>" + escapeHtml(data.test_citation) + "</code></strong></div>" +
+        "<div class='hd-kv'><span>$m_\\mu / m_e$ (ours vs PDG)</span><strong>" + rMuE.toFixed(3) + " vs " + mMuE.toFixed(3) + " (" + fmtPct(devMuE) + ")</strong></div>" +
+        "<div class='hd-kv'><span>$m_\\tau / m_\\mu$ (ours vs PDG)</span><strong>" + rTauMu.toFixed(3) + " vs " + mTauMu.toFixed(3) + " (" + fmtPct(devTauMu) + ")</strong></div>" +
+        "<div class='hd-kv'><span>Koide $Q$ / Test</span><strong>" + st.Q.toFixed(6) + " (2/3) · <code>" + escapeHtml(data.test_citation) + "</code></strong></div>" +
         extraMeta;
+      typesetMath(readout);
     }
 
     lepBtn.addEventListener("click", function () {

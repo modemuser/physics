@@ -940,12 +940,13 @@ def render_nist_html(nist: dict, sb_data: dict | None = None) -> str:
         "match": sw("st.nist_cfg_match"),
         "diff": sw("st.nist_cfg_diff"),
     }, separators=(",", ":"))
+    nist_sheet_link = " · <a href='../sheets/nist.html'>" + sw_html("st.nist_periodic_link") + "</a>" if nist.get("has_nist_sheet") else ""
     body = f"""
 <header class="hero">
   <h1>{sw_html('st.nist_title')}</h1>
   {status_subnav("nist")}
   <p class="lead">{sw_html('st.nist_lead')} (<code>physics.atoms.valence</code>)</p>
-  <p class="meta-line">Data: <a href="nist.json">nist.json</a></p>
+  <p class="meta-line">Data: <a href="nist.json">nist.json</a>{nist_sheet_link}</p>
 </header>
 {build_scoreboard.render_dataset_scoreboard_panel(sb_data, "nist") if sb_data else ""}
 
@@ -1437,6 +1438,7 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
         sec_idx = len(sec_blocks) + 1
         sec_blocks.append(f"<h3><span class='num'>2.{sec_idx}</span> {sec_link}</h3><ul>{''.join(rows)}</ul>")
 
+    glances_html = build_scoreboard.render_glances_section(sb_data, href_prefix="") if sb_data else ""
     body = f"""
 <header class="hero">
   <h1>{sw_html('st.index_title')}</h1>
@@ -1444,7 +1446,7 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
   <p class="lead">{sw_html('st.index_lead')}</p>
   <p class="meta-line">Version <code>{html.escape(ver)}</code> · <a href="{SITE_BASE_URL}/status/"><code>{SITE_BASE_URL}/status/</code></a></p>
 </header>
-
+{glances_html}
 <section class="doors">
   <article class="door">
     <h2>{sw_html('sb.ds_pdg_title')}</h2>

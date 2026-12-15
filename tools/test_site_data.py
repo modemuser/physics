@@ -27,6 +27,7 @@ from site_common import SITE_SUBTITLE, SITE_TITLE  # noqa: E402
 
 
 def check_sheets(site_dir: str) -> None:
+    from site_common import SITE_SECTIONS
     data = json.load(open(os.path.join(site_dir, "sheets", "sheets.json"), encoding="utf-8"))
     big_rows = [r for _, rs in C.BIG_GROUPS for r in rs]
     big_filled = sum(C.big_cell(r, k, n) is not None for r in big_rows for k, n, _ in C.BIG_COLUMNS)
@@ -40,7 +41,23 @@ def check_sheets(site_dir: str) -> None:
     assert os.path.isfile(os.path.join(site_dir, "sheets", "pdg.html"))
     pdg_html = open(os.path.join(site_dir, "sheets", "pdg.html"), encoding="utf-8").read()
     assert "<h1>PDG particles sheet</h1>" in pdg_html
+    assert "class='breadcrumb'" in pdg_html
+    # Every sheet in the Sheets section (excluding Overview) has both HTML and PDF, matching the sheets page doors
+    sheets_sec = dict((s[0], s[3]) for s in SITE_SECTIONS)["sheets"]
+    menu_sheet_hrefs = [href.removeprefix("sheets/") for k, _, href in sheets_sec if k != "sheets-index"]
+    assert menu_sheet_hrefs == ["cheatsheet-unskewed.html", "cheatsheet.html", "cheatsheet-big.html"], menu_sheet_hrefs
+    for html_name in menu_sheet_hrefs:
+        assert os.path.isfile(os.path.join(site_dir, "sheets", html_name)), html_name
+        pdf_name = html_name.replace(".html", ".pdf")
+        if os.path.isfile(os.path.join(ROOT, "sheets", pdf_name)):
+            assert os.path.isfile(os.path.join(site_dir, "sheets", pdf_name)), pdf_name
+    unskew_html = open(os.path.join(site_dir, "sheets", "cheatsheet-unskewed.html"), encoding="utf-8").read()
+    for n in ("1", "2", "3"):
+        assert f"<span class='num'>{n}</span>" in unskew_html, f"unskewed sheet missing section {n}"
     sheets_idx = open(os.path.join(site_dir, "sheets", "index.html"), encoding="utf-8").read()
+    doors_html = sheets_idx.split('<section class="doors">', 1)[1].split("</section>", 1)[0]
+    door_html_links = re.findall(r'<div class="links"><a href="([^"]+\.html)">', doors_html)
+    assert door_html_links == menu_sheet_hrefs, (door_html_links, menu_sheet_hrefs)
     for name in ("cheatsheet-unskewed.pdf", "machine.pdf", "views.pdf", "rotation.pdf"):
         if os.path.isfile(os.path.join(ROOT, "sheets", name)):
             assert os.path.isfile(os.path.join(site_dir, "sheets", name)), name
@@ -48,7 +65,6 @@ def check_sheets(site_dir: str) -> None:
     assert "the machine, the views, the rotation" in sheets_idx.lower()
     assert "textbook-facing" in sheets_idx
     if os.path.isfile(os.path.join(ROOT, "sheets", "cheatsheet-unskewed.pdf")):
-        doors_html = sheets_idx.split('<section class="doors">', 1)[1]
         assert doors_html.index("cheatsheet-unskewed.pdf") < doors_html.index("cheatsheet.html")
     if os.path.isfile(os.path.join(ROOT, "sheets", "pdg.json")):
         assert os.path.isfile(os.path.join(site_dir, "sheets", "pdg.json"))
@@ -59,18 +75,21 @@ def check_sheets(site_dir: str) -> None:
     nist_html_path = os.path.join(site_dir, "sheets", "nist.html")
     if os.path.isfile(nist_html_path):
         nist_sheet = open(nist_html_path, encoding="utf-8").read()
-        assert "href='../status/pdg.html'" in nist_sheet
-        assert "aria-current='page'>Periodic sheet</a>" in nist_sheet
+        assert "href='../status/nist.html'" in nist_sheet
+        assert "class='breadcrumb'" in nist_sheet and "Periodic sheet" in nist_sheet
         assert SITE_TITLE in nist_sheet.split("</title>", 1)[0]
         assert "<nav class='sitenav'" in nist_sheet and "href='../index.html'" in nist_sheet
+        status_nist = open(os.path.join(site_dir, "status", "nist.html"), encoding="utf-8").read()
+        assert "href='../sheets/nist.html'" in status_nist
     if os.path.isfile(os.path.join(ROOT, "sheets", "hypercube.html")):
-        # the hypercube page: published with the site's title and nav, linked from the sheets index and Sheets section line
+        # the hypercube appears once on the sheets page (not duplicated in the sub-menu) and carries a breadcrumb
         assert data["has_hypercube"] is True
         hc = open(os.path.join(site_dir, "sheets", "hypercube.html"), encoding="utf-8").read()
         assert SITE_TITLE in hc.split("</title>", 1)[0]
         assert "<nav class='sitenav'" in hc and "href='../index.html'" in hc
-        assert "href='hypercube.html'" in open(os.path.join(site_dir, "sheets", "index.html"), encoding="utf-8").read()
-        assert "href='../sheets/hypercube.html' aria-current='page'>Hypercube</a>" in hc
+        assert "hypercube.html" not in [href.removeprefix("sheets/") for _, _, href in sheets_sec]
+        assert sheets_idx.count("href='hypercube.html'") + sheets_idx.count('href="hypercube.html"') == 1
+        assert "class='breadcrumb'" in hc and "Hypercube" in hc
         assert 'class="quick-links"' not in open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
 
 
@@ -440,9 +459,26 @@ def check_nav(site_dir: str) -> None:
     import tempfile
     from build_site_pages import render_shell
     from check_site_nav import check_page, check_site_nav
+    from site_common import SITE_SECTIONS
     n, probs = check_site_nav(site_dir)
     assert n > 0, "no pages in site/"
     assert not probs, f"{len(probs)} menu problem(s), e.g. " + "; ".join(probs[:5])
+    # Map moved under Method; 6 top-level sections, 4 sub-menus without duplicates
+    sec_keys = [s[0] for s in SITE_SECTIONS]
+    assert sec_keys == ["read", "method", "see", "sheets", "status", "claims"], sec_keys
+    sec_pages = {s[0]: [k for k, _, _ in s[3]] for s in SITE_SECTIONS}
+    assert sec_pages["method"] == ["method", "feynman", "made", "map", "crystal"], sec_pages["method"]
+    assert sec_pages["sheets"] == ["sheets-index", "cheatsheet-unskewed", "cheatsheet", "cheatsheet-big"], sec_pages["sheets"]
+    assert sec_pages["status"] == ["status-index", "pdg", "iaea", "nist", "codata", "planck"], sec_pages["status"]
+    for old_map_red in (os.path.join(site_dir, "map", "index.html"), os.path.join(site_dir, "map.html")):
+        assert os.path.isfile(old_map_red), f"missing redirect {old_map_red}"
+        assert "one-map.html" in open(old_map_red, encoding="utf-8").read(), old_map_red
+    # Claims index offers at most 6 top-level group jump choices (not the 100+ section wall)
+    claims_idx = open(os.path.join(site_dir, "claims", "index.html"), encoding="utf-8").read()
+    m_toc = re.search(r"<p class=['\"]claims-jump[^'\"]*['\"][^>]*>(.*?)</p>", claims_idx, re.S)
+    assert m_toc, "claims/index.html missing compact .claims-jump group list"
+    jump_links = re.findall(r"<a href='#([^']+)'>", m_toc.group(1))
+    assert 4 <= len(jump_links) <= 6, jump_links
     # the status pages' own sub-links are one secondary line under the title, not a second menu
     for name in ("index", "iaea", "nist", "pdg", "codata", "planck"):
         page = open(os.path.join(site_dir, "status", f"{name}.html"), encoding="utf-8").read()
@@ -460,10 +496,10 @@ def check_nav(site_dir: str) -> None:
         for rel in ("index.html", "note.html", "letter.html", "article.html", "book.html", "questions.html",
                     "method.html", "feynman.html", "how-it-was-made.html", "two_stars.html", "one-map.html",
                     "crystal.html", "crystal-old.html", "holodeck/index.html", "sheets/index.html",
-                    "sheets/cheatsheet.html", "sheets/cheatsheet-big.html", "sheets/hypercube.html",
-                    "sheets/pdg.html", "sheets/nist.html", "status/index.html", "status/pdg.html",
-                    "status/nist.html", "status/iaea.html", "status/codata.html", "status/planck.html",
-                    "claims/index.html"):
+                    "sheets/cheatsheet-unskewed.html", "sheets/cheatsheet.html", "sheets/cheatsheet-big.html",
+                    "sheets/hypercube.html", "sheets/pdg.html", "sheets/nist.html",
+                    "status/index.html", "status/pdg.html", "status/nist.html", "status/iaea.html",
+                    "status/codata.html", "status/planck.html", "claims/index.html"):
             p = os.path.join(td, rel)
             os.makedirs(os.path.dirname(p), exist_ok=True)
             open(p, "w", encoding="utf-8").write("<html></html>")
@@ -504,8 +540,9 @@ def check_method(site_dir: str) -> None:
     note_txt = open(os.path.join(site_dir, "note.html"), encoding="utf-8").read()
     idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
     assert "href='method.html'" in note_txt
-    assert "<a href='method.html' aria-current='page'>Method</a> · <a href='method.html#code'>Code</a>" in txt
-    assert "href='method.html#code'" in txt
+    assert "<a href='method.html' aria-current='page'>Method</a> · <a href='feynman.html'>Feynman diagrams</a>" in txt
+    assert "href='one-map.html'>Map</a> · <a href='crystal.html'>Crystal</a>" in txt
+    assert "method.html#code" not in txt.split("</p>", 1)[0]
     assert "<section id=\"code\"" in txt
     method_sec = idx_txt.split('id="method"', 1)[1].split("</section>", 1)[0]
     assert 'href="method.html"' in method_sec and 'href="method.html#code"' in method_sec
@@ -609,6 +646,9 @@ def check_scoreboard_contract(site_dir: str) -> None:
         ds_obj = sb_data["datasets"][ds]
         assert len(ds_obj["entries"]) == mock_sum[ds]["total"]
         assert ds_obj["summary"] == mock_sum[ds]
+        assert "spread" in ds_obj, f"missing spread on {ds}"
+        for sp_k in ("compared", "median", "within_1pct", "within_01pct", "p95", "scale_max", "scale_mid"):
+            assert sp_k in ds_obj["spread"], (ds, sp_k)
         raw_ds = [r for r in mock_rows if r["data set"] == ds]
         for ent, raw in zip(ds_obj["entries"], raw_ds):
             assert ent["entry"] == raw["entry"]
@@ -622,34 +662,38 @@ def check_scoreboard_contract(site_dir: str) -> None:
 
     glances_html = bs.render_glances_section(sb_data)
     assert 'id="where-it-stands"' in glances_html
+    assert 'id="sb-ladder"' not in glances_html and 'id="sb-ladder-cv"' not in glances_html, (
+        "Ladder of scales must be dropped in favour of the five glances"
+    )
     assert glances_html.count('class="sb-legend"') == 1
     leg_block = glances_html.split('class="sb-legend"', 1)[1].split('<div class="sb-glances"', 1)[0]
-    for tok in ("sb-ramp", "below measured", "exact", "above measured", "within error", "input", "not yet"):
+    for tok in ("sb-ramp", "below measured", "exact", "above measured", "within error", "input", "not yet", "−p95", "+p95"):
         assert tok in leg_block, f"diverging legend missing {tok!r}"
-    for decade in ("−100%", "−10%", "−1%", "−0.1%", "0", "+0.1%", "+1%", "+10%", "+100%"):
-        assert decade in leg_block, f"diverging legend missing decade {decade!r}"
     for ds in bs.DATASETS:
         assert f'href="status/{ds}.html"' in glances_html
         panel_html = bs.render_dataset_scoreboard_panel(sb_data, ds)
+        sp = sb_data["datasets"][ds]["spread"]
+        p95_s = bs._fmt_pct(sp["scale_max"])
+        p_leg = panel_html.split('class="sb-legend"', 1)[1].split('class="sb-bar"', 1)[0]
+        assert f"−{p95_s}" in p_leg and f"+{p95_s}" in p_leg, (ds, p95_s, p_leg)
         for ent in sb_data["datasets"][ds]["entries"]:
             assert f'id="{html.escape(ent["anchor"])}"' in panel_html
 
-    # Diverging log scale scale (1e-8 near neutral to 1+ full)
-    assert bs.diverging_t(None) is None
-    assert bs.diverging_t(0.0) == 0.0
-    assert bs.diverging_t(1.0) == 1.0 and bs.diverging_t(-1.0) == -1.0
-    assert bs.diverging_t(4.0) == 1.0 and bs.diverging_t(-4.0) == -1.0
-    assert 0.0 < bs.diverging_t(1e-8) < bs.diverging_t(1e-6) < bs.diverging_t(1e-4) < bs.diverging_t(1e-2) < bs.diverging_t(1.0)
-    assert bs.diverging_t(-1e-2) == -bs.diverging_t(1e-2)
+    # Diverging signed-log scale scaled symmetrically to each dataset's scale_max (p95)
+    assert bs.diverging_t(None, 0.01) is None
+    assert bs.diverging_t(0.0, 0.01) == 0.0
+    assert bs.diverging_t(0.01, 0.01) == 1.0 and bs.diverging_t(-0.01, 0.01) == -1.0
+    assert bs.diverging_t(0.05, 0.01) == 1.0 and bs.diverging_t(-0.05, 0.01) == -1.0
+    assert 0.0 < bs.diverging_t(1e-4, 0.01) < bs.diverging_t(1e-3, 0.01) < bs.diverging_t(5e-3, 0.01) < bs.diverging_t(0.01, 0.01)
+    s_test = 0.012
+    mid_test = (s_test / 10.0) * (math.sqrt(11.0) - 1.0)
+    assert abs(bs.diverging_t(mid_test, s_test) - 0.5) < 1e-9
+    assert bs.diverging_t(-0.002, 0.01) == -bs.diverging_t(0.002, 0.01)
 
     # Item 1 scale order: PDG, IAEA, NIST, CODATA, Planck
     assert bs.DATASETS == ("pdg", "iaea", "nist", "codata", "planck"), bs.DATASETS
     status_nav = [k for k, _, _ in dict((s[0], s[3]) for s in SITE_SECTIONS)["status"]]
-    assert status_nav == ["status-index", "pdg", "iaea", "nist", "codata", "planck", "nist-sheet"], status_nav
-    assert 'id="sb-ladder"' in glances_html and 'id="sb-ladder-cv"' in glances_html
-    assert glances_html.index('id="sb-ladder"') < glances_html.index('class="sb-glances"'), (
-        "Ladder of scales must sit above the five glances"
-    )
+    assert status_nav == ["status-index", "pdg", "iaea", "nist", "codata", "planck"], status_nav
     glance_order = re.findall(r'data-sb-dataset="([a-z]+)"', glances_html.split('class="sb-glances"', 1)[1])
     assert glance_order == ["pdg", "iaea", "nist", "codata", "planck"], glance_order
 
@@ -720,7 +764,7 @@ def check_scoreboard_live() -> None:
         assert f'href="status/{ds}.html"' in idx_txt or f"href='status/{ds}.html'" in idx_txt
         assert f'href="status/{ds}.html"' in sec11 or f"href='status/{ds}.html'" in sec11, f"section 1.1 missing link to status/{ds}.html"
 
-        # Glance card matches three-category counts summary
+        # Glance card matches typical-deviation main line + within-error/input/not-yet second line
         m_card = re.search(rf'data-sb-dataset="{ds}".*?</article>', stands_sec, re.S)
         assert m_card, f"missing glance card for {ds}"
         card_html = m_card.group(0)
@@ -730,8 +774,41 @@ def check_scoreboard_live() -> None:
         inp = exp_sum["input"]
         not_yet = exp_sum["not yet"]
         assert compared + inp + not_yet == exp_sum["total"]
-        exp_line = f"{compared} compared ({within} within error) · {inp} input · {not_yet} not yet"
-        assert html.escape(exp_line) in card_html, (ds, exp_line)
+
+        raw_ds = by_ds_live[ds]
+        comp_rels = sorted(
+            abs(float(r.relative))
+            for r in raw_ds
+            if r.klass in ("within error", "close", "missed")
+            and r.relative is not None
+            and math.isfinite(float(r.relative))
+        )
+        nonlim_rels = sorted(
+            abs(float(r.relative))
+            for r in raw_ds
+            if r.klass in ("within error", "close", "missed")
+            and r.relative is not None
+            and math.isfinite(float(r.relative))
+            and not r.is_limit
+        )
+        got_sp = sb["datasets"][ds]["spread"]
+        assert got_sp["compared"] == compared == len(comp_rels), (ds, got_sp, compared, len(comp_rels))
+        exp_med = bs._percentile(comp_rels, 0.5) if comp_rels else None
+        assert _eq_num(got_sp["median"], exp_med), (ds, got_sp["median"], exp_med)
+        assert got_sp["within_1pct"] == sum(1 for v in comp_rels if v <= 0.01)
+        assert got_sp["within_01pct"] == sum(1 for v in comp_rels if v <= 0.001)
+        p95_src = nonlim_rels if nonlim_rels else comp_rels
+        exp_p95 = bs._percentile(p95_src, 0.95) if p95_src else 1.0
+        assert _eq_num(got_sp["p95"], exp_p95), (ds, got_sp["p95"], exp_p95)
+
+        if compared > 0 and exp_med is not None:
+            exp_main = f"{compared} compared · median {bs._fmt_pct(exp_med)} · {got_sp['within_1pct']} within 1% · {got_sp['within_01pct']} within 0.1%"
+        else:
+            exp_main = f"{compared} compared"
+        exp_sub = f"{within} within error · {inp} input · {not_yet} not yet"
+        assert html.escape(exp_main) in card_html, (ds, exp_main, card_html)
+        assert html.escape(exp_sub) in card_html, (ds, exp_sub, card_html)
+
         if compared > 0:
             assert "sb-bar-compared" in card_html
         if inp > 0:
@@ -741,11 +818,14 @@ def check_scoreboard_live() -> None:
 
         # Every normalized entry equals its physics.scoreboard.table() row, unique anchors in HTML
         entries = sb["datasets"][ds]["entries"]
-        raw_ds = by_ds_live[ds]
         assert len(entries) == len(raw_ds) == exp_sum["total"]
         anchors = [e["anchor"] for e in entries]
         assert len(anchors) == len(set(anchors)), f"duplicate anchors in {ds}"
         page_txt = open(os.path.join(site_dir, "status", f"{ds}.html"), encoding="utf-8").read()
+        assert html.escape(exp_main) in page_txt and html.escape(exp_sub) in page_txt, (ds, "dataset panel counts lines")
+        p95_s = bs._fmt_pct(got_sp["scale_max"])
+        page_leg = page_txt.split('class="sb-legend"', 1)[1].split('class="sb-bar"', 1)[0]
+        assert f"−{p95_s}" in page_leg and f"+{p95_s}" in page_leg, (ds, p95_s, page_leg)
         for ent, raw in zip(entries, raw_ds):
             assert ent["entry"] == raw.name
             assert ent["class"] == raw.klass, (ds, raw.name, ent["class"], raw.klass)
@@ -765,12 +845,54 @@ def check_scoreboard_live() -> None:
                 ds, ent["entry"], ent.get("scale_m")
             )
 
-    # Item 1 dataset-specific picture structures on live scoreboard
+    # Item 1 & C.1 dataset-specific picture structures & units on live scoreboard
+    from physics.particles import pdg_views as PV
+    pv_units = {c.key: str(c.unit or "") for c in PV.COMPARISONS}
+    for ds in bs.DATASETS:
+        for ent in sb["datasets"][ds]["entries"]:
+            fn_str = ent.get("function") or ""
+            exp_ou = pv_units.get(fn_str.split(":", 1)[1], ent["unit"]) if fn_str.startswith("physics.particles.pdg_views:") else ent["unit"]
+            assert ent.get("ours_unit") == exp_ou, (ds, ent["entry"], ent.get("ours_unit"), exp_ou)
+
+    pdg_entries_by_name = {
+        e["entry"]: e
+        for e in sb["datasets"]["pdg"]["entries"]
+        if e["class"] != "not yet"
+    }
+    mu_ent = pdg_entries_by_name["mu MASS"]
+    assert mu_ent["unit"] == "MeV" and mu_ent["ours_unit"] == "", mu_ent
+    assert abs(float(mu_ent["compared"]) - 206.768) < 0.01 and abs(float(mu_ent["ours"]) - 206.769) < 0.01
+    for nm, exp_u in (
+        ("tau MASS", ""),
+        ("p MASS (MeV)", ""),
+        ("u-QUARK MASS", ""),
+        ("d-QUARK MASS", ""),
+        ("t-Quark Mass (Direct Measurements)", ""),
+        ("t-Quark Electric Charge", "e"),
+    ):
+        if nm in pdg_entries_by_name:
+            assert pdg_entries_by_name[nm]["ours_unit"] == exp_u, (nm, pdg_entries_by_name[nm])
+
+    pdg_txt = open(os.path.join(site_dir, "status", "pdg.html"), encoding="utf-8").read()
+    assert "206.77 MeV" not in pdg_txt and "206.770 MeV" not in pdg_txt and "206.769 MeV" not in pdg_txt, (
+        "pdg.html must not attach MeV to dimensionless m_mu/m_e ratio"
+    )
+    m_mu_row = re.search(r'<tr id="mu-MASS"[^>]*>(.*?)</tr>', pdg_txt, re.S)
+    assert m_mu_row, "pdg.html table missing #mu-MASS row"
+    mu_tds = re.findall(r"<td[^>]*>(.*?)</td>", m_mu_row.group(1), re.S)
+    assert "MeV" not in mu_tds[4] and "206.7" in mu_tds[4], f"mu MASS Ours cell wrong: {mu_tds[4]}"
+    assert "206.768" in mu_tds[3], f"mu MASS Measured cell should lead with compared ratio: {mu_tds[3]}"
+
+    pdg_json_txt = open(os.path.join(site_dir, "status", "pdg.json"), encoding="utf-8").read()
+    sb_json_txt = open(os.path.join(site_dir, "status", "scoreboard.json"), encoding="utf-8").read()
+    assert "delta = alpha omega" not in pdg_txt and "delta = alpha omega" not in pdg_json_txt and "delta = alpha omega" not in sb_json_txt
+    assert "4αω" not in pdg_txt and "4αω" not in pdg_json_txt and "4αω" not in sb_json_txt
+
     pdg_panels = {e.get("pdg_panel") for e in sb["datasets"]["pdg"]["entries"]}
     assert pdg_panels.issubset({"sm", "mesons-8", "baryons-8", "charm", "bottom", "other"}) and None not in pdg_panels, pdg_panels
     assert {"sm", "mesons-8", "baryons-8", "charm", "bottom"}.issubset(pdg_panels), pdg_panels
     assert all(e.get("pdg_particle") for e in sb["datasets"]["pdg"]["entries"]), "every PDG row needs pdg_particle for drawer"
-    assert "id='sb-pdg-drawer'" in open(os.path.join(site_dir, "status", "pdg.html"), encoding="utf-8").read()
+    assert "id='sb-pdg-drawer'" in pdg_txt
 
     nist_h = [e for e in sb["datasets"]["nist"]["entries"] if e.get("strip") == "hydrogen"]
     assert len(nist_h) == 106, len(nist_h)
@@ -789,9 +911,30 @@ def check_scoreboard_live() -> None:
     assert planck_roles == {"budget", "base", "derived"}, planck_roles
     assert sb["datasets"]["planck"].get("budget"), "Planck payload must include universe budget"
 
-    # Homepage ladder above glances & status/index order matches logical scale order
-    assert 'id="sb-ladder"' in stands_sec and stands_sec.index('id="sb-ladder"') < stands_sec.index('class="sb-glances"')
+    # IAEA uses per-dataset p95 (~1.23%) so colour ramp spans shell closures cleanly
+    iaea_sp = sb["datasets"]["iaea"]["spread"]
+    assert iaea_sp["p95"] < 0.05, iaea_sp
+    iaea_ts = sorted(
+        abs(bs.diverging_t(e["relative"], iaea_sp["scale_max"]))
+        for e in sb["datasets"]["iaea"]["entries"]
+        if e["class"] in ("within error", "close", "missed") and isinstance(e.get("relative"), (int, float))
+    )
+    iaea_signed_ts = sorted(
+        bs.diverging_t(e["relative"], iaea_sp["scale_max"])
+        for e in sb["datasets"]["iaea"]["entries"]
+        if e["class"] in ("within error", "close", "missed") and isinstance(e.get("relative"), (int, float))
+    )
+    assert 0.15 <= statistics.median(iaea_ts) <= 0.55, statistics.median(iaea_ts)
+    iaea_iqr = iaea_signed_ts[int(0.75 * len(iaea_signed_ts))] - iaea_signed_ts[int(0.25 * len(iaea_signed_ts))]
+    assert iaea_iqr >= 0.25, iaea_iqr
+
+    # Ladder of scales dropped; five glances sit in scale order on both homepage and status/index.html
+    assert 'id="sb-ladder"' not in stands_sec and 'id="sb-ladder-cv"' not in stands_sec
     st_idx_txt = open(os.path.join(site_dir, "status", "index.html"), encoding="utf-8").read()
+    assert 'class="sb-glances"' in st_idx_txt and 'id="where-it-stands"' in st_idx_txt
+    assert 'id="sb-ladder"' not in st_idx_txt
+    st_glances_order = re.findall(r'data-sb-dataset="([a-z]+)"', st_idx_txt.split('class="sb-glances"', 1)[1])
+    assert st_glances_order == ["pdg", "iaea", "nist", "codata", "planck"], st_glances_order
     st_card_order = re.findall(r'href="(pdg|iaea|nist|codata|planck)\.html"', st_idx_txt)
     # Remove consecutive duplicates while keeping first appearance order
     seen_st = []
@@ -827,6 +970,9 @@ def check_paper_sheets_on_web(site_dir: str) -> None:
     big = open(big_p, encoding="utf-8").read()
     assert 'class="big-sheet-pz"' in big and "big-pz-in" in big and "big-sheet-viewport" in big, (
         "sheets/cheatsheet-big.html must wrap Big Sheet in pan-and-zoom .big-sheet-pz"
+    )
+    assert r"4\sigma_e\sigma_o" in big and r"mass <span class='math inline'>\(4\alpha\omega\)</span>" not in big and "4αω" not in big, (
+        "Big sheet row header must use 4\\sigma_e\\sigma_o rather than 4\\alpha\\omega"
     )
     from site_common import SITE_CSS
     assert ".big-sheet-pz" in SITE_CSS and ".big-sheet-viewport" in SITE_CSS

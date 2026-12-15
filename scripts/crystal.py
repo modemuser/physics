@@ -254,10 +254,14 @@ tpl = open('scripts/crystal_template.html', encoding='utf-8').read()
 OUT = os.path.join('site', 'crystal.html' if WHICH == 'new' else 'crystal-old.html')   # the pages, as GitHub Pages serves them
 os.makedirs('site', exist_ok=True)
 TITLE = 'Physics: the Lean crystal' if WHICH == 'new' else 'Physics: the top-down Lean crystal'
-CUR_KEY = 'crystal' if WHICH == 'new' else 'crystal-old'
+NAV_LINE = (
+    site_common.section_line('method', 'crystal', prefix='')
+    if WHICH == 'new'
+    else site_common.breadcrumb([('Method', 'method.html'), ('Crystal', 'crystal.html')], 'Old crystal')
+)
 tpl = (
     tpl.replace('<title>the framework: the Lean crystal</title>', '<title>' + TITLE + '</title>')
-       .replace('<h1>the framework: the Lean crystal</h1>', '<h1>' + TITLE + '</h1>\n' + site_common.section_line('map', CUR_KEY, prefix=''))
+       .replace('<h1>the framework: the Lean crystal</h1>', '<h1>' + TITLE + '</h1>\n' + NAV_LINE)
 )
 # The crystal's history (since 10 Dec 2026): registry/crystal-history.json, frozen from the private archive's git by
 # tools/migrate/freeze_crystal_history.py: the files and imports of each day, the bottom-up and the top-down
@@ -271,13 +275,13 @@ page = tpl.replace('/*HIST*/', hist)
 # the site's one menu, fixed on top (tools/site_common.py); the crystal's own bar and panels sit below it
 CRYSTAL_BELOW_MENU = (
     '#topbar{top:var(--sn-h)} #showbar{top:calc(var(--sn-h) + 8px)}'
-    ' #topbar .subnav{margin:0;font-size:12px;flex:none;white-space:nowrap}'
+    ' #topbar .subnav, #topbar .breadcrumb{margin:0;font-size:12px;flex:none;white-space:nowrap}'
     ' .fp{top:calc(var(--sn-h) + var(--bar) + 6px);max-height:calc(100dvh - var(--sn-h) - var(--bar) - 20px)}'
     ' aside{top:calc(var(--sn-h) + var(--bar) + 6px)} body.clean aside{top:calc(var(--sn-h) + 10px)}'
     ' #hist{top:calc(var(--sn-h) + var(--bar))} body.clean #hist{top:var(--sn-h)}'
     ' @media (max-width:760px){aside, body.clean aside{top:auto}}'
 )
-page = site_common.insert_site_nav(page, active='map', prefix='', fixed=True, extra_css=CRYSTAL_BELOW_MENU)
+page = site_common.insert_site_nav(page, active='method', prefix='', fixed=True, extra_css=CRYSTAL_BELOW_MENU)
 open(OUT, 'w', encoding='utf-8').write(
     page.replace('/*DATA*/', json.dumps(data, ensure_ascii=False).replace('</', '<\\/'))
 )

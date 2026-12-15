@@ -371,9 +371,9 @@ def main():
     out = os.path.join(R.SITE, 'one-map.html'); os.makedirs(R.SITE, exist_ok=True)
     # the site's one menu on top (tools/site_common.py); the record panel opens below it
     sys.path.insert(0, os.path.join(root, 'tools')); import site_common
-    tpl = tpl.replace('<h1>The one map</h1>', '<h1>The one map</h1>\n  ' + site_common.section_line('map', 'map', prefix=''), 1)
+    tpl = tpl.replace('<h1>The one map</h1>', '<h1>The one map</h1>\n  ' + site_common.section_line('method', 'map', prefix=''), 1)
     tpl = tpl.replace('/*TITLE*/', html.escape(site_common.SITE_TITLE), 1)
-    page = site_common.insert_site_nav(tpl, active='map', prefix='', extra_css='aside{top:var(--sn-h)}.row1 .subnav{margin:0;font-size:12px;white-space:nowrap}')
+    page = site_common.insert_site_nav(tpl, active='method', prefix='', extra_css='aside{top:var(--sn-h)}.row1 .subnav{margin:0;font-size:12px;white-space:nowrap}')
     open(out, 'w', encoding='utf-8').write(page.replace('/*DATA*/', b64))
     # ---- checks ----
     state, tile = {}, {}

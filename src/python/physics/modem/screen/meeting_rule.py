@@ -52,6 +52,16 @@ from physics.modem.screen import meetings as M
 
 def meeting_ticks(roots: Sequence[int], ticks: int = PERIOD, start: int = 0) -> list[int]:
     """The ticks 1..ticks after which some two of the chronons are at one place."""
+    x = places(roots, ticks, start)[1:]                                  # (ticks, n, 4)
+    n = x.shape[1]
+    met = np.zeros(ticks, dtype=bool)
+    for i in range(n - 1):
+        met |= (x[:, i + 1:, :] == x[:, i:i + 1, :]).all(axis=2).any(axis=1)
+    return [int(t) + 1 for t in np.flatnonzero(met)]
+
+
+def _meeting_ticks_by_rows(roots: Sequence[int], ticks: int = PERIOD, start: int = 0) -> list[int]:
+    """meeting_ticks, tick by tick as sets of places (the reference)."""
     x = places(roots, ticks, start)
     out = []
     for t in range(1, ticks + 1):

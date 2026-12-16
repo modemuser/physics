@@ -263,6 +263,26 @@ def test_light_speed_comes_from_the_hop_alone() -> None:
     assert sum(1 for a in range(ROOT_COUNT) if not E.D60[0][a].any()) == 26
 
 
+def test_the_hop_closes_in_one_period_so_places_are_read_off_one_period() -> None:
+    """The structure the fast places reads: after PERIOD = 60 ticks every root is back (w^30 = 1) on the same link
+    (60 = 0 mod 4), so x(60 k + s) = k D60 + x(s). The period table equals the tick-by-tick hop for every root, every
+    start mod 4, over four periods and a part."""
+    roots = list(range(ROOT_COUNT))
+    for start in range(5):
+        assert np.array_equal(P0.places(roots, 4 * P0.PERIOD + 7, start), P0._places_stepwise(roots, 4 * P0.PERIOD + 7, start))
+    assert np.array_equal(P0.places([5, 5, 17], 0, 2), P0._places_stepwise([5, 5, 17], 0, 2))
+
+
+def test_the_meeting_ticks_by_pairs_are_the_ticks_by_rows() -> None:
+    """meeting_ticks compares the chronons two by two over all ticks at once; it equals the tick-by-tick count of distinct
+    places, for every pair from a spread of roots (light, bodies, apart), three and four chronons, over four periods."""
+    for a in range(0, ROOT_COUNT, 7):
+        for b in range(0, ROOT_COUNT, 5):
+            assert P.meeting_ticks([a, b], 4 * P0.PERIOD, a % 4) == P._meeting_ticks_by_rows([a, b], 4 * P0.PERIOD, a % 4)
+    for rs in ([E.U2POS, E.U2NEG], _hadron('p'), [0, 0, 1], [3, 50, 50, 200], [7]):
+        assert P.meeting_ticks(rs, 2 * P0.PERIOD) == P._meeting_ticks_by_rows(rs, 2 * P0.PERIOD)
+
+
 def test_the_bodies_of_the_rule() -> None:
     """Computed (run 2728): 2037 of the 28,680 root pairs keep meeting (one drift a period), at ten frequencies from 1/60
     to 1/5 a tick; an electron and a positron sent from one place part in time (drift +-(3, 3, 3, 3)), ticking: 'apart'."""

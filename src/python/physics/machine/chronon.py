@@ -31,9 +31,11 @@ that log to the modem.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from functools import lru_cache
 from typing import Sequence
 
 import numpy as np
+from numpy.typing import NDArray
 
 from physics.math import e8
 from physics.bus import BondFrame, TickFrame
@@ -41,6 +43,24 @@ from physics.math.e8 import Root
 from physics.machine import tick
 from physics.math.counts import RANK
 
+
+
+@lru_cache(maxsize=8)
+def _ring_tables(w_bytes: bytes) -> tuple[NDArray[np.int64], dict[Root, Root], dict[Root, Root], dict[Root, int]]:
+    """(w^-1, next, prev, bit) for the tick w: the tick permutes the 240 roots (eight rings of thirty), a chronon walks its
+    ring and its bit is a function on the ring (run 2445). The tables are that structure, built once per tick, not once
+    per chronons; the matrix stays the rule for anything off them. Read only."""
+    w = np.frombuffer(w_bytes, dtype=np.int64).reshape(RANK, RANK)
+    w_inv = np.round(np.linalg.inv(w)).astype(np.int64)
+    assert np.array_equal(w @ w_inv, np.eye(RANK, dtype=np.int64))
+    w_inv.setflags(write=False)
+    G, theta = np.array(e8.CARTAN, dtype=np.int64), np.array(e8.THETA, dtype=np.int64)
+    R = np.array(e8.ROOTS, dtype=np.int64)
+    wR, wiR = R @ w.T, R @ w_inv.T
+    bits = wR @ G @ theta
+    roots = [Root(r) for r in e8.ROOTS]
+    return (w_inv, {r: Root(v) for r, v in zip(roots, wR)}, {r: Root(v) for r, v in zip(roots, wiR)},
+            {r: int(b) for r, b in zip(roots, bits)})
 
 
 @dataclass
@@ -65,19 +85,9 @@ class Chronons:
 
     def __post_init__(self) -> None:
         self.w = tick.tick_matrix(self.order)
-        self.w_inv = np.round(np.linalg.inv(self.w)).astype(np.int64)
-        assert np.array_equal(self.w @ self.w_inv, np.eye(RANK, dtype=np.int64))
+        self.w_inv, self._next, self._prev, self._bitof = _ring_tables(np.asarray(self.w, dtype=np.int64).tobytes())
         self._theta = np.array(e8.THETA, dtype=np.int64)
         self._G = np.array(e8.CARTAN, dtype=np.int64)
-        # The tick permutes the 240 roots (eight rings of thirty): a chronon walks its ring, its bit is a function on
-        # the ring. The tables are that structure (run 2445); the matrix stays the rule for anything off them.
-        R = np.array(e8.ROOTS, dtype=np.int64)
-        wR, wiR = R @ self.w.T, R @ self.w_inv.T
-        bits = wR @ self._G @ self._theta
-        roots = [Root(r) for r in e8.ROOTS]
-        self._next = {r: Root(v) for r, v in zip(roots, wR)}
-        self._prev = {r: Root(v) for r, v in zip(roots, wiR)}
-        self._bitof = {r: int(b) for r, b in zip(roots, bits)}
 
     # ------------------------------------------------------------------ adding
     def add(self, roots: Sequence[Sequence[int]], tag: str = "") -> list[int]:

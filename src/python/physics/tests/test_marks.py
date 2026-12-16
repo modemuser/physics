@@ -89,14 +89,14 @@ UNREACHED: tuple[tuple[str, str], ...] = (
     (A6, "does not read it from the settings fails a test"),
     (A6, "read as"),
     (A6, "values"),
-    (A6, "23 switches, and 6 are measured reals"),
+    (A6, r"\nPriceSwitch{} switches, and \nPriceMeasured{} are measured reals"),
     (A6, "Born's rule and the reduced mass"),
     (A6, "or no test that compares it)"),
     (L2, "swapping any two breaks the agreement"),
     (L6, "it so"),
     (L6, "a borrowed law lists it"),
     (L6, "and Planck~\\cite{planck2020}"),
-    (L6, "23 switches, and 6 are measured reals"),
+    (L6, r"\nPriceSwitch{} switches, and \nPriceMeasured{} are measured reals"),
     (L6, "Born's rule and the reduced mass"),
     (HB, "the guard is itself tested on such a miss"),
     (HB, "every module that uses it lists it, which a test checks"),
@@ -108,7 +108,7 @@ UNREACHED: tuple[tuple[str, str], ...] = (
     (PI, "23 switches, and 6 measured reals"),
     (PI, "Born's rule and the reduced mass"),
     ("paper/book/negative-results/negative-results.tex", "or no test that compares it)"),
-    ("paper/book/cosmology-the-world-as-a-whole/cosmology-targets.tex", "the module it needs is not yet in the package"),
+    ("paper/book/cosmology-the-universe-as-a-whole/cosmology-targets.tex", "the module it needs is not yet in the package"),
 )
 
 

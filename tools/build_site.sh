@@ -45,6 +45,15 @@ if [ "$ASSEMBLE_ONLY" -eq 0 ]; then
   echo "== the generators"
   "$PYTHON" scripts/spine_index.py
   "$PYTHON" scripts/registry.py map
+  if command -v tectonic >/dev/null 2>&1; then
+    echo "== the papers (tectonic)"
+    (cd paper/sheets && for f in sheet-*.tex; do tectonic "$f"; done)
+    for lvl in note letter article book questions answers; do
+      (cd paper && tectonic "${lvl}.tex")
+    done
+  else
+    echo "WARNING: tectonic not found: the paper PDFs are not built" >&2
+  fi
   if command -v pandoc >/dev/null 2>&1; then
     "$PYTHON" tools/test_webbook_ids.py   # a heading's id depends only on its own section (cited links never move)
     "$PYTHON" scripts/webbook.py
@@ -74,7 +83,7 @@ fi
 # The PDFs, if built: tectonic's paper/<level>.pdf (the pages link these), and the download names and their
 # listing (paper/Exceptional-Universe-*.pdf, paper/index.html), which CI's job papers makes.
 shopt -s nullglob
-pdfs=(paper/note.pdf paper/letter.pdf paper/article.pdf paper/book.pdf paper/questions.pdf)
+pdfs=(paper/note.pdf paper/letter.pdf paper/article.pdf paper/book.pdf paper/questions.pdf paper/answers.pdf)
 for f in "${pdfs[@]}"; do [ -f "$f" ] && cp -f "$f" "$SITE/paper/"; done
 sheet_pdfs=(paper/sheets/sheet-*.pdf)
 if [ "${#sheet_pdfs[@]}" -gt 0 ]; then

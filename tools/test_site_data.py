@@ -623,6 +623,41 @@ def check_nav(site_dir: str) -> None:
         assert any("analytics beacon" in pr for pr in check_page(td, "index.html", good_body.replace(ANALYTICS_HEAD, unguarded), cache))
 
 
+def check_book_chapters_nav(site_dir: str) -> None:
+    """Every book chapter page (site/book/*.html) carries Read's second bar (Book marked aria-current='page') and no breadcrumb."""
+    from check_site_nav import check_page
+
+    book_dir = os.path.join(site_dir, "book")
+    chapters = sorted(fn for fn in os.listdir(book_dir) if fn.endswith(".html")) if os.path.isdir(book_dir) else []
+    assert chapters, f"no book chapter pages found in {book_dir}"
+    assert "references.html" in chapters, "missing book/references.html"
+    expected_read_labels = ["Note", "Letter", "Article", "Book", "Questions", "Answers"]
+    css_cache: dict[str, str] = {}
+    for fn in chapters:
+        rel = f"book/{fn}"
+        txt = open(os.path.join(book_dir, fn), encoding="utf-8").read()
+        m_sub = re.search(
+            r"</header>\s*<div class=['\"]subbar(?: fixed)?['\"]><div class=['\"]subbar-in['\"]><p class=['\"]subnav['\"]>(.*?)</p></div></div>",
+            txt,
+            re.S,
+        )
+        assert m_sub, f"{rel}: missing Read's .subbar/.subnav directly after </header>"
+        links = re.findall(r"<a\b([^>]*)>(.*?)</a>", m_sub.group(1), re.S)
+        got_labels = [html.unescape(re.sub(r"<[^>]+>", "", inner)).strip() for _attrs, inner in links]
+        assert got_labels == expected_read_labels, f"{rel}: Read bar {got_labels} != {expected_read_labels}"
+        cur = [
+            html.unescape(re.sub(r"<[^>]+>", "", inner)).strip()
+            for attrs, inner in links
+            if re.search(r"aria-current=['\"]page['\"]", attrs)
+        ]
+        assert cur == ["Book"], f"{rel}: expected Book marked aria-current='page', got {cur}"
+        assert "class='breadcrumb'" not in txt and 'class="breadcrumb"' not in txt, (
+            f"{rel}: book chapter page must not carry a .breadcrumb"
+        )
+        probs = check_page(site_dir, rel, txt, css_cache)
+        assert not probs, f"{rel}: check_page problems: {probs}"
+
+
 def check_method(site_dir: str) -> None:
     if not os.path.isfile(os.path.join(ROOT, "METHOD.md")):
         return
@@ -1752,6 +1787,7 @@ def main() -> int:
     check_homepage_no_doubling(site_dir)
     check_claims_theme(site_dir)
     check_the_bar_links_the_source()
+    check_book_chapters_nav(site_dir)
     check_nav(site_dir)
     check_progress_and_proofs(site_dir)
     check_progress_records_graph(site_dir)

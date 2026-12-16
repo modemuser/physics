@@ -11,6 +11,8 @@ word (test_nist_levels.WHY_*), and the pins it misses.
 """
 from __future__ import annotations
 
+PINS_OF = "test_nist_levels"  # the whole table: these pins' targets are its own, counted there once
+
 import os
 import sys
 

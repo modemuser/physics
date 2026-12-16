@@ -211,6 +211,45 @@ def test_the_answers_page_shows_the_state_as_a_badge_before_the_question() -> No
     assert rules and not fixed, fixed or "no .astate rule"
 
 
+def test_every_paper_page_links_its_local_pdf() -> None:
+    bad = []
+    for name in PAGES:
+        path = os.path.join(SITE, name)
+        assert os.path.exists(path), f"missing {name} in site/"
+        t = open(path, encoding="utf-8").read()
+        m = re.search(r"<a\b[^>]*class=['\"][^'\"]*\bpage-action\b[^'\"]*['\"][^>]*href=['\"]([^'\"]+)['\"]", t)
+        if not m:
+            m = re.search(r"<a\b[^>]*href=['\"]([^'\"]+)['\"][^>]*class=['\"][^'\"]*\bpage-action\b[^'\"]*['\"]", t)
+        if not m:
+            bad.append(f"{name}: missing .page-action link")
+            continue
+        href = m.group(1)
+        if "github.com" in href or not href.startswith("paper/") or not href.endswith(".pdf"):
+            bad.append(f"{name}: non-local PDF href {href!r}")
+        elif not os.path.isfile(os.path.join(SITE, href)):
+            bad.append(f"{name}: missing local PDF {href} in site/")
+    paper_idx = os.path.join(SITE, "paper", "index.html")
+    if os.path.isfile(paper_idx):
+        idx_html = open(paper_idx, encoding="utf-8").read()
+        for name in PAGES:
+            slug = name.removesuffix(".html")
+            label = slug[:1].upper() + slug[1:]
+            li_m = re.search(rf"<li>.*?<b>{re.escape(label)}</b>.*?</li>", idx_html, re.S)
+            if not li_m:
+                bad.append(f"paper/index.html: missing row for {label}")
+                continue
+            row = li_m.group(0)
+            if "github.com" in row:
+                bad.append(f"paper/index.html: {label} row still links github.com")
+            else:
+                pdf_m = re.search(r"<a href='([^']+\.pdf)'>", row)
+                if not pdf_m:
+                    bad.append(f"paper/index.html: {label} row missing local .pdf link")
+                elif not os.path.isfile(os.path.join(SITE, "paper", pdf_m.group(1))):
+                    bad.append(f"paper/index.html: missing site/paper/{pdf_m.group(1)}")
+    assert not bad, bad
+
+
 def main() -> int:
     failed = 0
     for name, fn in sorted((n, f) for n, f in globals().items() if n.startswith("test_")):

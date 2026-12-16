@@ -1,4 +1,4 @@
-"""Established physics targets for Chapter 16 (Cosmology: the world as a whole).
+"""Established physics targets for Chapter 16 (Cosmology: the universe as a whole).
 
 **TEST-DRIVEN PHYSICS. Every run, every brief, every agent, no exception:**
 **1. The test list comes FIRST, as the chapter: the published and measured TARGETS, each a test that states the target.**

@@ -72,12 +72,10 @@ def nav(page, out_name):
         label = page[:1].upper() + page[1:]
         plain_pdf = f'paper/{page}.pdf'
         named_pdf = f'paper/Exceptional-Universe-{label}-{ver}.pdf' if ver else None
-        if named_pdf and os.path.exists(os.path.join(root, named_pdf)):
+        if named_pdf and (os.path.exists(os.path.join(root, named_pdf)) or os.path.exists(os.path.join(SITE, named_pdf))):
             href = named_pdf
-        elif os.path.exists(os.path.join(root, plain_pdf)):
-            href = plain_pdf
         else:
-            href = f'{REPO_URL}/releases/latest/download/Exceptional-Universe-{label}.pdf'
+            href = plain_pdf
         pdf_action = f"<a class='page-action' href='{html.escape(href)}'>{sw_html('nav.pdf_action')}</a>"
     cur_key = 'article' if page == 'article-illustrated' else page
     return site_common.site_nav(active=sec, prefix=''), site_common.section_line(sec, current_key=cur_key, prefix=''), pdf_action
@@ -712,12 +710,10 @@ def split_book() -> dict:
                 refs_part = ('<h3 class="unnumbered wbrefs" id="' + re.sub(r'\W+', '-', u['id']) + '--references">References</h3>\n'
                           '<div class="references csl-bib-body" role="list">\n' + '\n'.join(entries[c] for c in cited if c in entries) + '\n</div>\n')
             plain = _plain(title)
-            num = re.search(r'<span class="num">(.*?)</span>', title)
-            crumb = (num.group(1) + ' ' if num else '') + plain
         else:
             inner = refs_html
             refs_part = ''
-            plain = crumb = 'References'
+            plain = 'References'
         here = name
         prev = pages[k - 1] if k > 0 else None
         nxt = pages[k + 1] if k + 1 < len(pages) else None
@@ -732,10 +728,9 @@ def split_book() -> dict:
         if u is not None:
             side = side.replace(f'<details class="wbch"><summary><a href="#{u["id"]}"', f'<details class="wbch" open data-kept="1"><summary><a href="#{u["id"]}"', 1)
         page_head = head_up.replace(f'<title>{book_title}</title>', f'<title>{html.escape(plain)} — {book_title}</title>', 1)
-        crumbs = site_common.breadcrumb([('Read', '../note.html'), ('Book', '../book.html')], crumb)
         # the pager follows the text at once, the chapter's references after it (Tom, 16 Dec)
         local = set(html.unescape(x) for x in re.findall(r'\bid="([^"]+)"', inner + refs_part))
-        out = (page_head + '<div class="wbpage hastoc">\n' + side + '\n<article class="wb">\n' + crumbs + '\n'
+        out = (page_head + '<div class="wbpage hastoc">\n' + side + '\n<article class="wb">\n'
                + _relink(inner, here, where, '../', local) + '\n' + pager + '\n'
                + _relink(refs_part, here, where, '../', local) + cap + '</article></div>' + tail_up)
         open(os.path.join(BOOK_DIR, name), 'w', encoding='utf-8').write(out)

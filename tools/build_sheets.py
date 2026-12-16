@@ -546,7 +546,7 @@ def build_unskewed_html(pdfs: dict[str, bool]) -> str:
         f"<h2><span class='num'>3</span> {sw_html('sh.unskewed_s3')}</h2>",
         _render_f4_svg(),
         q_table,
-        f"<h3><span class='num'>3.1</span> {sw_html('sh.unskewed_measured')}</h3>",
+        f"<h3><span class='num'>3.1</span> {sw_html('sh.unskewed_chronons')}</h3>",
         w_table,
     ])
     return render_page(f"{sw('sh.unskewed_title')} — {SITE_TITLE}", body, subbar=section_line("tools", "machine-view", prefix="../"))

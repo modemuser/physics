@@ -298,7 +298,8 @@ def check_page(
     if subnavs and crumbs:
         probs.append(f"{rel}: has both subnav and breadcrumb")
 
-    sp = section_page_for(rel)
+    is_book_chapter = rel.startswith("book/") and rel.endswith(".html")
+    sp = ("read", "book") if is_book_chapter else section_page_for(rel)
     sec_row = section_by_key(section) if section else None
     is_home = rel == SITE_HOME[2]
     is_empty_section_index = sec_row is not None and len(sec_row[3]) == 0 and rel == sec_row[2]

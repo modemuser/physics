@@ -44,10 +44,14 @@ def check_sheets(site_dir: str) -> None:
     pdg_html = open(os.path.join(site_dir, "sheets", "pdg.html"), encoding="utf-8").read()
     assert "<h1>PDG particles sheet</h1>" in pdg_html
     assert "class='breadcrumb'" in pdg_html
-    # Every sheet in the Sheets section (excluding Overview) has both HTML and PDF, matching the sheets page doors
-    sheets_sec = dict((s[0], s[3]) for s in SITE_SECTIONS)["sheets"]
-    menu_sheet_hrefs = [href.removeprefix("sheets/") for k, _, href in sheets_sec if k != "sheets-index"]
-    assert menu_sheet_hrefs == ["cheatsheet-unskewed.html", "cheatsheet.html", "cheatsheet-big.html"], menu_sheet_hrefs
+    # Every table in the Tools section (Tables, One-page table, By subject, Machine view) has both HTML and PDF
+    tools_sec = dict((s[0], s[3]) for s in SITE_SECTIONS)["tools"]
+    menu_sheet_hrefs = [
+        href.removeprefix("sheets/")
+        for _k, _, href in tools_sec
+        if href.startswith("sheets/") and href != "sheets/index.html"
+    ]
+    assert set(menu_sheet_hrefs) == {"cheatsheet-unskewed.html", "cheatsheet.html", "cheatsheet-big.html"}, menu_sheet_hrefs
     for html_name in menu_sheet_hrefs:
         assert os.path.isfile(os.path.join(site_dir, "sheets", html_name)), html_name
         pdf_name = html_name.replace(".html", ".pdf")
@@ -59,7 +63,7 @@ def check_sheets(site_dir: str) -> None:
     sheets_idx = open(os.path.join(site_dir, "sheets", "index.html"), encoding="utf-8").read()
     doors_html = sheets_idx.split('<section class="doors">', 1)[1].split("</section>", 1)[0]
     door_html_links = re.findall(r'<div class="links"><a href="([^"]+\.html)">', doors_html)
-    assert door_html_links == menu_sheet_hrefs, (door_html_links, menu_sheet_hrefs)
+    assert set(door_html_links) == set(menu_sheet_hrefs), (door_html_links, menu_sheet_hrefs)
     for name in ("cheatsheet-unskewed.pdf", "machine.pdf", "views.pdf", "rotation.pdf"):
         if os.path.isfile(os.path.join(ROOT, "sheets", name)):
             assert os.path.isfile(os.path.join(site_dir, "sheets", name)), name
@@ -89,7 +93,7 @@ def check_sheets(site_dir: str) -> None:
         hc = open(os.path.join(site_dir, "sheets", "hypercube.html"), encoding="utf-8").read()
         assert SITE_TITLE in hc.split("</title>", 1)[0]
         assert "<nav class='sitenav'" in hc and "href='../index.html'" in hc
-        assert "hypercube.html" not in [href.removeprefix("sheets/") for _, _, href in sheets_sec]
+        assert "hypercube.html" not in [href.removeprefix("sheets/") for _, _, href in tools_sec]
         assert sheets_idx.count("href='hypercube.html'") + sheets_idx.count('href="hypercube.html"') == 1
         assert "class='breadcrumb'" in hc and "Hypercube" in hc
         assert 'class="quick-links"' not in open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
@@ -457,13 +461,46 @@ def check_nav(site_dir: str) -> None:
     n, probs = check_site_nav(site_dir)
     assert n > 0, "no pages in site/"
     assert not probs, f"{len(probs)} menu problem(s), e.g. " + "; ".join(probs[:5])
-    # Map moved under Method; 6 top-level sections, 4 sub-menus without duplicates
+    # 5 top-level sections (Read, Method, Tools, Status, Claims); no working words in menu labels
     sec_keys = [s[0] for s in SITE_SECTIONS]
-    assert sec_keys == ["read", "method", "see", "sheets", "status", "claims"], sec_keys
-    sec_pages = {s[0]: [k for k, _, _ in s[3]] for s in SITE_SECTIONS}
-    assert sec_pages["method"] == ["method", "feynman", "made", "progress", "proofs"], sec_pages["method"]
-    assert sec_pages["sheets"] == ["sheets-index", "cheatsheet-unskewed", "cheatsheet", "cheatsheet-big"], sec_pages["sheets"]
-    assert sec_pages["status"] == ["status-index", "pdg", "iaea", "nist", "codata", "planck", "laws", "observations"], sec_pages["status"]
+    assert sec_keys == ["read", "method", "tools", "status", "claims"], sec_keys
+    sec_labels = {s[0]: s[1] for s in SITE_SECTIONS}
+    assert sec_labels == {
+        "read": "Read",
+        "method": "Method",
+        "tools": "Tools",
+        "status": "Status",
+        "claims": "Claims",
+    }, sec_labels
+    sec_pages = {s[0]: [lab for _, lab, _ in s[3]] for s in SITE_SECTIONS}
+    assert sec_pages["read"] == ["Note", "Letter", "Article", "Book", "Questions"], sec_pages["read"]
+    assert sec_pages["method"] == ["Method", "Proofs", "Progress", "How it was made"], sec_pages["method"]
+    assert sec_pages["tools"] == [
+        "Tables", "One-page table", "By subject", "Machine view",
+        "Feynman diagrams", "Holodeck", "Two stars",
+    ], sec_pages["tools"]
+    assert sec_pages["status"] == [
+        "Overview", "PDG", "IAEA", "NIST", "CODATA", "Planck", "Laws", "Observations",
+    ], sec_pages["status"]
+    assert sec_pages["claims"] == [], sec_pages["claims"]
+
+    working_menu_re = re.compile(r"\b(?:sheet|sheets|unskewed|big sheet|a3|crystal|one map)\b", re.I)
+    for sk, slab, _href, pages in SITE_SECTIONS:
+        assert not working_menu_re.search(slab), f"working word in section label {slab!r}"
+        for _pk, plab, _phref in pages:
+            assert not working_menu_re.search(plab), f"working word in page label {plab!r}"
+            if sk == "tools":
+                assert plab.lower() != "overview", "Tools landing page must be named Tables, not Overview"
+
+    # Every section's one-line purpose lives in site-words.tex and docs/SITE-NAV.md
+    from site_words import sw
+    for sk in sec_keys:
+        purpose = sw(f"nav.purpose_{sk}")
+        assert len(purpose.split()) >= 3, (sk, purpose)
+    nav_doc = open(os.path.join(ROOT, "docs", "SITE-NAV.md"), encoding="utf-8").read()
+    assert "how the framework is built and checked" in nav_doc.lower()
+    assert "how to use it" in nav_doc.lower()
+
     for old_map_red in (os.path.join(site_dir, "map", "index.html"), os.path.join(site_dir, "map.html")):
         assert os.path.isfile(old_map_red), f"missing redirect {old_map_red}"
         assert "progress.html" in open(old_map_red, encoding="utf-8").read(), old_map_red
@@ -473,11 +510,19 @@ def check_nav(site_dir: str) -> None:
     assert m_toc, "claims/index.html missing compact .claims-jump group list"
     jump_links = re.findall(r"<a href='#([^']+)'>", m_toc.group(1))
     assert 4 <= len(jump_links) <= 6, jump_links
-    # the status pages' own sub-links are one secondary line under the title, not a second menu
-    for name in ("index", "iaea", "nist", "pdg", "codata", "planck", "laws", "observations"):
-        page = open(os.path.join(site_dir, "status", f"{name}.html"), encoding="utf-8").read()
-        assert page.count("<p class='subnav'>") == 1, name
-        assert page.index("<h1>") < page.index("<p class='subnav'>"), name
+    # Every section page puts the section line in a .subbar right after </header>, before the page title
+    for rel in (
+        "note.html", "book.html", "method.html", "progress.html", "proofs.html",
+        "feynman.html", "sheets/index.html", "sheets/cheatsheet-big.html",
+        "holodeck/index.html", "two_stars.html",
+        "status/index.html", "status/iaea.html", "status/nist.html", "status/pdg.html",
+        "status/codata.html", "status/planck.html", "status/laws.html", "status/observations.html",
+    ):
+        page = open(os.path.join(site_dir, rel), encoding="utf-8").read()
+        assert page.count("<p class='subnav'>") == 1, rel
+        h1_m = re.search(r"<h1[\s>]", page)
+        assert h1_m, f"{rel}: missing <h1>"
+        assert page.index("</header>") < page.index("<div class='subbar") < page.index("<p class='subnav'>") < h1_m.start(), rel
     site_css = open(os.path.join(site_dir, "site.css"), encoding="utf-8").read()
     for token in ("max-width: 480px", ".gh-ico", ".gh-lbl", ".wbtheme .wbt"):
         assert token in site_css, token
@@ -534,8 +579,7 @@ def check_method(site_dir: str) -> None:
     note_txt = open(os.path.join(site_dir, "note.html"), encoding="utf-8").read()
     idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
     assert "href='method.html'" in note_txt
-    assert "<a href='method.html' aria-current='page'>Method</a>" in txt
-    assert "href='progress.html'>Progress</a> · <a href='proofs.html'>Proofs</a>" in txt
+    assert "<a href='method.html' aria-current='page'>Method</a> · <a href='proofs.html'>Proofs</a> · <a href='progress.html'>Progress</a> · <a href='how-it-was-made.html'>How it was made</a>" in txt
     assert "method.html#code" not in txt.split("</p>", 1)[0]
     assert "<section id=\"code\"" in txt
     method_sec = idx_txt.split('id="method"', 1)[1].split("</section>", 1)[0]

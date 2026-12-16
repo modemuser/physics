@@ -227,11 +227,11 @@ $math$
 $for(header-includes)$$header-includes$$endfor$
 </head><body>
 {menu}
+{sublinks}
 <div class="wbpage$if(wbtoc)$ hastoc$endif$">
 $if(wbtoc)$<details class="wbtoc" id="wbtoc"><summary>Contents</summary>$wbtoc$</details>$endif$
 <article class="wb">
 $if(title)$<div class="title-row"><h1 class="title"{h1_id}>$title$</h1>{pdf_action}</div>$endif$
-{sublinks}
 $if(author)$<p class="author">$for(author)$$author$$endfor$</p>$endif$
 $body$
 <p class="livecap">{sw_html('wb.footer_pre', src=src_label)}{footer_marks}</p>
@@ -636,11 +636,9 @@ def illustrate(src='article.html', out='article-illustrated.html', strict=True):
     hint = (f'<p class="ihint">{sw_html("wb.illus_hint")} {sw_html("wb.illus_same")} <a href="article.html">{sw_html("wb.illus_article")}</a>.</p>')
     t = t.replace('<article class="wb">', '<article class="wb">' + hint, 1)
     t = t.replace('</article></div>', f'</article>\n<aside class="istage off" id="istage" aria-label="{sw_html("wb.illus_aria")}"><div class="icap" id="icap"></div><div id="ibox"></div></aside></div>', 1)
-    t = t.replace(
-        site_common.section_line('read', current_key='article', prefix=''),
-        site_common.breadcrumb([('Read', 'note.html'), ('Article', 'article.html')], 'Illustrated article'),
-        1,
-    )
+    t = t.replace(site_common.section_line('read', current_key='article', prefix=''), '', 1)
+    crumb = site_common.breadcrumb([('Read', 'note.html'), ('Article', 'article.html')], 'Illustrated article')
+    t = re.sub(r'(<div class="title-row"><h1[^>]*>.*?</h1>.*?</div>)', lambda m: m.group(1) + '\n' + crumb, t, count=1, flags=re.S)
     t = t.replace('</style>', ICSS + '</style>', 1)
     js = {bid: {'n': bid, 's': b.get('scene') if b['status'] in ('EXISTS', 'ADAPT') else None} for bid, b in beats.items()}
     iw = json.dumps({

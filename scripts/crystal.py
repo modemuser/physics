@@ -256,34 +256,44 @@ OUT = os.path.join('site', 'proofs.html' if WHICH == 'new' else 'proofs-old.html
 os.makedirs('site', exist_ok=True)
 HEADING = sw('nav.proofs') if WHICH == 'new' else sw('nav.proofs_old')
 TITLE = f'{HEADING} — {site_common.SITE_TITLE}'
-NAV_LINE = (
-    site_common.section_line('method', 'proofs', prefix='')
-    if WHICH == 'new'
-    else site_common.breadcrumb([('Method', 'method.html'), (sw('nav.proofs'), 'proofs.html')], HEADING)
-)
-tpl = (
-    tpl.replace('<title>the framework: the Lean crystal</title>', '<title>' + html.escape(TITLE) + '</title>')
-       .replace('<h1>the framework: the Lean crystal</h1>', '<h1>' + HEADING + '</h1>\n' + NAV_LINE)
-)
+if WHICH == 'new':
+    tpl = (
+        tpl.replace('<title>the framework: the Lean crystal</title>', '<title>' + html.escape(TITLE) + '</title>')
+           .replace('<h1>the framework: the Lean crystal</h1>', '<h1>' + html.escape(HEADING) + '</h1>')
+    )
+    subbar = site_common.section_line('method', 'proofs', prefix='')
+    CRYSTAL_BELOW_MENU = (
+        '#topbar{top:calc(var(--sn-h) + var(--sn2-h))} #showbar{top:calc(var(--sn-h) + var(--sn2-h) + 8px)}'
+        ' .fp{top:calc(var(--sn-h) + var(--sn2-h) + var(--bar) + 6px);max-height:calc(100dvh - var(--sn-h) - var(--sn2-h) - var(--bar) - 20px)}'
+        ' aside{top:calc(var(--sn-h) + var(--sn2-h) + var(--bar) + 6px)} body.clean aside{top:calc(var(--sn-h) + var(--sn2-h) + 10px)}'
+        ' #hist{top:calc(var(--sn-h) + var(--sn2-h) + var(--bar))} body.clean #hist{top:calc(var(--sn-h) + var(--sn2-h))}'
+        ' @media (max-width:760px){aside, body.clean aside{top:auto}}'
+    )
+else:
+    crumb = site_common.breadcrumb([('Method', 'method.html'), (sw('nav.proofs'), 'proofs.html')], HEADING)
+    tpl = (
+        tpl.replace('<title>the framework: the Lean crystal</title>', '<title>' + html.escape(TITLE) + '</title>')
+           .replace('<h1>the framework: the Lean crystal</h1>', '<h1>' + html.escape(HEADING) + '</h1>\n' + crumb)
+    )
+    subbar = ''
+    CRYSTAL_BELOW_MENU = (
+        '#topbar{top:var(--sn-h)} #showbar{top:calc(var(--sn-h) + 8px)}'
+        ' #topbar .breadcrumb{margin:0;font-size:12px;flex:none;white-space:nowrap}'
+        ' .fp{top:calc(var(--sn-h) + var(--bar) + 6px);max-height:calc(100dvh - var(--sn-h) - var(--bar) - 20px)}'
+        ' aside{top:calc(var(--sn-h) + var(--bar) + 6px)} body.clean aside{top:calc(var(--sn-h) + 10px)}'
+        ' #hist{top:calc(var(--sn-h) + var(--bar))} body.clean #hist{top:var(--sn-h)}'
+        ' @media (max-width:760px){aside, body.clean aside{top:auto}}'
+    )
 # The crystal's history (since 10 Dec 2026): registry/crystal-history.json, frozen from the private archive's git by
 # tools/migrate/freeze_crystal_history.py: the files and imports of each day, the bottom-up and the top-down
 # crystallisation growing towards each other, and the recrystallisation into the public libraries as one marked step.
-# Inlined (about 0.15 MB) so the page also works when opened from disk; only on crystal.html.
+# Inlined (about 0.15 MB) so the page also works when opened from disk; only on proofs.html.
 HIST_P = 'registry/crystal-history.json'
 hist = 'null'
 if WHICH == 'new' and os.path.isfile(HIST_P):
     hist = open(HIST_P, encoding='utf-8').read().strip().replace('</', '<\\/')
 page = tpl.replace('/*HIST*/', hist)
-# the site's one menu, fixed on top (tools/site_common.py); the crystal's own bar and panels sit below it
-CRYSTAL_BELOW_MENU = (
-    '#topbar{top:var(--sn-h)} #showbar{top:calc(var(--sn-h) + 8px)}'
-    ' #topbar .subnav, #topbar .breadcrumb{margin:0;font-size:12px;flex:none;white-space:nowrap}'
-    ' .fp{top:calc(var(--sn-h) + var(--bar) + 6px);max-height:calc(100dvh - var(--sn-h) - var(--bar) - 20px)}'
-    ' aside{top:calc(var(--sn-h) + var(--bar) + 6px)} body.clean aside{top:calc(var(--sn-h) + 10px)}'
-    ' #hist{top:calc(var(--sn-h) + var(--bar))} body.clean #hist{top:var(--sn-h)}'
-    ' @media (max-width:760px){aside, body.clean aside{top:auto}}'
-)
-page = site_common.insert_site_nav(page, active='method', prefix='', fixed=True, extra_css=CRYSTAL_BELOW_MENU)
+page = site_common.insert_site_nav(page, active='method', prefix='', fixed=True, extra_css=CRYSTAL_BELOW_MENU, subbar=subbar)
 open(OUT, 'w', encoding='utf-8').write(
     page.replace('/*DATA*/', json.dumps(data, ensure_ascii=False).replace('</', '<\\/'))
 )

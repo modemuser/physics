@@ -306,7 +306,7 @@ F.forEach((f,i)=>{ const l=document.createElement('label'); l.innerHTML='<input 
 theme();
 let W=0,H=0,dpr=1;
 let TOP = 36;
-function topH(){ const m = document.querySelector('header.sitebar'); return (m ? m.offsetHeight : 0) + (document.body.classList.contains('clean') ? 0 : $('topbar').offsetHeight); }   // the site's menu above the bar
+function topH(){ const m = document.querySelector('header.sitebar'), s = document.querySelector('.subbar'); return (m ? m.offsetHeight : 0) + (s ? s.offsetHeight : 0) + (document.body.classList.contains('clean') ? 0 : $('topbar').offsetHeight); }   // the site's bars above the topbar
 function resize(){ dpr=devicePixelRatio||1; W=innerWidth; H=(window.visualViewport?visualViewport.height:innerHeight); const r=cv.getBoundingClientRect(); if (r.height>0) H=r.height; W=r.width||W;
   cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); TOP=topH(); }
 // fit: the tree's vertical extent uses most of the height below the bar (side view); top view fits the horizontal extent

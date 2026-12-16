@@ -2,9 +2,9 @@
 
 One structure for the whole site, so menus never shift between pages.
 
-1. **Two levels, never three.** Level 1 is the top bar (`<header class='sitebar'><nav class='sitenav' aria-label='Site'>`), identical on every page. Level 2 is the section line (`<p class='subnav'>`) under the page title: the pages of that section. Nothing else is navigation: no third bar, no page-local `<nav>`, no tabs acting as menus.
-2. **One table is the source.** `SITE_HOME` and `SITE_SECTIONS` in `tools/site_common.py` hold the ordered sections and each section's ordered pages `(key, label, address)`. The top bar and every section line are generated from that table and nothing else.
-3. **Identical section line across a section.** Every page in a section shows the same items in the same order, with only the current page marked (`aria-current='page'`). A page-specific action (PDF of this page, download, print) is not navigation: it goes as a small right-aligned action link (`.page-action`) in the page header, never in the section line.
+1. **Two levels, never three.** Level 1 is the top bar (`<header class='sitebar'><nav class='sitenav' aria-label='Site'>`), identical on every page. Level 2 is a real second bar (`<div class='subbar'><div class='subbar-in'><p class='subnav'>`) directly under the top bar: the same height, place, and style on every page of a section, with nothing between the two bars; a page's own title and tools come below both. Nothing else is navigation: no third bar, no page-local `<nav>`, no tabs acting as menus.
+2. **One table is the source.** `SITE_HOME` and `SITE_SECTIONS` in `tools/site_common.py` hold the ordered sections and each section's ordered pages `(key, label, address)`. The top bar and every second bar are generated from that table and nothing else. **Method** is how the framework is built and checked; **Tools** is how to use it.
+3. **Identical second bar across a section.** Every page in a section shows the same items in the same order, with only the current page marked (`aria-current='page'`). A page-specific action (PDF of this page, download, print) is not navigation: it goes as a small right-aligned action link (`.page-action`) in the page header, never in the second bar.
 4. **One section per page; breadcrumbs on item pages.** Every page belongs to one section. A section page is listed in its section line. An item page (one claim, one established target, a secondary index such as PDFs or book sections) is not listed in any line; it shows a breadcrumb (`<p class='breadcrumb'>`), `Section › [Index ›] This page`, where every part except the last is an internal link and the last is plain text. One click always goes up.
 5. **Reachable from the homepage.** Every non-redirect page is reachable from `index.html`: a section page or section index in at most 2 clicks, an item page in at most 3 clicks. No orphan pages. `tools/check_site_nav.py` crawls from `index.html` and fails on any unreachable or overly deep page.
 6. **Consistent labels.** One short noun per page, identical wherever it appears (bar, section line, breadcrumb, homepage, links in text). Bar labels name sections, not pages.
@@ -18,9 +18,8 @@ One structure for the whole site, so menus never shift between pages.
 |---|---|
 | `⌂ physics` | homepage (no section line) |
 | `Read` | `Note · Letter · Article · Book · Questions` |
-| `Method` | `Method · Feynman diagrams · How it was made · Progress · Proofs` |
-| `See` | `Holodeck · Two stars` |
-| `Sheets` | `Overview · Unskewed · A3 sheets · Big sheet` |
+| `Method` | `Method · Proofs · Progress · How it was made` |
+| `Tools` | `Tables · One-page table · By subject · Machine view · Feynman diagrams · Holodeck · Two stars` |
 | `Status` | `Overview · PDG · IAEA · NIST · CODATA · Planck · Laws · Observations` |
 | `Claims` | index page (claim pages carry `Claims › <ID>`) |
 | `GitHub ↗` | external link to the repository |

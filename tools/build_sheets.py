@@ -76,8 +76,9 @@ def tag_html(src: str, claims_prefix: str = "../") -> str:
     return html.escape(tag)
 
 
-def render_page(title: str, body: str, mathjax: bool = True) -> str:
+def render_page(title: str, body: str, mathjax: bool = True, subbar: str = "") -> str:
     mj = MATHJAX_HEAD if mathjax else ""
+    sb = f"{subbar}\n" if subbar else ""
     return (
         "<!DOCTYPE html>\n"
         "<html lang='en'>\n"
@@ -90,7 +91,8 @@ def render_page(title: str, body: str, mathjax: bool = True) -> str:
         f"{mj}"
         "</head>\n"
         "<body>\n"
-        f"{site_nav(active='sheets', prefix='../')}\n"
+        f"{site_nav(active='tools', prefix='../')}\n"
+        f"{sb}"
         "<div class='site-wrap'>\n"
         f"{body}\n"
         f"<footer class='site-foot'>{sw_html('sh.footer')} · <a href='{REPO_URL}'>{sw_html('nav.footer_repo')}</a></footer>\n"
@@ -163,7 +165,6 @@ def build_cheatsheet_html() -> str:
     parts = [
         f"<div class='title-row'><h1>{sw_html('sh.a3_page_title')}</h1>"
         f"<a class='page-action' href='cheatsheet.pdf'>{sw_html('nav.pdf_action')}</a></div>",
-        section_line("sheets", "cheatsheet", prefix="../"),
         f"<p>{sw_html('sh.a3_page_lead')}</p>",
         f"<h2><span class='num'>1</span> {sw_html('sh.a3_s1')}</h2>",
         render_series_html(),
@@ -174,7 +175,7 @@ def build_cheatsheet_html() -> str:
         f"<h2><span class='num'>4</span> {sw_html('sh.a3_s4')}</h2>",
         render_layer_table_html(C.CONSTANTS, groups=C.CONSTANT_GROUPS, ties=True),
     ]
-    return render_page(f"Cheat sheets — {SITE_TITLE}", "\n".join(parts))
+    return render_page(f"{sw('sh.a3_title')} — {SITE_TITLE}", "\n".join(parts), subbar=section_line("tools", "by-subject", prefix="../"))
 
 
 def _pop_html(col_key: str, consts: str) -> str:
@@ -532,7 +533,6 @@ def build_unskewed_html(pdfs: dict[str, bool]) -> str:
 
     body = "\n".join([
         f"<div class='title-row'><h1>{sw_html('sh.unskewed_page_title')}</h1>{pdf_act}</div>",
-        section_line("sheets", "cheatsheet-unskewed", prefix="../"),
         f"<p>{sw_html('sh.unskewed_page_lead')}</p>",
         parts_meta,
         f"<h2><span class='num'>1</span> {sw_html('sh.unskewed_s1')}</h2>",
@@ -550,18 +550,17 @@ def build_unskewed_html(pdfs: dict[str, bool]) -> str:
         f"<h3><span class='num'>3.1</span> {sw_html('sh.unskewed_world')}</h3>",
         w_table,
     ])
-    return render_page(f"{sw('sh.unskewed_title')} — {SITE_TITLE}", body)
+    return render_page(f"{sw('sh.unskewed_title')} — {SITE_TITLE}", body, subbar=section_line("tools", "machine-view", prefix="../"))
 
 
 def build_big_html() -> str:
     body = (
         f"<div class='title-row'><h1>{sw_html('sh.big_page_title')}</h1>"
         f"<a class='page-action' href='cheatsheet-big.pdf'>{sw_html('nav.pdf_action')}</a></div>"
-        + section_line("sheets", "cheatsheet-big", prefix="../")
         + f"<p>{sw_html('sh.big_legend')}</p>"
         + render_big_sheet_panzoom_html()
     )
-    return render_page(f"{sw('sh.big_title')} — {SITE_TITLE}", body)
+    return render_page(f"{sw('sh.big_title')} — {SITE_TITLE}", body, subbar=section_line("tools", "one-page-table", prefix="../"))
 
 
 def collect_sheet_stats() -> dict:
@@ -625,13 +624,13 @@ def build_pdg_placeholder_html(has_pdg_json: bool = False) -> str:
     body = (
         "<header class='hero'>"
         f"<h1>{sw_html('sh.pdg_title')}</h1>"
-        f"{breadcrumb([('Sheets', 'index.html')], 'PDG sheet')}"
+        f"{breadcrumb([('Tools', 'index.html')], 'PDG sheet')}"
         f"<p class='lead'>{sw_html('sh.pdg_slot_lead')}</p>"
         "</header>"
         "<section class='panel'>"
         f"<p>{sw_html('sh.pdg_slot_body')}{data_note} · "
         "<a href='../status/pdg.html'>PDG</a> · <a href='nist.html'>NIST</a> · "
-        "<a href='cheatsheet.html'>A3 sheets</a> · <a href='index.html'>Overview</a>.</p>"
+        f"<a href='cheatsheet.html'>{sw_html('nav.by_subject')}</a> · <a href='index.html'>{sw_html('nav.tables')}</a>.</p>"
         "</section>"
     )
     return render_page(f"PDG sheet — {SITE_TITLE}", body, mathjax=False)
@@ -660,8 +659,8 @@ def publish_hypercube_html(raw: str) -> str:
             raw,
             count=1,
         )
-    raw = raw.replace("</h1>", "</h1>\n" + breadcrumb([("Sheets", "index.html")], "Hypercube"), 1)
-    return insert_site_nav(_follow_site_theme(raw), active="sheets", prefix="../")
+    raw = raw.replace("</h1>", "</h1>\n" + breadcrumb([("Tools", "index.html")], "Hypercube"), 1)
+    return insert_site_nav(_follow_site_theme(raw), active="tools", prefix="../")
 
 
 # The NIST sheet is a light page (its colours are fixed in its SVG): it sits on the site's background under the site's
@@ -731,7 +730,6 @@ def build_index(stats: dict, pdfs: dict[str, bool], has_nist: bool, has_pdg: boo
     body = f"""
 <header class="hero">
   <h1>{sw_html('sh.title')}</h1>
-  {section_line("sheets", "sheets-index", prefix="../")}
   <p class="lead">{sw_html('sh.lead')}</p>
   <p class="meta-line">Version <code>{html.escape(ver)}</code> · <a href="{SITE_BASE_URL}/sheets/"><code>{SITE_BASE_URL}/sheets/</code></a> · Data: {' · '.join(data_links)}</p>
 </header>
@@ -757,7 +755,7 @@ def build_index(stats: dict, pdfs: dict[str, bool], has_nist: bool, has_pdg: boo
 </section>
 {related_html}
 """
-    return render_page(f"Sheets — {SITE_TITLE}", body, mathjax=False)
+    return render_page(f"{sw('sh.title')} — {SITE_TITLE}", body, mathjax=False, subbar=section_line("tools", "tables", prefix="../"))
 
 
 def main(argv: list[str] | None = None) -> int:

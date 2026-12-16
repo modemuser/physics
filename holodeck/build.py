@@ -1870,11 +1870,11 @@ def render_index_html(sheet: dict) -> str:
 <link rel='stylesheet' href='holodeck.css'>
 </head>
 <body>
-{site_nav(active='see', prefix='../')}
+{site_nav(active='tools', prefix='../')}
+{section_line('tools', 'holodeck', prefix='../')}
 <div class='site-wrap'>
   <header class='hero hd-hero'>
     <h1>{sw_html('hd.title')}</h1>
-    {section_line('see', 'holodeck', prefix='../')}
     <p class='lead'>{sw_html('hd.lead')}</p>
     <p class='meta-line'>{sw_html('hd.meta')} (<code>site/holodeck/data/</code>)</p>
   </header>

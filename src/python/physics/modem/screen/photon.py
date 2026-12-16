@@ -32,10 +32,34 @@ PERIOD = 60                      # number: the hop's period on the four links, l
 assert PERIOD == int(np.lcm(DAY, 4))
 
 
+@lru_cache(maxsize=1)
+def _period_paths() -> NDArray[np.int64]:
+    """PATH[p, a, s]: the place on the four links after s = 0..PERIOD ticks of a chronon with root a sent out at a tick
+    t = p mod 4. The hop's period closes the orbit: after PERIOD ticks the root is back (w^30 = 1) and so is the link
+    (PERIOD = 0 mod 4), so PATH[p, a, PERIOD] = D60[p][a] and every later place is a whole number of periods on."""
+    out = np.zeros((4, ROOT_COUNT, PERIOD + 1, 4), dtype=np.int64)
+    for p in range(4):
+        out[p] = _places_stepwise(range(ROOT_COUNT), PERIOD, p).transpose(1, 0, 2)
+    assert (out[:, :, PERIOD] == E.D60).all()
+    out.setflags(write=False)
+    return out
+
+
 def places(roots: Sequence[int], ticks: int, start: int = 0) -> NDArray[np.int64]:
     """x[t, i]: the place on the four links of chronon i (root index at tick `start`) after t ticks of the free hop, all
-    sent out from one place at tick `start`."""
-    r = np.array(roots, dtype=np.int64)
+    sent out from one place at tick `start`. Read off one period: x(60 k + s) = k D60(a) + x(s) (_period_paths)."""
+    r = np.array(roots, dtype=np.int64).reshape(-1)
+    p = start % 4
+    t = np.arange(ticks + 1)
+    k, s = t // PERIOD, t % PERIOD
+    path = _period_paths()[p][r]                                        # (n, PERIOD + 1, 4)
+    x = path[:, s, :] + k[None, :, None] * E.D60[p][r].astype(np.int64)[:, None, :]
+    return np.ascontiguousarray(x.transpose(1, 0, 2))
+
+
+def _places_stepwise(roots: Sequence[int], ticks: int, start: int = 0) -> NDArray[np.int64]:
+    """places, tick by tick (the reference the period table is read from and checked against)."""
+    r = np.array(list(roots), dtype=np.int64)
     x = np.zeros((ticks + 1, len(r), 4), dtype=np.int64)
     for s in range(ticks):
         x[s + 1] = x[s]

@@ -96,6 +96,41 @@ def test_config_cascade_moves_net_atom_and_score():
     assert abs(entropic_ground - kernel_ground) > 0.1, (kernel_ground, entropic_ground)
 
 
+def test_the_net_operator_on_its_two_sublattices_is_the_full_grid_operator():
+    """The net is two simple cubic sublattices of side L/2 (even places, odd places shifted by (1, 1, 1)); Net.apply folds
+    the symbol over the eight corners of the sublattices' momentum grid and transforms (L/2)^3 points twice instead of
+    L^3 once. It equals the full-grid transform (Net._apply_full) for the walk's dispersion, the hop and a random real
+    symbol, on boxes of side 4 to 64, to rounding; a side not divisible by four takes the full grid."""
+    import numpy as np
+    from physics.observer.spacetime.net import box
+    for L in (4, 6, 8, 12, 16, 64):
+        n = box(L)
+        rng = np.random.default_rng(L)
+        for sym in (n.dispersion(0.3), n.symbol(), rng.normal(size=n.symbol().shape)):
+            p = rng.normal(size=n.n)
+            fast, full = n.apply(sym, p), n._apply_full(sym, p)
+            assert np.abs(fast - full).max() < 1e-12 * max(1.0, np.abs(full).max()), (L, np.abs(fast - full).max())
+
+
+def test_one_score_solves_each_net_atom_once_and_reads_the_same_levels():
+    """Within one score() each (k, Z) of the entropic atom is solved once and shared by A-01, A-02, A-04 (k = 14) and
+    A-05 (k = 4, Z = 1, 2); the predictions are those of the direct solves, to the last bit."""
+    from physics.observer.atoms import on_the_net, targets as T
+    rows = {r[0]: r[4] for r in atom_targets.score()}
+    assert T._LEVELS is None
+    direct = {'A-01': T._predict_A01(), 'A-02': T._predict_A02(), 'A-04': T._predict_A04(), 'A-05': T._predict_A05()}
+    assert all(rows[k] == v for k, v in direct.items()), (rows, direct)
+    calls: list[tuple] = []
+    real = T.net_atom_raw
+    T.net_atom_raw = lambda **kw: calls.append((kw['k'], kw['Z'])) or real(**kw)
+    try:
+        atom_targets.score()
+    finally:
+        T.net_atom_raw = real
+    assert sorted(calls) == [(4, 1), (4, 2), (14, 1)], calls
+    assert on_the_net.net_atom_raw is real
+
+
 # ------------------------------------------------------------------------------------------------ known gaps
 
 def test_gap_entropic_predictions_measure_lattice_core():

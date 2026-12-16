@@ -660,15 +660,16 @@ def check_tools_section(site_dir: str) -> None:
     cols, blocks = three_sides_from_tex()
     assert cols == ["the machine", "the modem", "the observer"], cols
     assert len(blocks) >= 5, blocks
-    m_ts = re.search(r"<section[^>]*id=['\"]three-sides['\"][^>]*>(.*?)</section>", tables, re.S)
-    assert m_ts, "sheets/index.html: no <section id='three-sides'> (the book's three-sides table)"
+    # the three sides come as small tables, one a block (16 Dec), between id='three-sides' and the storeys' table
+    m_ts = re.search(r"id=['\"]three-sides['\"](.*?)id=['\"]t-storeys['\"]", tables, re.S)
+    assert m_ts, "sheets/index.html: no id='three-sides' before the storeys (the book's three-sides table)"
     ts = m_ts.group(1)
     assert "<table" in ts, "the three-sides section has no table"
     ts_text = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", ts)).split())
     for c in cols:
         assert c in ts_text, f"three-sides table on Tables lacks column {c!r}"
-    for b in blocks:
-        assert b in ts_text, f"three-sides table on Tables lacks block heading {b!r}"
+    for b in blocks:   # a block's heading is its question, capitalised
+        assert b.lower() in ts_text.lower(), f"three-sides table on Tables lacks block heading {b!r}"
     assert "../claims/" in ts, "the three-sides table keeps its marks (links to the claims)"
     assert "../book/" in ts, "the three-sides table links its book section"
     assert "../hypercube/index.html" in tables

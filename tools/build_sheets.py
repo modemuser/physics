@@ -821,40 +821,6 @@ def _book_page_for(site_dir: str, title: str) -> str:
     return "book.html"
 
 
-def render_three_sides_html(root: str, site_dir: str, prefix: str = "../") -> str:
-    """The book's three-sides tables, rendered from their .tex, each with a link to its book section."""
-    parts = []
-    for t in three_sides_tables(root):
-        all_cells = list(t["header"]) + [c for r in t["rows"] if r[0] == "row" for c in r[1]] \
-            + [r[1] for r in t["rows"] if r[0] == "block"]
-        rendered = iter(_cells_to_html(all_cells, prefix))
-        head = [next(rendered) for _ in t["header"]]
-        row_html = {}
-        for i, r in enumerate(t["rows"]):
-            if r[0] == "row":
-                row_html[i] = [next(rendered) for _ in r[1]]
-        for i, r in enumerate(t["rows"]):
-            if r[0] == "block":
-                row_html[i] = next(rendered)
-        trs = []
-        for i, r in enumerate(t["rows"]):
-            if r[0] == "block":
-                mk = f" {_mark_html(r[2], prefix)}" if r[2] else ""
-                trs.append(f"<tr class='ts-block'><th colspan='4' scope='colgroup'>{row_html[i]}{mk}</th></tr>")
-            else:
-                c = row_html[i]
-                trs.append(f"<tr><th scope='row'>{c[0]}</th><td>{c[1]}</td><td>{c[2]}</td><td>{c[3]}</td></tr>")
-        ths = "".join(f"<th scope='col'>{h}</th>" for h in head)
-        book_href = prefix + _book_page_for(site_dir, t["title"])
-        parts.append(
-            f"<p class='meta-line'>{sw_html('sh.ts_from')} <a href='{html.escape(book_href)}'>{html.escape(t['title'])}</a> "
-            f"(<code>{html.escape(t['file'])}</code>)</p>"
-            f"<div class='table-scroll'><table class='data three-sides'><thead><tr>{ths}</tr></thead>"
-            f"<tbody>{''.join(trs)}</tbody></table></div>"
-        )
-    return "\n".join(parts)
-
-
 THREE_SIDES_CSS = (
     "<style>"
     "table.three-sides{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.4}"
@@ -866,6 +832,13 @@ THREE_SIDES_CSS = (
     "table.three-sides .wbmk{font-size:.8em;color:var(--sn-muted,#777);font-style:normal}"
     "table.three-sides td p,table.three-sides th p{margin:0}"
     "@media (max-width:700px){table.three-sides{min-width:44rem}}"
+    "table.small{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.4}"
+    "table.small th,table.small td{vertical-align:top;text-align:left;padding:.3rem .5rem;border-bottom:1px solid var(--sn-line)}"
+    "table.small thead th{font-weight:normal;border-bottom:2px solid var(--sn-fg)}"
+    "table.small tbody th[scope=row]{font-weight:600}"
+    "table.small td p,table.small th p{margin:0}"
+    ".small-table{margin:1.6rem 0 .4rem}.small-table h3{margin:0 0 .4rem;font-size:1.05rem}"
+    ".three-sides-sec>h3{margin-top:2rem}"
     ".tables-doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.8rem;margin:.6rem 0 1.2rem}"
     ".tables-doors .door{margin:0}"
     "</style>"
@@ -897,7 +870,18 @@ def build_index(stats: dict, pdfs: dict[str, bool], has_nist: bool, has_pdg: boo
     if has_nist:
         related.append(f"<a href='nist.html'>{sw_html('sh.nist_title')}</a>")
     related_html = f"<p class='sec-note'>{sw_html('sh.related_lbl')} " + " · ".join(related) + ".</p>"
-    three_sides = render_three_sides_html(ROOT, site_dir)
+    import small_tables as ST
+    tbls = ST.tables(ROOT, site_dir)
+    groups_html = []
+    for g in ST.GROUPS:
+        sec = ST.render([t for t in tbls if t.group == g])
+        if g == "three-sides":
+            book = next(iter(three_sides_tables(ROOT)), None)
+            src = (f"<p class='meta-line'>{sw_html('sh.ts_from')} <a href='../{_book_page_for(site_dir, book['title'])}'>"
+                   f"{html.escape(book['title'])}</a> (<code>{html.escape(book['file'])}</code>)</p>") if book else ""
+            sec = (f"<div id='three-sides' class='three-sides-sec'><h3>{sw_html('sh.ts_heading')}</h3>"
+                   f"<p>{sw_html('sh.ts_lead')}</p>{src}{sec}</div>")
+        groups_html.append(sec)
     body = f"""
 <header class="hero">
   <h1>{sw_html('sh.title')}</h1>
@@ -905,12 +889,10 @@ def build_index(stats: dict, pdfs: dict[str, bool], has_nist: bool, has_pdg: boo
   <p class="meta-line">Version <code>{html.escape(ver)}</code> · <a href="{SITE_BASE_URL}/sheets/"><code>{SITE_BASE_URL}/sheets/</code></a> · Data: {' · '.join(data_links)}</p>
 </header>
 {THREE_SIDES_CSS}
-<section id="three-sides" class="three-sides-sec">
-  <h2>{sw_html('sh.ts_heading')}</h2>
-  <p>{sw_html('sh.ts_lead')}</p>
-  <p>{sw_html('sh.ts_cube')} <a href="../hypercube/index.html#hc-explain">{sw_html('sh.cube_open')}</a>.</p>
-  {three_sides}
-</section>
+<h2 id="small-tables">{sw_html('tb.heading')}</h2>
+<p>{sw_html('tb.lead')}</p>
+<p>{sw_html('sh.ts_cube')} <a href="../hypercube/index.html#hc-explain">{sw_html('sh.cube_open')}</a>.</p>
+{''.join(groups_html)}
 
 <h2 id="sheets">{sw_html('sh.sheets_heading')}</h2>
 <p>{sw_html('sh.sheets_lead')}</p>

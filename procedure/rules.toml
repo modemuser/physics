@@ -205,8 +205,8 @@ discipline = "the order of writing, the book first, is not in the tree; a test t
 [[rule]]
 number = 10
 private = 11
-short = "Site navigation changes only through the one table of docs/SITE-NAV.md; every page reads in light and dark."
-statement = "Menus, section lines and a page's place change only through the one table of docs/SITE-NAV.md and its check; every page has a light and a dark theme."
+short = "Site navigation changes only through the single table in docs/SITE-NAV.md; every page reads in light and dark."
+statement = "Menus, section lines and a page's place change only through the single table in docs/SITE-NAV.md and its check; every page has a light and a dark theme."
 text = """
 The check compares every built page's menu and section line with the table.
 """

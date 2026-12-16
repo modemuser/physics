@@ -112,9 +112,9 @@ The abstract is paper/abstract.tex, read by all four papers, with no markers in 
 
 <a id="rule-10"></a>
 
-## 10. Site navigation changes only through the one table of docs/SITE-NAV.md; every page reads in light and dark
+## 10. Site navigation changes only through the single table in docs/SITE-NAV.md; every page reads in light and dark
 
-Menus, section lines and a page's place change only through the one table of docs/SITE-NAV.md and its check; every page has a light and a dark theme.
+Menus, section lines and a page's place change only through the single table in docs/SITE-NAV.md and its check; every page has a light and a dark theme.
 
 The check compares every built page's menu and section line with the table.
 

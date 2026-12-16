@@ -19,7 +19,7 @@ def test_the_projection_reads_the_sides_as_clock_ruler_and_depth() -> None:
     1/T = ln(sigma_o/sigma_e) = -2 phi. The side shares sigma_e = E_e/B, sigma_o = E_o/B fill the projection's alpha,
     omega slots here; alpha, omega proper are the tick shares (tests/modem/test_two_pairs.py)."""
     from physics import observer
-    from physics.modem import dictionary as D, projection as J
+    from physics.modem import translation as D, projection as J
     n = 0
     for a in ROOTS:
         ev, od = F.sides(a)
@@ -53,7 +53,7 @@ def test_einstein_from_the_two_sides() -> None:
     """Holds, symbolically. With m = 2 sqrt(E_e E_o) and phi = (1/2) ln(E_e/E_o): m cosh phi = E_e + E_o,
     m sinh phi = E_e - E_o, E^2 - p^2 = m^2; and velocities add as rapidities, the clocks multiply."""
     import sympy as sp
-    from physics.modem import dictionary as D, projection as J
+    from physics.modem import translation as D, projection as J
     e, o = sp.symbols("E_e E_o", positive=True)
     m, ph = 2 * sp.sqrt(e * o), sp.log(e / o) / 2
     assert sp.simplify((m * sp.cosh(ph)).rewrite(sp.exp) - (e + o)) == 0

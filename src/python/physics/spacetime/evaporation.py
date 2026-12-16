@@ -36,7 +36,7 @@ from fractions import Fraction
 
 from physics import alphabet
 from physics.cache import disk_cache
-from physics.modem import dictionary
+from physics.modem import translation
 from physics.spacetime import gravity, horizons, net
 
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -120,9 +120,9 @@ def radiated_energy(kappa: float, E_max: float) -> float:
 
 def crowd_temperature_of_mode(E: float, M: Fraction) -> float:
     """T of the mode's crowd: its shares (alpha, omega) = (1 - share, share), 1/T = ln(alpha/omega) per unit E
-    (dictionary.inverse_temperature): T = E/ln(alpha/omega)."""
+    (translation.inverse_temperature): T = E/ln(alpha/omega)."""
     s = mode_share(E, float(kappa_of(M)))
-    return E / dictionary.inverse_temperature(Fraction(1 - s), Fraction(s))
+    return E / translation.inverse_temperature(Fraction(1 - s), Fraction(s))
 
 
 def crowd_hawking_temperature(M: Fraction | float) -> float:
@@ -347,7 +347,7 @@ def radiated_entropy_over_sphere_loss() -> float:
 # ---------------------------------------------------------------- 1 + 1 dimensions
 
 def _fermi(x: float) -> float:
-    return dictionary.fermi_share(min(float(x), math.log(sys.float_info.max)))
+    return translation.fermi_share(min(float(x), math.log(sys.float_info.max)))
 
 
 @disk_cache

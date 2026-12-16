@@ -58,7 +58,7 @@ Until 13 Dec nuclei, atoms and molecules were one folder, `matter/` (and the nuc
 runs from 2311 to 2410 were moved to the new paths.
 
 Runs before 2311 (`sims/`) imported the flat layout of the package (e.g. `physics.hinge`, `physics.membrane`,
-`physics.labels`); they ran on the commit their notes name.
+`physics.dictionary`); they ran on the commit their notes name.
 
     from physics import e8
     from physics.machine import tick

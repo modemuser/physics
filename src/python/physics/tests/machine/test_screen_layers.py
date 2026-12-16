@@ -39,7 +39,7 @@ from functools import lru_cache
 
 import numpy as np
 
-from physics import alphabet, e8, labels, particles
+from physics import alphabet, e8, dictionary, particles
 from physics.counts import RANK
 from physics.tests.targets import run_module
 
@@ -245,8 +245,8 @@ def test_the_depth_read_from_space_time_is_the_hypercharge_mod_five() -> None:
     """Georgi and Glashow 1974: the still roots (A4' in V_4) are SU(5)'s: the gluons, the W and the leptoquarks X.
     Slansky 1981: an SU(5) representation's congruence class (its quintality, the centre Z/5's charge) is
     12 Y mod 5 for hypercharge Y (Q = T3 + Y): 0 the adjoint, 4 the 5bar (d^c, L), 2 the 10 (Q, u^c, e^c). On the 240
-    roots: the class of the V_4 part is +- the textbook quintality of the root's name (labels.MULTIPLET), the depth is
-    6Y mod 5 for the hypercharge the machine reads off the day's bits (labels.reading), and the tick keeps the depth
+    roots: the class of the V_4 part is +- the textbook quintality of the root's name (dictionary.MULTIPLET), the depth is
+    6Y mod 5 for the hypercharge the machine reads off the day's bits (dictionary.reading), and the tick keeps the depth
     (w moves a holon in its layer: it turns the five chronons among themselves)."""
     L = _L()
     from physics.modem import screen
@@ -256,14 +256,14 @@ def test_the_depth_read_from_space_time_is_the_hypercharge_mod_five() -> None:
     w = L.tick()
     signs = set()
     for r in e8.ROOTS:
-        y_text = labels.MULTIPLET[particles.particle(r).name].hypercharge[0]
+        y_text = dictionary.MULTIPLET[particles.particle(r).name].hypercharge[0]
         n = int(12 * y_text) % FIVE
         c4 = L.chain_class(r, st)
         if n:
             signs.add(c4 * pow(n, -1, FIVE) % FIVE)
         else:
             assert c4 == 0
-        y = labels.reading(r).hypercharge
+        y = dictionary.reading(r).hypercharge
         assert (6 * y).denominator == 1 and L.depth(r) == int(6 * y) % FIVE
         assert L.depth(tuple(int(v) for v in w @ np.array(r))) == L.depth(r)
     assert len(signs) == 1 and next(iter(signs)) in (1, FIVE - 1)

@@ -129,7 +129,7 @@ def quark_triples(k: Slot, which: str = "p") -> tuple[tuple[Root, Root, Root], .
     2/3, -1/3; 90 of them: 66 Q d u, 18 Q Q Q, 6 X u u) or to the neutron root (2/3, -1/3, -1/3; 84: 66 Q d u,
     18 Q Q Q), each triple sorted (run 2411)."""
     from fractions import Fraction as F
-    from physics import labels as L
+    from physics import dictionary as L
     target, charges = {"p": (proton(k), (F(2, 3), F(2, 3), F(-1, 3))),
                        "n": (neutron(k), (F(2, 3), F(-1, 3), F(-1, 3)))}[which]
     col = [Root(x.root) for x in particles.all_particles() if x.name != "gluon" and L.hour_pair(tuple(x.root)) != (0, 0)]

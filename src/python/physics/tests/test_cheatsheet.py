@@ -74,15 +74,15 @@ def test_every_constant_ties_concept_rows_and_stands_in_a_group() -> None:
 
 def test_the_series_is_the_first_page_with_e0_to_e16_in_four_bands() -> None:
     """The overview (run 2521): rows E0..E16, each in one band, in order (below the holon E0..E7, the holon E8, the modem
-    E9..E12, above E13..E16); the page comes first; a storey's name is its label in physics.labels.STOREYS."""
-    from physics import labels
+    E9..E12, above E13..E16); the page comes first; a storey's name is its label in physics.dictionary.STOREYS."""
+    from physics import dictionary
     flat = [n for _, ns in C.SERIES_GROUPS for n in ns]
     assert flat == list(C.SERIES) == list(range(17))
     assert [g for g, _ in C.SERIES_GROUPS] == ["below the holon", "the holon", "the modem", "above"]
     tex = C.render()
     assert tex.index("the E series") < tex.index("the cheat sheet}") < tex.index("the constants}")
     for n, row in C.SERIES.items():
-        assert (row["name"][0] if row["name"] else None) == labels.STOREYS.get(n), n
+        assert (row["name"][0] if row["name"] else None) == dictionary.STOREYS.get(n), n
 
 
 def test_the_storeys_give_every_concept_row_a_cell() -> None:

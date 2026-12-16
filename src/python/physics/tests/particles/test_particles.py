@@ -4,7 +4,7 @@ from __future__ import annotations
 from collections import Counter
 from fractions import Fraction
 
-from physics import labels
+from physics import dictionary
 from physics import particles as P
 from physics.machine import tick as TK
 from physics.e8 import ROOTS
@@ -30,7 +30,7 @@ def test_charges_textbook_and_the_drift() -> None:
                 "L": (F(-1, 2), {F(1, 2), F(-1, 2)}), "e^c": (F(1), {0})}
     for name, (Y, T3s) in textbook.items():
         assert {p.Y for p in P.of(name)} == {Y} and {p.T3 for p in P.of(name)} == T3s
-        assert {p.conjugate().name for p in P.of(name)} == {labels.CONJUGATE[name]}
+        assert {p.conjugate().name for p in P.of(name)} == {dictionary.CONJUGATE[name]}
     assert {p.charge for p in P.of("e")} == {F(-1)} and {p.charge for p in P.of("u")} == {F(2, 3)}
 
 
@@ -49,7 +49,7 @@ def test_hand_from_the_z5_grading() -> None:
     from physics import particles as P
     left = {"Q", "u^c", "e^c", "d^c", "L"}
     for p in P.all_particles():
-        want = 1 if p.name in left else (-1 if p.name in labels.CONJUGATE else 0)
+        want = 1 if p.name in left else (-1 if p.name in dictionary.CONJUGATE else 0)
         assert p.hand == want and p.conjugate().hand == -p.hand
     assert sum(p.hand == 1 for p in P.all_particles()) == 100
 

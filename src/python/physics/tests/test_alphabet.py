@@ -20,12 +20,12 @@ ALLOWED: dict[str, str] = {}
 def test_the_letters_and_their_relations() -> None:
     """ℵ = 1, ℷ = ℸ/3 = 10, ℸ = 30, ℶ = 4ℸ = 120; the machine's DAY, YEAR, HOUR are the letters, and the unit labels
     carry the letters' tick counts."""
-    from physics import labels
+    from physics import dictionary
     from physics.machine import tick
     assert (A.ALEPH, A.GIMEL, A.DALETH, A.BETH) == (1, 10, 30, 120)
     assert A.GIMEL * 3 == A.DALETH and 4 * A.DALETH == A.BETH
     assert tick.DAY is A.DALETH and tick.YEAR is A.BETH and tick.HOUR is A.GIMEL
-    assert {u.hebrew: u.ticks for u in labels.UNITS} == A.LETTERS
+    assert {u.hebrew: u.ticks for u in dictionary.UNITS} == A.LETTERS
 
 
 def test_the_old_aliases_are_gone() -> None:

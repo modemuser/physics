@@ -5,7 +5,7 @@ import math
 import sys
 from fractions import Fraction
 
-from physics import config, e8, labels, storeys
+from physics import config, e8, dictionary, storeys
 from physics.alphabet import ALEPH, BETH, DALETH, GIMEL
 from physics.e8 import series as S
 from physics.modem import tick_laws

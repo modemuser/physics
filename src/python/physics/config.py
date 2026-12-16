@@ -196,7 +196,7 @@ def _make_defaults() -> dict[str, Setting]:
             value=0,
             meaning="The ring place k0 the families leave out (convention C1, runs 2180, 2320; the dictionary since run 2736): family j is Q(j), u^c(j), e^c(j), d^c({j, k0}), L({j, k0}); the L roots on pairs without k0 are the Higgs doublets; reading A's generations are the places after k0 in the order the tick carries them (0 -> 1 -> 2 -> 3 -> 4). Every k0 gives the same counts; which one is a choice hidden in code until now",
             kind="put in",
-            used_by=("labels", "particles.b_minus_l", "particles.invariants.lepton"),
+            used_by=("dictionary", "particles.b_minus_l", "particles.invariants.lepton"),
             to_find="A structure of E8, the tick or the screen that singles out one place of the ring of five (none found: the tick turns the five places into each other)",
         ),
         Setting(
@@ -1061,7 +1061,7 @@ def _make_defaults() -> dict[str, Setting]:
             value="ds^2 = -N^2 dt^2 + psi^4 dx^2",
             meaning="GR geodesic motion (light bending, perihelion advance, gravitational redshift) from clock/ruler fields",
             kind="borrowed",
-            used_by=("spacetime.gravity.light_bending", "spacetime.gravity.perihelion", "modem.dictionary.redshift",
+            used_by=("spacetime.gravity.light_bending", "spacetime.gravity.perihelion", "modem.translation.redshift",
                      "spacetime.jacobson.einstein_from_horizons"),
             to_find="Clock N = alpha/omega and ruler psi^2 = (2 omega)^2 from the E9 hinge with harmonic excess u = M/(2 rho) (CRY-188, STA-034)",
         ),

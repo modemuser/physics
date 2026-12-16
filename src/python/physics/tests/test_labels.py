@@ -1,10 +1,10 @@
-"""Labels on the machine's outputs, and the dials (physics.labels, 13 Dec)."""
+"""Labels on the machine's outputs, and the dials (physics.dictionary, 13 Dec)."""
 from __future__ import annotations
 
 import sys
 
 from physics import config
-from physics import labels as L
+from physics import dictionary as L
 from physics.nuclei import seesaws as S
 
 SLOW: list[str] = []

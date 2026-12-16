@@ -157,7 +157,7 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
         "lens": (r"light mass $m_L=m_0(1-u^2)$ if a carrier lifts it", F + "modem.lens.light_mass"),
         "einstein": (r"$m=0$; bending $4M/b$", T + "laws/test_laws.py::test_CRY_086_light_bending"),
         "quantum": (r"a pair: $\cos2(a-b)$, CHSH $2\sqrt2$", T + "laws/test_laws.py::test_CRY_097_bells_value_two_sqrt_two"),
-        "statistical": (r"horizon modes $\omega=1/(e^{2\pi E/\kappa}+1)$", F + "modem.dictionary.horizon_mode_share"),
+        "statistical": (r"horizon modes $\omega=1/(e^{2\pi E/\kappa}+1)$", F + "modem.translation.horizon_mode_share"),
         "newton": (r"clock $n=1/N=1+M/r+O(M^2)$: bending $2M/b$ (half of $4M/b$)",
                    T + "spacetime/test_gravity.py::test_CRY_NEW_272_light_newtonian"),
     },
@@ -170,7 +170,7 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
         "lens": (r"$N=e^{-2y}$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
         "einstein": (r"$d\tau=N\,dt$; $1+z=N_2/N_1$", T + "test_paper.py::test_dictionary_redshift_velocity_heat_walk_bell"),
         "quantum": (r"unitarity", T + "laws/test_laws.py::test_CRY_064_unitarity"),
-        "statistical": (r"cold start $\dot\omega=c\,\alpha\omega$, $N=e^{-ct}$", F + "modem.dictionary.cold_start_clock"),
+        "statistical": (r"cold start $\dot\omega=c\,\alpha\omega$, $N=e^{-ct}$", F + "modem.translation.cold_start_clock"),
         "newton": (r"$N=1-M/r+O(M^2)$: the potential", T + "modem/test_views.py::test_newton_is_the_slow_limit"),
     },
     "distance": {
@@ -847,7 +847,7 @@ SERIES: dict[int, dict] = {
 
 # The three sides (16 Dec): "this is an excellent table that we need again ... in the cheat sheets ... but also in the
 # write-ups". The machine (E8) runs on the algebra alone and names nothing; the modem (E9) translates; the observer
-# (E10 to E12, spacetime at E12) names what it sees; between them stands the dictionary (physics.labels). Rows in five
+# (E10 to E12, spacetime at E12) names what it sees; between them stands the dictionary (physics.dictionary). Rows in five
 # groups, in the owner's order: what the storey is, how the tick moves, numbers and counting, how it is arranged, what
 # lives there and how it reads. A cell is (tex, pointer) as on the other sheets; its standing is read off its pointer
 # (three_sides_standing): R when the test it points at is an expected failure (a reading not yet tested, its target

@@ -28,14 +28,14 @@ class Nucleus:
 
     @property
     def name(self) -> str:
-        from physics import labels
-        return labels.nucleus_name(self.A, self.Z)
+        from physics import dictionary
+        return dictionary.nucleus_name(self.A, self.Z)
 
     @classmethod
     def named(cls, name: str) -> "Nucleus":
         """Nucleus.named('helium-4')"""
-        from physics import labels
-        lab = labels.nucleus(name)
+        from physics import dictionary
+        lab = dictionary.nucleus(name)
         return cls(lab.Z, lab.A - lab.Z)
 
     def measured(self) -> float | None:

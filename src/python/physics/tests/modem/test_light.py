@@ -8,7 +8,7 @@ from functools import lru_cache
 
 import numpy as np
 
-from physics import labels
+from physics import dictionary
 from physics import e8, particles as P
 from physics.e8 import Root
 from physics.machine import reflect as F, tick
@@ -94,7 +94,7 @@ def _orbit_symmetry_holds() -> bool:
         wa = Root((_W @ np.array(a, dtype=np.int64)).tolist())
         if P.particle(wa).name != P.particle(a).name or energy(wa) != energy(a) != energy(-a):
             return False
-        if P.particle(-a).name != labels.CONJUGATE.get(P.particle(a).name, P.particle(a).name):
+        if P.particle(-a).name != dictionary.CONJUGATE.get(P.particle(a).name, P.particle(a).name):
             return False
     return True
 

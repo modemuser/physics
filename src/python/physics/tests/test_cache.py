@@ -183,7 +183,7 @@ SAMPLE_CALLS: dict[tuple[str, str], Callable[[Any], Any]] = {
     ("data/pdg.py", "values"): lambda fn: fn("S067DM1"),
     ("e8/reach.py", "primitive"): lambda fn: fn(1),
     ("e8/reach.py", "directions"): lambda fn: fn(1),
-    ("labels.py", "_hour_pair"): lambda fn: _call_with_roots(fn, 1),
+    ("dictionary.py", "_hour_pair"): lambda fn: _call_with_roots(fn, 1),
     ("light/fock.py", "_monomials"): lambda fn: fn(2),
     ("light/fock.py", "harmonics"): lambda fn: fn(1),
     ("machine/reflect.py", "elastic"): lambda fn: _call_with_roots(fn, 2),

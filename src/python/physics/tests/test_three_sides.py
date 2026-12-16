@@ -1,7 +1,7 @@
 """The three sides (16 Dec): the machine, the modem and the observer, with a strict separation.
 
 The machine is E8: it runs on the algebra alone and names nothing. The modem is E9: it translates. The observer stands
-at E10 to E12 (spacetime at E12) and names what it sees; between them stands the dictionary (physics.labels). The table
+at E10 to E12 (spacetime at E12) and names what it sees; between them stands the dictionary (physics.dictionary). The table
 (physics.cheatsheet.THREE_SIDES, the sheet "the three sides"; the book's section of the same name) puts the three side
 by side in five groups: what the storey is, how the tick moves, numbers and counting, how it is arranged, what lives
 there and how it reads. Every cell points at the test that holds it:
@@ -123,11 +123,11 @@ def test_the_letter_and_the_note_carry_each_groups_first_rows() -> None:
 def test_the_three_sides_are_e8_e9_and_e10_to_e12() -> None:
     """The machine is E8 (the holon: positive definite, the machine's side of physics.sides), the modem E9 (the stack:
     degenerate, the modem's side), the observer E10 to E12 (Lorentzian), with spacetime at E12."""
-    from physics import labels, sides
+    from physics import dictionary, sides
     from physics.e8 import series as S
     assert S.kind_of_form(8) == "positive" and S.kind_of_form(9) == "degenerate"
     assert all(S.kind_of_form(n) == "Lorentzian" for n in (10, 11, 12))
-    assert labels.STOREYS[8] == "the holon" and "modem" in labels.STOREYS[9] and labels.STOREYS[12] == "space-time"
+    assert dictionary.STOREYS[8] == "the holon" and "modem" in dictionary.STOREYS[9] and dictionary.STOREYS[12] == "space-time"
     assert [sides.side(m) for m in ("physics.machine", "physics.modem", "physics.observer")] == [
         "machine", "modem", "observer"]
 

@@ -10,7 +10,7 @@ A root's label is two integer 5-vectors, `force` and `ring`, each the weight wit
 A root's kind is the machine's own: (s, nc, nw), the weight's sum and its spread over the colour and the weak slots
 (fourteen kinds: six of the 10 and 10b, four of the 5 and 5b, three of the force roots, the ring). The machine names
 nothing (16 Dec, run 2736): the observer's names of the kinds (Q, u^c, e^c, d^c, L, their conjugates, gluon, W, X,
-ring) are entries of the dictionary (physics.labels), and Particle.name reads them there (a debt listed in sides.DEBTS:
+ring) are entries of the dictionary (physics.dictionary), and Particle.name reads them there (a debt listed in sides.DEBTS:
 the application modules read a root's name off the Particle).
 """
 from __future__ import annotations
@@ -74,8 +74,8 @@ class Particle:
     @property
     def name(self) -> str:
         """the observer's name of the root's kind, read from the dictionary (a debt: sides.DEBTS)"""
-        from physics import labels
-        return labels.KIND_NAMES[self.kind]
+        from physics import dictionary
+        return dictionary.KIND_NAMES[self.kind]
 
     @property
     def triality(self) -> int:
@@ -144,8 +144,8 @@ def with_kind(kind: Kind, places: tuple[int, ...] | None = None) -> list[Particl
 def of(name: str, places: tuple[int, ...] | None = None) -> list[Particle]:
     """All roots the dictionary gives a name (the observer's lookup, kept here for the application modules; the
     machine's own modules use with_kind)."""
-    from physics import labels
-    return with_kind(labels.kind_of_name(name), places)
+    from physics import dictionary
+    return with_kind(dictionary.kind_of_name(name), places)
 
 
 # -- B - L: a Cartan charge once a ring place k0 is set aside (run 2320) ----------------------------------------------

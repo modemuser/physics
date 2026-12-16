@@ -621,7 +621,7 @@ PURE: NDArray[np.int8] = _pure_table()
 
 # -- histories: every meeting is a vertex, every chronon between meetings a line ---------------------------------------
 def _charge_table() -> NDArray[np.float64]:
-    """The roots' charges. The plate carries no names (run 2731): names are the observer's (physics.labels, root_label);
+    """The roots' charges. The plate carries no names (run 2731): names are the observer's (physics.dictionary, root_label);
     until run 2731 the plate kept KIND, the names with places, and renamed +-u2 'light'."""
     from physics import particles
     return np.array([float(particles.particle(r).charge) for r in e8.ROOTS], dtype=np.float64)

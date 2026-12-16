@@ -7,7 +7,7 @@
     space-time   physics.spacetime                   the complement at E12; takes the tick through the modem
     observer     physics.observer                    sees the modem's screen only
     universe     physics.universe                    holds the machine, the modem and the observers
-    dictionary   physics.labels                      the observer's names on the machine's roots, in layers (run 2736):
+    dictionary   physics.dictionary                      the observer's names on the machine's roots, in layers (run 2736):
                                                      reads every side; the observer and the universe may read it,
                                                      the machine and the modem never
     application  everything else                     physics computed on top of the sides (atoms, nuclei, light,
@@ -31,7 +31,7 @@ SIDES: dict[str, str] = {
     "physics.units": "math",                         # the four axes, the constants as roots, exact definitions                       # the four durations and the shares: whole numbers and fractions
     "physics.machine": "machine",
     "physics.particles": "machine",
-    "physics.labels": "dictionary",                  # the names, in layers (run 2736)
+    "physics.dictionary": "dictionary",                  # the names, in layers (run 2736)
     "physics.particles.copies": "application",       # reading B, the copies' frame: the observer's (run 2406)
     "physics.particles.hadrons": "application",      # hadrons from named quarks: the dictionary's layer 2 reads it
     "physics.particles.kinematics": "application",   # the PDG's quark and electron set beside the roots
@@ -96,7 +96,7 @@ DEBTS: dict[tuple[str, str], str] = {
     ("physics.e8.icosian", "physics.machine.tick"): "clocks_of_five compares the tick with the hub-less turn",
     ("physics.e8.icosian", "physics.modem.screen"): "phi_matrix uses the screen's projection P5_plus",
     ("physics.machine.holons", "physics.modem.screen"): "the holon net projects onto the screen's window",
-    ("physics.particles", "physics.labels"): "Particle.name and particles.of: the application modules read a root's name "
+    ("physics.particles", "physics.dictionary"): "Particle.name and particles.of: the application modules read a root's name "
                                              "off the machine's Particle; the names are the dictionary's (run 2736)",
 }
 

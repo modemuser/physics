@@ -38,7 +38,7 @@ import math
 
 import numpy as np
 
-from physics import alphabet, config, labels
+from physics import alphabet, config, dictionary
 from physics.cache import disk_cache, freeze
 from physics.data import codata, gwtc, iaea
 from physics.light import exchange
@@ -195,7 +195,7 @@ def alpha_jump(Z: int, c: int) -> float:
 
 def polonium_jump() -> tuple[float, float]:
     """(chart, IAEA) jump of polonium's Q_alpha across the closure before the count's last layer (126 neutrons)."""
-    Z = labels.element_z("polonium")
+    Z = dictionary.element_z("polonium")
     c = max(x for x in config.get("chart_closures") if x < count_layers_end())
     Q = iaea.alpha_energies()
     return alpha_jump(Z, c), Q[(Z, c + 2)][0] - Q[(Z, c)][0]

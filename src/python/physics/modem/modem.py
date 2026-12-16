@@ -87,7 +87,7 @@ class Modem:
     # ------------------------------------------------------------------ in: roots and data -> roots at places
     def send(self, roots: list[Root], tag: str, apart: int = 0) -> int:
         """Put a body into the machine as its roots (the observer's name is turned into roots by the dictionary,
-        physics.labels.body_roots, run 2736: the modem names nothing). `apart`: how many steps along the first link it
+        physics.dictionary.body_roots, run 2736: the modem names nothing). `apart`: how many steps along the first link it
         starts. Returns how many chronons went in."""
         assert isinstance(apart, int)
         roots = [Root(r) for r in roots]

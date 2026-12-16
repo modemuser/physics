@@ -118,7 +118,7 @@ def test_CRY_NEW_270_temperature_newtonian() -> None:
     """Holds: in the slow/weak-field limit, 1/T = ln((1-u)/(1+u)) = -2u + O(u^3) and Tolman's
     T = T_inf (2 rho + M)/(2 rho - M) = T_inf (1 + M/rho) + O(M^2)."""
     import sympy as sp
-    from physics.modem import dictionary as D, projection as J
+    from physics.modem import translation as D, projection as J
     from physics.spacetime import gravity
 
     u, M, rho, T_inf = sp.symbols("u M rho T_inf", positive=True)

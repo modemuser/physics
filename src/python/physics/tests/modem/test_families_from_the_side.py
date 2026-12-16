@@ -34,7 +34,7 @@ from fractions import Fraction
 import numpy as np
 import sympy as sp
 
-from physics import labels
+from physics import dictionary
 from physics import particles as P
 from physics.e8 import ROOTS
 from physics.machine import trinification as TR
@@ -218,7 +218,7 @@ def test_family_roots_on_the_screen() -> None:
     (2/5) phi^2 on the screen when 0 and j are neighbours on the tick's cycle (j = 1) and (2/5) phi^-2 when they are two
     apart (j = 2, 3), the window the other way: the pair roots single out family 1, the weights family 2."""
     for j in (1, 2, 3):
-        for p in FS.family_roots(j, [labels.kind_of_name(n) for n in ("Q", "u^c", "e^c", "d^c", "L")]):
+        for p in FS.family_roots(j, [dictionary.kind_of_name(n) for n in ("Q", "u^c", "e^c", "d^c", "L")]):
             n = FS.piece_norms(p.root)
             if p.name in ("Q", "u^c", "e^c"):
                 assert n[FS.SCREEN] == n[FS.WINDOW] == Fraction(2, 5), (j, p.name)
@@ -256,7 +256,7 @@ def test_family_roots_are_alike_through_the_seesaw() -> None:
     """The seesaw (E, |u|) of every left root of family j (momentum.seesaw) is the same for j = 1, 2, 3, the pair roots
     d^c, L included (FAILED prediction of a split by neighbours: the day weighs screen and window alike)."""
     names = ("Q", "u^c", "e^c", "d^c", "L")
-    got = {j: FS.seesaw_multiset(j, [labels.kind_of_name(n) for n in names]) for j in (1, 2, 3)}
+    got = {j: FS.seesaw_multiset(j, [dictionary.kind_of_name(n) for n in names]) for j in (1, 2, 3)}
     assert got[1] == got[2] == got[3], got
 
 
@@ -273,7 +273,7 @@ def test_the_modems_family_splits() -> None:
     5/2 on the day (a fact of the package; that the measured triples' steps are among them is the target below)."""
     n = {j: FS.piece_norms(v)[FS.SCREEN] for j, v in FS.family_weights().items()}
     assert FS.in_phi(n[1] / n[2]) == (Fraction(8, 5), Fraction(9, 5))
-    near, far = (FS.piece_norms(FS.family_roots(j, (labels.kind_of_name("L"),))[0].root)[FS.SCREEN] for j in (1, 2))
+    near, far = (FS.piece_norms(FS.family_roots(j, (dictionary.kind_of_name("L"),))[0].root)[FS.SCREEN] for j in (1, 2))
     assert sp.simplify(near / far - PHI ** 4) == 0
     for name in ("right", "weak"):
         e = sorted(set(FS.triangle_energies(name)[0]))

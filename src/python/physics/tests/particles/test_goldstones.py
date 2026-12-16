@@ -1,7 +1,7 @@
 """The Goldstone the W eats, counted on E8's roots; what alpha(0) allows of extra charged states (run 2544)."""
 from __future__ import annotations
 
-from physics import labels
+from physics import dictionary
 from physics import config
 
 import math
@@ -53,7 +53,7 @@ def test_the_w_pair_eats_one_charged_complex_scalar_whatever_the_doublet() -> No
         e = G.eaten(b0)
         assert len(e) == 2 and e[0].root == tuple(-x for x in e[1].root)
         assert all(abs(p.charge) == 1 for p in e)
-        assert G.goldstone_charge_trace(b0) == 2 == G.w_charge_trace() == SC.gauge_root_trace(labels.kind_of_name("W"), SC.photon_charge)
+        assert G.goldstone_charge_trace(b0) == 2 == G.w_charge_trace() == SC.gauge_root_trace(dictionary.kind_of_name("W"), SC.photon_charge)
     assert G.eaten_complex_scalars() == 1
     assert G.w_weight_from_the_goldstone_roots(SC.spin_weight) == Fraction(-21, 4) == SC.w_weight()
 

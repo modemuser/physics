@@ -48,7 +48,7 @@ import numpy as np
 
 from physics import alphabet, cube
 from physics.data import codata
-from physics.modem import dictionary
+from physics.modem import translation
 from physics.spacetime import evaporation as ev, gravity, horizons
 from physics.tests.targets import expected_failure, run_module
 
@@ -69,9 +69,9 @@ def test_hawking_the_crowds_inverse_temperature_runs_at_kappa_along_outgoing_lig
     a quantity that settles as rho -> M/2. So near the stop the crowd's ratio is e^(kappa t)."""
     for M in MASSES:
         stop = horizons.clock_stop(M)
-        assert ev.crowd_rate_along_light(M, stop) == dictionary.surface_gravity(M)
+        assert ev.crowd_rate_along_light(M, stop) == translation.surface_gravity(M)
         assert ev.crowd_ratio(M, stop + 1) == gravity.clock(M, stop + 1)
-        kappa = float(dictionary.surface_gravity(M))
+        kappa = float(translation.surface_gravity(M))
         gaps = [ev.light_time(M, stop + Fraction(1, 10 ** k)) - math.log(float(ev.crowd_ratio(M, stop + Fraction(1, 10 ** k)))) / kappa
                 for k in (3, 5, 7, 9)]
         steps = [abs(a - b) for a, b in zip(gaps, gaps[1:])]
@@ -89,7 +89,7 @@ def test_hawking_the_infallers_ticks_run_out_at_kappa() -> None:
     count runs out as e^(-kappa t) in the outside's ticks, which diverge while its own converge."""
     for M in MASSES:
         stop = horizons.clock_stop(M)
-        assert ev.kappa_of(M) == dictionary.surface_gravity(M) == Fraction(1, 4) / M
+        assert ev.kappa_of(M) == translation.surface_gravity(M) == Fraction(1, 4) / M
         rates = [ev.freeze_rate(M, stop + M * Fraction(1, 10 ** k)) for k in (2, 4, 6, 8)]
         assert all(abs(r / float(ev.kappa_of(M)) - 1) < 3 * 10 ** -k for r, k in zip(rates, (2, 4, 6, 8))), rates
         for k in (6, 8):
@@ -108,7 +108,7 @@ def test_hawking_temperature_from_the_crowds_count() -> None:
     omega/alpha: 1/T = ln(alpha/omega) = TURN E/kappa, T = kappa/TURN for every E. It rests on one statement: the
     arriving count is steady in its own ticks up to the stop (the freeze: its own ticks converge)."""
     for M in MASSES:
-        kappa = float(dictionary.surface_gravity(M))
+        kappa = float(translation.surface_gravity(M))
         T_H = horizons.hawking_temperature(M)
         assert abs(ev.crowd_hawking_temperature(M) * 4 * alphabet.turn() * float(M) - 1) < 1e-12     # 1/(8 pi M)
         assert abs(ev.crowd_hawking_temperature(M) / T_H - 1) < 1e-12
@@ -121,7 +121,7 @@ def test_hawking_the_weight_needs_no_way_round_the_stop() -> None:
     """Read outside only, the weight is below one for every E > 0 (no way round the stop to choose): the mode's share
     w/(1 + w) falls to nought and the radiated count is finite, T^2 pi^2/12, the crowd's Fermi integral."""
     for M in MASSES:
-        kappa = float(dictionary.surface_gravity(M))
+        kappa = float(translation.surface_gravity(M))
         T = ev.crowd_hawking_temperature(M)
         assert all(ev.mode_weight(k * kappa, kappa) < 1 for k in (0.01, 1, 10))
         assert ev.mode_share(10 * kappa, kappa) < 1e-12
@@ -334,7 +334,7 @@ def test_old_map_WAL_032_temperature_times_entropy() -> None:
         assert abs(ev.crowd_hawking_temperature(M) * S - float(M) / 2) < 1e-12
         for c in (Fraction(1, 3), Fraction(2)):
             S_c = ev.first_law_entropy(M, c)
-            assert S_c == 2 * M * M / c and S_c * c * dictionary.surface_gravity(M) == M / 2
+            assert S_c == 2 * M * M / c and S_c * c * translation.surface_gravity(M) == M / 2
         A_over_4 = float(horizons.area_over_pi(M)) * alphabet.half_turn() / 4
         assert abs(ev.first_law_entropy(M, 1 / alphabet.turn()) / A_over_4 - 1) < 1e-12     # c = 1/TURN: A/4
         assert abs(ev.first_law_entropy(M, Fraction(1, 2)) / A_over_4 - 1) > 0.3            # another c: not A/4
@@ -345,7 +345,7 @@ def test_old_map_WAL_050_area_over_four_from_the_weight() -> None:
     W -> 0 is S'(M); with the crowd's weight e^(-TURN W/kappa) S' = TURN/kappa = 8 pi M, and with S(0) = 0, S = 4 pi M^2,
     the area over four. Checked on the crowd's weight (not the reader's)."""
     for M in MASSES:
-        kappa = float(dictionary.surface_gravity(M))
+        kappa = float(translation.surface_gravity(M))
         W = 1e-7 * kappa
         slope = -math.log(ev.mode_weight(W, kappa)) / W
         assert abs(slope / (8 * alphabet.half_turn() * float(M)) - 1) < 1e-9
@@ -357,7 +357,7 @@ def test_old_map_WAL_051_the_pull_is_greatest_at_the_stop() -> None:
     nowhere outside it greater; held at rho a reader's share of it is 64 M^2 rho^2/(2 rho + M)^4 <= 1, equal to one at
     the stop (inside the stop nothing is evaluated, run 2710)."""
     for M in MASSES:
-        kappa = dictionary.surface_gravity(M)
+        kappa = translation.surface_gravity(M)
         for k in range(10, 40):
             rho = horizons.clock_stop(M) * Fraction(k, 10)
             share = ev.crowd_rate_along_light(M, rho) / kappa
@@ -370,7 +370,7 @@ def test_old_map_WAL_115_lights_length_grows_at_kappa() -> None:
     time, and a steady far turn is l^(i W/kappa) there. Checked: dl/dt of outgoing light is N, and N/l -> kappa at the
     stop with l the package's proper distance int psi^2 drho; the far time and ln l/kappa differ by a settling amount."""
     for M in MASSES:
-        kappa = float(dictionary.surface_gravity(M))
+        kappa = float(translation.surface_gravity(M))
         stop = horizons.clock_stop(M)
         errs = [abs(float(gravity.clock(M, stop + Fraction(1, 10 ** k))) / ev.proper_distance(M, stop + Fraction(1, 10 ** k)) - kappa)
                 for k in (3, 5, 7)]
@@ -395,7 +395,7 @@ def test_old_map_CRY_082_negative_heat_capacity_and_the_cubic_decay() -> None:
 def test_old_map_CRY_176_fluxes() -> None:
     """CRY-176 (target Lean, Reached/CasiniBekenstein...): uRad = (pi^2/15) T^4, C_SB = 1/(15360 pi), t = 5120 pi M0^3
     (above), and in 1+1 dimensions one Dirac field's energy flux (pi/12) T^2 and entropy flux (pi/6) T. Checked on the
-    crowd's Fermi share 1/(e^(E/T) + 1) (dictionary.fermi_share) over modes dk/TURN, particle and antiparticle."""
+    crowd's Fermi share 1/(e^(E/T) + 1) (translation.fermi_share) over modes dk/TURN, particle and antiparticle."""
     for T in (0.1, 1.0, 3.0):
         assert abs(ev.dirac_flux_1p1(T) / (alphabet.half_turn() * T * T / 12) - 1) < 1e-10
         assert abs(ev.dirac_entropy_flux_1p1(T) / (alphabet.half_turn() * T / 6) - 1) < 1e-10

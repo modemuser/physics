@@ -17,7 +17,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from physics import alphabet
-from physics.modem import dictionary
+from physics.modem import translation
 from physics import e8
 from physics.spacetime import gravity
 from physics.e8 import lattice
@@ -189,7 +189,7 @@ Tested: A boost on (T, x) with c = sqrt3/2 keeps Q = |x|^2 - (3/4) T^2, keeps a 
         T3, x3 = boost(T, x, e1 + e2)
         assert abs(T2 - T3) < 1e-12 and abs(x2 - x3) < 1e-12
         u, v = math.tanh(e1), math.tanh(e2)
-        assert abs(math.tanh(e1 + e2) - float(dictionary.add_velocities(F(u), F(v)))) < 1e-9
+        assert abs(math.tanh(e1 + e2) - float(translation.add_velocities(F(u), F(v)))) < 1e-9
     Tn, xn = boost(1.0, c, 0.7)                      # a null link: x = c T
     assert abs(xn - c * Tn) < 1e-12
     v = 0.6

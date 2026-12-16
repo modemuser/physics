@@ -18,7 +18,7 @@ from typing import Any
 import numpy as np
 
 from physics import alphabet
-from physics.modem import dictionary
+from physics.modem import translation
 from physics import e8
 from physics.spacetime import gravity
 from physics.modem import projection
@@ -268,11 +268,11 @@ Tested: Only the part reached: the surface gravity at the isotropic horizon rho 
         rho = M / 2
         d_val = (gravity.static_acceleration(M, rho) / gravity.ruler(M, rho))
         kappa = d_val
-        assert kappa == dictionary.surface_gravity(M) == 1 / (4 * M)
+        assert kappa == translation.surface_gravity(M) == 1 / (4 * M)
         assert gravity.clock(M, rho) == 0
-        assert dictionary.limit_sphere_area_over_pi(M) == 16 * M ** 2
+        assert translation.limit_sphere_area_over_pi(M) == 16 * M ** 2
         def s_fn(mm: F) -> float:
-            return alphabet.half_turn() * float(dictionary.limit_sphere_area_over_pi(mm)) / 4
+            return alphabet.half_turn() * float(translation.limit_sphere_area_over_pi(mm)) / 4
         h = F(1, 10 ** 6)
         dSdM = (s_fn(M + h) - s_fn(M - h)) / (2 * float(h))
         T = float(kappa) / alphabet.turn()
@@ -716,7 +716,7 @@ Tested: In equilibrium in a static field T sqrt(g_00) = const: with N = sqrt(-g_
         Nn = float(gravity.clock(M, rho))
         T, f = T_inf / Nn, w_inf / Nn
         assert abs(T * Nn - T_inf) < 1e-12
-        shares.append(dictionary.fermi_share(f / T))
+        shares.append(translation.fermi_share(f / T))
     assert max(shares) - min(shares) < 1e-12
 
 
@@ -728,7 +728,7 @@ Tested: Two clocks at rest run in the ratio of their sqrt(g_00): (1 + z) = N_rec
     """
     M = F(1)
     for r1, r2 in ((F(10), F(20)), (F(5), F(1000)), (F(100), F(101))):
-        ratio = dictionary.redshift(gravity.clock(M, r2), gravity.clock(M, r1))
+        ratio = translation.redshift(gravity.clock(M, r2), gravity.clock(M, r1))
         assert ratio == (2 * r1 - M) * (2 * r2 + M) / ((2 * r1 + M) * (2 * r2 - M))     # N(r1)/N(r2): signal sent from r2, received at r1
         first = 1 - M * (1 / r1 - 1 / r2)
         assert abs(ratio - first) <= (M / r1) ** 2

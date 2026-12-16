@@ -14,7 +14,7 @@ copies of it: feynman_kac.BCCLattice, molecule.Net, the box inside atom.net_hami
     green_table(L_ref, fit)   the infinite net's Green function G(dx, dy, dz) of the walk, normalised so G -> 1/r far out
 
 The forward links (1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1) are the four null links of E12 seen in three
-dimensions (spacetime.dictionary); a step along one and back is the walk's 'hop'.
+dimensions (spacetime.modem_links); a step along one and back is the walk's 'hop'.
 """
 from __future__ import annotations
 

@@ -353,12 +353,12 @@ def test_each_fraction_of_the_turn_is_exact() -> None:
 def _power_laws() -> dict[str, tuple[Callable[[], float], int]]:
     """law -> (its value, the power of the turn it carries): -1 moves as 1/turn, +1 as turn."""
     from physics import si
-    from physics.modem import dictionary, screening, unification
+    from physics.modem import translation, screening, unification
     from physics.particles import pmns_guesses as G, pmns_turn, quark_angle
     from physics.spacetime import horizons
     from physics.thermo import information
     M, a, H, E = Fraction(3), 0.5, 2.0, 0.25
-    kappa = float(dictionary.surface_gravity(M))
+    kappa = float(translation.surface_gravity(M))
 
     def from_share(s: float) -> float:                   # the temperature a share 1/(e^(E/T) + 1) carries
         return E / math.log(1 / s - 1)
@@ -382,8 +382,8 @@ def _power_laws() -> dict[str, tuple[Callable[[], float], int]]:
         "horizons.gibbons_hawking_temperature": (lambda: horizons.gibbons_hawking_temperature(H), -1),
         "horizons.thermal_share": (lambda: from_share(horizons.thermal_share(E, kappa)), -1),
         "horizons.reader_temperature": (lambda: horizons.reader_temperature(kappa), -1),
-        "dictionary.horizon_mode_share": (lambda: from_share(dictionary.horizon_mode_share(E, kappa)), -1),
-        "dictionary.temperature": (lambda: float(dictionary.temperature(M)) / A.half_turn(), -1),
+        "translation.horizon_mode_share": (lambda: from_share(translation.horizon_mode_share(E, kappa)), -1),
+        "translation.temperature": (lambda: float(translation.temperature(M)) / A.half_turn(), -1),
         "information.consistency_table H-028 (ln 2 kappa/turn)": (hawking_bit, -1),
         "screening.strong_inverse_coupling (b0 ln/turn)":
             (lambda: screening.strong_inverse_coupling(91.0, 10.0, 0.0, thresholds=(), light=3), -1),

@@ -15,9 +15,9 @@ from physics.alphabet import DALETH
 from physics.e8 import ROOTS, THETA, Root
 from physics.modem import angular_momentum as AM
 from physics.modem import walk_spin as WS
-from physics import labels
+from physics import dictionary
 
-FORCE_NAMES = {labels.KIND_NAMES[k] for k in AM.FORCE_KINDS}
+FORCE_NAMES = {dictionary.KIND_NAMES[k] for k in AM.FORCE_KINDS}
 
 
 # ---- 1. the sixteen-component pair step (run 2186, CRY-1975) -------------------------------------------------------

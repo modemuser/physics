@@ -7,7 +7,7 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics import alphabet, config, e8, labels, observer, particles, storeys
+from physics import alphabet, config, e8, dictionary, observer, particles, storeys
 from physics.data import codata
 from physics.alphabet import ALEPH, BETH, DALETH, GIMEL, side_shares
 from physics.e8 import Root
@@ -47,7 +47,7 @@ def test_alphabet_through_the_six_layers() -> None:
         assert abs(obs.alpha - float(so)) < 1e-13 and abs(obs.omega - float(se)) < 1e-13
 
         # gimel colour identity: b_3 = 2(mu^2 - mu xi + xi^2) on all 240 roots
-        mu, xi = labels.hour_pair(a)
+        mu, xi = dictionary.hour_pair(a)
         b3 = modulation.brightness_of(a, 3)
         assert b3 == 2 * (mu * mu - mu * xi + xi * xi)
 
@@ -57,7 +57,7 @@ def test_alphabet_through_the_six_layers() -> None:
     med = storeys.pair_mediant_shares(p_root, e_root)
     assert med["sigma_o"] + med["sigma_e"] == 1
     # Any colourless 3-quark proton triple has total (mu, xi) = (0, 0)
-    coloured = [x for x in particles.all_particles() if x.name != "gluon" and labels.hour_pair(x.root) != (0, 0)]
+    coloured = [x for x in particles.all_particles() if x.name != "gluon" and dictionary.hour_pair(x.root) != (0, 0)]
     up = [x.root for x in coloured if x.charge == Fraction(2, 3)]
     down = [x.root for x in coloured if x.charge == Fraction(-1, 3)]
     triple = next((a, b, c) for a in up for b in up if b > a for c in down

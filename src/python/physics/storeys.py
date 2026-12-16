@@ -11,7 +11,7 @@ from fractions import Fraction
 from functools import lru_cache
 from typing import Callable, Sequence, TypeVar
 
-from physics import config, e8, labels, particles
+from physics import config, e8, dictionary, particles
 from physics.cache import freeze
 from physics.alphabet import ALEPH, BETH, DALETH, GIMEL, clock, interval, psi, ruler, side_shares
 from physics.e8 import Root, series as S
@@ -118,7 +118,7 @@ def storey_alphabet_born() -> dict[str, dict[int, object]]:
         primes_born[n] = ps - seen_primes
         seen_primes |= ps
     return {
-        "hour_pair": born_on_storeys(labels.hour_pair),
+        "hour_pair": born_on_storeys(dictionary.hour_pair),
         "b3": born_on_storeys(lambda r: modulation.brightness_of(r, 3)),
         "daleth_primes_born": primes_born,
         "weyl_orders": {n: S.group_order(n) for n in range(1, RANK + 1)},
@@ -152,8 +152,8 @@ def storey_couplings_summary() -> Mapping[int, Mapping[str, object]]:
     for n in range(1, RANK + 1):
         rs = e8.storey_roots(n)
         sub = {tuple(r) for r in rs}
-        tr_t3 = sum((labels.reading(r).weak_isospin ** 2 for r in rs), Fraction(0))
-        tr_q = sum((labels.reading(r).charge ** 2 for r in rs), Fraction(0))
+        tr_t3 = sum((dictionary.reading(r).weak_isospin ** 2 for r in rs), Fraction(0))
+        tr_q = sum((dictionary.reading(r).charge ** 2 for r in rs), Fraction(0))
         side_seen |= {val / 4 for val in sh[n]}
         has_beth = (S.group_order(n) or 0) >= BETH
         if has_beth:
@@ -231,7 +231,7 @@ def sum_hour_pair(roots: Sequence[Root]) -> tuple[Fraction, Fraction]:
     mu = Fraction(0)
     xi = Fraction(0)
     for r in roots:
-        a, b = labels.hour_pair(r)
+        a, b = dictionary.hour_pair(r)
         mu += a
         xi += b
     return mu, xi

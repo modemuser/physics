@@ -25,7 +25,7 @@ from physics.cache import freeze
 from physics.light import exchange
 from physics import config
 from physics.alphabet import DALETH
-from physics.modem import dictionary
+from physics.modem import translation
 from physics import e8
 from physics import particles
 from physics.modem import screen
@@ -452,7 +452,7 @@ def consistency_table(
     N = Fraction(alpha) / Fraction(omega)  # > 1 near mass (alpha > omega), = 1 in flat space (alpha = omega)
     n_f = float(N)
     m_h = float(M_horizon)
-    k_h = float(dictionary.surface_gravity(Fraction(M_horizon)))  # 1/(4M)
+    k_h = float(translation.surface_gravity(Fraction(M_horizon)))  # 1/(4M)
     eps_hawking = (k_h / alphabet.turn()) * math.log(2.0)  # ln(2) kappa/TURN = ln(2) / (8 pi M)
     eps_tick = (math.log(2.0) / math.log(n_f)) if n_f != 1.0 else math.inf
     e_mark = rate if E_in_mark is None else float(E_in_mark)

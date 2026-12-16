@@ -11,7 +11,7 @@ from typing import Any
 import numpy as np
 
 from physics import alphabet
-from physics.modem import dictionary
+from physics.modem import translation
 from physics import e8
 from physics.stack import frame
 from physics.spacetime import gravity
@@ -377,23 +377,23 @@ def test_dictionary_redshift_velocity_heat_walk_bell():
     v1, v2 = F(1, 2), F(2, 5)
     def n_clock(v: F) -> F:
         return projection.clock(v)
-    assert n_clock(dictionary.add_velocities(v1, v2)) == n_clock(v1) * n_clock(v2)
-    assert dictionary.redshift(F(1, 2), F(1)) == 2
+    assert n_clock(translation.add_velocities(v1, v2)) == n_clock(v1) * n_clock(v2)
+    assert translation.redshift(F(1, 2), F(1)) == 2
     # heat: omega = Fermi form of 1/T = ln(alpha/omega); W largest at alpha = omega [L CRY-870; C CRY-858]
     a, w = F(2, 5), F(3, 5)
-    assert abs(dictionary.fermi_share(dictionary.inverse_temperature(a, w)) - 0.6) < 1e-12
-    assert max(range(31), key=lambda q: dictionary.ways(30, q)) == 15
+    assert abs(translation.fermi_share(translation.inverse_temperature(a, w)) - 0.6) < 1e-12
+    assert max(range(31), key=lambda q: translation.ways(30, q)) == 15
     # horizon: kappa = 1/(4M), temperature 1/(8 pi M), area 16 pi M^2 [L CRY-791, CRY-1259]
-    assert dictionary.surface_gravity(F(3)) == F(1, 12) and dictionary.temperature(F(3)) == F(1, 24)
-    assert dictionary.limit_sphere_area_over_pi(F(2)) == 64
-    assert abs(dictionary.cold_start_clock(0.3, 2.0) - math.exp(-0.6)) < 1e-15
+    assert translation.surface_gravity(F(3)) == F(1, 12) and translation.temperature(F(3)) == F(1, 24)
+    assert translation.limit_sphere_area_over_pi(F(2)) == 64
+    assert abs(translation.cold_start_clock(0.3, 2.0) - math.exp(-0.6)) < 1e-15
     # walk: at rest w = m [L CRY-088]; light covers half a cube side a step: w ~ |k|/2 [L CRY-065]
-    assert abs(dictionary.walk_omega(0.4, 0, 0, 0) - 0.4) < 1e-12
+    assert abs(translation.walk_omega(0.4, 0, 0, 0) - 0.4) < 1e-12
     k = 1e-3
-    assert abs(dictionary.walk_omega(0.0, k, 0, 0) / k - 0.5) < 1e-5
+    assert abs(translation.walk_omega(0.0, k, 0, 0) / k - 0.5) < 1e-5
     # Bell: CHSH reaches 2 sqrt 2 [L CRY-097]
     eighth = alphabet.turn() / 8                         # Tsirelson's settings in eighths of the turn
-    assert abs(dictionary.chsh(0, eighth, eighth / 2, 3 * eighth / 2) - 2 * math.sqrt(2)) < 1e-12
+    assert abs(translation.chsh(0, eighth, eighth / 2, 3 * eighth / 2) - 2 * math.sqrt(2)) < 1e-12
 
 
 def test_paper_level_is_one_tick_off_the_stack_action_inside_a_day():

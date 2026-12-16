@@ -22,7 +22,7 @@ makes all three meet by the found rule instead. The targets, each with its sourc
     3. Charge is kept at every meeting (Franklin; every textbook), on a gas under the found rule.
     4. Lueders 1954, Pauli 1955: CPT whole, the plate's reversal carries the run back into a run forward.
     5. The world and the modem: Dirac's two lights in E12, at light's speed (null for E12's form), nothing ended.
-    6. One set of labels (rule 22b): every module names a root as physics.labels does; +-u2 are the W pair.
+    6. One set of labels (rule 22b): every module names a root as physics.dictionary does; +-u2 are the W pair.
     7. Light meets the measured tables (queue L3): Bohr 1913, a light emitted or absorbed between two levels carries
        their difference, h nu = E_2 - E_1, for every CODATA 2022 hydrogen interval (Table XI, physics.data) and NIST's
        Lyman alpha; the Lamb shift (CODATA A29); hydrogen's 21 cm line (Fermi 1930, from CODATA's constants); a light
@@ -271,7 +271,7 @@ def test_target_the_worlds_lights_move_at_light_speed() -> None:
 
 # ------------------------------------------------------------------------------------------------ one set of labels
 # Machine modules that still read a root's name (particles.particle(r).name), each with why: the guard fails on a new
-# one and on one paid but still listed. Names are the observer's (physics.labels); the machine runs on roots.
+# one and on one paid but still listed. Names are the observer's (physics.dictionary); the machine runs on roots.
 NAMING_DEBTS: dict[str, str] = {
     'trinification': "groups roots by name to show the trinification's multiplets",
     'two_ticks': "finds the weak part of a cut by the name W and lists ring rows by name",
@@ -294,31 +294,31 @@ def _machine_name_readers() -> dict[str, list[str]]:
                 found.append(f'KIND, line {node.lineno}')
             elif isinstance(node, (ast.Import, ast.ImportFrom)):
                 mods = [a.name for a in node.names] + ([node.module] if isinstance(node, ast.ImportFrom) and node.module else [])
-                if 'physics.labels' in mods or (isinstance(node, ast.ImportFrom) and node.module == 'physics'
-                                                and any(a.name == 'labels' for a in node.names)):
-                    found.append(f'imports labels, line {node.lineno}')
+                if 'physics.dictionary' in mods or (isinstance(node, ast.ImportFrom) and node.module == 'physics'
+                                                and any(a.name == 'dictionary' for a in node.names)):
+                    found.append(f'imports dictionary, line {node.lineno}')
         if found:
             out[f.stem] = found
     return out
 
 
-def test_no_machine_module_names_a_root_and_every_name_lives_in_labels() -> None:
+def test_no_machine_module_names_a_root_and_every_name_lives_in_the_dictionary() -> None:
     """Rule 22b, one set of labels (the coordinator, 16 Dec: the machine side may not read the labels; names are the
-    observer's): the plate carries no names (no KIND), no machine module reads physics.labels or a root's name beyond
-    the listed debts, and the observer names every root through physics.labels (root_name, root_label): +-u2 are the W
+    observer's): the plate carries no names (no KIND), no machine module reads physics.dictionary or a root's name beyond
+    the listed debts, and the observer names every root through physics.dictionary (root_name, root_label): +-u2 are the W
     pair, not 'light' (light is the reading of two W in opposite phase, machine.photon); a plate's vertex rows carry
-    roots, named by labels.vertex_names."""
-    from physics import labels
+    roots, named by dictionary.vertex_names."""
+    from physics import dictionary
     assert not hasattr(E, 'KIND')
     readers = _machine_name_readers()
     assert set(readers) == set(NAMING_DEBTS), (readers, sorted(NAMING_DEBTS))
-    assert all(not any('labels' in x or 'KIND' in x for x in v) for v in readers.values()), readers
+    assert all(not any('dictionary' in x or 'KIND' in x for x in v) for v in readers.values()), readers
     for i, r in enumerate(e8.ROOTS):
-        assert labels.root_label(i).split(' ')[0] == labels.root_name(r)
-    assert labels.root_label(E.U2POS) == labels.root_label(E.U2NEG) == 'W'
+        assert dictionary.root_label(i).split(' ')[0] == dictionary.root_name(r)
+    assert dictionary.root_label(E.U2POS) == dictionary.root_label(E.U2NEG) == 'W'
     row = {'n': 1, 'a': int(E.roots_of('e', (0,))[0]), 'b': int(E.NEG[E.roots_of('e', (0,))[0]]), 'c': E.U2POS,
            'd': E.U2NEG, 'period': int(E.PURE[E.U2POS])}
-    named = labels.vertex_names(row)
+    named = dictionary.vertex_names(row)
     assert named['a'] == 'e 0' and named['c'].startswith('W') and named['d'] == 'W'
 
 

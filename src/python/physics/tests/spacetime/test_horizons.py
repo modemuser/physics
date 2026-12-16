@@ -6,7 +6,7 @@ accelerated reader's, the cosmological one. The modem is the package's (E9: modu
 demodulation, and the projection u = sin theta = tanh phi); whether a horizon is a modem is what the tests decide.
 Each test names one published target, its formula and its authors, and checks it against the CURRENT package: the clock
 N = alpha/omega and the ruler psi^2 = (2 omega)^2 (physics.spacetime.gravity), the surface gravity kappa = 1/(4M)
-(physics.modem.dictionary), the crowd's 1/T = ln(alpha/omega), the modem's read-out (physics.modem.modulation,
+(physics.modem.translation), the crowd's 1/T = ln(alpha/omega), the modem's read-out (physics.modem.modulation,
 physics.modem.projection) and the cosmos (physics.spacetime.cosmos, physics.modem.tick_laws). The full turn TURN is one
 shared object (horizons.turn). A target the package does not reach is an expected failure with its exact reason.
 
@@ -39,7 +39,7 @@ from typing import Callable
 from physics import alphabet, config
 from physics.data import codata
 from physics.e8 import ROOTS
-from physics.modem import dictionary, projection
+from physics.modem import translation, projection
 from physics.spacetime import cosmos, gravity, horizons
 from physics.data import planck
 
@@ -71,10 +71,10 @@ def test_bekenstein_hawking_area_over_four() -> None:
 def test_hawking_surface_gravity_from_the_clock() -> None:
     """Target: kappa = 1/(4M) at the Schwarzschild horizon (S. W. Hawking, Nature 248, 30 (1974)). Checked: the
     clock's slope per proper length at its stop, N'(rho)/psi^2 (gravity.static_acceleration, gravity.ruler), against
-    dictionary.surface_gravity; and T_H = kappa/TURN = 1/(8 pi M)."""
+    translation.surface_gravity; and T_H = kappa/TURN = 1/(8 pi M)."""
     for M in MASSES:
         rho = horizons.clock_stop(M)
-        assert gravity.static_acceleration(M, rho) / gravity.ruler(M, rho) == dictionary.surface_gravity(M)
+        assert gravity.static_acceleration(M, rho) / gravity.ruler(M, rho) == translation.surface_gravity(M)
         assert abs(horizons.hawking_temperature(M) * 4 * alphabet.turn() * float(M) - 1) < 1e-12     # 8 pi M: four turns M
 
 
@@ -83,7 +83,7 @@ def test_hawking_outgoing_light_peels_at_kappa() -> None:
     the redshift that makes the spectrum thermal). Checked: the package's speed of light N/psi^2 at rho = M/2 + eps,
     divided by eps, tends to kappa as eps -> 0 (linearly in eps)."""
     for M in MASSES:
-        kappa = dictionary.surface_gravity(M)
+        kappa = translation.surface_gravity(M)
         errs = [abs(horizons.peel_rate(M, Fraction(1, 10 ** k)) - kappa) for k in (3, 4, 5, 6)]
         assert all(a > b for a, b in zip(errs, errs[1:])) and errs[-1] < Fraction(1, 10 ** 5), errs
 
@@ -94,7 +94,7 @@ def test_hawking_reader_weight_gives_the_turn() -> None:
     (the damped power integral with complex rate, old map PRJ-013, WAL-042); its 2 pi comes out of the phase of i.
     With g the package's peel rate (kappa), the reader's temperature equals horizons.hawking_temperature (kappa/TURN)."""
     for M in MASSES:
-        kappa = float(dictionary.surface_gravity(M))
+        kappa = float(translation.surface_gravity(M))
         for W in (kappa / 3, kappa, 4 * kappa):
             w = horizons.reader_weight(W, kappa)
             assert abs(math.log(w) + alphabet.turn() * W / kappa) < 1e-12, (M, W, w)
@@ -104,15 +104,15 @@ def test_hawking_reader_weight_gives_the_turn() -> None:
 def test_hawking_thermal_spectrum_is_the_crowds_share() -> None:
     """Target: the horizon's spectrum is thermal at T_H (Hawking 1975: 1/(e^(W/T_H) -+ 1), the lower sign for Fermi's
     count). Checked: the reader's weight w makes the share w/(1 + w) of Fermi's count, which is the crowd's share
-    1/(e^(1/T) + 1) (dictionary.fermi_share) at 1/T = W/T_H, the package's horizon_mode_share and horizons.thermal_share."""
+    1/(e^(1/T) + 1) (translation.fermi_share) at 1/T = W/T_H, the package's horizon_mode_share and horizons.thermal_share."""
     for M in MASSES:
-        kappa = float(dictionary.surface_gravity(M))
+        kappa = float(translation.surface_gravity(M))
         T_H = horizons.hawking_temperature(M)
         for E in (kappa / 5, kappa, 3 * kappa):
             w = horizons.reader_weight(E, kappa)
             share = w / (1 + w)
-            assert abs(share - dictionary.fermi_share(E / T_H)) < 1e-12
-            assert abs(share - dictionary.horizon_mode_share(E, kappa)) < 1e-12
+            assert abs(share - translation.fermi_share(E / T_H)) < 1e-12
+            assert abs(share - translation.horizon_mode_share(E, kappa)) < 1e-12
             assert abs(share - horizons.thermal_share(E, kappa)) < 1e-12
 
 
@@ -124,10 +124,10 @@ def test_the_clocks_stop_is_the_crowds_heat_death() -> None:
     for M in MASSES:
         alpha, omega = horizons.stop_shares(M)
         assert (alpha, omega) == (0, 1)
-        near = [dictionary.inverse_temperature(*gravity.shares(M, horizons.clock_stop(M) + Fraction(1, 10 ** k)))
+        near = [translation.inverse_temperature(*gravity.shares(M, horizons.clock_stop(M) + Fraction(1, 10 ** k)))
                 for k in (2, 4, 6, 8)]
         assert all(a > b for a, b in zip(near, near[1:])) and near[-1] < -15
-        mirror = [dictionary.inverse_temperature(o, a) for a, o in
+        mirror = [translation.inverse_temperature(o, a) for a, o in
                   (gravity.shares(M, horizons.clock_stop(M) + Fraction(1, 10 ** k)) for k in (2, 4, 6, 8))]
         assert all(abs(x + y) < 1e-9 for x, y in zip(near, mirror))
 
@@ -143,7 +143,7 @@ def test_hawking_from_the_crowds_temperature() -> None:
     for M in MASSES:
         T_H = horizons.hawking_temperature(M)
         assert abs(evaporation.crowd_hawking_temperature(M) / T_H - 1) < 1e-12
-        kappa = float(dictionary.surface_gravity(M))
+        kappa = float(translation.surface_gravity(M))
         for E in (kappa / 3, 4 * kappa):
             assert abs(evaporation.crowd_temperature_of_mode(E, M) / T_H - 1) < 1e-12
 
@@ -278,7 +278,7 @@ def test_the_turn_is_one_shared_object_in_every_horizon_law() -> None:
     config.override(turn=...) every horizon temperature must move exactly as 1/TURN; a law that does not has a private
     2 pi, and the test names it."""
     M, a, H, E = Fraction(3), 0.5, 2.0, 0.25
-    kappa = float(dictionary.surface_gravity(M))
+    kappa = float(translation.surface_gravity(M))
     def from_share(s: float) -> float:                   # the temperature a share 1/(e^(E/T) + 1) carries
         return E / math.log(1 / s - 1)
     laws: dict[str, Callable[[], float]] = {
@@ -287,8 +287,8 @@ def test_the_turn_is_one_shared_object_in_every_horizon_law() -> None:
         "horizons.gibbons_hawking_temperature": lambda: horizons.gibbons_hawking_temperature(H),
         "horizons.thermal_share": lambda: from_share(horizons.thermal_share(E, kappa)),
         "horizons.reader_temperature": lambda: horizons.reader_temperature(kappa),
-        "dictionary.horizon_mode_share": lambda: from_share(dictionary.horizon_mode_share(E, kappa)),
-        "dictionary.temperature": lambda: float(dictionary.temperature(M)) / alphabet.half_turn(),     # the coefficient of 1/pi, pi the half turn
+        "translation.horizon_mode_share": lambda: from_share(translation.horizon_mode_share(E, kappa)),
+        "translation.temperature": lambda: float(translation.temperature(M)) / alphabet.half_turn(),     # the coefficient of 1/pi, pi the half turn
     }
     t0 = horizons.turn()
     base = {k: f() for k, f in laws.items()}

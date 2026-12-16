@@ -7,7 +7,7 @@ the modem's screen. The user prepares; the observer looks.
     u = Universe.new()                       # a world (machine.world), its modem, one observer at depth 0
     u.prepare("proton", "p")                 # the user puts a body in, by its name, through the modem
     u.run(4 * YEAR)                          # the machine ticks; nobody is told
-    u.observers[0].look(u.modem, 0, DAY)     # the observer's glimpse: the screen's data and labels, any window ticked
+    u.observers[0].look(u.modem, 0, DAY)     # the observer's glimpse: the screen's data and dictionary, any window ticked
 
 The loop ticks the machine through the modem's places (modem.places): the machine sends its bits, the places fold
 them and hand back the meetings. The machine never waits for an observer and never streams to one: a glimpse asks the modem for a window when the
@@ -63,10 +63,10 @@ class Universe:
 
     def prepare(self, label: str, tag: str, **data: int) -> int:
         """The user's hand: send a body in by its name and plain data (slot, choice, apart): the dictionary turns the
-        name into roots (labels.body_roots), the modem sends the roots."""
-        from physics import labels
+        name into roots (dictionary.body_roots), the modem sends the roots."""
+        from physics import dictionary
         apart = data.pop("apart", 0)
-        return self.modem.send(labels.body_roots(label, **data), tag, apart=apart)
+        return self.modem.send(dictionary.body_roots(label, **data), tag, apart=apart)
 
     def put_ins(self) -> tuple[str, ...]:
         """The put-ins this universe is built with: config's 'put in' settings used by its parts."""

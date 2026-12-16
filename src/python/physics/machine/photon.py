@@ -436,7 +436,7 @@ LEDGER: tuple[Entry, ...] = (
 
 # The ledger's entries the found rules make unneeded (run 2731), each with why; they are gone from LEDGER and config.
 RETIRED: dict[str, str] = {
-    "KIND 'light'": "the plate carries no names (KIND is gone); the observer names roots through physics.labels "
+    "KIND 'light'": "the plate carries no names (KIND is gone); the observer names roots through physics.dictionary "
                     "(root_name, root_label; rule 22b): +-u2 are the W pair; light is the reading of two W in opposite "
                     "phase (tests/machine/test_found_meetings.py)",
     'light speed': "light's speed is not read off +-u2 by name: the one rule finds that only +-u2 travel without "

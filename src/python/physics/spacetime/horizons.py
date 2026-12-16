@@ -33,7 +33,7 @@ from fractions import Fraction
 
 from physics import alphabet
 from physics.e8 import Root
-from physics.modem import dictionary, modulation
+from physics.modem import translation, modulation
 from physics.spacetime import cosmos, gravity
 
 
@@ -48,8 +48,8 @@ _turn = turn
 # ---------------------------------------------------------------- the temperatures, through the one turn
 
 def hawking_temperature(M: Fraction) -> float:
-    """T_H = kappa/TURN, kappa = dictionary.surface_gravity(M) = 1/(4M)."""
-    return float(dictionary.surface_gravity(M)) / _turn()
+    """T_H = kappa/TURN, kappa = translation.surface_gravity(M) = 1/(4M)."""
+    return float(translation.surface_gravity(M)) / _turn()
 
 
 def unruh_temperature(a: float) -> float:

@@ -13,7 +13,7 @@ A physics engine's loop, in the machine's words:
 The update is the engine's: `Roots` turns each root by the tick w on its own (no neighbours); `machine.plate.Plate` adds
 the hop along the four links and the meetings, which is where pixels are connected. A frame is drawn once a day, as in
 an engine that draws a frame every so many physics steps. A reader is a window (a whole number of ticks, `UNITS` of
-physics.labels: aleph 1, gimel 10, daleth 30, beth 120) and a function of the engine's state; `Mean` averages it over
+physics.dictionary: aleph 1, gimel 10, daleth 30, beth 120) and a function of the engine's state; `Mean` averages it over
 the window, exactly.
 """
 from __future__ import annotations

@@ -39,7 +39,7 @@ from typing import Any, Iterable
 import numpy as np
 from numpy.typing import NDArray
 
-from physics import e8, labels as L, particles as P
+from physics import e8, dictionary as L, particles as P
 from physics.machine import plate as E
 from physics.nuclei import seesaws as S
 from physics.particles import hadrons as H, invariants as I

@@ -31,7 +31,7 @@ import sympy
 
 from physics import alphabet, config
 from physics.cache import disk_cache
-from physics.modem import dictionary
+from physics.modem import translation
 from physics.spacetime import gravity, horizons
 from physics.data import gwtc
 
@@ -134,10 +134,10 @@ def barrier_transmission(M: float, omega: float, l: int = 2) -> float:
 
 
 def thermal_reflectivity(M: float, omega: float) -> float:
-    """R = sqrt(horizons.reader_weight(w, kappa)) = exp(-TURN w/(2 kappa)), kappa = dictionary.surface_gravity(M) =
+    """R = sqrt(horizons.reader_weight(w, kappa)) = exp(-TURN w/(2 kappa)), kappa = translation.surface_gravity(M) =
     1/(4M): the square root of the outside reader's weight between the pitches -w and +w (read outside only, run
     2710), for a surface put in; the package itself has none."""
-    kappa = float(dictionary.surface_gravity(Fraction(M)))
+    kappa = float(translation.surface_gravity(Fraction(M)))
     return horizons.reader_weight(omega, kappa) ** Fraction(1, 2)
 
 

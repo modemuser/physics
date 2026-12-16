@@ -196,7 +196,7 @@ def test_CRY_NEW_273_gravity_quantum_walk_fall() -> None:
     (v/c)^2 = 1 - sin^2 m / sin^2(m N_0/N) = (1 - (N/N_0)^2)(1 - m^2/3) + O(m^4) -> 1 - (N/N_0)^2 as m -> 0,
     and turns back at N/N_0 = m/(pi - m) (u_turn = 1 - 2m/pi < 1, strictly outside the horizon)."""
     import sympy as sp
-    from physics.modem import dictionary as D
+    from physics.modem import translation as D
 
     m, r, w, q = sp.symbols("m r w q", positive=True)
     # Implicit differentiation of cos(w) = cos(m) cos(q): sin(w) dw = cos(m) sin(q) dq
@@ -242,7 +242,7 @@ def test_CRY_NEW_274_gravity_statistical_horizon() -> None:
     """Holds (with T_H = kappa/(2 pi) = 1/(8 pi M) from CRY-870): from N^2 = 1 - 2M/R, kappa = 1/(4M) and A = 16 pi M^2;
     integrating dM = T_H dS gives S = 4 pi M^2 = A/4, with Tolman T N = T_inf."""
     import sympy as sp
-    from physics.modem import dictionary as D
+    from physics.modem import translation as D
 
     M_s, R_s = sp.symbols("M R", positive=True)
     n2 = 1 - 2 * M_s / R_s

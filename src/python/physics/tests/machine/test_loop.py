@@ -4,7 +4,7 @@ from __future__ import annotations
 import sys
 from fractions import Fraction as F
 
-from physics import labels as L, particles as P
+from physics import dictionary as L, particles as P
 from physics.machine import loop as Lp
 from physics.machine import tick
 

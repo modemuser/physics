@@ -177,8 +177,8 @@ def test_the_alphabet_is_born_on_the_storeys() -> None:
     the day daleth = 30 is E8's one clock; E9's null root delta holds the day and the year at once:
     sum delta_i = 30 = daleth and sum delta_i^2 = 120 = beth = 4 daleth; and 120 was born as |W(E4)| and is E8's
     positive roots."""
-    from physics import labels
-    u = {x.hebrew: x.ticks for x in labels.UNITS}
+    from physics import dictionary
+    u = {x.hebrew: x.ticks for x in dictionary.UNITS}
     assert u == {"ℵ": 1, "ℷ": 10, "ℸ": 30, "ℶ": 120}
     assert S.det_exact(0) == S.group_order(0) == u["ℵ"]
     assert S.positive_real_roots(1, 40) == 1

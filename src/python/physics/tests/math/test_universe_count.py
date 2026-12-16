@@ -6,7 +6,7 @@ Facts (guards, maths of the package's own objects):
   |W(E5)| = |W(D5)| = 2^4 5! = 16 x |W(E4)| = 16 beth;
   E12's light roots +-(n_j + e), n_j the four null links, e the 240 roots of E8: 1920 = 2 (n - 8) 240 at n = 12, all
   of norm 2; 480 (n - 8) at E_n;
-  <W^15, H^6> (the tick's clock of two, the hub-less turn's clock of five) has order 1920 and is the reflection group
+  <w^15, H^6> (the tick's clock of two, the hub-less turn's clock of five) has order 1920 and is the reflection group
   of a D5 inside E8: its 40-root orbit is a D5, it fixes the A3 beside it, and its orbits on the 240 are those of the
   parabolic W(E5);
   E8's own Coxeter element (eight reflections) cuts the 1920 light roots into 64 free rings of 30: 1920 = 4^3 daleth;
@@ -103,7 +103,7 @@ def test_e12_has_1920_light_roots() -> None:
 
 
 def test_the_mixed_clock_group_is_a_d5_reflection_group() -> None:
-    """<W^15, H^6> has order 1920; its orbit of 40 roots is a D5 (closed, 40 roots, its reflections generate the whole
+    """<w^15, H^6> has order 1920; its orbit of 40 roots is a D5 (closed, 40 roots, its reflections generate the whole
     group); it fixes a rank-3 space holding 12 roots (an A3); its orbits on the 240 are those of the parabolic W(E5):
     40 once, 16 eight times, 10 six times, 1 twelve times."""
     G = _mixed_clocks()
@@ -172,7 +172,7 @@ def test_the_sixteen_of_w_e5_are_the_hypercubes_corners() -> None:
     assert len(corners) * alphabet.BETH == 1920
 
 
-@expected_failure("no step forces it (run 2762): |W(D5)|, E12's 1920 light roots and <W^15, H^6> are 1920, the third "
+@expected_failure("no step forces it (run 2762): |W(D5)|, E12's 1920 light roots and <w^15, H^6> are 1920, the third "
                   "a D5 reflection group, but no action ties any of them to the Hubble sphere's count; best lead: the "
                   "light roots, 2 (n - 8) 240, one proton mass per light root times Dirac's count")
 def test_target_the_universe_count_is_a_count_of_the_structure() -> None:

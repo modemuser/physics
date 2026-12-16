@@ -1280,7 +1280,7 @@ def _make_defaults() -> dict[str, Setting]:
         Setting(
             name="universe_combinations",
             value=1920,
-            meaning="N alpha_G^2 = 1920: the universe's count over Dirac's machine count (run 2532, CRY-NEW-352; read from Planck's H0, 1919.8 +- 11.9; 8 x 240 = 16 x 120 = |W(D5)|, which one open; run 2762: <W^15, H^6> is the D5 of |W(E5)|, no group of 1920 has one orbit on E12's 1920 light roots, none forced; best lead the light roots, tests/math/test_universe_count.py)",
+            meaning="N alpha_G^2 = 1920: the universe's count over Dirac's machine count (run 2532, CRY-NEW-352; read from Planck's H0, 1919.8 +- 11.9; 8 x 240 = 16 x 120 = |W(D5)|, which one open; run 2762: <w^15, H^6> is the D5 of |W(E5)|, no group of 1920 has one orbit on E12's 1920 light roots, none forced; best lead the light roots, tests/math/test_universe_count.py)",
             kind="put in",
             used_by=("modem.modulation.tick_laws.universe_count", "observer.cosmos.count", "observer.cosmos.hubble"),
         ),

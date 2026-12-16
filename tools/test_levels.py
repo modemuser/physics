@@ -147,6 +147,30 @@ def test_every_level_line_states_why() -> None:
     assert not bad, bad
 
 
+def _pins_of(f: pathlib.Path) -> str | None:
+    import ast
+    for node in ast.parse(f.read_text(encoding="utf-8")).body:
+        if (isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name)
+                and node.targets[0].id == "PINS_OF" and isinstance(node.value, ast.Constant)):
+            return str(node.value.value)
+    return None
+
+
+def test_every_level_two_table_has_level_one_pins_and_every_pin_module_names_one() -> None:
+    # rule 6: a table that runs whole only at level 2 keeps fixed pins at level 1 (a module beside it whose PINS_OF names
+    # it), and a pin module names an existing level-2 table; the pins themselves are level 1
+    tests = ROOT / "src" / "python" / "physics" / "tests"
+    files = {f.stem: f for f in tests.rglob("test_*.py")}
+    two = {mod.rsplit(".", 1)[1] for mod, (lv, _why) in levels.declared(tests).items() if lv == 2}
+    pins = {stem: p for stem, f in files.items() if (p := _pins_of(f))}
+    bad = [f"{stem}: PINS_OF = {p!r} is not a level-2 module" for stem, p in sorted(pins.items()) if p not in two]
+    bad += [f"{stem}: a pin module stands at level 2" for stem in sorted(pins) if stem in two]
+    bad += [f"{stem}: pins {pins[stem]} from another folder" for stem in sorted(pins)
+            if pins[stem] in files and files[pins[stem]].parent != files[stem].parent]
+    bad += [f"{t}: level 2 with no pin module naming it" for t in sorted(two - set(pins.values()))]
+    assert not bad, bad
+
+
 def test_the_level_runner_writes_a_dated_summary() -> None:
     with tempfile.TemporaryDirectory() as d:
         out_dir = pathlib.Path(d)

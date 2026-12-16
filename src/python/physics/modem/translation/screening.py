@@ -292,21 +292,24 @@ def screening_tension_breakdown(
 
 
 
-def gravitational_coupling_read_by_the_proton(u, mu: float, pairs, w_mass: float) -> float:
+def gravitational_coupling_read_by_the_proton(u, mu: float, pairs, w_mass: float,
+                                              charge_squared: float | None = None) -> float:
     """alpha_G as the proton reads it (run 2760): the machine's alpha(u) 2^-120 (tick_laws.gravitational_coupling, exact)
     times the screening the proton's own charge adds over one full turn of the Mercator, read from the charge at rest:
         1/alpha(0) = the hinge's 1/alpha(u) read at mu the modem's way (inverse_alpha_at_zero_read_by_the_modem),
-        S = (1/3 pi) x 1 x 2 pi = 2/3   (one pair of unit charge squared, Mercator distance ln(mu'^2/m^2) = 2 pi),
+        S = (1/3 pi) x q^2 x 2 pi = 2/3 q^2   (one pair of charge squared q^2, Mercator distance ln(mu'^2/m^2) = 2 pi),
         alpha_G = alpha(u) 2^-120 x (1/alpha(0)) / (1/alpha(0) - S)   = 2^-127 (1 + 2 alpha(0)/3 + ...) at the hinge.
+    q^2 is the reader's charge squared, the proton's 1 unless given (run 2779 gives it the electron's root: also 1).
     The full turn and the unit charge are the reading of this run, chosen with 1 + 2 alpha/3 as a guide (not forced):
     ansatz: gravity_full_turn (a config Setting of kind 'ansatz')."""
     from physics.modem.modulation import tick_laws
     machine = tick_laws.gravitational_coupling(u)
     inv0 = inverse_alpha_at_zero_read_by_the_modem(1 / float(tick_laws.fine_structure(u)), mu, pairs, w_mass)
     unit = 1.0                                           # number: the proton's charge squared, one colourless pair
+    q2 = unit if charge_squared is None else float(charge_squared)
     from physics import config
     span = config.get("gravity_full_turn")              # ln(mu'^2/m^2): one full turn (an ansatz, config)
-    one_turn = modem_screening(math.exp(span / 2), [(unit, unit)])
+    one_turn = modem_screening(math.exp(span / 2), [(unit, q2)])
     return float(machine) * inv0 / (inv0 - one_turn)
 
 # ---------------------------------------------------------- one spin law on E8's gauge roots (run 2539)

@@ -309,6 +309,38 @@ def test_every_canvas_stands_still_for_a_reader_who_asks_for_less_motion() -> No
     assert not moving, f"still moving under prefers-reduced-motion: {moving}"
 
 
+_CANVAS_INK = ("(function(){return Array.from(document.querySelectorAll('canvas')).filter(function(c){"
+               "var r=c.getBoundingClientRect();return r.width>150&&r.height>40;}).map(function(c){"
+               "var d;try{d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;}catch(e){return [c.id,-1];}"
+               "var n=0,k=0;for(var i=3;i<d.length;i+=4*13){k++;if(d[i]>0)n++;}return [c.id||'canvas',n/k];});})()")
+
+
+def test_every_canvas_shows_its_drawing_for_a_reader_who_asks_for_less_motion() -> None:
+    """Standing still is not standing blank (17 Dec: "The visuals, the modem part is broken. I see nothing."): under
+    prefers-reduced-motion every drawing canvas on the canvas pages carries ink, at least half a per cent of its
+    pixels, before the reader presses play."""
+    if not BROWSER:
+        return
+    from check_site_nav import _cdp_session, _eval, _wait_ready
+    blank, checked = [], 0
+    with _cdp_session(SITE) as (cdp, base):
+        assert cdp is not None, base
+        cdp.call("Emulation.setEmulatedMedia", {"features": [{"name": "prefers-reduced-motion", "value": "reduce"}]})
+        for rel in CANVAS_PAGES:
+            if not os.path.isfile(os.path.join(SITE, rel)):
+                continue
+            cdp.call("Page.navigate", {"url": f"{base}/{rel}"})
+            time.sleep(0.3)
+            _wait_ready(cdp, settle=0.3)
+            time.sleep(1.0)
+            for cid, ink in _eval(cdp, _CANVAS_INK) or []:
+                checked += 1
+                if ink < 0.005:
+                    blank.append(f"{rel}#{cid}: {ink:.4f}")
+    assert checked >= 5, checked
+    assert not blank, f"blank under prefers-reduced-motion: {blank}"
+
+
 def test_axe_finds_no_serious_or_critical_violation_on_the_sample() -> str | None:
     if not BROWSER:
         return None

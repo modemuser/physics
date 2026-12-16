@@ -191,6 +191,10 @@
     x.strokeStyle = C.c2; x.lineWidth = 1.3; x.setLineDash([5, 4]); x.beginPath();
     for (let i = 0; i <= N; i += 2) { const A = axisPoint(i / PT, f, Rs), p = P([A[0], A[1] + (s <= 1 ? steady : 0), A[2]]); i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); }
     x.stroke(); x.setLineDash([]);
+    // the whole day's coil, faint, so the layer is never blank; the grown part is drawn over it
+    x.globalAlpha = 0.22; x.strokeStyle = C.fg; x.lineWidth = 1.6; x.beginPath();
+    for (let i = 0; i <= N; i++) { const p = pts[i]; i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); }
+    x.stroke(); x.globalAlpha = 1;
     x.strokeStyle = C.fg; x.lineWidth = 2.2; x.beginPath();
     for (let i = 0; i <= N; i++) { if (i / PT > tNow + 1e-9) break; const p = pts[i]; i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); }
     x.stroke();

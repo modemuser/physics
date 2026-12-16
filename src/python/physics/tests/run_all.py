@@ -53,6 +53,7 @@ from .machine import test_cpt_findings
 from .machine import test_ring_scale
 from .modem import test_fluid
 from .modem import test_meeting_fluid
+from .modem import test_meeting
 from .spacetime import test_walkers_fluid
 from .e8 import test_bulk_boundary
 from .e8 import test_honeycomb_in_e10
@@ -112,6 +113,7 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("machine/ring_scale", test_ring_scale),
     ("modem/fluid", test_fluid),
     ("modem/meeting fluid", test_meeting_fluid),
+    ("modem/meeting", test_meeting),
     ("spacetime/walkers fluid", test_walkers_fluid),
     ("thermo/ions and phonons", test_ions_and_phonons), ("spacetime/dark energy", test_dark_energy),
     ("spacetime/freeze-out", test_freeze_out), ("spacetime/first cascade", test_first_cascade),

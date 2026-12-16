@@ -38,35 +38,36 @@ from physics.modem import projection, two_pairs as TP
 from physics.nuclei import seesaws as S
 from physics.quantum import walk as W
 from physics.tests.targets import expected_failure, run_module
+from physics.modem import meeting_plate as MP
 
 N = 24                                                     # ticks forward, then back
 
 
-def _seen(p: E.Plate) -> tuple[Any, ...]:
+def _seen(p: MP.Plate) -> tuple[Any, ...]:
     """What the plate shows: every chronon's pixel and root, its hidden root and whether it is on."""
     return (p.pixels().tolist(), p.root.tolist(), None if p.hid is None else p.hid.tolist(),
             None if p.on is None else p.on.tolist())
 
 
-def _electron_and_positron() -> E.Plate:
+def _electron_and_positron() -> MP.Plate:
     """one electron and one positron on one pixel, meet = 'light' (annihilation in one event)"""
-    p = E.Plate(32, 'ii')
+    p = MP.Plate(32, 'ii')
     p.meet = 'light'
     e = E.roots_of('e', (0,))[0]
     p.add([(16, 16), (16, 16)], [e, int(E.NEG[e])])
     return p
 
 
-def _gas(meet: bool | str, n: int = 400, seed: int = 5) -> Callable[[], E.Plate]:
-    def make() -> E.Plate:
-        p = E.Plate(32, 'ii')
+def _gas(meet: bool | str, n: int = 400, seed: int = 5) -> Callable[[], MP.Plate]:
+    def make() -> MP.Plate:
+        p = MP.Plate(32, 'ii')
         p.meet = meet
         p.add_gas(n, seed=seed)
         return p
     return make
 
 
-def _hydrogen() -> E.Plate:
+def _hydrogen() -> MP.Plate:
     """the proton root and the electron root of two slots sharing one index, on one pixel, meet = 'fuse': the first
     such placement that fuses at the first tick (test_plate: 12 of 60 do)"""
     sl = S.all_slots()
@@ -74,10 +75,10 @@ def _hydrogen() -> E.Plate:
         for l in sl:
             if len(k & l) != 1:
                 continue
-            p = E.Plate(64, 'ii')
+            p = MP.Plate(64, 'ii')
             p.meet = 'fuse'
             p.add([(32, 32), (32, 32)], [e8.INDEX[tuple(S.proton(k))], e8.INDEX[tuple(S.electron(l))]])
-            q = E.Plate(64, 'ii')
+            q = MP.Plate(64, 'ii')
             q.meet = 'fuse'
             q.add(p.origin, p.root)
             q.step()
@@ -86,37 +87,37 @@ def _hydrogen() -> E.Plate:
     raise AssertionError('no hydrogen fuses at the first tick')
 
 
-BRIEF_PLATES: dict[str, Callable[[], E.Plate]] = {
+BRIEF_PLATES: dict[str, Callable[[], MP.Plate]] = {
     'an electron and a positron': _electron_and_positron,
     'a fusing gas': _gas('fuse', 1500, 3),
     'hydrogen at its first tick': _hydrogen,
 }
-REVERSED_PLATES: dict[str, Callable[[], E.Plate]] = {
+REVERSED_PLATES: dict[str, Callable[[], MP.Plate]] = {
     'an electron and a positron': _electron_and_positron,
     'a free gas': _gas(False),
     'a turning gas': _gas(True),
     'a gas annihilating to light': _gas('light', 3000),
 }
-ALL_PLATES: dict[str, Callable[[], E.Plate]] = {**BRIEF_PLATES, **REVERSED_PLATES, 'a gas passing the bit': _gas('pass')}
+ALL_PLATES: dict[str, Callable[[], MP.Plate]] = {**BRIEF_PLATES, **REVERSED_PLATES, 'a gas passing the bit': _gas('pass')}
 
 
-def _forward(make: Callable[[], E.Plate], n: int = N) -> E.Plate:
+def _forward(make: Callable[[], MP.Plate], n: int = N) -> MP.Plate:
     p = make()
     p.step(n)
     return p
 
 
-def _back(p: E.Plate, n: int = N) -> E.Plate:
+def _back(p: MP.Plate, n: int = N) -> MP.Plate:
     q = E.copy_plate(p)
     q.unstep(n)
     return q
 
 
-def _cp(p: E.Plate) -> E.Plate:
-    return E.conjugate(E.invert(p))
+def _cp(p: MP.Plate) -> MP.Plate:
+    return MP.conjugate(E.invert(p))
 
 
-def _runs_back_under(theta: Callable[[E.Plate], E.Plate], p: E.Plate, n: int = N) -> bool:
+def _runs_back_under(theta: Callable[[MP.Plate], MP.Plate], p: MP.Plate, n: int = N) -> bool:
     """theta(unstep^n S) == step^n theta(S): theta carries the run back into a run forward"""
     q = theta(p)
     q.step(n)
@@ -152,7 +153,7 @@ def test_target_running_back_is_the_antiparticle_on_every_root() -> None:
     found = False
     for sign in (1, -1):
         p = _forward(_gas(False))
-        if not _runs_back_under(lambda x: E.reverse(x, sign), p):
+        if not _runs_back_under(lambda x: MP.reverse(x, sign), p):
             continue
         m = E.REVERSE_ROOT[sign]
         found = found or all(
@@ -172,7 +173,7 @@ def test_target_every_meeting_runs_back() -> None:
     for name in ('a fusing gas', 'hydrogen at its first tick', 'a gas passing the bit'):
         p = _forward(ALL_PLATES[name])
         for sign in (1, -1):
-            assert _runs_back_under(lambda x: E.reverse(x, sign), p), (name, sign)
+            assert _runs_back_under(lambda x: MP.reverse(x, sign), p), (name, sign)
 
 
 # ------------------------------------------------------------------------------------------------ what the plate does
@@ -184,8 +185,8 @@ def test_the_plates_own_reversal() -> None:
     for name, make in REVERSED_PLATES.items():
         p = _forward(make)
         for sign in (1, -1):
-            assert _runs_back_under(lambda x: E.reverse(x, sign), p), (name, sign)
-            assert _seen(E.reverse(E.reverse(p, sign), sign)) == _seen(p), (name, sign)
+            assert _runs_back_under(lambda x: MP.reverse(x, sign), p), (name, sign)
+            assert _seen(MP.reverse(MP.reverse(p, sign), sign)) == _seen(p), (name, sign)
 
 
 def test_the_electron_runs_back_as_the_positron() -> None:
@@ -200,7 +201,7 @@ def test_the_electron_runs_back_as_the_positron() -> None:
     for _ in range(N):
         p.step()
         met += p.met[0]
-    assert met == 1 and _runs_back_under(lambda x: E.reverse(x, 1), p)
+    assert met == 1 and _runs_back_under(lambda x: MP.reverse(x, 1), p)
 
 
 def test_only_two_inverters_meet_the_hop() -> None:
@@ -227,14 +228,14 @@ def test_c_and_p_are_involutions_and_keep_the_counts() -> None:
     for name, make in ALL_PLATES.items():
         p = _forward(make)
         hidden = 0 if p.on is None else int((~p.on).sum())
-        for f in (E.conjugate, E.invert, lambda x: E.reverse(x, 1), lambda x: E.reverse(x, -1)):
+        for f in (MP.conjugate, E.invert, lambda x: MP.reverse(x, 1), lambda x: MP.reverse(x, -1)):
             q = f(p)
             assert len(q.root) == len(p.root) and (0 if q.on is None else int((~q.on).sum())) == hidden, name
-            if f in (E.conjugate, E.invert):
+            if f in (MP.conjugate, E.invert):
                 assert _seen(f(q)) == _seen(p), name
 
 
-def _root_sum(p: E.Plate) -> np.ndarray:
+def _root_sum(p: MP.Plate) -> np.ndarray:
     on = np.ones(len(p.root), dtype=bool) if p.on is None else p.on
     return E.R[E.at_tick_zero_arr(p.root[on], p.t)].sum(0)
 
@@ -246,11 +247,11 @@ def test_what_c_p_and_the_reversal_do_to_the_sums() -> None:
     for name, make in ALL_PLATES.items():
         p = _forward(make)
         r, links = _root_sum(p), p.c.sum(0)
-        assert (_root_sum(E.conjugate(p)) == -r).all() and (E.conjugate(p).c.sum(0) == links).all(), name
+        assert (_root_sum(MP.conjugate(p)) == -r).all() and (MP.conjugate(p).c.sum(0) == links).all(), name
         assert (_root_sum(E.invert(p)) == r).all() and (E.invert(p).c.sum(0) == -links).all(), name
         if p.meet in (False, 'fuse'):                                  # no meeting at the boundary to account for
             for sign in (1, -1):
-                q = E.reverse(p, sign)
+                q = MP.reverse(p, sign)
                 assert (_root_sum(q) == (sign * E.INVERTER) @ r).all(), name
                 assert (q.c.sum(0) == sign * links[::-1]).all(), name
 
@@ -269,7 +270,7 @@ def test_cp_is_a_symmetry_of_every_meeting() -> None:
     p = _forward(_gas(False), 7)
     q = E.copy_plate(p)
     q.step(N)
-    for f in (E.conjugate, E.invert):
+    for f in (MP.conjugate, E.invert):
         x = f(p)
         x.step(N)
         assert _seen(f(q)) != _seen(x)
@@ -367,7 +368,7 @@ def test_target_a_particle_and_its_antiparticle_run_alike() -> None:
     within the pbar/p charge-to-mass ratio's error."""
     worst = 0.0
     for i in range(240):
-        a, b = E.Plate(64, 'ii'), E.Plate(64, 'ii')
+        a, b = MP.Plate(64, 'ii'), MP.Plate(64, 'ii')
         a.add([(0, 0)], [i])
         b.add([(0, 0)], [int(E.NEG[i])])
         for _ in range(60):
@@ -411,7 +412,7 @@ def test_target_t_is_broken_as_much_as_cp() -> None:
         x = _cp(p)
         x.step(N)
         cp = _seen(_cp(q)) == _seen(x)
-        t = _runs_back_under(lambda y: E.reverse(y, 1), _forward(make))
+        t = _runs_back_under(lambda y: MP.reverse(y, 1), _forward(make))
         assert cp == t, name
 
 

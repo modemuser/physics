@@ -18,6 +18,7 @@ from physics.modem.places import Places
 from physics.nuclei import seesaws as S
 from physics.observer import Observer, screen_boost
 from physics.universe import Universe
+from physics.modem import meeting_plate as MP
 
 SLOTS = S.all_slots()
 QQQ = next(i for i, t in enumerate(S.quark_triples(SLOTS[0], "p")) if all(P.particle(q).name == "Q" for q in t))
@@ -56,7 +57,7 @@ def test_the_worlds_tick_is_e12s_tick_and_the_plates_hop() -> None:
     m = w.world
     assert sorted(Counter(m.bit(c.root) for c in m.chronons).items()) == [(-2, 1), (-1, 56), (0, 126), (1, 56), (2, 1)]
     assert all(m.bit(Root(r)) == int(E.HOP[i]) for i, r in enumerate(e8.ROOTS))
-    p = E.Plate(64, 'ii')
+    p = MP.Plate(64, 'ii')
     p.add([(0, 0)] * 240, list(range(240)))
     for _ in range(YEAR):
         w.step()

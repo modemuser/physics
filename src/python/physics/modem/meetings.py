@@ -50,6 +50,7 @@ from numpy.typing import NDArray
 from physics.counts import DAY, ROOT_COUNT
 from physics.cache import freeze
 from physics.machine import plate as E
+from physics.modem import meeting_plate as MP
 
 _SIDE = 256                     # number: the side of the plates target 3 is tried on, wide enough that nothing wraps in a day
 _MID = _SIDE // 2
@@ -280,7 +281,7 @@ def binds_and_splits(m: Meeting, hydrogens: list[tuple[int, int]], ticks: int = 
 def _fusing_hydrogen(meet: str, hydrogens: list[tuple[int, int]]) -> tuple[int, int]:
     """The first hydrogen that fuses at its first tick under the plate's fusion (test_cpt's hydrogen)."""
     for p, e in hydrogens:
-        q = (E.BothWaysPlate if meet == 'fuse_both' else E.Plate)(_SIDE, 'ii')
+        q = (MP.BothWaysPlate if meet == 'fuse_both' else MP.Plate)(_SIDE, 'ii')
         q.meet = meet
         q.add([(_MID, _MID), (_MID, _MID)], [p, e])
         q.step()
@@ -294,7 +295,7 @@ def fusion_binds_and_splits(meet: str, hydrogens: list[tuple[int, int]], ticks: 
     for `ticks` ticks alone; with a light landing on the fused chronon's pixel at tick `arrive`, the light is absorbed
     and the two part (both shown, on two pixels) within the day."""
     p, e = _fusing_hydrogen(meet, hydrogens)
-    cls = E.BothWaysPlate if meet == 'fuse_both' else E.Plate
+    cls = MP.BothWaysPlate if meet == 'fuse_both' else MP.Plate
 
     def plate(with_light: tuple[int, int] | None) -> Any:
         q = cls(_SIDE, 'ii')

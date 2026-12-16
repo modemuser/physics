@@ -8,6 +8,7 @@ from physics import e8, particles as P
 from physics.bus import MeetFrame
 from physics.e8 import Root
 from physics.machine import reflect as F, tick, world
+from physics.modem import world_meetings as WM
 
 ROOTS = F._ROOTS
 
@@ -81,7 +82,7 @@ def test_the_world_reflects_when_one_elastic_hand_over_exists_and_unsteps() -> N
     ia, ib = w.add([pair[0]], "light")[0], w.add([pair[1]], "body")[0]
     w.tick()
     a, b = w.chronons[ia].root, w.chronons[ib].root
-    ev = w.meet(MeetFrame(w.t, (ia, ib)))
+    ev = WM.meet(w, MeetFrame(w.t, (ia, ib)))
     assert ev is not None and ev.kind == "reflect"
     a2, b2 = w.chronons[ia].root, w.chronons[ib].root
     assert a2 + b2 == a + b and (a2, b2) != (a, b)

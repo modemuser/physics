@@ -37,6 +37,7 @@ import numpy as np
 
 from physics import e8, particles as P
 from physics.machine import plate as E, signs, tick
+from physics.modem import meeting_plate as MP
 from physics.tests.targets import expected_failure, run_module
 
 PLATE_SOURCE = Path(E.__file__)
@@ -272,9 +273,9 @@ def _odd_tables() -> dict[str, np.ndarray]:
     return {'the plate\'s': E._SIGN.copy(), 'neutral pairs flipped': flip, 'all flipped': -E._SIGN}
 
 
-def _gas() -> E.Plate:
+def _gas() -> MP.Plate:
     """1500 pairs a, -a each on one pixel, and 3000 chronons at random, meet = 'light'"""
-    p = E.Plate(32, 'ii')
+    p = MP.Plate(32, 'ii')
     p.meet = 'light'
     rng = np.random.default_rng(5)
     pix, r = rng.integers(0, 32, (1500, 2)), rng.integers(0, 240, 1500)
@@ -283,16 +284,16 @@ def _gas() -> E.Plate:
     return p
 
 
-def _neutral_pair() -> E.Plate:
+def _neutral_pair() -> MP.Plate:
     """a neutral gluon root and its opposite on one pixel, meet = 'light' (they annihilate at once)"""
-    p = E.Plate(32, 'ii')
+    p = MP.Plate(32, 'ii')
     p.meet = 'light'
     a = E.roots_of('gluon')[0]
     p.add([(16, 16), (16, 16)], [a, int(E.NEG[a])])
     return p
 
 
-def _history(make: Callable[[], E.Plate], table: np.ndarray, n: int = N) -> list[tuple[Any, ...]]:
+def _history(make: Callable[[], MP.Plate], table: np.ndarray, n: int = N) -> list[tuple[Any, ...]]:
     with sign_table(table):
         p, out = make(), []
         for _ in range(n):
@@ -335,16 +336,16 @@ def test_the_choice_is_seen_only_in_the_link_places_of_the_two_that_meet() -> No
 
 # ------------------------------------------------------------------------------------------------ CP
 
-def _cp_from_the_start(make: Callable[[], E.Plate], table: np.ndarray) -> bool:
+def _cp_from_the_start(make: Callable[[], MP.Plate], table: np.ndarray) -> bool:
     """CP(step^n S) == step^n CP(S), S taken before its first meeting, so the start's hidden lights come from the
     table on both sides."""
     with sign_table(table):
         p = make()
         q = E.copy_plate(p)
         q.step(N)
-        x = E.conjugate(E.invert(p))
+        x = MP.conjugate(E.invert(p))
         x.step(N)
-        y = E.conjugate(E.invert(q))
+        y = MP.conjugate(E.invert(q))
         return (x.pixels().tolist(), x.root.tolist(), x.hid.tolist()) == (y.pixels().tolist(), y.root.tolist(), y.hid.tolist())
 
 

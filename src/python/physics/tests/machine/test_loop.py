@@ -7,6 +7,7 @@ from fractions import Fraction as F
 from physics import dictionary as L, particles as P
 from physics.machine import loop as Lp
 from physics.machine import tick
+from physics.modem import meeting_plate as MP
 
 SLOW: list[str] = []
 
@@ -68,9 +69,8 @@ def test_the_plate_runs_in_the_loop() -> None:
     """The plate (machine.plate, the hop along the four links) is an engine of the loop: three quark roots on one pixel
     read the same colour hour by hour as the same roots ticking at no place (the hop moves places, not roots)."""
     from physics import e8
-    from physics.machine import plate as Pl
     qs = [next(tuple(int(x) for x in p.root) for p in P.all_particles() if p.name == n) for n in ("u", "u^c", "d")]
-    pl = Pl.Plate(L=32)
+    pl = MP.Plate(L=32)
     pl.add([[16, 16]] * 3, [e8.INDEX[q] for q in qs])
     a = Lp.Loop(pl, [Lp.Mean("hour", Lp.HOUR, f=L.plate_colour)]).run(tick.DAY)
     b = Lp.Loop(Lp.Roots(qs), [Lp.Mean("hour", Lp.HOUR, f=L.colour)]).run(tick.DAY)
@@ -84,7 +84,6 @@ def test_meetings_on_one_pixel_do_not_hold_a_nucleon() -> None:
     once apart the three never meet again."""
     import numpy as np
     from physics import e8
-    from physics.machine import plate as Pl
     from physics.nuclei import seesaws as S
     proton = S.proton(S.all_slots()[0])
     col = [x for x in P.all_particles() if x.name != "gluon" and L.hour_pair(tuple(x.root)) != (0, 0)]
@@ -93,12 +92,12 @@ def test_meetings_on_one_pixel_do_not_hold_a_nucleon() -> None:
     t3 = next((a, b, c) for a in up for b in up if b > a for c in dn
               if tuple(x + y + z for x, y, z in zip(a, b, c)) == tuple(proton))
 
-    def spread(pl: Pl.Plate) -> int:
+    def spread(pl: MP.Plate) -> int:
         c = pl.places().astype(int)
         return max(int(np.abs(c[i] - c[j]).sum()) for i in range(3) for j in range(i + 1, 3))
 
     for meet in (False, True, "pass", "fuse"):
-        pl = Pl.Plate(L=512)
+        pl = MP.Plate(L=512)
         pl.add([[256, 256], [257, 256], [256, 257]], [e8.INDEX[q] for q in t3])
         pl.meet = meet
         lp = Lp.Loop(pl, [Lp.Snapshot("spread", Lp.YEAR, f=spread)]).run(4 * Lp.YEAR)
@@ -141,16 +140,16 @@ def test_on_the_holon_net_the_left_handed_proton_moves_as_one() -> None:
 
 
 def test_meetings_on_the_holon_net_do_not_hold_the_mixed_triples() -> None:
-    """Run 2410 (CRY-NEW-203): meetings on the holon net (machine.holons.HolonNet, meet = reflect or pass, on one holon or
+    """Run 2410 (CRY-NEW-203): meetings on the holon net (modem.holon_meetings.HolonNet, meet = reflect or pass, on one holon or
     across an edge) hold none of the 72 mixed-hand proton triples (Q d u, X u u); across an edge they fire, they do
     not bind. One setting is tested here, the one with most meetings in the run (edge, reflect, signed)."""
-    from physics.machine import holons as H
+    from physics.modem import holon_meetings as HM
     names = {tuple(int(v) for v in x.root): x.name for x in P.all_particles()}
     mixed = [t for t in _proton_triples() if tuple(sorted(names[q] for q in t)) != ("Q", "Q", "Q")]
     assert len(mixed) == 72
     held, met = 0, 0
     for t3 in mixed:
-        net = H.HolonNet(t3, rule="signed", meet="reflect", where="edge")
+        net = HM.HolonNet(t3, rule="signed", meet="reflect", where="edge")
         lp = Lp.Loop(net, [Lp.Snapshot("s", Lp.DAY, f=lambda e: e.spread())]).run(4 * Lp.YEAR)
         s = [v for _, v in lp.reading("s")]
         held += s[-1] <= max(s[:4])

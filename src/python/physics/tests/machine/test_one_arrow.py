@@ -37,6 +37,7 @@ from physics.machine.loop import DAY
 from physics.tests.machine import test_cpt as CPT
 from physics.tests.targets import expected_failure, run_module
 from physics.universe import Universe
+from physics.modem import meeting_plate as MP
 
 N = 30                       # ticks each way: a day
 L = 64
@@ -45,32 +46,32 @@ BOTH = ('pass_both', 'fuse_both')
 EVERY = (True, 'pass', 'fuse', 'light', 'pass_both', 'fuse_both')
 
 
-def _source(meet: bool | str) -> E.Plate:
+def _source(meet: bool | str) -> MP.Plate:
     """the source at the centre: all 240 roots on one pixel; the rules of run 2719 on a BothWaysPlate (it runs the
     plate's own rules unchanged)"""
-    p = E.BothWaysPlate(L, 'ii')
+    p = MP.BothWaysPlate(L, 'ii')
     p.meet = meet
     p.add_source(CENTRE)
     return p
 
 
-def _high(meet: bool | str, seed: int = 11) -> E.Plate:
+def _high(meet: bool | str, seed: int = 11) -> MP.Plate:
     """a high start: 240 chronons at random pixels and roots"""
-    p = E.BothWaysPlate(L, 'ii')
+    p = MP.BothWaysPlate(L, 'ii')
     p.meet = meet
     p.add_gas(240, seed=seed)
     return p
 
 
-def _counts(make: Callable[[], E.Plate], n: int = N) -> dict[int, tuple[int, float]]:
+def _counts(make: Callable[[], MP.Plate], n: int = N) -> dict[int, tuple[int, float]]:
     """(K, H) at every t in [-n, n]: forward by step, backward by unstep, both from the start"""
     out: dict[int, tuple[int, float]] = {}
     for direction in (1, -1):
         p = make()
-        out[0] = (E.occupied_pixels(p), E.occupation_entropy(p))
+        out[0] = (MP.occupied_pixels(p), MP.occupation_entropy(p))
         for k in range(1, n + 1):
             p.step() if direction > 0 else p.unstep()
-            out[direction * k] = (E.occupied_pixels(p), E.occupation_entropy(p))
+            out[direction * k] = (MP.occupied_pixels(p), MP.occupation_entropy(p))
     return out
 
 
@@ -97,13 +98,13 @@ def test_target_loschmidt_the_reversed_state_runs_back_to_the_start() -> None:
         s0 = _source(meet)
         p = E.copy_plate(s0)
         p.step(N)
-        grown = E.occupied_pixels(p)
-        q = E.reverse_both(p)
-        ks = [E.occupied_pixels(q)]
+        grown = MP.occupied_pixels(p)
+        q = MP.reverse_both(p)
+        ks = [MP.occupied_pixels(q)]
         for _ in range(N):
             q.step()
-            ks.append(E.occupied_pixels(q))
-        back = E.reverse_both(q)
+            ks.append(MP.occupied_pixels(q))
+        back = MP.reverse_both(q)
         assert CPT._seen(back)[:2] == CPT._seen(s0)[:2] and back.t == s0.t, meet
         assert ks[0] == grown and ks[-1] == 1 and grown > 1, meet
 
@@ -121,10 +122,10 @@ def test_the_counts_are_symmetric_about_the_start() -> None:
     for meet in BOTH:
         c = _counts(lambda: _source(meet))
         assert all(c[-t][0] == c[t][0] and abs(c[-t][1] - c[t][1]) < 1e-12 for t in range(N + 1)), meet
-        q = E.reverse_both(_source(meet))
+        q = MP.reverse_both(_source(meet))
         for t in range(1, N + 1):
             q.step()
-            assert E.occupied_pixels(q) == c[-t][0], (meet, t)
+            assert MP.occupied_pixels(q) == c[-t][0], (meet, t)
 
 
 def test_the_counts_are_symmetric_with_the_boundary_meeting() -> None:
@@ -132,14 +133,14 @@ def test_the_counts_are_symmetric_with_the_boundary_meeting() -> None:
     going back (Theta = Theta_0 M, 2719). With the meeting applied to the state run back, the counts are those of the
     run forward from the start and of the run forward from Theta S0, at every t in [1, 30], K and H."""
     for meet in BOTH:
-        f, back, q = _source(meet), _source(meet), E.reverse_both(_source(meet))
+        f, back, q = _source(meet), _source(meet), MP.reverse_both(_source(meet))
         for t in range(1, N + 1):
             f.step()
             back.unstep()
             q.step()
             m = E.copy_plate(back)
             m._meeting(False)
-            kh = [(E.occupied_pixels(x), E.occupation_entropy(x)) for x in (f, m, q)]
+            kh = [(MP.occupied_pixels(x), MP.occupation_entropy(x)) for x in (f, m, q)]
             assert kh[0][0] == kh[1][0] == kh[2][0], (meet, t)
             assert abs(kh[0][1] - kh[1][1]) < 1e-12 and abs(kh[0][1] - kh[2][1]) < 1e-12, (meet, t)
 
@@ -153,7 +154,7 @@ def test_target_poincare_the_free_hop_returns_at_sixty() -> None:
     ks = []
     for _ in range(3 * 60):
         p.step()
-        ks.append(E.occupied_pixels(p))
+        ks.append(MP.occupied_pixels(p))
     assert (E.TICK_PERM[np.arange(240)] != np.arange(240)).any()
     assert ks[59] == ks[119] == ks[179] == 5
     assert (p.root == np.arange(240)).all()
@@ -169,11 +170,11 @@ def test_target_boltzmann_the_count_approaches_equilibrium() -> None:
     equilibrium value and stays near it: K at the whole periods 60, 120, 180 from the source comes within ten per cent
     of the count of a high start (240 chronons at random on the plate), for both rules that run back exactly."""
     for meet in BOTH:
-        k_high = E.occupied_pixels(_high(meet))
+        k_high = MP.occupied_pixels(_high(meet))
         p = _source(meet)
         for k in range(1, 4):
             p.step(60)
-            assert E.occupied_pixels(p) >= 0.9 * k_high, (meet, k)
+            assert MP.occupied_pixels(p) >= 0.9 * k_high, (meet, k)
 
 
 def test_a_high_start_has_no_arrow() -> None:
@@ -189,12 +190,12 @@ def test_the_counts_on_the_start() -> None:
     """The counts themselves: K and H of the source, of two chronons on two pixels (H = ln 2) and of a plate whose
     chronons are all hidden but one."""
     p = _source(False)
-    assert E.occupied_pixels(p) == 1 and E.occupation_entropy(p) == 0.0
-    q = E.Plate(8, 'ii')
+    assert MP.occupied_pixels(p) == 1 and MP.occupation_entropy(p) == 0.0
+    q = MP.Plate(8, 'ii')
     q.add([(1, 1), (2, 2)], [0, 1])
-    assert E.occupied_pixels(q) == 2 and abs(E.occupation_entropy(q) - math.log(2)) < 1e-15
+    assert MP.occupied_pixels(q) == 2 and abs(MP.occupation_entropy(q) - math.log(2)) < 1e-15
     q.on = np.array([True, False])
-    assert E.occupied_pixels(q) == 1 and E.occupation_entropy(q) == 0.0
+    assert MP.occupied_pixels(q) == 1 and MP.occupation_entropy(q) == 0.0
 
 
 # ------------------------------------------------------------------------------------------------ 2. the wall
@@ -215,8 +216,8 @@ def _wall_run(meeting: str) -> tuple[list[int], int]:
     """The machine run forward a day unread, then back to its start one tick at a time with both observers looking at
     every tick, then forward a day again, looking at every tick: the mark count after every operation, and how many
     marks were written while the machine ran back."""
-    from physics.machine import world
-    assert meeting in world.MEETINGS
+    from physics.modem import world_meetings as WM
+    assert meeting in WM.MEETINGS
     u = _pair_that_meets(meeting)
     counts = [len(u.modem.marks)]
     seen = list(u.modem.marks)
@@ -242,10 +243,10 @@ def _wall_run(meeting: str) -> tuple[list[int], int]:
 def test_target_the_wall_only_adds() -> None:
     """The target (Hawking's area theorem 1971 in the wall's form, the package's premise P4: the record of a horizon
     never decreases): the modem's mark count never decreases under the one rule that writes to it (a look that reads
-    a meeting), with the machine run forward and run back, for every meeting rule of machine.world; and the wall adds
-    whichever way the machine runs: marks are written while the machine runs back."""
-    from physics.machine import world
-    for meeting in world.MEETINGS:
+    a meeting), with the machine run forward and run back, for every meeting rule of modem.world_meetings; and the wall
+    adds whichever way the machine runs: marks are written while the machine runs back."""
+    from physics.modem import world_meetings as WM
+    for meeting in WM.MEETINGS:
         counts, written_back = _wall_run(meeting)
         assert all(b >= a for a, b in zip(counts, counts[1:])), meeting
         assert written_back > 0, meeting
@@ -314,10 +315,10 @@ def _baryons_from_the_source(meet: bool | str, n: int = N) -> list[F]:
     out = []
     for direction in (1, -1):
         p = _source(meet)
-        out.append(E.baryon_number(p))
+        out.append(MP.baryon_number(p))
         for _ in range(n):
             p.step() if direction > 0 else p.unstep()
-            out.append(E.baryon_number(p))
+            out.append(MP.baryon_number(p))
     return out
 
 
@@ -336,7 +337,7 @@ def test_target_the_matter_excess() -> None:
     for meet in EVERY:
         p = _source(meet)
         p.step(N)
-        got.append(E.baryon_to_photon(p))
+        got.append(MP.baryon_to_photon(p))
     assert any(abs(g - eta) < 3 * err for g in got)
 
 
@@ -354,13 +355,13 @@ def test_which_meetings_break_baryon_number() -> None:
     and annihilation to light keep it."""
     broken = set()
     for meet in EVERY:
-        p = E.BothWaysPlate(32, 'ii')
+        p = MP.BothWaysPlate(32, 'ii')
         p.meet = meet
         p.add_gas(3000 if meet == 'light' else 400, seed=5)
-        b0 = E.baryon_number(p)
+        b0 = MP.baryon_number(p)
         for _ in range(24):
             p.step()
-            if E.baryon_number(p) != b0:
+            if MP.baryon_number(p) != b0:
                 broken.add(meet)
     assert broken == {True, 'pass', 'pass_both'}
 
@@ -368,9 +369,9 @@ def test_which_meetings_break_baryon_number() -> None:
 def test_c_alone_is_broken_by_the_hop_and_cp_is_kept() -> None:
     """C alone is no symmetry of the step (g(-a) = -g(a): every move reversed unless P comes with it); CP is
     (run 2718): on a free gas, C(step^n S) and step^n C(S) differ on most chronons, CP(step^n S) and step^n CP(S) on none."""
-    p = E.Plate(32, 'ii')
+    p = MP.Plate(32, 'ii')
     p.add_gas(400, seed=5)
-    for x, want_equal in ((E.conjugate, False), (CPT._cp, True)):
+    for x, want_equal in ((MP.conjugate, False), (CPT._cp, True)):
         a = E.copy_plate(p)
         a.step(N)
         b = x(p)

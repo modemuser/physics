@@ -58,6 +58,7 @@ from physics import config
 from physics.bus import BondFrame, MeetFrame
 from physics.machine.world import World
 from physics.modem import links as L
+from physics.modem import world_meetings as WM
 
 
 _E = tuple(tuple(int(k == j) for k in range(4)) for j in range(4))     # link j as a step
@@ -204,15 +205,18 @@ class Places:
                 if len(ps) < 2:
                     continue
                 if found:
-                    # the found rule (run 2731): a meeting is read, not merged; the places go on by their own bits
-                    self.world.meet(MeetFrame(self.t, tuple(i for q in ps for i in self.alive(q))))
+                    # the found rule (run 2731): a meeting is read, not merged; the places go on by their own bits.
+                    # A fusion by the bracket (run 2743) ends the one the sum leaves behind
+                    ev = WM.meet(self.world, MeetFrame(self.t, tuple(i for q in ps for i in self.alive(q))))
+                    if ev is not None:
+                        died += ev.died
                     continue
                 keep, mine = ps[0], []
                 for other in ps[1:]:
                     mine.append((keep.id, other.id, len(other.members)))
                     keep.members += other.members
                     other.merged_into, other.merged_at = keep.id, self.t
-                ev = self.world.meet(MeetFrame(self.t, tuple(self.alive(keep))))
+                ev = WM.meet(self.world, MeetFrame(self.t, tuple(self.alive(keep))))
                 if ev is not None and ev.kind in ("reflect", "recoil", "radiate"):
                     # the two go on as two places at the point where they met (run 2446). A reflection reverses a
                     # light's heading; two opposites radiate as two lights back to back, e_j and P e_j (run 2448)
@@ -242,7 +246,7 @@ class Places:
             return
         if len(ps) != 2:
             return
-        ev = self.world.meet(MeetFrame(self.t, tuple(i for q in ps for i in self.alive(q))))
+        ev = WM.meet(self.world, MeetFrame(self.t, tuple(i for q in ps for i in self.alive(q))))
         if ev is not None and ev.kind in ("reflect", "recoil", "radiate"):
             self._turn(ev, ps, j, turned)
             return

@@ -36,17 +36,18 @@ from physics.data import pdg
 from physics.machine import plate as E, tick
 from physics.tests.machine import test_cpt as CPT
 from physics.tests.targets import expected_failure, run_module
+from physics.modem import meeting_plate as MP
 
 N = 24
 
 
-def _seen(p: E.Plate) -> tuple[Any, ...]:
+def _seen(p: MP.Plate) -> tuple[Any, ...]:
     """What the plate shows, and for the plate that fuses both ways its stack of fusions."""
     return CPT._seen(p) + (None if getattr(p, 'top', None) is None else p.top.tolist(),           # type: ignore[union-attr]
                            None if getattr(p, 'below', None) is None else p.below.tolist())       # type: ignore[union-attr]
 
 
-def _differ(p: E.Plate, q: E.Plate) -> F:
+def _differ(p: MP.Plate, q: MP.Plate) -> F:
     """The share of chronons whose pixel, root, hidden root or being shown differ between p and q."""
     pa, pb = p.pixels(), q.pixels()
     d = (pa != pb).any(1) | (p.root != q.root)
@@ -57,8 +58,8 @@ def _differ(p: E.Plate, q: E.Plate) -> F:
     return F(int(d.sum()), len(d))
 
 
-def _gas(meet: bool | str, n: int, seed: int, cls: type = E.Plate) -> Callable[[], E.Plate]:
-    def make() -> E.Plate:
+def _gas(meet: bool | str, n: int, seed: int, cls: type = MP.Plate) -> Callable[[], MP.Plate]:
+    def make() -> MP.Plate:
         p = cls(32, 'ii')
         p.meet = meet
         p.add_gas(n, seed=seed)
@@ -66,8 +67,8 @@ def _gas(meet: bool | str, n: int, seed: int, cls: type = E.Plate) -> Callable[[
     return make
 
 
-def _hydrogen(cls: type = E.Plate, meet: str = 'fuse') -> Callable[[], E.Plate]:
-    def make() -> E.Plate:
+def _hydrogen(cls: type = MP.Plate, meet: str = 'fuse') -> Callable[[], MP.Plate]:
+    def make() -> MP.Plate:
         h = CPT._hydrogen()
         p = cls(h.L, h.layout)
         p.meet = meet
@@ -76,22 +77,22 @@ def _hydrogen(cls: type = E.Plate, meet: str = 'fuse') -> Callable[[], E.Plate]:
     return make
 
 
-OLD: dict[str, dict[str, Callable[[], E.Plate]]] = {
+OLD: dict[str, dict[str, Callable[[], MP.Plate]]] = {
     'fusion': {'a fusing gas': _gas('fuse', 1500, 3), 'hydrogen at its first tick': _hydrogen()},
     'passing': {'a gas passing the bit': _gas('pass', 400, 5)},
 }
-BOTH: dict[str, dict[str, Callable[[], E.Plate]]] = {
-    'fusion both ways': {'a fusing gas': _gas('fuse_both', 1500, 3, E.BothWaysPlate),
-                         'hydrogen at its first tick': _hydrogen(E.BothWaysPlate, 'fuse_both')},
-    'passing at the boundary': {'a gas passing the bit': _gas('pass_both', 400, 5, E.BothWaysPlate)},
+BOTH: dict[str, dict[str, Callable[[], MP.Plate]]] = {
+    'fusion both ways': {'a fusing gas': _gas('fuse_both', 1500, 3, MP.BothWaysPlate),
+                         'hydrogen at its first tick': _hydrogen(MP.BothWaysPlate, 'fuse_both')},
+    'passing at the boundary': {'a gas passing the bit': _gas('pass_both', 400, 5, MP.BothWaysPlate)},
 }
 
 
-def _reversal(p: E.Plate, sign: int) -> E.Plate:
-    return E.reverse_both(p, sign) if isinstance(p, E.BothWaysPlate) else E.reverse(p, sign)
+def _reversal(p: MP.Plate, sign: int) -> MP.Plate:
+    return MP.reverse_both(p, sign) if isinstance(p, MP.BothWaysPlate) else MP.reverse(p, sign)
 
 
-def t_share(make: Callable[[], E.Plate], sign: int = 1, n: int = N) -> F:
+def t_share(make: Callable[[], MP.Plate], sign: int = 1, n: int = N) -> F:
     """T broken on the plate: the share of chronons that differ between Theta(unstep^n S) and step^n Theta(S)."""
     p = CPT._forward(make, n)
     q = _reversal(p, sign)
@@ -99,7 +100,7 @@ def t_share(make: Callable[[], E.Plate], sign: int = 1, n: int = N) -> F:
     return _differ(_reversal(CPT._back(p, n), sign), q)
 
 
-def cp_share(make: Callable[[], E.Plate], n: int = N) -> F:
+def cp_share(make: Callable[[], MP.Plate], n: int = N) -> F:
     """CP broken on the plate: the share of chronons that differ between CP(step^n S) and step^n CP(S)."""
     p = CPT._forward(make, 7)
     q = E.copy_plate(p)
@@ -109,7 +110,7 @@ def cp_share(make: Callable[[], E.Plate], n: int = N) -> F:
     return _differ(CPT._cp(q), x)
 
 
-def cpt_share(make: Callable[[], E.Plate], sign: int = 1, n: int = N) -> F:
+def cpt_share(make: Callable[[], MP.Plate], sign: int = 1, n: int = N) -> F:
     """CPT broken on the plate: the share of chronons that differ between CP Theta(unstep^n S) and step^n CP Theta(S)."""
     p = CPT._forward(make, n)
     q = CPT._cp(_reversal(p, sign))
@@ -145,7 +146,7 @@ def test_target_cpt_holds_for_passing() -> None:
         for sign in (1, -1):
             assert cpt_share(make, sign) == 0, name
             assert t_share(make, sign) == cp_share(make), name
-    assert E.pair_rule_defect('pass', 'T') == E.pair_rule_defect('pass', 'CP')
+    assert MP.pair_rule_defect('pass', 'T') == MP.pair_rule_defect('pass', 'CP')
 
 
 def test_target_cpt_holds_for_fusion_both_ways() -> None:
@@ -167,7 +168,7 @@ def test_target_cpt_holds_for_passing_at_the_boundary() -> None:
         for sign in (1, -1):
             assert cpt_share(make, sign) == 0 and t_share(make, sign) == 0, name
         assert cp_share(make) == 0, name
-    assert E.pair_rule_defect('pass_both', 'T') == E.pair_rule_defect('pass_both', 'CP') == 0
+    assert MP.pair_rule_defect('pass_both', 'T') == MP.pair_rule_defect('pass_both', 'CP') == 0
 
 
 @expected_failure("C = -1 is central in W(E8): every meeting built from E8's reflections, sums and conditions even in "
@@ -180,7 +181,7 @@ def test_target_cp_is_broken() -> None:
     eps = pdg.value('S013EP')
     assert eps.error_positive is not None and eps.value > 5 * eps.error_positive        # the target holds
     shares = [cp_share(make) for rules in (OLD, BOTH) for plates in rules.values() for make in plates.values()]
-    rules = [E.pair_rule_defect(r, 'CP') for r in (True, 'pass', 'pass_both')]
+    rules = [MP.pair_rule_defect(r, 'CP') for r in (True, 'pass', 'pass_both')]
     assert any(s > 0 for s in shares + rules)
 
 
@@ -196,7 +197,7 @@ def test_the_reversal_of_passing_reads_the_bit_about_to_hop() -> None:
     assert (c0 @ th == -winv_th).all()
     for i in range(240):
         assert int(E.BIT[E.REVERSE_ROOT[1][i]]) == -int(E.HOP[i])
-    m, mc = E.pair_rule('pass'), E.conjugate_pair_rule('pass', 'T')
+    m, mc = MP.pair_rule('pass'), MP.conjugate_pair_rule('pass', 'T')
     v = E.WINV_THETA
     pv = E.PROD[:, v]
     for a in range(0, 240, 7):
@@ -236,9 +237,9 @@ def test_c_and_the_reversal_on_the_rules() -> None:
     for turning and passing at the boundary, and 1 for passing: s_theta and s_(w^-1 theta) act on different pairs and
     move a root differently where both act, so every pair on which passing or its reversal acts is passed differently."""
     for r in (True, 'pass', 'pass_both'):
-        assert E.pair_rule_defect(r, 'CP') == 0
-    assert E.pair_rule_defect(True, 'T') == 0 == E.pair_rule_defect('pass_both', 'T')
-    assert E.pair_rule_defect('pass', 'T') == 1 == E.pair_rule_defect('pass', 'T', -1)
+        assert MP.pair_rule_defect(r, 'CP') == 0
+    assert MP.pair_rule_defect(True, 'T') == 0 == MP.pair_rule_defect('pass_both', 'T')
+    assert MP.pair_rule_defect('pass', 'T') == 1 == MP.pair_rule_defect('pass', 'T', -1)
 
 
 # ------------------------------------------------------------------------------------------------ guards
@@ -263,13 +264,13 @@ def test_the_forced_meetings_are_involutions_that_keep_the_counts() -> None:
 def test_the_forced_meetings_do_something() -> None:
     """Something happens: on the passing gas passing at the boundary passes the bit; on the fusing gas chronons fuse
     and split forward in time, and some fusions last a full tick or more."""
-    p = _gas('pass_both', 400, 5, E.BothWaysPlate)()
+    p = _gas('pass_both', 400, 5, MP.BothWaysPlate)()
     passed = 0
     for _ in range(N):
         p.step()
         passed += p.met[0]
     assert passed > 0
-    q = _gas('fuse_both', 1500, 3, E.BothWaysPlate)()
+    q = _gas('fuse_both', 1500, 3, MP.BothWaysPlate)()
     fused = split = 0
     held = 0
     for _ in range(N):
@@ -285,13 +286,13 @@ def test_hydrogen_fusing_both_ways_splits_at_the_next_tick() -> None:
     """The cost of fusing both ways: hydrogen fuses at its first tick, its fused root does not hop on the next (its bit
     is 0), so it is alone on its partner's pixel and splits back; then the two part and do not meet again in 24 ticks.
     On the fusing gas two fifths of the splits in 60 ticks come one tick after the fusion (87 of 218)."""
-    h = _hydrogen(E.BothWaysPlate, 'fuse_both')()
+    h = _hydrogen(MP.BothWaysPlate, 'fuse_both')()
     seen = []
     for _ in range(N):
         h.step()
         seen.append((h.fused, h.split))
     assert seen[:2] == [(1, 0), (0, 1)] and all(x == (0, 0) for x in seen[2:])
-    p = _gas('fuse_both', 1500, 3, E.BothWaysPlate)()
+    p = _gas('fuse_both', 1500, 3, MP.BothWaysPlate)()
     born: dict[int, int] = {}
     first = total = 0
     for _ in range(60):
@@ -309,7 +310,7 @@ def test_hydrogen_fusing_both_ways_splits_at_the_next_tick() -> None:
 def test_the_old_rules_are_kept() -> None:
     """plate.BothWaysPlate runs the plate's own rules unchanged ('fuse', 'pass', True, 'light')."""
     for meet, n in (('fuse', 1500), ('pass', 400), (True, 400), ('light', 3000)):
-        a, b = _gas(meet, n, 3)(), _gas(meet, n, 3, E.BothWaysPlate)()
+        a, b = _gas(meet, n, 3)(), _gas(meet, n, 3, MP.BothWaysPlate)()
         a.step(N)
         b.step(N)
         assert CPT._seen(a) == CPT._seen(b), meet
@@ -321,7 +322,7 @@ def test_the_reversals_are_involutions() -> None:
         for name, make in rules.items():
             p = CPT._forward(make)
             for sign in (1, -1):
-                assert _seen(E.reverse_both(E.reverse_both(p, sign), sign)) == _seen(p), (name, sign)
+                assert _seen(MP.reverse_both(MP.reverse_both(p, sign), sign)) == _seen(p), (name, sign)
 
 
 def main() -> int:

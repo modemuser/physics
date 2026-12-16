@@ -44,23 +44,24 @@ from physics.machine import plate as E
 from physics.nuclei import seesaws as S
 from physics.particles import hadrons as H, invariants as I
 from physics.tests.targets import run_module
+from physics.modem import meeting_plate as MP
 
 SLOW = ["test_every_slots_quark_triples_are_whole_turns"]       # about 7 s: seesaws.quark_triples on ten slots
 
 HOUR = [L.hour_pair(e8.ROOTS[i]) for i in range(len(e8.ROOTS))]
 
 
-def _gas(seed: int = 3, n: int = 1500, side: int = 32) -> E.Plate:
+def _gas(seed: int = 3, n: int = 1500, side: int = 32) -> MP.Plate:
     """a dense gas of random roots with meet = 'fuse': many fusions, some of a chronon that already holds one"""
-    p = E.Plate(side, 'ii')
+    p = MP.Plate(side, 'ii')
     p.meet = 'fuse'
     p.add_gas(n, seed=seed)
     return p
 
 
-def _pairs(side: int = 64, radius: int = 4) -> E.Plate:
+def _pairs(side: int = 64, radius: int = 4) -> MP.Plate:
     """an electron and a late positron on every pixel of a disc (as test_plate's fusing test): each fuses once"""
-    p = E.Plate(side, 'ii')
+    p = MP.Plate(side, 'ii')
     p.meet = 'fuse'
     e = E.roots_of('e', (0,))[0]
     for root in (e, int(E.NEG[E.TICK_PERM[e]])):
@@ -70,11 +71,11 @@ def _pairs(side: int = 64, radius: int = 4) -> E.Plate:
     return p
 
 
-def _visible(p: E.Plate) -> NDArray[np.bool_]:
+def _visible(p: MP.Plate) -> NDArray[np.bool_]:
     return np.ones(len(p.root), dtype=bool) if p.on is None else p.on
 
 
-def _root_sum(p: E.Plate) -> tuple[int, ...]:
+def _root_sum(p: MP.Plate) -> tuple[int, ...]:
     return tuple(int(v) for v in E.R[E.at_tick_zero_arr(p.root[_visible(p)], p.t)].sum(0))
 
 
@@ -86,7 +87,7 @@ def _colour(roots: Iterable[Any]) -> tuple[Fraction, Fraction]:
     return mu, xi
 
 
-def _visible_colour(p: E.Plate) -> tuple[Fraction, Fraction]:
+def _visible_colour(p: MP.Plate) -> tuple[Fraction, Fraction]:
     return _colour(E.at_tick_zero_arr(p.root[_visible(p)], p.t))
 
 
@@ -172,7 +173,7 @@ def test_the_seesaws_own_pairs_never_fuse() -> None:
     for a, b in deuterons:
         assert int(np.array(a) @ G @ np.array(b)) == -1 and E.PURE[idx[a + b]] == 0
         assert P.particle(a + b).name == "e^c"
-    p = E.Plate(256, 'ii')
+    p = MP.Plate(256, 'ii')
     p.meet = 'fuse'
     for a, b in pairs + deuterons:
         p.add([(128, 128), (128, 128)], [idx[a], idx[b]])
@@ -206,7 +207,7 @@ def test_a_hidden_chronon_does_not_move_and_a_single_fusion_wakes_whole_at_any_t
         assert bool((p.root == r).all()) and bool((p.c == c).all()) and bool((p.on == on).all()), k
 
 
-def _second_fusions(p: E.Plate, ticks: int) -> int:
+def _second_fusions(p: MP.Plate, ticks: int) -> int:
     """how many fusions in `ticks` steps are made by a chronon that already holds a fusion"""
     again = 0
     for _ in range(ticks):

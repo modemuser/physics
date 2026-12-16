@@ -73,7 +73,7 @@ def _clip(P: Poly, Q: Poly) -> Poly:
         def inside(p: tuple[float, float]) -> bool:
             return (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]) >= -1e-13
 
-        def meet(p: tuple[float, float], q: tuple[float, float]) -> tuple[float, float]:
+        def crossing(p: tuple[float, float], q: tuple[float, float]) -> tuple[float, float]:
             x1, y1, x2, y2 = p[0], p[1], q[0], q[1]
             dx, dy = b[0] - a[0], b[1] - a[1]
             den = (x2 - x1) * dy - (y2 - y1) * dx
@@ -83,10 +83,10 @@ def _clip(P: Poly, Q: Poly) -> Poly:
             cur, prev = inp[j], inp[j - 1]
             if inside(cur):
                 if not inside(prev):
-                    out.append(meet(prev, cur))
+                    out.append(crossing(prev, cur))
                 out.append(cur)
             elif inside(prev):
-                out.append(meet(prev, cur))
+                out.append(crossing(prev, cur))
     return out
 
 
@@ -149,18 +149,16 @@ class HolonNet:
         'bit'     on the ticks it carries a bit, <w alpha, theta> != 0 (the default: a tick moves only with a bit)
         'signed'  by the bit's sign, x -> x + <w alpha, theta> alpha
         'every'   on every tick; a day's move is then 30 P_1 alpha, its steady part (hypercharge)
+    The net only ticks (run 2743): two chronons on one holon are found, and act, in the modem (modem.holon_meetings).
     """
 
     RULES = ("bit", "signed", "every")
-    MEETS = (None, "reflect", "pass")
-    WHERE = ("holon", "edge")
 
     def __init__(self, roots: Sequence[Sequence[int]], places: Sequence[Sequence[int]] | None = None,
-                 rule: str = "bit", meet: str | None = None, where: str = "holon") -> None:
+                 rule: str = "bit") -> None:
         from physics import e8
         from physics.machine import tick
-        assert rule in self.RULES and meet in self.MEETS and where in self.WHERE, (rule, meet, where)
-        self.meet, self.where, self.met = meet, where, 0
+        assert rule in self.RULES, rule
         self.w = tick.tick_matrix()
         self.theta = e8.THETA
         self.rule = rule
@@ -168,61 +166,22 @@ class HolonNet:
         self.x = [tuple(int(v) for v in p) for p in (places or [(0,) * RANK] * len(self.roots))]
         self.t = 0
 
+    def advance(self) -> None:
+        """One tick: every chronon crosses its edge by the rule and turns."""
+        from physics import e8
+        new_x, new_r = [], []
+        for x, a in zip(self.x, self.roots):
+            wa = e8.act(self.w, a)
+            g = e8.inner(wa, self.theta)
+            k = {"bit": int(g != 0), "signed": g, "every": 1}[self.rule]
+            new_x.append(tuple(xi + k * ai for xi, ai in zip(x, a)))
+            new_r.append(wa)
+        self.x, self.roots = new_x, new_r
+
     def step(self, n: int = 1) -> None:
-        from physics import e8
         for _ in range(n):
-            new_x, new_r = [], []
-            for x, a in zip(self.x, self.roots):
-                wa = e8.act(self.w, a)
-                g = e8.inner(wa, self.theta)
-                k = {"bit": int(g != 0), "signed": g, "every": 1}[self.rule]
-                new_x.append(tuple(xi + k * ai for xi, ai in zip(x, a)))
-                new_r.append(wa)
-            self.x, self.roots = new_x, new_r
-            if self.meet:
-                self._meetings()
+            self.advance()
             self.t += 1
-
-    def _partners(self) -> list[list[int]]:
-        """for each chronon, the others it can meet: on its holon, or on a holon one edge (a root) away"""
-        from physics import e8
-        n = len(self.x)
-        out: list[list[int]] = [[] for _ in range(n)]
-        for i in range(n):
-            for j in range(i + 1, n):
-                d = tuple(a - b for a, b in zip(self.x[i], self.x[j]))
-                hit = all(v == 0 for v in d) if self.where == "holon" else (d in e8.INDEX)
-                if hit:
-                    out[i].append(j)
-                    out[j].append(i)
-        return out
-
-    def _meetings(self) -> None:
-        """Pairs with exactly one partner each meet (the plate's rules, put-ins): reflect, <a,b> = -1: (a, b) ->
-        (-b, -a), +1: (a, b) -> (b, a); pass, opposite bits <a,theta> = -<b,theta> = +-1: both reflected in theta."""
-        from physics import e8
-        part = self._partners()
-        for i, ps in enumerate(part):
-            if len(ps) != 1 or ps[0] < i or len(part[ps[0]]) != 1:
-                continue
-            j = ps[0]
-            a, b = self.roots[i], self.roots[j]
-            if self.meet == "reflect":
-                p = e8.inner(a, b)
-                if p == -1:
-                    a, b = tuple(-v for v in b), tuple(-v for v in a)
-                elif p == 1:
-                    a, b = b, a
-                else:
-                    continue
-            else:
-                ga, gb = e8.inner(a, self.theta), e8.inner(b, self.theta)
-                if not (ga == -gb and abs(ga) == 1):
-                    continue
-                a = tuple(v - ga * th for v, th in zip(a, self.theta))
-                b = tuple(v - gb * th for v, th in zip(b, self.theta))
-            self.roots[i], self.roots[j] = a, b
-            self.met += 1
 
     def spread(self) -> int:
         """The largest squared distance (E8's form) between two of the chronons' holons."""
@@ -237,7 +196,7 @@ class HolonNet:
 
 # ---- C, P and the reversal of the holon net's state (run 2720) --------------------------------------------------------
 # A state is (the holons x, the roots alpha), one entry a chronon. The reversal derived by hand (run 2720): a step is
-# the hop (x, alpha) -> (x + k(w alpha) alpha, w alpha) then the meetings M; with Theta0 = (x -> s c w x, alpha -> c
+# the hop (x, alpha) -> (x + k(w alpha) alpha, w alpha) then the meetings M (the modem's); with Theta0 = (x -> s c w x, alpha -> c
 # alpha), c an inverter (c w c = w^-1), Theta0 hop Theta0 = hop^-1 when k(c alpha) c w alpha = -k(w alpha) s c w alpha,
 # and the reversal of the step is Theta0 M (the meeting on the tick's boundary).
 
@@ -254,19 +213,11 @@ def invert_state(s: HolonState) -> HolonState:
     return tuple(tuple(-v for v in x) for x in s[0]), s[1]
 
 
-def meet_state(s: HolonState, meet: str | None, rule: str = "bit") -> HolonState:
-    """The meetings alone (HolonNet's rule), applied to the state as it stands."""
-    if meet is None:
-        return s
-    net = HolonNet(s[1], s[0], rule=rule, meet=meet)
-    net._meetings()
-    return tuple(net.x), tuple(net.roots)
-
-
-def reverse_state(s: HolonState, c: Any, sign: int, rule: str = "bit", meet: str | None = None) -> HolonState:
-    """The reversal: the boundary meeting, then x -> sign c w x and alpha -> c alpha."""
+def reverse_state(s: HolonState, c: Any, sign: int, rule: str = "bit") -> HolonState:
+    """The reversal of the free net: x -> sign c w x and alpha -> c alpha (with meetings the modem's
+    holon_meetings.reverse_state applies the boundary meeting first)."""
     from physics.machine import tick
-    x, roots = meet_state(s, meet, rule)
+    x, roots = s
     M = sign * (np.asarray(c, dtype=np.int64) @ tick.tick_matrix())
     cc = np.asarray(c, dtype=np.int64)
     return (tuple(tuple(int(v) for v in M @ np.array(p, dtype=np.int64)) for p in x),

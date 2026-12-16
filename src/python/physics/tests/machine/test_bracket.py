@@ -52,8 +52,10 @@ from physics import alphabet, e8
 from physics.counts import DAY, RANK, ROOT_COUNT
 from physics.data import pdg
 from physics.e8 import bracket as B
-from physics.machine import meetings as M, plate as E, tick
+from physics.modem import meetings as M
+from physics.machine import plate as E, tick
 from physics.tests.targets import expected_failure, run_module
+from physics.modem import meeting_plate as MP
 
 ROOTS = [e8.Root(r) for r in e8.ROOTS]
 ZERO = e8.Root((0,) * RANK)
@@ -117,12 +119,12 @@ def test_the_brackets_three_cases_on_ordered_root_pairs() -> None:
 
 
 def _turn(a: e8.Root, b: e8.Root) -> tuple[e8.Root, e8.Root]:
-    u, v = E.pair_rule(True)(e8.INDEX[a], e8.INDEX[b])
+    u, v = MP.pair_rule(True)(e8.INDEX[a], e8.INDEX[b])
     return ROOTS[u], ROOTS[v]
 
 
 def _pass(a: e8.Root, b: e8.Root) -> tuple[e8.Root, e8.Root]:
-    u, v = E.pair_rule('pass')(e8.INDEX[a], e8.INDEX[b])
+    u, v = MP.pair_rule('pass')(e8.INDEX[a], e8.INDEX[b])
     return ROOTS[u], ROOTS[v]
 
 
@@ -268,7 +270,7 @@ def test_the_central_term_appears_exactly_on_opposite_levels() -> None:
 def test_target_the_central_term_gives_each_light_one_electrons_energy() -> None:
     """Dirac 1930 and the 511 keV line: an electron and a positron at rest on opposite levels annihilate into two lights
     at light's speed, each carrying one electron's rest energy m_e c^2 (the PDG's m_e): E(light)/E(electron) = 1, in the
-    package's energy (machine.meetings.energy, the turns a day) plus the central term."""
+    package's energy (modem.meetings.energy, the turns a day) plus the central term."""
     me = pdg.mass('S003').value
     for e in M.electron_roots():
         for m in (1, 2, 3):

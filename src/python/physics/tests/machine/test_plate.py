@@ -13,6 +13,7 @@ from numpy.typing import NDArray
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..', '..'))
 from physics.machine import plate as E
+from physics.modem import meeting_plate as MP
 
 REF: Any = np.load(os.path.join(ROOT, 'sims', 'run2139', 'hop_paths.npz'))
 # The quark of the held-pair tests: the root the old labels called u of copy 1; in physics.particles it is a Qbar at
@@ -20,8 +21,8 @@ REF: Any = np.load(os.path.join(ROOT, 'sims', 'run2139', 'hop_paths.npz'))
 QUARK: int = next(i for i in E.roots_of('Qbar', (4,)) if tuple(int(v) for v in E.R[i]) == (0, 1, 0, 1, 1, 1, 0, 0))
 
 
-def source(L: int = 64, layout: str = 'i') -> E.Plate:
-    p = E.Plate(L, layout)
+def source(L: int = 64, layout: str = 'i') -> MP.Plate:
+    p = MP.Plate(L, layout)
     p.add_source((L // 2, L // 2))
     return p
 
@@ -35,7 +36,7 @@ def test_paths_are_run_2139s():
 
 
 def test_unstep_gives_back_the_start():
-    p = E.Plate(128, 'ii')
+    p = MP.Plate(128, 'ii')
     p.add_gas(5000, seed=3)
     c0, r0 = p.c.copy(), p.root.copy()
     p.step(173)
@@ -44,7 +45,7 @@ def test_unstep_gives_back_the_start():
 
 
 def test_period_sixty_in_layout_i():
-    p = E.Plate(64, 'i')
+    p = MP.Plate(64, 'i')
     p.add_gas(3000, seed=2)
     start, far = p.pixels().copy(), 0
     for _t in range(1, 61):
@@ -56,7 +57,7 @@ def test_period_sixty_in_layout_i():
 
 def test_drift_is_minus_fifteen_sigma():
     for lay, diag in (('ii', (1, 1)), ('iii', (1, -1))):
-        p = E.Plate(4096, lay)
+        p = MP.Plate(4096, lay)
         p.add_source((0, 0))
         s = E.SIGMA[p.root]
         p.step(60)
@@ -67,7 +68,7 @@ def test_drift_is_minus_fifteen_sigma():
 
 
 def test_ring_counts_are_kept():
-    p = E.Plate(64, 'ii')
+    p = MP.Plate(64, 'ii')
     p.add_gas(4000, seed=5)
     before = p.ring_counts().copy()
     assert len(before) == 23
@@ -77,7 +78,7 @@ def test_ring_counts_are_kept():
 
 def test_jump_is_sixty_steps():
     for t0 in (0, 1, 2, 3, 17):
-        a, b = E.Plate(256, 'iii'), E.Plate(256, 'iii')
+        a, b = MP.Plate(256, 'iii'), MP.Plate(256, 'iii')
         for q in (a, b):
             q.add_gas(2000, seed=7)
             q.step(t0)
@@ -91,7 +92,7 @@ def test_jump_is_sixty_steps():
 
 def test_field_is_the_plate_at_whole_periods():
     for lay in ('i', 'ii', 'iii'):
-        p = E.Plate(128, lay)
+        p = MP.Plate(128, lay)
         p.add_gas(20000, seed=11)
         p.add_source((40, 90))
         f = E.Field(p)
@@ -171,7 +172,7 @@ def test_meeting_is_reflection_in_the_root_it_makes():
 
 
 def test_meetings_on_an_empty_plate_are_reversible():
-    p = E.Plate(48, 'ii')
+    p = MP.Plate(48, 'ii')
     p.meet = True
     p.add_gas(1500, seed=8)
     c0, r0 = p.c.copy(), p.root.copy()
@@ -180,15 +181,15 @@ def test_meetings_on_an_empty_plate_are_reversible():
         p.step()
         turned += p.met[0]
     assert turned > 100 and len(p.root) == 1500
-    q = E.Plate(48, 'ii'); q.add_gas(1500, seed=8); q.step(150)
+    q = MP.Plate(48, 'ii'); q.add_gas(1500, seed=8); q.step(150)
     assert (p.root != q.root).any()                              # the meetings did something
     p.unstep(150)
     assert p.t == 0 and (p.c == c0).all() and (p.root == r0).all()
 
 
 def test_the_log_and_history_follow_the_plate_both_ways():
-    p = E.Plate(64, 'ii')
-    g = E.Plate(64, 'ii')                                       # the ghost: the same start run without meetings
+    p = MP.Plate(64, 'ii')
+    g = MP.Plate(64, 'ii')                                       # the ghost: the same start run without meetings
     p.meet = p.track = True
     g.track = True
     e = E.roots_of('e', (0,))[0]
@@ -198,21 +199,21 @@ def test_the_log_and_history_follow_the_plate_both_ways():
             k0 = len(q.root); q.add_disc(centre, 4, per_pixel=1); q.root[k0:] = root
     p.step(120)
     g.step(120)
-    assert E.history_picture(p, 200, ghost=g).shape == (200, 200, 4)
-    v = E.vertices(p)
+    assert MP.history_picture(p, 200, ghost=g).shape == (200, 200, 4)
+    v = MP.vertices(p)
     assert len(p.hist) == 120 and v['turned'] == sum(int((m[4] == -1).sum()) for m in p.log) > 0
     r = v['rows'][0]
     assert r['q_out'] == -r['q_in'] and r['f_out'] == -r['f_in']     # a turning meeting negates every additive count
-    assert E.history_picture(p, 200).shape == (200, 200, 4)
+    assert MP.history_picture(p, 200).shape == (200, 200, 4)
     p.unstep(50)
     assert len(p.hist) == 70 and all(m[0] <= 70 for m in p.log)
     p.unstep(70)
     assert not p.hist and not p.log and set(p.root.tolist()) == {e, x}
-    assert not E.history_picture(p, 50)[..., :3].any()                 # no history: a dark picture
+    assert not MP.history_picture(p, 50)[..., :3].any()                 # no history: a dark picture
 
 
 def test_passing_the_bit_keeps_every_additive_count_and_is_reversible():
-    p = E.Plate(64, 'ii')
+    p = MP.Plate(64, 'ii')
     p.meet, p.track = 'pass', True
     e = E.roots_of('e', (0,))[0]
     for root in (e, int(E.NEG[e])):                       # an electron and a positron on every pixel of a disc
@@ -220,7 +221,7 @@ def test_passing_the_bit_keeps_every_additive_count_and_is_reversible():
     c0, r0 = p.c.copy(), p.root.copy()
     total = E.R[p.root].sum(0)
     p.step(90)
-    v = E.vertices(p)
+    v = MP.vertices(p)
     assert v['turned'] > 50 and v['charge_kept'] == v['turned']
     assert (E.R[p.root].sum(0) == total).all()            # the sum of all roots: charge, day sum and drift with it
     assert set(np.abs(E.SIGMA[p.root]).tolist()) - {0}    # something now travels
@@ -229,7 +230,7 @@ def test_passing_the_bit_keeps_every_additive_count_and_is_reversible():
 
 
 def test_annihilation_to_light_is_one_event_and_comes_back():
-    p = E.Plate(64, 'ii')
+    p = MP.Plate(64, 'ii')
     p.meet, p.track = 'light', True
     e = E.roots_of('e', (0,))[0]
     for root in (e, int(E.NEG[e])):                       # a pair on each pixel of a line across the light's way
@@ -237,7 +238,7 @@ def test_annihilation_to_light_is_one_event_and_comes_back():
             p.add((32 + k, 32 - k), root)
     n, c0, r0 = len(p.root), p.c.copy(), p.root.copy()
     p.step(20)
-    v = E.vertices(p)
+    v = MP.vertices(p)
     assert v['turned'] == n // 2 == v['charge_kept'] and len(v['rows']) == 1          # one event a pair, no chain
     assert sorted([v['rows'][0]['c'], v['rows'][0]['d']]) == sorted([E.U2POS, E.U2NEG])   # +-u2 (named by labels)
     assert sorted(E.SIGMA[p.root].tolist()) == [-2] * (n // 2) + [2] * (n // 2)
@@ -262,14 +263,14 @@ def test_the_period_five_roots_are_the_differences_on_the_electrons_ring():
 
 
 def test_an_electron_and_a_late_positron_fuse_and_split_again():
-    p = E.Plate(64, 'ii')
+    p = MP.Plate(64, 'ii')
     p.meet, p.track = 'fuse', True
     e = E.roots_of('e', (0,))[0]
     for root in (e, int(E.NEG[E.TICK_PERM[e]])):
         k0 = len(p.root); p.add_disc((32, 32), 4, per_pixel=1); p.root[k0:] = root
     n, c0, r0 = len(p.root), p.c.copy(), p.root.copy()
     p.step(40)
-    v = E.vertices(p)
+    v = MP.vertices(p)
     assert v['turned'] == n // 2 == v['charge_kept'] and int(np.asarray(p.on).sum()) == n // 2
     assert p.on is not None
     assert bool((E.PURE[p.root[p.on]] == 5).all())
@@ -280,7 +281,7 @@ def test_an_electron_and_a_late_positron_fuse_and_split_again():
 def test_full_hop_starts_as_the_hop_and_stretches():
     """Run 2142 arm A (CRY-1815): from x = 0 the first tick is the dots-only hop; later the coordinates grow by about
     1.2612 a tick."""
-    f, p = E.FullHop(), E.Plate(64, 'ii')
+    f, p = E.FullHop(), MP.Plate(64, 'ii')
     for r in (0, 17, 100, 194):
         f.add(r); p.add((0, 0), r)
     f.step(); p.step()
@@ -449,7 +450,7 @@ if __name__ == '__main__':
             fn()
             n += 1
             print(f'ok  {name}  ({time.time() - t0:.2f} s)')
-    p = E.Plate(1024, 'ii')
+    p = MP.Plate(1024, 'ii')
     p.add_gas(2_000_000, seed=1)
     t0 = time.time(); p.step(20); dt = (time.time() - t0) / 20
     t1 = time.time(); p.jump(1); dj = time.time() - t1
@@ -473,7 +474,7 @@ def test_hydrogen_on_the_plate_fuses_at_the_first_tick_or_leaves() -> None:
         for l in sl:
             if len(k & l) != 1:
                 continue
-            p = E.Plate(256, 'ii')
+            p = MP.Plate(256, 'ii')
             p.meet = 'fuse'
             p.add([(128, 128), (128, 128)], [idx[tuple(S.proton(k))], idx[tuple(S.electron(l))]])
             c0, r0 = p.c.copy(), p.root.copy()

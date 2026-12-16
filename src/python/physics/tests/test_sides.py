@@ -66,13 +66,14 @@ def _meetings_in_the_machine() -> list[str]:
     return found
 
 
-@expected_failure(lambda: f"{len(_meetings_in_the_machine())} meetings defined or imported in the machine: "
-                  + "; ".join(_meetings_in_the_machine()))
 def test_the_machine_only_ticks() -> None:
     """Tom, 16 Dec: the machine only ticks, and every meeting is the modem's ("It is a strong statement, but we should
     take it very seriously and put it in code and to the test"). The bracket [E_a, E_b] is math; finding two chronons
     at one place is the modem's (places are the modem's); the event is the observer's. So no module of physics/machine
-    defines a meeting or reads one: the machine is the tick, the chronons and the holons."""
+    defines a meeting or reads one: the machine is the tick, the chronons and the holons. Reached in run 2743: the plate,
+    the world and the holon net only tick (advance, retreat); their meetings are modem.meeting_plate, modem.world_meetings
+    and modem.holon_meetings, the light of a meeting modem.meeting_rule and modem.meeting, the bracket's meetings
+    modem.meetings."""
     assert not _meetings_in_the_machine()
 
 

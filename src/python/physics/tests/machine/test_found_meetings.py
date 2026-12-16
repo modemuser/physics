@@ -6,7 +6,7 @@
 **3. A target not reached stays an EXPECTED FAILURE (tests/targets.py) stating the target. Never a passing test that asserts the miss. It turns green, and its mark goes, when the target is reached.**
 **4. Every brief to an agent opens with these four lines, copied verbatim.**
 
-Runs 2725 to 2728 found the meeting instead of putting it in (machine.photon, e8.bracket, machine.meetings): two
+Runs 2725 to 2728 found the meeting instead of putting it in (machine.photon, e8.bracket, modem.meetings): two
 opposite chronons (a, -a), the bracket's annihilation case, become two lights, the W pair travelling apart with the
 pair's root carried as the polarisation,
 
@@ -47,8 +47,12 @@ import numpy as np
 from physics import config, e8
 from physics.counts import DAY, ROOT_COUNT
 from physics.data import codata, codata_transitions as CT, nist, pdg
-from physics.machine import meetings as M, photon as P, plate as E
+from physics.modem import meetings as M
+from physics.modem import meeting_rule as P
+from physics.machine import plate as E
 from physics.tests.targets import expected_failure, run_module
+from physics.modem import meeting_plate as MP
+from physics.machine import photon as P0
 
 SLOW: list[str] = ["test_sweep_both_ways"]
 RULES = ('put in', 'found')
@@ -58,9 +62,9 @@ def _found() -> Any:
     return config.override(meeting_rules='found')
 
 
-def _pair_plate(L: int = 64) -> tuple[E.Plate, int]:
+def _pair_plate(L: int = 64) -> tuple[MP.Plate, int]:
     """An electron and a positron alone on one pixel, the plate's put-in mode True (the switch replaces it)."""
-    p = E.Plate(L, 'ii')
+    p = MP.Plate(L, 'ii')
     p.meet = True
     e = int(E.roots_of('e', (0,))[0])
     p.add([(L // 2, L // 2), (L // 2, L // 2)], [e, int(E.NEG[e])])
@@ -81,12 +85,12 @@ def test_the_switch_is_one_setting() -> None:
 
 def test_the_plates_found_meeting_is_the_photon_meeting() -> None:
     """A guard: under the switch every opposite pair alone on a pixel, at every phase of the day, leaves the plate's
-    meeting as machine.photon.meet makes it: the shown roots are the lights' moves (w^t of e u2), the hidden ones their
+    meeting as modem.meeting_rule.meet makes it: the shown roots are the lights' moves (w^t of e u2), the hidden ones their
     polarisations (tick-0 frame); and meeting again gives the pair back."""
     with _found():
         for a in M.mirrors():
             for t in (0, 1, 7):
-                p = E.Plate(16, 'ii')
+                p = MP.Plate(16, 'ii')
                 p.meet = 'fuse'
                 p.t = t
                 at = int(E.TICK_POW[t][a])
@@ -115,7 +119,7 @@ def test_target_dirac_on_the_plate_two_lights_back_to_back_at_511_kev() -> None:
         d = (p.c - c0).astype(np.int64)
         assert (d[0] == -d[1]).all() and d[0].any()
         for k in range(2):
-            T, x = P.lifted(d[k])
+            T, x = P0.lifted(d[k])
             assert T == 0 and (x != 0).any()
             assert p.hid is not None
             kev = float(P.energy(E.R[int(p.hid[k])]) / P.energy(E.R[e])) * m_e_kev
@@ -127,7 +131,7 @@ def test_target_breit_wheeler_on_the_plate_two_lights_make_the_pair_back() -> No
     pairs goes to lights; the lights come round the plate, meet head on and give the pairs back; and a step back to
     the start undoes everything exactly."""
     with _found():
-        p = E.Plate(64, 'ii')
+        p = MP.Plate(64, 'ii')
         p.meet = True
         e = int(E.roots_of('e', (0,))[0])
         for root in (e, int(E.NEG[e])):
@@ -147,18 +151,19 @@ def test_target_breit_wheeler_on_the_plate_two_lights_make_the_pair_back() -> No
 
 def test_target_charge_is_kept_at_every_meeting_on_a_gas() -> None:
     """Charge conservation: a gas of 3000 chronons on a 32 x 32 plate under the found rule for sixty ticks keeps the sum
-    of the shown charges at every tick, the found rule acts (some pairs meet), and the run comes back exactly."""
+    of the shown charges at every tick, the found rule acts (some pairs meet), and the run comes back exactly. A chronon
+    held in a fusion (run 2743: the bracket's fusion shows a + b on the other) is not shown."""
     with _found():
-        p = E.Plate(32, 'ii')
+        p = MP.Plate(32, 'ii')
         p.meet = 'light'
         p.add_gas(3000, seed=5)
-        q0 = float(E.CHARGE[E.at_tick_zero_arr(p.root, p.t)].sum())
+        q0 = float(E.CHARGE[E.at_tick_zero_arr(p.root, p.t)][MP._shown(p)].sum())
         r0, c0 = p.root.copy(), p.c.copy()
         met = 0
         for _ in range(60):
             p.step()
             met += p.met[0]
-            assert abs(float(E.CHARGE[E.at_tick_zero_arr(p.root, p.t)].sum()) - q0) < 1e-9
+            assert abs(float(E.CHARGE[E.at_tick_zero_arr(p.root, p.t)][MP._shown(p)].sum()) - q0) < 1e-9
         assert met > 0
         p.unstep(60)
         assert (p.root == r0).all() and (p.c == c0).all()
@@ -172,14 +177,14 @@ def test_target_cpt_the_plates_reversal_runs_the_found_meeting_back() -> None:
     """Lueders 1954, Pauli 1955: CPT whole. Under the found rule the plate's reversal Theta (plate.reverse, either sign
     of c0) carries the run back into a run forward, theta(unstep^n S) = step^n theta(S), for an electron and a positron
     on one pixel and for a gas of 3000."""
-    def seen(p: E.Plate) -> tuple[Any, ...]:
+    def seen(p: MP.Plate) -> tuple[Any, ...]:
         return (p.pixels().tolist(), p.root.tolist(), None if p.hid is None else p.hid.tolist())
 
     with _found():
         starts = []
         q, _ = _pair_plate(32)
         starts.append(q)
-        g = E.Plate(32, 'ii')
+        g = MP.Plate(32, 'ii')
         g.meet = 'light'
         g.add_gas(3000, seed=5)
         starts.append(g)
@@ -189,9 +194,9 @@ def test_target_cpt_the_plates_reversal_runs_the_found_meeting_back() -> None:
             for sign in (1, -1):
                 back = E.copy_plate(s)
                 back.unstep(24)
-                fwd = E.reverse(s, sign)
+                fwd = MP.reverse(s, sign)
                 fwd.step(24)
-                ok = ok or seen(E.reverse(back, sign)) == seen(fwd)
+                ok = ok or seen(MP.reverse(back, sign)) == seen(fwd)
             assert ok
 
 
@@ -237,7 +242,8 @@ def test_the_world_under_the_found_rule_runs_back_exactly() -> None:
     """A guard (rule 21): the gas of 200 pairs aimed to meet (test_conservation._gas) under the found rule, a year forward
     and a year back: every root, polarisation, death and place comes back and the observer's log empties. On the modem's
     link order the lights the pairs make stay near and meet again: over the year 52 pairs become lights and 52 pairs of
-    lights become the pairs again."""
+    lights become the pairs again; 4 pairs fuse by the bracket (run 2743: [E_a, E_b] = N E_(a+b) where a + b is a
+    root) and are given back on the way back."""
     from collections import Counter
     from physics.machine import loop as Lp
     from physics.tests.machine.test_conservation import _gas
@@ -245,7 +251,7 @@ def test_the_world_under_the_found_rule_runs_back_exactly() -> None:
         w = _gas("fuse")
         start = [(c.root, c.died, c.pol) for c in w.world.chronons], [(tuple(p.c), p.merged_into) for p in w.places]
         w.step(Lp.YEAR)
-        assert Counter(e[1] for e in w.world.events) == Counter({'light': 52, 'pair': 52})
+        assert Counter(e[1] for e in w.world.events) == Counter({'light': 52, 'pair': 52, 'fuse': 4})
         w.unstep(Lp.YEAR)
         assert ([(c.root, c.died, c.pol) for c in w.world.chronons], [(tuple(p.c), p.merged_into) for p in w.places]) == start
         assert not w.world.events
@@ -265,7 +271,7 @@ def test_target_the_worlds_lights_move_at_light_speed() -> None:
         pl.step(8)
         for p, c0 in zip(pl.places, (a, b)):
             d = np.array([int(x - y) for x, y in zip(p.c, c0)], dtype=np.int64)
-            T, x = P.lifted(d)
+            T, x = P0.lifted(d)
             assert T == 0 and (x != 0).any()
 
 
@@ -402,7 +408,7 @@ def test_target_a_light_is_absorbed_by_a_body_it_meets() -> None:
         p.step()                                              # the pair is two lights now
         assert p.hid is not None
         quark = int(E.roots_of('u', (0,))[0])                 # a proton's up quark, in the tick-0 frame
-        q = E.Plate(64, 'ii')
+        q = MP.Plate(64, 'ii')
         q.meet = True
         q.t = p.t
         q.add([(10, 10), (10, 10)], [int(p.root[0]), int(E.TICK_POW[p.t % DAY][quark])])

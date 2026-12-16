@@ -591,9 +591,9 @@ OBSERVABLES: dict[str, tuple[str, str]] = {          # name -> (where the packag
     "energy": ("physics.modem.translation.energy", "E = m N; the Killing form <v, v> in machine.photon.energy"),
     "momentum": ("physics.modem.momentum", "p on E12's four links"),
     "angular momentum": ("physics.modem.angular_momentum", "J3 of an su(2) of roots"),
-    "mass": ("physics.machine.photon.rest_energy", "m c^2 = h nu: how often a body's chronons meet"),
+    "mass": ("physics.modem.meeting_rule.rest_energy", "m c^2 = h nu: how often a body's chronons meet"),
     "frequency": ("physics.machine.photon.frequencies", "the tick's eigenvalues e^(2 pi i nu) on the Cartan"),
-    "polarisation": ("physics.machine.photon.Light", "the Cartan direction a light carries (pol)"),
+    "polarisation": ("physics.modem.meeting_rule.Light", "the Cartan direction a light carries (pol)"),
     "phase": ("physics.particles.phase_pairs", "the one shared i; the families' phase"),
     "distance": ("physics.modem.links", "the move on E12's four links"),
     "own time": ("physics.modem.translation.own_time_rate", "d tau = N dt"),
@@ -704,7 +704,7 @@ def reading(r: Root) -> Reading:
 @functools.lru_cache(maxsize=None)
 def root_name(r: Root) -> str:
     """The one name of a root (rule 22b: names live in one place, every module reads them from here): the package's label
-    set (physics.particles). +-u2 are the W pair; light is a reading of two W in opposite phase (machine.photon), not a
+    set (physics.particles). +-u2 are the W pair; light is a reading of two W in opposite phase (modem.meeting_rule), not a
     root's name (run 2731)."""
     from physics import particles
     return particles.particle(Root(r)).name

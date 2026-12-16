@@ -151,8 +151,8 @@ def test_pdg_and_open_problems_match_registry() -> None:
     assert "Figure 1." in pdg_html
     assert "test_every_row_holds_its_tolerance_or_is_off_on_purpose" not in pdg_html
     assert 'class="kpi"' not in pdg_html and 'class="kpi"' not in status_html
-    assert f"<h2>Not yet predicted ({len(pdg['missing'])})</h2>" in pdg_html
-    assert f"<h2>Predicted, no PDG value ({len(pdg['no_pdg_value'])})</h2>" in pdg_html
+    assert f'<h2><span class="num">4</span> Not yet predicted ({len(pdg["missing"])})</h2>' in pdg_html
+    assert f'<h2><span class="num">5</span> Predicted, no PDG value ({len(pdg["no_pdg_value"])})</h2>' in pdg_html
     rows_sec = pdg_html.split("id=\"pdg-rows\"", 1)[1].split("id=\"pdg-missing\"", 1)[0]
     missing_tbody = pdg_html.split("id=\"pdg-missing\"", 1)[1].split("<tbody>", 1)[1].split("</tbody>", 1)[0]
     no_val_tbody = pdg_html.split("id=\"pdg-no-value\"", 1)[1].split("<tbody>", 1)[1].split("</tbody>", 1)[0]

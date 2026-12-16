@@ -132,6 +132,12 @@ BATCH19_CAPTURES: tuple[tuple[str, str, str], ...] = (
     ("progress-est", "one-map.html#H-174", "Progress: established results (H-174 Newton inverse-square limit)"),
 )
 
+BATCH21_CAPTURES: tuple[tuple[str, str, str], ...] = (
+    ("home-laws-obs", "index.html#laws-and-observations", "Where it stands: Laws and Observations glances"),
+    ("status-laws", "status/laws.html", "Status: Named laws grouped by book chapter"),
+    ("status-observations", "status/observations.html", "Status: Established observations grouped by book chapter"),
+)
+
 _SCROLL_DRILLDOWN_JS = (
     "(function () {"
     "  var p = document.querySelector('.sb-entry-panel');"
@@ -683,10 +689,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--batch16", action="store_true", help="Capture Batch 16 (6-section nav, right toggles, unskewed HTML, per-dataset status, Koide MathJax, PDG mu MASS)")
     ap.add_argument("--batch17", action="store_true", help="Capture Batch 17 (Progress, Proofs, NIST Lamb shift, tick w)")
     ap.add_argument("--batch19", action="store_true", help="Capture Batch 19 (book 390 px overflow site, Progress established results)")
+    ap.add_argument("--batch21", action="store_true", help="Capture Batch 21 (Laws and Observations glances and status pages)")
     ap.add_argument("--batch18", action="store_true", help="Capture Batch 18 (front newcomer card, The theories on one map, Status, Progress established)")
     a = ap.parse_args(argv)
     acts: dict[str, str] | None = None
-    if a.batch19:
+    if a.batch21:
+        caps, acts, title = BATCH21_CAPTURES, None, "Batch 21 screenshots"
+    elif a.batch19:
         caps, acts, title = BATCH19_CAPTURES, BATCH19_ACTIONS, "Batch 19 screenshots"
     elif a.batch18:
         caps, acts, title = BATCH18_CAPTURES, BATCH18_ACTIONS, "Batch 18 screenshots"

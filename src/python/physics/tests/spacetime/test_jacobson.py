@@ -116,7 +116,7 @@ def test_the_forms_are_the_packages_clock_and_ruler() -> None:
     them; with them N^2 = 1 - 2M/R at R = rho psi^2 (old map CRY-188, in Lean)."""
     u = sp.Symbol("u")
     for M in MASSES:
-        for rho in (Fraction(3, 7), Fraction(5), Fraction(41, 3)):
+        for rho in (Fraction(25, 7), Fraction(5), Fraction(41, 3)):
             uu = sp.Rational(gravity.u_of(M, rho).numerator, gravity.u_of(M, rho).denominator)
             assert J.clock_form(u).subs(u, uu) == sp.Rational(*_nd(gravity.clock(M, rho)))
             assert J.ruler_form(u).subs(u, uu) == sp.Rational(*_nd(gravity.ruler(M, rho)))
@@ -159,7 +159,7 @@ def test_raychaudhuri_radial_light_in_vacuum() -> None:
     assert sp.simplify(b.sigma2) == 0 and sp.simplify(b.omega2) == 0
     assert sp.simplify(b.dtheta + b.theta ** 2 / 2) == 0
     for Mv in MASSES:
-        for rv in (Fraction(2), Fraction(9, 2)):
+        for rv in (Fraction(4), Fraction(9, 2)):
             R = gravity.areal_radius(Mv, rv)
             dR = sp.diff(J.areal_form(M / (2 * rho)) , rho).subs({M: _q(Mv), rho: _q(rv)})
             drho_dlam = _q(gravity.light_speed(Mv, rv)) / _q(gravity.clock(Mv, rv)) ** 2

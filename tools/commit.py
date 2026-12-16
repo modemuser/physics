@@ -22,6 +22,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import procedure  # noqa: E402
+import touched_tests  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 ADDRESS = "physics@misera.org"            # the public contact address (CONTRIBUTING.md)
@@ -112,6 +113,9 @@ def main(argv: list[str]) -> int:
     name, email = author()
     if dry:
         print(f"commit (dry run): {len(staged)} path(s) as {name} <{email}>; watch: {touches_package(staged)}")
+        if touches_package(staged):
+            touched = touched_tests.touched_for_working_tree(paths=staged, root=ROOT)
+            print(f"touched tests ({len(touched)}): {', '.join(touched) if touched else 'none'}")
         return 0
     env = {**os.environ, "GIT_AUTHOR_NAME": name, "GIT_AUTHOR_EMAIL": email,
            "GIT_COMMITTER_NAME": name, "GIT_COMMITTER_EMAIL": email}
@@ -122,6 +126,8 @@ def main(argv: list[str]) -> int:
     changed = _git("diff-tree", "--no-commit-id", "--name-only", "-r", "HEAD").stdout.split()
     if not touches_package(changed):
         return 0
+    touched = touched_tests.touched_for_commit("HEAD", root=ROOT)
+    print(f"commit: touched tests ({len(touched)}): {', '.join(touched) if touched else 'none'}")
     print("commit: the package changed; running the targets watch (rule 18a) ...", flush=True)
     watch = subprocess.run(watch_command(), cwd=ROOT, capture_output=True, text=True)
     lines = [x for x in (watch.stdout + watch.stderr).splitlines() if x.strip()]

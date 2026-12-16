@@ -432,7 +432,7 @@ table.summary-table { max-width: 44rem; }
 .badge-ok, .s-proven { color: var(--ok); }
 .badge-warn, .s-open, .s-failed, .s-withdrawn { color: var(--warn); }
 .badge-lean { color: var(--lean); }
-.s-computed { color: var(--comp); }
+.badge-comp, .s-computed { color: var(--comp); }
 .s-put-in, .s-adopted { color: var(--put); }
 
 /* Booktabs-inspired data tables */
@@ -781,8 +781,10 @@ ol.result-list, ol.method-list {
   min-width: 0;
 }
 .pdg-row-off { border-left-color: var(--warn); }
+.pdg-row-part { border-left-color: var(--acc); }
+.pdg-row-open { border-left-color: var(--sb-notyet-stroke); }
 .pdg-head { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; flex-wrap: wrap; }
-.pdg-name { font: 700 1.05rem/1.35 var(--font-head); }
+.pdg-name { font: 700 1.05rem/1.35 var(--font-head); min-width: 0; overflow-wrap: anywhere; }
 .pdg-nums {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
@@ -792,6 +794,8 @@ ol.result-list, ol.method-list {
   font-family: var(--font-ui);
   font-size: 14px;
 }
+.pdg-nums > div { min-width: 0; overflow-wrap: anywhere; }
+.pdg-row code { overflow-wrap: anywhere; }
 .pdg-row .lbl {
   display: block;
   font: 600 11px/1.3 var(--font-caps);
@@ -1039,6 +1043,13 @@ header.sitebar.fixed { position: fixed; }
   background: repeating-linear-gradient(-45deg, var(--sb-hatch) 0 2px, var(--sb-neutral) 2px 4px);
 }
 .sb-bar-notyet { background: var(--sb-notyet); }
+.sb-reg-block { margin-top: 1.25rem; }
+.sb-reg-block h3 { font: 700 1.05rem/1.3 var(--font-head); margin: 0 0 0.55rem; }
+.sb-glances-reg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sb-bar-reg { border: 1px solid var(--sb-notyet-stroke); }
+.sb-bar-filled { background: var(--sb-within); }
+.sb-bar-part { background: var(--sb-close); }
+.sb-bar-open { background: var(--sb-notyet); }
 .sb-counts {
   margin: 0;
   font: 11.5px/1.4 var(--font-ui);
@@ -1213,6 +1224,12 @@ header.sitebar.fixed { position: fixed; }
     gap: 0.65rem;
   }
   .sb-glance { scroll-snap-align: start; }
+  .sb-glances.sb-glances-reg {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-flow: row;
+    overflow-x: visible;
+    padding-bottom: 0;
+  }
   .fd-grid { grid-template-columns: minmax(0, 1fr); }
   .pdg-nums { grid-template-columns: minmax(0, 1fr); }
   .badge { white-space: normal; }
@@ -1486,6 +1503,8 @@ SITE_SECTIONS = (
         ("nist", "NIST", "status/nist.html"),
         ("codata", "CODATA", "status/codata.html"),
         ("planck", "Planck", "status/planck.html"),
+        ("laws", "Laws", "status/laws.html"),
+        ("observations", "Observations", "status/observations.html"),
     )),
     ("claims", "Claims", "claims/index.html", ()),
 )

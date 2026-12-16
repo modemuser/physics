@@ -33,6 +33,7 @@ import sys
 
 from scipy.optimize import brentq
 
+from physics import alphabet
 from physics.data import apr1998, bps1971, codata, ruester2006
 from physics.nuclei import crust as K
 from physics.nuclei import star as S
@@ -72,7 +73,7 @@ def apr_proton_fraction(n_b: float) -> float:
 
     def charge(x: float) -> float:
         mu = 4 * e_sym * (1 - 2 * x)
-        n_lep = sum(max(mu * mu - m * m, 0.0) ** 1.5 for m in (m_e, m_mu)) / (3 * math.pi ** 2 * hbar_c ** 3)
+        n_lep = sum(max(mu * mu - m * m, 0.0) ** 1.5 for m in (m_e, m_mu)) / (3 * alphabet.half_turn() ** 2 * hbar_c ** 3)
         return x * n_b - n_lep
     return brentq(charge, 1e-6, 0.5 - 1e-9)
 

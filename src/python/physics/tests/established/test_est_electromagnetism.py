@@ -12,6 +12,7 @@ import importlib
 import math
 import sys
 
+from physics import alphabet
 from physics.data import codata
 from physics.tests.targets import expected_failure, run_module
 
@@ -84,7 +85,7 @@ def test_target_H_198_casimir_vacuum_force() -> None:
     """Target (Casimir 1948; Mohideen & Roy 1998, doi:10.1103/PhysRevLett.81.4549): vacuum zero-point
     pressure between conducting plates F/A = -pi^2 hbar c / (240 d^4)."""
     from physics.light import casimir  # type: ignore[attr-defined]
-    prefactor = -(math.pi ** 2) / (2 * math.factorial(5))
+    prefactor = -(alphabet.half_turn() ** 2) / (2 * math.factorial(5))
     assert abs(casimir.dimensionless_pressure_prefactor() - prefactor) < 1e-6
 
 

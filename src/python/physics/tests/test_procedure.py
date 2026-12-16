@@ -19,6 +19,7 @@ the lab notes of every run (searched first, predictions, results, slips), read b
     test_no_commit_on_this_branch_carries_a_signature   since the merge base with main (or the last 200)
     test_the_brief_opens_with_the_four_lines            verbatim, first
     test_the_brief_carries_its_search                   two searches with different words, each named, the tree named
+    test_the_brief_search_ranks_all_words_and_newest_first
     test_the_brief_lists_the_rules_and_keeps_failed_predictions_failed
     test_the_lab_notes_reading_on_examples              what counts as a heading of each section
     test_every_run_has_its_lab_notes                    every tracked run from 2700: searched, predictions, results, slips
@@ -285,6 +286,35 @@ def test_the_brief_lists_the_rules_and_keeps_failed_predictions_failed() -> None
     for r in _rules():
         assert str(r["statement"]).strip() in text, f"rule {r['number']} not in the brief"
     assert text.rstrip().endswith("Do the task.")
+
+
+def test_the_brief_search_ranks_all_words_and_newest_first() -> None:
+    brief = _load("brief")
+    sec = str(_fn(brief, "search_section")([["end", "nucleus", "crystal"], ["neutron", "star"]]))
+    for query, n_words in (("end nucleus crystal", 3), ("neutron star", 2)):
+        marker = f"registry.py find {query}:"
+        assert marker in sec, sec
+        block = sec.split(marker, 1)[1].split("\n\n", 1)[0]
+        hits = [line for line in block.splitlines() if line.strip().startswith("[")]
+        assert len(hits) == 8, (query, hits)
+        assert all(line.strip().startswith(f"[{n_words}/{n_words}]") for line in hits), (query, hits)
+        assert any("CRY-NEW-506" in line for line in hits), (query, hits)
+        assert any("CRY-NEW-507" in line for line in hits), (query, hits)
+
+    reg_mod_path = ROOT / "scripts" / "registry.py"
+    spec = importlib.util.spec_from_file_location("scripts_registry", reg_mod_path)
+    assert spec is not None and spec.loader is not None
+    reg = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(reg)
+    import io
+    from contextlib import redirect_stdout
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        reg.find(["neutron", "star"], limit=20)
+    pairs = re.findall(r"\[(\d+)/2\] (\S+)", buf.getvalue())
+    dates = {r["id"]: r.get("date", "") for r in reg.load("all")}
+    matched = [(int(k), dates[i]) for k, i in pairs]
+    assert matched == sorted(matched, reverse=True), list(zip(pairs, matched))
 
 
 # -- runs (rule 5: lab notes) ---------------------------------------------------------------------------------------

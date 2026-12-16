@@ -7,12 +7,16 @@ for data editions (`physics.data.codata`, `physics.data.pdg`, `physics.data.nist
 """
 from __future__ import annotations
 
+import ast
+import collections
 import csv
 import html
+import importlib
 import json
 import math
 import os
 import re
+import unicodedata
 from typing import Any
 
 from physics import si
@@ -927,6 +931,7 @@ def build_scoreboard_data(root: str, scoreboard_mod: Any = None) -> dict[str, An
     editions = load_editions(root)
     ed_sentence = editions_sentence(editions)
     ref = _get_ref()
+    laws_obs = build_laws_and_observations_data(root)
 
     if scoreboard_mod is None:
         try:
@@ -959,6 +964,7 @@ def build_scoreboard_data(root: str, scoreboard_mod: Any = None) -> dict[str, An
             "l_planck": ref.l_planck,
             "l_hubble": ref.l_hubble,
             "datasets": datasets,
+            "laws_observations": laws_obs,
         }
 
     raw_rows = list(scoreboard_mod.table())
@@ -1064,6 +1070,446 @@ def build_scoreboard_data(root: str, scoreboard_mod: Any = None) -> dict[str, An
         "l_planck": ref.l_planck,
         "l_hubble": ref.l_hubble,
         "datasets": datasets_out,
+        "laws_observations": laws_obs,
+    }
+
+
+_MOD_CHAPTER_FALLBACK: dict[str, str] = {
+    "spacetime.lorentz": "space-time",
+    "spacetime": "schwarzschild",
+    "einstein": "schwarzschild",
+    "gravitation": "schwarzschild",
+    "quantum.qft": "frames-on-the-links",
+    "quantum": "two-walks",
+    "light": "light",
+    "electromagnetism": "light",
+    "thermo": "crowd-temperature",
+    "cosmos": "stack-as-time",
+    "cosmology": "stack-as-time",
+    "atoms": "first-atom",
+    "nuclei": "first-atom",
+    "atomic_nuclear": "first-atom",
+    "particles": "lepton-masses",
+    "flavor": "one-generation",
+    "generations": "one-generation",
+    "matter": "frames-on-the-links",
+    "gauge": "day-of-thirty",
+    "collision": "day-of-thirty",
+    "machine": "frames-on-the-links",
+}
+
+_EST_STATE_ORDER: tuple[str, ...] = (
+    "filled",
+    "escaped",
+    "part",
+    "different",
+    "evaded",
+    "not_evaded",
+    "undecided",
+    "broken",
+    "hollow",
+)
+
+
+def _san_pub(text: str) -> str:
+    text = re.sub(r"\btower\b", "series", text, flags=re.I)
+    text = re.sub(r"\bspines?\b", "book", text, flags=re.I)
+    text = re.sub(r"\bropes?\b", "line", text, flags=re.I)
+    return text.replace("not_evaded", "not evaded")
+
+
+def _bib_author_year(root: str) -> dict[str, str]:
+    bib = os.path.join(root, "paper", "refs.bib")
+    if not os.path.isfile(bib):
+        return {}
+    acc = {'"': "\u0308", "'": "\u0301", "`": "\u0300", "^": "\u0302", "~": "\u0303", "c": "\u0327", "v": "\u030c", "H": "\u030b", ".": "\u0307", "u": "\u0306"}
+    lig = {"ss": "ß", "ae": "æ", "AE": "Æ", "oe": "œ", "o": "ø", "O": "Ø", "l": "ł", "L": "Ł", "aa": "å", "AA": "Å", "i": "ı"}
+
+    def plain(x: str) -> str:
+        x = re.sub(r'\\(["\'`^~.]|[cvHu](?=\{|\s))\s*\{?([A-Za-z])\}?', lambda m: unicodedata.normalize("NFC", m.group(2) + acc[m.group(1)]), x or "")
+        x = re.sub(r"\\(ss|ae|AE|oe|aa|AA|o|O|l|L|i)(?![A-Za-z])\s*", lambda m: lig[m.group(1)], x)
+        return re.sub(r"\s+", " ", re.sub(r"\\[a-zA-Z]+\s*|[{}$\\]", "", x or "").replace("~", " ")).strip()
+
+    out: dict[str, str] = {}
+    raw = open(bib, encoding="utf-8").read()
+    for m in re.finditer(r"^@(\w+)\{([^,\s]+),(.*?)\n\}", raw, re.M | re.S):
+        fields = dict((k.lower(), v) for k, v in re.findall(r"^\s*(\w+)\s*=\s*\{(.*)\},?\s*$", m.group(3), re.M))
+        au = [plain(a).split(",")[0].strip() for a in re.split(r"\s+and\s+", fields.get("author") or fields.get("editor") or "")]
+        au = [a for a in au if a]
+        others = "others" in au
+        au = [a for a in au if a != "others"]
+        who = (au[0] + " et al." if len(au) > 2 or others else " and ".join(au)) if au else plain(fields.get("title", ""))[:40] or m.group(2)
+        out[m.group(2)] = f"{who}, {plain(fields.get('year', '')) or 'n.d.'}"
+    return out
+
+
+def _fill_level(r: dict[str, Any], parts: list[dict[str, Any]]) -> int | None:
+    if r.get("status") in ("parked", "failed", "withdrawn", "settled"):
+        return None
+    if r.get("whole") and r.get("status") == "proven":
+        return 3
+    if any(q.get("status") == "proven" for q in parts):
+        return 2
+    if parts and r.get("status") == "proven":
+        return 2
+    if r.get("status") == "computed" or any(q.get("status") == "computed" for q in parts):
+        return 1
+    return 3 if r.get("status") == "proven" else 0
+
+
+def _index_test_defs(root: str) -> tuple[dict[str, dict[str, Any]], dict[str, list[str]], dict[str, list[str]], dict[str, list[str]]]:
+    tests_root = os.path.join(root, "src", "python", "physics", "tests")
+    fn_map: dict[str, dict[str, Any]] = {}
+    by_hid: dict[str, list[str]] = collections.defaultdict(list)
+    by_cid: dict[str, list[str]] = collections.defaultdict(list)
+    by_file: dict[str, list[str]] = collections.defaultdict(list)
+    if not os.path.isdir(tests_root):
+        return fn_map, by_hid, by_cid, by_file
+
+    for dp, dns, fns in os.walk(tests_root):
+        dns.sort()
+        for fn in sorted(fns):
+            if not (fn.startswith("test_") and fn.endswith(".py")):
+                continue
+            full = os.path.join(dp, fn)
+            rel = os.path.relpath(full, tests_root).replace(os.sep, "/")
+            mod_name = "physics.tests." + rel[:-3].replace("/", ".")
+            try:
+                tree = ast.parse(open(full, encoding="utf-8").read())
+            except (OSError, SyntaxError):
+                continue
+            for node in tree.body:
+                if not isinstance(node, ast.FunctionDef) or not node.name.startswith("test_"):
+                    continue
+                has_xf = any(
+                    (isinstance(dec, ast.Name) and dec.id == "expected_failure")
+                    or (isinstance(dec, ast.Call) and isinstance(dec.func, ast.Name) and dec.func.id == "expected_failure")
+                    for dec in node.decorator_list
+                )
+                spec = f"{rel}::{node.name}"
+                fn_map[spec] = {
+                    "spec": spec,
+                    "rel": rel,
+                    "name": node.name,
+                    "lineno": node.lineno,
+                    "mod_name": mod_name,
+                    "xfail": has_xf,
+                    "url": f"{REPO_URL}/blob/main/src/python/physics/tests/{rel}#L{node.lineno}",
+                }
+                by_file[rel].append(spec)
+                mh = re.match(r"test_(?:target_)?H_(\d+)", node.name)
+                if mh:
+                    by_hid[f"H-{int(mh.group(1)):03d}"].append(spec)
+                mc = re.match(r"test_CRY_?(\d+)", node.name)
+                if mc:
+                    by_cid[f"CRY-{int(mc.group(1)):03d}"].append(spec)
+    return fn_map, by_hid, by_cid, by_file
+
+
+_SPEC_RE = re.compile(r"tests/([A-Za-z0-9_./]+\.py)::([A-Za-z0-9_]+)")
+_FILE_RE = re.compile(r"tests/([A-Za-z0-9_./]+\.py)(?!::)")
+
+
+def _resolve_diamond_specs(
+    d: dict[str, Any],
+    fn_map: dict[str, dict[str, Any]],
+    by_hid: dict[str, list[str]],
+    by_file: dict[str, list[str]],
+) -> tuple[list[str], bool]:
+    """Return (test specs, is_specific_fn_or_module_target) for a diamond in established.json."""
+    t_txt = str(d.get("test") or "")
+    n_txt = str(d.get("note") or "")
+    explicit = [f"{a}::{b}" for a, b in _SPEC_RE.findall(t_txt)]
+    if explicit:
+        return [s for s in explicit if s in fn_map], True
+    hid_specs = by_hid.get(str(d.get("id") or ""), [])
+    if hid_specs:
+        return hid_specs, True
+    note_explicit = [f"{a}::{b}" for a, b in _SPEC_RE.findall(n_txt)]
+    if note_explicit:
+        return [s for s in note_explicit if s in fn_map], True
+    t_files = [rf for rf in _FILE_RE.findall(t_txt) if rf in by_file]
+    if t_files:
+        specs: list[str] = []
+        for rf in t_files:
+            specs.extend(by_file[rf])
+        return specs, True
+    return [], False
+
+
+def _run_spec_outcome(spec: str, fn_map: dict[str, dict[str, Any]]) -> str:
+    info = fn_map.get(spec)
+    if not info:
+        return "missing"
+    mod = importlib.import_module(info["mod_name"])
+    fn = getattr(mod, info["name"])
+    try:
+        res = fn()
+    except BaseException as exc:
+        return f"fail:{type(exc).__name__}"
+    if isinstance(res, str) and res.startswith("expected failure:"):
+        return "xfail"
+    if res == "skip":
+        return "skip"
+    return "pass"
+
+
+def _derive_diamond_state(
+    d: dict[str, Any],
+    specs: list[str],
+    is_target: bool,
+    outcomes: list[str],
+) -> tuple[str, bool]:
+    """Derive display state from named test results; 'part' stays 'part' when established.json says so."""
+    reg_state = str(d.get("state") or "hollow")
+    if not (is_target and specs):
+        return reg_state, False
+    if reg_state == "part":
+        return "part", True
+    if any("_differs_" in s for s in specs):
+        return reg_state, True
+    if outcomes and all(o == "pass" for o in outcomes):
+        return ("escaped" if reg_state == "escaped" else "filled"), True
+    if outcomes and all(o == "xfail" for o in outcomes):
+        if reg_state in ("hollow", "undecided", "different", "evaded", "not_evaded", "broken"):
+            return reg_state, True
+        return "hollow", True
+    return reg_state, False
+
+
+def check_established_test_agreement(root: str, *, run_tests: bool = False) -> list[str]:
+    """Check every established.json entry naming a test agrees with its test's actual result."""
+    est = json.load(open(os.path.join(root, "registry", "established.json"), encoding="utf-8"))
+    fn_map, by_hid, _by_cid, by_file = _index_test_defs(root)
+    errs: list[str] = []
+    for d in est:
+        hid = str(d["id"])
+        reg_state = str(d.get("state") or "hollow")
+        specs, is_target = _resolve_diamond_specs(d, fn_map, by_hid, by_file)
+        if not (is_target and specs):
+            continue
+        if run_tests:
+            outcomes = [_run_spec_outcome(s, fn_map) for s in specs]
+        else:
+            outcomes = ["xfail" if fn_map[s]["xfail"] else "pass" for s in specs if s in fn_map]
+        if any(o.startswith("fail:") or o == "missing" for o in outcomes):
+            errs.append(f"{hid} ({reg_state}): test error {list(zip(specs, outcomes))}")
+            continue
+        if reg_state == "part":
+            if all(o == "xfail" for o in outcomes):
+                errs.append(f"{hid} (part): all named tests xfail {specs}")
+            continue
+        if any("_differs_" in s for s in specs):
+            if reg_state not in ("different", "not_evaded") or not all(o == "pass" for o in outcomes):
+                errs.append(f"{hid} ({reg_state}): differs test {list(zip(specs, outcomes))}")
+            continue
+        if all(o == "pass" for o in outcomes):
+            if reg_state not in ("filled", "escaped"):
+                errs.append(f"{hid}: registry state={reg_state!r} vs test=pass {specs}")
+        elif all(o == "xfail" for o in outcomes):
+            if reg_state in ("filled", "escaped"):
+                errs.append(f"{hid}: registry state={reg_state!r} vs test=xfail {specs}")
+    return errs
+
+
+def _chapter_for_est(d: dict[str, Any], specs: list[str], est_to_hl: dict[str, dict[str, Any]], rec_by_id: dict[str, dict[str, Any]], hl_by_key: dict[str, dict[str, Any]]) -> tuple[str, str, str]:
+    eid = str(d["id"])
+    if eid in est_to_hl:
+        h = est_to_hl[eid]
+        return str(h.get("group") or sw("st.no_section")), str(h["key"]), str(h.get("short") or h["key"])
+    for rid in d.get("records") or []:
+        sec = (rec_by_id.get(rid) or {}).get("section")
+        if sec and sec in hl_by_key:
+            h = hl_by_key[sec]
+            return str(h.get("group") or sw("st.no_section")), str(h["key"]), str(h.get("short") or h["key"])
+    mod = str(d.get("module") or "").removeprefix("physics.")
+    for pref, hkey in _MOD_CHAPTER_FALLBACK.items():
+        if mod == pref or mod.startswith(pref + "."):
+            h = hl_by_key.get(hkey) or {}
+            return str(h.get("group") or sw("st.no_section")), "", ""
+    for s in specs:
+        low = s.lower()
+        for pref, hkey in _MOD_CHAPTER_FALLBACK.items():
+            tok = pref.split(".")[-1]
+            if tok in low:
+                h = hl_by_key.get(hkey) or {}
+                return str(h.get("group") or sw("st.no_section")), "", ""
+    return sw("st.no_section"), "", ""
+
+
+def build_laws_and_observations_data(root: str) -> dict[str, Any]:
+    """Compute Laws (named records) and Observations (established results) from registry and tests."""
+    crystal_path = os.path.join(root, "registry", "results", "crystal.jsonl")
+    recs: list[dict[str, Any]] = []
+    if os.path.isfile(crystal_path):
+        for line in open(crystal_path, encoding="utf-8"):
+            if line.strip():
+                recs.append(json.loads(line))
+    rec_by_id = {r["id"]: r for r in recs}
+
+    headlines = json.load(open(os.path.join(root, "registry", "headlines.json"), encoding="utf-8"))
+    hl_by_key = {h["key"]: h for h in headlines if h.get("key")}
+    chapter_order = list(dict.fromkeys(str(h.get("group") or "") for h in headlines if h.get("group")))
+
+    nam_to_hl: dict[str, dict[str, Any]] = {}
+    est_to_hl: dict[str, dict[str, Any]] = {}
+    for h in headlines:
+        for nid in h.get("names") or []:
+            nam_to_hl.setdefault(nid, h)
+        for eid in h.get("established") or []:
+            est_to_hl.setdefault(eid, h)
+
+    bib = _bib_author_year(root)
+    fn_map, by_hid, by_cid, by_file = _index_test_defs(root)
+
+    def fmt_papers(cites: list[str] | None) -> str:
+        return "; ".join(bib.get(k, k) for k in (cites or []))
+
+    # --- Named laws ---
+    parts_map: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
+    for r in recs:
+        if r.get("part_of"):
+            parts_map[r["part_of"]].append(r)
+
+    fill_labels = {
+        3: sw("st.law_whole"),
+        2: sw("st.law_part_proven"),
+        1: sw("st.law_computed"),
+        0: sw("st.law_open"),
+    }
+    law_entries: list[dict[str, Any]] = []
+    law_counts = collections.Counter()
+    for r in recs:
+        if not (r.get("name") and not r.get("part_of")):
+            continue
+        rid = str(r["id"])
+        pts = parts_map.get(rid, [])
+        fl = _fill_level(r, pts)
+        fl_key = fl if fl in (0, 1, 2, 3) else 0
+        law_counts[fl_key] += 1
+
+        sec = str(r.get("section") or "")
+        h = hl_by_key.get(sec) or nam_to_hl.get(rid)
+        if h:
+            chapter = str(h.get("group") or sw("st.no_section"))
+            sec_key = str(h["key"])
+            sec_short = str(h.get("short") or sec_key)
+        else:
+            chapter = sw("st.no_section")
+            sec_key = ""
+            sec_short = ""
+
+        lean_refs = list(r.get("lean") or [])
+        lean_url = ""
+        lean_label = ""
+        if lean_refs:
+            ref0 = lean_refs[0]
+            mod_p, _, decl = ref0.partition(".")
+            lean_url = f"{REPO_URL}/blob/main/src/lean/{mod_p}.lean"
+            lean_label = decl or os.path.basename(mod_p)
+
+        test_links = [
+            {"spec": s, "label": fn_map[s]["name"], "url": fn_map[s]["url"]}
+            for s in by_cid.get(rid, [])
+            if s in fn_map
+        ]
+
+        law_entries.append({
+            "id": rid,
+            "name": _san_pub(str(r["name"])),
+            "fill": fl_key,
+            "fill_label": fill_labels[fl_key],
+            "status": str(r.get("status") or ""),
+            "parts_count": len(pts),
+            "parts_proven": sum(1 for q in pts if q.get("status") == "proven"),
+            "chapter": _san_pub(chapter),
+            "section": sec_key,
+            "section_short": _san_pub(sec_short),
+            "rung": _san_pub(str(r.get("rung") or "")),
+            "lean_url": lean_url,
+            "lean_label": lean_label,
+            "tests": test_links,
+            "papers": fmt_papers(r.get("cites")),
+        })
+
+    def group_by_chapter(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        buckets: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
+        for e in entries:
+            buckets[e["chapter"]].append(e)
+        ordered: list[dict[str, Any]] = []
+        seen: set[str] = set()
+        for ch in chapter_order + [sw("st.no_section")]:
+            if ch in buckets and ch not in seen:
+                ordered.append({"chapter": ch, "entries": buckets[ch]})
+                seen.add(ch)
+        for ch, items in buckets.items():
+            if ch not in seen:
+                ordered.append({"chapter": ch, "entries": items})
+        return ordered
+
+    law_chapters = group_by_chapter(law_entries)
+    law_entries_ordered = [e for ch in law_chapters for e in ch["entries"]]
+    laws_total = len(law_entries_ordered)
+    laws_summary = {
+        "whole": law_counts[3],
+        "part_proven": law_counts[2],
+        "computed": law_counts[1],
+        "in_part": law_counts[2] + law_counts[1],
+        "open": law_counts[0],
+        "total": laws_total,
+    }
+
+    # --- Observations (established results) ---
+    est_list = json.load(open(os.path.join(root, "registry", "established.json"), encoding="utf-8"))
+    est_state_labels = {k: sw(f"st.obs_{k}") for k in _EST_STATE_ORDER}
+    obs_entries: list[dict[str, Any]] = []
+    obs_counts = collections.Counter()
+
+    for d in est_list:
+        eid = str(d["id"])
+        specs, is_target = _resolve_diamond_specs(d, fn_map, by_hid, by_file)
+        ast_outcomes = ["xfail" if fn_map[s]["xfail"] else "pass" for s in specs if s in fn_map]
+        eff_state, test_derived = _derive_diamond_state(d, specs, is_target, ast_outcomes)
+        obs_counts[eff_state] += 1
+        chapter, sec_key, sec_short = _chapter_for_est(d, specs, est_to_hl, rec_by_id, hl_by_key)
+        test_links = [
+            {"spec": s, "label": fn_map[s]["name"], "url": fn_map[s]["url"]}
+            for s in specs[:4]
+            if s in fn_map
+        ]
+        obs_entries.append({
+            "id": eid,
+            "name": _san_pub(str(d["name"])),
+            "state": eff_state,
+            "registry_state": str(d.get("state") or "hollow"),
+            "state_label": est_state_labels.get(eff_state, eff_state.replace("_", " ")),
+            "test_derived": test_derived,
+            "tier": d.get("tier"),
+            "chapter": _san_pub(chapter),
+            "section": sec_key,
+            "section_short": _san_pub(sec_short),
+            "records": list(d.get("records") or []),
+            "tests": test_links,
+            "papers": fmt_papers(d.get("cites")),
+        })
+
+    obs_chapters = group_by_chapter(obs_entries)
+    obs_entries_ordered = [e for ch in obs_chapters for e in ch["entries"]]
+    obs_total = len(obs_entries_ordered)
+    obs_reached = obs_counts["filled"] + obs_counts["escaped"]
+    obs_in_part = obs_counts["part"]
+    obs_open = obs_total - obs_reached - obs_in_part
+    obs_summary = {
+        "reached": obs_reached,
+        "in_part": obs_in_part,
+        "open": obs_open,
+        "total": obs_total,
+        "by_state": {k: int(obs_counts[k]) for k in _EST_STATE_ORDER},
+    }
+
+    return {
+        "laws": {"summary": laws_summary, "chapters": law_chapters, "entries": law_entries_ordered},
+        "observations": {"summary": obs_summary, "chapters": obs_chapters, "entries": obs_entries_ordered},
     }
 
 
@@ -1286,6 +1732,67 @@ _SHARED_CELL_JS = """\
   }"""
 
 
+def _reg_bar_html(filled: int, in_part: int, open_cnt: int, total: int) -> str:
+    if total <= 0:
+        return "<div class='sb-bar sb-bar-reg' aria-hidden='true'><span class='sb-bar-open' style='width:100%'></span></div>"
+    segs = []
+    for cls_name, cnt in (("filled", filled), ("part", in_part), ("open", open_cnt)):
+        if cnt > 0:
+            pct = (cnt / total) * 100.0
+            segs.append(f"<span class='sb-bar-{cls_name}' style='width:{pct:.3f}%'></span>")
+    return f"<div class='sb-bar sb-bar-reg' aria-hidden='true'>{''.join(segs)}</div>"
+
+
+def render_laws_observations_block(laws_obs: dict[str, Any] | None, href_prefix: str = "status/") -> str:
+    if not laws_obs:
+        return ""
+    laws = laws_obs["laws"]
+    obs = laws_obs["observations"]
+    ls = laws["summary"]
+    os_ = obs["summary"]
+    bst = os_["by_state"]
+
+    rest_parts = []
+    for k in ("part", "different", "not_evaded", "evaded", "broken", "undecided", "hollow"):
+        cnt = int(bst.get(k, 0))
+        if cnt > 0:
+            rest_parts.append(f"{cnt} {sw(f'st.obs_{k}')}")
+    obs_sub = sw("sb.obs_sub", filled=bst.get("filled", 0), escaped=bst.get("escaped", 0), rest=" · ".join(rest_parts))
+
+    laws_card = (
+        f'<article class="sb-glance">'
+        f'<a class="sb-glance-link" href="{html.escape(href_prefix)}laws.html" data-sb-overview="laws">'
+        f"<div class='sb-glance-head'>"
+        f"<span class='sb-glance-name'>{sw_html('sb.laws_label')}</span>"
+        f"<span class='sb-glance-total'>{ls['total']}</span>"
+        f"</div>"
+        f"{_reg_bar_html(ls['whole'], ls['in_part'], ls['open'], ls['total'])}"
+        f"<p class='sb-counts'>"
+        f"<span class='sb-counts-main'>{sw_html('sb.laws_main', whole=ls['whole'], in_part=ls['in_part'], open=ls['open'])}</span>"
+        f"<span class='sb-counts-sub'>{sw_html('sb.laws_sub', part_proven=ls['part_proven'], computed=ls['computed'])}</span>"
+        f"</p></a></article>"
+    )
+    obs_card = (
+        f'<article class="sb-glance">'
+        f'<a class="sb-glance-link" href="{html.escape(href_prefix)}observations.html" data-sb-overview="observations">'
+        f"<div class='sb-glance-head'>"
+        f"<span class='sb-glance-name'>{sw_html('sb.obs_label')}</span>"
+        f"<span class='sb-glance-total'>{os_['total']}</span>"
+        f"</div>"
+        f"{_reg_bar_html(os_['reached'], os_['in_part'], os_['open'], os_['total'])}"
+        f"<p class='sb-counts'>"
+        f"<span class='sb-counts-main'>{sw_html('sb.obs_main', reached=os_['reached'], in_part=os_['in_part'], open=os_['open'])}</span>"
+        f"<span class='sb-counts-sub'>{html.escape(obs_sub)}</span>"
+        f"</p></a></article>"
+    )
+    return (
+        f'<div class="sb-reg-block" id="laws-and-observations">'
+        f'<h3>{sw_html("sb.reg_title")}</h3>'
+        f'<div class="sb-glances sb-glances-reg">{laws_card}{obs_card}</div>'
+        f"</div>"
+    )
+
+
 def render_glances_section(sb_data: dict[str, Any], href_prefix: str = "status/") -> str:
     """Render 'Where it stands': five dataset glances in scale order, per-dataset diverging legend, and editions."""
     avail = bool(sb_data.get("available"))
@@ -1347,6 +1854,7 @@ def render_glances_section(sb_data: dict[str, Any], href_prefix: str = "status/"
   {_diverging_legend_html()}
   <div class="sb-glances">{''.join(cards)}</div>
   <p class="sec-note sb-editions">{html.escape(sb_data['editions_sentence'])}</p>
+  {render_laws_observations_block(sb_data.get('laws_observations'), href_prefix=href_prefix)}
 </section>
 <script>
 (function () {{

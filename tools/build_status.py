@@ -1436,10 +1436,106 @@ def render_planck_html(sb_data: dict) -> str:
     return render_page(f"Planck status — {SITE_TITLE}", body, mathjax=False)
 
 
+_STATE_FILTER_JS = """\
+<script>
+(function () {
+  var body = document.getElementById("filter-list");
+  var bar = document.getElementById("filter-bar");
+  var msg = document.getElementById("filter-msg");
+  var resetBtn = document.getElementById("filter-reset");
+  if (!body || !bar || !msg) return;
+  var rows = Array.prototype.slice.call(body.querySelectorAll("article.pdg-row[data-state]"));
+  var chaps = Array.prototype.slice.call(body.querySelectorAll("section.chapter-group"));
+  var btns = Array.prototype.slice.call(document.querySelectorAll("[data-filter-state]"));
+  var aliases = {};
+  try { aliases = JSON.parse(body.getAttribute("data-aliases") || "{}"); } catch (e) {}
+  var labels = {};
+  btns.forEach(function (b) {
+    var st = b.getAttribute("data-filter-state");
+    var lbl = b.getAttribute("data-filter-label");
+    if (st && lbl) labels[st] = lbl;
+  });
+  var active = "all";
+  function matches(rowState, slug) {
+    if (!slug || slug === "all") return true;
+    var list = aliases[slug];
+    if (list && list.indexOf(rowState) !== -1) return true;
+    return rowState === slug;
+  }
+  function apply(slug, syncHash) {
+    var target = (slug || "all").toLowerCase();
+    if (target !== "all" && !labels[target] && !aliases[target] && !rows.some(function (r) { return r.getAttribute("data-state") === target; })) {
+      target = "all";
+    }
+    active = target;
+    var shown = 0;
+    rows.forEach(function (r) {
+      var ok = matches(r.getAttribute("data-state"), target);
+      r.hidden = !ok;
+      if (ok) shown += 1;
+    });
+    chaps.forEach(function (sec) {
+      var cnt = sec.querySelectorAll("article.pdg-row[data-state]:not([hidden])").length;
+      sec.hidden = (cnt === 0);
+      var nEl = sec.querySelector(".chap-count");
+      if (nEl) nEl.textContent = "(" + cnt + ")";
+    });
+    btns.forEach(function (b) {
+      var on = (b.getAttribute("data-filter-state") === target && target !== "all") || (target === "all" && b.getAttribute("data-filter-state") === "all");
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      var tr = b.closest("tr");
+      if (tr) tr.classList.toggle("is-active", on);
+    });
+    if (target === "all") {
+      bar.hidden = true;
+      msg.textContent = "";
+    } else {
+      bar.hidden = false;
+      var lbl = labels[target] || target.replace(/-/g, " ");
+      msg.textContent = (bar.getAttribute("data-fmt") || "{shown}/{total}: {label}")
+        .replace("{shown}", String(shown))
+        .replace("{total}", String(rows.length))
+        .replace("{label}", lbl);
+    }
+    if (syncHash) {
+      var nextHash = target === "all" ? "" : "#state=" + encodeURIComponent(target);
+      if (nextHash) {
+        if (location.hash !== nextHash) history.replaceState(null, "", nextHash);
+      } else if (location.hash && /^#state=/i.test(location.hash)) {
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+    }
+  }
+  function readHash() {
+    var m = /^#state=([A-Za-z0-9_-]+)/i.exec(location.hash || "");
+    return m ? decodeURIComponent(m[1]).toLowerCase() : "all";
+  }
+  document.addEventListener("click", function (ev) {
+    var el = ev.target && ev.target.closest ? ev.target.closest("[data-filter-state]") : null;
+    if (!el) return;
+    ev.preventDefault();
+    var target = el.getAttribute("data-filter-state") || "all";
+    var next = (target !== "all" && target === active) ? "all" : target;
+    apply(next, true);
+  });
+  if (resetBtn) {
+    resetBtn.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      apply("all", true);
+    });
+  }
+  window.addEventListener("hashchange", function () { apply(readHash(), false); });
+  apply(readHash(), false);
+})();
+</script>"""
+
+
 def render_laws_html(laws_data: dict) -> str:
     s = laws_data["summary"]
     chapters_html = []
     for idx, ch in enumerate(laws_data["chapters"], 1):
+        chap_slug = re.sub(r"[^a-z0-9]+", "-", ch["chapter"].lower()).strip("-") or f"chapter-{idx}"
         items = []
         for e in ch["entries"]:
             fl = e["fill"]
@@ -1452,6 +1548,7 @@ def render_laws_html(laws_data: dict) -> str:
             else:
                 row_cls, badge_cls = "pdg-row pdg-row-open", "badge"
             rid = html.escape(e["id"])
+            state_slug = html.escape(e.get("fill_slug") or {3: "whole", 2: "part-proven", 1: "computed", 0: "open"}[fl])
             rec_html = (
                 f"<code>{rid}</code>"
                 if e["id"].startswith("CRY-NEW-")
@@ -1474,8 +1571,13 @@ def render_laws_html(laws_data: dict) -> str:
                 proof_parts.append(f"<a href='{html.escape(tl['url'])}'><code>{html.escape(tl['label'])}</code></a>")
             proof_html = " · ".join(proof_parts) if proof_parts else "—"
             papers_html = html.escape(e["papers"]) if e.get("papers") else "—"
+            note_html = (
+                f"<div class='pdg-test'><span class='lbl'>{sw_html('st.lbl_summary')}</span>{html.escape(e['summary_text'])}</div>"
+                if e.get("summary_text")
+                else ""
+            )
             items.append(
-                f"<article class='{row_cls}' id='law-{rid}'>"
+                f"<article class='{row_cls}' id='law-{rid}' data-state='{state_slug}' data-chapter='{html.escape(chap_slug)}'>"
                 f"<div class='pdg-head'><span class='pdg-name'>{html.escape(e['name'])}</span>"
                 f"<span class='badge {badge_cls}'>{html.escape(e['fill_label'])}</span></div>"
                 f"<div class='pdg-nums'>"
@@ -1484,14 +1586,32 @@ def render_laws_html(laws_data: dict) -> str:
                 f"<div><span class='lbl'>{sw_html('st.lbl_section')}</span>{sec_html}</div>"
                 f"<div><span class='lbl'>{sw_html('st.lbl_lean')}</span>{proof_html}</div>"
                 f"</div>"
+                f"{note_html}"
                 f"<div class='pdg-test'><span class='lbl'>{sw_html('st.lbl_papers')}</span>{papers_html}</div>"
                 f"</article>"
             )
         chapters_html.append(
-            f"<h2><span class='num'>{idx}</span> {html.escape(ch['chapter'])} ({len(ch['entries'])})</h2>"
+            f"<section class='chapter-group' data-chapter='{html.escape(chap_slug)}'>"
+            f"<h2><span class='num'>{idx}</span> {html.escape(ch['chapter'])} <span class='chap-count'>({len(ch['entries'])})</span></h2>"
             f"<div class='pdg-rows'>{''.join(items)}</div>"
+            f"</section>"
         )
     bar_html = build_scoreboard._reg_bar_html(s["whole"], s["in_part"], s["open"], s["total"])
+    summary_specs = (
+        ("whole", sw("st.law_whole"), s["whole"]),
+        ("part-proven", sw("st.law_part_proven"), s["part_proven"]),
+        ("computed", sw("st.law_computed"), s["computed"]),
+        ("open", sw("st.law_open"), s["open"]),
+    )
+    summary_rows = "".join(
+        f'<tr><td><a class="state-filter" href="#state={slug}" data-filter-state="{slug}" '
+        f'data-filter-label="{html.escape(lbl)}" aria-pressed="false">{html.escape(lbl)}</a></td>'
+        f'<td class="num"><a class="state-filter" href="#state={slug}" data-filter-state="{slug}" '
+        f'data-filter-label="{html.escape(lbl)}" aria-pressed="false">{cnt}</a></td></tr>'
+        for slug, lbl, cnt in summary_specs
+    )
+    all_lbl = sw("st.filter_all")
+    aliases_json = html.escape(json.dumps({"in-part": ["part-proven", "computed"]}, separators=(",", ":")))
     body = f"""
 <header class="hero">
   <h1>{sw_html('st.laws_title')}</h1>
@@ -1503,14 +1623,18 @@ def render_laws_html(laws_data: dict) -> str:
 <div class="table-scroll"><table class="data summary-table">
   <thead><tr><th>{sw_html('st.lbl_fill')}</th><th class="num">Count</th></tr></thead>
   <tbody>
-    <tr><td>{sw_html('st.law_whole')}</td><td class="num">{s['whole']}</td></tr>
-    <tr><td>{sw_html('st.law_part_proven')}</td><td class="num">{s['part_proven']}</td></tr>
-    <tr><td>{sw_html('st.law_computed')}</td><td class="num">{s['computed']}</td></tr>
-    <tr><td>{sw_html('st.law_open')}</td><td class="num">{s['open']}</td></tr>
-    <tr><td>Total</td><td class="num">{s['total']}</td></tr>
+    {summary_rows}
+    <tr><td><a class="state-filter is-active" href="#state=all" data-filter-state="all" data-filter-label="{html.escape(all_lbl)}" aria-pressed="true">{html.escape(all_lbl)}</a></td><td class="num"><a class="state-filter" href="#state=all" data-filter-state="all" data-filter-label="{html.escape(all_lbl)}">{s['total']}</a></td></tr>
   </tbody>
 </table></div>
+<div id="filter-bar" class="filter-bar" data-fmt="{sw_html('st.filter_showing', shown='{shown}', total='{total}', label='{label}')}" hidden>
+  <span id="filter-msg"></span>
+  <a id="filter-reset" class="sb-btn" href="#state=all">{sw_html('st.filter_reset')}</a>
+</div>
+<div id="filter-list" data-aliases="{aliases_json}">
 {''.join(chapters_html)}
+</div>
+{_STATE_FILTER_JS}
 """
     return render_page(f"Laws — {SITE_TITLE}", body, mathjax=False)
 
@@ -1520,6 +1644,7 @@ def render_observations_html(obs_data: dict) -> str:
     bst = s["by_state"]
     chapters_html = []
     for idx, ch in enumerate(obs_data["chapters"], 1):
+        chap_slug = re.sub(r"[^a-z0-9]+", "-", ch["chapter"].lower()).strip("-") or f"chapter-{idx}"
         items = []
         for e in ch["entries"]:
             st = e["state"]
@@ -1532,6 +1657,7 @@ def render_observations_html(obs_data: dict) -> str:
             else:
                 row_cls, badge_cls = "pdg-row pdg-row-open", "badge"
             eid = html.escape(e["id"])
+            state_slug = html.escape(e.get("state_slug") or st.replace("_", "-"))
             rec_links = []
             for r in e.get("records") or []:
                 re_id = html.escape(r)
@@ -1551,9 +1677,14 @@ def render_observations_html(obs_data: dict) -> str:
                 else "—"
             )
             papers_html = html.escape(e["papers"]) if e.get("papers") else "—"
+            note_html = (
+                f"<div class='pdg-test'><span class='lbl'>{sw_html('st.lbl_summary')}</span>{html.escape(e['summary_text'])}</div>"
+                if e.get("summary_text")
+                else ""
+            )
             badge_sfx = f" ({sw('st.obs_state_from_test')})" if e.get("test_derived") else ""
             items.append(
-                f"<article class='{row_cls}' id='obs-{eid}'>"
+                f"<article class='{row_cls}' id='obs-{eid}' data-state='{state_slug}' data-chapter='{html.escape(chap_slug)}'>"
                 f"<div class='pdg-head'><span class='pdg-name'>{html.escape(e['name'])}</span>"
                 f"<span class='badge {badge_cls}'>{html.escape(e['state_label'])}{html.escape(badge_sfx)}</span></div>"
                 f"<div class='pdg-nums'>"
@@ -1563,19 +1694,37 @@ def render_observations_html(obs_data: dict) -> str:
                 f"<div><span class='lbl'>{sw_html('st.lbl_section')}</span>{sec_html}</div>"
                 f"<div><span class='lbl'>{sw_html('st.lbl_tier')}</span>{html.escape(str(e.get('tier') or '—'))}</div>"
                 f"</div>"
+                f"{note_html}"
                 f"<div class='pdg-test'><span class='lbl'>{sw_html('st.lbl_papers')}</span>{papers_html}</div>"
                 f"</article>"
             )
         chapters_html.append(
-            f"<h2><span class='num'>{idx}</span> {html.escape(ch['chapter'])} ({len(ch['entries'])})</h2>"
+            f"<section class='chapter-group' data-chapter='{html.escape(chap_slug)}'>"
+            f"<h2><span class='num'>{idx}</span> {html.escape(ch['chapter'])} <span class='chap-count'>({len(ch['entries'])})</span></h2>"
             f"<div class='pdg-rows'>{''.join(items)}</div>"
+            f"</section>"
         )
     bar_html = build_scoreboard._reg_bar_html(s["reached"], s["in_part"], s["open"], s["total"])
-    state_rows = "".join(
-        f"<tr><td>{sw_html(f'st.obs_{k}')}</td><td class='num'>{bst.get(k, 0)}</td></tr>"
-        for k in build_scoreboard._EST_STATE_ORDER
-        if bst.get(k, 0) > 0
-    )
+    state_rows_parts = []
+    for k in build_scoreboard._EST_STATE_ORDER:
+        cnt = int(bst.get(k, 0))
+        if cnt <= 0:
+            continue
+        slug = k.replace("_", "-")
+        lbl = sw(f"st.obs_{k}")
+        state_rows_parts.append(
+            f'<tr><td><a class="state-filter" href="#state={slug}" data-filter-state="{slug}" '
+            f'data-filter-label="{html.escape(lbl)}" aria-pressed="false">{html.escape(lbl)}</a></td>'
+            f'<td class="num"><a class="state-filter" href="#state={slug}" data-filter-state="{slug}" '
+            f'data-filter-label="{html.escape(lbl)}" aria-pressed="false">{cnt}</a></td></tr>'
+        )
+    all_lbl = sw("st.filter_all")
+    aliases_obj = {
+        "reached": ["filled", "escaped"],
+        "not-reached": ["different", "not-evaded", "evaded", "broken", "undecided", "hollow"],
+        "no-go-holds": ["not-evaded"],
+    }
+    aliases_json = html.escape(json.dumps(aliases_obj, separators=(",", ":")))
     body = f"""
 <header class="hero">
   <h1>{sw_html('st.obs_title')}</h1>
@@ -1587,11 +1736,18 @@ def render_observations_html(obs_data: dict) -> str:
 <div class="table-scroll"><table class="data summary-table">
   <thead><tr><th>{sw_html('st.lbl_state')}</th><th class="num">Count</th></tr></thead>
   <tbody>
-    {state_rows}
-    <tr><td>Total</td><td class="num">{s['total']}</td></tr>
+    {''.join(state_rows_parts)}
+    <tr><td><a class="state-filter is-active" href="#state=all" data-filter-state="all" data-filter-label="{html.escape(all_lbl)}" aria-pressed="true">{html.escape(all_lbl)}</a></td><td class="num"><a class="state-filter" href="#state=all" data-filter-state="all" data-filter-label="{html.escape(all_lbl)}">{s['total']}</a></td></tr>
   </tbody>
 </table></div>
+<div id="filter-bar" class="filter-bar" data-fmt="{sw_html('st.filter_showing', shown='{shown}', total='{total}', label='{label}')}" hidden>
+  <span id="filter-msg"></span>
+  <a id="filter-reset" class="sb-btn" href="#state=all">{sw_html('st.filter_reset')}</a>
+</div>
+<div id="filter-list" data-aliases="{aliases_json}">
 {''.join(chapters_html)}
+</div>
+{_STATE_FILTER_JS}
 """
     return render_page(f"Observations — {SITE_TITLE}", body, mathjax=False)
 

@@ -1116,8 +1116,25 @@ def _san_pub(text: str) -> str:
     text = re.sub(r"\bspines?\b", "book", text, flags=re.I)
     text = re.sub(r"\bropes?\b", "line", text, flags=re.I)
     text = re.sub(r"\bestablished\s+results?\b", "observation", text, flags=re.I)
+    text = re.sub(r"\bdiamonds?\b", "observation", text, flags=re.I)
+    text = re.sub(r"\bhollow\b", "open", text, flags=re.I)
+    text = re.sub(r"\bfilled\b(?!\s+(?:ball|balls|shell|shells|subshell|subshells|orbital|orbitals|band|bands|a\s+place)\b)", "reached", text, flags=re.I)
     text = re.sub(r"\bproven\s+(?:whole\s+)?in\s+Lean\b(?!\s*4\b)", "proven", text, flags=re.I)
     return text.replace("not_evaded", "no-go holds")
+
+
+def _first_pub_sentence(text: str, max_len: int = 180) -> str:
+    """Return a clean short first sentence with internal/banned wording removed."""
+    for sent in re.split(r"(?<=[.!?])\s+", (text or "").strip()):
+        if not sent:
+            continue
+        if re.search(r"\b(?:gates?|not\s+shown|looks\s+like|not\s+derived)\b", sent, re.I) or re.search(r"\bNOR\b", sent):
+            continue
+        s = _san_pub(sent).strip()
+        if len(s) > max_len:
+            s = s[: max_len - 4].rsplit(" ", 1)[0] + " ..."
+        return s
+    return ""
 
 
 def _bib_author_year(root: str) -> dict[str, str]:
@@ -1416,10 +1433,12 @@ def build_laws_and_observations_data(root: str) -> dict[str, Any]:
             if s in fn_map
         ]
 
+        fill_slug = {3: "whole", 2: "part-proven", 1: "computed", 0: "open"}[fl_key]
         law_entries.append({
             "id": rid,
             "name": _san_pub(str(r["name"])),
             "fill": fl_key,
+            "fill_slug": fill_slug,
             "fill_label": fill_labels[fl_key],
             "status": str(r.get("status") or ""),
             "parts_count": len(pts),
@@ -1432,6 +1451,7 @@ def build_laws_and_observations_data(root: str) -> dict[str, Any]:
             "lean_label": lean_label,
             "tests": test_links,
             "papers": fmt_papers(r.get("cites")),
+            "summary_text": _first_pub_sentence(str(r.get("title") or r.get("statement") or "")),
         })
 
     def group_by_chapter(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -1483,6 +1503,7 @@ def build_laws_and_observations_data(root: str) -> dict[str, Any]:
             "id": eid,
             "name": _san_pub(str(d["name"])),
             "state": eff_state,
+            "state_slug": eff_state.replace("_", "-"),
             "registry_state": str(d.get("state") or "hollow"),
             "state_label": est_state_labels.get(eff_state, eff_state.replace("_", " ")),
             "test_derived": test_derived,
@@ -1493,6 +1514,7 @@ def build_laws_and_observations_data(root: str) -> dict[str, Any]:
             "records": list(d.get("records") or []),
             "tests": test_links,
             "papers": fmt_papers(d.get("cites")),
+            "summary_text": _first_pub_sentence(str(d.get("note") or d.get("statement") or "")),
         })
 
     obs_chapters = group_by_chapter(obs_entries)
@@ -1753,39 +1775,59 @@ def render_laws_observations_block(laws_obs: dict[str, Any] | None, href_prefix:
     ls = laws["summary"]
     os_ = obs["summary"]
     bst = os_["by_state"]
+    laws_href = f"{html.escape(href_prefix)}laws.html"
+    obs_href = f"{html.escape(href_prefix)}observations.html"
 
-    rest_parts = []
-    for k in ("part", "different", "not_evaded", "evaded", "broken", "undecided", "hollow"):
-        cnt = int(bst.get(k, 0))
-        if cnt > 0:
-            rest_parts.append(f"{cnt} {sw(f'st.obs_{k}')}")
-    obs_sub = sw("sb.obs_sub", filled=bst.get("filled", 0), escaped=bst.get("escaped", 0), rest=" · ".join(rest_parts))
+    def _clink(page_href: str, slug: str, cnt: int, label: str) -> str:
+        return f'<a class="sb-count-link" href="{page_href}#state={html.escape(slug)}">{cnt} {html.escape(label)}</a>'
 
+    laws_main_links = " · ".join([
+        _clink(laws_href, "whole", ls["whole"], sw("st.law_whole")),
+        _clink(laws_href, "in-part", ls["in_part"], sw("sb.reg_in_part")),
+        _clink(laws_href, "open", ls["open"], sw("st.law_open")),
+    ])
+    laws_sub_links = " · ".join([
+        _clink(laws_href, "part-proven", ls["part_proven"], sw("st.law_part_proven")),
+        _clink(laws_href, "computed", ls["computed"], sw("st.law_computed")),
+    ])
     laws_card = (
-        f'<article class="sb-glance">'
-        f'<a class="sb-glance-link" href="{html.escape(href_prefix)}laws.html" data-sb-overview="laws">'
+        f'<article class="sb-glance sb-glance-reg" data-sb-overview="laws">'
+        f'<a class="sb-glance-link sb-glance-top" href="{laws_href}">'
         f"<div class='sb-glance-head'>"
         f"<span class='sb-glance-name'>{sw_html('sb.laws_label')}</span>"
         f"<span class='sb-glance-total'>{ls['total']}</span>"
         f"</div>"
         f"{_reg_bar_html(ls['whole'], ls['in_part'], ls['open'], ls['total'])}"
+        f"</a>"
         f"<p class='sb-counts'>"
-        f"<span class='sb-counts-main'>{sw_html('sb.laws_main', whole=ls['whole'], in_part=ls['in_part'], open=ls['open'])}</span>"
-        f"<span class='sb-counts-sub'>{sw_html('sb.laws_sub', part_proven=ls['part_proven'], computed=ls['computed'])}</span>"
-        f"</p></a></article>"
+        f"<span class='sb-counts-main'>{laws_main_links}</span>"
+        f"<span class='sb-counts-sub'>{laws_sub_links}</span>"
+        f"</p></article>"
     )
+
+    obs_main_links = " · ".join([
+        _clink(obs_href, "reached", os_["reached"], sw("st.obs_filled")),
+        _clink(obs_href, "part", os_["in_part"], sw("st.obs_part")),
+        _clink(obs_href, "not-reached", os_["open"], sw("st.obs_hollow")),
+    ])
+    obs_sub_items = []
+    for k in ("filled", "escaped", "part", "different", "not_evaded", "evaded", "broken", "undecided", "hollow"):
+        cnt = int(bst.get(k, 0))
+        if cnt > 0:
+            obs_sub_items.append(_clink(obs_href, k.replace("_", "-"), cnt, sw(f"st.obs_{k}")))
     obs_card = (
-        f'<article class="sb-glance">'
-        f'<a class="sb-glance-link" href="{html.escape(href_prefix)}observations.html" data-sb-overview="observations">'
+        f'<article class="sb-glance sb-glance-reg" data-sb-overview="observations">'
+        f'<a class="sb-glance-link sb-glance-top" href="{obs_href}">'
         f"<div class='sb-glance-head'>"
         f"<span class='sb-glance-name'>{sw_html('sb.obs_label')}</span>"
         f"<span class='sb-glance-total'>{os_['total']}</span>"
         f"</div>"
         f"{_reg_bar_html(os_['reached'], os_['in_part'], os_['open'], os_['total'])}"
+        f"</a>"
         f"<p class='sb-counts'>"
-        f"<span class='sb-counts-main'>{sw_html('sb.obs_main', reached=os_['reached'], in_part=os_['in_part'], open=os_['open'])}</span>"
-        f"<span class='sb-counts-sub'>{html.escape(obs_sub)}</span>"
-        f"</p></a></article>"
+        f"<span class='sb-counts-main'>{obs_main_links}</span>"
+        f"<span class='sb-counts-sub'>{' · '.join(obs_sub_items)}</span>"
+        f"</p></article>"
     )
     return (
         f'<div class="sb-reg-block" id="laws-and-observations">'
@@ -1853,10 +1895,10 @@ def render_glances_section(sb_data: dict[str, Any], href_prefix: str = "status/"
     return f"""
 <section id="where-it-stands" class="stands-section">
   <h2>{sw_html('sb.title')}</h2>
+  {render_laws_observations_block(sb_data.get('laws_observations'), href_prefix=href_prefix)}
   {_diverging_legend_html()}
   <div class="sb-glances">{''.join(cards)}</div>
   <p class="sec-note sb-editions">{html.escape(sb_data['editions_sentence'])}</p>
-  {render_laws_observations_block(sb_data.get('laws_observations'), href_prefix=href_prefix)}
 </section>
 <script>
 (function () {{

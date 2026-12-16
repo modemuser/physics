@@ -583,14 +583,10 @@ table.sheet .src { display: block; margin-top: 0.25rem; color: var(--muted); fon
 .anchor-alias { display: block; position: relative; top: -1rem; visibility: hidden; height: 0; }
 
 /* Homepage entries (numbered paper-like list, no card boxes) */
-#reaches h2, #misses h2, #method h2 {
+#method h2 {
   margin: 2.2rem 0 0.5rem;
   padding-bottom: 0.25rem;
   border-bottom: 1px solid var(--line);
-}
-#reaches h3, #misses h3 {
-  margin: 1.5rem 0 0.45rem;
-  font-size: 1.08rem;
 }
 h2 .num, h3 .num, h4 .num {
   color: var(--muted);
@@ -1043,9 +1039,21 @@ header.sitebar.fixed { position: fixed; }
   background: repeating-linear-gradient(-45deg, var(--sb-hatch) 0 2px, var(--sb-neutral) 2px 4px);
 }
 .sb-bar-notyet { background: var(--sb-notyet); }
-.sb-reg-block { margin-top: 1.25rem; }
+.sb-reg-block { margin: 0 0 1.35rem; }
 .sb-reg-block h3 { font: 700 1.05rem/1.3 var(--font-head); margin: 0 0 0.55rem; }
 .sb-glances-reg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sb-glance-reg {
+  display: flex;
+  flex-direction: column;
+  padding: 0.65rem 0.7rem 0.6rem;
+}
+.sb-glance-top { padding: 0; height: auto; }
+.sb-count-link {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px dotted var(--line);
+}
+.sb-count-link:hover { color: var(--acc); border-bottom-color: var(--acc); text-decoration: none; }
 .sb-bar-reg { border: 1px solid var(--sb-notyet-stroke); }
 .sb-bar-filled { background: var(--sb-within); }
 .sb-bar-part { background: var(--sb-close); }
@@ -1056,6 +1064,28 @@ header.sitebar.fixed { position: fixed; }
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  margin: 0.75rem 0 1rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--acc);
+  border-radius: 4px;
+  background: var(--panel);
+  font: 13px/1.4 var(--font-ui);
+}
+.filter-bar[hidden] { display: none; }
+table.summary-table a.state-filter {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+table.summary-table a.state-filter:hover { color: var(--acc); text-decoration: underline; }
+table.summary-table tr.is-active { background: var(--panel); font-weight: 700; }
+table.summary-table tr.is-active a.state-filter { color: var(--acc); }
 .sb-counts-main { display: block; color: var(--fg); font-weight: 500; }
 .sb-counts-sub { display: block; color: var(--muted); margin-top: 0.12rem; }
 .sb-leg-note { font: 11.5px/1.35 var(--font-ui); color: var(--muted); flex-basis: 100%; }

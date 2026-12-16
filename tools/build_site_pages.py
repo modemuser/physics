@@ -879,37 +879,8 @@ def build_index(root: str, site_dir: str) -> None:
 
 {build_scoreboard.render_glances_section(data['scoreboard'])}
 
-<section id="reaches">
-  <h2><span class="num">1</span> {sw_html('home.reaches_title')}</h2>
-  <p class="sec-note">{sw_html('home.reaches_note')}</p>
-
-  <h3><span class="num">1.1</span> {sw_html('home.reaches_measured_title')}</h3>
-  {reaches_measured_html}
-  <p class="sec-note">{sw_html('home.reaches_measured_note_pre')} <a href="status/index.html"><code>physics.scoreboard</code></a>{sw_html('home.reaches_measured_note_post')}</p>
-
-  <h3><span class="num">1.2</span> {sw_html('home.reaches_lean_title', count=len(data['reaches_lean']))}</h3>
-  <ol class="result-list">{reaches_lean_html}</ol>
-
-  <h3><span class="num">1.3</span> {sw_html('home.reaches_est_title', filled=len(data['reaches_established']))}</h3>
-  <ol class="result-list">{reaches_est_html}</ol>
-</section>
-
-<section id="misses">
-  <h2><span class="num">2</span> {sw_html('home.misses_title')}</h2>
-  <p class="sec-note">{sw_html('home.misses_note')}</p>
-
-  <h3><span class="num">2.1</span> {sw_html('home.misses_pdg_title', count=len(data['misses_pdg']))}</h3>
-  <ol class="result-list">{misses_pdg_html}</ol>
-
-  <h3><span class="num">2.2</span> {sw_html('home.misses_est_title', count=len(data['misses_established']))}</h3>
-  <ol class="result-list">{misses_est_html}</ol>
-
-  <h3><span class="num">2.3</span> {sw_html('home.misses_noroute_title', count=len(data['misses_missing']))}</h3>
-  <ol class="result-list">{misses_missing_html}</ol>
-</section>
-
 <section id="method">
-  <h2><span class="num">3</span> {sw_html('home.method_title')}</h2>
+  <h2><span class="num">1</span> {sw_html('home.method_title')}</h2>
   <ol class="method-list">{method_items_html}</ol>
   <p class="meta-line"><a href="method.html">Method</a> · <a href="method.html#code">Code</a> · <a href="feynman.html">Feynman diagrams</a> · <a href="paper/index.html">{sw_html('home.method_pdfs')}</a></p>
 </section>

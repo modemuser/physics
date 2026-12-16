@@ -39,5 +39,5 @@ def fetch(url, out):
 
 
 fetch(IE, 'nist_ionization_energies.csv')
-for sp in ('H I', 'D I', 'He II', 'He I', 'Li I', 'Li II', 'Li III'):
+for sp in ('H I', 'D I', 'He II', 'He I', 'Li I', 'Li II', 'Li III', 'C I', 'Na I'):
     fetch(LEVELS.format(sp=sp.replace(' ', '+')), 'nist_levels_' + sp.replace(' ', '_') + '.csv')

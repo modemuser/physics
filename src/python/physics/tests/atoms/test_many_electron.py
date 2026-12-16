@@ -117,12 +117,9 @@ def test_the_ground_terms_h_to_ca_are_nists() -> None:
     assert {z: many_electron.ground_term(z) for z in UP_TO_CA} == {z: nist.ground_level(z)[0] for z in UP_TO_CA}
 
 
-@expected_failure("run 2738: the J of a level needs each electron's spin coupled to its orbit; the package has no "
-                  "spin-orbit coupling (hydrogen's fine structure, atoms.targets A-03, is open): many_electron.ground_level "
-                  "says so")
 def test_hunds_third_rule_gives_the_ground_levels_j() -> None:
     """Target (NIST ASD, Ground Level): carbon 3P0, nitrogen 4S3/2, oxygen 3P2: the least J below half filling, the
-    largest above."""
+    largest above. Reached in run 2741 (atoms.spin_orbit: the spin-orbit term from the package's Dirac)."""
     from physics.atoms import many_electron
     assert [many_electron.ground_level(z) for z in (6, 7, 8)] == [nist.ground_level(z) for z in (6, 7, 8)]
 

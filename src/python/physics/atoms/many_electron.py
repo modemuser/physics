@@ -13,10 +13,10 @@
                         and L^2 read on it. Lowest first.
   ground_term(z)        the lowest term of the open subshell, F^k from the atom's own exact-exchange field: Hund's
                         first and second rules come out (atoms.valence put the first one in as a reading).
-  ground_level(z)       the J of the ground level: needs spin-orbit coupling, which the package does not have.
+  ground_level(z)       the J of the ground level, with the spin-orbit term of atoms.spin_orbit (run 2741).
 
 Standard physics used: Coulomb's 1/r between the electrons (its multipoles), the central field, the swap sign of the
-modes. Not here: relativity (so no spin-orbit coupling, no J), recoil.
+modes. Not here: relativity (the spin-orbit coupling and the J are atoms.spin_orbit's), recoil.
 """
 from __future__ import annotations
 
@@ -94,10 +94,10 @@ def _states(l: int, k: int) -> np.ndarray:
     return np.array(cols).T
 
 
-def terms(l: int, k: int, f_k: dict[int, float]) -> list[tuple[str, float]]:
-    """[(2S+1 L, energy)] of k electrons in a subshell of angular momentum l with radial integrals F^k, lowest first."""
+def repulsion(l: int, k: int, f_k: dict[int, float]) -> tuple[np.ndarray, np.ndarray]:
+    """(B, h): the k-electron states of the subshell (columns of B, orthonormal) and the repulsion's matrix on them."""
     from physics.atoms.field.correlation import gaunt
-    c, s2, l2, _ = _operators(l)
+    c = _operators(l)[0]
     dag = [[op.conj().T for op in row] for row in c]
     B = _states(l, k)
     HB = np.zeros_like(B)
@@ -112,8 +112,16 @@ def terms(l: int, k: int, f_k: dict[int, float]) -> list[tuple[str, float]]:
             v = c[m4 + l][t] @ (c[m3 + l][s] @ B)                       # a_(m4 t) a_(m3 s): a_(m3 s) first
             HB += 0.5 * g * (dag[m1 + l][s] @ (dag[m2 + l][t] @ v))
     gram = (B.conj().T @ B).real
+    assert np.allclose(gram, np.eye(len(gram))), "the modes' k-electron states are orthonormal"
     h = (B.conj().T @ HB).real
-    e, vec = np.linalg.eigh(np.linalg.solve(gram, h) if not np.allclose(gram, np.eye(len(gram))) else (h + h.T) / 2)
+    return B, (h + h.T) / 2
+
+
+def terms(l: int, k: int, f_k: dict[int, float]) -> list[tuple[str, float]]:
+    """[(2S+1 L, energy)] of k electrons in a subshell of angular momentum l with radial integrals F^k, lowest first."""
+    _, s2, l2, _ = _operators(l)
+    B, h = repulsion(l, k, f_k)
+    e, vec = np.linalg.eigh(h)
     out: list[tuple[str, float]] = []
     for i in range(len(e)):
         if out and abs(e[i] - out[-1][1]) < 1e-9 * (1 + abs(e[i])):
@@ -157,6 +165,7 @@ def ground_term(z: int) -> str:
 
 
 def ground_level(z: int) -> tuple[str, str]:
-    """(term, J) of the ground level. The J needs the coupling of each electron's spin to its orbit, which the package
-    does not have (hydrogen's fine structure, atoms.targets A-03, is open)."""
-    raise NotImplementedError("the ground level's J needs spin-orbit coupling: not in the package (target A-03 open)")
+    """(term, J) of the ground level: the repulsion and each electron's spin-orbit coupling diagonalized together on the
+    open subshell (atoms.spin_orbit, run 2741)."""
+    from physics.atoms import spin_orbit
+    return spin_orbit.ground_level(z)

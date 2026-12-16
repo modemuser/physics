@@ -48,6 +48,7 @@ from .spacetime import test_walkers_fluid
 from .e8 import test_bulk_boundary
 from .e8 import test_honeycomb_in_e10
 from .atoms import test_many_electron
+from .atoms import test_spin_orbit
 from .modem import test_tick_screen
 from .modem import test_tick_sides
 from . import test_dictionary as test_the_dictionary
@@ -88,6 +89,7 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("e8/bulk boundary", test_bulk_boundary),
     ("e8/honeycomb in e10", test_honeycomb_in_e10),
     ("atoms/many electron", test_many_electron),
+    ("atoms/spin orbit", test_spin_orbit),
     ("modem/tick screen", test_tick_screen),
     ("modem/tick sides", test_tick_sides),
     ("the dictionary", test_the_dictionary),

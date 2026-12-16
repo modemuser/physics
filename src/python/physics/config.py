@@ -927,6 +927,7 @@ def _make_defaults() -> dict[str, Setting]:
             used_by=(
                 "atoms.correlated.solve",
                 "atoms.many_electron.terms",
+                "atoms.spin_orbit.levels",
                 "atoms.on_the_net.kernel_table",
                 "atoms.on_the_net.net_atom",
                 "atoms.walkers.feynman_kac.lattice_green_function",
@@ -1013,6 +1014,7 @@ def _make_defaults() -> dict[str, Setting]:
             used_by=(
                 "atoms.correlated.solve",
                 "atoms.many_electron.terms",
+                "atoms.spin_orbit.levels",
                 "quantum.fermions.amplitude",
                 "atoms.walkers.signed.helium_exchange_splittings",
                 "atoms.walkers.signed.lithium_three_walker",

@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
 """procedure: the method's one source (procedure/rules.toml) as data, its renderings, and the readings the tools share.
 
-    rules()               the rules, in order: number, private, short, statement, text, held_by, discipline, tool
-    method_lines()        the method's three lines, verbatim, with their heading line (targets as tests first; red,
-                          then green; a target not reached an expected failure)
+    rules()               the rules, in order: number, private, short, why, statement, text, held_by, discipline, tool
+    method_lines()        the method's three steps, described (targets as tests first; seen failing, then green; a
+                          target not reached an expected failure)
     failed_prediction()   the line on a prediction that failed
-    render_short()        the method's lines and each rule's short line
-    render_method()       METHOD.md: the method's lines, then each rule with its paragraph and what holds it
+    render_short()        the method's steps and each rule's short line
+    render_method()       METHOD.md: the opening and the steps, then each rule with why it exists, what it means and
+                          what holds it
     lab_notes_missing(t)  the sections a run's lab notes lack: searched first, predictions (before results), results, slips
     private_firm_count()  how many firm rules the private list holds, or None when it is not on this machine
     private_rule_numbers() the private list's rule numbers, in order, or None
-    private_four_lines()  the private list's four lines (its first three are the method's lines; its fourth belongs to
-                          the private setup), or None
+    private_four_lines()  the private list's four lines (its first three say the method's steps as instructions; its
+                          fourth belongs to the private setup), or None
+    private_heading()     the private list's bold line above its four lines, or None
 
 The private list and the private registry are found by a local file outside the repository,
 <home>/.config/physics/procedure.toml (keys `procedure` and `registry_tree`), or by the environment variables
@@ -54,7 +56,7 @@ def rules() -> list[dict[str, Any]]:
 
 
 def method_lines() -> str:
-    return str(data()["lines"]).strip()
+    return str(data()["steps"]).strip()
 
 
 def failed_prediction() -> str:
@@ -67,7 +69,7 @@ def held_by(rule: dict[str, Any]) -> list[str]:
 
 
 def render_short() -> str:
-    """The method's lines and one short line a rule, with the pointer to the detail."""
+    """The method's steps and one short line a rule, with the pointer to the detail."""
     lines = [method_lines(), ""]
     lines += [f"{r['number']}. {r['short']}" for r in rules()]
     lines += ["", f"{failed_prediction()} Detail: METHOD.md#rule-<n>."]
@@ -91,22 +93,27 @@ def _held_paragraph(checks: list[str], discipline: str = "", tool: str = "") -> 
 
 
 def render_method() -> str:
-    """METHOD.md, whole: the title, the generated header, the preface, the method's lines with the failed-prediction line,
-    then each rule (an anchor rule-n, its short line as the heading, its statement, its paragraph, what holds it), then
-    the parts (the code)."""
+    """METHOD.md, whole, from procedure/rules.toml; regenerated from it, never edited by hand.
+
+    How the page is written. The method page is the working method seen from outside: the same list, the same items,
+    in the same order and with the same numbers, explaining why each rule exists. It is written in "we" and presents
+    rather than instructs: a heading says what holds, a paragraph explains it; no heading or paragraph opens with an
+    imperative verb. No capitals for emphasis and no line bold as a whole; the method's name, test-driven physics, is
+    said once in the opening, under its heading. The page opens with the preface and the intro (rules.toml's
+    `preface` and `intro`), then the three steps and the line on failed predictions, with what holds them. Each rule
+    then has a stating heading (its `short`), its why (`why`: what goes wrong without it, what it protects), what it
+    means in practice (`statement` and `text`), and what holds it (`held_by`, `tool`, `discipline`). The parts (the
+    code) close the page. procedure/README.md says the same; test_procedure.py holds it."""
     d = data()
     para = lambda s: " ".join(str(s).split())                       # noqa: E731
     out = ["# Method", "", METHOD_HEADER, "", para(d["preface"]), "", "## Test-driven physics", "",
-           para(d["lines_lead"]), ""]
-    for line in method_lines().splitlines():
-        if line.strip():
-            out += [line.strip(), ""]
-    out += [failed_prediction(), "",
-            _held_paragraph([str(c) for c in d.get("lines_held_by", [])], tool=str(d.get("lines_tool", ""))), ""]
+           para(d["intro"]), "", method_lines(), "", failed_prediction(), "",
+           _held_paragraph([str(c) for c in d.get("lines_held_by", [])], tool=str(d.get("lines_tool", ""))), ""]
     for r in rules():
         n = r["number"]
-        out += [f'<a id="rule-{n}"></a>', "", f"## {n}. {str(r['short']).rstrip('.')}", "", para(r["statement"]), "",
-                para(r["text"]), "", _held_paragraph(held_by(r), str(r.get("discipline", "")), str(r.get("tool", ""))), ""]
+        out += [f'<a id="rule-{n}"></a>', "", f"## {n}. {str(r['short']).rstrip('.')}", "", para(r["why"]), "",
+                para(r["statement"]), "", para(r["text"]), "",
+                _held_paragraph(held_by(r), str(r.get("discipline", "")), str(r.get("tool", ""))), ""]
     for part in d.get("part", []):
         out += [f"## {part['heading']}", "", str(part["body"]).strip(), ""]
     return "\n".join(out).rstrip() + "\n"
@@ -168,6 +175,15 @@ def private_rule_numbers() -> list[int] | None:
         return None
     m = re.search(r"(?ms)^## Firm rules.*?(?=^## |\Z)", text[text.find("## Firm rules"):] if "## Firm rules" in text else "")
     return [int(x) for x in re.findall(r"(?m)^(\d+)\. ", m.group(0) if m else "")]
+
+
+def private_heading() -> str | None:
+    """The bold line of the private list's firm rules that stands above its four numbered lines, or None."""
+    text = _private_text()
+    if text is None:
+        return None
+    return next((x.strip() for x in _firm_section(text).splitlines()
+                 if x.startswith("**") and not re.match(r"\*\*\d+\. ", x)), None)
 
 
 def private_four_lines() -> list[str] | None:

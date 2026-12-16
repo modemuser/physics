@@ -1470,7 +1470,7 @@ _STATE_FILTER_JS = """\
     var sec = row.closest ? row.closest("section.chapter-group") : null;
     if (!sec) return;
     sec.hidden = false;
-    var btn = sec.querySelector("h2 button.sec-toggle");
+    var btn = sec.querySelector(".sec-toggle");
     if (btn && btn.getAttribute("aria-expanded") === "false") {
       btn.click();
     }

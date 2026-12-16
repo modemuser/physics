@@ -13,7 +13,7 @@ Every retired anchor in webbook.ANCHOR_ALIASES points at an id that the built pa
 the built page carries the alias (test_alias_targets_exist). tools/build_site.sh runs this file before the pages are
 built (the alias check then skips the pages not built) and again with --aliases after scripts/webbook.py (every page
 of ANCHOR_ALIASES that the build makes must then pass).
-Needs pandoc. Run: python3 tools/test_webbook_ids.py [--aliases]
+Needs pandoc. Run: python3 tools/test_webbook_ids.py [--aliases | --ids]
 """
 from __future__ import annotations
 
@@ -179,5 +179,8 @@ if __name__ == '__main__':
     test_scheme()
     test_paper_sections_scope()
     test_counts_do_not_change_ids()
+    if '--ids' in sys.argv:   # the ids only (tools/build_fast.py: the pages there may be an earlier build's; --aliases follows the build)
+        print('test_webbook_ids: the ids checked.')
+        sys.exit(0)
     test_alias_targets_exist()
     print('test_webbook_ids: all checks passed.')

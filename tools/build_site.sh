@@ -3,6 +3,11 @@
 #
 #   tools/build_site.sh              run the generators, then assemble site/
 #   tools/build_site.sh --assemble   only copy the assets into an existing site/ (the generators already ran)
+#   tools/build_site.sh --fast       the site only, for clicking through: no TeX, no sweep of the cited addresses, the
+#                                    pages overwritten in place; the generators run side by side (tools/build_fast.py)
+#                                    and each is skipped when nothing it reads has changed (tools/site_memo.py,
+#                                    .cache/site/; the web papers keep their pandoc passes in .cache/webbook/).
+#                                    The pages are the same as a full build's (tools/test_fast_build.py).
 #
 # The generators write their pages into site/ themselves:
 #   scripts/spine_index.py   docs/SPINE-INDEX.md (tracked, not a page; rebuilt so the indexes match the site)
@@ -31,21 +36,25 @@ SITE=site
 
 ASSEMBLE_ONLY=0
 SKIP_URL_CHECK=0
+FAST=0   # --fast: the site only, for clicking through: no TeX (the PDFs already built stay), no sweep of the cited addresses
 for arg in "$@"; do
   case "$arg" in
     --assemble) ASSEMBLE_ONLY=1 ;;
     --skip-url-check) SKIP_URL_CHECK=1 ;;
-    *) echo "usage: tools/build_site.sh [--assemble] [--skip-url-check]" >&2; exit 2 ;;
+    --fast) FAST=1; SKIP_URL_CHECK=1 ;;
+    *) echo "usage: tools/build_site.sh [--fast] [--assemble] [--skip-url-check]" >&2; exit 2 ;;
   esac
 done
 
 if [ "$ASSEMBLE_ONLY" -eq 0 ]; then
-  rm -rf "$SITE"
+  if [ "$FAST" -eq 0 ]; then rm -rf "$SITE"; fi   # --fast overwrites the pages in place and keeps the PDFs
   mkdir -p "$SITE"
   echo "== the generators"
   "$PYTHON" scripts/spine_index.py
   "$PYTHON" scripts/registry.py map
-  if command -v tectonic >/dev/null 2>&1; then
+  if [ "$FAST" -eq 1 ] || [ "${BUILD_NO_TEX:-0}" = 1 ]; then   # BUILD_NO_TEX=1: the full build's pages without its PDFs (tools/test_fast_build.py)
+    echo "== the papers: not typeset (--fast or BUILD_NO_TEX=1); the PDFs already built are kept"
+  elif command -v tectonic >/dev/null 2>&1; then
     echo "== the papers (tectonic)"
     (cd paper/sheets && for f in sheet-*.tex; do tectonic "$f"; done)
     for lvl in note letter article book questions answers; do
@@ -54,18 +63,23 @@ if [ "$ASSEMBLE_ONLY" -eq 0 ]; then
   else
     echo "WARNING: tectonic not found: the paper PDFs are not built" >&2
   fi
-  if command -v pandoc >/dev/null 2>&1; then
-    "$PYTHON" tools/test_webbook_ids.py   # a heading's id depends only on its own section (cited links never move)
-    "$PYTHON" scripts/webbook.py
-    "$PYTHON" tools/test_webbook_ids.py --aliases   # every retired anchor stands at a target the built page has
+  if [ "$FAST" -eq 1 ] && command -v pandoc >/dev/null 2>&1; then
+    # side by side, each generator skipped when nothing it reads has changed (tools/build_fast.py, tools/site_memo.py)
+    "$PYTHON" tools/build_fast.py
   else
-    echo "WARNING: pandoc not found: the web papers (note.html, letter.html, ...) are not built" >&2
+    if command -v pandoc >/dev/null 2>&1; then
+      "$PYTHON" tools/test_webbook_ids.py   # a heading's id depends only on its own section (cited links never move)
+      "$PYTHON" scripts/webbook.py
+      "$PYTHON" tools/test_webbook_ids.py --aliases   # every retired anchor stands at a target the built page has
+    else
+      echo "WARNING: pandoc not found: the web papers (note.html, letter.html, ...) are not built" >&2
+    fi
+    "$PYTHON" tools/claim_pages.py
+    if [ "${BUILD_NO_TEX:-0}" = 1 ]; then "$PYTHON" tools/build_sheets.py --no-tex; else "$PYTHON" tools/build_sheets.py; fi
+    "$PYTHON" tools/build_status.py
+    "$PYTHON" tools/build_feynman_page.py
+    "$PYTHON" tools/hypercube.py --site "$SITE"
   fi
-  "$PYTHON" tools/claim_pages.py
-  "$PYTHON" tools/build_sheets.py
-  "$PYTHON" tools/build_status.py
-  "$PYTHON" tools/build_feynman_page.py
-  "$PYTHON" tools/hypercube.py --site "$SITE"
 fi
 
 echo "== the assets"
@@ -76,7 +90,7 @@ if [ -d tools/fonts ]; then
 fi
 cp -f README.md "$SITE/"
 cp -f paper/figures/*.svg "$SITE/paper/figures/"
-if [ -f holodeck/build.py ]; then
+if [ -f holodeck/build.py ] && { [ "$FAST" -eq 0 ] || [ "$ASSEMBLE_ONLY" -eq 1 ]; }; then   # --fast built it beside the others
   "$PYTHON" holodeck/build.py --site "$SITE"
 fi
 
@@ -97,7 +111,11 @@ if [ "${#named[@]}" -gt 0 ]; then
 fi
 shopt -u nullglob
 
-"$PYTHON" tools/build_site_pages.py
+if [ "$FAST" -eq 1 ]; then
+  "$PYTHON" tools/site_memo.py site_pages tools/build_site_pages.py
+else
+  "$PYTHON" tools/build_site_pages.py
+fi
 
 if [ "$SKIP_URL_CHECK" -eq 0 ] && [ -f registry/urls.json ]; then
   "$PYTHON" tools/check_urls.py

@@ -83,6 +83,34 @@ def load_records(root):
     return recs
 
 
+
+_DECL_AT = re.compile(r"\b(?=" + DECL_KW + r"\s+([\w.']+))")
+_NAME_RUN = re.compile(r"[\w']+")
+
+
+class _DeclPattern:
+    r"""The same lines as re.compile(r"\b" + DECL_KW + r"\s+(?:[\w.']*\.)?" + re.escape(last) + r"(?![\w'])").search,
+    without compiling a pattern for every name (4000 compiles took 2 s of the claim pages, 16 Dec): the name after a
+    keyword is a run of [\w.'], and `last` must be one of its dot-separated tails' heads."""
+
+    def __init__(self, last):
+        self.last = last
+        self.slow = None if _NAME_RUN.fullmatch(last) else re.compile(
+            r"\b" + DECL_KW + r"\s+(?:[\w.']*\.)?" + re.escape(last) + r"(?![\w'])")
+
+    def search(self, line):
+        if self.slow is not None:
+            return self.slow.search(line)
+        last, n = self.last, len(self.last)
+        for m in _DECL_AT.finditer(line):
+            t = m.group(1)
+            i = t.find(last)
+            while i >= 0:
+                if (i == 0 or t[i - 1] == ".") and (i + n == len(t) or t[i + n] == "."):
+                    return True
+                i = t.find(last, i + 1)
+        return None
+
 class Registry:
     def __init__(self, root, lean_dirs, heavy_log):
         self.root = root
@@ -98,6 +126,10 @@ class Registry:
         self.by_key = {h.get("key"): h for h in self.headlines}
         self.heavy = self._heavy(heavy_log)
         self._corrects = {}
+        self._lean_found = {}    # ref -> find_lean's answer; the files do not change while the pages are made
+        self._direct = {}        # Lean file -> the project files it imports directly
+        self._lines = {}         # Lean file -> its lines
+        self._texts = {}         # Lean file -> its text
         for r in self.recs.values():
             for c in self.corrected_by(r):
                 self._corrects.setdefault(c, []).append(r["id"])
@@ -171,6 +203,12 @@ class Registry:
     # ---- Lean ---------------------------------------------------------------------------------
     def find_lean(self, ref):
         """'Folder/File.decl' or 'Folder/File' -> (file path relative to root or None, decl or '', tried)."""
+        hit = self._lean_found.get(ref)
+        if hit is None:
+            hit = self._lean_found[ref] = self._find_lean(ref)
+        return hit[0], hit[1], list(hit[2])
+
+    def _find_lean(self, ref):
         head, _, tail = ref.rpartition("/")
         stem, dot, decl = tail.partition(".")
         rel = (head + "/" if head else "") + stem + ".lean"
@@ -196,19 +234,43 @@ class Registry:
         """'Physics.E8.Basic' -> its file's path from the root ('src/lean/Physics/E8/Basic.lean'), or None."""
         return self.find_lean(mod.replace(".", "/"))[0]
 
+    def _read_lines(self, relpath):
+        """A file's lines, read once (None when it cannot be read)."""
+        if relpath not in self._lines:
+            try:
+                with open(os.path.join(self.root, relpath), encoding="utf-8", errors="replace") as f:
+                    self._lines[relpath] = f.readlines()
+            except OSError:
+                self._lines[relpath] = None
+        return self._lines[relpath]
+
+    def _text(self, relpath):
+        if relpath not in self._texts:
+            lines = self._read_lines(relpath)
+            self._texts[relpath] = "".join(lines) if lines is not None else ""
+        return self._texts[relpath]
+
+    def _direct_imports(self, relpath):
+        """(module, file) of each project module a file imports directly, in order, read once."""
+        if relpath not in self._direct:
+            lines = self._read_lines(relpath)
+            out = []
+            if lines is not None:
+                for m in re.finditer(r"^\s*import\s+([\w.']+)", self._text(relpath), re.M):
+                    mod = m.group(1)
+                    q = self.module_file(mod)
+                    if q:
+                        out.append((mod, q))
+            self._direct[relpath] = out
+        return self._direct[relpath]
+
     def imports(self, relpath):
         """Project modules imported by a file, transitively (modules found under the root)."""
         seen, stack = set(), [relpath]
         while stack:
             p = stack.pop()
-            try:
-                txt = open(os.path.join(self.root, p), encoding="utf-8", errors="replace").read()
-            except OSError:
-                continue
-            for m in re.finditer(r"^\s*import\s+([\w.']+)", txt, re.M):
-                mod = m.group(1)
-                q = self.module_file(mod)
-                if mod not in seen and q:
+            for mod, q in self._direct_imports(p):
+                if mod not in seen:
                     seen.add(mod)
                     stack.append(q)
         return sorted(seen)
@@ -218,28 +280,31 @@ class Registry:
         if not decl:
             return None, None, None
         last = decl.split(".")[-1]
-        pat = re.compile(r"\b" + DECL_KW + r"\s+(?:[\w.']*\.)?" + re.escape(last) + r"(?![\w'])")
+        lines = self._read_lines(relpath)
+        if last not in self._text(relpath):   # every way below of finding the name needs its last part in the file
+            return False, None, None
+        pat = _DeclPattern(last)
         stack = []
-        for n, line in enumerate(open(os.path.join(self.root, relpath), encoding="utf-8", errors="replace"), 1):
+        for n, line in enumerate(lines, 1):
             s = line.strip()
-            m = re.match(r"namespace\s+([\w.']+)", s)
+            m = re.match(r"namespace\s+([\w.']+)", s) if s.startswith("namespace") else None
             if m:
                 stack.extend(m.group(1).split("."))
                 continue
-            m = re.match(r"end\s+([\w.']+)\s*$", s)
+            m = re.match(r"end\s+([\w.']+)\s*$", s) if s.startswith("end") else None
             if m:
                 parts = m.group(1).split(".")
                 if stack[-len(parts):] == parts:
                     del stack[-len(parts):]
                 continue
-            if pat.search(line):
+            if last in line and pat.search(line):
                 ns = ".".join(stack)
                 qual = decl if not ns or decl.startswith(ns + ".") else ns + "." + decl
                 return True, qual, n
         # Fallback for `export Target (decl1 decl2 ...)` shims (e.g. Storeys/Ground/RootsAsPieces)
         exp_stack = []
         in_exp = False
-        for n, line in enumerate(open(os.path.join(self.root, relpath), encoding="utf-8", errors="replace"), 1):
+        for n, line in enumerate(self._read_lines(relpath), 1):
             s = line.strip()
             m = re.match(r"namespace\s+([\w.']+)", s)
             if m:
@@ -268,7 +333,7 @@ class Registry:
                 return True, qual, n
         exp_stack = []
         in_exp = False
-        for n, line in enumerate(open(os.path.join(self.root, relpath), encoding="utf-8", errors="replace"), 1):
+        for n, line in enumerate(self._read_lines(relpath), 1):
             s = line.strip()
             m = re.match(r"namespace\s+([\w.']+)", s)
             if m:

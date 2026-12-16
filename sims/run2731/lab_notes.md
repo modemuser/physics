@@ -121,7 +121,13 @@ test_e12_tick, test_gravity, test_temperature, test_nucleus_views, test_photon (
 
 More red than green: the switch stays OFF by default; no mark is removed (the two reached are reached only under the
 switch, and both only because a put-in meeting is gone, as in run 2728's knock-out). tools/targets_watch.py both ways:
-put in, every expected failure still failing (no REACHED, no ERROR); found: see below.
+put in, 245 targets, ok 245, REACHED 0, ERROR 0 (196 s, 4 workers, disk cache off). Found (each module in its own
+process, the tool's own _run_module, 6 at a time): REACHED exactly the two above, ERROR 0, every other target still
+failing as marked; three modules that read no plate, world or modem meeting (e8.test_phase_reach, nuclei.test_crust,
+particles.test_mixing_broken) passed the 300 s limit under load: phase_reach run again alone, all ok; crust and
+mixing_broken passed 900 s alone too (machine load 15 from other agents' runs) and are not seen under 'found'
+(neither imports the plate, the world, the places or the universe, so the switch cannot reach them).
+The tool's first run under 'found' was stopped after 22 minutes with no output (it prints only at the end).
 
 ### 3. One set of labels (queue L2, with the correction)
 
@@ -177,6 +183,9 @@ roots or two lights only).
 4. The CPT mark's first reason named only c0's sign flip; computed, -c0 keeps the sign and negates u2: both named.
 5. The sweep's first runs of a few modules started before the last edits of the labels (KIND); those modules were run
    again on the final code (put in: all green; found: as in the table).
+7. tools/targets_watch.py under 'found' sat 22 minutes with no line (it prints at the end, and two workers ran on);
+   it was stopped and each module run alone with a 300 s limit instead; three modules (none reads a plate meeting)
+   passed the limit under the load of other agents' runs and were run again alone.
 6. test_universe's put-in list gained meeting_rules (a new put-in of the universe's parts): the test now lists it.
 
 ## Limits

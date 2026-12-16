@@ -125,10 +125,17 @@ def _run_one_test(task: tuple[str, str, str], timeout: float = MODULE_TIMEOUT) -
 LOCK = Path.home() / ".cache" / "physics-commit-tests.lock"
 
 
+LOCK_HELD_ENV = "PHYSICS_TEST_LOCK_HELD"
+
+
 @contextlib.contextmanager
 def machine_test_lock(path: Path = LOCK, wait_note: bool = True, holder: str = ""):
     """One commit's touched tests at a time on this machine, whatever the checkout (Tom, 16 Dec: ten agents and no
     progress): each commit already uses every core, so commits that test at once only fight; the next waits its turn."""
+    held = os.environ.get(LOCK_HELD_ENV, "")
+    if held == str(path.resolve()):          # started by the holder's own tests (test_touched runs commits): no wait
+        yield
+        return
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "a+") as fh:
         try:
@@ -143,9 +150,15 @@ def machine_test_lock(path: Path = LOCK, wait_note: bool = True, holder: str = "
         fh.truncate()
         fh.write(f"pid {os.getpid()}, {holder or 'a commit'}, since {time.strftime('%H:%M:%S')}\n")
         fh.flush()
+        before = os.environ.get(LOCK_HELD_ENV)
+        os.environ[LOCK_HELD_ENV] = str(path.resolve())     # children inherit it
         try:
             yield
         finally:
+            if before is None:
+                os.environ.pop(LOCK_HELD_ENV, None)
+            else:
+                os.environ[LOCK_HELD_ENV] = before
             fcntl.flock(fh, fcntl.LOCK_UN)
 
 

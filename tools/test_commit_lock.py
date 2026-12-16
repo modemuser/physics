@@ -87,6 +87,19 @@ def test_a_second_commit_waits_its_turn() -> None:
         assert waited > 0.5
 
 
+def test_a_commit_started_by_the_holders_own_tests_does_not_wait_for_it() -> None:
+    """The train holds the lock while its tests run; a test that itself runs a commit (test_touched) is the holder's
+    child and must not wait for its own parent (it hung 1200 s on 16 Dec)."""
+    with tempfile.TemporaryDirectory() as d:
+        lock = pathlib.Path(d) / "lock"
+        child = ("import sys, pathlib; sys.path.insert(0, %r); import commit\n"
+                 "with commit.machine_test_lock(pathlib.Path(%r), wait_note=False):\n"
+                 "    print('inner', flush=True)") % (str(pathlib.Path(__file__).resolve().parent), str(lock))
+        with commit.machine_test_lock(lock, wait_note=False):
+            out = subprocess.run([sys.executable, "-c", child], capture_output=True, text=True, timeout=20)
+        assert out.stdout.strip() == "inner", out.stderr
+
+
 def test_a_merge_tests_only_what_differs_from_the_tested_branch() -> None:
     with tempfile.TemporaryDirectory() as d:
         g = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=d, check=True, capture_output=True)

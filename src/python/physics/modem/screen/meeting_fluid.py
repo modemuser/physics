@@ -278,7 +278,7 @@ def _marginal_maps() -> dict[int, tuple[NDArray[np.int64], NDArray[np.int64], ND
         jj = np.concatenate([j1, j2])
         flat_out = np.concatenate([r1, r2]) * DIM + np.concatenate([c1, c2])
         out[d] = (bb, ii, jj, flat_out)
-    return out
+    return freeze(out)
 
 
 def _marginals(d: int, live_idx: NDArray[np.int64], y: NDArray[np.complex128], out_flat: NDArray[np.complex128]) -> None:
@@ -364,7 +364,7 @@ def _weight_maps() -> dict[str, Any]:
     c304_pos = c304_raw[np.argsort(c_key)]
     perm304 = np.concatenate([r304_pos, c304_pos])
 
-    return {
+    return freeze({
         "d14": d14, "d72": d72, "d304": d304, "r72": r72,
         "p1": p1,
         "a2": a2, "d2_deg": a2.sum(axis=1),
@@ -374,7 +374,7 @@ def _weight_maps() -> dict[str, Any]:
         "flat72_pp": flat72_pp, "flat72_qp": flat72_qp, "flat72_cp": flat72_cp,
         "flat72_pc": flat72_pc, "flat72_qc": flat72_qc,
         "perm304": perm304, "rp304": p304[r304_pos], "rq304": q304[r304_pos],
-    }
+    })
 
 
 @lru_cache(maxsize=8)

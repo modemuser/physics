@@ -1,3 +1,4 @@
 # GitHub's language bar: the runs in sims/ are lab notebooks (each with its lab_notes.md), not the project's code;
 # they stay visible and searchable, and are left out of the language statistics.
 sims/** linguist-documentation
+registry/results/*.jsonl merge=union

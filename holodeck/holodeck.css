@@ -585,6 +585,10 @@ body.hd-in-cell .hd-depth-rail {
   font-size: 15px;
 }
 
+.hd-warn-txt {
+  color: var(--warn);
+}
+
 .hd-koide-other-ctl {
   display: inline-flex;
   flex-wrap: wrap;

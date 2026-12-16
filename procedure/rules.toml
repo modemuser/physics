@@ -208,7 +208,8 @@ private = 11
 short = "Site navigation changes only through the single table in docs/SITE-NAV.md; every page reads in light and dark."
 statement = "Menus, section lines and a page's place change only through the single table in docs/SITE-NAV.md and its check; every page has a light and a dark theme."
 text = """
-The check compares every built page's menu and section line with the table.
+The check compares every built page's menu and section line with the table. Method is how the framework is built and
+checked, Tools how to use it, and About who made it and why.
 """
 held_by = ["tools/check_site_nav.py::check_site_nav"]
 discipline = "the light and dark themes are kept by the one style sheet; no check reads both yet"

@@ -1,4 +1,4 @@
-/* Holodeck viewer: walkable big sheet + 12 picture kinds (17 primary views). Zero physics in JS; draws only precomputed data/*.json.
+/* Holodeck viewer: walkable big sheet + 14 picture kinds (20 primary views). Zero physics in JS; draws only precomputed data/*.json.
  * JS_DRAW_MATH_ALLOWLIST:
  *   - 3D view rotation: Math.cos and Math.sin to project rotating 3D coordinates onto 2D canvas
  *   - Circular arc or polygon: Math.cos and Math.sin to place points or arrowheads around a circle
@@ -2705,6 +2705,433 @@
     }, 80);
   }
 
+  // ---- Kind 13: walker-cloud (Atom from signed walkers) ----
+  function renderWalkerCloud(cell, data) {
+    var lvlIdx = 0;
+    var mode = "pure";
+    var yaw = 0.55;
+    var pitch = 0.30;
+    var dragPt = null;
+    isPaused = false;
+
+    var opts = data.levels.map(function (lv, idx) {
+      return "<option value='" + idx + "'>" + escapeHtml(lv.label) + " (Z=" + lv.Z + ", n_e=" + lv.n_e + ")</option>";
+    }).join("");
+
+    var omitRows = (data.omitted || []).map(function (om) {
+      return "<div class='hd-kv'><span>" + escapeHtml(hw("hd.lbl_atom_omitted")) + " " + escapeHtml(om.name) + "</span><strong>" + escapeHtml(om.reason) + "</strong></div>";
+    }).join("");
+
+    stageEl.innerHTML = pictureShellHtml(
+      cell.title || hw("hd.v_atoms_title"),
+      cell.subtitle || hw("hd.v_atoms_sub"),
+      cell,
+      "<button type='button' id='hd-play-btn' class='hd-btn'>Pause</button>" +
+      "<button type='button' id='hd-atom-pure' class='hd-btn is-active'>" + escapeHtml(hw("hd.lbl_atom_pure")) + "</button>" +
+      "<button type='button' id='hd-atom-mixed' class='hd-btn'>" + escapeHtml(hw("hd.lbl_atom_mixed")) + "</button>" +
+      "<label>" + escapeHtml(hw("hd.lbl_atom_level")) + " <select id='hd-atom-lvl'>" + opts + "</select></label>",
+      "hd-atom-cv",
+      660,
+      430,
+      omitRows ? "<div class='hd-readout'>" + omitRows + "</div>" : ""
+    );
+
+    var cv = document.getElementById("hd-atom-cv");
+    var playBtn = document.getElementById("hd-play-btn");
+    var pureBtn = document.getElementById("hd-atom-pure");
+    var mixedBtn = document.getElementById("hd-atom-mixed");
+    var lvlSel = document.getElementById("hd-atom-lvl");
+    var readout = document.getElementById("hd-stage-readout");
+
+    function syncBtns() {
+      pureBtn.classList.toggle("is-active", mode === "pure");
+      mixedBtn.classList.toggle("is-active", mode === "mixed");
+    }
+
+    function draw() {
+      syncBtns();
+      var info = prepCanvas(cv, 660, 430, 380);
+      var ctx = info.ctx, w = info.w, h = info.h, c = info.colors;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = c.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      var lv = data.levels[lvlIdx];
+      var flat = lv[mode];
+      var a = lv.link_bohr;
+      var maxRank = Math.max(0, lv.n_e - 1);
+
+      // Left panel: 3D electron cloud
+      var cx = w * 0.31, cy = h * 0.52;
+      var extent = lv.n_e === 1 ? 5.5 : 8.5;
+      var scale = Math.min(w * 0.25, h * 0.39) / extent;
+      var cyaw = Math.cos(yaw); // DRAW-ONLY: 3D view rotation
+      var syaw = Math.sin(yaw); // DRAW-ONLY: 3D view rotation
+      var cp = Math.cos(pitch); // DRAW-ONLY: 3D view rotation
+      var sp = Math.sin(pitch); // DRAW-ONLY: 3D view rotation
+
+      // Reference Bohr circles (2 a0 and 4 a0)
+      ctx.strokeStyle = c.line;
+      ctx.lineWidth = 1;
+      [2, 4].forEach(function (rb) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, rb * scale, 0, Math.PI * 2);
+        ctx.stroke();
+      });
+
+      // Axes cross at nucleus
+      ctx.strokeStyle = c.muted;
+      ctx.globalAlpha = 0.35;
+      ctx.beginPath();
+      ctx.moveTo(cx - 8, cy); ctx.lineTo(cx + 8, cy);
+      ctx.moveTo(cx, cy - 8); ctx.lineTo(cx, cy + 8);
+      ctx.stroke();
+      ctx.globalAlpha = 1.0;
+
+      var rankCols = [c.acc, c.put, c.warn];
+      var nPts = flat.length / 4;
+      for (var i = 0; i < nPts; i++) {
+        var x = flat[4 * i] * a;
+        var y = flat[4 * i + 1] * a;
+        var z = flat[4 * i + 2] * a;
+        var rk = flat[4 * i + 3];
+        var rx = x * cyaw - z * syaw;
+        var rz = x * syaw + z * cyaw;
+        var ry = y * cp - rz * sp;
+        var px = cx + rx * scale;
+        var py = cy - ry * scale;
+        var col = rk === maxRank && lv.n_e > 1 ? rankCols[2] : (rk === 0 ? rankCols[0] : rankCols[1]);
+        ctx.fillStyle = col;
+        ctx.globalAlpha = (rk === maxRank || lv.n_e === 1) ? 0.52 : 0.18;
+        ctx.fillRect(px - 1.3, py - 1.3, 2.6, 2.6);
+      }
+      ctx.globalAlpha = 1.0;
+
+      // Nucleus dot
+      ctx.fillStyle = c.fg;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = c.fg;
+      ctx.font = "600 13.5px " + c.fontUi;
+      ctx.fillText(lv.label + " (" + mode + ")", 16, 22);
+
+      // Right panel: radial density D(r) = 4 pi r^2 rho(r)
+      var rx0 = w * 0.58, rw = w * 0.38, py0 = 42, ph = h - 92;
+      ctx.strokeStyle = c.line;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(rx0, py0, rw, ph);
+      ctx.fillStyle = c.fg;
+      ctx.font = "600 13.5px " + c.fontUi;
+      ctx.fillText(hw("hd.lbl_atom_radial") + " D(r)", rx0, 22);
+
+      var rp = lv.radial_pure, rm = lv.radial_mixed;
+      var maxD = 0.01;
+      rp.D.forEach(function (v) { if (v > maxD) maxD = v; });
+      rm.D.forEach(function (v) { if (v > maxD) maxD = v; });
+      maxD *= 1.08;
+      var rMax = rp.r[rp.r.length - 1] + (rp.r[1] - rp.r[0]) * 0.5;
+      function xOf(rv) { return rx0 + (rv / rMax) * rw; }
+      function yOf(dv) { return py0 + ph - (dv / maxD) * ph; }
+
+      // Guided (mixed) dashed curve
+      ctx.strokeStyle = c.muted;
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      rm.r.forEach(function (rv, idx) {
+        var px = xOf(rv), py = yOf(rm.D[idx]);
+        if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Pure |psi|^2 solid curve
+      ctx.strokeStyle = c.warn;
+      ctx.lineWidth = 2.3;
+      ctx.beginPath();
+      rp.r.forEach(function (rv, idx) {
+        var px = xOf(rv), py = yOf(rp.D[idx]);
+        if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+
+      ctx.fillStyle = c.muted;
+      ctx.font = "12px " + c.fontMono;
+      for (var rt = 0; rt <= 12; rt += 3) {
+        ctx.fillText(String(rt), xOf(rt) - 4, py0 + ph + 16);
+      }
+      ctx.fillText("r / a₀", rx0 + rw * 0.40, h - 14);
+      ctx.fillStyle = c.warn;
+      ctx.fillText("— pure", rx0 + 10, py0 + 18);
+      ctx.fillStyle = c.muted;
+      ctx.fillText("-- mixed", rx0 + 76, py0 + 18);
+
+      var radiiStr = lv.mean_ranked_radii.map(function (v) { return v.toFixed(2); }).join(", ");
+      var pks = (mode === "pure" ? lv.peaks_pure : lv.peaks_mixed).map(function (v) { return v.toFixed(2); }).join(", ") || "—";
+      readout.innerHTML =
+        "<div class='hd-kv'><span>" + escapeHtml(hw("hd.lbl_atom_energy")) + "</span><strong>" + lv.energy_ry.toFixed(3) + " ± " + lv.se_ry.toFixed(3) + " Ry</strong></div>" +
+        "<div class='hd-kv'><span>" + escapeHtml(hw("hd.lbl_atom_ess")) + "</span><strong>" + Math.round(lv.ess_pure) + " / " + lv.n_recorded + "</strong></div>" +
+        "<div class='hd-kv'><span>" + escapeHtml(hw("hd.lbl_atom_radii")) + "</span><strong>[" + radiiStr + "] a₀</strong></div>" +
+        "<div class='hd-kv'><span>" + escapeHtml(hw("hd.lbl_atom_peaks")) + "</span><strong>" + pks + " a₀</strong></div>";
+    }
+
+    lvlSel.addEventListener("change", function () { lvlIdx = parseInt(lvlSel.value, 10); draw(); });
+    pureBtn.addEventListener("click", function () { mode = "pure"; draw(); });
+    mixedBtn.addEventListener("click", function () { mode = "mixed"; draw(); });
+    playBtn.addEventListener("click", function () { isPaused = !isPaused; playBtn.textContent = isPaused ? "Play" : "Pause"; });
+    cv.addEventListener("pointerdown", function (ev) { dragPt = [ev.clientX, ev.clientY]; cv.setPointerCapture(ev.pointerId); });
+    cv.addEventListener("pointerup", function () { dragPt = null; });
+    cv.addEventListener("pointermove", function (ev) {
+      if (!dragPt) return;
+      yaw += (ev.clientX - dragPt[0]) * 0.01;
+      pitch = Math.max(-1.4, Math.min(1.4, pitch + (ev.clientY - dragPt[1]) * 0.01));
+      dragPt = [ev.clientX, ev.clientY];
+      draw();
+    });
+    currentStepFn = function (k) { isPaused = true; playBtn.textContent = "Play"; lvlIdx = k % data.levels.length; lvlSel.value = String(lvlIdx); draw(); };
+
+    draw();
+    typesetMath(stageEl);
+    activeTimer = setInterval(function () {
+      if (!isPaused && !dragPt) { yaw += 0.025; draw(); }
+    }, 60);
+  }
+
+  // ---- Kind 14: two-stars (Gravity on the screen, AN) ----
+  function renderTwoStars(cell, data) {
+    var presetIdx = data.default_preset_idx || 2;
+    var frameIdx = data.default_frame_idx || 4;
+    var yaw = 0.52;
+    var pitch = 0.28;
+    var dragPt = null;
+    isPaused = true;
+
+    var presetOpts = data.presets.map(function (p, idx) {
+      return "<option value='" + idx + "'" + (idx === presetIdx ? " selected" : "") + ">M/R = " + p.M_over_R.toFixed(2) + "</option>";
+    }).join("");
+
+    var maxFr = data.presets[presetIdx].frames.length - 1;
+    stageEl.innerHTML = pictureShellHtml(
+      cell.title || hw("hd.v_twostars_title"),
+      cell.subtitle || hw("hd.v_twostars_sub"),
+      cell,
+      "<button type='button' id='hd-play-btn' class='hd-btn'>" + escapeHtml(hw("hd.btn_approach")) + "</button>" +
+      "<button type='button' id='hd-reset-btn' class='hd-btn'>" + escapeHtml(hw("hd.btn_apart")) + "</button>" +
+      "<label>" + escapeHtml(hw("hd.lbl_sep")) + " <input type='range' id='hd-ts-d' min='0' max='" + maxFr + "' value='" + frameIdx + "'></label>" +
+      "<label>" + escapeHtml(hw("hd.lbl_compact")) + " <select id='hd-ts-k'>" + presetOpts + "</select></label>",
+      "hd-twostars-cv",
+      660,
+      430
+    );
+
+    var cv = document.getElementById("hd-twostars-cv");
+    var playBtn = document.getElementById("hd-play-btn");
+    var resetBtn = document.getElementById("hd-reset-btn");
+    var dSlider = document.getElementById("hd-ts-d");
+    var kSel = document.getElementById("hd-ts-k");
+    var readout = document.getElementById("hd-stage-readout");
+
+    function proj3(x, y, z, cx, cy, scale) {
+      var cyaw = Math.cos(yaw); // DRAW-ONLY: 3D view rotation
+      var syaw = Math.sin(yaw); // DRAW-ONLY: 3D view rotation
+      var cp = Math.cos(pitch); // DRAW-ONLY: 3D view rotation
+      var sp = Math.sin(pitch); // DRAW-ONLY: 3D view rotation
+      var rx = x * cyaw - z * syaw;
+      var rz = x * syaw + z * cyaw;
+      var ry = y * cp - rz * sp;
+      return { x: cx + rx * scale, y: cy - ry * scale };
+    }
+
+    function draw() {
+      var info = prepCanvas(cv, 660, 430, 380);
+      var ctx = info.ctx, w = info.w, h = info.h, c = info.colors;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = c.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      var preset = data.presets[presetIdx];
+      var fr = preset.frames[frameIdx];
+      var d = fr.d_over_R;
+
+      // Left panel: 2D axial field slice + 3D rotating wireframe stars & critical u >= 1 surface
+      var lx0 = 16, lw = w * 0.54, py0 = 36, ph = h - 72;
+      ctx.strokeStyle = c.line;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(lx0, py0, lw, ph);
+      ctx.fillStyle = c.fg;
+      ctx.font = "600 13.5px " + c.fontUi;
+      ctx.fillText(hw("hd.lbl_view_3d"), lx0, 22);
+
+      // Draw background meridional u(x, r) field heatmap from precomputed slice_u
+      var dims = data.slice_dims;
+      var cw = lw / dims.nx;
+      var ch = (ph * 0.45) / dims.nr;
+      var midY = py0 + ph * 0.5;
+      for (var ix = 0; ix < dims.nx; ix++) {
+        for (var ir = 0; ir < dims.nr; ir++) {
+          var uVal = fr.slice_u[ix * dims.nr + ir] * 0.001;
+          if (uVal < 0.25) continue;
+          var alpha = uVal >= 1.0 ? 0.55 : Math.min(0.42, (uVal - 0.25) * 0.55);
+          ctx.fillStyle = uVal >= 1.0 ? c.warn : c.acc;
+          ctx.globalAlpha = alpha;
+          var px0 = lx0 + ix * cw;
+          ctx.fillRect(px0, midY - (ir + 1) * ch, cw + 0.5, ch + 0.5);
+          ctx.fillRect(px0, midY + ir * ch, cw + 0.5, ch + 0.5);
+        }
+      }
+      ctx.globalAlpha = 1.0;
+
+      // Overlay 3D rotating star spheres and critical u = 1 surface rings
+      var cx3 = lx0 + lw * 0.5, cy3 = midY;
+      var scale3 = lw / 7.2;
+      [-0.5 * d, 0.5 * d].forEach(function (sx) {
+        ctx.strokeStyle = c.acc;
+        ctx.lineWidth = 1.2;
+        ctx.globalAlpha = 0.65;
+        data.sphere_rings.forEach(function (ring) {
+          ctx.beginPath();
+          ring.forEach(function (pt, idx) {
+            var p2 = proj3(sx + pt[0], pt[1], pt[2], cx3, cy3, scale3);
+            if (idx === 0) ctx.moveTo(p2.x, p2.y); else ctx.lineTo(p2.x, p2.y);
+          });
+          ctx.stroke();
+        });
+      });
+      ctx.globalAlpha = 1.0;
+
+      if (fr.crit_rings && fr.crit_rings.length) {
+        ctx.strokeStyle = c.warn;
+        ctx.lineWidth = 1.6;
+        fr.crit_rings.forEach(function (cr, idx) {
+          if (idx % 2 !== 0 && fr.crit_rings.length > 16) return;
+          var xr = cr[0], rr = cr[1];
+          ctx.beginPath();
+          data.circle_pts.forEach(function (cp, ci) {
+            var p2 = proj3(xr, rr * cp.c, rr * cp.s, cx3, cy3, scale3);
+            if (ci === 0) ctx.moveTo(p2.x, p2.y); else ctx.lineTo(p2.x, p2.y);
+          });
+          ctx.stroke();
+        });
+      }
+
+      ctx.fillStyle = c.muted;
+      ctx.font = "12px " + c.fontMono;
+      ctx.fillText("d/R = " + d.toFixed(2) + " · M/R = " + preset.M_over_R.toFixed(2), lx0 + 8, py0 + ph - 10);
+
+      // Right panel: 1D axial profile u(x, 0, 0)
+      var rx0 = lx0 + lw + 28, rw = w - rx0 - 16;
+      ctx.strokeStyle = c.line;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(rx0, py0, rw, ph);
+      ctx.fillStyle = c.fg;
+      ctx.font = "600 13.5px " + c.fontUi;
+      ctx.fillText(hw("hd.lbl_axis_slice"), rx0, 22);
+
+      var uMaxPlot = 1.85;
+      function xAx(xv) { return rx0 + ((xv - dims.x_min) / (dims.x_max - dims.x_min)) * rw; }
+      function yAx(uv) { return py0 + ph - (Math.min(uMaxPlot, uv) / uMaxPlot) * ph; }
+
+      // Limit line u = 1
+      var yLim = yAx(1.0);
+      ctx.strokeStyle = c.warn;
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath(); ctx.moveTo(rx0, yLim); ctx.lineTo(rx0 + rw, yLim); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = c.warn;
+      ctx.font = "600 12px " + c.fontMono;
+      ctx.fillText("u = 1", rx0 + 6, yLim - 6);
+
+      // Profile curve
+      ctx.strokeStyle = c.acc;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      fr.axis_profile.forEach(function (pt, idx) {
+        var px = xAx(pt.x), py = yAx(pt.u);
+        if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+
+      // Peak marker
+      ctx.fillStyle = fr.critical ? c.warn : c.ok;
+      ctx.beginPath();
+      ctx.arc(xAx(fr.max_x), yAx(fr.max_u), 5.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = c.muted;
+      ctx.font = "12px " + c.fontMono;
+      ctx.fillText("x / R", rx0 + rw * 0.42, h - 14);
+
+      var critHtml = fr.critical
+        ? "<span class='hd-warn-txt'>" + fr.critical_volume.toFixed(3) + " R³ (r_eq = " + fr.equiv_radius.toFixed(3) + " R)</span>"
+        : escapeHtml(hw("hd.lbl_none_yet"));
+      var clockOrLim = fr.critical
+        ? preset.merged_limit_rho.toFixed(3) + " R"
+        : fr.min_clock_N.toFixed(3);
+      var clockOrLimLbl = fr.critical ? hw("hd.lbl_merged_lim") : hw("hd.lbl_min_clock");
+
+      readout.innerHTML =
+        "<div class='hd-kv'><span>" + escapeHtml(hw("hd.lbl_own_u")) + "</span><strong>" + preset.own_u.toFixed(3) + " (" + escapeHtml(hw("hd.lbl_below_lim")) + ")</strong></div>" +
+        "<div class='hd-kv'><span>" + escapeHtml(hw("hd.lbl_max_u")) + "</span><strong>" + fr.max_u.toFixed(3) + " (x = " + fr.max_x.toFixed(2) + " R)</strong></div>" +
+        "<div class='hd-kv'><span>" + escapeHtml(hw("hd.lbl_crit_reg")) + "</span><strong>" + critHtml + "</strong></div>" +
+        "<div class='hd-kv'><span>" + escapeHtml(clockOrLimLbl) + "</span><strong>" + clockOrLim + "</strong></div>";
+    }
+
+    dSlider.addEventListener("input", function () {
+      isPaused = true;
+      playBtn.textContent = hw("hd.btn_approach");
+      frameIdx = parseInt(dSlider.value, 10);
+      draw();
+    });
+    kSel.addEventListener("change", function () {
+      presetIdx = parseInt(kSel.value, 10);
+      draw();
+    });
+    playBtn.addEventListener("click", function () {
+      isPaused = !isPaused;
+      playBtn.textContent = isPaused ? hw("hd.btn_approach") : hw("hd.btn_pause");
+    });
+    resetBtn.addEventListener("click", function () {
+      isPaused = true;
+      playBtn.textContent = hw("hd.btn_approach");
+      frameIdx = data.default_frame_idx || 4;
+      dSlider.value = String(frameIdx);
+      draw();
+    });
+    cv.addEventListener("pointerdown", function (ev) { dragPt = [ev.clientX, ev.clientY]; cv.setPointerCapture(ev.pointerId); });
+    cv.addEventListener("pointerup", function () { dragPt = null; });
+    cv.addEventListener("pointermove", function (ev) {
+      if (!dragPt) return;
+      yaw += (ev.clientX - dragPt[0]) * 0.01;
+      pitch = Math.max(-1.4, Math.min(1.4, pitch + (ev.clientY - dragPt[1]) * 0.01));
+      dragPt = [ev.clientX, ev.clientY];
+      draw();
+    });
+    currentStepFn = function (k) {
+      isPaused = true;
+      playBtn.textContent = hw("hd.btn_approach");
+      frameIdx = (k * 4) % data.presets[presetIdx].frames.length;
+      dSlider.value = String(frameIdx);
+      draw();
+    };
+
+    draw();
+    typesetMath(stageEl);
+    activeTimer = setInterval(function () {
+      if (!isPaused) {
+        if (frameIdx < data.presets[presetIdx].frames.length - 1) {
+          frameIdx += 1;
+          dSlider.value = String(frameIdx);
+          draw();
+        } else {
+          isPaused = true;
+          playBtn.textContent = hw("hd.btn_approach");
+        }
+      }
+    }, 180);
+  }
+
   var KIND_RENDERERS = {
     "roots-rings": renderRootsRings,
     "bit-strip": renderBitStrip,
@@ -2718,6 +3145,8 @@
     "measured-compare": renderMeasuredCompare,
     "storey-ladder": renderStoreyLadder,
     "climb-zoom": renderClimbZoom,
+    "walker-cloud": renderWalkerCloud,
+    "two-stars": renderTwoStars,
   };
 
   // ---- Cell navigation & stage rendering ----
@@ -2829,7 +3258,7 @@
       stageEl.innerHTML =
         "<div class='hd-stage-header'>" +
         "<h2>" + escapeHtml(rowMeta.latex || "") + " · " + escapeHtml(colPlace) + "</h2>" +
-        "<p class='hd-stage-sub'>" + escapeHtml(hw("hd.tested_from")) + " <code>physics.cheatsheet</code>.</p>" +
+        "<p class='hd-stage-sub'>" + escapeHtml(hw("hd.tested_from")) + " <code>physics.observer.sheets.cheatsheet</code>.</p>" +
         "</div>" +
         "<div class='hd-formula-box'>" +
         (cell.math_tex ? "<div>" + escapeHtml(cell.math_tex) + "</div>" : (cell.math_html ? "<div>" + cell.math_html + "</div>" : "")) +

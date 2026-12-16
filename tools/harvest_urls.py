@@ -59,8 +59,6 @@ LIVE_PAGES = (
     "progress.html",
     "proofs.html",
     "proofs-old.html",
-    "two_stars.html",
-    "sims/run1893/two_stars.html",
     "paper/index.html",
     "claims/index.html",
     "README.md",

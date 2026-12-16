@@ -131,8 +131,12 @@ do
 end
 
 local function slug(content)
-  -- pandoc's own identifier for these words: a one-line Markdown heading read back
-  local d = pandoc.read(pandoc.write(pandoc.Pandoc({ pandoc.Header(1, content) }), 'markdown'), 'markdown')
+  -- pandoc's own identifier for these words: a one-line Markdown heading read back;
+  -- strip trailing parenthesized counts like " (33)" or " (38)." so count changes never move anchors,
+  -- while keeping mathematical names like SU(5), SO(16), U(1), or cycles (5)(3)(2) intact
+  local md = pandoc.write(pandoc.Pandoc({ pandoc.Header(1, content) }), 'markdown', { wrap_text = 'wrap-none' }):gsub('%s+$', '')
+  md = md:gsub('%s+%((%d+)%)(%.?)$', '%2')
+  local d = pandoc.read(md, 'markdown')
   local h = d.blocks[1]
   if h and h.t == 'Header' and h.identifier ~= '' then return h.identifier end
   return 'section'

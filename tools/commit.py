@@ -32,6 +32,8 @@ import touched_tests  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 ADDRESS = "physics@misera.org"            # the public contact address (CONTRIBUTING.md)
 PACKAGE = "src/python/physics/"
+DEFAULT_MAX_WORKERS = 4
+WORKERS_ENV = "PHYSICS_COMMIT_WORKERS"
 
 # An attribution trailer, a generated-with line, the robot mark. The trailer's word is built in two pieces, as
 # tools/check_forbidden.py builds its own list: written whole, this file would trip the list it holds to.
@@ -101,21 +103,72 @@ def _run_one_test(task: tuple[str, str, str]) -> tuple[str, int, float, str]:
     return mod, proc.returncode, dt, (proc.stdout + proc.stderr).strip()
 
 
-def run_touched_tests(modules: list[str], root: Path = ROOT, workers: int | None = None) -> list[tuple[str, int, float, str]]:
-    """Run touched test modules in parallel workers (as targets_watch does)."""
+def effective_workers(n_tasks: int, workers: int | None = None) -> int:
+    """Worker count for touched tests: explicit argument, then PHYSICS_COMMIT_WORKERS env, else min(cpus, 4)."""
+    if n_tasks <= 0:
+        return 1
+    if workers is not None:
+        cap = max(1, workers)
+    else:
+        raw = os.environ.get(WORKERS_ENV, "").strip()
+        if raw.isdigit() and int(raw) > 0:
+            cap = int(raw)
+        else:
+            cap = min(os.cpu_count() or 1, DEFAULT_MAX_WORKERS)
+    return min(n_tasks, cap) or 1
+
+
+def run_touched_tests(
+    modules: list[str],
+    root: Path = ROOT,
+    workers: int | None = None,
+    cache_dir: Path | None = None,
+    use_cache: bool = True,
+) -> list[tuple[str, int, float, str]]:
+    """Run touched test modules in parallel workers, skipping modules whose content hash already passed."""
     if not modules:
         return []
-    src_s = str(root / "src" / "python")
-    root_s = str(root)
-    tasks = [(m, root_s, src_s) for m in modules]
-    w = min(len(tasks), workers or os.cpu_count() or 1) or 1
-    if w > 1:
-        try:
-            with concurrent.futures.ProcessPoolExecutor(max_workers=w) as pool:
-                return list(pool.map(_run_one_test, tasks))
-        except (OSError, PermissionError):
-            pass
-    return [_run_one_test(t) for t in tasks]
+    caching = use_cache and os.environ.get("PHYSICS_NO_DISK_CACHE", "") != "1"
+    passes: dict[str, str] = {}
+    hashes: dict[str, str] = {}
+    cache_file: Path | None = None
+    results_by_mod: dict[str, tuple[str, int, float, str]] = {}
+
+    if caching:
+        cache_file = touched_tests.pass_cache_path(root=root, cache_dir=cache_dir)
+        passes = touched_tests.load_pass_cache(cache_file)
+        fwd = touched_tests.forward_import_graph(root=root)
+        for m in modules:
+            h = touched_tests.test_content_hash(m, root=root, fwd_graph=fwd)
+            hashes[m] = h
+            if passes.get(m) == h:
+                results_by_mod[m] = (m, 0, 0.0, "cached pass")
+
+    to_run = [m for m in modules if m not in results_by_mod]
+    if to_run:
+        src_s = str(root / "src" / "python")
+        root_s = str(root)
+        tasks = [(m, root_s, src_s) for m in to_run]
+        w = effective_workers(len(tasks), workers)
+        if w > 1:
+            try:
+                with concurrent.futures.ProcessPoolExecutor(max_workers=w) as pool:
+                    ran = list(pool.map(_run_one_test, tasks))
+            except (OSError, PermissionError):
+                ran = [_run_one_test(t) for t in tasks]
+        else:
+            ran = [_run_one_test(t) for t in tasks]
+        changed_cache = False
+        for res in ran:
+            mod, rc, _dt, _out = res
+            results_by_mod[mod] = res
+            if caching and rc == 0 and mod in hashes:
+                passes[mod] = hashes[mod]
+                changed_cache = True
+        if caching and changed_cache and cache_file is not None:
+            touched_tests.save_pass_cache(cache_file, passes)
+
+    return [results_by_mod[m] for m in modules]
 
 
 def main(argv: list[str]) -> int:
@@ -159,13 +212,14 @@ def main(argv: list[str]) -> int:
             print(f"commit: WARNING --no-tests set; skipping {len(touched_pre)} touched test(s): {', '.join(touched_pre)}")
             commit_msg = f"{message}\n\n[--no-tests]" if "\n" in message else f"{message} [--no-tests]"
         else:
-            workers = min(len(touched_pre), os.cpu_count() or 1) or 1
-            print(f"commit: running {len(touched_pre)} touched test(s) with {workers} workers: {', '.join(touched_pre)}", flush=True)
+            workers = effective_workers(len(touched_pre))
+            print(f"commit: running {len(touched_pre)} touched test(s) (up to {workers} workers): {', '.join(touched_pre)}", flush=True)
             t0 = time.perf_counter()
             results = run_touched_tests(touched_pre, root=ROOT, workers=workers)
             wall = time.perf_counter() - t0
             failed = [r for r in results if r[1] != 0]
-            print(f"commit: touched tests: {len(touched_pre) - len(failed)}/{len(touched_pre)} passed in {wall:.2f}s ({workers} workers)", flush=True)
+            cached = sum(1 for _m, rc, dt, out in results if rc == 0 and dt == 0.0 and out == "cached pass")
+            print(f"commit: touched tests: {len(touched_pre) - len(failed)}/{len(touched_pre)} passed in {wall:.2f}s ({workers} workers, {cached} cached)", flush=True)
             if failed:
                 bar = "!" * 100
                 print(bar)

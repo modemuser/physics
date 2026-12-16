@@ -63,7 +63,7 @@ def _resolve_relative(pkg_name: str, level: int, module: str | None) -> str:
     return base
 
 
-def _compute_import_graph(pkg_dir: Path) -> dict[str, list[str]]:
+def _compute_graphs(pkg_dir: Path) -> tuple[dict[str, list[str]], dict[str, list[str]]]:
     py_files: dict[Path, str] = {}
     is_pkg: set[str] = set()
     for p in sorted(pkg_dir.rglob("*.py")):
@@ -77,6 +77,7 @@ def _compute_import_graph(pkg_dir: Path) -> dict[str, list[str]]:
 
     all_modules = set(py_files.values())
     importers: dict[str, set[str]] = {m: set() for m in all_modules}
+    forward: dict[str, set[str]] = {m: set() for m in all_modules}
 
     for p, mod in py_files.items():
         pkg_name = mod if mod in is_pkg else mod.rsplit(".", 1)[0]
@@ -115,8 +116,117 @@ def _compute_import_graph(pkg_dir: Path) -> dict[str, list[str]]:
         for dep in deps:
             if dep != mod:
                 importers[dep].add(mod)
+                forward[mod].add(dep)
 
-    return {m: sorted(srcs) for m, srcs in sorted(importers.items()) if srcs}
+    rev = {m: sorted(srcs) for m, srcs in sorted(importers.items()) if srcs}
+    fwd = {m: sorted(deps) for m, deps in sorted(forward.items())}
+    return rev, fwd
+
+
+def _compute_import_graph(pkg_dir: Path) -> dict[str, list[str]]:
+    return _compute_graphs(pkg_dir)[0]
+
+
+def forward_import_graph(root: Path = ROOT) -> dict[str, list[str]]:
+    """Build the AST forward-import graph (module -> direct physics.* dependencies)."""
+    pkg_dir = root / "src" / "python" / "physics"
+    if not pkg_dir.is_dir():
+        return {}
+    return _compute_graphs(pkg_dir)[1]
+
+
+def _module_file(pkg_dir: Path, mod: str) -> Path | None:
+    if mod == "physics":
+        cand = pkg_dir / "__init__.py"
+        return cand if cand.is_file() else None
+    if not mod.startswith("physics."):
+        return None
+    parts = mod.split(".")[1:]
+    for cand in (pkg_dir.joinpath(*parts[:-1], parts[-1] + ".py"), pkg_dir.joinpath(*parts, "__init__.py")):
+        if cand.is_file():
+            return cand
+    return None
+
+
+def test_content_hash(module: str, root: Path = ROOT, fwd_graph: dict[str, list[str]] | None = None) -> str:
+    """SHA-256 over Python version + test file bytes + all transitively imported physics.* files."""
+    pkg_dir = root / "src" / "python" / "physics"
+    fwd = fwd_graph if fwd_graph is not None else forward_import_graph(root=root)
+    visited: set[str] = set()
+    q: deque[str] = deque([module])
+    while q:
+        cur = q.popleft()
+        if cur in visited:
+            continue
+        visited.add(cur)
+        for nxt in fwd.get(cur, ()):
+            if nxt not in visited:
+                q.append(nxt)
+        # Include ancestor package __init__.py modules executed when importing cur.
+        parent = cur.rsplit(".", 1)[0] if "." in cur else ""
+        while parent:
+            if parent not in visited and _module_file(pkg_dir, parent) is not None:
+                q.append(parent)
+            if "." not in parent:
+                break
+            parent = parent.rsplit(".", 1)[0]
+    h = hashlib.sha256()
+    h.update(f"py{sys.version_info.major}.{sys.version_info.minor}\0".encode("utf-8"))
+    for mod in sorted(visited):
+        fp = _module_file(pkg_dir, mod)
+        if fp is None:
+            continue
+        rel = fp.relative_to(pkg_dir).as_posix()
+        h.update(rel.encode("utf-8"))
+        h.update(b"\0")
+        h.update(fp.read_bytes())
+        h.update(b"\0")
+    return h.hexdigest()
+
+
+def pass_cache_path(root: Path = ROOT, cache_dir: Path | None = None) -> Path:
+    """Return the external pass-cache JSON path (never polluting git status)."""
+    if cache_dir is not None:
+        return Path(cache_dir) / "touched_pass_cache.json"
+    env_dir = os.environ.get("PHYSICS_CACHE_DIR", "").strip()
+    if env_dir:
+        return Path(env_dir) / "touched_pass_cache.json"
+    if root.resolve() == ROOT.resolve():
+        src_py = str(ROOT / "src" / "python")
+        if src_py not in sys.path:
+            sys.path.insert(0, src_py)
+        from physics import cache as phys_cache  # noqa: E402
+
+        return phys_cache._cache_dir() / "touched_pass_cache.json"
+    if (root / ".git").is_dir():
+        return root / ".git" / "touched_pass_cache.json"
+    return root / ".touched_pass_cache.json"
+
+
+def load_pass_cache(path: Path) -> dict[str, str]:
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if isinstance(data, dict) and isinstance(data.get("passes"), dict):
+            return {str(k): str(v) for k, v in data["passes"].items()}
+    except (OSError, ValueError, TypeError):
+        pass
+    return {}
+
+
+def save_pass_cache(path: Path, passes: dict[str, str]) -> None:
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=".tmp_pass_", suffix=".json")
+        tmp_path = Path(tmp)
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as fh:
+                json.dump({"version": 1, "passes": passes}, fh, sort_keys=True)
+            os.replace(tmp_path, path)
+        except BaseException:
+            tmp_path.unlink(missing_ok=True)
+            raise
+    except OSError:
+        pass
 
 
 def build_import_graph(root: Path = ROOT) -> dict[str, list[str]]:

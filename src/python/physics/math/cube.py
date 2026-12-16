@@ -70,9 +70,20 @@ LAWS: dict[str, list[tuple[tuple[int, int, int], tuple[Fraction, int] | None]]] 
 }
 
 
-def determinant(names) -> Fraction:
-    """the determinant of the constants' exponent rows over (M, L, T, Theta)"""
-    m = [[Fraction(x) for x in CONSTANTS[n]] for n in names]
+BIT_UNITS = ("M", "L", "T", "S")
+
+
+def over_bits(e) -> tuple[int, int, int, int]:
+    """Exponents over (M, L, T, Theta) rewritten over (M, L, T, S), S entropy counted in bits (k_B T ln 2 a bit) in place
+    of temperature (Tom, 16 Dec; run 2768): Theta = M L^2 T^-2 S^-1, so Theta^k -> M^k L^2k T^-2k S^-k. Unimodular."""
+    m, l, t, th = e
+    return (m + th, l + 2 * th, t - 2 * th, -th)
+
+
+def determinant(names, base: str = "temperature") -> Fraction:
+    """the determinant of the constants' exponent rows over (M, L, T, Theta), or over (M, L, T, S) with base='bits'"""
+    rows = {n: (over_bits(CONSTANTS[n]) if base == "bits" else CONSTANTS[n]) for n in names}
+    m = [[Fraction(x) for x in rows[n]] for n in names]
     n, d = len(m), Fraction(1)
     for i in range(n):
         p = next((r for r in range(i, n) if m[r][i] != 0), None)

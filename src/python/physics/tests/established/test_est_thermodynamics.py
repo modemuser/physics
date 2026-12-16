@@ -130,7 +130,7 @@ def test_target_bekenstein_hawking_entropy_in_bits() -> None:
     m = 2e30                                                           # about a solar mass in kg, only a probe value
     hbar, g, c, kb = (si.value(n) for n in ("hbar", "G", "c", "k_B"))
     r_s = 2 * g * m / c ** 2
-    s_si = kb * 4 * math.pi * r_s ** 2 * c ** 3 / (4 * g * hbar)
+    s_si = kb * 4 * math.pi * r_s ** 2 * c ** 3 / (4 * g * hbar)     # the paper's pi
     assert _rel(kb * math.log(2.0) * bits.bekenstein_hawking_entropy(m), s_si) < 1e-12
     assert 1.4e77 < bits.bekenstein_hawking_entropy(m) < 1.6e77
 
@@ -142,7 +142,7 @@ def test_target_hawking_temperature_in_bits() -> None:
     from physics.observer.matter.thermo import bits
     m = 2e30
     hbar, g, c, kb = (si.value(n) for n in ("hbar", "G", "c", "k_B"))
-    assert _rel(bits.kelvin(bits.hawking_energy_per_bit(m)), hbar * c ** 3 / (8 * math.pi * g * m * kb)) < 1e-12
+    assert _rel(bits.kelvin(bits.hawking_energy_per_bit(m)), hbar * c ** 3 / (8 * math.pi * g * m * kb)) < 1e-12     # the paper's pi
     assert _rel(bits.hawking_energy_per_bit(m) * bits.bekenstein_hawking_entropy(m), m * c ** 2 / 2) < 1e-12
 
 

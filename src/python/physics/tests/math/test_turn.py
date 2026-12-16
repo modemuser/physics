@@ -226,6 +226,10 @@ PI_IMPORT_ROOTS = {"math", "cmath", "numpy", "sympy", "mpmath", "scipy", "torch"
 PAPERS_PI_MARK = "# the paper's pi"
 # "tests/<path>: <the stripped line>" -> why the test keeps the paper's pi: an outside formula compared as written.
 PAPERS_PI: dict[str, str] = {
+    "tests/established/test_est_thermodynamics.py: s_si = kb * 4 * math.pi * r_s ** 2 * c ** 3 / (4 * g * hbar)     # the paper's pi":
+        "Bekenstein and Hawking (1973/75): S = k_B A c^3/(4 G hbar) with A = 4 pi r_s^2, the SI's area as published",
+    "tests/established/test_est_thermodynamics.py: assert _rel(bits.kelvin(bits.hawking_energy_per_bit(m)), hbar * c ** 3 / (8 * math.pi * g * m * kb)) < 1e-12     # the paper's pi":
+        "Hawking (1974): T_H = hbar c^3/(8 pi G M k_B) as published, compared with the package's energy per bit",
     "tests/laws/test_established.py: assert abs(net.trapping_infinite(60) - (0.5 + 3 / math.pi ** 2 - 2 / math.pi)) < 1e-4     # the paper's pi":
         'Inui, Konishi, Konno (2004): the trapping limit 1/2 + 3/pi^2 - 2/pi as published; the package integrates the zone',
     "tests/laws/test_established.py: want = [1, 2 * c(math.pi / 5), 2 * c(math.pi / 30), 4 * c(math.pi / 5) * c(7 * math.pi / 30), 4 * c(math.pi / 5) * c(2 * math.pi / 15),     # the paper's pi":

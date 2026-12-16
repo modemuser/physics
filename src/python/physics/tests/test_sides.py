@@ -76,6 +76,46 @@ def test_the_machine_only_ticks() -> None:
     assert not _meetings_in_the_machine()
 
 
+def _hinge_words() -> list[str]:
+    """files of the package and the papers that still say 'hinge', a working word from before the modem had its parts"""
+    import re
+    pkg = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    repo = os.path.dirname(os.path.dirname(os.path.dirname(pkg)))
+    found = []
+    for top, exts in ((pkg, (".py",)), (os.path.join(repo, "paper"), (".tex",))):
+        for d, _, fs in os.walk(top):
+            if "__pycache__" in d:
+                continue
+            for f in fs:
+                path = os.path.join(d, f)
+                if f.endswith(exts) and os.path.abspath(path) != os.path.abspath(__file__):
+                    n = len(re.findall(r"hinge", open(path, encoding="utf-8").read(), re.I)) + ("hinge" in f)
+                    if n:
+                        found.append(f"{os.path.relpath(path, repo)}:{n}")
+    return sorted(found)
+
+
+@expected_failure(lambda: f"'hinge' in {len(_hinge_words())} files: " + ", ".join(_hinge_words()[:12]) + " ...")
+def test_no_working_word_hinge() -> None:
+    """Tom, 16 Dec: "What is the hinge? ... this was one of the words we used for parts of the modem before we knew the
+    modem and its parts. So why does it creep back in? It's not a physics term." In the package the hinge is one point of
+    the projection, u = -1/4 (omega = 3/8, alpha = 5/8), where the couplings are read before they run: the matching point
+    of the modem. Target: the package and the papers say it in the modem's words and standard ones, never 'hinge'."""
+    assert not _hinge_words()
+
+
+@expected_failure("u = -1/4, where the modem reads the couplings, is a bare constant (thermo.modem_information.HINGE_U), "
+                  "neither a put-in in config with its price nor derived from the structure")
+def test_the_reading_point_is_priced_or_derived() -> None:
+    """The point u = -1/4 on the projection carries alpha_em = 1/128, alpha_W = 1/30, alpha_s = 1/10, sin^2 = 15/64 and
+    alpha_G = 2^-127 x 1/128. Rule 4: a put-in lives in config with its price. Target: it is read from config (or from a
+    tested law), and no module defines it as a bare Fraction(-1, 4)."""
+    from physics.thermo import modem_information as MI
+    import inspect
+    src = inspect.getsource(MI)
+    assert "HINGE_U = Fraction(-1, 4)" not in src
+
+
 def main() -> int:
     return run_module(globals())
 

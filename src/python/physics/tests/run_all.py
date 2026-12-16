@@ -54,6 +54,7 @@ from .atoms import test_many_electron
 from .atoms import test_spin_orbit
 from .modem import test_tick_screen
 from .modem import test_tick_sides
+from .modem import test_screen_depth
 from . import test_dictionary as test_the_dictionary
 from . import test_marks
 from . import test_three_sides
@@ -98,6 +99,7 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("atoms/spin orbit", test_spin_orbit),
     ("modem/tick screen", test_tick_screen),
     ("modem/tick sides", test_tick_sides),
+    ("modem/screen depth", test_screen_depth),
     ("the dictionary", test_the_dictionary),
     ("marks", test_marks),
     ("three sides", test_three_sides),

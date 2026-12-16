@@ -440,7 +440,7 @@ LETTER_GROUPS: dict[str, tuple[str, ...]] = {
     "Lorentz invariance and its theorems": ("est_spacetime", "est_matter", "relativity_bounds"),
     "Mirrors and the arrow of time": ("cpt", "arrow", "cpt_sweep", "one_arrow", "cpt_findings"),
     "Time translation, state and hidden choices": ("stateless", "hidden_choices"),
-    "The three sides: machine, modem and observer": ("sides", "layout_names"),
+    "The three sides: machine, modem and observer": ("sides",),
     "Meetings: annihilation, pair creation and binding": ("meetings", "meeting", "found_meetings", "light_lead", "photon",
                                                           "bracket"),
     "Thermodynamics": ("est_thermodynamics",),

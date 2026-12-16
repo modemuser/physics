@@ -19,6 +19,7 @@ Put in: nothing here.
 from __future__ import annotations
 
 import itertools
+from collections.abc import Mapping
 from dataclasses import dataclass
 from fractions import Fraction
 from functools import lru_cache
@@ -27,6 +28,7 @@ import numpy as np
 
 from physics import e8
 from physics import particles
+from physics.cache import freeze
 from physics.nuclei import slots
 from physics.e8 import Root
 
@@ -41,8 +43,8 @@ def opposite(r: Root) -> Root:
 # ---------------------------------------------------------------- the particles on the slots
 
 @lru_cache(maxsize=1)
-def _on_slots() -> tuple[dict[Slot, Root], dict[Slot, Root]]:
-    return ({slots.slot(p): Root(p) for p in slots.protons()}, {slots.slot(n): Root(n) for n in slots.neutrons()})
+def _on_slots() -> tuple[Mapping[Slot, Root], Mapping[Slot, Root]]:
+    return freeze(({slots.slot(p): Root(p) for p in slots.protons()}, {slots.slot(n): Root(n) for n in slots.neutrons()}))
 
 def all_slots() -> list[Slot]:
     return sorted(_on_slots()[0], key=sorted)

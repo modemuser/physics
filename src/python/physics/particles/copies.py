@@ -15,11 +15,13 @@ physics.particles), the numbering of the copies. Restored from the module remove
 """
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 from fractions import Fraction
 from functools import lru_cache
 
 from physics import e8
+from physics.cache import freeze
 from physics.e8 import Root
 
 COPYLAB: dict[int, tuple[int, int, int]] = {1: (1, 0, 0), 2: (1, 1, 0), 3: (1, 1, 1), 4: (-3, -2, -1)}
@@ -70,7 +72,7 @@ def _name_of(plus: frozenset[int]) -> str:
 
 
 @lru_cache(maxsize=1)
-def _matter_table() -> dict[Root, tuple[str, int]]:
+def _matter_table() -> Mapping[Root, tuple[str, int]]:
     roots = _roots()
     copies = {k: [r for r in roots if copy_of(r) == k] for k in COPYLAB}
     carrier: dict[int, Root] = {}
@@ -85,7 +87,7 @@ def _matter_table() -> dict[Root, tuple[str, int]]:
             w = v if j == 1 else Root(v) + carrier[j]
             table[w] = (name, j)
             table[-Root(w)] = ("-" + name, -j)
-    return table
+    return freeze(table)
 
 
 def label(root: Root) -> Label:

@@ -45,6 +45,8 @@ import numpy as np
 import scipy.sparse as sp
 import scipy.sparse.linalg as sla
 
+from physics.cache import freeze
+
 BORROWED_LAWS: tuple[str, ...] = ("law_the_thread",)   # the lowest level of the walk, as for atoms.recoil
 
 NB = [(1, 1, 0), (1, -1, 0), (-1, 1, 0), (-1, -1, 0), (1, 0, 1), (1, 0, -1), (-1, 0, 1), (-1, 0, -1),
@@ -84,7 +86,7 @@ def hamiltonian(A: int, R2: int) -> tuple[sp.csr_matrix, np.ndarray]:
                 rows.append(k)
                 cols.append(code[tuple(sorted(ix[t] for t in sh))])
     T = sp.identity(n, format="csr") * A - sp.csr_matrix((np.full(len(rows), 1 / len(NB)), (rows, cols)), shape=(n, n))
-    return T.tocsr(), pull
+    return T.tocsr(), freeze(pull)
 
 
 @lru_cache(maxsize=32)
@@ -94,9 +96,9 @@ def ground(A: int, x: float, R2: int) -> tuple[float, np.ndarray]:
     H = T - x * sp.diags(P)
     if H.shape[0] <= 400:
         w, v = np.linalg.eigh(H.toarray())
-        return -float(w[0]), v[:, 0]
+        return -float(w[0]), freeze(v[:, 0])
     w, v = sla.eigsh(H, k=1, which="SA", tol=1e-10)
-    return -float(w[0]), v[:, 0]
+    return -float(w[0]), freeze(v[:, 0])
 
 
 def gain(A: int, x: float, R2: int) -> float:
@@ -112,7 +114,7 @@ def inverse_distances(A: int, R2: int) -> np.ndarray:
     for k, st in enumerate(states):
         allp = [(0, 0, 0)] + [pts[i] for i in st]
         out[k] = [1 / np.sqrt(sum((a[q] - b[q]) ** 2 for q in range(3))) for a, b in itertools.combinations(allp, 2)]
-    return out
+    return freeze(out)
 
 
 def mean_inverse_distance(A: int, x: float, R2: int) -> float:

@@ -25,6 +25,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from physics import alphabet
+from physics.cache import freeze
 from physics.e8 import CARTAN, I8, ROOTS, word
 from physics.counts import RANK
 
@@ -69,7 +70,7 @@ def _closure(gens: Sequence[Mat], cap: int = 5000) -> list[Mat]:
 
 @lru_cache(maxsize=1)
 def group_of_600() -> tuple[Mat, ...]:
-    return tuple(_closure(clocks_of_five()))
+    return freeze(tuple(_closure(clocks_of_five())))
 
 
 @lru_cache(maxsize=1)
@@ -79,7 +80,7 @@ def binary_icosahedral() -> tuple[Mat, ...]:
     ai, bi = _inv(a), _inv(b)
     u = a @ b @ ai @ bi
     v = a @ a @ b @ ai @ ai @ bi
-    return tuple(_closure([u, v]))
+    return freeze(tuple(_closure([u, v])))
 
 
 def orbits() -> list[list[int]]:
@@ -182,8 +183,8 @@ def phi_matrix() -> Mat:
     Pp = P5_plus()
     for M in cands:
         if np.allclose(M @ Pp, PHI * Pp, atol=1e-9):
-            return M
-    return cands[0]
+            return freeze(M)
+    return freeze(cands[0])
 
 
 def _centre_rows(comm: list[list[Fraction]]) -> list[list[Fraction]]:
@@ -210,8 +211,11 @@ def _exact_sqrt(x: Fraction) -> Fraction:
 class Icosians:
     """E8 = Z^8 (simple-root coordinates) as the icosian ring with the root `unit` as 1."""
 
+    __frozen__ = True
+
     def __init__(self, unit: int = 0) -> None:
-        self.e = np.array(ROOTS[unit], dtype=np.int64)
+        self.unit = unit
+        self.e = freeze(np.array(ROOTS[unit], dtype=np.int64))
         D = binary_icosahedral()
         # eight elements of D whose images of e are independent: a Q-basis of span(D)
         basis: list[Mat] = []
@@ -223,22 +227,15 @@ class Icosians:
                 cols.append(v)
             if len(basis) == RANK:
                 break
-        self.B = np.array(basis)                                  # (8, 8, 8)
+        self.B = freeze(np.array(basis))                          # (8, 8, 8)
         N = np.array(cols).T                                      # columns: B_k e
-        self.N_inv = np.linalg.inv(N)
+        self.N_inv = freeze(np.linalg.inv(N))
         self.Phi = phi_matrix()
-        self._L = {}
 
     def left(self, x: Sequence[int]) -> Mat:
         """L_x: the element of span(D) taking the unit to x (an integer matrix for x in E8)."""
         key = tuple(int(c) for c in x)
-        if key not in self._L:
-            c = self.N_inv @ np.array(key, dtype=np.float64)
-            L = np.tensordot(c, self.B, axes=1)
-            Li = np.rint(L).astype(np.int64)
-            assert np.allclose(L, Li, atol=1e-8), "not integral"
-            self._L[key] = Li
-        return self._L[key]
+        return _icosian_left(self.unit, key, self.N_inv, self.B)
 
     def mul(self, x: Sequence[int], y: Sequence[int]) -> tuple[int, ...]:
         return tuple(int(c) for c in self.left(x) @ np.array(y, dtype=np.int64))
@@ -289,3 +286,21 @@ def galois_halves() -> tuple[NDArray[np.float64], NDArray[np.float64]]:
 
 def e8_form(x: Sequence[int], y: Sequence[int]) -> int:
     return int(np.array(x) @ CARTAN @ np.array(y))
+
+
+@lru_cache(maxsize=None)
+def _icosian_left_cached(unit: int, key: tuple[int, ...]) -> Mat:
+    R = Icosians(unit)
+    c = R.N_inv @ np.array(key, dtype=np.float64)
+    L = np.tensordot(c, R.B, axes=1)
+    Li = np.rint(L).astype(np.int64)
+    assert np.allclose(L, Li, atol=1e-8), "not integral"
+    return freeze(Li)
+
+
+def _icosian_left(unit: int, key: tuple[int, ...], N_inv: NDArray[np.float64], B: NDArray[np.int64]) -> Mat:
+    c = N_inv @ np.array(key, dtype=np.float64)
+    L = np.tensordot(c, B, axes=1)
+    Li = np.rint(L).astype(np.int64)
+    assert np.allclose(L, Li, atol=1e-8), "not integral"
+    return freeze(Li)

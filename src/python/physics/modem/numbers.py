@@ -18,6 +18,7 @@ from itertools import product
 import numpy as np
 
 from physics import alphabet, counts
+from physics.cache import freeze
 
 INTEGERS = tuple(range(1, 13)) + (16, 24, counts.DAY, 2 * counts.DAY, counts.YEAR, counts.ROOT_COUNT, counts.DIMENSION)
 IRRATIONAL_NAMES = ("pi", "phi", "e", "sqrt2", "sqrt3")
@@ -67,7 +68,7 @@ def table(max_size: int = 8) -> tuple[np.ndarray, np.ndarray, tuple]:
                     continue
                 vals.append(math.log(a / b) + lp); sizes.append(s); keys.append((a, b, powers))
     order = np.argsort(vals)
-    return np.asarray(vals)[order], np.asarray(sizes)[order], tuple(keys[i] for i in order)
+    return freeze((np.asarray(vals)[order], np.asarray(sizes)[order], tuple(keys[i] for i in order)))
 
 
 def hits(target: float, tolerance: float, max_size: int = 8) -> list[Expression]:
@@ -113,7 +114,7 @@ def ball_table() -> tuple[np.ndarray, np.ndarray, tuple]:
                     continue
                 vals.append(math.log(a / b) + lv); sizes.append((a > 12) + (b > 12) + (b > 1)); keys.append((a, b, d))
     order = np.argsort(vals)
-    return np.asarray(vals)[order], np.asarray(sizes)[order], tuple(keys[i] for i in order)
+    return freeze((np.asarray(vals)[order], np.asarray(sizes)[order], tuple(keys[i] for i in order)))
 
 
 def ball_hits(target: float, tolerance: float) -> list[tuple[int, int, int, float, int]]:

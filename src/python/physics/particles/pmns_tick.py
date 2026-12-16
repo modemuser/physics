@@ -36,6 +36,7 @@ from numpy.typing import NDArray
 from physics import alphabet
 from physics import particles as P
 from physics.alphabet import DALETH as DAY
+from physics.cache import freeze
 from physics.e8 import INDEX
 from physics.particles import feynman
 from physics.particles import masses as Ms
@@ -62,7 +63,7 @@ def _tick() -> tuple[NDArray[np.int64], NDArray[np.int64]]:
     """(image index, sign) of the lifted tick for every root: S E_i = sign_i E_(image_i)"""
     w = Ms._w()
     perm = np.argmax(np.abs(w), axis=0)
-    return perm, np.rint(w[perm, np.arange(w.shape[1])]).astype(np.int64)
+    return freeze((perm, np.rint(w[perm, np.arange(w.shape[1])]).astype(np.int64)))
 
 
 def _power(t: int) -> tuple[NDArray[np.int64], NDArray[np.int64]]:
@@ -77,7 +78,7 @@ def _power(t: int) -> tuple[NDArray[np.int64], NDArray[np.int64]]:
 @lru_cache(maxsize=1)
 def _terms() -> tuple[NDArray[np.float64], ...]:
     """S^-t M S^t for t = 0 .. DAY - 1, M the standing neutral L, Lbar corners (mixing._orbit_terms)"""
-    return tuple(X._orbit_terms(Ms.standing_higgs_corners().astype(float)))
+    return freeze(tuple(X._orbit_terms(Ms.standing_higgs_corners().astype(float))))
 
 
 def _e_roots() -> list[tuple[P.Particle, int]]:
@@ -226,12 +227,12 @@ def neutrino_tick_table(t: int) -> tuple[str, NDArray[np.float64]]:
 
 @lru_cache(maxsize=None)
 def _ring_terms(orbit: int) -> tuple[NDArray[np.float64], ...]:
-    return tuple(X._orbit_terms(feynman.standing_corners(Ms.ring_orbits()[orbit]).astype(float)))
+    return freeze(tuple(X._orbit_terms(feynman.standing_corners(Ms.ring_orbits()[orbit]).astype(float))))
 
 
 @lru_cache(maxsize=None)
 def _ring_day(orbit: int) -> NDArray[np.float64]:
-    return Ms.standing_day(Ms.ring_orbits()[orbit])
+    return freeze(Ms.standing_day(Ms.ring_orbits()[orbit]))
 
 
 def type_one_tick(t: int, orbit: int = 0, ring_at: int | None = None) -> NDArray[np.float64]:

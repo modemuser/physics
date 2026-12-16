@@ -27,6 +27,7 @@ import scipy.fft as sfft  # type: ignore[import-untyped]
 import scipy.sparse.linalg as spla  # type: ignore[import-untyped]
 
 from physics import alphabet
+from physics.cache import freeze
 from physics.atoms import on_the_net
 from physics import e8
 from physics import light
@@ -296,7 +297,7 @@ def walk_green_table(L_ref: int = 256) -> tuple[FloatArray, int]:
     coef_raw = _np_lstsq(a_mat, y_tgt, rcond=None)[0]
     coef = np.asarray(coef_raw, dtype=np.float64)
     k_inf = ks + float(coef[1]) + float(coef[0]) * (r_grid ** 2) + float(coef[2]) * c4
-    return k_inf, n_tab
+    return freeze((k_inf, n_tab))
 
 
 def walk_kernel_at(dx: FloatArray, dy: FloatArray, dz: FloatArray) -> FloatArray:

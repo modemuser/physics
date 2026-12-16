@@ -25,6 +25,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from physics import e8
+from physics.cache import freeze
 from physics.machine import tick as machine_tick
 from physics.counts import RANK
 
@@ -36,7 +37,7 @@ Mat = NDArray[np.float64]
 @lru_cache(maxsize=1)
 def _to_orthonormal() -> Mat:
     """L^T with Cartan = L L^T: root coordinates c -> orthonormal coordinates x = L^T c (|x|^2 = <c, c>)."""
-    return np.asarray(np.linalg.cholesky(e8.CARTAN.astype(np.float64)).T, dtype=np.float64)
+    return freeze(np.asarray(np.linalg.cholesky(e8.CARTAN.astype(np.float64)).T, dtype=np.float64))
 
 
 def _lines(vectors: list[NDArray[np.int64]]) -> Mat:
@@ -55,7 +56,7 @@ def _lines(vectors: list[NDArray[np.int64]]) -> Mat:
 @lru_cache(maxsize=1)
 def root_lines() -> Mat:
     """E8's 120 root lines, as unit vectors in R^8."""
-    return _lines([np.array(r, dtype=np.int64) for r in e8.ROOTS])
+    return freeze(_lines([np.array(r, dtype=np.int64) for r in e8.ROOTS]))
 
 
 @lru_cache(maxsize=4)
@@ -66,7 +67,7 @@ def shell_lines(shell: int) -> Mat:
     if shell == 1:
         return root_lines()
     want = {2: 0, 3: 1}[shell]
-    return _lines([a + b for a in roots for b in roots if e8.inner(a, b) == want])
+    return freeze(_lines([a + b for a in roots for b in roots if e8.inner(a, b) == want]))
 
 
 @lru_cache(maxsize=1)

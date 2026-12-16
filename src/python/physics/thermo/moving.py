@@ -33,6 +33,7 @@ from typing import Sequence
 import numpy as np
 
 from physics import observer
+from physics.cache import freeze
 
 _ETA = np.diag([-1.0, 1.0, 1.0, 1.0])                   # the screen's form R^(3,1)
 
@@ -53,14 +54,14 @@ def lens_frame() -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
             v = v - _dot(v, b) / _dot(b, b) * b
         if _dot(v, v) > 1e-6 and len(basis) < len(t):
             basis.append(v / math.sqrt(_dot(v, v)))
-    return basis[0], basis[1], basis[2], basis[3]
+    return freeze((basis[0], basis[1], basis[2], basis[3]))
 
 
 @lru_cache(maxsize=None)
 def reader_lens(beta: float) -> np.ndarray:
     """The lens taking the crowd's frame to the frame of a reader moving at beta along the lens's axis x:
     screen_boost(-y), y = artanh(beta), which takes the reader's four-velocity cosh y t + sinh y x to t."""
-    return np.asarray(observer.screen_boost(-math.atanh(beta)), dtype=float)
+    return freeze(np.asarray(observer.screen_boost(-math.atanh(beta)), dtype=float))
 
 
 def _direction(nvec: Sequence[float]) -> np.ndarray:

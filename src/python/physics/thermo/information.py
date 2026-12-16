@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import collections
 import math
+from collections.abc import Mapping
 from fractions import Fraction
 from functools import lru_cache
 from typing import Any, Sequence
@@ -20,6 +21,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from physics import alphabet
+from physics.cache import freeze
 from physics.light import exchange
 from physics import config
 from physics.alphabet import DALETH
@@ -204,7 +206,7 @@ def maxent_from_mean(energies: Sequence[float], mean_energy: float, tol: float =
 # ---- 3. Screen particles and entropic attraction F(r) = eps dH/dr ------------------------------
 
 @lru_cache(maxsize=8)
-def _particle_data_cached(order: tuple[int, ...], reading: str, proton_shell: str) -> dict[str, Any]:
+def _particle_data_cached(order: tuple[int, ...], reading: str, proton_shell: str) -> Mapping[str, Any]:
     """Build exact screen/V4 data for electron, proton, neutrino, photon."""
     P3, P5, PV4 = screen.P3(), screen.P5(), screen.PV4()
     C8 = e8.CARTAN
@@ -274,7 +276,7 @@ def _particle_data_cached(order: tuple[int, ...], reading: str, proton_shell: st
         for se in e_phases
         for sp in p_phases
     )
-    return {
+    return freeze({
         "electron": {
             "m": screen.pi5(e_roots[0]),
             "v4": e_v4,
@@ -298,7 +300,7 @@ def _particle_data_cached(order: tuple[int, ...], reading: str, proton_shell: st
         "v4_inner": float(v4_ip),
         "v4_inner_exact": v4_ip,
         "phase_inners": np.array(s_ip, dtype=np.float64),
-    }
+    })
 
 
 def particle_phases(particle: str) -> dict[str, Any]:

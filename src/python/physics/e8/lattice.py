@@ -11,6 +11,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from physics.alphabet import DALETH
+from physics.cache import freeze
 from physics.e8 import CARTAN, ROOTS, ROOT_ARRAY, Root, labels_p, word
 from physics.counts import RANK
 
@@ -18,7 +19,7 @@ from physics.counts import RANK
 # ---- the 120 lines, the 2025 frames, the parity proof ------------------------------------------------
 @lru_cache(maxsize=None)
 def gram_of_roots() -> NDArray[np.int64]:
-    return ROOT_ARRAY @ CARTAN @ ROOT_ARRAY.T
+    return freeze(ROOT_ARRAY @ CARTAN @ ROOT_ARRAY.T)
 
 
 @lru_cache(maxsize=None)

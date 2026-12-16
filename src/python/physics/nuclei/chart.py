@@ -77,11 +77,13 @@ def green(L: int = 144, watson: float | None = None) -> NDArray[np.float64]:
     mask = ~sing
     inv[mask] = 1.0 / d[mask]
     f_arr: NDArray[np.float64] = np.fft.ifftn(inv).real
-    return watson - (float(f_arr[0, 0, 0]) - f_arr)
+    res = watson - (float(f_arr[0, 0, 0]) - f_arr)
+    res.setflags(write=False)
+    return res
 
 
 @alphabet.turn_cache(maxsize=2)
-def _spread_table(kmax: int = 520, L: int = 144, watson: float | None = None) -> list[float]:
+def _spread_table(kmax: int = 520, L: int = 144, watson: float | None = None) -> tuple[float, ...]:
     """S(k): the mean of g(x - y) / g(0) over all pairs of the k pixels nearest a centre, g the raster's own spread of
     counts (green). The centre is tried on a pixel, on a link, and in the two kinds of hole; the smallest S is kept.
     """
@@ -98,7 +100,7 @@ def _spread_table(kmax: int = 520, L: int = 144, watson: float | None = None) ->
         s_arr = np.array([float(cs[k - 1, k - 1]) / (k ** 2) for k in range(1, kmax + 1)], dtype=np.float64)
         best = s_arr if best is None else np.minimum(best, s_arr)
     assert best is not None
-    return [round(float(x), 6) for x in best]
+    return tuple(round(float(x), 6) for x in best)
 
 
 def spread(k: float) -> float:

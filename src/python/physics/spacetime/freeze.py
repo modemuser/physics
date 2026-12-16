@@ -27,6 +27,7 @@ from functools import lru_cache
 
 import numpy as np
 
+from physics.cache import freeze
 from physics.spacetime import gravity
 
 _SHRINK = Fraction(9, 10)       # number: the places' geometric spacing toward the stop (a numerics setting)
@@ -49,7 +50,7 @@ def hop_shares(M: Fraction = Fraction(1), dt: float = 0.3) -> np.ndarray:
     d = places(M)
     stop = M / 2
     p = [float(gravity.light_speed(M, stop + d[k])) * dt / float(d[k] - d[k + 1]) for k in range(len(d) - 1)]
-    return np.array(p + [0.0])
+    return freeze(np.array(p + [0.0]))
 
 
 def send(ticks: int, M: Fraction = Fraction(1), dt: float = 0.3) -> dict:

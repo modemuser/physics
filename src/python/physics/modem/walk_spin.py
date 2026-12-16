@@ -58,6 +58,7 @@ import numpy as np
 
 from physics import alphabet, counts
 from physics.alphabet import BETH
+from physics.cache import freeze
 from physics.e8 import CARTAN, ROOTS, THETA, Root, inner
 from physics.machine import tick
 from physics.modem import angular_momentum as AM
@@ -116,7 +117,7 @@ def hand(q, G) -> np.ndarray:
 def x16() -> np.ndarray:
     t = t1()
     z = np.zeros((2 * LINKS, 2 * LINKS))
-    return np.block([[z, t.T], [t, z]]).astype(complex)
+    return freeze(np.block([[z, t.T], [t, z]]).astype(complex))
 
 
 def _mass(m: float) -> np.ndarray:
@@ -191,7 +192,7 @@ def spin_generators() -> tuple[np.ndarray, ...]:
     jl, _ = _hand_spin(LEFT)
     t = t1()
     z = np.zeros((2 * LINKS, 2 * LINKS))
-    return tuple(np.block([[j, z], [z, t @ j @ t.T]]) for j in jl)
+    return freeze(tuple(np.block([[j, z], [z, t @ j @ t.T]]) for j in jl))
 
 
 def rest_sector_spin(G) -> tuple[list[np.ndarray], int]:
@@ -313,7 +314,7 @@ def _bit_rows() -> tuple[tuple[int, ...], ...]:
     for _ in range(BETH):
         out.append(tuple(int(x) for x in r))
         r = r @ w
-    return tuple(out)
+    return freeze(tuple(out))
 
 
 def link_steps(a: Root) -> list[tuple[int, int]]:
@@ -333,8 +334,8 @@ def year_amplitude(a: Root) -> tuple[int, ...]:
 def screen_cross() -> tuple[np.ndarray, ...]:
     """K_a[i][j] = (s_i x s_j)_a, whole, s_i the tetrahedron's corners."""
     s = np.array(CORNERS, dtype=np.int64)
-    return tuple(np.array([[int(np.cross(s[i], s[j])[a]) for j in range(LINKS)] for i in range(LINKS)])
-                 for a in range(SPACE))
+    return freeze(tuple(np.array([[int(np.cross(s[i], s[j])[a]) for j in range(LINKS)] for i in range(LINKS)])
+                        for a in range(SPACE)))
 
 
 def _bilinear(a: Root, form: np.ndarray) -> int:
@@ -443,7 +444,7 @@ def space_rotations() -> tuple[np.ndarray, ...]:
         for b in range(SPACE):
             E[1:, 1 + b] = np.cross(np.eye(SPACE)[a], np.eye(SPACE)[b])
         out.append(np.linalg.solve(M, E @ M))
-    return tuple(out)
+    return freeze(tuple(out))
 
 
 def rotation_casimir() -> np.ndarray:

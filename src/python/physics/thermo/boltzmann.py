@@ -12,6 +12,7 @@ clouds are weighted ensembles seen through the modem:
 """
 from __future__ import annotations
 
+from collections.abc import Mapping
 from functools import lru_cache
 import math
 from typing import Any
@@ -20,6 +21,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from physics import alphabet
+from physics.cache import freeze
 from physics.atoms import on_the_net
 from physics import config
 from physics import e8
@@ -491,7 +493,7 @@ def _cached_jaynes_1s(
     measure: str,
     target_mode: str,
     m_angle: float,
-) -> dict[str, Any]:
+) -> Mapping[str, Any]:
     walk_data = link_walk_counts(L=L, n_steps=n_day, a_B=a_B_val)
     arrays: dict[str, NDArray[np.float64]] = walk_data["arrays"]
     r: NDArray[np.float64] = arrays["r"]
@@ -644,7 +646,7 @@ def _cached_jaynes_1s(
     if measure not in measure_comparisons:
         raise ValueError(f"Unknown boltzmann_measure: {measure!r}")
 
-    return {
+    return freeze({
         "L": L,
         "a_B": a_B_val,
         "config_measure": measure,
@@ -698,10 +700,10 @@ def _cached_jaynes_1s(
         },
         "2d_measures": measure_comparisons,
         "active_selected": measure_comparisons[measure],
-    }
+    })
 
 
-def jaynes_1s_comparison(L: int = 40, a_B: float | None = None) -> dict[str, Any]:
+def jaynes_1s_comparison(L: int = 40, a_B: float | None = None) -> Mapping[str, Any]:
     """Compare Jaynes max-entropy weightings (<r>, <1/r>, T_walk+<r>, prior C(x)) with net 1s [CRY-NEW-24]."""
     ab_val = float(config.get("a_B")) if a_B is None else float(a_B)
     n_day = int(config.get("boltzmann_day_period"))
@@ -714,7 +716,7 @@ def jaynes_1s_comparison(L: int = 40, a_B: float | None = None) -> dict[str, Any
 # ---- 3. Through the modem & 4-coset breakdown ---------------------------------------------------
 
 @lru_cache(maxsize=1)
-def single_link_root_alphabet() -> dict[tuple[int, int, int, int], list[e8.Root]]:
+def single_link_root_alphabet() -> Mapping[tuple[int, int, int, int], tuple[e8.Root, ...]]:
     """Map each of the 8 single null links (+-n_0..+-n_3) to the E8 roots (9-cell triangles) realizing it under pi5."""
     S_a, _ = screen.nine_cells()
     tris = screen.nine_cell_triangles(S_a)
@@ -729,7 +731,7 @@ def single_link_root_alphabet() -> dict[tuple[int, int, int, int], list[e8.Root]
         m_key = (int(m[0]), int(m[1]), int(m[2]), int(m[3]))
         if m_key in out and t not in out[m_key]:
             out[m_key].append(tuple(int(v) for v in t))
-    return out
+    return freeze(out)
 
 
 def _link_chain_for_bcc(dx: int, dy: int, dz: int) -> list[tuple[int, int, int, int]]:
@@ -763,7 +765,7 @@ def _coset_ids_for_grid(L: int) -> NDArray[np.intp]:
     m2 = (t_val - sx + sy - sz) // 4
     c0 = (m0 - m2) & 1
     c1 = (m1 - m2) & 1
-    return 2 * c0 + c1
+    return freeze(2 * c0 + c1)
 
 
 def _coset_weights(dist: NDArray[np.float64], coset_ids: NDArray[np.intp], exclude_origin: bool = False) -> dict[str, float]:
@@ -799,7 +801,7 @@ def _verify_root_all_layers(root: e8.Root) -> bool:
 
 
 @lru_cache(maxsize=4)
-def _cached_modem_audit(L: int, a_B_list: tuple[float, ...]) -> dict[str, Any]:
+def _cached_modem_audit(L: int, a_B_list: tuple[float, ...]) -> Mapping[str, Any]:
     alphabet = single_link_root_alphabet()
     counts_per_link = {str(k): len(v) for k, v in sorted(alphabet.items())}
 
@@ -894,7 +896,7 @@ def _cached_modem_audit(L: int, a_B_list: tuple[float, ...]) -> dict[str, Any]:
                     }
                 )
 
-    return {
+    return freeze({
         "L": L,
         "single_link_roots_per_direction": counts_per_link,
         "all_8_null_links_realized": all(len(v) == 10 for v in alphabet.values()) and len(alphabet) == 8,
@@ -904,13 +906,13 @@ def _cached_modem_audit(L: int, a_B_list: tuple[float, ...]) -> dict[str, Any]:
         },
         "coset_scaling_with_a_B": coset_scaling,
         "shell_coset_breakdown_aB4": shell_breakdown_ab4,
-    }
+    })
 
 
 def modem_ensemble_audit(
     L: int = 40,
     a_B_list: tuple[float, ...] = (2.0, 4.0, 6.0, 8.0),
-) -> dict[str, Any]:
+) -> Mapping[str, Any]:
     """Audit discrete ensemble members through all 5 layers and explain the 1s four-coset split [CRY-NEW-24]."""
     return _cached_modem_audit(L, a_B_list)
 
@@ -964,7 +966,7 @@ def _solve_weighted_two_constraints(
 
 
 @lru_cache(maxsize=4)
-def _cached_2p_candidates(L: int, a_B_val: float, m_angle: float, selected: str) -> dict[str, Any]:
+def _cached_2p_candidates(L: int, a_B_val: float, m_angle: float, selected: str) -> Mapping[str, Any]:
     states = on_the_net.net_atom_states(L=L, a_B=a_B_val, k=5, potential="coulomb", Z=1)
     coords: NDArray[np.intp] = states["coords"]
     sx = coords[:, 0].astype(np.float64)
@@ -1171,17 +1173,17 @@ def _cached_2p_candidates(L: int, a_B_val: float, m_angle: float, selected: str)
     }
     if selected not in candidates:
         raise ValueError(f"Unknown jaynes_2p_constraint: {selected!r}")
-    return {
+    return freeze({
         "L": L,
         "a_B": a_B_val,
         "selected_constraint": selected,
         "r_mean_2p": r_mean_2p,
         "candidates": candidates,
         "selected_result": candidates[selected],
-    }
+    })
 
 
-def jaynes_2p_candidates(L: int = 40, a_B: float | None = None) -> dict[str, Any]:
+def jaynes_2p_candidates(L: int = 40, a_B: float | None = None) -> Mapping[str, Any]:
     """Test structural second constraints for 2p shapes and 1:3 (2s:2p) degeneracy [CRY-NEW-25]."""
     ab_val = float(config.get("a_B")) if a_B is None else float(a_B)
     m_angle = float(config.get("mass_angle"))

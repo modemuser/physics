@@ -30,11 +30,13 @@ from __future__ import annotations
 
 import functools
 import math
+from collections.abc import Mapping
 
 import numpy as np
 from scipy.optimize import brentq
 
 from physics import alphabet
+from physics.cache import freeze
 from physics.data import iaea
 from physics.nuclei import star as S
 
@@ -49,16 +51,16 @@ DEUTERON = (1, 1)
 # ================================================================================================ units
 
 @functools.lru_cache(maxsize=1)
-def _u() -> dict[str, float]:
+def _u() -> Mapping[str, float]:
     """MeV and fm: hbar c, the masses, alpha, and the conversions to Pa and g/cm^3."""
     k = S.si()
     mev = k["MeV"]
     to = lambda kg: kg * k["c"] ** 2 / mev
     hbar_c = k["hbar"] * k["c"] / mev * 1e15
-    return {"hbar_c": hbar_c, "m_e": to(k["m_e"]), "m_n": to(k["m_n"]), "m_p": to(k["m_p"]), "alpha": k["alpha"],
-            "lam": hbar_c / to(k["m_e"]), "g": S.modes_per_momentum(),
-            "Pa": mev * 1e45,                                     # 1 MeV/fm^3 in Pa
-            "g_cm3": mev / k["c"] ** 2 * 1e45 * 1e-3}             # 1 MeV/fm^3 over c^2 in g/cm^3
+    return freeze({"hbar_c": hbar_c, "m_e": to(k["m_e"]), "m_n": to(k["m_n"]), "m_p": to(k["m_p"]), "alpha": k["alpha"],
+                   "lam": hbar_c / to(k["m_e"]), "g": S.modes_per_momentum(),
+                   "Pa": mev * 1e45,                                     # 1 MeV/fm^3 in Pa
+                   "g_cm3": mev / k["c"] ** 2 * 1e45 * 1e-3})             # 1 MeV/fm^3 over c^2 in g/cm^3
 
 
 def neutron_rest_mev() -> float:
@@ -153,7 +155,7 @@ def _table(masses: str) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     for z, n in iaea.ground_states():
         out[(z, n)] = z * u["m_p"] + n * u["m_n"] - iaea.binding(z, n)
     keys = sorted(out)
-    return (np.array([k[0] for k in keys]), np.array([k[1] for k in keys]), np.array([out[k] for k in keys]))
+    return freeze((np.array([k[0] for k in keys]), np.array([k[1] for k in keys]), np.array([out[k] for k in keys])))
 
 
 def _gibbs_all(P: float, masses: str, lattice: bool = True) -> tuple[np.ndarray, np.ndarray]:
@@ -228,7 +230,7 @@ def drip(masses: str = "chart", lattice: bool = True) -> dict:
 
 
 @functools.lru_cache(maxsize=8)
-def _sequence(masses: str, lattice: bool) -> tuple[dict, ...]:
+def _sequence(masses: str, lattice: bool) -> tuple[Mapping, ...]:
     Zs, Ns, Ms = _table(masses)
     p0, p1 = _p_start(), _p_drip(masses, lattice)
     ps = np.exp(np.linspace(math.log(p0), math.log(p1), SCAN_POINTS))
@@ -254,7 +256,7 @@ def _sequence(masses: str, lattice: bool) -> tuple[dict, ...]:
         s = _state(p, int(Zs[i]), int(Ns[i]), float(Ms[i]), lattice)
         out.append({"nucleus": (int(Zs[i]), int(Ns[i])), "P_top": s["P_Pa"], "mu_e_top": s["mu_e"],
                     "rho_top": s["rho_g_cm3"], "g_top": s["g"]})
-    return tuple(out)
+    return freeze(tuple(out))
 
 
 def sequence(masses: str = "chart", lattice: bool = True) -> list[dict]:

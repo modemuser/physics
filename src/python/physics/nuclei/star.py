@@ -50,6 +50,7 @@ from __future__ import annotations
 import functools
 import itertools
 import math
+from collections.abc import Mapping
 from fractions import Fraction
 
 import mpmath
@@ -61,6 +62,7 @@ from scipy.optimize import brentq, minimize_scalar
 from scipy.special import erfc
 
 from physics import alphabet
+from physics.cache import freeze
 from physics.data import codata, gwtc, iaea
 from physics.nuclei import chart as C
 from physics.nuclei import end_of_table as EOT
@@ -79,14 +81,14 @@ X_GRID_LOW, X_GRID_HIGH = 1e-5, 1e4  # p_F / (m c) over the table
 # ================================================================================================ constants
 
 @functools.lru_cache(maxsize=1)
-def si() -> dict[str, float]:
+def si() -> Mapping[str, float]:
     """CODATA and the IAU's sun, SI."""
     v = lambda q: codata.value(q)[0]
     G = v("Newtonian constant of gravitation")
-    return {"hbar": v("reduced Planck constant"), "c": v("speed of light in vacuum"), "G": G,
-            "m_e": v("electron mass"), "m_u": v("atomic mass constant"), "m_p": v("proton mass"),
-            "m_n": v("neutron mass"), "alpha": v("fine-structure constant"), "MeV": v("electron volt") * 1e6,
-            "M_sun": gwtc.gw("sun", "GM_nominal")[0] / G, "R_sun": gwtc.gw("sun", "R_nominal")[0]}
+    return freeze({"hbar": v("reduced Planck constant"), "c": v("speed of light in vacuum"), "G": G,
+                   "m_e": v("electron mass"), "m_u": v("atomic mass constant"), "m_p": v("proton mass"),
+                   "m_n": v("neutron mass"), "alpha": v("fine-structure constant"), "MeV": v("electron volt") * 1e6,
+                   "M_sun": gwtc.gw("sun", "GM_nominal")[0] / G, "R_sun": gwtc.gw("sun", "R_nominal")[0]})
 
 
 # ================================================================================================ the count
@@ -211,7 +213,7 @@ def madelung(kind: str = "bcc") -> float:
 
 
 @functools.lru_cache(maxsize=None)
-def shear_constants(kind: str = "bcc", h: float = 1e-3) -> dict[str, float]:
+def shear_constants(kind: str = "bcc", h: float = 1e-3) -> Mapping[str, float]:
     """c44 and c' = (c11 - c12)/2 in n Z^2 e^2 / a, from the energy of the lattice strained at fixed volume:
     W = 2 c s^2 per volume for F = exp([[0, s, 0], [s, 0, 0], [0, 0, 0]]) (c44) and exp(diag(s, -s, 0)) (c');
     mu_eff = (2 c' + 3 c44)/5, the angle average (Voigt) of the cubic crystal's shear."""
@@ -228,7 +230,7 @@ def shear_constants(kind: str = "bcc", h: float = 1e-3) -> dict[str, float]:
     # W = (n d^2E/ds^2 / 2) s^2 = 2 c s^2  =>  c = n E'' / 4;  in units n Z^2 e^2 / a:  c = E'' a / 4
     c44 = second(shear) * a / 4
     cp = second(stretch) * a / 4
-    return {"c44": c44, "c_prime": cp, "mu_eff": (2 * cp + 3 * c44) / 5}
+    return freeze({"c44": c44, "c_prime": cp, "mu_eff": (2 * cp + 3 * c44) / 5})
 
 
 # ================================================================================================ matter
@@ -262,22 +264,32 @@ class EquationOfState:
     """eps(P), rho_rest(P) and d eps / dP from a table over x; above P_core (if given) the energy density is held at
     its value there (the hard core)."""
 
+    __frozen__ = True
+
     def __init__(self, Z: int, N: int, lattice: str | None, x_core: float | None = None):
         xs = np.logspace(math.log10(X_GRID_LOW), math.log10(X_GRID_HIGH if x_core is None else x_core), GRID_POINTS)
         rows = [matter(float(x), Z, N, lattice) for x in xs]
         P = np.array([r["P"] for r in rows])
         keep = P > 0
         keep &= np.concatenate([[True], np.diff(P) > 0])
-        self.rows = [r for r, k_ in zip(rows, keep) if k_]
-        self.P = P[keep]
-        self.eps = np.array([r["eps"] for r in self.rows])
-        self.rho = np.array([r["rho_rest"] for r in self.rows])
+        self.rows = freeze(tuple(r for r, k_ in zip(rows, keep) if k_))
+        self.P = freeze(P[keep])
+        self.eps = freeze(np.array([r["eps"] for r in self.rows]))
+        self.rho = freeze(np.array([r["rho_rest"] for r in self.rows]))
         self._eps = PchipInterpolator(np.log(self.P), np.log(self.eps))
         self._deps = self._eps.derivative()
         self._rho = PchipInterpolator(np.log(self.P), np.log(self.rho))
         self._x = PchipInterpolator(np.log(self.P), np.log([r["x"] for r in self.rows]))
         self.P_min, self.P_core = float(self.P[0]), (float(self.P[-1]) if x_core is not None else None)
         self.Z, self.N, self.lattice = Z, N, lattice
+
+    def __setattr__(self, name: str, value) -> None:
+        if hasattr(self, "lattice"):
+            raise AttributeError("EquationOfState is immutable")
+        object.__setattr__(self, name, value)
+
+    def __delattr__(self, name: str) -> None:
+        raise AttributeError("EquationOfState is immutable")
 
     def eps_of(self, P: float) -> float:
         if self.P_core is not None and P >= self.P_core:
@@ -303,7 +315,7 @@ class EquationOfState:
 # ================================================================================================ gravity with pressure
 
 @functools.lru_cache(maxsize=1)
-def interior_equations() -> dict:
+def interior_equations() -> Mapping:
     """dm/dr, dPhi/dr, dp/dr of a static ball of perfect fluid from the package's Einstein tensor (G = c = 1)."""
     t, r, th, ph = sp.symbols("t r theta phi", positive=True)
     m_, p_, e_ = sp.symbols("m p epsilon", positive=True)
@@ -325,8 +337,8 @@ def interior_equations() -> dict:
     sub = {M: m_, P: p_, E: e_}
     dphi = sp.simplify(sol_phi.subs(sub))
     dp = sp.simplify(sol_p.subs(sp.diff(Phi, r), sol_phi).subs(sub))
-    return {"symbols": (r, m_, p_, e_), "dm_dr": sp.simplify(sol_m.subs(sub)), "dPhi_dr": dphi, "dp_dr": dp,
-            "kappa": kappa}
+    return freeze({"symbols": (r, m_, p_, e_), "dm_dr": sp.simplify(sol_m.subs(sub)), "dPhi_dr": dphi, "dp_dr": dp,
+                   "kappa": kappa})
 
 
 @functools.lru_cache(maxsize=1)
@@ -467,13 +479,13 @@ def _radius_at_mass(eos: EquationOfState, M_target: float, newton: bool, scan_po
 
 
 @functools.lru_cache(maxsize=None)
-def white_dwarf_radius(M: float) -> dict:
+def white_dwarf_radius(M: float) -> Mapping:
     """The carbon white dwarf of mass M (suns) on the interior equation: radius in solar radii without and with the
     body-centred lattice."""
     R_sun = si()["R_sun"] * 1e-3
     a = _radius_at_mass(white_dwarf_eos(None), M, False)
     b = _radius_at_mass(white_dwarf_eos("bcc"), M, False)
-    return {"R_sun": a["R"] / R_sun, "R_sun_lattice": b["R"] / R_sun}
+    return freeze({"R_sun": a["R"] / R_sun, "R_sun_lattice": b["R"] / R_sun})
 
 
 # ================================================================================================ the end star
@@ -503,7 +515,7 @@ def end_eos(hard_core: bool = True) -> EquationOfState:
 
 
 @functools.lru_cache(maxsize=None)
-def end_star(M: float) -> dict:
+def end_star(M: float) -> Mapping:
     """The star of end nuclei of mass M suns: R (km), the hard core's radius (km), its central x and mu_e (MeV)."""
     eos = end_eos()
     best = end_star_max()
@@ -515,7 +527,7 @@ def end_star(M: float) -> dict:
     core = pr["r"][pr["P"] >= eos.P_core]
     s["core_radius_km"] = float(core[-1]) * 1e-3 if core.size else 0.0
     s.pop("profile")
-    return s
+    return freeze(s)
 
 
 def end_star_radius(M: float) -> float:
@@ -523,7 +535,7 @@ def end_star_radius(M: float) -> float:
 
 
 @functools.lru_cache(maxsize=1)
-def end_star_max() -> dict:
+def end_star_max() -> Mapping:
     """The largest mass of the star of end nuclei over central pressures (the hard core: it grows until 2M/R nears
     8/9)."""
     eos = end_eos()
@@ -531,34 +543,34 @@ def end_star_max() -> dict:
     res = minimize_scalar(lambda q: -star(eos, math.exp(q), rtol=1e-8)["M"], bounds=(lp0, lp0 + math.log(1e8)), method="bounded",
                           options={"xatol": 1e-4})
     s = star(eos, math.exp(res.x))
-    return {"M_max": s["M"], "R": s["R"], "C": s["C"], "P_c": math.exp(res.x)}
+    return freeze({"M_max": s["M"], "R": s["R"], "C": s["C"], "P_c": math.exp(res.x)})
 
 
 @functools.lru_cache(maxsize=1)
-def end_star_electrons_only() -> dict:
+def end_star_electrons_only() -> Mapping:
     """The largest star of end nuclei held by the electrons and the lattice alone (no hard core)."""
     eos = end_eos(hard_core=False)
     lp = np.log(eos.P)
     res = minimize_scalar(lambda q: -star(eos, math.exp(q))["M"], bounds=(lp[len(lp) // 3], lp[-1]), method="bounded",
                           options={"xatol": 1e-4})
-    return {"M_max": -res.fun, "P_c": math.exp(res.x), "x_c": eos.x_of(math.exp(res.x))}
+    return freeze({"M_max": -res.fun, "P_c": math.exp(res.x), "x_c": eos.x_of(math.exp(res.x))})
 
 
 @functools.lru_cache(maxsize=None)
-def end_star_centre(M: float) -> dict:
+def end_star_centre(M: float) -> Mapping:
     """mu_e (MeV, rest energy included) and x at the centre of the end star of mass M (frozen at contact in the
     core)."""
     eos = end_eos()
     x = eos.x_of(end_star(M)["P_c"])
-    return {"x": x, "mu_e": electron_gas(x)["mu"] / si()["MeV"]}
+    return freeze({"x": x, "mu_e": electron_gas(x)["mu"] / si()["MeV"]})
 
 
 @functools.lru_cache(maxsize=None)
-def end_star_tidal(M: float) -> dict:
+def end_star_tidal(M: float) -> Mapping:
     eos = end_eos()
     s = star(eos, end_star(M)["P_c"], love=True)
     k2 = love_k2(s["C"], s["y"])
-    return {"k2": k2, "C": s["C"], "y": s["y"], "Lambda": 2 * k2 / (3 * s["C"] ** 5), "R": s["R"]}
+    return freeze({"k2": k2, "C": s["C"], "y": s["y"], "Lambda": 2 * k2 / (3 * s["C"] ** 5), "R": s["R"]})
 
 
 # ================================================================================================ torsion
@@ -598,7 +610,7 @@ def uniform_sphere_torsion(l: int = 2) -> float:
 
 
 @functools.lru_cache(maxsize=None)
-def end_star_torsion(M: float, l: int = 2) -> dict:
+def end_star_torsion(M: float, l: int = 2) -> Mapping:
     """The fundamental torsional mode of the whole-solid star of end nuclei of mass M: Newtonian on its profile, the
     shear modulus mu = mu_eff n_N Z^2 e^2 / a (Ewald's angle average), the density eps / c^2; f_local and
     f_inf = f_local sqrt(1 - 2M/R)."""
@@ -619,7 +631,7 @@ def end_star_torsion(M: float, l: int = 2) -> dict:
     R = float(r[-1])
     w = _lowest_mode(r, mu, rho, l, v_s / R / 5, 8 * v_s / R)
     f = w / alphabet.turn()
-    return {"f_local": f, "f_inf": f * math.sqrt(1 - 2 * s["C"]), "v_s_centre": v_s, "R_km": R * 1e-3}
+    return freeze({"f_local": f, "f_inf": f * math.sqrt(1 - 2 * s["C"]), "v_s_centre": v_s, "R_km": R * 1e-3})
 
 
 # ================================================================================================ stability
@@ -655,7 +667,7 @@ def _held_arrays() -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     Zs = np.array([z for z, _n in held])
     Ns = np.array([n for _z, n in held])
     Ms = np.array([_M(z, n) for z, n in held])
-    return Zs, Ns, Ms
+    return freeze((Zs, Ns, Ms))
 
 
 def equilibrium(mu_e: float) -> dict:

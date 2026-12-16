@@ -12,11 +12,13 @@ The tests (tests/modem/test_momentum.py) hold the shape: what holds, and, named 
 from __future__ import annotations
 
 import functools
+from collections.abc import Mapping
 from typing import Iterable, Sequence
 
 import numpy as np
 
 from physics.alphabet import BETH, DALETH
+from physics.cache import freeze
 from physics.modem import durations as D
 from physics.modem import links as L
 from physics.modem import modulation as Mo
@@ -119,16 +121,16 @@ def tick_forms(sign: int) -> tuple:
         for k, (i, j) in enumerate(idx):
             B[i, j] = B[j, i] = v[k]
         out.append(B)
-    return tuple(out)
+    return freeze(tuple(out))
 
 
 @functools.lru_cache(maxsize=None)
-def clock_projectors() -> dict:
+def clock_projectors() -> Mapping:
     """P_d, the tick's clocks as exact projectors on E8 (sympy), from the brightness forms: form(d) = 30 G P_d."""
     import sympy as sp
     from physics import e8
     Gi = sp.Matrix(e8.CARTAN).inv()
-    return {d: Gi * sp.Matrix(Mo.form(d).tolist()) / DALETH for d in Mo.CARRIERS}
+    return freeze({d: Gi * sp.Matrix(Mo.form(d).tolist()) / DALETH for d in Mo.CARRIERS})
 
 
 def clock_blocks(B) -> tuple:

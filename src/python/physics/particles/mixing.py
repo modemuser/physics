@@ -41,6 +41,7 @@ from numpy.typing import NDArray
 
 from physics import alphabet, counts
 from physics import particles as P
+from physics.cache import freeze
 from physics.e8 import INDEX
 from physics.machine.tick import DAY
 from physics.particles import feynman
@@ -128,7 +129,7 @@ def neutrino_doublet_root(j: int) -> tuple[P.Particle, int]:
 @lru_cache(maxsize=None)
 def day(delta: float = 0.0) -> NDArray[np.complex128]:
     """The package's day of the standing neutral L and Lbar at the observer's turn delta (delta = 0: hand_pairing's)."""
-    return Ms.day(Ms.standing_higgs_corners(), delta)
+    return freeze(Ms.day(Ms.standing_higgs_corners(), delta))
 
 
 def _orbit_terms(M: NDArray) -> list[NDArray[np.float64]]:
@@ -153,7 +154,7 @@ def second_order(name: str, ordered: bool = False) -> NDArray[np.float64]:
     MS = feynman.standing_corners(_standing(name)).astype(float)
     if not ordered:
         DH, DS = Ms.day(MH).real, Ms.day(MS).real
-        return DH @ DS + DS @ DH
+        return freeze(DH @ DS + DS @ DH)
     AH, AS = _orbit_terms(MH), _orbit_terms(MS)
     out = np.zeros_like(MH)
     cH, cS = np.zeros_like(MH), np.zeros_like(MH)          # sums over the earlier ticks
@@ -161,7 +162,7 @@ def second_order(name: str, ordered: bool = False) -> NDArray[np.float64]:
         out += AS[t] @ cH + AH[t] @ cS
         cH += AH[t]
         cS += AS[t]
-    return out
+    return freeze(out)
 
 
 # ------------------------------------------------------------------------------------------------ the family tables

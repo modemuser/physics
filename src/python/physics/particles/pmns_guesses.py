@@ -31,6 +31,7 @@ from __future__ import annotations
 import cmath
 import itertools
 import math
+from collections.abc import Mapping
 from dataclasses import dataclass
 from fractions import Fraction
 from functools import lru_cache
@@ -41,6 +42,7 @@ from numpy.typing import NDArray
 from physics import alphabet
 from physics import e8
 from physics.alphabet import DALETH as DAY
+from physics.cache import freeze
 from physics.machine import reflect, tick
 from physics.data import pdg
 from physics.particles.hand_pairing import side_shares   # (sigma_o, sigma_e) at a side |u|
@@ -62,7 +64,7 @@ class Target:
 
 
 @lru_cache(maxsize=None)
-def targets(ordering: str = "normal") -> dict[str, Target]:
+def targets(ordering: str = "normal") -> Mapping[str, Target]:
     """s12, s23, s13 (sin^2), delta (units of pi), ratio = dm2_21/dm2_32, from data.pdg.pmns."""
     pm = pdg.pmns(ordering)
     t = {k: Target(pm[n].value, pm[n].error_positive, pm[n].error_negative)
@@ -72,7 +74,7 @@ def targets(ordering: str = "normal") -> dict[str, Target]:
     rel = lambda m: (m.error_positive + m.error_negative) / 2 / abs(m.value)
     e = abs(r) * math.hypot(rel(a), rel(b))
     t["ratio"] = Target(abs(r), e, e)
-    return t
+    return freeze(t)
 
 
 def _wrap(d: float) -> float:
@@ -212,7 +214,7 @@ def _in_domain(q: str, x: float) -> bool:
 
 
 @lru_cache(maxsize=None)
-def candidates(shape: str, q: str) -> dict[str, float]:
+def candidates(shape: str, q: str) -> Mapping[str, float]:
     """the shape's distinct values in the quantity's domain, by label (the first label of a value)"""
     make, qs = SHAPES[shape]
     if q not in qs:
@@ -223,7 +225,7 @@ def candidates(shape: str, q: str) -> dict[str, float]:
         if _in_domain(q, v) and key not in seen:
             seen.add(key)
             out[k] = v
-    return out
+    return freeze(out)
 
 
 def _cdf(q: str, x: float) -> float:
@@ -272,7 +274,7 @@ def combined_chance(q: str, n_sigma: float, ordering: str = "normal") -> float:
 
 
 @lru_cache(maxsize=1)
-def census() -> dict[tuple[str, str], dict]:
+def census() -> Mapping[tuple[str, str], Mapping]:
     """(shape, quantity) -> count, hits at 1 and 2 sigma, chance at 1 and 2 sigma, the best candidate and its pull"""
     out = {}
     for shape, (_m, qs) in SHAPES.items():
@@ -286,7 +288,7 @@ def census() -> dict[tuple[str, str], dict]:
                              "chance_1": chance(shape, q, 1), "chance_2": chance(shape, q, 2),
                              "best": (best, cs[best], pulls[best]),
                              "hit_labels_2": tuple(k for k, p in pulls.items() if abs(p) < 2)}
-    return out
+    return freeze(out)
 
 
 # -- matrices -----------------------------------------------------------------------------------------------------------
@@ -335,18 +337,18 @@ def rotation(i: int, j: int, theta: float, psi: float) -> NDArray[np.complex128]
 
 
 @alphabet.turn_cache(maxsize=1)
-def left_matrices() -> dict[str, NDArray[np.complex128]]:
+def left_matrices() -> Mapping[str, NDArray[np.complex128]]:
     """TBM from the thirds (|U_e|^2 = omega, alpha, 0), bimaximal, golden 1 (tan theta12 = 1/phi), golden 2
     (cos theta12 = phi/2), and the family cycle's Fourier matrix F3 (the cycle a third of a turn)"""
     a, _w = thirds()
     half = Fraction(1, 2)
     w3 = alphabet.spiral(a)
     F3 = np.array([[w3 ** (j * k) for k in range(3)] for j in range(3)], dtype=complex) / math.sqrt(3)
-    return {"TBM": pdg_matrix(float(a), float(half), 0.0, 0.0),
-            "BM": pdg_matrix(float(half), float(half), 0.0, 0.0),
-            "GR1": pdg_matrix(1 / (1 + PHI ** 2), float(half), 0.0, 0.0),
-            "GR2": pdg_matrix(1 - PHI ** 2 / 4, float(half), 0.0, 0.0),
-            "F3": F3}
+    return freeze({"TBM": pdg_matrix(float(a), float(half), 0.0, 0.0),
+                   "BM": pdg_matrix(float(half), float(half), 0.0, 0.0),
+                   "GR1": pdg_matrix(1 / (1 + PHI ** 2), float(half), 0.0, 0.0),
+                   "GR2": pdg_matrix(1 - PHI ** 2 / 4, float(half), 0.0, 0.0),
+                   "F3": F3})
 
 
 PLANES = ((0, 1), (0, 2), (1, 2))
@@ -358,7 +360,7 @@ def chi2(a: dict[str, float]) -> float:
 
 
 @lru_cache(maxsize=1)
-def all_patterns() -> tuple[dict, ...]:
+def all_patterns() -> tuple[Mapping, ...]:
     """every left matrix x side x plane x structural angle x structural phase x (mu, tau) exchange"""
     out = []
     for (name, L), side, (i, j), th, ps, swap in itertools.product(
@@ -372,7 +374,7 @@ def all_patterns() -> tuple[dict, ...]:
         out.append({"left": name, "side": side, "plane": f"{i + 1}{j + 1}", "theta": th, "psi": ps, "swap": swap,
                     "angles": a, "pulls": pulls, "chi2": sum(p * p for p in pulls.values()),
                     "max_pull": max(abs(p) for p in pulls.values()), "J": jarlskog(U)})
-    return tuple(out)
+    return freeze(tuple(out))
 
 
 def _key(a: dict[str, float]) -> tuple[float, float, float]:
@@ -380,7 +382,7 @@ def _key(a: dict[str, float]) -> tuple[float, float, float]:
 
 
 @lru_cache(maxsize=1)
-def pattern_results() -> tuple[dict, ...]:
+def pattern_results() -> tuple[Mapping, ...]:
     """one row per distinct angle triple (its first pattern), ranked by chi^2 over the three angles"""
     seen, rows = set(), []
     for p in all_patterns():
@@ -388,7 +390,7 @@ def pattern_results() -> tuple[dict, ...]:
         if k not in seen:
             seen.add(k)
             rows.append(p)
-    return tuple(sorted(rows, key=lambda p: p["chi2"]))
+    return freeze(tuple(sorted(rows, key=lambda p: p["chi2"])))
 
 
 def pattern_count() -> int:

@@ -30,10 +30,12 @@ angle to its sector's Dirac-table angle; the flavour-blind running gives k = 1 e
 from __future__ import annotations
 
 import math
+from collections.abc import Mapping
 from fractions import Fraction
 from functools import lru_cache
 
 from physics import alphabet, config
+from physics.cache import freeze
 from physics.data import codata
 from physics.alphabet import DALETH
 from physics.modem import unification as U
@@ -76,7 +78,7 @@ def _alpha_s(mu: float) -> float:
 
 
 @alphabet.turn_cache(maxsize=1)
-def own_masses() -> dict[str, tuple[float, float]]:
+def own_masses() -> Mapping[str, tuple[float, float]]:
     """q -> (MS-bar mass, the scale it is quoted at), MeV: u, d, s at 2 GeV; c and b at themselves; the top's direct
     mass taken as its pole mass M and stepped to m_t(m_t) = M/(1 + C_F alpha_s(M)/pi)"""
     q = _pdg()
@@ -85,7 +87,7 @@ def own_masses() -> dict[str, tuple[float, float]]:
     out = {x: (q[x], K.LIGHT_SCALE) for x in LIGHT}
     out.update({x: (q[x], q[x]) for x in ("c", "b")})
     out["t"] = (mt, mt)
-    return out
+    return freeze(out)
 
 
 def masses_at(mu: float, convention: str = "common") -> dict[str, float]:
@@ -114,14 +116,14 @@ def angle_at(branch: str, mu: float, convention: str = "common") -> tuple[float,
 
 
 @lru_cache(maxsize=1)
-def package_scales() -> dict[str, float]:
+def package_scales() -> Mapping[str, float]:
     """the scales the package names (MeV), lowest first"""
     mz = M.mass("S044").value
     own = own_masses()
     s = {"m_c": own["c"][1], "m_b": own["b"][1], "m_Z": mz, "m_t(m_t)": own["t"][1]}
     s.update({f"alpha_{i} = alpha_{j}": U.mass_at(U.meeting(i, j), mz) for i, j in MEETINGS})
     s["Planck"] = codata.value(PLANCK)[0] * M.TO_MEV["GeV"]
-    return dict(sorted(s.items(), key=lambda kv: kv[1]))
+    return freeze(dict(sorted(s.items(), key=lambda kv: kv[1])))
 
 
 def scale_grid(n_points: int = 400) -> list[float]:
@@ -171,10 +173,10 @@ def targets(sector: str) -> dict[str, Fraction]:
 
 
 @lru_cache(maxsize=1)
-def run_verdict(n_points: int = 400) -> dict[tuple[str, str, str], list]:
+def run_verdict(n_points: int = 400) -> Mapping[tuple[str, str, str], tuple]:
     """(branch, convention, target) -> its crossings from 2 GeV to the Planck mass"""
-    return {(branch, conv, name): crossings(branch, conv, float(t), n_points)
-            for branch, sector in BRANCHES.items() for conv in CONVENTIONS for name, t in targets(sector).items()}
+    return freeze({(branch, conv, name): crossings(branch, conv, float(t), n_points)
+                   for branch, sector in BRANCHES.items() for conv in CONVENTIONS for name, t in targets(sector).items()})
 
 
 def one_loop_spread(branch: str) -> float:
@@ -278,7 +280,7 @@ def colour_candidates(sector: str) -> dict[str, Fraction]:
 
 
 @alphabet.turn_cache(maxsize=None)
-def colour_verdict(n_sigma: float = 2) -> dict[tuple[str, str], dict]:
+def _colour_verdict(n_sigma: float = 2) -> Mapping[tuple[str, str], Mapping]:
     """(branch, scheme) -> delta, its window, the candidates inside it, the nearest, and the chance (the share of
     [0, pi/3] the candidates' windows cover); the same in the narrow window, the larger of n_sigma PDG errors and the
     next loop's size in that scheme"""
@@ -300,7 +302,17 @@ def colour_verdict(n_sigma: float = 2) -> dict[tuple[str, str], dict]:
                 "chance": K._cover(cand.values(), window, 0, sixth),
                 "narrow_chance": K._cover(cand.values(), narrow, 0, sixth),
             }
-    return out
+    return freeze(out)
+
+
+def colour_verdict(n_sigma: float = 2) -> dict[tuple[str, str], dict]:
+    """(branch, scheme) -> delta, its window, the candidates inside it, the nearest, and the chance (the share of
+    [0, pi/3] the candidates' windows cover); the same in the narrow window, the larger of n_sigma PDG errors and the
+    next loop's size in that scheme"""
+    return {
+        k: {**v, "hits": list(v["hits"]), "narrow_hits": list(v["narrow_hits"])}
+        for k, v in _colour_verdict(n_sigma).items()
+    }
 
 
 def colour_count(n_sigma: float = 2) -> dict[str, float]:

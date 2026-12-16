@@ -32,6 +32,7 @@ import numpy as np
 
 from physics import alphabet
 from physics import particles as P
+from physics.cache import freeze
 from physics.e8 import inner
 from physics.particles import composites as C
 from physics.particles import masses as Ms
@@ -53,7 +54,7 @@ def _standing() -> frozenset:
 
 @lru_cache(maxsize=1)
 def _day() -> np.ndarray:
-    return Ms.standing_day(Ms.standing_higgs())
+    return freeze(Ms.standing_day(Ms.standing_higgs()))
 
 
 def table(sector: str) -> tuple[list[P.Particle], list[P.Particle]]:

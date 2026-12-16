@@ -39,11 +39,14 @@ and convention C1. Measured masses come from data.pdg (through mass_law_guesses.
 from __future__ import annotations
 
 import math
+from collections.abc import Mapping
 from fractions import Fraction
 from functools import lru_cache
 from typing import Callable, Sequence
 
 import numpy as np
+
+from physics.cache import freeze
 import sympy as sp
 
 from physics import particles as P
@@ -128,11 +131,11 @@ def ring_distance(j: int) -> int:
 
 
 @lru_cache(maxsize=None)
-def root_invariants(root: Root) -> dict:
+def root_invariants(root: Root) -> Mapping:
     """screen, window: |P v|^2 on the two planes of five as (a, b), a + b phi; E = E_even + E_odd and u of the seesaw."""
     pn = FS.piece_norms(root)
     h = Mm.seesaw(root)
-    return {"screen": FS.in_phi(pn[FS.SCREEN]), "window": FS.in_phi(pn[FS.WINDOW]), "E": h.B, "u": h.u}
+    return freeze({"screen": FS.in_phi(pn[FS.SCREEN]), "window": FS.in_phi(pn[FS.WINDOW]), "E": h.B, "u": h.u})
 
 
 def sector_invariants(sector: str, colour: int | None = None) -> dict[int, dict[str, dict]]:
@@ -164,7 +167,7 @@ def own_pair_sides(sector: str, j: int, colour: int | None = None) -> tuple[int,
 
 @lru_cache(maxsize=1)
 def _w() -> np.ndarray:
-    return np.array(tick_matrix(), dtype=np.int64)
+    return freeze(np.array(tick_matrix(), dtype=np.int64))
 
 
 def hand(a: Sequence[int], b: Sequence[int]) -> int:

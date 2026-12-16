@@ -14,16 +14,19 @@ from __future__ import annotations
 
 import csv
 import os
+from collections.abc import Mapping
 from functools import lru_cache
+
+from physics.cache import freeze
 
 NICER = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'registry', 'data', 'nicer.csv')
 
 
 @lru_cache(maxsize=None)
-def _rows() -> dict[tuple[str, str], tuple[float, float, float, str, str]]:
+def _rows() -> Mapping[tuple[str, str], tuple[float, float, float, str, str]]:
     with open(NICER) as f:
-        return {(r['analysis'], r['parameter']): (float(r['value']), float(r['err_plus']), float(r['err_minus']),
-                                                  r['unit'], r['reference']) for r in csv.DictReader(f)}
+        return freeze({(r['analysis'], r['parameter']): (float(r['value']), float(r['err_plus']), float(r['err_minus']),
+                                                        r['unit'], r['reference']) for r in csv.DictReader(f)})
 
 
 def nicer(analysis: str, parameter: str) -> tuple[float, float, float]:

@@ -48,6 +48,7 @@ from numpy.typing import NDArray
 
 from physics import alphabet
 from physics import particles as P
+from physics.cache import freeze
 from physics.e8 import INDEX, ROOTS, THETA, Root, inner
 from physics.light import CHRONON_WEIGHT, W_WEIGHT, light_charge
 from physics.machine.tick import DAY
@@ -367,7 +368,7 @@ def _phase_weights(nyquist: int) -> tuple[NDArray[np.int64], int]:
             base = -2 * (j * ss + jj * ss2)
             np.add.at(W, (ss, ss2, (base + 2 * m + minus_i) % ORDER), q)
             np.add.at(W, (ss, ss2, (base + minus_i) % ORDER), -q)
-    return W, den
+    return freeze((W, den))
 
 
 @lru_cache(maxsize=None)
@@ -376,7 +377,7 @@ def _tick_powers() -> tuple[NDArray[np.int64], ...]:
     out = [np.eye(N_ROOTS, dtype=np.int64)]
     for _ in range(DAY):
         out.append(out[-1] @ S)
-    return tuple(out)
+    return freeze(tuple(out))
 
 
 def tick_projectors() -> list[NDArray[np.complex128]]:

@@ -26,6 +26,7 @@ from typing import Sequence
 import numpy as np
 from numpy.typing import NDArray
 
+from physics.cache import freeze
 from physics.e8 import CARTAN, I8, ROOTS, S, THETA, Root, act, inner, matrix_order, orbits, word
 from physics.counts import DAY, HOUR, RANK, REFLECTIONS, YEAR
 
@@ -98,7 +99,7 @@ def _powers_of(reflections: tuple[int, ...]) -> tuple[NDArray[np.int64], ...]:
     p_list: list[NDArray[np.int64]] = [I8]
     for _ in range(DAY):
         p_list.append(w_mat @ p_list[-1])
-    return tuple(p_list)
+    return freeze(tuple(p_list))
 
 
 def day_vector(order: Sequence[int] = STANDARD_ORDER) -> tuple[int, ...]:

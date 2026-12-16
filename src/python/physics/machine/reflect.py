@@ -12,12 +12,14 @@ move along time is unchanged, only its root turns, along its own ring (a phase) 
 """
 from __future__ import annotations
 
+from collections.abc import Mapping
 from functools import lru_cache
 
 import numpy as np
 from numpy.typing import NDArray
 
 from physics import e8, particles as P
+from physics.cache import freeze
 from physics.e8 import Root
 from physics.machine import tick
 from physics.counts import RANK
@@ -26,7 +28,7 @@ _ROOTS: tuple[Root, ...] = tuple(Root(r) for r in e8.ROOTS)
 
 
 @lru_cache(maxsize=None)
-def _table() -> tuple[dict[Root, int], NDArray[np.int64], NDArray[np.intp], NDArray[np.intp]]:
+def _table() -> tuple[Mapping[Root, int], NDArray[np.int64], NDArray[np.intp], NDArray[np.intp]]:
     """The roots' own table: their index, the Gram matrix G = R C R^T (entries 2, 1, 0, -1, -2), and where a hand-over
     is possible the index of a - h (G[a, h] = 1) and of b + h (G[b, h] = -1), -1 elsewhere. A hand-over is read from G
     once, not from the inner products of each pair with every root."""
@@ -39,7 +41,7 @@ def _table() -> tuple[dict[Root, int], NDArray[np.int64], NDArray[np.intp], NDAr
         minus[i, k] = index[Root((R[i] - R[k]).tolist())]
     for j, k in zip(*np.nonzero(G == -1)):
         plus[j, k] = index[Root((R[j] + R[k]).tolist())]
-    return index, G, minus, plus
+    return freeze((index, G, minus, plus))
 
 
 def hand_overs(a: Root, b: Root) -> list[tuple[Root, Root, Root]]:

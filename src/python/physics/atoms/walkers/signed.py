@@ -27,6 +27,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from physics import alphabet
+from physics.cache import freeze
 from physics import config
 from physics.data import nist as atom
 from physics.atoms.walkers import feynman_kac
@@ -301,7 +302,7 @@ def core_cusp_table(
                 w_tap = 0.5 * (1.0 + math.cos(half * t))
                 ratio = 1.0 + w_tap * (ratio - 1.0)
             tbl[k] = ratio
-    return z_eff, tbl
+    return freeze((z_eff, tbl))
 
 
 def _eval_phi_cusp(

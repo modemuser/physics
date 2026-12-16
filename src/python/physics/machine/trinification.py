@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import itertools
 from collections import Counter
+from collections.abc import Mapping
 from fractions import Fraction
 from functools import lru_cache
 from math import lcm
@@ -36,6 +37,7 @@ import sympy as sp
 from numpy.typing import NDArray
 
 from physics import particles as P
+from physics.cache import freeze
 from physics.e8 import CARTAN, I8, ROOTS, Root, act, inner, orbits, reflection
 from physics.machine import two_ticks as T
 from physics.machine.tick import HOUR
@@ -49,25 +51,25 @@ GRAM = sp.Matrix(CARTAN.tolist())
 
 # ---- the quad and the fused clock ------------------------------------------------------------------------------------
 
-def quad() -> tuple[list[Root], ...]:
+def quad() -> tuple[tuple[Root, ...], ...]:
     """(colour, family, right, weak): the four A2 the fused hour turns."""
     return T.hour_frame()
 
 
-def quad_part(name: str) -> list[Root]:
+def quad_part(name: str) -> tuple[Root, ...]:
     return quad()[NAMES.index(name)]
 
 
 @lru_cache(maxsize=1)
 def fused_hour() -> NDArray[np.int64]:
     """w*: colour turned as the tick's hour turns it, the families 1 -> 2 -> 3, and a turn of right and of weak."""
-    return T.colour_family_hour()
+    return freeze(T.colour_family_hour())
 
 
 @lru_cache(maxsize=1)
 def fused_clock() -> NDArray[np.int64]:
     """c*: a Coxeter element with c*^10 = w* (run 2599)."""
-    return T.coxeter_with_hour(fused_hour())
+    return freeze(T.coxeter_with_hour(fused_hour()))
 
 
 def rings(c: NDArray[np.int64]) -> list[list[Root]]:
@@ -188,9 +190,9 @@ def turn_in_hour(name: str) -> NDArray[np.int64]:
 # ---- three families: E8 > E6 x SU(3) ---------------------------------------------------------------------------------
 
 @lru_cache(maxsize=1)
-def _projections() -> dict[Root, tuple[Fraction, ...]]:
+def _projections() -> Mapping[Root, tuple[Fraction, ...]]:
     Pm = projector(quad_part("family"))
-    return {r: tuple(Fraction(str(x)) for x in Pm * sp.Matrix(r)) for r in ROOTS}
+    return freeze({r: tuple(Fraction(str(x)) for x in Pm * sp.Matrix(r)) for r in ROOTS})
 
 
 def family_weight_classes() -> Counter:
@@ -247,7 +249,7 @@ def _quad_symmetries(perm: tuple[int, ...]) -> tuple[NDArray[np.int64], ...]:
     cand = itertools.product(*[_simple_pairs(q[perm[i]]) for i in range(len(q))])
     Y = np.array([[v for a, b in c for v in (a, b)] for c in cand]).transpose(0, 2, 1)
     M = Y @ adj
-    return tuple(M[(M % D == 0).all(axis=(1, 2))] // D)
+    return freeze(tuple(M[(M % D == 0).all(axis=(1, 2))] // D))
 
 
 def quad_symmetries(perm: tuple[int, ...], commuting_with: NDArray[np.int64] | None = None) -> list[NDArray[np.int64]]:

@@ -21,12 +21,15 @@ from __future__ import annotations
 from physics.machine.tick import DAY  # a 30 is the day: thirty ticks
 
 import itertools
+from collections.abc import Mapping
 from functools import lru_cache
 from typing import Any
 
 import numpy as np
 import scipy.sparse as sp
 import scipy.sparse.linalg as sla
+
+from physics.cache import freeze
 
 from physics.nuclei.force.day_product import _T3, _UP
 from physics.nuclei.seesaws import all_slots
@@ -64,21 +67,32 @@ class SpinIsospin:
     and the total spin squared S^2. They do not depend on the slots; the slots enter only through the number of places
     b_ij each pair's slots share, in hamiltonian()."""
 
+    __frozen__ = True
+
     def __init__(self, A: int, Z: int) -> None:
         self.A, self.Z = A, Z
         spin = _spin()
         t3_total = sum(on(A, {i: np.kron(_T3, _I2)}) for i in range(A)).diagonal().real
         sector = np.flatnonzero(np.isclose(t3_total, Z - A / 2))
         cut = lambda M: M[sector][:, sector].tocsr()
-        self.pairs = list(itertools.combinations(range(A), 2))
-        self.operators = []
+        self.pairs = tuple(itertools.combinations(range(A), 2))
+        ops = []
         for i, j in self.pairs:
             E = 0.5 * sp.identity(4 ** A, format="csr") + 2 * sum(on(A, {i: np.kron(_I2, s), j: np.kron(_I2, s)})
                                                                   for s in spin)
             D = DAY * sum(c * on(A, {i: a, j: b}) for a, b, c in _ISOSPIN) @ E
-            self.operators.append((cut(E), cut(D)))
+            ops.append((cut(E), cut(D)))
+        self.operators = tuple(ops)
         S = [cut(sum(on(A, {i: np.kron(_I2, s)}) for i in range(A))) for s in spin]
         self.spin_squared = sum(s @ s for s in S)
+
+    def __setattr__(self, name: str, value: Any) -> None:
+        if hasattr(self, "spin_squared"):
+            raise AttributeError("SpinIsospin is immutable")
+        object.__setattr__(self, name, value)
+
+    def __delattr__(self, name: str) -> None:
+        raise AttributeError("SpinIsospin is immutable")
 
     def hamiltonian(self, relations: tuple[int, ...]) -> Any:
         """H = sum over pairs of 2 [(6 b - 9/2) E + D], b the places the pair's slots share (in the order of pairs)"""
@@ -98,10 +112,10 @@ def states(A: int, Z: int) -> SpinIsospin:
 # ---------------------------------------------------------------- the ground state on every choice of slots
 
 @lru_cache(maxsize=1)
-def _relabellings() -> tuple[dict[int, int], ...]:
+def _relabellings() -> tuple[Mapping[int, int], ...]:
     """every relabelling of the five places the slots are pairs of (the symmetric group on five letters)"""
     places = sorted(set().union(*all_slots()))
-    return tuple(dict(zip(places, image)) for image in itertools.permutations(places))
+    return freeze(tuple(dict(zip(places, image)) for image in itertools.permutations(places)))
 
 
 @lru_cache(maxsize=None)
@@ -192,12 +206,12 @@ def _touching(A: int, Z: int, by_shape: bool) -> dict:
         if best is None or -e0 > best[0] + 1e-9:
             best = (-e0, bs, deg, s2)
     total, bs, deg, s2 = best
-    return {"pull_per_pair": round(total / len(sec.pairs), 9), "total": round(float(total), 6), "relations": bs,
-            "spin": round((-1 + np.sqrt(1 + 4 * s2)) / 2, 6), "degeneracy": deg}
+    return freeze({"pull_per_pair": round(total / len(sec.pairs), 9), "total": round(float(total), 6), "relations": bs,
+                   "spin": round((-1 + np.sqrt(1 + 4 * s2)) / 2, 6), "degeneracy": deg})
 
 
 @lru_cache(maxsize=None)
-def touching(A: int, Z: int) -> dict:
+def touching(A: int, Z: int) -> Mapping:
     """A nucleons, Z protons, every pair neighbours, on distinct slots (as ground_pull): grains of at most a deuteron on up
     to four mutually touching pixels (A <= 8). Returns pull per pair and total (units of w), the slot relations, and the
     ground state's total spin S (from S(S+1)) and its degeneracy.

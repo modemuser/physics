@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import itertools
 import math
+from collections.abc import Mapping
 from fractions import Fraction
 from functools import lru_cache
 from typing import Any, Callable, Sequence
@@ -26,6 +27,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from physics import config
+from physics.cache import freeze
 from physics.e8 import CARTAN, ROOTS, exact_inverse, inner
 from physics.machine.tick import DAY, day_vector, tick_matrix
 
@@ -544,7 +546,7 @@ def still_roots() -> tuple[tuple[int, ...], ...]:
 # ---- 4. Maps Pi5 and round = Pi5 o Lambda to E12's four null links -----------------------------
 
 @lru_cache(maxsize=8)
-def _v4_setup_for(order: tuple[int, ...]) -> tuple[list[list[Fraction]], list[list[Fraction]]]:
+def _v4_setup_for(order: tuple[int, ...]) -> tuple[tuple[tuple[Fraction, ...], ...], tuple[tuple[Fraction, ...], ...]]:
     """Return (BV4_8x4, Phi5_4x4) matching CRY-1836 and run 2246 for `order`."""
     p3 = _P3_for(order)
     a2_roots = [r for r in ROOTS if _mat_vec(p3, tuple(Fraction(x) for x in r)) == tuple(Fraction(x) for x in r)]
@@ -579,7 +581,7 @@ def _v4_setup_for(order: tuple[int, ...]) -> tuple[list[list[Fraction]], list[li
         V4_from_E8 = _mat_mul(GV4_inv, _mat_mul(_mat_T(BV4), C8))
         Pi5 = _mat_mul(exact_inverse(Phi5), V4_from_E8)
         if all(x.denominator == 1 for row in Pi5 for x in row):
-            return BV4, Phi5
+            return freeze((BV4, Phi5))
     raise RuntimeError(f"Could not construct integer Pi5 intertwiner for reflection_order={order}")
 
 
@@ -772,7 +774,7 @@ def sigma_on_a4() -> tuple[tuple[int, ...], ...]:
 
 
 @lru_cache(maxsize=8)
-def _screen_basis_data_for(order: tuple[int, ...]) -> dict[str, Any]:
+def _screen_basis_data_for(order: tuple[int, ...]) -> Mapping[str, Any]:
     """Orthonormal bases and exact-projection matrices for V_(5,1), V_(5,2), and V_4."""
     C8 = CARTAN.astype(np.float64)
     w = tick_matrix(order).astype(np.float64)
@@ -804,16 +806,16 @@ def _screen_basis_data_for(order: tuple[int, ...]) -> dict[str, Any]:
 
     M51_a4 = P51_8 @ B_a4
     M52_a4 = P52_8 @ B_a4
-    return {
+    return freeze({
         "e1": e1, "e2": e2, "f1": f1, "f2": f2,
         "P51_8": P51_8, "P52_8": P52_8, "PV4_8": PV4_8,
         "M51_a4": M51_a4, "M52_a4": M52_a4, "MV4_st": U_st,
         "G_a4": B_a4.T @ C8 @ B_a4, "G_st": G_st,
         "B_a4": B_a4, "B_st": B_st,
-    }
+    })
 
 
-def _screen_basis_data() -> dict[str, Any]:
+def _screen_basis_data() -> Mapping[str, Any]:
     return _screen_basis_data_for(_order())
 
 
@@ -1024,7 +1026,7 @@ def pisano_period(n: int) -> int:
 # ---- 6. Two-way modem (split/lift), fibres, odd half D = w - w^-1, and heat reading ----------
 
 @lru_cache(maxsize=8)
-def _exact_glue_maps_for(order: tuple[int, ...]) -> dict[str, Any]:
+def _exact_glue_maps_for(order: tuple[int, ...]) -> Mapping[str, Any]:
     """Cached exact rational maps between V_4, V_5, M, and (A4^still, A4) coordinates."""
     BV4, Phi5 = _v4_setup_for(order)
     BV4_Phi5 = _to_frac_mat(_mat_mul(BV4, Phi5))  # 8 x 4: m in M -> V_4 in Q^8
@@ -1043,7 +1045,7 @@ def _exact_glue_maps_for(order: tuple[int, ...]) -> dict[str, Any]:
     _, c_st_f, c_a4_f = _e8_glue_generator_for(order)
     G_a4_int = tuple(tuple(int(x.numerator) for x in r) for r in G_a4)
     G_st_int = tuple(tuple(int(x.numerator) for x in r) for r in G_st)
-    return {
+    return freeze({
         "BV4_Phi5": BV4_Phi5,
         "B_st": _to_frac_mat(B_st),
         "B_a4": _to_frac_mat(B_a4),
@@ -1053,10 +1055,10 @@ def _exact_glue_maps_for(order: tuple[int, ...]) -> dict[str, Any]:
         "c_a4": tuple(Fraction(x) for x in c_a4_f),
         "G_a4_int": G_a4_int,
         "G_st_int": G_st_int,
-    }
+    })
 
 
-def _exact_glue_maps() -> dict[str, Any]:
+def _exact_glue_maps() -> Mapping[str, Any]:
     return _exact_glue_maps_for(_order())
 
 
@@ -1331,7 +1333,7 @@ def phase_window_bits(m: Sequence[int], radius_sq: Fraction | int | float | None
 
 
 @lru_cache(maxsize=2)
-def d4_bound_state() -> dict[str, Any]:
+def d4_bound_state() -> Mapping[str, Any]:
     """Unique C_ref44 bound eigenstate on the 25-holon D4 1-ball (nodes 2,3,4,5 of Bourbaki E8) [CRY-NEW-13, run 2254].
 
     Returns the 24 D4 roots, the 240 directed edges of the 25-holon ball, the 192 shell edges,
@@ -1397,7 +1399,7 @@ def d4_bound_state() -> dict[str, Any]:
         else:
             shell_indices.append(idx)
 
-    return {
+    return freeze({
         "d4_roots": d4_roots,
         "verts_25": verts_25,
         "directed_edges": tuple(directed_edges),
@@ -1406,7 +1408,7 @@ def d4_bound_state() -> dict[str, Any]:
         "psi": psi_25,
         "U_25": U_25,
         "residual": residual,
-    }
+    })
 
 
 

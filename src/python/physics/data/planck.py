@@ -15,18 +15,20 @@ from __future__ import annotations
 
 import csv
 import os
+from collections.abc import Mapping
 from functools import lru_cache
 
 from physics import units
+from physics.cache import freeze
 
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'registry', 'data', 'planck2018.csv')
 AU = units.AU_M                              # m, exact (IAU 2012; physics.units)
 
 
 @lru_cache(maxsize=None)
-def table() -> dict[str, tuple[str, str, str]]:
+def table() -> Mapping[str, tuple[str, str, str]]:
     with open(DATA) as f:
-        return {r['parameter']: (r['value'], r['unit'], r['reference']) for r in csv.DictReader(f)}
+        return freeze({r['parameter']: (r['value'], r['unit'], r['reference']) for r in csv.DictReader(f)})
 
 
 def value(name: str) -> tuple[float, str]:
@@ -55,10 +57,10 @@ BEST = 'TT,TE,EE+lowE+lensing+BAO'
 
 
 @lru_cache(maxsize=None)
-def _table2() -> dict[tuple[str, str], tuple[float, float, float]]:
+def _table2() -> Mapping[tuple[str, str], tuple[float, float, float]]:
     with open(TABLE2) as f:
-        return {(r['parameter'], r['data']): (float(r['value']), float(r['err_plus']), float(r['err_minus']))
-                for r in csv.DictReader(f)}
+        return freeze({(r['parameter'], r['data']): (float(r['value']), float(r['err_plus']), float(r['err_minus']))
+                       for r in csv.DictReader(f)})
 
 
 def table2(parameter: str, data: str = BEST) -> tuple[float, float, float]:
@@ -80,9 +82,9 @@ DIPOLE = os.path.join(os.path.dirname(DATA), 'cmb_dipole.csv')
 
 
 @lru_cache(maxsize=None)
-def _dipole() -> dict[str, dict[str, str]]:
+def _dipole() -> Mapping[str, Mapping[str, str]]:
     with open(DIPOLE) as f:
-        return {r['parameter']: r for r in csv.DictReader(f)}
+        return freeze({r['parameter']: r for r in csv.DictReader(f)})
 
 
 def cmb(name: str) -> tuple[float, float, float, str]:

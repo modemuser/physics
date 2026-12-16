@@ -28,6 +28,7 @@ from numpy.typing import NDArray
 import scipy.sparse.linalg as spla
 
 from physics import alphabet
+from physics.cache import freeze
 from physics.data import nist as atom
 from physics.atoms import on_the_net
 from physics import config
@@ -241,7 +242,7 @@ def lattice_green_table(
     Computed directly from the symmetric four-link walk generator (I - P)^-1 (with periodic image
     constant and r^2 terms removed by fitting to 1/r on `fit`), without calling `on_the_net.kernel_table`.
     """
-    return green_table(L_ref, fit)
+    return freeze(green_table(L_ref, fit))
 
 
 @lru_cache(maxsize=12)
@@ -255,7 +256,7 @@ def lattice_green_function(L: int) -> NDArray[np.float64]:
     inside = (dx < n) & (dy < n) & (dz < n)
     out: NDArray[np.float64] = 1.0 / np.maximum(lat.r, 1.0)
     out[inside] = gtab[dx[inside], dy[inside], dz[inside]]
-    return out
+    return freeze(out)
 
 
 def coulomb_potential(

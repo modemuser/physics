@@ -29,6 +29,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from physics import alphabet
+from physics.cache import freeze
 from physics.e8 import CARTAN, ROOTS
 from physics.e8 import icosian
 
@@ -86,7 +87,7 @@ def hamilton() -> NDArray[np.float64]:
     Gp, _ = icosian.galois_halves()
     A = CARTAN.astype(np.float64)
     s5 = 2 * icosian.PHI - 1
-    return np.array([A @ Gp @ np.array(b, dtype=np.float64) for b in frame()]) / (1 + 1 / s5)
+    return freeze(np.array([A @ Gp @ np.array(b, dtype=np.float64) for b in frame()]) / (1 + 1 / s5))
 
 
 def su2(x: Vec | NDArray[np.int64]) -> NDArray[np.complex128]:
@@ -146,10 +147,10 @@ def _left(g: Vec) -> NDArray[np.int64]:
 def primitive(l: int) -> NDArray[np.int64]:
     """every icosian of norm 2^l not divisible by 2: words of l events of two that do not turn back (rows: E8 coords)"""
     if l == 0:
-        return np.array(units(), dtype=np.int64)
+        return freeze(np.array(units(), dtype=np.int64))
     prev = primitive(l - 1)
     out = np.concatenate([prev @ _left(g).T for g in event_of_two_letters()])
-    return out[~(out % 2 == 0).all(axis=1)]
+    return freeze(out[~(out % 2 == 0).all(axis=1)])
 
 
 def shell(l: int) -> NDArray[np.int64]:
@@ -166,7 +167,7 @@ def directions(l: int) -> NDArray[np.float64]:
     P /= np.linalg.norm(P, axis=1)[:, None]
     s = np.sign(P[np.arange(len(P)), np.argmax(np.abs(P) > 1e-9, axis=1)])
     P = P * s[:, None]
-    return np.unique(np.round(P, 12), axis=0)
+    return freeze(np.unique(np.round(P, 12), axis=0))
 
 
 def points_in_pu2(l: int) -> int:

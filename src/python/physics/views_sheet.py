@@ -44,6 +44,7 @@ from __future__ import annotations
 
 import math
 import re
+from collections.abc import Mapping
 from fractions import Fraction
 from functools import lru_cache
 from itertools import combinations, product
@@ -51,6 +52,7 @@ from typing import NamedTuple
 
 from physics import cube
 from physics import unskew
+from physics.cache import freeze
 from physics.cheatsheet import fill
 from physics.spacetime import kinematics as K
 
@@ -199,11 +201,11 @@ def mirror(u) -> tuple:
 
 
 @lru_cache(maxsize=1)
-def c_axis_names() -> dict[int, str]:
+def c_axis_names() -> Mapping[int, str]:
     """the kinematical algebra at each point of the 1/c axis (flat), keyed by u of x = 1/c^2: Galilei, Poincare,
     Carroll (kinematics.c_axis keys by c^2, so the mirror)"""
     flat = K.c_axis()["flat"]
-    return {-u_of_x(INF if x == K.sp.oo else x): n for x, n in flat.items()}
+    return freeze({-u_of_x(INF if x == K.sp.oo else x): n for x, n in flat.items()})
 
 
 # ---- laws -----------------------------------------------------------------------------------------------------------
@@ -232,7 +234,7 @@ def constants_in(tex: str) -> set[str]:
 
 
 @lru_cache(maxsize=1)
-def theory_places() -> dict[str, tuple]:
+def theory_places() -> Mapping[str, tuple]:
     """each named theory's place: the common place of its laws, or its algebra's point on 1/c with the rest at 0"""
     names = c_axis_names()
     out = {}
@@ -244,7 +246,7 @@ def theory_places() -> dict[str, tuple]:
         else:
             (u,) = [u for u, a in names.items() if a == what]
             out[n] = (u, -1, -1, -1)
-    return out
+    return freeze(out)
 
 
 # ---- the 16 cells ---------------------------------------------------------------------------------------------------

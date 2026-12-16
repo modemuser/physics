@@ -30,12 +30,14 @@ from __future__ import annotations
 
 import math
 from collections import Counter
+from collections.abc import Mapping
 from fractions import Fraction
 from functools import lru_cache
 
 import numpy as np
 
 from physics import particles as P
+from physics.cache import freeze
 from physics.e8 import inner
 from physics.machine import reflect
 from physics.particles import hadrons as H
@@ -103,7 +105,7 @@ def forms() -> tuple[np.ndarray, np.ndarray]:
             for j in range(i + 1, RANK):
                 F[i, j] = F[j, i] = (sides(vsum((b[i], b[j])))[side] - sides(b[i])[side] - sides(b[j])[side]) / 2
         out.append(F)
-    return out[0], out[1]
+    return freeze((out[0], out[1]))
 
 
 def form_reproduces_sides() -> bool:
@@ -170,13 +172,13 @@ def census() -> dict[str, int]:
 
 
 @lru_cache(maxsize=1)
-def vertices() -> dict[tuple[str, str, str], frozenset]:
+def vertices() -> Mapping[tuple[str, str, str], frozenset]:
     """(gamma's kind, the two parts' kinds sorted) -> the defects that occur"""
     out: dict[tuple[str, str, str], set] = {}
     for g, a, b in root_sums():
         key = (g.name,) + tuple(sorted((a.name, b.name)))
         out.setdefault(key, set()).add(defect(a.root, b.root))
-    return {k: frozenset(v) for k, v in out.items()}
+    return freeze({k: frozenset(v) for k, v in out.items()})
 
 
 def made_of(kind: str) -> dict[tuple[str, str], frozenset]:

@@ -20,9 +20,12 @@ from __future__ import annotations
 
 import csv
 import os
+from collections.abc import Mapping
 from dataclasses import dataclass
 from fractions import Fraction
 from functools import lru_cache
+
+from physics.cache import freeze
 
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'registry', 'data',
                     'codata_transitions.csv')
@@ -47,12 +50,12 @@ class Transition:
 
 
 @lru_cache(maxsize=None)
-def _table() -> tuple[dict[str, str], ...]:
+def _table() -> tuple[Mapping[str, str], ...]:
     with open(DATA) as f:
-        return tuple(csv.DictReader(f))
+        return freeze(tuple(csv.DictReader(f)))
 
 
-def _row(r: dict[str, str]) -> Transition:
+def _row(r: Mapping[str, str]) -> Transition:
     less = ((Fraction(r['less_factor']), r['less_isotope'], r['less_lower'], r['less_upper'])
             if r['less_factor'] else None)
     if r['unit'] != 'kHz':

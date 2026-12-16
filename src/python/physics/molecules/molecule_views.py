@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import math
 import os
+from collections.abc import Mapping
 from fractions import Fraction
 from functools import lru_cache
 from typing import Any
@@ -11,6 +12,7 @@ from typing import Any
 import numpy as np
 
 from physics import config
+from physics.cache import freeze
 from physics.atoms.field import hartree_fock as HF
 from physics.machine import reflect as F, tick
 from physics.modem import projection as J
@@ -69,13 +71,13 @@ def molecule_waves_and_projection(
 
 
 @lru_cache(maxsize=1)
-def _h2_let_go_data() -> dict[str, Any]:
+def _h2_let_go_data() -> Mapping[str, Any]:
     here = os.path.dirname(os.path.abspath(__file__))
     path = os.path.abspath(os.path.join(here, "..", "..", "..", "..", "sims", "run2334", "results.json"))
     with open(path, encoding="utf-8") as fh:
         d = json.load(fh)
     rows = sorted((r for r in d["rows"] if r["b"][1] == 0), key=lambda r: r["R_a"])
-    return HM.let_go(np.array([r["R_a"] for r in rows]), np.array([r["singlet"] for r in rows]))
+    return freeze(HM.let_go(np.array([r["R_a"] for r in rows]), np.array([r["singlet"] for r in rows])))
 
 
 def h2_relativistic_defect() -> dict[str, Any]:

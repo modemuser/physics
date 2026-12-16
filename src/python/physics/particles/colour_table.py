@@ -49,6 +49,7 @@ from __future__ import annotations
 
 import math
 from collections import Counter
+from collections.abc import Mapping
 from fractions import Fraction
 from functools import lru_cache
 
@@ -58,6 +59,7 @@ from numpy.typing import NDArray
 
 from physics import alphabet
 from physics import particles as P
+from physics.cache import freeze
 from physics.e8 import ROOTS, act, inner
 from physics.machine import two_ticks as T
 from physics.machine.tick import DAY
@@ -398,7 +400,7 @@ def table(sector: str, name: str, rule: str) -> sp.Matrix:
 # ---- F5: the masses -------------------------------------------------------------------------------------------------
 
 @lru_cache(maxsize=None)
-def _row(sector: str, name: str, rule: str, view: str) -> dict:
+def _row(sector: str, name: str, rule: str, view: str) -> Mapping:
     E = effective(table(sector, name, rule), sector, view)
     N = np.array(E.evalf().tolist(), dtype=complex)
     lam = np.sort(np.linalg.eigvalsh(N))
@@ -409,8 +411,8 @@ def _row(sector: str, name: str, rule: str, view: str) -> dict:
         d, c = N[0, 0].real, N[_next_family(FAMILIES[0]) - 1, 0]
         rho, arg = abs(c) / d, float(np.angle(c))
     _, r, delta = QA.koide_parameters(list(lam))
-    return {"masses": tuple(m), "ratios": (m[1] / m[0], m[2] / m[1]), "Q": float(np.sum(lam ** 2) / np.sum(lam) ** 2),
-            "r": r, "delta": delta, "circulant": circ, "rho": rho, "arg": arg}
+    return freeze({"masses": tuple(m), "ratios": (m[1] / m[0], m[2] / m[1]), "Q": float(np.sum(lam ** 2) / np.sum(lam) ** 2),
+                   "r": r, "delta": delta, "circulant": circ, "rho": rho, "arg": arg})
 
 
 def grid(sector: str) -> dict[tuple[str, str, str], dict]:
@@ -475,19 +477,19 @@ def swaps_doublet_members() -> bool:
 
 
 @lru_cache(maxsize=1)
-def _powers() -> tuple[sp.Matrix, ...]:
-    w = sp.Matrix(T.tick().tolist())
-    out = [sp.eye(w.rows)]
+def _powers() -> tuple[sp.ImmutableMatrix, ...]:
+    w = sp.ImmutableMatrix(T.tick().tolist())
+    out = [sp.ImmutableMatrix(sp.eye(w.rows))]
     for _ in range(DAY - 1):
         out.append(w * out[-1])
     return tuple(out)
 
 
 @lru_cache(maxsize=None)
-def clock_projector(d: int) -> sp.Matrix:
+def clock_projector(d: int) -> sp.ImmutableMatrix:
     """sum_t c_d(t) w^t / DAY: the projector on the tick's clock of d (Ramanujan's sums)."""
     pw = _powers()
-    return sum((ramanujan(d, t) * pw[t] for t in range(DAY)), sp.zeros(pw[0].rows)) / DAY
+    return freeze(sum((ramanujan(d, t) * pw[t] for t in range(DAY)), sp.zeros(pw[0].rows)) / DAY)
 
 
 def projectors_sum_to_one() -> bool:
@@ -518,7 +520,7 @@ def table_hand_parts(sector: str) -> dict[int, dict[tuple[int, int], int]]:
 @lru_cache(maxsize=1)
 def lifted_two() -> NDArray[np.int64]:
     """The lifted tick's w^(DAY/2) on the 240 root vectors."""
-    return np.linalg.matrix_power(feynman.tick(), T.HALF)
+    return freeze(np.linalg.matrix_power(feynman.tick(), T.HALF))
 
 
 def lifted_two_is_an_involution() -> bool:
@@ -551,7 +553,7 @@ def _day_by_parity() -> tuple[NDArray, NDArray]:
     for t in range(DAY):
         parts[t % 2] += ramanujan(1, t) * (Ainv @ M @ A)
         A, Ainv = S @ A, Ainv @ S.T
-    return parts[0], parts[1]
+    return freeze((parts[0], parts[1]))
 
 
 def day_is_two_invariant() -> bool:

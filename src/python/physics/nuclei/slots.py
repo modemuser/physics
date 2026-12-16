@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import itertools
 import collections
+from collections.abc import Mapping
 import math
 from fractions import Fraction
 from functools import lru_cache
@@ -33,6 +34,7 @@ import numpy as np
 
 from physics import alphabet
 from physics import e8
+from physics.cache import freeze
 from physics import particles as P
 from physics.nuclei import census as light_nucleus
 from physics.machine.tick import bits
@@ -323,7 +325,7 @@ def swap_gain(a: Root, b: Root, contents: set[Root] | None = None) -> float:
 
 
 @alphabet.turn_cache(maxsize=1)
-def gain_by_pairing() -> dict[int, float]:
+def gain_by_pairing() -> Mapping[int, float]:
     """swap_gain over all roots as a function of <a, b>: {-2: 112, -1: 54, 0: 24, 1: 2, 2: 0}. Read off one root
     against all (the Weyl group is transitive on pairs of roots of equal product); each class has one value."""
     a = tuple(e8.ROOTS[0])
@@ -331,7 +333,7 @@ def gain_by_pairing() -> dict[int, float]:
     for b in e8.ROOTS:
         out[e8.inner(a, b)].add(round(swap_gain(a, tuple(b)), 9))
     assert all(len(v) == 1 for v in out.values())
-    return {k: next(iter(v)) for k, v in sorted(out.items())}
+    return freeze({k: next(iter(v)) for k, v in sorted(out.items())})
 
 
 def binding_closures(eight: list[Root], shells: int | None = None) -> tuple[list[dict[str, list[float]]], list[int]]:
@@ -389,8 +391,8 @@ def free_filling(core: tuple[Root, Root] | None = None) -> list[tuple[int, float
 
 # ---------------------------------------------------------------- run 2358: carriers by kind, the Higgs-type relation
 @lru_cache(maxsize=1)
-def _names_and_charges() -> dict[Root, tuple[str, Fraction]]:
-    return {tuple(p.root): (p.name, Fraction(p.charge)) for p in P.all_particles()}
+def _names_and_charges() -> Mapping[Root, tuple[str, Fraction]]:
+    return freeze({tuple(p.root): (p.name, Fraction(p.charge)) for p in P.all_particles()})
 
 
 def carrier_kinds() -> dict[tuple[str, str], int]:

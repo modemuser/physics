@@ -43,7 +43,10 @@ from __future__ import annotations
 import math
 import time
 from dataclasses import dataclass
+from collections.abc import Mapping
 from functools import lru_cache, partial
+
+from physics.cache import freeze
 from typing import Callable
 
 from physics import config, si
@@ -527,7 +530,7 @@ def _chart(z: int, n: int) -> float:
 
 
 @lru_cache(maxsize=1)
-def _iaea_chart_rows() -> dict[tuple[int, int], Row]:
+def _iaea_chart_rows() -> Mapping[tuple[int, int], Row]:
     """the bindings the cluster chart is compared with (cached apart: the chart is fast, the swap and the spins not)"""
     from physics.data import iaea as NM
     ground = NM.ground_states()
@@ -538,7 +541,7 @@ def _iaea_chart_rows() -> dict[tuple[int, int], Row]:
                                compare=Compare(partial(_chart, z, n), "physics.nuclei.chart.binding",
                                                "physics.tests.nuclei.test_chart::test_target_every_binding_of_the_chart_is_iaeas",
                                                _CHART))
-    return out
+    return freeze(out)
 
 
 def _iaea_rows() -> list[Row]:

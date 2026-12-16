@@ -21,6 +21,7 @@ import numpy as np
 import scipy.sparse.linalg as spla
 
 from physics import alphabet
+from physics.cache import freeze
 from physics.light import exchange
 from physics.atoms import on_the_net
 from physics.atoms.walkers import signed as manybody
@@ -32,19 +33,29 @@ BORROWED_LAWS: tuple[str, ...] = ("law_the_thread",)      # eigsh: the lowest st
 class Net:
     """The BCC net of side L with the atom's kinetic operator and coupling (on_the_net._resolve_net_params)."""
 
+    __frozen__ = True
+
     def __init__(self, L: int | None = None, a_B: float | None = None) -> None:
         L_val, m, _k, _pot, g, *_ = on_the_net._resolve_net_params(L, a_B, None, 5, None, "kernel")
         self.L, self.m, self.g = L_val, m, g
         self.kinf, self.n = on_the_net.kernel_table()
         self.places = box(L_val)
         self.xs, self.ys, self.zs = self.places.xs, self.places.ys, self.places.zs
-        self.eq = self.places.dispersion(m)
+        self.eq = freeze(self.places.dispersion(m))
         q_e, q_p = manybody._charges(1)
         self.c_ep = exchange.interaction(q_e, q_p)
         self.c_ee = exchange.interaction(q_e, q_e)
         self.c_pp = exchange.interaction(q_p, q_p)
         full = np.indices((L_val,) * 3)
-        self.kgrid_hat = np.fft.rfftn(self.kernel(full[0], full[1], full[2]))
+        self.kgrid_hat = freeze(np.fft.rfftn(self.kernel(full[0], full[1], full[2])))
+
+    def __setattr__(self, name: str, value: Any) -> None:
+        if hasattr(self, "kgrid_hat"):
+            raise AttributeError("Net is immutable")
+        object.__setattr__(self, name, value)
+
+    def __delattr__(self, name: str) -> None:
+        raise AttributeError("Net is immutable")
 
     def kernel(self, dx: Any, dy: Any, dz: Any) -> Any:
         """K at a displacement (periodic): the table near, 1/(pi r) far."""

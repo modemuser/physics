@@ -277,6 +277,115 @@ def test_a_config_change_outside_any_setting_touches_everything_that_imports_con
     diff = _config_diff(3, "# a change at the top of config, outside any Setting")
     assert tool.config_settings_changed(diff, root=ROOT) is None
     assert len(tool.touched_for_files([CONFIG], diff_text=diff, root=ROOT)) > 100
+def _load_commit() -> ModuleType:
+    p = ROOT / "tools" / "commit.py"
+    assert p.is_file(), f"missing {p}"
+    spec = importlib.util.spec_from_file_location("tools_commit", p)
+    assert spec is not None and spec.loader is not None
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_content_hash_changes_on_transitive_import() -> None:
+    tt = _load_tool()
+    with tempfile.TemporaryDirectory() as td:
+        tmp = pathlib.Path(td)
+        pkg = tmp / "src" / "python" / "physics"
+        tests = pkg / "tests"
+        tests.mkdir(parents=True)
+        (pkg / "__init__.py").write_text("", encoding="utf-8")
+        (pkg / "helper.py").write_text("H = 1\n", encoding="utf-8")
+        (pkg / "mod.py").write_text("from physics import helper\nVALUE = helper.H\n", encoding="utf-8")
+        (pkg / "other.py").write_text("Z = 9\n", encoding="utf-8")
+        (tests / "__init__.py").write_text("", encoding="utf-8")
+        (tests / "test_mod.py").write_text("from physics import mod\nassert mod.VALUE > 0\n", encoding="utf-8")
+        h0 = tt.test_content_hash("physics.tests.test_mod", root=tmp)
+        (pkg / "other.py").write_text("Z = 99\n", encoding="utf-8")
+        h_unrel = tt.test_content_hash("physics.tests.test_mod", root=tmp)
+        assert h_unrel == h0, "unrelated file should not change content hash"
+        (pkg / "helper.py").write_text("H = 2\n", encoding="utf-8")
+        h_dep = tt.test_content_hash("physics.tests.test_mod", root=tmp)
+        assert h_dep != h0, "transitive dependency edit must change content hash"
+        (tests / "test_mod.py").write_text("from physics import mod\nassert mod.VALUE >= 1\n", encoding="utf-8")
+        h_self = tt.test_content_hash("physics.tests.test_mod", root=tmp)
+        assert h_self != h_dep, "test file edit must change content hash"
+
+
+def test_commit_pass_cache_skips_unchanged_and_revalidates_on_change() -> None:
+    cm = _load_commit()
+    with tempfile.TemporaryDirectory() as td:
+        tmp = pathlib.Path(td)
+        repo = _make_git_repo(tmp)
+        pkg = repo / "src" / "python" / "physics"
+        log_file = tmp / "run_count.log"
+        (pkg / "helper.py").write_text("H = 1\n", encoding="utf-8")
+        (pkg / "mod.py").write_text("from physics import helper\nVALUE = helper.H\n", encoding="utf-8")
+        (pkg / "tests" / "test_mod.py").write_text(
+            f"import pathlib\nfrom physics import mod\n"
+            f"pathlib.Path({str(log_file)!r}).open('a').write('run\\n')\n"
+            f"assert mod.VALUE >= 1\nprint('ok test_mod')\n",
+            encoding="utf-8",
+        )
+        r1 = cm.run_touched_tests(["physics.tests.test_mod"], root=repo)
+        assert r1[0][1] == 0, r1
+        assert len(log_file.read_text().splitlines()) == 1
+        # Unchanged second run must hit pass cache without running subprocess
+        r2 = cm.run_touched_tests(["physics.tests.test_mod"], root=repo)
+        assert r2[0][1] == 0, r2
+        assert len(log_file.read_text().splitlines()) == 1, "unchanged test re-executed instead of hitting cache"
+        # Edit transitive import -> invalidates cache and re-runs
+        (pkg / "helper.py").write_text("H = 2\n", encoding="utf-8")
+        r3 = cm.run_touched_tests(["physics.tests.test_mod"], root=repo)
+        assert r3[0][1] == 0, r3
+        assert len(log_file.read_text().splitlines()) == 2, "transitive change did not invalidate cache"
+        # Edit test itself -> invalidates cache and re-runs
+        (pkg / "tests" / "test_mod.py").write_text(
+            f"import pathlib\nfrom physics import mod\n"
+            f"pathlib.Path({str(log_file)!r}).open('a').write('run\\n')\n"
+            f"assert mod.VALUE == 2\nprint('ok test_mod')\n",
+            encoding="utf-8",
+        )
+        r4 = cm.run_touched_tests(["physics.tests.test_mod"], root=repo)
+        assert r4[0][1] == 0, r4
+        assert len(log_file.read_text().splitlines()) == 3
+
+
+def test_commit_pass_cache_never_caches_failure() -> None:
+    cm = _load_commit()
+    with tempfile.TemporaryDirectory() as td:
+        tmp = pathlib.Path(td)
+        repo = _make_git_repo(tmp)
+        pkg = repo / "src" / "python" / "physics"
+        log_file = tmp / "fail_count.log"
+        (pkg / "mod.py").write_text("VALUE = 2\n", encoding="utf-8")
+        (pkg / "tests" / "test_mod.py").write_text(
+            f"import pathlib\nfrom physics import mod\n"
+            f"pathlib.Path({str(log_file)!r}).open('a').write('run\\n')\n"
+            f"assert mod.VALUE == 1\n",
+            encoding="utf-8",
+        )
+        r1 = cm.run_touched_tests(["physics.tests.test_mod"], root=repo)
+        assert r1[0][1] != 0
+        r2 = cm.run_touched_tests(["physics.tests.test_mod"], root=repo)
+        assert r2[0][1] != 0
+        assert len(log_file.read_text().splitlines()) == 2, "failing test should never be cached"
+
+
+def test_commit_default_workers_capped_at_four_and_env_override() -> None:
+    cm = _load_commit()
+    assert cm.DEFAULT_MAX_WORKERS == 4, cm.DEFAULT_MAX_WORKERS
+    old = os.environ.pop("PHYSICS_COMMIT_WORKERS", None)
+    try:
+        assert cm.effective_workers(20) <= 4
+        os.environ["PHYSICS_COMMIT_WORKERS"] = "2"
+        assert cm.effective_workers(20) == 2
+        assert cm.effective_workers(1) == 1
+    finally:
+        if old is not None:
+            os.environ["PHYSICS_COMMIT_WORKERS"] = old
+        else:
+            os.environ.pop("PHYSICS_COMMIT_WORKERS", None)
 
 
 def main() -> int:

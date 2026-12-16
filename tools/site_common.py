@@ -836,7 +836,7 @@ table.fd-table thead th { text-transform: none; }
 .wb { min-width: 0; }
 details.wbtoc { font: 13px/1.45 var(--font-ui); margin: .4rem 0 1rem; }
 details.wbtoc > summary { cursor: pointer; color: var(--muted); font-size: 11px; letter-spacing: .07em; text-transform: uppercase; margin-bottom: .4rem; }
-@media (min-width: 1100px) { details.wbtoc { position: sticky; top: 3.5rem; max-height: calc(100vh - 4.5rem); overflow-y: auto; margin: 2.2rem 0 0; padding-right: .4rem; } }
+@media (min-width: 1100px) { details.wbtoc { position: sticky; top: calc(var(--sn-h) + var(--sn2-h) + 0.8rem); max-height: calc(100vh - var(--sn-h) - var(--sn2-h) - 1.8rem); overflow-y: auto; margin: 2.2rem 0 0; padding-right: .4rem; } }
 .wbtoc ul { list-style: none; margin: 0; padding: 0; }
 .wbtoc li a, .wbtoc li a:visited { display: block; color: var(--fg); opacity: .78; text-decoration: none; padding: 2px 0 2px 8px; border-left: 2px solid transparent; }
 .wbtoc li a:hover, .wbtoc li a.here { opacity: 1; border-left-color: var(--acc); }
@@ -898,13 +898,13 @@ mjx-container:not([display="true"]) { display: inline-block; vertical-align: mid
 .wb figcaption { text-align: left; margin-top: .5rem; }
 .wb #refs { font-size: 14px; }
 .wb hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
-.wbmk { font: 11px/1 var(--font-ui); color: var(--muted); white-space: nowrap; }
+.wbmk { font: 11px/1.35 var(--font-ui); color: var(--muted); }
+.wbmk a { color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--muted); white-space: nowrap; }
 .astate { display: inline-block; font: 600 10.5px/1.45 var(--font-ui); letter-spacing: 0.06em; text-transform: uppercase; padding: 0 0.5em; margin: 0 0.1em; border: 1px solid currentColor; border-radius: 3px; vertical-align: 0.15em; white-space: nowrap; }
 .astate-done { color: var(--ok); }
 .astate-part { color: var(--acc); }
 .astate-notyet { color: var(--warn); }
 .astate-open { color: var(--muted); }
-.wbmk a { color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--muted); }
 .wbmk-L { color: var(--lean); }
 .wbmk-L a { color: var(--lean); border-color: var(--lean); }
 .wbblank { color: var(--blank); font: 12px var(--font-ui); }
@@ -937,6 +937,8 @@ ul.plain li { margin: 0.28rem 0; }
 /* Sticky navigation bar */
 header.sitebar { position: sticky; top: 0; backdrop-filter: blur(8px); }
 header.sitebar.fixed { position: fixed; }
+div.subbar { position: sticky; top: var(--sn-h); backdrop-filter: blur(8px); }
+div.subbar.fixed { position: fixed; top: var(--sn-h); }
 
 /* Scoreboard: Where it stands (five glances and full dataset pages) */
 @view-transition { navigation: auto; }
@@ -1411,10 +1413,11 @@ h2.sec-collapsed, h3.sec-collapsed, h4.sec-collapsed { margin-bottom: 0.35rem; }
 # theme (data-theme on <html>, else the system's), so it looks the same on pages whose own palettes differ.
 # A page's own sub-links go in a line of class "subnav" under the page's title, never in a second bar.
 SITE_NAV_HEIGHT_PX = 44
+SITE_SUBNAV_HEIGHT_PX = 34
 SITE_NAV_CSS = """\
 :root {
   --sn-bg: #fdfcfa; --sn-fg: #18181b; --sn-muted: #5c5e66; --sn-line: #e4e2dc; --sn-panel: #f7f5f0; --sn-acc: #1e4b82;
-  --sn-link: #1e4b82; --sn-h: %(h)dpx;
+  --sn-link: #1e4b82; --sn-h: %(h)dpx; --sn2-h: %(h2)dpx;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -1510,7 +1513,53 @@ header.sitebar.fixed { position: fixed; top: 0; left: 0; right: 0; }
   .sitenav { font-size: 12px; gap: 0 6px; padding: 0 8px; }
   .sitenav .wbtheme { padding: 3px 6px; }
 }
-@media print { header.sitebar { display: none; } }
+@media print { header.sitebar, div.subbar { display: none; } }
+div.subbar {
+  box-sizing: border-box;
+  display: block;
+  position: relative;
+  z-index: 39;
+  margin: 0;
+  padding: 0;
+  height: var(--sn2-h);
+  background: var(--sn-bg);
+  border-bottom: 1px solid var(--sn-line);
+}
+div.subbar.fixed { position: fixed; top: var(--sn-h); left: 0; right: 0; }
+.subbar-in {
+  box-sizing: border-box;
+  max-width: 1152px;
+  height: calc(var(--sn2-h) - 1px);
+  margin: 0 auto;
+  padding: 0 19.2px;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+.subbar-in::-webkit-scrollbar { display: none; }
+.subbar p.subnav {
+  margin: 0;
+  padding: 0;
+  font: 12.5px/1.4 var(--font-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif);
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--sn-muted);
+  white-space: nowrap;
+}
+.subbar p.subnav a, .subbar p.subnav a:visited { color: var(--sn-link); text-decoration: none; }
+.subbar p.subnav a:hover { text-decoration: underline; }
+.subbar p.subnav a[aria-current] { color: var(--sn-fg); font-weight: 600; }
+@media (max-width: 640px) {
+  .subbar-in { padding: 0 12px; }
+}
+@media (max-width: 480px) {
+  .subbar-in { padding: 0 8px; }
+  .subbar p.subnav { font-size: 12px; }
+}
 .subnav, .breadcrumb {
   font: 13px/1.5 var(--font-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif);
   color: var(--sn-muted);
@@ -1539,7 +1588,7 @@ a[href^="http"]:not([href^="https://physics.misera.org"]):not([href^="https://mo
   font-size: 0.78em;
   opacity: 0.75;
 }
-""" % {"h": SITE_NAV_HEIGHT_PX}
+""" % {"h": SITE_NAV_HEIGHT_PX, "h2": SITE_SUBNAV_HEIGHT_PX}
 
 
 def site_css(font_prefix: str = "fonts/") -> str:
@@ -1549,9 +1598,9 @@ def site_css(font_prefix: str = "fonts/") -> str:
 SITE_CSS = site_css("fonts/")
 
 # The one table of sections and pages (docs/SITE-NAV.md): bar and section lines are generated from it.
-SITE_HOME = ("home", "physics", "index.html")
+SITE_HOME = ("home", sw("nav.home"), "index.html")
 SITE_SECTIONS = (
-    ("read", "Read", "note.html", (
+    ("read", sw("nav.read"), "note.html", (
         ("note", "Note", "note.html"),
         ("letter", "Letter", "letter.html"),
         ("article", "Article", "article.html"),
@@ -1559,24 +1608,22 @@ SITE_SECTIONS = (
         ("questions", "Questions", "questions.html"),
         ("answers", "Answers", "answers.html"),
     )),
-    ("method", "Method", "method.html", (
-        ("method", "Method", "method.html"),
-        ("feynman", "Feynman diagrams", "feynman.html"),
+    ("method", sw("nav.method"), "method.html", (
+        ("method", sw("nav.method"), "method.html"),
+        ("proofs", sw("nav.proofs"), "proofs.html"),
+        ("progress", sw("nav.progress"), "progress.html"),
         ("made", sw("nav.how_made"), "how-it-was-made.html"),
-        ("progress", "Progress", "one-map.html"),
-        ("proofs", "Proofs", "crystal.html"),
     )),
-    ("see", "See", "holodeck/index.html", (
-        ("holodeck", "Holodeck", "holodeck/index.html"),
-        ("two-stars", "Two stars", "two_stars.html"),
+    ("tools", sw("nav.tools"), "sheets/index.html", (
+        ("tables", sw("nav.tables"), "sheets/index.html"),
+        ("one-page-table", sw("nav.one_page_table"), "sheets/cheatsheet-big.html"),
+        ("by-subject", sw("nav.by_subject"), "sheets/cheatsheet.html"),
+        ("machine-view", sw("nav.machine_view"), "sheets/cheatsheet-unskewed.html"),
+        ("feynman", sw("nav.feynman"), "feynman.html"),
+        ("holodeck", sw("nav.holodeck"), "holodeck/index.html"),
+        ("two-stars", sw("nav.two_stars"), "two_stars.html"),
     )),
-    ("sheets", "Sheets", "sheets/index.html", (
-        ("sheets-index", "Overview", "sheets/index.html"),
-        ("cheatsheet-unskewed", "Unskewed", "sheets/cheatsheet-unskewed.html"),
-        ("cheatsheet", "A3 sheets", "sheets/cheatsheet.html"),
-        ("cheatsheet-big", "Big sheet", "sheets/cheatsheet-big.html"),
-    )),
-    ("status", "Status", "status/index.html", (
+    ("status", sw("nav.status"), "status/index.html", (
         ("status-index", "Overview", "status/index.html"),
         ("pdg", "PDG", "status/pdg.html"),
         ("iaea", "IAEA", "status/iaea.html"),
@@ -1586,12 +1633,12 @@ SITE_SECTIONS = (
         ("laws", "Laws", "status/laws.html"),
         ("observations", "Observations", "status/observations.html"),
     )),
-    ("claims", "Claims", "claims/index.html", ()),
+    ("claims", sw("nav.claims"), "claims/index.html", ()),
 )
 
 # The menu's items, in order: (key, label, address from the site's root). Derived from SITE_HOME and SITE_SECTIONS.
 SITE_NAV_ITEMS = (SITE_HOME,) + tuple((k, lab, href) for k, lab, href, _pages in SITE_SECTIONS)
-SITE_NAV_EXTERNAL = (("repo", "GitHub", REPO_URL),)
+SITE_NAV_EXTERNAL: tuple[tuple[str, str, str], ...] = ()   # no link leaves the site from the top bar (rule 11)
 
 # Externally cited permanent addresses: (site-relative address with optional #anchor, who cites it).
 # Never rename, move, or remove a cited address or its anchor (checked by tools/check_site_nav.py).
@@ -1602,15 +1649,16 @@ CITED_ADDRESSES: tuple[tuple[str, str], ...] = (
 
 # Which menu item a page belongs to, by its address in site/ (first match wins).
 _SECTION_RULES = (
-    ("claims/", "claims"), ("sheets/nist.html", "status"), ("sheets/", "sheets"), ("status/", "status"),
-    ("holodeck/", "see"), ("sims/", "see"),
+    ("claims/", "claims"), ("sheets/nist.html", "status"), ("sheets/", "tools"), ("status/", "status"),
+    ("holodeck/", "tools"), ("sims/", "tools"),
     ("paper/", "read"), ("s/", "read"), ("book/", "read"),
     ("index.html", "home"),
     ("note.html", "read"), ("letter.html", "read"), ("article.html", "read"), ("article-illustrated.html", "read"),
     ("book.html", "read"), ("questions.html", "read"), ("answers.html", "read"),
-    ("method.html", "method"), ("how-it-was-made.html", "method"), ("feynman.html", "method"),
-    ("two_stars.html", "see"),
+    ("method.html", "method"), ("how-it-was-made.html", "method"),
+    ("progress.html", "method"), ("proofs.html", "method"), ("proofs-old.html", "method"),
     ("one-map.html", "method"), ("crystal.html", "method"), ("crystal-old.html", "method"),
+    ("feynman.html", "tools"), ("two_stars.html", "tools"),
 )
 
 
@@ -1932,7 +1980,7 @@ GH_ICON_SVG = (
 
 def site_nav(active: str = "", prefix: str = "") -> str:
     """The one site menu: a full-width bar with SITE_NAV_ITEMS in their order, the item of the page's section marked
-    with aria-current (still a link), GitHub, and the theme button. prefix is '../' once per folder below site/."""
+    with aria-current (still a link), and the theme button (no external link: the repository is in the footer). prefix is '../' once per folder below site/."""
     parts = []
     for key, label, href in SITE_NAV_ITEMS:
         cls = " class='home'" if key == "home" else ""
@@ -1979,8 +2027,8 @@ def section_page_for(rel_path: str) -> tuple[str, str] | None:
     return None
 
 
-def section_line(section_key: str, current_key: str = "", prefix: str = "") -> str:
-    """Level 2 navigation: identical section line on every page of a section, from SITE_SECTIONS."""
+def section_line(section_key: str, current_key: str = "", prefix: str = "", fixed: bool = False) -> str:
+    """Level 2 navigation: uniform second bar directly under the top bar on every page of a section."""
     sec = section_by_key(section_key)
     if not sec or not sec[3]:
         return ""
@@ -1988,7 +2036,8 @@ def section_line(section_key: str, current_key: str = "", prefix: str = "") -> s
     for page_key, label, href in sec[3]:
         cur = " aria-current='page'" if page_key == current_key else ""
         links.append(f"<a href='{html.escape(prefix + href)}'{cur}>{html.escape(label)}</a>")
-    return "<p class='subnav'>" + " · ".join(links) + "</p>"
+    cls = "subbar fixed" if fixed else "subbar"
+    return f"<div class='{cls}'><div class='subbar-in'><p class='subnav'>" + " · ".join(links) + "</p></div></div>"
 
 
 def breadcrumb(trail: list[tuple[str, str]], current: str) -> str:
@@ -2007,10 +2056,9 @@ def subnav(links: list[tuple[str, str]], current: str = "") -> str:
     return "<p class='subnav'>" + " · ".join(out) + "</p>"
 
 
-def insert_site_nav(raw: str, active: str, prefix: str, fixed: bool = False, extra_css: str = "") -> str:
+def insert_site_nav(raw: str, active: str, prefix: str, fixed: bool = False, extra_css: str = "", subbar: str = "") -> str:
     """Put the site's menu into a page made elsewhere (self-contained, its own styles): the theme script and the menu's
-    stylesheet into <head>, the menu right after <body>, the theme button's script before </body>. With fixed, the
-    bar is fixed at the top (for full-window pages that do not scroll); extra_css moves the page's own fixed parts."""
+    stylesheet into <head>, the menu (plus optional second bar) right after <body>, the theme button's script before </body>."""
     head = site_head_scripts() + "\n" + site_nav_style() + ("\n<style>" + extra_css + "</style>" if extra_css else "")
     if "</head>" in raw:
         raw = raw.replace("</head>", head + "\n</head>", 1)
@@ -2022,11 +2070,14 @@ def insert_site_nav(raw: str, active: str, prefix: str, fixed: bool = False, ext
     nav = site_nav(active=active, prefix=prefix)
     if fixed:
         nav = nav.replace("<header class='sitebar'>", "<header class='sitebar fixed'>", 1)
+        if subbar:
+            subbar = subbar.replace("<div class='subbar'>", "<div class='subbar fixed'>", 1)
+    bar_block = nav + ("\n" + subbar if subbar else "")
     m = re.search(r"<body[^>]*>", raw)
     if m:
-        raw = raw[:m.end()] + "\n" + nav + raw[m.end():]
+        raw = raw[:m.end()] + "\n" + bar_block + raw[m.end():]
     else:
-        raw = raw.replace("</style>", "</style>\n<body>\n" + nav, 1) if "</style>" in raw else nav + raw
+        raw = raw.replace("</style>", "</style>\n<body>\n" + bar_block, 1) if "</style>" in raw else bar_block + raw
     if "</body>" in raw:
         raw = raw.replace("</body>", theme_toggle_script() + "\n</body>", 1)
     else:

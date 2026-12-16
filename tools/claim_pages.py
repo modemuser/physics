@@ -27,6 +27,7 @@ one page is built and written at a time. No JavaScript, no network.
 from __future__ import annotations
 
 import argparse
+import ast
 import collections
 import glob
 import html
@@ -361,7 +362,49 @@ PAPER_LEVELS = (
     ("the book", "book.html", ("paper/book.tex", "paper/book/**/*.tex")),
 )
 MK_RE = re.compile(r"\\mk\{([^{}]*)\}")
-MK_ID_RE = re.compile(r"\b(?:[A-Z]{3}-\d{3,4}|H-\d{3})\b")
+MK_ID_RE = re.compile(r"\b(?:CRY-NEW-\d+|[A-Z]{3}-\d{3,4}|H-\d{3})\b")
+
+
+def index_holding_tests(root):
+    """{record id: [(rel_path, label, lineno)]}: tests under src/python/physics/tests referencing each record id."""
+    tests_root = os.path.join(root, "src", "python", "physics", "tests")
+    if not os.path.isdir(tests_root):
+        return {}
+    by_id = collections.defaultdict(list)
+    seen_pair = set()
+    for fp in sorted(glob.glob(os.path.join(tests_root, "**", "test_*.py"), recursive=True)):
+        try:
+            src = open(fp, encoding="utf-8", errors="replace").read()
+        except OSError:
+            continue
+        if not LINK_ID_RE.search(src):
+            continue
+        try:
+            tree = ast.parse(src)
+        except SyntaxError:
+            continue
+        rel = os.path.relpath(fp, root).replace(os.sep, "/")
+        lines = src.splitlines()
+        fn_ids_in_file = set()
+        for node in ast.walk(tree):
+            if isinstance(node, ast.FunctionDef) and node.name.startswith("test_"):
+                start = node.decorator_list[0].lineno if node.decorator_list else node.lineno
+                seg = "\n".join(lines[max(0, start - 1) : (node.end_lineno or node.lineno)])
+                for rid in LINK_ID_RE.findall(seg):
+                    fn_ids_in_file.add(rid)
+                    key = (rid, rel, node.name)
+                    if key not in seen_pair:
+                        seen_pair.add(key)
+                        by_id[rid].append((rel, node.name, node.lineno))
+        mdoc = ast.get_docstring(tree) or ""
+        for rid in LINK_ID_RE.findall(mdoc):
+            if rid in fn_ids_in_file:
+                continue
+            key = (rid, rel, "(module)")
+            if key not in seen_pair:
+                seen_pair.add(key)
+                by_id[rid].append((rel, "(module)", 1))
+    return by_id
 
 
 def paper_marks(root):
@@ -398,13 +441,37 @@ class Pages:
         self.est_by_id = {d["id"]: d for d in self.established if d.get("id")}
         self.published_ids = {
             rid for rid, rec in reg.recs.items()
-            if is_new_map(rec) and not rid.startswith("CRY-NEW-")
+            if is_new_map(rec) or rid in self.marks
         } | set(self.est_by_id)
+        self.tests_by_id = index_holding_tests(reg.root)
         self.seen_by = collections.defaultdict(list)
+        self.rested_on_by = collections.defaultdict(list)
         for r in reg.recs.values():
+            rid = r["id"]
             for s in r.get("see") or []:
-                if r["id"] not in self.seen_by[s]:
-                    self.seen_by[s].append(r["id"])
+                if rid not in self.seen_by[s]:
+                    self.seen_by[s].append(rid)
+            if rid in self.published_ids:
+                deps = []
+                ass = r.get("assumes") or []
+                for x in ([ass] if isinstance(ass, str) else ass):
+                    if x not in deps:
+                        deps.append(x)
+                cited = list(deps)
+                for k in ("part_of", "see"):
+                    v = r.get(k)
+                    for x in ([v] if isinstance(v, str) else (v or [])):
+                        if x not in cited:
+                            cited.append(x)
+                for x in LINK_ID_RE.findall(" ".join(str(r.get(k) or "") for k in ("statement", "open"))):
+                    if x not in cited:
+                        cited.append(x)
+                for x in cited:
+                    if x not in deps and (reg.recs.get(x) or {}).get("status") in ("put-in", "adopted"):
+                        deps.append(x)
+                for dep in deps:
+                    if dep != rid and rid not in self.rested_on_by[dep]:
+                        self.rested_on_by[dep].append(rid)
         self._imports = {}
         self._rests = {}
         self._decl = {}
@@ -529,6 +596,7 @@ class Pages:
         d["corrected_by"] = [x["id"] for x in c["corrected_by"]]
         d["lean"] = self._lean_data(c, count)
         d["runs"] = self._runs_data(c, count)
+        d["tests"] = self.tests_by_id.get(rid, [])
         d["rests"] = self._rests_data(r, c)
         d["headlines"] = c["headlines"]
         d["established"] = c["established"]
@@ -611,7 +679,7 @@ class Pages:
             for x in ([v] if isinstance(v, str) else (v or [])):
                 if x not in cited:
                     cited.append(x)
-        for x in ID_RE.findall(" ".join(str(r.get(k) or "") for k in ("statement", "open"))):
+        for x in LINK_ID_RE.findall(" ".join(str(r.get(k) or "") for k in ("statement", "open"))):
             if x not in cited:
                 cited.append(x)
         putins = [x for x in cited if (self.reg.recs.get(x) or {}).get("status") in ("put-in", "adopted")]
@@ -623,8 +691,10 @@ class Pages:
                 if t not in lean_tags and t not in rests:
                     lean_tags.append(t)
         tag = lambda ts: [(t, self.tags.get(t, "not in the table of PREMISES.md")) for t in ts]  # noqa: E731
+        rested_on_by = sorted((x for x in self.rested_on_by.get(r["id"], []) if x != r["id"]), key=id_key)
         return {"record_tags": tag(rests), "lean_tags": tag(lean_tags), "assumes": assumes,
                 "putins": [x for x in putins if x not in assumes],
+                "rested_on_by": rested_on_by,
                 "empty": not (rests or putins or assumes or lean_tags)}
 
     # ================================================================================================
@@ -645,12 +715,10 @@ class Pages:
         r = self.reg.recs.get(target_id) or self.reg.recs.get(rid)
         if r is None:
             return f"{html.escape(rid)} <span class='mute'>(not in this repository)</span>"
-        if target_id.startswith("CRY-NEW-"):
-            a = f"<code>{html.escape(rid)}</code>"
-        elif target_id in self.published_ids:
+        if target_id in self.published_ids:
             a = f"<a href='{html.escape(target_id)}.html'>{html.escape(rid)}</a>"
         else:
-            a = f"<a href='../one-map.html#{html.escape(target_id)}'>{html.escape(rid)}</a>"
+            a = f"<a href='../progress.html#{html.escape(target_id)}'>{html.escape(rid)}</a>"
         if not with_title:
             return a
         st = r.get("status", "")
@@ -667,8 +735,8 @@ class Pages:
             target_id = self.placeholders.get(rid, rid)
             if target_id in self.published_ids:
                 out.append(f"<a href='{target_id}.html'>{rid}</a>")
-            elif (target_id in self.reg.recs or rid in self.reg.recs) and not target_id.startswith("CRY-NEW-"):
-                out.append(f"<a href='../one-map.html#{target_id}'>{html.escape(rid)}</a>")
+            elif target_id in self.reg.recs or rid in self.reg.recs:
+                out.append(f"<a href='../progress.html#{target_id}'>{html.escape(rid)}</a>")
             else:
                 out.append(html.escape(rid))
             pos = m.end()
@@ -810,30 +878,44 @@ class Pages:
                        "notes for what was predicted and what failed.</p>")
         return "".join(out)
 
+    def tests_html(self, T):
+        if not T:
+            return ""
+        out = ["<h2>Tests</h2><ul class='plain'>"]
+        for rel, fn, line in T:
+            label = rel if fn == "(module)" else f"{rel}::{fn}"
+            out.append(f"<li><a href='{self.blob}/{html.escape(rel)}#L{line}'><code>{html.escape(label)}</code></a></li>")
+        out.append("</ul>")
+        return "".join(out)
+
     def putins_html(self, P):
-        if P["empty"]:
-            return ("<h2>What it rests on</h2><p class='mute'>The record names no premise tags and cites no "
-                    "put-in or adopted record.</p>")
         out = ["<h2>What it rests on</h2>"]
-        for label, ts in (("Premise tags of the record", P["record_tags"]),
-                          ("Premise tags of its Lean files (their <code>Rests on</code> line)", P["lean_tags"])):
-            if not ts:
-                continue
-            out.append(f"<p>{label}, as named in <a href='{self.blob}/docs/PREMISES.md'>PREMISES.md</a>:</p><ul class='plain'>")
-            for t, desc in ts:
-                t_clean = PUBLIC_TOWER_RE.sub(_map_tower, t)
-                desc_clean = self.public_words(desc)
-                if desc_clean:
-                    out.append(f"<li><code>{html.escape(t_clean)}</code>: {md_inline(desc_clean)}</li>")
-                else:
-                    out.append(f"<li><code>{html.escape(t_clean)}</code></li>")
-            out.append("</ul>")
-        if P["assumes"]:
-            out.append("<p>Assumes, as given:</p><ul class='plain'>"
-                       + "".join(f"<li>{self.rec_link(x)}</li>" for x in P["assumes"]) + "</ul>")
-        if P["putins"]:
-            out.append("<p>Put-in or adopted records it cites (assumed; each counted once in the ledger):</p>"
-                       "<ul class='plain'>" + "".join(f"<li>{self.rec_link(x)}</li>" for x in P["putins"]) + "</ul>")
+        if P["empty"]:
+            out.append("<p class='mute'>The record names no premise tags and cites no "
+                       "put-in or adopted record.</p>")
+        else:
+            for label, ts in (("Premise tags of the record", P["record_tags"]),
+                              ("Premise tags of its Lean files (their <code>Rests on</code> line)", P["lean_tags"])):
+                if not ts:
+                    continue
+                out.append(f"<p>{label}, as named in <a href='{self.blob}/docs/PREMISES.md'>PREMISES.md</a>:</p><ul class='plain'>")
+                for t, desc in ts:
+                    t_clean = PUBLIC_TOWER_RE.sub(_map_tower, t)
+                    desc_clean = self.public_words(desc)
+                    if desc_clean:
+                        out.append(f"<li><code>{html.escape(t_clean)}</code>: {md_inline(desc_clean)}</li>")
+                    else:
+                        out.append(f"<li><code>{html.escape(t_clean)}</code></li>")
+                out.append("</ul>")
+            if P["assumes"]:
+                out.append("<p>Assumes, as given:</p><ul class='plain'>"
+                           + "".join(f"<li>{self.rec_link(x)}</li>" for x in P["assumes"]) + "</ul>")
+            if P["putins"]:
+                out.append("<p>Put-in or adopted records it cites (assumed; each counted once in the ledger):</p>"
+                           "<ul class='plain'>" + "".join(f"<li>{self.rec_link(x)}</li>" for x in P["putins"]) + "</ul>")
+        if P.get("rested_on_by"):
+            out.append("<h3>Records that rest on it</h3><ul class='plain'>"
+                       + "".join(f"<li>{self.rec_link(x)}</li>" for x in P["rested_on_by"]) + "</ul>")
         return "".join(out)
 
     def html_page(self, d):
@@ -902,6 +984,7 @@ class Pages:
                 b.append("<h3>A published result reached</h3><ul class='plain'>" + "".join(th_items) + "</ul>")
         b.append(self.lean_html(d["lean"]))
         b.append(self.runs_html(d["runs"]))
+        b.append(self.tests_html(d["tests"]))
         b.append(self.putins_html(d["rests"]))
         if d["headlines"] or d["established"] or d["papers"]:
             b.append("<h2>Where the papers use it</h2><ul class='plain'>")
@@ -939,9 +1022,7 @@ class Pages:
         return self.page(page_title, html.escape(rid), "".join(b))
 
     def claim_page(self, r):
-        if r["id"].startswith("CRY-NEW-"):
-            return
-        if not is_new_map(r):
+        if r["id"] not in self.published_ids:
             self.old_map_stub(r["id"])
             return
         self._page_dropped = 0
@@ -956,8 +1037,8 @@ class Pages:
     def old_map_stub(self, rid):
         """An old-map record gets no page, but its published address stays alive: a stub forwarding to the record on
         the map (one-map.html#<ID>), with no text of the record."""
-        target = f"../one-map.html#{rid}"
-        canon = f"{self.pages_url}/one-map.html#{rid}"
+        target = f"../progress.html#{rid}"
+        canon = f"{self.pages_url}/progress.html#{rid}"
         if _SC is not None:
             body = _SC.redirect_stub_html(target, canon, rid, f"{rid} on Progress")
         else:
@@ -1046,6 +1127,8 @@ class Pages:
             json.dump(self.placeholders, f, indent=2, sort_keys=True)
             f.write("\n")
         for ph, target_id in sorted(self.placeholders.items()):
+            if ph == target_id or ph in self.published_ids:
+                continue
             canon = f"{self.pages_url}/claims/{target_id}.html"
             if _SC is not None:
                 body = _SC.redirect_stub_html(f"{target_id}.html", canon, f"{ph} -> {target_id}", f"{ph} -> {target_id}")
@@ -1242,7 +1325,7 @@ class Pages:
              f"<p>{len(new_recs)} current records (<code>crystal.jsonl</code>): "
              + ", ".join(f"{n} {html.escape(STATUS_LABEL.get(s, str(s)))}" for s, n in status.most_common())
              + f"; plus {len(self.established)} observations. Earlier records remain listed on "
-             "<a href='../one-map.html'>Progress</a>.</p>"]
+             "<a href='../progress.html'>Progress</a>.</p>"]
         jump, body, part = [], [], None
         part_idx = 0
         part_counts = collections.Counter()
@@ -1311,7 +1394,7 @@ class Pages:
             t = self.public_words(r.get("title", ""), track=False)
             t = t if len(t) <= 200 else t[:197].rsplit(" ", 1)[0] + " ..."
             target_id = self.placeholders.get(rid, rid)
-            cell = f"<code>{rid}</code>" if target_id.startswith("CRY-NEW-") else f"<a href='{target_id}.html'>{rid}</a>"
+            cell = f"<a href='{target_id}.html'>{rid}</a>" if target_id in self.published_ids else f"<a href='../progress.html#{target_id}'>{rid}</a>"
             out.append(f"<tr><td class='id'>{cell}</td>"
                        f"<td class='st'><span class='status s-{st}'>{html.escape(STATUS_LABEL.get(st, st))}</span></td>"
                        f"<td>{html.escape(t)}</td></tr>")
@@ -1320,6 +1403,9 @@ class Pages:
 
 
 def id_key(rid):
+    if rid.startswith("CRY-NEW-"):
+        n = rid[len("CRY-NEW-"):]
+        return ("CRY-NEW", int(n) if n.isdigit() else 0)
     p, _, n = rid.partition("-")
     return (p, int(n) if n.isdigit() else 0)
 

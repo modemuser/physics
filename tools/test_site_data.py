@@ -44,10 +44,14 @@ def check_sheets(site_dir: str) -> None:
     pdg_html = open(os.path.join(site_dir, "sheets", "pdg.html"), encoding="utf-8").read()
     assert "<h1>PDG particles sheet</h1>" in pdg_html
     assert "class='breadcrumb'" in pdg_html
-    # Every sheet in the Sheets section (excluding Overview) has both HTML and PDF, matching the sheets page doors
-    sheets_sec = dict((s[0], s[3]) for s in SITE_SECTIONS)["sheets"]
-    menu_sheet_hrefs = [href.removeprefix("sheets/") for k, _, href in sheets_sec if k != "sheets-index"]
-    assert menu_sheet_hrefs == ["cheatsheet-unskewed.html", "cheatsheet.html", "cheatsheet-big.html"], menu_sheet_hrefs
+    # Every table in the Tools section (Tables, One-page table, By subject, Machine view) has both HTML and PDF
+    tools_sec = dict((s[0], s[3]) for s in SITE_SECTIONS)["tools"]
+    menu_sheet_hrefs = [
+        href.removeprefix("sheets/")
+        for _k, _, href in tools_sec
+        if href.startswith("sheets/") and href != "sheets/index.html"
+    ]
+    assert set(menu_sheet_hrefs) == {"cheatsheet-unskewed.html", "cheatsheet.html", "cheatsheet-big.html"}, menu_sheet_hrefs
     for html_name in menu_sheet_hrefs:
         assert os.path.isfile(os.path.join(site_dir, "sheets", html_name)), html_name
         pdf_name = html_name.replace(".html", ".pdf")
@@ -59,7 +63,7 @@ def check_sheets(site_dir: str) -> None:
     sheets_idx = open(os.path.join(site_dir, "sheets", "index.html"), encoding="utf-8").read()
     doors_html = sheets_idx.split('<section class="doors">', 1)[1].split("</section>", 1)[0]
     door_html_links = re.findall(r'<div class="links"><a href="([^"]+\.html)">', doors_html)
-    assert door_html_links == menu_sheet_hrefs, (door_html_links, menu_sheet_hrefs)
+    assert set(door_html_links) == set(menu_sheet_hrefs), (door_html_links, menu_sheet_hrefs)
     for name in ("cheatsheet-unskewed.pdf", "machine.pdf", "views.pdf", "rotation.pdf"):
         if os.path.isfile(os.path.join(ROOT, "sheets", name)):
             assert os.path.isfile(os.path.join(site_dir, "sheets", name)), name
@@ -89,7 +93,7 @@ def check_sheets(site_dir: str) -> None:
         hc = open(os.path.join(site_dir, "sheets", "hypercube.html"), encoding="utf-8").read()
         assert SITE_TITLE in hc.split("</title>", 1)[0]
         assert "<nav class='sitenav'" in hc and "href='../index.html'" in hc
-        assert "hypercube.html" not in [href.removeprefix("sheets/") for _, _, href in sheets_sec]
+        assert "hypercube.html" not in [href.removeprefix("sheets/") for _, _, href in tools_sec]
         assert sheets_idx.count("href='hypercube.html'") + sheets_idx.count('href="hypercube.html"') == 1
         assert "class='breadcrumb'" in hc and "Hypercube" in hc
         assert 'class="quick-links"' not in open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
@@ -443,8 +447,17 @@ def check_claims_theme(site_dir: str) -> None:
     # old-map records get no page; their published address forwards to the record on the map
     for old_id in ("BOD-001", "CRY-025"):
         stub = open(os.path.join(site_dir, "claims", f"{old_id}.html"), encoding="utf-8").read()
-        assert f"url=../one-map.html#{old_id}" in stub, old_id
+        assert f"url=../progress.html#{old_id}" in stub, old_id
         assert "cite-box" not in stub and len(stub) < 1000, old_id
+
+
+def check_no_github_in_the_bar() -> None:
+    """The top bar names only the site's own sections: no GitHub link there; the repository is linked from About and
+    the footer (rule 11, 16 Dec: "I still see the GitHub link")."""
+    from site_common import SITE_NAV_EXTERNAL, site_nav
+    assert SITE_NAV_EXTERNAL == (), f"the top bar leaves the site: {SITE_NAV_EXTERNAL}"
+    bar = site_nav("read")
+    assert "github.com" not in bar and "GitHub" not in bar, "the top bar carries a GitHub link"
 
 
 def check_nav(site_dir: str) -> None:
@@ -457,27 +470,68 @@ def check_nav(site_dir: str) -> None:
     n, probs = check_site_nav(site_dir)
     assert n > 0, "no pages in site/"
     assert not probs, f"{len(probs)} menu problem(s), e.g. " + "; ".join(probs[:5])
-    # Map moved under Method; 6 top-level sections, 4 sub-menus without duplicates
+    # 5 top-level sections (Read, Method, Tools, Status, Claims); no working words in menu labels
     sec_keys = [s[0] for s in SITE_SECTIONS]
-    assert sec_keys == ["read", "method", "see", "sheets", "status", "claims"], sec_keys
-    sec_pages = {s[0]: [k for k, _, _ in s[3]] for s in SITE_SECTIONS}
-    assert sec_pages["method"] == ["method", "feynman", "made", "progress", "proofs"], sec_pages["method"]
-    assert sec_pages["sheets"] == ["sheets-index", "cheatsheet-unskewed", "cheatsheet", "cheatsheet-big"], sec_pages["sheets"]
-    assert sec_pages["status"] == ["status-index", "pdg", "iaea", "nist", "codata", "planck", "laws", "observations"], sec_pages["status"]
+    assert sec_keys == ["read", "method", "tools", "status", "claims"], sec_keys
+    sec_labels = {s[0]: s[1] for s in SITE_SECTIONS}
+    assert sec_labels == {
+        "read": "Read",
+        "method": "Method",
+        "tools": "Tools",
+        "status": "Status",
+        "claims": "Claims",
+    }, sec_labels
+    sec_pages = {s[0]: [lab for _, lab, _ in s[3]] for s in SITE_SECTIONS}
+    assert sec_pages["read"] == ["Note", "Letter", "Article", "Book", "Questions"], sec_pages["read"]
+    assert sec_pages["method"] == ["Method", "Proofs", "Progress", "How it was made"], sec_pages["method"]
+    assert sec_pages["tools"] == [
+        "Tables", "One-page table", "By subject", "Machine view",
+        "Feynman diagrams", "Holodeck", "Two stars",
+    ], sec_pages["tools"]
+    assert sec_pages["status"] == [
+        "Overview", "PDG", "IAEA", "NIST", "CODATA", "Planck", "Laws", "Observations",
+    ], sec_pages["status"]
+    assert sec_pages["claims"] == [], sec_pages["claims"]
+
+    working_menu_re = re.compile(r"\b(?:sheet|sheets|unskewed|big sheet|a3|crystal|one map)\b", re.I)
+    for sk, slab, _href, pages in SITE_SECTIONS:
+        assert not working_menu_re.search(slab), f"working word in section label {slab!r}"
+        for _pk, plab, _phref in pages:
+            assert not working_menu_re.search(plab), f"working word in page label {plab!r}"
+            if sk == "tools":
+                assert plab.lower() != "overview", "Tools landing page must be named Tables, not Overview"
+
+    # Every section's one-line purpose lives in site-words.tex and docs/SITE-NAV.md
+    from site_words import sw
+    for sk in sec_keys:
+        purpose = sw(f"nav.purpose_{sk}")
+        assert len(purpose.split()) >= 3, (sk, purpose)
+    nav_doc = open(os.path.join(ROOT, "docs", "SITE-NAV.md"), encoding="utf-8").read()
+    assert "how the framework is built and checked" in nav_doc.lower()
+    assert "how to use it" in nav_doc.lower()
+
     for old_map_red in (os.path.join(site_dir, "map", "index.html"), os.path.join(site_dir, "map.html")):
         assert os.path.isfile(old_map_red), f"missing redirect {old_map_red}"
-        assert "one-map.html" in open(old_map_red, encoding="utf-8").read(), old_map_red
+        assert "progress.html" in open(old_map_red, encoding="utf-8").read(), old_map_red
     # Claims index offers at most 6 top-level group jump choices (not the 100+ section wall)
     claims_idx = open(os.path.join(site_dir, "claims", "index.html"), encoding="utf-8").read()
     m_toc = re.search(r"<p class=['\"]claims-jump[^'\"]*['\"][^>]*>(.*?)</p>", claims_idx, re.S)
     assert m_toc, "claims/index.html missing compact .claims-jump group list"
     jump_links = re.findall(r"<a href='#([^']+)'>", m_toc.group(1))
     assert 4 <= len(jump_links) <= 6, jump_links
-    # the status pages' own sub-links are one secondary line under the title, not a second menu
-    for name in ("index", "iaea", "nist", "pdg", "codata", "planck", "laws", "observations"):
-        page = open(os.path.join(site_dir, "status", f"{name}.html"), encoding="utf-8").read()
-        assert page.count("<p class='subnav'>") == 1, name
-        assert page.index("<h1>") < page.index("<p class='subnav'>"), name
+    # Every section page puts the section line in a .subbar right after </header>, before the page title
+    for rel in (
+        "note.html", "book.html", "method.html", "progress.html", "proofs.html",
+        "feynman.html", "sheets/index.html", "sheets/cheatsheet-big.html",
+        "holodeck/index.html", "two_stars.html",
+        "status/index.html", "status/iaea.html", "status/nist.html", "status/pdg.html",
+        "status/codata.html", "status/planck.html", "status/laws.html", "status/observations.html",
+    ):
+        page = open(os.path.join(site_dir, rel), encoding="utf-8").read()
+        assert page.count("<p class='subnav'>") == 1, rel
+        h1_m = re.search(r"<h1[\s>]", page)
+        assert h1_m, f"{rel}: missing <h1>"
+        assert page.index("</header>") < page.index("<div class='subbar") < page.index("<p class='subnav'>") < h1_m.start(), rel
     site_css = open(os.path.join(site_dir, "site.css"), encoding="utf-8").read()
     for token in ("max-width: 480px", ".gh-ico", ".gh-lbl", ".wbtheme .wbt"):
         assert token in site_css, token
@@ -488,8 +542,8 @@ def check_nav(site_dir: str) -> None:
     # Rule 1 repeated-nav checks: 5+ top-bar/section-line links in <p> or <ul> fail; single body links pass
     with tempfile.TemporaryDirectory() as td:
         for rel in ("index.html", "note.html", "letter.html", "article.html", "book.html", "questions.html",
-                    "method.html", "feynman.html", "how-it-was-made.html", "two_stars.html", "one-map.html",
-                    "crystal.html", "crystal-old.html", "holodeck/index.html", "sheets/index.html",
+                    "method.html", "feynman.html", "how-it-was-made.html", "two_stars.html", "progress.html",
+                    "proofs.html", "proofs-old.html", "holodeck/index.html", "sheets/index.html",
                     "sheets/cheatsheet-unskewed.html", "sheets/cheatsheet.html", "sheets/cheatsheet-big.html",
                     "sheets/hypercube.html", "sheets/pdg.html", "sheets/nist.html",
                     "status/index.html", "status/pdg.html", "status/nist.html", "status/iaea.html",
@@ -501,13 +555,13 @@ def check_nav(site_dir: str) -> None:
         cache: dict[str, str] = {}
         bad_p = render_shell("Test", active="home", body=(
             "<p><a href='note.html'>Note</a> · <a href='letter.html'>Letter</a> · "
-            "<a href='article.html'>Article</a> · <a href='book.html'>Book</a> · <a href='one-map.html'>Map</a></p>"
+            "<a href='article.html'>Article</a> · <a href='book.html'>Book</a> · <a href='progress.html'>Progress</a></p>"
         ))
         assert any("Rule 1" in pr for pr in check_page(td, "index.html", bad_p, cache)), "expected <p> repeated nav to fail"
         bad_ul = render_shell("Test", active="home", body=(
             "<ul><li><a href='note.html'>Note</a></li><li><a href='letter.html'>Letter</a></li>"
             "<li><a href='article.html'>Article</a></li><li><a href='book.html'>Book</a></li>"
-            "<li><a href='one-map.html'>Map</a></li></ul>"
+            "<li><a href='progress.html'>Progress</a></li></ul>"
         ))
         assert any("Rule 1" in pr for pr in check_page(td, "index.html", bad_ul, cache)), "expected <ul> repeated nav to fail"
         good_body = render_shell("Test", active="home", body=(
@@ -534,8 +588,7 @@ def check_method(site_dir: str) -> None:
     note_txt = open(os.path.join(site_dir, "note.html"), encoding="utf-8").read()
     idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
     assert "href='method.html'" in note_txt
-    assert "<a href='method.html' aria-current='page'>Method</a> · <a href='feynman.html'>Feynman diagrams</a>" in txt
-    assert "href='one-map.html'>Progress</a> · <a href='crystal.html'>Proofs</a>" in txt
+    assert "<a href='method.html' aria-current='page'>Method</a> · <a href='proofs.html'>Proofs</a> · <a href='progress.html'>Progress</a> · <a href='how-it-was-made.html'>How it was made</a>" in txt
     assert "method.html#code" not in txt.split("</p>", 1)[0]
     assert "<section id=\"code\"" in txt
     method_sec = idx_txt.split('id="method"', 1)[1].split("</section>", 1)[0]
@@ -1028,31 +1081,186 @@ def check_paper_sheets_on_web(site_dir: str) -> None:
 
 
 def check_progress_and_proofs(site_dir: str) -> None:
-    """Item A: Method sub-menu has Progress and Proofs (no Map or Crystal), and no 'new map'/'old map' in site words."""
+    """Step X: Progress (progress.html) and Proofs (proofs.html, proofs-old.html) replace one-map/crystal pages; old URLs redirect."""
     from site_common import SITE_SECTIONS
 
     method_sec = dict((s[0], s[3]) for s in SITE_SECTIONS)["method"]
-    assert ("progress", "Progress", "one-map.html") in method_sec, method_sec
-    assert ("proofs", "Proofs", "crystal.html") in method_sec, method_sec
+    assert ("progress", "Progress", "progress.html") in method_sec, method_sec
+    assert ("proofs", "Proofs", "proofs.html") in method_sec, method_sec
     assert not any(k in ("map", "crystal") or lab in ("Map", "Crystal") for k, lab, _ in method_sec), method_sec
 
     method_html = open(os.path.join(site_dir, "method.html"), encoding="utf-8").read()
     subnav = method_html.split("<p class='subnav'>", 1)[1].split("</p>", 1)[0]
-    assert ">Progress</a>" in subnav and ">Proofs</a>" in subnav, subnav
+    assert "href='progress.html'>Progress</a>" in subnav and "href='proofs.html'>Proofs</a>" in subnav, subnav
     assert ">Map<" not in subnav and ">Crystal<" not in subnav, subnav
 
-    prog_html = open(os.path.join(site_dir, "one-map.html"), encoding="utf-8").read()
-    prog_head = prog_html.split("</title>", 1)[0]
-    assert "Progress" in prog_head and "<h1>Progress</h1>" in prog_html, "one-map.html must be titled Progress"
+    for new_name, title_word, h1_word in (
+        ("progress.html", "Progress", "Progress"),
+        ("proofs.html", "Proofs", "Proofs"),
+        ("proofs-old.html", "Top-down proofs", "Top-down proofs"),
+    ):
+        p = os.path.join(site_dir, new_name)
+        assert os.path.isfile(p), f"missing {p}"
+        txt = open(p, encoding="utf-8").read()
+        assert 'http-equiv="refresh"' not in txt and "http-equiv='refresh'" not in txt, f"{new_name} must not be a redirect"
+        head_t = txt.split("</title>", 1)[0]
+        assert title_word in head_t and f"<h1>{h1_word}</h1>" in txt, f"{new_name} must be titled {title_word}"
 
-    proofs_html = open(os.path.join(site_dir, "crystal.html"), encoding="utf-8").read()
-    proofs_head = proofs_html.split("</title>", 1)[0]
-    assert "Proofs" in proofs_head and "<h1>Proofs</h1>" in proofs_html, "crystal.html must be titled Proofs"
+    for old_name, tgt in (
+        ("one-map.html", "progress.html"),
+        ("crystal.html", "proofs.html"),
+        ("crystal-old.html", "proofs-old.html"),
+    ):
+        p = os.path.join(site_dir, old_name)
+        assert os.path.isfile(p), f"missing redirect stub {p}"
+        txt = open(p, encoding="utf-8").read()
+        assert "http-equiv='refresh'" in txt or 'http-equiv="refresh"' in txt, f"{old_name} must be a redirect"
+        assert tgt in txt, f"{old_name} must redirect to {tgt}"
+
+    proofs_html = open(os.path.join(site_dir, "proofs.html"), encoding="utf-8").read()
+    assert "href='proofs-old.html'" in proofs_html or 'href="proofs-old.html"' in proofs_html, "proofs.html must link to proofs-old.html"
+    assert "crystal-old.html" not in proofs_html, "proofs.html still links to crystal-old.html"
+
+    # No non-redirect page links to one-map.html, crystal.html, or crystal-old.html
+    old_href_re = re.compile(r"""href\s*=\s*['"][^'"]*(?:one-map|crystal|crystal-old)\.html(?:#[^'"]*)?['"]""", re.I)
+    for dp, _dns, fns in os.walk(site_dir):
+        for fn in sorted(fns):
+            if not fn.endswith(".html"):
+                continue
+            fp = os.path.join(dp, fn)
+            rel = os.path.relpath(fp, site_dir).replace(os.sep, "/")
+            if rel in ("one-map.html", "crystal.html", "crystal-old.html", "map.html", "map/index.html"):
+                continue
+            raw = open(fp, encoding="utf-8", errors="replace").read()
+            if "http-equiv='refresh'" in raw[:512] or 'http-equiv="refresh"' in raw[:512]:
+                continue
+            assert not old_href_re.search(raw), f"{rel} still links to retired page name: {old_href_re.search(raw).group(0)}"
 
     st_idx_txt = open(os.path.join(site_dir, "status", "index.html"), encoding="utf-8").read()
     assert not re.search(r"\b(?:new|old)[-\s]+map\b", st_idx_txt, re.I), "status/index.html still says new/old map"
     claims_intro = open(os.path.join(site_dir, "claims", "index.html"), encoding="utf-8").read().split("<h2", 1)[0]
     assert not re.search(r"\b(?:new|old)[-\s]+map\b", claims_intro, re.I), "claims/index.html intro still says new/old map"
+
+
+def check_progress_records_graph(site_dir: str) -> None:
+    """Step W: Progress little graph excludes archived records from archive date, matches current count at end, and draws timeline yellow lines."""
+    import base64
+    import gzip
+    import shutil
+    import subprocess
+
+    prog_path = os.path.join(site_dir, "progress.html")
+    raw = open(prog_path, encoding="utf-8").read()
+    m_b64 = re.search(r'const B64 = "([A-Za-z0-9+/=]+)";', raw)
+    assert m_b64, "missing B64 payload in progress.html"
+    D = json.loads(gzip.decompress(base64.b64decode(m_b64.group(1))).decode("utf-8"))
+
+    crystal_count = sum(
+        1 for line in open(os.path.join(ROOT, "registry", "results", "crystal.jsonl"), encoding="utf-8") if line.strip()
+    )
+
+    # Check both script structure and live execution via Node (no network/socket needed)
+    m_script = re.findall(r"<script>(.*?)</script>", raw, re.S)
+    assert m_script, "missing scripts in progress.html"
+    app_js = max(m_script, key=len)
+    node_bin = shutil.which("node")
+    assert node_bin, "node is required to evaluate progress.html chart script"
+
+    harness = r"""
+const fs = require('fs');
+const html = fs.readFileSync(process.argv[1], 'utf8');
+const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+const appJs = scripts.sort((a, b) => b.length - a.length)[0];
+const els = new Map();
+const drawOps = [];
+function makeCtx(id) {
+  return {
+    fillStyle: '', strokeStyle: '', lineWidth: 1, globalAlpha: 1, font: '', textBaseline: 'top',
+    setTransform() {}, clearRect() {}, beginPath() {}, moveTo() {}, lineTo() {}, closePath() {},
+    rect() {}, roundRect() {}, arc() {}, clip() {}, save() {}, restore() {}, setLineDash() {},
+    strokeRect() {}, stroke() {}, fill() {},
+    measureText(t) { return { width: String(t).length * 6 }; },
+    getImageData(x, y, w, h) { return { data: new Uint8ClampedArray(w * h * 4) }; },
+    putImageData() {},
+    fillRect(x, y, w, h) { if (id === 'chart') drawOps.push({ op: 'fillRect', x, y, w, h, fillStyle: this.fillStyle, alpha: this.globalAlpha }); },
+    fillText(t, x, y) { if (id === 'chart') drawOps.push({ op: 'fillText', text: String(t), x, y, fillStyle: this.fillStyle }); },
+  };
+}
+function makeEl(id) {
+  const el = {
+    id, style: {}, dataset: {}, children: [], value: '0', innerHTML: '', textContent: '', title: '',
+    clientWidth: 1200, offsetHeight: 40, width: 300, height: 52, scrollTop: 0, clientHeight: 54,
+    classList: { add(){}, remove(){}, toggle(){}, contains(){ return false; } },
+    setAttribute(){}, addEventListener(){}, remove(){}, appendChild(c){ this.children.push(c); return c; },
+    querySelector(){ return null; }, querySelectorAll(){ return []; },
+    getBoundingClientRect(){ return { left: 0, top: 0, width: 1200, height: 500 }; },
+    getContext(){ return makeCtx(id); },
+  };
+  return el;
+}
+function getEl(id) { if (!els.has(id)) els.set(id, makeEl(id)); return els.get(id); }
+const fakeDoc = {
+  documentElement: { getAttribute: () => 'dark' },
+  body: { className: 'z0', classList: { add(){}, remove(){}, toggle(){}, contains(){ return false; } }, insertAdjacentHTML(_p, h){ console.error('ERR:', h); } },
+  getElementById: getEl,
+  querySelector: () => null,
+  querySelectorAll: () => [],
+  addEventListener() {},
+  createElement: () => makeEl('dyn'),
+};
+global.window = global;
+global.addEventListener = () => {};
+global.innerWidth = 1280;
+global.innerHeight = 800;
+global.location = { hash: '', pathname: '/progress.html', search: '' };
+global.document = fakeDoc;
+global.localStorage = { getItem: () => null, setItem() {} };
+global.matchMedia = () => ({ matches: false, addEventListener() {} });
+global.getComputedStyle = () => ({ getPropertyValue: k => ({ '--focus': '#ffd84a', '--open': '#f0715f', '--muted': '#9aa3b2', '--ink': '#e7eaf0', '--proven': '#55b4d1', '--computed': '#3a93b0', '--putin': '#e0a13a', '--quiet': '#7f899a', '--faint': '#4a5361' }[k] || '#888888') });
+global.requestAnimationFrame = () => 0;
+global.cancelAnimationFrame = () => {};
+global.DecompressionStream = class { constructor() {} };
+global.Blob = class { constructor(parts) { this.buf = Buffer.from(parts[0]); } stream() { return { pipeThrough: () => this.buf }; } };
+global.Response = class { constructor(buf) { this.buf = buf; } async text() { return require('zlib').gunzipSync(this.buf).toString('utf8'); } };
+(async () => {
+  eval(appJs);
+  await new Promise(r => setTimeout(r, 80));
+  const om = window.__onemap;
+  const rulerHtml = getEl('ruler').innerHTML;
+  const eraMatches = [...rulerHtml.matchAll(/<i class="era" style="left:([\d.]+)%"/g)].map(m => parseFloat(m[1]));
+  console.log(JSON.stringify({
+    hasChartMeta: Boolean(om && om.chart),
+    chart: om && om.chart ? om.chart : null,
+    rulerEraPcts: eraMatches,
+    fillTexts: drawOps.filter(o => o.op === 'fillText'),
+    yellowRects: drawOps.filter(o => o.op === 'fillRect' && o.fillStyle === '#ffd84a' && o.h >= 50),
+  }));
+})();
+"""
+    proc = subprocess.run([node_bin, "-e", harness, prog_path], capture_output=True, text=True, check=True)
+    res = json.loads(proc.stdout.strip().splitlines()[-1])
+    assert res["hasChartMeta"], (
+        f"progress.html missing __onemap.chart metadata; label={res['fillTexts']!r} "
+        f"(total records before archive split in COUNTS = {len([r for r in D['R'] if not r.get('dm') and not r.get('gone')])})"
+    )
+    chart = res["chart"]
+    assert chart["lastTotal"] == crystal_count, (
+        f"little graph last-date total {chart['lastTotal']} != current map count {crystal_count}"
+    )
+    # Before Era 3 (archive start), old records counted; at Era 3 start, only unarchived current records count
+    era3_idx = next(i for i, f in enumerate(D["F"]) if f["e"] == 3)
+    assert chart["totals"][era3_idx - 1] > chart["totals"][era3_idx], (
+        f"archived records did not drop out at Era 3 frame {era3_idx}: "
+        f"{chart['totals'][era3_idx - 1]} -> {chart['totals'][era3_idx]}"
+    )
+    # Yellow vertical lines in #chart match #ruler's era yellow lines (same data, not typed)
+    ruler_xs = [round(p / 100.0 * 300.0, 2) for p in res["rulerEraPcts"]]
+    assert len(ruler_xs) >= 2, ruler_xs
+    assert len(chart["eraLines"]) == len(ruler_xs), (chart["eraLines"], ruler_xs)
+    for rx in ruler_xs:
+        assert any(abs(op["x"] + op["w"] / 2 - rx) <= 2.0 for op in res["yellowRects"]), (
+            f"missing yellow vertical line on #chart near x={rx}; got {res['yellowRects']}"
+        )
 
 
 def check_start_here_card(site_dir: str) -> None:
@@ -1209,6 +1417,64 @@ def check_laws_and_observations(site_dir: str) -> None:
     assert "not_evaded" not in obs_html and "Diamonds" not in obs_html
 
 
+def check_claim_pages_and_marks(site_dir: str) -> None:
+    """Step P: every \\mk and .wbmk id has a non-redirect /claims/<ID>.html page, .wbmk links there,
+    and claim pages include statement, public status, runs/tests, and rests-on / rested-on-by."""
+    mk_re = re.compile(r"\\mk\{([^{}]*)\}")
+    id_re = re.compile(r"\b(CRY-NEW-\d+|H-\d{3}|[A-Z]{2,4}-\d+)\b")
+    tex_ids: set[str] = set()
+    for pat in ("paper/*.tex", "paper/**/*.tex"):
+        for fp in glob.glob(os.path.join(ROOT, pat), recursive=True):
+            txt = open(fp, encoding="utf-8", errors="replace").read()
+            for m in mk_re.finditer(txt):
+                tex_ids.update(id_re.findall(m.group(1)))
+    assert len(tex_ids) > 1500, len(tex_ids)
+
+    missing: list[str] = []
+    redirects: list[str] = []
+    for rid in sorted(tex_ids):
+        p = os.path.join(site_dir, "claims", f"{rid}.html")
+        if not os.path.isfile(p):
+            missing.append(rid)
+            continue
+        html_txt = open(p, encoding="utf-8", errors="replace").read()
+        if "http-equiv='refresh'" in html_txt or 'http-equiv="refresh"' in html_txt:
+            redirects.append(rid)
+    assert not missing and not redirects, (
+        f"marked IDs missing/redirected: {len(missing)} missing ({missing[:5]}), "
+        f"{len(redirects)} redirect stubs ({redirects[:5]})"
+    )
+
+    wbmk_span_re = re.compile(r"<span class=[\"']wbmk[^\"']*[\"']>(.*?)</span>", re.S)
+    href_id_re = re.compile(r"""href=["']claims/(CRY-NEW-\d+|H-\d{3}|[A-Z]{2,4}-\d+)\.html["'][^>]*>\1</a>""")
+    bad_marks: list[tuple[str, str]] = []
+    for paper_rel in ("note.html", "letter.html", "article.html", "book.html"):
+        txt = open(os.path.join(site_dir, paper_rel), encoding="utf-8").read()
+        for m in wbmk_span_re.finditer(txt):
+            span = m.group(1)
+            if "progress.html#" in span:
+                bad_marks.append((paper_rel, span[:120]))
+                continue
+            raw = re.sub(r"<[^>]+>", "", span)
+            ids_in_span = id_re.findall(raw)
+            linked_ids = href_id_re.findall(span)
+            for rid in ids_in_span:
+                if rid not in linked_ids:
+                    bad_marks.append((paper_rel, f"unlinked {rid} in {span[:120]}"))
+    assert not bad_marks, f"{len(bad_marks)} bad .wbmk link(s), first 3: {bad_marks[:3]}"
+
+    # Representative content checks: CRY-NEW with runs+tests, old-map marked record, put-in with dependents
+    p_new = open(os.path.join(site_dir, "claims", "CRY-NEW-26.html"), encoding="utf-8").read()
+    for needle in ("<h2>Statement</h2>", "<h2>Runs</h2>", "lab notes", "<h2>Tests</h2>", "test_feynman_kac.py", "<h2>What it rests on</h2>"):
+        assert needle in p_new, f"CRY-NEW-26 missing {needle}"
+    p_bot = open(os.path.join(site_dir, "claims", "BOT-091.html"), encoding="utf-8").read()
+    for needle in ("<h2>Statement</h2>", "s-adopted'>adopted", "<h2>What it rests on</h2>"):
+        assert needle in p_bot, f"BOT-091 missing {needle}"
+    p_putin = open(os.path.join(site_dir, "claims", "CRY-026.html"), encoding="utf-8").read()
+    for needle in ("<h2>What it rests on</h2>", "<h3>Records that rest on it</h3>"):
+        assert needle in p_putin, f"CRY-026 missing {needle}"
+
+
 def main() -> int:
     site_dir = os.path.join(ROOT, "site")
     check_sheets(site_dir)
@@ -1223,8 +1489,11 @@ def main() -> int:
     check_book_mobile_overflow(site_dir)
     check_homepage_no_doubling(site_dir)
     check_claims_theme(site_dir)
+    check_no_github_in_the_bar()
     check_nav(site_dir)
     check_progress_and_proofs(site_dir)
+    check_progress_records_graph(site_dir)
+    check_claim_pages_and_marks(site_dir)
     check_cited(site_dir)
     check_scoreboard_contract(site_dir)
     check_scoreboard_live()

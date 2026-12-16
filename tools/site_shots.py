@@ -105,15 +105,15 @@ BATCH16_CAPTURES: tuple[tuple[str, str, str], ...] = (
     ("sheets-index", "sheets/index.html", "Sheets: 3 matching sheets and related links once"),
     ("sheets-unskewed", "sheets/cheatsheet-unskewed.html", "Sheets: unskewed HTML view beside PDF"),
     ("method-map", "method.html", "Method: sub-menu carrying Map and Crystal"),
-    ("one-map", "one-map.html", "Map: moved under Method"),
+    ("one-map", "progress.html", "Map: moved under Method"),
     ("koide-view", "holodeck/index.html#const-lepton-ratios/waves", "Koide view: MathJax delta = sigma_e sigma_o = 2/9 and subscripts"),
     ("pdg-mu-mass", "status/pdg.html#mu-MASS", "PDG mu MASS drill-down: matching dimensionless ratio and entry reference"),
 )
 
 BATCH17_CAPTURES: tuple[tuple[str, str, str], ...] = (
     ("method-subnav", "method.html", "Method: sub-menu with Progress and Proofs"),
-    ("progress", "one-map.html", "Progress: records through time"),
-    ("proofs", "crystal.html", "Proofs: Lean theorem graph"),
+    ("progress", "progress.html", "Progress: records through time"),
+    ("proofs", "proofs.html", "Proofs: Lean theorem graph"),
     ("status", "status/index.html", "Status: NIST glance and card with Lamb shift"),
     ("status-nist", "status/nist.html", "NIST: hydrogen Lamb shift, Hartree-Fock, and chart colours"),
     ("holodeck-tick", "holodeck/index.html#time/holon", "Holodeck: tick w at the holon"),
@@ -124,12 +124,12 @@ BATCH18_CAPTURES: tuple[tuple[str, str, str], ...] = (
     ("front-card", "index.html#start-here", "Front page: newcomer card to The theories on one map"),
     ("book-map", "book.html#the-theories-on-one-map", "Book: The theories on one map"),
     ("status", "status/index.html", "Status: overview and scoreboard glances"),
-    ("progress-est", "one-map.html#H-153", "Progress: established results (H-153 Chandrasekhar's limit)"),
+    ("progress-est", "progress.html#H-153", "Progress: established results (H-153 Chandrasekhar's limit)"),
 )
 
 BATCH19_CAPTURES: tuple[tuple[str, str, str], ...] = (
     ("book-overflow", "book.html#first-atom", "Book at 390 px: section 19.1 (formerly 482 px overflow)"),
-    ("progress-est", "one-map.html#H-174", "Progress: established results (H-174 Newton inverse-square limit)"),
+    ("progress-est", "progress.html#H-174", "Progress: established results (H-174 Newton inverse-square limit)"),
 )
 
 BATCH21_CAPTURES: tuple[tuple[str, str, str], ...] = (
@@ -145,6 +145,13 @@ BATCH22_CAPTURES: tuple[tuple[str, str, str], ...] = (
     ("obs-all", "status/observations.html", "Status Observations: all rows"),
     ("obs-not-evaded", "status/observations.html#state=not-evaded", "Status Observations: filtered to 5 no-go holds"),
     ("laws-screen", "status/laws.html#screen-figure", "Status Laws: holographic quasicrystal screen figure"),
+)
+
+BATCH23_CAPTURES: tuple[tuple[str, str, str], ...] = (
+    ("progress", "progress.html", "Progress: records through time and records graph"),
+    ("proofs", "proofs.html", "Proofs: Lean theorem graph"),
+    ("book", "book.html", "Book: second bar and claim marks"),
+    ("tools-tables", "sheets/index.html", "Tools: Tables overview"),
 )
 
 _SCROLL_DRILLDOWN_JS = (
@@ -705,10 +712,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--batch19", action="store_true", help="Capture Batch 19 (book 390 px overflow site, Progress established results)")
     ap.add_argument("--batch21", action="store_true", help="Capture Batch 21 (Laws and Observations glances and status pages)")
     ap.add_argument("--batch22", action="store_true", help="Capture Batch 22 (order, no doubling, filtered and unfiltered views)")
+    ap.add_argument("--batch23", action="store_true", help="Capture Batch 23 (Progress, Proofs, Book, Tools)")
+    ap.add_argument("--only", nargs="+", default=None, help="Filter captures by slug")
     ap.add_argument("--batch18", action="store_true", help="Capture Batch 18 (front newcomer card, The theories on one map, Status, Progress established)")
     a = ap.parse_args(argv)
     acts: dict[str, str] | None = None
-    if a.batch22:
+    if a.batch23:
+        caps, acts, title = BATCH23_CAPTURES, None, "Batch 23 screenshots"
+    elif a.batch22:
         caps, acts, title = BATCH22_CAPTURES, BATCH22_ACTIONS, "Batch 22 screenshots"
     elif a.batch21:
         caps, acts, title = BATCH21_CAPTURES, None, "Batch 21 screenshots"
@@ -730,6 +741,9 @@ def main(argv: list[str] | None = None) -> int:
         caps, title = BATCH12_HOLODECK_CAPTURES, "Batch 12 screenshots"
     else:
         caps, title = DEFAULT_HOLODECK_CAPTURES, "Batch 11 screenshots"
+    if a.only:
+        want = set(a.only)
+        caps = tuple(c for c in caps if c[0] in want)
     run_captures(
         site_dir=os.path.abspath(a.site),
         out_dir=os.path.abspath(a.out),

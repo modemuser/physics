@@ -7,7 +7,7 @@ Enforces Rules 1-9 against SITE_HOME, SITE_SECTIONS and SITE_NAV_EXTERNAL in too
   3. Section pages carry an identical <p class='subnav'> matching SITE_SECTIONS, right page marked aria-current.
   4. Item pages carry <p class='breadcrumb'> (Section > ... > This page), every part but the last a link.
   5. BFS from index.html reaches every non-redirect page within 2 clicks (section/index) or 3 clicks (item).
-  7. Only GitHub leaves the site in bar/lines (class 'external', rel='noopener', mark); CSS marks external body links.
+  7. No link leaves the site from the bar or a section line (SITE_NAV_EXTERNAL is empty); CSS marks external body links.
   9. At most 7 sections in the bar and 9 pages in a section line.
 
     python3 tools/check_site_nav.py [--site site]      exit 1 and a list of problems if any check fails
@@ -15,13 +15,25 @@ Enforces Rules 1-9 against SITE_HOME, SITE_SECTIONS and SITE_NAV_EXTERNAL in too
 from __future__ import annotations
 
 import argparse
+import base64
 import collections
+import functools
 import html
 from html.parser import HTMLParser
+import http.server
+import json
 import os
 import posixpath
 import re
+import socket
+import socketserver
+import struct
+import subprocess
 import sys
+import tempfile
+import time
+import urllib.parse
+import urllib.request
 
 sys.dont_write_bytecode = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -48,6 +60,10 @@ META_REFRESH_URL_RE = re.compile(
 )
 BAR_RE = re.compile(
     r"<header class=['\"]sitebar(?: fixed)?['\"]><nav class=['\"]sitenav['\"] aria-label=['\"]Site['\"]>(.*?)</nav></header>",
+    re.S,
+)
+SUBBAR_AFTER_BAR_RE = re.compile(
+    r"^\s*<div class=['\"]subbar(?: fixed)?['\"]><div class=['\"]subbar-in['\"]><p class=['\"]subnav['\"]>",
     re.S,
 )
 NAV_TAG_RE = re.compile(r"<nav\b", re.I)
@@ -287,6 +303,7 @@ def check_page(
     is_home = rel == SITE_HOME[2]
     is_empty_section_index = sec_row is not None and len(sec_row[3]) == 0 and rel == sec_row[2]
 
+    m_bar = BAR_RE.search(text)
     if is_home or is_empty_section_index:
         if subnavs:
             probs.append(f"{rel}: should not have a section line (found {len(subnavs)})")
@@ -298,6 +315,8 @@ def check_page(
         assert sec_row is not None
         if crumbs:
             probs.append(f"{rel}: section page should not have a breadcrumb")
+        if m_bar is None or not SUBBAR_AFTER_BAR_RE.match(text[m_bar.end():]):
+            probs.append(f"{rel}: section line is not a second bar (.subbar) directly after </header>")
         if len(subnavs) != 1:
             probs.append(f"{rel}: section page needs exactly 1 subnav (found {len(subnavs)})")
         else:
@@ -515,14 +534,145 @@ def check_site_nav(site_dir: str) -> tuple[int, list[str]]:
     return len(pages), probs
 
 
+CHROME_BIN = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+
+
+def _section_page_list(site_dir: str) -> list[str]:
+    out: list[str] = []
+    for _sk, _sl, _idx, pages in SITE_SECTIONS:
+        for _pk, _pl, href in pages:
+            p = href.split("#", 1)[0]
+            if os.path.isfile(os.path.join(site_dir, p)) and p not in out:
+                out.append(p)
+    return out
+
+
+def measure_second_bar_browser(site_dir: str) -> tuple[dict[str, dict], list[str]]:
+    """Measure header.sitebar and .subbar geometry on every section page in headless Chrome."""
+    if not os.path.isfile(CHROME_BIN):
+        return {}, [f"Chrome not found at {CHROME_BIN}"]
+    from site_shots import _CDPClient, _QuietHandler, _ThreadingHTTPServer
+
+    def _free_port() -> int:
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+            s.bind(("127.0.0.1", 0))
+            return int(s.getsockname()[1])
+
+    pages = _section_page_list(site_dir)
+    if not pages:
+        return {}, ["no section pages found in site/"]
+
+    abs_site = os.path.abspath(site_dir)
+    handler = functools.partial(_QuietHandler, directory=abs_site)
+    srv = _ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    http_port = srv.server_address[1]
+    import threading
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+
+    debug_port = _free_port()
+    user_dir = tempfile.mkdtemp(prefix="site-nav-cdp-")
+    cmd = [
+        CHROME_BIN, "--headless=new", "--disable-gpu", "--no-sandbox", "--no-first-run",
+        "--no-default-browser-check", f"--remote-debugging-port={debug_port}",
+        f"--user-data-dir={user_dir}", "about:blank",
+    ]
+    proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    cdp = None
+    measured: dict[str, dict] = {}
+    probs: list[str] = []
+    try:
+        deadline = time.time() + 15.0
+        ws_url = ""
+        while time.time() < deadline:
+            try:
+                with urllib.request.urlopen(f"http://127.0.0.1:{debug_port}/json", timeout=1) as resp:
+                    targets = json.loads(resp.read().decode("utf-8"))
+                    page_targets = [t for t in targets if t.get("type") == "page" and t.get("webSocketDebuggerUrl")]
+                    if page_targets:
+                        ws_url = page_targets[0]["webSocketDebuggerUrl"]
+                        break
+            except Exception:
+                time.sleep(0.1)
+        if not ws_url:
+            return {}, ["timed out connecting to headless Chrome CDP"]
+        cdp = _CDPClient(ws_url)
+        cdp.call("Page.enable")
+        cdp.call("Emulation.setDeviceMetricsOverride", {"width": 1280, "height": 800, "deviceScaleFactor": 2, "mobile": False})
+        expr = (
+            "(function(){"
+            "var b=document.querySelector('header.sitebar');"
+            "var sb=document.querySelector('.subbar');"
+            "var sn=document.querySelector('.subnav');"
+            "var rb=b?b.getBoundingClientRect():null;"
+            "var rsb=sb?sb.getBoundingClientRect():null;"
+            "var rsn=sn?sn.getBoundingClientRect():null;"
+            "return {"
+            "hasSubbar:Boolean(sb),"
+            "sitebar:rb?{top:rb.top,bottom:rb.bottom,height:rb.height,left:rb.left,width:rb.width}:null,"
+            "subbar:rsb?{top:rsb.top,bottom:rsb.bottom,height:rsb.height,left:rsb.left,width:rsb.width}:null,"
+            "subnav:rsn?{top:rsn.top,bottom:rsn.bottom,height:rsn.height,left:rsn.left,width:rsn.width}:null"
+            "};})()"
+        )
+        for rel in pages:
+            url = f"http://127.0.0.1:{http_port}/{rel}"
+            cdp.call("Page.navigate", {"url": url})
+            t_end = time.time() + 8.0
+            while time.time() < t_end:
+                st = cdp.call("Runtime.evaluate", {"expression": "document.readyState", "returnByValue": True}).get("result", {}).get("value")
+                if st == "complete":
+                    break
+                time.sleep(0.05)
+            time.sleep(0.15)
+            m = cdp.call("Runtime.evaluate", {"expression": expr, "returnByValue": True}).get("result", {}).get("value", {})
+            measured[rel] = m
+            sb = m.get("sitebar")
+            sub = m.get("subbar")
+            sn = m.get("subnav")
+            if not m.get("hasSubbar") or not sub:
+                sn_info = f" (subnav top={sn['top']:.1f} height={sn['height']:.1f})" if sn else " (no .subnav)"
+                probs.append(f"{rel}: missing .subbar second bar{sn_info}")
+                continue
+            if not sb:
+                probs.append(f"{rel}: missing header.sitebar")
+                continue
+            if abs(sub["top"] - sb["bottom"]) > 1.0:
+                probs.append(f"{rel}: .subbar top {sub['top']:.1f} != header.sitebar bottom {sb['bottom']:.1f}")
+            if abs(sub["left"] - sb["left"]) > 1.0 or abs(sub["width"] - sb["width"]) > 1.0:
+                probs.append(f"{rel}: .subbar box ({sub['left']:.1f}, w={sub['width']:.1f}) != sitebar ({sb['left']:.1f}, w={sb['width']:.1f})")
+    finally:
+        if cdp is not None:
+            cdp.close()
+        proc.terminate()
+        try:
+            proc.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            proc.kill()
+        srv.shutdown()
+        srv.server_close()
+        import shutil
+        shutil.rmtree(user_dir, ignore_errors=True)
+
+    heights = [round(v["subbar"]["height"], 2) for v in measured.values() if v.get("subbar")]
+    if heights and (max(heights) - min(heights) > 1.0):
+        probs.append(f"inconsistent .subbar heights across section pages: min={min(heights)} max={max(heights)}")
+    return measured, probs
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--site", default=os.path.join(ROOT, "site"))
+    ap.add_argument("--no-browser", action="store_true", help="Skip headless Chrome second-bar geometry measurement")
     a = ap.parse_args(argv)
     n, probs = check_site_nav(a.site)
     if n == 0:
         print("check_site_nav: no pages found; build the site first (tools/build_site.sh)")
         return 1
+    browser_summary = ""
+    if not a.no_browser and os.path.isfile(CHROME_BIN):
+        measured, bprobs = measure_second_bar_browser(a.site)
+        probs.extend(bprobs)
+        heights = sorted({round(v["subbar"]["height"], 1) for v in measured.values() if v.get("subbar")})
+        browser_summary = f" Browser check: {len(measured)} section pages, .subbar height={heights}."
     if probs:
         print(f"check_site_nav: {len(probs)} problem(s) in {n} pages:")
         for p in probs[:80]:
@@ -532,7 +682,8 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     print(
         f"check_site_nav: {n} pages pass Rules 1-9 "
-        "(one bar, uniform section lines, breadcrumbs on items, external marks, reachable from index)."
+        "(one bar, uniform second bar, breadcrumbs on items, external marks, reachable from index)."
+        + browser_summary
     )
     return 0
 

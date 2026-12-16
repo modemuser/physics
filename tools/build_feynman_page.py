@@ -317,7 +317,6 @@ def build(site_dir: str) -> str:
     body = f"""
 <header class="hero">
   <h1>{sw_html('fd.title')}</h1>
-  {section_line('method', 'feynman', prefix='')}
   <p class="lead">{sw_html('fd.lead')}</p>
   <p class="meta-line">{sw_html('fd.meta')} ({_code(FEYNMAN_REL)})</p>
 </header>
@@ -362,7 +361,14 @@ def build(site_dir: str) -> str:
 </ul>
 </section>
 """
-    page = render_shell(sw("fd.title"), active=nav_section_for("feynman.html"), body=body, narrow=False, mathjax=True)
+    page = render_shell(
+        sw("fd.title"),
+        active=nav_section_for("feynman.html"),
+        body=body,
+        narrow=False,
+        mathjax=True,
+        subbar=section_line("tools", "feynman", prefix=""),
+    )
     os.makedirs(site_dir, exist_ok=True)
     path = os.path.join(site_dir, "feynman.html")
     with open(path, "w", encoding="utf-8") as f:

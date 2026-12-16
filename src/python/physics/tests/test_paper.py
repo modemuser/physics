@@ -429,7 +429,7 @@ LETTER_GROUPS: dict[str, tuple[str, ...]] = {
                                     "particles", "paper"),
     "The mixing": ("angular_momentum", "pmns_guesses", "mixing", "mixing_broken", "pmns_tick", "est_generations"),
     "The couplings": ("two_ticks", "layers_sheet", "seesaw", "hydrogen", "modem", "alpha_from_the_hinge",
-                      "screening_targets"),
+                      "screening_targets", "reading_point"),
     "The gauge fields": ("est_gauge", "condensate", "ring_heavy", "ring_scale"),
     "The magnetic anomalies": ("anomalous_moment",),
     "The strong force and collisions": ("collision_labels", "collision_targets", "est_particles",

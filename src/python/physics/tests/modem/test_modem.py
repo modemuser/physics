@@ -14,6 +14,7 @@ from physics.data import codata
 from physics.e8 import ROOTS
 from physics.machine.tick import day_sum, rings
 from physics.tests.targets import expected_failure
+from physics.modem.reading_point import reading_point
 
 SLOW: list[str] = []          # carrier days, observer and focus limits: 2 to 6 s, back in the default run (run 2445)
 
@@ -202,19 +203,19 @@ def test_the_fine_structure_constant_through_the_modem() -> None:
     import math
     from fractions import Fraction as F
     from physics.modem import projection as P
-    assert P.weak_mixing(F(-1, 4)) == F(15, 64) and P.weak_coupling() == F(1, 30) and P.body() == 120
-    assert P.fine_structure(F(-1, 4)) == F(1, 128)
+    assert P.weak_mixing(reading_point()) == F(15, 64) and P.weak_coupling() == F(1, 30) and P.body() == 120
+    assert P.fine_structure(reading_point()) == F(1, 128)
     assert P.fine_structure(F(-1, 3)) == F(1, 135) and P.weak_mixing(F(-1, 3)) == F(2, 9)
     assert 1 / P.fine_structure(F(0)) == 120
     h = P.from_counts(15, 9)                      # the hinge (5/8, 3/8) as counts of a day of 24
     assert P.fine_structure(h.u) == F(1, 128)
-    assert abs(1 / float(P.fine_structure(F(-1, 4))) - 120 * math.cosh(h.phi) ** 2) < 1e-9
+    assert abs(1 / float(P.fine_structure(reading_point())) - 120 * math.cosh(h.phi) ** 2) < 1e-9
     alpha_0 = codata.value("fine-structure constant")[0]
     from physics.data import pdg
     inverse_alpha_z = pdg.review("inverse_alpha_msbar_mz_2022").value    # MS-bar, (93.4) of the 2024 Review
     z, zero = P.hinge_of_fine_structure(1 / inverse_alpha_z), P.hinge_of_fine_structure(alpha_0)
     assert abs(z.u2 - 0.062141) < 1e-6 and abs(zero.u2 - 0.124318) < 1e-6      # 1/16 and 1/8 are 0.6 per cent away in u^2
-    assert abs(1 / float(P.fine_structure(F(-1, 4))) / inverse_alpha_z - 1) < 4e-4  # 128 against the MS-bar 1/alpha(M_Z) (0.04 per cent)
+    assert abs(1 / float(P.fine_structure(reading_point())) / inverse_alpha_z - 1) < 4e-4  # 128 against the MS-bar 1/alpha(M_Z) (0.04 per cent)
 
 
 def test_the_screening_of_the_charge_by_pairs() -> None:
@@ -247,7 +248,7 @@ def _where_the_machines_coupling_is_seen() -> tuple[float, float]:
     mz, alpha_s = gev("S044"), float(M.review_row("alpha_s_mz")["value"])
     pairs = [(gev("S003"), 1.0), (gev("S004"), 1.0), (gev("S035"), 1.0), (gev("Q007"), 4 / 3)]
     had = lambda E: 0.0276 + S.free_quark_running(E, mz, 11 / 3, a0, alpha_s)
-    machine = float(1 / P.fine_structure(Fraction(-1, 4)))
+    machine = float(1 / P.fine_structure(reading_point()))
     E = S.energy_where(machine, a0, pairs, had, 50.0, 2000.0)
     return machine, E, S.coupling_seen(E, a0, pairs, had(E))
 
@@ -386,7 +387,7 @@ def test_gravity_is_the_charge_halved_once_per_tick_of_the_year() -> None:
     gravity's 0.49 per cent together)."""
     from physics.data import codata
     from physics.modem import projection as P
-    hinge = Fraction(-1, 4)
+    hinge = reading_point()
     aG = P.gravitational_coupling(hinge)
     assert aG == P.fine_structure(hinge) / 2 ** P.body() == Fraction(1, 2 ** 127)
     world_aG = (codata.value("Newtonian constant of gravitation over h-bar c")[0]

@@ -16,6 +16,7 @@ from physics.modem import momentum as Mm
 from physics.modem.places import Places
 from physics.tests.modem.test_light import ROOTS, _ROW, _W, energy
 from physics.tests.targets import expected_failure, run_module
+from physics.modem.reading_point import reading_point
 
 
 def _bits(a, n):
@@ -322,7 +323,7 @@ def test_owed_G_equal_one_in_the_holons_counts() -> None:
     (that the counts give the world's ratio is the target below). A lead with no mechanism: 1/alpha_G = 2^126.993,
     half a per cent from 2^127."""
     from physics.modem import projection
-    alpha = projection.fine_structure(Fraction(-1, 4))
+    alpha = projection.fine_structure(reading_point())
     m2 = {}
     for a in ROOTS:
         ev, od = F.sides(a)
@@ -364,7 +365,7 @@ def test_G_looking_down_the_pi_free_coupling_is_a_power_of_two() -> None:
     gaps = {k: off(f * alpha_G) for k, f in forms.items()}
     assert gaps["1"] < 0.01 and all(g > 0.33 for k, g in gaps.items() if k != "1"), gaps
     assert round(math.log2(1 / alpha_G)) == 127
-    a_holon = projection.fine_structure(Fraction(-1, 4))
+    a_holon = projection.fine_structure(reading_point())
     assert a_holon == Fraction(1, 2 ** 7) and 127 == 7 + 4 * 30
     assert abs(alpha_G * 2 ** 127 - 1.0049) < 1e-4
     assert abs(codata.value("fine-structure constant")[0] * 128 - 0.9341) < 1e-4
@@ -382,7 +383,7 @@ def _gravity_over_charge() -> tuple[float, float, float]:
     world = G_over * m_p ** 2 / codata.value("fine-structure constant")[0]
     from physics.nuclei import seesaws
     ev, od = F.sides(seesaws.proton(frozenset({0, 1})))                              # the proton's sides
-    counts = float(Fraction(4 * ev * od) / projection.fine_structure(Fraction(-1, 4)))
+    counts = float(Fraction(4 * ev * od) / projection.fine_structure(reading_point()))
     return counts, world, world * s_over / G_over
 
 

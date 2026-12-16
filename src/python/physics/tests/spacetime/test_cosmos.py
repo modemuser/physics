@@ -10,6 +10,7 @@ from physics.modem import projection as P
 from physics.spacetime import cosmos
 from physics.data import planck as C
 from physics.tests.targets import expected_failure, run_module
+from physics.modem.reading_point import reading_point
 
 KMS_MPC = 1000 / C.mpc()        # 1 km/s/Mpc in 1/s
 
@@ -27,7 +28,7 @@ def _alpha_G() -> float:
 def _h_machine() -> float:
     """H0 in km/s/Mpc from 1920 and the machine's alpha_G = 2^-127 at the hinge"""
     G, mp, c, _ = _consts()
-    return cosmos.hubble(P.gravitational_coupling(Fraction(-1, 4)), G, mp, c) / KMS_MPC
+    return cosmos.hubble(P.gravitational_coupling(reading_point()), G, mp, c) / KMS_MPC
 
 
 def test_how_tightly_the_data_pin_1920() -> None:

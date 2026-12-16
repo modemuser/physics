@@ -764,13 +764,13 @@ def _outputs() -> dict[str, Callable[[], float]]:
     from physics.nuclei import few_body
     from physics.nuclei import chart as nu
     from physics.modem import projection
-    from fractions import Fraction
+    from physics.modem.reading_point import reading_point
     return {
         "walk scale": lambda: few_body.walk_scale(few_body.nucleon_rest_energy())[0],
         "helium-4 pull": lambda: spin_isospin.touching(4, 2)["total"],
         "pull a pair, triton": lambda: spin_isospin.pull_per_pair(3, 1),
         "chart, carbon-12": lambda: nu.binding(6, 6),
-        "fine structure at the hinge": lambda: float(projection.fine_structure(Fraction(-1, 4))),
+        "fine structure at the hinge": lambda: float(projection.fine_structure(reading_point())),
         "strong coupling": lambda: float(projection.strong_coupling()),
     }
 

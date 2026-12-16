@@ -23,6 +23,7 @@ from physics.machine.tick import DAY
 from physics.particles import anomalous_moment as A
 from physics.particles import feynman
 from physics.tests.targets import expected_failure, run_module
+from physics.modem.reading_point import reading_point
 
 
 # ------------------------------------------------------------------------------------------------ the constructions
@@ -320,7 +321,7 @@ def _a_e_reason() -> str:
     a_e = codata.value("electron mag. mom. anomaly")[0]
     return (f"through the modem's read-out at one loop {_times([_modem_a_e()], a_e)} the measured anomaly; through two "
             f"loops on the discrete day {_times(_two_loops(_alpha()), a_e)} on the five e "
-            f"({_times(_two_loops(float(fine_structure(Fraction(-1, 4)))), a_e)} with the hinge's 1/128)")
+            f"({_times(_two_loops(float(fine_structure(reading_point()))), a_e)} with the hinge's 1/128)")
 
 
 def _a_mu_reason() -> str:

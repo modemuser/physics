@@ -23,6 +23,7 @@ from physics.particles import pdg_views as pdg
 from physics.spacetime import gravity
 from physics.data import planck as cosmic
 from physics.thermo import information
+from physics.modem.reading_point import reading_point
 
 
 def cv(name: str) -> float:
@@ -42,7 +43,7 @@ HBAR, C, KB, H = cv("reduced Planck constant"), cv("speed of light in vacuum"), 
 E_CH, EPS0, G_N = cv("elementary charge"), cv("vacuum electric permittivity"), cv("Newtonian constant of gravitation")
 M_E, M_P = cv("electron mass"), cv("proton mass")
 ALPHA_EM = cv("fine-structure constant")
-HINGE = Fraction(-1, 4)
+HINGE = reading_point()
 # the whole-count chronons used below: (E_e, E_o) with m^2 = 4 E_e E_o a square
 CHRONONS = [(4, 1), (9, 1), (16, 1), (25, 4), (9, 4)]
 

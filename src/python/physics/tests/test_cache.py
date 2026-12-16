@@ -211,7 +211,7 @@ SAMPLE_CALLS: dict[tuple[str, str], Callable[[Any], Any]] = {
     ("modem/screen/reflect.py", "elastic"): lambda fn: _call_with_roots(fn, 2),
     ("modem/screen/reflect.py", "sides"): lambda fn: _call_with_roots(fn, 1),
     ("modem/screen/reflect.py", "seesaw_kept"): lambda fn: _call_with_roots(fn, 2),
-    ("machine/tick.py", "_powers_of"): lambda fn: fn((4, 2, 3, 5, 1, 6, 7, 8, 0)),
+    ("modem/readout.py", "_powers_of"): lambda fn: fn((4, 2, 3, 5, 1, 6, 7, 8, 0)),
     ("modem/translation/trinification.py", "_quad_symmetries"): lambda fn: fn((0, 1, 2, 3)),
     ("modem/translation/angular_momentum.py", "_basis_bracket"): lambda fn: fn(0, 1),
     ("modem/demodulation/durations.py", "_link_map_cached"): lambda fn: fn(4, 1, "forward then mirror"),

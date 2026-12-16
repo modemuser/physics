@@ -191,16 +191,16 @@ def _make_defaults() -> dict[str, Setting]:
         Setting(
             name="chronons_meeting",
             value="annihilate",
-            meaning="The meeting, the only way back from space-time into the machine (machine.chronon, run 2416): two chronons alone at one place; 'annihilate' (exact opposites leave together, the raster's light rule, CRY-1824) or 'fuse' (also two whose sum is a root of one wave become one, CRY-973) or 'reflect' (also, when exactly one elastic hand-over exists, the two exchange a root and stay the particles they were: light reflected off a body, modem.screen.reflect, run 2446; and opposites radiate as two lights, run 2448) or 'recoil' (opposites radiate; and when exactly one hand-over keeps both sides of the pair's seesaw, energy and momentum, it is applied: a recoil when it moves energy between the two, run 2449). (the old chronons of run 2411, retired 14 Dec, had only 'annihilate')",
+            meaning="The meeting, the only way back from space-time into the machine (modem.screen.chronons, run 2416): two chronons alone at one place; 'annihilate' (exact opposites leave together, the raster's light rule, CRY-1824) or 'fuse' (also two whose sum is a root of one wave become one, CRY-973) or 'reflect' (also, when exactly one elastic hand-over exists, the two exchange a root and stay the particles they were: light reflected off a body, modem.screen.reflect, run 2446; and opposites radiate as two lights, run 2448) or 'recoil' (opposites radiate; and when exactly one hand-over keeps both sides of the pair's seesaw, energy and momentum, it is applied: a recoil when it moves energy between the two, run 2449). (the old chronons of run 2411, retired 14 Dec, had only 'annihilate')",
             kind="put in",
-            used_by=("machine.chronon.Chronons",),
+            used_by=("modem.screen.chronons.Chronons",),
         ),
         Setting(
             name="meeting_rules",
             value="put in",
             meaning="Which meetings the engines run (run 2731): 'put in' (the raster's mode its caller sets: True, 'light', 'fuse', 'pass', 'pass_both', 'fuse_both'; the chronons' chronons_meeting; the modem's merge of places at one point) or 'found' (runs 2725 to 2728: two bare opposite chronons alone at one place become the two lights of modem.screen.photon.meet, the W pair in opposite phase carrying the pair's root as polarisation, e = the raster's sign; two such lights meeting give the pair back; every other two pass; nothing ends and no places merge)",
             kind="put in",
-            used_by=("modem.screen.raster.Raster", "machine.chronon.Chronons", "modem.screen.places.Places"),
+            used_by=("modem.screen.raster.Raster", "modem.screen.chronons.Chronons", "modem.screen.places.Places"),
         ),
         Setting(
             name="place_merge",
@@ -1349,6 +1349,25 @@ def _make_defaults() -> dict[str, Setting]:
             used_by=("observer.quantum.gravity_entangles.turn_in_clock",),
         ),
         Setting(
+            name="bit_reading",
+            value="whole",
+            meaning="How the bit g_t = <w^t alpha, theta> is read as a step on the links (run 2768, CRY-NEW-556; a setting since "
+                    "run 2770): 'whole', v = g (tau^2 = 1 - g^2 = -3 on the 60's size-two tick; one link a step red on the 60, "
+                    "run 2767); 'cosine', the cosine of the angle between the chronon and the reader theta, h = <w^t alpha, "
+                    "theta>/<theta, theta> = g/2 in {0, +-1/2, +-1} (every root has norm 2), so 1 = <alpha, alpha>/2 = h^2 + "
+                    "tau^2 on every tick, tau^2 in {1, 3/4, 0}, and one link a step holds per tick and over every window; "
+                    "'sign', v = sgn g. The cosine is a candidate ansatz, not taken (run 2770): as the default it turns at least 22 "
+                    "tests red in 14 modules, among them the CPT targets of the places and of radiation, the four holons "
+                    "at rest and the places' meetings, whose set-ups are in whole links; its cost: alpha is no longer the "
+                    "share of own time, sum_t tau_t = E + (sqrt3/2)(Q - s)",
+            kind="interpretation",
+            to_find="what forces the bit's unit: whole (the reflection's integer, the stack's level jump) or the reader's "
+                    "half-norm <theta, theta>/2 (the cosine, which reaches one link a step); and whether the places' laws "
+                    "(CPT, meetings, the holons at rest) hold under the cosine with their set-ups at twice the links",
+            used_by=("modem.screen.places.Places", "modem.stack.bit_readings.velocity",
+                     "modem.stack.size_two.link_path", "modem.stack.size_two.line_excess"),
+        ),
+        Setting(
             name="turn_inside_each_possibility",
             value="each possibility",
             meaning="QUA-038 (old map): a body's turn follows the clock inside each possibility of the grid, the table of "
@@ -1368,7 +1387,7 @@ def _make_defaults() -> dict[str, Setting]:
                     "taken back, c' = s_theta W, E8's own Coxeter element (the same three clocks multiplied, no steady "
                     "part; run 2597, tests/machine/test_two_coxeter_elements)",
             kind="interpretation",
-            used_by=("machine.tick.tick_matrix", "machine.tick.stack_level_after"),
+            used_by=("machine.tick.tick_matrix", "modem.stack.levels.stack_level_after"),
         ),
         Setting(
             name="echo_surface",

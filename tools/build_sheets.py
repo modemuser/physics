@@ -76,7 +76,7 @@ def tag_html(src: str, claims_prefix: str = "../") -> str:
 
 
 def tables_crumb(current: str) -> str:
-    """An item page under Tables (the three sheets, the PDG sheet): Tools › Tables › this page (Tom, 16 Dec)."""
+    """An item page under Tables (the three sheets, the PDG sheet): Tools › Tables › this page (16 Dec)."""
     return breadcrumb([(sw("nav.tools"), "index.html"), (sw("nav.tables"), "index.html")], current)
 
 

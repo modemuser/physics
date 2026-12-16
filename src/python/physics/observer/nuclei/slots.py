@@ -37,7 +37,7 @@ from physics.math import e8
 from physics.cache import freeze
 from physics.math import kind as P
 from physics.observer.nuclei import census as light_nucleus
-from physics.machine.tick import bits
+from physics.modem.readout import bits
 from physics.observer.nuclei.force import exchange as nf
 from physics.math.e8 import Root
 from physics.math.counts import RANK

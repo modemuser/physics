@@ -42,7 +42,7 @@ PERIOD: int = ST.period(DAY)                      # 120, the machine's year
 LINK_SHARE: int = ST.link_share(DAY)              # 30, the whole day
 
 OBSERVER = {"step": STEP, "four": FOUR, "link share": LINK_SHARE, "period": PERIOD}
-MACHINE = {"tick": 1, "hour": tick.HOUR, "day": tick.DAY, "year": tick.YEAR}
+MACHINE = {"tick": 1, "hour": counts.HOUR, "day": tick.DAY, "year": counts.YEAR}
 
 
 def link_ticks(j: int, window: int | None = None, start: int = 0, order: str = L.DEFAULT) -> list[int]:

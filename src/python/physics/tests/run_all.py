@@ -39,7 +39,7 @@ from .math.e8 import test_first_numbers, test_icosian, test_series_overview
 from .laws import test_edge_cases, test_established, test_laws, test_views_of_the_basics
 from .observer.light import (test_coupling, test_fock, test_kernel, test_light as test_light_light,
                              test_views as test_light_views)
-from .machine import test_conservation, test_two_coxeter_elements, test_chronon as test_chronons
+from .machine import test_conservation, test_two_coxeter_elements, test_chronon as test_chronons, test_labels as test_machine_labels
 from .modem.modulation import test_loop, test_two_ticks
 from .modem.screen import test_raster as test_raster, test_reflect
 from .modem.translation import test_trinification
@@ -49,7 +49,7 @@ from .modem.modulation import test_why_sides, test_lepton_power
 from .modem.translation import (test_families_from_the_side, test_family_wheel, test_unification, test_momentum,
                                 test_action, test_angular_momentum, test_walk_spin, test_x_spin)
 from .observer.particles import test_rolling_triangle
-from .modem.stack import test_e12_tick
+from .modem.stack import test_bit_readings, test_e12_tick, test_size_two
 from .modem.screen import test_places, test_screen
 from .modem.demodulation import test_two_pairs
 from .observer.molecules import (test_hydrogen as test_hydrogen_molecule, test_molecule_views, test_water,
@@ -128,9 +128,9 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("scoreboard", test_scoreboard),
     ("config", test_config), ("universe count", test_universe_count), ("ansatze", test_ansatze), ("cache", test_cache), ("alphabet", test_alphabet), ("counts", test_counts), ("turn", test_turn), ("targets", test_targets), ("abstract", test_abstract), ("one text", test_one_text), ("introductions", test_introductions), ("procedure", test_procedure), ("touched", test_touched), ("labels", test_labels), ("textbook labels", test_textbook_labels), ("objects", test_objects),
     ("math/e8/icosian", test_icosian), ("e8/series overview", test_series_overview), ("e8/first numbers", test_first_numbers), ("storeys below", test_storeys_below), ("layers sheet", test_layers_sheet),
-    ("modem/screen/raster", test_raster), ("modem/modulation/loop", test_loop), ("machine/chronon", test_chronons), ("modem/screen/reflect", test_reflect), ("machine/conservation", test_conservation), ("machine/two coxeter elements", test_two_coxeter_elements), ("machine/two ticks", test_two_ticks), ("modem/translation/trinification", test_trinification), ("universe", test_universe),
+    ("modem/screen/raster", test_raster), ("modem/modulation/loop", test_loop), ("machine/chronon", test_chronons), ("machine/labels", test_machine_labels), ("modem/screen/reflect", test_reflect), ("machine/conservation", test_conservation), ("machine/two coxeter elements", test_two_coxeter_elements), ("machine/two ticks", test_two_ticks), ("modem/translation/trinification", test_trinification), ("universe", test_universe),
     ("collision/raster guards", test_raster_guards), ("collision/labels", test_collision_labels), ("collision/targets", test_collision_targets),
-    ("modem", test_modem), ("modem/why sides", test_why_sides), ("modem/lepton power", test_lepton_power), ("modem/screen/__init__", test_screen), ("modem/four-frame window", test_four_frame_window), ("modem/screen/places", test_places), ("modem/e12 tick", test_e12_tick), ("modem/light", test_light), ("modem/translation/momentum", test_momentum), ("modem/momentum lens", test_momentum_lens), ("modem/recoil", test_recoil), ("modem/seesaw", test_seesaw), ("modem/families seesaw", test_families_seesaw), ("modem/views", test_views), ("modem/forces", test_forces), ("screen figure", test_screen_figure), ("pipeline", test_pipeline), ("observer", test_observer), ("sides", test_sides), ("modem/translation/action", test_action), ("modem/angular momentum", test_angular_momentum), ("modem/walk spin", test_walk_spin), ("modem/x spin", test_x_spin), ("modem/two pairs", test_two_pairs),
+    ("modem", test_modem), ("modem/why sides", test_why_sides), ("modem/lepton power", test_lepton_power), ("modem/screen/__init__", test_screen), ("modem/four-frame window", test_four_frame_window), ("modem/screen/places", test_places), ("modem/e12 tick", test_e12_tick), ("modem/stack/size two", test_size_two), ("modem/stack/bit readings", test_bit_readings), ("modem/light", test_light), ("modem/translation/momentum", test_momentum), ("modem/momentum lens", test_momentum_lens), ("modem/recoil", test_recoil), ("modem/seesaw", test_seesaw), ("modem/families seesaw", test_families_seesaw), ("modem/views", test_views), ("modem/forces", test_forces), ("screen figure", test_screen_figure), ("pipeline", test_pipeline), ("observer", test_observer), ("sides", test_sides), ("modem/translation/action", test_action), ("modem/angular momentum", test_angular_momentum), ("modem/walk spin", test_walk_spin), ("modem/x spin", test_x_spin), ("modem/two pairs", test_two_pairs),
     ("layout names", test_layout_names),
     ("observer/spacetime/cosmology", test_cosmology), ("observer/spacetime/cosmos", test_cosmos), ("spacetime/modem links", test_modem_links), ("observer/spacetime/durations", test_durations), ("observer/spacetime/gravity", test_gravity), ("observer/spacetime/higher", test_higher), ("observer/spacetime/kinematics", test_kinematics), ("observer/spacetime/stretch", test_stretch), ("observer/spacetime/ways", test_ways), ("spacetime/two bodies", test_two_bodies),
     ("particles", test_particles), ("observer/particles/kinematics", test_particle_kinematics), ("observer/particles/masses", test_masses), ("observer/particles/vertices", test_vertices),

@@ -1,6 +1,6 @@
 """A root's two pairs of whole counts over a day, and the projection's reading of each (tests/modem/demodulation/test_two_pairs.py).
 
-The day's bits g_t = <w^t v, theta> (machine.tick.bits; linear in v, so any lattice vector has them) give two pairs:
+The day's bits g_t = <w^t v, theta> (modem.readout.bits; linear in v, so any lattice vector has them) give two pairs:
 
     the ticks  (E, Q)      E ticks empty (g_t = 0), Q ticks with a bit, E + Q = DAY;
                alpha = E/DAY, omega = Q/DAY (the owner's shares), u = omega - alpha;
@@ -21,6 +21,7 @@ from typing import Sequence
 from physics.math import alphabet
 from physics.modem.screen import reflect
 from physics.machine import tick
+from physics.modem import readout
 from physics.modem import projection
 
 PAIRS = ("ticks", "sides")
@@ -28,11 +29,11 @@ OTHER = {"ticks": "sides", "sides": "ticks"}
 
 
 def _bits(v: Sequence[int]) -> tuple[int, ...]:
-    return tick.bits(tuple(int(x) for x in v))
+    return readout.bits(tuple(int(x) for x in v))
 
 
 def ticks(v: Sequence[int]) -> tuple[int, int]:
-    """(E, Q): ticks empty and ticks with a bit over a day (tick.counts, for any vector)."""
+    """(E, Q): ticks empty and ticks with a bit over a day (readout.counts, for any vector)."""
     g = _bits(v)
     empty = sum(1 for x in g if x == 0)
     return empty, len(g) - empty

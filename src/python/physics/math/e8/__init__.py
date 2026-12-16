@@ -22,7 +22,6 @@ CARTAN = 2 * np.eye(8, dtype=np.int64)
 for _a, _b in EDGES:
     CARTAN[_a - 1, _b - 1] = CARTAN[_b - 1, _a - 1] = -1
 I8 = np.eye(8, dtype=np.int64)
-THETA = (2, 3, 4, 6, 5, 4, 3, 2)
 
 
 
@@ -91,8 +90,8 @@ class Root(tuple):
 
     @property
     def bits(self) -> tuple[int, ...]:
-        from physics.machine import tick
-        return tuple(tick.bits(self))
+        from physics.modem import readout
+        return tuple(readout.bits(self))
 
 
 
@@ -120,8 +119,34 @@ def reflection(v: Sequence[int] | NDArray[Any]) -> NDArray[np.int64]:
     return I8 - np.outer(vec, vec @ CARTAN)
 
 
+_SIMPLE: list[NDArray[np.int64]] = [reflection(I8[k]) for k in range(8)]      # s_1..s_8, from the Cartan matrix
+
+
+def _closure() -> list[Root]:
+    """The roots: the simple roots and every image of them under s_1..s_8 (no root is typed)."""
+    roots: set[Root] = {tuple(int(x) for x in I8[k]) for k in range(8)}
+    frontier = list(roots)
+    while frontier:
+        new: list[Root] = []
+        for r in frontier:
+            for s_k in _SIMPLE:
+                q = tuple(int(x) for x in s_k @ np.array(r, dtype=np.int64))
+                if q not in roots:
+                    roots.add(q)
+                    new.append(q)
+        frontier = new
+    return sorted(roots)
+
+
+ROOTS: list[Root] = [Root(r) for r in _closure()]           # 240 of them: counts.ROOT_COUNT, tests/math/test_counts.py
+INDEX: dict[Root, int] = {r: i for i, r in enumerate(ROOTS)}
+ROOT_ARRAY: NDArray[np.int64] = np.array(ROOTS, dtype=np.int64)
+# theta, the highest root: the one root of greatest height (sum of coefficients 29 = h - 1), found, not typed (run 2771);
+# it comes out (2, 3, 4, 6, 5, 4, 3, 2)
+THETA: tuple[int, ...] = tuple(max(ROOTS, key=sum))
+
 # S[0] = s_theta (node 0), S[1..8] = s_1..s_8.
-S: list[NDArray[np.int64]] = [reflection(THETA)] + [reflection(I8[k]) for k in range(8)]
+S: list[NDArray[np.int64]] = [reflection(THETA)] + _SIMPLE
 
 
 def word(order: Iterable[int]) -> NDArray[np.int64]:
@@ -140,26 +165,6 @@ def matrix_order(M: NDArray[np.int64], cap: int = 2000) -> int:
             return n
         x_mat = M @ x_mat
     raise ValueError("order above cap")
-
-
-def _closure() -> list[Root]:
-    roots: set[Root] = {tuple(int(x) for x in I8[k]) for k in range(8)}
-    frontier = list(roots)
-    while frontier:
-        new: list[Root] = []
-        for r in frontier:
-            for k in range(1, 9):
-                q = tuple(int(x) for x in S[k] @ np.array(r, dtype=np.int64))
-                if q not in roots:
-                    roots.add(q)
-                    new.append(q)
-        frontier = new
-    return sorted(roots)
-
-
-ROOTS: list[Root] = [Root(r) for r in _closure()]           # 240 of them: counts.ROOT_COUNT, tests/math/test_counts.py
-INDEX: dict[Root, int] = {r: i for i, r in enumerate(ROOTS)}
-ROOT_ARRAY: NDArray[np.int64] = np.array(ROOTS, dtype=np.int64)
 
 
 def neg(r: Sequence[int]) -> Root:

@@ -34,6 +34,10 @@ import sympy as sp
 from physics import config
 from physics.math.e8 import CARTAN, I8, ROOTS, S, THETA, act, inner, matrix_order, orbits, word
 from physics.machine import tick
+from physics.math.e8 import orbits
+from physics.modem.stack import levels
+from physics.modem import readout
+from physics.modem import day_sums
 from physics.machine.tick import DAY, STANDARD_ORDER
 
 NINE, EIGHT = "nine reflections", "eight reflections"
@@ -152,7 +156,7 @@ def test_c_the_tick_keeps_hypercharge_and_c_keeps_nothing() -> None:
     w, c = _w(), _c_prime()
     hY = sum((y * np.array(v, dtype=np.int64) for y, v in zip((2, 2, 2, -3, -3), CS5)), np.zeros(8, dtype=np.int64))
     with config.override(tick_element=NINE):
-        b = np.array(tick.day_vector(), dtype=np.int64)
+        b = np.array(day_sums.day_vector(), dtype=np.int64)
     assert (w @ hY == hY).all() and (hY == -5 * b).all()
     assert (c @ hY != hY).any()
     assert round(np.linalg.det(c - I8)) == 1
@@ -181,7 +185,7 @@ def test_d_carter_class_of_the_tick() -> None:
     assert _cyclotomic_parts(w) == {1: 1, 2: 1, 3: 1, 5: 1}
     assert _cyclotomic_parts(c) == {DAY: 1}
     with config.override(tick_element=NINE):
-        b = np.array(tick.day_vector(), dtype=np.int64)
+        b = np.array(day_sums.day_vector(), dtype=np.int64)
     dom, u = _to_dominant(b)
     assert (dom @ CARTAN == I8[3]).all()                       # omega_4, the hub's weight
     uinv = np.array(sp.Matrix(u.tolist()).inv().tolist(), dtype=np.int64)
@@ -277,15 +281,15 @@ def test_the_switch_pipes_the_tick_through_c() -> None:
     w = _w()
     with config.override(tick_element=EIGHT):
         assert (tick.tick_matrix() == _c_prime()).all()
-        assert tick.day_vector() == (0,) * 8
-        assert all(tick.day_sum(r) == 0 for r in ROOTS)
-        assert [len(r) for r in tick.rings()] == [DAY] * 8
-        bits_c = tick.bits(ROOTS[0])
-        assert tick.level_after_a_day(ROOTS[0]) == 0
+        assert day_sums.day_vector() == (0,) * 8
+        assert all(day_sums.day_sum(r) == 0 for r in ROOTS)
+        assert [len(r) for r in orbits(tick.tick_matrix())] == [DAY] * 8
+        bits_c = readout.bits(ROOTS[0])
+        assert levels.level_after_a_day(ROOTS[0]) == 0
     with config.override(tick_element=NINE):
         assert (tick.tick_matrix() == w).all()
-        assert tick.bits(ROOTS[0]) != bits_c
-        assert tick.day_vector() == (3, 6, 8, 15, 10, 6, 3, 1)
+        assert readout.bits(ROOTS[0]) != bits_c
+        assert day_sums.day_vector() == (3, 6, 8, 15, 10, 6, 3, 1)
     assert inner(THETA, THETA) == 2
 
 

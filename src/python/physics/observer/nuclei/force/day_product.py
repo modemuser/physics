@@ -74,8 +74,8 @@ def channels(shared_places: int) -> dict[tuple[int, int], float]:
 # ---------------------------------------------------------------- the force over a frame's four renderings (run 2369)
 
 def rendering_day_product(a: Root, b: Root, i: int) -> int:
-    """the day product of the i-th renderings C4^i a and C4^i b (machine.tick.generations): one link of the frame"""
-    from physics.machine.tick import generations
+    """the day product of the i-th renderings C4^i a and C4^i b (math.e8.turns.generations): one link of the frame"""
+    from physics.math.e8.turns import generations
     return day_product(generations(a)[i], generations(b)[i])
 
 def frame_day_product(a: Root, b: Root) -> Fraction:

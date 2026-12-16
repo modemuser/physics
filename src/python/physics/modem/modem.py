@@ -2,13 +2,13 @@
 tick since run 2416).
 
     machine -> modem      one bit a tick: each chronon's bit g = <w alpha, theta> and the link it went onto, its tag,
-                          birth, death, starting place and the ticks a meeting changed it (machine.chronon.Chronons.bits)
+                          birth, death, starting place and the ticks a meeting changed it (modem.screen.chronons.Chronons.bits)
     modem   -> observer   the screen: 3 + 1 reals, the C4 that turns them, and labels (`read`); no whole vector of the
                           machine crosses
     observer -> modem     a mark: a look that reaches a meeting writes one, by the meeting's label (`mark`); kept in
                           `marks`, which only grows (run 2417). Nothing else: the user prepares, through `send`
     user    -> modem      labels and data: 'a proton, slot 2, the third triple, 5 steps apart' (`send`)
-    modem   -> machine    roots (machine.chronon.Chronons.add); where they are is the modem's places (modem.screen.places)
+    modem   -> machine    roots (modem.screen.chronons.Chronons.add); where they are is the modem's places (modem.screen.places)
     modem   -> machine    a meeting: the chronons at one place after a tick (a MeetFrame, physics.bus; the only way back)
 
 Inside (for us; an observer never calls them: `name`, `demodulate`), the stages a window passes:

@@ -314,7 +314,7 @@ class Entry:
 LEDGER: tuple[Entry, ...] = (
     Entry('chronons_meeting', 'config', 'put in', "'annihilate'",
           "the chronons' meeting: exact opposites leave together ('annihilate'), or fuse, reflect, recoil (opposites radiate "
-          "as two lights)", ('machine.chronon', 'observer.universe'), "pair annihilation and light reflected (Dirac; Compton)"),
+          "as two lights)", ('modem.screen.chronons', 'observer.universe'), "pair annihilation and light reflected (Dirac; Compton)"),
     Entry('link_order', 'config', 'put in', "'forward then mirror'",
           "which of the four null links a tick's bit is laid on (0 1 2 3 1 0 3 2)", ('modem.screen.places', 'modem.modem'),
           "light's straight null path; nothing faster than light"),
@@ -345,7 +345,7 @@ LEDGER: tuple[Entry, ...] = (
           "meet on a tick light hops on", ('modem.screen.raster', 'modem.stack.signs'), "e e+ -> two lights (one pair of 120)"),
     Entry('chronons radiate', 'chronons', 'put in', "meeting 'reflect' or 'recoil'",
           "two opposites radiate: both go on unchanged as two lights, headings e_j and P e_j from the modem",
-          ('machine.chronon', 'modem.screen.places'), "e e+ -> 2 gamma back to back"),
+          ('modem.screen.chronons', 'modem.screen.places'), "e e+ -> 2 gamma back to back"),
     Entry('modem merge', 'modem', 'put in', 'places at one point merge',
           "two places landing on one point merge and hand the chronons a MeetFrame", ('modem.screen.places',), "every meeting"),
     Entry('light package', 'light', 'borrowed', 'fock, coupling, kernel, exchange, views',

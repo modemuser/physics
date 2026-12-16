@@ -724,7 +724,7 @@ text and has no sheets of its own (it points to the letter's), so the table is n
   in five panels $t \bmod 5$; in each cell the bit $g_t$ of a chosen root, and beside the block the root's steady part
   $f/30$ and its three carriers $P_2 a$, $P_3 a$, $P_5 a$. One block for the right-handed electron, one for a quark
   doublet, one for the W.
-- Filled by: `machine.tick.bits`, `physics.modem.modulation` (the carrier projectors), `modem.durations`; Lean CRY-1854;
+- Filled by: `modem.readout.bits`, `physics.modem.modulation` (the carrier projectors), `modem.durations`; Lean CRY-1854;
   tests `machine.test_two_coxeter_elements::test_e_both_split_by_the_chinese_remainder_theorem`,
   `modem.test_modem::test_brightness_adds_to_two_and_steady_is_day_sum`.
 - Levels: note and letter one block (the electron); article and book three, with the table of seven classes.

@@ -23,9 +23,10 @@ def test_the_letters_and_their_relations() -> None:
     carry the letters' tick counts."""
     from physics.observer import dictionary
     from physics.machine import tick
+    from physics.math import counts
     assert (A.ALEPH, A.GIMEL, A.DALETH, A.BETH) == (1, 10, 30, 120)
     assert A.GIMEL * 3 == A.DALETH and 4 * A.DALETH == A.BETH
-    assert tick.DAY is A.DALETH and tick.YEAR is A.BETH and tick.HOUR is A.GIMEL
+    assert tick.DAY is A.DALETH and counts.YEAR is A.BETH and counts.HOUR is A.GIMEL
     assert {u.hebrew: u.ticks for u in dictionary.UNITS} == A.LETTERS
 
 

@@ -232,10 +232,11 @@ def test_the_laws_carry_the_ticks() -> None:
     import math
     from physics import config
     from physics.machine import tick
+    from physics.math import counts
     from physics.modem import projection as P
     from physics.modem.modulation import windows
     from physics.observer.nuclei import few_body
-    aleph, gimel, daleth, beth = 1, tick.HOUR, tick.DAY, tick.YEAR
+    aleph, gimel, daleth, beth = 1, counts.HOUR, tick.DAY, counts.YEAR
     assert (gimel, daleth, beth) == (10, 30, 120)
     assert [windows.energy_gev(k, 1.0) for k in (daleth, gimel, aleph, beth)] == [1.0, 3.0, 30.0, 0.25]
     kappa, unit = few_body.walk_scale(1.0)

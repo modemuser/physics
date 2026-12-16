@@ -3,7 +3,7 @@
 A meeting: root a meets root c and becomes a + c when a + c is a root. A chain of length L from a to t is a sequence
 c_1..c_L of roots with a + c_1 + ... + c_k a root for every k and the full sum t. The electron's mass needs its left
 root to become the conjugate of its right one, so the chains from e_k to -e^c_k are what a mass can run through.
-Each meeting is weighed by the share of the day on which both roots carry a bit (`physics.machine.tick.bits`); a chain
+Each meeting is weighed by the share of the day on which both roots carry a bit (`modem.readout.bits`); a chain
 weighs the product. That weight is a guide for the statistics of meetings, not a derived probability.
 """
 from __future__ import annotations
@@ -15,7 +15,8 @@ from typing import Any
 
 from physics.math.e8 import ROOTS, Root, inner, neg
 from physics.math.kind import KIND_10_WEAK, KIND_5B_WEAK, particle, with_kind
-from physics.machine.tick import DAY, bits
+from physics.machine.tick import DAY
+from physics.modem.readout import bits
 
 ROOTSET = frozenset(ROOTS)
 

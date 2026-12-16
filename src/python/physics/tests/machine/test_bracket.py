@@ -55,6 +55,9 @@ from physics.math.e8 import bracket as B
 from physics.modem.screen import meetings as M
 from physics.modem.screen import raster as E
 from physics.machine import tick
+from physics.math.e8 import orbits
+from physics.modem import day_sums
+from physics.math.e8 import coxeter
 from physics.tests.targets import expected_failure, run_module
 from physics.modem.screen import raster_meetings as MP
 
@@ -287,13 +290,13 @@ def test_the_rings_of_five_and_ten_are_e9s_coxeter_orbits_by_their_clocks() -> N
     periods of the clocks it has a part in. Rings of five: no period-2 or 3 part (6 rings, 30 roots, the five chronons
     of the screen among them); rings of ten: a period-2 and a period-5 part and no period-3 part (4 rings)."""
     w = tick.tick_matrix()
-    lengths = Counter(len(r) for r in tick.rings())
+    lengths = Counter(len(r) for r in orbits(tick.tick_matrix()))
     assert lengths[5] == 6 and lengths[10] == 4
-    for ring in tick.rings():
+    for ring in orbits(tick.tick_matrix()):
         assert len(ring) == B.ring_length_from_clocks(w, ring[0])
     from physics.modem import screen
     five = [e8.Root(c) for c in screen.five_chi()]
-    assert any(set(five) == set(map(e8.Root, r)) for r in tick.rings() if len(r) == 5)
+    assert any(set(five) == set(map(e8.Root, r)) for r in orbits(tick.tick_matrix()) if len(r) == 5)
 
 
 def test_the_screens_ten_is_the_five_with_its_opposites_an_orbit_of_minus_the_tick() -> None:
@@ -329,7 +332,7 @@ def test_the_tick_lifted_to_the_algebra() -> None:
     W = B.tick_lift(tick.STANDARD_ORDER)
     assert B.is_automorphism(W)
     assert B.order(W) == DAY
-    assert B.ring_signs(W, tick.rings()) == {(30, 1): 2, (15, -1): 4, (15, 1): 2, (10, 1): 4, (6, 1): 2, (5, -1): 2,
+    assert B.ring_signs(W, orbits(tick.tick_matrix())) == {(30, 1): 2, (15, -1): 4, (15, 1): 2, (10, 1): 4, (6, 1): 2, (5, -1): 2,
                                               (5, 1): 4, (3, 1): 2, (2, 1): 1}
 
 
@@ -613,16 +616,16 @@ def test_the_algebras_tick_makes_the_electrons_ring_of_five_a_ring_of_ten() -> N
     orders of the nine reflections."""
     from physics.math import kind as particles
     W = B.tick_lift(tick.STANDARD_ORDER)
-    signed = [r for r in tick.rings() if len(r) == 5 and B.ring_signs(W, [r]) == {(5, -1): 1}]
+    signed = [r for r in orbits(tick.tick_matrix()) if len(r) == 5 and B.ring_signs(W, [r]) == {(5, -1): 1}]
     assert sorted(particles.particle(e8.Root(r[0])).name for r in signed) == ['e', 'e^c']
     e = M.electron_roots()[0]
     assert B.ring_modes(W, e) == {F(k, 10) for k in (1, 3, 5, 7, 9)}
-    neutral = next(r for r in tick.rings() if len(r) == 5 and r not in signed)
+    neutral = next(r for r in orbits(tick.tick_matrix()) if len(r) == 5 and r not in signed)
     assert B.ring_modes(W, e8.INDEX[e8.Root(neutral[0])]) == {F(k, 5) for k in range(5)}
     assert B.ring_modes(W, E.U2POS) == {F(0), F(1, 2)}
-    assert B.ring_signs(B.tick_lift(tick.STANDARD_ORDER, node_zero='theta'), tick.rings()) == B.ring_signs(W, tick.rings())
-    for o in tick.all_orders()[::64]:
-        assert B.ring_signs(B.tick_lift(o), tick.rings(o))[(5, -1)] == 2
+    assert B.ring_signs(B.tick_lift(tick.STANDARD_ORDER, node_zero='theta'), orbits(tick.tick_matrix())) == B.ring_signs(W, orbits(tick.tick_matrix()))
+    for o in coxeter.all_orders()[::64]:
+        assert B.ring_signs(B.tick_lift(o), orbits(tick.tick_matrix(o)))[(5, -1)] == 2
 
 
 @expected_failure("the electron's ring carries five modes, (2k + 1)/10 turns a tick; one of them is light's 1/2, the others "
@@ -647,7 +650,7 @@ def test_the_levels_give_a_continuum_of_frequencies_to_bodies_and_none_to_light(
         Wd = np.linalg.matrix_power(Wz, DAY)
         W1 = np.linalg.matrix_power(B.tick_lift(tick.STANDARD_ORDER).astype(float), DAY)
         for a in range(ROOT_COUNT):
-            f = tick.day_sum(ROOTS[a])
+            f = day_sums.day_sum(ROOTS[a])
             assert abs(Wd[a, a] - W1[a, a] * z ** -f) < 1e-9
         assert B.ring_modes_at(tick.STANDARD_ORDER, z, E.U2POS) == {F(0), F(1, 2)}
 

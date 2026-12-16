@@ -57,11 +57,12 @@ def test_the_tick_lifted_to_the_signs() -> None:
     order 30 and order 60 with S^30 = (-1)^f (the weak doublets come back with a minus sign); S carries the corners,
     S M_h S^-1 = eta(h) M_(wh); only the order-30 lift carries amplitudes on the standing roots."""
     from physics.machine import tick
+    from physics.modem import day_sums
     S30, S60 = F.signed_tick(30), F.signed_tick(60)
     assert np.array_equal(np.linalg.matrix_power(S30, 30), np.eye(240, dtype=np.int64))
     d = np.diag(np.linalg.matrix_power(S60, 30))
     assert not np.array_equal(np.linalg.matrix_power(S60, 30), np.eye(240, dtype=np.int64))
-    assert all(int(x) == (-1) ** (tick.day_sum(r) % 2) for x, r in zip(d, ROOTS))
+    assert all(int(x) == (-1) ** (day_sums.day_sum(r) % 2) for x, r in zip(d, ROOTS))
     perm, eta = F.tick_perm(), F.tick_signs(30)
     from physics.math.e8 import INDEX
     for h in ROOTS[::17]:

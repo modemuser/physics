@@ -1,4 +1,4 @@
-"""The chronons (machine.chronon, E12's tick) as a ladder: antimatter, the arrow, then bodies added the way nature adds them.
+"""The chronons (modem.screen.chronons, E12's tick) as a ladder: antimatter, the arrow, then bodies added the way nature adds them.
 Run 2411 on the old chronons (the walk in E8 on the screen); rerun on E12's tick on 14 Dec (run 2426), when the old
 chronons was retired; since run 2428 the places are the modem's (modem.screen.places): a place moves by the summed bit of what is
 at it, and the chronons keeps none."""
@@ -12,7 +12,10 @@ import numpy as np
 from physics.math import e8, kind as P
 from physics.math.e8 import Root
 from physics.modem.modulation import loop as Lp
-from physics.machine import tick, chronon as chronons
+from physics.machine import tick
+from physics.math.e8 import orbits
+from physics.math.e8 import coxeter
+from physics.modem.screen import chronons as chronons
 from physics.modem.stack import links as L
 from physics.modem.screen.places import Places
 from physics.observer.nuclei import seesaws as S
@@ -50,7 +53,7 @@ def test_the_ring_tables_are_the_tick_matrix_on_every_root() -> None:
     chronons: for the standard order and two others, on all 240 roots, next is w a, prev is w^-1 a and the bit is
     <w a, theta>, each from the matrix; w w^-1 = 1; and a second chronons of one order holds the same tables."""
     G, theta = np.array(e8.CARTAN, dtype=np.int64), np.array(e8.THETA, dtype=np.int64)
-    for order in (tick.STANDARD_ORDER, tick.all_orders()[0], tick.all_orders()[-1]):
+    for order in (tick.STANDARD_ORDER, coxeter.all_orders()[0], coxeter.all_orders()[-1]):
         a, b = chronons.Chronons(order=order), chronons.Chronons(order=order)
         assert a._next is b._next and a._bitof is b._bitof
         w = tick.tick_matrix(order)
@@ -204,7 +207,7 @@ def test_antimatter_started_apart_never_meets() -> None:
 
 def test_the_tick_is_a_permutation_of_the_roots_in_its_rings() -> None:
     """The chronons' tick tables (run 2445) are the matrix's action on the 240 roots: a permutation whose cycles are the
-    tick's rings (tick.rings: 23 rings, lengths 15 x 6, 5 x 6, 10 x 4, 30 x 2, 6 x 2, 3 x 2, 2 x 1), its inverse the
+    tick's rings (orbits(tick_matrix()): 23 rings, lengths 15 x 6, 5 x 6, 10 x 4, 30 x 2, 6 x 2, 3 x 2, 2 x 1), its inverse the
     back table, and the bit table <w a, theta> on each root."""
     import numpy as np
     w = chronons.Chronons()
@@ -219,7 +222,7 @@ def test_the_tick_is_a_permutation_of_the_roots_in_its_rings() -> None:
         while x not in seen:
             seen.add(x); ring.append(x); x = w._next[x]
         rings.append(len(ring))
-    assert sorted(rings) == sorted(len(r) for r in tick.rings())
+    assert sorted(rings) == sorted(len(r) for r in orbits(tick.tick_matrix()))
 
 
 def main() -> int:

@@ -1,6 +1,6 @@
 """The chronons' meetings, the modem's (run 2416; moved out of the machine by run 2743).
 
-The machine's chronons (machine.chronon.Chronons) only ticks: alpha -> w alpha, and each living chronon's bit crosses. Where a
+The chronons (modem.screen.chronons.Chronons) only tick: alpha -> w alpha, and each living chronon's bit crosses. Where a
 chronon is belongs to the modem (modem.screen.places), and so does the meeting: the modem finds chronons at one place after a
 tick (a MeetFrame, physics.bus) and acts on them here; exactly two meet, more pass. The rule is a put-in, the chronons'
 `meeting` (config chronons_meeting):
@@ -22,7 +22,7 @@ from physics.math import e8
 from physics.bus import EventFrame, MeetFrame
 from physics.math.e8 import Root
 from physics.machine import tick
-from physics.machine.chronon import Chronon, Chronons
+from physics.modem.screen.chronons import Chronon, Chronons
 
 MEETINGS = ("annihilate", "fuse", "reflect", "recoil")
 

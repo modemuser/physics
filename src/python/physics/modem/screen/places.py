@@ -56,9 +56,10 @@ from typing import Sequence
 
 from physics import config
 from physics.bus import BondFrame, MeetFrame
-from physics.machine.chronon import Chronons
+from physics.modem.screen.chronons import Chronons
 from physics.modem.stack import links as L
 from physics.modem.screen import chronon_meetings as WM
+from physics.modem.stack import bit_readings as BR
 
 
 _E = tuple(tuple(int(k == j) for k in range(4)) for j in range(4))     # link j as a step
@@ -83,6 +84,9 @@ class Place:
 
 @dataclass
 class Places:
+    """The modem's places (module docstring). Each tick a place moves by its summed bit read as a step by `reading`,
+    by default the ledger's reading of the bit (setting: bit_reading, run 2770: "whole", v = g; "cosine", h = g/2, a
+    candidate ansatz; modem.stack.bit_readings)."""
     chronons: Chronons = field(default_factory=Chronons)
     places: list[Place] = field(default_factory=list)
     history: list[tuple[list[tuple[int, int, int]], list[tuple[int, int, int]], list[int]]] = field(default_factory=list)
@@ -91,6 +95,7 @@ class Places:
     links: str = L.DEFAULT                                       # the link order (modem.stack.links; put in, run 2435)
     blocks: str | None = None                                    # None, 'overlap' or 'tiling' (run 2431)
     level: int = 1                                               # K: blocks of side 2^K
+    reading: str = field(default_factory=lambda: config.get("bit_reading"))   # the bit as a step (setting, run 2770)
 
     @property
     def t(self) -> int:
@@ -182,8 +187,12 @@ class Places:
             for p, ids in moving:
                 g = group_bit[p.id] if p.id in group_bit else sum(bit[i] for i in ids)
                 d = p.heading if p.heading is not None else _E[j]        # a light along its heading, a body on link j
+                if self.reading == "whole":
+                    e = sum(bit[i] * bit[i] for i in ids)                 # the place's squared bits: C-even
+                else:                                                     # the bit read as a step (run 2768)
+                    g = BR.velocity(g, self.reading)
+                    e = sum(BR.velocity(bit[i], self.reading) ** 2 for i in ids)
                 step = tuple(g * x for x in d)
-                e = sum(bit[i] * bit[i] for i in ids)                     # the place's squared bits: C-even
                 estep = tuple(e * x for x in d)
                 for k in range(4):
                     if step[k]:

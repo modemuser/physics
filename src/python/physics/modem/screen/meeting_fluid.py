@@ -47,6 +47,7 @@ from physics.math import alphabet, e8
 from physics.math.counts import RANK, ROOT_COUNT
 from physics.math.e8 import bracket as B
 from physics.machine import tick as TK
+from physics.modem import day_sums
 from physics.modem.screen import fluid as FL
 from physics.cache import freeze
 
@@ -858,7 +859,7 @@ def in_plane_shear_nu(kappa: float, theta: float, rule: str) -> float | None:
 @lru_cache(maxsize=1)
 def still_line() -> NDArray[np.float64]:
     """The tick's still line P1 (w v = v), a unit vector in the Cartan metric (root coordinates)."""
-    p1 = np.array(TK.day_vector(), dtype=float)
+    p1 = np.array(day_sums.day_vector(), dtype=float)
     return freeze(p1 / math.sqrt(p1 @ _C @ p1))
 
 

@@ -206,6 +206,91 @@ def scale_for_inverse_alpha_at_zero(target: float, inverse_coupling: float, pair
     return math.exp((a + b) / 2)
 
 
+def screening_tension_breakdown(
+    inv_pkg_mz: float,
+    z_mass: float,
+    pairs,
+    w_mass: float,
+    inv0_codata: float,
+    inv_pdg_mz: float,
+    delta_alpha_had5_pdg: float,
+    delta_alpha_msbar_minus_onshell_pdg: float,
+    inv_pdg_mz_2022: float | None = None,
+    alpha_s_mz: float | None = None,
+) -> dict[str, float]:
+    """Decompose 1/alpha(0)_pkg - 1/alpha(0)_CODATA into the M_Z anchor offset against PDG 1/alpha-hat^(5)(M_Z)
+    and an exact partition of the M_Z -> 0 screening difference (five light quarks at one place vs PDG's
+    Delta alpha_had^(5), one-loop leptons vs higher-order QED, and MS-bar/on-shell scheme conversion)."""
+    from fractions import Fraction
+    half = alphabet.half_turn()
+    inv_pkg_0 = inverse_alpha_at_zero_read_by_the_modem(inv_pkg_mz, z_mass, pairs, w_mass)
+    anchor_offset = inv_pkg_mz - inv_pdg_mz
+    pkg_total_shift = inv_pkg_0 - inv_pkg_mz
+    pdg_total_shift = inv0_codata - inv_pdg_mz
+    screening_offset = pkg_total_shift - pdg_total_shift
+    total_tension = inv_pkg_0 - inv0_codata
+
+    lepton_pairs = [(m, w) for m, w in pairs if m < z_mass and abs(w - 1.0) < 1e-9]
+    had_pairs = [(m, w) for m, w in pairs if m < z_mass and abs(w - 1.0) >= 1e-9]
+    top_pairs = [(m, w) for m, w in pairs if m >= z_mass]
+
+    leptons_1loop_msbar = modem_screening(z_mass, lepton_pairs)
+    leptons_1loop_onshell = inv0_codata * sum(
+        pair_screening(z_mass * z_mass, m, w, 1.0 / inv0_codata) for m, w in lepton_pairs
+    )
+    w_running = modem_screening(z_mass, [(w_mass, float(w_weight()))])
+    w_matching_term = -float(w_matching()) / half
+    top_active = modem_screening(z_mass, top_pairs)
+    had5_one_place_msbar = modem_screening(z_mass, had_pairs)
+
+    had5_weight = sum(w for _, w in had_pairs)
+    pdg_had5_onshell_inv = inv0_codata * delta_alpha_had5_pdg
+    five_thirds = float(Fraction(5) / 3)
+    had5_onshell_to_msbar_1loop = had5_weight * (five_thirds / (3 * half))
+    pdg_had5_msbar_1loop = pdg_had5_onshell_inv + had5_onshell_to_msbar_1loop
+    had5_diff = had5_one_place_msbar - pdg_had5_msbar_1loop
+
+    pdg_delta_alpha_hat = 1.0 - inv_pdg_mz / inv0_codata
+    pdg_delta_alpha_lep_onshell = pdg_delta_alpha_hat - delta_alpha_msbar_minus_onshell_pdg - delta_alpha_had5_pdg
+    lep_order_diff = leptons_1loop_onshell - inv0_codata * pdg_delta_alpha_lep_onshell
+
+    conversion_1loop_inv = (leptons_1loop_msbar - leptons_1loop_onshell) + had5_onshell_to_msbar_1loop + w_running + w_matching_term
+    pdg_conversion_inv = inv0_codata * delta_alpha_msbar_minus_onshell_pdg
+    scheme_conversion_diff = conversion_1loop_inv - pdg_conversion_inv
+
+    out = {
+        "inv_pkg_mz": inv_pkg_mz,
+        "inv_pkg_0": inv_pkg_0,
+        "inv0_codata": inv0_codata,
+        "inv_pdg_mz": inv_pdg_mz,
+        "total_tension": total_tension,
+        "anchor_offset": anchor_offset,
+        "pkg_total_shift": pkg_total_shift,
+        "pdg_total_shift": pdg_total_shift,
+        "screening_offset": screening_offset,
+        "leptons_1loop_msbar": leptons_1loop_msbar,
+        "leptons_1loop_onshell": leptons_1loop_onshell,
+        "w_running": w_running,
+        "w_matching_term": w_matching_term,
+        "top_active": top_active,
+        "had5_one_place_msbar": had5_one_place_msbar,
+        "pdg_had5_onshell_inv": pdg_had5_onshell_inv,
+        "had5_onshell_to_msbar_1loop": had5_onshell_to_msbar_1loop,
+        "pdg_had5_msbar_1loop": pdg_had5_msbar_1loop,
+        "had5_diff": had5_diff,
+        "pdg_lep_onshell_inv": inv0_codata * pdg_delta_alpha_lep_onshell,
+        "lep_order_diff": lep_order_diff,
+        "conversion_1loop_inv": conversion_1loop_inv,
+        "pdg_conversion_inv": pdg_conversion_inv,
+        "scheme_conversion_diff": scheme_conversion_diff,
+    }
+    if inv_pdg_mz_2022 is not None:
+        out["anchor_offset_2022"] = inv_pkg_mz - inv_pdg_mz_2022
+    if alpha_s_mz is not None:
+        out["qcd_5_3_shift"] = had5_onshell_to_msbar_1loop * (alpha_s_mz / half)
+    return out
+
+
 
 def gravitational_coupling_read_by_the_proton(u, mu: float, pairs, w_mass: float) -> float:
     """alpha_G as the proton reads it (run 2760): the machine's alpha(u) 2^-120 (tick_laws.gravitational_coupling, exact)

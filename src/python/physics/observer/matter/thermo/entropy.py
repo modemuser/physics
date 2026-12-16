@@ -9,6 +9,8 @@ from physics import observer
 from physics.math.e8 import Root
 from physics.modem.screen import reflect as F
 from physics.machine import tick
+from physics.modem import readout
+from physics.modem import day_sums
 from physics.modem import modulation as M
 from physics.observer.matter.thermo import information
 
@@ -30,7 +32,7 @@ def seesaw_wave_entropy(root: Sequence[int]) -> float:
     r = Root(root)
     b = M.brightness(r)
     energy = b[1] + 15 * b[2] + 10 * b[3] + 6 * b[5]
-    u = Fraction(tick.day_sum(r) * tick.alternating_sum(r), 15 * energy)
+    u = Fraction(day_sums.day_sum(r) * day_sums.alternating_sum(r), 15 * energy)
     omega = (1 + u) / 2
     return float(information.binary_entropy(float(omega), unit="nat"))
 
@@ -65,4 +67,4 @@ def pair_mixing_entropy(a: Sequence[int], b: Sequence[int]) -> float:
 
 def pair_ways(a: Sequence[int], b: Sequence[int]) -> int:
     """The ways two independent days can place their bits: C(30, Q_a) C(30, Q_b)."""
-    return math.comb(tick.DAY, tick.counts(Root(a))[1]) * math.comb(tick.DAY, tick.counts(Root(b))[1])
+    return math.comb(tick.DAY, readout.counts(Root(a))[1]) * math.comb(tick.DAY, readout.counts(Root(b))[1])

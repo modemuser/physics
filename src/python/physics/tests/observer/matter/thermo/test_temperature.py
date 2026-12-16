@@ -9,6 +9,8 @@ from fractions import Fraction
 from physics.math import e8
 from physics.modem.screen import reflect as F
 from physics.machine import tick
+from physics.modem import readout
+from physics.modem import day_sums
 from physics.modem import modulation as M
 from physics.modem.screen.places import Places
 from physics.observer.matter.thermo import temperature as Temp
@@ -26,7 +28,7 @@ def test_CRY_NEW_260_temperature_in_the_holon_and_waves() -> None:
     for a in ROOTS:
         ev, od = F.sides(a)
         E = ev + od
-        f, s2 = tick.day_sum(a), tick.alternating_sum(a)
+        f, s2 = day_sums.day_sum(a), day_sums.alternating_sum(a)
         r_side = Temp.seesaw_temp_ratio(a)
         r_wave = Temp.wave_temp_ratio(a)
         assert r_side == Fraction(od, ev)
@@ -37,7 +39,7 @@ def test_CRY_NEW_260_temperature_in_the_holon_and_waves() -> None:
         assert Temp.seesaw_temp_ratio(wa) == 1 / r_side
         ratios[r_side] += 1
 
-        e0, q = tick.counts(a)
+        e0, q = readout.counts(a)
         tot_e0 += e0
         tot_q += q
         assert Temp.tick_count_ratio(a) == Fraction(e0, q)
@@ -65,7 +67,7 @@ def test_owed_tick_count_Q_is_not_linear_in_clock_brightness() -> None:
 
     diff = Counter()
     for a in ROOTS:
-        _, q = tick.counts(a)
+        _, q = readout.counts(a)
         b = M.brightness(a)
         E = b[1] + 15 * b[2] + 10 * b[3] + 6 * b[5]
         diff[E - q] += 1
@@ -73,7 +75,7 @@ def test_owed_tick_count_Q_is_not_linear_in_clock_brightness() -> None:
 
     reps = [next(p.root for p in P.all_particles() if p.name == nm) for nm in ("W", "gluon", "ring", "e")]
     Bmat = sp.Matrix([[sp.Rational(M.brightness(r)[d]) for d in M.CARRIERS] for r in reps])
-    Qvec = sp.Matrix([tick.counts(r)[1] for r in reps])
+    Qvec = sp.Matrix([readout.counts(r)[1] for r in reps])
     assert Bmat.det() != 0
     weights = Bmat.LUsolve(Qvec)
     assert list(weights) == [1, 15, 10, 6]

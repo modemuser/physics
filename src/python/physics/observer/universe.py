@@ -1,10 +1,10 @@
 """The universe: a thin thing that connects a machine, one modem and its observers, and holds the game loop (run 2413;
-on E12's tick since run 2416: machine.chronon).
+on E12's tick since run 2416: modem.screen.chronons).
 
 Only the user sees the universe: the machine, the modem's inside, every chronon. An observer is inside and sees only
 the modem's screen. The user prepares; the observer looks.
 
-    u = Universe.new()                       # a chronons (machine.chronon), its modem, one observer at depth 0
+    u = Universe.new()                       # a chronons (modem.screen.chronons), its modem, one observer at depth 0
     u.prepare("proton", "p")                 # the user puts a body in, by its name, through the modem
     u.run(4 * YEAR)                          # the machine ticks; nobody is told
     u.observers[0].look(u.modem, 0, DAY)     # the observer's glimpse: the screen's data and dictionary, any window ticked
@@ -26,12 +26,12 @@ from typing import Any
 from physics import config
 from physics.math import counts
 from physics.modem.modulation import loop
-from physics.machine import chronon as chronons
+from physics.modem.screen import chronons as chronons
 from physics.modem.modem import Modem
 from physics.modem.screen.places import Places
 from physics.observer import Observer
 
-PARTS = ("machine.chronon", "modem.modem", "observer.Observer")
+PARTS = ("modem.screen.chronons", "modem.modem", "observer.Observer")
 
 
 @dataclass

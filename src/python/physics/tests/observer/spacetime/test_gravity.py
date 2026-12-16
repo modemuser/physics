@@ -12,6 +12,8 @@ from physics.math import alphabet, e8, kind as P
 from physics import observer
 from physics.modem.screen import reflect as F
 from physics.machine import tick
+from physics.modem import day_sums
+from physics.modem import readout
 from physics.modem.projection import lens
 from physics.modem import modulation as M
 from physics.modem.translation import momentum as Mm
@@ -32,7 +34,7 @@ def test_owed_gravity_in_the_holon() -> None:
     energies = set()
     w = tick.tick_matrix()
     for a in ROOTS:
-        e0, q = tick.counts(a)
+        e0, q = readout.counts(a)
         tot_diff += q - e0
         signs[(q > e0) - (q < e0)] += 1
         ev, od = F.sides(a)
@@ -137,7 +139,7 @@ def test_owed_places_have_no_gravitational_backreaction() -> None:
         en = m.places[pid].energy
         mean_e = Fraction(sum(en), 4)
         assert tuple(Fraction(x) - mean_e for x in en) == (0, 0, 0, 0)
-        assert tuple(m.places[pid].c) == tuple(s + tick.day_sum(r) for s, r in zip(start, (e_root if pid == pe else q_root,) * 4))
+        assert tuple(m.places[pid].c) == tuple(s + day_sums.day_sum(r) for s, r in zip(start, (e_root if pid == pe else q_root,) * 4))
 
 
 def test_CRY_NEW_264_gravity_at_the_lens() -> None:

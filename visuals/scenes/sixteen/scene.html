@@ -1,0 +1,874 @@
+<!-- route: 3 | kind: structure -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The sixteen, three and a fourth</title>
+  <link rel="stylesheet" href="../lib/deck.css">
+  <style>
+    .six-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    @media (max-width: 820px) {
+      .six-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    .six-right {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      margin-bottom: 6px;
+    }
+    .panel-h {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .roof-wrap {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    #roof {
+      width: 100%;
+      flex: 1 1 auto;
+      cursor: pointer;
+    }
+    #grid16, #genSvg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    #bitsCv {
+      width: 100%;
+      display: block;
+      margin-top: 8px;
+    }
+    dl.meta-dl {
+      margin: 4px 0 0;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0 10px;
+      font-size: 13px;
+    }
+    dl.meta-dl dt, dl.meta-dl dd {
+      margin: 0;
+      padding: 3px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    dl.meta-dl dt { color: var(--muted); }
+    dl.meta-dl dd {
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+    .seg {
+      display: inline-flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .num-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin: 8px 0 14px;
+    }
+    .num-table th, .num-table td {
+      padding: 4px 8px;
+      border-bottom: 1px solid var(--line);
+      text-align: right;
+    }
+    .num-table th:first-child, .num-table td:first-child { text-align: left; }
+    svg text {
+      font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+<main class="deck-main">
+
+  <section class="deck-stage" aria-label="Interactive E8 roof and generation structure">
+    <div class="six-grid">
+      <section class="deck-card roof-wrap" aria-label="E8 roof">
+        <div class="panel-head">
+          <h2 class="panel-h">E8 roof</h2>
+          <span class="sub deck-mono" id="roofLegend"></span>
+        </div>
+        <canvas id="roof" aria-label="240 E8 roots on eight rings of thirty"></canvas>
+      </section>
+
+      <div class="six-right">
+        <section class="deck-card" aria-label="One generation of sixteen">
+          <div class="panel-head">
+            <h2 class="panel-h">Sixteen</h2>
+            <span class="sub deck-mono" id="gridSub"></span>
+          </div>
+          <svg id="grid16" viewBox="0 0 526 172" role="img" aria-label="Sixteen states of one generation"></svg>
+        </section>
+
+        <section class="deck-card" aria-label="Three plus one generations and 27-set census">
+          <div class="panel-head">
+            <h2 class="panel-h">Copies · 27 sets</h2>
+            <span class="sub deck-mono" id="genSub"></span>
+          </div>
+          <svg id="genSvg" viewBox="0 0 520 138" role="img" aria-label="Generation cycles and 27-set census"></svg>
+        </section>
+
+        <section class="deck-card" aria-label="Selected root and thirty bits">
+          <div class="panel-head">
+            <h2 class="panel-h">Root</h2>
+            <span class="sub deck-mono" id="rootTitle"></span>
+          </div>
+          <dl class="meta-dl deck-mono" id="rootMeta"></dl>
+          <canvas id="bitsCv" aria-label="Thirty bits of selected root"></canvas>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="deck-meta">
+    <div class="deck-head">
+      <h1 class="deck-title">The sixteen, three and a fourth</h1>
+      <span class="deck-readout">tick <span id="deck-tick">0</span> · day <span id="deck-day-readout">0 / 30</span></span>
+    </div>
+    <p class="deck-caption">240 E8 roots on eight rings of thirty: one generation of sixteen, 3+1 copies, and 27 sets.</p>
+    <div class="deck-controls" role="group" aria-label="Playback and reading controls">
+      <button id="deck-play" aria-pressed="true">Pause</button>
+      <button id="deck-prev" aria-label="Step back one tick">−1</button>
+      <button id="deck-next" aria-label="Step forward one tick">+1</button>
+      <button id="deck-day" aria-label="Step forward one day">+30</button>
+      <button id="deck-reset">Reset</button>
+      <label>Speed <input id="deck-speed" type="range" min="1" max="30" value="3" aria-label="Ticks per second"></label>
+      <span class="seg" role="group" aria-label="Label reading">
+        <button id="modeTick" aria-pressed="true">Labels</button>
+      </span>
+      <span class="seg" role="group" aria-label="Generation cycle">
+        <button id="cycP" aria-pressed="true">P (3+1)</button>
+        <button id="cycC4" aria-pressed="false">C4 (4)</button>
+      </span>
+    </div>
+    <div class="deck-status">
+      <span><strong>Exact in E8:</strong> 240 roots, 27 sets [CRY-215], 16-state anomaly sums [CRY-013, CRY-109], P fixes 4th [CRY-809], (E,Q) classes [CRY-1588, CRY-1637].</span>
+    </div>
+    <nav class="deck-nav" aria-label="Scene navigation"><!--visuals-nav--></nav>
+  </section>
+
+  <details class="deck-numbers">
+    <summary>Numbers</summary>
+    <div class="deck-numbers-body" id="numbersBody"></div>
+  </details>
+
+</main>
+
+<script src="../lib/deck.js"></script>
+<script src="data.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+
+  // Colour palette for tick_frame_label kinds (shared convention with modem scene)
+  const TL_COL = {
+    "Q": "#2fa87a", "Qbar": "#2fa87a",
+    "d^c": "#1fa3b8", "dbar": "#1fa3b8",
+    "L": "#c9a227", "Lbar": "#c9a227",
+    "u^c": "#4c7dff", "ubar(u)": "#4c7dff",
+    "e^c": "#e667af", "ebar": "#e667af",
+    "nu^c/singlet": "#8f95a3",
+    "X": "#ff8a3d",
+    "gluon": "#a56eff",
+    "W": "#e5484d"
+  };
+  const TL_BAR = new Set(["Qbar", "dbar", "Lbar", "ubar(u)", "ebar"]);
+
+  // Colour palette for old_label copies and 27-set groups
+  const COPY_COL = {
+    "1": "#6ec3ff", "2": "#2fa87a", "3": "#c9a227", "4": "#e667af",
+    "-1": "#6ec3ff", "-2": "#2fa87a", "-3": "#c9a227", "-4": "#e667af"
+  };
+  const GRP_COL = {
+    "D5": "#a56eff",
+    "16": "#2fa87a",
+    "16bar": "#1fa3b8",
+    "10": "#8f95a3",
+    "1": "#ffae5e"
+  };
+
+  const PLACE_NAMES = ["1", "2", "3", "4", "X"];
+  const P3_ORDER = [1, 2, 3];
+  const C4_ORDER = [1, 4, 3, 2];
+
+  const sg = s => String(s).replace(/-/g, "−");
+  const vec = a => "(" + a.map(sg).join(", ") + ")";
+
+  function fmtTlGen(g) {
+    if (g === null) return "−";
+    if (g[0] === "1") return "place " + PLACE_NAMES[g[1]] + (g[2] > 0 ? "+" : "−");
+    if (g[0] === "2") return "pair " + PLACE_NAMES[g[1][0]] + PLACE_NAMES[g[1][1]] + (g[2] > 0 ? "+" : "−");
+    if (g[0] === "r") return PLACE_NAMES[g[1]] + "→" + PLACE_NAMES[g[2]];
+    return String(g);
+  }
+
+  function rootColor(r, labelMode) {
+    if (labelMode === "tick") return TL_COL[r.tl.k] || "#9a99a3";
+    if (r.copy !== null) return COPY_COL[String(r.copy)] || "#6ec3ff";
+    return GRP_COL[r.group] || "#9a99a3";
+  }
+
+  function isHollow(r, labelMode) {
+    if (labelMode === "tick") return TL_BAR.has(r.tl.k);
+    return r.copy !== null && r.copy < 0;
+  }
+
+  Deck.loadData().then(D => {
+    const still = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const st = {
+      tick: 0,
+      play: !still,
+      speed: 3,
+      acc: 0,
+      last: 0,
+      labelMode: "tick",   // "tick" | "old"
+      cycleMode: "P",      // "P" (1->2->3 + 4 fixed) | "C4" (1->4->3->2)
+      copyLock: null,      // null (auto) | 1..4
+      filterGroup: null,   // null | "D5" | "16" | "16bar" | "10" | "1"
+      filterKind: null,    // null | { tick_kind, charge } or old slot
+      mirrorView: false,   // false (copies 1..4) | true (conjugates -1..-4)
+      sel: D.sixteen_states[0].copy_roots[0],
+      hover: -1
+    };
+
+    let COL = Deck.cssVars();
+    try {
+      matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+        COL = Deck.cssVars();
+        drawAll();
+      });
+    } catch (_) {}
+
+    let roofHits = [];
+
+    function activeCopy() {
+      if (st.copyLock !== null) return st.copyLock;
+      const stepIdx = st.tick;
+      if (st.cycleMode === "P") return P3_ORDER[stepIdx % 3];
+      return C4_ORDER[stepIdx % 4];
+    }
+
+    function activeSignedCopy() {
+      const c = activeCopy();
+      return st.mirrorView ? -c : c;
+    }
+
+    function rootMatchesFilter(r) {
+      if (st.filterGroup && r.group !== st.filterGroup) return false;
+      if (st.filterKind) {
+        if (st.labelMode === "tick") {
+          const fk = st.filterKind;
+          if (r.tl.k !== fk.tick_kind) return false;
+          if (fk.charge !== null && r.tl.q !== fk.charge) return false;
+        } else {
+          if (r.copy !== activeSignedCopy()) return false;
+          if (r.ol.k !== st.filterKind.old_kind) return false;
+        }
+      }
+      return true;
+    }
+
+    function matchesActiveHighlight(r) {
+      const ac = activeSignedCopy();
+      if (r.copy === ac) return true;
+      if (st.labelMode === "tick" && st.copyLock === null) {
+        const place = st.tick % 5;
+        const g = r.tl.gen;
+        if (g && g[0] === "1" && g[1] === place) return true;
+      }
+      return false;
+    }
+
+    function fitCanvas(cv, h) {
+      const dpr = window.devicePixelRatio || 1;
+      const w = cv.clientWidth || 400;
+      cv.style.height = h + "px";
+      if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+        cv.width = Math.round(w * dpr);
+        cv.height = Math.round(h * dpr);
+      }
+      const ctx = cv.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      return [ctx, w, h];
+    }
+
+    function drawRoof() {
+      const cv = $("roof");
+      const wEst = cv.clientWidth || 500;
+      const hTarget = Math.max(380, Math.min(590, Math.round(wEst * 0.92)));
+      const [ctx, w, h] = fitCanvas(cv, hTarget);
+
+      const cx = w / 2;
+      const cy = h / 2 + 4;
+      const maxPF = D.pf_radii[D.pf_radii.length - 1];
+      const Rmax = Math.min(w, h) * 0.43;
+      const scale = Rmax / maxPF;
+      const toXY = r => [cx + r.cox[0] * scale, cy - r.cox[1] * scale];
+
+      // 30 radial spokes
+      ctx.strokeStyle = COL.grid;
+      ctx.lineWidth = 1;
+      for (let k = 0; k < 30; k++) {
+        const ang = (k / 30) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(cx + D.pf_radii[0] * scale * Math.cos(ang), cy - D.pf_radii[0] * scale * Math.sin(ang));
+        ctx.lineTo(cx + Rmax * Math.cos(ang), cy - Rmax * Math.sin(ang));
+        ctx.stroke();
+      }
+
+      // 8 concentric Perron-Frobenius rings of 30
+      ctx.font = "13px ui-monospace, Menlo, Consolas, monospace";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      D.pf_radii.forEach((pr, idx) => {
+        const rad = pr * scale;
+        ctx.strokeStyle = idx % 2 === 0 ? COL.line : COL.grid;
+        ctx.lineWidth = idx === 7 ? 1.5 : 1;
+        ctx.beginPath();
+        ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+        ctx.stroke();
+      });
+
+      // PF ratio labels along top-right spoke (alternating side if tight)
+      D.pf_radii.forEach((pr, idx) => {
+        if (idx === 0 || idx === 1 || idx === 3 || idx === 5 || idx === 7) {
+          const rad = pr * scale;
+          const lx = cx + rad * 0.34 + 4;
+          const ly = cy - rad * 0.94;
+          ctx.fillStyle = COL.muted;
+          ctx.fillText(pr.toFixed(2), lx, ly);
+        }
+      });
+
+      // Subtle tick sweep line around 30 positions
+      const tPos = st.tick % 30;
+      const sweepAng = (tPos / 30) * Math.PI * 2;
+      ctx.strokeStyle = COL.muted;
+      ctx.globalAlpha = 0.35;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + (Rmax + 8) * Math.cos(sweepAng), cy - (Rmax + 8) * Math.sin(sweepAng));
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+
+      // Draw generation orbit of selected root (P triangle or C4 square)
+      const selR = D.roots[st.sel];
+      if (selR) {
+        const cyc = [selR.i];
+        let cur = selR.i;
+        const limit = st.cycleMode === "P" ? 3 : 4;
+        for (let k = 1; k < limit; k++) {
+          cur = st.cycleMode === "P" ? D.roots[cur].p3 : D.roots[cur].c4;
+          cyc.push(cur);
+        }
+        if (new Set(cyc).size > 1) {
+          ctx.strokeStyle = st.cycleMode === "P" ? COL.a : COL.w;
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          cyc.forEach((ri, idx) => {
+            const p = toXY(D.roots[ri]);
+            if (idx === 0) ctx.moveTo(p[0], p[1]);
+            else ctx.lineTo(p[0], p[1]);
+          });
+          ctx.closePath();
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+        // Also draw W step from sel -> wperm[sel]
+        const p0 = toXY(selR);
+        const p1 = toXY(D.roots[selR.wperm]);
+        ctx.strokeStyle = COL.text;
+        ctx.globalAlpha = 0.45;
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.moveTo(p0[0], p0[1]);
+        ctx.lineTo(p1[0], p1[1]);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+
+      // Draw all 240 roots
+      const hasFilter = !!(st.filterGroup || st.filterKind);
+      const tMod = st.tick % 30;
+      const ac = activeSignedCopy();
+      const fixed4 = st.mirrorView ? -4 : 4;
+      roofHits = [];
+
+      for (let i = 0; i < 240; i++) {
+        const r = D.roots[i];
+        const [px, py] = toXY(r);
+        roofHits.push([px, py, i]);
+
+        const matchF = rootMatchesFilter(r);
+        const isSel = i === st.sel;
+        const isHover = i === st.hover;
+        const isActiveCopy = r.copy === ac;
+        const isFixed4 = st.cycleMode === "P" && r.copy === fixed4;
+        const bitOn = r.bits[tMod] !== 0;
+
+        let alpha = 1;
+        if (hasFilter && !matchF) alpha = 0.14;
+        else if (!hasFilter && st.labelMode === "old" && !isActiveCopy && !isFixed4 && r.copy !== null) alpha = 0.45;
+        else if (!hasFilter && !matchesActiveHighlight(r)) alpha = 0.62;
+
+        const baseRad = bitOn ? 4.4 : 3.4;
+        const rad = isSel ? 7.2 : isHover ? 6.2 : isActiveCopy ? 5.2 : baseRad;
+        const col = rootColor(r, st.labelMode);
+        const hollow = isHollow(r, st.labelMode);
+
+        ctx.globalAlpha = isSel || isHover ? 1 : alpha;
+
+        if (isActiveCopy && !hasFilter) {
+          ctx.beginPath();
+          ctx.arc(px, py, rad + 2.5, 0, Math.PI * 2);
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+        }
+        if (isFixed4 && !hasFilter && ac !== fixed4) {
+          ctx.beginPath();
+          ctx.rect(px - rad - 2, py - rad - 2, (rad + 2) * 2, (rad + 2) * 2);
+          ctx.strokeStyle = COPY_COL["4"];
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+
+        ctx.beginPath();
+        ctx.arc(px, py, rad, 0, Math.PI * 2);
+        if (hollow) {
+          ctx.fillStyle = COL.panel;
+          ctx.fill();
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = col;
+          ctx.fill();
+        }
+
+        if (isSel || isHover) {
+          ctx.beginPath();
+          ctx.arc(px, py, rad + 3.2, 0, Math.PI * 2);
+          ctx.strokeStyle = COL.text;
+          ctx.lineWidth = isSel ? 2.2 : 1.4;
+          ctx.stroke();
+        }
+      }
+      ctx.globalAlpha = 1;
+
+      // Hover readout pill in top-left of roof
+      if (st.hover >= 0) {
+        const hr = D.roots[st.hover];
+        const hLbl = st.labelMode === "tick"
+          ? "#" + hr.i + " " + hr.tl.k + " q=" + sg(hr.tl.q) + " (" + hr.E + "," + hr.Q + ")"
+          : "#" + hr.i + " " + hr.ol.k + " q=" + sg(hr.ol.q) + (hr.copy !== null ? " c" + sg(hr.copy) : " " + hr.group);
+        ctx.font = "13px ui-monospace, Menlo, Consolas, monospace";
+        ctx.textAlign = "left";
+        ctx.textBaseline = "top";
+        ctx.fillStyle = COL.text;
+        ctx.fillText(hLbl, 6, 4);
+      }
+
+      // Update legend
+      const modeTxt = st.labelMode === "tick"
+        ? "tick frame · place " + PLACE_NAMES[st.tick % 5]
+        : "old copy " + sg(ac) + (st.cycleMode === "P" ? " (4 fixed)" : " (C4)");
+      const fltTxt = st.filterGroup ? " · filter " + st.filterGroup : st.filterKind ? " · filter " + (st.labelMode === "tick" ? st.filterKind.tick_kind : st.filterKind.old_kind) : "";
+      $("roofLegend").textContent = modeTxt + fltTxt;
+    }
+
+    function drawSixteenGrid() {
+      const svg = $("grid16");
+      const ac = activeSignedCopy();
+      const selR = D.roots[st.sel];
+      const cells = D.sixteen_states;
+
+      // 2 rows of 8: top row doublets (Q x6 + L x2), bottom row singlets (u^c x3 + d^c x3 + e^c + nu^c)
+      const cw = 60, ch = 74, gap = 5, x0 = 6, y0 = 10;
+      let out = "";
+
+      cells.forEach((s, idx) => {
+        const row = idx < 8 ? 0 : 1;
+        const colIdx = idx % 8;
+        const x = x0 + colIdx * (cw + gap);
+        const y = y0 + row * (ch + 10);
+
+        const copyIdx = Math.abs(ac) - 1;
+        const rawRootIdx = s.copy_roots[copyIdx];
+        const cellRoot = st.mirrorView ? D.roots[D.roots[rawRootIdx].neg] : D.roots[rawRootIdx];
+
+        const sym = st.labelMode === "tick" ? s.tick_kind.replace("nu^c/singlet", "νᶜ") : (st.mirrorView ? "−" + s.old_kind : s.old_kind);
+        const chg = st.labelMode === "tick" ? s.charge : cellRoot.ol.q;
+        const clr = st.labelMode === "tick" ? s.colour : "(" + cellRoot.ol.col.join(",") + ")";
+
+        const accent = TL_COL[s.tick_kind] || "#8f95a3";
+
+        let isSelCell = false;
+        if (st.labelMode === "tick") {
+          isSelCell = selR.tl.k === s.tick_kind && selR.tl.q === s.charge;
+        } else {
+          isSelCell = st.sel === cellRoot.i;
+        }
+
+        const isFiltered = st.filterKind && (
+          st.labelMode === "tick"
+            ? (st.filterKind.tick_kind === s.tick_kind && st.filterKind.charge === s.charge)
+            : (st.filterKind.old_kind === (st.mirrorView ? "-" + s.old_kind : s.old_kind))
+        );
+
+        const strokeCol = isSelCell || isFiltered ? COL.text : accent;
+        const strokeW = isSelCell || isFiltered ? 2.4 : 1.2;
+        const fillBg = isSelCell ? "rgba(128,128,128,0.22)" : COL.bg;
+
+        out += '<g class="s16-cell" data-slot="' + idx + '" style="cursor:pointer">' +
+          '<rect x="' + x + '" y="' + y + '" width="' + cw + '" height="' + ch + '" rx="7" fill="' + fillBg + '" stroke="' + strokeCol + '" stroke-width="' + strokeW + '"/>' +
+          '<text x="' + (x + cw / 2) + '" y="' + (y + 22) + '" text-anchor="middle" font-size="14" font-weight="700" fill="' + accent + '">' + sym + "</text>" +
+          '<text x="' + (x + cw / 2) + '" y="' + (y + 42) + '" text-anchor="middle" font-size="13" fill="' + COL.text + '">' + sg(chg) + "</text>" +
+          '<text x="' + (x + cw / 2) + '" y="' + (y + 60) + '" text-anchor="middle" font-size="13" fill="' + COL.muted + '">' + clr + "</text>" +
+          "</g>";
+      });
+
+      svg.innerHTML = out;
+      svg.querySelectorAll(".s16-cell").forEach(el => {
+        el.addEventListener("click", () => {
+          const slot = Number(el.getAttribute("data-slot"));
+          const s = D.sixteen_states[slot];
+          if (st.labelMode === "tick") {
+            const sameFilter = st.filterKind && st.filterKind.tick_kind === s.tick_kind && st.filterKind.charge === s.charge;
+            if (sameFilter) {
+              st.filterKind = null;
+            } else {
+              st.filterKind = { tick_kind: s.tick_kind, charge: s.charge };
+              const matches = D.roots.filter(r => r.tl.k === s.tick_kind && r.tl.q === s.charge);
+              if (matches.length) {
+                const curPos = matches.findIndex(r => r.i === st.sel);
+                st.sel = matches[(curPos + 1) % matches.length].i;
+              }
+            }
+          } else {
+            const cIdx = Math.abs(activeSignedCopy()) - 1;
+            const rawIdx = s.copy_roots[cIdx];
+            st.sel = st.mirrorView ? D.roots[rawIdx].neg : rawIdx;
+            st.filterKind = null;
+          }
+          drawAll();
+        });
+      });
+
+      $("gridSub").textContent = st.labelMode === "tick"
+        ? "tick multiplet · click to filter"
+        : "copy " + sg(activeSignedCopy()) + " · click root";
+    }
+
+    function drawGenAndCensus() {
+      const svg = $("genSvg");
+      const ac = activeCopy();
+
+      // Left half: 3 + 1 generations (P triangle + C4 loop)
+      const pos = {
+        1: [54, 34],
+        2: [148, 34],
+        3: [101, 106],
+        4: [212, 70]
+      };
+
+      let out = '<defs>' +
+        '<marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="' + COL.a + '"/></marker>' +
+        '<marker id="arrW" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="' + COL.w + '"/></marker>' +
+        '</defs>';
+
+      const arrow = (a, b, col, mark, dash, op) => {
+        const p1 = pos[a], p2 = pos[b];
+        const dx = p2[0] - p1[0], dy = p2[1] - p1[1], d = Math.hypot(dx, dy) || 1;
+        const ux = dx / d, uy = dy / d;
+        const x1 = p1[0] + ux * 20, y1 = p1[1] + uy * 20;
+        const x2 = p2[0] - ux * 20, y2 = p2[1] - uy * 20;
+        return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + col + '" stroke-width="1.8" opacity="' + op + '" ' + (dash ? 'stroke-dasharray="4 3" ' : "") + 'marker-end="url(#' + mark + ')"/>';
+      };
+
+      const pOp = st.cycleMode === "P" ? 0.95 : 0.25;
+      const c4Op = st.cycleMode === "C4" ? 0.95 : 0.22;
+
+      // P cycle: 1 -> 2 -> 3 -> 1, 4 fixed
+      out += arrow(1, 2, COL.a, "arrA", false, pOp);
+      out += arrow(2, 3, COL.a, "arrA", false, pOp);
+      out += arrow(3, 1, COL.a, "arrA", false, pOp);
+      out += '<circle cx="212" cy="40" r="9" fill="none" stroke="' + COL.a + '" stroke-width="1.4" opacity="' + pOp + '" stroke-dasharray="3 2"/>';
+      out += '<text x="212" y="25" text-anchor="middle" font-size="13" fill="' + COL.muted + '">P fixed</text>';
+
+      // C4 cycle: 1 -> 4 -> 3 -> 2 -> 1
+      out += arrow(1, 4, COL.w, "arrW", st.cycleMode !== "C4", c4Op);
+      out += arrow(4, 3, COL.w, "arrW", st.cycleMode !== "C4", c4Op);
+      out += arrow(3, 2, COL.w, "arrW", st.cycleMode !== "C4", c4Op);
+      out += arrow(2, 1, COL.w, "arrW", st.cycleMode !== "C4", c4Op);
+
+      [1, 2, 3, 4].forEach(c => {
+        const [px, py] = pos[c];
+        const on = c === ac;
+        const col = COPY_COL[String(c)];
+        const label = st.mirrorView ? "−" + c : String(c);
+        out += '<g class="cp-node" data-copy="' + c + '" style="cursor:pointer">' +
+          '<circle cx="' + px + '" cy="' + py + '" r="' + (on ? 18 : 15) + '" fill="' + (on ? col : COL.bg) + '" stroke="' + col + '" stroke-width="' + (on ? 2.5 : 1.6) + '"/>' +
+          '<text x="' + px + '" y="' + (py + 4.5) + '" text-anchor="middle" font-size="14" font-weight="700" fill="' + (on ? "#111" : COL.text) + '">' + label + "</text>" +
+          "</g>";
+      });
+
+      // Mirror toggle pill inside SVG bottom-left
+      out += '<g id="mirToggle" style="cursor:pointer">' +
+        '<rect x="6" y="106" width="54" height="24" rx="12" fill="' + (st.mirrorView ? COL.w : COL.bg) + '" stroke="' + COL.line + '"/>' +
+        '<text x="33" y="122" text-anchor="middle" font-size="13" font-weight="600" fill="' + (st.mirrorView ? "#111" : COL.text) + '">' + (st.mirrorView ? "16̄" : "16") + "</text>" +
+        "</g>";
+
+      // Right half: 27-set census bar + clickable groups (40 + 64 + 64 + 60 + 12 = 240)
+      const gx = 264, gw = 250;
+      const groups = [
+        { k: "D5", lbl: "D5 · 40 (1)", n: 40 },
+        { k: "16", lbl: "4×16 · 64", n: 64 },
+        { k: "16bar", lbl: "4×16̄ · 64", n: 64 },
+        { k: "10", lbl: "6×10 · 60", n: 60 },
+        { k: "1", lbl: "12×1 · 12", n: 12 }
+      ];
+
+      let bx = gx;
+      groups.forEach(g => {
+        const bw = (g.n / 240) * gw;
+        const active = st.filterGroup === g.k;
+        out += '<rect class="grp-btn" data-grp="' + g.k + '" x="' + bx + '" y="14" width="' + Math.max(4, bw - 1.5) + '" height="22" rx="3" fill="' + GRP_COL[g.k] + '" opacity="' + (st.filterGroup && !active ? 0.3 : 1) + '" stroke="' + (active ? COL.text : "none") + '" stroke-width="2" style="cursor:pointer"/>';
+        bx += bw;
+      });
+
+      groups.forEach((g, idx) => {
+        const colIdx = idx % 2;
+        const rowIdx = Math.floor(idx / 2);
+        const cx = gx + colIdx * 126;
+        const cy = 46 + rowIdx * 28;
+        const active = st.filterGroup === g.k;
+        out += '<g class="grp-btn" data-grp="' + g.k + '" style="cursor:pointer">' +
+          '<rect x="' + cx + '" y="' + cy + '" width="120" height="23" rx="6" fill="' + (active ? "rgba(128,128,128,0.24)" : COL.bg) + '" stroke="' + (active ? COL.text : COL.line) + '"/>' +
+          '<circle cx="' + (cx + 11) + '" cy="' + (cy + 11.5) + '" r="4.5" fill="' + GRP_COL[g.k] + '"/>' +
+          '<text x="' + (cx + 21) + '" y="' + (cy + 15.5) + '" font-size="13" fill="' + COL.text + '">' + g.lbl + "</text>" +
+          "</g>";
+      });
+
+      svg.innerHTML = out;
+      svg.querySelectorAll(".cp-node").forEach(el => {
+        el.addEventListener("click", () => {
+          const c = Number(el.getAttribute("data-copy"));
+          st.copyLock = st.copyLock === c ? null : c;
+          st.play = false;
+          updatePlayBtn();
+          const sc = st.mirrorView ? -c : c;
+          const first = D.roots.find(r => r.copy === sc);
+          if (first) st.sel = first.i;
+          drawAll();
+        });
+      });
+      svg.querySelector("#mirToggle").addEventListener("click", () => {
+        st.mirrorView = !st.mirrorView;
+        st.sel = D.roots[st.sel].neg;
+        drawAll();
+      });
+      svg.querySelectorAll(".grp-btn").forEach(el => {
+        el.addEventListener("click", () => {
+          const g = el.getAttribute("data-grp");
+          st.filterGroup = st.filterGroup === g ? null : g;
+          const first = st.filterGroup ? D.roots.find(r => r.group === st.filterGroup) : null;
+          if (first) st.sel = first.i;
+          drawAll();
+        });
+      });
+
+      $("genSub").textContent = (st.copyLock !== null ? "locked " + sg(activeSignedCopy()) : "auto " + (st.cycleMode === "P" ? "1→2→3 | 4" : "1→4→3→2")) + " · 240 = 40+128+60+12";
+    }
+
+    function drawInspector() {
+      const r = D.roots[st.sel];
+      $("rootTitle").textContent = "#" + r.i + " · " + vec(r.coords);
+
+      const tlGen = fmtTlGen(r.tl.gen);
+      const rows = [
+        ["Label", r.tl.k + " · q=" + sg(r.tl.q) + " · T₃=" + sg(r.tl.t3) + " · Y=" + sg(r.tl.y) + " · col " + r.tl.col + " · " + tlGen],
+        ["30-bit (E,Q)", "(" + r.E + ", " + r.Q + ") · f=" + sg(r.f) + " · Se=" + sg(r.se) + ", So=" + sg(r.so) + " · ring " + (r.cox[2] + 1) + "/8"]
+      ];
+      $("rootMeta").innerHTML = rows.map(([k, v]) => "<dt>" + k + "</dt><dd>" + v + "</dd>").join("");
+
+      const cv = $("bitsCv");
+      const [ctx, w, h] = fitCanvas(cv, 38);
+      const pad = 2, dx = (w - 2 * pad) / 30;
+      const now = st.tick % 30;
+      ctx.font = "13px ui-monospace, Menlo, Consolas, monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      for (let t = 0; t < 30; t++) {
+        const v = r.bits[t];
+        const x = pad + t * dx;
+        const bw = Math.max(2, dx - 2);
+        ctx.fillStyle = v === 0 ? COL.bg : (v > 0 ? COL.w : COL.a);
+        ctx.strokeStyle = v === 0 ? COL.line : ctx.fillStyle;
+        ctx.lineWidth = 1;
+        ctx.fillRect(x, 6, bw, 24);
+        if (v === 0) ctx.strokeRect(x, 6, bw, 24);
+        if (dx >= 16 && v !== 0) {
+          ctx.fillStyle = "#111";
+          ctx.fillText(v > 0 ? "+" : "−", x + bw / 2, 18);
+        }
+        if (t === now) {
+          ctx.strokeStyle = COL.text;
+          ctx.lineWidth = 2;
+          ctx.strokeRect(x - 1, 4, bw + 2, 28);
+        }
+      }
+    }
+
+    function populateNumbers() {
+      const tRows = D.sixteen_states.map(s =>
+        "<tr><td>" + s.multiplet + "</td><td>" + sg(s.charge) + "</td><td>" + s.colour + "</td><td>" + sg(s.T3) + "</td><td>" + sg(s.Y) + "</td></tr>"
+      ).join("");
+      const cRows = D.classes.map(c =>
+        "<tr><td>(" + c.E + ", " + c.Q + ")</td><td>" + c.n + "</td><td>" + Object.entries(c.tick_frame).map(([k, v]) => k + ":" + v).join(", ") + "</td></tr>"
+      ).join("");
+      $("numbersBody").innerHTML =
+        "<p class=\"sub\"><strong>27 sets (nodes 6, 7, 8):</strong> 1×40 (D5) + 4×16 (copies) + 4×16̄ (conjugates) + 6×10 + 12×1 = 240 roots. <strong>PF radii:</strong> " + D.pf_radii.map(x => x.toFixed(4)).join(", ") + ".</p>" +
+        "<table class=\"num-table deck-mono\"><tr><th>Multiplet</th><th>q</th><th>Col</th><th>T₃</th><th>Y</th></tr>" + tRows + "</table>" +
+        "<table class=\"num-table deck-mono\"><tr><th>(E, Q)</th><th>Roots</th><th>Tick-frame multiplets</th></tr>" + cRows + "</table>";
+    }
+
+    function drawAll() {
+      $("modeTick").setAttribute("aria-pressed", String(st.labelMode === "tick"));
+      $("cycP").setAttribute("aria-pressed", String(st.cycleMode === "P"));
+      $("cycC4").setAttribute("aria-pressed", String(st.cycleMode === "C4"));
+      drawRoof();
+      drawSixteenGrid();
+      drawGenAndCensus();
+      drawInspector();
+      Deck.setTickDisplay(st.tick, D.day);
+    }
+
+    function updatePlayBtn() {
+      const btn = $("deck-play");
+      btn.textContent = st.play ? "Pause" : "Play";
+      btn.setAttribute("aria-pressed", String(st.play));
+    }
+
+    function step(n) {
+      st.tick = Math.max(0, st.tick + n);
+      drawAll();
+    }
+
+    function frame(ts) {
+      const dt = Math.min(0.1, (ts - st.last) / 1000 || 0);
+      st.last = ts;
+      if (st.play) {
+        st.acc += dt * st.speed;
+        if (st.acc >= 1) {
+          const k = Math.floor(st.acc);
+          st.acc -= k;
+          st.tick += k;
+          drawAll();
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    // Canvas picking on E8 roof
+    function pickRoof(e) {
+      const rect = $("roof").getBoundingClientRect();
+      const px = e.clientX - rect.left;
+      const py = e.clientY - rect.top;
+      let best = -1, bestD = 16 * 16;
+      for (const h of roofHits) {
+        const d = (h[0] - px) ** 2 + (h[1] - py) ** 2;
+        if (d < bestD) { bestD = d; best = h[2]; }
+      }
+      return best;
+    }
+
+    $("roof").addEventListener("click", e => {
+      const hit = pickRoof(e);
+      if (hit >= 0) {
+        st.sel = hit;
+        drawAll();
+      }
+    });
+    $("roof").addEventListener("mousemove", e => {
+      const hit = pickRoof(e);
+      if (hit !== st.hover) {
+        st.hover = hit;
+        drawRoof();
+      }
+    });
+    $("roof").addEventListener("mouseleave", () => {
+      if (st.hover !== -1) {
+        st.hover = -1;
+        drawRoof();
+      }
+    });
+
+    $("modeTick").addEventListener("click", () => {
+      st.labelMode = "tick";
+      st.filterKind = null;
+      drawAll();
+    });
+    $("cycP").addEventListener("click", () => {
+      st.cycleMode = "P";
+      st.copyLock = null;
+      drawAll();
+    });
+    $("cycC4").addEventListener("click", () => {
+      st.cycleMode = "C4";
+      st.copyLock = null;
+      drawAll();
+    });
+
+    Deck.bindControls({
+      onPlay: () => { st.play = !st.play; updatePlayBtn(); },
+      onStep: n => { st.play = false; updatePlayBtn(); step(n); },
+      onDay: () => { st.play = false; updatePlayBtn(); step(30); },
+      onReset: () => {
+        st.tick = 0; st.acc = 0;
+        st.copyLock = null; st.filterGroup = null; st.filterKind = null;
+        drawAll();
+      },
+      onSpeed: v => { st.speed = v; }
+    });
+
+    populateNumbers();
+    updatePlayBtn();
+    drawAll();
+    window.addEventListener("resize", drawAll);
+    requestAnimationFrame(frame);
+  });
+})();
+</script>
+</body>
+</html>

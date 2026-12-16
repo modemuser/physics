@@ -9,6 +9,9 @@ from physics import observer
 from physics.math.e8 import Root
 from physics.modem.screen import reflect as F
 from physics.machine import tick
+from physics.math import counts
+from physics.modem import day_sums
+from physics.modem import readout
 from physics.modem.stack import links as L
 from physics.modem import modulation as M
 from physics.modem.screen.places import Places
@@ -28,7 +31,7 @@ def seesaw_inv_temperature(root: Sequence[int]) -> float:
 
 def tick_count_ratio(root: Sequence[int]) -> Fraction:
     """Ratio E_0 / Q = alpha/omega of empty ticks to bit-carrying ticks in a 30-tick day."""
-    e0, q = tick.counts(Root(root))
+    e0, q = readout.counts(Root(root))
     return Fraction(e0, q)
 
 
@@ -37,7 +40,7 @@ def wave_temp_ratio(root: Sequence[int]) -> Fraction:
     r = Root(root)
     b = M.brightness(r)
     energy = b[1] + 15 * b[2] + 10 * b[3] + 6 * b[5]
-    cross = tick.day_sum(r) * tick.alternating_sum(r)
+    cross = day_sums.day_sum(r) * day_sums.alternating_sum(r)
     return Fraction(15 * energy - cross, 15 * energy + cross)
 
 
@@ -46,7 +49,7 @@ def wave_inv_temperature(root: Sequence[int]) -> float:
     return math.log(float(wave_temp_ratio(root)))
 
 
-def screen_temp_ratio(root: Sequence[int], order: str = L.DEFAULT, ticks: int = tick.YEAR) -> Fraction:
+def screen_temp_ratio(root: Sequence[int], order: str = L.DEFAULT, ticks: int = counts.YEAR) -> Fraction:
     """Ratio (c_0 + c_2) / (c_1 + c_3) of energy moves on even-indexed vs odd-indexed null links."""
     m = Places(links=order)
     m.add([Root(root)])
@@ -55,7 +58,7 @@ def screen_temp_ratio(root: Sequence[int], order: str = L.DEFAULT, ticks: int = 
     return Fraction(c[0] + c[2], c[1] + c[3])
 
 
-def screen_inv_temperature(root: Sequence[int], order: str = L.DEFAULT, ticks: int = tick.YEAR) -> float:
+def screen_inv_temperature(root: Sequence[int], order: str = L.DEFAULT, ticks: int = counts.YEAR) -> float:
     """1/T = ln((c_0 + c_2) / (c_1 + c_3)) on the four links of E12."""
     return math.log(float(screen_temp_ratio(root, order=order, ticks=ticks)))
 

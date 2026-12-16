@@ -50,6 +50,7 @@ from physics.math.alphabet import BETH, DALETH
 from physics.cache import freeze
 from physics.math.e8 import CARTAN, I8, INDEX, ROOTS, THETA, Root, exact_inverse, inner
 from physics.machine import tick
+from physics.math.e8 import turns
 from physics.modem.stack import links
 
 RANK = len(I8)
@@ -261,7 +262,7 @@ def smallest_coxeter_turn() -> float:
 
 def family_turn_angles() -> list[Fraction]:
     """The turn of three on the generations (P = s_7 s_8) on R^8, in turns."""
-    return sorted(Fraction(k, DALETH) for k in _angles(tick.turn_of_three(), DALETH))
+    return sorted(Fraction(k, DALETH) for k in _angles(turns.turn_of_three(), DALETH))
 
 
 # ---- through the modem: a root's loop on the screen -----------------------------------------------------------------

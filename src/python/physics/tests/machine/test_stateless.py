@@ -34,7 +34,8 @@ from physics.bus import MeetFrame
 from physics.math.counts import ROOT_COUNT
 from physics.modem.modulation import loop as Lp
 from physics.modem.screen import raster as E, reflect
-from physics.machine import tick, chronon as chronon_mod
+from physics.machine import tick
+from physics.modem.screen import chronons as chronon_mod
 from physics.tests.targets import expected_failure, run_module
 from physics.modem.screen import quasicrystal_meetings as HM, raster_meetings as MP, chronon_meetings as WM
 
@@ -255,7 +256,7 @@ def test_target_the_full_hop_runs_back_from_its_state() -> None:
 
 
 def test_target_the_chronons_runs_back_from_its_chronons() -> None:
-    """The chronons (machine.chronon) rebuilt from its chronons and t mod 30 runs back over a fusion as the chronons itself.
+    """The chronons (modem.screen.chronons) rebuilt from its chronons and t mod 30 runs back over a fusion as the chronons itself.
     Reached in run 2726: each chronon that meets carries, on its stack undo, its age at the meeting, the partner's id
     and its root before; Chronons.unstep pops them; events is the observer's log (run 2723 found it machine state)."""
     w, k = _chronons()

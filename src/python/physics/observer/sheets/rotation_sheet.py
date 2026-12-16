@@ -559,7 +559,7 @@ def render() -> str:
         r"\pagestyle{empty}\setlength{\parindent}{0pt}",
         r"\begin{document}",
         r"{\LARGE\bfseries The rotation sheet: the axes and SI}\par\medskip",
-        r"In the SI's frame, the kelvin a base unit (ours is the bit, the kelvin an energy per bit), the axes are time $T$, length $L$, mass $M$ and temperature $\Theta$, each of length one (twice the centres of "
+        r"In the SI's frame (our base unit is the bit), the axes are time $T$, length $L$, mass $M$ and temperature $\Theta$, each of length one (twice the centres of "
         r"the tesseract's eight cubic cells). The constants, "
         r"with the powers of $c$ that make them so, are roots of $D_4$ over them: "
         r"$c=L/T$, $\hbar/c=LM$, $G/c^2=L/M$, $k_B/c^2=M/\Theta$ (determinant 2, Gram determinant 4).\par\smallskip",

@@ -12,7 +12,7 @@ In the split basis (a vector of E8 in root coordinates A, and its coordinates c 
 
     T_j (A + sum_k c_k n_k) = (w A + s theta) + (c + (g + s) e_j),   g = <w A, theta>,  s = sum_{k != j} c_k.
 
-The machine's tick (machine.chronon) and the places (modem.screen.places) use the restriction s = 0: (A, c) -> (w A, c + g e_j).
+The machine's tick (modem.screen.chronons) and the places (modem.screen.places) use the restriction s = 0: (A, c) -> (w A, c + g e_j).
 The full T_j is an isometry of E12's form; it is not of finite order. Laid in the order t mod 4 it stretches by
 lambda_12 = 1.26123... a tick, the largest eigenvalue of E12's Coxeter element (four ticks have the factor
 x^2 + x + 1 of E12's Coxeter polynomial): the 0 and the 1 of the restriction remove exactly this stretch.

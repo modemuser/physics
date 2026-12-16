@@ -19,6 +19,7 @@ import tempfile
 from physics.observer.sheets import machine_sheet as M
 from physics.math.e8 import first_numbers as F
 from physics.math.e8 import series as S
+from physics.math import counts
 
 HERE = pathlib.Path(__file__).parents[2]
 OBSOLETE = ("latch", "triangle", "the hub", "the four", "sixteen", "families", "the web", "screen", "the One")
@@ -54,6 +55,7 @@ def test_each_concept_stands_first_at_its_birth_storey() -> None:
     day where the clock first is the day (E8), and with it what the holon counts; space-time where the form first has a
     time (E10)."""
     from physics.machine import tick
+    from physics.math import counts
     births = [b for _, b in M.CONCEPTS]
     assert births == sorted(births)
     for c, b in M.CONCEPTS:
@@ -64,8 +66,8 @@ def test_each_concept_stands_first_at_its_birth_storey() -> None:
     for c in (M.PAIR_ROW, "the turn", "the clocks", "the roots and the form", M.U_ROW, M.N_ROW, M.PSI_ROW, "mass"):
         assert birth[c] == first_root == 1, c
     assert f"E{birth[M.PHI_ROW]}" == F.NUMBERS["phi"][0]
-    year = next(n for n in range(9) if S.group_order(n) == tick.YEAR)
-    assert birth["the hour and the year"] == year == 4 and S.positive_real_roots(year, 40) == tick.HOUR
+    year = next(n for n in range(9) if S.group_order(n) == counts.YEAR)
+    assert birth["the hour and the year"] == year == 4 and S.positive_real_roots(year, 40) == counts.HOUR
     day = next(n for n in range(17) if S.coxeter_order(n) == tick.DAY)
     assert birth["the day"] == day == 8
     for c in ("the bits", "charge", "couplings", "two holons", "gravity"):
@@ -171,7 +173,7 @@ def test_the_storeys_values_are_the_series() -> None:
     at = {(e[0], e[1]): [M.value(t) for t in M.values(e[2])] for e in M.entries()}
     assert at[8, "the roots and the form"] == [len(e8.storey_roots(8))]
     assert at[8, "the day"] == [S.coxeter_order(8)] == [tick.DAY]
-    assert at[4, "the hour and the year"] == [S.positive_real_roots(4, 40), S.group_order(4)] == [tick.HOUR, tick.YEAR]
+    assert at[4, "the hour and the year"] == [S.positive_real_roots(4, 40), S.group_order(4)] == [counts.HOUR, counts.YEAR]
     assert at[10, "the roots and the form"] == [-2]
     for n in M.EXTENDED:
         tex = next(e[2] for e in M.entries() if e[0] == n and e[1] == "the clocks")

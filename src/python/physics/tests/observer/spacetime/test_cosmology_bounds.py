@@ -43,7 +43,7 @@ def test_radiation_moves_baryon_number_from_the_even_source() -> None:
     """Target (Sakharov 1967, the first step toward eta_10 = 6.104 +- 0.058, Fields et al. 2020, Table IV): from the
     CP-even source, with the meeting that radiates a pair into two headings (CP broken, CRY-NEW-545), baryon number
     leaves zero."""
-    from physics.machine import chronon as chronons
+    from physics.modem.screen import chronons as chronons
     assert chronons.baryon_number_after_radiation(ticks=60) != 0
     assert PB.value("fields20_eta10_cmb") > 0
 

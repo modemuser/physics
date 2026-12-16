@@ -38,7 +38,8 @@ from physics import config
 from physics.math import e8
 from physics.math.e8 import Root
 from physics.modem.screen import raster as E
-from physics.machine import tick, chronon as Wd
+from physics.machine import tick
+from physics.modem.screen import chronons as Wd
 from physics.modem.stack import links as Lk
 from physics.modem.screen import places as Pl
 from physics.tests.targets import expected_failure, run_module

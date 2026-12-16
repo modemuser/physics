@@ -16,6 +16,7 @@ import numpy as np
 from physics.math import e8
 from physics.modem.modulation.loop import DAY
 from physics.modem import modem as M
+from physics.math.e8 import turns
 
 ETA = np.diag([-1.0, 1, 1, 1])
 
@@ -23,7 +24,8 @@ ETA = np.diag([-1.0, 1, 1, 1])
 def _four_bits(a, s: int) -> tuple[int, ...]:
     """The window's four bits of root a at tick s: <w^s C4^i a, theta>, i = 0..3."""
     from physics.machine import tick
-    w, C = tick.tick_matrix(), tick.turn_of_four()
+    from physics.math.e8 import turns
+    w, C = tick.tick_matrix(), turns.turn_of_four()
     th, G = np.array(e8.THETA, dtype=np.int64), np.array(e8.CARTAN, dtype=np.int64)
     ws = np.linalg.matrix_power(w, s)
     return tuple(int(th @ G @ ws @ np.linalg.matrix_power(C, i) @ np.array(a, dtype=np.int64)) for i in range(4))
@@ -48,7 +50,7 @@ def test_the_screens_c4_is_a_quarter_turn_with_a_hand() -> None:
     ev = np.linalg.eigvals(L)
     assert sorted((round(z.real, 9), round(z.imag, 9)) for z in ev) == [(-1, 0), (0, -1), (0, 1), (1, 0)]
     assert round(float(np.linalg.det(L[1:, 1:])), 9) == -1
-    C = tick.turn_of_four()
+    C = turns.turn_of_four()
     for a in e8.ROOTS:
         for s in range(DAY):
             v, w = _four_bits(a, s), _four_bits(tuple(int(x) for x in C @ np.array(a)), s)
@@ -60,7 +62,7 @@ def test_the_screen_shows_the_turned_four_of_the_octonion() -> None:
     +-i: one four it turns as the four links (1, i, -1, -i), one four it fixes. theta is orthogonal to everything C4
     fixes, so the bits, hence the screen, never see the fixed four; at one tick the four bits obey g_0 + .. + g_3 = 0."""
     from physics.machine import tick
-    C = tick.turn_of_four()
+    C = turns.turn_of_four()
     ev = sorted((round(z.real, 9), round(z.imag, 9)) for z in np.linalg.eigvals(C))
     assert ev == [(-1, 0), (0, -1), (0, 1)] + [(1, 0)] * 5
     G, th = np.array(e8.CARTAN), np.array(e8.THETA)
@@ -88,7 +90,7 @@ def test_the_four_links_tick_by_four_conjugate_ticks() -> None:
     the bit on link i, <w^s C^i a, theta> = <C^i (C^-i w C^i)^s a, theta>, is the root ticked by the conjugate tick
     C^-i w C^i. One tick, seen from four turned frames; the C4's i is not an i that commutes with time."""
     from physics.machine import tick
-    C, w = tick.turn_of_four(), tick.tick_matrix()
+    C, w = turns.turn_of_four(), tick.tick_matrix()
     D = C @ w @ np.linalg.inv(C)
     assert not np.array_equal(C @ w, w @ C)
     assert not any(np.allclose(D, np.linalg.matrix_power(w, k)) for k in range(30))
@@ -102,7 +104,7 @@ def test_time_on_the_screen_is_the_four_the_turn_fixes_carried_into_view_by_the_
     carries the fixed four into view as time. In the other order (tick, then turn: <C^i w^s a, theta>, one tick on
     all four links) the four bits always add to 0: a screen with no time at all."""
     from physics.machine import tick
-    C, w = tick.turn_of_four().astype(float), tick.tick_matrix().astype(float)
+    C, w = turns.turn_of_four().astype(float), tick.tick_matrix().astype(float)
     G, th = np.array(e8.CARTAN, dtype=float), np.array(e8.THETA, dtype=float)
     P = (np.eye(8) + C + C @ C + C @ C @ C) / 4
     Q = np.eye(8) - P
@@ -124,7 +126,7 @@ def test_the_day_has_a_beat_of_pure_space_that_tells_which_tick_runs() -> None:
     a beat every chronon shares. A chronons run back (w^-1) beats at 0, 1, 2; the conjugate ticks C^-k w C^k at
     (0, 1, 29), (0, 1, 2), (0, 10, 20). The turn as the machine sees it, w^-s C w^s, comes back only after a full day."""
     from physics.machine import tick
-    C, w = tick.turn_of_four().astype(float), tick.tick_matrix().astype(float)
+    C, w = turns.turn_of_four().astype(float), tick.tick_matrix().astype(float)
     G, th = np.array(e8.CARTAN, dtype=float), np.array(e8.THETA, dtype=float)
     P = (np.eye(8) + C + C @ C + C @ C @ C) / 4
     inv = np.linalg.inv

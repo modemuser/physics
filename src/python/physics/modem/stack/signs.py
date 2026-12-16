@@ -27,6 +27,8 @@ from numpy.typing import NDArray
 
 from physics.math import e8
 from physics.machine import tick
+from physics.modem import readout
+from physics.modem.day_sums import day_sum
 
 
 def heights() -> NDArray[np.int64]:
@@ -56,15 +58,15 @@ def theta_is_dominant(eps: tuple[int, ...]) -> bool:
 
 
 def day_sums() -> NDArray[np.int64]:
-    """f(a) = <a, b>, the day's bits added (tick.day_sum; f = -6Y): the same on every root of a ring of the tick."""
-    return np.array([tick.day_sum(r) for r in e8.ROOTS], dtype=np.int64)
+    """f(a) = <a, b>, the day's bits added (modem.day_sums.day_sum; f = -6Y): the same on every root of a ring of the tick."""
+    return np.array([day_sum(r) for r in e8.ROOTS], dtype=np.int64)
 
 
 def first_bit_signs() -> NDArray[np.int64]:
     """The sign of the first nonzero of the thirty bits g_t = <w^t a, theta>, t = 0..29, from tick 0."""
     out = np.zeros(len(e8.ROOTS), dtype=np.int64)
     for i, r in enumerate(e8.ROOTS):
-        g = [x for x in tick.bits(r) if x != 0]
+        g = [x for x in readout.bits(r) if x != 0]
         out[i] = int(np.sign(g[0])) if g else 0
     return out
 

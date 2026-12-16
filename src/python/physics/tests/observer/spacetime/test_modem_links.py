@@ -45,7 +45,7 @@ def test_two_frames_each_hold_one_motion_still() -> None:
         x = tuple(int(v) for v in r)
         name = PA.particle(x).name
         for _ in range(30):
-            x = tuple(int(v) for v in tick.act(w, x))
+            x = tuple(int(v) for v in e8.act(w, x))
             assert PA.particle(x).name == name
     car = [tuple(int(v) for v in c[:8]) for c in D.carriers().values()]
     for r in e8.ROOTS:
@@ -67,7 +67,7 @@ def test_the_window_curve_in_the_copies_frame() -> None:
     def day(r: tuple[int, ...]) -> list[tuple[int, ...]]:
         out = [r]
         for _ in range(29):
-            out.append(tuple(int(x) for x in tick.act(w, out[-1])))
+            out.append(tuple(int(x) for x in e8.act(w, out[-1])))
         return out
 
     kept = 0
@@ -96,7 +96,7 @@ def test_colour_shows_below_the_day_and_never_in_a_nucleon() -> None:
     w = tick.tick_matrix()
 
     def step(r: tuple[int, ...]) -> tuple[int, ...]:
-        return tuple(int(x) for x in tick.act(w, r))
+        return tuple(int(x) for x in e8.act(w, r))
 
     def colour(r: tuple[int, ...]) -> tuple[F, ...]:
         f = P.particle(r).force[:3]
@@ -187,7 +187,7 @@ def test_colour_is_the_carrier_of_three() -> None:
         r = tuple(int(x) for x in p.root)
         c = colour(r)
         assert Mo.norm(Mo.piece(r, 3)) == sum(x * x for x in c)
-        c1 = colour(tuple(int(x) for x in tick.act(w, r)))
+        c1 = colour(tuple(int(x) for x in e8.act(w, r)))
         assert c == (0, 0, 0) or c1 in ((c[2], c[0], c[1]), (c[1], c[2], c[0]))
         shares.setdefault(p.name, set()).add(Wn.colour_share(r))
     assert shares["gluon"] == {1} and shares["u"] == shares["d"] == {F(1, 3)} and shares["e"] == shares["W"] == {0}

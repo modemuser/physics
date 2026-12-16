@@ -125,3 +125,74 @@ def ground_level(z: int) -> tuple[str, str]:
                     raise ValueError(f"Z = {z}: ground level {r['Ground Level']!r} is not in LS coupling")
                 return m.group(1) + m.group(2), m.group(3) or m.group(4)
     raise KeyError(z)
+
+
+# ---------------------------------------------------------------------------------------------------- levels Z = 1 to 36 (run 2746)
+
+# NIST's term in LS coupling: an optional letter that orders terms of one name ('a 5D', "z 7P*"), the multiplicity 2S+1,
+# L's letter, a '*' for odd parity. A term in jK or jj coupling ('2[3/2]*', '(3/2,1/2)*') has no LS name and is skipped.
+_LS = r"^(?:[a-z]'?\s+)?(\d+)([SPDFGHIKLMNOQ])\*?$"
+
+
+def ls_term(term: str) -> str | None:
+    """'a 5D' -> '5D', '3P*' -> '3P' (the parity's '*' and the ordering letter dropped); None outside LS coupling."""
+    import re
+    m = re.match(_LS, term.strip())
+    return m.group(1) + m.group(2) if m else None
+
+
+def spectra_z36() -> tuple[str, ...]:
+    """The spectra fetched for run 2746: every neutral atom ('Fe I') and singly charged ion ('Fe II'), Z = 1 to 36."""
+    sym = {z: s for z, (s, _) in ionization_energies(0).items()}
+    return tuple(f"{sym[z]} {r}" for z in range(1, 37) for r in ("I", "II") if not (z == 1 and r == "II"))
+
+
+def spectrum(z: int, charge: int = 0) -> str:
+    """'Fe I' for (26, 0), 'Fe II' for (26, 1)."""
+    return f"{ionization_energies(0)[z][0]} {'I' * (charge + 1) if charge < 3 else 'IV'}"
+
+
+@functools.lru_cache(maxsize=None)
+def table(spectrum: str) -> tuple[tuple[str, str, str, Value], ...]:
+    """(config, term, J, level cm^-1) of every level below the (first) ionization limit with a level NIST gives, lowest first."""
+    top = limit(spectrum).x
+    rows = [(r['config'], r['term'], r['J'], r['level']) for r in nist_levels(spectrum)
+            if r['config'] != 'Limit' and not math.isnan(r['level'].x) and r['level'].x < top]
+    return tuple(sorted(rows, key=lambda r: r[3].x))
+
+
+def ground(spectrum: str) -> tuple[str, str, str]:
+    """(configuration, 2S+1 L, J) of the ground level, as the level table gives it (the term without order letter or parity)."""
+    c, t, j, _ = table(spectrum)[0]
+    return c, ls_term(t) or t, j
+
+
+def ground_multiplet(spectrum: str) -> Mapping[str, Value]:
+    """{J: level cm^-1} of the ground term's levels (same configuration and term as the ground level), lowest first."""
+    c0, t0, _, _ = table(spectrum)[0]
+    return types.MappingProxyType({j: v for c, t, j, v in table(spectrum) if c == c0 and t == t0})
+
+
+def first_excited_by_multiplicity(spectrum: str) -> Mapping[int, tuple[str, str, str, Value]]:
+    """{2S+1: (configuration, 2S+1 L, J, level cm^-1)}: for each multiplicity the lowest level below the limit that is not of
+    the ground term (the ground term's other J are its fine structure, read by ground_multiplet). LS terms only: a
+    multiplicity the electrons' count cannot have is a pair-coupled label and is skipped."""
+    c0, t0, _, _ = table(spectrum)[0]
+    sym, roman = spectrum.split()
+    z = next(z for z, (s, _) in ionization_energies(0).items() if s == sym)
+    odd = (z - len(roman) + 1) % 2 if set(roman) == {"I"} else None      # the electrons' count's parity (I, II, III)
+    out: dict[int, tuple[str, str, str, Value]] = {}
+    for c, t, j, v in table(spectrum):
+        name = ls_term(t)
+        if name is None or (c == c0 and t == t0):
+            continue
+        if odd is not None and int(name[:-1]) % 2 == odd:              # 2S+1 even needs an odd count: a pair-coupled
+            continue                                                   # label (Se I 4p3(4S*)6f '4F') is no LS term
+        out.setdefault(int(name[:-1]), (c, name, j, v))
+    return types.MappingProxyType(dict(sorted(out.items())))
+
+
+def sources() -> Mapping[str, Mapping[str, str]]:
+    """{file: {Source URL, Query date, Citation}} of every NIST table in registry/data (nist_sources.csv)."""
+    with open(os.path.join(DATA, 'nist_sources.csv'), encoding="utf-8") as fh:
+        return types.MappingProxyType({r['File']: types.MappingProxyType(dict(r)) for r in csv.DictReader(fh)})

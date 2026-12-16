@@ -16,6 +16,7 @@ from fractions import Fraction
 import numpy as np
 
 from physics.data import codata
+from physics.tests.targets import expected_failure, run_module
 from physics.math.alphabet import (ALEPH, BETH, DALETH, GIMEL, alpha_omega_from_u, clock, half_turn, inv_T, interval,
                                    psi, side_shares, side_shares_from_u, turn, u_from_shares)
 from physics.modem.modulation import tick_laws
@@ -477,10 +478,19 @@ def test_alpha_s_in_newton_is_the_coulomb_part_of_the_cornell_potential():
 
 
 def test_alpha_G_in_quantum_is_the_proton_mass_over_the_planck_mass_squared():
-    """alpha_G = G m_p^2/(hbar c) = (m_p/m_Planck)^2, m_Planck from CODATA; the machine's 2^-127 is within 1 per cent."""
+    """alpha_G = G m_p^2/(hbar c) = (m_p/m_Planck)^2, m_Planck from CODATA."""
     mP = cv("Planck mass")
     assert close(alpha_g_measured(), (M_P / mP) ** 2, 1e-4)
-    assert abs(alpha_g_machine() / alpha_g_measured() - 1) < 0.01
+
+
+@expected_failure("the machine's 2^-127 is 0.488% below CODATA's alpha_G (ratio 1.004879 +- 0.000022), 220 times G's "
+                  "uncertainty; only the mass axis is checked against a measurement (the tick defines the time axis). "
+                  "What dresses it is not found (Tom, 16 Dec: gravity? A guide, not a result: 1 + 2 alpha/3 = 1.004865, "
+                  "0.7 sigma, i.e. m_p = 2^-63.5 m_Planck (1 + alpha/3))")
+def test_target_the_machines_alpha_G_is_codatas_within_Gs_uncertainty():
+    """CODATA 2022: G = 6.67430(15)e-11, relative 2.2e-5, the least known constant in alpha_G = G m_p^2/(hbar c).
+    Target: the machine's gravitational coupling at the reading point equals the measured one within that."""
+    assert abs(alpha_g_machine() / alpha_g_measured() - 1) < 2.2e-5
 
 
 def test_alpha_G_in_einstein_is_half_the_schwarzschild_radius_over_the_compton_wavelength():
@@ -676,12 +686,7 @@ def test_mass_ratio_in_newton_is_the_inverse_ratio_of_recoil_speeds():
 
 
 def main() -> int:
-    tests = [(n, f) for n, f in sorted(globals().items()) if n.startswith("test_") and callable(f)]
-    for n, f in tests:
-        f()
-        print("ok", n)
-    print(len(tests), "passed")
-    return 0
+    return run_module(globals())
 
 
 if __name__ == "__main__":

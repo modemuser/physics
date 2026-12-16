@@ -1,0 +1,974 @@
+<!-- route: 6 | kind: structure -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seventy stages at E16</title>
+  <link rel="stylesheet" href="../lib/deck.css">
+  <style>
+    .stages-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, 1.16fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    @media (max-width: 860px) {
+      .stages-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+    .panel-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px 12px;
+      font-size: 13.5px;
+    }
+    .panel-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0;
+    }
+    .leg {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .leg span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .svg-box {
+      width: 100%;
+      display: block;
+      user-select: none;
+    }
+    .svg-box text {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+    .stage-tile { cursor: pointer; }
+    .stage-tile:focus-visible rect {
+      stroke: var(--text);
+      stroke-width: 2;
+    }
+    .oct-node { cursor: pointer; }
+    #stage3d {
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 440px;
+      cursor: grab;
+      touch-action: pan-y;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+    }
+    #stage3d:active { cursor: grabbing; }
+    .seg {
+      display: inline-flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .num-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin: 8px 0 14px;
+    }
+    .num-table th, .num-table td {
+      padding: 5px 8px;
+      border-bottom: 1px solid var(--line);
+      text-align: right;
+    }
+    .num-table th:first-child, .num-table td:first-child {
+      text-align: left;
+    }
+    .num-table th {
+      color: var(--muted);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+<main class="deck-main">
+
+  <section class="deck-stage" aria-label="E16 seventy stages and 3+1 projection">
+    <div class="stages-grid">
+      <div class="panel">
+        <div class="panel-bar">
+          <h2 class="panel-title">Stages</h2>
+          <div class="leg" aria-hidden="true">
+            <span><i class="dot" style="background:var(--a)"></i>A</span>
+            <span><i class="dot" style="background:var(--w)"></i>B</span>
+            <span><i class="dot" style="background:var(--ok)"></i>A∩B</span>
+          </div>
+        </div>
+        <svg id="oct" class="svg-box" viewBox="0 0 390 198" role="img" aria-label="Eight null links and overlap readout"></svg>
+        <svg id="grid70" class="svg-box" viewBox="0 0 372 342" role="img" aria-label="Seventy stages grouped by shared links with B"></svg>
+      </div>
+
+      <div class="panel">
+        <div class="panel-bar">
+          <h2 class="panel-title">In B (3+1)</h2>
+          <span class="deck-mono" id="pairBadge" style="font-size:13.5px;color:var(--muted)"></span>
+        </div>
+        <canvas id="stage3d" aria-label="3D space of stage B and light-cone projection of a body at rest in stage A"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <section class="deck-meta">
+    <div class="deck-head">
+      <h1 class="deck-title">Seventy stages at E16</h1>
+      <span class="deck-readout">tick <span id="deck-tick">0</span> · day <span id="deck-day-readout">0 / 30</span></span>
+    </div>
+    <p class="deck-caption">Pick two choices of four links out of eight. Shared links fix a sheet, a line, or a point, and project a body at rest in A onto B.</p>
+    <div class="deck-controls" role="group" aria-label="Playback and stage picker controls">
+      <button id="deck-play" aria-pressed="true">Pause</button>
+      <button id="deck-prev" aria-label="Step back one tick">−1</button>
+      <button id="deck-next" aria-label="Step forward one tick">+1</button>
+      <button id="deck-day" aria-label="Step forward one day">+30</button>
+      <button id="deck-reset">Reset</button>
+      <label>Speed <input id="deck-speed" type="range" min="1" max="30" value="10" aria-label="Ticks per second"></label>
+      <span class="seg" role="group" aria-label="Target stage to pick">
+        <button id="pickA" aria-pressed="true">Pick A</button>
+        <button id="pickB" aria-pressed="false">Pick B</button>
+      </span>
+      <button id="swapAB">Swap</button>
+      <button id="cycleBtn" aria-pressed="true">Cycle</button>
+    </div>
+    <div class="deck-status">
+      <span><strong>Exact / Lean:</strong> 70 stages, 1·16·36·16·1 overlaps [CRY-1609].</span>
+      <span><strong>Computed:</strong> projection [CRY-1518], raster distance 2(4−k) [CRY-1901], E17 second holon [CRY-1902], root crossing [CRY-1903].</span>
+    </div>
+    <nav class="deck-nav" aria-label="Scene navigation"><!--visuals-nav--></nav>
+  </section>
+
+  <details class="deck-numbers">
+    <summary>Numbers</summary>
+    <div class="deck-numbers-body">
+      <div style="overflow-x:auto"><table class="num-table deck-mono" id="overlapTable"></table></div>
+      <div style="overflow-x:auto"><table class="num-table deck-mono" id="rootTable"></table></div>
+    </div>
+  </details>
+
+</main>
+
+<script src="../lib/deck.js"></script>
+<script src="data.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+  const SVG_NS = $("oct").namespaceURI;
+
+  function el(tag, attrs, parent) {
+    const node = document.createElementNS(SVG_NS, tag);
+    if (attrs) {
+      for (const k of Object.keys(attrs)) {
+        node.setAttribute(k, String(attrs[k]));
+      }
+    }
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  let data = null;
+  const st = {
+    tick: 0,
+    phase: 0,
+    play: true,
+    speed: 10,
+    acc: 0,
+    last: 0,
+    autoCycle: true,
+    cycleTimer: 1.4,
+    cycleIdx: 0,
+    pickTarget: "A",
+    stageB: 0,       // {1,2,3,4}
+    stageA: 1,       // {1,2,3,5} -> k = 3 (sheet)
+    hoverId: -1,
+    yaw: 0.52,
+    pitch: 0.36,
+    dragging: false,
+    dragX: 0,
+    dragY: 0,
+    demoPairs: []
+  };
+
+  function sharedLinks(idA, idB) {
+    const sA = data.stages[idA].links;
+    const sB = data.stages[idB].links;
+    const setB = new Set(sB);
+    return sA.filter(x => setB.has(x));
+  }
+
+  function findStageByLinks(arr) {
+    const key = arr.slice().sort((a, b) => a - b).join(",");
+    return data.stages.findIndex(s => s.links.join(",") === key);
+  }
+
+  function buildDemoList() {
+    // Representative A stages relative to current B: k = 3, 2, 1, 0, 4
+    const bLinks = new Set(data.stages[st.stageB].links);
+    const wanted = [3, 2, 1, 0, 4];
+    st.demoPairs = wanted.map(k => {
+      const found = data.stages.find(s => s.links.filter(x => bLinks.has(x)).length === k);
+      return found ? found.id : st.stageB;
+    });
+  }
+
+  function stopAutoCycle() {
+    if (st.autoCycle) {
+      st.autoCycle = false;
+      const cb = $("cycleBtn");
+      cb.setAttribute("aria-pressed", "false");
+    }
+  }
+
+  function selectStage(id) {
+    if (id < 0 || id >= data.stages.length) return;
+    if (st.pickTarget === "A") {
+      st.stageA = id;
+    } else {
+      st.stageB = id;
+      buildDemoList();
+    }
+    renderAll();
+  }
+
+  function toggleLinkOnActive(linkIdx) {
+    stopAutoCycle();
+    const curId = st.pickTarget === "A" ? st.stageA : st.stageB;
+    const cur = data.stages[curId].links.slice();
+    if (cur.includes(linkIdx)) {
+      // Pick the complement-swap or keep; swap out linkIdx with lowest unused link so 4 links remain
+      const unused = [0, 1, 2, 3, 4, 5, 6, 7].filter(i => !cur.includes(i));
+      const next = cur.filter(i => i !== linkIdx).concat([unused[0]]);
+      selectStage(findStageByLinks(next));
+    } else {
+      const next = cur.slice(1).concat([linkIdx]);
+      selectStage(findStageByLinks(next));
+    }
+  }
+
+  function renderOctagon() {
+    const svg = $("oct");
+    const col = Deck.cssVars();
+    svg.innerHTML = "";
+
+    const activeA = st.hoverId >= 0 && st.pickTarget === "A" ? st.hoverId : st.stageA;
+    const activeB = st.hoverId >= 0 && st.pickTarget === "B" ? st.hoverId : st.stageB;
+    const setA = new Set(data.stages[activeA].links);
+    const setB = new Set(data.stages[activeB].links);
+    const k = data.stages[activeA].links.filter(x => setB.has(x)).length;
+    const info = data.k_info[String(k)];
+
+    const cx = 84, cy = 99, R = 58;
+    const pts = [];
+    for (let i = 0; i < 8; i++) {
+      const a = -Math.PI / 2 + (i / 8) * Math.PI * 2;
+      pts.push([cx + R * Math.cos(a), cy + R * Math.sin(a)]);
+    }
+
+    // Outer octagon ring
+    el("polygon", {
+      points: pts.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" "),
+      fill: "none",
+      stroke: col.line,
+      "stroke-width": 1.2
+    }, svg);
+
+    // Draw A3 (6 edges) for Stage A and Stage B
+    const linksA = data.stages[activeA].links;
+    const linksB = data.stages[activeB].links;
+    for (let i = 0; i < 4; i++) {
+      for (let j = i + 1; j < 4; j++) {
+        const p1 = pts[linksB[i]], p2 = pts[linksB[j]];
+        el("line", {
+          x1: p1[0], y1: p1[1], x2: p2[0], y2: p2[1],
+          stroke: col.w, "stroke-width": 1.8, "stroke-opacity": 0.45
+        }, svg);
+      }
+    }
+    for (let i = 0; i < 4; i++) {
+      for (let j = i + 1; j < 4; j++) {
+        const p1 = pts[linksA[i]], p2 = pts[linksA[j]];
+        const both = setB.has(linksA[i]) && setB.has(linksA[j]);
+        el("line", {
+          x1: p1[0], y1: p1[1], x2: p2[0], y2: p2[1],
+          stroke: both ? col.ok : col.a,
+          "stroke-width": both ? 2.6 : 1.8,
+          "stroke-opacity": both ? 0.9 : 0.55,
+          "stroke-dasharray": both ? "none" : "4 3"
+        }, svg);
+      }
+    }
+
+    // 8 link nodes
+    for (let i = 0; i < 8; i++) {
+      const [x, y] = pts[i];
+      const inA = setA.has(i), inB = setB.has(i);
+      const g = el("g", { class: "oct-node", tabindex: "0", "aria-label": "Link " + (i + 1) }, svg);
+      g.addEventListener("click", () => toggleLinkOnActive(i));
+      g.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleLinkOnActive(i); }
+      });
+
+      if (inA && inB) {
+        el("circle", { cx: x, cy: y, r: 15, fill: col.ok, "fill-opacity": 0.24, stroke: col.ok, "stroke-width": 2.2 }, g);
+      } else if (inA) {
+        el("circle", { cx: x, cy: y, r: 14, fill: col.a, "fill-opacity": 0.22, stroke: col.a, "stroke-width": 2.0 }, g);
+      } else if (inB) {
+        el("circle", { cx: x, cy: y, r: 14, fill: col.w, "fill-opacity": 0.22, stroke: col.w, "stroke-width": 2.0 }, g);
+      } else {
+        el("circle", { cx: x, cy: y, r: 12.5, fill: col.bg, stroke: col.line, "stroke-width": 1.3 }, g);
+      }
+
+      const txt = el("text", {
+        x: x, y: y + 5,
+        "text-anchor": "middle",
+        "font-size": 13.5,
+        "font-weight": (inA || inB) ? 700 : 400,
+        fill: (inA || inB) ? col.text : col.muted
+      }, g);
+      txt.textContent = "n" + (i + 1);
+    }
+
+    // Right half: exact projection readout for (A, B)
+    const rx = 172;
+    const rows = [
+      { label: "Stage A", val: "{" + linksA.map(i => i + 1).join(",") + "}", c: col.a },
+      { label: "Stage B", val: "{" + linksB.map(i => i + 1).join(",") + "}", c: col.w },
+      { label: "Overlap k", val: k + " (" + info.shared_name + ")", c: col.ok },
+      { label: "Speed v", val: info.v_str + " (" + info.v.toFixed(2) + ")", c: col.text },
+      { label: "Mass M/m", val: info.mass_ratio_str + " (" + info.mass_ratio.toFixed(2) + ")", c: col.text },
+      { label: "Energy E/m", val: info.energy_ratio_str + " (" + info.energy_ratio.toFixed(2) + ")", c: col.text },
+      { label: "Clock dτ/dt", val: info.dtau_dt_str + " (" + info.dtau_dt.toFixed(2) + ")", c: col.text },
+      { label: "|H_A−H_B|²", val: String(info.pixel_dist2), c: col.muted }
+    ];
+    rows.forEach((r, idx) => {
+      const y = 24 + idx * 22;
+      const t1 = el("text", { x: rx, y: y, "font-size": 13.5, fill: col.muted }, svg);
+      t1.textContent = r.label;
+      const t2 = el("text", { x: 384, y: y, "text-anchor": "end", "font-size": 13.5, "font-weight": 600, fill: r.c }, svg);
+      t2.textContent = r.val;
+    });
+  }
+
+  function renderGrid70() {
+    const svg = $("grid70");
+    const col = Deck.cssVars();
+    svg.innerHTML = "";
+
+    const setB = new Set(data.stages[st.stageB].links);
+    const setA = new Set(data.stages[st.stageA].links);
+
+    // Group the 70 stages by k = |S & B| in order 4, 3, 2, 1, 0
+    const groups = { 4: [], 3: [], 2: [], 1: [], 0: [] };
+    for (const s of data.stages) {
+      const k = s.links.filter(x => setB.has(x)).length;
+      groups[k].push(s);
+    }
+
+    const bands = [
+      { k: 4, title: "k=4 · self (1)", cols: 1 },
+      { k: 3, title: "k=3 · sheet (16)", cols: 8 },
+      { k: 2, title: "k=2 · line (36)", cols: 12 },
+      { k: 1, title: "k=1 · point (16)", cols: 8 },
+      { k: 0, title: "k=0 · none (1)", cols: 1 }
+    ];
+
+    let y = 16;
+    const tileW = 26, tileH = 19, gapX = 4, gapY = 4;
+
+    for (const b of bands) {
+      const lbl = el("text", { x: 8, y: y, "font-size": 14, "font-weight": 600, fill: col.muted }, svg);
+      lbl.textContent = b.title;
+      y += 6;
+
+      const items = groups[b.k];
+      const nRows = Math.ceil(items.length / b.cols);
+      for (let i = 0; i < items.length; i++) {
+        const s = items[i];
+        const r = Math.floor(i / b.cols);
+        const c = i % b.cols;
+        const tx = 8 + c * (tileW + gapX);
+        const ty = y + r * (tileH + gapY);
+
+        const isA = s.id === st.stageA;
+        const isB = s.id === st.stageB;
+        const isHov = s.id === st.hoverId;
+
+        const g = el("g", {
+          class: "stage-tile",
+          tabindex: "0",
+          "aria-label": "Stage {" + s.links.map(x => x + 1).join(",") + "} k=" + b.k
+        }, svg);
+
+        g.addEventListener("click", () => {
+          stopAutoCycle();
+          selectStage(s.id);
+        });
+        g.addEventListener("mouseenter", () => {
+          st.hoverId = s.id;
+          renderOctagon();
+        });
+        g.addEventListener("mouseleave", () => {
+          st.hoverId = -1;
+          renderOctagon();
+        });
+        g.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            stopAutoCycle();
+            selectStage(s.id);
+          }
+        });
+
+        let stroke = col.line;
+        let sw = 1;
+        let fill = col.bg;
+        if (isA && isB) { stroke = col.ok; sw = 2.2; fill = "rgba(47,168,122,0.18)"; }
+        else if (isA) { stroke = col.a; sw = 2.2; fill = "rgba(110,195,255,0.16)"; }
+        else if (isB) { stroke = col.w; sw = 2.2; fill = "rgba(255,174,94,0.16)"; }
+        else if (isHov) { stroke = col.text; sw = 1.6; }
+
+        el("rect", {
+          x: tx, y: ty, width: tileW, height: tileH, rx: 4,
+          fill: fill, stroke: stroke, "stroke-width": sw
+        }, g);
+
+        // 4x2 mini link dots inside each tile
+        const sSet = new Set(s.links);
+        for (let li = 0; li < 8; li++) {
+          const dx = tx + 5 + (li % 4) * 5.3;
+          const dy = ty + 6 + Math.floor(li / 4) * 7;
+          const on = sSet.has(li);
+          let dc = col.line;
+          if (on) {
+            if (setB.has(li) && setA.has(li) && (isA || isB)) dc = col.ok;
+            else if (setB.has(li)) dc = col.w;
+            else dc = col.a;
+          }
+          el("circle", { cx: dx, cy: dy, r: on ? 2.0 : 1.1, fill: dc }, g);
+        }
+      }
+      y += nRows * (tileH + gapY) + 16;
+    }
+  }
+
+  function renderTables() {
+    const ot = $("overlapTable");
+    let oh = "<thead><tr><th>k shared</th><th>Count</th><th>Slice</th><th>Sheet v</th><th>M/m</th><th>E/m</th><th>Body v</th><th>dτ/dt</th><th>|H_A−H_B|²</th></tr></thead><tbody>";
+    for (const k of ["4", "3", "2", "1", "0"]) {
+      const r = data.k_info[k];
+      oh += `<tr><td>${r.k}</td><td>${r.count}</td><td>${r.shared_name}</td><td>${r.sheet_v_str || "—"}</td><td>${r.mass_ratio_str}</td><td>${r.energy_ratio_str}</td><td>${r.v_str}</td><td>${r.dtau_dt_str}</td><td>${r.pixel_dist2}</td></tr>`;
+    }
+    ot.innerHTML = oh + "</tbody>";
+
+    const rt = $("rootTable");
+    let rh = "<thead><tr><th>Root kind (CRY-1903)</th><th>Stages at rest</th><th>m² at rest</th><th>Other stages</th></tr></thead><tbody>";
+    for (const row of data.root_crossing) {
+      rh += `<tr><td>${row.kind}</td><td>${row.at_rest_stages}</td><td>${row.m2}</td><td>${row.other}</td></tr>`;
+    }
+    rt.innerHTML = rh + "</tbody>";
+  }
+
+  function rot3(p, yaw, pitch) {
+    const cy = Math.cos(yaw), sy = Math.sin(yaw);
+    const cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const x1 = p[0] * cy - p[2] * sy;
+    const z1 = p[0] * sy + p[2] * cy;
+    const y2 = p[1] * cp - z1 * sp;
+    const z2 = p[1] * sp + z1 * cp;
+    return [x1, y2, z2];
+  }
+
+  function proj3(p, cx, cy, scale, yaw, pitch) {
+    const q = rot3(p, yaw, pitch);
+    const persp = 3.4 / (3.4 - q[2] * 0.55);
+    return [cx + q[0] * scale * persp, cy - q[1] * scale * persp, q[2]];
+  }
+
+  function vnorm(v) {
+    const L = Math.hypot(v[0], v[1], v[2]);
+    return L > 1e-12 ? [v[0] / L, v[1] / L, v[2] / L] : [0, 0, 0];
+  }
+
+  function draw3D() {
+    if (!data) return;
+    const cv = $("stage3d");
+    const ctx = cv.getContext("2d");
+    const col = Deck.cssVars();
+    const dpr = window.devicePixelRatio || 1;
+    const w = cv.clientWidth || 520;
+    const h = cv.clientHeight || 460;
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+      cv.width = Math.round(w * dpr);
+      cv.height = Math.round(h * dpr);
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    const bLinks = data.stages[st.stageB].links;
+    const aLinks = data.stages[st.stageA].links;
+    const aSet = new Set(aLinks);
+    const sharedIdx = [];
+    const otherIdx = [];
+    for (let i = 0; i < 4; i++) {
+      if (aSet.has(bLinks[i])) sharedIdx.push(i);
+      else otherIdx.push(i);
+    }
+    const k = sharedIdx.length;
+    const info = data.k_info[String(k)];
+
+    $("pairBadge").textContent = "k=" + k + " · " + info.shared_name + " · v=" + info.v_str;
+
+    // Split canvas: upper 67% = 3D stage B, lower 33% = 1+1 light-cone slice
+    const splitY = Math.round(h * 0.67);
+    const cx3 = w * 0.5;
+    const cy3 = splitY * 0.52;
+    const scale = Math.min(w, splitY) * 0.34;
+    const verts = data.tet_verts;
+
+    // 3D bounding reference ring
+    ctx.strokeStyle = col.grid;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let i = 0; i <= 48; i++) {
+      const ang = (i / 48) * Math.PI * 2;
+      const p = proj3([Math.cos(ang), 0, Math.sin(ang)], cx3, cy3, scale, st.yaw, st.pitch);
+      if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+    }
+    ctx.stroke();
+
+    // Exact spatial motion direction uDir in B's 3-space (normalized)
+    let rawDir = [0, 0, 0];
+    for (let i = 0; i < 4; i++) {
+      const wt = aSet.has(bLinks[i]) ? info.spatial_w_shared : info.spatial_w_other;
+      rawDir[0] += wt * verts[i][0];
+      rawDir[1] += wt * verts[i][1];
+      rawDir[2] += wt * verts[i][2];
+    }
+    const uDir = vnorm(rawDir);
+
+    // Draw tetrahedral edges (12 steps of B's A3)
+    const pVerts = verts.map(v => proj3(v, cx3, cy3, scale, st.yaw, st.pitch));
+    for (let i = 0; i < 4; i++) {
+      for (let j = i + 1; j < 4; j++) {
+        const bothShared = aSet.has(bLinks[i]) && aSet.has(bLinks[j]);
+        ctx.strokeStyle = bothShared ? col.ok : col.line;
+        ctx.lineWidth = bothShared ? 2.4 : 1.3;
+        ctx.beginPath();
+        ctx.moveTo(pVerts[i][0], pVerts[i][1]);
+        ctx.lineTo(pVerts[j][0], pVerts[j][1]);
+        ctx.stroke();
+      }
+    }
+
+    // Highlight shared spatial slice A & B inside B's 3-space
+    // Drift phase oscillates smoothly in [-0.7, +0.7] along uDir for sheet/line/point visualization
+    const cyc = ((st.phase % 2.4) / 2.4);
+    const drift = (cyc * 2 - 1) * 0.72;
+
+    if (k === 4) {
+      // Whole tetrahedron shared
+      const faces = [[0,1,2],[0,1,3],[0,2,3],[1,2,3]];
+      ctx.fillStyle = "rgba(47, 168, 122, 0.14)";
+      for (const f of faces) {
+        ctx.beginPath();
+        ctx.moveTo(pVerts[f[0]][0], pVerts[f[0]][1]);
+        ctx.lineTo(pVerts[f[1]][0], pVerts[f[1]][1]);
+        ctx.lineTo(pVerts[f[2]][0], pVerts[f[2]][1]);
+        ctx.closePath();
+        ctx.fill();
+      }
+    } else if (k === 3) {
+      // Shared 2-plane (sheet): triangle of the 3 shared vertices + drifting 2-plane sheet
+      const [i0, i1, i2] = sharedIdx;
+      ctx.fillStyle = "rgba(47, 168, 122, 0.22)";
+      ctx.beginPath();
+      ctx.moveTo(pVerts[i0][0], pVerts[i0][1]);
+      ctx.lineTo(pVerts[i1][0], pVerts[i1][1]);
+      ctx.lineTo(pVerts[i2][0], pVerts[i2][1]);
+      ctx.closePath();
+      ctx.fill();
+
+      // Extended drifting sheet perpendicular to uDir
+      const e1 = vnorm([verts[i1][0] - verts[i0][0], verts[i1][1] - verts[i0][1], verts[i1][2] - verts[i0][2]]);
+      const e2 = vnorm([
+        uDir[1] * e1[2] - uDir[2] * e1[1],
+        uDir[2] * e1[0] - uDir[0] * e1[2],
+        uDir[0] * e1[1] - uDir[1] * e1[0]
+      ]);
+      const sd = drift * info.sheet_v * 1.6;
+      const shR = 1.05;
+      const corners = [[-1,-1],[1,-1],[1,1],[-1,1]].map(([a, b]) => [
+        uDir[0] * sd + (e1[0] * a + e2[0] * b) * shR,
+        uDir[1] * sd + (e1[1] * a + e2[1] * b) * shR,
+        uDir[2] * sd + (e1[2] * a + e2[2] * b) * shR
+      ]).map(pt => proj3(pt, cx3, cy3, scale, st.yaw, st.pitch));
+
+      ctx.fillStyle = "rgba(47, 168, 122, 0.14)";
+      ctx.strokeStyle = col.ok;
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      corners.forEach((p, idx) => idx === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]));
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    } else if (k === 2) {
+      // Shared 1D line between the 2 shared vertices, drifting at v_line = 1/sqrt(3)
+      const [i0, i1] = sharedIdx;
+      const e1 = vnorm([verts[i1][0] - verts[i0][0], verts[i1][1] - verts[i0][1], verts[i1][2] - verts[i0][2]]);
+      const ld = drift * info.sheet_v * 1.4;
+      const pA = proj3([uDir[0] * ld - e1[0] * 1.15, uDir[1] * ld - e1[1] * 1.15, uDir[2] * ld - e1[2] * 1.15], cx3, cy3, scale, st.yaw, st.pitch);
+      const pB = proj3([uDir[0] * ld + e1[0] * 1.15, uDir[1] * ld + e1[1] * 1.15, uDir[2] * ld + e1[2] * 1.15], cx3, cy3, scale, st.yaw, st.pitch);
+      ctx.strokeStyle = col.ok;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(pA[0], pA[1]);
+      ctx.lineTo(pB[0], pB[1]);
+      ctx.stroke();
+    } else if (k === 1) {
+      // Shared 0D point moving along uDir at v_point = 1 (null)
+      const pd = drift * 1.05;
+      const pp = proj3([uDir[0] * pd, uDir[1] * pd, uDir[2] * pd], cx3, cy3, scale, st.yaw, st.pitch);
+      ctx.fillStyle = col.ok;
+      ctx.beginPath();
+      ctx.arc(pp[0], pp[1], 6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Draw motion axis and animated body at rest in Stage A
+    const orig = proj3([0, 0, 0], cx3, cy3, scale, st.yaw, st.pitch);
+    if (info.v > 0) {
+      const mStart = proj3([-uDir[0] * 1.05, -uDir[1] * 1.05, -uDir[2] * 1.05], cx3, cy3, scale, st.yaw, st.pitch);
+      const mEnd = proj3([uDir[0] * 1.05, uDir[1] * 1.05, uDir[2] * 1.05], cx3, cy3, scale, st.yaw, st.pitch);
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = col.a;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(mStart[0], mStart[1]);
+      ctx.lineTo(mEnd[0], mEnd[1]);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Body position along uDir: wraps smoothly across [-0.9, +0.9] at speed proportional to v
+    const travel = info.v > 0 ? (((st.phase * info.v * 1.7) % 1.8) - 0.9) : 0;
+    const bPos3 = [uDir[0] * travel, uDir[1] * travel, uDir[2] * travel];
+    const bPos = proj3(bPos3, cx3, cy3, scale, st.yaw, st.pitch);
+
+    // Body velocity arrow
+    if (info.v > 0) {
+      const tip3 = [bPos3[0] + uDir[0] * info.v * 1.3, bPos3[1] + uDir[1] * info.v * 1.3, bPos3[2] + uDir[2] * info.v * 1.3];
+      const tip = proj3(tip3, cx3, cy3, scale, st.yaw, st.pitch);
+      ctx.strokeStyle = col.a;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(bPos[0], bPos[1]);
+      ctx.lineTo(tip[0], tip[1]);
+      ctx.stroke();
+      const ang = Math.atan2(tip[1] - bPos[1], tip[0] - bPos[0]);
+      ctx.fillStyle = col.a;
+      ctx.beginPath();
+      ctx.moveTo(tip[0], tip[1]);
+      ctx.lineTo(tip[0] - 8 * Math.cos(ang - 0.45), tip[1] - 8 * Math.sin(ang - 0.45));
+      ctx.lineTo(tip[0] - 8 * Math.cos(ang + 0.45), tip[1] - 8 * Math.sin(ang + 0.45));
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // Body orb + proper time dial ring
+    const orbR = 11 + (info.mass_ratio - 1) * 14;
+    ctx.fillStyle = col.a;
+    ctx.beginPath();
+    ctx.arc(bPos[0], bPos[1], orbR, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = col.text;
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+
+    // Proper time hand inside the orb (rotates at dtau/dt rate)
+    const tauAngle = -Math.PI / 2 + st.phase * info.dtau_dt * Math.PI * 0.9;
+    ctx.strokeStyle = col.bg;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(bPos[0], bPos[1]);
+    ctx.lineTo(bPos[0] + (orbR - 2) * Math.cos(tauAngle), bPos[1] + (orbR - 2) * Math.sin(tauAngle));
+    ctx.stroke();
+
+    // Origin marker
+    ctx.fillStyle = col.w;
+    ctx.beginPath();
+    ctx.arc(orig[0], orig[1], 3.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 4 tetrahedral link vertices of Stage B
+    for (let i = 0; i < 4; i++) {
+      const [px, py] = pVerts[i];
+      const shared = aSet.has(bLinks[i]);
+      ctx.fillStyle = shared ? col.ok : col.w;
+      ctx.beginPath();
+      ctx.arc(px, py, shared ? 6.5 : 5.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = col.bg;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.fillStyle = col.text;
+      ctx.font = "600 13.5px ui-monospace, Menlo, Consolas, monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("n" + (bLinks[i] + 1), px + (px - cx3) * 0.16, py + (py - cy3) * 0.16);
+    }
+
+    // Top-left label on 3D canvas
+    ctx.fillStyle = col.muted;
+    ctx.font = "600 13.5px ui-monospace, Menlo, Consolas, monospace";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "top";
+    ctx.fillText("Stage B 3-space (drag to turn)", 12, 10);
+    ctx.fillStyle = col.a;
+    ctx.fillText("body at rest in A: M/m=" + info.mass_ratio_str + "  v=" + info.v_str, 12, 29);
+
+    // ---- Lower 33%: 1+1 Spacetime Light-Cone Slice along motion axis ----
+    ctx.strokeStyle = col.line;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(10, splitY);
+    ctx.lineTo(w - 10, splitY);
+    ctx.stroke();
+
+    const lcTop = splitY + 14;
+    const lcBot = h - 18;
+    const lcH = lcBot - lcTop;
+    const lcCx = w * 0.5;
+    const lcMaxX = Math.min(w * 0.36, lcH);
+
+    // Shaded light cone
+    ctx.fillStyle = col.cone;
+    ctx.beginPath();
+    ctx.moveTo(lcCx, lcBot);
+    ctx.lineTo(lcCx - lcMaxX, lcBot - lcMaxX);
+    ctx.lineTo(lcCx + lcMaxX, lcBot - lcMaxX);
+    ctx.closePath();
+    ctx.fill();
+
+    // Light cone edges x = +-t
+    ctx.strokeStyle = col.muted;
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(lcCx - lcMaxX, lcBot - lcMaxX);
+    ctx.lineTo(lcCx, lcBot);
+    ctx.lineTo(lcCx + lcMaxX, lcBot - lcMaxX);
+    ctx.stroke();
+
+    // B's time axis (x = 0)
+    ctx.strokeStyle = col.w;
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(lcCx, lcBot);
+    ctx.lineTo(lcCx, lcTop);
+    ctx.stroke();
+
+    // Shared sheet/line/point drift worldline (v_sheet = 1/3, 1/sqrt3, 1)
+    if (info.sheet_v !== null) {
+      ctx.save();
+      ctx.setLineDash([4, 3]);
+      ctx.strokeStyle = col.ok;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(lcCx, lcBot);
+      ctx.lineTo(lcCx + info.sheet_v * lcMaxX, lcBot - lcMaxX);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Body worldline x = v * t and animated tick marker
+    const bodyTopX = lcCx + info.v * lcMaxX;
+    ctx.strokeStyle = col.a;
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.moveTo(lcCx, lcBot);
+    ctx.lineTo(bodyTopX, lcBot - lcMaxX);
+    ctx.stroke();
+
+    const fracT = (st.tick % data.day) / data.day;
+    const dotY = lcBot - fracT * lcMaxX;
+    const dotX = lcCx + info.v * fracT * lcMaxX;
+    ctx.fillStyle = col.a;
+    ctx.beginPath();
+    ctx.arc(dotX, dotY, 5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Light-cone labels (>= 13px)
+    ctx.fillStyle = col.muted;
+    ctx.font = "600 13.5px ui-monospace, Menlo, Consolas, monospace";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "top";
+    ctx.fillText("1+1 slice (t, x)", 12, splitY + 8);
+    ctx.fillStyle = col.w;
+    ctx.textAlign = "center";
+    ctx.fillText("t_B", lcCx, lcTop - 2);
+    if (info.sheet_v_str) {
+      ctx.fillStyle = col.ok;
+      ctx.textAlign = "left";
+      ctx.fillText(info.shared_name + " v=" + info.sheet_v_str, lcCx + info.sheet_v * lcMaxX + 6, lcBot - lcMaxX);
+    }
+    ctx.fillStyle = col.a;
+    ctx.textAlign = "right";
+    ctx.fillText("E/m=" + info.energy_ratio_str + "  dτ/dt=" + info.dtau_dt_str, w - 12, splitY + 8);
+  }
+
+  function renderAll() {
+    if (!data) return;
+    renderOctagon();
+    renderGrid70();
+    draw3D();
+    Deck.setTickDisplay(st.tick, data.day);
+  }
+
+  function step(n) {
+    st.tick = Math.max(0, st.tick + n);
+    st.phase = Math.max(0, st.phase + n * 0.12);
+    draw3D();
+    Deck.setTickDisplay(st.tick, data.day);
+  }
+
+  function frame(ts) {
+    const dt = Math.min(0.1, (ts - st.last) / 1000 || 0);
+    st.last = ts;
+    if (st.play && data) {
+      st.phase += dt * (st.speed * 0.14);
+      if (!st.dragging) st.yaw += dt * 0.18;
+      st.acc += dt * st.speed;
+      if (st.acc >= 1) {
+        const k = Math.floor(st.acc);
+        st.acc -= k;
+        st.tick += k;
+        Deck.setTickDisplay(st.tick, data.day);
+      }
+      if (st.autoCycle) {
+        st.cycleTimer += dt;
+        if (st.cycleTimer >= 2.2) {
+          st.cycleTimer = 0;
+          st.cycleIdx = (st.cycleIdx + 1) % st.demoPairs.length;
+          st.stageA = st.demoPairs[st.cycleIdx];
+          renderOctagon();
+          renderGrid70();
+        }
+      }
+      draw3D();
+    }
+    requestAnimationFrame(frame);
+  }
+
+  // Bind controls
+  Deck.bindControls({
+    onPlay: function () {
+      st.play = !st.play;
+      const btn = $("deck-play");
+      btn.textContent = st.play ? "Pause" : "Play";
+      btn.setAttribute("aria-pressed", String(st.play));
+    },
+    onStep: function (n) {
+      st.play = false;
+      const btn = $("deck-play");
+      btn.textContent = "Play";
+      btn.setAttribute("aria-pressed", "false");
+      step(n);
+    },
+    onDay: function () { step(30); },
+    onReset: function () {
+      st.tick = 0;
+      st.phase = 0;
+      st.acc = 0;
+      st.cycleTimer = 0;
+      renderAll();
+    },
+    onSpeed: function (v) { st.speed = v; }
+  });
+
+  $("pickA").addEventListener("click", () => {
+    st.pickTarget = "A";
+    $("pickA").setAttribute("aria-pressed", "true");
+    $("pickB").setAttribute("aria-pressed", "false");
+  });
+  $("pickB").addEventListener("click", () => {
+    st.pickTarget = "B";
+    $("pickA").setAttribute("aria-pressed", "false");
+    $("pickB").setAttribute("aria-pressed", "true");
+  });
+  $("swapAB").addEventListener("click", () => {
+    stopAutoCycle();
+    const tmp = st.stageA;
+    st.stageA = st.stageB;
+    st.stageB = tmp;
+    buildDemoList();
+    renderAll();
+  });
+  $("cycleBtn").addEventListener("click", () => {
+    st.autoCycle = !st.autoCycle;
+    st.cycleTimer = 0;
+    $("cycleBtn").setAttribute("aria-pressed", String(st.autoCycle));
+  });
+
+  // Drag to orbit 3D tetrahedron
+  const cv = $("stage3d");
+  cv.addEventListener("pointerdown", e => {
+    st.dragging = true;
+    st.dragX = e.clientX;
+    st.dragY = e.clientY;
+    cv.setPointerCapture(e.pointerId);
+  });
+  cv.addEventListener("pointermove", e => {
+    if (!st.dragging) return;
+    st.yaw += (e.clientX - st.dragX) * 0.01;
+    st.pitch = Math.max(-1.2, Math.min(1.2, st.pitch + (e.clientY - st.dragY) * 0.01));
+    st.dragX = e.clientX;
+    st.dragY = e.clientY;
+    draw3D();
+  });
+  const endDrag = () => { st.dragging = false; };
+  cv.addEventListener("pointerup", endDrag);
+  cv.addEventListener("pointercancel", endDrag);
+
+  Deck.loadData().then(function (d) {
+    data = d;
+    buildDemoList();
+    st.stageA = st.demoPairs[0]; // k = 3 sheet
+    renderTables();
+    renderAll();
+    requestAnimationFrame(frame);
+  });
+  window.addEventListener("resize", draw3D);
+})();
+</script>
+</body>
+</html>

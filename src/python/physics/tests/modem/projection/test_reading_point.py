@@ -338,6 +338,52 @@ def test_alpha_w_is_derived_like_the_reading_point() -> None:
     assert config.setting("weak_per_day").kind not in ("put in", "ansatz")
 
 
+# ---------------------------------------------------------------------------------------------- 5. candidate structural reasons (run 2766)
+
+def test_w3_photon_and_z_shares_on_the_cartan_and_roots() -> None:
+    """Candidate 1: in E8's Killing form, W3 = sin theta_W A + cos theta_W Z has squared projection shares (3/8, 5/8)
+    on (A, Z), orthogonal <h_T3, h_Y> = 0 and <h_Q, h_Z> = 0; on the 240 roots, Tr T3^2/Tr Q^2 = 3/8, Tr Y^2/Tr Q^2 =
+    5/8, and Tr Z^2/Tr Q^2 = 15/64."""
+    from physics.modem.projection import reading_point as R
+    shares = R.w3_photon_z_shares()
+    assert shares == (Fraction(3, 8), Fraction(5, 8))
+    traces = R.root_charge_trace_shares()
+    assert traces == {"T3/Q": Fraction(3, 8), "Y/Q": Fraction(5, 8), "Z/Q": Fraction(15, 64)}
+
+
+def test_e8_and_tick_counts_at_the_reading_point() -> None:
+    """Candidate 2: exact E8, family, and tick counts at omega = 3/8, alpha = 5/8, 1 - u^2 = 15/16: 15 SM Weyl roots
+    per family out of SO(10)'s 16, 1/alpha_em = 120/(15/16) = 128 = 2^7, 240 * (5/8, 3/8) = (150, 90),
+    120 * (5/8, 3/8) = (75, 45), while 30 * 3/8 = 45/4 is not whole (no root has tick share omega = 3/8)."""
+    from physics.modem.projection import reading_point as R
+    c = R.reading_point_counts()
+    assert c["interval"] == Fraction(15, 16)
+    assert c["family_weyl_roots"] == 15
+    assert c["inverse_alpha_em"] == 128
+    assert c["alpha_w_alpha_omega"] == Fraction(1, 128)
+    assert c["year_shares"] == (75, 45)
+    assert c["root_shares"] == (150, 90)
+    assert c["day_omega"] == Fraction(45, 4)
+    assert c["roots_with_tick_omega"] == 0
+    assert c["roots_with_side_omega"] == 0 and c["roots_with_side_alpha"] == 0
+
+
+def test_only_two_rational_points_give_a_power_of_two_for_inverse_alpha_em() -> None:
+    """Candidate 3: over all rational u in (-1, 0], 1/alpha_em(u) = 120/(1 - u^2) = 2^k has exactly two solutions,
+    u = -1/4 (k = 7, 1/alpha_em = 128, alpha_G = 2^-127) and u = -7/8 (k = 9, 1/alpha_em = 512, alpha_G = 2^-129)."""
+    from physics.modem.projection import reading_point as R
+    pts = R.rational_power_of_two_points()
+    assert pts == [(7, Fraction(-1, 4)), (9, Fraction(-7, 8))]
+
+
+@expected_failure("reading_share remains an ansatz in config.py: equating the modem bit share omega to W3's photon "
+                  "share 3/8 (or preferring 1/alpha_em = 2^7 = 128) is an identification not forced by E8, E9, or "
+                  "the tick; at omega = 3/8 the modem's weak mixing is alpha omega = 15/64, not 3/8")
+def test_the_reading_share_is_forced_without_an_ansatz() -> None:
+    """Target: reading_share is derived from E8, E9, or the tick, not an ansatz or put-in in config.py."""
+    assert config.setting("reading_share").kind not in ("put in", "ansatz")
+
+
 def main() -> int:
     return run_module(globals())
 

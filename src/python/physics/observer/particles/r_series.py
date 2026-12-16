@@ -122,18 +122,52 @@ def _flavours_at(lo: float, marks) -> int:
     return K.LIGHT_FLAVOURS + sum(1 for m in marks if m <= lo)
 
 
-def alpha_s(mu: float, anchor: tuple[float, float], thresholds, loops: int = 1, n_steps: int = 200) -> float:
+def decoupling_factor(alpha_s_nf: float, n_light: int, loops: int = 1, scheme: str = "msbar") -> float:
+    """zeta_g^2 in alpha_s^(n_light)(m_h) = zeta_g^2 alpha_s^(n_light+1)(m_h) at threshold m_h (Chetyrkin, Kniehl,
+    Steinhauser 1997, PRL 79, 2184, eq. (6); PDG RPP 2024 eqs. (9.4), (9.7)): 1 at one loop; 1 + (11/72)(alpha_s/pi)^2
+    at two loops in MS-bar at m_h(m_h) (1 - (7/24)(alpha_s/pi)^2 at the pole mass); three-loop CKS term in MS-bar."""
+    if loops <= 1:
+        return 1.0
+    api = alpha_s_nf / alphabet.half_turn()
+    if scheme == "pole":
+        if loops > 2:
+            raise ValueError("three-loop decoupling is implemented in the MS-bar mass scheme only")
+        return 1.0 - 7 / 24 * api ** 2                                                  # number: CKS 1997, 2-loop pole-mass decoupling
+    if scheme != "msbar":
+        raise ValueError(f"unknown decoupling scheme: {scheme}")
+    val = 1.0 + 11 / 72 * api ** 2                                                      # number: CKS 1997 / PDG eq. (9.4), 2-loop MS-bar decoupling
+    if loops >= 3:
+        c3 = (564731 / 124416 - 82043 / 27648 * _zeta(3) - 2633 / 31104 * n_light)      # number: CKS 1997 eq. (6), 3-loop MS-bar decoupling
+        val += c3 * api ** 3
+    return val
+
+
+def alpha_s(mu: float, anchor: tuple[float, float], thresholds, loops: int = 1, n_steps: int = 200,
+            matching_loops: int = 1, scheme: str = "msbar") -> float:
     """alpha_s at mu (MeV) from anchor (mu_0 MeV, alpha_s(mu_0)), `loops` of the running (1 to 3), n_f stepping at the
-    thresholds with alpha_s continuous; fourth-order Runge-Kutta in ln mu^2"""
+    thresholds with `matching_loops` decoupling matching (1 = continuous; 2, 3 = MS-bar or 2-loop pole matching);
+    fourth-order Runge-Kutta in ln mu^2"""
     import math
     mu0, alpha = anchor
-    marks = sorted(thresholds)
+    if mu == mu0:
+        return alpha
+    marks = sorted(set(thresholds))
     lo, hi = sorted((mu0, mu))
     pts = [lo] + [m for m in marks if lo < m < hi] + [hi]
     segs = list(zip(pts, pts[1:]))
     if mu < mu0:
         segs = [(b, a) for a, b in reversed(segs)]
     for a_, b_ in segs:
+        if matching_loops >= 2 and a_ in marks:
+            if b_ > a_ and a_ > mu0:
+                n_light = _flavours_at(a_, marks) - 1
+                a_nf = alpha
+                for _ in range(8):
+                    a_nf = alpha / decoupling_factor(a_nf, n_light, matching_loops, scheme)
+                alpha = a_nf
+            elif b_ < a_ and a_ < mu0:
+                n_light = _flavours_at(a_, marks) - 1
+                alpha = alpha * decoupling_factor(alpha, n_light, matching_loops, scheme)
         bs = beta(_flavours_at(min(a_, b_), marks))[:loops]
         f = lambda x: -x * x * sum(b * x ** i for i, b in enumerate(bs))
         h = (2 * math.log(b_ / a_)) / n_steps
@@ -144,3 +178,20 @@ def alpha_s(mu: float, anchor: tuple[float, float], thresholds, loops: int = 1, 
             k4 = f(alpha + h * k3)
             alpha += h * (k1 + 2 * k2 + 2 * k3 + k4) / 6
     return alpha
+
+
+def scale_for_alpha_s(target_alpha: float, anchor: tuple[float, float], thresholds, loops: int = 1,
+                      lo: float = 1e3, hi: float = 1e9, matching_loops: int = 1, scheme: str = "msbar",
+                      n_steps: int = 200, iters: int = 80) -> float:
+    """the scale mu (MeV) in [lo, hi] where alpha_s(mu) = target_alpha from anchor, by bisection on ln mu"""
+    import math
+    g = lambda m: alpha_s(m, anchor, thresholds, loops, n_steps, matching_loops, scheme) - target_alpha
+    a, b = math.log(lo), math.log(hi)
+    assert g(lo) > 0 > g(hi), (lo, g(lo), hi, g(hi))
+    for _ in range(iters):
+        mid = (a + b) / 2
+        if g(math.exp(mid)) > 0:
+            a = mid
+        else:
+            b = mid
+    return math.exp((a + b) / 2)

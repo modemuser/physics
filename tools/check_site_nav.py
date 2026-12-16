@@ -54,8 +54,10 @@ from site_common import (  # noqa: E402
     section_page_for,
 )
 
-# embedded parts of other pages (the holodeck's scenes and their libraries), not pages one browses to
+# embedded parts of other pages (the holodeck's scenes and their libraries; Visuals' pieces, each a frame of
+# visuals/index.html with its own small way back), not pages one browses to
 EXEMPT_PREFIXES = ("holodeck/scenes/", "holodeck/lib/", "holodeck/data/")
+EMBEDDED_RE = re.compile(r"visuals/[^/]+/")
 REDIRECT_RE = re.compile(r"http-equiv=['\"]refresh['\"]", re.I)
 META_REFRESH_URL_RE = re.compile(
     r"<meta[^>]+http-equiv=['\"]?refresh['\"]?[^>]+content=['\"][^'\"]*url=([^'\">\s]+)",
@@ -522,7 +524,7 @@ def check_site_nav(site_dir: str) -> tuple[int, list[str]]:
             if not fn.endswith(".html"):
                 continue
             rel = os.path.relpath(os.path.join(dp, fn), site_dir).replace(os.sep, "/")
-            if rel.startswith(EXEMPT_PREFIXES):
+            if rel.startswith(EXEMPT_PREFIXES) or EMBEDDED_RE.match(rel):
                 continue
             text = open(os.path.join(dp, fn), encoding="utf-8", errors="replace").read()
             if REDIRECT_RE.search(text[:2000]):

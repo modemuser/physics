@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate site/site.css, the five-door front page site/index.html,
 section redirect stubs under site/s/<key>.html, registry/redirects.json stubs,
-the holodeck placeholder (when holodeck/ is absent), and site/paper/index.html fallback.
+and site/paper/index.html fallback.
 """
 from __future__ import annotations
 
@@ -995,22 +995,6 @@ def build_redirects(root: str, site_dir: str) -> int:
     return count
 
 
-def build_holodeck_placeholder(root: str, site_dir: str) -> None:
-    if os.path.isdir(os.path.join(root, "holodeck")):
-        return
-    hdir = os.path.join(site_dir, "holodeck")
-    os.makedirs(hdir, exist_ok=True)
-    body = f"""
-<h1>{sw_html('home.holo_title')}</h1>
-<div class="panel">
-  <p><span class="badge">{sw_html('home.holo_badge')}</span> {sw_html('home.holo_note')} (<code>holodeck/</code>)</p>
-  <p>{sw_html('home.holo_browse')} <a href="../note.html">Read</a>{sw_html('home.holo_sheets')} <a href="../sheets/index.html">Tools</a>{sw_html('home.holo_status')} <a href="../status/index.html">Status</a>.</p>
-</div>
-"""
-    with open(os.path.join(hdir, "index.html"), "w", encoding="utf-8") as f:
-        f.write(render_shell(f"{sw('home.holo_title')} — {SITE_TITLE}", active="tools", body=body, prefix="../", narrow=True, subbar=section_line("tools", "holodeck", prefix="../")))
-
-
 def build_paper_index_fallback(root: str, site_dir: str) -> None:
     pdir = os.path.join(site_dir, "paper")
     os.makedirs(pdir, exist_ok=True)
@@ -1044,9 +1028,7 @@ def build_paper_index_fallback(root: str, site_dir: str) -> None:
 
 # Pages copied in whole by tools/build_site.sh (made elsewhere, self-contained): the menu is put in here.
 # (address in site/, fixed bar?, the page's own CSS to move its fixed parts below the bar)
-FRAMED_PAGES = (
-    ("holodeck/index.html", False, ""),   # made by holodeck/build_index.py, when the holodeck is in the tree
-)
+FRAMED_PAGES: tuple[tuple[str, bool, str], ...] = ()   # the holodeck's page was the one; the holodeck is parked (16 Dec)
 
 
 def frame_copied_pages(site_dir: str) -> int:
@@ -1059,8 +1041,6 @@ def frame_copied_pages(site_dir: str) -> int:
         if "class='sitenav'" in raw:
             continue
         subbar = ""
-        if rel == "holodeck/index.html":
-            subbar = section_line("tools", "holodeck", prefix="../")
         raw = insert_site_nav(raw, active=nav_section_for(rel), prefix=nav_prefix_for(rel), fixed=fixed, extra_css=css, subbar=subbar)
         with open(path, "w", encoding="utf-8") as f:
             f.write(raw)
@@ -1083,7 +1063,6 @@ def main(argv: list[str] | None = None) -> int:
     build_index(root, site_dir)
     n_sec = build_section_stubs(root, site_dir)
     n_red = build_redirects(root, site_dir)
-    build_holodeck_placeholder(root, site_dir)
     build_paper_index_fallback(root, site_dir)
     frame_copied_pages(site_dir)
     print(f"build_site_pages: index.html, {n_sec} section stubs in s/, {n_red} redirects")

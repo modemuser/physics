@@ -196,6 +196,114 @@ def test_the_running_is_the_pdgs_and_at_one_loop_the_packages() -> None:
         assert abs(RS.alpha_s(mu, (anchor[0], 1 / float(anchor[1])), QC.thresholds(), 1) - _alpha_s(gev)) < 1e-9, gev
 
 
+def test_the_heavy_quark_decoupling_matching_is_the_pdgs() -> None:
+    """Established (PDG QCD review, RPP 2024 eqs. (9.4), (9.7); Chetyrkin, Kniehl, Steinhauser 1997, PRL 79, 2184):
+    alpha_s^(n_f-1)(m_h) = zeta_g^2 alpha_s^(n_f)(m_h), with zeta_g^2 = 1 at one loop, 1 + (11/72)(alpha_s/pi)^2 at
+    two loops in MS-bar at m_h(m_h) (1 - (7/24)(alpha_s/pi)^2 at the pole mass), and the three-loop CKS term
+    (564731/124416 - (82043/27648) zeta_3 - (2633/31104) n_l)(alpha_s/pi)^3; quark_colour.thresholds() includes m_t
+    so n_f = 6 above it; alpha_s with matching is reversible across m_t and scale_for_alpha_s inverts it."""
+    from scipy.special import zeta
+    pi = alphabet.half_turn()
+    a_t = 0.108
+    api = a_t / pi
+    assert RS.decoupling_factor(a_t, 5, loops=1) == 1.0
+    assert abs(RS.decoupling_factor(a_t, 5, loops=2, scheme="msbar") - (1 + 11 / 72 * api ** 2)) < 1e-14
+    assert abs(RS.decoupling_factor(a_t, 5, loops=2, scheme="pole") - (1 - 7 / 24 * api ** 2)) < 1e-14
+    cks3 = 564731 / 124416 - 82043 / 27648 * float(zeta(3)) - 2633 / 31104 * 5
+    assert abs(RS.decoupling_factor(a_t, 5, loops=3, scheme="msbar") - (1 + 11 / 72 * api ** 2 + cks3 * api ** 3)) < 1e-14
+    th = QC.thresholds()
+    assert len(th) == 3 and th[2] == M.mass("Q007").value
+    pdg_anchor = (M.mass("S044").value, M.review("alpha_s_mz").value)
+    for loops in (1, 2, 3):
+        for scheme in ("msbar", "pole") if loops <= 2 else ("msbar",):
+            up = RS.alpha_s(350.0 * MEV_PER_GEV, pdg_anchor, th, loops=loops, matching_loops=loops, scheme=scheme)
+            back = RS.alpha_s(pdg_anchor[0], (350.0 * MEV_PER_GEV, up), th, loops=loops, matching_loops=loops, scheme=scheme)
+            assert abs(back - pdg_anchor[1]) < 1e-12, (loops, scheme, back, pdg_anchor[1])
+            mu_star = RS.scale_for_alpha_s(0.1, pdg_anchor, th, loops=loops, matching_loops=loops, scheme=scheme)
+            check = RS.alpha_s(mu_star, pdg_anchor, th, loops=loops, matching_loops=loops, scheme=scheme)
+            assert abs(check - 0.1) < 1e-10, (loops, scheme, mu_star, check)
+
+
+def test_the_inversion_of_pdg_alpha_s_to_one_tenth() -> None:
+    """Inversion of PDG alpha_s^(5)(M_Z) = 0.1180 +- 0.0009 (n_f = 5 below m_t, n_f = 6 above) to 1/alpha_s(mu_*) = 10
+    at 1-, 2-, and 3-loop running (continuous and matched)."""
+    pdg = M.review("alpha_s_mz")
+    mz = M.mass("S044").value
+    th = QC.thresholds()
+    for loops in (1, 2, 3):
+        lo_mu = RS.scale_for_alpha_s(0.1, (mz, pdg.value - pdg.error_negative), th, loops=loops, matching_loops=loops)
+        mid_mu = RS.scale_for_alpha_s(0.1, (mz, pdg.value), th, loops=loops, matching_loops=loops)
+        hi_mu = RS.scale_for_alpha_s(0.1, (mz, pdg.value + pdg.error_positive), th, loops=loops, matching_loops=loops)
+        assert lo_mu < mid_mu < hi_mu
+        assert abs(RS.alpha_s(mid_mu, (mz, pdg.value), th, loops=loops, matching_loops=loops) - 0.1) < 1e-10
+
+
+def test_the_ansatz_scale_two_mt_msbar_gives_pdg_alpha_s_and_closes_r_above_bottom() -> None:
+    """Target (PDG RPP 2024 eq. 9.25, alpha_s(M_Z) = 0.1180 +- 0.0009; PDG R compilation above bottom):
+    with the ansatz candidate that 1/alpha_s = day/strong_per_day = 10 is read at 2 m_t(m_t) (MS-bar top-pair threshold,
+    not forced by E8/E9/modem; strong_reading in config stays 'm_Z'), 3-loop MS-bar running with n_f = 5, 6 and 3-loop
+    decoupling matching gives alpha_s^(5)(M_Z) = 0.11815 (+0.16 sigma) and brings R above bottom to +0.0716 +- 0.0805 (+0.89 sigma)."""
+    pdg = M.review("alpha_s_mz")
+    mz = M.mass("S044").value
+    mc, mb, _ = QC.thresholds()
+    mt_msbar = M.value("Q007TP2").value * MEV_PER_GEV
+    th_msbar = (mc, mb, mt_msbar)
+    a_mz = RS.alpha_s(mz, (2 * mt_msbar, 0.1), th_msbar, loops=RS.ORDER, matching_loops=RS.ORDER, scheme="msbar")
+    assert abs(a_mz - pdg.value) <= pdg.error_positive, (a_mz, pdg.value, (a_mz - pdg.value) / pdg.error_positive)
+    alpha_run = lambda e: RS.alpha_s(e * MEV_PER_GEV, (mz, a_mz), th_msbar, loops=RS.ORDER, matching_loops=RS.ORDER)
+    assert _within("above bottom", RS.ORDER, alpha_run)
+
+
+def test_the_ansatz_scale_ring_fifth_turn_gives_pdg_alpha_s_and_closes_r_above_bottom() -> None:
+    """Target (PDG RPP 2024 eq. 9.25, alpha_s(M_Z) = 0.1180 +- 0.0009; PDG R compilation above bottom):
+    with the ansatz candidate that 1/alpha_s = 10 is read one fifth of a Mercator turn above M_Z, M_Z exp(2 pi/5) =
+    320.40 GeV (a ring step, not forced by E8/E9/modem; strong_reading in config stays 'm_Z'), 3-loop MS-bar running
+    with n_f = 5, 6 and 3-loop decoupling matching gives alpha_s^(5)(M_Z) = 0.11792 (-0.09 sigma) and brings R above
+    bottom to +0.0722 +- 0.0805 (+0.90 sigma)."""
+    pdg = M.review("alpha_s_mz")
+    mz = M.mass("S044").value
+    mc, mb, _ = QC.thresholds()
+    mt_msbar = M.value("Q007TP2").value * MEV_PER_GEV
+    th_msbar = (mc, mb, mt_msbar)
+    mu_fifth = mz * math.exp(alphabet.turn() / 5)
+    a_mz = RS.alpha_s(mz, (mu_fifth, 0.1), th_msbar, loops=RS.ORDER, matching_loops=RS.ORDER, scheme="msbar")
+    assert abs(a_mz - pdg.value) <= pdg.error_positive, (a_mz, pdg.value, (a_mz - pdg.value) / pdg.error_positive)
+    alpha_run = lambda e: RS.alpha_s(e * MEV_PER_GEV, (mz, a_mz), th_msbar, loops=RS.ORDER, matching_loops=RS.ORDER)
+    assert _within("above bottom", RS.ORDER, alpha_run)
+
+
+def _forced_scales_today() -> str:
+    pdg = M.review("alpha_s_mz")
+    mz = M.mass("S044").value
+    mc, mb, _ = QC.thresholds()
+    th_msbar = (mc, mb, M.value("Q007TP2").value * MEV_PER_GEV)
+    from physics.math.counts import DAY, YEAR
+    scales = (("M_Z", mz), ("4 M_Z", mz * (YEAR / DAY)), ("M_Z phi", mz * alphabet.phi()), ("DAY M_Z", mz * DAY))
+    parts = []
+    for name, s in scales:
+        a = RS.alpha_s(mz, (s, 0.1), th_msbar, loops=RS.ORDER, matching_loops=RS.ORDER, scheme="msbar")
+        parts.append(f"{name}: {a:.5f} ({(a - pdg.value) / pdg.error_positive:+.1f} sigma)")
+    return ("run 2765: no scale forced by E8, E9 or the modem gives alpha_s^(5)(M_Z) within 1 sigma of PDG 0.1180 +- "
+            "0.0009 (strong_reading = 'm_Z' is an interpretation, -20.0 sigma); " + "; ".join(parts)
+            + "; 2 m_t(m_t) (+0.16 sigma) and M_Z exp(2 pi/5) (-0.09 sigma) are ansatz candidates, not forced")
+
+
+@expected_failure(_forced_scales_today)
+def test_a_forced_structural_scale_with_one_tenth_gives_pdg_alpha_s() -> None:
+    """Target (PDG RPP 2024 eq. 9.25): a scale forced by the E8/E9/modem structure (not chosen post hoc from the
+    running) at which 1/alpha_s = day/strong_per_day = 10 gives alpha_s^(5)(M_Z) = 0.1180 +- 0.0009 at 3-loop."""
+    pdg = M.review("alpha_s_mz")
+    mz = M.mass("S044").value
+    mc, mb, _ = QC.thresholds()
+    th_msbar = (mc, mb, M.value("Q007TP2").value * MEV_PER_GEV)
+    from physics import config
+    from physics.math.counts import DAY, YEAR
+    assert config.setting("strong_reading").kind == "found"
+    forced_scales = (mz, mz * (YEAR / DAY), mz * DAY, mz * YEAR, mz * alphabet.phi())
+    assert any(abs(RS.alpha_s(mz, (s, 0.1), th_msbar, loops=RS.ORDER, matching_loops=RS.ORDER, scheme="msbar")
+                   - pdg.value) <= pdg.error_positive for s in forced_scales)
+
+
 @expected_failure(lambda: f"run 2717: the package's alpha_s(M_Z) = strong_per_day/day = {_alpha_s(_gev('S044')):.4f} "
                   f"(config strong_per_day = 3, put in; strong_reading = m_Z) against the PDG's "
                   f"{M.review('alpha_s_mz').value} +- {M.review('alpha_s_mz').error_positive}: "

@@ -98,21 +98,37 @@ def _git(*args: str, env: dict[str, str] | None = None) -> subprocess.CompletedP
 MODULE_TIMEOUT = 1200   # seconds: a touched test module that runs longer has hung; it is stopped and counts as failed
 
 
-def module_time_limit(mod: str, src: Path) -> float:
-    """A module's time limit: its own `TIME_LIMIT = <seconds>` at the top level (a slow sweep, not a hung one), else
-    MODULE_TIMEOUT."""
+def _top_level_number(mod: str, src: Path, name: str) -> int | float | None:
+    """A module's own `<name> = <number>` at its top level, read by ast without importing it; None if it has none."""
     import ast
     path = Path(src) / (mod.replace(".", "/") + ".py")
     try:
         tree = ast.parse(path.read_text(encoding="utf-8"))
     except (OSError, SyntaxError):
-        return MODULE_TIMEOUT
+        return None
     for node in tree.body:
         if (isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name)
-                and node.targets[0].id == "TIME_LIMIT" and isinstance(node.value, ast.Constant)
-                and isinstance(node.value.value, (int, float))):
-            return float(node.value.value)
-    return MODULE_TIMEOUT
+                and node.targets[0].id == name and isinstance(node.value, ast.Constant)
+                and isinstance(node.value.value, (int, float)) and not isinstance(node.value.value, bool)):
+            return node.value.value
+    return None
+
+
+def module_time_limit(mod: str, src: Path) -> float:
+    """A module's time limit: its own `TIME_LIMIT = <seconds>` at the top level (a slow sweep, not a hung one), else
+    MODULE_TIMEOUT."""
+    v = _top_level_number(mod, src, "TIME_LIMIT")
+    return MODULE_TIMEOUT if v is None else float(v)
+
+
+LEVELS = (1, 2)
+
+
+def module_level(mod: str, src: Path) -> int:
+    """A module's level (procedure, rule 6): its own `LEVEL = 2` at the top level (every measured table whole, run
+    before publishing), else 1 (the laws, the guards and the pins into each slow table: every train)."""
+    v = _top_level_number(mod, src, "LEVEL")
+    return int(v) if v in LEVELS else 1
 
 
 def _run_one_test(task: tuple[str, str, str], timeout: float | None = None) -> tuple[str, int, float, str]:

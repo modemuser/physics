@@ -457,7 +457,7 @@ LETTER_GROUPS: dict[str, tuple[str, ...]] = {
                    "est_atomic_nuclear"),
     "Compact stars": ("star", "crust", "white_dwarf", "white_dwarf_cooling"),
     "The atoms": ("valence", "field", "binding", "atom", "manybody", "feynman_kac", "transitions",
-                  "many_electron", "spin_orbit", "breit", "nist_levels"),
+                  "many_electron", "spin_orbit", "breit", "nist_levels", "nist_pins"),
     "Solids and superconductivity": ("superconductivity", "ions_and_phonons"),
     "The dictionary": ("dictionary",),
     "The data sets": ("scoreboard", "established_reached"),

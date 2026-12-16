@@ -99,7 +99,7 @@ from .math.e8 import test_bulk_boundary
 from .math.e8 import test_honeycomb_in_e10
 from .observer.atoms import test_many_electron
 from .observer.atoms import test_spin_orbit
-from .observer.atoms import test_nist_levels
+from .observer.atoms import test_nist_levels, test_nist_pins
 from .observer.atoms import test_breit
 from .modem.screen import test_tick_screen
 from .modem.modulation import test_tick_sides
@@ -165,6 +165,7 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("atoms/many electron", test_many_electron),
     ("atoms/spin orbit", test_spin_orbit),
     ("atoms/nist levels", test_nist_levels),
+    ("atoms/nist pins", test_nist_pins),
     ("observer/atoms/breit", test_breit),
     ("modem/tick screen", test_tick_screen),
     ("modem/tick sides", test_tick_sides),

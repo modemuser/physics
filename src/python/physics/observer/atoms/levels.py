@@ -28,7 +28,7 @@ determinants; the closed subshells add the same to every determinant. A level is
 
 e its eigenvalue and <H>_ref the mean of H's diagonal over the determinants of the field's spins. The fermion sign of the
 modes (a swap of two electrons is -1, observer.quantum.fermions) is the sign of a determinant's spin-orbitals in their order;
-tests/observer/atoms/test_nist_levels.py's guard checks that one open subshell gives observer.atoms.spin_orbit's levels exactly.
+tests/observer/atoms/test_nist_pins.py's guard checks that one open subshell gives observer.atoms.spin_orbit's levels exactly.
 
 Standard physics used: Coulomb's 1/r (its multipoles), the central field, the fermion sign; the one-body spin-orbit
 term of the package's Dirac. Not here: the two-body Breit-Pauli terms, correlation beyond one configuration (each

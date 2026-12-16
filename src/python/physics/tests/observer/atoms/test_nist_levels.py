@@ -22,10 +22,11 @@ ground), physics.observer.atoms.many_electron.first_ionization.
 from __future__ import annotations
 
 TIME_LIMIT = 7200  # number: seconds; the sweep of every atom H to Kr is slow, not hung (the pass cache keeps it once green)
+LEVEL = 2  # every NIST table H to Kr whole (7.5 min for 3 of its tests): before publishing; the pins (H, O, Fe) are test_nist_pins.py, level 1
 
 import os
 import sys
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 
 from physics.observer import si
 from physics.data import nist
@@ -48,13 +49,31 @@ def _try(f: Callable[[], object]) -> object:
         return f"none ({type(e).__name__}: {str(e)[:60]})"
 
 
+# The reasons of the sweeps' expected failures, one text each, shared with the pins (test_nist_pins.py).
+WHY_IONS = ("the ion's ground is the lowest level over observer.atoms.valence's configuration less its outermost "
+    "electron and the configurations one electron away; the field of one configuration puts 3d^(n-1) 4s "
+    "below 3d^n for V+, Co+ and Ni+ (NIST: 3d4 5D0, 3d8 3F4, 3d9 2D5/2), the 3d's correlation left out; ")
+WHY_EXCITED = ("one configuration a level, frozen Hartree-Fock orbitals, no correlation: excitation energies "
+    "of 5 to 40 per cent off and the 3d metals' configurations in the wrong order (Ni's 3d9 4s 3D at "
+    "11476 against 205 cm^-1); terms right in 66 of 77; ")
+WHY_INTERVAL = ("one-body spin-orbit zeta l.s only (the two-body Breit-Pauli terms are observer.atoms.breit's, for "
+    "helium and carbon; not here), no core polarization: 2p and 3d intervals 20 to 50 per cent high, the "
+    "4p ones 6 to 15 per cent low; ")
+WHY_RATIO = ("the one-body spin-orbit term keeps the ratio near Lande's J_2/J_1 (intermediate coupling "
+    "moves it 1 to 2 per cent); the measured ratios depart by the two-body terms (spin-spin, "
+    "spin-other-orbit) and the mixing with other terms' configurations; ")
+WHY_IONIZATION = ("beyond Li the exact-exchange field with second-order correlation (observer.atoms.field.correlation) on "
+    "observer.atoms.valence's configuration: second order overshoots for the 3d metals and p^1 (Al +37, Ni +43 per "
+    "cent); ")
+
+
 # ------------------------------------------------------------------------------------------------ the rows of each sweep
 
-def ground_rows(charge: int = 0) -> list[tuple[str, object, tuple[str, str], bool]]:
+def ground_rows(charge: int = 0, zs: Iterable[int] = Z) -> list[tuple[str, object, tuple[str, str], bool]]:
     """(spectrum, the package's (term, J), NIST's (term, J), same) for every atom (charge 0) or singly charged ion."""
     from physics.observer.atoms import levels
     out = []
-    for z in Z:
+    for z in zs:
         if z <= charge:
             continue
         sp = nist.spectrum(z, charge)
@@ -64,11 +83,11 @@ def ground_rows(charge: int = 0) -> list[tuple[str, object, tuple[str, str], boo
     return out
 
 
-def excited_rows() -> list[tuple[str, int, object, tuple[str, str, float, float], bool]]:
+def excited_rows(zs: Iterable[int] = Z) -> list[tuple[str, int, object, tuple[str, str, float, float], bool]]:
     """(spectrum, 2S+1, the package's (term, J, cm^-1), NIST's (term, J, cm^-1, error), term and energy to TOL)."""
     from physics.observer.atoms import levels
     out = []
-    for z in Z:
+    for z in zs:
         sp = nist.spectrum(z)
         theirs = nist.first_excited_by_multiplicity(sp)
         ours = _try(lambda: levels.first_excited_by_multiplicity(z))
@@ -79,11 +98,11 @@ def excited_rows() -> list[tuple[str, int, object, tuple[str, str, float, float]
     return out
 
 
-def interval_rows() -> list[tuple[str, object, float, float, bool]]:
+def interval_rows(zs: Iterable[int] = Z) -> list[tuple[str, object, float, float, bool]]:
     """(spectrum, the package's first interval cm^-1, NIST's, its error, to TOL) for every ground term with two levels or more."""
     from physics.observer.atoms import levels
     out = []
-    for z in Z:
+    for z in zs:
         sp = nist.spectrum(z)
         lv = list(nist.ground_multiplet(sp).values())
         if len(lv) < 2:
@@ -95,11 +114,11 @@ def interval_rows() -> list[tuple[str, object, float, float, bool]]:
     return out
 
 
-def ratio_rows() -> list[tuple[str, object, float, bool]]:
+def ratio_rows(zs: Iterable[int] = Z) -> list[tuple[str, object, float, bool]]:
     """(spectrum, the package's interval ratio, NIST's, to TOL) for every ground term with three levels or more."""
     from physics.observer.atoms import levels
     out = []
-    for z in Z:
+    for z in zs:
         sp = nist.spectrum(z)
         lv = list(nist.ground_multiplet(sp).values())
         if len(lv) < 3:
@@ -111,11 +130,11 @@ def ratio_rows() -> list[tuple[str, object, float, bool]]:
     return out
 
 
-def ionization_rows() -> list[tuple[str, object, float, float, bool]]:
+def ionization_rows(zs: Iterable[int] = Z) -> list[tuple[str, object, float, float, bool]]:
     """(spectrum, the package's first ionization eV, NIST's, its error, to TOL)."""
     from physics.observer.atoms import levels
     out = []
-    for z in Z:
+    for z in zs:
         v = nist.ionization_energies(0)[z][1]
         ours = _try(lambda: levels.first_ionization(z))
         ok = isinstance(ours, float) and abs(ours / v.x - 1) < TOL
@@ -147,20 +166,7 @@ def test_every_nist_table_z1_to_36_is_in_physics_data_with_its_source() -> None:
 
 # ------------------------------------------------------------------------------------------------ the structure
 
-def test_guard_one_open_subshell_gives_spin_orbits_levels() -> None:
-    """Guard: for one open subshell the levels of a configuration (observer.atoms.levels) are observer.atoms.spin_orbit's (the repulsion
-    and zeta l.s on the subshell's modes): carbon's 2p2, nitrogen's 2p3, oxygen's 2p4, each level's term, J and energy
-    above the lowest to 1e-9 E_h. (A d subshell on the sixteens' modes is 16^5 states, observer.atoms.spin_orbit's way; here the
-    modes' sign is taken on the determinants alone.)"""
-    from physics.observer.atoms import levels, many_electron, spin_orbit
-    for z, o, k in ((6, "2p", 2), (7, "2p", 3), (8, "2p", 4)):
-        cfg = dict(levels.built(z))
-        l = "spdfg".index(o[-1])
-        theirs = spin_orbit.levels(l, k, many_electron.slater_integrals(z, o), spin_orbit.zeta(z, o, cfg))
-        ours = levels.configuration_levels(z, levels.freeze_config(cfg))
-        assert [(t, j) for t, j, _ in ours] == [(t, levels.j_text(j)) for t, j, _ in theirs], (z, ours[:4], theirs[:4])
-        for (_, _, a), (_, _, b) in zip(ours, theirs):
-            assert abs((a - ours[0][2]) - (b - theirs[0][2])) < 1e-9
+# The guard that one open subshell gives observer.atoms.spin_orbit's levels is in test_nist_pins.py (level 1).
 
 
 # ------------------------------------------------------------------------------------------------ reached today (guards)
@@ -209,10 +215,7 @@ def test_every_ground_level_h_to_kr_is_nists() -> None:
     assert all(r[-1] for r in rows), _misses(rows, lambda r: f"{r[0]} {r[1]} vs {r[2]}")
 
 
-@expected_failure(lambda: "the ion's ground is the lowest level over observer.atoms.valence's configuration less its outermost "
-                  "electron and the configurations one electron away; the field of one configuration puts 3d^(n-1) 4s "
-                  "below 3d^n for V+, Co+ and Ni+ (NIST: 3d4 5D0, 3d8 3F4, 3d9 2D5/2), the 3d's correlation left out; "
-                  + _misses(ground_rows(1), lambda r: f"{r[0]} {r[1]} vs {r[2]}"))
+@expected_failure(lambda: WHY_IONS + _misses(ground_rows(1), lambda r: f"{r[0]} {r[1]} vs {r[2]}"))
 def test_every_ions_ground_level_he_to_kr_is_nists() -> None:
     """Target (NIST ASD, each singly charged ion's ground level): the term and J of the ground level of every ion
     He+ to Kr+ come from the package."""
@@ -222,10 +225,7 @@ def test_every_ions_ground_level_he_to_kr_is_nists() -> None:
 
 # ------------------------------------------------------------------------------------------------ 3: excited levels
 
-@expected_failure(lambda: "one configuration a level, frozen Hartree-Fock orbitals, no correlation: excitation energies "
-                  "of 5 to 40 per cent off and the 3d metals' configurations in the wrong order (Ni's 3d9 4s 3D at "
-                  "11476 against 205 cm^-1); terms right in 66 of 77; "
-                  + _misses(excited_rows(), lambda r: f"{r[0]} {r[1]}: {r[2]} vs {r[3][:3]}"))
+@expected_failure(lambda: WHY_EXCITED + _misses(excited_rows(), lambda r: f"{r[0]} {r[1]}: {r[2]} vs {r[3][:3]}"))
 def test_the_first_level_of_each_multiplicity_is_nists_to_1_per_cent() -> None:
     """Target (NIST ASD, H I to Kr I): for each multiplicity NIST gives below the limit in LS coupling, the lowest level
     of that multiplicity outside the ground term (C I: 1D2 at 10192.657, 3P0 of 2p3s at 60333.448, 5S2 at 33735.121
@@ -236,10 +236,7 @@ def test_the_first_level_of_each_multiplicity_is_nists_to_1_per_cent() -> None:
 
 # ------------------------------------------------------------------------------------------------ 4, 5: fine structure
 
-@expected_failure(lambda: "one-body spin-orbit zeta l.s only (the two-body Breit-Pauli terms are observer.atoms.breit's, for "
-                  "helium and carbon; not here), no core polarization: 2p and 3d intervals 20 to 50 per cent high, the "
-                  "4p ones 6 to 15 per cent low; "
-                  + _misses(interval_rows(), lambda r: f"{r[0]} {r[1]} vs {r[2]:.4g}"))
+@expected_failure(lambda: WHY_INTERVAL + _misses(interval_rows(), lambda r: f"{r[0]} {r[1]} vs {r[2]:.4g}"))
 def test_the_ground_multiplets_first_interval_is_nists_to_1_per_cent() -> None:
     """Target (NIST ASD, H I to Kr I): the first fine-structure interval of the ground term, its second level above the
     ground level (C I 16.4167, O I 158.265, Fe I 415.933 cm^-1), to 1 per cent, for every ground term with two levels."""
@@ -247,10 +244,7 @@ def test_the_ground_multiplets_first_interval_is_nists_to_1_per_cent() -> None:
     assert all(r[-1] for r in rows), _misses(rows, lambda r: f"{r[0]} {r[1]} vs {r[2]:.4g}")
 
 
-@expected_failure(lambda: "the one-body spin-orbit term keeps the ratio near Lande's J_2/J_1 (intermediate coupling "
-                  "moves it 1 to 2 per cent); the measured ratios depart by the two-body terms (spin-spin, "
-                  "spin-other-orbit) and the mixing with other terms' configurations; "
-                  + _misses(ratio_rows(), lambda r: f"{r[0]} {r[1]} vs {r[2]:.4g}"))
+@expected_failure(lambda: WHY_RATIO + _misses(ratio_rows(), lambda r: f"{r[0]} {r[1]} vs {r[2]:.4g}"))
 def test_landes_interval_ratio_of_the_ground_multiplet_is_nists_to_1_per_cent() -> None:
     """Target (NIST ASD, H I to Kr I): the ratio of the ground term's second interval to its first, (E_2 - E_1)/(E_1 -
     E_0) (Lande's rule gives J_2/J_1; C I measures 1.645, O I 0.432, Fe I 0.693), to 1 per cent, for every ground term
@@ -261,10 +255,7 @@ def test_landes_interval_ratio_of_the_ground_multiplet_is_nists_to_1_per_cent() 
 
 # ------------------------------------------------------------------------------------------------ 6: ionization
 
-@expected_failure(lambda: "beyond Li the exact-exchange field with second-order correlation (observer.atoms.field.correlation) on "
-                  "observer.atoms.valence's configuration: second order overshoots for the 3d metals and p^1 (Al +37, Ni +43 per "
-                  "cent); "
-                  + _misses(ionization_rows(), lambda r: f"{r[0]} {r[1]} vs {r[2]:.4f}"))
+@expected_failure(lambda: WHY_IONIZATION + _misses(ionization_rows(), lambda r: f"{r[0]} {r[1]} vs {r[2]:.4f}"))
 def test_the_first_ionization_energy_h_to_kr_is_nists_to_1_per_cent() -> None:
     """Target (NIST ASD, ionization energies): the first ionization energy of every atom H to Kr, to 1 per cent."""
     rows = ionization_rows()

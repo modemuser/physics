@@ -4,11 +4,16 @@
     python tools/train.py                    # every branch named train/*, oldest first, onto cloud
     python tools/train.py train/a train/b    # these, in this order
     python tools/train.py --dry-run          # assemble and test, do not land
+    python tools/train.py --level 2          # also the level-2 modules (every measured table whole)
 
 A run commits its work on its own branch train/<run> with plain git (no tests). The train merges the branches onto
 the base in a worktree of its own, runs the touched tests of the whole change ONCE (pass cache, at most 4 workers, a
 hung module stopped), and fast-forwards the base. A red test drops only the branches whose own change touches it; a
-branch that conflicts waits; the rest land. A landed branch is deleted. Nothing is pushed."""
+branch that conflicts waits; the rest land. A landed branch is deleted. Nothing is pushed.
+
+Levels (rule 6): the train runs the touched modules of level 1 (the laws, the guards, the pins into each slow table);
+with --level 2 also those that state LEVEL = 2 (every measured table whole). A module it skips is named with its level
+in the output, never silently, and is not run, so the pass cache never records it as passed."""
 from __future__ import annotations
 
 import dataclasses
@@ -21,6 +26,7 @@ from typing import Callable
 ROOT = Path(__file__).resolve().parent.parent
 Touched = Callable[[list[str], Path], list[str]]
 Run = Callable[[list[str], Path], set[str]]
+LevelOf = Callable[[str, Path], int]
 
 
 @dataclasses.dataclass
@@ -29,6 +35,7 @@ class Ride:
     landed: list[str] = dataclasses.field(default_factory=list)
     dropped: dict[str, str] = dataclasses.field(default_factory=dict)
     ran: list[str] = dataclasses.field(default_factory=list)
+    skipped: dict[str, int] = dataclasses.field(default_factory=dict)     # module: its level, above the train's
 
 
 def _git(cwd: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
@@ -55,7 +62,26 @@ def _assemble(wt: Path, base: str, branches: list[str], ride: Ride) -> list[str]
     return inside
 
 
-def ride(base: str, branches: list[str], repo: Path, touched: Touched, run: Run, land: bool = True) -> Ride:
+def _module_level(mod: str, root: Path) -> int:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import commit  # noqa: PLC0415
+    return commit.module_level(mod, root / "src" / "python")
+
+
+def by_level(mods: list[str], root: Path, level: int, level_of: LevelOf = _module_level) -> tuple[list[str], dict[str, int]]:
+    """(the modules of level <= level, {each other module: its level})."""
+    keep, skipped = [], {}
+    for m in mods:
+        lv = level_of(m, root)
+        if lv <= level:
+            keep.append(m)
+        else:
+            skipped[m] = lv
+    return keep, skipped
+
+
+def ride(base: str, branches: list[str], repo: Path, touched: Touched, run: Run, land: bool = True, level: int = 1,
+         level_of: LevelOf = _module_level) -> Ride:
     out = Ride()
     base_sha = _git(repo, "rev-parse", base).stdout.strip()
     passed: set[str] = set()
@@ -66,7 +92,14 @@ def ride(base: str, branches: list[str], repo: Path, touched: Touched, run: Run,
             cars = _assemble(wt, base_sha, branches, out)
             while True:
                 tip = _git(wt, "rev-parse", "HEAD").stdout.strip()
-                mods = [m for m in touched(_changed(wt, base_sha, tip), wt) if m not in passed]
+                mods, skipped = by_level([m for m in touched(_changed(wt, base_sha, tip), wt) if m not in passed],
+                                         wt, level, level_of)
+                new = {m: lv for m, lv in skipped.items() if m not in out.skipped}
+                if new:
+                    print(f"train: level {level} skips {len(new)} touched module(s) of a higher level (--level "
+                          f"{max(new.values())} runs them): " + ", ".join(f"{m} (level {lv})" for m, lv in sorted(new.items())),
+                          flush=True)
+                out.skipped.update(skipped)
                 failed = run(mods, wt) if mods else set()
                 out.ran += mods
                 passed |= set(mods) - failed
@@ -136,6 +169,15 @@ def _real_run(mods: list[str], root: Path) -> set[str]:
 
 def main(argv: list[str]) -> int:
     dry = "--dry-run" in argv
+    level = 1
+    if "--level" in argv:
+        i = argv.index("--level")
+        try:
+            level = int(argv[i + 1])
+        except (IndexError, ValueError):
+            print("train: --level takes 1 or 2")
+            return 2
+        argv = argv[:i] + argv[i + 2:]
     names = [a for a in argv if not a.startswith("--")]
     base = "cloud"
     if not names:
@@ -147,9 +189,11 @@ def main(argv: list[str]) -> int:
         return 0
     base_sha = _git(ROOT, "rev-parse", base).stdout.strip()
     print(f"train: {len(names)} car(s) onto {base} {base_sha[:8]}: {', '.join(names)}", flush=True)
-    out = ride(base, names, ROOT, _real_touched(base_sha), _real_run, land=not dry)
+    out = ride(base, names, ROOT, _real_touched(base_sha), _real_run, land=not dry, level=level)
     print(f"train: landed {len(out.landed)}: {', '.join(out.landed) or '-'}; tip {out.tip[:8]}"
           + (" (dry run, not landed)" if dry else ""))
+    if out.skipped:
+        print(f"train: not run at level {level}: " + ", ".join(f"{m} (level {lv})" for m, lv in sorted(out.skipped.items())))
     for br, why in out.dropped.items():
         print(f"train: WAITS {br}: {why}")
     return 0 if not out.dropped else 1

@@ -488,9 +488,10 @@ def check_nav(site_dir: str) -> None:
     assert sec_pages["read"] == ["Note", "Letter", "Article", "Book", "Questions", "Answers"], sec_pages["read"]
     assert sec_pages["method"] == ["Method", "Proofs", "Progress"], sec_pages["method"]
     assert sec_pages["tools"] == [
-        "Tables", "One-page table", "By subject", "Machine view",
-        "Feynman diagrams", "Holodeck",
+        "Holodeck", "Hypercube", "Feynman diagrams", "Tables",
+        "One-page table", "By subject", "Machine view",
     ], sec_pages["tools"]
+    assert "Two stars" not in sec_pages["tools"] and "Atom" not in sec_pages["tools"], sec_pages["tools"]
     assert sec_pages["status"] == [
         "Overview", "PDG", "IAEA", "NIST", "CODATA", "Planck", "Laws", "Observations",
     ], sec_pages["status"]
@@ -542,11 +543,26 @@ def check_nav(site_dir: str) -> None:
     assert m_toc, "claims/index.html missing compact .claims-jump group list"
     jump_links = re.findall(r"<a href='#([^']+)'>", m_toc.group(1))
     assert 4 <= len(jump_links) <= 6, jump_links
+    # Every built Tools section page carries the exact 7-item Tools second bar in order
+    expected_tools_labels = [
+        "Holodeck", "Hypercube", "Feynman diagrams", "Tables",
+        "One-page table", "By subject", "Machine view",
+    ]
+    for rel in (
+        "holodeck/index.html", "hypercube/index.html", "feynman.html", "sheets/index.html",
+        "sheets/cheatsheet-big.html", "sheets/cheatsheet.html", "sheets/cheatsheet-unskewed.html",
+    ):
+        tpage = open(os.path.join(site_dir, rel), encoding="utf-8").read()
+        m_sub = re.search(r"<div class=['\"]subbar(?: fixed)?['\"]><div class=['\"]subbar-in['\"]><p class=['\"]subnav['\"]>(.*?)</p>", tpage, re.S)
+        assert m_sub, f"{rel}: missing Tools .subbar/.subnav"
+        got_labels = [html.unescape(re.sub(r"<[^>]+>", "", x)).strip() for x in re.findall(r"<a\b[^>]*>(.*?)</a>", m_sub.group(1), re.S)]
+        assert got_labels == expected_tools_labels, f"{rel}: Tools bar {got_labels} != {expected_tools_labels}"
+
     # Every section page puts the section line in a .subbar right after </header>, before the page title
     for rel in (
         "note.html", "book.html", "method.html", "progress.html", "proofs.html",
         "feynman.html", "sheets/index.html", "sheets/cheatsheet-big.html",
-        "holodeck/index.html",
+        "sheets/cheatsheet.html", "sheets/cheatsheet-unskewed.html", "holodeck/index.html", "hypercube/index.html",
         "status/index.html", "status/iaea.html", "status/nist.html", "status/pdg.html",
         "status/codata.html", "status/planck.html", "status/laws.html", "status/observations.html",
     ):

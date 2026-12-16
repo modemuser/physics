@@ -623,7 +623,7 @@ def build_pdg_placeholder_html(has_pdg_json: bool = False) -> str:
     body = (
         "<header class='hero'>"
         f"<h1>{sw_html('sh.pdg_title')}</h1>"
-        f"{breadcrumb([('Tools', 'index.html')], 'PDG sheet')}"
+        f"{breadcrumb([('Tools', '../holodeck/index.html'), ('Tables', 'index.html')], 'PDG sheet')}"
         f"<p class='lead'>{sw_html('sh.pdg_slot_lead')}</p>"
         "</header>"
         "<section class='panel'>"

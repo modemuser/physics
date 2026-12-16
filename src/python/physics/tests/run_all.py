@@ -61,11 +61,13 @@ from .atoms import test_breit
 from .modem import test_tick_screen
 from .modem import test_tick_sides
 from .modem import test_screen_depth
+from .modem import test_screen_algebra
 from . import test_dictionary as test_the_dictionary
 from . import test_marks
 from . import test_three_sides
 from .nuclei import test_crust, test_end_of_table, test_star
 from .nuclei import test_white_dwarf
+from .nuclei import test_white_dwarf_cooling
 from .spacetime import test_echoes, test_freeze, test_kerr_newman, test_spinning
 from .thermo import test_moving
 # the run order: the textbook view first (its labels are read by main), then the package's ladder, folder by folder
@@ -93,6 +95,7 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("thermo/boltzmann", test_boltzmann), ("thermo/information", test_information), ("thermo/kinematics", test_kinematics_stat), ("thermo/temperature", test_temperature), ("thermo/entropy", test_entropy), ("thermo/modem_information", test_modem_information), ("thermo/surface_bits", test_surface_bits), ("thermo/superconductivity", test_superconductivity),
     ("atoms/transitions", test_transitions), ("e8/phase reach", test_phase_reach), ("machine/arrow", test_arrow), ("machine/bracket", test_bracket), ("machine/cpt", test_cpt), ("machine/cpt sweep", test_cpt_sweep), ("machine/hidden choices", test_hidden_choices), ("machine/meetings", test_meetings), ("machine/one arrow", test_one_arrow), ("machine/photon", test_photon), ("machine/light lead", test_light_lead), ("machine/stateless", test_stateless), ("nuclei/crust", test_crust), ("nuclei/end of table", test_end_of_table), ("nuclei/star", test_star), ("spacetime/echoes", test_echoes), ("spacetime/freeze", test_freeze), ("spacetime/kerr newman", test_kerr_newman), ("spacetime/spinning", test_spinning), ("thermo/moving", test_moving),
     ("nuclei/white dwarf", test_white_dwarf),
+    ("nuclei/white dwarf cooling", test_white_dwarf_cooling),
     ("machine/screen layers", test_screen_layers),
     ("machine/found meetings", test_found_meetings),
     ("machine/condensate", test_condensate),
@@ -112,6 +115,7 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("modem/tick screen", test_tick_screen),
     ("modem/tick sides", test_tick_sides),
     ("modem/screen depth", test_screen_depth),
+    ("modem/screen in the algebra", test_screen_algebra),
     ("the dictionary", test_the_dictionary),
     ("marks", test_marks),
     ("three sides", test_three_sides),

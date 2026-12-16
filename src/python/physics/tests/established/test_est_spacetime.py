@@ -53,7 +53,7 @@ def test_target_H_164_galilean_limit() -> None:
 
 @expected_failure(_absent("physics.spacetime.lorentz", "no 3+1 non-collinear boost composition gives Thomas precession"))
 def test_target_H_165_thomas_precession() -> None:
-    """Target (Thomas 1926, doi:10.1038/117514a0): Thomas precession rate omega_T = (gamma - 1)(v x a)/v^2 from
+    """Target (Nature 117, 514, 1926, doi:10.1038/117514a0): Thomas precession rate omega_T = (gamma - 1)(v x a)/v^2 from
     non-collinear boosts in SO+(3,1)."""
     from physics.spacetime import lorentz  # type: ignore[attr-defined]
     v = (0.6, 0.0, 0.0)

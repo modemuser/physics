@@ -3960,7 +3960,7 @@
   "module": "physics.spacetime.lorentz",
   "test": "src/python/physics/tests/established/test_est_spacetime.py::test_target_H_165_thomas_precession",
   "tier": 2,
-  "source": "L. H. Thomas, 'The Motion of the Spinning Electron', Nature 117, 514 (1926), doi:10.1038/117514a0 (Crossref checked).",
+  "source": "'The Motion of the Spinning Electron', Nature 117, 514 (1926), doi:10.1038/117514a0 (Crossref checked; Thomas precession).",
   "statement": "Successive non-collinear boosts generate a spatial Wigner rotation, giving Thomas precession rate omega_T = (gamma - 1)(v x a)/v^2.",
   "cost": "days",
   "source_status": "checked",

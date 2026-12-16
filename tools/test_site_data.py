@@ -87,16 +87,17 @@ def check_sheets(site_dir: str) -> None:
         assert "<nav class='sitenav'" in nist_sheet and "href='../index.html'" in nist_sheet
         status_nist = open(os.path.join(site_dir, "status", "nist.html"), encoding="utf-8").read()
         assert "href='../sheets/nist.html'" in status_nist
-    if os.path.isfile(os.path.join(ROOT, "sheets", "hypercube.html")):
-        # the hypercube appears once on the sheets page (not duplicated in the sub-menu) and carries a breadcrumb
-        assert data["has_hypercube"] is True
-        hc = open(os.path.join(site_dir, "sheets", "hypercube.html"), encoding="utf-8").read()
-        assert SITE_TITLE in hc.split("</title>", 1)[0]
-        assert "<nav class='sitenav'" in hc and "href='../index.html'" in hc
-        assert "hypercube.html" not in [href.removeprefix("sheets/") for _, _, href in tools_sec]
-        assert sheets_idx.count("href='hypercube.html'") + sheets_idx.count('href="hypercube.html"') == 1
-        assert "class='breadcrumb'" in hc and "Hypercube" in hc
-        assert 'class="quick-links"' not in open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
+    assert not os.path.exists(os.path.join(site_dir, "sheets", "hypercube.html"))
+    assert "has_hypercube" not in data
+    hc_path = os.path.join(site_dir, "hypercube", "index.html")
+    assert os.path.isfile(hc_path), f"missing {hc_path}"
+    hc = open(hc_path, encoding="utf-8").read()
+    assert SITE_TITLE in hc.split("</title>", 1)[0]
+    assert "<nav class='sitenav'" in hc and "href='../index.html'" in hc
+    assert "class='breadcrumb'" not in hc
+    assert "hypercube.html" not in [href.removeprefix("sheets/") for _, _, href in tools_sec]
+    assert sheets_idx.count("href='../hypercube/index.html'") + sheets_idx.count('href="../hypercube/index.html"') == 1
+    assert 'class="quick-links"' not in open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
 
 
 def check_iaea(site_dir: str) -> None:
@@ -545,7 +546,7 @@ def check_nav(site_dir: str) -> None:
                     "method.html", "feynman.html", "how-it-was-made.html", "two_stars.html", "progress.html",
                     "proofs.html", "proofs-old.html", "holodeck/index.html", "sheets/index.html",
                     "sheets/cheatsheet-unskewed.html", "sheets/cheatsheet.html", "sheets/cheatsheet-big.html",
-                    "sheets/hypercube.html", "sheets/pdg.html", "sheets/nist.html",
+                    "hypercube/index.html", "sheets/pdg.html", "sheets/nist.html",
                     "status/index.html", "status/pdg.html", "status/nist.html", "status/iaea.html",
                     "status/codata.html", "status/planck.html", "claims/index.html"):
             p = os.path.join(td, rel)

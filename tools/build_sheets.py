@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Build site/sheets/ from physics.cheatsheet (read-only) and copy built PDFs / sheets/nist.html / sheets/hypercube.html.
+"""Build site/sheets/ from physics.cheatsheet (read-only) and copy built PDFs / sheets/nist.html.
 
-Never modifies physics/cheatsheet.py, tools/cheatsheet.py, sheets/nist.html, or sheets/hypercube.html (tools/hypercube.py
-writes it; the site's copy gets the site title and nav).
+Never modifies physics/cheatsheet.py, tools/cheatsheet.py, or sheets/nist.html.
 """
 from __future__ import annotations
 
@@ -526,8 +525,8 @@ def build_unskewed_html(pdfs: dict[str, bool]) -> str:
     ]
     parts_meta = (
         f"<p class='meta-line'>{sw_html('sh.unskewed_parts')} {' · '.join(part_links)} · "
-        f"<a href='hypercube.html'>{sw_html('sh.cube_title')}</a></p>"
-        if part_links else f"<p class='meta-line'><a href='hypercube.html'>{sw_html('sh.cube_title')}</a></p>"
+        f"<a href='../hypercube/index.html'>{sw_html('sh.cube_title')}</a></p>"
+        if part_links else f"<p class='meta-line'><a href='../hypercube/index.html'>{sw_html('sh.cube_title')}</a></p>"
     )
     pdf_act = f"<a class='page-action' href='cheatsheet-unskewed.pdf'>{sw_html('nav.pdf_action')}</a>" if pdfs.get("cheatsheet-unskewed.pdf") else ""
 
@@ -636,33 +635,6 @@ def build_pdg_placeholder_html(has_pdg_json: bool = False) -> str:
     return render_page(f"PDG sheet — {SITE_TITLE}", body, mathjax=False)
 
 
-HYPERCUBE_BLURB = sw("sh.cube_desc")
-def _follow_site_theme(raw: str) -> str:
-    """A page whose palette follows only the system theme (@media (prefers-color-scheme: dark) { :root { ... } }) made
-    to follow the site's theme button as well: data-theme on <html> wins over the system."""
-    m = re.search(r"@media \(prefers-color-scheme: dark\) \{\s*:root \{(.*?)\}\s*\}", raw, re.S)
-    if not m:
-        return raw
-    dark = m.group(1)
-    rule = ("@media (prefers-color-scheme: dark) {\n  :root:not([data-theme=\"light\"]) {" + dark + "}\n}\n"
-            ":root[data-theme=\"dark\"] {" + dark + "}")
-    return raw[:m.start()] + rule + raw[m.end():]
-
-
-def publish_hypercube_html(raw: str) -> str:
-    """sheets/hypercube.html (written by tools/hypercube.py, self-contained) with the site's title and menu put in, and
-    its palette following the menu's theme button; the page's own content is not touched."""
-    if SITE_TITLE not in raw:
-        raw = re.sub(
-            r"<title>(.*?)</title>",
-            lambda m: f"<title>{m.group(1)} — {html.escape(SITE_TITLE)}</title>",
-            raw,
-            count=1,
-        )
-    raw = raw.replace("</h1>", "</h1>\n" + breadcrumb([("Tools", "index.html")], "Hypercube"), 1)
-    return insert_site_nav(_follow_site_theme(raw), active="tools", prefix="../")
-
-
 # The NIST sheet is a light page (its colours are fixed in its SVG): it sits on the site's background under the site's
 # menu and Status breadcrumb, using the house typography and hairline rules with the wide SVG inside .sheet-scroll.
 NIST_FRAME_CSS = (
@@ -703,7 +675,7 @@ def publish_nist_html(raw: str) -> str:
 
 
 def build_index(stats: dict, pdfs: dict[str, bool], has_nist: bool, has_pdg: bool, ver: str,
-                has_hypercube: bool = False, has_pdg_json: bool = False, has_nist_json: bool = False) -> str:
+                has_pdg_json: bool = False, has_nist_json: bool = False) -> str:
     t = stats["tables"]
     big = stats["big"]
     unskew_pdfs = []
@@ -720,10 +692,10 @@ def build_index(stats: dict, pdfs: dict[str, bool], has_nist: bool, has_pdg: boo
         data_links.append("<a href='nist.json'>nist.json</a>")
     if has_pdg_json:
         data_links.append("<a href='pdg.json'>pdg.json</a>")
-    related = []
-    if has_hypercube:
-        related.append(f"<a href='hypercube.html'>{sw_html('sh.cube_title')}</a> ({sw_html('sh.cube_desc')})")
-    related.append(f"<a href='pdg.html'>{sw_html('sh.pdg_title')}</a>")
+    related = [
+        f"<a href='../hypercube/index.html'>{sw_html('sh.cube_title')}</a> ({sw_html('sh.cube_desc')})",
+        f"<a href='pdg.html'>{sw_html('sh.pdg_title')}</a>",
+    ]
     if has_nist:
         related.append(f"<a href='nist.html'>{sw_html('sh.nist_title')}</a>")
     related_html = f"<p class='sec-note'>{sw_html('sh.related_lbl')} " + " · ".join(related) + ".</p>"
@@ -781,13 +753,9 @@ def main(argv: list[str] | None = None) -> int:
             if os.path.isfile(ep):
                 shutil.copy2(ep, os.path.join(out_dir, extra))
 
-    hc_html = os.path.join(root, "sheets", "hypercube.html")
-    has_hypercube = os.path.isfile(hc_html)
-    if has_hypercube:
-        with open(hc_html, encoding="utf-8") as f:
-            raw_hc = f.read()
-        with open(os.path.join(out_dir, "hypercube.html"), "w", encoding="utf-8") as f:
-            f.write(publish_hypercube_html(raw_hc))
+    stale_hc = os.path.join(out_dir, "hypercube.html")
+    if os.path.exists(stale_hc):
+        os.remove(stale_hc)
 
     pdg_json = os.path.join(root, "sheets", "pdg.json")
     has_pdg_json = os.path.isfile(pdg_json)
@@ -816,13 +784,12 @@ def main(argv: list[str] | None = None) -> int:
     stats["has_nist_json"] = has_nist_json
     stats["has_pdg"] = has_pdg
     stats["has_pdg_json"] = has_pdg_json
-    stats["has_hypercube"] = has_hypercube
     with open(os.path.join(out_dir, "sheets.json"), "w", encoding="utf-8") as f:
         json.dump(stats, f, indent=2, sort_keys=True)
         f.write("\n")
 
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
-        f.write(build_index(stats, pdfs, has_nist, has_pdg, site_version(root), has_hypercube,
+        f.write(build_index(stats, pdfs, has_nist, has_pdg, site_version(root),
                             has_pdg_json=has_pdg_json, has_nist_json=has_nist_json))
 
     print(

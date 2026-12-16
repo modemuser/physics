@@ -37,6 +37,7 @@ What the tests find (tests/machine/test_meetings.py):
 """
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 from functools import lru_cache
 from typing import Any
@@ -45,6 +46,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from physics.counts import DAY, ROOT_COUNT
+from physics.cache import freeze
 from physics.machine import plate as E
 
 _SIDE = 256                     # number: the side of the plates target 3 is tried on, wide enough that nothing wraps in a day
@@ -134,7 +136,7 @@ def pair(m: Meeting, a: int, b: int) -> tuple[int, int]:
 
 @lru_cache(maxsize=1)
 def _sums() -> NDArray[np.int64]:
-    return E.R[:, None, :] + E.R[None, :, :]
+    return freeze(E.R[:, None, :] + E.R[None, :, :])
 
 
 def table(m: Meeting) -> tuple[NDArray[np.int64], NDArray[np.int64]]:
@@ -371,7 +373,7 @@ def word_matrix() -> NDArray[np.int64]:
     for _ in range(DAY):
         wk = _W @ wk
         rows.append(_THETA_ROW @ wk)
-    return np.array(rows, dtype=np.int64)
+    return freeze(np.array(rows, dtype=np.int64))
 
 
 def word_rank() -> int:
@@ -394,7 +396,7 @@ def light_roots_in_words() -> list[int]:
 
 
 @lru_cache(maxsize=1)
-def _clock_maps() -> dict[int, NDArray[np.int64]]:
+def _clock_maps() -> Mapping[int, NDArray[np.int64]]:
     """DAY P_d as integer matrices."""
     def s(n: int) -> NDArray[np.int64]:
         out, wn, p = np.zeros_like(_W), np.linalg.matrix_power(_W, n), np.eye(len(_W), dtype=np.int64)
@@ -402,7 +404,7 @@ def _clock_maps() -> dict[int, NDArray[np.int64]]:
             out, p = out + p, wn @ p
         return out
     s1 = s(1)
-    return {d: (s1 if d == 1 else d * s(d) - s1) for d in CLOCKS}
+    return freeze({d: (s1 if d == 1 else d * s(d) - s1) for d in CLOCKS})
 
 
 def clock_dimensions() -> dict[int, int]:

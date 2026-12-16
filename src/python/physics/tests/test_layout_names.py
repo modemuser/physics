@@ -9,8 +9,10 @@ The layout these targets state (the coordinator's call, from the structure):
                else).
   modem        the screen: the holons as the projection shows them, E8's lattice cut and projected onto the tick's
                five-fold plane, in depths (the Penrose layers). One name, "the screen" (a holographic screen in the
-               standard sense); "holon net" and "plate" are retired as module names (the plate stays Tom's word in talk,
-               and the dictionary keeps both as old names). The screen is the modem's because a projection makes it: one
+               standard sense); "holon net" and "plate" are retired everywhere: module names are the text's words and
+               the text uses the module names, and no retired name is kept, not as an alias, not in the dictionary
+               (Tom, 16 Dec: "module names have to reflect the text and vice versa ... not carry old baggage with us.
+               The old baggage is just how we got here"). The screen is the modem's because a projection makes it: one
                holon's lattice is its own dual (det Cartan = 1), so the many holons on the screen are the one holon's
                points seen through the projection, not a second object in the machine.
 Applied by the four-way move (run 2751's table, sims/run2751).
@@ -19,6 +21,7 @@ from __future__ import annotations
 
 import importlib
 import pathlib
+import re
 
 from physics.tests.targets import expected_failure, run_module
 
@@ -57,6 +60,20 @@ def test_one_name_for_the_screen() -> None:
     names = {p.stem for p in PKG.rglob("*.py") if "tests" not in p.parts}
     assert not names & {"holons", "holon_net", "plate", "meeting_plate", "holon_meetings"}
     assert (PKG / "modem" / "screen" / "__init__.py").exists()
+
+
+_RETIRED = re.compile(r"\bplates?\b|\bholon[ _-]?nets?\b", re.I)
+
+
+@expected_failure("the retired names 'plate' and 'holon net' are still used in the package and the papers")
+def test_no_retired_name_in_code_or_text() -> None:
+    """No word 'plate' or 'holon net' in any module, docstring, test, config or paper/*.tex (the book's sections too);
+    'template' and the like are other words."""
+    root = PKG.parents[2]
+    files = [p for p in PKG.rglob("*.py") if p.name != "test_layout_names.py"]
+    files += list((root / "paper").glob("*.tex")) + list((root / "paper" / "book").rglob("*.tex"))
+    hits = [str(p.relative_to(root)) for p in files if _RETIRED.search(p.read_text(encoding="utf-8", errors="ignore"))]
+    assert not hits, f"{len(hits)} files: {hits[:8]}"
 
 
 def main() -> int:

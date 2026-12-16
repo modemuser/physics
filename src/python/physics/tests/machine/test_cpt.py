@@ -30,7 +30,7 @@ from typing import Any, Callable
 
 import numpy as np
 
-from physics import e8, particles as P
+from physics import alphabet, e8, particles as P
 from physics.data import pdg
 from physics.machine import plate as E, tick
 from physics.modem import projection, two_pairs as TP
@@ -308,9 +308,9 @@ def test_the_total_inversion_is_a_half_turn_in_two_planes() -> None:
     (y, z); its time entry is -1, so no real boost or rotation reaches it; the boost at rapidity i pi is -1 on (t, x)."""
     minus = -np.eye(4)
     assert round(float(np.linalg.det(minus))) == 1
-    assert np.allclose(_turn(0, 1, np.pi) @ _turn(2, 3, np.pi), minus)
+    assert np.allclose(_turn(0, 1, alphabet.half_turn()) @ _turn(2, 3, alphabet.half_turn()), minus)
     assert minus[0, 0] < 0
-    assert np.allclose(_boost(1j * np.pi), -np.eye(2))
+    assert np.allclose(_boost(1j * alphabet.half_turn()), -np.eye(2))
 
 
 def test_the_half_turn_leaves_the_projection_as_i_pi() -> None:
@@ -319,10 +319,10 @@ def test_the_half_turn_leaves_the_projection_as_i_pi() -> None:
     (CRY-857) changes nothing the projection reads."""
     for u in (F(1, 3), F(-2, 5), F(7, 15)):
         th, ph = projection.theta_of_u(float(u)), projection.phi_of_u(float(u))
-        ph2 = 1j * np.pi - ph
-        assert abs(np.sin(th + np.pi) + float(u)) < 1e-12 and abs(np.tanh(ph2) + float(u)) < 1e-12
-        assert abs(np.cos(th + np.pi) * np.cosh(ph2) - 1) < 1e-12
-    assert abs(np.exp(-1j * np.pi) - np.exp(1j * np.pi)) < 1e-15
+        ph2 = 1j * alphabet.half_turn() - ph
+        assert abs(np.sin(th + alphabet.half_turn()) + float(u)) < 1e-12 and abs(np.tanh(ph2) + float(u)) < 1e-12
+        assert abs(np.cos(th + alphabet.half_turn()) * np.cosh(ph2) - 1) < 1e-12
+    assert abs(np.exp(-1j * alphabet.half_turn()) - np.exp(1j * alphabet.half_turn())) < 1e-15
 
 
 @expected_failure("the projection of the half turn is the reversal's reading on the sides pair only: the reversal "
@@ -349,7 +349,7 @@ def test_the_reversal_reads_as_the_half_turn_on_the_sides() -> None:
         for r in e8.ROOTS:
             us = TP.side_u(r)
             assert TP.side_u(e8.act(m, r)) == -us
-            assert abs(np.sin(projection.theta_of_u(float(us)) + np.pi) - float(TP.side_u(e8.act(m, r)))) < 1e-12
+            assert abs(np.sin(projection.theta_of_u(float(us)) + alphabet.half_turn()) - float(TP.side_u(e8.act(m, r)))) < 1e-12
             assert TP.side_u(e8.neg(r)) == us
 
 

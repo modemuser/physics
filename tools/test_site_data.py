@@ -1089,6 +1089,127 @@ def check_progress_and_proofs(site_dir: str) -> None:
     assert not re.search(r"\b(?:new|old)[-\s]+map\b", claims_intro, re.I), "claims/index.html intro still says new/old map"
 
 
+def check_progress_records_graph(site_dir: str) -> None:
+    """Step W: Progress little graph excludes archived records from archive date, matches current count at end, and draws timeline yellow lines."""
+    import base64
+    import gzip
+    import shutil
+    import subprocess
+
+    prog_path = os.path.join(site_dir, "progress.html")
+    raw = open(prog_path, encoding="utf-8").read()
+    m_b64 = re.search(r'const B64 = "([A-Za-z0-9+/=]+)";', raw)
+    assert m_b64, "missing B64 payload in progress.html"
+    D = json.loads(gzip.decompress(base64.b64decode(m_b64.group(1))).decode("utf-8"))
+
+    crystal_count = sum(
+        1 for line in open(os.path.join(ROOT, "registry", "results", "crystal.jsonl"), encoding="utf-8") if line.strip()
+    )
+
+    # Check both script structure and live execution via Node (no network/socket needed)
+    m_script = re.findall(r"<script>(.*?)</script>", raw, re.S)
+    assert m_script, "missing scripts in progress.html"
+    app_js = max(m_script, key=len)
+    node_bin = shutil.which("node")
+    assert node_bin, "node is required to evaluate progress.html chart script"
+
+    harness = r"""
+const fs = require('fs');
+const html = fs.readFileSync(process.argv[1], 'utf8');
+const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+const appJs = scripts.sort((a, b) => b.length - a.length)[0];
+const els = new Map();
+const drawOps = [];
+function makeCtx(id) {
+  return {
+    fillStyle: '', strokeStyle: '', lineWidth: 1, globalAlpha: 1, font: '', textBaseline: 'top',
+    setTransform() {}, clearRect() {}, beginPath() {}, moveTo() {}, lineTo() {}, closePath() {},
+    rect() {}, roundRect() {}, arc() {}, clip() {}, save() {}, restore() {}, setLineDash() {},
+    strokeRect() {}, stroke() {}, fill() {},
+    measureText(t) { return { width: String(t).length * 6 }; },
+    getImageData(x, y, w, h) { return { data: new Uint8ClampedArray(w * h * 4) }; },
+    putImageData() {},
+    fillRect(x, y, w, h) { if (id === 'chart') drawOps.push({ op: 'fillRect', x, y, w, h, fillStyle: this.fillStyle, alpha: this.globalAlpha }); },
+    fillText(t, x, y) { if (id === 'chart') drawOps.push({ op: 'fillText', text: String(t), x, y, fillStyle: this.fillStyle }); },
+  };
+}
+function makeEl(id) {
+  const el = {
+    id, style: {}, dataset: {}, children: [], value: '0', innerHTML: '', textContent: '', title: '',
+    clientWidth: 1200, offsetHeight: 40, width: 300, height: 52, scrollTop: 0, clientHeight: 54,
+    classList: { add(){}, remove(){}, toggle(){}, contains(){ return false; } },
+    setAttribute(){}, addEventListener(){}, remove(){}, appendChild(c){ this.children.push(c); return c; },
+    querySelector(){ return null; }, querySelectorAll(){ return []; },
+    getBoundingClientRect(){ return { left: 0, top: 0, width: 1200, height: 500 }; },
+    getContext(){ return makeCtx(id); },
+  };
+  return el;
+}
+function getEl(id) { if (!els.has(id)) els.set(id, makeEl(id)); return els.get(id); }
+const fakeDoc = {
+  documentElement: { getAttribute: () => 'dark' },
+  body: { className: 'z0', classList: { add(){}, remove(){}, toggle(){}, contains(){ return false; } }, insertAdjacentHTML(_p, h){ console.error('ERR:', h); } },
+  getElementById: getEl,
+  querySelector: () => null,
+  querySelectorAll: () => [],
+  addEventListener() {},
+  createElement: () => makeEl('dyn'),
+};
+global.window = global;
+global.addEventListener = () => {};
+global.innerWidth = 1280;
+global.innerHeight = 800;
+global.location = { hash: '', pathname: '/progress.html', search: '' };
+global.document = fakeDoc;
+global.localStorage = { getItem: () => null, setItem() {} };
+global.matchMedia = () => ({ matches: false, addEventListener() {} });
+global.getComputedStyle = () => ({ getPropertyValue: k => ({ '--focus': '#ffd84a', '--open': '#f0715f', '--muted': '#9aa3b2', '--ink': '#e7eaf0', '--proven': '#55b4d1', '--computed': '#3a93b0', '--putin': '#e0a13a', '--quiet': '#7f899a', '--faint': '#4a5361' }[k] || '#888888') });
+global.requestAnimationFrame = () => 0;
+global.cancelAnimationFrame = () => {};
+global.DecompressionStream = class { constructor() {} };
+global.Blob = class { constructor(parts) { this.buf = Buffer.from(parts[0]); } stream() { return { pipeThrough: () => this.buf }; } };
+global.Response = class { constructor(buf) { this.buf = buf; } async text() { return require('zlib').gunzipSync(this.buf).toString('utf8'); } };
+(async () => {
+  eval(appJs);
+  await new Promise(r => setTimeout(r, 80));
+  const om = window.__onemap;
+  const rulerHtml = getEl('ruler').innerHTML;
+  const eraMatches = [...rulerHtml.matchAll(/<i class="era" style="left:([\d.]+)%"/g)].map(m => parseFloat(m[1]));
+  console.log(JSON.stringify({
+    hasChartMeta: Boolean(om && om.chart),
+    chart: om && om.chart ? om.chart : null,
+    rulerEraPcts: eraMatches,
+    fillTexts: drawOps.filter(o => o.op === 'fillText'),
+    yellowRects: drawOps.filter(o => o.op === 'fillRect' && o.fillStyle === '#ffd84a' && o.h >= 50),
+  }));
+})();
+"""
+    proc = subprocess.run([node_bin, "-e", harness, prog_path], capture_output=True, text=True, check=True)
+    res = json.loads(proc.stdout.strip().splitlines()[-1])
+    assert res["hasChartMeta"], (
+        f"progress.html missing __onemap.chart metadata; label={res['fillTexts']!r} "
+        f"(total records before archive split in COUNTS = {len([r for r in D['R'] if not r.get('dm') and not r.get('gone')])})"
+    )
+    chart = res["chart"]
+    assert chart["lastTotal"] == crystal_count, (
+        f"little graph last-date total {chart['lastTotal']} != current map count {crystal_count}"
+    )
+    # Before Era 3 (archive start), old records counted; at Era 3 start, only unarchived current records count
+    era3_idx = next(i for i, f in enumerate(D["F"]) if f["e"] == 3)
+    assert chart["totals"][era3_idx - 1] > chart["totals"][era3_idx], (
+        f"archived records did not drop out at Era 3 frame {era3_idx}: "
+        f"{chart['totals'][era3_idx - 1]} -> {chart['totals'][era3_idx]}"
+    )
+    # Yellow vertical lines in #chart match #ruler's era yellow lines (same data, not typed)
+    ruler_xs = [round(p / 100.0 * 300.0, 2) for p in res["rulerEraPcts"]]
+    assert len(ruler_xs) >= 2, ruler_xs
+    assert len(chart["eraLines"]) == len(ruler_xs), (chart["eraLines"], ruler_xs)
+    for rx in ruler_xs:
+        assert any(abs(op["x"] + op["w"] / 2 - rx) <= 2.0 for op in res["yellowRects"]), (
+            f"missing yellow vertical line on #chart near x={rx}; got {res['yellowRects']}"
+        )
+
+
 def check_start_here_card(site_dir: str) -> None:
     """Batch 18 (D.1): front page carries a newcomer card pointing to book.html#the-theories-on-one-map."""
     idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
@@ -1259,6 +1380,7 @@ def main() -> int:
     check_claims_theme(site_dir)
     check_nav(site_dir)
     check_progress_and_proofs(site_dir)
+    check_progress_records_graph(site_dir)
     check_cited(site_dir)
     check_scoreboard_contract(site_dir)
     check_scoreboard_live()

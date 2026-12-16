@@ -158,14 +158,25 @@ const code = new Int32Array(N).fill(-1), tile = new Int32Array(N).fill(-1);
 let at = -1;
 function apply(f) { const c = f.c, p = f.p; for (let k = 0; k < c.length; k += 2) code[c[k]] = c[k + 1]; for (let k = 0; k < p.length; k += 2) tile[p[k]] = p[k + 1]; for (const g of f.g) { code[g] = -1; tile[g] = -1; } }
 function goto(n) { if (n < at) { code.fill(-1); tile.fill(-1); at = -1; } while (at < n) apply(F[++at]); }
-// counts by state at every step, once
+// ---- the structure at a step ----
+const SC = ST.map(st => { const tiles = []; st.forEach((b, bi) => b[5].forEach(t => tiles.push({ t: t[0], short: S[t[1]], title: S[t[2]], num: S[t[3]], band: bi })));
+  const bands = st.map(b => ({ key: S[b[0]], name: S[b[1]], num: S[b[2]], kind: S[b[3]], part: S[b[4]] }));
+  const arch = new Set(tiles.filter(x => /\(archived\)$/.test(bands[x.band].part)).map(x => x.t));
+  return { bands, raw: st, tiles, byT: new Map(tiles.map(x => [x.t, x])), arch }; });
+function tileAt(fi, t) { const s = SC[F[fi].st]; const x = s.byT.get(t); return x ? { ...x, bandName: s.bands[x.band].name } : null; }
+// counts by state at every step, once (COUNTS: all records for header; CHART_COUNTS: unarchived records for the little graph)
 const CATS = [['proven', 'proven', ['proven']], ['computed', 'computed', ['computed']], ['by-hand', 'by hand', ['by-hand']], ['adopted', 'put in or adopted', ['adopted', 'put-in']], ['open', 'open', ['open']], ['debt', 'debt', ['debt']], ['failed', 'failed, withdrawn, parked, settled', ['failed', 'withdrawn', 'parked', 'settled']]];
 const catOf = {}; CATS.forEach(([k, , ss], i) => ss.forEach(s => catOf[s] = i));
-const COUNTS = []; { goto(-1); for (let i = 0; i < F.length; i++) { goto(i); const c = new Int32Array(CATS.length + 3); for (let n = 0; n < N; n++) { const x = code[n]; if (x < 0) continue; const p = PC[x];
-  if (p.dm) { c[CATS.length + 2]++; continue; } const j = catOf[p.s]; if (j != null) c[j]++; if (R[n].old) c[CATS.length]++; else c[CATS.length + 1]++; } COUNTS.push(c); } }
-// ---- the structure at a step ----
-const SC = ST.map(st => { const tiles = []; st.forEach((b, bi) => b[5].forEach(t => tiles.push({ t: t[0], short: S[t[1]], title: S[t[2]], num: S[t[3]], band: bi }))); return { bands: st.map(b => ({ key: S[b[0]], name: S[b[1]], num: S[b[2]], kind: S[b[3]], part: S[b[4]] })), raw: st, tiles, byT: new Map(tiles.map(x => [x.t, x])) }; });
-function tileAt(fi, t) { const s = SC[F[fi].st]; const x = s.byT.get(t); return x ? { ...x, bandName: s.bands[x.band].name } : null; }
+const COUNTS = [], CHART_COUNTS = [], CHART_TOTALS = [];
+{ goto(-1); for (let i = 0; i < F.length; i++) { goto(i); const c = new Int32Array(CATS.length + 3), cc = new Int32Array(CATS.length);
+  const arch = SC[F[i].st].arch; let ct = 0;
+  for (let n = 0; n < N; n++) { const x = code[n]; if (x < 0) continue; const p = PC[x];
+    if (p.dm) { c[CATS.length + 2]++; continue; } const j = catOf[p.s]; if (j != null) { c[j]++; if (!arch.has(tile[n])) { cc[j]++; ct++; } }
+    if (R[n].old) c[CATS.length]++; else c[CATS.length + 1]++; }
+  COUNTS.push(c); CHART_COUNTS.push(cc); CHART_TOTALS.push(ct); } }
+const CHART_MAX = Math.max(1, ...CHART_TOTALS);
+const eraStart = {}; F.forEach((f, i) => { if (!(f.e in eraStart)) eraStart[f.e] = i; });
+const eraLines = Object.keys(eraStart).filter(e => +e > 1).map(e => ({ era: +e, frame: eraStart[e], when: F[eraStart[e]].w, pos: POS[eraStart[e]] }));
 // ---- the view state ----
 let cur = F.length - 1, zoom = 0, sel = -1, hits = null, timer = null, sideKind = null, sideKey = null, fresh = new Set();
 // the theme is the site's (the menu's button sets data-theme on <html>; else the system's)
@@ -363,9 +374,9 @@ let dragging = false;
 $('at').max = NDAYS * K;
 $('at').addEventListener('input', e => { dragging = true; stop(); const v = +e.target.value / K; let n = 0; for (let i = 0; i < F.length; i++) if (POS[i] <= v + 1e-9) n = i; if (n !== cur) show(n, false); });
 $('at').addEventListener('change', () => { dragging = false; $('at').value = Math.round(POS[cur] * K); });
-{ let h = ''; const eraStart = {}; F.forEach((f, i) => { if (!(f.e in eraStart)) eraStart[f.e] = i; });
+{ let h = '';
   for (let d = 0; d < NDAYS; d++) { const x = (d + 0.5) / NDAYS * 100; h += `<i style="left:${x}%"></i>`; const dt = dayDate(d); if ((dt.getUTCDay() === 1 && d > 2 && d < NDAYS - 3) || d === 0 || d === NDAYS - 1) h += `<span style="left:${x}%">${fmtDay(d)}</span>`; }
-  for (const e in eraStart) if (+e > 1) { const x = POS[eraStart[e]] / NDAYS * 100; h += `<i class="era" style="left:${x}%" title="${ERA[e]} from ${F[eraStart[e]].w}"></i>`; }
+  for (const el of eraLines) { const x = el.pos / NDAYS * 100; h += `<i class="era" style="left:${x}%" title="${ERA[el.era]} from ${el.when}"></i>`; }
   $('ruler').innerHTML = h; }
 $('diary').addEventListener('click', ev => { const e = ev.target.closest('[data-f]'); if (e) { stop(); show(+e.dataset.f, false); } });
 // ---- play ----
@@ -381,14 +392,15 @@ $('prev').onclick = () => { stop(); if (cur > 0) show(cur - 1, false); }; $('nex
 const ch = $('chart'), cx2 = ch.getContext('2d'); let chartImg = null;
 function drawChart() { const dpr = window.devicePixelRatio || 1, W = 300, H = 52; if (ch.width !== W * dpr) { ch.width = W * dpr; ch.height = H * dpr; ch.style.width = W + 'px'; ch.style.height = H + 'px'; chartImg = null; }
   cx2.setTransform(dpr, 0, 0, dpr, 0, 0);
-  if (!chartImg) { cx2.clearRect(0, 0, W, H); let max = 1; for (const c of COUNTS) { let s = 0; for (let i = 0; i < CATS.length; i++) s += c[i]; max = Math.max(max, s); }
+  if (!chartImg) { cx2.clearRect(0, 0, W, H); const max = CHART_MAX;
     const cols = [COL.proven, COL.computed, '#8fc9dc', COL.putin, COL.quiet, COL.open, COL.faint];
     const base = new Float64Array(F.length);
-    for (let j = 0; j < CATS.length; j++) { cx2.beginPath(); for (let i = 0; i < F.length; i++) { const x = POS[i] / NDAYS * W, y = H - 2 - (base[i] + COUNTS[i][j]) / max * (H - 6); i ? cx2.lineTo(x, y) : cx2.moveTo(x, y); }
-      for (let i = F.length - 1; i >= 0; i--) cx2.lineTo(POS[i] / NDAYS * W, H - 2 - base[i] / max * (H - 6)); cx2.closePath(); cx2.fillStyle = cols[j]; cx2.fill(); for (let i = 0; i < F.length; i++) base[i] += COUNTS[i][j]; }
+    for (let j = 0; j < CATS.length; j++) { cx2.beginPath(); for (let i = 0; i < F.length; i++) { const x = POS[i] / NDAYS * W, y = H - 2 - (base[i] + CHART_COUNTS[i][j]) / max * (H - 6); i ? cx2.lineTo(x, y) : cx2.moveTo(x, y); }
+      for (let i = F.length - 1; i >= 0; i--) cx2.lineTo(POS[i] / NDAYS * W, H - 2 - base[i] / max * (H - 6)); cx2.closePath(); cx2.fillStyle = cols[j]; cx2.fill(); for (let i = 0; i < F.length; i++) base[i] += CHART_COUNTS[i][j]; }
+    for (const el of eraLines) { const ex = el.pos / NDAYS * W; cx2.fillStyle = COL.focus; cx2.fillRect(ex - 0.75, 0, 1.5, H); }
     cx2.fillStyle = COL.muted; cx2.font = '9px Inter, system-ui, sans-serif'; cx2.fillText(max + ' records', 3, 9); chartImg = cx2.getImageData(0, 0, ch.width, ch.height); }
   else cx2.putImageData(chartImg, 0, 0);
-  const x = POS[cur] / NDAYS * W; cx2.fillStyle = COL.focus; cx2.fillRect(x - 1, 0, 2, H); }
+  const x = POS[cur] / NDAYS * W; cx2.fillStyle = COL.ink; cx2.fillRect(x - 0.75, 0, 1.5, H); }
 ch.addEventListener('click', ev => { const r = ch.getBoundingClientRect(), v = (ev.clientX - r.left) / r.width * NDAYS; let n = 0; for (let i = 0; i < F.length; i++) if (POS[i] <= v) n = i; stop(); show(n, false); });
 ch.title = 'Records by state over time (' + CATS.map(c => c[1]).join(', ') + '); click to go there';
 // ---- the legend ----
@@ -510,6 +522,6 @@ document.body.className = document.body.className.replace(/\bz\d\b/g, '').trim()
 document.querySelectorAll('.zoom button').forEach(b => b.classList.toggle('on', +b.dataset.z === zoom));
 show(F.length - 1, false);
 const hid = decodeURIComponent(location.hash.slice(1)); if (hid && NUM[hid] != null) openRec(NUM[hid]);
-window.__onemap = { D, show, setZoom, openRec, openSec, get cur() { return cur; }, get L() { return L; }, code, tile };
+window.__onemap = { D, show, setZoom, openRec, openSec, get cur() { return cur; }, get L() { return L; }, code, tile, chart: { totals: CHART_TOTALS, max: CHART_MAX, lastTotal: CHART_TOTALS[CHART_TOTALS.length - 1], eraLines } };
 })().catch(e => { document.body.insertAdjacentHTML('afterbegin', '<pre style="color:#f0715f;padding:20px">Progress could not be unpacked: ' + String(e && e.stack || e) + '</pre>'); });
 </script></body></html>

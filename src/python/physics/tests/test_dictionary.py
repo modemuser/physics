@@ -490,6 +490,30 @@ def test_the_machine_names_nothing() -> None:
     assert not _machine_side_names()
 
 
+OBSERVERS_WORDS = ("world", "photon", "light", "universe", "particle", "atom", "nucleus", "electron", "quark", "gluon",
+                   "higgs", "body", "bodies", "space", "spacetime")
+
+
+def _machine_modules_named_by_the_observer() -> tuple[str, ...]:
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    found = []
+    for folder in ("machine", "e8"):
+        for f in sorted(os.listdir(os.path.join(root, folder))):
+            stem = f[:-3] if f.endswith(".py") else ""
+            if stem and any(w in stem.split("_") for w in OBSERVERS_WORDS):
+                found.append(f"{folder}/{f}")
+    return tuple(found)
+
+
+@expected_failure(lambda: "machine modules named with the observer's words (Tom, 16 Dec: 'why world.py is inside "
+                  "machine'): " + ", ".join(_machine_modules_named_by_the_observer()))
+def test_no_machine_module_bears_an_observers_name() -> None:
+    """Three sides (16 Dec): the machine names nothing, and that holds for its modules' names too: what machine/world.py
+    keeps (roots ticked by w, the bits they write, their meetings and undo stacks) is the machine's; 'world' is the
+    observer's word for it, and so is 'photon'. A machine module is named by what it is in E8 (chronons, a null pair)."""
+    assert not _machine_modules_named_by_the_observer()
+
+
 def test_the_machine_names_no_field() -> None:
     """Three sides (run 2736): no field of the textbook (Slansky's names, the gauge bosons, the leptons, quarks and
     nucleons) is a string of a module on the machine's or the modem's side; the machine's Particle carries its kind

@@ -46,3 +46,18 @@ def parity(d) -> tuple[Fraction, ...]:
     """P d = (sum d / 2)(1, 1, 1, 1) - d: the same light heading the other way in space."""
     s = Fraction(sum(Fraction(x) for x in d), 2)
     return tuple(s - Fraction(x) for x in d)
+
+
+# ---- the order read backwards (run 2720) ------------------------------------------------------------------------------
+
+def reversed_links(order: str = DEFAULT) -> tuple[int, ...]:
+    """sigma with link(p - 1 - s) = sigma(link(s)) for every s, p the order's period: the order read backwards is the
+    order relabelled by sigma (for a run of a whole number of periods). The reversal of E12's tick mirrors the places by
+    it (tests/machine/test_cpt_sweep). Raises ValueError when no relabelling does it."""
+    seq = ORDERS[order]
+    p = len(seq)
+    sigma: dict[int, int] = {}
+    for s in range(p):
+        if sigma.setdefault(seq[s], seq[p - 1 - s]) != seq[p - 1 - s]:
+            raise ValueError(f"{order!r} read backwards is not a relabelling of itself")
+    return tuple(sigma[j] for j in range(4))

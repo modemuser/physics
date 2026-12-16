@@ -858,3 +858,213 @@ def reverse(p: Plate, sign: int = 1) -> Plate:
     q.t = -q.t
     q.met, q.log, q.hist, q.track = (0, 0, 0), [], [], False
     return q
+
+
+# -- one arrow: the meetings Theta keeps (run 2719; tests/machine/test_arrow.py) -----------------------------------
+# With the meeting on the tick's boundary, Theta = Theta_0 M and Theta S^-1 Theta^-1 = (Theta_0 M Theta_0) H, so for an
+# involution M the step is reversed exactly when the meeting is its own conjugate under c0. Passing reads the bit just
+# hopped <a, theta> and passes theta; c0 theta = -w^-1 theta carries it to the bit about to hop <a, w^-1 theta> = g(a).
+# The two bits that meet at the boundary span (theta, w^-1 theta), on which c0 swaps theta and -w^-1 theta: the root of
+# the boundary is theta - <theta, w^-1 theta> w^-1 theta, kept or negated by c0, and the only one (test_arrow).
+_WINV: NDArray[np.int64] = np.round(np.linalg.inv(_w.astype(np.float64))).astype(np.int64)
+WINV_THETA: int = int(e8.INDEX[tuple(int(v) for v in _WINV @ R[THETA])])          # w^-1 theta: the bit about to hop
+_E_BOUNDARY: int = -int(PROD[THETA, WINV_THETA])
+BOUNDARY: int = int(e8.INDEX[tuple(int(v) for v in R[THETA] + _E_BOUNDARY * R[WINV_THETA])])
+BIT_BOTH: NDArray[np.int32] = PROD[:, BOUNDARY].astype(np.int32)                 # <a, theta> + e g(a)
+
+
+def _pass_in(v: int, a: int, b: int) -> tuple[int, int]:
+    ga, gb = int(PROD[a, v]), int(PROD[b, v])
+    if ga + gb == 0 and abs(ga) == 1:
+        return int(REFL[v, a]), int(REFL[v, b])
+    return a, b
+
+
+def pair_rule(rule: bool | str) -> Any:
+    """The meeting of two chronons on one pixel as a map of their roots (a, b) -> (a', b'): True (turning), 'pass'
+    (pass theta on the bit just hopped) or 'pass_both' (pass the boundary's root on the two bits read together)."""
+    if rule is True:
+        def turn(a: int, b: int) -> tuple[int, int]:
+            p = int(PROD[a, b])
+            return (int(NEG[b]), int(NEG[a])) if p == -1 else (b, a) if p == 1 else (a, b)
+        return turn
+    v = {'pass': THETA, 'pass_both': BOUNDARY}[str(rule)]
+    return lambda a, b: _pass_in(v, a, b)
+
+
+def conjugate_pair_rule(rule: bool | str, by: str, sign: int = 1) -> Any:
+    """X M X^-1 on the roots: by 'T' the reversal's root map c = sign c0 (an involution), by 'CP' C = -1 (P keeps
+    the roots and the pixel a meeting is on)."""
+    m = pair_rule(rule)
+    x = REVERSE_ROOT[sign] if by == 'T' else NEG
+
+    def conj(a: int, b: int) -> tuple[int, int]:
+        u, v = m(int(x[a]), int(x[b]))
+        return int(x[u]), int(x[v])
+    return conj
+
+
+def pair_rule_defect(rule: bool | str, by: str, sign: int = 1) -> Any:
+    """The share of ordered root pairs on which the meeting and its conjugate by X differ, among those on which either
+    acts: 0 exactly when X keeps the meeting (a Fraction)."""
+    from fractions import Fraction
+    m, mc = pair_rule(rule), conjugate_pair_rule(rule, by, sign)
+    acts = differ = 0
+    for a in range(ROOT_COUNT):
+        for b in range(ROOT_COUNT):
+            u, v = m(a, b), mc(a, b)
+            if u != (a, b) or v != (a, b):
+                acts += 1
+                differ += u != v
+    return Fraction(differ, acts) if acts else Fraction(0)
+
+
+class BothWaysPlate(Plate):
+    """The plate with the two meetings forced by its reversal (both are their own inverse and their own conjugate by
+    c0), beside the plate's own rules, which it runs unchanged:
+
+    'pass_both'  (a, b) -> (s_v a, s_v b) on <a, v> = -<b, v> = +-1, v = BOUNDARY: the bit just hopped and the bit about
+                 to hop read together; keeps a + b.
+    'fuse_both'  two shown alone on a pixel with <a, b> = -1 and a + b pure fuse as in 'fuse' (the lower index takes the
+                 sum, the other is hidden there); a fused chronon shown alone on the pixel of the partner it last fused
+                 with splits back into the two. The fusions of a chronon are a stack threaded by pointers (top: the
+                 partner last fused; below: the one before it), not by the tick of fusion, which Theta negates."""
+
+    def __init__(self, L: int = 256, layout: str = 'ii') -> None:
+        super().__init__(L, layout)
+        self.top: NDArray[np.int64] | None = None
+        self.below: NDArray[np.int64] | None = None
+        self.fused: int = 0
+        self.split: int = 0
+
+    def _meeting(self, log: bool = False) -> None:
+        if self.meet == 'pass_both':
+            p = self.pixels()
+            pid = p[:, 1].astype(np.int64) * self.L + p[:, 0]
+            ia, ib = _pairs_alone(pid)
+            ra, rb = self.root[ia], self.root[ib]
+            ga, gb = BIT_BOTH[ra], BIT_BOTH[rb]
+            k = (ga + gb == 0) & (np.abs(ga) == 1)
+            self.root[ia[k]], self.root[ib[k]] = REFL[BOUNDARY, ra[k]], REFL[BOUNDARY, rb[k]]
+            self.met = (int(k.sum()), 0, int(len(ia)))
+            self._count(ia[k], ib[k])
+            return
+        if self.meet == 'fuse_both':
+            self._fuse_both()
+            return
+        super()._meeting(log)
+
+    def _fuse_both(self) -> None:
+        n = len(self.root)
+        if self.on is None or len(self.on) != n:
+            self.on, self.hid = np.ones(n, dtype=bool), at_tick_zero_arr(self.root, self.t).copy()
+            self.off_t, self.mate = np.full(n, -1, dtype=np.int64), np.full(n, -1, dtype=np.int64)
+            self.under_mate, self.under_own = self.hid.copy(), self.hid.copy()
+            self.top, self.below = np.full(n, -1, dtype=np.int64), np.full(n, -1, dtype=np.int64)
+        assert self.hid is not None and self.mate is not None and self.under_mate is not None
+        assert self.under_own is not None and self.top is not None and self.below is not None
+        p = self.pixels()
+        pid = p[:, 1].astype(np.int64) * self.L + p[:, 0]
+        pid_on = np.where(self.on, pid, -1 - np.arange(n, dtype=np.int64))
+        ia, ib = _pairs_alone(pid_on)
+        lone = _alone(pid_on)
+        lone = lone[self.on[lone]]
+        j = self.top[lone]
+        has = j >= 0
+        lone, j = lone[has], j[has]
+        back = pid[j] == pid[lone]
+        si, sj = lone[back], j[back]                          # split: a fused chronon alone on its last partner's pixel
+        ra, rb = self.root[ia], self.root[ib]
+        c = REFL[rb, ra]
+        k = (PROD[ra, rb] == -1) & (PURE[c] > 0)
+        i1, i2 = ia[k], ib[k]
+        w = TICK_POW[self.t % tick.DAY]
+        # split (pop)
+        self.root[si], self.root[sj] = w[self.hid[si]], w[self.hid[sj]]
+        self.hid[si], self.hid[sj] = self.under_mate[sj], self.under_own[sj]
+        self.top[si], self.below[sj] = self.below[sj], -1
+        self.on[sj], self.mate[sj] = True, -1
+        # fuse (push)
+        self.under_mate[i2], self.under_own[i2] = self.hid[i1], self.hid[i2]
+        self.hid[i1], self.hid[i2] = at_tick_zero_arr(ra[k], self.t), at_tick_zero_arr(rb[k], self.t)
+        self.below[i2], self.top[i1] = self.top[i1], i2
+        self.root[i1], self.on[i2], self.mate[i2] = c[k], False, i1
+        self.fused, self.split = int(k.sum()), int(len(si))
+        self.met = (int(k.sum()) + int(len(si)), 0, int(len(ia)))
+        self._count(np.concatenate([i1, si]), np.concatenate([i2, sj]))
+
+
+def _sorted_runs(pid: NDArray[np.int64]) -> tuple[NDArray[np.int64], NDArray[np.int64], NDArray[np.int64]]:
+    order = np.array(sorted(range(len(pid)), key=lambda idx: int(pid[idx])), dtype=np.int64)
+    sp = pid[order]
+    start = np.ones(len(sp), dtype=bool)
+    start[1:] = sp[1:] != sp[:-1]
+    first = np.nonzero(start)[0]
+    size = np.diff(np.append(first, len(sp)))
+    return order, first, size
+
+
+def _pairs_alone(pid: NDArray[np.int64]) -> tuple[NDArray[np.int64], NDArray[np.int64]]:
+    """The pairs alone on a pixel (exactly two), the lower index first, as Plate._meeting pairs them."""
+    order, first, size = _sorted_runs(pid)
+    i = first[size == 2]
+    return order[i], order[i + 1]
+
+
+def _alone(pid: NDArray[np.int64]) -> NDArray[np.int64]:
+    """The chronons alone on their pixel."""
+    order, first, size = _sorted_runs(pid)
+    return order[first[size == 1]]
+
+
+def reverse_both(p: Plate, sign: int = 1) -> Plate:
+    """Theta for every meeting that is its own inverse (BothWaysPlate's two included): the meeting of the present
+    tick first (on the boundary), then plate.reverse with the meeting held. The stack's pointers are kept."""
+    q = copy_plate(p)
+    meet = q.meet
+    if meet:
+        q._meeting(False)
+    q.meet = False
+    r = reverse(q, sign)
+    r.meet = meet
+    return r
+
+
+# -- one arrow: the counts of the beginning and the matter excess (run 2721; tests/machine/test_one_arrow.py) -----------
+def _shown(p: Plate) -> NDArray[np.bool_]:
+    return np.ones(len(p.root), dtype=bool) if p.on is None else p.on.astype(bool)
+
+
+def occupied_pixels(p: Plate) -> int:
+    """K: the number of pixels on which a chronon is shown (a coarse-grained count of what the plate shows)."""
+    pix = p.pixels()[_shown(p)]
+    return int(len({(int(x), int(y)) for x, y in pix}))
+
+
+def occupation_entropy(p: Plate) -> float:
+    """H = - sum_x (n_x/N) ln(n_x/N), n_x the chronons shown on pixel x, N = sum n_x (Shannon, nats)."""
+    pix = p.pixels()[_shown(p)]
+    n = Counter((int(x), int(y)) for x, y in pix)
+    tot = sum(n.values())
+    return float(-sum(k / tot * np.log(k / tot) for k in n.values())) + 0.0 if tot else 0.0
+
+
+def baryon_number(p: Plate) -> Any:
+    """B of the chronons shown, each named by its root in the tick-0 frame (particles.invariants.baryon: a third a
+    quark, minus a third an antiquark), a Fraction."""
+    from physics import particles
+    from physics.particles import invariants
+    r0 = at_tick_zero_arr(p.root, p.t)[_shown(p)]
+    return invariants.baryon(particles.particle(e8.ROOTS[int(i)]) for i in r0)
+
+
+def lights(p: Plate) -> int:
+    """N_gamma: the chronons shown on light's roots +-u2 (|sigma| = 2, in the tick-0 frame)."""
+    r0 = at_tick_zero_arr(p.root, p.t)[_shown(p)]
+    return int((np.abs(SIGMA[r0]) == 2).sum())
+
+
+def baryon_to_photon(p: Plate) -> float:
+    """eta_B on the plate: |B|/N_gamma (infinite when B != 0 and no light is shown; 0 when B = 0)."""
+    b = abs(baryon_number(p))
+    return 0.0 if b == 0 else float(b) / lights(p) if lights(p) else float('inf')

@@ -4,7 +4,7 @@
 
 The new map by subject: the spine's chapters and sections (`registry/headlines.json`), the claims each cites, and the records filed under it (rung = the section's short title, or a line in `registry/sections/crystal.json`). Old-map records are indexed only, from `registry/sections/old-map.json`.
 
-2511 records on the new map; 2511 filed under a section, 0 under no section yet; 0 unfiled. Marks as in MAP.md.
+2518 records on the new map; 2518 filed under a section, 0 under no section yet; 0 unfiled. Marks as in MAP.md.
 
 # Part: I. What is counted: E8
 
@@ -409,7 +409,7 @@ Claims cite: `CRY-1104`, `CRY-1107`, `CRY-1122`, `CRY-1147`, `CRY-1177`, `CRY-11
 - ■ `CRY-1177` 2026-12-04 In Lean: the 60 maps +-u0 W^k are involutions inverting W and fall into four classes of 15 on the tick's-frame labels: (-b, k even) negate c
 - ■ `CRY-1243` 2026-12-05 In Lean (reading B): the 256 wires (root, hand) over the 128 matter roots split into two closed sets C1 and C2 of 128 under 64 weak hops and (not cited by the section)
 
-**Computed** (9)
+**Computed** (14)
 
 - ▣ `CRY-1133` 2026-12-04 Fourth-order dispersion (batch 13, run B8): exact coefficients for the scattering walk, the combined step and the lagged step; the lagged st
 - ▣ `CRY-1158` 2026-12-04 The hand and the label (batch 14, run B5): C = P because the hop depends on g q only (also on the unfolded 16-wire walk), the improper maps  (not cited by the section)
@@ -420,6 +420,11 @@ Claims cite: `CRY-1104`, `CRY-1107`, `CRY-1122`, `CRY-1147`, `CRY-1177`, `CRY-11
 - ▣ `CRY-1196` 2026-12-04 The fifteen conjugations on the walk (batch 15, run B12): on label x link x hand C = P_c x I_16 differs from P = I_240 x X_16; CP = P_c4 x X
 - ▣ `CRY-1203` 2026-12-04 The hand of the weak force is not forced: a root's two hands are a vector-like pair carrying the same charges; the W's vertex with no projec (not cited by the section)
 - ▣ `CRY-1229` 2026-12-05 The four classes of fifteen on the walk (batch 16, run B10): none of the 60 inverters is a unitary symmetry of one tick; the antiunitary K Z (not cited by the section)
+- ▣ `CRY-NEW-512` 2026-12-16 CPT on the plate: C times P (every root to its opposite, every place and link through the centre) commutes with the tick for every meeting r (not cited by the section) [also: interactions]
+- ▣ `CRY-NEW-513` 2026-12-16 One arrow: on the plate fusion and passing the bit break T and keep CP exactly, so they break CPT; the reversal forces one variant of each t (not cited by the section) [also: interactions]
+- ▣ `CRY-NEW-515` 2026-12-16 One arrow from the beginning: with rules that run back exactly, the plate's coarse-grained counts rise from the source in both directions of (not cited by the section) [also: cosmology-targets]
+- ▣ `CRY-NEW-514` 2026-12-16 The CPT sweep over every rule of motion: CPT is a reversal of the bare tick, the elastic and recoiling meetings, E12's tick with the modem's (not cited by the section) [also: interactions]
+- ▣ `CRY-NEW-516` 2026-12-16 The machine holds no state, the chronons carry it, with four exceptions: rebuilt from its chronons and the clock alone, every rule of the pl (not cited by the section) [also: ticks-and-events]
 
 **Failed, withdrawn, superseded or corrected** (5)
 
@@ -2347,7 +2352,7 @@ Claims cite: `CRY-945`, `CRY-962`, `CRY-959`, `CRY-960`, `CRY-963`, `CRY-994`, `
 - ■ `CRY-807` 2026-12-02 Turns on the tower's links: loop sums are the only gauge free content, and two summed transports fringe as 1 + cos(Phi), in Lean
 - ■ `CRY-1238` 2026-12-05 In Lean: the four links' Gram 1 - J_4 has determinant -3 and signature (3, 1), the four-tick average n/4 has norm -3/4, and for E = -2 g^2 c
 
-**Computed** (14)
+**Computed** (15)
 
 - ▣ `CRY-631` 2026-12-01 A meeting that is on only in places: the exact boundary law R = (1 - v)/(1 + v), cavity levels, a helicity mirror, Jackiw-Rebbi zero modes;  (not cited by the section)
 - ▣ `CRY-632` 2026-12-01 The meeting angle is the phase of a walk inside E8: A(xi) = Rev240 diag(e^{i xi.e}) (2J/240 - 1) has two moving eigenvalues e^{+-i mu} with 
@@ -2363,6 +2368,7 @@ Claims cite: `CRY-945`, `CRY-962`, `CRY-959`, `CRY-960`, `CRY-963`, `CRY-994`, `
 - ▣ `CRY-1423` 2026-12-07 A scalar wave Box A_0 = g rho sourced by two walkers' charges, acting on each by the phase exp(-i q A_0), makes equal charges repel (+23.6),
 - ▣ `CRY-NEW-65` 2026-12-12 The 2240 meetings of three roots and their Standard Model rows
 - ▣ `CRY-NEW-509` 2026-12-15 The tests a proton collision will need, written before its physics: guards on the plate's fuse and wake and on colour (pass today), the labe (not cited by the section)
+- ▣ `CRY-NEW-510` 2026-12-16 The R ratio's two windows: the orders do not close them, the coupling does. With the established QCD series to a^3 (Gorishny, Kataev, Larin; (not cited by the section)
 
 **By hand and readings** (2)
 
@@ -2943,7 +2949,7 @@ Old map: 3 records; none cited by the spine.
 
 Claims cite: `CRY-1867`, `CRY-1868`, `CRY-1872`, `CRY-1873`, `CRY-1874`, `CRY-1875`, `CRY-1834`, `CRY-1869`, `CRY-1870`, `CRY-1871`, `CRY-1883`, `CRY-1884`, `CRY-1885`, `CRY-1886`, `CRY-1887`, `CRY-1888`, `CRY-1889`, `CRY-1890`, `CRY-1891`, `CRY-1892`, `CRY-1893`, `CRY-1894`, `CRY-1895`, `CRY-1896`, `CRY-1897`, `CRY-1898`, `CRY-1899`, `CRY-1900`, `CRY-1903`, `CRY-1904`, `CRY-1905`, `CRY-1906`, `CRY-1909`, `CRY-1910`, `CRY-1911`, `CRY-1912`, `CRY-1919`, `CRY-1920`, `CRY-1921`, `CRY-1925`, `CRY-1926`, `CRY-1927`, `CRY-1928`, `CRY-1929`, `CRY-1930`, `CRY-1931`, `CRY-1934`, `CRY-1935`, `CRY-1936`, `CRY-1937`, `CRY-1941`, `CRY-1942`, `CRY-1943`, `CRY-1944`, `CRY-1945`, `CRY-1946`, `CRY-1947`, `CRY-1948`, `CRY-1949`, `CRY-1950`, `CRY-1951`, `CRY-1993`, `CRY-1994`, `CRY-2012`, `CRY-2013`, `CRY-1973`, `CRY-1974`, `CRY-1984`, `CRY-2019`, `CRY-2021`, `CRY-1976`, `CRY-1977`, `CRY-NEW-1`, `CRY-NEW-3`, `CRY-NEW-4`, `CRY-NEW-37`, `CRY-NEW-112`, `CRY-NEW-113`, `CRY-NEW-114`, `CRY-NEW-115`, `CRY-NEW-129`, `CRY-NEW-130`, `CRY-NEW-131`, `CRY-NEW-132`, `CRY-NEW-133`, `CRY-NEW-134`, `CRY-NEW-135`, `CRY-NEW-136`, `CRY-NEW-137`, `CRY-NEW-138`, `CRY-NEW-139`, `CRY-NEW-140`, `CRY-NEW-141`, `CRY-NEW-142`, `CRY-NEW-143`, `CRY-NEW-144`, `CRY-NEW-145`, `CRY-NEW-146`, `CRY-NEW-147`, `CRY-NEW-148`, `CRY-NEW-149`, `CRY-NEW-150`, `CRY-NEW-151`, `CRY-NEW-152`, `CRY-NEW-153`, `CRY-NEW-154`, `CRY-NEW-155`, `CRY-NEW-156`, `CRY-NEW-157`, `CRY-NEW-166`, `CRY-NEW-167`, `CRY-NEW-169`, `CRY-NEW-170`, `CRY-NEW-171`, `CRY-NEW-172`, `CRY-NEW-173`, `CRY-NEW-174`, `CRY-NEW-175`, `CRY-NEW-176`, `CRY-NEW-177`, `CRY-NEW-181`, `CRY-NEW-183`, `CRY-NEW-184`, `CRY-NEW-185`, `CRY-NEW-186`, `CRY-NEW-187`, `CRY-NEW-188`, `CRY-NEW-10`, `CRY-NEW-11`, `CRY-NEW-13`, `CRY-NEW-189`, `CRY-NEW-190`, `CRY-NEW-191`, `CRY-NEW-192`, `CRY-NEW-193`, `CRY-NEW-194`, `CRY-NEW-195`, `CRY-NEW-196`, `CRY-NEW-197`, `CRY-NEW-198`, `CRY-NEW-199`, `CRY-NEW-200`, `CRY-NEW-201`, `CRY-NEW-202`, `CRY-NEW-203`, `CRY-NEW-204`, `CRY-NEW-205`, `CRY-NEW-212`, `CRY-NEW-213`, `CRY-NEW-214`, `CRY-NEW-215`, `CRY-NEW-216`, `CRY-NEW-217`, `CRY-NEW-218`, `CRY-NEW-219`, `CRY-NEW-220`, `CRY-NEW-221`, `CRY-NEW-222`, `CRY-NEW-223`, `CRY-NEW-224`, `CRY-NEW-225`, `CRY-NEW-226`, `CRY-NEW-227`, `CRY-NEW-228`, `CRY-NEW-229`, `CRY-NEW-230`, `CRY-NEW-231`, `CRY-NEW-232`, `CRY-NEW-233`, `CRY-NEW-234`, `CRY-NEW-235`, `CRY-NEW-236`, `CRY-NEW-237`, `CRY-NEW-238`, `CRY-NEW-239`, `CRY-NEW-240`, `CRY-NEW-241`, `CRY-NEW-242`, `CRY-NEW-243`, `CRY-NEW-244`, `CRY-NEW-245`, `CRY-NEW-246`, `CRY-NEW-247`, `CRY-NEW-248`, `CRY-NEW-249`, `CRY-NEW-250`, `CRY-NEW-251`, `CRY-NEW-252`, `CRY-NEW-253`, `CRY-NEW-254`, `CRY-NEW-255`, `CRY-NEW-260`, `CRY-NEW-261`, `CRY-NEW-262`, `CRY-NEW-263`, `CRY-NEW-264`, `CRY-NEW-265`, `CRY-NEW-266`, `CRY-NEW-267`, `CRY-NEW-268`, `CRY-NEW-269`, `CRY-NEW-270`, `CRY-NEW-271`, `CRY-NEW-272`, `CRY-NEW-273`, `CRY-NEW-274`, `CRY-NEW-275`, `CRY-NEW-256`, `CRY-NEW-257`, `CRY-NEW-258`, `CRY-NEW-320`, `CRY-NEW-321`, `CRY-NEW-322`, `CRY-NEW-323`, `CRY-NEW-330`, `CRY-NEW-331`, `CRY-NEW-332`, `CRY-NEW-333`, `CRY-NEW-334`, `CRY-NEW-259`, `CRY-NEW-340`, `CRY-NEW-341`, `CRY-NEW-342`, `CRY-NEW-350`, `CRY-NEW-343`, `CRY-NEW-344`, `CRY-NEW-345`, `CRY-NEW-280`, `CRY-NEW-281`, `CRY-NEW-282`, `CRY-NEW-283`, `CRY-NEW-284`, `CRY-NEW-285`, `CRY-NEW-286`, `CRY-NEW-287`, `CRY-NEW-288`, `CRY-NEW-289`, `CRY-NEW-290`, `CRY-NEW-291`, `CRY-NEW-292`, `CRY-NEW-293`, `CRY-NEW-294`, `CRY-NEW-295`, `CRY-NEW-296`, `CRY-NEW-297`, `CRY-NEW-298`, `CRY-NEW-299`, `CRY-NEW-300`, `CRY-NEW-301`, `CRY-NEW-302`, `CRY-NEW-303`, `CRY-NEW-304`, `CRY-NEW-305`, `CRY-NEW-306`, `CRY-NEW-307`, `CRY-NEW-308`, `CRY-NEW-309`, `CRY-NEW-310`, `CRY-NEW-311`, `CRY-NEW-312`, `CRY-NEW-313`, `CRY-NEW-314`, `CRY-NEW-315`, `CRY-NEW-316`, `CRY-NEW-317`, `CRY-NEW-318`, `CRY-NEW-319`, `CRY-NEW-346`, `CRY-NEW-347`, `CRY-NEW-348`, `CRY-NEW-351`, `CRY-NEW-349`, `CRY-NEW-352`, `CRY-NEW-353`, `CRY-NEW-354`, `CRY-NEW-355`, `CRY-NEW-356`, `CRY-NEW-357`, `CRY-NEW-358`, `CRY-NEW-359`, `CRY-NEW-360`, `CRY-NEW-361`, `CRY-NEW-362`, `CRY-NEW-363`, `CRY-NEW-364`, `CRY-NEW-365`, `CRY-NEW-366`, `CRY-NEW-367`, `CRY-NEW-368`, `CRY-NEW-369`, `CRY-NEW-370`, `CRY-NEW-371`, `CRY-NEW-372`, `CRY-NEW-373`, `CRY-NEW-374`, `CRY-NEW-375`, `CRY-NEW-376`, `CRY-NEW-377`, `CRY-NEW-378`, `CRY-NEW-380`, `CRY-NEW-381`, `CRY-NEW-382`, `CRY-NEW-383`, `CRY-NEW-384`, `CRY-NEW-385`, `CRY-NEW-386`, `CRY-NEW-387`, `CRY-NEW-388`, `CRY-NEW-389`, `CRY-NEW-390`, `CRY-NEW-391`, `CRY-NEW-392`, `CRY-NEW-393`, `CRY-NEW-394`, `CRY-NEW-395`, `CRY-NEW-396`, `CRY-NEW-397`, `CRY-NEW-398`, `CRY-NEW-399`, `CRY-NEW-409`, `CRY-NEW-410`, `CRY-NEW-411`, `CRY-NEW-412`, `CRY-NEW-500`, `CRY-NEW-501`, `CRY-NEW-502`, `CRY-NEW-400`, `CRY-NEW-401`, `CRY-NEW-402`, `CRY-NEW-403`, `CRY-NEW-404`, `CRY-NEW-405`, `CRY-NEW-406`, `CRY-NEW-407`, `CRY-NEW-408`, `CRY-NEW-442`.
 
-**Computed** (356)
+**Computed** (357)
 
 - ▣ `CRY-1867` 2026-12-09 Eight places inside E8, recomputed whole: three-fillers 20, 20, 35, 56 (none on the three sevens with no eighth), brackets reach E6, E7, E8;
 - ▣ `CRY-1868` 2026-12-09 The closure series 2, 6, 14, 28, 50, 82, 126, 184 is the textbook's spin-orbit count (Haxel's guess) and an exact count on E8: roots named b
@@ -3301,6 +3307,7 @@ Claims cite: `CRY-1867`, `CRY-1868`, `CRY-1872`, `CRY-1873`, `CRY-1874`, `CRY-18
 - ▣ `CRY-NEW-442` 2026-12-15 How close the package comes, whatever the error bars: the cluster chart gives the IAEA's 2539 measured bindings to a median relative deviati [also: first-atom]
 - ▣ `CRY-NEW-506` 2026-12-15 Where the table of nuclei ends: with each kind filling one E8's 240 roots and the cluster chart holding what no proton, neutron or deuteron  (not cited by the section)
 - ▣ `CRY-NEW-507` 2026-12-15 A compact star as a solid of end nuclei: the package's electrons (two modes a momentum, counted on the net) with its interior equation (Tolm (not cited by the section) [also: dark-holes]
+- ▣ `CRY-NEW-511` 2026-12-16 Beta equilibrium in dense matter: with Baym, Pethick and Sutherland's construction on the package's pieces (least Gibbs energy a nucleon at  (not cited by the section) [also: dark-holes]
 
 **By hand and readings** (2)
 

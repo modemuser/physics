@@ -233,3 +233,41 @@ class HolonNet:
                 v = tuple(a - b for a, b in zip(self.x[i], self.x[j]))
                 d = max(d, e8.inner(v, v))
         return d
+
+
+# ---- C, P and the reversal of the holon net's state (run 2720) --------------------------------------------------------
+# A state is (the holons x, the roots alpha), one entry a chronon. The reversal derived by hand (run 2720): a step is
+# the hop (x, alpha) -> (x + k(w alpha) alpha, w alpha) then the meetings M; with Theta0 = (x -> s c w x, alpha -> c
+# alpha), c an inverter (c w c = w^-1), Theta0 hop Theta0 = hop^-1 when k(c alpha) c w alpha = -k(w alpha) s c w alpha,
+# and the reversal of the step is Theta0 M (the meeting on the tick's boundary).
+
+HolonState = tuple[tuple[tuple[int, ...], ...], tuple[tuple[int, ...], ...]]
+
+
+def conjugate_state(s: HolonState) -> HolonState:
+    """C: every root to its opposite; holons kept."""
+    return s[0], tuple(tuple(-v for v in a) for a in s[1])
+
+
+def invert_state(s: HolonState) -> HolonState:
+    """P: every holon through the centre, x -> -x; roots kept."""
+    return tuple(tuple(-v for v in x) for x in s[0]), s[1]
+
+
+def meet_state(s: HolonState, meet: str | None, rule: str = "bit") -> HolonState:
+    """The meetings alone (HolonNet's rule), applied to the state as it stands."""
+    if meet is None:
+        return s
+    net = HolonNet(s[1], s[0], rule=rule, meet=meet)
+    net._meetings()
+    return tuple(net.x), tuple(net.roots)
+
+
+def reverse_state(s: HolonState, c: Any, sign: int, rule: str = "bit", meet: str | None = None) -> HolonState:
+    """The reversal: the boundary meeting, then x -> sign c w x and alpha -> c alpha."""
+    from physics.machine import tick
+    x, roots = meet_state(s, meet, rule)
+    M = sign * (np.asarray(c, dtype=np.int64) @ tick.tick_matrix())
+    cc = np.asarray(c, dtype=np.int64)
+    return (tuple(tuple(int(v) for v in M @ np.array(p, dtype=np.int64)) for p in x),
+            tuple(tuple(int(v) for v in cc @ np.array(a, dtype=np.int64)) for a in roots))

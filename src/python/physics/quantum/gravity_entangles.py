@@ -439,3 +439,32 @@ def corrections() -> dict:
     once, twice = sp.Rational(1, 2), sp.Integer(1)
     return {"motion": sp.simplify(motion), "isotropic_motion": sp.simplify(iso), "clock": sp.expand(read),
             "both_in_full": twice / once}
+
+
+# ---- C, P and T of the walk's state (run 2720) ------------------------------------------------------------------------
+# A state is (psi (n, 2, L), theta (n, L)): the walkers and the field of coin angles they walk in (a source, carried).
+
+def conjugate(s: tuple[NDArray[np.complex128], NDArray[np.float64]]) -> tuple[NDArray[np.complex128], NDArray[np.float64]]:
+    """C = sigma_z K: the lower component negated, the one i conjugated; the field kept (a clock is C-even)."""
+    psi, theta = s
+    out = psi.conj().copy()
+    out[:, 1] *= -1
+    return out, theta
+
+
+def invert(s: tuple[NDArray[np.complex128], NDArray[np.float64]]) -> tuple[NDArray[np.complex128], NDArray[np.float64]]:
+    """P: x -> -x (periodic) with the two components exchanged (sigma_x); the field reflected with it."""
+    psi, theta = s
+    idx = (-np.arange(psi.shape[-1])) % psi.shape[-1]
+    return psi[:, ::-1][..., idx], theta[..., idx]
+
+
+def reverse(s: tuple[NDArray[np.complex128], NDArray[np.float64]]) -> tuple[NDArray[np.complex128], NDArray[np.float64]]:
+    """T = sigma_x K C(theta): the coin of the tick's boundary, then the one i conjugated and the components exchanged.
+    With U = S C(theta): T U T^-1 = U^-1 for every field, and T^2 = 1."""
+    psi, theta = s
+    I = alphabet.i()  # the chronon's i
+    c, sn = np.cos(theta), np.sin(theta)
+    up = c * psi[:, 0] - I * sn * psi[:, 1]
+    dn = c * psi[:, 1] - I * sn * psi[:, 0]
+    return np.stack([dn.conj(), up.conj()], axis=1), theta

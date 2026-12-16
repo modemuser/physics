@@ -64,7 +64,7 @@ tool = "tools/commit.py"
 
 [[rule]]
 number = "6"
-statement = "A commit carries no signature and no attribution trailer, whatever a tool suggests; its author is the author of CITATION.cff with the public address."
+statement = "A commit carries no signature and no attribution trailer, whatever a tool suggests; its author is the author of CITATION.cff with the public address. A run is committed the moment its touched tests pass; it never waits for the papers, whose counts catch up in their own pass."
 held_by = ["src/python/physics/tests/test_procedure.py::test_the_commit_tool_refuses_a_signature",
            "src/python/physics/tests/test_procedure.py::test_the_commit_tool_takes_the_authors_name_from_the_citation",
            "src/python/physics/tests/test_procedure.py::test_no_commit_on_this_branch_carries_a_signature"]

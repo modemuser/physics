@@ -41,6 +41,7 @@ NAMES: dict[int, str] = {1: "chronon", 8: "holon", 9: "the modem"}
 PAIR_ROW = r"the pair: $\alpha$, $\omega$"
 U_ROW, N_ROW, PSI_ROW = r"speed $u$", r"clock $N$", r"ruler $\psi$"
 PHI_ROW = r"$\varphi$ and the clocks' numbers"
+MIRRORS_ROW = "mirrors and the arrow"
 # the concepts in the order they are built: (row, birth storey)
 CONCEPTS: tuple[tuple[str, int], ...] = (
     ("the one", 0),
@@ -48,6 +49,7 @@ CONCEPTS: tuple[tuple[str, int], ...] = (
     (U_ROW, 1), (N_ROW, 1), (PSI_ROW, 1), ("mass", 1),
     (PHI_ROW, 4), ("the hour and the year", 4),
     ("the day", 8), ("the bits", 8), ("charge", 8), ("couplings", 8), ("two holons", 8), ("gravity", 8),
+    (MIRRORS_ROW, 8),
     ("space-time", 10),
 )
 
@@ -96,6 +98,15 @@ HALVED = T + "modem/test_modem.py::test_gravity_is_the_charge_halved_once_per_ti
 HORIZON = T + "spacetime/test_gravity.py::test_the_horizon_is_where_the_inversion_meets_itself"
 PULL = T + "spacetime/test_gravity.py::test_CRY_NEW_280_gravity_in_the_holon"
 BITS = T + "test_universe.py::test_a_chronon_is_known_from_eight_ticks_of_its_bits"
+_CPT = T + "machine/test_cpt.py::"
+INVERTERS = _CPT + "test_only_two_inverters_meet_the_hop"
+PLATE_REVERSAL = _CPT + "test_the_plates_own_reversal"
+PLATE_CP = _CPT + "test_cp_is_a_symmetry_of_every_meeting"
+WALK_ARROW = _CPT + "test_on_the_walk_the_arrow_is_the_hand"
+_SW = T + "machine/test_cpt_sweep.py::"
+SWEEP_TICK = _SW + "test_tick_mirrors"
+SWEEP_PLACES = _SW + "test_places_free_mirrors"
+SWEEP_TABLE = _SW + "test_the_table_has_every_rule_and_every_mirror"
 
 DET9 = _SO + "test_det_of_the_form_is_nine_minus_n_from_e3"
 
@@ -203,6 +214,12 @@ def entries() -> tuple[tuple[int, str, str, tuple[str, ...]], ...]:
     e(8, "gravity", r"its charge is $E=E_e+E_o$: rank two, even, $E(a)=E(-a)$", PULL)
     e(9, "gravity", r"$\alpha/\omega=N$, $N^2=1-2M/R$: Schwarzschild; far out the pull $M/\rho^2$, Newton", SCHWARZSCHILD)
     e(12, "gravity", rf"the exchange on four null links, $\epsilon_2={V(r'-\frac98')}<0$: every pair attracts", PULL)
+    # mirrors and the arrow (runs 2718, 2720): the tick's inverters where the tick lives, CP and the reversal on four links
+    e(8, MIRRORS_ROW, r"$C:a\to-a$ keeps the tick; every inverter $cwc=w^{-1}$ reverses it; the hop's own: "
+                      r"$wc_0\theta=-\theta$", INVERTERS, SWEEP_TICK)
+    e(12, MIRRORS_ROW, r"$CP$ keeps every rule; $\Theta=(c_0,\ \ell\to\bar\ell,\ t\to-t)$ reverses the hop, turning, "
+                       r"light; on the walk $P$ is the reversal; fusion, passing, annihilation, a merge break $CPT$",
+       PLATE_REVERSAL, PLATE_CP, WALK_ARROW, SWEEP_PLACES, SWEEP_TABLE)
     # space-time beside the holon
     e(10, "space-time", r"beside $E_8$: signature $(n-9,1)$, one time", FORM)
     e(12, "space-time", r"$(3,1)$, spanned by four null links; the lens: depth $y=k\ln\lambda_{12}$ after $k$ turns", E12)
@@ -505,4 +522,32 @@ def render() -> str:
            r"{\Large\bfseries The machine sheet}\quad the extended storeys, $E_{10}$ to $E_{16}$: the concepts that "
            r"change there. $c=\hbar=G=k_B=1$.\par\medskip"]
     ext += _table(EXTENDED)
+    ext += _mirror_grid()
     return "\n".join(head + core + ext + [r"\end{document}"]) + "\n"
+
+
+# ---- the debugger's grid (run 2720) ---------------------------------------------------------------------------------
+
+MIRRORS: tuple[str, ...] = ("C", "P", "T", "CP", "CT", "PT", "CPT")
+
+
+@lru_cache(maxsize=1)
+def mirror_grid() -> tuple[tuple[str, tuple[tuple[str, str], ...]], ...]:
+    """Every rule of motion x (C, P, T, CP, CT, PT, CPT), from the sweep's own checks (tests/machine/test_cpt_sweep:
+    mirror_table): each cell (held, broken or none; the pointer of its test)."""
+    from physics.tests.machine import test_cpt_sweep as SW
+    t = SW.mirror_table()
+    return tuple((row, tuple((t[row][op].status, SW.cell_test(row, op)) for op in MIRRORS)) for row in t)
+
+
+def _mirror_grid() -> list[str]:
+    """the grid under the extended page: + held, a bold minus broken, a dot no such map (a dissipative rule)"""
+    mark = {"held": r"+", "broken": r"\boldsymbol{-}", "none": r"\cdot"}
+    lines = [r"\par\medskip\footnotesize\textbf{Mirrors and the arrow: the debugger}. Each rule of "
+             r"motion against charge conjugation $C$, parity $P$, the reversal $T$ and their products; $+$ held, "
+             r"$\boldsymbol{-}$ broken, $\cdot$ no reversal (dissipative). Where $CPT$ breaks, a rule is wrong or put in."
+             r"\par\smallskip",
+             r"$\begin{array}{l|" + "c" * len(MIRRORS) + "}", r"\text{rule} & " + " & ".join(MIRRORS) + r"\\ \hline"]
+    for row, cells in mirror_grid():
+        lines.append(r"\text{" + row + "} & " + " & ".join(mark[st] for st, _ in cells) + r"\\")
+    return lines + [r"\end{array}$"]

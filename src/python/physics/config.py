@@ -1082,6 +1082,15 @@ def _make_defaults() -> dict[str, Setting]:
             to_find="the crystal's shear waves on the net in the star's clock and ruler",
         ),
         Setting(
+            name="law_baryon_to_photon",
+            value="eta_B = Omega_b h^2 3 H100^2/(8 pi G m_p) / [(2 zeta(3)/pi^2)(k T0/(hbar c))^3]",
+            meaning="Borrowed (run 2721; Planck 2018 VI; the photon density of a black body at T0): the conversion of "
+                    "Planck's Omega_b h^2 into the baryon-to-photon ratio, the mass per baryon taken as the proton's",
+            kind="borrowed",
+            used_by=("tests.machine.test_one_arrow.eta_b_measured",),
+            to_find="the photons' number density from the package's own black body (H-179) and the baryon's mass",
+        ),
+        Setting(
             name="law_r_ratio_series",
             value="R = N_c sum Q^2 [1 + a + c2 a^2 + c3 a^3] + (sum Q)^2 c3_SI a^3, a = alpha_s/pi",
             meaning="Borrowed (run 2717; Baikov, Chetyrkin, Kuehn and Rittinger 2012, eq. 13; PDG QCD review eq. 9.7-9.9): "

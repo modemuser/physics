@@ -28,12 +28,14 @@ import importlib
 import io
 import os
 import pathlib
+import signal
 import sys
 import time
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor, as_completed
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+PIDFILE = ROOT / ".targets_watch.pid"   # one watch per checkout (16 Dec): a new one ends the one before it
 SRC = ROOT / "src" / "python"
 TESTS = SRC / "physics" / "tests"
 
@@ -90,6 +92,39 @@ def _run_module(module: str, names: list[str]) -> list[tuple[str, str, str, floa
     return out
 
 
+def _is_a_watch(pid: int) -> bool:
+    import subprocess
+    cmd = subprocess.run(["ps", "-o", "command=", "-p", str(pid)], capture_output=True, text=True).stdout
+    return "targets_watch" in cmd
+
+
+def take_the_watch(pidfile: pathlib.Path = PIDFILE, me: int | None = None) -> int | None:
+    """Make this process the checkout's one watch: end the watch named in pidfile (its whole process group, workers
+    included) if it is alive and not this process, and write this process's id there. Returns the id ended, or None.
+    A later watch checks a later tree, so it covers what the earlier one would have found."""
+    me = os.getpid() if me is None else me
+    old = None
+    try:
+        old = int(pidfile.read_text().split()[0])
+    except (OSError, ValueError, IndexError):
+        pass
+    ended = None
+    if old and old != me and not _is_a_watch(old):
+        old = None                         # a stale id now worn by another process: never touch it
+    if old and old != me:
+        try:
+            os.killpg(old, signal.SIGTERM)
+            ended = old
+        except (ProcessLookupError, PermissionError):
+            try:
+                os.kill(old, signal.SIGTERM)
+                ended = old
+            except (ProcessLookupError, PermissionError):
+                pass
+    pidfile.write_text(f"{me}\n")
+    return ended
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--fast", action="store_true", help="skip the targets named in SLOW")
@@ -103,6 +138,11 @@ def main() -> int:
             print(f"{m}::{n}" + ("   [SLOW]" if (m, n) in SLOW else ""))
         print(f"{len(listed)} targets in {len({m for m, _ in listed})} modules, {len(SLOW)} named SLOW")
         return 0
+    with contextlib.suppress(OSError):
+        os.setpgrp()                       # this watch and its workers are one group, ended together
+    ended = take_the_watch()
+    if ended:
+        print(f"targets_watch: ended the earlier watch {ended} (this one checks a later tree)", flush=True)
     skipped = [t for t in listed if a.fast and t in SLOW]
     run = [t for t in listed if t not in skipped]
     by_module: dict[str, list[str]] = {}

@@ -20,6 +20,7 @@ from __future__ import annotations
 import concurrent.futures
 import os
 import re
+import signal
 import subprocess
 import sys
 import time
@@ -190,6 +191,9 @@ def main(argv: list[str]) -> int:
     watch = subprocess.run(watch_command(), cwd=ROOT, capture_output=True, text=True)
     lines = [x for x in (watch.stdout + watch.stderr).splitlines() if x.strip()]
     last = lines[-1] if lines else "(the watch printed nothing)"
+    if watch.returncode == -signal.SIGTERM:
+        print("commit: the targets watch was ended by a later commit's watch, which checks a later tree")
+        return 0
     if watch.returncode or is_loud(last):
         bar = "!" * 100
         print(f"{bar}\n{chr(10).join(x for x in lines if 'REACHED' in x or 'ERROR' in x) or last}\n{bar}")

@@ -7,6 +7,10 @@
   * a formula on its own line has room above and below, as it had when MathJax drew it (about 1em): "they have no
     margin, top and bottom, and they look squashed";
   * a sized bracket that carries a power (\\Big)^2) is drawn at its size, as the opening one is;
+  * a formula on its own line never scrolls sideways: formulas set side by side with a wide space (\\qquad) break
+    there onto the next line when the column is narrow ("horizontal scrolling. That won't work");
+  * a bar | or a double bar \\| is spaced as TeX spaces it, as an ordinary symbol: no gap inside |x| or ||R||
+    ("the brackets and parentheses have space in them");
   * a PDF's links to the other levels go to the site, physics.misera.org, not an old address (no redirects).
 
     python tools/test_paper_pages.py        (reads the built site/; scripts/webbook.py builds it)
@@ -66,6 +70,53 @@ def test_display_formulas_have_room() -> None:
 def test_a_sized_bracket_with_a_power_stretches() -> None:
     # \Big)^2: pandoc makes the bracket the base of an msup, where Chrome does not stretch it ("a bracket problem")
     pat = re.compile(r"<(msup|msub|msubsup)><mo[^>]*\bminsize=")
+    # and every sized bracket keeps its form: without it a closing bracket is spaced as an opening one ("space in them")
+    formless = re.compile(r"<mo(?![^>]*\bform=)[^>]*\bminsize=")
+    bad = []
+    for path in [os.path.join(SITE, n) for n in PAGES] + sorted(glob.glob(os.path.join(SITE, "book", "*.html"))):
+        if os.path.exists(path):
+            t = open(path, encoding="utf-8").read()
+            n = len(pat.findall(t)) + len(formless.findall(t))
+            if n:
+                bad.append(f"{os.path.relpath(path, SITE)}: {n}")
+    assert not bad, bad
+
+
+_TAG = re.compile(r"<(/?)([a-z]+)\b[^>]*?(/?)>")
+
+
+def _wide_spaces_at_top(math_inner: str) -> int:
+    """\\qquad spaces (<mspace width="2.0em">) at the top level of a display formula (inside its one outer mrow)."""
+    depth, n = 0, 0
+    for m in _TAG.finditer(math_inner):
+        close, name, selfclose = m.group(1), m.group(2), m.group(3)
+        if name == "mspace" and not close and depth <= 1 and 'width="2.0em"' in m.group(0):
+            n += 1
+        if name == "mspace":
+            continue
+        if close:
+            depth -= 1
+        elif not selfclose:
+            depth += 1
+    return n
+
+
+def test_no_display_formula_is_set_side_by_side_in_one_piece() -> None:
+    bad = []
+    for path in [os.path.join(SITE, n) for n in PAGES] + sorted(glob.glob(os.path.join(SITE, "book", "*.html"))):
+        if not os.path.exists(path):
+            continue
+        t = open(path, encoding="utf-8").read()
+        n = sum(1 for m in re.finditer(r'<math display="block">(.*?)</math>', t, re.S) if _wide_spaces_at_top(m.group(1)))
+        if n:
+            bad.append(f"{os.path.relpath(path, SITE)}: {n}")
+    css = open(os.path.join(SITE, "site.css"), encoding="utf-8").read()
+    assert ".eqrow" in css and "flex-wrap: wrap" in css.split(".eqrow", 1)[1][:300], "no wrapping row for split formulas"
+    assert not bad, bad
+
+
+def test_bars_have_no_space_inside() -> None:
+    pat = re.compile(r"<mo(?![^>]*\blspace=\"0\")[^>]*>(?:\||\u2225|\u2016)</mo>")
     bad = []
     for path in [os.path.join(SITE, n) for n in PAGES] + sorted(glob.glob(os.path.join(SITE, "book", "*.html"))):
         if os.path.exists(path):

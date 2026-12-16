@@ -296,6 +296,9 @@ $body$
     t = t.replace(' xmlns="http://www.w3.org/1998/Math/MathML"', '')   # an HTML page puts <math> in MathML's namespace itself
     # the TeX source of each formula is in paper/ and the PDF; on the page it would only add weight (a sixth of the book)
     t = re.sub(r'<semantics>(.*?)<annotation encoding="application/x-tex">.*?</annotation></semantics>', r'\1', t, flags=re.S)
+    # a bar | or \\| is an ordinary symbol in TeX: no space inside |x| or ||R|| (a browser spaces them as relations)
+    t = re.sub(r'<mo((?: (?!lspace|rspace)[a-z-]+="[^"]*")*)>(\||\u2225|\u2016)</mo>', r'<mo\1 lspace="0" rspace="0">\2</mo>', t)
+    t = split_display_rows(t)   # after the annotation goes: the pieces are cut at the formula's own top level
     open(f'{SITE}/{out_name}', 'w').write(t)
 
 
@@ -494,12 +497,61 @@ def apply_chapter_keys(t):
 _TEX_IN_HTML = re.compile(r'\\\((.+?)\\\)|\\\[(.+?)\\\]', re.S)
 
 
+_MTAG = re.compile(r'<(/?)([a-z]+)\b[^>]*?(/?)>')
+
+
+def split_display_rows(t: str) -> str:
+    """A display formula that sets several formulas side by side with a wide space (\\qquad) is cut there into one
+    formula a piece, in a row that wraps: on a narrow column the pieces go onto the next line and nothing scrolls
+    sideways (Tom, 16 Dec: "horizontal scrolling. That won't work")."""
+    def cuts(body):
+        depth, out, start = 0, [], 0
+        for m in _MTAG.finditer(body):
+            close, name, selfclose = m.group(1), m.group(2), m.group(3)
+            if name == 'mspace' and not close and depth == 0 and 'width="2.0em"' in m.group(0):
+                out.append(body[start:m.start()])
+                end = body.find('</mspace>', m.end())
+                start = end + len('</mspace>') if end >= 0 else m.end()
+                continue
+            if name == 'mspace':
+                continue
+            if close:
+                depth -= 1
+            elif not selfclose and name != 'mspace':
+                depth += 1
+        return out + [body[start:]] if out else []
+    def outer_mrow(inner):
+        if not (inner.startswith('<mrow>') and inner.endswith('</mrow>')):
+            return None
+        depth = 0
+        for m in _MTAG.finditer(inner):
+            close, name, selfclose = m.group(1), m.group(2), m.group(3)
+            if name == 'mspace':
+                continue
+            if close:
+                depth -= 1
+                if depth == 0 and m.end() != len(inner):
+                    return None
+            elif not selfclose and name != 'mspace':
+                depth += 1
+        return inner[len('<mrow>'):-len('</mrow>')]
+    def one(m):
+        inner = m.group(1).strip()
+        body = outer_mrow(inner)
+        pieces = [p.strip() for p in cuts(body if body is not None else inner)]
+        pieces = [p for p in pieces if p]
+        if len(pieces) < 2:
+            return m.group(0)
+        return '<span class="eqrow">' + ''.join(f'<math display="block"><mrow>{p}</mrow></math>' for p in pieces) + '</span>'
+    return re.sub(r'<math display="block"[^>]*>(.*?)</math>', one, t, flags=re.S)
+
+
 def stretch_sized_scripts(t: str) -> str:
     """A sized bracket that carries a power (\\Big)^2): pandoc makes the bracket the base of an <msup>, where Chrome
     does not stretch it (Tom, 16 Dec: "a bracket problem"). The bracket goes into an <mrow> with a zero-width strut,
     which gives it a size to stretch to; its own minsize and maxsize then fix the size, and the power sits as in TeX."""
     def one(m):
-        attrs = re.sub(r' form="[^"]*"', '', m.group(2))
+        attrs = m.group(2)   # its form (prefix, postfix) kept: without it a closing bracket gets an opening one's spacing
         return (f'<{m.group(1)}><mrow><mo{attrs}>{m.group(3)}</mo>'
                 '<mspace width="0" height=".8em" depth=".3em"></mspace></mrow>')
     return re.sub(r'<(msup|msub|msubsup)><mo((?: [a-z-]+="[^"]*")* minsize="[^"]*"(?: [a-z-]+="[^"]*")*)>([^<]*)</mo>', one, t)

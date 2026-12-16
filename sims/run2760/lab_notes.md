@@ -17,6 +17,11 @@ Prediction (before code): with 1/alpha(0) = 137.058 read the package's way, the 
 factor 1/(1 - 2 alpha(0)/3) = 1.004888, +0.4 sigma (the first-order 1 + 2 alpha(0)/3 = 1.004864 would be -0.68 sigma;
 from 1/128 instead of alpha(0) it would be +15 sigma, red).
 
+## Predictions (before the run)
+The package's own running, read for gravity with one more unit-charge pair over one full turn, gives 2^127 alpha_G
+= 1 + 2 alpha(0)/3 + ... = 1.00486 to 1.00489, inside CODATA's 1.0048793 +- 0.000022; read from 1/128 instead it
+would miss (+15 sigma). Held: +0.38 sigma from alpha(0).
+
 ## The function (modem.translation.screening.gravitational_coupling_read_by_the_proton(u, mu, pairs, w_mass))
 
     1/alpha(0) = inverse_alpha_at_zero_read_by_the_modem(1/alpha(u), mu, pairs, w_mass)        (run 2538, = 137.0578)
@@ -37,7 +42,10 @@ modem.projection.test_reading_point (8 ok 4 xfail) unchanged; observer.test_cosm
 still xfail: it reads modem.projection.gravitational_coupling, the bare 2^-127; with the read coupling it would give
 H0 = 67.65, -0.02 sigma, not wired in this run).
 
-## Limits (said plainly)
+## Slips, limits (said plainly)
+Slip: the first brief asked for 2 alpha/3 as a put-in; it was held at the baseline (a put-in would only fit the one
+number, the Hubble constant being the same one) and replaced by this derivation through the package's own running.
+
 
 - Not forced: the full turn (2 pi Mercator distance) and the unit charge are this run's reading, chosen with
   1 + 2 alpha/3 as the guide. The model's unit is the full turn, and the proton's charge is one, but nothing in the
@@ -50,7 +58,7 @@ H0 = 67.65, -0.02 sigma, not wired in this run).
 - The proton-mass reading (below) is not supported by the Cottingham comparison.
 
 ## Searched first (package and registry/results/*.jsonl; words: alpha_G, gravitational_coupling, gravity_halvings,
-## 2 alpha/3, self-energy; then 1.0048 / 0.488 / half per cent, m_Planck / 63.5)
+   2 alpha/3, self-energy; then 1.0048 / 0.488 / half per cent, m_Planck / 63.5)
 
 - Package: tick_laws.gravitational_coupling(u) = fine_structure(u) / 2^gravity_halvings (a Fraction; 2^-127 at u = -1/4);
   modem.projection.gravitational_coupling wraps it; config gravity_halvings = 120 (put in, price "120 = the body");

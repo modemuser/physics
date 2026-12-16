@@ -9,6 +9,14 @@
 Branch train/move from move/base (e4697299). Tools: run 2751's draft_table.py and move_four_ways.py (copied here),
 four_ways.table (drafted fresh at e4697299, then fixed by hand), retire_words.py (the words), probe.py (targets bare).
 
+## Searched first
+Run 2751's draft table (sims/run2751), test_layout_names and test_sides (the targets of 14 to 16 Dec), the dictionary;
+no other record of the four-way move.
+
+## Predictions
+The layout targets red before the move and green after; one retired use left, the cosmology chapter's title and
+address (it needs its folder renamed). Held: both.
+
 ## Targets, red first (tests/test_layout_names.py)
 - test_no_retired_name_in_code_or_text: 'world' added to the retired list (plate, holon net, world); scans code,
   json/toml/md under the package, paper/*.tex, the book, HOW-IT-WAS-MADE.md, docs/SITE-NAV.md (docs/MAP*,
@@ -32,7 +40,7 @@ on the observer's side (sheets, nuclei, cosmos) a measured 'world' -> measured (
 Text: plate -> screen, holon net -> screen, world -> universe (plain English); HOW-IT-WAS-MADE's "running world" ->
 "running system". test_dictionary's observer words drop 'world'; test_universe's forbidden word is '.chronons'.
 
-## Green
+## Results (green)
 import check: every module of the package imports, 0 fail. test_layout_names ok 1 xfail 4 (was 0 ok);
 test_one_name_for_the_screen reached, its mark removed; test_sides ok 6 (the four-way target green);
 test_dictionary ok 76 (test_no_machine_module_bears_an_observers_name reached); smoke: test_chronon 10 ok,
@@ -51,3 +59,9 @@ test_screen_algebra: 0 FAIL. Full suite not run (the train runs it).
 ## Scripts (16 Dec)
 The one-shot scripts of this run (draft_table.py, move_four_ways.py, probe.py, retire_words.py) left the folder: a run
 folder holds lab notes, the physics is in the package. They are in commit 12991e69 (git show 12991e69:sims/run2759/<name>).
+
+## Slips (found by the merge train, 16 Dec, fixed by the coordinator)
+observer.nuclei.nucleus_views named the chronons `Measured` (the word pass took World for the measured universe);
+test_stateless's module alias was shadowed by a helper of the same name; a cheat-sheet cell pointed at a renamed test;
+appendix A kept `universe_meeting`; the screen's net of holons was named `lattice` (now `quasicrystal`); the machine
+had no `holon` module (now machine.holon).

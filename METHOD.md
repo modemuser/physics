@@ -120,11 +120,11 @@ The check compares every built page's menu and section line with the table.
 
 *Held by [`check_site_nav.py`: `check_site_nav`](https://github.com/modemuser/physics/blob/main/tools/check_site_nav.py). Not yet held by code: the light and dark themes are kept by the one style sheet; no check reads both yet.*
 
-## The code: a generator with the world as its test suite
+## The code: a generator with the chronons as its test suite
 
 The method and the code grew together, and the code is now where the physics lives. The package `physics`
 (`src/python/physics`) generates everything: the numbers in the papers, the cheat sheets, the tables on this site. The
-measured world enters as tests: CODATA, the PDG, NIST and the IAEA tables are read by data modules, and a law holds
+measured chronons enters as tests: CODATA, the PDG, NIST and the IAEA tables are read by data modules, and a law holds
 where its test against them passes. Changing a setting in config and rerunning the tests shows at once which laws
 still hold and which break.
 
@@ -143,7 +143,7 @@ read; `test_sides` enforces it.
 
 `config` (the settings and their prices) and `bus` (the frames that cross between the sides) belong to every side.
 
-**The world as data.** `physics/data/`: `codata.py`, `codata_transitions.py`, `pdg.py`, `nist.py`, `iaea.py`,
+**The chronons as data.** `physics/data/`: `codata.py`, `codata_transitions.py`, `pdg.py`, `nist.py`, `iaea.py`,
 `planck.py`, `gwtc.py`, `gpb.py`, one module a source; the tables themselves and the scripts that fetched them are in
 `registry/data/`.
 
@@ -161,7 +161,7 @@ contributions awaiting review).
 searched, predicted and found. `sheets/` holds the generated cheat sheets, `tools/` the site and the checks.
 
 **Where to start reading.** `physics/observer/sheets/machine_sheet.py` builds the storeys E0 to E16 concept by concept, each from the
-functions that compute it; `physics/observer/universe.py` runs a world end to end; `physics/tests/laws/test_established.py`
+functions that compute it; `physics/observer/universe.py` runs a chronons end to end; `physics/tests/laws/test_established.py`
 is the list of what is claimed against the literature.
 
 Run one module's tests:

@@ -24,6 +24,8 @@
 #   tools/build_feynman_page.py site/feynman.html (Feynman diagrams drawn from physics.modem.screen.feynman's histories)
 #   tools/hypercube.py       site/hypercube/index.html (the cube of physics as a 4D tesseract)
 #   tools/build_site_pages.py site/site.css, index.html, s/<key>.html, redirects, placeholders
+#   tools/site_meta.py       last, over every page: description, Open Graph, canonical, icons, skip link, JSON-LD;
+#                            site/robots.txt, sitemap.xml, feed.xml, 404.html, favicon.svg, og-image.png
 #   tools/check_urls.py      verifies every address and #anchor in registry/urls.json
 # This script then copies what the pages link to: the figures, the README,
 # and the PDFs if they were built (CI's job papers puts them in paper/).
@@ -119,6 +121,9 @@ else
   "$PYTHON" tools/build_site_pages.py
 fi
 "$PYTHON" tools/build_visuals.py --site "$SITE"
+# last: every page's description, preview card, canonical address, icons and skip link; robots.txt, sitemap.xml,
+# feed.xml, 404.html (tools/site_meta.py; a page is rewritten only when it changes)
+"$PYTHON" tools/site_meta.py --site "$SITE"
 
 if [ "$SKIP_URL_CHECK" -eq 0 ] && [ -f registry/urls.json ]; then
   "$PYTHON" tools/check_urls.py

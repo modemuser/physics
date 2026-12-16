@@ -411,7 +411,7 @@ button { font: inherit; background: var(--bg); color: var(--fg); border: 1px sol
 </fieldset>
 <fieldset><legend>motion</legend>
 <button id="play">pause</button><button id="std">standard view</button><button id="reset">reset</button>
-<div class="sl"><span>4D</span><input id="p4" type="range" min="0" max="0.4" step="0.01" value="0.22"><span id="p4v"></span></div>
+<div class="sl"><span>4D</span><input id="p4" aria-label="4D perspective" type="range" min="0" max="0.4" step="0.01" value="0.22"><span id="p4v"></span></div>
 </fieldset>
 <fieldset><legend>rotation planes (radians)</legend><div id="angles"></div></fieldset>
 <fieldset><legend>layers</legend><div id="layers"></div></fieldset>
@@ -487,6 +487,8 @@ const LAYERS = [
   ["switch", "cube of switches", true, "--switch"], ["edges", "edges", true, "--edge"]];
 const on = {};
 let playing = true, yaw = 0.5, pitch = 0.28, zoom = 1, persp4 = 0.22, tween = null, drag = null, hover = -1;
+// a reader who asks for less motion gets the standard view standing still; play starts it
+if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) playing = false;
 const cv = document.getElementById("c"), ctx = cv.getContext("2d"), tip = document.getElementById("tip");
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const lawName = n => D.law_display[n] || n;
@@ -496,7 +498,7 @@ function buildControls() {
   const a = document.getElementById("angles");
   PLANES.forEach((pl, i) => {
     const row = document.createElement("div"); row.className = "sl";
-    row.innerHTML = `<span></span><input type="range" min="${-Math.PI}" max="${Math.PI}" step="0.001" value="0"><span>0.00</span>`;
+    row.innerHTML = `<span></span><input type="range" aria-label="rotation plane" min="${-Math.PI}" max="${Math.PI}" step="0.001" value="0"><span>0.00</span>`;
     const inp = row.querySelector("input");
     inp.addEventListener("input", () => { ang[i] = +inp.value; tween = null; });
     a.appendChild(row);
@@ -523,6 +525,7 @@ function setView(v) {                                          // the one switch
   document.querySelectorAll('input[name=frame]').forEach(r => { r.checked = r.value === v; });
   document.querySelectorAll("#angles .sl").forEach((row, i) => {
     row.querySelector("span").textContent = V.axes[PLANES[i][0]] + V.axes[PLANES[i][1]];
+    row.querySelector("input").setAttribute("aria-label", "rotation in the " + V.axes[PLANES[i][0]] + V.axes[PLANES[i][1]] + " plane");
   });
   document.querySelectorAll("#layers label").forEach(row => {
     const t = V.layers[row.dataset.layer];
@@ -696,6 +699,7 @@ function tick(now) {
 }
 buildControls();
 setView(location.hash === "#si" ? "SI" : view);
+syncPlay();
 if (location.hash === "#standard") { standardView(); tween = null; ang.fill(0); yaw = 0.5; pitch = 0.28; }
 requestAnimationFrame(tick);
 </script>

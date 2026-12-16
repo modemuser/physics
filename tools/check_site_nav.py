@@ -58,6 +58,9 @@ from site_common import (  # noqa: E402
 # visuals/index.html with its own small way back), not pages one browses to
 EXEMPT_PREFIXES = ("holodeck/scenes/", "holodeck/lib/", "holodeck/data/")
 EMBEDDED_RE = re.compile(r"visuals/[^/]+/")
+# pages the host serves on its own: 404.html stands at any missing address, so its links are absolute ('/index.html')
+# and nothing links to it (tools/test_site_meta.py checks it)
+HOST_PAGES = ("404.html",)
 REDIRECT_RE = re.compile(r"http-equiv=['\"]refresh['\"]", re.I)
 META_REFRESH_URL_RE = re.compile(
     r"<meta[^>]+http-equiv=['\"]?refresh['\"]?[^>]+content=['\"][^'\"]*url=([^'\">\s]+)",
@@ -241,7 +244,8 @@ def check_page(
     bars = BAR_RE.findall(text)
     if len(bars) != 1:
         return [f"{rel}: {len(bars)} site menus (want exactly 1)"]
-    m_body = re.search(r"<body[^>]*>\s*", text)
+    # the skip link to the content (tools/site_meta.py) comes first, hidden until focused; then the menu
+    m_body = re.search(r"<body[^>]*>\s*(?:<a class='skip-link' href='#[\w-]+'>[^<]*</a>\s*)?", text)
     if not m_body or not text[m_body.end():].startswith("<header class='sitebar"):
         probs.append(f"{rel}: the menu is not the first thing after <body>")
     if text.count("class='sitenav'") + text.count('class="sitenav"') != 1:
@@ -524,7 +528,7 @@ def check_site_nav(site_dir: str) -> tuple[int, list[str]]:
             if not fn.endswith(".html"):
                 continue
             rel = os.path.relpath(os.path.join(dp, fn), site_dir).replace(os.sep, "/")
-            if rel.startswith(EXEMPT_PREFIXES) or EMBEDDED_RE.match(rel):
+            if rel.startswith(EXEMPT_PREFIXES) or EMBEDDED_RE.match(rel) or rel in HOST_PAGES:
                 continue
             text = open(os.path.join(dp, fn), encoding="utf-8", errors="replace").read()
             if REDIRECT_RE.search(text[:2000]):

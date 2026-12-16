@@ -296,7 +296,8 @@ layoutBase(); for (let i=0;i<NN;i++){ X[i]=X0[i]; Z[i]=Z0[i]; }
 settle(300, 0.7); ext = extent();
 
 // state
-let yaw = 0.6, pitch = -0.3, zoom = 1, panX = 0, panY = 0, sel = -1, hover = -1, moved = 0, spinning = true;
+let yaw = 0.6, pitch = -0.3, zoom = 1, panX = 0, panY = 0, sel = -1, hover = -1, moved = 0, spinning = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+if (!spinning) document.getElementById('spin').checked = false;   // less motion asked for: the crystal stands still
 let mode = '', dragNode = -1, viewT = null, selP = -1, tagsDown = new Set(), litP = null;
 const visF = new Set(F);
 let downS = new Set(), upS = new Set(), match = null;

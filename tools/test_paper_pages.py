@@ -4,6 +4,8 @@
     "the book navigation should come at the bottom of the text and then the references";
   * no level line in the text: the four levels are in the section bar, so the line under the subtitle
     ("One work at four lengths ...") is not repeated in the middle of the page;
+  * a formula on its own line has room above and below, as it had when MathJax drew it (about 1em): "they have no
+    margin, top and bottom, and they look squashed";
   * a PDF's links to the other levels go to the site, physics.misera.org, not an old address (no redirects).
 
     python tools/test_paper_pages.py        (reads the built site/; scripts/webbook.py builds it)
@@ -47,6 +49,14 @@ def test_no_level_line_in_the_text() -> None:
         t = open(path, encoding="utf-8").read()
         bad += [f"{name}: {s[:40]}" for s in sentences if s in t]
     assert not bad, bad
+
+
+def test_display_formulas_have_room() -> None:
+    css = open(os.path.join(SITE, "site.css"), encoding="utf-8").read()
+    m = re.search(r'math\[display="block"\][^{]*\{([^}]*)\}', css)
+    assert m, "no rule for math[display=\"block\"] in site/site.css"
+    margin = re.search(r"margin:\s*([\d.]+)em\s+(?:0|auto)", m.group(1))
+    assert margin and float(margin.group(1)) >= 0.8, m.group(1)
 
 
 def test_the_pdfs_link_the_site() -> None:

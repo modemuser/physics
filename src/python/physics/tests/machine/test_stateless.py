@@ -32,8 +32,9 @@ import numpy as np
 from physics import e8
 from physics.bus import MeetFrame
 from physics.counts import ROOT_COUNT
-from physics.machine import holons, loop as Lp, plate as E, reflect, tick, world
+from physics.machine import loop as Lp, plate as E, reflect, tick, world
 from physics.tests.targets import expected_failure, run_module
+from physics.modem import holon_meetings as HM, meeting_plate as MP, world_meetings as WM
 
 N = 13                                                    # ticks stepped from the cut, forward and back
 LINKS = len(E.LAYOUTS['ii'])                              # the four null links the hop lands on, j = t mod 4
@@ -55,8 +56,8 @@ def by_clock(t: int) -> int:
 
 # ------------------------------------------------------------------------------------------------ plates and engines
 
-def _gas(meet: bool | str, n: int, seed: int, cls: type = E.Plate) -> Callable[[], E.Plate]:
-    def make() -> E.Plate:
+def _gas(meet: bool | str, n: int, seed: int, cls: type = MP.Plate) -> Callable[[], MP.Plate]:
+    def make() -> MP.Plate:
         p = cls(32, 'ii')
         p.meet = meet
         p.add_gas(n, seed=seed)
@@ -64,21 +65,21 @@ def _gas(meet: bool | str, n: int, seed: int, cls: type = E.Plate) -> Callable[[
     return make
 
 
-RULES: dict[str, Callable[[], E.Plate]] = {
+RULES: dict[str, Callable[[], MP.Plate]] = {
     'the hop': _gas(False, 400, 5),
     'turning': _gas(True, 400, 5),
     'passing the bit': _gas('pass', 400, 5),
     'annihilation to light': _gas('light', 3000, 5),
     'fusion': _gas('fuse', 1500, 3),
-    'passing at the boundary': _gas('pass_both', 400, 5, E.BothWaysPlate),
-    'fusion both ways': _gas('fuse_both', 1500, 3, E.BothWaysPlate),
+    'passing at the boundary': _gas('pass_both', 400, 5, MP.BothWaysPlate),
+    'fusion both ways': _gas('fuse_both', 1500, 3, MP.BothWaysPlate),
 }
 INVOLUTIONS = ('the hop', 'turning', 'passing the bit', 'annihilation to light', 'passing at the boundary',
                'fusion both ways')
-_CUT: dict[str, E.Plate] = {}
+_CUT: dict[str, MP.Plate] = {}
 
 
-def cut(name: str) -> E.Plate:
+def cut(name: str) -> MP.Plate:
     """The plate of a rule stepped to the cut T0 (a copy; built once)."""
     if name not in _CUT:
         p = RULES[name]()
@@ -87,7 +88,7 @@ def cut(name: str) -> E.Plate:
     return E.copy_plate(_CUT[name])
 
 
-def fresh(p: E.Plate, clock: Callable[[int], int]) -> E.Plate:
+def fresh(p: MP.Plate, clock: Callable[[int], int]) -> MP.Plate:
     """A new plate from the chronons alone and the clock: the per-chronon arrays copied, t = clock(p.t), nothing else."""
     q = type(p)(p.L, p.layout)
     q.meet = p.meet
@@ -99,12 +100,12 @@ def fresh(p: E.Plate, clock: Callable[[int], int]) -> E.Plate:
     return q
 
 
-def chronons(p: E.Plate) -> tuple[Any, ...]:
+def chronons(p: MP.Plate) -> tuple[Any, ...]:
     """Every chronon's state, as the chronon carries it."""
     return tuple(None if (v := getattr(p, f, None)) is None else v.tolist() for f in CHRONON)
 
 
-def _same_after(p: E.Plate, q: E.Plate, back: bool) -> bool:
+def _same_after(p: MP.Plate, q: MP.Plate, back: bool) -> bool:
     for x in (p, q):
         x.unstep(N) if back else x.step(N)
     return chronons(p) == chronons(q)
@@ -163,7 +164,7 @@ def _world() -> tuple[world.World, int]:
     w.add([a, b], tag='pair')
     w.add([e8.ROOTS[E.U2POS], e8.ROOTS[0]], tag='others')
     w.step(T0)
-    ev = w.meet(MeetFrame(w.t, (0, 1)))
+    ev = WM.meet(w, MeetFrame(w.t, (0, 1)))
     assert ev is not None and ev.kind == 'fuse'
     w.step(5)
     return w, 5
@@ -188,7 +189,7 @@ def _world_chronons(w: world.World) -> list[tuple[Any, ...]]:
 ENERGY = np.array([sum(reflect.sides(e8.Root(r))) for r in e8.ROOTS], dtype=np.int64)
 
 
-def energy(p: E.Plate) -> int:
+def energy(p: MP.Plate) -> int:
     """Noether's energy of the plate: E(alpha) summed over the chronons shown."""
     shown = np.ones(len(p.root), dtype=bool) if p.on is None else p.on
     return int(ENERGY[p.root[shown]].sum())
@@ -392,9 +393,9 @@ def test_target_the_holon_net_and_the_roots_step_the_same_at_every_tick() -> Non
     from its holons and roots at t = 0, and machine.loop's Roots from its roots, step as themselves."""
     roots = [e8.ROOTS[i] for i in (0, int(E.NEG[0]), 17, 101, 200, int(E.NEG[17]))]
     for meet in (None, 'reflect', 'pass'):
-        net = holons.HolonNet(roots, rule='bit', meet=meet)
+        net = HM.HolonNet(roots, rule='bit', meet=meet)
         net.step(T0)
-        q = holons.HolonNet(net.roots, net.x, rule='bit', meet=meet)
+        q = HM.HolonNet(net.roots, net.x, rule='bit', meet=meet)
         net.step(N)
         q.step(N)
         assert (net.x, net.roots) == (q.x, q.roots), meet

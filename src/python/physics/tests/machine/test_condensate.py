@@ -307,9 +307,9 @@ def test_charge_is_kept_at_every_vertex_with_the_condensate() -> None:
 
 
 def test_charge_is_kept_at_every_meeting() -> None:
-    """the found meeting (machine.photon.meet) on all 120 opposite pairs: the charge before (nought) is the charge
+    """the found meeting (modem.meeting_rule.meet) on all 120 opposite pairs: the charge before (nought) is the charge
     after"""
-    from physics.machine import meetings as M, photon
+    from physics.modem import meetings as M, meeting_rule as photon
     from physics.machine import plate as E
     for a in range(len(e8.ROOTS)):
         s1, s2 = photon.meet(M.root_state(a), M.root_state(int(E.NEG[a])))

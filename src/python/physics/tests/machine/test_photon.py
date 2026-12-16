@@ -6,7 +6,7 @@ fastest move); the labels name u2 the W. Run 2724 (tests/machine/test_meetings.p
 two roots that keeps their sum annihilates every electron pair: light is one of the 120 opposite pairs.
 
 Here the chronon's state is extended by E8's zero weights, 248 = 240 roots + 8 Cartan directions: a state is a root,
-or a zero weight Z(H) with a direction H in the Cartan (machine.meetings.State). Two halves meeting, a + (-a) = 0, is a
+or a zero weight Z(H) with a direction H in the Cartan (modem.meetings.State). Two halves meeting, a + (-a) = 0, is a
 zero weight; in E8's algebra [E_a, E_-a] = H_a, the Cartan direction along a.
 
 The targets (established, rule 22), each with its source:
@@ -36,7 +36,8 @@ import numpy as np
 from physics import e8, dictionary, particles
 from physics.counts import DAY, RANK, ROOT_COUNT
 from physics.data import pdg
-from physics.machine import meetings as M, plate as E
+from physics.modem import meetings as M
+from physics.machine import plate as E
 from physics.modem import unification as U
 from physics.tests.targets import expected_failure, run_module
 
@@ -114,7 +115,7 @@ def test_target_the_photon_is_neutral_and_its_own_antiparticle_and_no_root_is() 
 
 def test_target_every_electron_pair_annihilates_into_two_zero_weight_lights_and_back() -> None:
     """Dirac 1930 and Breit and Wheeler 1934, with the sum kept, run back, CPT whole and built from W(E8) alone: the
-    meeting K (machine.meetings.cartan_meeting) sends (a, -a) to (Z(H_a), Z(-H_a)) and back, for every root a, so for
+    meeting K (modem.meetings.cartan_meeting) sends (a, -a) to (Z(H_a), Z(-H_a)) and back, for every root a, so for
     each of the five electron roots at every phase; it commutes with the nine reflections, the tick, c0 and C, so it
     is built from W(E8), the same at every phase, and kept by Theta (c0 acting on the Cartan as on the roots): an
     involution kept by Theta, CPT whole (run 2719)."""

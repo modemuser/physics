@@ -35,7 +35,7 @@ from physics import e8, pipeline as PL
 from physics.atoms import on_the_net
 from physics.e8 import Root
 from physics.machine import holons as H, loop as Lp, plate as E, tick, world as Wd
-from physics.modem import links as Lk, places as Pl
+from physics.modem import holon_meetings as HM, links as Lk, places as Pl, world_meetings as WM
 from physics.quantum import gravity_entangles as GE, thread as th, walk as QW
 from physics.spacetime import net as NT
 from physics.tests.targets import expected_failure, run_module
@@ -217,7 +217,7 @@ def _meet(kind: str) -> Callable[[tuple[Any, ...]], tuple[Any, ...]]:
         if da or db:
             return s
         ca, cb = Wd.Chronon(Root(a), "", 0, 0), Wd.Chronon(Root(b), "", 0, 1)
-        w._meet_two([ca, cb])                                            # noqa: SLF001 (the rule itself)
+        WM.meet_two(w, [ca, cb])                                         # the rule itself
         w.events.clear()
         return (ca.root, cb.root, ca.died is not None, cb.died is not None)
     return m
@@ -319,18 +319,18 @@ def _holon_gas(seed: int) -> tuple[tuple[tuple[int, ...], ...], tuple[Root, ...]
 
 @lru_cache(maxsize=None)
 def row_holons(rule: str, meet: str | None) -> dict[str, Cell]:
-    """The holon net (machine.holons.HolonNet): a chronon at holon x crosses its edge, x -> x + k alpha, and turns,
+    """The holon net (modem.holon_meetings.HolonNet): a chronon at holon x crosses its edge, x -> x + k alpha, and turns,
     alpha -> w alpha, k by the rule ('bit', 'signed', 'every'); then the meetings ('reflect', 'pass'). C: every root
-    negated; P: every holon through the centre, x -> -x; T: H.reverse_state with each inverter c and sign s: the
+    negated; P: every holon through the centre, x -> -x; T: HM.reverse_state with each inverter c and sign s: the
     meeting of the boundary, then (x, alpha) -> (s c w x, c alpha)."""
     def run(s: tuple[Any, ...], n: int) -> tuple[Any, ...]:
-        net = H.HolonNet(s[1], s[0], rule=rule, meet=meet)
+        net = HM.HolonNet(s[1], s[0], rule=rule, meet=meet)
         net.step(n)
         return (tuple(net.x), tuple(Root(r) for r in net.roots))
 
     def diff(a: tuple[Any, ...], b: tuple[Any, ...]) -> float:
         return _share(list(zip(*a)), list(zip(*b)))
-    Ts = [(lambda s, c=c, e=e: H.reverse_state(s, c, e, rule, meet)) for c in INVERTERS for e in (1, -1)]
+    Ts = [(lambda s, c=c, e=e: HM.reverse_state(s, c, e, rule, meet)) for c in INVERTERS for e in (1, -1)]
     return _cells(run, diff, [_holon_gas(1), _holon_gas(2)], 6, _with(H.conjugate_state, H.invert_state, Ts))
 
 
@@ -777,7 +777,7 @@ def test_the_maps_are_involutions_and_keep_what_is_kept() -> None:
     for X in (conjugate, invert, lambda s: reverse(s, C0, 1), lambda s: reverse(s, C0, -1)):
         assert _multiset_share(X(X(g)), g) == 0 and sum(len(p[0]) for p in X(g)) == sum(len(p[0]) for p in g)
     s = _holon_gas(1)
-    for X in (H.conjugate_state, H.invert_state, lambda s: H.reverse_state(s, C0, 1, "bit", None)):
+    for X in (H.conjugate_state, H.invert_state, lambda s: H.reverse_state(s, C0, 1, "bit")):
         assert X(X(s)) == s and len(X(s)[1]) == len(s[1])
     d = _dirac_state()
     for X in (GE.conjugate, GE.invert, GE.reverse):

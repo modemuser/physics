@@ -7,7 +7,7 @@ the math should give the meeting. Two chronons pass through one holon (one E8, o
     (ii)  its own inverse, or reversed by the plate's Theta (c0 M c0 = M^-1; CPT whole, C = -1 being central);
     (iii) a' + b' = a + b (so the charge, the day sum and the move on the four links, all linear in the root, are kept);
     (iv)  local: it reads the two roots and the tick's phase only.
-The candidates (machine.meetings): M_h (a, b) = (h a, h b) where h (a + b) = a + b, else (a, b), for h a single mirror
+The candidates (modem.meetings): M_h (a, b) = (h a, h b) where h (a + b) = a + b, else (a, b), for h a single mirror
 s_v (passing, run 2719), two commuting mirrors s_p s_q, a power of the tick w^k, or c0 c' with c' one of those
 involutions (reversed by Theta by construction).
 
@@ -38,12 +38,14 @@ from typing import Any
 from physics import e8, dictionary
 from physics.counts import DAY
 from physics.e8 import Root
-from physics.machine import meetings as M, plate as E, reflect
+from physics.modem import meetings as M
+from physics.machine import plate as E, reflect
 from physics.machine.world import World
 from physics.modem import links as L
 from physics.modem.places import Places
 from physics.nuclei import seesaws as S
 from physics.tests.targets import expected_failure, run_module
+from physics.modem import meeting_plate as MP
 
 
 @lru_cache(maxsize=1)
@@ -83,7 +85,7 @@ def test_target_every_electron_positron_pair_at_rest_annihilates_into_two_lights
 
 def test_target_every_electron_positron_pair_annihilates_under_the_state_with_zero_weights() -> None:
     """Target 1 again (Dirac 1930), with the chronon's state extended by E8's zero weights (run 2725; 248 = 240 roots + 8
-    Cartan directions): the meeting K (a, -a) -> (Z(H_a), Z(-H_a)) and back (machine.meetings.cartan_meeting) sends every
+    Cartan directions): the meeting K (a, -a) -> (Z(H_a), Z(-H_a)) and back (modem.meetings.cartan_meeting) sends every
     electron-positron pair, each of the five electron roots at every phase, to two zero-weight lights, keeps the sum,
     is its own inverse and commutes with the tick and with c0 (kept by Theta: CPT whole, run 2719). The pigeonhole of the
     root-only target above does not bind: each opposite pair has its own pair of zero weights. The lights' speed and
@@ -151,7 +153,7 @@ def test_target_a_bound_pair_holds_alone_and_splits_when_a_light_is_absorbed() -
                   "past its third tick, so none binds")
 def test_target_exactly_one_meeting_does_all_three() -> None:
     """The model's test: among the meetings with (i) to (iv) and CPT whole, exactly one does targets 1 to 3; it is the
-    meeting the math gives (machine.meetings.the_meeting)."""
+    meeting the math gives (modem.meetings.the_meeting)."""
     m = M.the_meeting(hydrogens())
     assert m is not None
 
@@ -235,7 +237,7 @@ def test_theta_kept_involutions_make_only_c0_fixed_pairs() -> None:
 
 def test_what_two_lights_make() -> None:
     """The pairs that two lights make and that annihilate back into two lights, over every candidate with CPT whole
-    (machine.meetings.admissible: 8 mirrors, 52 two-mirror meetings, 29 tick powers, 7802 c0 c'): under the
+    (modem.meetings.admissible: 8 mirrors, 52 two-mirror meetings, 29 tick powers, 7802 c0 c'): under the
     Theta-kept involutions only c0-fixed pairs (gluon, rings 23 and 14; light itself); under the reversed family the
     c0-fixed ones (cycle of two) and the c0-negated ones (cycle of four): e 0, u 0, d 14, d 23 (each with its
     conjugate). So the electron is one of seven partners the reversal allows, and 24 candidates (12 c' for each sign of
@@ -295,7 +297,7 @@ def test_the_hidden_root_is_what_carries_the_annihilation() -> None:
     at rest to two lights, back to back; the hidden root holds what the light pair has no room for (63 resting pairs,
     one light pair)."""
     for e in M.electron_roots():
-        p = E.Plate(32, 'ii')
+        p = MP.Plate(32, 'ii')
         p.meet = 'light'
         p.add([(16, 16), (16, 16)], [e, int(E.NEG[e])])
         p.step()

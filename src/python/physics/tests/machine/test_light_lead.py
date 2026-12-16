@@ -29,7 +29,7 @@ The targets (established; rule 22), each with its source:
    10. Free light keeps its energy in flight (Einstein 1905: E = h nu, nu fixed in vacuum), for reading (c).
 
 The knock-out (the owner's "remove the put-ins ... and see what happens"): `knocked_out(what)` removes the meeting of the
-plate ('plate': Plate._meeting and _unfuse do nothing), of the world ('world': World._meet_two meets nothing) and of the
+plate ('plate': Plate._meeting and _unfuse do nothing), of the world ('world': world_meetings.meet_two meets nothing) and of the
 modem ('modem': Places.step merges no two places), or all three ('all'), by patching the classes in this process; the
 package's files are not edited. `python -m physics.tests.machine.test_light_lead --knock plate physics.tests.machine.
 test_plate` runs a test module with a knock-out; test_knock_out_table (slow) runs every module that builds a plate, a
@@ -54,8 +54,12 @@ import numpy as np
 from physics import config
 from physics.counts import DAY, ROOT_COUNT
 from physics.data import pdg
-from physics.machine import meetings as M, photon as P, plate as E
+from physics.modem import meetings as M
+from physics.modem import meeting_rule as P
+from physics.machine import plate as E
 from physics.tests.targets import expected_failure, run_module
+from physics.modem import meeting_plate as MP
+from physics.machine import photon as P0
 
 SLOW: list[str] = ["test_knock_out_table"]
 U2 = tuple(int(v) for v in E.R[E.U2POS])
@@ -79,7 +83,7 @@ def _hadron(name: str) -> list[int]:
 
 def test_target_light_is_massless_because_its_halves_meet_nothing() -> None:
     """The photon is massless (E = |p| c), and by BOT-092 because its two halves meet nothing along the way. By the one
-    rule (machine.photon.kind_of): the halves of every light the meeting makes, the W pair travelling apart, are light:
+    rule (modem.meeting_rule.kind_of): the halves of every light the meeting makes, the W pair travelling apart, are light:
     sent from one place they never meet again (four periods), each travels without ticking (T = 0 a period) and moves;
     their meeting frequency, and so their rest energy h nu, is nought."""
     for a in range(ROOT_COUNT):
@@ -161,7 +165,7 @@ def test_target_the_photon_is_massless_null_at_light_speed() -> None:
         for t in range(4):
             for L in _lights(a, t):
                 assert abs(P.light_sigma(L, t)) == 2
-                T, x = P.lifted(P.light_move(L, t, 4))
+                T, x = P0.lifted(P.light_move(L, t, 4))
                 assert T == 0 and (x != 0).any()
                 ratios.add(P.light_energy(L) / F(int(x @ x), 4))
     assert len(ratios) == 1
@@ -247,7 +251,7 @@ def test_target_free_light_keeps_its_energy_in_flight_two_halves() -> None:
     """Einstein 1905: in vacuum a light's frequency, and so its energy, does not change in flight. Reading (c): the light
     is its two halves far apart (BOT-092), its wavelength their separation, its energy the inverse; the halves of a W
     pair (u2, -u2) sent from one pixel keep one separation."""
-    seps = P.halves_separation(12)
+    seps = P0.halves_separation(12)
     assert len(set(seps[1:])) == 1
 
 
@@ -255,7 +259,7 @@ def test_target_free_light_keeps_its_energy_in_flight_two_halves() -> None:
 def test_light_speed_comes_from_the_hop_alone() -> None:
     """The plate named +-u2 'light' (KIND, gone since run 2731); the one rule finds them without a name: of the 240 roots only +-u2
     travel without ticking (T = 0 over a period, space moved); 26 roots do not move at all over a period, the rest tick."""
-    assert P.null_movers() == sorted([E.U2POS, E.U2NEG])
+    assert P0.null_movers() == sorted([E.U2POS, E.U2NEG])
     assert sum(1 for a in range(ROOT_COUNT) if not E.D60[0][a].any()) == 26
 
 
@@ -279,7 +283,7 @@ def test_the_forced_energy_form_is_the_killing_form() -> None:
     the light u2 the energy of every root a only when k_1 = k_2 = k_3 = k_5: the same form, forced again. The package's
     weights by turns a day (1, 15, 10, 6) give the electron 6 and the light 30; the forced form gives both 2, and on the
     electron 6 k_1 + 4 k_5 = 10 k_2 (the balance of run 2725) holds."""
-    assert P.invariant_forms_dimension() == 1
+    assert P0.invariant_forms_dimension() == 1
     assert P.balancing_weights() == ({1: 1, 2: 1, 3: 1, 5: 1},)
     e = M.electron_roots()[0]
     assert (M.energy(e, M.TURNS), M.energy(E.U2POS, M.TURNS)) == (6, 30)
@@ -292,9 +296,9 @@ def test_the_frequencies_of_the_tick() -> None:
     period-2 clock, u2's line), 1/3 (period 3) and 1/5, 2/5 (period 5): u2 turns at 1/2 a tick alone; the electron's
     state at 0 (weight 6/5) and 1/5, 2/5 (weights adding to 4/5), so read as E = h nu with the lights' h the electron
     would carry less than a light (the frequency, unlike the forced form, does not balance the pair against its lights)."""
-    assert P.frequencies(E.R[E.U2POS]) == {F(1, 2): 2}
+    assert P0.frequencies(E.R[E.U2POS]) == {F(1, 2): 2}
     e = M.electron_roots()[0]
-    fe = P.frequencies(E.R[e])
+    fe = P0.frequencies(E.R[e])
     assert fe[F(0)] == F(6, 5) and sum(fe.values()) == 2 and set(fe) <= {F(0), F(1, 5), F(2, 5)}
     assert P.mean_frequency(E.R[e]) < F(1, 2) == P.mean_frequency(E.R[E.U2POS])
 
@@ -342,7 +346,7 @@ def test_the_two_halves_fly_apart() -> None:
     """Reading (c) on the plate: u2 and -u2 sent from one pixel never meet again; each moves half a pixel a tick in the
     links' space, null (T = 0 over four ticks), so their separation grows: 0, then by one link's space part (sqrt 3 / 2
     ... read on the four links, |x|^2 grows as t^2)."""
-    seps = P.halves_separation(12)
+    seps = P0.halves_separation(12)
     assert seps[0] == 0 and seps[4] < seps[8] < seps[12]
 
 
@@ -378,17 +382,16 @@ def test_the_ledger_of_light_names_what_exists() -> None:
 # ------------------------------------------------------------------------------------------------ the knock-out
 def _patch(what: str) -> list[tuple[Any, str, Any]]:
     """The patches of a knock-out, as (owner, attribute, new); applied by knocked_out, undone after."""
-    from physics.machine import world as W
-    from physics.modem import places as PL
+    from physics.modem import places as PL, world_meetings as WM
     out: list[tuple[Any, str, Any]] = []
     if what in ('plate', 'all'):
         def no_meeting(self: Any, log: bool = False) -> None:
             self.met = (0, 0, 0)
         def no_unfuse(self: Any) -> None:
             self.met = (0, 0, 0)
-        out += [(E.Plate, '_meeting', no_meeting), (E.Plate, '_unfuse', no_unfuse), (E.BothWaysPlate, '_meeting', no_meeting)]
+        out += [(MP.Plate, '_meeting', no_meeting), (MP.Plate, '_unfuse', no_unfuse), (MP.BothWaysPlate, '_meeting', no_meeting)]
     if what in ('world', 'all'):
-        out += [(W.World, '_meet_two', lambda self, cs: None)]
+        out += [(WM, 'meet_two', lambda world, cs: None)]
     if what in ('modem', 'all'):
         src = textwrap.dedent(inspect.getsource(PL.Places.step))
         assert src.count('if len(ps) < 2:') == 1
@@ -421,17 +424,17 @@ def knock_out(what: str) -> None:
 def plate_counts(meet: Any, ticks: int = 60, n: int = 600, L: int = 24) -> dict[str, int]:
     """A gas of n chronons on an L x L plate under one meeting mode: chronons shown and hidden at the end, meetings that
     changed something (summed over the ticks), lights shown (+-u2) at the start and at the end."""
-    cls = E.BothWaysPlate if meet in ('fuse_both', 'pass_both') else E.Plate
+    cls = MP.BothWaysPlate if meet in ('fuse_both', 'pass_both') else MP.Plate
     p = cls(L, 'ii')
     p.add_gas(n, seed=3)
     p.meet = meet
-    l0 = E.lights(p)
+    l0 = MP.lights(p)
     met = 0
     for _ in range(ticks):
         p.step()
         met += p.met[0] + p.met[1]
     shown = int(p.on.sum()) if p.on is not None else n
-    return {'shown': shown, 'hidden': n - shown, 'met': met, 'lights at start': l0, 'lights at end': E.lights(p)}
+    return {'shown': shown, 'hidden': n - shown, 'met': met, 'lights at start': l0, 'lights at end': MP.lights(p)}
 
 
 def test_knocked_out_the_plate_meets_nothing() -> None:
@@ -528,7 +531,7 @@ def test_light_s_halves_are_the_w_plus_and_w_minus_in_opposite_phase() -> None:
     W- (w u2 = -u2, CRY-1635), so one chronon on u2 is W+ and W- on alternate ticks, a bit on every tick; the two
     halves of light are that chronon and its partner one tick out of phase: each word is the other shifted by one
     tick, and at every tick their bits are opposite, so the pair carries charge 0 (CHARGE +-1 cancel) at every tick."""
-    from physics.machine import meetings
+    from physics.modem import meetings
     up, dn = E.U2POS, E.U2NEG
     assert np.array_equal(E.R[E.TICK_PERM[up]], -E.R[up])
     w_up = np.array(meetings.word_of_vector(E.R[up]))

@@ -3,10 +3,10 @@
 % are the package's: regenerate them with
 %   cd src/python && python -m physics.config --ledger      (the counts, the laws, the price list)
 %   cd src/python && python -m physics.config               (every setting: value, meaning, users)
-% the short description of each setting is written from its meaning there. Counts when written: given 4, put in 53, interpretation 21, numerics 6, borrowed 23, found 6, total 113.
+% the short description of each setting is written from its meaning there. Counts when written: given 4, put in 53, interpretation 21, numerics 6, borrowed 24, found 6, total 114.
 \section{The ledger of what is put in}\label{app:ledger}
 
-Every number and choice the code reads that the structure does not give is a setting in one file, with a kind, a value, a meaning and the functions that read it (see \emph{What is put in and what is not reached}). The tables below list all 113 of them by kind: 4 given, 53 put in, 21 interpretations, 6 numerics, 23 borrowed laws, 6 found laws. The \emph{price} of a number put in or given is the kind of number it is: whole, rational, algebraic, read at the modem, measured, or a switch between readings; a priced interpretation is marked too. \emph{Used by} names the package's modules and, after the colon, their functions.
+Every number and choice the code reads that the structure does not give is a setting in one file, with a kind, a value, a meaning and the functions that read it (see \emph{What is put in and what is not reached}). The tables below list all 114 of them by kind: 4 given, 53 put in, 21 interpretations, 6 numerics, 24 borrowed laws, 6 found laws. The \emph{price} of a number put in or given is the kind of number it is: whole, rational, algebraic, read at the modem, measured, or a switch between readings; a priced interpretation is marked too. \emph{Used by} names the package's modules and, after the colon, their functions.
 
 {\footnotesize\setlength{\tabcolsep}{3pt}
 
@@ -126,7 +126,7 @@ Sizes, steps and tolerances of the calculation.
 \texttt{thread\_\allowbreak{}krylov} & The Krylov dimension for $U(z) = e^{-zH}$. & $30$ & \texttt{quantum.\allowbreak{}thread}: \texttt{step}, \texttt{machine}, \texttt{observer}; \texttt{atoms.\allowbreak{}walkers.\allowbreak{}feynman\_\allowbreak{}kac}: \texttt{fk\_\allowbreak{}propagate\_\allowbreak{}exact}, \texttt{wick\_\allowbreak{}rotation\_\allowbreak{}check}, \texttt{\_\allowbreak{}run\_\allowbreak{}signed\_\allowbreak{}fk\_\allowbreak{}from\_\allowbreak{}seed}, \texttt{\_\allowbreak{}propagate\_\allowbreak{}2e\_\allowbreak{}sector}; \texttt{atoms.\allowbreak{}walkers.\allowbreak{}signed}: \texttt{core\_\allowbreak{}cusp\_\allowbreak{}table} \\
 \end{longtable}
 
-\subsection*{Borrowed laws (23)}
+\subsection*{Borrowed laws (24)}
 Textbook laws the construction uses that no test yet shows coming out of the structure; each states what is to be found.
 % from: python -m physics.config --ledger (the borrowed laws)
 \begin{longtable}{@{}>{\raggedright}p{0.17\linewidth}>{\raggedright}p{0.31\linewidth}>{\raggedright}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}@{}}
@@ -154,6 +154,7 @@ Textbook laws the construction uses that no test yet shows coming out of the str
 \texttt{law\_\allowbreak{}toroidal\_\allowbreak{}modes} & Newtonian torsional oscillations of a solid ball, $dW/dR = W/R + T/\mu$, $dT/dR = \big((l-1)(l+2)\mu/R^2 - \rho\nu^2\big)W - 3T/R$, read from far through the surface clock $\sqrt{1 - 2M/R}$; checked on Lamb's uniform sphere & the crystal's shear waves on the net in the star's clock and ruler & \texttt{nuclei.\allowbreak{}star}: \texttt{end\_\allowbreak{}star\_\allowbreak{}torsion}, \texttt{uniform\_\allowbreak{}sphere\_\allowbreak{}torsion} \\
 \texttt{law\_\allowbreak{}r\_\allowbreak{}ratio\_\allowbreak{}series} & the established series of $e^+e^-$ to hadrons over muon pairs to the third order, $R = N_c\sum Q^2\big(1 + a + c_2a^2 + c_3a^3\big) + \big(\sum Q\big)^2c_3^{\rm SI}a^3$, $a = \alpha_s/\pi$~\cite{baikov2012,navas2024} & the series' coefficients from the colour clock's own counting & \texttt{particles.\allowbreak{}r\_\allowbreak{}series}: \texttt{coefficients}, \texttt{r\_\allowbreak{}ratio} \\
 \texttt{law\_\allowbreak{}multi\_\allowbreak{}loop\_\allowbreak{}running} & the two- and three-loop coefficients of the strong coupling's running, $b_1 = \big(17C_A^2 - n_fT_R(10C_A + 6C_F)\big)/24\pi^2$, $b_2 = (2857 - 5033n_f/9 + 325n_f^2/27)/128\pi^3$~\cite{navas2024}; the one-loop $b_0$ is the package's own & the higher loops from the colour clock's counting, as $b_0$ is & \texttt{particles.\allowbreak{}r\_\allowbreak{}series}: \texttt{beta}, \texttt{alpha\_\allowbreak{}s} \\
+\texttt{law\_\allowbreak{}baryon\_\allowbreak{}to\_\allowbreak{}photon} & Planck's baryon density turned into the ratio of baryons to photons, $\eta_B = \Omega_bh^2\,3H_{100}^2/(8\pi Gm_p)\big/\big[(2\zeta(3)/\pi^2)(kT_0/\hbar c)^3\big]$~\cite{planck2020b,fixsen2009}, the mass per baryon taken as the proton's & the photons' number density from the package's own black body and the baryon's mass & \texttt{spacetime.\allowbreak{}cosmos}: \texttt{baryon\_\allowbreak{}to\_\allowbreak{}photon} \\
 \texttt{renou\_\allowbreak{}real\_\allowbreak{}bound} & $T \le 7.6605$ for every real quantum model of Renou's network~\cite{renou2021} & nothing in the package: the ceiling of the other theory, which the package's $6\sqrt2$ is tested against & \texttt{quantum.\allowbreak{}real\_\allowbreak{}vs\_\allowbreak{}complex}: \texttt{real\_\allowbreak{}bound} \\
 \end{longtable}
 

@@ -20,8 +20,8 @@ and Planck~\cite{planck2020} \mk{C}. Names of physics are labels and move no out
 is kept for what must be exact and general, statements about every root, every net, every storey; where a calculation
 is strong, computed is enough.
 
-\paragraph{The ledger.} The settings file holds 113 entries: 53 put in, 21 interpretations of mathematical objects as physics,
-23 borrowed laws, 6 found laws, 6 numerical parameters and 4 given. Of the numbers put in or given, 20 are whole, 8
+\paragraph{The ledger.} The settings file holds 114 entries: 53 put in, 21 interpretations of mathematical objects as physics,
+24 borrowed laws, 6 found laws, 6 numerical parameters and 4 given. Of the numbers put in or given, 20 are whole, 8
 rational, none algebraic, 8 read at the modem, 20 switches, and 6 are measured reals \mk{C}. The few that carry the
 most:
 \begin{itemize}
@@ -53,10 +53,10 @@ most:
 \end{itemize}
 The other borrowed laws are the one-loop running of couplings and of quark masses, the strong coupling's running at two and three loops and the series of $R$ in it to the third order~\cite{navas2024,baikov2012}, the pole-mass step, Boltzmann's
 maximum entropy, Landauer's heat, the dimension-six proton lifetime, the spin screening law, the nuclear cluster
-formula, the six recoil, binding and polarizability laws of hydrogen above, the textbooks' dimensionless groups, the published bound on real quantum theory~\cite{renou2021}, and for the compact star the perfect fluid as the source of the interior equation, Hinderer's tidal Love number~\cite{hinderer2008} and the torsional modes of a solid ball. Found, each by its test: the $1/r$ of the kernel, the force between
+formula, the six recoil, binding and polarizability laws of hydrogen above, the textbooks' dimensionless groups, the published bound on real quantum theory~\cite{renou2021}, the conversion of Planck's baryon density into the ratio of baryons to photons~\cite{planck2020b}, and for the compact star the perfect fluid as the source of the interior equation, Hinderer's tidal Love number~\cite{hinderer2008} and the torsional modes of a solid ball. Found, each by its test: the $1/r$ of the kernel, the force between
 charges, the quarter turn of the thread, Pauli's antisymmetry, Born's rule and the reduced mass \mk{C}.
 
-\paragraph{What is not reached.} The package's 141 targets of physics that are not reached are expected failures: 136 single targets and five that ask a whole data set. Each states its target, and its reason is the package's present answer.
+\paragraph{What is not reached.} The package's 206 targets of physics that are not reached are expected failures: 201 single targets and five that ask a whole data set. Each states its target, and its reason is the package's present answer. Forty-six of them were written in one pass as targets of established physics, law by law, before any physics was written for them; most say that the module the law needs is not yet in the package.
 \begin{itemize}
 \item \emph{The quark and family masses} (38 tests). Target: the quarks' mass ratios, run to one scale, the neutrinos' splittings, and the three
   families' masses from the package. Every table that keeps colour triplets has Koide's $Q_K = 2/3$, as the leptons do,
@@ -70,22 +70,23 @@ charges, the quarter turn of the thread, Pauli's antisymmetry, Born's rule and t
   roots do not give their masses; no uniform law gives every mass, and the fused pairs give the Higgs mass $0.5$ per cent
   low and Dirac neutrinos far above the beta-decay limit. Nor does the package count three light neutrinos: no mass says
   which neutral doublet members are light, and by the charges its families hold four \mk{C CRY-NEW-438}.
-\item \emph{The mixing} (9). Target: Cabibbo's $|V_{us}|$~\cite{cabibbo1963} within the global fit's errors, the
+\item \emph{The mixing} (11). Target: Cabibbo's $|V_{us}|$~\cite{cabibbo1963} within the global fit's errors, the
   full quark and neutrino mixing matrices, the neutrinos' $\theta_{13}$ and the ratio of their splittings, also from the light neutral table of type one. No law in the package sets the angle: the smallest turn's sine, $\sin(2\pi/\daleth)$, lies
   7.6 per cent below $|V_{us}|$; neither the literature's $|V_{us}|^2/2$ with the measured $|V_{us}|$ nor a rational of
   the counts reaches $\theta_{13}$. The package's own Dirac tables, and the constructions that break their reflection,
-  give no full matrix near the measured, and no offset of a tick between the leptons gives the three neutrino angles.
+  give no full matrix near the measured, and no offset of a tick between the leptons gives the three neutrino angles. Nor does the package have a quark mixing matrix for Glashow, Iliopoulos and Maiani's cancellation or for Kobayashi and Maskawa's $CP$ violation~\cite{kobayashi1973} with Jarlskog's $J$.
 \item \emph{The couplings} (8). Target: the order in which the measured couplings meet going up is the order in which
   the tick's clocks part; and the weak mixing angle, the fine-structure constant $\alpha_{\rm em}$ and the gravitational coupling $\alpha_G$ as CODATA~\cite{mohr2025} and the PDG give
   them; and $\alpha_{\rm em}^{-1}$ and $m_p/m_e$ from single lens steps of the net. The clocks of 2, 3 and 5 part all at once and give no order. The modem's $15/64$ lies 5.1 per cent above the
   on-shell angle, with no running to the $W^\pm$ and $Z$; the tick law alone gives $1/128$, 7 per cent from $\alpha_{\rm em}$, with no
   screening; $2^{-127}$ lies 0.49 per cent below $\alpha_G$; and gravity over charge in the counts is $10^{40.5}$ too
   strong; the closest lens steps lie 1.9 and 2.5 per cent above $\alpha_{\rm em}^{-1}$ and $m_p/m_e$; and the scale at which the machine's $1/128$ is seen lies 2.6 to 3.5 per cent above the Higgs field's $v/\sqrt2$.
+\item \emph{The gauge fields} (3). Target: Yang and Mills' field with its equations, the electroweak breaking~\cite{glashow1961,weinberg1967} predicting Fermi's constant, and asymptotic freedom~\cite{gross1973,politzer1973} with $\alpha_s$ at the $Z$'s mass. The charges are labels of the roots and the couplings counts of the day; the package has no dynamics of the gauge fields.
 \item \emph{The magnetic anomalies} (4). Target: Schwinger's $\alpha_{\rm em}/2\pi$~\cite{schwinger1948}, Petermann's
   two-loop coefficient, and the electron's and the muon's anomalies as CODATA gives them. The one-loop coefficient on
   the day is $8/5$ per turn, and the anomaly comes out about eight and a half times the measured; the muon has no
   line of its own.
-\item \emph{The strong force and collisions} (10). Target: the ratio $R$ of the cross-sections of $e^+e^-$ to hadrons
+\item \emph{The strong force and collisions} (15). Target: the ratio $R$ of the cross-sections of $e^+e^-$ to hadrons
   and to muon pairs within the errors of the PDG's compilation~\cite{workman2022} below charm and above bottom, from the
   package's strong coupling and, below charm, from the measured one as well; the package's strong coupling at the $Z$'s
   mass, the PDG's world average $\alpha_s = 0.1180 \pm 0.0009$~\cite{navas2024}; the
@@ -99,32 +100,38 @@ charges, the quarter turn of the thread, Pauli's antisymmetry, Born's rule and t
   while below charm $1.4$ standard errors remain, established quantum chromodynamics' own miss in that window, carried
   mostly by one point at $2.6$~GeV. The package has no potential that rises with the separation of a quark and
   an antiquark, makes no bodies from a collision's energy, and has no structure function
-  \mk{C CRY-NEW-509; D CRY-NEW-510}.
+  \mk{C CRY-NEW-509; D CRY-NEW-510}. Nor does it reach Gell-Mann, Oakes and Renner's pion mass, Gell-Mann and Okubo's octet~\cite{gellmann1962}, the optical theorem with Breit and Wigner's resonance, Callan and Gross's $F_2 = 2xF_1$, or the PDG's table of neutrino oscillations~\cite{fukuda1998}.
+\item \emph{Quantum mechanics on the walk} (6). Target: Schr\"odinger's equation~\cite{schrodinger1926} with a potential as the walk's slow limit, $[x, p] = i\hbar$~\cite{heisenberg1927}, Ehrenfest's law~\cite{ehrenfest1927}, Aharonov and Bohm's phase~\cite{aharonov1959}, Feynman's continuum propagator~\cite{feynman1948} and Hong, Ou and Mandel's dip~\cite{hong1987}. The walk gives Dirac's equation; these limits and algebras are not yet in the package.
+\item \emph{Electromagnetism and light} (7). Target: Maxwell's equations~\cite{maxwell1865} from the links' counts, Coulomb's law as their static limit, Lorentz's force, Larmor's radiation~\cite{larmor1897}, Compton's and Thomson's scattering~\cite{compton1923} and Casimir's pressure. The package puts the $1/r$ in statically and has no light with its own dynamics.
 \item \emph{Phases and the clock} (4). Target: the aluminium ion clock's $9.4\times10^{-19}$~\cite{brewer2019} from
   the phase one ion's events of two reach in a second, and Parzanchevski and Sarnak's law of how the ring's counts cover
   the turns of a sphere~\cite{parzanchevski2018}, as predicted before computing. The package fixes no length of a tick;
   the covering's constant and slope, and the counts' size, came out off the predictions, while the theorems themselves
   hold on its ring \mk{C CRY-NEW-508}.
-\item \emph{Mirrors and the arrow of time} (5). Target: the theorem of L\"uders and Jost~\cite{luders1954,jost1957} in
+\item \emph{Lorentz invariance and its theorems} (4). Target: the whole proper Lorentz group~\cite{einstein1905b} on the walk's states, the Thomas precession, and the theorems of $CPT$ and of spin and statistics~\cite{pauli1940} for interactions built from the walk. Boosts are proven along one axis only, and the sign of exchange is assumed.
+\item \emph{Mirrors and the arrow of time} (18). Target: the theorem of L\"uders and Jost~\cite{luders1954,jost1957} in
   Stueckelberg's and Feynman's reading~\cite{stueckelberg1941,feynman1949}, an antiparticle is the particle run backwards: on
   the plate, stepping back is charge conjugation and parity run forward, a reversal sends every root to its
   antiparticle and runs back every meeting, its projection is Jost's half turn $u \mapsto -u$ on the tick shares
-  and on the side shares, and $T$ is broken exactly as much as $CP$, as CPLEAR found~\cite{angelopoulos1998}. Charge conjugation and
+  and on the side shares, and $T$ is broken exactly as much as $CP$, as CPLEAR found~\cite{angelopoulos1998}; $CPT$ a reversal of every rule of motion; $CP$ broken~\cite{christenson1964}; Boltzmann's approach to equilibrium~\cite{boltzmann1872}; the wall's count a horizon's area~\cite{bekenstein1973,hawking1971}; and Sakharov's excess of matter~\cite{sakharov1967}, Planck's $\eta_B$~\cite{planck2020b}. Charge conjugation and
   parity each negate every hop, so together they are a symmetry, not a reversal; the plate's own reversal keeps $T_3$,
   so an electron of the doublet runs back as an antineutrino; fusion and passing the bit do not run back, and on them
-  the plate keeps $CP$ and breaks $T$; and the reversal flips the side shares but not the tick shares \mk{C CRY-NEW-512}.
-\item \emph{Gravity beyond the vacuum, the greybody factors and the echoes} (6). Target: Jacobson's entropy per area is one number
+  the plate keeps $CP$ and breaks $T$; the reversal flips the side shares but not the tick shares \mk{C CRY-NEW-512}. Each of the two rules has a variant forced by the reversal that runs back, and no rule built from $E_8$ breaks $CP$, since $C = -1$ is central in its Weyl group \mk{C CRY-NEW-513}; over every rule of motion five break $CPT$, each named \mk{C CRY-NEW-514}; and from the source, on the rules that run back, the arrow points away from the start both ways but the count returns within sixty ticks, no count of the wall is an area, and with $CP$ unbroken $\eta_B = 0$ \mk{C CRY-NEW-515}.
+\item \emph{Time translation, state and hidden choices} (6). Target: Noether's premise~\cite{noether1918}, the step reading the tick only through the day, with its energy kept by every rule; the Markov property, the state carried by the chronons alone; and no choice hidden in the code's listing of the roots. The plate's clock is $t \bmod 60$, the least common multiple of the four links and the day; fusion's tick, the full hop's past and the world's events are machine state; the energy is kept by the hop and turning only; and the tick's orbits are numbered by the listing \mk{C CRY-NEW-516, CRY-NEW-517}.
+\item \emph{Thermodynamics} (6). Target: the first and second laws~\cite{clausius1865}, Planck's spectrum~\cite{planck1901} with Stefan and Boltzmann's and Wien's constants, Landauer's bound~\cite{landauer1961}, the quantum occupations and the fluctuation--dissipation theorem, each from the walk's dynamics. The weights are theorems about counts; the dynamics in time that these ask is not in the package.
+\item \emph{Gravity beyond the vacuum, the greybody factors and the echoes} (9). Target: Jacobson's entropy per area is one number
   for every local horizon, and matter obeys $R_{kk} = 8\pi T_{kk}$ inside a uniform ball and between two bodies at
   rest. The net's links across a flat patch depend on its normal; the clock tied to the ruler, $N\psi^2 = 1 - u^2$,
   forces an anisotropic stress in the ball and a stress between the bodies. Page's rates~\cite{page1976} need greybody
-  factors, and the package has no wave scattering off the barrier round the light circle. Abedi, Dykaar and Afshordi's echoes after GW150914~\cite{abedi2017}, with the remnant's spin and without, are not reached: what arrives at the stop freezes and nothing returns, so the package gives none.
+  factors, and the package has no wave scattering off the barrier round the light circle. Abedi, Dykaar and Afshordi's echoes after GW150914~\cite{abedi2017}, with the remnant's spin and without, are not reached: what arrives at the stop freezes and nothing returns, so the package gives none. Nor are Einstein's equations~\cite{einstein1916} in full, Kerr's spinning sphere~\cite{kerr1963} derived, or GWTC-1's remnants~\cite{abbott2019} reached.
 \item \emph{The Hubble constant} (1). Target: Planck's $H_0$~\cite{planck2020}. From the counts' put-in
   $n_p\alpha_G^2 = 16\beth$, with $n_p$ the proton masses in the Hubble sphere, it comes out 1.6 standard errors low.
+\item \emph{The expanding universe} (5). Target: Friedmann's equations~\cite{friedmann1922}, Hubble and Lema\^itre's law~\cite{hubble1929}, the acceleration~\cite{riess1998,perlmutter1999}, the baryon density and the light elements' constraints~\cite{planck2020b}. No scale factor comes out of the construction.
 \item \emph{Dark matter} (1). Target: Planck's ratio of cold dark to ordinary matter. At $E_{16}$ stand eight null links, and a
   link set of our kind is four of them, as ours is $E_{12}$'s four; the package computes the overlap
   of the other link sets with ours, $16/3$, 0.2 standard errors from it, but has no law that makes an
   overlap a weight: read as one it is a lead \mk{C CRY-NEW-439}.
-\item \emph{The nuclei} (25). Target: every binding of the chart as the IAEA gives it, within its error; the bindings of the triton, helium-3 and helium-4 against the deuteron's, from the
+\item \emph{The nuclei} (30). Target: every binding of the chart as the IAEA gives it, within its error; the bindings of the triton, helium-3 and helium-4 against the deuteron's, from the
   swap of nucleons; and the first $2^+$ levels across the chart~\cite{iaea2026}. The swap's ratios fall well below the
   measured; the chart's deformation misses the light nuclides with a kind at six, those beside a closure, the doubly
   closed, the actinides and the subshell at forty. With its two fitted terms the chart reaches the IAEA's 2539
@@ -132,7 +139,7 @@ charges, the quarter turn of the thread, Pauli's antisymmetry, Born's rule and t
   same nuclides (section~5); within error, which is keV and less, it lies on 21 nuclides, a mean miss of 1.7 MeV, with
   five shapes left: the valley too steep, the closures, the cusp at $N = Z$, a slow
   wave with size, and the count across the valley. The gaps at the closures, the border against the drip line, and the
-  actinides' $E(4^+)/E(2^+)$ above the rigid rotor's are not reached; nor are the light elements' drip lines, the alpha energies of the heaviest chains and polonium's jump across $N = 126$ within $0.1$~MeV, nor NICER's radius of a pulsar~\cite{miller2019,riley2019} from a ball of the last nuclei.
+  actinides' $E(4^+)/E(2^+)$ above the rigid rotor's are not reached; nor are the light elements' drip lines, the alpha energies of the heaviest chains and polonium's jump across $N = 126$ within $0.1$~MeV, nor NICER's radius of a pulsar~\cite{miller2019,riley2019} from a ball of the last nuclei. Nor are Fermi's beta decay~\cite{fermi1934} with the neutron's lifetime, Gamow's alpha decay~\cite{gamow1928}, the nucleus's saturation~\cite{bethe1936}, hydrogen's 21~cm line, or Land\'e's and Stark's splittings reached.
 \item \emph{Compact stars} (9). Target: Sirius B's mass and radius~\cite{bond2017} on the package's white-dwarf curve; NICER's
   radii of two pulsars at their masses~\cite{miller2019,riley2019,miller2021,riley2021}; GW170817's tidal deformability of a
   star of $1.4$ suns~\cite{abbott2018}; SGR 1806-20's lowest oscillation, $18$~Hz~\cite{israel2005,watts2006}, as the

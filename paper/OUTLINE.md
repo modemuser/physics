@@ -606,6 +606,18 @@ which link order) and prints it in full in the sheets (below).
   from measured masses, the measured part's takeovers, APR's proton fraction).
 - Mirrors and the arrow of time (5, added 16 Dec, run 2718): `machine.test_cpt` (running back is CP run forward;
   a reversal that negates every charge; every meeting run back; the half turn on both pairs; T broken as much as CP).
+- Mirrors and the arrow of time (18 since 16 Dec, runs 2719-2721): `machine.test_arrow` (CPT for fusion, for passing; CP broken),
+  `machine.test_cpt_sweep` (CPT of annihilation, fusion, the places' merge and radiation, the holons' passing; radiation's
+  headings independent of the order of adding), `machine.test_one_arrow` (the counts symmetric about the start, a failed
+  prediction; Boltzmann's approach; the wall's count an area; Sakharov's eta_B).
+- Time translation, state and hidden choices (6, added 16 Dec, runs 2722, 2723): `machine.test_stateless` (the day as the
+  clock; fusion, the full hop and the world from their chronons; Noether's energy under every rule),
+  `machine.test_hidden_choices` (the orbits' numbering).
+- Established targets written in one pass (46, added 16 Dec), by module into groups: `established.test_est_generations` to
+  the mixing, `est_particles` to the strong force and collisions, `est_gravitation` to gravity beyond the vacuum,
+  `est_atomic_nuclear` to the nuclei; new groups: the gauge fields (`est_gauge`), quantum mechanics on the walk
+  (`est_quantum`), electromagnetism and light (`est_electromagnetism`), Lorentz invariance and its theorems
+  (`est_spacetime`, `est_matter`), thermodynamics (`est_thermodynamics`), the expanding universe (`est_cosmology`).
   (The counts above are of their day; the letter's section 6 and test_paper.LETTER_GROUPS hold the current ones.)
 
 The abstract names A (the quark masses), B (Cabibbo's angle) and E (the light nuclei) as not yet reached.

@@ -84,6 +84,7 @@ ALLOW_PHRASES_RE = re.compile(
     r"\bphysics\.misera\.org\b|"                                          # the site's address (since 14 Dec), on purpose
     r"\bThomas\s+precession\b|\bThomas\s*(?:-|‐|‑|–|—|--|---|\\textendash\s*|&ndash;|&#8211;)\s*(?:Wigner|Fermi)\b"
     r"|\bThomas(?:'s|’s)\s+rule\b"
+    r"|\bthomas(?:_|\\_)(?:\\allowbreak\{\})?precession\b"                # the test name test_target_H_165_thomas_precession
     ,
     re.I,
 )

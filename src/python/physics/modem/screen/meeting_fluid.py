@@ -256,7 +256,7 @@ def charge_conjugate(s: State) -> State:
 
 # --------------------------------------------------------------------------------------------- the meeting in a gas
 @lru_cache(maxsize=1)
-def _marginal_maps() -> dict[int, tuple[NDArray[np.int64], NDArray[np.int64], NDArray[np.int64], NDArray[np.int64]]]:
+def _marginal_maps() -> Mapping[int, tuple[NDArray[np.int64], NDArray[np.int64], NDArray[np.int64], NDArray[np.int64]]]:
     """Static (bb, ii, jj, flat_out) scatter indices for (T1 + T2) read by weight on each block size class."""
     out: dict[int, tuple[NDArray[np.int64], NDArray[np.int64], NDArray[np.int64], NDArray[np.int64]]] = {}
     for d, (idx, _) in _blocks().items():
@@ -312,7 +312,7 @@ def _is_weight_diagonal(s: NDArray[Any]) -> bool:
 
 
 @lru_cache(maxsize=1)
-def _weight_maps() -> dict[str, Any]:
+def _weight_maps() -> Mapping[str, Any]:
     """Static E8 weight-block maps separating pure-root classes (1, 2, 14) from Cartan-bearing ones (72, 304)."""
     blks = _blocks()
     d1, d2, d14, d72, d304 = sorted(blks)
@@ -378,7 +378,7 @@ def _weight_maps() -> dict[str, Any]:
 
 
 @lru_cache(maxsize=8)
-def _theta_blocks(theta: float) -> dict[str, Any]:
+def _theta_blocks(theta: float) -> Mapping[str, Any]:
     """Permuted theta-dependent slices of U(theta) on classes 14, 72, and 304."""
     wm = _weight_maps()
     u = _unitaries(float(theta))
@@ -408,7 +408,7 @@ def _theta_blocks(theta: float) -> dict[str, Any]:
     u72_pq = u72_all_q[:, r72:n72_p, :]
     u72_qq = u72_all_q[:, n72_p:, :]
 
-    return {
+    return freeze({
         "k14_diag": a14 + b14 - 2 * c14,
         "k14_sum": 2 * c14,
         "u72_all_r": u72_all_r, "prob72_all_r": np.abs(u72_all_r) ** 2,
@@ -424,7 +424,7 @@ def _theta_blocks(theta: float) -> dict[str, Any]:
         "u304_rc": u304_rc, "u304_rc_c": u304_rc.conj(),
         "u304_cr": u304_cr, "u304_cr_ct": u304_cr.conj().T,
         "u304_cc": u304_cc, "u304_cc_ct": u304_cc.conj().T,
-    }
+    })
 
 
 def _bilinear_weight_diag_parts(

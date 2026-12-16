@@ -691,6 +691,7 @@ SERIES_COLUMNS: tuple[tuple[str, str, str], ...] = (
     ("Coxeter", "Coxeter", "the n reflections in turn"),
     ("numbers", "numbers", "the kind that first enters"),
     ("lives here", "lives here", "things and layers of the other sheets"),
+    ("seen as", "seen as", "crystal, quasicrystal, fluid"),
 )
 SERIES_GROUPS: tuple[tuple[str, tuple[int, ...]], ...] = (
     ("below the holon", (0, 1, 2, 3, 4, 5, 6, 7)),
@@ -708,6 +709,7 @@ CLOCKS = _SO + "test_the_clocks_bring_their_numbers"
 HOLON_NUMBERS = _SO + "test_the_holon_counts_whole_numbers_and_fractions"
 PROJ_NUMBERS = _SO + "test_the_projection_brings_pi_and_logarithms"
 NAMED = F + "labels.STOREYS"
+_BR = T + "machine/test_bracket.py::"
 
 
 def _stretch(n: int) -> str:
@@ -724,6 +726,7 @@ def _lorentz(n: int, clocks: str, name: str | None = None) -> dict:
         "Coxeter": (_stretch(n) + (rf"; clocks {clocks}" if clocks else ""), COX),
         "numbers": (rf"a Salem number of degree \fn{{e8.series.salem_degree({n})}}", COX),
         "lives here": None,
+        "seen as": None,
     }
 
 
@@ -735,6 +738,7 @@ SERIES: dict[int, dict] = {
         "Coxeter": None,
         "numbers": (r"$1$: $\det=|W|=1$", HOLON_NUMBERS),
         "lives here": None,
+        "seen as": None,
     },
     1: {
         "name": ("the chronon", NAMED),
@@ -744,6 +748,7 @@ SERIES: dict[int, dict] = {
         "numbers": (r"whole numbers: the clock $-1$, $\Phi_2$", CLOCKS),
         "lives here": (r"the chronon: a root and its opposite", ROOTS_N),
        
+        "seen as": None,
     },
     2: {
         "name": ("the latch", NAMED),
@@ -752,6 +757,7 @@ SERIES: dict[int, dict] = {
         "Coxeter": (r"order $2$: $(x+1)^2$", COX),
         "numbers": (r"nothing new", CLOCKS),
         "lives here": None,
+        "seen as": None,
     },
     3: {
         "name": ("the triangle", NAMED),
@@ -760,6 +766,7 @@ SERIES: dict[int, dict] = {
         "Coxeter": (r"order $6$: $\Phi_2\Phi_3$", COX),
         "numbers": (r"fractions and $\sqrt{-3}$: $\cos\frac{2\pi}{3}=-\frac12$", CLOCKS),
         "lives here": None,
+        "seen as": None,
     },
     4: {
         "name": ("the hub", NAMED),
@@ -768,6 +775,7 @@ SERIES: dict[int, dict] = {
         "Coxeter": (r"$h=5$: $\Phi_5$", COX),
         "numbers": (r"$\sqrt5$, $\phi$: $2\cos\frac{2\pi}{5}=\phi-1$", CLOCKS),
         "lives here": None,
+        "seen as": None,
     },
     5: {
         "name": ("the four", NAMED),
@@ -776,6 +784,7 @@ SERIES: dict[int, dict] = {
         "Coxeter": (r"$h=8$: $\Phi_2\Phi_8$", COX),
         "numbers": (r"$\sqrt2$", CLOCKS),
         "lives here": None,
+        "seen as": None,
     },
     6: {
         "name": ("the sixteen", NAMED),
@@ -784,6 +793,7 @@ SERIES: dict[int, dict] = {
         "Coxeter": (r"$h=12$: $\Phi_3\Phi_{12}$", COX),
         "numbers": (r"$\sqrt3$", CLOCKS),
         "lives here": None,
+        "seen as": None,
     },
     7: {
         "name": ("the families", NAMED),
@@ -792,6 +802,7 @@ SERIES: dict[int, dict] = {
         "Coxeter": (r"$h=\fn{e8.series.coxeter_order(7)}$: $\Phi_2\Phi_{18}$", COX),
         "numbers": (r"a cubic: $\mathbb{Q}(\cos\frac{\pi}{9})$ of degree 3", CLOCKS),
         "lives here": None,
+        "seen as": None,
     },
     8: {
         "name": ("the holon", NAMED),
@@ -801,6 +812,9 @@ SERIES: dict[int, dict] = {
         "numbers": (r"sides whole, $u$ fractions (denominators 3, 5, 19); clock $\mathbb{Q}(\zeta_{30})\ni\sqrt5,\sqrt{-3}$, "
                     r"$\not\ni\sqrt3$: nothing new", HOLON_NUMBERS),
         "lives here": (r"one holon: chronon, quark, electron, nucleon, nucleus (one root each)", ONE_ROOT),
+        "seen as": (r"a crystal: the tick an integer symmetry of its lattice, of order $h$, allowed from "
+                    r"$\psi(h)=\fn{e8.bracket.crystallographic_psi(30)}$ dimensions; each holon touches "
+                    r"$\fn{e8.series.root_count(8)}$", _BR + "test_the_tick_is_a_symmetry_of_e8s_crystal_allowed_in_eight_dimensions"),
     },
     9: {
         "name": ("the stack (the modem)", NAMED),
@@ -810,6 +824,8 @@ SERIES: dict[int, dict] = {
         "numbers": (r"$\pi$ and logarithms: $\theta=\arcsin u$, light at $\frac{\pi}{2}$; "
                     r"$\eta=\frac12\ln\frac{1+u}{1-u}$: the reals", PROJ_NUMBERS),
         "lives here": (r"the waves: steady $+$ clocks 2, 3, 5 of ranks 1, 2, 4", COX),
+        "seen as": (r"a quasicrystal on the screen: a fifth of a turn, which no lattice in a plane has; "
+                    r"ordered, never periodic", _BR + "test_e8_on_its_golden_half_is_elser_and_sloanes_quasicrystal"),
     },
     10: _lorentz(10, "", "the web") | {
         "form": (r"$\det=-1$: unimodular, Lorentzian $(9,1)$", FORM),
@@ -817,7 +833,8 @@ SERIES: dict[int, dict] = {
     11: _lorentz(11, r"$\Phi_2$"),
     12: _lorentz(12, r"$\Phi_3$", "space-time") | {
         "form": (r"$\det=-3$; $(11,1)$; the complement of $E_8$ $(3,1)$", FORM),
-        "lives here": (r"the screen: four null links, $(3,1)$; the lens: depth $y=k\ln\lambda_{12}$", _SO + "test_what_lives_at_e12")},
+        "lives here": (r"the screen: four null links, $(3,1)$; the lens: depth $y=k\ln\lambda_{12}$", _SO + "test_what_lives_at_e12"),
+        "seen as": (r"a fluid to the observer: the far view the same in every direction", _BR + "test_the_screens_far_view_is_isotropic_for_tensors_of_rank_two_and_four")},
     13: _lorentz(13, r"$\Phi_2\Phi_8$"),
     14: _lorentz(14, r"$\Phi_5$"),
     15: _lorentz(15, r"$\Phi_2\Phi_3$"),
@@ -1230,8 +1247,8 @@ def render_big() -> str:
     return fill("\n".join(head + out + [r"\end{tabular}", r"\end{document}"]) + "\n")
 
 def _series_table() -> list[str]:
-    widths = {"name": "2.5cm", "form": "4.6cm", "roots": "4.3cm", "Coxeter": "5.2cm", "numbers": "6.4cm",
-              "lives here": "5.8cm"}
+    widths = {"name": "2.5cm", "form": "4.0cm", "roots": "3.8cm", "Coxeter": "4.8cm", "numbers": "5.6cm",
+              "lives here": "5.2cm", "seen as": "3.8cm"}
     cols = [c[0] for c in SERIES_COLUMNS]
     spec = ">{\\bfseries}p{1.0cm}|" + "|".join(f">{{\\raggedright\\arraybackslash}}p{{{widths[c]}}}" for c in cols)
     out = [r"\begin{tabular}{" + spec + "}",

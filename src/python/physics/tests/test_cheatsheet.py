@@ -34,6 +34,20 @@ def test_every_cell_points_at_a_test_or_a_function() -> None:
                 assert hasattr(importlib.import_module("physics." + mod), name), src
 
 
+def test_the_series_says_crystal_quasicrystal_fluid() -> None:
+    """16 Dec: "a crystal in E8, a quasi-crystal in E9, and some kind of fluid thing in observer space ... it can go
+    into the table". A column "seen as": E8 a crystal (the tick an integer symmetry of order 30 of its lattice, allowed
+    in eight dimensions), E9 a quasicrystal (the screen's fifth of a turn, which no lattice in a plane has; Elser and
+    Sloane), E12 a fluid (the far view isotropic, Hermann); each cell points at run 2727's test."""
+    assert "seen as" in {c[0] for c in C.SERIES_COLUMNS}
+    want = {8: ("crystal", "test_the_tick_is_a_symmetry_of_e8s_crystal_allowed_in_eight_dimensions"),
+            9: ("quasicrystal", "test_e8_on_its_golden_half_is_elser_and_sloanes_quasicrystal"),
+            12: ("fluid", "test_the_screens_far_view_is_isotropic_for_tensors_of_rank_two_and_four")}
+    for n, (word, test) in want.items():
+        tex, src = C.SERIES[n]["seen as"]
+        assert word in tex and src.endswith("machine/test_bracket.py::" + test), (n, tex, src)
+
+
 def test_the_concepts_come_in_groups_with_conjugates_in_line() -> None:
     """The concept rows are drawn in groups (ROW_GROUPS), each row once, in the dict's order: light; where and when
     (time, distance, velocity); how much (energy, momentum, mass), so that time and energy, distance and momentum stand

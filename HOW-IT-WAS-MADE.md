@@ -134,6 +134,14 @@ not tuning numbers but building it well enough that it gives them. Some of it su
 in the picture, but the mathematics kept pointing at them, and their overlap gives a share of dark matter close to the
 one we measure.
 
+Five or six weeks in, the picture is as simple as the one I started with. Ticks make chronons; 240 chronons make one
+holon, one E8; and that is all the machine does. Everything else happens at the modem, where what is counted becomes
+what is measured, and seen through it, what comes out looks like physics. I could not have built any of it alone. The
+thousands of people who worked out the laws and measured the numbers are the puzzle pieces, and without such good
+coverage of the pieces there would have been nothing to fit together. In places they did not quite fit in standard
+physics. We did not change the pieces; we tilted our view until they did. Where they still do not fit, the code says
+so: every gap is a failing test with its target written on it.
+
 ## Built like a software project
 
 Proofs were one check. The others came from my trade. For fifteen years I have built software, and I treated this as a

@@ -99,7 +99,10 @@ def compute() -> dict:
     mach_roots = []
     for rt in roots:
         E, Q = tick.counts(rt)
-        mach_roots.append({"root": list(rt), "bits": list(tick.bits(rt)), "E": E, "Q": Q, "f": tick.day_sum(rt)})
+        g = tick.bits(rt)
+        rings_of = {str(q): [str(v) for v in TS.word_carrier(g, q)[:q]] for q in (2, 3, 5)}
+        mach_roots.append({"root": list(rt), "bits": list(g), "E": E, "Q": Q, "f": tick.day_sum(rt),
+                           "rings": rings_of})
 
     by_class: dict[tuple[int, int], list[int]] = {}
     for i, r in enumerate(mach_roots):
@@ -154,7 +157,7 @@ def compute() -> dict:
     for u in (u_read, Fraction(1, 3), Fraction(-3, 5)):
         ident.append({"u": str(u), "theta": _r(P.theta_of_u(float(u))), "phi": _r(P.phi_of_u(float(u)))})
     return {
-        "machine": {"day": tick.DAY, "tick_order": int(tick.tick_order()), "rings": rings, "roots": mach_roots,
+        "machine": {"day": tick.DAY, "tick_order": int(tick.tick_order()), "rings_meet": math.lcm(2, 3, 5), "rings": rings, "roots": mach_roots,
                     "coxeter_rings": sorted(len(o) for o in orbits(lattice.coxeter_element()))},
         "grid": grid,
         "multiplets": [{"name": k, "roots": v} for k, v in sorted(multiplets.items(), key=lambda kv: (-len(kv[1]), kv[0]))],
@@ -183,7 +186,7 @@ def render(d: dict) -> str:
     m, mo, st = d["machine"], d["modem"], d["spacetime"]
     ring_lengths = sorted({len(r) for r in m["rings"]})
     words = {k: sw(k) for k in ("mp.play", "mp.pause", "mp.bits", "mp.empty", "mp.carrying", "mp.steady",
-                                "mp.time", "mp.place", "mp.stage")}
+                                "mp.time", "mp.place", "mp.stage", "mp.day_closes")}
     opts = "".join(
         f"<option value='{i}'>{html.escape(f['name'])} · E={f['E']}, Q={f['Q']}</option>"
         for i, f in enumerate(d["featured"]))
@@ -227,14 +230,17 @@ def render(d: dict) -> str:
     <h2>1 · {sw_html('mp.machine_h')} <span class='mp-where'>E<sub>8</sub></span></h2>
     <p>{sw_html('mp.machine_p1', n_roots=len(m['roots']), day=m['day'], e8='E8', nine=9)}
        {sw_html('mp.machine_p2', n_cox=len(m['coxeter_rings']), day=m['day'], n_rings=len(m['rings']), ring_lengths=_fmt_list(ring_lengths))}</p>
-    <p class='mp-formula'>w = s<sub>0</sub>s<sub>1</sub>…s<sub>8</sub>, &nbsp; w<sup>{m['tick_order']}</sup> = 1, &nbsp;
-       g<sub>t</sub>(α) = ⟨w<sup>t</sup>α, θ⟩ ∈ {{0, ±1, ±2}} &nbsp; {_claim('bits')}</p>
+    <p>{sw_html('mp.rings_p', a=2, b=3, c=5, day=m['rings_meet'])}</p>
+    <p class='mp-formula'>g<sub>t</sub>(α) = ⟨w<sup>t</sup>α, θ⟩ = f/{m['day']} + c<sub>2</sub>(t mod 2) + c<sub>3</sub>(t mod 3)
+       + c<sub>5</sub>(t mod 5), &nbsp; w<sup>{m['tick_order']}</sup> = 1 &nbsp; {_claim('bits')} {_claim('parts')}</p>
     <div class='mp-ctls'>{play('machine')}
       <label class='mp-ctl'>{sw_html('mp.speed')} <input type='range' id='mp-speed' min='1' max='12' value='3'></label>
       <label class='mp-ctl'>{sw_html('mp.particle')} <select id='mp-multiplet'>{mults}</select></label>
       <span class='mp-read' id='mp-read-machine'></span></div>
-    <canvas id='mp-machine' class='mp-canvas mp-console'></canvas>
+    <canvas id='mp-rings' class='mp-canvas mp-rings'></canvas>
     <canvas id='mp-strip' class='mp-strip'></canvas>
+    <p>{sw_html('mp.console_p', n_roots=len(m['roots']))}</p>
+    <canvas id='mp-machine' class='mp-canvas mp-console'></canvas>
     <p>{sw_html('mp.machine_p3')}
        {sw_html('mp.machine_p4', n_classes=len(d['classes']))}
        {_claim('classes')}</p>

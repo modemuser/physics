@@ -20,7 +20,7 @@
   const bitCol = (g, C) => g === 0 ? C.e : (Math.abs(g) === 2 ? C.b2 : C.b);
 
   // ---------- layer 1: the machine, a console: E8's 240 roots in eight rings of thirty, each blinking its bit ----------
-  st.mult = 0;
+  st.mult = 0; st.root = D.multiplets[0].roots[0];
   function drawMachine() {
     const C = COL(), cv = document.getElementById("mp-machine"), [x, w, h] = fit(cv), G = D.grid, t = st.t % DAY;
     const mu = D.multiplets[st.mult], on = new Set(mu.roots), cw = w / 30, ch = h / G.length, r = Math.min(cw, ch) * 0.36;
@@ -34,24 +34,51 @@
     }));
     cv.onclick = (e) => {
       const b = cv.getBoundingClientRect(), j = Math.floor((e.clientX - b.left) / cw), i = Math.floor((e.clientY - b.top) / ch);
-      if (G[i] && G[i][j] !== undefined) { const ri = G[i][j]; st.mult = D.multiplets.findIndex((m) => m.roots.includes(ri)); document.getElementById("mp-multiplet").value = String(st.mult); drawMachine(); }
+      if (G[i] && G[i][j] !== undefined) { const ri = G[i][j]; st.root = ri; st.mult = D.multiplets.findIndex((m) => m.roots.includes(ri)); document.getElementById("mp-multiplet").value = String(st.mult); drawMachine(); }
     };
-    // the particle being built: each of its roots' thirty bits, filled tick by tick
-    const sc = document.getElementById("mp-strip"), rows = mu.roots.length, rh = Math.max(6, Math.min(16, 300 / rows));
-    sc.style.height = (rows * rh + 22) + "px";
-    const [y, w2] = fit(sc), cell = w2 / DAY;
-    let E = 0, Q = 0;
-    mu.roots.forEach((ri, k) => {
-      M.roots[ri].bits.forEach((g, tt) => {
-        y.fillStyle = bitCol(g, C); y.globalAlpha = tt <= t ? (g === 0 ? 0.3 : 1) : 0.07;
-        y.fillRect(tt * cell + 1, k * rh + 1, cell - 2, rh - 2); y.globalAlpha = 1;
-        if (tt <= t) { if (g === 0) E++; else Q++; }
+    document.getElementById("mp-read-machine").textContent = mu.name + " · " + mu.roots.length + " · t = " + t;
+    drawRings();
+  }
+
+  // the three rings: carriers of 2, 3 and 5 places; in the overlap they and the steady part make the bit
+  function drawRings() {
+    const C = COL(), [x, w, h] = fit(document.getElementById("mp-rings")), r = M.roots[st.root], t = st.t % DAY;
+    const R = Math.min(h * 0.25, w * 0.16), cx = w / 2, cy = h * 0.48, off = R * 0.6;
+    const rings = [[2, C.c2, -Math.PI / 2 - 2.1], [3, C.c3, -Math.PI / 2 + 2.1], [5, C.c5, -Math.PI / 2]];
+    const centre = (ang) => [cx + off * Math.cos(ang + Math.PI), cy + off * Math.sin(ang + Math.PI) + R * 0.08];
+    const vmax = Math.max(1e-9, ...[2, 3, 5].flatMap((q) => r.rings[String(q)].map((v) => Math.abs(frac(v)))));
+    rings.forEach(([q, col, ang]) => {
+      const [ox, oy] = centre(ang), vals = r.rings[String(q)], k = t % q;
+      x.globalAlpha = 0.08; x.fillStyle = col; x.beginPath(); x.arc(ox, oy, R, 0, 7); x.fill(); x.globalAlpha = 1;
+      x.strokeStyle = col; x.lineWidth = 2; x.beginPath(); x.arc(ox, oy, R, 0, 7); x.stroke();
+      // the places sit on the outer half of the ring, the pointer steps one place a tick
+      vals.forEach((v, i) => {
+        const a = ang + Math.PI + (i - (q - 1) / 2) * (q === 2 ? 0.9 : q === 3 ? 0.7 : 0.45), px = ox + R * Math.cos(a), py = oy + R * Math.sin(a);
+        const fv = frac(v), rad = 6 + 12 * Math.abs(fv) / vmax;
+        x.beginPath(); x.arc(px, py, rad, 0, 7); x.fillStyle = fv > 0 ? C.b : (fv < 0 ? C.e : C.line);
+        x.globalAlpha = i === k ? 1 : 0.35; x.fill(); x.globalAlpha = 1;
+        if (i === k) { x.strokeStyle = C.fg; x.lineWidth = 2.5; x.stroke(); x.beginPath(); x.moveTo(ox, oy); x.lineTo(px, py); x.strokeStyle = col; x.lineWidth = 2; x.stroke(); }
+        x.fillStyle = C.fg; x.font = "11px sans-serif"; x.textAlign = "center";
+        x.fillText(v, px + (rad + 12) * Math.cos(a), py + (rad + 12) * Math.sin(a) + 4);
       });
+      x.fillStyle = col; x.font = "bold 13px sans-serif"; x.textAlign = "center";
+      x.fillText("c" + q + " · t mod " + q + " = " + k, ox + (R + 52) * Math.cos(ang + Math.PI + (q === 5 ? 0.9 : 0)), oy + (R + 52) * Math.sin(ang + Math.PI + (q === 5 ? 0.9 : 0)) + 4);
     });
-    y.strokeStyle = C.fg; y.lineWidth = 2; y.strokeRect(t * cell + 0.5, 0.5, cell - 1, rows * rh);
-    y.fillStyle = C.fg; y.font = "11px sans-serif"; y.textAlign = "left"; y.fillText("t = " + t + " / " + DAY, 2, rows * rh + 16);
-    document.getElementById("mp-read-machine").textContent =
-      mu.name + " · " + rows + " · t = " + t + " · " + WD["mp.empty"] + " " + E + ", " + WD["mp.carrying"] + " " + Q;
+    // the overlap: the bit
+    const g = r.bits[t], parts = [String(r.f) + "/" + DAY].concat([2, 3, 5].map((q) => r.rings[String(q)][t % q]));
+    x.fillStyle = bitCol(g, C); x.font = "bold " + Math.round(R * 0.42) + "px sans-serif"; x.textAlign = "center";
+    x.fillText(g > 0 ? "+" + g : String(g), cx, cy + R * 0.05);
+    x.fillStyle = C.fg; x.font = "11px sans-serif";
+    x.fillText("g = " + parts.join(" + ").replace(/\+ -/g, "− "), cx, cy + R * 0.3);
+    if (t === 0) { x.fillStyle = C.c2; x.font = "bold 13px sans-serif"; x.fillText(WD["mp.day_closes"] + " · w³⁰ = 1", cx, h - 10); }
+    // the day's strip: the bits so far
+    const [y, w2, h2] = fit(document.getElementById("mp-strip")), cell = w2 / DAY;
+    r.bits.forEach((gg, tt) => {
+      y.fillStyle = bitCol(gg, C); y.globalAlpha = tt <= t ? (gg === 0 ? 0.35 : 1) : 0.08;
+      y.fillRect(tt * cell + 1, 4, cell - 2, h2 - 24); y.globalAlpha = 1;
+      if (tt <= t) { y.fillStyle = C.fg; y.font = "11px sans-serif"; y.textAlign = "center"; y.fillText(gg > 0 ? "+" + gg : String(gg), tt * cell + cell / 2, h2 - 6); }
+    });
+    y.strokeStyle = C.fg; y.lineWidth = 2; y.strokeRect(t * cell + 0.5, 2, cell - 1, h2 - 20);
   }
 
   // ---------- layer 2: the modem (the coil bends into a ring on the sphere, the sphere unrolls into the chart) ----------
@@ -207,7 +234,7 @@
   document.querySelectorAll(".mp-play").forEach((el) => el.addEventListener("click", () => {
     const L = el.dataset.layer; st.run[L] = !st.run[L]; el.textContent = st.run[L] ? WD["mp.pause"] : WD["mp.play"];
   }));
-  document.getElementById("mp-multiplet").addEventListener("change", (e) => { st.mult = +e.target.value; drawMachine(); });
+  document.getElementById("mp-multiplet").addEventListener("change", (e) => { st.mult = +e.target.value; st.root = D.multiplets[st.mult].roots[0]; drawMachine(); });
   const speed = document.getElementById("mp-speed");
   const stage = document.getElementById("mp-stage");
   stage.addEventListener("input", () => { st.stage = +stage.value / 1000; st.run.modem = false; document.querySelector(".mp-play[data-layer='modem']").textContent = WD["mp.play"]; drawModem(); });

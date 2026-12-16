@@ -10,6 +10,9 @@ Every number the page shows is the package's, recomputed here:
   (d) space-time: the four null links of E12 (Gram 1 - J, signature (3, 1)) and each chronon's place over a year;
   (f) the console: the grid is 240 = 8 x 30 (E8's Coxeter element's rings, each in its order), and every particle one
       can click is a multiplet of the dictionary (physics.math.kind), its roots exactly the dictionary's;
+  (h) the three rings: for every root, the carriers 2, 3, 5 of its day's word (tick_sides.word_carrier) as rings of
+      2, 3 and 5 places; each ring's values repeat with its period; f/30 + c2(t mod 2) + c3(t mod 3) + c5(t mod 5) = g_t
+      exactly at every tick; the three pointers stand at their start together only at t = 0 mod 30;
   (g) today's words: the page passes check_forbidden's tokens and the retired names of test_layout_names, carries no
       old-map record id, and every claims/ link names a record of registry/results/;
   (e) the page: three layers in the order machine, modem, spacetime; at most 4 buttons or inputs a layer;
@@ -102,6 +105,27 @@ def check_console(d: dict) -> None:
         want = sorted(i for i, r in enumerate(ROOTS) if particles.particle(r).name == mu["name"])
         assert sorted(mu["roots"]) == want, mu["name"]
         assert {tuple(ROOTS[i]) for i in mu["roots"]} == {tuple(p.root) for p in particles.of(mu["name"])}, mu["name"]
+
+
+def check_rings(d: dict, page: str) -> None:
+    from math import lcm
+    for i, rt in enumerate(ROOTS):
+        r = d["machine"]["roots"][i]
+        g = tick.bits(tuple(rt))
+        rings = {q: [Fraction(v) for v in r["rings"][str(q)]] for q in (2, 3, 5)}
+        for q in (2, 3, 5):
+            full = TS.word_carrier(g, q)
+            assert len(rings[q]) == q
+            assert all(full[t] == rings[q][t % q] for t in range(30)), (i, q)      # the ring repeats with its period
+        for q in (6, 10, 15, 30):
+            assert not any(TS.word_carrier(g, q))
+        assert Fraction(r["f"], 30) == TS.word_carrier(g, 1)[0]
+        for t in range(30):
+            assert Fraction(r["f"], 30) + rings[2][t % 2] + rings[3][t % 3] + rings[5][t % 5] == g[t], (i, t)
+    together = [t for t in range(1, 121) if (t % 2, t % 3, t % 5) == (0, 0, 0)]
+    assert together == [30, 60, 90, 120] and d["machine"]["rings_meet"] == lcm(2, 3, 5) == tick.tick_order()
+    body = re.search(r"<section[^>]*id='layer-machine'.*?</section>", page, re.S).group(0)
+    assert re.findall(r"<canvas id='([^']+)'", body)[0] == "mp-rings", "the three rings come first"
 
 
 def check_words(page: str) -> None:
@@ -204,7 +228,8 @@ def main() -> int:
     for name, fn in (("machine", lambda: check_machine(d)), ("modem", lambda: check_modem(d)),
                      ("projection", lambda: check_projection(d)), ("spacetime", lambda: check_spacetime(d)),
                      ("page", lambda: check_page(page)),
-                     ("console", lambda: check_console(d)), ("words", lambda: check_words(page))):
+                     ("console", lambda: check_console(d)), ("words", lambda: check_words(page)),
+                     ("rings", lambda: check_rings(d, page))):
         try:
             fn()
             print(f"PASS {name}")

@@ -1,8 +1,10 @@
-"""Draw the cube of physics as a hypercube (tesseract) over the four axes, into sheets/hypercube.html.
+"""Draw the cube of physics as a hypercube (tesseract) over the four axes, into site/hypercube/index.html.
 
-    cd src/python && PYTHONPATH=. python ../../tools/hypercube.py
+    python tools/hypercube.py [--site site]
 
-One self-contained page (inline script and style, no network). Every coordinate comes from the package:
+write(path) produces one self-contained page (inline script and style, no network); build_site(site_dir) wraps it
+with the site navigation bar and theme toggle into <site_dir>/hypercube/index.html. Every coordinate comes from the
+package:
   * corners (+-1, +-1, +-1, +-1): the corners (+-1/2)^4, doubled, two classes of triality (si.shortest_classes);
   * axes, doubled, at +-2 e_i (si.shortest_classes, class "axes"): with the corners the 24 vertices of a 24-cell,
     the apexes of the caps over the tesseract's eight cubic cells (the axes themselves, length one, are the cells'
@@ -18,8 +20,11 @@ nonzero exponent positive (as cube.positive_roots_filled), so a law and its inve
 """
 from __future__ import annotations
 
+import argparse
+import html
 import json
 import pathlib
+import re
 import sys
 from fractions import Fraction
 from itertools import product
@@ -31,7 +36,7 @@ from physics.observer.sheets import cheatsheet
 from physics.math import cube
 from physics.observer import si      # noqa: E402
 
-OUT = ROOT / "sheets" / "hypercube.html"
+OUT = ROOT / "site" / "hypercube" / "index.html"
 AXIS_SYMBOL = {"T": "T", "L": "L", "M": "M", "Theta": "Θ"}
 CONST_SYMBOL = {"hbar": "ħ", "G": "G", "k_B": "k_B", "c": "c"}
 LAW_DISPLAY = {"Schroedinger": "Schrödinger", "Ampere": "Ampère", "alpha_G": "α_G"}
@@ -204,6 +209,43 @@ def write(path: pathlib.Path = OUT) -> pathlib.Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(render(data()), encoding="utf-8")
     return path
+
+
+def _follow_site_theme(raw: str) -> str:
+    """A page whose palette follows only the system theme (@media (prefers-color-scheme: dark) { :root { ... } }) made
+    to follow the site's theme button as well: data-theme on <html> wins over the system."""
+    m = re.search(r"@media \(prefers-color-scheme: dark\) \{\s*:root \{(.*?)\}\s*\}", raw, re.S)
+    if not m:
+        return raw
+    dark = m.group(1)
+    rule = ("@media (prefers-color-scheme: dark) {\n  :root:not([data-theme=\"light\"]) {" + dark + "}\n}\n"
+            ":root[data-theme=\"dark\"] {" + dark + "}")
+    return raw[:m.start()] + rule + raw[m.end():]
+
+
+def render_site(d: dict) -> str:
+    tools_dir = str(pathlib.Path(__file__).resolve().parent)
+    if tools_dir not in sys.path:
+        sys.path.insert(0, tools_dir)
+    from site_common import SITE_TITLE, insert_site_nav, section_line  # noqa: E402
+
+    raw = render(d)
+    if SITE_TITLE not in raw:
+        raw = re.sub(
+            r"<title>(.*?)</title>",
+            lambda m: f"<title>{m.group(1)} — {html.escape(SITE_TITLE)}</title>",
+            raw,
+            count=1,
+        )
+    subbar = section_line("tools", "hypercube", prefix="../")
+    return insert_site_nav(_follow_site_theme(raw), active="tools", prefix="../", subbar=subbar)
+
+
+def build_site(site_dir: pathlib.Path | str = ROOT / "site", d: dict | None = None) -> pathlib.Path:
+    out = pathlib.Path(site_dir) / "hypercube" / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(render_site(data() if d is None else d), encoding="utf-8")
+    return out
 
 
 TEMPLATE = r"""<!DOCTYPE html>
@@ -518,8 +560,20 @@ requestAnimationFrame(tick);
 """
 
 
-if __name__ == "__main__":
-    p = write()
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--site", default=str(ROOT / "site"), help="Site output root (writes <site>/hypercube/index.html)")
+    a = ap.parse_args(argv)
     d = data()
-    print(f"wrote {p.relative_to(ROOT)}: " + ", ".join(f"{k} {v}" for k, v in d["counts"].items())
+    p = build_site(a.site, d)
+    try:
+        rel = p.resolve().relative_to(ROOT.resolve())
+    except ValueError:
+        rel = p
+    print(f"wrote {rel}: " + ", ".join(f"{k} {v}" for k, v in d["counts"].items())
           + f", edges {len(d['edges'])}, caps {len(d['caps'])}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

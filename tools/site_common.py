@@ -775,10 +775,24 @@ ol.result-list, ol.method-list {
   border-left: 3px solid var(--ok);
   padding: 0.8rem 0 0.4rem 1rem;
   min-width: 0;
+  scroll-margin-top: calc(var(--sn-h) + var(--sn2-h) + 1rem);
 }
 .pdg-row-off { border-left-color: var(--warn); }
 .pdg-row-part { border-left-color: var(--acc); }
 .pdg-row-open { border-left-color: var(--sb-notyet-stroke); }
+.pdg-row.is-open,
+.pdg-row[data-open="true"],
+.pdg-row:target {
+  background: var(--panel);
+  border-top-color: var(--acc);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-left-width: 5px;
+  padding-right: 1rem;
+  padding-bottom: 0.65rem;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--acc) 35%, transparent);
+  border-radius: 3px;
+}
 .pdg-head { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; flex-wrap: wrap; }
 .pdg-name { font: 700 1.05rem/1.35 var(--font-head); min-width: 0; overflow-wrap: anywhere; }
 .pdg-nums {
@@ -1612,16 +1626,15 @@ SITE_SECTIONS = (
         ("method", sw("nav.method"), "method.html"),
         ("proofs", sw("nav.proofs"), "proofs.html"),
         ("progress", sw("nav.progress"), "progress.html"),
-        ("made", sw("nav.how_made"), "how-it-was-made.html"),
     )),
-    ("tools", sw("nav.tools"), "sheets/index.html", (
+    ("tools", sw("nav.tools"), "holodeck/index.html", (
+        ("holodeck", sw("nav.holodeck"), "holodeck/index.html"),
+        ("hypercube", sw("nav.hypercube"), "hypercube/index.html"),
+        ("feynman", sw("nav.feynman"), "feynman.html"),
         ("tables", sw("nav.tables"), "sheets/index.html"),
         ("one-page-table", sw("nav.one_page_table"), "sheets/cheatsheet-big.html"),
         ("by-subject", sw("nav.by_subject"), "sheets/cheatsheet.html"),
         ("machine-view", sw("nav.machine_view"), "sheets/cheatsheet-unskewed.html"),
-        ("feynman", sw("nav.feynman"), "feynman.html"),
-        ("holodeck", sw("nav.holodeck"), "holodeck/index.html"),
-        ("two-stars", sw("nav.two_stars"), "two_stars.html"),
     )),
     ("status", sw("nav.status"), "status/index.html", (
         ("status-index", "Overview", "status/index.html"),
@@ -1634,11 +1647,12 @@ SITE_SECTIONS = (
         ("observations", "Observations", "status/observations.html"),
     )),
     ("claims", sw("nav.claims"), "claims/index.html", ()),
+    ("about", sw("nav.about"), "how-it-was-made.html", ()),
 )
 
 # The menu's items, in order: (key, label, address from the site's root). Derived from SITE_HOME and SITE_SECTIONS.
 SITE_NAV_ITEMS = (SITE_HOME,) + tuple((k, lab, href) for k, lab, href, _pages in SITE_SECTIONS)
-SITE_NAV_EXTERNAL: tuple[tuple[str, str, str], ...] = ()   # no link leaves the site from the top bar (rule 11)
+SITE_NAV_EXTERNAL = (("repo", "GitHub", REPO_URL),)
 
 # Externally cited permanent addresses: (site-relative address with optional #anchor, who cites it).
 # Never rename, move, or remove a cited address or its anchor (checked by tools/check_site_nav.py).
@@ -1650,15 +1664,15 @@ CITED_ADDRESSES: tuple[tuple[str, str], ...] = (
 # Which menu item a page belongs to, by its address in site/ (first match wins).
 _SECTION_RULES = (
     ("claims/", "claims"), ("sheets/nist.html", "status"), ("sheets/", "tools"), ("status/", "status"),
-    ("holodeck/", "tools"), ("sims/", "tools"),
+    ("holodeck/", "tools"), ("hypercube/", "tools"), ("sims/", "tools"),
     ("paper/", "read"), ("s/", "read"), ("book/", "read"),
     ("index.html", "home"),
     ("note.html", "read"), ("letter.html", "read"), ("article.html", "read"), ("article-illustrated.html", "read"),
     ("book.html", "read"), ("questions.html", "read"), ("answers.html", "read"),
-    ("method.html", "method"), ("how-it-was-made.html", "method"),
+    ("method.html", "method"), ("how-it-was-made.html", "about"),
     ("progress.html", "method"), ("proofs.html", "method"), ("proofs-old.html", "method"),
     ("one-map.html", "method"), ("crystal.html", "method"), ("crystal-old.html", "method"),
-    ("feynman.html", "tools"), ("two_stars.html", "tools"),
+    ("feynman.html", "tools"),
 )
 
 
@@ -1980,7 +1994,7 @@ GH_ICON_SVG = (
 
 def site_nav(active: str = "", prefix: str = "") -> str:
     """The one site menu: a full-width bar with SITE_NAV_ITEMS in their order, the item of the page's section marked
-    with aria-current (still a link), and the theme button (no external link: the repository is in the footer). prefix is '../' once per folder below site/."""
+    with aria-current (still a link), GitHub, and the theme button. prefix is '../' once per folder below site/."""
     parts = []
     for key, label, href in SITE_NAV_ITEMS:
         cls = " class='home'" if key == "home" else ""

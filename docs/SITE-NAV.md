@@ -3,14 +3,14 @@
 One structure for the whole site, so menus never shift between pages.
 
 1. **Two levels, never three.** Level 1 is the top bar (`<header class='sitebar'><nav class='sitenav' aria-label='Site'>`), identical on every page. Level 2 is a real second bar (`<div class='subbar'><div class='subbar-in'><p class='subnav'>`) directly under the top bar: the same height, place, and style on every page of a section, with nothing between the two bars; a page's own title and tools come below both. Nothing else is navigation: no third bar, no page-local `<nav>`, no tabs acting as menus.
-2. **One table is the source.** `SITE_HOME` and `SITE_SECTIONS` in `tools/site_common.py` hold the ordered sections and each section's ordered pages `(key, label, address)`. The top bar and every second bar are generated from that table and nothing else. **Method** is how the framework is built and checked; **Tools** is how to use it.
+2. **One table is the source.** `SITE_HOME` and `SITE_SECTIONS` in `tools/site_common.py` hold the ordered sections and each section's ordered pages `(key, label, address)`. The top bar and every second bar are generated from that table and nothing else. **Method** is how the framework is built and checked; **Tools** is how to use it; **About** is who made it and why.
 3. **Identical second bar across a section.** Every page in a section shows the same items in the same order, with only the current page marked (`aria-current='page'`). A page-specific action (PDF of this page, download, print) is not navigation: it goes as a small right-aligned action link (`.page-action`) in the page header, never in the second bar.
 4. **One section per page; breadcrumbs on item pages.** Every page belongs to one section. A section page is listed in its section line. An item page (one claim, one established target, a secondary index such as PDFs or book sections) is not listed in any line; it shows a breadcrumb (`<p class='breadcrumb'>`), `Section › [Index ›] This page`, where every part except the last is an internal link and the last is plain text. One click always goes up.
 5. **Reachable from the homepage.** Every non-redirect page is reachable from `index.html`: a section page or section index in at most 2 clicks, an item page in at most 3 clicks. No orphan pages. `tools/check_site_nav.py` crawls from `index.html` and fails on any unreachable or overly deep page.
 6. **Consistent labels.** One short noun per page, identical wherever it appears (bar, section line, breadcrumb, homepage, links in text). Bar labels name sections, not pages.
-7. **External links.** No link in the top bar or a section line leaves the site. The repository is linked from About and the page footer. Links in body text that leave the site are marked external by CSS.
+7. **External links.** In the top bar and section lines, only GitHub leaves the site. It is visibly external: GitHub mark, label, and `↗`, with class `external` and `rel="noopener"`. Every other bar, line, or breadcrumb link is internal. In body text, links to outside sources (papers, PDG, NIST, IAEA) carry `↗` via one CSS rule on `a[href^="http"]` excluding the site's own hosts.
 8. **Nothing moves.** The top bar and section line keep fixed height and position; clicking never alters which sections the bar shows or which pages a line shows. Browser back always works (no scripts swapping menus or rewriting history).
-9. **Size limits.** At most 7 sections in the top bar (beside Home) and at most 9 pages in a section line. Larger sections use an index page (as Claims does).
+9. **Size limits.** At most 7 sections in the top bar (beside Home and GitHub) and at most 9 pages in a section line. Larger sections use an index page (as Claims does).
 
 ## Sections
 
@@ -18,7 +18,9 @@ One structure for the whole site, so menus never shift between pages.
 |---|---|
 | `⌂ physics` | homepage (no section line) |
 | `Read` | `Note · Letter · Article · Book · Questions · Answers` |
-| `Method` | `Method · Proofs · Progress · How it was made` |
-| `Tools` | `Tables · One-page table · By subject · Machine view · Feynman diagrams · Holodeck · Two stars` |
+| `Method` | `Method · Proofs · Progress` |
+| `Tools` | `Holodeck · Hypercube · Feynman diagrams · Tables · One-page table · By subject · Machine view` |
 | `Status` | `Overview · PDG · IAEA · NIST · CODATA · Planck · Laws · Observations` |
 | `Claims` | index page (claim pages carry `Claims › <ID>`) |
+| `About` | `how-it-was-made.html` (no section line) |
+| `GitHub ↗` | external link to the repository |

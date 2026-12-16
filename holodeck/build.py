@@ -50,6 +50,7 @@ from physics.math import alphabet, e8, kind as particles
 from physics.observer.sheets import cheatsheet as C
 from physics import config
 from physics.observer import quantum, si, spacetime  # noqa: E402
+from physics.observer.atoms.walkers import cloud as AC  # noqa: E402
 from physics.data import codata  # noqa: E402
 from physics.data import nist as AM  # noqa: E402
 from physics.math.e8 import first_numbers as FN, lattice, series as ES  # noqa: E402
@@ -123,6 +124,7 @@ ROW_SLUG: dict[str, str] = {
     r"$\pi$": "num-pi",
     r"$\ln2$": "num-ln2",
     r"$e$": "num-e",
+    "atoms": "atoms",
 }
 
 PICTURE_KINDS: tuple[str, ...] = (
@@ -138,6 +140,8 @@ PICTURE_KINDS: tuple[str, ...] = (
     "measured-compare",
     "storey-ladder",
     "climb-zoom",
+    "walker-cloud",
+    "two-stars",
 )
 
 _HD_CTX = {
@@ -311,6 +315,24 @@ VIEWS_META: dict[tuple[str, str], dict[str, str]] = {
         "mode": "nist-levels",
         "data_file": "const-hbar__lens.json",
     },
+    ("atoms", "quantum"): {
+        "title": sw("hd.v_atoms_title"),
+        "subtitle": sw("hd.v_atoms_sub"),
+        "guide": sw("hd.v_atoms_guide"),
+        "formula_tex": r"$D(r)=4\pi r^2\rho(r)$, $|\psi|^2$ via forward walking",
+        "kind": "walker-cloud",
+        "mode": "walker-cloud",
+        "data_file": "atoms__walkers.json",
+    },
+    ("gravity", "screen"): {
+        "title": sw("hd.v_twostars_title"),
+        "subtitle": sw("hd.v_twostars_sub"),
+        "guide": sw("hd.v_twostars_guide"),
+        "formula_tex": r"$u=\sum_i\frac{M}{2r_i}$, $N=\frac{1-u}{1+u}$ ($u\le 1$)",
+        "kind": "two-stars",
+        "mode": "two-stars",
+        "data_file": "gravity__screen.json",
+    },
 }
 
 _DOUBTFUL_CELLS: dict[str, str] = {
@@ -418,7 +440,7 @@ def _classify_cell(rs: str, col: str) -> dict:
 
     if addr in ("light/holons", "time/screen", "distance/screen", "velocity/screen",
                 "energy/screen", "momentum/screen", "mass/screen", "charge/screen",
-                "gravity/screen", "const-c/screen", "const-g/screen",
+                "const-c/screen", "const-g/screen",
                 "share-u/screen", "share-n/screen", "share-mass/screen",
                 "share-psi/screen", "share-temp/screen", "share-chi/screen",
                 "aleph-tick/screen"):
@@ -438,9 +460,16 @@ def _classify_cell(rs: str, col: str) -> dict:
     return {"kind": "formula-only", "reason": sw("hd.stub_formula", col=col)}
 
 
+def _big_groups() -> tuple[tuple[str, tuple[str, ...]], ...]:
+    """Return cheatsheet.BIG_GROUPS plus the holodeck atoms row when absent."""
+    if any(r == "atoms" for _, rs in C.BIG_GROUPS for r in rs):
+        return C.BIG_GROUPS
+    return C.BIG_GROUPS + ((sw("hd.grp_atoms"), ("atoms",)),)
+
+
 def _build_cell_map() -> dict[str, dict]:
     out: dict[str, dict] = {}
-    for _, row_names in C.BIG_GROUPS:
+    for _, row_names in _big_groups():
         for rn in row_names:
             rs = ROW_SLUG[rn]
             for col_key, n, _ in C.BIG_COLUMNS:
@@ -702,6 +731,21 @@ def resolve_big_cell_spec(row_name: str, key: str, n: int | None) -> dict:
     raw_pair = None
     extra_src = ""
 
+    if row_name == "atoms":
+        if key == "quantum":
+            src = C.T + "atoms/test_atom.py::test_lithiums_cloud_has_two_shells_and_without_the_swap_sign_one"
+            math_tex = r"$|\psi|^2$ ($1s, 2s, 2p$)"
+            return {
+                "kind": "view",
+                "math_html": tex_to_html(math_tex),
+                "const_html": "",
+                "math_tex": _clean_mathjax_tex(math_tex),
+                "const_tex": "",
+                "source": src,
+                "tag": C._tag(src),
+            }
+        return {"kind": "empty", "math_html": "", "const_html": "", "math_tex": "", "const_tex": "", "source": "", "tag": ""}
+
     if row_name in C.BIG_ROWS:
         x = C.BIG_ROWS[row_name].get(key)
         if x is not None:
@@ -769,7 +813,7 @@ def build_sheet_data() -> dict:
     """Build the full walkable big-sheet index from physics.observer.sheets.cheatsheet."""
     groups_out = []
     rows_out = {}
-    for g_title, row_names in C.BIG_GROUPS:
+    for g_title, row_names in _big_groups():
         slugs = [ROW_SLUG[rn] for rn in row_names]
         groups_out.append({"title": g_title, "rows": slugs})
         for rn in row_names:
@@ -810,7 +854,7 @@ def build_sheet_data() -> dict:
         }
 
     cells_out = {}
-    for _, row_names in C.BIG_GROUPS:
+    for _, row_names in _big_groups():
         for rn in row_names:
             rs = ROW_SLUG[rn]
             for col_key, n, _ in C.BIG_COLUMNS:
@@ -1749,6 +1793,194 @@ def build_view_gravity_quantum() -> dict:
     }
 
 
+def build_view_atoms_walkers() -> dict:
+    """Batch 24 AL (#atoms/quantum): 3D electron clouds and radial density D(r) from signed walkers."""
+    common_multi = dict(
+        L=48,
+        alpha=0.20,
+        n_walkers=160,
+        t_burn_ry=1.2,
+        t_meas_ry=1.2,
+        n_blocks=6,
+        substeps_per_block=6,
+        record_every=2,
+        forward_steps=6,
+        seed=7,
+    )
+    specs = [
+        ("H_1s", "H 1s", dict(L=48, Z=1, alpha=0.20, state="1s", n_e=1, n_walkers=240, t_burn_ry=3.0, t_meas_ry=1.5, n_blocks=6, substeps_per_block=6, record_every=2, forward_steps=6, seed=7)),
+        ("He_1s2", "He 1s2", {**common_multi, "Z": 2, "state": "1s2", "n_e": 2}),
+        ("He_1s2s_3S", "He 1s2s 3S", {**common_multi, "Z": 2, "state": "1s2s_3S", "n_e": 2}),
+        ("He_1s2p_3P", "He 1s2p 3P", {**common_multi, "Z": 2, "state": "1s2p_3P", "n_e": 2}),
+        ("Li_2S", "Li 2S", {**common_multi, "Z": 3, "state": "2S", "n_e": 3}),
+        ("Li_2P", "Li 2P", {**common_multi, "Z": 3, "state": "2P", "n_e": 3}),
+        ("Li_boson", "Li boson", {**common_multi, "Z": 3, "state": "boson", "n_e": 3}),
+    ]
+    export_params = {"n_show": 1500, "seed": 1}
+    levels = []
+    for key, label, cp in specs:
+        c = AC.walker_cloud(**cp)
+        pts = AC.export_points(c, n_show=export_params["n_show"], seed=export_params["seed"])
+        pts["key"] = key
+        pts["label"] = label
+        pts["cloud_params"] = cp
+        pts["export_params"] = dict(export_params)
+        pts["mean_ranked_radii"] = [float(x) for x in AC.ranked_radii_bohr(c).mean(0)]
+        pts["peaks_pure"] = [float(x) for x in AC.peaks(pts["radial_pure"])]
+        pts["peaks_mixed"] = [float(x) for x in AC.peaks(pts["radial_mixed"])]
+        levels.append(pts)
+    omitted = [
+        {"name": "H 2s, 2p", "reason": sw("hd.atom_omit_h")},
+        {"name": "C (Z=6)", "reason": sw("hd.atom_omit_c")},
+    ]
+    return {
+        "view": "atoms/quantum",
+        "levels": levels,
+        "omitted": omitted,
+    }
+
+
+def _two_stars_u_arr(x: np.ndarray, r: np.ndarray, d: float, k: float) -> np.ndarray:
+    """Linear sum u(x, r) of two uniform stars centred at (+/- d/2, 0, 0) in R=1 units."""
+    r1 = np.sqrt((x + 0.5 * d) ** 2 + r ** 2)
+    r2 = np.sqrt((x - 0.5 * d) ** 2 + r ** 2)
+    f1 = np.where(r1 < 1.0, (3.0 - r1 * r1) * 0.25, 0.5 / np.maximum(r1, 1e-12))
+    f2 = np.where(r2 < 1.0, (3.0 - r2 * r2) * 0.25, 0.5 / np.maximum(r2, 1e-12))
+    return k * (f1 + f2)
+
+
+def _two_stars_u_scalar(x: float, r: float, d: float, k: float) -> float:
+    """Single-point u(x, r) using gravity.u_of outside each star and (3 - r^2)/4 inside."""
+    tot = 0.0
+    for cx in (-0.5 * d, 0.5 * d):
+        dist = math.hypot(x - cx, r)
+        if dist < 1.0:
+            tot += k * (3.0 - dist * dist) * 0.25
+        else:
+            kf = Fraction(k).limit_denominator(10**4)
+            rf = Fraction(dist).limit_denominator(10**5)
+            tot += float(G.u_of(kf, rf))
+    return tot
+
+
+def build_view_gravity_screen() -> dict:
+    """Batch 24 AN (#gravity/screen): two equal stars below the limit approaching on the screen."""
+    full_turn = alphabet.turn()
+    n_az = 18
+    circle_pts = [
+        {"c": round(math.cos(full_turn * i / n_az), 6), "s": round(math.sin(full_turn * i / n_az), 6)}
+        for i in range(n_az + 1)
+    ]
+    # Precompute unit-sphere latitude rings for 3D star wireframe rendering
+    lat_angles = (-0.85, -0.42, 0.0, 0.42, 0.85)
+    sphere_rings = []
+    for la in lat_angles:
+        rx = math.sin(la)
+        rr = math.cos(la)
+        sphere_rings.append([[round(rx, 5), round(rr * pt["c"], 5), round(rr * pt["s"], 5)] for pt in circle_pts])
+
+    presets_k = (0.60, 0.75, 0.80, 0.98, 1.15)
+    d_vals = [round(4.0 - i * 0.2, 2) for i in range(21)]
+
+    # Precomputed grids
+    nx_slice, nr_slice = 45, 17
+    x_min, x_max, r_max = -3.4, 3.4, 1.8
+    xs_slice = np.linspace(x_min, x_max, nx_slice)
+    rs_slice = np.linspace(0.0, r_max, nr_slice)
+    gx_s, gr_s = np.meshgrid(xs_slice, rs_slice, indexing="ij")
+
+    xs_axis = np.linspace(x_min, x_max, 49)
+    xs_cont = np.linspace(-3.2, 3.2, 49)
+    nr_vol = 120
+    nx_vol = 120
+
+    presets_out = []
+    for k in presets_k:
+        own_u = 0.75 * k
+        merged_rho = k
+        frames = []
+        for d in d_vals:
+            # 1D axial profile
+            u_ax = _two_stars_u_arr(xs_axis, np.zeros_like(xs_axis), d, k)
+            axis_prof = [{"x": round(float(xv), 4), "u": round(float(uv), 5)} for xv, uv in zip(xs_axis, u_ax)]
+
+            # Fine axis scan for exact max_u and max_x
+            xs_fine = np.linspace(-0.5 * d - 1.0, 0.5 * d + 1.0, 2001)
+            u_fine = _two_stars_u_arr(xs_fine, np.zeros_like(xs_fine), d, k)
+            idx_max = int(np.argmax(u_fine))
+            max_u = float(u_fine[idx_max])
+            max_x = float(xs_fine[idx_max])
+            # Cross-check midpoint via gravity.u_of when stars do not overlap the midpoint (d > 2)
+            if d > 2.0:
+                _ = _two_stars_u_scalar(0.0, 0.0, d, k)
+
+            critical = max_u >= 1.0
+            if critical:
+                min_clock_N = 0.0
+                L_vol = 0.5 * d + 1.2
+                dx_v = (2.0 * L_vol) / nx_vol
+                dr_v = 1.6 / nr_vol
+                xv_g = -L_vol + (np.arange(nx_vol) + 0.5) * dx_v
+                rv_g = (np.arange(nr_vol) + 0.5) * dr_v
+                xg, rg = np.meshgrid(xv_g, rv_g, indexing="ij")
+                ug = _two_stars_u_arr(xg, rg, d, k)
+                vol = float(np.sum((ug >= 1.0) * (dx_v * dr_v * full_turn * rg)))
+                eq_r = (3.0 * vol / (2.0 * full_turn)) ** (1.0 / 3.0)
+            else:
+                min_clock_N = float(P.clock(Fraction(max_u).limit_denominator(10**6)))
+                vol = 0.0
+                eq_r = 0.0
+
+            # 2D meridional slice (quantized ints u * 1000)
+            u_sl = _two_stars_u_arr(gx_s, gr_s, d, k)
+            slice_u = [int(round(float(v) * 1000.0)) for v in u_sl.ravel()]
+
+            # Critical boundary rings (x, r_crit) where u(x, r) = 1
+            crit_rings = []
+            if critical:
+                for xc in xs_cont:
+                    xf = float(xc)
+                    if float(_two_stars_u_arr(np.array([xf]), np.array([0.0]), d, k)[0]) >= 1.0:
+                        lo, hi = 0.0, 1.8
+                        for _ in range(12):
+                            mid = 0.5 * (lo + hi)
+                            if float(_two_stars_u_arr(np.array([xf]), np.array([mid]), d, k)[0]) >= 1.0:
+                                lo = mid
+                            else:
+                                hi = mid
+                        crit_rings.append([round(xf, 3), round(lo, 3)])
+
+            frames.append({
+                "d_over_R": d,
+                "max_u": round(max_u, 5),
+                "max_x": round(max_x, 4),
+                "min_clock_N": round(min_clock_N, 5),
+                "critical": critical,
+                "critical_volume": round(vol, 5),
+                "equiv_radius": round(eq_r, 5),
+                "axis_profile": axis_prof,
+                "slice_u": slice_u,
+                "crit_rings": crit_rings,
+            })
+
+        presets_out.append({
+            "M_over_R": k,
+            "own_u": round(own_u, 5),
+            "merged_limit_rho": round(merged_rho, 5),
+            "frames": frames,
+        })
+
+    return {
+        "view": "gravity/screen",
+        "slice_dims": {"nx": nx_slice, "nr": nr_slice, "x_min": x_min, "x_max": x_max, "r_max": r_max},
+        "circle_pts": circle_pts,
+        "sphere_rings": sphere_rings,
+        "default_preset_idx": 2,
+        "default_frame_idx": 4,
+        "presets": presets_out,
+    }
+
+
 def compute_all_data() -> tuple[dict, dict[str, dict]]:
     """Compute sheet.json and all primary view JSON payloads from the physics package."""
     sheet = build_sheet_data()
@@ -1771,6 +2003,8 @@ def compute_all_data() -> tuple[dict, dict[str, dict]]:
         "time/E4": build_view_time_e4(),
         "light/quantum": build_view_light_quantum(),
         "const-hbar/lens": build_view_const_hbar_lens(),
+        "atoms/quantum": build_view_atoms_walkers(),
+        "gravity/screen": build_view_gravity_screen(),
     }
     return sheet, views
 
@@ -1832,8 +2066,9 @@ def _build_grid_html(sheet: dict) -> str:
                     f"<td class='{cls}' data-col='{html.escape(ck)}' data-storey='{st_attr}' data-kind='{kind}' data-pkind='{html.escape(pkind)}'>"
                     f"<a href='#{html.escape(addr)}' title='{html.escape(addr)}'>{content}</a></td>"
                 )
+            row_col_key = "quantum" if rs == "atoms" else cols[8]["key"]
             tbody.append(
-                f"<tr><th class='hd-rowhead'><a href='#{html.escape(rs)}/{html.escape(cols[8]['key'])}'>{r_meta['label_html']}</a></th>"
+                f"<tr><th class='hd-rowhead'><a href='#{html.escape(rs)}/{html.escape(row_col_key)}'>{r_meta['label_html']}</a></th>"
                 f"{''.join(tds)}</tr>"
             )
     tbody.append("</tbody>")

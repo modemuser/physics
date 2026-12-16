@@ -9,6 +9,7 @@ the 3D view about the vertical axis (yaw) and leaves the six 4D angles where the
 """
 from __future__ import annotations
 
+import json
 import re
 import sys
 import pathlib
@@ -17,7 +18,9 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src" / "python"))
 
 import hypercube  # noqa: E402
+from site_common import SITE_TITLE  # noqa: E402
 
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 OFF = {"corner-even", "corner-odd", "axis", "laws", "between"}   # Tom: "we can even switch the even corners off"
 
 
@@ -57,6 +60,46 @@ def test_the_standard_view_button_keeps_playing() -> None:
     body = page[page.index("function standardView() {"):]
     body = body[:body.index("\n}")]
     assert "playing = false" not in body, "the reader presses play again after it today; it keeps playing"
+
+
+def test_site_hypercube_lives_at_hypercube_index() -> None:
+    hc_path = ROOT / "site" / "hypercube" / "index.html"
+    assert hc_path.is_file(), f"missing {hc_path}"
+    page = hc_path.read_text(encoding="utf-8")
+    title = re.search(r"<title>(.*?)</title>", page, re.S)
+    assert title and "The cube of physics as a hypercube" in title.group(1) and SITE_TITLE in title.group(1)
+    assert "<nav class='sitenav'" in page
+    assert "class='breadcrumb'" not in page
+    assert ':root[data-theme="dark"]' in page
+    blob = re.search(r'<script type="application/json" id="data">(.*?)</script>', page, re.S)
+    assert blob, "missing embedded JSON data"
+    assert json.loads(blob.group(1).replace("<\\/", "</")) == hypercube.data()
+
+
+def test_sheets_has_no_hypercube_page() -> None:
+    sheets_dir = ROOT / "site" / "sheets"
+    assert sheets_dir.is_dir(), f"missing {sheets_dir}"
+    assert not (sheets_dir / "hypercube.html").exists(), "old site/sheets/hypercube.html must not exist"
+    for p in sorted(sheets_dir.glob("*.html")):
+        txt = p.read_text(encoding="utf-8", errors="replace")
+        assert "The cube of physics as a hypercube" not in txt, f"{p} is the hypercube page"
+        assert "http-equiv='refresh'" not in txt.lower() and 'http-equiv="refresh"' not in txt.lower(), (
+            f"{p} must not be a redirect"
+        )
+
+
+def test_no_html_page_under_site_links_to_old_hypercube_path() -> None:
+    site_dir = ROOT / "site"
+    assert site_dir.is_dir(), f"missing {site_dir}"
+    sheets_dir = site_dir / "sheets"
+    bad: list[str] = []
+    for p in sorted(site_dir.rglob("*.html")):
+        txt = p.read_text(encoding="utf-8", errors="replace")
+        if "sheets/hypercube.html" in txt:
+            bad.append(f"{p.relative_to(ROOT)}: mentions sheets/hypercube.html")
+        if sheets_dir in p.parents and ("href='hypercube.html'" in txt or 'href="hypercube.html"' in txt):
+            bad.append(f"{p.relative_to(ROOT)}: links to hypercube.html")
+    assert not bad, "; ".join(bad)
 
 
 def main() -> int:

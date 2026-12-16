@@ -16,6 +16,7 @@
 #   tools/build_sheets.py    site/sheets/ (cheat sheets and NIST sheet when present)
 #   tools/build_status.py    site/status/ (IAEA, NIST, PDG slot, open problems, trends)
 #   tools/build_feynman_page.py site/feynman.html (Feynman diagrams drawn from physics.modem.screen.feynman's histories)
+#   tools/hypercube.py       site/hypercube/index.html (the cube of physics as a 4D tesseract)
 #   tools/build_site_pages.py site/site.css, index.html, s/<key>.html, redirects, placeholders
 #   tools/check_urls.py      verifies every address and #anchor in registry/urls.json
 # This script then copies what the pages link to: the figures, the holodeck if present, the README,
@@ -55,10 +56,11 @@ if [ "$ASSEMBLE_ONLY" -eq 0 ]; then
   "$PYTHON" tools/build_sheets.py
   "$PYTHON" tools/build_status.py
   "$PYTHON" tools/build_feynman_page.py
+  "$PYTHON" tools/hypercube.py --site "$SITE"
 fi
 
 echo "== the assets"
-mkdir -p "$SITE/paper/figures" "$SITE/sims/run1893"
+mkdir -p "$SITE/paper/figures"
 if [ -d tools/fonts ]; then
   mkdir -p "$SITE/fonts"
   cp -f tools/fonts/*.woff2 "$SITE/fonts/"
@@ -68,7 +70,6 @@ cp -f paper/figures/*.svg "$SITE/paper/figures/"
 if [ -f holodeck/build.py ]; then
   "$PYTHON" holodeck/build.py --site "$SITE"
 fi
-cp -f sims/run1893/two_stars.html "$SITE/two_stars.html"
 
 # The PDFs, if built: tectonic's paper/<level>.pdf (the pages link these), and the download names and their
 # listing (paper/Exceptional-Universe-*.pdf, paper/index.html), which CI's job papers makes.

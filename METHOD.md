@@ -18,9 +18,9 @@ A prediction that failed stays failed, in its test and its notes: a test is neve
 
 <a id="rule-1"></a>
 
-## 1. Established physics is the target list: each law and each measured table is a test with its source
+## 1. Targets first
 
-We want every claim measured against what is already known, not against what we hoped to find. If the targets were chosen after the physics, it would be easy to test only what works. Writing the known laws and tables down first means a miss cannot be hidden, and the list itself shows how much of established physics is reached so far.
+**Established physics is the target list: each law and each measured table is a test with its source.** We want every claim measured against what is already known, not against what we hoped to find. If the targets were chosen after the physics, it would be easy to test only what works. Writing the known laws and tables down first means a miss cannot be hidden, and the list itself shows how much of established physics is reached so far.
 
 Each established law and each measured table (PDG, CODATA, IAEA, NIST, Planck, ...) is a test that names its source. A law is tested where it is born and its limits by the limit; a table is tested once, with a figure of merit, not through its applications. A target not yet reached is an expected failure, never a passing test that asserts the miss.
 
@@ -30,9 +30,9 @@ Where no textbook law exists, the published targets and what earlier proofs show
 
 <a id="rule-2"></a>
 
-## 2. Each run starts from a search of the records, made twice with different words, and says what it found
+## 2. A search first
 
-Earlier runs and proofs are many and easy to forget, and a forgotten result gets computed again, sometimes with a different answer. Searching first keeps the work cumulative: a new result is stated against the earlier record it extends or corrects, and nothing already known is rerun as if it were new.
+**Each run starts from a search of the records, made twice with different words, and says what it found.** Earlier runs and proofs are many and easy to forget, and a forgotten result gets computed again, sometimes with a different answer. Searching first keeps the work cumulative: a new result is stated against the earlier record it extends or corrects, and nothing already known is rerun as if it were new.
 
 Before a run starts, the records are searched with `scripts/registry.py find` and `scripts/seen.py`, twice with different words; the run then says what was found and what is new relative to which earlier record.
 
@@ -42,9 +42,9 @@ A run's lab notes open with that search: the words used and what they found (rul
 
 <a id="rule-3"></a>
 
-## 3. Structure is found in the mathematics, never added: E8, E9, the tick, the screen; slow code often hides some
+## 3. Structure is found
 
-Each piece of structure added by hand is a free choice, and free choices are what a theory of this kind must avoid. When a target seems to need something new, the first place we look is the mathematics already present. Slow code is a useful signal: a loop that recomputes what a symmetry already knows usually marks structure not yet used.
+**Structure is found in the mathematics, never added: E8, E9, the tick, the screen; slow code often hides some.** Each piece of structure added by hand is a free choice, and free choices are what a theory of this kind must avoid. When a target seems to need something new, the first place we look is the mathematics already present. Slow code is a useful signal: a loop that recomputes what a symmetry already knows usually marks structure not yet used.
 
 When a target needs more than the package has, we look for the structure already in the mathematics (E8, E9's bracket and levels, the tick's clocks, the screen) and use it. A reading or a label (light riding on the W, E = h nu, a particle's name) is not a put-in but code in the package, tested against the textbook laws it must meet.
 
@@ -54,9 +54,9 @@ We call the second half shaking the code. The tests are ranked by time, and for 
 
 <a id="rule-4"></a>
 
-## 4. Put-ins live in config with their price; measured values come only from physics.data; numbers from tested laws
+## 4. Put-ins and their price
 
-A number typed into the code can quietly do the work a theory should do. Keeping each free choice in one place, with its kind and its price, makes the count of what is put in visible and keeps it honest; reading each measured value from its source means a comparison with experiment cannot be tuned by hand.
+**Put-ins live in config with their price; measured values come only from physics.data; numbers from tested laws.** A number typed into the code can quietly do the work a theory should do. Keeping each free choice in one place, with its kind and its price, makes the count of what is put in visible and keeps it honest; reading each measured value from its source means a comparison with experiment cannot be tuned by hand.
 
 A put-in is a free number or a hidden choice (a sign table, an order). It is a setting in `physics/config.py`, with its kind and its price, until the mathematics provides it. Measured values come only from `physics.data`, one module a source, and are never typed; a number appears only as the output of a tested law.
 
@@ -66,9 +66,9 @@ Each number the code uses is counted on the structure (roots, orders, the shares
 
 <a id="rule-5"></a>
 
-## 5. Guards stand beside the targets: quick tests pin today's code, and each rule of motion has a CPT test
+## 5. Guards
 
-Targets say where the work must arrive; guards make sure it loses no ground on the way. A change made for one result can break another without anyone noticing, and a quick test catches that at once. CPT symmetry serves as the debugger: where it breaks, a rule of motion is wrong or was put in.
+**Guards stand beside the targets: quick tests pin today's code, and each rule of motion has a CPT test.** Targets say where the work must arrive; guards make sure it loses no ground on the way. A change made for one result can break another without anyone noticing, and a quick test catches that at once. CPT symmetry serves as the debugger: where it breaks, a rule of motion is wrong or was put in.
 
 Quick tests that pin today's code (conservation, round trips, labels against measurement) stand beside the targets, so that a later change that breaks them is caught. Each rule of motion has a CPT test, and a measured cell counts as done only when a test compares with it.
 
@@ -78,9 +78,9 @@ Guards are written with a topic's targets, at the same time. A cell of a cheat s
 
 <a id="rule-6"></a>
 
-## 6. Physics lives in the package; a run folder holds its lab notes; a change runs the tests it touches
+## 6. Package and run folders
 
-Results left in scripts beside a run are hard to find, hard to rerun and easy to contradict later. Putting each finding into the package, with its tests, makes it part of everything that follows; the lab notes keep the history of how it was found, including what was predicted before the result came in. Running only the touched tests keeps the loop fast enough to use after each change.
+**Physics lives in the package; a run folder holds its lab notes; a change runs the tests it touches.** Results left in scripts beside a run are hard to find, hard to rerun and easy to contradict later. Putting each finding into the package, with its tests, makes it part of everything that follows; the lab notes keep the history of how it was found, including what was predicted before the result came in. Running only the touched tests keeps the loop fast enough to use after each change.
 
 The physics goes into the package with its tests. A run folder holds its lab notes (searched first, predictions before results, results, slips) and small outputs only. A change runs only the tests it touches (the sides test when imports move), and the watch on the targets runs after every change to the package.
 
@@ -90,9 +90,9 @@ A run is a module: what it finds becomes small functions of `src/python/physics/
 
 <a id="rule-7"></a>
 
-## 7. Changes reach main only through a reviewed pull request, and a commit carries no signature
+## 7. Review before main
 
-Review is the one step where a second reader sees a change before it becomes part of the record. The author of each commit is the author named in the citation, so that the history says plainly who is responsible, with no tool's name added to it.
+**Changes reach main only through a reviewed pull request, and a commit carries no signature.** Review is the one step where a second reader sees a change before it becomes part of the record. The author of each commit is the author named in the citation, so that the history says plainly who is responsible, with no tool's name added to it.
 
 A change reaches main only by a reviewed pull request. A commit carries no signature and no attribution trailer, whatever a tool suggests, and its author is the author of `CITATION.cff`, with the public address.
 
@@ -102,9 +102,9 @@ A run is committed as soon as its touched tests pass; it does not wait for the p
 
 <a id="rule-8"></a>
 
-## 8. Each text has one source: claims in `paper/*.tex`, the method in `procedure/rules.toml`; other files link to them
+## 8. One source per text
 
-Two copies of a sentence drift apart, and then a reader cannot tell which one is meant. With one source for the claims and one for the method, each page that shows them is generated from it or links to it, and a correction made once is made everywhere.
+**Each text has one source: claims in `paper/*.tex`, the method in `procedure/rules.toml`; other files link to them.** Two copies of a sentence drift apart, and then a reader cannot tell which one is meant. With one source for the claims and one for the method, each page that shows them is generated from it or links to it, and a correction made once is made everywhere.
 
 Claims live only in `paper/*.tex` (title, abstract, papers), and the site's own short words only in `paper/site-words.tex`. The method lives only in `procedure/rules.toml`, from which `METHOD.md` and this page are generated. Nothing else holds a copy; other documents link to them.
 
@@ -114,9 +114,9 @@ The site's own words (menu labels, captions, a page's one-line purpose) live in 
 
 <a id="rule-9"></a>
 
-## 9. The papers share one abstract and one outline, the book first; symbols are introduced at first use; marks say status
+## 9. The papers
 
-Four papers of different length can be trusted only if they say the same thing; one abstract and one outline, with the book written first, keep the shorter ones from drifting. A reader meeting a letter should learn at once what it stands for, and should be able to follow any claim to the proof or test behind it rather than take its standing on our word.
+**The papers share one abstract and one outline, the book first; symbols are introduced at first use; marks say status.** Four papers of different length can be trusted only if they say the same thing; one abstract and one outline, with the book written first, keep the shorter ones from drifting. A reader meeting a letter should learn at once what it stands for, and should be able to follow any claim to the proof or test behind it rather than take its standing on our word.
 
 The note, the letter, the article and the book open with one abstract and share one outline, and a new result enters the book first. Each symbol and term is introduced at its first use with its name, its value and what it is. A claim's status is said only by its mark, which links to its record, its runs and its tests.
 
@@ -126,9 +126,9 @@ The abstract is `paper/abstract.tex`, read by all four papers, with no markers i
 
 <a id="rule-10"></a>
 
-## 10. Site navigation changes only through the one table in `docs/SITE-NAV.md`; each page reads in light and dark
+## 10. Site navigation
 
-A site that grows page by page soon has menus that disagree. One table, checked against each built page, keeps the navigation the same wherever a reader comes in; two themes keep each page readable whatever the reader's setting.
+**Site navigation changes only through the one table in `docs/SITE-NAV.md`; each page reads in light and dark.** A site that grows page by page soon has menus that disagree. One table, checked against each built page, keeps the navigation the same wherever a reader comes in; two themes keep each page readable whatever the reader's setting.
 
 Menus, section lines and a page's place change only through the one table in `docs/SITE-NAV.md` and its check; every page has a light and a dark theme.
 
@@ -136,9 +136,9 @@ The check compares every built page's menu and section line with the table. Meth
 
 *Held by [`check_site_nav.py`: `check_site_nav`](https://github.com/modemuser/physics/blob/main/tools/check_site_nav.py). Not yet held by code: the light and dark themes are kept by the one style sheet; no check reads both yet.*
 
-## The code: a generator tested against measurement
+## The code
 
-The method and the code grew together, and the code is now where the physics lives. The package `physics`
+**The code: a generator tested against measurement.** The method and the code grew together, and the code is now where the physics lives. The package `physics`
 (`src/python/physics`) generates everything: the numbers in the papers, the cheat sheets, the tables on this site.
 Measurements enter as tests: CODATA, the PDG, NIST and the IAEA tables are read by data modules, and a law holds where
 its test against them passes. Changing a setting in config and rerunning the tests shows at once which laws

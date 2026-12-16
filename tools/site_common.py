@@ -14,7 +14,25 @@ SITE_BASE_URL = "https://physics.misera.org"
 LEGACY_BASE_URL = "https://modemuser.github.io/physics"
 REPO_URL = "https://github.com/modemuser/physics"
 
-_TEX_ACCENTS = {r'\"o': "ö", r'\"{o}': "ö", r'\"a': "ä", r'\"u': "ü", r"\'e": "é"}
+_TEX_ACCENTS = {r'\"o': "ö", r'\"{o}': "ö", r'\"a': "ä", r'\"{a}': "ä", r'\"u': "ü", r'\"{u}': "ü",
+                r"\'e": "é", r"\'{e}": "é"}
+# TeX's text-mode marks as the characters a reader sees (17 Dec: "0.13\%" leaked into the home page). The order
+# matters: --- before --, and an escaped character before the tie ~.
+_TEX_TEXT = [("---", "—"), ("--", "–"), ("``", "“"), ("''", "”"),
+             (r"\%", "%"), (r"\&", "&"), (r"\_", "_"), (r"\$", "$"), (r"\#", "#"), (r"\{", "{"), (r"\}", "}"),
+             (r"\,", "\u202f"), (r"\ ", " "), (r"\'", "'"), (r"\.", "."), ("~", "\u00a0")]
+
+
+def tex_text(s: str) -> str:
+    """TeX prose outside math as plain text: the one LaTeX-to-text step of the site (the home page's abstract, the
+    sheets' cells, the title). Escaped characters (\\% \\& \\_ \\$ \\#), dashes (-- ---), quotes, the thin
+    space \\, and the control space, accents and the tie ~ (a no-break space). Math ($...$) is the caller's: split
+    it off first."""
+    for k, v in _TEX_ACCENTS.items():
+        s = s.replace(k, v)
+    for k, v in _TEX_TEXT:
+        s = s.replace(k, v)
+    return s
 
 
 def load_work_title(root: str | None = None) -> tuple[str, str]:
@@ -23,9 +41,7 @@ def load_work_title(root: str | None = None) -> tuple[str, str]:
     raw = open(os.path.join(base, "paper", "title.tex"), encoding="utf-8").read()
 
     def _clean(val: str) -> str:
-        for k, v in _TEX_ACCENTS.items():
-            val = val.replace(k, v)
-        return re.sub(r"\s+", " ", val).strip()
+        return re.sub(r"\s+", " ", tex_text(val)).strip()
 
     m_t = re.search(r"\\newcommand\{\\worktitle\}\{(.*?)\}\s*$", raw, re.M)
     m_s = re.search(r"\\newcommand\{\\worksubtitle\}\{(.*?)\}\s*$", raw, re.M)
@@ -391,6 +407,10 @@ p.meta-line { margin: 0.5rem 0; }
 }
 .start-card p { margin: 0 0 0.45rem; font-size: 0.96rem; max-width: 52rem; }
 .start-card .links { margin: 0; font: 13.5px/1.4 var(--font-ui); }
+.start-card .start-choices { margin: 0.2rem 0 0; }
+.start-card .start-choice { margin: 0 0 0.3rem; }
+.start-card .start-choice > a:first-child, .start-card .start-choice > strong { font-weight: 600; }
+.start-card .start-length { color: var(--muted); font-size: 0.9em; white-space: nowrap; }
 .panel {
   background: transparent;
   border-top: 1px solid var(--line);

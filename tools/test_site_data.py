@@ -751,6 +751,50 @@ def check_method(site_dir: str) -> None:
             assert os.path.isfile(target), f"method.html broken GitHub blob link: {rel}"
         else:
             assert os.path.isdir(target), f"method.html broken GitHub tree link: {rel}"
+    check_method_titles(site_dir, txt)
+
+
+def check_method_titles(site_dir: str, txt: str) -> None:
+    """The method page's headings are short titles (17 Dec: "the titles of the method sections are whole sentences,
+    and it doesn't look good in the contents sidebar"): every heading at most five words after its number, the
+    contents sidebar lists "n. title" for each rule, each rule's full sentence still stands in its section, every
+    rule-n anchor stands, and every link to #rule-n anywhere in the built site resolves."""
+    import tomllib
+    with open(os.path.join(ROOT, "procedure", "rules.toml"), "rb") as f:
+        d = tomllib.load(f)
+    rules, parts = d["rule"], d.get("part", [])
+    plain = lambda h: " ".join(html.unescape(re.sub(r"<[^>]+>", "", h)).replace("\u2019", "'").split())   # noqa: E731
+    art = txt.split('<article class="wb">', 1)[1].split("</article>", 1)[0]
+    heads = [plain(h) for h in re.findall(r"<h[1-6]\b[^>]*>(.*?)</h[1-6]>", art, re.S)]
+    long = [h for h in heads if len(re.sub(r"^\d+\.\s+", "", h).split()) > 5]
+    assert long == [], f"method.html headings over five words: {long}"
+    toc = re.search(r'<details class="wbtoc" id="wbtoc">(.*?)</details>', txt, re.S)
+    assert toc, "method.html has no contents sidebar"
+    listed = [plain(a) for a in re.findall(r"<a\b[^>]*>(.*?)</a>", toc.group(1), re.S)]
+    want = [f"{r['number']}. {r['title']}" for r in rules] + [p["title"] for p in parts]
+    missing = [w for w in want if w not in listed]
+    assert missing == [], f"method.html's contents sidebar lacks the short titles {missing}; it lists {listed}"
+    for k, r in enumerate(rules):
+        start = txt.find(f'id="rule-{r["number"]}"')
+        assert start >= 0, f"method.html: no anchor rule-{r['number']}"
+        nxt = txt.find(f'id="rule-{rules[k + 1]["number"]}"', start) if k + 1 < len(rules) else txt.find("</article>", start)
+        sec = plain(txt[start:nxt])
+        sentence = " ".join(str(r["short"]).replace("`", "").split())
+        assert sentence in sec, f"method.html: rule {r['number']}'s full sentence is not in its section: {sentence!r}"
+        assert re.search(r"<strong>", txt[start:nxt]), f"method.html: rule {r['number']}'s sentence is not bold"
+    ids: dict[str, set[str]] = {}
+    bad: list[str] = []
+    for path in glob.glob(os.path.join(site_dir, "**", "*.html"), recursive=True):
+        page = open(path, encoding="utf-8", errors="replace").read()
+        for href in re.findall(r"href=[\"']([^\"']*#rule-\d+)[\"']", page):
+            base, anchor = href.split("#", 1)
+            target = os.path.normpath(os.path.join(os.path.dirname(path), base)) if base else path
+            if target not in ids:
+                ids[target] = set(re.findall(r"\bid=[\"']([^\"']+)[\"']", open(target, encoding="utf-8").read())) \
+                    if os.path.isfile(target) else set()
+            if anchor not in ids[target]:
+                bad.append(f"{os.path.relpath(path, site_dir)} -> {href}")
+    assert bad == [], f"links to #rule-n that do not resolve: {bad}"
 
 
 def check_cited(site_dir: str) -> None:
@@ -1399,18 +1443,44 @@ global.Response = class { constructor(buf) { this.buf = buf; } async text() { re
         )
 
 
+START_CHOICES = (   # (site word of the label, target): the note first, then the tables, then the longer forms (17 Dec)
+    ("home.start_note", "note.html"),
+    ("home.start_tables", "sheets/index.html"),
+    ("home.start_longer", None),   # a label over three links: START_LONGER
+)
+START_LONGER = (("home.start_letter", "letter.html"), ("home.start_article", "article.html"),
+                ("home.start_book", "book.html"))
+
+
 def check_start_here_card(site_dir: str) -> None:
-    """Batch 18 (D.1): front page carries a newcomer card pointing to book.html#the-theories-on-one-map."""
+    """Target (the owner, 17 Dec: "this where to start sends you to the book, which is not a good place to start ...
+    Should probably get a choice. Here is the note. Or longer forms if you prefer. Or maybe the tables"): the front
+    page's newcomer card offers three choices in this order, each label a site word: the note (the modem first, a
+    few minutes), the tables (sheets/index.html, with the measured comparisons), the longer forms (the letter, the
+    article, the book, each with its length). It no longer sends a newcomer into the book first."""
+    from site_words import sw
     idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
     assert 'id="start-here"' in idx_txt, "index.html missing newcomer card id='start-here'"
-    start_sec = idx_txt.split('id="start-here"', 1)[1].split("</section>", 1)[0]
-    assert (
-        'href="book/the-theories-on-one-map.html#the-theories-on-one-map"' in start_sec
-        or 'href="book.html#the-theories-on-one-map"' in start_sec
-    ), "newcomer card missing link to book/the-theories-on-one-map.html#the-theories-on-one-map or book.html#the-theories-on-one-map"
     assert idx_txt.index('id="start-here"') < idx_txt.index('id="where-it-stands"'), (
         "newcomer card should appear before Where it stands"
     )
+    start_sec = idx_txt.split('id="start-here"', 1)[1].split("</section>", 1)[0]
+    assert "the-theories-on-one-map" not in start_sec, "the newcomer card still sends a newcomer into the book first"
+    items = re.findall(r"<p\b[^>]*class=['\"]start-choice['\"][^>]*>(.*?)</p>", start_sec, re.S)
+    assert len(items) == len(START_CHOICES), f"expected {len(START_CHOICES)} choices, found {len(items)}"
+    for item, (word, target) in zip(items, START_CHOICES):
+        first = re.search(r"<(a href=['\"]([^'\"]+)['\"]|strong)[^>]*>(.*?)</(?:a|strong)>", item, re.S)
+        assert first, f"choice {word!r} has no label"
+        assert first.group(2) == target, (word, first.group(2), target)
+        assert html.unescape(re.sub(r"<[^>]+>", "", first.group(3))).strip() == sw(word), (word, first.group(3))
+    assert "status/index.html" in items[1], "the tables choice should also lead to the measured comparisons"
+    longer = items[2]
+    for word, target in START_LONGER:
+        m = re.search(rf"<a href=['\"]{re.escape(target)}['\"][^>]*>{re.escape(html.escape(sw(word)))}</a>"
+                      r"\s*\(<span class=['\"]start-length['\"]>([^<]+)</span>\)", longer)
+        assert m, f"the longer forms lack {word} -> {target} with its length"
+        assert re.search(r"\d", m.group(1)), (word, m.group(1))
+    assert re.search(r"<span class=['\"]start-length['\"]>[^<]*\d", items[0]), "the note's choice lacks its length"
     book_txt = open(os.path.join(site_dir, "book.html"), encoding="utf-8").read()
     assert 'id="the-theories-on-one-map"' in book_txt, "book.html missing #the-theories-on-one-map anchor"
 

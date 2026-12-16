@@ -58,7 +58,8 @@ from physics.observer.matter import star as S
 from physics.math.units import JULIAN_YEAR_S
 
 BORROWED_LAWS: tuple[str, ...] = ("law_kramers_opacity", "law_radiative_diffusion", "law_schwarzschild_convection",
-                                  "law_mestel_envelope", "law_mestel_cooling")
+                                  "law_mestel_envelope", "law_mestel_cooling", "white_dwarf_helium_layer",
+                                  "white_dwarf_hydrogen_layer")
 
 HYDROGEN, HELIUM = (1, 0), (2, 2)
 ATMOSPHERES = ("H", "He", "C")          # hydrogen (DA), helium (DB, DQ), none (bare carbon: the cold check)

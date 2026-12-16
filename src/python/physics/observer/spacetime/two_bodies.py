@@ -177,7 +177,8 @@ def links_power_from_momentum() -> tuple[int, ...]:
 
 
 def reading() -> dict[str, sp.Expr]:
-    """(k, lam, mu) of the put-in reading of a moving source ('moving_source_reading')."""
+    """(k, lam, mu) of the put-in reading of a moving source ('moving_source_reading').
+    ansatz: moving_source_reading"""
     how = config.get("moving_source_reading")
     if how == "boosted rest field":
         return boosted_rest_field()
@@ -235,7 +236,8 @@ def _geodesic(n: tuple, k, lam, mu, c) -> sp.Matrix:
 def acceleration(n=(0, 0, 1), k=None, lam=None, mu=None, c=None) -> sp.Matrix:
     """Body 1's coordinate acceleration to first post-Newtonian order, masses (m1, m2), distance r and velocities
     (V1, V2) as symbols, n = (x1 - x2)/r a rational unit vector. Unset parameters take the put-in reading (k, lam, mu)
-    and the source factor forced by a conserved momentum."""
+    and the source factor forced by a conserved momentum.
+    ansatz: body_reads_own_field; ansatz: moving_source_reading"""
     rd = reading()
     k = rd["k"] if k is None else k
     lam = rd["lam"] if lam is None else lam
@@ -269,7 +271,8 @@ def _read_coefficients(acc: sp.Matrix, n: sp.Matrix) -> dict[str, sp.Expr]:
 
 @lru_cache(maxsize=None)
 def family_coefficients() -> Mapping[str, sp.Expr]:
-    """the twelve coefficients of the plain geodesic as polynomials in (k, lam, mu, c) (CRY-2066)"""
+    """the twelve coefficients of the plain geodesic as polynomials in (k, lam, mu, c) (CRY-2066)
+    ansatz: body_reads_own_field"""
     n = sp.Matrix([0, 0, 1])
     return freeze(_read_coefficients(_geodesic((0, 0, 1), K, LAM, MU, C), n))
 
@@ -364,7 +367,8 @@ def momentum_conditions() -> tuple[sp.Expr, ...]:
 @lru_cache(maxsize=None)
 def forced_source_factor() -> sp.Expr:
     """c in U = m2 (1 - c m1/(2r))/R for which a conserved first post-Newtonian momentum exists, at the put-in reading
-    (k, lam, mu): unique."""
+    (k, lam, mu): unique.
+    ansatz: moving_source_reading"""
     rd = reading()
     fam = {nm: v.subs({K: rd["k"], LAM: rd["lam"], MU: rd["mu"]}) for nm, v in family_coefficients().items()}
     sols = sp.solve(_apply(momentum_conditions(), fam), C, dict=True)

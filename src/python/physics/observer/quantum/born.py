@@ -143,7 +143,8 @@ def certain_reading(psi: NDArray[np.float64]) -> Mat:
     """The reading certain on the line of psi, read under config 'observer_directions_continuous' (put in): with the
     observer's directions continuous, a reading not below nothing in every direction and certain on psi is
     M = psi psi^T (|psi| = 1), the Born rule. Under any other value only the stage's lines constrain M, and M is not
-    fixed: certainty_gap gives how far it may depart."""
+    fixed: certainty_gap gives how far it may depart.
+    ansatz: observer_directions_continuous"""
     from physics import config
     name = "observer_directions_continuous"
     if config.get(name) != config.DEFAULTS[name].value:

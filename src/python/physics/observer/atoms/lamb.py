@@ -28,7 +28,8 @@ from physics.math import alphabet
 from physics import config
 from physics.cache import disk_cache
 
-BORROWED_LAWS: tuple[str, ...] = ("law_two_body_recoil",)
+BORROWED_LAWS: tuple[str, ...] = ("law_two_body_recoil", "lamb_form_factor_slope", "lamb_anomalous_moment",
+                                  "lamb_next_order")
 
 
 def _grid(r_min: float = 1e-9, r_max: float = 80.0, n: int = 40000):

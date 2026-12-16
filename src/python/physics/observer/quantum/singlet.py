@@ -115,13 +115,15 @@ def _pair_counts() -> tuple[list[Fraction], Fraction]:
 
 def pair() -> Mat:
     """The pair at the meeting: the difference channel on the chronons 1 and e_y, kept by the one i when it is put in
-    (config one_i), normalised."""
+    (config one_i), normalised.
+    ansatz: one_i"""
     w, n2 = _pair_counts()
     return np.array([float(c) for c in w], dtype=np.float64) / math.sqrt(n2)
 
 
 def joint(a: Sequence[float], b: Sequence[float]) -> dict[tuple[int, int], float]:
-    """Born's rule at the meeting: P(x, y | a, b) = pair^T (Pi_a^x x Pi_b^y) pair, Pi_n^x = (1 + x A_n)/2."""
+    """Born's rule at the meeting: P(x, y | a, b) = pair^T (Pi_a^x x Pi_b^y) pair, Pi_n^x = (1 + x A_n)/2.
+    ansatz: reading_direction_is_hopf_image"""
     psi = pair()
     A, B = reading(a), reading(_far_axes() @ np.asarray(b, dtype=np.float64))
     one = np.eye(4)

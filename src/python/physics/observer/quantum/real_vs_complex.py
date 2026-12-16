@@ -140,7 +140,8 @@ def _field(field: Optional[str]) -> str:
 
 def combined(field: Optional[str] = None) -> NDArray[np.float64]:
     """The two pairs combined, on (A, B1, B2, C): over the real numbers, pair x pair; over the complex numbers (one i
-    for all walkers), pair x pair kept where B1 and B2 share one i, normalised. Default: config one_i."""
+    for all walkers), pair x pair kept where B1 and B2 share one i, normalised. Default: config one_i.
+    ansatz: one_i"""
     pair = singlet.pair()
     state = np.kron(pair, pair)
     if _field(field) == "complex":

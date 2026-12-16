@@ -61,18 +61,53 @@ def test_the_gravity_full_turn_is_an_ansatz() -> None:
         "test_target_the_hubble_constant_from_the_package_is_plancks")
 
 
-MOVED_16_DEC = ("gravity_halvings", "reading_share", "weak_per_day", "nucleon_spin_split")
+MOVED_16_DEC = ("gravity_halvings", "reading_share", "weak_per_day")
 
 
 def test_the_steps_the_sweep_found_are_ansatze() -> None:
-    """16 Dec: four put-ins that reach a green target but were chosen are ansätze: gravity's 120 halvings (the other
-    half of gravity with the full turn), the reading share (the modem reads at the unified weak angle), alpha_W = 1/30,
-    and the quarter of the spin-isospin split a nucleon pair feels. strong_per_day stays a put-in: no green test
-    compares alpha_s = 1/10 with a measured value (alpha_s(M_Z) = 0.118 is an expected failure)."""
+    """16 Dec: three put-ins that reach a green target but were chosen are ansätze: gravity's 120 halvings (the other
+    half of gravity with the full turn), the reading share (the modem reads at the unified weak angle) and
+    alpha_W = 1/30. strong_per_day stays a put-in: no green test compares alpha_s = 1/10 with a measured value
+    (alpha_s(M_Z) = 0.118 is an expected failure)."""
     names = {t.name for t in ansatze()}
     assert set(MOVED_16_DEC) <= names, set(MOVED_16_DEC) - names
     assert config.setting("strong_per_day").kind == "put in"
     assert config.SETTINGS["gravity_halvings"].reaches[:2] == config.SETTINGS["gravity_full_turn"].reaches
+
+
+def test_the_spin_split_is_a_put_in_again() -> None:
+    """16 Dec (the sweep): the light nuclei with a quarter of the spin split became an expected failure (IAEA within 2
+    per cent in settled balls: He-4/d is 13.25, 4.2 per cent high), so nucleon_spin_split reaches no green target and
+    is a put-in again; what would pull it stays in its meaning."""
+    s = config.setting("nucleon_spin_split")
+    assert s.kind == "put in" and s.name not in {t.name for t in ansatze()}
+    assert "two E8s join" in s.meaning and s.name in config.PRICES
+
+
+SWEEP_ANSATZE = {
+    "body_reads_own_field": ("test_eih_acceleration_term_by_term", "test_eih_acceleration_in_any_direction",
+                             "test_eih_coefficients_one_by_one"),
+    "moving_source_reading": ("test_eih_acceleration_term_by_term", "test_eih_acceleration_in_any_direction",
+                              "test_eih_coefficients_one_by_one"),
+    "reading_direction_is_hopf_image": ("test_the_singlets_correlation_is_minus_a_dot_b",
+                                        "test_chsh_reaches_tsirelsons_bound_on_the_singlet"),
+    "one_i": ("test_the_network_score_is_six_root_two", "test_the_singlets_correlation_is_minus_a_dot_b",
+              "test_chsh_reaches_tsirelsons_bound_on_the_singlet"),
+    "observer_directions_continuous": ("test_every_frame_reading_is_a_quadratic_form",),
+    "walk_turn_in_clock": ("test_07_target_Bose_et_al_the_walks_phase_is_the_newtonian_phase",),
+}
+
+
+def test_the_sweeps_ansatze_reach_published_targets() -> None:
+    """16 Dec, the sweep of the put-ins: six chosen steps reach a published target and are ansätze: a body does not
+    read its own field and a moving source is read as its boosted rest field (Einstein, Infeld and Hoffmann 1938),
+    the reading direction is the Hopf image at both ends and one i for all walkers (Bell 1964, Tsirelson 1980; Renou
+    et al. 2021's 6 sqrt2), the observer's directions are continuous (Born's rule, Gleason's form on E8's frames),
+    and the coin turns by m N in a clock (Bose et al. 2017's Newtonian phase)."""
+    have = {t.name: t for t in ansatze()}
+    for name, reaches in SWEEP_ANSATZE.items():
+        assert name in have, name
+        assert have[name].reaches == reaches, (name, have[name].reaches)
 
 
 def _setting_call(name: str) -> ast.Call:

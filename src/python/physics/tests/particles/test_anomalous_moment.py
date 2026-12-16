@@ -329,9 +329,13 @@ def _a_mu_reason() -> str:
             f"measured anomaly; no line of the muon's own")
 
 
-@expected_failure(f"the one-loop coefficient through the modem's read-out is "
-                  f"{A.one_loop_modem_value(A.lines()['e'][0], DAY, A.theta_turn).real * alphabet.turn():.4f}/(2 pi), "
-                  f"on the discrete day 8/5 = {float(Fraction(8, 5)) * alphabet.turn():.2f}/(2 pi)")
+def _one_loop_reason() -> str:
+    return (f"the one-loop coefficient through the modem's read-out is "
+            f"{A.one_loop_modem_value(A.lines()['e'][0], DAY, A.theta_turn).real * alphabet.turn():.4f}/(2 pi), "
+            f"on the discrete day 8/5 = {float(Fraction(8, 5)) * alphabet.turn():.2f}/(2 pi)")
+
+
+@expected_failure(_one_loop_reason)
 def test_target_the_one_loop_coefficient_is_schwingers() -> None:
     """Target (Schwinger 1948): the one-loop anomalous moment from the package is alpha/(2 pi), the coefficient 1/(2 pi)
     on every charged lepton."""
@@ -339,9 +343,13 @@ def test_target_the_one_loop_coefficient_is_schwingers() -> None:
     assert math.isclose(a2, 1 / alphabet.turn(), rel_tol=10 ** -9), a2
 
 
-@expected_failure(f"a_4 with theta's turn on the five e is negative (the sign holds) and "
-                  f"{min(float(s[4]) / _petermann() for s in _series('e', DAY, A.theta_turn)):.1f} to "
-                  f"{max(float(s[4]) / _petermann() for s in _series('e', DAY, A.theta_turn)):.0f} times Petermann's")
+def _two_loop_reason() -> str:
+    return (f"a_4 with theta's turn on the five e is negative (the sign holds) and "
+            f"{min(float(s[4]) / _petermann() for s in _series('e', DAY, A.theta_turn)):.1f} to "
+            f"{max(float(s[4]) / _petermann() for s in _series('e', DAY, A.theta_turn)):.0f} times Petermann's")
+
+
+@expected_failure(_two_loop_reason)
 def test_target_the_two_loop_coefficient_is_petermanns() -> None:
     """Target (Petermann, Sommerfield 1957): the package's coefficient of alpha^2 in the electron's anomaly is
     -0.328479/pi^2 = -0.033282."""
@@ -349,7 +357,7 @@ def test_target_the_two_loop_coefficient_is_petermanns() -> None:
     assert math.isclose(a4, _petermann(), rel_tol=10 ** -6), a4
 
 
-@expected_failure(_a_e_reason())
+@expected_failure(_a_e_reason)
 def test_target_the_electron_anomaly_is_codatas() -> None:
     """Target (CODATA 2022): the electron's anomalous magnetic moment from the package (one loop through the modem's
     read-out, the measured alpha put in) is CODATA's within its standard uncertainty."""
@@ -357,7 +365,7 @@ def test_target_the_electron_anomaly_is_codatas() -> None:
     assert abs(_modem_a_e() - a_e) <= s, _modem_a_e()
 
 
-@expected_failure(_a_mu_reason())
+@expected_failure(_a_mu_reason)
 def test_target_the_muon_anomaly_is_codatas() -> None:
     """Target (CODATA 2022): the muon's anomalous magnetic moment from the package is CODATA's within its standard
     uncertainty (today the discrete day's series on the electron's first line, summed at the measured alpha: no line

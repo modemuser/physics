@@ -33,6 +33,7 @@ import cmath
 import itertools
 import math
 from collections import Counter
+from collections.abc import Mapping
 from fractions import Fraction
 from functools import lru_cache
 
@@ -43,6 +44,7 @@ from physics import alphabet
 from physics import e8
 from physics import particles as P
 from physics.alphabet import DALETH as DAY
+from physics.cache import freeze
 from physics.particles import masses as Ms
 from physics.data import pdg
 from physics.particles import mixing as X
@@ -50,7 +52,6 @@ from physics.particles import pmns_guesses as G
 
 FAMILIES = X.FAMILIES
 N = len(FAMILIES)
-ENTRY = X.ENTRY
 ZERO_TOL = 10 ** -9
 PHASE_DENOMINATOR = 2 * DAY * N * Ms.RING          # the largest denominator a structural phase is read with
 
@@ -69,7 +70,13 @@ def lepton_square() -> NDArray[np.float64]:
 
 def circulant_law() -> NDArray[np.float64]:
     """ENTRY^2 (N 1 - J)"""
-    return ENTRY ** 2 * (N * np.eye(N) - np.ones((N, N)))
+    return X.ENTRY ** 2 * (N * np.eye(N) - np.ones((N, N)))
+
+
+def __getattr__(name: str):
+    if name == "ENTRY":
+        return X.ENTRY
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 @lru_cache(maxsize=1)
@@ -79,7 +86,7 @@ def alignment() -> NDArray[np.float64]:
     for s in itertools.product((1, -1), repeat=N - 1):
         D = np.diag((1, *s)).astype(float)
         if np.allclose(D @ H @ D, circulant_law()):
-            return D
+            return freeze(D)
     raise ValueError("the bare square is no signed circulant")
 
 
@@ -193,7 +200,7 @@ def ring_weyl_group() -> tuple[NDArray[np.int64], ...]:
                     seen[h.tobytes()] = h
                     nxt.append(h)
         frontier = nxt
-    return tuple(seen.values())
+    return freeze(tuple(seen.values()))
 
 
 def family_roots(kind: str) -> list[tuple[int, ...]]:
@@ -231,7 +238,7 @@ def coxeter_elements() -> tuple[NDArray[np.int64], ...]:
     for order in itertools.permutations(range(1, len(e8.THETA) + 1)):
         c = e8.word(order)
         seen.setdefault(c.tobytes(), c)
-    return tuple(seen.values())
+    return freeze(tuple(seen.values()))
 
 
 def coxeter_plane(c: NDArray[np.int64]) -> NDArray[np.complex128]:
@@ -257,10 +264,10 @@ def coxeter_steps(c: NDArray[np.int64], roots: list[tuple[int, ...]]) -> tuple[F
 
 
 @lru_cache(maxsize=None)
-def coxeter_family_steps(kind: str) -> Counter:
+def coxeter_family_steps(kind: str) -> Mapping[tuple[Fraction, ...], int]:
     """how many of the Coxeter elements give each sorted triple of steps between the families' roots"""
     rs = family_roots(kind)
-    return Counter(coxeter_steps(c, rs) for c in coxeter_elements())
+    return freeze(Counter(coxeter_steps(c, rs) for c in coxeter_elements()))
 
 
 def coxeter_share_with_step(step: Fraction, kind: str) -> float:

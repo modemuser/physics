@@ -22,11 +22,12 @@ fraction of a link) was withdrawn and has left the package.
 """
 from __future__ import annotations
 
+from collections.abc import Mapping
 from fractions import Fraction
-from functools import lru_cache
 
 import numpy as np
 
+from physics.cache import disk_cache, freeze
 from physics.spacetime import gravity
 
 _SHRINK = Fraction(9, 10)       # number: the places' geometric spacing toward the stop (a numerics setting)
@@ -43,18 +44,17 @@ def places(M: Fraction = Fraction(1)) -> list[Fraction]:
     return out + [Fraction(0)]
 
 
-@lru_cache(maxsize=None)
+@disk_cache
 def hop_shares(M: Fraction = Fraction(1), dt: float = 0.3) -> np.ndarray:
     """p_k for each place; zero at the stop (no ticks left)."""
     d = places(M)
     stop = M / 2
     p = [float(gravity.light_speed(M, stop + d[k])) * dt / float(d[k] - d[k + 1]) for k in range(len(d) - 1)]
-    return np.array(p + [0.0])
+    return freeze(np.array(p + [0.0]))
 
 
-def send(ticks: int, M: Fraction = Fraction(1), dt: float = 0.3) -> dict:
-    """A unit count at the outermost place moving in; after `ticks` ticks: share at the stop or beyond (crossed),
-    share gone back out past the start (returned), and where the rest stands."""
+@disk_cache
+def _send_cached(ticks: int, M: Fraction, dt: float) -> Mapping[str, float | int]:
     p = hop_shares(M, dt)
     assert p.max() <= 1
     u = np.zeros(len(p))                 # inward counts
@@ -68,8 +68,14 @@ def send(ticks: int, M: Fraction = Fraction(1), dt: float = 0.3) -> dict:
         v = v - back
         v[:-1] += back[1:]
         out += back[0]                   # outward flow past the start
-    return {"crossed": float(u[-1] + v[-1]), "returned": float(out), "held": float(u[:-1].sum()),
-            "front_place": int(np.argmax(u))}
+    return freeze({"crossed": float(u[-1] + v[-1]), "returned": float(out), "held": float(u[:-1].sum()),
+                   "front_place": int(np.argmax(u))})
+
+
+def send(ticks: int, M: Fraction = Fraction(1), dt: float = 0.3) -> dict:
+    """A unit count at the outermost place moving in; after `ticks` ticks: share at the stop or beyond (crossed),
+    share gone back out past the start (returned), and where the rest stands."""
+    return dict(_send_cached(int(ticks), Fraction(M), float(dt)))
 
 
 def _sum_to(eps: Fraction, w, M: Fraction):
@@ -79,11 +85,13 @@ def _sum_to(eps: Fraction, w, M: Fraction):
     return sum(w(k, stop + d[k]) / p[k] for k in range(len(d) - 1) if d[k + 1] >= eps * M)
 
 
+@disk_cache
 def ticks_to_reach(eps: Fraction, M: Fraction = Fraction(1)) -> float:
     """The outside's ticks a share waits, in mean, to reach distance eps M from the stop: sum of 1/p_k."""
     return _sum_to(eps, lambda k, rho: 1.0, M)
 
 
+@disk_cache
 def own_ticks_to_reach(eps: Fraction, M: Fraction = Fraction(1)) -> float:
     """The share's own ticks on the way: N_k per outside tick while it waits, sum of N_k/p_k (dt units)."""
     return _sum_to(eps, lambda k, rho: float(gravity.clock(M, rho)), M)

@@ -12,16 +12,19 @@ from __future__ import annotations
 
 import csv
 import os
+from collections.abc import Mapping
 from functools import lru_cache
+
+from physics.cache import freeze
 
 CCFR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'registry', 'data',
                     'ccfr1998_gls.csv')
 
 
 @lru_cache(maxsize=1)
-def _rows() -> tuple[dict[str, str], ...]:
+def _rows() -> tuple[Mapping[str, str], ...]:
     with open(CCFR, newline='') as f:
-        return tuple(csv.DictReader(f))
+        return freeze(tuple(csv.DictReader(f)))
 
 
 def gls() -> tuple[tuple[float, float, float, float], ...]:

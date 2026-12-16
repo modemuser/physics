@@ -33,16 +33,19 @@ from __future__ import annotations
 import csv
 import os
 import re
+from collections.abc import Mapping
 from fractions import Fraction
 from functools import lru_cache
 from typing import NamedTuple
+
+from physics.cache import freeze
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..', 'registry', 'data'))
 
 
 @lru_cache(maxsize=1)
-def ground_states() -> dict[tuple[int, int], float]:
+def ground_states() -> Mapping[tuple[int, int], float]:
     """{(Z, N): measured binding in MeV}."""
     out: dict[tuple[int, int], float] = {}
     with open(os.path.join(DATA, 'iaea_ground_states.csv')) as f_in:
@@ -54,18 +57,18 @@ def ground_states() -> dict[tuple[int, int], float]:
             if Z < 2 or N < 2 or not r['binding'].strip() or r['me_systematics'].strip() == 'Y':
                 continue
             out[(Z, N)] = round(float(r['binding']) / 1000, 3) * (Z + N)
-    return out
+    return freeze(out)
 
 
 @lru_cache(maxsize=1)
-def _first_rows() -> dict[tuple[str, str], dict[str, str]]:
+def _first_rows() -> Mapping[tuple[str, str], Mapping[str, str]]:
     """the file read once: the first row for each (z, n) as the file writes them (a miss in binding used to read the
     whole file again, since lru_cache keeps no KeyError)"""
     out: dict[tuple[str, str], dict[str, str]] = {}
     with open(os.path.join(DATA, 'iaea_ground_states.csv')) as f_in:
         for r in csv.DictReader(f_in):
             out.setdefault((r['z'], r['n']), r)
-    return out
+    return freeze(out)
 
 
 @lru_cache(maxsize=None)
@@ -79,7 +82,7 @@ def binding(Z: int, N: int) -> float:
 
 
 @lru_cache(maxsize=1)
-def bindings() -> dict[tuple[int, int], tuple[float, float]]:
+def bindings() -> Mapping[tuple[int, int], tuple[float, float]]:
     """{(Z, N): (binding, its standard uncertainty) in MeV} for every nuclide of two nucleons or more that the IAEA
     gives a measured binding: binding(Z, N) unrounded (the light ones with Z or N below 2 included), and the file's
     unc_ba (keV a nucleon) times A. The evaluators' estimates (me_systematics) are left out, as in ground_states(),
@@ -93,11 +96,11 @@ def bindings() -> dict[tuple[int, int], tuple[float, float]]:
         if Z + N < 2 or not r['binding'].strip() or r['me_systematics'].strip() == 'Y':
             continue
         out[(Z, N)] = (binding(Z, N), float(r['unc_ba']) / 1000 * (Z + N))
-    return out
+    return freeze(out)
 
 
 @lru_cache(maxsize=1)
-def ground_spins() -> dict[tuple[int, int], tuple[str, Fraction | None, int | None, bool]]:
+def ground_spins() -> Mapping[tuple[int, int], tuple[str, Fraction | None, int | None, bool]]:
     """{(Z, N): (the file's J-pi text, J, parity, firm)} of the ground state of every nuclide whose J-pi the IAEA's
     ground-state file gives (column jp), read by parse_jp; nuclides with or without a measured binding."""
     out: dict[tuple[int, int], tuple[str, Fraction | None, int | None, bool]] = {}
@@ -108,13 +111,13 @@ def ground_spins() -> dict[tuple[int, int], tuple[str, Fraction | None, int | No
             continue
         if r['jp'].strip():
             out[(Z, N)] = (r['jp'].strip(), *parse_jp(r['jp']))
-    return out
+    return freeze(out)
 
 
 PARTICLE_EMISSION: frozenset[str] = frozenset({'N', '2N', 'P', '2P'})
 
 
-def _nuclides() -> list[tuple[int, int, dict[str, str]]]:
+def _nuclides() -> list[tuple[int, int, Mapping[str, str]]]:
     out = []
     for (z, n), r in _first_rows().items():
         try:
@@ -125,10 +128,10 @@ def _nuclides() -> list[tuple[int, int, dict[str, str]]]:
 
 
 @lru_cache(maxsize=1)
-def alpha_energies() -> dict[tuple[int, int], tuple[float, float]]:
+def alpha_energies() -> Mapping[tuple[int, int], tuple[float, float]]:
     """{(Z, N): (Q_alpha, its uncertainty)} in MeV: the file's qa and unc_qa (keV), every nuclide with a qa."""
-    return {(Z, N): (float(r['qa']) / 1000, float(r['unc_qa'] or 'nan') / 1000)
-            for Z, N, r in _nuclides() if r['qa'].strip()}
+    return freeze({(Z, N): (float(r['qa']) / 1000, float(r['unc_qa'] or 'nan') / 1000)
+                   for Z, N, r in _nuclides() if r['qa'].strip()})
 
 
 def element_z(symbol: str) -> int:
@@ -137,13 +140,13 @@ def element_z(symbol: str) -> int:
 
 
 @lru_cache(maxsize=1)
-def charge_radii() -> dict[tuple[int, int], tuple[float, float]]:
+def charge_radii() -> Mapping[tuple[int, int], tuple[float, float]]:
     """{(Z, N): (rms charge radius, its uncertainty)} in fm: the file's radius and unc_r."""
-    return {(Z, N): (float(r['radius']), float(r['unc_r'] or 'nan')) for Z, N, r in _nuclides() if r['radius'].strip()}
+    return freeze({(Z, N): (float(r['radius']), float(r['unc_r'] or 'nan')) for Z, N, r in _nuclides() if r['radius'].strip()})
 
 
 @lru_cache(maxsize=1)
-def observed() -> dict[tuple[int, int], tuple[str, int]]:
+def observed() -> Mapping[tuple[int, int], tuple[str, int]]:
     """{(Z, N): (first decay mode, year of discovery)} for every nuclide the file gives a discovery year; a stable
     one has the mode 'STABLE', one whose mode the file leaves blank ''."""
     out = {}
@@ -153,7 +156,7 @@ def observed() -> dict[tuple[int, int], tuple[str, int]]:
             continue
         mode = 'STABLE' if r['half_life'].strip().upper() == 'STABLE' else r['decay_1'].strip()
         out[(Z, N)] = (mode, int(year))
-    return out
+    return freeze(out)
 
 
 # ---------------------------------------------------------------- the measured levels
@@ -199,7 +202,7 @@ def parse_jp(text: str) -> tuple[Fraction | None, int | None, bool]:
 
 
 @lru_cache(maxsize=1)
-def _all_levels() -> dict[tuple[int, int], tuple[Level, ...]]:
+def _all_levels() -> Mapping[tuple[int, int], tuple[Level, ...]]:
     out: dict[tuple[int, int], list[Level]] = {}
     with open(os.path.join(DATA, 'iaea_levels.csv')) as f_in:
         for r in csv.DictReader(f_in):
@@ -212,7 +215,7 @@ def _all_levels() -> dict[tuple[int, int], tuple[Level, ...]]:
             J, par, firm = parse_jp(r['jp'])
             order = int(r['jp_order']) if r['jp_order'].strip().isdigit() else None
             out.setdefault((Z, N), []).append(Level(e / 1000, J, par, order, firm, r['jp'].strip()))
-    return {k: tuple(sorted(v, key=lambda lv: lv.energy)) for k, v in out.items()}
+    return freeze({k: tuple(sorted(v, key=lambda lv: lv.energy)) for k, v in out.items()})
 
 
 def levels(Z: int, N: int) -> list[Level]:

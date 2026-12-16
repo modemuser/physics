@@ -17,6 +17,7 @@ from numpy.typing import NDArray
 
 from physics import alphabet
 from physics import config
+from physics.cache import disk_cache, freeze
 from physics.thermo import information
 from physics import particles
 from physics import pipeline
@@ -48,7 +49,7 @@ def kernel_table(L2: int = 128, fit: tuple[float, float] = (10.0, 30.0)) -> tupl
     periodic box of side L2, with the constant and r^2 term of the periodic images removed by a fit to 1/(pi r) on `fit`
     (run 1933 did the same on a box of 256); pi the half turn."""
     g, n = green_table(L2, fit)
-    return g / alphabet.half_turn(), n
+    return freeze((g / alphabet.half_turn(), n))
 
 
 def _build_net_operator(
@@ -118,7 +119,7 @@ def _build_net_operator(
     return xs, ys, zs, sx, sy, sz, v_pot, g_eff, mv
 
 
-@lru_cache(maxsize=32)
+@disk_cache(maxsize=32)
 def _solve_net_atom(
     L: int,
     m: float,

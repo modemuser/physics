@@ -33,11 +33,12 @@ import itertools
 import math
 import statistics
 from fractions import Fraction
-from functools import lru_cache
+from collections.abc import Mapping
 
 from scipy import stats
 
 from physics import config
+from physics.cache import disk_cache, freeze
 from physics.modem import angular_momentum as AM
 from physics.nuclei import chart
 from physics.data import iaea
@@ -71,7 +72,7 @@ def nearest_law(r: float) -> str:
 
 # ---------------------------------------------------------------- the measured ratio
 
-@lru_cache(maxsize=1)
+@disk_cache
 def even_even() -> tuple[tuple[int, int], ...]:
     """Every even-even (Z, N), Z and N above nought, whose lowest measured level is a 0+ at zero."""
     out = []
@@ -92,14 +93,14 @@ def r42(Z: int, N: int, firm: bool = False) -> float | None:
     return four.energy / two.energy
 
 
-@lru_cache(maxsize=None)
-def r42_table(firm: bool = False) -> dict[tuple[int, int], float]:
+@disk_cache
+def r42_table(firm: bool = False) -> Mapping[tuple[int, int], float]:
     out = {}
     for k in even_even():
         r = r42(*k, firm=firm)
         if r is not None:
             out[k] = r
-    return out
+    return freeze(out)
 
 
 def r42_summary(firm: bool = False) -> dict:
@@ -162,7 +163,7 @@ def closure_chains(firm: bool = False) -> dict[int, tuple[int, int]]:
 
 # ---------------------------------------------------------------- the moment of inertia of the pile (a guide)
 
-@lru_cache(maxsize=1)
+@disk_cache
 def _pixels_by_distance() -> tuple[tuple[int, int, int], ...]:
     """The raster's pixels (whole coordinates of even sum) by distance from a pixel at the origin."""
     reach = EVEN * EVEN * EVEN                                    # far enough for the heaviest nuclides' A/2 pixels

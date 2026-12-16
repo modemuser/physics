@@ -30,10 +30,11 @@ from __future__ import annotations
 
 import itertools
 import warnings
-from functools import lru_cache
+from collections.abc import Mapping
 from typing import Any
 
 from physics import config, e8
+from physics.cache import disk_cache, freeze
 from physics.nuclei import chart as nu
 from physics.nuclei import chart_shake as CS
 from physics.nuclei import slots, spin_isospin
@@ -54,7 +55,7 @@ def _closures() -> tuple[int, ...]:
 
 # ---------------------------------------------------------------- H-106: the gaps at the closures
 
-@lru_cache(maxsize=None)
+@disk_cache
 def _drop(kind: str, c: int) -> tuple[float, float, int]:
     """closure_drop at c; (nan, nan, 0) where no measured line has the three nuclides"""
     with warnings.catch_warnings():
@@ -169,8 +170,8 @@ def measured_bound(Z: int, N: int) -> bool | None:
     return all(b > x for x in lower)
 
 
-@lru_cache(maxsize=1)
-def drip_table() -> dict[int, tuple[int, int, int, bool]]:
+@disk_cache
+def drip_table() -> Mapping[int, tuple[int, int, int, bool]]:
     """{Z: (chart border, heaviest measured bound N, measured edge, drip shown)} for every element with a measured bound
     nuclide; the drip is shown by the masses when a measured isotope beyond the heaviest bound one is unbound."""
     M = ground_states()
@@ -183,7 +184,7 @@ def drip_table() -> dict[int, tuple[int, int, int, bool]]:
         last = max(bound)
         shown = any(measured_bound(Z, N) is False for N in Ns if N > last)
         out[Z] = (chart_border(Z), last, Ns[-1], shown)
-    return out
+    return freeze(out)
 
 
 # ---------------------------------------------------------------- H-117: the Lambda

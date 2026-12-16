@@ -6,11 +6,13 @@ Reads E1..E8 via E8's sub-diagrams (e8.storey_roots), E0's invariants (e8.series
 from __future__ import annotations
 
 import math
+from collections.abc import Mapping
 from fractions import Fraction
 from functools import lru_cache
 from typing import Callable, Sequence, TypeVar
 
 from physics import config, e8, labels, particles
+from physics.cache import freeze
 from physics.alphabet import ALEPH, BETH, DALETH, GIMEL, clock, interval, psi, ruler, side_shares
 from physics.e8 import Root, series as S
 from physics.machine import reflect, tick
@@ -48,7 +50,7 @@ def _day_bit_counts(r: Root) -> tuple[int, int]:
 
 
 @lru_cache(maxsize=1)
-def storey_shares_born() -> dict[str, dict[int, set]]:
+def storey_shares_born() -> Mapping[str, Mapping[int, frozenset]]:
     """Values of the chronon's sides, shares, and derived quantities born at each storey n = 1..8."""
     def sides(r: Root) -> tuple[int, int]:
         return reflect.sides(r)
@@ -58,7 +60,7 @@ def storey_shares_born() -> dict[str, dict[int, set]]:
         se, so = side_shares(*sides(r))
         return so, se
 
-    return {
+    return freeze({
         "sides": born_on_storeys(sides),
         "B": born_on_storeys(lambda r: sum(sides(r))),
         "p": born_on_storeys(lambda r: sides(r)[0] - sides(r)[1]),
@@ -72,7 +74,7 @@ def storey_shares_born() -> dict[str, dict[int, set]]:
         "min_share": born_on_storeys(lambda r: min(sh(r))),
         "Q_day": born_on_storeys(lambda r: _day_bit_counts(r)[1]),
         "ways": born_on_storeys(lambda r: math.comb(DALETH, _day_bit_counts(r)[1])),
-    }
+    })
 
 
 def born(quantity: str, n: int) -> list:
@@ -137,7 +139,7 @@ def _sm_families() -> list[set[tuple[int, ...]]]:
 
 
 @lru_cache(maxsize=1)
-def storey_couplings_summary() -> dict[int, dict[str, object]]:
+def storey_couplings_summary() -> Mapping[int, Mapping[str, object]]:
     """Weak mixing trace Tr(T3^2)/Tr(Q^2), complete SM families, and born gauge/gravity couplings on E1..E8."""
     fams = _sm_families()
     sh = storey_shares_born()["four_sigma_e_sigma_o"]
@@ -174,13 +176,13 @@ def storey_couplings_summary() -> dict[int, dict[str, object]]:
             "alpha_em_born": em_born,
             "grav_born": g_born,
         }
-    return out
+    return freeze(out)
 
 
 def coupling(key: str, n: int) -> list:
     """a coupling of storey_couplings_summary() at E_n as a list in order: a set's values, one value, or none"""
     v = storey_couplings_summary()[n][key]
-    return sorted(v) if isinstance(v, set) else [] if v is None else [v]   # type: ignore[arg-type]
+    return sorted(v) if isinstance(v, (set, frozenset)) else [] if v is None else [v]   # type: ignore[arg-type]
 
 
 def e1_to_e7_cannot_be_checks() -> dict[int, dict[str, object]]:

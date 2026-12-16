@@ -29,6 +29,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from physics import alphabet
+from physics.cache import disk_cache, freeze
 from physics.e8 import CARTAN, ROOTS
 from physics.e8 import icosian
 
@@ -48,7 +49,7 @@ def ring() -> icosian.Icosians:
     return icosian.Icosians(unit=icosian.orbits()[0][0])
 
 
-@lru_cache(maxsize=1)
+@disk_cache
 def units() -> tuple[Vec, ...]:
     """the 120 unit icosians (the first orbit of roots)"""
     return tuple(tuple(int(c) for c in ROOTS[i]) for i in icosian.orbits()[0])
@@ -59,7 +60,7 @@ def zphi(a: int, b: int, x: Vec) -> NDArray[np.int64]:
     return a * np.array(x, dtype=np.int64) + b * (icosian.phi_matrix() @ np.array(x, dtype=np.int64))
 
 
-@lru_cache(maxsize=1)
+@disk_cache
 def frame() -> tuple[Vec, Vec, Vec, Vec]:
     """(1, i, j, k): units of the ring with i^2 = j^2 = -1, k = i j, in which (1 + i + j + k)/2 and (i + j/phi + phi k)/2
     are units, as in Parzanchevski and Sarnak's icosians (section 4.1.4); the first such pair (i, j) in the roots' order."""
@@ -79,14 +80,14 @@ def frame() -> tuple[Vec, Vec, Vec, Vec]:
     raise ValueError("no frame of the paper's icosians among the units")
 
 
-@lru_cache(maxsize=1)
+@disk_cache
 def hamilton() -> NDArray[np.float64]:
     """Q (4 x 8): Q x = the Hamilton coordinates of sigma_1(x) in the frame, sum (Q x)^2 = sigma_1(N(x)). On the screen
     half the E8 form is (1 + 1/sqrt5) Re(sigma_1(x) conj sigma_1(y)) (test_icosian: the first orbit's screen norm)."""
     Gp, _ = icosian.galois_halves()
     A = CARTAN.astype(np.float64)
     s5 = 2 * icosian.PHI - 1
-    return np.array([A @ Gp @ np.array(b, dtype=np.float64) for b in frame()]) / (1 + 1 / s5)
+    return freeze(np.array([A @ Gp @ np.array(b, dtype=np.float64) for b in frame()]) / (1 + 1 / s5))
 
 
 def su2(x: Vec | NDArray[np.int64]) -> NDArray[np.complex128]:
@@ -110,7 +111,7 @@ def _classes(elements: list[Vec]) -> list[Vec]:
     return reps
 
 
-@lru_cache(maxsize=1)
+@disk_cache
 def event_of_two_letters() -> tuple[Vec, ...]:
     """the q + 1 = 5 classes of norm 2: 1 + u, u a unit of trace zero, and their right multiples by units"""
     R = ring()
@@ -121,14 +122,14 @@ def event_of_two_letters() -> tuple[Vec, ...]:
     return tuple(_classes(allg))
 
 
-@lru_cache(maxsize=1)
+@disk_cache
 def golden_gate() -> Vec:
     """T60 = (2 + phi) i + j + k in the frame (PS section 4.1.4)"""
     _, i, j, k = frame()
     return tuple(int(c) for c in zphi(2, 1, i) + np.array(j) + np.array(k))
 
 
-@lru_cache(maxsize=1)
+@disk_cache
 def golden_letters() -> tuple[Vec, ...]:
     """the q + 1 = 60 classes of norm 7 + 5 phi: u T60 for u in the units, one per class"""
     R = ring()
@@ -142,14 +143,14 @@ def _left(g: Vec) -> NDArray[np.int64]:
     return ring().left(g)
 
 
-@lru_cache(maxsize=None)
+@disk_cache
 def primitive(l: int) -> NDArray[np.int64]:
     """every icosian of norm 2^l not divisible by 2: words of l events of two that do not turn back (rows: E8 coords)"""
     if l == 0:
-        return np.array(units(), dtype=np.int64)
+        return freeze(np.array(units(), dtype=np.int64))
     prev = primitive(l - 1)
     out = np.concatenate([prev @ _left(g).T for g in event_of_two_letters()])
-    return out[~(out % 2 == 0).all(axis=1)]
+    return freeze(out[~(out % 2 == 0).all(axis=1)])
 
 
 def shell(l: int) -> NDArray[np.int64]:
@@ -157,7 +158,7 @@ def shell(l: int) -> NDArray[np.int64]:
     return np.concatenate([2 ** ((l - j) // 2) * primitive(j) for j in range(l % 2, l + 1, 2)])
 
 
-@lru_cache(maxsize=None)
+@disk_cache
 def directions(l: int) -> NDArray[np.float64]:
     """the points of S(2^l) in PU(2): unit Hamilton 4-vectors, one of each +-x (the primitive ones of norm 2^j, j = l,
     l - 2, ...: a non-primitive word points where a shorter one does)"""
@@ -166,7 +167,7 @@ def directions(l: int) -> NDArray[np.float64]:
     P /= np.linalg.norm(P, axis=1)[:, None]
     s = np.sign(P[np.arange(len(P)), np.argmax(np.abs(P) > 1e-9, axis=1)])
     P = P * s[:, None]
-    return np.unique(np.round(P, 12), axis=0)
+    return freeze(np.unique(np.round(P, 12), axis=0))
 
 
 def points_in_pu2(l: int) -> int:
@@ -257,7 +258,7 @@ def invariants(d: int) -> NDArray[np.complex128]:
     return Vh[rank:].conj().T
 
 
-@lru_cache(maxsize=1)
+@disk_cache
 def unit_generators() -> tuple[Vec, Vec]:
     """(1 + i + j + k)/2 and (i + j/phi + phi k)/2 in the frame"""
     one, i, j, k = (np.array(v) for v in frame())
@@ -265,14 +266,19 @@ def unit_generators() -> tuple[Vec, Vec]:
     return tuple(int(c) for c in h1), tuple(int(c) for c in h2)
 
 
+@disk_cache
+def _hecke_eigenvalues(letters: tuple[Vec, ...], d: int) -> tuple[float, ...]:
+    B = invariants(d)
+    if B.shape[1] == 0:
+        return ()
+    M = B.conj().T @ sum(sym(su2(g), d) for g in letters) @ B
+    return tuple(sorted(float(x) for x in np.linalg.eigvalsh((M + M.conj().T) / 2)))
+
+
 def hecke_eigenvalues(letters: tuple[Vec, ...], d: int) -> list[float]:
     """the eigenvalues of sum_i rho_d(g~_i) over the q + 1 classes, on the unit-invariant forms of degree d (empty when
     there are none); at d = 0 the single eigenvalue q + 1"""
-    B = invariants(d)
-    if B.shape[1] == 0:
-        return []
-    M = B.conj().T @ sum(sym(su2(g), d) for g in letters) @ B
-    return sorted(float(x) for x in np.linalg.eigvalsh((M + M.conj().T) / 2))
+    return list(_hecke_eigenvalues(letters, d))
 
 
 def ramanujan_w(l: int, q: int = 4) -> float:
@@ -283,6 +289,7 @@ def ramanujan_w(l: int, q: int = 4) -> float:
 
 # ---- the golden gates' circuits --------------------------------------------------------------------------------
 
+@disk_cache
 def golden_circuits(t: int) -> int:
     """the number of distinct PU(2) elements among the circuits c0 T c1 ... T ct (c in the 60 units modulo +-1, interior
     c != 1): PS (1.1) says |C|^2 (|C| - 1)^(t - 1)"""

@@ -30,6 +30,7 @@ import mpmath
 import sympy as sp
 
 from physics import alphabet, config
+from physics.cache import disk_cache
 from physics.spacetime import echoes, two_bodies
 from physics.data import gpb, gwtc
 
@@ -177,6 +178,7 @@ def _radial(w, A, a, m, s, n_over):
     return be(n_over) - al(n_over - 1) * ga(n_over) / up - al(n_over) * ga(n_over + 1) / down
 
 
+@disk_cache
 def kerr_ringdown(a: float, l: int = 2, m: int = 2, n: int = 0) -> complex:
     """M w of Kerr's (l, m, n) gravitational mode (s = -2), the root of Leaver's radial and angular fractions, a in
     units of M. Seeded from the Schwarzschild WKB mode (echoes.ringdown)."""

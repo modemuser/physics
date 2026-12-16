@@ -200,7 +200,7 @@ def _p_rows_today() -> str:
             f"{-off[lo]:.1f} per cent ({lo}); the correlation is not in first_ionization")
 
 
-@expected_failure(_p_rows_today())
+@expected_failure(_p_rows_today)
 def test_target_the_first_ionization_of_the_p_rows_is_nists() -> None:
     """Target (NIST ASD): the first ionization energies of B to Ne and Al to Ar from the package are NIST's within
     NIST's uncertainty."""

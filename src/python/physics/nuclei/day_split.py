@@ -41,6 +41,7 @@ from typing import Sequence
 import numpy as np
 
 from physics import e8
+from physics.cache import freeze
 from physics.machine.tick import bits
 from physics.modem import modulation as _modem
 from physics.e8 import Root
@@ -89,14 +90,14 @@ def _kernel_table(mu: float, L: int = 64) -> np.ndarray:
     lam = (cx * cy + cy * cz + cz * cx) / 3
     if mu > 0:
         K = np.fft.ifftn(1.0 / (1.0 - (1.0 - mu) * lam)).real
-        return K / K[0, 0, 0]
+        return freeze(K / K[0, 0, 0])
     d = 1 - lam
     sing = d < 1e-12
     inv = np.where(sing, 0.0, 1.0 / np.where(sing, 1.0, d))
     F = np.fft.ifftn(inv).real
     w = watson_fcc()
     g = w - (F[0, 0, 0] - F)
-    return g / w
+    return freeze(g / w)
 
 
 def spread(mu: float, x: Site, L: int = 64) -> float:
@@ -163,7 +164,7 @@ def kernel_at_frequency(k: int, L: int = 144) -> np.ndarray:
     lam = (c[:, None, None] * c[None, :, None] + c[None, :, None] * c[None, None, :]
            + c[None, None, :] * c[:, None, None]) / 3
     Kc = np.fft.ifftn(1 / (1 - alphabet.spiral(Fraction(k, DAY)) * lam)).real
-    return Kc / Kc[0, 0, 0]
+    return freeze(Kc / Kc[0, 0, 0])
 
 
 def balance_by_frequency(sites: Sequence[Site], idx: Sequence[int], overlaps: dict[int, np.ndarray],

@@ -37,6 +37,7 @@ from fractions import Fraction
 import numpy as np
 
 from physics.alphabet import DALETH
+from physics.cache import disk_cache
 from physics.counts import LINKS
 from physics.modem import durations as D
 from physics.nuclei import day_split
@@ -73,6 +74,7 @@ def hamiltonian(A: int, Z: int):
     return sum(2 * (-27 * E + DALETH * Dij) for E, Dij in st.operators)      # Dij = 30 t.t E
 
 
+@disk_cache
 def ground_pull(A: int, Z: int) -> tuple[float, float]:
     """(pull per pair by the mean 900, S(S+1)) of the most-bound spin-isospin state."""
     from physics.nuclei import spin_isospin

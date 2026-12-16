@@ -47,6 +47,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from physics import alphabet, config
+from physics.cache import freeze
 
 BORROWED_LAWS: tuple[str, ...] = ("law_coulomb_1_over_r", "law_the_thread")
 
@@ -202,9 +203,9 @@ def harmonics(n: int) -> NDArray[np.float64]:
     import sympy as sp
     degree = n - 1
     if degree < 2:
-        return np.eye(len(_monomials(degree)))
+        return freeze(np.eye(len(_monomials(degree))))
     ns = sp.Matrix(_laplacian_matrix(degree).tolist()).nullspace()
-    return np.array([[float(v) for v in col] for col in ns], dtype=np.float64).T
+    return freeze(np.array([[float(v) for v in col] for col in ns], dtype=np.float64).T)
 
 
 def harmonic_count(n: int) -> int:

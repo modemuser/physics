@@ -8,16 +8,19 @@ from __future__ import annotations
 
 import csv
 import os
+from collections.abc import Mapping
 from functools import lru_cache
+
+from physics.cache import freeze
 
 CLOCKS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'registry', 'data',
                       'clocks.csv')
 
 
 @lru_cache(maxsize=None)
-def _rows() -> dict[str, tuple[float, str, str]]:
+def _rows() -> Mapping[str, tuple[float, str, str]]:
     with open(CLOCKS) as f:
-        return {r['parameter']: (float(r['value']), r['unit'], r['reference']) for r in csv.DictReader(f)}
+        return freeze({r['parameter']: (float(r['value']), r['unit'], r['reference']) for r in csv.DictReader(f)})
 
 
 def value(parameter: str) -> float:

@@ -18,13 +18,16 @@ from __future__ import annotations
 
 import csv
 import os
+from collections.abc import Mapping
 from functools import lru_cache
+
+from physics.cache import freeze
 
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'registry', 'data')
 
 
 @lru_cache(maxsize=None)
-def _rows() -> tuple[dict, ...]:
+def _rows() -> tuple[Mapping[str, Any], ...]:
     out = []
     with open(os.path.join(DATA, 'ruester2006.csv')) as f:
         for r in csv.DictReader(f):
@@ -33,10 +36,10 @@ def _rows() -> tuple[dict, ...]:
                         "rho_max": float(r["rho_max_g_cm3"]), "P": float(r["P_dyn_cm2"]), "n_b": float(r["n_b_cm3"]),
                         "measured": {"Y": True, "N": False}.get(r["measured_mass"].strip()),
                         "reference": r["reference"]})
-    return tuple(out)
+    return freeze(out)
 
 
-def rows(table: str) -> list[dict]:
+def rows(table: str) -> list[Mapping[str, Any]]:
     return sorted((r for r in _rows() if r["table"] == table), key=lambda r: r["order"])
 
 

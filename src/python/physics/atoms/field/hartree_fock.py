@@ -21,6 +21,8 @@ from typing import Any
 
 import numpy as np
 
+from physics import alphabet
+from physics.cache import disk_cache
 from physics.atoms.field.self_consistent import HARTREE_EV, hund, parse  # noqa: F401  (re-exported for callers)
 from physics.atoms.field.grid import RadialGrid
 
@@ -204,25 +206,45 @@ def solve(z: int, config: dict[str, tuple[float, float]], tol: float = 1e-9, dam
             "v_h": v_h, "fock": F_new}
 
 
+@disk_cache
+def _solve_energy_iters(z: int, cfg_items: tuple[tuple[str, tuple[float, float]], ...], tol: float, damp: float,
+                        max_iter: int, relativistic: bool) -> tuple[float, int]:
+    res = solve(z, dict(cfg_items), tol=tol, damp=damp, max_iter=max_iter, relativistic=relativistic)
+    return float(res["E"]), int(res["iterations"])
+
+
+def _energy_solver(z: int, config: dict[str, tuple[float, float]], tol: float = 1e-9, damp: float = 0.5,
+                   max_iter: int = 300, relativistic: bool = False) -> dict[str, Any]:
+    cfg_items = tuple((str(k), (float(v[0]), float(v[1]))) for k, v in config.items())
+    e, iters = _solve_energy_iters(int(z), cfg_items, float(tol), float(damp), int(max_iter), bool(relativistic))
+    return {"E": e, "iterations": iters}
+
+
 def energy(z: int, config: dict[str, Any], **kw: Any) -> float:
     first = next(iter(config.values()))
     cfg = hund(config) if isinstance(first, int) else config
-    return float(solve(z, cfg, **kw)["E"])
+    if "basis" in kw:
+        return float(solve(z, cfg, **kw)["E"])
+    return float(_energy_solver(z, cfg, **kw)["E"])
 
 
 def move_energy(z: int, **kw: Any) -> dict[str, Any]:
     """atoms.field.self_consistent.move_energy with exact exchange (run 2340); relativistic=True for Dirac's equation (run 2342)."""
     from physics.atoms.field import self_consistent as field
     kw.setdefault("max_iter", 600)
-    return field.move_energy(z, solver=solve, **kw)
+    solver = solve if "basis" in kw else _energy_solver
+    return field.move_energy(z, solver=solver, **kw)
 
 
 def ionization(z: int, config: dict[str, tuple[float, float]], config_ion: dict[str, tuple[float, float]],
                relativistic: bool = False) -> float:
     """Energy to take the electron that config has and config_ion lacks away, in eV (both solved with solve)."""
-    return (solve(z, config_ion, relativistic=relativistic)["E"] - solve(z, config, relativistic=relativistic)["E"]) * HARTREE_EV
+    e_ion = _energy_solver(z, config_ion, relativistic=relativistic)["E"]
+    e_cfg = _energy_solver(z, config, relativistic=relativistic)["E"]
+    return (e_ion - e_cfg) * HARTREE_EV
 
 
+@disk_cache
 def first_ionization(z: int, relativistic: bool = False) -> float:
     """First ionization energy (eV) of atom z from its measured configuration (atoms.valence), the electron taken from
     the outermost subshell: highest n, then highest l (B to Ne lose 2p, not 2s; Pd loses 4d; Fe loses 4s, not 3d);
@@ -235,6 +257,7 @@ def first_ionization(z: int, relativistic: bool = False) -> float:
     return ionization(z, hund(cfg), hund(ion), relativistic)
 
 
+@disk_cache
 def one_electron_1s(z: int) -> tuple[float, float]:
     """(the engine's 1s eigenvalue with Dirac's equation, Dirac's exact c^2 (sqrt(1 - (Z/c)^2) - 1)) in Hartree (run 2342)."""
     c = light_speed()

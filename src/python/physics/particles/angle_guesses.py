@@ -33,12 +33,14 @@ next to some candidate.
 from __future__ import annotations
 
 import math
+from collections.abc import Mapping
 from fractions import Fraction
 from functools import lru_cache
 
 from physics import alphabet
 from physics import particles as P
 from physics.alphabet import ALEPH, BETH, DALETH
+from physics.cache import freeze
 from physics.particles import composites as C
 from physics.particles import hand_pairing as H
 from physics.particles import quark_angle as QA
@@ -66,7 +68,7 @@ def _one(values: set) -> tuple[int, int]:
 
 
 @lru_cache(maxsize=None)
-def part_sides(sector: str) -> dict[str, tuple[int, int]]:
+def part_sides(sector: str) -> Mapping[str, tuple[int, int]]:
     """the sorted sides (lo, hi) of the five parts of a sector's Dirac mass"""
     e1, o1 = QA._sides_of(QA.DOUBLET[sector])
     e2, o2 = QA._sides_of(QA.SINGLET[sector])
@@ -74,13 +76,13 @@ def part_sides(sector: str) -> dict[str, tuple[int, int]]:
     groups: dict[tuple, list] = {}
     for a, b in H.joined_pairs(sector):
         groups.setdefault((P.particle(a).places, P.particle(b).places), []).extend((a, b))
-    return {
+    return freeze({
         "doublet": _sorted((e1, o1)),
         "singlet": _sorted((e2, o2)),
         "fused": _one({_sorted(C.sides(C.vsum((a, b)))) for a, b in H.joined_pairs(sector)}),
         "colour sum": _one({_sorted(C.sides(C.vsum(v))) for v in groups.values()}),
         "mediant": _sorted(med),
-    }
+    })
 
 
 def slots(sector: str) -> dict[str, int]:
@@ -92,14 +94,14 @@ def slots(sector: str) -> dict[str, int]:
 
 
 @lru_cache(maxsize=1)
-def uniform_slots() -> dict[str, tuple[int, ...]]:
+def uniform_slots() -> Mapping[str, tuple[int, ...]]:
     """the distinct slots as functions of the sector (value triple leptons, up, down), none zero; the first name kept"""
     out: dict[str, tuple[int, ...]] = {}
     for name in slots("leptons"):
         vals = tuple(slots(s)[name] for s in SECTORS)
         if 0 not in vals and vals not in out.values():
             out[name] = vals
-    return out
+    return freeze(out)
 
 
 def counts() -> dict[str, int]:
@@ -155,7 +157,7 @@ def _ratios():
 
 
 @lru_cache(maxsize=1)
-def uniform_forms() -> dict[str, dict[str, tuple]]:
+def uniform_forms() -> Mapping[str, Mapping[str, tuple]]:
     """family -> name -> (leptons, up, down) of the quantity (delta, or r^2 for the r families)"""
     us = uniform_slots()
     (lep,) = H.rule_delta("leptons")
@@ -174,7 +176,7 @@ def uniform_forms() -> dict[str, dict[str, tuple]]:
         for y, yv in us.items():
             if x != y:
                 out["X/Y"][f"{x}/{y}"] = tuple(Fraction(a, b) for a, b in zip(xv, yv))
-    return out
+    return freeze(out)
 
 
 def _quantity(family: str) -> str:
@@ -196,7 +198,7 @@ def _p(sector: str, quantity: str, which: int) -> float:
 
 
 @lru_cache(maxsize=1)
-def uniform_verdict() -> dict[str, dict]:
+def _uniform_verdict() -> Mapping[str, Mapping]:
     """family -> tried, the forms that pass the leptons (with their quark scores), the double hits, and the double
     hits chance gives"""
     out = {}
@@ -219,7 +221,17 @@ def uniform_verdict() -> dict[str, dict]:
         out[fam] = {"tried": len(forms), "passes": passes, "double_narrow": dn, "double_wide": dw, "single_wide": sw,
                     "expected_narrow": len(passes) * _p("up", q, 0) * _p("down", q, 0),
                     "expected_wide": len(passes) * _p("up", q, 1) * _p("down", q, 1)}
-    return out
+    return freeze(out)
+
+
+def uniform_verdict() -> dict[str, dict]:
+    """family -> tried, the forms that pass the leptons (with their quark scores), the double hits, and the double
+    hits chance gives"""
+    return {
+        k: {**v, "double_narrow": list(v["double_narrow"]), "double_wide": list(v["double_wide"]),
+            "single_wide": list(v["single_wide"])}
+        for k, v in _uniform_verdict().items()
+    }
 
 
 def uniform_count() -> dict[str, dict]:
@@ -239,7 +251,7 @@ def uniform_count() -> dict[str, dict]:
 # ------------------------------------------------------------------------------------------------ free forms
 
 @alphabet.turn_cache(maxsize=None)
-def free_candidates(shape: str) -> dict[Fraction, str]:
+def free_candidates(shape: str) -> Mapping[Fraction, str]:
     """distinct values of a free shape in its domain (delta; r^2 for the r shapes), each with its first label"""
     V = sorted(vocabulary())
     dom = domain()
@@ -265,7 +277,7 @@ def free_candidates(shape: str) -> dict[Fraction, str]:
                 elif shape == "r 1+-u":
                     put(1 + q, f"1 + {a}/{b}", "r")
                     put(1 - q, f"1 - {a}/{b}", "r")
-    return out
+    return freeze(out)
 
 
 def _shape_quantity(shape: str) -> str:
@@ -273,7 +285,7 @@ def _shape_quantity(shape: str) -> str:
 
 
 @alphabet.turn_cache(maxsize=1)
-def free_verdict() -> dict[tuple[str, str, str], dict]:
+def _free_verdict() -> Mapping[tuple[str, str, str], Mapping]:
     """(shape, branch, quantity) -> nearest candidate, its pull, the candidates in the narrow and wide windows, the
     global chance (the share of the domain the windows cover) and the local chance (the share of the band)"""
     dom = domain()
@@ -296,7 +308,16 @@ def free_verdict() -> dict[tuple[str, str, str], dict]:
                 "local_wide": QA._cover(cand.values(), wide, lo, hi),
                 "in_band": sum(1 for v in cand.values() if lo <= v <= hi),
             }
-    return out
+    return freeze(out)
+
+
+def free_verdict() -> dict[tuple[str, str, str], dict]:
+    """(shape, branch, quantity) -> nearest candidate, its pull, the candidates in the narrow and wide windows, the
+    global chance (the share of the domain the windows cover) and the local chance (the share of the band)"""
+    return {
+        k: {**v, "narrow_hits": list(v["narrow_hits"]), "wide_hits": list(v["wide_hits"])}
+        for k, v in _free_verdict().items()
+    }
 
 
 def free_count() -> dict[str, dict]:

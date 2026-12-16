@@ -34,10 +34,12 @@ from __future__ import annotations
 
 import csv
 import os
+from collections.abc import Mapping
 from dataclasses import dataclass
 from functools import lru_cache
 
 from physics import units
+from physics.cache import freeze
 
 BORROWED_LAWS: tuple[str, ...] = ()
 
@@ -65,13 +67,13 @@ def _num(x: str) -> float | None:
 
 
 @lru_cache(maxsize=1)
-def summaries() -> list[dict]:
+def summaries() -> tuple[Mapping[str, Any], ...]:
     """Every row of the table; 'is_limit' as a bool."""
     with open(DATA, newline='') as f:
         rows = list(csv.DictReader(f))
     for r in rows:
         r['is_limit'] = r['is_limit'] == 'True'
-    return rows
+    return freeze(rows)
 
 
 @lru_cache(maxsize=None)
@@ -101,9 +103,9 @@ CKM = {("c", "b"): "S052A00",     # |V(cb)| from B_s -> D_s*- mu+ nu_mu, node S0
 
 
 @lru_cache(maxsize=1)
-def _all_values() -> list[dict]:
+def _all_values() -> tuple[Mapping[str, str], ...]:
     with open(ALL_VALUES, newline='') as f:
-        return list(csv.DictReader(f))
+        return freeze(tuple(csv.DictReader(f)))
 
 
 @lru_cache(maxsize=None)
@@ -151,15 +153,15 @@ CKM_REVIEW = ('fit', 'direct')
 
 
 @lru_cache(maxsize=1)
-def review_rows() -> list[dict]:
+def review_rows() -> tuple[Mapping[str, str], ...]:
     """Every row of registry/data/pdg_review_2024.csv as written: name, quantity, kind (global fit, direct, world
     average, electroweak fit, ...), scheme (MS-bar, on-shell, effective, or ''), value, error_positive, error_negative
     (the digits as printed), power_of_ten, unit, review, section, equation, page, where (the sentence), edition."""
     with open(REVIEW, newline='') as f:
-        return list(csv.DictReader(f))
+        return freeze(tuple(csv.DictReader(f)))
 
 
-def review_row(name: str) -> dict:
+def review_row(name: str) -> Mapping[str, str]:
     """One row of the review table, with its source (review, section, equation, page, where)."""
     for r in review_rows():
         if r['name'] == name:

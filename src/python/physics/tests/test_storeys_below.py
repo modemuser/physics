@@ -162,7 +162,7 @@ def test_e1_to_e7_tick_laws_and_couplings() -> None:
     for n in range(1, 9):                                                   # the package's, for the sheets
         for key in ("alpha_em_born", "weak_mixing_trace"):
             v = cp[n][key]
-            assert storeys.coupling(key, n) == (sorted(v) if isinstance(v, set) else [] if v is None else [v]), (n, key)
+            assert storeys.coupling(key, n) == (sorted(v) if isinstance(v, (set, frozenset)) else [] if v is None else [v]), (n, key)
     assert cp[5]["alpha_em_born"] == {Fraction(1, 135)}
     assert cp[6]["alpha_em_born"] == set() and cp[7]["alpha_em_born"] == set()
     assert cp[4]["grav_born"] == {Fraction(1, BETH) / (2 ** config.get("gravity_halvings")),

@@ -40,6 +40,7 @@ from __future__ import annotations
 
 import cmath
 import math
+from collections.abc import Mapping
 from dataclasses import dataclass
 from fractions import Fraction
 from functools import lru_cache
@@ -48,6 +49,7 @@ from typing import Callable
 from physics import alphabet
 from physics import config
 from physics.alphabet import DALETH
+from physics.cache import freeze
 from physics.machine import reflect
 from physics.particles import COLOUR, all_particles, of
 from physics.data import pdg as M
@@ -139,12 +141,12 @@ def _u(e: int, o: int) -> Fraction:
 
 
 @lru_cache(maxsize=1)
-def u_by_kind() -> dict[str, frozenset]:
+def u_by_kind() -> Mapping[str, frozenset]:
     """|u| of every root, gathered by the root's kind (its label's name)"""
     out: dict[str, set] = {}
     for p in all_particles():
         out.setdefault(p.name, set()).add(_u(*reflect.sides(p.root)))
-    return {k: frozenset(v) for k, v in out.items()}
+    return freeze({k: frozenset(v) for k, v in out.items()})
 
 
 def holon_u_values() -> tuple[Fraction, ...]:

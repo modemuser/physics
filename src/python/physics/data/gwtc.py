@@ -8,16 +8,19 @@ from __future__ import annotations
 
 import csv
 import os
+from collections.abc import Mapping
 from functools import lru_cache
+
+from physics.cache import freeze
 
 GW = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'registry', 'data', 'gw_remnants.csv')
 
 
 @lru_cache(maxsize=None)
-def _gw() -> dict[tuple[str, str], tuple[float, float, float, str, str]]:
+def _gw() -> Mapping[tuple[str, str], tuple[float, float, float, str, str]]:
     with open(GW) as f:
-        return {(r['event'], r['parameter']): (float(r['value']), float(r['err_plus']), float(r['err_minus']), r['unit'],
-                                               r['reference']) for r in csv.DictReader(f)}
+        return freeze({(r['event'], r['parameter']): (float(r['value']), float(r['err_plus']), float(r['err_minus']), r['unit'],
+                                                      r['reference']) for r in csv.DictReader(f)})
 
 
 def gw(event: str, parameter: str) -> tuple[float, float, float]:

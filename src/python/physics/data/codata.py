@@ -7,15 +7,18 @@ from __future__ import annotations
 
 import csv
 import os
+from collections.abc import Mapping
 from functools import lru_cache
+
+from physics.cache import freeze
 
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'registry', 'data', 'codata_constants.csv')
 
 
 @lru_cache(maxsize=None)
-def table() -> dict[str, dict[str, str]]:
+def table() -> Mapping[str, Mapping[str, str]]:
     with open(DATA) as f:
-        return {r['quantity']: r for r in csv.DictReader(f)}
+        return freeze({r['quantity']: r for r in csv.DictReader(f)})
 
 
 def value(quantity: str) -> tuple[float, float, str]:

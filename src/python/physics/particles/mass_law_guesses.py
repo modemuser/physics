@@ -33,10 +33,12 @@ from __future__ import annotations
 
 import math
 from collections import Counter
+from collections.abc import Mapping
 from fractions import Fraction
 from functools import lru_cache
 
 from physics import alphabet
+from physics.cache import freeze
 from physics.data import codata
 from physics import particles as P
 from physics.alphabet import DALETH
@@ -110,13 +112,13 @@ def w_root_mass() -> float:
 # ------------------------------------------------------------------------------------------------ 1. the Higgs: roots
 
 @lru_cache(maxsize=1)
-def higgs_shaped() -> list[P.Particle]:
+def higgs_shaped() -> tuple[P.Particle, ...]:
     """the neutral L (H_d) and neutral Lbar (H_u) roots"""
-    return [p for p in P.all_particles() if p.name in HIGGS_SHAPED and p.charge == 0]
+    return tuple(p for p in P.all_particles() if p.name in HIGGS_SHAPED and p.charge == 0)
 
 
 @lru_cache(maxsize=1)
-def higgs_pair_census() -> dict[tuple, int]:
+def higgs_pair_census() -> Mapping[tuple, int]:
     """every ordered pair of distinct Higgs-shaped roots: (kinds, <a, b>, fused sides, parts sides) -> count"""
     out = Counter()
     hs = higgs_shaped()
@@ -127,7 +129,7 @@ def higgs_pair_census() -> dict[tuple, int]:
             whole = C.sides(C.vsum((a.root, b.root)))
             parts = C.add(C.sides(a.root), C.sides(b.root))
             out[(a.name, b.name, inner(a.root, b.root), whole, parts)] += 1
-    return dict(out)
+    return freeze(dict(out))
 
 
 def root_candidates() -> dict[str, float]:
@@ -328,7 +330,7 @@ def sector_rule(sector: str, rule: str) -> tuple[float, float]:
 
 
 @lru_cache(maxsize=1)
-def measured_masses() -> dict[str, float]:
+def measured_masses() -> Mapping[str, float]:
     """GeV: leptons pole, quarks run to the Z mass (quark_angle), W, Z, H, proton"""
     run = QA.common_scale_masses()
     out = {}
@@ -337,7 +339,7 @@ def measured_masses() -> dict[str, float]:
             out[pid] = (run[QA.QUARK[pid]] if pid in QA.QUARK else M.mass(pid).value) / GEV
     for name, pid in SINGLES.items():
         out[name] = M.mass(pid).value / GEV
-    return out
+    return freeze(out)
 
 
 def _single_sides() -> dict[str, tuple[int, int]]:

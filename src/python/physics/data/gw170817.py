@@ -11,17 +11,20 @@ from __future__ import annotations
 
 import csv
 import os
+from collections.abc import Mapping
 from functools import lru_cache
+
+from physics.cache import freeze
 
 GW170817 = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'registry', 'data',
                         'gw170817.csv')
 
 
 @lru_cache(maxsize=None)
-def _rows() -> dict[str, tuple[float, float, float, str, str]]:
+def _rows() -> Mapping[str, tuple[float, float, float, str, str]]:
     with open(GW170817) as f:
-        return {r['parameter']: (float(r['value']), float(r['err_plus']), float(r['err_minus']), r['unit'],
-                                 r['reference']) for r in csv.DictReader(f)}
+        return freeze({r['parameter']: (float(r['value']), float(r['err_plus']), float(r['err_minus']), r['unit'],
+                                        r['reference']) for r in csv.DictReader(f)})
 
 
 def gw170817(parameter: str) -> tuple[float, float, float]:

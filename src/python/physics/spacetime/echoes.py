@@ -30,6 +30,7 @@ import mpmath
 import sympy
 
 from physics import alphabet, config
+from physics.cache import disk_cache
 from physics.modem import dictionary
 from physics.spacetime import gravity, horizons
 from physics.data import gwtc
@@ -94,7 +95,8 @@ def delay(M, l) -> float:
 
 # ---------------------------------------------------------------- the ringdown (WKB on the potential's top)
 
-def _potential_derivatives(l: int):
+@disk_cache
+def _potential_derivatives(l: int) -> tuple[mpmath.mpf, ...]:
     """V0 and d^k V/dr_*^k (k = 2..6) at the top of the Regge-Wheeler potential, M = 1."""
     R = sympy.symbols("R", positive=True)
     f = 1 - 2 / R
@@ -103,9 +105,10 @@ def _potential_derivatives(l: int):
     ders = [V]
     for _ in range(6):
         ders.append(sympy.simplify(f * sympy.diff(ders[-1], R)))
-    return [mpmath.mpf(str(sympy.N(d.subs(R, top), _DPS))) for d in ders]
+    return tuple(mpmath.mpf(str(sympy.N(d.subs(R, top), _DPS))) for d in ders)
 
 
+@disk_cache
 def ringdown(l: int = 2, n: int = 0) -> complex:
     """M w of the l, n mode: WKB to third order (Iyer and Will 1987) on the potential's top."""
     with mpmath.workdps(_DPS):

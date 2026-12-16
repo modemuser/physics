@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import itertools
 from collections import Counter
+from collections.abc import Mapping, Sequence
 from functools import lru_cache
 
 import numpy as np
@@ -33,6 +34,7 @@ from numpy.typing import NDArray
 from physics import config, counts
 from physics import particles as P
 from physics.alphabet import DALETH as DAY, GIMEL as HOUR
+from physics.cache import disk_cache, freeze
 from physics.e8 import CARTAN, I8, INDEX, ROOT_ARRAY, ROOTS, Root, act, inner, reflection, word
 from physics.machine import tick as TK
 
@@ -61,7 +63,7 @@ def fused_in_node_order() -> NDArray[np.int64]:
     return word(range(1, RANK + 1))
 
 
-@lru_cache(maxsize=1)
+@disk_cache
 def coxeter_elements() -> tuple[NDArray[np.int64], ...]:
     """E8's Coxeter elements: the eight simple reflections once each in every order, distinct (one per orientation of
     the tree, 2^7)."""
@@ -69,13 +71,13 @@ def coxeter_elements() -> tuple[NDArray[np.int64], ...]:
     for order in itertools.permutations(range(1, RANK + 1)):
         m = word(order)
         seen.setdefault(m.tobytes(), m)
-    return tuple(seen.values())
+    return freeze(tuple(seen.values()))
 
 
 # ---- characteristic polynomials as clocks ----------------------------------------------------------------------------
 
-@lru_cache(maxsize=1)
-def _cyclotomic_table() -> dict[tuple[int, ...], tuple[tuple[int, int], ...]]:
+@disk_cache
+def _cyclotomic_table() -> Mapping[tuple[int, ...], tuple[tuple[int, int], ...]]:
     """Every product of cyclotomic polynomials of degree RANK, by its coefficients."""
     ds = [d for d in range(1, DAY + 1) if sp.totient(d) <= RANK]
     phi = {d: [int(a) for a in sp.Poly(sp.cyclotomic_poly(d, X), X).all_coeffs()] for d in ds}
@@ -90,7 +92,7 @@ def _cyclotomic_table() -> dict[tuple[int, ...], tuple[tuple[int, int], ...]]:
             if deg + len(phi[d]) - 1 <= RANK:
                 build(j, deg + len(phi[d]) - 1, [int(v) for v in np.polymul(acc, phi[d])], {**fac, d: fac.get(d, 0) + 1})
     build(0, 0, [1], {})
-    return table
+    return freeze(table)
 
 
 def clock_parts(M: NDArray[np.int64]) -> tuple[tuple[int, int], ...]:
@@ -197,8 +199,8 @@ def _a2_components(roots: list[Root]) -> list[list[Root]]:
     return out
 
 
-@lru_cache(maxsize=1)
-def hour_frame() -> tuple[list[Root], list[Root], list[Root], list[Root]]:
+@disk_cache
+def hour_frame() -> tuple[tuple[Root, ...], tuple[Root, ...], tuple[Root, ...], tuple[Root, ...]]:
     """(colour, family, right, weak): the gluon A2; the A2 of ring roots on the places 1, 2, 3; and the two A2 into
     which the twelve roots orthogonal to both fall: right = e^c, e on places 0, 4 with the ring root between them,
     weak = W, L, Lbar on places 0, 4."""
@@ -209,10 +211,10 @@ def hour_frame() -> tuple[list[Root], list[Root], list[Root], list[Root]]:
     parts = _a2_components(rest)
     weak = next(s for s in parts if any(P.particle(r).name == "W" for r in s))
     right = next(s for s in parts if s is not weak)
-    return colour, family, right, weak
+    return freeze((colour, family, right, weak))
 
 
-def _a2_turn(system: list[Root], orient: int = 0) -> NDArray[np.int64]:
+def _a2_turn(system: Sequence[Root], orient: int = 0) -> NDArray[np.int64]:
     """The Coxeter element of an A2 (two of its roots with product -1, in one of the two orders)."""
     a = system[0]
     b = next(x for x in system if inner(a, x) == -1)
@@ -318,13 +320,13 @@ def _group(gens: list[NDArray[np.int64]]) -> list[NDArray[np.int64]]:
     return list(seen.values())
 
 
-@lru_cache(maxsize=1)
+@disk_cache
 def centraliser_of_the_clock_of_five() -> tuple[NDArray[np.int64], ...]:
     """+-w^(6k) y, k = 0 .. 4, y in the Weyl group of the forces' A4 (the roots w^6 keeps): the elements commuting with
     the clock of five, signs tied (minus_one_on_clock_space_in_weyl(5) is False)."""
     a = np.linalg.matrix_power(tick(), FIFTH)
     forces = _group([reflection(r) for r in clock_space_roots(5)[1]])
-    return tuple(s * np.linalg.matrix_power(a, k) @ y for s in (1, -1) for k in range(5) for y in forces)
+    return freeze(tuple(s * np.linalg.matrix_power(a, k) @ y for s in (1, -1) for k in range(5) for y in forces))
 
 
 def five_clock_polynomials() -> set[tuple[tuple[int, int], ...]]:

@@ -32,13 +32,14 @@ Newtonian. Measured values: IAEA (data.iaea), CODATA (data.codata), the IAU's GM
 """
 from __future__ import annotations
 
+from collections.abc import Mapping
 import itertools
 import math
-from functools import lru_cache
 
 import numpy as np
 
 from physics import config, labels
+from physics.cache import disk_cache, freeze
 from physics.data import codata, gwtc, iaea
 from physics.light import exchange
 from physics.nuclei import chart as C
@@ -91,7 +92,7 @@ def holds(Z: int, N: int) -> bool:
 
 # ---------------------------------------------------------------- the end
 
-@lru_cache(maxsize=1)
+@disk_cache
 def _held_set() -> frozenset[tuple[int, int]]:
     cap = count_capacity()
     return frozenset((Z, N) for Z in range(2, cap + 1) for N in range(2, cap + 1) if _chart_holds(Z, N))
@@ -254,18 +255,23 @@ def _cross_spread(ball: np.ndarray, t: np.ndarray) -> float:
     return float(g[d[..., 0], d[..., 1], d[..., 2]].mean() / g[0, 0, 0])
 
 
-def touching(Z: int, N: int) -> dict:
-    """Two nuclei (Z, N) side by side, no root in common. The push between them: the chart's push across the two
-    clouds, UNIT x 2 Z^2 x the mean spread between their A/2 pixels each, at the touching placement that pushes least.
-    The pull: PAIR for every touching pair of helium-4 units (A/4 each, whole units) across the contact, at the
-    touching placement with the most. MeV; 'net' = pull - push (positive sticks)."""
+@disk_cache
+def _touching(Z: int, N: int) -> Mapping[str, float | int]:
     pixels = _fcc_ball((Z + N) // 2)
     push = min(_cross_spread(pixels, t) for t, _n in _touching_shifts(pixels))
     push *= float(exchange.sign(1)) * config.get("chart_push") * config.get("chart_count") * 2 * Z * Z
     units = _fcc_ball((Z + N) // 4)
     contacts = max(n for _t, n in _touching_shifts(units))
     pull = config.get("chart_pair") * contacts
-    return {"push": push, "pull": pull, "contacts": contacts, "net": pull - push}
+    return freeze({"push": push, "pull": pull, "contacts": contacts, "net": pull - push})
+
+
+def touching(Z: int, N: int) -> dict:
+    """Two nuclei (Z, N) side by side, no root in common. The push between them: the chart's push across the two
+    clouds, UNIT x 2 Z^2 x the mean spread between their A/2 pixels each, at the touching placement that pushes least.
+    The pull: PAIR for every touching pair of helium-4 units (A/4 each, whole units) across the contact, at the
+    touching placement with the most. MeV; 'net' = pull - push (positive sticks)."""
+    return dict(_touching(Z, N))
 
 
 # ---------------------------------------------------------------- the crystal and a ball of it

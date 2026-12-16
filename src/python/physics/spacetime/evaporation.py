@@ -35,6 +35,7 @@ import sys
 from fractions import Fraction
 
 from physics import alphabet
+from physics.cache import disk_cache
 from physics.modem import dictionary
 from physics.spacetime import gravity, horizons, net
 
@@ -132,17 +133,23 @@ def crowd_hawking_temperature(M: Fraction | float) -> float:
 
 # ---------------------------------------------------------------- whole counts on modes: Stefan-Boltzmann
 
+@disk_cache
 def zeta_even_over_turn(two_k: int) -> Fraction:
     """zeta(2k)/TURN^(2k) = |B_2k|/(2 (2k)!) (Euler, with Bernoulli's numbers, exact)."""
     import sympy
     return abs(Fraction(str(sympy.bernoulli(two_k)))) / (2 * math.factorial(two_k))
 
 
+@disk_cache
+def _planck_quad(power: int, sign: int) -> float:
+    import mpmath
+    return float(mpmath.quad(lambda x: x ** power / (mpmath.exp(x) + sign), [0, mpmath.inf]))
+
+
 def planck_integral(power: int, sign: int) -> tuple[float, float]:
     """(quadrature, exact) of int_0^inf x^p/(e^x + sign) dx: sign -1 for whole counts (one arrangement per count),
     +1 for the crowd's Fermi share; exact Gamma(p + 1) zeta(p + 1) (times 1 - 2^-p for the Fermi share), p odd."""
-    import mpmath
-    q = float(mpmath.quad(lambda x: x ** power / (mpmath.exp(x) + sign), [0, mpmath.inf]))
+    q = _planck_quad(int(power), int(sign))
     exact = math.factorial(power) * float(zeta_even_over_turn(power + 1)) * alphabet.turn() ** (power + 1)
     if sign > 0:
         exact *= 1 - Fraction(1, 2 ** power)
@@ -326,6 +333,7 @@ def page_time_share() -> float:
     return 1 - (mass_with_bits(1) / mass_with_bits(2)) ** 3
 
 
+@disk_cache
 def radiated_entropy_over_sphere_loss() -> float:
     """The entropy the radiated whole counts carry, int x^2 [(1 + n) ln(1 + n) - n ln n] dx with n = 1/(e^x - 1),
     over their energy in units of T, int x^3 n dx; the dark sphere loses dM/T_H (first law)."""
@@ -342,16 +350,26 @@ def _fermi(x: float) -> float:
     return dictionary.fermi_share(min(float(x), math.log(sys.float_info.max)))
 
 
-def dirac_flux_1p1(T: float) -> float:
-    """Energy flux of one Dirac field (particle and antiparticle) in 1+1 dimensions: 2 int dk/TURN k fermi(k/T)."""
+@disk_cache
+def _dirac_flux_quad() -> float:
     import mpmath
-    return 2 / alphabet.turn() * T * T * float(mpmath.quad(lambda x: x * _fermi(x), [0, mpmath.inf]))
+    return float(mpmath.quad(lambda x: x * _fermi(x), [0, mpmath.inf]))
 
 
-def dirac_entropy_flux_1p1(T: float) -> float:
-    """Entropy flux of the same: 2 int dk/TURN h(fermi(k/T)), h the crowd's binary entropy in nats."""
+@disk_cache
+def _dirac_entropy_quad() -> float:
     import mpmath
     def h(x):
         p = _fermi(x)
         return 0.0 if p <= 0 or p >= 1 else -p * math.log(p) - (1 - p) * math.log(1 - p)
-    return 2 / alphabet.turn() * T * float(mpmath.quad(h, [0, mpmath.inf]))
+    return float(mpmath.quad(h, [0, mpmath.inf]))
+
+
+def dirac_flux_1p1(T: float) -> float:
+    """Energy flux of one Dirac field (particle and antiparticle) in 1+1 dimensions: 2 int dk/TURN k fermi(k/T)."""
+    return 2 / alphabet.turn() * T * T * _dirac_flux_quad()
+
+
+def dirac_entropy_flux_1p1(T: float) -> float:
+    """Entropy flux of the same: 2 int dk/TURN h(fermi(k/T)), h the crowd's binary entropy in nats."""
+    return 2 / alphabet.turn() * T * _dirac_entropy_quad()

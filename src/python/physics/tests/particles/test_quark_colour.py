@@ -94,7 +94,7 @@ def _running_today() -> str:
             f"Dirac table's angle over it: {ratios}")
 
 
-@expected_failure(_running_today())
+@expected_failure(_running_today)
 def test_target_the_running_quark_angle_reaches_the_dirac_tables_angle() -> None:
     """Target (PDG, the quark masses run with the package's one-loop QCD; prediction (1) of run 2579): at some scale
     from 2 GeV to the Planck mass, in one of the two conventions, each quark branch's angle crosses its sector's
@@ -129,7 +129,7 @@ def _floor_today() -> str:
             f"held at their own masses the crossings are: {crossing}")
 
 
-@expected_failure(_floor_today())
+@expected_failure(_floor_today)
 def test_target_the_one_scale_quark_angle_reaches_the_fused_pairs_floor() -> None:
     """Target (PDG, the quark masses run with the package's one-loop QCD): with all six at one scale, the angle of some
     quark branch reaches 4/25, the floor of a fused pair of roots, within one PDG error, where a pairing of two hands

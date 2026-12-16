@@ -220,17 +220,39 @@ def _names() -> dict[tuple[int, ...], str]:
     return out
 
 
-NAME_OF_KIND = _names()
-KIND_OF = {n: k for k, n in NAME_OF_KIND.items()}
-ELEVEN = sorted(set(NAME_OF_KIND.values()))
-REPRESENTATIVE = {}
-for _p in patterns():
-    REPRESENTATIVE.setdefault(kind(*_p), _p)
+_TABLES_CACHE: dict[str, object] | None = None
+
+
+def _tables() -> dict[str, object]:
+    global _TABLES_CACHE
+    if _TABLES_CACHE is None:
+        name_of_kind = _names()
+        kind_of = {n: k for k, n in name_of_kind.items()}
+        eleven = sorted(set(name_of_kind.values()))
+        rep: dict[tuple[int, ...], tuple[int, int, int]] = {}
+        for _p in patterns():
+            rep.setdefault(kind(*_p), _p)
+        duality = {n: name_of_kind.get(kind(*swap(*rep[kind_of[n]]))) for n in eleven}
+        _TABLES_CACHE = {
+            "NAME_OF_KIND": name_of_kind,
+            "KIND_OF": kind_of,
+            "ELEVEN": eleven,
+            "REPRESENTATIVE": rep,
+            "DUALITY": duality,
+        }
+    return _TABLES_CACHE
+
+
+def __getattr__(name: str):
+    tables = _tables()
+    if name in tables:
+        return tables[name]
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 def name(beta, gamma, delta) -> str | None:
     """The kinematics' name, None for the three with compact boosts (so(5), so(4,1) with compact boosts, iso(4))."""
-    return NAME_OF_KIND.get(kind(beta, gamma, delta))
+    return _tables()["NAME_OF_KIND"].get(kind(beta, gamma, delta))
 
 
 # ---- in units: the c axis ----
@@ -273,7 +295,7 @@ def c_axis() -> dict[str, dict]:
 
 def f2_point(n: str) -> tuple[int, int]:
     """Which of [K, P] (beta) and [K, H] (gamma) survive: a nonzero vector of F2^2 on the c axis."""
-    k = KIND_OF[n]
+    k = _tables()["KIND_OF"][n]
     return (k[0], k[1])
 
 
@@ -299,7 +321,7 @@ def swap_is_isomorphism(beta, gamma, delta) -> bool:
                for x in ONE_PLUS_ONE for y in ONE_PLUS_ONE)
 
 
-DUALITY = {n: name(*swap(*REPRESENTATIVE[KIND_OF[n]])) for n in ELEVEN}
+# (DUALITY is exposed lazily via __getattr__)
 
 
 def centre_dim(t: Table, gens: Iterable[str] = GENERATORS) -> int:

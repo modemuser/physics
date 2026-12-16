@@ -29,6 +29,7 @@ from fractions import Fraction
 import numpy as np
 
 from physics import counts, e8
+from physics.cache import freeze
 from physics.machine import tick
 from physics.modem import links as L
 from physics.spacetime import durations as ST
@@ -74,7 +75,7 @@ def per_link(root: e8.Root | tuple, window: int, start: int = 0, order: str = L.
 
 @functools.lru_cache(maxsize=None)
 def _link_map_cached(window: int, start: int, order: str) -> np.ndarray:
-    return link_map(window, start, order)
+    return freeze(link_map(window, start, order))
 
 
 def fold(root: e8.Root | tuple, window: int, start: int = 0, order: str = L.DEFAULT) -> tuple[Fraction, ...]:

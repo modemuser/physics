@@ -655,7 +655,7 @@ def _hydrogen_levels_against_nist() -> str:
             f"the n = 3 and n = 6 rows and 5d sit off together, s, p and d alike (+2.1e-5, +5.5e-6, +5e-5 cm^-1)")
 
 
-@expected_failure(_hydrogen_levels_against_nist())
+@expected_failure(_hydrogen_levels_against_nist)
 def test_target_every_hydrogen_level_is_nists_within_its_error() -> None:
     """Target (NIST ASD, H I): every hydrogen level NIST names by n, l and j, and the ionization limit (66 rows), from
     the package (the lens, the recoil, the Lamb shift to two loops and alpha (Z alpha)^6, Salpeter's recoil, the
@@ -694,7 +694,7 @@ def _hydrogen_today() -> str:
             f"and m_e give R_inf 5.6e-12 low) and NIST's table resting on an older R_inf and r_p (runs 2703, 2704)")
 
 
-@expected_failure(_hydrogen_today())
+@expected_failure(_hydrogen_today)
 def test_target_hydrogens_ionization_energy_is_nists() -> None:
     """Target (NIST ASD): hydrogen's first ionization energy from the package, the lens's 1s binding less what the
     lens leaves out of 1s (atoms.lamb.level_shift), is NIST's within its uncertainty."""

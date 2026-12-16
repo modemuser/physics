@@ -42,8 +42,8 @@ Nothing is put in beyond the tick (standard order), E8's roots, the labels (part
 from __future__ import annotations
 
 import itertools
+from collections.abc import Mapping
 from fractions import Fraction
-from functools import lru_cache
 from typing import Sequence
 
 import numpy as np
@@ -51,6 +51,7 @@ import sympy as sp
 from numpy.typing import NDArray
 
 from physics import particles as P
+from physics.cache import disk_cache, freeze
 from physics.e8 import ROOTS, THETA, Root
 from physics.machine import trinification as TR
 from physics.machine import two_ticks as T
@@ -83,19 +84,19 @@ def in_phi(x) -> tuple[Fraction, Fraction]:
 
 # ---- the modulation's planes -----------------------------------------------------------------------------------------
 
-@lru_cache(maxsize=1)
-def tick_matrix() -> sp.Matrix:
-    return sp.Matrix(T.tick().tolist())
+@disk_cache(maxsize=1)
+def tick_matrix() -> sp.ImmutableMatrix:
+    return freeze(sp.Matrix(T.tick().tolist()))
 
 
-@lru_cache(maxsize=1)
-def tick_sum() -> sp.Matrix:
+@disk_cache(maxsize=1)
+def tick_sum() -> sp.ImmutableMatrix:
     """S = w + w^-1 (w^-1 = w^(DAY - 1))."""
     w = tick_matrix()
-    return w + w ** (DAY - 1)
+    return freeze(w + w ** (DAY - 1))
 
 
-@lru_cache(maxsize=1)
+@disk_cache(maxsize=1)
 def golden() -> sp.Expr:
     """phi: minus the smaller root of the one irreducible quadratic factor of S's characteristic polynomial that has
     irrational roots (the carrier of five; the other factors are linear: 2, -2, -1)."""
@@ -110,8 +111,8 @@ def carrier(d: int) -> sp.Matrix:
     return Mm.clock_projectors()[d]
 
 
-@lru_cache(maxsize=1)
-def planes() -> dict[str, sp.Matrix]:
+@disk_cache(maxsize=1)
+def planes() -> Mapping[str, sp.ImmutableMatrix]:
     """The five pieces: P_1, P_2, P_3, and P_5 split by S into the plane of a fifth (S = phi - 1) and of two fifths
     (S = -phi)."""
     phi, S, P5 = golden(), tick_sum(), carrier(Mo.CARRIERS[-1])
@@ -119,7 +120,7 @@ def planes() -> dict[str, sp.Matrix]:
     one = sp.eye(S.shape[0])
     a = (P5 * (S - lo * one) / (hi - lo)).applyfunc(sp.simplify)
     b = (P5 * (S - hi * one) / (lo - hi)).applyfunc(sp.simplify)
-    return {"1": carrier(1), "2": carrier(2), "3": carrier(3), "5:1": a, "5:2": b}
+    return freeze({"1": carrier(1), "2": carrier(2), "3": carrier(3), "5:1": a, "5:2": b})
 
 
 def plane_rank(X_: str) -> int:
@@ -140,8 +141,8 @@ def divisors_of_the_day() -> list[int]:
     return [d for d in range(1, DAY + 1) if DAY % d == 0]
 
 
-@lru_cache(maxsize=1)
-def fused_carriers() -> dict[int, sp.Matrix]:
+@disk_cache(maxsize=1)
+def fused_carriers() -> Mapping[int, sp.ImmutableMatrix]:
     """P_d(c*) = (1/DAY) sum_t c_d(t) c*^t for d | DAY, the fused clock's carriers (the nonzero ones)."""
     c = sp.Matrix(TR.fused_clock().tolist())
     pw = [sp.eye(c.shape[0])]
@@ -152,7 +153,7 @@ def fused_carriers() -> dict[int, sp.Matrix]:
         Pd = sum((Mo.ramanujan(d, t) * M for t, M in enumerate(pw)), sp.zeros(*c.shape)) / DAY
         if not Pd.is_zero_matrix:
             out[d] = Pd
-    return out
+    return freeze(out)
 
 
 def fused_shares(roots: Sequence[Root]) -> dict[int, Fraction | sp.Expr]:
@@ -238,8 +239,8 @@ def through_the_projection(v: Sequence) -> PR.Hinge:
     return PR.from_counts(od, ev)
 
 
-@lru_cache(maxsize=1)
-def _energy_form() -> sp.Matrix:
+@disk_cache(maxsize=1)
+def _energy_form() -> sp.ImmutableMatrix:
     """DAY sum_X |P_X theta|^2 / rank_X  G P_X: the form whose value on v is E(v) by the planes (rational)."""
     th = sp.Matrix(THETA)
     M = sp.zeros(*GRAM.shape)
@@ -247,7 +248,7 @@ def _energy_form() -> sp.Matrix:
         t = Pm * th
         M += DAY * (t.T * GRAM * t)[0] / plane_rank(X_) * GRAM * Pm
     M = M.applyfunc(sp.simplify)
-    return (M + M.T) / 2
+    return freeze((M + M.T) / 2)
 
 
 def energy_by_planes(v: Sequence) -> Fraction:

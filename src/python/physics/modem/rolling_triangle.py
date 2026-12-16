@@ -45,6 +45,7 @@ Nothing is put in beyond the tick, E8's roots, the labels (particles), the quad 
 from __future__ import annotations
 
 import math
+from collections.abc import Mapping
 from fractions import Fraction
 from functools import lru_cache
 from typing import Sequence
@@ -54,6 +55,7 @@ from numpy.typing import NDArray
 
 from physics import alphabet
 from physics import particles as P
+from physics.cache import freeze
 from physics.e8 import Root, act
 from physics.machine import trinification as TR
 from physics.machine import two_ticks as T
@@ -88,19 +90,19 @@ def rolling_power() -> int:
 @lru_cache(maxsize=1)
 def colour_turn() -> NDArray[np.int64]:
     """t_colour = w^HOUR: the carrier of three turned by a third, the rest kept."""
-    return np.linalg.matrix_power(tick(), HOUR)
+    return freeze(np.linalg.matrix_power(tick(), HOUR))
 
 
 @lru_cache(maxsize=1)
 def ring_step() -> NDArray[np.int64]:
     """t_ring = w^(DAY/5): the carrier of five turned by one place, the rest kept."""
-    return np.linalg.matrix_power(tick(), DAY // ROLLED[-1])
+    return freeze(np.linalg.matrix_power(tick(), DAY // ROLLED[-1]))
 
 
 @lru_cache(maxsize=1)
 def rolling() -> NDArray[np.int64]:
     """R = w^k, k = rolling_power()."""
-    return np.linalg.matrix_power(tick(), rolling_power())
+    return freeze(np.linalg.matrix_power(tick(), rolling_power()))
 
 
 def order(M: NDArray[np.int64]) -> int:
@@ -163,7 +165,15 @@ def cycle() -> tuple[int, ...]:
     return FS.place_cycle()
 
 
-SET_ASIDE = tuple(k for k in FS.place_cycle() if k not in FAMILIES)
+@lru_cache(maxsize=1)
+def _set_aside() -> tuple[int, ...]:
+    return tuple(k for k in FS.place_cycle() if k not in FAMILIES)
+
+
+def __getattr__(name: str):
+    if name == "SET_ASIDE":
+        return _set_aside()
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 def family_triangle_places(s: int) -> frozenset[int]:
@@ -315,11 +325,11 @@ def orbit_period(sector: str) -> int:
 
 
 @lru_cache(maxsize=None)
-def steps(sector: str) -> dict[tuple[int, int], int]:
+def steps(sector: str) -> Mapping[tuple[int, int], int]:
     """(i, j) -> s(j -> i): the rolling steps carrying family j's one-place root onto family i's (the entry's direction:
     column j to row i)."""
-    return {(i, j): _rolled_to(one_place_root(sector, j).root, one_place_root(sector, i).root)
-            for i in FAMILIES for j in FAMILIES if i != j}
+    return freeze({(i, j): _rolled_to(one_place_root(sector, j).root, one_place_root(sector, i).root)
+                   for i in FAMILIES for j in FAMILIES if i != j})
 
 
 def loop_steps(sector: str, loop: Sequence[int]) -> int:

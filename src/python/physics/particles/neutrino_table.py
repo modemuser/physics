@@ -34,6 +34,7 @@ koide_table, and needs its line in physics.sides.SIDES.
 from __future__ import annotations
 
 import math
+from collections.abc import Mapping
 from fractions import Fraction
 from functools import lru_cache
 from typing import Sequence
@@ -44,6 +45,7 @@ from numpy.typing import NDArray
 
 from physics import alphabet, config
 from physics import particles as P
+from physics.cache import freeze
 from physics.particles import hand_pairing as HP
 from physics.particles import koide_table as K
 from physics.particles import masses as Ms
@@ -72,10 +74,10 @@ def doublet_name() -> str:
 
 
 @lru_cache(maxsize=1)
-def _entries() -> dict[tuple, float]:
+def _entries() -> Mapping[tuple, float]:
     rows, cols = dirac_table()
     B = Ms.block(Ms.standing_day(Ms.standing_higgs()), rows, cols)
-    return {(a.root, b.root): float(B[i, j]) for i, b in enumerate(rows) for j, a in enumerate(cols)}
+    return freeze({(a.root, b.root): float(B[i, j]) for i, b in enumerate(rows) for j, a in enumerate(cols)})
 
 
 def joined_pairs() -> frozenset:
@@ -282,7 +284,7 @@ def invisible_count(light: Sequence[P.Particle]) -> Fraction:
 @lru_cache(maxsize=1)
 def _standing_days() -> tuple[NDArray[np.float64], tuple[NDArray[np.float64], ...]]:
     """The standing doublet's day and each ring orbit's day (masses.standing_day), computed once."""
-    return Ms.standing_day(Ms.standing_higgs()), tuple(Ms.standing_day(o) for o in Ms.ring_orbits())
+    return freeze((Ms.standing_day(Ms.standing_higgs()), tuple(Ms.standing_day(o) for o in Ms.ring_orbits())))
 
 
 def seesaw_states(G: float, orbits: Sequence[int]) -> tuple[NDArray[np.float64], NDArray[np.float64]]:

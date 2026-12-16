@@ -45,6 +45,7 @@ import numpy as np
 import sympy as sp
 
 from physics import alphabet, counts
+from physics.cache import freeze
 from physics.e8 import THETA, Root
 from physics.machine import trinification as TR
 from physics.machine import two_ticks as T
@@ -85,9 +86,9 @@ def norm(v) -> sp.Expr:
 
 
 @lru_cache(maxsize=None)
-def plane(name: str) -> sp.Matrix:
+def plane(name: str) -> sp.ImmutableMatrix:
     """The projector onto one A2 of the quad (colour, family, right, weak)."""
-    return TR.projector(TR.quad_part(name))
+    return freeze(TR.projector(TR.quad_part(name)))
 
 
 def weight_norm(name: str) -> sp.Expr:
@@ -102,7 +103,7 @@ def weight_norm(name: str) -> sp.Expr:
 class Triangle:
     name: str
     roots: tuple[Root, ...]
-    centre: sp.Matrix
+    centre: sp.ImmutableMatrix
     lambdas: tuple[tuple[Fraction, ...], ...]
 
 
@@ -123,7 +124,7 @@ def _triangles(roots: Sequence[Root], name: str, order: Sequence[tuple[Fraction,
             g = sorted(g, key=lambda rw: list(order).index(rw[1]))
         else:
             g = sorted(g, key=lambda rw: P.particle(rw[0]).colour)
-        out.append(Triangle(P.particle(g[0][0]).name, tuple(r for r, _ in g), sp.Matrix(off),
+        out.append(Triangle(P.particle(g[0][0]).name, tuple(r for r, _ in g), sp.ImmutableMatrix(off),
                             tuple(w for _, w in g)))
     return sorted(out, key=lambda t: (t.name, t.roots))
 
@@ -197,12 +198,12 @@ def cos2_to_the_diagonal(g: Sequence) -> sp.Expr:
 # ---- the axes and the readings ---------------------------------------------------------------------------------------
 
 @lru_cache(maxsize=1)
-def _axes() -> tuple[tuple[str, sp.Matrix], ...]:
+def _axes() -> tuple[tuple[str, sp.ImmutableMatrix], ...]:
     th = sp.Matrix(THETA)
     b = TR.dual_direction(lambda p: p.Y)
     Ps = FS.planes()
-    return (("theta", th), ("hypercharge", b),
-            ("screen theta", (Ps[FS.SCREEN] * th).applyfunc(_s)), ("window theta", (Ps[FS.WINDOW] * th).applyfunc(_s)))
+    return freeze((("theta", th), ("hypercharge", b),
+                   ("screen theta", (Ps[FS.SCREEN] * th).applyfunc(_s)), ("window theta", (Ps[FS.WINDOW] * th).applyfunc(_s))))
 
 
 def hypercharge_pieces() -> dict[str, sp.Expr]:
@@ -212,7 +213,7 @@ def hypercharge_pieces() -> dict[str, sp.Expr]:
     return {X_: norm(Pm * b) for X_, Pm in FS.planes().items()}
 
 
-def axes() -> dict[str, sp.Matrix]:
+def axes() -> dict[str, sp.ImmutableMatrix]:
     return dict(_axes())
 
 

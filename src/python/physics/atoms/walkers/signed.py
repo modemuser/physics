@@ -18,7 +18,7 @@ to tame the `r=0` lattice core variance, and `L=12` serves as the exact-grid che
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from functools import lru_cache
 import math
 from typing import Any, cast
@@ -27,6 +27,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from physics import alphabet
+from physics.cache import disk_cache, freeze
 from physics import config
 from physics.data import nist as atom
 from physics.atoms.walkers import feynman_kac
@@ -301,7 +302,7 @@ def core_cusp_table(
                 w_tap = 0.5 * (1.0 + math.cos(half * t))
                 ratio = 1.0 + w_tap * (ratio - 1.0)
             tbl[k] = ratio
-    return z_eff, tbl
+    return freeze((z_eff, tbl))
 
 
 def _eval_phi_cusp(
@@ -445,6 +446,28 @@ def _charges(Z: int) -> tuple[float, float]:
 # ---------------------------------------------------------------------------
 
 
+@disk_cache
+def _run_ct_gfmc_walkers_cached(
+    L: int,
+    Z: int,
+    alpha: float,
+    state: str,
+    n_e: int,
+    init_sign: float | None,
+    n_walkers: int,
+    t_burn_ry: float,
+    t_meas_ry: float,
+    n_blocks: int,
+    substeps_per_block: int,
+    seed: int,
+) -> Mapping[str, Any]:
+    return freeze(_run_ct_gfmc_walkers_uncached(
+        L=L, Z=Z, alpha=alpha, state=state, n_e=n_e, init_sign=init_sign, n_walkers=n_walkers,
+        t_burn_ry=t_burn_ry, t_meas_ry=t_meas_ry, n_blocks=n_blocks,
+        substeps_per_block=substeps_per_block, seed=seed, recorder=None,
+    ))
+
+
 def run_ct_gfmc_walkers(
     L: int,
     Z: int,
@@ -464,6 +487,35 @@ def run_ct_gfmc_walkers(
 
     `recorder(step, n_burn, n_steps, pos, sel)`, if given, is called after each resampling with the walkers'
     positions and the parent index of each new walker (used by `physics.atoms.walkers.cloud` for forward walking)."""
+    if recorder is None:
+        return dict(_run_ct_gfmc_walkers_cached(
+            int(L), int(Z), float(alpha), str(state), int(n_e),
+            None if init_sign is None else float(init_sign),
+            int(n_walkers), float(t_burn_ry), float(t_meas_ry),
+            int(n_blocks), int(substeps_per_block), int(seed),
+        ))
+    return _run_ct_gfmc_walkers_uncached(
+        L=L, Z=Z, alpha=alpha, state=state, n_e=n_e, init_sign=init_sign, n_walkers=n_walkers,
+        t_burn_ry=t_burn_ry, t_meas_ry=t_meas_ry, n_blocks=n_blocks,
+        substeps_per_block=substeps_per_block, seed=seed, recorder=recorder,
+    )
+
+
+def _run_ct_gfmc_walkers_uncached(
+    L: int,
+    Z: int,
+    alpha: float,
+    state: str,
+    n_e: int = 2,
+    init_sign: float | None = None,
+    n_walkers: int = 1600,
+    t_burn_ry: float = 2.5,
+    t_meas_ry: float = 5.0,
+    n_blocks: int = 16,
+    substeps_per_block: int = 4,
+    seed: int = 7,
+    recorder: Callable[[int, int, int, NDArray[np.int64], NDArray[np.int64]], None] | None = None,
+) -> dict[str, Any]:
     rng = np.random.default_rng(seed)
     l_core = min(32, L)
     r2_m = 64 if l_core >= 24 else 16
@@ -697,6 +749,19 @@ def helium_walkers_at_point(
     }
 
 
+@disk_cache
+def _helium_exchange_splittings_cached(
+    points: tuple[tuple[int, float], ...],
+    n_walkers: int,
+    t_burn_ry: float,
+    t_meas_ry: float,
+    seed: int,
+) -> Mapping[str, Any]:
+    return freeze(_helium_exchange_splittings_uncached(
+        points=points, n_walkers=n_walkers, t_burn_ry=t_burn_ry, t_meas_ry=t_meas_ry, seed=seed,
+    ))
+
+
 def helium_exchange_splittings(
     points: tuple[tuple[int, float], ...],
     n_walkers: int,
@@ -708,6 +773,19 @@ def helium_exchange_splittings(
     walkers at each (box L, coupling alpha) of `points`, extrapolated to alpha -> 0 by weighted least squares and set
     beside NIST He I. The run's own grid (L alpha about 24: (128, 0.20), (160, 0.15), (208, 0.12), (256, 0.10),
     (320, 0.08), 1600 walkers) and its box check are in sims/run2264/lab_notes.md."""
+    pts = tuple((int(L_v), float(a_v)) for L_v, a_v in points)
+    return dict(_helium_exchange_splittings_cached(
+        pts, int(n_walkers), float(t_burn_ry), float(t_meas_ry), int(seed),
+    ))
+
+
+def _helium_exchange_splittings_uncached(
+    points: tuple[tuple[int, float], ...],
+    n_walkers: int,
+    t_burn_ry: float,
+    t_meas_ry: float,
+    seed: int = 200,
+) -> dict[str, Any]:
     nist = nist_helium_splittings()
     sweep = [
         helium_walkers_at_point(L_val, a_val, n_walkers=n_walkers, t_burn_ry=t_burn_ry, t_meas_ry=t_meas_ry,
@@ -763,8 +841,17 @@ def helium_exchange_splittings(
 # ---------------------------------------------------------------------------
 
 
+@disk_cache
+def _swap_sign_audit_cached(L: int, alpha: float) -> Mapping[str, Any]:
+    return freeze(_swap_sign_audit_uncached(L=L, alpha=alpha))
+
+
 def swap_sign_audit(L: int = 12, alpha: float = 0.25) -> dict[str, Any]:
     """Check whether {a, -a} inversion commutes with G_12 or implies Pauli swap symmetry."""
+    return dict(_swap_sign_audit_cached(int(L), float(alpha)))
+
+
+def _swap_sign_audit_uncached(L: int, alpha: float) -> dict[str, Any]:
     lat = feynman_kac.bcc_lattice(L)
     n = lat.n
     v_2e = feynman_kac.two_body_potential(L, alpha)
@@ -883,6 +970,19 @@ def lithium_walkers_at_point(
     }
 
 
+@disk_cache
+def _lithium_three_walker_cached(
+    points: tuple[tuple[int, float], ...],
+    n_walkers: int,
+    t_burn_ry: float,
+    t_meas_ry: float,
+    seed: int,
+) -> Mapping[str, Any]:
+    return freeze(_lithium_three_walker_uncached(
+        points=points, n_walkers=n_walkers, t_burn_ry=t_burn_ry, t_meas_ry=t_meas_ry, seed=seed,
+    ))
+
+
 def lithium_three_walker(
     points: tuple[tuple[int, float], ...],
     n_walkers: int,
@@ -894,6 +994,19 @@ def lithium_three_walker(
     and one for Li III at each (box L, coupling alpha) of `points`, the ionization energies and the 2P - 2S gap
     extrapolated to alpha -> 0 beside NIST. The run's own grid ((96, 0.20), (128, 0.15), (192, 0.10), (256, 0.08),
     900 walkers) is in sims/run2264/lab_notes.md; the swap-sign audit is `swap_sign_audit`."""
+    pts = tuple((int(L_v), float(a_v)) for L_v, a_v in points)
+    return dict(_lithium_three_walker_cached(
+        pts, int(n_walkers), float(t_burn_ry), float(t_meas_ry), int(seed),
+    ))
+
+
+def _lithium_three_walker_uncached(
+    points: tuple[tuple[int, float], ...],
+    n_walkers: int,
+    t_burn_ry: float,
+    t_meas_ry: float,
+    seed: int = 300,
+) -> dict[str, Any]:
     nist = nist_lithium_reference()
     sweep = [
         lithium_walkers_at_point(L_val, a_val, n_walkers=n_walkers, t_burn_ry=t_burn_ry, t_meas_ry=t_meas_ry,

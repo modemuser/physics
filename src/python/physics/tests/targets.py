@@ -28,7 +28,7 @@ class TargetReached(AssertionError):
     reports it as REACHED)."""
 
 
-def expected_failure(reason: str) -> Callable[[Callable[[], None]], Callable[[], str]]:
+def expected_failure(reason: str | Callable[[], str]) -> Callable[[Callable[[], None]], Callable[[], str]]:
     """Mark a target the package does not reach. The wrapped test returns 'expected failure: <reason>' when its body
     fails; a body that passes raises, so a target that is reached is seen and its mark removed."""
     def wrap(fn: Callable[[], None]) -> Callable[[], str]:
@@ -36,8 +36,10 @@ def expected_failure(reason: str) -> Callable[[Callable[[], None]], Callable[[],
             try:
                 fn()
             except (AssertionError, AttributeError, ImportError, ValueError, NotImplementedError):
-                return "expected failure: " + reason
-            raise TargetReached(f"{fn.__name__} passes: the target is reached, remove its expected-failure mark ({reason})")
+                msg = reason() if callable(reason) else reason
+                return "expected failure: " + msg
+            msg = reason() if callable(reason) else reason
+            raise TargetReached(f"{fn.__name__} passes: the target is reached, remove its expected-failure mark ({msg})")
         run.__name__, run.__doc__ = fn.__name__, fn.__doc__
         setattr(run, MARK, reason)
         return run

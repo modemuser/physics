@@ -39,6 +39,7 @@ import sympy as sp
 from sympy.polys.polyfuncs import rational_interpolate
 
 from physics import alphabet
+from physics.cache import disk_cache, freeze
 from physics.spacetime import horizons, net
 
 BORROWED_LAWS: tuple[str, ...] = ("law_geodesic_metric", "law_clausius_local_horizon")
@@ -240,6 +241,7 @@ def flux_across(T_kk: float, kappa: float, lam0: float, steps: int = 400) -> flo
     return kappa * T_kk * h / 3 * sum(wj * (-(lam0 + j * h)) for j, wj in enumerate(w))
 
 
+@disk_cache
 def clausius_coefficient(kappa: float, lam0: float, iters: int = 200) -> float:
     """The ratio R_kk/T_kk that makes delta Q = T eta delta A on the patch [lambda0, 0] (T_kk = 1): bisection on R_kk,
     delta A from focusing, delta Q from flux_across, T and eta from local_horizon(kappa)."""
@@ -258,6 +260,7 @@ def clausius_coefficient(kappa: float, lam0: float, iters: int = 200) -> float:
     return (lo + hi) / 2
 
 
+@disk_cache
 def einstein_coefficient(lam0: float = 1e-3) -> float:
     """The limit of clausius_coefficient as the patch shrinks (Richardson on lambda0^2): TURN/eta = 8 pi G."""
     c1, c2 = clausius_coefficient(1.0, lam0), clausius_coefficient(1.0, lam0 / 2)
@@ -338,6 +341,7 @@ def ball_jets() -> tuple[sp.Expr, sp.Expr, tuple, sp.Symbol]:
     return density, aniso, names, rho0
 
 
+@disk_cache
 def uniform_ball_excess(order: int = 2) -> tuple[sp.Expr, sp.Symbol, sp.Symbol]:
     """(u, u0, rho0): the excess u(rho) = u0 + c1 rho^2 + ... + c_order rho^(2 order) at the centre of a ball of
     uniform density rho0, solving G_00 = 8 pi rho0 N^2 order by order on the package's form."""
@@ -354,6 +358,7 @@ def uniform_ball_excess(order: int = 2) -> tuple[sp.Expr, sp.Symbol, sp.Symbol]:
     return u.subs(sol), u0, rho0
 
 
+@disk_cache
 def uniform_ball_anisotropy() -> sp.Expr:
     """R_kk(radial) - R_kk(tangential) near the centre of the uniform ball (u.k = -1), as a series through rho^2:
     zero would be an isotropic stress (a perfect fluid)."""
@@ -366,9 +371,19 @@ def uniform_ball_anisotropy() -> sp.Expr:
 
 # ---------------------------------------------------------------- two bodies at rest
 
+@disk_cache
+def _two_body_ricci_at_places_cached(with_metric: bool) -> tuple:
+    return freeze(_two_body_ricci_at_places_uncached(with_metric=with_metric))
+
+
 def two_body_ricci_at_places(with_metric: bool = False) -> list:
     """Ricci of the package's form with two bodies' excess u = M1/(2|x - a|) + M2/(2|x - b|) (M1 = 1, M2 = 2, a and b
     on the z axis at +-1; the net's Green function is linear), evaluated at three places off the axis."""
+    return [sp.Matrix(x) if not with_metric else (sp.Matrix(x[0]), sp.Matrix(x[1]))
+            for x in _two_body_ricci_at_places_cached(bool(with_metric))]
+
+
+def _two_body_ricci_at_places_uncached(with_metric: bool) -> list:
     t, x, y, z = CARTESIAN
     r1 = sp.sqrt(x ** 2 + y ** 2 + (z - 1) ** 2)
     r2 = sp.sqrt(x ** 2 + y ** 2 + (z + 1) ** 2)
@@ -385,9 +400,8 @@ def two_body_ricci_at_places(with_metric: bool = False) -> list:
 
 # ---------------------------------------------------------------- the tensor from null directions
 
-def null_kernel() -> list[sp.Matrix]:
-    """Basis of the symmetric X_ab with X(k, k) = 0 for k = (1, n), n in directions(), at a point in an orthonormal
-    frame."""
+@disk_cache
+def _null_kernel_cached() -> tuple[sp.ImmutableMatrix, ...]:
     syms = sp.symbols("X0:10")
     idx = [(a, b) for a in range(4) for b in range(a, 4)]
     X = sp.zeros(4, 4)
@@ -403,8 +417,14 @@ def null_kernel() -> list[sp.Matrix]:
         Y = sp.zeros(4, 4)
         for val, (a, b) in zip(v, idx):
             Y[a, b] = Y[b, a] = val
-        out.append(Y)
-    return out
+        out.append(freeze(Y))
+    return tuple(out)
+
+
+def null_kernel() -> list[sp.Matrix]:
+    """Basis of the symmetric X_ab with X(k, k) = 0 for k = (1, n), n in directions(), at a point in an orthonormal
+    frame."""
+    return [sp.Matrix(m) for m in _null_kernel_cached()]
 
 
 # ---------------------------------------------------------------- de Sitter

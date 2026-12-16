@@ -40,12 +40,14 @@ retardation's acceleration part, which has zero gradient at the body (by hand, r
 """
 from __future__ import annotations
 
+from collections.abc import Mapping, Sequence
 from fractions import Fraction
 from functools import lru_cache
 
 import sympy as sp
 
 from physics import config
+from physics.cache import freeze
 from physics.spacetime import gravity, net
 
 # the twelve coefficients of the 1PN two-body acceleration (basis of run 2132, CRY-1803)
@@ -266,10 +268,10 @@ def _read_coefficients(acc: sp.Matrix, n: sp.Matrix) -> dict[str, sp.Expr]:
 
 
 @lru_cache(maxsize=None)
-def family_coefficients() -> dict[str, sp.Expr]:
+def family_coefficients() -> Mapping[str, sp.Expr]:
     """the twelve coefficients of the plain geodesic as polynomials in (k, lam, mu, c) (CRY-2066)"""
     n = sp.Matrix([0, 0, 1])
-    return _read_coefficients(_geodesic((0, 0, 1), K, LAM, MU, C), n)
+    return freeze(_read_coefficients(_geodesic((0, 0, 1), K, LAM, MU, C), n))
 
 
 def coefficients() -> dict[str, sp.Expr]:
@@ -280,7 +282,7 @@ def coefficients() -> dict[str, sp.Expr]:
 
 
 # ---- a conserved momentum ------------------------------------------------------------------------------------------
-def _apply(conds: list[sp.Expr], coef: dict[str, sp.Expr]) -> list[sp.Expr]:
+def _apply(conds: Sequence[sp.Expr], coef: dict[str, sp.Expr]) -> list[sp.Expr]:
     """conditions written in the coefficient symbols, evaluated at `coef`"""
     A = dict(zip(COEFFICIENTS, sp.symbols(" ".join(COEFFICIENTS))))
     return [sp.expand(c.subs({A[nm]: coef[nm] for nm in COEFFICIENTS})) for c in conds]
@@ -338,11 +340,11 @@ def _momentum_system():
     for z in dP:
         z = sp.expand(z.subs(at).subs(sv, simultaneous=True)).coeff(_s, 6)     # m^2 v^3: the first post-Newtonian order
         eqs += sp.Poly(z, m1, m2, *V1, *V2).coeffs()
-    return tuple(eqs), tuple(p), x, P, tuple(apart)
+    return freeze((tuple(eqs), tuple(p), x, P, tuple(apart)))
 
 
 @lru_cache(maxsize=None)
-def momentum_conditions() -> list[sp.Expr]:
+def momentum_conditions() -> tuple[sp.Expr, ...]:
     """The conditions a conserved first post-Newtonian momentum puts on the twelve coefficients (written in symbols
     a1..b4): the left null space of the ansatz's equations applied to their right-hand side."""
     A = dict(zip(COEFFICIENTS, sp.symbols(" ".join(COEFFICIENTS))))
@@ -356,7 +358,7 @@ def momentum_conditions() -> list[sp.Expr]:
     basis = sp.Matrix([[sp.expand(cd).coeff(A[k]) for k in COEFFICIENTS] for cd in out])
     rows = basis.rref()[0]
     sy = sp.Matrix([A[k] for k in COEFFICIENTS])
-    return [sp.expand((rows.row(i) * sy)[0]) for i in range(rows.rank())]
+    return tuple(sp.expand((rows.row(i) * sy)[0]) for i in range(rows.rank()))
 
 
 @lru_cache(maxsize=None)

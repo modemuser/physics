@@ -37,6 +37,7 @@ from __future__ import annotations
 import itertools
 import math
 from collections import Counter
+from collections.abc import Mapping
 from fractions import Fraction
 from functools import lru_cache
 from typing import NamedTuple
@@ -46,6 +47,7 @@ import numpy as np
 from physics import alphabet
 from physics import e8
 from physics.alphabet import BETH, DALETH
+from physics.cache import freeze
 from physics.e8 import CARTAN, I8, INDEX, ROOTS, THETA, Root, exact_inverse, inner
 from physics.machine import tick
 from physics.modem import links
@@ -200,7 +202,7 @@ def _classes() -> tuple[frozenset, ...]:
     out = []
     for v in itertools.product((0, 1), repeat=RANK):
         out.append(frozenset(b for b in ROOTS if inner(Root(v), b) % 2))
-    return tuple(out)
+    return freeze(tuple(out))
 
 
 def half_whole_class_sizes() -> dict[int, int]:
@@ -268,7 +270,7 @@ def family_turn_angles() -> list[Fraction]:
 def _link_space() -> np.ndarray:
     """The spatial parts of the four null links, doubled (whole corners of a cube): rows x, y, z, columns the links."""
     from physics.modem.modem import SCREEN_LINKS
-    return np.rint(2 * np.asarray(SCREEN_LINKS)[1:]).astype(np.int64)
+    return freeze(np.rint(2 * np.asarray(SCREEN_LINKS)[1:]).astype(np.int64))
 
 
 @lru_cache(maxsize=1)
@@ -280,7 +282,7 @@ def _bit_rows() -> tuple[np.ndarray, ...]:
     for _ in range(BETH):
         out.append(r.copy())
         r = r @ w
-    return tuple(out)
+    return freeze(tuple(out))
 
 
 def screen_loop(a: Root) -> tuple[tuple[int, ...], tuple[int, ...]]:
@@ -311,7 +313,7 @@ def _screen_form() -> np.ndarray:
             k = int(np.cross(C[:, links.link(s)], C[:, links.link(t)])[0])
             if k:
                 S += k * np.outer(rows[s], rows[t])
-    return S + S.T
+    return freeze(S + S.T)
 
 
 _CLOCK_NAMES = {0: "steady", DALETH // 2: "two", DALETH // 3: "three", DALETH // 5: "five (1/5 turn)",
@@ -319,7 +321,7 @@ _CLOCK_NAMES = {0: "steady", DALETH // 2: "two", DALETH // 3: "three", DALETH //
 
 
 @alphabet.turn_cache(maxsize=1)
-def screen_spin_weights() -> dict:
+def screen_spin_weights() -> Mapping:
     """{clock: kappa_c}, exact (sympy): the eigenvalues of G^-1 Q / (2 x 2 x YEAR) on the tick's invariant planes."""
     full_turn = alphabet.turn()
     import sympy as sp
@@ -335,7 +337,7 @@ def screen_spin_weights() -> dict:
             cos = float(np.real(np.vdot(vn, np.asarray(CARTAN) @ wv) / np.vdot(vn, np.asarray(CARTAN) @ vn)))
             k = int(round(math.acos(max(-1.0, min(1.0, cos))) * DALETH / full_turn))
             out[_CLOCK_NAMES[k]] = sp.nsimplify(sp.simplify(lam / (2 * 2 * BETH)), [2 * alphabet.phi_exact() - 1])
-    return out
+    return freeze(out)
 
 
 def screen_spin_from_clocks(a: Root) -> float:

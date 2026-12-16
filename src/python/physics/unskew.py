@@ -38,6 +38,7 @@ from typing import NamedTuple
 import sympy as sp
 
 from physics import alphabet
+from physics.cache import freeze
 from physics import cheatsheet as C
 from physics import cube
 from physics import units as U
@@ -653,4 +654,4 @@ def audit() -> Audit:
     counts = {"rows": len(rows), "columns": len(cols), "filled": filled, "cannot be": cannot, "open": open_,
               "numbers": sum(v["numbers"] for v in per_row.values()), "out of order": len(ooo),
               "no anchor": len(noa), "unread": len(unread_all)}
-    return Audit(cells, ooo, noa, per_row, per_col, unread_all, counts)
+    return freeze(Audit(cells, ooo, noa, per_row, per_col, unread_all, counts))

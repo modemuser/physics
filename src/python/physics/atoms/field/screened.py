@@ -54,13 +54,13 @@ def _tf() -> object:
         J[1, 1] = 1.0
         return J
 
-    return solve_bvp(f, bc, s, guess, fun_jac=jac, tol=1e-10, max_nodes=100000)
+    return solve_bvp(f, bc, s, guess, fun_jac=jac, tol=1e-10, max_nodes=100000).sol
 
 
 def chi_slope_at_zero() -> float:
     """chi'(0) (Thomas-Fermi's constant, -1.588071)."""
     sol = _tf()
-    return float(sol.sol(np.log(_X0))[1] / _X0 - 2 * np.sqrt(_X0))  # type: ignore[attr-defined]
+    return float(sol(np.log(_X0))[1] / _X0 - 2 * np.sqrt(_X0))  # type: ignore[operator]
 
 
 def chi(x: np.ndarray) -> np.ndarray:
@@ -71,8 +71,8 @@ def chi(x: np.ndarray) -> np.ndarray:
     lo, hi = x < _X0, s > np.log(_X1)
     mid = ~(lo | hi)
     out[lo] = 1 + chi_slope_at_zero() * x[lo]
-    out[mid] = sol.sol(s[mid])[0]  # type: ignore[attr-defined]
-    out[hi] = sol.sol(np.log(_X1))[0] * _X1 ** 3 / x[hi] ** 3  # type: ignore[attr-defined]
+    out[mid] = sol(s[mid])[0]  # type: ignore[operator]
+    out[hi] = sol(np.log(_X1))[0] * _X1 ** 3 / x[hi] ** 3  # type: ignore[operator]
     return out
 
 

@@ -91,14 +91,14 @@ def from_the_data_module(key: tuple) -> tuple[float | None, float | None, str]:
 
 # ---------------------------------------------------------------------------------------------------- the targets
 
-@expected_failure(_today("CODATA"))
+@expected_failure(lambda: _today("CODATA"))
 def test_target_every_codata_constant_comes_from_the_package_within_its_error() -> None:
     """Target (CODATA 2022): every recommended constant comes from the package within its standard uncertainty."""
     s = _board().summary()["CODATA"]
     assert s["within error"] == s["total"], s
 
 
-@expected_failure(_today("PDG"))
+@expected_failure(lambda: _today("PDG"))
 def test_target_every_pdg_value_comes_from_the_package_within_its_error() -> None:
     """Target (PDG summary tables and the 2024 Review): every mass and every other summary value comes from the
     package within its error (above a lower limit, where the PDG gives one)."""
@@ -106,7 +106,7 @@ def test_target_every_pdg_value_comes_from_the_package_within_its_error() -> Non
     assert s["within error"] == s["total"], s
 
 
-@expected_failure(_today("NIST"))
+@expected_failure(lambda: _today("NIST"))
 def test_target_every_nist_ionization_energy_and_hydrogen_level_comes_from_the_package() -> None:
     """Target (NIST ASD): every element's first ionization energy and every level of hydrogen come from the package
     within NIST's uncertainty."""
@@ -114,7 +114,7 @@ def test_target_every_nist_ionization_energy_and_hydrogen_level_comes_from_the_p
     assert s["within error"] == s["total"], s
 
 
-@expected_failure(_today("IAEA"))
+@expected_failure(lambda: _today("IAEA"))
 def test_target_every_iaea_binding_and_ground_spin_parity_comes_from_the_package() -> None:
     """Target (IAEA ground states): every measured binding and every ground state's spin and parity come from the
     package within the evaluation's uncertainty."""
@@ -122,7 +122,7 @@ def test_target_every_iaea_binding_and_ground_spin_parity_comes_from_the_package
     assert s["within error"] == s["total"], s
 
 
-@expected_failure(_today("Planck"))
+@expected_failure(lambda: _today("Planck"))
 def test_target_every_planck_parameter_comes_from_the_package_within_its_error() -> None:
     """Target (Planck 2018 VI, Table 2): every cosmological parameter comes from the package within its 68 per cent
     limits."""

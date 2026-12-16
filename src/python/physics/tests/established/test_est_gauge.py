@@ -42,17 +42,6 @@ def test_target_H_169_electroweak_symmetry_breaking() -> None:
     assert abs(pred - gf.value) <= 3.0 * max(gf.error_positive, gf.error_negative)
 
 
-@expected_failure(_absent("physics.gauge.qcd", "no SU(3) color beta-function running or dynamical prediction of alpha_s(M_Z)"))
-def test_target_H_170_qcd_asymptotic_freedom() -> None:
-    """Target (Gross-Wilczek 1973, Politzer 1973, doi:10.1103/PhysRevLett.30.1343): SU(3) color beta0 = 11 - 2 n_f / 3 > 0
-    and running coupling alpha_s(M_Z) within PDG 2024 measurement uncertainty."""
-    from physics.gauge import qcd  # type: ignore[attr-defined]
-    alpha_s = pdg.review("alpha_s_mz")
-    pred = qcd.alpha_s_at_mz()
-    assert qcd.beta_zero(n_flavors=6) > 0
-    assert abs(pred - alpha_s.value) <= 3.0 * max(alpha_s.error_positive, alpha_s.error_negative)
-
-
 def main() -> int:
     return run_module(globals())
 

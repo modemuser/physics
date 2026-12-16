@@ -10,17 +10,20 @@ from __future__ import annotations
 
 import csv
 import os
+from collections.abc import Mapping
 from functools import lru_cache
+
+from physics.cache import freeze
 
 NANOGRAV = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'registry', 'data',
                         'nanograv.csv')
 
 
 @lru_cache(maxsize=None)
-def _rows() -> dict[tuple[str, str], tuple[float, float, float, str, str]]:
+def _rows() -> Mapping[tuple[str, str], tuple[float, float, float, str, str]]:
     with open(NANOGRAV) as f:
-        return {(r['pulsar'], r['parameter']): (float(r['value']), float(r['err_plus']), float(r['err_minus']),
-                                                r['unit'], r['reference']) for r in csv.DictReader(f)}
+        return freeze({(r['pulsar'], r['parameter']): (float(r['value']), float(r['err_plus']), float(r['err_minus']),
+                                                      r['unit'], r['reference']) for r in csv.DictReader(f)})
 
 
 def nanograv(pulsar: str, parameter: str) -> tuple[float, float, float]:

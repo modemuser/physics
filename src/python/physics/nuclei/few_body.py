@@ -45,6 +45,8 @@ import numpy as np
 import scipy.sparse as sp
 import scipy.sparse.linalg as sla
 
+from physics.cache import disk_cache, freeze
+
 BORROWED_LAWS: tuple[str, ...] = ("law_the_thread",)   # the lowest level of the walk, as for atoms.recoil
 
 NB = [(1, 1, 0), (1, -1, 0), (-1, 1, 0), (-1, -1, 0), (1, 0, 1), (1, 0, -1), (-1, 0, 1), (-1, 0, -1),
@@ -84,26 +86,26 @@ def hamiltonian(A: int, R2: int) -> tuple[sp.csr_matrix, np.ndarray]:
                 rows.append(k)
                 cols.append(code[tuple(sorted(ix[t] for t in sh))])
     T = sp.identity(n, format="csr") * A - sp.csr_matrix((np.full(len(rows), 1 / len(NB)), (rows, cols)), shape=(n, n))
-    return T.tocsr(), pull
+    return T.tocsr(), freeze(pull)
 
 
-@lru_cache(maxsize=32)
+@disk_cache(maxsize=32)
 def ground(A: int, x: float, R2: int) -> tuple[float, np.ndarray]:
     """(B / kappa, the ground state's amplitudes over the states of hamiltonian(A, R2))"""
     T, P = hamiltonian(A, R2)
     H = T - x * sp.diags(P)
     if H.shape[0] <= 400:
         w, v = np.linalg.eigh(H.toarray())
-        return -float(w[0]), v[:, 0]
+        return -float(w[0]), freeze(v[:, 0])
     w, v = sla.eigsh(H, k=1, which="SA", tol=1e-10)
-    return -float(w[0]), v[:, 0]
+    return -float(w[0]), freeze(v[:, 0])
 
 
 def gain(A: int, x: float, R2: int) -> float:
     return ground(A, x, R2)[0]
 
 
-@lru_cache(maxsize=8)
+@disk_cache(maxsize=8)
 def inverse_distances(A: int, R2: int) -> np.ndarray:
     """for each state of hamiltonian(A, R2): 1/|r_ij| (units of u) for every pair (i < j), nucleon 0 at the origin"""
     pts = ball(R2)
@@ -112,7 +114,7 @@ def inverse_distances(A: int, R2: int) -> np.ndarray:
     for k, st in enumerate(states):
         allp = [(0, 0, 0)] + [pts[i] for i in st]
         out[k] = [1 / np.sqrt(sum((a[q] - b[q]) ** 2 for q in range(3))) for a, b in itertools.combinations(allp, 2)]
-    return out
+    return freeze(out)
 
 
 def mean_inverse_distance(A: int, x: float, R2: int) -> float:
@@ -127,6 +129,7 @@ def light_per_unit(alpha: float, rest_energy_over_kappa: float) -> float:
     return alpha * np.sqrt(2 * rest_energy_over_kappa / 3)
 
 
+@disk_cache
 def threshold(R2: int = 98, lo: float = 0.6, hi: float = 0.8) -> float:
     for _ in range(40):
         mid = (lo + hi) / 2
@@ -248,7 +251,10 @@ def root_choices(kinds: str) -> list[list]:
     return list(seen.values())
 
 
-def binding(sites: list, kinds: str, kappa: float, mass_ratio: float, mu: tuple[float, float, float]) -> float:
+@disk_cache
+def _binding_cached(sites_t: tuple[tuple[int, ...], ...], kinds: str, kappa: float, mass_ratio: float,
+                    mu: tuple[float, float, float]) -> float:
+    sites = list(sites_t)
     states, T, e1 = walkers(sites, kinds)
     ne = kinds.count("e")
     best = -np.inf
@@ -263,8 +269,15 @@ def binding(sites: list, kinds: str, kappa: float, mass_ratio: float, mu: tuple[
     return float(best)
 
 
+def binding(sites: list, kinds: str, kappa: float, mass_ratio: float, mu: tuple[float, float, float]) -> float:
+    sites_t = tuple(tuple(int(c) for c in p) for p in sites)
+    return _binding_cached(sites_t, str(kinds), float(kappa), float(mass_ratio),
+                           (float(mu[0]), float(mu[1]), float(mu[2])))
+
+
 # ---------------------------------------------------------------- two nucleons at zero energy (run 2370)
 
+@disk_cache
 def scattering_length(x: float, R2: int = 900, window: tuple[float, float] = (0.35, 0.7)) -> float:
     """the scattering length a (units of u) of two nucleons pulled by x on neighbouring places: the zero-energy solution of
     2 (1 - Hop/12) psi - x [neighbours] psi = 0 (no two on one place), psi = 1 beyond the ball |r|^2 <= R2, fitted to

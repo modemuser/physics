@@ -230,7 +230,7 @@ _ALPHA = codata.value("fine-structure constant")
 _S2W = codata.value("weak mixing angle")
 
 
-@expected_failure("the tick law gives 1/128 at the hinge: " + _off(float(tick_laws.fine_structure(Fraction(-1, 4))),
+@expected_failure(lambda: "the tick law gives 1/128 at the hinge: " + _off(float(tick_laws.fine_structure(Fraction(-1, 4))),
                                                                   *_ALPHA[:2])
                   + f"; 1/120 at u = 0; the screening down to zero energy is not in the tick law")
 def test_target_the_fine_structure_constant_from_the_tick_laws_is_codatas() -> None:
@@ -240,7 +240,7 @@ def test_target_the_fine_structure_constant_from_the_tick_laws_is_codatas() -> N
     assert abs(ours - _ALPHA[0]) <= _ALPHA[1], ours
 
 
-@expected_failure("2^-127 at the hinge: " + _off(2.0 ** -127, *_alpha_G_codata()))
+@expected_failure(lambda: "2^-127 at the hinge: " + _off(2.0 ** -127, *_alpha_G_codata()))
 def test_target_the_gravitational_coupling_from_the_tick_laws_is_codatas() -> None:
     """Target (CODATA 2022): the gravitational coupling of two protons, alpha_G = G m_p^2/(hbar c), from the package's
     tick laws is CODATA's within its standard uncertainty."""
@@ -249,7 +249,7 @@ def test_target_the_gravitational_coupling_from_the_tick_laws_is_codatas() -> No
     assert abs(ours - a) <= s, ours
 
 
-@expected_failure("15/64 at the hinge against the on-shell angle: " + _off(15 / 64, *_S2W[:2])
+@expected_failure(lambda: "15/64 at the hinge against the on-shell angle: " + _off(15 / 64, *_S2W[:2])
                   + "; no running from the hinge to the W and Z scale in the package yet")
 def test_target_the_weak_mixing_angle_from_the_package_is_codatas() -> None:
     """Target (CODATA 2022): the weak mixing angle from the package is CODATA's on-shell sin^2 theta_W within its
@@ -258,7 +258,7 @@ def test_target_the_weak_mixing_angle_from_the_package_is_codatas() -> None:
     assert abs(ours - _S2W[0]) <= _S2W[1], ours
 
 
-@expected_failure("15/64 at the hinge against the effective angle at the Z: "
+@expected_failure(lambda: "15/64 at the hinge against the effective angle at the Z: "
                   + _off(pdg_views.row("sin2_theta_eff").predicted, pdg_views.row("sin2_theta_eff").measured,
                          pdg_views.row("sin2_theta_eff").error or 0.0)
                   + "; the row is off on purpose in particles.pdg_views (no running to the Z)")

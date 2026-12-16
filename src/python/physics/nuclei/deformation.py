@@ -38,11 +38,13 @@ from __future__ import annotations
 
 import math
 import statistics
+from collections.abc import Mapping
 from fractions import Fraction
 from typing import Iterable, NamedTuple
 
 from physics import alphabet
 from physics import config
+from physics.cache import freeze
 from physics.data import iaea
 from physics.nuclei import rotor as R
 
@@ -90,7 +92,7 @@ def _moments(pts) -> tuple[float, float, float]:
 
 
 @alphabet.turn_cache(maxsize=None)
-def shape(Z: int, N: int, half: bool = False) -> dict:
+def shape(Z: int, N: int, half: bool = False) -> Mapping:
     """The re-packed pile of (Z, N): valence, shell, D, S, delta, beta, I_perp (nucleon sum, u^2)."""
     (lz, hz), (ln, hn) = open_layer(Z), open_layer(N)
     k = (Z + N) // EVEN
@@ -113,7 +115,7 @@ def shape(Z: int, N: int, half: bool = False) -> dict:
     delta = 3 * D / (EVEN * S + D)
     beta = EVEN * math.sqrt(5 * alphabet.half_turn()) / 5 * D / S     # sqrt(5 pi), pi the half turn
     I_perp = EVEN * (mz + (mx + my) / EVEN)
-    return dict(valence=valence, shell=shell, D=D, S=S, delta=delta, beta=beta, I_perp=I_perp)
+    return freeze(dict(valence=valence, shell=shell, D=D, S=S, delta=delta, beta=beta, I_perp=I_perp))
 
 
 # ---------------------------------------------------------------- E(2+) and R42 by candidate
@@ -157,7 +159,7 @@ class Row(NamedTuple):
 
 
 @alphabet.turn_cache(maxsize=None)
-def table(candidate: str) -> dict[tuple[int, int], Row]:
+def table(candidate: str) -> Mapping[tuple[int, int], Row]:
     """Every even-even nuclide with a 0+ ground state and a measured 2+ (tentative J-pi counted, as run 2572)."""
     t42 = R.r42_table()
     out = {}
@@ -166,7 +168,7 @@ def table(candidate: str) -> dict[tuple[int, int], Row]:
         if two is None or two.energy <= 0:
             continue
         out[(Z, N)] = Row(two_plus(Z, N, candidate), two.energy, float(r42(Z, N, candidate)), t42.get((Z, N)))
-    return out
+    return freeze(out)
 
 
 def score(rows: Iterable[Row], factors: tuple[float, ...]) -> dict:

@@ -27,6 +27,7 @@ import scipy.sparse as sp_sparse
 from numpy.typing import NDArray
 
 from physics import alphabet
+from physics.cache import freeze
 
 FORWARD: tuple[tuple[int, int, int], ...] = ((1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1))
 LINKS: tuple[tuple[int, int, int], ...] = FORWARD + tuple((-a, -b, -c) for a, b, c in FORWARD)
@@ -36,6 +37,8 @@ class Net:
     """The places of the four-link net in a periodic box of side L (L even, at least 4), in one fixed order: the order
     of np.indices((L, L, L)) restricted to the places, the same everywhere in the package."""
 
+    __frozen__ = True
+
     def __init__(self, L: int) -> None:
         L = int(L)
         if L < 4 or L % 2:
@@ -43,19 +46,28 @@ class Net:
         self.L = L
         ii = np.indices((L, L, L)).reshape(3, -1)
         sel = (ii[0] % 2 == ii[1] % 2) & (ii[1] % 2 == ii[2] % 2)
-        self.xs: NDArray[np.intp] = np.asarray(ii[0][sel], dtype=np.intp)
-        self.ys: NDArray[np.intp] = np.asarray(ii[1][sel], dtype=np.intp)
-        self.zs: NDArray[np.intp] = np.asarray(ii[2][sel], dtype=np.intp)
+        self.xs: NDArray[np.intp] = freeze(np.asarray(ii[0][sel], dtype=np.intp))
+        self.ys: NDArray[np.intp] = freeze(np.asarray(ii[1][sel], dtype=np.intp))
+        self.zs: NDArray[np.intp] = freeze(np.asarray(ii[2][sel], dtype=np.intp))
         self.n = int(self.xs.shape[0])
-        self.sx, self.sy, self.sz = (self._signed(a) for a in (self.xs, self.ys, self.zs))
-        self.r: NDArray[np.float64] = np.sqrt(self.sx.astype(np.float64) ** 2 + self.sy.astype(np.float64) ** 2
-                                              + self.sz.astype(np.float64) ** 2)
-        self.place_at: NDArray[np.intp] = np.full((L, L, L), -1, dtype=np.intp)
-        self.place_at[self.xs, self.ys, self.zs] = np.arange(self.n, dtype=np.intp)
+        self.sx, self.sy, self.sz = (freeze(self._signed(a)) for a in (self.xs, self.ys, self.zs))
+        self.r: NDArray[np.float64] = freeze(np.sqrt(self.sx.astype(np.float64) ** 2 + self.sy.astype(np.float64) ** 2
+                                                     + self.sz.astype(np.float64) ** 2))
+        place_at: NDArray[np.intp] = np.full((L, L, L), -1, dtype=np.intp)
+        place_at[self.xs, self.ys, self.zs] = np.arange(self.n, dtype=np.intp)
+        self.place_at: NDArray[np.intp] = freeze(place_at)
         self.origin = int(self.place_at[0, 0, 0])
         self._links: NDArray[np.intp] | None = None
         self._hop: Any = None
         self._symbol: NDArray[np.float64] | None = None
+
+    def __setattr__(self, name: str, value: Any) -> None:
+        if hasattr(self, "_symbol"):
+            raise AttributeError("Net is immutable")
+        object.__setattr__(self, name, value)
+
+    def __delattr__(self, name: str) -> None:
+        raise AttributeError("Net is immutable")
 
     def _signed(self, a: NDArray[np.intp]) -> NDArray[np.intp]:
         """a coordinate as its nearest image: L/2 + 1 .. L - 1 become negative"""
@@ -69,9 +81,11 @@ class Net:
         """(n, 8): the place each of the eight links leads to, in the order of LINKS (four forward, then four back)"""
         if self._links is None:
             L = self.L
-            self._links = np.empty((self.n, 8), dtype=np.intp)
+            links_arr = np.empty((self.n, 8), dtype=np.intp)
             for k, (dx, dy, dz) in enumerate(LINKS):
-                self._links[:, k] = self.place_at[(self.xs + dx) % L, (self.ys + dy) % L, (self.zs + dz) % L]
+                links_arr[:, k] = self.place_at[(self.xs + dx) % L, (self.ys + dy) % L, (self.zs + dz) % L]
+            object.__setattr__(self, "_links", freeze(links_arr))
+        assert self._links is not None
         return self._links
 
     @property
@@ -91,8 +105,8 @@ class Net:
         if self._hop is None:
             rows = np.repeat(np.arange(self.n, dtype=np.intp), 8)
             vals = np.full(rows.shape[0], 1.0 / 8.0, dtype=np.float64)
-            self._hop = sp_sparse.csr_matrix((vals, (rows, self.links.reshape(-1))), shape=(self.n, self.n),
-                                             dtype=np.float64)
+            hop = sp_sparse.csr_matrix((vals, (rows, self.links.reshape(-1))), shape=(self.n, self.n), dtype=np.float64)
+            object.__setattr__(self, "_hop", hop)
         return self._hop
 
     def symbol(self) -> NDArray[np.float64]:
@@ -101,7 +115,9 @@ class Net:
             full_turn = alphabet.turn()
             q = full_turn * np.fft.fftfreq(self.L)
             qh = full_turn * np.fft.rfftfreq(self.L)
-            self._symbol = np.cos(q)[:, None, None] * np.cos(q)[None, :, None] * np.cos(qh)[None, None, :]
+            sym = np.cos(q)[:, None, None] * np.cos(q)[None, :, None] * np.cos(qh)[None, None, :]
+            object.__setattr__(self, "_symbol", freeze(sym))
+        assert self._symbol is not None
         return self._symbol
 
     def dispersion(self, m: float) -> NDArray[np.float64]:
@@ -153,4 +169,4 @@ def green_table(L_ref: int = 128, fit: tuple[float, float] = (10.0, 30.0)) -> tu
     det_fit = s2 * n_pts - s1 * s1
     b_coef = (rhs0 * n_pts - s1 * rhs1) / det_fit
     c_coef = (s2 * rhs1 - s1 * rhs0) / det_fit
-    return gs + c_coef + b_coef * (r_grid ** 2), n
+    return freeze((gs + c_coef + b_coef * (r_grid ** 2), n))

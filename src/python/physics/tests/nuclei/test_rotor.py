@@ -131,7 +131,7 @@ def _above_the_rotor_today() -> str:
             + ", ".join(f"{k} {rows[k].r_pred:.3f} against {rows[k].r_meas:.3f}" for k in ABOVE_THE_ROTOR))
 
 
-@expected_failure(_above_the_rotor_today())
+@expected_failure(_above_the_rotor_today)
 def test_target_the_package_gives_the_actinides_above_the_rotor_their_r42() -> None:
     """Target (data.iaea levels): at U-240, Pu-244, Pu-246 and Rf-256 the package's E(4+)/E(2+) (deformation (c))
     is the measured, above the rigid rotor's 10/3, to one per cent."""

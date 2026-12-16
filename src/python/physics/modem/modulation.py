@@ -28,6 +28,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from physics import alphabet
+from physics.cache import freeze
 from physics.e8 import CARTAN, ROOTS, Root
 from physics.machine.tick import DAY, tick_matrix
 from physics.counts import RANK
@@ -65,7 +66,7 @@ def _powers() -> tuple[NDArray[np.int64], ...]:
     out = [np.eye(RANK, dtype=np.int64)]
     for _ in range(DAY - 1):
         out.append(w @ out[-1])
-    return tuple(out)
+    return freeze(tuple(out))
 
 
 @lru_cache(maxsize=None)
@@ -83,7 +84,7 @@ def form(d: int) -> NDArray[np.int64]:
     so f^2 = a^T b b^T a."""
     assert d in CARRIERS
     G = np.array(CARTAN, dtype=np.int64)
-    return sum((ramanujan(d, t) * (G @ wt) for t, wt in enumerate(_powers())), np.zeros((RANK, RANK), dtype=np.int64))
+    return freeze(sum((ramanujan(d, t) * (G @ wt) for t, wt in enumerate(_powers())), np.zeros((RANK, RANK), dtype=np.int64)))
 
 
 def brightness_of(root, d: int) -> Fraction:

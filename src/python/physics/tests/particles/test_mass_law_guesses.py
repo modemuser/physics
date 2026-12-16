@@ -54,7 +54,7 @@ def _higgs_pair_today() -> str:
                      for w in ("measured W", "package W"))
 
 
-@expected_failure(_higgs_pair_today())
+@expected_failure(_higgs_pair_today)
 def test_target_the_higgs_pair_gives_the_measured_higgs_mass() -> None:
     """Target (PDG, data.pdg): m_H = sqrt(12/5) m_W, the Higgs pair over the W root, gives the measured Higgs
     mass within its error, with the measured W or the package's W (alpha_W = 1/30)."""
@@ -83,14 +83,14 @@ def _family_today(family: str) -> str:
             f"{100 * f['best_rel']:+.2f} per cent (chance of a hit {100 * f['chance']:.0f} per cent)")
 
 
-@expected_failure(_family_today("radial"))
+@expected_failure(lambda: _family_today("radial"))
 def test_target_a_radial_law_gives_the_measured_higgs_mass() -> None:
     """Target (PDG, data.pdg): m_H^2 = 2 lambda v^2 with lambda one of the package's 30 radial candidates
     gives the measured Higgs mass within one per cent."""
     assert G.higgs_table()["radial"]["hits"]
 
 
-@expected_failure(_family_today("ratios m_H/m_Z"))
+@expected_failure(lambda: _family_today("ratios m_H/m_Z"))
 def test_target_a_pair_ratio_gives_the_measured_higgs_over_z() -> None:
     """Target (PDG, data.pdg): one of the five root candidates over the package's Z (the W root over the
     package's cos theta_W) gives the measured m_H/m_Z within one per cent."""
@@ -137,7 +137,7 @@ def _uniform_forms_today() -> str:
             f"the sides does not carry the sector scales")
 
 
-@expected_failure(_uniform_forms_today())
+@expected_failure(_uniform_forms_today)
 def test_target_a_uniform_form_gives_the_measured_masses() -> None:
     """Target (PDG, data.pdg): a law-like form m = M g h leaving nothing massless gives every measured mass of
     the table to one per cent."""
@@ -189,7 +189,7 @@ def _neutrino_today() -> str:
             f"{r:.4f} +- {e:.4f}")
 
 
-@expected_failure(_neutrino_today())
+@expected_failure(_neutrino_today)
 def test_target_the_neutrinos_dirac_pair_gives_the_measured_masses() -> None:
     """Target (PDG, data.pdg: the splittings in normal ordering and the beta-decay limit on the electron
     antineutrino's mass): the neutrinos' fused Dirac pair on the best form gives masses below the limit and the ratio of

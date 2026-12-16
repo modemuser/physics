@@ -1,0 +1,438 @@
+"""Guard on every cached function (Batch 20 B.2): nothing cached returns a mutable object.
+
+A cached list, dict, set, Counter, non-frozen dataclass, mutable sympy Matrix, or writeable numpy array lets a caller
+mutate the cached object in place and corrupt every later call. Every cached function (@functools.cache,
+@functools.lru_cache, @alphabet.turn_cache, @physics.cache.disk_cache) must return only:
+  - immutable atoms (None, bool, int, float, complex, str, bytes, Fraction, Decimal, mpmath numbers, Enum, Path, ...),
+  - tuples (including NamedTuples), frozensets, read-only Mappings (MappingProxyType / FrozenDict),
+  - numpy arrays with flags.writeable == False,
+  - frozen dataclasses (whose field values are themselves immutable),
+  - SymPy Expr / Poly / ImmutableMatrix (never mutable sp.Matrix).
+
+Run: .venv/bin/python -m physics.tests.test_cache
+"""
+from __future__ import annotations
+
+import ast
+import collections.abc
+import dataclasses
+import decimal
+import enum
+import importlib
+import inspect
+import pathlib
+import re
+import sys
+import types
+from fractions import Fraction
+from typing import Any, Callable
+
+import mpmath
+import numpy as np
+import sympy as sp
+
+from physics.tests.targets import run_module
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+SLOW: list[str] = []
+
+# Forbidden files per batch rules (never edited here); any cached mutability inside them is excluded by file+name.
+FORBIDDEN_FILES_SKIP: set[tuple[str, str]] = {
+    ("machine_sheet.py", "left_off"),
+    ("cheatsheet.py", "_output"),
+}
+
+# Inner closures of decorator factories (not module-level cached functions).
+SKIP_INNER: set[tuple[str, str]] = {
+    ("alphabet.py", "at"),
+}
+
+_CACHE_DECS = ("cache", "lru_cache", "turn_cache", "disk_cache")
+_MUTABLE_ANNOTATION = re.compile(r"\b(?:list|dict|set|Counter)\b|(?<!Immutable)Matrix\b")
+_IMMUTABLE_ATOMS = (
+    type(None),
+    bool,
+    int,
+    float,
+    complex,
+    str,
+    bytes,
+    Fraction,
+    decimal.Decimal,
+    range,
+    slice,
+    type,
+    types.FunctionType,
+    types.MethodType,
+    types.BuiltinFunctionType,
+    mpmath.mpf,
+    mpmath.mpc,
+    pathlib.Path,
+    re.Pattern,
+    enum.Enum,
+    np.generic,
+)
+
+
+def find_mutability(obj: Any, path: str = "return", _seen: set[int] | None = None) -> list[str]:
+    """Return a list of mutability violations inside `obj` (empty means deeply immutable)."""
+    if _seen is None:
+        _seen = set()
+    if isinstance(obj, _IMMUTABLE_ATOMS):
+        return []
+    if isinstance(obj, sp.ImmutableMatrix):
+        return []
+    if isinstance(obj, sp.MatrixBase):
+        return [f"{path}: mutable SymPy {type(obj).__name__}"]
+    if isinstance(obj, sp.Basic):
+        return []
+
+    oid = id(obj)
+    if oid in _seen:
+        return []
+    _seen.add(oid)
+
+    if isinstance(obj, (list, dict, set, bytearray,
+                        collections.abc.MutableMapping,
+                        collections.abc.MutableSequence,
+                        collections.abc.MutableSet)):
+        return [f"{path}: mutable {type(obj).__name__}"]
+
+    if isinstance(obj, np.ndarray):
+        errs: list[str] = []
+        if obj.flags.writeable:
+            errs.append(f"{path}: writeable ndarray (shape={obj.shape}, dtype={obj.dtype})")
+        if obj.dtype == object:
+            for idx, item in enumerate(obj.flat):
+                errs.extend(find_mutability(item, f"{path}[{idx}]", _seen))
+        return errs
+
+    if isinstance(obj, tuple):
+        errs = []
+        for idx, item in enumerate(obj):
+            errs.extend(find_mutability(item, f"{path}[{idx}]", _seen))
+        return errs
+
+    if isinstance(obj, frozenset):
+        errs = []
+        for idx, item in enumerate(obj):
+            errs.extend(find_mutability(item, f"{path}{{{idx}}}", _seen))
+        return errs
+
+    if isinstance(obj, collections.abc.Mapping):
+        errs = []
+        for k, v in obj.items():
+            errs.extend(find_mutability(k, f"{path}.key({k!r})", _seen))
+            errs.extend(find_mutability(v, f"{path}[{k!r}]", _seen))
+        return errs
+
+    if dataclasses.is_dataclass(obj):
+        params = getattr(obj, "__dataclass_params__", None)
+        if not (params and params.frozen):
+            return [f"{path}: non-frozen dataclass {type(obj).__name__}"]
+        errs = []
+        for f in dataclasses.fields(obj):
+            errs.extend(find_mutability(getattr(obj, f.name), f"{path}.{f.name}", _seen))
+        return errs
+
+    if getattr(type(obj), "__frozen__", False):
+        errs = []
+        for k, v in vars(obj).items():
+            errs.extend(find_mutability(v, f"{path}.{k}", _seen))
+        return errs
+
+    # SymPy Poly, scipy sparse matrices / interpolators, and custom classes: inspect attributes if mutable.
+    if type(obj).__module__.startswith(("sympy.", "scipy.")):
+        return []
+    return [f"{path}: unverified custom class {type(obj).__module__}.{type(obj).__name__}"]
+
+
+def cached_functions() -> list[tuple[str, str, int, int, str]]:
+    """[(rel_path, fn_name, lineno, required_args, return_annotation)] for all cached functions in physics."""
+    out: list[tuple[str, str, int, int, str]] = []
+    for f in sorted(ROOT.rglob("*.py")):
+        if "tests" in f.parts or "__pycache__" in f.parts:
+            continue
+        rel = f.relative_to(ROOT).as_posix()
+        tree = ast.parse(f.read_text(encoding="utf-8"))
+        for node in ast.walk(tree):
+            if not isinstance(node, ast.FunctionDef):
+                continue
+            decs = [ast.unparse(d) for d in node.decorator_list]
+            if not any(any(k == d.split("(")[0].split(".")[-1] for k in _CACHE_DECS) for d in decs):
+                continue
+            if (rel, node.name) in SKIP_INNER or (rel, node.name) in FORBIDDEN_FILES_SKIP:
+                continue
+            req = len(node.args.args) - len(node.args.defaults)
+            ret = ast.unparse(node.returns) if node.returns else ""
+            out.append((rel, node.name, node.lineno, req, ret))
+    return out
+
+
+def _module_name(rel_path: str) -> str:
+    mod = "physics." + rel_path[:-3].replace("/", ".")
+    return mod[:-len(".__init__")] if mod.endswith(".__init__") else mod
+
+
+# Representative fast sample calls for cached functions with required arguments returning non-scalar values.
+SAMPLE_CALLS: dict[tuple[str, str], Callable[[Any], Any]] = {
+    ("atoms/on_the_net.py", "_solve_net_atom"): lambda fn: fn(16, 0.25, 4, "kernel", 0.5, 1.0, "kl", 1),
+    ("atoms/walkers/feynman_kac.py", "lattice_green_function"): lambda fn: fn(8),
+    ("atoms/walkers/signed.py", "core_cusp_table"): lambda fn: fn(1, 0.2),
+    ("atoms/walkers/signed.py", "_charges"): lambda fn: fn(1),
+    ("data/pdg.py", "values"): lambda fn: fn("S067DM1"),
+    ("e8/reach.py", "primitive"): lambda fn: fn(1),
+    ("e8/reach.py", "directions"): lambda fn: fn(1),
+    ("labels.py", "_hour_pair"): lambda fn: _call_with_roots(fn, 1),
+    ("light/fock.py", "_monomials"): lambda fn: fn(2),
+    ("light/fock.py", "harmonics"): lambda fn: fn(1),
+    ("machine/reflect.py", "elastic"): lambda fn: _call_with_roots(fn, 2),
+    ("machine/reflect.py", "sides"): lambda fn: _call_with_roots(fn, 1),
+    ("machine/reflect.py", "seesaw_kept"): lambda fn: _call_with_roots(fn, 2),
+    ("machine/tick.py", "_powers_of"): lambda fn: fn((4, 2, 3, 5, 1, 6, 7, 8, 0)),
+    ("machine/trinification.py", "_quad_symmetries"): lambda fn: fn((0, 1, 2, 3)),
+    ("modem/angular_momentum.py", "_basis_bracket"): lambda fn: fn(0, 1),
+    ("modem/durations.py", "_link_map_cached"): lambda fn: fn(4, 1, "forward then mirror"),
+    ("modem/family_wheel.py", "plane"): lambda fn: fn("family"),
+    ("modem/modulation.py", "projector"): lambda fn: fn(1),
+    ("modem/modulation.py", "form"): lambda fn: fn(1),
+    ("modem/momentum.py", "tick_forms"): lambda fn: fn(1),
+    ("modem/numbers.py", "table"): lambda fn: fn(3),
+    ("modem/rolling_triangle.py", "steps"): lambda fn: fn("up"),
+    ("modem/screen.py", "_v4_setup_for"): lambda fn: fn((4, 2, 3, 5, 1, 6, 7, 8, 0)),
+    ("modem/screen.py", "_screen_basis_data_for"): lambda fn: fn((4, 2, 3, 5, 1, 6, 7, 8, 0)),
+    ("modem/screen.py", "_exact_glue_maps_for"): lambda fn: fn((4, 2, 3, 5, 1, 6, 7, 8, 0)),
+    ("modem/x_spin.py", "density"): lambda fn: _call_with_roots(fn, 1),
+    ("molecules/hydrogen.py", "net"): lambda fn: fn(16),
+    ("molecules/water_views.py", "_cached_monomer"): lambda fn: fn((1, 0, 0), (-1, 0, 0), 16),
+    ("molecules/water_views.py", "water_coarse_dimer_audit"): lambda fn: fn(16),
+    ("nuclei/chart.py", "green"): lambda fn: fn(16, 1.3),
+    ("nuclei/chart.py", "_spread_table"): lambda fn: fn(10, 16, 1.3),
+    ("nuclei/crust.py", "_table"): lambda fn: fn("chart"),
+    ("nuclei/crust.py", "_sequence"): lambda fn: fn("chart", False),
+    ("nuclei/day_split.py", "_kernel_table"): lambda fn: fn(1.0, 4),
+    ("nuclei/day_split.py", "kernel_at_frequency"): lambda fn: fn(1, 16),
+    ("nuclei/deformation.py", "shape"): lambda fn: fn(12, 12, True),
+    ("nuclei/deformation.py", "table"): lambda fn: fn("a_rigid"),
+    ("nuclei/established.py", "_drop"): lambda fn: fn(2, 2),
+    ("nuclei/few_body.py", "hamiltonian"): lambda fn: fn(2, 2),
+    ("nuclei/few_body.py", "ground"): lambda fn: fn(2, 1.0, 2),
+    ("nuclei/few_body.py", "inverse_distances"): lambda fn: fn(2, 2),
+    ("nuclei/few_body.py", "_pair_parts"): lambda fn: _call_with_roots(fn, 2),
+    ("nuclei/rotor.py", "r42_table"): lambda fn: fn(),
+    ("nuclei/seesaws.py", "quark_triples"): lambda fn: fn(frozenset({0, 1}), "p"),
+    ("nuclei/spin_isospin.py", "states"): lambda fn: fn(2, 1),
+    ("nuclei/spin_isospin.py", "shape"): lambda fn: fn((frozenset({0, 1}), frozenset({2, 3}))),
+    ("nuclei/spin_isospin.py", "ground_pull"): lambda fn: fn(2, 1),
+    ("nuclei/spin_isospin.py", "touching"): lambda fn: fn(2, 1),
+    ("nuclei/star.py", "white_dwarf_radius"): lambda fn: fn(1.0),
+    ("nuclei/star.py", "end_star"): lambda fn: fn(1.4),
+    ("nuclei/star.py", "end_star_centre"): lambda fn: fn(1.4),
+    ("nuclei/star.py", "end_star_tidal"): lambda fn: fn(1.4),
+    ("nuclei/star.py", "end_star_torsion"): lambda fn: fn(1.4),
+    ("nuclei/weizsaecker.py", "_fit"): lambda fn: fn(((2, 2), (6, 6), (8, 8))),
+    ("particles/__init__.py", "_bl_direction"): lambda fn: fn(4),
+    ("particles/angle_guesses.py", "part_sides"): lambda fn: fn("up"),
+    ("particles/angle_guesses.py", "free_candidates"): lambda fn: fn("p/q"),
+    ("particles/anomalous_moment.py", "_phase_weights"): lambda fn: fn(1),
+    ("particles/chain.py", "_bits"): lambda fn: fn((2, 0, 0, 0, 0, 0, 0, 0)),
+    ("particles/colour_table.py", "_colour_images"): lambda fn: fn("up"),
+    ("particles/colour_table.py", "rolling_orbit"): lambda fn: fn("up"),
+    ("particles/colour_table.py", "_row"): lambda fn: fn("down", "family", "tick", "singlet"),
+    ("particles/colour_table.py", "clock_projector"): lambda fn: fn(1),
+    ("particles/family_ladder.py", "root_invariants"): lambda fn: _call_with_roots(fn, 1),
+    ("particles/mass_law_guesses.py", "fused_pair_sides"): lambda fn: fn("leptons"),
+    ("particles/mixing.py", "second_order"): lambda fn: fn("X"),
+    ("particles/mixing_broken.py", "_terms"): lambda fn: fn("H"),
+    ("particles/mixing_broken.py", "_carrier_day"): lambda fn: fn(1),
+    ("particles/mixing_broken.py", "corners"): lambda fn: fn("H"),
+    ("particles/mixing_broken.py", "history_matrix"): lambda fn: fn(("H",), "three", 0.0),
+    ("particles/pmns_guesses.py", "candidates"): lambda fn: fn("clock", "s12"),
+    ("particles/pmns_tick.py", "_ring_terms"): lambda fn: fn(0),
+    ("particles/pmns_tick.py", "_ring_day"): lambda fn: fn(0),
+    ("particles/pmns_turn.py", "coxeter_family_steps"): lambda fn: fn("e"),
+    ("particles/quark_angle.py", "triple"): lambda fn: fn("leptons", "quoted"),
+    ("quantum/born.py", "shell_lines"): lambda fn: fn(1),
+    ("scoreboard.py", "_rows"): lambda fn: fn("CODATA"),
+    ("spacetime/higher.py", "_link_gram_k"): lambda fn: fn(4),
+    ("spacetime/higher.py", "_blades"): lambda fn: fn(4, 2),
+    ("spacetime/net.py", "box"): lambda fn: fn(4),
+    ("spacetime/two_bodies.py", "link_field"): lambda fn: fn(0, 1),
+    ("thermo/boltzmann.py", "_bcc_grid"): lambda fn: fn(4),
+    ("thermo/boltzmann.py", "_cached_jaynes_1s"): lambda fn: _call_jaynes_1s(fn),
+    ("thermo/boltzmann.py", "_coset_ids_for_grid"): lambda fn: fn(4),
+    ("thermo/boltzmann.py", "_cached_modem_audit"): lambda fn: fn(16, (2.0, 4.0)),
+    ("thermo/boltzmann.py", "_cached_2p_candidates"): lambda fn: _call_2p(fn),
+    ("thermo/information.py", "_particle_data_cached"): lambda fn: fn((4, 2, 3, 5, 1, 6, 7, 8, 0), "A", "ground_5"),
+    ("thermo/modem_information.py", "carrier_lattice"): lambda fn: fn(2),
+    ("thermo/moving.py", "reader_lens"): lambda fn: fn(0.0),
+}
+
+
+def _call_with_roots(fn: Any, n: int) -> Any:
+    from physics.e8 import ROOTS, Root
+    return fn(*(Root(ROOTS[i]) for i in range(n)))
+
+
+def _call_jaynes_1s(fn: Any) -> Any:
+    from physics import config
+    return fn(16, float(config.get("a_B")), int(config.get("boltzmann_day_period")),
+              str(config.get("boltzmann_measure")), str(config.get("jaynes_1s_target")),
+              float(config.get("mass_angle")))
+
+
+def _call_2p(fn: Any) -> Any:
+    from physics import config
+    return fn(24, 2.0, float(config.get("mass_angle")),
+              str(config.get("jaynes_2p_constraint")))
+
+
+def test_find_mutability_catches_mutable_values() -> None:
+    """Unit test: the mutability checker catches lists, dicts, sets, writeable arrays, mutable matrices, and
+    non-frozen dataclasses, while accepting tuples, frozensets, MappingProxyType, read-only arrays, and frozen
+    dataclasses."""
+    @dataclasses.dataclass
+    class MutableBox:
+        x: int
+
+    @dataclasses.dataclass(frozen=True)
+    class FrozenBox:
+        x: int
+        arr: np.ndarray
+
+    arr_rw = np.array([1.0, 2.0])
+    arr_ro = np.array([1.0, 2.0])
+    arr_ro.setflags(write=False)
+
+    assert find_mutability([1, 2])
+    assert find_mutability({"a": 1})
+    assert find_mutability({1, 2})
+    assert find_mutability(bytearray(b"ab"))
+    assert find_mutability(arr_rw)
+    assert find_mutability((1, [2]))
+    assert find_mutability(types.MappingProxyType({"a": [1]}))
+    assert find_mutability(MutableBox(1))
+    assert find_mutability(sp.Matrix([[1]]))
+
+    assert find_mutability((1, "x", Fraction(1, 2), frozenset({3, 4}), arr_ro)) == []
+    assert find_mutability(types.MappingProxyType({"a": arr_ro})) == []
+    assert find_mutability(FrozenBox(1, arr_ro)) == []
+    assert find_mutability(sp.ImmutableMatrix([[1]])) == []
+
+
+def test_no_cached_function_annotates_a_mutable_container() -> None:
+    """Static guard: no cached function in the editable package declares list/dict/set/Counter/mutable Matrix."""
+    bad = [
+        f"{rel}:{line} {name} -> {ret}"
+        for rel, name, line, _req, ret in cached_functions()
+        if ret and _MUTABLE_ANNOTATION.search(ret)
+    ]
+    assert bad == [], "cached functions annotating mutable return types:\n  " + "\n  ".join(bad)
+
+
+def test_every_cached_function_returns_immutable_value() -> None:
+    """Runtime guard: every cached function (0-arg and sampled required-arg) returns deeply immutable objects."""
+    violations: list[str] = []
+    for rel, name, line, req, _ret in cached_functions():
+        mod = importlib.import_module(_module_name(rel))
+        fn = getattr(mod, name)
+        key = (rel, name)
+        if key in SAMPLE_CALLS:
+            val = SAMPLE_CALLS[key](fn)
+        elif req == 0:
+            val = fn()
+        else:
+            continue
+        errs = find_mutability(val, path=f"{rel}:{name}")
+        violations.extend(errs)
+    assert violations == [], "mutable cached return values:\n  " + "\n  ".join(violations)
+
+
+def test_disk_cache_cold_warm_bypass_and_recovery() -> None:
+    """Unit test: @disk_cache hashes package source, persists frozen results across cache_clear(), respects
+    PHYSICS_NO_DISK_CACHE=1 and config.override, and recovers cleanly from corrupt cache files."""
+    import os
+    import tempfile
+    from physics import cache as C, config
+
+    h = C.package_hash()
+    assert len(h) == 16 and all(c in "0123456789abcdef" for c in h)
+    assert C.package_hash() == h
+
+    calls = 0
+    pure_calls = 0
+
+    @C.disk_cache
+    def _sample(x: int) -> tuple[Any, ...]:
+        nonlocal calls
+        calls += 1
+        arr = np.array([x, x + 1], dtype=float)
+        return ([x, x * 2], {"v": arr}, {x})
+
+    @C.disk_cache(pure_args=True)
+    def _sample_pure(x: int) -> int:
+        nonlocal pure_calls
+        pure_calls += 1
+        return x * x
+
+    prev_dir = os.environ.get("PHYSICS_CACHE_DIR")
+    prev_off = os.environ.get("PHYSICS_NO_DISK_CACHE")
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            os.environ["PHYSICS_CACHE_DIR"] = tmp
+            os.environ.pop("PHYSICS_NO_DISK_CACHE", None)
+
+            # Cold compute -> cached in memory and on disk, deeply frozen
+            v1 = _sample(7)
+            assert calls == 1
+            assert find_mutability(v1) == []
+            assert isinstance(v1[1]["v"], np.ndarray) and not v1[1]["v"].flags.writeable
+
+            # Clear in-memory cache -> hits disk without recomputing
+            _sample.cache_clear()
+            v2 = _sample(7)
+            assert calls == 1
+            assert v2[0] == (7, 14) and v2[2] == frozenset({7})
+            assert np.array_equal(v2[1]["v"], np.array([7.0, 8.0]))
+            assert find_mutability(v2) == []
+
+            # Corrupt pickle on disk -> recovers by recomputing
+            _sample.cache_clear()
+            for pkl in (pathlib.Path(tmp) / h).glob("*.pkl"):
+                pkl.write_bytes(b"corrupt-pickle-data")
+            v3 = _sample(7)
+            assert calls == 2
+            assert v3[0] == (7, 14)
+
+            # PHYSICS_NO_DISK_CACHE=1 -> skips disk after cache_clear
+            _sample.cache_clear()
+            os.environ["PHYSICS_NO_DISK_CACHE"] = "1"
+            _sample(7)
+            assert calls == 3
+
+            # config.override -> bypasses both memory and disk unless pure_args=True
+            os.environ.pop("PHYSICS_NO_DISK_CACHE", None)
+            assert _sample_pure(7) == 49 and pure_calls == 1
+            with config.override(a_B=99):
+                _sample(7)
+                assert calls == 4
+                _sample(7)
+                assert calls == 5
+                assert _sample_pure(7) == 49 and pure_calls == 1
+    finally:
+        if prev_dir is None:
+            os.environ.pop("PHYSICS_CACHE_DIR", None)
+        else:
+            os.environ["PHYSICS_CACHE_DIR"] = prev_dir
+        if prev_off is None:
+            os.environ.pop("PHYSICS_NO_DISK_CACHE", None)
+        else:
+            os.environ["PHYSICS_NO_DISK_CACHE"] = prev_off
+
+
+def main() -> int:
+    return run_module(globals())
+
+
+if __name__ == "__main__":
+    sys.exit(main())

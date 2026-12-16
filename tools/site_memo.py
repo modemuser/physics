@@ -4,7 +4,7 @@
     python tools/site_memo.py <name> <script.py> [args ...]
 
 The generator runs in this process, watched: every file it opens for reading (hashed when it is first read), every
-folder it lists, every module it imports from the repository, every command it runs (git: its output is kept) and the
+folder it lists, whether a path it asks about is there (os.stat: os.path.exists, isfile, isdir), every module it imports from the repository, every command it runs (git: its output is kept) and the
 environment variables PHYSICS_*. What it writes and removes under the repository is kept in .cache/site/<name>/ (not
 tracked). The next time, if every one of those inputs is still the same (the files hash alike, the folders list alike,
 the commands answer alike), the generator is not run: its outputs are put back where they were, byte for byte, and
@@ -26,7 +26,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, ".cache", "site")
-FORMAT = 1
+FORMAT = 2
 _SKIP = (os.path.join(ROOT, ".cache") + os.sep, os.path.join(ROOT, ".git") + os.sep)
 
 
@@ -40,6 +40,19 @@ def _file_sha(path: str) -> str | None:
             return _sha(f.read())
     except OSError:
         return None   # absent (or a folder): absence is an input too
+
+
+_STAT = os.stat   # the real one: while a generator runs, os.stat is watched (os.path.exists, isfile, isdir use it)
+
+
+def _kind(path: str) -> str:
+    """What is at a path: 'file', 'dir' or 'none' (a generator asks os.path.isfile and decides by it)."""
+    import stat as st
+    try:
+        m = _STAT(path).st_mode
+    except (OSError, ValueError):
+        return "none"
+    return "dir" if st.S_ISDIR(m) else "file" if st.S_ISREG(m) else "other"
 
 
 def _listing_sha(path: str) -> str | None:
@@ -72,6 +85,7 @@ class Watch:
     def __init__(self):
         self.reads: dict[str, str | None] = {}
         self.lists: dict[str, str | None] = {}
+        self.kinds: dict[str, str] = {}   # what was there when the generator first asked (os.stat)
         self.writes: set[str] = set()
         self.removed: set[str] = set()
         self.commands: list = []
@@ -147,6 +161,9 @@ def _still_same(rec: dict, argv: list[str]) -> bool:
     for rel, h in rec["reads"].items():
         if _file_sha(os.path.join(ROOT, rel)) != h:
             return False
+    for rel, k in rec["kinds"].items():
+        if _kind(os.path.join(ROOT, rel)) != k:
+            return False
     for rel, h in rec["lists"].items():
         if _listing_sha(os.path.join(ROOT, rel)) != h:
             return False
@@ -211,7 +228,15 @@ def main(argv: list[str]) -> int:
             w.in_run = False
         return r
 
+    def stat(path, *a, **kw):   # whether a file is there is an input too (an existing PDF changes a page)
+        if not w.busy and not isinstance(path, int):
+            rel = _under_root(os.fsdecode(path))
+            if rel is not None and rel not in w.kinds and rel not in w.writes:
+                w.kinds[rel] = _kind(os.path.join(ROOT, rel))
+        return _STAT(path, *a, **kw)
+
     subprocess.run = run
+    os.stat = stat
     sys.addaudithook(w.hook)
     old_argv, old_path = sys.argv, list(sys.path)
     sys.argv = [script] + args
@@ -224,6 +249,7 @@ def main(argv: list[str]) -> int:
     finally:
         sys.argv, sys.path = old_argv, old_path
         subprocess.run = real_run
+        os.stat = _STAT
     w.busy = True   # the hook stays installed: from here on nothing is watched
     if not use or code != 0:
         return code
@@ -254,7 +280,7 @@ def main(argv: list[str]) -> int:
         if b not in keep:
             os.remove(os.path.join(store, "blobs", b))
     rec = {"format": FORMAT, "name": name, "argv": key, "env": _env(), "python": sys.version, "reads": reads,
-           "lists": w.lists, "commands": w.commands, "writes": writes,
+           "lists": w.lists, "kinds": w.kinds, "commands": w.commands, "writes": writes,
            "removed": sorted(r for r in w.removed if r not in writes)}
     with open(index + ".tmp", "w", encoding="utf-8") as f:
         json.dump(rec, f, indent=0, sort_keys=True)

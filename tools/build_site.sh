@@ -52,8 +52,8 @@ if [ "$ASSEMBLE_ONLY" -eq 0 ]; then
   echo "== the generators"
   "$PYTHON" scripts/spine_index.py
   "$PYTHON" scripts/registry.py map
-  if [ "$FAST" -eq 1 ]; then
-    echo "== the papers: not typeset (--fast); the PDFs already built are kept"
+  if [ "$FAST" -eq 1 ] || [ "${BUILD_NO_TEX:-0}" = 1 ]; then   # BUILD_NO_TEX=1: the full build's pages without its PDFs (tools/test_fast_build.py)
+    echo "== the papers: not typeset (--fast or BUILD_NO_TEX=1); the PDFs already built are kept"
   elif command -v tectonic >/dev/null 2>&1; then
     echo "== the papers (tectonic)"
     (cd paper/sheets && for f in sheet-*.tex; do tectonic "$f"; done)
@@ -75,7 +75,7 @@ if [ "$ASSEMBLE_ONLY" -eq 0 ]; then
       echo "WARNING: pandoc not found: the web papers (note.html, letter.html, ...) are not built" >&2
     fi
     "$PYTHON" tools/claim_pages.py
-    "$PYTHON" tools/build_sheets.py
+    if [ "${BUILD_NO_TEX:-0}" = 1 ]; then "$PYTHON" tools/build_sheets.py --no-tex; else "$PYTHON" tools/build_sheets.py; fi
     "$PYTHON" tools/build_status.py
     "$PYTHON" tools/build_feynman_page.py
     "$PYTHON" tools/hypercube.py --site "$SITE"

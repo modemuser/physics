@@ -102,7 +102,7 @@ def test_the_walks_anisotropy_of_light_is_within_the_cavity_bound() -> None:
     6, 8174, 2015, 1064 nm): the walk's speed along an axis and along the body diagonal at that wave number differ by
     less than the bound."""
     ell = _link_length()
-    k = 2 * math.pi / PB.value("nagel_laser_wavelength") * ell
+    k = 2 * math.pi / PB.value("nagel_laser_wavelength") * ell     # the paper's pi
     dc = abs(_walk_speed(k, (1, 0, 0)) - _walk_speed(k, (1, 1, 1))) / _walk_speed(k, (1, 0, 0))
     r = PB.row("nagel_isotropy_dc_over_c")
     assert dc < abs(r.value) + r.err_plus, dc

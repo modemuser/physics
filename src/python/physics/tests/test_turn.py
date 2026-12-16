@@ -253,6 +253,8 @@ PAPERS_PI: dict[str, str] = {
         'CODATA: e = sqrt(4 pi alpha) Planck charges from measured e, alpha',
     "tests/test_si.py: assert abs(e ** 2 / (4 * math.pi * eps0 * hbar * c) - a) < 3 * da     # the paper's pi":
         'CODATA: alpha = e^2/(4 pi eps0 hbar c) from measured e, eps0, hbar, c',
+    "tests/spacetime/test_relativity_bounds.py: k = 2 * math.pi / PB.value(\"nagel_laser_wavelength\") * ell     # the paper's pi":
+        "Nagel et al. (2015): the laser's wave number 2 pi/lambda from its measured wavelength, the measured world's pi",
 }
 
 

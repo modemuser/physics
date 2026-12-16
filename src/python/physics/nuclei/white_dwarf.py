@@ -118,7 +118,7 @@ def _fd_integrals(eta: float, theta: float) -> tuple[float, float, float]:
 
 @functools.lru_cache(maxsize=1)
 def _legendre() -> tuple[np.ndarray, np.ndarray]:
-    return np.polynomial.legendre.leggauss(GAUSS_NODES)
+    return freeze(np.polynomial.legendre.leggauss(GAUSS_NODES))
 
 
 def _x_breaks(eta: float) -> np.ndarray:
@@ -164,7 +164,7 @@ def fd_table() -> Mapping[str, np.ndarray]:
 def _splines():
     t = fd_table()
     return tuple(RectBivariateSpline(t["s"], t["log_theta"], t["logI"][i]) for i in range(3)), \
-        (float(t["s"][0]), float(t["s"][-1])), np.array(t["s"])
+        (float(t["s"][0]), float(t["s"][-1])), freeze(np.array(t["s"]))
 
 
 def _theta(T: float) -> float:

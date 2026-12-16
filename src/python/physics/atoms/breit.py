@@ -249,7 +249,7 @@ def _solve_p(z: float, omega: int, A: float, B: float) -> dict[str, Any]:
 
 
 @disk_cache
-def _solve_p_cached(z: float, omega: int, A: float, B: float) -> dict[str, Any]:
+def _solve_p_cached(z: float, omega: int, A: float, B: float) -> Mapping[str, Any]:
     return _solve_p(z, omega, A, B)
 
 
@@ -429,7 +429,7 @@ def levels_by_j(H: np.ndarray, J: list[np.ndarray]) -> dict[Fraction, float]:
 
 
 @disk_cache
-def _helium_scalars(omega: int) -> dict[str, float]:
+def _helium_scalars(omega: int) -> Mapping[str, float]:
     st = helium_2_3p_state(omega)
     return fine_structure_scalars(lambda *x: _amplitude(st, *x), 2.0, 1.0)
 
@@ -491,7 +491,7 @@ def _p2_amplitude(a: FloatArray, zetas: FloatArray):
 
 
 @disk_cache
-def _carbon_parts() -> tuple[dict[str, float], float, tuple[tuple[str, int], ...]]:
+def _carbon_parts() -> tuple[Mapping[str, float], float, tuple[tuple[str, int], ...]]:
     from physics.atoms import valence
     cfg = tuple(sorted(valence.built_configuration(6).items()))
     a, zetas, core, zeta = _open_p(6, "2p", cfg)

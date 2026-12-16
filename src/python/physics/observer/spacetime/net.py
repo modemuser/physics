@@ -22,6 +22,8 @@ import math
 from functools import lru_cache
 from typing import Any
 
+import weakref
+
 import numpy as np
 import scipy.sparse as sp_sparse
 from numpy.typing import NDArray
@@ -175,7 +177,7 @@ class Net:
     def _folded(self, symbol: NDArray[np.float64]) -> tuple[Any, NDArray[Any], NDArray[Any], NDArray[Any]]:
         """(symbol, A, B, w) of apply on the sublattices' real-FFT grid (h, h, h/2 + 1), h = L/2; kept per symbol"""
         got = self._split
-        if got is not None and got[0] is symbol:
+        if got is not None and got[0]() is symbol:
             return got
         L, h = self.L, self.L // 2
         S = np.asarray(symbol)
@@ -199,7 +201,7 @@ class Net:
         w = r[k][:, None, None] * r[k][None, :, None] * r[kh][None, None, :]
         for a in (A, B, w):
             a.setflags(write=False)
-        out = (symbol, A, B, w)
+        out = (weakref.ref(symbol), A, B, w)   # the symbol by reference only: the caller's array stays the caller's
         object.__setattr__(self, "_split", out)   # the one memo slot of an immutable net
         return out
 

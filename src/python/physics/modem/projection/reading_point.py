@@ -25,8 +25,9 @@ from __future__ import annotations
 import functools
 import math
 from dataclasses import dataclass
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from fractions import Fraction
+from types import MappingProxyType
 from typing import Any
 
 from physics import config
@@ -77,7 +78,7 @@ def w3_photon_z_shares() -> tuple[Fraction, Fraction]:
 
 
 @functools.lru_cache(maxsize=1)
-def root_charge_trace_shares() -> dict[str, Fraction]:
+def root_charge_trace_shares() -> Mapping[str, Fraction]:
     """Trace ratios Tr G^2 / Tr Q^2 over all 240 roots for G in (T3, Y, Z = T3 - omega Q)."""
     from physics.math import kind as particles
     ps = particles.all_particles()
@@ -87,7 +88,7 @@ def root_charge_trace_shares() -> dict[str, Fraction]:
     tr_y = sum((p.Y ** 2 for p in ps), Fraction(0))
     tr_z = sum(((p.T3 - omega * p.charge) ** 2 for p in ps), Fraction(0))
     assert sum(((p.T3 - omega * p.charge) * p.charge for p in ps), Fraction(0)) == 0
-    return {"T3/Q": tr_t3 / tr_q, "Y/Q": tr_y / tr_q, "Z/Q": tr_z / tr_q}
+    return MappingProxyType({"T3/Q": tr_t3 / tr_q, "Y/Q": tr_y / tr_q, "Z/Q": tr_z / tr_q})
 
 
 def reading_point_counts() -> dict[str, Any]:

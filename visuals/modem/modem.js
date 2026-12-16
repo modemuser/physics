@@ -1,0 +1,235 @@
+// The modem page: draws only. Every number is in the JSON block (holodeck/modem/build.py, from the package).
+// Math.sin/cos below place points on circles and turn the view; Math.tanh/asin are never used: theta and phi come in.
+(function () {
+  "use strict";
+  const D = JSON.parse(document.getElementById("modem-data").textContent);
+  const WD = window.MP_WORDS;
+  const DAY = D.machine.day, F = D.featured, M = D.machine;
+  const st = { pick: 0, t: 0, stage: 0, yt: 0, yaw: 0.55, run: { machine: true, modem: true, spacetime: true } };
+  const frac = (s) => { const p = String(s).split("/"); return p.length === 2 ? +p[0] / +p[1] : +p[0]; };
+  const css = (n, fb) => (getComputedStyle(document.body).getPropertyValue(n) || "").trim() || fb;
+  const COL = () => ({
+    fg: getComputedStyle(document.body).color, muted: css("--muted", "#888"),
+    line: "rgba(128,128,128,0.35)", e: "#4a90d9", b: "#e0832f", b2: "#c0392b", c2: "#2e9e6b", c3: "#8e44ad", c5: "#d4a017",
+  });
+  function fit(cv) {
+    const r = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
+    if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
+    const x = cv.getContext("2d"); x.setTransform(r, 0, 0, r, 0, 0); x.clearRect(0, 0, w, h); return [x, w, h];
+  }
+  const bitCol = (g, C) => g === 0 ? C.e : (Math.abs(g) === 2 ? C.b2 : C.b);
+
+  // ---------- layer 1: the machine, a console: E8's 240 roots in eight rings of thirty, each blinking its bit ----------
+  st.mult = 0;
+  function drawMachine() {
+    const C = COL(), cv = document.getElementById("mp-machine"), [x, w, h] = fit(cv), G = D.grid, t = st.t % DAY;
+    const mu = D.multiplets[st.mult], on = new Set(mu.roots), cw = w / 30, ch = h / G.length, r = Math.min(cw, ch) * 0.36;
+    x.fillStyle = "#0b0f14"; x.fillRect(0, 0, w, h);
+    G.forEach((row, i) => row.forEach((ri, j) => {
+      const g = M.roots[ri].bits[t], px = cw * (j + 0.5), py = ch * (i + 0.5), sel = on.has(ri);
+      x.beginPath(); x.arc(px, py, r, 0, 7);
+      x.fillStyle = g === 0 ? "#1d2a38" : (Math.abs(g) === 2 ? "#ff5a4e" : (g > 0 ? "#ffb347" : "#58c4ff"));
+      x.globalAlpha = sel ? 1 : (g === 0 ? 0.6 : 0.45); x.fill(); x.globalAlpha = 1;
+      if (sel) { x.strokeStyle = "#f4f4f4"; x.lineWidth = 1.5; x.stroke(); }
+    }));
+    cv.onclick = (e) => {
+      const b = cv.getBoundingClientRect(), j = Math.floor((e.clientX - b.left) / cw), i = Math.floor((e.clientY - b.top) / ch);
+      if (G[i] && G[i][j] !== undefined) { const ri = G[i][j]; st.mult = D.multiplets.findIndex((m) => m.roots.includes(ri)); document.getElementById("mp-multiplet").value = String(st.mult); drawMachine(); }
+    };
+    // the particle being built: each of its roots' thirty bits, filled tick by tick
+    const sc = document.getElementById("mp-strip"), rows = mu.roots.length, rh = Math.max(6, Math.min(16, 300 / rows));
+    sc.style.height = (rows * rh + 22) + "px";
+    const [y, w2] = fit(sc), cell = w2 / DAY;
+    let E = 0, Q = 0;
+    mu.roots.forEach((ri, k) => {
+      M.roots[ri].bits.forEach((g, tt) => {
+        y.fillStyle = bitCol(g, C); y.globalAlpha = tt <= t ? (g === 0 ? 0.3 : 1) : 0.07;
+        y.fillRect(tt * cell + 1, k * rh + 1, cell - 2, rh - 2); y.globalAlpha = 1;
+        if (tt <= t) { if (g === 0) E++; else Q++; }
+      });
+    });
+    y.strokeStyle = C.fg; y.lineWidth = 2; y.strokeRect(t * cell + 0.5, 0.5, cell - 1, rows * rh);
+    y.fillStyle = C.fg; y.font = "11px sans-serif"; y.textAlign = "left"; y.fillText("t = " + t + " / " + DAY, 2, rows * rh + 16);
+    document.getElementById("mp-read-machine").textContent =
+      mu.name + " · " + rows + " · t = " + t + " · " + WD["mp.empty"] + " " + E + ", " + WD["mp.carrying"] + " " + Q;
+  }
+
+  // ---------- layer 2: the modem (the coil bends into a ring on the sphere, the sphere unrolls into the chart) ----------
+  function rot(p, yaw, pitch) {
+    const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const X = p[0] * cy + p[2] * sy, Z = -p[0] * sy + p[2] * cy, Y = p[1] * cp - Z * sp;
+    return [X, Y, Z * cp + p[1] * sp];
+  }
+  function axisPoint(a, f, Rs) {
+    // a in [0, DAY]: the tick; the stage s in [0, 3] decides the shape of the coil's axis
+    const s = st.stage, th = f.theta, u = frac(f.u), ph = f.phi === null ? 2.6 * Math.sign(u) : Math.max(-2.6, Math.min(2.6, f.phi));
+    const half = DAY / 2, R0 = DAY / (2 * Math.PI);
+    if (s <= 1) return [a - half, 0, 0];
+    if (s <= 2) {
+      const b = s - 1, k = b * 2 * Math.PI / DAY, q = a - half;
+      const X = k < 1e-6 ? q : Math.sin(k * q) / k, Z = k < 1e-6 ? 0 : (Math.cos(k * q) - 1) / k + b * R0;
+      const sc = 1 + b * (Rs * Math.cos(th) / R0 - 1);
+      return [X * sc, b * Rs * u, Z * sc];
+    }
+    // unroll: latitude ring (cos th sin L, u, cos th cos L) to the chart (L, phi, 0); e = 1 - s
+    const s3 = s - 2, e = 1 - s3, Lg = 2 * Math.PI * (a - half) / DAY;
+    let X, Z;
+    if (e < 1e-4) { X = Lg; Z = 0; } else { X = Math.sin(Lg * e) / e; Z = (Math.cos(Lg * e) - 1) / e + e; }
+    const c = e * Math.cos(th) + s3, hh = e * u + s3 * ph;
+    return [Rs * c * X, Rs * hh, Rs * c * Z];
+  }
+  function drawModem() {
+    const C = COL(), [x, w, h] = fit(document.getElementById("mp-modem")), f = F[st.pick], Rs = 6.5;
+    const flat = Math.max(0, Math.min(1, st.stage - 2)), sc = Math.min(w / (w < 600 ? 36 : 42), h / 18), pitch = 0.32 * (1 - flat), yaw = (st.stage > 1 ? 0.35 : 0.18) * (1 - flat);
+    const P = (p) => { const r = rot(p, yaw, pitch); return [w / 2 + r[0] * sc, h * 0.5 - r[1] * sc, r[2]]; };
+    const s = st.stage, amp = 1.0 * (s <= 2 ? 1 : 1 - 0.75 * (s - 2)), steady = frac(f.steady), N = DAY * f.per_tick;
+    const re = (i) => f.carriers["2"].re[i] + f.carriers["3"].re[i] + f.carriers["5"].re[i];
+    const im = (i) => f.carriers["2"].im[i] + f.carriers["3"].im[i] + f.carriers["5"].im[i];
+    // the sphere (fades in for the ring, out for the chart) and the chart's frame
+    const sph = s < 1 ? 0 : s < 2 ? s - 1 : 3 - s;
+    if (sph > 0.01) {
+      x.globalAlpha = 0.35 * sph; x.strokeStyle = C.muted; x.lineWidth = 1;
+      for (let lat = -60; lat <= 60; lat += 30) {
+        const tl = lat * Math.PI / 180; x.beginPath();
+        for (let i = 0; i <= 60; i++) { const L = i / 60 * 2 * Math.PI, p = P([Rs * Math.cos(tl) * Math.sin(L), Rs * Math.sin(tl), Rs * Math.cos(tl) * Math.cos(L)]); i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); }
+        x.stroke();
+      }
+      for (let k = 0; k < 6; k++) {
+        const L = k * Math.PI / 6; x.beginPath();
+        for (let i = 0; i <= 60; i++) { const tl = -Math.PI / 2 + i / 60 * Math.PI, p = P([Rs * Math.cos(tl) * Math.sin(L), Rs * Math.sin(tl), Rs * Math.cos(tl) * Math.cos(L)]); i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); }
+        x.stroke();
+      }
+      x.globalAlpha = 1;
+    }
+    // every class's latitude ring (stage 2) and chart line (stage 3), faint; the reading point dashed
+    if (s > 1.6) {
+      const lines = D.classes.map((c) => ({ u: frac(c.u), theta: c.theta, phi: c.phi, dash: false }));
+      lines.push({ u: frac(D.modem.reading_u), theta: D.modem.reading_theta, phi: D.modem.reading_phi, dash: true });
+      lines.forEach((c) => {
+        const ff = { theta: c.theta, u: String(c.u), phi: c.phi };
+        x.globalAlpha = Math.min(1, (s - 1.6) * 2) * (c.dash ? 0.8 : 0.3); x.strokeStyle = c.dash ? C.c2 : C.muted;
+        x.setLineDash(c.dash ? [5, 4] : []); x.lineWidth = 1; x.beginPath();
+        for (let i = 0; i <= 60; i++) { const p = P(axisPoint(i / 2, ff, Rs)); i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); }
+        x.stroke(); x.setLineDash([]);
+        if (s > 2.6) { const e = P(axisPoint(DAY, ff, Rs)); x.fillStyle = x.strokeStyle; x.font = "11px sans-serif"; x.textAlign = "left"; x.fillText("u = " + (c.dash ? D.modem.reading_u + " (ω = " + D.modem.reading_omega + ")" : D.classes.find((k) => k.theta === c.theta).u), e[0] + 6, e[1] + 4); }
+        x.globalAlpha = 1;
+      });
+    }
+    // the coil: axis plus the carriers wound around it (re along up, im along the side)
+    const pts = [];
+    for (let i = 0; i <= N; i++) {
+      const a = i / f.per_tick, A = axisPoint(a, f, Rs), B = axisPoint(Math.min(DAY, a + 0.05), f, Rs), B0 = axisPoint(Math.max(0, a - 0.05), f, Rs);
+      let T = [B[0] - B0[0], B[1] - B0[1], B[2] - B0[2]]; const tn = Math.hypot(...T) || 1; T = T.map((v) => v / tn);
+      let S = [T[2], 0, -T[0]]; const sn = Math.hypot(...S) || 1; S = S.map((v) => v / sn);   // side: T x up
+      const y0 = (s <= 1 ? steady : 0) * 1;
+      pts.push(P([A[0] + amp * im(i) * S[0], A[1] + y0 + amp * re(i), A[2] + amp * im(i) * S[2]]));
+    }
+    const tNow = s <= 1 ? Math.min(DAY, s * DAY) : DAY;
+    // the axis (the steady part)
+    x.strokeStyle = C.c2; x.lineWidth = 1.3; x.setLineDash([5, 4]); x.beginPath();
+    for (let i = 0; i <= N; i += 2) { const A = axisPoint(i / f.per_tick, f, Rs), p = P([A[0], A[1] + (s <= 1 ? steady : 0), A[2]]); i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); }
+    x.stroke(); x.setLineDash([]);
+    x.strokeStyle = C.fg; x.lineWidth = 2.2; x.beginPath();
+    for (let i = 0; i <= N; i++) { if (i / f.per_tick > tNow + 1e-9) break; const p = pts[i]; i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); }
+    x.stroke();
+    // the bits at whole ticks
+    if (s < 1.5) {
+      x.globalAlpha = s <= 1 ? 1 : 1 - 2 * (s - 1);
+      for (let t = 0; t < DAY; t++) {
+        if (t > tNow) break;
+        const g = M.roots[f.index].bits[t], A = axisPoint(t, f, Rs), p = P([A[0], A[1] + g, A[2]]);
+        x.beginPath(); x.arc(p[0], p[1], 3.4, 0, 7); x.fillStyle = bitCol(g, C); x.fill();
+      }
+      x.globalAlpha = 1;
+    }
+    // the three carriers as rings in the corner (period 2, 3, 5)
+    const cc = [[2, C.c2], [3, C.c3], [5, C.c5]], r0 = Math.min(34, w / 14);
+    cc.forEach(([q, col], k) => {
+      const ox = 14 + r0 + k * (2 * r0 + 12), oy = 14 + r0, cq = f.carriers[String(q)];
+      const am = Math.max(1e-9, ...cq.re.map((v, i) => Math.hypot(v, cq.im[i])));
+      x.strokeStyle = C.line; x.beginPath(); x.arc(ox, oy, r0, 0, 7); x.stroke();
+      x.strokeStyle = col; x.lineWidth = 1.6; x.beginPath();
+      for (let i = 0; i <= N; i++) { const px = ox + r0 * cq.im[i] / am, py = oy - r0 * cq.re[i] / am; i ? x.lineTo(px, py) : x.moveTo(px, py); }
+      x.stroke();
+      const i = Math.round(Math.min(DAY, tNow) * f.per_tick) % N;
+      x.beginPath(); x.arc(ox + r0 * cq.im[i] / am, oy - r0 * cq.re[i] / am, 3.5, 0, 7); x.fillStyle = col; x.fill();
+      x.fillStyle = C.fg; x.font = "11px sans-serif"; x.textAlign = "center"; x.fillText(String(q) + " · " + cq.brightness, ox, oy + r0 + 13);
+    });
+    const ph = f.phi === null ? "∞" : f.phi.toFixed(3);
+    document.getElementById("mp-read-modem").textContent =
+      "f/30 = " + f.steady + " · u = ω − α = " + f.u + " · θ = " + f.theta.toFixed(3) + " · φ = " + ph;
+  }
+
+  // ---------- layer 3: spacetime (x, y across, time up; the third direction dropped) ----------
+  function drawSt() {
+    const C = COL(), [x, w, h] = fit(document.getElementById("mp-st")), f = F[st.pick], S = D.spacetime;
+    const path = f.path, n = Math.min(S.ticks, st.yt);
+    let tmax = 1, smax = 0.6;
+    path.forEach((p) => { tmax = Math.max(tmax, Math.abs(p[0])); smax = Math.max(smax, Math.abs(p[1]), Math.abs(p[2])); });
+    const ts = Math.min(h * 0.4 / tmax, w * 0.3 / smax), ss = ts;
+    const P = (q) => { const r = rot([q[1] * ss, q[0] * ts, q[2] * ss], st.yaw, 0.35); return [w / 2 + r[0], h / 2 - r[1]]; };
+    // axes and the four null links from the origin, both ways in time
+    x.strokeStyle = C.line; x.lineWidth = 1; x.beginPath();
+    let a = P([-tmax, 0, 0, 0]), b = P([tmax, 0, 0, 0]); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke();
+    x.fillStyle = C.muted; x.font = "11px sans-serif"; x.fillText(WD["mp.time"], b[0] + 4, b[1]);
+    S.links.forEach((nj, j) => {
+      const k = tmax / nj[0];
+      [1, -1].forEach((sg) => {
+        const e = P(nj.map((v) => sg * k * v)), o = P([0, 0, 0, 0]);
+        x.strokeStyle = [C.e, C.b, C.c3, C.c5][j]; x.globalAlpha = sg > 0 ? 0.8 : 0.3; x.lineWidth = 1.4;
+        x.beginPath(); x.moveTo(o[0], o[1]); x.lineTo(e[0], e[1]); x.stroke(); x.globalAlpha = 1;
+        if (sg > 0) { x.fillStyle = x.strokeStyle; x.fillText("n" + j, e[0] + 3, e[1]); }
+      });
+    });
+    // the other chronons of the list, faint
+    F.forEach((o, k) => { if (k === st.pick) return; x.strokeStyle = C.muted; x.globalAlpha = 0.35; x.lineWidth = 1; x.beginPath();
+      for (let i = 0; i <= n; i++) { const p = P(o.path[i]); i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); } x.stroke(); x.globalAlpha = 1; });
+    // where the bits land: the count laid on each link so far, a point on that link (the place is their sum)
+    const cnt = [0, 0, 0, 0], bits = M.roots[f.index].bits;
+    for (let i = 0; i < n; i++) cnt[S.link_of_tick[i]] += bits[i % DAY];
+    S.links.forEach((nj, j) => { const p = P(nj.map((v) => cnt[j] * v)); x.beginPath(); x.arc(p[0], p[1], 4.5, 0, 7);
+      x.fillStyle = [C.e, C.b, C.c3, C.c5][j]; x.fill(); x.fillStyle = C.fg; x.font = "11px sans-serif"; x.fillText(String(cnt[j]), p[0] + 6, p[1] - 4); });
+    // the chronon's place, tick by tick
+    x.strokeStyle = C.fg; x.lineWidth = 2; x.beginPath();
+    for (let i = 0; i <= n; i++) { const p = P(path[i]); i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); }
+    x.stroke();
+    const cur = P(path[n]); x.beginPath(); x.arc(cur[0], cur[1], 5, 0, 7); x.fillStyle = C.b; x.fill();
+    const q = path[n], g = M.roots[f.index].bits[(n === 0 ? 0 : n - 1) % DAY];
+    document.getElementById("mp-read-st").textContent =
+      "t = " + n + " · " + WD["mp.place"] + " (t, x, y, z) = (" + q.map((v) => v.toFixed(2)).join(", ") + ")" +
+      (n > 0 ? " · g = " + g + " → n" + S.link_of_tick[n - 1] : "");
+  }
+
+  // ---------- controls ----------
+  document.querySelectorAll(".mp-pick").forEach((el) => el.addEventListener("change", () => {
+    st.pick = +el.value; document.querySelectorAll(".mp-pick").forEach((o) => { o.value = el.value; }); drawAll();
+  }));
+  document.querySelectorAll(".mp-play").forEach((el) => el.addEventListener("click", () => {
+    const L = el.dataset.layer; st.run[L] = !st.run[L]; el.textContent = st.run[L] ? WD["mp.pause"] : WD["mp.play"];
+  }));
+  document.getElementById("mp-multiplet").addEventListener("change", (e) => { st.mult = +e.target.value; drawMachine(); });
+  const speed = document.getElementById("mp-speed");
+  const stage = document.getElementById("mp-stage");
+  stage.addEventListener("input", () => { st.stage = +stage.value / 1000; st.run.modem = false; document.querySelector(".mp-play[data-layer='modem']").textContent = WD["mp.play"]; drawModem(); });
+  const stc = document.getElementById("mp-st");
+  let drag = null;
+  stc.addEventListener("pointerdown", (e) => { drag = e.clientX; stc.setPointerCapture(e.pointerId); });
+  stc.addEventListener("pointermove", (e) => { if (drag !== null) { st.yaw += (e.clientX - drag) * 0.01; drag = e.clientX; drawSt(); } });
+  stc.addEventListener("pointerup", () => { drag = null; });
+  function drawAll() { drawMachine(); drawModem(); drawSt(); }
+  let last = 0, acc = 0, accM = 0, hold = 0;
+  function frame(ts) {
+    const dt = Math.min(0.1, (ts - last) / 1000 || 0); last = ts; acc += dt;
+    accM += dt; if (accM > 1 / +speed.value) { accM = 0; if (st.run.machine) { st.t = (st.t + 1) % DAY; drawMachine(); } }
+    if (acc > 0.35) { acc = 0; if (st.run.spacetime) { st.yt = st.yt >= S_TICKS ? 0 : st.yt + 1; drawSt(); } }
+    if (st.run.modem) {
+      if (st.stage >= 3) { hold += dt; if (hold > 2.5) { hold = 0; st.stage = 0; } }
+      else st.stage = Math.min(3, st.stage + dt * (st.stage < 1 ? 0.25 : 0.4));
+      stage.value = String(Math.round(st.stage * 1000)); drawModem();
+    }
+    requestAnimationFrame(frame);
+  }
+  const S_TICKS = D.spacetime.ticks;
+  window.addEventListener("resize", drawAll);
+  drawAll(); requestAnimationFrame(frame);
+})();

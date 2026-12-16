@@ -12,6 +12,7 @@
 #                            holodeck's scenes beside it, beats in holodeck/article_beats.json; only with a holodeck/), book.html, questions.html
 #                            (needs pandoc)
 #   holodeck/build.py        site/holodeck/ (walkable big sheet and data JSONs from the package)
+#   companion/modem/build.py site/companion/modem.html (the modem page: machine, modem, spacetime; data from the package)
 #   tools/claim_pages.py     site/claims/<ID>.html, one page a record
 #   tools/build_sheets.py    site/sheets/ (cheat sheets and NIST sheet when present)
 #   tools/build_status.py    site/status/ (IAEA, NIST, PDG slot, open problems, trends)
@@ -78,6 +79,9 @@ cp -f README.md "$SITE/"
 cp -f paper/figures/*.svg "$SITE/paper/figures/"
 if [ -f holodeck/build.py ]; then
   "$PYTHON" holodeck/build.py --site "$SITE"
+fi
+if [ -f companion/modem/build.py ]; then
+  "$PYTHON" companion/modem/build.py --site "$SITE"
 fi
 
 # The PDFs, if built: tectonic's paper/<level>.pdf (the pages link these), and the download names and their

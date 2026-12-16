@@ -8,6 +8,7 @@ from physics import alphabet, config, si
 from physics.data import codata
 from physics.modem import projection, screening as SC
 from physics.data import pdg as M
+from physics.tests.targets import expected_failure, run_module
 
 
 def _pairs_and_scales():
@@ -52,12 +53,24 @@ def test_with_the_w_the_reading_barely_depends_on_the_scale() -> None:
     assert m["W"] < mu < m["Z"], mu
 
 
+@expected_failure("the 4 in alpha_em = alpha_W (1 - u^2)/4 (modem.tick_laws.fine_structure) is a bare literal: the code does "
+                  "not yet say whether it is LINKS, the four null links of E12 (alpha = cos^2 theta/(LINKS x DAY), the "
+                  "fourth dimension a cube with c = 1 squeezes out), or the 4 of cos^2 theta = 4 alpha omega (then "
+                  "alpha_em = alpha omega/DAY carries no four)")
+def test_the_four_in_alpha_is_named_by_the_structure() -> None:
+    """Tom, 16 Dec, on the hypercube page: "what alpha probably also contains is we have a fourth dimension. And standard
+    physics doesn't. They try to squeeze it into a normal cube, not a hypercube." In the package
+    alpha_em = alpha_W (1 - u^2)/4 = cos^2 theta/ℶ, ℶ = LINKS x DAY = 4 x 30, 1/128 at the hinge u = -1/4; the same
+    number is alpha omega/ℸ, with no four. Target: fine_structure takes its four from the structure, by name, and a test
+    says which four it is (one frame per link, or the shares' 4 alpha omega)."""
+    import inspect
+    from physics.modem import tick_laws
+    body = inspect.getsource(tick_laws.fine_structure).split('"""')[-1]
+    assert "/ 4" not in body and "/4" not in body, body.strip()
+
+
 def main() -> int:
-    for name, fn in list(globals().items()):
-        if name.startswith("test_") and callable(fn):
-            fn()
-            print("ok", name, flush=True)
-    return 0
+    return run_module(globals())
 
 
 if __name__ == "__main__":

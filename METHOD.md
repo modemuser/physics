@@ -44,11 +44,11 @@ The brief for a run carries that search, run and shown (`tools/brief.py`). Every
 
 <a id="rule-3"></a>
 
-## 3. Find structure, never add it: look in E8, E9, the tick and the screen; a reading or a label is tested code
+## 3. Find structure, never add it: in E8, E9, the tick, the screen; shake the code, as a recomputed value hides one
 
 When a target needs more than the package has, look for the structure already in the mathematics (E8, E9's bracket and levels, the tick's clocks, the screen) and use it; a reading or a label (light riding on the W, E = h nu, a particle's name) is not a put-in but code in the package, tested against the textbook laws it must meet.
 
-Three sides: the observer names what it sees; the machine runs on the algebra alone and names nothing; the modem translates between them. Names live in one place, `physics/labels.py`, which maps the observer's names onto roots and their relations and is tested against measurement; `physics/sides.py` says which side each module stands on and what it may read. A run is framed in the model's own terms: counts, possibilities, the modem; fields are the far view of counts, and a body is never in two places.
+Shake the code: rank the tests by time; for each slow one ask whether a loop recomputes what the structure already knows (identical roots, a symmetry, a count, a closed form the test itself asserts). Replace the loop by the structure and keep the loop as a check on small cases: each such dissolution is physics and speed at once (a sum over pairs of nucleons became a count of pairs; a deliberate choice recorded in a docstring, tried once without it, fell away). Pure numerics (a grid, a sampling walker) is not a dissolution: say so and move on. Three sides: the observer names what it sees; the machine runs on the algebra alone and names nothing; the modem translates between them. Names live in one place, `physics/labels.py`, which maps the observer's names onto roots and their relations and is tested against measurement; `physics/sides.py` says which side each module stands on and what it may read. A run is framed in the model's own terms: counts, possibilities, the modem; fields are the far view of counts, and a body is never in two places.
 
 *Held by [`test_sides.py`: `test_every_core_package_has_its_side`](https://github.com/modemuser/physics/blob/main/src/python/physics/tests/test_sides.py), [`test_sides.py`: `test_no_side_reads_the_wrong_way_beyond_its_listed_debts`](https://github.com/modemuser/physics/blob/main/src/python/physics/tests/test_sides.py). Not yet held by code: where to look, and how a run is framed, are decided when it is planned; the tests then hold what was found.*
 

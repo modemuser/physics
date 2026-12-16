@@ -73,9 +73,14 @@ tool = "tools/brief.py"
 [[rule]]
 number = 3
 private = 3
-short = "Find structure, never add it: look in E8, E9, the tick and the screen; a reading or a label is tested code."
+short = "Find structure, never add it: in E8, E9, the tick, the screen; shake the code, as a recomputed value hides one."
 statement = "When a target needs more than the package has, look for the structure already in the mathematics (E8, E9's bracket and levels, the tick's clocks, the screen) and use it; a reading or a label (light riding on the W, E = h nu, a particle's name) is not a put-in but code in the package, tested against the textbook laws it must meet."
 text = """
+Shake the code: rank the tests by time; for each slow one ask whether a loop recomputes what the structure already
+knows (identical roots, a symmetry, a count, a closed form the test itself asserts). Replace the loop by the structure
+and keep the loop as a check on small cases: each such dissolution is physics and speed at once (a sum over pairs of
+nucleons became a count of pairs; a deliberate choice recorded in a docstring, tried once without it, fell away). Pure
+numerics (a grid, a sampling walker) is not a dissolution: say so and move on.
 Three sides: the observer names what it sees; the machine runs on the algebra alone and names nothing; the modem
 translates between them. Names live in one place, `physics/labels.py`, which maps the observer's names onto roots and
 their relations and is tested against measurement; `physics/sides.py` says which side each module stands on and what

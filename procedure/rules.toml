@@ -213,3 +213,9 @@ number = "22b"
 statement = "A reading is not a put-in: a reading (light as a polarisation riding on a move, energy as frequency) goes into the package as code and is tested against the textbook laws it must meet, stated as targets (E = h nu, two transverse polarisations); only a free number or a hidden choice is a put-in."
 held_by = "discipline"
 why = "what is a reading and what is a free number is decided when a run is briefed; the tests then hold each reading against the laws"
+
+[[rule]]
+number = "22c"
+statement = "Structure is found, never added: when a target needs more than the package has, look for the structure already in the mathematics (E8, E9's bracket and levels, the tick's clocks, the screen) that supplies it, and use it."
+held_by = "discipline"
+why = "where to look is decided when a run is briefed; the tests then hold what was found"

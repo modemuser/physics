@@ -428,3 +428,140 @@ def energy(a: int, weights: dict[int, Any]) -> Any:
     """sum_d k_d |P_d a|^2: the C-even energies the tick keeps (reflect.sides is weights TURNS)."""
     p = clock_parts(a)
     return sum(weights[d] * p[d] for d in CLOCKS)
+
+
+# -- light in the Cartan (run 2725): is the W the photon? -----------------------------------------------------------------
+# E8's algebra is 248 = 240 roots + 8 Cartan directions. A chronon's state is extended by the zero weights: a State is a
+# root ('root', its vector) or a zero weight ('zero', a direction H in the Cartan, a lattice vector). Two halves meeting,
+# a + (-a) = 0, is a zero weight: [E_a, E_-a] = H_a, the Cartan direction along a. The meeting
+#     K (a, -a) = (Z(H_a), Z(-H_a)),   K (Z(h), Z(-h)) = (h, -h) for h a root,   else K (s, s') = (s, s'),
+# keeps each chronon's vector (so the weight sum, the vector sum, the move and the energy), is its own inverse and
+# commutes with every element of W(E8) (the tick and c0 among them): built from W(E8) alone, kept by Theta. W(E8)
+# acts on the Cartan as on the roots (the reflection representation).
+@dataclass(frozen=True)
+class State:
+    """A chronon's state: kind 'root' (v the root) or 'zero' (a zero weight, v its direction in the Cartan)."""
+    kind: str
+    v: tuple[int, ...]
+
+
+def root_state(a: int) -> State:
+    return State('root', tuple(int(x) for x in E.R[a]))
+
+
+def zero_state(h: Any) -> State:
+    return State('zero', tuple(int(x) for x in np.asarray(h)))
+
+
+def weight(s: State) -> tuple[int, ...]:
+    """The weight: the root, or nought for a zero weight."""
+    return s.v if s.kind == 'root' else (0,) * len(s.v)
+
+
+def weight_sum(*states: State) -> tuple[int, ...]:
+    return tuple(int(x) for x in np.sum([weight(s) for s in states], axis=0))
+
+
+def act(g: NDArray[Any], s: State) -> State:
+    """An element g of W(E8) (a matrix on the simple-root coordinates) on a state: on the root, or on the Cartan
+    direction, alike."""
+    return State(s.kind, tuple(int(x) for x in np.asarray(g, dtype=np.int64) @ np.array(s.v, dtype=np.int64)))
+
+
+def conjugate_state(s: State) -> State:
+    """C = -1 (central in W(E8)): a root to its opposite, Z(H) to Z(-H)."""
+    return State(s.kind, tuple(-x for x in s.v))
+
+
+def form(x: Any, y: Any) -> Any:
+    """<x, y> in E8's form (the Cartan matrix on simple-root coordinates), exact for ints and Fractions."""
+    from fractions import Fraction
+    out = Fraction(0)
+    for i, xi in enumerate(x):
+        for j, yj in enumerate(y):
+            c = int(E.C[i, j])
+            if c:
+                out += c * Fraction(xi) * Fraction(yj)
+    return out
+
+
+@lru_cache(maxsize=1)
+def charge_vector() -> tuple[Any, ...]:
+    """q with Q(a) = <a, q> for the package's labels (physics.particles): q = C^-1 Q(simple roots), exact; E8's Cartan
+    matrix is unimodular, so C^-1 is an integer matrix."""
+    from fractions import Fraction
+    from physics import e8, particles
+    cinv = np.round(np.linalg.inv(E.C.astype(np.float64))).astype(np.int64)
+    assert (E.C @ cinv == np.eye(len(E.C), dtype=np.int64)).all()
+    unit = np.eye(len(E.C), dtype=np.int64)
+    qs = [particles.particle(e8.ROOTS[e8.INDEX[tuple(int(x) for x in unit[i])]]).charge for i in range(len(E.C))]
+    return tuple(sum((int(cinv[i, j]) * Fraction(qs[j]) for j in range(len(E.C))), Fraction(0)) for i in range(len(E.C)))
+
+
+def state_charge(s: State) -> Any:
+    """Q = <weight, q>: a root's charge, nought for a zero weight."""
+    return form(weight(s), charge_vector())
+
+
+def clock_part_of_vector(d: int, x: Any) -> tuple[Any, ...]:
+    """P_d x, the part of a vector (ints or Fractions) in the tick's clock of period d, exact."""
+    from fractions import Fraction
+    m = _clock_maps()[d]
+    n = len(x)
+    return tuple(sum((int(m[i, j]) * Fraction(x[j]) for j in range(n)), Fraction(0)) / DAY for i in range(n))
+
+
+def vector_energy(v: Any, weights: dict[int, Any]) -> Any:
+    """sum_d k_d |P_d v|^2 for any vector (energy(a, weights) on a root's)."""
+    v = tuple(int(x) for x in np.asarray(v))
+    return sum(weights[d] * form(p, p) for d in CLOCKS for p in [clock_part_of_vector(d, v)])
+
+
+def photon_part(v: Any) -> Any:
+    """The part of a Cartan direction along the photon's, q: <v, q>/|q|^2."""
+    q = charge_vector()
+    return form(tuple(int(x) for x in np.asarray(v)), q) / form(q, q)
+
+
+@lru_cache(maxsize=None)
+def _move_matrix(start: int) -> NDArray[np.int64]:
+    """The move over sixty ticks (plate.D60) as a linear map: row i the move of the i-th simple root."""
+    from physics import e8
+    unit = np.eye(len(E.C), dtype=np.int64)
+    return np.array([E.D60[start][e8.INDEX[tuple(int(x) for x in unit[i])]] for i in range(len(E.C))], dtype=np.int64)
+
+
+def vector_move(v: Any, start: int = 0) -> NDArray[np.int64]:
+    """A lattice vector's move on the four links over sixty ticks, read linearly (plate.FullHop's hop on lattice vectors
+    is linear): a zero weight Z(H) moves as H."""
+    return np.asarray(v, dtype=np.int64) @ _move_matrix(start)
+
+
+def _is_root(v: tuple[int, ...]) -> bool:
+    from physics import e8
+    return v in e8.INDEX
+
+
+def cartan_meeting(s1: State, s2: State) -> tuple[State, State]:
+    """K: two halves meeting become two zero weights, one each, +-H_a (back to back in the Cartan); two zero weights
+    with opposite root directions become the root pair again; anything else passes."""
+    opposite = all(x == -y for x, y in zip(s1.v, s2.v))
+    if s1.kind == s2.kind == 'root' and opposite:
+        return State('zero', s1.v), State('zero', s2.v)
+    if s1.kind == s2.kind == 'zero' and opposite and _is_root(s1.v):
+        return State('root', s1.v), State('root', s2.v)
+    return s1, s2
+
+
+def stabiliser_fixed_dimension(a: int) -> int:
+    """The dimension of the space fixed by every mirror orthogonal to the root a (they generate a's stabiliser in
+    W(E8)): 8 minus the rank of the roots orthogonal to a."""
+    perp = E.R[E.PROD[a] == 0].astype(np.float64)
+    return len(E.C) - int(np.linalg.matrix_rank(perp))
+
+
+def amplitude_rank() -> int:
+    """The rank of the meeting read linearly on amplitudes: E_a (x) E_-a -> H_a (x) (-H_a), over the 240 ordered
+    opposite pairs; the tensors a (x) a span Sym^2 of the Cartan."""
+    rows = np.array([-np.outer(E.R[a], E.R[a]).ravel() for a in range(ROOT_COUNT)], dtype=np.float64)
+    return int(np.linalg.matrix_rank(rows))

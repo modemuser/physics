@@ -81,6 +81,25 @@ def test_target_every_electron_positron_pair_at_rest_annihilates_into_two_lights
                 assert (M.move(a, p) == -M.move(b, p)).all() and M.move(a, p).any()
 
 
+def test_target_every_electron_positron_pair_annihilates_under_the_state_with_zero_weights() -> None:
+    """Target 1 again (Dirac 1930), with the chronon's state extended by E8's zero weights (run 2725; 248 = 240 roots + 8
+    Cartan directions): the meeting K (a, -a) -> (Z(H_a), Z(-H_a)) and back (machine.meetings.cartan_meeting) sends every
+    electron-positron pair, each of the five electron roots at every phase, to two zero-weight lights, keeps the sum,
+    is its own inverse and commutes with the tick and with c0 (kept by Theta: CPT whole, run 2719). The pigeonhole of the
+    root-only target above does not bind: each opposite pair has its own pair of zero weights. The lights' speed and
+    energy are targets of tests/machine/test_photon.py."""
+    c0 = E.INVERTER
+    for e in M.electron_roots():
+        for t in range(DAY):
+            a = int(E.TICK_POW[t][e])
+            s = (M.root_state(a), M.root_state(int(E.NEG[a])))
+            z = M.cartan_meeting(*s)
+            assert [x.kind for x in z] == ['zero', 'zero'] and not any(M.weight_sum(*z))
+            assert M.cartan_meeting(*z) == s
+            assert M.cartan_meeting(*(M.act(c0, x) for x in s)) == tuple(M.act(c0, x) for x in z)
+            assert M.cartan_meeting(*(M.act(E._w, x) for x in s)) == tuple(M.act(E._w, x) for x in z)
+
+
 @expected_failure("the package's energy of a chronon (machine.reflect.sides, E = E_even + E_odd, the day's squared "
                   "bits) is 30 on light's roots and 6 on each of the electron's: two lights carry 60 where the pair "
                   "brought 12, whatever the meeting")

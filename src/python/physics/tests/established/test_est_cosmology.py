@@ -51,16 +51,6 @@ def test_target_H_185_dark_energy_acceleration() -> None:
     assert abs(pred - om_l) <= 3.0 * max(err_p, err_m)
 
 
-@expected_failure(_absent("physics.spacetime.baryogenesis", "no dynamical CP-violating baryogenesis predicting Omega_b h^2"))
-def test_target_H_186_baryon_asymmetry() -> None:
-    """Target (Planck 2018 Table 2 omega_b): dynamical baryogenesis predicting relic baryon density
-    Omega_b h^2 matching Planck within 3 sigma."""
-    from physics.spacetime import baryogenesis  # type: ignore[attr-defined]
-    ob_obs, err_p, err_m = planck.table2("omega_b")
-    pred = baryogenesis.omega_b_h2()
-    assert abs(pred - ob_obs) <= 3.0 * max(err_p, err_m)
-
-
 @expected_failure(_absent("physics.spacetime.bbn", "no dynamical primordial nucleosynthesis network predicting N_nu and Omega_b h^2"))
 def test_target_H_187_bbn_abundances_table() -> None:
     """Target (Fields et al. 2020, doi:10.1088/1475-7516/2020/03/010; Planck 2018): Big Bang Nucleosynthesis

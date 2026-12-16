@@ -512,8 +512,7 @@ def check_nav(site_dir: str) -> None:
     assert "how to use it" in nav_doc.lower()
 
     for old_map_red in (os.path.join(site_dir, "map", "index.html"), os.path.join(site_dir, "map.html")):
-        assert os.path.isfile(old_map_red), f"missing redirect {old_map_red}"
-        assert "progress.html" in open(old_map_red, encoding="utf-8").read(), old_map_red
+        assert not os.path.exists(old_map_red), f"stale redirect stub {old_map_red} should not exist (Rule 11)"
     # Claims index offers at most 6 top-level group jump choices (not the 100+ section wall)
     claims_idx = open(os.path.join(site_dir, "claims", "index.html"), encoding="utf-8").read()
     m_toc = re.search(r"<p class=['\"]claims-jump[^'\"]*['\"][^>]*>(.*?)</p>", claims_idx, re.S)
@@ -1082,7 +1081,7 @@ def check_paper_sheets_on_web(site_dir: str) -> None:
 
 
 def check_progress_and_proofs(site_dir: str) -> None:
-    """Step X: Progress (progress.html) and Proofs (proofs.html, proofs-old.html) replace one-map/crystal pages; old URLs redirect."""
+    """Step X: Progress (progress.html) and Proofs (proofs.html, proofs-old.html) replace one-map/crystal pages; no retired redirect stubs remain (Rule 11)."""
     from site_common import SITE_SECTIONS
 
     method_sec = dict((s[0], s[3]) for s in SITE_SECTIONS)["method"]
@@ -1107,16 +1106,9 @@ def check_progress_and_proofs(site_dir: str) -> None:
         head_t = txt.split("</title>", 1)[0]
         assert title_word in head_t and f"<h1>{h1_word}</h1>" in txt, f"{new_name} must be titled {title_word}"
 
-    for old_name, tgt in (
-        ("one-map.html", "progress.html"),
-        ("crystal.html", "proofs.html"),
-        ("crystal-old.html", "proofs-old.html"),
-    ):
+    for old_name in ("one-map.html", "crystal.html", "crystal-old.html"):
         p = os.path.join(site_dir, old_name)
-        assert os.path.isfile(p), f"missing redirect stub {p}"
-        txt = open(p, encoding="utf-8").read()
-        assert "http-equiv='refresh'" in txt or 'http-equiv="refresh"' in txt, f"{old_name} must be a redirect"
-        assert tgt in txt, f"{old_name} must redirect to {tgt}"
+        assert not os.path.exists(p), f"stale redirect stub {p} should not exist (Rule 11)"
 
     proofs_html = open(os.path.join(site_dir, "proofs.html"), encoding="utf-8").read()
     assert "href='proofs-old.html'" in proofs_html or 'href="proofs-old.html"' in proofs_html, "proofs.html must link to proofs-old.html"

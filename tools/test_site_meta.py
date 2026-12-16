@@ -219,6 +219,67 @@ def test_the_papers_carry_scholarly_article_json_ld() -> None:
         assert d.get("url") == _canonical(name), (d.get("url"), _canonical(name))
 
 
+# A LaTeX escape leaked into HTML (17 Dec: the home page's abstract showed "0.13\%" and "within 1\%"). Outside
+# math, code and scripts no reader should see: \% \& \_ \$ \# (an escaped character), \, or "\ " after a word
+# (TeX's spaces; "A \ B" with a space before is a set difference, not an escape), ~ tying two words ("Fig.~3";
+# "1~2" and "x~y" are notation in the records), or -- and --- written tight between words ("1--2", "Hartree--Fock";
+# PDG's "alpha_--alpha_+" is a formula).
+TEX_LEAK_RE = re.compile(r"\\[%&_$#,]|(?<=\S)\\ |(?:(?<=[A-Za-z]{2})|(?<=\.))~(?=[A-Za-z0-9\\])|(?<=[A-Za-z0-9)])---?(?=[\w(])")
+_HIDDEN_RE = re.compile(r"<(head|script|style|svg|math|code|pre|textarea|template|kbd|samp)\b.*?</\1>", re.S | re.I)
+_MATH_RE = re.compile(r"\\\(.*?\\\)|\\\[.*?\\\]|\$\$.*?\$\$", re.S)
+
+
+def visible_text(text: str) -> str:
+    """What a reader sees of a page as words: no head, scripts, code or math (MathJax's \\(...\\) and \\[...\\])."""
+    import html as H
+    t = re.sub(r"<!--.*?-->", " ", text, flags=re.S)
+    t = re.sub(r"<[^>]+>", " ", _HIDDEN_RE.sub(" ", t))
+    return _MATH_RE.sub(" ", H.unescape(t))
+
+
+def tex_leaks(s: str) -> list[str]:
+    return [s[max(0, m.start() - 30): m.end() + 10].replace("\n", " ") for m in TEX_LEAK_RE.finditer(s)]
+
+
+def _head_words(text: str) -> list[str]:
+    """The head's words a search engine or a link preview shows: description, Open Graph, Twitter, JSON-LD."""
+    import html as H
+    head = _head(text)
+    out = []
+    for m in re.finditer(r"<meta\b[^>]*>", head, re.I):
+        tag = m.group(0)
+        if re.search(r"\b(name|property)=['\"](description|og:[a-z_]+|twitter:[a-z_]+)['\"]", tag):
+            c = re.search(r"\bcontent=(['\"])(.*?)\1", tag, re.S)
+            if c and not c.group(2).startswith("http"):
+                out.append(H.unescape(c.group(2)))
+
+    def strings(x):
+        if isinstance(x, str):
+            yield x
+        elif isinstance(x, dict):
+            for v in x.values():
+                yield from strings(v)
+        elif isinstance(x, list):
+            for v in x:
+                yield from strings(v)
+    for d in _jsonld(text):
+        out.extend(s for s in strings(d) if not s.startswith("http"))
+    return out
+
+
+def test_no_latex_escape_in_any_page_text_or_head() -> None:
+    """Target: no LaTeX escape (\\% \\& \\_ \\$ \\# \\, \\ , a tie ~, a tight -- or ---) in any built page's visible
+    text, its description, its Open Graph and Twitter tags or its JSON-LD (the owner, 17 Dec: "an escaping problem
+    with percent signs in the abstract")."""
+    bad = []
+    for rel, text in pages():
+        for where, words in (("text", [visible_text(text)]), ("head", _head_words(text))):
+            for w in words:
+                for leak in tex_leaks(w):
+                    bad.append(f"{rel} ({where}): …{leak}…")
+    assert not bad, f"{len(bad)} LaTeX escapes on {len({b.split(' ')[0] for b in bad})} pages: " + "; ".join(bad[:12])
+
+
 def _png_size(path: str) -> tuple[int, int]:
     with open(path, "rb") as f:
         head = f.read(24)

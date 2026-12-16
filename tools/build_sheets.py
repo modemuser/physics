@@ -31,6 +31,7 @@ from site_common import (  # noqa: E402
     site_head_scripts,
     site_nav,
     site_version,
+    tex_text,
     theme_toggle_script,
 )
 from site_words import sw, sw_html  # noqa: E402
@@ -43,11 +44,7 @@ RECORD_LINK_RE = re.compile(r"^(CRY-\d+)$")
 
 
 def _text_to_html(part: str) -> str:
-    part = part.replace(r'\"o', "ö").replace(r'\"a', "ä").replace(r'\"u', "ü")
-    part = part.replace(r"\'", "'").replace(r"\.", ".")
-    part = part.replace(r"\_", "_")
-    part = part.replace("---", "—").replace("--", "–")
-    return html.escape(part)
+    return html.escape(tex_text(part))
 
 
 def cell_to_html(latex: str) -> str:
@@ -55,7 +52,7 @@ def cell_to_html(latex: str) -> str:
     latex = C.fill(latex)
     out: list[str] = []
     pos = 0
-    for m in re.finditer(r"\$[^$]+\$", latex):
+    for m in re.finditer(r"(?<!\\)\$[^$]+?(?<!\\)\$", latex):
         if m.start() > pos:
             out.append(_text_to_html(latex[pos:m.start()]))
         inner = m.group(0)[1:-1]

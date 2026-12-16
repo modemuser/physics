@@ -135,6 +135,24 @@ def test_the_pdfs_link_the_site() -> None:
     raw = open(os.path.join(ROOT, "paper", "levels.tex"), encoding="utf-8").read()
     url = re.search(r"\\newcommand\{\\levelurl\}\{([^}]+)\}", raw).group(1)
     assert url.startswith("https://physics.misera.org/"), url
+    # and every built PDF says so: the site is its home, never the bare repository (code links into it may stay)
+    import zlib
+    for level in ("note", "letter", "article", "book", "questions", "answers"):
+        pdf = os.path.join(ROOT, "paper", f"{level}.pdf")
+        if not os.path.exists(pdf):
+            continue
+        data = open(pdf, "rb").read()
+        text = data + b"".join(_inflate(m.group(1)) for m in re.finditer(rb"stream\r?\n(.*?)endstream", data, re.S))
+        assert b"physics.misera.org" in text, f"{level}.pdf does not link the site (stale build?)"
+        assert not re.search(rb"github\.com/modemuser/physics(?![/\w])", text), f"{level}.pdf links the repository as its home"
+
+
+def _inflate(blob: bytes) -> bytes:
+    import zlib
+    try:
+        return zlib.decompress(blob)
+    except zlib.error:
+        return b""
 
 
 ASTATE_KEYS = ("done", "part", "notyet", "open")

@@ -310,7 +310,7 @@ button { font: inherit; background: var(--bg); color: var(--fg); border: 1px sol
 <p class="muted" style="margin:6px 0 0">Drag to turn the 3D view, wheel to zoom, hover a point for its place, names and laws.</p>
 </fieldset>
 </aside>
-<div class="cap">
+<div class="cap" id="hc-explain">
 <p>The four axes are time T, length L, mass M and temperature Θ, each of length one, the centres of the
 tesseract [−1, 1]<sup>4</sup>'s eight cubic cells. The constants, each with the power of
 c that makes it so, are roots ±e<sub>i</sub> ± e<sub>j</sub> of D<sub>4</sub> over them:</p>

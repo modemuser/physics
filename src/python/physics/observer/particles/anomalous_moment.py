@@ -520,3 +520,305 @@ def electron_anomaly_read_through_the_screening(u, mu: float, pairs, w_mass: flo
     inv0 = inverse_alpha_at_zero_read_by_the_modem(1 / float(tick_laws.fine_structure(u)), mu, pairs, w_mass)
     inv = inv0 - full_turn_shift() if full_turn else inv0
     return one_loop_modem_value(lines()["e"][0], DAY, theta_turn).real / inv
+
+
+# ---- run 2764: exact Q(zeta_60) decomposition of the 8.4628 one-loop coefficient --------------------------------
+
+def _one_loop_modem_with(start: Root, M: NDArray[np.int64], n_ticks: int,
+                         turn_of: Callable[[Root], Fraction] = theta_turn, nyquist: int = 1
+                         ) -> tuple[Fraction, Cyclo]:
+    """(r, y) for an arbitrary corner matrix M."""
+    sJ, yJ = insertion_modem(start, M, n_ticks, 2, turn_of, nyquist)
+    sQ, yQ = insertion_modem(start, M, n_ticks, 2, charge, nyquist)
+    if sJ[0] == 0 or sQ[0] == 0:
+        raise ValueError("no tree: the window is not a whole period of the line")
+    if sJ[1] or sQ[1] or not all(cyclo_is_zero(c) for c in (yJ[0], yQ[0], yJ[1], yQ[1])):
+        raise ValueError("the order g_c or the tree's turning part is not zero")
+    r = sJ[2] / sJ[0] - sQ[2] / sQ[0]
+    y = cyclo_add(cyclo_scale(yJ[2], 1 / sJ[0]), cyclo_scale(yQ[2], -1 / sQ[0]))
+    return r, y
+
+
+def _photon_vector_norm_sq() -> Fraction:
+    """|h_Q|^2 in E8's Cartan form, exact Fraction (4/3)."""
+    from physics.math.e8 import CARTAN
+    from physics.observer.light import photon_vector
+    hv = photon_vector()
+    return sum((hv[i] * int(CARTAN[i, j]) * hv[j] for i in range(len(hv)) for j in range(len(hv))), Fraction(0))
+
+
+def one_loop_photon_split(start: Root, n_ticks: int = DAY,
+                          turn_of: Callable[[Root], Fraction] = theta_turn, nyquist: int = 1
+                          ) -> dict[str, tuple[Fraction, Cyclo] | None]:
+    """Decompose the photon's 12 corners at one loop: 10 +-chi_i vs 2 +-u2, and Cartan-weighted corners (photon_weights).
+    cartan_signed is None when the signed weights break the order-g_c turning cancellation (as on L(-1))."""
+    pw = photon_weights()
+    u2_pair = {Root(U2), Root(tuple(-x for x in U2))}
+    chi_roots = [b for b in photon_roots() if b not in u2_pair]
+    u2_roots = [b for b in photon_roots() if b in u2_pair]
+
+    r_all, y_all = one_loop_modem(start, n_ticks, turn_of, nyquist)
+    r_chi, y_chi = _one_loop_modem_with(start, feynman.corner_matrix(chi_roots), n_ticks, turn_of, nyquist)
+    r_u2, y_u2 = _one_loop_modem_with(start, feynman.corner_matrix(u2_roots), n_ticks, turn_of, nyquist)
+
+    scale = lcm(*(w.denominator for w in pw.values()))
+    inv_s2 = Fraction(1, scale * scale)
+    w_signed = {b: int(w * scale) for b, w in pw.items()}
+    w_mag = {b: abs(int(w * scale)) for b, w in pw.items()}
+    try:
+        r_cs, y_cs = _one_loop_modem_with(start, feynman.corner_matrix_with(w_signed), n_ticks, turn_of, nyquist)
+        cartan_signed: tuple[Fraction, Cyclo] | None = (r_cs * inv_s2, cyclo_scale(y_cs, inv_s2))
+    except ValueError:
+        cartan_signed = None
+    r_cm, y_cm = _one_loop_modem_with(start, feynman.corner_matrix_with(w_mag), n_ticks, turn_of, nyquist)
+
+    r_cm_frac, y_cm_frac = r_cm * inv_s2, cyclo_scale(y_cm, inv_s2)
+    hQ2 = _photon_vector_norm_sq()
+    sum_w2 = sum((w * w for w in pw.values()), Fraction(0))
+
+    return {
+        "unit_12": (r_all, y_all),
+        "ten_chi": (r_chi, y_chi),
+        "two_u2": (r_u2, y_u2),
+        "cartan_signed": cartan_signed,
+        "cartan_magnitude": (r_cm_frac, y_cm_frac),
+        "cartan_unhalved_magnitude": (r_cm_frac * 4, cyclo_scale(y_cm_frac, 4)),
+        "cartan_over_hQ2": (r_cm_frac / hQ2, cyclo_scale(y_cm_frac, 1 / hQ2)),
+        "cartan_over_sum_w2": (r_cm_frac / sum_w2, cyclo_scale(y_cm_frac, 1 / sum_w2)),
+    }
+
+
+def golden_sine_decomposition(c: Cyclo) -> tuple[Fraction, Fraction, Fraction, Fraction] | None:
+    """Exact coefficients (a, b, c, d) in c = a + b phi + (c + d phi) sqrt(3 - phi) inside Q(zeta_60),
+    where phi = 2 cos(pi/5) = z^6 + z^-6 and sqrt(3 - phi) = 2 sin(pi/5) = -i(z^6 - z^-6); None if outside that subfield."""
+    one = cyclo_zeta_power(0)
+    phi = cyclo_add(cyclo_zeta_power(6), cyclo_zeta_power(-6))
+    rt = cyclo_mul(cyclo_zeta_power(DAY + DAY // 2), cyclo_add(cyclo_zeta_power(6), cyclo_scale(cyclo_zeta_power(-6), -1)))
+    basis = (one, phi, rt, cyclo_mul(phi, rt))
+    n_rows, n_cols = len(one), len(basis)
+    mat = [[basis[j][i] for j in range(n_cols)] + [c[i]] for i in range(n_rows)]
+    piv_rows: list[int] = []
+    r = 0
+    for col in range(n_cols):
+        piv = next((i for i in range(r, n_rows) if mat[i][col] != 0), None)
+        if piv is None:
+            return None
+        mat[r], mat[piv] = mat[piv], mat[r]
+        inv = Fraction(1) / mat[r][col]
+        mat[r] = [x * inv for x in mat[r]]
+        for i in range(n_rows):
+            if i != r and mat[i][col] != 0:
+                fac = mat[i][col]
+                mat[i] = [mat[i][k] - fac * mat[r][k] for k in range(n_cols + 1)]
+        piv_rows.append(r)
+        r += 1
+    if any(mat[i][n_cols] != 0 for i in range(r, n_rows)):
+        return None
+    return (mat[0][n_cols], mat[1][n_cols], mat[2][n_cols], mat[3][n_cols])
+
+
+def one_loop_by_corner_separation(start: Root, n_ticks: int = DAY,
+                                  turn_of: Callable[[Root], Fraction] = theta_turn, nyquist: int = 1
+                                  ) -> dict[str, Cyclo]:
+    """On an e line (-chi_k), split the 1-loop turning part y by intermediate A4 orbit:
+    step_1 (chi_{(k+-1)%5} - chi_k) vs step_2 (chi_{(k+-2)%5} - chi_k)."""
+    chis = [Root(c) for c in five_chi()]
+    e_orbit = {Root(tuple(-x for x in c)) for c in chis}
+    if Root(start) not in e_orbit:
+        raise ValueError("corner-separation split is defined on the five e lines")
+    n_chi = len(chis)
+    orb1: set[Root] = set()
+    orb2: set[Root] = set()
+    for i in range(n_chi):
+        for step, target in ((1, orb1), (2, orb2)):
+            for sgn in (1, -1):
+                j = (i + sgn * step) % n_chi
+                target.add(Root(tuple(chis[j][k] - chis[i][k] for k in range(len(chis[i])))))
+    M_all = photon_corners()
+    idx_e = {INDEX[r] for r in e_orbit}
+    out: dict[str, Cyclo] = {}
+    for name, orb in (("step_1", orb1), ("step_2", orb2)):
+        idx_o = {INDEX[r] for r in orb}
+        M_d = np.zeros_like(M_all)
+        for ia in idx_e:
+            for ib in idx_o:
+                M_d[ib, ia] = M_all[ib, ia]
+                M_d[ia, ib] = M_all[ia, ib]
+        _, y_d = _one_loop_modem_with(start, M_d, n_ticks, turn_of, nyquist)
+        out[name] = y_d
+    return out
+
+
+def _insertion_modem_k2_parts(start: Root, M: NDArray[np.int64], n_ticks: int,
+                              X: Mapping[Root, Fraction] | Callable[[Root], Fraction],
+                              nyquist: int = 1) -> tuple[Cyclo, Cyclo]:
+    """Split the k = 2 turning part of insertion_modem into external-leg (k1, k2) in {(2, 0), (0, 2)} vs vertex (1, 1)."""
+    f = X if callable(X) else (lambda r: X[r])
+    vals = [Fraction(f(r)) for r in ROOTS]
+    d = lcm(*(v.denominator for v in vals))
+    x = np.array([int(v * d) for v in vals], dtype=np.int64)
+    Sp = _tick_powers()
+    cols, rows = _graded_powers(start, M, n_ticks, 2)
+    B_ext = np.zeros((DAY, DAY), dtype=object)
+    B_vtx = np.zeros((DAY, DAY), dtype=object)
+    for t in range(n_ticks):
+        r0 = rows[n_ticks - t - 1]
+        r = r0.copy()
+        r[1:] += r0[:-1] @ M
+        for k1 in range(3):
+            k2 = 2 - k1
+            V = np.stack([x * (Sp[s] @ cols[t][k1]) for s in range(DAY)])
+            U = np.stack([r[k2] @ Sp[s + 1] for s in range(DAY)])
+            term = (U @ V.T).astype(object)
+            if k1 == 1:
+                B_vtx += term
+            else:
+                B_ext += term
+    W, den = _phase_weights(nyquist)
+    Wo = W.astype(object)
+    out = []
+    for B in (B_ext, B_vtx):
+        tot = np.tensordot(B, Wo, axes=([0, 1], [0, 1]))
+        out.append(cyclo_reduce([Fraction(int(c), DAY * DAY * den * d) for c in tot]))
+    return out[0], out[1]
+
+
+def one_loop_turn_and_ward_split(start: Root, n_ticks: int = DAY,
+                                 turn_of: Callable[[Root], Fraction] = theta_turn, nyquist: int = 1
+                                 ) -> dict[str, object]:
+    """Decompose one_loop_modem into J and Q numerators, tree denominators, Ward's return ratio, and vertex vs external."""
+    M = photon_corners()
+    sJ, yJ = insertion_modem(start, M, n_ticks, 2, turn_of, nyquist)
+    sQ, yQ = insertion_modem(start, M, n_ticks, 2, charge, nyquist)
+    ret = feynman.returns(start, M, n_ticks, 2)[n_ticks]
+    yJ_ext, yJ_vtx = _insertion_modem_k2_parts(start, M, n_ticks, turn_of, nyquist)
+    return {
+        "sJ0": sJ[0],
+        "sQ0": sQ[0],
+        "tree_ratio": sJ[0] / sQ[0],
+        "sJ2": sJ[2],
+        "sQ2": sQ[2],
+        "r": sJ[2] / sJ[0] - sQ[2] / sQ[0],
+        "return_ratio": Fraction(int(ret[2]), int(ret[0])),
+        "yJ2": yJ[2],
+        "yQ2": yQ[2],
+        "yJ_over_sJ0": cyclo_scale(yJ[2], 1 / sJ[0]),
+        "yQ_over_sQ0": cyclo_scale(yQ[2], -1 / sQ[0]),
+        "yJ_over_neg_sQ0": cyclo_scale(yJ[2], -1 / sQ[0]),
+        "yJ_external": yJ_ext,
+        "yJ_vertex": yJ_vtx,
+    }
+
+
+def _phase_weights_window(nyquist: int, u_start: Fraction, u_end: Fraction) -> tuple[NDArray[np.int64], int]:
+    """Exact Q(zeta_60) phase weights for (1/(u_end - u_start)) int_(u_start)^(u_end) S^-u X S^u du,
+    restricted to u_start, u_end integer multiples of 1/2."""
+    span = u_end - u_start
+    den = lcm(*range(1, DAY)) * int(span.numerator) * int((2 * u_start).denominator) * int((2 * u_end).denominator)
+    minus_i = 3 * ORDER // 4
+    s = np.arange(DAY)
+    W = np.zeros((DAY, DAY, ORDER), dtype=np.int64)
+    ss, ss2 = np.meshgrid(s, s, indexing="ij")
+    for j in range(DAY):
+        for jj in range(DAY):
+            if j == jj:
+                continue
+            m = _principal(jj, nyquist) - _principal(j, nyquist)
+            q_frac = Fraction(1, m) / span
+            num_fac = q_frac * den
+            assert num_fac.denominator == 1
+            q = int(num_fac)
+            e_hi = int(2 * m * u_end)
+            e_lo = int(2 * m * u_start)
+            base = -2 * (j * ss + jj * ss2)
+            np.add.at(W, (ss, ss2, (base + e_hi + minus_i) % ORDER), q)
+            np.add.at(W, (ss, ss2, (base + e_lo + minus_i) % ORDER), -q)
+    return freeze((W, den))
+
+
+def _one_loop_modem_variant(start: Root, M: NDArray[np.int64], n_ticks: int,
+                            turn_of: Callable[[Root], Fraction], nyquist: int,
+                            u_start: Fraction, u_end: Fraction, after_tick: bool = False
+                            ) -> tuple[Fraction, Cyclo]:
+    """Evaluate one-loop (r, y) for a custom integration interval [u_start, u_end] or after-tick placement X_bar S."""
+    W, den = _phase_weights_window(nyquist, u_start, u_end)
+    Wo = W.astype(object)
+    Sp = _tick_powers()
+    cols, rows = _graded_powers(start, M, n_ticks, 2)
+
+    def _run(X_fn: Callable[[Root], Fraction]) -> tuple[list[Fraction], list[Cyclo]]:
+        steady = insertion(start, M, n_ticks, 2, steady_part(X_fn))
+        vals = [Fraction(X_fn(r)) for r in ROOTS]
+        d = lcm(*(v.denominator for v in vals))
+        x = np.array([int(v * d) for v in vals], dtype=np.int64)
+        B = np.zeros((3, DAY, DAY), dtype=object)
+        for t in range(n_ticks):
+            r0 = rows[n_ticks - t - 1]
+            r = r0.copy()
+            r[1:] += r0[:-1] @ M
+            for k1 in range(3):
+                s_col = Sp[1:] if after_tick else Sp[:DAY]
+                s_row = Sp[:DAY] if after_tick else Sp[1:]
+                V = np.stack([x * (s_col[s] @ cols[t][k1]) for s in range(DAY)])
+                for k2 in range(3 - k1):
+                    U = np.stack([r[k2] @ s_row[s] for s in range(DAY)])
+                    B[k1 + k2] += (U @ V.T).astype(object)
+        turning = []
+        for k in range(3):
+            tot = np.tensordot(B[k], Wo, axes=([0, 1], [0, 1]))
+            turning.append(cyclo_reduce([Fraction(int(c), DAY * DAY * den * d) for c in tot]))
+        return steady, turning
+
+    sJ, yJ = _run(turn_of)
+    sQ, yQ = _run(charge)
+    r = sJ[2] / sJ[0] - sQ[2] / sQ[0]
+    y = cyclo_add(cyclo_scale(yJ[2], 1 / sJ[0]), cyclo_scale(yQ[2], -1 / sQ[0]))
+    return r, y
+
+
+def one_loop_modem_variants(start: Root, n_ticks: int = DAY,
+                            turn_of: Callable[[Root], Fraction] = theta_turn, nyquist: int = 1
+                            ) -> dict[str, tuple[Fraction, Cyclo]]:
+    """Compare read-out placements (S X_bar, X_bar S, symmetric u in [-1/2, 1/2]) and windows (1 tick, period p, DAY)."""
+    M = photon_corners()
+    p, _ = return_period(start)
+    return {
+        "before_tick": one_loop_modem(start, n_ticks, turn_of, nyquist),
+        "after_tick": _one_loop_modem_variant(start, M, n_ticks, turn_of, nyquist, Fraction(0), Fraction(1), after_tick=True),
+        "symmetric_tick": _one_loop_modem_variant(start, M, n_ticks, turn_of, nyquist, Fraction(-1, 2), Fraction(1, 2)),
+        "period_average": _one_loop_modem_variant(start, M, n_ticks, turn_of, nyquist, Fraction(0), Fraction(p)),
+        "day_average": _one_loop_modem_variant(start, M, n_ticks, turn_of, nyquist, Fraction(0), Fraction(DAY)),
+    }
+
+
+def one_loop_candidate_coefficients(start: Root, n_ticks: int = DAY,
+                                    turn_of: Callable[[Root], Fraction] = theta_turn, nyquist: int = 1
+                                    ) -> dict[str, complex]:
+    """Coefficient c in a_2 = c / (2 pi) (i.e. 2 pi * a_2) across all photon-weight, normalization, read-out, and coupling candidates."""
+    T = alphabet.turn()
+    h = alphabet.half_turn()
+    split = one_loop_photon_split(start, n_ticks, turn_of, nyquist)
+    ward = one_loop_turn_and_ward_split(start, n_ticks, turn_of, nyquist)
+    variants = one_loop_modem_variants(start, n_ticks, turn_of, nyquist)
+
+    def _c(r_val: Fraction, y_val: Cyclo) -> complex:
+        return T * float(r_val) + DAY * cyclo_value(y_val)
+
+    out: dict[str, complex] = {
+        "modem_unit_12": _c(*split["unit_12"]),  # type: ignore[misc]
+        "modem_cartan_signed": _c(*split["cartan_signed"]),  # type: ignore[misc]
+        "modem_cartan_magnitude": _c(*split["cartan_magnitude"]),  # type: ignore[misc]
+        "modem_cartan_unhalved_magnitude": _c(*split["cartan_unhalved_magnitude"]),  # type: ignore[misc]
+        "modem_cartan_over_hQ2": _c(*split["cartan_over_hQ2"]),  # type: ignore[misc]
+        "modem_cartan_over_sum_w2": _c(*split["cartan_over_sum_w2"]),  # type: ignore[misc]
+        "modem_norm_neg_sQ0": _c(Fraction(0), ward["yJ_over_neg_sQ0"]),  # type: ignore[arg-type]
+        "modem_symmetric_tick": _c(*variants["symmetric_tick"]),
+        "modem_after_tick": _c(*variants["after_tick"]),
+        "modem_period_average": _c(*variants["period_average"]),
+        "modem_walk_kernel_pi": _c(*split["unit_12"]) * h,  # type: ignore[misc]
+        "modem_heaviside_lorentz_4pi": _c(*split["unit_12"]) * 4 * h,  # type: ignore[misc]
+    }
+    disc = anomaly_series(start, photon_corners(), n_ticks, 2, turn_of)
+    if disc is not None:
+        out["discrete_day"] = float(disc[2]) * T
+    return out

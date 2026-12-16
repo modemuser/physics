@@ -28,12 +28,19 @@ Put in: the side 2 and the alternation. Meetings stay at points.
 
 A reflection parts (run 2446): when the world's meeting is a reflection (machine.reflect, meeting 'reflect') the two
 exchange a root and do not merge; they stay two places at the point where they met and each goes on by its own bits.
-Otherwise, once merged, chronons share a place for ever; a decay is open.
+Otherwise the merge is config `place_merge` (run 2750): 'for ever' (the package's put-in: once merged, chronons share a
+place for ever; one-way, it breaks T and CPT, CRY-NEW-514) or 'splits' (forced by the reversal, symmetric in the two):
+two places alone at a point become one place (`join`) that moves by the summed bit, each of the two keeping its own
+track out of sight; the merged place splits back into the two when it is alone at its point and both tracks are there
+with it (each one's own move since the merge back to zero); three or more at a point pass. Splits and merges are read
+from one state after the tick's moves, so the meeting at the boundary is its own inverse and Theta carries it to itself.
 
 Light (run 2448). A place may carry a heading d, a null direction of the links: it is light and steps along d, not on
 the tick's link. A reflection reverses a light's heading, d -> P d (links.parity: time kept, momentum negated). Under
 the 'reflect' meeting two opposites (a, -a) radiate: they go on as two lights at the point where they met, headings e_j
-and P e_j (j the link of the tick), back to back.
+and P e_j (j the link of the tick), back to back: e_j to the one the world lists first, the one positive now (run 2750;
+until then the place added first took e_j, a label of bookkeeping). Radiation into two distinct headings tells a from
+-a, so it breaks CP: the CP image of the meeting is the same pair with its members' roles exchanged.
 
 Two moves on the same steps: the charge move c (sum of g u, signed, C-odd: what places where a place is and so who
 meets whom) and the energy move `energy` (sum of g^2 u, C-even). Over a day sum g^2 = |P_30 a|^2 + 15 |P_2 a|^2 +
@@ -68,6 +75,9 @@ class Place:
     merged_at: int | None = None          # the tick it merged
     heading: tuple | None = None          # a light's null direction on the links (run 2448); None for a body
     energy: list = field(default_factory=lambda: [0, 0, 0, 0])   # the energy move: sum of g^2 u (run 2448)
+    held: tuple[int, ...] = ()            # a place made by a merge that splits: the two places it holds (run 2750)
+    split_at: int | None = None           # the tick a merged place split back into the two it held
+    spans: list = field(default_factory=list)   # [from, to or None, the place holding it] for each merge that splits
 
 
 @dataclass
@@ -110,13 +120,55 @@ class Places:
 
     @property
     def live(self) -> list[Place]:
-        """Places that have not merged into another and still hold a living chronon."""
-        return [p for p in self.places if p.merged_into is None and self.alive(p)]
+        """Places that have not merged into another, have not split, and still hold a living chronon."""
+        return [p for p in self.places if p.merged_into is None and p.split_at is None and self.alive(p)]
+
+    def join(self, a: int, b: int, at: Sequence[int] | None = None) -> int:
+        """Two places become one (the merge that splits, run 2750): a new place at `at` (a's point by default) holding
+        both chronon sets; a and b stay as its two tracks, each moving by its own bits out of sight. Returns its id."""
+        pa, pb = self.places[a], self.places[b]
+        c = list(pa.c if at is None else at)
+        m = Place(len(self.places), c, pa.members + pb.members, "", self.t, [tuple(c)], held=(a, b))
+        self.places.append(m)
+        for q in (pa, pb):
+            q.merged_into, q.merged_at = m.id, self.t
+            q.spans.append([self.t, None, m.id])
+        return m.id
+
+    def _part(self, m: Place) -> None:
+        """A merged place splits back into the two it held, at its point (run 2750)."""
+        m.split_at = self.t
+        for k in m.held:
+            q = self.places[k]
+            q.merged_into = q.merged_at = None
+            q.spans[-1][1] = self.t
+
+    def _unpart(self, m: Place) -> None:
+        for k in m.held:
+            q = self.places[k]
+            q.spans[-1][1] = None
+            q.merged_into, q.merged_at = m.id, q.spans[-1][0]
+        m.split_at = None
+
+    def _unjoin(self, mid: int) -> None:
+        m = self.places.pop()
+        assert m.id == mid
+        for k in m.held:
+            q = self.places[k]
+            q.spans.pop()
+            q.merged_into = q.merged_at = None
+
+    def _moves(self, p: Place, splits: bool) -> bool:
+        """Whether a place moves this tick: a shown place; under the merge that splits also each held track."""
+        if p.split_at is not None:
+            return False
+        return p.merged_into is None or splits
 
     def step(self, n: int = 1) -> None:
         for _ in range(n):
             j = L.link(self.t, self.links)
-            moving = [(p, self.alive(p)) for p in self.places if p.merged_into is None]
+            splits = config.get('place_merge') == 'splits'
+            moving = [(p, self.alive(p)) for p in self.places if self._moves(p, splits)]
             together = [u for u, _ in self.bodies()] if self.blocks else [[p] for p, _ in moving]
             frame = self.world.tick()
             bit = dict(frame.bits)
@@ -127,7 +179,7 @@ class Places:
                     group_bit[q.id] = gsum
             moves = []
             for p, ids in moving:
-                g = group_bit.get(p.id, 0)
+                g = group_bit[p.id] if p.id in group_bit else sum(bit[i] for i in ids)
                 d = p.heading if p.heading is not None else _E[j]        # a light along its heading, a body on link j
                 step = tuple(g * x for x in d)
                 e = sum(bit[i] * bit[i] for i in ids)                     # the place's squared bits: C-even
@@ -141,11 +193,14 @@ class Places:
                 moves.append((p.id, step, estep))
             at: dict[tuple[int, ...], list[Place]] = {}
             for p, ids in moving:
-                if ids:
+                if ids and p.merged_into is None:
                     at.setdefault(tuple(p.c), []).append(p)
-            merges, died, turned = [], [], []
+            merges, died, turned, joins = [], [], [], []
             found = config.get('meeting_rules') == 'found'
             for ps in at.values():
+                if splits and not found:
+                    self._meet_splitting(ps, j, joins, died, turned)
+                    continue
                 if len(ps) < 2:
                     continue
                 if found:
@@ -165,21 +220,50 @@ class Places:
                         self.places[keep_id].members = self.places[keep_id].members[:-k]
                         self.places[other_id].merged_into = self.places[other_id].merged_at = None
                     two = [keep] + [self.places[o] for _, o, _ in mine]
-                    for q, new in zip(two, self._headings_after(ev.kind, two, j)):
-                        if new != q.heading:
-                            turned.append((q.id, q.heading))
-                            q.heading = new
+                    self._turn(ev, two, j, turned)
                     continue
                 merges += mine
                 if ev is not None:
                     died += ev.died
             for i in died:
                 self.ended[i] = self.t
-            self.history.append((moves, merges, died, turned))
+            self.history.append((moves, merges, died, turned, joins))
+
+    def _meet_splitting(self, ps: list[Place], j: int, joins: list, died: list, turned: list) -> None:
+        """The meeting at one point under the merge that splits (run 2750). One merged place alone at its point with
+        both its tracks there: it splits. Exactly two places: the world's meeting, and if that leaves them as they are
+        (or ends them), they merge, each keeping its track. Three or more pass. Splits and merges are read from the
+        same state after the tick's moves, so the step at the boundary is its own inverse."""
+        if len(ps) == 1:
+            m = ps[0]
+            if m.held and all(self.places[k].c == m.c for k in m.held):
+                self._part(m)
+                joins.append(("split", m.id))
+            return
+        if len(ps) != 2:
+            return
+        ev = self.world.meet(MeetFrame(self.t, tuple(i for q in ps for i in self.alive(q))))
+        if ev is not None and ev.kind in ("reflect", "recoil", "radiate"):
+            self._turn(ev, ps, j, turned)
+            return
+        joins.append(("merge", self.join(ps[0].id, ps[1].id)))
+        if ev is not None:
+            died += ev.died
+
+    def _turn(self, ev, two: list[Place], j: int, turned: list) -> None:
+        for q, new in zip(two, self._headings_after(ev.kind, two, j, ev.ids)):
+            if new != q.heading:
+                turned.append((q.id, q.heading))
+                q.heading = new
 
     def unstep(self, n: int = 1) -> None:
         for _ in range(n):
-            moves, merges, died, turned = self.history.pop()
+            moves, merges, died, turned, joins = self.history.pop()
+            for kind, mid in reversed(joins):
+                if kind == "split":
+                    self._unpart(self.places[mid])
+                else:
+                    self._unjoin(mid)
             for pid, old in reversed(turned):
                 self.places[pid].heading = old
             for i in died:
@@ -198,10 +282,13 @@ class Places:
                 p.path.pop()
 
     @staticmethod
-    def _headings_after(kind: str, two: list, j: int) -> list:
-        """A reflection reverses each light's heading (parity); bodies keep none. Radiation: e_j and P e_j."""
+    def _headings_after(kind: str, two: list, j: int, ids: tuple[int, ...] = ()) -> list:
+        """A reflection reverses each light's heading (parity); bodies keep none. Radiation: e_j to the place of the
+        chronon the world lists first (the one positive now, machine.world), P e_j to the other: read from the roots,
+        never from the order the places were added (run 2750; it was, CRY-NEW-514)."""
         if kind == "radiate":
-            return [L.heading(j), L.parity(L.heading(j))]
+            first = ids[0]
+            return [L.heading(j) if first in q.members else L.parity(L.heading(j)) for q in two]
         return [None if q.heading is None else L.parity(q.heading) for q in two]
 
     def offset(self, k: int, t: int | None = None) -> int:
@@ -323,9 +410,13 @@ class Places:
         merges that happened by tick t."""
         t = self.t if t is None else t
         p = self.places[self.home[chronon]]
-        while p.merged_into is not None and p.merged_at <= t:
-            p = self.places[p.merged_into]
-        return p
+        while True:
+            nxt = next((m for t0, t1, m in p.spans if t0 <= t and (t1 is None or t < t1)), None)
+            if nxt is None and not p.spans and p.merged_into is not None and p.merged_at <= t:
+                nxt = p.merged_into
+            if nxt is None:
+                return p
+            p = self.places[nxt]
 
     def where(self, chronon: int, t: int | None = None) -> tuple[int, ...]:
         """The point of a chronon at tick t (now by default); a chronon that ended stays where it ended."""

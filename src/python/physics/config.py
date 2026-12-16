@@ -192,6 +192,14 @@ def _make_defaults() -> dict[str, Setting]:
             used_by=("machine.plate.Plate", "machine.world.World", "modem.places.Places"),
         ),
         Setting(
+            name="place_merge",
+            value="for ever",
+            meaning="What the modem does with two places at one point that the world's meeting leaves as they are (run 2750): 'for ever' (they become one place for ever, moving by the summed bit; one-way: run back, the merged place never parts, so T and CPT fail on it, CRY-NEW-514) or 'splits' (forced by the reversal, symmetric in the two: two places alone at a point become one, moving by the summed bit, each keeping its own track out of sight; the merged place splits back into the two when it is alone at its point and both tracks are there with it; three or more at a point pass). Fusion is the same map on the roots (machine.meetings), so 'splits' is fusion run both ways on E12's tick",
+            kind="put in",
+            used_by=("modem.places.Places",),
+            to_find="Why the merge of the package's runs is one-way: no structure of E8, the tick or the screen found that ends a meeting for ever",
+        ),
+        Setting(
             name="ring_place_set_aside",
             value=0,
             meaning="The ring place k0 the families leave out (convention C1, runs 2180, 2320; the dictionary since run 2736): family j is Q(j), u^c(j), e^c(j), d^c({j, k0}), L({j, k0}); the L roots on pairs without k0 are the Higgs doublets; reading A's generations are the places after k0 in the order the tick carries them (0 -> 1 -> 2 -> 3 -> 4). Every k0 gives the same counts; which one is a choice hidden in code until now",
@@ -1435,7 +1443,7 @@ def _prices() -> dict[str, NumberClass]:
                                             "197/144 + zeta(2)/2 - 3 zeta(2) ln2 + (3/4) zeta(3)"),
         "hydrogen_scale": NumberClass("switch"),
         "ring_place_set_aside": NumberClass("whole", 0, "0: one of the ring's five places"),
-        **{n: NumberClass("switch") for n in ("body_reads_own_field", "moving_source_reading", "lens_plane", "link_order", "world_meeting", "meeting_rules", "modem_placement", "net_potential", "coulomb_attraction", "jaynes_1s_target", "place_order",
+        **{n: NumberClass("switch") for n in ("body_reads_own_field", "moving_source_reading", "lens_plane", "link_order", "world_meeting", "meeting_rules", "place_merge", "modem_placement", "net_potential", "coulomb_attraction", "jaynes_1s_target", "place_order",
                                                "observer_directions_continuous", "walk_turn_in_clock",
                                                "turn_inside_each_possibility", "tick_element", "one_i", "echo_surface", "echo_reflectivity", "spinning_exterior",
                                                "reading_direction_is_hopf_image")},

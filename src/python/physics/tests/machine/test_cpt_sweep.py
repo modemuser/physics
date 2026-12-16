@@ -539,9 +539,9 @@ def test_target_cpt_places_annihilate() -> None:
     _cpt("places: annihilate")
 
 
-@expected_failure("opposites radiate as two lights, e_j to the place added first and P e_j to the other: the rule "
-                  "reads the order of adding, so even CP fails (0.5 of the places); the lights run forward from the "
-                  "reversed state never fold back into the pair (best reversal misses 0.75)")
+@expected_failure("opposites radiate as two lights, e_j to the one positive now and P e_j to the other (run "
+                  "2750; until then by the order of adding), so even CP fails (0.75 of the places); the lights run "
+                  "forward from the reversed state never fold back into the pair (best reversal misses 0.75)")
 def test_target_cpt_places_reflect() -> None:
     """CPT on E12's tick with places under the 'reflect' meeting (opposites radiate): a reversal."""
     _cpt("places: reflect")
@@ -639,9 +639,10 @@ def test_places_annihilate_mirrors() -> None:
 
 
 def test_places_reflect_mirrors() -> None:
-    """Every mirror broken, CP too: two opposites radiate as two lights, and which takes e_j and which P e_j is decided
-    by the order the places were added (test_target_radiation_does_not_depend_on_the_order_of_adding), not by the roots, so C, which
-    swaps the pair's roles, does not carry the run to a run."""
+    """Every mirror broken, CP too: two opposites radiate as two lights, and which takes e_j and which P e_j is read
+    from the roots (the one positive now, run 2750; until then the order of adding); CP maps the pair to itself with
+    the members' roles swapped, so no rule local in the pair that deals two distinct headings keeps CP
+    (tests/machine/test_cpt_findings: test_the_cp_image_of_a_radiating_pair_is_the_pair_with_roles_swapped)."""
     assert _pattern("places: reflect") == "-------"
 
 
@@ -754,12 +755,10 @@ def test_which_reversals_the_holon_rules_admit() -> None:
     assert ok("every") == [(k, -1) for k in range(60)]
 
 
-@expected_failure("Places._headings_after gives e_j to the place added first at the point and P e_j to the other: "
-                  "the run reads the order of adding, a label of bookkeeping (a choice hidden in code, rule 2); "
-                  "it is also the one CP break of the sweep")
 def test_target_radiation_does_not_depend_on_the_order_of_adding() -> None:
-    """Target (rule 2; CP of 'places: reflect'): an electron and its positron meeting radiate two lights, and the run
-    is the same whichever of the two was added first: no rule of motion reads a label of bookkeeping."""
+    """Target (rule 2): an electron and its positron meeting radiate two lights, and the run is the same whichever of
+    the two was added first: no rule of motion reads a label of bookkeeping. Reached in run 2750: e_j goes to the
+    one positive now (machine.world lists it first), P e_j to the other (tests/machine/test_cpt_findings)."""
     a = ROOTS[5]
     gas = _gas_meeting()[:2]
     assert gas[0][0] == (a,)

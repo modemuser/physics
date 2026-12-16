@@ -20,7 +20,10 @@ exactly two meet, more pass. A meeting is an event of the tick, as on the plate.
     'fuse'         as 'annihilate', and two whose roots add up to a root of one wave only (<a, b> = -1, the sum in one
                    of the tick's three clocks; the plate's rule, CRY-973) become one: the first takes the sum, the other
                    goes to the empty place and meets nothing more
-Both are kept with what they were, so every step can be undone exactly (`unstep`): the machine runs both ways. What a
+Under 'reflect' and 'recoil' two opposites radiate (run 2448): nothing changes in the machine; the event lists first the
+one positive now (run 2750, `_positive`), from which the modem deals the lights' headings. Annihilation and fusion are
+one-way (put in, config world_meeting; their CPT breaks: tests/machine/test_cpt_sweep). Both are kept with what they
+were, so every step can be undone exactly (`unstep`): the machine runs both ways. What a
 meeting changed is carried by the chronons that met (run 2726): each keeps, on its own stack `undo`, its age at the
 meeting (ticks since its birth), the partner's id and its root before; a step back pops, from every chronon, what was
 pushed at its present age. The world's `events` is the observer's log: written by a meeting, trimmed by a step back,
@@ -220,7 +223,11 @@ class World:
         if len(cs) == 2:
             a, b = cs
             if a.root == -b.root and self.meeting in ("reflect", "recoil"):
-                # opposites radiate (run 2448): both go on, unchanged, as two lights; the modem gives the headings
+                # opposites radiate (run 2448): both go on, unchanged, as two lights; the modem gives the headings.
+                # The event lists first the one positive now (run 2750): which light is which is read from the roots,
+                # not from the order the modem handed them in
+                if not _positive(a.root):
+                    a, b = b, a
                 self._met("radiate", a, b)
                 return EventFrame(self.t, "radiate", (a.id, b.id), ())
             if a.root == -b.root:
@@ -281,3 +288,11 @@ def _one_wave(r: Root) -> bool:
     from physics.machine import plate
     i = e8.INDEX.get(r)
     return i is not None and int(plate.PURE[i]) > 0
+
+
+def _positive(r: Root) -> bool:
+    """r is in the positive system the tick fixes (run 2750; machine.signs): height <r, rho> = the sum of its
+    coefficients on the simple roots above zero. The tick's eight reflections fix the simple roots up to one sign for
+    all of them, and the hop g = <w a, theta> reads theta, the highest root of exactly one of the two systems: of a and
+    -a exactly one is positive, with no label and no listing order read."""
+    return sum(int(v) for v in r) > 0

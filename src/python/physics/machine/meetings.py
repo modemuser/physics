@@ -34,6 +34,8 @@ What the tests find (tests/machine/test_meetings.py):
                whole, hydrogen (nuclei.seesaws) parts by its third tick: nothing binds.
   merge        a merged place (modem.places) moves by its members' summed bit, a fused chronon by the bit of a + b; the
                bit is linear, so both are Pi (a, b) = (a + b, nothing): one mechanism, not injective, no reversal.
+               Kept with the two tracks it forgets, it has one (run 2750, config place_merge = 'splits'): the merged
+               place splits when both tracks are back at it; CPT is then a reversal (tests/machine/test_cpt_findings).
 """
 from __future__ import annotations
 

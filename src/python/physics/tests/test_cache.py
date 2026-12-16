@@ -18,6 +18,7 @@ import collections.abc
 import dataclasses
 import decimal
 import enum
+import functools
 import importlib
 import inspect
 import pathlib
@@ -49,6 +50,24 @@ SKIP_INNER: set[tuple[str, str]] = {
 
 _CACHE_DECS = ("cache", "lru_cache", "turn_cache", "disk_cache")
 _MUTABLE_ANNOTATION = re.compile(r"\b(?:list|dict|set|Counter)\b|(?<!Immutable)Matrix\b")
+_EXACT_ATOMS = frozenset({
+    type(None),
+    bool,
+    int,
+    float,
+    complex,
+    str,
+    bytes,
+    Fraction,
+    decimal.Decimal,
+    range,
+    slice,
+    mpmath.mpf,
+    mpmath.mpc,
+    np.float64,
+    np.int64,
+    np.complex128,
+})
 _IMMUTABLE_ATOMS = (
     type(None),
     bool,
@@ -76,6 +95,8 @@ _IMMUTABLE_ATOMS = (
 
 def find_mutability(obj: Any, path: str = "return", _seen: set[int] | None = None) -> list[str]:
     """Return a list of mutability violations inside `obj` (empty means deeply immutable)."""
+    if type(obj) in _EXACT_ATOMS:
+        return []
     if _seen is None:
         _seen = set()
     if isinstance(obj, _IMMUTABLE_ATOMS):
@@ -147,7 +168,8 @@ def find_mutability(obj: Any, path: str = "return", _seen: set[int] | None = Non
     return [f"{path}: unverified custom class {type(obj).__module__}.{type(obj).__name__}"]
 
 
-def cached_functions() -> list[tuple[str, str, int, int, str]]:
+@functools.cache
+def cached_functions() -> tuple[tuple[str, str, int, int, str], ...]:
     """[(rel_path, fn_name, lineno, required_args, return_annotation)] for all cached functions in physics."""
     out: list[tuple[str, str, int, int, str]] = []
     for f in sorted(ROOT.rglob("*.py")):
@@ -166,7 +188,7 @@ def cached_functions() -> list[tuple[str, str, int, int, str]]:
             req = len(node.args.args) - len(node.args.defaults)
             ret = ast.unparse(node.returns) if node.returns else ""
             out.append((rel, node.name, node.lineno, req, ret))
-    return out
+    return tuple(out)
 
 
 def _module_name(rel_path: str) -> str:
@@ -330,11 +352,12 @@ def test_no_cached_function_annotates_a_mutable_container() -> None:
     assert bad == [], "cached functions annotating mutable return types:\n  " + "\n  ".join(bad)
 
 
-def test_every_cached_function_returns_immutable_value() -> None:
-    """Runtime guard: every cached function (0-arg and sampled required-arg) returns deeply immutable objects."""
-    violations: list[str] = []
-    for rel, name, line, req, _ret in cached_functions():
-        mod = importlib.import_module(_module_name(rel))
+def _check_module_cached_functions(args: tuple[str, list[tuple[str, int]]]) -> list[str]:
+    """Check every cached 0-arg or sampled function in one module; top-level for worker pool pickling."""
+    rel, entries = args
+    mod = importlib.import_module(_module_name(rel))
+    out: list[str] = []
+    for name, req in entries:
         fn = getattr(mod, name)
         key = (rel, name)
         if key in SAMPLE_CALLS:
@@ -343,8 +366,36 @@ def test_every_cached_function_returns_immutable_value() -> None:
             val = fn()
         else:
             continue
-        errs = find_mutability(val, path=f"{rel}:{name}")
-        violations.extend(errs)
+        out.extend(find_mutability(val, path=f"{rel}:{name}"))
+    return out
+
+
+_HEAVY_FIRST = {"machine_sheet.py": 0, "scoreboard.py": 1, "spacetime/two_bodies.py": 2, "data/iaea.py": 3}
+
+
+def test_every_cached_function_returns_immutable_value() -> None:
+    """Runtime guard: every cached function (0-arg and sampled required-arg) returns deeply immutable objects."""
+    import concurrent.futures
+    import os
+
+    by_mod: dict[str, list[tuple[str, int]]] = {}
+    for rel, name, _line, req, _ret in cached_functions():
+        if (rel, name) in SAMPLE_CALLS or req == 0:
+            by_mod.setdefault(rel, []).append((name, req))
+    tasks = sorted(by_mod.items(), key=lambda kv: (_HEAVY_FIRST.get(kv[0], 99), kv[0]))
+    workers = min(8, os.cpu_count() or 4, len(tasks)) or 1
+    violations: list[str] = []
+    if workers > 1:
+        try:
+            with concurrent.futures.ProcessPoolExecutor(max_workers=workers) as pool:
+                for errs in pool.map(_check_module_cached_functions, tasks):
+                    violations.extend(errs)
+        except (OSError, PermissionError):
+            for t in tasks:
+                violations.extend(_check_module_cached_functions(t))
+    else:
+        for t in tasks:
+            violations.extend(_check_module_cached_functions(t))
     assert violations == [], "mutable cached return values:\n  " + "\n  ".join(violations)
 
 

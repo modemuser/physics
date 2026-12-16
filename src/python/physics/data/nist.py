@@ -19,8 +19,11 @@ class c) is where the attraction and g must come from; until they do, part 2 is 
 from __future__ import annotations
 
 import csv
+import functools
 import math
 import os
+import types
+from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any
 
@@ -89,7 +92,8 @@ def level(spectrum: str, config: str, J: str) -> Value:
     return val
 
 
-def ionization_energies(charge: int = 0) -> dict[int, tuple[str, Value]]:
+@functools.lru_cache(maxsize=None)
+def ionization_energies(charge: int = 0) -> Mapping[int, tuple[str, Value]]:
     """{Z: (symbol, ionization energy in eV as a Value)} for the ions of the given charge (0: the neutral atoms)."""
     out: dict[int, tuple[str, Value]] = {}
     with open(os.path.join(DATA, 'nist_ionization_energies.csv'), encoding="utf-8") as fh:
@@ -98,7 +102,7 @@ def ionization_energies(charge: int = 0) -> dict[int, tuple[str, Value]]:
                 continue
             v = Value(_f(r['Ionization Energy (b) (eV)']), _f(r['Uncertainty (c) (eV)']), r['Prefix'] == '' and r['Suffix'] == '')
             out[int(r['At. num'])] = (r['Sp. Name'].split()[0], v)
-    return out
+    return types.MappingProxyType(out)
 
 
 def closed_shells(drop: float | None = None) -> list[int]:

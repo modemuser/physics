@@ -18,6 +18,8 @@ Nothing is pushed.
 from __future__ import annotations
 
 import concurrent.futures
+import contextlib
+import fcntl
 import os
 import re
 import signal
@@ -102,6 +104,27 @@ def _run_one_test(task: tuple[str, str, str]) -> tuple[str, int, float, str]:
     return mod, proc.returncode, dt, (proc.stdout + proc.stderr).strip()
 
 
+LOCK = Path.home() / ".cache" / "physics-commit-tests.lock"
+
+
+@contextlib.contextmanager
+def machine_test_lock(path: Path = LOCK, wait_note: bool = True):
+    """One commit's touched tests at a time on this machine, whatever the checkout (Tom, 16 Dec: ten agents and no
+    progress): each commit already uses every core, so commits that test at once only fight; the next waits its turn."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "a+") as fh:
+        try:
+            fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            if wait_note:
+                print("commit: waiting for another commit's touched tests to finish (one at a time on this machine)", flush=True)
+            fcntl.flock(fh, fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(fh, fcntl.LOCK_UN)
+
+
 def run_touched_tests(modules: list[str], root: Path = ROOT, workers: int | None = None) -> list[tuple[str, int, float, str]]:
     """Run touched test modules in parallel workers (as targets_watch does)."""
     if not modules:
@@ -161,10 +184,11 @@ def main(argv: list[str]) -> int:
             commit_msg = f"{message}\n\n[--no-tests]" if "\n" in message else f"{message} [--no-tests]"
         else:
             workers = min(len(touched_pre), os.cpu_count() or 1) or 1
-            print(f"commit: running {len(touched_pre)} touched test(s) with {workers} workers: {', '.join(touched_pre)}", flush=True)
-            t0 = time.perf_counter()
-            results = run_touched_tests(touched_pre, root=ROOT, workers=workers)
-            wall = time.perf_counter() - t0
+            with machine_test_lock():
+                print(f"commit: running {len(touched_pre)} touched test(s) with {workers} workers: {', '.join(touched_pre)}", flush=True)
+                t0 = time.perf_counter()
+                results = run_touched_tests(touched_pre, root=ROOT, workers=workers)
+                wall = time.perf_counter() - t0
             failed = [r for r in results if r[1] != 0]
             print(f"commit: touched tests: {len(touched_pre) - len(failed)}/{len(touched_pre)} passed in {wall:.2f}s ({workers} workers)", flush=True)
             if failed:

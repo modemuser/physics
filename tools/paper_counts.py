@@ -82,9 +82,7 @@ def compute_counts() -> dict[str, str]:
         "nTargetsDataSetsWord": english_word(sets),
         "nTargetModules": str(len(phys)),
     }
-    n_tests, n_modules = count_tests()
-    out["nTestsTotal"] = str(n_tests)
-    out["nTestModules"] = str(n_modules)
+    # No total of tests: it changes with every test any branch adds, so counts.tex would go stale on every car (16 Dec).
 
     for group, modules in LETTER_GROUPS.items():
         macro = group_macro_name(group)

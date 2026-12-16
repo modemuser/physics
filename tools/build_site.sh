@@ -31,21 +31,25 @@ SITE=site
 
 ASSEMBLE_ONLY=0
 SKIP_URL_CHECK=0
+FAST=0   # --fast: the site only, for clicking through: no TeX (the PDFs already built stay), no sweep of the cited addresses
 for arg in "$@"; do
   case "$arg" in
     --assemble) ASSEMBLE_ONLY=1 ;;
     --skip-url-check) SKIP_URL_CHECK=1 ;;
-    *) echo "usage: tools/build_site.sh [--assemble] [--skip-url-check]" >&2; exit 2 ;;
+    --fast) FAST=1; SKIP_URL_CHECK=1 ;;
+    *) echo "usage: tools/build_site.sh [--fast] [--assemble] [--skip-url-check]" >&2; exit 2 ;;
   esac
 done
 
 if [ "$ASSEMBLE_ONLY" -eq 0 ]; then
-  rm -rf "$SITE"
+  if [ "$FAST" -eq 0 ]; then rm -rf "$SITE"; fi   # --fast overwrites the pages in place and keeps the PDFs
   mkdir -p "$SITE"
   echo "== the generators"
   "$PYTHON" scripts/spine_index.py
   "$PYTHON" scripts/registry.py map
-  if command -v tectonic >/dev/null 2>&1; then
+  if [ "$FAST" -eq 1 ]; then
+    echo "== the papers: not typeset (--fast); the PDFs already built are kept"
+  elif command -v tectonic >/dev/null 2>&1; then
     echo "== the papers (tectonic)"
     (cd paper/sheets && for f in sheet-*.tex; do tectonic "$f"; done)
     for lvl in note letter article book questions answers; do

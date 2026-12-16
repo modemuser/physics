@@ -459,7 +459,11 @@ def check_the_bar_links_the_source() -> None:
     from site_common import REPO_URL, SITE_NAV_EXTERNAL, site_nav
     assert SITE_NAV_EXTERNAL == (("repo", "GitHub", REPO_URL),), f"the top bar's link to the source: {SITE_NAV_EXTERNAL}"
     bar = site_nav("read")
-    assert REPO_URL in bar and "class='repo external'" in bar, "the top bar does not link the source code"
+    m = re.search(rf"<a\b([^>]*href=['\"]{re.escape(REPO_URL)}['\"][^>]*)>", bar)
+    assert m, f"the top bar does not link the source code: {bar}"
+    m_cls = re.search(r"class=['\"]([^'\"]*)['\"]", m.group(1))
+    cls = set((m_cls.group(1) if m_cls else "").split())
+    assert {"repo", "external", "iconlink"}.issubset(cls), f"GitHub bar link classes {cls!r} missing required classes"
 
 
 def check_nav(site_dir: str) -> None:

@@ -888,6 +888,9 @@ math[display="block"] { margin: 1.35em 0 1em; padding: .15em 0; max-width: 100%;
 h1.title { font-size: 1.85rem; line-height: 1.22; margin: 1.4rem 0 .45rem; letter-spacing: -.01em; font-family: var(--font-head); }
 p.subtitle { font-size: 1.22rem; line-height: 1.38; margin: -.1rem 0 .7rem; color: var(--fg); opacity: .86; }
 p.author { color: var(--muted); font-style: italic; margin: 0 0 1.4rem; }
+.paper-pdf { margin: -0.25rem 0 0.9rem; }
+.wb a.iconlink { text-decoration: none; }
+.wb a.iconlink:hover { text-decoration: underline; }
 .wb h2 { font-size: 1.5rem; line-height: 1.25; margin: 3.2rem 0 .8rem; padding-top: 1rem; border-top: 1px solid var(--line); }
 .wb h2.chapter { font-size: 1.75rem; margin-top: 3.6rem; }
 .wb h2.part { font-size: 1.05rem; letter-spacing: .09em; text-transform: uppercase; text-align: center; margin: 5rem 0 1.4rem; padding: 1.1rem 0; border-top: 3px double var(--line); border-bottom: 1px solid var(--line); }
@@ -1464,7 +1467,7 @@ header.sitebar.fixed { position: fixed; top: 0; left: 0; right: 0; }
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
-  gap: 0 16px;
+  gap: 0 22px;
   overflow-x: auto;
   overflow-y: hidden;
   white-space: nowrap;
@@ -1495,13 +1498,12 @@ header.sitebar.fixed { position: fixed; top: 0; left: 0; right: 0; }
   text-decoration-color: var(--sn-acc);
 }
 .sitenav a.home[aria-current] { text-decoration: none; }
-.sitenav .sep { flex: none; color: var(--sn-line); }
-.sitenav a.repo { display: inline-flex; align-items: center; gap: 4px; }
+.sitenav a.repo { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; }
 .sitenav a.repo .gh-ico { display: inline-block; width: 14px; height: 14px; flex: none; }
 .sitenav a.repo .ext-mark { font-size: 0.9em; line-height: 1; }
 .sitenav .wbtheme {
   flex: none;
-  margin: 0 0 0 auto;
+  margin: 0;
   min-width: 5.2em;
   font: 12px/1 var(--font-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif);
   color: var(--sn-muted);
@@ -1512,8 +1514,19 @@ header.sitebar.fixed { position: fixed; top: 0; left: 0; right: 0; }
   cursor: pointer;
 }
 .sitenav .wbtheme:hover { color: var(--sn-fg); border-color: var(--sn-muted); }
+.iconlink, .iconlink:visited {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  font: 12.5px/1.3 var(--font-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif);
+  color: var(--sn-muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.iconlink:hover { color: var(--sn-fg); text-decoration: underline; }
+.iconlink svg { display: inline-block; width: 14px; height: 14px; flex: none; }
 @media (max-width: 640px) {
-  .sitenav { gap: 0 10px; padding: 0 12px; }
+  .sitenav { gap: 0 18px; padding: 0 12px; }
   .sitenav a.home { margin-right: 0; }
   .sitenav a.home .home-lbl { display: none; }
   .sitenav .sep { display: none; }
@@ -1524,7 +1537,7 @@ header.sitebar.fixed { position: fixed; top: 0; left: 0; right: 0; }
   .sitenav .wbtheme .wbt { display: none; }
 }
 @media (max-width: 480px) {
-  .sitenav { font-size: 12px; gap: 0 6px; padding: 0 8px; }
+  .sitenav { font-size: 12px; gap: 0 16px; padding: 0 8px; }
   .sitenav .wbtheme { padding: 3px 6px; }
 }
 @media print { header.sitebar, div.subbar { display: none; } }
@@ -1556,6 +1569,9 @@ div.subbar.fixed { position: fixed; top: var(--sn-h); left: 0; right: 0; }
 }
 .subbar-in::-webkit-scrollbar { display: none; }
 .subbar p.subnav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0 0.65em;
   margin: 0;
   padding: 0;
   font: 12.5px/1.4 var(--font-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif);
@@ -1572,7 +1588,7 @@ div.subbar.fixed { position: fixed; top: var(--sn-h); left: 0; right: 0; }
 }
 @media (max-width: 480px) {
   .subbar-in { padding: 0 8px; }
-  .subbar p.subnav { font-size: 12px; }
+  .subbar p.subnav { font-size: 12px; gap: 0 0.55em; }
 }
 .subnav, .breadcrumb {
   font: 13px/1.5 var(--font-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif);
@@ -2007,7 +2023,7 @@ def site_nav(active: str = "", prefix: str = "") -> str:
         parts.append(f"<a{cls} href='{html.escape(prefix + href)}'{cur}{aria}>{text}</a>")
     for _key, label, href in SITE_NAV_EXTERNAL:
         parts.append(
-            f"<span class='sep'>·</span><a class='repo external' rel='noopener' href='{html.escape(href)}' "
+            f"<a class='repo external iconlink' rel='noopener' href='{html.escape(href)}' "
             f"aria-label='{html.escape(label)} (external)' title='{html.escape(label)} (external)'>"
             f"{GH_ICON_SVG}<span class='gh-lbl'>{html.escape(label)}</span>"
             f"<span class='ext-mark' aria-hidden='true'> &#8599;</span></a>"

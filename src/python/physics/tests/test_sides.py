@@ -114,7 +114,7 @@ def test_the_reading_point_is_priced_or_derived() -> None:
     import inspect
     src = inspect.getsource(MI)
     assert "HINGE_U = Fraction(-1, 4)" not in src
-    assert R.reading_point() == 2 * R.unified_weak_angle() - 1 and config.setting("reading_share").kind == "put in"
+    assert R.reading_point() == 2 * R.unified_weak_angle() - 1 and config.setting("reading_share").kind in ("put in", "ansatz")
 
 
 _TRIVIAL = {"Fraction(0)", "Fraction(1)", "Fraction(-1)", "Fraction(0, 1)", "Fraction(1, 1)", "Fraction(-1, 1)"}

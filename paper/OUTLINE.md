@@ -618,6 +618,12 @@ which link order) and prints it in full in the sheets (below).
   `est_atomic_nuclear` to the nuclei; new groups: the gauge fields (`est_gauge`), quantum mechanics on the walk
   (`est_quantum`), electromagnetism and light (`est_electromagnetism`), Lorentz invariance and its theorems
   (`est_spacetime`, `est_matter`), thermodynamics (`est_thermodynamics`), the expanding universe (`est_cosmology`).
+- Meetings: annihilation, pair creation and binding (6, a new group, added 16 Dec, run 2724): `machine.test_meetings`
+  (every e e+ pair to two lights, out of reach by counting; each light one electron's energy, 30 against 6; a bound pair
+  split by a light; exactly one meeting for all three; room in the thirty bits; lights of more than one energy).
+  Breit and Wheeler reached for one electron root (a passing target). Book: reversing-the-turn, paragraph Meetings from
+  the holon; pointer in interactions; negative-results group and failed predictions. Article and letter: section 1
+  (running back) and section 6; appendix B.
   (The counts above are of their day; the letter's section 6 and test_paper.LETTER_GROUPS hold the current ones.)
 
 The abstract names A (the quark masses), B (Cabibbo's angle) and E (the light nuclei) as not yet reached.

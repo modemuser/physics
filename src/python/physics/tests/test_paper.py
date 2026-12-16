@@ -438,6 +438,7 @@ LETTER_GROUPS: dict[str, tuple[str, ...]] = {
     "Lorentz invariance and its theorems": ("est_spacetime", "est_matter"),
     "Mirrors and the arrow of time": ("cpt", "arrow", "cpt_sweep", "one_arrow"),
     "Time translation, state and hidden choices": ("stateless", "hidden_choices"),
+    "Meetings: annihilation, pair creation and binding": ("meetings",),
     "Thermodynamics": ("est_thermodynamics",),
     "Gravity beyond the vacuum, the greybody factors and the echoes": ("jacobson", "evaporation", "echoes", "spinning",
                                                                        "est_gravitation"),

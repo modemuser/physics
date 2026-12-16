@@ -1,6 +1,6 @@
 """The registry: check it, search it, draw the map.  See registry/README.md."""
 import sys, os, re, json, glob, collections
-root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+root = os.environ.get('REGISTRY_ROOT') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEAN = root + '/src/lean'   # the Lean libraries; records cite their files as Physics/..., relative to this folder (lakefile.toml: srcDir)
 DOCS = root + '/docs'   # the generated Markdown indexes (MAP.md, MAP-old.md, ESTABLISHED.md, SPINE-INDEX.md) and PREMISES.md
 SITE = root + '/site'   # the generated pages, as GitHub Pages serves them (not tracked; tools/build_site.sh)
@@ -276,13 +276,13 @@ def check(allow_branch_placeholders=False):
     print(f'{len(recs)} records checked; {bad} problems'); return bad
 def find(words, limit=25):
     ws = [w.lower() for w in words]; out = []
-    for r in load('all'):
+    for idx, r in enumerate(load('all')):
         text = json.dumps({k: v for k, v in r.items() if k != '_where'}, ensure_ascii=False).lower()
         hit = sum(w in text for w in ws)
-        if hit * 2 >= len(ws): out.append((hit, r))
-    out.sort(key=lambda x: -x[0])
+        if hit * 2 >= len(ws): out.append((hit, r.get('date') or '', idx, r))
+    out.sort(key=lambda x: (x[0], x[1], x[2]), reverse=True)
     print(f'{len(out)} records hold at least half of: {", ".join(ws)}')
-    for hit, r in out[:limit]:
+    for hit, _date, _idx, r in out[:limit]:
         src = ' '.join(r.get('lean', [])[:3] + [f'run {n}' for n in r.get('runs', [])[:4]])
         print(f"  [{hit}/{len(ws)}] {r['id']} {MARK.get(r['status'], '?')} {r['status']}: {r['title']}. {r['statement']}" + (f"  ({src})" if src else '') + (f"  OPEN: {r['open']}" if r.get('open') else ''))
 def next_id(rope):
@@ -516,8 +516,15 @@ def make_html():
     os.makedirs(SITE, exist_ok=True); open(SITE + '/' + out, 'w').write(tpl.replace('/*DATA*/', json.dumps(data, ensure_ascii=False).replace('</', '<\\/')))
     print(f'site/{out} written: {len(recs)} records')
 if __name__ == '__main__':
-    cmd = sys.argv[1] if len(sys.argv) > 1 else 'check'
-    if cmd == 'check': sys.exit(1 if check(allow_branch_placeholders=('--branch' in sys.argv[2:])) else 0)
+    argv = sys.argv[1:]
+    if '--root' in argv:
+        ri = argv.index('--root')
+        root = os.path.abspath(argv[ri + 1])
+        LEAN, DOCS, SITE = root + '/src/lean', root + '/docs', root + '/site'
+        argv = argv[:ri] + argv[ri + 2:]
+    cmd = argv[0] if argv else 'check'
+    rest = argv[1:]
+    if cmd == 'check': sys.exit(1 if check(allow_branch_placeholders=('--branch' in rest)) else 0)
     elif cmd == 'map':
         g = globals()
         for w in ('old', 'new'):
@@ -527,5 +534,5 @@ if __name__ == '__main__':
         for w in ('old', 'new'):
             subprocess.run([sys.executable, root + '/scripts/crystal.py', w], stdout=subprocess.DEVNULL); print('site/crystal.html written' if w == 'new' else 'site/crystal-old.html written')
         subprocess.run([sys.executable, root + '/scripts/one_map.py'])    # site/one-map.html: old and new maps through time, four zooms, the structure as drawn each day
-    elif cmd == 'find': find(sys.argv[2:])
-    elif cmd == 'next': next_id(sys.argv[2])
+    elif cmd == 'find': find(rest)
+    elif cmd == 'next': next_id(rest[0])

@@ -41,7 +41,7 @@ def _registry() -> tuple[str, Path, str]:
 
 
 def _search(python: str, scripts: Path, script: str, words: list[str]) -> list[str]:
-    args = [python, str(scripts / script)] + (["find"] if script == "registry.py" else []) + words
+    args = [python, str(ROOT / "scripts" / script), "--root", str(scripts.parent)] + (["find"] if script == "registry.py" else []) + words
     try:
         out = subprocess.run(args, cwd=scripts.parent, capture_output=True, text=True, timeout=120)
         lines = [x for x in out.stdout.splitlines() if x.strip()]

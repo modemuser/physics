@@ -35,6 +35,7 @@ import numpy as np
 from physics.math.counts import DAY, YEAR
 from physics.math.e8 import CARTAN, ROOTS, THETA, Root, act, inner
 from physics.machine import tick
+from physics.modem.stack import bit_readings as BR
 from physics.modem.stack import links as L
 
 
@@ -56,10 +57,11 @@ def stencil(root: Root, half: int = 2) -> tuple[int, ...]:
     return tuple(g[(t + d) % DAY] for d in range(-half, half + 1))
 
 
-def line_excess(root: Root, k_min: int = 2, k_max: int = 2 * DAY) -> int:
+def line_excess(root: Root, k_min: int = 2, k_max: int = 2 * DAY, reading: str = "whole") -> int | Fraction:
     """max over windows of k consecutive ticks, k_min <= k <= k_max, of |sum of the bits| - k: the move on one line (the
-    stack's level) beyond one unit a tick. Bits repeat each day, so windows up to two days cover every remainder."""
-    g = tick.bits(root)
+    stack's level) beyond one unit a tick. Bits repeat each day, so windows up to two days cover every remainder. The bit
+    read as a step by `reading` (modem.stack.bit_readings, run 2768)."""
+    g = [BR.velocity(x, reading) for x in tick.bits(root)]
     best = -10 ** 9
     for t0 in range(DAY):
         s = 0
@@ -70,10 +72,11 @@ def line_excess(root: Root, k_min: int = 2, k_max: int = 2 * DAY) -> int:
     return best
 
 
-def link_path(root: Root, ticks: int = YEAR, order: str = L.DEFAULT) -> list[tuple[int, ...]]:
+def link_path(root: Root, ticks: int = YEAR, order: str = L.DEFAULT, reading: str = "whole") -> list[tuple]:
     """The place of a lone chronon on the four links under the package's rule c -> c + g n_(link(t))
-    (modem.screen.places, modem.stack.links), from c = 0: the point after each tick, the origin first."""
-    g = tick.bits(root)
+    (modem.screen.places, modem.stack.links), from c = 0: the point after each tick, the origin first. The bit read as a
+    step by `reading` (modem.stack.bit_readings, run 2768)."""
+    g = [BR.velocity(x, reading) for x in tick.bits(root)]
     c, out = [0, 0, 0, 0], [(0, 0, 0, 0)]
     for t in range(ticks):
         c[L.link(t, order)] += g[t % DAY]
@@ -81,10 +84,11 @@ def link_path(root: Root, ticks: int = YEAR, order: str = L.DEFAULT) -> list[tup
     return out
 
 
-def link_excess(root: Root, k_min: int = 1, ticks: int = YEAR, order: str = L.DEFAULT) -> int:
+def link_excess(root: Root, k_min: int = 1, ticks: int = YEAR, order: str = L.DEFAULT,
+                reading: str = "whole") -> int | Fraction:
     """max over windows k >= k_min (inside `ticks`) of sum_j |c_j(t + k) - c_j(t)| - k: links travelled beyond one a
     tick. The link order and the day both repeat within a year (120 ticks), so two years cover every window."""
-    path = link_path(root, 2 * ticks, order)
+    path = link_path(root, 2 * ticks, order, reading)
     best = -10 ** 9
     for t0 in range(ticks):
         for k in range(k_min, ticks + 1):

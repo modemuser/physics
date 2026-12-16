@@ -59,6 +59,7 @@ from physics.bus import BondFrame, MeetFrame
 from physics.machine.chronon import Chronons
 from physics.modem.stack import links as L
 from physics.modem.screen import chronon_meetings as WM
+from physics.modem.stack import bit_readings as BR
 
 
 _E = tuple(tuple(int(k == j) for k in range(4)) for j in range(4))     # link j as a step
@@ -91,6 +92,7 @@ class Places:
     links: str = L.DEFAULT                                       # the link order (modem.stack.links; put in, run 2435)
     blocks: str | None = None                                    # None, 'overlap' or 'tiling' (run 2431)
     level: int = 1                                               # K: blocks of side 2^K
+    reading: str = "whole"                                       # the bit as a step: modem.stack.bit_readings (run 2768)
 
     @property
     def t(self) -> int:
@@ -182,8 +184,12 @@ class Places:
             for p, ids in moving:
                 g = group_bit[p.id] if p.id in group_bit else sum(bit[i] for i in ids)
                 d = p.heading if p.heading is not None else _E[j]        # a light along its heading, a body on link j
+                if self.reading == "whole":
+                    e = sum(bit[i] * bit[i] for i in ids)                 # the place's squared bits: C-even
+                else:                                                     # the bit read as a step (run 2768)
+                    g = BR.velocity(g, self.reading)
+                    e = sum(BR.velocity(bit[i], self.reading) ** 2 for i in ids)
                 step = tuple(g * x for x in d)
-                e = sum(bit[i] * bit[i] for i in ids)                     # the place's squared bits: C-even
                 estep = tuple(e * x for x in d)
                 for k in range(4):
                     if step[k]:

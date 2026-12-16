@@ -31,7 +31,7 @@ a sum of squares. So the $\chi$ are linearly independent and there are at most e
 
 \[\Big\langle \sum_i \chi_i,\ \sum_i \chi_i \Big\rangle = k(k+1) = 2,\ 6,\ 12,\ 20,\ 30,\ 42,\ 56,\ 72 \qquad (k = 1, \dots, 8).\]
 
-Both statements are proved by algebra for all such families, and such families exist for every $k$ from one to eight \mk{L CRY-1684}. Computed exactly, and not in Lean: there are $240$, $6720$, $60\,480$, $241\,920$, $483\,840$, $483\,840$, $207\,360$ and $17\,280$ such sets for $k = 1, \dots, 8$ \mk{C CRY-1675, CRY-1684}.
+Both statements are proved by algebra for all such families, and such families exist for every $k$ from one to eight \mk{L CRY-1684}. There are $240$, $6720$, $60\,480$, $241\,920$, $483\,840$, $483\,840$, $207\,360$ and $17\,280$ such sets for $k = 1, \dots, 8$ \mk{C CRY-1675, CRY-1684}.
 
 \paragraph{What meets none of them}
 For a set $S$ of $k$ such roots let $S^\perp$ be the roots with product $0$ with every member. The theorem, for every $S$ \mk{L CRY-1684}:
@@ -54,12 +54,12 @@ Two corrections to the first survey \mk{C CRY-1675}, which walked one chain and 
 
 \emph{The sixth skips a storey.} One to five $\chi$ leave $E_7$, $E_6$, $D_5$, $A_4$ and $A_2 \times A_1$, the storeys seven down to three of the diagram: one storey for each $\chi$. The sixth leaves one $A_1$ with two roots, which is the first storey's count; the second storey is $A_1 + A_1$ with four roots. So `what is perpendicular to $k$ such roots is the storey $8 - k$' is true for $k \le 5$ and false at six \mk{L CRY-1684}.
 
-\emph{Sevens are of two kinds.} Every set of seven either leaves no root, and then exactly one root has product $+1$ with all seven, or leaves two roots, an $A_1$, and then no root has product $+1$ with all seven \mk{L CRY-1684}. Computed exactly: $138\,240$ sets of seven are of the first kind, each inside exactly one set of eight, and $69\,120$ of the second, inside no set of eight; from any six, two of the three candidates for a seventh give the first kind and one the second. These are two orbits of the Weyl group; for every other $k$ the sets are one orbit \mk{C CRY-1684, CRY-1675}.
+\emph{Sevens are of two kinds.} Every set of seven either leaves no root, and then exactly one root has product $+1$ with all seven, or leaves two roots, an $A_1$, and then no root has product $+1$ with all seven \mk{L CRY-1684}. Of the sets of seven, $138\,240$ are of the first kind, each inside exactly one set of eight, and $69\,120$ of the second, inside no set of eight; from any six, two of the three candidates for a seventh give the first kind and one the second. These are two orbits of the Weyl group; for every other $k$ the sets are one orbit \mk{C CRY-1684, CRY-1675}.
 
 The series $E_7$, $E_6$, $SO(10)$, $SU(5)$ is the textbook chain of unification groups, the last that of Georgi and Glashow \cite{georgi1974}. The section on the roots by storeys climbs it upward a node at a time; here it is walked downward, by perpendicularity to one more root at each step.
 
 \paragraph{At five}
-Take the five of the section `The five $\chi$'. With four of them the roots that meet none are the six gluons, the two W and twelve more, an $A_4$; with all five, the six gluons and the two W and nothing else \mk{C CRY-1675}. In Lean: a root is perpendicular to the five exactly when its kind, in the tick's own labels, is gluon or W \mk{L CRY-1684}. A sixth root with product $+1$ to all five can be chosen in six ways, all of kind X, and leaves two of the gluons \mk{C CRY-1675}.
+Take the five of the section `The five $\chi$'. With four of them the roots that meet none are the six gluons, the two W and twelve more, an $A_4$; with all five, the six gluons and the two W and nothing else \mk{C CRY-1675}. A root is perpendicular to the five exactly when its kind, in the tick's own labels, is gluon or W \mk{L CRY-1684}. A sixth root with product $+1$ to all five can be chosen in six ways, all of kind X, and leaves two of the gluons \mk{C CRY-1675}.
 
 All $483\,840$ sets of five are one orbit of the Weyl group: $696\,729\,600 / 483\,840 = 1440 = 120 \times 12$, the order of the stabiliser, which is the permutations of the five times the Weyl group of the eight roots that meet none \mk{C CRY-1675, CRY-1699}. So by the form alone no five is singled out. The tick singles one out.
 

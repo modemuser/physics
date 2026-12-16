@@ -17,7 +17,7 @@ Take the crowd of section~\ref{crowd-temperature} with $E := f$, so that a root 
 \[
 Z(\beta) = \sum_a e^{\beta f(a)} = 28 + 60\cosh\beta + 60\cosh 2\beta + 40\cosh 3\beta + 30\cosh 4\beta + 12\cosh 5\beta + 10\cosh 6\beta ,
 \]
-with entropy $S(\beta) = \ln Z - \beta\,Z'/Z$ and heat capacity $C = \beta^2\big(\langle f^2\rangle - \langle f\rangle^2\big)$. In Lean: the sum is as written; $S(0) = \ln 240$; $S(\beta) \to \ln 5$ as $\beta$ grows; $Z''(0)/Z(0) = 1800/240 = 15/2$; and $C \ge 0$ for every $\beta$ \mk{L CRY-922}. The largest heat capacity, $C = 2.0247$ at $\beta = 1.1054$, is a root found in digits \mk{D CRY-922, CRY-858}, reproduced by an independent second computation with every residual nought \mk{C CRY-864}.
+with entropy $S(\beta) = \ln Z - \beta\,Z'/Z$ and heat capacity $C = \beta^2\big(\langle f^2\rangle - \langle f\rangle^2\big)$. The sum is as written, $S(0) = \ln 240$; $S(\beta) \to \ln 5$ as $\beta$ grows; $Z''(0)/Z(0) = 1800/240 = 15/2$; and $C \ge 0$ for every $\beta$ \mk{L CRY-922}. The largest heat capacity, $C = 2.0247$ at $\beta = 1.1054$, is a root found in digits \mk{D CRY-922, CRY-858}, reproduced by an independent second computation with every residual nought \mk{C CRY-864}.
 
 The entropy left at large $\beta$, $\ln 5$, counts the five roots at each extreme, $f = \pm6$. In the package's labels the five at $f = 6$ are the five roots named $e$, the electron's singlet of hypercharge $Y = -1$, and the five at $f = -6$ their opposites $e^c$ \mk{L CRY-922; C CRY-NEW-251}. As $\beta \to +\infty$ the crowd settles on these five roots, which it cannot tell apart; as $\beta \to -\infty$, on their opposites.
 

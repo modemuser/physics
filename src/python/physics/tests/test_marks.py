@@ -6,7 +6,16 @@ failed) is said only by its mark, \\mk{L CRY-n, ...}, whose letter is the standi
 links to the records (scripts/webbook.lua: one-map.html#<id>). Never a typed "(Lean)" or "(computed exactly)".
 
 The targets, each a test:
-  1. no standing word in parentheses in any paper source: the standing lives in the mark;
+  1. no standing typed in any paper source: the standing lives in the mark. A typed standing is a standing word
+     (proven, proved, Lean, computed, by hand, a reading, put in, open and their variants) in one of four shapes:
+     a. a parenthesis that opens with it, "(Lean)", "(computed exactly for $n$ to 40)", "(Lean for the steps) \\mk{...}";
+     b. a table cell that holds it, "& Lean \\mk{L ...} \\\\", "& computed \\\\", "& open \\\\";
+     c. a sentence or heading led by it and a colon, "Computed exactly: the splits ...", "In Lean: ...", "A reading:
+        that ...", "Proved in Lean: ...", "; computed in digits: ...".
+     Leads "Put in:" and "Open:" that list what a section puts in or leaves open are the ledger's content, not the
+     standing of a claim, and are not read. A word defined in a legend ("\\emph{interpretation} (a reading of a
+     mathematical object ...)") is not a standing: such places are named in DEFINITIONS, not let through by a looser
+     pattern;
   2. every mark (the legends that explain the letters aside) starts each of its groups (split by ';') with a letter
      L C D H R P O F and names at least one record id of the registry (registry/results/*.jsonl, old map included);
   3. a mark's letter claims no more than its records: the weakest record decides (a proven record allows any letter,
@@ -35,7 +44,22 @@ PAPER = os.path.join(ROOT, "paper")
 
 STANDING = (r"proven in Lean|in Lean|proven|Lean|computed exactly|computed in digits|computed, in digits|computed|"
             r"by hand|a reading|put in|open")
-TYPED = re.compile(r"\(\s*(" + STANDING + r")\s*(?=[);,:]|\\mk(?![A-Za-z]))")
+# the three shapes of a typed standing (target 1)
+TYPED = re.compile(r"\(\s*(?:" + STANDING + r")\b", re.I)                                    # a. a parenthesis
+CELL = re.compile(r"&\s*(?:" + STANDING + r")\s*(?=\\mk(?![A-Za-z])|\\\\|&|;)", re.I)              # b. a table cell
+LEAD = re.compile(r"(?:^|(?<=[.;:])\s+|(?<=\\item)\s+|(?<=\})\s*|(?<=\{)\s*)"                         # c. a lead and a colon
+                  r"((?:proved in Lean|proven in Lean|in Lean|Lean|computed exactly|computed in digits|computed|"
+                  r"by hand|a reading|proven|proved)\b[^.:\n{}]{0,40}):", re.I)
+# Words defined in the legends, not standings: (file, the text the typed word opens).
+DEFINITIONS: tuple[tuple[str, str], ...] = (
+    ("paper/book/how-it-is-built.tex", "(a reading of a mathematical object as a physical one)"),
+    ("paper/article/6-put-in-and-not-reached.tex", "(a reading of a mathematical object as a"),
+    ("paper/book/negative-results/negative-results.tex", "(computed and further off)"),
+    ("paper/article/6-put-in-and-not-reached.tex", "(computed and"),
+    ("paper/site-words.tex", "(computed − measured, MeV)"),
+)
+COORDINATOR = ("paper/note.tex", "paper/letter/", "paper/article/", "paper/book.tex", "paper/book/three-sides.tex",
+               "paper/book/front.tex")
 LETTERS = "LCDHRPOF"
 ID = re.compile(r"(?<![A-Za-z-])[A-Z]{2,4}-(?:NEW-)?\d+\b")
 
@@ -156,12 +180,18 @@ def _listed(rel: str, lead: str) -> bool:
 
 
 def typed_standings() -> list[str]:
+    """Every typed standing (target 1), in its three shapes, the definitions of the legends aside."""
     out = []
     for f in sources():
         rel = os.path.relpath(f, ROOT)
         for n, ln in enumerate(_text(f).split("\n"), 1):
-            for m in TYPED.finditer(ln):
-                out.append(f"{rel}:{n}: {ln[m.start():m.start() + 60]}")
+            hits = [(m.start(), "paren") for m in TYPED.finditer(ln)]
+            hits += [(m.start(), "cell") for m in CELL.finditer(ln)]
+            hits += [(m.start(1), "lead") for m in LEAD.finditer(ln)]
+            for at, shape in sorted(hits):
+                if any(rel == df and ln.startswith(dt, at) for df, dt in DEFINITIONS):
+                    continue
+                out.append(f"{rel}:{n}: {shape}: {ln[at:at + 60]}")
     return out
 
 
@@ -206,9 +236,19 @@ def _say(bad: list[str]) -> str:
 
 
 def test_no_standing_typed_in_parentheses() -> None:
-    """Target 1: a claim's standing is said by its mark only, never typed in parentheses."""
+    """Target 1: a claim's standing is said by its mark only, never typed: in a parenthesis, a table cell or a lead."""
     bad = typed_standings()
-    assert not bad, "standings typed in parentheses, " + _say(bad)
+    theirs = [b for b in bad if b.startswith(COORDINATOR)]
+    ours = [b for b in bad if not b.startswith(COORDINATOR)]
+    assert not bad, (f"standings typed, {len(bad)}: in the note, the letter, the article and the front ({len(theirs)}):"
+                     + "".join("\n  " + b for b in theirs) + f"\nin the book and the rest ({len(ours)}):"
+                     + "".join("\n  " + b for b in ours[:60]) + ("\n  ..." if len(ours) > 60 else ""))
+
+
+def test_the_definitions_list_is_current() -> None:
+    """Every entry of DEFINITIONS still opens a typed word in its file: the allow-list holds no dead places."""
+    dead = [f"{f}: {t!r}" for f, t in DEFINITIONS if t not in _text(os.path.join(ROOT, f))]
+    assert not dead, "DEFINITIONS entries no longer in their files: " + "; ".join(dead)
 
 
 def test_every_mark_has_a_letter_and_a_record() -> None:

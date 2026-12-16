@@ -55,7 +55,7 @@ from physics.modem import links
 RANK = len(I8)
 N_ROOTS = len(ROOTS)
 CARTAN_INDEX: tuple[int, ...] = tuple(range(N_ROOTS, N_ROOTS + RANK))
-FORCE_NAMES = ("gluon", "W", "X", "ring")   # the names of the force and ring roots (physics.particles)
+FORCE_KINDS = ((0, 2, 0), (0, 0, 2), (0, 1, 1), (0, 0, 0))   # the force and ring roots' kinds (physics.particles.KINDS)
 Element = dict  # {basis index: whole coefficient}
 
 
@@ -211,7 +211,7 @@ def half_whole_class_sizes() -> dict[int, int]:
 
 
 def family_roots() -> frozenset:
-    return frozenset(b for b in ROOTS if b.name not in FORCE_NAMES)
+    return frozenset(b for b in ROOTS if b.particle.kind not in FORCE_KINDS)
 
 
 def best_family_mismatch() -> int:

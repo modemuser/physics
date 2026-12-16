@@ -18,10 +18,13 @@ def test_nucleus_labels_name_the_machines_outputs() -> None:
 
 
 def test_the_deuteron_grain_is_a_body() -> None:
-    """the deuteron's grain is one root, the place, and arrives through the screen as a body (CRY-NEW-188)"""
-    k, l = S.deuterons()[0]
-    assert L.DEUTERON_GRAIN(k, l) == S.place(k, l)
-    assert {L.DEUTERON_GRAIN.arrives_as(k, l) for k, l in S.deuterons()} == {"body"}
+    """the nucleus picture's place (a proton slot's root plus a neutron slot's, CRY-NEW-188) is one root and arrives
+    through the screen as a body; the dictionary names that root by its field, e^c, and the deuteron by its layer: two
+    nucleons, a proton and a neutron (run 2736)"""
+    from physics.modem import screen
+    assert {screen.arrives_as(S.place(k, l))["form"] for k, l in S.deuterons()} == {"body"}
+    assert {L.name(S.place(k, l)) for k, l in S.deuterons()} == {"e^c"}
+    assert sorted(n.name for n in L.nucleus("deuteron").nucleons) == ["neutron", "proton"]
 
 
 def test_readings_are_the_measured_reals() -> None:

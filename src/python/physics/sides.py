@@ -2,11 +2,14 @@
 
     math         physics.e8, physics.counts,         the diagrams, roots and lattices; the counts computed from them;
                  physics.alphabet                    the durations and the shares; reads nothing of physics but math
-    machine      physics.machine, physics.particles  E8 ticking, and the names of its roots
+    machine      physics.machine, physics.particles  E8 ticking, and its roots' kinds (no names: run 2736)
     modem        physics.modem, physics.stack        what stands at E9 between the counted and the measured
     space-time   physics.spacetime                   the complement at E12; takes the tick through the modem
     observer     physics.observer                    sees the modem's screen only
     universe     physics.universe                    holds the machine, the modem and the observers
+    dictionary   physics.labels                      the observer's names on the machine's roots, in layers (run 2736):
+                                                     reads every side; the observer and the universe may read it,
+                                                     the machine and the modem never
     application  everything else                     physics computed on top of the sides (atoms, nuclei, light,
                                                      quantum, thermo, molecules, pipeline, labels, blanks,
                                                      particles.masses): may read any side; no side reads it
@@ -28,6 +31,11 @@ SIDES: dict[str, str] = {
     "physics.units": "math",                         # the four axes, the constants as roots, exact definitions                       # the four durations and the shares: whole numbers and fractions
     "physics.machine": "machine",
     "physics.particles": "machine",
+    "physics.labels": "dictionary",                  # the names, in layers (run 2736)
+    "physics.particles.copies": "application",       # reading B, the copies' frame: the observer's (run 2406)
+    "physics.particles.hadrons": "application",      # hadrons from named quarks: the dictionary's layer 2 reads it
+    "physics.particles.kinematics": "application",   # the PDG's quark and electron set beside the roots
+    "physics.particles.vertices": "application",     # the corners set beside the Standard Model's rows by name
     "physics.particles.masses": "application",       # masses are read through the modem (modem.modulation)
     "physics.particles.pdg_views": "application",     # the PDG comparisons read the modem, the families' phase and the nucleons
     "physics.particles.quark_angle": "application",   # Koide angles of the measured triples, run to one scale through the modem
@@ -78,8 +86,8 @@ ALLOWED: dict[str, set[str]] = {
     "machine": {"math", "machine"},
     "modem": {"math", "machine", "modem", "space-time"},
     "space-time": {"math", "space-time", "modem"},
-    "observer": {"math", "space-time", "modem", "observer"},
-    "universe": {"math", "machine", "modem", "space-time", "observer"},
+    "observer": {"math", "space-time", "modem", "observer", "dictionary"},
+    "universe": {"math", "machine", "modem", "space-time", "observer", "dictionary"},
 }
 
 DEBTS: dict[tuple[str, str], str] = {
@@ -88,7 +96,8 @@ DEBTS: dict[tuple[str, str], str] = {
     ("physics.e8.icosian", "physics.machine.tick"): "clocks_of_five compares the tick with the hub-less turn",
     ("physics.e8.icosian", "physics.modem.screen"): "phi_matrix uses the screen's projection P5_plus",
     ("physics.machine.holons", "physics.modem.screen"): "the holon net projects onto the screen's window",
-    ("physics.modem.modem", "physics.nuclei.seesaws"): "the modem names nucleons and leptons by slot through the seesaws",
+    ("physics.particles", "physics.labels"): "Particle.name and particles.of: the application modules read a root's name "
+                                             "off the machine's Particle; the names are the dictionary's (run 2736)",
 }
 
 _HERE = os.path.dirname(os.path.abspath(__file__))

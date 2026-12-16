@@ -15,6 +15,9 @@ from physics.alphabet import DALETH
 from physics.e8 import ROOTS, THETA, Root
 from physics.modem import angular_momentum as AM
 from physics.modem import walk_spin as WS
+from physics import labels
+
+FORCE_NAMES = {labels.KIND_NAMES[k] for k in AM.FORCE_KINDS}
 
 
 # ---- 1. the sixteen-component pair step (run 2186, CRY-1975) -------------------------------------------------------
@@ -138,7 +141,7 @@ def test_the_theta_doublets_are_not_the_families() -> None:
                                                 "e": 1, "e^c": 1})
     assert len(d & fam) == 92 and len(d ^ fam) == 128 and AM.best_family_mismatch() == 88
     pairs = WS.theta_partner_names()
-    both = sum(n for (x, y), n in pairs.items() if x not in AM.FORCE_NAMES and y not in AM.FORCE_NAMES)
+    both = sum(n for (x, y), n in pairs.items() if x not in FORCE_NAMES and y not in FORCE_NAMES)
     assert sum(pairs.values()) == 56 and both == 36
 
 

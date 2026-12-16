@@ -7,9 +7,11 @@ turning five: its weight is where on the ring a root sits (a place for a 10, a p
 A root's label is two integer 5-vectors, `force` and `ring`, each the weight with the smallest whole entries (sum s in
 -2..2: 10 has s = 2, 5b s = -1, ...). From them, linearly:
     Y  = -(1/3)(w0 + w1 + w2) + (1/2)(w3 + w4),   T3 = (w4 - w3)/2,   Q = T3 + Y,   drift f = -6 Y (observer, run 2309).
-Names (left-handed fields and their conjugates): Q, u^c, e^c (in the 10); d^c, L (in the 5b); Qbar, u, e (10b);
-d, Lbar (5); gluon, W, X (force roots); ring (ring roots). The one label set of the package since 12 Dec (the older two
-labellings, SO(10) x SU(4) copies and the tick-frame kinds, are retired).
+A root's kind is the machine's own: (s, nc, nw), the weight's sum and its spread over the colour and the weak slots
+(fourteen kinds: six of the 10 and 10b, four of the 5 and 5b, three of the force roots, the ring). The machine names
+nothing (16 Dec, run 2736): the observer's names of the kinds (Q, u^c, e^c, d^c, L, their conjugates, gluon, W, X,
+ring) are entries of the dictionary (physics.labels), and Particle.name reads them there (a debt listed in sides.DEBTS:
+the application modules read a root's name off the Particle).
 """
 from __future__ import annotations
 
@@ -31,8 +33,15 @@ def _y(root: Root, cs: tuple[tuple[int, ...], ...]) -> list[Fraction]:
     return [Fraction(inner(root, c), 5) for c in cs]
 
 COLOUR, WEAK = (0, 1, 2), (3, 4)
-CONJUGATE = {"Q": "Qbar", "u^c": "u", "e^c": "e", "d^c": "d", "L": "Lbar"}
-CONJUGATE.update({v: k for k, v in list(CONJUGATE.items())})
+Kind = tuple[int, int, int]
+# the machine's kinds (s, nc, nw): the weight's sum, its colour spread, its weak spread
+KIND_10_MIXED, KIND_10_COLOUR, KIND_10_WEAK = (2, 1, 1), (2, 2, 0), (2, 0, 2)
+KIND_10B_MIXED, KIND_10B_COLOUR, KIND_10B_WEAK = (-2, 1, 1), (-2, 2, 0), (-2, 0, 2)
+KIND_5B_COLOUR, KIND_5B_WEAK, KIND_5_COLOUR, KIND_5_WEAK = (-1, 1, 0), (-1, 0, 1), (1, 1, 0), (1, 0, 1)
+KIND_GAUGE_COLOUR, KIND_GAUGE_WEAK, KIND_GAUGE_MIXED, KIND_RING = (0, 2, 0), (0, 0, 2), (0, 1, 1), (0, 0, 0)
+KINDS: tuple[Kind, ...] = (KIND_10_MIXED, KIND_10_COLOUR, KIND_10_WEAK, KIND_5B_COLOUR, KIND_5B_WEAK,
+                           KIND_10B_MIXED, KIND_10B_COLOUR, KIND_10B_WEAK, KIND_5_COLOUR, KIND_5_WEAK,
+                           KIND_GAUGE_COLOUR, KIND_GAUGE_WEAK, KIND_GAUGE_MIXED, KIND_RING)
 _Y = (Fraction(-1, 3),) * 3 + (Fraction(1, 2),) * 2
 
 
@@ -46,20 +55,9 @@ def _weight(y: list[Fraction]) -> tuple[int, ...]:
     raise ValueError(f"not a weight: {y}")
 
 
-def _name(w: tuple[int, ...], ring: tuple[int, ...]) -> str:
-    s = sum(w)
-    nc, nw = sum(abs(w[i]) for i in COLOUR), sum(abs(w[i]) for i in WEAK)
-    if s == 2:
-        return {(1, 1): "Q", (2, 0): "u^c", (0, 2): "e^c"}[(nc, nw)]
-    if s == -2:
-        return {(1, 1): "Qbar", (2, 0): "u", (0, 2): "e"}[(nc, nw)]
-    if s == -1:
-        return "d^c" if nc else "L"
-    if s == 1:
-        return "d" if nc else "Lbar"
-    if any(w):
-        return "gluon" if nw == 0 else "W" if nc == 0 else "X"
-    return "ring"
+def _kind(w: tuple[int, ...]) -> Kind:
+    """(s, nc, nw): the weight's sum, and how far it spreads over the colour slots and over the weak slots"""
+    return (sum(w), sum(abs(w[i]) for i in COLOUR), sum(abs(w[i]) for i in WEAK))
 
 
 @dataclass(frozen=True)
@@ -67,7 +65,23 @@ class Particle:
     root: Root
     force: tuple[int, ...]     # SU(5) weight: colour slots 0..2, weak slots 3..4
     ring: tuple[int, ...]      # weight on the ring of five
-    name: str
+
+    @property
+    def kind(self) -> Kind:
+        """the machine's kind (s, nc, nw) of the root (no name: the dictionary names the kinds)"""
+        return _kind(self.force)
+
+    @property
+    def name(self) -> str:
+        """the observer's name of the root's kind, read from the dictionary (a debt: sides.DEBTS)"""
+        from physics import labels
+        return labels.KIND_NAMES[self.kind]
+
+    @property
+    def triality(self) -> int:
+        """sum of the colour weight mod 3, written in -1..1: +1 on the colour triplets' class, -1 on the other"""
+        t = sum(self.force[i] for i in COLOUR) % 3
+        return t - 3 if t > 1 else t
 
     @property
     def Y(self) -> Fraction:
@@ -115,36 +129,48 @@ class Particle:
 @lru_cache(maxsize=None)
 def particle(root: Root) -> Particle:
     f, r = _weight(_y(root, CS5)), _weight(_y(root, CSB5))
-    return Particle(tuple(root), f, r, _name(f, r))
+    return Particle(tuple(root), f, r)
 
 
 def all_particles() -> list[Particle]:
     return [particle(r) for r in ROOTS]
 
 
+def with_kind(kind: Kind, places: tuple[int, ...] | None = None) -> list[Particle]:
+    """All roots of a kind, optionally on given ring places."""
+    return [p for p in all_particles() if p.kind == kind and (places is None or p.places == tuple(places))]
+
+
 def of(name: str, places: tuple[int, ...] | None = None) -> list[Particle]:
-    """All roots of a name, optionally on given ring places."""
-    return [p for p in all_particles() if p.name == name and (places is None or p.places == tuple(places))]
+    """All roots the dictionary gives a name (the observer's lookup, kept here for the application modules; the
+    machine's own modules use with_kind)."""
+    from physics import labels
+    return with_kind(labels.kind_of_name(name), places)
 
 
 # -- B - L: a Cartan charge once a ring place k0 is set aside (run 2320) ----------------------------------------------
 # One family j != k0 is Q(j), u^c(j), e^c(j), d^c({j, k0}), L({j, k0}) (run 2180's sixteens, convention C1). On these
-# four families B - L (Q 1/3, u^c and d^c -1/3, L -1, e^c +1, conjugates opposite) is linear in the root: a Cartan
-# direction, so every bracket keeps it. B and L separately are not (the X roots carry B - L = +-2/3 and change B).
+# four families B - L = (4Y - X)/5 (SO(10)'s 16 under SU(5) x U(1)_X, Fritzsch and Minkowski 1975: X = -1 on the 10,
+# 3 on the 5b, conjugates opposite) is linear in the root: a Cartan direction, so every bracket keeps it. B and L
+# separately are not (the X roots carry B - L = +-2/3 and change B).
 
 def in_family(p: Particle, k0: int = 0) -> bool:
     """A root of one of the four families that leave out ring place k0."""
     return p.hand != 0 and ((len(p.places) == 1 and p.places != (k0,)) or (len(p.places) == 2 and k0 in p.places))
 
 
-_BL = {"Q": Fraction(1, 3), "u^c": Fraction(-1, 3), "d^c": Fraction(-1, 3), "L": Fraction(-1), "e^c": Fraction(1)}
+_X = {2: -1, -1: 3, -2: 1, 1: -3}          # U(1)_X of SO(10) > SU(5) x U(1) on the 10, 5b and their conjugates
+
+
+def _bl_on_family(p: Particle) -> Fraction:
+    return (4 * p.Y - _X[sum(p.force)]) / 5
 
 
 @lru_cache(maxsize=None)
 def _bl_direction(k0: int) -> tuple[Fraction, ...]:
     import numpy as np
     fam = [p for p in all_particles() if in_family(p, k0)]
-    want = [_BL[p.name] if p.name in _BL else -_BL[CONJUGATE[p.name]] for p in fam]
+    want = [_bl_on_family(p) for p in fam]
     A = np.array([p.root for p in fam], dtype=float)
     lam = np.linalg.lstsq(A, np.array([float(w) for w in want]), rcond=None)[0]
     exact = tuple(Fraction(float(x)).limit_denominator(60) for x in lam)

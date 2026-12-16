@@ -149,7 +149,7 @@ def root_map(M: NDArray[np.int64]) -> NDArray[np.int64]:
 def kept_labels(M: NDArray[np.int64]) -> dict[str, int]:
     """How many roots keep their name, and their hypercharge, under M."""
     pm, ps = root_map(M), P.all_particles()
-    return {"names": sum(ps[i].name == ps[j].name for i, j in enumerate(pm)),
+    return {"names": sum(ps[i].kind == ps[j].kind for i, j in enumerate(pm)),
             "hypercharge": sum(ps[i].Y == ps[j].Y for i, j in enumerate(pm))}
 
 
@@ -175,7 +175,7 @@ def next_family_steps(M: NDArray[np.int64], families: tuple[int, ...] = (1, 2, 3
     nxt = {j: families[(i + 1) % len(families)] for i, j in enumerate(families)}
     for i, j in enumerate(root_map(M)):
         g = _generation(ps[i])
-        if g in nxt and ps[j].name == ps[i].name and _generation(ps[j]) == nxt[g]:
+        if g in nxt and ps[j].kind == ps[i].kind and _generation(ps[j]) == nxt[g]:
             out[ps[i].name] += 1
     return dict(out)
 
@@ -205,11 +205,11 @@ def hour_frame() -> tuple[tuple[Root, ...], tuple[Root, ...], tuple[Root, ...], 
     which the twelve roots orthogonal to both fall: right = e^c, e on places 0, 4 with the ring root between them,
     weak = W, L, Lbar on places 0, 4."""
     ps = P.all_particles()
-    colour = [p.root for p in ps if p.name == "gluon"]
-    family = [p.root for p in ps if p.name == "ring" and set(p.places) <= {1, 2, 3}]
+    colour = [p.root for p in ps if p.kind == P.KIND_GAUGE_COLOUR]
+    family = [p.root for p in ps if p.kind == P.KIND_RING and set(p.places) <= {1, 2, 3}]
     rest = [r for r in ROOTS if all(inner(r, x) == 0 for x in colour + family)]
     parts = _a2_components(rest)
-    weak = next(s for s in parts if any(P.particle(r).name == "W" for r in s))
+    weak = next(s for s in parts if any(P.particle(r).kind == P.KIND_GAUGE_WEAK for r in s))
     right = next(s for s in parts if s is not weak)
     return freeze((colour, family, right, weak))
 

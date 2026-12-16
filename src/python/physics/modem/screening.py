@@ -222,24 +222,27 @@ def photon_charge(p) -> "Fraction":
     return p.charge
 
 
+_COLOUR, _WEAK = (0, 2, 0), (0, 0, 2)       # the gauge roots' kinds (physics.particles.KIND_GAUGE_COLOUR, _WEAK)
+
+
 def colour_t3(p) -> "Fraction":
     """the colour generator T3c = (w0 - w1)/2 on a root's force weight"""
     from fractions import Fraction
     return Fraction(p.force[0] - p.force[1], 2)
 
 
-def gauge_root_trace(name: str, generator) -> "Fraction":
-    """sum over E8's roots of that name (gluon, W, X) of the generator squared"""
+def gauge_root_trace(kind: tuple[int, int, int], generator) -> "Fraction":
+    """sum over E8's roots of that kind (physics.particles: KIND_GAUGE_COLOUR, _WEAK, _MIXED) of the generator squared"""
     from fractions import Fraction
     from physics import particles
-    return sum((generator(p) ** 2 for p in particles.of(name)), Fraction(0))
+    return sum((generator(p) ** 2 for p in particles.with_kind(kind)), Fraction(0))
 
 
 def w_weight() -> "Fraction":
     """the W pair's screening weight in units of a Dirac pair's 4/3: its roots (spin 1) and the Goldstones they eat
     (one complex scalar per pair of roots, spin 0)"""
     from fractions import Fraction
-    t = gauge_root_trace("W", photon_charge)
+    t = gauge_root_trace(_WEAK, photon_charge)
     return (spin_weight(2) * t + spin_weight(0) * t / 2) / Fraction(4, 3)
 
 
@@ -247,11 +250,11 @@ def w_matching() -> "Fraction":
     """the W's matching constant when it decouples: (1/12) Tr Q^2 over its roots"""
     from physics import config
     _, m = config.get("spin_screening_law")
-    return m * gauge_root_trace("W", photon_charge)
+    return m * gauge_root_trace(_WEAK, photon_charge)
 
 
 @lru_cache(maxsize=None)
 def strong_b0_from_roots(n_f: int) -> "Fraction":
     """b0 = -(c(1) Tr_gluon T3c^2 + n_f x 2 Weyl x c(1/2) x 1/2): 11 - (2/3) n_f"""
     from fractions import Fraction
-    return -(spin_weight(2) * gauge_root_trace("gluon", colour_t3) + n_f * 2 * spin_weight(1) * Fraction(1, 2))
+    return -(spin_weight(2) * gauge_root_trace(_COLOUR, colour_t3) + n_f * 2 * spin_weight(1) * Fraction(1, 2))

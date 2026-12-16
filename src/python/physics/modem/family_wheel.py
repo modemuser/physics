@@ -45,6 +45,7 @@ import numpy as np
 import sympy as sp
 
 from physics import alphabet, counts
+from physics import particles as P
 from physics.cache import freeze
 from physics.e8 import THETA, Root
 from physics.machine import trinification as TR
@@ -54,8 +55,8 @@ from physics.modem import families_from_the_side as FS
 from physics.data import pdg as PM
 
 GRAM = TR.GRAM
-LEFT_KINDS: tuple[str, ...] = ("Q", "u^c", "e^c", "d^c", "L")
-COLOURED: tuple[str, ...] = ("Q", "u^c", "d^c")
+LEFT_KINDS: tuple[P.Kind, ...] = (P.KIND_10_MIXED, P.KIND_10_COLOUR, P.KIND_10_WEAK, P.KIND_5B_COLOUR, P.KIND_5B_WEAK)
+COLOURED: tuple[P.Kind, ...] = (P.KIND_10_MIXED, P.KIND_10_COLOUR, P.KIND_5B_COLOUR)
 FAMILIES: tuple[int, ...] = tuple(range(1, counts.FAMILIES + 1))
 SIDE_AXES: tuple[str, ...] = ("screen theta", "window theta")
 SECTORS: dict[str, tuple[str, str, str]] = {"charged leptons": ("S003", "S004", "S035"),

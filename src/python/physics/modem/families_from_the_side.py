@@ -201,13 +201,13 @@ def tick_commuting_quad_permutations() -> dict[tuple[int, ...], int]:
 def place_cycle() -> tuple[int, ...]:
     """The ring places in the order w carries them, from place 0 (read on the e^c roots, one at each place)."""
     w = T.tick()
-    r = next(p.root for p in P.all_particles() if p.name == "e^c" and p.places == (0,))
+    r = next(p.root for p in P.with_kind(P.KIND_10_WEAK) if p.places == (0,))
     out = [0]
     x = np.array(r)
     while True:
         x = w @ x
         p = P.particle(Root(tuple(int(v) for v in x)))
-        assert p.name == "e^c" and len(p.places) == 1
+        assert p.kind == P.KIND_10_WEAK and len(p.places) == 1
         if p.places[0] == 0:
             return tuple(out)
         out.append(p.places[0])
@@ -285,7 +285,7 @@ def colour_weights() -> dict[int, tuple[Fraction, ...]]:
     """c -> the projection onto the colour plane shared by the Q roots of colour slot c: the colour 3's weights."""
     Pc = TR.projector(TR.quad_part("colour"))
     out: dict[int, set] = {}
-    for p in P.of("Q"):
+    for p in P.with_kind(P.KIND_10_MIXED):
         (c,) = [i for i, v in enumerate(p.colour) if v]
         out.setdefault(c, set()).add(tuple(Fraction(str(x)) for x in Pc * sp.Matrix(p.root)))
     assert all(len(s) == 1 for s in out.values())
@@ -308,7 +308,7 @@ def side_lengths() -> dict[tuple[int, int], dict[str, Fraction | sp.Expr]]:
     squared lengths on each plane."""
     out = {}
     for p in P.all_particles():
-        if p.name == "ring" and set(p.places) <= {1, 2, 3} and p.ring[min(p.places)] > 0:
+        if p.kind == P.KIND_RING and set(p.places) <= {1, 2, 3} and p.ring[min(p.places)] > 0:
             out[p.places] = piece_norms(p.root)
     return dict(sorted(out.items()))
 
@@ -343,16 +343,16 @@ def tick_commuting_quad_symmetries() -> list[NDArray[np.int64]]:
     return [g for perm in TR.permutations_of_the_quad() for g in TR.quad_symmetries(perm, commuting_with=w)]
 
 
-def family_roots(j: int, names: Sequence[str]) -> list[P.Particle]:
-    """The left roots of family j with these names: at place j, or on the pair {0, j}."""
-    return [p for p in P.all_particles() if p.name in names and p.hand == 1
+def family_roots(j: int, kinds: Sequence[P.Kind]) -> list[P.Particle]:
+    """The left roots of family j of these kinds (physics.particles.KINDS): at place j, or on the pair {0, j}."""
+    return [p for p in P.all_particles() if p.kind in kinds and p.hand == 1
             and (p.places == (j,) or set(p.places) == {0, j})]
 
 
-def seesaw_multiset(j: int, names: Sequence[str]) -> list[tuple[str, int, Fraction]]:
-    """(name, E, |u|) of family j's roots through the seesaw (momentum.seesaw), sorted."""
+def seesaw_multiset(j: int, kinds: Sequence[P.Kind]) -> list[tuple[P.Kind, int, Fraction]]:
+    """(kind, E, |u|) of family j's roots through the seesaw (momentum.seesaw), sorted."""
     out = []
-    for p in family_roots(j, names):
+    for p in family_roots(j, kinds):
         h = Mm.seesaw(p.root)
-        out.append((p.name, h.B, abs(h.u)))
+        out.append((p.kind, h.B, abs(h.u)))
     return sorted(out)

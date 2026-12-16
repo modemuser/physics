@@ -38,9 +38,9 @@ def check_pauli(p: P.Particle) -> None:
         return
     n = occupation(p)
     if any(x not in (0, 1) for x in n):
-        raise AssertionError(f"Pauli: {p.name} {p.root} occupies a mode twice: {n}")
+        raise AssertionError(f"Pauli: {p.root} occupies a mode twice: {n}")
     if (-1) ** sum(n) != p.hand:
-        raise AssertionError(f"Pauli: {p.name} {p.root} has hand {p.hand} but {sum(n)} occupied modes")
+        raise AssertionError(f"Pauli: {p.root} has hand {p.hand} but {sum(n)} occupied modes")
 
 
 def colour(ps: Iterable[P.Particle]) -> tuple[int, int, int]:
@@ -62,24 +62,24 @@ def check_confined(ps: Iterable[P.Particle]) -> None:
     """Assert: a set of roots seen on the screen as one body is colourless."""
     ps = list(ps)
     if not is_colourless(ps):
-        raise AssertionError(f"confinement: {[p.name for p in ps]} carries colour {colour(ps)}")
-
-
-_BARYON = {"Q": Fraction(1, 3), "u": Fraction(1, 3), "d": Fraction(1, 3),
-           "Qbar": Fraction(-1, 3), "u^c": Fraction(-1, 3), "d^c": Fraction(-1, 3)}
+        raise AssertionError(f"confinement: {[p.root for p in ps]} carries colour {colour(ps)}")
 
 
 def baryon(ps: Iterable[P.Particle]) -> Fraction:
-    """Baryon number by name: a third for each quark (Q, u, d), minus a third for each antiquark; nothing for the
-    rest, X included (run 2419). Not a linear function of the roots: the total root does not carry it."""
-    return sum((_BARYON.get(p.name, Fraction(0)) for p in ps), Fraction(0))
+    """Baryon number by structure (run 2736; by name until then, run 2419): a third of the triality on every root with
+    a hand (the colour triplets +1/3, the anti-triplets -1/3), nothing for the rest, X included. Not a linear function
+    of the roots: the total root does not carry it."""
+    return sum((Fraction(p.triality, 3) for p in ps if p.hand), Fraction(0))
 
 
-def lepton(ps: Iterable[P.Particle], k0: int = 0) -> Fraction:
+def lepton(ps: Iterable[P.Particle], k0: int | None = None) -> Fraction:
     """Lepton number: B - (B - L), with B - L the Cartan charge of particles.b_minus_l on the four families leaving out
     the ring place k0 (run 2320). One for a lepton, minus one for an antilepton, nothing for the Higgs-like doublets
     (L roots off k0); off the families it is whatever this leaves. Not linear in the roots (B is not)."""
     ps = list(ps)
+    if k0 is None:
+        from physics import config
+        k0 = int(config.get("ring_place_set_aside"))
     return baryon(ps) - sum((P.b_minus_l(p, k0) for p in ps), Fraction(0))
 
 
@@ -90,11 +90,11 @@ def charge(ps: Iterable[P.Particle]) -> Fraction:
 def check_charge_kept(a: P.Particle, h: P.Particle, b: P.Particle) -> None:
     """Assert: a corner a -> b at a standing root h keeps the charge."""
     if a.charge + h.charge != b.charge:
-        raise AssertionError(f"charge: {a.name} + {h.name} -> {b.name} does not keep Q")
+        raise AssertionError(f"charge: {a.root} + {h.root} -> {b.root} does not keep Q")
 
 
 def check_colour_kept(a: P.Particle, h: P.Particle, b: P.Particle) -> None:
     """Assert: a corner a -> b at a standing root h keeps the colour weight, modulo (1,1,1)."""
     d = [x + y - z for x, y, z in zip(a.colour, h.colour, b.colour)]
     if not d[0] == d[1] == d[2]:
-        raise AssertionError(f"colour: {a.name} + {h.name} -> {b.name} does not keep colour")
+        raise AssertionError(f"colour: {a.root} + {h.root} -> {b.root} does not keep colour")

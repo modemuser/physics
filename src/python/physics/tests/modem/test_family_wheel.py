@@ -27,6 +27,7 @@ import sys
 import numpy as np
 import sympy as sp
 
+from physics import labels
 from physics.machine.tick import DAY
 from physics.modem import family_wheel as FW
 from physics.modem import families_from_the_side as FS
@@ -36,7 +37,7 @@ from physics.particles import quark_angle as QA
 from physics.tests.targets import expected_failure
 
 PHI = FS.golden()
-LEFT_KINDS = ("Q", "u^c", "e^c", "d^c", "L")
+LEFT_KINDS = tuple(labels.kind_of_name(n) for n in ("Q", "u^c", "e^c", "d^c", "L"))
 
 
 def _zero(x) -> bool:

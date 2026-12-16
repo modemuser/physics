@@ -273,7 +273,6 @@ def test_target_the_worlds_lights_move_at_light_speed() -> None:
 # Machine modules that still read a root's name (particles.particle(r).name), each with why: the guard fails on a new
 # one and on one paid but still listed. Names are the observer's (physics.labels); the machine runs on roots.
 NAMING_DEBTS: dict[str, str] = {
-    'reflect': "the 'reflect' meeting (world_meeting, a put-in) keeps two particles 'the particles they were' by name",
     'trinification': "groups roots by name to show the trinification's multiplets",
     'two_ticks': "finds the weak part of a cut by the name W and lists ring rows by name",
 }

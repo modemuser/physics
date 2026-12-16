@@ -77,9 +77,11 @@ def test_quarks_are_colour_triplets_gluons_an_octet_leptons_colourless() -> None
 # ---------------------------------------------------------------- chapter: the nucleus's particles
 
 def test_proton_neutron_electron_neutrino_carry_their_charges() -> None:
-    """on every slot the machine reads the proton's root as charge +1, the neutron's 0, the electron's -1 and the
-    neutrino's 0 (nuclei.seesaws)"""
-    assert labels.check_root_labels() == []
+    """the dictionary's proton (u u d) reads charge +1, its neutron (u d d) 0 (layer 2, from its quarks), its electron
+    -1 and its neutrino 0 on every root (layer 1)"""
+    assert (labels.HADRON["proton"].charge(), labels.HADRON["neutron"].charge()) == (1, 0)
+    assert {labels.reading(r).charge for r in labels.fermion_roots("e")} == {-1}
+    assert {labels.reading(r).charge for r in labels.fermion_roots("nu(e)")} == {0}
 
 
 # ---------------------------------------------------------------- a relabelling breaks the machine
@@ -106,11 +108,12 @@ def test_renaming_one_root_breaks_the_machine() -> None:
 
 
 def test_swapping_proton_and_neutron_breaks_the_machine() -> None:
-    from physics.nuclei import seesaws
-    swapped = (labels.RootLabel("proton", seesaws.neutron), labels.RootLabel("neutron", seesaws.proton))
-    assert len(labels.check_root_labels(swapped)) == 20
-    swapped = (labels.RootLabel("electron", seesaws.neutrino), labels.RootLabel("neutrino", seesaws.electron))
-    assert len(labels.check_root_labels(swapped)) == 20
+    """the proton's quarks called the neutron's (u u d read as u d d) and the electron's roots called the neutrino's:
+    the machine's charges disagree"""
+    p, n = labels.HADRON["proton"], labels.HADRON["neutron"]
+    assert labels.HadronLabel("proton", n.quarks, p.mcid).charge() != p.charge()
+    assert {labels.reading(r).charge for r in labels.fermion_roots("nu(e)")} != {labels.reading(r).charge
+                                                                                   for r in labels.fermion_roots("e")}
 
 
 def test_every_particle_has_its_antiparticle_and_the_photon_is_its_own() -> None:

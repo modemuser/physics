@@ -30,6 +30,7 @@ from typing import Any, Callable
 
 import numpy as np
 
+from physics import labels
 from physics import alphabet, e8, particles as P
 from physics.data import pdg
 from physics.machine import plate as E, tick
@@ -282,7 +283,7 @@ def test_the_labels_of_the_two_reversals() -> None:
         b = P.particle(e8.ROOTS[int(E.REVERSE_ROOT[-1][i])])
         c = P.particle(e8.ROOTS[int(E.REVERSE_ROOT[1][i])])
         assert b.name == a.name and b.Y == a.Y and b.hand == a.hand and b.T3 == -a.T3
-        assert c.name == P.CONJUGATE.get(a.name, a.name) and c.Y == -a.Y and c.hand == -a.hand and c.T3 == a.T3
+        assert c.name == labels.CONJUGATE.get(a.name, a.name) and c.Y == -a.Y and c.hand == -a.hand and c.T3 == a.T3
 
 
 # ------------------------------------------------------------------------------------------------ the half turn (Jost)

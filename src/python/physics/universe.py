@@ -62,8 +62,11 @@ class Universe:
         return self.now
 
     def prepare(self, label: str, tag: str, **data: int) -> int:
-        """The user's hand: send a body in by its name and plain data (slot, choice, apart), through the modem."""
-        return self.modem.send(label, tag, **data)
+        """The user's hand: send a body in by its name and plain data (slot, choice, apart): the dictionary turns the
+        name into roots (labels.body_roots), the modem sends the roots."""
+        from physics import labels
+        apart = data.pop("apart", 0)
+        return self.modem.send(labels.body_roots(label, **data), tag, apart=apart)
 
     def put_ins(self) -> tuple[str, ...]:
         """The put-ins this universe is built with: config's 'put in' settings used by its parts."""

@@ -38,7 +38,6 @@ from physics import e8, particles
 from physics.e8 import Root
 from physics.machine import tick
 from physics.modem import links as L
-from physics.nuclei import seesaws as S
 from physics.counts import RANK
 
 _CORNERS = ((1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1))
@@ -58,7 +57,6 @@ def _reals(v: Any) -> tuple:
     return tuple(_reals(x) for x in v) if np.ndim(v) > 1 else tuple(float(x) for x in v)
 
 
-LABELS = ("electron", "positron", "neutrino", "antineutrino", "proton", "antiproton", "neutron", "antineutron")
 
 
 class Modem:
@@ -86,21 +84,13 @@ class Modem:
         """The tick of the latest meeting marked, or None."""
         return max((m[0] for m in self.marks), default=None)
 
-    # ------------------------------------------------------------------ in: labels and data -> roots at places
-    def send(self, label: str, tag: str, slot: int = 0, choice: int = 0, apart: int = 0) -> int:
-        """Put a body into the machine by its name. `slot` picks one of the ten slots, `choice` one of the quark triples
-        of a nucleon (nuclei.seesaws.quark_triples), `apart` how many steps along the first link it starts.
-        Returns how many chronons went in. Only whole bodies: no naked quark is sent."""
-        assert label in LABELS, f"the dictionary has no {label!r}; it sends {LABELS}"
-        assert isinstance(slot, int) and isinstance(choice, int) and isinstance(apart, int)
-        k = S.all_slots()[slot]
-        base = label.removeprefix("anti")
-        if base in ("proton", "neutron"):
-            roots = list(S.quark_triples(k, base[0])[choice])
-        else:
-            roots = [{"electron": S.electron, "positron": lambda s: -Root(S.electron(s)), "neutrino": S.neutrino}[base](k)]
-        if label.startswith("anti"):
-            roots = [-Root(r) for r in roots]
+    # ------------------------------------------------------------------ in: roots and data -> roots at places
+    def send(self, roots: list[Root], tag: str, apart: int = 0) -> int:
+        """Put a body into the machine as its roots (the observer's name is turned into roots by the dictionary,
+        physics.labels.body_roots, run 2736: the modem names nothing). `apart`: how many steps along the first link it
+        starts. Returns how many chronons went in."""
+        assert isinstance(apart, int)
+        roots = [Root(r) for r in roots]
         self.places.add(roots, at=(apart, 0, 0, 0), tag=tag)
         return len(roots)
 

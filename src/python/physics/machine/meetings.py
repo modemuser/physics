@@ -194,9 +194,10 @@ def light_preimages(m: Meeting) -> list[tuple[int, int]]:
 
 @lru_cache(maxsize=1)
 def electron_roots() -> tuple[int, ...]:
-    """The five roots the package names e (physics.particles; one ring of five under the tick, all at rest, sigma 0)."""
+    """The five roots of the kind (-2, 0, 2) (the 10b's weak pair; the dictionary's e: one ring of five under the tick,
+    all at rest, sigma 0)."""
     from physics import e8, particles
-    return tuple(int(e8.INDEX[p.root]) for p in particles.of('e'))
+    return tuple(int(e8.INDEX[p.root]) for p in particles.with_kind(particles.KIND_10B_WEAK))
 
 
 def move(a: int, start: int = 0) -> NDArray[np.int64]:

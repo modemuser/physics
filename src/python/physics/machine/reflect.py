@@ -86,9 +86,9 @@ def pair_orbits() -> tuple[tuple[Root, Root, int], ...]:
 @lru_cache(maxsize=None)
 def elastic(a: Root, b: Root) -> tuple[tuple[Root, Root, Root], ...]:
     """The hand-overs after which the light and the body are the same particles they were."""
-    na, nb = P.particle(a).name, P.particle(b).name
+    na, nb = P.particle(a).kind, P.particle(b).kind
     return tuple((h, a2, b2) for h, a2, b2 in hand_overs(a, b)
-                 if P.particle(a2).name == na and P.particle(b2).name == nb)
+                 if P.particle(a2).kind == na and P.particle(b2).kind == nb)
 
 
 def turn(a: Root, a2: Root) -> str:

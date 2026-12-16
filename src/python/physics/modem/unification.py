@@ -29,7 +29,7 @@ from physics.modem import screening as SC, tick_laws
 
 BORROWED_LAWS: tuple[str, ...] = ("one_loop_running", "proton_lifetime_dim6")
 
-LIGHT_GAUGE = ("gluon", "W")          # the X roots are heavy: they sit at the meeting, if anywhere
+LIGHT_GAUGE = (particles.KIND_GAUGE_COLOUR, particles.KIND_GAUGE_WEAK)   # the X roots are heavy: they sit at the meeting
 
 
 def hypercharge_normalisation() -> Fraction:
@@ -52,13 +52,13 @@ def family(j: int, k0: int = 0) -> list:
 
 def higgs_doublet(places: tuple[int, int] = (3, 4)) -> list:
     """the Higgs as the two L-shaped roots on a pair of ring places (both other than k0): one complex doublet"""
-    return particles.of("L", places)
+    return particles.with_kind(particles.KIND_5B_WEAK, places)
 
 
 def coefficients(families: tuple[int, ...] = (1, 2, 3), higgs_places: tuple[int, int] = (3, 4),
                  k0: int = 0) -> tuple[Fraction, Fraction, Fraction]:
     """(b_1, b_2, b_3) = sum c(s) Tr G_i^2 over the light gauge roots, the families' Weyl roots and the Higgs pair"""
-    gauge = [p for n in LIGHT_GAUGE for p in particles.of(n)]
+    gauge = [p for k in LIGHT_GAUGE for p in particles.with_kind(k)]
     weyl = [p for j in families for p in family(j, k0)]
     scalar = higgs_doublet(higgs_places)
     out = []

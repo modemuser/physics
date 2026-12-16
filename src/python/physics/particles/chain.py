@@ -14,7 +14,7 @@ from functools import lru_cache
 from typing import Any
 
 from physics.e8 import ROOTS, Root, inner, neg
-from physics.particles import of, particle
+from physics.particles import KIND_10_WEAK, KIND_5B_WEAK, particle, with_kind
 from physics.machine.tick import DAY, bits
 
 ROOTSET = frozenset(ROOTS)
@@ -77,8 +77,8 @@ def kinds(path: tuple[Root, ...]) -> tuple[str, ...]:
 def electrons() -> list[tuple[Any, Root, Root]]:
     """(places, left electron, right partner e^c) pairs: every left electron (L, charge -1) with every e^c, the
     generation left as the pair of ring places (physics.particles)."""
-    left = [p for p in of("L") if p.charge == -1]
-    right = of("e^c")
+    left = [p for p in with_kind(KIND_5B_WEAK) if p.charge == -1]
+    right = with_kind(KIND_10_WEAK)
     return [((str(a.places), str(b.places)), a.root, b.root) for a in left for b in right]
 
 

@@ -192,6 +192,14 @@ def _make_defaults() -> dict[str, Setting]:
             used_by=("machine.plate.Plate", "machine.world.World", "modem.places.Places"),
         ),
         Setting(
+            name="ring_place_set_aside",
+            value=0,
+            meaning="The ring place k0 the families leave out (convention C1, runs 2180, 2320; the dictionary since run 2736): family j is Q(j), u^c(j), e^c(j), d^c({j, k0}), L({j, k0}); the L roots on pairs without k0 are the Higgs doublets; reading A's generations are the places after k0 in the order the tick carries them (0 -> 1 -> 2 -> 3 -> 4). Every k0 gives the same counts; which one is a choice hidden in code until now",
+            kind="put in",
+            used_by=("labels", "particles.b_minus_l", "particles.invariants.lepton"),
+            to_find="A structure of E8, the tick or the screen that singles out one place of the ring of five (none found: the tick turns the five places into each other)",
+        ),
+        Setting(
             name="link_order",
             value="forward then mirror",
             meaning="Which of the four null links the modem lays tick t's bit on (modem.links; the machine sends bits only, run 2435): 0 1 2 3 1 0 3 2, the forward order then its mirror (since run 2436; 't mod 4', as on the plate, run 2416, until then). Among all orders of period dividing 8, nothing faster than light forces every link to take as many even ticks as odd (else weak isospin reaches space and roots move faster than light), and no link preferred forces equal shares: then every lone root moves along time only, c_j = f a year. Which of the 576 such orders is still put in; over a year they agree (run 2435)",
@@ -1317,6 +1325,7 @@ def _prices() -> dict[str, NumberClass]:
                                             + 3 / 4 * _zeta(3),
                                             "197/144 + zeta(2)/2 - 3 zeta(2) ln2 + (3/4) zeta(3)"),
         "hydrogen_scale": NumberClass("switch"),
+        "ring_place_set_aside": NumberClass("whole", 0, "0: one of the ring's five places"),
         **{n: NumberClass("switch") for n in ("body_reads_own_field", "moving_source_reading", "lens_plane", "link_order", "world_meeting", "meeting_rules", "modem_placement", "net_potential", "coulomb_attraction", "jaynes_1s_target", "place_order",
                                                "observer_directions_continuous", "walk_turn_in_clock",
                                                "turn_inside_each_possibility", "tick_element", "one_i", "echo_surface", "echo_reflectivity", "spinning_exterior",

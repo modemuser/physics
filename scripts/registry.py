@@ -283,7 +283,9 @@ def find(words, limit=25):
     out.sort(key=lambda x: (x[0], x[1], x[2]), reverse=True)
     print(f'{len(out)} records hold at least half of: {", ".join(ws)}')
     for hit, _date, _idx, r in out[:limit]:
-        src = ' '.join(r.get('lean', [])[:3] + [f'run {n}' for n in r.get('runs', [])[:4]])
+        lean, runs = r.get('lean') or [], r.get('runs') or []
+        lean, runs = ([lean] if isinstance(lean, str) else list(lean)), ([runs] if isinstance(runs, (str, int)) else list(runs))
+        src = ' '.join(lean[:3] + [f'run {n}' for n in runs[:4]])
         print(f"  [{hit}/{len(ws)}] {r['id']} {MARK.get(r['status'], '?')} {r['status']}: {r['title']}. {r['statement']}" + (f"  ({src})" if src else '') + (f"  OPEN: {r['open']}" if r.get('open') else ''))
 def next_id(rope):
     code = dict((b, a) for a, b, _ in ALL_ROPES).get(rope) or rope.upper()

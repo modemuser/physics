@@ -40,6 +40,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from physics import e8
+from physics.e8.bracket import clock_index
 from physics.cache import freeze
 from physics.counts import DAY, RANK, ROOT_COUNT
 from physics.machine import meetings as M, plate as E
@@ -316,7 +317,7 @@ def _frequency_projectors() -> Mapping[Fraction, NDArray[np.float64]]:
     inv = np.linalg.inv(vecs)
     out: dict[Fraction, NDArray[np.float64]] = {}
     for k, lam in enumerate(vals):
-        m = int(round(np.angle(lam) / (2 * np.pi) * DAY)) % DAY
+        m = clock_index(complex(lam), DAY)
         nu = Fraction(min(m, DAY - m), DAY)
         out[nu] = out.get(nu, np.zeros((RANK, RANK))) + np.real(np.outer(vecs[:, k], inv[k, :]))
     return freeze(out)

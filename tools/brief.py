@@ -54,12 +54,19 @@ def _search(python: str, scripts: Path, script: str, words: list[str]) -> list[s
 
 
 def search_section(word_sets: list[list[str]]) -> str:
+    """Both registries: this repository's (the records since the move, first) and the private tree's (the older map)."""
+    trees = [(sys.executable, ROOT / "scripts", "this repository's registry")]
     python, scripts, which = _registry()
-    out = ["## Search done", "", f"Searched with: {which}, two scripts, {len(word_sets)} sets of words.", ""]
-    for words in word_sets:
-        for script in ("registry.py", "seen.py"):
-            call = f"{script} find {' '.join(words)}" if script == "registry.py" else f"{script} {' '.join(words)}"
-            out += [f"{call}:", *_search(python, scripts, script, words), ""]
+    if scripts != ROOT / "scripts":
+        trees.append((python, scripts, which))
+    out = ["## Search done", "", f"Searched with: {' and '.join(t[2] for t in trees)}, two scripts, {len(word_sets)} sets of words.", ""]
+    for py, sc, name in trees:
+        if len(trees) > 1:
+            out += [f"### {name}", ""]
+        for words in word_sets:
+            for script in ("registry.py", "seen.py"):
+                call = f"{script} find {' '.join(words)}" if script == "registry.py" else f"{script} {' '.join(words)}"
+                out += [f"{call}:", *_search(py, sc, script, words), ""]
     return "\n".join(out)
 
 

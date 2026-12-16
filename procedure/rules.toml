@@ -92,7 +92,7 @@ why = "who works where is decided in talk; a lock file a batch leaves in its wor
 
 [[rule]]
 number = "9"
-statement = "A side branch merges locally only when the owner says so; the working branch reaches main only by a pull request; never push and never deploy without the owner's word."
+statement = "A side branch merges locally once its work is reviewed, good and merges cleanly; the owner is asked only when there is an issue. The working branch reaches main only by a pull request; never push and never deploy without the owner's word."
 held_by = "discipline"
 why = "the pre-push hook (tools/hooks/pre-push) refuses every branch but main and release tags; a push of main itself waits for a word no code can hear"
 
@@ -150,7 +150,7 @@ why = "the order of writing is not in the tree; a test that every claim of a sho
 
 [[rule]]
 number = "16"
-statement = "All text comes from LaTeX: claims only in paper/*.tex, the site's own short words only in paper/site-words.tex; nothing else holds a copy."
+statement = "All text comes from LaTeX: claims only in paper/*.tex, the site's own short words only in paper/site-words.tex; nothing else holds a copy. Working words of the project (its states, shapes and nicknames) show on public pages only through their public words."
 held_by = ["src/python/physics/tests/test_one_text.py::test_no_copy_of_the_abstract_outside_latex",
            "src/python/physics/tests/test_one_text.py::test_no_copy_of_the_title_outside_latex",
            "src/python/physics/tests/test_one_text.py::test_side_words_do_not_retell_papers",

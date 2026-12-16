@@ -48,7 +48,7 @@ from fractions import Fraction as F
 
 import numpy as np
 
-from physics import e8
+from physics import alphabet, e8
 from physics.counts import DAY, RANK, ROOT_COUNT
 from physics.data import pdg
 from physics.e8 import bracket as B
@@ -384,7 +384,7 @@ def test_the_shown_holons_have_five_and_tenfold_symmetry_and_no_period() -> None
             assert key.get(tuple(-p), s) == s                                   # so does -1
             r = np.array(screen.project_screen(wp))
             if np.linalg.norm(q) > 1e-9:
-                turns.add(round((np.arctan2(r[1], r[0]) - np.arctan2(q[1], q[0])) / (2 * np.pi) % 1, 9))
+                turns.add(round((np.arctan2(r[1], r[0]) - np.arctan2(q[1], q[0])) / alphabet.turn() % 1, 9))
     assert len(turns) == 1 and min(abs(t - k / 5) for t in turns for k in range(1, 5)) < 1e-9
     assert _inside(np.zeros(2), win)
     hid = np.array([holons.hidden(p) for p in pts if any(p)])
@@ -419,7 +419,7 @@ def test_the_ticks_view_on_the_screen_is_a_turn_no_plane_lattice_has() -> None:
     pts = np.array(ROOTS, dtype=float)
     q, r = pts @ P.T, (pts @ w.T) @ P.T
     keep = np.linalg.norm(q, axis=1) > 1e-9
-    ang = {round((np.arctan2(b[1], b[0]) - np.arctan2(a[1], a[0])) / (2 * np.pi) % 1, 9) for a, b in zip(q[keep], r[keep])}
+    ang = {round((np.arctan2(b[1], b[0]) - np.arctan2(a[1], a[0])) / alphabet.turn() % 1, 9) for a, b in zip(q[keep], r[keep])}
     assert len(ang) == 1 and any(abs(next(iter(ang)) - F(k, 5)) < 1e-9 for k in (1, 2, 3, 4))
     assert B.crystallographic_psi(5) == B.crystallographic_psi(10) == 4 > 2
 
@@ -484,10 +484,10 @@ def test_the_shown_holons_have_one_density_the_same_in_every_direction() -> None
     pts, xy, shown = _screen_points(12)
     p = xy[shown]
     r = np.linalg.norm(p, axis=1)
-    rel = [abs((r <= R).sum() - rho * np.pi * R * R) / (rho * np.pi * R * R) for R in (3, 6, 12)]
+    rel = [abs((r <= R).sum() - rho * alphabet.half_turn() * R * R) / (rho * alphabet.half_turn() * R * R) for R in (3, 6, 12)]
     assert rel[-1] < rel[0] and rel[-1] < 0.035
     ang = np.arctan2(p[:, 1], p[:, 0])[r <= 12]
-    shares = np.bincount(((ang + np.pi) / (2 * np.pi) * 7).astype(int) % 7, minlength=7) / len(ang)
+    shares = np.bincount(((ang + alphabet.half_turn()) / alphabet.turn() * 7).astype(int) % 7, minlength=7) / len(ang)
     assert np.abs(shares - 1 / 7).max() < 0.02
 
 
@@ -641,7 +641,7 @@ def test_the_levels_give_a_continuum_of_frequencies_to_bodies_and_none_to_light(
     frequency f(a) phi / DAY a tick on top of its ring's, any value as phi runs; light (+-u2, f = 0) and the neutral
     rings keep theirs (0 and 1/2 for light, for every phi). The levels give bodies a continuum, light none."""
     for phi in (F(1, 7), F(2, 9)):
-        z = complex(np.exp(2j * np.pi * float(phi)))
+        z = complex(np.exp(alphabet.i() * alphabet.turn() * float(phi)))
         Wz = B.tick_lift_at(tick.STANDARD_ORDER, z)
         Wd = np.linalg.matrix_power(Wz, DAY)
         W1 = np.linalg.matrix_power(B.tick_lift(tick.STANDARD_ORDER).astype(float), DAY)

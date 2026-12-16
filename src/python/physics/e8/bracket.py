@@ -477,9 +477,18 @@ def annihilation_share(a: int, thetas: NDArray[np.float64]) -> NDArray[np.float6
     return out
 
 
+def clock_index(z: complex, n: int) -> int:
+    """The k with z = zeta_n^k (|z| = 1 up to scale): zeta_n is read off the n-cycle's permutation matrix, the
+    eigenvalue with the largest real part above the axis, so no turn is read."""
+    ev = np.linalg.eigvals(np.roll(np.eye(n), 1, axis=0))
+    zeta = max((v for v in ev if v.imag > 1e-12), key=lambda v: v.real) if n > 2 else complex(-1.0)
+    z = z / abs(z)
+    return min(range(n), key=lambda k: abs(z - zeta ** k))
+
+
 def best_annihilation(a: int, grid: int = 20000) -> float:
     """The largest share in the Cartan pairs over one period of U (theta in [0, 2 pi . period))."""
-    th = np.linspace(0.0, 2 * math.pi * meeting_period(), grid, endpoint=False)
+    th = np.linspace(0.0, alphabet.turn() * meeting_period(), grid, endpoint=False)
     return float(annihilation_share(a, th).max())
 
 
@@ -697,7 +706,7 @@ def cardy_ratio(n: int) -> float:
     delta = float(sugawara_central_charge(1)) / 24                     # number: Cardy's c/24, the vacuum's Casimir energy
     d = level_one_dimensions(n)[n]
     x = n - delta
-    lead = math.log(delta) / 4 - math.log(math.sqrt(2)) - 3 * math.log(x) / 4 + 4 * math.pi * math.sqrt(delta * x)
+    lead = math.log(delta) / 4 - math.log(math.sqrt(2)) - 3 * math.log(x) / 4 + 2 * alphabet.turn() * math.sqrt(delta * x)
     return math.exp(math.log(d) - lead)
 
 
@@ -831,7 +840,7 @@ def screen_patterns(pts: NDArray[Any], xy: NDArray[np.float64], shown: NDArray[n
     for i, q in enumerate(inner):
         nb = p[np.abs(d[i] - dmin) < 1e-6] - q
         degrees.add(len(nb))
-        tenths = sorted(int(round(np.arctan2(v[1], v[0]) / (2 * np.pi) * 10)) % 10 for v in nb)
+        tenths = sorted(clock_index(v[0] + alphabet.i() * v[1], 10) for v in nb)
         stars.add(min(tuple(sorted((t + k) % 10 for t in tenths)) for k in range(10)))
     return lengths, degrees, stars
 

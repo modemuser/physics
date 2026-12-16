@@ -755,6 +755,12 @@ TURN_READERS = {"turn", "half_turn", "quarter_turn", "turn_exact", "half_turn_ex
 MACHINE_EXTRA = ("physics.unskew", "physics.machine_sheet")
 # (module, function) -> why the machine leans on the continuum there. The allowlist is a result.
 STOREY_ALLOWLIST: dict[tuple[str, str], str] = {
+    ("physics.e8.bracket", "best_annihilation"):
+        "the meeting's angle theta in U = exp(i theta Omega) is a real number the bracket does not fix: the scan covers "
+        "one period of U, a fraction of the turn only through the turn",
+    ("physics.e8.bracket", "cardy_ratio"):
+        "Cardy's and Rademacher's leading term exp(4 pi sqrt(Delta x)) is the continuum's asymptotic, read on the "
+        "observer's side to compare the counted grades with it",
     ("physics.e8.series", "_continuum_angle"):
         "above E9 the Coxeter element's unit-circle eigenvalues are Salem conjugates that no clock returns: their angle "
         "is a real number, a fraction of the turn only through the turn",

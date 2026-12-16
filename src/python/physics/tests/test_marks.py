@@ -108,7 +108,7 @@ UNREACHED: tuple[tuple[str, str], ...] = (
     (PI, "23 switches, and 6 measured reals"),
     (PI, "Born's rule and the reduced mass"),
     ("paper/book/negative-results/negative-results.tex", "or no test that compares it)"),
-    ("paper/book/cosmology-the-world-as-a-whole/cosmology-targets.tex", "the module it needs is not yet in the package"),
+    ("paper/book/cosmology-the-universe-as-a-whole/cosmology-targets.tex", "the module it needs is not yet in the package"),
 )
 
 

@@ -4,7 +4,7 @@
 
 The new map by subject: the spine's chapters and sections (`registry/headlines.json`), the claims each cites, and the records filed under it (rung = the section's short title, or a line in `registry/sections/crystal.json`). Old-map records are indexed only, from `registry/sections/old-map.json`.
 
-2518 records on the new map; 2518 filed under a section, 0 under no section yet; 0 unfiled. Marks as in MAP.md.
+2552 records on the new map; 2552 filed under a section, 0 under no section yet; 0 unfiled. Marks as in MAP.md.
 
 # Part: I. What is counted: E8
 
@@ -409,7 +409,7 @@ Claims cite: `CRY-1104`, `CRY-1107`, `CRY-1122`, `CRY-1147`, `CRY-1177`, `CRY-11
 - ■ `CRY-1177` 2026-12-04 In Lean: the 60 maps +-u0 W^k are involutions inverting W and fall into four classes of 15 on the tick's-frame labels: (-b, k even) negate c
 - ■ `CRY-1243` 2026-12-05 In Lean (reading B): the 256 wires (root, hand) over the 128 matter roots split into two closed sets C1 and C2 of 128 under 64 weak hops and (not cited by the section)
 
-**Computed** (14)
+**Computed** (23)
 
 - ▣ `CRY-1133` 2026-12-04 Fourth-order dispersion (batch 13, run B8): exact coefficients for the scattering walk, the combined step and the lagged step; the lagged st
 - ▣ `CRY-1158` 2026-12-04 The hand and the label (batch 14, run B5): C = P because the hop depends on g q only (also on the unfolded 16-wire walk), the improper maps  (not cited by the section)
@@ -425,6 +425,15 @@ Claims cite: `CRY-1104`, `CRY-1107`, `CRY-1122`, `CRY-1147`, `CRY-1177`, `CRY-11
 - ▣ `CRY-NEW-515` 2026-12-16 One arrow from the beginning: with rules that run back exactly, the plate's coarse-grained counts rise from the source in both directions of (not cited by the section) [also: cosmology-targets]
 - ▣ `CRY-NEW-514` 2026-12-16 The CPT sweep over every rule of motion: CPT is a reversal of the bare tick, the elastic and recoiling meetings, E12's tick with the modem's (not cited by the section) [also: interactions]
 - ▣ `CRY-NEW-516` 2026-12-16 The machine holds no state, the chronons carry it, with four exceptions: rebuilt from its chronons and the clock alone, every rule of the pl (not cited by the section) [also: ticks-and-events]
+- ▣ `CRY-NEW-517` 2026-12-16 Hidden choices in the plate: of its 36 tables built at import only the sign table on the 46 neutral roots and the rings' numbering followed  (not cited by the section) [also: interactions]
+- ▣ `CRY-NEW-518` 2026-12-16 Meetings from the holon: no pair map on two roots that keeps their sum and runs back annihilates every electron pair into two lights (pigeon (not cited by the section) [also: interactions]
+- ▣ `CRY-NEW-519` 2026-12-16 A chronon's thirty bits are its root written out (rank 8, 240 words, 2 for light), so they leave no room for annihilation: the pigeonhole of (not cited by the section) [also: interactions]
+- ▣ `CRY-NEW-520` 2026-12-16 The plate's 'light' +-u2 is the W (charge +-1), not the photon; the charge vector q = T3 + Y has T3 = u2/2 on the tick's period-2 clock and  (not cited by the section) [also: hypercharge, interactions]
+- ▣ `CRY-NEW-521` 2026-12-16 The machine holds no state beyond its clock: the three pieces of state run 2723 found are carried by the chronons (a held fusion's age in pl (not cited by the section) [also: ticks-and-events]
+- ▣ `CRY-NEW-523` 2026-12-16 One rule for light and bodies (BOT-092, MAT-077) on the plate's free hop: only +-u2 travel without ticking, 2037 root pairs keep meeting at  (not cited by the section) [also: light, body-and-light]
+- ▣ `CRY-NEW-524` 2026-12-16 The meetings from E9's bracket: E8's algebra built in the package (Jacobi on every triple, h^v = 30, compact form negative definite, the coc (not cited by the section) [also: frames-stack, one-e8-at-every-place]
+- ▣ `CRY-NEW-527` 2026-12-16 The found meeting wired into the plate, the world and the modem (switch meeting_rules, off by default): on the plate e e+ go to two lights b (not cited by the section) [also: light, body-and-light]
+- ▣ `CRY-NEW-545` 2026-12-16 What the CPT debugger found, fixed on E12's tick: radiation's two lights take their headings from the roots (the one positive now takes e_j) (not cited by the section) [also: light, interactions]
 
 **Failed, withdrawn, superseded or corrected** (5)
 
@@ -635,9 +644,12 @@ Claims cite: `CRY-1625`, `CRY-1679`, `CRY-1681`, `CRY-1676`, `CRY-1588`, `CRY-19
 - ■ `CRY-1681` 2026-12-06 In Lean: every lepton-doublet root, neutral or charged, sits on exactly two of the five places and has product 0 with the two chi on its pla
 - ■ `CRY-1715` 2026-12-06 In Lean, tick's-frame labels: a root is of kind Q, L, X or a conjugate (the 112 with weak isospin one half) exactly when its day sum is odd, (not cited by the section)
 
-**Computed** (1)
+**Computed** (4)
 
 - ▣ `CRY-1625` 2026-12-08 A root's kind is how many of the five it meets: none the gluons and the W, one the quark doublets, two the down-type antiquarks, three the l
+- ▣ `CRY-NEW-531` 2026-12-16 The dictionary audit: what is missing from physics.labels and what is wrong in it. 61 targets, 43 red first, 18 green, 43 expected failures. (not cited by the section) [also: charges-as-counts, census-of-e8]
+- ▣ `CRY-NEW-532` 2026-12-16 The dictionary fixed and built in layers: the algebra's 248 (fields by the machine's kind, the neutral bosons as Cartan directions with sin^ (not cited by the section) [also: charges-as-counts, census-of-e8]
+- ▣ `CRY-NEW-546` 2026-12-16 The package's root split four ways (math, machine, modem, observer) as a tested move script driven by a table (not cited by the section)
 
 Old map: 6 records; none cited by the spine.
 
@@ -692,7 +704,7 @@ Claims cite: `CRY-010`, `CRY-624`, `CRY-436`, `CRY-298`, `CRY-408`, `CRY-1045`, 
 - ■ `CRY-880` 2026-12-02 In Lean: inside E8's electroweak plane w_T3^2/w_Q^2 = 3/8, and the direction orthogonal to the charge is unique: w_Z = w_T3 - (3/8) w_Q
 - ■ `CRY-1605` 2026-12-07 In Lean, side by side: the squared length of eps_5 - theta at E11 is (30 - 6)/64 = 3/8, and the weak mixing angle at full symmetry is 3/8 as
 
-**Computed** (6)
+**Computed** (10)
 
 - ▣ `CRY-234` 2026-11-28 The neutral directions as shapes: the charge is blind to colour's six and a forty; the day always reads the weak pair as nought and three, n (not cited by the section)
 - ▣ `CRY-298` 2026-11-28 Electroweak angle, orthogonal 256-cut edge-vector theorem, and exact anomaly sums: EDGES9 day vectors factor as 8 mutually orthogonal charge
@@ -700,6 +712,10 @@ Claims cite: `CRY-010`, `CRY-624`, `CRY-436`, `CRY-298`, `CRY-408`, `CRY-1045`, 
 - ▣ `CRY-1554` 2026-12-07 The hinge at (alpha, omega) = (5/8, 3/8) gives sin theta = -1/4, phi = (1/2) ln(3/5), N = 5/3, alpha omega = 15/64 = 0.2344, not the measure
 - ▣ `CRY-NEW-64` 2026-12-12 The photon's charge operator as five chronon pairs and the W pair [also: light]
 - ▣ `CRY-NEW-100` 2026-12-12 The drift is a conserved charge: f = -6Y on all 240 roots
+- ▣ `CRY-NEW-538` 2026-12-16 Light is the Cartan direction the condensate does not see: in the tick's plane ker(w^2 - 1) = span(W3, B) a condensed neutral Higgs root v l (not cited by the section) [also: interactions, higgs-and-neutrinos, body-and-light]
+- ▣ `CRY-NEW-539` 2026-12-16 rho = 1 with the whole Cartan of E8: the tick's period-5 power w^6 carries a neutral Higgs root through an orbit of five roots with one plan (not cited by the section) [also: interactions, higgs-and-neutrinos, census-of-e8]
+- ▣ `CRY-NEW-547` 2026-12-16 The ring's scale tested candidate by candidate: one Higgs root with the ring's own orbit one frame up the stack, u/v = 120, puts the ring's  (not cited by the section) [also: interactions, higgs-and-neutrinos, census-of-e8]
+- ▣ `CRY-NEW-549` 2026-12-16 The reading point u = -1/4, where the modem reads every coupling, is u = 2 omega - 1 with omega = 3/8 the full-symmetry weak angle computed  (not cited by the section) [also: the-hinge, interactions]
 
 **Put in or adopted** (2)
 
@@ -902,13 +918,14 @@ Claims cite: `CRY-1556`, `CRY-1649`, `CRY-1650`, `CRY-1653`, `CRY-1566`, `CRY-16
 - ■ `CRY-1653` 2026-12-06 In Lean: the level after t ticks, minus the sum of the first t bits, is -(f/30) t plus a part of period 30, for every integer vector and eve
 - ■ `CRY-1854` 2026-12-09 In Lean: the tick number is its three residues modulo 2, 3, 5, and on that block of 2 x 3 x 5 a root thirty bits are a steady part plus one  (not cited by the section)
 
-**Computed** (5)
+**Computed** (6)
 
 - ▣ `CRY-1556` 2026-12-07 Bits in, a wave out, exactly: a root's thirty bits are a steady part plus ripples of period 2, 3 and 5 and nothing else; read through the ma
 - ▣ `CRY-1566` 2026-12-07 Thirty through the map: a day is the grid u = k/15 of which the roots use seven values; the line at 1/30 of a tick exists only for the 60 qu
 - ▣ `CRY-1717` 2026-12-06 The two amplitudes of period five, kind by kind and place by place: both 2/5 for the kinds on one place (day sums 6, 4, 1); (sqrt5 + 1)/5 an (not cited by the section)
 - ▣ `CRY-1743` 2026-12-06 The ring of two as a second frame: v2 = sum f2(C4^i a) n_i with f2 = S_even - S_odd = 30 T3 is colour-free, +-15 (n_i + n_(i+2)) for matter, (not cited by the section)
 - ▣ `CRY-1745` 2026-12-06 The ring of five in the frame separates the three places a joining root leaves, for the lepton and the down type, left and right; the ring o (not cited by the section)
+- ▣ `CRY-NEW-536` 2026-12-16 The two sides of the tick: E8's Coxeter element c' = s_theta w is the bits side (Phi_30, every root's word of thirty bits one ring on the ei (not cited by the section) [also: coxeter-above-e8, the-hinge, tick-taken-apart]
 
 Old map: 1 records; none cited by the spine.
 
@@ -1043,7 +1060,7 @@ Claims cite: `CRY-1656`, `CRY-1657`, `CRY-1658`, `CRY-1572`, `CRY-1577`, `CRY-15
 - ■ `CRY-1657` 2026-12-06 In Lean: node 9's reflection on E12 written on the split E8 plus links: (a, x) goes to (a + pθ, x with its first link coordinate lowered by 
 - ■ `CRY-1658` 2026-12-06 In Lean: the product of E12's twelve reflections taken as E8's eight in the order 4, 2, 3, 5, 1, 6, 7, 8, then node 9, then nodes 12, 11, 10
 
-**Computed** (50)
+**Computed** (58)
 
 - ▣ `CRY-1572` 2026-12-07 The cold start played through (an exploration): E12's lattice is a tower at every pixel; node 9's reflection is the hop of a chi to the next
 - ▣ `CRY-1577` 2026-12-07 The cloud with the line subtracted (an exploration): what is left of the 240 chi carried to E12 is a filled ball about one link across that 
@@ -1095,6 +1112,14 @@ Claims cite: `CRY-1656`, `CRY-1657`, `CRY-1658`, `CRY-1572`, `CRY-1577`, `CRY-15
 - ▣ `CRY-NEW-32` 2026-12-12 Lead: two-chirality walk fine structure approaches Dirac via sec^2 m as m -> 0 at fixed alpha = 0.3, 0.2, 0.1 (not cited by the section) [also: first-atom]
 - ▣ `CRY-NEW-56` 2026-12-12 Many E8 on the screen: the window is a regular decagon and the rings are not five and ten
 - ▣ `CRY-NEW-57` 2026-12-12 Mass loops across the screen have order-one shares; deeper golden nesting cuts them off
+- ▣ `CRY-NEW-525` 2026-12-16 The screen's layers: a holon's depth is its class in A4*/A4 = Z/5 (E8 = A4 + A4' glued by [1, 2]), fixed by where it sits in space-time and  (not cited by the section)
+- ▣ `CRY-NEW-528` 2026-12-16 The fluid in observer space, first look: the chronons of the holon net seen from far on the screen are a free gas; continuity and momentum h (not cited by the section) [also: reversing-the-turn]
+- ▣ `CRY-NEW-526` 2026-12-16 The bulk and its boundary quasicrystal: Boyle, Dickens and Flicker's conformal quasicrystals reproduced on the Coxeter groups' own tessellat (not cited by the section) [also: coxeter-above-e8, the-hinge]
+- ▣ `CRY-NEW-530` 2026-12-16 The icosahedral honeycomb {3,5,3} lives in E10's lattice: the icosians' own weight restricts [3,5,3]'s Q(sqrt5) form to an even lattice L of (not cited by the section) [also: coxeter-above-e8, e10-billiard]
+- ▣ `CRY-NEW-529` 2026-12-16 Meetings in the chronon gas: E9's bracket's two-body meeting, built on every pair of E8's states (blocks by weight), turns the chronons that (not cited by the section) [also: reversing-the-turn]
+- ▣ `CRY-NEW-533` 2026-12-16 The tick's own screen, E8 on the plane where the day turns: the tick w has no such plane ((x - 1)(x + 1) Phi_3 Phi_5), its fused element c'  (not cited by the section) [also: coxeter-above-e8, the-hinge]
+- ▣ `CRY-NEW-542` 2026-12-16 One screen, seen by depth: the screen plane and the window plane of the clock of five are Galois conjugates (sqrt5 -> -sqrt5), swapped by an (not cited by the section) [also: coxeter-above-e8, the-hinge, hypercharge]
+- ▣ `CRY-NEW-551` 2026-12-16 The screen in E8's algebra: the depth is the inner automorphism theta = exp(2 pi i ad h) of order 5, h = -P_5 chi_j (one chronon's shadow),  (not cited by the section) [also: coxeter-above-e8, frames-stack]
 
 **Open questions and leads** (8)
 
@@ -2352,7 +2377,7 @@ Claims cite: `CRY-945`, `CRY-962`, `CRY-959`, `CRY-960`, `CRY-963`, `CRY-994`, `
 - ■ `CRY-807` 2026-12-02 Turns on the tower's links: loop sums are the only gauge free content, and two summed transports fringe as 1 + cos(Phi), in Lean
 - ■ `CRY-1238` 2026-12-05 In Lean: the four links' Gram 1 - J_4 has determinant -3 and signature (3, 1), the four-tick average n/4 has norm -3/4, and for E = -2 g^2 c
 
-**Computed** (15)
+**Computed** (17)
 
 - ▣ `CRY-631` 2026-12-01 A meeting that is on only in places: the exact boundary law R = (1 - v)/(1 + v), cavity levels, a helicity mirror, Jackiw-Rebbi zero modes;  (not cited by the section)
 - ▣ `CRY-632` 2026-12-01 The meeting angle is the phase of a walk inside E8: A(xi) = Rev240 diag(e^{i xi.e}) (2J/240 - 1) has two moving eigenvalues e^{+-i mu} with 
@@ -2369,6 +2394,8 @@ Claims cite: `CRY-945`, `CRY-962`, `CRY-959`, `CRY-960`, `CRY-963`, `CRY-994`, `
 - ▣ `CRY-NEW-65` 2026-12-12 The 2240 meetings of three roots and their Standard Model rows
 - ▣ `CRY-NEW-509` 2026-12-15 The tests a proton collision will need, written before its physics: guards on the plate's fuse and wake and on colour (pass today), the labe (not cited by the section)
 - ▣ `CRY-NEW-510` 2026-12-16 The R ratio's two windows: the orders do not close them, the coupling does. With the established QCD series to a^3 (Gorishny, Kataev, Larin; (not cited by the section)
+- ▣ `CRY-NEW-535` 2026-12-16 The fluid where the observer is: walkers on E12's net with the walk's own dispersion, meeting two at a place by E9's bracket (scatter chance (not cited by the section) [also: two-counts-called-entropy, one-e8-at-every-place]
+- ▣ `CRY-NEW-548` 2026-12-16 The machine only ticks: every meeting is the modem's (no module of physics/machine defines or reads a meeting; the plate, the world and the  (not cited by the section) [also: reversing-the-turn, body-and-light, hypercharge]
 
 **By hand and readings** (2)
 
@@ -2498,7 +2525,7 @@ Claims cite: `CRY-815`, `CRY-086`, `CRY-144`, `CRY-753`, `CRY-788`, `CRY-816`, `
 - ■ `CRY-1702` 2026-12-06 In Lean: the tests of gravity for the join's metric beyond rho_1: clock, ruler, light's speed and areal radius; light's circle at R = 3M; ci
 - ■ `CRY-1856` 2026-12-09 In Lean: a bound orbit of the shares metric with p > (6 + 2e)M that starts at its farthest point never comes nearer than its nearest point, 
 
-**Computed** (7)
+**Computed** (8)
 
 - ▣ `CRY-646` 2026-12-01 Gravity under the two working rules: the perihelion is 0.99999 of Einstein's when the counts live on the joins (7/6 if the ruler feeds the c (not cited by the section)
 - ▣ `CRY-1297` 2026-12-06 On the circle and the chart the optical index n = psi^2/N = (1 + sin theta)^3/(1 - sin theta) = e^(4 phi)/cosh^2 phi; the photon sphere R =  (not cited by the section)
@@ -2507,6 +2534,7 @@ Claims cite: `CRY-815`, `CRY-086`, `CRY-144`, `CRY-753`, `CRY-788`, `CRY-816`, `
 - ▣ `CRY-1389` 2026-12-07 On a 3D BCC walk the integer shells of the queue repel light (dy_inward = -3.66, -1.56, -0.24 at b = 12, 18, 24), and spatial dithering of t (not cited by the section)
 - ▣ `CRY-1450` 2026-12-07 With body clocks 1/psi^2 and light's index psi^2 the metric -psi^-4 dt^2 + dx^2 has gamma = 0 and beta = 5/4, giving half the light bending  (not cited by the section)
 - ▣ `CRY-1452` 2026-12-07 On a Halton-dithered 2D walk the ruler's bending is 0.59 to 0.60 of 4M/b at b = 24 but 0.91 to 0.66 at b = 12 and 0.42 at b = 48; 3D eikonal (not cited by the section)
+- ▣ `CRY-NEW-550` 2026-12-16 The Answers page's low-hanging experiments as targets: 33 tests with their sources (physics.data.published, 72 rows read at source); 18 gree (not cited by the section) [also: lorentz, bell, higgs-and-neutrinos, nucleus-in-units-of-e8, the-hinge, other-link-sets]
 
 **Put in or adopted** (1)
 
@@ -2889,7 +2917,7 @@ Old map: 151 records; cited by the spine: `WAL-050`, `WAL-051`.
 
 Claims cite: `CRY-1569`, `CRY-1631`, `CRY-2071`, `CRY-2070`, `CRY-2077`, `CRY-2078`, `CRY-2079`, `CRY-2072`, `CRY-NEW-6`, `CRY-NEW-7`, `CRY-NEW-8`, `CRY-NEW-34`, `CRY-NEW-53`, `CRY-NEW-108`, `CRY-NEW-106`, `CRY-NEW-110`, `CRY-NEW-111`, `CRY-NEW-116`, `CRY-NEW-117`, `CRY-NEW-118`, `CRY-NEW-119`, `CRY-NEW-120`, `CRY-NEW-121`, `CRY-NEW-122`, `CRY-NEW-123`, `CRY-NEW-124`, `CRY-NEW-126`, `CRY-NEW-128`, `CRY-NEW-22`, `CRY-NEW-23`, `CRY-NEW-24`, `CRY-NEW-25`, `CRY-NEW-26`, `CRY-NEW-27`, `CRY-NEW-28`, `CRY-NEW-29`, `CRY-NEW-30`, `CRY-NEW-31`, `CRY-NEW-32`, `CRY-NEW-430`, `CRY-NEW-443`, `CRY-NEW-444`, `CRY-NEW-448`.
 
-**Computed** (46)
+**Computed** (50)
 
 - ▣ `CRY-1569` 2026-12-07 The first atom on the net: a light walker bound to a fixed heavy one by the net's own kernel has hydrogen's shells: the states with angular 
 - ▣ `CRY-1706` 2026-12-06 The first atom's states sorted by the net's three mirrors: shells of 1, 1 + 3 and 9 with the signs of s, p and d states; <2p_z|z|1s> = 0.41  (not cited by the section)
@@ -2929,7 +2957,7 @@ Claims cite: `CRY-1569`, `CRY-1631`, `CRY-2071`, `CRY-2070`, `CRY-2077`, `CRY-20
 - ▣ `CRY-NEW-6` 2026-12-11 Forward projection of candidate grids into 3D space: hexagonal V3 stays a thin slab, the 5-fold quasicrystal lifts via v_C4 into a 3D ellipt [also: one-e8-at-every-place]
 - ▣ `CRY-NEW-7` 2026-12-11 Backward pullback of hydrogen 1s and 2s onto the grids: v_C4 imprints an elliptical 2s nodal curve (ratio 1.395) and 22% m=10 quasicrystal m [also: one-e8-at-every-place]
 - ▣ `CRY-NEW-8` 2026-12-11 Exploratory 4-knob Coulomb fit on 1s and 2s with frozen predictions for 2p, 3d, and He 1s^2 across 3D v_C4 quasicrystal, 3D Pi5 A3 net, and  [also: one-e8-at-every-place]
-- ▣ `CRY-NEW-34` 2026-12-12 Free-walk zero-frequency Green kernel K = 1/(2 lambda) with physics.observer.light charges reproduces hydrogen 1, 1/4, 1/9 and Lyman/Balmer ratios [also: body-and-light, interactions]
+- ▣ `CRY-NEW-34` 2026-12-12 Free-walk zero-frequency Green kernel K = 1/(2 lambda) with physics.light charges reproduces hydrogen 1, 1/4, 1/9 and Lyman/Balmer ratios [also: body-and-light, interactions]
 - ▣ `CRY-NEW-53` 2026-12-12 Atom shapes from forward-walked densities: lithium and helium clouds
 - ▣ `CRY-NEW-108` 2026-12-12 The recoil from a coupled two-body walk: the reduced mass exact on the net
 - ▣ `CRY-NEW-430` 2026-12-15 Fock's sphere in the package: stereographic projection of momentum space sends hydrogen's momentum-space Coulomb equation to the sphere's La
@@ -2937,6 +2965,10 @@ Claims cite: `CRY-1569`, `CRY-1631`, `CRY-2071`, `CRY-2070`, `CRY-2077`, `CRY-20
 - ▣ `CRY-NEW-444` 2026-12-15 Hydrogen's 66 NIST levels with the next QED orders (two loops, alpha (Z alpha)^6 with its logarithms, Salpeter's recoil, D60, radiative reco
 - ▣ `CRY-NEW-448` 2026-12-15 Hydrogen and deuterium against the 29 measured transitions CODATA 2022 takes as input (Table XI, 16 experiments): 7 of 21 hydrogen rows with
 - ▣ `CRY-NEW-504` 2026-12-15 The Birge ratio of the package's hydrogen against the measured transitions (CODATA 2022, Table XI): with the scale divided out, each row a r (not cited by the section)
+- ▣ `CRY-NEW-534` 2026-12-16 Many-electron atoms: the net's walkers in the limit alpha -> 0, solved with correlated Gaussians antisymmetrized by the modes' swap sign, gi (not cited by the section) [also: pauli-and-charge]
+- ▣ `CRY-NEW-537` 2026-12-16 Spin-orbit coupling from the package's Dirac: the walk's Dirac pocket (the Weyl step and its mirror, coupled by the mass meeting; c = 1/2) r (not cited by the section) [also: pauli-and-charge]
+- ▣ `CRY-NEW-540` 2026-12-16 Two of the package's Dirac walkers exchanging one light give Breit's interaction: the walker's current (its own generators) is Gordon's, con (not cited by the section) [also: pauli-and-charge]
+- ▣ `CRY-NEW-541` 2026-12-16 NIST's atomic levels H to Kr as targets: the ground level (term and J) of every atom H to Kr comes from the package (36 of 36): the lowest l (not cited by the section) [also: pauli-and-charge]
 
 **By hand and readings** (2)
 
@@ -2949,7 +2981,7 @@ Old map: 3 records; none cited by the spine.
 
 Claims cite: `CRY-1867`, `CRY-1868`, `CRY-1872`, `CRY-1873`, `CRY-1874`, `CRY-1875`, `CRY-1834`, `CRY-1869`, `CRY-1870`, `CRY-1871`, `CRY-1883`, `CRY-1884`, `CRY-1885`, `CRY-1886`, `CRY-1887`, `CRY-1888`, `CRY-1889`, `CRY-1890`, `CRY-1891`, `CRY-1892`, `CRY-1893`, `CRY-1894`, `CRY-1895`, `CRY-1896`, `CRY-1897`, `CRY-1898`, `CRY-1899`, `CRY-1900`, `CRY-1903`, `CRY-1904`, `CRY-1905`, `CRY-1906`, `CRY-1909`, `CRY-1910`, `CRY-1911`, `CRY-1912`, `CRY-1919`, `CRY-1920`, `CRY-1921`, `CRY-1925`, `CRY-1926`, `CRY-1927`, `CRY-1928`, `CRY-1929`, `CRY-1930`, `CRY-1931`, `CRY-1934`, `CRY-1935`, `CRY-1936`, `CRY-1937`, `CRY-1941`, `CRY-1942`, `CRY-1943`, `CRY-1944`, `CRY-1945`, `CRY-1946`, `CRY-1947`, `CRY-1948`, `CRY-1949`, `CRY-1950`, `CRY-1951`, `CRY-1993`, `CRY-1994`, `CRY-2012`, `CRY-2013`, `CRY-1973`, `CRY-1974`, `CRY-1984`, `CRY-2019`, `CRY-2021`, `CRY-1976`, `CRY-1977`, `CRY-NEW-1`, `CRY-NEW-3`, `CRY-NEW-4`, `CRY-NEW-37`, `CRY-NEW-112`, `CRY-NEW-113`, `CRY-NEW-114`, `CRY-NEW-115`, `CRY-NEW-129`, `CRY-NEW-130`, `CRY-NEW-131`, `CRY-NEW-132`, `CRY-NEW-133`, `CRY-NEW-134`, `CRY-NEW-135`, `CRY-NEW-136`, `CRY-NEW-137`, `CRY-NEW-138`, `CRY-NEW-139`, `CRY-NEW-140`, `CRY-NEW-141`, `CRY-NEW-142`, `CRY-NEW-143`, `CRY-NEW-144`, `CRY-NEW-145`, `CRY-NEW-146`, `CRY-NEW-147`, `CRY-NEW-148`, `CRY-NEW-149`, `CRY-NEW-150`, `CRY-NEW-151`, `CRY-NEW-152`, `CRY-NEW-153`, `CRY-NEW-154`, `CRY-NEW-155`, `CRY-NEW-156`, `CRY-NEW-157`, `CRY-NEW-166`, `CRY-NEW-167`, `CRY-NEW-169`, `CRY-NEW-170`, `CRY-NEW-171`, `CRY-NEW-172`, `CRY-NEW-173`, `CRY-NEW-174`, `CRY-NEW-175`, `CRY-NEW-176`, `CRY-NEW-177`, `CRY-NEW-181`, `CRY-NEW-183`, `CRY-NEW-184`, `CRY-NEW-185`, `CRY-NEW-186`, `CRY-NEW-187`, `CRY-NEW-188`, `CRY-NEW-10`, `CRY-NEW-11`, `CRY-NEW-13`, `CRY-NEW-189`, `CRY-NEW-190`, `CRY-NEW-191`, `CRY-NEW-192`, `CRY-NEW-193`, `CRY-NEW-194`, `CRY-NEW-195`, `CRY-NEW-196`, `CRY-NEW-197`, `CRY-NEW-198`, `CRY-NEW-199`, `CRY-NEW-200`, `CRY-NEW-201`, `CRY-NEW-202`, `CRY-NEW-203`, `CRY-NEW-204`, `CRY-NEW-205`, `CRY-NEW-212`, `CRY-NEW-213`, `CRY-NEW-214`, `CRY-NEW-215`, `CRY-NEW-216`, `CRY-NEW-217`, `CRY-NEW-218`, `CRY-NEW-219`, `CRY-NEW-220`, `CRY-NEW-221`, `CRY-NEW-222`, `CRY-NEW-223`, `CRY-NEW-224`, `CRY-NEW-225`, `CRY-NEW-226`, `CRY-NEW-227`, `CRY-NEW-228`, `CRY-NEW-229`, `CRY-NEW-230`, `CRY-NEW-231`, `CRY-NEW-232`, `CRY-NEW-233`, `CRY-NEW-234`, `CRY-NEW-235`, `CRY-NEW-236`, `CRY-NEW-237`, `CRY-NEW-238`, `CRY-NEW-239`, `CRY-NEW-240`, `CRY-NEW-241`, `CRY-NEW-242`, `CRY-NEW-243`, `CRY-NEW-244`, `CRY-NEW-245`, `CRY-NEW-246`, `CRY-NEW-247`, `CRY-NEW-248`, `CRY-NEW-249`, `CRY-NEW-250`, `CRY-NEW-251`, `CRY-NEW-252`, `CRY-NEW-253`, `CRY-NEW-254`, `CRY-NEW-255`, `CRY-NEW-260`, `CRY-NEW-261`, `CRY-NEW-262`, `CRY-NEW-263`, `CRY-NEW-264`, `CRY-NEW-265`, `CRY-NEW-266`, `CRY-NEW-267`, `CRY-NEW-268`, `CRY-NEW-269`, `CRY-NEW-270`, `CRY-NEW-271`, `CRY-NEW-272`, `CRY-NEW-273`, `CRY-NEW-274`, `CRY-NEW-275`, `CRY-NEW-256`, `CRY-NEW-257`, `CRY-NEW-258`, `CRY-NEW-320`, `CRY-NEW-321`, `CRY-NEW-322`, `CRY-NEW-323`, `CRY-NEW-330`, `CRY-NEW-331`, `CRY-NEW-332`, `CRY-NEW-333`, `CRY-NEW-334`, `CRY-NEW-259`, `CRY-NEW-340`, `CRY-NEW-341`, `CRY-NEW-342`, `CRY-NEW-350`, `CRY-NEW-343`, `CRY-NEW-344`, `CRY-NEW-345`, `CRY-NEW-280`, `CRY-NEW-281`, `CRY-NEW-282`, `CRY-NEW-283`, `CRY-NEW-284`, `CRY-NEW-285`, `CRY-NEW-286`, `CRY-NEW-287`, `CRY-NEW-288`, `CRY-NEW-289`, `CRY-NEW-290`, `CRY-NEW-291`, `CRY-NEW-292`, `CRY-NEW-293`, `CRY-NEW-294`, `CRY-NEW-295`, `CRY-NEW-296`, `CRY-NEW-297`, `CRY-NEW-298`, `CRY-NEW-299`, `CRY-NEW-300`, `CRY-NEW-301`, `CRY-NEW-302`, `CRY-NEW-303`, `CRY-NEW-304`, `CRY-NEW-305`, `CRY-NEW-306`, `CRY-NEW-307`, `CRY-NEW-308`, `CRY-NEW-309`, `CRY-NEW-310`, `CRY-NEW-311`, `CRY-NEW-312`, `CRY-NEW-313`, `CRY-NEW-314`, `CRY-NEW-315`, `CRY-NEW-316`, `CRY-NEW-317`, `CRY-NEW-318`, `CRY-NEW-319`, `CRY-NEW-346`, `CRY-NEW-347`, `CRY-NEW-348`, `CRY-NEW-351`, `CRY-NEW-349`, `CRY-NEW-352`, `CRY-NEW-353`, `CRY-NEW-354`, `CRY-NEW-355`, `CRY-NEW-356`, `CRY-NEW-357`, `CRY-NEW-358`, `CRY-NEW-359`, `CRY-NEW-360`, `CRY-NEW-361`, `CRY-NEW-362`, `CRY-NEW-363`, `CRY-NEW-364`, `CRY-NEW-365`, `CRY-NEW-366`, `CRY-NEW-367`, `CRY-NEW-368`, `CRY-NEW-369`, `CRY-NEW-370`, `CRY-NEW-371`, `CRY-NEW-372`, `CRY-NEW-373`, `CRY-NEW-374`, `CRY-NEW-375`, `CRY-NEW-376`, `CRY-NEW-377`, `CRY-NEW-378`, `CRY-NEW-380`, `CRY-NEW-381`, `CRY-NEW-382`, `CRY-NEW-383`, `CRY-NEW-384`, `CRY-NEW-385`, `CRY-NEW-386`, `CRY-NEW-387`, `CRY-NEW-388`, `CRY-NEW-389`, `CRY-NEW-390`, `CRY-NEW-391`, `CRY-NEW-392`, `CRY-NEW-393`, `CRY-NEW-394`, `CRY-NEW-395`, `CRY-NEW-396`, `CRY-NEW-397`, `CRY-NEW-398`, `CRY-NEW-399`, `CRY-NEW-409`, `CRY-NEW-410`, `CRY-NEW-411`, `CRY-NEW-412`, `CRY-NEW-500`, `CRY-NEW-501`, `CRY-NEW-502`, `CRY-NEW-400`, `CRY-NEW-401`, `CRY-NEW-402`, `CRY-NEW-403`, `CRY-NEW-404`, `CRY-NEW-405`, `CRY-NEW-406`, `CRY-NEW-407`, `CRY-NEW-408`, `CRY-NEW-442`.
 
-**Computed** (357)
+**Computed** (358)
 
 - ▣ `CRY-1867` 2026-12-09 Eight places inside E8, recomputed whole: three-fillers 20, 20, 35, 56 (none on the three sevens with no eighth), brackets reach E6, E7, E8;
 - ▣ `CRY-1868` 2026-12-09 The closure series 2, 6, 14, 28, 50, 82, 126, 184 is the textbook's spin-orbit count (Haxel's guess) and an exact count on E8: roots named b
@@ -3044,7 +3076,7 @@ Claims cite: `CRY-1867`, `CRY-1868`, `CRY-1872`, `CRY-1873`, `CRY-1874`, `CRY-18
 - ▣ `CRY-2052` 2026-12-10 BCS pairing with blocking in the walk's deformed Strutinsky sum: with the pseudo-continuum left out of the pairing (post hoc), the rare eart (not cited by the section)
 - ▣ `CRY-2053` 2026-12-10 Whole measured chart (2540) on the walk's deformed shells with pairing and blocking: the chart without its hand shells plus one scale on the (not cited by the section)
 - ▣ `CRY-NEW-4` 2026-12-11 From the nine-cell to the tetrahedron: Pi5 = Phi5^-1 o P_V4 collapses the five places to one vertex and carries {h, a1, a2, a3} to a regular [also: one-e8-at-every-place, null-links]
-- ▣ `CRY-NEW-37` 2026-12-12 Nucleus census under physics.observer.light: 10 proton-like roots lit (+1), 10 neutron-like dark (0), and 120 two-member mover swaps of closed fours [also: body-and-light]
+- ▣ `CRY-NEW-37` 2026-12-12 Nucleus census under physics.light: 10 proton-like roots lit (+1), 10 neutron-like dark (0), and 120 two-member mover swaps of closed fours [also: body-and-light]
 - ▣ `CRY-NEW-112` 2026-12-12 What two connected E8s exchange between nucleons: every sign of the nuclear force from the nucleon roots and the links' rank rule
 - ▣ `CRY-NEW-113` 2026-12-12 One coupling read twice: the nuclear force's repulsive core is forced, and of its strengths and ranges one ratio is left
 - ▣ `CRY-NEW-114` 2026-12-12 What arrives on the other side of the modem: a proton's and a neutron's charges are each null on E12's links, pp and nn stay null, every pn  [also: the-hinge]
@@ -3237,7 +3269,7 @@ Claims cite: `CRY-1867`, `CRY-1868`, `CRY-1872`, `CRY-1873`, `CRY-1874`, `CRY-18
 - ▣ `CRY-NEW-318` 2026-12-14 Water, relativistic view: from PDG (particles.measured) and IAEA (nuclei.measured), O-16 nuclear mass defect B_IAEA(8,8)/M_H2O_bare is ~7.5e
 - ▣ `CRY-NEW-346` 2026-12-14 Put in: the machine's gravity is the charge halved once per tick of the year, alpha_G(u) = alpha(u) 2^-ℶ with ℶ = 4 x 30 = 120 the year (mod
 - ▣ `CRY-NEW-347` 2026-12-14 The horizon is where the projection's inversion meets itself: rho -> M^2/(4 rho) swaps the smallest and the largest radius, keeps the areal 
-- ▣ `CRY-NEW-348` 2026-12-14 Planck 2018's parameters in the data (physics.observer.spacetime.measured); a flat universe's Hubble sphere is a hole (r_s = c/H, exact); with Planck
+- ▣ `CRY-NEW-348` 2026-12-14 Planck 2018's parameters in the data (physics.spacetime.measured); a flat universe's Hubble sphere is a hole (r_s = c/H, exact); with Planck
 - ▣ `CRY-NEW-351` 2026-12-14 The E series E0 to E16 in one table, the cheat sheets' first page: det of the form 1, 2, 4 and then 9 - n from E3; positive to E8, (8, 0, 1)
 - ▣ `CRY-NEW-349` 2026-12-14 The universe's count is Dirac's times a round number: N alpha_G^2 = G m_p^3 c/(2 H0 hbar^2) = 1919.80 (CODATA, Planck 2018; 1901.2 over the 
 - ▣ `CRY-NEW-352` 2026-12-14 Put in: the universe is 1920 combinations of Dirac's machine count, N alpha_G^2 = 1920 (spacetime.cosmos); against Planck 2018 Table 2 the d
@@ -3308,6 +3340,7 @@ Claims cite: `CRY-1867`, `CRY-1868`, `CRY-1872`, `CRY-1873`, `CRY-1874`, `CRY-18
 - ▣ `CRY-NEW-506` 2026-12-15 Where the table of nuclei ends: with each kind filling one E8's 240 roots and the cluster chart holding what no proton, neutron or deuteron  (not cited by the section)
 - ▣ `CRY-NEW-507` 2026-12-15 A compact star as a solid of end nuclei: the package's electrons (two modes a momentum, counted on the net) with its interior equation (Tolm (not cited by the section) [also: dark-holes]
 - ▣ `CRY-NEW-511` 2026-12-16 Beta equilibrium in dense matter: with Baym, Pethick and Sutherland's construction on the package's pieces (least Gibbs energy a nucleon at  (not cited by the section) [also: dark-holes]
+- ▣ `CRY-NEW-543` 2026-12-16 White dwarfs with temperature: the package's carbon white dwarf given heat (electrons at a temperature, the ions' heat, light), a helium and (not cited by the section) [also: dark-holes]
 
 **By hand and readings** (2)
 
@@ -3677,7 +3710,7 @@ Claims cite: `CRY-858`, `CRY-864`, `CRY-870`, `CRY-1291`, `CRY-1269`.
 - ■ `CRY-1382` 2026-12-07 In Lean: on the Hinge the crowd's inverse temperature 1/T_c := ln(alpha/omega) equals ln N and -2 phi, is positive, zero, negative as omega  (not cited by the section)
 - ■ `CRY-1439` 2026-12-07 In Lean: one theorem collects over all 23 W-rings that the plain share sorts them into 12 cold, 6 at the equator, 4 hot and 1 at the limit,  (not cited by the section)
 
-**Computed** (6)
+**Computed** (7)
 
 - ▣ `CRY-864` 2026-12-02 Second read of the crowd and its temperature (CRY-858): the identities, the frame crowd on E8 and the horizon numbers are confirmed; three s
 - ▣ `CRY-1291` 2026-12-06 The crowd rule's inverse temperature 1/T_c = ln N equals -2 phi (and -kappa t + bounded along a light ray): it is the chart height, not the 
@@ -3685,6 +3718,7 @@ Claims cite: `CRY-858`, `CRY-864`, `CRY-870`, `CRY-1291`, `CRY-1269`.
 - ▣ `CRY-1396` 2026-12-07 The crowd temperature of ticks, 1/T_c = ln(alpha/omega) = -2 phi, runs from +0 at the empty start through infinity at empty space to -0 at t (not cited by the section)
 - ▣ `CRY-1424` 2026-12-07 Radiation pressure is rho/3 exactly on the four null links, 0.33 to 0.31 on the massless BCC walk, and P V/(N T) is 1.0029 for a dilute Ferm (not cited by the section)
 - ▣ `CRY-NEW-505` 2026-12-15 The temperature of a moving body is its rest temperature (Landsberg), and a moving reader sees a black body T0/(gamma (1 - beta cos theta))  (not cited by the section)
+- ▣ `CRY-NEW-544` 2026-12-16 Superconductivity's universal numbers: a place's two fermion modes make the pair P = c_down c_up, a spin singlet of charge 2 Q_e = -2 whose  (not cited by the section) [also: pauli-and-charge]
 
 **By hand and readings** (1)
 
@@ -3771,7 +3805,7 @@ Claims cite: `CRY-858`, `CRY-870`, `BOT-093`, `BOT-091`, `COS-004`, `CRY-1237`, 
 
 Old map: 1 records; none cited by the spine.
 
-## Cosmology: the world as a whole
+## Cosmology: the universe as a whole
 
 ### The stack of frames as a time axis: one E8 at every whole number, a day shifts each root by its own number of frames, E8 returns in thirty ticks and E9 does not (`stack-as-time`, HL-89; rung: The stack as a time axis)
 

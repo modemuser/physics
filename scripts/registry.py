@@ -10,7 +10,7 @@ def lean_path(ref):
 ROPES = [('BOT', 'bottom', 'The bottom: bits, ticks, the event of two, the net'), ('STA', 'statics', 'Gravity at rest'),
          ('EIN', 'einstein', 'Einstein in time'),
          ('QUA', 'quantum', 'Quantum'), ('WAL', 'wall', 'The wall and the region'), ('MAT', 'matter', 'Matter, charge, the tower'),
-         ('COS', 'cosmology', 'Cosmology: the world as a whole, its beginning and its end (no comparison with measurements yet)'),
+         ('COS', 'cosmology', 'Cosmology: the universe as a whole, its beginning and its end (no comparison with measurements yet)'),
          ('PRJ', 'project', 'Papers, cleanup, tooling'),
          # The bridges from the clean crystal to the old one (27 to 28 Nov), archived on the old map; ids stay CRY-nnn.
          ('REB', 'rebase', 'Bridges from the clean crystal to the old one (archived 28 Nov; ids CRY-nnn)')]

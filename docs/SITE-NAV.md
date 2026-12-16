@@ -21,6 +21,6 @@ One structure for the whole site, so menus never shift between pages.
 | `Method` | `Method · Feynman diagrams · How it was made · Progress · Proofs` |
 | `See` | `Holodeck · Two stars` |
 | `Sheets` | `Overview · Unskewed · A3 sheets · Big sheet` |
-| `Status` | `Overview · PDG · IAEA · NIST · CODATA · Planck` |
+| `Status` | `Overview · PDG · IAEA · NIST · CODATA · Planck · Laws · Observations` |
 | `Claims` | index page (claim pages carry `Claims › <ID>`) |
 | `GitHub ↗` | external link to the repository |

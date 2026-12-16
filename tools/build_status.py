@@ -817,6 +817,9 @@ def render_iaea_html(iaea: dict, sb_data: dict | None = None) -> str:
     iaea_note, _ = _iaea_prices_note(iaea)
     pts_json = json.dumps(iaea["points"], separators=(",", ":"))
     iaea_tip = sw("st.iaea_tip")
+    laws_obs = (sb_data or {}).get("laws_observations") or build_scoreboard.build_laws_and_observations_data(ROOT)
+    ls = laws_obs["laws"]["summary"]
+    os_ = laws_obs["observations"]["summary"]
     body = f"""
 <header class="hero">
   <h1>{sw_html('st.iaea_title')}</h1>
@@ -962,6 +965,9 @@ def render_nist_html(nist: dict, sb_data: dict | None = None) -> str:
             f"<td>{sw_html('st.nist_cov_detail', hf=nist['hf_covered_count'], meas=nist['measured_count'], pct='5%', w5=nist['hf_within_5pct'])}</td></tr>\n"
             f"    <tr><td>{sw_html('st.med_rel_err')}</td><td class='num'>{med_str}</td><td>{sw_html('st.nist_hf_range', zmax=18)}</td></tr>"
         )
+    laws_obs = (sb_data or {}).get("laws_observations") or build_scoreboard.build_laws_and_observations_data(ROOT)
+    ls = laws_obs["laws"]["summary"]
+    os_ = laws_obs["observations"]["summary"]
     body = f"""
 <header class="hero">
   <h1>{sw_html('st.nist_title')}</h1>
@@ -1340,6 +1346,9 @@ def render_pdg_html(pdg: dict, root: str = ROOT, sb_data: dict | None = None) ->
             f"<td>{html.escape(nv.get('why') or '')}</td></tr>"
         )
 
+    laws_obs = (sb_data or {}).get("laws_observations") or build_scoreboard.build_laws_and_observations_data(ROOT)
+    ls = laws_obs["laws"]["summary"]
+    os_ = laws_obs["observations"]["summary"]
     body = f"""
 <header class="hero">
   <h1>{html.escape(pdg.get('title') or sw('st.pdg_title'))}</h1>
@@ -1394,6 +1403,9 @@ def render_pdg_html(pdg: dict, root: str = ROOT, sb_data: dict | None = None) ->
 def render_codata_html(sb_data: dict) -> str:
     ds = sb_data["datasets"]["codata"]
     s = ds["summary"]
+    laws_obs = (sb_data or {}).get("laws_observations") or build_scoreboard.build_laws_and_observations_data(ROOT)
+    ls = laws_obs["laws"]["summary"]
+    os_ = laws_obs["observations"]["summary"]
     body = f"""
 <header class="hero">
   <h1>{sw_html('st.codata_title')}</h1>
@@ -1409,6 +1421,9 @@ def render_codata_html(sb_data: dict) -> str:
 def render_planck_html(sb_data: dict) -> str:
     ds = sb_data["datasets"]["planck"]
     s = ds["summary"]
+    laws_obs = (sb_data or {}).get("laws_observations") or build_scoreboard.build_laws_and_observations_data(ROOT)
+    ls = laws_obs["laws"]["summary"]
+    os_ = laws_obs["observations"]["summary"]
     body = f"""
 <header class="hero">
   <h1>{sw_html('st.planck_title')}</h1>
@@ -1419,6 +1434,166 @@ def render_planck_html(sb_data: dict) -> str:
 {build_scoreboard.render_dataset_scoreboard_panel(sb_data, "planck")}
 """
     return render_page(f"Planck status — {SITE_TITLE}", body, mathjax=False)
+
+
+def render_laws_html(laws_data: dict) -> str:
+    s = laws_data["summary"]
+    chapters_html = []
+    for idx, ch in enumerate(laws_data["chapters"], 1):
+        items = []
+        for e in ch["entries"]:
+            fl = e["fill"]
+            if fl == 3:
+                row_cls, badge_cls = "pdg-row", "badge-ok"
+            elif fl == 2:
+                row_cls, badge_cls = "pdg-row pdg-row-part", "badge-lean"
+            elif fl == 1:
+                row_cls, badge_cls = "pdg-row pdg-row-part", "badge-comp"
+            else:
+                row_cls, badge_cls = "pdg-row pdg-row-open", "badge"
+            rid = html.escape(e["id"])
+            rec_html = (
+                f"<code>{rid}</code>"
+                if e["id"].startswith("CRY-NEW-")
+                else f"<a href='../claims/{rid}.html'><code>{rid}</code></a>"
+            )
+            parts_str = (
+                f"{e['parts_count']} ({e['parts_proven']} proven)"
+                if e["parts_count"]
+                else "—"
+            )
+            sec_html = (
+                f"<a href='../book.html#{html.escape(e['section'])}'>{html.escape(e['section_short'])}</a>"
+                if e["section"]
+                else "—"
+            )
+            proof_parts = []
+            if e["lean_url"]:
+                proof_parts.append(f"<a href='{html.escape(e['lean_url'])}'><code>{html.escape(e['lean_label'])}</code></a>")
+            for tl in e.get("tests") or []:
+                proof_parts.append(f"<a href='{html.escape(tl['url'])}'><code>{html.escape(tl['label'])}</code></a>")
+            proof_html = " · ".join(proof_parts) if proof_parts else "—"
+            papers_html = html.escape(e["papers"]) if e.get("papers") else "—"
+            items.append(
+                f"<article class='{row_cls}' id='law-{rid}'>"
+                f"<div class='pdg-head'><span class='pdg-name'>{html.escape(e['name'])}</span>"
+                f"<span class='badge {badge_cls}'>{html.escape(e['fill_label'])}</span></div>"
+                f"<div class='pdg-nums'>"
+                f"<div><span class='lbl'>{sw_html('st.lbl_record')}</span>{rec_html}</div>"
+                f"<div><span class='lbl'>{sw_html('st.lbl_parts')}</span>{html.escape(parts_str)}</div>"
+                f"<div><span class='lbl'>{sw_html('st.lbl_section')}</span>{sec_html}</div>"
+                f"<div><span class='lbl'>{sw_html('st.lbl_lean')}</span>{proof_html}</div>"
+                f"</div>"
+                f"<div class='pdg-test'><span class='lbl'>{sw_html('st.lbl_papers')}</span>{papers_html}</div>"
+                f"</article>"
+            )
+        chapters_html.append(
+            f"<h2><span class='num'>{idx}</span> {html.escape(ch['chapter'])} ({len(ch['entries'])})</h2>"
+            f"<div class='pdg-rows'>{''.join(items)}</div>"
+        )
+    bar_html = build_scoreboard._reg_bar_html(s["whole"], s["in_part"], s["open"], s["total"])
+    body = f"""
+<header class="hero">
+  <h1>{sw_html('st.laws_title')}</h1>
+  {status_subnav("laws")}
+  <p class="lead">{sw_html('st.laws_lead')}</p>
+  <p class="meta-line">Data: <a href="laws.json">laws.json</a></p>
+</header>
+{bar_html}
+<div class="table-scroll"><table class="data summary-table">
+  <thead><tr><th>{sw_html('st.lbl_fill')}</th><th class="num">Count</th></tr></thead>
+  <tbody>
+    <tr><td>{sw_html('st.law_whole')}</td><td class="num">{s['whole']}</td></tr>
+    <tr><td>{sw_html('st.law_part_proven')}</td><td class="num">{s['part_proven']}</td></tr>
+    <tr><td>{sw_html('st.law_computed')}</td><td class="num">{s['computed']}</td></tr>
+    <tr><td>{sw_html('st.law_open')}</td><td class="num">{s['open']}</td></tr>
+    <tr><td>Total</td><td class="num">{s['total']}</td></tr>
+  </tbody>
+</table></div>
+{''.join(chapters_html)}
+"""
+    return render_page(f"Laws — {SITE_TITLE}", body, mathjax=False)
+
+
+def render_observations_html(obs_data: dict) -> str:
+    s = obs_data["summary"]
+    bst = s["by_state"]
+    chapters_html = []
+    for idx, ch in enumerate(obs_data["chapters"], 1):
+        items = []
+        for e in ch["entries"]:
+            st = e["state"]
+            if st in ("filled", "escaped"):
+                row_cls, badge_cls = "pdg-row", "badge-ok"
+            elif st == "part":
+                row_cls, badge_cls = "pdg-row pdg-row-part", "badge-comp"
+            elif st in ("different", "not_evaded", "broken"):
+                row_cls, badge_cls = "pdg-row pdg-row-off", "badge-warn"
+            else:
+                row_cls, badge_cls = "pdg-row pdg-row-open", "badge"
+            eid = html.escape(e["id"])
+            rec_links = []
+            for r in e.get("records") or []:
+                re_id = html.escape(r)
+                if r.startswith("CRY-NEW-"):
+                    rec_links.append(f"<code>{re_id}</code>")
+                else:
+                    rec_links.append(f"<a href='../claims/{re_id}.html'><code>{re_id}</code></a>")
+            rec_html = " · ".join(rec_links) if rec_links else "—"
+            test_links = [
+                f"<a href='{html.escape(tl['url'])}'><code>{html.escape(tl['label'])}</code></a>"
+                for tl in (e.get("tests") or [])
+            ]
+            test_html = " · ".join(test_links) if test_links else "—"
+            sec_html = (
+                f"<a href='../book.html#{html.escape(e['section'])}'>{html.escape(e['section_short'])}</a>"
+                if e["section"]
+                else "—"
+            )
+            papers_html = html.escape(e["papers"]) if e.get("papers") else "—"
+            badge_sfx = f" ({sw('st.obs_state_from_test')})" if e.get("test_derived") else ""
+            items.append(
+                f"<article class='{row_cls}' id='obs-{eid}'>"
+                f"<div class='pdg-head'><span class='pdg-name'>{html.escape(e['name'])}</span>"
+                f"<span class='badge {badge_cls}'>{html.escape(e['state_label'])}{html.escape(badge_sfx)}</span></div>"
+                f"<div class='pdg-nums'>"
+                f"<div><span class='lbl'>{sw_html('st.lbl_record')}</span><a href='../claims/{eid}.html'><code>{eid}</code></a>"
+                f"{(' · ' + rec_html) if rec_links else ''}</div>"
+                f"<div><span class='lbl'>{sw_html('st.lbl_test')}</span>{test_html}</div>"
+                f"<div><span class='lbl'>{sw_html('st.lbl_section')}</span>{sec_html}</div>"
+                f"<div><span class='lbl'>{sw_html('st.lbl_tier')}</span>{html.escape(str(e.get('tier') or '—'))}</div>"
+                f"</div>"
+                f"<div class='pdg-test'><span class='lbl'>{sw_html('st.lbl_papers')}</span>{papers_html}</div>"
+                f"</article>"
+            )
+        chapters_html.append(
+            f"<h2><span class='num'>{idx}</span> {html.escape(ch['chapter'])} ({len(ch['entries'])})</h2>"
+            f"<div class='pdg-rows'>{''.join(items)}</div>"
+        )
+    bar_html = build_scoreboard._reg_bar_html(s["reached"], s["in_part"], s["open"], s["total"])
+    state_rows = "".join(
+        f"<tr><td>{sw_html(f'st.obs_{k}')}</td><td class='num'>{bst.get(k, 0)}</td></tr>"
+        for k in build_scoreboard._EST_STATE_ORDER
+        if bst.get(k, 0) > 0
+    )
+    body = f"""
+<header class="hero">
+  <h1>{sw_html('st.obs_title')}</h1>
+  {status_subnav("observations")}
+  <p class="lead">{sw_html('st.obs_lead')}</p>
+  <p class="meta-line">Data: <a href="observations.json">observations.json</a></p>
+</header>
+{bar_html}
+<div class="table-scroll"><table class="data summary-table">
+  <thead><tr><th>{sw_html('st.lbl_state')}</th><th class="num">Count</th></tr></thead>
+  <tbody>
+    {state_rows}
+    <tr><td>Total</td><td class="num">{s['total']}</td></tr>
+  </tbody>
+</table></div>
+{''.join(chapters_html)}
+"""
+    return render_page(f"Observations — {SITE_TITLE}", body, mathjax=False)
 
 
 def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, history: list[dict], ver: str, sb_data: dict | None = None) -> str:
@@ -1473,6 +1648,9 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
         nist_door_ps = (
             f"<p>{sw_html('st.nist_card', exact=nist['config_exact_count'], total=nist['config_covered_count'], rate=nist_cfg_rate, cov=nist_cov_pct, med=nist_med)}</p>"
         )
+    laws_obs = (sb_data or {}).get("laws_observations") or build_scoreboard.build_laws_and_observations_data(ROOT)
+    ls = laws_obs["laws"]["summary"]
+    os_ = laws_obs["observations"]["summary"]
     body = f"""
 <header class="hero">
   <h1>{sw_html('st.index_title')}</h1>
@@ -1510,6 +1688,18 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
     <h2>{sw_html('sb.ds_planck_title')}</h2>
     <p>{sw_html('st.planck_card', edition=(sb_data or {}).get('editions', {}).get('planck', 'Planck 2018'), total=((sb_data or {}).get('datasets', {}).get('planck', {}).get('summary', {}).get('total', 0)))}</p>
     <div class="links"><a href="planck.html">{sw_html('st.planck_open')}</a> · <a href="scoreboard.json">scoreboard.json</a></div>
+  </article>
+
+  <article class="door">
+    <h2>{sw_html('sb.laws_title')}</h2>
+    <p>{sw_html('st.laws_card', total=ls['total'], whole=ls['whole'], part_proven=ls['part_proven'], computed=ls['computed'], open=ls['open'])}</p>
+    <div class="links"><a href="laws.html">{sw_html('st.laws_open')}</a> · <a href="laws.json">laws.json</a></div>
+  </article>
+
+  <article class="door">
+    <h2>{sw_html('sb.obs_title')}</h2>
+    <p>{sw_html('st.obs_card', total=os_['total'], reached=os_['reached'], in_part=os_['in_part'], open=os_['open'])}</p>
+    <div class="links"><a href="observations.html">{sw_html('st.obs_open')}</a> · <a href="observations.json">observations.json</a></div>
   </article>
 </section>
 
@@ -1555,11 +1745,14 @@ def main(argv: list[str] | None = None) -> int:
     snap = make_snapshot(ver, iaea, nist, pdg, open_data)
     history = build_history(root, snap)
 
+    laws_obs = sb_data.get("laws_observations") or build_scoreboard.build_laws_and_observations_data(root)
     for name, data in (
         ("iaea.json", iaea),
         ("nist.json", nist),
         ("pdg.json", pdg),
         ("scoreboard.json", sb_data),
+        ("laws.json", laws_obs["laws"]),
+        ("observations.json", laws_obs["observations"]),
         ("open.json", open_data),
         ("history.json", history),
     ):
@@ -1577,6 +1770,10 @@ def main(argv: list[str] | None = None) -> int:
         f.write(render_codata_html(sb_data))
     with open(os.path.join(out_dir, "planck.html"), "w", encoding="utf-8") as f:
         f.write(render_planck_html(sb_data))
+    with open(os.path.join(out_dir, "laws.html"), "w", encoding="utf-8") as f:
+        f.write(render_laws_html(laws_obs["laws"]))
+    with open(os.path.join(out_dir, "observations.html"), "w", encoding="utf-8") as f:
+        f.write(render_observations_html(laws_obs["observations"]))
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
         f.write(render_status_index(iaea, nist, pdg, open_data, history, ver, sb_data=sb_data))
 

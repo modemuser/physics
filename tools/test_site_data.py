@@ -276,6 +276,8 @@ def check_titles(site_dir: str) -> None:
         os.path.join("status", "pdg.html"),
         os.path.join("status", "codata.html"),
         os.path.join("status", "planck.html"),
+        os.path.join("status", "laws.html"),
+        os.path.join("status", "observations.html"),
         os.path.join("sheets", "index.html"),
         os.path.join("sheets", "cheatsheet.html"),
         os.path.join("sheets", "cheatsheet-big.html"),
@@ -471,7 +473,7 @@ def check_nav(site_dir: str) -> None:
     sec_pages = {s[0]: [k for k, _, _ in s[3]] for s in SITE_SECTIONS}
     assert sec_pages["method"] == ["method", "feynman", "made", "progress", "proofs"], sec_pages["method"]
     assert sec_pages["sheets"] == ["sheets-index", "cheatsheet-unskewed", "cheatsheet", "cheatsheet-big"], sec_pages["sheets"]
-    assert sec_pages["status"] == ["status-index", "pdg", "iaea", "nist", "codata", "planck"], sec_pages["status"]
+    assert sec_pages["status"] == ["status-index", "pdg", "iaea", "nist", "codata", "planck", "laws", "observations"], sec_pages["status"]
     for old_map_red in (os.path.join(site_dir, "map", "index.html"), os.path.join(site_dir, "map.html")):
         assert os.path.isfile(old_map_red), f"missing redirect {old_map_red}"
         assert "one-map.html" in open(old_map_red, encoding="utf-8").read(), old_map_red
@@ -482,7 +484,7 @@ def check_nav(site_dir: str) -> None:
     jump_links = re.findall(r"<a href='#([^']+)'>", m_toc.group(1))
     assert 4 <= len(jump_links) <= 6, jump_links
     # the status pages' own sub-links are one secondary line under the title, not a second menu
-    for name in ("index", "iaea", "nist", "pdg", "codata", "planck"):
+    for name in ("index", "iaea", "nist", "pdg", "codata", "planck", "laws", "observations"):
         page = open(os.path.join(site_dir, "status", f"{name}.html"), encoding="utf-8").read()
         assert page.count("<p class='subnav'>") == 1, name
         assert page.index("<h1>") < page.index("<p class='subnav'>"), name
@@ -695,7 +697,7 @@ def check_scoreboard_contract(site_dir: str) -> None:
     # Item 1 scale order: PDG, IAEA, NIST, CODATA, Planck
     assert bs.DATASETS == ("pdg", "iaea", "nist", "codata", "planck"), bs.DATASETS
     status_nav = [k for k, _, _ in dict((s[0], s[3]) for s in SITE_SECTIONS)["status"]]
-    assert status_nav == ["status-index", "pdg", "iaea", "nist", "codata", "planck"], status_nav
+    assert status_nav == ["status-index", "pdg", "iaea", "nist", "codata", "planck", "laws", "observations"], status_nav
     glance_order = re.findall(r'data-sb-dataset="([a-z]+)"', glances_html.split('class="sb-glances"', 1)[1])
     assert glance_order == ["pdg", "iaea", "nist", "codata", "planck"], glance_order
 
@@ -1101,6 +1103,92 @@ def check_book_mobile_overflow(site_dir: str) -> None:
     assert not unwrapped, f"book.html has unwrapped tables: {unwrapped[:5]}"
 
 
+def check_laws_and_observations(site_dir: str) -> None:
+    """Batch 21 (0): Laws and Observations block in #where-it-stands, status/laws.html, status/observations.html,
+    and guard that established.json states agree with their named tests."""
+    import build_scoreboard as bs
+
+    # 1. Guard: established.json state agrees with its test's actual result
+    disagreements = bs.check_established_test_agreement(ROOT, run_tests=True)
+    assert not disagreements, (
+        f"established.json disagrees with tests ({len(disagreements)}):\n"
+        + "\n".join(f"  {d}" for d in disagreements)
+    )
+
+    # 2. Computed data files exist and match registry + test-derived states
+    laws_json_p = os.path.join(site_dir, "status", "laws.json")
+    obs_json_p = os.path.join(site_dir, "status", "observations.json")
+    assert os.path.isfile(laws_json_p), "missing site/status/laws.json"
+    assert os.path.isfile(obs_json_p), "missing site/status/observations.json"
+    laws_data = json.load(open(laws_json_p, encoding="utf-8"))
+    obs_data = json.load(open(obs_json_p, encoding="utf-8"))
+
+    crystal_recs = [
+        json.loads(line)
+        for line in open(os.path.join(ROOT, "registry", "results", "crystal.jsonl"), encoding="utf-8")
+        if line.strip()
+    ]
+    raw_laws = [r for r in crystal_recs if r.get("name") and not r.get("part_of")]
+    assert laws_data["summary"]["total"] == len(raw_laws) > 0
+    assert (
+        laws_data["summary"]["whole"]
+        + laws_data["summary"]["part_proven"]
+        + laws_data["summary"]["computed"]
+        + laws_data["summary"]["open"]
+        == laws_data["summary"]["total"]
+    )
+    assert laws_data["summary"]["in_part"] == laws_data["summary"]["part_proven"] + laws_data["summary"]["computed"]
+
+    est_raw = json.load(open(os.path.join(ROOT, "registry", "established.json"), encoding="utf-8"))
+    assert obs_data["summary"]["total"] == len(est_raw) > 0
+    assert (
+        obs_data["summary"]["reached"]
+        + obs_data["summary"]["in_part"]
+        + obs_data["summary"]["open"]
+        == obs_data["summary"]["total"]
+    )
+
+    # 3. #where-it-stands on index.html and status/index.html has Laws & Observations after the 5 dataset glances
+    for rel in ("index.html", os.path.join("status", "index.html")):
+        txt = open(os.path.join(site_dir, rel), encoding="utf-8").read()
+        stands = txt.split('id="where-it-stands"', 1)[1].split("</section>", 1)[0]
+        assert 'id="laws-and-observations"' in stands, f"{rel} missing #laws-and-observations"
+        assert stands.index("sb-editions") < stands.index('id="laws-and-observations"')
+        prefix = "" if rel == "index.html" else ""
+        href_laws = "status/laws.html" if rel == "index.html" else "laws.html"
+        href_obs = "status/observations.html" if rel == "index.html" else "observations.html"
+        assert f'href="{href_laws}"' in stands and f'href="{href_obs}"' in stands, rel
+        m_laws = re.search(r'data-sb-overview="laws".*?</article>', stands, re.S)
+        m_obs = re.search(r'data-sb-overview="observations".*?</article>', stands, re.S)
+        assert m_laws and m_obs, f"{rel} missing Laws/Observations glance cards"
+        laws_card, obs_card = m_laws.group(0), m_obs.group(0)
+        assert f">{laws_data['summary']['total']}<" in laws_card
+        assert f">{obs_data['summary']['total']}<" in obs_card
+        assert "sb-bar-reg" in laws_card and "sb-bar-reg" in obs_card
+        assert "sb-bar-filled" in laws_card and "sb-bar-part" in laws_card and "sb-bar-open" in laws_card
+        assert "sb-bar-filled" in obs_card and "sb-bar-part" in obs_card and "sb-bar-open" in obs_card
+        ls = laws_data["summary"]
+        assert f"{ls['whole']} whole" in laws_card and f"{ls['in_part']} in part" in laws_card and f"{ls['open']} open" in laws_card
+        os_ = obs_data["summary"]
+        assert f"{os_['reached']} reached" in obs_card and f"{os_['in_part']} in part" in obs_card and f"{os_['open']} open" in obs_card
+
+    # 4. status/laws.html and status/observations.html grouped by book chapter with fill/state, record/test, papers
+    laws_html = open(os.path.join(site_dir, "status", "laws.html"), encoding="utf-8").read()
+    obs_html = open(os.path.join(site_dir, "status", "observations.html"), encoding="utf-8").read()
+    for name, page, data in (("laws", laws_html, laws_data), ("observations", obs_html, obs_data)):
+        assert f"href='../status/{name}.html' aria-current='page'" in page or f'href="../status/{name}.html" aria-current="page"' in page, name
+        assert "pdg-rows" in page and "pdg-row" in page, name
+        assert len(data["chapters"]) >= 5, (name, len(data["chapters"]))
+        for ch in data["chapters"]:
+            assert html.escape(ch["chapter"]) in page, (name, ch["chapter"])
+        for ent in data["entries"][:15]:
+            assert html.escape(ent["name"]) in page, (name, ent["id"])
+            assert html.escape(ent["id"]) in page, (name, ent["id"])
+            if ent.get("papers"):
+                assert html.escape(ent["papers"]) in page, (name, ent["id"], ent["papers"])
+    assert "not_evaded" not in obs_html and "Diamonds" not in obs_html
+
+
 def main() -> int:
     site_dir = os.path.join(ROOT, "site")
     check_sheets(site_dir)
@@ -1122,6 +1210,7 @@ def main() -> int:
     check_scoreboard_live()
     check_nist_lamb_shift_card(site_dir)
     check_paper_sheets_on_web(site_dir)
+    check_laws_and_observations(site_dir)
     print("test_site_data: all site JSON data matches physics package and registry.")
     return 0
 

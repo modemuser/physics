@@ -17,6 +17,7 @@ import ast
 import collections.abc
 import dataclasses
 import decimal
+import weakref
 import enum
 import functools
 import importlib
@@ -88,6 +89,7 @@ _IMMUTABLE_ATOMS = (
     mpmath.mpc,
     pathlib.Path,
     re.Pattern,
+    weakref.ReferenceType,   # a weak reference cannot be pointed elsewhere (net.Net._split holds its symbol so)
     enum.Enum,
     np.generic,
 )

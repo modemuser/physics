@@ -69,8 +69,9 @@ def unified_weak_angle() -> Fraction:
 
 
 def reading_share() -> Fraction:
-    """omega at the reading point: the full-symmetry weak angle (config "reading_share", the put-in), or the Fraction
-    the setting is turned to"""
+    """omega at the reading point: the full-symmetry weak angle (config "reading_share"), or the Fraction
+    the setting is turned to.
+    ansatz: reading_share"""
     s = config.get("reading_share")
     if s == "unified weak angle":
         return unified_weak_angle()
@@ -84,7 +85,8 @@ def reading_shares() -> tuple[Fraction, Fraction]:
 
 
 def reading_point() -> Fraction:
-    """u = omega - alpha = 2 omega - 1 at the reading point: -1/4"""
+    """u = omega - alpha = 2 omega - 1 at the reading point: -1/4.
+    ansatz: reading_share"""
     return u_from_shares(*reading_shares())
 
 

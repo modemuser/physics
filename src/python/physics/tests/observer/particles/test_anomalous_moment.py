@@ -291,6 +291,22 @@ def test_the_modems_read_out_against_the_measured_moment() -> None:
     assert math.isclose(a2, 1.3469, abs_tol=10 ** -4)
 
 
+def test_gravitys_full_turn_on_the_electrons_line_moves_only_the_coupling() -> None:
+    """(Run 2763) Run 2760's screening, 1/alpha -> 1/alpha - S with S = 2/3 over one full turn (config
+    gravity_full_turn), read on the electron's loop: the series in alpha keeps a_2 and adds S a_2 to the coefficient of
+    alpha^2 (screened_series), exactly, on the discrete day's five e. With Schwinger's a_2 = 1/(2 pi) the turn's share
+    of the alpha^2 coefficient is S/(2 pi) = 1/(3 pi), i.e. pi/3 in units of (alpha/pi)^2 (Petermann's place; the
+    comparison is the target below)."""
+    S = A.full_turn_shift()
+    assert math.isclose(S, 2 / 3)
+    third = Fraction(2, 3)
+    for s in _series("e", DAY, A.theta_turn):
+        c = A.screened_series(s, third)
+        assert c[:4] == s[:4] and c[4] == s[4] + third * s[2]
+    h = alphabet.half_turn()                             # pi
+    assert math.isclose(S / alphabet.turn() * h ** 2, h / 3)
+
+
 # ---------------------------------------------------------------------------------------------------- the targets
 
 def _petermann() -> float:
@@ -374,6 +390,32 @@ def test_target_the_muon_anomaly_is_codatas() -> None:
     a_mu, s, _ = codata.value("muon mag. mom. anomaly")
     ours = A.anomaly(_alpha(), _series("e", DAY, A.theta_turn)[0])
     assert abs(ours - a_mu) <= s, ours
+
+
+def _full_turn_reason() -> str:
+    from physics.tests.observer.atoms.test_alpha_from_the_hinge import _pairs_and_scales
+    pairs, m = _pairs_and_scales()
+    a_e = codata.value("electron mag. mom. anomaly")[0]
+    turned = A.electron_anomaly_read_through_the_screening(reading_point(), m["Z"], pairs, m["W"])
+    plain = A.electron_anomaly_read_through_the_screening(reading_point(), m["Z"], pairs, m["W"], full_turn=False)
+    h = alphabet.half_turn()
+    return (f"the modem's one loop read with the full turn's coupling gives {turned:.5e}, {turned / a_e:.3f} times the "
+            f"measured ({plain / a_e:.3f} times with the package's alpha(0) unturned): the coefficient 8.4628/(2 pi) "
+            f"dominates; the turn moves alpha up by {(turned / plain - 1) * 100:.2f} per cent, "
+            f"and adds pi/3 = {h / 3:.3f} to the coefficient of (alpha/pi)^2, against Petermann's {_petermann() * h ** 2:.3f}")
+
+
+@expected_failure(_full_turn_reason)
+def test_target_the_electron_anomaly_through_gravitys_full_turn_is_codatas() -> None:
+    """Target (CODATA): the electron's anomalous magnetic moment from the package alone, one loop through the modem's
+    read-out with the coupling the package reads as gravity's (run 2760: the hinge's 1/128 read down to 1/alpha(0) by
+    the modem's screening, then one full turn of unit charge, 1/alpha(0) - 2/3), is CODATA's within its standard
+    uncertainty: the full turn's independent second target."""
+    from physics.tests.observer.atoms.test_alpha_from_the_hinge import _pairs_and_scales
+    pairs, m = _pairs_and_scales()
+    a_e, s, _ = codata.value("electron mag. mom. anomaly")
+    ours = A.electron_anomaly_read_through_the_screening(reading_point(), m["Z"], pairs, m["W"])
+    assert abs(ours - a_e) <= s, ours
 
 
 def main() -> int:

@@ -84,6 +84,7 @@ def compute_counts() -> dict[str, str]:
         "nSettingsNumerics": str(kinds["numerics"]),
         "nSettingsGiven": str(kinds["given"]),
         "nSettingsAnsatz": str(kinds["ansatz"]),
+        "nSettingsAnsatzWord": "ansatz" if kinds["ansatz"] == 1 else 'ans\\"atze',
         "nSettingsPriced": str(priced_total),
         "nSettingsPricedWord": english_word(priced_total).capitalize(),
         "nPriceWhole": str(price["whole"]),

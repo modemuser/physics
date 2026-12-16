@@ -51,7 +51,8 @@ def holon_scales() -> list[Fraction]:
 
 
 def weak_coupling(day: int | None = None) -> Fraction:
-    """alpha_W = g^2/(4 pi) = weak_per_day/ℸ = 1/ℸ: one per tick of a day (run 2372)."""
+    """alpha_W = g^2/(4 pi) = weak_per_day/ℸ = 1/ℸ: one per tick of a day (run 2372).
+    ansatz: weak_per_day"""
     return Fraction(config.get("weak_per_day"), DALETH if day is None else day)
 
 
@@ -74,7 +75,8 @@ def fine_structure(u: Fraction) -> Fraction:
 
 def gravitational_coupling(u: Fraction) -> Fraction:
     """alpha_G = G m^2/(hbar c) = alpha_em 2^-gravity_halvings = (1 - u^2)/ℶ x 2^-ℶ; 2^-127 at the hinge (run 2530).
-    pi-free: the pi of Gauss and Einstein (4 pi G, 8 pi G) comes with the projection onto a sphere."""
+    pi-free: the pi of Gauss and Einstein (4 pi G, 8 pi G) comes with the projection onto a sphere.
+    ansatz: gravity_halvings"""
     return fine_structure(u) / 2 ** config.get("gravity_halvings")
 
 

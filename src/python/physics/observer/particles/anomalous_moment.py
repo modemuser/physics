@@ -478,3 +478,45 @@ def one_loop_modem_value(start: Root, n_ticks: int, turn_of: Callable[[Root], Fr
     """a_2 = r + (DAY/TURN) y as a number, TURN = alphabet.turn() the shared full turn (y's zeta_60 = e^(i TURN/60))."""
     r, y = one_loop_modem(start, n_ticks, turn_of, nyquist)
     return float(r) + DAY / alphabet.turn() * cyclo_value(y)
+
+
+# ---- run 2763: the electron's anomaly through gravity's screening ---------------------------------------------------
+#
+# Run 2760 read gravity's coupling through one more pair of unit charge screening over one full turn of the Mercator,
+# 1/alpha(0) -> 1/alpha(0) - S, S = (1/3 pi) 2 pi = 2/3 (config ansatz gravity_full_turn). The same screening on the
+# electron's line moves only the coupling the loop is read with, never the coefficients a_k: with
+# alpha' = alpha/(1 - S alpha) = alpha sum_n (S alpha)^n,
+#
+#     a = sum_j a_(2j) alpha'^j = sum_m c_m alpha^m,    c_m = sum_(j=1..m) a_(2j) C(m - 1, m - j) S^(m - j),
+#
+# so c_1 = a_2 and c_2 = a_4 + S a_2: the turn's one precision-free trace on the electron is S a_2 in the coefficient
+# of alpha^2 (Petermann's place).
+
+def screened_series(series: Sequence[Fraction], shift: Fraction) -> list[Fraction]:
+    """The anomaly's series in g_c (a = sum_k a_k g_c^k, g_c^2 = alpha') rewritten in g_c^2 = alpha when the loop reads
+    alpha' = 1/(1/alpha - shift): even orders c_m = sum_j a_(2j) C(m - 1, m - j) shift^(m - j), odd orders kept."""
+    out = [Fraction(v) for v in series]
+    for m in range(1, (len(series) - 1) // 2 + 1):
+        out[2 * m] = sum((Fraction(series[2 * j]) * math.comb(m - 1, m - j) * Fraction(shift) ** (m - j)
+                          for j in range(1, m + 1)), Fraction(0))
+    return out
+
+
+def full_turn_shift() -> float:
+    """S = modem_screening over one full turn of one pair of unit charge: 2/3 (run 2760), read on the electron's line
+    (run 2763). ansatz: gravity_full_turn (a config Setting of kind 'ansatz')."""
+    from physics import config
+    from physics.modem.translation.screening import modem_screening
+    unit = 1.0                                           # number: the electron's charge squared, one colourless pair
+    return modem_screening(math.exp(config.get("gravity_full_turn") / 2), [(unit, unit)])
+
+
+def electron_anomaly_read_through_the_screening(u, mu: float, pairs, w_mass: float, full_turn: bool = True) -> float:
+    """a_e at one loop from the package alone: the modem's read-out a_2 (theta's turn, the electron's first line, a day)
+    times the package's coupling, 1/alpha(0) the hinge's 1/alpha(u) read at mu the modem's way, and with full_turn the
+    same screening gravity reads (1/alpha(0) - S, run 2760's ansatz gravity_full_turn); masses from the caller."""
+    from physics.modem.modulation import tick_laws
+    from physics.modem.translation.screening import inverse_alpha_at_zero_read_by_the_modem
+    inv0 = inverse_alpha_at_zero_read_by_the_modem(1 / float(tick_laws.fine_structure(u)), mu, pairs, w_mass)
+    inv = inv0 - full_turn_shift() if full_turn else inv0
+    return one_loop_modem_value(lines()["e"][0], DAY, theta_turn).real / inv

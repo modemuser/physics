@@ -832,9 +832,12 @@ def _make_defaults() -> dict[str, Setting]:
         Setting(
             name="nucleon_spin_split",
             value=0.25,
-            meaning="Share of the day's spin-isospin split that a nucleon pair feels around the seesaws' SU(4) mean (30 w a pair): pull = 30 (1 - s) + s (the day's own ground pull). s = 0 is SU(4) exact (spin-zero pair bound), s = 1 the full day (deuteron 54 w, light nuclei too loose). s = 1/4 (run 2367): t/d 3.76, He-4/d 12.61, spin-zero pair loose. Chosen from the table's need, not derived",
-            kind="put in",
+            meaning="Share of the day's spin-isospin split that a nucleon pair feels around the seesaws' SU(4) mean (30 w a pair): pull = 30 (1 - s) + s (the day's own ground pull). s = 0 is SU(4) exact (spin-zero pair bound), s = 1 the full day (deuteron 54 w, light nuclei too loose). s = 1/4 (run 2367): t/d 3.76, He-4/d 12.61, spin-zero pair loose. Chosen from the table's need, not derived (an ansatz since 16 Dec)",
+            kind="ansatz",
             used_by=("observer.nuclei.spin_isospin.pull_per_pair", "observer.nuclei.few_body.light_nuclei"),
+            reaches=("test_light_nuclei_with_a_quarter_of_the_spin_split",),
+            to_find="why a nucleon pair feels a quarter of the day's spin-isospin split around the SU(4) mean: the "
+                    "share from how two E8s join (a pair's seesaws), not from the light nuclei's table",
         ),
         Setting(
             name="fk_alpha",
@@ -1246,9 +1249,14 @@ def _make_defaults() -> dict[str, Setting]:
         Setting(
             name="weak_per_day",
             value=1,
-            meaning="alpha_W = weak_per_day/day: one per tick of a day, 1/30 (run 2372, a count match, not derived)",
-            kind="put in",
+            meaning="alpha_W = weak_per_day/day: one per tick of a day, 1/30 (run 2372, a count match, not derived; an ansatz since 16 Dec)",
+            kind="ansatz",
             used_by=("modem.modulation.tick_laws.weak_coupling", "modem.projection.weak_coupling"),
+            reaches=("test_alpha_W_and_alpha_s_in_quantum_is_alpha_over_sin_squared_theta",
+                     "test_alpha_W_in_einstein_is_fermis_constant_over_the_w_mass"),
+            to_find="alpha_W from the structure the way the reading point's 3/8 comes from E8's roots (a share of the "
+                    "structure set equal to an angle of E8); 1/alpha_2(M_Z) = 29.585 asks for more than one per tick "
+                    "(test_alpha_w_at_mz_is_the_pdgs, an expected failure)",
         ),
         Setting(
             name="strong_per_day",
@@ -1260,20 +1268,30 @@ def _make_defaults() -> dict[str, Setting]:
         Setting(
             name="gravity_halvings",
             value=120,
-            meaning="alpha_G = alpha(u) 2^-gravity_halvings: the charge's coupling halved once per tick of the body (120); 2^-127 at the hinge (run 2530, CRY-NEW-346; a count match on CODATA's alpha_G, no mechanism yet)",
-            kind="put in",
+            meaning="alpha_G = alpha(u) 2^-gravity_halvings: the charge's coupling halved once per tick of the body (120); 2^-127 at the hinge (run 2530, CRY-NEW-346; a count match on CODATA's alpha_G, no mechanism yet; an ansatz since 16 Dec, the other half of gravity with gravity_full_turn)",
+            kind="ansatz",
             used_by=("modem.modulation.tick_laws.gravitational_coupling", "modem.projection.gravitational_coupling"),
+            reaches=("test_target_the_machines_alpha_G_is_codatas_within_Gs_uncertainty",
+                     "test_target_the_hubble_constant_from_the_package_is_plancks",
+                     "test_alpha_G_in_einstein_is_half_the_schwarzschild_radius_over_the_compton_wavelength",
+                     "test_alpha_G_in_statistical_is_the_entropy_per_squared_proton_count",
+                     "test_alpha_G_in_newton_is_the_gravitational_force_in_units_of_hbar_c_over_r_squared",
+                     "test_information_in_einstein_is_the_bekenstein_bound"),
+            to_find="why the charge's coupling is halved once per tick of the body, 120 times, to give gravity's: a "
+                    "mechanism from the stack (one halving a tick of the year), not the count match on CODATA's alpha_G",
         ),
         Setting(
             name="reading_share",
             value="unified weak angle",
-            meaning="Put in (run 2753, CRY-NEW-549): the modem reads the couplings at the point of the projection where "
+            meaning="Ansatz (run 2753, CRY-NEW-549; a put-in until 16 Dec): the modem reads the couplings at the point of the projection where "
                     "the bit share omega equals sin^2 theta_W at full symmetry, 3/8 (computed on E8's roots, "
                     "modem.projection.reading_point.unified_weak_angle), so u = 2 omega - 1 = -1/4: alpha_em = 1/128, sin^2 = 15/64, "
                     "alpha_G = 2^-127. The angle is derived; that a share of the projection equals it is not. A Fraction "
                     "here reads at that omega instead",
-            kind="put in",
+            kind="ansatz",
             used_by=("modem.projection.reading_point.reading_share", "modem.projection.reading_point.reading_point"),
+            reaches=("test_the_reading_point_is_the_only_simple_point_that_gives_alpha_at_zero",
+                     "test_read_at_the_point_and_carried_down_by_qed_u_lands_on_codatas"),
             to_find="why the share of bits where the modem reads equals the full-symmetry weak angle (a lead: run 2742's "
                     "W3 has shares 3/8 photon, 5/8 Z, the same pair)",
         ),
@@ -1358,14 +1376,16 @@ def _make_defaults() -> dict[str, Setting]:
                     "one full turn of the Mercator, ln(mu'^2/m^2) = one turn, so S = (1/3 pi) 2 pi = 2/3 and "
                     "1/alpha(0) -> 1/alpha(0) - 2/3; chosen with 1 + 2 alpha/3 as a guide",
             kind="ansatz",
-            used_by=("modem.translation.screening.gravitational_coupling_read_by_the_proton",),
+            used_by=("modem.translation.screening.gravitational_coupling_read_by_the_proton",
+                     "observer.particles.anomalous_moment.full_turn_shift"),     # the second: run 2763, a miss
             reaches=("test_target_the_machines_alpha_G_is_codatas_within_Gs_uncertainty",
                      "test_target_the_hubble_constant_from_the_package_is_plancks"),     # the second: run 2761
             to_find="why the proton reads gravity one full turn further along the projection than the charge, with "
                     "unit charge: the full turn from the modem's projection itself; G cannot yet tell the resummed "
                     "form (+0.38 sigma) from the first order (-0.68 sigma); the Hubble constant (run 2761, -0.01 "
                     "sigma) is not an independent second hit, since 1920 was read from Planck's H0 with CODATA's "
-                    "alpha_G",
+                    "alpha_G; on the electron's line the same turn misses (run 2763: it adds pi/3 to the coefficient "
+                    "of (alpha/pi)^2 against Petermann's -0.328, and moves a_e up 0.49 per cent)",
         ),
     ]
     for e in entries:

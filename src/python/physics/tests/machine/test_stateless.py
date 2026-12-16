@@ -10,13 +10,14 @@ The targets (established, rule 22):
 
 Stated on the machine: the tick w, the hop along the four links and the meetings hold no state of their own; every bit
 of state is carried by the chronons (on the plate, per chronon: origin and c, its place; root; hid, its hidden root;
-on; off_t; mate, under_mate, under_own and, both ways, top and below, what it carries of its partners), and the
-machine only reflects it. The test: a FRESH engine built from the chronons alone plus the clock, stepped n ticks
+on; age, the ticks since its fusion; mate, under_mate, under_own and, both ways, top and below, what it carries of its
+partners; in the world, per chronon: root, birth and death, and undo, what each meeting it was in changed: its age
+then, the partner's id and its root before), and the machine only reflects it. The test: a FRESH engine built from the chronons alone plus the clock, stepped n ticks
 (forward, and back where the engine runs back), gives the same chronons as the engine itself. A field the fresh engine
 needs that is not a chronon's and not the clock is machine state: an expected failure naming it. The plate's size L,
 its layout and the rule `meet` are the stage and the law, not state that changes; they are given to the fresh plate.
-The observer's record (met, log, hist, nmeet, track, and _sgn, which only signs nmeet) is allowed: it never feeds back
-(rule 21, a guard).
+The observer's record (met, log, hist, nmeet, track, and _sgn, which only signs nmeet; off_t, the tick of a fusion read
+off the age; the full hop's past; the world's events) is allowed: it never feeds back (rule 21, a guard).
 
 Run:  PYTHONPATH=src/python python3 src/python/physics/tests/machine/test_stateless.py
 """
@@ -38,8 +39,8 @@ N = 13                                                    # ticks stepped from t
 LINKS = len(E.LAYOUTS['ii'])                              # the four null links the hop lands on, j = t mod 4
 CLOCK = math.lcm(LINKS, tick.DAY)                         # the clock the plate reads: the links' order and the day
 T0 = CLOCK + tick.DAY + LINKS + 3                         # the cut: past one clock, and t mod DAY and t mod CLOCK give other links
-CHRONON = ('origin', 'c', 'root', 'hid', 'on', 'off_t', 'mate', 'under_mate', 'under_own', 'top', 'below')
-OBSERVER = ('met', 'log', 'hist', 'nmeet', 'track', '_sgn')
+CHRONON = ('origin', 'c', 'root', 'hid', 'on', 'age', 'mate', 'under_mate', 'under_own', 'top', 'below')
+OBSERVER = ('met', 'log', 'hist', 'nmeet', 'track', '_sgn', 'off_t', 'past', 'events')
 
 assert (T0 % tick.DAY) % LINKS != T0 % LINKS               # the cut tells the day from the plate's clock
 
@@ -86,9 +87,8 @@ def cut(name: str) -> E.Plate:
     return E.copy_plate(_CUT[name])
 
 
-def fresh(p: E.Plate, clock: Callable[[int], int], age: bool = False) -> E.Plate:
-    """A new plate from the chronons alone and the clock: the per-chronon arrays copied, t = clock(p.t), nothing else.
-    age: carry off_t as the chronon's age of fusion (shifted with the clock) instead of the absolute tick."""
+def fresh(p: E.Plate, clock: Callable[[int], int]) -> E.Plate:
+    """A new plate from the chronons alone and the clock: the per-chronon arrays copied, t = clock(p.t), nothing else."""
     q = type(p)(p.L, p.layout)
     q.meet = p.meet
     for f in CHRONON:
@@ -96,21 +96,12 @@ def fresh(p: E.Plate, clock: Callable[[int], int], age: bool = False) -> E.Plate
         if v is not None:
             setattr(q, f, v.copy())
     q.t = clock(p.t)
-    if age and p.meet == 'fuse' and q.off_t is not None and q.on is not None:
-        q.off_t = np.where(q.on, -1, q.off_t - (p.t - q.t)).astype(np.int64)
     return q
 
 
 def chronons(p: E.Plate) -> tuple[Any, ...]:
-    """Every chronon's state; under 'fuse' off_t read as the age of a held fusion (t - off_t; -1 for a chronon
-    shown), the one way two clocks can be compared ('fuse_both' never writes off_t)."""
-    out: list[Any] = []
-    for f in CHRONON:
-        v = getattr(p, f, None)
-        if f == 'off_t' and p.meet == 'fuse' and v is not None and p.on is not None:
-            v = np.where(p.on, -1, p.t - v)
-        out.append(None if v is None else v.tolist())
-    return tuple(out)
+    """Every chronon's state, as the chronon carries it."""
+    return tuple(None if (v := getattr(p, f, None)) is None else v.tolist() for f in CHRONON)
 
 
 def _same_after(p: E.Plate, q: E.Plate, back: bool) -> bool:
@@ -185,12 +176,13 @@ def _fresh_world(w: world.World, clock: Callable[[int], int]) -> world.World:
     shift = w.t - q.t
     for c in w.chronons:
         q.chronons.append(world.Chronon(c.root, c.tag, c.born - shift, c.id,
-                                        None if c.died is None else c.died - shift, list(c.log)))
+                                        None if c.died is None else c.died - shift, list(c.log), list(c.undo)))
     return q
 
 
 def _world_chronons(w: world.World) -> list[tuple[Any, ...]]:
-    return [(c.root, c.tag, c.id, w.t - c.born, None if c.died is None else w.t - c.died) for c in w.chronons]
+    return [(c.root, c.tag, c.id, w.t - c.born, None if c.died is None else w.t - c.died, list(c.undo))
+            for c in w.chronons]
 
 
 ENERGY = np.array([sum(reflect.sides(e8.Root(r))) for r in e8.ROOTS], dtype=np.int64)
@@ -237,49 +229,38 @@ def test_target_the_step_depends_on_the_tick_only_through_the_day() -> None:
     assert (f.a == g.a).all() and (f.x == g.x).all(), 'FullHop'
 
 
-@expected_failure("off_t is machine state: 'fuse' keeps the tick of a fusion as an absolute tick and wakes a fused "
-                  "chronon when off_t == t (Plate._unfuse), so a plate rebuilt on the clock t mod 60 holds every "
-                  "fusion made before the cut at the wrong age, forward, and wakes none of them, back. The chronon can "
-                  "carry it as the age of its fusion, a count t - off_t: with that the fresh plate steps and runs back "
-                  "exactly (test_fusion_runs_back_with_the_fusion_carried_as_an_age). The absolute tick also "
-                  "collides with its mark -1 for 'not fused': a fusing plate run back past tick 0 wakes, at t = -1, "
-                  "every chronon shown and fails (ValueError in Plate._count)")
 def test_target_fusion_runs_from_the_chronons_alone() -> None:
     """The chronons carry all state: a fusing plate rebuilt from its chronons as they are and t mod 60 steps N ticks
-    forward, and runs back N ticks, as the plate itself; and a fusing plate runs back past its first tick."""
+    forward, and runs back N ticks, as the plate itself. Reached in run 2726: the held chronon carries the age of its
+    fusion (Plate.age, +1 a step, woken at 0 going back); off_t, the absolute tick, is now only the observer's
+    reading t - age (run 2723 found it machine state)."""
     for back in (False, True):
         p = cut('fusion')
         assert _same_after(p, fresh(p, by_clock), back=back), back
-    p = RULES['fusion']()
-    p.step(2)
-    p.unstep(4)
-    assert p.t == -2
 
 
-@expected_failure("past is machine state: FullHop.unstep pops the kept past (a stack a tick) instead of inverting the "
-                  "step; a full hop rebuilt from (a, x, t mod 60) has no past and does not move back. The step is "
-                  "invertible from its state: <a', theta> = 2 S - <L a, theta> with S = sum_(k != j) x_k, so "
-                  "p = <a', theta> - S, L a = a' - p theta, x_j = x'_j - p (by hand, run 2723)")
 def test_target_the_full_hop_runs_back_from_its_state() -> None:
-    """The full hop rebuilt from its chronons (a, x) and the clock runs back N ticks as the full hop itself."""
+    """The full hop rebuilt from its chronons (a, x) and the clock runs back N ticks as the full hop itself. Reached in
+    run 2726: FullHop.unstep inverts the step from the state, <theta, theta> = 2 giving <a', theta> = 2 S - <L a, theta>
+    with S = sum_(k != j) x_k, so p = <a', theta> - S, a = L^-1 (a' - p theta), x_j = x'_j - p; past is the
+    observer's track (run 2723 found it machine state)."""
     f = _full_hop()
     g = _fresh_full_hop(f, by_clock)
     f.unstep(N)
     g.unstep(N)
-    assert g.t == f.t and (f.a == g.a).all() and (f.x == g.x).all()
+    assert by_clock(g.t) == by_clock(f.t) and (f.a == g.a).all() and (f.x == g.x).all()
 
 
-@expected_failure("events is machine state: World.unstep undoes a meeting from the world's list of events (the roots "
-                  "before, a stack the world keeps), not from the chronons; a world rebuilt from its chronons runs "
-                  "back over the fusion without splitting it. A fused chronon would carry its partner's id and both "
-                  "their roots before, as the plate's hid and mate do")
 def test_target_the_world_runs_back_from_its_chronons() -> None:
-    """The world (machine.world) rebuilt from its chronons and t mod 30 runs back over a fusion as the world itself."""
+    """The world (machine.world) rebuilt from its chronons and t mod 30 runs back over a fusion as the world itself.
+    Reached in run 2726: each chronon that meets carries, on its stack undo, its age at the meeting, the partner's id
+    and its root before; World.unstep pops them; events is the observer's log (run 2723 found it machine state)."""
     w, k = _world()
     q = _fresh_world(w, by_day)
     w.unstep(k + 1)
     q.unstep(k + 1)
     assert _world_chronons(w) == _world_chronons(q)
+    assert [c.died for c in w.chronons[:2]] == [None, None]                  # the fusion is split again
 
 
 @expected_failure("Noether's energy E = sum of a day's squared bits (machine.reflect.sides; 6 to 30 a root, one value "
@@ -305,10 +286,10 @@ def test_the_window_has_meetings() -> None:
 
 def test_the_chronons_and_the_plates_clock_carry_every_step() -> None:
     """Markov on the plate: rebuilt from its chronons and t mod 60 alone, the plate steps forward N ticks as itself,
-    every rule (a fusion's tick carried as its age, as the chronon can carry it); so do Mirror and the full hop."""
+    every rule (a fusion's age carried by the held chronon); so do Mirror and the full hop."""
     for name in RULES:
         p = cut(name)
-        assert _same_after(p, fresh(p, by_clock, age=True), back=False), name
+        assert _same_after(p, fresh(p, by_clock), back=False), name
     m = _mirror()
     q = _fresh_mirror(m, by_clock)
     m.step(N)
@@ -335,12 +316,55 @@ def test_the_involutions_run_back_from_the_chronons_alone() -> None:
     assert (m.S == q.S).all()
 
 
-def test_fusion_runs_back_with_the_fusion_carried_as_an_age() -> None:
-    """With off_t carried by the chronon as the age of its fusion, the fusing plate rebuilt on t mod 60 runs back
-    exactly: what 'fuse' needs of the tick is relative to the chronon."""
+def test_the_cut_holds_fusions_made_before_it() -> None:
+    """The fusion target tests held fusions: at the cut some chronons are held, of several ages."""
     p = cut('fusion')
-    assert p.on is not None and not bool(p.on.all())        # fusions made before the cut are held
-    assert _same_after(p, fresh(p, by_clock, age=True), back=True)
+    assert p.on is not None and p.age is not None and not bool(p.on.all())
+    assert len(set(p.age[~p.on].tolist())) > 1
+
+
+def test_a_fusing_plate_runs_back_past_its_first_tick() -> None:
+    """The crash of run 2723: with the absolute tick off_t and its mark -1 for 'not fused', a fusing plate stepped 2
+    ticks and run back 4 woke, at t = -1, every chronon shown (ValueError in Plate._count). With the age read only
+    where a chronon is held it runs back past tick 0, every fusion woken on the way, to where the start run back 2
+    ticks lies. (Forward again from there it does not retrace: the start holds pairs on one pixel that a step would
+    fuse, so it is not a state the step makes; run 2726.)"""
+    p, q = RULES['fusion'](), RULES['fusion']()
+    p.step(2)
+    assert p.on is not None and not bool(p.on.all())
+    p.unstep(4)
+    q.unstep(2)
+    assert p.t == q.t == -2 and bool(p.on.all())
+    assert (p.c == q.c).all() and (p.root == q.root).all()
+
+
+def test_the_full_hop_runs_back_past_its_first_tick() -> None:
+    """Found in run 2726: with the kept past, FullHop.unstep stopped silently at t = 0 (it popped at most len(past)
+    ticks). From the state it runs back past 0, and forward again to the same chronons."""
+    f, g = _full_hop(), _full_hop()
+    f.unstep(T0 + N)
+    assert f.t == -N
+    f.step(T0 + N)
+    assert f.t == g.t and (f.a == g.a).all() and (f.x == g.x).all()
+
+
+def test_the_full_hops_past_and_the_worlds_events_never_feed_back() -> None:
+    """FullHop.past and World.events are the observer's: cleared, the full hop and the world run back the same; off_t
+    is read off the age (t - age where held)."""
+    f, g = _full_hop(), _full_hop()
+    g.past.clear()
+    f.unstep(N)
+    g.unstep(N)
+    assert f.t == g.t and (f.a == g.a).all() and (f.x == g.x).all()
+    w, k = _world()
+    v, _ = _world()
+    v.events.clear()
+    w.unstep(k + 1)
+    v.unstep(k + 1)
+    assert _world_chronons(w) == _world_chronons(v)
+    p = cut('fusion')
+    assert p.on is not None and p.age is not None and p.off_t is not None
+    assert (p.off_t[~p.on] == p.t - p.age[~p.on]).all()
 
 
 def test_the_observers_record_never_feeds_back() -> None:

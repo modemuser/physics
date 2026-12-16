@@ -139,7 +139,10 @@ class Plate:
         self._sgn: int = 1
         self.on: NDArray[np.bool_] | None = None             # for meet = 'fuse': False once a chronon is back in the empty pixel
         self.hid: NDArray[np.int16] | None = None            # hidden roots ('light': what it turns into; 'fuse': what it was)
-        self.off_t: NDArray[np.int64] | None = None
+        # 'fuse': the ticks since a held chronon's fusion, a count the chronon carries (+1 a step, -1 a step back; it
+        # wakes when the count is 0 at the start of a step back). Read only where on is False: no mark for 'not fused'
+        # that could meet a tick (run 2726; it replaced off_t, the absolute tick of the fusion, run 2723)
+        self.age: NDArray[np.int64] | None = None
         self.mate: NDArray[np.int64] | None = None
         # 'fuse': a chronon may hold several fusions not yet woken; each fusion's hidden partner j (hidden once until it
         # wakes) keeps what hid[mate[j]] and hid[j] were before it, so the wakes pop hid in reverse order (a stack a
@@ -147,6 +150,14 @@ class Plate:
         self.under_mate: NDArray[np.int16] | None = None
         self.under_own: NDArray[np.int16] | None = None
         self.axes: dict[str, int] = {}
+
+    @property
+    def off_t(self) -> NDArray[np.int64] | None:
+        """The observer's reading of the tick of each held fusion, t - age (-1 for a chronon shown); the step never
+        reads it."""
+        if self.age is None or self.on is None:
+            return None
+        return np.where(self.on, -1, self.t - self.age).astype(np.int64)
 
     # -- starts -----------------------------------------------------------------------------------------------
     def add(
@@ -193,6 +204,8 @@ class Plate:
             self.c[:, self.t % 4] += HOP[self.root] if self.on is None else HOP[self.root] * self.on
             self.root = TICK_PERM[self.root]
             self.t += 1
+            if self.age is not None and self.on is not None:
+                self.age[~self.on] += 1                  # a held fusion is a tick older
             if self.meet and self.meet != 'light':
                 self._meeting(self.track)
             if self.track:
@@ -211,6 +224,8 @@ class Plate:
             elif self.meet and self.meet != 'light':
                 self._meeting(False)                     # a meeting done twice gives back what went in
             self.t -= 1
+            if self.age is not None and self.on is not None:
+                self.age[~self.on] -= 1                  # a held fusion is a tick younger
             self.root = TICK_INV[self.root]
             self.c[:, self.t % 4] -= HOP[self.root] if self.on is None else HOP[self.root] * self.on
             if self.meet == 'light':
@@ -229,7 +244,7 @@ class Plate:
             if self.on is None or len(self.on) != len(self.root):
                 n = len(self.root)
                 self.on, self.hid = np.ones(n, dtype=bool), self.root.copy()
-                self.off_t, self.mate = np.full(n, -1, dtype=np.int64), np.full(n, -1, dtype=np.int64)
+                self.age, self.mate = np.zeros(n, dtype=np.int64), np.full(n, -1, dtype=np.int64)
                 self.under_mate, self.under_own = self.hid.copy(), self.hid.copy()
             pid = _where_mask_i64(self.on, pid, -1 - np.arange(len(pid), dtype=np.int64))           # one back in the empty pixel meets nothing
         order = np.array(sorted(range(len(pid)), key=lambda idx: int(pid[idx])), dtype=np.int64)
@@ -245,18 +260,18 @@ class Plate:
         if self.meet == 'fuse':
             # Two become one (a put-in): when the two add to a root that carries one wave only (the A1, A2, A4 of
             # CRY-973), one takes the sum and the other goes back to the empty pixel.  Both keep, hidden,
-            # what they were, with the tick of the meeting, so a step back splits the sum again.  What hid held before
+            # what they were, and the one hidden counts the ticks since, so a step back splits the sum again.  What hid held before
             # (an earlier fusion of either, not yet woken) goes under, kept by the one hidden (run 2715).
             c = REFL[rb, ra]                                                 # a + b where <a,b> = -1
             minus = (pr == -1) & (PURE[c] > 0)
             pr = _where_mask_i32(minus, -1, 0)
             i1, i2 = ia[minus], ib[minus]
-            assert self.hid is not None and self.on is not None and self.off_t is not None and self.mate is not None
+            assert self.hid is not None and self.on is not None and self.age is not None and self.mate is not None
             assert self.under_mate is not None and self.under_own is not None
             self.under_mate[i2], self.under_own[i2] = self.hid[i1], self.hid[i2]
             self.hid[i1] = at_tick_zero_arr(ra[minus], self.t)
             self.hid[i2] = at_tick_zero_arr(rb[minus], self.t)
-            self.root[i1], self.on[i2], self.off_t[i2], self.mate[i2] = c[minus], False, self.t, i1
+            self.root[i1], self.on[i2], self.age[i2], self.mate[i2] = c[minus], False, 0, i1
             self.met = (int(minus.sum()), 0, int(len(i)))
             self._count(i1, i2)
             if log and bool(minus.any()):
@@ -311,15 +326,19 @@ class Plate:
         self.nmeet += self._sgn * (cnt_i + cnt_j)
 
     def _unfuse(self) -> None:
-        j = np.nonzero(self.off_t == self.t)[0] if self.on is not None else np.zeros(0, dtype=np.int64)
+        """A step back wakes every held chronon whose fusion is 0 ticks old: read from the chronons alone."""
+        if self.on is None or self.age is None:
+            j = np.zeros(0, dtype=np.int64)
+        else:
+            j = np.nonzero(~self.on & (self.age == 0))[0]
         self.met = (len(j), 0, 0)
         if len(j):
-            assert self.hid is not None and self.on is not None and self.off_t is not None and self.mate is not None
+            assert self.hid is not None and self.on is not None and self.age is not None and self.mate is not None
             assert self.under_mate is not None and self.under_own is not None
             i, w = self.mate[j], TICK_POW[self.t % tick.DAY]
             self.root[i], self.root[j] = w[self.hid[i]], w[self.hid[j]]
             self.hid[i], self.hid[j] = self.under_mate[j], self.under_own[j]        # pop: the fusion before shows again
-            self.on[j], self.off_t[j], self.mate[j] = True, -1, -1
+            self.on[j], self.mate[j] = True, -1
             self._count(i, j)
 
     def places(self) -> NDArray[np.int32]:
@@ -666,6 +685,8 @@ def history_picture(plate: Plate, size: int = 480, gain: float = 1.0, ghost: Pla
 LOOP: NDArray[Any] = np.array(e8.word((4, 2, 3, 5, 1, 6, 7, 8)), dtype=object)             # the eight reflections
 THROW: NDArray[Any] = (np.array(e8.THETA, dtype=np.int64) @ C).astype(object)              # <., theta>
 TH8: NDArray[Any] = np.array(e8.THETA, dtype=object)
+LOOP_INV: NDArray[Any] = np.round(np.linalg.inv(LOOP.astype(np.float64))).astype(np.int64).astype(object)   # exact
+assert (LOOP @ LOOP_INV == np.eye(RANK, dtype=np.int64)).all()
 
 
 def vstack2_obj(a: NDArray[Any], b: NDArray[Any]) -> NDArray[Any]:
@@ -685,7 +706,12 @@ _vstack2_obj = vstack2_obj
 class FullHop:
     """A few chronons under the full hop, exact integers:  a1 = L a;  p = sum_(k != j) x_k - <a1, theta>;
     a <- a1 + p theta;  x_j <- x_j + p;  j = t mod 4.  The state a is a vector of E8's lattice, not always a root.
-    With x = 0 the first tick is the dots-only hop.  Back is by the kept past (few chronons)."""
+    With x = 0 the first tick is the dots-only hop.  Back is by the step's own inverse, read from the state alone (run
+    2726): <theta, theta> = 2 gives <a', theta> = 2 S - <L a, theta> with S = sum_(k != j) x_k, so
+
+        j = (t - 1) mod 4;   p = <a', theta> - S;   a = L^-1 (a' - p theta);   x_j <- x_j - p.
+
+    `past` is the observer's track (step appends, unstep drops); unstep never reads it."""
 
     def __init__(self) -> None:
         self.a: NDArray[Any] = np.zeros((0, RANK), dtype=object)
@@ -708,9 +734,14 @@ class FullHop:
             self.t += 1
 
     def unstep(self, n: int = 1) -> None:
-        for _ in range(min(n, len(self.past))):
-            self.a, self.x = self.past.pop()
+        for _ in range(n):
             self.t -= 1
+            j = self.t % 4
+            p = self.a @ THROW - (self.x.sum(1) - self.x[:, j])
+            self.a = (self.a - np.outer(p, TH8)) @ LOOP_INV.T
+            self.x[:, j] = self.x[:, j] - p
+            if self.past:
+                self.past.pop()                          # the observer's track, kept in step with the state
 
     def track(self) -> list[NDArray[Any]]:
         """Every tick's link coordinates, the present one last: a list of (N, 4) arrays."""
@@ -837,8 +868,8 @@ def reverse(p: Plate, sign: int = 1) -> Plate:
     over because w c0 theta = -theta.  On the plate's pixels M is the map A of the layout.  Hidden roots (tick-0
     frame) go by c, since w^t c = c w^-t.  For the meetings that are their own inverse (True, 'light', 'pass') the
     meeting of the present tick is applied first: it sits on the boundary of the tick, after the hop going forward,
-    before it going back.  'fuse' is not its own inverse and gets none: a fused chronon keeps its fusion with the tick
-    of fusion f carried to -f (no reversal of a fusing plate exists; the target test says so)."""
+    before it going back.  'fuse' is not its own inverse and gets none: a fused chronon keeps its fusion with its age
+    carried to -age, as the tick of fusion f goes to -f (no reversal of a fusing plate exists; the target test says so)."""
     q = copy_plate(p)
     if q.meet in (True, 'light', 'pass'):
         q._meeting(False)
@@ -850,8 +881,8 @@ def reverse(p: Plate, sign: int = 1) -> Plate:
             setattr(q, name, m[v])
     q.c = (sign * q.c[:, ::-1]).astype(np.int32)
     q.origin = ((q.origin @ _plate_map(q.layout, sign)) % q.L).astype(np.int32)
-    if q.off_t is not None and q.on is not None:
-        q.off_t = np.where(q.on, -1, -q.off_t).astype(np.int64)
+    if q.age is not None and q.on is not None:
+        q.age = np.where(q.on, 0, -q.age).astype(np.int64)
     q.t = -q.t
     q.met, q.log, q.hist, q.track = (0, 0, 0), [], [], False
     return q
@@ -955,7 +986,7 @@ class BothWaysPlate(Plate):
         n = len(self.root)
         if self.on is None or len(self.on) != n:
             self.on, self.hid = np.ones(n, dtype=bool), at_tick_zero_arr(self.root, self.t).copy()
-            self.off_t, self.mate = np.full(n, -1, dtype=np.int64), np.full(n, -1, dtype=np.int64)
+            self.mate = np.full(n, -1, dtype=np.int64)
             self.under_mate, self.under_own = self.hid.copy(), self.hid.copy()
             self.top, self.below = np.full(n, -1, dtype=np.int64), np.full(n, -1, dtype=np.int64)
         assert self.hid is not None and self.mate is not None and self.under_mate is not None

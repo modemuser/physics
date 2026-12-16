@@ -20,7 +20,11 @@ exactly two meet, more pass. A meeting is an event of the tick, as on the plate.
     'fuse'         as 'annihilate', and two whose roots add up to a root of one wave only (<a, b> = -1, the sum in one
                    of the tick's three clocks; the plate's rule, CRY-973) become one: the first takes the sum, the other
                    goes to the empty place and meets nothing more
-Both are kept with what they were, so every step can be undone exactly (`unstep`): the machine runs both ways.
+Both are kept with what they were, so every step can be undone exactly (`unstep`): the machine runs both ways. What a
+meeting changed is carried by the chronons that met (run 2726): each keeps, on its own stack `undo`, its age at the
+meeting (ticks since its birth), the partner's id and its root before; a step back pops, from every chronon, what was
+pushed at its present age. The world's `events` is the observer's log: written by a meeting, trimmed by a step back,
+never read to undo.
 
 Until run 2428 the world kept a place for each chronon and moved it by the chronon's own bit (each of E8's parts carrying
 its own shard of space-time); that reading was retired: a QQQ proton parted by its quarks' T3, which no observer sees.
@@ -52,6 +56,7 @@ class Chronon:
     id: int                        # its number in the world, never reused
     died: int | None = None        # the tick it left (annihilated, or went to the empty place in a fusion)
     log: list[int] = field(default_factory=list)   # its bit for each tick it lived through
+    undo: list[tuple[int, int, Root]] = field(default_factory=list)   # each meeting it was in: (its age, partner, root before)
 
 
 @dataclass
@@ -60,7 +65,7 @@ class World:
     order: tuple[int, ...] = tick.STANDARD_ORDER
     t: int = 0
     chronons: list[Chronon] = field(default_factory=list)
-    events: list[tuple] = field(default_factory=list)          # (tick, kind, ids, roots before): the meetings, in order
+    events: list[tuple] = field(default_factory=list)          # the observer's log: (tick, kind, ids, roots before)
 
     def __post_init__(self) -> None:
         assert self.meeting in MEETINGS
@@ -129,11 +134,12 @@ class World:
         """One tick back, exactly: the meetings of this tick undone, then the hop."""
         for _ in range(n):
             assert self.t > 0 and all(c.born < self.t for c in self.chronons), "back past a chronon's birth"
-            assert not any(e[0] == self.t for e in self.events) or self.events[-1][0] == self.t
-            while self.events and self.events[-1][0] == self.t:
-                _, kind, ids, before = self.events.pop()
-                for i, r in zip(ids, before):
-                    self.chronons[i].root, self.chronons[i].died = r, None
+            for c in self.chronons:                      # what each chronon carries of its meetings at this tick
+                while c.undo and c.undo[-1][0] == self.t - c.born:
+                    _, _, r = c.undo.pop()
+                    c.root, c.died = r, None
+            while self.events and self.events[-1][0] >= self.t:
+                self.events.pop()                        # the observer's log, kept in step
             self.t -= 1
             for c in self.alive:
                 c.log.pop()
@@ -161,19 +167,26 @@ class World:
                     out.append((a, b))
         return tuple(out)
 
+    def _met(self, kind: str, a: Chronon, b: Chronon) -> None:
+        """A meeting of a and b, before it changes them: each carries its age, the partner and its root before; the
+        observer's log gets the event."""
+        a.undo.append((self.t - a.born, b.id, a.root))
+        b.undo.append((self.t - b.born, a.id, b.root))
+        self.events.append((self.t, kind, (a.id, b.id), (a.root, b.root)))
+
     def _meet_two(self, cs: list[Chronon]) -> EventFrame | None:
         if len(cs) == 2:
             a, b = cs
             if a.root == -b.root and self.meeting in ("reflect", "recoil"):
                 # opposites radiate (run 2448): both go on, unchanged, as two lights; the modem gives the headings
-                self.events.append((self.t, "radiate", (a.id, b.id), (a.root, b.root)))
+                self._met("radiate", a, b)
                 return EventFrame(self.t, "radiate", (a.id, b.id), ())
             if a.root == -b.root:
-                self.events.append((self.t, "annihilate", (a.id, b.id), (a.root, b.root)))
+                self._met("annihilate", a, b)
                 a.died = b.died = self.t
                 return EventFrame(self.t, "annihilate", (a.id, b.id), (a.id, b.id))
             if self.meeting == "fuse" and a.root @ b.root == -1 and _one_wave(a.root + b.root):
-                self.events.append((self.t, "fuse", (a.id, b.id), (a.root, b.root)))
+                self._met("fuse", a, b)
                 a.root, b.died = a.root + b.root, self.t
                 return EventFrame(self.t, "fuse", (a.id, b.id), (b.id,))
             if self.meeting == "recoil":
@@ -184,7 +197,7 @@ class World:
                 if len(ways) == 1:
                     _, a2, b2 = ways[0]
                     kind = "recoil" if reflect.sides(a2) != reflect.sides(a.root) else "reflect"
-                    self.events.append((self.t, kind, (a.id, b.id), (a.root, b.root)))
+                    self._met(kind, a, b)
                     a.root, b.root = a2, b2
                     return EventFrame(self.t, kind, (a.id, b.id), ())
             if self.meeting == "reflect":
@@ -192,7 +205,7 @@ class World:
                 ways = reflect.elastic(a.root, b.root)
                 if len(ways) == 1:                 # one elastic hand-over: no choice to make (run 2446)
                     _, a2, b2 = ways[0]
-                    self.events.append((self.t, "reflect", (a.id, b.id), (a.root, b.root)))
+                    self._met("reflect", a, b)
                     a.root, b.root = a2, b2
                     return EventFrame(self.t, "reflect", (a.id, b.id), ())
         return None

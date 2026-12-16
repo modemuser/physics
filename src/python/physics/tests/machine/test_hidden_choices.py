@@ -55,7 +55,7 @@ DECLARED: dict[str, Any] = {
     'NEG': ('roots', (0,), 'root'), 'THETA': 'root', 'BIT': ('roots', (0,), 'value'), 'U2POS': 'root',
     'U2NEG': 'root', '_SIGN': ('roots', (0,), 'value'), 'PURE': ('roots', (0,), 'value'),
     'KIND': ('roots', (0,), 'value'), 'CHARGE': ('roots', (0,), 'value'), 'DAYSUM': ('roots', (0,), 'value'),
-    'LOOP': 'fixed', 'THROW': 'fixed', 'TH8': 'fixed', 'INVERTER': 'fixed', 'REVERSE_ROOT': 'reverse',
+    'LOOP': 'fixed', 'LOOP_INV': 'fixed', 'THROW': 'fixed', 'TH8': 'fixed', 'INVERTER': 'fixed', 'REVERSE_ROOT': 'reverse',
     '_WINV': 'fixed', 'WINV_THETA': 'root', '_E_BOUNDARY': 'fixed', 'BOUNDARY': 'root',
     'BIT_BOTH': ('roots', (0,), 'value'),
 }

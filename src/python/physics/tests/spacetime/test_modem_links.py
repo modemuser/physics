@@ -7,7 +7,7 @@ import sys
 from fractions import Fraction
 
 from physics import e8
-from physics.spacetime import dictionary as D
+from physics.spacetime import modem_links as D
 
 
 def test_the_twelve_carriers_are_the_twelve_steps_of_space() -> None:

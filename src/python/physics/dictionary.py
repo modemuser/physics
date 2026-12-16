@@ -138,7 +138,7 @@ def hour_pair(a: Root) -> tuple[Fraction, Fraction]:
 # ---- colour read off the machine's loop (moved from machine.loop on 14 Dec, run 2426: the machine reads no labels)
 
 def colour(engine: "Any") -> tuple[Fraction, Fraction]:
-    """The engine's total colour, the hour's pair (mu, xi) summed over its roots (physics.labels.hour_pair)."""
+    """The engine's total colour, the hour's pair (mu, xi) summed over its roots (physics.dictionary.hour_pair)."""
     mu = xi = Fraction(0)
     for r in engine.roots:
         a, b = hour_pair(r)
@@ -588,7 +588,7 @@ def atom(A: int, Z: int) -> AtomLabel:
 # ---------------------------------------------------------------- the observer's readings: entries pointing at the modem
 
 OBSERVABLES: dict[str, tuple[str, str]] = {          # name -> (where the package reads it, what it is)
-    "energy": ("physics.modem.dictionary.energy", "E = m N; the Killing form <v, v> in machine.photon.energy"),
+    "energy": ("physics.modem.translation.energy", "E = m N; the Killing form <v, v> in machine.photon.energy"),
     "momentum": ("physics.modem.momentum", "p on E12's four links"),
     "angular momentum": ("physics.modem.angular_momentum", "J3 of an su(2) of roots"),
     "mass": ("physics.machine.photon.rest_energy", "m c^2 = h nu: how often a body's chronons meet"),
@@ -596,14 +596,14 @@ OBSERVABLES: dict[str, tuple[str, str]] = {          # name -> (where the packag
     "polarisation": ("physics.machine.photon.Light", "the Cartan direction a light carries (pol)"),
     "phase": ("physics.particles.phase_pairs", "the one shared i; the families' phase"),
     "distance": ("physics.modem.links", "the move on E12's four links"),
-    "own time": ("physics.modem.dictionary.own_time_rate", "d tau = N dt"),
+    "own time": ("physics.modem.translation.own_time_rate", "d tau = N dt"),
     "spin": ("physics.modem.x_spin.j_pair", "both turns of the link quaternion (not yet the textbook's)"),
-    "parity": ("physics.labels.parity_hand", "P reverses the hand"),
-    "charge conjugation": ("physics.labels.c_image", "every charge negated, the hand kept; CP is labels.cp"),
-    "baryon number": ("physics.labels.baryon_number", "a third of the triality on a root with a hand"),
-    "lepton number": ("physics.labels.lepton_number", "B - (B - L)"),
-    "B - L": ("physics.labels.b_minus_l", "the Cartan charge (4Y - X)/5"),
-    "generation": ("physics.labels.generation_places", "reading A; reading B is generations_reading_b"),
+    "parity": ("physics.dictionary.parity_hand", "P reverses the hand"),
+    "charge conjugation": ("physics.dictionary.c_image", "every charge negated, the hand kept; CP is labels.cp"),
+    "baryon number": ("physics.dictionary.baryon_number", "a third of the triality on a root with a hand"),
+    "lepton number": ("physics.dictionary.lepton_number", "B - (B - L)"),
+    "B - L": ("physics.dictionary.b_minus_l", "the Cartan charge (4Y - X)/5"),
+    "generation": ("physics.dictionary.generation_places", "reading A; reading B is generations_reading_b"),
 }
 NEUTRAL_NAMES = ("W3", "B", "photon", "Z", "neutral gluon 3", "neutral gluon 8")
 FIELD_SETS: dict[str, Callable[[], list[Root]]] = {"Higgs": higgs_roots, "lepton doublet": lepton_doublet_roots}

@@ -1,4 +1,4 @@
-"""The dictionary of Part II section 4 and the walk of Part III section 2: machine, map, observer.  Small exact functions.
+"""The translation of Part II section 4 and the walk of Part III section 2: machine, map, observer.  Small exact functions.
 
     own time          d tau = N dt,                N = e^(-2 phi) = alpha/omega
     redshift          1 + z = e^(2 (phi_1 - phi_2)) = N_2 / N_1        [L CRY-1356]

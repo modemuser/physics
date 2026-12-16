@@ -64,6 +64,12 @@ _VALID_KINDS = ("given", "put in", "interpretation", "numerics", "borrowed", "fo
 # Not a result; its value is the step's choice, `reaches` the targets it turns green, `to_find` what would pull it.
 
 
+def _weyl_order_e5() -> int:
+    """|W(E5)| from the package's E8 (orbit of omega_5 times |W(E4)|): the ansatz universe_combinations' value."""
+    from physics.math import e8
+    return e8.weyl_order(5)
+
+
 def _codata(quantity: str) -> float:
     """a measured constant, read from CODATA 2022 (physics.data.codata): never typed here"""
     from physics.data import codata
@@ -1297,10 +1303,22 @@ def _make_defaults() -> dict[str, Setting]:
         ),
         Setting(
             name="universe_combinations",
-            value=1920,
-            meaning="N alpha_G^2 = 1920: the universe's count over Dirac's machine count (run 2532, CRY-NEW-352; read from Planck's H0, 1919.8 +- 11.9; 8 x 240 = 16 x 120 = |W(D5)|, which one open; run 2762: <w^15, H^6> is the D5 of |W(E5)|, no group of 1920 has one orbit on E12's 1920 light roots, none forced; best lead the light roots, tests/math/test_universe_count.py)",
-            kind="put in",
+            value=_weyl_order_e5(),
+            meaning="Ansatz (16 Dec; a put-in until then): N alpha_G^2, the universe's count over Dirac's machine count, "
+                    "is |W(E5)| = 16 x beth = 1920, built from E8 (math.e8.weyl_order(5): the W(E5)-orbit of omega_5, "
+                    "the units hypercube's 16 corners, times |W(E4)| = 5! = beth, a year). The same D5 reflection group "
+                    "as the tick's mixed clocks <w^15, H^6> (run 2762), so one fact, not two. The count was chosen "
+                    "because Planck's H0 gives N alpha_G^2 = 1919.8 +- 11.9 (run 2532, CRY-NEW-352): H0 is reached "
+                    "with it, not independently predicted. Other readings of 1920: 4^3 daleth (E8's Coxeter element "
+                    "cuts E12's light roots into 64 free days), and E12's light roots 2 (n - 8) 240; none forced "
+                    "(tests/math/test_universe_count.py)",
+            kind="ansatz",
             used_by=("modem.modulation.tick_laws.universe_count", "observer.cosmos.count", "observer.cosmos.hubble"),
+            reaches=("test_target_the_hubble_constant_from_the_package_is_plancks",
+                     "test_N_alpha_G_squared_in_newton_is_the_mass_of_the_hubble_sphere"),
+            to_find="why the Hubble sphere counts |W(E5)| times Dirac's count (1/alpha_G)^2: a step that derives N "
+                    "from the structure (run 2762's expected failure test_target_the_universe_count_is_a_count_of_the_"
+                    "structure; best lead E12's light roots, one proton mass per light root times Dirac's count)",
         ),
         Setting(
             name="walk_turn_in_clock",

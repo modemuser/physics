@@ -75,6 +75,32 @@ def test_the_steps_the_sweep_found_are_ansatze() -> None:
     assert config.SETTINGS["gravity_halvings"].reaches[:2] == config.SETTINGS["gravity_full_turn"].reaches
 
 
+def _setting_call(name: str) -> ast.Call:
+    """The Setting(...) call in config.py's source that names `name`."""
+    src = pathlib.Path(config.__file__).read_text(encoding="utf-8")
+    for node in ast.walk(ast.parse(src)):
+        if isinstance(node, ast.Call) and getattr(node.func, "id", "") == "Setting":
+            kw = {k.arg: k.value for k in node.keywords}
+            if isinstance(kw.get("name"), ast.Constant) and kw["name"].value == name:
+                return node
+    raise AssertionError(f"no Setting named {name}")
+
+
+def test_the_universe_count_is_an_ansatz_built_from_e8() -> None:
+    """16 Dec (run 2762's follow-up): the universe's count N alpha_G^2 is an ansatz, a structural count chosen to reach
+    Planck's H0, not a put-in. Its value is not typed: it is built from the package's E8 as |W(E5)|, the W(E5)-orbit of
+    omega_5 (16, the units hypercube's corners) times |W(E4)| (beth, a year), and the group the first five reflections
+    generate has that order. 1920 stays the checked number. It reaches the Hubble constant's target."""
+    from physics.math import alphabet, e8
+    t = config.setting("universe_combinations")
+    assert t.kind == "ansatz"
+    assert t.value == e8.weyl_order(5) == e8.storey_orbit_sizes()[5] * e8.weyl_order(4) == 16 * alphabet.BETH == 1920
+    assert len(e8.parabolic_group((1, 2, 3, 4, 5))) == t.value
+    value = {k.arg: k.value for k in _setting_call("universe_combinations").keywords}["value"]
+    assert not isinstance(value, ast.Constant), "the value is typed, not built"
+    assert "test_target_the_hubble_constant_from_the_package_is_plancks" in t.reaches
+
+
 def main() -> int:
     return run_module(globals())
 

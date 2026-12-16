@@ -37,18 +37,7 @@ N = 12
 
 
 def _closure(gens) -> list:
-    seen = {e8.I8.tobytes(): e8.I8}
-    frontier = [e8.I8]
-    while frontier:
-        nxt = []
-        for M in frontier:
-            for g in gens:
-                P = g @ M
-                if P.tobytes() not in seen:
-                    seen[P.tobytes()] = P
-                    nxt.append(P)
-        frontier = nxt
-    return list(seen.values())
+    return e8.generated_group(gens)
 
 
 def _root_orbits(G) -> list[frozenset]:
@@ -73,7 +62,7 @@ def _light_roots(n: int = N) -> set[tuple[int, ...]]:
 
 
 def _parabolic_d5() -> list:
-    return _closure([e8.S[k] for k in range(1, 6)])
+    return e8.parabolic_group(range(1, 6))
 
 
 def _mixed_clocks() -> list:
@@ -178,10 +167,10 @@ def test_the_sixteen_of_w_e5_are_the_hypercubes_corners() -> None:
 def test_target_the_universe_count_is_a_count_of_the_structure() -> None:
     """Target: the universe's count N alpha_G^2 (N = c^3/(2 G H m_p), the Hubble sphere's mass in proton masses) is a
     count of the structure, not read from Planck's H0: produced by a package function of E8 and E12, and no longer held
-    in config as a put-in."""
+    in config as a put-in or an ansatz (since 16 Dec the 1920 is an ansatz: built from E8 as |W(E5)|, but chosen)."""
     from physics.observer import cosmos
     assert cosmos.universe_combinations_from_structure() == config.get("universe_combinations")
-    assert config.setting("universe_combinations").kind != "put in"
+    assert config.setting("universe_combinations").kind not in ("put in", "ansatz")
 
 
 def main() -> int:

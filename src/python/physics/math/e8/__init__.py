@@ -226,6 +226,28 @@ def weyl_order(n: int) -> int:
     return out
 
 
+def generated_group(gens: Sequence[NDArray[np.int64]]) -> list[NDArray[np.int64]]:
+    """The finite group the integer matrices `gens` generate, every element once (closure from the identity)."""
+    seen: dict[bytes, NDArray[np.int64]] = {I8.tobytes(): I8}
+    frontier = [I8]
+    while frontier:
+        new: list[NDArray[np.int64]] = []
+        for M in frontier:
+            for g in gens:
+                P = g @ M
+                if P.tobytes() not in seen:
+                    seen[P.tobytes()] = P
+                    new.append(P)
+        frontier = new
+    return list(seen.values())
+
+
+def parabolic_group(nodes: Iterable[int]) -> list[NDArray[np.int64]]:
+    """The group of E8's reflections of the given nodes, as 8x8 matrices; (1, 2, 3, 4, 5) gives W(E5) = W(D5), 1920
+    elements, the order weyl_order(5) counts by orbits (run 2762)."""
+    return generated_group([S[k] for k in nodes])
+
+
 def storey_roots(n: int) -> list[Root]:
     """Roots that use only the first n nodes (E1: 2, E2: 4, E3: 8, E4: 20, E5: 40, E6: 72, E7: 126, E8: 240)."""
     return [r for r in ROOTS if all(r[k] == 0 for k in range(n, 8))]

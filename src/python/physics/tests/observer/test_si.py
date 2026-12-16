@@ -58,6 +58,22 @@ def test_triality_three_classes_of_eight() -> None:
     assert K.carry(t, classes["odd corners"]) == classes["axes"]
 
 
+def test_over_the_bit_the_duals_shortest_are_the_eight_corners_of_d3s_cube_and_the_bit_is_in_the_lattice() -> None:
+    """Target (D3 + Z, run 2769): the dual of D3 + Z is D3's dual + Z; its shortest vectors are the eight corners
+    (+-1/2)^3 over (T, L, M), squared length 3/4, one class of eight with no triality; the axes T, L, M are in the dual
+    only (each a Planck unit with its square root), the bit's axis is in the lattice itself (k_B, no square root). In the
+    SI's frame the shortest are D4's dual's 24, the three classes of triality."""
+    h = F(1, 2)
+    corners = {(a, b, c, F(0)) for a in (h, -h) for b in (h, -h) for c in (h, -h)}
+    assert K.dual_shortest() == corners
+    assert K.dual_shortest(K.SI_AXES) == set().union(*K.shortest_classes().values())
+    unit = lambda i, s: tuple(s * int(i == j) for j in range(4))
+    assert [K.in_lattice(unit(i, s)) for i in range(4) for s in (1, -1)] == [False] * 6 + [True] * 2
+    assert all(K.in_dual(unit(i, s)) for i in range(4) for s in (1, -1))
+    assert not any(K.in_lattice(unit(i, 1), K.SI_AXES) for i in range(4))
+    assert all(K.in_lattice(r) for r in K.lattice_roots())
+
+
 def test_coulomb_alpha_is_the_one_pure_number_charge_brings() -> None:
     """With current a fifth unit and e, eps_0 two more constants, the only new pure number is e^2/(eps_0 hbar c);
     with CODATA's values e^2/(4 pi eps_0 hbar c) is CODATA's alpha. Charge squared sits on hbar's root (Coulomb at the

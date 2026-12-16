@@ -158,11 +158,17 @@ def test_CRY_NEW_28_helium_singlet_only_1s2() -> None:
     assert math.isfinite(float(he12["ratio_Btot_to_H1"]))
 
 
+@functools.lru_cache(maxsize=None)
+def _he_two_walker() -> dict[str, Any]:
+    """Run 2263's step 5 (`helium_two_walker`) cached for both exact-grid and NIST DMC ratio tests."""
+    return feynman_kac.helium_two_walker(alphas=(ALPHA, ALPHA / 2), L_exact=(8,), L_dmc=16, dtau=DTAU,
+                                         n_walkers=600, n_burn=100, n_meas=100)
+
+
 def test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion() -> None:
     """Run 2263's step 5 (`helium_two_walker`) on small boxes: at each coupling the two signed walkers (exact grid and
     branching DMC) bind helium below He+ and the ion below hydrogen, as in NIST's He I, He II and H I."""
-    he = feynman_kac.helium_two_walker(alphas=(ALPHA, ALPHA / 2), L_exact=(8,), L_dmc=16, dtau=DTAU,
-                                       n_walkers=600, n_burn=100, n_meas=100)
+    he = _he_two_walker()
     assert len(he["exact_grid_runs"]) == 2 and len(he["dmc"]) == 2
     for run in he["exact_grid_runs"]:
         assert float(run["E_He_singlet"]) < float(run["E_He_plus_1s"]) < 0.0
@@ -177,8 +183,7 @@ def test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion() -> None:
 def test_two_walkers_reach_nists_helium_ratios() -> None:
     """Target: NIST's helium, B_tot / B_1(H) = 5.810 and IE(He I) / IE(He II) = 0.4518, reached by the two signed
     walkers' DMC within five per cent at every coupling of the run."""
-    he = feynman_kac.helium_two_walker(alphas=(ALPHA, ALPHA / 2), L_exact=(), L_dmc=16, dtau=DTAU,
-                                       n_walkers=600, n_burn=100, n_meas=100)
+    he = _he_two_walker()
     nist = he["nist"]
     for d in he["dmc"]:
         for key in ("ratio_Btot_to_H1", "ratio_HeI_to_HeII"):

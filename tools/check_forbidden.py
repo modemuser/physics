@@ -31,6 +31,7 @@ import collections
 import fnmatch
 import gzip
 import hashlib
+import html
 import json
 import os
 import re
@@ -125,6 +126,38 @@ SITE_FORB_CI_RE = re.compile(
 )
 SITE_FORB_CS_RE = re.compile(r"\bNOR\b")
 SITE_ROPE_RE = re.compile(r"\b(?:ropes?|spines?)\b", re.I)   # internal words: only the map and its history (one-map.html) may say them
+# Site-only public-word scan (Batch 22, step 000): internal state/shape words must not appear in generated public HTML.
+SITE_PUBLIC_STATE_RE = re.compile(
+    r"\bhollow\b"
+    r"|\bdiamonds?\b"
+    r"|\bproven\s+(?:whole\s+)?in\s+Lean\b(?!\s*4\b)"
+    r"|\bfilled\b(?!\s+(?:ball|balls|shell|shells|subshell|subshells|orbital|orbitals|band|bands|a\s+place)\b)"
+    r"|(?:hollow|filled|rounded|small|empty|open|green)\s+squares?|\bsquares?\s+in\s+the\s+state"
+    r"|\bestablished\s+(?:results?|targets?|observations?|diamonds?)\b"
+    r"|\bestablished\s+(?:hollow|filled|open|reached|broken|different|evaded|undecided|in\s+part)\b"
+    r"|\bthe\s+established\b",
+    re.I,
+)
+SITE_SHEET_ESTABLISHED_RE = re.compile(r"<span\s+class=['\"]src['\"]>established</span>", re.I)
+
+
+def _site_visible_text(srel: str, raw: str) -> str:
+    """Extract visible HTML text (plus quoted UI strings in one-map.html's script) for public-word checking."""
+    txt = re.sub(r"<style\b[^>]*>.*?</style>", " ", raw, flags=re.S | re.I)
+    txt = re.sub(r"<script\b[^>]*>.*?</script>", " ", txt, flags=re.S | re.I)
+    txt = re.sub(r"<!--.*?-->", " ", txt, flags=re.S)
+    txt = re.sub(r"</(?:span|td|th|dt|dd|div|p|li|h[1-6]|a)\s*>", " | ", txt, flags=re.I)
+    txt = re.sub(r"<[^>]+>", " ", txt)
+    txt = html.unescape(txt)
+    if srel == "one-map.html":
+        # one-map.html draws its legend and sidebar labels from UI strings inside its <script>.
+        for m in re.finditer(r"'([^'\\\n]*(?:\\.[^'\\\n]*)*)'", raw):
+            lit = m.group(1)
+            if " " in lit or ":" in lit or "diamond" in lit.lower():
+                lit = re.sub(r"\bdm-[a-z_]+\b", " ", lit)
+                txt += " " + lit
+    txt = re.sub(r"\bHOLLOW-DIAMONDS\.md\b", " ", txt)
+    return " ".join(txt.split())
 SITE_ARCHIVE_FILES = {
     "note.html", "letter.html", "article.html", "article-illustrated.html",
     "book.html", "questions.html", "how-it-was-made.html", "README.md",
@@ -394,6 +427,12 @@ def main():
             site_hits.append((rel, m.group(0)))
         if srel != "one-map.html":
             for m in SITE_ROPE_RE.finditer(raw):
+                site_hits.append((rel, m.group(0)))
+        if ext in (".html", ".htm"):
+            if SITE_SHEET_ESTABLISHED_RE.search(raw):
+                site_hits.append((rel, "src:established"))
+            vis = _site_visible_text(srel, raw)
+            for m in SITE_PUBLIC_STATE_RE.finditer(vis):
                 site_hits.append((rel, m.group(0)))
         if len(site_hits) == n_before:
             now_clean.add(key)

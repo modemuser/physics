@@ -139,43 +139,92 @@ def horizon_rate(M: float, a: float) -> float:
 
 # ---------------------------------------------------------------- Leaver's continued fractions (units 2M = 1)
 
-def _cf(alpha, beta, gamma):
-    """beta_0 - alpha_0 gamma_1/(beta_1 - alpha_1 gamma_2/(beta_2 - ...)), evaluated from the bottom."""
-    v = beta(_DEPTH)
-    for n in range(_DEPTH - 1, -1, -1):
-        v = beta(n) - alpha(n) * gamma(n + 1) / v
+def _cf_poly(a2: object, a1: object, a0: object, b2: object, b1: object, b0: object,
+             g2: object, g1: object, g0: object, start: int = 0, depth: int = _DEPTH) -> object:
+    """beta_start - alpha_start gamma_{start+1} / (...), using precomputed quadratic coefficients in n."""
+    n = start + depth
+    v = (b2 * n + b1) * n + b0
+    for n in range(start + depth - 1, start - 1, -1):
+        np1 = n + 1
+        al = (a2 * n + a1) * n + a0
+        be = (b2 * n + b1) * n + b0
+        ga = (g2 * np1 + g1) * np1 + g0
+        v = be - al * ga / v
     return v
 
 
 def _angular(w, A, a, m, s):
-    k1, k2 = abs(m - s) / mpmath.mpf(2), abs(m + s) / mpmath.mpf(2)
-    al = lambda n: -2 * (n + 1) * (n + 2 * k1 + 1)
-    be = lambda n: (n * (n - 1) + 2 * n * (k1 + k2 + 1 - 2 * a * w)
-                    - (2 * a * w * (2 * k1 + s + 1) - (k1 + k2) * (k1 + k2 + 1)) - (a * a * w * w + s * (s + 1) + A))
-    ga = lambda n: 2 * a * w * (n + k1 + k2 + s)
-    return _cf(al, be, ga)
+    k1 = abs(m - s) * 0.5 if isinstance(a, float) else abs(m - s) / mpmath.mpf(2)
+    k2 = abs(m + s) * 0.5 if isinstance(a, float) else abs(m + s) / mpmath.mpf(2)
+    aw = a * w
+    # alpha(n) = -2 n^2 - 2*(2*k1 + 2)*n - 2*(2*k1 + 1)
+    a2, a1, a0 = -2, -4 * (k1 + 1), -2 * (2 * k1 + 1)
+    # beta(n) = n^2 + (2*(k1 + k2 + 1 - 2*a*w) - 1)*n - (2*a*w*(2*k1 + s + 1) - (k1+k2)*(k1+k2+1)) - (a^2 w^2 + s(s+1) + A)
+    k12 = k1 + k2
+    b2 = 1
+    b1 = 2 * (k12 + 1 - 2 * aw) - 1
+    b0 = -(2 * aw * (2 * k1 + s + 1) - k12 * (k12 + 1)) - (aw * aw + s * (s + 1) + A)
+    # gamma(n) = 2*a*w*n + 2*a*w*(k1 + k2 + s)
+    return _cf_poly(a2, a1, a0, b2, b1, b0, 0, 2 * aw, 2 * aw * (k12 + s))
 
 
 def _radial(w, A, a, m, s, n_over):
-    b = mpmath.sqrt(1 - 4 * a * a)
-    i = mpmath.mpc(0, 1)
+    if isinstance(a, float) and isinstance(w, complex):
+        import cmath
+        b = cmath.sqrt(1 - 4 * a * a)
+        i = alphabet.i()
+    else:
+        b = mpmath.sqrt(1 - 4 * a * a)
+        i = mpmath.mpc(0, 1)
     p = w / 2 - a * m
     c0 = 1 - s - i * w - 2 * i / b * p
     c1 = -4 + 2 * i * w * (2 + b) + 4 * i / b * p
     c2 = s + 3 - 3 * i * w - 2 * i / b * p
     c3 = w * w * (4 + 2 * b - a * a) - 2 * a * m * w - s - 1 + (2 + b) * i * w - A + (4 * w + 2 * i) / b * p
     c4 = s + 1 - 2 * w * w - (2 * s + 3) * i * w - (4 * w + 2 * i) / b * p
-    al = lambda n: n * n + (c0 + 1) * n + c0
-    be = lambda n: -2 * n * n + (c1 + 2) * n + c3
-    ga = lambda n: n * n + (c2 - 3) * n + c4 - c2 + 2
+    a2, a1, a0 = 1, c0 + 1, c0
+    b2, b1, b0 = -2, c1 + 2, c3
+    g2, g1, g0 = 1, c2 - 3, c4 - c2 + 2
     if n_over == 0:
-        return _cf(al, be, ga)
-    # the n-th inversion (Leaver): beta_n - alpha_(n-1) gamma_n/(beta_(n-1) - ... beta_0) - alpha_n gamma_(n+1)/(beta_(n+1) - ...)
-    up = be(0)
+        return _cf_poly(a2, a1, a0, b2, b1, b0, g2, g1, g0)
+    up = b0
     for k in range(1, n_over):
-        up = be(k) - al(k - 1) * ga(k) / up
-    down = _cf(lambda j: al(j + n_over + 1), lambda j: be(j + n_over + 1), lambda j: ga(j + n_over + 1))
-    return be(n_over) - al(n_over - 1) * ga(n_over) / up - al(n_over) * ga(n_over + 1) / down
+        al_prev = ((a2 * (k - 1) + a1) * (k - 1)) + a0
+        be_k = (b2 * k + b1) * k + b0
+        ga_k = (g2 * k + g1) * k + g0
+        up = be_k - al_prev * ga_k / up
+    down = _cf_poly(a2, a1, a0, b2, b1, b0, g2, g1, g0, start=n_over + 1, depth=_DEPTH)
+    al_n = (a2 * n_over + a1) * n_over + a0
+    be_n = (b2 * n_over + b1) * n_over + b0
+    ga_n = (g2 * n_over + g1) * n_over + g0
+    al_prev_n = (a2 * (n_over - 1) + a1) * (n_over - 1) + a0
+    ga_np1 = (g2 * (n_over + 1) + g1) * (n_over + 1) + g0
+    return be_n - al_prev_n * ga_n / up - al_n * ga_np1 / down
+
+
+def _findroot_c(w0: complex, A0: complex, aj: float, m: int, s: int, n: int) -> tuple[complex, complex]:
+    """Fast complex float64 2D secant/finite-difference Newton polish for continuation steps."""
+    w, A = complex(w0), complex(A0)
+    eps = 1e-7
+    for _ in range(18):  # number: max Newton iterations for continuation
+        f1 = complex(_radial(w, A, aj, m, s, n))
+        f2 = complex(_angular(w, A, aj, m, s))
+        if abs(f1) + abs(f2) < 1e-11:
+            break
+        df1w = (complex(_radial(w + eps, A, aj, m, s, n)) - f1) / eps
+        df1A = (complex(_radial(w, A + eps, aj, m, s, n)) - f1) / eps
+        df2w = (complex(_angular(w + eps, A, aj, m, s)) - f2) / eps
+        df2A = (complex(_angular(w, A + eps, aj, m, s)) - f2) / eps
+        det = df1w * df2A - df1A * df2w
+        if abs(det) < 1e-30:
+            break
+        dw = (-f1 * df2A + f2 * df1A) / det
+        dA = (-df1w * f2 + df2w * f1) / det
+        w += dw
+        A += dA
+        if abs(dw) + abs(dA) < 1e-12:
+            break
+    return w, A
 
 
 @disk_cache
@@ -184,16 +233,17 @@ def kerr_ringdown(a: float, l: int = 2, m: int = 2, n: int = 0) -> complex:
     units of M. Seeded from the Schwarzschild WKB mode (echoes.ringdown)."""
     _kerr()
     s = -2
+    w0 = echoes.ringdown(l, n)
+    w_c = 2 * w0
+    A_c = complex(l * (l + 1) - s * (s + 1), 0.0)
+    aL_f = float(a) / 2.0
+    steps = max(1, int(math.ceil(a / 0.05)))
+    for j in range(1, steps):
+        w_c, A_c = _findroot_c(w_c, A_c, aL_f * j / steps, m, s, n)
     with mpmath.workdps(_DPS):
-        w0 = echoes.ringdown(l, n)
-        guess_w = mpmath.mpc(2 * w0.real, 2 * w0.imag)
-        guess_A = mpmath.mpf(l * (l + 1) - s * (s + 1))
         aL = mpmath.mpf(a) / 2
-        steps = max(1, int(math.ceil(a / 0.05)))
-        w, A = guess_w, guess_A
-        for j in range(1, steps + 1):                    # follow the mode from a = 0 up
-            aj = aL * j / steps
-            w, A = mpmath.findroot(lambda w_, A_: (_radial(w_, A_, aj, m, s, n), _angular(w_, A_, aj, m, s)), (w, A))
+        w, A = mpmath.mpc(w_c), mpmath.mpc(A_c)
+        w, A = mpmath.findroot(lambda w_, A_: (_radial(w_, A_, aL, m, s, n), _angular(w_, A_, aL, m, s)), (w, A))
         return complex(w) / 2
 
 

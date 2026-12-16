@@ -142,9 +142,9 @@ const PC = D.codes.map(code => { const [sc, k] = code.split('+'), [s, ...tags] =
   return { s, k, cs, nm, fl: fl ? +fl[2] : null, th, fo, cls: s + (cs ? ' case' : '') + (nm ? ' named' : '') + (fl ? ' fl ' + fl : '') + (th ? ' th' : '') + (fo ? ' focus' : '') + (k ? ' k-' + k : '') }; });
 const SW = { proven: 'proven', computed: 'computed', 'by-hand': 'by hand', adopted: 'adopted', 'put-in': 'put in', open: 'open question', debt: 'open debt', parked: 'parked', failed: 'failed', withdrawn: 'withdrawn', settled: 'settled' };
 const KW = { todo: 'a limit or lead still to tick', must: 'a step by hand still to do', unc: 'an assumption no record counts' };
-function words(n, c) { if (c < 0) return 'not recorded at this step'; const p = PC[c], r = R[n];
-  if (p.dm) return 'established result: ' + (D.diaStates[p.dm] || p.dm);
-  let w = p.s === 'open' && r.k === 'lead' ? 'open lead' : p.s === 'proven' ? (r.l ? 'proven in Lean' : 'proven') : (SW[p.s] || p.s);
+function words(n, c) { if (c < 0) return 'not recorded at this step'; const p = PC[c], r = R[n], W = D.words || {};
+  if (p.dm) return (W['om.obs_lbl'] || 'observation') + ': ' + (D.diaStates[p.dm] || p.dm);
+  let w = p.s === 'open' && r.k === 'lead' ? 'open lead' : p.s === 'proven' ? (W['om.proven'] || 'proven') : (SW[p.s] || p.s);
   if (p.cs) w += ', a worked case'; if (p.nm) w += ', a named result' + (p.fl != null ? ' (' + D.fillSay[p.fl] + ')' : ''); else if (r.p) w += ', part of ' + r.p;
   if (p.th) w += ', a published result reached'; if (p.k) w += '; ' + KW[p.k]; return w; }
 // ---- the time axis: days, each day's steps spread inside it ----
@@ -356,7 +356,7 @@ function head() { const f = F[cur];
   if ($('diary').dataset.d !== String(f.d)) { $('diary').dataset.d = f.d; $('diary').innerHTML = sub.map(i => `<div data-f="${i}" title="${esc(F[i].s)}"><b>${F[i].e === 1 ? '' : esc(F[i].w.slice(11))}</b>${esc(cut(F[i].s, 140))}</div>`).join(''); }
   $('diary').querySelectorAll('.cur').forEach(e => e.classList.remove('cur')); const de = $('diary').querySelector(`[data-f="${cur}"]`); if (de) { de.classList.add('cur'); const box = $('diary'); if (de.offsetTop < box.scrollTop || de.offsetTop + de.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = de.offsetTop - 4; }
   const c = COUNTS[cur], nC = CATS.length;
-  $('counts').innerHTML = `<span><b>${c[nC] + c[nC + 1]}</b>records</span><span><b>${c[nC + 1]}</b>current</span><span><b>${c[nC]}</b>archived</span><span><b>${c[nC + 2]}</b>established results</span><span style="color:var(--line)">|</span>` + CATS.map(([k, w], i) => `<span><b>${c[i]}</b>${w}</span>`).join('') + `<span style="color:var(--line)">|</span><span><b>${fresh.size}</b>new or changed in this step</span>`;
+  $('counts').innerHTML = `<span><b>${c[nC] + c[nC + 1]}</b>records</span><span><b>${c[nC + 1]}</b>current</span><span><b>${c[nC]}</b>archived</span><span><b>${c[nC + 2]}</b>${(D.words || {})['om.obs_plural'] || 'observations'}</span><span style="color:var(--line)">|</span>` + CATS.map(([k, w], i) => `<span><b>${c[i]}</b>${w}</span>`).join('') + `<span style="color:var(--line)">|</span><span><b>${fresh.size}</b>new or changed in this step</span>`;
   drawChart(); }
 // ---- the slider and its ruler of days ----
 let dragging = false;
@@ -400,20 +400,21 @@ function paintSwatches() { const dpr = window.devicePixelRatio || 1, S = 13, kee
   for (const el of document.querySelectorAll('canvas.lg')) { el.width = el.height = Math.round(S * dpr); el.style.width = el.style.height = S + 'px';
     ctx = el.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, S, S); ctx.globalAlpha = 1; ctx.setLineDash([]); glyph(1, 1, S - 2, pOf(el.dataset.p)); }
   ctx = keep; }
-const STATES = [['proven', 'proven in Lean'], ['computed', 'computed'], ['by-hand', 'by hand'], ['adopted', 'adopted'], ['put-in', 'put in'], ['open', 'open question or lead'], ['debt', 'debt'], ['parked', 'parked'], ['failed', 'failed or withdrawn'], ['settled', 'settled']];
+const W = D.words || {};
+const STATES = [['proven', W['om.proven'] || 'proven'], ['computed', 'computed'], ['by-hand', 'by hand'], ['adopted', 'adopted'], ['put-in', 'put in'], ['open', 'open question or lead'], ['debt', 'debt'], ['parked', 'parked'], ['failed', 'failed or withdrawn'], ['settled', 'settled']];
 $('legend').innerHTML = STATES.map(([c, w]) => G(c, w)).join('') + '<button id="legbtn" title="the whole key (key L)">legend ▾</button>';
 $('legendfull').innerHTML = [
   ['A record: its shape and colour say its state', STATES.map(([c, w]) => G(c, w)).join('')],
-  ['Marks on a record', G('proven case', 'a worked case: a triangle, filled as its state (proven, computed)') + G('failed case', 'a worked case that failed') +
+  ['Marks on a record', G('proven case', 'a worked case: a triangle in the colour of its state (proven, computed)') + G('failed case', 'a worked case that failed') +
     G('proven k-todo', 'grey dot: proven; a limit or lead still to tick') + G('proven k-must', 'red dot: proven; a step by hand still to do') + G('proven k-unc', 'amber dot: proven; an assumption no record counts yet')],
-  ['Names and targets reached', G('named fl fl0', 'a name (current): box empty') + G('named fl fl1', 'a name: computed') + G('named fl fl2', 'a name: part proven in Lean') + G('named fl fl3', 'a name: whole, the law a Lean theorem') +
+  ['Names and targets reached', G('named fl fl0', W['om.fill0'] || 'named law: open') + G('named fl fl1', W['om.fill1'] || 'named law: in part (computed)') + G('named fl fl2', W['om.fill2'] || 'named law: in part (proven)') + G('named fl fl3', W['om.fill3'] || 'named law: whole, a Lean theorem') +
     G('open named', 'a name (archived): a green ring round its state') + G('th proven', 'a published result reached, proven') + G('th computed', 'a published result reached, computed')],
-  ['Established results (drawn as a diamond): published or measured results to reach', G('dm dm-hollow', 'hollow: not yet tested') + G('dm dm-part', 'reached in part') + G('dm dm-filled', 'filled (or escaped)') + G('dm dm-different', 'different from the published') +
-    G('dm dm-undecided', 'not decided') + G('dm dm-evaded', 'evaded') + G('dm dm-not_evaded', 'not evaded: an objection that stands (red)') + G('dm dm-broken', 'broken: the model contradicts it')],
+  [W['om.obs_leg_hdr'] || 'Observations: published or measured results to reach', G('dm dm-hollow', W['om.obs_hollow_leg'] || 'open: not yet tested') + G('dm dm-part', W['om.obs_part_leg'] || 'partly reached') + G('dm dm-filled', W['om.obs_filled_leg'] || 'reached (or escaped)') + G('dm dm-different', W['om.obs_different_leg'] || 'differs from the published') +
+    G('dm dm-undecided', W['om.obs_undecided_leg'] || 'undecided') + G('dm dm-evaded', W['om.obs_evaded_leg'] || 'no-go evaded') + G('dm dm-not_evaded', W['om.obs_not_evaded_leg'] || 'no-go holds: an objection that stands') + G('dm dm-broken', W['om.obs_broken_leg'] || 'contradicted: the model contradicts it')],
   ['On the page', `<span><span class="halo"><span class="m on proven"><i></i></span></span>halo: new or changed in this step</span><span><span class="m on proven selm"><i></i></span>outline: the record in the sidebar</span>` +
     `<span><span class="sw" style="background:var(--band)"></span>a chapter, its sections as tiles</span><span><span class="sw" style="background:var(--bandold)"></span>not yet in a section; beside the sections; archived records</span>` +
-    `<span><span class="sw" style="background:var(--banddia)"></span>established results in no section</span><span><span class="rule"></span>the line: below it the earlier records, archived 27 Nov, in their own layout</span>` +
-    `<span>Z0 draws the shapes from 6 px; smaller, squares in the state's colour. Click any record for its sidebar; the search box lights matches.</span>`]
+    `<span><span class="sw" style="background:var(--banddia)"></span>${W['om.obs_no_sec'] || 'observations in no section'}</span><span><span class="rule"></span>the line: below it the earlier records, archived 27 Nov, in their own layout</span>` +
+    `<span>${W['om.zoom_note'] || 'At overview zoom, marks render at reduced size in the state colour. Click any record for details.'}</span>`]
 ].map(([h, b]) => `<div><h4>${h}</h4>${b}</div>`).join('');
 paintSwatches();
 const toggleLegend = () => { const o = $('legendfull').classList.toggle('open'); $('legbtn').classList.toggle('on', o); };
@@ -443,7 +444,7 @@ function timeline(n, ev) { const W = 384, H = 30; let h = `<svg width="${W}" hei
     if (e.dt && k > 0) h += `<line x1="${x0}" x2="${x0}" y1="2" y2="${H - 2}" stroke="${COL.ink}" stroke-width="1.2"/>`; });
   const xc = POS[cur] / NDAYS * W; h += `<line x1="${xc}" x2="${xc}" y1="0" y2="${H}" stroke="${COL.focus}" stroke-width="2"/></svg>`; return h; }
 function openRec(n, keep) { if (n == null || n < 0) return; setSel(n); const r = R[n], id = IDS[n], c = code[n], tl = tile[n] >= 0 ? tileAt(cur, tile[n]) : null;
-  const ev = historyOf(n); let h = `<div class="sid">${mini(n)}<b>${esc(id)}</b><span>${r.dm ? 'established result' : r.old ? 'archived' : 'current'}</span><span class="tag">${esc(words(n, c))}</span></div><h2>${esc(r.t)}</h2>`;
+  const ev = historyOf(n); let h = `<div class="sid">${mini(n)}<b>${esc(id)}</b><span>${r.dm ? ((D.words || {})['om.obs_lbl'] || 'observation') : r.old ? 'archived' : 'current'}</span><span class="tag">${esc(words(n, c))}</span></div><h2>${esc(r.t)}</h2>`;
   h += '<dl>';
   const row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : '';
   if (r.dm) h += row('state', esc(D.diaStates[r.state] || r.state) + ' (today)') + row('tier', r.tier ? esc(r.tier + ': ' + (D.diaTiers[r.tier] || '')) : '') + row('source', esc(r.src));
@@ -467,7 +468,7 @@ function openSec(t, keep) { const tl = tileAt(cur, t); const ids = []; for (let 
   const key = TK[t], hk = key.startsWith('sec:') ? key.slice(4) : null, hm = hk ? D.HL[hk] : null;
   let h = `<div class="sid"><b>${esc(tl ? (tl.num ? tl.num + ' ' : '') + tl.short : key)}</b><span class="tag">${esc(tl ? tl.bandName : 'not drawn at this step')}</span></div><h2>${esc(tl ? tl.title || tl.short : key)}</h2>`;
   if (hm) h += `<p><b>${esc(hm.id)}</b> ${esc(hm.long || hm.title)}</p>` + (hm.says ? `<h4>Says</h4><p>${esc(hm.says)}</p>` : '') + (hm.standing ? `<h4>Standing</h4><p>${esc(hm.standing)}</p>` : '') + (hm.open ? `<h4>Open</h4><p>${esc(hm.open)}</p>` : '');
-  const cnt = {}; let nold = 0; for (const n of ids) { const p = PC[code[n]]; const k = p.dm ? 'established results' : SW[p.s] || p.s; cnt[k] = (cnt[k] || 0) + 1; if (R[n].old) nold++; }
+  const cnt = {}; let nold = 0; for (const n of ids) { const p = PC[code[n]]; const k = p.dm ? ((D.words || {})['om.obs_plural'] || 'observations') : SW[p.s] || p.s; cnt[k] = (cnt[k] || 0) + 1; if (R[n].old) nold++; }
   h += `<h4>Here at this step (${ids.length}${nold ? ', ' + nold + ' archived' : ''})</h4><div class="cnt">` + Object.entries(cnt).map(([k, v]) => `<span><b>${v}</b>${esc(k)}</span>`).join('') + '</div>';
   h += ids.map(n => li(IDS[n])).join('');
   side('sec', t, h, keep); }

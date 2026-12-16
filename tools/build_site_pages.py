@@ -51,6 +51,8 @@ _PUBLIC_DROP_CS_RE = re.compile(r"\bNOR\b")
 _PUBLIC_TOWER_RE = re.compile(r"\btower\b", re.I)
 _PUBLIC_SPINE_RE = re.compile(r"\bspines?\b", re.I)
 _PUBLIC_ROPE_RE = re.compile(r"\bropes?\b", re.I)
+_PUBLIC_PROVEN_RE = re.compile(r"\bproven\s+(?:whole\s+)?in\s+Lean\b(?!\s*4\b)", re.I)
+_PUBLIC_EST_RES_RE = re.compile(r"\bestablished\s+results?\b", re.I)
 
 
 def _map_tower(m: re.Match[str]) -> str:
@@ -78,8 +80,23 @@ def _map_rope(m: re.Match[str]) -> str:
     return "lines of work" if pl else "line of work"
 
 
+def _map_proven(m: re.Match[str]) -> str:
+    w = m.group(0)
+    if w.isupper():
+        return "PROVEN"
+    return "Proven" if w[0].isupper() else "proven"
+
+
+def _map_est_res(m: re.Match[str]) -> str:
+    w = m.group(0)
+    pl = "s" if w.lower().endswith("s") else ""
+    if w.isupper():
+        return "OBSERVATION" + ("S" if pl else "")
+    return ("Observation" if w[0].isupper() else "observation") + pl
+
+
 def _public_words(text: str) -> str:
-    """Drop sentences with banned phrases and map tower->series, spine->book, rope->line of work."""
+    """Drop sentences with banned phrases and map tower->series, spine->book, rope->line of work, plus public state words."""
     if not text:
         return ""
     parts = re.split(r"(?<=[.!?])\s+", " ".join(str(text).split()))
@@ -92,6 +109,8 @@ def _public_words(text: str) -> str:
         s = _PUBLIC_TOWER_RE.sub(_map_tower, s)
         s = _PUBLIC_SPINE_RE.sub(_map_spine, s)
         s = _PUBLIC_ROPE_RE.sub(_map_rope, s)
+        s = _PUBLIC_PROVEN_RE.sub(_map_proven, s)
+        s = _PUBLIC_EST_RES_RE.sub(_map_est_res, s)
         kept.append(s)
     return " ".join(kept)
 
@@ -694,7 +713,7 @@ def build_homepage_data(root: str, site_dir: str) -> dict:
                 claim_text=str(d["name"]),
                 formula_latex=_extract_formula_from_text(d.get("statement") or ""),
                 metric_text=reason,
-                badge=sw("home.card_est_diff", state=st.capitalize()),
+                badge=sw("home.card_est_diff", state=sw(f"st.obs_{st}") if st in ("broken", "different") else st),
                 badge_cls="badge-warn",
                 proof_url=proof_url,
                 proof_label=proof_label,
@@ -860,37 +879,8 @@ def build_index(root: str, site_dir: str) -> None:
 
 {build_scoreboard.render_glances_section(data['scoreboard'])}
 
-<section id="reaches">
-  <h2><span class="num">1</span> {sw_html('home.reaches_title')}</h2>
-  <p class="sec-note">{sw_html('home.reaches_note')}</p>
-
-  <h3><span class="num">1.1</span> {sw_html('home.reaches_measured_title')}</h3>
-  {reaches_measured_html}
-  <p class="sec-note">{sw_html('home.reaches_measured_note_pre')} <a href="status/index.html"><code>physics.scoreboard</code></a>{sw_html('home.reaches_measured_note_post')}</p>
-
-  <h3><span class="num">1.2</span> {sw_html('home.reaches_lean_title', count=len(data['reaches_lean']))}</h3>
-  <ol class="result-list">{reaches_lean_html}</ol>
-
-  <h3><span class="num">1.3</span> {sw_html('home.reaches_est_title', filled=len(data['reaches_established']))}</h3>
-  <ol class="result-list">{reaches_est_html}</ol>
-</section>
-
-<section id="misses">
-  <h2><span class="num">2</span> {sw_html('home.misses_title')}</h2>
-  <p class="sec-note">{sw_html('home.misses_note')}</p>
-
-  <h3><span class="num">2.1</span> {sw_html('home.misses_pdg_title', count=len(data['misses_pdg']))}</h3>
-  <ol class="result-list">{misses_pdg_html}</ol>
-
-  <h3><span class="num">2.2</span> {sw_html('home.misses_est_title', count=len(data['misses_established']))}</h3>
-  <ol class="result-list">{misses_est_html}</ol>
-
-  <h3><span class="num">2.3</span> {sw_html('home.misses_noroute_title', count=len(data['misses_missing']))}</h3>
-  <ol class="result-list">{misses_missing_html}</ol>
-</section>
-
 <section id="method">
-  <h2><span class="num">3</span> {sw_html('home.method_title')}</h2>
+  <h2><span class="num">1</span> {sw_html('home.method_title')}</h2>
   <ol class="method-list">{method_items_html}</ol>
   <p class="meta-line"><a href="method.html">Method</a> · <a href="method.html#code">Code</a> · <a href="feynman.html">Feynman diagrams</a> · <a href="paper/index.html">{sw_html('home.method_pdfs')}</a></p>
 </section>
@@ -929,7 +919,9 @@ def _public_text(text: str) -> str:
         return "lines of work" if pl else "line of work"
 
     text = re.sub(r"\bspines?\b", _spine, text, flags=re.I)
-    return re.sub(r"\bropes?\b", _rope, text, flags=re.I)
+    text = re.sub(r"\bropes?\b", _rope, text, flags=re.I)
+    text = _PUBLIC_PROVEN_RE.sub(_map_proven, text)
+    return _PUBLIC_EST_RES_RE.sub(_map_est_res, text)
 
 
 def build_section_stubs(root: str, site_dir: str) -> int:

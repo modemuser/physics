@@ -258,11 +258,28 @@ class Places:
                         parent[i] = parent[parent[i]]
                         i = parent[i]
                     return i
+                lim = side - 1
                 for a in range(len(units)):
+                    ua = units[a][0]
+                    ra = root(a)
                     for b in range(a + 1, len(units)):
-                        if any(max(abs(x - y) for x, y in zip(p.c, q.c)) <= side - 1
-                               for p in units[a][0] for q in units[b][0]):
-                            parent[root(a)] = root(b)
+                        rb = root(b)
+                        if ra == rb:
+                            continue
+                        hit = False
+                        for p in ua:
+                            pc = p.c
+                            for q in units[b][0]:
+                                qc = q.c
+                                if (abs(pc[0] - qc[0]) <= lim and abs(pc[1] - qc[1]) <= lim
+                                        and abs(pc[2] - qc[2]) <= lim and abs(pc[3] - qc[3]) <= lim):
+                                    hit = True
+                                    break
+                            if hit:
+                                break
+                        if hit:
+                            parent[ra] = rb
+                            ra = rb
                 byroot: dict[int, list[int]] = {}
                 for i in range(len(units)):
                     byroot.setdefault(root(i), []).append(i)

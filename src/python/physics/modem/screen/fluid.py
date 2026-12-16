@@ -1,6 +1,6 @@
 """The fluid in observer space: the chronons of the screen seen from far on the screen (run 2732).
 
-A chronon is (x, a): x a holon (a point of E8's lattice), a a root, its edge. A tick of the screen (modem.screen.lattice.
+A chronon is (x, a): x a holon (a point of E8's lattice), a a root, its edge. A tick of the screen (modem.screen.quasicrystal.
 Holons, run 2409), for the three rules kept there:
     x -> x + k(w a) a,  a -> w a,     k_bit(b) = [<b, theta> != 0],  k_signed(b) = <b, theta>,  k_every(b) = 1.
 Over a day (w^30 = 1) a chronon moves by its day drift D(a) = sum_(t < 30) k(w^(t+1) a) w^t a, the same for every root
@@ -8,7 +8,7 @@ of a ring (D(w a) = D(a)); its far-view velocity is v(a) = P D(a) / 30, P the sc
 The far view, a Gaussian kernel K_R of width R on the screen:
     rho(y) = sum_i K_R(y - X_i),   j(y) = sum_i v_i K_R(y - X_i),   Pi(y) = sum_i v_i v_i^T K_R(y - X_i),
 X_i the screen part of the chronon's holon. A gas at rest: every shown holon (A4 = E8 cap V_5, the hidden part in the
-window, modem.screen.lattice.window) within a screen radius, with its 240 chronons, one along each root.
+window, modem.screen.quasicrystal.window) within a screen radius, with its 240 chronons, one along each root.
 
 The module also holds the walk's packet (the far view's Lorentz test): E(q) with cos E = cos m cos qx cos qy cos qz,
 observer.spacetime.net's dispersion plus m (the guard test reads it there), and the law q / sqrt(q^2 + m^2).
@@ -27,7 +27,7 @@ from numpy.typing import NDArray
 from physics.math import alphabet, e8
 from physics.math.counts import DAY, ROOT_COUNT
 from physics.math.e8 import bracket as B
-from physics.modem.screen import lattice as holons
+from physics.modem.screen import quasicrystal as holons
 from physics.machine import tick
 from physics.modem import screen
 from physics.cache import freeze

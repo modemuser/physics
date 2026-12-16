@@ -18,7 +18,7 @@ edge, resting). Boltzmann's count (Stosszahlansatz): the partner is drawn from s
 
     Phi(sigma) = [T1 + T2] D[ U (sigma (x) sigma) U^+ ] / (2 Tr sigma),
 
-T1, T2 the two marginals, D the reading by weight. Then the tick of the screen (modem.screen.lattice.Holons): a chronon on
+T1, T2 the two marginals, D the reading by weight. Then the tick of the screen (modem.screen.quasicrystal.Holons): a chronon on
 root a hops by d(a) = k(w a) a and turns to w a; a Cartan chronon stays, its vector turned by w.
 
 The far view: the uniform 8D gas, perturbed by e^(i K.x) with K.x = kappa . P x (P the screen part, as modem.screen.fluid):

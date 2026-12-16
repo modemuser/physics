@@ -70,7 +70,7 @@ def test_the_machine_only_ticks() -> None:
     at one place is the modem's (places are the modem's); the event is the observer's. So no module of physics/machine
     defines a meeting or reads one: the machine is the tick, the chronons and the holons. Reached in run 2743: the raster,
     the chronons and the screen only tick (advance, retreat); their meetings are modem.screen.raster_meetings, modem.screen.chronon_meetings
-    and modem.screen.lattice_meetings, the light of a meeting modem.screen.meeting_rule and modem.screen.meeting, the bracket's meetings
+    and modem.screen.quasicrystal_meetings, the light of a meeting modem.screen.meeting_rule and modem.screen.meeting, the bracket's meetings
     modem.screen.meetings."""
     assert not _meetings_in_the_machine()
 

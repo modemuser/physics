@@ -149,7 +149,7 @@ class Holons:
         'bit'     on the ticks it carries a bit, <w alpha, theta> != 0 (the default: a tick moves only with a bit)
         'signed'  by the bit's sign, x -> x + <w alpha, theta> alpha
         'every'   on every tick; a day's move is then 30 P_1 alpha, its steady part (hypercharge)
-    The net only ticks (run 2743): two chronons on one holon are found, and act, in the modem (modem.screen.lattice_meetings).
+    The net only ticks (run 2743): two chronons on one holon are found, and act, in the modem (modem.screen.quasicrystal_meetings).
     """
 
     RULES = ("bit", "signed", "every")

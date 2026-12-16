@@ -16,7 +16,7 @@ sqrt5 = 2 phi - 1); a hidden point is written in the basis (u_0, u_1).
 The windows, no radius put in: the window of depth k is the hidden shadow of the Delone cell of the coset A4 + k
 around the origin, the hull of the coset's least vectors (5, 10, 10, 5 of them for k = 1..4): four pentagons
 P, -phi P, phi P, -P; for k = 0 the origin is a lattice point and the window is that point. Their hull is the one
-decagon of modem.screen.lattice (the shadow of A4's Voronoi cell, blind to depth). These are de Bruijn's windows: the slices
+decagon of modem.screen.quasicrystal (the shadow of A4's Voronoi cell, blind to depth). These are de Bruijn's windows: the slices
 of the 5-cube's shadow at the heights 1..4.
 
 The windows sit on the lattice's own centre, where lattice points fall on their edges (de Bruijn's singular

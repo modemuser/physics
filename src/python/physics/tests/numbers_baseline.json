@@ -29,7 +29,7 @@
   "observer/light/exchange.py": 2,
   "observer/light/kernel.py": 10,
   "observer/light/views.py": 3,
-  "modem/screen/lattice.py": 1,
+  "modem/screen/quasicrystal.py": 1,
   "modem/screen/raster.py": 8,
   "modem/screen/reflect.py": 1,
   "modem/demodulation/root_reading.py": 1,

@@ -309,7 +309,7 @@ def test_the_edges_join_holons_on_one_shell_by_the_bracket() -> None:
     """Frenkel and Kac 1980: in E9's level-1 module the holons are the points x of E8's lattice (e^x) and the root
     operator E_r's zero mode moves e^x to eps(r, x) e^(x + r) with no oscillator exactly when <r, x> = -1 (x and x + r
     on one shell, |x + r|^2 = |x|^2); for <r, x> >= 0 it vanishes. On the shell of the roots (grade 1) this is the
-    bracket: [E_r, E_a] = eps(r, a) E_(r + a). So the edges between holons (modem.screen.lattice: x to x + r) that the
+    bracket: [E_r, E_a] = eps(r, a) E_(r + a). So the edges between holons (modem.screen.quasicrystal: x to x + r) that the
     algebra moves along cleanly are the triangles of CRY-1888."""
     for r in ROOTS[:40]:
         for x in ROOTS:
@@ -335,7 +335,7 @@ def test_the_tick_lifted_to_the_algebra() -> None:
 
 def test_each_holon_touches_240_others_along_its_chronons() -> None:
     """Conway and Sloane (Sphere Packings, Lattices and Groups, ch. 4.8.1; Viazovska 2017, Ann. Math. 185, 991, for the
-    densest packing): E8's kissing number is 240. On the screen (modem.screen.lattice: a holon at every lattice point, its
+    densest packing): E8's kissing number is 240. On the screen (modem.screen.quasicrystal: a holon at every lattice point, its
     chronons the edges to x + r): no lattice vector is shorter than a root, and the vectors of the least norm 2 are
     exactly the 240 roots, so each holon touches exactly 240 others, every touching along one chronon."""
     pts = B.lattice_vectors_up_to(2)
@@ -346,8 +346,8 @@ def test_each_holon_touches_240_others_along_its_chronons() -> None:
 def _screen_points(radius: float = 4) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """A4 = E8 cap V_5 (modem.screen.a4_basis), every point of norm <= radius^2 + 2 (so every shown point with its
     screen part within radius is listed: the window lies within norm 2): (lattice points, screen parts on V_(5,1),
-    shown) with shown = the hidden part on V_(5,2) inside the window (modem.screen.lattice.window)."""
-    from physics.modem.screen import lattice as holons
+    shown) with shown = the hidden part on V_(5,2) inside the window (modem.screen.quasicrystal.window)."""
+    from physics.modem.screen import quasicrystal as holons
     from physics.modem import screen
     basis = np.array(screen.a4_basis(), dtype=np.int64)
     gram = basis @ e8.CARTAN @ basis.T
@@ -373,7 +373,7 @@ def test_the_shown_holons_have_five_and_tenfold_symmetry_and_no_period() -> None
     the screen V_(5,1) by a fifth of a turn while keeping the window, so the shown set is carried onto itself (five-fold);
     -1 (E8's central element) keeps it too (ten-fold); and no nonzero A4 vector has a nought hidden part, so no
     translation carries the shown set onto itself (not periodic)."""
-    from physics.modem.screen import lattice as holons
+    from physics.modem.screen import quasicrystal as holons
     from physics.modem import screen
     pts, xy, shown = _screen_points()
     w = tick.tick_matrix()
@@ -482,7 +482,7 @@ def test_the_shown_holons_have_one_density_the_same_in_every_direction() -> None
     determinant 5 of its Gram matrix), with counts over a disc of radius R equal to density x pi R^2 plus a remainder
     that grows slower than R^2; and the same share in every direction (seven sectors, a number the five-fold turn does
     not divide, each holds a seventh)."""
-    from physics.modem.screen import lattice as holons
+    from physics.modem.screen import quasicrystal as holons
     rho = holons.area(holons.window()) / np.sqrt(5)
     pts, xy, shown = _screen_points(12)
     p = xy[shown]

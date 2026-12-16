@@ -2,7 +2,7 @@
 
 The owner, 16 Dec: "a crystal in E8, a quasi-crystal in E9, and some kind of fluid thing in observer space." Run 2727
 reached the first step: the screen's own tick keeps exactly the isotropic tensors (Hermann 1934) and the shown holons
-have one density. Here the flow: the chronons of the screen (modem.screen.lattice.Holons, run 2409) seen from far on the
+have one density. Here the flow: the chronons of the screen (modem.screen.quasicrystal.Holons, run 2409) seen from far on the
 screen V_(5,1), coarse-grained with a kernel of width R.
 
     A chronon is (x, a), x a holon of E8's lattice, a a root. A tick: x -> x + k(w a) a, a -> w a, with
@@ -39,7 +39,7 @@ import numpy as np
 
 from physics.math import alphabet, e8
 from physics.math.counts import DAY, ROOT_COUNT
-from physics.modem.screen import lattice as H
+from physics.modem.screen import quasicrystal as H
 from physics.machine import tick
 from physics.modem.screen import fluid as FL
 from physics.tests.targets import expected_failure, run_module

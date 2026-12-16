@@ -5,7 +5,7 @@ modem's); the event is the observer's; so the machine is the tick, the chronons 
 machine defines or reads a meeting (tests/test_sides.py::test_the_machine_only_ticks). The meetings of the engines live
 in the modem: modem.screen.meetings (the candidate pair maps and the Cartan meeting, run 2724, 2725), modem.screen.meeting_rule (the
 one rule for light and bodies and the found meeting, run 2728), modem.screen.raster_meetings (the raster's meetings, on the
-machine's ticking raster), modem.screen.chronon_meetings (the chronons'), modem.screen.lattice_meetings (the screen's). This module holds
+machine's ticking raster), modem.screen.chronon_meetings (the chronons'), modem.screen.quasicrystal_meetings (the screen's). This module holds
 what the modem reads at a meeting.
 
 A meeting's light is what the vacuum does not see. Two opposite roots meet in H_a = [E_a, E_-a], the Cartan direction

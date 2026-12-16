@@ -33,12 +33,10 @@ def _modules(folder: str) -> set[str]:
     return {p.stem for p in d.glob("*.py") if p.stem != "__init__"} | {p.name for p in d.iterdir() if p.is_dir() and (p / "__init__.py").exists()}
 
 
-@expected_failure("the machine holds more than the tick, the chronon and the holon until the four-way move (run 2751)")
 def test_the_machine_is_three_things() -> None:
     assert _modules("machine") == {"tick", "chronon", "holon"}
 
 
-@expected_failure("no machine.holon yet: E8 is used straight from physics.math.e8")
 def test_the_holon_is_a_thin_wrapper_of_the_algebra() -> None:
     """machine.holon imports only math.e8 and machine.tick, and adds the step: holon.step(state) is the tick on E8's
     240 roots, and stepping DAY times gives the state back."""

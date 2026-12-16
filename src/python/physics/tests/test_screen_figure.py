@@ -12,7 +12,7 @@ import numpy as np
 from physics.math import alphabet, e8
 from physics.math.counts import RANK
 from physics.math.e8 import bracket
-from physics.modem.screen import lattice as holons
+from physics.modem.screen import quasicrystal as holons
 from physics.machine import tick
 from physics.modem import screen
 from physics.tests.targets import run_module
@@ -48,7 +48,7 @@ def _expected_shown_in_disc(radius: float) -> np.ndarray:
 
 
 def test_screen_data_holds_exact_shown_holons_in_disc() -> None:
-    """(a) screen_data.json holds exact shown A4 holons inside disc R from physics.modem.screen.lattice and modem.screen."""
+    """(a) screen_data.json holds exact shown A4 holons inside disc R from physics.modem.screen.quasicrystal and modem.screen."""
     assert DATA_PATH.is_file(), f"missing {DATA_PATH}"
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     radius = float(data["radius"])

@@ -1,6 +1,6 @@
 """Meetings on the screen, the modem's (run 2410; moved out of the machine by run 2743).
 
-The machine's screen (modem.screen.lattice.Holons) only ticks: a chronon at holon x crosses its edge and turns. Finding
+The machine's screen (modem.screen.quasicrystal.Holons) only ticks: a chronon at holon x crosses its edge and turns. Finding
 two chronons on one holon (or on two holons one edge apart) is the modem's, and so is what they do (the raster's rules,
 put-ins): pairs with exactly one partner each meet,
     'reflect'   <a, b> = -1: (a, b) -> (-b, -a);  +1: (a, b) -> (b, a)
@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from typing import Any, Sequence
 
-from physics.modem.screen import lattice as H
+from physics.modem.screen import quasicrystal as H
 
 MEETS = (None, "reflect", "pass")
 WHERE = ("holon", "edge")
@@ -88,5 +88,5 @@ def meet_state(s: H.HolonState, meet: str | None, rule: str = "bit") -> H.HolonS
 
 
 def reverse_state(s: H.HolonState, c: Any, sign: int, rule: str = "bit", meet: str | None = None) -> H.HolonState:
-    """The reversal: the boundary meeting, then x -> sign c w x and alpha -> c alpha (modem.screen.lattice.reverse_state)."""
+    """The reversal: the boundary meeting, then x -> sign c w x and alpha -> c alpha (modem.screen.quasicrystal.reverse_state)."""
     return H.reverse_state(meet_state(s, meet, rule), c, sign, rule)

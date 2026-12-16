@@ -34,9 +34,9 @@ from physics.bus import MeetFrame
 from physics.math.counts import ROOT_COUNT
 from physics.modem.modulation import loop as Lp
 from physics.modem.screen import raster as E, reflect
-from physics.machine import tick, chronon as chronons
+from physics.machine import tick, chronon as chronon_mod
 from physics.tests.targets import expected_failure, run_module
-from physics.modem.screen import lattice_meetings as HM, raster_meetings as MP, chronon_meetings as WM
+from physics.modem.screen import quasicrystal_meetings as HM, raster_meetings as MP, chronon_meetings as WM
 
 N = 13                                                    # ticks stepped from the cut, forward and back
 LINKS = len(E.LAYOUTS['ii'])                              # the four null links the hop lands on, j = t mod 4
@@ -159,10 +159,10 @@ def _fusing_pair() -> tuple[e8.Root, e8.Root]:
     raise AssertionError('no fusing pair')
 
 
-def _chronons() -> tuple[chronons.Chronons, int]:
+def _chronons() -> tuple[chronon_mod.Chronons, int]:
     """A fusing chronons: a pair that fuses at the cut and two chronons beside it, then five ticks."""
     a, b = _fusing_pair()
-    w = chronons.Chronons(meeting='fuse')
+    w = chronon_mod.Chronons(meeting='fuse')
     w.add([a, b], tag='pair')
     w.add([e8.ROOTS[E.U2POS], e8.ROOTS[0]], tag='others')
     w.step(T0)
@@ -172,18 +172,18 @@ def _chronons() -> tuple[chronons.Chronons, int]:
     return w, 5
 
 
-def _fresh_chronons(w: chronons.Chronons, clock: Callable[[int], int]) -> chronons.Chronons:
+def _fresh_chronons(w: chronon_mod.Chronons, clock: Callable[[int], int]) -> chronon_mod.Chronons:
     """A chronons from its chronons alone and the clock; a chronon's birth and death carried as ages (shifted with t)."""
-    q = chronons.Chronons(meeting=w.meeting, order=w.order)
+    q = chronon_mod.Chronons(meeting=w.meeting, order=w.order)
     q.t = clock(w.t)
     shift = w.t - q.t
     for c in w.chronons:
-        q.chronons.append(chronons.Chronon(c.root, c.tag, c.born - shift, c.id,
+        q.chronons.append(chronon_mod.Chronon(c.root, c.tag, c.born - shift, c.id,
                                         None if c.died is None else c.died - shift, list(c.log), list(c.undo)))
     return q
 
 
-def _all_chronons(w: chronons.Chronons) -> list[tuple[Any, ...]]:
+def _all_chronons(w: chronon_mod.Chronons) -> list[tuple[Any, ...]]:
     return [(c.root, c.tag, c.id, w.t - c.born, None if c.died is None else w.t - c.died, list(c.undo))
             for c in w.chronons]
 
@@ -391,7 +391,7 @@ def test_the_hop_and_turning_keep_the_energy() -> None:
 
 
 def test_target_the_holons_and_the_roots_step_the_same_at_every_tick() -> None:
-    """Noether's premise and Markov reached for the engines that read no tick: the screen (modem.screen.lattice) rebuilt
+    """Noether's premise and Markov reached for the engines that read no tick: the screen (modem.screen.quasicrystal) rebuilt
     from its holons and roots at t = 0, and modem.modulation.loop's Roots from its roots, step as themselves."""
     roots = [e8.ROOTS[i] for i in (0, int(E.NEG[0]), 17, 101, 200, int(E.NEG[17]))]
     for meet in (None, 'reflect', 'pass'):

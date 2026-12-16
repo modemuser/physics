@@ -35,10 +35,10 @@ from physics.math import e8
 from physics.observer import pipeline as PL
 from physics.observer.atoms import on_the_net
 from physics.math.e8 import Root
-from physics.modem.screen import lattice as H, raster as E
+from physics.modem.screen import quasicrystal as H, raster as E
 from physics.modem.modulation import loop as Lp
 from physics.machine import tick, chronon as Wd
-from physics.modem.screen import lattice_meetings as HM, places as Pl, chronon_meetings as WM
+from physics.modem.screen import quasicrystal_meetings as HM, places as Pl, chronon_meetings as WM
 from physics.modem.stack import links as Lk
 from physics.observer.quantum import gravity_entangles as GE, thread as th, walk as QW
 from physics.observer.spacetime import net as NT
@@ -323,7 +323,7 @@ def _holon_gas(seed: int) -> tuple[tuple[tuple[int, ...], ...], tuple[Root, ...]
 
 @lru_cache(maxsize=None)
 def row_holons(rule: str, meet: str | None) -> dict[str, Cell]:
-    """The screen (modem.screen.lattice_meetings.Holons): a chronon at holon x crosses its edge, x -> x + k alpha, and turns,
+    """The screen (modem.screen.quasicrystal_meetings.Holons): a chronon at holon x crosses its edge, x -> x + k alpha, and turns,
     alpha -> w alpha, k by the rule ('bit', 'signed', 'every'); then the meetings ('reflect', 'pass'). C: every root
     negated; P: every holon through the centre, x -> -x; T: HM.reverse_state with each inverter c and sign s: the
     meeting of the boundary, then (x, alpha) -> (s c w x, c alpha)."""

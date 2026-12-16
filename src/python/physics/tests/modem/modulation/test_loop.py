@@ -117,12 +117,12 @@ def _proton_triples() -> list[tuple[tuple[int, ...], ...]]:
 
 
 def test_on_the_holons_the_left_handed_proton_moves_as_one() -> None:
-    """Run 2409 (CRY-NEW-199): chronons crossing their own edges on E8's lattice (modem.screen.lattice.Holons). Of the 90 quark
+    """Run 2409 (CRY-NEW-199): chronons crossing their own edges on E8's lattice (modem.screen.quasicrystal.Holons). Of the 90 quark
     triples summing to the proton root, exactly the 18 Q Q Q (three left-handed quarks, Y = 1/6 each) are back
     together at the end of every day, under each of the three crossing rules; the 72 others (Q d u, X u u) part. With
     crossing on every tick a day's move is 30 P_1 alpha, the steady part (hypercharge)."""
     from collections import Counter
-    from physics.modem.screen import lattice as H
+    from physics.modem.screen import quasicrystal as H
     from physics.modem import modulation as Mo
     names = {tuple(int(v) for v in x.root): x.name for x in P.all_particles()}
     trip = _proton_triples()
@@ -141,10 +141,10 @@ def test_on_the_holons_the_left_handed_proton_moves_as_one() -> None:
 
 
 def test_meetings_on_the_holons_do_not_hold_the_mixed_triples() -> None:
-    """Run 2410 (CRY-NEW-203): meetings on the screen (modem.screen.lattice_meetings.Holons, meet = reflect or pass, on one holon or
+    """Run 2410 (CRY-NEW-203): meetings on the screen (modem.screen.quasicrystal_meetings.Holons, meet = reflect or pass, on one holon or
     across an edge) hold none of the 72 mixed-hand proton triples (Q d u, X u u); across an edge they fire, they do
     not bind. One setting is tested here, the one with most meetings in the run (edge, reflect, signed)."""
-    from physics.modem.screen import lattice_meetings as HM
+    from physics.modem.screen import quasicrystal_meetings as HM
     names = {tuple(int(v) for v in x.root): x.name for x in P.all_particles()}
     mixed = [t for t in _proton_triples() if tuple(sorted(names[q] for q in t)) != ("Q", "Q", "Q")]
     assert len(mixed) == 72
@@ -163,7 +163,7 @@ def test_the_lattices_own_window_is_a_regular_decagon_and_every_shown_holon_show
     and area 3.0777 (no radius put in). Shown holons, uniform in it: every one shows at least two of the five
     chronons' ends and two of their opposites', and (2, 2) is the commonest ring, about 0.237 of them."""
     import math
-    from physics.modem.screen import lattice as H
+    from physics.modem.screen import quasicrystal as H
     W = H.window()
     radii = [math.hypot(x, y) for x, y in W]
     assert len(W) == 10 and max(radii) - min(radii) < 1e-9 and abs(radii[0] - 1.0233) < 1e-4
@@ -177,7 +177,7 @@ def test_the_electrons_mass_loops_are_shown_on_a_share_of_order_one() -> None:
     """Run 2272 (CRY-NEW-57): the electron's shortest mass loops (run 2271), x -> x + e_L -> ... -> x, 30 of one link
     and 240 of two, are shown (every holon they pass shown) on 0.37 to 0.75 and 0.17 to 0.75 of the shown holons. Two
     holons whose hidden parts lie further apart than the window is wide are never shown together."""
-    from physics.modem.screen import lattice as H
+    from physics.modem.screen import quasicrystal as H
     from physics.modem import screen
     W = H.window()
     shares: dict[int, list[float]] = {1: [], 2: []}

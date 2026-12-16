@@ -54,7 +54,7 @@ class Table:
 
 
 def _h(key: str) -> list[str]:
-    return [x.strip() for x in sw(key).split(" · ")]
+    return [x.strip() for x in sw(key).split("·")]
 
 
 def _part(i: int, n: int) -> str:
@@ -200,7 +200,7 @@ def _three_sides_tables(root: str, site_dir: str) -> list[Table]:
 def _storeys_tables() -> list[Table]:
     from physics.observer.sheets import cheatsheet as C
     rows, covers = [], set()
-    for n in range(1, 13):
+    for n in sorted(C.SERIES):
         s = C.SERIES.get(n)
         if not s:
             continue
@@ -211,7 +211,14 @@ def _storeys_tables() -> list[Table]:
         rows.append(Row([Tex(f"$E_{{{n}}}$ " + name), Tex(form), Tex(lives)],
                         _test_href(src) if src.startswith("test:") else "../sheets/cheatsheet.html", src))
         covers.add(f"series:E{n}")
-    return [Table("storeys", "storeys", sw("tb.q_storeys"), _h("tb.h_storeys"), rows, covers, sw("tb.n_storeys"))]
+    low = [r for r, n in zip(rows, sorted(C.SERIES)) if n <= 12]
+    high = [r for r, n in zip(rows, sorted(C.SERIES)) if n > 12]
+    out = [Table("storeys", "storeys", sw("tb.q_storeys"), _h("tb.h_storeys"), low, {f"series:E{n}" for n in C.SERIES if n <= 12},
+                 sw("tb.n_storeys"))]
+    if high:
+        out.append(Table("storeys", "beyond", sw("tb.q_beyond"), _h("tb.h_storeys"), high,
+                         {f"series:E{n}" for n in C.SERIES if n > 12}, sw("tb.n_storeys")))
+    return out
 
 
 # ---- 5. the particle dictionary --------------------------------------------------------------------------------------
@@ -296,8 +303,11 @@ def _data_tables() -> list[Table]:
 
 def tables(root: str = ROOT, site_dir: str = "") -> list[Table]:
     site_dir = site_dir or os.path.join(root, "site")
-    return (_laws_tables(root) + _numbers_tables() + _three_sides_tables(root, site_dir) + _storeys_tables()
-            + _dictionary_tables() + _clocks_tables() + _ledger_tables() + _not_reached_tables() + _data_tables())
+    more = _sheet_tables()
+    return (_laws_tables(root) + more["laws"] + _numbers_tables() + more["numbers"]
+            + _three_sides_tables(root, site_dir) + more["three-sides"] + _storeys_tables() + more["storeys"]
+            + _dictionary_tables() + _clocks_tables() + more["clocks"] + _ledger_tables() + _not_reached_tables()
+            + _data_tables())
 
 
 def render(ts: list[Table]) -> str:
@@ -323,3 +333,107 @@ def render(ts: list[Table]) -> str:
                    f"<div class='table-scroll'><table class='data small'><thead><tr>{ths}</tr></thead>"
                    f"<tbody>{''.join(trs)}</tbody></table></div>{note}</section>")
     return "\n".join(out)
+
+
+# ---- the old sheets' rows as small tables, one question each (coverage, 16 Dec) ---------------------------------------
+# The sheets' cells are TeX with the sheet's own macros; \fn{x} names a package value and \val{x} a computed one.
+
+MACHINE_KEYS = ("E0", "E1", "E2", "E3", "E4", "E5", "E6", "E7", "holon", "holons")
+MODEM_KEYS = ("waves", "projection", "screen", "lens")
+OBSERVER_KEYS = ("E10", "E11", "E13", "E14", "E15", "E16", "einstein", "newton", "quantum", "statistical")
+
+
+def _sheet_tex(t: str) -> Tex:
+    t = re.sub(r"\\fn\{([^{}]*)\}", lambda m: r"\mathtt{" + m.group(1).rsplit(".", 1)[-1].replace("_", r"\_") + "}", t)
+    t = re.sub(r"\\val\{(\{[^{}]*\}|[^{}]*)\}", r"\1", t)
+    t = re.sub(r"\{\\rm\s*([^{}]*)\}", r"\\mathrm{\1}", t)
+    return Tex(t)
+
+
+def _first(row: dict, keys: tuple) -> tuple[str, str]:
+    """the first filled cell of a sheet row among keys: (TeX, source)"""
+    for k in keys:
+        c = row.get(k)
+        if c and c[0] and c[0] != "n/a":
+            return c[0], c[1] if len(c) > 1 else ""
+    return "", ""
+
+
+def _across_tables(group: str, key: str, qkey: str, rows_by_name: dict, id_prefix: str) -> list[Table]:
+    rows = []
+    for name, r in rows_by_name.items():
+        cells = [_first(r, ks) for ks in (MACHINE_KEYS, MODEM_KEYS, OBSERVER_KEYS)]
+        src = next((s for _t, s in cells if s.startswith("test:")), "")
+        href = _test_href(src) if src else "../sheets/cheatsheet.html"
+        rows.append((Row([_sheet_tex(name)] + [_sheet_tex(t) if t else "—" for t, _s in cells], href, src), f"{id_prefix}:{name}"))
+    parts = _chunks(rows)
+    return [Table(group, f"{key}-{i + 1}" if len(parts) > 1 else key, sw(qkey) + _part(i + 1, len(parts)), _h("tb.h_across"),
+                  [r for r, _ in p], {c for _, c in p}, sw("tb.n_across")) for i, p in enumerate(parts)]
+
+
+def _big_across_tables(group: str, key: str, qkey: str, names: list[str]) -> list[Table]:
+    from physics.observer.sheets import cheatsheet as C
+    rows, covers = [], set()
+    for name in names:
+        cells = []
+        for keys in (MACHINE_KEYS, MODEM_KEYS, OBSERVER_KEYS):
+            t = ""
+            for k, n, _lab in C.BIG_COLUMNS:
+                if k in keys:
+                    c = C.big_cell(name, k, n)
+                    if c and c[0] and c[0] != C.NA:
+                        t = c[0]
+                        break
+            cells.append(_sheet_tex(t) if t else "—")
+        rows.append(Row([_sheet_tex(name)] + cells, "../sheets/cheatsheet-big.html", "One-page table"))
+        covers.add(f"big:{name}")
+    return [Table(group, key, sw(qkey), _h("tb.h_across"), rows, covers, sw("tb.n_big"))]
+
+
+def _sheet_tables() -> dict[str, list[Table]]:
+    """the old sheets' rows, each group in its small tables, keyed by the page's group they join"""
+    from physics.observer.sheets import cheatsheet as C
+    from physics.observer.sheets import machine_sheet as M, rotation_sheet as R, views_sheet as V
+    out: dict[str, list[Table]] = {g: [] for g in GROUPS}
+    # laws: the cube of theories' corners and the laws in between
+    crow, ccov = [], set()
+    for c in V.corners():
+        if c.laws:
+            crow.append(Row([", ".join(c.names) or "·", ", ".join(c.laws), str(c.u)], "../sheets/cheatsheet-unskewed.html", "Machine view"))
+            ccov |= {f"law:{lw}" for lw in c.laws}
+    for i, p in enumerate(parts := _chunks(crow)):
+        out["laws"].append(Table("laws", f"views-{i + 1}", sw("tb.q_views") + _part(i + 1, len(parts)), _h("tb.h_views"), p,
+                                 ccov if i == 0 else set(), sw("tb.n_views")))
+    brow = [Row([b.law, Tex("$" + V.FORM_TEX.get(b.law, "") + "$") if V.FORM_TEX.get(b.law) else "—", b.axis],
+                "../sheets/cheatsheet-unskewed.html", "Machine view") for b in V.in_between()]
+    out["laws"].append(Table("laws", "in-between", sw("tb.q_between"), _h("tb.h_between"), brow,
+                             {f"law:{b.law}" for b in V.in_between()}, sw("tb.n_views")))
+    # numbers: the universe in Planck units
+    urow = [Row([w.name, Tex(w.formula), f"{w.value:.4g}"], TESTS_URL + "observer/sheets/", w.test) for w in R.universe()]
+    out["numbers"].append(Table("numbers", "universe", sw("tb.q_universe"), _h("tb.h_universe"), urow,
+                                {f"universe:{w.name}" for w in R.universe()}, sw("tb.n_universe")))
+    # the three sides: concepts, things and constants across the sides
+    out["three-sides"] += _across_tables("three-sides", "concepts", "tb.q_concepts", C.ROWS, "concept")
+    out["three-sides"] += _across_tables("three-sides", "things", "tb.q_things", C.THINGS, "thing")
+    out["three-sides"] += _across_tables("three-sides", "constants", "tb.q_constants", C.CONSTANTS, "constant")
+    # the storeys: the machine's concepts, where each is born; the storeys beyond spacetime
+    first_entry: dict[str, tuple] = {}
+    for st, concept, txt, ptrs in M.entries():
+        first_entry.setdefault(concept, (st, txt, ptrs))
+    mrow = []
+    for concept, birth in M.CONCEPTS:
+        st, txt, ptrs = first_entry.get(concept, (birth, "", ()))
+        src = next((p for p in ptrs if p.startswith("test:")), "")
+        mrow.append((Row([_sheet_tex(concept), Tex(f"$E_{{{st}}}$"), _sheet_tex(txt) if txt else "—"],
+                         _test_href(src) if src else "../sheets/cheatsheet-unskewed.html", src), f"machine:{concept}"))
+    for i, p in enumerate(parts := _chunks(mrow)):
+        out["storeys"].append(Table("storeys", f"machine-{i + 1}", sw("tb.q_machine") + _part(i + 1, len(parts)), _h("tb.h_machine"),
+                                    [r for r, _ in p], {c for _, c in p}, sw("tb.n_machine")))
+    # the clocks and the alphabet: the modem's quantities and where each number is born
+    big = [r for _g, rs in C.BIG_GROUPS for r in rs if r not in C.ROWS and r not in C.CONSTANTS]
+    letters = tuple("\\" + t for t in _LETTER_TEX.values())
+    quantities = [r for r in big if not any(x in r for x in letters) and not r.startswith("$")]
+    numbers = [r for r in big if r.startswith("$")]
+    out["clocks"] += _big_across_tables("clocks", "quantities", "tb.q_quantities", quantities)
+    out["clocks"] += _big_across_tables("clocks", "births", "tb.q_births", numbers)
+    return out

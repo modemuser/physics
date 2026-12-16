@@ -5,7 +5,7 @@
     test_every_table_is_small                    at most MAX_ROWS rows and two to four columns
     test_every_row_links_its_claim_or_test       the first cell of every row is a link
     test_every_old_sheet_row_is_in_a_small_table every row of By subject, One-page table and Machine view is in a small
-                                                 table or in LEFT_OUT with a reason (a target until it is reached)
+                                                 table or in LEFT_OUT with a reason (a target, reached 16 Dec)
     test_the_tables_page_draws_every_table       site/sheets/index.html holds every table's section (needs a built site)
 
     python tools/test_small_tables.py
@@ -22,7 +22,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src", "python"))
 
 import small_tables as ST  # noqa: E402
-from physics.tests.targets import expected_failure, run_module  # noqa: E402
+from physics.tests.targets import run_module  # noqa: E402
 
 
 @functools.lru_cache(maxsize=None)
@@ -69,10 +69,9 @@ def _reason() -> str:
             + "; ".join(miss[:12]) + (" ..." if len(miss) > 12 else ""))
 
 
-@expected_failure(_reason)
 def test_every_old_sheet_row_is_in_a_small_table() -> None:
     miss = _missing()
-    assert not miss, f"{len(miss)} old sheet rows in no small table: {miss[:20]}"
+    assert not miss, _reason()
 
 
 def test_the_tables_page_draws_every_table() -> None:

@@ -494,7 +494,7 @@ def best_annihilation(a: int, grid: int = 20000) -> float:
 
 # ---------------------------------------------------------------------------------------------- automorphisms, lifts
 def is_automorphism(w: NDArray[Any]) -> bool:
-    """W [x, y] = [W x, W y] on every basis pair: W ad(b_i) W^-1 = ad(W b_i)."""
+    """g [x, y] = [g x, g y] on every basis pair: g ad(b_i) g^-1 = ad(g b_i)."""
     wf = w.astype(float)
     winv = np.linalg.inv(wf)
     a = ad_matrices().astype(float)

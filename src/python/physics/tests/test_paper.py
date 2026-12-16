@@ -451,7 +451,7 @@ LETTER_GROUPS: dict[str, tuple[str, ...]] = {
     "The atoms": ("valence", "field", "binding", "atom", "manybody", "feynman_kac", "transitions"),
     "The data sets": ("scoreboard",),
 }
-NOT_PHYSICS = ("one_text",)
+NOT_PHYSICS = ("one_text", "marks")
 LETTER_SECTION = "paper/letter/6-put-in-and-not-reached.tex"
 WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
 

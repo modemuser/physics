@@ -775,7 +775,6 @@ ol.result-list, ol.method-list {
   border-left: 3px solid var(--ok);
   padding: 0.8rem 0 0.4rem 1rem;
   min-width: 0;
-  scroll-margin-top: calc(var(--sn-h) + var(--sn2-h) + 1rem);
 }
 .pdg-row-off { border-left-color: var(--warn); }
 .pdg-row-part { border-left-color: var(--acc); }
@@ -1437,6 +1436,9 @@ SITE_NAV_CSS = """\
   --sn-bg: #fdfcfa; --sn-fg: #18181b; --sn-muted: #5c5e66; --sn-line: #e4e2dc; --sn-panel: #f7f5f0; --sn-acc: #1e4b82;
   --sn-link: #1e4b82; --sn-h: %(h)dpx; --sn2-h: %(h2)dpx;
 }
+/* An anchor jump lands just below the sticky bars, not under them (16 Dec): the measured heights, 0 for a page with
+   no second bar (bar_height_script()); scrollIntoView() follows the same padding. */
+html { scroll-padding-top: calc(var(--sn-h) + var(--sn2-h) + 8px); }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --sn-bg: #141518; --sn-fg: #e7e7e4; --sn-muted: #989ba3; --sn-line: #2b2d34; --sn-panel: #1b1d22; --sn-acc: #7db0f2;
@@ -1973,18 +1975,47 @@ def section_collapse_script() -> str:
 
 def bar_height_script() -> str:
     """The bars wrap on a narrow screen (16 Dec), so their heights vary: keep --sn-h and --sn2-h, which place the
-    second bar and every sticky or fixed panel below the bars, equal to the bars' measured heights."""
+    second bar, every sticky or fixed panel and every anchor jump below the bars, equal to the bars' measured
+    heights (--sn2-h 0 on a page with no second bar). It runs after both bars (they open the <body>)."""
     return (
         "<script>(function () { var r = document.documentElement, b = document.querySelector('header.sitebar'),\n"
         "    s = document.querySelector('div.subbar');\n"
         "  if (!b) return;\n"
         "  function fit() {\n"
         "    r.style.setProperty('--sn-h', b.offsetHeight + 'px');\n"
-        "    if (s) r.style.setProperty('--sn2-h', s.offsetHeight + 'px');\n"
+        "    r.style.setProperty('--sn2-h', (s ? s.offsetHeight : 0) + 'px');\n"
         "  }\n"
         "  fit();\n"
         "  if (window.ResizeObserver) { var o = new ResizeObserver(fit); o.observe(b); if (s) o.observe(s); }\n"
         "  else window.addEventListener('resize', fit);\n"
+        "})();</script>\n"
+    )
+
+
+def anchor_landing_script() -> str:
+    """A jump to an anchor ends with the target just below the bars (16 Dec). The browser aims a jump once, at its
+    start; on a long page a smooth scroll lays out what it passes, late scripts and fonts move the text, and the jump
+    lands short or long. So for a few seconds after a jump (a load with a fragment, a hash change, a click on an
+    in-page link), each time the scrolling stops the target is put back at the top of the window, under the
+    scroll-padding (html's scroll-padding-top). A wheel, a touch or a key of the reader's own ends it at once."""
+    return (
+        "<script>(function () { var r = document.documentElement, want = '', until = 0;\n"
+        "  function aim(h) { h = (h || '').charAt(0) === '#' ? h.slice(1) : ''; if (!h) return;\n"
+        "    try { h = decodeURIComponent(h); } catch (e) {} want = h; until = Date.now() + 4000; }\n"
+        "  function land() { if (!want || Date.now() > until) { want = ''; return; }\n"
+        "    var el = document.getElementById(want); if (!el || !el.getClientRects().length) return;\n"
+        "    var pad = parseFloat(getComputedStyle(r).scrollPaddingTop) || 0, top = el.getBoundingClientRect().top;\n"
+        "    if (Math.abs(top - pad) > 2) el.scrollIntoView({ block: 'start', behavior: 'instant' }); }\n"
+        "  function quit() { want = ''; }\n"
+        "  aim(location.hash);\n"
+        "  window.addEventListener('hashchange', function () { aim(location.hash); });\n"
+        "  document.addEventListener('click', function (ev) { var a = ev.target.closest && ev.target.closest('a[href^=\"#\"]');\n"
+        "    if (a) aim(a.getAttribute('href')); }, true);\n"
+        "  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (t) { window.addEventListener(t, quit, { passive: true }); });\n"
+        "  var tm = 0; function settle() { clearTimeout(tm); tm = setTimeout(land, 150); }\n"
+        "  window.addEventListener('onscrollend' in window ? 'scrollend' : 'scroll', settle, { passive: true });\n"
+        "  window.addEventListener('load', function () { if (want) { until = Date.now() + 4000; settle(); } });\n"
+        "  if (document.fonts && document.fonts.ready) document.fonts.ready.then(settle);\n"
         "})();</script>\n"
     )
 
@@ -2012,6 +2043,7 @@ def theme_toggle_script() -> str:
         "    try { document.dispatchEvent(new CustomEvent('eu-theme', { detail: t })); } catch (e) {} };\n"
         "  say(); })();</script>\n"
         + bar_height_script()
+        + anchor_landing_script()
         + section_collapse_script()
     )
 

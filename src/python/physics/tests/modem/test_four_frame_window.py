@@ -1,11 +1,11 @@
 """The four-frame window: the reading of runs 2413 and 2414, kept by name (modem.screen.window).
 
 Before run 2416 the screen read each chronon's four bits a tick, one from each turned frame C4^i (the four
-generations), <w^s C4^i a, theta>, while the chronon walked inside E8 (the old world, retired on 14 Dec, run 2426:
-the four bits are computed here from w, C4 and theta directly). Since run 2416 the world
+generations), <w^s C4^i a, theta>, while the chronon walked inside E8 (the old chronons, retired on 14 Dec, run 2426:
+the four bits are computed here from w, C4 and theta directly). Since run 2416 the chronons
 ticks by E12's own tick, one bit a tick onto one link, and the screen shows that. These tests state what stays true of
 the window as mathematics: the links' form, the screen's C4, E8 perpendicular to the links, the conjugate ticks, time
-from the four the turn fixes, the day's beat. Whether the E12 tick shows the same is asked in tests/test_universe.py.
+from the four the turn fixes, the day's beat. Whether the E12 tick shows the same is asked in tests/observer/test_universe.py.
 """
 from __future__ import annotations
 
@@ -13,8 +13,8 @@ import sys
 
 import numpy as np
 
-from physics import e8
-from physics.machine.loop import DAY
+from physics.math import e8
+from physics.modem.modulation.loop import DAY
 from physics.modem import modem as M
 
 ETA = np.diag([-1.0, 1, 1, 1])
@@ -32,7 +32,7 @@ def _four_bits(a, s: int) -> tuple[int, ...]:
 def test_the_screens_links_carry_e12s_form() -> None:
     """The four links of the screen, n_i = (sqrt3/2; s_i/2) with s_i the tetrahedron's corners, have the Gram matrix
     of E12's four null links: 0 on the diagonal, -1 off it."""
-    from physics import spacetime
+    from physics.observer import spacetime
     gram = M.SCREEN_LINKS.T @ ETA @ M.SCREEN_LINKS
     assert np.allclose(gram, np.array(spacetime.link_gram(12), dtype=float))
 
@@ -75,7 +75,7 @@ def test_e8_stands_perpendicular_to_the_screen_and_one_c4_turns_both() -> None:
     E8 + its complement, of signature (3, 1); the links' Gram has det -3 = det E12, so the four links span the
     complement exactly. The screen is that complement. Hence the machine's C4 on E8 together with the cyclic shift of
     the links is one isometry of the whole E12 lattice: one C4 turns the machine and the screen."""
-    from physics import spacetime as ST
+    from physics.observer import spacetime as ST
     C, L = np.array(ST.cartan(12)), np.array(ST.null_links(12))
     assert not (L @ C[:, :8]).any()
     assert round(np.linalg.det(np.array(ST.cartan(8)))) == 1
@@ -121,7 +121,7 @@ def test_time_on_the_screen_is_the_four_the_turn_fixes_carried_into_view_by_the_
 
 def test_the_day_has_a_beat_of_pure_space_that_tells_which_tick_runs() -> None:
     """Every chronon, whenever born, is pure space (t = 0) at ticks 28, 29 and 0 of every day, and at no other tick:
-    a beat every chronon shares. A world run back (w^-1) beats at 0, 1, 2; the conjugate ticks C^-k w C^k at
+    a beat every chronon shares. A chronons run back (w^-1) beats at 0, 1, 2; the conjugate ticks C^-k w C^k at
     (0, 1, 29), (0, 1, 2), (0, 10, 20). The turn as the machine sees it, w^-s C w^s, comes back only after a full day."""
     from physics.machine import tick
     C, w = tick.turn_of_four().astype(float), tick.tick_matrix().astype(float)
@@ -139,7 +139,7 @@ def test_the_day_has_a_beat_of_pure_space_that_tells_which_tick_runs() -> None:
 def test_the_form_on_the_screen_is_the_form_on_the_links() -> None:
     """A point's reading by -t^2 + x^2 + y^2 + z^2 is the four bits' reading by E12's form (spacetime.link_reading), for
     every root and every tick of a day; at tick 0 every chronon is a point of pure space (its four bits add to 0)."""
-    from physics import spacetime
+    from physics.observer import spacetime
     for a in e8.ROOTS:
         rows = [_four_bits(a, s) for s in range(DAY)]
         for s, g in enumerate(rows):

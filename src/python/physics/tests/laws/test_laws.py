@@ -16,17 +16,17 @@ from typing import Any, Sequence
 import numpy as np
 from numpy.typing import NDArray
 
-from physics import alphabet
+from physics.math import alphabet
 from physics.modem import translation
-from physics import e8
-from physics.spacetime import gravity
-from physics.e8 import lattice
-from physics.quantum import net
-from physics import quantum
-from physics import spacetime
+from physics.math import e8
+from physics.observer.spacetime import gravity
+from physics.math.e8 import lattice
+from physics.observer.quantum import net
+from physics.observer import quantum
+from physics.observer import spacetime
 from physics.machine import tick
-from physics.quantum import walk
-from physics.particles import Particle, all_particles
+from physics.observer.quantum import walk
+from physics.math.kind import Particle, all_particles
 
 
 def _families() -> list[list[Particle]]:

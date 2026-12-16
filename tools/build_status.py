@@ -31,11 +31,11 @@ from book_pages import book_href  # noqa: E402  (the book is a page per chapter:
 
 import build_scoreboard  # noqa: E402
 from physics import config  # noqa: E402
-from physics.atoms import valence as AV  # noqa: E402
+from physics.observer.atoms import valence as AV  # noqa: E402
 from physics.data import nist as AM  # noqa: E402
-from physics.atoms.field import hartree_fock as HF  # noqa: E402
-from physics.modem import lens  # noqa: E402
-from physics.nuclei import chart as NC  # noqa: E402
+from physics.observer.atoms.field import hartree_fock as HF  # noqa: E402
+from physics.modem.projection import lens  # noqa: E402
+from physics.observer.nuclei import chart as NC  # noqa: E402
 from physics.data import iaea as NM  # noqa: E402
 from site_common import (  # noqa: E402
     REPO_URL,
@@ -201,7 +201,7 @@ def build_iaea_data() -> dict:
 
     chart_settings = []
     for name, s in config.SETTINGS.items():
-        if any(u.startswith("nuclei.chart.") for u in s.used_by):
+        if any(u.startswith("observer.nuclei.chart.") for u in s.used_by):
             pr = config.PRICES.get(name)
             chart_settings.append({
                 "name": name,
@@ -363,7 +363,7 @@ def build_pdg_data(root: str) -> dict:
     if os.path.isfile(json_path):
         with open(json_path, encoding="utf-8") as f:
             return json.load(f)
-    from physics.particles import pdg_views
+    from physics.observer.particles import pdg_views
     return pdg_views.to_json()
 
 
@@ -826,7 +826,7 @@ def render_iaea_html(iaea: dict, sb_data: dict | None = None) -> str:
     body = f"""
 <header class="hero">
   <h1>{sw_html('st.iaea_title')}</h1>
-  <p class="lead">{sw_html('st.iaea_lead')} (<code>physics.nuclei.chart</code>, <code>physics.data.iaea</code>)</p>
+  <p class="lead">{sw_html('st.iaea_lead')} (<code>physics.observer.nuclei.chart</code>, <code>physics.data.iaea</code>)</p>
   <p class="meta-line">Data: <a href="iaea.json">iaea.json</a></p>
 </header>
 {build_scoreboard.render_dataset_scoreboard_panel(sb_data, "iaea") if sb_data else ""}
@@ -973,7 +973,7 @@ def render_nist_html(nist: dict, sb_data: dict | None = None) -> str:
     body = f"""
 <header class="hero">
   <h1>{sw_html('st.nist_title')}</h1>
-  <p class="lead">{sw_html('st.nist_lead')} (<code>physics.atoms.valence</code>)</p>
+  <p class="lead">{sw_html('st.nist_lead')} (<code>physics.observer.atoms.valence</code>)</p>
   <p class="meta-line">Data: <a href="nist.json">nist.json</a>{nist_sheet_link}</p>
 </header>
 {build_scoreboard.render_dataset_scoreboard_panel(sb_data, "nist") if sb_data else ""}
@@ -1059,7 +1059,7 @@ def _fmt_pdg_num(val: float, sig: int = 6) -> str:
     return f"{val:.{sig}g}"
 
 
-GENERIC_PDG_TEST = "particles/test_pdg_views.py::test_every_row_holds_its_tolerance_or_is_off_on_purpose"
+GENERIC_PDG_TEST = "observer/particles/test_pdg_views.py::test_every_row_holds_its_tolerance_or_is_off_on_purpose"
 _PDG_LAW_CACHE: dict[str, dict] = {}
 
 
@@ -1090,9 +1090,9 @@ def _module_doc_sentence(rel_path: str, root: str) -> str:
 def _pdg_law_map(root: str) -> dict[str, dict]:
     if _PDG_LAW_CACHE:
         return _PDG_LAW_CACHE
-    from physics.particles import pdg_views as PV
+    from physics.observer.particles import pdg_views as PV
 
-    pv_path = os.path.join(root, "src", "python", "physics", "particles", "pdg_views.py")
+    pv_path = os.path.join(root, "src", "python", "physics", "observer", "particles", "pdg_views.py")
     pv_tree = ast.parse(open(pv_path, encoding="utf-8").read())
     lambda_calls: dict[str, ast.AST] = {}
     comp_lines: dict[str, int] = {}
@@ -1137,11 +1137,11 @@ def _pdg_law_map(root: str) -> dict[str, dict]:
                 lineno = inspect.getsourcelines(target_obj)[1]
                 doc = _clean_first_sentence(inspect.getdoc(target_obj)) or _module_doc_sentence(rel_file, root)
             except (OSError, TypeError):
-                rel_file = "src/python/physics/particles/pdg_views.py"
+                rel_file = "src/python/physics/observer/particles/pdg_views.py"
                 lineno = comp_lines.get(c.key, 1)
                 doc = _module_doc_sentence(rel_file, root)
         else:
-            rel_file = "src/python/physics/particles/pdg_views.py"
+            rel_file = "src/python/physics/observer/particles/pdg_views.py"
             lineno = comp_lines.get(c.key, 1)
             target_label = c.key
             doc = _module_doc_sentence(rel_file, root)
@@ -1161,10 +1161,10 @@ def resolve_pdg_row_proof(root: str, row: dict, line_cache: dict[str, dict[str, 
     if line_cache is None:
         line_cache = {}
     law_info = _pdg_law_map(root).get(row["key"], {
-        "law_file": "src/python/physics/particles/pdg_views.py",
+        "law_file": "src/python/physics/observer/particles/pdg_views.py",
         "law_line": 1,
         "law_label": row["key"],
-        "law_url": f"{REPO_URL}/blob/main/src/python/physics/particles/pdg_views.py#L1",
+        "law_url": f"{REPO_URL}/blob/main/src/python/physics/observer/particles/pdg_views.py#L1",
         "law_doc": "",
     })
     specific = [t for t in (row.get("tests") or []) if t != GENERIC_PDG_TEST]
@@ -1353,7 +1353,7 @@ def render_pdg_html(pdg: dict, root: str = ROOT, sb_data: dict | None = None) ->
     body = f"""
 <header class="hero">
   <h1>{html.escape(pdg.get('title') or sw('st.pdg_title'))}</h1>
-  <p class="lead">{sw_html('st.pdg_lead')} (<code>physics.particles.pdg_views</code>, <code>physics.data.pdg</code>)</p>
+  <p class="lead">{sw_html('st.pdg_lead')} (<code>physics.observer.particles.pdg_views</code>, <code>physics.data.pdg</code>)</p>
   <p class="meta-line">Data: <a href="pdg.json">pdg.json</a> · <a href="../sheets/pdg.json">sheets/pdg.json</a></p>
 </header>
 {build_scoreboard.render_dataset_scoreboard_panel(sb_data, "pdg") if sb_data else ""}

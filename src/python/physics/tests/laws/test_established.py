@@ -17,18 +17,18 @@ from typing import Any
 
 import numpy as np
 
-from physics import alphabet
+from physics.math import alphabet
 from physics.modem import translation
-from physics import e8
-from physics.spacetime import gravity
+from physics.math import e8
+from physics.observer.spacetime import gravity
 from physics.modem import projection
-from physics.e8 import lattice
-from physics.quantum import net
-from physics import quantum
-from physics import spacetime
-from physics.quantum import walk
-from physics.particles import Particle, all_particles
-from physics.particles import pdg_views
+from physics.math.e8 import lattice
+from physics.observer.quantum import net
+from physics.observer import quantum
+from physics.observer import spacetime
+from physics.observer.quantum import walk
+from physics.math.kind import Particle, all_particles
+from physics.observer.particles import pdg_views
 from physics.data import pdg
 
 M_E, M_MU = (pdg.mass(i).value for i in ('S003', 'S004'))   # PDG inputs to Koide's tau; the comparisons: pdg_views
@@ -737,7 +737,7 @@ def test_H_112_pi0_two_photon_count():
     """Run 2319, the one label set: N_c sum over u_L, d_L of 2 T3 Q^2 = 3 (4/9 - 1/9) = 1, the count behind the pi0 ->
     2 gamma amplitude (Adler; Bell and Jackiw). The count only: no rate."""
     from fractions import Fraction
-    from physics.particles import hadrons as H
+    from physics.observer.particles import hadrons as H
     assert all(H.pi0_count(k) == Fraction(1) for k in range(5))
 
 
@@ -748,7 +748,7 @@ def test_H_115_eightfold_way_charges_and_strangeness():
     gives the same. Charges and strangeness only: no spin, no masses."""
     from collections import Counter
     from fractions import Fraction as F
-    from physics.particles import hadrons as H
+    from physics.observer.particles import hadrons as H
     want = Counter({(2, 0): 1, (1, 0): 1, (0, 0): 1, (-1, 0): 1, (1, 1): 1, (0, 1): 1, (-1, 1): 1, (0, 2): 1,
                     (-1, 2): 1, (-1, 3): 1})
     for s_place in (1, 2, 3, 4):
@@ -764,7 +764,7 @@ def test_H_116_delta_four_charge_states():
     """Run 2319: uuu, uud, udd, ddd, one quark per colour, are colourless (asserted while built) with Q = 2, 1, 0, -1.
     Three identical quarks fit Pauli because the colour singlet of three is antisymmetric and there are exactly three
     colour slots. Charges only: no spin 3/2, no mass."""
-    from physics.particles import hadrons as H
+    from physics.observer.particles import hadrons as H
     assert [H.baryon_charge(*f) for f in ((H.UP,) * 3, (H.UP, H.UP, H.DOWN), (H.UP, H.DOWN, H.DOWN), (H.DOWN,) * 3)] == [2, 1, 0, -1]
     qs = H.baryon(H.UP, H.UP, H.UP)
     assert len({p.root for p in qs}) == 3 and len(qs[0].colour) == 3

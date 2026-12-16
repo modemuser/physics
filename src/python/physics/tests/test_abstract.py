@@ -33,7 +33,7 @@ from fractions import Fraction
 from functools import lru_cache
 from pathlib import Path
 
-from physics import alphabet
+from physics.math import alphabet
 
 from physics.tests.targets import run_module
 

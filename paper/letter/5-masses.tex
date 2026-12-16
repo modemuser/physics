@@ -1,13 +1,13 @@
 % 5-masses: the letter's section 5 (15 Dec), from paper/OUTLINE.md section 5. Records CRY-NEW-427 (koide_table),
 % CRY-NEW-428 (colour_table), CRY-NEW-425 (rolling triangle), CRY-NEW-422 (family triangle), CRY-NEW-390 (the phase),
-% CRY-664, CRY-731 (Lean), CRY-843. Numbers: physics.particles.koide_table.lepton_ratios(), measured_lepton_ratios(),
+% CRY-664, CRY-731 (Lean), CRY-843. Numbers: physics.observer.particles.koide_table.lepton_ratios(), measured_lepton_ratios(),
 % lepton_ratio_deviation(), phase(); the quarks' asks from colour_table.asks() and quark_angle.triple(..., "common").
 % The last paragraph (15 Dec): CRY-NEW-442 (with CRY-1869, CRY-NEW-371, CRY-NEW-258, CRY-NEW-259); numbers from
-% physics.scoreboard.deviation_summary("IAEA", (CHART_LAW,)), deviation_summary("NIST", HYDROGEN_LAWS, kinds=("H I",))
-% and physics.nuclei.weizsaecker.side_by_side(); tests test_scoreboard::test_the_chart_gives_iaeas_bindings_..., 
+% physics.observer.scoreboard.deviation_summary("IAEA", (CHART_LAW,)), deviation_summary("NIST", HYDROGEN_LAWS, kinds=("H I",))
+% and physics.observer.nuclei.weizsaecker.side_by_side(); tests test_scoreboard::test_the_chart_gives_iaeas_bindings_..., 
 % test_scoreboard::test_the_lens_gives_nists_hydrogen_levels_..., test_chart::test_the_chart_beside_weizsaecker_...
-% The Lamb shift of every level (15 Dec): CRY-NEW-443 (run 2703); numbers from physics.scoreboard.deviation_summary(
-% "NIST", HYDROGEN_QED_LAWS, kinds=("H I",)), physics.atoms.lamb (bethe_log, lamb_shift, level_shift) and the reasons of
+% The Lamb shift of every level (15 Dec): CRY-NEW-443 (run 2703); numbers from physics.observer.scoreboard.deviation_summary(
+% "NIST", HYDROGEN_QED_LAWS, kinds=("H I",)), physics.observer.atoms.lamb (bethe_log, lamb_shift, level_shift) and the reasons of
 % atoms/test_binding.py's two hydrogen targets; tests test_scoreboard::test_the_lamb_shift_brings_nists_hydrogen_levels_
 % to_parts_in_ten_billion, atoms/test_binding.py (Bethe's logarithms, the Lamb shift of every level, the proton's size,
 % the recoil, the next order).
@@ -55,9 +55,9 @@ with equality only when the three phases agree, and a step of colour alone adds 
 
 The quark masses are not reached: no table the package builds gives $m_s/m_d$, $m_b/m_s$, $m_c/m_u$, $m_t/m_c$ or the quarks' $Q_K$ within two errors at one scale; each is a failing test that states its target (section~6) \mk{C CRY-NEW-427, CRY-NEW-428}. What raises moving over staying beyond the half share, and what separates up from down, are open.
 
-% number: 146 | physics.nuclei.end_of_table:end()["Z_max"]
-% number: 240 | physics.nuclei.end_of_table:end()["N_max"]
-% number: 386 | physics.nuclei.end_of_table:end()["A_max"]
+% number: 146 | physics.observer.nuclei.end_of_table:end()["Z_max"]
+% number: 240 | physics.observer.nuclei.end_of_table:end()["N_max"]
+% number: 386 | physics.observer.nuclei.end_of_table:end()["A_max"]
 \paragraph{How close the nuclei and hydrogen come.} Two tables of measured masses are reached to a fraction of a per cent and less, though not within their errors, which are keV and less; within error stays the target (section~6). The nuclear chart builds a nucleus of $A$ nucleons from $U = A/4$ units of helium-4 piled on a net of twelve neighbours,
 \[
 B(Z, N) = U B_\alpha + a_P\big[P(U) - 1\big] - a_U\big[K(Z, N) - U K(2, 2)\big] - 20\ln 2\; B_d\,\Big[\log_2\tbinom{A}{A/2} - \log_2\tbinom{A}{Z}\Big],

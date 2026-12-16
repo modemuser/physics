@@ -106,18 +106,18 @@ def _make_defaults() -> dict[str, Setting]:
             kind="given",
             used_by=(
                 "modem.screen.phase_window_bits",
-                "thermo.information.heat",
-                "thermo.information.first_law",
-                "thermo.information.maxent_at_eps",
-                "thermo.information.joint_phase_entropy",
-                "thermo.information.entropic_potential_on_kernel",
-                "thermo.information.entropic_force_radial",
-                "thermo.information.consistency_table",
-                "thermo.information.local_eps",
-                "thermo.information.base_layer_potential",
-                "thermo.information.base_layer_statistics",
-                "atoms.on_the_net.net_atom",
-                "atoms.targets.score",
+                "observer.matter.thermo.information.heat",
+                "observer.matter.thermo.information.first_law",
+                "observer.matter.thermo.information.maxent_at_eps",
+                "observer.matter.thermo.information.joint_phase_entropy",
+                "observer.matter.thermo.information.entropic_potential_on_kernel",
+                "observer.matter.thermo.information.entropic_force_radial",
+                "observer.matter.thermo.information.consistency_table",
+                "observer.matter.thermo.information.local_eps",
+                "observer.matter.thermo.information.base_layer_potential",
+                "observer.matter.thermo.information.base_layer_statistics",
+                "observer.atoms.on_the_net.net_atom",
+                "observer.atoms.targets.score",
             ),
         ),
         Setting(
@@ -125,7 +125,7 @@ def _make_defaults() -> dict[str, Setting]:
             value=1.0,
             meaning="Boltzmann constant in chosen units (with eps = k_B T ln 2, implied T = eps / (k_B ln 2))",
             kind="given",
-            used_by=("thermo.information.implied_temperature", "thermo.information.heat"),
+            used_by=("observer.matter.thermo.information.implied_temperature", "observer.matter.thermo.information.heat"),
         ),
         Setting(
             name="turn",
@@ -133,70 +133,70 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="The full turn, the modem's unit (15 Dec): the counted day S^DAY = 1 read through the modem as e^(i turn) = 1, "
                     "each tick an angle turn/DAY; i is a quarter turn. One shared object: every 2 pi of the package is to read it",
             kind="given",
-            used_by=("alphabet.turn",),
+            used_by=("math.alphabet.turn",),
         ),
         Setting(
             name="mass_angle",
             value=OfTurn(Fraction(1, 8)),
             meaning="Walker mass angle m in cos(omega) = cos(m) cos(phi) on the BCC net: pi/4, an eighth of the turn (moves with it)",
             kind="put in",
-            used_by=("atoms.on_the_net.net_atom", "atoms.on_the_net.net_atom_raw", "atoms.targets.score", "light.fock.mass"),
+            used_by=("observer.atoms.on_the_net.net_atom", "observer.atoms.on_the_net.net_atom_raw", "observer.atoms.targets.score", "observer.light.fock.mass"),
         ),
         Setting(
             name="a_B",
             value=4.0,
             meaning="Put-in Bohr radius in net links for kernel mode (gives g = pi / (tan(m) a_B))",
             kind="put in",
-            used_by=("atoms.on_the_net.net_atom", "atoms.on_the_net.net_atom_raw", "light.fock.coupling"),
+            used_by=("observer.atoms.on_the_net.net_atom", "observer.atoms.on_the_net.net_atom_raw", "observer.light.fock.coupling"),
         ),
         Setting(
             name="g",
             value=OfTurn(Fraction(1, 8)),
             meaning="Put-in attraction strength g (stands for alpha; equals pi / (tan(m) a_B) at defaults): pi/4, an eighth of the turn",
             kind="put in",
-            used_by=("atoms.on_the_net.net_atom", "atoms.on_the_net.net_atom_raw"),
+            used_by=("observer.atoms.on_the_net.net_atom", "observer.atoms.on_the_net.net_atom_raw"),
         ),
         Setting(
             name="net_box_L",
             value=64,
             meaning="Periodic BCC box side L used by atom.net_atom and atom.score",
             kind="numerics",
-            used_by=("atoms.on_the_net.net_atom", "atoms.on_the_net.net_atom_raw", "atoms.targets.score"),
+            used_by=("observer.atoms.on_the_net.net_atom", "observer.atoms.on_the_net.net_atom_raw", "observer.atoms.targets.score"),
         ),
         Setting(
             name="net_levels_k",
             value=8,
             meaning="Default number of lowest bound levels returned by atom.net_atom",
             kind="numerics",
-            used_by=("atoms.on_the_net.net_atom", "atoms.on_the_net.net_atom_raw"),
+            used_by=("observer.atoms.on_the_net.net_atom", "observer.atoms.on_the_net.net_atom_raw"),
         ),
         Setting(
             name="net_potential",
             value="kernel",
             meaning="Potential switch in atom.net_atom: 'kernel' (-g K(r)), 'entropic' (-eps H(r)), 'gravity' (-H_e (eps_loc - eps), alias 'base_layer'), 'electric' (g_em Q1 Q2 K(r) from BitStream signs), or 'coulomb' (textbook -alpha/r put in)",
             kind="put in",
-            used_by=("atoms.on_the_net.net_atom", "atoms.on_the_net.net_atom_raw", "atoms.on_the_net.net_atom_states", "atoms.targets.score"),
+            used_by=("observer.atoms.on_the_net.net_atom", "observer.atoms.on_the_net.net_atom_raw", "observer.atoms.on_the_net.net_atom_states", "observer.atoms.targets.score"),
         ),
         Setting(
-            name="world_meeting",
+            name="chronons_meeting",
             value="annihilate",
-            meaning="The meeting, the only way back from space-time into the machine (machine.world, run 2416): two chronons alone at one place; 'annihilate' (exact opposites leave together, the plate's light rule, CRY-1824) or 'fuse' (also two whose sum is a root of one wave become one, CRY-973) or 'reflect' (also, when exactly one elastic hand-over exists, the two exchange a root and stay the particles they were: light reflected off a body, machine.reflect, run 2446; and opposites radiate as two lights, run 2448) or 'recoil' (opposites radiate; and when exactly one hand-over keeps both sides of the pair's seesaw, energy and momentum, it is applied: a recoil when it moves energy between the two, run 2449). (the old world of run 2411, retired 14 Dec, had only 'annihilate')",
+            meaning="The meeting, the only way back from space-time into the machine (machine.chronon, run 2416): two chronons alone at one place; 'annihilate' (exact opposites leave together, the raster's light rule, CRY-1824) or 'fuse' (also two whose sum is a root of one wave become one, CRY-973) or 'reflect' (also, when exactly one elastic hand-over exists, the two exchange a root and stay the particles they were: light reflected off a body, modem.screen.reflect, run 2446; and opposites radiate as two lights, run 2448) or 'recoil' (opposites radiate; and when exactly one hand-over keeps both sides of the pair's seesaw, energy and momentum, it is applied: a recoil when it moves energy between the two, run 2449). (the old chronons of run 2411, retired 14 Dec, had only 'annihilate')",
             kind="put in",
-            used_by=("machine.world.World",),
+            used_by=("machine.chronon.Chronons",),
         ),
         Setting(
             name="meeting_rules",
             value="put in",
-            meaning="Which meetings the engines run (run 2731): 'put in' (the plate's mode its caller sets: True, 'light', 'fuse', 'pass', 'pass_both', 'fuse_both'; the world's world_meeting; the modem's merge of places at one point) or 'found' (runs 2725 to 2728: two bare opposite chronons alone at one place become the two lights of machine.photon.meet, the W pair in opposite phase carrying the pair's root as polarisation, e = the plate's sign; two such lights meeting give the pair back; every other two pass; nothing ends and no places merge)",
+            meaning="Which meetings the engines run (run 2731): 'put in' (the raster's mode its caller sets: True, 'light', 'fuse', 'pass', 'pass_both', 'fuse_both'; the chronons' chronons_meeting; the modem's merge of places at one point) or 'found' (runs 2725 to 2728: two bare opposite chronons alone at one place become the two lights of modem.screen.photon.meet, the W pair in opposite phase carrying the pair's root as polarisation, e = the raster's sign; two such lights meeting give the pair back; every other two pass; nothing ends and no places merge)",
             kind="put in",
-            used_by=("machine.plate.Plate", "machine.world.World", "modem.places.Places"),
+            used_by=("modem.screen.raster.Raster", "machine.chronon.Chronons", "modem.screen.places.Places"),
         ),
         Setting(
             name="place_merge",
             value="for ever",
-            meaning="What the modem does with two places at one point that the world's meeting leaves as they are (run 2750): 'for ever' (they become one place for ever, moving by the summed bit; one-way: run back, the merged place never parts, so T and CPT fail on it, CRY-NEW-514) or 'splits' (forced by the reversal, symmetric in the two: two places alone at a point become one, moving by the summed bit, each keeping its own track out of sight; the merged place splits back into the two when it is alone at its point and both tracks are there with it; three or more at a point pass). Fusion is the same map on the roots (machine.meetings), so 'splits' is fusion run both ways on E12's tick",
+            meaning="What the modem does with two places at one point that the chronons' meeting leaves as they are (run 2750): 'for ever' (they become one place for ever, moving by the summed bit; one-way: run back, the merged place never parts, so T and CPT fail on it, CRY-NEW-514) or 'splits' (forced by the reversal, symmetric in the two: two places alone at a point become one, moving by the summed bit, each keeping its own track out of sight; the merged place splits back into the two when it is alone at its point and both tracks are there with it; three or more at a point pass). Fusion is the same map on the roots (machine.meetings), so 'splits' is fusion run both ways on E12's tick",
             kind="put in",
-            used_by=("modem.places.Places",),
+            used_by=("modem.screen.places.Places",),
             to_find="Why the merge of the package's runs is one-way: no structure of E8, the tick or the screen found that ends a meeting for ever",
         ),
         Setting(
@@ -204,15 +204,15 @@ def _make_defaults() -> dict[str, Setting]:
             value=0,
             meaning="The ring place k0 the families leave out (convention C1, runs 2180, 2320; the dictionary since run 2736): family j is Q(j), u^c(j), e^c(j), d^c({j, k0}), L({j, k0}); the L roots on pairs without k0 are the Higgs doublets; reading A's generations are the places after k0 in the order the tick carries them (0 -> 1 -> 2 -> 3 -> 4). Every k0 gives the same counts; which one is a choice hidden in code until now",
             kind="put in",
-            used_by=("dictionary", "particles.b_minus_l", "particles.invariants.lepton"),
+            used_by=("observer.dictionary", "math.kind.b_minus_l", "math.kind.invariants.lepton"),
             to_find="A structure of E8, the tick or the screen that singles out one place of the ring of five (none found: the tick turns the five places into each other)",
         ),
         Setting(
             name="link_order",
             value="forward then mirror",
-            meaning="Which of the four null links the modem lays tick t's bit on (modem.links; the machine sends bits only, run 2435): 0 1 2 3 1 0 3 2, the forward order then its mirror (since run 2436; 't mod 4', as on the plate, run 2416, until then). Among all orders of period dividing 8, nothing faster than light forces every link to take as many even ticks as odd (else weak isospin reaches space and roots move faster than light), and no link preferred forces equal shares: then every lone root moves along time only, c_j = f a year. Which of the 576 such orders is still put in; over a year they agree (run 2435)",
+            meaning="Which of the four null links the modem lays tick t's bit on (modem.stack.links; the machine sends bits only, run 2435): 0 1 2 3 1 0 3 2, the forward order then its mirror (since run 2436; 't mod 4', as on the raster, run 2416, until then). Among all orders of period dividing 8, nothing faster than light forces every link to take as many even ticks as odd (else weak isospin reaches space and roots move faster than light), and no link preferred forces equal shares: then every lone root moves along time only, c_j = f a year. Which of the 576 such orders is still put in; over a year they agree (run 2435)",
             kind="put in",
-            used_by=("modem.places.Places", "modem.modem.Modem"),
+            used_by=("modem.screen.places.Places", "modem.modem.Modem"),
         ),
         Setting(
             name="modem_placement",
@@ -233,14 +233,14 @@ def _make_defaults() -> dict[str, Setting]:
             value=1.0 / _codata("inverse fine-structure constant"),
             meaning="Put-in fine-structure constant alpha (1/137.036); scale is ratios only, observer ruler is a_B",
             kind="put in",
-            used_by=("light.coupling.alpha_guide", "atoms.hydrogen.MinimalAtom", "atoms.hydrogen.scale_ratio_audit", "atoms.field.hartree_fock.light_speed"),
+            used_by=("observer.light.coupling.alpha_guide", "observer.atoms.hydrogen.MinimalAtom", "observer.atoms.hydrogen.scale_ratio_audit", "observer.atoms.field.hartree_fock.light_speed"),
         ),
         Setting(
             name="mass_ratio_mp_me",
             value=_codata("proton-electron mass ratio"),
             meaning="Proton-to-electron mass ratio m_p/m_e, measured (1836.15267343). In the machine the proton and the electron are mirror roots of equal weight, ratio 1 (CRY-NEW-178); the 1836 is binding, a scale reached by running through the modem, not yet derived. 6 pi^5 (Lenz 1951, 1.9e-5 off) withdrawn as a count match with no structure (CRY-NEW-171). Reduced mass factor mu/m_e = 1 / (1 + m_e/m_p)",
             kind="put in",
-            used_by=("atoms.on_the_net.net_atom", "atoms.on_the_net.net_atom_states", "atoms.hydrogen.MinimalAtom", "atoms.hydrogen.scale_ratio_audit"),
+            used_by=("observer.atoms.on_the_net.net_atom", "observer.atoms.on_the_net.net_atom_states", "observer.atoms.hydrogen.MinimalAtom", "observer.atoms.hydrogen.scale_ratio_audit"),
         ),
         Setting(
             name="coulomb_attraction",
@@ -252,14 +252,14 @@ def _make_defaults() -> dict[str, Setting]:
             },
             meaning="Switch: the atom on the net with the reduced mass; the 1/r shape is the walk's own kernel (found, law_coulomb_1_over_r), its strength alpha_em and the ruler a_B put in",
             kind="put in",
-            used_by=("atoms.on_the_net.net_atom", "atoms.on_the_net.net_atom_raw", "atoms.on_the_net.net_atom_states", "atoms.on_the_net.net_hamiltonian", "atoms.hydrogen.MinimalAtom"),
+            used_by=("observer.atoms.on_the_net.net_atom", "observer.atoms.on_the_net.net_atom_raw", "observer.atoms.on_the_net.net_atom_states", "observer.atoms.on_the_net.net_hamiltonian", "observer.atoms.hydrogen.MinimalAtom"),
         ),
         Setting(
             name="electric_coupling",
             value=OfTurn(Fraction(1, 8)),
             meaning="Put-in electromagnetic coupling g_em for signed BitStream electric potential V_em(r) = g_em * Q1 * Q2 * K(r) (charge sign Q1*Q2 comes from BitStream signs; strength is put in)",
             kind="put in",
-            used_by=("thermo.information.electric_potential", "atoms.on_the_net.net_atom", "atoms.on_the_net.net_atom_raw", "atoms.targets.score"),
+            used_by=("observer.matter.thermo.information.electric_potential", "observer.atoms.on_the_net.net_atom", "observer.atoms.on_the_net.net_atom_raw", "observer.atoms.targets.score"),
         ),
         Setting(
             name="shell_drop",
@@ -286,7 +286,7 @@ def _make_defaults() -> dict[str, Setting]:
             value=2,
             meaning="Squared E8 norm bound for the unknown-phase fibre window",
             kind="put in",
-            used_by=("modem.screen.phase_window_bits", "thermo.information.phase_bits"),
+            used_by=("modem.screen.phase_window_bits", "observer.matter.thermo.information.phase_bits"),
         ),
         Setting(
             name="cut_and_project_window",
@@ -309,7 +309,7 @@ def _make_defaults() -> dict[str, Setting]:
                     "screens by its charge squared times its Mercator distance ln(mu^2/m^2), no process constant (MS-bar), "
                     "the W counted, read at the Z mass (run 2538)",
             kind="interpretation",
-            used_by=("modem.screening.inverse_alpha_at_zero_read_by_the_modem",),
+            used_by=("modem.translation.screening.inverse_alpha_at_zero_read_by_the_modem",),
         ),
         Setting(
             name="lamb_form_factor_slope",
@@ -318,7 +318,7 @@ def _make_defaults() -> dict[str, Setting]:
                     "logarithm on an s level: the slope of the electron's charge form factor read with the infrared "
                     "logarithm split at the bound energies (QED, Bethe 1947 and Kroll-Lamb 1949); 11/24",
             kind="put in",
-            used_by=("atoms.lamb.lamb_shift", "atoms.lamb.lamb_shift_s"),
+            used_by=("observer.atoms.lamb.lamb_shift", "observer.atoms.lamb.lamb_shift_s"),
         ),
         Setting(
             name="lamb_anomalous_moment",
@@ -327,7 +327,7 @@ def _make_defaults() -> dict[str, Setting]:
                     "(2l + 1)) of Bethe's bracket with a minus sign (kappa Dirac's: -(l + 1) at j = l + 1/2, l at "
                     "j = l - 1/2; +3/8 on s levels); 3/8",
             kind="put in",
-            used_by=("atoms.lamb.lamb_shift", "atoms.lamb.lamb_shift_s"),
+            used_by=("observer.atoms.lamb.lamb_shift", "observer.atoms.lamb.lamb_shift_s"),
         ),
         Setting(
             name="lamb_next_order",
@@ -337,7 +337,7 @@ def _make_defaults() -> dict[str, Setting]:
                     "Bethe and Feynman 1953) + 5/48 (the screening pairs: Baranger, Dyson and Salpeter 1952); 57 MHz at "
                     "hydrogen's 1s",
             kind="put in",
-            used_by=("atoms.lamb.next_order",),
+            used_by=("observer.atoms.lamb.next_order",),
         ),
         Setting(
             name="law_two_body_recoil",
@@ -345,8 +345,8 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="Borrowed (run 2703; Barker and Glover 1955): two bodies bound by Dirac's levels f = sech y carry "
                     "beyond the reduced mass a recoil of order (Z alpha)^4 m^2/M, 23.8 MHz at hydrogen's 1s",
             kind="borrowed",
-            used_by=("atoms.lamb.recoil",),
-            to_find="the recoil from the two-body walk (atoms.recoil finds the reduced mass; the next term is the "
+            used_by=("observer.atoms.lamb.recoil",),
+            to_find="the recoil from the two-body walk (observer.atoms.recoil finds the reduced mass; the next term is the "
                     "same walk's relativistic part)",
         ),
         Setting(
@@ -357,7 +357,7 @@ def _make_defaults() -> dict[str, Setting]:
                     "c = 1 - d_l0 for the proton (spin one half), c = 1 on every l for the deuteron (spin one); "
                     "hydrogen's 2P1/2 +2.16 kHz, 2P3/2 -1.08 kHz; deuterium's 1S -13.0 kHz",
             kind="borrowed",
-            used_by=("atoms.lamb_orders.nucleus_recoil",),
+            used_by=("observer.atoms.lamb_orders.nucleus_recoil",),
             to_find="the two-body walk's recoil at (Z alpha)^4 m^2/M beyond Barker and Glover, with the nucleus's spin",
         ),
         Setting(
@@ -366,7 +366,7 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="Borrowed (run 2709; CODATA 2022 eqs. (53), (55), in the parametrization of Yerokhin et al. 2019): the "
                     "deuteron's two-photon polarizability on deuterium's s levels, E_pol/h = -21.78(22) d_l0/n^3 kHz",
             kind="borrowed",
-            used_by=("atoms.lamb_orders.polarizability",),
+            used_by=("observer.atoms.lamb_orders.polarizability",),
             to_find="the deuteron's polarizability from the package's deuteron (nuclei), read at the electron's s levels",
         ),
         Setting(
@@ -375,7 +375,7 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="Put in (run 2704): the screening pairs at two loops on an s level, -82/81 of the two-loop bracket "
                     "B40 (Kallen and Sabry 1955; CODATA 2010 eq. 54)",
             kind="put in",
-            used_by=("atoms.lamb_orders.b40",),
+            used_by=("observer.atoms.lamb_orders.b40",),
         ),
         Setting(
             name="lamb_two_loop_slope",
@@ -384,7 +384,7 @@ def _make_defaults() -> dict[str, Setting]:
                     "of (alpha/pi)^2: -4819/5184 - (49/72) zeta(2) + 3 zeta(2) ln2 - (3/4) zeta(3) (Barbieri, Mignaco "
                     "and Remiddi 1972); 4 times it in B40 on s levels",
             kind="put in",
-            used_by=("atoms.lamb_orders.b40",),
+            used_by=("observer.atoms.lamb_orders.b40",),
         ),
         Setting(
             name="lamb_two_loop_moment",
@@ -393,7 +393,7 @@ def _make_defaults() -> dict[str, Setting]:
                     "197/144 + zeta(2)/2 - 3 zeta(2) ln2 + (3/4) zeta(3) (Petermann 1957, Sommerfield 1957); "
                     "-a2/(kappa (2l + 1)) of B40 on every level",
             kind="put in",
-            used_by=("atoms.lamb_orders.b40",),
+            used_by=("observer.atoms.lamb_orders.b40",),
         ),
         Setting(
             name="hydrogen_scale",
@@ -404,7 +404,7 @@ def _make_defaults() -> dict[str, Setting]:
                     "partly circular against NIST's hydrogen table, since CODATA fits R_inf chiefly from hydrogen and "
                     "deuterium spectroscopy",
             kind="put in",
-            used_by=("atoms.lamb.rydberg_scale",),
+            used_by=("observer.atoms.lamb.rydberg_scale",),
         ),
         Setting(
             name="law_one_loop_binding",
@@ -425,7 +425,7 @@ def _make_defaults() -> dict[str, Setting]:
                     "Tables VI and VIII): the one-loop Lamb shift at alpha (Z alpha)^6, the electron's own light "
                     "A62 L^2 + A61 L + G_SE and the screening pairs V61 L + G_VP + Wichmann-Kroll; keys (l, 2j), n",
             kind="borrowed",
-            used_by=("atoms.lamb_orders.one_loop_six", "atoms.lamb_orders.a61"),
+            used_by=("observer.atoms.lamb_orders.one_loop_six", "observer.atoms.lamb_orders.a61"),
             to_find="the electron meeting its own light beyond the leading order, from the walk with its light "
                     "(Bethe's logarithm is computed already; G_SE is the all-order remainder)",
         ),
@@ -441,7 +441,7 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="Borrowed (run 2704; CODATA 2010 eqs. 52-63, Tables IX and X): the two-loop Lamb shift beyond B40 on "
                     "s levels, B50 (Z alpha) + (Z alpha)^2 (B63 L^3 + B62 L^2 + B61 L + B60); 0.30 MHz at 1s from B50",
             kind="borrowed",
-            used_by=("atoms.lamb_orders.two_loop",),
+            used_by=("observer.atoms.lamb_orders.two_loop",),
             to_find="the electron's two meetings with its own light, bound (the two-loop binding corrections)",
         ),
         Setting(
@@ -456,18 +456,18 @@ def _make_defaults() -> dict[str, Setting]:
                     "(Z alpha)^6 m^2/M, and the radiative recoil alpha (Z alpha)^5 m^2/M [6 zeta(3) - 2 pi^2 ln2 + "
                     "35 pi^2/36 - 448/27 + (2/3) pi Z alpha L^2]; 2.41 MHz at hydrogen's 1s",
             kind="borrowed",
-            used_by=("atoms.lamb_orders.salpeter", "atoms.lamb_orders.recoil_six", "atoms.lamb_orders.radiative_recoil"),
+            used_by=("observer.atoms.lamb_orders.salpeter", "observer.atoms.lamb_orders.recoil_six", "observer.atoms.lamb_orders.radiative_recoil"),
             to_find="the two-body walk's recoil beyond Barker and Glover (the proton's own walk exchanging light)",
         ),
         Setting(
             name="scoreboard_close",
             value=1e-3,
-            meaning="The scoreboard's 'close' (physics.scoreboard, 15 Dec): a value of the package outside the measured "
+            meaning="The scoreboard's 'close' (physics.observer.scoreboard, 15 Dec): a value of the package outside the measured "
                     "error but within this relative deviation of the measured value. One part in a thousand, proposed: "
                     "past the one-loop room of the couplings read at the hinge, short of the per cent a tree-level law "
                     "leaves; a reading of 'nearly there', not physics. Every other class is set by the measurement alone",
             kind="interpretation",
-            used_by=("scoreboard.classify",),
+            used_by=("observer.scoreboard.classify",),
         ),
         Setting(
             name="spin_screening_law",
@@ -476,7 +476,7 @@ def _make_defaults() -> dict[str, Setting]:
                     "(the paramagnetic (2s)^2 against the diamagnetic 1/3, the first value), per Weyl fermion, complex scalar "
                     "or gauge root; a heavy vector decoupled leaves the matching (1/12) Tr G^2 (the second value)",
             kind="borrowed",
-            used_by=("modem.screening.spin_weight", "particles.quark_angle.strong_b0"),
+            used_by=("modem.translation.screening.spin_weight", "observer.particles.quark_angle.strong_b0"),
             to_find="the spin's 4 and the orbit's 1/3 from the walk with two chiralities on the net",
         ),
         Setting(
@@ -485,15 +485,15 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="The one-loop tolerance on 1/alpha(0) from the hinge: the leptons' higher loops (0.011), the hadrons at "
                     "one place (0.015), QCD on the quarks' conversion (0.02) (runs 2538, 2544)",
             kind="numerics",
-            used_by=("particles.goldstones.alpha_zero_room",),
+            used_by=("math.kind.goldstones.alpha_zero_room",),
         ),
         Setting(
             name="one_loop_running",
             value="d(1/alpha_i)/d ln mu = -b_i/(2 pi)",
             meaning="A gauge coupling runs at one loop, straight on the modem's Mercator, with the slope b_i counted on the roots",
             kind="borrowed",
-            used_by=("modem.unification.meeting", "particles.quark_angle.inverse_alpha_s",
-                     "particles.quark_colour.masses_at"),
+            used_by=("modem.translation.unification.meeting", "observer.particles.quark_angle.inverse_alpha_s",
+                     "observer.particles.quark_colour.masses_at"),
             to_find="the running from the walk's own screening on the net",
         ),
         Setting(
@@ -502,8 +502,8 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="A quark's MS-bar mass runs at one loop with the mass anomalous dimension gamma0 = 6 C_F, the same for "
                     "every flavour (runs 2570, 2579)",
             kind="borrowed",
-            used_by=("particles.quark_angle.mass_exponent_numerator", "particles.quark_angle.run_mass",
-                     "particles.quark_colour.masses_at", "particles.quark_colour.one_loop_spread"),
+            used_by=("observer.particles.quark_angle.mass_exponent_numerator", "observer.particles.quark_angle.run_mass",
+                     "observer.particles.quark_colour.masses_at", "observer.particles.quark_colour.one_loop_spread"),
             to_find="the mass's anomalous dimension from the walk with colour on the net: the gluon cloud a quark's "
                     "mass carries, counted on the roots",
         ),
@@ -513,8 +513,8 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="A quark's pole mass M and its MS-bar mass at itself differ at one loop by the gluon's self-energy "
                     "(runs 2570, 2579: the top's direct mass taken as its pole mass; c and b taken to their pole masses)",
             kind="borrowed",
-            used_by=("particles.quark_angle.common_scale_masses", "particles.quark_colour.own_masses",
-                     "particles.quark_colour.pole_masses"),
+            used_by=("observer.particles.quark_angle.common_scale_masses", "observer.particles.quark_colour.own_masses",
+                     "observer.particles.quark_colour.pole_masses"),
             to_find="the step between the mass the machine sets and the mass the screen measures, on the modem",
         ),
         Setting(
@@ -523,14 +523,14 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="The package's alpha_s = strong_per_day/day is the coupling at the Z mass, where alpha_reading reads the "
                     "hinge's 1/128 (runs 2570, 2579); where the package reads alpha_s is open (CRY-NEW-180)",
             kind="interpretation",
-            used_by=("particles.quark_colour.strong_anchor",),
+            used_by=("observer.particles.quark_colour.strong_anchor",),
         ),
         Setting(
             name="proton_lifetime_dim6",
             value="tau ~ M_X^4 / (alpha_X^2 m_p^5)",
             meaning="The proton's lifetime from one X exchange (dimension six), order of magnitude",
             kind="borrowed",
-            used_by=("modem.unification.proton_lifetime_years",),
+            used_by=("modem.translation.unification.proton_lifetime_years",),
             to_find="the quark-lepton vertex on the roots and its rate (CRY-460, CRY-NEW-216)",
         ),
         Setting(
@@ -538,7 +538,7 @@ def _make_defaults() -> dict[str, Setting]:
             value="the constants in each law's dimensionless groups, as the textbooks write the law",
             meaning="Which of hbar, G, k_B (c = 1) each named law carries, with which exponents and coefficient (run 2545)",
             kind="borrowed",
-            used_by=("cube.LAWS", "views_sheet.NO_C"),
+            used_by=("math.cube.LAWS", "observer.sheets.views_sheet.NO_C"),
             to_find="each law's groups from the package's own derivation of the law",
         ),
         Setting(
@@ -549,16 +549,16 @@ def _make_defaults() -> dict[str, Setting]:
                     "|x| 1 + |lambda| (u P + conj(u) P^-1) (run 2609). Of the triangle's tables only this one has Q = 2/3; "
                     "its Gram tables give 1/2 and 5/9. 'centre_and_arm' builds the same table from the lengths",
             kind="interpretation",
-            used_by=("particles.koide_table.table",),
+            used_by=("observer.particles.koide_table.table",),
         ),
         Setting(
             name="body_reads_own_field",
             value=False,
             meaning="A body does not read its own excess: of two bodies each rides the other's (CRY-2069; at first "
                     "post-Newtonian order GR's regularisation says the same, Infeld; Blanchet 2014). True: the excess at "
-                    "the body diverges and spacetime.two_bodies computes nothing",
+                    "the body diverges and observer.spacetime.two_bodies computes nothing",
             kind="put in",
-            used_by=("spacetime.two_bodies.acceleration", "spacetime.two_bodies.family_coefficients"),
+            used_by=("observer.spacetime.two_bodies.acceleration", "observer.spacetime.two_bodies.family_coefficients"),
         ),
         Setting(
             name="moving_source_reading",
@@ -568,8 +568,8 @@ def _make_defaults() -> dict[str, Setting]:
                     "links, growing with the arrivals, read at the retarded place, k = 4 forced by a conserved momentum. "
                     "Both give the EIH law with the source factor 1 - 2u",
             kind="put in",
-            used_by=("spacetime.two_bodies.reading", "spacetime.two_bodies.acceleration",
-                     "spacetime.two_bodies.forced_source_factor"),
+            used_by=("observer.spacetime.two_bodies.reading", "observer.spacetime.two_bodies.acceleration",
+                     "observer.spacetime.two_bodies.forced_source_factor"),
         ),
         Setting(
             name="family_phase_unit",
@@ -578,14 +578,14 @@ def _make_defaults() -> dict[str, Setting]:
                     "radians, not as a part of the turn: with it the leptons' table gives m_mu/m_e and m_tau/m_mu within "
                     "1e-4 (run 2609). 'turn' reads the same sigma_e sigma_o as sigma_e sigma_o turns",
             kind="interpretation",
-            used_by=("particles.koide_table.table",),
+            used_by=("observer.particles.koide_table.table",),
         ),
         Setting(
             name="label_reading",
             value="A",
-            meaning="Root labelling reading: 'A' only (physics.particles, the tick's frame); the old labels' 'B' is removed",
+            meaning="Root labelling reading: 'A' only (physics.math.kind, the tick's frame); the old labels' 'B' is removed",
             kind="interpretation",
-            used_by=("thermo.information.particle_phases",),
+            used_by=("observer.matter.thermo.information.particle_phases",),
         ),
         Setting(
             name="electron_screen",
@@ -600,7 +600,7 @@ def _make_defaults() -> dict[str, Setting]:
             },
             meaning="Electron interpretation on the screen: -chi (ebar), time-like norm -6 on the lepton axis (run 2255)",
             kind="interpretation",
-            used_by=("thermo.information.particle_phases", "thermo.information.joint_phase_entropy"),
+            used_by=("observer.matter.thermo.information.particle_phases", "observer.matter.thermo.information.joint_phase_entropy"),
         ),
         Setting(
             name="proton_screen",
@@ -614,7 +614,7 @@ def _make_defaults() -> dict[str, Setting]:
             },
             meaning="Proton interpretation: three colour-singlet quarks off the lepton axis at s_perp = sqrt(8/3) (run 2255)",
             kind="interpretation",
-            used_by=("thermo.information.particle_phases", "thermo.information.joint_phase_entropy"),
+            used_by=("observer.matter.thermo.information.particle_phases", "observer.matter.thermo.information.joint_phase_entropy"),
         ),
         Setting(
             name="neutrino_screen",
@@ -626,7 +626,7 @@ def _make_defaults() -> dict[str, Setting]:
             },
             meaning="Neutrino interpretation: phase only (m = 0, 20 A4 movers on the screen, run 2255)",
             kind="interpretation",
-            used_by=("thermo.information.particle_phases",),
+            used_by=("observer.matter.thermo.information.particle_phases",),
         ),
         Setting(
             name="photon_screen",
@@ -637,14 +637,14 @@ def _make_defaults() -> dict[str, Setting]:
             },
             meaning="Photon interpretation: single null link on E12 (m in {+-n_i})",
             kind="interpretation",
-            used_by=("thermo.information.particle_phases",),
+            used_by=("observer.matter.thermo.information.particle_phases",),
         ),
         Setting(
             name="entropic_constraint",
             value="e8_inner_K",
             meaning="Jaynes constraint for joint electron-proton phases: 'e8_inner_K', 'phase_only_K', or 'local_fibre'",
             kind="interpretation",
-            used_by=("thermo.information.joint_phase_entropy", "thermo.information.entropic_potential_on_kernel", "atoms.on_the_net.net_atom", "atoms.targets.score"),
+            used_by=("observer.matter.thermo.information.joint_phase_entropy", "observer.matter.thermo.information.entropic_potential_on_kernel", "observer.atoms.on_the_net.net_atom", "observer.atoms.targets.score"),
         ),
         Setting(
             name="gravity_base_field",
@@ -660,13 +660,13 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="Gravity (base-layer shares alpha + omega = 1; attraction -H_p (eps_loc - eps) is unsigned on e-, e+, and nu alike, so it is gravity, not the atom's electric force); profiles 'flat', 'harmonic_continuum', or 'harmonic_bcc'",
             kind="interpretation",
             used_by=(
-                "thermo.information.base_shares",
-                "thermo.information.base_clock",
-                "thermo.information.local_eps",
-                "thermo.information.base_layer_potential",
-                "thermo.information.base_layer_statistics",
-                "thermo.information.simulate_stream_window",
-                "atoms.on_the_net.net_atom",
+                "observer.matter.thermo.information.base_shares",
+                "observer.matter.thermo.information.base_clock",
+                "observer.matter.thermo.information.local_eps",
+                "observer.matter.thermo.information.base_layer_potential",
+                "observer.matter.thermo.information.base_layer_statistics",
+                "observer.matter.thermo.information.simulate_stream_window",
+                "observer.atoms.on_the_net.net_atom",
             ),
         ),
         Setting(
@@ -680,10 +680,10 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="Machine-side base-layer Shannon slope inverse temperature (CRY-870, CRY-1326, CRY-1397), independent of observer unit eps",
             kind="interpretation",
             used_by=(
-                "thermo.information.stream_inv_temperature",
-                "thermo.information.stream_temperature",
-                "thermo.information.base_layer_statistics",
-                "thermo.information.consistency_table",
+                "observer.matter.thermo.information.stream_inv_temperature",
+                "observer.matter.thermo.information.stream_temperature",
+                "observer.matter.thermo.information.base_layer_statistics",
+                "observer.matter.thermo.information.consistency_table",
             ),
         ),
         Setting(
@@ -697,10 +697,10 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="Observer-side modem window statistics and bit price in units of eps, strictly separate from machine-side T_stream",
             kind="interpretation",
             used_by=(
-                "thermo.information.local_eps",
-                "thermo.information.base_layer_potential",
-                "thermo.information.base_layer_statistics",
-                "thermo.information.consistency_table",
+                "observer.matter.thermo.information.local_eps",
+                "observer.matter.thermo.information.base_layer_potential",
+                "observer.matter.thermo.information.base_layer_statistics",
+                "observer.matter.thermo.information.consistency_table",
             ),
         ),
         Setting(
@@ -711,7 +711,7 @@ def _make_defaults() -> dict[str, Setting]:
             "energy at which a probe looks: a living room is shallow, a collider deep. Default: the thirds, u = 1/3, "
             "y = ln sqrt2 (sech^2 y = 8/9 = 4 alpha omega), a marked value, not derived",
             kind="given",
-            used_by=("modem.lens.observer_masses", "modem.lens.focus_weight"),
+            used_by=("modem.projection.lens.observer_masses", "modem.projection.lens.focus_weight"),
             to_find="What fixes the depth, or whether it is the probe's scale (swept, run 2300)",
         ),
         Setting(
@@ -719,163 +719,163 @@ def _make_defaults() -> dict[str, Setting]:
             value=30,
             meaning="Tick day period N = 30 used to sum discrete null-link walk constructions",
             kind="put in",
-            used_by=("thermo.boltzmann.link_walk_counts", "thermo.boltzmann.jaynes_1s_comparison"),
+            used_by=("observer.matter.thermo.boltzmann.link_walk_counts", "observer.matter.thermo.boltzmann.jaynes_1s_comparison"),
         ),
         Setting(
             name="boltzmann_measure",
             value="uniform",
             meaning="Prior site measure for Jaynes max-entropy atom: 'uniform', 'walk_day_fwd', 'walk_day_sym', 'walk_30_fwd', or 'walk_30_sym'",
             kind="interpretation",
-            used_by=("thermo.boltzmann.jaynes_1s_comparison",),
+            used_by=("observer.matter.thermo.boltzmann.jaynes_1s_comparison",),
         ),
         Setting(
             name="jaynes_1s_target",
             value="matched_1s",
             meaning="Target <r> for Jaynes 1s distribution: 'matched_1s' (<r> of net 1s) or 'bohr_ruler' (3/2 a_B)",
             kind="put in",
-            used_by=("thermo.boltzmann.jaynes_1s_comparison",),
+            used_by=("observer.matter.thermo.boltzmann.jaynes_1s_comparison",),
         ),
         Setting(
             name="jaynes_2p_constraint",
             value="angular_momentum",
             meaning="Second constraint candidate tested for 2p states: 'angular_momentum', 'quadrupole', 'dipole', 'screen_phase', or 'tick_sense'",
             kind="interpretation",
-            used_by=("thermo.boltzmann.jaynes_2p_candidates",),
+            used_by=("observer.matter.thermo.boltzmann.jaynes_2p_candidates",),
         ),
         Setting(
             name="helium4_binding",
             value=_iaea_table(2, 2),
-            meaning="Measured binding of helium-4 in MeV: the unit of nuclei.chart's cluster chart (a borrowed formula). Moved from a module constant by shake 2 (13 Dec)",
+            meaning="Measured binding of helium-4 in MeV: the unit of observer.nuclei.chart's cluster chart (a borrowed formula). Moved from a module constant by shake 2 (13 Dec)",
             kind="put in",
-            used_by=("nuclei.chart.binding", "nuclei.chart.terms"),
+            used_by=("observer.nuclei.chart.binding", "observer.nuclei.chart.terms"),
         ),
         Setting(
             name="deuteron_binding",
             value=_iaea(1, 1),
-            meaning="Measured binding of the deuteron in MeV: a bit of kind in nuclei.chart is 20 ln 2 of it. Moved from a module constant by shake 2 (13 Dec)",
+            meaning="Measured binding of the deuteron in MeV: a bit of kind in observer.nuclei.chart is 20 ln 2 of it. Moved from a module constant by shake 2 (13 Dec)",
             kind="put in",
-            used_by=("nuclei.chart.bit",),
+            used_by=("observer.nuclei.chart.bit",),
         ),
         Setting(
             name="chart_pair",
             value=5.2800,
-            meaning="MeV for a touching pair of units in nuclei.chart's cluster chart, fitted by least squares on 2457 nuclides. Moved from a module constant by shake 2 (13 Dec)",
+            meaning="MeV for a touching pair of units in observer.nuclei.chart's cluster chart, fitted by least squares on 2457 nuclides. Moved from a module constant by shake 2 (13 Dec)",
             kind="put in",
-            used_by=("nuclei.chart.joining",),
+            used_by=("observer.nuclei.chart.joining",),
         ),
         Setting(
             name="chart_count",
             value=1.0309,
-            meaning="MeV for a count in nuclei.chart's cluster chart, fitted by least squares on 2457 nuclides. Moved from a module constant by shake 2 (13 Dec)",
+            meaning="MeV for a count in observer.nuclei.chart's cluster chart, fitted by least squares on 2457 nuclides. Moved from a module constant by shake 2 (13 Dec)",
             kind="put in",
-            used_by=("nuclei.chart.binding", "nuclei.chart.terms"),
+            used_by=("observer.nuclei.chart.binding", "observer.nuclei.chart.terms"),
         ),
         Setting(
             name="chart_push",
             value=1,
-            meaning="Counts a unit of the protons' push in nuclei.chart's cost (Z^2 S - Z); 0 drops the push. Moved from the chart by run 2558",
+            meaning="Counts a unit of the protons' push in observer.nuclei.chart's cost (Z^2 S - Z); 0 drops the push. Moved from the chart by run 2558",
             kind="put in",
-            used_by=("nuclei.chart.cost",),
+            used_by=("observer.nuclei.chart.cost",),
         ),
         Setting(
             name="chart_layer",
             value=0.25,
-            meaning="Counts a seat of an open layer in nuclei.chart's cost (1/4); 0 drops the layers and the inner seats. Moved from the chart's LAYER by run 2558",
+            meaning="Counts a seat of an open layer in observer.nuclei.chart's cost (1/4); 0 drops the layers and the inner seats. Moved from the chart's LAYER by run 2558",
             kind="put in",
-            used_by=("nuclei.chart.cost",),
+            used_by=("observer.nuclei.chart.cost",),
         ),
         Setting(
             name="chart_inner",
             value=1,
             meaning="How many times more a kind between the ends of chart_inner_range pays for its open layer (once more: twice the plain layer inside nickel-56); 0 drops it. Moved from the chart by run 2558",
             kind="put in",
-            used_by=("nuclei.chart.cost",),
+            used_by=("observer.nuclei.chart.cost",),
         ),
         Setting(
             name="chart_inner_range",
             value=(8, 28),
-            meaning="The open ends (lo, hi) of the counts of a kind that pay inner seats in nuclei.chart: 8 < n < 28, up to nickel-56. Moved from the chart by run 2558",
+            meaning="The open ends (lo, hi) of the counts of a kind that pay inner seats in observer.nuclei.chart: 8 < n < 28, up to nickel-56. Moved from the chart by run 2558",
             kind="put in",
-            used_by=("nuclei.chart.inner",),
+            used_by=("observer.nuclei.chart.inner",),
         ),
         Setting(
             name="chart_odd",
             value=1,
-            meaning="Counts an odd nucleon's open light link in nuclei.chart's cost (3 rim a nucleon of odd count); 0 drops it. Moved from the chart by run 2558",
+            meaning="Counts an odd nucleon's open light link in observer.nuclei.chart's cost (3 rim a nucleon of odd count); 0 drops it. Moved from the chart by run 2558",
             kind="put in",
-            used_by=("nuclei.chart.cost",),
+            used_by=("observer.nuclei.chart.cost",),
         ),
         Setting(
             name="chart_left_out",
             value=1,
-            meaning="Touching pairs of the pile left out of nuclei.chart's joining (PAIR (P(u) - 1)); 0 counts every pair. Moved from the chart by run 2558",
+            meaning="Touching pairs of the pile left out of observer.nuclei.chart's joining (PAIR (P(u) - 1)); 0 counts every pair. Moved from the chart by run 2558",
             kind="put in",
-            used_by=("nuclei.chart.joining",),
+            used_by=("observer.nuclei.chart.joining",),
         ),
         Setting(
             name="chart_closures",
             value=(0, 2, 6, 8, 14, 20, 28, 50, 82, 126, 184, 258),
-            meaning="Where a kind closes a layer in nuclei.chart: 2 (T_(k-1) + k) = 2, 6, 14, 28, 50, 82, 126, 184, 258 and the full tetrahedra 8 and 20; (0,) leaves no layer open. Moved from the chart's CLOSURES by run 2558",
+            meaning="Where a kind closes a layer in observer.nuclei.chart: 2 (T_(k-1) + k) = 2, 6, 14, 28, 50, 82, 126, 184, 258 and the full tetrahedra 8 and 20; (0,) leaves no layer open. Moved from the chart's CLOSURES by run 2558",
             kind="put in",
-            used_by=("nuclei.chart._seats",),
+            used_by=("observer.nuclei.chart._seats",),
         ),
         Setting(
             name="chart_bit_positions",
             value=20,
-            meaning="Positions a bit of kind is shared over in nuclei.chart (the two rings of ten): BIT = this x ln 2 x B(deuteron); 0 drops the bits of kind. Moved from the chart by run 2558",
+            meaning="Positions a bit of kind is shared over in observer.nuclei.chart (the two rings of ten): BIT = this x ln 2 x B(deuteron); 0 drops the bits of kind. Moved from the chart by run 2558",
             kind="put in",
-            used_by=("nuclei.chart.bit",),
+            used_by=("observer.nuclei.chart.bit",),
         ),
         Setting(
             name="nucleon_spin_split",
             value=0.25,
             meaning="Share of the day's spin-isospin split that a nucleon pair feels around the seesaws' SU(4) mean (30 w a pair): pull = 30 (1 - s) + s (the day's own ground pull). s = 0 is SU(4) exact (spin-zero pair bound), s = 1 the full day (deuteron 54 w, light nuclei too loose). s = 1/4 (run 2367): t/d 3.76, He-4/d 12.61, spin-zero pair loose. Chosen from the table's need, not derived",
             kind="put in",
-            used_by=("nuclei.spin_isospin.pull_per_pair", "nuclei.few_body.light_nuclei"),
+            used_by=("observer.nuclei.spin_isospin.pull_per_pair", "observer.nuclei.few_body.light_nuclei"),
         ),
         Setting(
             name="fk_alpha",
             value=0.25,
             meaning="Single put-in attraction strength alpha in V(x) = alpha * q1 * q2 * G(x) (corresponding to a_B = 1/alpha = 4.0 links)",
             kind="put in",
-            used_by=("atoms.walkers.feynman_kac.coulomb_potential", "atoms.walkers.feynman_kac.run_feynman_kac_1s", "atoms.walkers.feynman_kac.wick_rotation_check", "atoms.walkers.feynman_kac.signed_2p_and_u2_test", "atoms.walkers.feynman_kac.helium_two_walker"),
+            used_by=("observer.atoms.walkers.feynman_kac.coulomb_potential", "observer.atoms.walkers.feynman_kac.run_feynman_kac_1s", "observer.atoms.walkers.feynman_kac.wick_rotation_check", "observer.atoms.walkers.feynman_kac.signed_2p_and_u2_test", "observer.atoms.walkers.feynman_kac.helium_two_walker"),
         ),
         Setting(
             name="ecg_basis",
             value={"size": {1: 24, 2: 100, 3: 300}, "trials": 20, "widths": (0.005, 30.0), "pair_widths": (0.1, 30.0),
                    "pair_share": 0.5, "walk": 0.3, "independence": 1e-7, "seed": 2738, "sweeps": 2},
-            meaning="Explicitly correlated Gaussians for H_inf (atoms.correlated, run 2738): functions per electron count, random trials per function (and as many steps of the walk), the range of widths in Bohr radii from the nucleus (divided by Z) and of a pair, the share of trials with a pair term, the walk's step in log width, the least share of a new function's norm outside the basis, the seed, refinement sweeps",
+            meaning="Explicitly correlated Gaussians for H_inf (observer.atoms.correlated, run 2738): functions per electron count, random trials per function (and as many steps of the walk), the range of widths in Bohr radii from the nucleus (divided by Z) and of a pair, the share of trials with a pair term, the walk's step in log width, the least share of a new function's norm outside the basis, the seed, refinement sweeps",
             kind="numerics",
-            used_by=("atoms.correlated.solve",),
+            used_by=("observer.atoms.correlated.solve",),
         ),
         Setting(
             name="fk_dtau",
             value=0.25,
             meaning="Default imaginary-time step dtau for Feynman-Kac / thread propagation on the four null links",
             kind="numerics",
-            used_by=("atoms.walkers.feynman_kac.run_feynman_kac_1s", "atoms.walkers.feynman_kac.signed_2p_and_u2_test", "atoms.walkers.feynman_kac.helium_two_walker"),
+            used_by=("observer.atoms.walkers.feynman_kac.run_feynman_kac_1s", "observer.atoms.walkers.feynman_kac.signed_2p_and_u2_test", "observer.atoms.walkers.feynman_kac.helium_two_walker"),
         ),
         Setting(
             name="fk_box_L",
             value=40,
             meaning="Default periodic BCC box side L for single-electron Feynman-Kac / thread runs",
             kind="numerics",
-            used_by=("atoms.walkers.feynman_kac.run_feynman_kac_1s", "atoms.walkers.feynman_kac.signed_2p_and_u2_test"),
+            used_by=("observer.atoms.walkers.feynman_kac.run_feynman_kac_1s", "observer.atoms.walkers.feynman_kac.signed_2p_and_u2_test"),
         ),
         Setting(
             name="thread_krylov",
             value=30,
-            meaning="Lanczos Krylov subspace dimension for U(z) = exp(-z H) in physics.quantum.thread, physics.atoms.walkers.feynman_kac, and physics.atoms.walkers.signed",
+            meaning="Lanczos Krylov subspace dimension for U(z) = exp(-z H) in physics.observer.quantum.thread, physics.observer.atoms.walkers.feynman_kac, and physics.observer.atoms.walkers.signed",
             kind="numerics",
             used_by=(
-                "quantum.thread.step",
-                "quantum.thread.machine",
-                "quantum.thread.observer",
-                "atoms.walkers.feynman_kac.fk_propagate_exact",
-                "atoms.walkers.feynman_kac.wick_rotation_check",
-                "atoms.walkers.feynman_kac._run_signed_fk_from_seed",
-                "atoms.walkers.feynman_kac._propagate_2e_sector",
-                "atoms.walkers.signed.core_cusp_table",
+                "observer.quantum.thread.step",
+                "observer.quantum.thread.machine",
+                "observer.quantum.thread.observer",
+                "observer.atoms.walkers.feynman_kac.fk_propagate_exact",
+                "observer.atoms.walkers.feynman_kac.wick_rotation_check",
+                "observer.atoms.walkers.feynman_kac._run_signed_fk_from_seed",
+                "observer.atoms.walkers.feynman_kac._propagate_2e_sector",
+                "observer.atoms.walkers.signed.core_cusp_table",
             ),
         ),
         Setting(
@@ -883,35 +883,35 @@ def _make_defaults() -> dict[str, Setting]:
             value="chronon_pair",
             meaning="Source of walker sign for excited/antisymmetric states: 'chronon_pair' ({a, -a} spatial inversion) or 'u2_tick_flip' (period-2 u2 flip)",
             kind="interpretation",
-            used_by=("atoms.walkers.feynman_kac.signed_2p_and_u2_test",),
+            used_by=("observer.atoms.walkers.feynman_kac.signed_2p_and_u2_test",),
         ),
         Setting(
             name="place_order",
             value="places counted in the machine's order, (x, y, z) -> (x mod L) L^2 + (y mod L) L + (z mod L)",
             meaning="The order in which each place's parity (its hand) is carried past the earlier places, making modes at different places anticommute (run 2323); any order gives the same amplitudes (test_fermions)",
             kind="put in",
-            used_by=("quantum.fermions.machine_order",),
+            used_by=("observer.quantum.fermions.machine_order",),
         ),
         Setting(
             name="observer_directions_continuous",
             value="a reading is not below nothing in every direction, not only on the lattice's lines",
             meaning="The observer's directions are continuous (angles are the observer's, the stage is counted); with it a reading certain on a state Psi is Psi Psi^T, the Born rule (run 2328). On the lattice's lines alone the gap narrows over shells 1 to 3 (operator norm of the departure: 1/2, 1/(2 sqrt3), 1/(2 sqrt7)) and does not close; the same premise as CRY-2030/2039",
             kind="put in",
-            used_by=("quantum.born.certain_reading",),
+            used_by=("observer.quantum.born.certain_reading",),
         ),
         Setting(
             name="one_i",
             value=True,
             meaning="One i for all walkers (CRY-857, adopted 2 Dec): two chronons share the chronon's i, so the pair at a meeting is kept on (L(e_x) x 1) D = (1 x L(e_x)) D. With it the event of two's difference channel gives the singlet's -a.b on every direction (CRY-2037); without it E = -a_x b_x - a_z b_z, the direction e_y dead (CRY-2037 H)",
             kind="put in",
-            used_by=("quantum.singlet.pair", "quantum.real_vs_complex.combined"),
+            used_by=("observer.quantum.singlet.pair", "observer.quantum.real_vs_complex.combined"),
         ),
         Setting(
             name="reading_direction_is_hopf_image",
             value="the same at both ends",
             meaning="A direction of E12's space is the Hopf image h(q) = Im(conj(q) e_x q) of the reading chronon, by the same turn of axes at both ends (CRY-2037 put-in 1); 'a mirror at the far end' gives -a_x b_x + a_y b_y - a_z b_z",
             kind="put in",
-            used_by=("quantum.singlet.joint",),
+            used_by=("observer.quantum.singlet.joint",),
         ),
         Setting(
             name="renou_real_bound",
@@ -921,7 +921,7 @@ def _make_defaults() -> dict[str, Setting]:
                     "arXiv:2101.10873, Theorem 3: T <= 7.6605, from a hierarchy of real moment matrices; tightness open); "
                     "complex quantum theory reaches 6 sqrt2. A published bound of the other theory, not a measurement",
             kind="borrowed",
-            used_by=("quantum.real_vs_complex.real_bound",),
+            used_by=("observer.quantum.real_vs_complex.real_bound",),
             to_find="nothing in the package: the bound is real quantum theory's ceiling, which the package's score "
                     "(6 sqrt2 with one i for all walkers) is tested against; the package's own real ceiling would need "
                     "the hierarchy run on real moment matrices",
@@ -930,77 +930,77 @@ def _make_defaults() -> dict[str, Setting]:
         Setting(
             name="law_coulomb_1_over_r",
             value="G(x) ~ 1/r from 4-link walk sum (shape intrinsic; strength alpha put in)",
-            meaning="atoms.on_the_net.kernel_table was always the four-link walk's Green function, so the 4e-16 match is an identity: the 1/r kernel shape is intrinsic to the walk (never borrowed), while coupling strength alpha remains put in",
+            meaning="observer.atoms.on_the_net.kernel_table was always the four-link walk's Green function, so the 4e-16 match is an identity: the 1/r kernel shape is intrinsic to the walk (never borrowed), while coupling strength alpha remains put in",
             kind="found",
             used_by=(
-                "atoms.correlated.solve",
-                "atoms.many_electron.terms",
-                "atoms.spin_orbit.levels",
-                "atoms.levels.configuration_levels",
-                "atoms.breit.helium_2_3p",
-                "atoms.on_the_net.kernel_table",
-                "atoms.on_the_net.net_atom",
-                "atoms.walkers.feynman_kac.lattice_green_function",
-                "atoms.walkers.feynman_kac.coulomb_potential",
-                "atoms.hydrogen.MinimalAtom",
-                "thermo.boltzmann.jaynes_1s_comparison",
-                "atoms.walkers.signed.helium_exchange_splittings",
-                "atoms.walkers.signed.lithium_three_walker",
-                "quantum.spin.run_fine_structure_sweep",
-                "light.fock.residual",
+                "observer.atoms.correlated.solve",
+                "observer.atoms.many_electron.terms",
+                "observer.atoms.spin_orbit.levels",
+                "observer.atoms.levels.configuration_levels",
+                "observer.atoms.breit.helium_2_3p",
+                "observer.atoms.on_the_net.kernel_table",
+                "observer.atoms.on_the_net.net_atom",
+                "observer.atoms.walkers.feynman_kac.lattice_green_function",
+                "observer.atoms.walkers.feynman_kac.coulomb_potential",
+                "observer.atoms.hydrogen.MinimalAtom",
+                "observer.matter.thermo.boltzmann.jaynes_1s_comparison",
+                "observer.atoms.walkers.signed.helium_exchange_splittings",
+                "observer.atoms.walkers.signed.lithium_three_walker",
+                "observer.quantum.spin.run_fine_structure_sweep",
+                "observer.light.fock.residual",
             ),
             to_find="The walk on the four links summed over steps (extending run 2262's day sum; atom.kernel_table was already this Green's function; strength alpha remains put in)",
-            found_by="atoms.test_feynman_kac.test_CRY_NEW_26_walk_green_function_matches_kernel",
+            found_by="observer.atoms.test_feynman_kac.test_CRY_NEW_26_walk_green_function_matches_kernel",
         ),
         Setting(
             name="law_electric_charges",
             value="V = alpha * q1 * q2 * G",
-            meaning="Found (run 2324), all but the strength alpha (put in, fk_alpha): the charges q_e = -1, q_p = +1 come from the roots (run 2260), the 1/r shape from the walk (law_coulomb_1_over_r), and the sign, like repel and unlike attract, from the rank-1 exchange on E12's four null links (light.exchange: <s,s> = -3/4 for a body's source, light's coupling linear in the root, CRY-1204). The walkers (atoms.walkers.signed, feynman_kac.coulomb_potential) call light.exchange.interaction; the other users write the same product",
+            meaning="Found (run 2324), all but the strength alpha (put in, fk_alpha): the charges q_e = -1, q_p = +1 come from the roots (run 2260), the 1/r shape from the walk (law_coulomb_1_over_r), and the sign, like repel and unlike attract, from the rank-1 exchange on E12's four null links (observer.light.exchange: <s,s> = -3/4 for a body's source, light's coupling linear in the root, CRY-1204). The walkers (observer.atoms.walkers.signed, feynman_kac.coulomb_potential) call observer.light.exchange.interaction; the other users write the same product",
             kind="found",
             used_by=(
-                "atoms.correlated.solve",
-                "light.exchange.interaction",
-                "thermo.information.electric_potential",
-                "atoms.on_the_net.net_atom",
-                "atoms.hydrogen.MinimalAtom",
-                "atoms.walkers.feynman_kac.coulomb_potential",
-                "atoms.walkers.feynman_kac.helium_two_walker",
-                "pipeline.pipeline_pair_sign_analysis",
-                "atoms.walkers.signed.helium_exchange_splittings",
-                "atoms.walkers.signed.lithium_three_walker",
-                "quantum.spin.run_fine_structure_sweep",
+                "observer.atoms.correlated.solve",
+                "observer.light.exchange.interaction",
+                "observer.matter.thermo.information.electric_potential",
+                "observer.atoms.on_the_net.net_atom",
+                "observer.atoms.hydrogen.MinimalAtom",
+                "observer.atoms.walkers.feynman_kac.coulomb_potential",
+                "observer.atoms.walkers.feynman_kac.helium_two_walker",
+                "observer.pipeline.pipeline_pair_sign_analysis",
+                "observer.atoms.walkers.signed.helium_exchange_splittings",
+                "observer.atoms.walkers.signed.lithium_three_walker",
+                "observer.quantum.spin.run_fine_structure_sweep",
             ),
-            found_by="light.test_light.test_like_charges_repel_from_the_links",
+            found_by="observer.light.test_light.test_like_charges_repel_from_the_links",
         ),
         Setting(
             name="law_the_thread",
             value="U(z) = exp(-z H) at theta = 0, pi/2, pi",
             meaning="One complex-time propagator U(z) = exp(-z H) on the net: Feynman-Kac count at theta = 0, Schroedinger/Wick quarter turn at theta = pi/2, carried sign at theta = pi. Found (run 2327), given the Born total (law_born_rule, found in run 2328): d/dtau |U|^2 = -2 cos(theta) <H>, so only theta = +-pi/2 keeps what the observer reads summing to the same; the machine's own lifted tick is exp(-i H) with H Hermitian (eigenvalues whole multiples of 2 pi/30), its inverse exp(+i H)",
             kind="found",
-            used_by=("molecules.water.hartree_fock", "nuclei.spin_isospin.touching", 
-                "atoms.correlated.solve",
-                "atoms.recoil.ground",
-                "nuclei.few_body.gain",
-                "nuclei.few_body.binding",
-                "molecules.hydrogen.h2",
-                "quantum.thread.step",
-                "quantum.thread.machine",
-                "quantum.thread.observer",
-                "atoms.on_the_net.net_atom",
-                "atoms.on_the_net.net_atom_states",
-                "atoms.hydrogen.MinimalAtom",
-                "thermo.boltzmann.jaynes_1s_comparison",
-                "thermo.boltzmann.jaynes_2p_candidates",
-                "atoms.walkers.feynman_kac.fk_propagate_exact",
-                "atoms.walkers.feynman_kac.wick_rotation_check",
-                "atoms.walkers.feynman_kac.signed_2p_and_u2_test",
-                "atoms.walkers.feynman_kac.helium_exact_grid",
-                "atoms.walkers.signed.helium_exchange_splittings",
-                "atoms.walkers.signed.lithium_three_walker",
-                "quantum.spin.run_fine_structure_sweep",
-                "light.fock.residual",
+            used_by=("observer.molecules.water.hartree_fock", "observer.nuclei.spin_isospin.touching", 
+                "observer.atoms.correlated.solve",
+                "observer.atoms.recoil.ground",
+                "observer.nuclei.few_body.gain",
+                "observer.nuclei.few_body.binding",
+                "observer.molecules.hydrogen.h2",
+                "observer.quantum.thread.step",
+                "observer.quantum.thread.machine",
+                "observer.quantum.thread.observer",
+                "observer.atoms.on_the_net.net_atom",
+                "observer.atoms.on_the_net.net_atom_states",
+                "observer.atoms.hydrogen.MinimalAtom",
+                "observer.matter.thermo.boltzmann.jaynes_1s_comparison",
+                "observer.matter.thermo.boltzmann.jaynes_2p_candidates",
+                "observer.atoms.walkers.feynman_kac.fk_propagate_exact",
+                "observer.atoms.walkers.feynman_kac.wick_rotation_check",
+                "observer.atoms.walkers.feynman_kac.signed_2p_and_u2_test",
+                "observer.atoms.walkers.feynman_kac.helium_exact_grid",
+                "observer.atoms.walkers.signed.helium_exchange_splittings",
+                "observer.atoms.walkers.signed.lithium_three_walker",
+                "observer.quantum.spin.run_fine_structure_sweep",
+                "observer.light.fock.residual",
             ),
-            found_by="quantum.test_thread.test_only_a_quarter_turn_keeps_the_total",
+            found_by="observer.quantum.test_thread.test_only_a_quarter_turn_keeps_the_total",
         ),
         Setting(
             name="law_maxent_boltzmann",
@@ -1008,12 +1008,12 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="Maximum-entropy / Boltzmann exponential weighting of configurations",
             kind="borrowed",
             used_by=(
-                "thermo.information.maxent_from_mean",
-                "thermo.information.maxent_at_eps",
-                "thermo.information.joint_phase_entropy",
-                "thermo.boltzmann.jaynes_1s_comparison",
-                "thermo.boltzmann.jaynes_2p_candidates",
-                "thermo.superconductivity.alpha_minus_omega",
+                "observer.matter.thermo.information.maxent_from_mean",
+                "observer.matter.thermo.information.maxent_at_eps",
+                "observer.matter.thermo.information.joint_phase_entropy",
+                "observer.matter.thermo.boltzmann.jaynes_1s_comparison",
+                "observer.matter.thermo.boltzmann.jaynes_2p_candidates",
+                "observer.matter.thermo.superconductivity.alpha_minus_omega",
             ),
             to_find="Microstate counting of the 30-tick machine stream (CRY-858, CRY-870) combined with observer bit price eps",
         ),
@@ -1023,18 +1023,18 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="Found (run 2323): electrons put in by the sixteen's two fermion modes (CRY-766), each place's parity carried past the earlier places, have the Slater determinant as amplitude, so the swap of two electrons flips the sign for every spin (same-spin pairs included); a triplet is spatially antisymmetric, a singlet symmetric. Put in: the order of the places; read: a place's two modes as spin",
             kind="found",
             used_by=(
-                "atoms.correlated.solve",
-                "atoms.many_electron.terms",
-                "atoms.spin_orbit.levels",
-                "atoms.levels.configuration_levels",
-                "atoms.breit.helium_2_3p",
-                "quantum.fermions.amplitude",
-                "atoms.walkers.signed.helium_exchange_splittings",
-                "atoms.walkers.signed.lithium_three_walker",
-                "atoms.walkers.feynman_kac.signed_2p_and_u2_test",
-                "atoms.walkers.feynman_kac.helium_two_walker",
+                "observer.atoms.correlated.solve",
+                "observer.atoms.many_electron.terms",
+                "observer.atoms.spin_orbit.levels",
+                "observer.atoms.levels.configuration_levels",
+                "observer.atoms.breit.helium_2_3p",
+                "observer.quantum.fermions.amplitude",
+                "observer.atoms.walkers.signed.helium_exchange_splittings",
+                "observer.atoms.walkers.signed.lithium_three_walker",
+                "observer.atoms.walkers.feynman_kac.signed_2p_and_u2_test",
+                "observer.atoms.walkers.feynman_kac.helium_two_walker",
             ),
-            found_by="quantum.test_fermions.test_the_modes_give_the_slater_determinant_and_the_swap_sign",
+            found_by="observer.quantum.test_fermions.test_the_modes_give_the_slater_determinant_and_the_swap_sign",
         ),
         Setting(
             name="law_born_rule",
@@ -1042,42 +1042,42 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="Quadratic Born probability rule and Hilbert-space inner-product overlaps. Found (run 2328), given that the readings of a complete set of outcomes add to one and the observer's directions are continuous (observer_directions_continuous): the tick keeps only the sum of squares; every reading with the same sum over E8's 2025 bases of root lines is a quadratic form r^T M r (dimension 36; Lean CRY-096); certainty on Psi forces M = Psi Psi^T only in the continuum (gap, as the operator norm of M - Psi Psi^T: 1/2, 1/(2 sqrt3), 1/(2 sqrt7) over shells 1 to 3)",
             kind="found",
             used_by=(
-                "quantum.correlation",
-                "quantum.sorkin_I3",
-                "pipeline.pipeline_bell_chsh",
-                "quantum.net.trapping_probability",
-                "atoms.on_the_net.net_atom_states",
-                "thermo.boltzmann.jaynes_1s_comparison",
-                "atoms.walkers.feynman_kac.wick_rotation_check",
-                "quantum.born.reading",
-                "quantum.singlet.joint",
-                "quantum.real_vs_complex.correlators",
+                "observer.quantum.correlation",
+                "observer.quantum.sorkin_I3",
+                "observer.pipeline.pipeline_bell_chsh",
+                "observer.quantum.net.trapping_probability",
+                "observer.atoms.on_the_net.net_atom_states",
+                "observer.matter.thermo.boltzmann.jaynes_1s_comparison",
+                "observer.atoms.walkers.feynman_kac.wick_rotation_check",
+                "observer.quantum.born.reading",
+                "observer.quantum.singlet.joint",
+                "observer.quantum.real_vs_complex.correlators",
             ),
-            found_by="quantum.test_born.test_every_frame_reading_is_a_quadratic_form",
+            found_by="observer.quantum.test_born.test_every_frame_reading_is_a_quadratic_form",
         ),
         Setting(
             name="law_landauer_heat",
             value="dE = k_B T ln 2 dH",
             meaning="Thermodynamic energy scale eps = k_B T ln 2 per Shannon bit",
             kind="borrowed",
-            used_by=("thermo.information.heat", "thermo.information.first_law", "thermo.information.base_layer_potential", "modem.screen.phase_window_bits"),
+            used_by=("observer.matter.thermo.information.heat", "observer.matter.thermo.information.first_law", "observer.matter.thermo.information.base_layer_potential", "modem.screen.phase_window_bits"),
             to_find="Counting half of Landauer (BOT-269) plus an E8-derived thermodynamic scale for eps (CRY-1376)",
         ),
         Setting(
             name="law_reduced_mass",
             value="mu = m_e / (1 + m_e / m_p)",
-            meaning="Found (run 2325): the electron and the proton walking on one net at their own rates t = 1/(2m), meeting by light.exchange, are at zero total momentum exactly one walker in their relative place with rate t_e + t_p, because the eight links come in opposite pairs; the full two-body walk's ground level equals that walker's to 1e-15. The ratio m_p/m_e stays put in (mass_ratio_mp_me)",
+            meaning="Found (run 2325): the electron and the proton walking on one net at their own rates t = 1/(2m), meeting by observer.light.exchange, are at zero total momentum exactly one walker in their relative place with rate t_e + t_p, because the eight links come in opposite pairs; the full two-body walk's ground level equals that walker's to 1e-15. The ratio m_p/m_e stays put in (mass_ratio_mp_me)",
             kind="found",
-            used_by=("atoms.recoil.recoil_factor", "atoms.on_the_net.net_atom", "atoms.hydrogen.MinimalAtom"),
-            found_by="atoms.test_recoil.test_the_two_body_walk_is_one_walker_with_the_reduced_mass",
+            used_by=("observer.atoms.recoil.recoil_factor", "observer.atoms.on_the_net.net_atom", "observer.atoms.hydrogen.MinimalAtom"),
+            found_by="observer.atoms.test_recoil.test_the_two_body_walk_is_one_walker_with_the_reduced_mass",
         ),
         Setting(
             name="law_geodesic_metric",
             value="ds^2 = -N^2 dt^2 + psi^4 dx^2",
             meaning="GR geodesic motion (light bending, perihelion advance, gravitational redshift) from clock/ruler fields",
             kind="borrowed",
-            used_by=("spacetime.gravity.light_bending", "spacetime.gravity.perihelion", "modem.translation.redshift",
-                     "spacetime.jacobson.einstein_from_horizons"),
+            used_by=("observer.spacetime.gravity.light_bending", "observer.spacetime.gravity.perihelion", "modem.translation.redshift",
+                     "observer.spacetime.jacobson.einstein_from_horizons"),
             to_find="Clock N = alpha/omega and ruler psi^2 = (2 omega)^2 from the E9 hinge with harmonic excess u = M/(2 rho) (CRY-188, STA-034)",
         ),
         Setting(
@@ -1086,16 +1086,16 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="Jacobson 1995: the Clausius relation imposed on every local horizon, with Unruh's temperature and "
                     "S = A/4, gives Einstein's equations with Lambda as an integration constant",
             kind="borrowed",
-            used_by=("spacetime.jacobson.einstein_from_horizons",),
+            used_by=("observer.spacetime.jacobson.einstein_from_horizons",),
             to_find="The flux across a local horizon as a count of what crosses the net's links (run 2605: the package gives "
                     "T, eta = 1/4 and the focusing; the principle itself is put in)",
         ),
         Setting(
             name="law_nuclear_cluster_formula",
             value="B(Z, N) = u B_He4 + PAIR(P-1) - UNIT[...] - BIT*kind",
-            meaning="Semi-empirical nuclear cluster binding formula with fitted PAIR and UNIT scales. Run 2329 (nuclei.force.exchange): the signs and pair forms of its units, kind and push terms are found from the nucleon roots' readings (nucleon number b, kind tau, charge q = (b + tau)/2) and the links' rank rule: scalar attraction and vector repulsion alike for pp, pn, nn; kind exchange ((N - Z)^2 - A)/2, favouring N = Z; light Z(Z - 1)/2. The scales PAIR and UNIT stay fitted",
+            meaning="Semi-empirical nuclear cluster binding formula with fitted PAIR and UNIT scales. Run 2329 (observer.nuclei.force.exchange): the signs and pair forms of its units, kind and push terms are found from the nucleon roots' readings (nucleon number b, kind tau, charge q = (b + tau)/2) and the links' rank rule: scalar attraction and vector repulsion alike for pp, pn, nn; kind exchange ((N - Z)^2 - A)/2, favouring N = Z; light Z(Z - 1)/2. The scales PAIR and UNIT stay fitted",
             kind="borrowed",
-            used_by=("nuclei.chart.binding", "nuclei.chart.residual"),
+            used_by=("observer.nuclei.chart.binding", "observer.nuclei.chart.residual"),
             to_find="Connected E8 nuclei on the BCC raster deriving PAIR, UNIT, and closures from E8 bond counting",
         ),
         Setting(
@@ -1104,7 +1104,7 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="Borrowed (run 2713): the source of the interior equation is a perfect fluid at rest, the far view of a "
                     "crowd of counts; with the package's Einstein tensor and coupling 8 pi it gives Tolman-Oppenheimer-Volkoff",
             kind="borrowed",
-            used_by=("nuclei.star.interior_equations", "nuclei.star.star"),
+            used_by=("observer.matter.star.interior_equations", "observer.matter.star.star"),
             to_find="the crowd's own stress from its counts on the net, isotropic at rest",
         ),
         Setting(
@@ -1113,7 +1113,7 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="Borrowed (run 2713; Hinderer, ApJ 677, 1216 (2008), with its erratum): the tidal equation for H and the "
                     "k2 formula from the compactness and y at the surface; Lambda = (2/3) k2 / C^5",
             kind="borrowed",
-            used_by=("nuclei.star.love_k2", "nuclei.star.end_star_tidal"),
+            used_by=("observer.matter.star.love_k2", "observer.matter.star.end_star_tidal"),
             to_find="the static even-parity perturbation of the package's own interior",
         ),
         Setting(
@@ -1122,7 +1122,7 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="Borrowed (run 2713; Aki and Richards): Newtonian toroidal oscillations of a solid ball, read from far "
                     "through the surface clock sqrt(1 - 2M/R); checked on Lamb's uniform sphere",
             kind="borrowed",
-            used_by=("nuclei.star.end_star_torsion", "nuclei.star.uniform_sphere_torsion"),
+            used_by=("observer.matter.star.end_star_torsion", "observer.matter.star.uniform_sphere_torsion"),
             to_find="the crystal's shear waves on the net in the star's clock and ruler",
         ),
         Setting(
@@ -1132,7 +1132,7 @@ def _make_defaults() -> dict[str, Setting]:
                     "averaged over the black body with Rosseland's weight, plus Thomson scattering: a white dwarf's "
                     "envelope's opacity (every layer fully ionised; no bound-free, no conduction)",
             kind="borrowed",
-            used_by=("nuclei.white_dwarf.opacity", "nuclei.white_dwarf.free_free_coefficient_cgs"),
+            used_by=("observer.matter.white_dwarf.opacity", "observer.matter.white_dwarf.free_free_coefficient_cgs"),
             to_find="light's absorption by a free electron passing an ion, from the package's own photon and charge",
         ),
         Setting(
@@ -1141,7 +1141,7 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="Borrowed (run 2748; Eddington): heat carried out by radiation in the diffusion limit through a thin "
                     "envelope, with the grey atmosphere's photosphere at optical depth 2/3",
             kind="borrowed",
-            used_by=("nuclei.white_dwarf.envelope",),
+            used_by=("observer.matter.white_dwarf.envelope",),
             to_find="the photons' random walk through the envelope's counts (the package's black body and its scattering)",
         ),
         Setting(
@@ -1152,7 +1152,7 @@ def _make_defaults() -> dict[str, Setting]:
                     "pressure) the gas turns over and carries the heat at the adiabatic gradient (efficient convection; "
                     "no mixing length, no ionisation zone)",
             kind="borrowed",
-            used_by=("nuclei.white_dwarf.adiabatic_gradient", "nuclei.white_dwarf.envelope"),
+            used_by=("observer.matter.white_dwarf.adiabatic_gradient", "observer.matter.white_dwarf.envelope"),
             to_find="the turning over of a gas as many walkers carrying heat (the package's gas at a temperature)",
         ),
         Setting(
@@ -1161,7 +1161,7 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="Borrowed (run 2748; Mestel 1952, MNRAS 112, 583): degenerate electrons conduct so well that the core "
                     "below the depth where they turn degenerate is at one temperature; the radiative envelope ends there",
             kind="borrowed",
-            used_by=("nuclei.white_dwarf.envelope",),
+            used_by=("observer.matter.white_dwarf.envelope",),
             to_find="electron conduction through the Coulomb crystal from the package's own counted electrons and lattice",
         ),
         Setting(
@@ -1170,7 +1170,7 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="Borrowed (run 2748; Mestel 1952): a white dwarf shines its ions' heat; no neutrinos, no contraction, "
                     "no crystallisation, no electrons' heat",
             kind="borrowed",
-            used_by=("nuclei.white_dwarf.cooling_age_myr",),
+            used_by=("observer.matter.white_dwarf.cooling_age_myr",),
             to_find="the star's energy budget from the package's interior equation along its cooling",
         ),
         Setting(
@@ -1179,7 +1179,7 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="The mass share of a white dwarf's helium layer above its carbon core (run 2748): the canonical size "
                     "stellar evolution leaves (the Montreal models' q_He = 1e-2), put in; no package structure sets it",
             kind="put in",
-            used_by=("nuclei.white_dwarf.layers",),
+            used_by=("observer.matter.white_dwarf.layers",),
         ),
         Setting(
             name="white_dwarf_hydrogen_layer",
@@ -1188,7 +1188,7 @@ def _make_defaults() -> dict[str, Setting]:
                     "2748): the canonical thick layer (the Montreal models' q_H = 1e-4), put in; a helium atmosphere has "
                     "none",
             kind="put in",
-            used_by=("nuclei.white_dwarf.layers",),
+            used_by=("observer.matter.white_dwarf.layers",),
         ),
         Setting(
             name="law_baryon_to_photon",
@@ -1196,7 +1196,7 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="Borrowed (run 2721; Planck 2018 VI; the photon density of a black body at T0): the conversion of "
                     "Planck's Omega_b h^2 into the baryon-to-photon ratio, the mass per baryon taken as the proton's",
             kind="borrowed",
-            used_by=("spacetime.cosmos.baryon_to_photon",),
+            used_by=("observer.cosmos.baryon_to_photon",),
             to_find="the photons' number density from the package's own black body (H-179) and the baryon's mass",
         ),
         Setting(
@@ -1205,7 +1205,7 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="Borrowed (run 2717; Baikov, Chetyrkin, Kuehn and Rittinger 2012, eq. 13; PDG QCD review eq. 9.7-9.9): "
                     "the established perturbative series of e+e- -> hadrons over mu+mu- to the third order",
             kind="borrowed",
-            used_by=("particles.r_series.coefficients", "particles.r_series.r_ratio"),
+            used_by=("observer.particles.r_series.coefficients", "observer.particles.r_series.r_ratio"),
             to_find="the series' coefficients from the colour clock's own counting",
         ),
         Setting(
@@ -1214,7 +1214,7 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="Borrowed (run 2717; PDG QCD review eq. 9.3): the two- and three-loop coefficients of the running of "
                     "alpha_s; the one-loop b0 is the package's own",
             kind="borrowed",
-            used_by=("particles.r_series.beta", "particles.r_series.alpha_s"),
+            used_by=("observer.particles.r_series.beta", "observer.particles.r_series.alpha_s"),
             to_find="the higher loops from the colour clock's counting, as b0 is",
         ),
         Setting(
@@ -1225,19 +1225,19 @@ def _make_defaults() -> dict[str, Setting]:
                     "3.528, Delta C/gamma T_c = 1.426, 3.06 sqrt(1 - t)) are computed with the cutoff removed, so lambda and omega "
                     "set nothing the tests compare",
             kind="borrowed",
-            used_by=("thermo.superconductivity.cooper_binding", "thermo.superconductivity.gap",
-                     "thermo.superconductivity.critical_temperature", "thermo.superconductivity.universal_gap"),
+            used_by=("observer.matter.thermo.superconductivity.cooper_binding", "observer.matter.thermo.superconductivity.gap",
+                     "observer.matter.thermo.superconductivity.critical_temperature", "observer.matter.thermo.superconductivity.universal_gap"),
             to_find="the attraction and its shell from the package: the ions' response (law_jellium_overscreening) and the "
-                    "net's sound; the mean field from the many-electron modes (quantum.fermions)",
+                    "net's sound; the mean field from the many-electron modes (observer.quantum.fermions)",
         ),
         Setting(
             name="law_jellium_overscreening",
             value="eps(q, w) = 1 + k_s^2/q^2 - Omega_p^2/w^2; V = 4 pi e^2/(q^2 + k_s^2) w^2/(w^2 - Omega_q^2)",
             meaning="Borrowed (run 2749; Froehlich 1950, Bardeen and Pines 1955, Bohm and Staver 1951): Thomas-Fermi "
                     "screening of the electrons and the free response of heavy ions; with light's rank-1 exchange "
-                    "(light.exchange) it makes two like charges attract below the ions' frequency",
+                    "(observer.light.exchange) it makes two like charges attract below the ions' frequency",
             kind="borrowed",
-            used_by=("thermo.superconductivity.pair_interaction", "thermo.superconductivity.bohm_staver_speed"),
+            used_by=("observer.matter.thermo.superconductivity.pair_interaction", "observer.matter.thermo.superconductivity.bohm_staver_speed"),
             to_find="the ions and their lattice from the package (no ion lattice or phonon spectrum in it yet)",
         ),
         Setting(
@@ -1245,32 +1245,32 @@ def _make_defaults() -> dict[str, Setting]:
             value=1,
             meaning="alpha_W = weak_per_day/day: one per tick of a day, 1/30 (run 2372, a count match, not derived)",
             kind="put in",
-            used_by=("modem.tick_laws.weak_coupling", "modem.projection.weak_coupling"),
+            used_by=("modem.modulation.tick_laws.weak_coupling", "modem.projection.weak_coupling"),
         ),
         Setting(
             name="strong_per_day",
             value=3,
             meaning="alpha_s = strong_per_day/day = 3/30 = 1/10, a third of a day, the hour (CRY-NEW-182, a working assumption)",
             kind="put in",
-            used_by=("modem.tick_laws.strong_coupling", "modem.projection.strong_coupling"),
+            used_by=("modem.modulation.tick_laws.strong_coupling", "modem.projection.strong_coupling"),
         ),
         Setting(
             name="gravity_halvings",
             value=120,
             meaning="alpha_G = alpha(u) 2^-gravity_halvings: the charge's coupling halved once per tick of the body (120); 2^-127 at the hinge (run 2530, CRY-NEW-346; a count match on CODATA's alpha_G, no mechanism yet)",
             kind="put in",
-            used_by=("modem.tick_laws.gravitational_coupling", "modem.projection.gravitational_coupling"),
+            used_by=("modem.modulation.tick_laws.gravitational_coupling", "modem.projection.gravitational_coupling"),
         ),
         Setting(
             name="reading_share",
             value="unified weak angle",
             meaning="Put in (run 2753, CRY-NEW-549): the modem reads the couplings at the point of the projection where "
                     "the bit share omega equals sin^2 theta_W at full symmetry, 3/8 (computed on E8's roots, "
-                    "modem.reading_point.unified_weak_angle), so u = 2 omega - 1 = -1/4: alpha_em = 1/128, sin^2 = 15/64, "
+                    "modem.projection.reading_point.unified_weak_angle), so u = 2 omega - 1 = -1/4: alpha_em = 1/128, sin^2 = 15/64, "
                     "alpha_G = 2^-127. The angle is derived; that a share of the projection equals it is not. A Fraction "
                     "here reads at that omega instead",
             kind="put in",
-            used_by=("modem.reading_point.reading_share", "modem.reading_point.reading_point"),
+            used_by=("modem.projection.reading_point.reading_share", "modem.projection.reading_point.reading_point"),
             to_find="why the share of bits where the modem reads equals the full-symmetry weak angle (a lead: run 2742's "
                     "W3 has shares 3/8 photon, 5/8 Z, the same pair)",
         ),
@@ -1279,7 +1279,7 @@ def _make_defaults() -> dict[str, Setting]:
             value=1920,
             meaning="N alpha_G^2 = 1920: the universe's count over Dirac's machine count (run 2532, CRY-NEW-352; read from Planck's H0, 1919.8 +- 11.9; 8 x 240 = 16 x 120 = |W(D5)|, which one open)",
             kind="put in",
-            used_by=("modem.tick_laws.universe_count", "spacetime.cosmos.count", "spacetime.cosmos.hubble"),
+            used_by=("modem.modulation.tick_laws.universe_count", "observer.cosmos.count", "observer.cosmos.hubble"),
         ),
         Setting(
             name="walk_turn_in_clock",
@@ -1288,7 +1288,7 @@ def _make_defaults() -> dict[str, Setting]:
                     "body at rest turns by m N a tick (BOD-014, QUA-004; the rest-frame phase of the COW test). The "
                     "hops keep one link a step: the walk carries the clock, not the ruler (run 2594)",
             kind="put in",
-            used_by=("quantum.gravity_entangles.turn_in_clock",),
+            used_by=("observer.quantum.gravity_entangles.turn_in_clock",),
         ),
         Setting(
             name="turn_inside_each_possibility",
@@ -1300,7 +1300,7 @@ def _make_defaults() -> dict[str, Setting]:
                     "bodies at Newton's rate, the second keeps a product: the yes or no the two-mass experiment decides "
                     "(run 2594)",
             kind="interpretation",
-            used_by=("quantum.gravity_entangles.walk_pair", "quantum.gravity_entangles.turns_at_rest"),
+            used_by=("observer.quantum.gravity_entangles.walk_pair", "observer.quantum.gravity_entangles.turns_at_rest"),
         ),
         Setting(
             name="tick_element",
@@ -1316,11 +1316,11 @@ def _make_defaults() -> dict[str, Setting]:
             name="echo_surface",
             value="none",
             meaning="Is there a reflecting last place outside the dark sphere's clock stop? 'none': a wave freezes at "
-                    "the stop, neither passing nor coming back (spacetime.freeze, runs 2706, 2710), no echoes; 'one link': "
+                    "the stop, neither passing nor coming back (observer.spacetime.freeze, runs 2706, 2710), no echoes; 'one link': "
                     "a last place echo_surface_links links (a link the Planck length) outside the stop sends a share R "
                     "back (run 2705)",
             kind="interpretation",
-            used_by=("spacetime.echoes.echo_amplitudes", "spacetime.echoes.echo_delay_seconds"),
+            used_by=("observer.spacetime.echoes.echo_amplitudes", "observer.spacetime.echoes.echo_delay_seconds"),
         ),
         Setting(
             name="echo_surface_links",
@@ -1328,7 +1328,7 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="the proper distance of the last place from the clock's stop, in links (a link the Planck length; "
                     "old map STA-065 has a cell at 1.311 Planck lengths); used when echo_surface = 'one link' (run 2705)",
             kind="put in",
-            used_by=("spacetime.echoes.echo_delay_seconds",),
+            used_by=("observer.spacetime.echoes.echo_delay_seconds",),
         ),
         Setting(
             name="spinning_exterior",
@@ -1337,7 +1337,7 @@ def _make_defaults() -> dict[str, Setting]:
                     "coordinates, put in; the package derives only its far part, g_t phi = -2J sin^2(theta)/r, from "
                     "the boosted rest field of a turning ring (run 2706)",
             kind="put in",
-            used_by=("spacetime.spinning.kerr_ringdown", "spacetime.spinning.clock_stop"),
+            used_by=("observer.spacetime.spinning.kerr_ringdown", "observer.spacetime.spinning.clock_stop"),
         ),
         Setting(
             name="echo_reflectivity",
@@ -1346,7 +1346,7 @@ def _make_defaults() -> dict[str, Setting]:
                     "root of the outside reader's weight between the pitches -omega and +omega (horizons.reader_weight, "
                     "read outside only, run 2710; Oshita, Wang, Afshordi 2020); or 'full', R = 1 (run 2705)",
             kind="interpretation",
-            used_by=("spacetime.echoes.echo_amplitudes",),
+            used_by=("observer.spacetime.echoes.echo_amplitudes",),
         ),
     ]
     for e in entries:
@@ -1388,7 +1388,7 @@ _set_from_environment()
 NUMBER_CLASSES = ("whole", "rational", "algebraic", "modem", "measured", "switch")
 STOREY_OF_CLASS = {"whole": "machine", "rational": "machine", "algebraic": "machine", "modem": "modem",
                    "measured": "screen", "switch": "-"}
-MACHINE_MODULES = ("e8", "machine")  # modules that may receive machine numbers only
+MACHINE_MODULES = ("math.e8", "machine")  # modules that may receive machine numbers only
 
 
 @dataclass(frozen=True)
@@ -1414,8 +1414,8 @@ def _prices() -> dict[str, NumberClass]:
                                 record="CRY-NEW-158, CRY-NEW-159 (1/128 = alpha*omega/30 at the hinge; the modem's 9.036)"),
         "helium4_binding": NumberClass("measured", form="the He-4 binding energy (IAEA)", record="CRY-NEW-176 (the light nuclei: He-4 28.38 at kappa = m c^2/ℸ)"),
         "deuteron_binding": NumberClass("measured", form="the deuteron binding energy (IAEA)", record="CRY-NEW-175 (sets x_d at kappa = m c^2/ℸ)"),
-        "chart_pair": NumberClass("measured", form="5.2800 MeV, fitted", record="nuclei.chart (cluster chart, 2457 nuclides)"),
-        "chart_count": NumberClass("measured", form="1.0309 MeV, fitted", record="nuclei.chart (cluster chart, 2457 nuclides)"),
+        "chart_pair": NumberClass("measured", form="5.2800 MeV, fitted", record="observer.nuclei.chart (cluster chart, 2457 nuclides)"),
+        "chart_count": NumberClass("measured", form="1.0309 MeV, fitted", record="observer.nuclei.chart (cluster chart, 2457 nuclides)"),
         "chart_push": NumberClass("whole", 1, "1"),
         "chart_layer": NumberClass("rational", Fr(1, 4), "1/4"),
         "chart_inner": NumberClass("whole", 1, "1"),
@@ -1459,7 +1459,7 @@ def _prices() -> dict[str, NumberClass]:
                                             "197/144 + zeta(2)/2 - 3 zeta(2) ln2 + (3/4) zeta(3)"),
         "hydrogen_scale": NumberClass("switch"),
         "ring_place_set_aside": NumberClass("whole", 0, "0: one of the ring's five places"),
-        **{n: NumberClass("switch") for n in ("body_reads_own_field", "moving_source_reading", "lens_plane", "link_order", "world_meeting", "meeting_rules", "place_merge", "modem_placement", "net_potential", "coulomb_attraction", "jaynes_1s_target", "place_order",
+        **{n: NumberClass("switch") for n in ("body_reads_own_field", "moving_source_reading", "lens_plane", "link_order", "chronons_meeting", "meeting_rules", "place_merge", "modem_placement", "net_potential", "coulomb_attraction", "jaynes_1s_target", "place_order",
                                                "observer_directions_continuous", "walk_turn_in_clock",
                                                "turn_inside_each_possibility", "tick_element", "one_i", "echo_surface", "echo_reflectivity", "spinning_exterior",
                                                "reading_direction_is_hopf_image")},

@@ -639,7 +639,7 @@ requestAnimationFrame(frame);
     } }
   let MU = 1, MD = 1; HF.forEach(f => { MU = Math.max(MU, f.n.depth_up); MD = Math.max(MD, f.n.depth_down); });
   // columns: the bottom-up chapters along the floor, the top-down folders along the ceiling
-  const UPORDER = ['E8','Counts','Particles','Tick','Stack','Billiard','SpaceTime','Nucleus','Matter','Masses','Gravity','Thermo','World','Util','earlier'];
+  const UPORDER = ['E8','Counts','Particles','Tick','Stack','Billiard','SpaceTime','Nucleus','Matter','Masses','Gravity','Thermo','Chronons','Util','earlier'];
   const groups = { up: new Map(), down: new Map() };
   HN.forEach((n, i) => { const s = n[SIDE] === 'up' ? 'up' : n[SIDE] === 'down' ? 'down' : null; if (!s) return;
     if (!groups[s].has(n[GRP])) groups[s].set(n[GRP], []); groups[s].get(n[GRP]).push(i); });

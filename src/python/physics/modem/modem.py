@@ -2,13 +2,13 @@
 tick since run 2416).
 
     machine -> modem      one bit a tick: each chronon's bit g = <w alpha, theta> and the link it went onto, its tag,
-                          birth, death, starting place and the ticks a meeting changed it (machine.world.World.bits)
+                          birth, death, starting place and the ticks a meeting changed it (machine.chronon.Chronons.bits)
     modem   -> observer   the screen: 3 + 1 reals, the C4 that turns them, and labels (`read`); no whole vector of the
                           machine crosses
     observer -> modem     a mark: a look that reaches a meeting writes one, by the meeting's label (`mark`); kept in
                           `marks`, which only grows (run 2417). Nothing else: the user prepares, through `send`
     user    -> modem      labels and data: 'a proton, slot 2, the third triple, 5 steps apart' (`send`)
-    modem   -> machine    roots (machine.world.World.add); where they are is the modem's places (modem.places)
+    modem   -> machine    roots (machine.chronon.Chronons.add); where they are is the modem's places (modem.screen.places)
     modem   -> machine    a meeting: the chronons at one place after a tick (a MeetFrame, physics.bus; the only way back)
 
 Inside (for us; an observer never calls them: `name`, `demodulate`), the stages a window passes:
@@ -18,7 +18,7 @@ Inside (for us; an observer never calls them: `name`, `demodulate`), the stages 
     modulation     a body's sum -> its steady part and the carriers of period 2, 3, 5 (modem.modulation)
     screen         a chronon's step g n_j laid on the four null links of the screen: n_i = (sqrt3/2; s_i/2) in
                    R^(3,1), s_i the tetrahedron's corners (1,1,1), (1,-1,-1), (-1,1,-1), (-1,-1,1); <n_i, n_j> = -1
-                   (i != j), 0 (i = j): E12's link Gram. Its place is its place's point (modem.places, run 2428). The screen's
+                   (i != j), 0 (i = j): E12's link Gram. Its place is its place's point (modem.screen.places, run 2428). The screen's
                    C4 is L, L n_j = n_(j-1): the next tick's link is L^-1 of this tick's. L is a Lorentz transformation
                    of order 4 that fixes time, is -1 on one axis of space and i on the plane across it (det -1 on
                    space: it has a hand).
@@ -34,11 +34,11 @@ from typing import Any
 
 import numpy as np
 
-from physics import e8, particles
-from physics.e8 import Root
+from physics.math import e8, kind as particles
+from physics.math.e8 import Root
 from physics.machine import tick
-from physics.modem import links as L
-from physics.counts import RANK
+from physics.modem.stack import links as L
+from physics.math.counts import RANK
 
 _CORNERS = ((1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1))
 SCREEN_LINKS = np.array([[math.sqrt(3) / 2, *(c / 2 for c in s)] for s in _CORNERS]).T   # columns n_i, rows (t, x, y, z)
@@ -61,11 +61,11 @@ def _reals(v: Any) -> tuple:
 
 class Modem:
     def __init__(self, machine: Any, places: Any = None) -> None:
-        """The modem of a machine; its places (modem.places.Places over that machine) are where things are. Without
+        """The modem of a machine; its places (modem.screen.places.Places over that machine) are where things are. Without
         places the modem can demodulate and name, but not send or read the screen."""
         self.machine = machine
         self.places = places
-        assert places is None or places.world is machine
+        assert places is None or places.chronons is machine
         self.marks: list[tuple[int, int, float]] = []      # (tick of the meeting, its number, the depth that read it)
 
     # ------------------------------------------------------------------ in from an observer: a mark
@@ -87,7 +87,7 @@ class Modem:
     # ------------------------------------------------------------------ in: roots and data -> roots at places
     def send(self, roots: list[Root], tag: str, apart: int = 0) -> int:
         """Put a body into the machine as its roots (the observer's name is turned into roots by the dictionary,
-        physics.dictionary.body_roots, run 2736: the modem names nothing). `apart`: how many steps along the first link it
+        physics.observer.dictionary.body_roots, run 2736: the modem names nothing). `apart`: how many steps along the first link it
         starts. Returns how many chronons went in."""
         assert isinstance(apart, int)
         roots = [Root(r) for r in roots]
@@ -100,7 +100,7 @@ class Modem:
         labels (the names of its living chronons at the window's end), its step at each tick of the window (the sum
         of its living chronons' g n_j) and its place at the window's end (the mean place of its living chronons; ()
         when none lives); and each meeting in the window as its kind, the two bodies, the place and its label
-        ('meeting k'). Reals and labels. Where a chronon is, is its place's point (modem.places)."""
+        ('meeting k'). Reals and labels. Where a chronon is, is its place's point (modem.screen.places)."""
         assert self.places is not None, "a modem without places has no screen"
         end = t0 + n
         hist = self.machine.bits(0, end)

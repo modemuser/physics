@@ -17,12 +17,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src", "python"))
 
-from physics import cheatsheet as C, config  # noqa: E402
-from physics.atoms import valence as AV  # noqa: E402
+from physics.observer.sheets import cheatsheet as C
+from physics import config  # noqa: E402
+from physics.observer.atoms import valence as AV  # noqa: E402
 from physics.data import nist as AM  # noqa: E402
-from physics.atoms.field import hartree_fock as HF  # noqa: E402
-from physics.modem import lens  # noqa: E402
-from physics.nuclei import chart as NC  # noqa: E402
+from physics.observer.atoms.field import hartree_fock as HF  # noqa: E402
+from physics.modem.projection import lens  # noqa: E402
+from physics.observer.nuclei import chart as NC  # noqa: E402
 from physics.data import iaea as NM  # noqa: E402
 from physics.tests.targets import expected_failure  # noqa: E402
 from site_common import SITE_SUBTITLE, SITE_TITLE  # noqa: E402
@@ -129,7 +130,7 @@ def check_iaea(site_dir: str) -> None:
 
     expected_names = {
         name for name, s in config.SETTINGS.items()
-        if any(u.startswith("nuclei.chart.") for u in s.used_by)
+        if any(u.startswith("observer.nuclei.chart.") for u in s.used_by)
     }
     by_name = {s["name"]: s for s in data["settings"]}
     assert set(by_name) == expected_names, (set(by_name), expected_names)
@@ -595,7 +596,7 @@ def check_method(site_dir: str) -> None:
     assert 'href="method.html"' in method_sec and 'href="method.html#code"' in method_sec
     for token in (
         "test_config", "test_numbers", "test_sides", "lake build", "pdg_views.py", "nuclei/chart.py",
-        "src/python/physics", "physics/sides.py", "physics/machine_sheet.py", "physics/universe.py",
+        "src/python/physics", "physics/sides.py", "physics/observer/sheets/machine_sheet.py", "physics/observer/universe.py",
         "test_established.py", "registry/data/", "src/lean/",
     ):
         assert token in txt, token
@@ -646,22 +647,22 @@ def check_scoreboard_contract(site_dir: str) -> None:
             return [
                 {"data set": "iaea", "entry": "He-4", "Z": 2, "N": 2, "group": "Z=2 (He)",
                  "measured": 28.2957, "uncertainty": 0.0001, "ours": 28.2957, "class": "input",
-                 "sigma": 0.0, "relative": 0.0, "test": "nuclei/test_chart.py::test_helium4", "unit": "MeV", "section": "nuclei"},
+                 "sigma": 0.0, "relative": 0.0, "test": "observer/nuclei/test_chart.py::test_helium4", "unit": "MeV", "section": "nuclei"},
                 {"data set": "iaea", "entry": "Fe-56", "Z": 26, "N": 30, "group": "Z=26 (Fe)",
                  "measured": 492.2595, "uncertainty": 0.002, "ours": 492.41, "class": "close",
-                 "sigma": 75.0, "relative": 0.0003, "test": "nuclei/test_chart.py::test_chart", "unit": "MeV", "section": "nuclei"},
+                 "sigma": 75.0, "relative": 0.0003, "test": "observer/nuclei/test_chart.py::test_chart", "unit": "MeV", "section": "nuclei"},
                 {"data set": "nist", "entry": "H (Z=1)", "Z": 1, "group": "Elements",
                  "measured": 13.5984, "uncertainty": 1e-11, "ours": 13.598, "class": "within error",
                  "sigma": 0.5, "relative": 3e-5, "test": "test_site_status.py::test_nist_status_matches_package", "unit": "eV", "section": "atom"},
                 {"data set": "nist", "entry": "H I n=2 (2p 1/2)", "group": "Hydrogen levels",
                  "measured": 0.25, "uncertainty": 1e-7, "ours": 0.250003, "class": "close",
-                 "sigma": 30.0, "relative": 1.2e-5, "test": "light/test_kernel.py::test_hydrogen_levels_and_lines_from_light_kernel", "unit": "B1", "section": "atom"},
+                 "sigma": 30.0, "relative": 1.2e-5, "test": "observer/light/test_kernel.py::test_hydrogen_levels_and_lines_from_light_kernel", "unit": "B1", "section": "atom"},
                 {"data set": "pdg", "entry": "m_mu/m_e", "group": "leptons",
                  "measured": 206.76828, "uncertainty": 5e-6, "ours": 206.76926, "class": "close",
-                 "sigma": 196.0, "relative": 4.7e-6, "test": "particles/test_koide_table.py::test_T3_the_lepton_mass_ratios", "unit": "", "section": "masses"},
+                 "sigma": 196.0, "relative": 4.7e-6, "test": "observer/particles/test_koide_table.py::test_T3_the_lepton_mass_ratios", "unit": "", "section": "masses"},
                 {"data set": "pdg", "entry": "m_u", "group": "quarks",
                  "measured": 2.16, "uncertainty": 0.07, "ours": None, "class": "not yet",
-                 "sigma": None, "relative": None, "test": "particles/test_colour_table.py::test_T2_the_up_quark_ratios", "unit": "MeV", "section": "masses"},
+                 "sigma": None, "relative": None, "test": "observer/particles/test_colour_table.py::test_T2_the_up_quark_ratios", "unit": "MeV", "section": "masses"},
                 {"data set": "codata", "entry": "fine-structure constant", "group": "universal",
                  "measured": 0.0072973525643, "uncertainty": 1.1e-12, "ours": 0.00729735256, "class": "input",
                  "sigma": 0.0, "relative": 0.0, "test": "test_config.py::test_put_ins_and_constants_live_in_config", "unit": "", "section": "alpha"},
@@ -670,7 +671,7 @@ def check_scoreboard_contract(site_dir: str) -> None:
                  "sigma": 1.2e8, "relative": 0.0021, "test": "test_one_text.py::test_title_file_defines_title_and_subtitle", "unit": "", "section": "nuclei"},
                 {"data set": "planck", "entry": "H0", "group": "Base LCDM",
                  "measured": 67.66, "uncertainty": 0.42, "ours": None, "class": "not yet",
-                 "sigma": None, "relative": None, "test": "spacetime/test_jacobson.py::test_einstein_from_horizons", "unit": "km/(Mpc s)", "section": "gravity"},
+                 "sigma": None, "relative": None, "test": "observer/spacetime/test_jacobson.py::test_einstein_from_horizons", "unit": "km/(Mpc s)", "section": "gravity"},
             ]
 
         @staticmethod
@@ -777,9 +778,9 @@ def _eq_num(a: object, b: object) -> bool:
 
 
 def check_scoreboard_live() -> None:
-    """Item 1: live site/status/scoreboard.json, five glances, section 1.1, and status pages match physics.scoreboard."""
+    """Item 1: live site/status/scoreboard.json, five glances, section 1.1, and status pages match physics.observer.scoreboard."""
     import build_scoreboard as bs
-    from physics import scoreboard
+    from physics.observer import scoreboard
 
     site_dir = os.path.join(ROOT, "site")
     sb = json.load(open(os.path.join(site_dir, "status", "scoreboard.json"), encoding="utf-8"))
@@ -787,7 +788,7 @@ def check_scoreboard_live() -> None:
     live_summary = scoreboard.summary()
     live_rows = list(scoreboard.table())
     idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
-    assert "Awaiting physics.scoreboard" not in idx_txt, "homepage still says Awaiting physics.scoreboard"
+    assert "Awaiting physics.observer.scoreboard" not in idx_txt, "homepage still says Awaiting physics.observer.scoreboard"
     stands_sec = idx_txt.split('id="where-it-stands"', 1)[1].split("</section>", 1)[0]
     assert ">slot<" not in stands_sec and "slot" not in re.findall(r"<span class=['\"]sb-glance-total['\"]>([^<]*)<", stands_sec), "stray slot label in glances"
 
@@ -876,7 +877,7 @@ def check_scoreboard_live() -> None:
         if not_yet > 0:
             assert "sb-bar-notyet" in card_html
 
-        # Every normalized entry equals its physics.scoreboard.table() row, unique anchors in HTML
+        # Every normalized entry equals its physics.observer.scoreboard.table() row, unique anchors in HTML
         entries = sb["datasets"][ds]["entries"]
         assert len(entries) == len(raw_ds) == exp_sum["total"]
         anchors = [e["anchor"] for e in entries]
@@ -904,12 +905,12 @@ def check_scoreboard_live() -> None:
             )
 
     # Item 1 & C.1 dataset-specific picture structures & units on live scoreboard
-    from physics.particles import pdg_views as PV
+    from physics.observer.particles import pdg_views as PV
     pv_units = {c.key: str(c.unit or "") for c in PV.COMPARISONS}
     for ds in bs.DATASETS:
         for ent in sb["datasets"][ds]["entries"]:
             fn_str = ent.get("function") or ""
-            exp_ou = pv_units.get(fn_str.split(":", 1)[1], ent["unit"]) if fn_str.startswith("physics.particles.pdg_views:") else ent["unit"]
+            exp_ou = pv_units.get(fn_str.split(":", 1)[1], ent["unit"]) if fn_str.startswith("physics.observer.particles.pdg_views:") else ent["unit"]
             assert ent.get("ours_unit") == exp_ou, (ds, ent["entry"], ent.get("ours_unit"), exp_ou)
 
     pdg_entries_by_name = {
@@ -1005,7 +1006,7 @@ def check_scoreboard_live() -> None:
 def check_nist_lamb_shift_card(site_dir: str) -> None:
     """Item B: NIST card & chart show hydrogen with the Lamb shift (deviation_summary) apart from Hartree-Fock."""
     import build_scoreboard as bs
-    from physics import scoreboard
+    from physics.observer import scoreboard
 
     sb = json.load(open(os.path.join(site_dir, "status", "scoreboard.json"), encoding="utf-8"))
     nist_obj = sb["datasets"]["nist"]

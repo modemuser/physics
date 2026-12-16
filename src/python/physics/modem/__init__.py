@@ -9,5 +9,5 @@ Four stages, each read both ways:
     lens         how an observer at depth y combines the carriers: w_d(y) = sech(y)^(2d), the fish-eye, zero modes
     dictionary   counts to measured quantities: redshift, added velocities, heat, the walk's frequency, Bell's value
 
-The observer (physics.observer) sits on the far side of the lens; physics.pipeline runs machine -> modem -> view.
+The observer (physics.observer) sits on the far side of the lens; physics.observer.pipeline runs machine -> modem -> view.
 """

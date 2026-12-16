@@ -2,8 +2,8 @@
 
     python3 tools/cheatsheet.py
 
-First resolves every cell against the suite (tests/test_cheatsheet.py), then writes sheets/cheatsheet.tex from
-physics.cheatsheet.render() and compiles it with tectonic. Prints the filled and open cells of each sheet.
+First resolves every cell against the suite (tests/observer/sheets/test_cheatsheet.py), then writes sheets/cheatsheet.tex from
+physics.observer.sheets.cheatsheet.render() and compiles it with tectonic. Prints the filled and open cells of each sheet.
 """
 from __future__ import annotations
 
@@ -14,8 +14,8 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src" / "python"))
 
-from physics import cheatsheet as C                       # noqa: E402
-from physics.tests import test_cheatsheet                 # noqa: E402
+from physics.observer.sheets import cheatsheet as C                       # noqa: E402
+from physics.tests.observer.sheets import test_cheatsheet                 # noqa: E402
 
 
 def main() -> int:

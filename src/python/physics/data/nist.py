@@ -1,6 +1,6 @@
 """NIST Atomic Spectra Database: the measured electron shells, levels and ionization energies, as data.
 
-The electron shells, measured (part 1 of three; parts 2 and 3 are atoms.on_the_net and atoms.targets): the mirror of `nucleus`. Measured tables (NIST), the atom the package can build today, and the targets.
+The electron shells, measured (part 1 of three; parts 2 and 3 are observer.atoms.on_the_net and observer.atoms.targets): the mirror of `nucleus`. Measured tables (NIST), the atom the package can build today, and the targets.
 
 Three parts, kept apart so that nothing measured leaks into what is computed:
 

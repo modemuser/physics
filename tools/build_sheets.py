@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Build site/sheets/ from physics.cheatsheet (read-only) and copy built PDFs / sheets/nist.html / sheets/hypercube.html.
+"""Build site/sheets/ from physics.observer.sheets.cheatsheet (read-only) and copy built PDFs / sheets/nist.html / sheets/hypercube.html.
 
-Never modifies physics/cheatsheet.py, tools/cheatsheet.py, sheets/nist.html, or sheets/hypercube.html (tools/hypercube.py
+Never modifies physics/observer/sheets/cheatsheet.py, tools/cheatsheet.py, sheets/nist.html, or sheets/hypercube.html (tools/hypercube.py
 writes it; the site's copy gets the site title and nav).
 """
 from __future__ import annotations
@@ -21,7 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src", "python"))
 
-from physics import cheatsheet as C  # noqa: E402
+from physics.observer.sheets import cheatsheet as C  # noqa: E402
 from site_common import (  # noqa: E402
     REPO_URL,
     SITE_BASE_URL,
@@ -292,7 +292,7 @@ def render_article_sheets_html(prefix: str = "") -> str:
 
 
 def render_condensed_sheets_html(prefix: str = "") -> str:
-    """Render 'The sheets' body for letter.html from physics.cheatsheet condensed definitions."""
+    """Render 'The sheets' body for letter.html from physics.observer.sheets.cheatsheet condensed definitions."""
     # Sheet 1: Subjects by storeys
     head_cols = "".join(f"<th>{cell_to_html(lab)}</th>" for _, lab, _ in C.CONDENSED_COLUMNS)
     rows1 = [f"<tr><th class='rowhead'>Storey</th>{head_cols}</tr>"]
@@ -392,7 +392,7 @@ def _replace_val_macro(latex: str) -> str:
 
 
 def _render_machine_table_html(storeys: tuple[int, ...], entries_by_key: dict[tuple[int, str], list[tuple[str, tuple[str, ...]]]]) -> str:
-    from physics import machine_sheet as M  # noqa: E402
+    from physics.observer.sheets import machine_sheet as M  # noqa: E402
     hdr = "".join(
         f"<th>{cell_to_html(f'$E_{{{n}}}$')}"
         + (f"<br><span class='meta-line'>{html.escape(M.NAMES[n])}</span>" if n in M.NAMES else "")
@@ -419,7 +419,7 @@ def _render_machine_table_html(storeys: tuple[int, ...], entries_by_key: dict[tu
 
 
 def _render_f4_svg() -> str:
-    from physics import rotation_sheet as R  # noqa: E402
+    from physics.observer.sheets import rotation_sheet as R  # noqa: E402
     pts = R.points()
     w, h = 420, 420
     cx, cy = w / 2.0, h / 2.0
@@ -449,7 +449,7 @@ def _render_f4_svg() -> str:
 
 
 def build_unskewed_html(pdfs: dict[str, bool]) -> str:
-    from physics import machine_sheet as M, rotation_sheet as R, views_sheet as V  # noqa: E402
+    from physics.observer.sheets import machine_sheet as M, rotation_sheet as R, views_sheet as V  # noqa: E402
 
     entries_by_key: dict[tuple[int, str], list[tuple[str, tuple[str, ...]]]] = {}
     for st, concept, txt, ptrs in M.entries():
@@ -495,7 +495,7 @@ def build_unskewed_html(pdfs: dict[str, bool]) -> str:
         f"<tbody>{inb_rows}</tbody></table></div>"
     )
 
-    # Section 3: rotation quantities and world in Planck units
+    # Section 3: rotation quantities and universe in Planck units
     q_rows = "".join(
         f"<tr><td>{html.escape(q.name)}</td><td>{html.escape(q.group)}</td>"
         f"<td><code>{html.escape(str(q.si_exp))}</code></td><td>{html.escape(q.unit or '1')}</td>"
@@ -511,7 +511,7 @@ def build_unskewed_html(pdfs: dict[str, bool]) -> str:
         f"<tr><td>{html.escape(w.name)}</td><td>{cell_to_html(w.formula)}</td>"
         f"<td class='num'><code>{w.value:.4g}</code></td>"
         f"<td>{cell_to_html(w.machine) if w.machine else '—'}</td></tr>"
-        for w in R.world()
+        for w in R.universe()
     )
     w_table = (
         "<div class='table-scroll'><table class='data'>"
@@ -547,7 +547,7 @@ def build_unskewed_html(pdfs: dict[str, bool]) -> str:
         f"<h2><span class='num'>3</span> {sw_html('sh.unskewed_s3')}</h2>",
         _render_f4_svg(),
         q_table,
-        f"<h3><span class='num'>3.1</span> {sw_html('sh.unskewed_world')}</h3>",
+        f"<h3><span class='num'>3.1</span> {sw_html('sh.unskewed_measured')}</h3>",
         w_table,
     ])
     return render_page(f"{sw('sh.unskewed_title')} — {SITE_TITLE}", body, subbar=section_line("tools", "machine-view", prefix="../"))

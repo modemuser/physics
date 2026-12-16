@@ -14,9 +14,9 @@ import subprocess
 
 import numpy as np
 
-from physics import alphabet, e8
-from physics.e8 import bracket
-from physics.machine import holons
+from physics.math import alphabet, e8
+from physics.math.e8 import bracket
+from physics.modem.screen import lattice as holons
 from physics.modem import screen
 
 HERE = pathlib.Path(__file__).resolve().parent

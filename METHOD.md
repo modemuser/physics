@@ -58,7 +58,7 @@ A put-in is a free number or a hidden choice (a sign table, an order): it is a s
 
 Every number the code uses is counted on the structure (roots, orders, the shares of a root's two sides), or put in and priced (whole, rational, real), or measured and read from its source: CODATA 2022, the PDG, NIST, the IAEA, Planck 2018, GWTC-1 and Gravity Probe B, each a data module of `physics.data`. A module reads a setting by name. A number appears at the storey that first builds it or where it meets a measurement: formulas, not lists of values. A put-in is never a Lean axiom: it is a hypothesis of each theorem that uses it, counted once in the ledger.
 
-*Held by [`test_config.py`: `test_put_ins_and_constants_live_in_config`](https://github.com/modemuser/physics/blob/main/src/python/physics/tests/test_config.py), [`test_config.py`: `test_every_put_in_has_its_price`](https://github.com/modemuser/physics/blob/main/src/python/physics/tests/test_config.py), [`test_scoreboard.py`: `test_each_measured_value_is_the_data_modules`](https://github.com/modemuser/physics/blob/main/src/python/physics/tests/test_scoreboard.py), [`test_numbers.py`: `test_no_new_bare_numbers`](https://github.com/modemuser/physics/blob/main/src/python/physics/tests/test_numbers.py), [`test_numbers.py`: `test_module_code_types_no_named_count`](https://github.com/modemuser/physics/blob/main/src/python/physics/tests/test_numbers.py).*
+*Held by [`test_config.py`: `test_put_ins_and_constants_live_in_config`](https://github.com/modemuser/physics/blob/main/src/python/physics/tests/test_config.py), [`test_config.py`: `test_every_put_in_has_its_price`](https://github.com/modemuser/physics/blob/main/src/python/physics/tests/test_config.py), [`test_scoreboard.py`: `test_each_measured_value_is_the_data_modules`](https://github.com/modemuser/physics/blob/main/src/python/physics/tests/observer/test_scoreboard.py), [`test_numbers.py`: `test_no_new_bare_numbers`](https://github.com/modemuser/physics/blob/main/src/python/physics/tests/test_numbers.py), [`test_numbers.py`: `test_module_code_types_no_named_count`](https://github.com/modemuser/physics/blob/main/src/python/physics/tests/test_numbers.py).*
 
 <a id="rule-5"></a>
 
@@ -68,7 +68,7 @@ Quick tests that pin today's code (conservation, round trips, labels against mea
 
 Guards are written with a topic's targets, in the same turn. A cell of a cheat sheet and a compared row of the scoreboard each name the test that checks them, and that test reproduces them.
 
-*Held by [`test_cheatsheet.py`: `test_every_cell_points_at_a_test_or_a_function`](https://github.com/modemuser/physics/blob/main/src/python/physics/tests/test_cheatsheet.py), [`test_scoreboard.py`: `test_each_compared_row_names_a_test_that_exists_and_its_call_reproduces_it`](https://github.com/modemuser/physics/blob/main/src/python/physics/tests/test_scoreboard.py). Not yet held by code: which guards a topic needs is decided with its targets; no check yet lists the rules of motion against their CPT tests.*
+*Held by [`test_cheatsheet.py`: `test_every_cell_points_at_a_test_or_a_function`](https://github.com/modemuser/physics/blob/main/src/python/physics/tests/observer/sheets/test_cheatsheet.py), [`test_scoreboard.py`: `test_each_compared_row_names_a_test_that_exists_and_its_call_reproduces_it`](https://github.com/modemuser/physics/blob/main/src/python/physics/tests/observer/test_scoreboard.py). Not yet held by code: which guards a topic needs is decided with its targets; no check yet lists the rules of motion against their CPT tests.*
 
 <a id="rule-6"></a>
 
@@ -160,12 +160,12 @@ contributions awaiting review).
 (`established.json`) and the book's sections (`headlines.json`); `sims/runNNNN/lab_notes.md` says for each run what was
 searched, predicted and found. `sheets/` holds the generated cheat sheets, `tools/` the site and the checks.
 
-**Where to start reading.** `physics/machine_sheet.py` builds the storeys E0 to E16 concept by concept, each from the
-functions that compute it; `physics/universe.py` runs a world end to end; `physics/tests/laws/test_established.py`
+**Where to start reading.** `physics/observer/sheets/machine_sheet.py` builds the storeys E0 to E16 concept by concept, each from the
+functions that compute it; `physics/observer/universe.py` runs a world end to end; `physics/tests/laws/test_established.py`
 is the list of what is claimed against the literature.
 
 Run one module's tests:
 
 ```
-cd src/python && python -m physics.tests.particles.test_pdg_views
+cd src/python && python -m physics.tests.observer.particles.test_pdg_views
 ```

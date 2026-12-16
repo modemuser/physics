@@ -10,7 +10,7 @@ what its receiver may read. The bus is clocked: one frame a tick, everything at 
                                     pairs are bonded (summed roots add to a root or to zero; run 2432)
     EventFrame  machine -> modem    tick t: what that meeting did (annihilate, fuse), by ids; no root crosses
 
-Places are a projection folded from TickFrames (modem.places): space is the modem's read model of the machine's log.
+Places are a projection folded from TickFrames (modem.screen.places): space is the modem's read model of the machine's log.
 """
 from __future__ import annotations
 

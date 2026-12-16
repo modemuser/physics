@@ -1,18 +1,20 @@
-"""Which side of the modem each module stands on, and which sides it may read (run 2426).
+"""Which side of the modem each module stands on, and which sides it may read (run 2426; by folder since run 2751).
 
-    math         physics.e8, physics.counts,         the diagrams, roots and lattices; the counts computed from them;
-                 physics.alphabet                    the durations and the shares; reads nothing of physics but math
-    machine      physics.machine, physics.particles  E8 ticking, and its roots' kinds (no names: run 2736)
-    modem        physics.modem, physics.stack        what stands at E9 between the counted and the measured
-    space-time   physics.spacetime                   the complement at E12; takes the tick through the modem
-    observer     physics.observer                    sees the modem's screen only
-    universe     physics.universe                    holds the machine, the modem and the observers
-    dictionary   physics.dictionary                      the observer's names on the machine's roots, in layers (run 2736):
-                                                     reads every side; the observer and the universe may read it,
-                                                     the machine and the modem never
-    application  everything else                     physics computed on top of the sides (atoms, nuclei, light,
-                                                     quantum, thermo, molecules, pipeline, labels, blanks,
-                                                     particles.masses): may read any side; no side reads it
+The package's root is split four ways, and a module's side is its top folder:
+    math         physics.math       E8, its lattice and series, the bracket, the counts, the durations, a root's kind;
+                                    reads nothing of physics but math
+    machine      physics.machine    what ticks (no names: run 2736)
+    modem        physics.modem      what stands at E9 between the counted and the measured: modulation, demodulation,
+                                    projection, the screen, the stack, the translation
+    observer     physics.observer   the observer itself (the folder's own module) sees the modem's screen only; inside
+                                    its folder space-time, the universe and the dictionary keep their own sides:
+    space-time   physics.observer.spacetime   the complement at E12; takes the tick through the modem
+    universe     physics.observer.universe    holds the machine, the modem and the observers
+    dictionary   physics.observer.dictionary  the observer's names on the machine's roots, in layers (run 2736):
+                                    reads every side; the observer and the universe may read it, the machine and the
+                                    modem never
+    application  the rest of physics.observer  physics computed on top of the sides (atoms, nuclei, light, quantum,
+                                    matter, molecules, particles, the sheets): may read any side; no side reads it
 
 config is everyone's (the settings and their prices), and so is the bus (physics.bus: the frames that cross between
 the sides; it reads nothing). A side may read the sides in ALLOWED; an application may read
@@ -25,59 +27,23 @@ import ast
 import os
 
 SIDES: dict[str, str] = {
-    "physics.e8": "math",
-    "physics.alphabet": "math",
-    "physics.counts": "math",                        # the counts of the structure, computed from E8's objects
-    "physics.units": "math",                         # the four axes, the constants as roots, exact definitions                       # the four durations and the shares: whole numbers and fractions
+    # a module's side is its top folder (run 2751); in the observer's folder space-time, the universe and the
+    # dictionary keep their own, the observer is the folder's own module, everything else is application
+    "physics.math": "math",
     "physics.machine": "machine",
-    "physics.particles": "machine",
-    "physics.dictionary": "dictionary",                  # the names, in layers (run 2736)
-    "physics.particles.copies": "application",       # reading B, the copies' frame: the observer's (run 2406)
-    "physics.particles.hadrons": "application",      # hadrons from named quarks: the dictionary's layer 2 reads it
-    "physics.particles.kinematics": "application",   # the PDG's quark and electron set beside the roots
-    "physics.particles.vertices": "application",     # the corners set beside the Standard Model's rows by name
-    "physics.particles.masses": "application",       # masses are read through the modem (modem.modulation)
-    "physics.particles.pdg_views": "application",     # the PDG comparisons read the modem, the families' phase and the nucleons
-    "physics.particles.quark_angle": "application",   # Koide angles of the measured triples, run to one scale through the modem
-    "physics.particles.composites": "application",    # hadrons as sets of roots: parts and fused sides
-    "physics.particles.hand_pairing": "application",  # the Dirac table's joined pairs fused: the lepton angle 2/9
-    "physics.particles.quark_colour": "application",  # the quark angle under the running and colour factors
-    "physics.particles.r_series": "application",      # the R ratio's QCD series and the running at three loops (run 2717)
-    "physics.particles.mixing": "application",        # the Dirac tables diagonalised: CKM and PMNS from the package
-    "physics.particles.family_ladder": "application",  # per-family invariants of place and hand; the mass law on them (run 2604)
-    "physics.modem.why_sides": "modem",               # why the families' phase reads the sides: the carriers' beat (CRY-NEW-433)
-    "physics.modem.lepton_power": "modem",            # the side sum as charges, colour and the norm: the leptons' third
-    "physics.modem.rolling_triangle": "application",  # the rolling of colour and ring; reads the families' table (mixing, family_ladder) (run 2608)
-    "physics.particles.koide_table": "application",   # the families' circulant with a diagonal: Koide's table (run 2609)
-    "physics.particles.neutrino_table": "application",  # Koide's table at the neutrinos' own pairs (ring|L0): the splitting ratio
-    "physics.scoreboard": "application",   # the five data sets against the package: reads every side
-    "physics.particles.colour_table": "application",  # Koide's table on family x colour, and the clock of two (run 2610)
-    "physics.particles.phase_pairs": "application",  # the families' phase rule read in the ticks and in the sides (CRY-NEW-433)
-    "physics.particles.angle_guesses": "application", # guesses for the quark angles from the sides, with their chance
-    "physics.particles.pmns_guesses": "application",  # neutrino mixing patterns from the structure's turns, with their chance
-    "physics.particles.mass_law_guesses": "application",  # one mass law and the Higgs guessed from the sides, with their chance
-    "physics.particles.mixing_broken": "application",  # what breaks the even ticks and the ring's mirror: the odd ticks, carriers, thirds, three corners
-    "physics.particles.pmns_turn": "application",     # the PMNS guess as a construction: TBM's lepton half forced, the 1/30 turn put in
-    "physics.particles.pmns_tick": "application",     # the 1/30 as a tick of the day: no; the cycle basis gives theta23 = pi/4, delta = +-pi/2
-    "physics.particles.anomalous_moment": "application",  # g = 2 at no corners; the one-loop moment from the photon's roots
-    "physics.thermo.surface_bits": "application",         # area, surface bits vs A/4, quantum reduced entropy, c and k_B across layers
-    "physics.quantum.singlet": "application",        # the singlet's -a.b: the event of two at a meeting, read by the Hopf square (run 2220)
-    "physics.quantum.real_vs_complex": "application",  # Renou's real-vs-complex network: 6 sqrt2 with one i for all walkers (CRY-854, CRY-857)
-    "physics.light.fock": "application",              # hydrogen on Fock's sphere: the projection, n^2 and E_1/n^2 (runs 2195, 2197, 2238)
     "physics.modem": "modem",
-    "physics.stack": "modem",                        # E9's stack of frames is the modem's level
-    "physics.spacetime": "space-time",
     "physics.observer": "observer",
-    "physics.universe": "universe",
+    "physics.observer.dictionary": "dictionary",
+    "physics.observer.spacetime": "space-time",
+    "physics.observer.universe": "universe",
     "physics.config": "settings",
     "physics.bus": "bus",
     "physics.cache": "bus",
-    # The data modules (15 Dec) keep the sides of the packages they moved out of (pdg from particles; planck, gwtc and
-    # gpb from spacetime), so the reads of them stay as they were; codata, nist, iaea are application, as before.
     "physics.data.pdg": "machine",
     "physics.data.planck": "space-time",
     "physics.data.gwtc": "space-time",
     "physics.data.gpb": "space-time",
+    "physics.observer.cosmos": "space-time",                 # moved out of its side's folder, its side kept
 }
 
 ALLOWED: dict[str, set[str]] = {
@@ -91,13 +57,12 @@ ALLOWED: dict[str, set[str]] = {
 }
 
 DEBTS: dict[tuple[str, str], str] = {
-    ("physics.e8", "physics.particles"): "Root.particle, .name, .charge: a root reads its own label",
-    ("physics.e8", "physics.machine.tick"): "Root.bits: a root reads its own day",
-    ("physics.e8.icosian", "physics.machine.tick"): "clocks_of_five compares the tick with the hub-less turn",
-    ("physics.e8.icosian", "physics.modem.screen"): "phi_matrix uses the screen's projection P5_plus",
-    ("physics.machine.holons", "physics.modem.screen"): "the holon net projects onto the screen's window",
-    ("physics.particles", "physics.dictionary"): "Particle.name and particles.of: the application modules read a root's name "
-                                             "off the machine's Particle; the names are the dictionary's (run 2736)",
+    ("physics.math.e8", "physics.machine.tick"): "Root.bits: a root reads its own day",
+    ("physics.math.e8.icosian", "physics.machine.tick"): "clocks_of_five compares the tick with the hub-less turn",
+    ("physics.math.e8.icosian", "physics.modem.screen"): "phi_matrix uses the screen's projection P5_plus",
+    ("physics.math.kind", "physics.observer.dictionary"): "Particle.name and particles.of: the application modules "
+                                                          "read a root's name off the machine's Particle; the names "
+                                                          "are the dictionary's (run 2736)",
 }
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
@@ -109,6 +74,8 @@ def side(module: str) -> str:
     for p in SIDES:
         if (module == p or module.startswith(p + ".")) and len(p) > len(best):
             best = p
+    if best == "physics.observer" and module != best:
+        return "application"           # the observer's folder: everything named and measured, built on every side
     return SIDES[best] if best else "application"
 
 

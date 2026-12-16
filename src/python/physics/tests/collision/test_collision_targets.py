@@ -3,11 +3,11 @@
 Each test states a published or measured target and calls the package where the collision's physics will live; the
 mark says what the package lacks. The modules named here do not exist yet; the names are a proposal for the work:
 
-    physics.particles.quarkonium   levels(flavour) -> {PDG id: mass in MeV}; string_tension() -> GeV^2: the
+    physics.math.kind.quarkonium   levels(flavour) -> {PDG id: mass in MeV}; string_tension() -> GeV^2: the
                                    quark-antiquark pair held by a potential that rises with separation
     physics.machine.collision      lightest_wake() -> (the woken body's particles, its mass over the proton's);
                                    charged_multiplicity(sqrt_s_gev) -> the mean number of charged bodies leaving
-    physics.particles.structure    gls(q2_gev2) -> int_0^1 F3 dx, the proton's valence structure seen by a neutrino
+    physics.math.kind.structure    gls(q2_gev2) -> int_0^1 F3 dx, the proton's valence structure seen by a neutrino
 
 The targets, each with a clean published number:
     charmonium        eta_c(1S), J/psi, chi_c0, chi_c1, chi_c2 (1P), psi(2S): the PDG's masses (data.pdg)
@@ -22,7 +22,7 @@ The targets, each with a clean published number:
 Dropped, with no clean published number: jets as whole hadrons (the free-quark searches give limits only; the PDG's
 summary table carries no value for node S027) and Bjorken scaling of F2 itself (the SLAC papers of 1969, Bloom et
 al. and Breidenbach et al., show it in figures; the GLS integral above is the number kept for the proton's inside).
-That every body the package reads is a whole turn of colour is guarded in test_plate_guards.
+That every body the package reads is a whole turn of colour is guarded in test_raster_guards.
 """
 from __future__ import annotations
 
@@ -61,46 +61,46 @@ def _pdg_within(ours: float, pdgid: str) -> bool:
 
 # ------------------------------------------------------------------------------------------------ quarkonium
 
-@expected_failure(_absent("physics.particles.quarkonium", "no potential between a quark and an antiquark, none "
+@expected_failure(_absent("physics.math.kind.quarkonium", "no potential between a quark and an antiquark, none "
                           "rising with separation, so no levels of c-cbar"))
 def test_target_the_charmonium_levels_are_the_pdgs() -> None:
     """Target (PDG, data.pdg): the package's c-cbar levels eta_c(1S), J/psi, chi_c0, chi_c1, chi_c2 (1P) and psi(2S)
     each within the PDG's error of its mass."""
-    from physics.particles import quarkonium  # type: ignore[attr-defined]
+    from physics.math.kind import quarkonium  # type: ignore[attr-defined]
     levels = quarkonium.levels("c")
     assert all(_pdg_within(levels[pid], pid) for pid in CHARMONIUM)
 
 
-@expected_failure(_absent("physics.particles.quarkonium", "no potential between a quark and an antiquark, none "
+@expected_failure(_absent("physics.math.kind.quarkonium", "no potential between a quark and an antiquark, none "
                           "rising with separation, so no levels of b-bbar"))
 def test_target_the_bottomonium_levels_are_the_pdgs() -> None:
     """Target (PDG, data.pdg): the package's b-bbar levels Upsilon(1S), (2S), (3S), chi_b0, chi_b1 and chi_b2 (1P)
     each within the PDG's error of its mass."""
-    from physics.particles import quarkonium  # type: ignore[attr-defined]
+    from physics.math.kind import quarkonium  # type: ignore[attr-defined]
     levels = quarkonium.levels("b")
     assert all(_pdg_within(levels[pid], pid) for pid in BOTTOMONIUM)
 
 
-@expected_failure(_absent("physics.particles.quarkonium", "no string tension: nothing in the package pulls a quark "
+@expected_failure(_absent("physics.math.kind.quarkonium", "no string tension: nothing in the package pulls a quark "
                           "and an antiquark harder the farther they part"))
 def test_target_the_string_tension_is_the_charmonium_fits() -> None:
     """Target (Barnes, Godfrey and Swanson 2005, data.bgs2005): the package's string tension, the slope of the
     quark-antiquark potential at large separation, lies between the two published charmonium fits, 0.1425 GeV^2 (the
     nonrelativistic model) and 0.18 GeV^2 (Godfrey-Isgur)."""
-    from physics.particles import quarkonium  # type: ignore[attr-defined]
+    from physics.math.kind import quarkonium  # type: ignore[attr-defined]
     lo, hi = sorted(bgs2005.value(k)[0] for k in ("string_tension_nr", "string_tension_gi"))
     assert lo <= quarkonium.string_tension() <= hi
 
 
 # ------------------------------------------------------------------------------------------------ the collision
 
-@expected_failure(_absent("physics.machine.collision", "the plate wakes a fused chronon only on a step back, never "
+@expected_failure(_absent("physics.machine.collision", "the raster wakes a fused chronon only on a step back, never "
                           "by energy, so no threshold and no lightest wake"))
 def test_target_the_lightest_wake_is_the_pion() -> None:
-    """Target (PDG, data.pdg): the lightest body a collision on the plate wakes is a quark and an antiquark of a
+    """Target (PDG, data.pdg): the lightest body a collision on the raster wakes is a quark and an antiquark of a
     whole turn of colour, and its mass over the proton's is the PDG's m_pi0/m_p within the error."""
     from physics.machine import collision  # type: ignore[attr-defined]
-    from physics.particles import invariants as I
+    from physics.math.kind import invariants as I
     particles, ratio = collision.lightest_wake()
     pi0, p = M.mass("S009"), M.mass("S016")
     measured = pi0.value / p.value
@@ -124,13 +124,13 @@ def test_target_the_charged_multiplicity_grows_as_the_pdgs() -> None:
 
 # ------------------------------------------------------------------------------------------------ inside the proton
 
-@expected_failure(_absent("physics.particles.structure", "no structure function: the proton is three quark roots "
+@expected_failure(_absent("physics.math.kind.structure", "no structure function: the proton is three quark roots "
                           "with no distribution in x"))
 def test_target_the_gls_integral_is_ccfrs() -> None:
     """Target (CCFR 1998, Table III, data.ccfr1998): the package's int_0^1 F3(x, Q^2) dx is the measured
     Gross-Llewellyn Smith integral in each of the six bins of Q^2 (1.26 to 12.59 GeV^2), within its statistical and
     systematic errors in quadrature."""
-    from physics.particles import structure  # type: ignore[attr-defined]
+    from physics.math.kind import structure  # type: ignore[attr-defined]
     for q2, gls, stat, syst in ccfr1998.gls():
         assert _within(structure.gls(q2), gls, math.hypot(stat, syst)), q2
 

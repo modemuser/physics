@@ -1,6 +1,6 @@
 """The machine: the tick w, its bits, its counts, the ring of nine, the latch, the turns of three and four.
 
-The four durations live in physics.alphabet (14 Dec): the tick ℵ (aleph), one step of time, one turn of the nine
+The four durations live in physics.math.alphabet (14 Dec): the tick ℵ (aleph), one step of time, one turn of the nine
 reflections; the hour ℷ (gimel) = HOUR = ℸ/3 = 10 ticks; the day ℸ (daleth) = DAY = 30 ticks, which leaves one frame
 (a holon ρ, one level of the stack); the year ℶ (beth) = YEAR = 4ℸ = 120 ticks, four frames, one on each of E12's four
 links (and the sum of E9's squared marks); what lives a year is a body δ.
@@ -27,14 +27,14 @@ import numpy as np
 from numpy.typing import NDArray
 
 from physics.cache import freeze
-from physics.e8 import CARTAN, I8, ROOTS, S, THETA, Root, act, inner, matrix_order, orbits, word
-from physics.counts import DAY, HOUR, RANK, REFLECTIONS, YEAR
+from physics.math.e8 import CARTAN, I8, ROOTS, S, THETA, Root, act, inner, matrix_order, orbits, word
+from physics.math.counts import DAY, HOUR, RANK, REFLECTIONS, YEAR
 
 STANDARD_ORDER: tuple[int, ...] = (4, 2, 3, 5, 1, 6, 7, 8, 0)
 LITERAL_ORDER: tuple[int, ...] = (8, 7, 6, 5, 4, 3, 2, 1, 0)
 # DAY (ℸ, the day: thirty ticks), YEAR (ℶ, the year: four days, a day in each of the four frames of the turn of four on
-# E8, 120 ticks; what lives a year is a body δ, the observer's period under the default link order, spacetime.durations)
-# and HOUR (ℷ, the hour, ℸ/3: ten ticks) are read from physics.counts, the alphabet's letters too.
+# E8, 120 ticks; what lives a year is a body δ, the observer's period under the default link order, observer.spacetime.durations)
+# and HOUR (ℷ, the hour, ℸ/3: ten ticks) are read from physics.math.counts, the alphabet's letters too.
 _THETA_ROW: NDArray[np.int64] = np.array(THETA, dtype=np.int64) @ CARTAN        # g = _THETA_ROW . (coordinates)
 
 

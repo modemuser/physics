@@ -11,7 +11,9 @@ import subprocess
 import tempfile
 from itertools import product
 
-from physics import cheatsheet, cube, si
+from physics.observer.sheets import cheatsheet
+from physics.math import cube
+from physics.observer import si
 
 ROOT = pathlib.Path(__file__).resolve().parents[4]
 # the public-text phrases the page must not hold, spelled in pieces so this file does not hold them either

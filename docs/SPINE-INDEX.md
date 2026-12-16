@@ -2929,7 +2929,7 @@ Claims cite: `CRY-1569`, `CRY-1631`, `CRY-2071`, `CRY-2070`, `CRY-2077`, `CRY-20
 - ▣ `CRY-NEW-6` 2026-12-11 Forward projection of candidate grids into 3D space: hexagonal V3 stays a thin slab, the 5-fold quasicrystal lifts via v_C4 into a 3D ellipt [also: one-e8-at-every-place]
 - ▣ `CRY-NEW-7` 2026-12-11 Backward pullback of hydrogen 1s and 2s onto the grids: v_C4 imprints an elliptical 2s nodal curve (ratio 1.395) and 22% m=10 quasicrystal m [also: one-e8-at-every-place]
 - ▣ `CRY-NEW-8` 2026-12-11 Exploratory 4-knob Coulomb fit on 1s and 2s with frozen predictions for 2p, 3d, and He 1s^2 across 3D v_C4 quasicrystal, 3D Pi5 A3 net, and  [also: one-e8-at-every-place]
-- ▣ `CRY-NEW-34` 2026-12-12 Free-walk zero-frequency Green kernel K = 1/(2 lambda) with physics.light charges reproduces hydrogen 1, 1/4, 1/9 and Lyman/Balmer ratios [also: body-and-light, interactions]
+- ▣ `CRY-NEW-34` 2026-12-12 Free-walk zero-frequency Green kernel K = 1/(2 lambda) with physics.observer.light charges reproduces hydrogen 1, 1/4, 1/9 and Lyman/Balmer ratios [also: body-and-light, interactions]
 - ▣ `CRY-NEW-53` 2026-12-12 Atom shapes from forward-walked densities: lithium and helium clouds
 - ▣ `CRY-NEW-108` 2026-12-12 The recoil from a coupled two-body walk: the reduced mass exact on the net
 - ▣ `CRY-NEW-430` 2026-12-15 Fock's sphere in the package: stereographic projection of momentum space sends hydrogen's momentum-space Coulomb equation to the sphere's La
@@ -3044,7 +3044,7 @@ Claims cite: `CRY-1867`, `CRY-1868`, `CRY-1872`, `CRY-1873`, `CRY-1874`, `CRY-18
 - ▣ `CRY-2052` 2026-12-10 BCS pairing with blocking in the walk's deformed Strutinsky sum: with the pseudo-continuum left out of the pairing (post hoc), the rare eart (not cited by the section)
 - ▣ `CRY-2053` 2026-12-10 Whole measured chart (2540) on the walk's deformed shells with pairing and blocking: the chart without its hand shells plus one scale on the (not cited by the section)
 - ▣ `CRY-NEW-4` 2026-12-11 From the nine-cell to the tetrahedron: Pi5 = Phi5^-1 o P_V4 collapses the five places to one vertex and carries {h, a1, a2, a3} to a regular [also: one-e8-at-every-place, null-links]
-- ▣ `CRY-NEW-37` 2026-12-12 Nucleus census under physics.light: 10 proton-like roots lit (+1), 10 neutron-like dark (0), and 120 two-member mover swaps of closed fours [also: body-and-light]
+- ▣ `CRY-NEW-37` 2026-12-12 Nucleus census under physics.observer.light: 10 proton-like roots lit (+1), 10 neutron-like dark (0), and 120 two-member mover swaps of closed fours [also: body-and-light]
 - ▣ `CRY-NEW-112` 2026-12-12 What two connected E8s exchange between nucleons: every sign of the nuclear force from the nucleon roots and the links' rank rule
 - ▣ `CRY-NEW-113` 2026-12-12 One coupling read twice: the nuclear force's repulsive core is forced, and of its strengths and ranges one ratio is left
 - ▣ `CRY-NEW-114` 2026-12-12 What arrives on the other side of the modem: a proton's and a neutron's charges are each null on E12's links, pp and nn stay null, every pn  [also: the-hinge]
@@ -3237,7 +3237,7 @@ Claims cite: `CRY-1867`, `CRY-1868`, `CRY-1872`, `CRY-1873`, `CRY-1874`, `CRY-18
 - ▣ `CRY-NEW-318` 2026-12-14 Water, relativistic view: from PDG (particles.measured) and IAEA (nuclei.measured), O-16 nuclear mass defect B_IAEA(8,8)/M_H2O_bare is ~7.5e
 - ▣ `CRY-NEW-346` 2026-12-14 Put in: the machine's gravity is the charge halved once per tick of the year, alpha_G(u) = alpha(u) 2^-ℶ with ℶ = 4 x 30 = 120 the year (mod
 - ▣ `CRY-NEW-347` 2026-12-14 The horizon is where the projection's inversion meets itself: rho -> M^2/(4 rho) swaps the smallest and the largest radius, keeps the areal 
-- ▣ `CRY-NEW-348` 2026-12-14 Planck 2018's parameters in the data (physics.spacetime.measured); a flat universe's Hubble sphere is a hole (r_s = c/H, exact); with Planck
+- ▣ `CRY-NEW-348` 2026-12-14 Planck 2018's parameters in the data (physics.observer.spacetime.measured); a flat universe's Hubble sphere is a hole (r_s = c/H, exact); with Planck
 - ▣ `CRY-NEW-351` 2026-12-14 The E series E0 to E16 in one table, the cheat sheets' first page: det of the form 1, 2, 4 and then 9 - n from E3; positive to E8, (8, 0, 1)
 - ▣ `CRY-NEW-349` 2026-12-14 The universe's count is Dirac's times a round number: N alpha_G^2 = G m_p^3 c/(2 H0 hbar^2) = 1919.80 (CODATA, Planck 2018; 1901.2 over the 
 - ▣ `CRY-NEW-352` 2026-12-14 Put in: the universe is 1920 combinations of Dirac's machine count, N alpha_G^2 = 1920 (spacetime.cosmos); against Planck 2018 Table 2 the d

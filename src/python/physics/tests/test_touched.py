@@ -232,7 +232,7 @@ def test_commit_no_tests_escape_warns_and_records_in_message() -> None:
 def test_commit_dry_run_prints_touched_tests() -> None:
     _load_tool()
     proc = subprocess.run(
-        [sys.executable, str(ROOT / "tools" / "commit.py"), "--dry-run", "test message", "src/python/physics/alphabet.py"],
+        [sys.executable, str(ROOT / "tools" / "commit.py"), "--dry-run", "test message", "src/python/physics/math/alphabet.py"],
         cwd=ROOT,
         capture_output=True,
         text=True,
@@ -240,8 +240,8 @@ def test_commit_dry_run_prints_touched_tests() -> None:
     )
     out = proc.stdout
     assert "touched tests" in out.lower(), out
-    assert "physics.tests.test_alphabet" in out, out
-    assert "physics.tests.test_turn" in out, out
+    assert "physics.tests.math.test_alphabet" in out, out
+    assert "physics.tests.math.test_turn" in out, out
 
 
 CONFIG = "src/python/physics/config.py"
@@ -268,7 +268,7 @@ def test_a_config_change_touches_the_tests_of_its_settings_only() -> None:
     assert tool.config_settings_changed(diff, root=ROOT) == {"law_bcs_reduced_pairing"}
     touched = tool.touched_for_files([CONFIG], diff_text=diff, root=ROOT)
     assert "physics.tests.test_config" in touched
-    assert "physics.tests.thermo.test_superconductivity" in touched
+    assert "physics.tests.observer.matter.thermo.test_superconductivity" in touched
     assert len(touched) < 40, len(touched)
 
 

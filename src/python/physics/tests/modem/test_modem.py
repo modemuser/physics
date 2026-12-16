@@ -7,14 +7,16 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics.particles import feynman
-from physics.modem import lens, modulation
-from physics import alphabet, si, particles
+from physics.modem.screen import feynman
+from physics.modem.projection import lens
+from physics.modem import modulation
+from physics.math import alphabet, kind as particles
+from physics.observer import si
 from physics.data import codata
-from physics.e8 import ROOTS
+from physics.math.e8 import ROOTS
 from physics.machine.tick import day_sum, rings
 from physics.tests.targets import expected_failure
-from physics.modem.reading_point import reading_point
+from physics.modem.projection.reading_point import reading_point
 
 SLOW: list[str] = []          # carrier days, observer and focus limits: 2 to 6 s, back in the default run (run 2445)
 
@@ -45,7 +47,7 @@ def test_a_carriers_brightness_is_one_integer_quadratic_form() -> None:
     """|P_d a|^2 = a^T F_d a / 30 with F_d = 30 G P_d an integer matrix (run 2445): symmetric, the four add to 30 G, the
     steady one has rank 1 (f^2 / 30); on all 240 roots it equals the norm of the built piece."""
     import numpy as np
-    from physics.e8 import CARTAN
+    from physics.math.e8 import CARTAN
     F = {d: modulation.form(d) for d in modulation.CARRIERS}
     assert all((F[d] == F[d].T).all() for d in F)
     assert (sum(F.values()) == 30 * np.array(CARTAN)).all()
@@ -146,8 +148,8 @@ def test_zero_modes_in_the_one_label_set() -> None:
     run 2310 found one zero mode with both); run 2315: that rank comes from the ring's family hops (L to L, e to e at
     another place), not from masses: the ring alone gives the e x L block nothing. With the neutral L, Lbar alone: five
     zero modes on each side (the five L without an e), which no carrier lifts."""
-    from physics import particles as P
-    from physics.e8 import INDEX
+    from physics.math import kind as P
+    from physics.math.e8 import INDEX
     ps = P.all_particles()
     S = [INDEX[p.root] for p in ps if (p.name == "L" and p.charge == -1) or p.name == "e"]
     perm = feynman.tick()
@@ -165,8 +167,8 @@ def test_zero_modes_in_the_one_label_set() -> None:
 
 def test_the_nexus_fisheye_centred_on_the_aim() -> None:
     """Run 2312: the fish-eye centred on an aim is 4 at the aim and the plain fish-eye without one."""
-    from physics.particles import masses as MS
-    from physics.modem import lens as LN
+    from physics.observer.particles import masses as MS
+    from physics.modem.projection import lens as LN
     H = MS.standing_higgs()
     assert LN.fisheye_at(H[0], 5, H[0]) == 4 and LN.fisheye_at(H[0], 5, None) == LN.fisheye(H[0], 5)
 
@@ -174,9 +176,9 @@ def test_the_nexus_fisheye_centred_on_the_aim() -> None:
 def test_the_nexus_with_the_lifted_tick() -> None:
     """Run 2313: with the tick lifted to the signs and the amplitudes it carries, aims one ring step apart give the
     same masses with signed corners, and aimed at a neutral L the two lightest electron states sit on the aimed places."""
-    from physics.e8 import INDEX
-    from physics.particles import masses as MS
-    from physics.modem import lens as LN
+    from physics.math.e8 import INDEX
+    from physics.observer.particles import masses as MS
+    from physics.modem.projection import lens as LN
     S = feynman.signed_tick(30)
     H = MS.standing_higgs()
     c = feynman.standing_amplitudes(H, 30, 6)
@@ -223,7 +225,7 @@ def test_the_screening_of_the_charge_by_pairs() -> None:
     (alpha/3pi) N_c Q^2 (2 Mercator distance - 5/3) far above it; with the leptons, the top and the hadrons' part at M_Z
     (masses and M_Z from the PDG table; the hadron part 0.0276 and alpha(0) passed in here) the coupling seen at M_Z is 1/128.956 (on-shell, quoted 128.95)"""
     import math
-    from physics.modem import screening as S
+    from physics.modem.translation import screening as S
     from physics.data import pdg as M
     gev = lambda i: si.convert(M.mass(i).value, "MeV", "GeV")          # the PDG table's MeV, in GeV
     a0 = codata.value("fine-structure constant")[0]
@@ -241,7 +243,8 @@ def _where_the_machines_coupling_is_seen() -> tuple[float, float]:
     hinge u = -1/4), on-shell at one loop: the leptons and the top screened in full (the PDG table's masses), the
     hadrons' 0.0276 at M_Z (data, passed in here) run on as free quarks u d s c b (sum N_c Q^2 = 11/3) with the PDG's
     alpha_s(M_Z). Returns (the machine's 1/alpha, the energy in GeV, the 1/alpha seen there)."""
-    from physics.modem import projection as P, screening as S
+    from physics.modem import projection as P
+    from physics.modem.translation import screening as S
     from physics.data import pdg as M
     gev = lambda i: si.convert(M.mass(i).value, "MeV", "GeV")
     a0 = codata.value("fine-structure constant")[0]
@@ -279,8 +282,8 @@ def test_the_screenings_weights_and_the_leptons_places() -> None:
     delta = 2/9 puts the charged leptons at ln(m_mu/m_e) = 5.3316, ln(m_tau/m_mu) = 2.8225 (the PDG table's masses)"""
     import math
     from fractions import Fraction
-    from physics.modem import screening as S
-    from physics.particles import pdg_views
+    from physics.modem.translation import screening as S
+    from physics.observer.particles import pdg_views
     assert set(S.charges_squared_per_family().values()) == {Fraction(16, 3)}
     L = S.lepton_places(2 / 9)
     mu_e, tau_mu = pdg_views.row("muon_electron_ratio"), pdg_views.row("tau_muon_ratio")    # the PDG comparisons
@@ -292,7 +295,7 @@ def test_the_hadrons_screening_read_backwards() -> None:
     """run 2376: the hadrons' screening at M_Z (0.0276, data, passed in here) read backwards with the quark weights
     counted on the roots (sum N_c Q^2 = 11/3): all five quarks screen from one place 307 MeV, near m_N/3 = 313 MeV (which
     screens 0.02749); with c and b at 1.5 and 4.8 GeV the light three screen from 67 MeV (m_pi/2 = 70)"""
-    from physics.modem import screening as S
+    from physics.modem.translation import screening as S
     from physics.data import pdg as M
     a0, MZ = codata.value("fine-structure constant")[0], si.convert(M.mass("S044").value, "MeV", "GeV")
     assert abs(S.place_for_screening(0.0276, MZ, 11 / 3, a0) - 0.307) < 0.001
@@ -306,7 +309,7 @@ def test_the_modems_numbers_and_their_chance() -> None:
     expression within 2e-5 of m_p/m_e (measured, passed in here) is 6 pi^5, size 5, and a random target gets a hit that
     small and close 1.7 per cent of the time; 1/alpha(0) has no hit within 1e-6"""
     import math
-    from physics.modem import numbers as N
+    from physics.modem.demodulation import numbers as N
     mp_me = codata.value("proton-electron mass ratio")[0]
     h = N.hits(mp_me, 2e-5)[0]
     assert (h.a, h.b, h.powers, h.size) == (6, 1, (5, 0, 0, 0, 0), 5) and abs(h.value - 6 * alphabet.half_turn() ** 5) < 1e-9
@@ -318,8 +321,8 @@ def test_the_proton_is_a_ball_over_the_ten_slots() -> None:
     """run 2379: (places + 1) pi^places on the ring of five is 6 pi^5 = 6! V_10, the unit ball over the C(5, 2) = 10
     slots; the ball grammar has no hit for the muon or the charged pion (measured, passed in here)"""
     import math
-    from physics.modem import numbers as N
-    from physics.nuclei import seesaws
+    from physics.modem.demodulation import numbers as N
+    from physics.observer.nuclei import seesaws
     assert len(seesaws.all_slots()) == math.comb(5, 2) == 10
     r = N.proton_electron_ratio(5)
     assert abs(r - 6 * alphabet.half_turn() ** 5) < 1e-9 and abs(r - math.factorial(6) * N.ball_volume(10)) < 1e-9
@@ -342,7 +345,7 @@ def test_the_strong_running_is_straight_on_the_mercator() -> None:
     """1/alpha_s runs by b0/(2 pi) per e-fold, b0 = 11 - 2 n_f/3 for colour 3; up and back down returns; each threshold
     bends the line by 2/(3 2 pi) per e-fold (run 2392)"""
     import math
-    from physics.modem import screening as Sc
+    from physics.modem.translation import screening as Sc
     T = alphabet.turn()
     assert abs(Sc.strong_inverse_coupling(math.e, 1.0, 5.0, [], light=0) - (5 + 11 / T)) < 1e-12
     assert abs(Sc.strong_inverse_coupling(math.e, 1.0, 5.0, []) - (5 + 9 / T)) < 1e-12   # u, d, s on
@@ -356,7 +359,7 @@ def test_CRY_NEW_322_time_of_two_holons() -> None:
     """Holds. Two holons keep one clock: they are both back after k ticks exactly when k is a multiple of
     lcm(period a, period b), the pair's period (a divisor of the day, 30), and for a bonded pair a + b = c, a root, c is
     back whenever both are, so its period divides the pair's. Opposites share a period."""
-    from physics.e8 import Root
+    from physics.math.e8 import Root
     from physics.machine import tick
     roots = [Root(r) for r in ROOTS]
     inside = set(roots)
@@ -390,14 +393,14 @@ def test_gravity_is_the_charge_halved_once_per_tick_of_the_year() -> None:
     hinge = reading_point()
     aG = P.gravitational_coupling(hinge)
     assert aG == P.fine_structure(hinge) / 2 ** P.body() == Fraction(1, 2 ** 127)
-    world_aG = (codata.value("Newtonian constant of gravitation over h-bar c")[0]
+    measured_aG = (codata.value("Newtonian constant of gravitation over h-bar c")[0]
                 * si.convert(codata.value("proton mass energy equivalent in MeV")[0], "MeV", "GeV") ** 2)
-    assert abs(world_aG / float(aG) - 1.0049) < 1e-4
+    assert abs(measured_aG / float(aG) - 1.0049) < 1e-4
     planck_over_proton = codata.value("Planck mass")[0] / codata.value("proton mass")[0]
     assert abs(float(aG) ** -0.5 / 1.3044e19 - 1) < 1e-4 and abs(planck_over_proton / 1.3012e19 - 1) < 1e-4
     ratio_machine = aG / P.fine_structure(hinge)
-    ratio_world = world_aG / codata.value("fine-structure constant")[0]
-    assert ratio_machine == Fraction(1, 2 ** 120) and abs(ratio_world / float(ratio_machine) - 1.076) < 1e-3
+    ratio_measured = measured_aG / codata.value("fine-structure constant")[0]
+    assert ratio_machine == Fraction(1, 2 ** 120) and abs(ratio_measured / float(ratio_machine) - 1.076) < 1e-3
 
 
 if __name__ == "__main__":

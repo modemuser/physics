@@ -27,7 +27,9 @@ from itertools import product
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src" / "python"))
 
-from physics import cheatsheet, cube, si      # noqa: E402
+from physics.observer.sheets import cheatsheet
+from physics.math import cube
+from physics.observer import si      # noqa: E402
 
 OUT = ROOT / "sheets" / "hypercube.html"
 AXIS_SYMBOL = {"T": "T", "L": "L", "M": "M", "Theta": "Θ"}

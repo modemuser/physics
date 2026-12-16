@@ -301,9 +301,9 @@ def test_top_modules() -> None:
         print(f"    {len(h):5d}  {rel}")
 
 
-# The counts that are named (physics.counts, 15 Dec): module code may no longer type them, nor the chronon's i.
-NAMED_COUNTS = {30: "counts.DAY", 120: "counts.YEAR", 240: "counts.ROOT_COUNT", 248: "counts.DIMENSION"}
-COUNT_HOMES = {"counts.py", "alphabet.py"}                    # where they are built; plus the ledger and the data
+# The counts that are named (physics.math.counts, 15 Dec): module code may no longer type them, nor the chronon's i.
+NAMED_COUNTS = {30: "math.counts.DAY", 120: "math.counts.YEAR", 240: "math.counts.ROOT_COUNT", 248: "math.counts.DIMENSION"}
+COUNT_HOMES = {"math/counts.py", "math/alphabet.py"}                    # where they are built; plus the ledger and the data
 
 
 def typed_counts_in_source(source: str) -> list[tuple[int, str]]:
@@ -369,7 +369,7 @@ def test_typed_counts_rule_on_examples() -> None:
 
 
 def test_module_code_types_no_named_count() -> None:
-    """Module code writes the day, the year, the roots and the dimension by name (physics.counts) and the chronon's i as
+    """Module code writes the day, the year, the roots and the dimension by name (physics.math.counts) and the chronon's i as
     alphabet.i(): no 30, 120, 240, 248 or 1j outside counts.py, alphabet.py, config.py and the data modules."""
     found = typed_counts()
     msg = [f"{rel}:{line} {text}  (write {NAMED_COUNTS.get(abs(int(complex(text).real)) if 'j' not in text else 0, 'alphabet.i()')})"

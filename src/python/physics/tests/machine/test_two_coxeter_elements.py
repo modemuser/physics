@@ -32,7 +32,7 @@ import numpy as np
 import sympy as sp
 
 from physics import config
-from physics.e8 import CARTAN, I8, ROOTS, S, THETA, act, inner, matrix_order, orbits, word
+from physics.math.e8 import CARTAN, I8, ROOTS, S, THETA, act, inner, matrix_order, orbits, word
 from physics.machine import tick
 from physics.machine.tick import DAY, STANDARD_ORDER
 
@@ -148,7 +148,7 @@ def test_b_angles_and_rings() -> None:
 def test_c_the_tick_keeps_hypercharge_and_c_keeps_nothing() -> None:
     """Hypercharge's direction in the forces' frame, h_Y = sum_i (2, 2, 2, -3, -3)_i CS5_i, is -5 b (b the day vector):
     w h_Y = h_Y. c - 1 is invertible over the whole numbers (det 1): c keeps no direction, hypercharge's least."""
-    from physics.particles import CS5
+    from physics.math.kind import CS5
     w, c = _w(), _c_prime()
     hY = sum((y * np.array(v, dtype=np.int64) for y, v in zip((2, 2, 2, -3, -3), CS5)), np.zeros(8, dtype=np.int64))
     with config.override(tick_element=NINE):

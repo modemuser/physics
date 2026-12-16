@@ -24,28 +24,28 @@ def _absent(module: str, lacks: str) -> str:
         return f"{module} does not exist: {lacks}"
 
 
-@expected_failure(_absent("physics.thermo.laws", "no derived first/second laws or fundamental thermodynamic identity from walk counting"))
+@expected_failure(_absent("physics.observer.matter.thermo.laws", "no derived first/second laws or fundamental thermodynamic identity from walk counting"))
 def test_target_H_178_thermodynamic_laws() -> None:
     """Target (Clausius 1865, doi:10.1002/andp.18652010702): first and second laws of thermodynamics from
     walk counting: Clausius entropy production delta S >= 0 for irreversible closed evolution and dE = T dS - P dV."""
-    from physics.thermo import laws  # type: ignore[attr-defined]
+    from physics.observer.matter.thermo import laws  # type: ignore[attr-defined]
     assert laws.clausius_entropy_production() >= 0
     assert laws.fundamental_identity_residual() == 0
 
 
-@expected_failure(_absent("physics.thermo.blackbody", "no dynamical Planck blackbody distribution derived from walk photon equilibrium"))
+@expected_failure(_absent("physics.observer.matter.thermo.blackbody", "no dynamical Planck blackbody distribution derived from walk photon equilibrium"))
 def test_target_H_179_planck_blackbody_spectrum() -> None:
     """Target (Planck 1901, doi:10.1002/andp.19013090310): equilibrium spectral radiance B_nu(T) with
     2 h nu^3 / c^2 / (exp(h nu / k_B T) - 1) across thermal frequencies without putting in the Boltzmann factor."""
-    from physics.thermo import blackbody  # type: ignore[attr-defined]
+    from physics.observer.matter.thermo import blackbody  # type: ignore[attr-defined]
     assert blackbody.spectral_residual(temperature_k=10.0) < 1e-6
 
 
-@expected_failure(_absent("physics.thermo.blackbody", "depends on Planck spectrum (H-179) to fix Stefan-Boltzmann and Wien displacement constants"))
+@expected_failure(_absent("physics.observer.matter.thermo.blackbody", "depends on Planck spectrum (H-179) to fix Stefan-Boltzmann and Wien displacement constants"))
 def test_target_H_180_stefan_boltzmann_wien_limits() -> None:
     """Target (Boltzmann 1884, doi:10.1002/andp.18842580616; Wien 1893): integrated flux M = sigma T^4 and
     peak frequency nu_max / T matching CODATA constants within relative uncertainty."""
-    from physics.thermo import blackbody  # type: ignore[attr-defined]
+    from physics.observer.matter.thermo import blackbody  # type: ignore[attr-defined]
     sigma_obs, _, _ = codata.value("Stefan-Boltzmann constant")
     wien_nu_obs, _, _ = codata.value("Wien frequency displacement law constant")
     sigma_pred = blackbody.stefan_boltzmann_constant()
@@ -54,28 +54,28 @@ def test_target_H_180_stefan_boltzmann_wien_limits() -> None:
     assert abs(wien_pred - wien_nu_obs) / wien_nu_obs < 1e-6
 
 
-@expected_failure(_absent("physics.thermo.landauer", "no closed heat-bath bit-erasure dynamics proving Q >= k_B T ln 2"))
+@expected_failure(_absent("physics.observer.matter.thermo.landauer", "no closed heat-bath bit-erasure dynamics proving Q >= k_B T ln 2"))
 def test_target_H_027_landauer_bound() -> None:
     """Target (Landauer 1961, doi:10.1147/rd.53.0183; Berut et al. 2012, doi:10.1038/nature10872): erasing one
     bit dissipates at least k_B T ln 2 of heat into the environment."""
-    from physics.thermo import landauer  # type: ignore[attr-defined]
+    from physics.observer.matter.thermo import landauer  # type: ignore[attr-defined]
     assert landauer.erasure_heat_per_kt(bits=1) >= math.log(2.0)
 
 
-@expected_failure(_absent("physics.thermo.statistics", "no thermal grand-canonical Bose-Einstein and Fermi-Dirac distributions from walk counting"))
+@expected_failure(_absent("physics.observer.matter.thermo.statistics", "no thermal grand-canonical Bose-Einstein and Fermi-Dirac distributions from walk counting"))
 def test_target_H_181_quantum_statistics_distributions() -> None:
     """Target (Bose 1924, doi:10.1007/BF01327326; Fermi 1926, doi:10.1007/BF01400221): Bose-Einstein and
     Fermi-Dirac mean mode occupations 1 / (exp((E - mu)/(k_B T)) -/+ 1) derived from walk multiplicity."""
-    from physics.thermo import statistics  # type: ignore[attr-defined]
+    from physics.observer.matter.thermo import statistics  # type: ignore[attr-defined]
     assert abs(statistics.bose_occupation(x=1.0) - 1.0 / (math.e - 1.0)) < 1e-9
     assert abs(statistics.fermi_occupation(x=1.0) - 1.0 / (math.e + 1.0)) < 1e-9
 
 
-@expected_failure(_absent("physics.thermo.response", "no dynamical linear-response Callen-Welton fluctuation-dissipation theorem"))
+@expected_failure(_absent("physics.observer.matter.thermo.response", "no dynamical linear-response Callen-Welton fluctuation-dissipation theorem"))
 def test_target_H_182_fluctuation_dissipation_theorem() -> None:
     """Target (Callen & Welton 1951, doi:10.1103/PhysRev.83.34): linear response dissipation Im chi(omega) is fixed
     by the equilibrium noise power spectrum S(omega) coth(hbar omega / 2 k_B T) without putting in thermal equilibrium."""
-    from physics.thermo import response  # type: ignore[attr-defined]
+    from physics.observer.matter.thermo import response  # type: ignore[attr-defined]
     assert response.fdt_residual(omega=1.0, temperature_k=1.0) < 1e-9
 
 

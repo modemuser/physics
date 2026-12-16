@@ -18,11 +18,11 @@ import os
 from collections.abc import Mapping
 from functools import lru_cache
 
-from physics import units
+from physics.math import units
 from physics.cache import freeze
 
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'registry', 'data', 'planck2018.csv')
-AU = units.AU_M                              # m, exact (IAU 2012; physics.units)
+AU = units.AU_M                              # m, exact (IAU 2012; physics.math.units)
 
 
 @lru_cache(maxsize=None)
@@ -37,7 +37,7 @@ def value(name: str) -> tuple[float, str]:
 
 
 def mpc() -> float:
-    """the megaparsec in m, from the parsec's definition (physics.units; its pi the half turn)"""
+    """the megaparsec in m, from the parsec's definition (physics.math.units; its pi the half turn)"""
     return units.mpc_m()
 
 

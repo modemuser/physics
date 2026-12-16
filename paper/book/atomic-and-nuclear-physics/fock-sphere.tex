@@ -1,15 +1,15 @@
 % Fock's sphere and hydrogen's levels (15 Dec). Unfolds the article's section 4, 'Fock's sphere and hydrogen's levels'.
-% Records: C CRY-NEW-430 (physics.light.fock); C CRY-NEW-258, CRY-NEW-259, CRY-NEW-340, CRY-NEW-341 (physics.modem.lens,
-% physics.atoms.lamb); the continuum identities CRY-1985, CRY-1989, CRY-1995 to CRY-1997, CRY-2003, CRY-2005, CRY-2079,
+% Records: C CRY-NEW-430 (physics.observer.light.fock); C CRY-NEW-258, CRY-NEW-259, CRY-NEW-340, CRY-NEW-341 (physics.modem.projection.lens,
+% physics.observer.atoms.lamb); the continuum identities CRY-1985, CRY-1989, CRY-1995 to CRY-1997, CRY-2003, CRY-2005, CRY-2079,
 % CRY-2085, CRY-2086, CRY-2089; the net's states on the sphere CRY-2077, CRY-2078, CRY-2087; levels in holons CRY-1986 to
 % CRY-1988, CRY-1990, CRY-1991, CRY-2010, CRY-2088 (moved here from first-atom.tex on 15 Dec).
-% Tests: cd src/python && python -m physics.tests.light.test_fock (6 tests);
-% python -m physics.tests.atoms.test_binding (the lens, NIST's levels, the Lamb shift; one expected failure, hydrogen's
+% Tests: cd src/python && python -m physics.tests.observer.light.test_fock (6 tests);
+% python -m physics.tests.observer.atoms.test_binding (the lens, NIST's levels, the Lamb shift; one expected failure, hydrogen's
 % ionization energy, listed in appendix B, 'The atoms').
-% How close the lens comes (15 Dec): CRY-NEW-442; physics.scoreboard.deviation_summary("NIST", HYDROGEN_LAWS,
+% How close the lens comes (15 Dec): CRY-NEW-442; physics.observer.scoreboard.deviation_summary("NIST", HYDROGEN_LAWS,
 % kinds=("H I",)); test_scoreboard::test_the_lens_gives_nists_hydrogen_levels_to_parts_in_a_million.
-% The Lamb shift of every level (15 Dec): CRY-NEW-443 (run 2703); physics.atoms.lamb (bethe_log, lamb_shift, finite_size,
-% recoil, next_order, level_shift); physics.scoreboard.deviation_summary("NIST", HYDROGEN_QED_LAWS, kinds=("H I",));
+% The Lamb shift of every level (15 Dec): CRY-NEW-443 (run 2703); physics.observer.atoms.lamb (bethe_log, lamb_shift, finite_size,
+% recoil, next_order, level_shift); physics.observer.scoreboard.deviation_summary("NIST", HYDROGEN_QED_LAWS, kinds=("H I",));
 % test_scoreboard::test_the_lamb_shift_brings_nists_hydrogen_levels_to_parts_in_ten_billion; the target
 % atoms/test_binding.py::test_target_every_hydrogen_level_is_nists_within_its_error (expected failure).
 \section{Fock's sphere and hydrogen's levels}\label{fock-sphere}

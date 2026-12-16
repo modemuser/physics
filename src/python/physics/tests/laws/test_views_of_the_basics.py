@@ -1,7 +1,7 @@
 """The basics of the big sheet in the four standard views (14 Dec): relativistic, quantum, statistical, Newtonian.
 
 Each test is the textbook form of a row in one view, tied to the machine's form of the same row: the shares of
-physics.alphabet, the clock and ruler of physics.spacetime.gravity, the laws of physics.modem.tick_laws. Every measured
+physics.math.alphabet, the clock and ruler of physics.observer.spacetime.gravity, the laws of physics.modem.modulation.tick_laws. Every measured
 number is read from physics.data.codata, data.pdg or data.planck. The alphabet rows cannot be in a standard
 view: standard physics has no tick, its laws do not change when time is rescaled by any real factor, and a tick is whole.
 
@@ -16,14 +16,14 @@ from fractions import Fraction
 import numpy as np
 
 from physics.data import codata
-from physics.alphabet import (ALEPH, BETH, DALETH, GIMEL, alpha_omega_from_u, clock, half_turn, inv_T, interval, psi, side_shares,
-                              side_shares_from_u, turn, u_from_shares)
-from physics.modem import tick_laws
-from physics.particles import pdg_views as pdg
-from physics.spacetime import gravity
+from physics.math.alphabet import (ALEPH, BETH, DALETH, GIMEL, alpha_omega_from_u, clock, half_turn, inv_T, interval,
+                                   psi, side_shares, side_shares_from_u, turn, u_from_shares)
+from physics.modem.modulation import tick_laws
+from physics.observer.particles import pdg_views as pdg
+from physics.observer.spacetime import gravity
 from physics.data import planck as cosmic
-from physics.thermo import information
-from physics.modem.reading_point import reading_point
+from physics.observer.matter.thermo import information
+from physics.modem.projection.reading_point import reading_point
 
 
 def cv(name: str) -> float:

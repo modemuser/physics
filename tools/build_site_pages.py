@@ -730,10 +730,10 @@ def build_homepage_data(root: str, site_dir: str) -> dict:
 
     # 6. Quantities with no route (pdg.json missing)
     misses_missing: list[dict] = []
-    miss_test = tests_by_spec.get("particles/test_pdg_views.py::test_what_stays_missing_says_why")
-    miss_line = miss_test["lineno"] if miss_test else _find_symbol_line(root, "src/python/physics/tests/particles/test_pdg_views.py", r"def\s+test_what_stays_missing_says_why")
-    miss_doc = (miss_test["doc"] if miss_test else "") or _module_docstring_sentence(root, "src/python/physics/particles/pdg_views.py")
-    mr_line = _find_symbol_line(root, "src/python/physics/particles/pdg_views.py", r"MISSING_REASON")
+    miss_test = tests_by_spec.get("observer/particles/test_pdg_views.py::test_what_stays_missing_says_why")
+    miss_line = miss_test["lineno"] if miss_test else _find_symbol_line(root, "src/python/physics/tests/observer/particles/test_pdg_views.py", r"def\s+test_what_stays_missing_says_why")
+    miss_doc = (miss_test["doc"] if miss_test else "") or _module_docstring_sentence(root, "src/python/physics/observer/particles/pdg_views.py")
+    mr_line = _find_symbol_line(root, "src/python/physics/observer/particles/pdg_views.py", r"MISSING_REASON")
     for m in pdg.get("missing") or []:
         misses_missing.append(_make_card(
             cid=m["pdgid"],
@@ -743,12 +743,12 @@ def build_homepage_data(root: str, site_dir: str) -> dict:
             metric_text=m.get("missing_reason") or "",
             badge=sw("home.card_no_route"),
             badge_cls="badge-warn",
-            proof_url=f"{REPO_URL}/blob/main/src/python/physics/tests/particles/test_pdg_views.py#L{miss_line}",
+            proof_url=f"{REPO_URL}/blob/main/src/python/physics/tests/observer/particles/test_pdg_views.py#L{miss_line}",
             proof_label="test_what_stays_missing_says_why",
             words_href="status/pdg.html",
             words_label=sw("home.card_pdg_status"),
-            code_url=f"{REPO_URL}/blob/main/src/python/physics/particles/pdg_views.py#L{mr_line}",
-            code_label="physics/particles/pdg_views.py",
+            code_url=f"{REPO_URL}/blob/main/src/python/physics/observer/particles/pdg_views.py#L{mr_line}",
+            code_label="physics/observer/particles/pdg_views.py",
             code_doc=miss_doc,
             is_miss=True,
         ))

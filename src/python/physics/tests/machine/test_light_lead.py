@@ -3,15 +3,15 @@
 The owner, 16 Dec: "We should remove the put-ins for the screen and see what happens. Will it just break? Do we need to
 put in one thing? ... take this light lead very seriously ... So what needs to happen to turn the red things green?"
 And (rule 22b): "Polarization riding on the W ... I call it a reading. And readings go into our code and are tested
-against the real world, against textbooks. The same energy as frequency. E = h nu is a law that we're given. It needs
+against the real chronons, against textbooks. The same energy as frequency. E = h nu is a law that we're given. It needs
 to go into the tests."
 
-Run 2725 (tests/machine/test_photon.py) found the meeting K (a, -a) -> (Z(H_a), Z(-H_a)): neutral, an involution, CPT
+Run 2725 (tests/modem/screen/test_photon.py) found the meeting K (a, -a) -> (Z(H_a), Z(-H_a)): neutral, an involution, CPT
 whole from W(E8) alone; but its lights hop as the electron would (time only), not at light's speed. Here two readings
-are code (machine.photon) and tested against the textbook laws:
+are code (modem.screen.photon) and tested against the textbook laws:
 
     (a) light = a Cartan polarisation riding on the W's move:  (a, -a) -> (L(a, +e), L(-a, -e)),  e = sign(a) (the
-        plate's own sign, machine.signs), L(H, e) = polarisation H, moving as e u2 in the tick's frame;
+        raster's own sign, modem.stack.signs), L(H, e) = polarisation H, moving as e u2 in the tick's frame;
     (b) a light's energy is its frequency: the turn the one shared i makes a tick on the light's state (E = h nu);
     (c) light as two halves far apart (BOT-092, adopted): wavelength the separation of the halves, energy its inverse;
     (d) the energy form the mathematics forces: the W(E8)-invariant form on the Cartan (the Killing form).
@@ -29,11 +29,11 @@ The targets (established; rule 22), each with its source:
    10. Free light keeps its energy in flight (Einstein 1905: E = h nu, nu fixed in vacuum), for reading (c).
 
 The knock-out (the owner's "remove the put-ins ... and see what happens"): `knocked_out(what)` removes the meeting of the
-plate ('plate': Plate._meeting and _unfuse do nothing), of the world ('world': world_meetings.meet_two meets nothing) and of the
+raster ('raster': Raster._meeting and _unfuse do nothing), of the chronons ('chronons': chronons_meetings.meet_two meets nothing) and of the
 modem ('modem': Places.step merges no two places), or all three ('all'), by patching the classes in this process; the
-package's files are not edited. `python -m physics.tests.machine.test_light_lead --knock plate physics.tests.machine.
-test_plate` runs a test module with a knock-out; test_knock_out_table (slow) runs every module that builds a plate, a
-world or the modem's places with each knock-out and compares with the same modules unpatched.
+package's files are not edited. `python -m physics.tests.machine.test_light_lead --knock raster physics.tests.machine.
+test_raster` runs a test module with a knock-out; test_knock_out_table (slow) runs every module that builds a raster, a
+chronons or the modem's places with each knock-out and compares with the same modules unpatched.
 
 Run:  PYTHONPATH=src/python python -m physics.tests.machine.test_light_lead
 """
@@ -52,14 +52,14 @@ from typing import Any, Iterator
 import numpy as np
 
 from physics import config
-from physics.counts import DAY, ROOT_COUNT
+from physics.math.counts import DAY, ROOT_COUNT
 from physics.data import pdg
-from physics.modem import meetings as M
-from physics.modem import meeting_rule as P
-from physics.machine import plate as E
+from physics.modem.screen import meetings as M
+from physics.modem.screen import meeting_rule as P
+from physics.modem.screen import raster as E
 from physics.tests.targets import expected_failure, run_module
-from physics.modem import meeting_plate as MP
-from physics.machine import photon as P0
+from physics.modem.screen import raster_meetings as MP
+from physics.modem.screen import photon as P0
 
 SLOW: list[str] = ["test_knock_out_table"]
 U2 = tuple(int(v) for v in E.R[E.U2POS])
@@ -76,14 +76,14 @@ def _lights(a: int, t: int = 0) -> tuple[Any, Any]:
 
 # ------------------------------------------------------------------------------------------------ the one rule: targets
 def _hadron(name: str) -> list[int]:
-    from physics import e8
-    from physics.particles import composites as CP
+    from physics.math import e8
+    from physics.observer.particles import composites as CP
     return [int(e8.INDEX[p.root]) for p in CP.quark_roots(name)]
 
 
 def test_target_light_is_massless_because_its_halves_meet_nothing() -> None:
     """The photon is massless (E = |p| c), and by BOT-092 because its two halves meet nothing along the way. By the one
-    rule (modem.meeting_rule.kind_of): the halves of every light the meeting makes, the W pair travelling apart, are light:
+    rule (modem.screen.meeting_rule.kind_of): the halves of every light the meeting makes, the W pair travelling apart, are light:
     sent from one place they never meet again (four periods), each travels without ticking (T = 0 a period) and moves;
     their meeting frequency, and so their rest energy h nu, is nought."""
     for a in range(ROOT_COUNT):
@@ -103,7 +103,7 @@ def test_target_one_rule_gives_light_and_bodies_of_more_than_one_mass() -> None:
     assert len(nus) > 1 and min(nus) > 0
 
 
-@expected_failure("under the free hop the proton's three quark roots (particles.composites: u, u, d) part: their drifts "
+@expected_failure("under the free hop the proton's three quark roots (observer.particles.composites: u, u, d) part: their drifts "
                   "over a period differ, so they meet only where they were sent out; by the rule the proton is not a "
                   "body (of the package's hadrons only Delta++ and Omega- keep meeting, both at nu = 1/4)")
 def test_target_de_broglie_the_proton_is_a_body_with_a_rest_frequency() -> None:
@@ -115,10 +115,10 @@ def test_target_de_broglie_the_proton_is_a_body_with_a_rest_frequency() -> None:
 @expected_failure("of the package's hadrons only Delta++ and Omega- keep meeting under the free hop, both at nu = 1/4, "
                   "against m(Omega-)/m(Delta++) = 1.36; the proton, neutron, pions, kaons and the rest part (nu = 0)")
 def test_target_de_broglie_rest_energies_of_the_hadrons_are_their_frequencies() -> None:
-    """de Broglie 1924: m c^2 = h nu with one h. The package's hadrons (particles.composites.RATIOS against the proton)
+    """de Broglie 1924: m c^2 = h nu with one h. The package's hadrons (observer.particles.composites.RATIOS against the proton)
     keep meeting at frequencies in the ratios of their PDG masses, within composites.MATCH_TOL; heavier bodies meet more
     often (lighter when they meet more rarely)."""
-    from physics.particles import composites as CP
+    from physics.observer.particles import composites as CP
     nu_p = P.meeting_frequency(_hadron('p'))
     m_p = pdg.mass(CP.HADRONS['p'][2]).value
     for name in CP.RATIOS:
@@ -158,7 +158,7 @@ def test_target_planck_lights_of_every_energy() -> None:
 
 def test_target_the_photon_is_massless_null_at_light_speed() -> None:
     """The photon is massless: E = |p| c, null, at light's speed. Every light the meeting makes moves as +-u2: |sigma| = 2
-    (the plate's fastest), with proper time nought along its path (T = links forward minus back = 0, null for E12's
+    (the raster's fastest), with proper time nought along its path (T = links forward minus back = 0, null for E12's
     form) and space moved; E/|p| is one number for every light."""
     ratios = set()
     for a in range(ROOT_COUNT):
@@ -172,7 +172,7 @@ def test_target_the_photon_is_massless_null_at_light_speed() -> None:
 
 
 @expected_failure("the polarisation is the pair's own root H_a: transverse to the move u2 only for the 63 pairs at rest "
-                  "on the plate (sigma 0); for the 56 pairs with sigma +-1 <H_a, u2> = +-1 is along the move; and the "
+                  "on the raster (sigma 0); for the 56 pairs with sigma +-1 <H_a, u2> = +-1 is along the move; and the "
                   "transverse polarisations of lights with one move span 7 directions of the Cartan, not 2")
 def test_target_two_polarisations_transverse_to_the_motion() -> None:
     """Maxwell 1865, Wigner 1939: a photon has two polarisations, both transverse to its motion. Every light's
@@ -230,7 +230,7 @@ def test_target_the_meeting_is_unitary_on_the_amplitudes() -> None:
     assert P.amplitude_rank() == ROOT_COUNT
 
 
-@expected_failure("Theta (c0 on the roots) keeps u2, so it keeps the light's move, but the plate's sign is not kept by "
+@expected_failure("Theta (c0 on the roots) keeps u2, so it keeps the light's move, but the raster's sign is not kept by "
                   "c0: sign(c0 a) != sign(a) on 148 of the 240 roots, where c0 K(a, -a) and K(c0 a, -c0 a) ride on "
                   "opposite moves; and no odd sign at all is kept by c0, which negates 8 roots (e0 among them). C holds")
 def test_target_cpt_whole() -> None:
@@ -257,7 +257,7 @@ def test_target_free_light_keeps_its_energy_in_flight_two_halves() -> None:
 
 # ------------------------------------------------------------------------------------------------ guards (rule 21)
 def test_light_speed_comes_from_the_hop_alone() -> None:
-    """The plate named +-u2 'light' (KIND, gone since run 2731); the one rule finds them without a name: of the 240 roots only +-u2
+    """The raster named +-u2 'light' (KIND, gone since run 2731); the one rule finds them without a name: of the 240 roots only +-u2
     travel without ticking (T = 0 over a period, space moved); 26 roots do not move at all over a period, the rest tick."""
     assert P0.null_movers() == sorted([E.U2POS, E.U2NEG])
     assert sum(1 for a in range(ROOT_COUNT) if not E.D60[0][a].any()) == 26
@@ -304,7 +304,7 @@ def test_the_frequencies_of_the_tick() -> None:
 
 
 def test_the_targets_do_not_see_the_sign() -> None:
-    """Reading (a) needs one sign a pair (which of the two lights rides on +u2): the plate's own, machine.signs (sgn Q, the
+    """Reading (a) needs one sign a pair (which of the two lights rides on +u2): the raster's own, modem.stack.signs (sgn Q, the
     positive system on the neutral roots). With every sign flipped the lights of every pair are the same two lights
     exchanged with their moves: the meeting at the flipped sign is the meeting followed by the exchange of the two
     moves; no target above reads which one rides on +u2."""
@@ -317,7 +317,7 @@ def test_the_targets_do_not_see_the_sign() -> None:
 
 
 def test_the_electron_lights_are_transverse() -> None:
-    """For a pair at rest on the plate (sigma 0: the electron, 63 pairs in all) the polarisation is orthogonal to the
+    """For a pair at rest on the raster (sigma 0: the electron, 63 pairs in all) the polarisation is orthogonal to the
     move: <H_a, u2> = sigma(a) = 0. The five electron roots' polarisations span 5 directions of the Cartan."""
     rest = [a for a in _pairs() if int(E.SIGMA[a]) == 0]
     assert len(rest) == 63
@@ -343,7 +343,7 @@ def test_the_sums_are_kept_and_the_meeting_is_an_involution() -> None:
 
 
 def test_the_two_halves_fly_apart() -> None:
-    """Reading (c) on the plate: u2 and -u2 sent from one pixel never meet again; each moves half a pixel a tick in the
+    """Reading (c) on the raster: u2 and -u2 sent from one pixel never meet again; each moves half a pixel a tick in the
     links' space, null (T = 0 over four ticks), so their separation grows: 0, then by one link's space part (sqrt 3 / 2
     ... read on the four links, |x|^2 grows as t^2)."""
     seps = P0.halves_separation(12)
@@ -352,7 +352,7 @@ def test_the_two_halves_fly_apart() -> None:
 
 def test_the_meeting_keeps_the_tick() -> None:
     """Reading (a) in the tick's frame: the meeting at tick t + 1 of w a is w (the meeting at tick t of a) (the move is
-    kept in the frame of tick 0, as the plate keeps its hidden roots), so it is the same at every phase."""
+    kept in the frame of tick 0, as the raster keeps its hidden roots), so it is the same at every phase."""
     for a in range(0, ROOT_COUNT, 3):
         wa = int(E.TICK_PERM[a])
         for t in (0, 5):
@@ -364,7 +364,7 @@ def test_the_meeting_keeps_the_tick() -> None:
 # ------------------------------------------------------------------------------------------------ the ledger
 def test_the_ledger_of_light_names_what_exists() -> None:
     """Every Setting the ledger names is in config, and every module it names imports; the ledger holds the meeting
-    put-ins (world_meeting, link_order, modem_placement), the plate's meeting modes and its hidden root and the light
+    put-ins (chronons_meeting, link_order, modem_placement), the raster's meeting modes and its hidden root and the light
     package; the naming 'light' on +-u2 and light's speed, retired by run 2731, are in photon.RETIRED, not the ledger."""
     names = {x.name for x in P.LEDGER}
     for x in P.LEDGER:
@@ -372,7 +372,7 @@ def test_the_ledger_of_light_names_what_exists() -> None:
             assert x.name in config.DEFAULTS, x.name
         for mod in x.read_by:
             importlib.import_module('physics.' + mod.rsplit('.', 1)[0] if mod.count('.') > 1 else 'physics.' + mod)
-    for must in ('world_meeting', 'link_order', 'modem_placement', 'alpha_em', 'plate meet', 'plate hidden root',
+    for must in ('chronons_meeting', 'link_order', 'modem_placement', 'alpha_em', 'raster meet', 'raster hidden root',
                  'light package', 'photon_screen'):
         assert must in names, must
     for gone in ("KIND 'light'", 'light speed'):
@@ -382,16 +382,16 @@ def test_the_ledger_of_light_names_what_exists() -> None:
 # ------------------------------------------------------------------------------------------------ the knock-out
 def _patch(what: str) -> list[tuple[Any, str, Any]]:
     """The patches of a knock-out, as (owner, attribute, new); applied by knocked_out, undone after."""
-    from physics.modem import places as PL, world_meetings as WM
+    from physics.modem.screen import places as PL, chronon_meetings as WM
     out: list[tuple[Any, str, Any]] = []
-    if what in ('plate', 'all'):
+    if what in ('raster', 'all'):
         def no_meeting(self: Any, log: bool = False) -> None:
             self.met = (0, 0, 0)
         def no_unfuse(self: Any) -> None:
             self.met = (0, 0, 0)
-        out += [(MP.Plate, '_meeting', no_meeting), (MP.Plate, '_unfuse', no_unfuse), (MP.BothWaysPlate, '_meeting', no_meeting)]
-    if what in ('world', 'all'):
-        out += [(WM, 'meet_two', lambda world, cs: None)]
+        out += [(MP.Raster, '_meeting', no_meeting), (MP.Raster, '_unfuse', no_unfuse), (MP.BothWaysRaster, '_meeting', no_meeting)]
+    if what in ('chronons', 'all'):
+        out += [(WM, 'meet_two', lambda chronons, cs: None)]
     if what in ('modem', 'all'):
         src = textwrap.dedent(inspect.getsource(PL.Places.step))
         assert src.count('if len(ps) < 2:') == 1
@@ -403,7 +403,7 @@ def _patch(what: str) -> list[tuple[Any, str, Any]]:
 
 @contextlib.contextmanager
 def knocked_out(what: str) -> Iterator[None]:
-    """Within the block the meeting named is removed ('plate', 'world', 'modem' or 'all'); the classes are restored after."""
+    """Within the block the meeting named is removed ('raster', 'chronons', 'modem' or 'all'); the classes are restored after."""
     patches = _patch(what)
     old = [(o, k, o.__dict__[k]) for o, k, _ in patches]
     try:
@@ -421,10 +421,10 @@ def knock_out(what: str) -> None:
         setattr(o, k, v)
 
 
-def plate_counts(meet: Any, ticks: int = 60, n: int = 600, L: int = 24) -> dict[str, int]:
-    """A gas of n chronons on an L x L plate under one meeting mode: chronons shown and hidden at the end, meetings that
+def raster_counts(meet: Any, ticks: int = 60, n: int = 600, L: int = 24) -> dict[str, int]:
+    """A gas of n chronons on an L x L raster under one meeting mode: chronons shown and hidden at the end, meetings that
     changed something (summed over the ticks), lights shown (+-u2) at the start and at the end."""
-    cls = MP.BothWaysPlate if meet in ('fuse_both', 'pass_both') else MP.Plate
+    cls = MP.BothWaysRaster if meet in ('fuse_both', 'pass_both') else MP.Raster
     p = cls(L, 'ii')
     p.add_gas(n, seed=3)
     p.meet = meet
@@ -437,24 +437,24 @@ def plate_counts(meet: Any, ticks: int = 60, n: int = 600, L: int = 24) -> dict[
     return {'shown': shown, 'hidden': n - shown, 'met': met, 'lights at start': l0, 'lights at end': MP.lights(p)}
 
 
-def test_knocked_out_the_plate_meets_nothing() -> None:
-    """With the plate's meeting knocked out, every mode ('light', 'fuse', 'pass', True) on a gas of 600 chronons for 60
+def test_knocked_out_the_raster_meets_nothing() -> None:
+    """With the raster's meeting knocked out, every mode ('light', 'fuse', 'pass', True) on a gas of 600 chronons for 60
     ticks: nothing meets, nothing is hidden, the lights shown stay those at the start (the dots-only hop)."""
     for meet in ('light', 'fuse', 'pass', True):
-        with knocked_out('plate'):
-            c = plate_counts(meet)
+        with knocked_out('raster'):
+            c = raster_counts(meet)
         assert c['met'] == 0 and c['hidden'] == 0 and c['lights at end'] == c['lights at start'], (meet, c)
-    on = plate_counts('fuse')
+    on = raster_counts('fuse')
     assert on['met'] > 0 and on['hidden'] > 0
 
 
 KNOCK_MODULES: tuple[str, ...] = (
-    "atoms.test_binding", "collision.test_plate_guards", "laws.test_edge_cases", "machine.test_arrow",
+    "observer.atoms.test_binding", "collision.test_raster_guards", "laws.test_edge_cases", "machine.test_arrow",
     "machine.test_conservation", "machine.test_cpt", "machine.test_cpt_sweep", "machine.test_hidden_choices",
-    "machine.test_loop", "machine.test_meetings", "machine.test_one_arrow", "machine.test_plate", "machine.test_reflect",
-    "machine.test_stateless", "machine.test_world", "modem.test_e12_tick", "modem.test_light", "modem.test_places",
-    "modem.test_recoil", "modem.test_seesaw", "spacetime.test_gravity", "test_universe", "thermo.test_temperature",
-    "nuclei.test_nucleus_views", "machine.test_photon",
+    "modem.modulation.test_loop", "modem.screen.test_meetings", "modem.modulation.test_one_arrow", "modem.screen.test_raster", "modem.screen.test_reflect",
+    "machine.test_stateless", "machine.test_chronon", "modem.stack.test_e12_tick", "modem.test_light", "modem.screen.test_places",
+    "modem.test_recoil", "modem.test_seesaw", "observer.spacetime.test_gravity", "test_universe", "observer.matter.thermo.test_temperature",
+    "observer.nuclei.test_nucleus_views", "modem.screen.test_photon",
 )
 
 
@@ -486,7 +486,7 @@ def marks(stdout: str) -> dict[str, str]:
     return out
 
 
-def knock_out_table(whats: tuple[str, ...] = ('plate', 'world', 'modem', 'all')) -> dict[str, dict[str, list[str]]]:
+def knock_out_table(whats: tuple[str, ...] = ('raster', 'chronons', 'modem', 'all')) -> dict[str, dict[str, list[str]]]:
     """For each knock-out, module by module: the tests that turn red (ok or xfail before, FAIL after) and those whose
     expected failure passes with the meeting removed ('reached'), as 'test: before -> after'."""
     table: dict[str, dict[str, list[str]]] = {w: {} for w in whats}
@@ -500,7 +500,7 @@ def knock_out_table(whats: tuple[str, ...] = ('plate', 'world', 'modem', 'all'))
 
 
 def test_knock_out_table() -> None:
-    """Slow (about 15 minutes): every module that builds a plate, a world or the modem's places, run with each knock-out.
+    """Slow (about 15 minutes): every module that builds a raster, a chronons or the modem's places, run with each knock-out.
     The table is printed; the test asserts only that knocking out all three meetings turns some test red (the
     meetings are load-bearing) and that each knock-out leaves some module wholly green."""
     table = knock_out_table()
@@ -511,14 +511,14 @@ def test_knock_out_table() -> None:
         assert any(not r for r in mods.values()), w
 
 def test_light_carries_a_bit_every_tick_so_its_own_clock_stands_still() -> None:
-    """Target (every textbook of relativity): along light's path no proper time passes, d tau = 0. On the plate: light's
+    """Target (every textbook of relativity): along light's path no proper time passes, d tau = 0. On the raster: light's
     own word (+-u2) has a bit on every tick, E = 0 empty ticks and Q = 30 (alpha = 0, omega = 1), so its clock
     N = alpha/omega = 0 stands still; and it is the only pair of roots with alpha = 0. (The owner's question, 16 Dec:
     light at frequency 1/2 and alpha = omega = 1/2? The halves are the place's: alpha = omega = 1/2 is a flat place,
     U = 0, where light's local speed N/psi^2 is 1, tests/laws/test_laws.py; light's own chronon sits at alpha = 0.)"""
-    from physics import alphabet
-    from physics.e8 import ROOTS
-    from physics.modem import two_pairs
+    from physics.math import alphabet
+    from physics.math.e8 import ROOTS
+    from physics.modem.demodulation import two_pairs
     for i in (E.U2POS, E.U2NEG):
         a, w = two_pairs.tick_shares(ROOTS[i])
         assert (a, w) == (F(0), F(1)), (i, a, w)
@@ -531,7 +531,7 @@ def test_light_s_halves_are_the_w_plus_and_w_minus_in_opposite_phase() -> None:
     W- (w u2 = -u2, CRY-1635), so one chronon on u2 is W+ and W- on alternate ticks, a bit on every tick; the two
     halves of light are that chronon and its partner one tick out of phase: each word is the other shifted by one
     tick, and at every tick their bits are opposite, so the pair carries charge 0 (CHARGE +-1 cancel) at every tick."""
-    from physics.modem import meetings
+    from physics.modem.screen import meetings
     up, dn = E.U2POS, E.U2NEG
     assert np.array_equal(E.R[E.TICK_PERM[up]], -E.R[up])
     w_up = np.array(meetings.word_of_vector(E.R[up]))

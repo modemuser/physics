@@ -9,14 +9,15 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics import alphabet, si
-from physics.machine import reflect as F
-from physics.machine.world import World
-from physics.modem import momentum as Mm
-from physics.modem.places import Places
+from physics.math import alphabet
+from physics.observer import si
+from physics.modem.screen import reflect as F
+from physics.machine.chronon import Chronons
+from physics.modem.translation import momentum as Mm
+from physics.modem.screen.places import Places
 from physics.tests.modem.test_light import ROOTS, _ROW, _W, energy
 from physics.tests.targets import expected_failure, run_module
-from physics.modem.reading_point import reading_point
+from physics.modem.projection.reading_point import reading_point
 
 
 def _bits(a, n):
@@ -30,7 +31,7 @@ def _bits(a, n):
 def test_the_two_sides_are_energy_and_their_difference_the_momentum_form() -> None:
     """Holds. E_even + E_odd = E (the day's squared bits), and E_even - E_odd = 2 f s2 / 30, f = sum_day g_t,
     s2 = sum_day (-1)^t g_t: the one form the tick negates (test_recoil), up to its sign, for every root."""
-    from physics.modem import momentum
+    from physics.modem.translation import momentum
     import sympy as sp
     A = momentum.tick_forms(-1)[0]
     signs = set()
@@ -129,18 +130,18 @@ def test_inertia_a_push_changes_the_lighter_ones_velocity_more() -> None:
     assert pushes > 0
 
 
-def test_the_recoil_meeting_keeps_energy_and_momentum_in_the_world() -> None:
-    """Holds. Under the world's 'recoil' meeting, pairs of chronons added at one point, 30 ticks: each meeting applied
+def test_the_recoil_meeting_keeps_energy_and_momentum_in_the_chronons() -> None:
+    """Holds. Under the chronons' 'recoil' meeting, pairs of chronons added at one point, 30 ticks: each meeting applied
     is the one hand-over that keeps both sides of the pair it met; 355 recoils and 79 reflections in this sample."""
     kinds = Counter()
     for a in ROOTS[::6]:
         for b in ROOTS[::7]:
             if b in (a, -a):
                 continue
-            m = Places(world=World(meeting="recoil"))
+            m = Places(chronons=Chronons(meeting="recoil"))
             m.add([a]); m.add([b])
             m.step(30)
-            for t, kind, ids, before in m.world.events:
+            for t, kind, ids, before in m.chronons.events:
                 kinds[kind] += 1
                 if kind in ("recoil", "reflect"):
                     assert len(F.seesaw_kept(*before)) == 1
@@ -155,7 +156,7 @@ def test_the_seesaw_is_an_edge_of_the_links_tetrahedron() -> None:
     its space part lies on the edge from corner j to corner k, at the corner itself only when one side is empty (light).
     Its place along the edge is the seesaw's u; the chronons' u = 0, +-1/5, +-1/3, +-1/19 are points in between. The
     centre, (1,1,1,1), is rest: only a chronon spread over all four corners is at rest in space."""
-    from physics.modem import links as L
+    from physics.modem.stack import links as L
     from physics.tests.modem.test_light import m2
     corners = [tuple(Fraction(x) - Fraction(1, 4) for x in L.heading(j)) for j in range(4)]
     d2 = {sum((x - y) ** 2 for x, y in zip(corners[i], corners[k])) for i in range(4) for k in range(i + 1, 4)}
@@ -210,7 +211,7 @@ def test_a_body_is_two_lights_back_to_back() -> None:
     at rest when its sides are equal, x + y = (1/2)(1, 1, 1, 1), that is y = P x. Then m2 = 3 E_e E_o. A body is two
     lights back to back on an axis x; the corners e_j and the opposite corners P e_j are such axes."""
     import sympy as sp
-    from physics.modem import links as L
+    from physics.modem.stack import links as L
     Ee, Eo = sp.symbols("E_e E_o")
     x, y = sp.symbols("x0:4"), sp.symbols("y0:4")
 
@@ -239,7 +240,7 @@ def test_the_seesaw_is_the_particles_quantum_numbers() -> None:
     3/4 for a weak doublet): e 6, u 12, ring 12, d 14, L 15, X 15, Q 19. The gauge bosons lie above it: the gluon has
     E = 20 (the formula 18), the W 30 (the formula 24). Mass m^2 = E^2 - p^2: e 36, u 144, d 196, L 216, X 200, Q 360,
     gluon 400, W 900."""
-    from physics import particles as P
+    from physics.math import kind as P
     colour = {"u": 4, "u^c": 4, "d": 4, "d^c": 4, "Q": 4, "Qbar": 4, "X": 4, "gluon": 9}      # 3 C2(SU3)
     weak = {"Q": 3, "Qbar": 3, "L": 3, "Lbar": 3, "X": 3, "W": 8}                            # 4 C2(SU2)
     above = Counter()
@@ -260,7 +261,7 @@ def test_the_charges_are_the_day_sums_and_momentum_their_cross_term() -> None:
     f = -6 Y (hypercharge is the steady wave) and their alternating sum s2 = 30 T3 (weak isospin is the wave of period
     two). The seesaw's momentum is their product, p = E_even - E_odd = f s2 / 15 = -12 Y T3, and the mass follows from
     the waves alone: E^2 - p^2 = 4 E_even E_odd with E = b_1 + 15 b_2 + 10 b_3 + 6 b_5 (b_d = |P_d a|^2)."""
-    from physics import particles as P
+    from physics.math import kind as P
     from physics.machine import tick
     from physics.modem import modulation as Mo
     for a in ROOTS:
@@ -319,8 +320,8 @@ def test_owed_G_equal_one_in_the_holons_counts() -> None:
     has a mass, m^2 = 4 E_e E_o (no side is 0), so a horizon r_s = 2 G m. The proton (sides 6, 9): m = 6 sqrt 6 =
     14.7, r_s = 12 sqrt 6 = 29.4 links; read per tick (a day's count over 30) m = sqrt6/5 and r_s = 2 sqrt6/5 = 0.98
     of a link. Two protons pull by G m^2 = 216, against the charge's alpha = 1/128: gravity 27648 times the charge.
-    Owed: in the world (CODATA 2022) two protons pull with G m_p^2/(hbar c) = 5.906e-39, 8.09e-37 of their charge
-    (that the counts give the world's ratio is the target below). A lead with no mechanism: 1/alpha_G = 2^126.993,
+    Owed: in the chronons (CODATA 2022) two protons pull with G m_p^2/(hbar c) = 5.906e-39, 8.09e-37 of their charge
+    (that the counts give the chronons' ratio is the target below). A lead with no mechanism: 1/alpha_G = 2^126.993,
     half a per cent from 2^127."""
     from physics.modem import projection
     alpha = projection.fine_structure(reading_point())
@@ -335,14 +336,14 @@ def test_owed_G_equal_one_in_the_holons_counts() -> None:
     assert (2 * 1) ** 2 * mp2 == 864 and abs(2 * mp2 ** 0.5 - 29.394) < 1e-3          # r_s^2 = 4 G^2 m^2
     assert abs(2 * (mp2 / 900) ** 0.5 - 0.9798) < 1e-4                                  # per tick
     assert Fraction(mp2) / alpha == 27648
-    # the world (CODATA 2022): two protons pull with G m_p^2/(hbar c) = 5.906e-39, their charge 1/137.036
+    # the chronons (CODATA 2022): two protons pull with G m_p^2/(hbar c) = 5.906e-39, their charge 1/137.036
     from physics.data import codata
     G_over, _, _ = codata.value("Newtonian constant of gravitation over h-bar c")              # (GeV/c^2)^-2
     m_p = si.convert(codata.value("proton mass energy equivalent in MeV")[0], "MeV", "GeV")
     alpha_G = G_over * m_p ** 2
     alpha_0 = codata.value("fine-structure constant")[0]
-    world = alpha_G / alpha_0
-    assert abs(alpha_G / 5.9062e-39 - 1) < 1e-4 and abs(world / 8.0935e-37 - 1) < 1e-3
+    chronons = alpha_G / alpha_0
+    assert abs(alpha_G / 5.9062e-39 - 1) < 1e-4 and abs(chronons / 8.0935e-37 - 1) < 1e-3
     # a lead, no mechanism: 1/alpha_G = 2^126.993
     assert abs(math.log2(1 / alpha_G) - 126.993) < 1e-3
 
@@ -380,22 +381,22 @@ def _gravity_over_charge() -> tuple[float, float, float]:
     from physics.modem import projection
     G_over, s_over, _ = codata.value("Newtonian constant of gravitation over h-bar c")
     m_p = si.convert(codata.value("proton mass energy equivalent in MeV")[0], "MeV", "GeV")
-    world = G_over * m_p ** 2 / codata.value("fine-structure constant")[0]
-    from physics.nuclei import seesaws
+    chronons = G_over * m_p ** 2 / codata.value("fine-structure constant")[0]
+    from physics.observer.nuclei import seesaws
     ev, od = F.sides(seesaws.proton(frozenset({0, 1})))                              # the proton's sides
     counts = float(Fraction(4 * ev * od) / projection.fine_structure(reading_point()))
-    return counts, world, world * s_over / G_over
+    return counts, chronons, chronons * s_over / G_over
 
 
 @expected_failure(f"with G = 1 in the holon's counts two protons pull {_gravity_over_charge()[0]:.0f} times their "
-                  f"charge, the world {_gravity_over_charge()[1]:.3e}: 10^"
+                  f"charge, the chronons {_gravity_over_charge()[1]:.3e}: 10^"
                   f"{math.log10(_gravity_over_charge()[0] / _gravity_over_charge()[1]):.1f} too strong; the counts "
-                  f"are not the world's scales")
-def test_target_gravity_over_charge_in_the_counts_is_the_worlds() -> None:
+                  f"are not the chronons' scales")
+def test_target_gravity_over_charge_in_the_counts_is_the_chronons() -> None:
     """Target (CODATA 2022): two protons' gravitational pull over their electric one from the package's counts is
     CODATA's G m_p^2/(hbar c alpha) within its standard uncertainty."""
-    counts, world, s = _gravity_over_charge()
-    assert abs(counts - world) <= s, (counts, world)
+    counts, chronons, s = _gravity_over_charge()
+    assert abs(counts - chronons) <= s, (counts, chronons)
 
 
 def main() -> int:

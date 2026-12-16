@@ -8,11 +8,11 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics import e8
-from physics.machine import reflect as F
-from physics.machine.world import World
-from physics.modem import links as L
-from physics.modem.places import Places
+from physics.math import e8
+from physics.modem.screen import reflect as F
+from physics.machine.chronon import Chronons
+from physics.modem.stack import links as L
+from physics.modem.screen.places import Places
 from physics.tests.modem.test_light import ROOTS, _ROW, _W, energy, m2
 
 
@@ -39,10 +39,10 @@ def test_four_momentum_is_kept_in_radiation() -> None:
     """Holds. Read each place's four-momentum as E (1, 1, 1, 1) for a body and 4 E d for a light (a year's energy
     move). Two opposites radiating: 2 E (1, 1, 1, 1) before, 4 E e_j + 4 E P e_j after: the same."""
     for a in ROOTS:
-        m = Places(world=World(meeting="reflect"))
+        m = Places(chronons=Chronons(meeting="reflect"))
         m.add([a]); m.add([-a])
         m.step(1)
-        if not m.world.events:
+        if not m.chronons.events:
             continue
         E = energy(a)
         after = [sum(4 * E * p.heading[k] for p in m.places) for k in range(4)]
@@ -138,7 +138,7 @@ def test_energy_is_the_clocks_diagonal_and_the_parity_momentum_their_one_cross_t
     split the ticks by parity over whole half-periods, the momentum is a multiple of A: in 't mod 4' over 60 ticks
     p = (a^T A a / 2)(1, -1, 1, -1) (test below)."""
     import sympy as sp
-    from physics.modem import momentum as Mm
+    from physics.modem.translation import momentum as Mm
     inv, anti = Mm.tick_forms(+1), Mm.tick_forms(-1)
     assert len(inv) == 5 and len(anti) == 1
     assert all(d == e for B in inv for d, e in Mm.clock_blocks(B))

@@ -2,7 +2,7 @@
 
     python3 tools/machine_sheet.py
 
-Writes sheets/machine.tex from physics.machine_sheet.render() and compiles it with tectonic. Prints the entries per
+Writes sheets/machine.tex from physics.observer.sheets.machine_sheet.render() and compiles it with tectonic. Prints the entries per
 storey and per concept, and what stays off.
 """
 from __future__ import annotations
@@ -15,7 +15,7 @@ from collections import Counter
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src" / "python"))
 
-from physics import machine_sheet as M                    # noqa: E402
+from physics.observer.sheets import machine_sheet as M                    # noqa: E402
 
 
 def main() -> int:

@@ -1,8 +1,8 @@
 % Many electrons (word pass 15 Dec; the statistical and Newtonian views of the elements and the targets of group 'The
 % atoms' added). Records: C CRY-NEW-106, CRY-NEW-116 to CRY-NEW-128, CRY-NEW-302 to CRY-NEW-306; D CRY-2000; L CRY-188.
-% Tests: cd src/python && python -m physics.tests.atoms.test_valence (one expected failure: every ground multiplicity);
-% python -m physics.tests.atoms.test_field (one expected failure: the p rows' first ionization energies);
-% python -m physics.tests.atoms.test_outliers; python -m physics.tests.atoms.test_element_views.
+% Tests: cd src/python && python -m physics.tests.observer.atoms.test_valence (one expected failure: every ground multiplicity);
+% python -m physics.tests.observer.atoms.field.test_field (one expected failure: the p rows' first ionization energies);
+% python -m physics.tests.observer.atoms.test_outliers; python -m physics.tests.observer.atoms.test_element_views.
 \section{Many electrons: the filling order builds itself, and the atom's energies follow from one Hamiltonian}\label{many-electron-atom}
 The first atom has one electron. With more than one, three things must come from somewhere: the sign of a swap of two electrons, the order in which the subshells fill, and the energies that decide where an atom leaves that order. This section takes each from the structure where it can and says plainly where it uses standard physics. Nothing in it is tuned to an atom. Two targets stay open and are failing tests: every element's ground multiplicity, and the first ionization energies of the $p$ rows (appendix~\ref{app:not-reached}, the atoms). Once the electron's laws are given, the atom has no free number: every level follows from one Hamiltonian,
 

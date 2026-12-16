@@ -15,7 +15,7 @@ import sys
 import sympy as sp
 
 from physics.modem import projection
-from physics.spacetime import kinematics as Kn
+from physics.observer.spacetime import kinematics as Kn
 from physics.tests.targets import expected_failure, run_module
 
 
@@ -27,11 +27,11 @@ def _absent(module: str, lacks: str) -> str:
         return f"{module} does not exist: {lacks}"
 
 
-@expected_failure(_absent("physics.spacetime.lorentz", "boosts are proved along one axis only; no 3+1 SO+(3,1) group or rotations on the walk's states"))
+@expected_failure(_absent("physics.observer.spacetime.lorentz", "boosts are proved along one axis only; no 3+1 SO+(3,1) group or rotations on the walk's states"))
 def test_target_H_163_full_lorentz_group() -> None:
     """Target (Einstein 1905, doi:10.1002/andp.19053221004): the full 3+1 proper orthochronous Lorentz group
     SO+(3,1) on the walk's states (rotations and non-collinear boosts composing with Wigner rotation)."""
-    from physics.spacetime import lorentz  # type: ignore[attr-defined]
+    from physics.observer.spacetime import lorentz  # type: ignore[attr-defined]
     b1 = lorentz.boost((0.3, 0.0, 0.0))
     b2 = lorentz.boost((0.0, 0.4, 0.0))
     comp = b2 @ b1
@@ -51,11 +51,11 @@ def test_target_H_164_galilean_limit() -> None:
     assert Kn.jacobi_defects(gal) == [] and Kn.centre_dim(gal) == 0
 
 
-@expected_failure(_absent("physics.spacetime.lorentz", "no 3+1 non-collinear boost composition gives Thomas precession"))
+@expected_failure(_absent("physics.observer.spacetime.lorentz", "no 3+1 non-collinear boost composition gives Thomas precession"))
 def test_target_H_165_thomas_precession() -> None:
     """Target (Nature 117, 514, 1926, doi:10.1038/117514a0): Thomas precession rate omega_T = (gamma - 1)(v x a)/v^2 from
     non-collinear boosts in SO+(3,1)."""
-    from physics.spacetime import lorentz  # type: ignore[attr-defined]
+    from physics.observer.spacetime import lorentz  # type: ignore[attr-defined]
     v = (0.6, 0.0, 0.0)
     a = (0.0, 0.1, 0.0)
     gamma = 1.0 / math.sqrt(1.0 - 0.36)

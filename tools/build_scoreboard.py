@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Scoreboard builder for 'Where it stands' on the homepage and the five dataset pages.
 
-Reads exclusively from `physics.scoreboard` (`table()` and `summary()`) plus package metadata
+Reads exclusively from `physics.observer.scoreboard` (`table()` and `summary()`) plus package metadata
 for data editions (`physics.data.codata`, `physics.data.pdg`, `physics.data.nist`,
-`physics.data.iaea`, `physics.data.planck`, `physics.si`). Never computes or fabricates physics.
+`physics.data.iaea`, `physics.data.planck`, `physics.observer.si`). Never computes or fabricates physics.
 """
 from __future__ import annotations
 
@@ -19,11 +19,11 @@ import re
 import unicodedata
 from typing import Any
 
-from physics import si
+from physics.observer import si
 from physics.data import codata
 from physics.data import nist as AM
 from physics.data import iaea as NM
-from physics.particles import pdg_views as PV
+from physics.observer.particles import pdg_views as PV
 from physics.data import pdg as PM
 from physics.data import planck as SM
 from site_common import REPO_URL
@@ -145,7 +145,7 @@ def _compute_spread(entries: list[dict[str, Any]], summary: dict[str, int]) -> d
 
 
 DATASETS: tuple[str, ...] = ("pdg", "iaea", "nist", "codata", "planck")
-HF_IONIZATION_LAW: str = "physics.atoms.field.hartree_fock.first_ionization"
+HF_IONIZATION_LAW: str = "physics.observer.atoms.field.hartree_fock.first_ionization"
 
 DATASET_META: dict[str, dict[str, str]] = {
     "pdg": {
@@ -840,7 +840,7 @@ def _normalize_row(
         used_anchors.add(anchor)
 
     fn_str = str(_val(row, "function", default="") or "")
-    if fn_str.startswith("physics.particles.pdg_views:"):
+    if fn_str.startswith("physics.observer.particles.pdg_views:"):
         ours_unit = ref.pdg_view_units.get(fn_str.split(":", 1)[1], unit)
     else:
         ours_unit = unit
@@ -929,7 +929,7 @@ def _compute_planck_budget(entries: list[dict[str, Any]]) -> dict[str, float]:
 
 
 def build_scoreboard_data(root: str, scoreboard_mod: Any = None) -> dict[str, Any]:
-    """Build JSON-serializable scoreboard payload from `physics.scoreboard` (or mark unavailable)."""
+    """Build JSON-serializable scoreboard payload from `physics.observer.scoreboard` (or mark unavailable)."""
     editions = load_editions(root)
     ed_sentence = editions_sentence(editions)
     ref = _get_ref()
@@ -937,7 +937,7 @@ def build_scoreboard_data(root: str, scoreboard_mod: Any = None) -> dict[str, An
 
     if scoreboard_mod is None:
         try:
-            from physics import scoreboard as scoreboard_mod  # type: ignore
+            from physics.observer import scoreboard as scoreboard_mod  # type: ignore
         except ImportError:
             scoreboard_mod = None
 

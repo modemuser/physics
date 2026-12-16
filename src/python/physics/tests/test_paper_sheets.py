@@ -1,6 +1,6 @@
 """The sheets in the papers (paper/OUTLINE.md, "The sheets (appendix)"; procedure, rule 15).
 
-Every level ends, after the references, with "The sheets": the cheat sheets of physics.cheatsheet, generated into
+Every level ends, after the references, with "The sheets": the cheat sheets of physics.observer.sheets.cheatsheet, generated into
 paper/sheets/*.tex by tools/paper_sheets.py, never typed. Each sheet is its own small A3 document (sheet-*.tex),
 compiled before the papers; the papers bring its pages in with pdfpages (pages-*.tex). The article (and the book)
 carry the full sheets, the letter (and the note) the condensed ones.
@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 from types import ModuleType
 
-from physics import cheatsheet as C
+from physics.observer.sheets import cheatsheet as C
 from physics.tests.targets import run_module
 
 ROOT = Path(__file__).resolve().parents[4]          # the repository (this file is src/python/physics/tests/)

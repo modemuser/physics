@@ -1,5 +1,5 @@
 % 3-gravity: the article's section 3 (15 Dec), from paper/OUTLINE.md, the letter's section 3, the records and the tests.
-% The derivations on this page are the ones the package runs: physics.spacetime.gravity, .two_bodies, .jacobson,
+% The derivations on this page are the ones the package runs: physics.observer.spacetime.gravity, .two_bodies, .jacobson,
 % .horizons, .evaporation, .higher; their chapters are tests/laws/test_laws.py and tests/spacetime/test_{two_bodies,
 % jacobson,horizons,evaporation,higher}.py. Symbols: r the isotropic radius, R = r psi^2 the areal radius, w = 1/R in the
 % orbit equation, vartheta the orbital angle (phi is the golden ratio, chi the chronon), eta the rapidity.
@@ -266,20 +266,20 @@ read off and not fixed \mk{C CRY-NEW-426}.
 \paragraph{Checks.} Schwarzschild's vacuum obeys the equation of state exactly: $R_{ab}k^ak^b = 0$ at every sample place and direction for every $M$. A ball of dust of density $\rho_0$, with Newton's excess $u = M(3 - r^2)/4$ inside in units of its radius, continued from $u = M/2r$ outside, obeys $R_{ab}k^ak^b = 8\pi\rho_0$ (with $u^a k_a = -1$ for the dust's velocity $u^a$) with no term of first order in $M$ left over \mk{C CRY-NEW-426}. Every $2\pi$ in these laws, Unruh's, Hawking's, Gibbons and Hawking's and the $8\pi = 4 \cdot 2\pi$, is the one full turn: under a change of the turn every horizon temperature moves exactly as its inverse, and no law keeps a private $2\pi$ \mk{C CRY-NEW-415}.
 
 \subsection{A compact star}\label{sec:compact-star}
-% Run 2713 (CRY-NEW-507): physics.nuclei.star; tests tests/nuclei/test_star.py (15 pass, 5 expected failures).
+% Run 2713 (CRY-NEW-507): physics.observer.matter.star; tests tests/nuclei/test_star.py (15 pass, 5 expected failures).
 % Numbers: star.white_dwarf_limit(newton=True/False), white_dwarf_radius(1.018), end_star_max(), end_star_radius(M),
 % end_star(1.4), end_star_centre(1.4), end_star_tidal(1.4), end_star_torsion(1.4), end_capture(), equilibrium(mu_e),
 % drip_mu_e(), madelung(), shear_constants(); end_of_table.end() for the last nucleus.
-% number: 1.4562974 | physics.nuclei.star:white_dwarf_limit(newton=True)["M_max"]
-% number: 1.4166 | physics.nuclei.star:white_dwarf_limit(newton=False)["M_max"]
-% number: 0.007569 | physics.nuclei.star:white_dwarf_radius(1.018)["R_sun_lattice"]
-% number: 8.94 | physics.nuclei.star:end_star_max()["M_max"]
-% number: 23.2 | physics.nuclei.star:end_star_radius(1.4)
-% number: 7175 | physics.nuclei.star:end_star_tidal(1.4)["Lambda"]
-% number: 193 | physics.nuclei.star:end_star_torsion(1.4)["f_inf"]
-% number: 200 | physics.nuclei.star:end_star_centre(1.4)["mu_e"]
-% number: 1.71 | physics.nuclei.star:end_capture()["mu_e"]
-% number: 24.3 | physics.nuclei.star:drip_mu_e()
+% number: 1.4562974 | physics.observer.matter.star:white_dwarf_limit(newton=True)["M_max"]
+% number: 1.4166 | physics.observer.matter.star:white_dwarf_limit(newton=False)["M_max"]
+% number: 0.007569 | physics.observer.matter.star:white_dwarf_radius(1.018)["R_sun_lattice"]
+% number: 8.94 | physics.observer.matter.star:end_star_max()["M_max"]
+% number: 23.2 | physics.observer.matter.star:end_star_radius(1.4)
+% number: 7175 | physics.observer.matter.star:end_star_tidal(1.4)["Lambda"]
+% number: 193 | physics.observer.matter.star:end_star_torsion(1.4)["f_inf"]
+% number: 200 | physics.observer.matter.star:end_star_centre(1.4)["mu_e"]
+% number: 1.71 | physics.observer.matter.star:end_capture()["mu_e"]
+% number: 24.3 | physics.observer.matter.star:drip_mu_e()
 
 \paragraph{The interior equation.} The Einstein tensor of the package, the one above, taken on the general static spherical metric
 \[

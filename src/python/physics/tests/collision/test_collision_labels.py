@@ -2,7 +2,7 @@
 the package's labels and coupling are right.
 
     the R ratio       R = sigma(e+e- -> hadrons)/sigma(e+e- -> mu+mu-), the established QCD series to its published
-                      orders (run 2717, particles.r_series):
+                      orders (run 2717, observer.particles.r_series):
                           R = N_c sum_q Q_q^2 [1 + a + c_2 a^2 + c_3 a^3] + (sum_q Q_q)^2 c_3^SI a^3,  a = alpha_s/pi,
                       the sums over the quarks open at the energy, against the PDG's compilation (data.pdg_r_ratio) in
                       three windows:
@@ -12,7 +12,7 @@ the package's labels and coupling are right.
                       The window edges are the PDG's masses (data.pdg); the last keeps the Z's share (of order
                       s/M_Z^2) at or below a = alpha_s/pi (the edges are run 2715's, kept so the targets' points stay
                       the same). The quark charges and the count of colours are the package's (hadrons.r_ratio);
-                      alpha_s is the package's (1/10 at M_Z, run at one loop, particles.quark_colour); charm and bottom
+                      alpha_s is the package's (1/10 at M_Z, run at one loop, observer.particles.quark_colour); charm and bottom
                       are an up-type and a down-type quark of other ring places (the charge does not depend on the place).
     the series        established (rule 22, a limit-kind test): the package's c_2, c_3 and c_3^SI are the PDG's QCD
                       review, eq. (9.9) (RPP 2024), and the totals for n_f = 4, 5 of Baikov, Chetyrkin, Kuhn and
@@ -40,10 +40,11 @@ import sys
 from collections import defaultdict
 from fractions import Fraction
 
-from physics import alphabet, particles as P
+from physics.math import alphabet, kind as P
 from physics.data import ccfr1998, pdg as M, pdg_mc as MC, pdg_r_ratio as RR
-from physics.particles import hadrons as H, invariants as I
-from physics.particles import quark_angle as K, quark_colour as QC, r_series as RS
+from physics.observer.particles import hadrons as H
+from physics.math.kind import invariants as I
+from physics.observer.particles import quark_angle as K, quark_colour as QC, r_series as RS
 from physics.tests.targets import expected_failure, run_module
 
 CHARM, BOTTOM = ("u", 1), ("d", 2)                       # an up-type and a down-type quark of other ring places
@@ -58,7 +59,7 @@ def _alpha_s(sqrt_s_gev: float) -> float:
 
 def _alpha_s_pdg(loops: int):
     """the PDG's world average alpha_s(M_Z) (data.pdg.review), run from the Z mass at the given loops of the
-    established running (particles.r_series.alpha_s, the package's thresholds)"""
+    established running (observer.particles.r_series.alpha_s, the package's thresholds)"""
     anchor = (M.mass("S044").value, M.review("alpha_s_mz").value)
     return lambda sqrt_s_gev: RS.alpha_s(sqrt_s_gev * MEV_PER_GEV, anchor, QC.thresholds(), loops)
 
@@ -77,7 +78,7 @@ def windows() -> dict[str, tuple[float, float, tuple[H.Flavour, ...]]]:
 
 
 def r_package(sqrt_s: float, flavours: tuple[H.Flavour, ...], order: int = RS.ORDER, alpha=_alpha_s) -> float:
-    """the established series to `order` (particles.r_series.r_ratio), the package's labels and, unless another
+    """the established series to `order` (observer.particles.r_series.r_ratio), the package's labels and, unless another
     coupling is passed, the package's alpha_s"""
     return RS.r_ratio(flavours, alpha(sqrt_s) / alphabet.half_turn(), order)
 
@@ -253,7 +254,7 @@ def _test_the_window_with_the_pdgs_alpha_s(name: str) -> None:
                   "within one standard error either; KEDR alone is reached, the excess is the BES points of 1999 to 2001")
 def test_the_r_ratio_below_charm_with_the_pdgs_alpha_s_is_the_pdgs() -> None:
     """Established physics against the measurement (rule 22, run 2717): below the J/psi, with the PDG's alpha_s(M_Z)
-    (data.pdg.review) run at three loops (particles.r_series.alpha_s) and the series to a^3 over u, d, s, R lies
+    (data.pdg.review) run at three loops (observer.particles.r_series.alpha_s) and the series to a^3 over u, d, s, R lies
     within one standard error of the PDG's compilation. It pins the windows' method: where established QCD with the
     measured coupling reaches the data, a window the package misses points at the package's coupling."""
     _test_the_window_with_the_pdgs_alpha_s("below charm")

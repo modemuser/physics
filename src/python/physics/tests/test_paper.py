@@ -10,16 +10,16 @@ from typing import Any
 
 import numpy as np
 
-from physics import alphabet
+from physics.math import alphabet
 from physics.modem import translation
-from physics import e8
-from physics.stack import frame
-from physics.spacetime import gravity
+from physics.math import e8
+from physics.modem.stack import frame
+from physics.observer.spacetime import gravity
 from physics.modem import projection
-from physics import spacetime
+from physics.observer import spacetime
 from physics.machine import tick
-from physics.particles import all_particles, particle
-from physics.blanks import list_blanks
+from physics.math.kind import all_particles, particle
+from physics.observer.blanks import list_blanks
 from physics.tests.targets import expected_failure
 
 ROOTS = e8.ROOTS
@@ -284,7 +284,7 @@ def test_a_ladder_frame_and_frames_added_have_interval_minus_three_quarters_t_sq
 
 
 def _electron_pairs() -> list[tuple]:
-    from physics.particles import chain
+    from physics.modem.screen import chain
     return [(eL, ec) for _, eL, ec in chain.electrons()]
 
 
@@ -294,7 +294,7 @@ def test_meetings_of_the_electrons_left_and_right_over_frames_CRY_NEW_60_61():
     D2, the right on the neighbouring holon across one of the ten ring links: with the link fixed a link carries 0, 6
     or 12 meetings; with the link turning each pair meets across exactly two links, 18 ticks each. D3, frames as the
     levels of E9's stack: the left drifts, and every frame holds m / |f| = 6 meetings, so k frames hold 6 k."""
-    from physics.stack import bodies as B
+    from physics.modem.stack import bodies as B
     pairs = _electron_pairs()
     assert len(pairs) == 50
     assert all(B.m(a, c) == 18 and B.d1_counts(a, c, "both")[0] == 18 for a, c in pairs)
@@ -317,7 +317,7 @@ def test_the_lepton_mass_gaps_come_from_meetings_over_frames_CRY_NEW_60():
     ln lambda_12 (multiplicative) for k = 1, 2, 3 frames: some left-right pair under some definition of a body over
     frames gives both gaps within half a tick."""
     from physics.data import pdg
-    from physics.stack import bodies as B
+    from physics.modem.stack import bodies as B
     m_e, m_mu, m_tau = (pdg.mass(i).value for i in ("S003", "S004", "S035"))
     gaps = (math.log(m_mu / m_e) / math.log(B.LAMBDA12), math.log(m_tau / m_mu) / math.log(B.LAMBDA12))
     rows = []
@@ -408,7 +408,7 @@ def test_paper_level_is_one_tick_off_the_stack_action_inside_a_day():
 def test_blanks_are_all_functions_that_raise():
     bl = list_blanks()
     assert len(bl) >= 61
-    from physics import blanks
+    from physics.observer import blanks
     for k, _t in bl:
         try:
             getattr(blanks, "blank_" + k.replace(".", "_"))()
@@ -585,7 +585,7 @@ def test_one_e8_and_four_light_and_body():
     and all four alike is the observer's time, -12 (four E8s at the place). Two readings of one complement."""
     from itertools import product
     from fractions import Fraction
-    from .. import spacetime as S
+    from physics.observer import spacetime as S
     E9 = [[Fraction(x) for x in row] for row in S.cartan(9)]
     for m in S.link_stacks(12):
         order = list(range(1, 9)) + [0]

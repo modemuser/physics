@@ -17,8 +17,8 @@ The table (`mirror_table`) is built from these checks: row x (C, P, T, CP, CT, P
 (no such map: a dissipative rule has no reversal), with its measure. Every cell's test is the row's guard or its CPT
 target (`cell_test`).
 
-What is NOT a rule of motion: physics.markov.step (an index on the Markov ladder). Dissipative (no reversal, a fact):
-the thread at real z and the walkers of atoms.walkers (imaginary time); their T is detailed balance of the hop.
+What is NOT a rule of motion: physics.math.markov.step (an index on the Markov ladder). Dissipative (no reversal, a fact):
+the thread at real z and the walkers of observer.atoms.walkers (imaginary time); their T is detailed balance of the hop.
 
 Run:  PYTHONPATH=src/python python src/python/physics/tests/machine/test_cpt_sweep.py
 """
@@ -31,13 +31,17 @@ from typing import Any, Callable, Sequence
 
 import numpy as np
 
-from physics import e8, pipeline as PL
-from physics.atoms import on_the_net
-from physics.e8 import Root
-from physics.machine import holons as H, loop as Lp, plate as E, tick, world as Wd
-from physics.modem import holon_meetings as HM, links as Lk, places as Pl, world_meetings as WM
-from physics.quantum import gravity_entangles as GE, thread as th, walk as QW
-from physics.spacetime import net as NT
+from physics.math import e8
+from physics.observer import pipeline as PL
+from physics.observer.atoms import on_the_net
+from physics.math.e8 import Root
+from physics.modem.screen import lattice as H, raster as E
+from physics.modem.modulation import loop as Lp
+from physics.machine import tick, chronon as Wd
+from physics.modem.screen import lattice_meetings as HM, places as Pl, chronon_meetings as WM
+from physics.modem.stack import links as Lk
+from physics.observer.quantum import gravity_entangles as GE, thread as th, walk as QW
+from physics.observer.spacetime import net as NT
 from physics.tests.targets import expected_failure, run_module
 
 OPS = ("C", "P", "T", "CP", "CT", "PT", "CPT")
@@ -113,10 +117,10 @@ def _multiset_share(a: Sequence[Any], b: Sequence[Any]) -> float:
 
 
 # ---- C, P and the reversal of E12's tick with the modem's places (run 2720) ------------------------------------------
-# The state needs the world's roots and the modem's places together: the modem may not read a root
-# (tests/modem/test_places::test_places_read_the_world_only_through_the_bus), so the view across both lives here.
+# The state needs the chronons' roots and the modem's places together: the modem may not read a root
+# (tests/modem/test_places::test_places_read_the_chronons_only_through_the_bus), so the view across both lives here.
 # A snapshot is the live places: (the roots of their living chronons, the point c, the heading), roots as they are now.
-# `rebuild` starts a fresh world at tick 0 from it; with a run of a whole number of periods of the link order, tick 0
+# `rebuild` starts a fresh chronons at tick 0 from it; with a run of a whole number of periods of the link order, tick 0
 # and tick n lay bits on the same links.
 
 Snapshot = tuple[tuple[tuple[tuple[int, ...], ...], tuple, tuple | None], ...]
@@ -126,14 +130,14 @@ def snapshot(pl: Pl.Places) -> Snapshot:
     """The live places, sorted: (roots now, point, heading)."""
     out = []
     for p in pl.live:
-        roots = tuple(sorted(tuple(int(v) for v in pl.world.chronons[i].root) for i in pl.alive(p)))
+        roots = tuple(sorted(tuple(int(v) for v in pl.chronons.chronons[i].root) for i in pl.alive(p)))
         out.append((roots, tuple(p.c), p.heading))
     return tuple(sorted(out, key=repr))
 
 
 def rebuild(snap: Snapshot, meeting: str = "annihilate", links: str = Lk.DEFAULT) -> Pl.Places:
-    """A fresh world at tick 0 holding the snapshot's places (each place one body, its roots as given)."""
-    pl = Pl.Places(Wd.World(meeting=meeting), links=links)
+    """A fresh chronons at tick 0 holding the snapshot's places (each place one body, its roots as given)."""
+    pl = Pl.Places(Wd.Chronons(meeting=meeting), links=links)
     for roots, c, heading in snap:
         pl.add(roots, at=c, heading=heading)
     return pl
@@ -145,7 +149,7 @@ def conjugate(snap: Snapshot) -> Snapshot:
 
 
 def invert(snap: Snapshot) -> Snapshot:
-    """P: every place through the centre, c -> -c (on the four links, as the plate's P); roots and headings kept (a
+    """P: every place through the centre, c -> -c (on the four links, as the raster's P); roots and headings kept (a
     heading is the rule's direction, as e_j is a body's)."""
     return tuple(sorted(((roots, tuple(-x for x in c), h) for roots, c, h in snap), key=repr))
 
@@ -172,7 +176,7 @@ def reverse(snap: Snapshot, c: Any, sign: int = 1, links: str = Lk.DEFAULT) -> S
 
 @lru_cache(maxsize=None)
 def row_tick() -> dict[str, Cell]:
-    """The bare tick (machine.loop.Roots: alpha -> w alpha, no place). C: alpha -> -alpha; P: none of its own (no
+    """The bare tick (modem.modulation.loop.Roots: alpha -> w alpha, no place). C: alpha -> -alpha; P: none of its own (no
     place), the identity; T: each of the sixty inverters c (c w c = w^-1)."""
     def run(s: tuple[Root, ...], n: int) -> tuple[Root, ...]:
         r = Lp.Roots(s)
@@ -209,8 +213,8 @@ def row_pipeline() -> dict[str, Cell]:
 
 
 def _meet(kind: str) -> Callable[[tuple[Any, ...]], tuple[Any, ...]]:
-    """The world's meeting rule as a map on a pair (a, b, a dead, b dead): the meeting at the tick's boundary."""
-    w = Wd.World(meeting=kind)
+    """The chronons' meeting rule as a map on a pair (a, b, a dead, b dead): the meeting at the tick's boundary."""
+    w = Wd.Chronons(meeting=kind)
 
     def m(s: tuple[Any, ...]) -> tuple[Any, ...]:
         a, b, da, db = s
@@ -233,10 +237,10 @@ def _pairs(n: int = 1500, seed: int = 11) -> list[tuple[Any, ...]]:
 
 
 @lru_cache(maxsize=None)
-def row_world(kind: str) -> dict[str, Cell]:
-    """The world's meeting (machine.world, 'reflect', 'recoil', 'annihilate', 'fuse') as a map M on the pair; the
-    meeting sits at the tick's boundary, so its reversal is M X M = X. C: both roots negated; P: the world keeps no
-    place (modem.places has them), the identity; T: +-c0 on both (the only inverters that meet the hop, 2718).
+def row_chronons(kind: str) -> dict[str, Cell]:
+    """The chronons' meeting (machine.chronon, 'reflect', 'recoil', 'annihilate', 'fuse') as a map M on the pair; the
+    meeting sits at the tick's boundary, so its reversal is M X M = X. C: both roots negated; P: the chronons keeps no
+    place (modem.screen.places has them), the identity; T: +-c0 on both (the only inverters that meet the hop, 2718).
     Measure: the share of the sampled pairs on which the check fails."""
     M = _meet(kind)
     states = _pairs()
@@ -269,8 +273,8 @@ def _gas_free() -> tuple[tuple[Any, ...], ...]:
 
 
 def _gas_meeting() -> tuple[tuple[Any, ...], ...]:
-    """Three opposite pairs placed to meet at tick 7 (as test_world), and two free chronons."""
-    wd = Wd.World()
+    """Three opposite pairs placed to meet at tick 7 (as test_chronons), and two free chronons."""
+    wd = Wd.Chronons()
     out = []
     for k, a in enumerate((ROOTS[5], ROOTS[77], ROOTS[150])):
         d = [0, 0, 0, 0]
@@ -284,9 +288,9 @@ def _gas_meeting() -> tuple[tuple[Any, ...], ...]:
 
 @lru_cache(maxsize=None)
 def row_places(kind: str) -> dict[str, Cell]:
-    """E12's tick with the modem's places (modem.places on machine.world; links 'forward then mirror'), n = 16 ticks
+    """E12's tick with the modem's places (modem.screen.places on machine.chronon; links 'forward then mirror'), n = 16 ticks
     (the link order's period divides it). C: every root negated; P: every place through the centre, c -> -c (the
-    plate's P; the modem's own parity J/2 - I is no map of a body's hop, test_the_modems_parity_is_no_map_of_a_hop);
+    raster's P; the modem's own parity J/2 - I is no map of a body's hop, test_the_modems_parity_is_no_map_of_a_hop);
     T: reverse (below) with each of the sixty inverters and either sign (places mirrored by the reversed link order).
     'free': ten chronons far apart (no meeting); 'annihilate' and 'reflect': three opposite pairs that meet."""
     meeting = {"free": "annihilate", "annihilate": "annihilate", "reflect": "reflect"}[kind]
@@ -319,12 +323,12 @@ def _holon_gas(seed: int) -> tuple[tuple[tuple[int, ...], ...], tuple[Root, ...]
 
 @lru_cache(maxsize=None)
 def row_holons(rule: str, meet: str | None) -> dict[str, Cell]:
-    """The holon net (modem.holon_meetings.HolonNet): a chronon at holon x crosses its edge, x -> x + k alpha, and turns,
+    """The screen (modem.screen.lattice_meetings.Holons): a chronon at holon x crosses its edge, x -> x + k alpha, and turns,
     alpha -> w alpha, k by the rule ('bit', 'signed', 'every'); then the meetings ('reflect', 'pass'). C: every root
     negated; P: every holon through the centre, x -> -x; T: HM.reverse_state with each inverter c and sign s: the
     meeting of the boundary, then (x, alpha) -> (s c w x, c alpha)."""
     def run(s: tuple[Any, ...], n: int) -> tuple[Any, ...]:
-        net = HM.HolonNet(s[1], s[0], rule=rule, meet=meet)
+        net = HM.Holons(s[1], s[0], rule=rule, meet=meet)
         net.step(n)
         return (tuple(net.x), tuple(Root(r) for r in net.roots))
 
@@ -348,7 +352,7 @@ def _thread_psi() -> Any:
 
 @lru_cache(maxsize=None)
 def row_thread(reading: str) -> dict[str, Cell]:
-    """The thread (quantum.thread), one step U(z) = exp(-z H) on the four links' net (L = 12, Coulomb). 'observer':
+    """The thread (observer.quantum.thread), one step U(z) = exp(-z H) on the four links' net (L = 12, Coulomb). 'observer':
     z = i t, Schroedinger's evolution; 'count': z = t real, the machine's count (Feynman-Kac), which contracts toward
     1s and has no reversal (a fact, not a CPT failure). C: the module's sign, the -1 of W(E8) landing on the net as
     the inversion x -> -x (so C = P on the thread, as CRY-1107 on the walk); P: the inversion; T: K, the one shared i
@@ -374,7 +378,7 @@ def _dirac_state(seed: int = 6, L: int = 16) -> tuple[Any, Any]:
 
 @lru_cache(maxsize=None)
 def row_dirac() -> dict[str, Cell]:
-    """The walk of quantum.gravity_entangles, psi <- S C(theta) psi, C(theta) = exp(-i theta sigma_x), with a field of
+    """The walk of observer.quantum.gravity_entangles, psi <- S C(theta) psi, C(theta) = exp(-i theta sigma_x), with a field of
     coin angles theta(x) (the other body's clock, a source carried with the maps). C: sigma_z K; P: x -> -x with
     sigma_x (the field reflected with it); T: sigma_x K C(theta), the coin on the tick's boundary."""
     def run(s: tuple[Any, Any], n: int) -> tuple[Any, Any]:
@@ -410,7 +414,7 @@ def _invertible(basis: Any, n: int, nontrivial: bool) -> bool:
 
 @lru_cache(maxsize=None)
 def walk_classes(which: str, m: float = 0.3) -> dict[str, int]:
-    """For the pair walk U(k) or the massive walk W(k) of quantum.walk (real 16 x 16, so complex conjugation in
+    """For the pair walk U(k) or the massive walk W(k) of observer.quantum.walk (real 16 x 16, so complex conjugation in
     momentum space is k -> -k): the dimension of the k-independent X in each class, and whether one is invertible
     ('+' when it is, '-' when the class is only singular):
         S0  X V(k) = V(k) X          symmetry keeping k (CP)
@@ -447,10 +451,10 @@ def row_walk(which: str) -> dict[str, Cell]:
 ROWS: dict[str, Callable[[], dict[str, Cell]]] = {
     "tick": row_tick,
     "pipeline": row_pipeline,
-    "world: reflect": lambda: row_world("reflect"),
-    "world: recoil": lambda: row_world("recoil"),
-    "world: annihilate": lambda: row_world("annihilate"),
-    "world: fuse": lambda: row_world("fuse"),
+    "chronons: reflect": lambda: row_chronons("reflect"),
+    "chronons: recoil": lambda: row_chronons("recoil"),
+    "chronons: annihilate": lambda: row_chronons("annihilate"),
+    "chronons: fuse": lambda: row_chronons("fuse"),
     "places: free": lambda: row_places("free"),
     "places: annihilate": lambda: row_places("annihilate"),
     "places: reflect": lambda: row_places("reflect"),
@@ -502,28 +506,28 @@ def test_target_cpt_pipeline() -> None:
     _cpt("pipeline")
 
 
-def test_target_cpt_world_reflect() -> None:
-    """CPT of the elastic hand-over (the world's 'reflect' meeting) at the tick's boundary: a reversal."""
-    _cpt("world: reflect")
+def test_target_cpt_chronons_reflect() -> None:
+    """CPT of the elastic hand-over (the chronons' 'reflect' meeting) at the tick's boundary: a reversal."""
+    _cpt("chronons: reflect")
 
 
-def test_target_cpt_world_recoil() -> None:
-    """CPT of the recoil (energy and momentum kept, the world's 'recoil' meeting): a reversal."""
-    _cpt("world: recoil")
+def test_target_cpt_chronons_recoil() -> None:
+    """CPT of the recoil (energy and momentum kept, the chronons' 'recoil' meeting): a reversal."""
+    _cpt("chronons: recoil")
 
 
 @expected_failure("annihilation: two chronons leave and the rule never makes two from none; CPT (and T, CT, PT) fails "
                   "on exactly the 240 annihilating pairs of the 1729 sampled (0.139), with c0 and -c0 alike; C holds")
-def test_target_cpt_world_annihilate() -> None:
-    """CPT of annihilation (the world's 'annihilate' meeting): a reversal."""
-    _cpt("world: annihilate")
+def test_target_cpt_chronons_annihilate() -> None:
+    """CPT of annihilation (the chronons' 'annihilate' meeting): a reversal."""
+    _cpt("chronons: annihilate")
 
 
 @expected_failure("fusion: two become one and the rule never splits one into two; CPT fails on exactly the 277 pairs "
-                  "the rule acts on (240 annihilating, 37 fusing) of 1729 (0.160); C holds (as on the plate, run 2718)")
-def test_target_cpt_world_fuse() -> None:
-    """CPT of fusion (the world's 'fuse' meeting): a reversal."""
-    _cpt("world: fuse")
+                  "the rule acts on (240 annihilating, 37 fusing) of 1729 (0.160); C holds (as on the raster, run 2718)")
+def test_target_cpt_chronons_fuse() -> None:
+    """CPT of fusion (the chronons' 'fuse' meeting): a reversal."""
+    _cpt("chronons: fuse")
 
 
 def test_target_cpt_places_free() -> None:
@@ -548,31 +552,31 @@ def test_target_cpt_places_reflect() -> None:
 
 
 def test_target_cpt_holons_bit() -> None:
-    """CPT on the holon net, a chronon crossing its edge on the ticks it carries a bit: a reversal."""
+    """CPT on the screen, a chronon crossing its edge on the ticks it carries a bit: a reversal."""
     _cpt("holons: bit")
 
 
 def test_target_cpt_holons_signed() -> None:
-    """CPT on the holon net, a chronon crossing its edge by the bit's sign: a reversal. (Predicted broken by P, run 2720:
+    """CPT on the screen, a chronon crossing its edge by the bit's sign: a reversal. (Predicted broken by P, run 2720:
     the prediction failed: C and P each map the family of reversals (s c w, c) into itself, C as (c, s) -> (-c, -s), P
     as s -> -s, so CPT is a reversal whenever one of the family is, though P and CP alone are broken.)"""
     _cpt("holons: signed")
 
 
 def test_target_cpt_holons_every() -> None:
-    """CPT on the holon net, a chronon crossing its edge every tick: a reversal."""
+    """CPT on the screen, a chronon crossing its edge every tick: a reversal."""
     _cpt("holons: every")
 
 
 def test_target_cpt_holons_reflect() -> None:
-    """CPT on the holon net with the reflecting meeting (<a, b> = -1: (a, b) -> (-b, -a); +1: swapped): a reversal."""
+    """CPT on the screen with the reflecting meeting (<a, b> = -1: (a, b) -> (-b, -a); +1: swapped): a reversal."""
     _cpt("holons: reflect")
 
 
 @expected_failure("passing reflects both roots in theta; every reversal (s c w, c) carries it to a reflection in c "
-                  "theta, another root, so the best of the 120 misses 0.75 of the chronons; CP holds (as on the plate)")
+                  "theta, another root, so the best of the 120 misses 0.75 of the chronons; CP holds (as on the raster)")
 def test_target_cpt_holons_pass() -> None:
-    """CPT on the holon net with the passing meeting: a reversal."""
+    """CPT on the screen with the passing meeting: a reversal."""
     _cpt("holons: pass")
 
 
@@ -612,24 +616,24 @@ def test_pipeline_mirrors() -> None:
     assert _pattern("pipeline") == "+----++"
 
 
-def test_world_reflect_mirrors() -> None:
-    assert _pattern("world: reflect") == "+++++++"
+def test_chronons_reflect_mirrors() -> None:
+    assert _pattern("chronons: reflect") == "+++++++"
 
 
-def test_world_recoil_mirrors() -> None:
-    assert _pattern("world: recoil") == "+++++++"
+def test_chronons_recoil_mirrors() -> None:
+    assert _pattern("chronons: recoil") == "+++++++"
 
 
-def test_world_annihilate_mirrors() -> None:
-    assert _pattern("world: annihilate") == "++-+---"
+def test_chronons_annihilate_mirrors() -> None:
+    assert _pattern("chronons: annihilate") == "++-+---"
 
 
-def test_world_fuse_mirrors() -> None:
-    assert _pattern("world: fuse") == "++-+---"
+def test_chronons_fuse_mirrors() -> None:
+    assert _pattern("chronons: fuse") == "++-+---"
 
 
 def test_places_free_mirrors() -> None:
-    """As on the plate: C alone and P alone broken, CP held, the reversal held (c0 among the sixty), so CPT held."""
+    """As on the raster: C alone and P alone broken, CP held, the reversal held (c0 among the sixty), so CPT held."""
     assert _pattern("places: free") == "--+++++"
 
 
@@ -713,9 +717,9 @@ def _places_misses(c: Any, sign: int, links: str, n: int = 16) -> int:
 
 def test_the_places_have_a_second_reversal() -> None:
     """On the modem's places with the default link order ('forward then mirror') the reversal is not unique up to sign
-    as on the plate (2718): besides +c0 (places +) and -c0 (places -), c0 w^15 and -c0 w^15 reverse every one of the
+    as on the raster (2718): besides +c0 (places +) and -c0 (places -), c0 w^15 and -c0 w^15 reverse every one of the
     240 roots (w^15, the half day, is -1 on the clock of two), and on the ten-chronon gas these four are all of the 120
-    candidates. Under the plate's order 't mod 4' c0 w^15 fails on exactly the 114 doublet roots."""
+    candidates. Under the raster's order 't mod 4' c0 w^15 fails on exactly the 114 doublet roots."""
     w15 = np.linalg.matrix_power(W, 15)
     for c, e in ((C0, 1), (-C0, -1), (C0 @ w15, 1), (-C0 @ w15, -1)):
         assert _places_misses(c, e, "forward then mirror") == 0
@@ -734,7 +738,7 @@ def test_the_places_have_a_second_reversal() -> None:
 
 
 def test_which_reversals_the_holon_rules_admit() -> None:
-    """The reversals (x, alpha) -> (s c w x, c alpha) of the holon net among the 120: 'every' all sixty inverters
+    """The reversals (x, alpha) -> (s c w x, c alpha) of the screen among the 120: 'every' all sixty inverters
     with s = -1; 'bit' +-c0 with s = -1; 'signed' (c0, +1) and (-c0, -1): the bit's sign rides on c."""
     def ok(rule: str) -> list[tuple[int, int]]:
         out = []
@@ -742,10 +746,10 @@ def test_which_reversals_the_holon_rules_admit() -> None:
             for e in (1, -1):
                 good = True
                 for st in (_holon_gas(1), _holon_gas(2)):
-                    net = H.HolonNet(st[1], st[0], rule=rule)
+                    net = H.Holons(st[1], st[0], rule=rule)
                     net.step(6)
                     x = H.reverse_state((tuple(net.x), tuple(net.roots)), c, e, rule)
-                    n2 = H.HolonNet(x[1], x[0], rule=rule)
+                    n2 = H.Holons(x[1], x[0], rule=rule)
                     n2.step(6)
                     good &= (tuple(n2.x), tuple(tuple(r) for r in n2.roots)) == H.reverse_state(st, c, e, rule)
                 if good:
@@ -758,7 +762,7 @@ def test_which_reversals_the_holon_rules_admit() -> None:
 def test_target_radiation_does_not_depend_on_the_order_of_adding() -> None:
     """Target (rule 2): an electron and its positron meeting radiate two lights, and the run is the same whichever of
     the two was added first: no rule of motion reads a label of bookkeeping. Reached in run 2750: e_j goes to the
-    one positive now (machine.world lists it first), P e_j to the other (tests/machine/test_cpt_findings)."""
+    one positive now (machine.chronon lists it first), P e_j to the other (tests/machine/test_cpt_findings)."""
     a = ROOTS[5]
     gas = _gas_meeting()[:2]
     assert gas[0][0] == (a,)
@@ -801,7 +805,7 @@ def test_the_modems_parity_is_no_map_of_a_hop() -> None:
 
 
 def test_the_free_hop_keeps_detailed_balance() -> None:
-    """The walkers' T (atoms.walkers): the hop on the eight links is its own transpose (detailed balance with the
+    """The walkers' T (observer.atoms.walkers): the hop on the eight links is its own transpose (detailed balance with the
     uniform measure); the hop on the four forward links alone is not."""
     lat = NT.box(8)
     P = lat.hop

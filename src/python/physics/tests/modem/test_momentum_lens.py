@@ -6,9 +6,10 @@ import sys
 
 import numpy as np
 
-from physics import e8, observer
-from physics.machine import reflect as F
-from physics.modem import momentum as Mm
+from physics.math import e8
+from physics import observer
+from physics.modem.screen import reflect as F
+from physics.modem.translation import momentum as Mm
 
 ROOTS = [e8.Root(r) for r in e8.ROOTS]
 
@@ -74,7 +75,7 @@ def test_CRY_NEW_330_energy_at_the_lens() -> None:
     E' = E cosh y + p sinh y = m cosh(phi + y), the mass kept, and E' - E = (m cosh phi)(cosh y - 1) + p sinh y. All 240
     roots; at y = 0 the lens is the identity; the lens energy never falls below the mass."""
     import sympy as sp
-    from physics.modem import lens
+    from physics.modem.projection import lens
 
     ph, yy, m = sp.symbols("phi y m", real=True)
     assert sp.simplify((m * sp.cosh(ph) * sp.cosh(yy) + m * sp.sinh(ph) * sp.sinh(yy) - m * sp.cosh(ph + yy)).rewrite(sp.exp)) == 0
@@ -101,7 +102,9 @@ def test_CRY_NEW_331_distance_at_the_lens() -> None:
     one) stays null."""
     import numpy as np
     from physics import observer
-    from physics.modem import lens, modem as Mod, momentum as Mm, projection as J
+    from physics.modem.projection import lens
+    from physics.modem import modem as Mod, projection as J
+    from physics.modem.translation import momentum as Mm
 
     eta = np.diag([-1.0, 1.0, 1.0, 1.0])
     for a in ROOTS:

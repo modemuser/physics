@@ -3,7 +3,7 @@
 
 Checks:
   (a) Every Batch 11 view data file in site/holodeck/data/ equals the physics package's output on this commit.
-  (b) Every view's address resolves, and every cell of physics.cheatsheet that names a test has a view or its formula
+  (b) Every view's address resolves, and every cell of physics.observer.sheets.cheatsheet that names a test has a view or its formula
       and source (and empty cells stay empty).
   (c) No external URL in the holodeck's files apart from the shared site chrome (MATHJAX_HEAD, ANALYTICS_HEAD,
       SITE_BASE_URL, REPO_URL).
@@ -32,26 +32,26 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 sys.path.insert(0, os.path.join(ROOT, "src", "python"))
 
-from physics import alphabet, cheatsheet as C, config, e8, particles, quantum, si, spacetime, storeys  # noqa: E402
+from physics.math import alphabet, e8, kind as particles
+from physics.observer.sheets import cheatsheet as C, storeys
+from physics import config
+from physics.observer import quantum, si, spacetime  # noqa: E402
 from physics.data import codata  # noqa: E402
 from physics.data import nist as AM  # noqa: E402
-from physics.e8 import first_numbers as FN, lattice, series as ES  # noqa: E402
-from physics.machine import reflect, tick  # noqa: E402
-from physics.modem import (  # noqa: E402
-    lens,
-    links as L,
-    modem as MM,
-    modulation as Mo,
-    projection as P,
-    rolling_triangle as RT,
-    screening as SC,
-)
+from physics.math.e8 import first_numbers as FN, lattice, series as ES  # noqa: E402
+from physics.modem.screen import reflect
+from physics.machine import tick  # noqa: E402
+from physics.modem.projection import lens
+from physics.modem.stack import links as L
+from physics.modem import modem as MM, modulation as Mo, projection as P
+from physics.observer.particles import rolling_triangle as RT
+from physics.modem.translation import screening as SC  # noqa: E402
 from physics.data import iaea as NM  # noqa: E402
-from physics.particles import koide_table as KT  # noqa: E402
+from physics.observer.particles import koide_table as KT  # noqa: E402
 from physics.data import pdg as PM  # noqa: E402
-from physics.quantum import gravity_entangles as GE  # noqa: E402
-from physics.spacetime import evaporation as EV, gravity as G, jacobson as JB  # noqa: E402
-from physics.thermo import entropy as TE, modem_information as MI  # noqa: E402
+from physics.observer.quantum import gravity_entangles as GE  # noqa: E402
+from physics.observer.spacetime import evaporation as EV, gravity as G, jacobson as JB  # noqa: E402
+from physics.observer.matter.thermo import entropy as TE, modem_information as MI  # noqa: E402
 
 FIVE_VIEWS: tuple[tuple[str, str, str], ...] = (
     ("time", "holon", "time__holon.json"),
@@ -402,9 +402,9 @@ def test_f_all_picture_data_recomputation(site_dir: str) -> None:
     assert abs(kw["ratio_rel_devs"]["mu_over_e"] - (r_mu_e / m_mu_e - 1.0)) < 1e-12
     assert abs(kw["ratio_rel_devs"]["tau_over_mu"] - (r_tau_mu / m_tau_mu - 1.0)) < 1e-12
     assert abs(kw["max_ratio_rel_dev"] - KT.lepton_ratio_deviation()) < 1e-12
-    assert kw["test_citation"] == "particles/test_koide_table.py::test_T3_the_lepton_mass_ratios"
+    assert kw["test_citation"] == "observer/particles/test_koide_table.py::test_T3_the_lepton_mass_ratios"
     m_t3 = re.fullmatch(
-        r"(src/python/physics/tests/particles/test_koide_table\.py)#L(\d+)",
+        r"(src/python/physics/tests/observer/particles/test_koide_table\.py)#L(\d+)",
         kw["test_path"],
     )
     assert m_t3, kw["test_path"]

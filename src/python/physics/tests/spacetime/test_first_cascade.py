@@ -8,6 +8,9 @@ grows while E_matter + E_gravity = 0 (Guth's free lunch): inflation. Then reheat
 bodies once, at the start ("places turn into bodies" belongs here, not today: today it is ruled out by a steady state and
 the proton's lifetime > 1e34 yr). Inflation and dark energy are one mechanism with two values of the energy per place:
 a large e0 early, converted to bodies, and today's tiny e, never converted (tests/spacetime/test_dark_energy.py).
+Against it, on the record: the stack's own growth is a pure boost that changes no distance between places, so it is
+not inflation (CRY-583), and CRY-1572's 140 e-folds come from one constant-rate line that never ends. The cascade of
+places must be a different growth: places made by meetings, not frames stacked.
 """
 from __future__ import annotations
 

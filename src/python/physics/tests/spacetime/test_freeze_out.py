@@ -43,11 +43,13 @@ def test_nucleosynthesis_gives_the_light_elements() -> None:
 
 
 @expected_failure("no eta: nearly every pair annihilated to light leaves 6.1e-10 baryons per photon; the remainder needs "
-                  "CP violation, and the package's hand of the thirds (run 2750's CPT findings) is not tied to it; "
+                  "CP violation: CP is exact for every meeting built from E8's reflections (CRY-NEW-513) and breaks only where a "
+                  "pair radiates on E12's world (CRY-NEW-545), which no test yet ties to baryon number (the thirds' "
+                  "hand is parity, not CP); "
                   "Fields et al.'s eta_10 is not yet a row of physics.data.fields2020_bbn")
 def test_the_baryons_per_photon() -> None:
     """eta = n_b/n_gamma = 6.1e-10 (Fields et al. 2020, eta_10 = 6.09 +- 0.06, from Planck's omega_b); the package's eta
-    from meetings that freeze with the thirds' hand, within two sigma."""
+    from meetings that freeze on E12's world, where radiation breaks CP (CRY-NEW-545), within two sigma."""
     from physics.data import fields2020_bbn as F
     eta = _fo().baryons_per_photon()
     v, sp, sm = F.bbn("eta_10")

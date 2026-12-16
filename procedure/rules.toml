@@ -29,7 +29,7 @@ why = "which tests a change touches is a judgement; a tool that maps a diff to t
 
 [[rule]]
 number = "2"
-statement = "Every put-in number is a Setting in physics/config.py, with its kind and its price; a module reads it with config.get."
+statement = "Every put-in number is a Setting in physics/config.py, with its kind and its price; a module reads it with config.get. A choice hidden in code (a table of signs, an ordering, which of a pair comes first) is a put-in too: the mathematics provides it, or it is a Setting until the mathematics does."
 held_by = ["src/python/physics/tests/test_config.py::test_put_ins_and_constants_live_in_config",
            "src/python/physics/tests/test_config.py::test_every_put_in_has_its_price"]
 runs_in = "run_all"

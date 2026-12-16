@@ -1024,13 +1024,13 @@ def build_paper_index_fallback(root: str, site_dir: str) -> None:
     rows = []
     for slug, label in levels:
         pdf_plain = f"{slug}.pdf"
-        named = sorted(glob.glob(os.path.join(pdir, f"Exceptional-Universe-{label}-*.pdf")))
+        named = sorted(glob.glob(os.path.join(pdir, f"Counts-and-Reflections-{label}-*.pdf")))
         if named:
             pdf_link = f"<a href='{html.escape(os.path.basename(named[-1]))}'>PDF ({html.escape(ver)})</a>"
         elif os.path.isfile(os.path.join(pdir, pdf_plain)):
             pdf_link = f"<a href='{pdf_plain}'>PDF</a>"
         else:
-            pdf_link = f"<a href='{REPO_URL}/releases/latest/download/Exceptional-Universe-{label}.pdf'>{sw_html('home.paper_latest')}</a>"
+            pdf_link = f"<a href='{REPO_URL}/releases/latest/download/Counts-and-Reflections-{label}.pdf'>{sw_html('home.paper_latest')}</a>"
         rows.append(f"<li><a href='../{slug}.html'><b>{label}</b> ({sw_html('home.paper_web')})</a> · {pdf_link}</li>")
     body = (
         f"<h1>{sw_html('home.paper_title', title=SITE_TITLE)}</h1>"

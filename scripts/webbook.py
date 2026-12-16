@@ -71,7 +71,7 @@ def nav(page, out_name):
     if page in ('note', 'letter', 'article', 'book', 'questions', 'answers'):
         label = page[:1].upper() + page[1:]
         plain_pdf = f'paper/{page}.pdf'
-        named_pdf = f'paper/Exceptional-Universe-{label}-{ver}.pdf' if ver else None
+        named_pdf = f'paper/Counts-and-Reflections-{label}-{ver}.pdf' if ver else None
         if named_pdf and (os.path.exists(os.path.join(root, named_pdf)) or os.path.exists(os.path.join(SITE, named_pdf))):
             href = named_pdf
         else:

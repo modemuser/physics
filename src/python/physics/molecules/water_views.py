@@ -4,13 +4,12 @@ from __future__ import annotations
 import math
 from collections.abc import Mapping
 from fractions import Fraction
-from functools import lru_cache
 from typing import Any
 
 import numpy as np
 
 from physics import config
-from physics.cache import freeze
+from physics.cache import disk_cache, freeze
 from physics.atoms.field import hartree_fock as HF
 from physics.machine import reflect as F, tick
 from physics.modem import lens, projection as J
@@ -51,7 +50,7 @@ def water_waves_and_projection(n_mol: int = 1) -> dict[str, Any]:
     }
 
 
-@lru_cache(maxsize=2)
+@disk_cache(maxsize=2)
 def _cached_monomer(b1: tuple[int, int, int], b2: tuple[int, int, int], L: int) -> Mapping[str, Any]:
     return freeze(W.water(b1, b2, L=L, return_orb=True))
 
@@ -99,7 +98,7 @@ def water_relativistic_scales() -> dict[str, Any]:
     }
 
 
-@lru_cache(maxsize=2)
+@disk_cache(maxsize=2)
 def water_coarse_dimer_audit(L: int = 64) -> Mapping[str, Any]:
     """Audit bent monomer vs repulsive collinear dimer on the coarse L=64, a_B=4 BCC net."""
     ref = HM.atom_reference(L)

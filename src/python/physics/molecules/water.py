@@ -14,12 +14,14 @@ a few sites and only differences of energy are read (angles, bond lengths).
 from __future__ import annotations
 
 import math
+from collections.abc import Mapping
 from typing import Any
 
 import numpy as np
 import scipy.fft as sfft
 import scipy.sparse.linalg as spla
 
+from physics.cache import disk_cache, freeze
 from physics.molecules import hydrogen as molecule
 
 BORROWED_LAWS: tuple[str, ...] = ("law_the_thread",)      # eigsh: the lowest states of an operator
@@ -57,10 +59,36 @@ def _polar(y: np.ndarray) -> np.ndarray:
     return y @ inv_sqrt
 
 
+@disk_cache
+def _hartree_fock_cached(nuclei: tuple[tuple[int, tuple[int, int, int]], ...], n_orb: int, L: int | None,
+                         iterations: int, tol: float, mix: float, return_orb: bool) -> Mapping[str, Any]:
+    return freeze(_hartree_fock_uncached(nuclei, n_orb, L=L, iterations=iterations, tol=tol, mix=mix,
+                                         init_orb=None, return_orb=return_orb))
+
+
+def _thaw_hf(res: Mapping[str, Any]) -> dict[str, Any]:
+    out = dict(res)
+    out["orbital_energies"] = list(out["orbital_energies"])
+    out["history"] = list(out["history"])
+    if "orbitals" in out:
+        out["orbitals"] = out["orbitals"].copy()
+    return out
+
+
 def hartree_fock(nuclei: tuple[tuple[int, tuple[int, int, int]], ...], n_orb: int, L: int | None = None,
                  iterations: int = 200, tol: float = 1e-7, mix: float = 0.5,
                  init_orb: np.ndarray | None = None, return_orb: bool = False) -> dict[str, Any]:
     """closed-shell HF for 2 n_orb electrons around nuclei ((Z, site), ...) on the net: energy, orbital energies"""
+    if init_orb is None:
+        return _thaw_hf(_hartree_fock_cached(nuclei, int(n_orb), L, int(iterations), float(tol), float(mix),
+                                             bool(return_orb)))
+    return _hartree_fock_uncached(nuclei, n_orb, L=L, iterations=iterations, tol=tol, mix=mix, init_orb=init_orb,
+                                  return_orb=return_orb)
+
+
+def _hartree_fock_uncached(nuclei: tuple[tuple[int, tuple[int, int, int]], ...], n_orb: int, L: int | None,
+                           iterations: int, tol: float, mix: float,
+                           init_orb: np.ndarray | None, return_orb: bool) -> dict[str, Any]:
     del mix  # kept in signature for caller compatibility; energy is minimized directly by Grassmann PCG
     nt = molecule.net(L)
     g = nt.g
@@ -236,12 +264,35 @@ def _is_bcc(site: tuple[int, int, int]) -> bool:
     return site[0] % 2 == site[1] % 2 == site[2] % 2
 
 
+@disk_cache
+def _dimer_cached(shift: tuple[int, int, int],
+                  b1_a: tuple[int, int, int], b2_a: tuple[int, int, int],
+                  b1_b: tuple[int, int, int], b2_b: tuple[int, int, int],
+                  L: int, want_orb: bool, kw_items: tuple[tuple[str, Any], ...]) -> Mapping[str, Any]:
+    return freeze(_dimer_uncached(shift, b1_a, b2_a, b1_b, b2_b, L=L, want_orb=want_orb, **dict(kw_items)))
+
+
 def dimer(shift: tuple[int, int, int],
           b1_a: tuple[int, int, int], b2_a: tuple[int, int, int],
           b1_b: tuple[int, int, int], b2_b: tuple[int, int, int],
           L: int = 80, **kw: Any) -> dict[str, Any]:
     """Water dimer (20 electrons, 10 orbitals): donor A at origin with protons b1_a, b2_a (b1_a donor);
     acceptor B at shift with protons shift + b1_b, shift + b2_b. Binding = E(dimer) - E(A) - E(B) in the same box."""
+    want_orb = bool(kw.pop("return_orb", False))
+    if "init_orb" in kw:
+        return _dimer_uncached(shift, b1_a, b2_a, b1_b, b2_b, L=L, want_orb=want_orb, **kw)
+    kw_items = tuple(sorted((str(k), v) for k, v in kw.items()))
+    out = dict(_dimer_cached(shift, b1_a, b2_a, b1_b, b2_b, int(L), want_orb, kw_items))
+    out["orbital_energies"] = list(out["orbital_energies"])
+    if "orbitals" in out:
+        out["orbitals"] = out["orbitals"].copy()
+    return out
+
+
+def _dimer_uncached(shift: tuple[int, int, int],
+                    b1_a: tuple[int, int, int], b2_a: tuple[int, int, int],
+                    b1_b: tuple[int, int, int], b2_b: tuple[int, int, int],
+                    L: int, want_orb: bool, **kw: Any) -> dict[str, Any]:
     hb1 = (shift[0] + b1_b[0], shift[1] + b1_b[1], shift[2] + b1_b[2])
     hb2 = (shift[0] + b2_b[0], shift[1] + b2_b[1], shift[2] + b2_b[2])
     nuc_a = ((8, (0, 0, 0)), (1, b1_a), (1, b2_a))
@@ -249,7 +300,6 @@ def dimer(shift: tuple[int, int, int],
     for _, site in nuc_a + nuc_b:
         if not _is_bcc(site):
             raise ValueError(f"nuclear site {site} is not on the BCC net")
-    want_orb = bool(kw.pop("return_orb", False))
     hf_kw = {"tol": 1e-8, "iterations": 250, **kw}
     res_a = hartree_fock(nuc_a, n_orb=5, L=L, return_orb=True, **hf_kw)
     res_b = hartree_fock(nuc_b, n_orb=5, L=L, return_orb=True, **hf_kw)

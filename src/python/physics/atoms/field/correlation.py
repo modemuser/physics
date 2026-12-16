@@ -14,11 +14,13 @@ business). Electrons bound by more than `frozen` Ha are held.
 from __future__ import annotations
 
 import math
+from collections.abc import Mapping
 from functools import lru_cache
 from typing import Any
 
 import numpy as np
 
+from physics.cache import disk_cache, freeze
 from physics.atoms.field import hartree_fock as X
 
 
@@ -67,9 +69,27 @@ def _fock(state: dict[str, Any], l: int, s: int) -> tuple[np.ndarray, np.ndarray
     return e, (B["X"] @ y).T @ chi
 
 
+@disk_cache
+def _second_order_cached(z: int, cfg_items: tuple[tuple[str, tuple[int, int]], ...], l_max: int, e_cut: float,
+                         frozen: float, relativistic: bool) -> Mapping[str, Any]:
+    return freeze(_second_order_uncached(z, dict(cfg_items), l_max=l_max, e_cut=e_cut, frozen=frozen,
+                                         relativistic=relativistic, state=None))
+
+
 def second_order(z: int, config: dict[str, tuple[int, int]], l_max: int = 4, e_cut: float = 40.0, frozen: float = 5.0,
                  relativistic: bool = False, state: dict[str, Any] | None = None) -> dict[str, Any]:
     """E_field + E2 for the configuration {subshell: (up, down)}."""
+    if state is None:
+        cfg_items = tuple((str(k), (int(v[0]), int(v[1]))) for k, v in config.items())
+        return dict(_second_order_cached(int(z), cfg_items, int(l_max), float(e_cut), float(frozen),
+                                         bool(relativistic)))
+    return _second_order_uncached(z, config, l_max=l_max, e_cut=e_cut, frozen=frozen, relativistic=relativistic,
+                                  state=state)
+
+
+def _second_order_uncached(z: int, config: dict[str, tuple[int, int]], l_max: int, e_cut: float,
+                           frozen: float, relativistic: bool,
+                           state: dict[str, Any] | None) -> dict[str, Any]:
     st = state or X.solve(z, config, relativistic=relativistic)
     shells = X.parse(config)
     nrad = {}                                    # how many radial subshells of each l the configuration has

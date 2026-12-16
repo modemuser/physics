@@ -22,12 +22,11 @@ import os
 import re
 from collections.abc import Mapping
 from fractions import Fraction
-from functools import lru_cache
 from typing import Any
 
 import numpy as np
 
-from physics.cache import freeze
+from physics.cache import disk_cache, freeze
 from physics.quantum import fermions
 
 def fill_order() -> tuple[tuple[str, int], ...]:
@@ -64,7 +63,7 @@ def occupation(z: int) -> list[tuple[str, int, int]]:
     return out
 
 
-@lru_cache(maxsize=16)
+@disk_cache(maxsize=16)
 def level_spin_squared(places: int, electrons: int) -> Fraction:
     """S^2 of one level of `places` places holding `electrons`, open modes the same spin (Hund), read off the modes:
     up modes of each place first, then down modes, created on the net's vacuum; S^2 = S_x^2 + S_y^2 + S_z^2."""
@@ -119,7 +118,7 @@ def nist_multiplicity(z: int) -> int:
 
 # -- The outliers, set beside the screened field's thresholds (run 2338; a lead) -----------------------------------
 
-@lru_cache(maxsize=1)
+@disk_cache(maxsize=1)
 def _ground_shells() -> Mapping[str, tuple[int, str]]:
     from physics.data import nist as atom
     out: dict[str, tuple[int, str]] = {}

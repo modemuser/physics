@@ -360,6 +360,7 @@ def test_disk_cache_cold_warm_bypass_and_recovery() -> None:
     assert C.package_hash() == h
 
     calls = 0
+    pure_calls = 0
 
     @C.disk_cache
     def _sample(x: int) -> tuple[Any, ...]:
@@ -367,6 +368,12 @@ def test_disk_cache_cold_warm_bypass_and_recovery() -> None:
         calls += 1
         arr = np.array([x, x + 1], dtype=float)
         return ([x, x * 2], {"v": arr}, {x})
+
+    @C.disk_cache(pure_args=True)
+    def _sample_pure(x: int) -> int:
+        nonlocal pure_calls
+        pure_calls += 1
+        return x * x
 
     prev_dir = os.environ.get("PHYSICS_CACHE_DIR")
     prev_off = os.environ.get("PHYSICS_NO_DISK_CACHE")
@@ -403,13 +410,15 @@ def test_disk_cache_cold_warm_bypass_and_recovery() -> None:
             _sample(7)
             assert calls == 3
 
-            # config.override -> bypasses both memory and disk
+            # config.override -> bypasses both memory and disk unless pure_args=True
             os.environ.pop("PHYSICS_NO_DISK_CACHE", None)
+            assert _sample_pure(7) == 49 and pure_calls == 1
             with config.override(a_B=99):
                 _sample(7)
                 assert calls == 4
                 _sample(7)
                 assert calls == 5
+                assert _sample_pure(7) == 49 and pure_calls == 1
     finally:
         if prev_dir is None:
             os.environ.pop("PHYSICS_CACHE_DIR", None)

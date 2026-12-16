@@ -18,6 +18,7 @@ Implements Run 2263 [CRY-NEW-26, CRY-NEW-27, CRY-NEW-28]:
 """
 from __future__ import annotations
 
+from collections.abc import Mapping
 from functools import lru_cache
 import math
 from pathlib import Path
@@ -28,7 +29,7 @@ from numpy.typing import NDArray
 import scipy.sparse.linalg as spla
 
 from physics import alphabet
-from physics.cache import freeze
+from physics.cache import disk_cache, freeze
 from physics.data import nist as atom
 from physics.atoms import on_the_net
 from physics import config
@@ -232,7 +233,7 @@ def walk_green_sum(L: int, n_steps: int, symmetric: bool = True) -> NDArray[np.f
     return (T / 4) * grid_real[lat.xs, lat.ys, lat.zs].copy()
 
 
-@lru_cache(maxsize=4)
+@disk_cache(maxsize=4)
 def lattice_green_table(
     L_ref: int = 128,
     fit: tuple[float, float] = (10.0, 30.0),  # number: the fit window of the far field, r from 10 to 30 sites
@@ -245,7 +246,7 @@ def lattice_green_table(
     return freeze(green_table(L_ref, fit))
 
 
-@lru_cache(maxsize=12)
+@disk_cache(maxsize=12)
 def lattice_green_function(L: int) -> NDArray[np.float64]:
     """Converged four-link walk Green's function G(x) on BCC box L, normalized so G ~ 1/r far out."""
     lat = box(L)
@@ -285,11 +286,20 @@ def coulomb_potential(
     }
 
 
+@disk_cache
+def _analyze_potential_from_structure_cached(L: int, alpha_val: float) -> Mapping[str, Any]:
+    return freeze(_analyze_potential_from_structure_uncached(L=L, alpha_val=alpha_val))
+
+
 def analyze_potential_from_structure(L: int = 40, alpha: float | None = None) -> dict[str, Any]:
     """Step 1: Derive G(x) from the four-link walk sum, normalize G ~ 1/r, and compare with on_the_net.kernel_table."""
+    alpha_val = float(config.get("fk_alpha")) if alpha is None else float(alpha)
+    return dict(_analyze_potential_from_structure_cached(int(L), alpha_val))
+
+
+def _analyze_potential_from_structure_uncached(L: int, alpha_val: float) -> dict[str, Any]:
     lat = box(L)
     charges = bitstream_charges()
-    alpha_val = float(config.get("fk_alpha")) if alpha is None else float(alpha)
 
     # Verify literal real-space link-step walk sum equals spectral sum at N = 30 and N = 100
     g_sym_30_real = walk_green_sum(L, 30, symmetric=True)  # number: a walk sum of 30 steps, checked against its spectral form
@@ -551,6 +561,17 @@ def stochastic_dmc_1s(
     }
 
 
+@disk_cache
+def _run_feynman_kac_1s_cached(
+    L_val: int,
+    alpha_val: float,
+    dtau_val: float,
+    dtaus: tuple[float, ...],
+    boxes: tuple[int, ...],
+) -> Mapping[str, Any]:
+    return freeze(_run_feynman_kac_1s_uncached(L_val, alpha_val, dtau_val, dtaus=dtaus, boxes=boxes))
+
+
 def run_feynman_kac_1s(
     L: int | None = None,
     alpha: float | None = None,
@@ -565,7 +586,18 @@ def run_feynman_kac_1s(
     L_val = int(config.get("fk_box_L")) if L is None else int(L)
     alpha_val = float(config.get("fk_alpha")) if alpha is None else float(alpha)
     dtau_val = float(config.get("fk_dtau")) if dtau is None else float(dtau)
+    return dict(_run_feynman_kac_1s_cached(L_val, alpha_val, dtau_val, tuple(float(x) for x in dtaus),
+                                            tuple(int(x) for x in boxes)))
 
+
+def _run_feynman_kac_1s_uncached(
+    L_val: int,
+    alpha_val: float,
+    dtau_val: float,
+    *,
+    dtaus: tuple[float, ...],
+    boxes: tuple[int, ...],
+) -> dict[str, Any]:
     pot = coulomb_potential(L_val, Z=1, alpha=alpha_val)
     v_pot: NDArray[np.float64] = pot["V"]
     evals_fk, evecs_fk = _solve_fk_hamiltonian(L_val, v_pot, k=5)
@@ -683,6 +715,11 @@ def _unitary_step(net: on_the_net.NetHamiltonian, psi: NDArray[np.complex128], d
     return thread.step(net, I * dt, psi, krylov=krylov)
 
 
+@disk_cache
+def _wick_rotation_check_cached(L: int, alpha_val: float, dt: float, n_steps: int) -> Mapping[str, Any]:
+    return freeze(_wick_rotation_check_uncached(L=L, alpha_val=alpha_val, dt=dt, n_steps=n_steps))
+
+
 def wick_rotation_check(
     L: int = 40,
     alpha: float | None = None,
@@ -690,9 +727,18 @@ def wick_rotation_check(
     n_steps: int = 400,
 ) -> dict[str, Any]:
     """Step 3: Unitary real-time walk with the same H_FK = (I - P) + V via thread.step (quarter turn)."""
+    alpha_val = float(config.get("fk_alpha")) if alpha is None else float(alpha)
+    return dict(_wick_rotation_check_cached(int(L), alpha_val, float(dt), int(n_steps)))
+
+
+def _wick_rotation_check_uncached(
+    L: int,
+    alpha_val: float,
+    dt: float,
+    n_steps: int,
+) -> dict[str, Any]:
     I = alphabet.i()  # the chronon's i
     lat = box(L)
-    alpha_val = float(config.get("fk_alpha")) if alpha is None else float(alpha)
     pot = coulomb_potential(L, Z=1, alpha=alpha_val)
     v_pot: NDArray[np.float64] = pot["V"]
     net = fk_hamiltonian(L, v_pot)
@@ -1007,6 +1053,11 @@ def _stochastic_signed_2p_dmc(
     }
 
 
+@disk_cache
+def _signed_2p_and_u2_test_cached(L_val: int, alpha_val: float, dtau_val: float) -> Mapping[str, Any]:
+    return freeze(_signed_2p_and_u2_test_uncached(L_val=L_val, alpha_val=alpha_val, dtau_val=dtau_val))
+
+
 def signed_2p_and_u2_test(
     L: int | None = None,
     alpha: float | None = None,
@@ -1016,6 +1067,14 @@ def signed_2p_and_u2_test(
     L_val = int(config.get("fk_box_L")) if L is None else int(L)
     alpha_val = float(config.get("fk_alpha")) if alpha is None else float(alpha)
     dtau_val = float(config.get("fk_dtau")) if dtau is None else float(dtau)
+    return dict(_signed_2p_and_u2_test_cached(L_val, alpha_val, dtau_val))
+
+
+def _signed_2p_and_u2_test_uncached(
+    L_val: int,
+    alpha_val: float,
+    dtau_val: float,
+) -> dict[str, Any]:
     lat = box(L_val)
 
     # 1. Structural E8 & screen checks for both candidate sign sources
@@ -1276,6 +1335,11 @@ def _propagate_2e_sector(
     }
 
 
+@disk_cache
+def _helium_exact_grid_cached(L: int, alpha: float, dtau: float, n_steps: int) -> Mapping[str, Any]:
+    return freeze(_helium_exact_grid_uncached(L=L, alpha=alpha, dtau=dtau, n_steps=n_steps))
+
+
 def helium_exact_grid(
     L: int,
     alpha: float,
@@ -1283,6 +1347,15 @@ def helium_exact_grid(
     n_steps: int = 240,
 ) -> dict[str, Any]:
     """Exact two-electron Feynman-Kac on BCC box L for singlet and triplet sectors."""
+    return dict(_helium_exact_grid_cached(int(L), float(alpha), float(dtau), int(n_steps)))
+
+
+def _helium_exact_grid_uncached(
+    L: int,
+    alpha: float,
+    dtau: float = 0.25,
+    n_steps: int = 240,
+) -> dict[str, Any]:
     lat = box(L)
     pot_h = coulomb_potential(L, Z=1, alpha=alpha)
     pot_he_plus = coulomb_potential(L, Z=2, alpha=alpha)
@@ -1427,6 +1500,29 @@ def stochastic_dmc_helium(
     }
 
 
+@disk_cache
+def _helium_two_walker_cached(
+    alphas: tuple[float, ...],
+    L_exact: tuple[int, ...],
+    L_dmc: int,
+    n_walkers: int,
+    n_burn: int,
+    n_meas: int,
+    dtau_val: float,
+) -> Mapping[str, Any]:
+    return freeze({
+        "nist": nist_helium_reference(),
+        "exact_grid_runs": [
+            helium_exact_grid(L=l_ex, alpha=a, dtau=dtau_val, n_steps=220) for a in alphas for l_ex in L_exact
+        ],
+        "dmc": [
+            stochastic_dmc_helium(L=L_dmc, alpha=a, dtau=dtau_val, n_walkers=n_walkers, n_burn=n_burn, n_meas=n_meas,
+                                  seed=7 + 6 * i)
+            for i, a in enumerate(alphas)
+        ],
+    })
+
+
 def helium_two_walker(
     alphas: tuple[float, ...],
     L_exact: tuple[int, ...],
@@ -1441,17 +1537,10 @@ def helium_two_walker(
     The run's own settings (alpha = fk_alpha and fk_alpha / 2; exact boxes 12 and 16; DMC box 32 with 3000 walkers,
     400 + 400 steps) are in sims/run2263/lab_notes.md."""
     dtau_val = float(config.get("fk_dtau")) if dtau is None else float(dtau)
-    return {
-        "nist": nist_helium_reference(),
-        "exact_grid_runs": [
-            helium_exact_grid(L=l_ex, alpha=a, dtau=dtau_val, n_steps=220) for a in alphas for l_ex in L_exact
-        ],
-        "dmc": [
-            stochastic_dmc_helium(L=L_dmc, alpha=a, dtau=dtau_val, n_walkers=n_walkers, n_burn=n_burn, n_meas=n_meas,
-                                  seed=7 + 6 * i)
-            for i, a in enumerate(alphas)
-        ],
-    }
+    return dict(_helium_two_walker_cached(
+        tuple(float(a) for a in alphas), tuple(int(l_ex) for l_ex in L_exact),
+        int(L_dmc), int(n_walkers), int(n_burn), int(n_meas), dtau_val,
+    ))
 
 
 # ---- 6. Claims table --------------------------------

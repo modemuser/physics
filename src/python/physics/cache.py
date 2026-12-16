@@ -206,13 +206,14 @@ def _write_disk(path: pathlib.Path, value: Any) -> None:
         pass
 
 
-def disk_cache(fn: Callable[..., Any] | None = None, *, maxsize: int | None = None) -> Any:
+def disk_cache(fn: Callable[..., Any] | None = None, *, maxsize: int | None = None, pure_args: bool = False) -> Any:
     """Memoize pure functions in memory and on disk under ~/.cache/physics/<package_hash>/, freezing outputs.
 
-    Bypasses both memory and disk whenever config differs from DEFAULTS or PHYSICS_SET is set; bypasses disk when
-    PHYSICS_NO_DISK_CACHE=1. Safe under read-only/sandboxed directories and corrupt cache files."""
+    Bypasses both memory and disk whenever config differs from DEFAULTS or PHYSICS_SET is set (unless pure_args=True
+    for pure mathematical functions independent of config and alphabet); bypasses disk when PHYSICS_NO_DISK_CACHE=1.
+    Safe under read-only/sandboxed directories and corrupt cache files."""
     if fn is None:
-        return lambda f: disk_cache(f, maxsize=maxsize)
+        return lambda f: disk_cache(f, maxsize=maxsize, pure_args=pure_args)
 
     mem: dict[Any, Any] = {}
     lock = threading.Lock()
@@ -223,7 +224,7 @@ def disk_cache(fn: Callable[..., Any] | None = None, *, maxsize: int | None = No
     @functools.wraps(fn)
     def wrapper(*args: Any, **kwargs: Any) -> Any:
         nonlocal hits, misses
-        if not _is_default_state():
+        if not pure_args and not _is_default_state():
             return freeze(fn(*args, **kwargs))
 
         mem_key = (args, tuple(sorted(kwargs.items())))

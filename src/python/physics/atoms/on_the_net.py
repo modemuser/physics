@@ -17,7 +17,7 @@ from numpy.typing import NDArray
 
 from physics import alphabet
 from physics import config
-from physics.cache import freeze
+from physics.cache import disk_cache, freeze
 from physics.thermo import information
 from physics import particles
 from physics import pipeline
@@ -119,7 +119,7 @@ def _build_net_operator(
     return xs, ys, zs, sx, sy, sz, v_pot, g_eff, mv
 
 
-@lru_cache(maxsize=32)
+@disk_cache(maxsize=32)
 def _solve_net_atom(
     L: int,
     m: float,

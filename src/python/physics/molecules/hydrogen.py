@@ -14,14 +14,14 @@ in the same box are the reference (2 e_1s).
 from __future__ import annotations
 
 import math
-from functools import lru_cache
+from collections.abc import Mapping
 from typing import Any
 
 import numpy as np
 import scipy.sparse.linalg as spla
 
 from physics import alphabet
-from physics.cache import freeze
+from physics.cache import disk_cache, freeze
 from physics.light import exchange
 from physics.atoms import on_the_net
 from physics.atoms.walkers import signed as manybody
@@ -95,23 +95,28 @@ class Net:
         return float(self.c_ee * self.g * np.dot(rho_a, u[self.xs, self.ys, self.zs]))
 
 
-@lru_cache(maxsize=4)
+@disk_cache(maxsize=4)
 def net(L: int | None = None, a_B: float | None = None) -> Net:
     return Net(L, a_B)
 
 
-def atom_reference(L: int | None = None, a_B: float | None = None) -> dict[str, float]:
-    """The hydrogen atom in the same box: e_1s and its own size a = <r>/(3/2)."""
+@disk_cache
+def _atom_reference_cached(L: int | None, a_B: float | None) -> Mapping[str, float]:
     nt = net(L, a_B)
     e, s = nt.states(((0, 0, 0),), k=1)
     w = s[:, 0] ** 2
     d = [np.where(c > nt.L // 2, c - nt.L, c) for c in (nt.xs, nt.ys, nt.zs)]
     r = np.sqrt(d[0] ** 2.0 + d[1] ** 2 + d[2] ** 2)
-    return {"e_1s": float(e[0]), "a": float(np.sum(r * w)) / 1.5}
+    return freeze({"e_1s": float(e[0]), "a": float(np.sum(r * w)) / 1.5})
 
 
-def h2(b: tuple[int, int, int], L: int | None = None, a_B: float | None = None) -> dict[str, float]:
-    """H2+ and H2 with protons at the origin and at b: energies with V_pp, and the parity of the two states."""
+def atom_reference(L: int | None = None, a_B: float | None = None) -> dict[str, float]:
+    """The hydrogen atom in the same box: e_1s and its own size a = <r>/(3/2)."""
+    return dict(_atom_reference_cached(L, a_B))
+
+
+@disk_cache
+def _h2_cached(b: tuple[int, int, int], L: int | None, a_B: float | None) -> Mapping[str, float]:
     nt = net(L, a_B)
     e, s = nt.states(((0, 0, 0), b), k=2)
     R = math.sqrt(sum(x * x for x in b))
@@ -124,9 +129,14 @@ def h2(b: tuple[int, int, int], L: int | None = None, a_B: float | None = None) 
     ci = np.array([[2 * e[0] + j_gg, k_gu], [k_gu, 2 * e[1] + j_uu]])
     singlet = float(np.linalg.eigvalsh(ci)[0]) + v_pp
     triplet = float(e[0] + e[1] + j_gu - k_gu) + v_pp
-    return {"R": R, "e_g": float(e[0]), "e_u": float(e[1]), "v_pp": float(v_pp),
-            "h2plus_g": float(e[0]) + v_pp, "h2plus_u": float(e[1]) + v_pp,
-            "singlet": singlet, "triplet": triplet, "one_config": float(2 * e[0] + j_gg) + v_pp}
+    return freeze({"R": R, "e_g": float(e[0]), "e_u": float(e[1]), "v_pp": float(v_pp),
+                   "h2plus_g": float(e[0]) + v_pp, "h2plus_u": float(e[1]) + v_pp,
+                   "singlet": singlet, "triplet": triplet, "one_config": float(2 * e[0] + j_gg) + v_pp})
+
+
+def h2(b: tuple[int, int, int], L: int | None = None, a_B: float | None = None) -> dict[str, float]:
+    """H2+ and H2 with protons at the origin and at b: energies with V_pp, and the parity of the two states."""
+    return dict(_h2_cached(b, L, a_B))
 
 
 # -- Let go (run 2335): the protons move on E(R) with their own mass -----------------------------------------------

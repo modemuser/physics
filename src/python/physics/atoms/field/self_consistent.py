@@ -15,10 +15,12 @@ mean field, Dirac's local exchange (no correlation), nonrelativistic. Hartree at
 from __future__ import annotations
 
 import re
+from collections.abc import Mapping
 from typing import Any
 
 import numpy as np
 
+from physics.cache import disk_cache, freeze
 from physics.atoms.field.grid import RadialGrid
 
 from physics import si
@@ -77,9 +79,31 @@ def _hartree(g: RadialGrid, n: np.ndarray) -> np.ndarray:
     return q / g.r + tail
 
 
+@disk_cache
+def _solve_cached(z: int, config_items: tuple[tuple[str, tuple[float, float]], ...], tol: float, mix: float,
+                  max_iter: int) -> Mapping[str, Any]:
+    return freeze(_solve_uncached(z, dict(config_items), tol=tol, mix=mix, max_iter=max_iter, grid=None))
+
+
 def solve(z: int, config: dict[str, tuple[float, float]], tol: float = 1e-8, mix: float = 0.4,
           max_iter: int = 400, grid: RadialGrid | None = None) -> dict[str, Any]:
     """The self-consistent field of the configuration; returns the total energy and the subshell energies by spin."""
+    if grid is None:
+        cfg_items = tuple((str(k), (float(v[0]), float(v[1]))) for k, v in config.items())
+        cached = _solve_cached(int(z), cfg_items, float(tol), float(mix), int(max_iter))
+        return {
+            "E": cached["E"],
+            "eps": dict(cached["eps"]),
+            "iterations": cached["iterations"],
+            "density": [a.copy() for a in cached["density"]],
+            "grid": cached["grid"],
+            "mix": cached["mix"],
+        }
+    return _solve_uncached(z, config, tol=tol, mix=mix, max_iter=max_iter, grid=grid)
+
+
+def _solve_uncached(z: int, config: dict[str, tuple[float, float]], tol: float, mix: float,
+                    max_iter: int, grid: RadialGrid | None) -> dict[str, Any]:
     g = grid or RadialGrid(z)
     shells = parse(config)
     T = alphabet.turn()                                  # the sphere's 4 pi is two turns, pi the half turn

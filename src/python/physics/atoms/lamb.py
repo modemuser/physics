@@ -20,12 +20,12 @@ Atomic units, Z = 1; ln k0 in Rydbergs.
 from __future__ import annotations
 
 import math
-from functools import lru_cache
 
 import numpy as np
 from scipy.linalg import solve_banded
 
 from physics import alphabet, config
+from physics.cache import disk_cache
 
 BORROWED_LAWS: tuple[str, ...] = ("law_two_body_recoil",)
 
@@ -47,7 +47,7 @@ def resolvent_1s(k: float, grid=None) -> float:
     return 4.0 * float(np.sum(np.exp(-r) * r**2.5 * w) * h)
 
 
-@lru_cache(maxsize=None)
+@disk_cache(pure_args=True)
 def bethe_log_1s(k_max_list: tuple[float, ...] = (1e3, 3e3, 1e4, 3e4, 1e5), per_decade: int = 60) -> float:
     """ln k0(1s) in Rydbergs, from hydrogen's own levels (Dalgarno-Lewis); S(K) = D ln K - int_0^K F extrapolated in
     K^(-1/2), K^-1 to K -> infinity."""
@@ -121,7 +121,7 @@ def _radial_u(n: int, l: int, r: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     return u, du
 
 
-@lru_cache(maxsize=None)
+@disk_cache(pure_args=True)
 def bethe_log(n: int, l: int, points: int = 40000, k_steps: tuple[float, ...] = (1e6, 3e6, 1e7, 3e7, 1e8),
               per_decade_steps: int = 60) -> float:
     """ln k0(n, l) in Rydbergs from hydrogen's own levels (Dalgarno-Lewis, the levels at or below n taken out and

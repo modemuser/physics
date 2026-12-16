@@ -282,9 +282,14 @@ def _make_defaults() -> dict[str, Setting]:
         Setting(
             name="reflection_order",
             value=(4, 2, 3, 5, 1, 6, 7, 8, 0),
-            meaning="Affine E8 simple reflection order defining the tick w = s_4 s_2 ... s_0",
+            meaning="The order of the nine reflections of affine E8 in the tick, w = s_(o_9) ... s_(o_1): out from the "
+                    "hub, node 4 (the one node of E9's tree with three joins) first, the closing node 0 last. One of 256 "
+                    "orders, all conjugate in E8's Weyl group (CRY-258): every count, ring and bit histogram is the same in "
+                    "all; the order fixes the day vector b and so which roots carry which names (runs 2775, 2776). Kept "
+                    "as chosen (16 Dec: 'note it as a put in')",
             kind="put in",
             used_by=(
+                "machine.tick.STANDARD_ORDER",
                 "modem.screen.tick_powers",
                 "modem.screen.five_chi",
                 "modem.screen.nine_cells",

@@ -160,6 +160,20 @@ def test_target_e8s_diagram_is_forced() -> None:
     assert not re.search(r"^EDGES\s*=\s*\[", src, re.M)
 
 
+def test_the_order_of_the_nine_reflections_is_a_put_in_in_the_ledger() -> None:
+    """The owner, 16 Dec: "Let's leave the 256 orders hard-coded like we did for so long now. Let's just note it as a put
+    in." The order out from the hub, (4, 2, 3, 5, 1, 6, 7, 8, 0), is the ledger's setting reflection_order, kind put in (it
+    fixes the day vector b and so which roots carry which names, runs 2775, 2776); tick.STANDARD_ORDER reads it and
+    tick.py types no order of its own."""
+    from physics import config
+    from physics.machine import tick
+    entry = config.DEFAULTS["reflection_order"]
+    assert entry.kind == "put in" and tuple(entry.value) == (4, 2, 3, 5, 1, 6, 7, 8, 0)
+    assert tick.STANDARD_ORDER == tuple(config.get("reflection_order"))
+    src = (MACHINE / "tick.py").read_text(encoding="utf-8")
+    assert not re.search(r"^STANDARD_ORDER\b[^=]*=\s*\(\s*\d", src, re.M)
+
+
 @expected_failure("put in: the order of the nine reflections (tick.STANDARD_ORDER, one of 256); all 256 are conjugate "
                   "in E8's Weyl group (CRY-258), which buys every conjugation-invariant reading (the order DAY = 30, the "
                   "ring lengths, the characteristic polynomial) but not the bits of a named root")

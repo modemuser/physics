@@ -1408,6 +1408,64 @@ def check_laws_and_observations(site_dir: str) -> None:
     assert "not_evaded" not in obs_html and "Diamonds" not in obs_html
 
 
+def check_claim_pages_and_marks(site_dir: str) -> None:
+    """Step P: every \\mk and .wbmk id has a non-redirect /claims/<ID>.html page, .wbmk links there,
+    and claim pages include statement, public status, runs/tests, and rests-on / rested-on-by."""
+    mk_re = re.compile(r"\\mk\{([^{}]*)\}")
+    id_re = re.compile(r"\b(CRY-NEW-\d+|H-\d{3}|[A-Z]{2,4}-\d+)\b")
+    tex_ids: set[str] = set()
+    for pat in ("paper/*.tex", "paper/**/*.tex"):
+        for fp in glob.glob(os.path.join(ROOT, pat), recursive=True):
+            txt = open(fp, encoding="utf-8", errors="replace").read()
+            for m in mk_re.finditer(txt):
+                tex_ids.update(id_re.findall(m.group(1)))
+    assert len(tex_ids) > 1500, len(tex_ids)
+
+    missing: list[str] = []
+    redirects: list[str] = []
+    for rid in sorted(tex_ids):
+        p = os.path.join(site_dir, "claims", f"{rid}.html")
+        if not os.path.isfile(p):
+            missing.append(rid)
+            continue
+        html_txt = open(p, encoding="utf-8", errors="replace").read()
+        if "http-equiv='refresh'" in html_txt or 'http-equiv="refresh"' in html_txt:
+            redirects.append(rid)
+    assert not missing and not redirects, (
+        f"marked IDs missing/redirected: {len(missing)} missing ({missing[:5]}), "
+        f"{len(redirects)} redirect stubs ({redirects[:5]})"
+    )
+
+    wbmk_span_re = re.compile(r"<span class=[\"']wbmk[^\"']*[\"']>(.*?)</span>", re.S)
+    href_id_re = re.compile(r"""href=["']claims/(CRY-NEW-\d+|H-\d{3}|[A-Z]{2,4}-\d+)\.html["'][^>]*>\1</a>""")
+    bad_marks: list[tuple[str, str]] = []
+    for paper_rel in ("note.html", "letter.html", "article.html", "book.html"):
+        txt = open(os.path.join(site_dir, paper_rel), encoding="utf-8").read()
+        for m in wbmk_span_re.finditer(txt):
+            span = m.group(1)
+            if "progress.html#" in span:
+                bad_marks.append((paper_rel, span[:120]))
+                continue
+            raw = re.sub(r"<[^>]+>", "", span)
+            ids_in_span = id_re.findall(raw)
+            linked_ids = href_id_re.findall(span)
+            for rid in ids_in_span:
+                if rid not in linked_ids:
+                    bad_marks.append((paper_rel, f"unlinked {rid} in {span[:120]}"))
+    assert not bad_marks, f"{len(bad_marks)} bad .wbmk link(s), first 3: {bad_marks[:3]}"
+
+    # Representative content checks: CRY-NEW with runs+tests, old-map marked record, put-in with dependents
+    p_new = open(os.path.join(site_dir, "claims", "CRY-NEW-26.html"), encoding="utf-8").read()
+    for needle in ("<h2>Statement</h2>", "<h2>Runs</h2>", "lab notes", "<h2>Tests</h2>", "test_feynman_kac.py", "<h2>What it rests on</h2>"):
+        assert needle in p_new, f"CRY-NEW-26 missing {needle}"
+    p_bot = open(os.path.join(site_dir, "claims", "BOT-091.html"), encoding="utf-8").read()
+    for needle in ("<h2>Statement</h2>", "s-adopted'>adopted", "<h2>What it rests on</h2>"):
+        assert needle in p_bot, f"BOT-091 missing {needle}"
+    p_putin = open(os.path.join(site_dir, "claims", "CRY-026.html"), encoding="utf-8").read()
+    for needle in ("<h2>What it rests on</h2>", "<h3>Records that rest on it</h3>"):
+        assert needle in p_putin, f"CRY-026 missing {needle}"
+
+
 def main() -> int:
     site_dir = os.path.join(ROOT, "site")
     check_sheets(site_dir)
@@ -1425,6 +1483,7 @@ def main() -> int:
     check_nav(site_dir)
     check_progress_and_proofs(site_dir)
     check_progress_records_graph(site_dir)
+    check_claim_pages_and_marks(site_dir)
     check_cited(site_dir)
     check_scoreboard_contract(site_dir)
     check_scoreboard_live()

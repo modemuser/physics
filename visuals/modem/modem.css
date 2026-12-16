@@ -18,3 +18,4 @@
 @media (max-width:600px){.mp-canvas{height:300px}.mp-tall{height:360px}}
 .mp-wrap{box-sizing:border-box;max-width:min(1100px,100%);overflow-x:hidden}
 .mp-layer p,.mp-read{overflow-wrap:anywhere}
+.mp-bar{position:sticky;top:var(--sn-h,44px);z-index:5;display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:8px 10px;margin:6px 0;background:var(--sn-bg,var(--bg,#fff));border:1px solid var(--line,#8884);border-radius:6px}

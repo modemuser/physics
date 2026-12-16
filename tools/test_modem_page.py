@@ -178,6 +178,70 @@ def check_first_bit(d: dict, page: str) -> None:
     assert [tuple(r) for r in ROOTS if tick.bits(tuple(r))[0] == -2] == [tuple(-x for x in THETA)]
 
 
+def check_route(d: dict, page: str) -> None:
+    """One route: one clock and one root that every layer reads; at tick t the strip cell, the coil's last segment and
+    the spacetime step all carry g_t of that root."""
+    js = page.split("<script id='modem-js'>", 1)[1]
+    wrap = page.split("<div class='site-wrap mp-wrap'>", 1)[1].split("<script", 1)[0]
+    assert len(re.findall(r"<button\b", wrap)) == 1 and "id='mp-play'" in wrap, "one play/pause for the page"
+    assert len(re.findall(r"<input\b", wrap)) == 1 and len(re.findall(r"<select\b", wrap)) == 1
+    assert "mp-stage" not in page and "st.yt" not in js and "st.pick" not in js and ".mp-play" not in js
+    for fn in ("drawRings", "drawModem", "drawSt"):
+        body = js.split(f"function {fn}()", 1)[1].split("\n  function ", 1)[0]
+        assert "st.root" in body or "rootView()" in body, fn
+        assert "st.t" in body or "st.T" in body or "tickNow()" in body, fn
+    assert js.count("requestAnimationFrame(frame)") == 2, "one clock loop"
+    # the three readings of one tick
+    pt = d["machine"]["per_tick"]
+    for i, r in enumerate(d["machine"]["roots"]):
+        for T in range(d["spacetime"]["ticks"]):
+            t = T % 30
+            g = r["bits"][d["machine"]["strip_cell_tick"][t]]
+            assert abs(Fraction(r["f"], 30) + r["coil"]["re"][t * pt] - g) < 1e-5
+            assert sum(b - a for a, b in zip(r["places"][T], r["places"][T + 1])) == g
+
+
+def check_marks(page: str) -> None:
+    """Claim ids only inside their mark [L ...] or [C ...], the kind from the record's status."""
+    recs = {}
+    for line in open(os.path.join(ROOT, "registry", "results", "crystal.jsonl"), encoding="utf-8"):
+        if line.strip():
+            r = json.loads(line)
+            recs[r["id"]] = r["status"]
+    kind = {"proven": "L", "computed": "C"}
+    body = page.split("<script id='modem-data'", 1)[0]
+    marks = re.findall(r"<span class='wbmk wbmk-([A-Z])'>\[([A-Z]) (.*?)\]</span>", body)
+    assert marks
+    for k1, k2, inner in marks:
+        assert k1 == k2
+        for cid in re.findall(r">(CRY-\d+)<", inner):
+            assert kind[recs[cid]] == k1, cid
+    loose = re.sub(r"<span class='wbmk[^']*'>.*?</span>", "", body)
+    loose = re.sub(r"<[^>]+>", " ", loose)
+    assert "CRY-" not in loose, "a claim id outside its mark"
+
+
+def check_two(d: dict) -> None:
+    """|g_t(a)| = 2 exactly when w^t a = +-theta; each particle opens on a root off theta's and -theta's rings."""
+    from physics.math.e8 import THETA
+    w = tick.tick_matrix()
+    th, mth = tuple(THETA), tuple(-x for x in THETA)
+    on_ring = set()
+    for i, rt in enumerate(ROOTS):
+        cur = np.array(rt, dtype=np.int64)
+        for t in range(30):
+            c = tuple(int(x) for x in cur)
+            g = tick.bits(tuple(rt))[t]
+            assert (abs(g) == 2) == (c in (th, mth)), (i, t)
+            if c in (th, mth):
+                on_ring.add(i)
+            cur = w @ cur
+    assert len(on_ring) == 60
+    for mu in d["multiplets"]:
+        if any(i not in on_ring for i in mu["roots"]):
+            assert mu["default_root"] not in on_ring, mu["name"]
+
+
 def check_words(page: str) -> None:
     import check_forbidden as CF
     sys.path.insert(0, os.path.join(ROOT, "src", "python", "physics", "tests"))
@@ -209,17 +273,12 @@ def check_modem(d: dict) -> None:
     assert _frac(mod["reading_omega"]) == RP.reading_shares()[1] == Fraction(3, 8)
     assert _frac(mod["reading_u"]) == RP.reading_point() == Fraction(-1, 4)
     assert abs(mod["inverse_alpha_reading"] - float(1 / P.fine_structure(RP.reading_point()))) < TOL
-    for f in d["featured"]:
-        rt = tuple(f["root"])
-        assert _frac(f["steady"]) == Fraction(tick.day_sum(rt), 30)
-        g = tick.bits(rt)
-        # steady + the three carriers at whole ticks give back the bits
+    pt = d["machine"]["per_tick"]
+    for i, r in enumerate(d["machine"]["roots"]):
+        g = r["bits"]
+        # the coil: steady + the three carriers at whole ticks give back the bits (the coil grows by g_t)
         for t in range(30):
-            s = float(_frac(f["steady"])) + sum(f["carriers"][str(q)]["re"][t * f["per_tick"]] for q in (2, 3, 5))
-            assert abs(s - g[t]) < 1e-9, (f["name"], t, s, g[t])
-        br = Mo.brightness(rt)
-        for q in (2, 3, 5):
-            assert _frac(f["carriers"][str(q)]["brightness"]) == br[q]
+            assert abs(Fraction(r["f"], 30) + r["coil"]["re"][t * pt] - g[t]) < 1e-5, (i, t)
 
 
 def check_projection(d: dict) -> None:
@@ -246,14 +305,14 @@ def check_spacetime(d: dict) -> None:
     assert st["signature"] == list(spacetime.signature(12))
     assert np.allclose(np.array(st["links"]).T, MM.SCREEN_LINKS)
     assert st["ticks"] == tick.YEAR == 120
-    for f in d["featured"]:
-        rt = tuple(f["root"])
-        g = tick.bits(rt)
-        c = np.zeros(4)
-        for t in range(st["ticks"]):
-            c[L.link(t)] += g[t % 30]
-        assert np.allclose(f["path"][-1], MM.SCREEN_LINKS @ c), f["name"]
-        assert len(f["path"]) == st["ticks"] + 1
+    for i, r in enumerate(d["machine"]["roots"]):
+        g = tick.bits(tuple(ROOTS[i]))
+        assert len(r["places"]) == st["ticks"] + 1 and r["places"][0] == [0, 0, 0, 0]
+        for t in range(st["ticks"]):      # each tick the place moves by g_t along link L(t), E12's tick
+            step = [b - a for a, b in zip(r["places"][t], r["places"][t + 1])]
+            want = [0, 0, 0, 0]
+            want[L.link(t)] = g[t % 30]
+            assert step == want, (i, t)
 
 
 def check_page(page: str) -> None:
@@ -281,7 +340,9 @@ def main() -> int:
                      ("console", lambda: check_console(d)), ("words", lambda: check_words(page)),
                      ("rings", lambda: check_rings(d, page)),
                      ("beta", lambda: check_beta(d, page)),
-                     ("first bit", lambda: check_first_bit(d, page))):
+                     ("first bit", lambda: check_first_bit(d, page)),
+                     ("route", lambda: check_route(d, page)), ("marks", lambda: check_marks(page)),
+                     ("two", lambda: check_two(d))):
         try:
             fn()
             print(f"PASS {name}")

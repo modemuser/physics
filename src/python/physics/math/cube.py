@@ -257,3 +257,159 @@ def positive_roots_filled(frame: str = "bit", bits: bool = False) -> list[tuple[
             if sorted(abs(x) for x in over_axes(p, frame)) == [0, 1, 1]:
                 out.add(p)
     return sorted(out)
+
+
+# ---------------------------------------------------------------- over the tick and the bit (run 2777)
+# Tom, 16 Dec: "The honest base maybe just tick and bit." With c and hbar read as counts (one link a tick, one full
+# turn), the axes (M, L, T, bit) fall onto two: a quantity of exponents (m, l, t, k) sits at tick^(t + l - m) bit^k.
+# c and hbar go to the origin, k_B to the bit, G to tick^2 (the tick is the Planck time, the square root of G), and
+# Lambda to tick^-2. The kernel over (M, L, T) is exactly the whole-number span of c and hbar, so the determinant 2 of
+# (c, hbar, G) is G's tick exponent: the one number left.
+#
+# The walk's mass term (modem.translation.hand_flip) flips a chronon's hand at the Margolus-Levitin time t = pi/(2m):
+# a mass of m a tick makes 2m/pi flips a tick, so m = (pi/2) (flips per tick), a quarter turn per flip rate.
+TICK_AND_BIT = ("tick", "bit")
+ON_TICK_AND_BIT: dict[str, tuple[int, int]] = {"M": (-1, 0), "L": (1, 0), "T": (1, 0), "bit": (0, 1)}
+MARGOLUS_LEVITIN_FACTOR = Fraction(1, 4)    # number: of a turn, the walk's rest energy per flip rate (pi/2), hand_flip
+
+# The quantities as the SI defines them, over UNITS (M, L, T, bit) (definitions, nothing measured); temperature is an
+# energy per bit (run 2769)
+QUANTITIES: dict[str, tuple[int, int, int, int]] = {
+    "pure number": (0, 0, 0, 0), "action": (1, 2, -1, 0), "velocity": (0, 1, -1, 0),
+    "time": (0, 0, 1, 0), "length": (0, 1, 0, 0),
+    "energy": (1, 2, -2, 0), "mass": (1, 0, 0, 0), "momentum": (1, 1, -1, 0), "frequency": (0, 0, -1, 0),
+    "acceleration": (0, 1, -2, 0),
+    "area": (0, 2, 0, 0), "time squared": (0, 0, 2, 0),
+    "force": (1, 1, -2, 0), "power": (1, 2, -3, 0), "curvature": (0, -2, 0, 0), "mass squared": (2, 0, 0, 0),
+    "volume": (0, 3, 0, 0), "energy density": (1, -1, -2, 0),
+    "entropy": (0, 0, 0, 1), "heat capacity": (0, 0, 0, 1),
+    "temperature": KELVIN, "inverse temperature": tuple(-x for x in KELVIN),
+    "entropy rate": (0, 0, -1, 1), "entropy flux": (0, -2, -1, 1), "entropy per energy": (-1, -2, 2, 1),
+    "inverse entropy": (0, 0, 0, -1),
+}
+# The textbook law that says what each occupied cell is (borrowed forms, like LAWS)
+CELL_LAWS: dict[tuple[int, int], str] = {
+    (0, 0): "hbar and c are counts: one full turn, one link a tick; nu t (Margolus-Levitin) a count",
+    (1, 0): "light: one link a tick; Compton: lambda = hbar/(m c) = (2/pi) c tick / nu",
+    (-1, 0): "Margolus-Levitin: E = (pi/2) hbar nu; Planck: E = hbar omega; Einstein: E = m c^2",
+    (2, 0): "Planck length: l_P^2 = hbar G / c^3 (G is tick^2); lambda_C r_s = 2 l_P^2",
+    (-2, 0): "Einstein: G_mn = 8 pi G T_mn (curvature); Planck force c^4/G; Hawking's luminosity hbar c^6/(G^2 M^2)",
+    (3, 0): "volume: the cube of a length",
+    (-4, 0): "energy density: Einstein's T_00, Stefan-Boltzmann's u = a T^4",
+    (0, 1): "Boltzmann: S = k_B ln W; Bekenstein-Hawking: S = A/(4 ln 2 l_P^2) bits",
+    (0, -1): "an inverse heat capacity, dT/dE",
+    (-1, -1): "Landauer: eps = k_B T ln 2, an energy per bit; Unruh: k_B T = hbar a/(2 pi c); Hawking",
+    (1, 1): "Boltzmann's beta = 1/(k_B T), bits per energy",
+    (-1, 1): "an entropy rate: bits per tick (Bremermann, Landauer's power eps nu)",
+    (-3, 1): "an entropy flux: Stefan-Boltzmann's s = (4/3) sigma T^3",
+}
+
+
+def over_tick_and_bit(x) -> tuple[int, int]:
+    """(tick, bit) exponents with c and hbar as counts: a constant by name, a quantity by name, a vector over UNITS
+    (M, L, T, bit), or a group (exponents of hbar, G, k_B, with c = 1)."""
+    if isinstance(x, str):
+        v = CONSTANTS[x] if x in CONSTANTS else QUANTITIES[x]
+    elif len(x) == 3:                                       # a group over AXES (hbar, G, k_B)
+        v = tuple(sum(e * CONSTANTS[a][i] for e, a in zip(x, AXES)) for i in range(len(UNITS)))
+    else:
+        v = tuple(x)
+    return tuple(sum(e * ON_TICK_AND_BIT[u][j] for e, u in zip(v, UNITS)) for j in range(2))
+
+
+def law_over_tick_and_bit(name: str, bits: bool = False) -> tuple[tuple[int, int], ...]:
+    """where each group of a law of LAWS lands over (tick, bit): its constant factor, made primitive; bits=True reads
+    the law in bits (k_B out, its power into ln 2)"""
+    return tuple(over_tick_and_bit(primitive(e)) for e in _groups(name, bits))
+
+
+def kernel_index_of_c_and_hbar() -> int:
+    """the index of the whole-number span of c and hbar in the kernel of (m, l, t) -> t + l - m over (M, L, T): the
+    kernel has the basis (1, 0, 1), (0, 1, -1); the index is |det| of c, hbar in that basis"""
+    def coords(v):                                          # v = a (1, 0, 1) + b (0, 1, -1)
+        return v[0], v[1]
+    (a1, b1), (a2, b2) = coords(CONSTANTS["c"][:3]), coords(CONSTANTS["hbar"][:3])
+    for n in ("c", "hbar"):
+        m, l, t = CONSTANTS[n][:3]
+        assert t + l - m == 0 and t == m - l, n
+    return abs(a1 * b2 - a2 * b1)
+
+
+def tick_and_bit_table(span: int = 2) -> dict[tuple[int, int], tuple[tuple[str, ...], str]]:
+    """{(a, b): (the quantities at tick^a bit^b, the law that says so)} for a, b in -span..span"""
+    out = {}
+    for a in range(-span, span + 1):
+        for b in range(-span, span + 1):
+            qs = tuple(q for q in QUANTITIES if over_tick_and_bit(q) == (a, b))
+            out[(a, b)] = (qs, CELL_LAWS.get((a, b), "") if qs else "")
+    return out
+
+
+def compton_links(nu) -> float:
+    """the reduced Compton length in links of a body of nu flips (bits) a tick: lambda = hbar/(m c) with
+    m = (pi/2) nu Planck masses: (2/pi)/nu, ticks per bit"""
+    from physics.math import alphabet
+    return 1 / (float(MARGOLUS_LEVITIN_FACTOR) * alphabet.turn() * float(nu))
+
+
+def schwarzschild_links(nu) -> float:
+    """the Schwarzschild radius in links of a body of nu flips a tick: r_s = 2 G m / c^2 = 2 m (Planck units) = pi nu,
+    bits per tick"""
+    from physics.math import alphabet
+    (coeff, _), = [c for _, c in LAWS["Schwarzschild"]]
+    return float(coeff) * float(MARGOLUS_LEVITIN_FACTOR) * alphabet.turn() * float(nu)
+
+
+def two_lengths_coefficient(planck: str = "hbar") -> float:
+    """lambda_C r_s / l_P^2 as written with hbar (reduced Compton length) or h (Compton wavelength h/(m c)):
+    Schwarzschild's coefficient, times a full turn for h"""
+    from physics.math import alphabet
+    (coeff, _), = [c for _, c in LAWS["Schwarzschild"]]
+    return float(coeff) * (alphabet.turn() if planck == "h" else 1.0)
+
+
+def over_the_tick(x) -> int:
+    """the tick exponent with c, hbar and k_B all counts (one link a tick, one full turn, one bit = ln 2 nats): the
+    base is one unit, the tick; G lands at 2"""
+    return over_tick_and_bit(x)[0]
+
+
+def kernel_index_of_the_counts() -> int:
+    """the index of the whole-number span of c, hbar, k_B in the kernel of (m, l, t, k) -> t + l - m over UNITS: the
+    kernel's basis (1, 0, 1, 0), (0, 1, -1, 0), (0, 0, 0, 1); the index is |det| of c, hbar, k_B in that basis"""
+    rows = []
+    for n in ("c", "hbar", "k_B"):
+        m, l, t, k = CONSTANTS[n]
+        assert t + l - m == 0, n
+        rows.append([Fraction(m), Fraction(l), Fraction(k)])     # coordinates in the kernel's basis
+    a = rows
+    det = (a[0][0] * (a[1][1] * a[2][2] - a[1][2] * a[2][1]) - a[0][1] * (a[1][0] * a[2][2] - a[1][2] * a[2][0])
+           + a[0][2] * (a[1][0] * a[2][1] - a[1][1] * a[2][0]))
+    return abs(int(det))
+
+
+def horizon_area_per_nat() -> Fraction:
+    """a horizon's area per nat of entropy in tick-squares (l_P^2), from the laws as written: S = 4 pi G M^2/(hbar c)
+    (Bekenstein-Hawking's coefficient) and A = 4 pi r_s^2, r_s = 2 G M/c^2 (Schwarzschild's): 4 pi 2^2 / (4 pi) = 4,
+    Schwarzschild's 2 squared"""
+    (s_coeff, s_pi), = [c for _, c in LAWS["Bekenstein-Hawking"]]
+    (r_coeff, _), = [c for _, c in LAWS["Schwarzschild"]]
+    assert s_pi == 1                                        # S's 4 pi against the sphere's 4 pi
+    return Fraction(4) * r_coeff ** 2 / s_coeff
+
+
+def over_the_constants(v) -> dict[str, Fraction]:
+    """a vector over UNITS (or a quantity by name) as powers of c, hbar, G, k_B: its Planck unit. G's power is half the
+    tick exponent, a half-integer for an odd one: the one square root (the determinant 2)"""
+    v = QUANTITIES[v] if isinstance(v, str) else v
+    names = ("c", "hbar", "G", "k_B")
+    m = [[Fraction(CONSTANTS[n][j]) for n in names] + [Fraction(v[j])] for j in range(len(UNITS))]
+    for i in range(4):                                      # Gauss-Jordan on the 4 x 4 (determinant -2, so invertible)
+        p = next(r for r in range(i, 4) if m[r][i] != 0)
+        m[i], m[p] = m[p], m[i]
+        m[i] = [x / m[i][i] for x in m[i]]
+        for r in range(4):
+            if r != i and m[r][i] != 0:
+                f = m[r][i]
+                m[r] = [a - f * b for a, b in zip(m[r], m[i])]
+    return {n: m[i][4] for i, n in enumerate(names) if m[i][4]}

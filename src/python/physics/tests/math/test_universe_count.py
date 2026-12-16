@@ -20,12 +20,13 @@ from __future__ import annotations
 import math
 import sys
 from collections import Counter
+from itertools import product
 from fractions import Fraction
 
 import numpy as np
 
 from physics import config
-from physics.math import alphabet, counts, e8
+from physics.math import alphabet, counts, cube, e8
 from physics.math.e8 import ROOTS, act, icosian
 from physics.machine.tick import tick_matrix
 from physics.observer import spacetime
@@ -131,6 +132,44 @@ def test_e8s_coxeter_element_cuts_the_light_roots_into_64_days() -> None:
     assert Counter(len(o) for o in e8.orbits(c8)) == {alphabet.DALETH: 8}
     assert 2 * higher.link_count(N) * 8 == 64 == 4 ** 3 and 64 * alphabet.DALETH == 1920
     assert Counter(len(o) for o in e8.orbits(tick_matrix())) == {15: 6, 5: 6, 10: 4, 30: 2, 6: 2, 3: 2, 2: 1}
+
+
+def _d5_orbit(node: int) -> list[tuple[int, ...]]:
+    """The W(E5) orbit of the fundamental weight of `node` (1..5), in Dynkin labels, by the five reflections."""
+    C = e8.CARTAN[:5, :5]
+    start = tuple(1 if i == node - 1 else 0 for i in range(5))
+    seen, frontier = {start}, [start]
+    while frontier:
+        nxt = []
+        for lam in frontier:
+            for k in range(5):
+                mu = tuple(lam[j] - lam[k] * int(C[k, j]) for j in range(5))
+                if mu not in seen:
+                    seen.add(mu)
+                    nxt.append(mu)
+        frontier = nxt
+    return sorted(seen)
+
+
+def test_the_sixteen_of_w_e5_are_the_hypercubes_corners() -> None:
+    """The 16 in |W(E5)| = 16 |W(E4)| is the orbit of omega_5, a spinor of D5: in the orthonormal frame of the vector
+    weights (the orbit of omega_1, ten vectors +-eps_i) its members are (+-1/2)^5 with an even count of minus signs,
+    so the first four signs fix the fifth, and dropping it maps the sixteen one to one onto the corners (+-1)^4 of the
+    package's hypercube over its four units (cube.UNITS). A reading of the 16 (Tom's guide, 1920 = 16 beth = the
+    hypercube's corners x a year); no step derives the Hubble sphere's count from it."""
+    Ci = e8.exact_inverse(e8.CARTAN[:5, :5].tolist())
+    dot = lambda a, b: sum(a[i] * Ci[i][j] * b[j] for i in range(5) for j in range(5))
+    vec = _d5_orbit(1)
+    assert len(vec) == 10 and all(tuple(-x for x in v) in vec for v in vec)
+    eps = sorted({max(v, tuple(-x for x in v)) for v in vec})
+    assert [[dot(a, b) for b in eps] for a in eps] == [[int(i == j) for j in range(5)] for i in range(5)]
+    spin = _d5_orbit(5)
+    assert len(spin) == 16 == e8.storey_orbit_sizes()[5] == e8.weyl_order(5) // e8.weyl_order(4)
+    signs = [tuple(int(2 * dot(s, e)) for e in eps) for s in spin]
+    assert all(set(map(abs, t)) == {1} for t in signs) and len({math.prod(t) for t in signs}) == 1
+    corners = {t[:4] for t in signs}
+    assert len(corners) == 16 and corners == set(product((-1, 1), repeat=len(cube.UNITS)))
+    assert len(corners) * alphabet.BETH == 1920
 
 
 @expected_failure("no step forces it (run 2762): |W(D5)|, E12's 1920 light roots and <W^15, H^6> are 1920, the third "

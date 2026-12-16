@@ -29,6 +29,7 @@ frequencies follow from them.
 """
 from __future__ import annotations
 
+from collections.abc import Mapping
 import itertools
 import math
 from dataclasses import dataclass
@@ -43,6 +44,7 @@ from physics import alphabet
 from physics.e8 import CARTAN
 from physics.counts import RANK
 from physics.modem import screen
+from physics.cache import freeze
 
 FIVE = 5
 Vec = tuple[Fraction, ...]
@@ -150,13 +152,13 @@ def p5(x: Sequence[Any]) -> Vec:
 
 @lru_cache(maxsize=1)
 def _P5() -> tuple[tuple[Fraction, ...], ...]:
-    return screen.P5()
+    return freeze(screen.P5())
 
 
 @lru_cache(maxsize=1)
 def shadows() -> tuple[Vec, ...]:
     """the five chronons' shadows f_j = P_5 chi_j on V_5"""
-    return tuple(p5(c) for c in screen.five_chi())
+    return freeze(tuple(p5(c) for c in screen.five_chi()))
 
 
 def five_coords(x: Sequence[Any]) -> N5:
@@ -203,7 +205,7 @@ def norm_n(n: Sequence[int]) -> Fraction:
 @lru_cache(maxsize=1)
 def tick() -> NDArray[np.int64]:
     """the tick w of the screen's own order (w chi_j = chi_(j+1))"""
-    return np.array(screen.tick_powers()[1], dtype=np.int64)
+    return freeze(np.array(screen.tick_powers()[1], dtype=np.int64))
 
 
 def _matrix_on_n(M: Sequence[Sequence[int]] | NDArray[Any]) -> NDArray[np.int64]:
@@ -218,13 +220,13 @@ def _matrix_on_n(M: Sequence[Sequence[int]] | NDArray[Any]) -> NDArray[np.int64]
 
 @lru_cache(maxsize=1)
 def tick_on_n() -> NDArray[np.int64]:
-    return _matrix_on_n(tick())
+    return freeze(_matrix_on_n(tick()))
 
 
 @lru_cache(maxsize=1)
 def inflation() -> NDArray[np.int64]:
     """Sigma = I + w + w^-1 (screen.sigma_matrix), read on n"""
-    return _matrix_on_n(screen.sigma_matrix())
+    return freeze(_matrix_on_n(screen.sigma_matrix()))
 
 
 def inflate(n: Sequence[int]) -> N5:
@@ -244,7 +246,7 @@ def _grams() -> tuple[tuple[Golden, ...], tuple[Golden, ...]]:
         a, b = ip(f[0], f[j]), ip(f[0], Kf[j])
         gs.append((Golden(a) + ONE_OVER_ROOT5 * b) / 2)
         gu.append((Golden(a) - ONE_OVER_ROOT5 * b) / 2)
-    return tuple(gs), tuple(gu)
+    return freeze((tuple(gs), tuple(gu)))
 
 
 def _in_basis(g: Sequence[Golden]) -> tuple[Point, ...]:
@@ -261,7 +263,7 @@ def _in_basis(g: Sequence[Golden]) -> tuple[Point, ...]:
 
 @lru_cache(maxsize=1)
 def _u() -> tuple[Point, ...]:
-    return _in_basis(_grams()[1])
+    return freeze(_in_basis(_grams()[1]))
 
 
 def _norm_in(n: Sequence[int], g: Sequence[Golden]) -> Golden:
@@ -286,7 +288,7 @@ def hidden_n(n: Sequence[int]) -> Point:
 @lru_cache(maxsize=1)
 def _float_planes() -> tuple[NDArray[np.float64], NDArray[np.float64]]:
     chi = screen.five_chi()
-    return (np.array([screen.project_screen(c) for c in chi]), np.array([screen.project_window(c)[0] for c in chi]))
+    return freeze(((np.array([screen.project_screen(c) for c in chi]), np.array([screen.project_window(c)[0] for c in chi]))))
 
 
 def screen_xy(n: Sequence[int]) -> tuple[float, float]:
@@ -375,20 +377,20 @@ def least_vectors(k: int) -> tuple[N5, ...]:
     """the least vectors of the coset A4 + k of A4*, in n (lifted)"""
     k %= FIVE
     if k == 0:
-        return ((0,) * FIVE,)
+        return freeze((((0,) * FIVE,)))
     found: dict[N5, Fraction] = {}
     for c in itertools.product(range(-2, 3), repeat=FIVE - 1):
         n = tuple(c) + (0,)
         if depth_n(n) == k:
             found[lift(n)] = norm_n(n)
     least = min(found.values())
-    return tuple(sorted(n for n, v in found.items() if v == least))
+    return freeze(tuple(sorted(n for n, v in found.items() if v == least)))
 
 
 @lru_cache(maxsize=None)
 def window(k: int) -> tuple[Point, ...]:
     """the window of depth k: the hidden shadow of the Delone cell of A4 + k around the origin"""
-    return tuple(hull(hidden_n(n) for n in least_vectors(k % FIVE)))
+    return freeze(tuple(hull(hidden_n(n) for n in least_vectors(k % FIVE))))
 
 
 def _direction(toward: tuple[int, int]) -> Point:
@@ -519,18 +521,18 @@ def regions(k: int) -> tuple[tuple[tuple[Point, ...], Config], ...]:
         cy = sum((p[1] for p in cell), Golden(0)) / len(cell)
         nb = [(j, s) for j, s, W in nws if in_polygon((cx, cy), W)]
         out.append((tuple(cell), (_star_of(nb), k in (2, 3))))
-    return tuple(out)
+    return freeze(tuple(out))
 
 
 @lru_cache(maxsize=1)
-def frequencies() -> dict[Config, Golden]:
+def frequencies() -> Mapping[Config, Golden]:
     """each configuration's share of the windows' area, exact in Q(phi)"""
     total = sum((area(list(window(k))) for k in range(1, FIVE)), Golden(0))
     out: dict[Config, Golden] = {}
     for k in range(1, FIVE):
         for cell, conf in regions(k):
             out[conf] = out.get(conf, Golden(0)) + area(list(cell)) / total
-    return out
+    return freeze(out)
 
 
 def configuration_of_region(n: Sequence[int], toward: tuple[int, int] = (0, 1)) -> Config:

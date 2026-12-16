@@ -40,6 +40,7 @@ from physics.e8 import CARTAN, EDGES, I8, ROOTS, S, THETA, Root, word
 from physics.machine.tick import STANDARD_ORDER
 from physics.modem import modulation
 from physics.counts import DAY, RANK
+from physics.cache import freeze
 
 IntArray = NDArray[np.int64]
 _THETA_ROW: IntArray = np.array(THETA, dtype=np.int64) @ CARTAN          # <x, theta> = _THETA_ROW . x
@@ -163,7 +164,7 @@ def _rows(key: bytes) -> IntArray:
     for _ in range(DAY):
         out.append(_THETA_ROW @ P)
         P = g @ P
-    return np.array(out, dtype=np.int64)
+    return freeze(np.array(out, dtype=np.int64))
 
 
 def rows(g: IntArray) -> IntArray:
@@ -203,7 +204,7 @@ def modem_period(a: Root) -> int:
 @lru_cache(maxsize=None)
 def _ramanujan_circulant(d: int) -> IntArray:
     """C[t, u] = c_d(u - t): the carrier d of a word g is C g / 30"""
-    return np.array([[modulation.ramanujan(d, (u - t) % DAY) for u in range(DAY)] for t in range(DAY)], dtype=np.int64)
+    return freeze(np.array([[modulation.ramanujan(d, (u - t) % DAY) for u in range(DAY)] for t in range(DAY)], dtype=np.int64))
 
 
 def word_carrier(word_: Sequence[int | Fraction], d: int) -> tuple[Fraction, ...]:
@@ -238,7 +239,7 @@ def window_rank(g: IntArray, t0: int) -> int:
 @lru_cache(maxsize=None)
 def _adjugate(key: bytes) -> tuple[IntArray, int]:
     A = sp.Matrix(np.frombuffer(key, dtype=np.int64).reshape(RANK, RANK).tolist())
-    return np.array(A.adjugate().tolist(), dtype=np.int64), int(A.det())
+    return freeze((np.array(A.adjugate().tolist(), dtype=np.int64), int(A.det())))
 
 
 def _solve_exact(A: IntArray, b: Sequence[Fraction | int]) -> tuple[Fraction, ...] | None:
@@ -301,7 +302,7 @@ def multiple_of_a_root(v: Sequence[Fraction]) -> tuple[Fraction, Root] | None:
 
 @lru_cache(maxsize=1)
 def _euclid() -> NDArray[np.float64]:
-    return np.linalg.cholesky(CARTAN.astype(float)).T
+    return freeze(np.linalg.cholesky(CARTAN.astype(float)).T)
 
 
 @lru_cache(maxsize=1)
@@ -312,7 +313,7 @@ def _layered_basis() -> NDArray[np.float64]:
     L = B @ tick_screen._layered_projector() @ np.linalg.inv(B)
     U, s, _ = np.linalg.svd(L)
     assert abs(s[0] - 1) < 1e-9 and abs(s[1] - 1) < 1e-9 and s[2] < 1e-9
-    return U[:, :2].T
+    return freeze(U[:, :2].T)
 
 
 def screen_point(a: Sequence[int], which: str) -> complex:

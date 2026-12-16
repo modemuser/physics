@@ -32,6 +32,7 @@ No Setting is read or added.
 """
 from __future__ import annotations
 
+from collections.abc import Mapping
 import math
 from collections import Counter
 from fractions import Fraction
@@ -47,6 +48,7 @@ from physics.counts import RANK, ROOT_COUNT
 from physics.e8 import bracket as B
 from physics.machine import tick as TK
 from physics.modem import fluid as FL
+from physics.cache import freeze
 
 DIM: int = ROOT_COUNT + RANK                          # 248
 NCOORD: int = ROOT_COUNT + RANK * RANK                # 304: root populations + the Cartan's density entries
@@ -59,7 +61,7 @@ _I: complex = alphabet.i()
 @lru_cache(maxsize=1)
 def _cholesky() -> NDArray[np.float64]:
     """L with C = L L^T: the orthonormal Cartan vectors are the columns of L^-T (in the H_i)."""
-    return np.linalg.cholesky(_C.astype(float))
+    return freeze(np.linalg.cholesky(_C.astype(float)))
 
 
 @lru_cache(maxsize=1)
@@ -67,7 +69,7 @@ def _frame() -> NDArray[np.float64]:
     """T: the orthonormal one-body basis in the Chevalley basis (roots as they are, Cartan by L^-T)."""
     t = np.eye(DIM)
     t[ROOT_COUNT:, ROOT_COUNT:] = np.linalg.inv(_cholesky().T)
-    return t
+    return freeze(t)
 
 
 def _weights() -> NDArray[np.int64]:
@@ -91,11 +93,11 @@ def _omega_orthonormal() -> sp.csr_matrix:
     om = om / (2 * B.dual_coxeter_number())
     t = sp.csr_matrix(_frame())
     tinv = sp.csr_matrix(np.linalg.inv(_frame()))
-    return (sp.kron(tinv, tinv) @ om @ sp.kron(t, t)).tocsr()
+    return freeze((sp.kron(tinv, tinv) @ om @ sp.kron(t, t)).tocsr())
 
 
 @lru_cache(maxsize=1)
-def _blocks() -> dict[int, tuple[NDArray[np.int64], NDArray[np.float64]]]:
+def _blocks() -> Mapping[int, tuple[NDArray[np.int64], NDArray[np.float64]]]:
     """By block size d: (index (nb, d) of pair states, Omega (nb, d, d)) for every weight block."""
     wt = _weights()
     tot = (wt[:, None, :] + wt[None, :, :]).reshape(-1, RANK)
@@ -120,7 +122,7 @@ def _blocks() -> dict[int, tuple[NDArray[np.int64], NDArray[np.float64]]]:
         keep = pos[blk[om.row]] >= 0
         mat[pos[blk[om.row[keep]]], loc[om.row[keep]], loc[om.col[keep]]] = om.data[keep]
         out[d] = (idx, mat)
-    return out
+    return freeze(out)
 
 
 def block_census() -> dict[int, int]:
@@ -144,16 +146,16 @@ def zero_block_spectrum() -> dict[Fraction, int]:
 
 
 @lru_cache(maxsize=1)
-def _eigen() -> dict[int, tuple[NDArray[np.float64], NDArray[np.float64]]]:
-    return {d: np.linalg.eigh((m + m.transpose(0, 2, 1)) / 2) for d, (_, m) in _blocks().items()}
+def _eigen() -> Mapping[int, tuple[NDArray[np.float64], NDArray[np.float64]]]:
+    return freeze({d: np.linalg.eigh((m + m.transpose(0, 2, 1)) / 2) for d, (_, m) in _blocks().items()})
 
 
 @lru_cache(maxsize=8)
-def _unitaries(theta: float) -> dict[int, NDArray[np.complex128]]:
+def _unitaries(theta: float) -> Mapping[int, NDArray[np.complex128]]:
     out = {}
     for d, (ev, vec) in _eigen().items():
         out[d] = np.einsum("bij,bj,bkj->bik", vec, np.exp(_I * theta * ev), vec)
-    return out
+    return freeze(out)
 
 
 def unitarity_defect(theta: float) -> float:
@@ -306,14 +308,14 @@ def collide(s: State, theta: float) -> State:
 
 @lru_cache(maxsize=1)
 def turn_permutation() -> NDArray[np.int64]:
-    return FL.ring_step()
+    return freeze(FL.ring_step())
 
 
 @lru_cache(maxsize=1)
 def _cartan_turn() -> NDArray[np.float64]:
     """w on the orthonormal Cartan: L^T w L^-T."""
     lc = _cholesky()
-    return lc.T @ TK.tick_matrix().astype(float) @ np.linalg.inv(lc.T)
+    return freeze(lc.T @ TK.tick_matrix().astype(float) @ np.linalg.inv(lc.T))
 
 
 def turn(s: State) -> State:
@@ -462,7 +464,7 @@ def linear_meeting(theta: float) -> NDArray[np.complex128]:
         eps.f, eps.rho = e[:ROOT_COUNT].real, e[ROOT_COUNT:].reshape(RANK, RANK)
         out = _bilinear(eps.matrix(), eye, theta, cart) / DIM - np.trace(eps.rho) * eye / DIM
         cols.append(np.concatenate([np.diag(out)[:ROOT_COUNT], out[ROOT_COUNT:, ROOT_COUNT:].ravel()])[:, None])
-    return np.concatenate(cols, axis=1)
+    return freeze(np.concatenate(cols, axis=1))
 
 
 def linear_meeting_columns_slow(theta: float, columns: Any) -> NDArray[np.complex128]:
@@ -485,7 +487,7 @@ def _turn_matrix() -> NDArray[np.float64]:
     t[turn_permutation(), np.arange(ROOT_COUNT)] = 1
     mw = _cartan_turn()
     t[ROOT_COUNT:, ROOT_COUNT:] = np.kron(mw, mw)
-    return t
+    return freeze(t)
 
 
 def linear_tick(kappa: Any, theta: float, rule: str) -> NDArray[np.complex128]:
@@ -560,7 +562,7 @@ def in_plane_shear_nu(kappa: float, theta: float, rule: str) -> float | None:
 def still_line() -> NDArray[np.float64]:
     """The tick's still line P1 (w v = v), a unit vector in the Cartan metric (root coordinates)."""
     p1 = np.array(TK.day_vector(), dtype=float)
-    return p1 / math.sqrt(p1 @ _C @ p1)
+    return freeze(p1 / math.sqrt(p1 @ _C @ p1))
 
 
 def still_line_momentum(s: State) -> float:

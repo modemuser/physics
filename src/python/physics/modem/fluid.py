@@ -29,6 +29,7 @@ from physics.counts import DAY, ROOT_COUNT
 from physics.e8 import bracket as B
 from physics.machine import holons, tick
 from physics.modem import screen
+from physics.cache import freeze
 
 ROOTS: NDArray[np.int64] = np.array(e8.ROOTS, dtype=np.int64)
 RULES = holons.HolonNet.RULES
@@ -39,7 +40,7 @@ def ring_step() -> NDArray[np.int64]:
     """perm[i] = the index of w a_i: the tick on the roots"""
     index = {tuple(int(v) for v in r): i for i, r in enumerate(ROOTS)}
     w = tick.tick_matrix()
-    return np.array([index[tuple(int(v) for v in w @ r)] for r in ROOTS], dtype=np.int64)
+    return freeze(np.array([index[tuple(int(v) for v in w @ r)] for r in ROOTS], dtype=np.int64))
 
 
 @lru_cache(maxsize=4)
@@ -87,7 +88,7 @@ def _parts() -> tuple[NDArray[np.float64], NDArray[np.float64], NDArray[np.float
     P = np.array([screen.project_screen(e) for e in eye]).T
     Hd = np.array([screen.project_window(e)[0] for e in eye]).T
     V4 = np.array([screen.project_window(e)[1] for e in eye]).T
-    return P, Hd, V4
+    return freeze((P, Hd, V4))
 
 
 def screen_part(v: Any) -> NDArray[np.float64]:

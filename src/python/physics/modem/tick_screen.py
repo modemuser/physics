@@ -34,6 +34,7 @@ Nothing here is put in: c', the planes, the window, the unit and the classes com
 """
 from __future__ import annotations
 
+from collections.abc import Mapping
 import cmath
 import itertools
 import math
@@ -50,6 +51,7 @@ from physics.alphabet import DALETH as DAY
 from physics.e8 import CARTAN, EDGES, ROOT_ARRAY, ROOTS, Root, orbits, word
 from physics.machine import tick as TK
 from physics.machine import two_ticks
+from physics.cache import freeze
 
 RANK = len(CARTAN)
 PLANES: tuple[int, ...] = tuple(m for m in range(1, DAY // 2) if math.gcd(m, DAY) == 1)   # 1, 7, 11, 13
@@ -119,7 +121,7 @@ def exponents(M: IntArray) -> tuple[int, ...]:
 @lru_cache(maxsize=1)
 def _euclid() -> NDArray[np.float64]:
     """B with B^T B = CARTAN: x's Euclidean vector is B x"""
-    return np.linalg.cholesky(CARTAN.astype(float)).T
+    return freeze(np.linalg.cholesky(CARTAN.astype(float)).T)
 
 
 def plane_functionals(M: IntArray, phase_from: Sequence[int] | None = None) -> dict[int, NDArray[np.complex128]]:
@@ -144,9 +146,9 @@ def plane_functionals(M: IntArray, phase_from: Sequence[int] | None = None) -> d
 
 
 @lru_cache(maxsize=1)
-def _F() -> dict[int, NDArray[np.complex128]]:
+def _F() -> Mapping[int, NDArray[np.complex128]]:
     c = fused()
-    return plane_functionals(c, cyclic_generator(c))
+    return freeze(plane_functionals(c, cyclic_generator(c)))
 
 
 def shadow(x: Sequence[float], m: int = SCREEN) -> complex:
@@ -176,7 +178,7 @@ def _basis() -> tuple[IntArray, IntArray]:
     assert g is not None
     K = _krylov(c, g)
     Ki = np.array(sp.Matrix(K.tolist()).inv().tolist(), dtype=np.int64)
-    return K, Ki
+    return freeze((K, Ki))
 
 
 def coordinate(x: Sequence[int]) -> tuple[int, ...]:
@@ -230,7 +232,7 @@ def voronoi_vertices() -> tuple[NDArray[np.float64], ...]:
             out.append(np.asarray(v, dtype=float) / 2)
         elif n == 8 and v not in twice:
             out.append(np.asarray(v, dtype=float) / 3)
-    return tuple(out)
+    return freeze(tuple(out))
 
 
 def window_radii() -> tuple[float, float]:
@@ -246,7 +248,7 @@ def _lp_data() -> tuple[NDArray[np.float64], NDArray[np.float64], NDArray[np.flo
     """the roots' Euclidean vectors R and the screen's orthonormal Euclidean pair (e1, e2)"""
     E = _plane_basis_from(_F()[SCREEN])
     R = (_euclid() @ ROOT_ARRAY.T.astype(float)).T
-    return R, E[0], E[1]
+    return freeze((R, E[0], E[1]))
 
 
 def in_window(x: Sequence[float]) -> bool:
@@ -305,7 +307,7 @@ def pv_unit(box: int = 4) -> tuple[int, ...]:
         if best is None or key < best:
             best = key
     assert best is not None, "no PV unit in the box"
-    return best[2]
+    return freeze(best[2])
 
 
 def inflation() -> IntArray:
@@ -417,7 +419,7 @@ def _layered_projector() -> NDArray[np.float64]:
     from physics.modem import screen
     P5 = np.array(screen.P5(), dtype=float)
     K = np.array(screen.K_operator(), dtype=float)
-    return (P5 + K / (2 * alphabet.phi() - 1)) / 2          # sqrt5 = 2 phi - 1
+    return freeze((P5 + K / (2 * alphabet.phi() - 1)) / 2)          # sqrt5 = 2 phi - 1
 
 
 def roots_killed_by_layered_plane() -> int:
@@ -474,7 +476,7 @@ def layer_invariants(d: int) -> tuple[int, ...]:
 def _adjugate(d: int) -> tuple[IntArray, int]:
     M = sp.Matrix(_one_minus(d).tolist())
     adj = np.array(M.adjugate().tolist(), dtype=np.int64)
-    return adj, abs(int(M.det()))
+    return freeze((adj, abs(int(M.det()))))
 
 
 def layer_class(x: Sequence[int], d: int) -> tuple[int, ...]:

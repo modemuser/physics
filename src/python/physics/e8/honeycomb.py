@@ -29,6 +29,7 @@ from numpy.typing import NDArray
 from physics.e8 import bulk, en
 from physics.e8 import matrix_order as _matrix_order
 from physics.counts import ROOT_COUNT
+from physics.cache import freeze
 
 IntArray = NDArray[np.int64]
 Gold = tuple[Fraction, Fraction]                     # a + b phi, phi^2 = phi + 1
@@ -365,7 +366,7 @@ def word_matrix(word: Sequence[int]) -> IntArray:
 def _weyl_vector() -> IntArray:
     """rho with rho . a_i = 1 for every i: C^-1 (1, ..., 1), integral (det C = -1), time-like"""
     Ci = sp.Matrix(en.cartan(10)).inv()
-    return np.array([int(x) for x in Ci * sp.ones(10, 1)], dtype=np.int64)
+    return freeze(np.array([int(x) for x in Ci * sp.ones(10, 1)], dtype=np.int64))
 
 
 def keeps_future_cone(X: IntArray) -> bool:

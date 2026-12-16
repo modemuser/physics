@@ -34,6 +34,7 @@ a gas and the numerics of the far view.
 """
 from __future__ import annotations
 
+from collections.abc import Mapping
 import math
 from collections import Counter
 from dataclasses import dataclass, field
@@ -48,6 +49,7 @@ from scipy import optimize
 from physics import alphabet
 from physics.e8 import bracket as B
 from physics.modem import meeting_fluid as MF
+from physics.cache import freeze
 
 Arr = NDArray[np.float64]
 
@@ -90,7 +92,7 @@ def zone_radius(n: Any) -> Arr:
 
 # --------------------------------------------------------------------------------------------- the meeting's chance
 @lru_cache(maxsize=1)
-def pair_spectrum() -> dict[Fraction, int]:
+def pair_spectrum() -> Mapping[Fraction, int]:
     """Omega's eigenvalues on all of g (x) g with their multiplicities (run 2733's blocks by weight)."""
     two_hv = 2 * B.dual_coxeter_number()
     out: Counter[Fraction] = Counter()
@@ -99,7 +101,7 @@ def pair_spectrum() -> dict[Fraction, int]:
         assert np.abs(ev * two_hv - k).max() < 1e-9
         for v, c in zip(*np.unique(k.astype(np.int64), return_counts=True)):
             out[Fraction(int(v), two_hv)] += int(c)
-    return dict(out)
+    return freeze(dict(out))
 
 
 def scatter_chance(theta: float) -> float:
@@ -120,7 +122,7 @@ def pair_scatter_chances(theta: float) -> Arr:
         ev, vec = eig[d]
         s2 = np.sin(theta * ev / 2) ** 2                             # (nb, d)
         out[idx] = np.einsum("bij,bj->bi", vec ** 2, s2)
-    return out
+    return freeze(out)
 
 
 def conjugate_scatter_chance_defect(theta: float) -> float:
@@ -234,7 +236,7 @@ def _symmetric_directions(n_mu: int = 24, n_phi: int = 48) -> tuple[Arr, Arr]:  
     az = (np.arange(n_phi) + 0.5) * turn / n_phi
     st = np.sqrt(1 - mu ** 2)
     d = np.stack([np.outer(st, np.cos(az)), np.outer(st, np.sin(az)), np.outer(mu, np.ones(n_phi))], axis=-1).reshape(-1, 3)
-    return d, np.outer(wmu, np.full(n_phi, turn / n_phi)).ravel()
+    return freeze((d, np.outer(wmu, np.full(n_phi, turn / n_phi)).ravel()))
 
 
 def shell_weight(P: Any, E: Any, m: float) -> Arr:
@@ -270,7 +272,7 @@ def _quadrature(n_r: int = 160, n_mu: int = 48, n_phi: int = 96) -> tuple[Arr, A
     q = (dirs[:, None, :] * r[..., None]).reshape(-1, 3)
     w = (wdir[:, None] * r * r * dr * ws[None, :]).ravel()
     zone_volume = turn ** 3 / 4                                        # (2 pi)^3 / 4: the cell of a place has volume 4
-    return q, w / zone_volume
+    return freeze((q, w / zone_volume))
 
 
 @dataclass(frozen=True)
@@ -290,7 +292,7 @@ def _sums(beta: float, b: tuple[float, float, float], m: float) -> Sums:
     E = energy(q, m)
     v = velocity(q, m)
     f = w * np.exp(-beta * E + q @ np.asarray(b))
-    return Sums(float(f.sum()), float(f @ E), float(f @ (E * E)), f @ q, np.einsum("n,ni,nj->ij", f, v, q), (f * E) @ v)
+    return freeze(Sums(float(f.sum()), float(f @ E), float(f @ (E * E)), f @ q, np.einsum("n,ni,nj->ij", f, v, q), (f * E) @ v))
 
 
 def thermo(T: float, m: float = 0.0) -> dict[str, float]:
@@ -363,7 +365,7 @@ def _log_bound(T: float, m: float, tp: float, bmax: float) -> float:
     """The largest log of exp(-(E - m)/T + b.q) / exp(-r/T') over the zone (|b| <= bmax), with a margin."""
     qz, _ = _quadrature()
     r = np.linalg.norm(qz, axis=1)
-    return float((-(energy(qz, m) - m) / T + r / tp + bmax * r).max()) + 0.01
+    return freeze(float((-(energy(qz, m) - m) / T + r / tp + bmax * r).max()) + 0.01)
 
 
 def juttner_sample(N: int, T: float, m: float, rng: np.random.Generator, b: Any = None) -> Arr:
@@ -523,7 +525,7 @@ def _bins(T: float, m: float) -> tuple[Arr, Arr]:
     a_edges = np.linspace(0.0, 1.0, 5)
     q, w = _quadrature()
     G = _histogram(q, m, e_edges, a_edges, w)
-    return np.asarray([e_edges, a_edges], dtype=object), G
+    return freeze((np.asarray([e_edges, a_edges], dtype=object), G))
 
 
 def _histogram(q: Arr, m: float, e_edges: Arr, a_edges: Arr, w: Arr | None = None) -> Arr:

@@ -27,6 +27,7 @@ from physics.particles import pdg_views as PV
 from physics.data import pdg as PM
 from physics.data import planck as SM
 from site_common import REPO_URL
+from book_pages import book_href  # the book is a page per chapter: links go to the page holding the anchor
 from site_words import sw, sw_html
 
 CLASSES: tuple[str, ...] = ("within error", "close", "missed", "input", "not yet")
@@ -868,6 +869,7 @@ def _normalize_row(
         "test": test_label,
         "test_url": test_url,
         "section": section,
+        "section_href": book_href(section, '../') if section else '',
         "scale_m": scale_m,
     }
     if z_val is not None:
@@ -2125,7 +2127,7 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
             else "—"
         )
         sec_html = (
-            f"<a href='../book.html#{html.escape(e['section'])}'>{html.escape(e['section'])}</a>"
+            f"<a href='{html.escape(book_href(e['section'], '../'))}'>{html.escape(e['section'])}</a>"
             if e.get("section")
             else "—"
         )
@@ -2261,7 +2263,7 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
     var whereHtml = ent.where ? ("<p class='meta-line'>" + esc(SBW.inpsrc) + " <code>" + esc(ent.where) + "</code></p>") : "";
     var whyHtml = ent.why ? ("<p class='meta-line'>" + esc(ent.why) + "</p>") : "";
     var testHtml = ent.test && ent.test_url ? ("<a href='" + esc(ent.test_url) + "'><code>" + esc(ent.test) + "</code></a>") : "—";
-    var secHtml = ent.section ? (" · " + esc(SBW.booksec) + " <a href='../book.html#" + esc(ent.section) + "'>" + esc(ent.section) + "</a>") : "";
+    var secHtml = ent.section ? (" · " + esc(SBW.booksec) + " <a href='" + esc(ent.section_href || ('../book.html#' + ent.section)) + "'>" + esc(ent.section) + "</a>") : "";
     panel.innerHTML =
       "<h3>" + esc(ent.entry) + " <span class='meta-line'>(" + esc(ent.group) + " · " + esc(ent.class) + ")</span></h3>" +
       "<div class='sb-entry-meta'>" +

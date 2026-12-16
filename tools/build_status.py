@@ -27,6 +27,7 @@ sys.dont_write_bytecode = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src", "python"))
+from book_pages import book_href  # noqa: E402  (the book is a page per chapter: links go to the page holding the anchor)
 
 import build_scoreboard  # noqa: E402
 from physics import config  # noqa: E402
@@ -1560,7 +1561,7 @@ def render_laws_html(laws_data: dict) -> str:
                 else "—"
             )
             sec_html = (
-                f"<a href='../book.html#{html.escape(e['section'])}'>{html.escape(e['section_short'])}</a>"
+                f"<a href='{html.escape(book_href(e['section'], '../'))}'>{html.escape(e['section_short'])}</a>"
                 if e["section"]
                 else "—"
             )
@@ -1685,7 +1686,7 @@ def render_observations_html(obs_data: dict) -> str:
             ]
             test_html = " · ".join(test_links) if test_links else "—"
             sec_html = (
-                f"<a href='../book.html#{html.escape(e['section'])}'>{html.escape(e['section_short'])}</a>"
+                f"<a href='{html.escape(book_href(e['section'], '../'))}'>{html.escape(e['section_short'])}</a>"
                 if e["section"]
                 else "—"
             )

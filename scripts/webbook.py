@@ -238,7 +238,8 @@ $body$
 </article></div>
 <script>(function () {{ var t = document.getElementById('wbtoc'); if (!t) return;
   var wide = matchMedia('(min-width: 1100px)'); function fit() {{ t.open = wide.matches; }} fit(); wide.addEventListener('change', fit);
-  var links = Array.prototype.slice.call(t.querySelectorAll('a')), heads = links.map(function (a) {{ return document.getElementById(a.getAttribute('href').slice(1)); }});
+  var links = Array.prototype.slice.call(t.querySelectorAll('a')), heads = links.map(function (a) {{ var r = a.getAttribute('href'), h = r.charAt(0) === '#' ? document.getElementById(r.slice(1)) : null;
+    return h && h.parentNode.classList.contains('wbsec') ? h.parentNode : h; }});   // a section the browser skips (content-visibility) is measured by its own box, never laid out for it
   var auto = null;
   Array.prototype.forEach.call(t.querySelectorAll('details.wbch > summary'), function (sm) {{ sm.addEventListener('click', function (e) {{
     if (e.target.closest('a')) return; e.preventDefault(); var d = sm.parentNode; d.open = !d.open; if (d.open) d.dataset.kept = '1'; else delete d.dataset.kept; }}); }});
@@ -252,7 +253,7 @@ $body$
     open(d + '/numeric.csl', 'w').write(CSL)
     # metadata for the Lua filter
     open(d + '/meta.yaml', 'w').write('---\nwblive:\n' + ''.join(f'  {k}: "{v}"\n' for k, v in live.items()) + '---\n')
-    cmd = ['pandoc', '-f', 'markdown' if md else READ_LATEX, '-t', 'html5', '--math-method=mathjax', '--template', d + '/tpl.html', '--metadata-file', d + '/meta.yaml',
+    cmd = ['pandoc', '-f', 'markdown' if md else READ_LATEX, '-t', 'html5', '--math-method=mathml', '--template', d + '/tpl.html', '--metadata-file', d + '/meta.yaml',
            '-M', 'wbkind=' + ('essay' if md else 'book' if page == 'book' else 'questions' if page in ('questions', 'answers') else 'paper'),
            '--lua-filter', root + '/scripts/webbook.lua',
            '--citeproc', '--bibliography', root + '/paper/refs.bib', '--csl', d + '/numeric.csl',
@@ -271,13 +272,15 @@ $body$
         r'<div class="title-row"><h1 class="title"\1>\2</h1>\4</div>\n<p class="subtitle">\3</p>',
         t, count=1, flags=re.S,
     )
+    # a mark inside a formula (scripts/webbook.lua writes it as text in brackets): gray, as in the PDF
+    t = re.sub(r'<mtext((?: [a-z]+="[^"]*")*)>(\[[A-Z]{1,2} [^\]<]{1,60}\])</mtext>', r'<mtext\1 mathcolor="gray">\2</mtext>', t)
     t = re.sub(r'(src=")(?:\./)?figures/([^"]+?)\.pdf"', lambda m: f'{m.group(1)}paper/figures/{m.group(2)}.svg"', t)
     t = re.sub(r'<table\b.*?</table>', lambda m: f'<div class="table-scroll">{m.group(0)}</div>', t, flags=re.S)
     if 'WBPAGESSHEETSFULL' in t:
-        art_sheets = build_sheets.render_article_sheets_html(prefix='')
+        art_sheets = mathml_in_html(build_sheets.render_article_sheets_html(prefix=''))
         t = t.replace('<p>WBPAGESSHEETSFULL</p>', art_sheets).replace('WBPAGESSHEETSFULL', art_sheets)
     if 'WBPAGESSHEETSCONDENSED' in t:
-        cond_sheets = build_sheets.render_condensed_sheets_html(prefix='')
+        cond_sheets = mathml_in_html(build_sheets.render_condensed_sheets_html(prefix=''))
         t = t.replace('<p>WBPAGESSHEETSCONDENSED</p>', cond_sheets).replace('WBPAGESSHEETSCONDENSED', cond_sheets)
     if page == 'book':
         t = apply_chapter_keys(t)
@@ -298,6 +301,11 @@ $body$
                 "if(m[h])location.replace(m[h]);}r();addEventListener('hashchange',r);})();</script>"
             )
             t = t.replace('</body>', hjs + '\n</body>', 1)
+    # a function's name (\cos, \ln) and its argument: TeX's thin space, unless a bracket follows (MathML's U+2061 has none)
+    t = re.sub(r'<mo>&#8289;</mo>(?!(?:</mrow>)?<mo\b[^>]*>[(\[{|\u27e8])', '<mo rspace="0.1667em">&#8289;</mo>', t)
+    t = t.replace(' xmlns="http://www.w3.org/1998/Math/MathML"', '')   # an HTML page puts <math> in MathML's namespace itself
+    # the TeX source of each formula is in paper/ and the PDF; on the page it would only add weight (a sixth of the book)
+    t = re.sub(r'<semantics>(.*?)<annotation encoding="application/x-tex">.*?</annotation></semantics>', r'\1', t, flags=re.S)
     open(f'{SITE}/{out_name}', 'w').write(t)
 
 
@@ -490,6 +498,231 @@ def apply_chapter_keys(t):
             t = pat_any.sub(rf'\1{new_id}\2', t, count=1)
     return t
 
+# ---- formulas drawn at build (16 Dec) ---------------------------------------------------------------------------
+# pandoc writes every formula of the papers as MathML, which browsers draw natively: no script typesets the page at
+# load. A generator that wrote TeX for the browser (the sheets: \(...\), \[...\]) is put through pandoc the same way.
+_TEX_IN_HTML = re.compile(r'\\\((.+?)\\\)|\\\[(.+?)\\\]', re.S)
+
+
+def mathml_in_html(h: str) -> str:
+    """Every \\(...\\) and \\[...\\] in a piece of HTML rendered to MathML, all in one pandoc call."""
+    found = list(dict.fromkeys(m.group(0) for m in _TEX_IN_HTML.finditer(h)))
+    if not found:
+        return h
+    def readable(f):   # the same TeX that scripts/webbook.lua makes readable: {\rm x} is \mathrm{x}
+        return re.sub(r'\{\\rm\s*([^{}]*)\}', r'\\mathrm{\1}', html.unescape(f))
+    src = '\n\n'.join(f'WBF{i}: {readable(f)}' for i, f in enumerate(found))
+    r = subprocess.run(['pandoc', '-f', 'markdown+tex_math_single_backslash', '-t', 'html5', '--math-method=mathml', '--wrap=none'],
+                       input=src, capture_output=True, text=True, check=True)
+    if r.stderr.strip(): print(r.stderr.strip(), file=sys.stderr)
+    out = {int(m.group(1)): m.group(2).strip() for m in re.finditer(r'<p>WBF(\d+): (.*?)</p>', r.stdout, re.S)}
+    if len(out) != len(found):
+        sys.exit(f'mathml_in_html: {len(found)} formulas in, {len(out)} out')
+    rep = {f: out[i] for i, f in enumerate(found)}
+    return _TEX_IN_HTML.sub(lambda m: rep[m.group(0)], h)
+
+
+# ---- the book, a page per chapter (16 Dec) ------------------------------------------------------------------------
+# pandoc makes the whole book as one page (so numbers, references and ids are the book's own); it is then cut at its
+# chapters: site/book/<chapter>.html, one a chapter (the appendices, the sheets and the references included), and
+# site/book.html becomes the contents: the title, the abstract, each part's opening and every chapter and section,
+# each entry carrying the id of what it lists (so an address book.html#<id> of a chapter or section still lands on
+# its entry). Every link into the book goes to the page that holds its anchor: site/book/anchors.json, read by the
+# generators of the other pages through tools/book_pages.py. Inside a chapter page each section is a
+# <section class="wbsec">, which the browser lays out only when it is on screen (content-visibility in site.css).
+BOOK_DIR = SITE + '/book'
+_URL_ATTR = re.compile(r'\b(href|src)=(["\'])(.*?)\2')
+
+
+def _plain(h: str) -> str:
+    """A heading's words as plain text (MathML's TeX annotation dropped)."""
+    h = re.sub(r'<annotation\b.*?</annotation>', '', h, flags=re.S)
+    h = re.sub(r'<span class="num">.*?</span>', '', h, flags=re.S)
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', h))).strip()
+
+
+def _page_name(hid: str, taken: set) -> str:
+    base = re.sub(r'[^A-Za-z0-9_-]+', '-', hid.split(':', 1)[1] if ':' in hid else hid).strip('-') or 'chapter'
+    name, k = base, 2
+    while name + '.html' in taken or name in ('index', 'anchors', 'references'):
+        name, k = f'{base}-{k}', k + 1
+    taken.add(name + '.html')
+    return name + '.html'
+
+
+def _heads_with_aliases(h: str, tag: str) -> list[int]:
+    """Where each <tag> heading starts, a run of alias spans directly before it counted with it."""
+    out = []
+    for m in re.finditer(rf'<{tag}\b', h):
+        s = m.start()
+        while (pm := re.search(r'<span id="[^"]+" aria-hidden="true"></span>\s*$', h[max(0, s - 400):s])):
+            s = max(0, s - 400) + pm.start()
+        out.append(s)
+    return out
+
+
+def _balanced(h: str) -> bool:
+    return all(len(re.findall(rf'<{tag}\b', h)) == len(re.findall(rf'</{tag}>', h)) for tag in ('div', 'section', 'details', 'table', 'ul', 'ol', 'blockquote', 'figure'))
+
+
+def _relink(h: str, here: str, where: dict, up: str, local: set | None = None) -> str:
+    """Links of a piece of the book as seen from the page `here` (a name in book/, or 'book.html'): an anchor held
+    on another page goes to that page (an anchor the page itself holds, `local`, stays); any other address relative
+    to the site's root gets `up` in front."""
+    def one(m):
+        attr, q, url = m.group(1), m.group(2), m.group(3)
+        if url.startswith('#'):
+            aid = html.unescape(url[1:])
+            page = where.get(aid)
+            if page is None or page == here or (local is not None and aid in local):
+                return m.group(0)
+            if here == 'book.html':
+                target = page if page == 'book.html' else 'book/' + page
+            else:
+                target = '../book.html' if page == 'book.html' else page
+            return f'{attr}={q}{target}{url}{q}'
+        if not url or re.match(r'[A-Za-z][A-Za-z0-9+.-]*:', url) or url.startswith(('/', '//')):
+            return m.group(0)
+        return f'{attr}={q}{up}{url}{q}'
+    return _URL_ATTR.sub(one, h)
+
+
+def split_book() -> dict:
+    """site/book.html (the whole book, as pandoc made it) -> site/book/<chapter>.html and the contents page."""
+    t = open(f'{SITE}/book.html', encoding='utf-8').read()
+    i_page = t.index('<div class="wbpage')
+    head = t[:i_page]
+    i_art = t.index('<article class="wb">', i_page)
+    toc = re.search(r'<details class="wbtoc" id="wbtoc">.*?</details>\s*(?=<article)', t[i_page:i_art + 9], re.S).group(0).strip()
+    i_body = i_art + len('<article class="wb">')
+    i_cap = t.index('<p class="livecap">', i_body)
+    i_end = t.index('</article></div>', i_cap)
+    cap, tail = t[i_cap:i_end], t[i_end + len('</article></div>'):]
+    body = t[i_body:i_cap]
+    # the references (pandoc's --citeproc, at the end): a page of their own, and each chapter keeps the ones it cites
+    i_bib = body.find('<h1 class="unnumbered" id="bibliography">')
+    refs_html = body[i_bib:] if i_bib >= 0 else ''
+    body = body[:i_bib] if i_bib >= 0 else body
+    entries = {m.group(1): m.group(0) for m in re.finditer(r'(?s)<div id="(ref-[^"]+)" class="csl-entry"[^>]*>.*?</div>\s*</div>', refs_html)}
+    # the units: what comes before the first part or chapter, then one unit a part or chapter (its alias spans with it)
+    starts = _heads_with_aliases(body, 'h2')
+    front = body[:starts[0]]
+    units = []
+    taken: set = set()
+    for k, s in enumerate(starts):
+        u = body[s:starts[k + 1] if k + 1 < len(starts) else len(body)]
+        h2 = re.search(r'<h2\b([^>]*)>(.*?)</h2>', u, re.S)
+        hid = re.search(r'\bid="([^"]+)"', h2.group(1)).group(1)
+        part = 'part' in re.search(r'class="([^"]*)"', h2.group(1)).group(1).split()
+        units.append({'id': hid, 'part': part, 'html': u, 'title': h2.group(2),
+                      'page': 'book.html' if part else _page_name(hid, taken)})
+    # where every anchor lives
+    where: dict = {}
+    for aid in re.findall(r'\bid="([^"]+)"', front):
+        where[html.unescape(aid)] = 'book.html'
+    for u in units:
+        for aid in re.findall(r'\bid="([^"]+)"', u['html']):
+            where.setdefault(html.unescape(aid), u['page'])
+    for rid in entries:
+        where.setdefault(rid, 'references.html')
+    where.setdefault('bibliography', 'references.html')
+    chapters = [u for u in units if not u['part']]
+    pages = [(u['page'], u['title'], u) for u in chapters] + ([('references.html', 'References', None)] if refs_html else [])
+    os.makedirs(BOOK_DIR, exist_ok=True)
+    for old in os.listdir(BOOK_DIR):
+        if old.endswith('.html') and old not in {p for p, _, _ in pages}:
+            os.remove(os.path.join(BOOK_DIR, old))
+    book_title = re.search(r'<title>(.*?)</title>', head, re.S).group(1)
+    head_up = _relink(head, 'x', {}, '../')
+    tail_ch = re.sub(r'<script>\(function\(\)\{function r\(\).*?</script>\n?', '', tail, flags=re.S)   # the old-address forwarding stays on book.html
+    tail_up = _relink(tail_ch, 'x', {}, '../')
+    for k, (name, title, u) in enumerate(pages):
+        if u is not None:
+            inner = u['html']
+            # each section a <section class="wbsec"> (only where the cut leaves every piece whole)
+            sec_starts = _heads_with_aliases(inner, 'h3')
+            if sec_starts:
+                bits = [inner[:sec_starts[0]]] + [inner[a:b] for a, b in zip(sec_starts, sec_starts[1:] + [len(inner)])]
+                if all(_balanced(b) for b in bits):
+                    inner = bits[0] + ''.join(f'<section class="wbsec">\n{b}</section>\n' for b in bits[1:])
+            cited = list(dict.fromkeys(re.findall(r'href="#(ref-[^"]+)"', inner)))
+            if cited:
+                inner += ('<h3 class="unnumbered wbrefs" id="' + re.sub(r'\W+', '-', u['id']) + '--references">References</h3>\n'
+                          '<div class="references csl-bib-body" role="list">\n' + '\n'.join(entries[c] for c in cited if c in entries) + '\n</div>\n')
+            plain = _plain(title)
+            num = re.search(r'<span class="num">(.*?)</span>', title)
+            crumb = (num.group(1) + ' ' if num else '') + plain
+        else:
+            inner = refs_html
+            plain = crumb = 'References'
+        here = name
+        prev = pages[k - 1] if k > 0 else None
+        nxt = pages[k + 1] if k + 1 < len(pages) else None
+        def lab(p):
+            n = re.search(r'<span class="num">(.*?)</span>', p[1])
+            return html.escape(((n.group(1) + ' ') if n else '') + _plain(p[1]))
+        pager = ('<p class="wbpager">'
+                 + (f'<a href="{prev[0]}" rel="prev">&#8592; {lab(prev)}</a> · ' if prev else '')
+                 + '<a href="../book.html">Contents</a>'
+                 + (f' · <a href="{nxt[0]}" rel="next">{lab(nxt)} &#8594;</a>' if nxt else '') + '</p>')
+        side = _relink(toc, here, where, '../')
+        if u is not None:
+            side = side.replace(f'<details class="wbch"><summary><a href="#{u["id"]}"', f'<details class="wbch" open data-kept="1"><summary><a href="#{u["id"]}"', 1)
+        page_head = head_up.replace(f'<title>{book_title}</title>', f'<title>{html.escape(plain)} — {book_title}</title>', 1)
+        crumbs = site_common.breadcrumb([('Read', '../note.html'), ('Book', '../book.html')], crumb)
+        out = (page_head + '<div class="wbpage hastoc">\n' + side + '\n<article class="wb">\n' + crumbs + '\n'
+               + _relink(inner, here, where, '../', set(html.unescape(x) for x in re.findall(r'\bid="([^"]+)"', inner))) + '\n' + pager + '\n' + cap + '</article></div>' + tail_up)
+        open(os.path.join(BOOK_DIR, name), 'w', encoding='utf-8').write(out)
+    # the contents page: the front (title, abstract), then each part's opening and its chapters with their sections
+    items = re.findall(r'<li class="t(\d) k-(part|chapter|section)">(?:<details class="wbch"><summary>)?<a href="#([^"]+)">(.*?)</a>', toc, re.S)
+    secs: dict = {}
+    cur = None
+    for depth, kind, aid, inner in items:
+        if kind == 'chapter': cur = aid; secs[cur] = []
+        elif kind == 'section' and cur is not None: secs[cur].append((aid, inner))
+        elif kind == 'part': cur = None
+    def aliases(u_html, aid):
+        m = re.search(r'((?:<span id="[^"]+" aria-hidden="true"></span>\s*)+)<h[23]\b[^>]*\bid="' + re.escape(aid) + '"', u_html)
+        return re.sub(r'\s+', '', m.group(1)) if m else ''
+    # every other anchor of a chapter (a paragraph's head, a figure, a retired alias) stands at the chapter's entry, so
+    # an address book.html#<anchor> made before the book had pages still opens the contents where its chapter is listed
+    def ids_in(h):
+        return set(html.unescape(x) for x in re.findall(r'\bid="([^"]+)"', h))
+    def rest(ids, shown):
+        return ''.join(f'<span id="{html.escape(a)}" aria-hidden="true"></span>' for a in sorted(ids - shown))
+    parts_html, open_list = ['<span id="wbtoc" aria-hidden="true"></span>'], False   # the side contents' old address
+    shown = ids_in(front) | {'wbtoc'}
+    for u in units:
+        if u['part']:
+            if open_list: parts_html.append('</ul>'); open_list = False
+            parts_html.append(_relink(u['html'], 'book.html', where, ''))
+            shown |= ids_in(u['html'])
+            continue
+        if not open_list: parts_html.append('<ul class="wbcontents">'); open_list = True
+        href = 'book/' + u['page']
+        sub = ''.join(f'<li id="{html.escape(a)}">{aliases(u["html"], a)}<a href="{href}#{html.escape(a)}">{inner}</a></li>' for a, inner in secs.get(u['id'], []))
+        entry = (f'<a href="{href}">{u["title"]}</a>' + (f'<ul>{sub}</ul>' if sub else ''))
+        head_aliases = aliases(u['html'], u['id'])
+        here_ids = ids_in(entry) | ids_in(head_aliases) | {u['id']}
+        parts_html.append(f'<li class="k-chapter" id="{html.escape(u["id"])}">{head_aliases}{rest(ids_in(u["html"]), shown | here_ids)}{entry}</li>')
+        shown |= here_ids | ids_in(u['html'])
+    if open_list: parts_html.append('</ul>')
+    if refs_html:
+        parts_html.append(f'<ul class="wbcontents"><li class="k-chapter" id="bibliography">{rest(ids_in(refs_html), shown | {"bibliography"})}'
+                          '<a href="book/references.html">References</a></li></ul>')
+    # the one address given in correspondence (site_common.CITED_ADDRESSES) opens its section itself
+    cited = {a.split('#', 1)[1]: 'book/' + where[a.split('#', 1)[1]] + '#' + a.split('#', 1)[1]
+             for a, _who in site_common.CITED_ADDRESSES if a.startswith('book.html#') and where.get(a.split('#', 1)[1], 'book.html') != 'book.html'}
+    fwd = ('<script>(function(){var m=' + json.dumps(cited, separators=(',', ':')) + ',h=location.hash.slice(1);'
+           'try{h=decodeURIComponent(h);}catch(e){}if(m[h])location.replace(m[h]);})();</script>\n') if cited else ''
+    contents = (head + fwd + '<div class="wbpage">\n<article class="wb">' + _relink(front, 'book.html', where, '')
+                + '\n'.join(parts_html) + '\n' + cap + '</article></div>' + tail)
+    open(f'{SITE}/book.html', 'w', encoding='utf-8').write(contents)
+    json.dump({a: 'book/' + p if p != 'book.html' else p for a, p in sorted(where.items())},
+              open(os.path.join(BOOK_DIR, 'anchors.json'), 'w', encoding='utf-8'), separators=(',', ':'))
+    return {'pages': len(pages), 'anchors': len(where)}
+
+
 def ensure_svgs():
     for t in ('note.tex', 'letter.tex', 'article.tex', 'questions.tex', 'answers.tex'):
         if not os.path.exists(f'{root}/paper/{t}'): continue
@@ -673,7 +906,10 @@ if __name__ == '__main__':
     if HOLO:
         build('article.tex', 'article-illustrated.html', 'article-illustrated', sw('wb.title_illus', title=site_common.SITE_TITLE))
         n_ill, n_all = illustrate('article-illustrated.html', 'article-illustrated.html')
-    if os.path.exists(root + '/paper/book.tex'): build('book.tex', 'book.html', 'book', f'{site_common.SITE_TITLE}: the book')
+    if os.path.exists(root + '/paper/book.tex'):
+        build('book.tex', 'book.html', 'book', f'{site_common.SITE_TITLE}: the book')
+        sb = split_book()
+        print(f"book: {sb['pages']} pages in site/book/, {sb['anchors']} anchors in site/book/anchors.json")
     if os.path.exists(root + '/paper/questions.tex'): build('questions.tex', 'questions.html', 'questions', sw('wb.title_questions', title=site_common.SITE_TITLE))
     if os.path.exists(root + '/paper/answers.tex'): build('answers.tex', 'answers.html', 'answers', f'{site_common.SITE_TITLE}: answers')
     if os.path.exists(root + '/METHOD.md'): build('METHOD.md', 'method.html', 'method', f'Method — {site_common.SITE_TITLE}')

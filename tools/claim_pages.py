@@ -37,6 +37,7 @@ import sys
 
 sys.dont_write_bytecode = True  # never leave __pycache__ in the tree it reads
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from book_pages import book_href  # noqa: E402  (the book is a page per chapter: links go to the page holding the anchor)
 
 try:
     import site_common as _SC  # type: ignore[import-not-found]
@@ -713,14 +714,14 @@ class Pages:
             return "no section yet" + (f": {html.escape(cl)}" if cl else "")
         key = s["key"]
         short_clean = self.public_words(s["short"]) or key
-        out = f"<a href='../book.html#{html.escape(key)}'>{html.escape(short_clean)}</a>"
+        out = f"<a href='{html.escape(book_href(key, '../'))}'>{html.escape(short_clean)}</a>"
         if s["hid"]:
             part_clean = self.public_words(s["part"])
             part_str = f", {html.escape(part_clean)}" if part_clean else ""
             out += f" <span class='mute'>({html.escape(s['hid'])}{part_str})</span>"
         for k, short in s["also"]:
             also_clean = self.public_words(short) or k
-            out += f"; also <a href='../book.html#{html.escape(k)}'>{html.escape(also_clean)}</a>"
+            out += f"; also <a href='{html.escape(book_href(k, '../'))}'>{html.escape(also_clean)}</a>"
         return out
 
     def lean_html(self, L):
@@ -910,7 +911,7 @@ class Pages:
                 lv = f" (levels: {', '.join(h['levels'])})" if h["levels"] else ""
                 h_short = self.public_words(h["short"] or h["key"] or "")
                 h_line = self.public_words(h["headline"] or "")
-                b.append(f"<li><a href='../book.html#{html.escape(h['key'] or '')}'>{html.escape(h_short or h['key'] or '')}</a>"
+                b.append(f"<li><a href='{html.escape(book_href(h['key'] or '', '../'))}'>{html.escape(h_short or h['key'] or '')}</a>"
                          f" <span class='mute'>{html.escape(h_line)}</span>, as {html.escape(h['role'])}{html.escape(lv)}</li>")
             for x in d["established"]:
                 eid = html.escape(str(x["id"]))
@@ -986,7 +987,7 @@ class Pages:
             b.append(f"<dt>Source check</dt><dd>{html.escape(str(d['source_status']))}</dd>")
         if secs:
             sec_links = ", ".join(
-                f"<a href='../book.html#{html.escape(h['key'])}'>{html.escape(self.public_words(h.get('short') or h['key']) or h['key'])}</a>"
+                f"<a href='{html.escape(book_href(h['key'], '../'))}'>{html.escape(self.public_words(h.get('short') or h['key']) or h['key'])}</a>"
                 for h in secs
             )
             b.append(f"<dt>Book section</dt><dd>{sec_links}</dd>")
@@ -1106,11 +1107,11 @@ class Pages:
             b.append(f"- **Direction:** {d['direction']}: {gh_text(d['direction_meaning'])}\n")
         s = d["section"]
         if s["key"]:
-            sec = f"[{gh_text(s['short'])}]({self.pages_url}/book.html#{s['key']})"
+            sec = f"[{gh_text(s['short'])}]({self.pages_url}/{book_href(s['key'])})"
             if s["hid"]:
                 sec += f" ({gh_text(s['hid'])}, {gh_text(s['part'])})"
             for k, short in s["also"]:
-                sec += f"; also [{gh_text(short)}]({self.pages_url}/book.html#{k})"
+                sec += f"; also [{gh_text(short)}]({self.pages_url}/{book_href(k)})"
         else:
             sec = "no section yet" + (f": {gh_text(s['cluster'])}" if s.get("cluster") else "")
         b.append(f"- **Book section:** {sec}\n")
@@ -1212,7 +1213,7 @@ class Pages:
                 b.append(f"- marked in [{gh_text(label)}]({self.pages_url}/{page})\n")
             for h in d["headlines"]:
                 lv = f" (levels: {', '.join(h['levels'])})" if h["levels"] else ""
-                b.append(f"- [{gh_text(h['short'] or h['key'] or '')}]({self.pages_url}/book.html#{h['key'] or ''}) "
+                b.append(f"- [{gh_text(h['short'] or h['key'] or '')}]({self.pages_url}/{book_href(h['key'] or '')}) "
                          f"{gh_text(h['headline'] or '')}, as {gh_text(h['role'])}{gh_text(lv)}\n")
             for x in d["established"]:
                 b.append(f"- established result {gh_text(x['id'])} {gh_text(x['name'])} \\[{gh_text(x['state'])}\\]\n")
@@ -1263,7 +1264,7 @@ class Pages:
             short_clean = self.public_words(h.get("short") or "", track=False)
             hid = html.escape(h.get("id") or "")
             num_h = f"<span class='num'>{hid}</span> " if hid else ""
-            body.append(f"<h3 id='{anchor}'>{num_h}<a href='../book.html#{anchor}'>"
+            body.append(f"<h3 id='{anchor}'>{num_h}<a href='{html.escape(book_href(h.get('key') or '', '../'))}'>"
                         f"{html.escape(short_clean)}</a> <span class='mute'>({len(rs)})</span></h3>")
             body.append(self.rows(rs))
         rest = [r for k, rs in by_sec.items() for r in rs]

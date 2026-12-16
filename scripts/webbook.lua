@@ -32,11 +32,30 @@ function Math(el)
       elseif c == '}' then stack[#stack] = nil end
     end
     for _, v in ipairs(stack) do if v then intext = true end end
-    local r = intext and ('\\textcolor{gray}{[' .. body .. ']}') or ('\\text{\\color{gray}[' .. body .. ']}')
+    local r = intext and ('[' .. body .. ']') or ('\\text{[' .. body .. ']}')   -- gray on the page (scripts/webbook.py, mathcolor)
     out = out .. s:sub(pos, a - 1) .. r
     pos = b + 1; changed = true
   end
-  if changed then el.text = out; return el end
+  -- TeX that pandoc's MathML does not read, said the way it does: {\rm x} is \mathrm{x}, \overline\mathrm{x} braced,
+  -- \tbinom and \dbinom are \binom
+  out = out:gsub('{\\rm%s*([^{}]*)}', '\\mathrm{%1}'):gsub('\\overline\\mathrm(%b{})', '\\overline{\\mathrm%1}'):gsub('\\[td]binom', '\\binom')
+  if out ~= s then el.text = out; changed = true end
+  -- a citation inside a formula's text: the formula, then the words and the citation outside it (citeproc numbers it)
+  local a, b, pre, key, post = el.text:find('\\text{([^{}]*)\\cite{([^}]+)}([^{}]*)}')
+  if a then
+    local res = pandoc.List()
+    local before, after = el.text:sub(1, a - 1), el.text:sub(b + 1)
+    if before:match('%S') then res:insert(pandoc.Math(el.mathtype, before)) end
+    res:insert(pandoc.Space())
+    if pre:match('%S') then res:insert(pandoc.Str((pre:gsub('~', ' '):gsub('^%s+', '')))) end
+    res:insert(pandoc.Cite({ pandoc.Str('[@' .. key .. ']') }, { pandoc.Citation(key, 'NormalCitation') }))
+    if post:match('%S') then res:insert(pandoc.Str(post)) end
+    if after:match('%S') then
+      if after:match('^[%s,.;:]+$') then res:insert(pandoc.Str((after:gsub('%s', '')))) else res:insert(pandoc.Math('InlineMath', after)) end
+    end
+    return res
+  end
+  if changed then return el end
 end
 
 function Link(el)
@@ -231,7 +250,7 @@ function Pandoc(doc)
       if num then b.content = pandoc.List({ pandoc.Span({ pandoc.Str(num) }, { class = 'num' }), pandoc.Space() }) .. b.content end
       local depth = book and ({ part = 1, chapter = 2, section = 3 })[kind] or ({ section = 1, sub = 2 })[kind]
       if depth and b.identifier ~= '' then
-        local inner = pandoc.write(pandoc.Pandoc({ pandoc.Plain(b.content) }), 'html', { html_math_method = 'mathjax' }):gsub('%s+$', '')
+        local inner = pandoc.write(pandoc.Pandoc({ pandoc.Plain(b.content) }), 'html', { html_math_method = 'mathml' }):gsub('%s+$', '')
         toc[#toc + 1] = '<li class="t' .. depth .. ' k-' .. kind .. '"><a href="#' .. b.identifier .. '">' .. inner .. '</a></li>'
         tocitems[#tocitems + 1] = { kind = kind, link = '<a href="#' .. b.identifier .. '">' .. inner .. '</a>' }
       end
@@ -266,7 +285,7 @@ function Pandoc(doc)
         n = n + 1
         local c = sp.content
         if #c == 1 and c[1].t == 'Strong' then c = c[1].content end
-        local inner = pandoc.write(pandoc.Pandoc({ pandoc.Plain(c) }), 'html', { html_math_method = 'mathjax' }):gsub('%s+$', ''):gsub('%.$', '')
+        local inner = pandoc.write(pandoc.Pandoc({ pandoc.Plain(c) }), 'html', { html_math_method = 'mathml' }):gsub('%s+$', ''):gsub('%.$', '')
         local numspan = pandoc.Span({ pandoc.Str(tostring(n)) }, { class = 'num' })
         toc[#toc + 1] = '<li class="t1 k-section"><a href="#' .. sp.identifier .. '"><span class="num">' .. n .. '</span> ' .. inner .. '</a></li>'
         sp.content = pandoc.List({ numspan, pandoc.Space() }) .. sp.content

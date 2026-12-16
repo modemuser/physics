@@ -20,6 +20,7 @@ sys.dont_write_bytecode = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src", "python"))
+from book_pages import book_href  # noqa: E402  (the book is a page per chapter: links go to the page holding the anchor)
 
 import build_scoreboard  # noqa: E402
 from physics import config  # noqa: E402
@@ -564,7 +565,7 @@ def build_homepage_data(root: str, site_dir: str) -> dict:
         proof_label = le.get("decl") or os.path.basename(le["file"])
         sec = r.get("section")
         if sec and sec in hl_by_key:
-            words_href = f"book.html#{sec}"
+            words_href = book_href(sec)
             words_label = hl_by_key[sec].get("short") or sec
         else:
             words_href = f"claims/{rid}.html"
@@ -872,9 +873,9 @@ def build_index(root: str, site_dir: str) -> None:
 
 <section class="start-card" id="start-here">
   <p class="start-kicker">{sw_html('home.start_kicker')}</p>
-  <h2><a href="book.html#the-theories-on-one-map">{sw_html('home.start_title')}</a></h2>
+  <h2><a href="{book_href('the-theories-on-one-map')}">{sw_html('home.start_title')}</a></h2>
   <p>{sw_html('home.start_desc')}</p>
-  <p class="links"><a href="book.html#the-theories-on-one-map">{sw_html('home.start_link')}</a></p>
+  <p class="links"><a href="{book_href('the-theories-on-one-map')}">{sw_html('home.start_link')}</a></p>
 </section>
 
 {build_scoreboard.render_glances_section(data['scoreboard'])}
@@ -937,7 +938,7 @@ def build_section_stubs(root: str, site_dir: str) -> int:
         title = _public_text(h.get("short") or h.get("title") or key)
         part = _public_text(h.get("part") or "Sections")
         by_part.setdefault(part, []).append(h)
-        target_rel = f"../book.html#{key}"
+        target_rel = book_href(key, '../')
         canon = f"{SITE_BASE_URL}/book.html#{key}"
         stub = redirect_stub_html(target_rel, canon, f"{title} — {SITE_TITLE}", sw("home.sec_stub_lbl", title=title))
         with open(os.path.join(s_dir, f"{key}.html"), "w", encoding="utf-8") as f:
@@ -958,7 +959,7 @@ def build_section_stubs(root: str, site_dir: str) -> int:
             parts_html.append(
                 f"<tr><td><code>{html.escape(h.get('id', ''))}</code></td>"
                 f"<td><a href='{html.escape(key)}.html'><code>{html.escape(key)}</code></a></td>"
-                f"<td><a href='../book.html#{html.escape(key)}'>{html.escape(title)}</a></td>"
+                f"<td><a href='{html.escape(book_href(key, '../'))}'>{html.escape(title)}</a></td>"
                 f"<td class='meta-line'>{html.escape(says)}</td></tr>"
             )
         parts_html.append("</tbody></table></div>")

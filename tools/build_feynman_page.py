@@ -29,6 +29,7 @@ import numpy as np  # noqa: E402
 
 from build_site_pages import render_shell  # noqa: E402
 from site_common import REPO_URL, nav_section_for, section_line  # noqa: E402
+from book_pages import book_href  # noqa: E402  (the book is a page per chapter: links go to the page holding the anchor)
 from site_words import sw, sw_html  # noqa: E402
 
 from physics import particles as P  # noqa: E402
@@ -330,7 +331,7 @@ def build(site_dir: str) -> str:
 <p>{sw_html('fd.rule_standing', len_H=len(H), n_plus=len(H) - n_minus, n_minus=n_minus)} {_code(MASSES_REL, 'standing_higgs')}</p>
 <p>{sw_html('fd.rule_sum')} {_code(FEYNMAN_REL, 'histories')}</p>
 \\[ \\sum_{{\\gamma:\\, a \\to b}} w(\\gamma) \\;=\\; \\langle b \\,|\\, \\big((1 + gC)\\,S\\big)^{{N}} \\,|\\, a\\rangle \\;=\\; \\sum_{{k \\ge 0}} g^k A_k(a \\to b;\\, N) \\]
-<p>{sw_html('fd.rule_finite')} {sw_html('fd.book_ref')} <a href="book.html#the-road-to-the-phase">{sw_html('fd.book_link')}</a>.</p>
+<p>{sw_html('fd.rule_finite')} {sw_html('fd.book_ref')} <a href="{book_href('the-road-to-the-phase')}">{sw_html('fd.book_link')}</a>.</p>
 </section>
 
 <section id="diagrams">

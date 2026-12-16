@@ -851,6 +851,21 @@ details.wbtoc > summary { cursor: pointer; color: var(--muted); font-size: 11px;
 .wbtoc details.wbch > summary::before { content: '\\25B8'; position: absolute; left: -6px; top: 3px; font-size: 10px; color: var(--muted); cursor: pointer; transition: transform .15s; }
 .wbtoc details.wbch[open] > summary::before { transform: rotate(90deg); }
 .wbtoc details.wbch > ul { margin-bottom: .3rem; }
+/* The book: the contents page (site/book.html) and a page per chapter (site/book/<chapter>.html; scripts/webbook.py). */
+.wb ul.wbcontents { list-style: none; padding: 0; margin: .6rem 0 1.4rem; font: 15px/1.5 var(--font-ui); }
+.wb ul.wbcontents > li.k-chapter { margin: .75rem 0 0; }
+.wb ul.wbcontents > li.k-chapter > a { font-weight: 600; }
+.wb ul.wbcontents ul { list-style: none; padding: 0 0 0 1.5rem; margin: .15rem 0 0; font-size: 13.5px; }
+.wb ul.wbcontents ul li { margin: .12rem 0; }
+.wb ul.wbcontents .num { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: .3em; }
+.wb .wbpager { font: 14px/1.6 var(--font-ui); text-align: center; margin: 2.6rem 0 .8rem; padding-top: .8rem; border-top: 1px solid var(--line); }
+/* A section of a chapter page is laid out only when it comes near the screen; once seen, its height is remembered. */
+.wb section.wbsec { content-visibility: auto; contain-intrinsic-size: auto 1600px; }
+@media print { .wb section.wbsec { content-visibility: visible; } }
+/* There a jump is instant: a smooth scroll would lay out every section it passes and land short of its anchor. */
+html:has(section.wbsec) { scroll-behavior: auto; }
+/* Formulas are MathML, drawn by the browser (scripts/webbook.py): a font with a MATH table stretches brackets and roots. */
+math { font-family: "Latin Modern Math", "STIX Two Math", "Cambria Math", math; }
 h1.title { font-size: 1.85rem; line-height: 1.22; margin: 1.4rem 0 .45rem; letter-spacing: -.01em; font-family: var(--font-head); }
 p.subtitle { font-size: 1.22rem; line-height: 1.38; margin: -.1rem 0 .7rem; color: var(--fg); opacity: .86; }
 p.author { color: var(--muted); font-style: italic; margin: 0 0 1.4rem; }
@@ -1579,7 +1594,7 @@ CITED_ADDRESSES: tuple[tuple[str, str], ...] = (
 _SECTION_RULES = (
     ("claims/", "claims"), ("sheets/nist.html", "status"), ("sheets/", "sheets"), ("status/", "status"),
     ("holodeck/", "see"), ("sims/", "see"),
-    ("paper/", "read"), ("s/", "read"),
+    ("paper/", "read"), ("s/", "read"), ("book/", "read"),
     ("index.html", "home"),
     ("note.html", "read"), ("letter.html", "read"), ("article.html", "read"), ("article-illustrated.html", "read"),
     ("book.html", "read"), ("questions.html", "read"), ("answers.html", "read"),

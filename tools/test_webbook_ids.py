@@ -17,6 +17,7 @@ Needs pandoc. Run: python3 tools/test_webbook_ids.py [--aliases]
 """
 from __future__ import annotations
 
+import glob
 import os
 import sys
 
@@ -117,10 +118,12 @@ def test_alias_targets_exist(require: bool = False) -> None:
             print(f'test_webbook_ids: site/{page}.html not built, its {len(pairs)} aliases not checked')
             continue
         built += 1
-        t = open(path, encoding='utf-8').read()
+        # the book is a page per chapter (site/book/<chapter>.html): the alias stands beside its target on the page that holds it
+        texts = [open(path, encoding='utf-8').read()] + [open(f, encoding='utf-8').read() for f in sorted(glob.glob(os.path.join(ROOT, 'site', page, '*.html')))]
         for old_id, target_id in pairs:
-            assert f'id="{target_id}"' in t, f'{page}: alias {old_id!r} points at {target_id!r}, which the page does not have'
-            assert f'id="{old_id}"' in t, f'{page}: alias {old_id!r} missing from the built page'
+            holds = [t for t in texts if f'id="{target_id}"' in t]
+            assert holds, f'{page}: alias {old_id!r} points at {target_id!r}, which the page does not have'
+            assert any(f'id="{old_id}"' in t for t in holds), f'{page}: alias {old_id!r} missing from the built page'
     assert built or not require, 'no page of ANCHOR_ALIASES is built (run tools/build_site.sh)'
 
 

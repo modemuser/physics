@@ -1618,7 +1618,6 @@ SITE_SECTIONS = (
         ("method", sw("nav.method"), "method.html"),
         ("proofs", sw("nav.proofs"), "proofs.html"),
         ("progress", sw("nav.progress"), "progress.html"),
-        ("made", sw("nav.how_made"), "how-it-was-made.html"),
     )),
     ("tools", sw("nav.tools"), "sheets/index.html", (
         ("tables", sw("nav.tables"), "sheets/index.html"),
@@ -1639,6 +1638,7 @@ SITE_SECTIONS = (
         ("observations", "Observations", "status/observations.html"),
     )),
     ("claims", sw("nav.claims"), "claims/index.html", ()),
+    ("about", sw("nav.about"), "how-it-was-made.html", ()),
 )
 
 # The menu's items, in order: (key, label, address from the site's root). Derived from SITE_HOME and SITE_SECTIONS.
@@ -1660,7 +1660,7 @@ _SECTION_RULES = (
     ("index.html", "home"),
     ("note.html", "read"), ("letter.html", "read"), ("article.html", "read"), ("article-illustrated.html", "read"),
     ("book.html", "read"), ("questions.html", "read"), ("answers.html", "read"),
-    ("method.html", "method"), ("how-it-was-made.html", "method"),
+    ("method.html", "method"), ("how-it-was-made.html", "about"),
     ("progress.html", "method"), ("proofs.html", "method"), ("proofs-old.html", "method"),
     ("one-map.html", "method"), ("crystal.html", "method"), ("crystal-old.html", "method"),
     ("feynman.html", "tools"),

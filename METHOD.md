@@ -116,7 +116,7 @@ The abstract is paper/abstract.tex, read by all four papers, with no markers in 
 
 Menus, section lines and a page's place change only through the single table in docs/SITE-NAV.md and its check; every page has a light and a dark theme.
 
-The check compares every built page's menu and section line with the table.
+The check compares every built page's menu and section line with the table. Method is how the framework is built and checked, Tools how to use it, and About who made it and why.
 
 *Held by [`check_site_nav.py`: `check_site_nav`](https://github.com/modemuser/physics/blob/main/tools/check_site_nav.py). Not yet held by code: the light and dark themes are kept by the one style sheet; no check reads both yet.*
 

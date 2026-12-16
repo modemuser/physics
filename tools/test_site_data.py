@@ -467,13 +467,10 @@ def check_nav(site_dir: str) -> None:
     import tempfile
     from build_site_pages import render_shell
     from check_site_nav import check_page, check_site_nav
-    from site_common import SITE_SECTIONS
-    n, probs = check_site_nav(site_dir)
-    assert n > 0, "no pages in site/"
-    assert not probs, f"{len(probs)} menu problem(s), e.g. " + "; ".join(probs[:5])
-    # 5 top-level sections (Read, Method, Tools, Status, Claims); no working words in menu labels
+    from site_common import SITE_NAV_ITEMS, SITE_SECTIONS
+    # 6 top-level sections beside Home (Read, Method, Tools, Status, Claims, About); no working words in menu labels
     sec_keys = [s[0] for s in SITE_SECTIONS]
-    assert sec_keys == ["read", "method", "tools", "status", "claims"], sec_keys
+    assert sec_keys == ["read", "method", "tools", "status", "claims", "about"], sec_keys
     sec_labels = {s[0]: s[1] for s in SITE_SECTIONS}
     assert sec_labels == {
         "read": "Read",
@@ -481,10 +478,15 @@ def check_nav(site_dir: str) -> None:
         "tools": "Tools",
         "status": "Status",
         "claims": "Claims",
+        "about": "About",
     }, sec_labels
+    about_row = dict((s[0], s) for s in SITE_SECTIONS)["about"]
+    assert about_row[2] == "how-it-was-made.html" and about_row[3] == (), about_row
+    nav_keys = [k for k, _lab, _href in SITE_NAV_ITEMS]
+    assert nav_keys == ["home", "read", "method", "tools", "status", "claims", "about"], nav_keys
     sec_pages = {s[0]: [lab for _, lab, _ in s[3]] for s in SITE_SECTIONS}
-    assert sec_pages["read"] == ["Note", "Letter", "Article", "Book", "Questions"], sec_pages["read"]
-    assert sec_pages["method"] == ["Method", "Proofs", "Progress", "How it was made"], sec_pages["method"]
+    assert sec_pages["read"] == ["Note", "Letter", "Article", "Book", "Questions", "Answers"], sec_pages["read"]
+    assert sec_pages["method"] == ["Method", "Proofs", "Progress"], sec_pages["method"]
     assert sec_pages["tools"] == [
         "Tables", "One-page table", "By subject", "Machine view",
         "Feynman diagrams", "Holodeck",
@@ -493,6 +495,7 @@ def check_nav(site_dir: str) -> None:
         "Overview", "PDG", "IAEA", "NIST", "CODATA", "Planck", "Laws", "Observations",
     ], sec_pages["status"]
     assert sec_pages["claims"] == [], sec_pages["claims"]
+    assert sec_pages["about"] == [], sec_pages["about"]
 
     working_menu_re = re.compile(r"\b(?:sheet|sheets|unskewed|big sheet|a3|crystal|one map)\b", re.I)
     for sk, slab, _href, pages in SITE_SECTIONS:
@@ -510,6 +513,26 @@ def check_nav(site_dir: str) -> None:
     nav_doc = open(os.path.join(ROOT, "docs", "SITE-NAV.md"), encoding="utf-8").read()
     assert "how the framework is built and checked" in nav_doc.lower()
     assert "how to use it" in nav_doc.lower()
+    assert "who made it and why" in nav_doc.lower()
+    method_md = open(os.path.join(ROOT, "METHOD.md"), encoding="utf-8").read()
+    rules_toml = open(os.path.join(ROOT, "procedure", "rules.toml"), encoding="utf-8").read()
+    for src_name, src_txt in (("METHOD.md", method_md), ("procedure/rules.toml", rules_toml)):
+        low = " ".join(src_txt.lower().split())
+        assert "how it is built and checked" in low or "how the framework is built and checked" in low, src_name
+        assert "how to use it" in low, src_name
+        assert "who made it and why" in low, src_name
+    made_p = os.path.join(site_dir, "how-it-was-made.html")
+    assert os.path.isfile(made_p), "missing site/how-it-was-made.html"
+    made_html = open(made_p, encoding="utf-8").read()
+    assert "How this was made" in made_html.split("</title>", 1)[0], "how-it-was-made.html <title> missing 'How this was made'"
+    assert re.search(r"<h1\b[^>]*>How this was made</h1>", made_html), "how-it-was-made.html missing <h1>How this was made</h1>"
+    m_made_bar = re.search(r"<header class=['\"]sitebar(?: fixed)?['\"]><nav\b[^>]*>(.*?)</nav></header>", made_html, re.S)
+    assert m_made_bar and re.search(r"<a\b[^>]*aria-current=['\"]page['\"][^>]*>About</a>", m_made_bar.group(1)), (
+        "how-it-was-made.html top bar must mark About as aria-current='page'"
+    )
+    assert "class='subnav'" not in made_html and 'class="subnav"' not in made_html and "<div class='subbar" not in made_html, (
+        "how-it-was-made.html must have no .subnav second bar"
+    )
 
     for old_map_red in (os.path.join(site_dir, "map", "index.html"), os.path.join(site_dir, "map.html")):
         assert not os.path.exists(old_map_red), f"stale redirect stub {old_map_red} should not exist (Rule 11)"
@@ -536,8 +559,10 @@ def check_nav(site_dir: str) -> None:
     for token in ("max-width: 480px", ".gh-ico", ".gh-lbl", ".wbtheme .wbt"):
         assert token in site_css, token
     idx = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
-    assert "class='gh-ico'" in idx and "class='gh-lbl'" in idx
     assert 'class="quick-links"' not in idx
+    n, probs = check_site_nav(site_dir)
+    assert n > 0, "no pages in site/"
+    assert not probs, f"{len(probs)} menu problem(s), e.g. " + "; ".join(probs[:5])
 
     # Rule 1 repeated-nav checks: 5+ top-bar/section-line links in <p> or <ul> fail; single body links pass
     with tempfile.TemporaryDirectory() as td:
@@ -587,8 +612,14 @@ def check_method(site_dir: str) -> None:
     txt = open(os.path.join(site_dir, "method.html"), encoding="utf-8").read()
     note_txt = open(os.path.join(site_dir, "note.html"), encoding="utf-8").read()
     idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
+    from site_common import section_by_key
     assert "href='method.html'" in note_txt
-    assert "<a href='method.html' aria-current='page'>Method</a> · <a href='proofs.html'>Proofs</a> · <a href='progress.html'>Progress</a> · <a href='how-it-was-made.html'>How it was made</a>" in txt
+    assert "<a href='method.html' aria-current='page'>Method</a> · <a href='proofs.html'>Proofs</a> · <a href='progress.html'>Progress</a></p>" in txt
+    assert "how-it-was-made.html" not in txt.split("<div class='subbar", 1)[1].split("</div></div>", 1)[0]
+    method_sec = section_by_key("method")
+    assert method_sec is not None and [lab for _, lab, _ in method_sec[3]] == ["Method", "Proofs", "Progress"], method_sec
+    about_sec = section_by_key("about")
+    assert about_sec is not None and about_sec[1] == "About" and about_sec[2] == "how-it-was-made.html" and about_sec[3] == (), about_sec
     assert "method.html#code" not in txt.split("</p>", 1)[0]
     assert "<section id=\"code\"" in txt
     method_sec = idx_txt.split('id="method"', 1)[1].split("</section>", 1)[0]

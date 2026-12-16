@@ -21,8 +21,16 @@ tools/brief.py is a helping tool that no rule requires; its tests check the tool
     test_the_rules_carry_the_method_only                no private working words (the owner, the agents' queue, ...)
     test_the_public_method_names_no_workflow            no brief, subagent, coordinator, orchestrator, chat, prompt, "to
                                                         an agent" in the rules, the lines, METHOD.md or the front door
-    test_the_three_lines_are_the_private_lists_first_three   the method's three lines, word for word, as the private
-                                                        list's first three (its fourth is the private setup's)
+    test_the_three_steps_carry_the_private_lists_first_three   the method's three steps, described, carry the phrases
+                                                        of their meaning, as the private list's first three do
+    test_the_method_does_not_shout                      no word of four capitals but the sources' names, on the page
+                                                        and in the home page's method section
+    test_the_methods_name_is_said_once                  test-driven physics: twice on the page, once on the home page
+    test_the_method_describes_and_does_not_instruct     no heading or paragraph opens with an imperative verb
+    test_no_line_of_the_method_is_bold_whole            no line bold from end to end
+    test_every_rule_says_why_it_exists                  a why for each rule, not its statement again, on the page;
+                                                        the page's opening is rules.toml's intro
+    test_the_way_of_writing_the_page_is_stored          procedure/README.md and render_method's docstring name it
     test_method_md_is_generated_from_the_rules          METHOD.md is tools/procedure.py's render, its header says so
     test_the_front_door_restates_no_rule                README, CONTRIBUTING, AGENTS: no 12 words of a rule; a link
     test_the_commit_tool_refuses_a_signature            an attribution trailer or a generated-with line is refused
@@ -31,7 +39,8 @@ tools/brief.py is a helping tool that no rule requires; its tests check the tool
     test_no_commit_on_this_branch_carries_a_signature   since the merge base with main (or the last 200)
     test_the_record_search_ranks_all_words_and_newest_first   rule 2's search: all words first, then the newest
     the tool tools/brief.py (checked as a tool; no rule requires it):
-    test_the_brief_opens_with_the_three_lines_and_a_fourth   the method's lines, then the private fourth or a generic one
+    test_the_brief_opens_with_the_three_lines_and_a_fourth   the private heading and four lines, or the steps and a
+                                                        generic fourth
     test_the_brief_carries_its_search                   two searches with different words, each named, the tree named
     test_the_brief_search_ranks_all_words_and_newest_first
     test_the_brief_lists_the_rules_and_keeps_failed_predictions_failed
@@ -234,13 +243,13 @@ def test_the_public_method_names_no_workflow() -> None:
     workflow word in rules.toml (its rules' shorts, statements, paragraphs and disciplines, the lines, the lead, the
     preface, the reasons a rule stays private, and the file whole), in METHOD.md, or in the front door."""
     d = cast(dict[str, Any], _fn(_procedure(), "data")())
-    pieces: dict[str, str] = {"preface": str(d.get("preface", "")), "lines": str(d.get("lines", "")),
-                              "lines_lead": str(d.get("lines_lead", "")),
+    pieces: dict[str, str] = {"preface": str(d.get("preface", "")), "steps": str(d.get("steps", "")),
+                              "intro": str(d.get("intro", "")),
                               "failed_prediction": str(d.get("failed_prediction", ""))}
     for k, v in cast(dict[str, Any], d.get("private_only", {})).items():
         pieces[f"private_only {k}"] = str(v)
     for r in _rules():
-        for field in ("short", "statement", "text", "discipline"):
+        for field in ("short", "why", "statement", "text", "discipline"):
             pieces[f"rule {r['number']} {field}"] = str(r.get(field, ""))
     pieces["procedure/rules.toml"] = RULES.read_text()
     pieces["METHOD.md"] = (ROOT / "METHOD.md").read_text()
@@ -257,23 +266,170 @@ def test_the_public_method_names_no_workflow() -> None:
     assert not [t for t in required if TOOL_PATH.search(t)], f"a rule requires the brief tool: {required}"
 
 
-def test_the_three_lines_are_the_private_lists_first_three() -> str | None:
-    """The method's public lines are three, with their heading: targets as tests first; red, then green; a target not
-    reached an expected failure. Word for word they are the private list's first three; its fourth line, on briefs, is
-    the private setup's."""
+# The three steps of test-driven physics, each by the phrases that carry its meaning (16 Dec: the public page describes
+# the method, the private list instructs; the tie between them is one of meaning, not of wording). A group is met when
+# any of its phrases stands in the step, case ignored.
+STEP_PHRASES: tuple[tuple[tuple[str, ...], ...], ...] = (
+    (("test",), ("target",), ("first", "before")),
+    (("fail", "red"), ("physics",), ("green",)),
+    (("expected failure",), ("target",), ("passing test that asserts the miss",)),
+)
+
+
+def _steps(text: str) -> list[str]:
+    """The numbered steps of a text: each "n. ..." line with its continuation, the bold marks taken off."""
+    out: list[str] = []
+    for line in text.replace("**", "").splitlines():
+        s = line.strip()
+        if re.match(r"\d+\. ", s):
+            out.append(s)
+        elif s and out:
+            out[-1] += " " + s
+    return out
+
+
+def test_the_three_steps_carry_the_private_lists_first_three() -> str | None:
+    """The method's public steps are three (targets written as tests first; each seen failing before the physics is
+    written, then turning green; one still open kept as an expected failure, STEP_PHRASES), told as a description.
+    Each carries the phrases of its meaning; the private list's first three lines, which say the same as
+    instructions, carry the same phrases."""
     d = cast(dict[str, Any], _fn(_procedure(), "data")())
-    assert "four_lines" not in d, "the public lines are three: the key is lines"
-    assert "whoever makes it" in str(d.get("lines_lead", "")), d.get("lines_lead")
-    ours = cast(str, _fn(_procedure(), "method_lines")())
-    lines = [x for x in ours.strip().splitlines() if x.strip()]
-    assert len(lines) == 4 and lines[0].startswith("**TEST-DRIVEN PHYSICS."), lines
-    assert [x[:4] for x in lines[1:]] == ["**1.", "**2.", "**3."], lines
+    assert "four_lines" not in d and "lines" not in d, "the public method has steps, described; the key is steps"
+    ours = _steps(cast(str, _fn(_procedure(), "method_lines")()))
+    assert [x[:3] for x in ours] == ["1. ", "2. ", "3. "], ours
+    def missing(steps: list[str]) -> list[str]:
+        return [f"step {k + 1}: {' or '.join(g)}" for k, groups in enumerate(STEP_PHRASES) for g in groups
+                if not any(ph in steps[k].lower() for ph in g)]
+    assert missing(ours) == [], missing(ours)
+    method = (ROOT / "METHOD.md").read_text()
+    assert all(x in method for x in ours), "METHOD.md carries the three steps"
     theirs = cast(Callable[[], "list[str] | None"], _fn(_procedure(), "private_four_lines"))()
     if theirs is None:
         return "skip"
-    def norm(s: str) -> str:
-        return " ".join(s.replace("**", "").split())
-    assert [norm(x) for x in lines[1:]] == [norm(x) for x in theirs[:3]], (lines[1:], theirs)
+    assert missing([x.replace("**", "") for x in theirs[:3]]) == [], "the private list's first three lines changed meaning"
+
+
+# Words of four or more capitals that may stand on the method page and the home page's method section: the names of
+# sources and theories. Anything else in capitals is shouting (16 Dec: "too much all caps").
+ACRONYMS = {"PDG", "CODATA", "IAEA", "NIST", "AME", "GWTC", "CMB", "QED", "QCD", "SI", "BBN", "TOML", "JSON", "HTML",
+            "LaTeX", "CPT", "README", "PDF", "PDFs"}
+# The opening word of an instruction. A heading or a paragraph of the method describes what holds; it does not instruct.
+IMPERATIVES = {"search", "find", "run", "keep", "write", "never", "every", "always", "put", "pin", "shake", "look",
+               "use", "say", "read", "replace", "test", "make", "do", "don't", "fix", "change", "commit", "check",
+               "list", "name", "give", "add", "go", "let", "see", "rank", "ask", "state", "take", "build", "start",
+               "open", "link", "mark", "note", "record", "compare", "count", "price", "guard", "follow", "avoid"}
+NAME = "test-driven physics"
+NAME_MAX_METHOD, NAME_MAX_HOME = 2, 1
+
+
+def _prose(text: str) -> str:
+    """Markdown read as prose: code blocks, code spans and link addresses taken out."""
+    text = re.sub(r"(?ms)^```.*?^```", " ", text)
+    text = re.sub(r"`[^`]*`", " ", text)
+    return re.sub(r"\]\([^)]*\)", "] ", text)
+
+
+def _home_method() -> str:
+    """The home page's method section as text: its headings and sentences, as tools/build_site_pages.py reads them."""
+    pages = _load("build_site_pages")
+    pairs = cast(list[tuple[str, str]], _fn(pages, "_method_summary_lines")(str(ROOT), limit=4))
+    return "\n".join(f"{h}\n{s}" for h, s in pairs)
+
+
+def _shouting(text: str) -> list[str]:
+    return sorted({w for w in re.findall(r"\b[A-Z][A-Za-z]*[A-Z]{3,}[A-Za-z]*\b|\b[A-Z]{4,}\b", _prose(text))
+                   if w not in ACRONYMS})
+
+
+def test_the_method_does_not_shout() -> None:
+    """No word of four or more capitals on the method page or the home page's method section, but the names of
+    sources and theories (ACRONYMS)."""
+    found = {"METHOD.md": _shouting((ROOT / "METHOD.md").read_text()), "home": _shouting(_home_method())}
+    assert found == {"METHOD.md": [], "home": []}, found
+
+
+def test_the_methods_name_is_said_once() -> None:
+    """The name test-driven physics stands at most twice on the method page (its heading and the sentence that
+    introduces it) and at most once in the home page's method section."""
+    method = (ROOT / "METHOD.md").read_text().lower().count(NAME)
+    home = _home_method().lower().count(NAME)
+    assert method <= NAME_MAX_METHOD and home <= NAME_MAX_HOME, {"METHOD.md": method, "home": home}
+
+
+def _openings(text: str) -> list[str]:
+    """The headings and the paragraph openings of a Markdown text (code, tables, anchors and the held-by lines out),
+    each as its first words."""
+    text = re.sub(r"(?ms)^```.*?^```", "", text)
+    out: list[str] = []
+    for block in re.split(r"\n\s*\n", text):
+        s = block.strip()
+        if not s or s.startswith(("|", "<", "*Held by", "*Tool:", "*Not yet")):
+            continue
+        s = re.sub(r"^#+\s*", "", s)
+        s = re.sub(r"^\d+\.\s+", "", s).replace("**", "").replace("*", "")
+        s = re.sub(r"^[^.]*\.\s+(?=[A-Z`])", "", s) if block.lstrip().startswith("**") and not block.lstrip().startswith("**1") else s
+        out.append(s[:60])
+    return out
+
+
+def test_the_method_describes_and_does_not_instruct() -> None:
+    """No heading or paragraph of the method page, nor of the home page's method section, opens with an imperative
+    verb (IMPERATIVES): a heading says what holds, a paragraph explains it."""
+    texts = {"METHOD.md": (ROOT / "METHOD.md").read_text(), "home": _home_method().replace("\n", "\n\n")}
+    found = [f"{k}: {o!r}" for k, t in texts.items() for o in _openings(t)
+             if (w := re.findall(r"[A-Za-z'-]+", o)) and w[0].lower() in IMPERATIVES]
+    assert found == [], found
+
+
+WHY_OVERLAP_MAX = 0.5     # share of a why's words that may also stand in its rule's statement
+
+
+def test_every_rule_says_why_it_exists() -> None:
+    """Every rule carries a why: a paragraph for a reader on why the rule exists (what goes wrong without it, what it
+    protects), not a repeat of its statement (at most half its words in the statement), and the page shows it."""
+    method = (ROOT / "METHOD.md").read_text()
+    render = str(_fn(_procedure(), "render_method")())
+    para = lambda s: " ".join(str(s).split())                       # noqa: E731
+    bad: list[str] = []
+    for r in _rules():
+        why = para(r.get("why", ""))
+        if not why:
+            bad.append(f"rule {r['number']}: no why")
+            continue
+        words = set(_words(why))
+        shared = len(words & set(_words(str(r["statement"])))) / max(len(words), 1)
+        if shared > WHY_OVERLAP_MAX:
+            bad.append(f"rule {r['number']}: why repeats the statement ({shared:.0%})")
+        if why not in render or why not in method:
+            bad.append(f"rule {r['number']}: why not on the page")
+    d = cast(dict[str, Any], _fn(_procedure(), "data")())
+    intro = para(d.get("intro", ""))
+    if not intro or intro not in render:
+        bad.append("the page's opening is not rules.toml's intro")
+    assert bad == [], bad
+
+
+# How the method page is written, stored where it is regenerated (16 Dec): procedure/README.md and render_method's
+# docstring each name these points; rules.toml's header points to the README.
+WAY_OF_WRITING = ("seen from outside", "same list", "why each rule exists", '"we"', "presents", "capitals",
+                  "once in the opening", "stating heading", "in practice", "what holds it", "never edited by hand")
+
+
+def test_the_way_of_writing_the_page_is_stored() -> None:
+    readme = ROOT / "procedure" / "README.md"
+    assert readme.is_file(), "no procedure/README.md"
+    doc = str(getattr(_fn(_procedure(), "render_method"), "__doc__", "") or "")
+    found = {name: [p for p in WAY_OF_WRITING if p not in " ".join(text.split()).lower()]
+             for name, text in (("procedure/README.md", readme.read_text()), ("render_method", doc))}
+    assert found == {"procedure/README.md": [], "render_method": []}, f"points not named: {found}"
+    head = "\n".join(RULES.read_text().splitlines()[:15])
+    assert "procedure/README.md" in head, "rules.toml's header does not point to procedure/README.md"
+
+
+def test_no_line_of_the_method_is_bold_whole() -> None:
+    """No line of the method page is bold from end to end: emphasis is for a few words, a heading is a heading."""
+    bold = [x for x in (ROOT / "METHOD.md").read_text().splitlines() if re.fullmatch(r"\s*\*\*.*\*\*\s*", x)]
+    assert bold == [], bold
 
 
 METHOD_HEADER = "generated from procedure/rules.toml by tools/procedure.py --method; do not edit"
@@ -298,9 +454,9 @@ def test_the_front_door_restates_no_rule() -> None:
     """README, CONTRIBUTING and AGENTS restate no rule: no run of twelve words of any rule (its short line, statement
     or paragraph), of the method's lines or of the failed-prediction line stands in them; each links to METHOD.md."""
     d = cast(dict[str, Any], _fn(_procedure(), "data")())
-    sources = [str(d["lines"]), str(d["failed_prediction"])]
+    sources = [str(d["steps"]), str(d["intro"]), str(d["failed_prediction"])]
     for r in _rules():
-        sources += [str(r["short"]), str(r["statement"]), str(r["text"])]
+        sources += [str(r["short"]), str(r["why"]), str(r["statement"]), str(r["text"])]
     shingles: dict[tuple[str, ...], str] = {}
     for s in sources:
         w = _words(s)
@@ -397,15 +553,19 @@ GENERIC_FOURTH = "**4. Whoever does this work keeps these lines.**"
 
 
 def test_the_brief_opens_with_the_three_lines_and_a_fourth() -> None:
-    """A brief opens with four lines: the method's three (with their heading) from rules.toml, then the private list's
-    fourth when the private list is on this machine, else a generic fourth."""
+    """A brief opens with the private list's heading and four lines, word for word, when the private list is on this
+    machine; else with the method's three steps from rules.toml and a generic fourth."""
     brief = _load("brief")
     fourth = _fn(brief, "fourth_line")
     assert fourth(None) == GENERIC_FOURTH and fourth([]) == GENERIC_FOURTH
     assert fourth(["**1. a**", "**2. b**", "**3. c**", "**4. d**"]) == "**4. d**"
     lines = cast(str, _fn(_procedure(), "method_lines")()).strip()
     private = cast(Callable[[], "list[str] | None"], _fn(_procedure(), "private_four_lines"))()
-    assert _brief().startswith(lines + "\n" + fourth(private) + "\n"), _brief()[:600]
+    heading = cast(Callable[[], "str | None"], _fn(_procedure(), "private_heading"))()
+    if private and len(private) >= 4 and heading:
+        assert _brief().startswith("\n".join([heading, *private[:4]]) + "\n"), _brief()[:600]
+    else:
+        assert _brief().startswith(lines + "\n" + fourth(private) + "\n"), _brief()[:600]
 
 
 def test_the_brief_carries_its_search() -> None:

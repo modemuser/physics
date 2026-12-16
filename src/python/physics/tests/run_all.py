@@ -42,6 +42,7 @@ from .e8 import test_phase_reach
 from .machine import test_arrow, test_bracket, test_cpt, test_cpt_sweep, test_hidden_choices, test_light_lead, test_meetings, test_one_arrow, test_photon, test_stateless
 from .machine import test_screen_layers
 from .machine import test_found_meetings
+from .machine import test_condensate
 from .modem import test_fluid
 from .modem import test_meeting_fluid
 from .spacetime import test_walkers_fluid
@@ -83,6 +84,7 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("atoms/transitions", test_transitions), ("e8/phase reach", test_phase_reach), ("machine/arrow", test_arrow), ("machine/bracket", test_bracket), ("machine/cpt", test_cpt), ("machine/cpt sweep", test_cpt_sweep), ("machine/hidden choices", test_hidden_choices), ("machine/meetings", test_meetings), ("machine/one arrow", test_one_arrow), ("machine/photon", test_photon), ("machine/light lead", test_light_lead), ("machine/stateless", test_stateless), ("nuclei/crust", test_crust), ("nuclei/end of table", test_end_of_table), ("nuclei/star", test_star), ("spacetime/echoes", test_echoes), ("spacetime/freeze", test_freeze), ("spacetime/kerr newman", test_kerr_newman), ("spacetime/spinning", test_spinning), ("thermo/moving", test_moving),
     ("machine/screen layers", test_screen_layers),
     ("machine/found meetings", test_found_meetings),
+    ("machine/condensate", test_condensate),
     ("modem/fluid", test_fluid),
     ("modem/meeting fluid", test_meeting_fluid),
     ("spacetime/walkers fluid", test_walkers_fluid),

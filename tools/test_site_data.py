@@ -1418,6 +1418,227 @@ def check_laws_and_observations(site_dir: str) -> None:
     assert "not_evaded" not in obs_html and "Diamonds" not in obs_html
 
 
+def check_observation_anchors(site_dir: str) -> None:
+    """Batch 24 (AQ): every Observations entry has id='H-...' and #H-... opens/scrolls cleanly beside #state=."""
+    import functools
+    import shutil
+    import socket
+    import subprocess
+    import tempfile
+    import threading
+    import time
+    import urllib.request
+
+    obs_json_p = os.path.join(site_dir, "status", "observations.json")
+    obs_html_p = os.path.join(site_dir, "status", "observations.html")
+    assert os.path.isfile(obs_json_p), "missing site/status/observations.json"
+    assert os.path.isfile(obs_html_p), "missing site/status/observations.html"
+    obs_data = json.load(open(obs_json_p, encoding="utf-8"))
+    obs_html = open(obs_html_p, encoding="utf-8").read()
+
+    expected_ids = [e["id"] for e in obs_data["entries"]]
+    assert expected_ids, "observations.json has no entries"
+    assert "id='obs-" not in obs_html and 'id="obs-' not in obs_html, (
+        "observations.html still uses obs-H-... ids instead of bare H-..."
+    )
+    article_ids = re.findall(r"<article\b[^>]*\bid=['\"]([^'\"]+)['\"]", obs_html)
+    assert len(article_ids) == len(expected_ids), (
+        f"expected {len(expected_ids)} article id='H-...' anchors, got {len(article_ids)}"
+    )
+    assert set(article_ids) == set(expected_ids), (
+        f"article ids mismatch: missing={sorted(set(expected_ids) - set(article_ids))[:5]}, "
+        f"extra={sorted(set(article_ids) - set(expected_ids))[:5]}"
+    )
+    for eid in expected_ids:
+        assert f'id="{eid}"' in obs_html or f"id='{eid}'" in obs_html, f"missing anchor id={eid!r}"
+
+    chrome_bin = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+    if not os.path.isfile(chrome_bin):
+        return
+
+    from site_shots import _CDPClient, _QuietHandler, _ThreadingHTTPServer
+
+    def _free_port() -> int:
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+            s.bind(("127.0.0.1", 0))
+            return int(s.getsockname()[1])
+
+    abs_site = os.path.abspath(site_dir)
+    handler = functools.partial(_QuietHandler, directory=abs_site)
+    srv = _ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    http_port = srv.server_address[1]
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+
+    debug_port = _free_port()
+    user_dir = tempfile.mkdtemp(prefix="obs-anchors-cdp-")
+    cmd = [
+        chrome_bin, "--headless=new", "--disable-gpu", "--no-sandbox", "--no-first-run",
+        "--no-default-browser-check", f"--remote-debugging-port={debug_port}",
+        f"--user-data-dir={user_dir}", "about:blank",
+    ]
+    proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    cdp = None
+    try:
+        deadline = time.time() + 15.0
+        ws_url = ""
+        while time.time() < deadline:
+            try:
+                with urllib.request.urlopen(f"http://127.0.0.1:{debug_port}/json", timeout=1) as resp:
+                    targets = json.loads(resp.read().decode("utf-8"))
+                    page_targets = [t for t in targets if t.get("type") == "page" and t.get("webSocketDebuggerUrl")]
+                    if page_targets:
+                        ws_url = page_targets[0]["webSocketDebuggerUrl"]
+                        break
+            except Exception:
+                time.sleep(0.1)
+        assert ws_url, "timed out connecting to headless Chrome CDP"
+        cdp = _CDPClient(ws_url)
+        cdp.call("Page.enable")
+        cdp.call("Emulation.setDeviceMetricsOverride", {"width": 1280, "height": 800, "deviceScaleFactor": 2, "mobile": False})
+
+        def _wait_ready() -> None:
+            t_end = time.time() + 8.0
+            while time.time() < t_end:
+                st = cdp.call("Runtime.evaluate", {"expression": "document.readyState", "returnByValue": True}).get("result", {}).get("value")
+                if st == "complete":
+                    break
+                time.sleep(0.05)
+            cdp.call(
+                "Runtime.evaluate",
+                {
+                    "expression": "new Promise(function(r){ requestAnimationFrame(function(){ requestAnimationFrame(r); }); })",
+                    "awaitPromise": True,
+                    "returnByValue": True,
+                },
+            )
+
+        def _inspect_entry(eid: str) -> dict:
+            js = (
+                f"(function(){{"
+                f"var el = document.getElementById({json.dumps(eid)});"
+                f"if (!el) return {{exists: false}};"
+                f"var r = el.getBoundingClientRect();"
+                f"var hiddenAncestor = false;"
+                f"var cur = el;"
+                f"while (cur && cur.nodeType === 1) {{"
+                f"  if (cur.hidden || getComputedStyle(cur).display === 'none') {{ hiddenAncestor = true; break; }}"
+                f"  cur = cur.parentElement;"
+                f"}}"
+                f"var sec = el.closest('section.chapter-group');"
+                f"var btn = sec ? sec.querySelector('button.sec-toggle') : null;"
+                f"var bar = document.getElementById('filter-bar');"
+                f"var det = el.querySelector('details');"
+                f"return {{"
+                f"  exists: true,"
+                f"  hidden: Boolean(el.hidden),"
+                f"  hiddenAncestor: hiddenAncestor,"
+                f"  ariaExpanded: btn ? btn.getAttribute('aria-expanded') : null,"
+                f"  isOpenClass: el.classList.contains('is-open'),"
+                f"  dataOpen: el.dataset.open || null,"
+                f"  detailsOpen: det ? Boolean(det.open) : null,"
+                f"  filterBarHidden: bar ? Boolean(bar.hidden) : null,"
+                f"  visibleRows: document.querySelectorAll('#filter-list article.pdg-row:not([hidden])').length,"
+                f"  rect: {{top: r.top, bottom: r.bottom, height: r.height, left: r.left, width: r.width}},"
+                f"  innerHeight: window.innerHeight,"
+                f"  scrollY: window.scrollY"
+                f"}};"
+                f"}})()"
+            )
+            return cdp.call("Runtime.evaluate", {"expression": js, "returnByValue": True}).get("result", {}).get("value", {})
+
+        def _assert_open_and_in_view(eid: str, label: str) -> dict:
+            st = _inspect_entry(eid)
+            assert st.get("exists"), f"{label}: #{eid} missing"
+            assert not st["hidden"] and not st["hiddenAncestor"] and st["rect"]["height"] > 0, (label, st)
+            assert st["ariaExpanded"] == "true", (label, st)
+            assert st["isOpenClass"] or st["dataOpen"] == "true" or st["detailsOpen"] is True, (label, st)
+            assert st["rect"]["top"] >= 0 and st["rect"]["top"] < st["innerHeight"], (label, st)
+            return st
+
+        # 1. Direct load at #H-135
+        cdp.call("Page.navigate", {"url": f"http://127.0.0.1:{http_port}/status/observations.html#H-135"})
+        _wait_ready()
+        st_direct = _assert_open_and_in_view("H-135", "direct #H-135")
+        assert st_direct["filterBarHidden"] is True, st_direct
+
+        # 2. Collapsed chapter in localStorage still expands and scrolls to #H-135 on load
+        cdp.call(
+            "Runtime.evaluate",
+            {
+                "expression": "var b=document.querySelector('[data-sec-action=\"collapse\"]'); if(b) b.click(); true;",
+                "returnByValue": True,
+            },
+        )
+        cdp.call("Page.navigate", {"url": "about:blank"})
+        _wait_ready()
+        cdp.call("Page.navigate", {"url": f"http://127.0.0.1:{http_port}/status/observations.html#H-135"})
+        _wait_ready()
+        _assert_open_and_in_view("H-135", "collapsed-chapter #H-135")
+        cdp.call("Runtime.evaluate", {"expression": "try{localStorage.clear();}catch(e){} true;", "returnByValue": True})
+
+        # 3. #state=not-evaded filtering still works cleanly beside #H-...
+        cdp.call("Page.navigate", {"url": f"http://127.0.0.1:{http_port}/status/observations.html#state=not-evaded"})
+        _wait_ready()
+        filt_info = cdp.call(
+            "Runtime.evaluate",
+            {
+                "expression": (
+                    "(function(){"
+                    "var bar=document.getElementById('filter-bar');"
+                    "var vis=Array.prototype.slice.call(document.querySelectorAll('#filter-list article.pdg-row:not([hidden])'));"
+                    "var h1=document.getElementById('H-001');"
+                    "return {barHidden: bar ? bar.hidden : null, count: vis.length, "
+                    "states: vis.map(function(e){return e.getAttribute('data-state');}), "
+                    "h001Hidden: h1 ? h1.hidden : null};"
+                    "})()"
+                ),
+                "returnByValue": True,
+            },
+        ).get("result", {}).get("value", {})
+        exp_ne = int(obs_data["summary"]["by_state"]["not_evaded"])
+        assert filt_info["barHidden"] is False, filt_info
+        assert filt_info["count"] == exp_ne, (filt_info, exp_ne)
+        assert all(s == "not-evaded" for s in filt_info["states"]), filt_info
+        assert filt_info["h001Hidden"] is True, filt_info
+
+        # 4. Hashchange from #state=not-evaded to #H-001 resets state filter, expands chapter, opens and scrolls #H-001
+        cdp.call(
+            "Runtime.evaluate",
+            {
+                "expression": "location.hash = '#H-001'; new Promise(function(r){ requestAnimationFrame(function(){ requestAnimationFrame(r); }); })",
+                "awaitPromise": True,
+                "returnByValue": True,
+            },
+        )
+        st_h001 = _assert_open_and_in_view("H-001", "hashchange from #state=not-evaded to #H-001")
+        assert st_h001["filterBarHidden"] is True and st_h001["visibleRows"] == len(expected_ids), st_h001
+
+        # 5. Hashchange to #H-135 clears previous open entry (#H-001) and opens/scrolls #H-135
+        cdp.call(
+            "Runtime.evaluate",
+            {
+                "expression": "location.hash = '#H-135'; new Promise(function(r){ requestAnimationFrame(function(){ requestAnimationFrame(r); }); })",
+                "awaitPromise": True,
+                "returnByValue": True,
+            },
+        )
+        st_h135 = _assert_open_and_in_view("H-135", "hashchange to #H-135")
+        st_h001_after = _inspect_entry("H-001")
+        assert not st_h001_after["isOpenClass"] and st_h001_after["dataOpen"] != "true", st_h001_after
+        assert st_h135["filterBarHidden"] is True and st_h135["visibleRows"] == len(expected_ids), st_h135
+    finally:
+        if cdp is not None:
+            cdp.close()
+        proc.terminate()
+        try:
+            proc.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            proc.kill()
+        srv.shutdown()
+        srv.server_close()
+        shutil.rmtree(user_dir, ignore_errors=True)
+
+
 def check_claim_pages_and_marks(site_dir: str) -> None:
     """Step P: every \\mk and .wbmk id has a non-redirect /claims/<ID>.html page, .wbmk links there,
     and claim pages include statement, public status, runs/tests, and rests-on / rested-on-by."""
@@ -1501,6 +1722,7 @@ def main() -> int:
     check_nist_lamb_shift_card(site_dir)
     check_paper_sheets_on_web(site_dir)
     check_laws_and_observations(site_dir)
+    check_observation_anchors(site_dir)
     print("test_site_data: all site JSON data matches physics package and registry.")
     return 0
 

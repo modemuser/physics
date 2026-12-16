@@ -1460,6 +1460,44 @@ _STATE_FILTER_JS = """\
     if (list && list.indexOf(rowState) !== -1) return true;
     return rowState === slug;
   }
+  function clearOpen() {
+    rows.forEach(function (r) {
+      r.classList.remove("is-open");
+      r.removeAttribute("data-open");
+    });
+  }
+  function expandChapter(row) {
+    var sec = row.closest ? row.closest("section.chapter-group") : null;
+    if (!sec) return;
+    sec.hidden = false;
+    var btn = sec.querySelector("h2 button.sec-toggle");
+    if (btn && btn.getAttribute("aria-expanded") === "false") {
+      btn.click();
+    }
+  }
+  function openRow(row) {
+    clearOpen();
+    if (!row) return;
+    row.hidden = false;
+    expandChapter(row);
+    row.classList.add("is-open");
+    row.setAttribute("data-open", "true");
+    Array.prototype.slice.call(row.querySelectorAll("details")).forEach(function (d) {
+      d.open = true;
+    });
+    var scrollNow = function () {
+      expandChapter(row);
+      try {
+        row.scrollIntoView({ block: "center", behavior: "instant" });
+      } catch (e) {
+        try { row.scrollIntoView(); } catch (e2) {}
+      }
+    };
+    scrollNow();
+    if (typeof requestAnimationFrame === "function") {
+      requestAnimationFrame(scrollNow);
+    }
+  }
   function apply(slug, syncHash) {
     var target = (slug || "all").toLowerCase();
     if (target !== "all" && !labels[target] && !aliases[target] && !rows.some(function (r) { return r.getAttribute("data-state") === target; })) {
@@ -1497,17 +1535,46 @@ _STATE_FILTER_JS = """\
         .replace("{label}", lbl);
     }
     if (syncHash) {
+      clearOpen();
       var nextHash = target === "all" ? "" : "#state=" + encodeURIComponent(target);
       if (nextHash) {
         if (location.hash !== nextHash) history.replaceState(null, "", nextHash);
-      } else if (location.hash && /^#state=/i.test(location.hash)) {
+      } else if (location.hash) {
         history.replaceState(null, "", location.pathname + location.search);
       }
     }
   }
-  function readHash() {
+  function readStateHash() {
     var m = /^#state=([A-Za-z0-9_-]+)/i.exec(location.hash || "");
-    return m ? decodeURIComponent(m[1]).toLowerCase() : "all";
+    return m ? decodeURIComponent(m[1]).toLowerCase() : null;
+  }
+  function findAnchorRow(rawHash) {
+    if (!rawHash || /^#state=/i.test(rawHash)) return null;
+    var id = rawHash.charAt(0) === "#" ? rawHash.slice(1) : rawHash;
+    if (!id) return null;
+    var el = document.getElementById(id);
+    if (!el) {
+      try { el = document.getElementById(decodeURIComponent(id)); } catch (e) {}
+    }
+    if (el && el.classList && el.classList.contains("pdg-row") && body.contains(el)) {
+      return el;
+    }
+    return null;
+  }
+  function syncFromHash() {
+    var st = readStateHash();
+    if (st !== null) {
+      clearOpen();
+      apply(st, false);
+      return;
+    }
+    var row = findAnchorRow(location.hash || "");
+    apply("all", false);
+    if (row) {
+      openRow(row);
+    } else {
+      clearOpen();
+    }
   }
   document.addEventListener("click", function (ev) {
     var el = ev.target && ev.target.closest ? ev.target.closest("[data-filter-state]") : null;
@@ -1523,8 +1590,8 @@ _STATE_FILTER_JS = """\
       apply("all", true);
     });
   }
-  window.addEventListener("hashchange", function () { apply(readHash(), false); });
-  apply(readHash(), false);
+  window.addEventListener("hashchange", syncFromHash);
+  syncFromHash();
 })();
 </script>"""
 
@@ -1694,7 +1761,7 @@ def render_observations_html(obs_data: dict) -> str:
             )
             badge_sfx = f" ({sw('st.obs_state_from_test')})" if e.get("test_derived") else ""
             items.append(
-                f"<article class='{row_cls}' id='obs-{eid}' data-state='{state_slug}' data-chapter='{html.escape(chap_slug)}'>"
+                f"<article class='{row_cls}' id='{eid}' data-state='{state_slug}' data-chapter='{html.escape(chap_slug)}'>"
                 f"<div class='pdg-head'><span class='pdg-name'>{html.escape(e['name'])}</span>"
                 f"<span class='badge {badge_cls}'>{html.escape(e['state_label'])}{html.escape(badge_sfx)}</span></div>"
                 f"<div class='pdg-nums'>"

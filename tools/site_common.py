@@ -775,10 +775,24 @@ ol.result-list, ol.method-list {
   border-left: 3px solid var(--ok);
   padding: 0.8rem 0 0.4rem 1rem;
   min-width: 0;
+  scroll-margin-top: calc(var(--sn-h) + var(--sn2-h) + 1rem);
 }
 .pdg-row-off { border-left-color: var(--warn); }
 .pdg-row-part { border-left-color: var(--acc); }
 .pdg-row-open { border-left-color: var(--sb-notyet-stroke); }
+.pdg-row.is-open,
+.pdg-row[data-open="true"],
+.pdg-row:target {
+  background: var(--panel);
+  border-top-color: var(--acc);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-left-width: 5px;
+  padding-right: 1rem;
+  padding-bottom: 0.65rem;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--acc) 35%, transparent);
+  border-radius: 3px;
+}
 .pdg-head { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; flex-wrap: wrap; }
 .pdg-name { font: 700 1.05rem/1.35 var(--font-head); min-width: 0; overflow-wrap: anywhere; }
 .pdg-nums {

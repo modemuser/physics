@@ -1,9 +1,9 @@
 % The four levels, one line under each title (10 Dec): the same line in note, letter, article and book, the
 % present one in bold, the others linked. \levels{note|letter|article|book}, or \levels{questions} or \levels{answers} for the companions.
-% scripts/webbook.py writes the same line for the web pages, with links to the pages.
+% The web pages carry no such line: the section bar has the levels (scripts/webbook.py, 16 Dec).
 % The PDFs are named for a download folder (10 Dec): Exceptional-Universe-<Level>-<version>.pdf, as CI names them;
 % a PDF links to the other levels of its own version.
-\newcommand{\levelurl}{https://modemuser.github.io/physics/paper/}
+\newcommand{\levelurl}{https://physics.misera.org/paper/}
 \newcommand{\lvlfile}[1]{Exceptional-Universe-#1-\paperversion.pdf}
 \newcommand{\lvl}[2]{\def\lvlthis{#1}\ifx\lvlthis\lvlnow\textbf{#2}\else\href{\levelurl\lvlfile{#2}}{#2}\fi}
 \newcommand{\levels}[1]{\def\lvlnow{#1}\def\lvlq{questions}\def\lvla{answers}%

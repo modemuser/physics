@@ -105,21 +105,10 @@ def inline_inputs(tex):
 
 LEVELS = [('note', 'Note', 'note.html'), ('letter', 'Letter', 'letter.html'), ('article', 'Article', 'article.html'), ('book', 'Book', 'book.html')]
 
-def _levels_emph_from_tex() -> tuple[str, str]:
-    """Read the two level-summary sentences directly from paper/levels.tex (never duplicated here)."""
-    raw = open(f"{root}/paper/levels.tex", encoding="utf-8").read()
-    found = re.findall(r"\\emph\{([^{}]+)\}", raw)
-    if len(found) < 3:
-        raise ValueError("paper/levels.tex missing the three \\emph{...} level summaries")
-    return found[0].strip(), found[1].strip(), found[2].strip()
-
-
 def levels_line(m):
-    """paper/levels.tex's note under each title, without duplicating Read's subnav."""
-    now = m.group(1)
-    q_note, a_note, main_note = _levels_emph_from_tex()
-    note = q_note if now == 'questions' else a_note if now == 'answers' else main_note
-    return '\\begin{center}\\emph{' + note + '}\\end{center}'
+    """Nothing on the web: the section bar carries the four levels, so the PDF's line under the title (its links and
+    its sentence, paper/levels.tex) is not repeated in the middle of the page (Tom, 16 Dec)."""
+    return ''
 
 CONTACT = 'physics@misera.org'   # the public contact address (plain in the PDFs; put together in the browser on the pages)
 
@@ -646,14 +635,16 @@ def split_book() -> dict:
                 if all(_balanced(b) for b in bits):
                     inner = bits[0] + ''.join(f'<section class="wbsec">\n{b}</section>\n' for b in bits[1:])
             cited = list(dict.fromkeys(re.findall(r'href="#(ref-[^"]+)"', inner)))
+            refs_part = ''
             if cited:
-                inner += ('<h3 class="unnumbered wbrefs" id="' + re.sub(r'\W+', '-', u['id']) + '--references">References</h3>\n'
+                refs_part = ('<h3 class="unnumbered wbrefs" id="' + re.sub(r'\W+', '-', u['id']) + '--references">References</h3>\n'
                           '<div class="references csl-bib-body" role="list">\n' + '\n'.join(entries[c] for c in cited if c in entries) + '\n</div>\n')
             plain = _plain(title)
             num = re.search(r'<span class="num">(.*?)</span>', title)
             crumb = (num.group(1) + ' ' if num else '') + plain
         else:
             inner = refs_html
+            refs_part = ''
             plain = crumb = 'References'
         here = name
         prev = pages[k - 1] if k > 0 else None
@@ -670,8 +661,11 @@ def split_book() -> dict:
             side = side.replace(f'<details class="wbch"><summary><a href="#{u["id"]}"', f'<details class="wbch" open data-kept="1"><summary><a href="#{u["id"]}"', 1)
         page_head = head_up.replace(f'<title>{book_title}</title>', f'<title>{html.escape(plain)} — {book_title}</title>', 1)
         crumbs = site_common.breadcrumb([('Read', '../note.html'), ('Book', '../book.html')], crumb)
+        # the pager follows the text at once, the chapter's references after it (Tom, 16 Dec)
+        local = set(html.unescape(x) for x in re.findall(r'\bid="([^"]+)"', inner + refs_part))
         out = (page_head + '<div class="wbpage hastoc">\n' + side + '\n<article class="wb">\n' + crumbs + '\n'
-               + _relink(inner, here, where, '../', set(html.unescape(x) for x in re.findall(r'\bid="([^"]+)"', inner))) + '\n' + pager + '\n' + cap + '</article></div>' + tail_up)
+               + _relink(inner, here, where, '../', local) + '\n' + pager + '\n'
+               + _relink(refs_part, here, where, '../', local) + cap + '</article></div>' + tail_up)
         open(os.path.join(BOOK_DIR, name), 'w', encoding='utf-8').write(out)
     # the contents page: the front (title, abstract), then each part's opening and its chapters with their sections
     items = re.findall(r'<li class="t(\d) k-(part|chapter|section)">(?:<details class="wbch"><summary>)?<a href="#([^"]+)">(.*?)</a>', toc, re.S)

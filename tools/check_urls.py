@@ -125,7 +125,7 @@ class UrlChecker:
         return None
 
     def _has_anchor(self, fs_path: str, anchor: str) -> bool:
-        if os.path.basename(fs_path) == "one-map.html":
+        if os.path.basename(fs_path) in ("one-map.html", "progress.html"):
             if fs_path not in self._map_ids_cache:
                 self._map_ids_cache[fs_path] = parse_one_map_ids(self._read_html(fs_path))
             if anchor in self._map_ids_cache[fs_path]:

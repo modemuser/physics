@@ -718,8 +718,11 @@
   "/book.html#which-count-is-the-entropy-of-a-sphere": "/book.html#which-count-is-the-entropy-of-the-dark-sphere",
   "/book.html#which-root-joins-two-generations": "/book.html#the-road-to-the-phase",
   "/book.html#why-e12-and-how-narrow-the-choice-is": "/book.html#why-e_12-and-how-narrow-the-choice-is",
-  "/map.html": "/one-map.html",
-  "/map/": "/one-map.html",
+  "/map.html": "/progress.html",
+  "/map/": "/progress.html",
+  "/one-map.html": "/progress.html",
+  "/crystal.html": "/proofs.html",
+  "/crystal-old.html": "/proofs-old.html",
   "/book.html#no-temperature-is-shown": "/book.html#the-hinge--a-period-is-not-yet-a-temperature",
   "/book.html#one-chain-and-the-vector-kappa": "/book.html#row-of-seven--one-chain-and-the-vector-kappa_c",
   "/book.html#the-ring-of-nine": "/book.html#the-turn-of-nine",
@@ -733,5 +736,6 @@
   "/book.html#two-places-as-one-crossed-against-what-is-measured-and-nothing-picks-the-sector": "/book.html#two-seats-as-one-crossed-against-what-is-measured-and-nothing-picks-the-sector",
   "/book.html#where-the-flip-acts-along-a-ring": "/book.html#where-the-flip-acts-along-an-orbit",
   "/article.html#through-the-stop.": "/article.html#from-the-outside-alone.",
-  "/book.html#through-the-stop": "/book.html#from-the-outside-alone"
+  "/book.html#through-the-stop": "/book.html#from-the-outside-alone",
+  "/book.html#in-lean-the-steps-of-own-time-the-charge-and-the-colour-clock": "/book.html#frames-on-the-links--the-steps-of-own-time-the-charge-and-the-colour-clock"
 }

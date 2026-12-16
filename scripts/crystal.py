@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build site/crystal.html (and site/crystal-old.html with the argument old): the 5-library Lean crystal (local only). Run: .venv/bin/python scripts/crystal.py"""
+"""Build site/proofs.html (and site/proofs-old.html with the argument old): the 5-library Lean proofs graph (local only). Run: .venv/bin/python scripts/crystal.py"""
 import html, ast, collections, datetime, glob, json, math, os, re, sys
 
 WHICH = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] in ('new', 'old') else 'new'
@@ -250,15 +250,16 @@ libdepth = {lib: max([D[i] for i in range(N) if nodes[i]['lib'] == lib] or [0]) 
 data = dict(nodes=nodes, folders=folders, date=today, chain=chain, maxdepth=max(D) if D else 0, libdepth=libdepth, prem=prem)
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools')); import site_common
+from site_words import sw
 tpl = open('scripts/crystal_template.html', encoding='utf-8').read()
-OUT = os.path.join('site', 'crystal.html' if WHICH == 'new' else 'crystal-old.html')   # the pages, as GitHub Pages serves them
+OUT = os.path.join('site', 'proofs.html' if WHICH == 'new' else 'proofs-old.html')   # the pages, as GitHub Pages serves them
 os.makedirs('site', exist_ok=True)
-TITLE = f'Proofs — {site_common.SITE_TITLE}' if WHICH == 'new' else f'Top-down proofs — {site_common.SITE_TITLE}'
-HEADING = 'Proofs' if WHICH == 'new' else 'Top-down proofs'
+HEADING = sw('nav.proofs') if WHICH == 'new' else sw('nav.proofs_old')
+TITLE = f'{HEADING} — {site_common.SITE_TITLE}'
 NAV_LINE = (
     site_common.section_line('method', 'proofs', prefix='')
     if WHICH == 'new'
-    else site_common.breadcrumb([('Method', 'method.html'), ('Proofs', 'crystal.html')], 'Top-down proofs')
+    else site_common.breadcrumb([('Method', 'method.html'), (sw('nav.proofs'), 'proofs.html')], HEADING)
 )
 tpl = (
     tpl.replace('<title>the framework: the Lean crystal</title>', '<title>' + html.escape(TITLE) + '</title>')

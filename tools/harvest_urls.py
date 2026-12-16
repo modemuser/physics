@@ -55,9 +55,9 @@ LIVE_PAGES = (
     "book.html",
     "questions.html",
     "how-it-was-made.html",
-    "one-map.html",
-    "crystal.html",
-    "crystal-old.html",
+    "progress.html",
+    "proofs.html",
+    "proofs-old.html",
     "two_stars.html",
     "sims/run1893/two_stars.html",
     "paper/index.html",
@@ -146,10 +146,13 @@ def _one_map_ids_from_raw(raw: str) -> list[str]:
 
 
 def one_map_ids(site_dir: str) -> list[str]:
-    fp = os.path.join(site_dir, "one-map.html")
-    if not os.path.isfile(fp):
-        return []
-    return _one_map_ids_from_raw(open(fp, encoding="utf-8", errors="replace").read())
+    for fn in ("progress.html", "one-map.html"):
+        fp = os.path.join(site_dir, fn)
+        if os.path.isfile(fp):
+            raw = open(fp, encoding="utf-8", errors="replace").read()
+            if "http-equiv='refresh'" not in raw[:512] and 'http-equiv="refresh"' not in raw[:512]:
+                return _one_map_ids_from_raw(raw)
+    return []
 
 
 def collect_live_urls(base_url: str) -> set[str]:
@@ -170,10 +173,10 @@ def collect_live_urls(base_url: str) -> set[str]:
                 aid = html.unescape(m.group(1) or m.group(2) or "")
                 if aid:
                     out.add(f"{SITE_BASE_URL}/{page}#{aid}")
-            if page == "one-map.html":
+            if page in ("one-map.html", "progress.html"):
                 for rid in _one_map_ids_from_raw(raw):
                     if not rid.startswith("CRY-NEW-"):
-                        out.add(f"{SITE_BASE_URL}/one-map.html#{rid}")
+                        out.add(f"{SITE_BASE_URL}/progress.html#{rid}")
             if page == "claims/index.html":
                 for m in CLAIM_HREF_RE.finditer(raw):
                     out.add(f"{SITE_BASE_URL}/claims/{m.group(1)}")
@@ -218,10 +221,10 @@ def collect_site_urls(root: str, site_dir: str) -> set[str]:
                 if new_k:
                     out.add(f"{SITE_BASE_URL}/book.html#{new_k}")
 
-    if os.path.isfile(os.path.join(site_dir, "one-map.html")):
+    if os.path.isfile(os.path.join(site_dir, "progress.html")) or os.path.isfile(os.path.join(site_dir, "one-map.html")):
         for rid in one_map_ids(site_dir):
             if not rid.startswith("CRY-NEW-"):
-                out.add(f"{SITE_BASE_URL}/one-map.html#{rid}")
+                out.add(f"{SITE_BASE_URL}/progress.html#{rid}")
     return out
 
 

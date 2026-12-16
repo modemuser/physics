@@ -1784,7 +1784,7 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
                 return f"<code>{html.escape(rid)}</code>"
             if new_map:
                 return f"<a href='../claims/{html.escape(rid)}.html'>{html.escape(rid)}</a>"
-            return f"<a href='../one-map.html#{html.escape(rid)}'>{html.escape(rid)}</a>"
+            return f"<a href='../progress.html#{html.escape(rid)}'>{html.escape(rid)}</a>"
 
         rows = []
         for d in s["open_debts"]:

@@ -1537,8 +1537,8 @@ SITE_SECTIONS = (
         ("method", "Method", "method.html"),
         ("feynman", "Feynman diagrams", "feynman.html"),
         ("made", sw("nav.how_made"), "how-it-was-made.html"),
-        ("progress", "Progress", "one-map.html"),
-        ("proofs", "Proofs", "crystal.html"),
+        ("progress", sw("nav.progress"), "progress.html"),
+        ("proofs", sw("nav.proofs"), "proofs.html"),
     )),
     ("see", "See", "holodeck/index.html", (
         ("holodeck", "Holodeck", "holodeck/index.html"),
@@ -1584,6 +1584,7 @@ _SECTION_RULES = (
     ("book.html", "read"), ("questions.html", "read"),
     ("method.html", "method"), ("how-it-was-made.html", "method"), ("feynman.html", "method"),
     ("two_stars.html", "see"),
+    ("progress.html", "method"), ("proofs.html", "method"), ("proofs-old.html", "method"),
     ("one-map.html", "method"), ("crystal.html", "method"), ("crystal-old.html", "method"),
 )
 

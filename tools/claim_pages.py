@@ -649,7 +649,7 @@ class Pages:
         elif target_id in self.published_ids:
             a = f"<a href='{html.escape(target_id)}.html'>{html.escape(rid)}</a>"
         else:
-            a = f"<a href='../one-map.html#{html.escape(target_id)}'>{html.escape(rid)}</a>"
+            a = f"<a href='../progress.html#{html.escape(target_id)}'>{html.escape(rid)}</a>"
         if not with_title:
             return a
         st = r.get("status", "")
@@ -667,7 +667,7 @@ class Pages:
             if target_id in self.published_ids:
                 out.append(f"<a href='{target_id}.html'>{rid}</a>")
             elif (target_id in self.reg.recs or rid in self.reg.recs) and not target_id.startswith("CRY-NEW-"):
-                out.append(f"<a href='../one-map.html#{target_id}'>{html.escape(rid)}</a>")
+                out.append(f"<a href='../progress.html#{target_id}'>{html.escape(rid)}</a>")
             else:
                 out.append(html.escape(rid))
             pos = m.end()
@@ -955,8 +955,8 @@ class Pages:
     def old_map_stub(self, rid):
         """An old-map record gets no page, but its published address stays alive: a stub forwarding to the record on
         the map (one-map.html#<ID>), with no text of the record."""
-        target = f"../one-map.html#{rid}"
-        canon = f"{self.pages_url}/one-map.html#{rid}"
+        target = f"../progress.html#{rid}"
+        canon = f"{self.pages_url}/progress.html#{rid}"
         if _SC is not None:
             body = _SC.redirect_stub_html(target, canon, rid, f"{rid} on Progress")
         else:
@@ -1241,7 +1241,7 @@ class Pages:
              f"<p>{len(new_recs)} current records (<code>crystal.jsonl</code>): "
              + ", ".join(f"{n} {html.escape(STATUS_LABEL.get(s, str(s)))}" for s, n in status.most_common())
              + f"; plus {len(self.established)} observations. Earlier records remain listed on "
-             "<a href='../one-map.html'>Progress</a>.</p>"]
+             "<a href='../progress.html'>Progress</a>.</p>"]
         jump, body, part = [], [], None
         part_idx = 0
         part_counts = collections.Counter()

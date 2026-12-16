@@ -443,7 +443,7 @@ def check_claims_theme(site_dir: str) -> None:
     # old-map records get no page; their published address forwards to the record on the map
     for old_id in ("BOD-001", "CRY-025"):
         stub = open(os.path.join(site_dir, "claims", f"{old_id}.html"), encoding="utf-8").read()
-        assert f"url=../one-map.html#{old_id}" in stub, old_id
+        assert f"url=../progress.html#{old_id}" in stub, old_id
         assert "cite-box" not in stub and len(stub) < 1000, old_id
 
 
@@ -466,7 +466,7 @@ def check_nav(site_dir: str) -> None:
     assert sec_pages["status"] == ["status-index", "pdg", "iaea", "nist", "codata", "planck", "laws", "observations"], sec_pages["status"]
     for old_map_red in (os.path.join(site_dir, "map", "index.html"), os.path.join(site_dir, "map.html")):
         assert os.path.isfile(old_map_red), f"missing redirect {old_map_red}"
-        assert "one-map.html" in open(old_map_red, encoding="utf-8").read(), old_map_red
+        assert "progress.html" in open(old_map_red, encoding="utf-8").read(), old_map_red
     # Claims index offers at most 6 top-level group jump choices (not the 100+ section wall)
     claims_idx = open(os.path.join(site_dir, "claims", "index.html"), encoding="utf-8").read()
     m_toc = re.search(r"<p class=['\"]claims-jump[^'\"]*['\"][^>]*>(.*?)</p>", claims_idx, re.S)
@@ -488,8 +488,8 @@ def check_nav(site_dir: str) -> None:
     # Rule 1 repeated-nav checks: 5+ top-bar/section-line links in <p> or <ul> fail; single body links pass
     with tempfile.TemporaryDirectory() as td:
         for rel in ("index.html", "note.html", "letter.html", "article.html", "book.html", "questions.html",
-                    "method.html", "feynman.html", "how-it-was-made.html", "two_stars.html", "one-map.html",
-                    "crystal.html", "crystal-old.html", "holodeck/index.html", "sheets/index.html",
+                    "method.html", "feynman.html", "how-it-was-made.html", "two_stars.html", "progress.html",
+                    "proofs.html", "proofs-old.html", "holodeck/index.html", "sheets/index.html",
                     "sheets/cheatsheet-unskewed.html", "sheets/cheatsheet.html", "sheets/cheatsheet-big.html",
                     "sheets/hypercube.html", "sheets/pdg.html", "sheets/nist.html",
                     "status/index.html", "status/pdg.html", "status/nist.html", "status/iaea.html",
@@ -501,13 +501,13 @@ def check_nav(site_dir: str) -> None:
         cache: dict[str, str] = {}
         bad_p = render_shell("Test", active="home", body=(
             "<p><a href='note.html'>Note</a> · <a href='letter.html'>Letter</a> · "
-            "<a href='article.html'>Article</a> · <a href='book.html'>Book</a> · <a href='one-map.html'>Map</a></p>"
+            "<a href='article.html'>Article</a> · <a href='book.html'>Book</a> · <a href='progress.html'>Progress</a></p>"
         ))
         assert any("Rule 1" in pr for pr in check_page(td, "index.html", bad_p, cache)), "expected <p> repeated nav to fail"
         bad_ul = render_shell("Test", active="home", body=(
             "<ul><li><a href='note.html'>Note</a></li><li><a href='letter.html'>Letter</a></li>"
             "<li><a href='article.html'>Article</a></li><li><a href='book.html'>Book</a></li>"
-            "<li><a href='one-map.html'>Map</a></li></ul>"
+            "<li><a href='progress.html'>Progress</a></li></ul>"
         ))
         assert any("Rule 1" in pr for pr in check_page(td, "index.html", bad_ul, cache)), "expected <ul> repeated nav to fail"
         good_body = render_shell("Test", active="home", body=(
@@ -534,8 +534,8 @@ def check_method(site_dir: str) -> None:
     note_txt = open(os.path.join(site_dir, "note.html"), encoding="utf-8").read()
     idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
     assert "href='method.html'" in note_txt
-    assert "<a href='method.html' aria-current='page'>Method</a> · <a href='feynman.html'>Feynman diagrams</a>" in txt
-    assert "href='one-map.html'>Progress</a> · <a href='crystal.html'>Proofs</a>" in txt
+    assert "<a href='method.html' aria-current='page'>Method</a>" in txt
+    assert "href='progress.html'>Progress</a> · <a href='proofs.html'>Proofs</a>" in txt
     assert "method.html#code" not in txt.split("</p>", 1)[0]
     assert "<section id=\"code\"" in txt
     method_sec = idx_txt.split('id="method"', 1)[1].split("</section>", 1)[0]
@@ -1028,26 +1028,60 @@ def check_paper_sheets_on_web(site_dir: str) -> None:
 
 
 def check_progress_and_proofs(site_dir: str) -> None:
-    """Item A: Method sub-menu has Progress and Proofs (no Map or Crystal), and no 'new map'/'old map' in site words."""
+    """Step X: Progress (progress.html) and Proofs (proofs.html, proofs-old.html) replace one-map/crystal pages; old URLs redirect."""
     from site_common import SITE_SECTIONS
 
     method_sec = dict((s[0], s[3]) for s in SITE_SECTIONS)["method"]
-    assert ("progress", "Progress", "one-map.html") in method_sec, method_sec
-    assert ("proofs", "Proofs", "crystal.html") in method_sec, method_sec
+    assert ("progress", "Progress", "progress.html") in method_sec, method_sec
+    assert ("proofs", "Proofs", "proofs.html") in method_sec, method_sec
     assert not any(k in ("map", "crystal") or lab in ("Map", "Crystal") for k, lab, _ in method_sec), method_sec
 
     method_html = open(os.path.join(site_dir, "method.html"), encoding="utf-8").read()
     subnav = method_html.split("<p class='subnav'>", 1)[1].split("</p>", 1)[0]
-    assert ">Progress</a>" in subnav and ">Proofs</a>" in subnav, subnav
+    assert "href='progress.html'>Progress</a>" in subnav and "href='proofs.html'>Proofs</a>" in subnav, subnav
     assert ">Map<" not in subnav and ">Crystal<" not in subnav, subnav
 
-    prog_html = open(os.path.join(site_dir, "one-map.html"), encoding="utf-8").read()
-    prog_head = prog_html.split("</title>", 1)[0]
-    assert "Progress" in prog_head and "<h1>Progress</h1>" in prog_html, "one-map.html must be titled Progress"
+    for new_name, title_word, h1_word in (
+        ("progress.html", "Progress", "Progress"),
+        ("proofs.html", "Proofs", "Proofs"),
+        ("proofs-old.html", "Top-down proofs", "Top-down proofs"),
+    ):
+        p = os.path.join(site_dir, new_name)
+        assert os.path.isfile(p), f"missing {p}"
+        txt = open(p, encoding="utf-8").read()
+        assert 'http-equiv="refresh"' not in txt and "http-equiv='refresh'" not in txt, f"{new_name} must not be a redirect"
+        head_t = txt.split("</title>", 1)[0]
+        assert title_word in head_t and f"<h1>{h1_word}</h1>" in txt, f"{new_name} must be titled {title_word}"
 
-    proofs_html = open(os.path.join(site_dir, "crystal.html"), encoding="utf-8").read()
-    proofs_head = proofs_html.split("</title>", 1)[0]
-    assert "Proofs" in proofs_head and "<h1>Proofs</h1>" in proofs_html, "crystal.html must be titled Proofs"
+    for old_name, tgt in (
+        ("one-map.html", "progress.html"),
+        ("crystal.html", "proofs.html"),
+        ("crystal-old.html", "proofs-old.html"),
+    ):
+        p = os.path.join(site_dir, old_name)
+        assert os.path.isfile(p), f"missing redirect stub {p}"
+        txt = open(p, encoding="utf-8").read()
+        assert "http-equiv='refresh'" in txt or 'http-equiv="refresh"' in txt, f"{old_name} must be a redirect"
+        assert tgt in txt, f"{old_name} must redirect to {tgt}"
+
+    proofs_html = open(os.path.join(site_dir, "proofs.html"), encoding="utf-8").read()
+    assert "href='proofs-old.html'" in proofs_html or 'href="proofs-old.html"' in proofs_html, "proofs.html must link to proofs-old.html"
+    assert "crystal-old.html" not in proofs_html, "proofs.html still links to crystal-old.html"
+
+    # No non-redirect page links to one-map.html, crystal.html, or crystal-old.html
+    old_href_re = re.compile(r"""href\s*=\s*['"][^'"]*(?:one-map|crystal|crystal-old)\.html(?:#[^'"]*)?['"]""", re.I)
+    for dp, _dns, fns in os.walk(site_dir):
+        for fn in sorted(fns):
+            if not fn.endswith(".html"):
+                continue
+            fp = os.path.join(dp, fn)
+            rel = os.path.relpath(fp, site_dir).replace(os.sep, "/")
+            if rel in ("one-map.html", "crystal.html", "crystal-old.html", "map.html", "map/index.html"):
+                continue
+            raw = open(fp, encoding="utf-8", errors="replace").read()
+            if "http-equiv='refresh'" in raw[:512] or 'http-equiv="refresh"' in raw[:512]:
+                continue
+            assert not old_href_re.search(raw), f"{rel} still links to retired page name: {old_href_re.search(raw).group(0)}"
 
     st_idx_txt = open(os.path.join(site_dir, "status", "index.html"), encoding="utf-8").read()
     assert not re.search(r"\b(?:new|old)[-\s]+map\b", st_idx_txt, re.I), "status/index.html still says new/old map"

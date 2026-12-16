@@ -50,7 +50,7 @@ function Link(el)
       if not a then body = body .. esc(s:sub(pos)); break end
       body = body .. esc(s:sub(pos, a - 1))
       local id = s:sub(a, b)
-      body = body .. '<a href="one-map.html#' .. id .. '" title="record ' .. id .. ' on the map">' .. id .. '</a>'
+      body = body .. '<a href="progress.html#' .. id .. '" title="record ' .. id .. ' on Progress">' .. id .. '</a>'
       pos = b + 1
     end
     local cls = s:match('^%s*(%a+)') or ''

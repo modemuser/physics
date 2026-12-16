@@ -1,4 +1,4 @@
-"""The one map: one page, site/one-map.html (generated; never edit by hand).
+"""The one map: one page, site/progress.html (generated; never edit by hand).
     python3 scripts/one_map.py
 The old map and the new map as one picture, through time: every record of registry/results/*.jsonl, and the established results (drawn as diamonds),
 at every commit that touched the registry's records or its structure, plus the working tree as a last step.
@@ -14,7 +14,7 @@ At each step a record sits in the structure that existed then (the eras):
      field, by rung = a section's short title, or (in the earlier history) by registry/sections/crystal.json; old-map records
      stay in the archived old layout under their own line (their `section` is an index only, never a move).
 State codes are those of scripts/spine_map.py (code(), codes()); the layout rule is registry.placed()'s, applied to each commit's layout.
-Four zoom levels, a slider over days, a sidebar on click; one-map.html#CRY-531 opens a record."""
+Four zoom levels, a slider over days, a sidebar on click; progress.html#CRY-531 opens a record."""
 import subprocess, json, os, sys, datetime, collections, gzip, base64, time, re, html
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(root, 'scripts'))
@@ -198,11 +198,16 @@ def place_step(files, recs, dias, last_keys):
     bands += old_by_layout(old, lold, 'Earlier records (archived)')
     return era, bands, where
 
+OBS_PUB_KEY = {'hollow': 'open', 'filled': 'reached'}
+
+def _pub_obs(st):
+    return OBS_PUB_KEY.get(st, st)
+
 def codes_of(recs, dias):
     new = [r for r in recs if r.get('_file') not in OLD_ROPES]
     out = {r['id']: SM.code(r) for r in recs if r.get('_file') in OLD_ROPES}
     out.update(SM.codes(new))
-    out.update({d['id']: 'dm~' + d.get('state', 'hollow') for d in dias if isinstance(d, dict) and d.get('id')})
+    out.update({d['id']: 'dm~' + _pub_obs(d.get('state', 'hollow')) for d in dias if isinstance(d, dict) and d.get('id')})
     return out
 
 def build(after=None):
@@ -304,7 +309,8 @@ def main():
         ids[:] = fz['ids']; idx.update({x: n for n, x in enumerate(ids)})
         strs[:] = fz['strs']
         for n, x in enumerate(strs): sidx.setdefault(x, n)
-        codes_t[:] = fz['codes']; cidx.update({x: n for n, x in enumerate(codes_t)})
+        codes_t[:] = [('dm~' + _pub_obs(c[3:])) if c.startswith('dm~') else c for c in fz['codes']]
+        cidx.update({x: n for n, x in enumerate(codes_t)})
         tks[:] = fz['tks']
         for n, x in enumerate(tks): tidx.setdefault(x, n)
         structs[:] = fz['structs']
@@ -340,7 +346,7 @@ def main():
         if i not in last_dia and i not in last_rec:
             o = dict((fz or {}).get('gone', {}).get(i) or {'t': '', 'gone': 1}); o.setdefault('f', ''); o.setdefault('s', ''); o.setdefault('k', ''); o.setdefault('d', ''); o.setdefault('rung', '')
         elif i in last_dia:
-            dd = last_dia[i]; o = {'dm': 1, 't': dd.get('name', ''), 'tier': dd.get('tier', ''), 'src': dd.get('source', ''), 'st': (dd.get('statement') or '')[:700], 'state': dd.get('state', ''), 'note': (dd.get('note') or '')[:500], 'see': dd.get('records', []), 'r': dd.get('runs', [])}
+            dd = last_dia[i]; o = {'dm': 1, 't': dd.get('name', ''), 'tier': dd.get('tier', ''), 'src': dd.get('source', ''), 'st': (dd.get('statement') or '')[:700], 'state': _pub_obs(dd.get('state', 'hollow')), 'note': (dd.get('note') or '')[:500], 'see': dd.get('records', []), 'r': dd.get('runs', [])}
         else:
             r = last_rec[i]; o = {'t': r.get('title', ''), 's': r.get('status', ''), 'k': r.get('kind', ''), 'rung': r.get('rung', ''), 'f': r['_file'], 'd': r.get('date', ''), 'st': (r.get('statement') or '')[:700]}
             if last_map[i] == 'old': o['old'] = 1
@@ -359,7 +365,7 @@ def main():
                 hl_meta[k] = {'id': h.get('id', ''), 'title': h.get('title', ''), 'long': h.get('long_title', ''), 'says': (h.get('says') or '')[:900], 'standing': (h.get('standing') or '')[:600], 'open': (h.get('open') or '')[:400], 'group': h.get('group', '')}
     sys.path.insert(0, os.path.join(root, 'tools'))
     import site_words as SW
-    obs_states = {k: SW.sw(f'st.obs_{k}') for k, _, _ in R.ESTABLISHED_STATES}
+    obs_states = {_pub_obs(k): SW.sw(f'st.obs_{k}') for k, _, _ in R.ESTABLISHED_STATES}
     fill_say = [SW.sw(f'om.fill{i}') for i in range(4)]
     om_words = SW.export_words(prefix='om.')
     data = {'when': datetime.date.today().isoformat(), 'start': START.isoformat(), 'ndays': (datetime.date.today() - START).days + 1,
@@ -374,7 +380,7 @@ def main():
     sm = open(os.path.join(root, 'scripts/spine_map_template.html'), encoding='utf-8').read().splitlines()
     a = next(n for n, l in enumerate(sm) if l.startswith('.m {')); b = next(n for n, l in enumerate(sm) if l.startswith('.m.k-must::after'))
     tpl = tpl.replace('/*GLYPHCSS*/', '\n'.join(sm[a:b + 1]))
-    out = os.path.join(R.SITE, 'one-map.html'); os.makedirs(R.SITE, exist_ok=True)
+    out = os.path.join(R.SITE, 'progress.html'); os.makedirs(R.SITE, exist_ok=True)
     # the site's one menu on top (tools/site_common.py); the record panel opens below it
     sys.path.insert(0, os.path.join(root, 'tools')); import site_common
     tpl = tpl.replace('<h1>Progress</h1>', '<h1>Progress</h1>\n  ' + site_common.section_line('method', 'progress', prefix=''), 1)
@@ -394,7 +400,7 @@ def main():
     unplaced = [ids[n] for n in state if tile.get(n) not in tiles_now]
     era_first = {}
     for f in frames: era_first.setdefault(f['e'], f['w'])
-    print(f"one-map.html written: {len(frames)} frames ({sum(1 for f in frames if f['e'] == 1)} days before the map), {len(structs)} structures, {len(tks)} tile keys; "
+    print(f"progress.html written: {len(frames)} frames ({sum(1 for f in frames if f['e'] == 1)} days before the map), {len(structs)} structures, {len(tks)} tile keys; "
           f"{len(ids)} ids ever drawn; {os.path.getsize(out) / 1e6:.2f} MB ({len(raw) / 1e6:.1f} MB of data before gzip); git {t_git:.0f} s, all {time.time() - T0:.0f} s")
     print(f"check: records at the last frame {nrec}, in the working tree {len(wt)} ({len(wt_ids)} ids): {'OK' if nrec == len(wt_ids) else 'MISMATCH'}; established results {ndia} of {len(steps[-1]['dias'])}")
     print(f"check: drawn in no tile of the last structure: {len(unplaced)}" + (f" ({', '.join(unplaced[:10])})" if unplaced else ' OK'))

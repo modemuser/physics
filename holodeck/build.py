@@ -52,7 +52,7 @@ from physics.data import nist as AM  # noqa: E402
 from physics.e8 import first_numbers as FN, lattice, series as ES  # noqa: E402
 from physics.machine import reflect, tick  # noqa: E402
 from physics.modem import (  # noqa: E402
-    dictionary as D,
+    translation as D,
     lens,
     links as L,
     modem as MM,

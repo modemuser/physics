@@ -534,7 +534,7 @@ if __name__ == '__main__':
         g['WHICH'] = 'new'; make_established()   # ESTABLISHED.md: everything green, the named laws and the established results (10 Dec 2026)
         import subprocess
         for w in ('old', 'new'):
-            subprocess.run([sys.executable, root + '/scripts/crystal.py', w], stdout=subprocess.DEVNULL); print('site/crystal.html written' if w == 'new' else 'site/crystal-old.html written')
-        subprocess.run([sys.executable, root + '/scripts/one_map.py'])    # site/one-map.html: old and new maps through time, four zooms, the structure as drawn each day
+            subprocess.run([sys.executable, root + '/scripts/crystal.py', w], stdout=subprocess.DEVNULL); print('site/proofs.html written' if w == 'new' else 'site/proofs-old.html written')
+        subprocess.run([sys.executable, root + '/scripts/one_map.py'])    # site/progress.html: earlier and current records through time, four zooms, the structure as drawn each day
     elif cmd == 'find': find(rest)
     elif cmd == 'next': next_id(rest[0])

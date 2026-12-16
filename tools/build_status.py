@@ -106,8 +106,9 @@ def status_subnav(current_key: str) -> str:
     return section_line("status", current_key=current_key, prefix="../")
 
 
-def render_page(title: str, body: str, mathjax: bool = False) -> str:
+def render_page(title: str, body: str, mathjax: bool = False, subbar: str = "") -> str:
     mj = MATHJAX_HEAD if mathjax else ""
+    sb = f"{subbar}\n" if subbar else ""
     return (
         "<!DOCTYPE html>\n"
         "<html lang='en'>\n"
@@ -121,6 +122,7 @@ def render_page(title: str, body: str, mathjax: bool = False) -> str:
         "</head>\n"
         "<body>\n"
         f"{site_nav(active='status', prefix='../')}\n"
+        f"{sb}"
         "<div class='site-wrap'>\n"
         f"{body}\n"
         f"<footer class='site-foot'>{sw_html('st.footer_gen')} "
@@ -824,7 +826,6 @@ def render_iaea_html(iaea: dict, sb_data: dict | None = None) -> str:
     body = f"""
 <header class="hero">
   <h1>{sw_html('st.iaea_title')}</h1>
-  {status_subnav("iaea")}
   <p class="lead">{sw_html('st.iaea_lead')} (<code>physics.nuclei.chart</code>, <code>physics.data.iaea</code>)</p>
   <p class="meta-line">Data: <a href="iaea.json">iaea.json</a></p>
 </header>
@@ -916,7 +917,7 @@ def render_iaea_html(iaea: dict, sb_data: dict | None = None) -> str:
 }})();
 </script>
 """
-    return render_page(f"IAEA status — {SITE_TITLE}", body)
+    return render_page(f"IAEA status — {SITE_TITLE}", body, subbar=status_subnav("iaea"))
 
 
 def render_nist_html(nist: dict, sb_data: dict | None = None) -> str:
@@ -972,7 +973,6 @@ def render_nist_html(nist: dict, sb_data: dict | None = None) -> str:
     body = f"""
 <header class="hero">
   <h1>{sw_html('st.nist_title')}</h1>
-  {status_subnav("nist")}
   <p class="lead">{sw_html('st.nist_lead')} (<code>physics.atoms.valence</code>)</p>
   <p class="meta-line">Data: <a href="nist.json">nist.json</a>{nist_sheet_link}</p>
 </header>
@@ -1050,7 +1050,7 @@ def render_nist_html(nist: dict, sb_data: dict | None = None) -> str:
 }})();
 </script>
 """
-    return render_page(f"NIST status — {SITE_TITLE}", body)
+    return render_page(f"NIST status — {SITE_TITLE}", body, subbar=status_subnav("nist"))
 
 
 def _fmt_pdg_num(val: float, sig: int = 6) -> str:
@@ -1353,7 +1353,6 @@ def render_pdg_html(pdg: dict, root: str = ROOT, sb_data: dict | None = None) ->
     body = f"""
 <header class="hero">
   <h1>{html.escape(pdg.get('title') or sw('st.pdg_title'))}</h1>
-  {status_subnav("pdg")}
   <p class="lead">{sw_html('st.pdg_lead')} (<code>physics.particles.pdg_views</code>, <code>physics.data.pdg</code>)</p>
   <p class="meta-line">Data: <a href="pdg.json">pdg.json</a> · <a href="../sheets/pdg.json">sheets/pdg.json</a></p>
 </header>
@@ -1398,7 +1397,7 @@ def render_pdg_html(pdg: dict, root: str = ROOT, sb_data: dict | None = None) ->
   <tbody>{''.join(no_val_trs)}</tbody>
 </table></div>
 """
-    return render_page(f"PDG status — {SITE_TITLE}", body, mathjax=True)
+    return render_page(f"PDG status — {SITE_TITLE}", body, mathjax=True, subbar=status_subnav("pdg"))
 
 
 def render_codata_html(sb_data: dict) -> str:
@@ -1410,13 +1409,12 @@ def render_codata_html(sb_data: dict) -> str:
     body = f"""
 <header class="hero">
   <h1>{sw_html('st.codata_title')}</h1>
-  {status_subnav("codata")}
   <p class="lead">{sw_html('st.codata_lead', edition=ds['edition'])} (<code>physics.data.codata</code>)</p>
   <p class="meta-line">Data: <a href="scoreboard.json">scoreboard.json</a> · Entries: {s['total']}</p>
 </header>
 {build_scoreboard.render_dataset_scoreboard_panel(sb_data, "codata")}
 """
-    return render_page(f"CODATA status — {SITE_TITLE}", body, mathjax=False)
+    return render_page(f"CODATA status — {SITE_TITLE}", body, mathjax=False, subbar=status_subnav("codata"))
 
 
 def render_planck_html(sb_data: dict) -> str:
@@ -1428,13 +1426,12 @@ def render_planck_html(sb_data: dict) -> str:
     body = f"""
 <header class="hero">
   <h1>{sw_html('st.planck_title')}</h1>
-  {status_subnav("planck")}
   <p class="lead">{sw_html('st.planck_lead', edition=ds['edition'])} (<code>physics.data.planck</code>)</p>
   <p class="meta-line">Data: <a href="scoreboard.json">scoreboard.json</a> · Entries: {s['total']}</p>
 </header>
 {build_scoreboard.render_dataset_scoreboard_panel(sb_data, "planck")}
 """
-    return render_page(f"Planck status — {SITE_TITLE}", body, mathjax=False)
+    return render_page(f"Planck status — {SITE_TITLE}", body, mathjax=False, subbar=status_subnav("planck"))
 
 
 _STATE_FILTER_JS = """\
@@ -1628,7 +1625,6 @@ def render_laws_html(laws_data: dict) -> str:
     body = f"""
 <header class="hero">
   <h1>{sw_html('st.laws_title')}</h1>
-  {status_subnav("laws")}
   <p class="lead">{sw_html('st.laws_lead')}</p>
   <p class="meta-line">Data: <a href="laws.json">laws.json</a></p>
 </header>
@@ -1650,7 +1646,7 @@ def render_laws_html(laws_data: dict) -> str:
 </div>
 {_STATE_FILTER_JS}
 """
-    return render_page(f"Laws — {SITE_TITLE}", body, mathjax=False)
+    return render_page(f"Laws — {SITE_TITLE}", body, mathjax=False, subbar=status_subnav("laws"))
 
 
 def render_observations_html(obs_data: dict) -> str:
@@ -1742,7 +1738,6 @@ def render_observations_html(obs_data: dict) -> str:
     body = f"""
 <header class="hero">
   <h1>{sw_html('st.obs_title')}</h1>
-  {status_subnav("observations")}
   <p class="lead">{sw_html('st.obs_lead')}</p>
   <p class="meta-line">Data: <a href="observations.json">observations.json</a></p>
 </header>
@@ -1763,7 +1758,7 @@ def render_observations_html(obs_data: dict) -> str:
 </div>
 {_STATE_FILTER_JS}
 """
-    return render_page(f"Observations — {SITE_TITLE}", body, mathjax=False)
+    return render_page(f"Observations — {SITE_TITLE}", body, mathjax=False, subbar=status_subnav("observations"))
 
 
 def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, history: list[dict], ver: str, sb_data: dict | None = None) -> str:
@@ -1785,7 +1780,7 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
                 return f"<code>{html.escape(rid)}</code>"
             if new_map:
                 return f"<a href='../claims/{html.escape(rid)}.html'>{html.escape(rid)}</a>"
-            return f"<a href='../one-map.html#{html.escape(rid)}'>{html.escape(rid)}</a>"
+            return f"<a href='../progress.html#{html.escape(rid)}'>{html.escape(rid)}</a>"
 
         rows = []
         for d in s["open_debts"]:
@@ -1824,7 +1819,6 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
     body = f"""
 <header class="hero">
   <h1>{sw_html('st.index_title')}</h1>
-  {status_subnav("status-index")}
   <p class="lead">{sw_html('st.index_lead')}</p>
   <p class="meta-line">Version <code>{html.escape(ver)}</code> · <a href="{SITE_BASE_URL}/status/"><code>{SITE_BASE_URL}/status/</code></a></p>
 </header>
@@ -1891,7 +1885,7 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
 <p class="meta-line"><a href="open.json">open.json</a></p>
 {''.join(sec_blocks)}
 """
-    return render_page(f"Status — {SITE_TITLE}", body)
+    return render_page(f"Status — {SITE_TITLE}", body, subbar=status_subnav("status-index"))
 
 
 def main(argv: list[str] | None = None) -> int:

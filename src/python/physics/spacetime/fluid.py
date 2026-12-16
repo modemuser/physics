@@ -46,61 +46,102 @@ import numpy as np
 from numpy.typing import NDArray
 from scipy import optimize
 
-from physics import alphabet
+from physics import alphabet, e8
+from physics.counts import RANK, ROOT_COUNT
 from physics.e8 import bracket as B
 from physics.modem import meeting_fluid as MF
 from physics.cache import freeze
 
 Arr = NDArray[np.float64]
+_HALF_TURN: float = alphabet.half_turn()
 
 
 # --------------------------------------------------------------------------------------------- the walk's dispersion
 def energy(q: Any, m: float = 0.0) -> Arr:
     """E(q), cos E = cos m cos qx cos qy cos qz: the walk's quasi-energy, rest included."""
     q = np.asarray(q, dtype=float)
-    c = math.cos(m) * np.prod(np.cos(q), axis=-1)
-    return np.arccos(np.clip(c, -1.0, 1.0))
+    cq = np.cos(q)
+    c = math.cos(m) * (cq[..., 0] * cq[..., 1] * cq[..., 2])
+    return np.arccos(np.minimum(np.maximum(c, -1.0), 1.0))
 
 
 def velocity(q: Any, m: float = 0.0) -> Arr:
     """v = grad E: cos m (sin qx cos qy cos qz, ...) / sin E."""
+    _, out = _energy_and_velocity(q, m)
+    return out
+
+
+def _energy_and_velocity(q: Any, m: float = 0.0) -> tuple[Arr, Arr]:
+    """Joint (E, grad E) from one cos(q), sin(q), cos(E) pass."""
     q = np.asarray(q, dtype=float)
     c, s = np.cos(q), np.sin(q)
+    c0, c1, c2 = c[..., 0], c[..., 1], c[..., 2]
+    s0, s1, s2 = s[..., 0], s[..., 1], s[..., 2]
     cm = math.cos(m)
-    prod = cm * c[..., 0] * c[..., 1] * c[..., 2]
-    sin_e = np.sqrt(np.maximum((1 - prod) * (1 + prod), 1e-300))
-    g = np.stack([s[..., 0] * c[..., 1] * c[..., 2], c[..., 0] * s[..., 1] * c[..., 2], c[..., 0] * c[..., 1] * s[..., 2]],
-                 axis=-1)
-    out: Arr = cm * g / sin_e[..., None]
-    return out
+    c12 = c1 * c2
+    prod = cm * c0 * c12
+    E = np.arccos(np.minimum(np.maximum(prod, -1.0), 1.0))
+    inv_sin = cm / np.sqrt(np.maximum((1.0 - prod) * (1.0 + prod), 1e-300))
+    v = np.empty_like(c)
+    v[..., 0] = s0 * c12 * inv_sin
+    v[..., 1] = c0 * s1 * c2 * inv_sin
+    v[..., 2] = c0 * c1 * s2 * inv_sin
+    return E, v
 
 
 def in_zone(q: Any) -> NDArray[np.bool_]:
     """Whether q lies in the net's Brillouin zone, |q_i| + |q_j| <= pi for every pair of axes."""
     a = np.abs(np.asarray(q, dtype=float))
     worst = np.maximum(np.maximum(a[..., 0] + a[..., 1], a[..., 1] + a[..., 2]), a[..., 0] + a[..., 2])
-    return worst <= alphabet.half_turn() + 1e-12
+    return worst <= _HALF_TURN + 1e-12
 
 
 def zone_radius(n: Any) -> Arr:
     """The distance from 0 to the zone's boundary along the unit vectors n."""
     a = np.abs(np.asarray(n, dtype=float))
     worst = np.maximum(np.maximum(a[..., 0] + a[..., 1], a[..., 1] + a[..., 2]), a[..., 0] + a[..., 2])
-    out: Arr = alphabet.half_turn() / worst
+    out: Arr = _HALF_TURN / worst
     return out
 
 
 # --------------------------------------------------------------------------------------------- the meeting's chance
 @lru_cache(maxsize=1)
 def pair_spectrum() -> Mapping[Fraction, int]:
-    """Omega's eigenvalues on all of g (x) g with their multiplicities (run 2733's blocks by weight)."""
+    """Omega's eigenvalues on all of g (x) g with their multiplicities (one representative block per Weyl orbit)."""
+    dim = B.dimension()
     two_hv = 2 * B.dual_coxeter_number()
+    wt = np.zeros((dim, RANK), dtype=np.int64)
+    wt[:ROOT_COUNT] = e8.ROOT_ARRAY
+    tot = (wt[:, None, :] + wt[None, :, :]).reshape(-1, RANK)
+    keys = tot @ (9 ** np.arange(RANK, dtype=np.int64))
+    _, first_idx, inv, counts = np.unique(keys, return_index=True, return_inverse=True, return_counts=True)
+    uniq_w = tot[first_idx]
+    uniq_n = np.einsum("ni,ij,nj->n", uniq_w, e8.CARTAN, uniq_w)
+    ad = B.ad_matrices().astype(float)
+    pinv = np.linalg.inv(B.invariant_form().astype(float))
+    nz_mu, nz_nu = np.nonzero(np.abs(pinv) > 1e-12)
+    g1 = np.eye(dim)
+    g1[ROOT_COUNT:, ROOT_COUNT:] = e8.CARTAN.astype(float)
     out: Counter[Fraction] = Counter()
-    for _d, (ev, _vec) in MF._eigen().items():                     # noqa: SLF001 (run 2733's blocks, read)
+    seen: set[int] = set()
+    for uid, (n2, cnt) in enumerate(zip(uniq_n.tolist(), counts.tolist())):
+        if n2 in seen:
+            continue
+        seen.add(n2)
+        orbit_mult = int((uniq_n == n2).sum())
+        pairs = np.nonzero(inv == uid)[0]
+        p, q = pairs // dim, pairs % dim
+        om = np.zeros((cnt, cnt))
+        for mu, nu in zip(nz_mu, nz_nu):
+            om += pinv[mu, nu] * ad[mu][np.ix_(p, p)] * ad[nu][np.ix_(q, q)]
+        om /= two_hv
+        l_blk = np.linalg.cholesky(g1[np.ix_(p, p)] * g1[np.ix_(q, q)])
+        s = l_blk.T @ om @ np.linalg.inv(l_blk.T)
+        ev = np.linalg.eigvalsh((s + s.T) / 2)
         k = np.rint(ev * two_hv)
         assert np.abs(ev * two_hv - k).max() < 1e-9
         for v, c in zip(*np.unique(k.astype(np.int64), return_counts=True)):
-            out[Fraction(int(v), two_hv)] += int(c)
+            out[Fraction(int(v), two_hv)] += int(c) * orbit_mult
     return freeze(dict(out))
 
 
@@ -150,48 +191,108 @@ _NEWTON_STEPS = 24      # numerics: Newton inside the bracket; a ray not settled
 _K_LIMIT = 8.0          # numerics: beyond this no crossing is sought (the zone's diameter is below 2 pi)
 
 
-def _shell_k(h: Arr, d: Arr, etot: Arr, m: float) -> tuple[Arr, Arr, NDArray[np.bool_]]:
+def _shell_k(h: Arr, d: Arr, etot: Arr, m: float, *,
+             ch: Arr | None = None, sh: Arr | None = None, g0: Arr | None = None) -> tuple[Arr, Arr, NDArray[np.bool_]]:
     """Along q3 = h + k d, q4 = h - k d: the first bracketed k > 0 with E(q3) + E(q4) = etot (doubling, then Newton
     kept inside the bracket); the weight k^2/|g'(k)|; whether found."""
     n = len(h)
+    if n == 0:
+        return np.zeros(0), np.zeros(0), np.zeros(0, dtype=bool)
+    cm = math.cos(m)
+    if ch is None or sh is None:
+        ch, sh = np.cos(h), np.sin(h)
+    if g0 is None:
+        p0 = cm * (ch[:, 0] * ch[:, 1] * ch[:, 2])
+        p0.clip(-1.0, 1.0, out=p0)
+        g0 = 2.0 * np.arccos(p0) - etot
 
-    def g_and_slope(k: Arr) -> tuple[Arr, Arr]:
-        a, b = h + k[:, None] * d, h - k[:, None] * d
-        g = energy(a, m) + energy(b, m) - etot
-        gp = np.einsum("ij,ij->i", d, velocity(a, m) - velocity(b, m))
-        return g, gp
-
-    g0 = 2 * energy(h, m) - etot
     lo = np.zeros(n)
     hi = np.full(n, _K_START)
     found = np.zeros(n, dtype=bool)
-    while True:
-        open_ = ~found & (hi <= _K_LIMIT)
-        if not open_.any():
-            break
-        g, _ = g_and_slope(hi)
-        hit = open_ & (g > 0)
-        found |= hit
-        lo = np.where(open_ & ~hit, hi, lo)
-        hi = np.where(open_ & ~hit, 2 * hi, hi)
+    act = np.nonzero(g0 <= 0)[0]
+    if len(act):
+        da_b, ch_b, sh_b, et_b = d[act], ch[act], sh[act], etot[act]
+        act_b = act
+        hi_step = _K_START
+        while len(act_b) and hi_step <= _K_LIMIT:
+            kd = hi_step * da_b
+            ckd, skd = np.cos(kd), np.sin(kd)
+            ca = ch_b * ckd - sh_b * skd
+            cb = ch_b * ckd + sh_b * skd
+            pa = cm * (ca[:, 0] * ca[:, 1] * ca[:, 2])
+            pb = cm * (cb[:, 0] * cb[:, 1] * cb[:, 2])
+            pa.clip(-1.0, 1.0, out=pa)
+            pb.clip(-1.0, 1.0, out=pb)
+            g = np.arccos(pa) + np.arccos(pb) - et_b
+            hit = g > 0
+            if hit.any():
+                found[act_b[hit]] = True
+            keep = ~hit
+            if not keep.any():
+                break
+            act_b = act_b[keep]
+            da_b, ch_b, sh_b, et_b = da_b[keep], ch_b[keep], sh_b[keep], et_b[keep]
+            lo[act_b] = hi_step
+            hi_step *= 2.0
+            hi[act_b] = hi_step
+
+    def eval_g_gp(ka: Arr, da: Arr, ch_a: Arr, sh_a: Arr, et_a: Arr) -> tuple[Arr, Arr]:
+        kd = ka[:, None] * da
+        ckd, skd = np.cos(kd), np.sin(kd)
+        ca = ch_a * ckd - sh_a * skd
+        cb = ch_a * ckd + sh_a * skd
+        sa = sh_a * ckd + ch_a * skd
+        sb = sh_a * ckd - ch_a * skd
+        ca0, ca1, ca2 = ca[:, 0], ca[:, 1], ca[:, 2]
+        cb0, cb1, cb2 = cb[:, 0], cb[:, 1], cb[:, 2]
+        pa = cm * (ca0 * ca1 * ca2)
+        pb = cm * (cb0 * cb1 * cb2)
+        pa.clip(-1.0, 1.0, out=pa)
+        pb.clip(-1.0, 1.0, out=pb)
+        g = np.arccos(pa) + np.arccos(pb) - et_a
+        inva = cm / np.sqrt(np.maximum((1.0 - pa) * (1.0 + pa), 1e-300))
+        invb = cm / np.sqrt(np.maximum((1.0 - pb) * (1.0 + pb), 1e-300))
+        gp = (
+            (da[:, 0] * sa[:, 0] * ca1 * ca2 + da[:, 1] * ca0 * sa[:, 1] * ca2 + da[:, 2] * ca0 * ca1 * sa[:, 2]) * inva
+            - (da[:, 0] * sb[:, 0] * cb1 * cb2 + da[:, 1] * cb0 * sb[:, 1] * cb2 + da[:, 2] * cb0 * cb1 * sb[:, 2]) * invb
+        )
+        return g, gp
+
     ok = found & (g0 <= 0)
     hi = np.where(ok, hi, 1.0)
     lo = np.where(ok, lo, 0.0)
-    k = (lo + hi) / 2
-    for _ in range(_NEWTON_STEPS):
-        g, gp = g_and_slope(k)
-        pos = g > 0
-        hi = np.where(pos, k, hi)
-        lo = np.where(pos, lo, k)
-        newton = k - g / np.where(np.abs(gp) > 1e-300, gp, 1e-300)
-        inside = (newton >= lo) & (newton <= hi)
-        k_next = np.where(inside, newton, (lo + hi) / 2)
-        if ((np.abs(g) < 1e-14) | (hi - lo < 1e-13))[ok].all():
-            break
-        k = k_next
-    g, gp = g_and_slope(k)
-    ok &= np.abs(g) < 1e-13
-    w = np.where(ok, k * k / np.maximum(np.abs(gp), 1e-300), 0.0)
+    k = 0.5 * (lo + hi)
+    g_final = np.zeros(n)
+    gp_final = np.zeros(n)
+    act = np.nonzero(ok)[0]
+    if len(act):
+        da, ch_a, sh_a, et_a = d[act], ch[act], sh[act], etot[act]
+        lo_a, hi_a, ka = lo[act], hi[act], k[act]
+        for _ in range(_NEWTON_STEPS):
+            g, gp = eval_g_gp(ka, da, ch_a, sh_a, et_a)
+            pos = g > 0
+            hi_a = np.where(pos, ka, hi_a)
+            lo_a = np.where(pos, lo_a, ka)
+            done = (np.abs(g) < 1e-14) | ((hi_a - lo_a < 1e-13) & (np.abs(g) < 1e-13))
+            if done.any():
+                d_act = act[done]
+                k[d_act] = ka[done]
+                g_final[d_act] = g[done]
+                gp_final[d_act] = gp[done]
+                keep = ~done
+                if not keep.any():
+                    act = act[:0]
+                    break
+                act = act[keep]
+                da, ch_a, sh_a, et_a = da[keep], ch_a[keep], sh_a[keep], et_a[keep]
+                lo_a, hi_a, ka, g, gp = lo_a[keep], hi_a[keep], ka[keep], g[keep], gp[keep]
+            newton = ka - g / np.where(np.abs(gp) > 1e-300, gp, 1e-300)
+            ka = np.where((newton >= lo_a) & (newton <= hi_a), newton, 0.5 * (lo_a + hi_a))
+        if len(act):
+            g_final[act], gp_final[act] = eval_g_gp(ka, da, ch_a, sh_a, et_a)
+            k[act] = ka
+    ok &= np.abs(g_final) < 1e-13
+    w = np.where(ok, k * k / np.maximum(np.abs(gp_final), 1e-300), 0.0)
     return k, w, ok
 
 
@@ -201,11 +302,16 @@ def shell_sample(q1: Any, q2: Any, m: float, rng: np.random.Generator) -> tuple[
     rejection (bound: twice the largest of 8 trial rays, raised when a draw exceeds it). Returns (q3, q4, ok)."""
     q1, q2 = np.atleast_2d(np.asarray(q1, dtype=float)), np.atleast_2d(np.asarray(q2, dtype=float))
     n = len(q1)
-    h = (q1 + q2) / 2
+    h = 0.5 * (q1 + q2)
     etot = energy(q1, m) + energy(q2, m)
+    ch_p, sh_p = np.cos(h), np.sin(h)
+    p0 = math.cos(m) * (ch_p[:, 0] * ch_p[:, 1] * ch_p[:, 2])
+    g0_p = 2.0 * np.arccos(np.minimum(np.maximum(p0, -1.0), 1.0)) - etot
     trials = 8
     d0 = _unit_vectors(n * trials, rng).reshape(n, trials, 3)
-    _, w0, ok0 = _shell_k(np.repeat(h, trials, axis=0), d0.reshape(-1, 3), np.repeat(etot, trials), m)
+    _, w0, ok0 = _shell_k(np.repeat(h, trials, axis=0), d0.reshape(-1, 3), np.repeat(etot, trials), m,
+                          ch=np.repeat(ch_p, trials, axis=0), sh=np.repeat(sh_p, trials, axis=0),
+                          g0=np.repeat(g0_p, trials))
     bound = 2.0 * w0.reshape(n, trials).max(axis=1)
     ok = ok0.reshape(n, trials).all(axis=1) & (bound > 0)
     q3, q4 = q1.copy(), q2.copy()
@@ -214,7 +320,9 @@ def shell_sample(q1: Any, q2: Any, m: float, rng: np.random.Generator) -> tuple[
     while len(todo):
         nt = len(todo)
         d = _unit_vectors(nt * per, rng)
-        k, w, okk = _shell_k(np.repeat(h[todo], per, axis=0), d, np.repeat(etot[todo], per), m)
+        k, w, okk = _shell_k(np.repeat(h[todo], per, axis=0), d, np.repeat(etot[todo], per), m,
+                             ch=np.repeat(ch_p[todo], per, axis=0), sh=np.repeat(sh_p[todo], per, axis=0),
+                             g0=np.repeat(g0_p[todo], per))
         acc = (okk & (rng.random(nt * per) * np.repeat(bound[todo], per) < w)).reshape(nt, per)
         bound[todo] = np.maximum(bound[todo], w.reshape(nt, per).max(axis=1))
         got = acc.any(axis=1)
@@ -253,16 +361,13 @@ def shell_weight(P: Any, E: Any, m: float) -> Arr:
 
 
 # --------------------------------------------------------------------------------------------- Juttner on the net
-@lru_cache(maxsize=1)
-def _quadrature(n_r: int = 160, n_mu: int = 48, n_phi: int = 96) -> tuple[Arr, Arr]:  # number: quadrature nodes
-    """Points q of the zone and weights w with sum w f(q) = the mean of f over the zone (one mode a place): spherical
-    coordinates, r mapped by r = R (e^(a s) - 1)/(e^a - 1), R the zone's radius along the direction."""
+def _build_spherical_quadrature(n_r: int, mu: Arr, wmu: Arr, phi: Arr, dphi: float) -> tuple[Arr, Arr]:
+    """Spherical quadrature on the given (mu, phi) slice with r mapped by r = R (e^(a s) - 1)/(e^a - 1)."""
     turn = alphabet.turn()
-    mu, wmu = np.polynomial.legendre.leggauss(n_mu)
-    phi = (np.arange(n_phi) + 0.5) * turn / n_phi
+    n_phi = len(phi)
     st = np.sqrt(1 - mu ** 2)
     dirs = np.stack([np.outer(st, np.cos(phi)), np.outer(st, np.sin(phi)), np.outer(mu, np.ones(n_phi))], axis=-1).reshape(-1, 3)
-    wdir = np.outer(wmu, np.full(n_phi, turn / n_phi)).ravel()
+    wdir = np.outer(wmu, np.full(n_phi, dphi)).ravel()
     s, ws = np.polynomial.legendre.leggauss(n_r)
     s, ws = (s + 1) / 2, ws / 2
     a = 6.0                                                            # numerics: the map's crowding near r = 0
@@ -273,6 +378,34 @@ def _quadrature(n_r: int = 160, n_mu: int = 48, n_phi: int = 96) -> tuple[Arr, A
     w = (wdir[:, None] * r * r * dr * ws[None, :]).ravel()
     zone_volume = turn ** 3 / 4                                        # (2 pi)^3 / 4: the cell of a place has volume 4
     return freeze((q, w / zone_volume))
+
+
+@lru_cache(maxsize=1)
+def _quadrature(n_r: int = 160, n_mu: int = 48, n_phi: int = 96) -> tuple[Arr, Arr]:  # number: quadrature nodes
+    """Points q of the zone and weights w with sum w f(q) = the mean of f over the zone (one mode a place): spherical
+    coordinates, r mapped by r = R (e^(a s) - 1)/(e^a - 1), R the zone's radius along the direction."""
+    turn = alphabet.turn()
+    mu, wmu = np.polynomial.legendre.leggauss(n_mu)
+    phi = (np.arange(n_phi) + 0.5) * turn / n_phi
+    return _build_spherical_quadrature(n_r, mu, wmu, phi, turn / n_phi)
+
+
+@lru_cache(maxsize=1)
+def _quadrature_octant(n_r: int = 160, n_mu: int = 48, n_phi: int = 96) -> tuple[Arr, Arr]:  # number: quadrature nodes
+    """Positive octant (qx, qy, qz > 0) of _quadrature (exact 1/8 slice by mu -> -mu and phi -> +-phi, pi - phi)."""
+    turn = alphabet.turn()
+    mu, wmu = np.polynomial.legendre.leggauss(n_mu)
+    phi = (np.arange(n_phi // 4) + 0.5) * turn / n_phi
+    return _build_spherical_quadrature(n_r, mu[n_mu // 2:], wmu[n_mu // 2:], phi, turn / n_phi)
+
+
+@lru_cache(maxsize=1)
+def _quadrature_half_octant(n_r: int = 160, n_mu: int = 48, n_phi: int = 96) -> tuple[Arr, Arr]:  # number: quadrature nodes
+    """D_4h fundamental domain (qx > qy > 0, qz > 0) of _quadrature (exact 1/16 slice including qx <-> qy)."""
+    turn = alphabet.turn()
+    mu, wmu = np.polynomial.legendre.leggauss(n_mu)
+    phi = (np.arange(n_phi // 8) + 0.5) * turn / n_phi
+    return _build_spherical_quadrature(n_r, mu[n_mu // 2:], wmu[n_mu // 2:], phi, turn / n_phi)
 
 
 @dataclass(frozen=True)
@@ -288,11 +421,42 @@ class Sums:
 
 @lru_cache(maxsize=64)
 def _sums(beta: float, b: tuple[float, float, float], m: float) -> Sums:
-    q, w = _quadrature()
-    E = energy(q, m)
-    v = velocity(q, m)
-    f = w * np.exp(-beta * E + q @ np.asarray(b))
-    return freeze(Sums(float(f.sum()), float(f @ E), float(f @ (E * E)), f @ q, np.einsum("n,ni,nj->ij", f, v, q), (f * E) @ v))
+    if b == (0.0, 0.0, 0.0):
+        q, w = _quadrature_half_octant()
+        E, v = _energy_and_velocity(q, m)
+        f = 16.0 * w * np.exp(-beta * E)  # number: 16-fold D4h half-octant multiplicity
+        vq_xy = 0.5 * float((f * (v[:, 0] * q[:, 0] + v[:, 1] * q[:, 1])).sum())
+        vq_zz = float((f * (v[:, 2] * q[:, 2])).sum())
+        vq = np.diag([vq_xy, vq_xy, vq_zz])
+        return freeze(Sums(float(f.sum()), float(f @ E), float(f @ (E * E)), np.zeros(3), vq, np.zeros(3)))
+    q, w = _quadrature_octant()
+    E, v = _energy_and_velocity(q, m)
+    u = q * np.asarray(b, dtype=float)[None, :]
+    au = np.abs(u)
+    base = w * np.exp(-beta * E + au.sum(axis=1))
+    ex = np.exp(-2.0 * au)
+    cp = 1.0 + ex
+    sp = np.where(u >= 0.0, 1.0 - ex, ex - 1.0)
+    f_even = base * cp[:, 0] * cp[:, 1] * cp[:, 2]
+    f_odd = np.empty_like(q)
+    f_odd[:, 0] = base * sp[:, 0] * cp[:, 1] * cp[:, 2]
+    f_odd[:, 1] = base * cp[:, 0] * sp[:, 1] * cp[:, 2]
+    f_odd[:, 2] = base * cp[:, 0] * cp[:, 1] * sp[:, 2]
+    vq = np.zeros((3, 3))
+    vq[0, 0] = float((f_even * v[:, 0] * q[:, 0]).sum())
+    vq[1, 1] = float((f_even * v[:, 1] * q[:, 1]).sum())
+    vq[2, 2] = float((f_even * v[:, 2] * q[:, 2]).sum())
+    f01 = base * sp[:, 0] * sp[:, 1] * cp[:, 2]
+    f02 = base * sp[:, 0] * cp[:, 1] * sp[:, 2]
+    f12 = base * cp[:, 0] * sp[:, 1] * sp[:, 2]
+    vq[0, 1] = float((f01 * v[:, 0] * q[:, 1]).sum())
+    vq[1, 0] = float((f01 * v[:, 1] * q[:, 0]).sum())
+    vq[0, 2] = float((f02 * v[:, 0] * q[:, 2]).sum())
+    vq[2, 0] = float((f02 * v[:, 2] * q[:, 0]).sum())
+    vq[1, 2] = float((f12 * v[:, 1] * q[:, 2]).sum())
+    vq[2, 1] = float((f12 * v[:, 2] * q[:, 1]).sum())
+    return freeze(Sums(float(f_even.sum()), float(f_even @ E), float(f_even @ (E * E)),
+                       (f_odd * q).sum(axis=0), vq, (f_odd * (E[:, None] * v)).sum(axis=0)))
 
 
 def thermo(T: float, m: float = 0.0) -> dict[str, float]:
@@ -363,7 +527,7 @@ def temperature_of(e_mean: float, m: float = 0.0) -> float:
 @lru_cache(maxsize=16)
 def _log_bound(T: float, m: float, tp: float, bmax: float) -> float:
     """The largest log of exp(-(E - m)/T + b.q) / exp(-r/T') over the zone (|b| <= bmax), with a margin."""
-    qz, _ = _quadrature()
+    qz, _ = _quadrature_half_octant()
     r = np.linalg.norm(qz, axis=1)
     return freeze(float((-(energy(qz, m) - m) / T + r / tp + bmax * r).max()) + 0.01)
 
@@ -390,6 +554,14 @@ def juttner_sample(N: int, T: float, m: float, rng: np.random.Generator, b: Any 
     return out
 
 
+_PERM3: NDArray[np.int64] = np.array([[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]], dtype=np.int64)
+
+
+@lru_cache(maxsize=32)
+def _triu(k: int) -> tuple[NDArray[np.int64], NDArray[np.int64]]:
+    return np.triu_indices(k, 1)
+
+
 # --------------------------------------------------------------------------------------------- the gas of walkers
 class Gas:
     """Walkers on E12's net in a periodic box (Lx, Ly, Lz) (even sides): far-view positions x, momenta q; each step every
@@ -405,8 +577,7 @@ class Gas:
         self.rng = rng
         self.meet = meet
         self.chance = scatter_chance(alphabet.turn() if theta is None else theta)
-        self.E = energy(self.q, self.m)
-        self.v = velocity(self.q, self.m)
+        self.E, self.v = _energy_and_velocity(self.q, self.m)
         self.t = 0
         self.meetings = 0
         self.scatterings = 0
@@ -428,11 +599,15 @@ class Gas:
 
     def places(self) -> NDArray[np.int64]:
         """The code of the place nearest each walker: the nearer of the nearest all-even and the nearest all-odd point."""
-        ev = 2 * np.round(self.x / 2)
-        od = 2 * np.floor(self.x / 2) + 1
-        use_odd = ((self.x - od) ** 2).sum(axis=1) < ((self.x - ev) ** 2).sum(axis=1)
-        p = np.where(use_odd[:, None], od, ev).astype(np.int64) % self.box
-        return (p[:, 0] * self.box[1] + p[:, 1]) * self.box[2] + p[:, 2]
+        bx, by, bz = int(self.box[0]), int(self.box[1]), int(self.box[2])
+        x0, x1, x2 = self.x[:, 0], self.x[:, 1], self.x[:, 2]
+        k0, k1, k2 = np.rint(0.5 * x0), np.rint(0.5 * x1), np.rint(0.5 * x2)
+        d0, d1, d2 = x0 - 2.0 * k0, x1 - 2.0 * k1, x2 - 2.0 * k2
+        odd = (np.abs(d0) + np.abs(d1) + np.abs(d2)) > 1.5  # number: L1 Voronoi midpoint between BCC even and odd sublattices
+        p0 = (2 * k0.astype(np.int64) + np.where(odd, np.where(d0 >= 0.0, 1, -1), 0)) % bx
+        p1 = (2 * k1.astype(np.int64) + np.where(odd, np.where(d1 >= 0.0, 1, -1), 0)) % by
+        p2 = (2 * k2.astype(np.int64) + np.where(odd, np.where(d2 >= 0.0, 1, -1), 0)) % bz
+        return (p0 * by + p1) * bz + p2
 
     def reverse(self) -> None:
         """T: every momentum reversed (v(-q) = -v(q))."""
@@ -448,15 +623,44 @@ class Gas:
     def _pairs(self) -> NDArray[np.int64]:
         """Every pair at one place, in a random order within each place."""
         codes = self.places()
-        order = np.argsort(codes + self.rng.random(self.N) * 0.5, kind="stable")
-        c = codes[order]
-        starts = np.concatenate([[0], np.nonzero(np.diff(c))[0] + 1])
-        sizes = np.diff(np.concatenate([starts, [self.N]]))
+        vol = int(self.box[0]) * int(self.box[1]) * int(self.box[2])
+        if vol <= 4_000_000:  # number: bincount allocation guard
+            counts = np.bincount(codes)
+            w_multi = np.nonzero(counts[codes] >= 2)[0]
+            if not len(w_multi):
+                return np.zeros((0, 2), dtype=np.int64)
+            c_multi = codes[w_multi]
+            order = np.argsort(c_multi, kind="mergesort")
+            w_sorted = w_multi[order]
+            c_sorted = c_multi[order]
+        else:
+            order = np.argsort(codes, kind="mergesort")
+            w_sorted = order
+            c_sorted = codes[order]
+        starts = np.concatenate([[0], np.nonzero(np.diff(c_sorted))[0] + 1])
+        sizes = np.diff(np.concatenate([starts, [len(c_sorted)]]))
+        pairs: list[NDArray[np.int64]] = []
         two = starts[sizes == 2]
-        pairs = [np.stack([order[two], order[two + 1]], axis=1)]
-        for s, k in zip(starts[sizes > 2], sizes[sizes > 2]):
-            members = order[s:s + k]
-            pp = np.array([(members[i], members[j]) for i in range(k) for j in range(i + 1, k)], dtype=np.int64)
+        if len(two):
+            a, b = w_sorted[two], w_sorted[two + 1]
+            flip = self.rng.random(len(two)) < 0.5
+            pairs.append(np.stack([np.where(flip, b, a), np.where(flip, a, b)], axis=1))
+        three = starts[sizes == 3]
+        if len(three):
+            m3 = len(three)
+            a, b, c = w_sorted[three], w_sorted[three + 1], w_sorted[three + 2]
+            p3 = np.empty((m3, 3, 2), dtype=np.int64)
+            p3[:, 0, 0], p3[:, 0, 1] = a, b
+            p3[:, 1, 0], p3[:, 1, 1] = a, c
+            p3[:, 2, 0], p3[:, 2, 1] = b, c
+            perm = _PERM3[self.rng.integers(0, 6, size=m3)]
+            p3 = p3[np.arange(m3)[:, None], perm].reshape(-1, 2)
+            flip3 = self.rng.random(3 * m3) < 0.5
+            pairs.append(np.where(flip3[:, None], p3[:, ::-1], p3))
+        for s, k in zip(starts[sizes > 3], sizes[sizes > 3]):
+            members = self.rng.permutation(w_sorted[s:s + k])
+            ii, jj = _triu(int(k))
+            pp = np.stack([members[ii], members[jj]], axis=1)
             pairs.append(pp[self.rng.permutation(len(pp))])
         return np.concatenate(pairs) if pairs else np.zeros((0, 2), dtype=np.int64)
 
@@ -464,12 +668,14 @@ class Gas:
         i, j = pr[:, 0], pr[:, 1]
         q3, q4, ok = shell_sample(self.q[i], self.q[j], self.m, self.rng)
         self.unfound += int((~ok).sum())
-        self.umklapp += int((~in_zone(q3[ok])).sum() + (~in_zone(q4[ok])).sum())
-        self.q[i], self.q[j] = q3, q4
-        for idx in (i, j):
-            self.E[idx] = energy(self.q[idx], self.m)
-            self.v[idx] = velocity(self.q[idx], self.m)
-        self.scatterings += int(ok.sum())
+        if ok.any():
+            i_ok, j_ok = i[ok], j[ok]
+            q3_ok, q4_ok = q3[ok], q4[ok]
+            self.umklapp += int((~in_zone(q3_ok)).sum() + (~in_zone(q4_ok)).sum())
+            self.q[i_ok], self.q[j_ok] = q3_ok, q4_ok
+            ij = np.concatenate([i_ok, j_ok])
+            self.E[ij], self.v[ij] = _energy_and_velocity(self.q[ij], self.m)
+            self.scatterings += len(i_ok)
 
     def _meet(self) -> None:
         pairs = self._pairs()
@@ -479,9 +685,8 @@ class Gas:
         hit = pairs[self.rng.random(len(pairs)) < self.chance]
         if not len(hit):
             return
-        walkers, counts = np.unique(hit.ravel(), return_counts=True)
-        shared = set(walkers[counts > 1].tolist())
-        lone = np.array([not (a in shared or b in shared) for a, b in hit], dtype=bool)
+        cnt = np.bincount(hit.ravel(), minlength=self.N)
+        lone = (cnt[hit[:, 0]] == 1) & (cnt[hit[:, 1]] == 1)
         if lone.any():
             self._scatter(hit[lone])                                  # disjoint pairs commute
         for pr in hit[~lone]:                                          # pairs sharing a walker, in their order
@@ -523,8 +728,8 @@ def _bins(T: float, m: float) -> tuple[Arr, Arr]:
     e_edges = m + T * np.arange(13, dtype=float)                       # number: twelve energy bins of width T
     e_edges[-1] = np.inf
     a_edges = np.linspace(0.0, 1.0, 5)
-    q, w = _quadrature()
-    G = _histogram(q, m, e_edges, a_edges, w)
+    q, w = _quadrature_octant()
+    G = _histogram(q, m, e_edges, a_edges, 8.0 * w)
     return freeze((np.asarray([e_edges, a_edges], dtype=object), G))
 
 

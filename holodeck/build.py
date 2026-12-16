@@ -52,7 +52,7 @@ from physics.data import nist as AM  # noqa: E402
 from physics.e8 import first_numbers as FN, lattice, series as ES  # noqa: E402
 from physics.machine import reflect, tick  # noqa: E402
 from physics.modem import (  # noqa: E402
-    dictionary as D,
+    translation as D,
     lens,
     links as L,
     modem as MM,
@@ -1870,11 +1870,11 @@ def render_index_html(sheet: dict) -> str:
 <link rel='stylesheet' href='holodeck.css'>
 </head>
 <body>
-{site_nav(active='see', prefix='../')}
+{site_nav(active='tools', prefix='../')}
+{section_line('tools', 'holodeck', prefix='../')}
 <div class='site-wrap'>
   <header class='hero hd-hero'>
     <h1>{sw_html('hd.title')}</h1>
-    {section_line('see', 'holodeck', prefix='../')}
     <p class='lead'>{sw_html('hd.lead')}</p>
     <p class='meta-line'>{sw_html('hd.meta')} (<code>site/holodeck/data/</code>)</p>
   </header>

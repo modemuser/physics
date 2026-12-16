@@ -37,9 +37,27 @@ def test_a_second_commit_waits_its_turn() -> None:
         assert waited > 0.5
 
 
+def test_a_merge_tests_only_what_differs_from_the_tested_branch() -> None:
+    with tempfile.TemporaryDirectory() as d:
+        g = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=d, check=True, capture_output=True)
+        g("init", "-q")
+        pathlib.Path(d, "a.py").write_text("1\n"); pathlib.Path(d, "b.py").write_text("1\n")
+        g("add", "."); g("commit", "-qm", "base"); g("branch", "tested")
+        g("checkout", "-q", "tested"); pathlib.Path(d, "a.py").write_text("2\n"); g("commit", "-qam", "tested work")
+        g("checkout", "-q", "-"); g("merge", "-q", "--no-commit", "--no-ff", "tested")
+        pathlib.Path(d, "b.py").write_text("3\n"); g("add", "b.py")   # the merge resolves b by hand
+        staged = subprocess.run(["git", "diff", "--cached", "--name-only", "HEAD"], cwd=d, capture_output=True, text=True).stdout.split()
+        assert sorted(staged) == ["a.py", "b.py"], staged
+        assert commit.untested_since("tested", staged, cwd=pathlib.Path(d)) == ["b.py"]
+        # with both parents: a.py equals the tested side, b.py is the merge's own; c.py would equal HEAD's
+        assert commit.untested_since("HEAD,tested", staged, cwd=pathlib.Path(d)) == ["b.py"]
+
+
 def main() -> int:
     test_a_second_commit_waits_its_turn()
     print("ok test_a_second_commit_waits_its_turn")
+    test_a_merge_tests_only_what_differs_from_the_tested_branch()
+    print("ok test_a_merge_tests_only_what_differs_from_the_tested_branch")
     return 0
 
 

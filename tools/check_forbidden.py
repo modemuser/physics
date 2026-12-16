@@ -149,8 +149,8 @@ def _site_visible_text(srel: str, raw: str) -> str:
     txt = re.sub(r"</(?:span|td|th|dt|dd|div|p|li|h[1-6]|a)\s*>", " | ", txt, flags=re.I)
     txt = re.sub(r"<[^>]+>", " ", txt)
     txt = html.unescape(txt)
-    if srel == "one-map.html":
-        # one-map.html draws its legend and sidebar labels from UI strings inside its <script>.
+    if srel in ("one-map.html", "progress.html"):
+        # progress.html draws its legend and sidebar labels from UI strings inside its <script>.
         for m in re.finditer(r"'([^'\\\n]*(?:\\.[^'\\\n]*)*)'", raw):
             lit = m.group(1)
             if " " in lit or ":" in lit or "diamond" in lit.lower():
@@ -161,7 +161,7 @@ def _site_visible_text(srel: str, raw: str) -> str:
 SITE_ARCHIVE_FILES = {
     "note.html", "letter.html", "article.html", "article-illustrated.html",
     "book.html", "questions.html", "answers.html", "how-it-was-made.html", "README.md",
-    "crystal.html", "crystal-old.html",
+    "proofs.html", "proofs-old.html",
 }
 
 
@@ -376,7 +376,7 @@ def main():
             continue
         fresh += 1
         raw = data.decode("utf-8", errors="replace")
-        if site_key(rel) == "one-map.html":
+        if site_key(rel) in ("one-map.html", "progress.html"):
             shell, decoded = one_map_split(raw)
             raw = shell + "\n" + decoded
         n_before = len(hits) + len(measured_hits)
@@ -418,14 +418,14 @@ def main():
             continue
         fresh += 1
         raw = data.decode("utf-8", errors="replace")
-        if srel == "one-map.html":
+        if srel in ("one-map.html", "progress.html"):
             raw, _ = one_map_split(raw)
         n_before = len(site_hits)
         for m in SITE_FORB_CI_RE.finditer(raw):
             site_hits.append((rel, m.group(0)))
         for m in SITE_FORB_CS_RE.finditer(raw):
             site_hits.append((rel, m.group(0)))
-        if srel != "one-map.html":
+        if srel not in ("one-map.html", "progress.html"):
             for m in SITE_ROPE_RE.finditer(raw):
                 site_hits.append((rel, m.group(0)))
         if ext in (".html", ".htm"):

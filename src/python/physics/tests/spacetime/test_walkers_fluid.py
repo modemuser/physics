@@ -123,6 +123,122 @@ def test_cpt_of_the_meeting_and_the_step() -> None:
     assert FL.conjugate_scatter_chance_defect(TURN) < 1e-12
 
 
+def test_joint_dispersion_and_gradient_matches_separate_calls() -> None:
+    """Guard: joint (E, v) evaluation from one cos/sin pass agrees with separate energy() and velocity() to < 1e-14."""
+    rng = np.random.default_rng(17)
+    q_rand = rng.uniform(-2.0, 2.0, size=(200, 3))
+    q_edge = np.array([[0.0, 0.0, 0.0], [0.7, 0.0, 0.0], [1.0, 1.0, 1.0], [TURN / 4, 0.0, 0.0],
+                       [TURN / 4, TURN / 4, 0.0]])
+    q = np.vstack([q_rand, q_edge])
+    for m in (0.0, 0.1):
+        E_ref, v_ref = FL.energy(q, m), FL.velocity(q, m)
+        E_got, v_got = FL._energy_and_velocity(q, m)
+        assert np.abs(E_got - E_ref).max() < 1e-14
+        assert np.abs(v_got - v_ref).max() < 1e-14
+
+
+def test_shell_k_matches_reference_bracketing_and_newton() -> None:
+    """Guard: _shell_k with half-sum trig identity and active-ray retirement matches the reference loop to < 1e-13."""
+    rng = np.random.default_rng(29)
+    for m in (0.0, 0.1):
+        q1, q2 = FL.juttner_sample(80, T_GAS, m, rng), FL.juttner_sample(80, T_GAS, m, rng)
+        h = (q1 + q2) / 2
+        etot = FL.energy(q1, m) + FL.energy(q2, m)
+        d = rng.normal(size=(80, 3))
+        d /= np.linalg.norm(d, axis=1, keepdims=True)
+        # Reference bracketing + Newton on all rays
+        n = len(h)
+        g0 = 2 * FL.energy(h, m) - etot
+        lo, hi, found = np.zeros(n), np.full(n, 0.125), np.zeros(n, dtype=bool)
+        while True:
+            open_ = ~found & (hi <= 8.0)
+            if not open_.any():
+                break
+            g = FL.energy(h + hi[:, None] * d, m) + FL.energy(h - hi[:, None] * d, m) - etot
+            hit = open_ & (g > 0)
+            found |= hit
+            lo = np.where(open_ & ~hit, hi, lo)
+            hi = np.where(open_ & ~hit, 2 * hi, hi)
+        ok_ref = found & (g0 <= 0)
+        hi = np.where(ok_ref, hi, 1.0)
+        lo = np.where(ok_ref, lo, 0.0)
+        k_ref = (lo + hi) / 2
+        for _ in range(24):
+            a, b = h + k_ref[:, None] * d, h - k_ref[:, None] * d
+            g = FL.energy(a, m) + FL.energy(b, m) - etot
+            gp = np.einsum("ij,ij->i", d, FL.velocity(a, m) - FL.velocity(b, m))
+            pos = g > 0
+            hi = np.where(pos, k_ref, hi)
+            lo = np.where(pos, lo, k_ref)
+            newton = k_ref - g / np.where(np.abs(gp) > 1e-300, gp, 1e-300)
+            k_next = np.where((newton >= lo) & (newton <= hi), newton, (lo + hi) / 2)
+            if ((np.abs(g) < 1e-14) | (hi - lo < 1e-13))[ok_ref].all():
+                break
+            k_ref = k_next
+        a, b = h + k_ref[:, None] * d, h - k_ref[:, None] * d
+        g = FL.energy(a, m) + FL.energy(b, m) - etot
+        gp = np.einsum("ij,ij->i", d, FL.velocity(a, m) - FL.velocity(b, m))
+        ok_ref &= np.abs(g) < 1e-13
+        w_ref = np.where(ok_ref, k_ref * k_ref / np.maximum(np.abs(gp), 1e-300), 0.0)
+
+        k_got, w_got, ok_got = FL._shell_k(h, d, etot, m)
+        assert (ok_got == ok_ref).all()
+        assert np.abs(k_got[ok_ref] - k_ref[ok_ref]).max() < 1e-13
+        assert (np.abs(w_got[ok_ref] - w_ref[ok_ref]) < 1e-12 * np.maximum(w_ref[ok_ref], 1.0)).all()
+
+
+def test_places_and_sparse_pairs_match_reference_bcc_and_all_pairs() -> None:
+    """Guard: exact BCC place quantization and sparse bincount pair finder produce identical places and pair sets."""
+    rng = np.random.default_rng(41)
+    box = (8, 8, 8)
+    for n_walkers in (64, 800):
+        x = rng.random((n_walkers, 3)) * np.array(box, dtype=float)
+        if n_walkers == 64:
+            x[:6] = [[1.0, 1.0, 1.0], [3.0, 1.0, 1.0], [0.5, 0.5, 0.5], [0.5, 1.0, 0.0], [7.999, 0.0, 0.0], [0.0, 0.0, 0.0]]
+        q = np.zeros((n_walkers, 3))
+        gas = FL.Gas(box, x, q, 0.0, np.random.default_rng(7))
+        # Reference places()
+        ev = 2 * np.round(gas.x / 2)
+        od = 2 * np.floor(gas.x / 2) + 1
+        use_odd = ((gas.x - od) ** 2).sum(axis=1) < ((gas.x - ev) ** 2).sum(axis=1)
+        p = np.where(use_odd[:, None], od, ev).astype(np.int64) % gas.box
+        codes_ref = (p[:, 0] * gas.box[1] + p[:, 1]) * gas.box[2] + p[:, 2]
+        assert (gas.places() == codes_ref).all()
+        # Reference unordered pair set
+        by_place: dict[int, list[int]] = {}
+        for idx, c in enumerate(codes_ref.tolist()):
+            by_place.setdefault(c, []).append(idx)
+        expected_pairs = {(min(a, b), max(a, b)) for ws in by_place.values() for i, a in enumerate(ws) for b in ws[i + 1:]}
+        got = gas._pairs()
+        got_pairs = {(min(int(a), int(b)), max(int(a), int(b))) for a, b in got}
+        assert len(got) == len(expected_pairs)
+        assert got_pairs == expected_pairs
+
+
+def test_symmetry_reduced_quadrature_sums_match_full_zone() -> None:
+    """Guard: D_4h / octant symmetry reduction on _sums agrees with the full 737,280-point quadrature to < 1e-13."""
+    q, w = FL._quadrature()
+    for m in (0.0, 0.1):
+        E = FL.energy(q, m)
+        v = FL.velocity(q, m)
+        for b in ((0.0, 0.0, 0.0), (1.2, -0.7, 0.4)):
+            beta = 1.0 / T_LOW
+            f = w * np.exp(-beta * E + q @ np.asarray(b))
+            Z_ref = float(f.sum())
+            E1_ref = float(f @ E)
+            E2_ref = float(f @ (E * E))
+            q_ref = f @ q
+            vq_ref = np.einsum("n,ni,nj->ij", f, v, q)
+            Ev_ref = (f * E) @ v
+            got = FL._sums(beta, b, m)
+            assert abs(got.Z - Z_ref) < 1e-13 * max(abs(Z_ref), 1.0)
+            assert abs(got.E1 - E1_ref) < 1e-13 * max(abs(E1_ref), 1.0)
+            assert abs(got.E2 - E2_ref) < 1e-13 * max(abs(E2_ref), 1.0)
+            assert np.abs(got.q - q_ref).max() < 1e-13 * max(np.abs(q_ref).max(), 1.0)
+            assert np.abs(got.vq - vq_ref).max() < 1e-13 * max(np.abs(vq_ref).max(), 1.0)
+            assert np.abs(got.Ev - Ev_ref).max() < 1e-13 * max(np.abs(Ev_ref).max(), 1.0)
+
+
 # ------------------------------------------------------------------------------------------------- the gases (cached)
 @lru_cache(maxsize=1)
 def relaxation() -> FL.Relaxation:

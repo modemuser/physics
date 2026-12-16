@@ -154,7 +154,8 @@ def _eigen() -> Mapping[int, tuple[NDArray[np.float64], NDArray[np.float64]]]:
 def _unitaries(theta: float) -> Mapping[int, NDArray[np.complex128]]:
     out = {}
     for d, (ev, vec) in _eigen().items():
-        out[d] = np.einsum("bij,bj,bkj->bik", vec, np.exp(_I * theta * ev), vec)
+        phase = np.exp(_I * theta * ev)
+        out[d] = (vec * phase[:, None, :]) @ vec.transpose(0, 2, 1)
     return freeze(out)
 
 
@@ -162,7 +163,7 @@ def unitarity_defect(theta: float) -> float:
     worst = 0.0
     for d, u in _unitaries(float(theta)).items():
         eye = np.eye(d)[None]
-        worst = max(worst, float(np.abs(np.einsum("bji,bjk->bik", u.conj(), u) - eye).max()))
+        worst = max(worst, float(np.abs(u.conj().transpose(0, 2, 1) @ u - eye).max()))
     return worst
 
 
@@ -254,31 +255,261 @@ def charge_conjugate(s: State) -> State:
 
 
 # --------------------------------------------------------------------------------------------- the meeting in a gas
-def _marginals(d: int, idx: NDArray[np.int64], y: NDArray[np.complex128], out: NDArray[np.complex128]) -> None:
-    """out += T1 Y + T2 Y read by weight (only entries that survive the reading are summed)."""
-    p, q = idx // DIM, idx % DIM
-    pi, pj = p[:, :, None], p[:, None, :]
-    qi, qj = q[:, :, None], q[:, None, :]
-    cart_p = (pi >= ROOT_COUNT) & (pj >= ROOT_COUNT)
-    cart_q = (qi >= ROOT_COUNT) & (qj >= ROOT_COUNT)
-    m1 = (qi == qj) & ((pi == pj) | cart_p)
-    m2 = (pi == pj) & ((qi == qj) | cart_q)
-    for m, a, b in ((m1, pi, pj), (m2, qi, qj)):
-        bb, ii, jj = np.nonzero(m)
-        np.add.at(out, (np.broadcast_to(a, m.shape)[bb, ii, jj], np.broadcast_to(b, m.shape)[bb, ii, jj]), y[bb, ii, jj])
+@lru_cache(maxsize=1)
+def _marginal_maps() -> dict[int, tuple[NDArray[np.int64], NDArray[np.int64], NDArray[np.int64], NDArray[np.int64]]]:
+    """Static (bb, ii, jj, flat_out) scatter indices for (T1 + T2) read by weight on each block size class."""
+    out: dict[int, tuple[NDArray[np.int64], NDArray[np.int64], NDArray[np.int64], NDArray[np.int64]]] = {}
+    for d, (idx, _) in _blocks().items():
+        p, q = idx // DIM, idx % DIM
+        pi, pj = p[:, :, None], p[:, None, :]
+        qi, qj = q[:, :, None], q[:, None, :]
+        cart_p = (pi >= ROOT_COUNT) & (pj >= ROOT_COUNT)
+        cart_q = (qi >= ROOT_COUNT) & (qj >= ROOT_COUNT)
+        m1 = (qi == qj) & ((pi == pj) | cart_p)
+        m2 = (pi == pj) & ((qi == qj) | cart_q)
+        b1, i1, j1 = np.nonzero(m1)
+        r1 = np.broadcast_to(pi, m1.shape)[b1, i1, j1]
+        c1 = np.broadcast_to(pj, m1.shape)[b1, i1, j1]
+        b2, i2, j2 = np.nonzero(m2)
+        r2 = np.broadcast_to(qi, m2.shape)[b2, i2, j2]
+        c2 = np.broadcast_to(qj, m2.shape)[b2, i2, j2]
+        bb = np.concatenate([b1, b2])
+        ii = np.concatenate([i1, i2])
+        jj = np.concatenate([j1, j2])
+        flat_out = np.concatenate([r1, r2]) * DIM + np.concatenate([c1, c2])
+        out[d] = (bb, ii, jj, flat_out)
+    return out
 
 
-def _bilinear(s1: NDArray[np.complex128], s2: NDArray[np.complex128], theta: float,
-              only: dict[int, NDArray[np.int64]] | None = None) -> NDArray[np.complex128]:
-    """(T1 + T2) U (s1 (x) s2) U^+, read by weight (248 x 248); `only` restricts each size class to some blocks (those
-    where s1 (x) s2 can be nonzero)."""
+def _marginals(d: int, live_idx: NDArray[np.int64], y: NDArray[np.complex128], out_flat: NDArray[np.complex128]) -> None:
+    """out_flat += (T1 Y + T2 Y) read by weight using static marginal maps for block indices `live_idx`."""
+    nb = len(_blocks()[d][0])
+    bb, ii, jj, flat_out = _marginal_maps()[d]
+    remap = np.full(nb, -1, dtype=np.int64)
+    remap[live_idx] = np.arange(len(live_idx), dtype=np.int64)
+    yb = remap[bb]
+    keep = yb >= 0
+    if not keep.any():
+        return
+    vals = y[yb[keep], ii[keep], jj[keep]]
+    fo = flat_out[keep]
+    out_flat += (
+        np.bincount(fo, weights=vals.real, minlength=DIM * DIM)
+        + _I * np.bincount(fo, weights=vals.imag, minlength=DIM * DIM)
+    )
+
+
+def _is_weight_diagonal(s: NDArray[Any]) -> bool:
+    """True when s vanishes outside the 240 root diagonals and the 8 x 8 Cartan block."""
+    if s.shape != (DIM, DIM):
+        return False
+    r = s[:ROOT_COUNT, :ROOT_COUNT]
+    return (
+        not np.any(s[:ROOT_COUNT, ROOT_COUNT:])
+        and not np.any(s[ROOT_COUNT:, :ROOT_COUNT])
+        and int(np.count_nonzero(r)) == int(np.count_nonzero(np.diag(r)))
+    )
+
+
+@lru_cache(maxsize=1)
+def _weight_maps() -> dict[str, Any]:
+    """Static E8 weight-block maps separating pure-root classes (1, 2, 14) from Cartan-bearing ones (72, 304)."""
+    blks = _blocks()
+    d1, d2, d14, d72, d304 = sorted(blks)
+    p1 = blks[d1][0][:, 0] // DIM
+
+    p2, q2 = blks[d2][0] // DIM, blks[d2][0] % DIM
+    a2 = np.zeros((ROOT_COUNT, ROOT_COUNT), dtype=float)
+    a2[p2, q2] = 1.0
+
+    p14, q14 = blks[d14][0] // DIM, blks[d14][0] % DIM
+    a14 = np.zeros((ROOT_COUNT, ROOT_COUNT), dtype=float)
+    a14[p14, q14] = 1.0
+    m14_t = np.zeros((ROOT_COUNT, len(p14)), dtype=float)
+    m14_t[p14, np.arange(len(p14))[:, None]] = 1.0
+
+    idx72 = blks[d72][0]
+    p72, q72 = idx72 // DIM, idx72 % DIM
+    nb72 = len(idx72)
+    r72_pos = np.nonzero((p72 < ROOT_COUNT) & (q72 < ROOT_COUNT))[1].reshape(nb72, -1)
+    r72 = int(r72_pos.shape[1])
+    p72_pos = np.empty((nb72, RANK), dtype=np.int64)
+    q72_pos = np.empty((nb72, RANK), dtype=np.int64)
+    for b in range(nb72):
+        cp = np.nonzero(p72[b] >= ROOT_COUNT)[0]
+        p72_pos[b] = cp[np.argsort(p72[b, cp])]
+        cq = np.nonzero(q72[b] >= ROOT_COUNT)[0]
+        q72_pos[b] = cq[np.argsort(q72[b, cq])]
+    perm72 = np.concatenate([r72_pos, p72_pos, q72_pos], axis=1)
+    c72 = q72[np.arange(nb72), p72_pos[:, 0]]
+    rp72 = np.take_along_axis(p72, r72_pos, axis=1)
+    rq72 = np.take_along_axis(q72, r72_pos, axis=1)
+    cols_r = np.arange(nb72 * r72)
+    s72_r = sp.csr_matrix(
+        (np.ones(2 * nb72 * r72), (np.concatenate([rp72.ravel(), rq72.ravel()]), np.concatenate([cols_r, cols_r]))),
+        shape=(ROOT_COUNT, nb72 * r72),
+    )
+    r72_in = sp.csr_matrix((np.ones(nb72 * r72), (cols_r, rp72.ravel())), shape=(nb72 * r72, ROOT_COUNT))
+    flat72_pp = (rp72[:, :, None] * ROOT_COUNT + rp72[:, None, :]).ravel()
+    flat72_qp = (rq72[:, :, None] * ROOT_COUNT + rp72[:, None, :]).ravel()
+    flat72_cp = (c72[:, None] * ROOT_COUNT + rp72).ravel()
+    flat72_pc = (rp72 * ROOT_COUNT + c72[:, None]).ravel()
+    flat72_qc = (rq72 * ROOT_COUNT + c72[:, None]).ravel()
+
+    idx304 = blks[d304][0][0]
+    p304, q304 = idx304 // DIM, idx304 % DIM
+    r304_pos = np.nonzero((p304 < ROOT_COUNT) & (q304 < ROOT_COUNT))[0]
+    c304_raw = np.nonzero((p304 >= ROOT_COUNT) & (q304 >= ROOT_COUNT))[0]
+    c_key = (p304[c304_raw] - ROOT_COUNT) * RANK + (q304[c304_raw] - ROOT_COUNT)
+    c304_pos = c304_raw[np.argsort(c_key)]
+    perm304 = np.concatenate([r304_pos, c304_pos])
+
+    return {
+        "d14": d14, "d72": d72, "d304": d304, "r72": r72,
+        "p1": p1,
+        "a2": a2, "d2_deg": a2.sum(axis=1),
+        "p14": p14, "q14": q14, "a14": a14, "d14_deg": a14.sum(axis=1), "m14_t": m14_t,
+        "perm72": perm72, "c72": c72, "rp72": rp72, "rq72": rq72,
+        "s72_r": s72_r, "r72_in": r72_in,
+        "flat72_pp": flat72_pp, "flat72_qp": flat72_qp, "flat72_cp": flat72_cp,
+        "flat72_pc": flat72_pc, "flat72_qc": flat72_qc,
+        "perm304": perm304, "rp304": p304[r304_pos], "rq304": q304[r304_pos],
+    }
+
+
+@lru_cache(maxsize=8)
+def _theta_blocks(theta: float) -> dict[str, Any]:
+    """Permuted theta-dependent slices of U(theta) on classes 14, 72, and 304."""
+    wm = _weight_maps()
+    u = _unitaries(float(theta))
+
+    d14, d72, d304, r72 = wm["d14"], wm["d72"], wm["d304"], wm["r72"]
+    n72_p = r72 + RANK
+    prob14_0 = np.abs(u[d14][0]) ** 2
+    a14, b14, c14 = float(prob14_0[0, 0]), float(prob14_0[0, d14 - 1]), float(prob14_0[0, 1])
+
+    perm72 = wm["perm72"]
+    u72 = np.take_along_axis(np.take_along_axis(u[d72], perm72[:, :, None], axis=1), perm72[:, None, :], axis=2)
+    u72_all_r = u72[:, :, :r72]
+    u72_all_p = u72[:, :, r72:n72_p]
+    u72_all_q = u72[:, :, n72_p:]
+
+    perm304 = wm["perm304"]
+    u304 = u[d304][0][np.ix_(perm304, perm304)]
+    u304_rr = u304[:ROOT_COUNT, :ROOT_COUNT]
+    u304_rc = u304[:ROOT_COUNT, ROOT_COUNT:]
+    u304_cr = u304[ROOT_COUNT:, :ROOT_COUNT]
+    u304_cc = u304[ROOT_COUNT:, ROOT_COUNT:]
+
+    u72_pr = u72_all_r[:, r72:n72_p, :]
+    u72_qr = u72_all_r[:, n72_p:, :]
+    u72_pp = u72_all_p[:, r72:n72_p, :]
+    u72_qp = u72_all_p[:, n72_p:, :]
+    u72_pq = u72_all_q[:, r72:n72_p, :]
+    u72_qq = u72_all_q[:, n72_p:, :]
+
+    return {
+        "k14_diag": a14 + b14 - 2 * c14,
+        "k14_sum": 2 * c14,
+        "u72_all_r": u72_all_r, "prob72_all_r": np.abs(u72_all_r) ** 2,
+        "u72_all_p": u72_all_p, "u72_all_p_c": u72_all_p.conj(),
+        "u72_all_q": u72_all_q, "u72_all_q_c": u72_all_q.conj(),
+        "u72_pr": u72_pr, "u72_pr_c_flat": u72_pr.conj().transpose(0, 2, 1).reshape(-1, RANK),
+        "u72_qr": u72_qr, "u72_qr_c_flat": u72_qr.conj().transpose(0, 2, 1).reshape(-1, RANK),
+        "u72_pp": u72_pp, "u72_pp_ct": u72_pp.conj().transpose(0, 2, 1),
+        "u72_qp": u72_qp, "u72_qp_ct": u72_qp.conj().transpose(0, 2, 1),
+        "u72_pq": u72_pq, "u72_pq_ct": u72_pq.conj().transpose(0, 2, 1),
+        "u72_qq": u72_qq, "u72_qq_ct": u72_qq.conj().transpose(0, 2, 1),
+        "prob304_rr": np.abs(u304_rr) ** 2,
+        "u304_rc": u304_rc, "u304_rc_c": u304_rc.conj(),
+        "u304_cr": u304_cr, "u304_cr_ct": u304_cr.conj().T,
+        "u304_cc": u304_cc, "u304_cc_ct": u304_cc.conj().T,
+    }
+
+
+def _bilinear_weight_diag_parts(
+    f1: NDArray[Any], rho1: NDArray[Any], f2: NDArray[Any], rho2: NDArray[Any], theta: float,
+) -> tuple[NDArray[np.complex128], NDArray[np.complex128]]:
+    """(T1 + T2) D[U (s1 x s2) U^+] on weight-diagonal inputs s_k = diag(f_k) (+) rho_k, returning (f_out, rho_out)."""
+    wm = _weight_maps()
+    tb = _theta_blocks(float(theta))
+
+    # d = 1 (scalar phase) and d = 2 (theta-independent trace)
+    f_out = np.zeros(ROOT_COUNT, dtype=complex)
+    p1 = wm["p1"]
+    f_out[p1] += 2 * f1[p1] * f2[p1]
+    a2 = wm["a2"]
+    f_out += f1 * (a2 @ f2) + f2 * (a2 @ f1)
+
+    # d = 14 (diagonal root pairs with 3-parameter |U|^2)
+    a14 = wm["a14"]
+    s_blk = (f1[wm["p14"]] * f2[wm["q14"]]).sum(axis=1)
+    f_out += tb["k14_diag"] * (f1 * (a14 @ f2) + f2 * (a14 @ f1)) + tb["k14_sum"] * (wm["m14_t"] @ s_blk)
+
+    # d = 72 (56 root pairs + 8 (c, H) + 8 (H, c) per root c)
+    c72 = wm["c72"]
+    x_r72 = f1[wm["rp72"]] * f2[wm["rq72"]]
+    f1c, f2c = f1[c72], f2[c72]
+    u_all_p, u_all_q = tb["u72_all_p"], tb["u72_all_q"]
+    y_diag72 = (
+        (tb["prob72_all_r"] @ x_r72[:, :, None])[..., 0]
+        + ((u_all_p @ rho1) * tb["u72_all_p_c"]).sum(axis=2) * f2c[:, None]
+        + ((u_all_q @ rho2) * tb["u72_all_q_c"]).sum(axis=2) * f1c[:, None]
+    )
+    r72 = wm["r72"]
+    n72_p = r72 + RANK
+    f_out += wm["s72_r"] @ y_diag72[:, :r72].ravel()
+    f_out[c72] += y_diag72[:, r72:n72_p].sum(axis=1) + y_diag72[:, n72_p:].sum(axis=1)
+
+    u_pr, u_qr = tb["u72_pr"], tb["u72_qr"]
+    rho_out = (u_pr * x_r72[:, None, :]).transpose(1, 0, 2).reshape(RANK, -1) @ tb["u72_pr_c_flat"]
+    rho_out += (u_qr * x_r72[:, None, :]).transpose(1, 0, 2).reshape(RANK, -1) @ tb["u72_qr_c_flat"]
+    for u_blk, u_blk_ct, scale, rho in (
+        (tb["u72_pp"], tb["u72_pp_ct"], f2c, rho1),
+        (tb["u72_qp"], tb["u72_qp_ct"], f2c, rho1),
+        (tb["u72_pq"], tb["u72_pq_ct"], f1c, rho2),
+        (tb["u72_qq"], tb["u72_qq_ct"], f1c, rho2),
+    ):
+        rho_out += ((scale[:, None, None] * (u_blk @ rho)) @ u_blk_ct).sum(axis=0)
+
+    # d = 304 (240 opposite root pairs + 64 (H, H) pairs)
+    rp304, rq304 = wm["rp304"], wm["rq304"]
+    x_r304 = f1[rp304] * f2[rq304]
+    x_c304 = np.kron(rho1, rho2)
+    u304_rc, u304_cr, u304_cc = tb["u304_rc"], tb["u304_cr"], tb["u304_cc"]
+    y_diag304 = tb["prob304_rr"] @ x_r304 + ((u304_rc @ x_c304) * tb["u304_rc_c"]).sum(axis=1)
+    f_out[rp304] += y_diag304
+    f_out[rq304] += y_diag304
+    y_cc = (u304_cr * x_r304[None, :]) @ tb["u304_cr_ct"] + u304_cc @ x_c304 @ tb["u304_cc_ct"]
+    y_cc4 = y_cc.reshape(RANK, RANK, RANK, RANK)
+    rho_out += np.trace(y_cc4, axis1=1, axis2=3) + np.trace(y_cc4, axis1=0, axis2=2)
+    return f_out, rho_out
+
+
+def _bilinear_weight_diag(
+    f1: NDArray[Any], rho1: NDArray[Any], f2: NDArray[Any], rho2: NDArray[Any], theta: float,
+) -> NDArray[np.complex128]:
+    """Matrix form (248 x 248) of _bilinear_weight_diag_parts."""
+    f_out, rho_out = _bilinear_weight_diag_parts(f1, rho1, f2, rho2, theta)
     out = np.zeros((DIM, DIM), dtype=complex)
+    out[np.arange(ROOT_COUNT), np.arange(ROOT_COUNT)] = f_out
+    out[ROOT_COUNT:, ROOT_COUNT:] = rho_out
+    return out
+
+
+def _bilinear_general(s1: NDArray[np.complex128], s2: NDArray[np.complex128], theta: float,
+                      only: dict[int, NDArray[np.int64]] | None = None) -> NDArray[np.complex128]:
+    """General (248 x 248) block contraction of (T1 + T2) U (s1 x s2) U^+ using static marginal scatter maps."""
+    out_flat = np.zeros(DIM * DIM, dtype=complex)
     for d, u in _unitaries(float(theta)).items():
         idx = _blocks()[d][0]
         if only is not None:
-            idx, u = idx[only[d]], u[only[d]]
+            sel = only[d]
+            idx, u = idx[sel], u[sel]
             if len(idx) == 0:
                 continue
+        else:
+            sel = np.arange(len(idx), dtype=np.int64)
         p, q = idx // DIM, idx % DIM
         x = s1[p[:, :, None], p[:, None, :]] * s2[q[:, :, None], q[:, None, :]]
         live = np.abs(x).reshape(len(x), -1).max(axis=1) > 0
@@ -296,14 +527,27 @@ def _bilinear(s1: NDArray[np.complex128], s2: NDArray[np.complex128], theta: flo
             y = us @ xs @ us.conj().transpose(0, 2, 1)
         else:
             y = ul @ x @ ul.conj().transpose(0, 2, 1)
-        _marginals(d, idx[live], y, out)
-    return out
+        _marginals(d, sel[live], y, out_flat)
+    return out_flat.reshape(DIM, DIM)
+
+
+def _bilinear(s1: NDArray[np.complex128], s2: NDArray[np.complex128], theta: float,
+              only: dict[int, NDArray[np.int64]] | None = None) -> NDArray[np.complex128]:
+    """(T1 + T2) U (s1 (x) s2) U^+, read by weight (248 x 248); `only` restricts each size class to some blocks."""
+    if only is None and _is_weight_diagonal(s1) and _is_weight_diagonal(s2):
+        return _bilinear_weight_diag(
+            np.diag(s1)[:ROOT_COUNT], s1[ROOT_COUNT:, ROOT_COUNT:],
+            np.diag(s2)[:ROOT_COUNT], s2[ROOT_COUNT:, ROOT_COUNT:],
+            theta,
+        )
+    return _bilinear_general(s1, s2, theta, only)
 
 
 def collide(s: State, theta: float) -> State:
     """Phi: every chronon meets one partner drawn from sigma (Boltzmann's count), read by weight after."""
-    m = s.matrix()
-    return State.read(_bilinear(m, m, theta) / (2 * count(s)))
+    f_out, rho_out = _bilinear_weight_diag_parts(s.f, s.rho, s.f, s.rho, theta)
+    den = 2 * count(s)
+    return State(np.real(f_out) / den, rho_out / den)
 
 
 @lru_cache(maxsize=1)
@@ -425,46 +669,98 @@ def _equilibrium_vector() -> NDArray[np.complex128]:
 
 
 def _root_columns(theta: float) -> NDArray[np.complex128]:
-    """(T1 + T2) D U (E_a (x) 1) U^+ for the 240 root inputs at once: E_a (x) 1 is diagonal on the pairs (a, q), so
-    U (.) U^+ = sum_i u_i u_i^+ over those pairs i (u_i the column of U)."""
+    """(T1 + T2) D U (E_a (x) 1) U^+ / 248 - sigma_eq for the 240 root inputs at once."""
+    wm = _weight_maps()
+    tb = _theta_blocks(float(theta))
     out = np.zeros((NCOORD, ROOT_COUNT), dtype=complex)
-    for d, u in _unitaries(float(theta)).items():
-        idx = _blocks()[d][0]
-        p, q = idx // DIM, idx % DIM
-        prob = np.abs(u) ** 2                                                  # (block, out k, in i)
-        for slot in (p, q):
-            b, k, i = np.nonzero((slot[:, :, None] < ROOT_COUNT) & (p[:, None, :] < ROOT_COUNT))
-            np.add.at(out, (slot[b, k], p[b, i]), prob[b, k, i])
-        for b in np.nonzero((p >= ROOT_COUNT).any(axis=1))[0]:
-            ins = np.nonzero(p[b] < ROOT_COUNT)[0]
-            for mine, other in ((p[b], q[b]), (q[b], p[b])):
-                cpos = np.nonzero(mine >= ROOT_COUNT)[0]
-                for x in np.unique(other[cpos]):
-                    pos = cpos[other[cpos] == x]
-                    pos = pos[np.argsort(mine[pos])]
-                    m = mine[pos] - ROOT_COUNT
-                    amp = u[b][np.ix_(pos, ins)]                               # (Cartan m, input)
-                    blk = amp[:, None, :] * amp.conj()[None, :, :]             # (m, n, input)
-                    rows = ROOT_COUNT + (m[:, None] * RANK + m[None, :])
-                    np.add.at(out, (np.broadcast_to(rows[:, :, None], blk.shape), np.broadcast_to(p[b][ins], blk.shape)), blk)
+
+    # d = 1, 2, 14: pure root pairs
+    rr = out[:ROOT_COUNT, :ROOT_COUNT]
+    rr += 2.0 * np.eye(ROOT_COUNT)
+    rr += np.diag(wm["d2_deg"]) + wm["a2"]
+    rr += tb["k14_diag"] * (np.diag(wm["d14_deg"]) + wm["a14"]) + tb["k14_sum"] * (wm["m14_t"] @ wm["m14_t"].T)
+
+    # d = 72: root inputs (x_R) and E_c (x) I_8 (x_Q)
+    c72 = wm["c72"]
+    r72 = wm["r72"]
+    n72_p = r72 + RANK
+    prob72_all_r = tb["prob72_all_r"]
+    prob72_rr_w = prob72_all_r[:, :r72, :].ravel()
+    rr_flat = (
+        np.bincount(wm["flat72_pp"], weights=prob72_rr_w, minlength=ROOT_COUNT * ROOT_COUNT)
+        + np.bincount(wm["flat72_qp"], weights=prob72_rr_w, minlength=ROOT_COUNT * ROOT_COUNT)
+        + np.bincount(wm["flat72_cp"], weights=prob72_all_r[:, r72:, :].sum(axis=1).ravel(), minlength=ROOT_COUNT * ROOT_COUNT)
+    )
+    prob_q_sum = (np.abs(tb["u72_all_q"]) ** 2).sum(axis=2)
+    prob_q_r_w = prob_q_sum[:, :r72].ravel()
+    rr_flat += (
+        np.bincount(wm["flat72_pc"], weights=prob_q_r_w, minlength=ROOT_COUNT * ROOT_COUNT)
+        + np.bincount(wm["flat72_qc"], weights=prob_q_r_w, minlength=ROOT_COUNT * ROOT_COUNT)
+    )
+    rr += rr_flat.reshape(ROOT_COUNT, ROOT_COUNT)
+    rr[c72, c72] += prob_q_sum[:, r72:].sum(axis=1)
+
+    u_pr, u_qr = tb["u72_pr"], tb["u72_qr"]
+    cart72_r = (
+        np.einsum("bmr,bnr->brmn", u_pr, u_pr.conj()) + np.einsum("bmr,bnr->brmn", u_qr, u_qr.conj())
+    ).reshape(len(c72) * r72, RANK * RANK)
+    out[ROOT_COUNT:, :] += (wm["r72_in"].T @ cart72_r).T
+    u_pq, u_qq = tb["u72_pq"], tb["u72_qq"]
+    out[ROOT_COUNT:, c72] += (
+        (u_pq @ u_pq.conj().transpose(0, 2, 1) + u_qq @ u_qq.conj().transpose(0, 2, 1))
+        .reshape(len(c72), RANK * RANK).T
+    )
+
+    # d = 304: root inputs (x_R)
+    rp304, rq304 = wm["rp304"], wm["rq304"]
+    prob304_rr = tb["prob304_rr"]
+    rr[np.ix_(rp304, rp304)] += prob304_rr
+    rr[np.ix_(rq304, rp304)] += prob304_rr
+    v_cr = tb["u304_cr"].reshape(RANK, RANK, ROOT_COUNT)
+    out[ROOT_COUNT:, rp304] += (
+        np.einsum("mqr,nqr->mnr", v_cr, v_cr.conj()) + np.einsum("pmr,pnr->mnr", v_cr, v_cr.conj())
+    ).reshape(RANK * RANK, ROOT_COUNT)
+
     return out / DIM - _equilibrium_vector()[:, None]
+
+
+def _cartan_columns(theta: float) -> NDArray[np.complex128]:
+    """(T1 + T2) D U (E_ij (x) 1) U^+ / 248 - delta_ij sigma_eq for all 64 Cartan basis inputs at once."""
+    wm = _weight_maps()
+    tb = _theta_blocks(float(theta))
+    out = np.zeros((NCOORD, RANK * RANK), dtype=complex)
+
+    # d = 72: only x_P = E_ij (for (H_i, c)) is nonzero
+    r72 = wm["r72"]
+    n72_p = r72 + RANK
+    u72_all_p = tb["u72_all_p"]                                                 # (240, 72, 8)
+    y72_diag = np.einsum("bki,bkj->bkij", u72_all_p, u72_all_p.conj())          # (240, 72, 8, 8)
+    out[:ROOT_COUNT, :] += wm["s72_r"] @ y72_diag[:, :r72, :, :].reshape(len(wm["c72"]) * r72, RANK * RANK)
+    out[wm["c72"], :] += (y72_diag[:, r72:n72_p, :, :].sum(axis=1) + y72_diag[:, n72_p:, :, :].sum(axis=1)).reshape(len(wm["c72"]), RANK * RANK)
+    u72_pp, u72_qp = tb["u72_pp"], tb["u72_qp"]
+    out[ROOT_COUNT:, :] += (
+        np.einsum("bmi,bnj->mnij", u72_pp, u72_pp.conj()) + np.einsum("bmi,bnj->mnij", u72_qp, u72_qp.conj())
+    ).reshape(RANK * RANK, RANK * RANK)
+
+    # d = 304: only x_C = E_ij (x) I_8 is nonzero
+    v_r = tb["u304_rc"].reshape(ROOT_COUNT, RANK, RANK)
+    y304_r = np.einsum("rik,rjk->rij", v_r, v_r.conj()).reshape(ROOT_COUNT, RANK * RANK)
+    out[wm["rp304"], :] += y304_r
+    out[wm["rq304"], :] += y304_r
+    v_c = tb["u304_cc"].reshape(RANK, RANK, RANK, RANK)
+    out[ROOT_COUNT:, :] += (
+        np.einsum("mqik,nqjk->mnij", v_c, v_c.conj()) + np.einsum("pmik,pnjk->mnij", v_c, v_c.conj())
+    ).reshape(RANK * RANK, RANK * RANK)
+
+    out /= DIM
+    out[:, ::RANK + 1] -= _equilibrium_vector()[:, None]
+    return out
 
 
 @lru_cache(maxsize=8)
 def linear_meeting(theta: float) -> NDArray[np.complex128]:
     """Phi'(sigma_eq) on the 304 coordinates: eps -> (T1 + T2) D U (eps (x) 1) U^+ / 248 - Tr(eps) sigma_eq."""
-    eye = np.eye(DIM, dtype=complex)
-    slot1 = {d: idx // DIM for d, (idx, _) in _blocks().items()}
-    cart = {d: np.nonzero((p >= ROOT_COUNT).any(axis=1))[0] for d, p in slot1.items()}
-    cols = [_root_columns(theta)]
-    for k in range(ROOT_COUNT, NCOORD):
-        e = np.zeros(NCOORD, dtype=complex)
-        e[k] = 1
-        eps = State.__new__(State)
-        eps.f, eps.rho = e[:ROOT_COUNT].real, e[ROOT_COUNT:].reshape(RANK, RANK)
-        out = _bilinear(eps.matrix(), eye, theta, cart) / DIM - np.trace(eps.rho) * eye / DIM
-        cols.append(np.concatenate([np.diag(out)[:ROOT_COUNT], out[ROOT_COUNT:, ROOT_COUNT:].ravel()])[:, None])
-    return freeze(np.concatenate(cols, axis=1))
+    return freeze(np.concatenate([_root_columns(theta), _cartan_columns(theta)], axis=1))
 
 
 def linear_meeting_columns_slow(theta: float, columns: Any) -> NDArray[np.complex128]:
@@ -518,6 +814,7 @@ def density_mode_speeds(kappa: float, theta: float = alphabet.turn(), rule: str 
     return [s for s, _ in slow_mode_summary(kappa, theta, rule, 3)]
 
 
+@lru_cache(maxsize=8)
 def relaxation_gap(theta: float) -> float:
     """1 - the largest |eigenvalue| of the linearised meeting besides the nine kept quantities: the share of a
     disturbance the meetings remove a tick (the inverse of the mean free time in ticks)."""

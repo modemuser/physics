@@ -206,8 +206,9 @@ def first_tick_apart(places_a: Places, places_b: Places, half_width: int) -> int
 
 # ---- the walk ---------------------------------------------------------------------------------------------------------
 def turn_in_clock(m: float, N: Any) -> Any:
-    """The coin's angle in a clock N. PUT IN (config walk_turn_in_clock = "m N"): the mass angle turns with the local
-    clock, theta = m N (BOD-014, QUA-004 old map), so a body at rest turns by m N a tick."""
+    """The coin's angle in a clock N. An ansatz (config walk_turn_in_clock = "m N"): the mass angle turns with the local
+    clock, theta = m N (BOD-014, QUA-004 old map), so a body at rest turns by m N a tick.
+    ansatz: walk_turn_in_clock"""
     rule = config.get("walk_turn_in_clock")
     if rule != "m N":
         raise ValueError(f"walk_turn_in_clock: unknown rule {rule!r}")

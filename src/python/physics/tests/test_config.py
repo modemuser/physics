@@ -136,6 +136,39 @@ def test_every_put_in_has_its_price() -> None:
                                        "mass_ratio_mp_me"]
 
 
+SWEEP_16_DEC = {     # the sweep of the put-ins (16 Dec): each Setting's true kind
+    "given": ("alpha_em", "mass_ratio_mp_me", "helium4_binding", "deuteron_binding", "hydrogen_scale"),
+    "borrowed": ("lamb_form_factor_slope", "lamb_anomalous_moment", "lamb_next_order", "lamb_two_loop_kallen_sabry",
+                 "lamb_two_loop_slope", "lamb_two_loop_moment", "white_dwarf_helium_layer",
+                 "white_dwarf_hydrogen_layer", "spinning_exterior"),
+    "numerics": ("a_B", "g", "electric_coupling", "fk_alpha", "shell_drop", "phase_window_radius_sq",
+                 "cut_and_project_window", "cut_and_project_radius", "boltzmann_day_period", "jaynes_1s_target",
+                 "place_order"),
+    "interpretation": ("ring_place_set_aside",),
+    "put in": ("mass_angle", "reflection_order", "strong_per_day", "nucleon_spin_split", "chart_pair", "chart_count",
+               "chart_closures", "chart_layer", "chart_inner", "chart_inner_range", "chart_odd", "chart_left_out",
+               "chart_push", "chart_bit_positions", "chronons_meeting", "meeting_rules", "place_merge", "link_order",
+               "modem_placement", "lens_plane", "net_potential", "coulomb_attraction", "echo_surface_links"),
+}
+
+
+def test_the_sweep_gives_each_put_in_its_kind() -> None:
+    """16 Dec: the 54 put-ins swept, each given its true kind (the ansätze are test_ansatze's): measured values read
+    from physics.data are given; a published coefficient or form (Bethe's and Kallen and Sabry's brackets, the
+    Montreal models' layers, Kerr's exterior) is borrowed, with what would find it; a resolution of the net, a
+    window, a threshold of a reading, or an order that gives the same amplitudes is numerics; which ring place the
+    families leave out (every one gives the same counts) is an interpretation. The rest stay put-ins: the two fitted
+    numbers of the chart say so. Every value is kept and every number keeps its price."""
+    for kind, names in SWEEP_16_DEC.items():
+        for name in names:
+            assert config.setting(name).kind == kind, (name, config.setting(name).kind, kind)
+            assert name in config.PRICES, name
+    for name in SWEEP_16_DEC["borrowed"]:
+        assert len(config.setting(name).to_find) > 10, name
+    for name in ("chart_pair", "chart_count"):
+        assert "fitted" in config.setting(name).meaning, name
+
+
 TYPED_ALLOWED: dict[str, str] = {}    # "path value": why a literal near a CODATA value is the model's own number
 
 
@@ -149,9 +182,9 @@ def test_put_ins_and_constants_live_in_config() -> None:
     (CODATA 2022's Table XI) are scanned the same way."""
     import ast, math, os, re
     from physics.data import codata
-    for name in ("universe_combinations", "strong_per_day"):
+    for name in ("strong_per_day",):
         assert config.setting(name).kind == "put in" and name in config.PRICES, name
-    for name in ("gravity_halvings", "weak_per_day"):            # ansätze since 16 Dec, still in config with a price
+    for name in ("gravity_halvings", "weak_per_day", "universe_combinations"):   # ansätze since 16 Dec, still in config with a price
         assert config.setting(name).kind == "ansatz" and name in config.PRICES, name
     root = os.path.dirname(os.path.abspath(config.__file__))
     files = [os.path.join(d, f) for d, _, fs in os.walk(root) if "/tests" not in d for f in fs if f.endswith(".py")]

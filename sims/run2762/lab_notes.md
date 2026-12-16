@@ -76,3 +76,18 @@ The 16 of |W(E5)| = 16 |W(E4)|, the orbit of omega_5 (a D5 spinor, (+-1/2)^5 wit
 frame of the vector weights), maps one to one onto the corners (+-1)^4 of the package's hypercube over its four units
 by dropping the fifth sign (test_the_sixteen_of_w_e5_are_the_hypercubes_corners), so 1920 = 16 beth = the hypercube's
 corners x a year; a reading, not forced, since no step derives the Hubble sphere's count from it.
+
+## Follow-up (16 Dec): the 1920 is an ansatz built from E8
+Tom's call: a structural count chosen to reach a target is an ansatz, not a put-in. Config's `universe_combinations`
+is now kind "ansatz" and its value is not typed: `config._weyl_order_e5()` returns `math.e8.weyl_order(5)`, the
+W(E5)-orbit of omega_5 (16, the hypercube's corners) times |W(E4)| = 5! = beth, so 1920 = |W(E5)| = 16 beth; the
+group the first five reflections generate, `math.e8.parabolic_group((1, 2, 3, 4, 5))` (new in the package, with
+`math.e8.generated_group`, which this run's tests now use in place of their own closure), has that order.
+Tests first: `test_ansatze.test_the_universe_count_is_an_ansatz_built_from_e8` was red (kind "put in"), then green.
+Reaches (green, no expected-failure mark): `test_target_the_hubble_constant_from_the_package_is_plancks` (with the
+gravity_full_turn ansatz) and `test_N_alpha_G_squared_in_newton_is_the_mass_of_the_hubble_sphere`. The choice was
+guided by Planck's H0 (N alpha_G^2 = 1919.8 +- 11.9), so H0 is reached, not independently predicted. To find: why the
+Hubble sphere counts |W(E5)| times Dirac's count. This run's target stays an expected failure: an ansatz is chosen,
+not forced; its kind check now reads "neither a put-in nor an ansatz". test_config's put-in list widened to the
+ansatz list for this name (its intent: put-ins and ansätze live in config with a price). Ledger: put in 55 -> 54,
+ansätze 5 -> 6; the article's sum of kinds now includes the ansätze (it summed to 123 of 129 before).

@@ -4,8 +4,12 @@
   "use strict";
   const D = JSON.parse(document.getElementById("modem-data").textContent);
   const WD = window.MP_WORDS;
-  const DAY = D.machine.day, F = D.featured, M = D.machine;
-  const st = { pick: 0, t: 0, stage: 0, yt: 0, yaw: 0.55, run: { machine: true, modem: true, spacetime: true } };
+  const DAY = D.machine.day, M = D.machine, PT = D.machine.per_tick;
+  const CLS = {}; D.classes.forEach((c) => { CLS[c.E + "," + c.Q] = c; });
+  // ONE route through the page: one root, one clock. T counts the year's ticks; t = T mod 30 is the tick of the day;
+  // closing (0..1) is the day's close, when the modem curls the coil into the ring and lays it on the chart.
+  const st = { T: 0, t: 0, closing: -1, yaw: 0.55, run: true };
+  const tickNow = () => st.T % DAY;
   const frac = (s) => { const p = String(s).split("/"); return p.length === 2 ? +p[0] / +p[1] : +p[0]; };
   const css = (n, fb) => (getComputedStyle(document.body).getPropertyValue(n) || "").trim() || fb;
   const COL = () => ({
@@ -26,8 +30,10 @@
 
   // ---------- layer 1: the machine, a console: E8's 240 roots in eight rings of thirty, each blinking its bit ----------
   st.mult = 0; st.root = D.multiplets[0].default_root; st.within = 1;
+  function rootView() { const r = M.roots[st.root], c = CLS[r.E + "," + r.Q]; return { index: st.root, r: r, theta: c.theta, u: c.u, phi: c.phi, steady: r.f + "/" + DAY }; }
+  function stamp(id) { document.getElementById(id).textContent = "tick " + st.t + " · " + WD["mp.day"] + " " + (Math.floor(st.T / DAY) + 1); }
   function drawMachine() {
-    const C = COL(), cv = document.getElementById("mp-machine"), [x, w, h] = fit(cv), G = D.grid, t = st.t % DAY;
+    const C = COL(), cv = document.getElementById("mp-machine"), [x, w, h] = fit(cv), G = D.grid, t = tickNow();
     const m = D.machine, mu = D.multiplets[st.mult], on = new Set(mu.roots), cw = w / 30, ch = h / G.length, r = Math.min(cw, ch) * 0.36;
     const dark = isDark(), K = dark ? { bg: "#0b0f14", off: "#1d2a38", sel: "#f4f4f4", beta: "#3ddc84", p1: "#ffb347", m1: "#58c4ff", p2: "#ff5a4e" }
       : { bg: "#e9edf1", off: "#c3ccd6", sel: "#1b1f24", beta: "#14934d", p1: "#e07b00", m1: "#1f7fd1", p2: "#d0342c" };
@@ -42,16 +48,16 @@
     }));
     cv.onclick = (e) => {
       const b = cv.getBoundingClientRect(), j = Math.floor((e.clientX - b.left) / cw), i = Math.floor((e.clientY - b.top) / ch);
-      if (G[i] && G[i][j] !== undefined) { const ri = G[i][j]; st.root = ri; st.mult = D.multiplets.findIndex((m) => m.roots.includes(ri)); document.getElementById("mp-multiplet").value = String(st.mult); drawMachine(); }
+      if (G[i] && G[i][j] !== undefined) { const ri = G[i][j]; st.root = ri; st.mult = D.multiplets.findIndex((m) => m.roots.includes(ri)); document.getElementById("mp-multiplet").value = String(st.mult); drawAll(); }
     };
-    document.getElementById("mp-read-machine").textContent = mu.name + " · " + mu.roots.length + " · t = " + t;
+    stamp("mp-read-machine"); document.getElementById("mp-read-bar").textContent = M.roots[st.root].E + " " + WD["mp.empty"] + ", " + M.roots[st.root].Q + " " + WD["mp.carrying"] + " · f = " + M.roots[st.root].f;
     drawRings();
   }
 
   // the three rings as a digon, a triangle and a pentagon, each turning about its centre by 360/q a tick; one corner of
   // each touches the meeting point, and the three corners there with the steady part make the bit
   function drawRings() {
-    const C = COL(), [x, w, h] = fit(document.getElementById("mp-rings")), r = M.roots[st.root], t = st.t % DAY;
+    const C = COL(), [x, w, h] = fit(document.getElementById("mp-rings")), r = M.roots[st.root], t = tickNow();
     const R = Math.min(h * 0.27, w * 0.17), mx = w * 0.5, my = h * 0.62;
     const ease = Math.min(1, st.within / 0.45), turn = 1 - Math.pow(1 - ease, 3);     // the turn within the tick
     // the direction from the meeting point to each shape's centre
@@ -62,7 +68,7 @@
       const q = sh.corners, col = look[sh.carrier], vals = r.rings[String(sh.carrier)], step = frac(sh.step_degrees) * Math.PI / 180;
       const ox = mx + R * Math.cos(dir[q]), oy = my + R * Math.sin(dir[q]), back = dir[q] + Math.PI;   // centre to meeting point
       // corner i points at the meeting point when i is the meeting corner; between ticks the shape turns by one step
-      const k = sh.meeting[t], kPrev = sh.meeting[tPrev], spin = (t === 0 && st.closing) ? 0 : (1 - turn) * step;
+      const k = sh.meeting[t], kPrev = sh.meeting[tPrev], spin = st.closing >= 0 ? 0 : (1 - turn) * step;
       const ang = (i) => back + (i - k) * step + spin * (k === kPrev ? 0 : 1);
       const corner = (i) => [ox + R * Math.cos(ang(i)), oy + R * Math.sin(ang(i)), ang(i)];
       x.beginPath(); for (let i = 0; i <= q; i++) { const p = corner(i % q); i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); }
@@ -89,7 +95,11 @@
     if (narrow) x.textAlign = "left";
     x.fillText("g = " + parts.join(" + ").replace(/\+ -/g, "− "), narrow ? 4 : bx, narrow ? by + 18 : by + 22); x.globalAlpha = 1; x.textAlign = "center";
     if (!narrow) { x.strokeStyle = C.line; x.beginPath(); x.moveTo(mx + 18, my - 18); x.lineTo(bx - R * 0.3, by + 30); x.stroke(); }
-    if (t === 0) { x.fillStyle = C.c2; x.font = "bold 13px sans-serif"; x.fillText(WD["mp.day_closes"] + " · w³⁰ = 1", bx, by + 44); }
+    if (st.closing >= 0 || t === 0) { x.fillStyle = C.c2; x.font = "bold 13px sans-serif"; x.fillText(WD["mp.day_closes"] + " · w³⁰ = 1", narrow ? w / 2 : bx, narrow ? h - 8 : by + 44); }
+    if (Math.abs(g) === 2) {   // the dot through the middle is this root (or its opposite): beta_t = +-alpha
+      x.fillStyle = bitCol(g, C); x.font = "bold 13px sans-serif"; x.textAlign = narrow ? "left" : "center";
+      x.fillText(WD[g > 0 ? "mp.dot_is_root" : "mp.dot_is_opposite"], narrow ? 4 : bx, narrow ? by + 34 : by + 62); x.textAlign = "center";
+    }
     // the day's strip: the bits so far
     const [y, w2, h2] = fit(document.getElementById("mp-strip")), cell = w2 / DAY;
     const m = D.machine;
@@ -98,6 +108,7 @@
       y.fillStyle = bitCol(gg, C); y.globalAlpha = tt <= t ? (gg === 0 ? 0.35 : 1) : 0.08;
       y.fillRect(tt * cell + 1, 4, cell - 2, h2 - 24); y.globalAlpha = 1;
       if (tt <= t) { y.fillStyle = C.fg; y.font = "11px sans-serif"; y.textAlign = "center"; y.fillText(gg > 0 ? "+" + gg : String(gg), tt * cell + cell / 2, h2 - 6); }
+      if (tt <= t && Math.abs(gg) === 2) { y.fillStyle = C.fg; y.beginPath(); y.moveTo(tt * cell + cell / 2 - 4, 0); y.lineTo(tt * cell + cell / 2 + 4, 0); y.lineTo(tt * cell + cell / 2, 6); y.fill(); }
     });
     y.strokeStyle = C.fg; y.lineWidth = 2; y.strokeRect(t * cell + 0.5, 2, cell - 1, h2 - 20);
   }
@@ -127,12 +138,13 @@
     return [Rs * c * X, Rs * hh, Rs * c * Z];
   }
   function drawModem() {
-    const C = COL(), [x, w, h] = fit(document.getElementById("mp-modem")), f = F[st.pick], Rs = 6.5;
+    const C = COL(), [x, w, h] = fit(document.getElementById("mp-modem")), f = rootView(), Rs = 6.5;
+    st.stage = st.closing >= 0 ? 1 + 2 * Math.min(1, st.closing * 1.3) : 1;
     const flat = Math.max(0, Math.min(1, st.stage - 2)), sc = Math.min(w / (w < 600 ? 36 : 42), h / 18), pitch = 0.32 * (1 - flat), yaw = (st.stage > 1 ? 0.35 : 0.18) * (1 - flat);
     const P = (p) => { const r = rot(p, yaw, pitch); return [w / 2 + r[0] * sc, h * 0.5 - r[1] * sc, r[2]]; };
-    const s = st.stage, amp = 1.0 * (s <= 2 ? 1 : 1 - 0.75 * (s - 2)), steady = frac(f.steady), N = DAY * f.per_tick;
-    const re = (i) => f.carriers["2"].re[i] + f.carriers["3"].re[i] + f.carriers["5"].re[i];
-    const im = (i) => f.carriers["2"].im[i] + f.carriers["3"].im[i] + f.carriers["5"].im[i];
+    const s = st.stage, amp = 1.0 * (s <= 2 ? 1 : 1 - 0.75 * (s - 2)), steady = frac(f.steady), N = DAY * PT;
+    const re = (i) => f.r.coil.re[i];   // the carriers 2, 3, 5 together: the bit less the steady part
+    const im = (i) => f.r.coil.im[i];
     // the sphere (fades in for the ring, out for the chart) and the chart's frame
     const sph = s < 1 ? 0 : s < 2 ? s - 1 : 3 - s;
     if (sph > 0.01) {
@@ -166,19 +178,19 @@
     // the coil: axis plus the carriers wound around it (re along up, im along the side)
     const pts = [];
     for (let i = 0; i <= N; i++) {
-      const a = i / f.per_tick, A = axisPoint(a, f, Rs), B = axisPoint(Math.min(DAY, a + 0.05), f, Rs), B0 = axisPoint(Math.max(0, a - 0.05), f, Rs);
+      const a = i / PT, A = axisPoint(a, f, Rs), B = axisPoint(Math.min(DAY, a + 0.05), f, Rs), B0 = axisPoint(Math.max(0, a - 0.05), f, Rs);
       let T = [B[0] - B0[0], B[1] - B0[1], B[2] - B0[2]]; const tn = Math.hypot(...T) || 1; T = T.map((v) => v / tn);
       let S = [T[2], 0, -T[0]]; const sn = Math.hypot(...S) || 1; S = S.map((v) => v / sn);   // side: T x up
       const y0 = (s <= 1 ? steady : 0) * 1;
       pts.push(P([A[0] + amp * im(i) * S[0], A[1] + y0 + amp * re(i), A[2] + amp * im(i) * S[2]]));
     }
-    const tNow = s <= 1 ? Math.min(DAY, s * DAY) : DAY;
+    const grow = 1 - Math.pow(1 - Math.min(1, st.within / 0.45), 3), tNow = st.closing >= 0 ? DAY : st.t + grow;   // the coil grows by this tick's bit
     // the axis (the steady part)
     x.strokeStyle = C.c2; x.lineWidth = 1.3; x.setLineDash([5, 4]); x.beginPath();
-    for (let i = 0; i <= N; i += 2) { const A = axisPoint(i / f.per_tick, f, Rs), p = P([A[0], A[1] + (s <= 1 ? steady : 0), A[2]]); i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); }
+    for (let i = 0; i <= N; i += 2) { const A = axisPoint(i / PT, f, Rs), p = P([A[0], A[1] + (s <= 1 ? steady : 0), A[2]]); i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); }
     x.stroke(); x.setLineDash([]);
     x.strokeStyle = C.fg; x.lineWidth = 2.2; x.beginPath();
-    for (let i = 0; i <= N; i++) { if (i / f.per_tick > tNow + 1e-9) break; const p = pts[i]; i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); }
+    for (let i = 0; i <= N; i++) { if (i / PT > tNow + 1e-9) break; const p = pts[i]; i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); }
     x.stroke();
     // the bits at whole ticks
     if (s < 1.5) {
@@ -186,32 +198,21 @@
       for (let t = 0; t < DAY; t++) {
         if (t > tNow) break;
         const g = M.roots[f.index].bits[t], A = axisPoint(t, f, Rs), p = P([A[0], A[1] + g, A[2]]);
-        x.beginPath(); x.arc(p[0], p[1], 3.4, 0, 7); x.fillStyle = bitCol(g, C); x.fill();
+        x.beginPath(); x.arc(p[0], p[1], t === st.t && st.closing < 0 ? 6 : 3.4, 0, 7); x.fillStyle = bitCol(g, C); x.fill();
       }
       x.globalAlpha = 1;
     }
-    // the three carriers as rings in the corner (period 2, 3, 5)
-    const cc = [[2, C.c2], [3, C.c3], [5, C.c5]], r0 = Math.min(34, w / 14);
-    cc.forEach(([q, col], k) => {
-      const ox = 14 + r0 + k * (2 * r0 + 12), oy = 14 + r0, cq = f.carriers[String(q)];
-      const am = Math.max(1e-9, ...cq.re.map((v, i) => Math.hypot(v, cq.im[i])));
-      x.strokeStyle = C.line; x.beginPath(); x.arc(ox, oy, r0, 0, 7); x.stroke();
-      x.strokeStyle = col; x.lineWidth = 1.6; x.beginPath();
-      for (let i = 0; i <= N; i++) { const px = ox + r0 * cq.im[i] / am, py = oy - r0 * cq.re[i] / am; i ? x.lineTo(px, py) : x.moveTo(px, py); }
-      x.stroke();
-      const i = Math.round(Math.min(DAY, tNow) * f.per_tick) % N;
-      x.beginPath(); x.arc(ox + r0 * cq.im[i] / am, oy - r0 * cq.re[i] / am, 3.5, 0, 7); x.fillStyle = col; x.fill();
-      x.fillStyle = C.fg; x.font = "11px sans-serif"; x.textAlign = "center"; x.fillText(String(q) + " · " + cq.brightness, ox, oy + r0 + 13);
-    });
     const ph = f.phi === null ? "∞" : f.phi.toFixed(3);
-    document.getElementById("mp-read-modem").textContent =
-      "f/30 = " + f.steady + " · u = ω − α = " + f.u + " · θ = " + f.theta.toFixed(3) + " · φ = " + ph;
+    stamp("mp-read-modem"); document.getElementById("mp-read-modem").textContent +=
+      " · g = " + f.r.bits[st.t] + (Math.abs(f.r.bits[st.t]) === 2 ? " (" + WD[f.r.bits[st.t] > 0 ? "mp.dot_is_root" : "mp.dot_is_opposite"] + ")" : "") + " · f/30 = " + f.steady + " · u = ω − α = " + f.u + " · θ = " + f.theta.toFixed(3) + " · φ = " + ph;
   }
 
   // ---------- layer 3: spacetime (x, y across, time up; the third direction dropped) ----------
   function drawSt() {
-    const C = COL(), [x, w, h] = fit(document.getElementById("mp-st")), f = F[st.pick], S = D.spacetime;
-    const path = f.path, n = Math.min(S.ticks, st.yt);
+    const C = COL(), [x, w, h] = fit(document.getElementById("mp-st")), f = rootView(), S = D.spacetime;
+    // the place after each tick, in the four links' counts, drawn in (t, x, y, z) through the links themselves
+    const toPt = (c) => [0, 1, 2, 3].map((k) => c[0] * S.links[0][k] + c[1] * S.links[1][k] + c[2] * S.links[2][k] + c[3] * S.links[3][k]);
+    const path = f.r.places.map(toPt), n = (st.T % S.ticks) + (st.closing >= 0 || st.within > 0.45 ? 1 : 0);
     let tmax = 1, smax = 0.6;
     path.forEach((p) => { tmax = Math.max(tmax, Math.abs(p[0])); smax = Math.max(smax, Math.abs(p[1]), Math.abs(p[2])); });
     const ts = Math.min(h * 0.4 / tmax, w * 0.3 / smax), ss = ts;
@@ -229,12 +230,8 @@
         if (sg > 0) { x.fillStyle = x.strokeStyle; x.fillText("n" + j, e[0] + 3, e[1]); }
       });
     });
-    // the other chronons of the list, faint
-    F.forEach((o, k) => { if (k === st.pick) return; x.strokeStyle = C.muted; x.globalAlpha = 0.35; x.lineWidth = 1; x.beginPath();
-      for (let i = 0; i <= n; i++) { const p = P(o.path[i]); i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); } x.stroke(); x.globalAlpha = 1; });
     // where the bits land: the count laid on each link so far, a point on that link (the place is their sum)
-    const cnt = [0, 0, 0, 0], bits = M.roots[f.index].bits;
-    for (let i = 0; i < n; i++) cnt[S.link_of_tick[i]] += bits[i % DAY];
+    const cnt = f.r.places[n];
     S.links.forEach((nj, j) => { const p = P(nj.map((v) => cnt[j] * v)); x.beginPath(); x.arc(p[0], p[1], 4.5, 0, 7);
       x.fillStyle = [C.e, C.b, C.c3, C.c5][j]; x.fill(); x.fillStyle = C.fg; x.font = "11px sans-serif"; x.fillText(String(cnt[j]), p[0] + 6, p[1] - 4); });
     // the chronon's place, tick by tick
@@ -242,39 +239,40 @@
     for (let i = 0; i <= n; i++) { const p = P(path[i]); i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); }
     x.stroke();
     const cur = P(path[n]); x.beginPath(); x.arc(cur[0], cur[1], 5, 0, 7); x.fillStyle = C.b; x.fill();
-    const q = path[n], g = M.roots[f.index].bits[(n === 0 ? 0 : n - 1) % DAY];
-    document.getElementById("mp-read-st").textContent =
-      "t = " + n + " · " + WD["mp.place"] + " (t, x, y, z) = (" + q.map((v) => v.toFixed(2)).join(", ") + ")" +
-      (n > 0 ? " · g = " + g + " → n" + S.link_of_tick[n - 1] : "");
+    const q = path[n], T = st.T % S.ticks, g = f.r.bits[T % DAY];
+    if (n > T) { const a0 = P(path[T]); x.strokeStyle = C.b; x.lineWidth = 4; x.beginPath(); x.moveTo(a0[0], a0[1]); x.lineTo(cur[0], cur[1]); x.stroke(); }
+    stamp("mp-read-st"); document.getElementById("mp-read-st").textContent +=
+      " · g = " + g + (Math.abs(g) === 2 ? " (" + WD[g > 0 ? "mp.dot_is_root" : "mp.dot_is_opposite"] + ")" : "") + " → n" + S.link_of_tick[T] + " · " + WD["mp.place"] + " (t, x, y, z) = (" + q.map((v) => v.toFixed(2)).join(", ") + ")";
   }
 
   // ---------- controls ----------
-  document.querySelectorAll(".mp-pick").forEach((el) => el.addEventListener("change", () => {
-    st.pick = +el.value; document.querySelectorAll(".mp-pick").forEach((o) => { o.value = el.value; }); drawAll();
-  }));
-  document.querySelectorAll(".mp-play").forEach((el) => el.addEventListener("click", () => {
-    const L = el.dataset.layer; st.run[L] = !st.run[L]; el.textContent = st.run[L] ? WD["mp.pause"] : WD["mp.play"];
-  }));
-  document.getElementById("mp-multiplet").addEventListener("change", (e) => { st.mult = +e.target.value; st.root = D.multiplets[st.mult].default_root; drawMachine(); });
+  const play = document.getElementById("mp-play");
+  play.addEventListener("click", () => { st.run = !st.run; play.textContent = st.run ? WD["mp.pause"] : WD["mp.play"]; });
+  document.getElementById("mp-multiplet").addEventListener("change", (e) => { st.mult = +e.target.value; st.root = D.multiplets[st.mult].default_root; drawAll(); });
   const speed = document.getElementById("mp-speed");
-  const stage = document.getElementById("mp-stage");
-  stage.addEventListener("input", () => { st.stage = +stage.value / 1000; st.run.modem = false; document.querySelector(".mp-play[data-layer='modem']").textContent = WD["mp.play"]; drawModem(); });
   const stc = document.getElementById("mp-st");
   let drag = null;
   stc.addEventListener("pointerdown", (e) => { drag = e.clientX; stc.setPointerCapture(e.pointerId); });
   stc.addEventListener("pointermove", (e) => { if (drag !== null) { st.yaw += (e.clientX - drag) * 0.01; drag = e.clientX; drawSt(); } });
   stc.addEventListener("pointerup", () => { drag = null; });
   function drawAll() { drawMachine(); drawModem(); drawSt(); }
-  let last = 0, acc = 0, accM = 0, hold = 0;
+  // the one clock: every layer reads st.T (and st.t, its tick of the day) and st.root
+  let last = 0, acc = 0;
   function frame(ts) {
-    const dt = Math.min(0.1, (ts - last) / 1000 || 0); last = ts; acc += dt;
-    if (st.run.machine) { accM += dt; const per = 1 / +speed.value; st.within = Math.min(1, accM / per);
-      if (accM > per) { accM = 0; st.within = 0; st.t = (st.t + 1) % DAY; drawMachine(); } else drawRings(); }
-    if (acc > 0.35) { acc = 0; if (st.run.spacetime) { st.yt = st.yt >= S_TICKS ? 0 : st.yt + 1; drawSt(); } }
-    if (st.run.modem) {
-      if (st.stage >= 3) { hold += dt; if (hold > 2.5) { hold = 0; st.stage = 0; } }
-      else st.stage = Math.min(3, st.stage + dt * (st.stage < 1 ? 0.25 : 0.4));
-      stage.value = String(Math.round(st.stage * 1000)); drawModem();
+    const dt = Math.min(0.1, (ts - last) / 1000 || 0); last = ts;
+    if (st.run) {
+      const per = 1 / +speed.value;
+      if (st.closing >= 0) {                       // the day closes: the coil curls into the ring and lands on the chart
+        st.closing += dt / (4 * per);
+        if (st.closing >= 1) { st.closing = -1; acc = 0; st.within = 0; st.T = (st.T + 1) % D.spacetime.ticks; st.t = tickNow(); drawMachine(); }
+      } else {
+        acc += dt; st.within = Math.min(1, acc / per);
+        if (acc > per) {
+          if (st.t === DAY - 1) { st.closing = 0; st.within = 1; }
+          else { acc = 0; st.within = 0; st.T = (st.T + 1) % D.spacetime.ticks; st.t = tickNow(); drawMachine(); }
+        }
+      }
+      drawRings(); drawModem(); drawSt();
     }
     requestAnimationFrame(frame);
   }

@@ -33,11 +33,11 @@ from physics.modem.stack import links as L  # noqa: E402
 from physics.modem.modulation import tick_sides as TS  # noqa: E402
 from physics.observer import spacetime  # noqa: E402
 from site_common import (  # noqa: E402
-    SITE_TITLE, nav_section_for, site_head_scripts, site_nav, theme_toggle_script,
+    SITE_TITLE, breadcrumb, nav_section_for, section_by_key, site_head_scripts, site_nav, theme_toggle_script,
 )
 from site_words import sw, sw_html  # noqa: E402
 
-PER_TICK = 8                      # samples a tick for drawing the carriers' waves between whole ticks
+PER_TICK = 4                      # samples a tick for drawing the carriers' waves between whole ticks
 NAME_PREFERENCE = ("e^c", "L", "Q", "u^c", "d^c", "W", "gluon", "ring")
 CLAIMS = {"bits": "CRY-1508", "parts": "CRY-1893", "classes": "CRY-1588", "projection": "CRY-1583",
           "links": "CRY-1620", "e12": "CRY-1656", "tick12": "CRY-1057"}
@@ -94,8 +94,11 @@ def _hinge(E: int, Q: int) -> dict:
 
 
 def _default_root(members: list[int], mach_roots: list[dict]) -> int:
-    """The root a particle opens on: the first whose first bit is not the extreme +-2 (only +-theta have it)."""
-    return next((i for i in members if abs(mach_roots[i]["bits"][0]) < 2), members[0])
+    """The root a particle opens on: the first that never reaches +-2 in a day (|g_t| = 2 only when w^t a = +-theta, so
+    the 60 roots of theta's and -theta's rings reach it once a day; the other 180 never), else the first whose first bit
+    is not +-2."""
+    calm = [i for i in members if all(abs(x) < 2 for x in mach_roots[i]["bits"])]
+    return calm[0] if calm else next((i for i in members if abs(mach_roots[i]["bits"][0]) < 2), members[0])
 
 
 def compute() -> dict:
@@ -116,28 +119,17 @@ def compute() -> dict:
     for (E, Q), members in sorted(by_class.items(), key=lambda kv: kv[0][1] - kv[0][0]):
         classes.append({"E": E, "Q": Q, "count": len(members), **_hinge(E, Q)})
 
-    featured = []
-    for c in classes:
-        members = by_class[(c["E"], c["Q"])]
-        names = {i: particles.particle(roots[i]).name for i in members}
-
-        def rank(i: int) -> tuple[int, int]:
-            nm = names[i]
-            return (NAME_PREFERENCE.index(nm) if nm in NAME_PREFERENCE else len(NAME_PREFERENCE), i)
-        i = min(members, key=rank)
-        rt = roots[i]
-        g = tick.bits(rt)
-        place = np.zeros(4)
-        path = [[_r(v) for v in MM.SCREEN_LINKS @ place]]
-        for t in range(tick.YEAR):
+    for i, rt in enumerate(roots):
+        g = mach_roots[i]["bits"]
+        waves = [_carrier_wave(rt, q) for q in (2, 3, 5)]
+        mach_roots[i]["coil"] = {"re": [round(sum(wv["re"][k] for wv in waves), 6) for k in range(tick.DAY * PER_TICK + 1)],
+                                 "im": [round(sum(wv["im"][k] for wv in waves), 6) for k in range(tick.DAY * PER_TICK + 1)]}
+        place, places = [0, 0, 0, 0], [[0, 0, 0, 0]]
+        for t in range(tick.YEAR):        # E12's tick: the bit g_t is laid on link L(t)
+            place = list(place)
             place[L.link(t)] += g[t % tick.DAY]
-            path.append([_r(v) for v in MM.SCREEN_LINKS @ place])
-        featured.append({
-            "index": i, "name": names[i], "root": list(rt), "E": c["E"], "Q": c["Q"], "f": tick.day_sum(rt),
-            "steady": str(Fraction(tick.day_sum(rt), tick.DAY)), "per_tick": PER_TICK,
-            "carriers": {str(q): _carrier_wave(rt, q) for q in (2, 3, 5)},
-            "path": path, **_hinge(c["E"], c["Q"]),
-        })
+            places.append(place)
+        mach_roots[i]["places"] = places
 
     words = [tick.bits(r) for r in roots]
     c = lattice.coxeter_element()
@@ -169,7 +161,7 @@ def compute() -> dict:
     for u in (u_read, Fraction(1, 3), Fraction(-3, 5)):
         ident.append({"u": str(u), "theta": _r(P.theta_of_u(float(u))), "phi": _r(P.phi_of_u(float(u)))})
     return {
-        "machine": {"day": tick.DAY, "tick_order": int(tick.tick_order()), "rings_meet": math.lcm(2, 3, 5), "beta": beta, "strip_cell_tick": list(range(tick.DAY)), "beta_ring": beta_ring,
+        "machine": {"day": tick.DAY, "tick_order": int(tick.tick_order()), "rings_meet": math.lcm(2, 3, 5), "per_tick": PER_TICK, "beta": beta, "strip_cell_tick": list(range(tick.DAY)), "beta_ring": beta_ring,
                     "shapes": [{"carrier": q, "corners": len(mach_roots[0]["rings"][str(q)]),
                                 "step_degrees": str(Fraction(360, len(mach_roots[0]["rings"][str(q)]))),
                                 "meeting": [t % len(mach_roots[0]["rings"][str(q)]) for t in range(tick.DAY)]}
@@ -179,7 +171,6 @@ def compute() -> dict:
         "multiplets": [{"name": k, "roots": v, "default_root": _default_root(v, mach_roots)}
                        for k, v in sorted(multiplets.items(), key=lambda kv: (-len(kv[1]), kv[0]))],
         "classes": classes,
-        "featured": featured,
         "modem": {"lit": lit, "dark": dark, "reading_omega": str(RP.reading_shares()[1]), "reading_u": str(u_read),
                   "reading_theta": _r(P.theta_of_u(float(u_read))), "reading_phi": _r(P.phi_of_u(float(u_read))),
                   "inverse_alpha_reading": float(1 / P.fine_structure(u_read)), "identity_points": ident},
@@ -190,9 +181,45 @@ def compute() -> dict:
     }
 
 
-def _claim(key: str) -> str:
-    cid = CLAIMS[key]
-    return f"<a class='mp-claim' href='../claims/{cid}.html'>{cid}</a>"
+_KIND = {"proven": "L", "computed": "C", "by-hand": "H", "put-in": "P", "adopted": "A"}
+
+
+def _records() -> dict[str, dict]:
+    out = {}
+    with open(os.path.join(ROOT, "registry", "results", "crystal.jsonl"), encoding="utf-8") as f:
+        for line in f:
+            if line.strip():
+                r = json.loads(line)
+                out[r["id"]] = r
+    return out
+
+
+_RECORDS: dict[str, dict] = {}
+
+
+def _claim(*keys: str) -> str:
+    """The claims as the papers mark them: [L CRY-..., ...] per kind, the kind from the record's status."""
+    if not _RECORDS:
+        _RECORDS.update(_records())
+    groups: dict[str, list[str]] = {}
+    for key in keys:
+        cid = CLAIMS[key]
+        groups.setdefault(_KIND[_RECORDS[cid]["status"]], []).append(cid)
+    marks = []
+    for kind, ids in groups.items():
+        links = ", ".join(f"<a href='../claims/{c}.html'>{c}</a>" for c in ids)
+        marks.append(f"<span class='wbmk wbmk-{kind}'>[{kind} {links}]</span>")
+    return " ".join(marks)
+
+
+def _crumb() -> str:
+    """Tools › Visuals › The modem: an item page of the Tools section, under the Visuals page (docs/SITE-NAV.md rule 4)."""
+    sec = section_by_key("tools")
+    trail = [(sec[1], "../" + sec[2])]
+    for key, label, href in sec[3]:
+        if key == "visuals":
+            trail.append((label, "../" + href))
+    return breadcrumb(trail, sw("mp.title"))
 
 
 def _fmt_list(xs) -> str:
@@ -203,20 +230,9 @@ def render(d: dict) -> str:
     m, mo, st = d["machine"], d["modem"], d["spacetime"]
     ring_lengths = sorted({len(r) for r in m["rings"]})
     words = {k: sw(k) for k in ("mp.play", "mp.pause", "mp.bits", "mp.empty", "mp.carrying", "mp.steady",
-                                "mp.time", "mp.place", "mp.stage", "mp.day_closes")}
-    opts = "".join(
-        f"<option value='{i}'>{html.escape(f['name'])} · E={f['E']}, Q={f['Q']}</option>"
-        for i, f in enumerate(d["featured"]))
-
+                                "mp.time", "mp.place", "mp.day_closes", "mp.day", "mp.dot_is_root", "mp.dot_is_opposite")}
     mults = "".join(f"<option value='{k}'>{html.escape(mu['name'])} · {len(mu['roots'])}</option>"
                     for k, mu in enumerate(d["multiplets"]))
-
-    def pick(layer: str) -> str:
-        return (f"<label class='mp-ctl'>{sw_html('mp.pick')} <select class='mp-pick' data-layer='{layer}'>"
-                f"{opts}</select></label>")
-
-    def play(layer: str) -> str:
-        return f"<button type='button' class='mp-play' data-layer='{layer}'>{sw_html('mp.pause')}</button>"
 
     sig = f"({st['signature'][0]}, {st['signature'][1]})" if len(st["signature"]) == 2 else str(tuple(st["signature"]))
     inv = f"{mo['inverse_alpha_reading']:.0f}"
@@ -238,10 +254,18 @@ def render(d: dict) -> str:
 <body>
 {site_nav(active=nav_section_for('visuals/modem.html'), prefix='../')}
 <div class='site-wrap mp-wrap'>
+  {_crumb()}
   <header class='hero'>
     <h1>{sw_html('mp.title')}</h1>
     <p class='lead'>{sw_html('mp.lead')}</p>
   </header>
+
+  <div class='mp-bar' id='mp-bar'>
+    <button type='button' id='mp-play'>{sw_html('mp.pause')}</button>
+    <label class='mp-ctl'>{sw_html('mp.speed')} <input type='range' id='mp-speed' min='0.5' max='8' step='0.5' value='1'></label>
+    <label class='mp-ctl'>{sw_html('mp.particle')} <select id='mp-multiplet'>{mults}</select></label>
+    <span class='mp-read' id='mp-read-bar'></span>
+  </div>
 
   <section class='mp-layer' id='layer-machine'>
     <h2>1 · {sw_html('mp.machine_h')} <span class='mp-where'>E<sub>8</sub></span></h2>
@@ -249,11 +273,8 @@ def render(d: dict) -> str:
        {sw_html('mp.machine_p2', n_cox=len(m['coxeter_rings']), day=m['day'], n_rings=len(m['rings']), ring_lengths=_fmt_list(ring_lengths))}</p>
     <p>{sw_html('mp.rings_p', a=2, b=3, c=5, day=m['rings_meet'])}</p>
     <p class='mp-formula'>g<sub>t</sub>(α) = ⟨w<sup>t</sup>α, θ⟩ = f/{m['day']} + c<sub>2</sub>(t mod 2) + c<sub>3</sub>(t mod 3)
-       + c<sub>5</sub>(t mod 5), &nbsp; w<sup>{m['tick_order']}</sup> = 1 &nbsp; {_claim('bits')} {_claim('parts')}</p>
-    <div class='mp-ctls'>{play('machine')}
-      <label class='mp-ctl'>{sw_html('mp.speed')} <input type='range' id='mp-speed' min='0.5' max='8' step='0.5' value='1'></label>
-      <label class='mp-ctl'>{sw_html('mp.particle')} <select id='mp-multiplet'>{mults}</select></label>
-      <span class='mp-read' id='mp-read-machine'></span></div>
+       + c<sub>5</sub>(t mod 5), &nbsp; w<sup>{m['tick_order']}</sup> = 1 &nbsp; {_claim('bits', 'parts')}</p>
+    <p class='mp-read' id='mp-read-machine'></p>
     <canvas id='mp-rings' class='mp-canvas mp-rings'></canvas>
     <canvas id='mp-strip' class='mp-strip'></canvas>
     <p>{sw_html('mp.beta_p', n_roots=len(m['roots']))} <span class='mp-formula'>g<sub>t</sub>(α) = ⟨α, β<sub>t</sub>⟩,
@@ -271,9 +292,7 @@ def render(d: dict) -> str:
        {sw_html('mp.modem_p2')} {_claim('parts')}</p>
     <p class='mp-formula'>g<sub>t</sub> = f/30 + c<sub>2</sub>(t) + c<sub>3</sub>(t) + c<sub>5</sub>(t)
        &nbsp;→&nbsp; u = ω − α = sin θ = tanh φ &nbsp; {_claim('projection')}</p>
-    <div class='mp-ctls'>{play('modem')}{pick('modem')}
-      <label class='mp-ctl'>{sw_html('mp.stage')} <input type='range' id='mp-stage' min='0' max='3000' value='0'></label>
-      <span class='mp-read' id='mp-read-modem'></span></div>
+    <p class='mp-read' id='mp-read-modem'></p>
     <canvas id='mp-modem' class='mp-canvas mp-tall'></canvas>
     <p>{sw_html('mp.modem_p3')}
        {sw_html('mp.modem_p4', omega=mo['reading_omega'], inv=inv)}</p>
@@ -284,7 +303,7 @@ def render(d: dict) -> str:
     <p>{sw_html('mp.st_p1', sig=sig, e12='E12', four=4)} {sw_html('mp.st_p2', year=st['ticks'])} {_claim('tick12')}</p>
     <p class='mp-formula'>⟨n<sub>i</sub>, n<sub>j</sub>⟩ = −1 (i ≠ j), 0 (i = j); &nbsp;
        T<sub>j</sub>(α, c) = (wα, c + g n<sub>j</sub>) &nbsp; {_claim('links')}</p>
-    <div class='mp-ctls'>{play('spacetime')}{pick('spacetime')}<span class='mp-read' id='mp-read-st'></span></div>
+    <p class='mp-read' id='mp-read-st'></p>
     <canvas id='mp-st' class='mp-canvas mp-tall'></canvas>
     <p>{sw_html('mp.st_p3')}</p>
   </section>

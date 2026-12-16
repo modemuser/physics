@@ -1,0 +1,26 @@
+ok test_the_frame_scale_puts_the_ring_above_the_z_prime_limits
+ok test_the_frame_scale_keeps_rho_within_the_pdg
+ok test_rho_to_leading_order_is_the_schur_complement
+xfail test_the_day_scale_puts_the_ring_above_the_floor -- u/v = DAY = 30: the ring's lightest boson at 17.6 m_Z against the floor 42.8 m_Z
+xfail test_frame_over_day_puts_the_ring_above_the_floor -- u/v = YEAR/DAY = 4: the ring at 2.35 m_Z against 42.8 m_Z
+xfail test_the_frame_as_u_squared_puts_the_ring_above_the_floor -- u^2/v^2 = YEAR = 120: the ring at 6.44 m_Z, rho - 1 = 0.0341
+xfail test_the_hinge_puts_the_ring_above_the_floor -- the hinge's 1/sin^2 = 64/15 (or its square root): the ring at 1.21 m_Z
+xfail test_the_stretch_puts_the_ring_above_the_floor -- the stretches of E_n (n = 10..13 and the limit, 1.18 to 1.32) are of order one: the ring at most 0.78 m_Z
+xfail test_phi_per_level_puts_the_ring_above_the_floor -- phi per level clears the floor from phi^10 on, but no level is read: one level of the stack (phi) puts the ring at 0.95 m_Z
+xfail test_the_coxeter_ratio_puts_the_ring_above_the_floor -- E9's Coxeter element has infinite order (affine), E8's 30: their ratio is no number, and the ring read as infinitely heavy is decoupled, not scaled
+ok test_the_meetings_put_the_ring_above_the_floor_and_keep_rho
+xfail test_the_structure_forces_one_scale -- two readings pass, the frame (u/v = 120) and the meetings of the hinge's couplings (m/m_Z = 6.5e10 to 1.7e14), and the frame passes as u/v but not as u^2/v^2: the structure does not force one
+xfail test_some_tick_orbit_carries_no_lepton_number -- the 20 neutral doublet-shaped roots fall into 4 orbits of w^6, each holding 2, 2, 2, 2 lepton-shaped roots: a 5-cycle of places carries a pair through each place twice, so every orbit meets k0 twice
+xfail test_a_vacuum_of_higgs_shaped_roots_does_not_mix_the_z_with_the_ring -- the Z-ring block of a root v is p_v r_v^T, the same for v and -v; the six Higgs-shaped roots' ring parts all have a positive product with their mean, so no weights >= 0 on the twelve Higgs-shaped roots (and their opposites) make it vanish
+ok test_b_minus_l_is_unseen_by_every_root_that_keeps_b_and_l
+xfail test_a_heavy_ring_keeps_lepton_number -- a vacuum keeping L (every root L = 0, and B = 0) leaves B - L unseen: 4 massless Cartan directions, the photon, two gluons and B - L: L kept and every other neutral direction heavy exclude each other
+ok test_the_rings_lepton_number
+ok test_the_five_roots_are_one_doublet_at_five_places
+ok test_the_orbit_vacuum_is_one_doublets_neutral_member
+ok test_every_broken_ring_generator_is_eaten
+ok test_the_ring_gauged_whole_leaves_no_extra_massless_boson
+ok test_the_rings_orbit_alone_leaves_four_ring_directions_unbroken
+xfail test_the_ring_gauged_whole_puts_every_extra_boson_above_the_floor -- the four directions every ring vacuum the tick keeps leaves unbroken (a polynomial in one cyclic element) take masses from the weak vacuum alone, whatever u: with the tick's vacuum at 0.118, 0.136, 0.346, 0.840 m_Z^2, with one Higgs root at 0.250, 0.250, 0.500, 0.500 m_Z^2
+ok test_one_doublet_keeps_rho_with_the_ring_gauged_whole
+xfail test_the_tick_vacuum_keeps_rho_with_the_ring_gauged_whole -- with SU(5)' gauged whole the tick's Higgs orbit mixes the Z with the four light ring fields: rho = 0.9760
+xfail test_some_ring_vacuum_the_tick_keeps_breaks_su5_prime_whole -- every vacuum the tick keeps on the ring (a weight on each of its four orbits) is a polynomial in one cyclic element: unbroken ring directions [4]

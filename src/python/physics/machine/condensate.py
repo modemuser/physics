@@ -358,3 +358,109 @@ def galois_orbit(d: int) -> tuple[int, ...]:
     if len(carrier_space(d)) != len(units):
         raise ValueError(f"ker Phi_{d}(w) has dimension {len(carrier_space(d))}, Phi_{d} degree {len(units)}")
     return units
+
+
+# ---------------------------------------------------------------- the ring's scale, orbits, a doublet, the broken count (run 2752)
+#
+# With the weak vacuum at |Phi_w|^2 = v^2 = 1 and the ring's orbit at total weight u^2, the ring's Cartan masses are
+# u^2 times those of the orbit at unit weight (the mass matrix is linear in the weights). A doublet is read from the
+# bracket: [E_a, Phi] for the two roots of period 2. The broken count is the rank of T -> [T, Phi] on the compact
+# generators; the massive count the number of positive eigenvalues of M = A^dagger A (they agree: Goldstone's count).
+
+def with_ring(vacuum: Vacuum, u2, ring: Sequence[Sequence[int]] | None = None) -> Vacuum:
+    """the vacuum with the ring's orbit (ring_condensate() unless given) added at total weight u2, equal weights"""
+    ring = ring_condensate() if ring is None else ring
+    out = dict(vacuum)
+    for s in ring:
+        r = e8.Root(tuple(int(t) for t in s))
+        out[r] = out.get(r, Fraction(0)) + Fraction(u2) / len(ring)
+    return out
+
+
+def lightest_ring_mass(u2) -> float:
+    """the lightest of the ring's four Cartan masses squared with the ring's orbit alone at total weight u2"""
+    return float(u2) * min(ring_masses(ring_condensate()))
+
+
+def orbits(roots: Sequence[Sequence[int]], power: int) -> list[list[e8.Root]]:
+    """the given roots split into orbits of w^power (each in the order w^power carries it); the set must be closed"""
+    left = [e8.Root(tuple(int(t) for t in r)) for r in roots]
+    seen: set = set()
+    out = []
+    for r in left:
+        if r not in seen:
+            o = orbit(r, power)
+            if not set(o) <= set(left):
+                raise ValueError("the roots are not closed under w^%d" % power)
+            seen.update(o)
+            out.append(o)
+    return out
+
+
+def plane_part(r: Sequence) -> Vec:
+    """the part on the plane of periods 1 and 2, ker (w^2 - 1)"""
+    return _project(r, carrier_space(1) + carrier_space(2))
+
+
+def rank_of(vectors: Sequence[Sequence]) -> int:
+    """the rank of a list of Cartan vectors (exact)"""
+    vs = [[Fraction(x) for x in v] for v in vectors]
+    return RANK - len(_nullspace(vs, RANK)) if vs else 0
+
+
+def fixes(power: int, roots: Sequence[Sequence[int]]) -> bool:
+    """w^power sends every given root to itself"""
+    wp = np.linalg.matrix_power(tick.tick_matrix().astype(np.int64), power)
+    return all(e8.act(wp, e8.Root(tuple(int(t) for t in r))) == e8.Root(tuple(int(t) for t in r)) for r in roots)
+
+
+def raised(vacuum: dict, a: Sequence[int]) -> dict:
+    """[E_a, Phi] for Phi = sum_v c_v E_v (c_v the given coefficients, not squared): {root: coefficient}, zeros dropped;
+    a Cartan part (from v = -a) is an error"""
+    out: dict = {}
+    for v, c in vacuum.items():
+        if tuple(-int(x) for x in v) == tuple(int(x) for x in a):
+            raise ValueError("the vacuum holds -a: [E_a, E_-a] is in the Cartan")
+        b = bracket.bracket_of_roots(tuple(int(x) for x in a), tuple(int(x) for x in v))
+        if b is not None:
+            out[b[1]] = out.get(b[1], 0) + b[0] * c
+    return {r: c for r, c in out.items() if c}
+
+
+def _moved(vacuum: Vacuum, roots: Sequence[Sequence[int]], cartan: Sequence[Vec]) -> NDArray[np.complex128]:
+    ad = bracket.ad_matrices()
+    A = sum((np.sqrt(float(c)) * ad[e8.INDEX[e8.Root(tuple(int(t) for t in v))]].astype(np.float64)
+             for v, c in vacuum.items()), np.zeros((bracket.DIM, bracket.DIM)))
+    return -(A @ generators(roots, cartan))
+
+
+def broken_count(vacuum: Vacuum, roots: Sequence[Sequence[int]], cartan: Sequence[Vec]) -> int:
+    """the number of independent compact generators the vacuum moves: the real rank of T -> [T, Phi]"""
+    m = _moved(vacuum, roots, cartan)
+    return int(np.linalg.matrix_rank(np.vstack([m.real, m.imag]), tol=1e-9))
+
+
+def massive_count(vacuum: Vacuum, roots: Sequence[Sequence[int]], cartan: Sequence[Vec]) -> int:
+    """the number of positive eigenvalues of the vector mass matrix"""
+    return int(sum(1 for x in np.linalg.eigvalsh(mass_matrix_of(vacuum, roots, cartan)) if x > 1e-9))
+
+
+def ring_mixing(v: Sequence[int], ring: Sequence[Sequence[int]] | None = None) -> Fraction:
+    """q = b^T R^-1 b, exact: R_ij = sum_s <h_i, s><h_j, s>/n over the ring's orbit (n roots, unit weight), b_i = <h_i, v>,
+    h_i a basis of the ring. With v at weight 1 and the orbit at total weight u^2 the Z's mass falls by the Schur
+    complement (Sherman and Morrison) to |p|^2/(1 + q/u^2): rho = 1 + q/u^2 + O(u^-4)"""
+    ring = ring_condensate() if ring is None else ring
+    hs = carrier_space(5)
+    n = len(ring)
+    R = [[sum((form(a, s) * form(b, s) for s in ring), Fraction(0)) / n for b in hs] for a in hs]
+    bv = [form(h, v) for h in hs]
+    k = len(hs)
+    M = [R[i] + [bv[i]] for i in range(k)]
+    for c in range(k):                                   # solve R x = b (R positive definite on the ring)
+        p = next(i for i in range(c, k) if M[i][c] != 0)
+        M[c], M[p] = M[p], M[c]
+        M[c] = [y / M[c][c] for y in M[c]]
+        for i in range(k):
+            if i != c and M[i][c] != 0:
+                M[i] = [y - M[i][c] * z for y, z in zip(M[i], M[c])]
+    return sum((bv[i] * M[i][k] for i in range(k)), Fraction(0))

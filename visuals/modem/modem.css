@@ -11,8 +11,8 @@
 .mp-canvas{display:block;width:100%;height:340px;touch-action:none}
 .mp-tall{height:440px}
 .mp-strip{display:block;width:100%;height:60px}
-.mp-rings{height:380px}
-@media (max-width:600px){.mp-rings{height:300px}}
+.mp-rings{height:470px}
+@media (max-width:600px){.mp-rings{height:360px}}
 .mp-console{height:200px;border-radius:6px;cursor:pointer}
 @media (max-width:600px){.mp-console{height:130px}}
 @media (max-width:600px){.mp-canvas{height:300px}.mp-tall{height:360px}}

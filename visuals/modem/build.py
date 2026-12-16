@@ -137,6 +137,13 @@ def compute() -> dict:
     words = [tick.bits(r) for r in roots]
     c = lattice.coxeter_element()
     idx = {r: i for i, r in enumerate(roots)}
+    # the dot of each tick: beta_t = w^(-t) theta, so that g_t(a) = <a, beta_t> for every root a at once
+    winv = np.linalg.matrix_power(tick.tick_matrix(), tick.DAY - 1)
+    beta, cur = [], np.array(THETA, dtype=np.int64)
+    for _ in range(tick.DAY):
+        beta.append(idx[tuple(int(x) for x in cur)])
+        cur = winv @ cur
+    beta_ring = next(len(r) for r in tick.rings() if tuple(THETA) in {tuple(x) for x in r})
     grid, seen = [], set()
     for rt in roots:
         if idx[rt] in seen:
@@ -157,8 +164,11 @@ def compute() -> dict:
     for u in (u_read, Fraction(1, 3), Fraction(-3, 5)):
         ident.append({"u": str(u), "theta": _r(P.theta_of_u(float(u))), "phi": _r(P.phi_of_u(float(u)))})
     return {
-        "machine": {"day": tick.DAY, "tick_order": int(tick.tick_order()), "rings_meet": math.lcm(2, 3, 5),
-                    "shapes": [{"carrier": q, "corners": len(mach_roots[0]["rings"][str(q)])} for q in (2, 3, 5)], "rings": rings, "roots": mach_roots,
+        "machine": {"day": tick.DAY, "tick_order": int(tick.tick_order()), "rings_meet": math.lcm(2, 3, 5), "beta": beta, "beta_ring": beta_ring,
+                    "shapes": [{"carrier": q, "corners": len(mach_roots[0]["rings"][str(q)]),
+                                "step_degrees": str(Fraction(360, len(mach_roots[0]["rings"][str(q)]))),
+                                "meeting": [t % len(mach_roots[0]["rings"][str(q)]) for t in range(tick.DAY)]}
+                               for q in (2, 3, 5)], "rings": rings, "roots": mach_roots,
                     "coxeter_rings": sorted(len(o) for o in orbits(lattice.coxeter_element()))},
         "grid": grid,
         "multiplets": [{"name": k, "roots": v} for k, v in sorted(multiplets.items(), key=lambda kv: (-len(kv[1]), kv[0]))],
@@ -235,11 +245,13 @@ def render(d: dict) -> str:
     <p class='mp-formula'>g<sub>t</sub>(α) = ⟨w<sup>t</sup>α, θ⟩ = f/{m['day']} + c<sub>2</sub>(t mod 2) + c<sub>3</sub>(t mod 3)
        + c<sub>5</sub>(t mod 5), &nbsp; w<sup>{m['tick_order']}</sup> = 1 &nbsp; {_claim('bits')} {_claim('parts')}</p>
     <div class='mp-ctls'>{play('machine')}
-      <label class='mp-ctl'>{sw_html('mp.speed')} <input type='range' id='mp-speed' min='1' max='12' value='3'></label>
+      <label class='mp-ctl'>{sw_html('mp.speed')} <input type='range' id='mp-speed' min='0.5' max='8' step='0.5' value='1'></label>
       <label class='mp-ctl'>{sw_html('mp.particle')} <select id='mp-multiplet'>{mults}</select></label>
       <span class='mp-read' id='mp-read-machine'></span></div>
     <canvas id='mp-rings' class='mp-canvas mp-rings'></canvas>
     <canvas id='mp-strip' class='mp-strip'></canvas>
+    <p>{sw_html('mp.beta_p', n_roots=len(m['roots']))} <span class='mp-formula'>g<sub>t</sub>(α) = ⟨α, β<sub>t</sub>⟩,
+       β<sub>t</sub> = w<sup>−t</sup>θ.</span> {sw_html('mp.beta_ring', n=m['beta_ring'])}</p>
     <p>{sw_html('mp.console_p', n_roots=len(m['roots']))}</p>
     <canvas id='mp-machine' class='mp-canvas mp-console'></canvas>
     <p>{sw_html('mp.machine_p3')}

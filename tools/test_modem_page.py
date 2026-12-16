@@ -128,8 +128,38 @@ def check_rings(d: dict, page: str) -> None:
     assert [(sh["carrier"], sh["corners"]) for sh in shapes] == [(2, 2), (3, 3), (5, 5)]
     assert all(sh["corners"] == len(d["machine"]["roots"][0]["rings"][str(sh["carrier"])]) for sh in shapes)
     assert "D.machine.shapes" in page, "the drawing takes its corners from the data"
+    for sh in shapes:                         # each shape turns by a full turn over its corners a tick
+        q = sh["corners"]
+        assert Fraction(sh["step_degrees"]) == Fraction(360, q)
+        assert sh["meeting"] == [t % q for t in range(30)]     # the corner at the meeting point at tick t
+    assert "step_degrees" in page and ".meeting[" in page, "the drawing turns by the data's step and reads its meeting corner"
+    for i in range(240):                      # the meeting corners and the steady part add to the bit
+        r = d["machine"]["roots"][i]
+        for t in range(30):
+            got = Fraction(r["f"], 30) + sum(Fraction(r["rings"][str(sh["carrier"])][sh["meeting"][t]]) for sh in shapes)
+            assert got == r["bits"][t], (i, t)
     body = re.search(r"<section[^>]*id='layer-machine'.*?</section>", page, re.S).group(0)
     assert re.findall(r"<canvas id='([^']+)'", body)[0] == "mp-rings", "the three rings come first"
+
+
+def check_beta(d: dict, page: str) -> None:
+    """At tick t all 240 bits are the roots' products with one root beta_t = w^(-t) theta (w is orthogonal)."""
+    from physics.math.e8 import THETA, inner
+    m = d["machine"]
+    w = tick.tick_matrix()
+    winv = np.linalg.matrix_power(w, 29)
+    assert np.array_equal(winv @ w, np.eye(8, dtype=np.int64))
+    roots = [tuple(r) for r in ROOTS]
+    b = np.array(THETA, dtype=np.int64)
+    for t in range(30):
+        beta = roots[m["beta"][t]]
+        assert beta == tuple(int(x) for x in b), t                       # beta_t = w^(-t) theta, a root
+        for i, a in enumerate(roots):
+            assert inner(a, beta) == m["roots"][i]["bits"][t], (t, i)
+        b = winv @ b
+    ring = next(r for r in tick.rings() if tuple(THETA) in {tuple(x) for x in r})
+    assert m["beta_ring"] == len(ring) == len(set(m["beta"]))
+    assert "m.beta[" in page.replace("D.machine.beta[", "m.beta["), "the console marks beta_t"
 
 
 def check_words(page: str) -> None:
@@ -233,7 +263,8 @@ def main() -> int:
                      ("projection", lambda: check_projection(d)), ("spacetime", lambda: check_spacetime(d)),
                      ("page", lambda: check_page(page)),
                      ("console", lambda: check_console(d)), ("words", lambda: check_words(page)),
-                     ("rings", lambda: check_rings(d, page))):
+                     ("rings", lambda: check_rings(d, page)),
+                     ("beta", lambda: check_beta(d, page))):
         try:
             fn()
             print(f"PASS {name}")

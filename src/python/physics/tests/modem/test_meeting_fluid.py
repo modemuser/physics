@@ -110,6 +110,40 @@ def test_the_linearised_meeting_is_phis_derivative() -> None:
     assert np.abs(MF.collide(mixed, th).vector() - lin).max() < 10 * eps ** 2
 
 
+def test_weight_block_structure_matches_bilinear_reference() -> None:
+    """Guard: E8 weight conservation and unitarity factor (T1 + T2) D[U (s1 x s2) U^+] across the five size classes
+    (Kac 1990 sec. 7.8): d=1,2 have theta-independent trace marginals; d=14 has a W(E8)-invariant 3-parameter |U|^2;
+    Cartan entries sit only in d=72 (56 root + 8 (c, H) + 8 (H, c)) and d=304 (240 root + 64 (H, H)), matching the
+    general block bilinear map and slow Cartan linear-response columns to 1e-12."""
+    blks = MF._blocks()
+    u_map = MF._unitaries(1.7)
+    for d in (1, 2, 14):
+        p, q = blks[d][0] // MF.DIM, blks[d][0] % MF.DIM
+        assert (p < ROOT_COUNT).all() and (q < ROOT_COUNT).all()
+        if d in (2, 14):
+            assert (p == q[:, ::-1]).all()
+    prob14 = np.abs(u_map[14]) ** 2
+    assert np.abs(prob14 - prob14[0:1]).max() < 1e-12
+    a14, b14, c14 = float(prob14[0, 0, 0]), float(prob14[0, 0, 13]), float(prob14[0, 0, 1])
+    want14 = (a14 - c14) * np.eye(14) + (b14 - c14) * np.eye(14)[::-1] + c14 * np.ones((14, 14))
+    assert np.abs(prob14[0] - want14).max() < 1e-12
+    p72, q72 = blks[72][0] // MF.DIM, blks[72][0] % MF.DIM
+    assert ((p72 >= ROOT_COUNT).sum(axis=1) == 8).all() and ((q72 >= ROOT_COUNT).sum(axis=1) == 8).all()
+    p304, q304 = blks[304][0] // MF.DIM, blks[304][0] % MF.DIM
+    assert ((p304 >= ROOT_COUNT) & (q304 >= ROOT_COUNT)).sum() == 64
+
+    rng = np.random.default_rng(2026)
+    s1, s2 = MF.random_state(rng), MF.random_state(rng)
+    for th in (1.7, alphabet.turn()):
+        fast = MF._bilinear_weight_diag(s1.f, s1.rho, s2.f, s2.rho, th)
+        ref = MF._bilinear_general(s1.matrix(), s2.matrix(), th)
+        assert np.abs(fast - ref).max() < 1e-12
+        cart_cols = MF._cartan_columns(th)
+        sample = [ROOT_COUNT, ROOT_COUNT + 1, ROOT_COUNT + 9, ROOT_COUNT + 20, ROOT_COUNT + 37, ROOT_COUNT + 63]
+        slow = MF.linear_meeting_columns_slow(th, sample)
+        assert np.abs(cart_cols[:, [c - ROOT_COUNT for c in sample]] - slow).max() < 1e-12
+
+
 def test_the_still_lines_momentum_is_kept_by_meetings_and_tick() -> None:
     """Guard: the momentum along the tick's still line P1 (w P1 = P1, in V_4), sum sigma(a) <a, P1>, is kept by every
     meeting and by the turn, at every theta: the one component of the weight the far view keeps."""

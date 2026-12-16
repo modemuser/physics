@@ -307,6 +307,100 @@ def test_gravitys_full_turn_on_the_electrons_line_moves_only_the_coupling() -> N
     assert math.isclose(S / alphabet.turn() * h ** 2, h / 3)
 
 
+def test_photon_split_and_cartan_weights_at_one_loop() -> None:
+    """(Run 2764) Splitting the photon's 12 roots into 10 +-chi_i and 2 +-u2, and weighting corners by photon_weights()
+    (+-1/12 on +-chi_i, +-1/4 on +-u2): +-u2 gives 0 identically on BOTH e and L(-1) (on e because <e, +-u2> = 0, on
+    L(-1) because L0 + u2 lies on L0's own tick orbit so sJ[2]/sJ[0] = sQ[2]/sQ[0] = 5 and y = 0); on L(-1),
+    cartan_signed breaks the order-g_c turning cancellation (None). Every Cartan-weighted variant rescales e by a
+    rational factor (-1/144, 1/144, 1/36, 1/192 with |h_Q|^2 = 4/3, 1/28 with sum w_b^2 = 7/36) and keeps the
+    algebraic factor (11 phi - 7) sqrt(3 - phi)."""
+    e0, L0 = A.lines()["e"][0], A.lines()["L"][0]
+    split_e = A.one_loop_photon_split(e0, DAY)
+    assert split_e["ten_chi"] == split_e["unit_12"]
+    assert split_e["two_u2"][0] == 0 and A.cyclo_is_zero(split_e["two_u2"][1])
+    split_L = A.one_loop_photon_split(L0, 10)
+    assert split_L["ten_chi"] == split_L["unit_12"]
+    assert split_L["two_u2"][0] == 0 and A.cyclo_is_zero(split_L["two_u2"][1])
+    assert split_L["cartan_signed"] is None
+
+    r0, y0 = split_e["unit_12"]
+    assert r0 == 0
+    for key, fac in (("cartan_signed", Fraction(-1, 144)),
+                     ("cartan_magnitude", Fraction(1, 144)),
+                     ("cartan_unhalved_magnitude", Fraction(1, 36)),
+                     ("cartan_over_hQ2", Fraction(1, 192)),
+                     ("cartan_over_sum_w2", Fraction(1, 28))):
+        rk, yk = split_e[key]
+        assert rk == 0
+        assert yk == A.cyclo_scale(y0, fac)
+        assert not A.cyclo_is_zero(A.cyclo_add(A.cyclo_scale(yk, DAY), A.cyclo_scale(A.cyclo_zeta_power(0), -1)))
+
+
+def test_one_loop_by_corner_separation_generates_the_golden_factor() -> None:
+    """(Run 2764) On e, every 1-corner intermediate root chi_j - chi_i lies in one of two 5-root orbits of A_4 = V_5:
+    nearest-neighbour chronons (step_1, d = +-1 mod 5) or next-nearest-neighbour (step_2, d = +-2 mod 5). Their exact
+    Q(zeta_60) contributions are equal (half of y each) and sum to y of one_loop_modem."""
+    e0 = A.lines()["e"][0]
+    _, y0 = A.one_loop_modem(e0, DAY, A.theta_turn)
+    sep = A.one_loop_by_corner_separation(e0, DAY)
+    assert sep["step_1"] == sep["step_2"] == A.cyclo_scale(y0, Fraction(1, 2))
+    assert A.cyclo_add(sep["step_1"], sep["step_2"]) == y0
+    assert A.golden_sine_decomposition(A.cyclo_scale(y0, DAY)) == (
+        Fraction(0), Fraction(0), Fraction(-14, 3), Fraction(22, 3))
+
+
+def test_turn_normalization_and_wards_identity_at_one_loop() -> None:
+    """(Run 2764) Exact decomposition of one_loop_modem into J and Q numerators, tree denominators, and corner
+    partitions: sJ[0] = (-1/10) sQ[0] (scaling yJ[2] by -10 relative to sQ[0]), yQ[2] = 0 on both e and L(-1),
+    sQ[2]/sQ[0] != R^(2)/R^(0) (intermediate neutral ring roots drop ticks from A_Q^(2)), and yJ[2] splits exactly
+    into -1/4 external legs + 5/4 vertex on e."""
+    e0, L0 = A.lines()["e"][0], A.lines()["L"][0]
+    d_e = A.one_loop_turn_and_ward_split(e0, DAY)
+    assert d_e["sQ0"] == -DAY and d_e["sJ0"] == Fraction(DAY, 10)
+    assert d_e["tree_ratio"] == Fraction(-1, 10)
+    assert A.cyclo_is_zero(d_e["yQ2"])
+    assert d_e["r"] == 0
+    assert d_e["sQ2"] / d_e["sQ0"] != d_e["return_ratio"]
+    assert d_e["yJ_external"] == A.cyclo_scale(d_e["yJ2"], Fraction(-1, 4))
+    assert d_e["yJ_vertex"] == A.cyclo_scale(d_e["yJ2"], Fraction(5, 4))
+    assert A.cyclo_add(d_e["yJ_external"], d_e["yJ_vertex"]) == d_e["yJ2"]
+    assert d_e["yJ_over_sJ0"] == A.cyclo_scale(d_e["yJ_over_neg_sQ0"], 10)
+    assert A.golden_sine_decomposition(A.cyclo_scale(d_e["yJ_over_neg_sQ0"], DAY)) == (
+        Fraction(0), Fraction(0), Fraction(-7, 15), Fraction(11, 15))
+
+    d_L = A.one_loop_turn_and_ward_split(L0, 10)
+    assert A.cyclo_is_zero(d_L["yQ2"])
+    assert d_L["sQ2"] / d_L["sQ0"] != d_L["return_ratio"]
+
+
+def test_modem_read_out_variants_at_one_loop() -> None:
+    """(Run 2764) Placement and integration-window variants of insertion_modem on e: X_bar S (after_tick) differs from
+    S X_bar (before_tick) because of the corner on the insertion's own tick, giving -(2/3)(9 phi + 2) sqrt(3 - phi);
+    integrating over the return period p = 5 or DAY = 30 kills all turning modes (y = 0); symmetric placement
+    u in [-1/2, 1/2] gives (2/15)(51 phi - 26) sqrt(3 - phi), still in Q(phi) sqrt(3 - phi) and not 1/(2 pi)."""
+    e0 = A.lines()["e"][0]
+    v = A.one_loop_modem_variants(e0, DAY)
+    assert v["before_tick"] == A.one_loop_modem(e0, DAY, A.theta_turn)
+    assert A.golden_sine_decomposition(A.cyclo_scale(v["after_tick"][1], DAY)) == (
+        Fraction(0), Fraction(0), Fraction(-4, 3), Fraction(-6))
+    assert v["period_average"] == (Fraction(0), A.cyclo_scale(A.cyclo_zeta_power(0), 0))
+    assert v["day_average"] == v["period_average"]
+    r_sym, y_sym = v["symmetric_tick"]
+    assert r_sym == 0
+    assert A.golden_sine_decomposition(A.cyclo_scale(y_sym, DAY)) == (
+        Fraction(0), Fraction(0), Fraction(-52, 15), Fraction(34, 5))
+
+
+def test_no_candidate_choice_gives_schwingers_one() -> None:
+    """(Run 2764) Across all photon-weight, tree-normalization, read-out-placement, and coupling-reading candidates, none
+    yields Schwinger's 1/(2 pi) on e."""
+    e0 = A.lines()["e"][0]
+    cands = A.one_loop_candidate_coefficients(e0, DAY)
+    assert len(cands) >= 10
+    for name, coeff in cands.items():
+        assert not math.isclose(coeff.real, 1.0, rel_tol=10 ** -6) and abs(coeff.real - 1.0) > 10 ** -3, (name, coeff)
+
+
 # ---------------------------------------------------------------------------------------------------- the targets
 
 def _petermann() -> float:
@@ -347,9 +441,11 @@ def _a_mu_reason() -> str:
 
 
 def _one_loop_reason() -> str:
-    return (f"the one-loop coefficient through the modem's read-out is "
-            f"{A.one_loop_modem_value(A.lines()['e'][0], DAY, A.theta_turn).real * alphabet.turn():.4f}/(2 pi), "
-            f"on the discrete day 8/5 = {float(Fraction(8, 5)) * alphabet.turn():.2f}/(2 pi)")
+    return (f"the modem's read-out gives "
+            f"{A.one_loop_modem_value(A.lines()['e'][0], DAY, A.theta_turn).real * alphabet.turn():.4f}/(2 pi) "
+            f"= (2/3)(11 phi - 7) sqrt(3 - phi)/(2 pi) (discrete day 8/5 = {float(Fraction(8, 5)) * alphabet.turn():.2f}/(2 pi)): "
+            f"factor -10 from sJ[0] = (-1/10) sQ[0] times V_5 chronon-loop factor (11 phi - 7) sqrt(3 - phi)/15 = 0.8463; "
+            f"no photon weight, read-out placement, or coupling reading gives 1")
 
 
 @expected_failure(_one_loop_reason)

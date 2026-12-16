@@ -1,0 +1,147 @@
+% Answers: the open problems of physics, as the list of unsolved problems in physics states them, each with what the framework answers today. A companion to the four levels, beside the questions. Source, edit by hand. Build: tectonic answers.tex
+% Sources: a working note of the archive (not in this repository) (C-01 to C-28), a working note of the archive (not in this repository) (d), the article's section "What is added to the mathematics, and where it could be wrong", and the records marked.
+% The established result of each objection in registry/established.json is named in a comment beside its answer.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlength{\parskip}{0.26em}\setlength{\parindent}{0pt}
+\emergencystretch=3em
+\definecolor{markc}{RGB}{90,90,90}
+\newcommand{\mk}[1]{{\color{markc}\textsf{\scriptsize[#1]}}}
+\setlist{itemsep=0.1em,topsep=0.2em}
+\makeatletter\g@addto@macro\normalsize{\setlength\abovedisplayskip{7pt plus 2pt minus 3pt}\setlength\belowdisplayskip{7pt plus 2pt minus 3pt}\setlength\abovedisplayshortskip{2pt plus 2pt}\setlength\belowdisplayshortskip{5pt plus 2pt minus 2pt}}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.4ex \@plus -.6ex \@minus -.2ex}{1.2ex \@plus .2ex}{\normalfont\Large\bfseries}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.6ex \@plus .6ex \@minus .2ex}{-1em}{\normalfont\normalsize\bfseries}}\makeatother
+\title{Answers\\[0.3em]\large The open problems of fundamental physics, and what the Exceptional Universe answers today}
+\author{Thomas Misera\\[0.2em]
+  \small Independent researcher\\
+  \small\href{mailto:physics@misera.org}{physics@misera.org}\\
+  \small\url{https://github.com/modemuser/physics}}
+% The version: written by CI from the git tag (paper/version.tex, not tracked); "draft" in a local build.
+\input{levels}
+\IfFileExists{version.tex}{\input{version.tex}}{\newcommand{\paperversion}{draft}}
+\date{Unreviewed work in progress, version \paperversion, \today}
+\begin{document}
+\maketitle
+\levels{answers}
+\vspace{-1.6em}
+
+\begin{quote}\small
+The open problems below are those of the list of unsolved problems in physics \cite{wikiunsolved2026}, kept where a theory of the foundations should speak: what the world is made of, its constants, its spacetime and its start. Problems of fluids, turbulence, matter in bulk, plasma, living matter and machines are left out here; they belong to layers of description built on the foundations (solid, liquid, gas, plasma), and come back as those layers are reached. Each answer begins with its state: \emph{answered} (the published or measured value is reached), \emph{in part}, \emph{not yet} (the framework has something to say, not yet a number), or \emph{open} (nothing yet). An answer is only as strong as its marks; a question the framework cannot yet answer is listed all the same.
+\end{quote}
+
+\section*{The framework as a whole}
+
+\paragraph{Is there one framework for all of physics?} In part. One structure, $E_8$ with its ticks, read through the modem into spacetime at $E_{12}$, carries the particles, the forces and gravity in one package whose tests are the laws; what it reaches and misses is counted on the progress map, not claimed here.
+
+\paragraph{Can the dimensionless constants be derived, and how few must be put in?} In part. The weak mixing angle at full symmetry is $\sin^2\theta_W = 3/8$ \mk{L CRY-010}; the fine-structure constant, the couplings at the matching scale and the ratio of gravity to the other forces are counts read at one point of the modem, whose place is itself a put-in \mk{P}. The masses of the particles are not yet derived \mk{O}.
+
+\section*{Gravity, spacetime and time}
+
+\paragraph{Can quantum theory and general relativity be one theory?} Not yet. Both are readings of one structure, the quantum side inside the modem and the smooth side outside it, and the Schwarzschild form appears from counts \mk{L CRY-739}; one theory that runs from a quantum pair to a curved orbit in a single computation is not yet shown \mk{O}.
+
+\paragraph{Do black holes lose information?} Not yet. The clock stops only in the limit where no tick is empty \mk{L CRY-739}, and counts are never negative, so the object has no inside \mk{L CRY-1593}: nothing falls past a surface to be lost. How what falls in is given back, and at what rate, is open \mk{O}.
+
+\paragraph{Can singularities be naked, and can time loop back?} Not yet. Counts only add, so no path returns to an earlier tick; a theorem that closes this for every configuration is not yet written \mk{O}.
+
+\paragraph{Is the world holographic?} Not yet. The machine's frames are read on a screen of one dimension less, which is the shape of the holographic principle; a number that tests it, such as the entropy of a horizon, is not yet derived \mk{O}.
+
+\paragraph{Is spacetime discrete, and how does it emerge?} In part. Spacetime is not put in: it is the complement of $E_8$ in $E_{12}$, of signature $(3,1)$, and a step of the walk is one link; a frame number counts places, not frequencies \mk{C CRY-831}. That the three directions of space are observed, not chosen, is stated, not derived.
+
+\paragraph{What is time?} In part. The tick count is the observer's time; proper time is links forward less links back, the direction along which a body has mass. The two agree with special relativity on the walk; why the ticks run is not asked by the framework.
+
+\section*{Quantum fields}
+
+\paragraph{Does Yang--Mills theory have a mass gap?} Open \mk{O}.
+
+\paragraph{Can an interacting quantum field theory in four dimensions be built exactly?} Not yet. The walk on the links is an exact, finite and local construction; whether its long-distance limit is an interacting theory is not shown \mk{O}.
+
+\section*{Cosmology}
+
+\paragraph{Was there inflation, and what drove it?} Not yet. The first cascade of the stack is the candidate; the number of e-folds, the tilt $n_s$ and the ratio $r$ are targets not yet reached \mk{O}.
+
+\paragraph{Why are dark energy and dark matter of the same order today?} Open \mk{O}.
+
+\paragraph{Why is the sky so even?} Not yet. Every place begins from the same frame, so evenness is the starting state, not something to be explained afterwards; the size of the departures from it is not yet derived \mk{O}.
+
+\paragraph{How will the universe end?} Not yet. If the energy of one place is constant, dark energy is a cosmological constant with $w = -1$, and the end is a cold, ever faster expansion, not a rip or a crunch; the value of that energy is a target not yet reached \mk{O}.
+
+\paragraph{Is the universe infinite, and what is its shape?} Open \mk{O}.
+
+\paragraph{Why is there more matter than antimatter?} Not yet. The three thirds of a tick come in one fixed order, which gives the machine a hand; the baryon-to-photon ratio $\eta \approx 6\times10^{-10}$ is a target not yet reached \mk{O}.
+
+\paragraph{Is the universe the same in every direction on the largest scales?} Open \mk{O}.
+
+\paragraph{What is dark matter?} Open \mk{O}. A framework with no new particles must answer it from what is already there; the candidates are under test.
+
+\paragraph{What is dark energy?} Not yet. The energy of a place, not of the modes of a field: see the next section.
+
+\paragraph{Are there more than four dimensions?} In part. Yes, in a definite way: the eight of $E_8$ carry the particles and the three of the complement beyond $E_9$ carry space, with time from the ticks. They are not curled up small; they are the inside of every particle. No experiment that tells this apart is yet stated \mk{O}.
+
+\paragraph{Why do the near and far measures of the Hubble rate disagree?} Open \mk{O}.
+
+\section*{Particles and forces}
+
+\paragraph{Why is the vacuum energy not enormous?} Not yet. The energy of empty space is counted on places, not summed over the modes of a field, so the sum that gives the famous mismatch of $10^{120}$ is never formed; the measured value is a target not yet reached \mk{O}.
+
+\paragraph{Why is gravity so weak?} In part. The ratio of gravity to electromagnetism at the matching scale is a count, $\alpha_G = 2^{-127}\alpha$, read where the couplings are read \mk{P}; why the modem reads the couplings at that point is a put-in.
+
+\paragraph{Are there magnetic monopoles?} Open \mk{O}.
+
+\paragraph{Why do bottle and beam give different neutron lifetimes?} Open \mk{O}.
+
+\paragraph{Does the proton decay, and where is its spin?} Open \mk{O}.
+
+\paragraph{Are the forces one force?} In part. $E_8$ contains the Standard Model's group with a second $SU(5)$ beside it, and the weak mixing angle at full symmetry is $3/8$ \mk{L CRY-010}, the value of grand unification. The scale of the second group's bosons is a guide, not forced; with it the electroweak $\rho$ parameter comes out $1 + 1/3600$, within $0.2\sigma$ of its measured value \mk{C CRY-NEW-547}.
+
+\paragraph{Is there supersymmetry?} Not yet. The framework has no superpartners; this is a prediction that the searches keep confirming, not yet a test of ours \mk{O}.
+
+\paragraph{Why are quarks confined, and what is the vacuum of the strong force?} Open \mk{O}.
+
+\paragraph{Why three generations?} In part. $E_8$ holds four sixteens of one hand; a turn of the diagram carries three of them round and keeps the fourth apart \mk{L CRY-809}. That the fourth is not a fourth generation is not yet shown \mk{O}.
+
+\paragraph{What are the masses of the quarks and leptons?} Not yet. The lepton phase $2/9$ is the share of one family step, $\tfrac13\cdot\tfrac23$ \mk{L CRY-708}; the masses themselves are not yet derived \mk{O}.
+
+\paragraph{What are the neutrino masses, and are neutrinos their own antiparticles?} In part. The ring roots of $E_8$ give the neutrinos a seesaw \mk{C CRY-NEW-47}, which makes them Majorana particles; their absolute masses, their order and their CP phase are not yet derived \mk{O}.
+
+\paragraph{Why do reactor and gallium experiments see fewer neutrinos than expected?} Open \mk{O}.
+
+\paragraph{Why does the strong force respect CP?} Open \mk{O}.
+
+\paragraph{Why does the muon's magnetic moment differ from theory?} Open \mk{O}. The electron's first correction, Schwinger's $\alpha/2\pi$, is the first target.
+
+\paragraph{Which exotic hadrons exist; do glueballs exist?} Open \mk{O}.
+
+\paragraph{Why is Koide's ratio exactly $2/3$?} In part. With the phase $2/9$ as a family step \mk{L CRY-708}, the ratio follows in Brannen's form \cite{brannen2006}; that the masses take that form is put in \mk{P}.
+
+\paragraph{Does strange matter exist?} Open \mk{O}.
+
+\section*{Nuclei}
+
+\paragraph{What is the nuclear force, and what holds the nucleus together?} Not yet. Nuclei are how the holons of $E_8$ connect; the binding energies of the measured table are targets, reached in part \mk{O}.
+
+\paragraph{Where do the elements come from, and why is there too little lithium?} Not yet. Big-bang nucleosynthesis is a target: the helium share $Y_p$ and the deuterium ratio are not yet reached \mk{O}.
+
+\paragraph{What is the heaviest element?} Open \mk{O}.
+
+\section*{Foundations}
+
+\paragraph{What is a measurement?} In part. A reading is where two chronons meet; one chronon alone is only turned and leaves no mark. With the reading law put in at the detector's meeting, $E(a,b) = -a\cdot b$ and Bell's $S = 2\sqrt2$ hold for every flight, with no signalling \mk{C CRY-2037}; the law at the meeting is an input, not derived \mk{P}.
+
+\paragraph{Why does time have a direction, and why did the world start in order?} In part. Counts only add, so the arrow is the direction in which they grow \mk{L CRY-1593}; the start is a single frame, the most ordered state there is. How the thermodynamic arrow follows from the counting one is not yet shown \mk{O}.
+
+\paragraph{Is there non-locality beyond entanglement?} Not yet. With one $i$ shared by all walkers, the published test of real against complex quantum theory comes out at $6\sqrt2$ \mk{C CRY-854}, as measured; nothing beyond quantum theory's own correlations is found.
+
+\section*{Kept for later layers}
+
+\paragraph{What the foundations do not answer yet, but will be asked.} High-temperature superconductivity, glasses, the fractional quantum Hall states, superfluid helium's critical exponent and the other problems of matter in bulk; turbulence; the confinement of a fusion plasma; the problems of quantum computation; the problems of life. Each needs a layer of description (solid, liquid, gas, plasma) built on the foundations first; when a layer stands, its problems come onto this page.
+
+{\small\itshape Marks: \mk{L} proven in Lean, \mk{C} computed exactly, \mk{D} computed in digits, \mk{H} by hand, \mk{P} put in, \mk{O} open, each with its record.\par}
+
+\bibliographystyle{unsrturl}
+\bibliography{refs}
+\end{document}

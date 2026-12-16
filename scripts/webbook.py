@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The web book: paper/note.tex -> note.html, paper/letter.tex -> letter.html, paper/article.tex -> article.html and paper/book.tex (with its \\input files under paper/book/) -> book.html,
-and paper/questions.tex -> questions.html when it exists. Citations: pandoc --citeproc on paper/refs.bib,
+and paper/questions.tex -> questions.html, paper/answers.tex -> answers.html when they exist. Citations: pandoc --citeproc on paper/refs.bib,
 numbered in order of first citation, the references at the end of each page
 (read only on the .tex; the pages are generated, never edit by hand). Uses pandoc with
 scripts/webbook.lua, the CSS below, and scripts/webbook_live.json (figure
@@ -68,7 +68,7 @@ def nav(page, out_name):
     vf = os.path.join(root, 'paper', 'version.tex')
     ver = re.search(r'\\paperversion\}\{([^}]*)\}', open(vf).read()).group(1) if os.path.exists(vf) else None
     pdf_action = ''
-    if page in ('note', 'letter', 'article', 'book', 'questions'):
+    if page in ('note', 'letter', 'article', 'book', 'questions', 'answers'):
         label = page[:1].upper() + page[1:]
         plain_pdf = f'paper/{page}.pdf'
         named_pdf = f'paper/Exceptional-Universe-{label}-{ver}.pdf' if ver else None
@@ -109,16 +109,16 @@ def _levels_emph_from_tex() -> tuple[str, str]:
     """Read the two level-summary sentences directly from paper/levels.tex (never duplicated here)."""
     raw = open(f"{root}/paper/levels.tex", encoding="utf-8").read()
     found = re.findall(r"\\emph\{([^{}]+)\}", raw)
-    if len(found) < 2:
-        raise ValueError("paper/levels.tex missing the two \\emph{...} level summaries")
-    return found[0].strip(), found[1].strip()
+    if len(found) < 3:
+        raise ValueError("paper/levels.tex missing the three \\emph{...} level summaries")
+    return found[0].strip(), found[1].strip(), found[2].strip()
 
 
 def levels_line(m):
     """paper/levels.tex's note under each title, without duplicating Read's subnav."""
     now = m.group(1)
-    q_note, main_note = _levels_emph_from_tex()
-    note = q_note if now == 'questions' else main_note
+    q_note, a_note, main_note = _levels_emph_from_tex()
+    note = q_note if now == 'questions' else a_note if now == 'answers' else main_note
     return '\\begin{center}\\emph{' + note + '}\\end{center}'
 
 CONTACT = 'physics@misera.org'   # the public contact address (plain in the PDFs; put together in the browser on the pages)
@@ -253,7 +253,7 @@ $body$
     # metadata for the Lua filter
     open(d + '/meta.yaml', 'w').write('---\nwblive:\n' + ''.join(f'  {k}: "{v}"\n' for k, v in live.items()) + '---\n')
     cmd = ['pandoc', '-f', 'markdown' if md else READ_LATEX, '-t', 'html5', '--math-method=mathjax', '--template', d + '/tpl.html', '--metadata-file', d + '/meta.yaml',
-           '-M', 'wbkind=' + ('essay' if md else 'book' if page == 'book' else 'questions' if page == 'questions' else 'paper'),
+           '-M', 'wbkind=' + ('essay' if md else 'book' if page == 'book' else 'questions' if page in ('questions', 'answers') else 'paper'),
            '--lua-filter', root + '/scripts/webbook.lua',
            '--citeproc', '--bibliography', root + '/paper/refs.bib', '--csl', d + '/numeric.csl',
            '-M', 'reference-section-title=References', '-M', 'link-citations=true', '--wrap=none', '-o', f'{SITE}/{out_name}', inp]
@@ -491,7 +491,7 @@ def apply_chapter_keys(t):
     return t
 
 def ensure_svgs():
-    for t in ('note.tex', 'letter.tex', 'article.tex', 'questions.tex'):
+    for t in ('note.tex', 'letter.tex', 'article.tex', 'questions.tex', 'answers.tex'):
         if not os.path.exists(f'{root}/paper/{t}'): continue
         for f in re.findall(r'\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}', open(f'{root}/paper/{t}').read()):
             svg = f'{root}/paper/' + re.sub(r'\.pdf$', '.svg', f)
@@ -675,8 +675,10 @@ if __name__ == '__main__':
         n_ill, n_all = illustrate('article-illustrated.html', 'article-illustrated.html')
     if os.path.exists(root + '/paper/book.tex'): build('book.tex', 'book.html', 'book', f'{site_common.SITE_TITLE}: the book')
     if os.path.exists(root + '/paper/questions.tex'): build('questions.tex', 'questions.html', 'questions', sw('wb.title_questions', title=site_common.SITE_TITLE))
+    if os.path.exists(root + '/paper/answers.tex'): build('answers.tex', 'answers.html', 'answers', f'{site_common.SITE_TITLE}: answers')
     if os.path.exists(root + '/METHOD.md'): build('METHOD.md', 'method.html', 'method', f'Method — {site_common.SITE_TITLE}')
     if os.path.exists(root + '/HOW-IT-WAS-MADE.md'): build('HOW-IT-WAS-MADE.md', 'how-it-was-made.html', 'made', sw('wb.title_made', title=site_common.SITE_TITLE))
     print('wrote site/: note.html, letter.html, article.html' + (f', article-illustrated.html ({n_ill} of {n_all} beats on the stage)' if HOLO else '') + (', book.html' if os.path.exists(root + '/paper/book.tex') else '')
           + (', questions.html' if os.path.exists(root + '/paper/questions.tex') else '')
+          + (', answers.html' if os.path.exists(root + '/paper/answers.tex') else '')
           + (', method.html' if os.path.exists(root + '/METHOD.md') else ''))

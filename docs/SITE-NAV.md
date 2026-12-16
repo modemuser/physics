@@ -17,7 +17,7 @@ One structure for the whole site, so menus never shift between pages.
 | Bar | Section line |
 |---|---|
 | `⌂ physics` | homepage (no section line) |
-| `Read` | `Note · Letter · Article · Book · Questions` |
+| `Read` | `Note · Letter · Article · Book · Questions · Answers` |
 | `Method` | `Method · Feynman diagrams · How it was made · Progress · Proofs` |
 | `See` | `Holodeck · Two stars` |
 | `Sheets` | `Overview · Unskewed · A3 sheets · Big sheet` |

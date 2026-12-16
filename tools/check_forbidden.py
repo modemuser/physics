@@ -91,8 +91,8 @@ ALLOW_PHRASES_RE = re.compile(
 )
 BYLINE_FILES = {
     "spine/_front.md", "spine.html", "paper/spine.tex",
-    "paper/note.tex", "paper/letter.tex", "paper/article.tex", "paper/book.tex", "paper/questions.tex",
-    "note.html", "letter.html", "article.html", "article-illustrated.html", "book.html", "questions.html",
+    "paper/note.tex", "paper/letter.tex", "paper/article.tex", "paper/book.tex", "paper/questions.tex", "paper/answers.tex",
+    "note.html", "letter.html", "article.html", "article-illustrated.html", "book.html", "questions.html", "answers.html",
     "index.html",   # the site's front page: a copy of note.html (tools/build_site.sh)
     "LICENSE", "LICENSE-text", "NOTICE",
     "HOW-IT-WAS-MADE.md", "how-it-was-made.html",   # the story of how it was made, signed
@@ -101,7 +101,7 @@ BYLINE_FILES = {
 THANKS_FILES = {
     "paper/note.tex", "paper/letter.tex", "paper/article.tex", "paper/book.tex", "paper/book/front.tex",
     "note.html", "letter.html", "article.html", "article-illustrated.html", "book.html", "index.html",
-    "paper/questions.tex", "questions.html",
+    "paper/questions.tex", "paper/answers.tex", "questions.html", "answers.html",
     "spine/_front.md", "spine.html", "paper/spine.tex",
 }
 # Must be ignored (and never tracked): the companion, the migration program, the local entry point, the build
@@ -160,7 +160,7 @@ def _site_visible_text(srel: str, raw: str) -> str:
     return " ".join(txt.split())
 SITE_ARCHIVE_FILES = {
     "note.html", "letter.html", "article.html", "article-illustrated.html",
-    "book.html", "questions.html", "how-it-was-made.html", "README.md",
+    "book.html", "questions.html", "answers.html", "how-it-was-made.html", "README.md",
     "crystal.html", "crystal-old.html",
 }
 

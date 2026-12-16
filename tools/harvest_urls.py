@@ -54,6 +54,7 @@ LIVE_PAGES = (
     "article.html",
     "book.html",
     "questions.html",
+    "answers.html",
     "how-it-was-made.html",
     "one-map.html",
     "crystal.html",

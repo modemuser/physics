@@ -33,6 +33,7 @@ SAMPLE_PAGES: tuple[str, ...] = (
     "article.html",
     "book.html",
     "questions.html",
+    "answers.html",
     "method.html",
     "status/index.html",
     "status/iaea.html",

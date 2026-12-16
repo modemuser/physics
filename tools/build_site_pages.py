@@ -1018,7 +1018,7 @@ def build_paper_index_fallback(root: str, site_dir: str) -> None:
     # CI's job papers writes a bare listing (no menu) as paper/index.html; it is replaced here by the site's page,
     # which lists the same named PDFs, so every page of the site carries the one menu.
     ver = site_version(root)
-    levels = [("note", "Note"), ("letter", "Letter"), ("article", "Article"), ("book", "Book"), ("questions", "Questions")]
+    levels = [("note", "Note"), ("letter", "Letter"), ("article", "Article"), ("book", "Book"), ("questions", "Questions"), ("answers", "Answers")]
     rows = []
     for slug, label in levels:
         pdf_plain = f"{slug}.pdf"

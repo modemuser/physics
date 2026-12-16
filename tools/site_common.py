@@ -1532,6 +1532,7 @@ SITE_SECTIONS = (
         ("article", "Article", "article.html"),
         ("book", "Book", "book.html"),
         ("questions", "Questions", "questions.html"),
+        ("answers", "Answers", "answers.html"),
     )),
     ("method", "Method", "method.html", (
         ("method", "Method", "method.html"),
@@ -1581,7 +1582,7 @@ _SECTION_RULES = (
     ("paper/", "read"), ("s/", "read"),
     ("index.html", "home"),
     ("note.html", "read"), ("letter.html", "read"), ("article.html", "read"), ("article-illustrated.html", "read"),
-    ("book.html", "read"), ("questions.html", "read"),
+    ("book.html", "read"), ("questions.html", "read"), ("answers.html", "read"),
     ("method.html", "method"), ("how-it-was-made.html", "method"), ("feynman.html", "method"),
     ("two_stars.html", "see"),
     ("one-map.html", "method"), ("crystal.html", "method"), ("crystal-old.html", "method"),

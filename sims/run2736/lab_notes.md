@@ -128,3 +128,12 @@ dictionary's proton is at the first generation's place. test_the_proton_has_one_
 - Generations, reading A: which three of the four places are e, mu, tau follows the tick's order from k0, itself a
   put-in.
 - 'light' as the machine's word stays; renaming it ('null', the form's word) touches about 35 modules and tests.
+- The rename (step 4) is NOT applied in the shared checkout: it rewrites lines in physics/cheatsheet.py (two
+  fn: references to modem.dictionary, one to labels.STOREYS), tests/test_cheatsheet.py and tests/test_three_sides.py
+  (each imports labels), files the three-sides agent edits now and this run may not touch. The rename is a tested
+  script instead (git mv and rewrites of 55 files): labels.py -> dictionary.py, modem/dictionary.py ->
+  modem/translation.py, and also spacetime/dictionary.py -> spacetime/modem_links.py (with
+  tests/spacetime/test_dictionary.py -> test_modem_links.py: that test file tests spacetime's module, not the modem's,
+  and a third module called dictionary would keep test_one_module_is_the_dictionary red). Run on a scratch worktree of
+  this run's commit: test_dictionary 75 ok, 9 expected failures (test_one_module_is_the_dictionary turns green, its
+  mark removed by the script); test_sides, test_procedure, test_one_text, test_cheatsheet, test_numbers green.

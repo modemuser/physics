@@ -1399,18 +1399,44 @@ global.Response = class { constructor(buf) { this.buf = buf; } async text() { re
         )
 
 
+START_CHOICES = (   # (site word of the label, target): the note first, then the tables, then the longer forms (17 Dec)
+    ("home.start_note", "note.html"),
+    ("home.start_tables", "sheets/index.html"),
+    ("home.start_longer", None),   # a label over three links: START_LONGER
+)
+START_LONGER = (("home.start_letter", "letter.html"), ("home.start_article", "article.html"),
+                ("home.start_book", "book.html"))
+
+
 def check_start_here_card(site_dir: str) -> None:
-    """Batch 18 (D.1): front page carries a newcomer card pointing to book.html#the-theories-on-one-map."""
+    """Target (the owner, 17 Dec: "this where to start sends you to the book, which is not a good place to start ...
+    Should probably get a choice. Here is the note. Or longer forms if you prefer. Or maybe the tables"): the front
+    page's newcomer card offers three choices in this order, each label a site word: the note (the modem first, a
+    few minutes), the tables (sheets/index.html, with the measured comparisons), the longer forms (the letter, the
+    article, the book, each with its length). It no longer sends a newcomer into the book first."""
+    from site_words import sw
     idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
     assert 'id="start-here"' in idx_txt, "index.html missing newcomer card id='start-here'"
-    start_sec = idx_txt.split('id="start-here"', 1)[1].split("</section>", 1)[0]
-    assert (
-        'href="book/the-theories-on-one-map.html#the-theories-on-one-map"' in start_sec
-        or 'href="book.html#the-theories-on-one-map"' in start_sec
-    ), "newcomer card missing link to book/the-theories-on-one-map.html#the-theories-on-one-map or book.html#the-theories-on-one-map"
     assert idx_txt.index('id="start-here"') < idx_txt.index('id="where-it-stands"'), (
         "newcomer card should appear before Where it stands"
     )
+    start_sec = idx_txt.split('id="start-here"', 1)[1].split("</section>", 1)[0]
+    assert "the-theories-on-one-map" not in start_sec, "the newcomer card still sends a newcomer into the book first"
+    items = re.findall(r"<p\b[^>]*class=['\"]start-choice['\"][^>]*>(.*?)</p>", start_sec, re.S)
+    assert len(items) == len(START_CHOICES), f"expected {len(START_CHOICES)} choices, found {len(items)}"
+    for item, (word, target) in zip(items, START_CHOICES):
+        first = re.search(r"<(a href=['\"]([^'\"]+)['\"]|strong)[^>]*>(.*?)</(?:a|strong)>", item, re.S)
+        assert first, f"choice {word!r} has no label"
+        assert first.group(2) == target, (word, first.group(2), target)
+        assert html.unescape(re.sub(r"<[^>]+>", "", first.group(3))).strip() == sw(word), (word, first.group(3))
+    assert "status/index.html" in items[1], "the tables choice should also lead to the measured comparisons"
+    longer = items[2]
+    for word, target in START_LONGER:
+        m = re.search(rf"<a href=['\"]{re.escape(target)}['\"][^>]*>{re.escape(html.escape(sw(word)))}</a>"
+                      r"\s*\(<span class=['\"]start-length['\"]>([^<]+)</span>\)", longer)
+        assert m, f"the longer forms lack {word} -> {target} with its length"
+        assert re.search(r"\d", m.group(1)), (word, m.group(1))
+    assert re.search(r"<span class=['\"]start-length['\"]>[^<]*\d", items[0]), "the note's choice lacks its length"
     book_txt = open(os.path.join(site_dir, "book.html"), encoding="utf-8").read()
     assert 'id="the-theories-on-one-map"' in book_txt, "book.html missing #the-theories-on-one-map anchor"
 

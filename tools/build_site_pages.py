@@ -41,6 +41,7 @@ from site_common import (  # noqa: E402
     site_head_scripts,
     site_nav,
     site_version,
+    tex_text,
     theme_toggle_script,
 )
 
@@ -338,21 +339,20 @@ def render_shell(title: str, active: str, body: str, prefix: str = "", narrow: b
 
 
 def _tex_prose_to_html(tex: str) -> str:
-    """Convert inline TeX ($...$, \\emph{...}, --, \\,) to HTML with \\(...\\) for MathJax."""
+    """Convert inline TeX ($...$, \\emph{...}, and the text marks site_common.tex_text knows) to HTML with \\(...\\)
+    for MathJax."""
     txt = " ".join(tex.split())
     txt = re.sub(r"\\emph\{([^{}]*)\}", r"<em>\1</em>", txt)
     out: list[str] = []
     pos = 0
-    for m in re.finditer(r"\$([^$]+)\$", txt):
+    for m in re.finditer(r"(?<!\\)\$([^$]+?)(?<!\\)\$", txt):
         if m.start() > pos:
-            seg = txt[pos:m.start()].replace("---", "—").replace("--", "–").replace(r"\,", " ")
-            out.append(html.escape(seg))
+            out.append(html.escape(tex_text(txt[pos:m.start()])))
         inner = m.group(1)
         out.append(f"\\({html.escape(inner)}\\)")
         pos = m.end()
     if pos < len(txt):
-        seg = txt[pos:].replace("---", "—").replace("--", "–").replace(r"\,", " ")
-        out.append(html.escape(seg))
+        out.append(html.escape(tex_text(txt[pos:])))
     return "".join(out).replace("&lt;em&gt;", "<em>").replace("&lt;/em&gt;", "</em>")
 
 
@@ -805,6 +805,34 @@ def _render_card(card: dict) -> str:
     )
 
 
+WORDS_A_MINUTE = 200   # a reader's pace through technical prose, for the start card's lengths (a layout number)
+
+
+def _tex_words(root: str, rel: str, seen: set[str]) -> int:
+    """The words a reader meets in paper/<rel>.tex and every file it \\inputs (comments dropped, a formula one word)."""
+    p = os.path.join(root, "paper", rel if rel.endswith(".tex") else rel + ".tex")
+    if p in seen or not os.path.isfile(p):
+        return 0
+    seen.add(p)
+    t = "\n".join(re.sub(r"(?<!\\)%.*", "", ln) for ln in open(p, encoding="utf-8").read().splitlines())
+    n = sum(_tex_words(root, m.group(1), seen) for m in re.finditer(r"\\(?:input|include)\{([^}]+)\}", t))
+    t = re.sub(r"\\(?:input|include)\{[^}]+\}", " ", t)
+    t = re.sub(r"\$\$.*?\$\$|\\\[.*?\\\]|(?<!\\)\$[^$]*\$", " x ", t, flags=re.S)
+    t = re.sub(r"\\[A-Za-z]+\*?", " ", t)
+    return n + len(re.findall(r"[A-Za-z0-9][\w'’-]*", t))
+
+
+def reading_minutes(root: str, level: str) -> int:
+    """Minutes to read a level of the papers (note, letter, article, book), from its TeX at WORDS_A_MINUTE."""
+    return max(1, round(_tex_words(root, level, set()) / WORDS_A_MINUTE))
+
+
+def _start_length(minutes: int) -> str:
+    if minutes < 90:
+        return sw("home.start_minutes", n=max(5, 5 * round(minutes / 5)))
+    return sw("home.start_hours", n=round(minutes / 60))
+
+
 def build_index(root: str, site_dir: str) -> None:
     data = build_homepage_data(root, site_dir)
     counts = data["counts"]
@@ -861,6 +889,11 @@ def build_index(root: str, site_dir: str) -> None:
         for h, s in data["method_lines"]
     )
 
+    lengths = {lvl: reading_minutes(root, lvl) for lvl in ("note", "letter", "article", "book")}
+    longer_html = ", ".join(
+        f"<a href='{lvl}.html'>{sw_html('home.start_' + lvl)}</a> (<span class='start-length'>{_start_length(lengths[lvl])}</span>)"
+        for lvl in ("letter", "article", "book"))
+
     open_sub = sw("home.counts_open_sub", debts=counts["open_debts"], questions=counts["open_questions"], leads=counts["open_leads"])
     if counts["open_other"] > 0:
         open_sub += f", other {counts['open_other']}"
@@ -875,9 +908,12 @@ def build_index(root: str, site_dir: str) -> None:
 
 <section class="start-card" id="start-here">
   <p class="start-kicker">{sw_html('home.start_kicker')}</p>
-  <h2><a href="{book_href('the-theories-on-one-map')}">{sw_html('home.start_title')}</a></h2>
-  <p>{sw_html('home.start_desc')}</p>
-  <p class="links"><a href="{book_href('the-theories-on-one-map')}">{sw_html('home.start_link')}</a></p>
+  <h2>{sw_html('home.start_title')}</h2>
+  <div class="start-choices">
+    <p class="start-choice"><a href="note.html">{sw_html('home.start_note')}</a>: {sw_html('home.start_note_desc')} <span class='start-length'>{_start_length(lengths['note'])}</span>.</p>
+    <p class="start-choice"><a href="sheets/index.html">{sw_html('home.start_tables')}</a>: {sw_html('home.start_tables_desc')} <a href="status/index.html">{sw_html('home.start_tables_status')}</a>.</p>
+    <p class="start-choice"><strong>{sw_html('home.start_longer')}</strong>, {sw_html('home.start_longer_desc')} {longer_html}.</p>
+  </div>
 </section>
 
 {build_scoreboard.render_glances_section(data['scoreboard'])}

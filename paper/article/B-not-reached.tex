@@ -6,11 +6,11 @@
 % Counts when written: 394 in all, 388 single, 6 that ask a whole data set; and the 2 of test_marks, the text's own.
 \section{The targets not reached}\label{app:not-reached}
 
-Every target the package does not reach is a test that states the target and fails, marked as an expected failure with its reason (see \emph{What is put in and what is not reached}). The package has 394 of them: 388 single targets and six that ask a whole data set. They are listed below in the letter's groups, each with its target (the source first) and the package's present answer, which is the reason it is not reached. Under each target stands its test, as \emph{module}: \emph{function} under \texttt{physics.tests}. A row leaves this appendix when its test passes. Two targets of the text itself close the list.
+Every target the package does not reach is a test that states the target and fails, marked as an expected failure with its reason (see \emph{What is put in and what is not reached}). The package has \nTargetsTotal{} of them: \nTargetsSingle{} single targets and \nTargetsDataSetsWord{} that ask a whole data set. They are listed below in the letter's groups, each with its target (the source first) and the package's present answer, which is the reason it is not reached. Under each target stands its test, as \emph{module}: \emph{function} under \texttt{physics.tests}. A row leaves this appendix when its test passes. Two targets of the text itself close the list.
 
 {\small\setlength{\tabcolsep}{3pt}
 
-\subsection*{The quark and family masses (38)}
+\subsection*{The quark and family masses (\nGroupQuarkAndFamilyMasses)}
 The charged leptons are reached by the events table (see \emph{The masses}); every other route to the families' masses, and every route to the quarks', is here. The routes tried: the colour table, the events table at the quarks' own $|u|$, the family ladder, the modem's family splits, the wheel and the rolling triangle, the pairing of a family's two hands, with one hop for colour and with the quarks' running; the Higgs and the neutrinos from fused pairs; the neutrinos at their own pairs and the count of light neutrinos; the hadrons as composites of quark roots; and a uniform law for every mass.
 % regenerate: cd src/python && python -m physics.tests.observer.particles.test_colour_table; python -m physics.tests.observer.particles.test_koide_table; python -m physics.tests.observer.particles.test_family_ladder; python -m physics.tests.observer.particles.test_quark_angle; python -m physics.tests.modem.translation.test_families_from_the_side; python -m physics.tests.modem.translation.test_family_wheel; python -m physics.tests.observer.particles.test_rolling_triangle; python -m physics.tests.observer.particles.test_pdg_views; python -m physics.tests.observer.particles.test_neutrino_table; python -m physics.tests.observer.particles.test_hand_pairing; python -m physics.tests.observer.particles.test_quark_colour; python -m physics.tests.observer.particles.test_composites; python -m physics.tests.observer.particles.test_mass_law_guesses; python -m physics.tests.math.kind.test_particles
 \begin{longtable}{@{}>{\raggedright}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.50\linewidth}@{}}
@@ -56,7 +56,7 @@ PDG: the muon sits $\ln(m_\mu/m_e)/\ln\lambda_{12}$ ticks of $E_{12}$'s stretch 
 PDG: the rows within one per cent, the muon to electron mass ratio, the $W^\pm$ to $Z$ mass ratio and the $W^\pm$ and $Z$ masses from Fermi's constant, within the PDG's error. \newline {\scriptsize\texttt{particles.\allowbreak{}test\_\allowbreak{}pdg\_\allowbreak{}views}: \texttt{test\_\allowbreak{}target\_\allowbreak{}every\_\allowbreak{}row\_\allowbreak{}within\_\allowbreak{}one\_\allowbreak{}per\_\allowbreak{}cent\_\allowbreak{}is\_\allowbreak{}within\_\allowbreak{}the\_\allowbreak{}pdgs\_\allowbreak{}error}} & Within one per cent, not within the error: the muon to electron ratio $+452$ errors, $m_W/m_Z$ $-42$, $m_W$ from Fermi's constant $-89$, $m_Z$ $-65$. \\[0.3em]
 \end{longtable}
 
-\subsection*{The mixing (11)}
+\subsection*{The mixing (\nGroupMixing)}
 No law in the package yet sets a mixing angle: neither the single angles nor the full matrices of the quarks and of the neutrinos, from the package's own Dirac tables or from constructions that break their reflection; and no shape of the structure gives the ratio of the neutrino splittings.
 % regenerate: cd src/python && python -m physics.tests.modem.translation.test_angular_momentum; python -m physics.tests.observer.particles.test_pmns_guesses; python -m physics.tests.observer.particles.test_mixing; python -m physics.tests.observer.particles.test_mixing_broken; python -m physics.tests.observer.particles.test_pmns_tick; python -m physics.tests.established.test_est_generations
 \begin{longtable}{@{}>{\raggedright}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.50\linewidth}@{}}
@@ -75,7 +75,7 @@ Glashow, Iliopoulos and Maiani (1970): the flavour-changing neutral currents van
 Kobayashi and Maskawa~\cite{kobayashi1973} and Jarlskog (1985): $CP$ violation with three families, Jarlskog's invariant $J$ within the PDG's error. \newline {\scriptsize\texttt{established.\allowbreak{}test\_\allowbreak{}est\_\allowbreak{}generations}: \texttt{test\_\allowbreak{}target\_\allowbreak{}H\_\allowbreak{}172\_\allowbreak{}kobayashi\_\allowbreak{}maskawa\_\allowbreak{}jarlskog}} & No derived three-family CKM matrix predicting Jarlskog's invariant $J$; the module \texttt{physics.\allowbreak{}gauge.\allowbreak{}flavor} is not in the package. \\[0.3em]
 \end{longtable}
 
-\subsection*{The couplings (15)}
+\subsection*{The couplings (\nGroupCouplings)}
 The tick laws give the couplings at the modem; the running and the screening to the measured scales are not in them. Nor do single lens steps of the net give $\alpha^{-1}$ or $m_p/m_e$. The couplings are read at $u = -1/4$, $u = 2\omega - 1$ at the weak angle at full symmetry, $3/8$ on $E_8$'s roots, one put-in \mk{C CRY-NEW-549}; what that point does not hold is here.
 % regenerate: cd src/python && python -m physics.tests.modem.modulation.test_two_ticks; python -m physics.tests.observer.sheets.test_layers_sheet; python -m physics.tests.modem.test_seesaw; python -m physics.tests.observer.atoms.test_hydrogen; python -m physics.tests.modem.test_modem; python -m physics.tests.observer.atoms.test_alpha_from_the_hinge; python -m physics.tests.modem.projection.test_reading_point; python -m physics.tests.modem.projection.test_screening_targets
 \begin{longtable}{@{}>{\raggedright}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.50\linewidth}@{}}
@@ -98,7 +98,7 @@ $\alpha_W$, the other leg of $\alpha_{\rm em} = \alpha_W\sin^2\theta_W$, from th
 CODATA 2022: G = 6.67430(15)e-11, relative 2.2e-5, the least known constant in alpha\_G = G m\_p\textasciicircum{}2/(hbar c). Target: the machine's gravitational coupling at the reading point equals the measured one within that. \newline {\scriptsize\texttt{test\_\allowbreak{}views\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}basics}: \texttt{test\_\allowbreak{}target\_\allowbreak{}the\_\allowbreak{}machines\_\allowbreak{}alpha\_\allowbreak{}G\_\allowbreak{}is\_\allowbreak{}codatas\_\allowbreak{}within\_\allowbreak{}Gs\_\allowbreak{}uncertainty}} & the machine's 2\textasciicircum{}-127 is 0.488\% below CODATA's alpha\_G (ratio 1.004879 +- 0.000022), 220 times G's uncertainty; only the mass axis is checked against a measurement (the tick defines the time axis). What dresses it is not found (Tom, 16 Dec: gravity? A guide, not a result: 1 + 2 alpha/3 = 1.004865, 0.7 sigma, i.e. m\_p = 2\textasciicircum{}-63.5 m\_Planck (1 + alpha/3)) \\[0.3em]
 \end{longtable}
 
-\subsection*{The gauge fields (32)}
+\subsection*{The gauge fields (\nGroupGaugeFields)}
 The established laws of the gauge fields, written as targets before any physics was written for them; then the electroweak vacuum: in the plane of $W^3$ and $B$ a condensed neutral Higgs root leaves the photon massless at $\sin^2\theta_W = 3/8$ with $\rho = 1$ on the Standard Model's generators \mk{C CRY-NEW-538}, and the vacuum the tick keeps gives $\rho = 1$ with the whole Cartan of $E_8$ \mk{C CRY-NEW-539}; what that vacuum asks of the ring's four further Cartan directions, and the ring's scale tried candidate by candidate against the PDG's $Z'$ limits \mk{C CRY-NEW-547}, is here.
 % regenerate: cd src/python && python -m physics.tests.established.test_est_gauge; python -m physics.tests.modem.translation.test_condensate; python -m physics.tests.modem.translation.test_ring_heavy; python -m physics.tests.modem.translation.test_ring_scale
 \begin{longtable}{@{}>{\raggedright}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.50\linewidth}@{}}
@@ -138,7 +138,7 @@ PDG: $\rho_0 = 1.00031 \pm 0.00019$ within two errors, with $SU(5)'$ gauged whol
 The $Z'$ floor: some ring vacuum the tick keeps breaks every generator of the ring. \newline {\scriptsize\texttt{machine.test\_\allowbreak{}ring\_\allowbreak{}scale}: \texttt{test\_\allowbreak{}some\_\allowbreak{}ring\_\allowbreak{}vacuum\_\allowbreak{}the\_\allowbreak{}tick\_\allowbreak{}keeps\_\allowbreak{}breaks\_\allowbreak{}su5\_\allowbreak{}prime\_\allowbreak{}whole}} & Every such vacuum is a polynomial in one cyclic element and leaves four directions of the ring unbroken. \\[0.3em]
 \end{longtable}
 
-\subsection*{The magnetic anomalies (4)}
+\subsection*{The magnetic anomalies (\nGroupMagneticAnomalies)}
 The discrete day's loops give the right sign and the wrong size.
 % regenerate: cd src/python && python -m physics.tests.observer.particles.test_anomalous_moment
 \begin{longtable}{@{}>{\raggedright}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.50\linewidth}@{}}
@@ -150,7 +150,7 @@ CODATA 2022: the electron's anomalous magnetic moment from the package (one loop
 CODATA 2022: the muon's anomalous magnetic moment from the package within its standard uncertainty. \newline {\scriptsize\texttt{particles.\allowbreak{}test\_\allowbreak{}anomalous\_\allowbreak{}moment}: \texttt{test\_\allowbreak{}target\_\allowbreak{}the\_\allowbreak{}muon\_\allowbreak{}anomaly\_\allowbreak{}is\_\allowbreak{}codatas}} & The discrete day's two loops on the five electron lines give $9.47$ to $10.00$ times the muon's measured anomaly; the muon has no line of its own. \\[0.3em]
 \end{longtable}
 
-\subsection*{The strong force and collisions (19)}
+\subsection*{The strong force and collisions (\nGroupStrongForceAndCollisions)}
 A collision of two protons is not yet in the package; its targets are written first. $R$ counts three colours and the Gross--Llewellyn Smith integral three quarks (passing tests); what is missing is a potential that rises with separation, waking by energy and a structure function. $R$ is the established series of quantum chromodynamics to the third order in $a = \alpha_s/\pi$~\cite{baikov2012,navas2024}, whose coefficients the package gives (a passing test); the orders do not close the windows of $R$, the coupling does.
 % regenerate: cd src/python && python -m physics.tests.collision.test_collision_labels; python -m physics.tests.collision.test_collision_targets; python -m physics.tests.established.test_est_particles; python -m physics.tests.math.kind.test_particle_bounds
 \begin{longtable}{@{}>{\raggedright}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.50\linewidth}@{}}
@@ -177,7 +177,7 @@ The neutron decays only to $p\,e\,\bar\nu$ (and its radiative form); the dark ch
 A guide and a check, the nucleon's rest energy read in: the energy of the shortest window in which a quark's colour averages to zero is the strong scale, $\Lambda_{\overline{\rm MS}} = 332 \pm 17$~MeV for three flavours~\cite{pdg2026}. \newline {\scriptsize\texttt{particles.test\_\allowbreak{}particle\_\allowbreak{}bounds}: \texttt{test\_\allowbreak{}colour\_\allowbreak{}averages\_\allowbreak{}out\_\allowbreak{}at\_\allowbreak{}the\_\allowbreak{}strong\_\allowbreak{}scale}} & Not yet coded: no function gives the energy of that window (colour shows over a tick and an hour, never over a day \mk{C CRY-NEW-196}). \\[0.3em]
 \end{longtable}
 
-\subsection*{Quantum mechanics on the walk (7)}
+\subsection*{Quantum mechanics on the walk (\nGroupQuantumMechanicsOnTheWalk)}
 The established laws of quantum mechanics, as targets on the walk; the walk gives Dirac's equation at long wavelength (see \emph{Quantum}), and each answer is the reason its test states.
 % regenerate: cd src/python && python -m physics.tests.established.test_est_quantum; python -m physics.tests.observer.quantum.test_foundation_bounds
 \begin{longtable}{@{}>{\raggedright}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.50\linewidth}@{}}
@@ -192,7 +192,7 @@ Hong, Ou and Mandel~\cite{hong1987}: two identical photons at a balanced beam sp
 The measured scores against real quantum theory, $T = 8.09 \pm 0.01$~\cite{chen2022} and the witness $W = 0.8508 \pm 0.0218$~\cite{li2022} (real bound $0.7486$), from the package's pairs with the one $i$ and each experiment's imperfections, within two errors. \newline {\scriptsize\texttt{quantum.test\_\allowbreak{}foundation\_\allowbreak{}bounds}: \texttt{test\_\allowbreak{}the\_\allowbreak{}measured\_\allowbreak{}real\_\allowbreak{}against\_\allowbreak{}complex\_\allowbreak{}scores\_\allowbreak{}are\_\allowbreak{}the\_\allowbreak{}packages}} & The package has the ideal score only, $6\sqrt2 = 8.485$, forty errors above Chen's $8.09$, and no model of the experiments' imperfections; no function gives Li's witness $W$. \\[0.3em]
 \end{longtable}
 
-\subsection*{Electromagnetism and light (7)}
+\subsection*{Electromagnetism and light (\nGroupElectromagnetismAndLight)}
 The established laws of electromagnetism; the $1/r$ of the atoms is the four links' kernel with its strength put in (see \emph{What is put in and what is not reached}), and each answer is the reason its test states.
 % regenerate: cd src/python && python -m physics.tests.established.test_est_electromagnetism
 \begin{longtable}{@{}>{\raggedright}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.50\linewidth}@{}}
@@ -207,7 +207,7 @@ Thomson (1906), as Klein and Nishina's limit $\omega \to 0$: the total cross-sec
 Casimir (1948) and Mohideen and Roy (1998): the pressure between conducting screens, $F/A = -\pi^2\hbar c/240d^4$. \newline {\scriptsize\texttt{established.\allowbreak{}test\_\allowbreak{}est\_\allowbreak{}electromagnetism}: \texttt{test\_\allowbreak{}target\_\allowbreak{}H\_\allowbreak{}198\_\allowbreak{}casimir\_\allowbreak{}vacuum\_\allowbreak{}force}} & No regularized sum of vacuum modes on dynamical fields of light between boundaries; the module \texttt{physics.\allowbreak{}light.\allowbreak{}casimir} is not in the package. \\[0.3em]
 \end{longtable}
 
-\subsection*{Phases and the clock (3)}
+\subsection*{Phases and the clock (\nGroupPhasesAndTheClock)}
 The ring's counts meet the theorems of Parzanchevski and Sarnak and of Lubotzky, Phillips and Sarnak (passing tests); three predictions about their constants and size failed, and the clock waits on a length of the tick.
 % regenerate: cd src/python && python -m physics.tests.math.e8.test_phase_reach
 \begin{longtable}{@{}>{\raggedright}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.50\linewidth}@{}}
@@ -218,7 +218,7 @@ Parzanchevski and Sarnak, (3.9) as printed: for every share $s$ of the targets, 
 As predicted: the counts' $E_8$ coordinates are whole numbers of size $2^{l/2}$, the largest between one and four times $2^{l/2}$ for $l = 1$ to $6$, with $|S(2^l)| = 120\,(4^{l+1} - 1)/3$. \newline {\scriptsize\texttt{e8.\allowbreak{}test\_\allowbreak{}phase\_\allowbreak{}reach}: \texttt{test\_\allowbreak{}the\_\allowbreak{}counts\_\allowbreak{}grow\_\allowbreak{}as\_\allowbreak{}the\_\allowbreak{}square\_\allowbreak{}root\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}norm}} & Predicted before computing and failed: the ratio is $6.4$ at $l = 1$ and $7.0$ to $7.4$ after; a unit's own coordinates reach $6$, the highest root's. \\[0.3em]
 \end{longtable}
 
-\subsection*{Lorentz invariance and its theorems (6)}
+\subsection*{Lorentz invariance and its theorems (\nGroupLorentzInvarianceAndItsTheorems)}
 The Lorentz group and the two theorems that rest on it; each answer is the reason its test states. On the screen $CPT$ is tested rule by rule in the next group.
 % regenerate: cd src/python && python -m physics.tests.established.test_est_spacetime; python -m physics.tests.established.test_est_matter; python -m physics.tests.observer.spacetime.test_relativity_bounds
 \begin{longtable}{@{}>{\raggedright}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.50\linewidth}@{}}
@@ -232,7 +232,7 @@ LHAASO, GRB 221009A~\cite{lhaaso2024}: light's speed departs from $c$ at most as
 Nagel et al.~\cite{nagel2015}: light's speed is the same along every direction to $(9.2 \pm 10.7)\times10^{-19}$ at $1064$~nm; the walk's speeds along an axis and along the body diagonal at that wave number differ by less. \newline {\scriptsize\texttt{spacetime.test\_\allowbreak{}relativity\_\allowbreak{}bounds}: \texttt{test\_\allowbreak{}the\_\allowbreak{}walks\_\allowbreak{}anisotropy\_\allowbreak{}of\_\allowbreak{}light\_\allowbreak{}is\_\allowbreak{}within\_\allowbreak{}the\_\allowbreak{}cavity\_\allowbreak{}bound}} & The length of a link is not in the settings, so the walk's anisotropy at the laser's wave number cannot be read in metres (with a Planck-length link it would be near $10^{-57}$). \\[0.3em]
 \end{longtable}
 
-\subsection*{Mirrors and the arrow of time (19)}
+\subsection*{Mirrors and the arrow of time (\nGroupMirrorsAndTheArrowOfTime)}
 On the screen charge conjugation times parity is an exact symmetry and the screen's own reversal runs back the free hop, the turning meeting and light (see \emph{From $E_8$ to spacetime}); what fails is the textbook's form of running back, a reversal that negates every charge, two meeting rules, and the half turn on the tick shares. Rule by rule, fusion and passing break $T$ and keep $CP$, and no rule breaks $CP$; over every rule of motion of the package five break $CPT$, each naming its rule; radiation's headings come from the roots, not from the order of adding, but radiation and the modem's merge for ever stay one-way \mk{C CRY-NEW-545}; and from the source the arrow is reached both ways, Loschmidt's run back and Poincar\'e's return, while Boltzmann's approach, the modem's count of marks as an area and the excess of matter are not.
 % regenerate: cd src/python && python -m physics.tests.machine.test_cpt; python -m physics.tests.machine.test_arrow; python -m physics.tests.machine.test_cpt_sweep; python -m physics.tests.modem.modulation.test_one_arrow; python -m physics.tests.machine.test_cpt_findings
 \begin{longtable}{@{}>{\raggedright}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.50\linewidth}@{}}
@@ -259,7 +259,7 @@ L\"uders and Jost~\cite{luders1954,jost1957}: $CPT$ is a reversal of every rule 
 The same for places that merge, where the chronons' meeting leaves two places at one point as they are. \newline {\scriptsize\texttt{machine.test\_\allowbreak{}cpt\_\allowbreak{}findings}: \texttt{test\_\allowbreak{}target\_\allowbreak{}cpt\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}merge\_\allowbreak{}for\_\allowbreak{}ever}} & Under the merge for ever, the setting \texttt{place\_merge}, the two become one place and never split; run back, the merged place never parts, so $CPT$ and $T$ fail on every merged place, while $CP$ holds \mk{C CRY-NEW-545}. \\[0.3em]
 \end{longtable}
 
-\subsection*{Time translation, state and hidden choices (3)}
+\subsection*{Time translation, state and hidden choices (\nGroupTimeTranslationStateAndHiddenChoices)}
 The machine is to hold no state of its own and no choice hidden in its code. Markov's property is reached: the chronons carry all the state but the clock, a fusion's age, the full hop's inverse and a meeting's partner and roots before \mk{C CRY-NEW-521}. Noether's theorem is the target left, with one choice hidden in the code (see \emph{From $E_8$ to spacetime}).
 % regenerate: cd src/python && python -m physics.tests.machine.test_stateless; python -m physics.tests.machine.test_hidden_choices
 \begin{longtable}{@{}>{\raggedright}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.50\linewidth}@{}}
@@ -270,7 +270,7 @@ Noether~\cite{noether1918}: the screen's step is the same at every tick of its c
 No choice hidden in code: the numbering of the tick's orbits does not change with the order in which the roots are listed. \newline {\scriptsize\texttt{machine.\allowbreak{}test\_\allowbreak{}hidden\_\allowbreak{}choices}: \texttt{test\_\allowbreak{}target\_\allowbreak{}the\_\allowbreak{}rings\_\allowbreak{}are\_\allowbreak{}numbered\_\allowbreak{}by\_\allowbreak{}the\_\allowbreak{}math}} & The orbits are numbered, and each is started, where the package first meets them walking its list of the roots ($23$ orbits; with every root in its opposite's place the numbering and the order change). The orbits as sets are the mathematics'. A label of the output, read by no rule of motion. \\[0.3em]
 \end{longtable}
 
-\subsection*{The three sides: machine, modem and observer (4)}
+\subsection*{The three sides: machine, modem and observer (\nGroupThreeSidesMachineModemAndObserver)}
 The framework has three sides, the machine that only ticks, the modem that translates, and the observer who names and measures, with mathematics beneath them; the package is to be laid out the same way, one object under one name in one place \mk{C CRY-NEW-546}.
 % regenerate: cd src/python && python -m physics.tests.test_sides; python -m physics.tests.test_layout_names
 \begin{longtable}{@{}>{\raggedright}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.50\linewidth}@{}}
@@ -282,7 +282,7 @@ One object, one name: no retired name, the two the package has given up, in any 
 No file or folder of the package, the papers or the book is named with 'plate', 'holon net' or 'world'. \newline {\scriptsize\texttt{test\_\allowbreak{}layout\_\allowbreak{}names}: \texttt{test\_\allowbreak{}no\_\allowbreak{}retired\_\allowbreak{}name\_\allowbreak{}in\_\allowbreak{}a\_\allowbreak{}file\_\allowbreak{}name}} & one folder left (run 2759): paper/book/cosmology-the-world-as-a-whole, the chapter's public address \\[0.3em]
 \end{longtable}
 
-\subsection*{Meetings: annihilation, pair creation and binding (34)}
+\subsection*{Meetings: annihilation, pair creation and binding (\nGroupMeetingsAnnihilationPairCreationAndBinding)}
 Whether the meeting of two chronons on one holon follows from $W(E_8)$ and the tick, run against annihilation, pair creation and binding; $u_2$ is the root of the tick's ring of two, read on the screen as light (see \emph{From $E_8$ to spacetime}). Then the meeting found for light, two opposite roots to two lights, run on the screen, the universe and the modem against light's lines, speed and absorption; the one rule for light and bodies, a body being chronons that keep meeting, against de Broglie's frequencies, Planck's lights and two polarisations; the screen's light read as the $W^\pm$; and the two-body meeting of $E_9$'s bracket, against the screen's rules, Dirac's annihilation and three statements of holography.
 % regenerate: cd src/python && python -m physics.tests.modem.screen.test_meetings; python -m physics.tests.machine.test_found_meetings; python -m physics.tests.machine.test_light_lead; python -m physics.tests.modem.screen.test_photon; python -m physics.tests.machine.test_bracket
 \begin{longtable}{@{}>{\raggedright}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.50\linewidth}@{}}
@@ -324,7 +324,7 @@ Dirac, and Planck and Einstein's $E = h\nu$ with one $h$~\cite{planck1901,einste
 PDG S056 (Z'\_SSM > 5.15 TeV, ..., Z\_eta > 3.9 TeV): e+ e- below the Z' limits reach the photon and the Z only; every other channel of an electron pair's meeting lies above (limit/m\_Z)\textasciicircum{}2 m\_Z\textasciicircum{}2 \newline {\scriptsize\texttt{test\_\allowbreak{}meeting}: \texttt{test\_\allowbreak{}below\_\allowbreak{}the\_\allowbreak{}ring\_\allowbreak{}scale\_\allowbreak{}only\_\allowbreak{}the\_\allowbreak{}light\_\allowbreak{}and\_\allowbreak{}the\_\allowbreak{}z\_\allowbreak{}come\_\allowbreak{}out}} & the tick's vacuum puts the ring's channels at m\textasciicircum{}2/m\_Z\textasciicircum{}2 = , below the Z itself; the PDG's Z' floor is ( )\textasciicircum{}2: an electron pair's meeting reaches four neutral bosons the PDG does not see (its ring part, 6/5 or 4/5 of |a|\textasciicircum{}2) , .1f .4f \\[0.3em]
 \end{longtable}
 
-\subsection*{Thermodynamics (6)}
+\subsection*{Thermodynamics (\nGroupThermodynamics)}
 The established laws of heat, as targets from the walk's dynamics; the crowd's temperature and the weights of Boltzmann, Fermi and Dirac and Planck as theorems about counts are reached elsewhere, and each answer is the reason its test states.
 % regenerate: cd src/python && python -m physics.tests.established.test_est_thermodynamics
 \begin{longtable}{@{}>{\raggedright}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.50\linewidth}@{}}
@@ -338,7 +338,7 @@ Bose (1924) and Fermi~\cite{fermi1926}: the mean occupations $1/\big(e^{(E - \mu
 Callen and Welton (1951): the dissipation $\mathrm{Im}\,\chi(\omega)$ fixed by the equilibrium noise $S(\omega)$ with $\coth(\hbar\omega/2k_BT)$, without thermal equilibrium put in. \newline {\scriptsize\texttt{established.\allowbreak{}test\_\allowbreak{}est\_\allowbreak{}thermodynamics}: \texttt{test\_\allowbreak{}target\_\allowbreak{}H\_\allowbreak{}182\_\allowbreak{}fluctuation\_\allowbreak{}dissipation\_\allowbreak{}theorem}} & No dynamical linear response giving Callen and Welton's theorem; the module \texttt{physics.\allowbreak{}thermo.\allowbreak{}response} is not in the package. \\[0.3em]
 \end{longtable}
 
-\subsection*{Gravity beyond the vacuum, the greybody factors and the echoes (9)}
+\subsection*{Gravity beyond the vacuum, the greybody factors and the echoes (\nGroupGravityBeyondTheVacuumTheGreybodyFactorsAndTheEchoes)}
 The vacuum laws (see \emph{Gravity}) are reached; matter, the anisotropy of the net and the greybody factors are not.
 % regenerate: cd src/python && python -m physics.tests.observer.spacetime.test_jacobson; python -m physics.tests.observer.spacetime.test_evaporation; python -m physics.tests.observer.spacetime.test_echoes; python -m physics.tests.observer.spacetime.test_spinning; python -m physics.tests.established.test_est_gravitation
 \begin{longtable}{@{}>{\raggedright}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.50\linewidth}@{}}
@@ -355,7 +355,7 @@ Kerr~\cite{kerr1963} and Bardeen, Press and Teukolsky (1972): the spinning dark 
 LIGO and Virgo's GWTC-1~\cite{abbott2019}: the remnants' masses, spins and redshifts of the mergers, GW150914's row of Table~III, within two errors. \newline {\scriptsize\texttt{established.\allowbreak{}test\_\allowbreak{}est\_\allowbreak{}gravitation}: \texttt{test\_\allowbreak{}target\_\allowbreak{}H\_\allowbreak{}177\_\allowbreak{}gwtc1\_\allowbreak{}remnants\_\allowbreak{}table}} & No prediction of the remnant of a merger of two dark spheres from the discrete dynamics; the module \texttt{physics.\allowbreak{}spacetime.\allowbreak{}gw\_\allowbreak{}remnants} is not in the package. \\[0.3em]
 \end{longtable}
 
-\subsection*{The screen, the bulk and the fluid (44)}
+\subsection*{The screen, the bulk and the fluid (\nGroupScreenTheBulkAndTheFluid)}
 Boyle, Dickens and Flicker's conformal quasicrystals, reproduced on the storeys' own tessellations; the icosahedral honeycomb $\{3,5,3\}$, found in $E_{10}$'s lattice; $E_8$'s thirty-fold screen, Petrie's rings of its roots, which belongs to $E_8$'s Coxeter element $c' = s_\vartheta w$ and not to the tick, whose screen is the five-fold layered one; the chronons seen from far on the screen as a gas, first without meetings and then with the bracket's, which bring it to Gibbs's equilibrium; the walkers meeting on $E_{12}$'s net, where the observer is; and the three sides, machine, modem and observer, kept apart. What is not reached: the bulk as a regular tessellation, its boundary as the stretch's quasicrystal, the fluid's pressure, sound and viscosity, and the strict separation of the sides.
 % regenerate: cd src/python && python -m physics.tests.math.e8.test_bulk_boundary; python -m physics.tests.math.e8.test_honeycomb_in_e10; python -m physics.tests.modem.screen.test_fluid; python -m physics.tests.modem.screen.test_meeting_fluid; python -m physics.tests.modem.screen.test_tick_screen; python -m physics.tests.modem.modulation.test_tick_sides; python -m physics.tests.observer.spacetime.test_walkers_fluid; python -m physics.tests.test_three_sides; python -m physics.tests.modem.screen.test_screen_depth; python -m physics.tests.modem.screen.test_screen_algebra
 \begin{longtable}{@{}>{\raggedright}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.50\linewidth}@{}}
@@ -407,7 +407,7 @@ Weber et al.: the measured intensities of decagonal Al--Ni--Co's strongest refle
 The windows of the cut-and-project are the module's own: some point of $A_4^*$ whose weight in $E_9$'s basic module~\cite{frenkel1980} changes under the map $\sigma_2$ that swaps the screen plane and the window plane. \newline {\scriptsize\texttt{modem.test\_\allowbreak{}screen\_\allowbreak{}algebra}: \texttt{test\_\allowbreak{}the\_\allowbreak{}windows\_\allowbreak{}are\_\allowbreak{}the\_\allowbreak{}modules\_\allowbreak{}own}} & The module's weight on a five-fold point is a function of $|s|^2 + |h|^2$ and the depth only, kept by $\sigma_2$: the pentagonal windows are the lattice's Delone cells, not read off the module \mk{C CRY-NEW-551}. \\[0.3em]
 \end{longtable}
 
-\subsection*{The Hubble constant (1)}
+\subsection*{The Hubble constant (\nGroupHubbleConstant)}
 % regenerate: cd src/python && python -m physics.tests.observer.test_cosmos
 \begin{longtable}{@{}>{\raggedright}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.50\linewidth}@{}}
 \toprule Target & The package's answer \\ \midrule \endhead
@@ -415,7 +415,7 @@ The windows of the cut-and-project are the module's own: some point of $A_4^*$ w
 Planck 2018~\cite{planck2020}, Table 2: $H_0$ from the package ($n_p\alpha_G^2 = 16\beth$ and the machine's $\alpha_G = 2^{-127}$) within its 68 per cent limits. \newline {\scriptsize\texttt{spacetime.\allowbreak{}test\_\allowbreak{}cosmos}: \texttt{test\_\allowbreak{}target\_\allowbreak{}the\_\allowbreak{}hubble\_\allowbreak{}constant\_\allowbreak{}from\_\allowbreak{}the\_\allowbreak{}package\_\allowbreak{}is\_\allowbreak{}plancks}} & $H_0 = 67.00$ against Planck's $67.66 \pm 0.42$~km\,s$^{-1}$\,Mpc$^{-1}$: $1.6\sigma$ low. The modem's half per cent on $\alpha_G$ is not in the package's gravity. \\[0.3em]
 \end{longtable}
 
-\subsection*{The expanding universe (12)}
+\subsection*{The expanding universe (\nGroupExpandingUniverse)}
 The established cosmology; no scale factor comes out of the construction, and each answer is the reason its test states. Then dark energy read as an energy per place, since meetings make places and not bodies.
 % regenerate: cd src/python && python -m physics.tests.established.test_est_cosmology; python -m physics.tests.observer.spacetime.test_dark_energy; python -m physics.tests.observer.spacetime.test_cosmology_bounds
 \begin{longtable}{@{}>{\raggedright}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.50\linewidth}@{}}
@@ -435,7 +435,7 @@ Secrest et al.~\cite{secrest2021}: the quasars' number-count dipole $D = 0.01554
 Sakharov~\cite{sakharov1967}, the first step toward $\eta_{10} = 6.104 \pm 0.058$~\cite{fields2020}: from a $CP$-even start, with the meeting that radiates a pair into two headings and so breaks $CP$ \mk{C CRY-NEW-545}, baryon number leaves zero. \newline {\scriptsize\texttt{spacetime.test\_\allowbreak{}cosmology\_\allowbreak{}bounds}: \texttt{test\_\allowbreak{}radiation\_\allowbreak{}moves\_\allowbreak{}baryon\_\allowbreak{}number\_\allowbreak{}from\_\allowbreak{}the\_\allowbreak{}even\_\allowbreak{}source}} & No function counts baryon number over a run of the universe with the radiating meeting, so whether it moves is not computed. \\[0.3em]
 \end{longtable}
 
-\subsection*{The early universe (13)}
+\subsection*{The early universe (\nGroupEarlyUniverse)}
 From the first distinction a cascade of places, and bodies made by meetings while meetings are frequent: the targets of inflation, reheating, freeze-out and nucleosynthesis, written before the physics.
 % regenerate: cd src/python && python -m physics.tests.observer.spacetime.test_first_cascade; python -m physics.tests.observer.spacetime.test_freeze_out; python -m physics.tests.observer.nuclei.test_bbn_targets
 \begin{longtable}{@{}>{\raggedright}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.50\linewidth}@{}}
@@ -456,7 +456,7 @@ The deuterium bottleneck from the package's own deuteron equals the one from the
 IAEA~\cite{iaea2026}: the bindings of the deuteron, the triton and helium-3, $2.2246$, $8.4818$ and $7.7180$~MeV, from the package's own scale with no measured value pinned, each within 2 per cent. \newline {\scriptsize\texttt{nuclei.test\_\allowbreak{}bbn\_\allowbreak{}targets}: \texttt{test\_\allowbreak{}the\_\allowbreak{}light\_\allowbreak{}nuclei\_\allowbreak{}come\_\allowbreak{}from\_\allowbreak{}the\_\allowbreak{}package\_\allowbreak{}with\_\allowbreak{}no\_\allowbreak{}measured\_\allowbreak{}pin}} & With the day as the scale the deuteron binds $1.76$~MeV, 21 per cent below; the earlier $1.7$ per cent needs $mc^2/24$ and the strength $7/8$, two count matches. \\[0.3em]
 \end{longtable}
 
-\subsection*{Dark matter (1)}
+\subsection*{Dark matter (\nGroupDarkMatter)}
 The overlap of the other link sets at $E_{16}$ with ours is computed exactly; the law that would make it a weight is not in the package.
 % regenerate: cd src/python && python -m physics.tests.observer.spacetime.test_higher
 \begin{longtable}{@{}>{\raggedright}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.50\linewidth}@{}}
@@ -465,7 +465,7 @@ The overlap of the other link sets at $E_{16}$ with ours is computed exactly; th
 Planck 2018~\cite{planck2020}, Table 2: the ratio of cold dark to ordinary matter, $\Omega_c h^2/\Omega_b h^2$, from the package within Planck's error, from a law of how another link set's content counts in ours. \newline {\scriptsize\texttt{spacetime.\allowbreak{}test\_\allowbreak{}higher}: \texttt{test\_\allowbreak{}target\_\allowbreak{}the\_\allowbreak{}dark\_\allowbreak{}to\_\allowbreak{}ordinary\_\allowbreak{}ratio\_\allowbreak{}is\_\allowbreak{}plancks}} & The package has no such law. The overlap of whole link sets at $E_{16}$ (the product of their principal cosines) sums to $16/3 = 5.333$ over the other $69$; read as their weight, linear and with equal content in every set (a lead, chosen after five other weights had missed), it lies $+0.21$ errors from Planck's $5.32 \pm 0.05$. \\[0.3em]
 \end{longtable}
 
-\subsection*{The nuclei (30)}
+\subsection*{The nuclei (\nGroupNuclei)}
 The chart is a borrowed formula with two fitted scales (appendix~\ref{app:ledger}); its misses have five shapes, and its gaps at the closures and its border against the drip line are not the measured ones. The swap and the deformation are the package's own; the deformation keeps the actinides' $E(4^+)/E(2^+)$ below the rigid rotor's.
 % regenerate: cd src/python && python -m physics.tests.observer.nuclei.force.test_force; python -m physics.tests.observer.nuclei.test_deformation; python -m physics.tests.observer.nuclei.test_chart; python -m physics.tests.observer.nuclei.test_established_nuclei; python -m physics.tests.observer.nuclei.test_rotor; python -m physics.tests.observer.nuclei.test_end_of_table; python -m physics.tests.established.test_est_atomic_nuclear
 \begin{longtable}{@{}>{\raggedright}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.50\linewidth}@{}}
@@ -503,7 +503,7 @@ Gamow~\cite{gamow1928}: an alpha cluster tunnelling through the Coulomb barrier,
 Bethe and Bacher~\cite{bethe1936} and Hofstadter (1956): the charge radius $R(A) \approx r_0A^{1/3}$ and a constant density inside, from the nucleons' force. \newline {\scriptsize\texttt{established.\allowbreak{}test\_\allowbreak{}est\_\allowbreak{}atomic\_\allowbreak{}nuclear}: \texttt{test\_\allowbreak{}target\_\allowbreak{}H\_\allowbreak{}203\_\allowbreak{}nuclear\_\allowbreak{}saturation\_\allowbreak{}radius}} & The nuclear radius and the saturation of volume and surface are put-in fits of Weizs\"acker's form, not derived from the nucleons' force; the module \texttt{physics.\allowbreak{}nuclei.\allowbreak{}saturation} is not in the package. \\[0.3em]
 \end{longtable}
 
-\subsection*{Compact stars (20)}
+\subsection*{Compact stars (\nGroupCompactStars)}
 A star made of the last nucleus of the table, Maxium, in a sea of electrons, squeezed by its own gravity, with the interior equation derived from the package's Einstein tensor and a perfect fluid (see \emph{A compact star}); the white dwarfs check the machinery, and Chandrasekhar's limit is reached. Then the outer crust of a cold star, the nucleus of least Gibbs energy a nucleon at each pressure with the electrons' lattice, to the neutron drip, and uniform matter past it; the lattice coefficient and the drip are reached, and a crystal of deuterons is never the lowest (passing tests). Given heat, a helium and a hydrogen layer and an envelope of light, the white dwarf reaches Sirius~B, Procyon~B and the Montreal radii at $20\,000$~K \mk{C CRY-NEW-543}; its core and its cooling are here, with what they need.
 % regenerate: cd src/python && python -m physics.tests.observer.matter.test_star; python -m physics.tests.observer.matter.test_crust; python -m physics.tests.observer.matter.test_white_dwarf; python -m physics.tests.observer.matter.test_white_dwarf_cooling
 \begin{longtable}{@{}>{\raggedright}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.50\linewidth}@{}}
@@ -531,7 +531,7 @@ Tremblay et al.~\cite{tremblay2019}: a carbon--oxygen core freezes at the coupli
 Salaris et al.: the central oxygen share of a white dwarf of $0.6$ suns is about $0.7$, from helium burning; the package's within $0.1$. \newline {\scriptsize\texttt{nuclei.test\_\allowbreak{}white\_\allowbreak{}dwarf\_\allowbreak{}cooling}: \texttt{test\_\allowbreak{}the\_\allowbreak{}core\_\allowbreak{}is\_\allowbreak{}carbon\_\allowbreak{}and\_\allowbreak{}oxygen}} & The core is carbon only. \\[0.3em]
 \end{longtable}
 
-\subsection*{The atoms (29)}
+\subsection*{The atoms (\nGroupAtoms)}
 Coulomb's strength and the proton's mass are put in (see \emph{What is put in and what is not reached}); what is missed beyond them is here. Spin coupled to orbit by the package's Dirac gives Hund's third rule and every ground level from hydrogen to calcium \mk{C CRY-NEW-537}, and two of its walkers exchanging one light give Breit's interaction~\cite{breit1929} \mk{C CRY-NEW-540}; the fine structure beyond is here.
 % regenerate: cd src/python && python -m physics.tests.observer.atoms.test_valence; python -m physics.tests.observer.atoms.field.test_field; python -m physics.tests.observer.atoms.test_binding; python -m physics.tests.observer.atoms.test_atom; python -m physics.tests.observer.atoms.test_feynman_kac; python -m physics.tests.observer.atoms.walkers.test_manybody; python -m physics.tests.observer.atoms.test_transitions; python -m physics.tests.observer.atoms.test_many_electron; python -m physics.tests.observer.atoms.test_spin_orbit; python -m physics.tests.observer.atoms.test_breit
 \begin{longtable}{@{}>{\raggedright}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.50\linewidth}@{}}
@@ -575,7 +575,7 @@ Target (NIST ASD, H I to Kr I): for each multiplicity NIST gives below the limit
 Target (NIST ASD, H I to Kr I): the first fine-structure interval of the ground term, its second level above the ground level (C I 16.4167, O I 158.265, Fe I 415.933 cm\textasciicircum{}-1), to 1 per cent, for every ground term with two levels. \newline {\scriptsize\texttt{test\_\allowbreak{}nist\_\allowbreak{}levels}: \texttt{test\_\allowbreak{}the\_\allowbreak{}ground\_\allowbreak{}multiplets\_\allowbreak{}first\_\allowbreak{}interval\_\allowbreak{}is\_\allowbreak{}nists\_\allowbreak{}to\_\allowbreak{}1\_\allowbreak{}per\_\allowbreak{}cent}} & one-body spin-orbit zeta l.s only (the two-body Breit-Pauli terms are observer.atoms.breit's, for helium and carbon; not here), no core polarization: 2p and 3d intervals 20 to 50 per cent high, the 4p ones 6 to 15 per cent low; vs .4g \\[0.3em]
 \end{longtable}
 
-\subsection*{Solids and superconductivity (12)}
+\subsection*{Solids and superconductivity (\nGroupSolidsAndSuperconductivity)}
 The pair of two fermion modes at one place gives Bardeen, Cooper and Schrieffer's universal numbers~\cite{bardeen1957} \mk{C CRY-NEW-544}; each metal's own numbers need ions and their phonons, which the package does not have.
 % regenerate: cd src/python && python -m physics.tests.observer.matter.thermo.test_superconductivity; python -m physics.tests.observer.matter.thermo.test_ions_and_phonons
 \begin{longtable}{@{}>{\raggedright}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.50\linewidth}@{}}
@@ -595,7 +595,7 @@ Maxwell; Reynolds et al.: $T_c \propto M^{-a}$ with $a = 0.50 \pm 0.03$ for merc
 Kittel: $T_c$ of aluminium, lead and niobium from the package's own $\lambda$ and Debye cutoff, within twenty per cent. \newline {\scriptsize\texttt{thermo.test\_\allowbreak{}ions\_\allowbreak{}and\_\allowbreak{}phonons}: \texttt{test\_\allowbreak{}critical\_\allowbreak{}temperatures\_\allowbreak{}from\_\allowbreak{}the\_\allowbreak{}ions}} & The attraction and the cutoff come from the ions, which the package does not have. \\[0.3em]
 \end{longtable}
 
-\subsection*{The dictionary (10)}
+\subsection*{The dictionary (\nGroupDictionary)}
 The dictionary is the one place where the observer's names are mapped onto roots, sets of roots, relations of roots and readings; the machine names nothing. It is built in layers: the algebra's $248$ fields named by the machine's kind, the neutral bosons as Cartan directions, hadrons from quark entries, nuclei from nucleons and atoms from a nucleus and electrons; the fields' names have left the machine and the modem, and $75$ of its $86$ targets, the PDG's table, Slansky's branchings~\cite{slansky1981} and the textbook's quantum numbers, conserved quantities and readings among them, are reached \mk{C CRY-NEW-532}. The eleven left are here.
 % regenerate: cd src/python && python -m physics.tests.observer.test_dictionary
 \begin{longtable}{@{}>{\raggedright}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.50\linewidth}@{}}
@@ -613,7 +613,7 @@ One name, one place: the package defines the proton once. \newline {\scriptsize\
 The dictionary's layer of the solid: ion, crystal, conduction electron, phonon, plasmon, Cooper pair and superconductor, each mapped onto the package's objects. \newline {\scriptsize\texttt{test\_\allowbreak{}dictionary}: \texttt{test\_\allowbreak{}entry\_\allowbreak{}the\_\allowbreak{}solids\_\allowbreak{}layer}} & The solid's names are not in the dictionary. \\[0.3em]
 \end{longtable}
 
-\subsection*{The data sets (6)}
+\subsection*{The data sets (\nGroupDataSets)}
 The six tests that ask a whole list: five read from the scoreboard (see \emph{What is put in and what is not reached}), and the list of established results.
 % regenerate: cd src/python && python -m physics.tests.observer.test_scoreboard; python -m physics.tests.laws.test_established_reached
 \begin{longtable}{@{}>{\raggedright}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.50\linewidth}@{}}

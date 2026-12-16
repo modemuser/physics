@@ -100,6 +100,17 @@ def test_a_commit_started_by_the_holders_own_tests_does_not_wait_for_it() -> Non
         assert out.stdout.strip() == "inner", out.stderr
 
 
+def test_a_slow_module_declares_its_own_time_limit() -> None:
+    """A module that is slow, not hung (the NIST sweep: every atom H to Kr), says TIME_LIMIT = <seconds> at its top; the
+    runner gives it that, every other module the default."""
+    with tempfile.TemporaryDirectory() as d:
+        pkg = pathlib.Path(d)
+        (pkg / "slowmod.py").write_text("TIME_LIMIT = 7200  # seconds: the sweep of every atom\nimport time\n")
+        (pkg / "plainmod.py").write_text("x = 1\n")
+        assert commit.module_time_limit("slowmod", pkg) == 7200
+        assert commit.module_time_limit("plainmod", pkg) == commit.MODULE_TIMEOUT
+
+
 def test_a_merge_tests_only_what_differs_from_the_tested_branch() -> None:
     with tempfile.TemporaryDirectory() as d:
         g = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=d, check=True, capture_output=True)

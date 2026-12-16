@@ -98,9 +98,28 @@ def _git(*args: str, env: dict[str, str] | None = None) -> subprocess.CompletedP
 MODULE_TIMEOUT = 1200   # seconds: a touched test module that runs longer has hung; it is stopped and counts as failed
 
 
-def _run_one_test(task: tuple[str, str, str], timeout: float = MODULE_TIMEOUT) -> tuple[str, int, float, str]:
+def module_time_limit(mod: str, src: Path) -> float:
+    """A module's time limit: its own `TIME_LIMIT = <seconds>` at the top level (a slow sweep, not a hung one), else
+    MODULE_TIMEOUT."""
+    import ast
+    path = Path(src) / (mod.replace(".", "/") + ".py")
+    try:
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+    except (OSError, SyntaxError):
+        return MODULE_TIMEOUT
+    for node in tree.body:
+        if (isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name)
+                and node.targets[0].id == "TIME_LIMIT" and isinstance(node.value, ast.Constant)
+                and isinstance(node.value.value, (int, float))):
+            return float(node.value.value)
+    return MODULE_TIMEOUT
+
+
+def _run_one_test(task: tuple[str, str, str], timeout: float | None = None) -> tuple[str, int, float, str]:
     """Run one test module via python -m <module> inside <root> with <src_dir> first on PYTHONPATH."""
     mod, root_s, src_s = task
+    if timeout is None:
+        timeout = module_time_limit(mod, Path(src_s))
     env = dict(os.environ)
     prev = env.get("PYTHONPATH", "")
     env["PYTHONPATH"] = f"{src_s}{os.pathsep}{prev}" if prev else src_s
@@ -117,7 +136,7 @@ def _run_one_test(task: tuple[str, str, str], timeout: float = MODULE_TIMEOUT) -
         except ProcessLookupError:
             pass
         out, err = proc.communicate()
-        rc, err = 124, (err or "") + f"\ncommit: {mod} stopped after {timeout:.0f} s (hung)"
+        rc, err = 124, (err or "") + f"\ncommit: {mod} stopped after {timeout:.0f} s (hung, or slower than its TIME_LIMIT)"
     dt = time.perf_counter() - t0
     return mod, rc, dt, ((out or "") + (err or "")).strip()
 

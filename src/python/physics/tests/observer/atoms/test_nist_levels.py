@@ -21,6 +21,8 @@ ground), physics.observer.atoms.many_electron.first_ionization.
 """
 from __future__ import annotations
 
+TIME_LIMIT = 7200  # number: seconds; the sweep of every atom H to Kr is slow, not hung (the pass cache keeps it once green)
+
 import os
 import sys
 from collections.abc import Callable, Mapping

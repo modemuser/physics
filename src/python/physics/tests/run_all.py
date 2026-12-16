@@ -52,6 +52,7 @@ from .e8 import test_bulk_boundary
 from .e8 import test_honeycomb_in_e10
 from .atoms import test_many_electron
 from .atoms import test_spin_orbit
+from .atoms import test_breit
 from .modem import test_tick_screen
 from .modem import test_tick_sides
 from .modem import test_screen_depth
@@ -97,6 +98,7 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("e8/honeycomb in e10", test_honeycomb_in_e10),
     ("atoms/many electron", test_many_electron),
     ("atoms/spin orbit", test_spin_orbit),
+    ("atoms/breit", test_breit),
     ("modem/tick screen", test_tick_screen),
     ("modem/tick sides", test_tick_sides),
     ("modem/screen depth", test_screen_depth),

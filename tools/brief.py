@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""brief: write a brief for an agent the way the method's rules say (the four lines; rules 1 and 2 of
-procedure/rules.toml, the method's one source).
+"""brief: a helping tool that writes the opening of a task: the method's lines, the search done, the rules (read from
+procedure/rules.toml, the method's one source). No rule of the method requires it.
 
     python tools/brief.py --topic "the dark sphere" --words "dark sphere" --words "horizon echo" --task task.md
     python tools/brief.py ... --task -          # the task from standard input
 
 The brief, in this order:
-  1. the four lines, verbatim, from procedure/rules.toml (the one constant);
+  1. four lines: the method's three, verbatim, with their heading, from procedure/rules.toml; then a fourth, the
+     private list's fourth line when the private list is on this machine (tools/procedure.py private_four_lines),
+     else a generic one, GENERIC_FOURTH;
   2. "Search done": the records searched twice or more with different words, by registry.py find and seen.py, run
      here and shown (the best hits of each); it says which registry it searched: the private tree named by
      REGISTRY_TREE or <home>/.config/physics/procedure.toml (tools/procedure.py), else this repository's scripts/;
@@ -26,6 +28,7 @@ import procedure  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 HITS = 8          # the best hits shown of each search
+GENERIC_FOURTH = "**4. Whoever does this work keeps these lines.**"
 WIDTH = 160       # characters of each hit
 
 
@@ -70,13 +73,23 @@ def search_section(word_sets: list[list[str]]) -> str:
     return "\n".join(out)
 
 
+def fourth_line(private: list[str] | None) -> str:
+    """The fourth line: the private list's own fourth when it has four lines, else GENERIC_FOURTH."""
+    return private[3] if private and len(private) >= 4 else GENERIC_FOURTH
+
+
+def opening() -> str:
+    """The four lines a brief opens with: the method's three (with their heading), then the fourth."""
+    return procedure.method_lines() + "\n" + fourth_line(procedure.private_four_lines())
+
+
 def build(topic: str, word_sets: list[list[str]], task: str) -> str:
     distinct = {tuple(w) for w in word_sets if w}
     if len(distinct) < 2:
         raise SystemExit("brief: search twice, with different words (two --words)")
     rules = "\n".join(f"{r['number']}. {r['short']}" for r in procedure.rules())
     rules += "\n\nDetail of rule n: METHOD.md#rule-n (generated from procedure/rules.toml)."
-    parts = [procedure.four_lines(), "", f"Topic: {topic}", "", search_section(word_sets),
+    parts = [opening(), "", f"Topic: {topic}", "", search_section(word_sets),
              "## The firm rules", "", rules, "", procedure.failed_prediction(), "", "## Task", "", task.strip()]
     return "\n".join(parts) + "\n"
 

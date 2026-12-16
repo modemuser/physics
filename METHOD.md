@@ -6,9 +6,9 @@ How a claim here is made, checked and shown. Each rule below says what holds it:
 
 ## Test-driven physics
 
-The method has a name, test-driven physics. Every result here is made in this order, by people and by agents alike:
+The method has a name, test-driven physics. Every result here is made in this order, whoever makes it:
 
-**TEST-DRIVEN PHYSICS. Every run, every brief, every agent, no exception:**
+**TEST-DRIVEN PHYSICS. Every target, every run, no exception:**
 
 **1. The test list comes FIRST, as the chapter: the published and measured TARGETS, each a test that states the target.**
 
@@ -16,11 +16,9 @@ The method has a name, test-driven physics. Every result here is made in this or
 
 **3. A target not reached stays an EXPECTED FAILURE (tests/targets.py) stating the target. Never a passing test that asserts the miss. It turns green, and its mark goes, when the target is reached.**
 
-**4. Every brief to an agent opens with these four lines, copied verbatim.**
-
 A prediction that failed stays failed, in its test and its notes: never rewrite a test to match what came out.
 
-*Held by [`test_procedure.py`: `test_the_brief_opens_with_the_four_lines`](https://github.com/modemuser/physics/blob/main/src/python/physics/tests/test_procedure.py), [`test_procedure.py`: `test_the_four_lines_are_the_private_lists`](https://github.com/modemuser/physics/blob/main/src/python/physics/tests/test_procedure.py). Tool: [`tools/brief.py`](https://github.com/modemuser/physics/blob/main/tools/brief.py).*
+*Held by [`test_procedure.py`: `test_the_three_lines_are_the_private_lists_first_three`](https://github.com/modemuser/physics/blob/main/src/python/physics/tests/test_procedure.py), [`test_targets.py`: `test_no_target_miss_is_written_as_a_pass`](https://github.com/modemuser/physics/blob/main/src/python/physics/tests/test_targets.py).*
 
 <a id="rule-1"></a>
 
@@ -30,17 +28,17 @@ Every established law and every measured table (PDG, CODATA, IAEA, NIST, Planck,
 
 Where no textbook law exists, the tests are the textbook: the published targets plus what earlier proofs showed, each checked against the package's present objects, never re-implemented to pass; the old proofs do not bind the new framework, and a failing one is a result. Expected failures fail fast. An idea of ours is tested through what established physics says about it, and goes into the tests the moment it is said; facts about our own numbers may pass as they are. Where no textbook law exists, the published targets and every earlier proof, checked on the package's present objects, are the textbook. Published and measured results are listed before they are tried (`registry/established.json`). Each measured table has one list of comparisons, read by the tests and by the site alike (`particles/pdg_views.py` for the PDG, `nuclei/chart.py` for the IAEA's nuclear chart); a comparison that misses stays on its list, with its size. A failed prediction stays failed.
 
-*Held by [`test_targets.py`: `test_no_target_miss_is_written_as_a_pass`](https://github.com/modemuser/physics/blob/main/src/python/physics/tests/test_targets.py), [`test_targets.py`: `test_no_miss_is_pinned_in_the_package`](https://github.com/modemuser/physics/blob/main/src/python/physics/tests/test_targets.py), [`test_procedure.py`: `test_the_brief_lists_the_rules_and_keeps_failed_predictions_failed`](https://github.com/modemuser/physics/blob/main/src/python/physics/tests/test_procedure.py). Not yet held by code: which law or table comes next is chosen when the work is planned; registry/established.json lists each before it is tested.*
+*Held by [`test_targets.py`: `test_no_target_miss_is_written_as_a_pass`](https://github.com/modemuser/physics/blob/main/src/python/physics/tests/test_targets.py), [`test_targets.py`: `test_no_miss_is_pinned_in_the_package`](https://github.com/modemuser/physics/blob/main/src/python/physics/tests/test_targets.py). Not yet held by code: which law or table comes next is chosen when the work is planned; registry/established.json lists each before it is tested.*
 
 <a id="rule-2"></a>
 
-## 2. Search first: search the records twice, with different words, before proposing or briefing a run
+## 2. Search first: search the records twice, with different words, before starting a run; say what was found
 
-Before proposing or briefing a run, search the records with scripts/registry.py find and scripts/seen.py, twice with different words; say what was found and what is new relative to which earlier record, and never rerun what is known.
+Before starting a run, search the records with scripts/registry.py find and scripts/seen.py, twice with different words, and say what was found and what is new relative to which earlier record; never rerun what is known.
 
-The brief for a run carries that search, run and shown (`tools/brief.py`). Every report and pull request says what earlier records already hold.
+A run's lab notes open with that search, the words and what they found (rule 6). Every report and pull request says what earlier records already hold.
 
-*Held by [`test_procedure.py`: `test_the_brief_carries_its_search`](https://github.com/modemuser/physics/blob/main/src/python/physics/tests/test_procedure.py), [`test_procedure.py`: `test_the_brief_search_ranks_all_words_and_newest_first`](https://github.com/modemuser/physics/blob/main/src/python/physics/tests/test_procedure.py). Tool: [`tools/brief.py`](https://github.com/modemuser/physics/blob/main/tools/brief.py). Not yet held by code: saying what was found happens in talk; the brief's search section is its written trace.*
+*Held by [`test_procedure.py`: `test_the_record_search_ranks_all_words_and_newest_first`](https://github.com/modemuser/physics/blob/main/src/python/physics/tests/test_procedure.py), [`test_procedure.py`: `test_every_run_has_its_lab_notes`](https://github.com/modemuser/physics/blob/main/src/python/physics/tests/test_procedure.py). Tool: [`scripts/registry.py`](https://github.com/modemuser/physics/blob/main/scripts/registry.py). Not yet held by code: what was found is said in the report; the lab notes' searched-first section is its written trace.*
 
 <a id="rule-3"></a>
 

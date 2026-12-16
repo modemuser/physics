@@ -273,8 +273,7 @@ Earlier second reads found these kinds of defect; they are a useful checklist:
 
 The same rules hold for people and for automated agents: the method is [`METHOD.md`](METHOD.md), one rule a section,
 and [`CONTRIBUTING.md`](CONTRIBUTING.md) is how to set up, the commands, what a run adds, the two trees, quarantine,
-branches and ids, building and the gates before a pull request. A brief for an agent is written with `tools/brief.py`,
-and a commit with `tools/commit.py`.
+branches and ids, building and the gates before a pull request. A commit is made with `tools/commit.py`.
 
 Resources: Lean builds are slow and sequential, and some modules peak at about 16 GB (`tools/heavy_modules.log`): build
 in the background, one module at a time on a smaller machine. The Python suite runs in several minutes; one module's

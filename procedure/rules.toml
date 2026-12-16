@@ -1,11 +1,12 @@
 # The method's one source (16 Dec). Every rule of the method is here, and nowhere else: METHOD.md and the site's method
-# page are generated from this file (python tools/procedure.py --method), the short form a session or a brief loads is
-# printed by python tools/procedure.py --short, and README.md, CONTRIBUTING.md and AGENTS.md link to METHOD.md and
-# restate no rule. procedure/README.md says how the pieces fit. Each rule has:
+# page are generated from this file (python tools/procedure.py --method), the short form is printed by
+# python tools/procedure.py --short, and README.md, CONTRIBUTING.md and AGENTS.md link to METHOD.md and restate no rule.
+# The method states what a result must meet and how it is checked, for anyone, a person or an agent alike; how the work
+# is organised is not part of it. procedure/README.md says how the pieces fit. Each rule has:
 #   number      its public number, 1, 2, ... in order
 #   private     the number of the firm rule it carries in the private working list (the public list is that list
 #               filtered to the method, in its order; private_only names the rules not carried, with the reason)
-#   short       one line of at most 120 characters: the rule itself, as a session or a brief loads it
+#   short       one line of at most 120 characters: the rule itself, as the short form prints it
 #   statement   the rule in full, one line
 #   text        a short paragraph: what the rule means in practice
 #   held_by     the checks that enforce it, "path::function", each run by physics.tests.run_all or tools/check.sh
@@ -18,25 +19,22 @@ How a claim here is made, checked and shown. Each rule below says what holds it:
 holds even when memory does not, or, where no code can hold it yet, the reason.
 """
 
-four_lines = """
-**TEST-DRIVEN PHYSICS. Every run, every brief, every agent, no exception:**
+lines = """
+**TEST-DRIVEN PHYSICS. Every target, every run, no exception:**
 **1. The test list comes FIRST, as the chapter: the published and measured TARGETS, each a test that states the target.**
 **2. Run it, see it RED. Then write the physics in the package until it turns green.**
 **3. A target not reached stays an EXPECTED FAILURE (tests/targets.py) stating the target. Never a passing test that asserts the miss. It turns green, and its mark goes, when the target is reached.**
-**4. Every brief to an agent opens with these four lines, copied verbatim.**
 """
 
-four_lines_lead = "The method has a name, test-driven physics. Every result here is made in this order, by people and by agents alike:"
+lines_lead = "The method has a name, test-driven physics. Every result here is made in this order, whoever makes it:"
 
-# the four lines open every brief: tools/brief.py prints them first, read from here
-four_lines_held_by = ["src/python/physics/tests/test_procedure.py::test_the_brief_opens_with_the_four_lines",
-                      "src/python/physics/tests/test_procedure.py::test_the_four_lines_are_the_private_lists"]
-four_lines_tool = "tools/brief.py"
+lines_held_by = ["src/python/physics/tests/test_procedure.py::test_the_three_lines_are_the_private_lists_first_three",
+                 "src/python/physics/tests/test_targets.py::test_no_target_miss_is_written_as_a_pass"]
 
 failed_prediction = "A prediction that failed stays failed, in its test and its notes: never rewrite a test to match what came out."
 
 [private_only]
-7 = "how the work is shared among the agents on one machine: the organisation of the work, not the method"
+7 = "the organisation of the work, not the method"
 
 [[rule]]
 number = 1
@@ -55,23 +53,22 @@ and by the site alike (`particles/pdg_views.py` for the PDG, `nuclei/chart.py` f
 comparison that misses stays on its list, with its size. A failed prediction stays failed.
 """
 held_by = ["src/python/physics/tests/test_targets.py::test_no_target_miss_is_written_as_a_pass",
-           "src/python/physics/tests/test_targets.py::test_no_miss_is_pinned_in_the_package",
-           "src/python/physics/tests/test_procedure.py::test_the_brief_lists_the_rules_and_keeps_failed_predictions_failed"]
+           "src/python/physics/tests/test_targets.py::test_no_miss_is_pinned_in_the_package"]
 discipline = "which law or table comes next is chosen when the work is planned; registry/established.json lists each before it is tested"
 
 [[rule]]
 number = 2
 private = 2
-short = "Search first: search the records twice, with different words, before proposing or briefing a run."
-statement = "Before proposing or briefing a run, search the records with scripts/registry.py find and scripts/seen.py, twice with different words; say what was found and what is new relative to which earlier record, and never rerun what is known."
+short = "Search first: search the records twice, with different words, before starting a run; say what was found."
+statement = "Before starting a run, search the records with scripts/registry.py find and scripts/seen.py, twice with different words, and say what was found and what is new relative to which earlier record; never rerun what is known."
 text = """
-The brief for a run carries that search, run and shown (`tools/brief.py`). Every report and pull request says what
-earlier records already hold.
+A run's lab notes open with that search, the words and what they found (rule 6). Every report and pull request says
+what earlier records already hold.
 """
-held_by = ["src/python/physics/tests/test_procedure.py::test_the_brief_carries_its_search",
-           "src/python/physics/tests/test_procedure.py::test_the_brief_search_ranks_all_words_and_newest_first"]
-discipline = "saying what was found happens in talk; the brief's search section is its written trace"
-tool = "tools/brief.py"
+held_by = ["src/python/physics/tests/test_procedure.py::test_the_record_search_ranks_all_words_and_newest_first",
+           "src/python/physics/tests/test_procedure.py::test_every_run_has_its_lab_notes"]
+discipline = "what was found is said in the report; the lab notes' searched-first section is its written trace"
+tool = "scripts/registry.py"
 
 [[rule]]
 number = 3

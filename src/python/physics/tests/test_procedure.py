@@ -5,10 +5,12 @@ the number of the private firm rule it carries (the public list is the private o
 order), a short line (at most 120 characters: what a session or a brief loads), a one-line statement, a paragraph, and
 what holds it: the tests or tools that enforce it (path::function, each run by physics.tests.run_all or tools/check.sh),
 and, for what no code holds yet, "discipline" with the reason. METHOD.md is generated from it (tools/procedure.py
---method); README, CONTRIBUTING and AGENTS link to it and restate no rule. Three tools hold the steps that were remembered and then forgotten:
-tools/commit.py (commits: no signature, the author of CITATION.cff, the targets watch after a package commit),
-tools/brief.py (briefs: the four lines first, the search done and shown, the firm rules, a failed prediction kept), and
-the lab notes of every run (searched first, predictions, results, slips), read by tools/procedure.py.
+--method); README, CONTRIBUTING and AGENTS link to it and restate no rule. The public method states what a result must
+meet and how it is checked, for anyone (16 Dec): it names no workflow (who does the work, how a task is handed on, how
+one talks to an agent), which is the private setup's. Two readings hold the steps that were remembered and then
+forgotten: tools/commit.py (commits: no signature, the author of CITATION.cff, the targets watch after a package
+commit) and the lab notes of every run (searched first, predictions, results, slips), read by tools/procedure.py.
+tools/brief.py is a helping tool that no rule requires; its tests check the tool, not a rule.
 
     test_every_rule_has_a_statement_and_what_holds_it   short, statement, paragraph; held_by or discipline with its reason
     test_the_short_lines_are_short                      each short at most 120 characters; --short at most 25 lines
@@ -17,14 +19,19 @@ the lab notes of every run (searched first, predictions, results, slips), read b
     test_the_rules_follow_the_private_list              numbered 1, 2, ...; each carries a private rule, in order;
                                                         every private rule carried or named private_only with a reason
     test_the_rules_carry_the_method_only                no private working words (the owner, the agents' queue, ...)
-    test_the_four_lines_are_the_private_lists           the four lines, word for word, as the private list has them
+    test_the_public_method_names_no_workflow            no brief, subagent, coordinator, orchestrator, chat, prompt, "to
+                                                        an agent" in the rules, the lines, METHOD.md or the front door
+    test_the_three_lines_are_the_private_lists_first_three   the method's three lines, word for word, as the private
+                                                        list's first three (its fourth is the private setup's)
     test_method_md_is_generated_from_the_rules          METHOD.md is tools/procedure.py's render, its header says so
     test_the_front_door_restates_no_rule                README, CONTRIBUTING, AGENTS: no 12 words of a rule; a link
     test_the_commit_tool_refuses_a_signature            an attribution trailer or a generated-with line is refused
     test_the_commit_tool_takes_the_authors_name_from_the_citation
     test_the_commit_tool_watches_the_targets_after_a_package_commit
     test_no_commit_on_this_branch_carries_a_signature   since the merge base with main (or the last 200)
-    test_the_brief_opens_with_the_four_lines            verbatim, first
+    test_the_record_search_ranks_all_words_and_newest_first   rule 2's search: all words first, then the newest
+    the tool tools/brief.py (checked as a tool; no rule requires it):
+    test_the_brief_opens_with_the_three_lines_and_a_fourth   the method's lines, then the private fourth or a generic one
     test_the_brief_carries_its_search                   two searches with different words, each named, the tree named
     test_the_brief_search_ranks_all_words_and_newest_first
     test_the_brief_lists_the_rules_and_keeps_failed_predictions_failed
@@ -118,8 +125,8 @@ def test_the_short_lines_are_short() -> None:
     out = str(_fn(_procedure(), "render_short")())
     lines = out.strip().splitlines()
     assert len(lines) <= SHORT_LINES_MAX, f"--short is {len(lines)} lines"
-    four = cast(str, _fn(_procedure(), "four_lines")()).strip()
-    assert out.startswith(four), "--short opens with the four lines"
+    lines = cast(str, _fn(_procedure(), "method_lines")()).strip()
+    assert out.startswith(lines), "--short opens with the method's lines"
     for r in _rules():
         assert str(r["short"]) in out and str(r["statement"]) not in out, r["number"]
 
@@ -139,13 +146,16 @@ def test_every_check_named_exists() -> None:
         tool = r.get("tool")
         if tool is not None and not (ROOT / str(tool)).is_file():
             absent.append(f"rule {r['number']}: no tool {tool}")
-    four = cast(dict[str, Any], _fn(_procedure(), "data")())
-    for c in cast(list[str], four.get("four_lines_held_by", [])):
+    d = cast(dict[str, Any], _fn(_procedure(), "data")())
+    held = cast(list[str], d.get("lines_held_by", []))
+    assert held, "the method's lines name what holds them"
+    for c in held:
         path, fn = c.split("::")
         if not (ROOT / path).is_file() or f"def {fn}(" not in (ROOT / path).read_text():
-            absent.append(f"the four lines: no {c}")
-    if not (ROOT / str(four.get("four_lines_tool", ""))).is_file():
-        absent.append("the four lines: no tool")
+            absent.append(f"the method's lines: no {c}")
+    tool = d.get("lines_tool")
+    if tool is not None and not (ROOT / str(tool)).is_file():
+        absent.append(f"the method's lines: no tool {tool}")
     assert absent == [], absent
 
 
@@ -205,17 +215,65 @@ def test_the_rules_carry_the_method_only() -> None:
     assert hits == [], f"private working words in procedure/rules.toml: {hits}"
 
 
-def test_the_four_lines_are_the_private_lists() -> str | None:
-    ours = cast(str, _fn(_procedure(), "four_lines")())
+# A workflow word: how the work is organised and handed on, and how one talks to agents (16 Dec, the owner: "I don't
+# want to dictate how people work or how they speak to their agents"). "agent" alone is allowed, as in "a person or an
+# agent" alike; a path to the helping tool tools/brief.py is a file name, not a sentence about briefing.
+WORKFLOW_WORDS = (r"\bbrief(?:s|ed|ing)?\b", r"\bsub-?agents?\b", r"\bcoordinators?\b", r"\borchestrat\w*",
+                  r"\bto an agent\b", r"\bchats?\b", r"\bprompts?\b")
+TOOL_PATH = re.compile(r"(?:tools/)?brief\.py")
+
+
+def _workflow_hits(text: str) -> list[str]:
+    text = TOOL_PATH.sub(" ", text)
+    return [m.group(0) for w in WORKFLOW_WORDS for m in re.finditer(w, text, re.I)]
+
+
+def test_the_public_method_names_no_workflow() -> None:
+    """The public method states what a result must meet and how it is checked, for anyone, person or agent; who does
+    the work, how a task is handed on and how one talks to agents is the private setup's, not in public files: no
+    workflow word in rules.toml (its rules' shorts, statements, paragraphs and disciplines, the lines, the lead, the
+    preface, the reasons a rule stays private, and the file whole), in METHOD.md, or in the front door."""
+    d = cast(dict[str, Any], _fn(_procedure(), "data")())
+    pieces: dict[str, str] = {"preface": str(d.get("preface", "")), "lines": str(d.get("lines", "")),
+                              "lines_lead": str(d.get("lines_lead", "")),
+                              "failed_prediction": str(d.get("failed_prediction", ""))}
+    for k, v in cast(dict[str, Any], d.get("private_only", {})).items():
+        pieces[f"private_only {k}"] = str(v)
+    for r in _rules():
+        for field in ("short", "statement", "text", "discipline"):
+            pieces[f"rule {r['number']} {field}"] = str(r.get(field, ""))
+    pieces["procedure/rules.toml"] = RULES.read_text()
+    pieces["METHOD.md"] = (ROOT / "METHOD.md").read_text()
+    for name in FRONT_DOOR:
+        pieces[name] = (ROOT / name).read_text()
+    # what holds a rule or the lines: a check's name read as words (test_the_brief_... names a brief)
+    for r in _rules():
+        pieces[f"rule {r['number']} held_by"] = " ".join(_held(r)).replace("_", " ")
+    pieces["lines_held_by"] = " ".join(str(c) for c in d.get("lines_held_by", [])).replace("_", " ")
+    found = {k: h for k, v in pieces.items() if (h := _workflow_hits(v))}
+    assert found == {}, f"workflow words in the public method: {found}"
+    # a helping tool may stay public, but no rule requires it
+    required = [str(r["tool"]) for r in _rules() if r.get("tool")] + [str(d.get("lines_tool", ""))]
+    assert not [t for t in required if TOOL_PATH.search(t)], f"a rule requires the brief tool: {required}"
+
+
+def test_the_three_lines_are_the_private_lists_first_three() -> str | None:
+    """The method's public lines are three, with their heading: targets as tests first; red, then green; a target not
+    reached an expected failure. Word for word they are the private list's first three; its fourth line, on briefs, is
+    the private setup's."""
+    d = cast(dict[str, Any], _fn(_procedure(), "data")())
+    assert "four_lines" not in d, "the public lines are three: the key is lines"
+    assert "whoever makes it" in str(d.get("lines_lead", "")), d.get("lines_lead")
+    ours = cast(str, _fn(_procedure(), "method_lines")())
     lines = [x for x in ours.strip().splitlines() if x.strip()]
-    assert len(lines) == 5 and lines[0].startswith("**TEST-DRIVEN PHYSICS."), lines
-    assert [x[:4] for x in lines[1:]] == ["**1.", "**2.", "**3.", "**4."], lines
+    assert len(lines) == 4 and lines[0].startswith("**TEST-DRIVEN PHYSICS."), lines
+    assert [x[:4] for x in lines[1:]] == ["**1.", "**2.", "**3."], lines
     theirs = cast(Callable[[], "list[str] | None"], _fn(_procedure(), "private_four_lines"))()
     if theirs is None:
         return "skip"
     def norm(s: str) -> str:
         return " ".join(s.replace("**", "").split())
-    assert [norm(x) for x in lines[1:]] == [norm(x) for x in theirs], (lines[1:], theirs)
+    assert [norm(x) for x in lines[1:]] == [norm(x) for x in theirs[:3]], (lines[1:], theirs)
 
 
 METHOD_HEADER = "generated from procedure/rules.toml by tools/procedure.py --method; do not edit"
@@ -238,9 +296,9 @@ def _words(text: str) -> list[str]:
 
 def test_the_front_door_restates_no_rule() -> None:
     """README, CONTRIBUTING and AGENTS restate no rule: no run of twelve words of any rule (its short line, statement
-    or paragraph), of the four lines or of the failed-prediction line stands in them; each links to METHOD.md."""
+    or paragraph), of the method's lines or of the failed-prediction line stands in them; each links to METHOD.md."""
     d = cast(dict[str, Any], _fn(_procedure(), "data")())
-    sources = [str(d["four_lines"]), str(d["failed_prediction"])]
+    sources = [str(d["lines"]), str(d["failed_prediction"])]
     for r in _rules():
         sources += [str(r["short"]), str(r["statement"]), str(r["text"])]
     shingles: dict[tuple[str, ...], str] = {}
@@ -324,7 +382,7 @@ def test_no_commit_on_this_branch_carries_a_signature() -> str | None:
     assert signed == [], f"commits carrying a signature: {signed}"
 
 
-# -- briefs (rules 1, 2 and the four lines) --------------------------------------------------------------------
+# -- the record search (rule 2), and the helping tool tools/brief.py (a tool's tests; no rule requires the tool) --
 
 WORDS = (("dark", "sphere"), ("spinning", "charge"))
 
@@ -335,9 +393,19 @@ def _brief() -> str:
     return str(_fn(brief, "build")("the dark sphere", [list(w) for w in WORDS], "Do the task."))
 
 
-def test_the_brief_opens_with_the_four_lines() -> None:
-    four = cast(str, _fn(_procedure(), "four_lines")()).strip()
-    assert _brief().startswith(four + "\n"), _brief()[:400]
+GENERIC_FOURTH = "**4. Whoever does this work keeps these lines.**"
+
+
+def test_the_brief_opens_with_the_three_lines_and_a_fourth() -> None:
+    """A brief opens with four lines: the method's three (with their heading) from rules.toml, then the private list's
+    fourth when the private list is on this machine, else a generic fourth."""
+    brief = _load("brief")
+    fourth = _fn(brief, "fourth_line")
+    assert fourth(None) == GENERIC_FOURTH and fourth([]) == GENERIC_FOURTH
+    assert fourth(["**1. a**", "**2. b**", "**3. c**", "**4. d**"]) == "**4. d**"
+    lines = cast(str, _fn(_procedure(), "method_lines")()).strip()
+    private = cast(Callable[[], "list[str] | None"], _fn(_procedure(), "private_four_lines"))()
+    assert _brief().startswith(lines + "\n" + fourth(private) + "\n"), _brief()[:600]
 
 
 def test_the_brief_carries_its_search() -> None:
@@ -377,6 +445,10 @@ def test_the_brief_search_ranks_all_words_and_newest_first() -> None:
         assert any("CRY-NEW-506" in line for line in hits), (query, hits)
         assert any("CRY-NEW-507" in line for line in hits), (query, hits)
 
+
+def test_the_record_search_ranks_all_words_and_newest_first() -> None:
+    """Rule 2's search, scripts/registry.py find: the records that hold every word come first, and among records that
+    hold as many words, the newest first."""
     reg_mod_path = ROOT / "scripts" / "registry.py"
     spec = importlib.util.spec_from_file_location("scripts_registry", reg_mod_path)
     assert spec is not None and spec.loader is not None
@@ -388,6 +460,7 @@ def test_the_brief_search_ranks_all_words_and_newest_first() -> None:
     with redirect_stdout(buf):
         reg.find(["neutron", "star"], limit=20)
     pairs = re.findall(r"\[(\d+)/2\] (\S+)", buf.getvalue())
+    assert pairs and int(pairs[0][0]) == 2, buf.getvalue()[:400]
     dates = {r["id"]: r.get("date", "") for r in reg.load("all")}
     matched = [(int(k), dates[i]) for k, i in pairs]
     assert matched == sorted(matched, reverse=True), list(zip(pairs, matched))

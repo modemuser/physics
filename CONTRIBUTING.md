@@ -24,7 +24,6 @@ physics (at) misera (dot) org.
     python3 tools/touched_tests.py                 # the test modules a change touches
     cd src/python && python -m physics.tests.<module>   # one module's tests
     cd src/python && python -m physics.tests.run_all    # the whole suite (several minutes)
-    python3 tools/brief.py --topic ... --words ... --words ... --task task.md   # a brief for an agent
     python3 tools/commit.py "message" paths...     # a commit (METHOD.md, rule 7)
 
 ## 3. What a run adds

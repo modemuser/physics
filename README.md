@@ -78,7 +78,7 @@ paper/      the papers' LaTeX sources: the abstract, note, letter, article, book
 registry/   the records, one a claim (registry/results/*.jsonl), the book's sections, the established results
 sims/       the runs, runNNNN/ each with its lab notes
 scripts/    the generators (the map, the web papers) and the searches
-tools/      the checks (tools/check.sh), claim lookup, the commit and brief tools, the site build
+tools/      the checks (tools/check.sh), claim lookup, the commit tool, the site build
 notes/      the glossary, the established results in full, the two trees
 docs/       generated Markdown indexes (MAP.md, ESTABLISHED.md, SPINE-INDEX.md, ...) and PREMISES.md
 site/       not tracked: every generated page (tools/build_site.sh)

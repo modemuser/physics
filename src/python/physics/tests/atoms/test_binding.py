@@ -11,6 +11,7 @@ from physics.e8 import Root
 from physics.machine import reflect as F
 from physics.nuclei import seesaws as S
 from physics.tests.targets import expected_failure, run_module
+from physics.modem.reading_point import reading_point
 
 SLOTS = S.all_slots()
 PAIRS = [(k, l) for k in SLOTS for l in SLOTS if len(k & l) == 1]
@@ -374,7 +375,7 @@ def test_owed_the_holon_sets_the_energy_at_which_hydrogens_alpha_is_read() -> No
     from fractions import Fraction
     from physics.modem import lens, projection, screening as SC
     from physics.data import pdg as M
-    inv128 = 1 / float(projection.fine_structure(Fraction(-1, 4)))
+    inv128 = 1 / float(projection.fine_structure(reading_point()))
     assert inv128 == 128
     m = {k: si.convert(M.mass(i).value, "MeV", "GeV")
          for k, i in (("e", "S003"), ("mu", "S004"), ("tau", "S035"), ("t", "Q007"), ("p", "S016"), ("n", "S017"))}

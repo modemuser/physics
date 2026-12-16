@@ -13,6 +13,7 @@ from physics.machine import reflect as F
 from physics.modem import lens, modulation as Mod, projection as P
 from physics.spacetime import gravity, net
 from physics.thermo import entropy as Ent, modem_information as MI
+from physics.modem.reading_point import reading_point
 
 ROOTS = [e8.Root(r) for r in e8.ROOTS]
 
@@ -153,7 +154,7 @@ def test_information_of_holons_adds_and_a_hole_of_their_mass_overtakes_past_n_st
     assert len(set(eight.values())) == len(ROOTS)
     pairs = {(eight[a], eight[b]) for a in ROOTS[::3] for b in ROOTS}
     assert len(pairs) == len(ROOTS[::3]) * len(ROOTS)
-    aG = P.gravitational_coupling(Fraction(-1, 4))
+    aG = P.gravitational_coupling(reading_point())
     assert aG == Fraction(1, 2 ** 127)
     n_star = MI.holons_hole_crossing()
     assert abs(n_star / (2 ** 127 * math.log(240) / (2 * alphabet.turn())) - 1) < 1e-12

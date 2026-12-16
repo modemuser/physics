@@ -13,6 +13,7 @@ from physics.machine import reflect as F, tick
 from physics.modem import lens, modulation as M, momentum as Mm
 from physics.modem.places import Places
 from physics.spacetime import gravity, net
+from physics.modem.reading_point import reading_point
 
 ROOTS = [e8.Root(r) for r in e8.ROOTS]
 
@@ -299,7 +300,7 @@ def test_the_horizon_is_where_the_inversion_meets_itself() -> None:
             assert gravity.areal_radius(M, rho) >= gravity.areal_radius(M, M / 2) == 2 * M
         assert gravity.clock(M, M / 2) == 0
         assert gravity.horizon_entropy_over_pi(M) == (2 * M) ** 2          # S/pi = R^2 = A/(4 pi)
-    aG = P.gravitational_coupling(Fraction(-1, 4))
+    aG = P.gravitational_coupling(reading_point())
     T = alphabet.turn()                                  # 4 pi, two turns
     S = lambda N: 2 * T * N * N * float(aG)
     assert abs(S(2 ** 63.5 / math.sqrt(2 * T)) - 1) < 1e-12

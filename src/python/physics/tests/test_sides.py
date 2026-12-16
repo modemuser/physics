@@ -4,7 +4,7 @@ from __future__ import annotations
 import os
 import sys
 
-from physics import sides
+from physics import config, sides
 from physics.tests.targets import expected_failure, run_module
 
 
@@ -105,16 +105,18 @@ def test_no_working_word_hinge() -> None:
     assert not _hinge_words()
 
 
-@expected_failure("u = -1/4, where the modem reads the couplings, is a bare constant (thermo.modem_information.HINGE_U), "
-                  "neither a put-in in config with its price nor derived from the structure")
 def test_the_reading_point_is_priced_or_derived() -> None:
     """The point u = -1/4 on the projection carries alpha_em = 1/128, alpha_W = 1/30, alpha_s = 1/10, sin^2 = 15/64 and
     alpha_G = 2^-127 x 1/128. Rule 4: a put-in lives in config with its price. Target: it is read from config (or from a
-    tested law), and no module defines it as a bare Fraction(-1, 4)."""
+    tested law), and no module defines it as a bare Fraction(-1, 4). Reached in run 2753: u = 2 omega - 1 with omega the
+    full-symmetry weak angle 3/8 computed on E8's roots (modem.reading_point); the identification is config
+    "reading_share" (a put-in, priced); tests/modem/test_reading_point.py guards every copy."""
     from physics.thermo import modem_information as MI
+    from physics.modem import reading_point as R
     import inspect
     src = inspect.getsource(MI)
     assert "HINGE_U = Fraction(-1, 4)" not in src
+    assert R.reading_point() == 2 * R.unified_weak_angle() - 1 and config.setting("reading_share").kind == "put in"
 
 
 _TRIVIAL = {"Fraction(0)", "Fraction(1)", "Fraction(-1)", "Fraction(0, 1)", "Fraction(1, 1)", "Fraction(-1, 1)"}

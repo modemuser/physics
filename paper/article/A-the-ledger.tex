@@ -3,10 +3,10 @@
 % are the package's: regenerate them with
 %   cd src/python && python -m physics.config --ledger      (the counts, the laws, the price list)
 %   cd src/python && python -m physics.config               (every setting: value, meaning, users)
-% the short description of each setting is written from its meaning there. Counts when written: given 4, put in 58, interpretation 21, numerics 7, borrowed 31, found 6, total 127.
+% the short description of each setting is written from its meaning there. Counts when written: given 4, put in 59, interpretation 21, numerics 7, borrowed 31, found 6, total 128.
 \section{The ledger of what is put in}\label{app:ledger}
 
-Every number and choice the code reads that the structure does not give is a setting in one file, with a kind, a value, a meaning and the functions that read it (see \emph{What is put in and what is not reached}). The tables below list all 127 of them by kind: 4 given, 58 put in, 21 interpretations, 7 numerics, 31 borrowed laws, 6 found laws. The \emph{price} of a number put in or given is the kind of number it is: whole, rational, algebraic, read at the modem, measured, or a switch between readings; a priced interpretation is marked too. \emph{Used by} names the package's modules and, after the colon, their functions.
+Every number and choice the code reads that the structure does not give is a setting in one file, with a kind, a value, a meaning and the functions that read it (see \emph{What is put in and what is not reached}). The tables below list all 128 of them by kind: 4 given, 59 put in, 21 interpretations, 7 numerics, 31 borrowed laws, 6 found laws. The \emph{price} of a number put in or given is the kind of number it is: whole, rational, algebraic, read at the modem, measured, or a switch between readings; a priced interpretation is marked too. \emph{Used by} names the package's modules and, after the colon, their functions.
 
 {\footnotesize\setlength{\tabcolsep}{3pt}
 
@@ -22,7 +22,7 @@ Units, the full turn, and the observer's depth on the lens.
 \texttt{observer\_\allowbreak{}depth} & The observer's depth $y$ on the lens, $\tanh y = u$: a carrier of period $d$ reaches the observer with $\operatorname{sech}^{2d} y$. Set at the thirds, $u = 1/3$, $\operatorname{sech}^2 y = 8/9 = 4\alpha\omega$. To find: what fixes the depth, or whether it is the probe's scale. & $\tfrac12\ln 2$ \newline\emph{modem} & \texttt{modem.\allowbreak{}lens}: \texttt{observer\_\allowbreak{}masses}, \texttt{focus\_\allowbreak{}weight} \\
 \end{longtable}
 
-\subsection*{Put in (58)}
+\subsection*{Put in (59)}
 Numbers and choices the structure does not yet give. Grouped as the text groups them: the walk and the atom, the machine and the modem, gravity, the measured, the couplings, the nuclear chart.
 % from: python -m physics.config (section [put in]) and config.PRICES
 \begin{longtable}{@{}>{\raggedright}p{0.17\linewidth}>{\raggedright}p{0.38\linewidth}>{\raggedright}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.28\linewidth}@{}}
@@ -69,6 +69,7 @@ Numbers and choices the structure does not yet give. Grouped as the text groups 
 \texttt{mass\_\allowbreak{}ratio\_\allowbreak{}mp\_\allowbreak{}me} & The proton's mass over the electron's, measured; in the machine the two are mirror roots of equal weight, ratio one. & CODATA 2022 \newline\emph{measured} & \texttt{atoms.\allowbreak{}on\_\allowbreak{}the\_\allowbreak{}net}: \texttt{net\_\allowbreak{}atom}, \texttt{net\_\allowbreak{}atom\_\allowbreak{}states}; \texttt{atoms.\allowbreak{}hydrogen}: \texttt{MinimalAtom}, \texttt{scale\_\allowbreak{}ratio\_\allowbreak{}audit} \\
 \texttt{helium4\_\allowbreak{}binding} & Helium-4's binding: the unit of the nuclear chart. & IAEA \newline\emph{measured} & \texttt{nuclei.\allowbreak{}chart}: \texttt{binding}, \texttt{terms} \\
 \texttt{deuteron\_\allowbreak{}binding} & The deuteron's binding: a bit of kind in the chart is $20\ln 2$ of it. & IAEA \newline\emph{measured} & \texttt{nuclei.\allowbreak{}chart}: \texttt{bit} \\
+\texttt{reading\_\allowbreak{}share} & Where on the projection the modem reads the couplings: at the bit share $\omega$ equal to the weak angle at full symmetry, $\sin^2\theta_W = 3/8$, computed on $E_8$'s roots, so that $u = 2\omega - 1 = -1/4$ and $\alpha_{\rm em} = 1/128$, $\sin^2\theta_W = 15/64$, $\alpha_G = 2^{-127}/128$. The angle is derived; that a share of the projection equals it is not \mk{C CRY-NEW-549}. To find: why the share of bits where the modem reads equals that angle. & unified weak angle \newline\emph{switch} & \texttt{modem.reading\_\allowbreak{}point}: \texttt{reading\_\allowbreak{}share}, \texttt{reading\_\allowbreak{}point} \\
 \texttt{weak\_\allowbreak{}per\_\allowbreak{}day} & $\alpha_W = 1/\daleth$, one per tick of the day; a count match. & $1$ \newline\emph{whole} & \texttt{modem.\allowbreak{}tick\_\allowbreak{}laws}: \texttt{weak\_\allowbreak{}coupling}; \texttt{modem.\allowbreak{}projection}: \texttt{weak\_\allowbreak{}coupling} \\
 \texttt{strong\_\allowbreak{}per\_\allowbreak{}day} & $\alpha_s = 3/\daleth$, the hour over the day; a working assumption. & $3$ \newline\emph{whole} & \texttt{modem.\allowbreak{}tick\_\allowbreak{}laws}: \texttt{strong\_\allowbreak{}coupling}; \texttt{modem.\allowbreak{}projection}: \texttt{strong\_\allowbreak{}coupling} \\
 \texttt{gravity\_\allowbreak{}halvings} & $\alpha_G = \alpha(u)\,2^{-\beth}$: the charge's coupling halved once a tick of the year; $2^{-127}$ at the modem. A count match. & $\beth$ \newline\emph{whole} & \texttt{modem.\allowbreak{}tick\_\allowbreak{}laws}: \texttt{gravitational\_\allowbreak{}coupling}; \texttt{modem.\allowbreak{}projection}: \texttt{gravitational\_\allowbreak{}coupling} \\

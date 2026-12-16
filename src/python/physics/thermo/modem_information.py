@@ -29,11 +29,18 @@ from physics import alphabet
 from physics import e8
 from physics.machine import reflect as F, tick
 from physics.modem import modulation as Mod, projection as P
+from physics.modem.reading_point import reading_point
 from physics.thermo import information
 from physics.counts import RANK
 
 ROOTS: tuple[e8.Root, ...] = tuple(e8.Root(r) for r in e8.ROOTS)
-HINGE_U = Fraction(-1, 4)                  # the hinge, where alpha_G is read (modem.projection)
+
+
+def __getattr__(name: str) -> Fraction:
+    """HINGE_U, the old name of the reading point u = -1/4 where alpha_G is read: modem.reading_point.reading_point()"""
+    if name == "HINGE_U":
+        return reading_point()
+    raise AttributeError(name)
 
 
 # ---- area ------------------------------------------------------------------------------------------------------------
@@ -171,9 +178,9 @@ def holons_nats(N: float) -> float:
 
 def hole_nats(N: float) -> float:
     """A hole of N protons' mass: S = 4 pi N^2 alpha_G nats (alpha_G read at the hinge); 4 pi is two turns."""
-    return 2 * alphabet.turn() * N * N * float(P.gravitational_coupling(HINGE_U))
+    return 2 * alphabet.turn() * N * N * float(P.gravitational_coupling(reading_point()))
 
 
 def holons_hole_crossing() -> float:
     """N* = ln 240/(4 pi alpha_G): where the hole of N holons' mass holds as much as the holons."""
-    return math.log(len(ROOTS)) / (2 * alphabet.turn() * float(P.gravitational_coupling(HINGE_U)))
+    return math.log(len(ROOTS)) / (2 * alphabet.turn() * float(P.gravitational_coupling(reading_point())))

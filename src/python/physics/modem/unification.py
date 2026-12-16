@@ -26,6 +26,7 @@ from physics import alphabet
 from physics import particles
 from physics.units import JULIAN_YEAR_S     # the year as a unit of time (365.25 days of 86 400 s), a definition
 from physics.modem import screening as SC, tick_laws
+from physics.modem.reading_point import reading_point
 
 BORROWED_LAWS: tuple[str, ...] = ("one_loop_running", "proton_lifetime_dim6")
 
@@ -68,15 +69,17 @@ def coefficients(families: tuple[int, ...] = (1, 2, 3), higgs_places: tuple[int,
     return tuple(out)
 
 
-def hinge_inverse_couplings() -> tuple[Fraction, Fraction, Fraction]:
-    """(1/alpha_1, 1/alpha_2, 1/alpha_3) at the hinge: (k (1/alpha_em - 1/alpha_W), 1/alpha_W, 1/alpha_s)"""
-    a_em, a_w, a_s = tick_laws.fine_structure(Fraction(-1, 4)), tick_laws.weak_coupling(), tick_laws.strong_coupling()
+def hinge_inverse_couplings(u: Fraction | None = None) -> tuple[Fraction, Fraction, Fraction]:
+    """(1/alpha_1, 1/alpha_2, 1/alpha_3) at the reading point u (modem.reading_point when None):
+    (k (1/alpha_em - 1/alpha_W), 1/alpha_W, 1/alpha_s)"""
+    u = reading_point() if u is None else u
+    a_em, a_w, a_s = tick_laws.fine_structure(u), tick_laws.weak_coupling(), tick_laws.strong_coupling()
     return hypercharge_normalisation() * (1 / a_em - 1 / a_w), 1 / a_w, 1 / a_s
 
 
-def hinge_weak_angle() -> Fraction:
-    """sin^2 theta_W = alpha_em/alpha_2 at the hinge: 30/128 = 15/64"""
-    return tick_laws.fine_structure(Fraction(-1, 4)) / tick_laws.weak_coupling()
+def hinge_weak_angle(u: Fraction | None = None) -> Fraction:
+    """sin^2 theta_W = alpha_em/alpha_2 at the reading point u (modem.reading_point when None): 30/128 = 15/64"""
+    return tick_laws.fine_structure(reading_point() if u is None else u) / tick_laws.weak_coupling()
 
 
 @dataclass(frozen=True)
@@ -114,7 +117,7 @@ def weak_angle_from_three_meeting(families: tuple[int, ...] = (1, 2, 3),
     t = (k/alpha_em - (1 + k)/alpha_3)/(b_1 + k b_2 - (1 + k) b_3), 1/alpha_2 = 1/alpha_3 + (b_2 - b_3) t"""
     k = hypercharge_normalisation()
     b1, b2, b3 = coefficients(families, higgs_places)
-    inv_em, inv_s = 1 / tick_laws.fine_structure(Fraction(-1, 4)), 1 / tick_laws.strong_coupling()
+    inv_em, inv_s = 1 / tick_laws.fine_structure(reading_point()), 1 / tick_laws.strong_coupling()
     t = (k * inv_em - (1 + k) * inv_s) / (b1 + k * b2 - (1 + k) * b3)
     return t, (inv_s + (b2 - b3) * t) / inv_em
 

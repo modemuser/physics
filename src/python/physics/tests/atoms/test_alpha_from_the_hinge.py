@@ -9,6 +9,7 @@ from physics.data import codata
 from physics.modem import projection, screening as SC
 from physics.data import pdg as M
 from physics.tests.targets import expected_failure, run_module
+from physics.modem.reading_point import reading_point
 
 
 def _pairs_and_scales():
@@ -24,7 +25,7 @@ def test_the_hinge_read_at_the_z_with_the_w_gives_alpha_at_zero() -> None:
     charge squared times its Mercator distance, the W antiscreens with w = -21/4. Read at M_Z: 137.06 against 137.036
     (the on-shell chain, with the process constant -5/3 and no W, gave 136.064 and needed 185 GeV)."""
     pairs, m = _pairs_and_scales()
-    inv128 = 1 / float(projection.fine_structure(Fraction(-1, 4)))
+    inv128 = 1 / float(projection.fine_structure(reading_point()))
     inv0 = SC.inverse_alpha_at_zero_read_by_the_modem(inv128, m["Z"], pairs, m["W"])
     target = 1 / codata.value("fine-structure constant")[0]
     assert abs(inv0 - target) < config.get("alpha_one_loop_budget"), (inv0, target)

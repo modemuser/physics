@@ -10,6 +10,7 @@ import sympy as sp
 
 from physics import alphabet, e8
 from physics.e8 import series as S
+from physics.modem.reading_point import reading_point
 
 PLASTIC = max(r for r in sp.Poly(sp.Symbol("x") ** 3 - sp.Symbol("x") - 1).nroots() if r.is_real)
 
@@ -238,10 +239,10 @@ def test_the_laws_carry_the_ticks() -> None:
     assert [windows.energy_gev(k, 1.0) for k in (daleth, gimel, aleph, beth)] == [1.0, 3.0, 30.0, 0.25]
     kappa, unit = few_body.walk_scale(1.0)
     assert kappa == 1.0 / daleth and math.isclose(unit, math.sqrt(3 * daleth / 2)) and math.isclose(unit, 3 * math.sqrt(5))
-    for u in (Fraction(0), Fraction(-1, 4)):
+    for u in (Fraction(0), reading_point()):
         al, om = P.alpha_omega_from_u(u)
         assert P.fine_structure(u) == (1 - u * u) / beth == 4 * al * om / beth == al * om / daleth
-    assert P.fine_structure(Fraction(0)) == Fraction(1, beth) and P.fine_structure(Fraction(-1, 4)) == Fraction(1, 128)
+    assert P.fine_structure(Fraction(0)) == Fraction(1, beth) and P.fine_structure(reading_point()) == Fraction(1, 128)
     assert P.weak_coupling() == Fraction(1, daleth) and P.strong_coupling() == Fraction(3, daleth) == Fraction(1, gimel)
     assert config.get("gravity_halvings") == beth
     assert P.gravitational_coupling(Fraction(0)) == P.fine_structure(Fraction(0)) / 2 ** beth

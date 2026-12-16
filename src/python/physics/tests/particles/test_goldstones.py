@@ -12,6 +12,7 @@ from physics.e8 import inner
 from physics.modem import projection, screening as SC
 from physics.particles import goldstones as G
 from physics.data import pdg as M
+from physics.modem.reading_point import reading_point
 
 BUDGET = config.get("alpha_one_loop_budget")
 
@@ -61,7 +62,7 @@ def test_the_w_pair_eats_one_charged_complex_scalar_whatever_the_doublet() -> No
 def _room_and_masses():
     from physics.tests.atoms.test_alpha_from_the_hinge import _pairs_and_scales
     pairs, m = _pairs_and_scales()
-    inv128 = 1 / float(projection.fine_structure(Fraction(-1, 4)))
+    inv128 = 1 / float(projection.fine_structure(reading_point()))
     inv0 = SC.inverse_alpha_at_zero_read_by_the_modem(inv128, m["Z"], pairs, m["W"])
     target = 1 / codata.value("fine-structure constant")[0]
     return G.alpha_zero_room(inv0, target, BUDGET), m

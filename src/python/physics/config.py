@@ -1262,6 +1262,19 @@ def _make_defaults() -> dict[str, Setting]:
             used_by=("modem.tick_laws.gravitational_coupling", "modem.projection.gravitational_coupling"),
         ),
         Setting(
+            name="reading_share",
+            value="unified weak angle",
+            meaning="Put in (run 2753, CRY-NEW-549): the modem reads the couplings at the point of the projection where "
+                    "the bit share omega equals sin^2 theta_W at full symmetry, 3/8 (computed on E8's roots, "
+                    "modem.reading_point.unified_weak_angle), so u = 2 omega - 1 = -1/4: alpha_em = 1/128, sin^2 = 15/64, "
+                    "alpha_G = 2^-127. The angle is derived; that a share of the projection equals it is not. A Fraction "
+                    "here reads at that omega instead",
+            kind="put in",
+            used_by=("modem.reading_point.reading_share", "modem.reading_point.reading_point"),
+            to_find="why the share of bits where the modem reads equals the full-symmetry weak angle (a lead: run 2742's "
+                    "W3 has shares 3/8 photon, 5/8 Z, the same pair)",
+        ),
+        Setting(
             name="universe_combinations",
             value=1920,
             meaning="N alpha_G^2 = 1920: the universe's count over Dirac's machine count (run 2532, CRY-NEW-352; read from Planck's H0, 1919.8 +- 11.9; 8 x 240 = 16 x 120 = |W(D5)|, which one open)",
@@ -1428,6 +1441,7 @@ def _prices() -> dict[str, NumberClass]:
         "strong_per_day": NumberClass("whole", 3, "3"),
         "gravity_halvings": NumberClass("whole", 120, "120 = the body"),
         "universe_combinations": NumberClass("whole", 1920, "1920"),
+        "reading_share": NumberClass("switch"),
         "scoreboard_close": NumberClass("rational", Fr(1, 1000), "1/1000: one part in a thousand"),
         "echo_surface_links": NumberClass("whole", 1, "1 link"),
         "white_dwarf_helium_layer": NumberClass("rational", Fr(1, 100), "1/100"),

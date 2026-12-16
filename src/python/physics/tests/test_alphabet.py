@@ -8,6 +8,7 @@ import sys
 from fractions import Fraction
 
 from physics import alphabet as A
+from physics.modem.reading_point import reading_point
 
 SLOW: list[str] = []
 
@@ -76,12 +77,12 @@ def test_the_laws_with_the_ticks_are_one_module() -> None:
     from physics.spacetime import cosmos
     assert windows.energy_gev(A.GIMEL, 1.0) == T.window_energy(A.GIMEL, 1.0) == 3.0
     assert few_body.walk_scale(1.0) == T.walk_scale(1.0)
-    assert P.fine_structure(Fraction(-1, 4)) == T.fine_structure(Fraction(-1, 4)) == Fraction(1, 128)
+    assert P.fine_structure(reading_point()) == T.fine_structure(reading_point()) == Fraction(1, 128)
     assert T.fine_structure(Fraction(0)) == Fraction(1, A.BETH)
     assert P.weak_coupling() == T.weak_coupling() == Fraction(1, A.DALETH)
     assert P.strong_coupling() == T.strong_coupling() == Fraction(1, A.GIMEL)
     assert P.body() == T.year() == A.BETH
-    assert P.gravitational_coupling(Fraction(-1, 4)) == T.gravitational_coupling(Fraction(-1, 4)) == Fraction(1, 2 ** 127)
+    assert P.gravitational_coupling(reading_point()) == T.gravitational_coupling(reading_point()) == Fraction(1, 2 ** 127)
     assert cosmos.count(Fraction(1, 2)) == T.universe_count(Fraction(1, 2)) == 16 * A.BETH * 4
 
 

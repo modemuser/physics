@@ -182,6 +182,83 @@ def diff_changes_imports(diff_text: str) -> bool:
     return False
 
 
+CONFIG_PATH = "src/python/physics/config.py"
+_HUNK_RE = re.compile(r"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
+_NAME_RE = re.compile(r'name="([^"]+)"')
+_DOTTED_RE = re.compile(r'"((?:[a-z_][a-z0-9_]*\.)+[a-z_][a-z0-9_]*)"')
+
+
+def _config_hunks(diff_text: str) -> tuple[list[int], list[str]] | None:
+    """(new-side line numbers changed, the changed lines) of config.py in diff_text; None if config.py is not in it."""
+    in_cfg, seen, lines, changed = False, False, [], []
+    for line in diff_text.splitlines():
+        if line.startswith("diff --git "):
+            in_cfg = line.rstrip().endswith("b/" + CONFIG_PATH)
+            seen = seen or in_cfg
+            continue
+        if not in_cfg or line.startswith(("+++ ", "--- ")):
+            continue
+        m = _HUNK_RE.match(line)
+        if m:
+            start, count = int(m.group(3)), int(m.group(4) or "1")
+            lines.extend(range(start, start + count) if count else [start])
+            continue
+        if line.startswith(("+", "-")):
+            changed.append(line[1:])
+    return (lines, changed) if seen else None
+
+
+def config_settings_changed(diff_text: str, root: Path = ROOT) -> set[str] | None:
+    """The names of the Settings a diff of config.py changes; None when a change lies outside every Setting (then
+    everything that imports config is touched, as before)."""
+    hunks = _config_hunks(diff_text)
+    if hunks is None:
+        return None
+    lines, changed = hunks
+    src = (root / CONFIG_PATH).read_text(encoding="utf-8").splitlines()
+    starts = [i for i, l in enumerate(src, 1) if l.strip() == "Setting("]
+    names: set[str] = {m.group(1) for l in changed for m in [_NAME_RE.search(l)] if m}
+    for n in lines:
+        before = [s for s in starts if s <= n]
+        if not before:
+            return None
+        start = before[-1]
+        end = next((s for s in starts if s > start), len(src) + 1)
+        block_end = next((i for i in range(start, min(end, len(src) + 1)) if src[i - 1].strip() == "),"), end - 1)
+        if n > block_end:
+            return None
+        found = next((m.group(1) for l in src[start - 1:block_end] for m in [_NAME_RE.search(l)] if m), None)
+        if found is None:
+            return None
+        names.add(found)
+    return names
+
+
+def _config_seeds(diff_text: str, root: Path) -> set[str] | None:
+    """The modules a config change reaches: those that name a changed setting, and those its changed used_by lists."""
+    names = config_settings_changed(diff_text, root=root)
+    if names is None:
+        return None
+    pkg_dir = root / "src" / "python" / "physics"
+    seeds: set[str] = {"physics.tests.test_config"}
+    for path in pkg_dir.rglob("*.py"):
+        rel = path.relative_to(pkg_dir)
+        if "__pycache__" in rel.parts or rel.as_posix() == "config.py":
+            continue
+        text = path.read_text(encoding="utf-8", errors="replace")
+        if any(f'"{n}"' in text or f"'{n}'" in text for n in names):
+            seeds.add(_path_to_module(rel))
+    hunks = _config_hunks(diff_text) or ([], [])
+    for dotted in {m for l in hunks[1] for m in _DOTTED_RE.findall(l)}:
+        parts = dotted.split(".")
+        for k in range(len(parts), 0, -1):
+            cand = pkg_dir.joinpath(*parts[:k])
+            if cand.with_suffix(".py").is_file() or (cand / "__init__.py").is_file():
+                seeds.add("physics." + ".".join(parts[:k]))
+                break
+    return seeds
+
+
 def _is_test_module(mod: str) -> bool:
     return mod.startswith("physics.tests.") and mod.rsplit(".", 1)[-1].startswith("test_")
 
@@ -196,6 +273,12 @@ def touched_for_files(changed_paths: Iterable[str], diff_text: str = "", root: P
         norm = Path(raw).as_posix().lstrip("./")
         if not (norm.startswith(PKG_PREFIX) and norm.endswith(".py")):
             continue
+        if norm == CONFIG_PATH and diff_text:
+            narrow = _config_seeds(diff_text, root)
+            if narrow is not None:          # a change inside Settings: only what reads them
+                seeds |= narrow
+                touched |= {m for m in narrow if _is_test_module(m)}
+                continue
         rel = Path(norm[len(PKG_PREFIX) :])
         mod = _path_to_module(rel)
         seeds.add(mod)

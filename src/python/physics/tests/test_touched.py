@@ -244,6 +244,41 @@ def test_commit_dry_run_prints_touched_tests() -> None:
     assert "physics.tests.test_turn" in out, out
 
 
+CONFIG = "src/python/physics/config.py"
+
+
+def _config_diff(line_no: int, text: str = "            # touched") -> str:
+    return (f"diff --git a/{CONFIG} b/{CONFIG}\n--- a/{CONFIG}\n+++ b/{CONFIG}\n"
+            f"@@ -{line_no - 1},0 +{line_no},1 @@\n+{text}\n")
+
+
+def _line_of(name: str) -> int:
+    for i, line in enumerate((ROOT / CONFIG).read_text(encoding="utf-8").splitlines(), 1):
+        if f'name="{name}"' in line:
+            return i
+    raise AssertionError(name)
+
+
+def test_a_config_change_touches_the_tests_of_its_settings_only() -> None:
+    """16 Dec: config.py is imported by nearly every module, so a change to one setting selected ~215 test modules and
+    runs committed with --no-tests. A change inside one Setting selects the modules that name that setting (and those
+    its used_by lists), the tests that import them, and test_config: not the whole package."""
+    tool = _load_tool()
+    diff = _config_diff(_line_of("law_bcs_reduced_pairing") + 1)
+    assert tool.config_settings_changed(diff, root=ROOT) == {"law_bcs_reduced_pairing"}
+    touched = tool.touched_for_files([CONFIG], diff_text=diff, root=ROOT)
+    assert "physics.tests.test_config" in touched
+    assert "physics.tests.thermo.test_superconductivity" in touched
+    assert len(touched) < 40, len(touched)
+
+
+def test_a_config_change_outside_any_setting_touches_everything_that_imports_config() -> None:
+    tool = _load_tool()
+    diff = _config_diff(3, "# a change at the top of config, outside any Setting")
+    assert tool.config_settings_changed(diff, root=ROOT) is None
+    assert len(tool.touched_for_files([CONFIG], diff_text=diff, root=ROOT)) > 100
+
+
 def main() -> int:
     return run_module(globals())
 

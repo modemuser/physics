@@ -1115,7 +1115,9 @@ def _san_pub(text: str) -> str:
     text = re.sub(r"\btower\b", "series", text, flags=re.I)
     text = re.sub(r"\bspines?\b", "book", text, flags=re.I)
     text = re.sub(r"\bropes?\b", "line", text, flags=re.I)
-    return text.replace("not_evaded", "not evaded")
+    text = re.sub(r"\bestablished\s+results?\b", "observation", text, flags=re.I)
+    text = re.sub(r"\bproven\s+(?:whole\s+)?in\s+Lean\b(?!\s*4\b)", "proven", text, flags=re.I)
+    return text.replace("not_evaded", "no-go holds")
 
 
 def _bib_author_year(root: str) -> dict[str, str]:

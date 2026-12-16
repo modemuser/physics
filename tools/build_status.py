@@ -1624,10 +1624,10 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
                 f"{html.escape(d['title'])}</li>"
             )
         for e in s["established_unreached"]:
-            state_label = html.escape(e["state"].replace("_", " "))
+            state_label = sw(f"st.obs_{e['state']}") if f"st.obs_{e['state']}" in ("st.obs_filled", "st.obs_escaped", "st.obs_part", "st.obs_different", "st.obs_evaded", "st.obs_not_evaded", "st.obs_undecided", "st.obs_broken", "st.obs_hollow") else e["state"].replace("_", " ")
             eid = html.escape(e["id"])
             rows.append(
-                f"<li><span class='badge badge-warn'>established: {state_label}</span> "
+                f"<li><span class='badge badge-warn'>{sw_html('st.open_obs_badge', state=state_label)}</span> "
                 f"<a href='../claims/{eid}.html'>{eid}</a> {html.escape(e['name'])}</li>"
             )
         sec_idx = len(sec_blocks) + 1

@@ -44,6 +44,10 @@ try:
 except ImportError:
     _SC = None  # type: ignore[assignment]
     PAGES_URL = "https://physics.misera.org"
+try:
+    import site_words as _SW  # type: ignore[import-not-found]
+except ImportError:
+    _SW = None  # type: ignore[assignment]
 BASE_URL = "https://github.com/modemuser/physics/blob/main"
 ID_RE = re.compile(r"\b([A-Z]{2,4}-\d+)\b")
 PLACEHOLDER_RE = re.compile(r"\b(CRY-NEW-\d+)\b")
@@ -84,6 +88,50 @@ PUBLIC_DROP_CS_RE = re.compile(r"\bNOR\b")
 PUBLIC_TOWER_RE = re.compile(r"\btower\b", re.I)
 PUBLIC_SPINE_RE = re.compile(r"\bspines?\b", re.I)
 PUBLIC_ROPE_RE = re.compile(r"\bropes?\b", re.I)
+PUBLIC_PROVEN_LEAN_RE = re.compile(r"\bproven\s+(?:whole\s+)?in\s+Lean\b(?!\s*4\b)", re.I)
+PUBLIC_EST_RES_RE = re.compile(r"\bestablished\s+(?:results?|targets?|observations?|diamonds?)\b", re.I)
+PUBLIC_THE_EST_RE = re.compile(r"\bthe\s+established\b", re.I)
+PUBLIC_EST_STATE_RE = re.compile(
+    r"\bestablished\s+(hollow|filled|open|reached|broken|different|evaded|undecided|in\s+part)\b",
+    re.I,
+)
+PUBLIC_DIAMOND_RE = re.compile(r"\bdiamonds?\b", re.I)
+PUBLIC_HOLLOW_RE = re.compile(r"\bhollow\b", re.I)
+PUBLIC_FILLED_RE = re.compile(
+    r"\bfilled\b(?!\s+(?:ball|balls|shell|shells|subshell|subshells|orbital|orbitals|band|bands)\b)",
+    re.I,
+)
+PUBLIC_SQUARE_MARK_RE = re.compile(r"\b(?:hollow|filled|rounded|small|empty|open|green)\s+squares?\b", re.I)
+_EST_STATE_FALLBACK = {
+    "filled": "reached",
+    "escaped": "escaped",
+    "part": "partly reached",
+    "in part": "partly reached",
+    "different": "differs",
+    "evaded": "no-go evaded",
+    "not_evaded": "no-go holds",
+    "not evaded": "no-go holds",
+    "undecided": "undecided",
+    "not decided": "undecided",
+    "broken": "contradicted",
+    "hollow": "open",
+}
+
+
+def est_state_label(st):
+    key = str(st or "hollow").strip()
+    if _SW is not None:
+        try:
+            return _SW.sw(f"st.obs_{key}")
+        except KeyError:
+            pass
+    return _EST_STATE_FALLBACK.get(key, key.replace("_", " "))
+
+
+def _cap_like(src, dst):
+    if src and src[0].isupper():
+        return dst[0].upper() + dst[1:]
+    return dst
 HTML_STATUS_MEANING = {
     "proven": "a Lean theorem is cited; check that the theorem states what the title says, and read its limits below",
     "adopted": "an assumption taken on as part of the model",
@@ -101,7 +149,8 @@ REST_RE = re.compile(r"\*\*Rests on:\*\* ([A-Z, ]+)\.")  # as scripts/premises.p
 SLIM_KEYS = ("id", "title", "status", "direction", "date", "section", "also_in_sections", "cluster", "rung",
              "corrected_by", "superseded", "see", "importance", "weight", "kind", "open_class")
 STATUS_LABEL = {
-    "proven": "proven in Lean", "computed": "computed", "by-hand": "by hand", "adopted": "adopted",
+    "proven": (_SW.sw("om.proven") if _SW is not None else "proven"),
+    "computed": "computed", "by-hand": "by hand", "adopted": "adopted",
     "put-in": "put in", "open": "open", "parked": "parked", "failed": "failed", "withdrawn": "withdrawn",
     "settled": "settled",
 }
@@ -390,6 +439,26 @@ class Pages:
                 s = PUBLIC_TOWER_RE.sub(_map_tower, s)
                 s = PUBLIC_SPINE_RE.sub(_map_spine, s)
                 s = PUBLIC_ROPE_RE.sub(_map_rope, s)
+                hd_tok = "__HOLLOW_DIAMONDS_MD__"
+                s = s.replace("HOLLOW-DIAMONDS.md", hd_tok)
+                s = PUBLIC_PROVEN_LEAN_RE.sub(lambda m: _cap_like(m.group(0), "proven"), s)
+                s = PUBLIC_EST_RES_RE.sub(
+                    lambda m: _cap_like(m.group(0), "observations" if m.group(0).lower().endswith("s") else "observation"),
+                    s,
+                )
+                s = PUBLIC_EST_STATE_RE.sub(lambda m: "observation " + est_state_label(m.group(1).lower()), s)
+                s = PUBLIC_THE_EST_RE.sub(lambda m: _cap_like(m.group(0), "the observations"), s)
+                s = PUBLIC_SQUARE_MARK_RE.sub(
+                    lambda m: _cap_like(m.group(0), "marks" if m.group(0).lower().endswith("s") else "mark"),
+                    s,
+                )
+                s = PUBLIC_DIAMOND_RE.sub(
+                    lambda m: _cap_like(m.group(0), "observations" if m.group(0).lower().endswith("s") else "observation"),
+                    s,
+                )
+                s = PUBLIC_HOLLOW_RE.sub(lambda m: _cap_like(m.group(0), "open"), s)
+                s = PUBLIC_FILLED_RE.sub(lambda m: _cap_like(m.group(0), "reached"), s)
+                s = s.replace(hd_tok, "HOLLOW-DIAMONDS.md")
                 kept.append(s)
         return " ".join(kept)
 
@@ -571,7 +640,7 @@ class Pages:
             t = self.public_words(str(d.get("name") or ""), track=track)
             t = t if len(t) <= 220 else t[:217].rsplit(" ", 1)[0] + " ..."
             tail = f" {html.escape(t)}" if t else ""
-            return f"{a} <span class='status'>{html.escape(st.replace('_', ' '))}</span>{tail}"
+            return f"{a} <span class='status'>{html.escape(est_state_label(st))}</span>{tail}"
         r = self.reg.recs.get(target_id) or self.reg.recs.get(rid)
         if r is None:
             return f"{html.escape(rid)} <span class='mute'>(not in this repository)</span>"
@@ -845,9 +914,9 @@ class Pages:
                          f" <span class='mute'>{html.escape(h_line)}</span>, as {html.escape(h['role'])}{html.escape(lv)}</li>")
             for x in d["established"]:
                 eid = html.escape(str(x["id"]))
-                st_label = html.escape(str(x["state"]).replace("_", " "))
+                st_label = html.escape(est_state_label(x["state"]))
                 ename = self.public_words(str(x["name"]))
-                b.append(f"<li>established result <a href='{eid}.html'>{eid}</a> {html.escape(ename)} "
+                b.append(f"<li>observation <a href='{eid}.html'>{eid}</a> {html.escape(ename)} "
                          f"<span class='mute'>[{st_label}]</span></li>")
             b.append("</ul>")
         if d["see"] or d["seen_by"] or d["corrects"]:
@@ -902,7 +971,7 @@ class Pages:
         eid = d["id"]
         name = self.public_words(str(d.get("name") or ""))
         st = str(d.get("state") or "hollow")
-        st_label = st.replace("_", " ")
+        st_label = est_state_label(st)
         st_cls = "s-proven" if st == "filled" else ("s-open" if st in ("hollow", "undecided", "not_evaded", "broken") else "")
         secs = [
             h for h in getattr(self.reg, "headlines", []) or []
@@ -1168,10 +1237,10 @@ class Pages:
             sec, also, cluster = reg.sections_of(r)
             by_sec[sec].append(r)
             status[r.get("status")] += 1
-        b = ["<h1><span class='id'>Claims</span>Records and established results</h1>",
+        b = ["<h1><span class='id'>Claims</span>Records and observations</h1>",
              f"<p>{len(new_recs)} current records (<code>crystal.jsonl</code>): "
              + ", ".join(f"{n} {html.escape(STATUS_LABEL.get(s, str(s)))}" for s, n in status.most_common())
-             + f"; plus {len(self.established)} established results. Earlier records remain listed on "
+             + f"; plus {len(self.established)} observations. Earlier records remain listed on "
              "<a href='../one-map.html'>Progress</a>.</p>"]
         jump, body, part = [], [], None
         part_idx = 0
@@ -1205,8 +1274,8 @@ class Pages:
             body.append(self.rows(rest))
         if self.established:
             part_idx += 1
-            body.append(f"<h2 id='established'><span class='num'>{part_idx}</span> Established results</h2>")
-            jump.append(f"<a href='#established'>Established results</a> <span class='mute'>({len(self.established)})</span>")
+            body.append(f"<h2 id='established'><span class='num'>{part_idx}</span> Observations</h2>")
+            jump.append(f"<a href='#established'>Observations</a> <span class='mute'>({len(self.established)})</span>")
             est_rows = ["<table class='idx'>"]
             for d in sorted(self.established, key=lambda x: id_key(x["id"])):
                 eid = html.escape(d["id"])
@@ -1215,7 +1284,7 @@ class Pages:
                 ename = self.public_words(str(d.get("name") or ""), track=False)
                 est_rows.append(
                     f"<tr><td class='id'><a href='{eid}.html'>{eid}</a></td>"
-                    f"<td class='st'><span class='status {st_cls}'>{html.escape(st.replace('_', ' '))}</span></td>"
+                    f"<td class='st'><span class='status {st_cls}'>{html.escape(est_state_label(st))}</span></td>"
                     f"<td>{html.escape(ename)}</td></tr>"
                 )
             est_rows.append("</table>")

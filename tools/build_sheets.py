@@ -71,6 +71,8 @@ def tag_html(src: str, claims_prefix: str = "../") -> str:
     tag = C._tag(src).replace(r"\_", "_")  # noqa: SLF001
     if RECORD_LINK_RE.fullmatch(tag):
         return f"<a href='{claims_prefix}claims/{tag}.html'>{tag}</a>"
+    if tag == "established":
+        return "observation"
     return html.escape(tag)
 
 

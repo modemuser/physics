@@ -51,6 +51,8 @@ _PUBLIC_DROP_CS_RE = re.compile(r"\bNOR\b")
 _PUBLIC_TOWER_RE = re.compile(r"\btower\b", re.I)
 _PUBLIC_SPINE_RE = re.compile(r"\bspines?\b", re.I)
 _PUBLIC_ROPE_RE = re.compile(r"\bropes?\b", re.I)
+_PUBLIC_PROVEN_RE = re.compile(r"\bproven\s+(?:whole\s+)?in\s+Lean\b(?!\s*4\b)", re.I)
+_PUBLIC_EST_RES_RE = re.compile(r"\bestablished\s+results?\b", re.I)
 
 
 def _map_tower(m: re.Match[str]) -> str:
@@ -78,8 +80,23 @@ def _map_rope(m: re.Match[str]) -> str:
     return "lines of work" if pl else "line of work"
 
 
+def _map_proven(m: re.Match[str]) -> str:
+    w = m.group(0)
+    if w.isupper():
+        return "PROVEN"
+    return "Proven" if w[0].isupper() else "proven"
+
+
+def _map_est_res(m: re.Match[str]) -> str:
+    w = m.group(0)
+    pl = "s" if w.lower().endswith("s") else ""
+    if w.isupper():
+        return "OBSERVATION" + ("S" if pl else "")
+    return ("Observation" if w[0].isupper() else "observation") + pl
+
+
 def _public_words(text: str) -> str:
-    """Drop sentences with banned phrases and map tower->series, spine->book, rope->line of work."""
+    """Drop sentences with banned phrases and map tower->series, spine->book, rope->line of work, plus public state words."""
     if not text:
         return ""
     parts = re.split(r"(?<=[.!?])\s+", " ".join(str(text).split()))
@@ -92,6 +109,8 @@ def _public_words(text: str) -> str:
         s = _PUBLIC_TOWER_RE.sub(_map_tower, s)
         s = _PUBLIC_SPINE_RE.sub(_map_spine, s)
         s = _PUBLIC_ROPE_RE.sub(_map_rope, s)
+        s = _PUBLIC_PROVEN_RE.sub(_map_proven, s)
+        s = _PUBLIC_EST_RES_RE.sub(_map_est_res, s)
         kept.append(s)
     return " ".join(kept)
 
@@ -694,7 +713,7 @@ def build_homepage_data(root: str, site_dir: str) -> dict:
                 claim_text=str(d["name"]),
                 formula_latex=_extract_formula_from_text(d.get("statement") or ""),
                 metric_text=reason,
-                badge=sw("home.card_est_diff", state=st.capitalize()),
+                badge=sw("home.card_est_diff", state=sw(f"st.obs_{st}") if st in ("broken", "different") else st),
                 badge_cls="badge-warn",
                 proof_url=proof_url,
                 proof_label=proof_label,
@@ -929,7 +948,9 @@ def _public_text(text: str) -> str:
         return "lines of work" if pl else "line of work"
 
     text = re.sub(r"\bspines?\b", _spine, text, flags=re.I)
-    return re.sub(r"\bropes?\b", _rope, text, flags=re.I)
+    text = re.sub(r"\bropes?\b", _rope, text, flags=re.I)
+    text = _PUBLIC_PROVEN_RE.sub(_map_proven, text)
+    return _PUBLIC_EST_RES_RE.sub(_map_est_res, text)
 
 
 def build_section_stubs(root: str, site_dir: str) -> int:

@@ -246,10 +246,10 @@ def check_pdg_open_history(site_dir: str) -> None:
     assert "Diamonds" not in status_html
     assert "not_evaded" not in status_html
     assert "(CRY or spine-cited)" not in status_html
-    assert "Established results not yet reached" in status_html
+    assert "Observations not yet reached" in status_html
     assert "Open debts, progress" in status_html
     assert "across all sections" in status_html
-    assert "not evaded" in status_html
+    assert "no-go holds" in status_html
 
     hist = json.load(open(os.path.join(site_dir, "status", "history.json"), encoding="utf-8"))
     iaea = json.load(open(os.path.join(site_dir, "status", "iaea.json"), encoding="utf-8"))
@@ -1170,7 +1170,7 @@ def check_laws_and_observations(site_dir: str) -> None:
         ls = laws_data["summary"]
         assert f"{ls['whole']} whole" in laws_card and f"{ls['in_part']} in part" in laws_card and f"{ls['open']} open" in laws_card
         os_ = obs_data["summary"]
-        assert f"{os_['reached']} reached" in obs_card and f"{os_['in_part']} in part" in obs_card and f"{os_['open']} open" in obs_card
+        assert f"{os_['reached']} reached" in obs_card and f"{os_['in_part']} partly reached" in obs_card and f"{os_['open']} open" in obs_card
 
     # 4. status/laws.html and status/observations.html grouped by book chapter with fill/state, record/test, papers
     laws_html = open(os.path.join(site_dir, "status", "laws.html"), encoding="utf-8").read()

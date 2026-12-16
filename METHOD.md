@@ -57,9 +57,9 @@ Each measured table has one list of comparisons, read by both the tests and this
 (`particles/pdg_views.py`), the atoms against NIST, the nuclear chart against the IAEA. A comparison that misses stays
 on the list, with its size; nothing is dropped for missing. Quantities with no route yet are listed with the reason.
 
-Published results we aim at are listed before they are tried (the established results), and each carries a state:
-filled, in part, different (the structure gives a definite other answer), broken (no route as it stands), hollow (not
-yet tried), and for no-go theorems escaped, evaded or not evaded.
+Published results we aim at are listed before they are tried (the observations), and each carries a state:
+reached, partly reached, differs (the structure gives a definite other answer), contradicted (no route as it stands), open (not
+yet tried), and for no-go theorems escaped, no-go evaded or no-go holds.
 
 ## Exploring and claiming
 
@@ -114,7 +114,7 @@ read; `test_sides` enforces it.
 `planck.py`, `gwtc.py`, `gpb.py`, one module a source; the tables themselves and the scripts that fetched them are in
 `registry/data/`.
 
-**Laws as tests.** `physics/tests/` mirrors the package. `tests/laws/` holds the named laws and the established results
+**Laws as tests.** `physics/tests/` mirrors the package. `tests/laws/` holds the named laws and the observations
 as tests, one per result, each docstring carrying the result's source and statement; what is not yet tested is listed
 with its reason in `tests/NOT_TESTED.md`. The comparison lists (`particles/pdg_views.py` and its siblings) are read by
 both the tests and this site, so a number on a page is the number a test checked.
@@ -123,7 +123,7 @@ both the tests and this site, so a number on a page is the number a test checked
 the objects of `Physics` meet it), `Laws` (textbook statements as targets), `Mixed`, and `Contrib` (outside
 contributions awaiting review).
 
-**The record.** `registry/` holds one record per result (`results/*.jsonl`), the established results
+**The record.** `registry/` holds one record per result (`results/*.jsonl`), the observations
 (`established.json`) and the book's sections (`headlines.json`); `sims/runNNNN/lab_notes.md` says for each run what was
 searched, predicted and found. `sheets/` holds the generated cheat sheets, `tools/` the site and the checks.
 

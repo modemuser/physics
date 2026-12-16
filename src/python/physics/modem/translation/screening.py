@@ -206,6 +206,21 @@ def scale_for_inverse_alpha_at_zero(target: float, inverse_coupling: float, pair
     return math.exp((a + b) / 2)
 
 
+
+def gravitational_coupling_read_by_the_proton(u, mu: float, pairs, w_mass: float) -> float:
+    """alpha_G as the proton reads it (run 2760): the machine's alpha(u) 2^-120 (tick_laws.gravitational_coupling, exact)
+    times the screening the proton's own charge adds over one full turn of the Mercator, read from the charge at rest:
+        1/alpha(0) = the hinge's 1/alpha(u) read at mu the modem's way (inverse_alpha_at_zero_read_by_the_modem),
+        S = (1/3 pi) x 1 x 2 pi = 2/3   (one pair of unit charge squared, Mercator distance ln(mu'^2/m^2) = 2 pi),
+        alpha_G = alpha(u) 2^-120 x (1/alpha(0)) / (1/alpha(0) - S)   = 2^-127 (1 + 2 alpha(0)/3 + ...) at the hinge.
+    The full turn and the unit charge are the reading of this run, chosen with 1 + 2 alpha/3 as a guide (not forced)."""
+    from physics.modem.modulation import tick_laws
+    machine = tick_laws.gravitational_coupling(u)
+    inv0 = inverse_alpha_at_zero_read_by_the_modem(1 / float(tick_laws.fine_structure(u)), mu, pairs, w_mass)
+    unit = 1.0                                           # number: the proton's charge squared, one colourless pair
+    one_turn = modem_screening(math.exp(alphabet.half_turn()), [(unit, unit)])   # ln(mu'^2/m^2) = 2 pi: one full turn
+    return float(machine) * inv0 / (inv0 - one_turn)
+
 # ---------------------------------------------------------- one spin law on E8's gauge roots (run 2539)
 # c(s) = -(-1)^(2s) ((2s)^2 - 1/3) Tr G^2 (config "spin_screening_law", borrowed): 2/3 a Weyl fermion, 1/3 a complex
 # scalar, -11/3 a gauge root. Tr G^2 over the force roots is counted on E8 (particles: gluon, W, X).

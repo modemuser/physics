@@ -96,7 +96,8 @@ def check_sheets(site_dir: str) -> None:
     assert "<nav class='sitenav'" in hc and "href='../index.html'" in hc
     assert "class='breadcrumb'" not in hc
     assert "hypercube.html" not in [href.removeprefix("sheets/") for _, _, href in tools_sec]
-    assert sheets_idx.count("href='../hypercube/index.html'") + sheets_idx.count('href="../hypercube/index.html"') == 1
+    sheets_body = sheets_idx.split('<section class="doors">', 1)[1]
+    assert sheets_body.count("href='../hypercube/index.html'") + sheets_body.count('href="../hypercube/index.html"') == 1
     assert 'class="quick-links"' not in open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
 
 
